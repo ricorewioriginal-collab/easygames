@@ -7,12 +7,12 @@ import type { Game } from './Game';
 import type { Line } from '../ui/ui';
 import type { Look } from './Actor';
 import { toast } from '../ui/ui';
-import { sfx, nightSounds } from '../engine/Audio';
+import { sfx } from '../engine/Audio';
 import { change } from './life';
 import { post } from './social';
 import { pcEvents } from './hooks';
 import { GUEST_POOL, hash, stranger } from './flirt';
-import { NIGHT_S, pairVoices } from './liebe';
+import { nightAfter, pairVoices } from './liebe';
 import { annehmen, drehStufe, DREH_STUFEN, bonus } from './beruf';
 
 const REGIE = { who: 'Regisseurin Coco', color: '#ff5fa2' };
@@ -84,7 +84,7 @@ function cast(g: Game, sceneId: string, h: number) {
   let pts = 0;
   const steps: Line[] = [
     C(`Dein Szenenpartner heute: ${stage}. Profi, seit fünf Jahren dabei, super entspannt.`),
-    { who: stage, color: st.color, text: 'Hi! Lass uns kurz absprechen: Küssen ja, Ausziehen bis zur Unterwäsche, der Rest unter der Decke. Stoppwort ist „Ananas“. Passt das?', choices: [
+    { who: stage, color: st.color, text: 'Hi! Lass uns kurz absprechen: Küssen ja, ausziehen ja, die Decke bleibt über der Hüfte, drei Stellungen nach Ansage der Regie. Stoppwort ist „Ananas“. Passt das?', choices: [
       { label: '🤝 Passt, Stoppwort „Ananas“', fn: () => { pts += 1; } },
       { label: 'Ich ergänze noch eine Grenze', sub: 'wird respektiert', fn: () => { pts += 1; } },
     ] },
@@ -106,8 +106,8 @@ function shoot(g: Game, sz: typeof SZENEN[number], st: ReturnType<typeof strange
     void g.home!.romance(look, stage, () => {
       const b = document.createElement('div'); b.className = 'night';
       b.innerHTML = `<p>🎬 „${sz.title.replace(/</g, '')}“</p><small>Absprache ✔︎ · Test aktuell ✔︎ · Stoppwort ✔︎ · Abblende</small>`;
-      document.body.appendChild(b); nightSounds(NIGHT_S, pairVoices(s, st.pron));
-      setTimeout(() => { b.remove(); g.pass(180); review(g, sz.title, stage, st.color, pts); }, NIGHT_S * 1000);
+      document.body.appendChild(b); const ns = nightAfter(s.settings.adult, pairVoices(s, st.pron));
+      setTimeout(() => { b.remove(); g.pass(180); review(g, sz.title, stage, st.color, pts); }, ns * 1000);
     }, { mode: 'set', title: `🎬 „${sz.title}“ mit ${stage}`, lines });
   });
 }

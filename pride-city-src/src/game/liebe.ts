@@ -5,7 +5,7 @@
 import { Quaternion, Vector3, Matrix, PointLight, Color3, TransformNode, StandardMaterial, CreateBox, CreateCylinder, CreatePlane, CreateGround, type Scene, type FreeCamera, type Light } from '../engine/bjs';
 import { Actor, playerLook, type Look } from './Actor';
 import { avatarFor } from './avatars';
-import { music, sfx, moan as moanAt, breath as breathAt, now } from '../engine/Audio';
+import { music, sfx, moan as moanAt, breath as breathAt, now, nightSounds } from '../engine/Audio';
 import { passion, HOT_S } from './leidenschaft';
 
 const moan = (f: number, d: number, g: number, v: 'a' | 'o' | 'm') => moanAt(now() + .02, f, d, g, v);
@@ -122,6 +122,12 @@ interface Shot { t: number; d: number; from: Vector3; to: Vector3; look: Vector3
 
 /** Länge der Abblende nach der Szene (Sekunden): Stöhnen, Bett, Herzschlag (Audio.nightSounds) */
 export const NIGHT_S = 6.5;
+/** Nach der Szene: Mit 18+ war alles schon im Bild (leidenschaft.ts), dann nur kurz schwarz mit Ausatmen und Kichern;
+    sonst die Abblende mit den Nacht-Geräuschen. Gibt die Dauer in Sekunden zurück. */
+export function nightAfter(adult: boolean, voices?: [number, number]) {
+  if (adult) { breathAt(now() + .05, 1.2, .07, 1100); setTimeout(() => sfx('giggle'), 700); return 2.2; }
+  nightSounds(NIGHT_S, voices); return NIGHT_S;
+}
 /** Grundtöne der beiden Stimmen für nightSounds: [du, Partner*in] */
 export function pairVoices(s: { body: string; palette: string; skin: number; pronouns: string; flags: Record<string, unknown>; settings: { adult: boolean } }, pron: string): [number, number] {
   const me: number = avatarFor(playerLook(s)).g === 'f' ? 210 : 118, you: number = pron === 'sie' ? 225 : pron === 'they' ? 165 : 128;
@@ -206,6 +212,8 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
   const [vMe, vYou] = [me.avatar.g === 'f' ? 215 : 120, (second || first).avatar.g === 'f' ? 230 : 130];
   const ctl = hot ? passion({ me, you: () => partner, cam: h.camera, rim, far, vibe, voices: [vMe, vYou], name, sheet, sheetHi, cap: bars.querySelector('.hotcap'), shake: mode === 'tape' || vibe === 'wild' }) : null;
   const inHot = () => !!ctl && T >= BED && T < HE;
+  // Dreh mit 18+: Regie ruft auch die Stellungswechsel und den Höhepunkt aus
+  const lines: Array<[number, string]> = [...(opts.lines || []), ...(hot && mode === 'set' ? [[BED + 1, 'Schön eng, Kamera zwei auf die Gesichter.'], [BED + 6.8, 'Stellungswechsel! Nicht abbrechen, weiter so.'], [BED + 13.2, 'Mehr Tempo, das ist der Moment!'], [BED + 19.6, 'Jetzt alles geben … und halten!']] as Array<[number, string]> : [])];
   const finish = () => {
     if (ended) return; ended = true;
     ctl?.done();
@@ -243,7 +251,7 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
     me.update(dt); if (!existing) { first.update(dt); second?.update(dt); }
     if (recT) { const sec = Math.floor(T); recT.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
     const Tb = hot && T >= HE ? T - SH : T;   // Zeit der Schlussszene (Schwenk zum Fenster)
-    for (const [at, t] of opts.lines || []) cue(at, () => dir(t));
+    for (const [at, t] of lines) cue(hot && at >= BED ? at + SH : at, () => dir(t));
     // Ablauf
     cue(.6, () => { if (mode === 'set') { sfx('slap'); bars.querySelector('.slate')?.classList.add('off'); } });
     cue(1.9, () => { first.play('laugh'); sfx('giggle'); });

@@ -6,6 +6,7 @@ import { Quaternion, Vector3, PointLight, Color3, type Light } from '../engine/b
 import { Actor, type Look } from './Actor';
 import { music, sfx, moan as moanAt, breath as breathAt, now } from '../engine/Audio';
 import { embrace, unpose, civilFor, blanket, bareOf, type CineHost, type Hold } from './liebe';
+import { passion, HOT_S } from './leidenschaft';
 
 const moan = (f: number, d: number, g: number, v: 'a' | 'o' | 'm') => moanAt(now() + .02, f, d, g, v);
 const breath = (d: number, g: number) => breathAt(now() + .02, d, g);
@@ -46,9 +47,13 @@ export async function groupScene(h: CineHost, guests: GroupGuest[], done: () => 
   const bedX = [-4.1, -3.55, -2.85, -2.3], cx = -3.2;
   const sheet = blanket(sc, 2.5, bedX.map((x) => x - cx), cx); sheet.setEnabled(false);
   const props: Array<{ dispose(): void }> = [candle, rim, pink, sheet];
+  // 18+: im Bett zwei Paare nebeneinander, jedes mit eigenen Stellungen (leidenschaft.ts); ohne 18+ Decke und Abblende
+  const hot = !!h.adult?.(), BED = 20.6, SH = hot ? HOT_S - 3.2 : 0, HE = BED + (hot ? HOT_S : 0);
+  // eine breite Decke über beiden Paaren (Becken und Oberschenkel), Wölbungen über den Paaren
+  const PX = [-3.97, -3.13], wide = blanket(sc, 1.85, [-.42, .42], -3.55); wide.position.set(-3.55, 1.06, -2.08); wide.setEnabled(false); props.push(wide);
   music('lounge');
   const bars = document.createElement('div'); bars.className = 'cine';
-  bars.innerHTML = `<i></i><i></i><p>${(title || `🔥 ${guests.slice(0, 3).map((g) => g.name).join(', ')} und du`).replace(/</g, '')}</p><button type="button">Überspringen ›</button>`;
+  bars.innerHTML = `<i></i><i></i><p>${(title || `🔥 ${guests.slice(0, 3).map((g) => g.name).join(', ')} und du`).replace(/</g, '')}</p>${hot ? '<em class="hotcap"></em>' : ''}<button type="button">Überspringen ›</button>`;
   document.body.appendChild(bars);
   const far = pr ? 1.45 : 1;
   const shots: Shot[] = [
@@ -65,8 +70,15 @@ export async function groupScene(h: CineHost, guests: GroupGuest[], done: () => 
   const blink = document.createElement('div'); blink.className = 'cineBlack';
   const voice = (a: Actor, i: number) => (a.avatar.g === 'f' ? 215 : 120) * (1 + i * .06);
   const pairs = (): Array<[Actor, Actor]> => { const at = (s: number) => all[slot.indexOf(s)]; return [[at(0), at(1)], [at(2), at(3)]]; };
+  // Paar 1: du mit C (führt Kamera und Untertitel), Paar 2: B mit A
+  const ctls = hot ? [
+    passion({ me, you: () => C, cam: h.camera, rim, far: far * 1.35, vibe: 'wild', voices: [voice(me, 0), voice(C, 3)], name: guests[2]?.name || '', cap: bars.querySelector('.hotcap'), shake: true, at: { x: PX[0], feet: -1.56, dy: 0 }, camX: -3.55 }),
+    passion({ me: Bq, you: () => A, cam: h.camera, rim: pink, far, vibe: 'oben', voices: [voice(Bq, 2), voice(A, 1)], name: guests[0]?.name || '', cap: null, shake: false, at: { x: PX[1], feet: -1.56, dy: 0 }, noCam: true }),
+  ] : [];
+  const inHot = () => hot && T >= BED && T < HE;
   const finish = () => {
     if (ended) return; ended = true;
+    ctls.forEach((c) => c.done());
     sc.onAfterAnimationsObservable.remove(obs); unpose();
     for (const [x, y] of pairs()) { embrace(x, y, 0, 0); embrace(y, x, 0, 0); }
     unpose();
@@ -82,6 +94,7 @@ export async function groupScene(h: CineHost, guests: GroupGuest[], done: () => 
   (bars.querySelector('button') as HTMLButtonElement).onclick = finish;
   const obs = sc.onAfterAnimationsObservable.add(() => {
     unpose();
+    if (inHot()) { ctls.forEach((c) => c.pose()); return; }
     if (ew <= 0 && kw <= 0 && nk <= 0) return;
     const slide = .5 + .5 * Math.sin(T * 1.3);
     pairs().forEach(([x, y], i) => {
@@ -98,6 +111,7 @@ export async function groupScene(h: CineHost, guests: GroupGuest[], done: () => 
     if (ended) return;
     const last = T; T += dt; fired = last;
     A.update(dt); Bq.update(dt); C.update(dt); me.update(dt);
+    const Tb = hot && T >= HE ? T - SH : T;   // Zeit der Schlussszene
     // Ablauf
     cue(1.2, () => { Bq.play('laugh'); sfx('giggle'); });
     cue(2.4, () => { C.play('cheer'); sfx('glass'); });
@@ -127,24 +141,28 @@ export async function groupScene(h: CineHost, guests: GroupGuest[], done: () => 
       order.forEach((a, i) => { a.play('idle', 0, .5); lie(a, bedX[i], i % 2 ? .55 : -.55); });
       slot = [0, 3, 2, 1]; sheet.setEnabled(true); blink.remove();
     });
+    if (!hot) {
     cue(21.4, () => sfx('sheets'));
     cue(22, () => moan(voice(A, 1), .8, .07, 'a'));
     cue(22.8, () => { sfx('kiss'); breath(.8, .07); });
     cue(23.6, () => moan(voice(me, 0), .8, .07, 'o'));
     cue(24.2, () => moan(voice(Bq, 2), .7, .06, 'a'));
     cue(24.8, () => sfx('heart'));
+    }
+    if (inHot()) { sheet.setEnabled(false); wide.setEnabled(true); ctls.forEach((c) => c.step(T - BED, dt)); }
+    if (hot && T >= HE && !sheet.isEnabled()) { wide.setEnabled(false); sheet.setEnabled(true); const order = [me, C, Bq, A]; unpose(); order.forEach((a, i) => { lie(a, -4.2 + i * .43, i % 2 ? .55 : -.55); a.root.position.z = -1.56; }); sheet.position.set(-3.55, .93, -2.08); }
     // Annäherung, Umarmen, Küsse
     const near = ease((T - 4.2) / 1.4);
     if (T < 17.1) all.forEach((a, i) => Vector3.LerpToRef(L0[slot[i]], L1[slot[i]], near, a.root.position));
     ew = T < 4.6 ? 0 : T < 20.6 ? (T < 17.1 ? ease((T - 4.6) / 1.3) : ease((T - 17.2) / .8)) : 0;
-    kw = T < 5.4 ? 0 : T < 8.4 ? ease((T - 5.4) / .9) : T < 9.8 ? .3 : T < 16.7 ? ease((T - 9.8) / .6) : T < 17.5 ? 0 : T < 20.6 ? ease((T - 17.5) / .6) : ease((T - 21) / 1);
+    kw = T < 5.4 ? 0 : T < 8.4 ? ease((T - 5.4) / .9) : T < 9.8 ? .3 : T < 16.7 ? ease((T - 9.8) / .6) : T < 17.5 ? 0 : T < 20.6 ? ease((T - 17.5) / .6) : inHot() ? 0 : ease((Tb - 21) / 1);
     nk = T >= 11 && T < 13 ? Math.min(ease((T - 11) / .5), 1 - ease((T - 12.6) / .4)) : T >= 18.6 && T < 19.9 ? Math.min(ease((T - 18.6) / .4), 1 - ease((T - 19.5) / .4)) : 0;
     candle.intensity = 5.5 + Math.sin(T * 9) * .5 + Math.sin(T * 23) * .3;
     pink.intensity = 3 + Math.sin(T * 1.7) * .8;
-    if (T > 23.8) { const f = ease((T - 23.8) / 2.2); candle.intensity *= 1 - f * .8; rim.intensity = 4.5 * (1 - f); pink.intensity *= 1 - f; }
+    if (Tb > 23.8) { const f = ease((Tb - 23.8) / 2.2); candle.intensity *= 1 - f * .8; rim.intensity = 4.5 * (1 - f); pink.intensity *= 1 - f; }
     // Kamera
-    const s = shots.filter((x) => T >= x.t).pop()!, u = ease((T - s.t) / s.d);
-    if (s.orbit) {
+    const s = shots.filter((x) => Tb >= x.t).pop()!, u = ease((Tb - s.t) / s.d);
+    if (inHot()) { /* Kamera führt leidenschaft.ts */ } else if (s.orbit) {
       const a = .85 - u * 1.4, r = 2.1 * far;
       h.camera.position.set(-2.78 + Math.sin(a) * r, 1.55 + u * .1, Math.cos(a) * r);
       h.camera.setTarget(s.look);
@@ -152,7 +170,7 @@ export async function groupScene(h: CineHost, guests: GroupGuest[], done: () => 
       Vector3.LerpToRef(s.from, s.to, u, h.camera.position);
       if (s.look2) { Vector3.LerpToRef(s.look, s.look2, u, tmp); h.camera.setTarget(tmp); } else h.camera.setTarget(s.look);
     }
-    if (T >= GROUP_END) finish();
+    if (T >= GROUP_END + SH) finish();
   };
   return finish;
 }
