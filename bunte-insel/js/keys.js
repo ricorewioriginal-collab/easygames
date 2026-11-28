@@ -5,7 +5,7 @@ BI.KEY_ACTIONS = [
   ['up', '⬆️ Vorwärts', 'KeyW'], ['down', '⬇️ Rückwärts', 'KeyS'], ['left', '⬅️ Links', 'KeyA'], ['right', '➡️ Rechts', 'KeyD'], ['act', '✋ Aktion / Einsteigen / Reden', 'KeyE'],
   ['jump', '⤒ Springen / Hupe', 'Space'], ['turbo', '🏃 Rennen / Turbo', 'ShiftLeft'], ['aux', '👊 Hauen / Sirene / zweite Aktion', 'KeyF'], ['hello', '👋 Hallo / Hupe', 'KeyH'], ['dive', '⬇ Sinken / Runter', 'KeyX'],
   ['camL', '↺ Kamera links', 'KeyQ'], ['camR', '↻ Kamera rechts', 'KeyR'], ['ego', '📷 Ego-Kamera', 'KeyV'], ['zoom', '🔍 Kamera-Abstand', 'KeyC'], ['bag', '🎒 Rucksack', 'KeyI'], ['build', '🧱 Bauen', 'KeyB'],
-  ['night', '🌙 Tag / Nacht', 'KeyN'], ['sound', '🔊 Ton an/aus', 'KeyM'], ['pause', '⏸ Pause', 'KeyP']
+  ['night', '🌙 Tag / Nacht', 'KeyN'], ['radio', '📻 Autoradio (Sender wählen)', 'KeyT'], ['sound', '🔊 Ton an/aus', 'KeyM'], ['pause', '⏸ Pause', 'KeyP']
 ];
 BI.keyLabel = c => c ? c.replace(/^Key/, '').replace(/^Digit/, '').replace('Space', 'Leertaste').replace('ShiftLeft', 'Shift links').replace('ShiftRight', 'Shift rechts').replace('ControlLeft', 'Strg links').replace('ControlRight', 'Strg rechts').replace('AltLeft', 'Alt links').replace('AltRight', 'Alt rechts').replace('ArrowUp', '↑').replace('ArrowDown', '↓').replace('ArrowLeft', '←').replace('ArrowRight', '→').replace('Enter', 'Enter').replace('Backquote', '^').replace('Semicolon', 'Ö').replace('Quote', 'Ä').replace('BracketLeft', 'Ü').replace('Comma', ',').replace('Period', '.').replace('Minus', 'ß').replace(/^Numpad/, 'Num ') : '–';
 BI.createKeys = function (G) {

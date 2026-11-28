@@ -146,7 +146,7 @@ BI.createGamepad = function (G) {
   function playBar(veh) {
     const L = []; const a = lab('bAct'), x = lab('bAux'), y = lab('bHorn'), b = lab('bJump');
     if (a) L.push(['a', a]); if (b) L.push(['b', b]); if (x) L.push(['x', x]); if (y) L.push(['y', y]);
-    if (veh) L.push(['rt', 'Gas']); else L.push(['rt', 'Rennen']); L.push(['start', 'Menü']); return L;
+    if (veh) L.push(['rt', 'Gas'], ['dr', 'Radio']); else L.push(['rt', 'Rennen']); L.push(['start', 'Menü']); return L;
   }
   /* ---------- Jedes Bild ---------- */
   K.update = function (dt) {
@@ -232,7 +232,8 @@ BI.createGamepad = function (G) {
       if (edge('a', btn('a'))) { inp.act = true; K.rumble(40, .25, 0); }
       { const x = btn('x'); if (edge('x', x)) { inp.aux = true; inp.down = true; } else if (!x && prev.xx) inp.down = false; prev.xx = x; }
       { const y = btn('y'); if (edge('y', y)) { inp.horn = true; inp.hornEdge = true; } else if (!y && prev.yy) inp.horn = false; prev.yy = y; }
-      if (edge('du', du)) click('bGuide'); if (edge('dl', dl)) click('bFun'); if (edge('dr', dr)) click('bPack'); if (edge('dd', dd)) click('bLog'); if (edge('rb', btn('rb'))) click('bPack');
+      const ar = veh && G.autoRadio && G.autoRadio(); /* im Fahrzeug: ◀/▶ wechseln den Radiosender (wie im Open-World-Spiel) */
+      if (edge('du', du)) click('bGuide'); if (edge('dl', dl)) { if (ar) ar.step(-1); else click('bFun'); } if (edge('dr', dr)) { if (ar) ar.step(1); else click('bPack'); } if (edge('dd', dd)) click('bLog'); if (edge('rb', btn('rb'))) click('bPack');
     }
     { const b = btn('b'); if (edge('b', b)) { if (veh) inp.turbo = true; inp.up = true; if (!veh) inp.jump = true; } else if (!b && prev.bb) { inp.turbo = false; inp.up = false; } prev.bb = b; }
     if (edge('start', btn('start')) || edge('home', btn('home'))) click('bPause'); if (edge('lb', btn('lb'))) click('bCam');
