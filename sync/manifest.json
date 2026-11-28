@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "5bbc54cd3f4d",
- "generated": "2026-11-28T19:05:03+00:00",
- "commit": "4d8147eaa57aac135c92b264ded3ec5176e6d373",
+ "version": "da925185c4cf",
+ "generated": "2026-11-28T19:01:25+00:00",
+ "commit": "c75b644d08a30e4c0c87acbffcd9cbc7fb577738",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -8068,8 +8068,8 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 111159,
-   "h": "462afe3e7c02134f9e4a7b1eaaffc6a6cd5895ee019ea6d6b11f28cbaa497974"
+   "s": 111201,
+   "h": "3e0f8e75f06ca99629675266962d3c6763d3f7c25fa67d1ef4619f4d79201fa2"
   },
   {
    "p": "bunte-insel/js/arcade.js",
@@ -8090,6 +8090,16 @@
    "p": "bunte-insel/js/ausruestung.js",
    "s": 10310,
    "h": "2278a2c7847073125ed97c5edc28ec892cf92dc8fb2ac82042805a782661008e"
+  },
+  {
+   "p": "bunte-insel/js/autoradio.js",
+   "s": 10798,
+   "h": "3c715a5d7673b39eebda9f780d3153eb84d29c1e62865ead9b06bc8c0f0eb165"
+  },
+  {
+   "p": "bunte-insel/js/autos.js",
+   "s": 8215,
+   "h": "98e3089f12174a87c75c9ad79e1ba4266e39abebc438bc4f203b688ccffd915c"
   },
   {
    "p": "bunte-insel/js/badestrand.js",
@@ -8128,8 +8138,8 @@
   },
   {
    "p": "bunte-insel/js/bunte-insel.min.js",
-   "s": 1921630,
-   "h": "2d53f93531c285c7e3d8b33d4b501c3127b1369b2c7c6b2ddb9510c60c9d2587"
+   "s": 1935007,
+   "h": "af97e6fe550fe18d08d4fb37aa522567293fd7193cc0dfd1cbf8f717a324f87c"
   },
   {
    "p": "bunte-insel/js/camp.js",
@@ -8238,8 +8248,8 @@
   },
   {
    "p": "bunte-insel/js/gamepad.js",
-   "s": 31442,
-   "h": "082c463e0018d8c35b503f1316fbc30e43668e4ef60dbcff0816d9898b1cda22"
+   "s": 31650,
+   "h": "ea09a95ae34d32941ccaf508df545c621cf564d97eb33d220b0ddca223b84bc8"
   },
   {
    "p": "bunte-insel/js/garden.js",
@@ -8283,8 +8293,8 @@
   },
   {
    "p": "bunte-insel/js/keys.js",
-   "s": 7228,
-   "h": "bc079dc632564551e0fc98742e773b46727bc705667ba161afcc047072f5fed9"
+   "s": 7282,
+   "h": "f9c42ed98d02e3bfd45b79ad1ea3c5417bcd9f3e8f1ca888191c1416588ab867"
   },
   {
    "p": "bunte-insel/js/kids.js",
@@ -8318,8 +8328,8 @@
   },
   {
    "p": "bunte-insel/js/main.js",
-   "s": 328746,
-   "h": "6e4f2626d071f0e786a9d3aca7933acd86a8a7402219cb049eb04b5cd9e6330f"
+   "s": 329065,
+   "h": "13a54a5019f3000a7f227f7ac1789a60cc8c78961c79b4d88cd69d5ff0a9899e"
   },
   {
    "p": "bunte-insel/js/meta.js",
@@ -8513,8 +8523,8 @@
   },
   {
    "p": "bunte-insel/js/vehicles.js",
-   "s": 58692,
-   "h": "2ec26fac9d69e3ffda2e4b54e6c63f9ef798b16d5495974cb9c3bdf7ad620e0d"
+   "s": 58863,
+   "h": "fe65ec9c22eb3dd54bbe62c49e83d45726c37b444583b5dcab1ecd403440aa15"
   },
   {
    "p": "bunte-insel/js/voxel.js",
@@ -8555,6 +8565,56 @@
    "p": "bunte-insel/manifest.webmanifest",
    "s": 759,
    "h": "daa2cbe7439f2a38400c5aa090e22e60458a5a6cbc445bf5f6923e735ce1b0f2"
+  },
+  {
+   "p": "bunte-insel/models/autos/ambulance.glb",
+   "s": 114552,
+   "h": "c6665c058e61dd8978d95afd2f33c92a8aa7dfbfee2e87bd12ced14e9d73240b"
+  },
+  {
+   "p": "bunte-insel/models/autos/bike.glb",
+   "s": 170552,
+   "h": "73ca5e75c5b850519a631ff09f4a27f22184623c0989c037b05bfea7f5d28f32"
+  },
+  {
+   "p": "bunte-insel/models/autos/bus.glb",
+   "s": 160652,
+   "h": "d1f93c75786aead31961fb040630aebd7ae8b0c563f8fadc3c531144a10927fc"
+  },
+  {
+   "p": "bunte-insel/models/autos/car.glb",
+   "s": 85796,
+   "h": "c2e7a76cc2b8971b877a229572c353e8a07e221ef134f2888e2085cf103a7102"
+  },
+  {
+   "p": "bunte-insel/models/autos/fire.glb",
+   "s": 50856,
+   "h": "23781887dadc0346b8189b3698e26c2237ffcf0479ba115c1216a39053a35199"
+  },
+  {
+   "p": "bunte-insel/models/autos/heli.glb",
+   "s": 131464,
+   "h": "dbe3bdabae10bec0366fe5e744e3044def03a29fa79949e4de1988c626c69c91"
+  },
+  {
+   "p": "bunte-insel/models/autos/ice.glb",
+   "s": 219780,
+   "h": "a26a87fa22fda6feeb6f2d3fc88339fe7aaeee3c0312247d350314305c049603"
+  },
+  {
+   "p": "bunte-insel/models/autos/police.glb",
+   "s": 80704,
+   "h": "31e4cd052604e8e43f6a2c900987bbfa76df9b8a1de32552acc53f33b9e12b95"
+  },
+  {
+   "p": "bunte-insel/models/autos/taxi.glb",
+   "s": 88888,
+   "h": "d7b1dfecca70cafa8e9666305bf193d7afd202022efbce614747770d3a134985"
+  },
+  {
+   "p": "bunte-insel/models/autos/tractor.glb",
+   "s": 597092,
+   "h": "9aeeeaa51cbc0228c371e180d57621550abd29f2573d205cd88bdf1eab7d653d"
   },
   {
    "p": "bunte-insel/models/deko.bin",
@@ -12293,8 +12353,8 @@
   },
   {
    "p": "guides/bunte-insel.json",
-   "s": 50668,
-   "h": "83a09449f3a2658377e28e73e6f828d4addaa93fcdc6d8ec4d8e98b579cd23b7"
+   "s": 51160,
+   "h": "6018252ad85a66a4c32402589d1ab827b52d4b4edb0a204dd4295fbf3083d247"
   },
   {
    "p": "guides/challenge-show.json",
@@ -20364,7 +20424,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241237,
-   "h": "6c5a5004c4473e02580fceea30189d5c285442e6db970e17ae85158f926f1e26"
+   "h": "acc24278dc4d72dd0f7e86fe44f0a82f001afbf166a36ee811664fc76db469fd"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
