@@ -17,7 +17,7 @@ import { SZENE, szeneLine, type SzeneTyp } from './szene';
 import { GUEST_POOL, stranger } from './flirt';
 import type { GroupGuest } from './gruppe';
 import { DARKROOM, PLACE_THEMES } from './interiors';
-import { NIGHT_S, pairVoices, VIBES, type Vibe } from './liebe';
+import { nightAfter, pairVoices, VIBES, type Vibe } from './liebe';
 import { berufOf, meinBeruf } from './beruf';
 import { tapeAsk, tapeAfter } from './dreh';
 import { keepCondom } from './fanshop';
@@ -138,27 +138,29 @@ function oneNight(g: Game, st: Stranger, o: TalkOpts, bare: boolean, end?: () =>
     if (bare) lines.push({ who: 'Du', color: '#ff4fa3', text: x.hiv || !s.health.prep ? 'Ohne Gummi und ohne PrEP … Wenn du unsicher bist: PEP gibt es bis 72 Stunden danach, und ein Test im Checkpoint schadet nie.' : 'PrEP schützt vor HIV, aber nicht vor allem anderen. In ein paar Tagen mal testen lassen.' });
     g.dialog.say(lines, () => { g.hud.banner(`${starLine(r.stars)} Nacht mit ${st.name}`, `Spaß +${r.fun}${r.rep ? ` · Ruf +${r.rep}` : ''}${s.flags.ons ? ` · Nummer ${s.flags.ons}` : ''}`, 'good', 4200); if (tape) tapeAfter(g, st.name, st.color, st.key, () => end?.()); else end?.(); });
   };
+  let vibe: Vibe = 'zart';
+  const look: Look = { ...(o.look || { body: st.rb || 'Male_Adult_01', rb: st.rb, palette: 'rainbow', skin: 0 }), outfit: 'clothed', style: undefined };   // ohne Szene-Shirt, sonst malt es über die Unterwäsche
+  const all = Object.keys(VIBES) as Vibe[], pref: Vibe | undefined = ({ pup: 'wild', slut: 'wild', bear: 'loeffel', daddy: 'oben', domina: 'oben', kinky: 'oben', twink: 'wild', trans: 'zart' } as Record<string, Vibe>)[o.szene || ''];
   if (dark) {
-    // Darkroom: keine Filmszene, nur Nebel, Herzschlag und Abblende
+    // Darkroom: Szene auf der Liege im roten Nebel (leidenschaft.ts), beide in Unterwäsche; ohne Innenraum wie früher Abblende
+    const room = g.inside;
+    if (room && s.settings.adult) { void room.darkLove(look, st.name, pref || all[hash(st.key) % 4], pairVoices(s, st.pron), () => { g.pass(40); after(false); }); return; }
     const b = night('🖤 Hinten im Darkroom …', tags); nightSounds(4.5, pairVoices(s, st.pron));
     setTimeout(() => { g.pass(40); b.remove(); after(false); }, 4500);
     return;
   }
-  let vibe: Vibe = 'zart';
-  const look: Look = { ...(o.look || { body: st.rb || 'Male_Adult_01', rb: st.rb, palette: 'rainbow', skin: 0 }), outfit: 'clothed', style: undefined };   // ohne Szene-Shirt, sonst malt es über die Unterwäsche
   // vorher fragen: mit dem Handy filmen? (Sextape nur, wenn beide Ja sagen, dreh.ts)
   const go = (tape: boolean) => g.enterHome(() => {
     void g.home!.romance(look, st.name, () => {
-      const b = night(`${tape ? '📹' : '💜'} ${st.name} und du …`, tape ? [...tags, 'Kamera läuft ✔︎'] : tags); nightSounds(NIGHT_S, pairVoices(s, st.pron));
+      const b = night(`${tape ? '📹' : '💜'} ${st.name} und du …`, tape ? [...tags, 'Kamera läuft ✔︎'] : tags); const ns = nightAfter(s.settings.adult, pairVoices(s, st.pron));
       setTimeout(() => {
         g.pass(minutesUntil(s, 8), true); s.flags.wild = s.day;
         const h = g.home!; h.showMess(); void h.morning(look);
         setTimeout(() => { b.remove(); after(true, tape); }, 900);
-      }, NIGHT_S * 1000);
+      }, ns * 1000);
     }, tape ? { mode: 'tape', title: `📹 ${st.name} und du`, vibe } : { vibe });
   });
   // vorher absprechen, wie es laufen soll (liebe.ts VIBES): ändert Lage im Bett, Kamera und Stimmen
-  const all = Object.keys(VIBES) as Vibe[], pref: Vibe | undefined = ({ pup: 'wild', slut: 'wild', bear: 'loeffel', daddy: 'oben', domina: 'oben', kinky: 'oben', twink: 'wild', trans: 'zart' } as Record<string, Vibe>)[o.szene || ''];
   const offer = [...new Set([pref || all[hash(st.key) % 4], all[(hash(st.key) + 1) % 4], all[(hash(st.key) + 2) % 4]])].slice(0, 3);
   g.dialog.say([{ who: st.name, color: st.color, text: `Worauf hast du Lust? Ich hätte da ein paar Ideen … ${VIBES[offer[0]].icon}`, choices: offer.map((v) => ({ label: `${VIBES[v].icon} ${VIBES[v].label}`, sub: VIBES[v].sub, fn: () => { vibe = v; tags.push(`${VIBES[v].icon} ${VIBES[v].label}`); setTimeout(() => g.dialog.say([{ who: st.name, color: st.color, text: VIBES[v].ask }, tapeAsk(g, st.name, st.color, st.key, go)]), 50); } })) }]);
 }
@@ -241,7 +243,7 @@ function groupNight(g: Game, st: Stranger, room: InteriorScene, bare: boolean, e
   const tags = ['Alle volljährig ✔︎', 'Alle wollen ✔︎', bare ? 'Ohne Kondom (alle abgesprochen)' : 'Kondomschale ✔︎', 'Stopp heißt Stopp ✔︎'];
   g.enterHome(() => {
     void g.home!.group(cast, () => {
-      const b = night(`🔥 ${names.join(', ')} und du …`, tags); nightSounds(NIGHT_S, pairVoices(s, 'they'));
+      const b = night(`🔥 ${names.join(', ')} und du …`, tags); const ns = nightAfter(s.settings.adult, pairVoices(s, 'they'));
       setTimeout(() => {
         g.pass(minutesUntil(s, 9), true); s.flags.wild = s.day; s.flags.orgy = (Number(s.flags.orgy) || 0) + 1; if (!bare) keepCondom(s, 3);
         const x = exposure(s, bare, { partners: cast.map((c) => { const m = (c.typ ? SZENE[c.typ].mul : 1); return { status: partnerStatus(c.st.key, s.day, m), mul: m }; }) });
@@ -253,7 +255,7 @@ function groupNight(g: Game, st: Stranger, room: InteriorScene, bare: boolean, e
         const lines: Line[] = [{ who: st.name, color: st.color, text: partySummary(s, st.key, true) }];
         if (bare) lines.push({ who: 'Du', color: '#ff4fa3', text: s.health.prep ? 'PrEP schützt vor HIV. Gegen den Rest hilft ein Test in ein, zwei Wochen im Checkpoint.' : 'Ohne PrEP: Wenn du unsicher bist, gibt es PEP bis 72 Stunden danach im Checkpoint. Und in ein, zwei Wochen ein Test.' });
         g.dialog.say(lines, () => { g.hud.banner('🔥🔥 Legendäre Afterparty', 'Kontakte +40 · Spaß +40 · Ruf +3', 'good', 4200); end?.(); });
-      }, NIGHT_S * 1000);
+      }, ns * 1000);
     });
   });
 }

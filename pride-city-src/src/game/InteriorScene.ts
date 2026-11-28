@@ -4,7 +4,9 @@ import type { GameScene } from '../engine/Engine';
 import { Vector3, HemisphericLight, type FreeCamera, type Scene, type PBRMaterial, type ShadowGenerator, col } from '../engine/bjs';
 import { instance } from '../engine/Assets';
 import { planeZ, ground, box, ring, pbr, glow, canvasTex } from '../engine/geo';
-import { Actor, playerLook, streetLook } from './Actor';
+import { Actor, playerLook, streetLook, type Look } from './Actor';
+import { darkroomScene } from './leidenschaft';
+import type { Vibe } from './liebe';
 import type { Game } from './Game';
 import { hints, toast } from '../ui/ui';
 import { advance, DAY_SEC } from './life';
@@ -257,8 +259,22 @@ if (t.id !== 'darkroom') {     deco('home/pictureframe_large_B', -W / 2 + .06, 1
   }
 
   private showCameo() { if (!this.cameo) return; const on = tarekInside(this.g.save.data); this.cameo.a.root.setEnabled(on); this.cameo.ring.setEnabled(on); return on; }
+  /** Filmszene (Darkroom, leidenschaft.ts): steuert Kamera und Figuren, solange gesetzt */
+  cine: ((dt: number) => void) | null = null;
+  portrait() { return this.g.engine.aspect < 1; }
+  adult() { return !!this.g.save.data.settings.adult; }
+  /** Darkroom-Szene auf der Liege (18+); HUD aus, danach wieder an */
+  darkLove(look: Look, name: string, vibe: Vibe, voices: [number, number], done: () => void) {
+    const g = this.g; g.hud.show(false); g.touch.show(false); g.hud.prompt(null);
+    return darkroomScene(this, look, name, vibe, voices, () => { this.cam.reset(); g.hud.show(true); g.touch.show(true); done(); });
+  }
   update(dt: number, t: number) {
     const g = this.g, inp = g.engine.input, p = this.player.root.position;
+    if (this.cine) {
+      this.cine(dt);
+      if (!g.dialog.open && !g.menuOpen && (inp.pressed('confirm') || inp.pressed('back'))) { inp.consume('confirm'); inp.consume('back'); (document.querySelector('.cine button') as HTMLButtonElement | null)?.click(); }
+      return;
+    }
     this.player.update(dt);
     for (const a of this.folk) if (a.root.isEnabled()) a.update(dt);
     if (this.cameo?.a.root.isEnabled()) this.cameo.a.update(dt);
