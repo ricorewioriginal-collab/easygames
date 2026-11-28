@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "5d9425474ffc",
- "generated": "2026-11-28T19:04:53+00:00",
- "commit": "ca4637ca77c2e3e3da15a679fbf56a0a837c54ae",
+ "version": "5bbc54cd3f4d",
+ "generated": "2026-11-28T19:05:03+00:00",
+ "commit": "4d8147eaa57aac135c92b264ded3ec5176e6d373",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17037,14 +17037,14 @@
    "h": "28e7f85ac4b26a1b9f2070fa6867c073457412414def415e9bd6387e7f3228f8"
   },
   {
+   "p": "riftzone/app/assets/index-119ffefb41.js",
+   "s": 1124445,
+   "h": "119ffefb41bae4a02842fc14e9e4408a6b140eb49a97ec4209d2aaa05ace41df"
+  },
+  {
    "p": "riftzone/app/assets/index-66b51668e4.css",
    "s": 28565,
    "h": "66b51668e4950765600a4bdab5832043ef5a4de84fa16f0f424d62672ca176ba"
-  },
-  {
-   "p": "riftzone/app/assets/index-e3f8f92954.js",
-   "s": 1124445,
-   "h": "e3f8f9295442c019dfd50360bb9977b7e62881f8b4c5d2791878b9ebde9af4be"
   },
   {
    "p": "riftzone/app/assets/music/game.mp3",
@@ -17717,9 +17717,9 @@
    "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
   },
   {
-   "p": "riftzone/app/assets/worker-79b17d8327.js",
-   "s": 117753,
-   "h": "79b17d8327c6febca35c0e863044abd3fad8929219db1b82dd4b5eafc7b9d992"
+   "p": "riftzone/app/assets/worker-81fb13d6b0.js",
+   "s": 123293,
+   "h": "81fb13d6b0ac953e28857dfb3bf3265525581862306f243feef02c7740a02031"
   },
   {
    "p": "riftzone/app/favicon.svg",
@@ -17734,7 +17734,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2084,
-   "h": "499c24a830364508943d9ef356dd45c7f0ea2706854ea0535b3b0fcda45fc69f"
+   "h": "c621091e6316e5bae4fb0822dca5b6305c411eea3089904237fcdbb0d60417ab"
   },
   {
    "p": "riftzone/card.png",
@@ -20364,7 +20364,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241237,
-   "h": "1a3f160f3def46775858a0ef4554b68fd85f8f3156546f01b7214599cbc7974a"
+   "h": "6c5a5004c4473e02580fceea30189d5c285442e6db970e17ae85158f926f1e26"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

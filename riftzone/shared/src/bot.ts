@@ -1,6 +1,7 @@
 // Bot-KI: Absprungziel, Beute, Navigation mit Hindernis-Tastern, Kampf mit Reaktionszeit und Zielfehler,
-// Deckung, Heilen, Bauen unter Beschuss, Wiederbeleben und Zonenwechsel.
-import { BUILD_COST, DT, EYE_HEIGHT, MAP_SIZE, WATER_LEVEL } from './constants';
+// Sichtlinie und Gedächtnis (kein Schießen durch Wände), Deckung suchen, Nachrücken, Flankieren, Granaten,
+// Heilen in Deckung, Bauen unter Beschuss, Wiederbeleben und Zonenwechsel mit Laufen-und-Schießen.
+import { BUILD_COST, DT, EYE_HEIGHT, MAP_SIZE, PLAYER_RADIUS, WATER_LEVEL } from './constants';
 import { AMMO_MAX, DropKind, GRENADE_ID, consumable, weapon } from './items';
 import { Rng, angleDiff, clamp, dist2, wrapAngle } from './math';
 import { POIS } from './mapdef';
@@ -48,7 +49,6 @@ interface Brain {
   yaw: number;
   pitch: number;
   buildCd: number;
-  buildSeq: number;
   jumpCd: number;
   hurtT: number;
   lastHp: number;
@@ -60,6 +60,28 @@ interface Brain {
   noSightT: number;
   wanderT: number;
   harvestT: number;
+  harvestPc: number;
+  /** Sichtlinie zum aktuellen Gegner (alle 3 Ticks geprüft) und zuletzt gesehene Position */
+  los: boolean;
+  seenX: number;
+  seenY: number;
+  seenZ: number;
+  /** Deckungspunkt (gültig bis coverUntil) */
+  coverX: number;
+  coverZ: number;
+  coverUntil: number;
+  coverCd: number;
+  /** Flankier-Seite im Team (+1 rechts, -1 links) */
+  flank: number;
+  crouchT: number;
+  buildT: number;
+  buildRamp: boolean;
+  nadeT: number;
+  nadeCd: number;
+  stuckN: number;
+  progT: number;
+  /** Ziele, an denen der Bot hängen blieb (Gegenstände ≥ 0, Kisten als -(id+1)) */
+  ignore: number[];
 }
 
 const brainsOf = (m: Match): Map<number, Brain> => m.botBrains as Map<number, Brain>;
@@ -111,7 +133,6 @@ function brainFor(m: Match, p: Player): Brain {
       yaw: 0,
       pitch: 0,
       buildCd: 0,
-      buildSeq: 0,
       jumpCd: 0,
       hurtT: 0,
       lastHp: 200,
@@ -123,6 +144,24 @@ function brainFor(m: Match, p: Player): Brain {
       noSightT: 0,
       wanderT: 0,
       harvestT: 0,
+      harvestPc: -1,
+      los: false,
+      seenX: 0,
+      seenY: 0,
+      seenZ: 0,
+      coverX: 0,
+      coverZ: 0,
+      coverUntil: 0,
+      coverCd: 0,
+      flank: p.id % 2 ? 1 : -1,
+      crouchT: 0,
+      buildT: 0,
+      buildRamp: false,
+      nadeT: 0,
+      nadeCd: rng.range(2, 8),
+      stuckN: 0,
+      progT: 0,
+      ignore: [],
     };
     chooseDrop(m, p, b);
     brains.set(p.id, b);
@@ -333,19 +372,42 @@ function stuckCheck(p: Player, b: Brain, inp: PlayerInput, moving: boolean): voi
   }
   if (p.body.mode !== Mode.Ground && p.body.mode !== Mode.Swim) return;
   if (m2(p.body.x, p.body.z, b.lastX, b.lastZ) < 0.12 * 0.12) b.stuckT += DT;
-  else b.stuckT = Math.max(0, b.stuckT - DT * 2);
+  else {
+    b.stuckT = Math.max(0, b.stuckT - DT * 2);
+    // längere freie Strecke: Ausweich-Zähler zurücksetzen
+    if ((b.progT += DT) > 4) b.stuckN = 0;
+  }
   b.lastX = p.body.x;
   b.lastZ = p.body.z;
-  if (b.stuckT > 0.8 && b.jumpCd <= 0) {
+  if (b.stuckT > 0.6 && b.jumpCd <= 0) {
     inp.buttons |= Btn.Jump;
     b.jumpCd = 0.8;
   }
-  if (b.stuckT > 2.2) {
-    const a = b.rng.next() * Math.PI * 2;
-    b.detourX = clamp(p.body.x + Math.cos(a) * 14, 10, MAP_SIZE - 10);
-    b.detourZ = clamp(p.body.z + Math.sin(a) * 14, 10, MAP_SIZE - 10);
-    b.detourT = 1.8;
+  if (b.stuckT > 1.8) {
+    // seitlich zum Ziel ausweichen – abwechselnd links/rechts, jedes Mal weiter und etwas zurück
+    b.stuckN++;
+    b.progT = 0;
+    const toGoal = Math.atan2(-(b.goalX - p.body.x), -(b.goalZ - p.body.z));
+    const side = b.stuckN % 2 ? 1 : -1;
+    const a = toGoal + side * (Math.PI * 0.6 + b.rng.range(-0.3, 0.3));
+    const len = 6 + b.stuckN * 4;
+    b.detourX = clamp(p.body.x - Math.sin(a) * len, 10, MAP_SIZE - 10);
+    b.detourZ = clamp(p.body.z - Math.cos(a) * len, 10, MAP_SIZE - 10);
+    b.detourT = 1.2 + b.stuckN * 0.4;
     b.stuckT = 0;
+    // nach mehreren Versuchen das Ziel aufgeben
+    if (b.stuckN >= 4) {
+      if (b.st === St.Loot) {
+        b.ignore.push(b.goalItem >= 0 ? b.goalItem : -(b.goalPiece + 1));
+        if (b.ignore.length > 12) b.ignore.shift();
+      }
+      if (b.st === St.Loot || b.st === St.Wander) {
+        b.st = St.Wander;
+        b.wanderT = 0;
+        b.thinkCd = 0;
+      }
+      b.stuckN = 0;
+    }
   }
 }
 const m2 = dist2;
@@ -382,6 +444,112 @@ function lookToward(b: Brain, yaw: number, dt: number, rate = 6): void {
   b.pitch += clamp(-0.05 - b.pitch, -maxTurn, maxTurn);
 }
 
+/** Bewegung in Weltrichtung `want`, während der Blick (b.yaw) woanders hin zeigt. */
+function moveRel(b: Brain, want: number, inp: PlayerInput, speed = 1): void {
+  const rel = want - b.yaw;
+  inp.mz = Math.cos(rel) * speed;
+  inp.mx = -Math.sin(rel) * speed;
+}
+
+/** Sichtlinie zum Gegner prüfen (gestaffelt) und letzte bekannte Position merken. */
+function updateSight(m: Match, p: Player, b: Brain, e: Player): void {
+  if ((m.tick + p.id) % 3 === 0) b.los = m.world.lineOfSight(p.body.x, p.body.y + EYE_HEIGHT, p.body.z, e.body.x, e.body.y + 1.3, e.body.z);
+  if (b.los) {
+    b.seenT = m.time;
+    b.seenX = e.body.x;
+    b.seenY = e.body.y;
+    b.seenZ = e.body.z;
+  }
+}
+
+/** Abdrücken, wenn Ziel erfasst; nachladen wenn leer. */
+function tryFire(p: Player, b: Brain, dist: number, err: number, inp: PlayerInput, ads: boolean): void {
+  const w = p.sel > 0 ? weapon(p.slots[p.sel]!.id) : undefined;
+  const sl = p.slots[p.sel];
+  const range = w ? w.range : 3;
+  const canShoot = p.sel > 0 && !!w && !!sl && sl.qty > 0 && p.reloadT <= 0;
+  const tol = 0.07 + 2.2 / Math.max(4, dist);
+  // Rotations-MG: Feuer gehalten lassen, damit es nicht immer wieder neu anläuft
+  if (canShoot && b.reaction <= 0 && err < (w!.spinup ? tol * 2 : tol) && dist < range) inp.buttons |= Btn.Fire;
+  if (p.sel === 0 && dist < 2.5) inp.buttons |= Btn.Fire;
+  if (ads && w && w.model !== 'shotgun' && w.model !== 'double' && w.model !== 'minigun' && dist > 25 && b.skill > 0) inp.buttons |= Btn.Aim;
+  if (sl && w && sl.qty <= 0 && p.ammo[w.ammo]! > 0 && p.reloadT <= 0) inp.actions.push(packAct(Act.Reload));
+}
+
+function grenadeSlot(p: Player): number {
+  for (let s = 1; s < SLOT_COUNT; s++) if (p.slots[s]!.id === GRENADE_ID && p.slots[s]!.qty > 0) return s;
+  return -1;
+}
+
+/** Wurfwinkel für die Granate (22 m/s + 5 m/s nach oben, Schwerkraft 20) auf Entfernung d und Höhe h. */
+function throwPitch(d: number, h: number): number {
+  let best = 0.3,
+    be = Infinity;
+  for (let a = -0.3; a <= 0.95; a += 0.05) {
+    const vh = 22 * Math.cos(a),
+      t = d / vh;
+    if (t > 2.4) continue;
+    const e = Math.abs((22 * Math.sin(a) + 5) * t - 10 * t * t - h);
+    if (e < be) {
+      be = e;
+      best = a;
+    }
+  }
+  return best;
+}
+
+const HARVEST_KINDS = new Set<number>([Kind.Tree, Kind.Rock, Kind.Crate, Kind.Fence, Kind.Car]);
+const COVER_KINDS = new Set<number>([Kind.Tree, Kind.Rock, Kind.Block, Kind.Crate, Kind.Car, Kind.BWall, Kind.Crystal]);
+
+/** Nahe Deckung suchen: Punkt hinter einem Hindernis, von dem aus der Gegner keine Sicht hat. */
+function findCover(m: Match, p: Player, b: Brain, e: Player): boolean {
+  const x = p.body.x,
+    z = p.body.z,
+    R = 14;
+  const cand: [number, number, number][] = [];
+  const myD = Math.hypot(e.body.x - x, e.body.z - z);
+  m.world.query(x - R, z - R, x + R, z + R, (pc) => {
+    if (!pc.alive || !COVER_KINDS.has(pc.kind) || pc.hy < 0.75) return;
+    if (Math.abs(pc.y - pc.hy - p.body.y) > 1.5) return;
+    let ex = pc.x - e.body.x,
+      ez = pc.z - e.body.z;
+    const l = Math.hypot(ex, ez) || 1;
+    ex /= l;
+    ez /= l;
+    const r = Math.abs(ex) * pc.hx + Math.abs(ez) * pc.hz + PLAYER_RADIUS + 0.45;
+    const cx = pc.x + ex * r,
+      cz = pc.z + ez * r;
+    const d = Math.hypot(cx - x, cz - z);
+    if (d > R) return;
+    // lieber nicht auf den Gegner zulaufen
+    const toward = Math.max(0, myD - Math.hypot(e.body.x - cx, e.body.z - cz));
+    cand.push([d + toward * 1.5, cx, cz]);
+  });
+  cand.sort((a, c) => a[0] - c[0]);
+  for (let i = 0; i < Math.min(3, cand.length); i++) {
+    const [, cx, cz] = cand[i]!;
+    if (m.world.lineOfSight(cx, p.body.y + 1.3, cz, e.body.x, e.body.y + 1.3, e.body.z)) continue;
+    b.coverX = cx;
+    b.coverZ = cz;
+    b.coverUntil = m.time + 5;
+    return true;
+  }
+  return false;
+}
+
+/** Zone: draußen oder muss jetzt los? */
+function zoneDanger(m: Match, p: Player): { out: boolean; urgent: boolean; dNext: number } {
+  const z = m.zone;
+  if (m.phase !== Phase.Play) return { out: false, urgent: false, dNext: 0 };
+  const x = p.body.x,
+    zz = p.body.z;
+  const out = Math.hypot(x - z.cx, zz - z.cz) > z.r - 8;
+  const dNext = Math.hypot(x - z.tx, zz - z.tz) - z.tr * 0.8;
+  // Laufzeit bis in den nächsten Kreis plus Puffer
+  const urgent = dNext > 0 && (z.shrinking || z.timer < dNext / 5 + 20);
+  return { out, urgent, dNext };
+}
+
 /** Erzeugt die Eingabe eines Bots für diesen Tick. */
 export function botThink(m: Match, p: Player): PlayerInput {
   const b = brainFor(m, p);
@@ -390,6 +558,9 @@ export function botThink(m: Match, p: Player): PlayerInput {
   b.jumpCd -= DT;
   b.buildCd -= DT;
   b.interactCd -= DT;
+  b.coverCd -= DT;
+  b.nadeCd -= DT;
+  b.crouchT -= DT;
   // Schaden bemerkt?
   const hpNow = p.hp + p.shield;
   if (hpNow < b.lastHp - 0.5) b.hurtT = 2.5;
@@ -445,11 +616,32 @@ export function botThink(m: Match, p: Player): PlayerInput {
         b.errPitch = b.rng.range(-e0 * 0.5, e0 * 0.5);
       }
       enemy = vis;
+      b.los = true;
       b.seenT = m.time;
+      b.seenX = vis.body.x;
+      b.seenY = vis.body.y;
+      b.seenZ = vis.body.z;
       b.noSightT = 0;
     } else if (enemy && m.time - b.seenT > 4) {
       b.enemy = -1;
       enemy = undefined;
+    }
+    // Von unsichtbarem Gegner getroffen: Richtung grob merken und reagieren (wie ein Mensch, der Treffer und Leuchtspur sieht)
+    if (!vis && b.hurtT > 2 && p.lastAttacker >= 0 && p.lastAttackerT > m.time - 1) {
+      const a = m.byId.get(p.lastAttacker);
+      if (a && a.alive && a.team !== p.team && a !== enemy && dist2(a.body.x, a.body.z, p.body.x, p.body.z) < 250 * 250) {
+        b.enemy = a.id;
+        enemy = a;
+        b.los = false;
+        b.reaction = SKILL.react[b.skill]! * b.rng.range(1.2, 1.8);
+        const e0 = SKILL.err0[b.skill]! * 1.5;
+        b.errYaw = b.rng.range(-e0, e0);
+        b.errPitch = b.rng.range(-e0 * 0.5, e0 * 0.5);
+        b.seenT = m.time;
+        b.seenX = a.body.x + b.rng.range(-4, 4);
+        b.seenY = a.body.y;
+        b.seenZ = a.body.z + b.rng.range(-4, 4);
+      }
     }
     decide(m, p, b, enemy ?? null);
   }
@@ -466,6 +658,9 @@ export function botThink(m: Match, p: Player): PlayerInput {
     return inp;
   }
 
+  if (enemy) updateSight(m, p, b, enemy);
+  else b.los = false;
+
   switch (b.st) {
     case St.Fight:
       if (enemy) fight(m, p, b, enemy, inp);
@@ -477,9 +672,26 @@ export function botThink(m: Match, p: Player): PlayerInput {
         b.st = St.Wander;
         break;
       }
+      // Gegner taucht auf: Heilen abbrechen und kämpfen
+      if (enemy && b.los && weaponCount(p) > 0) {
+        b.st = St.Fight;
+        fight(m, p, b, enemy, inp);
+        break;
+      }
+      // erst in Deckung gehen, wenn ein Gegner in der Nähe war
+      if (b.coverUntil > m.time && Math.hypot(b.coverX - body.x, b.coverZ - body.z) > 1) {
+        const want = steer(m, p, b, b.coverX, b.coverZ, inp);
+        lookToward(b, want, DT, 10);
+        inp.mz = 1;
+        inp.buttons |= Btn.Sprint;
+        stuckCheck(p, b, inp, true);
+        break;
+      }
       if (p.sel !== hs) inp.actions.push(packAct(Act.Slot, hs));
       else inp.buttons |= Btn.Fire;
-      // In Deckung: leicht bewegen erlaubt nicht – stehen bleiben
+      b.wantSlot = -1;
+      inp.buttons |= Btn.Crouch;
+      if (enemy) lookToward(b, Math.atan2(-(b.seenX - body.x), -(b.seenZ - body.z)), DT, 6);
       inp.yaw = b.yaw;
       break;
     }
@@ -499,7 +711,7 @@ export function botThink(m: Match, p: Player): PlayerInput {
       break;
     }
     default:
-      move(m, p, b, inp);
+      move(m, p, b, inp, enemy ?? null);
       break;
   }
   inp.yaw = b.yaw;
@@ -523,10 +735,36 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
   }
   const armed = weaponCount(p) > 0;
   const enemyDist = enemy ? Math.hypot(enemy.body.x - body.x, enemy.body.z - body.z) : Infinity;
+  const hpS = p.hp + p.shield;
+  const hs = healSlot(p);
+  // Zone geht vor (gekämpft wird unterwegs weiter – Laufen und Schießen)
+  const zd = zoneDanger(m, p);
+  const z = m.zone;
+  if (zd.out || (zd.urgent && (!enemy || zd.dNext > 25))) {
+    b.st = St.Rotate;
+    if (b.goalItem !== -99 || Math.hypot(b.goalX - z.tx, b.goalZ - z.tz) > z.tr * 0.85) {
+      // Punkt im nächsten Kreis auf der eigenen Seite (kürzester Weg), etwas gestreut
+      const a = Math.atan2(body.z - z.tz, body.x - z.tx) + b.rng.range(-0.7, 0.7);
+      const rr = z.tr * b.rng.range(0.25, 0.6);
+      b.goalX = clamp(z.tx + Math.cos(a) * rr, 20, MAP_SIZE - 20);
+      b.goalZ = clamp(z.tz + Math.sin(a) * rr, 20, MAP_SIZE - 20);
+      b.goalItem = -99;
+    }
+    return;
+  }
   if (enemy && (armed || (enemyDist < 3.5 && b.hurtT > 0))) {
-    const lowHp = p.hp + p.shield < 45;
-    if (lowHp && healSlot(p) >= 0 && b.rng.chance(0.5) && Math.hypot(enemy.body.x - body.x, enemy.body.z - body.z) > 20) {
-      // Rückzug in Deckung
+    // Gegner außer Sicht und angeschlagen: in Deckung heilen
+    if (hs >= 0 && !b.los && m.time - b.seenT > 1.2 && (p.hp < 60 || hpS < 90)) {
+      if (b.coverUntil < m.time) findCover(m, p, b, enemy);
+      b.st = St.Heal;
+      return;
+    }
+    if (hpS < 45 && hs >= 0 && b.rng.chance(0.5) && enemyDist > 20) {
+      // Rückzug: Deckung, sonst weg vom Gegner
+      if (findCover(m, p, b, enemy)) {
+        b.st = St.Heal;
+        return;
+      }
       b.st = St.Rotate;
       b.coverT = 3;
       const ax = body.x - enemy.body.x,
@@ -534,6 +772,7 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
       const l = Math.hypot(ax, az) || 1;
       b.goalX = body.x + (ax / l) * 22;
       b.goalZ = body.z + (az / l) * 22;
+      b.goalItem = -1;
       return;
     }
     b.st = St.Fight;
@@ -541,27 +780,9 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
   }
   b.wantSlot = -1;
   // Heilen wenn sicher
-  if (m.time - b.seenT > 2.5 && b.hurtT <= 0 && healSlot(p) >= 0 && (p.hp < 80 || p.shield < 50)) {
+  if (m.time - b.seenT > 2.5 && b.hurtT <= 0 && hs >= 0 && (p.hp < 80 || p.shield < 50)) {
     b.st = St.Heal;
     return;
-  }
-  // Zone
-  const z = m.zone;
-  if (m.phase === Phase.Play) {
-    const outNow = Math.hypot(body.x - z.cx, body.z - z.cz) > z.r - 15;
-    const urgent = z.shrinking || z.timer < 25;
-    const outNext = Math.hypot(body.x - z.tx, body.z - z.tz) > z.tr * 0.85;
-    if (outNow || (urgent && outNext)) {
-      b.st = St.Rotate;
-      const a = b.rng.next() * Math.PI * 2;
-      const rr = z.tr * 0.5 * b.rng.next();
-      if (b.goalItem !== -99 || Math.hypot(b.goalX - z.tx, b.goalZ - z.tz) > z.tr) {
-        b.goalX = z.tx + Math.cos(a) * rr;
-        b.goalZ = z.tz + Math.sin(a) * rr;
-        b.goalItem = -99;
-      }
-      return;
-    }
   }
   // Beute suchen
   let best = -1,
@@ -571,7 +792,7 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
     const d2 = dist2(it.x, it.z, body.x, body.z);
     if (d2 > 50 * 50 || Math.abs(it.y - body.y) > 12) continue;
     const w = wants(p, it.kind, it.item, it.rarity);
-    if (w <= 0) continue;
+    if (w <= 0 || b.ignore.includes(it.id)) continue;
     const sc = w / (8 + Math.sqrt(d2));
     if (sc > bs) {
       bs = sc;
@@ -583,7 +804,7 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
     cd = 40 * 40;
   if (weaponCount(p) < 3 || healSlot(p) < 0) {
     m.world.query(body.x - 40, body.z - 40, body.x + 40, body.z + 40, (pc) => {
-      if (pc.kind !== Kind.Chest || pc.state !== 0 || !pc.alive) return;
+      if (pc.kind !== Kind.Chest || pc.state !== 0 || !pc.alive || b.ignore.includes(-(pc.id + 1))) return;
       const d2 = dist2(pc.x, pc.z, body.x, body.z);
       if (d2 < cd && Math.abs(pc.y - body.y) < 10) {
         cd = d2;
@@ -637,7 +858,7 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
   }
 }
 
-function move(m: Match, p: Player, b: Brain, inp: PlayerInput): void {
+function move(m: Match, p: Player, b: Brain, inp: PlayerInput, enemy: Player | null): void {
   const body = p.body;
   b.wanderT -= DT;
   if (b.coverT > 0) b.coverT -= DT;
@@ -674,25 +895,57 @@ function move(m: Match, p: Player, b: Brain, inp: PlayerInput): void {
     lookToward(b, Math.atan2(-(b.goalX - body.x), -(b.goalZ - body.z)), DT, 8);
     return;
   }
-  // Holz sammeln, wenn wenig Material (nur Bau-Modus)
-  if (m.cfg.build && b.skill > 0 && p.mats[0]! < 40 && b.st === St.Wander && b.harvestT <= 0) {
-    let tree = -1;
-    m.world.query(body.x - 4, body.z - 4, body.x + 4, body.z + 4, (pc) => {
-      if (pc.kind === Kind.Tree && pc.alive) tree = pc.id;
+  // Material sammeln, wenn wenig da ist (nur Bau-Modus, nicht kurz nach Feindkontakt)
+  const mats = p.mats[0]! + p.mats[1]! + p.mats[2]!;
+  if (b.harvestPc < 0 && m.cfg.build && b.skill > 0 && mats < 60 && (b.st === St.Wander || b.st === St.Loot) && b.harvestT <= 0 && m.time - b.seenT > 8) {
+    let best = -1,
+      bd = 14 * 14;
+    m.world.query(body.x - 14, body.z - 14, body.x + 14, body.z + 14, (pc) => {
+      if (!HARVEST_KINDS.has(pc.kind) || !pc.alive || !pc.destructible || pc.hp < 40 || pc.team >= 0) return;
+      if (Math.abs(pc.y - pc.hy - body.y) > 1.5) return;
+      const d2 = dist2(pc.x, pc.z, body.x, body.z);
+      if (d2 < bd) {
+        bd = d2;
+        best = pc.id;
+      }
     });
-    if (tree >= 0) {
-      const pc = m.world.pieces[tree]!;
+    b.harvestPc = best;
+    b.harvestT = best >= 0 ? 12 : 4;
+  }
+  if (b.harvestPc >= 0) {
+    const pc = m.world.pieces[b.harvestPc];
+    if (!pc || !pc.alive || pc.hp < 40 || (b.st !== St.Wander && b.st !== St.Loot) || b.harvestT <= 0 || mats >= 150) {
+      b.harvestPc = -1;
+      b.harvestT = 5;
+    } else {
+      b.harvestT -= DT;
       b.wantSlot = 0;
+      const hd = Math.hypot(pc.x - body.x, pc.z - body.z);
       lookToward(b, Math.atan2(-(pc.x - body.x), -(pc.z - body.z)), DT, 10);
-      if (Math.hypot(pc.x - body.x, pc.z - body.z) > 1.8) inp.mz = 1;
-      else if (p.sel === 0) inp.buttons |= Btn.Fire;
-      if (pc.hp < 40) b.harvestT = 6;
+      b.pitch = clamp(Math.atan2(Math.min(pc.y, body.y + EYE_HEIGHT) - (body.y + EYE_HEIGHT), Math.max(1, hd)), -0.6, 0.1);
+      if (hd > Math.max(pc.hx, pc.hz) + 1.3) {
+        inp.mz = 1;
+        stuckCheck(p, b, inp, true);
+      } else if (p.sel === 0) inp.buttons |= Btn.Fire;
       return;
     }
   }
   b.harvestT -= DT;
   if (d > 1.2) {
     const want = steer(m, p, b, b.goalX, b.goalZ, inp);
+    const ed = enemy ? Math.hypot(enemy.body.x - body.x, enemy.body.z - body.z) : Infinity;
+    const inStorm = Math.hypot(body.x - m.zone.cx, body.z - m.zone.cz) > m.zone.r;
+    if (enemy && b.los && b.st === St.Rotate && ed < (inStorm ? 12 : 35)) {
+      // Laufen und Schießen: Blick zum Gegner, Bewegung weiter Richtung Ziel (im Sturm nur bei sehr nahem Gegner)
+      const s = bestWeaponSlot(p, ed);
+      if (s >= 0) b.wantSlot = s;
+      b.reaction -= DT;
+      const err = aimAt(p, b, enemy, DT, false);
+      tryFire(p, b, ed, err, inp, false);
+      moveRel(b, want, inp);
+      stuckCheck(p, b, inp, true);
+      return;
+    }
     lookToward(b, want, DT);
     inp.mz = 1;
     // Sprinten über weite Strecken, im Wasser oder auf Rückzug
@@ -709,59 +962,128 @@ function fight(m: Match, p: Player, b: Brain, e: Player, inp: PlayerInput): void
     dz = e.body.z - body.z;
   const dist = Math.hypot(dx, dz);
   const slot = bestWeaponSlot(p, dist);
-  if (p.build && b.buildSeq === 0) inp.actions.push(packAct(Act.BuildToggle));
-  if (slot >= 0) b.wantSlot = slot;
-  else b.wantSlot = 0;
+  if (p.build && b.buildT <= 0) inp.actions.push(packAct(Act.BuildToggle));
+  b.wantSlot = slot >= 0 ? slot : 0;
   const w = p.sel > 0 ? weapon(p.slots[p.sel]!.id) : undefined;
+  const sl = p.slots[p.sel];
+  const hpS = p.hp + p.shield;
+  const since = m.time - b.seenT;
 
-  // Bauen unter Beschuss: Wand (und ggf. Rampe) zwischen sich und Gegner
-  if (m.cfg.build && b.hurtT > 1.5 && b.buildCd <= 0 && p.mats.some((x) => x >= BUILD_COST) && b.rng.chance(SKILL.buildChance[b.skill]! * 0.25)) {
-    b.buildSeq = b.skill >= 2 ? 3 : 2;
+  // Bauen unter Beschuss: Wand (Profis zusätzlich Rampe) zwischen sich und Gegner
+  const matOk = p.mats.some((x) => x >= BUILD_COST * 2);
+  if (m.cfg.build && b.buildT <= 0 && b.buildCd <= 0 && b.hurtT > 1.5 && dist > 5 && matOk && b.rng.chance(SKILL.buildChance[b.skill]! * 0.25)) {
+    b.buildRamp = b.skill >= 2 && p.mats.some((x) => x >= BUILD_COST * 3);
+    b.buildT = b.buildRamp ? 12 : 6;
     b.buildCd = 3.5;
   }
-  if (b.buildSeq > 0) {
-    // Blick zum Gegner (waagrecht), Wand setzen, dann ggf. Rampe
+  if (b.buildT > 0) {
+    b.buildT--;
+    b.wantSlot = -1;
     lookToward(b, Math.atan2(-dx, -dz), DT, 20);
     b.pitch = 0;
-    if (b.buildSeq === 3 || b.buildSeq === 2) {
-      inp.actions.push(packAct(Act.BuildPiece, 0));
-      inp.buttons |= Btn.Fire;
-      b.buildSeq = b.buildSeq === 3 ? 1 : 0;
-      if (b.buildSeq === 0) inp.actions.push(packAct(Act.BuildToggle));
-    } else if (b.buildSeq === 1) {
-      inp.actions.push(packAct(Act.BuildPiece, 2));
-      inp.buttons |= Btn.Fire;
-      inp.mz = 1;
-      b.buildSeq = 0;
-      inp.actions.push(packAct(Act.BuildToggle));
+    if (b.buildT === 0) {
+      if (p.build) inp.actions.push(packAct(Act.BuildToggle));
+      return;
     }
+    const ramp = b.buildRamp && b.buildT < 6;
+    inp.actions.push(packAct(Act.BuildPiece, ramp ? 2 : 0));
+    inp.buttons |= Btn.Fire;
+    if (ramp) inp.mz = 1;
+    return;
+  }
+
+  // Granate auf Gegner hinter Deckung (oder in Deckung) werfen
+  const ns = grenadeSlot(p);
+  if (b.nadeT <= 0 && ns >= 0 && b.nadeCd <= 0 && b.skill > 0 && since < 2.5 && dist > 9 && dist < 32 && (!b.los || e.body.mode === Mode.Downed) && b.rng.chance(0.04 * b.skill)) b.nadeT = 1.2;
+  if (b.nadeT > 0) {
+    b.nadeT -= DT;
+    if (ns < 0) b.nadeT = 0;
+    else {
+      b.wantSlot = ns;
+      const gx = b.seenX - body.x,
+        gz = b.seenZ - body.z;
+      const want = Math.atan2(-gx, -gz);
+      lookToward(b, want, DT, SKILL.turn[b.skill]!);
+      b.pitch = throwPitch(Math.hypot(gx, gz), b.seenY + 0.3 - (body.y + EYE_HEIGHT));
+      if (p.sel === ns && p.fireCd <= 0 && Math.abs(angleDiff(b.yaw, want)) < 0.08) {
+        inp.buttons |= Btn.Fire;
+        b.nadeT = 0;
+        b.nadeCd = b.rng.range(7, 12);
+      }
+      return;
+    }
+  }
+
+  if (!b.los) {
+    // Keine Sicht: nicht in die Wand ballern. Blick auf letzte Position, nachladen, nachrücken oder halten.
+    const gx = b.seenX - body.x,
+      gz = b.seenZ - body.z;
+    const gd = Math.hypot(gx, gz);
+    lookToward(b, Math.atan2(-gx, -gz), DT, SKILL.turn[b.skill]!);
+    b.pitch += clamp(Math.atan2(b.seenY - body.y, Math.max(2, gd)) - b.pitch, -0.1, 0.1);
+    // kurzes Nachfeuern direkt nach Sichtverlust (Unterdrückung), mehr nicht
+    if (since < 0.3 && w && sl && sl.qty > 0 && p.reloadT <= 0 && b.reaction <= 0 && dist < w.range) inp.buttons |= Btn.Fire;
+    if (w && sl && sl.qty < w.mag * 0.5 && p.ammo[w.ammo]! > 0 && p.reloadT <= 0) inp.actions.push(packAct(Act.Reload));
+    const bold = hpS >= 120 || (b.skill >= 2 && hpS >= 80);
+    if (bold && p.reloadT <= 0 && since > 0.8 && gd > 3) {
+      const want = steer(m, p, b, b.seenX, b.seenZ, inp);
+      moveRel(b, want, inp);
+      if (gd > 20 && b.skill > 0) {
+        lookToward(b, want, DT, 8);
+        inp.mz = 1;
+        inp.mx = 0;
+        inp.buttons |= Btn.Sprint;
+      }
+      stuckCheck(p, b, inp, true);
+    } else if (b.coverUntil > m.time && Math.hypot(b.coverX - body.x, b.coverZ - body.z) > 1) {
+      moveRel(b, steer(m, p, b, b.coverX, b.coverZ, inp), inp);
+      stuckCheck(p, b, inp, true);
+    } else if (b.skill > 0) inp.buttons |= Btn.Crouch;
     return;
   }
 
   const head = b.skill >= 2 && dist < 40 && b.rng.chance(0.3);
   const err = aimAt(p, b, e, DT, head);
   b.reaction -= DT;
-  const range = w ? w.range : 3;
-  const sl = p.slots[p.sel];
-  const canShoot = p.sel > 0 && !!w && !!sl && sl.qty > 0 && p.reloadT <= 0;
-  const tol = 0.07 + 2.2 / Math.max(4, dist);
-  if (canShoot && b.reaction <= 0 && err < tol && dist < range) inp.buttons |= Btn.Fire;
-  if (p.sel === 0 && dist < 2.5) inp.buttons |= Btn.Fire;
-  if (w && w.model !== 'shotgun' && w.model !== 'double' && w.model !== 'minigun' && dist > 25 && b.skill > 0) inp.buttons |= Btn.Aim;
-  if (sl && w && sl.qty <= 0 && p.ammo[w.ammo]! > 0 && p.reloadT <= 0) inp.actions.push(packAct(Act.Reload));
+  tryFire(p, b, dist, err, inp, true);
 
-  // Bewegung: seitlich ausweichen, Abstand passend zur Waffe
+  // Deckung beim Nachladen oder wenn angeschlagen (nicht im Nahkampf)
+  const reloading = p.reloadT > 0 || (!!sl && !!w && sl.qty <= 0);
+  if (dist > 14 && b.skill > 0 && (reloading || (b.hurtT > 0 && hpS < 110)) && b.coverUntil < m.time && b.coverCd <= 0) {
+    b.coverCd = 1.5;
+    findCover(m, p, b, e);
+  }
+  if (b.coverUntil > m.time) {
+    const cd = Math.hypot(b.coverX - body.x, b.coverZ - body.z);
+    if (!reloading && b.hurtT <= 0) b.coverUntil = 0;
+    else if (cd > 0.8) {
+      moveRel(b, steer(m, p, b, b.coverX, b.coverZ, inp), inp);
+      stuckCheck(p, b, inp, true);
+      return;
+    } else {
+      inp.buttons |= Btn.Crouch;
+      return;
+    }
+  }
+
+  // Bewegung: seitlich ausweichen, im Team flankieren, Abstand passend zur Waffe
   b.strafeT -= DT;
   if (b.strafeT <= 0) {
     b.strafe = b.rng.chance(0.5) ? 1 : -1;
-    b.strafeT = b.rng.range(0.5, 1.4);
+    b.strafeT = b.rng.range(0.4, 1.3);
   }
-  const ideal = !w ? 1.5 : w.model === 'shotgun' || w.model === 'double' ? 6 : w.model === 'smg' || w.model === 'mpistol' ? 12 : w.model === 'sniper' || w.model === 'crossbow' ? 90 : w.model === 'dmr' ? 60 : 30;
-  inp.mx = b.strafe * (b.skill === 0 ? 0.5 : 1);
+  const ideal = !w ? 1.5 : w.model === 'shotgun' || w.model === 'double' ? 6 : w.model === 'smg' || w.model === 'mpistol' ? 12 : w.model === 'sniper' || w.model === 'crossbow' ? 90 : w.model === 'dmr' ? 60 : w.model === 'launcher' || w.model === 'gl' ? 35 : 30;
+  const team = m.cfg.teamSize > 1 && b.skill > 0;
+  inp.mx = clamp(b.strafe * (b.skill === 0 ? 0.5 : team ? 0.6 : 1) + (team ? b.flank * 0.55 : 0), -1, 1);
   inp.mz = dist > ideal * 1.4 ? 1 : dist < ideal * 0.6 ? -0.8 : 0;
-  // Hindernis voraus: ausweichen
+  // auf Distanz: hinknien und ruhig schießen (weniger Streuung), statt zu tänzeln
+  if (b.skill > 0 && dist > 45 && inp.mz === 0 && b.crouchT <= 0 && b.rng.chance(0.02)) b.crouchT = b.rng.range(1, 2.5);
+  if (b.crouchT > 0) {
+    inp.buttons |= Btn.Crouch;
+    inp.mx *= 0.3;
+  }
   stuckCheck(p, b, inp, Math.abs(inp.mz) > 0 || Math.abs(inp.mx) > 0);
-  if (b.skill >= 1 && b.jumpCd <= 0 && b.rng.chance(b.skill === 2 ? 0.02 : 0.006)) {
+  if (b.skill >= 1 && b.jumpCd <= 0 && dist < 30 && b.rng.chance(b.skill === 2 ? 0.02 : 0.006)) {
     inp.buttons |= Btn.Jump;
     b.jumpCd = 1.2;
   }
