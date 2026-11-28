@@ -7,6 +7,7 @@ Für Figuren, Natur und Oberflächen nutzt RIFTZONE freie Assets (alle in `clien
 | Was | Datei(en) | Herkunft | Lizenz |
 | --- | --- | --- | --- |
 | Spielfiguren (zwei Grundkörper, 22 Bewegungen), Kleidung/Haut/Frisuren zur Laufzeit | `assets/figuren/mann.glb`, `frau.glb`, `anim.glb`, Baukasten `../figuren/figuren.js` | Quaternius – „Universal Base Characters“, „Universal Animation Library 1/2“ (https://quaternius.com) | CC0 1.0 |
+| Realistische Spielfiguren (12 Outfits: Soldaten, Feuerwehr, Polizei, Piloten, Security, Bau) | `assets/figuren/rb/*.glb` | Microsoft Rocketbox Avatar Library – https://github.com/microsoft/Microsoft-Rocketbox (umgebaut auf das Quaternius-Skelett, `tools/riftzone-figuren/`) | MIT (`assets/figuren/rb/LICENSE.md`) |
 | Laubbäume, Tannen, Busch, Felsen | `assets/nature.glb` (`laub1`, `laub3`, `tanne1`, `tanne2`, `busch1`, `fels1`) | Poly Haven – island_tree_02, island_tree_03, fir_sapling_medium, shrub_01, boulder_01 (https://polyhaven.com), aufbereitet mit `tools/make-zotik-polyhaven.mjs` | CC0 1.0 |
 | Palme | `assets/nature.glb` (`palme1`) | „Realistic Palm Tree 4 Free“ von **Next Spring** – https://sketchfab.com/3d-models/realistic-palm-tree-4-free-917c18d6b2d04d33950dea6e20bc074f (vereinfacht) | CC BY 4.0 |
 | Kaktus | `assets/nature.glb` (`kaktus1`) | „Realistic HD Saguaro cactus (28/30)“ von **PlantCatalog** – https://sketchfab.com/3d-models/386db8a965c443c390b91e2cc2528c7c (vereinfacht) | CC BY 4.0 |

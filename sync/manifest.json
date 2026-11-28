@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "8b98843e3281",
- "generated": "2026-11-28T17:03:07+00:00",
- "commit": "c0263f8358ec2d37c87c26953901f0b563e0cd34",
+ "version": "8ba8a652e053",
+ "generated": "2026-11-28T18:03:45+01:00",
+ "commit": "ba13b0e0888864575988d74b960e157eb62945ec",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -16427,6 +16427,66 @@
    "h": "9dfc5ef3411422c48339b5def22673a3411e0f3a808741c53e0eaaa4ed4a71cf"
   },
   {
+   "p": "riftzone/app/assets/figuren/rb/construction_male1.glb",
+   "s": 838584,
+   "h": "d52e9606f805f22551fee452c83a5daee6f9e74cc170df8ade62fa1ace3d1b1e"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/fire_male1.glb",
+   "s": 485352,
+   "h": "97ed83fc31c741d938ba4c8fdae9ec8cec924d824f826403516e91564c2e08de"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/military_female1.glb",
+   "s": 966112,
+   "h": "07583db8ee60db16e25f0dae82fba2d84d4edc74407a7be9def72630c0c4e4ee"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/military_female2.glb",
+   "s": 955832,
+   "h": "823e6237c16f52f9576c625ff0f631a1d57194fd4454c85321a42830d3b9d1ae"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/military_male1.glb",
+   "s": 1017924,
+   "h": "4570579b0ccb384be9202eb8a3a16465d8bcc684ec6de946e4d8336706ff2d33"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/military_male2.glb",
+   "s": 640796,
+   "h": "9f0a1b0ae4abe76bd630c4be082a68000e685f57c199e7c9cbfd3f9da571ecf3"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/pilot_female1.glb",
+   "s": 381256,
+   "h": "608ade6639578999329d021a46ca0c8c913a90c8fbb631f659728c80c1df58bf"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/pilot_male1.glb",
+   "s": 313932,
+   "h": "830b56158adc4a0faa636b385756dd11ef90315040c3e63308e72c4a03e6f782"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/police_female1.glb",
+   "s": 1064876,
+   "h": "7b5c0bba01ba437344a6776511c2b309896667b9611ef424d4a29e6e5a5d0deb"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/police_male1.glb",
+   "s": 515268,
+   "h": "b177de157585308271cac826bcb93c345fd2d60118e4fa6549e4266b8985cf69"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/security_female1.glb",
+   "s": 506688,
+   "h": "aba1e83756d08ca84e3b30c9d0e4ebdd9836272b2808f466937440ad84b73693"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/rb/security_male1.glb",
+   "s": 535508,
+   "h": "4365e347d3a04453d50b48d4df7a228be14403cbbe2bea5851d71339668c03d7"
+  },
+  {
    "p": "riftzone/app/assets/fonts/OFL.txt",
    "s": 5424,
    "h": "0defe4807af026ba4e576d25f0ec6a40a6890e4ed749e953ac53b8af479d666b"
@@ -16447,9 +16507,9 @@
    "h": "28e7f85ac4b26a1b9f2070fa6867c073457412414def415e9bd6387e7f3228f8"
   },
   {
-   "p": "riftzone/app/assets/index-1c60286334.js",
-   "s": 1106811,
-   "h": "1c6028633499ebf6b619ddef2a2a8d0ec9d7038128ae5a6aaec8ca4d2526f4c6"
+   "p": "riftzone/app/assets/index-0c03e85047.js",
+   "s": 1108993,
+   "h": "0c03e85047cb405f8241f50ffa1bc41ea4c088cbf2fff89aaa2bd0d04389d0af"
   },
   {
    "p": "riftzone/app/assets/index-bd9b589729.css",
@@ -16639,7 +16699,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2084,
-   "h": "a73793a8a3281188eeb07a9838b260d2bae5d9f77298973e6fd78deefd9522c0"
+   "h": "25bb85436a009fe874453295de2e0698462af971422fc2d9e39da6be3f23c962"
   },
   {
    "p": "riftzone/card.png",
@@ -16690,6 +16750,66 @@
    "p": "riftzone/client/public/assets/figuren/mann.glb",
    "s": 441968,
    "h": "9dfc5ef3411422c48339b5def22673a3411e0f3a808741c53e0eaaa4ed4a71cf"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/construction_male1.glb",
+   "s": 838584,
+   "h": "d52e9606f805f22551fee452c83a5daee6f9e74cc170df8ade62fa1ace3d1b1e"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/fire_male1.glb",
+   "s": 485352,
+   "h": "97ed83fc31c741d938ba4c8fdae9ec8cec924d824f826403516e91564c2e08de"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/military_female1.glb",
+   "s": 966112,
+   "h": "07583db8ee60db16e25f0dae82fba2d84d4edc74407a7be9def72630c0c4e4ee"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/military_female2.glb",
+   "s": 955832,
+   "h": "823e6237c16f52f9576c625ff0f631a1d57194fd4454c85321a42830d3b9d1ae"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/military_male1.glb",
+   "s": 1017924,
+   "h": "4570579b0ccb384be9202eb8a3a16465d8bcc684ec6de946e4d8336706ff2d33"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/military_male2.glb",
+   "s": 640796,
+   "h": "9f0a1b0ae4abe76bd630c4be082a68000e685f57c199e7c9cbfd3f9da571ecf3"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/pilot_female1.glb",
+   "s": 381256,
+   "h": "608ade6639578999329d021a46ca0c8c913a90c8fbb631f659728c80c1df58bf"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/pilot_male1.glb",
+   "s": 313932,
+   "h": "830b56158adc4a0faa636b385756dd11ef90315040c3e63308e72c4a03e6f782"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/police_female1.glb",
+   "s": 1064876,
+   "h": "7b5c0bba01ba437344a6776511c2b309896667b9611ef424d4a29e6e5a5d0deb"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/police_male1.glb",
+   "s": 515268,
+   "h": "b177de157585308271cac826bcb93c345fd2d60118e4fa6549e4266b8985cf69"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/security_female1.glb",
+   "s": 506688,
+   "h": "aba1e83756d08ca84e3b30c9d0e4ebdd9836272b2808f466937440ad84b73693"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/rb/security_male1.glb",
+   "s": 535508,
+   "h": "4365e347d3a04453d50b48d4df7a228be14403cbbe2bea5851d71339668c03d7"
   },
   {
    "p": "riftzone/client/public/assets/fonts/OFL.txt",
@@ -18644,7 +18764,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241237,
-   "h": "73d4451509ae3892afba4680b12e772fbdc1608590fddb0b1da1626c176fd7ed"
+   "h": "83736d5d01b9755048e2cd2dd68c4bdededebb3882a07dc9abeb7b9a6368f2d9"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
