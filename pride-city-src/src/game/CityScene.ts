@@ -15,9 +15,9 @@ import { pcEvents } from './hooks';
 import { NPCS, CHAPTERS, goal, talk, poi as storyPoi, marks, hidden, storyTick, chapterLabel, type NpcDef, type StoryCtx } from './story';
 import type { Game } from './Game';
 import { radio, STATIONS, stationOf } from '../engine/Radio';
-import { radioMenu } from './radioui';
+import { radioWheel } from './radiowheel';
 import { RACES, MEDALS, raceGig, finishRace, bestTime, nextParcel, stats, myCar, tuneLevel, GARAGE, type Race } from './vehicles';
-import { sfx, music, buzz, engineHum, vol, ambience, ambFx } from '../engine/Audio';
+import { sfx, music, buzz, engineHum, vol, ambience, ambFx, voice, react, type React } from '../engine/Audio';
 import { levels as ambLevels, nextFx, type Around } from './soundscape';
 import { route, onGrid } from './traffic';
 import { memOf, remember, saveMem, outfitLine, FIG_STORIES, figKey, nextPart, heardPart, finish } from './leben';
@@ -178,6 +178,7 @@ export class CityScene implements GameScene {
       this.crowd.push(a);
     }));
     this.street = new Street(sc, this.world);
+    this.street.onSpeak = (n, laugh) => { const [d, pan] = this.earOf(n.a.root.position); if (laugh) react('laugh', d, pan); else voice(n.a.avatar?.g === 'f' ? 'f' : 'm', d, pan, .96 + ((n.h ?? n.name.length) % 5) * .03); };
     await this.street.build();
     // Penis-Silhouetten (18+) bzw. Herzen in Park, Himmel, Neon und Graffiti
     this.sil = buildSilhouettes(sc, this.world.root, this.world.low);
@@ -219,7 +220,7 @@ export class CityScene implements GameScene {
       c.fillRect(px(-80), px(-1.8), 20 * 2, 3.6 * 2);                             // Kaistraße
     });
     // Verkehr hält vor geparkten und vom Spieler gefahrenen Autos
-    this.g.hud.onRadio = () => { if (this.drive) radioMenu(this.g, (i) => this.radio(0, i)); };
+    this.g.hud.onRadio = () => { if (this.drive) radioWheel(this.g, (i) => this.radio(0, i)); };
     radio.subscribe((r, what) => { if (!this.drive) return; if (what === 'error') toast(`📻 ${r.err}`); this.showRadio(); });
     this.weather = new Weather(this.scene, this.world); this.fw = new Fireworks(this.scene, this.world); this.live = new LiveCity(this.g, this, this.scene, this.fw);
     this.xmas = new XmasTree(this.scene, -22, 9); buildPad(this.scene, this.world.root);
@@ -785,6 +786,14 @@ export class CityScene implements GameScene {
     }
     if ((this.ambFxT -= dt) <= 0) { const n = nextFx(this.around, Math.random(), Math.random()); this.ambFxT = n.wait; if (n.fx) ambFx(n.fx[0], n.fx[1]); }
   }
+  /** Entfernung zur Spielfigur und Richtung links/rechts aus Sicht der Kamera (für Stimmen und Reaktionen) */
+  earOf(p: Vector3): [number, number] {
+    const me = this.player.root.position, c = this.camera.position, dx = p.x - c.x, dz = p.z - c.z, l = Math.hypot(dx, dz) || 1;
+    const r = this.camera.getDirection(Vector3.Right());
+    return [Vector3.Distance(p, me), Math.max(-.8, Math.min(.8, (dx * r.x + dz * r.z) / l))];
+  }
+  /** Leute reagieren hörbar (Lachen, Staunen, Pfiff) */
+  reactAt(p: Vector3, k: React) { const [d, pan] = this.earOf(p); react(k, d, pan); }
   /** Hupen: Leute reagieren (zur Seite springen, winken, meckern), Hunde bellen */
   private honkT = 0;
   honkCrowd() {
@@ -792,6 +801,8 @@ export class CityScene implements GameScene {
     const r = this.street.honked(o.position, o.rotation.y); if (!r) return;
     if (r.n.dog) ambFx('dog', .9);
     if (this.time - this.honkT < 6) return; this.honkT = this.time;
+    this.reactAt(r.n.a.root.position, r.nice ? ((r.n.h ?? 0) % 3 ? 'hello' : 'wolf') : 'gasp');
+    if (!r.nice) setTimeout(() => this.street.onSpeak?.(r.n, false), 450);
     const NICE = ['Hey, Süße*r! 👋', 'Na, schicke Karre! 😍', 'Huhu! Fahr vorsichtig! 💜', 'Hup mich ruhig nochmal an 😏'];
     const RUDE = ['Ja, ja, ich seh dich ja!', 'Hallo?! Ich hätte fast meinen Kaffee verschüttet!', 'Hup doch deine Ex an! 🙄', 'Geht’s noch lauter?!'];
     const pool = r.nice ? NICE : RUDE;
@@ -836,6 +847,7 @@ export class CityScene implements GameScene {
     const f = this.street.film(this.player.root.position, 24, 2);
     if (!f.length) return;
     this.viralT = 50; this.viralWait = { ...st, by: f[0].name, t: 5 };
+    this.reactAt(f[0].a.root.position, st.kind === 'crash' ? 'gasp' : Math.random() < .5 ? 'aah' : 'wolf');
     toast(`📱 ${f[0].name}${f[1] ? ' und ' + f[1].name : ''} ${f[1] ? 'filmen' : 'filmt'} dich!`, 2400);
   }
   private viralTick(dt: number, busy: boolean) {
@@ -1240,7 +1252,7 @@ export class CityScene implements GameScene {
       { label: 'Gerade nicht', fn: () => { back(); toast(`${g.who}: Okay, ich frag jemand anderen.`); } }] }]);
   }
 
-  /* ---------- Radio in jedem Fahrzeug: die 13 eigenen Sender (laut.fm) und eine eigene Stream-Adresse; Auswahl als einfache Liste ---------- */
+  /* ---------- Radio in jedem Fahrzeug: die 13 eigenen Sender (laut.fm) und eine eigene Stream-Adresse; Auswahl über das Senderrad (radiowheel.ts) ---------- */
   private radio(dir = 0, to?: number) {
     const s = this.g.save.data, n = STATIONS.length, was = radio.state.st;
     let i = STATIONS.indexOf(stationOf(s.flags.radio));

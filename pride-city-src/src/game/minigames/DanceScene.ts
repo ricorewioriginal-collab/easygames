@@ -162,8 +162,8 @@ export class DanceScene implements GameScene {
       this.judge('Video lädt …');
       ytStart($('.ytBox', this.hud), () => { if (!this.ended) this.end(false); })
         .then((y) => { if (this.ended) { y.stop(); return; } this.stopAudio = y.stop; this.clock = y.clock; this.judge('Bühne frei!', '#ff8ad8'); })
-        .catch(() => { this.judge('YouTube geht gerade nicht – Beat läuft', '#ffd84a'); $('.ytBox', this.hud)?.remove(); this.start = performance.now() / 1000 + 1.2; setTimeout(() => { if (!this.ended) music('show'); }, 1200 + LEAD * 1000); });
-    } else setTimeout(() => { if (!this.ended) music(so?.kind === 'beat' ? 'show' : 'club'); }, 1200 + LEAD * 1000);
+        .catch(() => { this.judge('YouTube geht gerade nicht – Beat läuft', '#ffd84a'); $('.ytBox', this.hud)?.remove(); this.start = performance.now() / 1000 + 1.2; setTimeout(() => { if (!this.ended) music('beatShow'); }, 1200 + LEAD * 1000); });
+    } else setTimeout(() => { if (!this.ended) music(so?.kind === 'beat' ? 'beatShow' : 'beatClub'); }, 1200 + LEAD * 1000);
   }
   exit() { this.hud?.remove(); this.stopAudio?.(); music('city'); }
 
