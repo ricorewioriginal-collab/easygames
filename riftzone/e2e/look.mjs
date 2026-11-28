@@ -13,6 +13,7 @@ const port = 4300 + Math.floor(Math.random() * 500);
 const server = await startServer(port);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+if (process.env.QUALITY) await page.addInitScript((q) => localStorage.setItem('riftzone.settings', JSON.stringify({ quality: q })), process.env.QUALITY);
 page.on('console', (m) => m.type() === 'error' && console.log('console:', m.text()));
 page.on('requestfailed', (r) => console.log('failed:', r.url()));
 page.on('response', (r) => r.status() >= 400 && console.log('http', r.status(), r.url()));
@@ -30,6 +31,12 @@ for (const [id, yaw, n] of [[2, Math.PI + 1.1, '1b-rifle'], [0, Math.PI + 0.6, '
   await page.evaluate(([i, y]) => { const st = window.riftzone.stage; st.holding = i; st.yaw = y; }, [id, yaw]);
   await page.waitForTimeout(1200);
   await shot(n);
+}
+// Outfits (OUTFITS=5,7,8 … für eigene Bilder)
+for (const o of (process.env.OUTFITS || '').split(',').filter(Boolean).map(Number)) {
+  await page.evaluate((o) => { const st = window.riftzone.stage; st.holding = -1; st.yaw = Math.PI + 0.25; st.setCosmetics({ outfit: o, hat: 0, back: 0, glider: 0, pickaxe: 0, skin: 2, wrap: 0, victory: 0 }); }, o);
+  await page.waitForTimeout(3500);
+  await shot('1f-outfit' + o);
 }
 await page.evaluate(() => { const st = window.riftzone.stage; st.holding = -1; st.yaw = Math.PI + 0.35; });
 await page.click('button:has-text("Spielen")');
@@ -61,7 +68,7 @@ await page.mouse.move(900, 330, { steps: 8 });
 await page.waitForTimeout(800);
 await shot('7-turn');
 // Nahaufnahmen: geparktes Auto und Buggy mit freier Kamera (direkt gerendert, Spielkamera bleibt unberührt)
-for (const [kind, n] of [['car', '8-car'], ['buggy', '9-buggy']]) {
+for (const [kind, n] of [['car', '8-car'], ['buggy', '9-buggy'], ['tree', '8b-trees']]) {
   const url = await page.evaluate((kind) => {
     const g = window.riftzone.game;
     const cam = g.camera.cam.clone();
@@ -70,15 +77,16 @@ for (const [kind, n] of [['car', '8-car'], ['buggy', '9-buggy']]) {
       const v = [...g.vehicles.values()][0];
       if (v) t = { x: v.position.x, y: v.position.y, z: v.position.z, yaw: v.rotation.y };
     } else {
-      const ps = g.session.world.pieces.filter((p) => p && p.alive && p.kind === 6);
+      const ps = g.session.world.pieces.filter((p) => p && p.alive && p.kind === (kind === 'tree' ? 2 : 6) && (kind !== 'tree' || p.style < 4));
       const me = g.session.self.body;
       ps.sort((a, b) => (a.x - me.x) ** 2 + (a.z - me.z) ** 2 - ((b.x - me.x) ** 2 + (b.z - me.z) ** 2));
       const p = ps[0];
       if (p) t = { x: p.x, y: p.y - p.hy, z: p.z, yaw: 0 };
     }
     if (!t) return null;
-    cam.position.set(t.x + 5.5, t.y + 2.6, t.z + 4.5);
-    cam.lookAt(t.x, t.y + 0.8, t.z);
+    const far = kind === 'tree' ? 3.5 : 1;
+    cam.position.set(t.x + 5.5 * far, t.y + 2.6 * (kind === 'tree' ? 1.2 : 1), t.z + 4.5 * far);
+    cam.lookAt(t.x, t.y + (kind === 'tree' ? 4 : 0.8), t.z);
     cam.updateMatrixWorld();
     g.R.draw(g.scene, cam);
     return g.R.gl.domElement.toDataURL('image/png');

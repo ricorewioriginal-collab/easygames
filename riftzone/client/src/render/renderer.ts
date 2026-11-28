@@ -11,7 +11,7 @@ import { FXAAShader } from 'three/examples/jsm/shaders/FXAAShader.js';
 
 /** Farbabstimmung: kräftige, klare Farben, etwas Kontrast, weiche Vignette (nach der Tonwertabbildung, sRGB) */
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, sat: { value: 1.08 }, contrast: { value: 1.07 }, vig: { value: 0.28 }, warm: { value: 0.025 } },
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.1 }, contrast: { value: 1.07 }, vig: { value: 0.28 }, warm: { value: 0.025 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, contrast, vig, warm; varying vec2 vUv;
 void main(){
