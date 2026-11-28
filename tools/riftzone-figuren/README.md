@@ -10,3 +10,15 @@ Ergebnis liegt im Repo: `riftzone/client/public/assets/figuren/rb/` (Lizenz dort
 3. `GT=… node 3-verkleinern.mjs` – WebP-Texturen, Quantisierung
 
 `tmp/` nicht einchecken. Zuordnung Outfit → Figur: `AVATARS` in `riftzone/client/src/render/humans.ts`.
+
+## Sketchfab-Helden (Outfits 12–23)
+
+Zwölf eigene Helden (6 modern, 6 Fantasy) von Sketchfab, nur **CC BY 4.0**, keine Figuren aus anderen Spielen.
+Liste mit Urhebern: `sketchfab/liste.json` (Eintrag `ohne` = Requisiten, die entfernt werden). Ergebnis: `riftzone/client/public/assets/figuren/sf/`.
+
+1. `SKETCHFAB_TOKEN=… GT=… node sketchfab/1-vorbereiten.mjs` – GLB laden (Token nur als Umgebungsvariable, nie einchecken),
+   Knochen erkennen (Mixamo, Character Creator, Biped, Rigify-ähnlich) und auf Quaternius-Namen umbenennen
+2. `CHROMIUM=… node sketchfab/2-umbauen.mjs [id …]` – wie oben im Browser umbauen, dazu Blickrichtung und Bodenhöhe angleichen
+3. `GT=… node sketchfab/3-verkleinern.mjs` – höchstens ~24k Dreiecke (meshoptimizer), WebP-Texturen, Quantisierung
+
+Neue Figur: Eintrag in `liste.json`, Outfit in `riftzone/shared/src/cosmetics.ts`, Pfad in `AVATARS` (`humans.ts`), Zeile in `riftzone/THIRD_PARTY.md`.

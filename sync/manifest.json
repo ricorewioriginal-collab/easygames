@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "16ae44c2f7ad",
- "generated": "2026-11-28T17:12:47+00:00",
- "commit": "1978760edcf4e932d1c0401077d2aa7600640fdf",
+ "version": "12f634ccf5a9",
+ "generated": "2026-11-28T17:54:11+00:00",
+ "commit": "ddf2faa8c3c284c1dba5c33feac15a148e2a4985",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -16957,6 +16957,66 @@
    "h": "4365e347d3a04453d50b48d4df7a228be14403cbbe2bea5851d71339668c03d7"
   },
   {
+   "p": "riftzone/app/assets/figuren/sf/sf_eisenkoenig.glb",
+   "s": 873832,
+   "h": "6ca9739e61cd1b91a74755efe8ba6325e48398a4e14b5c67c2ccd5d138bb1a8e"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_neonlaeufer.glb",
+   "s": 1155248,
+   "h": "83bf0474004c0218bbe2a3b578f40775e3f90641fc9592a423a3691db21f20fc"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_ork.glb",
+   "s": 862568,
+   "h": "d8eb53015365cac4e4f32b285c1816fa66af24436b0eaf42295f8e6f5c8c0948"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_raumfahrerin.glb",
+   "s": 841808,
+   "h": "703392b170b522a5722e68340cf53a19c2e4e5dba0d5adc0208f8a6f359354e9"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_samurai.glb",
+   "s": 1968440,
+   "h": "a6113bf21eb9d28b2509a092242caa74e59b1468ddc4019e82343d92b1076e4c"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_schattenmagier.glb",
+   "s": 1109768,
+   "h": "f70f2f73ab9e17030271b81dca39c38533157b27d27982fb884af04ebce42ef0"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_speerwache.glb",
+   "s": 705296,
+   "h": "5368901e638d7b5bfd3f1ef92451d72b682d2d5ce3c11a565a8b0d775c996b13"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_supersoldier.glb",
+   "s": 992004,
+   "h": "90eda4087507ca4e7e01d7d6b4ba63a65b41e9175cb57a551f5d1c44e36f1e1a"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_technikerin.glb",
+   "s": 1065820,
+   "h": "0bd1b0f4f73b17b5a8553c7377765c2a458c0dc94f1bb777ffe130e2436c8bc3"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_templer.glb",
+   "s": 1528324,
+   "h": "f5b44b2f6edfcc86602a3ac911582722ee2cd0e235a49262f35c3eb5c659ff88"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_ziva.glb",
+   "s": 1734980,
+   "h": "c09771f23bcfb991af2536a93640123efd24510340522d06d69ad07eef5ddb90"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_zugriff.glb",
+   "s": 2128440,
+   "h": "90dc1852229217b0bb43a480b7f69c8b30697fa31e05b47ce544c002a5bcb658"
+  },
+  {
    "p": "riftzone/app/assets/fonts/OFL.txt",
    "s": 5424,
    "h": "0defe4807af026ba4e576d25f0ec6a40a6890e4ed749e953ac53b8af479d666b"
@@ -16977,14 +17037,14 @@
    "h": "28e7f85ac4b26a1b9f2070fa6867c073457412414def415e9bd6387e7f3228f8"
   },
   {
-   "p": "riftzone/app/assets/index-0c03e85047.js",
-   "s": 1108993,
-   "h": "0c03e85047cb405f8241f50ffa1bc41ea4c088cbf2fff89aaa2bd0d04389d0af"
-  },
-  {
    "p": "riftzone/app/assets/index-bd9b589729.css",
    "s": 28161,
    "h": "bd9b589729e5432b079e20a3b50efb463786e56a856651be314fb74052b3734c"
+  },
+  {
+   "p": "riftzone/app/assets/index-e51893877c.js",
+   "s": 1110594,
+   "h": "e51893877cf282c0a8c3f87a5874f183ae3d7cdc69d1e4cbb9c3cdf39d9bb6ce"
   },
   {
    "p": "riftzone/app/assets/nature.glb",
@@ -17152,9 +17212,9 @@
    "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
   },
   {
-   "p": "riftzone/app/assets/worker-df68d13a06.js",
-   "s": 111895,
-   "h": "df68d13a0655a1628502814f37f43d260494ddff305c2b80269eade811f0ac69"
+   "p": "riftzone/app/assets/worker-cda161edcd.js",
+   "s": 114629,
+   "h": "cda161edcd047fa7a0ae65cc13adbf7f3b728659775ce63d77dcfc41fde8eaff"
   },
   {
    "p": "riftzone/app/favicon.svg",
@@ -17169,7 +17229,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2084,
-   "h": "25bb85436a009fe874453295de2e0698462af971422fc2d9e39da6be3f23c962"
+   "h": "e2cdaa3a7b4cc7460ac84c728a5f14b52d1b12ba5d136fe3c01671a847466eaf"
   },
   {
    "p": "riftzone/card.png",
@@ -17280,6 +17340,66 @@
    "p": "riftzone/client/public/assets/figuren/rb/security_male1.glb",
    "s": 535508,
    "h": "4365e347d3a04453d50b48d4df7a228be14403cbbe2bea5851d71339668c03d7"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_eisenkoenig.glb",
+   "s": 873832,
+   "h": "6ca9739e61cd1b91a74755efe8ba6325e48398a4e14b5c67c2ccd5d138bb1a8e"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_neonlaeufer.glb",
+   "s": 1155248,
+   "h": "83bf0474004c0218bbe2a3b578f40775e3f90641fc9592a423a3691db21f20fc"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_ork.glb",
+   "s": 862568,
+   "h": "d8eb53015365cac4e4f32b285c1816fa66af24436b0eaf42295f8e6f5c8c0948"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_raumfahrerin.glb",
+   "s": 841808,
+   "h": "703392b170b522a5722e68340cf53a19c2e4e5dba0d5adc0208f8a6f359354e9"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_samurai.glb",
+   "s": 1968440,
+   "h": "a6113bf21eb9d28b2509a092242caa74e59b1468ddc4019e82343d92b1076e4c"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_schattenmagier.glb",
+   "s": 1109768,
+   "h": "f70f2f73ab9e17030271b81dca39c38533157b27d27982fb884af04ebce42ef0"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_speerwache.glb",
+   "s": 705296,
+   "h": "5368901e638d7b5bfd3f1ef92451d72b682d2d5ce3c11a565a8b0d775c996b13"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_supersoldier.glb",
+   "s": 992004,
+   "h": "90eda4087507ca4e7e01d7d6b4ba63a65b41e9175cb57a551f5d1c44e36f1e1a"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_technikerin.glb",
+   "s": 1065820,
+   "h": "0bd1b0f4f73b17b5a8553c7377765c2a458c0dc94f1bb777ffe130e2436c8bc3"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_templer.glb",
+   "s": 1528324,
+   "h": "f5b44b2f6edfcc86602a3ac911582722ee2cd0e235a49262f35c3eb5c659ff88"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_ziva.glb",
+   "s": 1734980,
+   "h": "c09771f23bcfb991af2536a93640123efd24510340522d06d69ad07eef5ddb90"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_zugriff.glb",
+   "s": 2128440,
+   "h": "90dc1852229217b0bb43a480b7f69c8b30697fa31e05b47ce544c002a5bcb658"
   },
   {
    "p": "riftzone/client/public/assets/fonts/OFL.txt",
@@ -19234,7 +19354,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241237,
-   "h": "da60662cf5a61859d2f56d67a72dd600260dd2418a951faa9b7f06d95efca16f"
+   "h": "c30a8904b18a66674e9f1aa2d47841ea256bb95a7293aff187c2a4a4d6274c68"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
