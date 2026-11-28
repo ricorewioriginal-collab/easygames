@@ -8,7 +8,7 @@ per WebRTC) oder über einen eigenen Server – mit identischem Simulationscode 
 
 Grafik: echte, animierte Menschen (Quaternius, CC0) mit Waffenhaltung per IK, Bäume/Felsen aus Poly-Haven-Scans,
 Fototexturen für Gelände und Gebäude, PBR-Licht mit Umgebungsreflexen und Wolkenhimmel – alles frei lizenziert, Liste in
-[THIRD_PARTY.md](THIRD_PARTY.md). Gebäudeformen, Waffen, Fahrzeuge, Klänge und Musik werden im Code erzeugt.
+[THIRD_PARTY.md](THIRD_PARTY.md). Gebäudeformen, Waffen und Fahrzeuge werden im Code erzeugt; Klänge und Musik sind echte, frei lizenzierte Aufnahmen.
 
 - **Spielen:** `riftzone/` in der easygames-Übersicht (GitHub Pages) – oder lokal `npm run preview`
 - **Server einrichten:** [docs/SERVER.md](docs/SERVER.md)
