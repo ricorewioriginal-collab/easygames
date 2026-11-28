@@ -305,7 +305,7 @@ export function createMaerchen(C) {
     // Gegner-Arten dieser Welt
     for (const k of ['a', 'b', 'c', 'd', 'x', 'y']) { const f = w.foes[k]; if (!f) continue; const key = 'mw' + n + k, hov = FOE.HOVER.has(f[0]) || C.CR().HOV.has(f[0]), boss = k === 'x' || k === 'y', base = boss ? C.ED.boss : hov ? C.ED.rift : C.ED.wolf;
       C.ED[key] = Object.assign({}, base, { name: f[1], col: f[2], make: () => (C.sfMon && C.sfMon(f[0])) || (FOE.has(f[0]) ? FOE.make(f[0], f[2], boss) : C.CR().makeKind(f[0], f[2], boss)), sc: boss ? (f[0] === 'hydra' || f[0] === 'loewe' || f[0] === 'tiger' ? 1.55 : 1.45) : f[0] === 'riese' ? 1.15 : 1, base: hov ? 'rift' : 'wolf' },
-        boss ? { boss: true, sub: f[3], p2t: f[4], minion: 'mw' + n + 'a', aggro: 30 } : {}); WD.edKeys.push(key);
+        boss ? { boss: true, sub: f[3], p2t: f[4], minion: 'mw' + n + 'a', aggro: 30 } : {}, boss && f[5] ? { kit: f[5], kitN: f[6] } : {}); WD.edKeys.push(key);
       /* Varianten jeder Art: Späher (klein, flink, springt an bzw. schießt schneller) und Anführer (groß, goldener Schimmer, zäh, schlägt öfter zu) */
       if (!boss) { const d0 = C.ED[key], mel = d0.base === 'wolf';
         C.ED[key + 's'] = Object.assign({}, d0, { name: f[1] + ' · Späher', sc: d0.sc * .82, spd: (d0.spd || 4) * 1.3, cool: (d0.cool || 2) * (mel ? .9 : .7), leap: mel ? 1 : d0.leap, make: () => C.tint(d0.make(), 0x9ae8ff, .3) });
