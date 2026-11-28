@@ -169,6 +169,8 @@ export class Street {
   }
   /** Stadtgeflüster (chatter.ts): zwei Leute bleiben stehen und unterhalten sich */
   chat: { a: StreetNpc; b: StreetNpc; lines: string[]; i: number; t: number } | null = null;
+  /** jemand spricht gerade (Gespräch auf der Straße): CityScene spielt die Stimme mit Richtung und Entfernung */
+  onSpeak?: (n: StreetNpc, last: boolean) => void;
   private chatCd = 4;
   /** Gespräch zwischen zwei Leuten in deiner Nähe beginnen (lines vom Aufrufer) */
   startChat(ref: Vector3, lines: () => string[]) {
@@ -186,6 +188,7 @@ export class Street {
         const ls = lines(); a.wait = b.wait = ls.length * 3 + 1.5;
         a.a.play('talk', .2); b.a.play('idle', .2);
         this.chat = { a, b, lines: ls, i: 0, t: 0 };
+        this.onSpeak?.(a, false);
         return true;
       }
     }
@@ -198,7 +201,7 @@ export class Street {
     const broken = [c.a, c.b].some((n) => !n.a.root.visible || n.talking || n.flee || n.dodge || n.chase || this.filming.has(n));
     if (broken || c.t > c.lines.length * 3) { this.chat = null; for (const n of [c.a, c.b]) { if (n.a.anim === 'talk' || n.a.anim === 'laugh') n.a.play('idle', .2); n.wait = Math.min(n.wait, .5); } return; }
     const i = Math.min(c.lines.length - 1, Math.floor(c.t / 3));
-    if (i !== c.i) { c.i = i; const sp = i % 2 ? c.b : c.a, ls = i % 2 ? c.a : c.b; sp.a.play('talk', .2); ls.a.play(i === c.lines.length - 1 && Math.random() < .5 ? 'laugh' : 'idle', .2); }
+    if (i !== c.i) { c.i = i; const sp = i % 2 ? c.b : c.a, ls = i % 2 ? c.a : c.b, last = i === c.lines.length - 1, laugh = last && Math.random() < .5; sp.a.play('talk', .2); ls.a.play(laugh ? 'laugh' : 'idle', .2); this.onSpeak?.(sp, false); if (laugh) this.onSpeak?.(ls, true); }
   }
   /** Leute, die dich gerade mit dem Handy filmen (viral.ts): Restzeit in Sekunden */
   private filming = new Map<StreetNpc, number>();

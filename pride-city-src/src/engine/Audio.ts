@@ -1,4 +1,6 @@
-/* Klang ohne Audiodateien: Effekte und Musik werden live mit WebAudio erzeugt (spart Download, läuft offline). */
+/* Klang: echte, frei nutzbare Aufnahmen (CC0, siehe CREDITS.md) aus assets/audio – Musik je Stimmung als Playlist,
+   Effekte, Stimmen und Stadt-Atmo als kleine Klangdateien. Der alte Synthesizer bleibt nur als Ersatz, solange eine Datei
+   noch lädt oder offline fehlt, und für die Rhythmus-Spiele (Beat im festen Takt). */
 
 export type Sfx = 'rain' | 'thunder' | 'move' | 'ok' | 'back' | 'coin' | 'win' | 'miss' | 'hit' | 'open' | 'step' | 'cheer'
   | 'door' | 'engine' | 'horn' | 'siren' | 'glass' | 'pour' | 'phone' | 'shower' | 'cook' | 'kiss' | 'giggle' | 'sheets' | 'heart' | 'splash' | 'tram' | 'camera' | 'applause' | 'whoosh' | 'slap' | 'boing' | 'squeak' | 'boom' | 'rotor' | 'crash' | 'skid';
@@ -39,6 +41,8 @@ export const SONGS: Record<string, Song> = {
   lounge: { bpm: 84, chords: [[50, 53, 57, 60, 64], [55, 59, 62, 65], [48, 52, 55, 59, 62], [45, 48, 52, 55, 59]], bass: true, lead: [74, 0, 0, 72, 0, 69, 0, 0, 71, 0, 0, 67, 0, 0, 0, 0] },
   club: { bpm: 124, chords: [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]], bass: true, hats: true, kick: true, lead: [81, 0, 79, 81, 0, 76, 0, 79, 0, 81, 0, 84, 81, 0, 79, 0] },
 };
+/** Rhythmus-Spiele brauchen den Beat im festen Takt: dafür bleibt der Sequenzer (Tanzbattle) */
+SONGS.beatShow = SONGS.show; SONGS.beatClub = SONGS.club;
 
 export function unlock() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
@@ -49,7 +53,8 @@ export function unlock() {
   sfxBus = ctx.createGain(); sfxBus.connect(master);
   musicBus = ctx.createGain(); musicBus.connect(master);
   applyVolume();
-  if (song) startLoop();
+  loadBank();
+  if (want) playMood(want); else if (song) startLoop();
 }
 
 export function applyVolume() {
@@ -57,6 +62,71 @@ export function applyVolume() {
   if (!ctx) return;
   sfxBus.gain.value = vol.sfx;
   musicBus.gain.value = vol.music * .32;
+  if (realBus) realBus.gain.value = vol.music * .85;
+}
+
+/* ---------- echte Klangdateien ---------- */
+const AUDIO = './assets/audio/';
+/** Effekt → Varianten in assets/audio/sfx (zufällig gewählt, leicht verstimmt, damit nichts mechanisch klingt) */
+const BANK: Partial<Record<Sfx, string[]>> = {
+  move: ['ui_move'], ok: ['ui_ok'], back: ['ui_back'], open: ['ui_open'], miss: ['ui_miss'],
+  coin: ['coin1', 'coin2', 'cash'], win: ['win1', 'win2'], hit: ['punch1', 'punch2', 'punch3'], slap: ['slap'],
+  step: ['step1', 'step2', 'step3', 'step4'], cheer: ['cheers', 'crowdaah'], applause: ['applause'],
+  door: ['door1', 'door2'], engine: ['carstart'], horn: ['horn'], siren: ['siren'], glass: ['glass1', 'glass2'],
+  pour: ['pour'], cook: ['cook'], giggle: ['giggle', 'laugh'], sheets: ['sheets1', 'sheets2'], splash: ['splash'],
+  camera: ['camera'], crash: ['crash1', 'crash2'], shower: ['l_shower'],
+};
+/** Stimmen der Leute (Kauderwelsch-Silben wie in vielen Spielen, dazu echte Reaktionen) */
+const VOICE = { m: ['vm1', 'vm2', 'vm3', 'vm4', 'vm5', 'vm6'], f: ['vf1', 'vf2', 'vf3', 'vf4', 'vf5'], w: ['vw1', 'vw2'] };
+export type React = 'laugh' | 'gasp' | 'wolf' | 'whistle' | 'hello' | 'cheer' | 'aah';
+const REACT: Record<React, string> = { laugh: 'laugh', gasp: 'gasp', wolf: 'wolfwhistle', whistle: 'whistle', hello: 'hello', cheer: 'cheers', aah: 'crowdaah' };
+const bufs = new Map<string, AudioBuffer | null>();
+const loading = new Map<string, Promise<AudioBuffer | null>>();
+function getBuf(n: string): Promise<AudioBuffer | null> {
+  let p = loading.get(n);
+  if (!p) {
+    p = fetch(AUDIO + 'sfx/' + n + '.m4a').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((b) => new Promise<AudioBuffer>((ok, no) => ctx!.decodeAudioData(b, ok, no)))
+      .then((b) => { bufs.set(n, b); return b; }).catch(() => { bufs.set(n, null); return null; });
+    loading.set(n, p);
+  }
+  return p;
+}
+/** alle kleinen Klänge im Hintergrund laden (~1,8 MB), nacheinander in Häppchen, damit das Spiel nicht hakt */
+function loadBank() {
+  if (!ctx || loading.size) return;
+  const all = [...new Set([...Object.values(BANK).flat(), ...VOICE.m, ...VOICE.f, ...VOICE.w, ...Object.values(REACT), 'dog1', 'dog2', 'creak', 'l_engine'])] as string[];
+  let i = 0;
+  const next = () => { const part = all.slice(i, i += 4); if (part.length) Promise.all(part.map(getBuf)).then(() => setTimeout(next, 30)); };
+  next();
+}
+/** Datei abspielen, falls geladen; true = gespielt. pan -1..1 für die Richtung */
+function playBuf(n: string, g = 1, rate = 1, pan = 0, bus: GainNode = sfxBus, when = 0): AudioBufferSourceNode | null {
+  const b = bufs.get(n); if (!ctx || !b) { if (ctx && !loading.has(n)) getBuf(n); return null; }
+  const s = ctx.createBufferSource(), v = ctx.createGain(); s.buffer = b; s.playbackRate.value = rate; v.gain.value = g;
+  if (pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); s.connect(v); v.connect(p); p.connect(bus); }
+  else { s.connect(v); v.connect(bus); }
+  s.start(when || ctx.currentTime); return s;
+}
+const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+function playAny(names: string[], g = 1, rateVar = .06, pan = 0) {
+  const ok = names.filter((n) => bufs.get(n)); if (!ok.length) { names.forEach((n) => { if (!loading.has(n)) getBuf(n); }); return false; }
+  return !!playBuf(pick(ok), g, 1 + (Math.random() * 2 - 1) * rateVar, pan);
+}
+/** Person spricht (Sprechblase, Gespräch): Silben passend zu Mann/Frau, leiser je weiter weg (dist in m), pan = Richtung */
+export function voice(g: 'm' | 'f' | 'w', dist = 3, pan = 0, pitch = 1) {
+  if (!ctx) return;
+  const k = Math.max(0, 1 - dist / 22); if (k <= 0) return;
+  const n = 1 + Math.floor(Math.random() * 3), list = VOICE[g];
+  for (let i = 0; i < n; i++) {
+    const t = ctx.currentTime + i * (.2 + Math.random() * .12), b = pick(list);
+    if (!bufs.get(b)) { getBuf(b); continue; }
+    playBuf(b, .55 * k, pitch * (.94 + Math.random() * .12), pan, sfxBus, t);
+  }
+}
+/** echte Reaktion (Lachen, Staunen, Pfiff, Hallo, Jubel) mit Entfernung */
+export function react(k: React, dist = 3, pan = 0) {
+  if (!ctx) return; const g = Math.max(0, 1 - dist / 26); if (g > 0) playBuf(REACT[k], .8 * g, .95 + Math.random() * .1, pan);
 }
 
 const freq = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
@@ -82,6 +152,8 @@ function noise(t: number, d: number, g: number, bus: GainNode, hp = 6000, lp = 0
 export function sfx(k: Sfx) {
   const b = BUZZ[k]; if (b) buzz(b);
   if (!ctx) return;
+  const real = BANK[k];
+  if (real && playAny(real, k === 'step' ? .45 : k === 'move' ? .5 : 1, k === 'step' ? .12 : .05)) return;
   const t = ctx.currentTime;
   switch (k) {
     case 'move': tone(84, t, .05, 'triangle', .12, sfxBus); break;
@@ -124,13 +196,90 @@ export function sfx(k: Sfx) {
   }
 }
 
-/* ---------- Musik: kleiner Sequenzer, plant immer 0,2 s voraus ---------- */
-export function music(name: keyof typeof SONGS | null) {
-  const s = name ? SONGS[name] : null;
+/* ---------- Musik: echte Titel je Stimmung (Playlist, weich überblendet), sonst der kleine Sequenzer ---------- */
+interface Track { f: string; t: string; a: string }
+const H = 'HoliznaCC0';
+const T = (f: string, t: string, a = H): Track => ({ f, t, a });
+/** Stimmung → Titel (CC0, OpenGameArt). Titelbildschirm/Ladescreen, Stadt, Clubs, Shows, Lounge, Zuhause, Arcade */
+export const TRACKS: Record<string, Track[]> = {
+  title: [T('title', 'Back In The 80s'), T('daydreams', 'Day Dreams')],
+  city: [T('nightlife', 'Night Life'), T('windowsdown', 'Windows Down'), T('lovelove', 'Love Love Love'), T('daydreams', 'Day Dreams')],
+  club: [T('mutantclub', 'Mutant Club'), T('weusedtodance', 'We Used To Dance'), T('funkydisco', 'Funky Disco Beats', 'Fupi')],
+  show: [T('happydance', 'Happy Dance'), T('makefunk', 'Make Funk')],
+  lounge: [T('keepingcool', 'Keeping Cool'), T('bluemoon', 'Blue Moon Beach', 'Tsorthan Grove')],
+  home: [T('laundry', 'Laundry On The Wire'), T('keepingcool', 'Keeping Cool')],
+  neon: [T('nightlife', 'Night Life'), T('weusedtodance', 'We Used To Dance')],
+};
+let realBus: GainNode | null = null;
+let deck: { el: HTMLAudioElement; g: GainNode } | null = null;
+/** gewünschte und laufende Stimmung, zuletzt gespielter Titel */
+let want: string | null = null, mood: string | null = null, deckMood: string | null = null, track: Track | null = null, fadeT = 0;
+const turnOf: Record<string, number> = {};
+const npSubs = new Set<(t: Track | null) => void>();
+/** „Jetzt läuft“ (Ladescreen, Pause): Titel und Künstler der echten Musik */
+export const nowPlaying = { get: () => (mood ? track : null), sub(f: (t: Track | null) => void) { npSubs.add(f); return () => npSubs.delete(f); } };
+const npEmit = () => npSubs.forEach((f) => f(nowPlaying.get()));
+/** Albumcover zum Titel (assets/audio/covers, selbst gestaltet im Pride-City-Stil) */
+export const coverOf = (t: Track) => AUDIO + 'covers/' + t.f + '.webp';
+/** aktuelle Stimmung (für den Ladescreen, der danach zurückschaltet) */
+export const currentMusic = () => want;
+function ensureDeck() {
+  if (!ctx) return null;
+  if (!deck) {
+    realBus = ctx.createGain(); realBus.connect(master); realBus.gain.value = vol.music * .85;
+    const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', '');
+    const g = ctx.createGain(); g.gain.value = 0;
+    try { ctx.createMediaElementSource(el).connect(g); g.connect(realBus); } catch { return null; }
+    el.addEventListener('ended', () => { if (mood) playMood(mood, true); });
+    el.addEventListener('error', () => { if (mood && el.getAttribute('src')) synthFor(mood); });
+    deck = { el, g };
+  }
+  return deck;
+}
+/** Ersatz ohne Datei (offline, Fehler): Synthesizer derselben Stimmung */
+function synthFor(m: string) { const d = deck; if (d) { d.el.pause(); d.el.removeAttribute('src'); } mood = null; npEmit(); song = SONGS[m] || SONGS.city; step = 0; startLoop(); }
+function playMood(m: string, next = false) {
+  const d = ensureDeck(); if (!d || !ctx) { if (ctx) synthFor(m); return; }
+  clearInterval(musicTimer); song = null;
+  const list = TRACKS[m], t = ctx.currentTime;
+  // zurück zur selben Stimmung (nach Dialog, Minispiel): Titel läuft dort weiter, wo er war
+  if (!next && deckMood === m && track && d.el.getAttribute('src') && !d.el.ended) {
+    clearTimeout(fadeT); mood = m; d.g.gain.cancelScheduledValues(t); d.g.gain.setTargetAtTime(1, t, .4); d.el.play().then(npEmit).catch(() => synthFor(m)); return;
+  }
+  const i = (turnOf[m] ?? Math.floor(Math.random() * list.length)) % list.length; turnOf[m] = i + 1;
+  const tr = list[i], start = () => {
+    if (want !== m) return;
+    mood = deckMood = m; track = tr; d.el.src = AUDIO + 'music/' + tr.f + '.m4a';
+    d.g.gain.cancelScheduledValues(ctx!.currentTime); d.g.gain.setValueAtTime(0, ctx!.currentTime); d.g.gain.linearRampToValueAtTime(1, ctx!.currentTime + 1.2);
+    d.el.play().then(npEmit).catch(() => synthFor(m));
+  };
+  clearTimeout(fadeT);
+  if (d.el.getAttribute('src') && !d.el.paused && !next) { d.g.gain.cancelScheduledValues(t); d.g.gain.setTargetAtTime(0, t, .18); fadeT = window.setTimeout(start, 650); }
+  else start();
+}
+function stopReal() {
+  mood = null; npEmit();
+  const d = deck; if (!d || !ctx) return;
+  clearTimeout(fadeT); d.g.gain.cancelScheduledValues(ctx.currentTime); d.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
+  fadeT = window.setTimeout(() => { if (!mood) d.el.pause(); }, 700); // Titel bleibt geladen: kommt dieselbe Stimmung wieder, läuft er weiter
+}
+export function music(name: keyof typeof SONGS | keyof typeof TRACKS | null) {
+  if (name && TRACKS[name]) {
+    if (want === name) return;
+    want = name; song = null;
+    if (ctx) { clearInterval(musicTimer); playMood(name); }
+    return;
+  }
+  if (want) { want = null; stopReal(); }
+  const s = name ? SONGS[name as keyof typeof SONGS] : null;
   if (s === song) return;
-  song = s; step = 0;
+  song = s || null; step = 0;
   if (ctx) { clearInterval(musicTimer); if (song) startLoop(); }
 }
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
+  if (!deck || !mood) return;
+  if (document.hidden) deck.el.pause(); else deck.el.play().catch(() => {});
+});
 function startLoop() {
   if (!ctx) return;
   nextNote = ctx.currentTime + .05;
@@ -267,7 +416,25 @@ export function playScore(mel: Array<[number, number, number]>, acc: Array<[numb
 /** aktuelle Zeit der Tonausgabe (0 ohne Ton) */
 /** Motor als Dauerton: Drehzahl 0–1 (null = aus). Zwei verstimmte Sägezähne hinter einem Tiefpass, leise unter dem Radio. */
 let eng: { o: OscillatorNode; o2: OscillatorNode; f: BiquadFilterNode; g: GainNode } | null = null;
+let engR: { s: AudioBufferSourceNode; g: GainNode; f: BiquadFilterNode } | null = null;
 export function engineHum(rpm: number | null) {
+  if (!ctx || !sfxBus) return;
+  // echte Motor-Schleife (Drehzahl über die Abspielgeschwindigkeit), sonst der Synthesizer
+  const b = bufs.get('l_engine');
+  if (rpm === null) { if (engR) { const e = engR; engR = null; e.g.gain.setTargetAtTime(0, ctx.currentTime, .1); setTimeout(() => { try { e.s.stop(); } catch { /* schon aus */ } }, 500); } }
+  else if (b || engR) {
+    if (!engR && b) {
+      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; s.loop = true; f.type = 'lowpass'; f.Q.value = .7; g.gain.value = 0;
+      s.connect(f); f.connect(g); g.connect(sfxBus); s.start(); engR = { s, g, f };
+    }
+    const e = engR!, t = ctx.currentTime, r = Math.max(0, Math.min(1.2, rpm));
+    e.s.playbackRate.setTargetAtTime(.55 + r * .95, t, .08); e.f.frequency.setTargetAtTime(700 + r * 2600, t, .1); e.g.gain.setTargetAtTime(.1 + r * .14, t, .1);
+    if (eng) engineHumSynth(null);
+    return;
+  } else if (!loading.has('l_engine')) getBuf('l_engine');
+  engineHumSynth(rpm);
+}
+function engineHumSynth(rpm: number | null) {
   if (!ctx || !sfxBus) return;
   if (rpm === null) { if (eng) { const e = eng; eng = null; e.g.gain.setTargetAtTime(0, ctx.currentTime, .08); setTimeout(() => { try { e.o.stop(); e.o2.stop(); } catch { /* schon aus */ } }, 400); } return; }
   if (!eng) {
@@ -282,37 +449,39 @@ export function engineHum(rpm: number | null) {
 }
 export function now() { return ctx ? ctx.currentTime : 0; }
 
-/* ---------- Stadt-Atmo: Dauerschichten (Verkehrsrauschen, Meer, Stimmengewirr, Wind) aus einem geschleiften Rauschpuffer
-   plus kleine Einzelgeräusche (Vögel, Grillen, Möwen, ferne Hupe/Sirene, Hund). Pegel 0–1 je Schicht, null = aus. ---------- */
-export interface AmbLevels { traffic: number; sea: number; crowd: number; wind: number }
-let amb: { src: AudioBufferSourceNode; layers: Record<keyof AmbLevels, { f: BiquadFilterNode; g: GainNode; lfo?: OscillatorNode }> } | null = null;
-const AMB_GAIN: AmbLevels = { traffic: .05, sea: .07, crowd: .035, wind: .03 };
+/* ---------- Stadt-Atmo: echte Dauerschleifen (Verkehr, Wasser, Stimmengewirr, Wind, Vögel am Tag, Grillen nachts, Regen)
+   plus Einzelgeräusche (Hunde, ferne Hupe/Sirene, Möwen). Pegel 0–1 je Schicht, null = aus. ---------- */
+export interface AmbLevels { traffic: number; sea: number; crowd: number; wind: number; birds?: number; crickets?: number; rain?: number }
+type AmbKey = keyof AmbLevels;
+const AMB_GAIN: Required<AmbLevels> = { traffic: .5, sea: .55, crowd: .32, wind: .3, birds: .4, crickets: .3, rain: .5 };
+const AMB_FILE: Record<AmbKey, string> = { traffic: 'l_traffic', sea: 'l_sea', crowd: 'l_crowd', wind: 'l_wind', birds: 'l_birds', crickets: 'l_crickets', rain: 'l_rain' };
+const amb = new Map<AmbKey, GainNode>();
+let ambWant: AmbLevels | null = null;
+function ambLayer(k: AmbKey) {
+  let g = amb.get(k); if (g || !ctx) return g || null;
+  const b = bufs.get(AMB_FILE[k]); if (!b) { if (!loading.has(AMB_FILE[k])) getBuf(AMB_FILE[k]).then(() => ambWant && ambience(ambWant)); return null; }
+  const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .03; s.loopEnd = b.duration - .03;
+  g = ctx.createGain(); g.gain.value = 0;
+  if (k === 'traffic') { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800; s.connect(f); f.connect(g); } else s.connect(g);
+  g.connect(sfxBus); s.start(ctx.currentTime, Math.random() * b.duration * .8); amb.set(k, g); return g;
+}
 export function ambience(l: AmbLevels | null) {
   if (!ctx || !sfxBus) return;
-  const t = ctx.currentTime;
-  if (!l) { if (amb) for (const k of Object.keys(amb.layers) as Array<keyof AmbLevels>) amb.layers[k].g.gain.setTargetAtTime(0, t, .3); return; }
-  if (!amb) {
-    const n = ctx.sampleRate * 3, b = ctx.createBuffer(1, n, ctx.sampleRate), a = b.getChannelData(0);
-    // rosa-ähnliches Rauschen: weicher als weißes
-    let x = 0; for (let i = 0; i < n; i++) { x = x * .96 + (Math.random() * 2 - 1) * .2; a[i] = x; }
-    const src = ctx.createBufferSource(); src.buffer = b; src.loop = true;
-    const mk = (type: BiquadFilterType, fq: number, q = .7, lfoHz = 0) => {
-      const f = ctx!.createBiquadFilter(), g = ctx!.createGain(); f.type = type; f.frequency.value = fq; f.Q.value = q; g.gain.value = 0;
-      src.connect(f); f.connect(g); g.connect(sfxBus);
-      let lfo: OscillatorNode | undefined;
-      if (lfoHz) { lfo = ctx!.createOscillator(); const d = ctx!.createGain(); lfo.frequency.value = lfoHz; d.gain.value = fq * .6; lfo.connect(d); d.connect(f.frequency); lfo.start(); }
-      return { f, g, lfo };
-    };
-    amb = { src, layers: { traffic: mk('lowpass', 260, .9), sea: mk('lowpass', 520, .8, .11), crowd: mk('bandpass', 900, 1.4, .7), wind: mk('bandpass', 380, 2.5, .05) } };
-    src.start();
+  const t = ctx.currentTime; ambWant = l;
+  for (const k of Object.keys(AMB_GAIN) as AmbKey[]) {
+    const v = l ? Math.max(0, Math.min(1, l[k] ?? 0)) * AMB_GAIN[k] : 0;
+    const g = v > 0 ? ambLayer(k) : amb.get(k); if (g) g.gain.setTargetAtTime(v, t, .6);
   }
-  for (const k of Object.keys(AMB_GAIN) as Array<keyof AmbLevels>) amb.layers[k].g.gain.setTargetAtTime(Math.max(0, Math.min(1, l[k])) * AMB_GAIN[k], t, .6);
 }
 export type AmbFx = 'bird' | 'cricket' | 'gull' | 'hornfar' | 'sirenfar' | 'dog';
 /** Einzelgeräusch der Stadt, g = Lautstärke 0–1 (Entfernung) */
 export function ambFx(k: AmbFx, g = 1) {
   if (!ctx || !sfxBus) return;
-  const t = ctx.currentTime + .02, v = Math.max(0, Math.min(1, g));
+  const t = ctx.currentTime + .02, v = Math.max(0, Math.min(1, g)), pan = Math.random() * 1.4 - .7;
+  if (k === 'dog' && playAny(['dog1', 'dog2'], .7 * v, .08, pan)) return;
+  if (k === 'hornfar' && playBuf('horn', .22 * v, .9 + Math.random() * .15, pan)) return;
+  if (k === 'sirenfar' && playBuf('siren', .3 * v, 1, pan)) return;
+  if ((k === 'bird' && amb.has('birds')) || (k === 'cricket' && amb.has('crickets'))) return; // echte Schleife läuft schon
   switch (k) {
     case 'bird': { const b = 88 + Math.floor(Math.random() * 8); for (let i = 0; i < 2 + Math.floor(Math.random() * 3); i++) tone(b + (i % 2) * 3, t + i * .11, .08, 'sine', .035 * v, sfxBus, i % 2 ? -4 : 5); break; }
     case 'cricket': for (let i = 0; i < 3; i++) tone(100, t + i * .07, .04, 'square', .006 * v, sfxBus); break;
@@ -322,3 +491,5 @@ export function ambFx(k: AmbFx, g = 1) {
     case 'dog': for (let i = 0; i < 2; i++) { tone(55, t + i * .22, .09, 'sawtooth', .05 * v, sfxBus, -5); noise(t + i * .22, .07, .04 * v, sfxBus, 0, 700); } break;
   }
 }
+/** Prüfhilfe (Tests, Konsole): Zustand der echten Klänge */
+if (typeof window !== 'undefined') (window as unknown as { __pcAudio: () => object }).__pcAudio = () => ({ ctx: ctx?.state, want, mood, track: track?.t, paused: deck?.el.paused, time: deck?.el.currentTime, loaded: [...bufs.values()].filter(Boolean).length, failed: [...bufs.entries()].filter(([, b]) => !b).map(([n]) => n), amb: [...amb.keys()], song: !!song });

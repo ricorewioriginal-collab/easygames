@@ -11,6 +11,9 @@ export function levels(a: Around): AmbLevels {
     sea: Math.min(1, a.sea * 1.3) * muffle,
     crowd: a.high ? 0 : Math.min(1, a.people * .14) * (a.rain ? .5 : 1) * muffle,
     wind: (a.high ? .9 : a.sea * .4 + (a.rain ? .4 : .1)) * (a.inCar ? .6 : 1),
+    birds: a.night || a.rain || a.high ? 0 : Math.max(0, .7 - a.cars * .06) * muffle,
+    crickets: a.night && !a.rain && !a.high ? .8 * muffle : 0,
+    rain: a.rain ? (a.inCar ? .9 : 1) : 0,
   };
 }
 
