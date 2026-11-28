@@ -11,7 +11,7 @@ export function createMwFoes({ T, mk, G, M, glow, mergeStatic, SK }) {
   const dim = (h, k) => { const c = new T.Color(h); c.multiplyScalar(k); return c.getHex(); };
   const eyes = (g, y, z, sx, col, s) => { for (const k of [-1, 1]) g.add(mk(G.sph0, E(col || 0xffffff, 2.2), k * sx, y, z, .06 * (s || 1), .07 * (s || 1), .04, false)); };
   const fin = r => { mergeStatic(r.body, new Set([r.head, ...(r.legs || []), r.tail, ...(r.sh || [])].filter(Boolean))); return r; };
-  const HOVER = new Set(['wespe', 'magnet', 'dschinn', 'scherbe', 'fledermaus', 'steinfratze', 'stymphal', 'hai', 'falke', 'rabe', 'irrlicht', 'nachteule']);
+  const HOVER = new Set(['wespe', 'magnet', 'dschinn', 'scherbe', 'fledermaus', 'steinfratze', 'stymphal', 'hai', 'falke', 'rabe', 'irrlicht', 'nachteule', 'laubkoenig']);
   const GF = createGulliverFoes({ T, mk, G, glow, C, E, M, dim, eyes, fin });
 
   function hover(kind, col) {
@@ -64,6 +64,17 @@ export function createMwFoes({ T, mk, G, M, glow, mergeStatic, SK }) {
           for (const s of [-1, 1]) { const ear = mk(G.cone0, fe, s * .2, .64, .08, .06, .2, .05); ear.rotation.z = -s * .3; b.add(ear); b.add(mk(G.sph0, E(0xffd030, 2.6), s * .11, .4, .32, .1, .1, .05, false)); b.add(mk(G.sph0, C(0x0a0808), s * .11, .4, .36, .04, .04, .03, false)); }
           const bk = mk(G.cone0, C(0x5a4a2a), 0, .33, .42, .04, .12, .04, false); bk.rotation.x = Math.PI / 2; b.add(bk);
           wings(1.7, C(dim(col, .75), { r: 1 }), .05, .09); const tl = mk(G.box, fe, 0, -.38, -.28, .22, .06, .4, false); tl.rotation.x = .4; b.add(tl); } break;
+      case 'laubkoenig':   // Der Laubkönig (Sleepy Hollow, Endboss): schwebender Herbstgeist – Umhang aus Laub, Holzmaske mit Spiralaugen und Geweih, Laterne im Brustkorb
+        { const lf = [0xd8641a, 0xe8a030, 0x8a3a14, 0xb8c040], wood = C(0x6a4428, { r: .9 }), dk = C(0x2a1a10, { r: .9 });
+          const cape = mk(G.cone0, C(0x9a5024, { r: 1, e: 0x7a3a14, ei: .9 }), 0, -.1, 0, .85, 2.0, .85); cape.rotation.x = Math.PI; b.add(cape);
+          for (let i = 0; i < 14; i++) { const a = i * 2.4, y = -.9 + (i % 7) * .32, r = .55 + (6 - i % 7) * .07; const l = mk(G.box, C(lf[i % 4], { r: 1, e: lf[i % 4], ei: .25 }), Math.sin(a) * r, y, Math.cos(a) * r, .22, .03, .3, false); l.rotation.set(i * .7, a, i * .4); b.add(l); }
+          b.add(mk(G.box, C(0x4a2a18, { r: .9, e: 0x3a1a0a, ei: .6 }), 0, .95, 0, .38, .8, .26));
+          b.add(mk(G.sph0, E(0xffa030, 2.4), 0, .85, .15, .13, .16, .06, false)); b.add(glow(0xff9a30, 2.6, 0, .85, .2, .6));
+          for (const k of [-1, 1]) { const arm = mk(G.cyl, wood, k * .5, .85, .1, .05, 1.0, .05); arm.rotation.z = k * .5; b.add(arm); for (let f = 0; f < 3; f++) { const c = mk(G.cone0, wood, k * (.75 + f * .05), .38, .1 + (f - 1) * .1, .025, .3, .025, false); c.rotation.z = Math.PI + k * .2; b.add(c); } }
+          const mask = new T.Group(); mask.position.set(0, 1.7, 0); mask.add(mk(G.sph, C(0xe8d8b0, { r: .7, e: 0x8a7a50, ei: .7 }), 0, 0, 0, .3, .36, .1));
+          for (const k of [-1, 1]) { mask.add(mk(G.sph0, E(0x8aff60, 2.6), k * .11, .06, .09, .08, .08, .03, false)); mask.add(mk(G.sph0, dk, k * .11, .06, .1, .035, .035, .03, false)); const an = mk(G.cone0, wood, k * .16, .38, 0, .035, .6, .035); an.rotation.z = -k * .5; mask.add(an); const an2 = mk(G.cone0, wood, k * .38, .56, 0, .025, .32, .025); an2.rotation.z = -k * 1.0; mask.add(an2); }
+          mask.add(mk(G.box, dk, 0, -.15, .1, .14, .03, .02, false)); mask.add(mk(G.box, dk, 0, -.19, .1, .02, .1, .02, false)); b.add(mask);
+          b.add(glow(0xe8a030, 1.6, 0, .6, 0, .8)); } break;
       default: return GF.hover(kind, col);
     }
     return Object.assign(fin({ root, body: b, sh }), { flap: kind !== 'scherbe' && kind !== 'dschinn' });
