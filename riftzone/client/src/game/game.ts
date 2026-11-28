@@ -862,7 +862,10 @@ export class Game {
     const near = self ? Math.abs(Math.hypot(self.body.x - frame.zone.cx, self.body.z - frame.zone.cz) - frame.zone.r) : 999;
     audio.loop('storm', frame.phase === Phase.Play ? (out ? 0.5 : clamp(1 - near / 60, 0, 0.35)) : 0);
     audio.loop('engine', mode === Mode.Vehicle && self?.seat === 0 ? 0.25 : 0, this.session.predVehicle ? Math.abs(this.session.predVehicle.speed) / 25 : 0);
-    audio.loop('rain', this.sky.weather === 1 ? 0.18 : 0);
+    audio.loop('rain', this.sky.weather === 1 ? 0.3 : 0);
+    // Natur (Vögel, Blätter) am Boden, im Sturm und im Fahrzeug ausgeblendet
+    const calm = frame.phase === Phase.Play && !out && !falling && mode !== Mode.Vehicle && this.sky.weather !== 1;
+    audio.loop('ambient', calm ? 0.35 * clamp(near / 60, 0, 1) : 0);
   }
 
   private matePositions(frame: Frame): { x: number; z: number; id: number }[] {

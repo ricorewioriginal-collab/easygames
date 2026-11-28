@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "12f634ccf5a9",
- "generated": "2026-11-28T17:54:11+00:00",
- "commit": "ddf2faa8c3c284c1dba5c33feac15a148e2a4985",
+ "version": "39d4763afa0a",
+ "generated": "2026-11-28T18:30:39+00:00",
+ "commit": "4e811a7a3bdcd4390a518cd235bd4110c7bb257f",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17037,19 +17037,449 @@
    "h": "28e7f85ac4b26a1b9f2070fa6867c073457412414def415e9bd6387e7f3228f8"
   },
   {
+   "p": "riftzone/app/assets/index-97a4509be0.js",
+   "s": 1113892,
+   "h": "97a4509be01d07e17a66351ae98f5e1e31b43907059fd5fed39dc86b9296944f"
+  },
+  {
    "p": "riftzone/app/assets/index-bd9b589729.css",
    "s": 28161,
    "h": "bd9b589729e5432b079e20a3b50efb463786e56a856651be314fb74052b3734c"
   },
   {
-   "p": "riftzone/app/assets/index-e51893877c.js",
-   "s": 1110594,
-   "h": "e51893877cf282c0a8c3f87a5874f183ae3d7cdc69d1e4cbb9c3cdf39d9bb6ce"
+   "p": "riftzone/app/assets/music/game.mp3",
+   "s": 1801355,
+   "h": "dab98427c80176937d04b8efd39e698a6488796d722ae1c869a3d116d26c7bd6"
+  },
+  {
+   "p": "riftzone/app/assets/music/menu.mp3",
+   "s": 1693239,
+   "h": "57fa8b842dd7c54e4c7b149ba314c859ee6311c0e8161ae2ea0311a58f29373b"
   },
   {
    "p": "riftzone/app/assets/nature.glb",
    "s": 2974284,
    "h": "9da8a3628d507925d9632892e5a6897f1fecf99abfa250f5f2730410dade725f"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/airship.mp3",
+   "s": 151345,
+   "h": "0342bf72fae30136a25400587c3bbf61457b161dc65990d4e37746ba12c59d05"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/ambient.mp3",
+   "s": 384984,
+   "h": "8602dbdeb37a9b05448cdcaa37209524f056342bc39aa1db3f4c127ceb73dfe7"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/build-1.mp3",
+   "s": 5060,
+   "h": "b208f0b66bcdfd71ba1de42c021dfb7c5c3caf908825b35ad6566ec1894a7714"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/build-2.mp3",
+   "s": 5060,
+   "h": "90e8e23b671010bc6cfa4d8f9b692f0391b546620f9d9901a61f436784afe966"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/build-3.mp3",
+   "s": 5687,
+   "h": "931bd77d6015a909a390ffcba9cfa14c99b007bcbcfb8e269212dcad2e59b47c"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/burst-1.mp3",
+   "s": 7881,
+   "h": "c565029863d1a895fe166aa015bc5eb7f1306876ce4458185be5b4d1f9ee2e11"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/burst-2.mp3",
+   "s": 7568,
+   "h": "fc5d4595d14aa9bd5b88457a2430e386f4621108eb7a6fb3b88bca090ddbcf75"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/burst-3.mp3",
+   "s": 9135,
+   "h": "908c952e24bd529b127c8658f13bdfd71e1dc0c9f9c17905d3ab19c37dfa28c3"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/busJump.mp3",
+   "s": 6000,
+   "h": "ea96d2285e0df8b60b4d2bfc9da39fe9f0f85171015c8fda1beff25baef73274"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/chest.mp3",
+   "s": 24809,
+   "h": "00b637c545470a6d934b70ec6a0f2199264ff2ad92c78351621c39cbec543bd6"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/click.mp3",
+   "s": 1925,
+   "h": "74f27f869fc5d1c52f945d107fa2d745e33825011a53cdd205afd6db52f33dd5"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/climb-1.mp3",
+   "s": 6627,
+   "h": "6bee472c6c9cfbaf5e02caa840f6f8920eaac38b8463769141c0fc893e2dd788"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/climb-2.mp3",
+   "s": 5374,
+   "h": "33d08635334e5954e3b50b3de20ddb79f5a0aacced6e0ba898c19866831349fa"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/crash.mp3",
+   "s": 30765,
+   "h": "8e131bc816032ad3830e49c3377474f711e6389f0270631aa0e6285ec3b8d00e"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/defeat.mp3",
+   "s": 23031,
+   "h": "034532b225aa0630428e87c26f8c53f63f7d585b8daea0ff9258b4cec8a2346c"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/door-1.mp3",
+   "s": 11956,
+   "h": "3fa72910c0c2bbcf6a32a1feb6016e27ec35080a0203463cda553cf664efa1d6"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/door-2.mp3",
+   "s": 17599,
+   "h": "3977121e3ce2ec28f6b03ae74b34ffb02f9f6d831bf7ab17939a1d473ebc9c2f"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/elim.mp3",
+   "s": 7254,
+   "h": "da21e847a6f62b0536bd48c896a2e2926e1bc0fb2e82f3fa00d40421dd98c3f7"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/empty.mp3",
+   "s": 4120,
+   "h": "c66f9dc7fcb12616d2f7f0e1430f7005f41f44b9751b89080854818e376b4fe9"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/engine.mp3",
+   "s": 82487,
+   "h": "396c2c9301684ea92e04cdcb259a25dedea0885acd46c9c54a5c2790ca97dc2f"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/enter.mp3",
+   "s": 7254,
+   "h": "9d73f41e18f17ea75922090cf4978b5d21ced991d8fd739de5a1489ce6524e51"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/explosion-1.mp3",
+   "s": 39228,
+   "h": "6e6fe160e16d2cdda57407919b37e322b6830444bf0274ae272bb77074ea7eca"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/explosion-2.mp3",
+   "s": 46438,
+   "h": "1a08e4362e84a057ff57993ca459c545e452141eacf0aa6b2857c1d7a31b0d15"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/explosion-3.mp3",
+   "s": 48946,
+   "h": "84f42c72f41ad6f25d19087acde2597e6a2bbbe1070b75395bedec057b2a37cf"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/glide.mp3",
+   "s": 24809,
+   "h": "cc71d4c1872ed003b7c2273e2e926a5d3be08ffd080d965a5493aef416c7786e"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/harvestMetal-1.mp3",
+   "s": 7568,
+   "h": "d64a00c2a74bb5fd12628f629b02fe90f0dc9cfd1e60ae1859c05d12f3fc798a"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/harvestMetal-2.mp3",
+   "s": 4120,
+   "h": "333501d486c940ffcdc8e84ad5e38912275cd75091a5bf7a384d31d6af5ce2dc"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/harvestMetal-3.mp3",
+   "s": 10389,
+   "h": "da6714579a9e803fefd09acb83cebe40a2d83595bbc00dd2eb826cb3d6a32322"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/harvestStone-1.mp3",
+   "s": 4747,
+   "h": "2649c889a0b9d8e320642fe646b649efd8d0c645d71566a2b47c6cacf39cf393"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/harvestStone-2.mp3",
+   "s": 4433,
+   "h": "f72fbf4be0d615d494fee62d5c623afb468119518da1ac120997de895d07ac5a"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/harvestStone-3.mp3",
+   "s": 5687,
+   "h": "e823b799d86d38da3eff735626b4aa3e5054be0da83865a2055826e0a748e232"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/harvestWood-1.mp3",
+   "s": 6941,
+   "h": "070493741e1be22ea0f9ac0c78f9cd1f629a7992bc5a962b611166e1881a696c"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/harvestWood-2.mp3",
+   "s": 7881,
+   "h": "323b8fb977413ee3c07e1dad041eac4eba7a6c2a650449b55058f80e2766eb02"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/headshot.mp3",
+   "s": 4120,
+   "h": "126c53166c4efae2a71c4314fc8a884196a85fb1283b1ad6e2aa459766a6b7a5"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/heal.mp3",
+   "s": 22301,
+   "h": "a8a673cb7bda619fbaf5805252c8afa15d760584c2c31993c2eac86e794c7c68"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/hit.mp3",
+   "s": 1298,
+   "h": "de920cb3eebe7290935304f1889440806240ce9ebf4dc14d710c0632f2968791"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/hover.mp3",
+   "s": 1612,
+   "h": "de28c4373e0d8699c6281a85bf089c793705cc769525c341a2f13f2eca9bb5a6"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/hurt-1.mp3",
+   "s": 5060,
+   "h": "0c60ad929bf5f31377d7998359c7d3d3b73d60b1e3d308d4f7562336bb99676c"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/hurt-2.mp3",
+   "s": 5687,
+   "h": "36ab64e8a9d27d0adc691887befb11b19c7b0d6341ab97b0a20cee1d67625b6a"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/index.json",
+   "s": 555,
+   "h": "15d1587b655a2b4adc38b7d14f00c9c282ca59c6b422538cdebeded3636f634e"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/jump-1.mp3",
+   "s": 8508,
+   "h": "8bc1ff69adce80568e4d2950ed56fbba0ffb0a8eb66b6bcab54bc58e8af873a1"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/jump-2.mp3",
+   "s": 5687,
+   "h": "185bb4f13e6f1e39064a243de60fb10415fc08ae2143d3db34dac3952ad6a0af"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/knock.mp3",
+   "s": 6627,
+   "h": "c5dd40f84a22ec7e7ec33cd4141b2518edeeca846c1c89d6fe9214b9dc4738ff"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/land.mp3",
+   "s": 7881,
+   "h": "3b2d41863d9184d5461810eaf2b0a00ef14555491f91ad4739f050c43af0269d"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/levelUp.mp3",
+   "s": 23449,
+   "h": "b77894935cafd7ff385102007a7f37e7305c8f593d319089ad2681ec84d4de45"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/pad.mp3",
+   "s": 10389,
+   "h": "88ff1ae96ad138c324d0b2e5cbf9d92d2b71de6e66c1a9538677010e1ead82fc"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/pickaxe-1.mp3",
+   "s": 7881,
+   "h": "88228440401fa335a99badf956a91d11ca98a807928749333b8793c0aa1fc3f1"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/pickaxe-2.mp3",
+   "s": 3806,
+   "h": "bc1acc7e8c0db10fbaf35f4033a6966425b3c1fb42e79ec32407fa717bc3c3e2"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/pickup-1.mp3",
+   "s": 4747,
+   "h": "51eccaac494b375954ced01d89beb7e7e7363ab99a0c93db3a0ef5cfcf1692b0"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/pickup-2.mp3",
+   "s": 4120,
+   "h": "0f50beee731248404924a6eaffb8ed1e4c80d7ce31332adc23eba45a07883c93"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/pistol-1.mp3",
+   "s": 13837,
+   "h": "17a5698c5515c9a50f7e65cb2e98424f28a7a517e777bf53405891ab579e893e"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/pistol-2.mp3",
+   "s": 10703,
+   "h": "bfc30fc6b763a8c82150ef938be2ea678f8828d4a1bfcf8cda404fbbcba95802"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/rain.mp3",
+   "s": 321036,
+   "h": "0b92d40ea73fc33d44460c4ac8b328134d213bcb5d25610aae670772d99bfb26"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/reload-1.mp3",
+   "s": 23241,
+   "h": "e7d91d9cead0435c713db48ca7166d856e190dbef845f610d4c04c34b405af8c"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/reload-2.mp3",
+   "s": 23555,
+   "h": "85301f995fde1ade8f93ff7f506085bcc12a1408363ed1d14fa5f0a3702cffdc"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/rifle-1.mp3",
+   "s": 17599,
+   "h": "a67429aa888cb9b96361e4a4abfceca942bebcee7e4c673045d408d0381ecc7d"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/rifle-2.mp3",
+   "s": 8508,
+   "h": "1e7483ef1dc4993f7b60192caa6bea9f749926000781bde9348c50c7a55a1b17"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/rifle-3.mp3",
+   "s": 8195,
+   "h": "dd2cc3bc895c9da81124d8e7d5ab8134ab3a7e2c7ad12f1e35903a95a4e00807"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/rocket.mp3",
+   "s": 27003,
+   "h": "ad475b8ae1a1614e9ab97e057f580b6c7d249f7eb36c03a50ee067aec1366b5c"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/shield.mp3",
+   "s": 21360,
+   "h": "9740d4a9d8f2ecc11d60703bf897a5cd11e771d2b328f4f1c46a6e94307f7ced"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/shieldBreak.mp3",
+   "s": 12270,
+   "h": "ea0374207f7bd7a57f216955c1da52cb6ecfb7cd88d7aaf6c23b4c3f9bb2c520"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/shotgun-1.mp3",
+   "s": 18853,
+   "h": "d272b6e631632cc283f3d000193dbd9b4c73b9fedac6ee763f7646b17d4609d6"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/shotgun-2.mp3",
+   "s": 13210,
+   "h": "d3d009a9835754fc824f5413ee9b1890a340acc0e479aecef268e46b2b040ce5"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/slide-1.mp3",
+   "s": 15091,
+   "h": "bc91b78e040428534ebfa08f7f7178afdab33c42f2219fa5d1ba1834b73ff830"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/slide-2.mp3",
+   "s": 14464,
+   "h": "b211c6ad2d10662929ef2476af978eada2ca8b56d300cb0786f77b06ee51ba30"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/smg-1.mp3",
+   "s": 7254,
+   "h": "e34ed09d52de03496a1877eb2fc3feed1af2e866873b0483b4b299e06881485b"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/smg-2.mp3",
+   "s": 7881,
+   "h": "746180e0600affabec42ba516ec3acf67e3f9d56a6dcd2e65ebfede03821368b"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/smg-3.mp3",
+   "s": 6000,
+   "h": "a5de27369043e971f23578fd9af5a3846a58801d485385f55a7908c25c58a498"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/sniper-1.mp3",
+   "s": 16658,
+   "h": "1db7715508057e9808fcbcfa947767adba18752c3d9dbb36273ac401405e43e1"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/sniper-2.mp3",
+   "s": 12897,
+   "h": "cec56ce3c6ba7e7c8741696de8122c81817411fea8f15025c524567cc30e0536"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/splash.mp3",
+   "s": 20107,
+   "h": "8fcfb6354af41b14033fdd9ddb95132609e0d0a7314031f9eeedeb1c8cced6a2"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/step-1.mp3",
+   "s": 6000,
+   "h": "7e1e42e815ceed77a3b551b50b339fe093a04262825c7ca41de1f5e7d1002cf8"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/step-2.mp3",
+   "s": 5687,
+   "h": "301afbc3fb7fbd9da6602608b3c6c0028612fe3de6a56bc82d8248a97546dffe"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/step-3.mp3",
+   "s": 4747,
+   "h": "af8ccad416a3e4005614dabe299a588600c24518490717c52a6cde09285face5"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/step-4.mp3",
+   "s": 5060,
+   "h": "6445a1ca0010c95fd2971ebae1ec1a9710bcda82e91e48aaf76e9eb4881959d1"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/step-5.mp3",
+   "s": 4433,
+   "h": "9f7716820f7d8369293abaa23b851ec7e79e5d064067c44b59f6386ad2d53fc7"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/step-6.mp3",
+   "s": 4747,
+   "h": "92368267342807c8f7e923ea09b2220be7fd3ffb9614e7df877b477c691a85eb"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/storm.mp3",
+   "s": 289271,
+   "h": "a3235ef303a21f1bc20cd144a5ea48f5a56d1eb50d02fe0209dca522c1b2d8e8"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/swing-1.mp3",
+   "s": 7568,
+   "h": "84c69e3b5b8f025c1900fd6bbcf0b1d25952cd42649ed7640fc0d1336d79f00b"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/swing-2.mp3",
+   "s": 6314,
+   "h": "4aa1cadfa59674fadff2df644da3c363aaad45f7e361274a63202ff7f7b7017b"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/throw.mp3",
+   "s": 6941,
+   "h": "e1a9cad4bef51cfaf45d158028d8ec090a509ba88e18d9be8c3474e7e1b67d9f"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/victory.mp3",
+   "s": 71515,
+   "h": "35d69f11d5c1dc26d16a4dff8fe4c546cedb1f169b1064aefa3ba703b07400d3"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/wind.mp3",
+   "s": 257088,
+   "h": "c0d0fe4140c19b5aa019812179fc8656239312a5d6df42dd7c1bf63b5c199efa"
+  },
+  {
+   "p": "riftzone/app/assets/sfx/zoneWarn.mp3",
+   "s": 39228,
+   "h": "46b41657dd6a77076c45f8243d9413f0c90ac17853e87177e9ef80d16a3b3270"
   },
   {
    "p": "riftzone/app/assets/tex/asphalt_d.webp",
@@ -17229,7 +17659,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2084,
-   "h": "e2cdaa3a7b4cc7460ac84c728a5f14b52d1b12ba5d136fe3c01671a847466eaf"
+   "h": "b93a262c06345b301aa6742af7d7c8d34130329f52209350ab7544b5b0d0103a"
   },
   {
    "p": "riftzone/card.png",
@@ -17422,9 +17852,439 @@
    "h": "28e7f85ac4b26a1b9f2070fa6867c073457412414def415e9bd6387e7f3228f8"
   },
   {
+   "p": "riftzone/client/public/assets/music/game.mp3",
+   "s": 1801355,
+   "h": "dab98427c80176937d04b8efd39e698a6488796d722ae1c869a3d116d26c7bd6"
+  },
+  {
+   "p": "riftzone/client/public/assets/music/menu.mp3",
+   "s": 1693239,
+   "h": "57fa8b842dd7c54e4c7b149ba314c859ee6311c0e8161ae2ea0311a58f29373b"
+  },
+  {
    "p": "riftzone/client/public/assets/nature.glb",
    "s": 2974284,
    "h": "9da8a3628d507925d9632892e5a6897f1fecf99abfa250f5f2730410dade725f"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/airship.mp3",
+   "s": 151345,
+   "h": "0342bf72fae30136a25400587c3bbf61457b161dc65990d4e37746ba12c59d05"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/ambient.mp3",
+   "s": 384984,
+   "h": "8602dbdeb37a9b05448cdcaa37209524f056342bc39aa1db3f4c127ceb73dfe7"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/build-1.mp3",
+   "s": 5060,
+   "h": "b208f0b66bcdfd71ba1de42c021dfb7c5c3caf908825b35ad6566ec1894a7714"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/build-2.mp3",
+   "s": 5060,
+   "h": "90e8e23b671010bc6cfa4d8f9b692f0391b546620f9d9901a61f436784afe966"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/build-3.mp3",
+   "s": 5687,
+   "h": "931bd77d6015a909a390ffcba9cfa14c99b007bcbcfb8e269212dcad2e59b47c"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/burst-1.mp3",
+   "s": 7881,
+   "h": "c565029863d1a895fe166aa015bc5eb7f1306876ce4458185be5b4d1f9ee2e11"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/burst-2.mp3",
+   "s": 7568,
+   "h": "fc5d4595d14aa9bd5b88457a2430e386f4621108eb7a6fb3b88bca090ddbcf75"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/burst-3.mp3",
+   "s": 9135,
+   "h": "908c952e24bd529b127c8658f13bdfd71e1dc0c9f9c17905d3ab19c37dfa28c3"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/busJump.mp3",
+   "s": 6000,
+   "h": "ea96d2285e0df8b60b4d2bfc9da39fe9f0f85171015c8fda1beff25baef73274"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/chest.mp3",
+   "s": 24809,
+   "h": "00b637c545470a6d934b70ec6a0f2199264ff2ad92c78351621c39cbec543bd6"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/click.mp3",
+   "s": 1925,
+   "h": "74f27f869fc5d1c52f945d107fa2d745e33825011a53cdd205afd6db52f33dd5"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/climb-1.mp3",
+   "s": 6627,
+   "h": "6bee472c6c9cfbaf5e02caa840f6f8920eaac38b8463769141c0fc893e2dd788"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/climb-2.mp3",
+   "s": 5374,
+   "h": "33d08635334e5954e3b50b3de20ddb79f5a0aacced6e0ba898c19866831349fa"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/crash.mp3",
+   "s": 30765,
+   "h": "8e131bc816032ad3830e49c3377474f711e6389f0270631aa0e6285ec3b8d00e"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/defeat.mp3",
+   "s": 23031,
+   "h": "034532b225aa0630428e87c26f8c53f63f7d585b8daea0ff9258b4cec8a2346c"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/door-1.mp3",
+   "s": 11956,
+   "h": "3fa72910c0c2bbcf6a32a1feb6016e27ec35080a0203463cda553cf664efa1d6"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/door-2.mp3",
+   "s": 17599,
+   "h": "3977121e3ce2ec28f6b03ae74b34ffb02f9f6d831bf7ab17939a1d473ebc9c2f"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/elim.mp3",
+   "s": 7254,
+   "h": "da21e847a6f62b0536bd48c896a2e2926e1bc0fb2e82f3fa00d40421dd98c3f7"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/empty.mp3",
+   "s": 4120,
+   "h": "c66f9dc7fcb12616d2f7f0e1430f7005f41f44b9751b89080854818e376b4fe9"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/engine.mp3",
+   "s": 82487,
+   "h": "396c2c9301684ea92e04cdcb259a25dedea0885acd46c9c54a5c2790ca97dc2f"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/enter.mp3",
+   "s": 7254,
+   "h": "9d73f41e18f17ea75922090cf4978b5d21ced991d8fd739de5a1489ce6524e51"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/explosion-1.mp3",
+   "s": 39228,
+   "h": "6e6fe160e16d2cdda57407919b37e322b6830444bf0274ae272bb77074ea7eca"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/explosion-2.mp3",
+   "s": 46438,
+   "h": "1a08e4362e84a057ff57993ca459c545e452141eacf0aa6b2857c1d7a31b0d15"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/explosion-3.mp3",
+   "s": 48946,
+   "h": "84f42c72f41ad6f25d19087acde2597e6a2bbbe1070b75395bedec057b2a37cf"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/glide.mp3",
+   "s": 24809,
+   "h": "cc71d4c1872ed003b7c2273e2e926a5d3be08ffd080d965a5493aef416c7786e"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/harvestMetal-1.mp3",
+   "s": 7568,
+   "h": "d64a00c2a74bb5fd12628f629b02fe90f0dc9cfd1e60ae1859c05d12f3fc798a"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/harvestMetal-2.mp3",
+   "s": 4120,
+   "h": "333501d486c940ffcdc8e84ad5e38912275cd75091a5bf7a384d31d6af5ce2dc"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/harvestMetal-3.mp3",
+   "s": 10389,
+   "h": "da6714579a9e803fefd09acb83cebe40a2d83595bbc00dd2eb826cb3d6a32322"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/harvestStone-1.mp3",
+   "s": 4747,
+   "h": "2649c889a0b9d8e320642fe646b649efd8d0c645d71566a2b47c6cacf39cf393"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/harvestStone-2.mp3",
+   "s": 4433,
+   "h": "f72fbf4be0d615d494fee62d5c623afb468119518da1ac120997de895d07ac5a"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/harvestStone-3.mp3",
+   "s": 5687,
+   "h": "e823b799d86d38da3eff735626b4aa3e5054be0da83865a2055826e0a748e232"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/harvestWood-1.mp3",
+   "s": 6941,
+   "h": "070493741e1be22ea0f9ac0c78f9cd1f629a7992bc5a962b611166e1881a696c"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/harvestWood-2.mp3",
+   "s": 7881,
+   "h": "323b8fb977413ee3c07e1dad041eac4eba7a6c2a650449b55058f80e2766eb02"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/headshot.mp3",
+   "s": 4120,
+   "h": "126c53166c4efae2a71c4314fc8a884196a85fb1283b1ad6e2aa459766a6b7a5"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/heal.mp3",
+   "s": 22301,
+   "h": "a8a673cb7bda619fbaf5805252c8afa15d760584c2c31993c2eac86e794c7c68"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/hit.mp3",
+   "s": 1298,
+   "h": "de920cb3eebe7290935304f1889440806240ce9ebf4dc14d710c0632f2968791"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/hover.mp3",
+   "s": 1612,
+   "h": "de28c4373e0d8699c6281a85bf089c793705cc769525c341a2f13f2eca9bb5a6"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/hurt-1.mp3",
+   "s": 5060,
+   "h": "0c60ad929bf5f31377d7998359c7d3d3b73d60b1e3d308d4f7562336bb99676c"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/hurt-2.mp3",
+   "s": 5687,
+   "h": "36ab64e8a9d27d0adc691887befb11b19c7b0d6341ab97b0a20cee1d67625b6a"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/index.json",
+   "s": 555,
+   "h": "15d1587b655a2b4adc38b7d14f00c9c282ca59c6b422538cdebeded3636f634e"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/jump-1.mp3",
+   "s": 8508,
+   "h": "8bc1ff69adce80568e4d2950ed56fbba0ffb0a8eb66b6bcab54bc58e8af873a1"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/jump-2.mp3",
+   "s": 5687,
+   "h": "185bb4f13e6f1e39064a243de60fb10415fc08ae2143d3db34dac3952ad6a0af"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/knock.mp3",
+   "s": 6627,
+   "h": "c5dd40f84a22ec7e7ec33cd4141b2518edeeca846c1c89d6fe9214b9dc4738ff"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/land.mp3",
+   "s": 7881,
+   "h": "3b2d41863d9184d5461810eaf2b0a00ef14555491f91ad4739f050c43af0269d"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/levelUp.mp3",
+   "s": 23449,
+   "h": "b77894935cafd7ff385102007a7f37e7305c8f593d319089ad2681ec84d4de45"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/pad.mp3",
+   "s": 10389,
+   "h": "88ff1ae96ad138c324d0b2e5cbf9d92d2b71de6e66c1a9538677010e1ead82fc"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/pickaxe-1.mp3",
+   "s": 7881,
+   "h": "88228440401fa335a99badf956a91d11ca98a807928749333b8793c0aa1fc3f1"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/pickaxe-2.mp3",
+   "s": 3806,
+   "h": "bc1acc7e8c0db10fbaf35f4033a6966425b3c1fb42e79ec32407fa717bc3c3e2"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/pickup-1.mp3",
+   "s": 4747,
+   "h": "51eccaac494b375954ced01d89beb7e7e7363ab99a0c93db3a0ef5cfcf1692b0"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/pickup-2.mp3",
+   "s": 4120,
+   "h": "0f50beee731248404924a6eaffb8ed1e4c80d7ce31332adc23eba45a07883c93"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/pistol-1.mp3",
+   "s": 13837,
+   "h": "17a5698c5515c9a50f7e65cb2e98424f28a7a517e777bf53405891ab579e893e"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/pistol-2.mp3",
+   "s": 10703,
+   "h": "bfc30fc6b763a8c82150ef938be2ea678f8828d4a1bfcf8cda404fbbcba95802"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/rain.mp3",
+   "s": 321036,
+   "h": "0b92d40ea73fc33d44460c4ac8b328134d213bcb5d25610aae670772d99bfb26"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/reload-1.mp3",
+   "s": 23241,
+   "h": "e7d91d9cead0435c713db48ca7166d856e190dbef845f610d4c04c34b405af8c"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/reload-2.mp3",
+   "s": 23555,
+   "h": "85301f995fde1ade8f93ff7f506085bcc12a1408363ed1d14fa5f0a3702cffdc"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/rifle-1.mp3",
+   "s": 17599,
+   "h": "a67429aa888cb9b96361e4a4abfceca942bebcee7e4c673045d408d0381ecc7d"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/rifle-2.mp3",
+   "s": 8508,
+   "h": "1e7483ef1dc4993f7b60192caa6bea9f749926000781bde9348c50c7a55a1b17"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/rifle-3.mp3",
+   "s": 8195,
+   "h": "dd2cc3bc895c9da81124d8e7d5ab8134ab3a7e2c7ad12f1e35903a95a4e00807"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/rocket.mp3",
+   "s": 27003,
+   "h": "ad475b8ae1a1614e9ab97e057f580b6c7d249f7eb36c03a50ee067aec1366b5c"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/shield.mp3",
+   "s": 21360,
+   "h": "9740d4a9d8f2ecc11d60703bf897a5cd11e771d2b328f4f1c46a6e94307f7ced"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/shieldBreak.mp3",
+   "s": 12270,
+   "h": "ea0374207f7bd7a57f216955c1da52cb6ecfb7cd88d7aaf6c23b4c3f9bb2c520"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/shotgun-1.mp3",
+   "s": 18853,
+   "h": "d272b6e631632cc283f3d000193dbd9b4c73b9fedac6ee763f7646b17d4609d6"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/shotgun-2.mp3",
+   "s": 13210,
+   "h": "d3d009a9835754fc824f5413ee9b1890a340acc0e479aecef268e46b2b040ce5"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/slide-1.mp3",
+   "s": 15091,
+   "h": "bc91b78e040428534ebfa08f7f7178afdab33c42f2219fa5d1ba1834b73ff830"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/slide-2.mp3",
+   "s": 14464,
+   "h": "b211c6ad2d10662929ef2476af978eada2ca8b56d300cb0786f77b06ee51ba30"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/smg-1.mp3",
+   "s": 7254,
+   "h": "e34ed09d52de03496a1877eb2fc3feed1af2e866873b0483b4b299e06881485b"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/smg-2.mp3",
+   "s": 7881,
+   "h": "746180e0600affabec42ba516ec3acf67e3f9d56a6dcd2e65ebfede03821368b"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/smg-3.mp3",
+   "s": 6000,
+   "h": "a5de27369043e971f23578fd9af5a3846a58801d485385f55a7908c25c58a498"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/sniper-1.mp3",
+   "s": 16658,
+   "h": "1db7715508057e9808fcbcfa947767adba18752c3d9dbb36273ac401405e43e1"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/sniper-2.mp3",
+   "s": 12897,
+   "h": "cec56ce3c6ba7e7c8741696de8122c81817411fea8f15025c524567cc30e0536"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/splash.mp3",
+   "s": 20107,
+   "h": "8fcfb6354af41b14033fdd9ddb95132609e0d0a7314031f9eeedeb1c8cced6a2"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/step-1.mp3",
+   "s": 6000,
+   "h": "7e1e42e815ceed77a3b551b50b339fe093a04262825c7ca41de1f5e7d1002cf8"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/step-2.mp3",
+   "s": 5687,
+   "h": "301afbc3fb7fbd9da6602608b3c6c0028612fe3de6a56bc82d8248a97546dffe"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/step-3.mp3",
+   "s": 4747,
+   "h": "af8ccad416a3e4005614dabe299a588600c24518490717c52a6cde09285face5"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/step-4.mp3",
+   "s": 5060,
+   "h": "6445a1ca0010c95fd2971ebae1ec1a9710bcda82e91e48aaf76e9eb4881959d1"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/step-5.mp3",
+   "s": 4433,
+   "h": "9f7716820f7d8369293abaa23b851ec7e79e5d064067c44b59f6386ad2d53fc7"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/step-6.mp3",
+   "s": 4747,
+   "h": "92368267342807c8f7e923ea09b2220be7fd3ffb9614e7df877b477c691a85eb"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/storm.mp3",
+   "s": 289271,
+   "h": "a3235ef303a21f1bc20cd144a5ea48f5a56d1eb50d02fe0209dca522c1b2d8e8"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/swing-1.mp3",
+   "s": 7568,
+   "h": "84c69e3b5b8f025c1900fd6bbcf0b1d25952cd42649ed7640fc0d1336d79f00b"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/swing-2.mp3",
+   "s": 6314,
+   "h": "4aa1cadfa59674fadff2df644da3c363aaad45f7e361274a63202ff7f7b7017b"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/throw.mp3",
+   "s": 6941,
+   "h": "e1a9cad4bef51cfaf45d158028d8ec090a509ba88e18d9be8c3474e7e1b67d9f"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/victory.mp3",
+   "s": 71515,
+   "h": "35d69f11d5c1dc26d16a4dff8fe4c546cedb1f169b1064aefa3ba703b07400d3"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/wind.mp3",
+   "s": 257088,
+   "h": "c0d0fe4140c19b5aa019812179fc8656239312a5d6df42dd7c1bf63b5c199efa"
+  },
+  {
+   "p": "riftzone/client/public/assets/sfx/zoneWarn.mp3",
+   "s": 39228,
+   "h": "46b41657dd6a77076c45f8243d9413f0c90ac17853e87177e9ef80d16a3b3270"
   },
   {
    "p": "riftzone/client/public/assets/tex/asphalt_d.webp",
@@ -17618,8 +18478,8 @@
   },
   {
    "p": "riftzone/e2e/look.mjs",
-   "s": 4699,
-   "h": "38ed20f851833efc7c3479a33c4a5c5ff3e3a8ea14604ada548ae902e88c4f36"
+   "s": 5464,
+   "h": "2dbbe6ac5c09415cb0aa6f3dc79faf273b0c90eadbb709405edd90940a810a85"
   },
   {
    "p": "riftzone/e2e/online.mjs",
@@ -17633,8 +18493,8 @@
   },
   {
    "p": "riftzone/e2e/smoke.mjs",
-   "s": 4914,
-   "h": "f4e47c254351fc17f3043435d46e52d4fcb5f7aa90cd0a075621362de8f14500"
+   "s": 5962,
+   "h": "7e9beb9cd6a03944b1eb419f8506e17db246e3bb7060d080db4ced181c508ad8"
   },
   {
    "p": "riftzone/index.html",
@@ -19354,7 +20214,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241237,
-   "h": "c30a8904b18a66674e9f1aa2d47841ea256bb95a7293aff187c2a4a4d6274c68"
+   "h": "932eaf25f112e1568a3430a6d4be52cfd14e54347458d0e71d12d66483f7d13f"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
