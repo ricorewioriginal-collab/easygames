@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "07a2a4ced2b4",
- "generated": "2026-11-28T16:09:18+00:00",
- "commit": "508cdae758b4bb558e06dd567c9abc3b0a3d4599",
+ "version": "20f3959b0564",
+ "generated": "2026-11-28T17:34:14+01:00",
+ "commit": "5c1cdb6c0ae6534897cf9a02303dabf0bae3ac76",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -16427,14 +16427,34 @@
    "h": "9dfc5ef3411422c48339b5def22673a3411e0f3a808741c53e0eaaa4ed4a71cf"
   },
   {
-   "p": "riftzone/app/assets/index-48e8dafcc5.css",
-   "s": 23659,
-   "h": "48e8dafcc56dcaf97f7b185ec83854ae9e5db73e1e6d2053125d84acb88a4db8"
+   "p": "riftzone/app/assets/fonts/OFL.txt",
+   "s": 5424,
+   "h": "0defe4807af026ba4e576d25f0ec6a40a6890e4ed749e953ac53b8af479d666b"
   },
   {
-   "p": "riftzone/app/assets/index-fb7895fe5f.js",
-   "s": 1106728,
-   "h": "fb7895fe5f009df4181801b61f6db355362cc142306013ce3d6c58b1af3d7d21"
+   "p": "riftzone/app/assets/fonts/saira-600.woff2",
+   "s": 17980,
+   "h": "d20f5b8d2d6a1a236cf776fa3ac0bec671503824cbed5dedf656b61930dc87ee"
+  },
+  {
+   "p": "riftzone/app/assets/fonts/saira-800.woff2",
+   "s": 17984,
+   "h": "5afa98eefcd54d5e7c4d9e5dc5a01a8ae61dc6ad91e2bbc0aaed82525063ae91"
+  },
+  {
+   "p": "riftzone/app/assets/fonts/saira-900.woff2",
+   "s": 17772,
+   "h": "28e7f85ac4b26a1b9f2070fa6867c073457412414def415e9bd6387e7f3228f8"
+  },
+  {
+   "p": "riftzone/app/assets/index-1c60286334.js",
+   "s": 1106811,
+   "h": "1c6028633499ebf6b619ddef2a2a8d0ec9d7038128ae5a6aaec8ca4d2526f4c6"
+  },
+  {
+   "p": "riftzone/app/assets/index-bd9b589729.css",
+   "s": 28161,
+   "h": "bd9b589729e5432b079e20a3b50efb463786e56a856651be314fb74052b3734c"
   },
   {
    "p": "riftzone/app/assets/nature.glb",
@@ -16618,8 +16638,8 @@
   },
   {
    "p": "riftzone/app/index.html",
-   "s": 1608,
-   "h": "c39797cc30ad2022a33c4e6289461a13d9223523bb0cbbe8b7f519fdedc5c3f1"
+   "s": 2084,
+   "h": "a73793a8a3281188eeb07a9838b260d2bae5d9f77298973e6fd78deefd9522c0"
   },
   {
    "p": "riftzone/card.png",
@@ -16628,8 +16648,8 @@
   },
   {
    "p": "riftzone/client/index.html",
-   "s": 1500,
-   "h": "97728cf373452f451f3e5655d55d3046c806bd0728e95f7f27c4d2f60358b503"
+   "s": 1976,
+   "h": "a6b644890076e9ea855c169ea12bc9bdb60135be54de87859364c187bd841d55"
   },
   {
    "p": "riftzone/client/public/assets/cars/hatchback.glb",
@@ -16670,6 +16690,26 @@
    "p": "riftzone/client/public/assets/figuren/mann.glb",
    "s": 441968,
    "h": "9dfc5ef3411422c48339b5def22673a3411e0f3a808741c53e0eaaa4ed4a71cf"
+  },
+  {
+   "p": "riftzone/client/public/assets/fonts/OFL.txt",
+   "s": 5424,
+   "h": "0defe4807af026ba4e576d25f0ec6a40a6890e4ed749e953ac53b8af479d666b"
+  },
+  {
+   "p": "riftzone/client/public/assets/fonts/saira-600.woff2",
+   "s": 17980,
+   "h": "d20f5b8d2d6a1a236cf776fa3ac0bec671503824cbed5dedf656b61930dc87ee"
+  },
+  {
+   "p": "riftzone/client/public/assets/fonts/saira-800.woff2",
+   "s": 17984,
+   "h": "5afa98eefcd54d5e7c4d9e5dc5a01a8ae61dc6ad91e2bbc0aaed82525063ae91"
+  },
+  {
+   "p": "riftzone/client/public/assets/fonts/saira-900.woff2",
+   "s": 17772,
+   "h": "28e7f85ac4b26a1b9f2070fa6867c073457412414def415e9bd6387e7f3228f8"
   },
   {
    "p": "riftzone/client/public/assets/nature.glb",
@@ -16843,8 +16883,8 @@
   },
   {
    "p": "riftzone/client/src/ui/styles.css",
-   "s": 30181,
-   "h": "28c5e1ddb893c40dd6896ecc6a3d7d5ee09244423276d839b5aecb7a32579129"
+   "s": 36119,
+   "h": "2cf4aaef716718b51bcf821ff629d844dcc107063dd6d15fd388096efcb0842d"
   },
   {
    "p": "riftzone/deploy/Caddyfile.example",
@@ -18604,7 +18644,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241237,
-   "h": "1f9d10adf9d0b14b8296a43ac57d3d89b95b8d6c8d2a45dde529db07a5770a2b"
+   "h": "999094f630553b932c428956278ec0300f19cedcbf2fea9f2259491201bbce4b"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

@@ -264,6 +264,7 @@ export class Hud {
     s.slots.forEach((sl, i) => {
       const el = this.slots[i]!;
       el.classList.toggle('sel', i === s.sel && !s.build);
+      el.style.removeProperty('--r');
       const children: (HTMLElement | string)[] = [h('span', { class: 'n' }, i === 0 ? (d.touch ? '' : keyLabel(settings.data.keys.pickaxe)) : String(i))];
       if (i === 0) children.push(h('span', { class: 'ic' }, '⛏'));
       else if (sl.id >= 0) {
@@ -272,7 +273,9 @@ export class Hud {
         children.push(h('span', null, w ? `${ICONS[w.model] ?? ''} ${w.short}` : c?.name ?? '?'));
         if (w && sl.id !== GRENADE_ID) children.push(h('span', { class: 'q' }, String(sl.qty)));
         else children.push(h('span', { class: 'q' }, '×' + sl.qty));
-        children.push(h('span', { class: 'rar', style: `background:${hex(rarityColor(sl.rarity, settings.data.colorblind))}` }));
+        const rc = hex(rarityColor(sl.rarity, settings.data.colorblind));
+        el.style.setProperty('--r', rc + 'aa');
+        children.push(h('span', { class: 'rar', style: `background:${rc};color:${rc}` }));
       }
       el.replaceChildren(...children);
     });

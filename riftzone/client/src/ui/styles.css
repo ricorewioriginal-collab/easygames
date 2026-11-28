@@ -1360,6 +1360,292 @@ body.is-touch .hotbar .slot {
   pointer-events: auto;
 }
 
+/* ---------- Moderne Schicht: Glas, Leuchtkanten, kräftige Display-Schrift (Saira Condensed, OFL – @font-face in index.html) ---------- */
+:root {
+  --disp: 'Saira Condensed', system-ui, sans-serif;
+  --glass: linear-gradient(160deg, rgba(36, 44, 104, 0.72), rgba(12, 16, 42, 0.82));
+  --glow: 0 0 0 1px rgba(150, 170, 255, 0.22), 0 12px 32px rgba(4, 6, 20, 0.45);
+}
+.logo,
+.boot-logo,
+h1,
+h2,
+h3,
+.btn,
+.tag,
+.mode-card .big,
+.counter,
+.ammo-big,
+.bigmsg,
+.vbar span,
+.slot,
+.mat,
+.buildbar div,
+.lvl,
+.compass .strip,
+.result-place {
+  font-family: var(--disp);
+}
+.logo,
+.boot-logo {
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.panel {
+  background: var(--glass);
+  border: 0;
+  box-shadow: var(--glow);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  position: relative;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--rift);
+  opacity: 0.9;
+  pointer-events: none;
+}
+h3 {
+  color: #c9d1ff;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+}
+.btn {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, rgba(58, 68, 140, 0.92), rgba(30, 36, 86, 0.95));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.btn:hover,
+.btn:focus-visible {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+.btn.ghost {
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 10px rgba(11, 15, 36, 0.8);
+}
+.lobby .bottom .btn.ghost {
+  background: var(--glass);
+  box-shadow: var(--glow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-shadow: none;
+}
+.topbar .btn.ghost {
+  clip-path: none;
+  padding: 10px 14px;
+}
+.topbar .btn.ghost::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 3px;
+  background: var(--rift);
+  transform: scaleX(0);
+  transition: transform 0.18s ease;
+}
+.topbar .btn.ghost:hover::after,
+.topbar .btn.ghost:focus-visible::after {
+  transform: scaleX(1);
+}
+.btn.primary {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  padding: 18px 64px;
+  color: #1a0b24;
+  background: linear-gradient(100deg, #ffd23f 0%, #ffb02e 35%, #ff2fd0 100%);
+  overflow: hidden;
+  animation: playGlow 2.4s ease-in-out infinite;
+}
+.btn.primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+@keyframes shine {
+  0%,
+  55% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+@keyframes playGlow {
+  50% {
+    filter: brightness(1.12) drop-shadow(0 0 18px rgba(255, 80, 200, 0.6));
+  }
+}
+.tag {
+  background: linear-gradient(90deg, rgba(63, 242, 255, 0.25), rgba(182, 75, 255, 0.25));
+  color: #bff9ff;
+}
+.chal {
+  border-left: 3px solid var(--amber);
+}
+.chal.done {
+  border-left-color: var(--hp);
+}
+.chal .bar,
+.xpbar {
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.chal .bar i {
+  background: linear-gradient(90deg, #ffd23f, #ff8a2e);
+}
+.lvl {
+  box-shadow: 0 0 16px rgba(63, 242, 255, 0.5);
+}
+@media (min-width: 701px) {
+  .lobby .bottom {
+    position: absolute;
+    left: auto;
+    right: max(24px, env(safe-area-inset-right));
+    bottom: max(24px, env(safe-area-inset-bottom));
+    transform: none;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* HUD */
+.mini canvas {
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 0 2px rgba(63, 242, 255, 0.5),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.zoneinfo,
+.counter,
+.mat,
+.buildbar div {
+  background: linear-gradient(160deg, rgba(30, 36, 86, 0.72), rgba(10, 12, 30, 0.7));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.counter {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.counter i {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.vitals {
+  gap: 5px;
+}
+.vbar {
+  height: 18px;
+  background: rgba(6, 8, 22, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.vbar i {
+  position: relative;
+  box-shadow: 0 0 12px currentColor;
+}
+.vbar.hp i {
+  color: rgba(79, 255, 138, 0.5);
+}
+.vbar.sh i {
+  color: rgba(63, 182, 255, 0.5);
+}
+/* Segmente und Glanz über den Balken */
+.vbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), rgba(6, 8, 22, 0.55) calc(10% - 2px) 10%);
+  pointer-events: none;
+}
+.vbar span {
+  z-index: 1;
+  font-size: 0.95rem;
+  font-weight: 800;
+  top: -1px;
+}
+.hotbar {
+  gap: 6px;
+}
+.slot {
+  --r: rgba(255, 255, 255, 0);
+  background: linear-gradient(180deg, rgba(14, 18, 44, 0.55) 30%, var(--r) 140%);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    border-color 0.12s;
+}
+.slot.sel {
+  border-color: #fff;
+  transform: translateY(-6px) scale(1.08);
+  box-shadow:
+    0 0 0 2px rgba(63, 242, 255, 0.6),
+    0 0 22px rgba(63, 242, 255, 0.45);
+}
+.slot .rar {
+  height: 5px;
+  box-shadow: 0 0 10px currentColor;
+}
+.slot .q {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.ammo-big {
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-style: italic;
+}
+.mat {
+  font-weight: 800;
+  font-size: 1.05rem;
+  border-radius: 4px;
+}
+.mat.sel {
+  outline: 0;
+  box-shadow:
+    0 0 0 2px var(--teal),
+    0 0 14px rgba(63, 242, 255, 0.5);
+}
+.buildbar div {
+  font-weight: 800;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+.bigmsg {
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
 /* ---------- Kleine Bildschirme ---------- */
 @media (max-width: 700px) {
   .lobby {
