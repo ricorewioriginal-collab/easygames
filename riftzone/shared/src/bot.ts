@@ -199,8 +199,19 @@ function weaponScore(id: number, dist: number): number {
   switch (w.model) {
     case 'shotgun':
       return dist < 10 ? 10 : dist < 18 ? 5 : 0.5;
+    case 'double':
+      return dist < 7 ? 11 : dist < 14 ? 4 : 0.3;
     case 'smg':
+    case 'mpistol':
       return dist < 22 ? 8 : dist < 40 ? 5 : 1;
+    case 'minigun':
+      return dist < 30 ? 9 : dist < 60 ? 6 : 2;
+    case 'dmr':
+      return dist < 15 ? 3 : dist < 160 ? 8.5 : 6;
+    case 'crossbow':
+      return dist > 50 ? 8 : dist > 20 ? 6 : 1;
+    case 'gl':
+      return dist > 12 && dist < 70 ? 6.5 : 0.5;
     case 'rifle':
     case 'burst':
       return dist < 10 ? 4 : dist < 90 ? 8 : 5;
@@ -458,9 +469,10 @@ function tryFire(p: Player, b: Brain, dist: number, err: number, inp: PlayerInpu
   const range = w ? w.range : 3;
   const canShoot = p.sel > 0 && !!w && !!sl && sl.qty > 0 && p.reloadT <= 0;
   const tol = 0.07 + 2.2 / Math.max(4, dist);
-  if (canShoot && b.reaction <= 0 && err < tol && dist < range) inp.buttons |= Btn.Fire;
+  // Rotations-MG: Feuer gehalten lassen, damit es nicht immer wieder neu anläuft
+  if (canShoot && b.reaction <= 0 && err < (w!.spinup ? tol * 2 : tol) && dist < range) inp.buttons |= Btn.Fire;
   if (p.sel === 0 && dist < 2.5) inp.buttons |= Btn.Fire;
-  if (ads && w && w.model !== 'shotgun' && dist > 25 && b.skill > 0) inp.buttons |= Btn.Aim;
+  if (ads && w && w.model !== 'shotgun' && w.model !== 'double' && w.model !== 'minigun' && dist > 25 && b.skill > 0) inp.buttons |= Btn.Aim;
   if (sl && w && sl.qty <= 0 && p.ammo[w.ammo]! > 0 && p.reloadT <= 0) inp.actions.push(packAct(Act.Reload));
 }
 
@@ -1060,7 +1072,7 @@ function fight(m: Match, p: Player, b: Brain, e: Player, inp: PlayerInput): void
     b.strafe = b.rng.chance(0.5) ? 1 : -1;
     b.strafeT = b.rng.range(0.4, 1.3);
   }
-  const ideal = !w ? 1.5 : w.model === 'shotgun' ? 6 : w.model === 'smg' ? 12 : w.model === 'sniper' ? 90 : w.model === 'launcher' ? 35 : 30;
+  const ideal = !w ? 1.5 : w.model === 'shotgun' || w.model === 'double' ? 6 : w.model === 'smg' || w.model === 'mpistol' ? 12 : w.model === 'sniper' || w.model === 'crossbow' ? 90 : w.model === 'dmr' ? 60 : w.model === 'launcher' || w.model === 'gl' ? 35 : 30;
   const team = m.cfg.teamSize > 1 && b.skill > 0;
   inp.mx = clamp(b.strafe * (b.skill === 0 ? 0.5 : team ? 0.6 : 1) + (team ? b.flank * 0.55 : 0), -1, 1);
   inp.mz = dist > ideal * 1.4 ? 1 : dist < ideal * 0.6 ? -0.8 : 0;

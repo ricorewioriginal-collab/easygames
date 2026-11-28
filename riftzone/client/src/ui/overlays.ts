@@ -2,6 +2,7 @@
 import { MAP_SIZE } from '../../../shared/src/constants';
 import { EMOTES } from '../../../shared/src/cosmetics';
 import { AMMO_NAMES, CONSUMABLES, GRENADE_ID, RARITY_NAMES, WEAPONS, damageFor } from '../../../shared/src/items';
+import { weaponIcon } from '../render/weaponicons';
 import type { NetZone, SelfState } from '../../../shared/src/protocol';
 import { Phase } from '../../../shared/src/types';
 import { h, hex } from '../core/dom';
@@ -174,6 +175,7 @@ export class InventoryView {
           },
         },
         h('span', { class: 'muted' }, `Platz ${idx}`),
+        w ? h('img', { class: 'wi', src: weaponIcon(sl.id, sl.rarity) || undefined, alt: '' }) : '',
         h('span', { class: 'nm' }, name),
         sl.id >= 0 ? h('span', { class: 'muted' }, RARITY_NAMES[sl.rarity] ?? '') : '',
         h('span', null, info),
