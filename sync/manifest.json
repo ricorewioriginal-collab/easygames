@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "aced1f121024",
- "generated": "2026-11-28T17:12:47+00:00",
- "commit": "1978760edcf4e932d1c0401077d2aa7600640fdf",
+ "version": "12f634ccf5a9",
+ "generated": "2026-11-28T17:54:11+00:00",
+ "commit": "ddf2faa8c3c284c1dba5c33feac15a148e2a4985",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -13597,6 +13597,476 @@
    "h": "62759995b42672bed9d17515b2145b873d408dddcedeb55dbe93b6918e99047b"
   },
   {
+   "p": "pride-city/assets/audio/covers/bluemoon.webp",
+   "s": 14666,
+   "h": "a66c419739d5ab5733f69994eccf575f8b539a259577f8cf9683b921852525ad"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/daydreams.webp",
+   "s": 16900,
+   "h": "092dd7bbfa8c72b5a88afdf2da52ccf5651d066bee944e44f3d942ac10130925"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/funkydisco.webp",
+   "s": 8298,
+   "h": "c38931baf0987e5eec1b6dfd1e44ef64820be47eb89ab2c653a2e09ea1be7805"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/happydance.webp",
+   "s": 11782,
+   "h": "36e95df5e4bd83b023c624ce5d9a291afb28decd3b0076db8f4e2317ee7407bc"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/keepingcool.webp",
+   "s": 12848,
+   "h": "f3aa4c3d89e05f2c316ef84acf77ed4d6d7396d9f8aff1ab83fc651e75267129"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/laundry.webp",
+   "s": 12540,
+   "h": "ea71503d97d7716132a7df476f17d1d5d6f21ad58c6abd608cab21550060b1f9"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/lovelove.webp",
+   "s": 11026,
+   "h": "fa26ed5b75cbff6f2fc282395e36776c354914156a816033ebf876759b30a1bd"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/makefunk.webp",
+   "s": 7846,
+   "h": "da061834b930312daf3ff02f913c076a4ef69408f51f0ce78bb912baa20ac02e"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/mutantclub.webp",
+   "s": 12698,
+   "h": "f33954bf2914f59053e87a7b597ce16c06bee8964605e08e276ec7dd6b52a4cb"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/nightlife.webp",
+   "s": 11758,
+   "h": "c4de24f3868a4fa7a9d2ead1d6a1ca511b462f3a4ef185143fc5fb21299abcce"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/title.webp",
+   "s": 14428,
+   "h": "7370e3ee0587baaccd6d62d42be81c4b25b556b6f1b4087c43aa2d362f51f520"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/weusedtodance.webp",
+   "s": 8990,
+   "h": "e195db87feb8c345127f591eab1dd01e8d2be0513ded2729ce1755453317dff8"
+  },
+  {
+   "p": "pride-city/assets/audio/covers/windowsdown.webp",
+   "s": 11422,
+   "h": "9afce17043f810e38b6590d819867d2d8746ed017d0ac9e5029367f056228d4e"
+  },
+  {
+   "p": "pride-city/assets/audio/music/bluemoon.m4a",
+   "s": 1237069,
+   "h": "b24475d3877c7b13cfbd7597e2584584f20943151c5d1ee847ffba5377c8bc64"
+  },
+  {
+   "p": "pride-city/assets/audio/music/daydreams.m4a",
+   "s": 1238772,
+   "h": "75be1e9f6ef82526a7a3f2ae06b87481b5bbfd7e776772d1fed09dd5f6b95712"
+  },
+  {
+   "p": "pride-city/assets/audio/music/funkydisco.m4a",
+   "s": 1100403,
+   "h": "635aa4ebfc5c46178eea92bf8c52a88a3125a243778d58e3142b317003ae6c59"
+  },
+  {
+   "p": "pride-city/assets/audio/music/happydance.m4a",
+   "s": 1241919,
+   "h": "4edfea9dd68faea09aa9b058bf06eaf7e30a4f55c611c2ac22a6ee92662db478"
+  },
+  {
+   "p": "pride-city/assets/audio/music/keepingcool.m4a",
+   "s": 1242939,
+   "h": "370fb3ffb6a86a80bdccce0e699493edb3c476af981bb0d9199cd731d01bf963"
+  },
+  {
+   "p": "pride-city/assets/audio/music/laundry.m4a",
+   "s": 1238091,
+   "h": "22fdbbfbd668ee20f917cbdf8801cebcf2c78fc1dcff62ffe149355af4eb8b9f"
+  },
+  {
+   "p": "pride-city/assets/audio/music/lovelove.m4a",
+   "s": 1237487,
+   "h": "27b28f6d8acece77d9242c06aea2cadc5777069f5b3a881f3d9943e01c8cc827"
+  },
+  {
+   "p": "pride-city/assets/audio/music/makefunk.m4a",
+   "s": 1244685,
+   "h": "6b4cd64751fef6a8cdc74aca03f1162490dc82426a4b2a34a70fb21d7c94aff0"
+  },
+  {
+   "p": "pride-city/assets/audio/music/mutantclub.m4a",
+   "s": 1081599,
+   "h": "c8831f5f90ce1f7cce6a0a7829b8f294fde1b8a47c1b7c470831861d728470cd"
+  },
+  {
+   "p": "pride-city/assets/audio/music/nightlife.m4a",
+   "s": 1235966,
+   "h": "ebd4500fdb394f246aca78455b20b0a1c21a285f9197c40e5f01f5c17d551b55"
+  },
+  {
+   "p": "pride-city/assets/audio/music/title.m4a",
+   "s": 1251840,
+   "h": "5fb00220e26faf96de60a5c50e10224a5d7fd7b0e13b952f43959cc6039a743f"
+  },
+  {
+   "p": "pride-city/assets/audio/music/weusedtodance.m4a",
+   "s": 1236449,
+   "h": "515df56c61bf0b0626716d56128d4df934705ff941f940744fe4ff517c720dbe"
+  },
+  {
+   "p": "pride-city/assets/audio/music/windowsdown.m4a",
+   "s": 1240888,
+   "h": "6fe0591d83f3bd78141a475e10b92f8b76294c05f1eafd42509a9f8ea697a402"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/applause.m4a",
+   "s": 40560,
+   "h": "7b2fbb3b50aa7770cb9bf220ad2d9b7673e6412947b1a1ee892ab9395c27451a"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/camera.m4a",
+   "s": 4399,
+   "h": "75e2cc937597b31640301c7e01cab5d6535838111dc224570501b55b778dad55"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/cardoor.m4a",
+   "s": 6107,
+   "h": "c3fa7b8aa5a27619b6245deb367964f18ff16a2b91b7c26122187165f25a004b"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/carstart.m4a",
+   "s": 16285,
+   "h": "3e38cc2e49f29371439a2b3ed093a2062d6c89d9aec6a5b84e3a4efb60f709d4"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/cash.m4a",
+   "s": 28701,
+   "h": "c9047e13c0d9ac4392f64eca550313eac3673f15a043ddee5db131d452456558"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/cheers.m4a",
+   "s": 15138,
+   "h": "ccee2ae8fdfe1e1ebba9fb424c83218ede3204b9f5bedf9126537e8527ea7fba"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/coin1.m4a",
+   "s": 7376,
+   "h": "037bfe027d58109fd1179b7183dd8aba32824a40b0ba5cff4b68775bcd488579"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/coin2.m4a",
+   "s": 2446,
+   "h": "8f32f76296e2f11d0497b829d75aa117c70e9e9a6e374f8fc179c13e5df4fc53"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/cook.m4a",
+   "s": 3458,
+   "h": "300c83c047a161319a875db195835fb043ce6156ee8e022ab141c2b93090fc9e"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/crash1.m4a",
+   "s": 4262,
+   "h": "e032e32f7315b549ed0c2b5ae8e9436e1dd518e5bdbc4e44baf1d04fc2eb2484"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/crash2.m4a",
+   "s": 6425,
+   "h": "5c4d91278162f708588e8523cf96f16f9929e48491c9609bbdb93cfa37153a89"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/creak.m4a",
+   "s": 6162,
+   "h": "8bd2c11d8b8a948f3c2af213473be23fce817ff3340f0efb9cd1ba355590fe2c"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/crowdaah.m4a",
+   "s": 26224,
+   "h": "2a12806ce24c3abf94066906f993daeccd9cb318efe4ad8cc494b37681a4750c"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/dog1.m4a",
+   "s": 3635,
+   "h": "3351e0ae5ddd993c844190db7fbe245aef1ffad2c59a9083b2c56c7f78d4089b"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/dog2.m4a",
+   "s": 3385,
+   "h": "cd3da7bae3504d707b371aa2c5688cd0c67b8cb703166ed994c8b2739fe72421"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/door1.m4a",
+   "s": 8691,
+   "h": "aa4470482fc8731a2f6079d649b60113fe57741fc520c4939a23a5f642f79ce9"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/door2.m4a",
+   "s": 4988,
+   "h": "f41953b044b33100c6fb6dd83a653e6886da43ab9020db67cecac484237a49c6"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/gasp.m4a",
+   "s": 13406,
+   "h": "9d45aba35dc022fd192e340bbd77e04be87d061b570b04064fe9c3569666f98d"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/giggle.m4a",
+   "s": 21774,
+   "h": "21ed5357663f538c8f24f0c199d548e110a5c3f4bbc3bdca99358fde10a3e211"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/glass1.m4a",
+   "s": 2458,
+   "h": "bb8aa2138d18c1677705703f59897e4e9ac36417378602754d9d7597a1ab2b5b"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/glass2.m4a",
+   "s": 2074,
+   "h": "6350cc5d7a2507a1726b9c0bf41969a2b727f18e586fd9e74c00afc4c671c2ce"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/hello.m4a",
+   "s": 14821,
+   "h": "30f6dc5f367d8bc67b840dcd545e5748b0e19399fe4283b6e5e09fed54797d0a"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/horn.m4a",
+   "s": 4933,
+   "h": "30cb5caf299ecd7a26e6c923dfa8663ef4fb5c07e7aa1db92a2671a9c5ca72d0"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_birds.m4a",
+   "s": 206481,
+   "h": "2db7d5ebf723dd2cf2dfd820b113eb1698ff6b165d085ffa6f3ab79c6b9173e4"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_crickets.m4a",
+   "s": 206321,
+   "h": "f648a477f759e13b82985e20982b54a59a47beb2645beff3519c5e859af8e65b"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_crowd.m4a",
+   "s": 238041,
+   "h": "fa0426d6a69a99dcb328bbe970c33bcd8b1b74aae80bb9b3e8eb0be10104a6f9"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_engine.m4a",
+   "s": 8275,
+   "h": "91a1409a25aa9d135506b6582795a2eed29a348c9515072dd31acef0c44dfe86"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_rain.m4a",
+   "s": 206240,
+   "h": "d3d48a5a7c21c30f38cdbe7ec847214c4177af30dce6eee797da91d8654def0a"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_sea.m4a",
+   "s": 45370,
+   "h": "a9951a58a76602cedde29c415edb4d57a0e6807cf32b5f38f1e7489b6ef1171e"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_shower.m4a",
+   "s": 20754,
+   "h": "55eee88bf5ca959d4224d4d95dfb2db904183aa6824c340c559afab24b8f4c25"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_traffic.m4a",
+   "s": 129652,
+   "h": "99828f1d8f6584110d18150ab9a2ceb3180356f441b84b72a8cac6be311c138c"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/l_wind.m4a",
+   "s": 173122,
+   "h": "4e168145aecad4f3515f17792d9cd97f36ed06a5046e5ad7c548abc75daa9faf"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/laugh.m4a",
+   "s": 9514,
+   "h": "4f515a634c7c3d7404d75e927e7f5856aa9d11a44aaa9ef0e93883328e831d63"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/pour.m4a",
+   "s": 4456,
+   "h": "9fa40613c52281ccf5be136d4b2bbcb2be05c45477d50df354ab1451d27680c9"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/punch1.m4a",
+   "s": 3361,
+   "h": "ef004ad018dc68f2319c49aeee87ebcd5b7512fccf0586bf3257b51002095cb0"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/punch2.m4a",
+   "s": 3747,
+   "h": "1a49e12d1206d1bda77834fa7edf3657c31728177a2c99a269dad5ddb274ee63"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/punch3.m4a",
+   "s": 4146,
+   "h": "851a3ceacd7979d2b4e8b2385dfa918e3ac863b59b492247fa88df7ce2e82a99"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/sheets1.m4a",
+   "s": 12777,
+   "h": "4c3a15308a09297f48f547df884a124919c294cc49d3c123f6ccc03212c71f98"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/sheets2.m4a",
+   "s": 5890,
+   "h": "89e0db0a479dfc3fb52d2456fdd1ddd7dbee952bf71eba12c3e1ee091833eb8f"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/siren.m4a",
+   "s": 50308,
+   "h": "76a6bb6739f29a49a95c2b98aec0a52995e006acca6c32656fd2ca0e5696ab15"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/slap.m4a",
+   "s": 3903,
+   "h": "77b2cf2e861883aec470d1a0ced71d086750a10c14850a3d56122b9cf109759f"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/splash.m4a",
+   "s": 5911,
+   "h": "38095351252c34976d0e0ffd9a7b2194bd9495feea57e9f6a861330420b6938f"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/step1.m4a",
+   "s": 4560,
+   "h": "459608065e8db3a9ce7583ce58ffaf8d5047d9af1d346de98e3d751c59a73114"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/step2.m4a",
+   "s": 4660,
+   "h": "19f129fdfcf5215ca0d602343ae1877a57ae2aaf98eaa2e40ceab646d08586a4"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/step3.m4a",
+   "s": 5192,
+   "h": "1b26b0e44722f28fe6fa8cec2d20d1df9e8f93d0398f51bd6b9e10857c0ec6aa"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/step4.m4a",
+   "s": 3605,
+   "h": "40dbd1c997287ff255f0c191241b8eb32ab04bc9f1d26338d2b0ed4dad2b5fe5"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/ui_back.m4a",
+   "s": 1719,
+   "h": "98f36f92edc38ea52009dd88ad63b94c9a28d24b628c63ba01affcc6a1e1d544"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/ui_miss.m4a",
+   "s": 2099,
+   "h": "9c3b190699ca8f79e3b05de79c82bbf9f327b26565c07c287e09ea3024c101bb"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/ui_move.m4a",
+   "s": 1505,
+   "h": "c198da8dfe65fa8925332d5e697edc450bd5ad49a8969bb617685eb5e11a79d9"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/ui_ok.m4a",
+   "s": 3582,
+   "h": "0126a18db89261fbda5dd0945059a372284f706df87e7f69d43230065e201e33"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/ui_open.m4a",
+   "s": 2280,
+   "h": "396e98df4983e0b66d4ccb92fddad25212c67eb86f4f37496f503cbb88c62950"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vf1.m4a",
+   "s": 3523,
+   "h": "40e3f1e17ac992f76d4ac6d17f8474bed741f529ac32757e8dcdc08188ad910b"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vf2.m4a",
+   "s": 3221,
+   "h": "457b3d84a00d0a5e812eebcd90a4ef89a15a5307c994db80e6c9589bcca27402"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vf3.m4a",
+   "s": 3399,
+   "h": "9ee55d407840653a206f84f66a134a5dcf3631db34f63bec6bea12105025e167"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vf4.m4a",
+   "s": 3186,
+   "h": "e9b55317c2631750887a6ca3ef3e017361b75030a758b987428a41a43ec66eb3"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vf5.m4a",
+   "s": 3024,
+   "h": "3c78f97a6674d19b836642b12bdcf6e14674db27458ed24ce22b89ad45bf9baf"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vm1.m4a",
+   "s": 2726,
+   "h": "72af88934b1a03630d7f24291946d2a0fa1ce404d497728418f0a5affabf134f"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vm2.m4a",
+   "s": 2908,
+   "h": "d5734e7b32ee83dc57980a539087aee7b7301feb5949c4307b193a6e3143d1a4"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vm3.m4a",
+   "s": 3106,
+   "h": "cd1447e9a2fd8f13831378d6c877450b50df4506785c568e61e29f59abe8f4f0"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vm4.m4a",
+   "s": 2780,
+   "h": "580f234049645410cfda7beac8499c5444a13272c3f804ffc9a10c82679ee80f"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vm5.m4a",
+   "s": 3025,
+   "h": "777bb7ac929ef3e8d2a217a53bf7fba1f72acadc66026c324e004196951ce7f2"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vm6.m4a",
+   "s": 3027,
+   "h": "e0519437756553baa2c245049d111af4d5af25d73064edaf3e2139481d458229"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vw1.m4a",
+   "s": 3273,
+   "h": "59eab8f72c79e2914266a3bfa1755cdefa059bf9b81ae028b72e723cce4f7424"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/vw2.m4a",
+   "s": 2981,
+   "h": "09110634e84296e357d67682ac175775ec445f88035d8724000c314d199f8822"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/whistle.m4a",
+   "s": 6063,
+   "h": "50bc275d84a855fbac931f3c864adb2fd2fe586035703a359b41f41a0fc02907"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/win1.m4a",
+   "s": 8175,
+   "h": "772c8ca4e24235e0bde5b34404004c52aca35f4c58e1b3f1a2d368e5be535b98"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/win2.m4a",
+   "s": 4423,
+   "h": "cbbb26686ebba53d5080d9169b282c244a9243656e37464abc74c6a51ccc6971"
+  },
+  {
+   "p": "pride-city/assets/audio/sfx/wolfwhistle.m4a",
+   "s": 9133,
+   "h": "508b2f12a16d31e7afd627640e0f97d27bf2ab8fc589de0d847860c6fee9380a"
+  },
+  {
    "p": "pride-city/assets/babylon-C4qW1fZ1.js",
    "s": 4009180,
    "h": "91f636db384b8f6b048430a0a4049cc47aaab537ae568f695fcd27c5ed6ee717"
@@ -14497,14 +14967,14 @@
    "h": "fd5e5fe8bbf1d3729b6bd725165d58490e9cbd8dd46ce42314b01f20951a302b"
   },
   {
-   "p": "pride-city/assets/index-DP_x9bmR.css",
-   "s": 46511,
-   "h": "9f8c3cb370ae2a4d23a18644c0531f698470dbf40aee3a2b6b5c8ff4731c9628"
+   "p": "pride-city/assets/index-CYxnV-Im.js",
+   "s": 1407504,
+   "h": "98c520b6e19a02d185a80d7835b1b71b0a370261f5ff5420beea3ed98f27b023"
   },
   {
-   "p": "pride-city/assets/index-DSKbuoyb.js",
-   "s": 1395296,
-   "h": "10771e00f55622785bca0770d6f9bcc8655f8413088f81d6cdd0d5bba1d40e9c"
+   "p": "pride-city/assets/index-l1QXET6l.css",
+   "s": 52318,
+   "h": "6c54335043a006da55b2a0b011080c40bec42146c558a416f54c822a1ac7fb19"
   },
   {
    "p": "pride-city/assets/kitchen/fridge_A.bin",
@@ -15414,7 +15884,7 @@
   {
    "p": "pride-city/index.html",
    "s": 5862,
-   "h": "e47f2222c09a8710ffc003d5e978021cd5974fc6f8c240ffab3b4533c187b820"
+   "h": "b961958aa888f5e9ed12551910a1dce3e1c17abfe8a85596cd6649c410fa232b"
   },
   {
    "p": "pride-city/logo.svg",
@@ -18884,7 +19354,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241237,
-   "h": "55c1915b275dd518eb050556515b0d82118d067e45cd5c253712ba10dab2acf0"
+   "h": "c30a8904b18a66674e9f1aa2d47841ea256bb95a7293aff187c2a4a4d6274c68"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

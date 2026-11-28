@@ -1,7 +1,7 @@
 /* Oberflächen-Bausteine: Menü (Konsolen-Stil), Ladebildschirm, Dialog, Tastenhilfe, Toasts.
    Alle Bausteine werden über dieselben Aktionen bedient (Input), Maus/Touch klicken direkt. */
 import type { Input, InputMode } from '../engine/Input';
-import { sfx } from '../engine/Audio';
+import { sfx, music, currentMusic, nowPlaying, voice, coverOf } from '../engine/Audio';
 
 export const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -130,12 +130,21 @@ export class Loading {
   constructor() {
     this.el = el(`<div id="loading" class="off"><div class="art">${['#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787'].map((c, i) =>
       `<i style="top:${18 + i * 7}vh;background:${c};animation-delay:-${i * .7}s"></i>`).join('')}</div><img class="key" src="cover.jpg" alt="Pride City – Ein Leben in allen Farben" decoding="async"><div class="ring"></div>
-      <div class="cap"><div class="kick"></div><h2></h2><div class="tip"></div><div class="bar"><b></b></div><div class="pct"><span class="st">Lädt …</span><span class="n">0 %</span></div></div></div>`);
+      <div class="cap"><div class="kick"></div><h2></h2><div class="tip"></div><div class="bar"><b></b></div><div class="pct"><span class="st">Lädt …</span><span class="n">0 %</span></div></div><div class="np" aria-live="polite"></div></div>`);
     document.body.appendChild(this.el);
+    nowPlaying.sub((t) => this.np(t));
+  }
+  /** Musik im Ladescreen (wie bei großen Open-World-Spielen): Titelmusik mit „Jetzt läuft“, danach zurück zur vorigen Stimmung */
+  private prev: string | null = null;
+  private np(t = nowPlaying.get()) {
+    const n = $('.np', this.el);
+    n.classList.toggle('has', !!t);
+    n.innerHTML = t ? `<img src="${coverOf(t)}" alt=""><span><small>Jetzt läuft</small><b>${t.t}</b><small>${t.a}</small></span>` : '<span><b>♪ Tippen für Ton</b></span>';
   }
   show(kick: string, title: string) {
     $('.kick', this.el).textContent = kick; $('h2', this.el).textContent = title;
     this.progress(0); this.el.style.display = 'flex';
+    this.prev = currentMusic(); music('title'); this.np();
     void this.el.offsetWidth; this.el.classList.remove('off');
     let i = Math.floor(Math.random() * TIPS.length);
     const tip = $('.tip', this.el); tip.textContent = TIPS[i];
@@ -147,10 +156,24 @@ export class Loading {
     if (st) $('.st', this.el).textContent = st;
   }
   hide() {
+    if (currentMusic() === 'title' && this.prev && this.prev !== 'title') music(this.prev as 'city');
     clearInterval(this.tipT); this.el.classList.add('off');
     setTimeout(() => { if (this.el.classList.contains('off')) this.el.style.display = 'none'; }, 500);
   }
 }
+
+/* „Jetzt läuft“-Karte im Spiel: bei jedem neuen Titel kurz Cover, Titel und Künstler (wie bei modernen Open-World-Spielen) */
+let cardEl: HTMLElement | null = null, cardT = 0, cardLast = '';
+function trackCard(t: ReturnType<typeof nowPlaying.get>, tries = 0) {
+  if (!t || t.f === cardLast || nowPlaying.get() !== t) return;
+  // im Ladescreen steht es schon oben rechts: Karte erst zeigen, wenn das Spiel zu sehen ist
+  if (document.querySelector('#loading:not(.off)')) { if (tries < 20) setTimeout(() => trackCard(t, tries + 1), 700); return; }
+  cardLast = t.f;
+  if (!cardEl) { cardEl = el('<div id="trackcard" aria-live="polite"></div>'); document.body.appendChild(cardEl); }
+  cardEl.innerHTML = `<img src="${coverOf(t)}" alt=""><span><small>♪ Jetzt läuft</small><b>${t.t}</b><small>${t.a}</small></span>`;
+  cardEl.classList.add('on'); clearTimeout(cardT); cardT = window.setTimeout(() => cardEl?.classList.remove('on'), 5000);
+}
+nowPlaying.sub((t) => trackCard(t));
 
 /* ---------- Dialog mit Schreibmaschinen-Text und Antworten ---------- */
 export interface Line { who: string; color?: string; pron?: string; text: string | (() => string); choices?: Array<{ label: string; sub?: string; fn?: () => void }> }
@@ -175,6 +198,9 @@ export class Dialog {
     const w = $('.who', this.el!);
     w.innerHTML = esc(l.who) + (l.pron ? `<small>${esc(l.pron)}</small>` : ''); w.style.background = l.color || 'var(--hi)';
     this.full = typeof l.text === 'function' ? l.text() : l.text; this.shown = 0; $('.txt', this.el!).textContent = '';
+    // Stimme der sprechenden Figur (Silben wie in vielen Rollenspielen) – nach Pronomen, they/them mit mittlerer Stimmlage
+    const pr = (l.pron || '').toLowerCase();
+    if (pr) voice(/^sie/.test(pr) ? 'f' : /^er/.test(pr) ? 'm' : (l.who.length % 2 ? 'f' : 'm'), 2, 0, /^(they|dey|xier)/.test(pr) ? (l.who.length % 2 ? .9 : 1.12) : 1);
     this.menu?.el.remove(); this.menu = null;
     if (l.choices) {
       this.menu = new Menu(l.choices.map((c) => ({ label: c.label, sub: c.sub, fn: () => { c.fn?.(); this.next(); } })));

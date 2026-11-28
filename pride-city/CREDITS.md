@@ -21,7 +21,7 @@ Alle eingebundenen Modelle sind kostenlos und frei nutzbar (CC0 / Public Domain)
 | 3D-Grafik | im Build gebündelt | three.js – https://threejs.org | MIT |
 
 Lizenztext: `assets/LICENSE-KayKit.txt`. Die Modelle sind unverändert; Kleidung, Haut und Haare werden zur Laufzeit per Shader in Pride-Farben und Outfits umgefärbt (`src/game/Actor.ts`).
-Alles Übrige (Pride-Deko, Flaggen, Neon-Schilder, Bäume, Himmel, Club, Oberfläche, Musik- und Klang-Generator, Texte) ist für Pride City selbst gebaut.
+Alles Übrige (Pride-Deko, Flaggen, Neon-Schilder, Bäume, Himmel, Club, Oberfläche, Texte) ist für Pride City selbst gebaut.
 
 ## Menschen (seit 27.11.2026)
 
@@ -70,3 +70,31 @@ Alle Autos (eigene Wagen, Verkehr, Taxi, Streifenwagen, Show- und Rennautos) sta
 Änderungen: Die Pakete wurden in einzelne Autos geteilt, ausgerichtet, auf Straßenmaß gebracht, Innenraum und Kleinteile entfernt,
 Geometrie vereinfacht (`_lo` für den Verkehr am Handy) und Texturen auf 512 px verkleinert (`pride-city-src/scripts/cars.mjs`).
 Taxi (gelb) und Lieferwagen (hell) sind umgefärbte Fassungen der Limousine bzw. des Vans.
+
+
+## Musik und Klänge (seit 28.11.2026)
+
+Alle Aufnahmen sind **CC0 1.0 (Public Domain)** – frei nutzbar, auch kommerziell, ohne Pflicht zur Namensnennung. Wir nennen die Urheber trotzdem gern.
+Die Dateien wurden gekürzt (Musik auf 2:30 mit Ausblende), in der Lautstärke angeglichen, Schleifen weich verbunden und als AAC (`.m4a`) gespeichert.
+Das Autoradio spielt weiter die eigenen Sender live von laut.fm; dort wird nichts kopiert.
+
+| Was | Datei(en) | Herkunft | Lizenz |
+|---|---|---|---|
+| Musik: „Back In The 80s“, „Love Love Love“, „Happy Dance“ (Happy Electronic), „Night Life“, „Day Dreams“, „We Used To Dance“, „Mutant Club“ (Retro Wave 1/2), „Windows Down“, „Keeping Cool“, „Laundry On The Wire“ (Lo-Fi And Chill), „Make Funk“ (Funk) | `assets/audio/music/title, lovelove, happydance, nightlife, daydreams, weusedtodance, mutantclub, windowsdown, keepingcool, laundry, makefunk.m4a` | HoliznaCC0 – OpenGameArt: https://opengameart.org/content/happy-pop-electronic-collection, …/retro-wave-collection, …/lo-fi-and-chill-collection, …/funk-collection (Spiegel github.com/zuujis-cc0) | CC0 1.0 |
+| Musik: „Funky Disco Beats to Boogie/Woogie to“ | `assets/audio/music/funkydisco.m4a` | Fupi – OpenGameArt: https://opengameart.org/content/funky-disco-beats-to-boogiewoogie-to | CC0 1.0 |
+| Musik: „Blue Moon Beach“ | `assets/audio/music/bluemoon.m4a` | Tsorthan Grove – OpenGameArt: https://opengameart.org/content/blue-moon-beach | CC0 1.0 |
+| Menü-Klänge, Schritte (Beton), Schläge, Glas, Münzen, Türen, Stoff, Knarzen, Jingles | `assets/audio/sfx/ui_*, punch*, glass*, coin1, door*, sheets2, creak, win*` | Kenney – „Interface Sounds“, „Impact Sounds“, „RPG Audio“, „Casino Audio“, „Music Jingles“ (kenney.nl, Spiegel github.com/novincode/atomcut-library) | CC0 1.0 |
+| Stimmen der Leute (Silben), Flüstern | `assets/audio/sfx/vm*, vf*, vw*` | mirceakitsune – „Dialog vocal samples“, https://opengameart.org/content/dialog-vocal-samples | CC0 1.0 |
+| Lachen, Pfiffe, Staunen, Ohrfeige, Bettdecke, Schritte (Schuhe), Grillen in der Nacht | `assets/audio/sfx/laugh, wolfwhistle, whistle, gasp, slap, sheets1, step1–4, l_crickets` | Owlish/owlstorm – „Sound Effects Pack“, https://opengameart.org/content/sound-effects-pack (Spiegel github.com/EternityForest/Free-SFX) | CC0 1.0 |
+| Jubel, Kichern, Hallo | `assets/audio/sfx/cheers, giggle, hello` | Nocturnal_Vanguard – OpenGameArt „Cheers“, „Group giggling“, „h-Hello?“ (Spiegel github.com/zuujis-cc0) | CC0 1.0 |
+| Autotür, Anlassen, Hupe | `assets/audio/sfx/cardoor, carstart, horn` | GGBotNet – OpenGameArt „Car Sound Effects Pack (Low Quality)“ (Spiegel github.com/zuujis-cc0) | CC0 1.0 |
+| Motor (Schleife) | `assets/audio/sfx/l_engine` | domasx2 – „Racing car engine sound loops“, https://opengameart.org/content/racing-car-engine-sound-loops | CC0 1.0 |
+| Verkehr, Wasser, Getränk, Küche, Kamera, Platschen, Scherben, Dusche, Hundegebell | `assets/audio/sfx/l_traffic, l_sea, pour, cook, camera, splash, crash*, l_shower, dog*` | rubberduck – „100 CC0 SFX #2“, „202 more sound effects“, „75 CC0 breaking/falling/hit SFX“, „40 CC0 water/splash SFX“, „80 CC0 creature SFX“ (opengameart.org) | CC0 1.0 |
+| Straßen-Atmo | `assets/audio/sfx/l_crowd` | Kresiek – „AMB Outside 1“, https://opengameart.org/content/amb-outside-1 | CC0 1.0 |
+| Vögel im Park | `assets/audio/sfx/l_birds` | Thimras – „Park ambiences“, https://opengameart.org/content/park-ambiences | CC0 1.0 |
+| Regen | `assets/audio/sfx/l_rain` | Kresiek – „AMB Rain Loop 1“, https://opengameart.org/content/amb-rain-loop-1 | CC0 1.0 |
+| Wind, Polizeisirene in der Ferne, Kasse, Applaus/Publikum | `assets/audio/sfx/l_wind, siren, cash, applause, crowdaah` | Freesound (CC0): Kodack „Howling Wind“, chungus43A „Distant police siren“, „Cha Ching“, IENBA „Small crowd reactions“, „Crowd aah“ (Spiegel github.com/Abhijeet-Ravan/sfx-audio-library) | CC0 1.0 |
+
+Albumcover (`assets/audio/covers/*.webp`): für Pride City selbst gestaltet (Schrift Inter, SIL Open Font License).
+
+Noch aus dem eingebauten Klang-Generator (Ersatz offline und für den festen Takt im Tanzbattle): Klavierlieder, Möwen, Kuss, Herzschlag, Comic-Klänge (Boing, Quietschen), Rotor, Bremsenquietschen.
