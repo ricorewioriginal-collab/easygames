@@ -123,7 +123,7 @@ export function schnupperGig(s: SaveData): Gig {
     after: () => { s.flags.luftSchein = s.day; } };
 }
 
-const DROPS: Array<[string, string]> = [['einhorn', 'Stella Sternenstaub auf Glitzeria'], ['canaria', 'Lola an der Playa'], ['lindenhof', 'Frau Ahmadi in Lindenhof'], ['rummel', 'Mika am Rummel'], ['rostwerk', 'Toms Werkstatt auf Rostwerk'], ['zuflucht', 'Ayla auf Kap Zuflucht'], ['smaragd', 'Ozma in der Smaragdstadt']];
+const DROPS: Array<[string, string]> = [['einhorn', 'Stella Sternenstaub auf Glitzeria'], ['canaria', 'Lola an der Playa'], ['lindenhof', 'Frau Ahmadi in Lindenhof'], ['rummel', 'Mika am Rummel'], ['rostwerk', 'Toms Werkstatt auf Rostwerk'], ['zuflucht', 'Ayla auf Kap Zuflucht'], ['smaragd', 'Ozma in der Smaragdstadt'], ['wunder', 'Hutmacher Henri im Wunderland']];
 const FREIGHT = ['Eine Kiste Einhorn-Glitzer', 'Ersatzteile fürs Riesenrad', 'Medikamente für die Zuflucht', 'Zwanzig Kilo Konfetti', 'Frische Ananas', 'Ein neues Mischpult', 'Bücher für die Leseecke', 'Regenbogenfahnen, Größe XXL'];
 /** Lieferflug von der Flugschule zu einer Insel (über dem Platz unter 6 m sinken, dann zurück) */
 export function cargoGig(s: SaveData, r: number): Gig {
