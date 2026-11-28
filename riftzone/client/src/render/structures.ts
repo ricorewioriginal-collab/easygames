@@ -7,6 +7,7 @@ import type { World } from '../../../shared/src/world';
 import { Style } from '../../../shared/src/worldgen';
 import { SURF, surfMaterial } from './surfaces';
 import { loadNature, type NatureModel } from './nature';
+import { loadParkedCars } from './cars';
 import { ammoBoxGeometry, bushGeometry, cactusGeometry, carGeometry, chestGeometry, crystalGeometry, padGeometry, rockGeometry, treeGeometry, wedgeGeometry } from './models';
 
 const SEC = 256;
@@ -22,7 +23,10 @@ type Cat =
   | 'tree3'
   | 'tree4'
   | 'rock'
-  | 'car'
+  | 'car0'
+  | 'car1'
+  | 'car2'
+  | 'car3'
   | 'bush'
   | 'cactus'
   | 'crystal'
@@ -140,7 +144,7 @@ function catOf(p: Piece): Cat | null {
     case Kind.Rock:
       return 'rock';
     case Kind.Car:
-      return 'car';
+      return `car${p.style % 4}` as Cat;
     case Kind.Bush:
       return p.style === 1 ? 'cactus' : 'bush';
     case Kind.Crystal:
@@ -179,6 +183,7 @@ export class StructureView {
   private readonly mats: Record<string, THREE.Material | THREE.Material[]> = {};
   /** echte Natur geladen */
   private real = false;
+  private realCars = false;
   viewDistance = 600;
   shadows = true;
   night = 0;
@@ -200,7 +205,7 @@ export class StructureView {
     this.geos.builtRamp = this.geos.ramp;
     for (let s = 0; s < 5; s++) this.geos[`tree${s}`] = treeGeometry(s);
     this.geos.rock = rockGeometry();
-    this.geos.car = carGeometry();
+    for (let s = 0; s < 4; s++) this.geos[`car${s}`] = carGeometry();
     this.geos.bush = bushGeometry();
     this.geos.cactus = cactusGeometry();
     this.geos.crystal = crystalGeometry();
@@ -214,8 +219,9 @@ export class StructureView {
     this.mats.built = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.93 });
     this.mats.builtRamp = this.mats.built;
     this.mats.glass = new THREE.MeshPhongMaterial({ color: 0xbfe8ff, transparent: true, opacity: 0.35, shininess: 120, specular: 0xffffff, depthWrite: false });
-    for (const k of ['tree0', 'tree1', 'tree2', 'tree3', 'tree4', 'rock', 'car', 'bush', 'cactus', 'chest', 'ammo', 'pad']) this.mats[k] = lamV;
-    this.mats.car = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.32, metalness: 0.45 });
+    for (const k of ['tree0', 'tree1', 'tree2', 'tree3', 'tree4', 'rock', 'bush', 'cactus', 'chest', 'ammo', 'pad']) this.mats[k] = lamV;
+    const carMat = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.32, metalness: 0.45 });
+    for (let s = 0; s < 4; s++) this.mats[`car${s}`] = carMat;
     this.mats.crystal = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: 0x6a2aff, emissiveIntensity: 0.9 });
     this.mats.pad = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: 0x1a5f7a, emissiveIntensity: 0.7 });
     this.mats.chest = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: 0x332200, emissiveIntensity: 0.6 });
@@ -223,11 +229,17 @@ export class StructureView {
     loadNature(this.geos)
       .then((m) => this.applyNature(m))
       .catch((e) => console.warn('Natur nicht geladen', e));
+    loadParkedCars()
+      .then((m) => {
+        this.realCars = true;
+        this.applyNature(m);
+      })
+      .catch((e) => console.warn('Autos nicht geladen', e));
   }
 
   /** Bäume, Felsen, Büsche durch echte Modelle ersetzen (sobald geladen). */
   private applyNature(models: Record<string, NatureModel>): void {
-    this.real = true;
+    if (!this.realCars || !('car0' in models)) this.real = true;
     for (const [cat, m] of Object.entries(models)) {
       this.geos[cat] = m.geo;
       this.mats[cat] = m.mats;
@@ -352,7 +364,10 @@ export class StructureView {
         q.setFromAxisAngle(yAxis, h * Math.PI * 2);
         m4.compose(p3.set(p.x, p.y, p.z), q, s3.set(p.hx * 2.1, p.hy * 2.2, p.hz * 2.1));
         break;
-      case 'car': {
+      case 'car0':
+      case 'car1':
+      case 'car2':
+      case 'car3': {
         const alongZ = p.hz >= p.hx;
         q.setFromAxisAngle(yAxis, (alongZ ? 0 : Math.PI / 2) + (h > 0.5 ? Math.PI : 0));
         m4.compose(p3.set(p.x, p.y - p.hy, p.z), q, s3.set(1, 1, 1));
@@ -407,7 +422,7 @@ export class StructureView {
       return out.multiplyScalar(k);
     }
     if (this.real) {
-      if (p.kind === Kind.Tree) return p.style === 3 ? out.setHex(0xdfe8f2) : out.setRGB(v, v * (0.97 + h * 0.06), v * 0.96);
+      if (p.kind === Kind.Tree) return p.style === 3 ? out.setHex(0xdfe8f2) : p.style === 4 ? out.setRGB(v, v, v * 0.96) : out.setRGB(v * 0.8, v * (0.98 + h * 0.06), v * 0.74);
       if (p.kind === Kind.Rock) return out.setHex([0xffffff, 0xf2dcc8, 0xf4f8ff, 0xe8a888][p.style] ?? 0xffffff).multiplyScalar(v);
       if (p.kind === Kind.Bush) return out.setRGB(v, v, v);
     }
@@ -417,6 +432,7 @@ export class StructureView {
       case Kind.Rock:
         return out.setHex(ROCK_COLORS[p.style] ?? ROCK_COLORS[0]!).multiplyScalar(v);
       case Kind.Car:
+        if (this.realCars) return out.setRGB(v, v, v);
         return out.setHex(CAR_COLORS[p.style % CAR_COLORS.length]!).multiplyScalar(0.85 + h * 0.2);
       case Kind.Bush:
         return p.style === 1 ? out.setHex(0x4f9a4a) : out.setHex(0x3f9a3a).multiplyScalar(v);

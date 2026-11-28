@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "89c9df67b7c1",
- "generated": "2026-11-28T15:21:16+00:00",
- "commit": "1550ee6465140adc8e8de3af86fc0887f8942557",
+ "version": "f73550991216",
+ "generated": "2026-11-28T16:37:14+01:00",
+ "commit": "f798d3b6c2012f25a5418bb8bcfe04e7c07a03f3",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -16387,6 +16387,31 @@
    "h": "a6c48e784cd51799f82b6a928f4ced7c887211e164f8082919be2dce72fa3617"
   },
   {
+   "p": "riftzone/app/assets/cars/hatchback.glb",
+   "s": 232812,
+   "h": "2f048d39451dfbb511e03bb09378bb7a021dd0274fff29d729a3ee0f8eb16ce2"
+  },
+  {
+   "p": "riftzone/app/assets/cars/offroad.glb",
+   "s": 215776,
+   "h": "0441eee4c22f9f4e6519851419bb851942446988c7a0d572afcdd1e8656c1a40"
+  },
+  {
+   "p": "riftzone/app/assets/cars/pickup.glb",
+   "s": 234756,
+   "h": "496500e6073428ad2a64626bc50460762ff7506b67f4b201c8fd7366807f5dfc"
+  },
+  {
+   "p": "riftzone/app/assets/cars/sedan.glb",
+   "s": 269280,
+   "h": "f6ec3037811ed171c9aa630f01e357abef3072bec17b1847a71f0a9c1e1ef111"
+  },
+  {
+   "p": "riftzone/app/assets/cars/suv.glb",
+   "s": 254416,
+   "h": "4a354d38f2fd4d9a09a0e2838c8833246ebd431d34ee5ddf83cf144e06d9d4ae"
+  },
+  {
    "p": "riftzone/app/assets/figuren/anim.glb",
    "s": 482332,
    "h": "7e173a8fd4b601d3f1d2a902371df462274b22642ef12dea37006b79527511e3"
@@ -16407,9 +16432,9 @@
    "h": "48e8dafcc56dcaf97f7b185ec83854ae9e5db73e1e6d2053125d84acb88a4db8"
   },
   {
-   "p": "riftzone/app/assets/index-5a1b4e4ef1.js",
-   "s": 1073073,
-   "h": "5a1b4e4ef11d35c5c08754e5e189d6fc27f132bd5260b34dc5979a8493abc18c"
+   "p": "riftzone/app/assets/index-fb7895fe5f.js",
+   "s": 1106728,
+   "h": "fb7895fe5f009df4181801b61f6db355362cc142306013ce3d6c58b1af3d7d21"
   },
   {
    "p": "riftzone/app/assets/nature.glb",
@@ -16594,7 +16619,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 1608,
-   "h": "2ad70dc6453ca52bb5435df4eca4e9681ea440a29a60c189a6090f7e825c95d2"
+   "h": "c39797cc30ad2022a33c4e6289461a13d9223523bb0cbbe8b7f519fdedc5c3f1"
   },
   {
    "p": "riftzone/card.png",
@@ -16605,6 +16630,31 @@
    "p": "riftzone/client/index.html",
    "s": 1500,
    "h": "97728cf373452f451f3e5655d55d3046c806bd0728e95f7f27c4d2f60358b503"
+  },
+  {
+   "p": "riftzone/client/public/assets/cars/hatchback.glb",
+   "s": 232812,
+   "h": "2f048d39451dfbb511e03bb09378bb7a021dd0274fff29d729a3ee0f8eb16ce2"
+  },
+  {
+   "p": "riftzone/client/public/assets/cars/offroad.glb",
+   "s": 215776,
+   "h": "0441eee4c22f9f4e6519851419bb851942446988c7a0d572afcdd1e8656c1a40"
+  },
+  {
+   "p": "riftzone/client/public/assets/cars/pickup.glb",
+   "s": 234756,
+   "h": "496500e6073428ad2a64626bc50460762ff7506b67f4b201c8fd7366807f5dfc"
+  },
+  {
+   "p": "riftzone/client/public/assets/cars/sedan.glb",
+   "s": 269280,
+   "h": "f6ec3037811ed171c9aa630f01e357abef3072bec17b1847a71f0a9c1e1ef111"
+  },
+  {
+   "p": "riftzone/client/public/assets/cars/suv.glb",
+   "s": 254416,
+   "h": "4a354d38f2fd4d9a09a0e2838c8833246ebd431d34ee5ddf83cf144e06d9d4ae"
   },
   {
    "p": "riftzone/client/public/assets/figuren/anim.glb",
@@ -16818,8 +16868,8 @@
   },
   {
    "p": "riftzone/e2e/look.mjs",
-   "s": 3382,
-   "h": "be3e8ef0de000b5fde474a3526d3d9e42507808f7bcf93ce96da9f54bf0cc5ef"
+   "s": 4699,
+   "h": "38ed20f851833efc7c3479a33c4a5c5ff3e3a8ea14604ada548ae902e88c4f36"
   },
   {
    "p": "riftzone/e2e/online.mjs",
@@ -18553,8 +18603,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 241236,
-   "h": "6e5e6d9460a214b497f0a0acd8852f0c589fc61ba3a50d49fe053c0321dbe9e0"
+   "s": 241237,
+   "h": "b1176788bfee11d3339d70938eb8ff7add72dcb5f6ecb60f48c37768a1af00df"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

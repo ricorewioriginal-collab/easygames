@@ -137,7 +137,7 @@ vec3 gNrm;
     vec2 dx = dFdx(uvT), dy = dFdy(uvT);
     const float L[8] = float[8](0.0, 1.0, 2.0, 3.0, 4.0, 7.0, 6.0, 15.0);
     const float R[8] = float[8](0.95, 0.95, 0.9, 0.85, 0.55, 0.9, 0.8, 0.85);
-    vec3 TINT[8] = vec3[8](vec3(0.20, 0.36, 0.075), vec3(0.17, 0.13, 0.065), vec3(0.66, 0.53, 0.33), vec3(0.27, 0.26, 0.23), vec3(0.85, 0.89, 0.94), vec3(0.62, 0.34, 0.13), vec3(0.075, 0.075, 0.08), vec3(0.27, 0.25, 0.21));
+    vec3 TINT[8] = vec3[8](vec3(0.12, 0.22, 0.065), vec3(0.08, 0.145, 0.05), vec3(0.78, 0.63, 0.38), vec3(0.27, 0.26, 0.23), vec3(0.85, 0.89, 0.94), vec3(0.62, 0.34, 0.13), vec3(0.075, 0.075, 0.08), vec3(0.27, 0.25, 0.21));
     vec3 col = vec3(0.0); vec3 nn = vec3(0.0); gRough = 0.0;
     for (int i = 0; i < 8; i++) {
       float w = gW[i] / max(sum, 1e-4);
@@ -145,7 +145,7 @@ vec3 gNrm;
       vec2 uv = i == 3 ? (abs(N.x) > abs(N.z) ? vWPos.zy : vWPos.xy) / 5.0 : uvT;
       vec2 ddx = i == 3 ? dFdx(uv) : dx, ddy = i == 3 ? dFdy(uv) : dy;
       if (i == 3 && steep < 0.5) { uv = vWPos.xz / 5.0; ddx = dx * 0.64; ddy = dy * 0.64; }
-      col += w * TINT[i] * detail(textureGrad(uSurfMap, vec3(uv, L[i]), ddx, ddy).rgb, int(L[i]), 0.9);
+      col += w * TINT[i] * detail(textureGrad(uSurfMap, vec3(uv, L[i]), ddx, ddy).rgb, int(L[i]), 0.7);
       if (uNrmOn > 0.5) nn += w * (textureGrad(uSurfNrm, vec3(uv, L[i]), ddx, ddy).xyz * 2.0 - 1.0);
       gRough += w * R[i];
     }
@@ -212,7 +212,7 @@ export function surfMaterial(layer: number, scale: number, opts: { roughness?: n
     vec3 bw = pow(abs(N), vec3(4.0)); bw /= (bw.x + bw.y + bw.z);
     vec3 p = vWPos * uScale;
     vec3 cx = texture(uSurfMap, vec3(p.zy, uLayer)).rgb, cy = texture(uSurfMap, vec3(p.xz, uLayer)).rgb, cz = texture(uSurfMap, vec3(p.xy, uLayer)).rgb;
-    vec3 col = detail(cx * bw.x + cy * bw.y + cz * bw.z, int(uLayer), 0.85);
+    vec3 col = detail(cx * bw.x + cy * bw.y + cz * bw.z, int(uLayer), 0.72);
     col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))), uGray);
     diffuseColor.rgb *= mix(vec3(1.0), col, uSurfOn);
     gTN = vec3(0.0);

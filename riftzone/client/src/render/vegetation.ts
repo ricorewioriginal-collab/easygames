@@ -12,12 +12,17 @@ function grassGeometry(): THREE.BufferGeometry {
   // Drei gekreuzte, nach oben verjüngte Halme
   const pos: number[] = [];
   const col: number[] = [];
-  for (let k = 0; k < 3; k++) {
-    const a = (k / 3) * Math.PI;
-    const cx = Math.cos(a) * 0.18,
-      cz = Math.sin(a) * 0.18;
-    pos.push(-cx, 0, -cz, cx, 0, cz, 0, 0.55, 0);
-    col.push(0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 1, 1, 1);
+  // fünf schmale, leicht geneigte Halme je Büschel: dunkel am Boden, hell an der Spitze
+  for (let k = 0; k < 5; k++) {
+    const a = (k / 5) * Math.PI * 2;
+    const ox = Math.cos(a * 1.7) * 0.1,
+      oz = Math.sin(a * 1.3) * 0.1;
+    const cx = Math.cos(a) * 0.05,
+      cz = Math.sin(a) * 0.05;
+    const h = 0.5 + (k % 3) * 0.12;
+    const lean = 0.12 + (k % 2) * 0.08;
+    pos.push(ox - cx, 0, oz - cz, ox + cx, 0, oz + cz, ox + Math.sin(a) * lean, h, oz - Math.cos(a) * lean);
+    col.push(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 1.15, 1.15, 1.15);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -36,7 +41,7 @@ export class Vegetation {
   private readonly pool: THREE.InstancedMesh[] = [];
   private readonly uniforms = { time: { value: 0 } };
   density = 0.8;
-  private readonly perTile = 420;
+  private readonly perTile = 900;
 
   constructor(private readonly terrain: Terrain, private readonly world: World) {
     this.mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
@@ -76,8 +81,8 @@ export class Vegetation {
       mesh.setMatrixAt(n, m);
       const flower = rng.chance(0.06);
       if (flower) c.setHex(rng.pick([0xff6b9a, 0xffe14a, 0xffffff, 0x9a7bff]));
-      else if (b === Biome.Farm) c.setRGB(0.75, 0.82, 0.32);
-      else c.setRGB(0.36 + rng.next() * 0.1, 0.66 + rng.next() * 0.12, 0.26);
+      else if (b === Biome.Farm) c.setRGB(0.36, 0.4, 0.12);
+      else c.setRGB(0.11 + rng.next() * 0.05, 0.2 + rng.next() * 0.07, 0.06);
       mesh.setColorAt(n, c);
       n++;
     }

@@ -24,45 +24,72 @@ export class LobbyStage {
   offsetX = 0;
 
   constructor(private readonly R: Renderer3D) {
-    this.scene.background = new THREE.Color(0x0e1230);
-    this.scene.fog = new THREE.Fog(0x0e1230, 14, 40);
+    // Himmel als Verlauf mit Lichtschein hinter der Figur
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: { top: { value: new THREE.Color(0x1d3fb8) }, mid: { value: new THREE.Color(0x4f8dff) }, low: { value: new THREE.Color(0xff8fd6) }, glow: { value: new THREE.Color(0xfff0c8) } },
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform vec3 top, mid, low, glow; varying vec3 vP;
+void main(){ float h = vP.y; vec3 c = h > 0.08 ? mix(mid, top, smoothstep(0.08, 0.7, h)) : mix(low, mid, smoothstep(-0.25, 0.08, h));
+  float g = pow(max(0.0, dot(normalize(vP), normalize(vec3(0.0, 0.12, -1.0)))), 18.0);
+  c += glow * g * 1.4; gl_FragColor = vec4(c, 1.0); }`,
+    });
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(60, 32, 16), skyMat);
+    this.scene.add(skyDome);
+    this.scene.fog = new THREE.Fog(0x7aa6ff, 18, 55);
     const pm = new THREE.PMREMGenerator(R.gl);
     this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.55;
+    this.scene.environmentIntensity = 0.6;
     pm.dispose();
-    const hemi = new THREE.HemisphereLight(0xb9c6ff, 0x2a1a4a, 1.1);
+    const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x6a4a8a, 1.2);
     this.scene.add(hemi);
-    const key = new THREE.DirectionalLight(0xffffff, 1.6);
-    key.position.set(3, 6, 4);
+    const key = new THREE.DirectionalLight(0xfff2e0, 2.6);
+    key.position.set(3, 7, 5);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = key.shadow.camera.bottom = -4;
+    key.shadow.camera.right = key.shadow.camera.top = 4;
+    key.shadow.bias = -0.0005;
     this.scene.add(key);
-    const rim = new THREE.PointLight(0xb64bff, 30, 12);
-    rim.position.set(-2.5, 2.5, -2);
+    const rim = new THREE.PointLight(0xb64bff, 40, 12);
+    rim.position.set(-2.5, 2.8, -2);
     this.scene.add(rim);
-    const rim2 = new THREE.PointLight(0x3ff2ff, 24, 12);
-    rim2.position.set(2.5, 1.5, -2.5);
+    const rim2 = new THREE.PointLight(0x3ff2ff, 34, 12);
+    rim2.position.set(2.5, 1.8, -2.5);
     this.scene.add(rim2);
-    // Plattform
-    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.2, 0.5, 6), new THREE.MeshStandardMaterial({ color: 0x232a5a, metalness: 0.7, roughness: 0.3 }));
-    plat.position.y = -0.25;
+    // Plattform: glänzende Scheibe mit leuchtendem Ring
+    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.55, 0.35, 48), new THREE.MeshStandardMaterial({ color: 0x1b2246, metalness: 0.6, roughness: 0.25 }));
+    plat.position.y = -0.175;
+    plat.receiveShadow = true;
     this.scene.add(plat);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.04, 6, 6), new THREE.MeshBasicMaterial({ color: 0x3ff2ff }));
+    const top = new THREE.Mesh(new THREE.CircleGeometry(1.62, 48), new THREE.MeshStandardMaterial({ color: 0x2a3470, metalness: 0.3, roughness: 0.35 }));
+    top.rotation.x = -Math.PI / 2;
+    top.position.y = 0.002;
+    top.receiveShadow = true;
+    this.scene.add(top);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.66, 0.035, 8, 64), new THREE.MeshStandardMaterial({ color: 0x3ff2ff, emissive: 0x3ff2ff, emissiveIntensity: 3 }));
     ring.rotation.x = Math.PI / 2;
-    ring.rotation.z = Math.PI / 6;
     this.scene.add(ring);
-    // Schwebende Kristalle
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.012, 6, 64), new THREE.MeshStandardMaterial({ color: 0xb64bff, emissive: 0xb64bff, emissiveIntensity: 2.5 }));
+    ring2.rotation.x = Math.PI / 2;
+    ring2.position.y = 0.01;
+    this.scene.add(ring2);
+    // Schwebende Kristalle (leuchten, Bloom)
     const cg = new THREE.OctahedronGeometry(0.3, 0);
     for (let i = 0; i < 14; i++) {
-      const m = new THREE.Mesh(cg, new THREE.MeshLambertMaterial({ color: i % 2 ? 0xb64bff : 0x3ff2ff, emissive: i % 2 ? 0x4a1a8a : 0x0a5a6a }));
+      const c = i % 2 ? 0xb64bff : 0x3ff2ff;
+      const m = new THREE.Mesh(cg, new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.9, metalness: 0.2, roughness: 0.15 }));
       const a = (i / 14) * Math.PI * 2;
       m.position.set(Math.cos(a) * (4 + (i % 3)), 0.5 + (i % 4) * 0.8, -3 + Math.sin(a) * 3 - 3);
       m.scale.set(0.6 + (i % 3) * 0.3, 1.4 + (i % 2), 0.6 + (i % 3) * 0.3);
       this.scene.add(m);
       this.crystals.push(m);
     }
-    // Boden
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 32), new THREE.MeshLambertMaterial({ color: 0x0b0f24 }));
+    // Boden: weite, leicht spiegelnde Fläche
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 48), new THREE.MeshStandardMaterial({ color: 0x3a4aa0, metalness: 0.1, roughness: 0.6 }));
     floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -1.2;
+    floor.position.y = -0.35;
     this.scene.add(floor);
   }
 
@@ -152,6 +179,6 @@ export class LobbyStage {
       c.rotation.y += dt * (0.3 + (i % 3) * 0.2);
       c.position.y += Math.sin(this.t * 0.8 + i) * dt * 0.15;
     });
-    this.R.gl.render(this.scene, this.cam);
+    this.R.draw(this.scene, this.cam, 0.6);
   }
 }
