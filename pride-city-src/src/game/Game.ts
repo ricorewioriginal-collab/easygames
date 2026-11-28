@@ -1201,8 +1201,8 @@ export class Game {
 
   private drawMap() {
     const c = document.getElementById('pmap') as HTMLCanvasElement | null; if (!c) return;
-    // Ausschnitt x −385…235 (Inselkette bis Hochstadt), z −290…330 (bis Kap Zuflucht)
-    const x = c.getContext('2d')!, k = 300 / 620, PX = (v: number) => (v + 385) * k, PZ = (v: number) => (v + 290) * k;
+    // Ausschnitt x −395…275 (Inselkette bis Hochstadt), z −340…330 (Wunderland bis Kap Zuflucht)
+    const x = c.getContext('2d')!, k = 300 / 670, PX = (v: number) => (v + 395) * k, PZ = (v: number) => (v + 340) * k;
     x.fillStyle = '#2f8fd0'; x.fillRect(0, 0, 300, 300);
     x.fillStyle = '#4a4a52'; x.fillRect(PX(-66), PZ(-165), 400 * k, 99 * k); x.fillRect(PX(-66), PZ(66), 400 * k, 99 * k);
     x.fillStyle = '#2f8fd0'; x.fillRect(PX(64), 0, 26 * k, 300);

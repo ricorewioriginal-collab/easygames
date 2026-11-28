@@ -133,6 +133,176 @@ export function weaponGeometry(id: number, rarity: number): THREE.BufferGeometry
         cyl(0.02, 0.02, -0.09, 0.19, -0.29, lens),
       ];
       break;
+    case 'dmr':
+      // Präzisionskarabiner: freischwebender Handschutz mit Schlitzen, langes Zielfernrohr, gerades Magazin, verstellbarer Schaft
+      parts = [
+        box(0.068, 0.085, 0.34, 0, 0.065, -0.06, steel), // Gehäuse oben
+        box(0.064, 0.06, 0.26, 0, 0.02, -0.04, poly), // Gehäuse unten
+        box(0.072, 0.074, 0.42, 0, 0.068, -0.44, poly), // Handschutz
+        ...[0, 1, 2, 3, 4].map((k) => box(0.074, 0.02, 0.045, 0, 0.068, -0.3 - k * 0.07, dark)), // M-LOK-Schlitze
+        ...[0, 1, 2].map((k) => box(0.03, 0.006, 0.04, 0, 0.03, -0.32 - k * 0.09, dark)),
+        cyl(0.016, 0.34, 0, 0.07, -0.8, dark),
+        cyl(0.024, 0.09, 0, 0.07, -0.99, dark), // Mündungsbremse
+        ...[0, 1].map((k) => box(0.05, 0.01, 0.016, 0, 0.07, -0.965 - k * 0.03, steel)),
+        box(0.045, 0.15, 0.06, 0, -0.04, 0.03, poly, 0.3), // Griff
+        box(0.042, 0.17, 0.075, 0, -0.06, -0.15, dark, -0.05), // gerades Magazin
+        box(0.046, 0.02, 0.08, 0, -0.145, -0.155, steel),
+        box(0.012, 0.03, 0.05, 0, -0.005, -0.04, dark),
+        cyl(0.018, 0.16, 0, 0.065, 0.18, dark), // Pufferrohr
+        box(0.05, 0.07, 0.2, 0, 0.05, 0.3, poly), // Schaft
+        box(0.04, 0.035, 0.14, 0, 0.1, 0.27, rc), // Wangenauflage
+        box(0.06, 0.13, 0.03, 0, 0.03, 0.41, dark),
+        ...rail(0.36, 0.11, 0.1, dark),
+        ...optic(-0.06, 0.12, true, dark, lens),
+        cyl(0.014, 0.03, 0.04, 0.17, -0.06, steel), // Höhenturm
+        tint(new THREE.CylinderGeometry(0.014, 0.014, 0.03, 10).translate(0, 0.21, -0.06), steel),
+        box(0.074, 0.012, 0.24, 0, 0.107, -0.46, rc),
+        cyl(0.007, 0.2, 0.02, 0.01, -0.52, dark, 6), // Zweibein
+        cyl(0.007, 0.2, -0.02, 0.01, -0.52, dark, 6),
+      ];
+      break;
+    case 'double': {
+      // Doppelflinte: zwei Läufe nebeneinander, Kipplauf-Gelenk, Holzschaft mit Pistolengriff
+      parts = [
+        cyl(0.021, 0.62, 0.022, 0.08, -0.43, dark, 16),
+        cyl(0.021, 0.62, -0.022, 0.08, -0.43, dark, 16),
+        box(0.012, 0.012, 0.6, 0, 0.104, -0.43, steel), // Laufschiene
+        box(0.036, 0.008, 0.58, 0, 0.056, -0.42, steel),
+        cyl(0.024, 0.03, 0.022, 0.08, -0.74, steel, 16), // Mündungsringe
+        cyl(0.024, 0.03, -0.022, 0.08, -0.74, steel, 16),
+        box(0.07, 0.09, 0.16, 0, 0.055, -0.04, steel), // Basküle
+        tint(new THREE.CylinderGeometry(0.014, 0.014, 0.076, 10).rotateZ(Math.PI / 2).translate(0, 0.03, -0.12), light), // Gelenkbolzen
+        box(0.072, 0.012, 0.1, 0, 0.1, -0.04, rc), // Gravurband
+        box(0.074, 0.03, 0.06, 0, 0.055, -0.03, rc),
+        box(0.06, 0.055, 0.24, 0, 0.035, -0.28, wood), // Vorderschaft
+        ...[0, 1, 2, 3].map((k) => box(0.062, 0.004, 0.012, 0, 0.012, -0.2 - k * 0.04, dark)),
+        box(0.018, 0.03, 0.016, 0, 0.11, 0.03, dark), // Öffnungshebel
+        box(0.012, 0.04, 0.012, 0.008, -0.005, -0.03, light), // zwei Abzüge
+        box(0.012, 0.04, 0.012, -0.008, -0.005, -0.005, light),
+        tint(new THREE.TorusGeometry(0.035, 0.006, 6, 14, Math.PI).rotateY(Math.PI / 2).rotateX(Math.PI).translate(0, 0.0, -0.02), dark),
+        box(0.045, 0.12, 0.06, 0, -0.03, 0.08, wood, 0.35),
+        box(0.052, 0.085, 0.3, 0, 0.02, 0.26, wood, -0.1),
+        box(0.056, 0.115, 0.03, 0, -0.005, 0.41, dark),
+        box(0.012, 0.012, 0.012, 0, 0.118, -0.72, light), // Korn
+      ];
+      break;
+    }
+    case 'gl': {
+      // Trommel-Granatwerfer: sechs Kammern, kurzer weiter Lauf, Klappschaft, Leitervisier
+      const drum: THREE.BufferGeometry[] = [];
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        drum.push(cyl(0.022, 0.2, Math.cos(a) * 0.062, 0.03 + Math.sin(a) * 0.062, -0.17, dark, 10));
+      }
+      parts = [
+        cyl(0.098, 0.2, 0, 0.03, -0.17, 0x3a4a3a, 24), // Trommel
+        ...[0, 1, 2, 3, 4, 5].map((k) => box(0.012, 0.012, 0.2, Math.cos((k + 0.5) * (Math.PI / 3)) * 0.098, 0.03 + Math.sin((k + 0.5) * (Math.PI / 3)) * 0.098, -0.17, dark)),
+        ...drum,
+        cyl(0.04, 0.05, 0, 0.03, -0.17, steel, 14),
+        cyl(0.05, 0.36, 0, 0.1, -0.45, dark, 18), // Lauf
+        cyl(0.056, 0.04, 0, 0.1, -0.64, steel, 18),
+        ring(0.052, 0.008, 0, 0.1, -0.5, rc),
+        box(0.07, 0.04, 0.5, 0, 0.17, -0.25, steel), // Oberrahmen
+        box(0.05, 0.04, 0.12, 0, 0.12, -0.03, steel),
+        box(0.05, 0.03, 0.2, 0, -0.07, -0.17, steel), // Unterrahmen
+        box(0.045, 0.14, 0.06, 0, -0.06, 0.04, poly, 0.25), // Griff
+        box(0.045, 0.13, 0.05, 0, -0.08, -0.42, poly), // Vordergriff
+        box(0.012, 0.03, 0.05, 0, -0.02, -0.03, dark),
+        ...rail(0.3, 0.195, -0.08, dark),
+        box(0.04, 0.07, 0.012, 0, 0.23, -0.34, dark), // Leitervisier
+        box(0.03, 0.01, 0.014, 0, 0.255, -0.34, rc),
+        box(0.03, 0.03, 0.26, 0, 0.11, 0.18, dark), // Klappschaft
+        box(0.03, 0.03, 0.26, 0, -0.01, 0.17, dark, 0.15),
+        box(0.05, 0.15, 0.03, 0, 0.04, 0.31, poly),
+      ];
+      break;
+    }
+    case 'minigun': {
+      // Rotations-MG: sechs Läufe im Kranz, Klemmringe, Motorgehäuse, Tragegriff, Munitionskasten mit Zuführung
+      const barrels: THREE.BufferGeometry[] = [];
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        barrels.push(cyl(0.013, 0.62, Math.cos(a) * 0.04, 0.06 + Math.sin(a) * 0.04, -0.5, dark, 10));
+      }
+      parts = [
+        ...barrels,
+        cyl(0.015, 0.64, 0, 0.06, -0.5, steel, 8), // Achse
+        ...[-0.3, -0.58, -0.8].map((z) => cyl(0.06, 0.03, 0, 0.06, z, steel, 18)), // Klemmringe
+        ring(0.058, 0.007, 0, 0.06, -0.81, rc),
+        cyl(0.075, 0.2, 0, 0.06, -0.12, poly, 20), // Rotor
+        box(0.14, 0.15, 0.26, 0, 0.05, 0.08, steel), // Motorgehäuse
+        ...[0, 1, 2, 3].map((k) => box(0.145, 0.012, 0.02, 0, 0.07, 0.0 + k * 0.045, dark)), // Kühlrippen
+        box(0.146, 0.02, 0.2, 0, 0.13, 0.08, rc),
+        box(0.03, 0.03, 0.22, 0, 0.21, -0.06, dark), // Tragegriff
+        box(0.03, 0.09, 0.03, 0, 0.16, 0.04, dark),
+        box(0.03, 0.09, 0.03, 0, 0.16, -0.16, dark),
+        box(0.045, 0.14, 0.06, 0, -0.06, 0.16, poly, 0.25), // Griff hinten
+        box(0.012, 0.03, 0.05, 0, -0.02, 0.11, dark),
+        box(0.12, 0.16, 0.18, -0.13, -0.06, 0.06, 0x3a4a3a), // Munitionskasten
+        box(0.124, 0.02, 0.184, -0.13, 0.03, 0.06, dark),
+        ...[0, 1, 2, 3].map((k) => box(0.04, 0.03, 0.05, -0.1 + k * 0.025, 0.04 + k * 0.012, -0.04 - k * 0.02, light, 0.3)), // Gurtzuführung
+      ];
+      break;
+    }
+    case 'crossbow': {
+      // Armbrust: gebogene Wurfarme, Sehne, Schiene mit eingelegtem Bolzen, Steigbügel, Zielfernrohr
+      // Stab zwischen zwei Punkten in der x/z-Ebene (Höhe y)
+      const seg = (x0: number, z0: number, x1: number, z1: number, y: number, r: number, c: number): THREE.BufferGeometry => {
+        const dx = x1 - x0,
+          dz = z1 - z0;
+        return tint(new THREE.CylinderGeometry(r, r, Math.hypot(dx, dz), 8).rotateX(Math.PI / 2).rotateY(Math.atan2(dx, dz)).translate((x0 + x1) / 2, y, (z0 + z1) / 2), c);
+      };
+      const limb = (sd: number): THREE.BufferGeometry[] => [
+        seg(sd * 0.03, -0.62, sd * 0.13, -0.61, 0.07, 0.018, poly),
+        seg(sd * 0.13, -0.61, sd * 0.23, -0.575, 0.07, 0.015, poly),
+        seg(sd * 0.23, -0.575, sd * 0.3, -0.52, 0.07, 0.012, poly),
+      ];
+      const str = (sd: number): THREE.BufferGeometry => seg(sd * 0.3, -0.52, 0, -0.08, 0.075, 0.003, 0xe8e0cc);
+      parts = [
+        ...limb(1),
+        ...limb(-1),
+        cyl(0.02, 0.03, 0.3, 0.07, -0.52, dark), // Rollen an den Spitzen
+        cyl(0.02, 0.03, -0.3, 0.07, -0.52, dark),
+        str(1),
+        str(-1),
+        box(0.07, 0.06, 0.16, 0, 0.07, -0.6, steel), // Wurfarmhalterung
+        box(0.05, 0.04, 0.64, 0, 0.05, -0.3, poly), // Schiene
+        box(0.02, 0.008, 0.6, 0, 0.073, -0.3, dark),
+        cyl(0.006, 0.5, 0, 0.085, -0.34, 0x4a3a2a, 6), // Bolzen
+        tint(new THREE.ConeGeometry(0.012, 0.05, 6).rotateX(-Math.PI / 2).translate(0, 0.085, -0.62), light),
+        ...[0, 1, 2].map((k) => box(0.002, 0.018, 0.04, 0, 0.085, -0.1 - (k - 1) * 0.004, rc)), // Befiederung
+        tint(new THREE.TorusGeometry(0.06, 0.008, 6, 14, Math.PI).rotateZ(Math.PI).translate(0, 0.02, -0.69), dark), // Steigbügel
+        box(0.06, 0.07, 0.14, 0, 0.06, -0.02, steel), // Abzugsgehäuse
+        box(0.045, 0.14, 0.06, 0, -0.04, 0.04, wood, 0.3),
+        box(0.012, 0.03, 0.05, 0, 0.0, -0.02, dark),
+        box(0.05, 0.08, 0.28, 0, 0.04, 0.24, wood),
+        box(0.056, 0.12, 0.03, 0, 0.02, 0.39, dark),
+        box(0.052, 0.012, 0.2, 0, 0.088, 0.22, rc),
+        ...optic(-0.12, 0.12, true, dark, lens),
+      ];
+      break;
+    }
+    case 'mpistol':
+      // Maschinenpistole: Pistolenrahmen mit Verlängerungsmagazin, Kompensator, Rotpunkt, Klappbügel
+      parts = [
+        box(0.052, 0.05, 0.26, 0, 0.09, -0.09, steel),
+        ...[0, 1, 2, 3].map((k) => box(0.054, 0.03, 0.008, 0, 0.09, 0.0 - k * 0.016, dark)), // Griffrillen am Schlitten
+        box(0.048, 0.045, 0.22, 0, 0.045, -0.08, poly),
+        box(0.06, 0.055, 0.07, 0, 0.09, -0.25, dark), // Kompensator
+        box(0.062, 0.012, 0.03, 0, 0.112, -0.25, steel),
+        box(0.046, 0.13, 0.065, 0, -0.03, 0.025, poly, 0.22),
+        box(0.04, 0.12, 0.05, 0, -0.14, 0.04, dark, 0.22), // Verlängerungsmagazin
+        box(0.044, 0.016, 0.055, 0, -0.205, 0.055, rc, 0.22),
+        box(0.012, 0.035, 0.05, 0, 0.0, -0.035, dark),
+        box(0.03, 0.06, 0.03, 0, -0.01, -0.15, poly), // kleiner Vordergriff
+        box(0.05, 0.045, 0.06, 0, 0.14, -0.08, dark), // Rotpunkt
+        cyl(0.018, 0.004, 0, 0.145, -0.112, lens),
+        box(0.012, 0.012, 0.16, 0.018, 0.04, 0.12, steel), // Klappbügel
+        box(0.012, 0.012, 0.16, -0.018, 0.04, 0.12, steel),
+        box(0.05, 0.07, 0.012, 0, 0.02, 0.2, dark),
+        box(0.054, 0.008, 0.12, 0, 0.118, -0.03, rc),
+      ];
+      break;
     case 'grenade':
       parts = [
         tint(new THREE.SphereGeometry(0.07, 16, 12).scale(1, 1.15, 1).translate(0, 0.02, 0), 0x3a4a3a),
@@ -167,6 +337,7 @@ export function weaponGeometry(id: number, rarity: number): THREE.BufferGeometry
       parts = [box(0.1, 0.1, 0.1, 0, 0, 0, 0xffffff)];
   }
   const g = merge(parts);
+  if (model === 'minigun') g.translate(0, 0.06, -0.16); // hinterer Griff in die Hand
   cache.set(key, g);
   return g;
 }
@@ -190,9 +361,22 @@ export function muzzleOffset(id: number): number {
       return 1.1;
     case 'launcher':
       return 0.75;
+    case 'dmr':
+      return 1.03;
+    case 'double':
+      return 0.76;
+    case 'gl':
+      return 0.66;
+    case 'minigun':
+      return 0.98;
+    case 'crossbow':
+      return 0.64;
+    case 'mpistol':
+      return 0.29;
     default:
       return 0.3;
   }
 }
 
+export const isHipWeapon = (id: number): boolean => WEAPONS[id]?.model === 'minigun';
 export const isGrenade = (id: number): boolean => id === GRENADE_ID;

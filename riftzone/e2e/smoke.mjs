@@ -33,6 +33,26 @@ const browser = await chromium.launch({
 const ctx = await browser.newContext(mobile ? { ...devices['Pixel 7 landscape'] } : { viewport: { width: 1280, height: 720 } });
 const page = await ctx.newPage();
 const errors = [];
+// Klang zählen: gestartete Aufnahmen (AudioBufferSourceNode) und laufende Musik (<audio>)
+await page.addInitScript(() => {
+  const w = window;
+  w.__snd = { starts: 0, music: 0 };
+  const st = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...a) {
+    if (this.buffer) w.__snd.starts++;
+    return st.apply(this, a);
+  };
+  const pl = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    if (/assets\/music\//.test(this.src)) w.__snd.music++;
+    return pl.call(this);
+  };
+});
+const sfxLoaded = new Set();
+page.on('response', (r) => {
+  const m = /assets\/sfx\/([\w-]+)\.mp3$/.exec(r.url());
+  if (m && r.status() === 200) sfxLoaded.add(m[1]);
+});
 page.on('console', (m) => {
   if (m.type() === 'error') errors.push(m.text());
 });
@@ -101,6 +121,9 @@ try {
   });
   console.log('  Zustand:', JSON.stringify(state));
   if (!state || !state.tick) throw new Error('Kein Spielzustand empfangen');
+  const snd = await page.evaluate(() => window.__snd);
+  console.log(`  Klang: ${sfxLoaded.size} Sounddateien geladen, ${snd.starts} Geräusche gespielt, Musik gestartet: ${snd.music}`);
+  if (sfxLoaded.size < 60 || snd.starts < 5 || !snd.music) throw new Error('Sounddateien/Musik nicht geladen oder nicht gespielt');
 } catch (e) {
   ok = false;
   console.error('FEHLER:', e.message);

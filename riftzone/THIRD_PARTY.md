@@ -1,6 +1,6 @@
 # Drittanbieter-Software
 
-Insel, Gebäudeformen, Waffen, Fahrzeuge, Klänge und Musik sind eigene Arbeiten und werden im Code erzeugt.
+Insel, Gebäudeformen, Waffen und Fahrzeuge sind eigene Arbeiten und werden im Code erzeugt.
 Für Figuren, Natur und Oberflächen nutzt RIFTZONE freie Assets (alle in `client/public/assets/`, zusammengestellt mit
 `node tools/make-riftzone-assets.mjs` aus Dateien, die schon im easygames-Repo liegen):
 
@@ -21,6 +21,82 @@ Für Figuren, Natur und Oberflächen nutzt RIFTZONE freie Assets (alle in `clien
 
 Die Texturen wurden verkleinert (1024 bzw. 512 px, WebP); die Modelle sind vereinfacht. Lizenztexte:
 CC0 https://creativecommons.org/publicdomain/zero/1.0/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+## Klänge und Musik
+
+Alle Geräusche und die Musik sind echte Aufnahmen (keine im Browser erzeugten Töne). Sie liegen in `client/public/assets/sfx/`
+und `client/public/assets/music/` und werden mit `python3 tools/riftzone-sounds/make.py` (Liste: `tools/riftzone-sounds/liste.json`)
+geschnitten, in der Lautstärke angeglichen und als MP3 gespeichert; Dauergeräusche sind zu nahtlosen Schleifen überblendet.
+
+Musik: „Movement Proposition“ und „Stay the Course“ von Kevin MacLeod (incompetech.com),
+lizenziert unter Creative Commons: By Attribution 4.0 – https://creativecommons.org/licenses/by/4.0/
+
+| Klang im Spiel | Quelle | Lizenz |
+| --- | --- | --- |
+| Musik game | „Stay the Course“ von **Kevin MacLeod (incompetech.com)** – https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900018 | CC BY 4.0 |
+| Musik menu | „Movement Proposition“ von **Kevin MacLeod (incompetech.com)** – https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100778 | CC BY 4.0 |
+| airship | „Airship propeller engine“ von **ilm0player** – https://freesound.org/people/ilm0player/sounds/578181/ | CC0 1.0 |
+| ambient | „sfx_amb_forest_spring_afternoon-01.wav“ von **bajko** – https://freesound.org/people/bajko/sounds/385280/ | CC0 1.0 |
+| build, harvestMetal | „100 CC0 SFX“ von **rubberduck** – https://opengameart.org/content/100-cc0-sfx | CC0 1.0 |
+| burst | „M4 Assault rifle firing.wav“ von **mnslugger20** – https://freesound.org/people/mnslugger20/sounds/259758/ | CC0 1.0 |
+| busJump | „Whoosh“ von **qubodup** – https://freesound.org/people/qubodup/sounds/60013/ | CC0 1.0 |
+| chest | „Chest Opening.wav“ von **spookymodem** – https://freesound.org/people/spookymodem/sounds/202092/ | CC0 1.0 |
+| click, elim, headshot, hit, hover, knock | „Interface Sounds“ von **Kenney (kenney.nl)** – https://opengameart.org/content/interface-sounds | CC0 1.0 |
+| climb, door, jump, pickaxe, pickup | „50 RPG sound effects“ von **Kenney (kenney.nl)** – https://opengameart.org/content/50-rpg-sound-effects | CC0 1.0 |
+| crash | „Car Crash“ von **squareal** – https://freesound.org/people/squareal/sounds/237375/ | CC0 1.0 |
+| crossbow | „Crossbow Shot“ von **LeMudCrab** – https://freesound.org/people/LeMudCrab/sounds/163453/ | CC0 1.0 |
+| crossbow | „Crossbow Firing“ von **GameWithBepis** – https://freesound.org/people/GameWithBepis/sounds/561475/ | CC0 1.0 |
+| crossbow | „Crossbow Firing and Hitting Target“ von **Ali_6868** – https://freesound.org/people/Ali_6868/sounds/384919/ | CC0 1.0 |
+| defeat, levelUp | „85 Short music jingles“ von **Kenney (kenney.nl)** – https://opengameart.org/content/85-short-music-jingles | CC0 1.0 |
+| dmr | „SemiAutoRifleShot.wav“ von **SuperPhat** – https://freesound.org/people/SuperPhat/sounds/421710/ | CC0 1.0 |
+| dmr | „SemiAutoRifle3“ von **SuperPhat** – https://freesound.org/people/SuperPhat/sounds/396327/ | CC0 1.0 |
+| double | „Shotgun Blast 1“ von **magnuswaker** – https://freesound.org/people/magnuswaker/sounds/523091/ | CC0 1.0 |
+| empty | „Empty Weapon Dry Fire“ von **Qvantor** – https://freesound.org/people/Qvantor/sounds/881271/ | CC0 1.0 |
+| engine | „engine_idle_loop_1.wav“ von **RichieMcMullen** – https://freesound.org/people/RichieMcMullen/sounds/386793/ | CC0 1.0 |
+| enter | „car door close.wav“ von **monotraum** – https://freesound.org/people/monotraum/sounds/208695/ | CC0 1.0 |
+| explosion | „Big Far Explosion“ von **unfa** – https://freesound.org/people/unfa/sounds/156500/ | CC0 1.0 |
+| explosion | „Explosion_01.wav“ von **tommccann** – https://freesound.org/people/tommccann/sounds/235968/ | CC0 1.0 |
+| explosion | „large explosion 1“ von **V-ktor** – https://freesound.org/people/V-ktor/sounds/482993/ | CC0 1.0 |
+| gl | „M203 Grenade Launcher 1“ von **qubodup** – https://freesound.org/people/qubodup/sounds/162402/ | CC0 1.0 |
+| gl | „Grenade Launcher“ von **LeMudCrab** – https://freesound.org/people/LeMudCrab/sounds/163458/ | CC0 1.0 |
+| glide | „Parachute Opening 2 Options“ von **2create** – https://freesound.org/people/2create/sounds/620310/ | CC0 1.0 |
+| harvestStone | „Small Rock and Stone Hits.wav“ von **lolamadeus** – https://freesound.org/people/lolamadeus/sounds/179365/ | CC0 1.0 |
+| harvestStone | „Stone hit“ von **CamoMano** – https://freesound.org/people/CamoMano/sounds/431019/ | CC0 1.0 |
+| harvestWood | „Chop.ogg“ von **egomassive** – https://freesound.org/people/egomassive/sounds/536736/ | CC0 1.0 |
+| harvestWood | „Chopping wood 02“ von **micahlg** – https://freesound.org/people/micahlg/sounds/421929/ | CC0 1.0 |
+| heal | „Wrapping cloth“ von **ChuckleNutsDev** – https://freesound.org/people/ChuckleNutsDev/sounds/718668/ | CC0 1.0 |
+| hurt | „VisceralBulletImpacts.wav“ von **u1769092** – https://freesound.org/people/u1769092/sounds/423301/ | CC0 1.0 |
+| land | „BODY FALL - V HVY - DIRT“ von **leonelmail** – https://freesound.org/people/leonelmail/sounds/504626/ | CC0 1.0 |
+| minigun | „Minigun“ von **Breviceps** – https://freesound.org/people/Breviceps/sounds/557595/ | CC0 1.0 |
+| mpistol | „Uzi burst.mp3“ von **CraftyIndividual** – https://freesound.org/people/CraftyIndividual/sounds/418433/ | CC0 1.0 |
+| pad | „trampoline bounce.wav“ von **zepurple** – https://freesound.org/people/zepurple/sounds/540276/ | CC0 1.0 |
+| pickaxe | „hit - metallic 01.wav“ von **Anthousai** – https://freesound.org/people/Anthousai/sounds/406562/ | CC0 1.0 |
+| pistol | „9mm pistol shot“ von **michorvath** – https://freesound.org/people/michorvath/sounds/427592/ | CC0 1.0 |
+| pistol | „Pistol Shot“ von **LeMudCrab** – https://freesound.org/people/LeMudCrab/sounds/163456/ | CC0 1.0 |
+| rain | „Light Rain“ von **soundrecorder7** – https://freesound.org/people/soundrecorder7/sounds/167034/ | CC0 1.0 |
+| reload | „Assault Rifle Reload“ von **qubodup** – https://freesound.org/people/qubodup/sounds/815879/ | CC0 1.0 |
+| reload | „Rifle-or-shotgun-reload.wav“ von **MaximBomba** – https://freesound.org/people/MaximBomba/sounds/432141/ | CC0 1.0 |
+| rifle | „AssaultRifle1.wav“ von **SuperPhat** – https://freesound.org/people/SuperPhat/sounds/404562/ | CC0 1.0 |
+| rifle, smg | „Rifle Shooting“ von **qubodup** – https://freesound.org/people/qubodup/sounds/238916/ | CC0 1.0 |
+| rocket | „Rocket Launch.flac“ von **qubodup** – https://freesound.org/people/qubodup/sounds/182794/ | CC0 1.0 |
+| shield | „Drink Sip and Swallow“ von **OwlStorm** – https://freesound.org/people/OwlStorm/sounds/320139/ | CC0 1.0 |
+| shieldBreak | „Glass Break“ von **unfa** – https://freesound.org/people/unfa/sounds/221528/ | CC0 1.0 |
+| shotgun | „20 gauge shotgun gunshot“ von **michorvath** – https://freesound.org/people/michorvath/sounds/427595/ | CC0 1.0 |
+| shotgun | „Shotgun Shot“ von **LeMudCrab** – https://freesound.org/people/LeMudCrab/sounds/163455/ | CC0 1.0 |
+| slide | „Boots Gravel Feet Slide  1_5“ von **Joao_Janz** – https://freesound.org/people/Joao_Janz/sounds/504383/ | CC0 1.0 |
+| slide | „SLIDING ON GRAVEL.wav“ von **trexlasso** – https://freesound.org/people/trexlasso/sounds/630008/ | CC0 1.0 |
+| smg | „Submachine gun automatic fire.wav“ von **SuperPhat** – https://freesound.org/people/SuperPhat/sounds/417689/ | CC0 1.0 |
+| sniper | „FPS Sniper Shot“ von **qubodup** – https://freesound.org/people/qubodup/sounds/816114/ | CC0 1.0 |
+| sniper | „Sniper Shot“ von **LeMudCrab** – https://freesound.org/people/LeMudCrab/sounds/163460/ | CC0 1.0 |
+| splash | „SPLASH.wav“ von **petenice** – https://freesound.org/people/petenice/sounds/9508/ | CC0 1.0 |
+| step | „Fantozzi's Footsteps (Grass/Sand & Stone)“ von **Fantozzi (hochgeladen von qubodup)** – https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | CC0 1.0 |
+| storm | „Howling winter storm ambient sounds“ von **DBlover** – https://freesound.org/people/DBlover/sounds/505999/ | CC0 1.0 |
+| swing | „Clean fast Swoosh.aiff“ von **Danjocross** – https://freesound.org/people/Danjocross/sounds/507466/ | CC0 1.0 |
+| swing | „swosh swinging sword 37.flac“ von **qubodup** – https://freesound.org/people/qubodup/sounds/60024/ | CC0 1.0 |
+| throw | „quick woosh“ von **florianreichelt** – https://freesound.org/people/florianreichelt/sounds/683101/ | CC0 1.0 |
+| victory | „Success Fanfare Trumpets.mp3“ von **FunWithSound** – https://freesound.org/people/FunWithSound/sounds/456966/ | CC0 1.0 |
+| wind | „Car Strong Wind Noise.mp3“ von **FunWithSound** – https://freesound.org/people/FunWithSound/sounds/439242/ | CC0 1.0 |
+| zoneWarn | „Air Raid Siren Alarm“ von **Poligonstudio** – https://freesound.org/people/Poligonstudio/sounds/412171/ | CC0 1.0 |
 
 | Paket | Version | Lizenz | Verwendung |
 | --- | --- | --- | --- |

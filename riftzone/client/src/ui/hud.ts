@@ -8,6 +8,7 @@ import type { NetZone, SelfState } from '../../../shared/src/protocol';
 import { Mode, Phase } from '../../../shared/src/types';
 import { fmtTime, h, hex } from '../core/dom';
 import { keyLabel, rarityColor, settings } from '../core/settings';
+import { weaponIcon } from '../render/weaponicons';
 
 export interface MateInfo {
   id: number;
@@ -43,7 +44,7 @@ export interface HudData {
   matesPos: { x: number; z: number; id: number }[];
 }
 
-const ICONS: Record<string, string> = { pistol: '⌐', smg: '≡', rifle: '═', burst: '≣', shotgun: '▬', sniper: '⊸', launcher: '◉', grenade: '●' };
+const ICONS: Record<string, string> = { pistol: '⌐', smg: '≡', rifle: '═', burst: '≣', shotgun: '▬', sniper: '⊸', launcher: '◉', grenade: '●', dmr: '⊸', double: '═', gl: '◎', minigun: '≡', crossbow: '⟂', mpistol: '⌐' };
 
 export class Hud {
   readonly root: HTMLElement;
@@ -270,7 +271,9 @@ export class Hud {
       else if (sl.id >= 0) {
         const w = WEAPONS[sl.id];
         const c = CONSUMABLES.find((x) => x.id === sl.id);
-        children.push(h('span', null, w ? `${ICONS[w.model] ?? ''} ${w.short}` : c?.name ?? '?'));
+        const icon = w ? weaponIcon(sl.id, sl.rarity) : '';
+        if (icon) children.push(h('img', { class: 'wi', src: icon, alt: '' }), h('span', { class: 'wn' }, w!.short));
+        else children.push(h('span', null, w ? `${ICONS[w.model] ?? ''} ${w.short}` : c?.name ?? '?'));
         if (w && sl.id !== GRENADE_ID) children.push(h('span', { class: 'q' }, String(sl.qty)));
         else children.push(h('span', { class: 'q' }, '×' + sl.qty));
         const rc = hex(rarityColor(sl.rarity, settings.data.colorblind));
