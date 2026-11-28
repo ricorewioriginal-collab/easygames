@@ -176,7 +176,7 @@ export const WORLDS: WorldDef[] = [
     build(k) {
       const sand = k.M(0xf6dfa6, 1), sand2 = k.M(0xeccb86, 1);
       // Dünen im Süden und am Rand
-      for (let i = 0; i < 26; i++) { const [x, z] = any(k, 30, 49); if (!k.free(x, z, 4) || (Math.abs(x) < 7 && z > 0)) continue; const r = 4 + k.rnd() * 5; k.ball(r, i % 2 ? sand : sand2, x, -r * .55, z, 1.5, .8, 1.1); }
+      for (let i = 0; i < 26; i++) { const [x, z] = any(k, 30, 49); if (!k.free(x, z, 4) || (Math.abs(x) < 7 && z > 0) || (Math.abs(x) < 9 && z < -36)) continue; const r = 4 + k.rnd() * 5; k.ball(r, i % 2 ? sand : sand2, x, -r * .55, z, 1.5, .8, 1.1); }
       // Palmen: Allee auf dem Platz, am Weg vom Tor und verstreut
       for (const sx of [-13, 13]) for (const z of [-3, 5, 13]) palm(k, sx, z, 5.5);
       for (const z of [28, 34, 40]) for (const sx of [-4.5, 4.5]) palm(k, sx, z, 5);
@@ -577,6 +577,80 @@ export const WORLDS: WorldDef[] = [
       for (let i = 0; i < 16; i++) { const z = 29 + i * 1.1, x = (i % 2 ? 1 : -1) * 3.6; k.cyl(.04, .04, 1.6, stem, x, .8, z, 4); k.ball(.3, k.M(0xffcf20, .6), x, 1.7, z, 1, .4, 1); }
     },
   },
+  {
+    /* Frei nach Lewis Carroll, „Alice's Adventures in Wonderland“ (1865) und „Through the Looking-Glass“ (1871), beide gemeinfrei.
+       Vorlage sind nur die Bücher (und John Tenniels Zeichnungen von damals), nichts aus späteren Verfilmungen. */
+    id: 'wunder', name: 'Wunderland', icon: '🎩', sub: 'Märchenland nach dem gemeinfreien Alice-Buch: Teeparty, Riesenpilze, Schachbrett und das Schloss der Herzkönigin',
+    sky: ['#9a8cff', '#ffd6f0'], ground: 0x86cf72, water: 0x9fd8ff, light: 0xfff2fb, r: 52, music: 'show',
+    town: { style: 'altbau', tint: [[1.15, .9, 1.05], [.9, 1.02, 1.15], [1.12, 1.05, .82], [.95, 1.12, .95], [1.1, .85, .85], [1.02, .95, 1.15]], plaza: 0xe9e0ff,
+      shops: [['HUTMACHEREI', '#ff7bd5', 'boutique'], ['TEESALON SECHS UHR', '#ffb347', 'cafe'], ['ZUM MÄRZHASEN', '#9af0c0', 'bar'], ['SPIEGELBUCH', '#9fe3ff', 'books'], ['GRINSEKATZ-KINO', '#c99aff', 'kino'], ['KROCKET-CLUB', '#ff4f4f', 'gym'], ['TÖRTCHEN DER KÖNIGIN', '#ff9ad5', 'pizza'], ['SPÄTI KANINCHENBAU', '#ffd23b', 'spaeti']] },
+    job: { icon: '🫖', name: 'Teekannen-Kurier', text: 'Der Tee darf nicht kalt werden! Bring die Kannen an die Türen. Hier ist zwar immer sechs Uhr, aber die Gäste werden trotzdem ungeduldig.' },
+    host: { name: 'Hutmacher Henri', rb: 'Male_Adult_02', x: 0, z: 9, yaw: 0, anim: 'idle', color: '#ff7bd5',
+      intro: ['Ah, ein Gast! Setz dich, nimm Tee, nimm zwei. Ich bin der Hutmacher. Heute trage ich Zylinder, morgen vielleicht eine Krone, übermorgen ein Kleid.', 'Heute ist mein Nicht-Geburtstag. Und deiner auch! Hier feiert man an jedem Tag, an dem man nicht Geburtstag hat, dass man genau so ist, wie man ist.', 'Nur hat die Herzkönigin verfügt: „Nur rote Hüte! Alles andere ist unordentlich!“ Ihre Kartenwachen haben alle bunten Hüte eingesammelt und übers Land verstreut.'],
+      ask1: 'Hol die acht bunten Hüte zurück. Im Rosengarten, zwischen den Riesenpilzen, auf dem Schachbrett, und ein paar hängen in der Luft, dafür brauchst du den Flitzer.',
+      ask2: 'Jetzt flieg durch die Ringe über der Stadt. Dann regnet es Konfetti, und selbst die Königin kann nicht mehr wegsehen.',
+      ask3: 'Fast so weit! Lade alle zur großen Nicht-Geburtstags-Teeparty ein. Ja, auch die Herzkönigin. Gerade die.',
+      finale: ['Schau dir den Tisch an! Hüte in allen Farben, und die Grinsekatze grinst so breit wie noch nie.', 'Und da kommt die Herzkönigin. Mit einem Regenbogenhut. Sie sagt, er kratzt nicht mal. Ich sage: Willkommen am Tisch, Majestät.', 'Das ist für dich, aus der Hutschachtel des Hauses. Komm wieder, wann immer du nicht Geburtstag hast. Also fast immer.'],
+      after: ['Die Rosen dürfen jetzt jede Farbe haben. Die Gärtner malen trotzdem, aus Spaß.', 'Noch Tee? Es ist sechs Uhr. Es ist immer sechs Uhr.'] },
+    item: { icon: '🎩', name: 'bunte Hüte', color: 0xff7bd5, n: 8 }, pay: [180, 260, 560],
+    spots: [
+      { id: 'tee', label: '🫖 Tee beim Nicht-Geburtstag', x: -13, z: 31.2, r: 2.2, act: { k: 'do', cost: 2, min: 30, d: { hunger: 16, social: 16, fun: 8 }, msg: 'Alle rücken einen Platz weiter, keiner weiß warum. Der Märzhase schenkt dir Butter in den Tee. Kontakte +16' } },
+      { id: 'pilz', label: '🍄 Vom Riesenpilz knabbern', x: 20, z: 32, r: 2, act: { k: 'do', min: 10, d: { fun: 16, energy: 6 }, msg: 'Von der einen Seite wirst du größer, von der anderen kleiner. Du entscheidest dich für genau richtig. Spaß +16' } },
+      { id: 'schach', label: '♟️ Auf dem Riesenschachbrett ziehen', x: 0, z: -27.4, r: 2, act: { k: 'do', min: 25, d: { fun: 14, social: 6 }, msg: 'Du bist ein Bauer und wirst in acht Zügen zur Königin. So geht das hier. Spaß +14' } },
+      { id: 'krocket', label: '🌹 Rosen bunt anmalen', x: -36, z: -6, r: 2.2, act: { k: 'do', min: 20, d: { fun: 12, social: 8 }, msg: 'Die Gärtner Zwei, Fünf und Sieben reichen dir Pinsel. Rot, Gelb, Lila, Blau. Die Rosen sehen glücklicher aus. Spaß +12' } },
+    ],
+    folk: [
+      { name: 'Alice', rb: 'Female_Adult_04', x: -6, z: -2, anim: 'talk', color: '#7fd4ff', lines: ['Ich bin einem Kaninchen in ein Loch gefolgt und mal sehr groß, mal sehr klein gewesen. Am wohlsten habe ich mich gefühlt, als ich einfach ich war.', 'Die Raupe hat mich gefragt: „Wer bist DU?“ Ich wusste es nicht genau. Inzwischen finde ich, das darf man auch mal nicht wissen.'] },
+      { name: 'Das Weiße Kaninchen', rb: 'Male_Adult_06', x: 6, z: -2.4, anim: 'idle', color: '#f4f4f4', lines: ['Ich komme zu spät, ich komme zu spät! Zu meinem eigenen Date mit dem Märzhasen. Schon wieder.', 'Er sagt, er wartet gern. Er sagt, Pünktlichkeit wird überschätzt. Ich glaube, ich liebe ihn.'] },
+      { name: 'Der Märzhase', rb: 'Male_Adult_07', x: 9, z: 13, anim: 'cheer', color: '#9af0c0', lines: ['Im März bin ich verrückt, sagen sie. Im April auch. Ich bin einfach gern verrückt nach jemandem.', 'Butter in den Tee, Glitzer in die Butter. Das ist das Geheimnis.'] },
+      { name: 'Miss Grinsekatz', rb: 'Female_Party_01', x: -8.5, z: 13, anim: 'dance2', color: '#c99aff', lines: ['Wir sind hier alle ein bisschen verrückt, Schätzchen. Du auch, sonst wärst du nicht gekommen.', 'Erst verschwindet der Schwanz, dann die Ohren, zuletzt das Grinsen. So mache ich meinen Abgang von der Bühne.'] },
+      { name: 'Die Herzkönigin', rb: 'Female_Adult_09', x: 7.5, z: 6, anim: 'talk', color: '#ff4f4f', lines: ['Ordnung muss sein! Rote Rosen, rote Hüte, rote … ach, ich weiß es selbst nicht mehr.', 'Unter uns: Ich habe immer heimlich lila getragen. Unter der Krone sieht das ja keiner.'] },
+    ],
+    build(k) {
+      const white = k.M(0xf8f6f0, .6), red = k.M(0xd8263a, .55), black = k.M(0x1a1a22, .5), gold = k.M(0xffcf3a, .35, .7), leaf = k.M(0x2f7f3a, .95);
+      // Schloss der Herzkönigin im Norden: rote Mauern, weiße Zinnen, Herzen über dem Tor
+      for (let x = -28; x <= 28; x += 4) { if (Math.abs(x) < 4) continue; k.box(4.05, 4.4, 1.2, red, x, 2.2, -46); for (const dx of [-1.2, 1.2]) k.box(.9, .8, 1.25, white, x + dx, 4.8, -46); k.solid(x, -46, 2.2); }
+      for (const [x, h] of [[-30, 12], [-16, 16], [16, 16], [30, 12], [-4, 10], [4, 10]] as Array<[number, number]>) { k.cyl(2, 2.2, h, red, x, h / 2, -47, 14); k.cyl(0, 2.5, 3.4, white, x, h + 1.7, -47, 14); k.ball(.5, k.G(0xff4f6a, 1.3), x, h + 3.8, -47); k.solid(x, -47, 2.4); }
+      k.sign('♥ HERZSCHLOSS ♥', '#ff6a8a', 0, 7.4, -44.3, 0, 8);
+      // Riesenschachbrett vor dem Schloss (aus „Hinter den Spiegeln“) mit Figuren
+      for (let i = -4; i < 4; i++) for (let j = 0; j < 4; j++) k.box(2.4, .06, 2.4, (i + j) % 2 ? black : white, 1.2 + i * 2.4, .04, -30.2 - j * 2.4);
+      for (const [x, z, c, tall] of [[-6, -31.4, white, 1], [6, -36.2, red, 1], [-3.6, -36.2, red, 0], [3.6, -31.4, white, 0], [-8.4, -38.6, white, 0], [8.4, -33.8, red, 0]] as Array<[number, number, typeof red, number]>) {
+        const h = tall ? 3.2 : 2; k.cyl(.55, .8, h, c, x, h / 2, z, 12); k.ball(.6, c, x, h + .4, z); if (tall) k.cyl(.5, .3, .6, gold, x, h + 1.2, z, 8); k.solid(x, z, .9);
+      }
+      // Rosengarten im Westen: Hecken, Rosen halb weiß, halb schon bunt angemalt, Spielkarten als Gärtner-Wände
+      for (let i = 0; i < 18; i++) {
+        const z = -24 + i * 3, x = -38 - (i % 2) * 3.5; if (Math.hypot(x, z) > 48 || !k.free(x, z, 1)) continue;
+        k.ball(1.3, leaf, x, 1, z, 1, .85, 1); k.solid(x, z, 1.2);
+        for (let j = 0; j < 5; j++) { const a = j * 1.3 + i; k.ball(.22, k.M(j < 2 ? 0xffffff : RAINBOW[(i + j) % 6], .5), x + Math.sin(a) * 1.1, 1.4 + (j % 2) * .4, z + Math.cos(a) * 1.1); }
+      }
+      for (let i = 0; i < 7; i++) { const z = -18 + i * 5, x = -31.5; if (!k.free(x, z, .4)) continue; k.box(.08, 2.4, 1.6, white, x, 1.2, z); k.sign(i % 2 ? '♥' : '♠', i % 2 ? '#ff2a4a' : '#20202a', x + .06, 1.3, z, Math.PI / 2, 1.2); k.solid(x, z, .7); }
+      // Teeparty im Südwesten: lange Tafel, Kannen, Tassen, Stühle, Hüte
+      const tx = -13, tz = 34;
+      k.box(9, .12, 1.8, white, tx, .95, tz); for (const sx of [-4, 4]) for (const sz of [-.7, .7]) k.cyl(.06, .06, .9, k.M(0x6a4a2a, .8), tx + sx, .45, tz + sz, 6);
+      for (let i = 0; i < 5; i++) { const x = tx - 3.6 + i * 1.8; k.ball(.28, k.M(RAINBOW[i], .35, .3), x, 1.28, tz, 1, .9, 1); k.cyl(.04, .07, .35, k.M(RAINBOW[i], .35, .3), x + .3, 1.36, tz, 6); for (const sz of [-.55, .55]) k.cyl(.11, .08, .14, white, x + .6, 1.08, tz + sz, 10); }
+      for (let i = 0; i < 6; i++) { const x = tx - 3.5 + i * 1.4; for (const sz of [-1.5, 1.5]) { k.box(.6, .08, .6, k.M(0x8a5a35, .8), x, .55, tz + sz); k.box(.6, .8, .08, k.M(0x8a5a35, .8), x, .95, tz + sz * 1.2); } }
+      k.solid(tx - 2.5, tz, 2.4); k.solid(tx + 2.5, tz, 2.4);
+      k.cyl(.5, .5, 1.1, black, tx + 7, .55, tz - 3, 14); k.cyl(1, 1, .06, black, tx + 7, .05, tz - 3, 16); k.box(1, .2, .04, k.M(0xffcf3a, .5), tx + 7, .8, tz - 3.52); k.solid(tx + 7, tz - 3, 1);
+      // Riesenpilze im Südosten, auf dem größten die Raupe
+      for (const [x, z, h, r] of [[22, 34, 4.2, 3.2], [28, 28, 2.8, 2.2], [16, 40, 2.2, 1.8], [30, 38, 3.4, 2.6], [36, 30, 1.8, 1.4]] as Array<[number, number, number, number]>) {
+        if (!k.free(x, z, .5)) continue; k.cyl(r * .3, r * .38, h, k.M(0xf6efe0, .8), x, h / 2, z, 12); k.ball(r, k.M(0xe8303a, .5), x, h, z, 1, .45, 1);
+        for (let j = 0; j < 6; j++) { const a = j * 1.05; k.ball(r * .14, white, x + Math.sin(a) * r * .62, h + r * .3, z + Math.cos(a) * r * .62); }
+        k.solid(x, z, r * .45);
+      }
+      for (let i = 0; i < 6; i++) k.ball(.34 - i * .03, k.M(i ? 0x3a7bff : 0x2f9f5a, .5), 21 + i * .55, 5.85 - Math.abs(i - 2) * .05, 34);
+      // Kaninchenbau und Riesen-Taschenuhr im Osten, winzige Tür
+      k.cyl(1.6, 1.6, .05, black, 38, .04, 4, 18); k.cyl(1.9, 2.1, .3, k.M(0x6a4a2a, .9), 38, .15, 4, 18);
+      const wt = k.cyl(1.6, 1.6, .3, gold, 38, 3, -6, 24); wt.rotation.z = Math.PI / 2; const face = k.cyl(1.4, 1.4, .32, white, 38, 3, -6, 24); face.rotation.z = Math.PI / 2;
+      k.box(.34, .9, .06, black, 37.82, 3.3, -6.1); k.box(.34, .06, .7, black, 37.82, 3, -5.8); k.cyl(.06, .06, 1.6, gold, 38, 1, -6, 6); k.solid(38, -6, 1);
+      k.box(.1, 1, .6, k.M(0x8a5a35, .8), 41, .5, 10); k.ball(.08, gold, 40.94, .5, 10.2); k.cyl(.12, .18, .5, k.G(0x9fe3ff, .8, .8), 40, .25, 11, 10); k.sign('TRINK MICH', '#ffffff', 40, .7, 11.25, 0, 1.2);
+      // Grinsekatze: nur das Grinsen und die Augen schweben über einem Baum
+      k.cyl(.3, .4, 4, k.M(0x5a3d28, .9), 34, 2, 20, 8); k.ball(2.4, k.M(0x3f8f4a, .95), 34, 5.4, 20, 1, .9, 1); k.solid(34, 20, .5);
+      for (const ex of [-.6, .6]) k.ball(.2, k.G(0xffe14a, 1.6), 34 + ex, 8.4, 21.6);
+      for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 2.2; k.ball(.13, k.G(0xff7bd5, 1.5), 34 + Math.sin(a) * 1.1, 7.5 - Math.cos(a) * .4 + .4, 21.6); }
+      // Bäume mit Laub in Herzform am Rand
+      for (let i = 0; i < 26; i++) { const [x, z] = any(k, 36, 49); if (!k.free(x, z, 2) || z < -38 || x < -28) continue; k.cyl(.16, .24, 3, k.M(0x5a3d28, .9), x, 1.5, z, 7); for (const dx of [-.55, .55]) k.ball(1.1, k.M(i % 3 ? 0x3f9f4a : 0xff8fc8, .9), x + dx, 3.9, z); k.cyl(0, 1.45, 1.6, k.M(i % 3 ? 0x3f9f4a : 0xff8fc8, .9), x, 3.2, z, 10).rotation.x = Math.PI; k.solid(x, z, .5); }
+    },
+  },
 ];
 
 export const worldDef = (id: string) => WORLDS.find((w) => w.id === id);
@@ -595,6 +669,7 @@ export const ISLES: Record<string, { x: number; z: number; to?: string }> = {
   rostwerk: { x: -157, z: 121, to: 'einhorn' },     // Akt IV: Hafeninsel südlich von Glitzeria
   zuflucht: { x: -157, z: 256, to: 'rostwerk' },    // Akt IV: Kap Zuflucht hinter Rostwerk
   smaragd: { x: -292, z: 256, to: 'zuflucht' },     // Märchenland nach dem gemeinfreien Oz-Buch, westlich von Kap Zuflucht
+  wunder: { x: -157, z: -284, to: 'canaria' },     // Märchenland nach dem gemeinfreien Alice-Buch, südlich der Playa
 };
 /** Inselkoordinaten → Stadt (wie Isle.w; die Insel ist in 90°-Schritten gedreht, ihr Süden zeigt zur Nachbarinsel bzw. zur Stadt) */
 export function isleXZ(id: string, lx: number, lz: number): [number, number] {
