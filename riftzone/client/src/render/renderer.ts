@@ -2,6 +2,29 @@
 import * as THREE from 'three';
 import { settings } from '../core/settings';
 import { AutoQuality, PROFILES, guessProfile, type QualityProfile } from './quality';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { FXAAShader } from 'three/examples/jsm/shaders/FXAAShader.js';
+
+/** Farbabstimmung: kräftige, klare Farben, etwas Kontrast, weiche Vignette (nach der Tonwertabbildung, sRGB) */
+const GradeShader = {
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.08 }, contrast: { value: 1.07 }, vig: { value: 0.28 }, warm: { value: 0.025 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, contrast, vig, warm; varying vec2 vUv;
+void main(){
+  vec4 t = texture2D(tDiffuse, vUv); vec3 c = t.rgb;
+  float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  c = mix(vec3(l), c, sat);
+  c = (c - 0.5) * contrast + 0.5;
+  c += vec3(warm, warm * 0.4, -warm) * smoothstep(0.35, 1.0, l);
+  float d = length((vUv - 0.5) * vec2(1.1, 1.0));
+  c *= mix(1.0, smoothstep(0.95, 0.3, d), vig);
+  gl_FragColor = vec4(clamp(c, 0.0, 1.0), t.a);
+}`,
+};
 
 export class Renderer3D {
   readonly gl: THREE.WebGLRenderer;
@@ -11,6 +34,11 @@ export class Renderer3D {
   onQuality: ((p: QualityProfile) => void) | null = null;
   private lastW = 0;
   private lastH = 0;
+  private composer: EffectComposer | null = null;
+  private renderPass: RenderPass | null = null;
+  private bloom: UnrealBloomPass | null = null;
+  private fxaa: ShaderPass | null = null;
+  private fxKey = '';
 
   constructor(container: HTMLElement) {
     const probe = document.createElement('canvas');
@@ -23,8 +51,8 @@ export class Renderer3D {
     this.profile = PROFILES[start];
     this.gl = new THREE.WebGLRenderer({ antialias: this.profile.antialias, powerPreference: 'high-performance', stencil: false });
     this.gl.outputColorSpace = THREE.SRGBColorSpace;
-    this.gl.toneMapping = THREE.ACESFilmicToneMapping;
-    this.gl.toneMappingExposure = 1.05;
+    this.gl.toneMapping = THREE.NeutralToneMapping;
+    this.gl.toneMappingExposure = 1.0;
     this.gl.shadowMap.type = THREE.PCFSoftShadowMap;
     this.canvas = this.gl.domElement;
     this.canvas.setAttribute('aria-label', 'RIFTZONE Spielfeld');
@@ -70,6 +98,51 @@ export class Renderer3D {
     this.canvas.style.width = '100%';
     this.canvas.style.height = '100%';
     this.gl.shadowMap.enabled = this.profile.shadows && settings.data.shadows;
+    this.composer?.setPixelRatio(Math.max(0.4, this.pixelRatio()));
+    this.composer?.setSize(w, h);
+  }
+
+  /** Nachbearbeitung je Profil aufbauen: Bloom (ab Mittel), Kantenglättung (MSAA ab Hoch, sonst FXAA), Farbabstimmung immer */
+  private ensureComposer(): EffectComposer {
+    const p = this.profile;
+    const key = p.name;
+    if (this.composer && this.fxKey === key) return this.composer;
+    this.composer?.dispose();
+    this.fxKey = key;
+    const msaa = p.name === 'high' || p.name === 'ultra';
+    const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: msaa ? 4 : 0 });
+    const c = new EffectComposer(this.gl, rt);
+    c.setPixelRatio(Math.max(0.4, this.pixelRatio()));
+    c.setSize(window.innerWidth, window.innerHeight);
+    this.renderPass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
+    c.addPass(this.renderPass);
+    this.bloom = null;
+    if (p.name !== 'low') {
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.3, 0.55, 0.82);
+      c.addPass(this.bloom);
+    }
+    c.addPass(new OutputPass());
+    c.addPass(new ShaderPass(GradeShader));
+    this.fxaa = null;
+    if (p.name === 'medium') {
+      this.fxaa = new ShaderPass(FXAAShader);
+      c.addPass(this.fxaa);
+    }
+    this.composer = c;
+    return c;
+  }
+
+  /** Szene mit Nachbearbeitung zeichnen */
+  draw(scene: THREE.Scene, cam: THREE.Camera, bloom = 0.3): void {
+    const c = this.ensureComposer();
+    this.renderPass!.scene = scene;
+    this.renderPass!.camera = cam;
+    if (this.bloom) this.bloom.strength = bloom;
+    if (this.fxaa) {
+      const pr = this.gl.getPixelRatio();
+      (this.fxaa.material.uniforms.resolution!.value as THREE.Vector2).set(1 / (window.innerWidth * pr), 1 / (window.innerHeight * pr));
+    }
+    c.render();
   }
 
   get aspect(): number {

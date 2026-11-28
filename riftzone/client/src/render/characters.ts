@@ -5,7 +5,7 @@ import { BACKS, EMOTES, GLIDERS, HATS, OUTFITS, SKINS } from '../../../shared/sr
 import { clamp, lerp } from '../../../shared/src/math';
 import { Mode, type Cosmetics } from '../../../shared/src/types';
 import { muzzleOffset, weaponGeometry, weaponMaterial } from './weapons';
-import { humansFailed, makeHuman, preloadHumans, rotateBoneWorld, twoBoneIK, type Fig } from './humans';
+import { addGear, humansFailed, makeHuman, preloadHumans, rotateBoneWorld, twoBoneIK, type Fig } from './humans';
 import { CROUCH_SPEED } from '../../../shared/src/constants';
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -280,6 +280,7 @@ export class CharacterRig {
       return;
     }
     this.human = f;
+    addGear(f, this.cos);
     f.root.rotation.y = Math.PI; // Figur blickt nach +z, Rifter nach -z
     f.root.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) o.castShadow = true;

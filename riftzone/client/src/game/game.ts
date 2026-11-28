@@ -474,7 +474,7 @@ export class Game {
     this.sky.hour = this.hourStart + this.matchTime / 120;
     const frame = s.latest;
     if (!this.worldReady || !frame) {
-      this.R.gl.render(this.scene, this.camera.cam);
+      this.R.draw(this.scene, this.camera.cam);
       return;
     }
     // Rückstoß abbauen
@@ -584,7 +584,7 @@ export class Game {
         mates: this.matePositions(frame).map((m) => ({ ...m, name: s.name(m.id) })),
       });
     }
-    this.R.gl.render(this.scene, this.camera.cam);
+    this.R.draw(this.scene, this.camera.cam);
     // Ende
     if (this.endTimer > 0) {
       this.endTimer -= dt;

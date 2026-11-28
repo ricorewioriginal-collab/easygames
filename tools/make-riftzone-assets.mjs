@@ -1,5 +1,6 @@
 /* Stellt die freien Assets für RIFTZONE zusammen → riftzone/client/public/assets/ (Lizenzen: riftzone/THIRD_PARTY.md).
    Alles stammt aus Dateien, die schon im Repo liegen (CC0 bzw. CC BY 4.0, Herkunft in den jeweiligen LIZENZ-Dateien):
+     - pride-city-src/public/assets/cars → assets/cars/  Autos (CC BY 4.0, Comrade1280)
      - figuren/*.glb                → assets/figuren/   Menschen + 22 Bewegungen (Quaternius, CC0)
      - zotik/models/ph/ph.glb       → assets/nature.glb  Auswahl echter Bäume, Büsche, Felsen (Poly Haven CC0; Palme/Kaktus CC BY 4.0)
      - zotik/tex, pride-city, anmacha-funkparcours, Ground090_1K-JPG.zip → assets/tex/<name>_d.webp (1024 px) und _n.webp (512 px)
@@ -21,6 +22,10 @@ fs.mkdirSync(path.join(OUT, 'tex'), { recursive: true });
 
 // 1) Figuren
 for (const f of ['mann.glb', 'frau.glb', 'anim.glb']) fs.copyFileSync(path.join(ROOT, 'figuren', f), path.join(OUT, 'figuren', f));
+
+// 1b) Autos (CC BY 4.0, Comrade1280 – siehe THIRD_PARTY.md)
+fs.mkdirSync(path.join(OUT, 'cars'), { recursive: true });
+for (const c of ['sedan', 'hatchback', 'suv', 'pickup', 'offroad']) fs.copyFileSync(path.join(ROOT, 'pride-city-src/public/assets/cars', c + '.glb'), path.join(OUT, 'cars', c + '.glb'));
 
 // 2) Natur: nur die Arten, die RIFTZONE zeigt
 const KEEP = ['laub1', 'laub3', 'tanne1', 'tanne2', 'palme1', 'fels1', 'busch1', 'kaktus1'];
