@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Mode, type Cosmetics } from '../../../shared/src/types';
 import { CharacterRig, type CharState } from './characters';
 import type { Renderer3D } from './renderer';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export class LobbyStage {
   readonly scene = new THREE.Scene();
@@ -25,6 +26,10 @@ export class LobbyStage {
   constructor(private readonly R: Renderer3D) {
     this.scene.background = new THREE.Color(0x0e1230);
     this.scene.fog = new THREE.Fog(0x0e1230, 14, 40);
+    const pm = new THREE.PMREMGenerator(R.gl);
+    this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environmentIntensity = 0.55;
+    pm.dispose();
     const hemi = new THREE.HemisphereLight(0xb9c6ff, 0x2a1a4a, 1.1);
     this.scene.add(hemi);
     const key = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -37,7 +42,7 @@ export class LobbyStage {
     rim2.position.set(2.5, 1.5, -2.5);
     this.scene.add(rim2);
     // Plattform
-    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.2, 0.5, 6), new THREE.MeshLambertMaterial({ color: 0x232a5a }));
+    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.2, 0.5, 6), new THREE.MeshStandardMaterial({ color: 0x232a5a, metalness: 0.7, roughness: 0.3 }));
     plat.position.y = -0.25;
     this.scene.add(plat);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.04, 6, 6), new THREE.MeshBasicMaterial({ color: 0x3ff2ff }));

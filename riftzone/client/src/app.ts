@@ -15,6 +15,8 @@ import { LocalTransport } from './net/local';
 import { P2PHost, guestSocket, isCode, normCode } from './net/p2p';
 import { OnlineClient, serverHttpUrl, type LeaderEntry, type LobbyMsg, type PartyMember, type PrivateLobby } from './net/online';
 import { LobbyStage } from './render/preview';
+import { preloadHumans } from './render/humans';
+import { loadSurfaces } from './render/surfaces';
 import type { Renderer3D } from './render/renderer';
 import type { ColorMap } from './render/terrain';
 import { confirmDialog, toast } from './ui/overlays';
@@ -75,7 +77,9 @@ export class App {
     private readonly heights: Uint16Array | null,
   ) {
     this.ui = document.getElementById('ui')!;
+    void preloadHumans();
     this.stage = new LobbyStage(R);
+    void loadSurfaces(R.profile.name === 'high' || R.profile.name === 'ultra', R.profile.name !== 'low');
     this.mode = { ...DEFAULT_MODE, ...load<Partial<ModeChoice>>('mode', {}), kind: 'offline' };   // Start immer offline mit Bots; online wählt man im Menü
     this.friends = load<Friend[]>('friends', []);
     this.online.onStatus = (s, reason) => {

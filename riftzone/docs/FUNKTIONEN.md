@@ -54,7 +54,10 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | ~80 Gebäude mit Stockwerken, Treppen, Fenstern, Türen, Dächern; Einzelgehöfte | ✅ |
 | Terrain in 128-m-Abschnitten mit 4 Detailstufen, Ränder gegen Lücken, bedarfsgerechtes Laden/Freigeben | ✅ |
 | InstancedMesh für alle Bauteile, Bäume, Felsen, Gras; Abschnitts-Sichtbarkeit; Figuren-LOD (volle Figur nah, Silhouette fern) | ✅ |
-| Wasser, Himmel, Sonne/Mond, Sterne, Tageszeit läuft im Match weiter, Regen und Nebel | ✅ |
+| Wasser, Himmel mit ziehenden Wolken, Sonne/Mond, Sterne, Tageszeit läuft im Match weiter, Regen und Nebel | ✅ |
+| Echte, animierte Menschen (Quaternius, CC0) mit Bewegungen je Zustand; Zielen/Waffe halten/Bauen per Arm-IK | ✅ |
+| Fototexturen (Poly Haven/ambientCG, CC0) für Gelände (Biom-Mischung, Fels an Hängen) und Gebäude (Putz, Ziegel, Holz, Dach, Metall …) | ✅ |
+| Echte Bäume, Büsche, Felsen, Palmen, Kakteen aus Scans; PBR-Licht mit Umgebungsreflexen; detailliertere Waffenmodelle | ✅ |
 | Adaptive Grafikprofile (Niedrig–Ultra, Automatik nach Bildrate), Auflösung, Sichtweite, Schatten, Bildratenbegrenzung | ✅ |
 | GLTF/GLB-Modelle | ➖ nicht verwendet: alle Modelle entstehen im Code (keine fremden Assets nötig). Ein GLTF-Lader ist nicht eingebunden |
 | Physik-Bibliothek (z. B. Rapier) | ➖ bewusst nicht verwendet: eine eigene, deterministische Kollision (Quader/Rampen/Höhenkarte) läuft identisch auf Server und Client und ist Voraussetzung für Vorhersage und Abgleich |

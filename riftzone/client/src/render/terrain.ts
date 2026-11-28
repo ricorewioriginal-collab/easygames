@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { HEIGHT_RES, MAP_SIZE, WATER_LEVEL } from '../../../shared/src/constants';
 import { fbm } from '../../../shared/src/math';
 import { Biome, type Terrain } from '../../../shared/src/terrain';
+import { patchTerrain } from './surfaces';
 
 export const CHUNK = 128;
 const NCH = MAP_SIZE / CHUNK;
@@ -27,9 +28,14 @@ const BIOME_COLORS: Record<number, [number, number, number]> = {
 export class ColorMap {
   readonly n: number;
   readonly rgb: Uint8Array;
+  /** Gewichte der Fototexturen: A = Gras, Waldboden, Sand, Fels · B = Schnee, Wüste, Asphalt, Pflaster */
+  readonly splatA: Uint8Array;
+  readonly splatB: Uint8Array;
   constructor(t: Terrain) {
     this.n = MAP_SIZE / CMAP_RES + 1;
     this.rgb = new Uint8Array(this.n * this.n * 3);
+    this.splatA = new Uint8Array(this.n * this.n * 4);
+    this.splatB = new Uint8Array(this.n * this.n * 4);
     const nrm = { x: 0, y: 1, z: 0 };
     for (let j = 0; j < this.n; j++) {
       for (let i = 0; i < this.n; i++) {
@@ -71,6 +77,50 @@ export class ColorMap {
           r *= 1 - d * 0.5;
           g *= 1 - d * 0.35;
           bl *= 1 - d * 0.2;
+        }
+        // Texturgewichte
+        const w = [0, 0, 0, 0, 0, 0, 0, 0];
+        const patch = fbm(x / 31, z / 31, 21, 2);
+        switch (b) {
+          case Biome.Meadow:
+            w[0] = 1;
+            w[1] = Math.max(0, patch * 1.6 - 0.15);
+            break;
+          case Biome.Forest:
+            w[1] = 1;
+            w[0] = Math.max(0, -patch * 1.4 + 0.1);
+            break;
+          case Biome.Farm:
+            if (Math.sin((x + z * 0.3) / 3.2) > 0.2) w[1] = 1;
+            else w[0] = 1;
+            break;
+          case Biome.Beach:
+          case Biome.Seabed:
+            w[2] = 1;
+            break;
+          case Biome.Rock:
+          case Biome.Crater:
+            w[3] = 1;
+            break;
+          case Biome.Snow:
+            w[4] = 1;
+            w[3] = Math.max(0, patch * 1.2 - 0.2);
+            break;
+          case Biome.Desert:
+            w[5] = 1;
+            w[2] = Math.max(0, patch);
+            break;
+          case Biome.Road:
+            w[6] = 1;
+            break;
+          default:
+            w[7] = 1;
+        }
+        const ws = w.reduce((a2, c2) => a2 + c2, 0) || 1;
+        const so = (j * this.n + i) * 4;
+        for (let k = 0; k < 4; k++) {
+          this.splatA[so + k] = Math.round((w[k]! / ws) * 255);
+          this.splatB[so + k] = Math.round((w[k + 4]! / ws) * 255);
         }
         const o = (j * this.n + i) * 3;
         this.rgb[o] = Math.min(255, r * v * 255);
@@ -128,7 +178,7 @@ interface ChunkState {
 
 export class TerrainView {
   readonly group = new THREE.Group();
-  readonly material: THREE.MeshLambertMaterial;
+  readonly material: THREE.MeshStandardMaterial;
   readonly water: THREE.Mesh;
   private chunks: ChunkState[] = [];
   private readonly terrain: Terrain;
@@ -141,7 +191,14 @@ export class TerrainView {
   constructor(terrain: Terrain, colors: ColorMap) {
     this.terrain = terrain;
     this.colors = colors;
-    this.material = new THREE.MeshLambertMaterial({ vertexColors: true, map: noiseTexture() });
+    this.material = new THREE.MeshStandardMaterial({ vertexColors: true, map: noiseTexture(), roughness: 0.95, metalness: 0 });
+    const splat = (d: Uint8Array): THREE.DataTexture => {
+      const t = new THREE.DataTexture(d, colors.n, colors.n, THREE.RGBAFormat);
+      t.magFilter = t.minFilter = THREE.LinearFilter;
+      t.needsUpdate = true;
+      return t;
+    };
+    patchTerrain(this.material, splat(colors.splatA), splat(colors.splatB), MAP_SIZE);
     for (let cz = 0; cz < NCH; cz++) for (let cx = 0; cx < NCH; cx++) this.chunks.push({ cx, cz, mesh: null, lod: -1, geos: [null, null, null, null], lastUsed: 0 });
     // Wasser
     this.waterNormal = waterNormalTexture();
