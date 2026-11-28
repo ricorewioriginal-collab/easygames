@@ -56,7 +56,7 @@
     {
       "t": "Waffen",
       "p": [
-        "Es gibt sieben Waffen und die Granate, jede in bis zu fünf Seltenheitsstufen: Grundform, Verstärkt, Präzise, Meisterwerk und Rift. Jede Stufe erhöht den Schaden (bis +25 Prozent) und verkürzt das Nachladen (bis −18 Prozent). Kopftreffer machen mehr Schaden, auf Entfernung nimmt der Schaden ab."
+        "Es gibt 17 Waffen und die Granate, jede in bis zu fünf Seltenheitsstufen: Grundform, Verstärkt, Präzise, Meisterwerk und Rift. Jede Stufe erhöht den Schaden (bis +25 Prozent) und verkürzt das Nachladen (bis −18 Prozent). Kopftreffer machen mehr Schaden, auf Entfernung nimmt der Schaden ab."
       ],
       "list": [
         "Funkpistole: 24 Schaden, 16 Schuss, leichte Munition, halbautomatisch.",
@@ -66,6 +66,17 @@
         "Brecher Schrotflinte: 10 Kugeln à 10,5 Schaden, 5 Schuss, Schrot – verheerend im Nahkampf, ab 8 m nimmt der Schaden stark ab.",
         "Weitblick Präzisionsgewehr: 98 Schaden, Kopftreffer ×2,4, 1 Schuss, schwere Munition, 4-fach-Zoom – nur Präzise, Meisterwerk oder Rift.",
         "Donnerrohr Raketenwerfer: 85 Schaden mit Explosion, 1 Schuss, Raketen – reißt Bauteile ein; nur Meisterwerk oder Rift.",
+        "Kolibri Revolver: 42 Schaden, Kopftreffer ×2, 6 Schuss, mittlere Munition – wenige, harte Treffer.",
+        "Taktik-Schrotflinte: 10 Kugeln à 7,5 Schaden, 8 Schuss, schneller als die Brecher – für Dauerdruck im Nahkampf.",
+        "Orkan MG: 22 Schaden, 60 Schuss, 10 Schuss pro Sekunde, mittlere Munition – hält Gegner hinter ihrer Deckung.",
+        "Bolzen Jagdgewehr: 80 Schaden, 1 Schuss, schwere Munition, 2,5-fach-Zoom – schneller nachgeladen als das Präzisionsgewehr.",
+        "Glimm-Maschinenpistole: 15 Schaden, 35 Schuss, 15 Schuss pro Sekunde – ab Präzise.",
+        "Falke Präzisionskarabiner: 41 Schaden, Kopftreffer ×1,9, 12 Schuss, halbautomatisch, 2,4-fach-Zoom, mittlere Munition – schnelle Treffer auf große Entfernung.",
+        "Zwilling Doppelflinte: 12 Kugeln à 11 Schaden, 2 Schuss kurz hintereinander, Schrot – der härteste Nahkampf, ab 6 m schwach.",
+        "Mörserfaust Granatwerfer: 62 Schaden mit Explosion, Trommel mit 4 Granaten, Raketen-Munition – Geschosse fliegen im Bogen, reißen Bauteile ein; ab Präzise.",
+        "Mahlwerk Rotations-MG: 14 Schaden, 120 Schuss, läuft beim Halten an (nach knapp 1 Sekunde volle 20 Schuss pro Sekunde), leichte Munition – nur Meisterwerk oder Rift.",
+        "Dorn Armbrust: 88 Schaden, Kopftreffer ×2, leiser Bolzen mit leichtem Fall, schwere Munition, 2,2-fach-Zoom.",
+        "Wespe Maschinenpistole: 13 Schaden, 24 Schuss, 16 Schuss pro Sekunde, einhändig, leichte Munition – sehr schnell gezogen und nachgeladen.",
         "Riftgranate: 85 Schaden, wird geworfen, bis zu 6 im Inventar.",
         "Munition: Leichte (max. 360), Mittlere (300), Schwere (60), Schrot (60), Raketen (12)."
       ]
@@ -219,7 +230,7 @@
       "t": "Beute-Wahrscheinlichkeiten",
       "list": [
         "Bodenbeute: zu 50 Prozent eine Waffe mit passender Munition, zu 32 Prozent ein Verbrauchsgut (Heilung, Schild oder Granaten), sonst Munition.",
-        "Waffenhäufigkeit: am häufigsten Sturmgewehr, MP und Schrotflinte, dann Pistole und Salvengewehr; Präzisionsgewehr und Raketenwerfer sind selten.",
+        "Waffenhäufigkeit: am häufigsten Sturmgewehr, MP, Schrotflinte und Taktik-Schrotflinte, dann Pistole, Wespe und Doppelflinte; Präzisionsgewehr, Karabiner, Armbrust, Granatwerfer, Raketenwerfer und Rotations-MG sind selten und tauchen in Kisten und späten Zonen häufiger auf.",
         "Riftkisten: immer Waffe (mit besserer Chance auf hohe Seltenheit) + Verbrauchsgut + doppelte Munition + 30 Material, zu 30 Prozent ein zweites Verbrauchsgut.",
         "Munitionskisten: 2–3 Munitionspakete, zu 40 Prozent zusätzlich 2 Granaten."
       ]

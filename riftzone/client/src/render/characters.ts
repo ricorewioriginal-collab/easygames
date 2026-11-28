@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { BACKS, EMOTES, GLIDERS, HATS, OUTFITS, SKINS } from '../../../shared/src/cosmetics';
 import { clamp, lerp } from '../../../shared/src/math';
 import { Mode, type Cosmetics } from '../../../shared/src/types';
-import { muzzleOffset, weaponGeometry, weaponMaterial } from './weapons';
+import { isHipWeapon, muzzleOffset, weaponGeometry, weaponMaterial } from './weapons';
 import { addGear, humansFailed, makeHuman, preloadHumans, rotateBoneWorld, twoBoneIK, type Fig } from './humans';
 import { CROUCH_SPEED } from '../../../shared/src/constants';
 
@@ -812,9 +812,11 @@ export class CharacterRig {
       if (hasWeapon && !s.building) {
         const model = muzzleOffset(s.weapon);
         const pistol = model < 0.3;
-        const two = pistol ? 0.03 : model > 0.7 ? 0.36 : 0.26;
-        tHR.copy(tC).addScaledVector(tR, pistol ? 0.06 : 0.13).addScaledVector(tD, (pistol ? 0.46 : 0.28) - this.fireKick * 0.06).addScaledVector(UP, pistol ? 0.02 : -0.05);
-        tHL.copy(tHR).addScaledVector(tD, two).addScaledVector(tR, pistol ? -0.04 : -0.03).addScaledVector(UP, pistol ? -0.02 : -0.03);
+        // Rotations-MG: tief an der Hüfte, linke Hand am Tragegriff
+        const hip = isHipWeapon(s.weapon);
+        const two = pistol ? 0.03 : hip ? 0.14 : model > 0.7 ? 0.36 : 0.26;
+        tHR.copy(tC).addScaledVector(tR, pistol ? 0.06 : hip ? 0.16 : 0.13).addScaledVector(tD, (pistol ? 0.46 : hip ? 0.2 : 0.28) - this.fireKick * 0.06).addScaledVector(UP, pistol ? 0.02 : hip ? -0.24 : -0.05);
+        tHL.copy(tHR).addScaledVector(tD, two).addScaledVector(tR, pistol ? -0.04 : hip ? -0.06 : -0.03).addScaledVector(UP, pistol ? -0.02 : hip ? 0.2 : -0.03);
         if (s.reloading) tHL.copy(tC).addScaledVector(tD, 0.2).addScaledVector(UP, -0.18 + Math.sin(this.t * 10) * 0.04);
         twoBoneIK(B.upperarm_r, B.lowerarm_r, B.hand_r, tHR, tPole.copy(UP).multiplyScalar(-1).addScaledVector(tR, 0.8), 1);
         twoBoneIK(B.upperarm_l, B.lowerarm_l, B.hand_l, tHL, tPole.copy(UP).multiplyScalar(-1).addScaledVector(tR, -0.7), 1);

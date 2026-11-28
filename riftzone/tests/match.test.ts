@@ -182,3 +182,67 @@ function makeTreeAt(w: World, x: number, z: number): number {
   const p = { id: -1, kind: 2, x, y: 14, z, hx: 0.35, hy: 4, hz: 0.35, dir: 0, mat: 0, style: 0, hp: 260, maxHp: 260, alive: true, state: 0, group: -1, team: -1, destructible: true };
   return w.add(p);
 }
+
+test('Neue Waffen: Armbrust-Bolzen trifft direkt, Rotations-MG läuft an, Granatwerfer explodiert', async () => {
+  const { Btn } = await import('../shared/src/types');
+  const { WEAPONS, fireInterval } = await import('../shared/src/items');
+  const w = new World(flatTerrain(10));
+  const m = new Match(defaultConfig({ seed: 3, teamSize: 1, maxPlayers: 3 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
+  const foe = m.addPlayer('Feind', 1, false, defaultCosmetics());
+  const foe2 = m.addPlayer('Feind2', 2, false, defaultCosmetics());
+  m.start();
+  m.phase = Phase.Play;
+  for (const [p, x, z] of [[me, 500, 500], [foe, 500, 470], [foe2, 560, 560]] as const) {
+    p.body.mode = Mode.Ground;
+    p.body.x = x;
+    p.body.z = z;
+    p.body.y = 10;
+  }
+  let seq = 0;
+  const send = (buttons = 0, yaw = 0, pitch = 0): void => {
+    m.pushInput(me.id, { seq: ++seq, mx: 0, mz: 0, yaw, pitch, buttons, actions: [], viewTick: m.tick });
+    m.step();
+  };
+  const give = (id: number): void => {
+    me.slots[1] = { id, rarity: 2, qty: WEAPONS[id]!.mag };
+    me.sel = 1;
+    me.fireCd = 0;
+    me.reloadT = 0;
+    me.spin = 0;
+    me.ammo = [300, 300, 60, 60, 12];
+  };
+  // Armbrust: Bolzen fliegt und trifft ohne Explosion
+  give(17);
+  let dmg = false,
+    boom = false;
+  for (let i = 0; i < 40 && !dmg; i++) {
+    send(i === 0 ? Btn.Fire | Btn.Aim : Btn.Aim, 0.0275, -0.04);
+    if (m.events.some((e) => e.t === 'dmg' && e.to === me.id)) dmg = true;
+    if (m.events.some((e) => e.t === 'boom')) boom = true;
+  }
+  assert.ok(dmg, 'Bolzen hat nicht getroffen');
+  assert.ok(!boom, 'Bolzen darf nicht explodieren');
+  assert.ok(foe.hp + foe.shield < 100);
+  // Rotations-MG: am Anfang langsamer als mit voller Drehzahl
+  give(16);
+  const mg = WEAPONS[16]!;
+  assert.ok(fireInterval(mg, 0) > fireInterval(mg, 1) * 3);
+  foe.body.x = 540; // aus der Schusslinie
+  const start = me.slots[1]!.qty;
+  for (let i = 0; i < 15; i++) send(Btn.Fire, 0, 0.1); // halbe Sekunde
+  const early = start - me.slots[1]!.qty;
+  for (let i = 0; i < 30; i++) send(Btn.Fire, 0, 0.1);
+  const late = start - me.slots[1]!.qty - early;
+  assert.ok(me.spin > 0.9, 'kein Anlauf');
+  assert.ok(late > early * 1.5, `Anlauf wirkt nicht (${early} → ${late})`);
+  send(0);
+  // Granatwerfer: Geschoss im Bogen, explodiert am Boden
+  give(15);
+  boom = false;
+  for (let i = 0; i < 90 && !boom; i++) {
+    send(i === 0 ? Btn.Fire : 0, Math.PI, -0.1);
+    if (m.events.some((e) => e.t === 'boom')) boom = true;
+  }
+  assert.ok(boom, 'Granate ist nicht explodiert');
+});

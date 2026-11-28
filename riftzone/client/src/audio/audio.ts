@@ -12,6 +12,12 @@ export type SoundName =
   | 'shotgun'
   | 'sniper'
   | 'rocket'
+  | 'dmr'
+  | 'double'
+  | 'gl'
+  | 'minigun'
+  | 'crossbow'
+  | 'mpistol'
   | 'explosion'
   | 'pickaxe'
   | 'swing'
@@ -56,7 +62,7 @@ export type LoopName = 'wind' | 'storm' | 'engine' | 'airship' | 'rain' | 'ambie
 const SFX_BASE = 'assets/sfx/';
 const MUSIC: Record<'menu' | 'game', string> = { menu: 'assets/music/menu.mp3', game: 'assets/music/game.mp3' };
 const UI_SOUNDS = new Set<SoundName>(['click', 'hover', 'levelUp', 'victory', 'defeat', 'elim', 'knock', 'hit', 'headshot']);
-const SHOTS = new Set<SoundName>(['pistol', 'smg', 'rifle', 'burst', 'shotgun', 'sniper', 'rocket', 'explosion', 'crash']);
+const SHOTS = new Set<SoundName>(['pistol', 'smg', 'rifle', 'burst', 'shotgun', 'sniper', 'rocket', 'dmr', 'double', 'gl', 'minigun', 'crossbow', 'mpistol', 'explosion', 'crash']);
 /** Wichtige Klänge zuerst laden (Waffen, Treffer, Schritte), der Rest danach. */
 const FIRST: string[] = ['click', 'hover', 'pistol', 'smg', 'rifle', 'burst', 'shotgun', 'sniper', 'step', 'hit', 'headshot', 'reload', 'pickaxe', 'swing'];
 
@@ -279,7 +285,7 @@ export class AudioEngine {
     const c = this.ctx;
     if (!c || c.state !== 'running') return;
     if (pos && this.onViz && settings.data.soundViz) {
-      const viz: Partial<Record<SoundName, string>> = { pistol: 'shot', smg: 'shot', rifle: 'shot', burst: 'shot', shotgun: 'shot', sniper: 'shot', rocket: 'shot', explosion: 'boom', step: 'step', chest: 'chest', build: 'build', glide: 'glide', crash: 'boom' };
+      const viz: Partial<Record<SoundName, string>> = { pistol: 'shot', smg: 'shot', rifle: 'shot', burst: 'shot', shotgun: 'shot', sniper: 'shot', rocket: 'shot', dmr: 'shot', double: 'shot', gl: 'shot', minigun: 'shot', crossbow: 'shot', mpistol: 'shot', explosion: 'boom', step: 'step', chest: 'chest', build: 'build', glide: 'glide', crash: 'boom' };
       const k = viz[name];
       if (k) this.onViz(k, pos[0], pos[2]);
     }
@@ -287,7 +293,7 @@ export class AudioEngine {
     if (!buf) return;
     const isUi = UI_SOUNDS.has(name);
     const shot = SHOTS.has(name);
-    const ref = name === 'step' ? 2.5 : name === 'explosion' || name === 'sniper' ? 30 : shot ? 14 : 5;
+    const ref = name === 'step' ? 2.5 : name === 'crossbow' ? 7 : name === 'explosion' || name === 'sniper' ? 30 : shot ? 14 : 5;
     const max = shot ? 900 : 200;
     const prio = name === 'step' ? 0 : isUi ? 5 : name === 'explosion' || name === 'sniper' ? 4 : shot ? 3 : 2;
     const s = c.createBufferSource();
