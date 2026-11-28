@@ -631,6 +631,15 @@
         "Gastgeberin ist Ozma, die früher Tip genannt wurde. Dorothy mit ihrer Wahlfamilie, die Vogelscheuche und Nick der Blechmann (ein Paar), Leo Löwenherz und Glinda leben dort.",
         "Stellen: im Mohnfeld dösen, grüne Brille aufsetzen, den Blechmann ölen, Ballonfahrt. Auftrag auf Zeit: Brillen-Bote."
       ]
+    },
+    {
+      "t": "🎩 Wunderland (Märchen-Insel)",
+      "list": [
+        "Hinter Playa Arcoíris, über deren Brücke, liegt das Wunderland, frei nach den gemeinfreien Büchern „Alice im Wunderland“ (1865) und „Hinter den Spiegeln“ (1871) von Lewis Carroll.",
+        "Dort gibt es die lange Tafel der Nicht-Geburtstags-Teeparty, Riesenpilze mit der Raupe, ein Riesenschachbrett, den Rosengarten mit Spielkarten-Gärtnern, den Kaninchenbau mit Taschenuhr und „Trink mich“-Flasche, das Grinsen der Grinsekatze und das Herzschloss.",
+        "Gastgeber ist Hutmacher Henri, der trägt, was er will. Alice, das Weiße Kaninchen und der Märzhase (ein Paar), Miss Grinsekatz und die Herzkönigin, die heimlich Lila trägt, wohnen dort.",
+        "Stellen: Tee beim Nicht-Geburtstag, vom Riesenpilz knabbern, auf dem Schachbrett ziehen, Rosen bunt anmalen. Auftrag auf Zeit: Teekannen-Kurier."
+      ]
     }
   ],
   "ratgeber": [
@@ -1107,6 +1116,14 @@
         "1. Ozma auf dem Platz ansprechen: acht Smaragde finden (Mohnfeld, Munchkin-Hütten, Maisfeld, ein paar in der Luft, dafür den Flitzer am Brückentor nehmen).",
         "2. Mit dem Flitzer durch alle Ringe über der Ringstraße fliegen.",
         "3. Allen im Land vom Fest der Freundschaft erzählen, dann zurück zu Ozma: Finale und Lohn."
+      ]
+    },
+    {
+      "t": "🎩 Wunderland komplett",
+      "p": [
+        "1. Hutmacher Henri auf dem Platz ansprechen: acht bunte Hüte finden (Rosengarten, Riesenpilze, Schachbrett, einige in der Luft: Flitzer am Brückentor nehmen).",
+        "2. Mit dem Flitzer durch alle Ringe über der Stadt fliegen.",
+        "3. Alle zur Nicht-Geburtstags-Teeparty einladen, auch die Herzkönigin, dann zurück zu Henri: Finale und Lohn."
       ]
     }
   ],
