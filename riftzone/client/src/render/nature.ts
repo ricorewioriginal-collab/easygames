@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { leafMaterial } from './surfaces';
+import { stylizedTrees } from './stylized';
 
 export interface NatureModel {
   geo: THREE.BufferGeometry;
@@ -107,6 +108,8 @@ export function loadNature(oldGeos: Record<string, THREE.BufferGeometry>): Promi
       geo.computeBoundingSphere();
       out[cat] = { geo, mats };
     }
+    // Laubbäume und Tannen im stilisierten Look (Palme, Felsen, Büsche bleiben echte Modelle)
+    Object.assign(out, stylizedTrees());
     return out;
   });
   return pack;

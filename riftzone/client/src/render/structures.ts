@@ -422,7 +422,7 @@ export class StructureView {
       return out.multiplyScalar(k);
     }
     if (this.real) {
-      if (p.kind === Kind.Tree) return p.style === 3 ? out.setHex(0xdfe8f2) : p.style === 4 ? out.setRGB(v, v, v * 0.96) : out.setRGB(v * 0.8, v * (0.98 + h * 0.06), v * 0.74);
+      if (p.kind === Kind.Tree) return p.style === 4 ? out.setRGB(v, v, v * 0.96) : out.setRGB(v * (0.92 + h * 0.16), v, v * 0.95);
       if (p.kind === Kind.Rock) return out.setHex([0xffffff, 0xf2dcc8, 0xf4f8ff, 0xe8a888][p.style] ?? 0xffffff).multiplyScalar(v);
       if (p.kind === Kind.Bush) return out.setRGB(v, v, v);
     }

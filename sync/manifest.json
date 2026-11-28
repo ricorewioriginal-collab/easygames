@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "12f634ccf5a9",
- "generated": "2026-11-28T17:54:11+00:00",
- "commit": "ddf2faa8c3c284c1dba5c33feac15a148e2a4985",
+ "version": "4bef9a9dc4ec",
+ "generated": "2026-11-28T18:54:48+01:00",
+ "commit": "3f3990b5410294bc476c24f4b75a92ecab28cf61",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17042,9 +17042,9 @@
    "h": "bd9b589729e5432b079e20a3b50efb463786e56a856651be314fb74052b3734c"
   },
   {
-   "p": "riftzone/app/assets/index-e51893877c.js",
-   "s": 1110594,
-   "h": "e51893877cf282c0a8c3f87a5874f183ae3d7cdc69d1e4cbb9c3cdf39d9bb6ce"
+   "p": "riftzone/app/assets/index-c1358daf27.js",
+   "s": 1117517,
+   "h": "c1358daf2788500db38e2f915201f26d8e6ac6629cefcc1ed80a6ef1b920943e"
   },
   {
    "p": "riftzone/app/assets/nature.glb",
@@ -17229,7 +17229,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2084,
-   "h": "e2cdaa3a7b4cc7460ac84c728a5f14b52d1b12ba5d136fe3c01671a847466eaf"
+   "h": "5cbebc4c245749dd07107f61201fd983af30ae089d4d17d95b95b1e72547efae"
   },
   {
    "p": "riftzone/card.png",
@@ -17618,8 +17618,8 @@
   },
   {
    "p": "riftzone/e2e/look.mjs",
-   "s": 4699,
-   "h": "38ed20f851833efc7c3479a33c4a5c5ff3e3a8ea14604ada548ae902e88c4f36"
+   "s": 5464,
+   "h": "2dbbe6ac5c09415cb0aa6f3dc79faf273b0c90eadbb709405edd90940a810a85"
   },
   {
    "p": "riftzone/e2e/online.mjs",
@@ -19354,7 +19354,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241237,
-   "h": "c30a8904b18a66674e9f1aa2d47841ea256bb95a7293aff187c2a4a4d6274c68"
+   "h": "5bf9c0acf7d062710c956c0d34727745b3b01ef1c532ad2958ae9b1b2db18fbd"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
