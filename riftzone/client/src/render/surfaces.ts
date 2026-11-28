@@ -137,7 +137,7 @@ vec3 gNrm;
     vec2 dx = dFdx(uvT), dy = dFdy(uvT);
     const float L[8] = float[8](0.0, 1.0, 2.0, 3.0, 4.0, 7.0, 6.0, 15.0);
     const float R[8] = float[8](0.95, 0.95, 0.9, 0.85, 0.55, 0.9, 0.8, 0.85);
-    vec3 TINT[8] = vec3[8](vec3(0.12, 0.22, 0.065), vec3(0.08, 0.145, 0.05), vec3(0.78, 0.63, 0.38), vec3(0.27, 0.26, 0.23), vec3(0.85, 0.89, 0.94), vec3(0.62, 0.34, 0.13), vec3(0.075, 0.075, 0.08), vec3(0.27, 0.25, 0.21));
+    vec3 TINT[8] = vec3[8](vec3(0.1, 0.24, 0.045), vec3(0.06, 0.15, 0.035), vec3(0.74, 0.58, 0.34), vec3(0.27, 0.26, 0.23), vec3(0.85, 0.89, 0.94), vec3(0.62, 0.34, 0.13), vec3(0.075, 0.075, 0.08), vec3(0.36, 0.27, 0.16));
     vec3 col = vec3(0.0); vec3 nn = vec3(0.0); gRough = 0.0;
     for (int i = 0; i < 8; i++) {
       float w = gW[i] / max(sum, 1e-4);
@@ -198,11 +198,19 @@ export function surfMaterial(layer: number, scale: number, opts: { roughness?: n
   #endif
     vWPos = (mm * vec4(transformed, 1.0)).xyz;
     vWNrm = normalize(mat3(mm) * objectNormal);
+    // Kanten-Schattierung: Lage im Einheitskörper und Größe der Instanz in Metern
+    vLocal = position;
+  #ifdef USE_INSTANCING
+    vSize = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
+  #else
+    vSize = vec3(1.0);
+  #endif
   }`,
     );
+    sh.vertexShader = 'varying vec3 vLocal; varying vec3 vSize;\n' + sh.vertexShader;
     sh.fragmentShader =
       COMMON +
-      `uniform float uLayer, uScale, uGray; vec3 gTN;\n` +
+      `uniform float uLayer, uScale, uGray; vec3 gTN; varying vec3 vLocal; varying vec3 vSize;\n` +
       sh.fragmentShader
         .replace(
           '#include <map_fragment>',
@@ -215,6 +223,13 @@ export function surfMaterial(layer: number, scale: number, opts: { roughness?: n
     vec3 col = detail(cx * bw.x + cy * bw.y + cz * bw.z, int(uLayer), 0.72);
     col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))), uGray);
     diffuseColor.rgb *= mix(vec3(1.0), col, uSurfOn);
+    // gemalte Kanten: heller Grat an der Kante, weicher Schatten nach innen (wirkt gebaut statt klotzig)
+    vec3 e = (0.5 - abs(vLocal)) * vSize;
+    float e1 = min(e.x, min(e.y, e.z)), e3 = max(e.x, max(e.y, e.z));
+    float ed = e.x + e.y + e.z - e1 - e3;
+    if (vSize.x * vSize.y * vSize.z > 0.02 && ed < 3.0) {
+      diffuseColor.rgb *= mix(1.32, 1.0, smoothstep(0.02, 0.07, ed)) * mix(0.8, 1.0, smoothstep(0.05, 0.7, ed));
+    }
     gTN = vec3(0.0);
     if (uNrmOn > 0.5) {
       vec3 nx = nrmSample(p.zy, uLayer), ny = nrmSample(p.xz, uLayer), nz = nrmSample(p.xy, uLayer);

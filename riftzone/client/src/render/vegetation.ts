@@ -9,27 +9,36 @@ const TILE = 24;
 const RADIUS = 2; // Kacheln um die Kamera
 
 function grassGeometry(): THREE.BufferGeometry {
-  // Drei gekreuzte, nach oben verjüngte Halme
+  // dichtes Büschel aus 9 breiten, gebogenen Halmen (je 3 Dreiecke): dunkel am Boden, hell an der Spitze
   const pos: number[] = [];
   const col: number[] = [];
-  // fünf schmale, leicht geneigte Halme je Büschel: dunkel am Boden, hell an der Spitze
-  for (let k = 0; k < 5; k++) {
-    const a = (k / 5) * Math.PI * 2;
-    const ox = Math.cos(a * 1.7) * 0.1,
-      oz = Math.sin(a * 1.3) * 0.1;
-    const cx = Math.cos(a) * 0.05,
-      cz = Math.sin(a) * 0.05;
-    const h = 0.5 + (k % 3) * 0.12;
-    const lean = 0.12 + (k % 2) * 0.08;
-    pos.push(ox - cx, 0, oz - cz, ox + cx, 0, oz + cz, ox + Math.sin(a) * lean, h, oz - Math.cos(a) * lean);
-    col.push(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 1.15, 1.15, 1.15);
+  const idx: number[] = [];
+  for (let k = 0; k < 9; k++) {
+    const a = k * 2.399 + 0.3;
+    const r = 0.06 + ((k * 37) % 10) * 0.018;
+    const ox = Math.cos(a) * r,
+      oz = Math.sin(a) * r;
+    const fa = a + 1.3 + (k % 3) * 0.4; // Blattebene
+    const wx = Math.cos(fa) * 0.03,
+      wz = Math.sin(fa) * 0.03;
+    const h = 0.24 + ((k * 53) % 7) * 0.028;
+    const lx = Math.cos(a) * (0.06 + (k % 4) * 0.03),
+      lz = Math.sin(a) * (0.06 + (k % 4) * 0.03);
+    const base = pos.length / 3;
+    pos.push(ox - wx, 0, oz - wz, ox + wx, 0, oz + wz);
+    pos.push(ox - wx * 0.7 + lx * 0.35, h * 0.55, oz - wz * 0.7 + lz * 0.35, ox + wx * 0.7 + lx * 0.35, h * 0.55, oz + wz * 0.7 + lz * 0.35);
+    pos.push(ox + lx, h, oz + lz);
+    col.push(0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 1.3, 1.3, 1.3);
+    idx.push(base, base + 1, base + 3, base, base + 3, base + 2, base + 2, base + 3, base + 4);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  g.computeVertexNormals();
-  const n = g.attributes.normal as THREE.BufferAttribute;
-  for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0);
+  g.setIndex(idx);
+  // Normalen nach oben: Gras wirkt wie eine weiche, gleichmäßig beleuchtete Fläche
+  const n = new Float32Array(pos.length);
+  for (let i = 0; i < n.length; i += 3) n[i + 1] = 1;
+  g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
   return g;
 }
 
@@ -41,7 +50,7 @@ export class Vegetation {
   private readonly pool: THREE.InstancedMesh[] = [];
   private readonly uniforms = { time: { value: 0 } };
   density = 0.8;
-  private readonly perTile = 900;
+  private readonly perTile = 2200;
 
   constructor(private readonly terrain: Terrain, private readonly world: World) {
     this.mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
@@ -50,9 +59,18 @@ export class Vegetation {
       sh.vertexShader = 'uniform float time;\n' + sh.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-         vec4 wp = instanceMatrix * vec4(0.0,0.0,0.0,1.0);
-         float sway = sin(time * 1.7 + wp.x * 0.35 + wp.z * 0.27) * 0.12 * position.y;
+         vec4 wp = modelMatrix * instanceMatrix * vec4(0.0,0.0,0.0,1.0);
+         // zur Ferne hin kleiner werden lassen (keine sichtbaren Kachelkanten)
+         float fade = 1.0 - smoothstep(34.0, 52.0, distance(wp.xz, cameraPosition.xz));
+         transformed *= fade;
+         float gust = sin(time * 0.6 + wp.x * 0.05 + wp.z * 0.04) * 0.5 + 0.5;
+         float sway = (sin(time * 2.1 + wp.x * 0.35 + wp.z * 0.27) * 0.08 + gust * 0.12) * position.y;
          transformed.x += sway; transformed.z += sway * 0.6;`,
+      );
+      // Rückseiten nicht abdunkeln: Halme immer mit der nach oben zeigenden Normale beleuchten
+      sh.fragmentShader = sh.fragmentShader.replace(
+        '#include <normal_fragment_begin>',
+        '#include <normal_fragment_begin>\n normal = normalize( vNormal );',
       );
     };
   }
@@ -75,14 +93,15 @@ export class Vegetation {
       // nicht in Gebäuden
       const g = this.world.groundAt(x, z, 0.1, h + 0.3);
       if (g.piece >= 0) continue;
-      const s = 0.6 + rng.next() * 0.9;
+      const s = 0.75 + rng.next() * 0.7;
       q.setFromAxisAngle(yAxis, rng.next() * Math.PI);
-      m.compose(new THREE.Vector3(x, h - 0.05, z), q, new THREE.Vector3(s, s * (0.8 + rng.next() * 0.7), s));
+      const flower = rng.chance(0.025);
+      const sy = s * (0.8 + rng.next() * 0.45) * (flower ? 0.7 : 1);
+      m.compose(new THREE.Vector3(x, h - 0.05, z), q, new THREE.Vector3(flower ? s * 0.6 : s, sy, flower ? s * 0.6 : s));
       mesh.setMatrixAt(n, m);
-      const flower = rng.chance(0.06);
       if (flower) c.setHex(rng.pick([0xff6b9a, 0xffe14a, 0xffffff, 0x9a7bff]));
-      else if (b === Biome.Farm) c.setRGB(0.36, 0.4, 0.12);
-      else c.setRGB(0.11 + rng.next() * 0.05, 0.2 + rng.next() * 0.07, 0.06);
+      else if (b === Biome.Farm) c.setRGB(0.4, 0.42, 0.1);
+      else c.setRGB(0.12 + rng.next() * 0.06, 0.34 + rng.next() * 0.1, 0.045);
       mesh.setColorAt(n, c);
       n++;
     }
