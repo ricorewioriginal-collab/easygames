@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "a4ef79b0e5ea",
- "generated": "2026-11-28T14:30:15+01:00",
- "commit": "b08a565e58b14296d45cc2d59ce7bbcc03210577",
+ "version": "9ba51eff6b35",
+ "generated": "2026-11-28T16:20:38+01:00",
+ "commit": "0601b7434609c2bea6cc770fb01a1c23b1f61f43",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12428,8 +12428,8 @@
   },
   {
    "p": "guides/pride-city.json",
-   "s": 95457,
-   "h": "93718b243445c9c56ee50647227978b61d16fe91e902e1cbc70ef3d26e6afc2a"
+   "s": 95803,
+   "h": "bddfe209824942c7c6ca3fdafc3d27059d77007f56a599d35c322f83b2371db5"
   },
   {
    "p": "guides/prismrush.json",
