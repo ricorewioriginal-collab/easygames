@@ -34,6 +34,10 @@ export const AUTOS = [
   { id: 'tractor', uid: 'eae78b5906ec445aacac098206662ff6', tris: 5000, err: .08, drop: /default-grey/ },
   { id: 'bike', uid: 'e08da745599f48bcbced66faf6c7faa6', tris: 5000 },
   { id: 'heli', uid: '5bbed2de9baa4a13a7faa72653b78b64', yaw: 90 },
+  { id: 'limo', uid: '77ea8ca2306d4bacaffe885c95c59b96' },
+  { id: 'mower', uid: '97ec916314324ed8a828176f3d310f82' },
+  { id: 'scooter', uid: 'bd1bbc60b01a4fbd9b5277264f34e1e8' },
+  { id: 'boat', uid: '767f97af37244eed8b777b866f4e2651', yaw: 90, tris: 4000 },
 ];
 
 async function source(uid) {

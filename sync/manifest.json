@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "8af167e4e735",
- "generated": "2026-11-28T19:06:54+00:00",
- "commit": "fc4136cb82718e80a3afa10d95855dfe504e7c2c",
+ "version": "c6022b847c98",
+ "generated": "2026-11-28T20:07:31+01:00",
+ "commit": "3678c7c787962fb7deebfc4d440346842e9cf31b",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -8068,8 +8068,8 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 111201,
-   "h": "3e0f8e75f06ca99629675266962d3c6763d3f7c25fa67d1ef4619f4d79201fa2"
+   "s": 111226,
+   "h": "6a73564ad2919b49d6b79ffaff04235f072ab5c398fbc84fc19dc47899bdd6b3"
   },
   {
    "p": "bunte-insel/js/arcade.js",
@@ -8098,8 +8098,8 @@
   },
   {
    "p": "bunte-insel/js/autos.js",
-   "s": 8215,
-   "h": "98e3089f12174a87c75c9ad79e1ba4266e39abebc438bc4f203b688ccffd915c"
+   "s": 9285,
+   "h": "0e2b261e61de0bca2b22b06106beeffd0e927acc917c60d9095bead9d9b68ba2"
   },
   {
    "p": "bunte-insel/js/badestrand.js",
@@ -8138,8 +8138,8 @@
   },
   {
    "p": "bunte-insel/js/bunte-insel.min.js",
-   "s": 1935007,
-   "h": "af97e6fe550fe18d08d4fb37aa522567293fd7193cc0dfd1cbf8f717a324f87c"
+   "s": 1939226,
+   "h": "920a45c50adb551c49e682474ef566886b4c1b496358d1e26b84581c084e75aa"
   },
   {
    "p": "bunte-insel/js/camp.js",
@@ -8328,8 +8328,8 @@
   },
   {
    "p": "bunte-insel/js/main.js",
-   "s": 329065,
-   "h": "13a54a5019f3000a7f227f7ac1789a60cc8c78961c79b4d88cd69d5ff0a9899e"
+   "s": 329418,
+   "h": "f7d88e9ea7eaa88ee8ae78a6a29aaa9e07e70948d1ad4f2fcda88812920f55b0"
   },
   {
    "p": "bunte-insel/js/meta.js",
@@ -8537,6 +8537,11 @@
    "h": "7fb43d7349f2be898026ac0d938faa6b4eab3971d4ca48cc0b41a9cc28fbb479"
   },
   {
+   "p": "bunte-insel/js/waschanlage.js",
+   "s": 5449,
+   "h": "fd2051d34c8f7f802b39d499352fc180dbcb4f7f9bcb2867f108531f9477d3e7"
+  },
+  {
    "p": "bunte-insel/js/weather.js",
    "s": 4647,
    "h": "e65b5834f464f3bcac5c4cc4d8cef583e0d9a45ae92bf6fd59c4ea4d8f4ec813"
@@ -8577,6 +8582,11 @@
    "h": "73ca5e75c5b850519a631ff09f4a27f22184623c0989c037b05bfea7f5d28f32"
   },
   {
+   "p": "bunte-insel/models/autos/boat.glb",
+   "s": 282112,
+   "h": "87edb19a9b544b81a2ca47e2a80db53d01c09e58857f6289649af8f92ffdd6b4"
+  },
+  {
    "p": "bunte-insel/models/autos/bus.glb",
    "s": 160652,
    "h": "d1f93c75786aead31961fb040630aebd7ae8b0c563f8fadc3c531144a10927fc"
@@ -8602,9 +8612,24 @@
    "h": "a26a87fa22fda6feeb6f2d3fc88339fe7aaeee3c0312247d350314305c049603"
   },
   {
+   "p": "bunte-insel/models/autos/limo.glb",
+   "s": 109120,
+   "h": "eb460042bea2243315021931e1245e92fc7c693d48662a9f7e3fbca53c94ade7"
+  },
+  {
+   "p": "bunte-insel/models/autos/mower.glb",
+   "s": 357108,
+   "h": "32cc8c68a9849283ee067f12f0522e044f2886e5c94b1c33de4a088cbcdc0a7c"
+  },
+  {
    "p": "bunte-insel/models/autos/police.glb",
    "s": 80704,
    "h": "31e4cd052604e8e43f6a2c900987bbfa76df9b8a1de32552acc53f33b9e12b95"
+  },
+  {
+   "p": "bunte-insel/models/autos/scooter.glb",
+   "s": 163804,
+   "h": "18eb06786bc00fd815bd50ad186cedc316165e935005273bf7b3c9726150060d"
   },
   {
    "p": "bunte-insel/models/autos/taxi.glb",
@@ -12353,8 +12378,8 @@
   },
   {
    "p": "guides/bunte-insel.json",
-   "s": 51160,
-   "h": "6018252ad85a66a4c32402589d1ab827b52d4b4edb0a204dd4295fbf3083d247"
+   "s": 51393,
+   "h": "806b9bfbca160e93a9239c9971b44620e2c0b97ef2815883f523ec83a5390184"
   },
   {
    "p": "guides/challenge-show.json",
@@ -20423,8 +20448,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 241237,
-   "h": "617d5ce36d250f43a37358b7e2d3d7b0db419364ff8b341167dfaca4f4933e6f"
+   "s": 241238,
+   "h": "ae44ff17893a5e65c40badd01046ab28dae534385271eba56e55a08996922b2f"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

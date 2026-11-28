@@ -7,7 +7,8 @@ BI.Autos = (function () {
   /* Typ → Datei, Umfärben (paint: Lack wird zur Wunschfarbe), Sitz für offene Fahrzeuge (Anteil der Länge: y, z), Dach-Schild */
   const SPEC = {
     car: { f: 'car', paint: true }, taxi: { f: 'taxi', paint: 0xffcf33, sign: 'TAXI' }, police: { f: 'police' }, ambulance: { f: 'ambulance' },
-    bus: { f: 'bus' }, ice: { f: 'ice' }, fire: { f: 'fire' }, tractor: { f: 'tractor', seat: [.27, -.1] }, bike: { f: 'bike', seat: [.36, -.12] }, heli: { f: 'heli', len: 1, k: 1.4 }
+    bus: { f: 'bus' }, ice: { f: 'ice' }, fire: { f: 'fire' }, tractor: { f: 'tractor', seat: [.27, -.1] }, bike: { f: 'bike', seat: [.36, -.12] }, heli: { f: 'heli', len: 1, k: 1.4 },
+    limo: { f: 'limo' }, mower: { f: 'mower', seat: [.36, -.12] }, scooter: { f: 'scooter', k: .6, seat: [.07, -.08] }, boat: { f: 'boat', len: 1, seat: [.12, -.15] }
   };
   const K = { SPEC, cache: {}, list: [], off: typeof location !== 'undefined' && /[?&]autos=0/.test(location.search) };
   let loaderP = null;
@@ -57,6 +58,17 @@ BI.Autos = (function () {
     g.fillStyle = '#1b1b24'; g.font = 'bold 34px Arial Black, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 26); return new THREE.CanvasTexture(cv);
   }
   /* Fahrzeug bekommt sein Modell: alte Form ausblenden, Modell auf die alte Länge bringen, Räder/Rotor übernehmen */
+  /* Neu lackieren (z. B. in der Farb-Waschanlage): Texturen per Farbton, einfarbige Modelle über die kräftigste Materialfarbe; vor dem Laden gemerkt */
+  K.repaint = function (v, hex) {
+    v.paintHex = hex; if (!v.auto) return false; const tc = new THREE.Color(hex), hsl = {};
+    let best = null, bs = .35; v.auto.traverse(o => { if (!o.isMesh || o.userData.m0.map) return; o.userData.m0.color.getHSL(hsl); if (hsl.s > bs) { bs = hsl.s; best = o.userData.m0.color.getHex(); } });
+    v.auto.traverse(o => {
+      if (!o.isMesh || /wheel|gray/i.test(o.name)) return; const m0 = o.userData.m0;
+      if (m0.map) o.material = paintMat(m0, hex);
+      else if (best != null && m0.color.getHex() === best) { const k = m0.uuid + '|' + hex; o.material = painted.get(k) || painted.set(k, Object.assign(m0.clone(), {})).get(k); o.material.color.copy(tc); }
+    });
+    return true;
+  };
   K.attach = function (v, opts) {
     const S = SPEC[v.type]; if (!S || K.off || typeof document === 'undefined') return;
     K.get(S.f, scene => {
@@ -66,8 +78,8 @@ BI.Autos = (function () {
       if (!scene.userData.w) scene.userData.w = new THREE.Box3().setFromObject(scene).getSize(new THREE.Vector3()).x; /* Breite bei Länge 1 */
       /* so lang wie die bisherige Form, aber nicht viel breiter (sonst wird z. B. der stämmige Comic-Bus riesig) */
       const L = S.len ? bb.max.z - bb.min.z : Math.min(bb.max.z - bb.min.z, 1.8 * (bb.max.x - bb.min.x) / scene.userData.w) * (S.k || 1), m = scene.clone(true); m.scale.setScalar(L); m.position.set(0, 0, (bb.max.z + bb.min.z) / 2);
-      const col = opts && opts.color, paint = S.paint === true ? col : S.paint;
-      if (paint != null) m.traverse(o => { if (o.isMesh && o.material.map && !/wheel|gray/i.test(o.name)) o.material = paintMat(o.material, paint); });
+      const col = opts && opts.color, paint = v.paintHex != null ? v.paintHex : S.paint === true ? col : S.paint;
+      m.traverse(o => { if (o.isMesh) o.userData.m0 = o.material; }); v.auto = m; if (paint != null) K.repaint(v, paint); v.auto = null;
       v.body.visible = false; for (const l of v.lamps) l.visible = false; for (const w of v.wheels) w.holder.visible = false;
       v.tilt.add(m); m.updateMatrixWorld(true); v.tilt.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(m), inv = new THREE.Matrix4().copy(v.tilt.matrixWorld).invert(); box.applyMatrix4(inv);

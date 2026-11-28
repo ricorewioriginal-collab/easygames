@@ -7,7 +7,7 @@ const p = await (await browser.newContext({ viewport: { width: 1100, height: 650
 await p.route('**/fonts.googleapis.com/**', r => r.abort()); await p.route('**/cloud/**', r => r.abort());
 const ok = (c, m) => { console.log(c ? 'OK  ' : 'FAIL', m); if (!c) fails++; };
 await p.goto(BASE + '/bunte-insel/index.html'); await p.waitForFunction(() => window.__bi, null, { timeout: 60000 }); await p.click('#bStart'); await p.waitForTimeout(600);
-const T = ['car', 'taxi', 'police', 'ambulance', 'bus', 'ice', 'fire', 'tractor', 'bike', 'heli'];
+const T = ['car', 'taxi', 'police', 'ambulance', 'bus', 'ice', 'fire', 'tractor', 'bike', 'heli', 'limo', 'mower', 'scooter', 'boat'];
 await p.evaluate(T => { const b = __bi; b.save.owned.push(...T); b.P.veh = null; b.P.x = 0; b.P.z = 60; window.__V = T.map((t, i) => { const v = new BI.Vehicle(t, -20 + (i % 5) * 9, 44 - Math.floor(i / 5) * 11, Math.PI * .75, { color: 0x3f8cff }); b.scene.add(v.root); v.visual(0, 0); return v; }); }, T);
 await p.waitForFunction(() => __V.every(v => v.auto), null, { timeout: 60000 }).catch(() => {});
 const r = await p.evaluate(() => __V.map(v => { const bx = new THREE.Box3().setFromObject(v.auto), s = bx.getSize(new THREE.Vector3()); return { t: v.type, ok: !!v.auto && !v.body.visible, L: +s.z.toFixed(2), H: +s.y.toFixed(2), w: v.wheels.length }; }));

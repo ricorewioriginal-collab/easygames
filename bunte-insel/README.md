@@ -537,9 +537,11 @@ Ausbau (jede Zone als eigene kleine Welt, Test: `tests/prisma.mjs`):
 ## 🚗 Echte Fahrzeuge & 📻 Autoradio
 
 - **Echte 3D-Fahrzeuge** (`js/autos.js`, `models/autos/*.glb`, zusammen ≈ 1,7 MB, je Typ erst beim ersten Auftauchen geladen): Auto, Taxi, Polizei,
-  Krankenwagen, Bus, Eiswagen, Feuerwehr, Traktor, Motorrad und Hubschrauber sind kindgerechte Comic-Modelle von Sketchfab (CC BY 4.0, Namen in
+  Krankenwagen, Bus, Eiswagen, Feuerwehr, Traktor, Motorrad, Hubschrauber, Limousine, Aufsitzmäher, Tretroller und Segelboot sind kindgerechte Comic-Modelle von Sketchfab (CC BY 4.0, Namen in
   `models/autos/LIZENZ.md`). Gleiche Länge und Kollision wie bisher, Räder drehen und lenken, Rotor dreht, Autos in Wunschfarbe werden umgefärbt.
   Ohne Netz oder mit `?autos=0` bleiben die Code-Formen. Neu bauen: `bunte-insel-src/build-autos.mjs` (Sketchfab-Schlüssel nur als Umgebungsvariable).
 - **Autoradio** (`js/autoradio.js`): in jedem Fahrzeug die 13 echten Sender der Funkwelle live (laut.fm). Knopf „📻 Radio“, Taste T, Controller ◀/▶;
   Senderrad mit Logos, „Jetzt läuft“ mit Titel, der Sender bleibt gemerkt (`save.carRadio`), beim Aussteigen aus. Dazu Fahrzeugname beim Einsteigen
   und das große „AUFTRAG GESCHAFFT!“-Banner nach jedem Fahrzeug-Auftrag. Tests: `tests/autos.mjs`, `tests/autoradio.mjs`.
+- **Farb-Waschanlage** (`js/waschanlage.js`, im Wohin?-Menü „🫧 Farb-Waschanlage“): an der äußeren Ringstraße langsam hineinfahren → Bürsten, Schaum,
+  das Fahrzeug kommt in der nächsten von 10 Farben heraus („FRISCH LACKIERT!“, erste Wäsche +2 ⭐, `save.wasch`). Test: `tests/waschanlage.mjs`.

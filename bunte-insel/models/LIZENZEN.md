@@ -23,7 +23,7 @@ aus den unveränderten Quelldateien in `bunte-insel-src/models-src/`).
 `taschis.bin` enthält 13 Taschi-Modelle aus dem **Ultimate Monsters Bundle** von Quaternius (https://quaternius.com), dieselben Dateien wie im Taschi-Spiel
 (`../taschi/assets/models/`, Auswahl in `bunte-insel-src/models-src/taschis.json`), Lizenz **CC0 1.0** (`../taschi/assets/models/LICENSE.txt`).
 
-Die echten Fahrzeuge (Auto, Taxi, Polizei, Krankenwagen, Bus, Eiswagen, Feuerwehr, Traktor, Motorrad, Hubschrauber) liegen in `autos/` –
+Die echten Fahrzeuge (Auto, Taxi, Polizei, Krankenwagen, Bus, Eiswagen, Feuerwehr, Traktor, Motorrad, Hubschrauber, Limousine, Aufsitzmäher, Tretroller, Segelboot) liegen in `autos/` –
 Sketchfab-Modelle unter **CC BY 4.0** mit Namensnennung, siehe [`autos/LIZENZ.md`](autos/LIZENZ.md).
 
 CC0 = gemeinfrei, Namensnennung nicht nötig – wir nennen die Urheber trotzdem gern. Alle übrigen 3D-Formen der Insel entstehen im Code.
