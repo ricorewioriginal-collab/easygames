@@ -1,0 +1,14 @@
+[
+  {"uid": "09e0bd9c9715463584cd847d9b30a140", "id": "sf_supersoldier", "titel": "SCI-FI SuperSoldier - Game-ready", "autor": "SihaGames", "user": "sihagames", "extra": "Helm-Netz von Udon-San"},
+  {"uid": "25347fad949c425e8408c70d9fe90f3c", "id": "sf_technikerin", "titel": "Sci Fi Labor Worker Woman", "autor": "Flavor", "user": "Flavor", "ohne": "Wrench", "frau": true},
+  {"uid": "98282a36702941d3941941def844bd68", "id": "sf_raumfahrerin", "titel": "Space Engineer F Rigged", "autor": "tegnemaskin", "user": "tegnemaskin", "frau": true},
+  {"uid": "dcaa822909ae4e04ad7eb85bc371a8c4", "id": "sf_ziva", "titel": "Free Stylized Cartoon Girl Rigged Character", "autor": "Canino3d", "user": "Canino3d", "frau": true},
+  {"uid": "9e82fabf26194896b5ad4a364d864eab", "id": "sf_zugriff", "titel": "S.W.A.T. Operator", "autor": "SpatialNeglect", "user": "jeandiz", "extra": "Ausrüstungsteile von ErhanMatur, Bzovius, SrGeneroso, shedmon, Albin, Mayess"},
+  {"uid": "019f4b3fd3c74ed0bc6c8dbe9cd50d51", "id": "sf_neonlaeufer", "titel": "Cyberpunk character", "autor": "3d_Bob", "user": "3d_Bob"},
+  {"uid": "03def921ed814b3a9de5c5962b86a45c", "id": "sf_samurai", "titel": "Shadowflame Samurai", "autor": "dark_igorek", "user": "dark_igorek"},
+  {"uid": "7aab96637055455297d158584b1602cd", "id": "sf_schattenmagier", "titel": "PBR Shadowkin Mage (Rigged)", "autor": "Ferocious Industries", "user": "ferociousindustries.matthias"},
+  {"uid": "e3978fb660cf47278485d44eeba488ef", "id": "sf_eisenkoenig", "titel": "Armored King", "autor": "Calviking073", "user": "Calviking073"},
+  {"uid": "e57edad1bb8e4dbd8573f85695ceecde", "id": "sf_templer", "titel": "Templar Knight (rigged, game-ready)", "autor": "everlasting17th", "user": "everlastinggrey"},
+  {"uid": "b69a4206ea934b8f84fb8da696bc3a44", "id": "sf_ork", "titel": "Orc Warrior", "autor": "SamThePie", "user": "Sam.Hendy"},
+  {"uid": "b7bba7eddb13470b88eb8b24531cb6b3", "id": "sf_speerwache", "titel": "Armored Guard Knight Rig", "autor": "DM-913", "user": "SuperKapoo913", "ohne": "Spear"}
+]

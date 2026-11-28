@@ -24,6 +24,19 @@ export const OUTFITS: readonly OutfitDef[] = [
   { id: 9, name: 'Solarwächter', colors: [0xfff1c2, 0xffb02e, 0xff5a1f, 0xc79a4a, 0x6a4a1a], pattern: 'panel', level: 20, rarity: 3 },
   { id: 10, name: 'Leerenläufer', colors: [0x0b0b12, 0x2a2a3a, 0xb64bff, 0x14141e, 0x07070b], pattern: 'stripes', level: 25, rarity: 4 },
   { id: 11, name: 'Riftkönigin', colors: [0xf2e9ff, 0xb64bff, 0xffd23f, 0x6a3cff, 0x2e1f5c], pattern: 'chevron', level: 30, rarity: 4 },
+  // Helden aus Sketchfab-Modellen (CC BY, Liste in riftzone/THIRD_PARTY.md): 12–17 modern, 18–23 Fantasy
+  { id: 12, name: 'Nova-Soldat', colors: [0x1c2026, 0x2a3038, 0x3ff2ff, 0x1a1d22, 0x101215], pattern: 'panel', level: 3, rarity: 2 },
+  { id: 13, name: 'Technikerin Funke', colors: [0x23262b, 0x8fb4d6, 0x3ff2ff, 0x1f2328, 0x15171a], pattern: 'panel', level: 5, rarity: 1 },
+  { id: 14, name: 'Orbit-Ingenieurin', colors: [0xb8bcc4, 0x8a8f99, 0xe8f4ff, 0x9a9ea6, 0x4a4d52], pattern: 'plain', level: 7, rarity: 1 },
+  { id: 15, name: 'Ziva', colors: [0xf2f2f2, 0x24345c, 0xff6b2e, 0x24345c, 0x2a2a2a], pattern: 'split', level: 9, rarity: 2 },
+  { id: 16, name: 'Zugriff', colors: [0x2b2d30, 0x3a3d42, 0x9aff6a, 0x26282b, 0x161718], pattern: 'panel', level: 11, rarity: 2 },
+  { id: 17, name: 'Neonläufer', colors: [0x1e1f22, 0x2c2d31, 0xff2fd0, 0x18191b, 0x0f0f10], pattern: 'stripes', level: 14, rarity: 3 },
+  { id: 18, name: 'Schattenflamme', colors: [0x7a2e22, 0x3a1a14, 0x7dff4a, 0x4a2a1e, 0x2a1a12], pattern: 'chevron', level: 17, rarity: 3 },
+  { id: 19, name: 'Schattenmagier', colors: [0x1d1d22, 0x6a1f2a, 0xd8d8e0, 0x2a2a30, 0x141418], pattern: 'split', level: 19, rarity: 3 },
+  { id: 20, name: 'Eisenkönig', colors: [0xc89a3a, 0xa0121a, 0xffd23f, 0x7a5a22, 0x3a2a12], pattern: 'chevron', level: 22, rarity: 4 },
+  { id: 21, name: 'Templer', colors: [0xf2efe6, 0xc0141c, 0xc8a040, 0x5a5d62, 0x2a2b2e], pattern: 'split', level: 24, rarity: 3 },
+  { id: 22, name: 'Orkhäuptling', colors: [0x8fcf8a, 0xa0401e, 0xffb02e, 0x6a3a1e, 0x5a3a22], pattern: 'stripes', level: 27, rarity: 4 },
+  { id: 23, name: 'Speerwache', colors: [0xc89a5a, 0x2a2a2e, 0xffd23f, 0x3a2a22, 0x8a6a3a], pattern: 'panel', level: 32, rarity: 4 },
 ];
 
 export interface SimpleCos {

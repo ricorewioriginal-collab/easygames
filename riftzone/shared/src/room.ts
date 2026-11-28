@@ -8,6 +8,7 @@ import { World } from './world';
 import { generateWorld } from './worldgen';
 import { getTerrain } from './terrain';
 import { BinReader } from './protocol';
+import { OUTFITS } from './cosmetics';
 
 export interface RoomClient {
   /** Sendet Binär- oder Textdaten an den Empfänger. */
@@ -226,7 +227,7 @@ export class MatchRoom {
 function botCos(seed: number): Cosmetics {
   const h = (seed * 2654435761) >>> 0;
   return {
-    outfit: h % 12,
+    outfit: h % OUTFITS.length,
     hat: (h >>> 4) % 8,
     back: (h >>> 8) % 6,
     glider: (h >>> 12) % 6,

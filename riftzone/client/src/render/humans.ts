@@ -119,20 +119,32 @@ export function makeHuman(cos: Cosmetics): Promise<Fig> | null {
 // ------------------------------------------------------------------ Realistische Figuren
 // Microsoft Rocketbox Avatar Library (MIT), umgebaut auf das Quaternius-Skelett (tools/make-riftzone-figures.mjs),
 // dadurch laufen alle Bewegungen aus anim.glb und die Waffen-IK unverändert.
-/** Outfit-Nummer → Figur in assets/figuren/rb/ */
+/** Outfit-Nummer → Figur in assets/figuren/ (rb/ = Rocketbox, sf/ = Sketchfab-Helden, tools/riftzone-figuren/sketchfab) */
 export const AVATARS = [
-  "military_male1",
-  "military_female1",
-  "military_male2",
-  "construction_male1",
-  "military_female2",
-  "security_male1",
-  "pilot_female1",
-  "fire_male1",
-  "security_female1",
-  "pilot_male1",
-  "police_male1",
-  "police_female1",
+  "rb/military_male1",
+  "rb/military_female1",
+  "rb/military_male2",
+  "rb/construction_male1",
+  "rb/military_female2",
+  "rb/security_male1",
+  "rb/pilot_female1",
+  "rb/fire_male1",
+  "rb/security_female1",
+  "rb/pilot_male1",
+  "rb/police_male1",
+  "rb/police_female1",
+  "sf/sf_supersoldier",
+  "sf/sf_technikerin",
+  "sf/sf_raumfahrerin",
+  "sf/sf_ziva",
+  "sf/sf_zugriff",
+  "sf/sf_neonlaeufer",
+  "sf/sf_samurai",
+  "sf/sf_schattenmagier",
+  "sf/sf_eisenkoenig",
+  "sf/sf_templer",
+  "sf/sf_ork",
+  "sf/sf_speerwache",
 ];
 const realFiles = new Map<string, Promise<THREE.Group>>();
 let animClips: Promise<THREE.AnimationClip[]> | null = null;
@@ -144,7 +156,7 @@ const loadGlb = (url: string): Promise<THREE.Group> =>
 async function makeReal(name: string): Promise<Fig> {
   let file = realFiles.get(name);
   if (!file) {
-    file = loadGlb(`assets/figuren/rb/${name}.glb`);
+    file = loadGlb(`assets/figuren/${name}.glb`);
     realFiles.set(name, file);
   }
   animClips ??= new Promise((res, rej) =>

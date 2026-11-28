@@ -1,0 +1,153 @@
+<!doctype html><html><body><script type="importmap">{"imports":{"three":"/riftzone/node_modules/three/build/three.module.js","three/addons/":"/riftzone/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+const L = new GLTFLoader();
+const V = () => new THREE.Vector3(), Qt = () => new THREE.Quaternion();
+const wp = (o) => o.getWorldPosition(V());
+const wq = (o) => o.getWorldQuaternion(Qt());
+// Knochen sind in 1-vorbereiten.mjs schon auf Quaternius-Namen umbenannt (Präfix QQ_)
+const Q = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head'];
+const FING = ['thumb', 'index', 'middle', 'ring', 'pinky'];
+for (const s of ['l', 'r']) { Q.push(...['clavicle', 'upperarm', 'lowerarm', 'hand', 'thigh', 'calf', 'foot', 'ball'].map((b) => `${b}_${s}`)); for (const f of FING) for (const k of [1, 2, 3]) Q.push(`${f}_0${k}_${s}`); }
+const MAP = Object.fromEntries(Q.map((q) => [q, q]));
+// Ausrichtungsketten (fehlende Glieder werden übersprungen)
+const CHAINS = [['spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head']];
+for (const s of ['l', 'r']) {
+  CHAINS.push([`clavicle_${s}`, `upperarm_${s}`, `lowerarm_${s}`, `hand_${s}`], [`thigh_${s}`, `calf_${s}`, `foot_${s}`, `ball_${s}`]);
+  for (const f of FING) CHAINS.push([`${f}_01_${s}`, `${f}_02_${s}`, `${f}_03_${s}`]);
+}
+const map = (n, by) => by[MAP[n]];
+
+window.bake = async (rUrl, qUrl) => {
+  const [rg, qg] = await Promise.all([L.loadAsync(rUrl), L.loadAsync(qUrl)]);
+  const R = rg.scene, Qs = qg.scene;
+  R.updateMatrixWorld(true); Qs.updateMatrixWorld(true);
+  const rb = {}, qb = {};
+  R.traverse((o) => { if (/^QQ_/.test(o.name)) { o.name = o.name.slice(3); rb[o.name] = o; } });
+  Qs.traverse((o) => { if (o.isBone) qb[o.name] = o; });
+  const CH = [];
+  for (const c of CHAINS) { const p = c.filter((n) => rb[n]); for (let i = 0; i + 1 < p.length; i++) CH.push([p[i], p[i + 1]]); }
+  for (const s of ['l', 'r']) if (rb[`hand_${s}`] && rb[`middle_01_${s}`] && rb[`index_01_${s}`] && rb[`pinky_01_${s}`]) CH.push([`hand_${s}`, `middle_01_${s}`, true]);
+  // 0) Blickrichtung: Schulterachse (sonst Hüftachse) wie bei Q drehen
+  const ax = (by, a, b) => { const v = wp(by[a]).sub(wp(by[b])); v.y = 0; return v.normalize(); };
+  const [ra, rbn] = rb.upperarm_l && rb.upperarm_r ? ['upperarm_l', 'upperarm_r'] : ['thigh_l', 'thigh_r'];
+  const yaw = Qt().setFromUnitVectors(ax(rb, ra, rbn), ax(qb, ra, rbn));
+  const top = new THREE.Group(); top.add(R); top.quaternion.copy(yaw); top.updateMatrixWorld(true);
+  // 1) R in die Ruhepose von Q drehen (Richtung je Knochen, Hand zusätzlich Handflächen-Achse)
+  for (const [a, b, hand] of CH) {
+    const A = rb[a], B = rb[b], qa = qb[MAP[a]], qbb = qb[MAP[b]];
+    if (!A || !B || !qa || !qbb) continue;
+    R.updateMatrixWorld(true);
+    const dR = wp(B).sub(wp(A)).normalize(), dQ = wp(qbb).sub(wp(qa)).normalize();
+    let d = Qt().setFromUnitVectors(dR, dQ);
+    if (hand) {
+      const q = a.slice(-1);
+      const sR = wp(rb[`index_01_${q}`]).sub(wp(rb[`pinky_01_${q}`])).applyQuaternion(d), sQ = wp(qb[`index_01_${q}`]).sub(wp(qb[`pinky_01_${q}`]));
+      // Drehung um dQ, die die Seitenachse angleicht
+      const pr = (v) => v.sub(dQ.clone().multiplyScalar(v.dot(dQ))).normalize();
+      const x = pr(sR), y = pr(sQ);
+      const ang = Math.atan2(x.clone().cross(y).dot(dQ), x.dot(y));
+      d = Qt().setFromAxisAngle(dQ, ang).multiply(d);
+    }
+    const w = d.multiply(wq(A));
+    A.quaternion.copy(wq(A.parent).invert().multiply(w));
+  }
+  top.updateMatrixWorld(true);
+  // 2) Maßstab: Beckenhöhe wie bei Q
+  let minY = Infinity;
+  // Behalten: Haut-Netze und starre Netze unter einem Knochen; lose Requisiten (Boden, Waffen) fallen weg
+  const boneOf = (o) => { let p = o.parent; while (p) { if (p.isBone || MAP[p.name]) return p; p = p.parent; } return null; };
+  const meshes = [];
+  R.traverse((o) => { if (o.isSkinnedMesh || (o.isMesh && boneOf(o))) meshes.push(o); });
+  { const box = new THREE.Box3(); for (const o of meshes) { box.makeEmpty(); box.expandByObject(o, true); minY = Math.min(minY, box.min.y); } }
+  const k = wp(qb.pelvis).y / (wp(rb.pelvis).y - minY);
+  const shift = new THREE.Vector3(0, -minY, 0);
+  // 3) Skelett S = Kopie von Q, Gelenke an die gedrehten R-Positionen
+  const S = Qs.clone(true);
+  const sb = {};
+  S.traverse((o) => { if (o.isBone) sb[o.name] = o; });
+  const drop = [];
+  S.traverse((o) => { if (o.isMesh) drop.push(o); });
+  drop.forEach((o) => o.parent.remove(o));
+  S.updateMatrixWorld(true);
+  const target = {};
+  for (const [rn, qn] of Object.entries(MAP)) if (rb[rn] && sb[qn]) target[qn] = wp(rb[rn]).add(shift).multiplyScalar(k);
+  // Leaf-Knochen: Abstand zum Elternteil im Verhältnis k
+  const order = [];
+  S.traverse((o) => { if (o.isBone) order.push(o); });
+  const restLocal = new Map(order.map((b) => [b, b.position.clone()]));
+  for (const b of order) {
+    b.parent.updateMatrixWorld(true);
+    if (target[b.name]) {
+      const inv = b.parent.matrixWorld.clone().invert();
+      b.position.copy(target[b.name].clone().applyMatrix4(inv));
+    } else if (b.name !== 'root') b.position.copy(restLocal.get(b)).multiplyScalar(k * 0 + 1);
+    b.updateMatrixWorld(true);
+  }
+  S.updateMatrixWorld(true);
+  // 4) Netze: gedrehte R-Vertices, Gewichte auf S-Knochen
+  let skelBones = null;
+  S.traverse((o) => { if (!skelBones && o.isBone && o.name === 'root') {} });
+  const bonesList = order;
+  const idxOf = new Map(bonesList.map((b, i) => [b.name, i]));
+  const skeleton = new THREE.Skeleton(bonesList);
+  const resolve = (bone) => { let o = bone; while (o) { if (MAP[o.name] && idxOf.has(MAP[o.name])) return idxOf.get(MAP[o.name]); o = o.parent; } return idxOf.get('pelvis'); };
+  const out = [];
+  const m4 = new THREE.Matrix4(), acc = new THREE.Matrix4(), tmp = new THREE.Matrix4();
+  for (const sm of meshes) {
+    const rigid = !sm.isSkinnedMesh;
+    if (!rigid) sm.skeleton.update();
+    const g = sm.geometry, pos = g.attributes.position, nor = g.attributes.normal, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
+    const n = pos.count, P = new Float32Array(n * 3), N = new Float32Array(n * 3), SI = new Uint16Array(n * 4), SW = new Float32Array(n * 4);
+    const boneMats = rigid ? [] : sm.skeleton.bones.map((b, i) => new THREE.Matrix4().multiplyMatrices(b.matrixWorld, sm.skeleton.boneInverses[i]));
+    const target2 = rigid ? [] : sm.skeleton.bones.map((b) => resolve(b));
+    const rigidBone = rigid ? resolve(boneOf(sm)) : 0;
+    const v = V(), nn = V(), nm = new THREE.Matrix3();
+    for (let i = 0; i < n; i++) {
+      if (rigid) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(sm.matrixWorld).add(shift).multiplyScalar(k); v.toArray(P, i * 3);
+        nm.getNormalMatrix(sm.matrixWorld); nn.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); nn.toArray(N, i * 3);
+        SI[i * 4] = rigidBone; SW[i * 4] = 1; continue;
+      }
+      acc.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+      const wsum = new Map();
+      for (let j = 0; j < 4; j++) {
+        const w = sw.getComponent(i, j); if (!w) continue;
+        const bi = si.getComponent(i, j);
+        const e = boneMats[bi].elements, a = acc.elements;
+        for (let t = 0; t < 16; t++) a[t] += e[t] * w;
+        const tb = target2[bi]; wsum.set(tb, (wsum.get(tb) || 0) + w);
+      }
+      tmp.multiplyMatrices(acc, sm.bindMatrix); m4.multiplyMatrices(sm.bindMatrixInverse, tmp);
+      m4.premultiply(sm.matrixWorld);
+      v.fromBufferAttribute(pos, i).applyMatrix4(m4).add(shift).multiplyScalar(k); v.toArray(P, i * 3);
+      nm.getNormalMatrix(m4); nn.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); nn.toArray(N, i * 3);
+      const ws = [...wsum.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4); const tot = ws.reduce((s, x) => s + x[1], 0) || 1;
+      ws.forEach(([b, w], j) => { SI[i * 4 + j] = b; SW[i * 4 + j] = w / tot; });
+    }
+    const ng = new THREE.BufferGeometry();
+    ng.setAttribute('position', new THREE.BufferAttribute(P, 3));
+    ng.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+    if (g.attributes.uv) ng.setAttribute('uv', g.attributes.uv.clone());
+    ng.setAttribute('skinIndex', new THREE.BufferAttribute(SI, 4));
+    ng.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
+    ng.setIndex(g.index ? g.index.clone() : null);
+    for (const gr of g.groups) ng.addGroup(gr.start, gr.count, gr.materialIndex);
+    const nmesh = new THREE.SkinnedMesh(ng, sm.material);
+    nmesh.name = sm.name;
+    out.push(nmesh);
+  }
+  // Netze direkt unter die Szene (Weltursprung), an S binden
+  for (const m of out) { S.add(m); m.updateMatrixWorld(true); m.bind(skeleton, m.matrixWorld.clone()); }
+  S.updateMatrixWorld(true);
+  skeleton.calculateInverses();
+  for (const m of out) m.bind(skeleton, m.matrixWorld.clone());
+  const buf = await new GLTFExporter().parseAsync(S, { binary: true });
+  const bytes = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+window.ready = 1;
+</script></body></html>

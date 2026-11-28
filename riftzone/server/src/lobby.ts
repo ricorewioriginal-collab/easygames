@@ -1,6 +1,7 @@
 // Lobby-Logik des Servers: Verbindungen, Gruppen, Warteschlangen, private Lobbys, Matches, Wiederverbindung,
 // Anwesenheit von Freunden. Unabhängig vom WebSocket-Paket (Socket-Schnittstelle), damit sie testbar ist.
 import { PROTOCOL_VERSION, TICK_RATE } from '../../shared/src/constants';
+import { OUTFITS } from '../../shared/src/cosmetics';
 import { MatchRoom, type Human, type RoomClient } from '../../shared/src/room';
 import { defaultConfig, defaultCosmetics, type Cosmetics, type MatchConfig, type PlacementResult, type TeamSize } from '../../shared/src/types';
 
@@ -79,7 +80,7 @@ const cleanCos = (c: unknown): Cosmetics => {
   const d = defaultCosmetics();
   if (!c || typeof c !== 'object') return d;
   const o = c as Record<string, unknown>;
-  const lim: Record<keyof Cosmetics, number> = { outfit: 12, hat: 8, back: 6, glider: 6, pickaxe: 4, skin: 6, wrap: 1, victory: 4 };
+  const lim: Record<keyof Cosmetics, number> = { outfit: OUTFITS.length, hat: 8, back: 6, glider: 6, pickaxe: 4, skin: 6, wrap: 1, victory: 4 };
   for (const k of Object.keys(lim) as (keyof Cosmetics)[]) {
     const v = Number(o[k]);
     d[k] = Number.isInteger(v) && v >= 0 && v < lim[k] ? v : d[k];
