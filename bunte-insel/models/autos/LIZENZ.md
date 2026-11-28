@@ -12,6 +12,10 @@ Alle Fahrzeuge in diesem Ordner stammen von [Sketchfab](https://sketchfab.com) u
 | `fire.glb` (Feuerwehr) | [„Low Poly Fire Truck“](https://sketchfab.com/3d-models/low-poly-fire-truck-48557913856d48bab083a0fa05019f69) | JohnnySix (therealjohnnysix) |
 | `tractor.glb` (Traktor) | [„Tractor 3D Rigged Model, Free Download“](https://sketchfab.com/3d-models/tractor-3d-rigged-model-free-download-eae78b5906ec445aacac098206662ff6) | MKModels (ProfessionalModels) |
 | `bike.glb` (Motorrad/Roller) | [„3D Stylized Motorcycle“](https://sketchfab.com/3d-models/3d-stylized-motorcycle-e08da745599f48bcbced66faf6c7faa6) | Alex Jung (AlexJung1216) |
+| `limo.glb` (Limousine) | [„Limousine Toon Car low-Poly“](https://sketchfab.com/3d-models/limousine-toon-car-low-poly-77ea8ca2306d4bacaffe885c95c59b96) | Marco Zakaria (marcoZakaria) |
+| `mower.glb` (Aufsitzmäher) | [„Lawn Tractor“](https://sketchfab.com/3d-models/lawn-tractor-97ec916314324ed8a828176f3d310f82) | mirrol |
+| `scooter.glb` (Tretroller) | [„Kick Scooter“](https://sketchfab.com/3d-models/kick-scooter-bd1bbc60b01a4fbd9b5277264f34e1e8) | kasym.hashim |
+| `boat.glb` (Segelboot) | [„Sailboat Low Poly“](https://sketchfab.com/3d-models/sailboat-low-poly-767f97af37244eed8b777b866f4e2651) | rem.yza (remyza) |
 | `heli.glb` (Hubschrauber) | [„Low Poly Helicopter“](https://sketchfab.com/3d-models/low-poly-helicopter-5bbed2de9baa4a13a7faa72653b78b64) | antonmoek |
 
 **Änderungen:** Aus dem Auto-Paket wurde je ein Fahrzeug herausgelöst; alle Modelle wurden ausgerichtet (vorne = +Z), auf Länge 1 m
