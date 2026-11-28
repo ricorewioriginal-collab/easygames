@@ -3,3 +3,4 @@ tools/tiktok-config.json
 tools/node_modules/
 tools/package*.json
 concrete-pulse-src/node_modules/
+tools/riftzone-figuren/tmp/
