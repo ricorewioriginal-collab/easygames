@@ -6,7 +6,7 @@ import type { GameScene } from '../engine/Engine';
 import { Vector3, HemisphericLight, DirectionalLight, Mesh, Node3, type FreeCamera, type Scene, type PBRMaterial, col } from '../engine/bjs';
 import { ground, box, cyl, sphere, torus, planeZ, pbr, glow, canvasTex } from '../engine/geo';
 import { instance } from '../engine/Assets';
-import { Townhouses, facadeTint } from './townhouse';
+import { Townhouses, facadeTint, FAC_ALTBAU, FAC_DECO } from './townhouse';
 import { PLACE_THEMES, HOUSE_THEMES, houseTheme, type Theme } from './interiors';
 import { Actor, playerLook, streetLook } from './Actor';
 import type { Game } from './Game';
@@ -220,7 +220,8 @@ export class WorldScene implements GameScene {
     const town = new Townhouses(W, { collide: false, night: this.nightM });
     SLOTS.forEach(([x, z, rot], i) => {
       jobs.push(put('base', x, 0, z, 0, true));
-      town.add(x, z, rot, { floors: 2 + ((i * 7 + d.id.length) % 3), tint: facadeTint(d.town.tint[i % d.town.tint.length]) });
+      const st = d.town.style;
+      town.add(x, z, rot, { floors: 2 + ((i * 7 + d.id.length) % 3), tint: facadeTint(d.town.tint[i % d.town.tint.length]), ...(st ? { facade: st === 'altbau' ? FAC_ALTBAU : FAC_DECO, hip: st === 'altbau' } : {}) });
       this.rects.push({ x, z, hx: 4.3, hz: 4.3 });
     });
     // Autos auf der Ringstraße (zwei Richtungen), dazu geparkte

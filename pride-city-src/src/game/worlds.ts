@@ -55,7 +55,7 @@ export interface WorldDef {
   /** Nachtwelt: gedämpftes Licht (0…1) */ dim?: number;
   /** Stellen mit Wirkung auf die Bedürfnisse (wie in den Häusern) */ spots?: Spot[];
   /** Ortskern: Fassadenfarben (Faktoren je Haus), Pflaster des Platzes, Läden [Leuchtschrift, Farbe, Innenraum aus interiors.ts] */
-  town: { tint: number[][]; plaza: number; shops: Array<[string, string, string]>; /** geparkte Autos [x, z, Drehung] */ parked?: Array<[number, number, number]> };
+  town: { tint: number[][]; plaza: number; /** Baustil der Häuser: Altbau mit Ziegeldach oder Art déco (sonst Backstein/Büro) */ style?: 'altbau' | 'deco'; shops: Array<[string, string, string]>; /** geparkte Autos [x, z, Drehung] */ parked?: Array<[number, number, number]> };
   /** Lieferauftrag auf Zeit (wiederholbar) */ job: { icon: string; name: string; text: string };
   build(k: Kit): void;
 }
@@ -90,7 +90,7 @@ export const WORLDS: WorldDef[] = [
   {
     id: 'einhorn', name: 'Glitzeria', icon: '🦄', sub: 'Einhorn-Welt: Zuckerwatte, Regenbögen und eine Herde ohne Glitzer',
     sky: ['#8fd3ff', '#ffd0ef'], ground: 0xffc4e6, water: 0xa7e8ff, light: 0xfff0fa, r: 52, music: 'show',
-    town: { tint: [[1.9, 1.1, 1.7], [1.3, 1.2, 2.2], [1, 1.9, 1.7], [2, 1.7, 1], [1.9, .9, 1.4], [1.1, 1.6, 2.2]], plaza: 0xffe9f6,
+    town: { style: 'deco', tint: [[1.9, 1.1, 1.7], [1.3, 1.2, 2.2], [1, 1.9, 1.7], [2, 1.7, 1], [1.9, .9, 1.4], [1.1, 1.6, 2.2]], plaza: 0xffe9f6,
       shops: [['ZUCKERBÄCKEREI', '#ff9ad5', 'cafe'], ['GLITZER-MODE', '#c99aff', 'boutique'], ['STERNENKINO', '#ffe14a', 'kino'], ['MÄRCHENBÜCHER', '#9fe3ff', 'books'], ['HUF & HORN FIT', '#9af0c0', 'gym'], ['KARAOKE WOLKE', '#ff7bd5', 'karaoke'], ['PIZZA REGENBOGEN', '#ffb347', 'pizza'], ['SPÄTI STERNCHEN', '#7fd4ff', 'spaeti']] },
     job: { icon: '🧁', name: 'Törtchen-Kurier', text: 'Bring die Glitzertörtchen an die Türen, bevor die Sahne schmilzt.' },
     host: { name: 'Stella Sternenstaub', rb: 'Female_Party_01', x: 0, z: 9, yaw: 0, anim: 'idle', color: '#ff7bd5',
@@ -150,7 +150,7 @@ export const WORLDS: WorldDef[] = [
   {
     id: 'canaria', name: 'Playa Arcoíris', icon: '🏝️', sub: 'Insel-Pride wie auf Gran Canaria: Promenade, Strandbars und die große Bühne',
     sky: ['#3aa0ff', '#ffe2b0'], ground: 0xf2d79a, water: 0x23b6d8, light: 0xfff4dc, r: 52, music: 'club',
-    town: { tint: [[2.3, 2.2, 2], [2.2, 1.25, .75], [2.3, 1.9, .85], [.95, 1.8, 2.2], [2.3, 1.45, 1.35], [1.2, 2.1, 1.6]], plaza: 0xf3e2c6,
+    town: { style: 'deco', tint: [[2.3, 2.2, 2], [2.2, 1.25, .75], [2.3, 1.9, .85], [.95, 1.8, 2.2], [2.3, 1.45, 1.35], [1.2, 2.1, 1.6]], plaza: 0xf3e2c6,
       shops: [['BAR LOLA', '#ff3b6b', 'komet'], ['TAPAS', '#ffd23b', 'diner'], ['MOJITO', '#5ce1ff', 'cafe'], ['CABARET', '#b56bff', 'karaoke'], ['STRANDMODE', '#ff9ad5', 'boutique'], ['SUPERMERCADO', '#3ee69a', 'spaeti'], ['SAUNA SOL', '#ff8a3b', 'sauna'], ['PIZZA PLAYA', '#ffb347', 'pizza']] },
     job: { icon: '🍹', name: 'Sangria-Service', text: 'Die Bars warten auf Nachschub. Liefere die Krüge aus, solange das Eis hält.' },
     host: { name: 'Lola Caliente', rb: 'Female_Party_02', x: 0, z: 9, yaw: 0, anim: 'idle', color: '#ff8a3b',
@@ -264,7 +264,7 @@ export const WORLDS: WorldDef[] = [
   {
     id: 'lindenhof', name: 'Lindenhof', icon: '🍂', sub: 'Ehemaligentreffen in der Kleinstadt: erste Liebe, zweiter Versuch',
     sky: ['#6fb4ff', '#ffe9c8'], ground: 0x7fbf6a, water: 0x4aa3d8, light: 0xfff2dc, r: 52, music: 'city',
-    town: { tint: [[1.8, .95, .75], [1.9, 1.7, 1.3], [1.25, 1.4, 1.15], [1.7, 1.25, .85], [1.1, 1.3, 1.7]], plaza: 0xd6cab4,
+    town: { style: 'altbau', tint: [[1.8, .95, .75], [1.9, 1.7, 1.3], [1.25, 1.4, 1.15], [1.7, 1.25, .85], [1.1, 1.3, 1.7]], plaza: 0xd6cab4,
       shops: [['EISCAFÉ LINDE', '#ff9ad5', 'cafe'], ['BUCHHANDLUNG', '#ffe9a8', 'books'], ['KINO CAPITOL', '#ff9a6a', 'kino'], ['TANZSCHULE', '#c99aff', 'tanzschule'], ['PIZZERIA', '#ffb347', 'pizza'], ['SPORTHALLE', '#9af0c0', 'gym'], ['KIOSK', '#7fd4ff', 'spaeti'], ['GALERIE', '#ffffff', 'galerie']] },
     job: { icon: '💐', name: 'Blumen für alle', text: 'Der Förderverein schickt jedem Haus einen Strauß. Liefere sie aus, bevor sie welken.' },
     host: { name: 'Frau Ahmadi', rb: 'Female_Adult_05', x: 0, z: 9, yaw: 0, anim: 'idle', color: '#ffb347',
@@ -319,7 +319,7 @@ export const WORLDS: WorldDef[] = [
   {
     id: 'rummel', name: 'Sternwerder Rummel', icon: '🎡', sub: 'Sommerrummel in der Stadt am See: Riesenrad, Zuckerwatte und der Mut zur ersten Frage',
     sky: ['#2b2f7a', '#ff9a6b'], ground: 0x6f8a6a, water: 0x2a4f8a, light: 0xffe0c8, r: 52, music: 'show', dim: .8,
-    town: { tint: CITY_TINT, plaza: 0x9a94a6,
+    town: { style: 'altbau', tint: CITY_TINT, plaza: 0x9a94a6,
       shops: [['SPIELHALLE', '#8a6bff', 'arcade'], ['KARAOKE', '#ff7bd5', 'karaoke'], ['RAMEN', '#ffb070', 'ramen'], ['DINER', '#5ce1ff', 'diner'], ['KIOSK', '#ffd23b', 'spaeti'], ['EISDIELE', '#ff9ad5', 'cafe'], ['FOTOSTUDIO', '#c99aff', 'studio'], ['PIZZA', '#ffb347', 'pizza']] },
     job: { icon: '🧸', name: 'Hauptgewinn-Bote', text: 'Die Losbude hat lauter Hauptgewinne zu verteilen. Bring die Plüscheinhörner zu den Gewinnern.' },
     host: { name: 'Mika', rb: 'Male_Adult_10', x: 0, z: 9, yaw: 0, anim: 'idle', color: '#5ce1ff',
@@ -450,7 +450,7 @@ export const WORLDS: WorldDef[] = [
   {
     id: 'zuflucht', name: 'Kap Zuflucht', icon: '⚓', sub: 'Windiges Fischerkap mit Leuchtturm, Dünen und dem Haus Möwe, einer Zuflucht für junge Queers',
     sky: ['#6f9fd8', '#f2e2c8'], ground: 0x8fa66a, water: 0x2f6f8f, light: 0xfff0dc, r: 52, music: 'city',
-    town: { tint: [[1.9, 1.9, 1.85], [1.1, 1.5, 1.9], [1.9, 1.2, 1.1], [1.2, 1.7, 1.3], [1.9, 1.7, 1.1], [1.5, 1.3, 1.8]], plaza: 0xd8d0c0,
+    town: { style: 'altbau', tint: [[1.9, 1.9, 1.85], [1.1, 1.5, 1.9], [1.9, 1.2, 1.1], [1.2, 1.7, 1.3], [1.9, 1.7, 1.1], [1.5, 1.3, 1.8]], plaza: 0xd8d0c0,
       shops: [['BÄCKEREI FRIEDA', '#ffd9a0', 'cafe'], ['FISCHHALLE', '#7fd4ff', 'deli'], ['DORFKNEIPE ANKER', '#ffb347', 'bar'], ['KIOSK', '#ffd23b', 'spaeti'], ['STRANDKORB-VERLEIH', '#ff9ad5', 'boutique'], ['PIZZA KAP', '#ff7a3b', 'pizza'], ['DORFGALERIE', '#ffffff', 'galerie'], ['GYM AM DEICH', '#9af0c0', 'gym']] },
     job: { icon: '🧺', name: 'Spendenrunde', text: 'Das Dorf hat für Haus Möwe gesammelt. Bring die Körbe zu den Häusern, bevor der Abendwind kommt.' },
     host: { name: 'Ayla Demir', rb: 'Female_Adult_10', x: 0, z: 9, yaw: 0, anim: 'idle', color: '#3ddc97',
@@ -478,7 +478,7 @@ export const WORLDS: WorldDef[] = [
       for (let i = 0; i < 5; i++) k.cyl(2.2 - i * .25, 2.45 - i * .25, 3.2, i % 2 ? white : red, 0, 1.6 + i * 3.2, -38, 18);
       k.cyl(1.4, 1.4, .3, k.M(0x33333a, .4, .6), 0, 16.2, -38, 18); k.cyl(1, 1, 1.8, k.G(0xfff4b0, 1.8, .85), 0, 17.3, -38, 14); k.cyl(0, 1.3, 1.2, red, 0, 18.8, -38, 14);
       k.solid(0, -38, 2.6);
-      for (let i = 0; i < 34; i++) { const a = -Math.PI / 2 + (k.rnd() - .5) * 2.6, d = 40 + k.rnd() * 10, x = Math.cos(a) * d, z = Math.sin(a) * d; const s = 1.2 + k.rnd() * 2.2; k.ball(s, rock, x, s * .45, z, 1.2, .8, 1); if (d < 48) k.solid(x, z, s); }
+      for (let i = 0; i < 34; i++) { const a = -Math.PI / 2 + (k.rnd() - .5) * 2.6, d = 40 + k.rnd() * 10, x = Math.cos(a) * d, z = Math.sin(a) * d; const s = 1.2 + k.rnd() * 2.2; if (x > 34 && Math.abs(z) < 7) continue; k.ball(s, rock, x, s * .45, z, 1.2, .8, 1); if (d < 48) k.solid(x, z, s); }
       for (let i = 0; i < 8; i++) { const x = -7 + i * 2, z = -32 + Math.abs(i - 3.5) * .5; k.ball(1.1, rock, x, .4, z, 1.3, .6, 1); }
       // Haus Möwe im Südwesten: großes Haus, Regenbogenfahne, vernageltes Fenster, Garten
       const hx = -19, hz = 34;
@@ -495,9 +495,86 @@ export const WORLDS: WorldDef[] = [
       for (let i = 0; i < 5; i++) k.box(1, .8, 1, k.M(0x6a8aa0, .9), 18 + (i % 3) * 1.1, .4 + Math.floor(i / 3) * .8, 32); k.solid(19, 32, 1.8);
       k.box(4, 2.4, .04, k.M(0x3a6a5a, .9), 16, 1.6, 28.5); for (const sx of [-1, 1]) { k.cyl(.06, .06, 2.8, wood, 16 + sx * 2, 1.4, 28.5, 6); k.solid(16 + sx * 2, 28.5, .2); }
       // windschiefe Kiefern, Dünen, Strandkörbe
-      for (let i = 0; i < 34; i++) { const [x, z] = any(k, 28, 48); if (!k.free(x, z, 2) || z < -28 || (x < -9 && z > 22 && x > -30) || (x > 12 && z > 24)) continue; const h = 3 + k.rnd() * 2; const t = k.cyl(.14, .22, h, k.M(0x5a3d28, .9), x, h / 2, z, 7); t.rotation.z = .18; k.cyl(0, 1.6, 3, k.M(0x2f5a3a, .95), x + h * .18, h + .9, z, 8); k.solid(x, z, .5); }
+      for (let i = 0; i < 34; i++) { const [x, z] = any(k, 28, 48); if (!k.free(x, z, 2) || z < -28 || (x < -9 && z > 22 && x > -30) || (x > 12 && z > 24) || (x > 34 && Math.abs(z) < 7)) continue; const h = 3 + k.rnd() * 2; const t = k.cyl(.14, .22, h, k.M(0x5a3d28, .9), x, h / 2, z, 7); t.rotation.z = .18; k.cyl(0, 1.6, 3, k.M(0x2f5a3a, .95), x + h * .18, h + .9, z, 8); k.solid(x, z, .5); }
       for (let i = 0; i < 10; i++) { const [x, z] = any(k, 38, 50); if (z < 20 || !k.free(x, z, 1)) continue; k.ball(3, sand, x, -.6, z, 1.6, .5, 1); }
       for (const [x, z] of [[-9, 31.4], [-5, 33]]) { k.box(1.4, 1.5, 1.1, k.M(0xffffff, .7), x, .75, z); k.box(1.5, .5, .4, k.M(0x3a7bff, .6), x, 1.6, z - .4); k.solid(x, z, .9); }
+    },
+  },
+  {
+    /* Frei nach L. Frank Baum, „The Wonderful Wizard of Oz“ (1900) und „The Marvelous Land of Oz“ (1904), beide gemeinfrei.
+       Nur die Bücher dienen als Vorlage (Silberschuhe, grüne Brillen, gelbe Ziegelsteinstraße), nichts aus späteren Verfilmungen. */
+    id: 'smaragd', name: 'Smaragdland', icon: '💚', sub: 'Märchenland nach dem gemeinfreien Oz-Buch: gelbe Ziegelsteinstraße, Mohnfeld, Munchkin-Hütten und die Smaragdstadt',
+    sky: ['#5fb8ff', '#e4ffc0'], ground: 0x7cc96a, water: 0x58cfc0, light: 0xf2fff0, r: 52, music: 'show',
+    town: { style: 'deco', tint: [[.75, 1.9, 1.05], [.6, 1.6, 1.3], [1.05, 1.95, .8], [.7, 1.4, 1.9], [1.7, 1.8, .75], [.85, 1.8, 1.5]], plaza: 0xf2d64a,
+      shops: [['BRILLEN SMARAGD', '#2fe07a', 'boutique'], ['MUNCHKIN-BÄCKEREI', '#7fb8ff', 'cafe'], ['ZUM MUTIGEN LÖWEN', '#ffb347', 'bar'], ['BÜCHER DES ZAUBERERS', '#9fe3ff', 'books'], ['STROHHUT-KINO', '#ffe14a', 'kino'], ['ÖLKANNEN-FITNESS', '#c8d2dc', 'gym'], ['KÜRBIS-PIZZA', '#ff8a3b', 'pizza'], ['SPÄTI WIRBELSTURM', '#7fd4ff', 'spaeti']] },
+    job: { icon: '🕶️', name: 'Brillen-Bote', text: 'Ohne grüne Brille kommt niemand durchs Stadttor. Bring die frisch geputzten Brillen an die Türen, bevor die Torwache Feierabend macht.' },
+    host: { name: 'Ozma', rb: 'Female_Adult_05', x: 0, z: 9, yaw: 0, anim: 'idle', color: '#2fe07a',
+      intro: ['Willkommen im Smaragdland! Ich bin Ozma. Früher hat man mich Tip genannt und für einen Jungen gehalten. Irgendwann wusste ich, wer ich wirklich bin.', 'Heute Nacht ist das Fest der Freundschaft. Da darf hier jede und jeder genau so sein, wie sie oder er ist.', 'Aber der Wirbelsturm aus dem Westen hat die Smaragde aus dem Stadttor gerissen und über das ganze Land verstreut. Ohne sie bleibt das Tor zu.'],
+      ask1: 'Sammle die acht Smaragde ein. Im Mohnfeld, bei den Munchkin-Hütten, im Maisfeld, und ein paar hat der Sturm in die Luft gewirbelt.',
+      ask2: 'Jetzt fehlt nur noch der Regenbogen über der Stadt. Flieg mit dem Flitzer durch alle Ringe, dann leuchtet er wieder.',
+      ask3: 'Fast geschafft! Sag allen im Land Bescheid, dass das Fest heute Nacht steigt. Die Vogelscheuche weiß es bestimmt schon, aber sie freut sich trotzdem.',
+      finale: ['Das Tor funkelt wieder. Hörst du die Musik?', 'Die Vogelscheuche tanzt mit dem Blechmann, Dorothy hat ihre ganze Wahlfamilie mitgebracht, und Leo traut sich auf die Bühne.', 'Das ist für dich, aus der Schatzkammer der Smaragdstadt. Und denk dran: Du brauchst keine grüne Brille, um zu leuchten.'],
+      after: ['Seit dem Fest tragen viele die grüne Brille nur noch zum Spaß.', 'Glinda sagt, du hättest Talent zur Zauberei. Ich sage: zur Freundschaft.'] },
+    item: { icon: '💎', name: 'Smaragde', color: 0x2fe07a, n: 8 }, pay: [180, 260, 560],
+    spots: [
+      { id: 'mohn', label: '🌺 Im Mohnfeld dösen', x: 17, z: 36, r: 2.4, act: { k: 'do', min: 60, d: { energy: 26, fun: 4 }, msg: 'Der Mohnduft macht dich herrlich schläfrig. Zum Glück weckt dich eine Maus. Energie +26' } },
+      { id: 'brille', label: '🕶️ Grüne Brille aufsetzen', x: 0, z: -27.5, r: 2, act: { k: 'do', min: 5, d: { fun: 12 }, msg: 'Alles leuchtet grün. Ohne Brille leuchtet alles bunt. Beides ist schön. Spaß +12' } },
+      { id: 'oelen', label: '🛢️ Den Blechmann ölen', x: 9, z: 4.4, r: 2, act: { k: 'do', min: 10, d: { social: 14, fun: 6 }, msg: 'Ein Tropfen hier, einer da. Er quietscht vor Freude, wörtlich. Kontakte +14' } },
+      { id: 'ballon', label: '🎈 Mit dem Ballon des Zauberers abheben', x: -10, z: -23.6, r: 2.4, act: { k: 'do', cost: 6, min: 30, d: { fun: 26, energy: -4 }, msg: 'Das Land unter dir: blau, gelb, rot und grün. Und drüben blinkt Rainbow City. Spaß +26' } },
+    ],
+    folk: [
+      { name: 'Dorothy', rb: 'Female_Adult_02', x: -6, z: -2, anim: 'talk', color: '#7fb8ff', lines: ['Ein Wirbelsturm hat mich aus Kansas hergeweht. Nach Hause wollte ich trotzdem. Jetzt komme ich jedes Jahr zurück, hier ist meine Wahlfamilie.', 'Die Silberschuhe? Dreimal die Hacken zusammen, und man ist zu Hause. Zu Hause ist da, wo man so sein darf, wie man ist.'] },
+      { name: 'Die Vogelscheuche', rb: 'Male_Adult_03', x: 6, z: -2.4, anim: 'idle', color: '#ffd23b', lines: ['Ich wollte einen Verstand. Der Zauberer gab mir Kleie und Nadeln. Klug geworden bin ich trotzdem, vom vielen Nachdenken über den Blechmann.', 'Wir sind seit hundert Jahren zusammen. Das Stroh wird grau, die Liebe nicht.'] },
+      { name: 'Nick, der Blechmann', rb: 'Male_Adult_09', x: 9, z: 13, anim: 'idle', color: '#c8d2dc', lines: ['Ich wollte ein Herz. Jetzt habe ich eins aus Seide, mit Sägespänen gefüllt, und es klopft für eine Vogelscheuche.', 'Wenn es regnet, roste ich. Er hält mir dann den Schirm. Das ist Liebe.'] },
+      { name: 'Leo Löwenherz', rb: 'Male_Adult_10', x: -8.5, z: 13, anim: 'cheer', color: '#ffb347', lines: ['Alle haben mich den feigen Löwen genannt. Dabei hatte ich nur Angst, zu sagen, wen ich liebe.', 'Mut heißt nicht, keine Angst zu haben. Mut heißt, es trotzdem laut zu sagen. Ich habe es mitten im Mohnfeld gerufen.'] },
+      { name: 'Glinda', rb: 'Female_Party_02', x: -7.5, z: 6, anim: 'dance2', color: '#ff9ad5', lines: ['Ich bin Glinda, die gute Hexe des Südens. Hexe ist ein großes Wort. Ich nenne es: sehr gut organisiert.', 'Die Stadt ist nur grün, weil alle eine grüne Brille tragen. Setz sie ab, und du siehst alle Farben. Bei Menschen ist es genauso.'] },
+    ],
+    build(k) {
+      const em = k.M(0x18a858, .2, .35), emD = k.M(0x0e7a3e, .3, .3), gold = k.M(0xffcf3a, .35, .7), brickA = k.M(0xf2c832, .8), brickB = k.M(0xe0a820, .85);
+      const glass = k.G(0x6dffb0, 1.1), blue = k.M(0x3a7bff, .7), white = k.M(0xf4f4f4, .7);
+      // Gelbe Ziegelsteinstraße: von der Brücke im Süden zur Ringstraße und von der Ringstraße im Norden zum Stadttor
+      const road = (x0: number, z0: number, x1: number, z1: number) => {
+        const n = Math.max(2, Math.round(Math.hypot(x1 - x0, z1 - z0) / .9)), a = Math.atan2(x1 - x0, z1 - z0);
+        for (let i = 0; i < n; i++) { const t = i / (n - 1); k.box(2.6, .05, .82, i % 2 ? brickA : brickB, x0 + (x1 - x0) * t, .03, z0 + (z1 - z0) * t, a); }
+      };
+      road(0, 49, 0, 26); road(0, -26, 0, -30);
+      // Smaragdstadt im Norden: Mauer mit Tor, Türme aus grünem Glas, goldene Kuppel (Mitte |x|<4 bleibt Torweg)
+      for (let x = -30; x <= 30; x += 4) { if (Math.abs(x) < 4) continue; k.box(4.05, 5, 1.2, em, x, 2.5, -31); k.solid(x, -31, 2.2); }
+      for (const sx of [-1, 1]) { k.cyl(1.4, 1.6, 8, emD, sx * 3.6, 4, -31, 12); k.cyl(0, 1.7, 2.6, gold, sx * 3.6, 9.3, -31, 12); k.solid(sx * 3.6, -31, 1.7); }
+      k.box(9.6, 1.6, 1.4, emD, 0, 6.6, -30.6); k.sign('SMARAGDSTADT', '#7dffb8', 0, 6.6, -29.4, 0, 7.6);
+      for (let i = 0; i < 9; i++) k.ball(.26, glass, -4 + i, 5.6, -29.85);
+      const TOW: Array<[number, number, number, number]> = [[-22, -38, 14, 2.6], [-12, -42, 20, 3], [0, -44, 28, 3.6], [12, -42, 22, 3], [22, -38, 15, 2.6], [-6, -37, 11, 2], [7, -36, 12, 2.2], [-30, -40, 9, 2], [30, -40, 10, 2]];
+      for (const [x, z, h, r] of TOW) {
+        k.cyl(r * .8, r, h, em, x, h / 2, z, 12); k.cyl(r * .55, r * .55, h * .22, glass, x, h * .78, z, 12);
+        k.cyl(0, r * .9, h * .28, h > 18 ? gold : emD, x, h + h * .14, z, 12); k.solid(x, z, r + .4);
+      }
+      k.ball(2.6, gold, 0, 30.5, -44, 1, 1.2, 1); k.cyl(.12, .12, 4, gold, 0, 33.5, -44, 6); k.ball(.6, glass, 0, 35.6, -44);
+      RAINBOW.forEach((c, i) => k.arc(30 - i * .9, .35, k.M(c, .5), 0, 0, -47));
+      // Ballon des Zauberers vor dem Tor, am Seil (gestreift, mit Korb)
+      const BX = -10, BZ = -26;
+      for (let i = 0; i < 6; i++) { const g = k.ball(3, k.M(RAINBOW[i], .55), BX, 18, BZ, .5, 1.2, 1); g.rotation.y = i * Math.PI / 6; }
+      k.cyl(1.1, .5, 1.6, k.M(0xffcf3a, .4, .6), BX, 14.6, BZ, 12);
+      k.box(1.4, 1, 1.4, k.M(0x8a5a35, .9), BX, 13.4, BZ); for (const [dx, dz] of [[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]]) k.box(.04, 2.6, .04, k.M(0x5a3d28, .9), BX + dx, 15, BZ + dz);
+      k.cyl(.05, .05, 13, k.M(0x8a7a6a, .9), BX, 6.5, BZ, 5); k.solid(BX, BZ, .3);
+      // Munchkinland im Südwesten: blaue Rundhütten mit Kuppeldach, blaue Zäune
+      for (const [x, z] of [[-16, 32], [-24, 36], [-14, 42], [-27, 44], [-33, 32]] as Array<[number, number]>) {
+        if (!k.free(x, z, 2)) continue; k.cyl(2, 2.1, 2.4, white, x, 1.2, z, 16); k.ball(2.3, blue, x, 2.4, z, 1, .8, 1);
+        k.ball(.24, k.M(0xffd23b, .4, .6), x, 4.3, z); k.box(.9, 1.6, .1, blue, x, .8, z - 2.05); k.solid(x, z, 2.3);
+      }
+      for (let i = 0; i < 9; i++) k.box(1.6, .7, .08, blue, -8 - i * 1.7, .35, 28.2);
+      // Mohnfeld im Südosten: rote Blüten im Gras
+      const poppy = k.M(0xe8202a, .6), stem = k.M(0x3f8f3a, .9);
+      for (let i = 0; i < 90; i++) { const x = 9 + k.rnd() * 22, z = 30 + k.rnd() * 17; if (Math.hypot(x, z) > 49 || Math.abs(x) < 4.5) continue; k.ball(.22, poppy, x, .5, z, 1, .45, 1); if (i % 3 === 0) k.cyl(.03, .03, .5, stem, x, .25, z, 4); }
+      // Maisfeld im Westen mit Vogelscheuchen-Pfahl
+      const corn = k.M(0xc8d050, .9), cob = k.M(0xffd23b, .7);
+      for (let x = -46; x <= -37; x += 1.8) for (let z = -18; z <= 22; z += 2) { if (Math.hypot(x, z) > 49 || !k.free(x, z, .5)) continue; k.cyl(.06, .08, 2.2, corn, x, 1.1, z, 5); if (Math.abs(Math.round(x * 7 + z)) % 3 === 0) k.ball(.13, cob, x + .1, 1.6, z, 1, 2, 1); }
+      k.box(.14, 3, .14, k.M(0x6a4a2a, .9), -36, 1.5, 2); k.box(2.2, .14, .14, k.M(0x6a4a2a, .9), -36, 2.4, 2);
+      // Wald des Blechmanns im Osten: Apfelbäume, silberne Ölkanne
+      for (let i = 0; i < 30; i++) { const [x, z] = any(k, 36, 49); if (x < 34 || !k.free(x, z, 2)) continue; k.cyl(.18, .26, 3.2, k.M(0x5a3d28, .9), x, 1.6, z, 7); k.ball(1.9, k.M(0x2f8f4a, .95), x, 4.2, z, 1, .9, 1); for (let j = 0; j < 3; j++) k.ball(.16, k.M(0xe8302a, .5), x + Math.sin(j * 2.1) * 1.5, 3.8 + j * .3, z + Math.cos(j * 2.1) * 1.5); k.solid(x, z, .5); }
+      k.cyl(.35, .45, .8, k.M(0xc8d2dc, .2, .9), 9, .4, 2.6, 12); k.cyl(.04, .08, .9, k.M(0xc8d2dc, .2, .9), 9.5, .9, 2.6, 6);
+      // Rabatten mit Sonnenblumen und Laternen an der gelben Straße
+      for (let z = 30; z <= 46; z += 4) for (const sx of [-1, 1]) { k.cyl(.06, .08, 3.4, k.M(0x2f6f3a, .4, .6), sx * 2.6, 1.7, z, 6); k.ball(.32, k.G(0x9dffc8, 1.5), sx * 2.6, 3.5, z); k.solid(sx * 2.6, z, .2); }
+      for (let i = 0; i < 16; i++) { const z = 29 + i * 1.1, x = (i % 2 ? 1 : -1) * 3.6; k.cyl(.04, .04, 1.6, stem, x, .8, z, 4); k.ball(.3, k.M(0xffcf20, .6), x, 1.7, z, 1, .4, 1); }
     },
   },
 ];
@@ -517,6 +594,7 @@ export const ISLES: Record<string, { x: number; z: number; to?: string }> = {
   cruising: { x: -292, z: 121, to: 'lindenhof' },   // nur mit 18+ sichtbar und begehbar
   rostwerk: { x: -157, z: 121, to: 'einhorn' },     // Akt IV: Hafeninsel südlich von Glitzeria
   zuflucht: { x: -157, z: 256, to: 'rostwerk' },    // Akt IV: Kap Zuflucht hinter Rostwerk
+  smaragd: { x: -292, z: 256, to: 'zuflucht' },     // Märchenland nach dem gemeinfreien Oz-Buch, westlich von Kap Zuflucht
 };
 /** Inselkoordinaten → Stadt (wie Isle.w; die Insel ist in 90°-Schritten gedreht, ihr Süden zeigt zur Nachbarinsel bzw. zur Stadt) */
 export function isleXZ(id: string, lx: number, lz: number): [number, number] {

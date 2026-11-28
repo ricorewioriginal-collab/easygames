@@ -9,7 +9,8 @@ import {
 import { instance, preload, EXTRAS } from '../engine/Assets';
 import { planeZ, ground, box, cyl, sphere, ring, torus, pbr, glow, canvasTex } from '../engine/geo';
 import { PALETTES } from './palettes';
-import { Townhouses } from './townhouse';
+import { Townhouses, FAC_ALTBAU, FAC_DECO, type HouseOpts } from './townhouse';
+import { quarterAt } from './area';
 import { palmParts, treeParts } from './plants';
 import { waterTowerParts, fountain, stage, truss } from './streetprops';
 import { roadSurface, grassSurface, photoSurface, waterSurface, worldTex } from '../engine/surfaces';
@@ -182,7 +183,7 @@ export class World {
       rnd();
       const house = door ? null : { i: this.houses.length, x, z, yaw: rot };
       if (house) this.houses.push(house);
-      const th = town.add(x, z, rot, door ? { floors: door.id === 'club' || door.id === 'onelove' ? 3 : 4 } : {});
+      const th = town.add(x, z, rot, { ...this.quarterStyle(x, z, this.houses.length + this.blocks.length), ...(door ? { floors: door.id === 'club' || door.id === 'onelove' ? 3 : 4 } : {}) });
       if (house) { house.x = x + Math.sin(rot) * (th.front + .7); house.z = z + Math.cos(rot) * (th.front + .7); }
       this.blocks.push({ r: th.r, o: new TransformNode('house', sc) });
     }
@@ -199,6 +200,17 @@ export class World {
   /** Schatten fallen nur im Kasten ±38 m um die Figur: nur Meshes in der Nähe in die Schattenkarte zeichnen
       (vorher jedes Bild alle ~1.300 angemeldeten Meshes der ganzen Stadt samt Inseln, auch weit entfernte Figuren).
       Muss nach jedem Neuanlegen der Schattenkarte (andere Kartengröße) wieder gesetzt werden. */
+  /** Jedes Viertel der Innenstadt mit eigenem Gesicht: Altstadt (Altbau mit Läden, Stuck, Ziegeldach), Neonkiez (dunkle hohe Backsteinbauten),
+      Palmenboulevard (Art déco in Pastell), Regenbogenviertel um den Platz (kräftige Farben) */
+  private quarterStyle(x: number, z: number, i: number): HouseOpts {
+    const pick = <T>(l: T[]) => l[(i * 7 + (i >> 1)) % l.length];
+    switch (quarterAt(x, z)) {
+      case 'altstadt': return { facade: FAC_ALTBAU, hip: true, floors: 3 + (i % 2), tint: pick([[1.12, .95, .76], [1.12, .82, .7], [.9, 1.02, .86], [1.1, 1.05, .92], [.96, .9, 1.04], [1.14, 1.02, .8]]) };
+      case 'kiez': return { facade: i % 2, floors: 5 + (i % 2), tint: pick([[.62, .6, .7], [.56, .56, .62], [.72, .6, .66], [.52, .56, .7]]) };
+      case 'boulevard': return { facade: FAC_DECO, floors: 2 + (i % 2), tint: pick([[1.2, .86, 1], [.84, 1.12, 1.04], [1.18, 1, .82], [.86, .96, 1.2], [1.08, .92, 1.15], [1.14, 1.12, .88]]) };
+      default: return { tint: pick([[1.25, .76, .86], [.76, 1.2, .96], [1.2, 1.1, .7], [.8, .86, 1.26], [1.16, .84, 1.2], [1.24, .98, .7]]) };
+    }
+  }
   setShadowSize(px: number) {
     if (this.shadows.mapSize !== px) this.shadows.mapSize = px;
     this.nearShadows();
@@ -692,7 +704,10 @@ export class World {
     // Flaggen an Hausecken entlang der Hauptstraße
     for (let z = -50; z <= 50; z += 20) if (Math.abs(z) > 8) this.flag(5.2, z + 5, PALETTES[(Math.abs(z) / 10) % PALETTES.length | 0].colors, 5, Math.PI / 2);
     // Ein paar Bäume an den Straßen
-    for (let i = -5; i <= 5; i += 2) { this.tree(-34, i * 10 + 5, .8); this.tree(34, i * 10 - 5, .8); }
+    for (let i = -5; i <= 5; i += 2) { this.tree(-34, i * 10 + 5, .8); if (i * 10 - 5 > 0) this.palm(34, i * 10 - 5, 1.05); else this.tree(34, i * 10 - 5, .8); }
+    // Viertel: Palmen am Boulevard, Linden in den Gassen der Altstadt
+    for (const x of [12, 18, 42, 48]) for (const z of [26, 34]) this.palm(x, z, .95 + ((x + z) % 3) * .08);
+    for (const x of [-12, -18, -42, -48]) for (const z of [-26, -34]) this.tree(x, z, .75);
     // Echte Lichter nur nahe beim Spieler (spart Leistung)
     for (let i = 0; i < 4; i++) { const l = new PointLight('pool', new Vector3(0, -50, 0), sc); l.diffuse = col(0xffc98a); l.specular = col(0xffc98a, .5); l.range = 15; l.intensity = 0; this.poolLights.push(l); }
     for (const [x, z] of [[-15, 15], [5, -10]]) { const l = new PointLight('neonlight', new Vector3(x, 5, z), sc); l.diffuse = col(0xff7ad9); l.range = 26; l.intensity = 0; this.lampLights.push(l); }

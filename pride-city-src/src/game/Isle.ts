@@ -6,7 +6,7 @@ import { stranger } from './flirt';
 import { Vector3, Mesh, Node3, type Scene, type PBRMaterial } from '../engine/bjs';
 import { box, cyl, sphere, torus, planeZ, pbr, glow, canvasTex } from '../engine/geo';
 import { instance } from '../engine/Assets';
-import { Townhouses, facadeTint } from './townhouse';
+import { Townhouses, facadeTint, FAC_ALTBAU, FAC_DECO } from './townhouse';
 import { PLACE_THEMES, HOUSE_THEMES, houseTheme, type Theme } from './interiors';
 import { Actor } from './Actor';
 import type { Game } from './Game';
@@ -231,7 +231,8 @@ export class Isle {
     const town = new Townhouses(W, { collide: false, parent: root });
     SLOTS.forEach(([x, z, rot], i) => {
       jobs.push(put('base', x, 0, z, 0, true));
-      town.add(x, z, rot, { floors: 2 + ((i * 7 + d.id.length) % 3), tint: facadeTint(d.town.tint[i % d.town.tint.length]) });
+      const st = d.town.style;
+      town.add(x, z, rot, { floors: 2 + ((i * 7 + d.id.length) % 3), tint: facadeTint(d.town.tint[i % d.town.tint.length]), ...(st ? { facade: st === 'altbau' ? FAC_ALTBAU : FAC_DECO, hip: st === 'altbau' } : {}) });
       rects.push({ x, z, hx: 4.3, hz: 4.3 });
     });
     const car = async (kind: string) => {
