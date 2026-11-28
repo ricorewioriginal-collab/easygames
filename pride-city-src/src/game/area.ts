@@ -10,8 +10,17 @@ export function areaAt(x: number, z: number): Area {
   if (x < -60) return { id: 'hafen', name: 'Hafen & Kai', sub: 'Rainbow City' };
   if (IN(x, z, -15, 18, 20)) return { id: 'plaza', name: 'Pride Plaza', sub: 'Innenstadt' };
   if (IN(x, z, 40, 40, 22)) return { id: 'park', name: 'Regenbogenpark', sub: 'Innenstadt' };
-  return { id: 'innen', name: 'Innenstadt', sub: 'Rainbow City' };
+  return QUARTERS[quarterAt(x, z)];
 }
+/** Viertel der Innenstadt (Hauptstraßen x = 0 und z = 0 trennen sie): jedes mit eigenem Baustil in World.quarterStyle */
+export type Quarter = 'altstadt' | 'kiez' | 'boulevard' | 'innen';
+export const quarterAt = (x: number, z: number): Quarter => (z < 0 ? (x < 0 ? 'altstadt' : 'kiez') : x > 0 ? 'boulevard' : 'innen');
+const QUARTERS: Record<Quarter, Area> = {
+  altstadt: { id: 'altstadt', name: 'Altstadt', sub: 'Stuck, Fensterläden und Ziegeldächer' },
+  kiez: { id: 'kiez', name: 'Neonkiez', sub: 'Clubs, Backstein und lange Nächte' },
+  boulevard: { id: 'boulevard', name: 'Palmenboulevard', sub: 'Art déco in Pastell' },
+  innen: { id: 'innen', name: 'Regenbogenviertel', sub: 'rund um die Pride Plaza' },
+};
 
 /** Merkt sich das Viertel; meldet einen Wechsel erst, wenn man ein paar Sekunden dort ist (kein Flackern an Grenzen) */
 export class AreaWatch {

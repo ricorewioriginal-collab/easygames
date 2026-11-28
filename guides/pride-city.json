@@ -622,6 +622,15 @@
         "Ortsschilder: Kommst du in ein anderes Viertel (Pride Plaza, Regenbogenpark, Hafen, Regenbogenbrücke, Hochstadt, Laternenmeile, Inseln), blendet kurz sein Name ein.",
         "Schaust du in die Sonne, entstehen Linsenreflexe wie bei einer echten Kamera. Verdecken Häuser die Sonne, verschwinden sie. Auf der sparsamen Grafikstufe sind sie aus."
       ]
+    },
+    {
+      "t": "💚 Smaragdland (Märchen-Insel)",
+      "list": [
+        "Ganz im Südwesten, über die Brücke von Kap Zuflucht, liegt Smaragdland: ein Märchenland frei nach dem gemeinfreien Kinderbuch „Der Zauberer von Oz“ von L. Frank Baum (1900).",
+        "Die gelbe Ziegelsteinstraße führt von der Brücke durch den Ort bis zum Tor der Smaragdstadt mit Türmen aus grünem Glas. Dazu: rotes Mohnfeld, blaue Munchkin-Hütten, Maisfeld, Apfelwald und der Ballon des Zauberers.",
+        "Gastgeberin ist Ozma, die früher Tip genannt wurde. Dorothy mit ihrer Wahlfamilie, die Vogelscheuche und Nick der Blechmann (ein Paar), Leo Löwenherz und Glinda leben dort.",
+        "Stellen: im Mohnfeld dösen, grüne Brille aufsetzen, den Blechmann ölen, Ballonfahrt. Auftrag auf Zeit: Brillen-Bote."
+      ]
     }
   ],
   "ratgeber": [
@@ -1090,6 +1099,14 @@
         "Coach Mehmet meldet sich, sobald du trainierst. Bei 60 Muskelpunkten bietet er dir die Muckibude mit 33 % Nachlass an.",
         "Kauf ein Geschäft: Sanne Kowalski vom Rainbow-Kurier nimmt dich ins Mogul-Ranking auf. Erreiche die Top 3 und dann Platz 1 für die Titelseite.",
         "Nach Akt IV ruft Tom an: Kauf das Hotel Kranhaus mit 25 % Nachlass, bevor Glanz Immobilien es bekommt."
+      ]
+    },
+    {
+      "t": "💚 Smaragdland komplett",
+      "p": [
+        "1. Ozma auf dem Platz ansprechen: acht Smaragde finden (Mohnfeld, Munchkin-Hütten, Maisfeld, ein paar in der Luft, dafür den Flitzer am Brückentor nehmen).",
+        "2. Mit dem Flitzer durch alle Ringe über der Ringstraße fliegen.",
+        "3. Allen im Land vom Fest der Freundschaft erzählen, dann zurück zu Ozma: Finale und Lohn."
       ]
     }
   ],
