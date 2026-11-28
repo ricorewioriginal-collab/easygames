@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { BUILD_COST, BUS_HEIGHT, DT, MAP_SIZE, PLAYER_HEIGHT, TICK_RATE, WATER_LEVEL } from '../../../shared/src/constants';
 import { computePlacement } from '../../../shared/src/building';
-import { GRENADE_ID, WEAPONS, consumable, itemName, weapon } from '../../../shared/src/items';
-import { Sfx, type MatchEvent } from '../../../shared/src/match';
+import { GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
+import { NO_SHOOTER, Sfx, type MatchEvent } from '../../../shared/src/match';
 import { clamp, lerp } from '../../../shared/src/math';
 import { bodyHeight } from '../../../shared/src/movement';
 import { Kind } from '../../../shared/src/pieces';
@@ -22,7 +22,7 @@ import { LocalTransport } from '../net/local';
 import type { Transport } from '../net/transport';
 import { ThirdPersonCamera } from '../render/camera';
 import { CharacterRig, CrowdLod, type CharState } from '../render/characters';
-import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBuggy, makeGrenade, makeRocket } from '../render/fx';
+import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBolt, makeBuggy, makeGrenade, makeRocket, makeShell } from '../render/fx';
 import type { QualityProfile } from '../render/quality';
 import type { Renderer3D } from '../render/renderer';
 import { Sky } from '../render/sky';
@@ -122,6 +122,8 @@ export class Game {
   private readonly opts: GameOptions;
   private pendingActs: number[] = [];
   private localFireCd = 0;
+  /** Anlauf der Rotationswaffe (lokale Vorhersage) */
+  private localSpin = 0;
   private recoil = 0;
   private stepT = 0;
   private marker: { x: number; z: number } | null = null;
@@ -410,6 +412,8 @@ export class Game {
   private predictFire(buttons: number): void {
     const s = this.session.self;
     this.localFireCd = Math.max(0, this.localFireCd - DT);
+    const sw = s && s.sel > 0 ? weapon(s.slots[s.sel]!.id) : undefined;
+    this.localSpin = sw?.spinup ? (buttons & Btn.Fire && s!.reloadT <= 0 ? Math.min(1, this.localSpin + DT / sw.spinup) : Math.max(0, this.localSpin - DT * 1.5)) : 0;
     if (!s || !(buttons & Btn.Fire) || s.build || s.reloadT > 0 || this.localFireCd > 0) return;
     const m = this.session.pred.mode;
     if (m === Mode.Freefall || m === Mode.Glide || m === Mode.Swim || m === Mode.Downed || m === Mode.Bus || m === Mode.Dead || m === Mode.Climb) return;
@@ -431,13 +435,13 @@ export class Game {
     }
     if (consumable(sl.id)) return;
     if (sl.qty <= 0) return;
-    this.localFireCd = 1 / w.rate;
+    this.localFireCd = w.burst ? 1 / w.rate : fireInterval(w, this.localSpin);
     this.selfRig?.kick();
     audio.play(w.model === 'launcher' ? 'rocket' : (w.model as SoundName), null, 0.9);
     const mz = this.selfRig?.muzzle;
     if (mz) this.flashes.flash(mz.x, mz.y, mz.z, 0.18, 0xffd27a, 0.05);
     this.recoil += w.recoil * 0.004 * (s.body.crouch ? 0.6 : 1);
-    if (w.model === 'sniper' || w.model === 'shotgun') this.camera.shake = Math.max(this.camera.shake, 0.4);
+    if (w.model === 'sniper' || w.model === 'shotgun' || w.model === 'double' || w.model === 'gl') this.camera.shake = Math.max(this.camera.shake, 0.4);
   }
 
   private enemyUnderCrosshair(): boolean {
@@ -809,7 +813,8 @@ export class Game {
       seen.add(p.id);
       let o = this.projectiles.get(p.id);
       if (!o) {
-        o = p.weapon === GRENADE_ID ? makeGrenade() : makeRocket();
+        const pm = WEAPONS[p.weapon]?.model;
+        o = p.weapon === GRENADE_ID ? makeGrenade() : pm === 'crossbow' ? makeBolt() : pm === 'gl' ? makeShell() : makeRocket();
         this.scene.add(o);
         this.projectiles.set(p.id, o);
         o.position.set(p.x, p.y, p.z);
@@ -818,7 +823,9 @@ export class Game {
       o.position.lerp(new THREE.Vector3(p.x, p.y, p.z), 0.5);
       if (p.weapon !== GRENADE_ID) {
         o.lookAt(prev);
-        this.particles.emit(o.position.x, o.position.y, o.position.z, 1, 0xffa040, 1, 0.4, 0.35, -1);
+        const pm = WEAPONS[p.weapon]?.model;
+        if (pm === 'gl') this.particles.emit(o.position.x, o.position.y, o.position.z, 1, 0x9a9488, 0.6, 0.5, 0.22, -0.5);
+        else if (pm !== 'crossbow') this.particles.emit(o.position.x, o.position.y, o.position.z, 1, 0xffa040, 1, 0.4, 0.35, -1);
       } else o.rotation.x += 0.3;
     }
     for (const [id, o] of this.projectiles) {
@@ -1008,6 +1015,11 @@ export class Game {
         case 'shot': {
           const own = e.pid === me;
           const w = WEAPONS[e.w];
+          // Einschlag eines Bolzens (kein Schütze): nur Splitter
+          if (e.pid === NO_SHOOTER) {
+            this.particles.emit(e.ex, e.ey, e.ez, 5, e.hit >= 2 ? 0xff5a6a : 0xe8d8b0, 3, 0.4, 0.12, 6);
+            break;
+          }
           const rig = own ? this.selfRig : this.remotes.get(e.pid)?.rig;
           const mz = rig?.root.visible ? rig.muzzle : new THREE.Vector3(e.ox, e.oy, e.oz);
           if (e.w !== 100 && w && !w.projectile) this.tracers.add(mz.x, mz.y, mz.z, e.ex, e.ey, e.ez, e.hit >= 2 ? 0xffb0a0 : 0xfff2b0);

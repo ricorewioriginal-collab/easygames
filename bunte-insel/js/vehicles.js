@@ -304,12 +304,12 @@ BI.tailMat = new THREE.MeshBasicMaterial({ color: 0xa02020 });
       opts = opts || {}; this.type = type; this.spec = BI.VEH[type]; this.x = x; this.z = z; this.h = h || 0; this.v = 0; this.steerCur = 0; this.acc = 0; this.siren = false; this.beat = 0; this.driver = null; this.ai = !!opts.ai; this.yawIdle = 0; this.y = 0; this.vy = 0; this.rotorW = 0;
       const b = new BI.Batch(), model = (MODELS[type] || MODELS.car)(b, { color: opts.color }) || {};
       this.model = model; this.root = new THREE.Group(); this.tilt = new THREE.Group(); this.root.add(this.tilt);
-      const body = b.mesh(BI.mat()); body.frustumCulled = false; this.tilt.add(body);
+      const body = b.mesh(BI.mat()); body.frustumCulled = false; this.tilt.add(body); this.body = body; this.lamps = [];
       this.wheels = (model.wheels || []).map(w => {
         const holder = new THREE.Group(); holder.position.set(w[0], w[1], w[2]); const m = new THREE.Mesh(wheelGeo(w[3], w[4]), BI.mat()); holder.add(m); this.tilt.add(holder); return { holder, m, r: w[3], steer: w[5] };
       });
-      for (const p of model.head || []) addBox(this.tilt, p[0], p[1], p[2], .4, .2, .1, BI.headMat);
-      for (const p of model.tail || []) addBox(this.tilt, p[0], p[1], p[2], .4, .18, .1, BI.tailMat);
+      for (const p of model.head || []) this.lamps.push(addBox(this.tilt, p[0], p[1], p[2], .4, .2, .1, BI.headMat));
+      for (const p of model.tail || []) this.lamps.push(addBox(this.tilt, p[0], p[1], p[2], .4, .18, .1, BI.tailMat));
       this.beacons = (model.beacons || []).map(p => { const mat = new THREE.MeshBasicMaterial({ color: p[3] }); const m = addBox(this.tilt, p[0], p[1], p[2], .4, .22, .3, mat); return { mat, base: p[3], m }; });
       if (model.rotor) {
         const mk = (bt, pos, ax) => { const g = new THREE.Group(); g.position.set(pos[0], pos[1], pos[2]); g.add(bt.mesh(BI.mat())); this.tilt.add(g); return g; };
@@ -344,6 +344,7 @@ BI.tailMat = new THREE.MeshBasicMaterial({ color: 0xa02020 });
       this.collisionReach = this.r + farthestAxle;
       if (this.spec.scale) this.root.scale.setScalar(this.spec.scale);
       this.root.position.set(x, 0, z); this.root.rotation.y = this.h;
+      if (BI.Autos) BI.Autos.attach(this, opts); /* echtes 3D-Modell (js/autos.js), sobald geladen */
     }
     setPose(x, z, h) { this.x = x; this.z = z; this.h = h; }
     stepFly(dt, inp, W) {

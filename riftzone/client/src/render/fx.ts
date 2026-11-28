@@ -461,6 +461,31 @@ export function makeRocket(): THREE.Object3D {
   return g;
 }
 
+/** Armbrustbolzen: Schaft, Stahlspitze, Befiederung (Spitze zeigt nach -z, lookAt richtet +z nach hinten) */
+export function makeBolt(): THREE.Object3D {
+  const g = new THREE.Group();
+  const m = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.6 });
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.6, 6).rotateX(Math.PI / 2), m));
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.08, 6).rotateX(-Math.PI / 2).translate(0, 0, -0.33), new THREE.MeshStandardMaterial({ color: 0xc8ccd4, metalness: 0.8, roughness: 0.3 }));
+  g.add(tip);
+  const fm = new THREE.MeshStandardMaterial({ color: 0xffb02e, side: THREE.DoubleSide });
+  for (let k = 0; k < 3; k++) {
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.1).rotateX(Math.PI / 2).translate(0, 0.025, 0.24), fm);
+    f.rotation.z = (k / 3) * Math.PI * 2;
+    g.add(f);
+  }
+  return g;
+}
+
+/** Granatwerfer-Geschoss: kurze Hülse mit Leuchtband */
+export function makeShell(): THREE.Object3D {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.14, 12).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x4a5a3a, metalness: 0.4, roughness: 0.5 })));
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(-Math.PI / 2).translate(0, 0, -0.07), new THREE.MeshStandardMaterial({ color: 0x8a8f99, metalness: 0.7, roughness: 0.35 })));
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.047, 0.02, 12).rotateX(Math.PI / 2).translate(0, 0, 0.02), new THREE.MeshBasicMaterial({ color: 0xffb02e })));
+  return g;
+}
+
 export function makeGrenade(): THREE.Object3D {
   return new THREE.Mesh(weaponGeometry(7, 1), weaponMaterial);
 }

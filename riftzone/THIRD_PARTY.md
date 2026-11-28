@@ -44,13 +44,21 @@ lizenziert unter Creative Commons: By Attribution 4.0 – https://creativecommon
 | click, elim, headshot, hit, hover, knock | „Interface Sounds“ von **Kenney (kenney.nl)** – https://opengameart.org/content/interface-sounds | CC0 1.0 |
 | climb, door, jump, pickaxe, pickup | „50 RPG sound effects“ von **Kenney (kenney.nl)** – https://opengameart.org/content/50-rpg-sound-effects | CC0 1.0 |
 | crash | „Car Crash“ von **squareal** – https://freesound.org/people/squareal/sounds/237375/ | CC0 1.0 |
+| crossbow | „Crossbow Shot“ von **LeMudCrab** – https://freesound.org/people/LeMudCrab/sounds/163453/ | CC0 1.0 |
+| crossbow | „Crossbow Firing“ von **GameWithBepis** – https://freesound.org/people/GameWithBepis/sounds/561475/ | CC0 1.0 |
+| crossbow | „Crossbow Firing and Hitting Target“ von **Ali_6868** – https://freesound.org/people/Ali_6868/sounds/384919/ | CC0 1.0 |
 | defeat, levelUp | „85 Short music jingles“ von **Kenney (kenney.nl)** – https://opengameart.org/content/85-short-music-jingles | CC0 1.0 |
+| dmr | „SemiAutoRifleShot.wav“ von **SuperPhat** – https://freesound.org/people/SuperPhat/sounds/421710/ | CC0 1.0 |
+| dmr | „SemiAutoRifle3“ von **SuperPhat** – https://freesound.org/people/SuperPhat/sounds/396327/ | CC0 1.0 |
+| double | „Shotgun Blast 1“ von **magnuswaker** – https://freesound.org/people/magnuswaker/sounds/523091/ | CC0 1.0 |
 | empty | „Empty Weapon Dry Fire“ von **Qvantor** – https://freesound.org/people/Qvantor/sounds/881271/ | CC0 1.0 |
 | engine | „engine_idle_loop_1.wav“ von **RichieMcMullen** – https://freesound.org/people/RichieMcMullen/sounds/386793/ | CC0 1.0 |
 | enter | „car door close.wav“ von **monotraum** – https://freesound.org/people/monotraum/sounds/208695/ | CC0 1.0 |
 | explosion | „Big Far Explosion“ von **unfa** – https://freesound.org/people/unfa/sounds/156500/ | CC0 1.0 |
 | explosion | „Explosion_01.wav“ von **tommccann** – https://freesound.org/people/tommccann/sounds/235968/ | CC0 1.0 |
 | explosion | „large explosion 1“ von **V-ktor** – https://freesound.org/people/V-ktor/sounds/482993/ | CC0 1.0 |
+| gl | „M203 Grenade Launcher 1“ von **qubodup** – https://freesound.org/people/qubodup/sounds/162402/ | CC0 1.0 |
+| gl | „Grenade Launcher“ von **LeMudCrab** – https://freesound.org/people/LeMudCrab/sounds/163458/ | CC0 1.0 |
 | glide | „Parachute Opening 2 Options“ von **2create** – https://freesound.org/people/2create/sounds/620310/ | CC0 1.0 |
 | harvestStone | „Small Rock and Stone Hits.wav“ von **lolamadeus** – https://freesound.org/people/lolamadeus/sounds/179365/ | CC0 1.0 |
 | harvestStone | „Stone hit“ von **CamoMano** – https://freesound.org/people/CamoMano/sounds/431019/ | CC0 1.0 |
@@ -59,6 +67,8 @@ lizenziert unter Creative Commons: By Attribution 4.0 – https://creativecommon
 | heal | „Wrapping cloth“ von **ChuckleNutsDev** – https://freesound.org/people/ChuckleNutsDev/sounds/718668/ | CC0 1.0 |
 | hurt | „VisceralBulletImpacts.wav“ von **u1769092** – https://freesound.org/people/u1769092/sounds/423301/ | CC0 1.0 |
 | land | „BODY FALL - V HVY - DIRT“ von **leonelmail** – https://freesound.org/people/leonelmail/sounds/504626/ | CC0 1.0 |
+| minigun | „Minigun“ von **Breviceps** – https://freesound.org/people/Breviceps/sounds/557595/ | CC0 1.0 |
+| mpistol | „Uzi burst.mp3“ von **CraftyIndividual** – https://freesound.org/people/CraftyIndividual/sounds/418433/ | CC0 1.0 |
 | pad | „trampoline bounce.wav“ von **zepurple** – https://freesound.org/people/zepurple/sounds/540276/ | CC0 1.0 |
 | pickaxe | „hit - metallic 01.wav“ von **Anthousai** – https://freesound.org/people/Anthousai/sounds/406562/ | CC0 1.0 |
 | pistol | „9mm pistol shot“ von **michorvath** – https://freesound.org/people/michorvath/sounds/427592/ | CC0 1.0 |

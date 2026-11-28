@@ -9,6 +9,7 @@ import {
   WEAPONS,
   consumable,
   damageFor,
+  fireInterval,
   reloadFor,
   rollAmmoBox,
   rollChest,
@@ -73,6 +74,8 @@ export interface Player {
   fireCd: number;
   reloadT: number;
   burstLeft: number;
+  /** Anlauf von Rotationswaffen (0…1) */
+  spin: number;
   bloom: number;
   useT: number;
   useTotal: number;
@@ -123,6 +126,9 @@ export interface GroundItem {
   z: number;
   alive: boolean;
 }
+
+/** Schützen-ID für Einschlag-Ereignisse ohne Schuss (Bolzen); passt in u16 des Protokolls */
+export const NO_SHOOTER = 0xffff;
 
 export interface Projectile {
   id: number;
@@ -272,6 +278,7 @@ export class Match {
       fireCd: 0,
       reloadT: 0,
       burstLeft: 0,
+      spin: 0,
       bloom: 0,
       useT: 0,
       useTotal: 0,
@@ -484,6 +491,7 @@ export class Match {
       p.reloadT = 0;
       p.useT = 0;
       p.burstLeft = 0;
+      p.spin = 0;
       p.fireCd = Math.max(p.fireCd, 0.12);
     }
     p.sel = s;
@@ -1043,6 +1051,8 @@ export class Match {
       return;
     }
 
+    // Rotationswaffe läuft beim Halten an und beim Loslassen aus
+    if (w.spinup) p.spin = fire && p.reloadT <= 0 ? Math.min(1, p.spin + DT / w.spinup) : Math.max(0, p.spin - DT * 1.5);
     // Gedrückt halten feuert mit der Feuerrate der Waffe (auch Halbautomatik – angenehmer auf Touch)
     if ((!fire && p.burstLeft <= 0) || p.fireCd > 0) return;
     if (slot.qty <= 0) {
@@ -1061,7 +1071,7 @@ export class Match {
       if (p.burstLeft > 0) p.burstLeft--;
       else p.burstLeft = w.burst - 1;
       p.fireCd = p.burstLeft > 0 ? 0.075 : 1 / w.rate;
-    } else p.fireCd = 1 / w.rate;
+    } else p.fireCd = fireInterval(w, p.spin);
     p.emote = -1;
     if (slot.qty <= 0 && p.ammo[w.ammo]! > 0) {
       p.burstLeft = 0;
@@ -1301,7 +1311,8 @@ export class Match {
   }
 
   private spawnRocket(p: Player, wid: number, rarity: number, ray: ReturnType<Match['aimRay']>): void {
-    const sp = 55;
+    const w = WEAPONS[wid]!;
+    const sp = w.speed ?? 55;
     // Zielpunkt aus Kamerastrahl, Rakete startet an der Figur
     const wh = this.world.raycast(ray.ox, ray.oy, ray.oz, ray.dx, ray.dy, ray.dz, 400);
     const tx = ray.ox + ray.dx * wh.t,
@@ -1314,6 +1325,17 @@ export class Match {
     dx /= l;
     dy /= l;
     dz /= l;
+    // Streuung (Hüfte/Bewegung) und Bogenausgleich für Geschosse mit Fall
+    if (w.model !== 'launcher') [dx, dy, dz] = this.spreadDir(p, w, dx, dy, dz);
+    if (w.gravity) {
+      const flat = Math.hypot(tx - ray.ex, tz - ray.ez);
+      const tt = flat / sp;
+      dy += (0.5 * w.gravity * tt * tt) / Math.max(1, flat);
+      const nl = Math.hypot(dx, dy, dz);
+      dx /= nl;
+      dy /= nl;
+      dz /= nl;
+    }
     this.projectiles.push({ id: this.nextProjId++, owner: p.id, weapon: wid, x: ray.ex + dx * 0.8, y: ray.ey + dy * 0.8, z: ray.ez + dz * 0.8, vx: dx * sp, vy: dy * sp, vz: dz * sp, fuse: 8, alive: true, rarity });
     this.events.push({ t: 'shot', pid: p.id, w: wid, ox: ray.ex, oy: ray.ey, oz: ray.ez, ex: ray.ex + dx * 2, ey: ray.ey + dy * 2, ez: ray.ez + dz * 2, hit: 0 });
   }
@@ -1323,7 +1345,9 @@ export class Match {
       if (!pr.alive) continue;
       pr.fuse -= DT;
       const grenade = pr.weapon === GRENADE_ID;
+      const pw = WEAPONS[pr.weapon]!;
       if (grenade) pr.vy -= 20 * DT;
+      else if (pw.gravity) pr.vy -= pw.gravity * DT;
       const sp = Math.hypot(pr.vx, pr.vy, pr.vz);
       const step = sp * DT;
       if (step > 0) {
@@ -1332,13 +1356,34 @@ export class Match {
           dz = pr.vz / sp;
         const h = this.world.raycast(pr.x, pr.y, pr.z, dx, dy, dz, step);
         // Spielertreffer (Raketen)
-        let hitPlayer = false;
+        let hitPlayer = false,
+          target: Player | null = null,
+          head = false,
+          tHit = h.t;
         if (!grenade) {
           for (const q of this.players) {
             if (!q.alive || q.id === pr.owner || q.body.mode === Mode.Dead || q.body.mode === Mode.Bus) continue;
             const c = rayCapsule(pr.x, pr.y, pr.z, dx, dy, dz, q.body.x, q.body.y, q.body.z, bodyHeight(q.body), 0.2);
-            if (c && c.t < h.t) hitPlayer = true;
+            if (c && c.t < tHit) {
+              hitPlayer = true;
+              target = q;
+              head = c.head;
+              tHit = c.t;
+            }
           }
+        }
+        if (pw.blast === 0 && (h.piece !== -2 || hitPlayer)) {
+          // Bolzen: Direkttreffer ohne Explosion
+          pr.alive = false;
+          pr.x += dx * tHit;
+          pr.y += dy * tHit;
+          pr.z += dz * tHit;
+          const owner = this.byId.get(pr.owner);
+          const dmg = damageFor(pw, pr.rarity);
+          if (target) this.damage(target, dmg * (head ? pw.headMul : 1), pr.owner, pr.weapon, head, Cause.Weapon, pr.x - dx, pr.z - dz);
+          else if (h.piece >= 0) this.damagePiece(h.piece, dmg * pw.structMul * 0.5, owner ?? null);
+          this.events.push({ t: 'shot', pid: NO_SHOOTER, w: pr.weapon, ox: pr.x, oy: pr.y, oz: pr.z, ex: pr.x, ey: pr.y, ez: pr.z, hit: target ? (head ? 3 : 2) : 1 });
+          continue;
         }
         if (h.piece !== -2 || hitPlayer) {
           if (grenade && !hitPlayer) {
@@ -1363,7 +1408,10 @@ export class Match {
           pr.z += pr.vz * DT;
         }
       }
-      if (pr.fuse <= 0 || pr.y < -20) this.explode(pr);
+      if (pr.alive && (pr.fuse <= 0 || pr.y < -20)) {
+        if (pw.blast === 0) pr.alive = false;
+        else this.explode(pr);
+      }
     }
     if (this.tick % 60 === 0) {
       let w = 0;
@@ -1375,7 +1423,7 @@ export class Match {
   private explode(pr: Projectile): void {
     pr.alive = false;
     const w = WEAPONS[pr.weapon]!;
-    const R = pr.weapon === GRENADE_ID ? 5 : 4.2;
+    const R = pr.weapon === GRENADE_ID ? 5 : w.blast || 4.2;
     const owner = this.byId.get(pr.owner);
     this.events.push({ t: 'boom', x: pr.x, y: pr.y, z: pr.z, r: R });
     const dmg = damageFor(w, pr.rarity);

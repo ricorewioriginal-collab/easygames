@@ -53,9 +53,17 @@ export interface WeaponDef {
   zoom: number;
   projectile: boolean;
   /** Grafikmodell-Typ */
-  model: 'pistol' | 'smg' | 'rifle' | 'shotgun' | 'sniper' | 'launcher' | 'grenade' | 'burst';
+  model: 'pistol' | 'smg' | 'rifle' | 'shotgun' | 'sniper' | 'launcher' | 'grenade' | 'burst' | 'dmr' | 'double' | 'gl' | 'minigun' | 'crossbow' | 'mpistol';
   rarities: readonly number[];
   burst?: number;
+  /** Klangname (Standard: Modell, Werfer → rocket) */
+  sfx?: string;
+  /** Geschoss: Startgeschwindigkeit (m/s), Fallbeschleunigung, Explosionsradius (0 = Direkttreffer wie ein Bolzen) */
+  speed?: number;
+  gravity?: number;
+  blast?: number;
+  /** Sekunden bis zur vollen Feuerrate (Rotationswaffen) */
+  spinup?: number;
 }
 
 export const WEAPONS: readonly WeaponDef[] = [
@@ -397,6 +405,169 @@ export const WEAPONS: readonly WeaponDef[] = [
     model: 'smg',
     rarities: [2, 3, 4],
   },
+  {
+    id: 13,
+    name: 'Falke Präzisionskarabiner',
+    short: 'Karabiner',
+    type: ItemType.Weapon,
+    ammo: Ammo.Medium,
+    damage: 41,
+    headMul: 1.9,
+    rate: 3.2,
+    mag: 12,
+    reload: 2.4,
+    spreadHip: 0.045,
+    spreadAim: 0.002,
+    spreadMove: 0.03,
+    recoil: 1.9,
+    pellets: 1,
+    range: 380,
+    falloffStart: 120,
+    falloffMin: 0.8,
+    auto: false,
+    structMul: 1,
+    zoom: 2.4,
+    projectile: false,
+    model: 'dmr',
+    rarities: [1, 2, 3, 4],
+  },
+  {
+    id: 14,
+    name: 'Zwilling Doppelflinte',
+    short: 'Doppelflinte',
+    type: ItemType.Weapon,
+    ammo: Ammo.Shells,
+    damage: 11,
+    headMul: 1.5,
+    rate: 4,
+    mag: 2,
+    reload: 2.7,
+    spreadHip: 0.1,
+    spreadAim: 0.08,
+    spreadMove: 0.01,
+    recoil: 4.6,
+    pellets: 12,
+    range: 32,
+    falloffStart: 6,
+    falloffMin: 0.2,
+    auto: false,
+    structMul: 1.5,
+    zoom: 1.1,
+    projectile: false,
+    model: 'double',
+    rarities: [0, 1, 2, 3],
+  },
+  {
+    id: 15,
+    name: 'Mörserfaust Granatwerfer',
+    short: 'Granatwerfer',
+    type: ItemType.Weapon,
+    ammo: Ammo.Rockets,
+    damage: 62,
+    headMul: 1,
+    rate: 1.4,
+    mag: 4,
+    reload: 3.4,
+    spreadHip: 0.015,
+    spreadAim: 0.004,
+    spreadMove: 0.01,
+    recoil: 3,
+    pellets: 1,
+    range: 250,
+    falloffStart: 250,
+    falloffMin: 1,
+    auto: false,
+    structMul: 3.5,
+    zoom: 1.3,
+    projectile: true,
+    model: 'gl',
+    rarities: [2, 3, 4],
+    speed: 38,
+    gravity: 14,
+    blast: 3.6,
+  },
+  {
+    id: 16,
+    name: 'Mahlwerk Rotations-MG',
+    short: 'Rotations-MG',
+    type: ItemType.Weapon,
+    ammo: Ammo.Light,
+    damage: 14,
+    headMul: 1.3,
+    rate: 20,
+    mag: 120,
+    reload: 5.6,
+    spreadHip: 0.06,
+    spreadAim: 0.04,
+    spreadMove: 0.035,
+    recoil: 0.35,
+    pellets: 1,
+    range: 150,
+    falloffStart: 35,
+    falloffMin: 0.55,
+    auto: true,
+    structMul: 1.3,
+    zoom: 1.2,
+    projectile: false,
+    model: 'minigun',
+    rarities: [3, 4],
+    spinup: 0.9,
+  },
+  {
+    id: 17,
+    name: 'Dorn Armbrust',
+    short: 'Armbrust',
+    type: ItemType.Weapon,
+    ammo: Ammo.Heavy,
+    damage: 88,
+    headMul: 2,
+    rate: 0.8,
+    mag: 1,
+    reload: 1.7,
+    spreadHip: 0.02,
+    spreadAim: 0,
+    spreadMove: 0.02,
+    recoil: 2.2,
+    pellets: 1,
+    range: 300,
+    falloffStart: 300,
+    falloffMin: 1,
+    auto: false,
+    structMul: 0.8,
+    zoom: 2.2,
+    projectile: true,
+    model: 'crossbow',
+    rarities: [1, 2, 3, 4],
+    speed: 95,
+    gravity: 7,
+    blast: 0,
+  },
+  {
+    id: 18,
+    name: 'Wespe Maschinenpistole',
+    short: 'Wespe',
+    type: ItemType.Weapon,
+    ammo: Ammo.Light,
+    damage: 13,
+    headMul: 1.5,
+    rate: 16,
+    mag: 24,
+    reload: 1.5,
+    spreadHip: 0.05,
+    spreadAim: 0.028,
+    spreadMove: 0.012,
+    recoil: 0.5,
+    pellets: 1,
+    range: 90,
+    falloffStart: 15,
+    falloffMin: 0.5,
+    auto: true,
+    structMul: 0.9,
+    zoom: 1.15,
+    projectile: false,
+    model: 'mpistol',
+    rarities: [0, 1, 2, 3],
+  },
 ];
 
 export const GRENADE_ID = 7;
@@ -440,6 +611,10 @@ export function stackSize(id: number): number {
 export function damageFor(w: WeaponDef, rarity: number): number {
   return w.damage * (RARITY_DMG[rarity] ?? 1);
 }
+/** Abstand zwischen zwei Schüssen; Rotationswaffen feuern beim Anlaufen langsamer (spin 0…1). */
+export function fireInterval(w: WeaponDef, spin = 1): number {
+  return 1 / (w.spinup ? w.rate * (0.25 + 0.75 * spin) : w.rate);
+}
 export function reloadFor(w: WeaponDef, rarity: number): number {
   return w.reload * (RARITY_RELOAD[rarity] ?? 1);
 }
@@ -463,7 +638,7 @@ export function ammoPack(a: Ammo): number {
   return [30, 20, 6, 8, 2][a]!;
 }
 
-const WEAPON_WEIGHTS = [16, 18, 22, 8, 18, 5, 2, 0, 6, 10, 7, 5, 6];   // 7 = Granate (eigene Beute); 8–12 neue Waffen
+const WEAPON_WEIGHTS = [16, 18, 22, 8, 18, 5, 2, 0, 6, 10, 7, 5, 6, 6, 8, 2, 1.5, 4, 10];   // 7 = Granate (eigene Beute)
 
 function rollRarity(rng: Rng, tier: number, allowed: readonly number[]): number {
   const base = [44, 30, 17, 7, 2];
@@ -472,8 +647,10 @@ function rollRarity(rng: Rng, tier: number, allowed: readonly number[]): number 
 }
 
 export function rollWeapon(rng: Rng, tier: number): DropSpec {
-  const ids = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12];
-  const wi = rng.weighted(ids, ids.map((i) => (i === 5 || i === 6 || i === 11 ? WEAPON_WEIGHTS[i]! * (1 + tier) : WEAPON_WEIGHTS[i]!)));
+  const ids = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+  // starke Waffen werden in Kisten und späteren Zonen häufiger
+  const rare = (i: number): boolean => i === 5 || i === 6 || i === 11 || i === 13 || i === 15 || i === 16 || i === 17;
+  const wi = rng.weighted(ids, ids.map((i) => (rare(i) ? WEAPON_WEIGHTS[i]! * (1 + tier) : WEAPON_WEIGHTS[i]!)));
   const w = WEAPONS[wi]!;
   return { kind: DropKind.Item, id: wi, rarity: rollRarity(rng, tier, w.rarities), qty: w.mag };
 }

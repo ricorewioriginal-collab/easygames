@@ -4,3 +4,4 @@ tools/node_modules/
 tools/package*.json
 concrete-pulse-src/node_modules/
 tools/riftzone-figuren/tmp/
+bunte-insel-src/.sf-cache/
