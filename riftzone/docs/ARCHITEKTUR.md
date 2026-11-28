@@ -61,5 +61,11 @@ selbst rechnen müssen; der Server rechnet sie beim Start (≈ 1,5 s) mit identi
   Biom-Karte (Wiese, Wald, Strand, Fels, Schnee, Wüste, Krater, Straße, Feld, Stadt).
 - Bauteile: InstancedMesh je 256-m-Abschnitt und Art (Quader, Rampen, Glas, 5 Baumarten, Felsen, Autos, …);
   Zerstörung blendet Instanzen aus, gebaute Teile wandern in wachsende Puffer.
-- Figuren: Gliederpuppe aus Grundkörpern mit prozeduralen Animationen; die nächsten N Figuren (je Profil) voll,
-  der Rest als instanzierte Silhouette.
+- Figuren (`render/humans.ts`, `render/characters.ts`): echte Menschen aus `../figuren/figuren.js` (Quaternius, CC0)
+  mit Bewegungen je Zustand (Stehen, Gehen, Joggen, Sprinten, Ducken, Springen, Sturzflug, Schwimmen, Klettern …);
+  Zielen, Waffe halten, Bauen und Nachladen über Zwei-Knochen-IK an den Armen. Bis die Modelle geladen sind (oder ohne
+  Netz) bleibt die alte Gliederpuppe als Ersatz. Die nächsten N Figuren (je Profil) voll, der Rest als Silhouette.
+- Oberflächen (`render/surfaces.ts`): ein Texturfeld (sampler2DArray) mit 16 Fototexturen; Gelände mischt sie über zwei
+  Splat-Karten aus der Biom-Karte (Fels an steilen Hängen), Gebäude nutzen Dreiseiten-Projektion je Wandstil.
+- Natur (`render/nature.ts`): echte Bäume, Büsche, Felsen, Palmen, Kakteen aus `assets/nature.glb` ersetzen die
+  prozeduralen Modelle, sobald geladen (gleiche Maße, gleiche Kollision).

@@ -5,6 +5,23 @@ import { BACKS, EMOTES, GLIDERS, HATS, OUTFITS, SKINS } from '../../../shared/sr
 import { clamp, lerp } from '../../../shared/src/math';
 import { Mode, type Cosmetics } from '../../../shared/src/types';
 import { muzzleOffset, weaponGeometry, weaponMaterial } from './weapons';
+import { humansFailed, makeHuman, preloadHumans, rotateBoneWorld, twoBoneIK, type Fig } from './humans';
+import { CROUCH_SPEED } from '../../../shared/src/constants';
+
+const UP = new THREE.Vector3(0, 1, 0);
+const tv1 = new THREE.Vector3(),
+  tv2 = new THREE.Vector3(),
+  tv3 = new THREE.Vector3(),
+  tD = new THREE.Vector3(),
+  tR = new THREE.Vector3(),
+  tC = new THREE.Vector3(),
+  tHR = new THREE.Vector3(),
+  tHL = new THREE.Vector3(),
+  tPole = new THREE.Vector3();
+/** Emote → Bewegung der echten Figur */
+const EMOTE_CLIP: Record<string, [string, number]> = {
+  wave: ['yes', 1], salute: ['yes', 0.7], laugh: ['yes', 1.4], flex: ['arms', 1], spin: ['dance', 1.3], sit: ['crouch', 0], cheer: ['jump', 1.2], dance1: ['dance', 1], dance2: ['dance', 0.8], dance3: ['dance', 1.4],
+};
 
 const matCache = new Map<number, THREE.MeshLambertMaterial>();
 function mat(color: number, emissive = 0): THREE.MeshLambertMaterial {
@@ -103,6 +120,10 @@ export class CharacterRig {
   private emoteT = 0;
   private lastEmote = -1;
   private swing = 0;
+  /** echte Figur (sobald geladen) */
+  private human: Fig | null = null;
+  private readonly pose = new THREE.Group();
+  private disposed = false;
 
   constructor(cos: Cosmetics) {
     this.cos = cos;
@@ -241,6 +262,35 @@ export class CharacterRig {
         m.castShadow = true;
       }
     });
+    // Echte Figur laden; bis dahin (oder ohne Netz) bleibt die Ersatzfigur sichtbar
+    const pending = makeHuman(cos);
+    if (pending) {
+      this.body.visible = false;
+      pending.then((f) => this.attachHuman(f)).catch(() => (this.body.visible = true));
+    } else if (!humansFailed) {
+      void preloadHumans().then((ok) => {
+        if (ok && !this.disposed) makeHuman(this.cos)?.then((f) => this.attachHuman(f)).catch(() => undefined);
+      });
+    }
+  }
+
+  private attachHuman(f: Fig): void {
+    if (this.disposed) {
+      f.dispose();
+      return;
+    }
+    this.human = f;
+    f.root.rotation.y = Math.PI; // Figur blickt nach +z, Rifter nach -z
+    f.root.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) o.castShadow = true;
+    });
+    this.pose.add(f.root);
+    this.root.add(this.pose);
+    this.body.visible = false;
+    // gehaltenen Gegenstand neu anhängen
+    if (this.held) this.held.removeFromParent();
+    this.held = null;
+    this.heldKey = '';
   }
 
   private limb(parent: THREE.Object3D, x: number, y: number, ug: THREE.BufferGeometry, lg: THREE.BufferGeometry, um: THREE.Material, lm: THREE.Material, ul: number, ll: number): Limb {
@@ -404,13 +454,18 @@ export class CharacterRig {
     if (key === this.heldKey) return;
     this.heldKey = key;
     if (this.held) {
-      this.handR.remove(this.held);
+      this.held.removeFromParent();
       this.held = null;
     }
     if (!visible || id < 0) return;
     const g = weaponGeometry(id, id === 100 ? this.cos.pickaxe : rarity);
     this.held = new THREE.Mesh(g, weaponMaterial);
     this.held.castShadow = true;
+    if (this.human) {
+      // wird jedes Bild an die Hand der echten Figur gesetzt
+      this.root.add(this.held);
+      return;
+    }
     // Waffe im Griff: Lauf nach vorn (Hand zeigt nach unten)
     this.held.rotation.x = -Math.PI / 2;
     this.held.position.set(0, 0, 0);
@@ -434,6 +489,10 @@ export class CharacterRig {
     this.spine.rotation.set(0, 0, 0);
     this.headG.rotation.set(0, 0, 0);
     this.glider.visible = s.mode === Mode.Glide;
+    if (this.human) {
+      this.updateHuman(this.human, s, dt);
+      return;
+    }
     const L = this.legL,
       R = this.legR,
       AL = this.armL,
@@ -643,6 +702,169 @@ export class CharacterRig {
     }
   }
 
+  private updateHuman(f: Fig, s: CharState, dt: number): void {
+    const hasWeapon = s.weapon >= 0 && s.weapon !== 100 && s.weapon < 20;
+    const pickaxe = s.weapon === 100;
+    const cons = s.weapon >= 20 && s.weapon < 30;
+    const showHeld = s.mode !== Mode.Freefall && s.mode !== Mode.Glide && s.mode !== Mode.Swim && s.mode !== Mode.Downed && s.mode !== Mode.Dead && s.mode !== Mode.Bus && s.mode !== Mode.Climb && !s.building && s.emote < 0;
+    this.setHeld(s.weapon, s.rarity, showHeld && s.weapon >= 0);
+    this.fireKick = Math.max(0, this.fireKick - dt * 9);
+    this.swing = Math.max(0, this.swing - dt * 2.4);
+    const sp = s.speed;
+    let clip = 'idle',
+      ts = 1,
+      tilt = 0,
+      reach = 0;
+    switch (s.mode) {
+      case Mode.Freefall:
+        clip = 'ninja';
+        ts = 0.6;
+        tilt = -1.05;
+        break;
+      case Mode.Glide:
+        clip = 'jump';
+        ts = 0.25;
+        reach = 1;
+        break;
+      case Mode.Swim:
+        clip = 'swim';
+        break;
+      case Mode.Downed:
+        clip = 'crouch';
+        ts = 0.15 + sp * 0.3;
+        tilt = -0.35;
+        break;
+      case Mode.Dead:
+        clip = 'knock';
+        break;
+      case Mode.Slide:
+        clip = 'slide';
+        break;
+      case Mode.Climb:
+        clip = 'climb';
+        ts = Math.max(0.4, Math.min(1.4, sp / 2.5));
+        break;
+      case Mode.Vehicle:
+        clip = 'crouch';
+        ts = 0;
+        break;
+      case Mode.Air:
+        clip = 'jump';
+        break;
+      default:
+        if (s.crouch) {
+          clip = 'crouch';
+          ts = sp < 0.3 ? 0.15 : Math.max(0.5, sp / CROUCH_SPEED);
+        } else if (sp < 0.3) clip = 'idle';
+        else if (sp < 2.4) {
+          clip = 'walk';
+          ts = Math.max(0.6, sp / 1.6);
+        } else if (sp < 6.4) {
+          clip = 'jog';
+          ts = Math.max(0.75, Math.min(1.35, sp / 4.6));
+        } else {
+          clip = 'sprint';
+          ts = Math.max(0.85, Math.min(1.3, sp / 7.2));
+        }
+    }
+    if (s.reviving) {
+      clip = 'crouch';
+      ts = 0.2;
+    }
+    let spin = 0;
+    if (s.emote >= 0) {
+      if (s.emote !== this.lastEmote) this.emoteT = 0;
+      this.emoteT += dt;
+      const [c, k] = EMOTE_CLIP[EMOTES[s.emote]?.anim ?? 'wave'] ?? ['yes', 1];
+      clip = c;
+      ts = k;
+      if (EMOTES[s.emote]?.anim === 'spin') spin = this.emoteT * 6;
+    }
+    this.lastEmote = s.emote;
+    if (f.curName !== clip) f.play(clip, { once: clip === 'knock' });
+    f.speed(ts);
+    f.reach(reach);
+    // Neigung um die Körpermitte (Sturzflug, am Boden)
+    this.pose.position.y = tilt ? 0.95 : 0;
+    f.root.position.y = tilt ? -0.95 : 0;
+    this.pose.rotation.set(tilt, spin, 0);
+    f.update(dt);
+
+    // Oberkörper und Arme: Zielen, Waffe halten, Bauen
+    const B = f.bones;
+    const upright = (s.mode === Mode.Ground || s.mode === Mode.Air || s.mode === Mode.Slide || s.mode === Mode.Vehicle) && s.emote < 0 && !s.reviving;
+    const pitch = clamp(s.pitch, -1.2, 1.2);
+    const yaw = s.yaw;
+    tR.set(Math.cos(yaw), 0, -Math.sin(yaw));
+    tD.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
+    this.root.updateMatrixWorld(true);
+    const spine = B.spine_03,
+      neck = B.neck_01;
+    if (upright && spine && neck && B.upperarm_r && B.lowerarm_r && B.hand_r && B.upperarm_l && B.lowerarm_l && B.hand_l) {
+      const aimW = hasWeapon && !s.building ? (s.aiming ? 1 : 0.8) : 0;
+      // Oberkörper leicht mitdrehen und nach oben/unten neigen
+      if (B.spine_02) rotateBoneWorld(B.spine_02, tR, pitch * 0.35);
+      rotateBoneWorld(spine, tR, pitch * 0.3);
+      if (B.Head) rotateBoneWorld(B.Head, tR, pitch * 0.25);
+      if (aimW > 0) rotateBoneWorld(spine, UP, -0.25 * aimW);
+      neck.getWorldPosition(tC).addScaledVector(UP, -0.17);
+      if (hasWeapon && !s.building) {
+        const model = muzzleOffset(s.weapon);
+        const pistol = model < 0.3;
+        const two = pistol ? 0.03 : model > 0.7 ? 0.36 : 0.26;
+        tHR.copy(tC).addScaledVector(tR, pistol ? 0.06 : 0.13).addScaledVector(tD, (pistol ? 0.46 : 0.28) - this.fireKick * 0.06).addScaledVector(UP, pistol ? 0.02 : -0.05);
+        tHL.copy(tHR).addScaledVector(tD, two).addScaledVector(tR, pistol ? -0.04 : -0.03).addScaledVector(UP, pistol ? -0.02 : -0.03);
+        if (s.reloading) tHL.copy(tC).addScaledVector(tD, 0.2).addScaledVector(UP, -0.18 + Math.sin(this.t * 10) * 0.04);
+        twoBoneIK(B.upperarm_r, B.lowerarm_r, B.hand_r, tHR, tPole.copy(UP).multiplyScalar(-1).addScaledVector(tR, 0.8), 1);
+        twoBoneIK(B.upperarm_l, B.lowerarm_l, B.hand_l, tHL, tPole.copy(UP).multiplyScalar(-1).addScaledVector(tR, -0.7), 1);
+      } else if (s.building) {
+        for (const side of [1, -1]) {
+          tv1.copy(tC).addScaledVector(tD, 0.42).addScaledVector(tR, side * 0.17);
+          const u = side > 0 ? B.upperarm_r : B.upperarm_l,
+            l = side > 0 ? B.lowerarm_r : B.lowerarm_l,
+            h = side > 0 ? B.hand_r : B.hand_l;
+          twoBoneIK(u, l, h, tv1, tPole.copy(UP).multiplyScalar(-1).addScaledVector(tR, side), 1);
+        }
+      } else if (pickaxe && this.swing > 0) {
+        const a = Math.sin(this.swing * Math.PI);
+        tHR.copy(tC).addScaledVector(tR, 0.18).addScaledVector(tD, 0.25 + a * 0.2).addScaledVector(UP, -0.1 + (this.swing > 0.5 ? 0.45 : -0.1) * a);
+        twoBoneIK(B.upperarm_r, B.lowerarm_r, B.hand_r, tHR, tPole.copy(UP).multiplyScalar(-1).addScaledVector(tR, 1), 1);
+      } else if (cons) {
+        tHR.copy(tC).addScaledVector(tR, 0.12).addScaledVector(tD, 0.3).addScaledVector(UP, -0.12);
+        twoBoneIK(B.upperarm_r, B.lowerarm_r, B.hand_r, tHR, tPole.copy(UP).multiplyScalar(-1).addScaledVector(tR, 1), 1);
+        if (s.using) {
+          tHL.copy(tHR).addScaledVector(tR, -0.16).addScaledVector(UP, Math.sin(this.t * 8) * 0.04);
+          twoBoneIK(B.upperarm_l, B.lowerarm_l, B.hand_l, tHL, tPole.copy(UP).multiplyScalar(-1).addScaledVector(tR, -1), 1);
+        }
+      }
+    }
+    // Gehaltener Gegenstand an der rechten Hand
+    if (this.held && B.hand_r) {
+      B.hand_r.getWorldPosition(tv2);
+      if (B.middle_01_r) B.middle_01_r.getWorldPosition(tv3).sub(tv2);
+      else tv3.set(0, 0, 0);
+      tv2.addScaledVector(tv3, 0.6);
+      this.root.worldToLocal(tv1.copy(tv2));
+      this.held.position.copy(tv1);
+      if (hasWeapon || (!pickaxe && !cons)) {
+        this.held.lookAt(tv3.copy(tv2).sub(tD));
+      } else if (pickaxe) {
+        // Stiel in der Faust, Kopf nach oben/vorn
+        const sw = this.swing > 0 ? Math.sin(this.swing * Math.PI) * 1.6 : 0;
+        this.held.rotation.set(-0.5 + sw - pitch * 0.3, 0, 0);
+        this.held.position.y -= 0.18;
+      } else {
+        this.held.rotation.set(0, 0, 0);
+        this.held.position.y -= 0.05;
+      }
+      this.held.updateMatrixWorld(true);
+      this.muzzle.set(0, 0.07, -muzzleOffset(s.weapon));
+      this.held.localToWorld(this.muzzle);
+    } else {
+      this.muzzle.set(s.x, s.y + 1.4, s.z);
+    }
+  }
+
   emoteAnim(anim: string, t: number): void {
     const AL = this.armL,
       AR = this.armR,
@@ -735,7 +957,10 @@ export class CharacterRig {
   }
 
   dispose(): void {
+    this.disposed = true;
     this.root.removeFromParent();
+    this.human?.dispose();
+    this.human = null;
   }
 }
 

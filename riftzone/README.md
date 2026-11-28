@@ -6,7 +6,9 @@ Deckung und überleben den schrumpfenden **Riftsturm**. Offline gegen Bots (Web 
 Freunde treten mit dem 5-stelligen Code oder dem Link `?room=CODE` bei; Vermittlung über Firebase, gespielt wird direkt
 per WebRTC) oder über einen eigenen Server – mit identischem Simulationscode überall.
 
-Alle Modelle, Texturen, Klänge und die Musik werden im Code erzeugt; es gibt keine fremden Assets.
+Grafik: echte, animierte Menschen (Quaternius, CC0) mit Waffenhaltung per IK, Bäume/Felsen aus Poly-Haven-Scans,
+Fototexturen für Gelände und Gebäude, PBR-Licht mit Umgebungsreflexen und Wolkenhimmel – alles frei lizenziert, Liste in
+[THIRD_PARTY.md](THIRD_PARTY.md). Gebäudeformen, Waffen, Fahrzeuge, Klänge und Musik werden im Code erzeugt.
 
 - **Spielen:** `riftzone/` in der easygames-Übersicht (GitHub Pages) – oder lokal `npm run preview`
 - **Server einrichten:** [docs/SERVER.md](docs/SERVER.md)

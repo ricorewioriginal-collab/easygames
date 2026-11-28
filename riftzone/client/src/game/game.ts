@@ -26,7 +26,9 @@ import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBug
 import type { QualityProfile } from '../render/quality';
 import type { Renderer3D } from '../render/renderer';
 import { Sky } from '../render/sky';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { StructureView } from '../render/structures';
+import { tickSurfaces } from '../render/surfaces';
 import { ColorMap, TerrainView } from '../render/terrain';
 import { DecorView } from '../render/decor';
 import { Vegetation } from '../render/vegetation';
@@ -147,6 +149,10 @@ export class Game {
     this.camera.baseFov = settings.data.fov;
     this.camera.reducedMotion = settings.data.reducedMotion;
     this.sky = new Sky(this.scene);
+    // Umgebungslicht für die PBR-Materialien (Spiegelungen, Aufhellung im Schatten)
+    const pm = new THREE.PMREMGenerator(this.R.gl);
+    this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    pm.dispose();
     this.pad = new GamepadInput(this.input);
     this.touch = new TouchControls(this.input);
     this.isTouch = isTouchDevice();
@@ -534,6 +540,7 @@ export class Game {
     this.structures!.update(camPos);
     this.structures!.night = this.sky.night;
     this.vegetation!.update(dt, camPos);
+    tickSurfaces(dt);
     this.decor!.update(dt, this.sky.night, camPos);
     this.items.update(dt, camPos);
     this.sky.update(dt, camPos);

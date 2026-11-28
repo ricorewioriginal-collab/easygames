@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "9ba51eff6b35",
- "generated": "2026-11-28T16:20:38+01:00",
- "commit": "0601b7434609c2bea6cc770fb01a1c23b1f61f43",
+ "version": "89c9df67b7c1",
+ "generated": "2026-11-28T15:21:16+00:00",
+ "commit": "1550ee6465140adc8e8de3af86fc0887f8942557",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -16387,14 +16387,194 @@
    "h": "a6c48e784cd51799f82b6a928f4ced7c887211e164f8082919be2dce72fa3617"
   },
   {
-   "p": "riftzone/app/assets/index-2729dea76e.js",
-   "s": 793480,
-   "h": "2729dea76e941df6e1f47315c884a60cb9121a05ef582388e4808fa7e45da9fe"
+   "p": "riftzone/app/assets/figuren/anim.glb",
+   "s": 482332,
+   "h": "7e173a8fd4b601d3f1d2a902371df462274b22642ef12dea37006b79527511e3"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/frau.glb",
+   "s": 446756,
+   "h": "e49c676c8a287f1667e75f08dcf6d238eb4a61f7393de5edd72e9fe41878ba83"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/mann.glb",
+   "s": 441968,
+   "h": "9dfc5ef3411422c48339b5def22673a3411e0f3a808741c53e0eaaa4ed4a71cf"
   },
   {
    "p": "riftzone/app/assets/index-48e8dafcc5.css",
    "s": 23659,
    "h": "48e8dafcc56dcaf97f7b185ec83854ae9e5db73e1e6d2053125d84acb88a4db8"
+  },
+  {
+   "p": "riftzone/app/assets/index-5a1b4e4ef1.js",
+   "s": 1073073,
+   "h": "5a1b4e4ef11d35c5c08754e5e189d6fc27f132bd5260b34dc5979a8493abc18c"
+  },
+  {
+   "p": "riftzone/app/assets/nature.glb",
+   "s": 2974284,
+   "h": "9da8a3628d507925d9632892e5a6897f1fecf99abfa250f5f2730410dade725f"
+  },
+  {
+   "p": "riftzone/app/assets/tex/asphalt_d.webp",
+   "s": 382782,
+   "h": "acd099dbb7f3ec5613c6a840fb6b2e5bfa03e1c690e656eb1fd83816625776d5"
+  },
+  {
+   "p": "riftzone/app/assets/tex/asphalt_n.webp",
+   "s": 63776,
+   "h": "b5a096f5254db19ac56b7fb5d8ee51535ee8418df85ebfbf1cc7d80dc86bc7b5"
+  },
+  {
+   "p": "riftzone/app/assets/tex/brick_d.webp",
+   "s": 91680,
+   "h": "ff9f81d4f11b6de8d85f91ba09e4d60c54c6502c44585fc2d93d99f7b910c146"
+  },
+  {
+   "p": "riftzone/app/assets/tex/brick_n.webp",
+   "s": 72932,
+   "h": "55ec562d4019140644fff6b31b2511b67e79736c5731f76934cbe26669f9b765"
+  },
+  {
+   "p": "riftzone/app/assets/tex/cobble_d.webp",
+   "s": 142948,
+   "h": "fcd2d4541acf1c4c1f1401ef2269d70ce2633d1282bc26793aa42920cfb7cc88"
+  },
+  {
+   "p": "riftzone/app/assets/tex/cobble_n.webp",
+   "s": 45998,
+   "h": "0eb9cbe77f0102c5cbb6e5b40ddebc430029e4652c37d23489ce65a2c59c0878"
+  },
+  {
+   "p": "riftzone/app/assets/tex/desert_d.webp",
+   "s": 75926,
+   "h": "5add1509eabc2a054e973e72de3b967c29e74cddaf2ce9f416d1ced48a599263"
+  },
+  {
+   "p": "riftzone/app/assets/tex/desert_n.webp",
+   "s": 70292,
+   "h": "0f626e2fe814b111996abddb95465ac911d890469a3d7d40361cfb3c5f1281b8"
+  },
+  {
+   "p": "riftzone/app/assets/tex/forest_d.webp",
+   "s": 321398,
+   "h": "b661dff993fb405a4bc654d1afa6011d4f417a815d5cdd9ac0d2b42ed64046bb"
+  },
+  {
+   "p": "riftzone/app/assets/tex/forest_n.webp",
+   "s": 93238,
+   "h": "410014cde57c9cff3a02952056b2968841a5a07877d4fd01cb6da4984ae99eb0"
+  },
+  {
+   "p": "riftzone/app/assets/tex/grass_d.webp",
+   "s": 176456,
+   "h": "8b6623b6636522c786eeb50ba36490cb57a99e04827a8cbe018ac8b4b121f991"
+  },
+  {
+   "p": "riftzone/app/assets/tex/grass_n.webp",
+   "s": 101018,
+   "h": "2584a33698740023da7c88c060264ae89ad52087e22e570e11d3c35ffb5b1785"
+  },
+  {
+   "p": "riftzone/app/assets/tex/metal_d.webp",
+   "s": 16198,
+   "h": "a5b2c142e54cb04ce3a5d4494afcbcc791c9d6550c2f456424881eec5aba8d17"
+  },
+  {
+   "p": "riftzone/app/assets/tex/metal_n.webp",
+   "s": 2382,
+   "h": "cc0a7ea61439d0ac52de0d865cf411932e5a40f0d8e851f3e5084a790bd8f68b"
+  },
+  {
+   "p": "riftzone/app/assets/tex/mud_d.webp",
+   "s": 172870,
+   "h": "623f573d2bf4378faf99c7ea9ba880d0663ab1f1ac25eef14570b61cc9a6681b"
+  },
+  {
+   "p": "riftzone/app/assets/tex/mud_n.webp",
+   "s": 88994,
+   "h": "622041d87f1457fffc8f2c3f429336a56b8e41f436b322570067a67e65b241ba"
+  },
+  {
+   "p": "riftzone/app/assets/tex/plaster_d.webp",
+   "s": 100572,
+   "h": "2477b1d322d334284d6032c44a7a6ae453db30682e8721e3c078171e185ab1c4"
+  },
+  {
+   "p": "riftzone/app/assets/tex/plaster_n.webp",
+   "s": 58130,
+   "h": "b117996e347ab3da5adb4c842966d6f636641d05970c858b6d259cf5a00a54e5"
+  },
+  {
+   "p": "riftzone/app/assets/tex/rock_d.webp",
+   "s": 296276,
+   "h": "8c8ff10ca23d756ca7589ebf1d5f97a9bb6f9fe0890b13580c69615fde2a6b3b"
+  },
+  {
+   "p": "riftzone/app/assets/tex/rock_n.webp",
+   "s": 49032,
+   "h": "27ff702ac6ed447c92af5505e5f4c29474b4e4b18203612a2254e2fc325df23c"
+  },
+  {
+   "p": "riftzone/app/assets/tex/roof_d.webp",
+   "s": 151716,
+   "h": "7d88259fdbe583df25cd2d9f8796f90cffbd27d0ed5c1fc44c8851dee7095839"
+  },
+  {
+   "p": "riftzone/app/assets/tex/roof_n.webp",
+   "s": 74792,
+   "h": "c1e89f461a0b19f97f41c9649ce8b2eaeadbce42f491989e6988a24cc1e43867"
+  },
+  {
+   "p": "riftzone/app/assets/tex/sand_d.webp",
+   "s": 235970,
+   "h": "330451f72662707e34ef4783f99f1a77439382a668d1fa3df4bebb47f2aa9ca2"
+  },
+  {
+   "p": "riftzone/app/assets/tex/sand_n.webp",
+   "s": 68488,
+   "h": "dbc8781656d207a31d13c5a3bf32768b4131ad746ea4f8ea48ea45882b0d7967"
+  },
+  {
+   "p": "riftzone/app/assets/tex/slate_d.webp",
+   "s": 180092,
+   "h": "07f131c2ecff649d2527ea0dfc339323f638533c0832604b10e8d09b1dae8c2a"
+  },
+  {
+   "p": "riftzone/app/assets/tex/slate_n.webp",
+   "s": 34182,
+   "h": "2b64cc1290f5a3c18675d07bc7a227fbd608568f90d0a3af34c3bfc9c8d94c01"
+  },
+  {
+   "p": "riftzone/app/assets/tex/snow_d.webp",
+   "s": 70112,
+   "h": "58a37e8fd085a4a8cc6f46c1cfd4fb5db05d1b6ab7314ab9fc21d056ba136657"
+  },
+  {
+   "p": "riftzone/app/assets/tex/snow_n.webp",
+   "s": 57802,
+   "h": "2fcd9d193df55aa159a8c4facf175ec12a9e58999dcb1db992aa1948a91dd59c"
+  },
+  {
+   "p": "riftzone/app/assets/tex/stone_d.webp",
+   "s": 183746,
+   "h": "d08d1ef2d8bf08583850ddcc6f8c06aea71868d908331ccd16afefcc3c4a06d0"
+  },
+  {
+   "p": "riftzone/app/assets/tex/stone_n.webp",
+   "s": 86138,
+   "h": "2a10bbab1d1d3fd75c4408d6927ee2a91aa2b155b559c79f6b542fc1bf7b3788"
+  },
+  {
+   "p": "riftzone/app/assets/tex/wood_d.webp",
+   "s": 61012,
+   "h": "8961048222f22bb939ac1ea0706bcd3346d4b4448c92b2b50c1bea6dacf901d3"
+  },
+  {
+   "p": "riftzone/app/assets/tex/wood_n.webp",
+   "s": 12756,
+   "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
   },
   {
    "p": "riftzone/app/assets/worker-df68d13a06.js",
@@ -16414,7 +16594,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 1608,
-   "h": "fd8861a8723c1e6d400ae589a84cea22f3dbe1569db77d935692a083e66916d7"
+   "h": "2ad70dc6453ca52bb5435df4eca4e9681ea440a29a60c189a6090f7e825c95d2"
   },
   {
    "p": "riftzone/card.png",
@@ -16425,6 +16605,186 @@
    "p": "riftzone/client/index.html",
    "s": 1500,
    "h": "97728cf373452f451f3e5655d55d3046c806bd0728e95f7f27c4d2f60358b503"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/anim.glb",
+   "s": 482332,
+   "h": "7e173a8fd4b601d3f1d2a902371df462274b22642ef12dea37006b79527511e3"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/frau.glb",
+   "s": 446756,
+   "h": "e49c676c8a287f1667e75f08dcf6d238eb4a61f7393de5edd72e9fe41878ba83"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/mann.glb",
+   "s": 441968,
+   "h": "9dfc5ef3411422c48339b5def22673a3411e0f3a808741c53e0eaaa4ed4a71cf"
+  },
+  {
+   "p": "riftzone/client/public/assets/nature.glb",
+   "s": 2974284,
+   "h": "9da8a3628d507925d9632892e5a6897f1fecf99abfa250f5f2730410dade725f"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/asphalt_d.webp",
+   "s": 382782,
+   "h": "acd099dbb7f3ec5613c6a840fb6b2e5bfa03e1c690e656eb1fd83816625776d5"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/asphalt_n.webp",
+   "s": 63776,
+   "h": "b5a096f5254db19ac56b7fb5d8ee51535ee8418df85ebfbf1cc7d80dc86bc7b5"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/brick_d.webp",
+   "s": 91680,
+   "h": "ff9f81d4f11b6de8d85f91ba09e4d60c54c6502c44585fc2d93d99f7b910c146"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/brick_n.webp",
+   "s": 72932,
+   "h": "55ec562d4019140644fff6b31b2511b67e79736c5731f76934cbe26669f9b765"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/cobble_d.webp",
+   "s": 142948,
+   "h": "fcd2d4541acf1c4c1f1401ef2269d70ce2633d1282bc26793aa42920cfb7cc88"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/cobble_n.webp",
+   "s": 45998,
+   "h": "0eb9cbe77f0102c5cbb6e5b40ddebc430029e4652c37d23489ce65a2c59c0878"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/desert_d.webp",
+   "s": 75926,
+   "h": "5add1509eabc2a054e973e72de3b967c29e74cddaf2ce9f416d1ced48a599263"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/desert_n.webp",
+   "s": 70292,
+   "h": "0f626e2fe814b111996abddb95465ac911d890469a3d7d40361cfb3c5f1281b8"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/forest_d.webp",
+   "s": 321398,
+   "h": "b661dff993fb405a4bc654d1afa6011d4f417a815d5cdd9ac0d2b42ed64046bb"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/forest_n.webp",
+   "s": 93238,
+   "h": "410014cde57c9cff3a02952056b2968841a5a07877d4fd01cb6da4984ae99eb0"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/grass_d.webp",
+   "s": 176456,
+   "h": "8b6623b6636522c786eeb50ba36490cb57a99e04827a8cbe018ac8b4b121f991"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/grass_n.webp",
+   "s": 101018,
+   "h": "2584a33698740023da7c88c060264ae89ad52087e22e570e11d3c35ffb5b1785"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/metal_d.webp",
+   "s": 16198,
+   "h": "a5b2c142e54cb04ce3a5d4494afcbcc791c9d6550c2f456424881eec5aba8d17"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/metal_n.webp",
+   "s": 2382,
+   "h": "cc0a7ea61439d0ac52de0d865cf411932e5a40f0d8e851f3e5084a790bd8f68b"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/mud_d.webp",
+   "s": 172870,
+   "h": "623f573d2bf4378faf99c7ea9ba880d0663ab1f1ac25eef14570b61cc9a6681b"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/mud_n.webp",
+   "s": 88994,
+   "h": "622041d87f1457fffc8f2c3f429336a56b8e41f436b322570067a67e65b241ba"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/plaster_d.webp",
+   "s": 100572,
+   "h": "2477b1d322d334284d6032c44a7a6ae453db30682e8721e3c078171e185ab1c4"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/plaster_n.webp",
+   "s": 58130,
+   "h": "b117996e347ab3da5adb4c842966d6f636641d05970c858b6d259cf5a00a54e5"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/rock_d.webp",
+   "s": 296276,
+   "h": "8c8ff10ca23d756ca7589ebf1d5f97a9bb6f9fe0890b13580c69615fde2a6b3b"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/rock_n.webp",
+   "s": 49032,
+   "h": "27ff702ac6ed447c92af5505e5f4c29474b4e4b18203612a2254e2fc325df23c"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/roof_d.webp",
+   "s": 151716,
+   "h": "7d88259fdbe583df25cd2d9f8796f90cffbd27d0ed5c1fc44c8851dee7095839"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/roof_n.webp",
+   "s": 74792,
+   "h": "c1e89f461a0b19f97f41c9649ce8b2eaeadbce42f491989e6988a24cc1e43867"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/sand_d.webp",
+   "s": 235970,
+   "h": "330451f72662707e34ef4783f99f1a77439382a668d1fa3df4bebb47f2aa9ca2"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/sand_n.webp",
+   "s": 68488,
+   "h": "dbc8781656d207a31d13c5a3bf32768b4131ad746ea4f8ea48ea45882b0d7967"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/slate_d.webp",
+   "s": 180092,
+   "h": "07f131c2ecff649d2527ea0dfc339323f638533c0832604b10e8d09b1dae8c2a"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/slate_n.webp",
+   "s": 34182,
+   "h": "2b64cc1290f5a3c18675d07bc7a227fbd608568f90d0a3af34c3bfc9c8d94c01"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/snow_d.webp",
+   "s": 70112,
+   "h": "58a37e8fd085a4a8cc6f46c1cfd4fb5db05d1b6ab7314ab9fc21d056ba136657"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/snow_n.webp",
+   "s": 57802,
+   "h": "2fcd9d193df55aa159a8c4facf175ec12a9e58999dcb1db992aa1948a91dd59c"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/stone_d.webp",
+   "s": 183746,
+   "h": "d08d1ef2d8bf08583850ddcc6f8c06aea71868d908331ccd16afefcc3c4a06d0"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/stone_n.webp",
+   "s": 86138,
+   "h": "2a10bbab1d1d3fd75c4408d6927ee2a91aa2b155b559c79f6b542fc1bf7b3788"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/wood_d.webp",
+   "s": 61012,
+   "h": "8961048222f22bb939ac1ea0706bcd3346d4b4448c92b2b50c1bea6dacf901d3"
+  },
+  {
+   "p": "riftzone/client/public/assets/tex/wood_n.webp",
+   "s": 12756,
+   "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
   },
   {
    "p": "riftzone/client/public/favicon.svg",
@@ -16455,6 +16815,11 @@
    "p": "riftzone/deploy/riftzone.service",
    "s": 622,
    "h": "4ccacfcaa7220fe86a3ce1279a8f8fc28cd03f12a4aee422e165f7c6410dc60d"
+  },
+  {
+   "p": "riftzone/e2e/look.mjs",
+   "s": 3382,
+   "h": "be3e8ef0de000b5fde474a3526d3d9e42507808f7bcf93ce96da9f54bf0cc5ef"
   },
   {
    "p": "riftzone/e2e/online.mjs",
@@ -18188,8 +18553,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 241235,
-   "h": "f472772f809bf30e9f977c3b4d303b9fcda12b13fb88858f19cb799300c3b1df"
+   "s": 241236,
+   "h": "6e5e6d9460a214b497f0a0acd8852f0c589fc61ba3a50d49fe053c0321dbe9e0"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

@@ -21,6 +21,12 @@ uniform float stars;
 uniform float time;
 varying vec3 vDir;
 float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
+float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * vnoise(p); p = p * 2.03 + 17.1; a *= 0.5; } return v; }
+uniform float cloudCover;
+uniform vec3 cloudColor;
 void main() {
   vec3 d = normalize(vDir);
   float h = d.y;
@@ -28,6 +34,14 @@ void main() {
   float s = max(0.0, dot(d, normalize(sunDir)));
   col += sunColor * (pow(s, 900.0) * 6.0 + pow(s, 12.0) * 0.35);
   // Riftschimmer: Bänder am Himmel
+  // Wolken: auf eine gedachte Wolkendecke projiziert
+  if (h > 0.0) {
+    vec2 cp = d.xz / (h + 0.12) * 1.4 + vec2(time * 0.012, time * 0.004);
+    float n = fbm(cp);
+    float c = smoothstep(1.0 - cloudCover, 1.0 - cloudCover + 0.32, n) * smoothstep(0.0, 0.18, h);
+    float lit = 0.75 + 0.35 * fbm(cp * 2.0 + 3.0) + pow(s, 6.0) * 0.6;
+    col = mix(col, cloudColor * lit, c * 0.9);
+  }
   float band = sin(d.x * 6.0 + time * 0.05) * sin(d.z * 5.0 - time * 0.04);
   col += vec3(0.45, 0.2, 0.8) * smoothstep(0.85, 1.0, band) * smoothstep(0.25, 0.7, h) * 0.07;
   if (stars > 0.0 && h > 0.0) {
@@ -50,14 +64,14 @@ interface SkyKey {
 
 // Farbverlauf über den Tag (Stunden)
 const KEYS: SkyKey[] = [
-  { t: 0, top: 0x060a1c, horizon: 0x1a2148, sun: 0x8fa6ff, sunI: 0.35, amb: 0.35, ground: 0x10142a },
-  { t: 5.5, top: 0x1b2457, horizon: 0xff9a6b, sun: 0xffb27a, sunI: 0.6, amb: 0.45, ground: 0x2a2440 },
-  { t: 8, top: 0x3f86ff, horizon: 0xb5e2ff, sun: 0xfff1d6, sunI: 1.25, amb: 0.75, ground: 0x4c6a3c },
-  { t: 13, top: 0x2d7bff, horizon: 0xbfe9ff, sun: 0xffffff, sunI: 1.45, amb: 0.85, ground: 0x506e40 },
-  { t: 17.5, top: 0x3a6fe8, horizon: 0xffd2a0, sun: 0xffe0b0, sunI: 1.2, amb: 0.7, ground: 0x4a5a38 },
-  { t: 19.5, top: 0x2a2a6a, horizon: 0xff7a5a, sun: 0xff8a5a, sunI: 0.75, amb: 0.5, ground: 0x2a2440 },
-  { t: 21.5, top: 0x0a1030, horizon: 0x2b2a60, sun: 0x8fa6ff, sunI: 0.4, amb: 0.38, ground: 0x10142a },
-  { t: 24, top: 0x060a1c, horizon: 0x1a2148, sun: 0x8fa6ff, sunI: 0.35, amb: 0.35, ground: 0x10142a },
+  { t: 0, top: 0x060a1c, horizon: 0x1a2148, sun: 0x8fa6ff, sunI: 0.45, amb: 0.4, ground: 0x10142a },
+  { t: 5.5, top: 0x1b2457, horizon: 0xff9a6b, sun: 0xffb27a, sunI: 1.0, amb: 0.55, ground: 0x2a2440 },
+  { t: 8, top: 0x4b8be0, horizon: 0xc4def0, sun: 0xfff1d6, sunI: 2.3, amb: 0.95, ground: 0x5a6a48 },
+  { t: 13, top: 0x3d7fd8, horizon: 0xcbe3f2, sun: 0xfffaf0, sunI: 2.7, amb: 1.05, ground: 0x5e6e4a },
+  { t: 17.5, top: 0x4a74cc, horizon: 0xf6d2a8, sun: 0xffe0b0, sunI: 2.2, amb: 0.9, ground: 0x544e3e },
+  { t: 19.5, top: 0x2a2a6a, horizon: 0xff7a5a, sun: 0xff8a5a, sunI: 1.2, amb: 0.6, ground: 0x2a2440 },
+  { t: 21.5, top: 0x0a1030, horizon: 0x2b2a60, sun: 0x8fa6ff, sunI: 0.5, amb: 0.42, ground: 0x10142a },
+  { t: 24, top: 0x060a1c, horizon: 0x1a2148, sun: 0x8fa6ff, sunI: 0.45, amb: 0.4, ground: 0x10142a },
 ];
 
 const cA = new THREE.Color(),
@@ -87,7 +101,7 @@ export class Sky {
   night = 0;
   viewDistance = 600;
 
-  constructor(scene: THREE.Scene) {
+  constructor(private readonly scene: THREE.Scene) {
     this.mat = new THREE.ShaderMaterial({
       uniforms: {
         top: { value: new THREE.Color() },
@@ -97,6 +111,8 @@ export class Sky {
         sunColor: { value: new THREE.Color() },
         stars: { value: 0 },
         time: { value: 0 },
+        cloudCover: { value: 0.42 },
+        cloudColor: { value: new THREE.Color(0xffffff) },
       },
       vertexShader: skyVert,
       fragmentShader: skyFrag,
@@ -202,6 +218,9 @@ export class Sky {
     this.sun.position.z = this.sun.target.position.z + sz * 200;
     this.sun.target.updateMatrixWorld();
     this.hemi.intensity = amb;
+    this.scene.environmentIntensity = 0.12 + 0.38 * (1 - this.night) * (1 - grey * 0.5);
+    u.cloudCover!.value = this.weather === 1 ? 0.85 : this.weather === 2 ? 0.7 : 0.42;
+    (u.cloudColor!.value as THREE.Color).copy(this.horC).lerp(cB.setHex(0xffffff), 0.75 * (1 - this.night)).multiplyScalar(0.35 + 0.65 * (1 - this.night));
     this.hemi.color.copy(this.topC).lerp(new THREE.Color(0xffffff), 0.5);
     mixHex(a.ground, b.ground, t, this.hemi.groundColor);
     this.fog.color.copy(this.horC);
