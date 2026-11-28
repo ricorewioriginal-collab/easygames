@@ -1235,7 +1235,7 @@ function updEnemy(e,dt){
       if(d.ranged){if(dp>8.6)moveE(e,pl.x-e.x,pl.z-e.z,d.spd,dt);else if(dp<5)moveE(e,e.x-pl.x,e.z-pl.z,d.spd*.8,dt);else moveE(e,Math.cos(toP)*Math.sin(e.t*.9),-Math.sin(toP)*Math.sin(e.t*.9),d.spd*.6,dt);spd=1;if(e.cd<=0&&dp<13)startAtk(e,'shot',d.wind,1.2)}
       else if(e.boss){if(dp>3.6)moveE(e,pl.x-e.x,pl.z-e.z,d.spd*sm,dt);spd=1;
         if(e.reL&&e.st==='chase'){e.reL=0;startAtk(e,'lunge',.5,3)}
-        else if(d.kit&&e.cd<=0&&(e.kitCd||0)<=0&&dp<18){e.kitCd=e.p2?6.5:9.5;const k=d.kit[e.kitI=((e.kitI??-1)+1)%d.kit.length];if(!e.kitT||e.kitT[k]!==1){(e.kitT=e.kitT||{})[k]=1;toast('⚠️ '+d.name+' '+KITN[k])}if(k==='tri'){e.tri=2;startAtk(e,'lunge',.85,3)}else startAtk(e,k,k==='blink'?.6:1.1,3)}
+        else if(d.kit&&e.cd<=0&&(e.kitCd||0)<=0&&dp<18){e.kitCd=e.p2?6.5:9.5;const k=d.kit[e.kitI=((e.kitI??-1)+1)%d.kit.length];if(!e.kitT||e.kitT[k]!==1){(e.kitT=e.kitT||{})[k]=1;toast('⚠️ '+d.name+' '+((d.kitN&&d.kitN[k])||KITN[k]))}if(k==='tri'){e.tri=2;startAtk(e,'lunge',.85,3)}else startAtk(e,k,k==='blink'?.6:1.1,3)}
         else if(e.cd<=0){if(e.howl<=0&&dp<16){e.howl=e.p2?7:11;startAtk(e,'howl',1.3,13)}else if(dp>8&&Math.random()<.55)startAtk(e,'lunge',.85,3);else if(dp<d.rng+.4)startAtk(e,'bite',.65,d.rng);else e.cd=.2}}
       else{let busy=0;for(const o of E)if(o!==e&&!o.dead&&o.st==='wind'&&!o.d.ranged&&!o.boss)busy++;
         if(busy>=2&&!e.chain&&dp<d.rng+5){const sg=e.orb||(e.orb=Math.random()<.5?1:-1),dx=pl.x-e.x,dz=pl.z-e.z,l=Math.hypot(dx,dz)||1,rd=clamp((dp-(d.rng+2.4))*.5,-1,1)*.6;moveE(e,(dx*rd-dz*sg)/l,(dz*rd+dx*sg)/l,d.spd*.55,dt);spd=.8;if(e.cd<=0)e.cd=.3}

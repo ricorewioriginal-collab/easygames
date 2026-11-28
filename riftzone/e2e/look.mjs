@@ -34,6 +34,8 @@ for (const [id, yaw, n] of [[2, Math.PI + 1.1, '1b-rifle'], [0, Math.PI + 0.6, '
 await page.evaluate(() => { const st = window.riftzone.stage; st.holding = -1; st.yaw = Math.PI + 0.35; });
 await page.click('button:has-text("Spielen")');
 await page.waitForSelector('.hud', { timeout: 90000 });
+await page.waitForTimeout(2500);
+await shot('1e-airship');
 for (let i = 0; i < 60 && (await mode()) === 0; i++) { await page.keyboard.press('Space'); await page.waitForTimeout(500); }
 await page.waitForTimeout(1200);
 await shot('2-freefall');
@@ -58,5 +60,31 @@ await page.mouse.move(640, 360);
 await page.mouse.move(900, 330, { steps: 8 });
 await page.waitForTimeout(800);
 await shot('7-turn');
+// Nahaufnahmen: geparktes Auto und Buggy mit freier Kamera (direkt gerendert, Spielkamera bleibt unberührt)
+for (const [kind, n] of [['car', '8-car'], ['buggy', '9-buggy']]) {
+  const url = await page.evaluate((kind) => {
+    const g = window.riftzone.game;
+    const cam = g.camera.cam.clone();
+    let t = null;
+    if (kind === 'buggy') {
+      const v = [...g.vehicles.values()][0];
+      if (v) t = { x: v.position.x, y: v.position.y, z: v.position.z, yaw: v.rotation.y };
+    } else {
+      const ps = g.session.world.pieces.filter((p) => p && p.alive && p.kind === 6);
+      const me = g.session.self.body;
+      ps.sort((a, b) => (a.x - me.x) ** 2 + (a.z - me.z) ** 2 - ((b.x - me.x) ** 2 + (b.z - me.z) ** 2));
+      const p = ps[0];
+      if (p) t = { x: p.x, y: p.y - p.hy, z: p.z, yaw: 0 };
+    }
+    if (!t) return null;
+    cam.position.set(t.x + 5.5, t.y + 2.6, t.z + 4.5);
+    cam.lookAt(t.x, t.y + 0.8, t.z);
+    cam.updateMatrixWorld();
+    g.R.draw(g.scene, cam);
+    return g.R.gl.domElement.toDataURL('image/png');
+  }, kind).catch((e) => (console.log(n, String(e)), null));
+  if (url) (await import('node:fs')).writeFileSync(join(dir, n + '.png'), Buffer.from(url.split(',')[1], 'base64'));
+  else console.log(n, 'nicht gefunden');
+}
 await browser.close();
 server.close();

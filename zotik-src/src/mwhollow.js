@@ -30,7 +30,10 @@ export const HOLLOW = { n: 36, id: 'sleepyhollow', link: 9, name: 'Das Schlafend
   chests: [[-20, -8], [26, -34], [-62, -14], [62, -6], [-24, -56], [18, -58], [-34, -98], [-76, -96], [34, -106], [70, -96], [-28, -122], [69, -53], [-85, -57]],
   pots: [[-30, -12], [14, -14], [-40, -30], [42, -10], [-14, -70], [30, -66], [-48, -100], [24, -96], [44, -106], [-68, -80], [60, -62]],
   foes: { a: ['kuerbis', 'Kürbisspuk', 0xe0701a], b: ['irrlicht', 'Irrlicht', 0x70ffc8], c: ['scheuche', 'Strohwächter', 0xc8a850], d: ['nachteule', 'Nachteule', 0x8a7a9a],
-    x: ['kopflos', 'Der Kopflose Reiter', 0x1a1a26, 'Der Reiter ohne Kopf', 'Mein Kopf … wo ist mein Kopf?'] },
+    x: ['kopflos', 'Der Kopflose Reiter', 0x1a1a26, 'Der Reiter ohne Kopf', 'Der Kürbis am Sattel flammt auf!',
+      /* Endboss: Angriffsfolge – Sturmritte, Glutspur, Geisterritt, Kürbisfeuer, Verstärkung aus dem Riss, Funkenregen (ab 50 % schneller, mit Kürbisspuken) */
+      ['tri', 'wave', 'blink', 'rain', 'summon', 'nova'],
+      { tri: 'setzt zu drei Sturmritten an', wave: 'schickt eine Glutspur über den Hohlweg', blink: 'reitet als Schatten hinter dich', rain: 'wirft brennende Kürbisse', summon: 'ruft Kürbisspuke aus dem Riss', nova: 'sprüht einen Funkenregen' }] },
   guest: { id: 'g_brom', name: 'Brom Bones', em: '🎃', css: '#c8602a', col: 0xe0701a, atk: 12, rng: 2.4, cd: 1, melee: 1, v: { g: 'm', cloth: 0x8a3a1a, cloth2: 0x3a2a1a, hair: 0x4a2a14, skin: 0xe8b890, wide: 1.3, sc: 1.08 },
     join: [L('Brom Bones', 'He, Fremde! Brom Bones, der stärkste Kerl im ganzen Tal – sagen die Leute, und ich widerspreche nicht. Ihr kommt wegen der Spukerei?'), L('Brom Bones', 'Den Kopflosen Reiter habe ich selbst schon gespielt, mit Laken und Kürbis, um dem Schulmeister einen Schrecken einzujagen. Jetzt spielt mir jemand den Reiter nach, und das ist gar nicht komisch.'), L('Zotik', 'Dann komm mit. Wer die Maske kennt, erkennt auch das Gesicht dahinter.')] },
   npcs: [

@@ -3,7 +3,9 @@ import * as THREE from 'three';
 import { BUS_HEIGHT, MAP_SIZE } from '../../../shared/src/constants';
 import { AMMO_COLORS, DropKind, RARITY_COLORS } from '../../../shared/src/items';
 import type { GroundItem } from '../../../shared/src/match';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { merge, tint } from './models';
+import { buggyModel } from './cars';
 import { weaponGeometry, weaponMaterial } from './weapons';
 
 // ---------- Partikel ----------
@@ -246,39 +248,83 @@ export class StormWall {
 
 export function makeAirship(): THREE.Group {
   const g = new THREE.Group();
-  const hull = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), new THREE.MeshLambertMaterial({ color: 0x7a6ad8 }));
-  hull.scale.set(9, 6, 26);
-  g.add(hull);
-  const band = new THREE.Mesh(new THREE.TorusGeometry(9.1, 0.5, 6, 32), new THREE.MeshLambertMaterial({ color: 0x3ff2ff, emissive: 0x1aa6c9 }));
-  band.scale.set(1, 0.66, 1);
-  band.rotation.y = Math.PI / 2;
-  g.add(band);
-  const gond = new THREE.Mesh(new THREE.BoxGeometry(5, 3, 12), new THREE.MeshLambertMaterial({ color: 0xf2e9ff }));
-  gond.position.y = -7;
-  g.add(gond);
-  const win = new THREE.Mesh(new THREE.BoxGeometry(5.1, 1, 10), new THREE.MeshLambertMaterial({ color: 0xffb02e, emissive: 0x7a4a00 }));
-  win.position.y = -6.6;
-  g.add(win);
-  for (const [x, y, rz] of [
-    [0, 5.5, 0],
-    [5.5, 0, Math.PI / 2],
-    [-5.5, 0, Math.PI / 2],
-  ] as const) {
-    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5, 6), new THREE.MeshLambertMaterial({ color: 0xb64bff }));
-    fin.position.set(x, y, 22);
-    fin.rotation.z = rz;
-    g.add(fin);
+  const std = (color: number, o: Partial<THREE.MeshStandardMaterialParameters> = {}): THREE.MeshStandardMaterial =>
+    new THREE.MeshStandardMaterial({ color, roughness: 0.4, metalness: 0.2, ...o });
+  const add = (m: THREE.Mesh, x = 0, y = 0, z = 0): THREE.Mesh => {
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    g.add(m);
+    return m;
+  };
+  // Hülle: glatter Rotationskörper (Spitze vorn bei −z), Länge 54 m
+  const prof: THREE.Vector2[] = [];
+  for (let i = 0; i <= 32; i++) {
+    const t = i / 32;
+    const r = Math.pow(Math.sin(Math.PI * t), 0.62) * (1 - 0.28 * t * t);
+    prof.push(new THREE.Vector2(Math.max(0.001, r * 9.2), (t - 0.5) * 54));
   }
-  for (const zz of [-14, 0, 14]) {
-    const stripe = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 6, 32), new THREE.MeshLambertMaterial({ color: 0xffb02e, emissive: 0x6a4000 }));
-    const k = Math.sqrt(1 - (zz / 26) ** 2);
-    stripe.scale.set(9.05 * k, 6.05 * k, 1);
-    stripe.position.z = zz;
-    g.add(stripe);
+  const hullGeo = new THREE.LatheGeometry(prof, 48).rotateX(-Math.PI / 2);
+  hullGeo.scale(1, 0.82, 1);
+  const hullMat = std(0xf4f6fb, { roughness: 0.32, metalness: 0.15 });
+  add(new THREE.Mesh(hullGeo, hullMat));
+  // farbige Bahnen und Leuchtbänder
+  const ring = (z: number, w: number, mat: THREE.Material): void => {
+    const k = Math.pow(Math.sin(Math.PI * (z / 54 + 0.5)), 0.62) * (1 - 0.28 * (z / 54 + 0.5) ** 2);
+    const m = new THREE.Mesh(new THREE.TorusGeometry(9.2 * k + 0.05, w, 10, 64), mat);
+    m.scale.set(1, 0.82, 1);
+    add(m, 0, 0, z);
+  };
+  const glow = new THREE.MeshStandardMaterial({ color: 0x3ff2ff, emissive: 0x3ff2ff, emissiveIntensity: 2.2, roughness: 0.3 });
+  const violet = std(0x6a3cff, { roughness: 0.25, metalness: 0.4 });
+  for (const z of [-17, -5, 7]) ring(z, 0.22, glow);
+  for (const z of [-11, 1, 13]) ring(z, 0.55, violet);
+  // Gondel mit Fensterband
+  const gond = add(new THREE.Mesh(new RoundedBoxGeometry(6, 3.4, 16, 4, 1.2), std(0x23263a, { roughness: 0.35, metalness: 0.55 })), 0, -8.4, -2);
+  gond.receiveShadow = true;
+  add(new THREE.Mesh(new RoundedBoxGeometry(6.15, 1.1, 13.5, 3, 0.45), new THREE.MeshStandardMaterial({ color: 0xffc46b, emissive: 0xffa630, emissiveIntensity: 1.6 })), 0, -7.9, -2.4);
+  add(new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.16, 15.6), glow), 0, -10, -2);
+  for (const x of [-2, 2]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.2, 8), std(0x9aa3b8, { metalness: 0.8, roughness: 0.25 })), x, -5.8, -2);
+  // Leitwerk: vier gepfeilte Flossen
+  const fin = new THREE.Shape();
+  fin.moveTo(0, 0);
+  fin.lineTo(7.5, 0);
+  fin.lineTo(9.5, 6.5);
+  fin.lineTo(6.5, 6.5);
+  fin.closePath();
+  const finGeo = new THREE.ExtrudeGeometry(fin, { depth: 0.4, bevelEnabled: true, bevelSize: 0.15, bevelThickness: 0.15, bevelSegments: 2 });
+  finGeo.translate(0, 0, -0.2).rotateY(-Math.PI / 2);
+  const finMat = std(0x6a3cff, { roughness: 0.3, metalness: 0.35 });
+  for (let i = 0; i < 4; i++) {
+    const f = new THREE.Mesh(finGeo, finMat);
+    const piv = new THREE.Group();
+    piv.rotation.z = (i * Math.PI) / 2 + Math.PI / 4;
+    f.position.set(0, 3.2, 17);
+    f.castShadow = true;
+    piv.add(f);
+    g.add(piv);
   }
-  const prop = new THREE.Mesh(new THREE.BoxGeometry(8, 0.5, 0.4), new THREE.MeshLambertMaterial({ color: 0x222233 }));
-  prop.position.set(0, 0, 27);
+  // Triebwerksgondeln seitlich mit Rotorscheiben
+  const podGeo = new THREE.CapsuleGeometry(0.9, 3.2, 6, 16).rotateX(Math.PI / 2);
+  const podMat = std(0xdfe4ee, { metalness: 0.6, roughness: 0.25 });
+  const disc = new THREE.MeshBasicMaterial({ color: 0xcfefff, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
+  for (const x of [-7.6, 7.6]) {
+    add(new THREE.Mesh(podGeo, podMat), x, -5.2, 4);
+    add(new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x) - 4, 0.35, 1.2), podMat), x / 2 + Math.sign(x) * 1.5, -5.2, 4);
+    add(new THREE.Mesh(new THREE.CircleGeometry(2.2, 32), disc), x, -5.2, 6.6);
+    add(new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.12, 8, 24), glow), x, -5.2, 2.1);
+  }
+  // Heckpropeller (dreht sich im Spiel)
+  const prop = new THREE.Group();
   prop.name = 'prop';
+  prop.position.set(0, 0, 27.4);
+  const bladeMat = std(0x23263a, { metalness: 0.6, roughness: 0.3 });
+  for (let i = 0; i < 3; i++) {
+    const bl = new THREE.Mesh(new RoundedBoxGeometry(0.8, 4.6, 0.25, 2, 0.12), bladeMat);
+    bl.geometry.translate(0, 2.4, 0);
+    bl.rotation.z = (i * Math.PI * 2) / 3;
+    prop.add(bl);
+  }
+  prop.add(new THREE.Mesh(new THREE.SphereGeometry(0.7, 16, 12), podMat));
   g.add(prop);
   g.position.y = BUS_HEIGHT + 6;
   return g;
@@ -367,6 +413,8 @@ export class ItemViews {
 // ---------- Fahrzeug „Rift-Buggy“ ----------
 
 export function makeBuggy(): THREE.Group {
+  const real = buggyModel();
+  if (real) return real;
   const g = new THREE.Group();
   const body = new THREE.Mesh(
     merge([
