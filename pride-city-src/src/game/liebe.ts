@@ -6,6 +6,7 @@ import { Quaternion, Vector3, Matrix, PointLight, Color3, TransformNode, Standar
 import { Actor, playerLook, type Look } from './Actor';
 import { avatarFor } from './avatars';
 import { music, sfx, moan as moanAt, breath as breathAt, now } from '../engine/Audio';
+import { passion, HOT_S } from './leidenschaft';
 
 const moan = (f: number, d: number, g: number, v: 'a' | 'o' | 'm') => moanAt(now() + .02, f, d, g, v);
 const breath = (d: number, g: number) => breathAt(now() + .02, d, g);
@@ -45,10 +46,10 @@ export function unpose() {
 }
 /** Weltmatrizen der ganzen Kette von oben nach unten neu rechnen (Animation hat gerade die lokalen Werte gesetzt) */
 function fresh(n: TransformNode) { const chain: TransformNode[] = []; for (let x: TransformNode | null = n; x; x = x.parent as TransformNode | null) chain.push(x); for (let i = chain.length - 1; i >= 0; i--) chain[i].computeWorldMatrix(true); }
-const W = (n: TransformNode | undefined) => { if (n) fresh(n); return n ? n.getAbsolutePosition().clone() : new Vector3(); };
+export const W = (n: TransformNode | undefined) => { if (n) fresh(n); return n ? n.getAbsolutePosition().clone() : new Vector3(); };
 /** Zwei-Knochen-IK (Oberarm, Unterarm): Ellbogen so legen, dass die Hand genau am Ziel liegt; pole = Richtung, in die
     der Ellbogen ausweicht (nach außen und unten). Vorher lief der Arm nur grob Richtung Ziel und ging durch den Körper. */
-function ik2(sh: TransformNode, el: TransformNode, ha: TransformNode, target: Vector3, pole: Vector3, w: number) {
+export function ik2(sh: TransformNode, el: TransformNode, ha: TransformNode, target: Vector3, pole: Vector3, w: number) {
   const S = W(sh), E = W(el), H = W(ha), l1 = Vector3.Distance(S, E), l2 = Vector3.Distance(E, H);
   const d = target.subtract(S), dist = Math.min(Math.max(d.length(), .05), (l1 + l2) * .995), dir = d.normalize();
   const a = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
@@ -178,11 +179,14 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
   if (mode === 'set') props.push(...setProps(sc));
   // Decke für die Bettszene (weich gewellt, liegt über beiden bis zur Brust)
   const sheet = blanket(sc); sheet.setEnabled(false); props.push(sheet);
+  // 18+: längerer Ablauf im Bett mit Stellungswechseln (leidenschaft.ts); ohne 18+ bleibt es bei Decke und Abblende
+  const hot = !!h.adult?.(), BED = 17.6, SH = hot ? HOT_S - 5 : 0, HE = BED + (hot ? HOT_S : 0);
+  const sheetHi = blanket(sc, 1.7, [-.06, .06], -3.14); sheetHi.setEnabled(false); props.push(sheetHi);
   music('lounge');
   // Breitbild-Balken und Untertitel; Sextape: Handy-Rahmen mit REC; Dreh: REC, Klappe und Regie-Zeilen
   const bars = document.createElement('div'); bars.className = 'cine' + (mode === 'tape' ? ' tape' : mode === 'set' ? ' set' : '');
   const title = (opts.title || `💜 ${name} und du`).replace(/</g, '');
-  bars.innerHTML = `<i></i><i></i><p>${title}</p>${mode !== 'love' ? '<b class="rec">● REC <span>00:00</span></b>' : ''}${mode === 'set' ? '<em class="dir"></em><div class="slate">🎬 SZENE 1 · TAKE 1</div>' : ''}<button type="button">Überspringen ›</button>`;
+  bars.innerHTML = `<i></i><i></i><p>${title}</p>${mode !== 'love' ? '<b class="rec">● REC <span>00:00</span></b>' : ''}${mode === 'set' ? '<em class="dir"></em><div class="slate">🎬 SZENE 1 · TAKE 1</div>' : ''}${hot ? '<em class="hotcap"></em>' : ''}<button type="button">Überspringen ›</button>`;
   document.body.appendChild(bars);
   const recT = bars.querySelector('.rec span') as HTMLElement | null, dirEl = bars.querySelector('.dir') as HTMLElement | null;
   const far = pr ? 1.5 : 1;   // hochkant weiter weg, damit beide ins Bild passen
@@ -195,13 +199,16 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
     { t: 17.6, d: 5, from: V(-1.5, 1.8, -.85 + .3 * far), to: V(-1.85, 1.65, -1.2 + .2 * far), look: V(-3.12, .8, -2.4) },   // Bett: schräg von oben
     { t: 22.6, d: 2.6, from: V(-1.85, 1.65, -1.2 + .2 * far), to: V(-2.0, 1.85, -1.2 + .2 * far), look: V(-3.1, .75, -2.4), look2: V(-1.4, 1.6, -3.4) },
   ];
-  const END = 25.2;
+  const END = 25.2;   // in Zeit Tb: mit 18+ verschiebt sich alles nach dem Bett um SH
   let T = 0, fired = 0, ended = false, ew = 0, kw = 0, nk = 0, hold: Hold = 'waist', lying = false;
   const cue = (at: number, fn: () => void) => { if (T >= at && fired < at) fn(); };
   const blink = document.createElement('div'); blink.className = 'cineBlack';
   const [vMe, vYou] = [me.avatar.g === 'f' ? 215 : 120, (second || first).avatar.g === 'f' ? 230 : 130];
+  const ctl = hot ? passion({ me, you: () => partner, cam: h.camera, rim, far, vibe, voices: [vMe, vYou], name, sheet, sheetHi, cap: bars.querySelector('.hotcap'), shake: mode === 'tape' || vibe === 'wild' }) : null;
+  const inHot = () => !!ctl && T >= BED && T < HE;
   const finish = () => {
     if (ended) return; ended = true;
+    ctl?.done();
     sc.onAfterAnimationsObservable.remove(obs); unpose(); embrace(me, partner, 0, 0); embrace(partner, me, 0, 0); unpose();
     h.cine = null; bars.remove(); blink.remove();
     for (const [l, i] of saved) l.intensity = i; sc.environmentIntensity = env;
@@ -217,6 +224,7 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
   // Knochen-Posen nach der Animation, jedes Bild
   const obs = sc.onAfterAnimationsObservable.add(() => {
     unpose();
+    if (inHot()) { ctl!.pose(); return; }
     if (ew <= 0 && kw <= 0 && nk <= 0) return;
     const slide = .5 + .5 * Math.sin(T * 1.3);
     if (hold === 'side' || lying) { embrace(me, partner, lying ? 0 : ew, kw, lying ? 'none' : 'side'); embrace(partner, me, 0, lying && vibe === 'loeffel' ? 0 : kw * .9, 'none'); return; }
@@ -233,7 +241,8 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
     if (ended) return;
     const last = T; T += dt; fired = last;
     me.update(dt); if (!existing) { first.update(dt); second?.update(dt); }
-    if (recT) { const sec = Math.floor(T); recT.textContent = `00:${String(sec).padStart(2, '0')}`; }
+    if (recT) { const sec = Math.floor(T); recT.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+    const Tb = hot && T >= HE ? T - SH : T;   // Zeit der Schlussszene (Schwenk zum Fenster)
     for (const [at, t] of opts.lines || []) cue(at, () => dir(t));
     // Ablauf
     cue(.6, () => { if (mode === 'set') { sfx('slap'); bars.querySelector('.slate')?.classList.add('off'); } });
@@ -262,6 +271,7 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
       else if (vibe === 'oben') { lie(me, -3.3, -.35); lie(partner, -3.0, 1.05); partner.root.position.y = .8; }   // halb über dir
       else { lie(me, -3.42, -.55); lie(partner, -2.86, .55); }
     });
+    if (!hot) {
     cue(18.4, () => sfx('sheets'));
     cue(19.2, () => moan(vYou, .8, .07 * loud, 'a'));
     if (vibe === 'wild') { cue(19.7, () => { sfx('sheets'); moan(vMe, .5, .08, 'a'); }); cue(20.8, () => moan(vYou, .6, .09, 'o')); cue(21.7, () => { sfx('heart'); moan(vYou * 1.04, .7, .1, 'a'); }); }
@@ -269,17 +279,19 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
     cue(20.3, () => { sfx('kiss'); breath(.7, .07); });
     cue(21.2, () => moan(vMe, .8, .07 * loud, 'o'));
     cue(22.2, () => sfx('heart'));
+    }
+    if (inHot()) ctl!.step(T - BED, dt);
     // Annäherung und Posen
     const near = ease((T - 4.2) / 1.4);
     if (T < 14) { Vector3.LerpToRef(P0, P1, near, me.root.position); Vector3.LerpToRef(Q0, Q1, near, partner.root.position); }
     ew = T < 4.6 ? 0 : T < 14 ? ease((T - 4.6) / 1.3) : T < 17.6 ? ease((T - 14.2) / 1) : 0;
-    kw = T < 5.4 ? 0 : T < 8.6 ? ease((T - 5.4) / .9) : T < 10.2 ? .35 : T < 11.2 ? ease((T - 10.2) / .6) : T < 12.6 ? 1 - ease((T - 11.2) / .4) : T < 14 ? ease((T - 12.6) / .5) : T < 15.6 ? ease((T - 14.4) / 1) : T < 17.6 ? 1 : T < 22.4 ? ease((T - 18) / 1) : 1 - ease((T - 22.4) / 1);
+    kw = T < 5.4 ? 0 : T < 8.6 ? ease((T - 5.4) / .9) : T < 10.2 ? .35 : T < 11.2 ? ease((T - 10.2) / .6) : T < 12.6 ? 1 - ease((T - 11.2) / .4) : T < 14 ? ease((T - 12.6) / .5) : T < 15.6 ? ease((T - 14.4) / 1) : T < 17.6 ? 1 : inHot() ? ctl!.kiss : Tb < 22.4 ? ease((Tb - 18) / 1) : 1 - ease((Tb - 22.4) / 1);
     nk = T >= 11.2 && T < 12.8 ? Math.min(ease((T - 11.2) / .5), 1 - ease((T - 12.4) / .4)) : 0;
     candle.intensity = 5.5 + Math.sin(T * 9) * .5 + Math.sin(T * 23) * .3;
-    if (T > 22.6) { const f = ease((T - 22.6) / 2.4); candle.intensity *= 1 - f * .8; rim.intensity = 4 * (1 - f); }
+    if (Tb > 22.6) { const f = ease((Tb - 22.6) / 2.4); candle.intensity *= 1 - f * .8; rim.intensity = 4 * (1 - f); }
     // Kamera (Sextape: leicht wackelnd aus der Hand)
-    const s = shots.filter((x) => T >= x.t).pop()!, u = ease((T - s.t) / s.d);
-    if (s.t === 8.8) {
+    const s = shots.filter((x) => Tb >= x.t).pop()!, u = ease((Tb - s.t) / s.d);
+    if (inHot()) { /* Kamera führt leidenschaft.ts */ } else if (s.t === 8.8) {
       const a = .75 - u * 1.25, r = 1.25 * far;
       h.camera.position.set(-3.1 + Math.sin(a) * r, 1.5 + u * .1, -.15 + Math.cos(a) * r);
       h.camera.setTarget(s.look);
@@ -287,9 +299,9 @@ export async function loveScene(h: CineHost, look: Look, name: string, done: () 
       Vector3.LerpToRef(s.from, s.to, u, h.camera.position);
       if (s.look2) { Vector3.LerpToRef(s.look, s.look2, u, tmp); h.camera.setTarget(tmp); } else h.camera.setTarget(s.look);
     }
-    if (vibe === 'wild' && T > 17.6) { h.camera.position.x += Math.sin(T * 5.3) * .015; h.camera.position.y += Math.sin(T * 7.1) * .01; }
-    if (mode === 'tape') { h.camera.position.x += Math.sin(T * 2.3) * .025; h.camera.position.y += Math.sin(T * 3.1) * .018; }
-    if (T >= END) finish();
+    if (vibe === 'wild' && T > 17.6 && !inHot()) { h.camera.position.x += Math.sin(T * 5.3) * .015; h.camera.position.y += Math.sin(T * 7.1) * .01; }
+    if (mode === 'tape' && !inHot()) { h.camera.position.x += Math.sin(T * 2.3) * .025; h.camera.position.y += Math.sin(T * 3.1) * .018; }
+    if (T >= END + SH) finish();
   };
   return finish;
 }

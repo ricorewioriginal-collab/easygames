@@ -190,9 +190,15 @@ export function breath(t: number, d: number, g: number, f = 1400) {
   s.connect(fl); fl.connect(v); v.connect(sfxBus); s.start(t);
 }
 /** Bettgestell knarzt einmal */
-function creak(t: number, g: number) {
+export function creak(t: number, g: number) {
   if (!ctx) return;
   tone(46 + Math.random() * 2, t, .16, 'sawtooth', g, sfxBus, 2); noise(t, .1, g * .8, sfxBus, 0, 700);
+}
+
+/** Haut auf Haut: kurzer, weicher Klatsch (tief gefiltert), für den Takt der Liebesszene */
+export function skin(t: number, g: number) {
+  if (!ctx) return;
+  noise(t, .045, g, sfxBus, 0, 1100); noise(t + .01, .03, g * .45, sfxBus, 0, 2400);
 }
 
 /** Angedeutete Nacht hinter der Abblende: Küsse, Atmen, Stöhnen zweier Stimmen mit steigendem Tempo,
