@@ -167,8 +167,8 @@ export class Townhouses {
       // Walmdach: vier geneigte Ziegelflächen, die sich zur Mitte hin überlappen
       const a = .6, run = W / 2 + .3, len = run / Math.cos(a), y = H + .3 + Math.tan(a) * run / 2;
       for (const e of [-1, 1]) {
-        put(this.tiles, 0, y, e * run / 2, W + .6, .16, len, null, e * a);
-        const [px, pz] = at(e * run / 2, 0); this.tiles.box(px, y, pz, len, .16, W + .6, { rot: [0, yaw, -e * a], roof: null });
+        put(this.tiles, 0, y, e * run / 2, W + .6, .16, len, undefined, e * a);
+        const [px, pz] = at(e * run / 2, 0); this.tiles.box(px, y, pz, len, .16, W + .6, { rot: [0, yaw, -e * a] });
       }
     } else if (rr(27) < .7) put(this.trim, (rr(5) - .5) * 4, H + .75, (rr(13) - .5) * 4, 1.6, 1, 1.1);
     const r = { x, z, hx: W / 2 - .1, hz: W / 2 - .1 };

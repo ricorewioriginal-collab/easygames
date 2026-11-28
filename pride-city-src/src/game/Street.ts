@@ -20,6 +20,7 @@ import { toast } from '../ui/ui';
 import { phaseAt } from './leben';
 import { Pet3D } from './pet3d';
 import { walkable } from './World';
+import { quarterAt, type Quarter } from './area';
 import type { PBRMaterial, Scene } from '../engine/bjs';
 
 export type StreetKind = 'walker' | 'police' | 'fire' | 'worker' | 'curb' | 'medic' | 'security' | 'chef' | 'courier' | 'szene';
@@ -36,6 +37,13 @@ const LINES: Record<Exclude<StreetKind, 'worker' | 'curb' | 'szene'>, string[]> 
   security: ['Heute Abend ist Glitzer-Dresscode. Du siehst schon gut aus.', 'Respekt rein, Stress raus – so läuft das hier.', 'Wenn dir drinnen jemand dumm kommt, sag Bescheid. Wir kümmern uns.', 'Die Schlange geht schnell, versprochen.'],
   chef: ['Heute gibt es Regenbogen-Bowls. Probier mal!', 'Mo hat mich mit dem Kuchen erwischt. Psst.', 'Kochen ist Liebe, die man essen kann.', 'Frische Brezeln? Der Späti hat welche. Ich mache lieber Torte.'],
   courier: ['Sorry, eilig! Drei Pakete bis zum Hafen.', 'Wenn das Handy klingelt: Aufträge gibt es überall in der Stadt.', 'Mit dem Auto geht es schneller – aber ich liebe mein Rad.', 'Kennst du die Abkürzung über den Platz?'],
+};
+/** Sprüche je Viertel der Innenstadt (area.ts quarterAt) */
+const QUARTER_LINES: Record<Quarter, string[]> = {
+  altstadt: ['In der Altstadt kennt jede*r jede*n. Und jede Katze auch.', 'Die Fensterläden hat meine Frau grün gestrichen. Die Nachbarn waren entsetzt, jetzt machen es alle nach.', 'Hörst du die Glocke? Die läutet seit dreihundert Jahren, seit zehn Jahren auch zur Pride.', 'Hier gibt es noch echte Bäckereien. Und echten Tratsch.'],
+  kiez: ['Im Neonkiez schläft keiner vor vier. Ich auch nicht.', 'Spürst du den Bass? Der kommt aus dem Prisma, zwei Straßen weiter.', 'Backstein, Neon, Kopfsteinpflaster. Hier bin ich zu Hause.', 'Die Schlange vor dem Club ist der beste Ort, um Leute kennenzulernen.'],
+  boulevard: ['Am Palmenboulevard ist immer ein bisschen Urlaub.', 'Pastellhäuser, Palmen und Rollschuhe. Mehr braucht der Mensch nicht.', 'Hörst du die Straßenmusik? Der spielt jeden Abend am Park.', 'Ich wohne hier im rosa Haus. Nein, das andere rosa Haus.'],
+  innen: ['Im Regenbogenviertel hängt an jedem Haus eine Fahne. Mindestens.', 'Rund um die Plaza ist immer was los.', 'Hier hat alles angefangen: die erste Pride, die erste Bar, mein erster Kuss.', 'Bunter wird es nicht. Und das ist gut so.'],
 };
 const WALKERS = ['Male_Adult_02', 'Female_Adult_03', 'Male_Adult_06', 'Female_Adult_07', 'Male_Adult_09', 'Female_Adult_01', 'Male_Adult_10', 'Female_Adult_05', 'Male_Adult_04', 'Female_Adult_09', 'Business_Male_01', 'Female_Adult_10'];
 const NAMES = ['Passant', 'Passantin', 'Spaziergänger', 'Spaziergängerin', 'Nachbar', 'Nachbarin', 'Tourist', 'Touristin', 'Nachbar', 'Studentin', 'Geschäftsmann', 'Nachbarin'];
@@ -59,6 +67,10 @@ const SCENE: Array<[string, string, number, number, number, Anim]> = [
   ['Male_Adult_03', 'crop', 5.5, 17.5, -1.6, 'dance1'], ['Male_Adult_07', 'regenbogen', 6, 18.9, -2.4, 'dance2'],
   ['Female_Adult_03', 'lesbisch', -5.6, 14, 1.6, 'talk'], ['Female_Adult_08', 'trans', -5.9, 15.2, 2.3, 'drink'],
   ['Female_Adult_06', 'pan', -5.6, -11, 1.6, 'phone'], ['Male_Adult_02', 'progress', 24.4, 5.6, 0, 'cheer'], ['Female_Adult_10', 'enby', -24.5, -5.6, 3.1, 'dance2'],
+  // Leute der Viertel: Nachbarinnen in der Altstadt, Clubvolk im Neonkiez, Tanz am Palmenboulevard
+  ['Female_Adult_06', '', -16, -24.5, 1.6, 'talk'], ['Male_Adult_05', 'lederjacke', -14.8, -24.5, -1.6, 'talk'],
+  ['Female_Party_01', 'glitzer', 24.5, -16, -1.6, 'dance3'], ['Sports_Male_01', 'crop', 24.5, -17.4, -1.6, 'dance1'],
+  ['Male_Adult_07', 'regenbogen', 16, 24.5, 0, 'dance2'], ['Female_Adult_02', 'pink', 17.3, 24.5, 0, 'dance1'],
   ['Male_Adult_04', 'lederjacke', 128.6, 37.4, -1.6, 'talk'], ['Female_Party_02', 'glitzer', 128.9, 40.6, -2, 'dance3'], ['Male_Adult_10', 'pink', 127.4, 10.5, 1.2, 'talk'],
 ];
 
@@ -422,7 +434,12 @@ export class Street {
     for (const n of this.people) { if (!n.a.root.visible) continue; const d = Vector3.Distance(n.a.root.position, p); if (d < bd) { bd = d; best = n; } }
     return best;
   }
-  line(n: StreetNpc, day: number) { if (n.kind === 'szene' && SZENE[n.id!]) return szeneLine(SZENE[n.id!], false, day + Math.floor(this.t / 20)); const pool = LINES[n.kind as Exclude<StreetKind, 'worker' | 'curb' | 'szene'>] || LINES.walker; return pool[(day + n.name.length + Math.floor(this.t / 20)) % pool.length]; }
+  line(n: StreetNpc, day: number) {
+    if (n.kind === 'szene' && SZENE[n.id!]) return szeneLine(SZENE[n.id!], false, day + Math.floor(this.t / 20));
+    // Passant*innen erzählen oft etwas über ihr Viertel
+    const p = n.a.root.position, ql = n.kind === 'walker' && Math.abs(p.x) < 62 && Math.abs(p.z) < 62 ? QUARTER_LINES[quarterAt(p.x, p.z)] : undefined, k = day + n.name.length + Math.floor(this.t / 20);
+    if (ql && k % 2 === 0) return ql[(k >> 1) % ql.length];
+    const pool = LINES[n.kind as Exclude<StreetKind, 'worker' | 'curb' | 'szene'>] || LINES.walker; return pool[(day + n.name.length + Math.floor(this.t / 20)) % pool.length]; }
   nearCar(p: Vector3, r = 3.2) { return this.parked.find((c) => Vector3.Distance(c.o.position, p) < r) || null; }
   /** Auto im Verkehr in Reichweite (hält an, wenn du davorstehst): lässt sich ausleihen. Streife und Löschzug bleiben im Dienst. */
   nearTraffic(p: Vector3, r = 5.5) { return this.world.cars.find((c) => !c.off && c.kind !== 'truck' && c.kind !== 'car_police' && Vector3.Distance(c.o.position, p) < r) || null; }

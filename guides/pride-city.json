@@ -640,6 +640,25 @@
         "Gastgeber ist Hutmacher Henri, der trägt, was er will. Alice, das Weiße Kaninchen und der Märzhase (ein Paar), Miss Grinsekatz und die Herzkönigin, die heimlich Lila trägt, wohnen dort.",
         "Stellen: Tee beim Nicht-Geburtstag, vom Riesenpilz knabbern, auf dem Schachbrett ziehen, Rosen bunt anmalen. Auftrag auf Zeit: Teekannen-Kurier."
       ]
+    },
+    {
+      "t": "🧜 Perlenbucht (Märchen-Insel)",
+      "list": [
+        "Westlich vom Wunderland, über dessen Brücke, liegt die Perlenbucht, frei nach Hans Christian Andersens gemeinfreiem Märchen „Die kleine Meerjungfrau“ (1837).",
+        "Dort stehen das Korallenschloss mit Bernsteinfenstern und Muscheldächern, der Seetangwald, die Grotte der Meerhexe, der Muschelthron, das Prinzenschiff am Strand und ein bunter Hafen. Über der Bucht schweben leuchtende Quallen.",
+        "Gastgeberin ist Meerjungfrau Liv, die hier ihre Stimme behält und Prinzessin Helena liebt. Prinz Frederik hat sein Coming-out, Meerhexe Saga gibt Stimmtraining, Hans der Dichter und Großmutter Ingrid mit ihren zwölf Austern sind auch da.",
+        "Stellen: Muscheln suchen, Stimmtraining bei der Meerhexe, barfuß am Strand tanzen, auf dem Muschelthron sitzen. Auftrag auf Zeit: Muschelpost."
+      ]
+    },
+    {
+      "t": "🏙️ Die Viertel der Innenstadt",
+      "list": [
+        "Altstadt: Altbauten mit Fensterläden, Stuck und Ziegeldächern, Linden. Ruhiger Verkehr, mehr Vogelgezwitscher, tagsüber läutet die Kirchenglocke.",
+        "Neonkiez: hohe, dunkle Backsteinbauten rund um Club Prisma. Lauter Verkehr, nachts Stimmengewirr und dumpfer Clubbass, Clubvolk tanzt an der Ecke.",
+        "Palmenboulevard: Art déco in Pastell, Palmen bis zum Regenbogenpark, Straßenmusik und tanzende Paare.",
+        "Regenbogenviertel: kräftige Farben rund um die Pride Plaza.",
+        "Passant*innen erzählen oft etwas über ihr Viertel. Beim Wechsel blendet unten ein Ortsschild ein."
+      ]
     }
   ],
   "ratgeber": [
@@ -1124,6 +1143,14 @@
         "1. Hutmacher Henri auf dem Platz ansprechen: acht bunte Hüte finden (Rosengarten, Riesenpilze, Schachbrett, einige in der Luft: Flitzer am Brückentor nehmen).",
         "2. Mit dem Flitzer durch alle Ringe über der Stadt fliegen.",
         "3. Alle zur Nicht-Geburtstags-Teeparty einladen, auch die Herzkönigin, dann zurück zu Henri: Finale und Lohn."
+      ]
+    },
+    {
+      "t": "🧜 Perlenbucht komplett",
+      "p": [
+        "1. Meerjungfrau Liv auf dem Platz ansprechen: acht Perlen finden (Strand, Seetangwald, Grotte, Wrack, einige in der Luft: Flitzer am Brückentor nehmen).",
+        "2. Mit dem Flitzer durch alle Ringe über dem Hafen fliegen.",
+        "3. Alle zum Lichterfest einladen, auch Meerhexe Saga, dann zurück zu Liv: Finale und Lohn."
       ]
     }
   ],
