@@ -782,6 +782,7 @@ export class CityScene implements GameScene {
       let ppl = 0, dogs = 0; for (const n of this.street.people) { if (!n.a.root.visible) continue; const d = Vector3.DistanceSquared(n.a.root.position, p); if (d < 400) { ppl++; if (n.dog) dogs++; } }
       a.people = ppl; a.dogs = dogs; a.night = this.world.night > .5; a.rain = this.weather.rain > .2;
       a.inCar = !!this.drive && !this.drive.def.ride && !this.drive.def.toy; a.high = !!this.drive?.def.fly && this.alt > 8;
+      a.quarter = Math.abs(p.x) < 62 && Math.abs(p.z) < 62 ? areaAt(p.x, p.z).id : '';
       ambience(ambLevels(a));
     }
     if ((this.ambFxT -= dt) <= 0) { const n = nextFx(this.around, Math.random(), Math.random()); this.ambFxT = n.wait; if (n.fx) ambFx(n.fx[0], n.fx[1]); }

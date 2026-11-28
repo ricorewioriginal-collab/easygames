@@ -473,7 +473,7 @@ export function ambience(l: AmbLevels | null) {
     const g = v > 0 ? ambLayer(k) : amb.get(k); if (g) g.gain.setTargetAtTime(v, t, .6);
   }
 }
-export type AmbFx = 'bird' | 'cricket' | 'gull' | 'hornfar' | 'sirenfar' | 'dog';
+export type AmbFx = 'bird' | 'cricket' | 'gull' | 'hornfar' | 'sirenfar' | 'dog' | 'bell' | 'bass' | 'steel';
 /** Einzelgeräusch der Stadt, g = Lautstärke 0–1 (Entfernung) */
 export function ambFx(k: AmbFx, g = 1) {
   if (!ctx || !sfxBus) return;
@@ -488,6 +488,9 @@ export function ambFx(k: AmbFx, g = 1) {
     case 'gull': tone(83, t, .28, 'sawtooth', .02 * v, sfxBus, -6); tone(81, t + .32, .22, 'sawtooth', .016 * v, sfxBus, -5); break;
     case 'hornfar': tone(57, t, .35, 'square', .018 * v, sfxBus); tone(61, t, .35, 'square', .012 * v, sfxBus); break;
     case 'sirenfar': for (let i = 0; i < 4; i++) tone(i % 2 ? 76 : 72, t + i * .55, .5, 'sine', .02 * v, sfxBus); break;
+    case 'bell': for (let i = 0; i < 3; i++) { const n = [67, 64, 60][i]; tone(n, t + i * .9, 2.2, 'sine', .03 * v, sfxBus); tone(n + 12, t + i * .9, 1.2, 'sine', .012 * v, sfxBus); tone(n + 19, t + i * .9, .8, 'triangle', .006 * v, sfxBus); } break;
+    case 'bass': for (let i = 0; i < 8; i++) { tone(33, t + i * .48, .2, 'sine', .07 * v, sfxBus, -7); if (i % 2) noise(t + i * .48 + .24, .05, .012 * v, sfxBus, 0, 500); } break;
+    case 'steel': { const m = [72, 76, 79, 76, 74, 77, 81, 79], s = Math.floor(Math.random() * 3); for (let i = 0; i < 6; i++) tone(m[(i + s) % m.length], t + i * .22, .35, 'triangle', .022 * v, sfxBus); break; }
     case 'dog': for (let i = 0; i < 2; i++) { tone(55, t + i * .22, .09, 'sawtooth', .05 * v, sfxBus, -5); noise(t + i * .22, .07, .04 * v, sfxBus, 0, 700); } break;
   }
 }

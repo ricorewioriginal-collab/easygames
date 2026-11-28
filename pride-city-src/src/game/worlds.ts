@@ -619,11 +619,11 @@ export const WORLDS: WorldDef[] = [
       }
       // Rosengarten im Westen: Hecken, Rosen halb weiß, halb schon bunt angemalt, Spielkarten als Gärtner-Wände
       for (let i = 0; i < 18; i++) {
-        const z = -24 + i * 3, x = -38 - (i % 2) * 3.5; if (Math.hypot(x, z) > 48 || !k.free(x, z, 1)) continue;
+        const z = -24 + i * 3, x = -38 - (i % 2) * 3.5; if (Math.hypot(x, z) > 48 || !k.free(x, z, 1) || Math.abs(z) < 4) continue;
         k.ball(1.3, leaf, x, 1, z, 1, .85, 1); k.solid(x, z, 1.2);
         for (let j = 0; j < 5; j++) { const a = j * 1.3 + i; k.ball(.22, k.M(j < 2 ? 0xffffff : RAINBOW[(i + j) % 6], .5), x + Math.sin(a) * 1.1, 1.4 + (j % 2) * .4, z + Math.cos(a) * 1.1); }
       }
-      for (let i = 0; i < 7; i++) { const z = -18 + i * 5, x = -31.5; if (!k.free(x, z, .4)) continue; k.box(.08, 2.4, 1.6, white, x, 1.2, z); k.sign(i % 2 ? '♥' : '♠', i % 2 ? '#ff2a4a' : '#20202a', x + .06, 1.3, z, Math.PI / 2, 1.2); k.solid(x, z, .7); }
+      for (let i = 0; i < 7; i++) { const z = -18 + i * 5, x = -31.5; if (!k.free(x, z, .4) || Math.abs(z) < 4) continue; k.box(.08, 2.4, 1.6, white, x, 1.2, z); k.sign(i % 2 ? '♥' : '♠', i % 2 ? '#ff2a4a' : '#20202a', x + .06, 1.3, z, Math.PI / 2, 1.2); k.solid(x, z, .7); }
       // Teeparty im Südwesten: lange Tafel, Kannen, Tassen, Stühle, Hüte
       const tx = -13, tz = 34;
       k.box(9, .12, 1.8, white, tx, .95, tz); for (const sx of [-4, 4]) for (const sz of [-.7, .7]) k.cyl(.06, .06, .9, k.M(0x6a4a2a, .8), tx + sx, .45, tz + sz, 6);
@@ -651,6 +651,66 @@ export const WORLDS: WorldDef[] = [
       for (let i = 0; i < 26; i++) { const [x, z] = any(k, 36, 49); if (!k.free(x, z, 2) || z < -38 || x < -28) continue; k.cyl(.16, .24, 3, k.M(0x5a3d28, .9), x, 1.5, z, 7); for (const dx of [-.55, .55]) k.ball(1.1, k.M(i % 3 ? 0x3f9f4a : 0xff8fc8, .9), x + dx, 3.9, z); k.cyl(0, 1.45, 1.6, k.M(i % 3 ? 0x3f9f4a : 0xff8fc8, .9), x, 3.2, z, 10).rotation.x = Math.PI; k.solid(x, z, .5); }
     },
   },
+  {
+    /* Frei nach Hans Christian Andersen, „Den lille Havfrue“ (1837), gemeinfrei. Vorlage ist nur das Märchen selbst
+       (Korallenschloss mit Bernsteinfenstern, Großmutter mit zwölf Austern, Meerhexe), nichts aus späteren Verfilmungen. */
+    id: 'meer', name: 'Perlenbucht', icon: '🧜', sub: 'Märchenküste nach Andersens „Die kleine Meerjungfrau“: Korallenschloss, Seetangwald, Meerhexen-Grotte und bunter Hafen',
+    sky: ['#4fa8e8', '#c8f4ff'], ground: 0x9bc77a, water: 0x2fb4c8, light: 0xf0fbff, r: 52, music: 'show',
+    town: { style: 'altbau', tint: [[1.2, 1.05, .7], [1.2, .82, .62], [1.1, .7, .68], [.78, .9, 1.18], [.84, 1.08, .86], [1.15, .95, .85]], plaza: 0xdfe8e4,
+      shops: [['FISCHHALLE PERLE', '#7fd4ff', 'deli'], ['KAFFEEHAUS HAVFRUE', '#ffd9a0', 'cafe'], ['MATROSENKNEIPE', '#ffb347', 'bar'], ['MÄRCHENBUCHLADEN', '#9fe3ff', 'books'], ['MUSCHEL-MODE', '#ff9ad5', 'boutique'], ['KINO TIEFSEE', '#5ce1ff', 'kino'], ['SMØRREBRØD', '#ffd23b', 'diner'], ['KIOSK KORALLE', '#ff7a6a', 'spaeti']] },
+    job: { icon: '🐚', name: 'Muschelpost', text: 'Unter Wasser schreibt man Briefe in Muscheln. Bring die Muschelpost an die Türen, bevor die Flut kommt.' },
+    host: { name: 'Meerjungfrau Liv', rb: 'Female_Adult_08', x: 0, z: 9, yaw: 0, anim: 'idle', color: '#3ddcd0',
+      intro: ['Hallo, du von oben! Ich bin Liv. Im alten Märchen musste die kleine Meerjungfrau ihre Stimme hergeben, um geliebt zu werden. Hier gibt niemand mehr seine Stimme her.', 'Heute Nacht ist das Lichterfest. Meervolk und Landvolk feiern zusammen am Strand, und ich will vor allen sagen, wen ich liebe.', 'Aber der Sturm hat die Perlen aus der Krone meiner Großmutter gerissen und über die ganze Bucht verteilt. Ohne Krone kein Fest, sagt sie.'],
+      ask1: 'Find die acht Perlen. Am Strand, im Seetangwald, bei der Grotte der Meerhexe, am Wrack, und ein paar schweben noch in der Gischt. Dafür brauchst du den Flitzer.',
+      ask2: 'Jetzt flieg durch die Ringe über dem Hafen. Unten sieht man das Glitzern bis tief ins Wasser, dann wissen alle: Es geht los.',
+      ask3: 'Lade alle zum Lichterfest ein. Auch die Meerhexe Saga, auch wenn die Leute über sie tuscheln. Sie hat mir mehr geholfen als alle anderen.',
+      finale: ['Die Krone funkelt wieder, und Großmutter trägt sie mit allen zwölf Austern.', 'Und jetzt, mit meiner eigenen Stimme, vor allen: Ich liebe Helena. Und sie liebt mich. Kein Schaum auf dem Meer, kein trauriges Ende.', 'Das ist für dich, aus der Schatzkammer des Meeres. Komm wieder, die Bucht hat dich gern.'],
+      after: ['Helena lernt schwimmen, ich lerne Fahrradfahren. Beides geht erstaunlich schlecht.', 'Saga sagt, meine Stimme klingt jetzt wie ich. Das ist das schönste Kompliment.'] },
+    item: { icon: '🫧', name: 'Perlen', color: 0xf4f0ff, n: 8 }, pay: [180, 260, 560],
+    spots: [
+      { id: 'muscheln', label: '🐚 Muscheln am Strand suchen', x: 14, z: 40, r: 2.2, act: { k: 'do', min: 30, d: { fun: 14, energy: 6 }, msg: 'Eine Muschel rauscht, wenn man sie ans Ohr hält. Diese hier summt ein Lied. Spaß +14' } },
+      { id: 'stimme', label: '🎤 Stimmtraining bei der Meerhexe', x: -24, z: 30, r: 2.2, act: { k: 'do', cost: 4, min: 40, d: { social: 14, fun: 10 }, msg: 'Saga lässt dich summen, lachen und deinen Namen sagen, bis er richtig klingt. Kontakte +14' } },
+      { id: 'tanz', label: '💃 Barfuß am Strand tanzen', x: -10, z: 38, r: 2.2, act: { k: 'do', min: 30, d: { fun: 20, social: 8, energy: -8 }, msg: 'Sand zwischen den Zehen, Musik vom Hafen. Hier tut kein Schritt weh. Spaß +20' } },
+      { id: 'thron', label: '🦪 Auf dem Muschelthron sitzen', x: 30, z: -16, r: 2, act: { k: 'do', min: 15, d: { energy: 12, fun: 6 }, msg: 'Von hier sieht man bis zum Korallenschloss. Ein Fisch winkt. Glaubst du jedenfalls. Energie +12' } },
+    ],
+    folk: [
+      { name: 'Prinzessin Helena', rb: 'Female_Adult_07', x: -6, z: -2, anim: 'talk', color: '#ff9ad5', lines: ['Im alten Buch heiratet die Prinzessin den Prinzen. Was nicht im Buch steht: Ich habe die ganze Zeit Liv angesehen.', 'Ich habe sie am Strand gefunden, nach dem Sturm. Seitdem gehe ich jeden Morgen dorthin. Diesmal hat sie gewartet.'] },
+      { name: 'Prinz Frederik', rb: 'Male_Adult_05', x: 6, z: -2.4, anim: 'idle', color: '#7fb8ff', lines: ['Alle dachten, ich müsste mich zwischen Meerjungfrau und Prinzessin entscheiden. Dabei liebe ich Männer. Jetzt ist es raus.', 'Mein Schiff liegt am Strand, mit Regenbogenfahne. Der Kapitän und ich renovieren es gemeinsam. Und nicht nur das Schiff.'] },
+      { name: 'Meerhexe Saga', rb: 'Female_Adult_09', x: 9, z: 13, anim: 'talk', color: '#b56bff', lines: ['Früher habe ich Stimmen genommen. Heute helfe ich Leuten, ihre eigene zu finden. Viele kommen nach ihrem Coming-out, manche für ihre Transition.', 'Die Leute nennen mich Hexe. Ich nenne mich Stimmtrainerin mit sehr gutem Kräuterregal.'] },
+      { name: 'Hans, der Dichter', rb: 'Male_Adult_01', x: -8.5, z: 13, anim: 'idle', color: '#ffd23b', lines: ['Ich schreibe Märchen über eine Liebe, die man nicht sagen darf. Früher musste man so etwas verstecken. Heute würde ich es einfach sagen.', 'Die Meerjungfrau hatte keine Stimme, und ich hatte keinen Mut. Wir haben beide viel zu lange geschwiegen.'] },
+      { name: 'Großmutter Ingrid', rb: 'Female_Adult_06', x: -7.5, z: 6, anim: 'cheer', color: '#f4f0ff', lines: ['Zwölf Austern trage ich am Schwanz, weil ich von Stand bin. Und eine Regenbogenschleife, weil ich Liv lieb habe.', 'Dreihundert Jahre bin ich alt. Ich habe schon viel gesehen. Zwei Mädchen, die sich lieben, ist das Schönste davon.'] },
+    ],
+    build(k) {
+      const coral = k.M(0xff7f8a, .6), coral2 = k.M(0xff9f5a, .6), coral3 = k.M(0xc77dff, .6), amber = k.G(0xffb030, 1.2), shell = k.M(0xfff0e6, .45, .15), pearl = k.M(0xf8f4ff, .2, .3);
+      const sea = k.G(0x3ddcd0, .9, .6), rock = k.M(0x5a6470, .95), wood = k.M(0x7a5232, .85), kelp = k.M(0x2f7f4a, .8);
+      // Korallenschloss im Norden: Mauern aus Korallen, Fenster aus Bernstein, Dach aus Muscheln
+      for (let x = -26; x <= 26; x += 4) { if (Math.abs(x) < 4) continue; k.box(4.05, 5, 1.4, x % 8 ? coral : coral2, x, 2.5, -40); k.box(1.4, 1.6, .1, amber, x, 2.8, -39.25); k.solid(x, -40, 2.2); }
+      for (const [x, h, m] of [[-24, 13, coral3], [-12, 17, coral], [0, 22, coral2], [12, 17, coral], [24, 13, coral3]] as Array<[number, number, typeof coral]>) {
+        k.cyl(2.2, 2.6, h, m, x, h / 2, -44, 14); for (let y = 3; y < h - 1; y += 3) k.box(1, 1.4, .1, amber, x, y, -41.5);
+        k.ball(2.6, shell, x, h + .6, -44, 1, .7, 1); for (let j = 0; j < 7; j++) { const a = j / 7 * 6.283; k.box(.16, 1.6, .5, shell, x + Math.sin(a) * 2.2, h + 1.1, -44 + Math.cos(a) * 2.2, a); } k.ball(.5, pearl, x, h + 2.4, -44); k.solid(x, -44, 2.8);
+      }
+      k.sign('KORALLENSCHLOSS', '#7ff4e8', 0, 6.6, -39.2, 0, 8);
+      // Seetangwald im Westen: hohe, schwankende Halme, dazwischen Korallenstöcke
+      for (let i = 0; i < 60; i++) { const [x, z] = any(k, 32, 49); if (x > -24 || !k.free(x, z, .8)) continue; const h = 4 + k.rnd() * 5, t = k.cyl(.12, .2, h, kelp, x, h / 2, z, 6); t.rotation.z = (k.rnd() - .5) * .25; t.rotation.x = (k.rnd() - .5) * .25; k.ball(.4, k.M(0x3f9f5a, .8), x, h * .7, z, 1, 2.4, .6); }
+      for (let i = 0; i < 26; i++) { const [x, z] = any(k, 38, 50); if (!k.free(x, z, .8) || z < -34) continue; const m = [coral, coral2, coral3][i % 3]; for (let j = 0; j < 4; j++) { const b = k.cyl(.12, .22, 1.2 + j * .3, m, x + (j - 1.5) * .3, .6 + j * .15, z, 6); b.rotation.z = (j - 1.5) * .35; } k.ball(.5, m, x, 1.6, z, 1.4, .6, 1.4); }
+      // Grotte der Meerhexe im Südwesten: dunkler Fels, lila Licht, Polypen am Eingang
+      k.ball(6, rock, -26, 0, 36, 1.2, .9, 1); k.box(2.6, 3, .4, k.G(0xb56bff, 1.1), -24.6, 1.5, 30.9, .3); k.sign('STIMMSTUDIO SAGA', '#d9a8ff', -24.4, 4.4, 30.4, .3, 5); k.solid(-26, 36, 6);
+      for (let i = 0; i < 8; i++) { const a = -1.2 + i * .3, x = -26 + Math.sin(a) * 7.4, z = 36 + Math.cos(a) * -7.4 + 1; const p = k.cyl(.1, .2, 2.4, k.M(0x6f9f4a, .7), x, 1.2, z, 6); p.rotation.x = .3; k.ball(.25, k.G(0xd9ff7a, 1.1), x, 2.4, z - .4); }
+      // Muschelthron auf dem Fels im Osten (Schale aus Rippen, Perle obenauf)
+      k.ball(3, rock, 34, -.6, -18, 1.3, .7, 1.1); k.solid(34, -18, 3.4);
+      for (let j = 0; j < 9; j++) { const a = (j / 8 - .5) * 2.4, b = k.box(.5, 3.4, .24, shell, 34 + Math.sin(a) * 1.4, 2.6 + Math.cos(a) * .4, -19 - Math.abs(Math.sin(a)) * .3, 0); b.rotation.z = -a * .8; }
+      k.ball(.6, pearl, 34, 4.6, -18.6);
+      // Wrack und Prinzenschiff am Strand im Südosten, mit Regenbogenfahne
+      k.box(3.6, 2.2, 12, wood, 28, 1, 34, .5); k.box(3.2, .2, 11, k.M(0x9a7a52, .8), 28, 2.15, 34, .5); k.cyl(.14, .16, 9, wood, 28, 6.5, 34, 6);
+      k.box(.06, 4, 3.6, k.M(0xf8f4ea, .8), 28.2, 6.6, 34.4, .5); RAINBOW.forEach((c, i) => k.box(.04, .26, 1.8, k.M(c, .6), 28, 10.6 - i * .26, 34.9, .5));
+      k.solid(26, 30, 2); k.solid(28, 34, 2); k.solid(30, 38, 2);
+      // Strand, Muscheln, Muschellampen und Laternen am Kai
+      for (let i = 0; i < 30; i++) { const [x, z] = any(k, 30, 48); if (z < 26 || !k.free(x, z, .3)) continue; k.ball(.22, i % 4 ? shell : k.M(0xff9ad5, .5), x, .08, z, 1, .3, 1); }
+      for (const [x, z] of [[-24, 24], [24, 24], [-8, 28], [8, 28], [-24, -14], [24, -14], [-4, -30], [4, -30]]) { k.cyl(.07, .1, 4.4, k.M(0x2f4f5a, .4, .6), x, 2.2, z, 6); k.ball(.42, k.G(0x9ff8f0, 1.4), x, 4.6, z, 1, .7, 1); k.box(.9, .06, .9, shell, x, 4.25, z); k.solid(x, z, .25); }
+      // Leuchtende Quallen über der Bucht
+      for (let i = 0; i < 10; i++) { const [x, z] = any(k, 20, 46); k.ball(.6, sea, x, 7 + k.rnd() * 5, z, 1, .6, 1); }
+    },
+  },
 ];
 
 export const worldDef = (id: string) => WORLDS.find((w) => w.id === id);
@@ -670,6 +730,7 @@ export const ISLES: Record<string, { x: number; z: number; to?: string }> = {
   zuflucht: { x: -157, z: 256, to: 'rostwerk' },    // Akt IV: Kap Zuflucht hinter Rostwerk
   smaragd: { x: -292, z: 256, to: 'zuflucht' },     // Märchenland nach dem gemeinfreien Oz-Buch, westlich von Kap Zuflucht
   wunder: { x: -157, z: -284, to: 'canaria' },     // Märchenland nach dem gemeinfreien Alice-Buch, südlich der Playa
+  meer: { x: -292, z: -284, to: 'wunder' },        // Perlenbucht nach Andersens „Die kleine Meerjungfrau“, westlich vom Wunderland
 };
 /** Inselkoordinaten → Stadt (wie Isle.w; die Insel ist in 90°-Schritten gedreht, ihr Süden zeigt zur Nachbarinsel bzw. zur Stadt) */
 export function isleXZ(id: string, lx: number, lz: number): [number, number] {

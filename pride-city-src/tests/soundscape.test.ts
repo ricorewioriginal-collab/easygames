@@ -15,3 +15,17 @@ describe('Stadt-Atmo', () => {
     expect(nextFx({ ...base, high: true }, .1, .5).fx).toBeNull();
   });
 });
+
+describe('Viertel klingen verschieden', () => {
+  it('Altstadt ruhiger mit mehr Vögeln, Neonkiez laut, nachts voller Stimmen', () => {
+    expect(levels({ ...base, cars: 3, quarter: 'altstadt' }).traffic).toBeLessThan(levels({ ...base, cars: 3 }).traffic);
+    expect(levels({ ...base, quarter: 'altstadt' }).birds!).toBeGreaterThan(levels(base).birds!);
+    expect(levels({ ...base, night: true, quarter: 'kiez' }).crowd).toBeGreaterThan(.4);
+  });
+  it('Glocke in der Altstadt, Bass im Kiez, Straßenmusik am Boulevard', () => {
+    expect(nextFx({ ...base, quarter: 'altstadt' }, .95, .5).fx?.[0]).toBe('bell');
+    expect(nextFx({ ...base, night: true, quarter: 'kiez' }, .7, .5).fx?.[0]).toBe('bass');
+    expect(nextFx({ ...base, quarter: 'boulevard' }, .95, .5).fx?.[0]).toBe('steel');
+    expect(nextFx({ ...base, quarter: 'altstadt', night: true }, .95, .5).fx?.[0]).not.toBe('bell');
+  });
+});
