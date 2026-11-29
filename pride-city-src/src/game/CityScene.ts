@@ -594,10 +594,12 @@ export class CityScene implements GameScene {
       const o = this.drive.o, sx = Math.cos(o.rotation.y), sz = -Math.sin(o.rotation.y);
       if (this.drive.def.fly) {
         if (this.alt > 1.6 && id !== 'force') {
-          if (!walkable(o.position.x, o.position.z)) { toast('🌊 Über dem Wasser geht das nicht: erst zurück über Land fliegen.'); sfx('miss'); return; }
-          this.landing = true; toast('🛬 Landeanflug …'); return;
+          // nicht über Land: zum nächsten Landeplatz gleiten (Kai, Strand, Insel, Straße) statt abzulehnen
+          const spot = walkable(o.position.x, o.position.z) ? null : this.landSpot(o.position.x, o.position.z);
+          if (!walkable(o.position.x, o.position.z) && !spot) { toast('🌊 Hier ist weit und breit kein Land. Flieg Richtung Stadt oder Insel.'); sfx('miss'); return; }
+          this.landTo = spot; this.landing = true; toast(spot ? '🛬 Landeanflug zum nächsten Landeplatz …' : '🛬 Landeanflug …'); return;
         }
-        this.landing = false; this.g.touch.fly(false); o.rotation.x = o.rotation.z = 0;
+        this.landing = false; this.landTo = null; this.g.touch.fly(false); o.rotation.x = o.rotation.z = 0;
         this.alt = 0; o.position.y = .75; o.getChildMeshes().find((m) => m.name === 'flame')?.setEnabled(false); this.player.root.position.y = .1;
         if (!walkable(o.position.x, o.position.z)) { o.position.set(-75, .75, 19); o.rotation.y = 0; }   // über dem Meer verlassen: zurück an den Kai
       }
@@ -698,6 +700,28 @@ export class CityScene implements GameScene {
   /** Steiggeschwindigkeit (geglättet) und automatischer Landeanflug */
   private climb = 0;
   private landing = false;
+  /** Landeplatz, den der Flitzer beim Landeanflug ansteuert (wenn er nicht über Land war) */
+  private landTo: [number, number] | null = null;
+  private edgeT = 0;
+  /** schiebt eine Position zurück vor die Skyline-Kulisse (östlich vom Hafen); true, wenn sie dort war */
+  private cityEdge(p: Vector3) {
+    if (p.x < -66) return false;
+    const zl = 74, xl = 224; let hit = false;
+    if (Math.abs(p.z) > zl) { p.z = Math.sign(p.z) * zl; hit = true; }
+    if (p.x > xl) { p.x = xl; hit = true; }
+    return hit;
+  }
+  /** nächster begehbarer Punkt in Reichweite (Ringe nach außen), frei von Hauswänden */
+  private landSpot(x: number, z: number): [number, number] | null {
+    for (let r = 4; r <= 120; r += 4) {
+      const n = Math.max(12, Math.round(r * 1.2));
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2, px = x + Math.sin(a) * r, pz = z + Math.cos(a) * r;
+        if (walkable(px, pz) && !this.world.colliders.some((c) => Math.abs(px - c.x) < c.hx + 1 && Math.abs(pz - c.z) < c.hz + 1)) return [px, pz];
+      }
+    }
+    return null;
+  }
   /** Flitzer am Weltentor: mit 18+ ein Glitzer-Dildo, sonst eine Rakete */
   private syncFlyer() {
     const adult = !!this.g.save.data.settings.adult;
@@ -870,8 +894,15 @@ export class CityScene implements GameScene {
     // Ohne Eingabe hält er die Höhe; über den Dächern (in der Hochstadt höher) fliegt er frei.
     if (fly) {
       const up = inp.held('rise'), down = inp.held('sink');
-      if (up || down) this.landing = false;
-      const want = this.landing ? -10 : (up ? 10 : 0) - (down ? 10 : 0);
+      if (up || down) { this.landing = false; this.landTo = null; }
+      // Landeanflug mit Ziel: erst hinfliegen (Höhe halten), dann sinken
+      let glide = false;
+      if (this.landing && this.landTo) {
+        const dx = this.landTo[0] - o.position.x, dz = this.landTo[1] - o.position.z, d = Math.hypot(dx, dz);
+        if (d > 1.5) { glide = true; const k = Math.min(1, dt * Math.min(18, d * 1.5) / d); o.position.x += dx * k; o.position.z += dz * k; o.rotation.y += (Math.atan2(Math.sin(Math.atan2(dx, dz) - o.rotation.y), Math.cos(Math.atan2(dx, dz) - o.rotation.y))) * Math.min(1, dt * 3); c.v = 0; }
+        else this.landTo = null;
+      }
+      const want = this.landing && !glide ? -10 : glide ? 0 : (up ? 10 : 0) - (down ? 10 : 0);
       this.climb += (want - this.climb) * Math.min(1, dt * 5);
       this.alt = clamp(this.alt + this.climb * dt, .75, 55);
       if (this.alt <= .76 && this.climb < 0) this.climb = 0;
@@ -912,6 +943,8 @@ export class CityScene implements GameScene {
       o.position.x = clamp(o.position.x, ISLE_BOUNDS.x0, -60); o.position.z = clamp(o.position.z, ISLE_BOUNDS.z0, ISLE_BOUNDS.z1);
     } else if (!high) this.world.collide(o.position, c.def.ride === 'bus' ? 1.5 : 1.2);
     else { o.position.x = clamp(o.position.x, ISLE_BOUNDS.x0, 260); o.position.z = clamp(o.position.z, ISLE_BOUNDS.z0, ISLE_BOUNDS.z1); }
+    // die Skyline rund um die Stadt ist Kulisse: davor ist die Stadtgrenze (sonst fliegt man zwischen leere Klötze)
+    if (fly && this.cityEdge(o.position)) { c.v *= .5; if ((this.edgeT -= dt) <= 0) { this.edgeT = 4; toast('🏙️ Stadtgrenze: Dahinter liegt nur die Skyline. Dreh um!', 2200); } }
     // Zusammenstoß mit dem Verkehr: der andere Wagen wird mit Wucht weggeschoben, du verlierst Tempo (kein Kleben mehr)
     if (!boat && (!fly || this.alt < 2.5)) for (const t of this.world.cars) {
       if (t.off) continue;
