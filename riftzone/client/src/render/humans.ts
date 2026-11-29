@@ -145,6 +145,16 @@ export const AVATARS = [
   "sf/sf_templer",
   "sf/sf_ork",
   "sf/sf_speerwache",
+  // Crossover-Helden 24–32 (shared/src/heroes.ts)
+  "sf/sf_robin",
+  "sf/sf_artus",
+  "sf/sf_holmes",
+  "sf/sf_wukong",
+  "sf/sf_dracula",
+  "sf/sf_reiter",
+  "sf/sf_beowulf",
+  "sf/sf_minotaurus",
+  "sf/sf_anubis",
 ];
 const realFiles = new Map<string, Promise<THREE.Group>>();
 let animClips: Promise<THREE.AnimationClip[]> | null = null;

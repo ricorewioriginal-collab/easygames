@@ -41,6 +41,8 @@ export const enum Act {
   DropAmmo = 11, // a = Munitionsart
   JumpBus = 12,
   Edit = 13, // gebautes Teil im Fadenkreuz bearbeiten (Wand: Tür → Fenster → ganz, Boden: Loch ↔ ganz, Rampe: umdrehen)
+  Ability = 14, // Spezialfähigkeit des Helden
+  HeroSwap = 15, // Riftecho: a = Held (255 = abbrechen)
 }
 
 export const packAct = (code: number, a = 0, b = 0): number => ((code & 255) << 24) | ((a & 255) << 16) | ((b & 255) << 8);

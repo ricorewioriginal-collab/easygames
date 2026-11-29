@@ -1,6 +1,8 @@
 // Spiel-Overlays: große Karte (mit Markierung), Inventar (Tauschen/Fallenlassen), Emote-Rad, Pausemenü, Dialoge.
 import { MAP_SIZE } from '../../../shared/src/constants';
 import { EMOTES } from '../../../shared/src/cosmetics';
+import { HEROES, SWAP_CALM, SWAP_TIME } from '../../../shared/src/heroes';
+import { Mode } from '../../../shared/src/types';
 import { AMMO_NAMES, CONSUMABLES, GRENADE_ID, RARITY_NAMES, WEAPONS, damageFor } from '../../../shared/src/items';
 import { weaponIcon } from '../render/weaponicons';
 import type { NetZone, SelfState } from '../../../shared/src/protocol';
@@ -128,6 +130,7 @@ export class InventoryView {
   onDropAmmo: ((a: number) => void) | null = null;
   onSelect: ((slot: number) => void) | null = null;
   onClose: (() => void) | null = null;
+  onHero: (() => void) | null = null;
   private lastKey = '';
 
   constructor() {
@@ -183,7 +186,7 @@ export class InventoryView {
       );
     });
     this.box.replaceChildren(
-      h('div', { class: 'row' }, h('h2', { class: 'grow' }, 'Inventar'), h('button', { class: 'btn small', onclick: () => this.onClose?.() }, 'Schließen')),
+      h('div', { class: 'row' }, h('h2', { class: 'grow' }, 'Inventar'), h('button', { class: 'btn small rift', onclick: () => this.onHero?.() }, `${HEROES[s.hero]?.icon ?? ''} Held wechseln`), h('button', { class: 'btn small', onclick: () => this.onClose?.() }, 'Schließen')),
       h('p', { class: 'muted' }, 'Tippe einen Platz an und dann einen zweiten, um sie zu tauschen. Zweimal tippen wählt den Gegenstand aus.'),
       h('div', { class: 'slots' }, slots),
       h('h3', { style: 'margin-top:14px' }, 'Munition'),
@@ -194,6 +197,78 @@ export class InventoryView {
       ),
       h('h3', { style: 'margin-top:14px' }, 'Material'),
       h('div', { class: 'amrow' }, ['Holz', 'Stein', 'Metall'].map((n, i) => h('div', { class: 'am' }, h('span', null, n), h('b', null, String(s.mats[i]))))),
+    );
+  }
+}
+
+/** Riftecho: Heldenwechsel im Match (im Luftschiff frei, sonst außer Kampf mit Ritual und Abklingzeit) */
+export class HeroPicker {
+  readonly root: HTMLElement;
+  private readonly box: HTMLElement;
+  open = false;
+  onPick: ((hero: number) => void) | null = null;
+  onClose: (() => void) | null = null;
+  private lastKey = '';
+
+  constructor() {
+    this.box = h('div', { class: 'box panel scroll' });
+    this.root = h('div', { class: 'inv heroes', style: 'display:none' }, this.box);
+    this.root.addEventListener('pointerdown', (e) => {
+      if (e.target === this.root) this.onClose?.();
+    });
+  }
+
+  show(v: boolean): void {
+    this.open = v;
+    this.lastKey = '';
+    this.root.style.display = v ? '' : 'none';
+  }
+
+  /** Grund, warum gerade kein Wechsel geht (leer = möglich) – gleiche Regeln wie Match.canSwap */
+  static blocked(s: SelfState): string {
+    const m = s.body.mode;
+    if (!s.alive || m === Mode.Dead || m === Mode.Downed) return 'Nicht möglich';
+    if (m === Mode.Bus) return '';
+    if (s.swapCd > 0) return `Riftecho wieder bereit in ${Math.ceil(s.swapCd)} s`;
+    if (s.calm < SWAP_CALM) return `Erst ${SWAP_CALM} s aus dem Kampf`;
+    if (m !== Mode.Ground && m !== Mode.Swim) return 'Nur am Boden';
+    return '';
+  }
+
+  render(s: SelfState | null): void {
+    if (!this.open || !s) return;
+    const why = HeroPicker.blocked(s);
+    const bus = s.body.mode === Mode.Bus;
+    const key = JSON.stringify([s.hero, why, s.swapT > 0]);
+    if (key === this.lastKey) return;
+    this.lastKey = key;
+    const cards = HEROES.map((hd) =>
+      h(
+        'button',
+        {
+          class: 'hero-card' + (hd.id === s.hero ? ' sel' : ''),
+          style: `--hc:${hex(hd.color)}`,
+          disabled: hd.id === s.hero || !!why,
+          onclick: () => this.onPick?.(hd.id),
+        },
+        h('span', { class: 'hi' }, hd.icon),
+        h('b', null, hd.name),
+        h('span', { class: 'muted' }, hd.world),
+        h('span', { class: 'ab' }, `${hd.abilityName}: ${hd.text}`),
+        h('span', { class: 'muted' }, `Abklingzeit ${hd.cd} s`),
+      ),
+    );
+    this.box.replaceChildren(
+      h('div', { class: 'row' }, h('h2', { class: 'grow' }, '🌀 Riftecho – Held wechseln'), h('button', { class: 'btn small', onclick: () => this.onClose?.() }, 'Schließen')),
+      h(
+        'p',
+        { class: 'muted' },
+        bus
+          ? 'Im Luftschiff ist der Wechsel frei. Die Risse haben Helden aus Sagen, Romanen und Mythen in die Riftzone gezogen, jeder bringt eine Gabe aus seiner Welt mit.'
+          : `Wer ${SWAP_CALM} s keinen Schaden genommen oder ausgeteilt hat, kann am Boden das Riftecho rufen: ${SWAP_TIME} s Ritual, du wirst dabei langsamer, Treffer brechen es ab. Danach 60 s Abklingzeit. Inventar, Leben und Schild bleiben.`,
+      ),
+      why ? h('p', { class: 'hero-why' }, why) : s.swapT > 0 ? h('p', { class: 'hero-why' }, 'Ritual läuft …') : '',
+      h('div', { class: 'hero-grid' }, cards),
     );
   }
 }

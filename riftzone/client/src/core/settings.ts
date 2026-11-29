@@ -30,6 +30,8 @@ export const KEY_ACTIONS = [
   ['emote', 'Emote-Rad'],
   ['drop', 'Gegenstand fallen lassen'],
   ['marker', 'Markierung setzen'],
+  ['ability', 'Heldenfähigkeit'],
+  ['hero', 'Held wechseln (Riftecho)'],
 ] as const;
 
 export type KeyAction = (typeof KEY_ACTIONS)[number][0];
@@ -61,6 +63,8 @@ export const DEFAULT_KEYS: Record<KeyAction, string> = {
   emote: 'KeyB',
   drop: 'KeyG',
   marker: 'KeyT',
+  ability: 'KeyY',
+  hero: 'KeyU',
 };
 
 export interface Settings {
@@ -170,8 +174,13 @@ class SettingsStore {
 
 export const settings = new SettingsStore();
 
+/** Deutsche Tastatur (QWERTZ): Y und Z sind gegenüber dem Tastencode vertauscht */
+const QWERTZ = typeof navigator !== 'undefined' && /^(de|cs|hu|sk|sl|hr|pl)\b/i.test(navigator.language || '');
+
 export function keyLabel(code: string): string {
   if (!code) return '—';
+  if (QWERTZ && code === 'KeyY') return 'Z';
+  if (QWERTZ && code === 'KeyZ') return 'Y';
   if (code.startsWith('Key')) return code.slice(3);
   if (code.startsWith('Digit')) return code.slice(5);
   const map: Record<string, string> = {

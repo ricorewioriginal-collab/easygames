@@ -141,6 +141,26 @@
       "p": [
         "Du sammelst EP für Überlebenszeit, Platzierung, Ausschaltungen (120 EP), Vorlagen (40), Wiederbelebungen (90), Riftkisten (35) und Siege (1500) und steigst bis Stufe 50 auf. Jede Stufe schaltet Kosmetik frei. Fortschritt, Statistik, Matchhistorie und Einstellungen werden lokal im Browser gespeichert (nicht geräteübergreifend)."
       ]
+    },
+    {
+      "t": "Crossover-Helden und Riftecho",
+      "p": [
+        "Die Risse der Riftzone reißen Helden aus anderen Welten herein: aus Sagen, Mythen und gemeinfreien Romanen. Jeder Held bringt eine Spezialfähigkeit aus seiner Welt mit. Wer keinen Helden wählt, spielt als Riftläufer im eigenen Outfit mit dem Riftschild.",
+        "Auswahl in der Lobby unter „Helden“ (oder im Spind, Reiter Helden). Fähigkeit auslösen: Taste Z auf deutscher Tastatur bzw. Y auf englischer (frei belegbar), am Controller LB und RB gleichzeitig, am Handy der runde Heldenknopf über dem Feuerknopf. Der Ring zeigt die Abklingzeit.",
+        "Riftecho (Held im Match wechseln): Taste U, im Inventar „Held wechseln“ oder am Handy 🌀. Im Luftschiff ist der Wechsel frei. Danach geht er nur am Boden, wenn du 5 Sekunden weder Schaden genommen noch ausgeteilt hast: 2 Sekunden Ritual (du bist langsamer, Treffer oder Schießen brechen es ab), danach 60 Sekunden Abklingzeit. Inventar, Leben und Schild bleiben, die neue Fähigkeit startet halb aufgeladen."
+      ],
+      "list": [
+        "Riftläufer (Riftzone) – Riftschild: +30 Schild, 30 s",
+        "Robin Hood (Englische Sage) – Pfeilsprung: weiter Satz nach vorn, 9 s",
+        "König Artus (Artussage) – Tafelrunde: +40 Schild für dich und dein Team in 15 m, 45 s",
+        "Sherlock Holmes (Romane von A. C. Doyle) – Deduktion: 8 s lang alle Gegner in 80 m durch Wände sehen, 35 s",
+        "Sun Wukong (Die Reise nach Westen) – Wolkensalto: hoch in die Luft, danach gleiten, 30 s",
+        "Graf Dracula (Roman von Bram Stoker) – Blutdurst: 8 s lang heilt dich die Hälfte deines Schadens, 40 s",
+        "Kopfloser Reiter (Sleepy Hollow (W. Irving)) – Kürbisbombe: explodierende Wurfbombe, 18 s",
+        "Beowulf (Altenglisches Epos) – Heldenhieb: 30 Schaden und Rückstoß in 7 m, zerschlägt Bauteile, 30 s",
+        "Minotaurus (Griechische Sage) – Stieransturm: 1,2 s Sturmlauf, rammt Gegner (25 Schaden), durchbricht Bauteile, 25 s",
+        "Anubis (Ägyptische Mythen) – Seelenwaage: +40 Leben für dich und dein Team in 12 m, 45 s"
+      ]
     }
   ],
   "ratgeber": [
@@ -183,6 +203,16 @@
         "Mit der Schrotflinte auf Distanz schießen: Ab etwa 8 m verliert sie massiv an Schaden.",
         "Heilen ohne Deckung: Ein Medipack dauert 8 Sekunden.",
         "Auf älteren Handys mit 100 Teilnehmern und Grafik „Ultra“ spielen – lieber „Automatisch“ und weniger Teilnehmer."
+      ]
+    },
+    {
+      "t": "Helden klug einsetzen",
+      "list": [
+        "Sherlock Holmes vor dem Betreten eines Hauses: Deduktion zeigt, wo sich Gegner verstecken.",
+        "Minotaurus und Beowulf knacken Bauwerke: Sturmlauf oder Heldenhieb gegen Gegner, die sich einbauen.",
+        "Sun Wukong und Robin Hood sind Fluchthelden: Wolkensalto aus dem Sturm, Pfeilsprung in Deckung.",
+        "König Artus und Anubis lohnen sich im Team: alle in der Nähe bekommen Schild bzw. Leben.",
+        "Riftecho nach einem Kampf: Erst heilen und durchatmen, dann den Helden wählen, der zur nächsten Zone passt."
       ]
     }
   ],
@@ -310,6 +340,14 @@
     {
       "q": "Kann ich gebaute Teile bearbeiten?",
       "a": "Nein, Bearbeiten (Editieren) gebauter Teile gibt es nicht. Zerstöre ein Teil mit der Spitzhacke und baue neu."
+    },
+    {
+      "q": "Sind die Helden aus Filmen oder Serien?",
+      "a": "Nein. Alle Crossover-Helden stammen aus gemeinfreien Welten (Sagen, Mythen und Romane, deren Schutzfrist abgelaufen ist). Die 3D-Modelle sind freie Werke von Sketchfab-Künstlern (CC BY 4.0) und keine Nachbildungen von Film- oder Serienfassungen."
+    },
+    {
+      "q": "Wie wechsle ich mitten im Match den Helden?",
+      "a": "Mit dem Riftecho: Taste U, „Held wechseln“ im Inventar oder 🌀 am Handy. Im Luftschiff frei, danach nur außer Kampf (5 s ohne Schaden) mit 2 s Ritual und 60 s Abklingzeit."
     }
   ]
 }

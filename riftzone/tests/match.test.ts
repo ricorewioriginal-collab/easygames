@@ -421,3 +421,72 @@ test('Dach: liegt auf Wandhöhe über der eigenen Zelle, steigt in Blickrichtung
   w.remove(wall.id);
   assert.deepEqual(findUnsupported(w, 100, 100), [r.id]);
 });
+
+test('Crossover-Helden: Fähigkeiten, Abklingzeit, Riftecho mit Ritual und Kampfsperre, Protokoll', async () => {
+  const { HEROES, SWAP_CD } = await import('../shared/src/heroes');
+  const { encodeFrame } = await import('../shared/src/protocol');
+  const { Act, packAct } = await import('../shared/src/types');
+  const w = new World(flatTerrain(10));
+  const m = new Match(defaultConfig({ seed: 3, teamSize: 2, maxPlayers: 4 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const me = m.addPlayer('Ich', 0, false, { ...defaultCosmetics(), outfit: 25 }); // König Artus
+  const mate = m.addPlayer('Kumpel', 0, false, defaultCosmetics());
+  const foe = m.addPlayer('Feind', 1, false, { ...defaultCosmetics(), outfit: 31 }); // Minotaurus
+  assert.equal(me.hero, 2);
+  assert.equal(mate.hero, 0);
+  assert.equal(foe.hero, 8);
+  m.start();
+  // Im Luftschiff: freier Wechsel
+  let seq = 1;
+  const act = (p: typeof me, a: number, yaw = 0): void => m.pushInput(p.id, { seq: seq++, mx: 0, mz: 0, yaw, pitch: 0, buttons: 0, actions: [a], viewTick: 0 });
+  act(me, packAct(Act.HeroSwap, 3));
+  m.step();
+  assert.equal(me.hero, 3, 'Wechsel im Luftschiff');
+  assert.equal(me.swapCd, 0);
+  m.phase = Phase.Play;
+  for (const [p, x] of [[me, 500], [mate, 505], [foe, 520]] as const) {
+    p.body.mode = Mode.Ground;
+    p.body.x = x;
+    p.body.z = 500;
+    p.body.y = 10;
+  }
+  // Deduktion
+  act(me, packAct(Act.Ability));
+  m.step();
+  assert.ok(me.abilT > 7 && me.abilCd > 30, 'Deduktion aktiv');
+  act(me, packAct(Act.Ability));
+  m.step();
+  assert.ok(me.abilCd > 30, 'Abklingzeit verhindert zweite Nutzung');
+  // Kampf sperrt Riftecho
+  m.damage(me, 10, foe.id, 2, false, 0, foe.body.x, foe.body.z);
+  act(me, packAct(Act.HeroSwap, 2));
+  m.step();
+  assert.equal(me.swapT, 0, 'Wechsel trotz Kampf');
+  for (let i = 0; i < 6 * 30; i++) m.step();
+  act(me, packAct(Act.HeroSwap, 2));
+  m.step();
+  assert.ok(me.swapT > 0, 'Ritual startet nicht');
+  for (let i = 0; i < 2.2 * 30; i++) m.step();
+  assert.equal(me.hero, 2, 'Riftecho nicht abgeschlossen');
+  assert.equal(me.swapCd > SWAP_CD - 3, true);
+  assert.ok(me.abilCd > 0 && me.abilCd <= HEROES[2]!.cd * 0.5);
+  // Tafelrunde: Schild für Team in Reichweite
+  me.abilCd = 0;
+  mate.shield = 0;
+  act(me, packAct(Act.Ability));
+  m.step();
+  assert.equal(mate.shield, 40);
+  // Stieransturm rammt
+  const hp0 = me.hp + me.shield;
+  foe.body.x = 515;
+  const { wishDir } = await import('../shared/src/movement');
+  const yaw = Math.atan2(-(me.body.x - foe.body.x), -(me.body.z - foe.body.z));
+  assert.ok(wishDir(yaw, 0, 1)[0] < -0.9, 'Blickrichtung');
+  act(foe, packAct(Act.Ability), yaw);
+  for (let i = 0; i < 40; i++) m.step();
+  assert.ok(me.hp + me.shield < hp0, 'Minotaurus hat nicht gerammt');
+  // Protokoll trägt Held und Abklingzeit
+  const f = decodeFrame(encodeFrame(m, { viewer: me, focus: me, ack: 0 }))!;
+  assert.equal(f.self!.hero, 2);
+  assert.ok(Math.abs(f.self!.abilCd - me.abilCd) < 0.11);
+  assert.equal(f.players.find((p) => p.id === foe.id)!.hero, 8);
+});

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "eee730c6d58c",
- "generated": "2026-11-30T00:06:15+01:00",
- "commit": "4dc30632923f5d7fd75ff30c52e239ebf9ba1244",
+ "version": "23227b166590",
+ "generated": "2026-11-30T00:08:36+01:00",
+ "commit": "65f8139d3296794727992fc83eedae3935d16a2c",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12563,8 +12563,8 @@
   },
   {
    "p": "guides/riftzone.json",
-   "s": 23473,
-   "h": "39245d7db6e617f97a10a6c84d42f6312bab861dc7bdcace584a2dec8fc13796"
+   "s": 26818,
+   "h": "a940b142c6365567e76f8dd6ae3cc7fd76883219c60eadc1545db8829e33596d"
   },
   {
    "p": "guides/saftblitz.json",
@@ -17042,9 +17042,39 @@
    "h": "4365e347d3a04453d50b48d4df7a228be14403cbbe2bea5851d71339668c03d7"
   },
   {
+   "p": "riftzone/app/assets/figuren/sf/sf_anubis.glb",
+   "s": 608900,
+   "h": "e8f7f0c79348776b942e37707acf40d59e4f695fa3db277b3f35a100bc43f569"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_artus.glb",
+   "s": 1080860,
+   "h": "b5f5081852bfbcc6e8099b52ad949af4aa8bd3be395cc03971e55466c6cb86bb"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_beowulf.glb",
+   "s": 1205060,
+   "h": "7b3f9111e75dfa45deab08413ff873657ce6a7f9de80147b97741142074805ff"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_dracula.glb",
+   "s": 680144,
+   "h": "90d377dae44bfb5e1ef88afef0ea76a44b13c3b35c14b397f73f8d0c9245607e"
+  },
+  {
    "p": "riftzone/app/assets/figuren/sf/sf_eisenkoenig.glb",
    "s": 873832,
    "h": "6ca9739e61cd1b91a74755efe8ba6325e48398a4e14b5c67c2ccd5d138bb1a8e"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_holmes.glb",
+   "s": 846104,
+   "h": "1889f9ffe6af84190b17183d2416443b0e4869c2d512ef0cfa1c2c7c63ee4826"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_minotaurus.glb",
+   "s": 607936,
+   "h": "fa1b96388561ce060e66254d7defb46bd94f027a8a8719f5ec5deedc75a3d5eb"
   },
   {
    "p": "riftzone/app/assets/figuren/sf/sf_neonlaeufer.glb",
@@ -17060,6 +17090,16 @@
    "p": "riftzone/app/assets/figuren/sf/sf_raumfahrerin.glb",
    "s": 841808,
    "h": "703392b170b522a5722e68340cf53a19c2e4e5dba0d5adc0208f8a6f359354e9"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_reiter.glb",
+   "s": 719536,
+   "h": "6cf0a3c93dfa51c0d633c048ed0fd7d7b85718a7de98e1458437c4d0bf453fac"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_robin.glb",
+   "s": 1900228,
+   "h": "a7328699ae22a5a68f43207786dfe666b26aa3074ee890a95cd3268c3acce07a"
   },
   {
    "p": "riftzone/app/assets/figuren/sf/sf_samurai.glb",
@@ -17090,6 +17130,11 @@
    "p": "riftzone/app/assets/figuren/sf/sf_templer.glb",
    "s": 1528324,
    "h": "f5b44b2f6edfcc86602a3ac911582722ee2cd0e235a49262f35c3eb5c659ff88"
+  },
+  {
+   "p": "riftzone/app/assets/figuren/sf/sf_wukong.glb",
+   "s": 1156104,
+   "h": "af189be8c27150f6fef03b42cf3aa866c2f0069fd0db9173f17679f74860da39"
   },
   {
    "p": "riftzone/app/assets/figuren/sf/sf_ziva.glb",
@@ -17217,14 +17262,14 @@
    "h": "66125de5fca475f4fc3265a36f83581a17bb1b4fb9f19b590bba16117119d5de"
   },
   {
-   "p": "riftzone/app/assets/index-390082828c.js",
-   "s": 1131723,
-   "h": "390082828c5fabc0c06184b781a975981fd311c8669412ee1b1fe8fdf9c4bda9"
+   "p": "riftzone/app/assets/index-646ef3e276.css",
+   "s": 31542,
+   "h": "646ef3e276c150359ec1c8c69040836fe53757bb00ef8b88cd6722c4e2d37a44"
   },
   {
-   "p": "riftzone/app/assets/index-b58b2b881f.css",
-   "s": 28839,
-   "h": "b58b2b881f19f99a9b3388c4bf11860509f0fb329f3b74b549ac4927e9aac2a8"
+   "p": "riftzone/app/assets/index-a9d349bd59.js",
+   "s": 1147221,
+   "h": "a9d349bd59dccd43716459d5c09d8b7e0a10d1c39750c3c63611e87e0526f876"
   },
   {
    "p": "riftzone/app/assets/music/game.mp3",
@@ -17897,9 +17942,9 @@
    "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
   },
   {
-   "p": "riftzone/app/assets/worker-c1e337386d.js",
-   "s": 128931,
-   "h": "c1e337386d6a72dae1e41cee002e678183b7ffeb297bfdc52f41dead14639434"
+   "p": "riftzone/app/assets/worker-08a4347981.js",
+   "s": 136178,
+   "h": "08a43479815d82cbaa41cb542d47f66b70536bc23b610fbd1eba446b416b67d1"
   },
   {
    "p": "riftzone/app/favicon.svg",
@@ -17913,8 +17958,8 @@
   },
   {
    "p": "riftzone/app/index.html",
-   "s": 2084,
-   "h": "e1aca1e4573ad6a5901d7780036a38eb62ae4169fdebfc534a55fb9fa3d24817"
+   "s": 2156,
+   "h": "63b976f77e0e3209eb9ae3d4e0a22a5f8d5ac9450cf41d3cbe6bf096174ba207"
   },
   {
    "p": "riftzone/card.png",
@@ -17923,8 +17968,8 @@
   },
   {
    "p": "riftzone/client/index.html",
-   "s": 1976,
-   "h": "a6b644890076e9ea855c169ea12bc9bdb60135be54de87859364c187bd841d55"
+   "s": 2048,
+   "h": "091b0ac22b42c9b82aaf44d271da24e31ab3c81938d1a32cf1be8c0942ca0fca"
   },
   {
    "p": "riftzone/client/public/assets/cars/hatchback.glb",
@@ -18027,9 +18072,39 @@
    "h": "4365e347d3a04453d50b48d4df7a228be14403cbbe2bea5851d71339668c03d7"
   },
   {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_anubis.glb",
+   "s": 608900,
+   "h": "e8f7f0c79348776b942e37707acf40d59e4f695fa3db277b3f35a100bc43f569"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_artus.glb",
+   "s": 1080860,
+   "h": "b5f5081852bfbcc6e8099b52ad949af4aa8bd3be395cc03971e55466c6cb86bb"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_beowulf.glb",
+   "s": 1205060,
+   "h": "7b3f9111e75dfa45deab08413ff873657ce6a7f9de80147b97741142074805ff"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_dracula.glb",
+   "s": 680144,
+   "h": "90d377dae44bfb5e1ef88afef0ea76a44b13c3b35c14b397f73f8d0c9245607e"
+  },
+  {
    "p": "riftzone/client/public/assets/figuren/sf/sf_eisenkoenig.glb",
    "s": 873832,
    "h": "6ca9739e61cd1b91a74755efe8ba6325e48398a4e14b5c67c2ccd5d138bb1a8e"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_holmes.glb",
+   "s": 846104,
+   "h": "1889f9ffe6af84190b17183d2416443b0e4869c2d512ef0cfa1c2c7c63ee4826"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_minotaurus.glb",
+   "s": 607936,
+   "h": "fa1b96388561ce060e66254d7defb46bd94f027a8a8719f5ec5deedc75a3d5eb"
   },
   {
    "p": "riftzone/client/public/assets/figuren/sf/sf_neonlaeufer.glb",
@@ -18045,6 +18120,16 @@
    "p": "riftzone/client/public/assets/figuren/sf/sf_raumfahrerin.glb",
    "s": 841808,
    "h": "703392b170b522a5722e68340cf53a19c2e4e5dba0d5adc0208f8a6f359354e9"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_reiter.glb",
+   "s": 719536,
+   "h": "6cf0a3c93dfa51c0d633c048ed0fd7d7b85718a7de98e1458437c4d0bf453fac"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_robin.glb",
+   "s": 1900228,
+   "h": "a7328699ae22a5a68f43207786dfe666b26aa3074ee890a95cd3268c3acce07a"
   },
   {
    "p": "riftzone/client/public/assets/figuren/sf/sf_samurai.glb",
@@ -18075,6 +18160,11 @@
    "p": "riftzone/client/public/assets/figuren/sf/sf_templer.glb",
    "s": 1528324,
    "h": "f5b44b2f6edfcc86602a3ac911582722ee2cd0e235a49262f35c3eb5c659ff88"
+  },
+  {
+   "p": "riftzone/client/public/assets/figuren/sf/sf_wukong.glb",
+   "s": 1156104,
+   "h": "af189be8c27150f6fef03b42cf3aa866c2f0069fd0db9173f17679f74860da39"
   },
   {
    "p": "riftzone/client/public/assets/figuren/sf/sf_ziva.glb",
@@ -18878,8 +18968,8 @@
   },
   {
    "p": "riftzone/client/src/ui/styles.css",
-   "s": 37006,
-   "h": "15cfffb2f07c2874a3e211568276ad2fa7d2795a4084999e69a4ad0146791a5f"
+   "s": 40395,
+   "h": "ac85777f7335cd63bd38a4486a53952dced96802d7a4ea1b3bc000031fb27652"
   },
   {
    "p": "riftzone/deploy/Caddyfile.example",
@@ -20644,7 +20734,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241238,
-   "h": "d76211aaec92782ad70158b52cca9b5e322762b8d1128cc2485b727968606c9c"
+   "h": "33b2ad75dc5e2c8afc77d7ef1624ebc4704540fad2c488b197373e7c365cb9f3"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
