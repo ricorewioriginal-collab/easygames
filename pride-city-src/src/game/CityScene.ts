@@ -1,5 +1,6 @@
 /* Stadt-Szene (Babylon.js): Rainbow City zum Herumlaufen (Spielmodus) und als Kulisse fürs Titelmenü (Kameraflug,
    tanzende Leute). Alle Menschen sind Rocketbox-Figuren. */
+import { Spektakel } from './spektakel';
 import { CityFx } from './effekte';
 import { newBody, hurt as hurtBody, regen, heal, clinicBill, newWreck, carHit, carState, burnTick, blast, HP_MAX, type Wreck } from './leib';
 import { planRamps, buildRamps, onRamp, scoreJump, doneJumps, RAMP_H, MIN_V, type Ramp } from './sprung';
@@ -718,6 +719,7 @@ export class CityScene implements GameScene {
   ramps: Ramp[] = [];
   /* ---------- Leben, Schaden, Brand und Explosion ---------- */
   fx!: CityFx;
+  readonly spektakel = new Spektakel(this);
   readonly body = newBody();
   private dead = false;
   private autoT = 45;
@@ -735,6 +737,8 @@ export class CityScene implements GameScene {
     const ko = hurtBody(this.body, n); this.g.hud.hp(this.body.hp / HP_MAX);
     if (ko) this.die();
   }
+  /** Belohnung mit Banner (Spektakel, Nebenjobs) */
+  reward(money: number, rep: number, title: string, sub: string) { const s = this.g.save.data; s.money += money; s.rep += rep; sfx('coin'); this.refreshHud(); this.g.hud.banner(title, sub, 'good', 3600); }
   /** Treffer an einer anderen Figur: Blutspritzer */
   bleed(at: Vector3, big = false) { if (this.g.save.data.settings.blood !== false) this.fx.blood(new Vector3(at.x, at.y + 1.15, at.z), big); }
   private die() {
@@ -759,6 +763,7 @@ export class CityScene implements GameScene {
   private wreckOf(o: TransformNode, car?: Car) { let w = this.wrecks.get(o); if (!w) { w = { ...newWreck(), car, t: 0 }; this.wrecks.set(o, w); } return w; }
   /** Schaden an einem Fahrzeug (Rauch → Feuer → Explosion) */
   damageCar(o: TransformNode, n: number, car?: Car) {
+    if (car?.rush) this.spektakel.hit(car);
     const w = this.wreckOf(o, car), was = carState(w), now = carHit(w, n);
     if (now === 'fire' && was !== 'fire' && this.drive?.o === o) { sfx('miss'); toast('🔥 Dein Wagen brennt! Raus da, bevor er explodiert!', 3200); }
     else if (now === 'smoke' && was === 'ok' && this.drive?.o === o) toast('💨 Der Motor qualmt. Noch ein paar Rempler und er fängt Feuer.', 2600);
@@ -1121,7 +1126,7 @@ export class CityScene implements GameScene {
       const nx = dx / d, nz = dz / d, hit = Math.abs(c.v) * Math.max(.25, Math.abs(Math.sin(this.mv) * nx + Math.cos(this.mv) * nz));
       o.position.x -= nx * (3 - d) * .5; o.position.z -= nz * (3 - d) * .5;
       if (hit > 2.5 && !t.bump) {
-        this.world.knock(t, nx, nz, hit * .8); c.v *= .45;
+        this.world.knock(t, nx, nz, hit * .8); c.v *= .45; if (t.rush) this.spektakel.hit(t);
         if (hit > 6) { this.damageCar(t.o as TransformNode, hit * 3.2, t); if (!fly && !boat) this.damageCar(o as TransformNode, hit * 2.4); }
         if (hit > 13 && !c.def.air) this.hurt(Math.round((hit - 13) * 1.5));
         this.shake = Math.min(.6, hit / 30); sfx(hit > 9 ? 'crash' : 'hit');
@@ -1610,6 +1615,7 @@ export class CityScene implements GameScene {
     if (!busy) this.combat.update(dt, t);
     if (!busy) { const was = this.body.hp; regen(this.body, dt); if (Math.floor(was) !== Math.floor(this.body.hp)) this.g.hud.hp(this.body.hp / HP_MAX); this.wreckTick(dt); }
     this.fx.update(dt);
+    this.spektakel.update(dt, !busy && !this.cine && !this.dead && !this.gig && this.mode === 'play' && this.combat.wanted.stars === 0 && !this.isles.some((i) => i.active), this.player.root.position, this.world.night > .5);
     // Autosave: alle 45 s (nicht im K.O., nicht während Fahndung)
     if (!busy && !this.dead && (this.autoT -= dt) <= 0) { this.autoT = 45; if (this.combat.wanted.stars === 0) { g.save.write(); g.hud.saved(); } }
     if (!this.gig && (this.brawl.fighting || this.brawl.chasing)) this.brawl.clear();
