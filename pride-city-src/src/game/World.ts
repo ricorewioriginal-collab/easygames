@@ -1054,12 +1054,12 @@ export class World {
   }
   private traffic(dt: number, player?: Vector3) {
     this.sigUpdate(dt);
-    const cars = this.cars, low = this.low, far = low ? 95 : 125, statics = this.statics?.() || [];
+    const cars = this.cars, low = this.low, far = low ? 72 : 95, statics = this.statics?.() || [];
     // ein Auto je Bild prüfen: zu weit weg → außer Sicht in deiner Nähe wieder einsetzen
     if (player && cars.length) {
       const c = cars[this.respawnI++ % cars.length];
       if (!c.off && Math.hypot(c.o.position.x - player.x, c.o.position.z - player.z) > far) {
-        const v = this.view; this.placeCar(c, player.x, player.z, 42, far * .8, v ? { x: v.fx, z: v.fz } : undefined);
+        const v = this.view; this.placeCar(c, player.x, player.z, 34, far * .8, v ? { x: v.fx, z: v.fz } : undefined);
       }
     }
     for (let i = 0; i < cars.length; i++) {

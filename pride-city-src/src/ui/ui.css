@@ -140,6 +140,8 @@ html[data-input=touch] #hints { display: none; }
 #hud .banner.info b { color: #5ce1ff; font-size: clamp(22px, 4vw, 40px); }
 #hud .banner small { display: block; margin-top: 8px; font-weight: 800; font-size: clamp(14px, 2vw, 20px); text-shadow: 0 2px 6px #000; }
 #hud .toast { position: absolute; left: 50%; top: calc(74px + var(--safe-t)); translate: -50% 0; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+/* hochkant am Handy: Meldungen unter den HUD-Spalten statt über Ziel, Radar und Knöpfen */
+@media (pointer: coarse) and (orientation: portrait) { #hud .toast { top: calc(48% + var(--safe-t)); } }
 #hud .toast div { padding: 9px 16px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--line); font-weight: 700; animation: fadein .25s both; max-width: 86vw; text-align: center; }
 #hud .marker { position: absolute; translate: -50% -100%; font-size: 26px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); animation: bob 1.2s infinite; }
 #hud .marker small { display: block; font-size: 11px; font-weight: 800; text-align: center; background: rgba(0,0,0,.55); border-radius: 8px; padding: 1px 6px; margin-top: 2px; white-space: nowrap; }
@@ -378,13 +380,14 @@ body:has(#hud:not(.hidden)) .screen.title { background: rgba(9,6,20,.8); backdro
 #hud .rwheel .mid em { font: 900 clamp(10px, 1.6vmin, 13px)/1 system-ui, sans-serif; letter-spacing: .2em; color: var(--c); font-style: normal; }
 #hud .rwheel .mid b { font: italic 900 clamp(18px, 4.4vmin, 32px)/1.05 system-ui, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 0 0 18px var(--c); }
 #hud .rwheel .mid small { font-weight: 700; font-size: clamp(12px, 2.2vmin, 16px); opacity: .92; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-#hud .nowplay { position: absolute; left: calc(clamp(10px, 2vw, 24px) + clamp(120px, 16vw, 180px) + 12px); bottom: calc(58px + var(--safe-b)); max-width: min(46vw, 420px); padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(255,63,176,.55); background: rgba(10,6,24,.72); color: #fff; text-align: left; display: none; pointer-events: auto; cursor: pointer; font: inherit; }
+#hud .nowplay { position: fixed; left: calc(clamp(10px, 2vw, 24px) + clamp(120px, 16vw, 180px) + 12px); bottom: calc(58px + var(--safe-b)); max-width: min(46vw, 420px); padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(255,63,176,.55); background: rgba(10,6,24,.72); color: #fff; text-align: left; display: none; pointer-events: auto; cursor: pointer; font: inherit; }
 #hud .nowplay.on { display: block; }
 #hud .nowplay.talk span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; font-weight: 600; }
 #hud .nowplay.talk { max-width: min(62vw, 480px); }
 #hud .nowplay b { display: block; font-size: .78em; font-weight: 900; color: #ff8ad1; letter-spacing: .04em; text-transform: uppercase; }
 #hud .nowplay span { display: block; font-weight: 700; font-size: .9em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (pointer: coarse) { #hud .nowplay { left: 50%; translate: -50% 0; bottom: auto; top: calc(8px + var(--safe-t)); max-width: 40vw; padding: 5px 10px; font-size: .85em; } }
+/* am Handy fließt der Sender in der linken Spalte unter Ziel und Bedürfnissen (vorher mittig oben über der Kapitel-Box) */
+@media (pointer: coarse) { #hud .nowplay { position: static; max-width: 100%; padding: 5px 10px; font-size: .85em; box-sizing: border-box; } }
 body:has(#ui .screen) #hud :is(.rwheel, .nowplay) { visibility: hidden; }
 
 /* Online: Einladung mit Code, Link und QR-Code */
@@ -525,10 +528,11 @@ body:has(#hud:not(.hidden)) .screen.title.tune .panel p { margin: .25em 0; }
 .gramGrid figcaption { position: absolute; inset: auto 0 0 0; padding: 3px 5px; font-size: .62em; line-height: 1.25; background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; }
 
 /* Tacho beim Fahren (Tempo, Tank) */
-#hud .speedo { position: absolute; left: clamp(10px, 2vw, 24px); bottom: calc(14px + var(--safe-b) + clamp(120px, 16vw, 180px) + 52px); padding: 5px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); font-weight: 900; font-size: .9em; white-space: nowrap; display: none; pointer-events: none; }
+#hud .speedo { position: fixed; left: clamp(10px, 2vw, 24px); bottom: calc(14px + var(--safe-b) + clamp(120px, 16vw, 180px) + 52px); padding: 5px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); font-weight: 900; font-size: .9em; white-space: nowrap; display: none; pointer-events: none; }
 #hud .speedo.on { display: block; }
 #hud .speedo.low { color: #ff8a5d; animation: pulse 1.2s infinite; }
-@media (pointer: coarse) { #hud .speedo { left: auto; right: 10px; bottom: auto; top: calc(300px + var(--safe-t)); font-size: .78em; } }
+/* am Handy fließt der Tacho in der rechten Spalte unter Radar und Waffe (vorher fest bei 300 px, lag unter „Klaps“) */
+@media (pointer: coarse) { #hud .speedo { position: static; order: 9; font-size: .78em; } }
 /* Leerlauf-Kamera: Kinobalken, HUD und Touch-Knöpfe blenden aus (bleiben bedienbar) */
 #hud, #touch, #hints { transition: opacity .8s; }
 body.pc-idle #hud, body.pc-idle #touch, body.pc-idle #hints { opacity: 0; }

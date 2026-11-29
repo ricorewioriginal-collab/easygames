@@ -26,7 +26,7 @@ import type { PBRMaterial, Scene } from '../engine/bjs';
 export type StreetKind = 'walker' | 'police' | 'fire' | 'worker' | 'curb' | 'medic' | 'security' | 'chef' | 'courier' | 'szene';
 export interface StreetNpc { a: Actor; kind: StreetKind; name: string; color: string; path: Array<[number, number]>; wp: number; wait: number; id?: string; anim?: Anim; talking?: boolean; down?: boolean; chase?: boolean; away?: boolean; /** läuft Hand in Hand neben dieser Person */ mate?: StreetNpc; /** feste Blickrichtung */ yaw?: number; /** springt gerade vor einem Auto zur Seite */ dodge?: { vx: number; vz: number; t: number };
   /** Tagesablauf (leben.ts): Runde tagsüber und abends, eigener Rhythmus; Flucht vor Ärger, schon die Polizei gerufen */
-  home?: Array<[number, number]>; out?: Array<[number, number]>; h?: number; flee?: number; called?: boolean; seen?: number; /** wie lange du schon zu dicht dran bist bzw. hinterherläufst */ close?: number; follow?: number; /** geht mit Hund Gassi */ dog?: Pet3D; dogName?: string }
+  home?: Array<[number, number]>; out?: Array<[number, number]>; h?: number; flee?: number; called?: boolean; seen?: number; /** wie lange du schon zu dicht dran bist bzw. hinterherläufst */ close?: number; follow?: number; /** geht mit Hund Gassi */ dog?: Pet3D; dogName?: string; /** Passant*in aus dem Pool um dich herum (wird außer Sicht neu eingesetzt) */ amb?: boolean }
 export interface Parked { o: Node3; name: string; yaw: number; v: number; def: CarDef; /** dein eigener Wagen aus der Garage */ own?: boolean; /** geliehen aus dem Verkehr: fährt später seine Runde weiter */ route?: Car }
 
 const LINES: Record<Exclude<StreetKind, 'worker' | 'curb' | 'szene'>, string[]> = {
@@ -51,6 +51,10 @@ const block = (a: number, b: number, rev = false): Array<[number, number]> => {
   const p: Array<[number, number]> = [[a + 5.4, b + 5.4], [a + 24.6, b + 5.4], [a + 24.6, b + 24.6], [a + 5.4, b + 24.6]];
   return rev ? p.reverse() : p;
 };
+/** Häuserblöcke mit Gehweg-Runde (Innenstadt und Hochstadt) für den Passant*innen-Pool */
+const AMB_BLOCKS: Array<[number, number]> = [];
+for (const a of [-60, -30, 0, 30]) for (const b of [-60, -30, 0, 30]) AMB_BLOCKS.push([a, b]);
+for (const a of [90, 120, 150, 180]) for (const b of [-60, -30, 0, 30]) AMB_BLOCKS.push([a, b]);
 const L = (rb: string, style?: string): Look => ({ body: rb, rb, palette: 'rainbow', skin: 0, style });
 /** Szene-Looks der Passant*innen: fast alle zeigen Farbe */
 const WALK_STYLE = ['regenbogen', 'lesbisch', 'bear', 'trans', 'lederjacke', 'crop', 'bi', 'glitzer', 'pan', 'enby', '', 'pink'];
@@ -141,6 +145,12 @@ export class Street {
       const ty = SZENE[id], rb = szeneRb(ty, 'street' + i), [x, z] = clear(x0, z0);
       jobs.push(mk({ ...L(rb, ty.style), outfit: szeneOutfit(ty, !!ty.adult), gear: ty.gear, hot: !!ty.adult }, 'szene', ty.name, ty.color, [[x, z]], id, ty.anim[i % ty.anim.length]).then((n) => { n.yaw = yaw; }));
     });
+    // Leute um dich herum (wie im Open-World-Krimi): ein Pool, der außer Sicht in deiner Nähe wieder auftaucht – die Gehwege sind nie leer
+    const pool = matchMedia('(pointer: coarse)').matches ? 8 : 14;
+    for (let i = 0; i < pool; i++) {
+      const [a, b] = AMB_BLOCKS[i % AMB_BLOCKS.length];
+      jobs.push(mk(L(WALKERS[(i * 5 + 3) % WALKERS.length], WALK_STYLE[(i * 7 + 2) % WALK_STYLE.length]), 'walker', NAMES[(i * 5 + 3) % NAMES.length], '#8fa3c8', block(a, b, i % 2 === 0)).then((n) => { n.amb = true; n.wp = (i % 4) || 1; }));
+    }
     await Promise.all(jobs);
     // Sexarbeiter*innen klar erkennbar: Leuchtschild mit Name und Angebot, roter Kreis (sichtbar nur mit 18+ und nachts, wie die Figur)
     for (const n of this.people) {
@@ -319,6 +329,12 @@ export class Street {
       if (Vector3.DistanceSquared(d.root.position, ref) < anim * anim) d.update(dt, h > 0 && this.life ? this.life.player : n.a.root.position, h > 0 || n.talking === true, [-999, 999, -999, 999]);
       if (Vector3.Distance(d.root.position, n.a.root.position) > 8) d.place(n.a.root.position.x - .8, n.a.root.position.z, n.a.root.rotation.y);
     }
+    // Pool: eine Person je Bild prüfen; zu weit weg → auf einem Block in deiner Nähe (bevorzugt hinter der Kamera) neu einsetzen
+    const amb = this.people.filter((n) => n.amb);
+    if (amb.length) {
+      const n = amb[this.ambI++ % amb.length];
+      if (!n.talking && !n.chase && !n.down && Vector3.DistanceSquared(n.a.root.position, ref) > 58 * 58) this.respawn(n, ref);
+    }
     this.people.forEach((n, i) => {
       const life = this.life, ph = n.home && life ? phaseAt(life.hour, n.h!) : null;
       const show = n.away ? false : n.kind === 'worker' || n.kind === 'curb' ? adult && night > .4 : ph ? ph !== 'schlaf' : n.kind === 'walker' ? (night < .5 || i % 2 === 0 || !!n.mate || n.yaw !== undefined) : n.kind === 'security' ? night > .3 : n.kind === 'szene' ? !SZENE[n.id!]?.adult || (adult && night > .3) : true;
@@ -419,6 +435,22 @@ export class Street {
     });
   }
 
+  private ambI = 0;
+  private respawn(n: StreetNpc, ref: Vector3) {
+    const v = this.world.view;
+    let best: [number, number] | null = null, bs = -1e9;
+    for (let k = 0; k < 10; k++) {
+      const [a, b] = AMB_BLOCKS[Math.floor(Math.random() * AMB_BLOCKS.length)], path = block(a, b, Math.random() < .5), wp = Math.floor(Math.random() * 4);
+      const [x, z] = path[wp], d = Math.hypot(x - ref.x, z - ref.z);
+      if (d < 16 || d > 50 || !walkable(x, z)) continue;
+      // hinter der Kamera ist besser (niemand ploppt sichtbar auf)
+      const sc = v ? -((x - ref.x) * v.fx + (z - ref.z) * v.fz) / d : 0;
+      if (sc > bs) { bs = sc; best = [x, z]; n.path = path; n.wp = (wp + 1) % 4; }
+    }
+    if (!best) return;
+    n.a.root.position.set(best[0], .1, best[1]); n.wait = Math.random() * 2; n.dodge = undefined; n.flee = undefined;
+    if (n.dog) n.dog.place(best[0] - .8, best[1], 0);
+  }
   /** Zeug*in: nächste sichtbare Person (keine Uniform), die gerade frei ist */
   witness(p: Vector3, r: number) {
     let best: StreetNpc | null = null, bd = r;
