@@ -8,7 +8,7 @@ BI.VEH = {
   police:    { name: 'Polizeiauto', icon: '🚓', max: 27, rev: 7, acc: 13, brake: 24, drag: 5, turn: 1.9, kind: 'car', horn: 'car', siren: 'police', cols: [-1.2, 1.2], r: 1.05, cam: 9 },
   ambulance: { name: 'Krankenwagen', icon: '🚑', max: 24, rev: 6, acc: 10, brake: 22, drag: 5, turn: 1.7, kind: 'car', horn: 'truck', siren: 'ambulance', cols: [-1.5, 1.5], r: 1.2, cam: 10.5 },
   fire:      { name: 'Feuerwehr', icon: '🚒', max: 19, rev: 5, acc: 8, brake: 20, drag: 5, turn: 1.4, kind: 'car', horn: 'truck', siren: 'fire', water: true, cols: [-2.2, 0, 2.2], r: 1.4, cam: 12 },
-  bus:       { name: 'Bus', icon: '🚌', max: 16, rev: 5, acc: 6, brake: 18, drag: 4, turn: 1.3, kind: 'car', horn: 'bus', cols: [-2.8, 0, 2.8], r: 1.45, cam: 13 },
+  bus:       { name: 'Bus', icon: '🚌', max: 17, rev: 6, acc: 8.5, brake: 22, drag: 4, turn: 1.8, kind: 'car', horn: 'bus', cols: [-2.6, 0, 2.6], r: 1.3, cam: 13 },
   tractor:   { name: 'Traktor', icon: '🚜', max: 10, rev: 4, acc: 5, brake: 14, drag: 4, turn: 1.5, kind: 'tractor', horn: 'tractor', open: true, offroad: 1, cols: [-.8, 1], r: 1.2, cam: 8, mow: 2.2 },
   combine:   { name: 'Mähdrescher', icon: '🌾', max: 8, rev: 3, acc: 4, brake: 12, drag: 4, turn: 1.2, kind: 'tractor', horn: 'tractor', offroad: 1, cols: [-1.8, 0, 1.8], r: 1.8, cam: 12, mow: 3.4 },
   bicycle:   { name: 'Fahrrad', icon: '🚲', max: 9, rev: 2.5, acc: 6, brake: 14, drag: 4, turn: 2.4, kind: 'cycle', horn: 'bell', cols: [-.35, .35], r: .45, open: true, cam: 6 },
@@ -400,14 +400,16 @@ BI.tailMat = new THREE.MeshBasicMaterial({ color: 0xa02020 });
       return this.collide(W, fx);
     }
     collide(W, fx) {
-      let bumped = 0; const p = {};
+      let bumped = 0, nx = 0, nz = 0; const p = {};
       for (const off of this.cols) {
         const cx = this.x + Math.sin(this.h) * off, cz = this.z + Math.cos(this.h) * off;
         W.resolve(cx, cz, this.r, p);
-        if (p.hit) { const dx = p.x - cx, dz = p.z - cz; if (dx * dx + dz * dz > 1e-8) { this.x += dx; this.z += dz; bumped = Math.max(bumped, Math.hypot(dx, dz)); } }
+        if (p.hit) { const dx = p.x - cx, dz = p.z - cz; if (dx * dx + dz * dz > 1e-8) { this.x += dx; this.z += dz; nx += dx; nz += dz; bumped = Math.max(bumped, Math.hypot(dx, dz)); } }
       }
       if (bumped > .02) {
-        const sp = Math.abs(this.v); this.v *= .55;
+        /* an Wänden entlang gleiten: nur der Anteil, der gegen die Wand drückt, bremst (lange Fahrzeuge wie der Bus bleiben so nicht hängen) */
+        const sp = Math.abs(this.v), nl = Math.hypot(nx, nz) || 1, hit = Math.abs(Math.sin(this.h) * nx / nl + Math.cos(this.h) * nz / nl); this.v *= 1 - .5 * Math.min(1, hit * 1.2);
+        if (hit < .5) return 0;
         if (sp > 6 && fx) fx.burst(this.x + Math.sin(this.h) * 1.5, .5, this.z + Math.cos(this.h) * 1.5, 6, [BI.C.dust, BI.C.white], 3, .6, 30, 2);
         return sp;
       }

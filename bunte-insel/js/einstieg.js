@@ -26,6 +26,7 @@ BI.createEinstieg = function (G) {
     document.head.appendChild(st); }
 
   /* ===== 🎉 Knöpfe nach und nach ===== */
+  const sOn = () => !(G.story && G.story.storyOn) || G.story.storyOn(); /* Einstieg Schritt für Schritt nur im Story-Modus – in der Freien Welt ist alles da */
   const newbie = () => !E().fun && G.story && G.story.index && G.story.index() === 0;
   if (!newbie()) E().fun = 1;
   K.unlockFun = function (quiet) {
@@ -46,7 +47,7 @@ BI.createEinstieg = function (G) {
   const talked = () => (save.talked || []).length > 0 || !!(save.story && save.story.ev && save.story.ev.talk);
   K.arrowOn = () => !!(arrow && arrow.visible);
   function updateArrow(dt, playing) {
-    const want = playing && G.story && G.story.index && G.story.index() === 0 && !talked() && !(G.story.introPending && G.story.introPending()) && !(G.dlg() && G.dlg().open) && !G.P.veh;
+    const want = playing && sOn() && G.story && G.story.index && G.story.index() === 0 && !talked() && !(G.story.introPending && G.story.introPending()) && !(G.dlg() && G.dlg().open) && !G.P.veh;
     if (!want) { if (arrow) arrow.visible = false; return; }
     const F = (G.folk && G.folk()) || []; let best = null, bd = 60;
     for (const n of F) { const g = n.c && n.c.group; if (!g || !g.visible) continue; const d = Math.hypot(g.position.x - G.P.x, g.position.z - G.P.z); if (d < bd) { bd = d; best = g; } }
@@ -72,7 +73,8 @@ BI.createEinstieg = function (G) {
 
   let started = false;
   K.update = function (dt, playing) {
-    if (playing && !started) { started = true; if (!E().fun) document.body.classList.add('biNew'); }
+    if (playing && !started) { started = true; if (!E().fun && sOn()) document.body.classList.add('biNew'); }
+    if (!sOn() && document.body.classList.contains('biNew')) document.body.classList.remove('biNew');
     if (!E().fun && G.story && G.story.index && G.story.index() >= 1) K.unlockFun(!playing);
     updateArrow(dt, playing); updateWeek(dt, playing);
   };

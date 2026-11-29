@@ -597,8 +597,8 @@ Eine bunte Hüpf-Insel über die Brücke im Westen (🧭 → „Hüpfland“). P
 - 🐟 Fische im Sammelbuch: 0 von 14 (am See & Strand angeln)
 - 🐞 Käfer im Sammelbuch: 0 von 14 (Kescher im Gras)
 - 🐚 Funde im Sammelbuch: 0 von 14 (glitzernde Stellen am Strand)
-- 🌈 Heute: Regenbogen-Tag – Heute zeigt sich immer wieder ein Regenbogen mit bunten Sternen!
-- 🌟 Tagesglück: heute 🐜 Krabbel fangen (+2 ⭐)
+- 🎪 Heute: Angelfest – Heute beißen die Fische besser – seltene sind dreimal so oft da, und die ersten 5 Fänge geben extra ⭐!
+- 🌟 Tagesglück: heute 🐬 Delfi fangen (+2 ⭐)
 
 ### 🎬 Dampfer-Hafen
 
@@ -855,6 +855,7 @@ So bekommst du jeden Sticker:
 | 🦖 Hüpf-Profi | Schaffe das Hüpf-Abenteuer am Automaten |
 | 🪨 Brocko-Kitzler | Kitzle Felsenkönig Brocko in seiner Burg durch |
 | 🌞 Hüpf-Held | Schaffe die Geschichte des Hüpflands (Der Sonnenstern) |
+| 🏛️ Museums-Forscher | Bring Ida 10 Stücke ins Inselmuseum |
 | 🌀 Portal-Finder | Finde das Taschi-Portal in Taschi-Land |
 | 🚀 Portal-Reisender | Reise durchs Portal ins Taschi-Spiel |
 | 🌀 Weltenreisender | Reise durch ein Spiel-Portal in eine andere Welt |
