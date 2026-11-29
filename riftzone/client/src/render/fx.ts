@@ -486,6 +486,27 @@ export function makeShell(): THREE.Object3D {
   return g;
 }
 
+/** Versorgungskiste am Fallschirm (Kiste unten, Schirm 5 m darüber) */
+export function makeSupply(): THREE.Object3D {
+  const g = new THREE.Group();
+  const crate = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.8, 0.8), new THREE.MeshStandardMaterial({ color: 0x3fd8ff, emissive: 0x0a4a66, roughness: 0.5, metalness: 0.3 }));
+  g.add(crate);
+  const band = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.12, 0.84), new THREE.MeshStandardMaterial({ color: 0x20252e, roughness: 0.7 }));
+  g.add(band);
+  const chute = new THREE.Mesh(
+    new THREE.SphereGeometry(2.6, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2.4).scale(1, 0.55, 1).translate(0, 4.4, 0),
+    new THREE.MeshStandardMaterial({ color: 0xff7a2e, side: THREE.DoubleSide, roughness: 0.8 }),
+  );
+  g.add(chute);
+  const lm = new THREE.LineBasicMaterial({ color: 0xdddddd });
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * Math.PI * 2;
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.4, 0), new THREE.Vector3(Math.cos(a) * 2.2, 4.6, Math.sin(a) * 2.2)]);
+    g.add(new THREE.Line(geo, lm));
+  }
+  return g;
+}
+
 export function makeGrenade(): THREE.Object3D {
   return new THREE.Mesh(weaponGeometry(7, 1), weaponMaterial);
 }

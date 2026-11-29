@@ -13,6 +13,7 @@ import {
   reloadFor,
   rollAmmoBox,
   rollChest,
+  rollSupply,
   rollFloor,
   stackSize,
   weapon,
@@ -129,6 +130,11 @@ export interface GroundItem {
   noAutoUntil?: number;
 }
 
+/** Geschoss-Kennung einer fallenden Versorgungskiste (keine Waffe) */
+export const SUPPLY_DROP = 102;
+/** Darstellungsvariante (style) gelandeter Versorgungskisten */
+export const SUPPLY_STYLE = 2;
+
 /** Schützen-ID für Einschlag-Ereignisse ohne Schuss (Bolzen); passt in u16 des Protokolls */
 export const NO_SHOOTER = 0xffff;
 
@@ -235,6 +241,8 @@ export class Match {
   /** Bearbeitete Bauteile: Rasterschlüssel → ursprüngliches Teil, aktuelle Teilstücke, Variante */
   private readonly edits = new Map<string, { base: Piece; ids: number[]; variant: number }>();
   private readonly editOf = new Map<number, string>();
+  /** gelandete Versorgungskisten (Bauteil-IDs) */
+  private readonly supplies = new Set<number>();
   private readonly growing = new Map<number, number>(); // Bauteil → Wachstum 0..1
   private nextItemId = 1;
   private nextProjId = 1;
@@ -580,7 +588,11 @@ export class Match {
     this.stepProjectiles();
     this.stepGrowing();
     if (this.phase === Phase.Play) {
-      if (stepZone(this.zone, DT, this.cfg.zoneScale, this.rng, this.world.terrain)) this.events.push({ t: 'zone' });
+      if (stepZone(this.zone, DT, this.cfg.zoneScale, this.rng, this.world.terrain)) {
+        this.events.push({ t: 'zone' });
+        // Beim Schrumpfen der Phasen 1–4 fällt eine Versorgungskiste in den nächsten sicheren Kreis
+        if (this.zone.shrinking && this.zone.phase >= 0 && this.zone.phase <= 3) this.dropSupply();
+      }
       this.zoneDamage();
     }
     this.recordHistory();
@@ -892,7 +904,7 @@ export class Match {
         if (pc.state) break;
         this.world.setState(pc.id, 1);
         this.events.push({ t: 'state', id: pc.id, state: 1 });
-        const specs = t.type === 'chest' ? rollChest(this.rng, 0) : rollAmmoBox(this.rng);
+        const specs = t.type === 'chest' ? (this.supplies.has(pc.id) ? rollSupply(this.rng) : rollChest(this.rng, 0)) : rollAmmoBox(this.rng);
         // Gegenstände zwischen Kiste und Spieler auffächern
         let tx = b.x - pc.x,
           tz = b.z - pc.z;
@@ -1360,9 +1372,36 @@ export class Match {
     this.events.push({ t: 'shot', pid: p.id, w: wid, ox: ray.ex, oy: ray.ey, oz: ray.ez, ex: ray.ex + dx * 2, ey: ray.ey + dy * 2, ez: ray.ez + dz * 2, hit: 0 });
   }
 
+  /** Versorgungskiste über einem zufälligen Punkt im Zielkreis abwerfen. */
+  dropSupply(): void {
+    const z = this.zone;
+    const a = this.rng.next() * Math.PI * 2,
+      r = Math.sqrt(this.rng.next()) * z.tr * 0.7;
+    const x = clamp(z.tx + Math.cos(a) * r, 40, MAP_SIZE - 40),
+      zz = clamp(z.tz + Math.sin(a) * r, 40, MAP_SIZE - 40);
+    const y = Math.max(this.world.terrain.height(x, zz), WATER_LEVEL) + 110;
+    this.projectiles.push({ id: this.nextProjId++, owner: -1, weapon: SUPPLY_DROP, x, y, z: zz, vx: 0, vy: -5, vz: 0, fuse: 999, alive: true, rarity: 4 });
+  }
+
+  private stepSupply(pr: Projectile): void {
+    pr.y += pr.vy * DT;
+    const g = this.world.groundAt(pr.x, pr.z, 0.7, pr.y + 1);
+    const ground = Math.max(g.h, WATER_LEVEL);
+    if (pr.y > ground) return;
+    pr.alive = false;
+    const piece = makePiece(Kind.Chest, pr.x, ground + 0.4, pr.z, 0.55, 0.4, 0.4, { mat: Mat.Wood, style: SUPPLY_STYLE });
+    const id = this.world.add(piece);
+    this.supplies.add(id);
+    this.events.push({ t: 'pieceAdd', p: piece });
+  }
+
   private stepProjectiles(): void {
     for (const pr of this.projectiles) {
       if (!pr.alive) continue;
+      if (pr.weapon === SUPPLY_DROP) {
+        this.stepSupply(pr);
+        continue;
+      }
       pr.fuse -= DT;
       const grenade = pr.weapon === GRENADE_ID;
       const pw = WEAPONS[pr.weapon]!;

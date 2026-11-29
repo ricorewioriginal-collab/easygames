@@ -14,6 +14,7 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Riftfähre, Absprung, freier Fall, Sturzflug, steuerbarer Gleiter | ✅ Gleiter öffnet automatisch in 70 m Höhe |
 | Schrumpfender Riftsturm | ✅ 7 Phasen, steigender Schaden, Zielkreis auf Karte/Minikarte, Tempo wählbar |
 | Zufällige Beute | ✅ Bodenbeute an ~500 Punkten, Riftkisten, Munitionskisten (je Match neu ausgewürfelt) |
+| Versorgungskisten aus der Luft | ✅ Phasen 1–4 schwebt eine Kiste am Schirm in den neuen Kreis (Schild mit Entfernung), zwei starke Waffen, Munition, Schildtank, Material |
 | Ergebnis, EP, Herausforderungen | ✅ |
 
 ## Bewegung & Kampf

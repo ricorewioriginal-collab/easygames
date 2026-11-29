@@ -694,3 +694,17 @@ export function rollAmmoBox(rng: Rng): DropSpec[] {
   if (rng.chance(0.4)) out.push({ kind: DropKind.Item, id: GRENADE_ID, rarity: 1, qty: 2 });
   return out;
 }
+
+/** Versorgungskiste aus der Luft: zwei starke Waffen (hohe Seltenheit), Heilung, viel Munition und Material. */
+export function rollSupply(rng: Rng): DropSpec[] {
+  const out: DropSpec[] = [];
+  for (let k = 0; k < 2; k++) {
+    const w = rollWeapon(rng, 4);
+    const def = WEAPONS[w.id]!;
+    w.rarity = Math.max(w.rarity, Math.min(4, def.rarities[def.rarities.length - 1]!), 2);
+    if (!def.rarities.includes(w.rarity)) w.rarity = def.rarities[def.rarities.length - 1]!;
+    out.push(w, { kind: DropKind.Ammo, id: def.ammo, rarity: 0, qty: ammoPack(def.ammo) * 2 });
+  }
+  out.push(rollConsumable(rng), { kind: DropKind.Item, id: 23, rarity: 2, qty: 1 }, { kind: DropKind.Material, id: rng.int(0, 2), rarity: 0, qty: 60 });
+  return out;
+}

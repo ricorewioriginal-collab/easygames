@@ -328,3 +328,37 @@ test('Bearbeiten: Wand → Tür → Fenster → ganz, Boden mit Loch', async () 
   assert.equal(floors().length, 4, 'Boden mit Loch: vier Streifen');
   assert.ok(w.raycast(f.x, f.y + 2, f.z, 0, -1, 0, 2.5).piece < 0, 'Loch ist offen');
 });
+
+test('Versorgungskiste fällt am Schirm, landet und enthält starke Beute', async () => {
+  const { Act, packAct } = await import('../shared/src/types');
+  const { Kind } = await import('../shared/src/pieces');
+  const { SUPPLY_STYLE } = await import('../shared/src/match');
+  const w = new World(flatTerrain(10));
+  const m = new Match(defaultConfig({ seed: 5, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
+  const foe = m.addPlayer('Feind', 1, false, defaultCosmetics());
+  m.start();
+  m.phase = Phase.Play;
+  for (const p of [me, foe]) {
+    p.body.mode = Mode.Ground;
+    p.body.y = 10;
+  }
+  m.dropSupply();
+  const crate = (): (typeof w.pieces)[number] | undefined => w.pieces.find((p) => p && p.alive && p.kind === Kind.Chest && p.style === SUPPLY_STYLE);
+  let n = 0;
+  while (!crate() && n++ < 2000) m.step();
+  const c = crate();
+  assert.ok(c, 'Kiste ist nicht gelandet');
+  assert.ok(Math.abs(c.y - 10.4) < 0.1, `Kiste liegt nicht auf dem Boden (y ${c.y})`);
+  me.body.x = c.x;
+  me.body.z = c.z + 1.5;
+  me.body.y = 10;
+  const before = m.items.length;
+  m.pushInput(me.id, { seq: 1, mx: 0, mz: 0, yaw: 0, pitch: 0, buttons: 0, actions: [packAct(Act.InteractPress)], viewTick: m.tick });
+  m.step();
+  assert.equal(c.state, 1, 'Kiste nicht geöffnet');
+  const loot = m.items.slice(before);
+  const weapons = loot.filter((i) => i.kind === 0 && i.item < 20);
+  assert.ok(loot.length >= 7, `zu wenig Beute (${loot.length})`);
+  assert.ok(weapons.length >= 2 && weapons.every((i) => i.rarity >= 2), 'Versorgung braucht zwei starke Waffen');
+});
