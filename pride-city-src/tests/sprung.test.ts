@@ -27,3 +27,13 @@ describe('Stuntsprünge', () => {
     expect(s.money).toBeGreaterThan(500);
   });
 });
+
+import { pickKind, nextGap } from '../src/game/spektakel';
+describe('Spektakel', () => {
+  it('Rangelei nur nachts, sonst Jagd/Unfall/Brand', () => {
+    for (let r = 0; r < 1; r += .05) expect(pickKind(r, false)).not.toBe('rangelei');
+    expect(pickKind(.1, true)).toBe('rangelei');
+    expect(pickKind(.99, false)).toBe('brand');
+    expect(nextGap(0)).toBeGreaterThanOrEqual(70);
+  });
+});
