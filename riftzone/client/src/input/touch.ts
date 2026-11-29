@@ -58,7 +58,9 @@ export class TouchControls {
       { id: 'wall', label: 'Wand', cls: 't-piece t-p0' },
       { id: 'floor', label: 'Boden', cls: 't-piece t-p1' },
       { id: 'ramp', label: 'Rampe', cls: 't-piece t-p2' },
+      { id: 'roof', label: 'Dach', cls: 't-piece t-p4' },
       { id: 'mat', label: 'Mat', cls: 't-piece t-p3' },
+      { id: 'edit', label: '✎ Bearbeiten', cls: 't-piece t-edit' },
       { id: 'interact', label: 'Aufheben', cls: 't-interact' },
       { id: 'sprint', label: '»', cls: 't-sprint' },
       { id: 'map', label: '◫', cls: 't-top t-map' },
@@ -105,7 +107,7 @@ export class TouchControls {
     vis('crouch', play && !c.vehicle);
     vis('reload', play && c.weapon && !c.building && !c.falling);
     vis('build', play && c.buildEnabled && !c.falling && !c.vehicle && !c.downed);
-    for (const id of ['wall', 'floor', 'ramp', 'mat']) vis(id, play && c.building);
+    for (const id of ['wall', 'floor', 'ramp', 'roof', 'mat', 'edit']) vis(id, play && c.building);
     vis('sprint', play && (c.vehicle || !c.falling) && !c.downed);
     vis('interact', !!c.interact);
     if (c.interact !== prev.interact) this.btns.get('interact')!.firstElementChild!.textContent = c.interact ?? '';
@@ -257,8 +259,14 @@ export class TouchControls {
       case 'ramp':
         if (down) S.push({ k: 'piece', n: 2 });
         break;
+      case 'roof':
+        if (down) S.push({ k: 'piece', n: 3 });
+        break;
       case 'mat':
         if (down) S.push({ k: 'buildMat' });
+        break;
+      case 'edit':
+        if (down) S.push({ k: 'edit' });
         break;
       case 'interact':
         T.interact = down;

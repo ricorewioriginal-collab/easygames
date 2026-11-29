@@ -22,6 +22,7 @@ export type OneShot =
   | { k: 'piece'; n: number }
   | { k: 'reload' }
   | { k: 'interact' }
+  | { k: 'edit' }
   | { k: 'buildMat' }
   | { k: 'drop' }
   | { k: 'ui'; a: UiAction }
@@ -126,6 +127,7 @@ export class Input {
       [K.wall, { k: 'piece', n: 0 }],
       [K.floor, { k: 'piece', n: 1 }],
       [K.ramp, { k: 'piece', n: 2 }],
+      [K.roof, { k: 'piece', n: 3 }],
       [K.reload, { k: 'reload' }],
       [K.interact, { k: 'interact' }],
       [K.buildMat, { k: 'buildMat' }],

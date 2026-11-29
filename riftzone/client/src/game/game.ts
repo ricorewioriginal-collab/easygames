@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { BUILD_COST, BUS_HEIGHT, DT, MAP_SIZE, PLAYER_HEIGHT, TICK_RATE, WATER_LEVEL } from '../../../shared/src/constants';
 import { computePlacement } from '../../../shared/src/building';
-import { GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
-import { NO_SHOOTER, Sfx, type MatchEvent } from '../../../shared/src/match';
+import { DropKind, GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
+import { NO_SHOOTER, SUPPLY_DROP, SUPPLY_STYLE, Sfx, type MatchEvent } from '../../../shared/src/match';
 import { clamp, lerp } from '../../../shared/src/math';
 import { bodyHeight } from '../../../shared/src/movement';
 import { Kind } from '../../../shared/src/pieces';
@@ -22,7 +22,7 @@ import { LocalTransport } from '../net/local';
 import type { Transport } from '../net/transport';
 import { ThirdPersonCamera } from '../render/camera';
 import { CharacterRig, CrowdLod, type CharState } from '../render/characters';
-import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBolt, makeBuggy, makeGrenade, makeRocket, makeShell } from '../render/fx';
+import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBolt, makeBuggy, makeGrenade, makeRocket, makeShell, makeSupply } from '../render/fx';
 import type { QualityProfile } from '../render/quality';
 import type { Renderer3D } from '../render/renderer';
 import { Sky } from '../render/sky';
@@ -349,7 +349,11 @@ export class Game {
           if (this.session.config?.build) this.pendingActs.push(packAct(Act.BuildPiece, sh.n));
           break;
         case 'reload':
-          this.pendingActs.push(packAct(Act.Reload));
+          // im Baumodus bearbeitet dieselbe Taste das Bauteil im Fadenkreuz (Tür, Fenster, Loch, Rampe drehen)
+          this.pendingActs.push(packAct(s.build ? Act.Edit : Act.Reload));
+          break;
+        case 'edit':
+          this.pendingActs.push(packAct(Act.Edit));
           break;
         case 'interact':
           this.pendingActs.push(packAct(Act.InteractPress));
@@ -814,14 +818,19 @@ export class Game {
       let o = this.projectiles.get(p.id);
       if (!o) {
         const pm = WEAPONS[p.weapon]?.model;
-        o = p.weapon === GRENADE_ID ? makeGrenade() : pm === 'crossbow' ? makeBolt() : pm === 'gl' ? makeShell() : makeRocket();
+        if (p.weapon === SUPPLY_DROP) {
+          toast('📦 Versorgungskiste im Anflug!', 3500);
+          audio.play('chest', null, 0.6);
+        }
+        o = p.weapon === SUPPLY_DROP ? makeSupply() : p.weapon === GRENADE_ID ? makeGrenade() : pm === 'crossbow' ? makeBolt() : pm === 'gl' ? makeShell() : makeRocket();
         this.scene.add(o);
         this.projectiles.set(p.id, o);
         o.position.set(p.x, p.y, p.z);
       }
       const prev = o.position.clone();
       o.position.lerp(new THREE.Vector3(p.x, p.y, p.z), 0.5);
-      if (p.weapon !== GRENADE_ID) {
+      if (p.weapon === SUPPLY_DROP) o.rotation.y += 0.004;
+      else if (p.weapon !== GRENADE_ID) {
         o.lookAt(prev);
         const pm = WEAPONS[p.weapon]?.model;
         if (pm === 'gl') this.particles.emit(o.position.x, o.position.y, o.position.z, 1, 0x9a9488, 0.6, 0.5, 0.22, -0.5);
@@ -845,13 +854,12 @@ export class Game {
     const pl = computePlacement(s.buildPiece, b.x, b.y, b.z, this.camera.yaw, this.camera.pitch);
     const enough = s.mats[s.buildMat]! >= BUILD_COST || s.mats.some((m) => m >= BUILD_COST);
     (this.ghost.material as THREE.MeshBasicMaterial).color.setHex(enough ? 0x3ff2ff : 0xff4a6a);
-    if (pl.kind === Kind.BRamp) {
-      const even = (pl.dir & 1) === 0;
-      this.ghost.scale.set(even ? 4 : 4, 0.25, 4);
+    if (pl.kind === Kind.BRamp || pl.kind === Kind.BRoof) {
+      const rise = pl.hy * 2;
       this.ghost.position.set(pl.x, pl.y, pl.z);
       const ang = [0, -Math.PI / 2, Math.PI, Math.PI / 2][pl.dir]!;
-      this.ghost.rotation.set(0, ang, Math.atan2(4, 4));
-      this.ghost.scale.set(Math.hypot(4, 4), 0.2, 4);
+      this.ghost.rotation.set(0, ang, Math.atan2(rise, 4));
+      this.ghost.scale.set(Math.hypot(rise, 4), 0.2, 4);
     } else {
       this.ghost.rotation.set(0, 0, 0);
       this.ghost.position.set(pl.x, pl.y, pl.z);
@@ -948,6 +956,26 @@ export class Game {
       const y = getTerrain().height(this.marker.x, this.marker.z) + 3;
       const sc = this.project(this.marker.x, y, this.marker.z);
       if (sc) tags.push({ x: sc[0], y: sc[1], text: `▼ ${Math.round(Math.hypot(this.marker.x - cx, this.marker.z - cz))} m`, cls: 'marker' });
+    }
+    // Versorgungskisten: fallend und gelandet (noch zu)
+    for (const p of frame.projectiles) {
+      if (p.weapon !== SUPPLY_DROP) continue;
+      const sc = this.project(p.x, p.y + 6, p.z);
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: `📦 Versorgung · ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: 'marker' });
+    }
+    // Riftsplitter ausgeschiedener Teammitglieder
+    for (const it of s.items.values()) {
+      if (it.kind !== DropKind.Card || it.item === s.selfId || s.roster.get(it.item)?.team !== s.team) continue;
+      const sc = this.project(it.x, it.y + 1.6, it.z);
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: `💠 ${s.name(it.item)} · ${Math.round(Math.hypot(it.x - cx, it.z - cz))} m`, cls: 'marker' });
+    }
+    const wld = s.world;
+    if (wld) {
+      for (const p of wld.pieces) {
+        if (!p || !p.alive || p.kind !== Kind.Chest || p.style !== SUPPLY_STYLE || p.state) continue;
+        const sc = this.project(p.x, p.y + 1.6, p.z);
+        if (sc) tags.push({ x: sc[0], y: sc[1], text: `📦 ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: 'marker' });
+      }
     }
     hud.tags(tags);
     // Touch-Kontext
@@ -1088,6 +1116,10 @@ export class Game {
         case 'elim':
           if (e.pid === me) this.onEliminated(e.place, e.killer);
           break;
+        case 'card':
+          this.hud?.feed(`${s.name(e.by)} hat den Riftsplitter von ${s.name(e.pid)} geholt`, e.pid === me || e.by === me);
+          if (e.pid === me) this.hud?.big('Splitter geborgen!', 'Du kehrst gleich zurück', 3);
+          break;
         case 'revived':
           this.hud?.feed(`${s.name(e.by)} hat ${s.name(e.pid)} wiederbelebt`, e.pid === me || e.by === me);
           if (e.pid === me) this.hud?.big('Wiederbelebt!', '', 2);
@@ -1147,6 +1179,13 @@ export class Game {
     if (e.killer === me && e.victim !== me) {
       this.hud?.big(e.knock ? `${victim} niedergeschlagen` : `${victim} ausgeschaltet`, '', 2);
       audio.play(e.knock ? 'knock' : 'elim');
+    }
+    // Im Team: Hinweis auf den Riftsplitter (Teamkameraden können ihn holen)
+    if (e.victim === me && !e.knock && (s.config?.teamSize ?? 1) > 1) {
+      setTimeout(() => {
+        const card = [...s.items.values()].some((it) => it.kind === DropKind.Card && it.item === me);
+        if (card && !this.eliminated) this.hud?.big('Ausgeschieden', 'Dein Team kann deinen 💠 Riftsplitter holen', 4);
+      }, 300);
     }
   }
 

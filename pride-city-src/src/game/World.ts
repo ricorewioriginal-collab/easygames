@@ -67,7 +67,8 @@ export interface Rect { x: number; z: number; hx: number; hz: number }
 /** Schlanke Requisiten (Laternen, Masten, Bänke, Bäume): runde Kollision und Ausblenden, wenn sie der Kamera im Weg stehen */
 export interface Prop { x: number; z: number; r: number; o: TransformNode[]; solid: boolean }
 export interface Car {
-  o: Node3; path: Vector3[]; seg: number; u: number; v: number; kind?: string; /** vorübergehend aus dem Verkehr (Parade) */ off?: boolean;
+  o: Node3; path: Vector3[]; seg: number; u: number; v: number; kind?: string; /** vorübergehend aus dem Verkehr (Parade) */ off?: boolean; /** ausgebrannt: steht still, bis CityScene es freigibt */ wreck?: number;
+  /** Verfolgungsjagd: rast (überholt, fährt bei Rot), merkt sich die Kreuzungen bzw. folgt dieser Spur */ rush?: number; trail?: number[]; follow?: Car;
   /** Straßennetz: von Kreuzung a nach b, aktuelles Tempo, Abbiegebogen, Spurabstand zur Mitte */
   a?: number; b?: number; cur?: number; lat?: number; jam?: number; wait?: number; /** wartet an der Ampel (oder hinter jemandem, der wartet) */ held?: boolean;
   turn?: { p0: Vector3; p1: Vector3; p2: Vector3; u: number; len: number; to: number };
@@ -891,13 +892,16 @@ export class World {
   private setLane(c: Car, a: number, b: number, u = 0) {
     const [x0, z0, x1, z1] = lane(a, b);
     c.a = a; c.b = b; c.u = u; c.path[0].set(x0, .1, z0); c.path[1].set(x1, .1, z1);
+    if (c.trail) { if (!c.trail.length) c.trail.push(a); c.trail.push(b); if (c.trail.length > 40) c.trail.splice(0, 10); }
   }
   /** Straßenstück gesperrt (z. B. Hauptstraße während der Parade) */
   roadClosed?: (a: number, b: number) => boolean;
   /** Abbiegen: nächste Straße an der Kreuzung wählen (kein Wenden, außer in der Sackgasse) und den Bogen dorthin anlegen */
   private nextLane(c: Car) {
     const a = c.a!, b = c.b!, nb = NODES[b].nb.filter((x) => x !== a && !this.roadClosed?.(b, x));
-    const pick = nb.length ? nb[Math.floor(rnd() * nb.length)] : a;
+    let pick = nb.length ? nb[Math.floor(rnd() * nb.length)] : a;
+    // Verfolger nimmt an der Kreuzung dieselbe Straße wie das Fluchtauto
+    const tr = c.follow?.trail; if (tr) for (let k = tr.length - 2; k >= 1; k--) if (tr[k] === b && tr[k - 1] === a && tr[k + 1] !== undefined) { pick = tr[k + 1]; break; }
     const [, , ex, ez] = lane(a, b), [sx, sz] = lane(b, pick);
     const B = NODES[b];
     // Bogen über die Kreuzung: Kontrollpunkt dort, wo sich alte und neue Spur kreuzen
@@ -1058,13 +1062,14 @@ export class World {
     // ein Auto je Bild prüfen: zu weit weg → außer Sicht in deiner Nähe wieder einsetzen
     if (player && cars.length) {
       const c = cars[this.respawnI++ % cars.length];
-      if (!c.off && Math.hypot(c.o.position.x - player.x, c.o.position.z - player.z) > far) {
+      if (!c.off && !c.wreck && Math.hypot(c.o.position.x - player.x, c.o.position.z - player.z) > far) {
         const v = this.view; this.placeCar(c, player.x, player.z, 34, far * .8, v ? { x: v.fx, z: v.fz } : undefined);
       }
     }
     for (let i = 0; i < cars.length; i++) {
       const c = cars[i];
       if (c.off) { c.o.position.set(0, -40, -500); continue; }
+      if (c.wreck) continue;
       if (c.a === undefined) { const e = nearestEdge(c.path[0].x, c.path[0].z); this.setLane(c, e.a, e.b, 0); c.cur = 0; c.lat = LANE; }
       const p = c.o.position, yaw = c.turn ? c.o.rotation.y : Math.atan2(c.path[1].x - c.path[0].x, c.path[1].z - c.path[0].z);
       // Nah volle, fern grobe Fassung (mit etwas Spiel, damit es nicht flackert)
@@ -1087,6 +1092,7 @@ export class World {
           if (s === 0 || (s === 1 && left > 7)) { red = true; want = Math.min(want, Math.max(0, left - .8) * .9); }
         }
       }
+      if (c.rush) { c.rush -= dt; want = c.turn ? 9 : 17; red = false; if (c.rush <= 0) { c.rush = undefined; c.trail = undefined; c.follow = undefined; } }
       let block = false, byPlayer = false, heldBy = false;
       if (player && ahead(player.x, player.z, reach + 2.5, 2.3)) { block = true; byPlayer = true; }
       if ((c.jam ?? 0) < 4) for (let j = 0; j < cars.length && !block; j++) {
@@ -1100,6 +1106,8 @@ export class World {
       if (!c.turn) for (const q of statics) if (ahead(q.x, q.z, 14, 2.4)) { dodge = true; break; }
       c.lat = (c.lat ?? LANE) + ((dodge ? .7 : LANE) - (c.lat ?? LANE)) * Math.min(1, dt * 2.2);
       if (this.extraBlock && !dodge && this.extraBlock(p.x + fx * 3.5, p.z + fz * 3.5)) block = true;
+      // Verfolgungsjagd: statt zu warten auf die Gegenspur ausweichen und überholen
+      if (c.rush && block && !byPlayer) { block = false; c.lat = Math.max(-LANE * .7, (c.lat ?? LANE) - dt * 9); }
       if (block) want = 0;
       // nach einem Stoß: kurz stehen bleiben und schimpfen
       if (c.bump) { c.bump.t -= dt; want = 0; if (c.bump.t <= 0) c.bump = undefined; }
@@ -1137,6 +1145,15 @@ export class World {
       // Karosserie neigt sich beim Bremsen leicht nach vorn
       c.o.rotation.x += ((nv < cur - .05 ? .035 : 0) - c.o.rotation.x) * Math.min(1, dt * 6);
     }
+  }
+  /** Verfolgungsjagd starten: cop setzt sich ein Stück hinter flee auf dieselbe Spur und folgt ihr */
+  chase(flee: Car, cop: Car, sec = 45) {
+    if (flee.a === undefined || flee.b === undefined) return false;
+    flee.trail = []; this.setLane(flee, flee.a, flee.b, flee.u); flee.rush = sec; flee.turn = undefined;
+    const len = Vector3.Distance(flee.path[0], flee.path[1]) || 1;
+    cop.off = false; cop.wreck = 0; cop.turn = undefined; cop.knock = undefined; cop.bump = undefined;
+    this.setLane(cop, flee.a, flee.b, Math.max(0, flee.u - 16 / len)); cop.follow = flee; cop.rush = sec + 4; cop.cur = 12; flee.cur = 14;
+    return true;
   }
   /** Auto aus dem Verkehr von dir angestoßen: Wucht (m/s) in Richtung dx/dz */
   knock(c: Car, dx: number, dz: number, force: number) {

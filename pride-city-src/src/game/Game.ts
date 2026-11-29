@@ -2,7 +2,7 @@
 import { fans, fanItems, sellFan, camShow } from './fanshop';
 import './furniture';   // maßstäbliche Küche, Bett und Stehlampe für alle Räume
 import { Engine } from '../engine/Engine';
-import { Save } from '../engine/Save';
+import { Save, type SaveData } from '../engine/Save';
 import { trackProgress } from '../engine/Assets';
 import { unlock, music, vol, applyVolume, sfx, nightSounds } from '../engine/Audio';
 import { Loading, Dialog, Menu, el, $, esc, hints, toast, chapterCard, bindInputMode, type Item, type Line } from '../ui/ui';
@@ -197,6 +197,7 @@ export class Game {
     const s = this.save;
     const items: Item[] = [];
     if (s.hasGame) items.push({ icon: '▶', label: 'Fortsetzen', sub: `${s.data.name} · ${s.data.flags.mode === 'frei' ? 'Freie Welt' : s.data.chapter > 5 ? actLabel(s.data) : 'Kapitel ' + s.data.chapter} · Tag ${s.data.day}`, big: true, fn: () => this.play() });
+    if (s.anySlot) items.push({ icon: '📂', label: 'Spiel laden', sub: 'Einen deiner Speicherplätze', fn: () => this.saveMenu(() => this.title(), false) });
     items.push({ icon: '✨', label: 'Neues Spiel', sub: 'Dein Leben in Rainbow City beginnt', big: !s.hasGame, fn: () => this.newGame() });
     items.push({ icon: '📖', label: 'Story', sub: 'Kapitel und roter Faden', fn: () => this.storyMenu(() => this.title()) });
     items.push({ icon: '🪩', label: 'Minispiele', sub: 'Tanz-Battle, Bar, Drag-Show, Dildo Jump, Toast & mehr in 3D', fn: () => this.minigames(() => this.title()) });
@@ -1315,9 +1316,31 @@ export class Game {
       { icon: '🏳️‍🌈', label: 'Orientierung', sub: `${oriLabel(s)} · jederzeit änderbar`, fn: () => this.orientMenu(() => { this.closeMenu(); this.pauseMenu(); }) },
       { icon: '🌐', label: 'Online & Freunde', sub: this.city.friends.net.on ? `Verbunden · ${this.city.friends.list.length} in der Stadt` : 'Freund*innen einladen oder besuchen', fn: () => this.onlineMenu(() => { this.closeMenu(); this.pauseMenu(); }, back) },
       { icon: '⚙️', label: 'Optionen', fn: () => this.options(() => { this.closeMenu(); this.pauseMenu(); }) },
-      { icon: '💾', label: 'Speichern', fn: () => { this.save.write(); toast('Gespeichert.'); } },
+      { icon: '💾', label: 'Speichern & Laden', sub: 'Drei Speicherplätze und Autosave', fn: () => this.saveMenu(() => { this.closeMenu(); this.pauseMenu(); }, true) },
       { icon: '🏠', label: 'Titelbildschirm', sub: 'Speichert automatisch', fn: () => { this.save.write(); this.closeMenu(); this.where = 'city'; this.fade(() => this.title()); } },
     ], back);
+    hints([['dpad', 'Wählen'], ['a', 'Bestätigen'], ['b', 'Zurück']]);
+  }
+
+  /** Speicherplätze wie im Open-World-Krimi: Autosave läuft immer mit, dazu drei feste Plätze zum Sichern und Laden */
+  saveMenu(back: () => void, canSave: boolean) {
+    const sv = this.save, info = (d: SaveData) => `${d.name} · ${d.flags.mode === 'frei' ? 'Freie Welt' : d.chapter > 5 ? actLabel(d) : 'Kapitel ' + d.chapter} · Tag ${d.day} · ${d.money} €`;
+    const when = (t: number) => new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const items: Item[] = [];
+    if (canSave) items.push({ icon: '🔄', label: 'Autosave', sub: `${info(sv.data)} · läuft automatisch mit`, disabled: true });
+    for (let i = 1; i <= Save.SLOTS; i++) {
+      const r = sv.slot(i);
+      items.push({ icon: r ? '💾' : '▫️', label: `Platz ${i}${r ? ' · ' + when(r.at) : ' · leer'}`, sub: r ? info(r.data) : canSave ? 'Hier speichern' : 'Noch nichts gespeichert', disabled: !r && !canSave, fn: () => {
+        const opts: Item[] = [];
+        if (canSave) opts.push({ icon: '💾', label: r ? 'Überschreiben' : 'Hier speichern', fn: () => { if (sv.saveTo(i)) { sfx('coin'); toast(`💾 Gespeichert auf Platz ${i}.`); } else toast('Speichern ging nicht (Speicher voll?).'); this.saveMenu(back, canSave); } });
+        if (r) opts.push({ icon: '📂', label: 'Laden', sub: 'Ungesicherter Fortschritt seit dem letzten Speichern geht verloren', fn: () => { if (sv.loadFrom(i)) { toast('📂 Lade Spielstand …'); setTimeout(() => location.replace(location.pathname + '?play'), 300); } } });
+        if (r) opts.push({ icon: '🗑️', label: 'Löschen', fn: () => { sv.deleteSlot(i); this.saveMenu(back, canSave); } });
+        opts.push({ icon: '←', label: 'Zurück', fn: () => this.saveMenu(back, canSave) });
+        this.openMenu(`<div class="col"><div class="panel"><h3>Platz ${i}</h3><p>${r ? info(r.data) + '<br>gespeichert ' + when(r.at) : 'Leerer Speicherplatz'}</p><div class="slot"></div></div></div>`, opts, () => this.saveMenu(back, canSave));
+      } });
+    }
+    items.push({ icon: '←', label: 'Zurück', fn: back });
+    this.openMenu(`<div class="col"><div class="panel"><h3>💾 Speichern & Laden</h3><p>${canSave ? 'Das Spiel speichert laufend automatisch. Auf den drei Plätzen sicherst du dir zusätzlich Stände, zu denen du jederzeit zurück kannst.' : 'Wähle einen Speicherplatz zum Laden.'}</p><div class="slot"></div></div></div>`, items, back);
     hints([['dpad', 'Wählen'], ['a', 'Bestätigen'], ['b', 'Zurück']]);
   }
 
@@ -1363,6 +1386,7 @@ export class Game {
       { icon: '🎞️', label: 'Grafik', value: () => q[st.quality + 1], left: () => { st.quality = st.quality <= -1 ? 2 : st.quality - 1; set(); }, right: () => { st.quality = st.quality >= 2 ? -1 : st.quality + 1; set(); } },
       { icon: '🎵', label: 'Musik', value: () => pct(st.music), left: () => { st.music = step(st.music, -.1); set(); }, right: () => { st.music = step(st.music, .1); set(); } },
       { icon: '🔊', label: 'Effekte', value: () => pct(st.sfx), left: () => { st.sfx = step(st.sfx, -.1); set(); }, right: () => { st.sfx = step(st.sfx, .1); set(); } },
+      { icon: '🩸', label: 'Blut', sub: 'Spritzer und Flecken bei Treffern', value: () => (st.blood !== false ? 'An' : 'Aus'), left: () => { st.blood = st.blood === false; set(); }, right: () => { st.blood = st.blood === false; set(); } },
       { icon: '📳', label: 'Vibration', sub: 'Handy und Controller', value: () => (st.vib !== false ? 'An' : 'Aus'), left: () => { st.vib = st.vib === false; set(); }, right: () => { st.vib = st.vib === false; set(); } },
       { icon: '🎥', label: 'Kamera-Tempo', value: () => st.camSpeed.toFixed(1) + '×', left: () => { st.camSpeed = Math.max(.4, +(st.camSpeed - .2).toFixed(1)); set(); }, right: () => { st.camSpeed = Math.min(2.4, +(st.camSpeed + .2).toFixed(1)); set(); } },
       { icon: '↕️', label: 'Kamera umkehren', value: () => (st.invertY ? 'An' : 'Aus'), left: () => { st.invertY = !st.invertY; set(); }, right: () => { st.invertY = !st.invertY; set(); } },

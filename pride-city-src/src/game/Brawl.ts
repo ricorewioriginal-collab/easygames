@@ -224,7 +224,7 @@ export class Brawl {
       } else if (f.cd <= 0 && !this.city.driving) {
         // Schubser: du taumelst zurück, verlierst Mut
         f.cd = 2.6 + Math.random() * 1.6; f.a.play('talk');
-        this.push = { x: dx / d * 4, z: dz / d * 4, t: .28 }; this.city.shake = .25; sfx('slap');
+        this.push = { x: dx / d * 4, z: dz / d * 4, t: .28 }; this.city.shake = .25; sfx('slap'); this.city.hurt(9 + Math.round(Math.random() * 6));
         me.play('laugh');
         this.brave--;
         if (this.brave <= 0) {

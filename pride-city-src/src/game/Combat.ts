@@ -159,14 +159,14 @@ export class Combat {
       // Schlägerei (Brawl.ts): Notwehr gegen den Ordnungsbund, keine Fahndung
       if (t.kind === 'foe') {
         let h = this.chain.get(t.a); if (!h) this.chain.set(t.a, (h = { n: 0, t: -9 }));
-        if (landHit(h, this.now, Math.max(1, Math.min(2, w.hits) - pw.hits))) { sfx('hit'); this.knock(t.a, 'foe', t.name, 'Uff!', yaw, dx / d * w.push * 4 * pw.push, dz / d * w.push * 4 * pw.push); this.city.brawl.knocked(t.a); }
+        this.city.bleed(t.a.root.position); if (landHit(h, this.now, Math.max(1, Math.min(2, w.hits) - pw.hits))) { sfx('hit'); this.city.bleed(t.a.root.position, true); this.knock(t.a, 'foe', t.name, 'Uff!', yaw, dx / d * w.push * 4 * pw.push, dz / d * w.push * 4 * pw.push); this.city.brawl.knocked(t.a); }
         else { this.push(t.a, dx / d, dz / d, w.push * 1.4); toast(`${t.name}: „${AU[Math.floor(Math.random() * AU.length)]}“`); }
         return;
       }
       if (t.kind === 'story') { t.a.play('laugh'); toast(`${t.name}: „Hey! Lass das!“`); this.city.annoy(t.id!); this.push(t.a, dx / d, dz / d, w.push * .5); this.crime('assault', p); return; }
       let h = this.chain.get(t.a); if (!h) this.chain.set(t.a, (h = { n: 0, t: -9 }));
       const first = h.n === 0 || this.now - h.t > 4;
-      if (landHit(h, this.now, Math.max(1, w.hits - pw.hits))) { sfx('hit'); setTimeout(() => sfx('applause'), 200); this.knock(t.a, t.kind, t.name, OUCH[Math.floor(Math.random() * OUCH.length)], yaw, dx / d * w.push * 4 * pw.push, dz / d * w.push * 4 * pw.push); }
+      this.city.bleed(t.a.root.position); if (landHit(h, this.now, Math.max(1, w.hits - pw.hits))) { sfx('hit'); this.city.bleed(t.a.root.position, true); setTimeout(() => sfx('applause'), 200); this.knock(t.a, t.kind, t.name, OUCH[Math.floor(Math.random() * OUCH.length)], yaw, dx / d * w.push * 4 * pw.push, dz / d * w.push * 4 * pw.push); }
       else { this.push(t.a, dx / d, dz / d, w.push); toast(`${t.name}: „${AU[Math.floor(Math.random() * AU.length)]}“`); }
       // wer der Polizei bei einer Verfolgung hilft (jagd.ts), begeht keine Straftat
       if (first && !this.city.jagd?.isSuspect(t.a)) this.crime(t.cop ? 'police' : 'assault', p);

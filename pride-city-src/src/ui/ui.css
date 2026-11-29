@@ -588,3 +588,15 @@ html[data-input=touch] .areacard { bottom: calc(34vh + var(--safe-b)); }
 #rwheel .rw-bar { position: absolute; left: 50%; bottom: calc(16px + var(--safe-b)); translate: -50% 0; display: flex; gap: 10px; }
 #rwheel .rw-bar button { white-space: nowrap; width: auto; min-width: 0; min-height: 0; font: 700 14px/1 system-ui, sans-serif; color: #fff; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(20, 8, 34, .7); cursor: pointer; }
 @media (orientation: landscape) and (max-height: 500px) { #rwheel .rw-disc { --d: min(84vh, 420px); margin-top: -6vh; } #rwheel .rw-bar { bottom: 8px; } }
+
+/* Lebensleiste unter den Bedürfnissen: erscheint bei Schaden, blinkt rot, wenn es knapp wird */
+#hud .hp { display: none; width: 150px; max-width: 100%; height: 8px; border-radius: 99px; background: rgba(0,0,0,.5); border: 1px solid var(--line); overflow: hidden; }
+#hud .hp.on { display: block; }
+#hud .hp i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ff3b5c, #ff7a9a); transition: width .25s; }
+#hud .hp.low i { animation: pulse .8s infinite; }
+/* K.O.: Bild wird grau mit rotem Schleier */
+body.pc-ko canvas { filter: grayscale(.85) sepia(.4) hue-rotate(-30deg) saturate(2.2) brightness(.8); transition: filter 1s; }
+#hud .autosave { position: fixed; right: 14px; bottom: calc(8px + var(--safe-b)); font-size: .72em; font-weight: 800; opacity: 0; pointer-events: none; padding: 3px 9px; border-radius: 99px; background: var(--panel); }
+#hud .autosave.on { animation: autosave 2.4s ease-out; }
+@keyframes autosave { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (pointer: coarse) { #hud .autosave { position: static; order: 10; } }

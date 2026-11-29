@@ -56,7 +56,7 @@ export class GamepadInput {
     if (pressed(12)) S.push(building ? { k: 'piece', n: 1 } : { k: 'ui', a: 'emote' });
     if (pressed(13)) S.push(building ? { k: 'buildMat' } : { k: 'ui', a: 'inventory' });
     if (pressed(14)) S.push({ k: 'slot', n: 0 });
-    if (pressed(15)) S.push({ k: 'ui', a: 'marker' });
+    if (pressed(15)) S.push(building ? { k: 'piece', n: 3 } : { k: 'ui', a: 'marker' });
     this.prev = b;
   }
 }
