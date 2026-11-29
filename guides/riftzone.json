@@ -38,6 +38,9 @@
         "Riftfähre: Alle starten in 300 m Höhe in der Fähre, die über die Insel fliegt. Mit Springen (Leertaste, ⤒ oder A) springst du ab.",
         "Freier Fall: Steuere die Richtung; mit Ducken gehst du in den Sturzflug und fällst schneller.",
         "Gleiter: Er öffnet sich automatisch in 70 m Höhe – mit Springen klappst du ihn früher auf.",
+        "Gleiter im Spiel: Fällst du aus mehr als 12 m Höhe (Klippe, Rampe, Sprungpad), öffnet Springen den Gleiter erneut.",
+        "Aufheben: Waffen, Heilung, Munition und Material sammelst du beim Drüberlaufen automatisch ein, solange ein Platz frei ist. Bei vollem Inventar tauscht Interagieren mit dem gewählten Platz.",
+        "Bearbeiten: Im Baumodus aufs eigene Bauteil zielen und Nachladen drücken (Handy: ✎ Bearbeiten). Wand: Tür → Fenster → wieder ganz, Boden: Loch zum Durchspringen, Rampe: umdrehen.",
         "Landen und plündern: Am Boden liegt Beute an rund 500 Punkten, dazu goldene Riftkisten und Munitionskisten. Alles wird jedes Match neu ausgewürfelt.",
         "Überleben: Der Sturm bildet sich nach dem Überflug. Karte und Minikarte zeigen den nächsten Zielkreis. Bleib im sicheren Bereich und kämpfe dich bis zum Schluss durch.",
         "Ergebnis: Platz, Ausschaltungen, Schaden und EP. Danach geht es zurück in die Lobby („Nochmal“ bzw. „Zur Lobby“). Wer ausscheidet, kann weiter zuschauen."

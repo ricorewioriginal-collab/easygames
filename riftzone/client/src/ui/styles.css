@@ -1322,6 +1322,11 @@ table.stats th {
   right: calc(max(18px, env(safe-area-inset-right)) + 72px * var(--t-scale));
   bottom: calc(max(18px, env(safe-area-inset-bottom)) + 250px * var(--t-scale));
 }
+.t-edit {
+  width: calc(110px * var(--t-scale));
+  right: calc(max(18px, env(safe-area-inset-right)) + 72px * var(--t-scale));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 300px * var(--t-scale));
+}
 .t-interact {
   left: 50%;
   top: 60%;
