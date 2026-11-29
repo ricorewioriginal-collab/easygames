@@ -7,7 +7,7 @@ const { chromium, ARGS, open, intro } = require('./lib.cjs');
   await p.waitForFunction(() => __zotik.HOUSES.filter(H => H.sk).every(H => H.sk.children.length > 4), null, { timeout: 60000 }).catch(() => { });
   const a = await p.evaluate(() => { const Z = __zotik, L = Z.HOUSES.filter(H => H.sk); let tris = 0; for (const H of L) H.sk.traverse(o => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
     return { n: L.length, all: Z.HOUSES.length, loaded: L.every(H => H.sk.children.length > 4), out: L.every(H => H.sk.visible && !H.wm.visible && !H.roof.visible), tris: Math.round(tris / Math.max(1, L.length)) }; });
-  ok('Lunaris: fünf Häuser tragen ein Modell, draußen nur das Modell', a.n === 5 && a.loaded && a.out, JSON.stringify(a));
+  ok('Lunaris: sechs Gebäude (mit Kirche) tragen ein Modell, draußen nur das Modell', a.n === 6 && a.loaded && a.out, JSON.stringify(a));
   ok('Modell je Haus unter 30 000 Dreiecken (Handy)', a.tris < 30000, 'Schnitt ' + a.tris);
   const inn = await p.evaluate(() => { const Z = __zotik, H = Z.HOUSES.find(q => q.sk); Z.pl.x = H.x; Z.pl.z = H.z; Z.pl.y = Z.hgt(H.x, H.z); for (let i = 0; i < 30; i++) Z.step(1 / 30, 1); const r = { in: H.in, sk: H.sk.visible, wm: H.wm.visible };
     Z.pl.x = H.x + Math.sin(Math.atan2(H.s, H.c)) * 0 + (H.d / 2 + 3) * H.s; Z.pl.z = H.z + (H.d / 2 + 3) * H.c; Z.pl.y = Z.hgt(Z.pl.x, Z.pl.z); for (let i = 0; i < 30; i++) Z.step(1 / 30, 1); r.out = { in: H.in, sk: H.sk.visible, wm: H.wm.visible }; return r; });

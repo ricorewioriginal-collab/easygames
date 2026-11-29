@@ -464,15 +464,15 @@ const DOME=new T.SphereGeometry(1,TOUCH?16:28,TOUCH?8:14,0,Math.PI*2,0,Math.PI/2
    Draußen sieht man das Modell, drinnen (H.f) den bisherigen Innenraum; Kollision, Tür, Dachklettern und Einrichtung bleiben unverändert. */
 let _hsP=null;const HSK=()=>_hsP||(_hsP=new Promise((res,rej)=>new GLTFLoader().load('models/hs/hs.glb',res,null,rej)).then(g=>{const m={};
   for(const c of g.scene.children)if(/^p_?hs\d/.test(c.name)){c.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const mt=o.material;if(mt.map)mt.map.anisotropy=TOUCH?4:8;mt.envMapIntensity=.7});m[c.name.replace(/^p_?/,'')]=c}return m}));
-const HSKIN_OK=new Set(['home','potions','magic','smith','tavern']);
-function houseSkin(H0,g,w,d,h,rh,kind){const k=kind==='tavern'?'hs2':kind==='smith'?'hs3':['hs1','hs3','hs2'][(Math.abs(Math.round(H0.x*7+H0.z*13)))%3];
+const HSKIN_OK=new Set(['home','potions','magic','smith','tavern','church']);
+function houseSkin(H0,g,w,d,h,rh,kind){const k=kind==='church'?'hs4':kind==='tavern'?'hs2':kind==='smith'?'hs3':['hs1','hs3','hs2'][(Math.abs(Math.round(H0.x*7+H0.z*13)))%3];
   H0.wm.visible=false;H0.roof.visible=H0.ceil.visible=false;for(const m of H0.wins)m.visible=false;
   const sk=new T.Group();H0.sk=sk;g.add(sk);
   /* Eingang vorn mittig (wie die Kollision): dunkle Türöffnung mit Holzrahmen vor der Fassade */
   const fz=(d+.5)/2+.02,dark=M(0x0c0806,{r:1}),fr=M(0x4a2e1c,{r:.8});sk.add(mk(G.box,dark,0,1.2,fz,1.5,2.4,.06,false));
   for(const sd of [-1,1])sk.add(mk(G.box,fr,sd*.8,1.25,fz+.03,.16,2.55,.12,false));sk.add(mk(G.box,fr,0,2.52,fz+.03,1.76,.16,.12,false));
   HSK().then(m=>{const src=m[k];if(!src||!H0.sk)return;const c=src.clone(true),sz=src.userData.size||[1,1,1];
-    const sx=(w+.5)/sz[0],sz2=(d+.5)/sz[2],sy0=(h+rh+.8)/sz[1],sy=Math.max(sy0*.85,Math.min(sy0*1.3,(sx+sz2)/2));
+    const sx=(w+.5)/sz[0],sz2=(d+.5)/sz[2],sy0=(h+rh+.8)/sz[1],sy=k==='hs4'?(sx+sz2)/2*.9:Math.max(sy0*.85,Math.min(sy0*1.3,(sx+sz2)/2));
     c.position.set(0,.15,0);c.scale.set(sx,sy,sz2);sk.add(c);renderer.shadowMap.needsUpdate=true}).catch(()=>{H0.wm.visible=true;H0.roof.visible=H0.ceil.visible=true;for(const m of H0.wins)m.visible=true;g.remove(sk);H0.sk=null})}
 function house(x,z,w,d,h,wall,roof,ry,opt){
   opt=opt||{};const g=new T.Group(),y=hgt(x,z),c=Math.cos(ry),sn=Math.sin(ry);g.position.set(x,y-.2,z);g.rotation.y=ry;
