@@ -21,6 +21,7 @@ import { nightAfter, pairVoices, VIBES, type Vibe } from './liebe';
 import { berufOf, meinBeruf } from './beruf';
 import { tapeAsk, tapeAfter } from './dreh';
 import { keepCondom } from './fanshop';
+import { likes, isAce } from './orient';
 import { memOf, remember, greet, nextPart, heardPart, finish, QUICK, quick } from './leben';
 
 export interface TalkOpts { actor?: Actor; room?: InteriorScene; look?: Look; opening?: string; kid?: boolean; /** Art der Straßenfigur (Street.ts), z. B. für den Beruf */ kind?: string; /** Szene-Art (szene.ts): Pup, Leder, Bear … */ szene?: string; /** Gedächtnis und eigene Geschichte (leben.ts) */ life?: { wanted: number; rain: boolean } }
@@ -37,12 +38,14 @@ export function strangerTalk(g: Game, st: Stranger, o: TalkOpts, end?: () => voi
   const job = berufOf(st.key, st.rb, adult, o.kind), mine = meinBeruf(s);
   const N = (text: string, choices?: Line['choices']): Line => ({ who: ty ? `${st.name} · ${ty.icon} ${ty.name}` : st.name.includes(job.name.slice(0, 5)) ? st.name : `${st.name} · ${job.icon} ${job.name}`, color: ty?.color || st.color, text, choices });
   const h = hash(st.key + s.day);
+  // Orientierung (orient.ts): geflirtet wird nur mit Leuten, die dir gefallen; Ace-Nächte enden bei Tee und Kuscheln
+  const fancy = likes(s, st.pron), ace = isAce(s);
   let then: (() => void) | null = null;
   const run = (lines: Line[]) => g.dialog.say(lines, () => { const f = then; then = null; if (f) f(); else end?.(); });
   // Straßenleute erinnern sich an dich (leben.ts): Begrüßung nach Gedächtnis, Tageszeit, Wetter und Fahndung
   const mem0 = o.life ? memOf(s, st.key) : null;
   const first = mem0 && (mem0.met > 0 || mem0.near > 0 || o.life!.wanted >= 2 || !ty) ? greet(mem0, { hour: hour(s), rain: o.life!.rain, wanted: o.life!.wanted, name: s.name }, h)
-    : ty ? szeneLine(ty, adult, h) : dark ? DARK[h % DARK.length] : adult && h % 3 !== 0 ? TEASE[h % TEASE.length] : o.opening || CHAT[h % CHAT.length];
+    : ty ? szeneLine(ty, adult, h) : dark ? DARK[h % DARK.length] : adult && fancy && h % 3 !== 0 ? TEASE[h % TEASE.length] : o.opening || CHAT[h % CHAT.length];
   if (o.life) remember(s, st.key, 'talk', st.name);
   const k = 'tk_' + hash(st.key).toString(36);
   if (s.flags[k] !== s.day) { s.flags[k] = s.day; change(s, { social: 6, fun: 2 }); g.city.refreshHud(); }
@@ -71,9 +74,10 @@ export function strangerTalk(g: Game, st: Stranger, o: TalkOpts, end?: () => voi
     } });
     else if (done) c.push({ label: '💜 Wie ist es ausgegangen?', fn: () => { then = () => run([N(`Weißt du noch, du hast gesagt: „${done.replace(/^\S+\s/, '')}“. Das war genau richtig. Danke dir!`), menu('Sonst noch was?')]); } });
     c.push({ label: '💼 Was machst du beruflich?', fn: () => { then = () => run([N(job.talk), { who: 'Du', color: '#ff4fa3', text: mine ? `Ich bin ${mine.name}. ${mine.icon}` : 'Ich suche gerade. Die Jobbörse im Handy hat ein paar Angebote.' }, menu(mine && mine.id === 'dreh' && adult && Number(s.flags.drehN) > 0 ? 'Moment … dich kenn ich doch aus einem Film! 😳 Sonst noch was?' : 'Spannend! Sonst noch was?')]); } });
-    if (adult) c.push({ label: flirted(s, st.key) ? '😏 Weiterflirten' : '😏 Anflirten', fn: () => { then = () => pickup(); } });
-    if (adult && flirted(s, st.key)) c.push({ label: dark ? '🖤 Weiter nach hinten?' : '🔥 Kommst du mit zu mir?', sub: 'nur wenn ihr beide wollt', fn: () => { then = () => ask(); } });
-    if (adult && flirted(s, st.key) && !o.room) c.push({ label: '🌳 Gleich hier draußen?', sub: 'aufregend · Risiko, erwischt zu werden', fn: () => { then = () => outdoor(); } });
+    if (adult && fancy) c.push({ label: flirted(s, st.key) ? '😏 Weiterflirten' : '😏 Anflirten', fn: () => { then = () => pickup(); } });
+    if (adult && fancy && flirted(s, st.key) && ace && !dark) c.push({ label: '☕ Noch auf einen Tee zu mir?', sub: 'Kuscheln, Film, Decke · du bist ace', fn: () => { then = () => cuddle(); } });
+    if (adult && fancy && flirted(s, st.key) && !ace) c.push({ label: dark ? '🖤 Weiter nach hinten?' : '🔥 Kommst du mit zu mir?', sub: 'nur wenn ihr beide wollt', fn: () => { then = () => ask(); } });
+    if (adult && fancy && flirted(s, st.key) && !ace && !o.room) c.push({ label: '🌳 Gleich hier draußen?', sub: 'aufregend · Risiko, erwischt zu werden', fn: () => { then = () => outdoor(); } });
     if (o.room?.partyPlace && evening(hour(s)) && !dark) c.push({ label: adult ? '🎉 Hausparty, Tür zu …' : '🎉 Hausparty steigen lassen', sub: s.flags.party === s.day ? 'heute schon gefeiert' : '3 Stunden · alle machen mit', fn: () => { if (s.flags.party === s.day) { toast('Heute wurde schon gefeiert. Morgen wieder! 🎉'); return; } then = () => houseParty(g, st, o.room!, adult, end); } });
     c.push({ label: '👋 Tschüss', fn: () => { then = () => run([N(adult && h % 2 ? 'Bis bald, Hübsche*r. Du weißt ja, wo du mich findest. 😘' : 'Mach\'s gut! Schön, dich getroffen zu haben.')]); } });
     return N(text, c);
@@ -93,6 +97,15 @@ export function strangerTalk(g: Game, st: Stranger, o: TalkOpts, end?: () => voi
       run([{ who: 'Du', color: '#ff4fa3', text: `${why} Fair ist: erst auskurieren, dann wieder Spaß. Du sagst es ehrlich.` }, N('Danke für die Ehrlichkeit. Melde dich, wenn du wieder fit bist. 💜')]); return;
     }
     run([N(a.text), protect(g, st, dark, (bare) => { then = () => oneNight(g, st, o, bare, end); }, ty?.mul)]);
+  };
+  const cuddle = () => {
+    const a = nightAnswer(s, st.key, 10);
+    if (!a.yes) { then = () => run([{ who: 'Du', color: '#ff4fa3', text: 'Alles gut, dann ein andermal. 💜' }, menu('Aber schön, dass du gefragt hast.')]); run([N('Heute nicht, ich muss früh raus. Aber frag mich wieder!')]); return; }
+    change(s, { social: 24, fun: 14, energy: 15 }); g.pass(120);
+    post(s, 'Du', `Teeabend mit ${st.name}. Kuscheln ist auch Liebe. 🖤`);
+    g.save.write(); g.city.refreshHud();
+    run([N('Tee? Ja, bitte. Und eine Decke. Und vielleicht ein Film, bei dem wir beide einschlafen.'), { who: 'Du', color: '#ff4fa3', text: `Ihr trinkt Tee, lacht über den Film und schlaft aneinandergekuschelt auf dem Sofa ein. Mehr braucht es nicht. 🖤` }]);
+    sfx('giggle'); g.hud.banner(`🖤 Teeabend mit ${st.name}`, 'Kontakte +24 · Spaß +14', 'good', 3800);
   };
   const outdoor = () => {
     const a = nightAnswer(s, st.key, ty ? Math.round(ty.flirt / 2) : 0);

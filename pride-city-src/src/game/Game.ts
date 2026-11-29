@@ -72,6 +72,7 @@ import { TANK, tankOf } from './tank';
 import { followers, fmtNum } from './gram';
 import { myRank } from './mogul';
 import { train } from './figur';
+import { ORIS, oriOf, oriLabel, oriArrive, tarekLove, matchPool } from './orient';
 import { PROFILES, profileShots, profile, dateRec, dateQuestions, finishDate, canStay, DATE_STAGE, testDue, HEALTH_INFO, GLOSSARY, feed, post, bond, TEST_EVERY, FILMS, WORKERS, isLateNight, canMeet, encounter, SAFE_DATING } from './social';
 import { DILDOS, EXTRAS, CONDOMS, ownsToy, buyToy, buyCondoms, condomLabel } from './toys';
 import { NEEDS, mood, moodIcon, moodName, change, advance, minutesUntil, track, dailyState, clock, weekday, hour, type Daily } from './life';
@@ -219,8 +220,7 @@ export class Game {
       const d = this.save.data;
       d.flags.mode = mode;
       if (mode === 'story') { d.flags.tarekIntro = true; if (!importOld) { d.name = 'Rico'; d.pronouns = 'he'; d.body = 'pc_rico'; } }
-      this.closeMenu();
-      this.fade(() => this.creator());
+      this.orientMenu(() => { this.closeMenu(); this.fade(() => this.creator()); }, false);
     };
     let importOld = false;
     if (this.save.hasGame) {
@@ -234,6 +234,24 @@ export class Game {
       return;
     }
     start();
+  }
+
+  /** Sexuelle Orientierung wählen (Spielstart) oder ändern (im Spiel): steuert Dating, Flirts, Sätze und den eigenen Treff (orient.ts) */
+  orientMenu(next: () => void, ingame = true) {
+    const s = this.save.data, cur = oriOf(s);
+    const pick = (id: string) => {
+      const was = s.flags.ori;
+      if (ingame && was && was !== id) s.flags.oriWas = was;
+      s.flags.ori = id; this.save.write(); sfx('ok');
+      const o = oriOf(s)!;
+      if (ingame && was !== id) { toast(`${o.icon} ${o.label}. Gefühle dürfen sich ändern. ${o.treff.who} meldet sich bald bei dir.`); this.city.refreshHud(); }
+      next();
+    };
+    this.openMenu(`<div class="col"><div class="panel"><h3>${ingame ? '🏳️‍🌈 Wen liebst du?' : '🏳️‍🌈 Wen liebst du in Rainbow City?'}</h3><p>${ingame ? `Jetzt: <b>${oriLabel(s)}</b>. Orientierung darf sich im Leben ändern, und hier jederzeit.` : 'Deine Orientierung bestimmt, wen du in Rainbow Match triffst, wen du anflirtest und welche Leute dich zu ihrem Treff einladen.'} ${s.flags.mode === 'story' || s.flags.tarekIntro ? 'Tarek bleibt in jedem Fall an deiner Seite: als Partner oder als bester Freund.' : ''} Du kannst es jederzeit im Pause-Menü ändern.</p><div class="slot"></div></div></div>`, [
+      ...ORIS.map((o) => ({ icon: o.icon, label: o.label + (cur?.id === o.id ? ' ✓' : ''), sub: o.text, big: cur?.id === o.id, fn: () => pick(o.id) })),
+      ...(ingame ? [{ icon: '←', label: 'Zurück', fn: next }] : []),
+    ], ingame ? next : null);
+    hints([['dpad', 'Wählen'], ['a', 'Bestätigen']]);
   }
 
   creator(fromGame = false) {
@@ -267,7 +285,8 @@ export class Game {
         chapterCard(`Kapitel ${ch.n}`, ch.title, ch.text).then(() => {
           this.dialog.say([
             { who: 'Du', color: '#444', text: 'Rainbow City. Endlich. Die Tram ist weg, der Koffer ist schwer – und überall wehen Flaggen.' },
-            ...(s.flags.tarekIntro ? [{ who: 'Du', color: '#444', text: 'Eigentlich wollten Tarek und ich heute zusammen ankommen. Neue Stadt, offene Beziehung, ein Balkon. Stattdessen hat er gestern Nacht angerufen: aus der Polizeiwache.' },
+            ...(oriArrive(s) ? [{ who: 'Du', color: '#444', text: oriArrive(s)! }] : []),
+            ...(s.flags.tarekIntro ? [{ who: 'Du', color: '#444', text: tarekLove(s) ? 'Eigentlich wollten Tarek und ich heute zusammen ankommen. Neue Stadt, offene Beziehung, ein Balkon. Stattdessen hat er gestern Nacht angerufen: aus der Polizeiwache.' : 'Eigentlich wollten Tarek und ich heute zusammen ankommen. Bester Freund, gemeinsame WG, ein Balkon. Stattdessen hat er gestern Nacht angerufen: aus der Polizeiwache.' },
               { who: 'Du', color: '#444', text: 'Erst mal ankommen. Dann hole ich ihn da raus. Schritt für Schritt.' }] : []),
             { who: 'Du', color: '#444', text: 'Mo wollte vor ihrem Café warten. Das Kaffeeklatsch liegt die Hauptstraße runter, am Platz.' },
           ], () => { s.step = 1; this.save.write(); this.city.refreshHud(); });
@@ -836,7 +855,8 @@ export class Game {
   private dating() {
     const s = this.save.data;
     const seen = (id: string) => { const v = s.flags['sw_' + id]; return v === 'y' || v === s.day; };
-    const next = PROFILES.find((p) => !seen(p.id));
+    // nur Profile, die zu deiner Orientierung passen (orient.ts)
+    const next = matchPool(s, PROFILES).find((p) => !seen(p.id));
     if (next?.id !== this.photoFor) { this.photoFor = next?.id || ''; this.photoIdx = 0; }
     const shots = next ? profileShots(next, s.settings.adult) : [];
     // Foto der Figur (wird beim ersten Mal gerendert); Blättern ändert nur Bild, Punkte und Zähler
@@ -1292,6 +1312,7 @@ export class Game {
       { icon: '📱', label: 'Handy', sub: 'Status, Ziele, Karte, Jobs, Kontakte', fn: () => this.phone() },
       { icon: '📖', label: 'Story', sub: 'Kapitel und Entscheidungen', fn: () => this.storyMenu(() => { this.closeMenu(); this.pauseMenu(); }) },
       { icon: '👗', label: 'Kleiderschrank', sub: 'Figur, Outfit und Pronomen', fn: () => this.fade(() => this.creator(true)) },
+      { icon: '🏳️‍🌈', label: 'Orientierung', sub: `${oriLabel(s)} · jederzeit änderbar`, fn: () => this.orientMenu(() => { this.closeMenu(); this.pauseMenu(); }) },
       { icon: '🌐', label: 'Online & Freunde', sub: this.city.friends.net.on ? `Verbunden · ${this.city.friends.list.length} in der Stadt` : 'Freund*innen einladen oder besuchen', fn: () => this.onlineMenu(() => { this.closeMenu(); this.pauseMenu(); }, back) },
       { icon: '⚙️', label: 'Optionen', fn: () => this.options(() => { this.closeMenu(); this.pauseMenu(); }) },
       { icon: '💾', label: 'Speichern', fn: () => { this.save.write(); toast('Gespeichert.'); } },
@@ -1312,7 +1333,9 @@ export class Game {
       pick(f.rex, { friend: 'Freundschaft', dj: 'DJ im Leuchtturm', rival: 'Rivalität' }, 'Rex'),
       f.bar ? 'Eigener Club: Leuchtturm am Hafen' : '',
       pick(f.proof, { press: 'Presse', city: 'Bezirksamt', face: 'direkte Konfrontation' }, 'Beweise gegen Glanz'),
+      f.ori ? `Orientierung: ${oriLabel(s)}` : '',
       pick(f.role, { speech: 'Rede', float: 'Club-Wagen', dance: 'Vortanzen' }, 'Rolle bei der Pride'),
+      f.spielEnde ? `🎬 Spielende erlebt an Tag ${f.spielEnde}` : '',
       f.lfIntro ? `Leuchtfeuer: ${Math.min(lfPart(s), LF_CHAPTERS.length)}/${LF_CHAPTERS.length} Rückblenden · Leuchtkraft ${lfPct(lfGlow(s))} %${f.lfEnd ? ' · Ende „' + lfEnding(lfGlow(s)).title + '“' : ''}` : '',
       f.tarekCall ? `Tarek: ${f.tarekEnd ? 'frei, Fall abgeschlossen' : f.tarekFrei ? 'frei bis zum Prozess' : 'in U-Haft'}${(() => { const w = ways(s); return w.t + w.r ? ` · Ricos Weg ${w.r}× · Tareks Weg ${w.t}×` : ''; })()}${f.tarekOpen === true ? ' · offene Beziehung' : f.tarekOpen === false ? ' · exklusiv' : ''}` : '',
       f.lichtIntro ? `Ich bin das Licht: ${Math.min(lichtPart(s), LICHT_CHAPTERS.length)}/${LICHT_CHAPTERS.length} Rückblenden · Licht ${lichtLight(s)}${f.lichtEnd ? ' · Ende „' + lichtEnding(lichtLight(s)).title + '“' : ''}` : '',
@@ -1323,6 +1346,7 @@ export class Game {
       ...ACTS.slice(1).map((a) => { const now = act(s), done = now > a.n, open = now >= a.n; return { icon: done ? '✅' : open ? '⭐' : '🔒', label: `Akt ${ROMAN[a.n - 1]}: ${a.title}`, sub: !open ? (a.n === 5 ? 'Nach Akt IV' : a.n === 4 ? 'Nach der Pride der Inseln' : 'Nach der Pride in Rainbow City') : a.n === 5 ? `${a.text} · ${Math.min(crewStep(s), CREW_STEPS)}/${CREW_STEPS} · Crew ${crewOf(s).length}${done ? ' · Haller gefasst' : ''}` : a.n === 4 ? `${a.text} · ${flutDone(s)}/${FLUT.length} Missionen${done ? ' · Kral festgenommen' : ''}` : a.n === 2 ? `${a.text} · Hochstadt ${sagaDone(s)}/${MISSIONS.length} · Sterling Nights ${nachtDone(s)}/${NACHT.length}${owns(s, 'prisma') ? ' · Club Prisma gehört dir' : ''}` : `${a.text} · ${chain(s).length - islesLeft(s).length}/${chain(s).length} Inseln${done ? ' · gefeiert' : ''}`, disabled: !open }; }),
       ...(f.mode !== 'story' ? [{ icon: '📖', label: f.mode === 'frei' ? 'Story-Modus einschalten' : 'Story-Modus mit Tarek starten', sub: f.mode === 'frei' ? 'Tarek ruft an, Akte und Anrufe laufen ab hier weiter. Dein Fortschritt bleibt.' : 'Neu: Tarek sitzt unschuldig in U-Haft. Er ruft an, du holst ihn raus, ohne Zeitdruck. Dein Fortschritt bleibt.', fn: () => { f.mode = 'story'; this.save.write(); this.city.refreshHud(); toast('📖 Story-Modus an. Halt dein Handy bereit.'); this.storyMenu(back); } }]
         : TAREK_STEPS.map((st) => { const n = tarekDone(s), done = n > st.n, open = !!f.tarekCall && n >= st.n; return { icon: done ? '✅' : open ? '💞' : '🔒', label: `Gitter und Glitzer ${st.n + 1}: ${st.title}`, sub: open || done ? st.text : st.ch > s.chapter ? (st.ch > 5 ? 'Nach der Pride' : `Ab Kapitel ${st.ch}`) : 'Noch nicht freigespielt', disabled: !open && !done }; })),
+      ...(s.flags.spielEnde ? [{ icon: '🎬', label: 'Spielende ansehen', sub: 'Das Fest der Lichter mit Abspann', fn: () => { this.closeMenu(); this.touch.show(true); if (this.where === 'city') this.city.playFinale(true); else toast('Das Spielende läuft draußen in der Stadt.'); } }] : []),
       ...(s.chapter > 5 ? [{ icon: '🏁', label: 'Abspann ansehen', fn: () => this.ending(back) }] : []),
       ...HIST_ORDER.filter((k) => s.flags['hist_' + k]).map((k) => ({ icon: '🏳️‍🌈', label: `Damals · ${HISTORY[k].year}: ${HISTORY[k].title}`, sub: HISTORY[k].text })),
       { icon: '←', label: 'Zurück', fn: back }], back);
