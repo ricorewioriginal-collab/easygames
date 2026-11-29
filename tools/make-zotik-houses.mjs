@@ -1,4 +1,4 @@
-/* Bereitet Sketchfab-Häuser (CC BY 4.0, Credits in zotik-src/public/models/LIZENZ.md) im Lunaris-Stil (Master Sheet 2.0, Nr. 9: Fachwerk, blaue Dächer)
+/* Bereitet Sketchfab-Häuser und die Kirche (CC BY 4.0, Credits in zotik-src/public/models/LIZENZ.md) im Lunaris-Stil (Master Sheet 2.0, Nr. 9: Fachwerk, blaue Dächer)
    für Zotik auf → zotik-src/public/models/hs/hs.glb: je Haus ein Knoten "p_<name>", Tür nach +z gedreht, Grundfläche mittig, Fuß auf 0,
    Größe in extras.size (Meter-unabhängig, das Spiel skaliert auf die Hausmaße). Texturen ≤ 1024 px (JPEG, Leuchtfenster als eigene Karte), Geometrie quantisiert.
    Aufruf: GT=/pfad/node_modules SRC=/pfad/mit/sketchfab-downloads (je Modell ein Ordner <uid>/scene.gltf) node tools/make-zotik-houses.mjs */
@@ -18,15 +18,16 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const PICK = [
   { name: 'hs1', uid: 'ed9c83a3f88a4b5682a40e1180ab91e0', rot: 0 },                    // Fantasy House – LowlyPoly
   { name: 'hs2', uid: 'a89396566b6f43f7a1796ff8cf45c1b7', rot: 0, simplify: .6 },      // Stylized House – FireWolf
-  { name: 'hs3', uid: '1f640845afe94c5096ff052d952d7fd1', rot: Math.PI / 2 }           // House (WIP) – Michael Stöter
+  { name: 'hs3', uid: '1f640845afe94c5096ff052d952d7fd1', rot: Math.PI / 2 },          // House (WIP) – Michael Stöter
+  { name: 'hs4', uid: '529528833b694171aca96cd83251c7dc', rot: -Math.PI / 2 }          // Church – Rakshaan (Lunaris-Kirche)
 ];
 await MeshoptSimplifier.ready;
 async function prep(o) {
   const d = await io.read(path.join(SRC, o.uid, 'scene.gltf')), root = d.getRoot(), sc = root.listScenes()[0];
   if (o.simplify) await d.transform(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: o.simplify, error: .002 }));
   const w = d.createNode('p_' + o.name), rot = d.createNode(o.name + '_rot'), off = d.createNode(o.name + '_off');
-  rot.setRotation([0, Math.sin(o.rot / 2), 0, Math.cos(o.rot / 2)]); w.addChild(rot); rot.addChild(off);
-  for (const n of sc.listChildren()) { const m = n.getWorldMatrix(); sc.removeChild(n); n.setMatrix(m); off.addChild(n); }
+  rot.setRotation([0, Math.sin(o.rot / 2), 0, Math.cos(o.rot / 2)]); w.addChild(off); off.addChild(rot);   // off (Versatz, Maßstab) außen, damit die Mitte im Raum von w stimmt
+  for (const n of sc.listChildren()) { const m = n.getWorldMatrix(); sc.removeChild(n); n.setMatrix(m); rot.addChild(n); }
   sc.addChild(w);
   let b = getBounds(w);
   const s = 1 / Math.max(b.max[0] - b.min[0], b.max[2] - b.min[2]); off.setScale([s, s, s]);   // größte Grundseite = 1
