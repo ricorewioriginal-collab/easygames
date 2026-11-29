@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "5264adf0b642",
- "generated": "2026-11-29T22:45:33+00:00",
- "commit": "5340ed45378d7ab4ebe47fd9a5bbb0df2bb63d1f",
+ "version": "ed4b8be4d00b",
+ "generated": "2026-11-29T22:45:41+00:00",
+ "commit": "426f0a232ba6dc96902c0d0a1fa57bfa555136bf",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14152,9 +14152,9 @@
    "h": "508b2f12a16d31e7afd627640e0f97d27bf2ab8fc589de0d847860c6fee9380a"
   },
   {
-   "p": "pride-city/assets/babylon-C4qW1fZ1.js",
+   "p": "pride-city/assets/babylon-CGPEG1F7.js",
    "s": 4009180,
-   "h": "91f636db384b8f6b048430a0a4049cc47aaab537ae568f695fcd27c5ed6ee717"
+   "h": "dc88e487ccf5647b7e49f78abd64c2ab5af75742c5acbab6d61e4fecbdbc58c3"
   },
   {
    "p": "pride-city/assets/cars/compact.glb",
@@ -14657,24 +14657,24 @@
    "h": "8e2c01f21c7ffd2e9bd3fafd50d9d8090d69991a9dad79b3ca36171b70ffb1c3"
   },
   {
-   "p": "pride-city/assets/flowGraphDebugBlock.pure-Dqo0R2zp.js",
+   "p": "pride-city/assets/flowGraphDebugBlock.pure-D26Zos_8.js",
    "s": 1451,
-   "h": "6ae031d20bccb27e532c1e2493e5e9d48b705f6f8579bbda3bb99248532046ac"
+   "h": "b431fac58c9db70747e90a2567169eeb2e781aa5b02bef2d02652e4c5c3d794c"
   },
   {
-   "p": "pride-city/assets/flowGraphPointerDownEventBlock.pure-nJWz8yf5.js",
+   "p": "pride-city/assets/flowGraphPointerDownEventBlock.pure-b-z4jWc-.js",
    "s": 943,
-   "h": "49c696e05e56fbcab3f88cbd771690b017be379d07e0926cde3b9c6f8acf6565"
+   "h": "16cc4a8d84169f393a4e94111a26d79dad52bde8fa80924941b64a882402e93b"
   },
   {
-   "p": "pride-city/assets/flowGraphPointerMoveEventBlock.pure-DO3tcuFU.js",
+   "p": "pride-city/assets/flowGraphPointerMoveEventBlock.pure-BtYqeOxW.js",
    "s": 961,
-   "h": "9bbe44a93b547dd53232c232fdbabc4027bcb19086e46982d3cb900ece6634d7"
+   "h": "7c1052e4b874069f4233953b81cf9edf943f9173af39a4a9969215185ca9857b"
   },
   {
-   "p": "pride-city/assets/flowGraphPointerUpEventBlock.pure-DCmwLFvP.js",
+   "p": "pride-city/assets/flowGraphPointerUpEventBlock.pure-CDbanyQV.js",
    "s": 933,
-   "h": "771c0e6e3cbf2f8fca7cd6a179da207dd7ffdee4b0f0b4be7a93fc61fa29c2b9"
+   "h": "ee9e423cf31db355d3b28918cc7fb6722ab5eefeb03ebc7d4349ccb07c248d6d"
   },
   {
    "p": "pride-city/assets/furniture/dining_chair_02.glb",
@@ -14727,74 +14727,74 @@
    "h": "c29ed9854bb6b7b0de46c06779a69e753f877ed896387ca24d7a51b2f9d374b0"
   },
   {
-   "p": "pride-city/assets/gaussianSplatting.fragment-BndnJLsA.js",
+   "p": "pride-city/assets/gaussianSplatting.fragment-CEo8N1nF.js",
    "s": 2928,
-   "h": "bf5bb0457451e63d555011406da6ef29db8d3c2e655eab1d4091ef751a153140"
+   "h": "d39a77b03dfc023521ae4cb71602df2fc0cec6a951718a9fd226394d2c768cd6"
   },
   {
-   "p": "pride-city/assets/gaussianSplatting.fragment-BoY5fyvq.js",
+   "p": "pride-city/assets/gaussianSplatting.fragment-Dn3bRYKc.js",
    "s": 3059,
-   "h": "8036b84190c337db701d9fc8619fee0f449b511535a28060ae1f7e132f899ea4"
+   "h": "862ab053755854f4bc4c298f5c2352aa55a421ba7d6364003aa41be7ee5b0fcb"
   },
   {
-   "p": "pride-city/assets/gaussianSplatting.vertex-BcTEIHfx.js",
-   "s": 6846,
-   "h": "4a698986dedbab30f266ffb2deab941807a56f5031500e7aad3ce503af2770ce"
-  },
-  {
-   "p": "pride-city/assets/gaussianSplatting.vertex-DyxqTv9H.js",
+   "p": "pride-city/assets/gaussianSplatting.vertex-CotoWd-G.js",
    "s": 8147,
-   "h": "a6557c4260b5e599bc652784be41cda5e53fa70c24291ade49e78af43431819f"
+   "h": "fd66ab163eb3b07948213e0fbcac973c3be4e190506c3f9be6882e8068d5d94c"
   },
   {
-   "p": "pride-city/assets/gaussianSplattingVoxel.fragment-B5KPsPK1.js",
+   "p": "pride-city/assets/gaussianSplatting.vertex-L-KPtBgv.js",
+   "s": 6846,
+   "h": "a6d8146530efd19dfdee583fdcfcd151ed56b17f432428b0d89968851fc05ae6"
+  },
+  {
+   "p": "pride-city/assets/gaussianSplattingVoxel.fragment-BE53LBCX.js",
    "s": 1435,
-   "h": "ec122c361daf394d5ce77751df5426985ac2d2ad7cad7315873679e0b9b523ce"
+   "h": "0923aa07c1372df612f00b522af9ca780c0baa28d87ac6144b975b1163b4bdbd"
   },
   {
-   "p": "pride-city/assets/gaussianSplattingVoxel.fragment-DT0o37uW.js",
+   "p": "pride-city/assets/gaussianSplattingVoxel.fragment-CAZ22b0r.js",
    "s": 1760,
-   "h": "c4943f20996cc99a1d25ce82c24eb8ba1939bda018e9122c14722f015528d92a"
+   "h": "15111091d07e03c00d772776de2a16f1a7243be53d3d715701bd19659f716434"
   },
   {
-   "p": "pride-city/assets/gaussianSplattingVoxel.vertex-4JokuH04.js",
+   "p": "pride-city/assets/gaussianSplattingVoxel.vertex-5q6-rB37.js",
    "s": 2489,
-   "h": "fc079629458072c928edcf163801d7b0206a9389e1ebe8a5852d5874433855df"
+   "h": "4939507974e75252b7d5406ef3920075f940446ffe68f7f17c9180cc80f90f82"
   },
   {
-   "p": "pride-city/assets/gaussianSplattingVoxel.vertex-TEAX3p2l.js",
+   "p": "pride-city/assets/gaussianSplattingVoxel.vertex-BxnY2Wzp.js",
    "s": 1765,
-   "h": "84cbb7b8faeb0dd1424f4af029e1bb4f683c5ff648342c5fff13b9c458d65f1f"
+   "h": "e42548072bccb1314b8f1996b68770b3f73b01bda957bc88251caa7ba34deba5"
   },
   {
-   "p": "pride-city/assets/gsSortCount.compute-C_7pQBYM.js",
+   "p": "pride-city/assets/gsSortCount.compute-_qZf-eH4.js",
    "s": 1013,
-   "h": "ec91fb599a5e095dff8853b9073b08b17f2bcc0e25235c9b8a802a62a412b642"
+   "h": "18ecd9e3a3a0471d6c10484675c1470f71778130a4341f7beaf24f0272962ff5"
   },
   {
-   "p": "pride-city/assets/gsSortKeys.compute-CngFEnwN.js",
+   "p": "pride-city/assets/gsSortKeys.compute-C0FOEBF1.js",
    "s": 2155,
-   "h": "a24adb249a38e50a224e029e6be3627dddd5b2c99bd1464b1747cd548e06f59e"
+   "h": "3ca2d7dfdfd858a67034091b748075cfea70a52132a97bb4e62dcaab16023e03"
   },
   {
-   "p": "pride-city/assets/gsSortOutput.compute-yAUlRSux.js",
+   "p": "pride-city/assets/gsSortOutput.compute-CCzjcXag.js",
    "s": 922,
-   "h": "ad59d23703eace7fe3f624ab0bf13176ded5fcb85776b288fa24be6ea3d60111"
+   "h": "daf41b8bfe23cd133b5594ff8326781adf8952cdd9a8e5061db5d6340e40f6e5"
   },
   {
-   "p": "pride-city/assets/gsSortScanLocal.compute-4U6mCGfX.js",
+   "p": "pride-city/assets/gsSortScanLocal.compute-DkabH175.js",
    "s": 1260,
-   "h": "a9a20f388bbbbbe02fc1b0b3bdc2358182a6c6541d71ec928c2631917b6afab5"
+   "h": "0bf22833c55b906c9c91598f8460a74434ea885eea71ca5982a916ccf83de7b3"
   },
   {
-   "p": "pride-city/assets/gsSortScanSums.compute-CIlsvd0x.js",
+   "p": "pride-city/assets/gsSortScanSums.compute-D3dy777N.js",
    "s": 831,
-   "h": "24a8a236a3a56f0830984ba08e2cc3741679f6103900b5ec5c0554e37475bb8d"
+   "h": "c26716a6a6186650e46023c0ba8c773078c8250b6e42f246635d4a7acd5ad173"
   },
   {
-   "p": "pride-city/assets/gsSortScatter.compute-B8g71XUa.js",
+   "p": "pride-city/assets/gsSortScatter.compute-BNmbUfvk.js",
    "s": 2525,
-   "h": "fcc6b8232df349fcde590513dc54516040159ba32868cbaed6b5a83d50cf84d6"
+   "h": "4c01f424d7b0bc6e8880e520f7c5a6f1979881633d0d757bd05e5ca0e8293513"
   },
   {
    "p": "pride-city/assets/home/armchair_pillows.bin",
@@ -15052,14 +15052,14 @@
    "h": "fd5e5fe8bbf1d3729b6bd725165d58490e9cbd8dd46ce42314b01f20951a302b"
   },
   {
-   "p": "pride-city/assets/index-BqUbkDEH.js",
-   "s": 1441243,
-   "h": "8a72b4bbaf1d051b4c92e130354b92cd75bc0ac787ceac8dc4ec58c10b17f95a"
+   "p": "pride-city/assets/index-5MDhjwKk.css",
+   "s": 53148,
+   "h": "069bb96975b931a93396c8feda1114584ad66a6e983f4015c9f0811fadec43c7"
   },
   {
-   "p": "pride-city/assets/index-DSAyw96U.css",
-   "s": 52333,
-   "h": "434d2aaf43a571e1e1c31649438d971b4a4841510e9dbcc2ecdcfa9d46435791"
+   "p": "pride-city/assets/index-G_7oGrgH.js",
+   "s": 1460417,
+   "h": "d959dbcf90972baef7bda11002a463219bd8db8f55e2d4dd23436913a46ab0d9"
   },
   {
    "p": "pride-city/assets/kitchen/fridge_A.bin",
@@ -15147,9 +15147,9 @@
    "h": "e7ec4792ff25dd495aa9ccc485b771a762f1aa052382a973b8253ddc82b91199"
   },
   {
-   "p": "pride-city/assets/loaders-Bas50VSd.js",
+   "p": "pride-city/assets/loaders-Dt0S69dw.js",
    "s": 323809,
-   "h": "b21025465422935e919a05b9214719fcc3549d2cf93d34019e0aec495a2568d1"
+   "h": "0949e81f27726dd636013814eb2ce40f646146e5bdbe6a1ef1ed197a994f4bf6"
   },
   {
    "p": "pride-city/assets/props/cardboard_box_01.glb",
@@ -15542,14 +15542,14 @@
    "h": "3ce9000b3d3905424987212cba9c3160cc8c43e66a575f7a2b0bada54b8fbd77"
   },
   {
-   "p": "pride-city/assets/textureProcessor.fragment-BM5IB8PK.js",
-   "s": 6031,
-   "h": "a03c45e96a2095044bc9f4b75d056d3007d9dd8d1542d425ca5c5bf43240bc03"
+   "p": "pride-city/assets/textureProcessor.fragment-CfSw8wfY.js",
+   "s": 5008,
+   "h": "006780272291ef0c30106a82b09e23d1e05d80b1cc462fe5e0cd12da4da125dc"
   },
   {
-   "p": "pride-city/assets/textureProcessor.fragment-aHkZDCpF.js",
-   "s": 5008,
-   "h": "aa96e4a4efd5fdc48a6e80532dcdfbc7011747fc81b9bcce1c4f69700794ab9c"
+   "p": "pride-city/assets/textureProcessor.fragment-Dnrk0htv.js",
+   "s": 6031,
+   "h": "2d1677af8de8cd09b1d606d33ca109f8c982f4828f802f4a5555ec6a67048074"
   },
   {
    "p": "pride-city/assets/world/asphalt_col.jpg",
@@ -15969,7 +15969,7 @@
   {
    "p": "pride-city/index.html",
    "s": 5862,
-   "h": "ebffcf4bc6b40a480b7e115008b0fc7ebfe061ec5b58445d3810fc59fa2e81e4"
+   "h": "5ea30b9a042b4f469459a991e56a9d5b8e3cd6f92abafcb1aec1d3f26a2909a4"
   },
   {
    "p": "pride-city/logo.svg",
@@ -20644,7 +20644,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241238,
-   "h": "b385395fe78502e01a070077ec9564c6f3ca912ec56face90c56687d03f2468c"
+   "h": "857b14510013693fe9822e948700289889038d2a8c7969cab161790eee04d0d7"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

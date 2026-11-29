@@ -1,4 +1,4 @@
-import{b9 as e,bH as t,bI as r,bJ as a,bK as f,bL as l,bM as d,bx as s,bN as S,bO as P,bP as _,bQ as m,bR as E}from"./babylon-C4qW1fZ1.js";const o="gaussianSplattingVertexShader",n=`#include<__decl__gaussianSplattingVertex>
+import{b9 as e,bH as t,bI as r,bJ as a,bK as f,bL as l,bM as d,bx as s,bN as S,bO as P,bP as _,bQ as m,bR as E}from"./babylon-CGPEG1F7.js";const o="gaussianSplattingVertexShader",n=`#include<__decl__gaussianSplattingVertex>
 #ifdef LOGARITHMICDEPTH
 #extension GL_EXT_frag_depth : enable
 #endif

@@ -1,4 +1,4 @@
-import{b9 as e,ba as o,bb as r,bc as a,bd as f,be as d,bf as S,bg as P,bh as l,bi as s,bj as m,bk as g,bl as E}from"./babylon-C4qW1fZ1.js";const n="gaussianSplattingPixelShader",t=`#include<clipPlaneFragmentDeclaration>
+import{b9 as e,ba as o,bb as r,bc as a,bd as f,be as d,bf as S,bg as P,bh as l,bi as s,bj as m,bk as g,bl as E}from"./babylon-CGPEG1F7.js";const n="gaussianSplattingPixelShader",t=`#include<clipPlaneFragmentDeclaration>
 #include<logDepthDeclaration>
 #include<fogFragmentDeclaration>
 #define PREPASS_CUSTOM_VARYINGS
