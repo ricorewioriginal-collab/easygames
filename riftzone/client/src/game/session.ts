@@ -251,10 +251,13 @@ export class Session {
     const wdef = s && s.sel > 0 ? weapon(s.slots[s.sel]!.id) : undefined;
     const using = !!s && s.useT > 0;
     const firing = (input.buttons & Btn.Fire) !== 0;
+    // Stieransturm (Server sendet den Tempo-Faktor): geradeaus mit Sprint, wie in Match.stepPlayer
+    const boost = s?.abilSpeed ?? 1;
+    if (boost > 1) input = { ...input, mx: 0, mz: 1, buttons: input.buttons | Btn.Sprint };
     stepBody(this.pred, input, DT, w, {
       aiming: (input.buttons & Btn.Aim) !== 0 && !!wdef && !(s?.build ?? false) && this.pred.mode !== Mode.Downed,
-      canSprint: !using && !(firing && !!wdef) && (s?.reloadT ?? 0) <= 0,
-      speedMul: using ? 0.6 : 1,
+      canSprint: (!using && !(firing && !!wdef) && (s?.reloadT ?? 0) <= 0) || boost > 1,
+      speedMul: (using ? 0.6 : 1) * (s && s.swapT > 0 ? 0.5 : 1) * boost,
     });
   }
 

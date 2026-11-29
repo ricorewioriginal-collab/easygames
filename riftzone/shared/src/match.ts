@@ -20,9 +20,10 @@ import {
   type DropSpec,
 } from './items';
 import { Rng, clamp, dist2 } from './math';
-import { Body, bodyHeight, fallDamage, newBody, stepBody, MoveEv } from './movement';
+import { Body, bodyHeight, fallDamage, newBody, stepBody, wishDir, MoveEv } from './movement';
+import { Ability, HEROES, SWAP_CALM, SWAP_CD, SWAP_TIME, abilitySpeed, heroOfOutfit } from './heroes';
 import { Kind, Mat, harvestMat, isBuilt, makePiece, type Piece } from './pieces';
-import { Act, Btn, Mode, Phase, actA, actB, actCode, type Cosmetics, type MatchConfig, type PlacementResult, type PlayerInput, type RosterEntry } from './types';
+import { Act, Btn, Mode, Phase, actA, actB, actCode, packAct, type Cosmetics, type MatchConfig, type PlacementResult, type PlayerInput, type RosterEntry } from './types';
 import { VEHICLE_RADIUS, newVehicle, seatPos, stepVehicle, type Vehicle } from './vehicle';
 import type { World } from './world';
 import type { WorldContent } from './worldgen';
@@ -117,6 +118,19 @@ export interface Player {
   lastX: number;
   lastZ: number;
   inputsThisSecond: number;
+  /** Crossover-Held (shared/src/heroes.ts) und Fähigkeit */
+  hero: number;
+  abilCd: number;
+  /** Laufzeit der aktiven Wirkung (Deduktion, Blutdurst, Sturmlauf) */
+  abilT: number;
+  /** Riftecho: Abklingzeit, laufendes Ritual und Ziel-Held */
+  swapCd: number;
+  swapT: number;
+  swapTo: number;
+  /** letzter Schaden genommen oder ausgeteilt (Spielzeit) */
+  combatT: number;
+  /** beim Sturmlauf schon gerammte Spieler */
+  rammed: number[];
 }
 
 export interface GroundItem {
@@ -143,6 +157,9 @@ export const SUPPLY_STYLE = 2;
 export const CARD_TTL = 90;
 export const REBOOT_DELAY = 5;
 export const REBOOT_MAX_PHASE = 4;
+
+/** Waffen-Kennung im Abschussfeed für Heldenfähigkeiten */
+export const HERO_WEAPON = 103;
 
 /** Schützen-ID für Einschlag-Ereignisse ohne Schuss (Bolzen); passt in u16 des Protokolls */
 export const NO_SHOOTER = 0xffff;
@@ -182,7 +199,9 @@ export type MatchEvent =
   | { t: 'card'; pid: number; by: number }
   | { t: 'zone' }
   | { t: 'phase'; phase: Phase }
-  | { t: 'end'; winnerTeam: number };
+  | { t: 'end'; winnerTeam: number }
+  | { t: 'ability'; pid: number; ab: number; x: number; y: number; z: number }
+  | { t: 'hero'; pid: number; hero: number };
 
 /** Ursache für Ausscheiden / Schaden ohne Waffe */
 export const enum Cause {
@@ -337,6 +356,14 @@ export class Match {
       lastX: 0,
       lastZ: 0,
       inputsThisSecond: 0,
+      hero: heroOfOutfit(cos.outfit),
+      abilCd: 0,
+      abilT: 0,
+      swapCd: 0,
+      swapT: 0,
+      swapTo: 0,
+      combatT: -99,
+      rammed: [],
     };
     p.slots[0] = { id: 100, rarity: 0, qty: 0 }; // Spitzhacke
     p.body.mode = Mode.Bus;
@@ -637,6 +664,7 @@ export class Match {
   }
 
   private stepPlayer(p: Player, inp: PlayerInput): void {
+    if (p.bot && p.alive && p.abilCd <= 0 && this.phase === Phase.Play && this.time - p.combatT < 3 && this.rng.next() < 0.02) inp = { ...inp, actions: [...inp.actions, packAct(Act.Ability)] };
     const b = p.body;
     p.yaw = inp.yaw;
     p.pitch = clamp(inp.pitch, -1.5, 1.5);
@@ -646,6 +674,8 @@ export class Match {
     if (b.mode === Mode.Bus) {
       this.placeOnBus(p);
       b.prevBtn = inp.buttons;
+      // Im Luftschiff ist der Heldenwechsel frei
+      for (const a of inp.actions) if (actCode(a) === Act.HeroSwap && actA(a) < HEROES.length) this.setHero(p, actA(a), false);
       const jump = (pressed & Btn.Jump) !== 0 || inp.actions.some((a) => actCode(a) === Act.JumpBus);
       if (jump && this.canJump()) this.ejectFromBus(p);
       return;
@@ -655,6 +685,9 @@ export class Match {
     for (const a of inp.actions) this.action(p, a);
 
     if (b.mode === Mode.Dead) return;
+    this.heroTick(p);
+    // Stieransturm: geradeaus mit Sprint
+    if (p.abilT > 0 && HEROES[p.hero]?.ability === Ability.BullCharge) inp = { ...inp, mx: 0, mz: 1, buttons: inp.buttons | Btn.Sprint };
 
     const weaponDef = p.sel > 0 ? weapon(p.slots[p.sel]!.id) : undefined;
     p.aiming = (inp.buttons & Btn.Aim) !== 0 && !p.build && !!weaponDef && b.mode !== Mode.Downed;
@@ -692,9 +725,10 @@ export class Match {
     const using = p.useT > 0;
     const res = stepBody(b, inp, DT, this.world, {
       aiming: p.aiming,
-      canSprint: !using && !(p.firing && !!weaponDef) && p.reloadT <= 0,
-      speedMul: using ? 0.6 : 1,
+      canSprint: (!using && !(p.firing && !!weaponDef) && p.reloadT <= 0) || abilitySpeed(p) > 1,
+      speedMul: (using ? 0.6 : 1) * (p.swapT > 0 ? 0.5 : 1) * abilitySpeed(p),
     });
+    if (p.abilT > 0 && HEROES[p.hero]?.ability === Ability.BullCharge) this.chargeHits(p);
     if (res.ev) this.moveEvents(p, res.ev, res.impact);
 
     // Distanz für Statistik
@@ -779,6 +813,16 @@ export class Match {
         break;
       case Act.Edit:
         if (!downed) this.editPiece(p);
+        break;
+      case Act.Ability:
+        if (!downed) this.useAbility(p);
+        break;
+      case Act.HeroSwap:
+        if (A === 255) p.swapT = 0;
+        else if (this.canSwap(p) === '' && A < HEROES.length && A !== p.hero) {
+          p.swapT = SWAP_TIME;
+          p.swapTo = A;
+        }
         break;
       case Act.Drop: {
         if (A < 1 || A >= SLOT_COUNT || downed) break;
@@ -1576,6 +1620,153 @@ export class Match {
     }
   }
 
+  // ---------------- Crossover-Helden ----------------
+
+  /** Riftecho möglich? Leerer Text = ja, sonst der Grund. */
+  canSwap(p: Player): string {
+    const b = p.body;
+    if (!p.alive || b.mode === Mode.Dead || b.mode === Mode.Downed) return 'Nicht möglich';
+    if (b.mode === Mode.Bus) return '';
+    if (p.swapCd > 0) return `Riftecho in ${Math.ceil(p.swapCd)} s`;
+    if (this.time - p.combatT < SWAP_CALM) return 'Erst aus dem Kampf';
+    if (b.mode !== Mode.Ground && b.mode !== Mode.Swim) return 'Nur am Boden';
+    return '';
+  }
+
+  setHero(p: Player, hero: number, ritual: boolean): void {
+    if (hero === p.hero || !HEROES[hero]) return;
+    p.hero = hero;
+    p.abilT = 0;
+    p.rammed.length = 0;
+    // Nach dem Riftecho startet die neue Fähigkeit halb aufgeladen, damit Wechseln keine Fähigkeiten stapelt
+    p.abilCd = ritual ? HEROES[hero]!.cd * 0.5 : 0;
+    if (ritual) p.swapCd = SWAP_CD;
+    this.events.push({ t: 'hero', pid: p.id, hero });
+  }
+
+  private heroTick(p: Player): void {
+    if (p.abilCd > 0) p.abilCd = Math.max(0, p.abilCd - DT);
+    if (p.swapCd > 0) p.swapCd = Math.max(0, p.swapCd - DT);
+    if (p.abilT > 0) {
+      p.abilT = Math.max(0, p.abilT - DT);
+      if (p.abilT === 0) p.rammed.length = 0;
+    }
+    if (p.swapT > 0) {
+      if (p.body.mode === Mode.Downed || p.firing || p.build) {
+        p.swapT = 0;
+        return;
+      }
+      p.swapT -= DT;
+      if (p.swapT <= 0) {
+        p.swapT = 0;
+        this.setHero(p, p.swapTo, true);
+      }
+    }
+  }
+
+  useAbility(p: Player): void {
+    const h = HEROES[p.hero];
+    const b = p.body;
+    if (!h || p.abilCd > 0 || !p.alive || b.mode === Mode.Downed || b.mode === Mode.Dead || b.mode === Mode.Bus || b.mode === Mode.Vehicle || this.phase !== Phase.Play) return;
+    const [fx, fz] = wishDir(p.yaw, 0, 1);
+    const onFoot = b.mode === Mode.Ground || b.mode === Mode.Air || b.mode === Mode.Slide || b.mode === Mode.Swim;
+    const team = (r: number): Player[] =>
+      this.players.filter((q) => q.team === p.team && q.alive && q.body.mode !== Mode.Downed && q.body.mode !== Mode.Dead && Math.hypot(q.body.x - b.x, q.body.z - b.z) <= r);
+    switch (h.ability) {
+      case Ability.RiftShield:
+        p.shield = Math.min(MAX_SHIELD, p.shield + 30);
+        break;
+      case Ability.ArrowLeap:
+        if (!onFoot) return;
+        b.vx = fx * 19;
+        b.vz = fz * 19;
+        b.vy = 6.5;
+        b.mode = Mode.Air;
+        b.crouch = false;
+        break;
+      case Ability.RoundTable:
+        for (const q of team(15)) q.shield = Math.min(MAX_SHIELD, q.shield + 40);
+        break;
+      case Ability.Deduction:
+        p.abilT = 8;
+        break;
+      case Ability.CloudSomersault:
+        if (!onFoot) return;
+        b.vy = 30;
+        b.vx = fx * 8;
+        b.vz = fz * 8;
+        b.mode = Mode.Air;
+        b.canGlide = true;
+        b.crouch = false;
+        break;
+      case Ability.Bloodthirst:
+        p.abilT = 8;
+        break;
+      case Ability.PumpkinBomb:
+        this.throwGrenade(p);
+        break;
+      case Ability.HeroStrike: {
+        const R = 7;
+        for (const q of this.players) {
+          if (q.team === p.team || !q.alive || q.body.mode === Mode.Dead || q.body.mode === Mode.Bus || q.body.mode === Mode.Vehicle) continue;
+          const dx = q.body.x - b.x,
+            dz = q.body.z - b.z,
+            d = Math.hypot(dx, dz);
+          if (d > R || Math.abs(q.body.y - b.y) > 4) continue;
+          this.damage(q, 30, p.id, HERO_WEAPON, false, Cause.Melee, b.x, b.z);
+          this.knockback(q, dx / (d || 1), dz / (d || 1), 13);
+        }
+        this.world.query(b.x - R, b.z - R, b.x + R, b.z + R, (pc) => {
+          if (!pc.alive || !pc.destructible || !isBuilt(pc.kind)) return;
+          if (Math.hypot(pc.x - b.x, pc.z - b.z) <= R && Math.abs(pc.y - b.y) < 6) this.damagePiece(pc.id, 300, p);
+        });
+        break;
+      }
+      case Ability.BullCharge:
+        if (b.mode !== Mode.Ground && b.mode !== Mode.Slide) return;
+        p.abilT = 1.2;
+        p.rammed.length = 0;
+        break;
+      case Ability.SoulScale:
+        for (const q of team(12)) q.hp = Math.min(MAX_HP, q.hp + 40);
+        break;
+    }
+    p.abilCd = h.cd;
+    p.emote = -1;
+    this.events.push({ t: 'ability', pid: p.id, ab: h.ability, x: b.x, y: b.y, z: b.z });
+  }
+
+  private knockback(q: Player, nx: number, nz: number, force: number): void {
+    const qb = q.body;
+    if (qb.mode === Mode.Ground || qb.mode === Mode.Slide || qb.mode === Mode.Air) {
+      qb.vx += nx * force;
+      qb.vz += nz * force;
+      qb.vy = Math.max(qb.vy, 5);
+      qb.mode = Mode.Air;
+    }
+  }
+
+  /** Stieransturm: Gegner rammen, Bauteile durchbrechen */
+  private chargeHits(p: Player): void {
+    const b = p.body;
+    const [fx, fz] = wishDir(p.yaw, 0, 1);
+    const ax = b.x + fx * 1.2,
+      az = b.z + fz * 1.2;
+    for (const q of this.players) {
+      if (q === p || q.team === p.team || !q.alive || q.body.mode === Mode.Dead || q.body.mode === Mode.Bus || q.body.mode === Mode.Vehicle || p.rammed.includes(q.id)) continue;
+      if (Math.hypot(q.body.x - ax, q.body.z - az) > 1.8 || Math.abs(q.body.y - b.y) > 2) continue;
+      p.rammed.push(q.id);
+      this.damage(q, 25, p.id, HERO_WEAPON, false, Cause.Melee, b.x, b.z);
+      this.knockback(q, fx, fz, 15);
+    }
+    this.world.query(ax - 1.5, az - 1.5, ax + 1.5, az + 1.5, (pc) => {
+      if (!pc.alive || !pc.destructible || !isBuilt(pc.kind)) return;
+      const cx = clamp(ax, pc.x - pc.hx, pc.x + pc.hx),
+        cz = clamp(az, pc.z - pc.hz, pc.z + pc.hz);
+      if (Math.hypot(cx - ax, cz - az) < 1.4 && b.y + 1 > pc.y - pc.hy && b.y < pc.y + pc.hy) this.damagePiece(pc.id, 1000, p);
+    });
+  }
+
   // ---------------- Schaden ----------------
 
   damage(target: Player, amount: number, attackerId: number, wid: number, head: boolean, cause: Cause, fromX: number, fromZ: number, ignoreShield = false): void {
@@ -1599,7 +1790,13 @@ export class Match {
     }
     target.useT = 0;
     target.emote = -1;
+    target.swapT = 0;
     if (attacker && attacker !== target) {
+      // Kampfsperre fürs Riftecho nur durch Gegner, nicht durch Sturm oder Sturz
+      target.combatT = this.time;
+      attacker.combatT = this.time;
+      // Blutdurst: die Hälfte des Schadens heilt
+      if (attacker.abilT > 0 && HEROES[attacker.hero]?.ability === Ability.Bloodthirst && attacker.body.mode !== Mode.Downed) attacker.hp = Math.min(MAX_HP, attacker.hp + amount * 0.5);
       attacker.stats.damage += amount;
       if (head) attacker.stats.headshots++;
       target.lastAttacker = attacker.id;

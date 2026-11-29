@@ -1,7 +1,7 @@
 // Eingaben aus Tastatur/Maus, Touch und Gamepad werden hier zusammengeführt.
 import { settings, type KeyAction } from '../core/settings';
 
-export type UiAction = 'map' | 'inventory' | 'pause' | 'emote' | 'marker' | 'scoreboard';
+export type UiAction = 'map' | 'inventory' | 'pause' | 'emote' | 'marker' | 'scoreboard' | 'hero';
 
 export interface InputState {
   mx: number;
@@ -26,7 +26,8 @@ export type OneShot =
   | { k: 'buildMat' }
   | { k: 'drop' }
   | { k: 'ui'; a: UiAction }
-  | { k: 'emote'; n: number };
+  | { k: 'emote'; n: number }
+  | { k: 'ability' };
 
 export class Input {
   readonly state: InputState = { mx: 0, mz: 0, fire: false, aim: false, jump: false, crouch: false, sprint: false, interact: false, dive: false };
@@ -136,6 +137,8 @@ export class Input {
       [K.inventory, { k: 'ui', a: 'inventory' }],
       [K.emote, { k: 'ui', a: 'emote' }],
       [K.marker, { k: 'ui', a: 'marker' }],
+      [K.ability, { k: 'ability' }],
+      [K.hero, { k: 'ui', a: 'hero' }],
     ];
     for (const [code, shot] of map) if (code && code === e.code) this.shots.push(shot);
   };

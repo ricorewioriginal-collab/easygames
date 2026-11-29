@@ -1,6 +1,7 @@
 // Ablaufsteuerung und alle Menübildschirme: Start, Lobby, Modi, Spind, Herausforderungen, Statistik,
 // Einstellungen, Gruppe/Freunde, Matchmaking, Ladebildschirm, Match, Ergebnis.
 import { BACKS, EMOTES, GLIDERS, HATS, OUTFITS, PICKAXES, RARITY_LABEL, SKINS, VICTORY_POSES } from '../../shared/src/cosmetics';
+import { HEROES, heroOfOutfit } from '../../shared/src/heroes';
 import { POIS } from '../../shared/src/mapdef';
 import { MAX_LEVEL, levelFromXp } from '../../shared/src/progression';
 import { defaultConfig, type Cosmetics, type MatchConfig, type PlacementResult, type TeamSize } from '../../shared/src/types';
@@ -194,6 +195,7 @@ export class App {
         h('div', { class: 'logo' }, 'RIFT', h('span', null, 'ZONE')),
         h('div', { class: 'grow' }),
         this.chip(),
+        h('button', { class: 'btn ghost', onclick: () => this.showLocker('hero') }, 'Helden'),
         h('button', { class: 'btn ghost', onclick: () => this.showLocker() }, 'Spind'),
         h('button', { class: 'btn ghost', onclick: () => this.showStats() }, 'Statistik'),
         h('button', { class: 'btn ghost', onclick: () => this.showSettings(() => this.showLobby()) }, 'Einstellungen'),
@@ -828,11 +830,12 @@ export class App {
 
   // ---------------- Spind ----------------
 
-  showLocker(tab: 'outfit' | 'hat' | 'back' | 'glider' | 'pickaxe' | 'skin' | 'emote' | 'victory' = 'outfit'): void {
+  showLocker(tab: 'hero' | 'outfit' | 'hat' | 'back' | 'glider' | 'pickaxe' | 'skin' | 'emote' | 'victory' = 'outfit'): void {
     this.current = () => this.showLocker(tab);
     this.stage.offsetX = -1.3;
     this.stage.setCosmetics(profile.data.cos);
     const tabs: [typeof tab, string][] = [
+      ['hero', 'Helden'],
       ['outfit', 'Outfit'],
       ['hat', 'Kopf'],
       ['back', 'Rücken'],
@@ -853,7 +856,16 @@ export class App {
       this.showLocker(tab);
     };
     const lockTxt = (lvl: number): string => (lvl <= profile.level ? '' : `ab Stufe ${lvl}`);
-    if (tab === 'outfit') OUTFITS.forEach((o) => grid.append(item(o.name, o.colors[0], lockTxt(o.level) || RARITY_LABEL[o.rarity]!, cos.outfit === o.id, !profile.unlocked('outfit', o.id), () => equip('outfit', o.id))));
+    if (tab === 'hero') {
+      // Crossover-Helden: Outfit mit eigener Fähigkeit, Riftläufer = eigenes Outfit mit Riftschild
+      const curHero = heroOfOutfit(cos.outfit);
+      for (const hd of HEROES) {
+        const el = item(`${hd.icon} ${hd.name}`, hd.color, `${hd.world} · ${hd.abilityName}`, curHero === hd.id, false, () => equip('outfit', hd.outfit >= 0 ? hd.outfit : profile.data.lastOutfit ?? 0));
+        el.title = `${hd.abilityName}: ${hd.text} (Abklingzeit ${hd.cd} s)`;
+        grid.append(el);
+      }
+    }
+    if (tab === 'outfit') OUTFITS.filter((o) => heroOfOutfit(o.id) === 0).forEach((o) => grid.append(item(o.name, o.colors[0], lockTxt(o.level) || RARITY_LABEL[o.rarity]!, cos.outfit === o.id, !profile.unlocked('outfit', o.id), () => equip('outfit', o.id))));
     if (tab === 'hat') HATS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.hat === o.id, !profile.unlocked('hat', o.id), () => equip('hat', o.id))));
     if (tab === 'back') BACKS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.back === o.id, !profile.unlocked('back', o.id), () => equip('back', o.id))));
     if (tab === 'glider') GLIDERS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.glider === o.id, !profile.unlocked('glider', o.id), () => equip('glider', o.id))));
@@ -888,6 +900,19 @@ export class App {
           { class: 'panel col scroll', style: 'width:min(560px,100%);' },
           h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Name'), nameIn, h('button', { class: 'btn small', onclick: () => (profile.setName(nameIn.value), toast('Name gespeichert'), this.showLocker(tab)) }, 'Speichern')),
           h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showLocker(k) }, l))),
+          tab === 'hero'
+            ? h(
+                'div',
+                { class: 'hero-lore' },
+                h('b', null, `${HEROES[heroOfOutfit(cos.outfit)]!.icon} ${HEROES[heroOfOutfit(cos.outfit)]!.abilityName}: `),
+                HEROES[heroOfOutfit(cos.outfit)]!.text,
+                h(
+                  'p',
+                  { class: 'muted' },
+                  `Die Risse der Riftzone reißen Helden aus anderen Welten herein: aus Sagen, Romanen und Mythen. Jeder bringt eine Gabe aus seiner Welt mit. Fähigkeit: ${keyLabel(settings.data.keys.ability)}, am Controller LB + RB, am Handy der runde Heldenknopf. Im Match wechselst du per Riftecho (${keyLabel(settings.data.keys.hero)}, Inventar oder 🌀): im Luftschiff frei, danach außer Kampf mit 2 s Ritual und 60 s Abklingzeit.`,
+                ),
+              )
+            : '',
           grid,
           h('p', { class: 'muted', style: 'font-size:.8rem' }, 'Neue Gegenstände schaltest du mit steigender Stufe frei. Erfahrung gibt es für Platzierung, Ausschaltungen und Herausforderungen.'),
         ),

@@ -19,3 +19,14 @@ Requisiten entfernt, Netze vereinfacht, Texturen als WebP verkleinert (`tools/ri
 | Templer | `sf_templer.glb` | „Templar Knight (rigged, game-ready)“ von **everlasting17th** – https://sketchfab.com/3d-models/e57edad1bb8e4dbd8573f85695ceecde | CC BY 4.0 |
 | Orkhäuptling | `sf_ork.glb` | „Orc Warrior“ von **SamThePie** – https://sketchfab.com/3d-models/b69a4206ea934b8f84fb8da696bc3a44 | CC BY 4.0 |
 | Speerwache | `sf_speerwache.glb` | „Armored Guard Knight Rig“ von **DM-913** – https://sketchfab.com/3d-models/b7bba7eddb13470b88eb8b24531cb6b3 | CC BY 4.0 |
+| Robin Hood (Crossover-Held) | `sf_robin.glb` | „Game ready Pirate Hunter / Viking / Medieval man“ von **Chenuka Wijesundara** – https://sketchfab.com/3d-models/9f51d396733b451bab550b406b067805 (Jacke von Leon.Steiner) | CC BY 4.0 |
+| König Artus (Crossover-Held) | `sf_artus.glb` | „Old king armor“ von **Pedro B. Goulart (Pebegou)** – https://sketchfab.com/3d-models/f5a4479d211e49d49937b55fd9478e85 | CC BY 4.0 |
+| Sherlock Holmes (Crossover-Held) | `sf_holmes.glb` | „Man In Coat - Human Rigged Model“ von **Saitam** – https://sketchfab.com/3d-models/cd71038373d5427099a7970f1a1af2df | CC BY 4.0 |
+| Sun Wukong (Crossover-Held) | `sf_wukong.glb` | „Rigged Monkey Warrior“ von **Ar3Designer** – https://sketchfab.com/3d-models/eb387ab9e2534c36a4dc465afdae1261 | CC BY 4.0 |
+| Graf Dracula (Crossover-Held) | `sf_dracula.glb` | „The Vampire Aristocrat-male“ von **milakpro** – https://sketchfab.com/3d-models/666fe6c7d1b04c64927eae2c99ede2c5 | CC BY 4.0 |
+| Kopfloser Reiter (Crossover-Held) | `sf_reiter.glb` | „Headless Horseman“ von **cynk** – https://sketchfab.com/3d-models/b630016903624784a6a7dca86ff7ed44 | CC BY 4.0 |
+| Beowulf (Crossover-Held) | `sf_beowulf.glb` | „Viking - rigged for animation“ von **Andy Woodhead** – https://sketchfab.com/3d-models/79321179bafb4d558f0cd6a4a014ba9a | CC BY 4.0 |
+| Minotaurus (Crossover-Held) | `sf_minotaurus.glb` | „Minotaur Berserker - Free Game-Ready Character“ von **Yury Misiyuk (Tim0)** – https://sketchfab.com/3d-models/42da47ae59574ed5a6b86b49734294cc | CC BY 4.0 |
+| Anubis (Crossover-Held) | `sf_anubis.glb` | „Anubis“ von **Nedd_Nelson** – https://sketchfab.com/3d-models/94fa7d5dd0b84398a811d3c4c57315b2 | CC BY 4.0 |
+
+Die Crossover-Helden sind Figuren aus gemeinfreien Werken (Sagen, Mythen, Romane von Doyle, Stoker, Irving); die Modelle sind eigene Interpretationen der Urheber oben, keine Nachbildungen geschützter Film- oder Serienfassungen.

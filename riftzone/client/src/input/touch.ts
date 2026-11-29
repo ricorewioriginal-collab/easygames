@@ -67,6 +67,8 @@ export class TouchControls {
       { id: 'inv', label: '☰', cls: 't-top t-inv' },
       { id: 'emote', label: '☺', cls: 't-top t-emote' },
       { id: 'pause', label: 'II', cls: 't-top t-pause' },
+      { id: 'hero', label: '🌀', cls: 't-top t-hero' },
+      { id: 'ability', label: '🛡', cls: 't-ability' },
     ];
     for (const d of defs) {
       const b = h('div', { class: 't-btn ' + d.cls, 'data-id': d.id }, d.label ? h('span', null, d.label) : null);
@@ -110,6 +112,7 @@ export class TouchControls {
     for (const id of ['wall', 'floor', 'ramp', 'roof', 'mat', 'edit']) vis(id, play && c.building);
     vis('sprint', play && (c.vehicle || !c.falling) && !c.downed);
     vis('interact', !!c.interact);
+    vis('ability', play && !c.downed && !c.vehicle);
     if (c.interact !== prev.interact) this.btns.get('interact')!.firstElementChild!.textContent = c.interact ?? '';
     const jumpLbl = c.bus ? 'Abspringen' : c.falling ? 'Gleiter' : '⤒';
     const jb = this.btns.get('jump')!;
@@ -284,7 +287,23 @@ export class TouchControls {
       case 'pause':
         if (down) S.push({ k: 'ui', a: 'pause' });
         break;
+      case 'hero':
+        if (down) S.push({ k: 'ui', a: 'hero' });
+        break;
+      case 'ability':
+        if (down) S.push({ k: 'ability' });
+        break;
     }
+  }
+
+  /** Heldenfähigkeit: Symbol, Farbe und Abklingfortschritt (0 … 1) */
+  setAbility(icon: string, color: string, p: number): void {
+    const b = this.btns.get('ability')!;
+    const sp = b.firstElementChild as HTMLElement;
+    if (sp.textContent !== icon) sp.textContent = icon;
+    b.style.setProperty('--hc', color);
+    b.style.setProperty('--p', p.toFixed(3));
+    b.classList.toggle('cd', p < 1);
   }
 
   /** Nach dem Rutschen Ducken wieder lösen */
