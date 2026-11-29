@@ -228,7 +228,7 @@ const MOON_DIR=new T.Vector3(-.42,.5,-.76).normalize();const LDIR=MOON_DIR.clone
 /* ================= Licht ================= */
 const hemi=new T.HemisphereLight(0x849de9,0x244348,.64);scene.add(hemi);
 const moonL=new T.DirectionalLight(0xc4d4ff,1.15);moonL.castShadow=true;
-const SH=TOUCH?1024:2048;moonL.shadow.mapSize.set(SH,SH);const sc=moonL.shadow.camera;sc.left=-34;sc.right=34;sc.top=34;sc.bottom=-34;sc.near=1;sc.far=190;moonL.shadow.bias=-.0006;moonL.shadow.normalBias=.04;
+const SH=TOUCH?1024:3072;moonL.shadow.mapSize.set(SH,SH);const sc=moonL.shadow.camera;sc.left=-34;sc.right=34;sc.top=34;sc.bottom=-34;sc.near=1;sc.far=190;moonL.shadow.bias=-.0006;moonL.shadow.normalBias=.04;
 scene.add(moonL,moonL.target);
 const auraL=new T.PointLight(0xffd6a0,1.1,15,1.5);scene.add(auraL);
 const KEEP=new Set(scene.children);
