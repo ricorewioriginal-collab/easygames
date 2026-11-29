@@ -104,7 +104,8 @@
       "t": "Material und Bauen",
       "list": [
         "Mit der Spitzhacke (F) baust du Holz (Bäume, 7 pro Schlag), Stein (Felsen und Kristalle, 6 pro Schlag) und Metall (Autos, 8 pro Schlag) ab; andere Objekte geben 4. Höchstens 999 pro Material.",
-        "Baumodus (Q): Wand (Z), Boden (X), Rampe (C), Material wechseln (V). Jedes Bauteil kostet 10 Material.",
+        "Baumodus (Q): Wand (Z), Boden (X), Rampe (C), Dach (H), Material wechseln (V). Jedes Bauteil kostet 10 Material. Am Controller im Baumodus: LB Wand, RB Rampe, Steuerkreuz hoch Boden, rechts Dach.",
+        "Das Dach ist eine flache Schräge (2 m Anstieg) über der eigenen Zelle auf Wandhöhe und steigt in Blickrichtung an. Blick nach oben baut es eine Etage höher, Blick nach unten vor dir auf Fußhöhe. Bearbeiten (R) dreht es um 90 Grad.",
         "Gebaut wird im 4-m-Raster in 2-m-Höhenstufen. Neue Teile beginnen mit 30 Prozent Stärke und wachsen in etwa 2,4 Sekunden auf volle Stärke.",
         "Stärke voll ausgebaut: Holz 150, Stein 280, Metall 420.",
         "Bauteile ohne Halt stürzen ein. Auch Häuser, Bäume, Felsen, Autos, Zäune und Kisten sind zerstörbar – Fundamente und Brücken nicht.",

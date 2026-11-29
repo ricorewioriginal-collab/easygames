@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "7542eadcc1b9",
- "generated": "2026-11-29T23:03:38+00:00",
- "commit": "a10d2b9ca16256e12f86cf7a200a2852a9177a43",
+ "version": "eee730c6d58c",
+ "generated": "2026-11-30T00:06:15+01:00",
+ "commit": "4dc30632923f5d7fd75ff30c52e239ebf9ba1244",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12563,8 +12563,8 @@
   },
   {
    "p": "guides/riftzone.json",
-   "s": 23132,
-   "h": "d71246a7e4c6dae9e38e814a45127e5ae357673e2d883b93d2f8f68f2235daaa"
+   "s": 23473,
+   "h": "39245d7db6e617f97a10a6c84d42f6312bab861dc7bdcace584a2dec8fc13796"
   },
   {
    "p": "guides/saftblitz.json",
@@ -17217,14 +17217,14 @@
    "h": "66125de5fca475f4fc3265a36f83581a17bb1b4fb9f19b590bba16117119d5de"
   },
   {
-   "p": "riftzone/app/assets/index-57d5e10136.css",
-   "s": 28757,
-   "h": "57d5e10136d56c3abc66889ada3c976b447a6c8b91d218cd5dfb1d5c878b0118"
+   "p": "riftzone/app/assets/index-390082828c.js",
+   "s": 1131723,
+   "h": "390082828c5fabc0c06184b781a975981fd311c8669412ee1b1fe8fdf9c4bda9"
   },
   {
-   "p": "riftzone/app/assets/index-d475e7f8e0.js",
-   "s": 1131337,
-   "h": "d475e7f8e0f2455cbb2634d66bad08362914c6471d50d2ab470fefe33ba4a5ef"
+   "p": "riftzone/app/assets/index-b58b2b881f.css",
+   "s": 28839,
+   "h": "b58b2b881f19f99a9b3388c4bf11860509f0fb329f3b74b549ac4927e9aac2a8"
   },
   {
    "p": "riftzone/app/assets/music/game.mp3",
@@ -17897,9 +17897,9 @@
    "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
   },
   {
-   "p": "riftzone/app/assets/worker-a753f04705.js",
-   "s": 128710,
-   "h": "a753f0470516f766d3813e4b62391ac90ea6e57f6adbd0a5033269c8db349e4f"
+   "p": "riftzone/app/assets/worker-c1e337386d.js",
+   "s": 128931,
+   "h": "c1e337386d6a72dae1e41cee002e678183b7ffeb297bfdc52f41dead14639434"
   },
   {
    "p": "riftzone/app/favicon.svg",
@@ -17914,7 +17914,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2084,
-   "h": "6cc39e249244665fa9242f4e0c3b7f8a154e28f6887c51d26aab5078a8784bab"
+   "h": "e1aca1e4573ad6a5901d7780036a38eb62ae4169fdebfc534a55fb9fa3d24817"
   },
   {
    "p": "riftzone/card.png",
@@ -18878,8 +18878,8 @@
   },
   {
    "p": "riftzone/client/src/ui/styles.css",
-   "s": 36915,
-   "h": "27882c616f419c9e1c0b899f99bbc2035da57709a50ccbe80a21f44439c25aef"
+   "s": 37006,
+   "h": "15cfffb2f07c2874a3e211568276ad2fa7d2795a4084999e69a4ad0146791a5f"
   },
   {
    "p": "riftzone/deploy/Caddyfile.example",
@@ -20644,7 +20644,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241238,
-   "h": "2d83ccc1cabf0197428be51e4c33911fdb426c6c8263e568eccdc32f27a8a8bd"
+   "h": "d76211aaec92782ad70158b52cca9b5e322762b8d1128cc2485b727968606c9c"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

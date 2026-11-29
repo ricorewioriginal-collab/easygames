@@ -854,13 +854,12 @@ export class Game {
     const pl = computePlacement(s.buildPiece, b.x, b.y, b.z, this.camera.yaw, this.camera.pitch);
     const enough = s.mats[s.buildMat]! >= BUILD_COST || s.mats.some((m) => m >= BUILD_COST);
     (this.ghost.material as THREE.MeshBasicMaterial).color.setHex(enough ? 0x3ff2ff : 0xff4a6a);
-    if (pl.kind === Kind.BRamp) {
-      const even = (pl.dir & 1) === 0;
-      this.ghost.scale.set(even ? 4 : 4, 0.25, 4);
+    if (pl.kind === Kind.BRamp || pl.kind === Kind.BRoof) {
+      const rise = pl.hy * 2;
       this.ghost.position.set(pl.x, pl.y, pl.z);
       const ang = [0, -Math.PI / 2, Math.PI, Math.PI / 2][pl.dir]!;
-      this.ghost.rotation.set(0, ang, Math.atan2(4, 4));
-      this.ghost.scale.set(Math.hypot(4, 4), 0.2, 4);
+      this.ghost.rotation.set(0, ang, Math.atan2(rise, 4));
+      this.ghost.scale.set(Math.hypot(rise, 4), 0.2, 4);
     } else {
       this.ghost.rotation.set(0, 0, 0);
       this.ghost.position.set(pl.x, pl.y, pl.z);

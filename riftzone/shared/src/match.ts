@@ -766,7 +766,7 @@ export class Match {
         break;
       case Act.BuildPiece:
         if (!this.cfg.build || downed) break;
-        if (A <= 2) {
+        if (A <= 3) {
           p.buildPiece = A as BuildPiece;
           p.build = true;
         }
@@ -1752,7 +1752,7 @@ export class Match {
         pc = e;
       }
     }
-    if (!key || !pc || pc.team !== p.team || (pc.kind !== Kind.BWall && pc.kind !== Kind.BFloor && pc.kind !== Kind.BRamp)) return false;
+    if (!key || !pc || pc.team !== p.team || (pc.kind !== Kind.BWall && pc.kind !== Kind.BFloor && pc.kind !== Kind.BRamp && pc.kind !== Kind.BRoof)) return false;
     const old = this.edits.get(key);
     const ed = old && old.ids.some((id) => this.world.pieces[id]?.alive) ? old : { base: { ...pc }, ids: [pc.id], variant: 0 };
     const nv = pc.kind === Kind.BWall ? (ed.variant + 1) % 3 : pc.kind === Kind.BFloor ? (ed.variant + 1) % 2 : 0;
@@ -1764,6 +1764,7 @@ export class Match {
     }
     const base = ed.base;
     if (pc.kind === Kind.BRamp) base.dir = (base.dir + 2) % 4;
+    else if (pc.kind === Kind.BRoof) base.dir = (base.dir + 1) % 4;
     const parts = editParts(base, nv);
     const ids: number[] = [];
     for (const [x, y, z, hx, hy, hz] of parts) {
@@ -2050,7 +2051,7 @@ export function rayCapsule(
 /** Teilstücke eines bearbeiteten Bauteils als [x, y, z, hx, hy, hz]. Variante 0 = ganz. */
 export function editParts(base: Piece, variant: number): [number, number, number, number, number, number][] {
   const { x, y, z, hx, hy, hz } = base;
-  if (variant === 0 || base.kind === Kind.BRamp) return [[x, y, z, hx, hy, hz]];
+  if (variant === 0 || base.kind === Kind.BRamp || base.kind === Kind.BRoof) return [[x, y, z, hx, hy, hz]];
   if (base.kind === Kind.BFloor) {
     // Loch 2 × 2 m in der Mitte: zwei lange und zwei kurze Streifen (je 1 m breit)
     const e = hx / 4;

@@ -38,7 +38,7 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Fahrzeug „Rift-Buggy“ (4 Sitze, Boost, Handbremse, Rammen, Schaden, Explosion) | ✅ Beifahrer können schießen |
 | Interaktive Objekte: Türen, Riftkisten, Munitionskisten, Sprungpads | ✅ |
 | Bearbeiten gebauter Teile (Baumodus + Nachladen-Taste bzw. „✎ Bearbeiten“): Wand → Tür → Fenster → ganz, Boden → Loch → ganz, Rampe umdrehen; Ziel auch durch die Öffnung | ✅ |
-| Dachstücke | ❌ nicht umgesetzt |
+| Dachstücke | ✅ Dach als viertes Bauteil (Taste H, Touch „Dach“, Controller Steuerkreuz rechts), flache Schräge auf Wandhöhe, Bearbeiten dreht es |
 
 ## Gegner-KI
 
