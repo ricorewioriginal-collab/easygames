@@ -2,10 +2,10 @@
 //   SKETCHFAB_TOKEN=… GT=<node_modules mit @gltf-transform/*> node 1-vorbereiten.mjs   (Token nie einchecken)
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
 const req = createRequire(process.env.GT + '/x.js');
-const { NodeIO } = req('@gltf-transform/core'); const { ALL_EXTENSIONS } = req('@gltf-transform/extensions'); const { prune } = req('@gltf-transform/functions');
+const { NodeIO } = req('@gltf-transform/core'); const { ALL_EXTENSIONS } = req('@gltf-transform/extensions'); const { prune, metalRough } = req('@gltf-transform/functions');
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const here = path.dirname(new URL(import.meta.url).pathname);
-const LIST = JSON.parse(fs.readFileSync(path.join(here, 'liste.json'), 'utf8'));
+const LIST = JSON.parse(fs.readFileSync(path.join(here, 'liste.json'), 'utf8')).filter((e) => !process.argv[2] || process.argv.slice(2).includes(e.id));
 const rawDir = path.join(here, '../tmp/sf-raw'), outDir = path.join(here, '../tmp/sf'); fs.mkdirSync(rawDir, { recursive: true }); fs.mkdirSync(outDir, { recursive: true });
 
 async function download(uid, file) {
@@ -23,7 +23,7 @@ async function download(uid, file) {
 function norm(raw) {
   let s = raw.replace(/_\d+$/, '').replace(/^(GLTF_created_0_)?/, '');
   if (/_end$/i.test(s) || /end$/i.test(s.replace(/[_ ]/g, ''))) return null;
-  s = s.replace(/^(mixamorig[:_]?|CC_Base_|Bip01)/i, '').trim();
+  s = s.replace(/^.*:/, '').replace(/^(mixamorig[:_]?|CC_Base_|Bip01)/i, '').trim();
   let side = '';
   const m1 = s.match(/^(left|right)[ _]?(.*)$/i), m2 = s.match(/^([lr])[ _](.*)$/i), m3 = s.match(/^(.*)[._ ]([lr])$/i);
   if (m1) { side = m1[1][0].toLowerCase(); s = m1[2]; } else if (m2) { side = m2[1].toLowerCase(); s = m2[2]; } else if (m3) { side = m3[2].toLowerCase(); s = m3[1]; }
@@ -31,14 +31,14 @@ function norm(raw) {
   return { side, base: s };
 }
 const FING = { thumb: 'thumb', index: 'index', indexfinger: 'index', middle: 'middle', mid: 'middle', middlefinger: 'middle', ring: 'ring', subpinky: 'ring', pinky: 'pinky' };
-const SIDE = { clavicle: ['shoulder', 'clavicle'], upperarm: ['arm', 'upperarm'], lowerarm: ['forearm', 'lowerarm', 'elbow'], hand: ['hand', 'wrist'], thigh: ['upleg', 'thigh', 'leg'], calf: ['calf', 'lowerleg', 'shin', 'knee', 'leg'], foot: ['foot', 'ankle'], ball: ['toebase', 'toe0', 'toes', 'toe'] };
+const SIDE = { clavicle: ['shoulder', 'clavicle'], upperarm: ['arm', 'upperarm'], lowerarm: ['forearm', 'lowerarm', 'elbow'], hand: ['hand', 'wrist'], thigh: ['upleg', 'thigh', 'femur', 'leg'], calf: ['calf', 'lowerleg', 'shin', 'knee', 'leg'], foot: ['foot', 'feet', 'ankle'], ball: ['toebase', 'toe0', 'toes', 'toe'] };
 
 function mapJoints(joints) {
   const info = joints.map((j) => ({ j, n: norm(j.getName()) })).filter((x) => x.n);
   const out = new Map(); const used = new Set();
   const take = (q, x) => { if (!x || used.has(x.j) || [...out.values()].includes(q)) return; out.set(x.j, q); used.add(x.j); };
   const find = (pred) => info.find((x) => !used.has(x.j) && pred(x));
-  take('pelvis', find((x) => !x.n.side && ['hips', 'hip', 'pelvis'].includes(x.n.base)));
+  take('pelvis', find((x) => !x.n.side && ['hips', 'hip', 'pelvis', 'base'].includes(x.n.base)));
   take('Head', find((x) => !x.n.side && x.n.base === 'head'));
   take('neck_01', find((x) => !x.n.side && /^neck(twist)?0?1?$/.test(x.n.base)));
   for (const s of ['l', 'r']) {
@@ -67,10 +67,17 @@ for (const e of LIST) {
   const doc = await io.read(raw); const root = doc.getRoot();
   for (const a of root.listAnimations()) a.dispose();
   const skin = root.listSkins()[0]; const joints = skin.listJoints();
+  // Eigene Skelette: feste Zuordnung aus liste.json ("map": { Quaternius-Name: Knochenname ohne _NN }) ergänzt/ersetzt die automatische
   const map = mapJoints(joints);
+  for (const [q, n] of Object.entries(e.map ?? {})) {
+    const j = joints.find((j) => j.getName().replace(/_\d+$/, '') === n); if (!j) continue;
+    for (const [k, v] of map) if (v === q || k === j) map.delete(k);
+    map.set(j, q);
+  }
   for (const [j, q] of map) j.setName('QQ_' + q);
   if (e.ohne) { const re = new RegExp(e.ohne, 'i'); for (const n of root.listNodes()) { const m = n.getMesh(); if (m && (re.test(n.getName()) || m.listPrimitives().some((p) => re.test(p.getMaterial()?.getName() ?? '')))) { n.setMesh(null); } } }
-  await doc.transform(prune());
+  // Spec/Gloss-Materialien (z. B. Fuse-Modelle) auf Metal/Rough umstellen, sonst bleiben sie weiß
+  await doc.transform(metalRough(), prune());
   const miss = ['pelvis', 'spine_01', 'neck_01', 'Head', 'upperarm_l', 'lowerarm_l', 'hand_l', 'thigh_l', 'calf_l', 'foot_l', 'upperarm_r', 'hand_r', 'thigh_r', 'foot_r'].filter((q) => ![...map.values()].includes(q));
   await io.write(path.join(outDir, e.id + '.glb'), doc);
   console.log(e.id, map.size, 'Knochen', miss.length ? 'FEHLT: ' + miss.join(',') : 'ok');

@@ -10,5 +10,14 @@
   {"uid": "e3978fb660cf47278485d44eeba488ef", "id": "sf_eisenkoenig", "titel": "Armored King", "autor": "Calviking073", "user": "Calviking073"},
   {"uid": "e57edad1bb8e4dbd8573f85695ceecde", "id": "sf_templer", "titel": "Templar Knight (rigged, game-ready)", "autor": "everlasting17th", "user": "everlastinggrey"},
   {"uid": "b69a4206ea934b8f84fb8da696bc3a44", "id": "sf_ork", "titel": "Orc Warrior", "autor": "SamThePie", "user": "Sam.Hendy"},
-  {"uid": "b7bba7eddb13470b88eb8b24531cb6b3", "id": "sf_speerwache", "titel": "Armored Guard Knight Rig", "autor": "DM-913", "user": "SuperKapoo913", "ohne": "Spear"}
+  {"uid": "b7bba7eddb13470b88eb8b24531cb6b3", "id": "sf_speerwache", "titel": "Armored Guard Knight Rig", "autor": "DM-913", "user": "SuperKapoo913", "ohne": "Spear"},
+  {"uid": "9f51d396733b451bab550b406b067805", "id": "sf_robin", "titel": "Game ready Pirate Hunter / Viking / Medieval man", "autor": "Chenuka Wijesundara", "user": "chenuka_wy", "extra": "Jacke von Leon.Steiner"},
+  {"uid": "f5a4479d211e49d49937b55fd9478e85", "id": "sf_artus", "titel": "Old king armor", "autor": "Pedro B. Goulart", "user": "Pebegou"},
+  {"uid": "cd71038373d5427099a7970f1a1af2df", "id": "sf_holmes", "titel": "Man In Coat - Human Rigged Model", "autor": "Saitam", "user": "saitam_ha"},
+  {"uid": "eb387ab9e2534c36a4dc465afdae1261", "id": "sf_wukong", "titel": "Rigged Monkey Warrior", "autor": "Ar3Designer", "user": "Ar3Designer", "map": {"pelvis": "Pelvis_J", "spine_01": "Lo_Body_J", "spine_03": "Hi_Body_J", "neck_01": "Neck_J", "Head": "Head_J", "upperarm_l": "L_Shoulder_J", "lowerarm_l": "L_Elbow_J", "hand_l": "L_Hand_J", "thigh_l": "L_Hip_J", "calf_l": "L_Knee_J", "foot_l": "L_Foot_J", "upperarm_r": "R_Shoulder_J", "lowerarm_r": "R_Elbow_J", "hand_r": "R_Hand_J", "thigh_r": "R_Hip_J", "calf_r": "R_Knee_J", "foot_r": "R_Foot_J"}},
+  {"uid": "666fe6c7d1b04c64927eae2c99ede2c5", "id": "sf_dracula", "titel": "The Vampire Aristocrat-male", "autor": "milakpro", "user": "milakpro", "map": {"pelvis": "CC_Base_Hip", "spine_01": "CC_Base_Waist", "spine_02": "CC_Base_Spine01", "spine_03": "CC_Base_Spine02"}},
+  {"uid": "b630016903624784a6a7dca86ff7ed44", "id": "sf_reiter", "titel": "Headless Horseman", "autor": "cynk", "user": "cynk"},
+  {"uid": "79321179bafb4d558f0cd6a4a014ba9a", "id": "sf_beowulf", "titel": "Viking - rigged for animation", "autor": "Andy Woodhead", "user": "Andywoodhead"},
+  {"uid": "42da47ae59574ed5a6b86b49734294cc", "id": "sf_minotaurus", "titel": "Minotaur Berserker - Free Game-Ready Character", "autor": "Yury Misiyuk", "user": "Tim0"},
+  {"uid": "94fa7d5dd0b84398a811d3c4c57315b2", "id": "sf_anubis", "titel": "Anubis", "autor": "Nedd_Nelson", "user": "nedd_nelson"}
 ]

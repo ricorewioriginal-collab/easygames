@@ -78,3 +78,4 @@ Aufbereitet mit `tools/make-zotik-houses.mjs` (verkleinert, Tür nach vorn gedre
 - hs1: „Fantasy House“ von LowlyPoly – https://sketchfab.com/3d-models/fantasy-house-ed9c83a3f88a4b5682a40e1180ab91e0 – CC BY 4.0
 - hs2: „Stylized House“ von FireWolf – https://sketchfab.com/3d-models/stylized-house-a89396566b6f43f7a1796ff8cf45c1b7 – CC BY 4.0
 - hs3: „House (WIP)“ von Michael Stöter – https://sketchfab.com/3d-models/house-wip-1f640845afe94c5096ff052d952d7fd1 – CC BY 4.0
+- hs4: „Church“ von Rakshaan – https://sketchfab.com/3d-models/church-529528833b694171aca96cd83251c7dc – CC BY 4.0
