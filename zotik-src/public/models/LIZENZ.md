@@ -72,3 +72,9 @@ Palme, Kakteen und Fliegenpilz in `ph/ph.glb` stammen von Sketchfab, Lizenz **CC
 - „Realistic HD Saguaro cactus (28/30)“ von **PlantCatalog** – https://sketchfab.com/3d-models/386db8a965c443c390b91e2cc2528c7c (`kaktus1`)
 - „Realistic HD Saguaro cactus (9/30)“ von **PlantCatalog** – https://sketchfab.com/3d-models/98c0ece0c70b40e09c9c69446047cab5 (`kaktus2`)
 - „Fly Agaric Mushroom“ von **Timothy Hsu** – https://sketchfab.com/3d-models/d6c3876f091b4de49a38553a177bab0f (`pilz2`)
+
+## hs/hs.glb – Lunaris-Häuser (Sketchfab, CC BY 4.0)
+Aufbereitet mit `tools/make-zotik-houses.mjs` (verkleinert, Tür nach vorn gedreht, Texturen 1024 px).
+- hs1: „Fantasy House“ von LowlyPoly – https://sketchfab.com/3d-models/fantasy-house-ed9c83a3f88a4b5682a40e1180ab91e0 – CC BY 4.0
+- hs2: „Stylized House“ von FireWolf – https://sketchfab.com/3d-models/stylized-house-a89396566b6f43f7a1796ff8cf45c1b7 – CC BY 4.0
+- hs3: „House (WIP)“ von Michael Stöter – https://sketchfab.com/3d-models/house-wip-1f640845afe94c5096ff052d952d7fd1 – CC BY 4.0
