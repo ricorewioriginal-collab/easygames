@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "9148feec420d",
- "generated": "2026-11-30T00:24:46+01:00",
- "commit": "0ed839ff32667a02499a0f22cb28e7ca88a9dd9a",
+ "version": "2f0f2fbe6fb0",
+ "generated": "2026-11-29T23:37:15+00:00",
+ "commit": "3ba394517286b65c8812724a317bf9b8fa0ae5f2",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15057,9 +15057,9 @@
    "h": "069bb96975b931a93396c8feda1114584ad66a6e983f4015c9f0811fadec43c7"
   },
   {
-   "p": "pride-city/assets/index-G_7oGrgH.js",
-   "s": 1460417,
-   "h": "d959dbcf90972baef7bda11002a463219bd8db8f55e2d4dd23436913a46ab0d9"
+   "p": "pride-city/assets/index-B-o1ROt8.js",
+   "s": 1464695,
+   "h": "2e17fa8a861ff71ed2b1bc901a2cc43f377f04e267202d09f2fe5071ecc6c172"
   },
   {
    "p": "pride-city/assets/kitchen/fridge_A.bin",
@@ -15969,7 +15969,7 @@
   {
    "p": "pride-city/index.html",
    "s": 5862,
-   "h": "5ea30b9a042b4f469459a991e56a9d5b8e3cd6f92abafcb1aec1d3f26a2909a4"
+   "h": "34846e189761436507be65c1d066868ee7ea95f1ed215416930631f7fda1e283"
   },
   {
    "p": "pride-city/logo.svg",
@@ -20644,7 +20644,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241238,
-   "h": "b6abd1c117ac8d75dcf0a139296b0bd94e17c1138ee9e4be1664b5d77a7cc92a"
+   "h": "ea8676bb1762936d9b83308613a68c017eb6fe849e2f69315905d2969f439060"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
