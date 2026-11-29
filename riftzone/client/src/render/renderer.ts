@@ -49,7 +49,8 @@ export class Renderer3D {
     const q = settings.data.quality;
     const start = q === 'auto' ? guess : q;
     this.profile = PROFILES[start];
-    this.gl = new THREE.WebGLRenderer({ antialias: this.profile.antialias, powerPreference: 'high-performance', stencil: false });
+    // Kantenglättung im Canvas immer an: auf Handy-GPUs (Kachel-Rendering) fast kostenlos, gilt für die Stufe Niedrig (direkt gezeichnet)
+    this.gl = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: false });
     this.gl.outputColorSpace = THREE.SRGBColorSpace;
     this.gl.toneMapping = THREE.NeutralToneMapping;
     this.gl.toneMappingExposure = 1.0;
@@ -134,6 +135,16 @@ export class Renderer3D {
 
   /** Szene mit Nachbearbeitung zeichnen */
   draw(scene: THREE.Scene, cam: THREE.Camera, bloom = 0.3): void {
+    // Niedrig (schwache Handys): direkt ins Canvas mit MSAA, ohne Zwischenbilder – spart Speicherbandbreite und hält die Bildrate
+    if (this.profile.name === 'low') {
+      if (this.composer) {
+        this.composer.dispose();
+        this.composer = null;
+        this.fxKey = '';
+      }
+      this.gl.render(scene, cam);
+      return;
+    }
     const c = this.ensureComposer();
     this.renderPass!.scene = scene;
     this.renderPass!.camera = cam;

@@ -16,8 +16,8 @@ export interface QualityProfile {
 }
 
 export const PROFILES: Record<Exclude<QualityName, 'auto'>, QualityProfile> = {
-  low: { name: 'low', pixelRatio: 0.7, shadows: false, shadowSize: 512, viewDistance: 340, grassDensity: 0, maxRigs: 8, terrainLodBias: 0.6, particles: 0.4, antialias: false },
-  medium: { name: 'medium', pixelRatio: 1, shadows: false, shadowSize: 1024, viewDistance: 480, grassDensity: 0.45, maxRigs: 14, terrainLodBias: 0.8, particles: 0.7, antialias: false },
+  low: { name: 'low', pixelRatio: 1, shadows: false, shadowSize: 512, viewDistance: 340, grassDensity: 0, maxRigs: 8, terrainLodBias: 0.6, particles: 0.4, antialias: false },
+  medium: { name: 'medium', pixelRatio: 1.25, shadows: false, shadowSize: 1024, viewDistance: 480, grassDensity: 0.45, maxRigs: 14, terrainLodBias: 0.8, particles: 0.7, antialias: false },
   high: { name: 'high', pixelRatio: 1.5, shadows: true, shadowSize: 2048, viewDistance: 650, grassDensity: 0.8, maxRigs: 22, terrainLodBias: 1, particles: 1, antialias: true },
   ultra: { name: 'ultra', pixelRatio: 2, shadows: true, shadowSize: 4096, viewDistance: 850, grassDensity: 1, maxRigs: 32, terrainLodBias: 1.3, particles: 1, antialias: true },
 };
