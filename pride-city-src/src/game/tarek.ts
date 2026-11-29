@@ -4,6 +4,7 @@
    Orlando Graf, hat ihn hingehängt, weil Tarek aussteigen wollte. Du holst ihn raus, ohne Zeitdruck: Anwältin, Zeugin,
    Kaution, Beweise und am Ende die letzte Fahrt. Bei jeder Hürde schlägt Tarek seinen Weg vor, du entscheidest.
    Läuft neben Akt I–V (story.ts), jede Etappe ab einem Kapitel; alle Figuren, Namen und Orte sind eigene Erfindungen. */
+import { tarekLove } from './orient';
 import type { SaveData } from '../engine/Save';
 import type { Line } from '../ui/ui';
 import type { NpcDef, StoryCtx, Goal } from './story';
@@ -108,9 +109,10 @@ function talkTarek(c: StoryCtx, n: number): boolean {
         L(T, 'Auf der Regenbogenbrücke standen schon drei Streifenwagen. Das Cabrio war gestohlen. Orlando hat selbst angerufen. Ich bin sein Denkzettel.'),
         ME('Und jetzt?'),
         L(T, 'Jetzt weißt du, warum ich aussteigen wollte. Für dich. Für uns. Für die Wohnung mit dem Balkon.'),
-        L(T, 'Und keine Sorge um unsere Abmachung: Du darfst flirten, ich darf flirten, nach Hause kommen wir zueinander. Gilt auch hinter Gittern. Nur flirte ich hier mit niemandem, glaub mir.', [
+        tarekLove(s) ? L(T, 'Und keine Sorge um unsere Abmachung: Du darfst flirten, ich darf flirten, nach Hause kommen wir zueinander. Gilt auch hinter Gittern. Nur flirte ich hier mit niemandem, glaub mir.', [
           { label: '😄 Offen bleibt offen', sub: 'Ihr bleibt in eurer offenen Beziehung', fn: () => { s.flags.tarekOpen = true; if (!s.flags.relModel) s.flags.relModel = 'offen'; } },
-          { label: '💬 Darüber reden wir, wenn du draußen bist', fn: () => { s.flags.tarekOpen = 'later'; } }]),
+          { label: '💬 Darüber reden wir, wenn du draußen bist', fn: () => { s.flags.tarekOpen = 'later'; } }])
+          : L(T, 'Und unsere WG steht, ja? Du bist mein bester Mensch. Wer dir das Herz bricht, bekommt es mit mir zu tun. Sobald ich hier raus bin.'),
         L(T, 'Hol mich hier raus. Aber ohne Stress, hörst du? Ich laufe nicht weg. Wortwörtlich.'),
         L(T, 'Frag Mira Lindqvist, die macht Rechtshilfe beim Regenbogenhaus. Sie ist streng. Du wirst sie mögen.'),
       ], () => { s.rel.tarek = { f: Math.max(60, s.rel.tarek?.f || 0), last: s.day }; s.flags.tarek = 1; c.reward(0, 2, 'Tarek besucht'); c.toast(s.chapter >= 2 ? '💞 Als Nächstes: Mira Lindqvist' : '💞 Mira hilft ab Kapitel 2. Bis dahin: Rainbow City kennenlernen.'); });
@@ -245,17 +247,18 @@ function letzte(c: StoryCtx) {
       L(T, 'Ja, Orlando. Ausgerechnet ich. Mit dem besten Menschen der Stadt. Tschüss.'),
       L(T, `${s.name}, weißt du, was das Komische ist? Ich dachte immer, ich muss für uns die krummen Dinger drehen. Dabei warst du die ganze Zeit der Mutigere.`),
       ME('Und du der Schnellere. Wir sind ein gutes Team.'),
-      L(T, 'Tom sucht in seiner Werkstatt einen, der Autos kennt. Ehrlich. Ich fange Montag an.', [
+      ...(tarekLove(s) ? [L(T, 'Tom sucht in seiner Werkstatt einen, der Autos kennt. Ehrlich. Ich fange Montag an.', [
         { label: '💞 Offen, ehrlich, zusammen', sub: 'Ihr bleibt eine offene Beziehung', fn: () => { s.flags.relModel = 'offen'; s.flags.tarekOpen = true; } },
         { label: '💍 Nur noch wir zwei', sub: 'Ab jetzt exklusiv', fn: () => { s.flags.relModel = 'mono'; s.flags.tarekOpen = false; } }]),
-      L(T, () => (s.flags.tarekOpen ? 'Offen und ehrlich. Und nach Hause kommen wir zueinander. Abgemacht.' : 'Nur wir zwei. Ich hätte nie gedacht, dass ich das mal sage. Und es fühlt sich richtig an.')),
+      L(T, () => (s.flags.tarekOpen ? 'Offen und ehrlich. Und nach Hause kommen wir zueinander. Abgemacht.' : 'Nur wir zwei. Ich hätte nie gedacht, dass ich das mal sage. Und es fühlt sich richtig an.'))]
+      : [L(T, 'Tom sucht in seiner Werkstatt einen, der Autos kennt. Ehrlich. Ich fange Montag an.'), L(T, 'Und heute Abend koche ich für unsere WG. Bester Freund, bester Mitbewohner. Für immer.')]),
     ], () => {
       s.flags.tarek = TAREK_STEPS.length; s.flags.tarekEnd = s.day;
       c.reward(250, 10, 'Gitter und Glitzer');
       const w = ways(s);
       void c.card('Gitter und Glitzer abgeschlossen', w.t > w.r ? 'Zwei Seiten einer Medaille' : 'Frieden und Spaß',
         w.t > w.r ? 'Ein paar Abkürzungen auf Tareks Art, am Ende aber ein ehrlicher Neuanfang. Orlando Graf sitzt, Tarek schraubt bei Tom, und ihr zwei lacht über die Nacht im Büro.'
-          : 'Ohne einen einzigen Schlag: Zeugin, Kaution, Show und Hupkonzert. Orlando Graf sitzt, Tarek schraubt bei Tom, und Rainbow City hat ein Lieblingspaar mehr.');
+          : `Ohne einen einzigen Schlag: Zeugin, Kaution, Show und Hupkonzert. Orlando Graf sitzt, Tarek schraubt bei Tom, und Rainbow City hat ${tarekLove(s) ? 'ein Lieblingspaar' : 'ein Lieblingsduo'} mehr.`);
     });
   });
 }
@@ -276,7 +279,7 @@ export function tarekTick(c: StoryCtx) {
       `${s.name}? Ich bin’s, Tarek. Ruf nicht gleich die Kavallerie, ich sitze in U-Haft. Polizeiwache Mitte.`,
       'Lange Geschichte, und sie ist nicht so, wie sie aussieht. Diesmal wirklich nicht.',
       'Komm vorbei, wenn du kannst. Besuchsraum. Kein Stress, ich laufe nicht weg. Wortwörtlich.',
-    ]), () => void c.card('Story-Modus', 'Gitter und Glitzer', `Tarek, ${s.name}s große Liebe in einer offenen Beziehung, sitzt unschuldig in U-Haft. Hol ihn raus, Schritt für Schritt und ohne Zeitdruck. Jede Etappe öffnet sich mit einem neuen Kapitel.`));
+    ]), () => void c.card('Story-Modus', 'Gitter und Glitzer', `Tarek, ${tarekLove(s) ? `${s.name}s große Liebe in einer offenen Beziehung` : `${s.name}s bester Freund und Mitbewohner`}, sitzt unschuldig in U-Haft. Hol ihn raus, Schritt für Schritt und ohne Zeitdruck. Jede Etappe öffnet sich mit einem neuen Kapitel.`));
     return;
   }
   // neue Etappe offen: Tarek meldet sich einmal

@@ -17,6 +17,8 @@ import { LUFT_NPCS, luftTalk } from './luft';
 import { lineup, doneThisWeek, isOpen, KINDS } from './live';
 import { crewTalk, crewGoal, crewMarks, crewTick } from './crew';
 import { TAREK_NPCS, tarekTalk, tarekGoal, tarekMarks, tarekHidden, tarekTick } from './tarek';
+import { oriGoal, oriTick, oriPoi } from './orient';
+import { endeGoal, endeTick, endePoi } from './ende';
 
 export interface NpcDef {
   id: string; name: string; pron: string; color: string; look: Look;
@@ -84,6 +86,8 @@ export interface StoryCtx {
   barShift(done?: () => void): void;
   /** Abspann nach dem Finale */
   credits(): void;
+  /** Offizielles Spielende: animierte Abschluss-Szene mit Abspann (ende.ts) */
+  finale?(): void;
   /** Kapitelkarte (Rückblende) */
   card(kick: string, title: string, text: string): Promise<void>;
   /** Mission mit Stationen und Zeit starten (Akt II) */
@@ -158,6 +162,8 @@ export function goal(s: SaveData): Goal {
   const fg = frei ? null : fadenGoal(s); if (fg) return fg;
   const flg = frei ? null : flutGoal(s); if (flg) return flg;
   const crg = frei ? null : crewGoal(s); if (crg) return crg;
+  const eg = frei ? null : endeGoal(s); if (eg) return eg;
+  const og = s.chapter > 1 ? oriGoal(s) : null; if (og) return og;
   const sat = (s.day - 1) % 7 === 5, h = hour(s);
   if (s.chapter > 5 && s.flags.wagen && sat && h >= 12 && h < 18 && s.flags.wagenPrize !== s.day) return { title: 'CSD-Parade: Spring auf deinen Festwagen', sub: 'Bis 18 Uhr auf der Hauptstraße. Bleib oben, bis die Jury deinen Wagen gesehen hat.' };
   const dg = s.chapter > 3 ? dragGoal(s) : null;
@@ -205,7 +211,7 @@ export function storyTick(c: StoryCtx) {
     // Akt IV (flut.ts) klingelt nur, wenn der rote Faden in diesem Takt nicht schon angerufen hat
     let rang = false;
     // Freie Welt: keine Story-Anrufe, nur Hinweise auf Angebote (Flugschule, Live-Events, Aufstieg)
-    if (s.flags.mode === 'frei') { let r = false; extraTick({ ...c, phone: (l, d) => { r = true; c.phone(l, d); } }); if (!r) aufTick(c); return; }
+    if (s.flags.mode === 'frei') { let r = false; extraTick({ ...c, phone: (l, d) => { r = true; c.phone(l, d); } }); if (!r && !oriTick(c)) aufTick(c); return; }
     fadenTick({ ...c, phone: (l, d) => { rang = true; c.phone(l, d); } });
     if (rang) { flutHush(); extraHush(); aufHush(); return; }
     // Flugschule, Live-Events und Festtage (faden.ts) erst, wenn auch Akt IV/V gerade nichts zu sagen haben; der Aufstieg (aufstieg.ts) ganz zuletzt
@@ -215,6 +221,8 @@ export function storyTick(c: StoryCtx) {
     if (rang4) { flutHush(); extraHush(); aufHush(); return; }
     flutTick(quiet); crewTick(quiet);
     if (rang4) { extraHush(); aufHush(); return; }
+    // Spielende-Einladung (ende.ts) und Treff zur Orientierung (orient.ts)
+    if (endeTick(c) || oriTick(c)) { extraHush(); aufHush(); return; }
     extraTick(quiet);
     if (rang4) aufHush(); else aufTick(c);
   }
@@ -474,6 +482,8 @@ function petition(c: StoryCtx, n: NpcDef) {
 export function poi(c: StoryCtx, id: string): boolean {
   const s = c.s;
   if (fadenPoi(c, id)) return true;
+  if (c.finale && endePoi(c, id, c.finale)) return true;
+  if (oriPoi(c, id)) return true;
   if (s.chapter === 1 && id === 'home' && s.step === 2) {
     c.enterHome(() => c.say([L('Du', 'Klein, aber meins. Ein Bett, eine Küche, eine Dusche – und von irgendwo kommt Musik.'), L('Du', 'Hier kann ich schlafen, kochen und mich frisch machen. Mit dem Handy behalte ich alles im Blick.'), L('Du', 'Okay. Raus durch die Tür und auf ins Regenbogenhaus.')], () => { c.step(3); c.reward(0, 2, 'Eingezogen'); }));
     return true;

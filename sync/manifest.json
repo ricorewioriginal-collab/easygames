@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "1f28ad9be3fa",
- "generated": "2026-11-29T23:38:03+00:00",
- "commit": "dd05b55401de3cf38097ea08fd640f83c9d8f25d",
+ "version": "725e91b3a19e",
+ "generated": "2026-11-29T23:39:24+00:00",
+ "commit": "894d14b4196c278e3bab287e2e79a6aab7ccd0d6",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12513,8 +12513,8 @@
   },
   {
    "p": "guides/pride-city.json",
-   "s": 100638,
-   "h": "4af5ddbc7649d7865501bfb843f9cc6bd9b82a8e993c39728c82f0493f41221e"
+   "s": 102911,
+   "h": "5e76dedb50fb183f2345421c6c905ebd85a458b4a3f9e714f4a0be1a3e3b8577"
   },
   {
    "p": "guides/prismrush.json",
@@ -15057,9 +15057,9 @@
    "h": "069bb96975b931a93396c8feda1114584ad66a6e983f4015c9f0811fadec43c7"
   },
   {
-   "p": "pride-city/assets/index-B-o1ROt8.js",
-   "s": 1464695,
-   "h": "2e17fa8a861ff71ed2b1bc901a2cc43f377f04e267202d09f2fe5071ecc6c172"
+   "p": "pride-city/assets/index-C8baRRyz.js",
+   "s": 1489047,
+   "h": "b035f680c203181ce2989c85ff497520de87b048001cc43468ae5793715e8521"
   },
   {
    "p": "pride-city/assets/kitchen/fridge_A.bin",
@@ -15969,7 +15969,7 @@
   {
    "p": "pride-city/index.html",
    "s": 5862,
-   "h": "34846e189761436507be65c1d066868ee7ea95f1ed215416930631f7fda1e283"
+   "h": "0a6ff81859d9ec726f26659f0c85c06d56eb2df07655c605934ca23f3c284e38"
   },
   {
    "p": "pride-city/logo.svg",
@@ -20734,7 +20734,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241238,
-   "h": "d23819a7afdb4dca73c144a4402ab8b4cd07facbbf890a827f43f07248f35d00"
+   "h": "3f33943de2df76dbf1de900d1617ffcfe9e8d1d97dc8cb4825497d9d1847f911"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

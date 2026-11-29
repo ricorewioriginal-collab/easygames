@@ -46,6 +46,7 @@ import { buildRingMobil, buildSilhouettes } from './toys';
 import { PLACE_THEMES, houseTheme } from './interiors';
 import { Weather, SKY, useSeason, isXmas, season } from './weather';
 import { Fireworks, XmasTree } from './feuerwerk';
+import { playEnding } from './ende';
 import { LiveCity } from './live';
 import { buildPad } from './luft';
 import { Trouble } from './trouble';
@@ -119,6 +120,39 @@ export class CityScene implements GameScene {
   photo = false;
   private photoRef: PhotoMode | null = null;
   get photos() { return (this.photoRef ||= new PhotoMode(this.g, this)); }
+  /** Offizielles Spielende (ende.ts): Fest der Lichter auf der Plaza bei Nacht, Abspann, danach frei weiterspielen */
+  playFinale(replay = false) {
+    const g = this.g, s = g.save.data;
+    if (this.cine || this.photo || this.mode !== 'play') return;
+    if (this.drive) { toast('Erst aussteigen, dann feiern.'); return; }
+    g.fade(() => {
+      const h = this.hour(); if (h < 20 && h > 4) g.pass(minutesUntil(s, 21));
+      this.photo = true;
+      playEnding({
+        camera: this.camera, player: this.player,
+        setCine: (fn) => { this.cine = fn; },
+        cast: (ids) => {
+          const list: Array<{ a: Actor; name: string; id: string; color: string }> = [], saved: Array<{ n: Npc; p: Vector3; r: number; talking: boolean }> = [];
+          for (const id of ids) {
+            const n = this.npcs.find((x) => x.def.id === id);
+            if (!n || hidden(s, id) || (n.def.night && this.world.night <= .4)) continue;
+            saved.push({ n, p: n.a.root.position.clone(), r: n.a.root.rotation.y, talking: n.talking }); n.talking = true;
+            list.push({ a: n.a, name: n.def.name, id, color: n.def.color });
+          }
+          return { list, restore: () => saved.forEach((o) => { o.n.a.root.position.copyFrom(o.p); o.n.a.root.rotation.y = o.r; o.n.talking = o.talking; o.n.a.play(o.n.def.anim || 'idle'); }) };
+        },
+        fireworks: (x, z, sec) => this.fw.show(x, z, sec, true, 26),
+        stopFireworks: () => this.fw.stop(),
+        ui: (on) => { g.hud.show(on); g.touch.show(on); if (!on) { g.hud.prompt(null); this.stickerMeshes.forEach((m) => m.setEnabled(false)); } else this.refreshStickers(); },
+        input: () => { const i = g.engine.input, k = i.pressed('back') || i.pressed('menu'); if (k) { i.consume('back'); i.consume('menu'); } return { skip: k }; },
+      }, s, () => {
+        this.photo = false; this.snapCam();
+        if (replay) return;
+        s.flags.spielEnde = s.day; g.save.write(); this.refreshHud();
+        void g.chapterCard('Ende', 'Ein Leben in allen Farben', 'Die Geschichte von Pride City ist erzählt. Die Stadt gehört dir: Jobs, Dates, Clubs, Inseln und deine Crew laufen weiter. Frei weiterspielen!');
+      });
+    });
+  }
   /** Leute im Bild (für Glitzergram): Figuren der Geschichte, Passant*innen, Partyvolk, bis 25 m vor der Kamera */
   peopleInView() {
     const cam = this.camera.position, list: Vector3[] = [];
@@ -352,6 +386,7 @@ export class CityScene implements GameScene {
       enterHome: (after) => g.enterHome(after),
       barShift: (done) => g.barShift(done),
       credits: () => g.ending(),
+      finale: () => this.playFinale(),
       card: (k, t, x) => g.chapterCard(k, t, x).then(() => this.wissenTip(k)),
       roman: (id, game, done) => g.roman(id, game, done),
       mission: (gg) => this.startGig(gg),
@@ -1610,7 +1645,7 @@ export class CityScene implements GameScene {
     }
     // Lichtsäule: laufender Auftrag hat Vorrang (gelb), sonst das Story-Ziel (pink)
     const gm = mk.find((m) => m.id === 'gig' || m.id === 'kerb');
-    this.goalBeam((gm || mk.find((m) => m.id === 'g'))?.pos as Vector3 | undefined, t, gm ? 0xffd23b : 0xff3fb0);
+    this.goalBeam(this.cine ? undefined : (gm || mk.find((m) => m.id === 'g'))?.pos as Vector3 | undefined, t, gm ? 0xffd23b : 0xff3fb0);
     if (!busy) this.gigTick(dt);
     if (!busy) this.combat.update(dt, t);
     if (!busy) { const was = this.body.hp; regen(this.body, dt); if (Math.floor(was) !== Math.floor(this.body.hp)) this.g.hud.hp(this.body.hp / HP_MAX); this.wreckTick(dt); }
