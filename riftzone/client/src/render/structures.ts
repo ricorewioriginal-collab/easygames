@@ -439,7 +439,7 @@ export class StructureView {
       case Kind.Crystal:
         return out.setHex(0xc89bff);
       case Kind.Chest:
-        return p.state ? out.setHex(0x5a4a3a) : out.setHex(0xffc23a);
+        return p.state ? out.setHex(0x5a4a3a) : out.setHex(p.style === 2 ? 0x3fd8ff : 0xffc23a);
       case Kind.AmmoBox:
         return p.state ? out.setHex(0x555555) : out.setHex(0xffffff);
       case Kind.Door:

@@ -1318,9 +1318,17 @@ table.stats th {
 .t-p2 {
   bottom: calc(max(18px, env(safe-area-inset-bottom)) + 200px * var(--t-scale));
 }
+.t-p4 {
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 150px * var(--t-scale));
+}
 .t-p3 {
   right: calc(max(18px, env(safe-area-inset-right)) + 72px * var(--t-scale));
   bottom: calc(max(18px, env(safe-area-inset-bottom)) + 250px * var(--t-scale));
+}
+.t-edit {
+  width: calc(110px * var(--t-scale));
+  right: calc(max(18px, env(safe-area-inset-right)) + 72px * var(--t-scale));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 300px * var(--t-scale));
 }
 .t-interact {
   left: 50%;

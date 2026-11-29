@@ -14,6 +14,8 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Riftfähre, Absprung, freier Fall, Sturzflug, steuerbarer Gleiter | ✅ Gleiter öffnet automatisch in 70 m Höhe |
 | Schrumpfender Riftsturm | ✅ 7 Phasen, steigender Schaden, Zielkreis auf Karte/Minikarte, Tempo wählbar |
 | Zufällige Beute | ✅ Bodenbeute an ~500 Punkten, Riftkisten, Munitionskisten (je Match neu ausgewürfelt) |
+| Versorgungskisten aus der Luft | ✅ Phasen 1–4 schwebt eine Kiste am Schirm in den neuen Kreis (Schild mit Entfernung), zwei starke Waffen, Munition, Schildtank, Material |
+| Wiedereinstieg im Team | ✅ Riftsplitter des Ausgeschiedenen 90 s lang aufheben → Rückkehr nach 5 s im freien Fall über dem Team (bis Sturmphase 5) |
 | Ergebnis, EP, Herausforderungen | ✅ |
 
 ## Bewegung & Kampf
@@ -22,6 +24,8 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | --- | --- |
 | Sprinten, Springen, Ducken, Rutschen, Klettern (Kanten bis 2,4 m), Schwimmen | ✅ |
 | Fallschaden, Sprungpads | ✅ |
+| Gleiter im Fall erneut öffnen (ab 12 m Höhe Springen drücken) | ✅ |
+| Automatisch aufheben (Waffen/Heilung in freie Plätze, Munition, Material; fallen Gelassenes erst nach 4 s) | ✅ |
 | 17 Waffen + Granate (u. a. Pistole, Revolver, MP, Wespe-Maschinenpistole, Sturmgewehr, Salvengewehr, MG, Rotations-MG mit Anlauf, Schrotflinten, Doppelflinte, Präzisionskarabiner, Jagd- und Präzisionsgewehr, Armbrust mit Bolzen im Bogen, Granatwerfer, Raketenwerfer); HUD-Symbole aus den 3D-Modellen | ✅ |
 | Seltenheitsstufen (5), Munitionsarten (5), Magazine, Nachladen, Streuung, Rückstoß, Schadensabfall, Kopftreffer | ✅ |
 | Treffererkennung | ✅ serverseitig per Strahl gegen Kapseln, mit Lag-Kompensation; Raketen/Granaten als Geschosse |
@@ -33,7 +37,8 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Zerstörbare Objekte (Wände, Häuser, Bäume, Felsen, Autos, Zäune, Kisten …) | ✅ Fundamente und Brücken sind absichtlich unzerstörbar |
 | Fahrzeug „Rift-Buggy“ (4 Sitze, Boost, Handbremse, Rammen, Schaden, Explosion) | ✅ Beifahrer können schießen |
 | Interaktive Objekte: Türen, Riftkisten, Munitionskisten, Sprungpads | ✅ |
-| Bearbeiten (Editieren) gebauter Teile, Dachstücke | ❌ nicht umgesetzt |
+| Bearbeiten gebauter Teile (Baumodus + Nachladen-Taste bzw. „✎ Bearbeiten“): Wand → Tür → Fenster → ganz, Boden → Loch → ganz, Rampe umdrehen; Ziel auch durch die Öffnung | ✅ |
+| Dachstücke | ✅ Dach als viertes Bauteil (Taste H, Touch „Dach“, Controller Steuerkreuz rechts), flache Schräge auf Wandhöhe, Bearbeiten dreht es |
 
 ## Gegner-KI
 

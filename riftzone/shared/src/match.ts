@@ -1,5 +1,5 @@
 // Die autoritative Match-Simulation. Läuft im Browser-Worker (Offline-Modus) und auf dem Server.
-import { BUILD_COST, BUS_HEIGHT, BUS_SPEED, DT, DOWNED_BLEED, DOWNED_HP, EYE_HEIGHT, INTERACT_RANGE, MAP_CENTER, MAP_SIZE, MAX_HP, MAX_MATERIAL, MAX_REWIND, MAX_SHIELD, PLAYER_RADIUS, REVIVE_RANGE, REVIVE_TIME, TICK_RATE, WATER_LEVEL } from './constants';
+import { BUILD_COST, BUILD_RANGE, BUS_HEIGHT, BUS_SPEED, DT, DOWNED_BLEED, DOWNED_HP, EYE_HEIGHT, INTERACT_RANGE, MAP_CENTER, MAP_SIZE, MAX_HP, MAX_MATERIAL, MAX_REWIND, MAX_SHIELD, PLAYER_RADIUS, REVIVE_RANGE, REVIVE_TIME, TICK_RATE, WATER_LEVEL } from './constants';
 import { BUILD_KINDS, computePlacement, findUnsupported, makeBuilt, placementInRange, type BuildPiece } from './building';
 import {
   AMMO_MAX,
@@ -13,6 +13,7 @@ import {
   reloadFor,
   rollAmmoBox,
   rollChest,
+  rollSupply,
   rollFloor,
   stackSize,
   weapon,
@@ -20,7 +21,7 @@ import {
 } from './items';
 import { Rng, clamp, dist2 } from './math';
 import { Body, bodyHeight, fallDamage, newBody, stepBody, MoveEv } from './movement';
-import { Kind, Mat, harvestMat, isBuilt, type Piece } from './pieces';
+import { Kind, Mat, harvestMat, isBuilt, makePiece, type Piece } from './pieces';
 import { Act, Btn, Mode, Phase, actA, actB, actCode, type Cosmetics, type MatchConfig, type PlacementResult, type PlayerInput, type RosterEntry } from './types';
 import { VEHICLE_RADIUS, newVehicle, seatPos, stepVehicle, type Vehicle } from './vehicle';
 import type { World } from './world';
@@ -96,6 +97,9 @@ export interface Player {
   assistBy: Map<number, number>;
   place: number;
   elimTick: number;
+  /** Wiedereinstieg: Zeitpunkt der Rückkehr (0 = keiner) und wer den Splitter brachte */
+  rebootAt: number;
+  rebootBy: number;
   connected: boolean;
   spectate: number;
   /** Lag-Kompensation */
@@ -125,7 +129,20 @@ export interface GroundItem {
   y: number;
   z: number;
   alive: boolean;
+  /** Bis zu dieser Spielzeit nicht automatisch aufheben (gerade fallen gelassen) */
+  noAutoUntil?: number;
+  /** verschwindet zu diesem Zeitpunkt (Riftsplitter) */
+  expires?: number;
 }
+
+/** Geschoss-Kennung einer fallenden Versorgungskiste (keine Waffe) */
+export const SUPPLY_DROP = 102;
+/** Darstellungsvariante (style) gelandeter Versorgungskisten */
+export const SUPPLY_STYLE = 2;
+/** Wiedereinstieg: Splitter liegt so lange, Rückkehr nach dieser Zeit, nur bis zu dieser Sturmphase */
+export const CARD_TTL = 90;
+export const REBOOT_DELAY = 5;
+export const REBOOT_MAX_PHASE = 4;
 
 /** Schützen-ID für Einschlag-Ereignisse ohne Schuss (Bolzen); passt in u16 des Protokolls */
 export const NO_SHOOTER = 0xffff;
@@ -162,6 +179,7 @@ export type MatchEvent =
   | { t: 'emote'; pid: number; id: number }
   | { t: 'sfx'; k: number; x: number; y: number; z: number; pid: number }
   | { t: 'revived'; pid: number; by: number }
+  | { t: 'card'; pid: number; by: number }
   | { t: 'zone' }
   | { t: 'phase'; phase: Phase }
   | { t: 'end'; winnerTeam: number };
@@ -230,6 +248,11 @@ export class Match {
   events: MatchEvent[] = [];
   /** Bauteil-Schlüssel → ID (Raster-Belegung) */
   private readonly buildKeys = new Map<string, number>();
+  /** Bearbeitete Bauteile: Rasterschlüssel → ursprüngliches Teil, aktuelle Teilstücke, Variante */
+  private readonly edits = new Map<string, { base: Piece; ids: number[]; variant: number }>();
+  private readonly editOf = new Map<number, string>();
+  /** gelandete Versorgungskisten (Bauteil-IDs) */
+  private readonly supplies = new Set<number>();
   private readonly growing = new Map<number, number>(); // Bauteil → Wachstum 0..1
   private nextItemId = 1;
   private nextProjId = 1;
@@ -299,6 +322,8 @@ export class Match {
       assistBy: new Map(),
       place: 0,
       elimTick: 0,
+      rebootAt: 0,
+      rebootBy: -1,
       connected: true,
       spectate: -1,
       hx: new Float32Array(HIST),
@@ -422,6 +447,16 @@ export class Match {
   /** Gegenstand aufnehmen. Gibt true zurück, wenn etwas aufgenommen wurde. */
   private pickup(p: Player, it: GroundItem, manual: boolean): boolean {
     if (!it.alive) return false;
+    if (it.kind === DropKind.Card) {
+      const o = this.byId.get(it.item);
+      if (!o || o.team !== p.team || o === p || p.body.mode === Mode.Downed) return false;
+      this.removeItem(it);
+      if (o.alive || o.place) return true;
+      o.rebootAt = this.time + REBOOT_DELAY;
+      o.rebootBy = p.id;
+      this.events.push({ t: 'card', pid: o.id, by: p.id });
+      return true;
+    }
     if (it.kind === DropKind.Ammo) {
       const cap = AMMO_MAX[it.item] ?? 999;
       const add = Math.min(it.qty, cap - p.ammo[it.item]!);
@@ -441,8 +476,16 @@ export class Match {
       else this.events.push({ t: 'item', it });
       return true;
     }
-    if (!manual) return false;
     const stack = stackSize(it.item);
+    if (!manual) {
+      // nur in freie Plätze oder passende Stapel, nie tauschen
+      let room = false;
+      for (let s = 1; s < SLOT_COUNT; s++) {
+        const sl = p.slots[s]!;
+        if (sl.id < 0 || (stack > 1 && sl.id === it.item && sl.qty < stack)) room = true;
+      }
+      if (!room) return false;
+    }
     // stapeln
     if (stack > 1) {
       for (let s = 1; s < SLOT_COUNT && it.qty > 0; s++) {
@@ -465,10 +508,14 @@ export class Match {
         break;
       }
     if (free < 0) {
+      if (!manual) {
+        this.events.push({ t: 'item', it }); // Rest bleibt liegen
+        return true;
+      }
       // tauschen mit aktuellem Platz
       const s = p.sel >= 1 ? p.sel : 1;
       const old = p.slots[s]!;
-      this.spawnItem({ kind: DropKind.Item, id: old.id, rarity: old.rarity, qty: old.qty }, p.body.x, p.body.y + 0.05, p.body.z);
+      this.spawnItem({ kind: DropKind.Item, id: old.id, rarity: old.rarity, qty: old.qty }, p.body.x, p.body.y + 0.05, p.body.z).noAutoUntil = this.time + 4;
       free = s;
     }
     const w = weapon(it.item);
@@ -562,8 +609,13 @@ export class Match {
     this.stepVehicles();
     this.stepProjectiles();
     this.stepGrowing();
+    this.stepReboot();
     if (this.phase === Phase.Play) {
-      if (stepZone(this.zone, DT, this.cfg.zoneScale, this.rng, this.world.terrain)) this.events.push({ t: 'zone' });
+      if (stepZone(this.zone, DT, this.cfg.zoneScale, this.rng, this.world.terrain)) {
+        this.events.push({ t: 'zone' });
+        // Beim Schrumpfen der Phasen 1–4 fällt eine Versorgungskiste in den nächsten sicheren Kreis
+        if (this.zone.shrinking && this.zone.phase >= 0 && this.zone.phase <= 3) this.dropSupply();
+      }
       this.zoneDamage();
     }
     this.recordHistory();
@@ -661,10 +713,10 @@ export class Match {
     // Wiederbeleben (Interagieren halten)
     this.reviveLogic(p, inp);
 
-    // Automatisch Munition und Material aufsammeln
-    if (this.tick % 3 === p.id % 3) {
+    // Automatisch aufsammeln: Munition, Material, und Gegenstände, solange ein Platz frei ist (oder der Stapel passt)
+    if (this.tick % 3 === p.id % 3 && b.mode !== Mode.Vehicle) {
       for (const it of this.items) {
-        if (!it.alive || it.kind === DropKind.Item) continue;
+        if (!it.alive || (it.noAutoUntil !== undefined && it.noAutoUntil > this.time)) continue;
         if (dist2(it.x, it.z, b.x, b.z) < 2.2 && Math.abs(it.y - b.y) < 2) this.pickup(p, it, false);
       }
     }
@@ -714,7 +766,7 @@ export class Match {
         break;
       case Act.BuildPiece:
         if (!this.cfg.build || downed) break;
-        if (A <= 2) {
+        if (A <= 3) {
           p.buildPiece = A as BuildPiece;
           p.build = true;
         }
@@ -725,11 +777,14 @@ export class Match {
       case Act.Reload:
         this.startReload(p);
         break;
+      case Act.Edit:
+        if (!downed) this.editPiece(p);
+        break;
       case Act.Drop: {
         if (A < 1 || A >= SLOT_COUNT || downed) break;
         const s = p.slots[A]!;
         if (s.id < 0) break;
-        this.spawnItem({ kind: DropKind.Item, id: s.id, rarity: s.rarity, qty: s.qty }, b.x - Math.sin(p.yaw) * 1.2, b.y + 0.05, b.z - Math.cos(p.yaw) * 1.2);
+        this.spawnItem({ kind: DropKind.Item, id: s.id, rarity: s.rarity, qty: s.qty }, b.x - Math.sin(p.yaw) * 1.2, b.y + 0.05, b.z - Math.cos(p.yaw) * 1.2).noAutoUntil = this.time + 4;
         p.slots[A] = emptySlot();
         if (p.sel === A) {
           p.sel = 0;
@@ -743,7 +798,7 @@ export class Match {
         const q = Math.min(p.ammo[A]!, 30);
         if (q > 0) {
           p.ammo[A]! -= q;
-          this.spawnItem({ kind: DropKind.Ammo, id: A, rarity: 0, qty: q }, b.x - Math.sin(p.yaw) * 1.2, b.y + 0.05, b.z - Math.cos(p.yaw) * 1.2);
+          this.spawnItem({ kind: DropKind.Ammo, id: A, rarity: 0, qty: q }, b.x - Math.sin(p.yaw) * 1.2, b.y + 0.05, b.z - Math.cos(p.yaw) * 1.2).noAutoUntil = this.time + 4;
         }
         break;
       }
@@ -872,7 +927,7 @@ export class Match {
         if (pc.state) break;
         this.world.setState(pc.id, 1);
         this.events.push({ t: 'state', id: pc.id, state: 1 });
-        const specs = t.type === 'chest' ? rollChest(this.rng, 0) : rollAmmoBox(this.rng);
+        const specs = t.type === 'chest' ? (this.supplies.has(pc.id) ? rollSupply(this.rng) : rollChest(this.rng, 0)) : rollAmmoBox(this.rng);
         // Gegenstände zwischen Kiste und Spieler auffächern
         let tx = b.x - pc.x,
           tz = b.z - pc.z;
@@ -1340,9 +1395,76 @@ export class Match {
     this.events.push({ t: 'shot', pid: p.id, w: wid, ox: ray.ex, oy: ray.ey, oz: ray.ez, ex: ray.ex + dx * 2, ey: ray.ey + dy * 2, ez: ray.ez + dz * 2, hit: 0 });
   }
 
+  /** Riftsplitter verfallen lassen, Wiedereinstieg ausführen. */
+  private stepReboot(): void {
+    if (this.tick % 15 === 0) for (const it of this.items) if (it.alive && it.expires !== undefined && it.expires <= this.time) this.removeItem(it);
+    for (const p of this.players) {
+      if (!p.rebootAt || this.time < p.rebootAt) continue;
+      p.rebootAt = 0;
+      if (p.alive || p.place || this.phase !== Phase.Play) continue;
+      const by = this.byId.get(p.rebootBy);
+      const anchor = by && by.alive ? by : this.players.find((q) => q.team === p.team && q.alive);
+      if (!anchor) continue;
+      this.reboot(p, anchor);
+    }
+  }
+
+  /** Ausgeschiedenen Spieler über dem Teamkameraden absetzen: freier Fall, Gleiter, Spitzhacke und Pistole. */
+  reboot(p: Player, anchor: Player): void {
+    const b = p.body;
+    const a = this.rng.next() * Math.PI * 2;
+    b.x = clamp(anchor.body.x + Math.cos(a) * 6, 20, MAP_SIZE - 20);
+    b.z = clamp(anchor.body.z + Math.sin(a) * 6, 20, MAP_SIZE - 20);
+    b.y = Math.max(this.world.terrain.height(b.x, b.z), WATER_LEVEL) + 90;
+    b.vx = b.vy = b.vz = 0;
+    b.mode = Mode.Freefall;
+    b.canGlide = true;
+    p.alive = true;
+    p.hp = MAX_HP;
+    p.shield = 0;
+    p.bleed = 0;
+    p.slots = Array.from({ length: SLOT_COUNT }, emptySlot);
+    p.slots[0] = { id: 100, rarity: 0, qty: 0 };
+    p.slots[1] = { id: 0, rarity: 0, qty: WEAPONS[0]!.mag };
+    p.sel = 0;
+    p.ammo = [0, 0, 0, 0, 0];
+    p.ammo[WEAPONS[0]!.ammo] = 36;
+    p.mats = [0, 0, 0];
+    p.lastAttacker = -1;
+    p.queue.length = 0;
+    this.events.push({ t: 'revived', pid: p.id, by: anchor.id });
+  }
+
+  /** Versorgungskiste über einem zufälligen Punkt im Zielkreis abwerfen. */
+  dropSupply(): void {
+    const z = this.zone;
+    const a = this.rng.next() * Math.PI * 2,
+      r = Math.sqrt(this.rng.next()) * z.tr * 0.7;
+    const x = clamp(z.tx + Math.cos(a) * r, 40, MAP_SIZE - 40),
+      zz = clamp(z.tz + Math.sin(a) * r, 40, MAP_SIZE - 40);
+    const y = Math.max(this.world.terrain.height(x, zz), WATER_LEVEL) + 110;
+    this.projectiles.push({ id: this.nextProjId++, owner: -1, weapon: SUPPLY_DROP, x, y, z: zz, vx: 0, vy: -5, vz: 0, fuse: 999, alive: true, rarity: 4 });
+  }
+
+  private stepSupply(pr: Projectile): void {
+    pr.y += pr.vy * DT;
+    const g = this.world.groundAt(pr.x, pr.z, 0.7, pr.y + 1);
+    const ground = Math.max(g.h, WATER_LEVEL);
+    if (pr.y > ground) return;
+    pr.alive = false;
+    const piece = makePiece(Kind.Chest, pr.x, ground + 0.4, pr.z, 0.55, 0.4, 0.4, { mat: Mat.Wood, style: SUPPLY_STYLE });
+    const id = this.world.add(piece);
+    this.supplies.add(id);
+    this.events.push({ t: 'pieceAdd', p: piece });
+  }
+
   private stepProjectiles(): void {
     for (const pr of this.projectiles) {
       if (!pr.alive) continue;
+      if (pr.weapon === SUPPLY_DROP) {
+        this.stepSupply(pr);
+        continue;
+      }
       pr.fuse -= DT;
       const grenade = pr.weapon === GRENADE_ID;
       const pw = WEAPONS[pr.weapon]!;
@@ -1543,6 +1665,12 @@ export class Match {
       if (m > 0) drops.push({ kind: DropKind.Material, id: i, rarity: 0, qty: m });
     });
     if (p.body.y > WATER_LEVEL - 1.5) this.dropAround(p, drops);
+    // Riftsplitter für den Wiedereinstieg (nur im Team, solange der Sturm noch weit ist)
+    p.rebootAt = 0;
+    if (this.cfg.teamSize > 1 && this.zone.phase <= REBOOT_MAX_PHASE && this.players.some((q) => q !== p && q.team === p.team && q.alive)) {
+      const g = Math.max(this.world.groundAt(p.body.x, p.body.z, 0.3, p.body.y + 0.5).h, WATER_LEVEL);
+      this.spawnItem({ kind: DropKind.Card, id: p.id, rarity: 4, qty: 1 }, p.body.x, g + 0.05, p.body.z).expires = this.time + CARD_TTL;
+    }
     p.slots = Array.from({ length: SLOT_COUNT }, emptySlot);
     p.slots[0] = { id: 100, rarity: 0, qty: 0 };
     p.ammo = [0, 0, 0, 0, 0];
@@ -1598,6 +1726,68 @@ export class Match {
         this.events.push({ t: 'pieceKill', id: f, x: q.x, y: q.y, z: q.z });
       }
     }
+  }
+
+  /** Bauteil im Fadenkreuz bearbeiten: Wand → Tür → Fenster → ganz; Boden → Loch → ganz; Rampe umdrehen. */
+  editPiece(p: Player): boolean {
+    const b = p.body;
+    if (b.mode === Mode.Vehicle || b.mode === Mode.Swim) return false;
+    const ray = this.aimRay(p);
+    const hit = this.world.raycast(ray.ox, ray.oy, ray.oz, ray.dx, ray.dy, ray.dz, BUILD_RANGE + 3);
+    let key: string | undefined;
+    let pc: Piece | undefined = hit.piece >= 0 ? this.world.pieces[hit.piece] : undefined;
+    if (pc?.alive) {
+      key = this.editOf.get(pc.id);
+      if (!key) for (const [k, v] of this.buildKeys) if (v === pc.id) key = k;
+    }
+    // Blick durch eine Öffnung (Tür, Fenster, Loch): das bearbeitete Teil selbst zählt als Ziel
+    let best = hit.piece >= 0 ? hit.t : BUILD_RANGE + 3;
+    for (const [k, ed] of this.edits) {
+      const e = ed.base;
+      if (e.team !== p.team || !ed.ids.some((id) => this.world.pieces[id]?.alive)) continue;
+      const t = rayBox(ray.ox, ray.oy, ray.oz, ray.dx, ray.dy, ray.dz, e.x, e.y, e.z, e.hx, e.hy, e.hz);
+      if (t >= 0 && t < best - 0.01) {
+        best = t;
+        key = k;
+        pc = e;
+      }
+    }
+    if (!key || !pc || pc.team !== p.team || (pc.kind !== Kind.BWall && pc.kind !== Kind.BFloor && pc.kind !== Kind.BRamp && pc.kind !== Kind.BRoof)) return false;
+    const old = this.edits.get(key);
+    const ed = old && old.ids.some((id) => this.world.pieces[id]?.alive) ? old : { base: { ...pc }, ids: [pc.id], variant: 0 };
+    const nv = pc.kind === Kind.BWall ? (ed.variant + 1) % 3 : pc.kind === Kind.BFloor ? (ed.variant + 1) % 2 : 0;
+    // verbleibende Stärke übernehmen
+    let frac = 1;
+    for (const id of ed.ids) {
+      const q = this.world.pieces[id];
+      if (q?.alive) frac = Math.min(frac, q.hp / q.maxHp);
+    }
+    const base = ed.base;
+    if (pc.kind === Kind.BRamp) base.dir = (base.dir + 2) % 4;
+    else if (pc.kind === Kind.BRoof) base.dir = (base.dir + 1) % 4;
+    const parts = editParts(base, nv);
+    const ids: number[] = [];
+    for (const [x, y, z, hx, hy, hz] of parts) {
+      const np = makePiece(base.kind, x, y, z, hx, hy, hz, { dir: base.dir, mat: base.mat, team: base.team, style: base.style });
+      np.hp = Math.max(1, Math.round(np.maxHp * frac));
+      const id = this.world.add(np);
+      ids.push(id);
+      this.editOf.set(id, key);
+      this.events.push({ t: 'pieceAdd', p: np });
+    }
+    // alte Teilstücke still entfernen (kein Einsturz: die neuen tragen schon)
+    for (const id of ed.ids) {
+      const q = this.world.pieces[id];
+      this.editOf.delete(id);
+      this.growing.delete(id);
+      if (!q?.alive) continue;
+      this.world.remove(id);
+      this.events.push({ t: 'pieceKill', id, x: q.x, y: q.y, z: q.z });
+    }
+    this.buildKeys.set(key, ids[0]!);
+    this.edits.set(key, { base, ids, variant: nv });
+    this.sfx(Sfx.Build, p);
+    return true;
   }
 
   private tryBuild(p: Player): void {
@@ -1856,4 +2046,65 @@ export function rayCapsule(
     }
   }
   return best;
+}
+
+/** Teilstücke eines bearbeiteten Bauteils als [x, y, z, hx, hy, hz]. Variante 0 = ganz. */
+export function editParts(base: Piece, variant: number): [number, number, number, number, number, number][] {
+  const { x, y, z, hx, hy, hz } = base;
+  if (variant === 0 || base.kind === Kind.BRamp || base.kind === Kind.BRoof) return [[x, y, z, hx, hy, hz]];
+  if (base.kind === Kind.BFloor) {
+    // Loch 2 × 2 m in der Mitte: zwei lange und zwei kurze Streifen (je 1 m breit)
+    const e = hx / 4;
+    return [
+      [x, y, z - hz + e, hx, hy, e],
+      [x, y, z + hz - e, hx, hy, e],
+      [x - hx + e, y, z, e, hy, hz - 2 * e],
+      [x + hx - e, y, z, e, hy, hz - 2 * e],
+    ];
+  }
+  // Wand: Länge entlang x (hz dünn) oder z
+  const alongX = hx > hz;
+  const L = alongX ? hx : hz;
+  const ow = 0.8; // halbe Öffnungsbreite (1,6 m)
+  const jamb = (L - ow) / 2;
+  const bottom = y - hy;
+  const out: [number, number, number, number, number, number][] = [];
+  const seg = (off: number, half: number, y0: number, y1: number): void => {
+    const cy = (y0 + y1) / 2,
+      h = (y1 - y0) / 2;
+    if (h <= 0.01) return;
+    out.push(alongX ? [x + off, cy, z, half, h, hz] : [x, cy, z + off, hx, h, half]);
+  };
+  seg(-(ow + jamb), jamb, bottom, bottom + hy * 2);
+  seg(ow + jamb, jamb, bottom, bottom + hy * 2);
+  if (variant === 1) seg(0, ow, bottom + 2.8, bottom + hy * 2); // Tür 1,6 × 2,8 m
+  else {
+    seg(0, ow, bottom, bottom + 1.3); // Fenster 1,6 × 1,3 m
+    seg(0, ow, bottom + 2.6, bottom + hy * 2);
+  }
+  return out;
+}
+
+/** Abstand entlang des Strahls bis zum Quader (Mittelpunkt, Halbmaße), -1 = kein Treffer. */
+function rayBox(ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, cx: number, cy: number, cz: number, hx: number, hy: number, hz: number): number {
+  let t0 = 0,
+    t1 = Infinity;
+  const ax: [number, number, number, number][] = [
+    [ox, dx, cx - hx, cx + hx],
+    [oy, dy, cy - hy, cy + hy],
+    [oz, dz, cz - hz, cz + hz],
+  ];
+  for (const [o, d, lo, hi] of ax) {
+    if (Math.abs(d) < 1e-9) {
+      if (o < lo || o > hi) return -1;
+      continue;
+    }
+    let a = (lo - o) / d,
+      b = (hi - o) / d;
+    if (a > b) [a, b] = [b, a];
+    t0 = Math.max(t0, a);
+    t1 = Math.min(t1, b);
+    if (t0 > t1) return -1;
+  }
+  return t0;
 }

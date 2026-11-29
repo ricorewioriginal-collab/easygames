@@ -325,6 +325,7 @@ const enum Ev {
   Zone,
   Phase,
   End,
+  Card,
 }
 
 function writeBody(w: BinWriter, b: Body): void {
@@ -726,6 +727,11 @@ function writeEvent(w: BinWriter, e: MatchEvent): void {
       w.f32(e.z);
       w.i16(e.pid);
       break;
+    case 'card':
+      w.u8(Ev.Card);
+      w.u16(e.pid);
+      w.u16(e.by);
+      break;
     case 'revived':
       w.u8(Ev.Revived);
       w.u16(e.pid);
@@ -790,6 +796,8 @@ function readEvent(r: BinReader): MatchEvent | null {
       return { t: 'sfx', k: r.u8(), x: r.f32(), y: r.f32(), z: r.f32(), pid: r.i16() };
     case Ev.Revived:
       return { t: 'revived', pid: r.u16(), by: r.u16() };
+    case Ev.Card:
+      return { t: 'card', pid: r.u16(), by: r.u16() };
     case Ev.Zone:
       return { t: 'zone' };
     case Ev.Phase:
