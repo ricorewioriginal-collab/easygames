@@ -222,7 +222,7 @@ BI.buildWorld = function (scene) {
   };
 
   /* ---------- Boden ---------- */
-  const GRASS = 0x89c879, SAND = 0xf2dfb5, ASPH = 0x586c7c, STONE = 0xd9d3c4;
+  const GRASS = 0x72bd58, SAND = 0xf2dfb5, ASPH = 0x586c7c, STONE = 0xd9d3c4;
   { /* Boden der Hauptinsel; an der Küste (Südosten) ist ein Loch für die Atlantis-Treppe: Polarzellen, nur rund ums Loch fein */
     const pit = BI.ATLANTIS && BI.ATLANTIS.pit, TAU2 = Math.PI * 2, D5 = Math.PI / 36, Rg = K.R + 12;
     const polar = (r0, r1, y, color) => {
@@ -237,7 +237,7 @@ BI.buildWorld = function (scene) {
   for (let i = 0, tries = 0; i < 46 && tries < 400; tries++) { // Wiesenflecken (überlappen sich nicht: gleiche Höhe würde flackern)
     const a = rnd() * BI.TAU, d = Math.sqrt(rnd()) * 155, x = Math.sin(a) * d, z = Math.cos(a) * d, r = rr(6, 16);
     if (nearRoad(x, z, r) || W.railSdf(x, z) < r + 5 || meadows.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + r + .3)) continue; meadows.push([x, z, r]); i++;
-    st.disc(x, z, r, .02, pick([0x83c273, 0x96cf82, 0x7bbe70, 0x9bd18a]), 14);
+    st.disc(x, z, r, .02, pick([0x6fb756, 0x8acb6a, 0x69b052, 0x94cf72]), 14);
   }
   // See
   st.disc(LAKE.x, LAKE.z, LAKE.r + 1.6, .03, SAND, 20); st.disc(LAKE.x, LAKE.z, LAKE.r, .045, 0x58bfc9, 48);

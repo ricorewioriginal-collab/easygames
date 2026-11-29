@@ -81,7 +81,7 @@ BI.buildDeko = function (c) {
     const m = T.at(T.arena.a, T.arena.b), face = Math.atan2(T.entry.x - m.x, T.entry.z - m.z);
     for (const s of [-1, 1]) { const sx = Math.cos(face) * s, sz = -Math.sin(face) * s, x = m.x + sx * 7.5 + Math.sin(face) * 1.5, z = m.z + sz * 7.5 + Math.cos(face) * 1.5; D.add('pillar_decorated', x, 0, z, .95, face, 1.1); D.add(s < 0 ? 'banner_patternB_blue' : 'banner_patternA_red', x + Math.sin(face) * 1.0, 0, z + Math.cos(face) * 1.0, .85, face); }
   }
-  D.onReady(() => { if (W.useTreeModels) W.useTreeModels(D); D.flush(scene, W); });
+  D.onReady(() => { if (BI.Cozy) BI.Cozy.patchDeko(D); if (W.useTreeModels) W.useTreeModels(D); D.flush(scene, W); });
   /* Zweite Stufe (welt.bin, Wizp + KayKit, CC0): Fantasie-Gräser, Blattpflanzen und Felsen auf der Hauptinsel und in den Märchen-/Regenbogen-/Schlüssel-Welten,
      rosa Fantasiebäume im Märchenland. Erst 25 s nach dem Start (oder sobald Lunaris lädt), damit der Spielstart nicht wartet. Ohne Datei bleibt alles wie bisher. */
   const WL = [], wr = BI.rng(777), wadd = (nm, x, z, s, cr) => { WL.push([nm, x, W.groundY(x, z), z, s, wr() * TAU, cr]); };

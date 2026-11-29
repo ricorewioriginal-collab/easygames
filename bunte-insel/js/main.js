@@ -29,14 +29,14 @@
   const QUAL = [2, coarse ? 1.7 : 1.6, 1.25, 1], PIXEL_BUDGET = [4200000, 2800000, 2000000, 1500000];
   const pixelRatioFor = (w, h) => { const dpr = window.devicePixelRatio || 1, floor = Math.min(dpr, coarse ? 1 : .85); return Math.max(floor, Math.min(dpr, QUAL[quality], Math.sqrt(PIXEL_BUDGET[quality] / (w * h)))); };
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .45, 640);
-  const hemi = new THREE.HemisphereLight(0xdff0ff, 0x8fb06a, .85), sun = new THREE.DirectionalLight(0xfff2d8, .75);
+  const hemi = new THREE.HemisphereLight(0xfff4e2, 0x7f9f5a, .74), sun = new THREE.DirectionalLight(0xffe8c2, .82);
   sun.position.set(60, 100, 40); scene.add(hemi, sun, sun.target);
   scene.fog = new THREE.Fog(0xcfe9ff, 130, 520);
   const skyGeo = new THREE.SphereGeometry(700, 48, 24), skyCol = new Float32Array(skyGeo.attributes.position.count * 3);
   skyGeo.setAttribute('color', new THREE.BufferAttribute(skyCol, 3));
   const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); sky.renderOrder = -1; scene.add(sky);
   const starPts = (() => { const n = 160, p = new Float32Array(n * 3), r = BI.rng(5); for (let i = 0; i < n; i++) { const a = r() * TAU, e = .15 + r() * 1.2, d = 650; p[i * 3] = Math.sin(a) * Math.cos(e) * d; p[i * 3 + 1] = Math.sin(e) * d; p[i * 3 + 2] = Math.cos(a) * Math.cos(e) * d; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const m = new THREE.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }); const pts = new THREE.Points(g, m); scene.add(pts); return pts; })();
-  const DAY = { top: new THREE.Color(0x4aa8ff), hor: new THREE.Color(0xcfe9ff), fog: new THREE.Color(0xcfe9ff), hs: new THREE.Color(0xdff0ff), hg: new THREE.Color(0x8fb06a), sun: new THREE.Color(0xfff2d8), wat: new THREE.Color(0x3aa8e8) };
+  const DAY = { top: new THREE.Color(0x58b4ff), hor: new THREE.Color(0xe4f3ff), fog: new THREE.Color(0xdcefff), hs: new THREE.Color(0xfff4e2), hg: new THREE.Color(0x7f9f5a), sun: new THREE.Color(0xffe8c2), wat: new THREE.Color(0x3aa8e8) };
   const NIGHT = { top: new THREE.Color(0x070d2a), hor: new THREE.Color(0x2a3a6a), fog: new THREE.Color(0x1a2548), hs: new THREE.Color(0x7f93d8), hg: new THREE.Color(0x3a4468), sun: new THREE.Color(0xa9bbff), wat: new THREE.Color(0x14407a) };
   const tmpC = new THREE.Color(), tmpD = new THREE.Color();
   let night = save.night ? 1 : 0, nightT = night;
@@ -45,7 +45,7 @@
   /* Wetter-Dämpfung: Himmel, Nebel und Licht werden grauer (billig, ohne den Himmel neu zu färben) */
   function applyWx() {
     sky.material.color.setScalar(1 - .38 * wxK); mix2(DAY.fog, NIGHT.fog, scene.fog.color); scene.fog.color.lerp(tmpC.copy(GREY).multiplyScalar(1 - night * .8), wxK * .6); scene.background = scene.fog.color;
-    hemi.intensity = BI.lerp(.85, .62, night) * (1 - .22 * wxK); sun.intensity = BI.lerp(.75, .4, night) * (1 - .6 * wxK);
+    hemi.intensity = BI.lerp(.74, .62, night) * (1 - .22 * wxK); sun.intensity = BI.lerp(.85, .4, night) * (1 - .6 * wxK);
     if (atlIn) applyAtl();
   }
   /* Atlantis: Höhle statt Himmel – Hauptwelt-Meshes aus (spart GPU), Nebel/Licht bläulich, kein Wetter */
@@ -58,8 +58,8 @@
     for (let i = 0; i < pos.count; i++) { const y = clamp(pos.getY(i) / 700, 0, 1), k = Math.pow(y, .6); tmpC.copy(DAY.hor).lerp(NIGHT.hor, n); tmpD.copy(DAY.top).lerp(NIGHT.top, n); tmpC.lerp(tmpD, k); skyCol[i * 3] = tmpC.r; skyCol[i * 3 + 1] = tmpC.g; skyCol[i * 3 + 2] = tmpC.b; }
     skyGeo.attributes.color.needsUpdate = true;
     mix(DAY.fog, NIGHT.fog, scene.fog.color); scene.background = scene.fog.color;
-    mix(DAY.hs, NIGHT.hs, hemi.color); mix(DAY.hg, NIGHT.hg, hemi.groundColor); hemi.intensity = BI.lerp(.85, .62, n);
-    mix(DAY.sun, NIGHT.sun, sun.color); sun.intensity = BI.lerp(.75, .4, n);
+    mix(DAY.hs, NIGHT.hs, hemi.color); mix(DAY.hg, NIGHT.hg, hemi.groundColor); hemi.intensity = BI.lerp(.74, .62, n);
+    mix(DAY.sun, NIGHT.sun, sun.color); sun.intensity = BI.lerp(.85, .4, n);
     if (world) { world.water.material.color.copy(DAY.wat).lerp(NIGHT.wat, n); world.setNight(n); }
     applyWx(); starPts.material.opacity = n; BI.headMat.color.setHex(0xfff6d0).lerp(tmpC.setHex(0xffff9a), n); BI.tailMat.color.setHex(0xa02020).lerp(tmpC.setHex(0xff2a2a), n);
   }
@@ -609,6 +609,8 @@
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function tapGround(cx, cy) { ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); const o = ray.ray.origin, d = ray.ray.direction; if (voxTab) { vox.aim(o, d); return; } if (d.y < -.01) { const k = -o.y / d.y; build.setCursor(o.x + d.x * k, o.z + d.z * k); } }
   /* Tippen = dorthin gehen (zu Fuß): Punkt auf dem Boden anpeilen, der Held läuft hin, bis man den Stick anfasst */
+  { const b = $('bDrive'), up = () => { $('driveIcon').textContent = save.drive === 'classic' ? '🎮' : '🚗'; $('driveTxt').textContent = save.drive === 'classic' ? 'Lenkung: Klassisch' : 'Lenkung: Einfach'; };
+    if (b) { b.addEventListener('click', () => { save.drive = save.drive === 'classic' ? 'easy' : 'classic'; persist(); up(); A.pop && A.pop(); say(save.drive === 'classic' ? '🎮 Klassisch: links/rechts lenkt, hoch = Gas, runter = Bremse/rückwärts' : '🚗 Einfach: Stick in die Richtung schieben, in die du fahren willst – ganz nach unten = rückwärts', 5200); }); up(); } }
   let goTo = null;
   function tapGo(cx, cy) {
     if (state !== 'play' || P.veh || build.active || rs.ui || uiBusy() || sl.t >= 0) return; ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); const o = ray.ray.origin, d = ray.ray.direction; if (d.y > -.02) return;
@@ -1433,6 +1435,7 @@
   const portale = BI.createPortale({ scene, W, P, say, save, persist, setStick, playing: () => state === 'play', earn: id => kids.earn(id), fanfare: () => A.fanfare && A.fanfare() }); portale.build();
   const flair = BI.createFlair({ scene, W, P, fx, A, say, save, persist, addStars: n => addStars(n) }); flair.build();
   BI.buildDeko({ W, scene, eco: !!save.eco });
+  const cozy = BI.Cozy ? BI.Cozy.build({ W, scene, eco: !!save.eco }) : { update() {} }; /* Gras im Wind + Blumenwiesen (js/gemuetlich.js) */
   const fussball = BI.createFussball({ scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), net: () => net, me: () => selfId(), earn: id => kids.earn(id), humansAt: (x, z, r) => 1 + [...remote.values()].filter(a => Math.hypot(a.x - x, a.z - z) < r).length }); fussball.people(town.folk); const huepf = BI.createHuepf({ scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), vehicles: () => vehicles, setStick }); huepf.people(town.folk);
   const maerchen = BI.createMaerchen({ scene, renderer, W, A, fx, P, say, save, persist, addStars: n => addStars(n), mini: () => mini }); maerchen.people(town.folk);
   const schatz = BI.createSchatz({ scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), guide: id => { const d = DEST.find(x => x.id === id); if (d) setGuide(d); } }); schatz.people(town.folk);
@@ -2141,6 +2144,22 @@
     if (uiBusy()) return [0, 0];
     if (l < .12) { jx = jy = 0; } return [jx, jy];
   }
+  /* Einfache Lenkung 🚗 (Standard für Touch-Stick, Controller, Handy-Controller): Stick zeigt, WOHIN das Fahrzeug fahren soll – wie beim Laufen.
+     Die Richtung bezieht sich auf die Kamera beim Antippen (festgehalten, damit die mitdrehende Kamera nicht im Kreis lenkt). Ganz nach hinten = rückwärts.
+     Tastatur, Ego-Kamera, Flieger und save.drive === 'classic' lenken wie bisher (links/rechts = drehen, hoch/runter = Gas/Bremse). */
+  const drv = { ref: null, rev: false };
+  function driveAxes(v, jx, jy) {
+    if (save.drive === 'classic' || keys.u || keys.d || keys.l || keys.r || cam.ego || v.spec.fly || v.spec.remote) { drv.ref = null; drv.rev = false; return [jx, jy]; }
+    const m = Math.min(1, Math.hypot(jx, jy)); if (m < .12) { drv.ref = null; drv.rev = false; return [0, 0]; }
+    if (drv.ref == null) drv.ref = cam.yaw;
+    const fx_ = -Math.sin(drv.ref), fz_ = -Math.cos(drv.ref), wx = fx_ * jy - fz_ * jx, wz = fz_ * jy + fx_ * jx, want = Math.atan2(wx, wz);
+    const d = BI.angDiff(v.h, want), ad = Math.abs(d);
+    if (!drv.rev && ad > 2.55 && v.v > 3) return [0, -m]; /* erst bremsen, dann rückwärts */
+    if (!drv.rev && ad > 2.55 && Math.abs(v.v) <= 3) drv.rev = true; else if (drv.rev && ad < 1.9) drv.rev = false;
+    if (drv.rev) { const b = BI.angDiff(v.h + Math.PI, want); return [BI.clamp(b * 1.6, -1, 1), -m]; }
+    return [BI.clamp(-d * 1.8, -1, 1), m * (ad > 1.3 ? .55 : ad > .6 ? .8 : 1)];
+  }
+  BI.driveAxes = driveAxes;
   let hitCool = 0, hornActive = false;
   function updatePlayer(dt) {
     const [jx, jy] = axes();
@@ -2157,7 +2176,7 @@
       const v = P.veh;
       if (v.isTrain) { train.update(dt, { thr: jy, turbo: inp.turbo }, fx); }
       else {
-        const sp = v.step(dt, { steer: jx, thr: jy, turbo: inp.turbo, climb: (inp.up ? 1 : 0) - (inp.down ? 1 : 0) }, W, fx);
+        const [sx_, sy_] = driveAxes(v, jx, jy, dt), sp = v.step(dt, { steer: sx_, thr: sy_, turbo: inp.turbo, climb: (inp.up ? 1 : 0) - (inp.down ? 1 : 0) }, W, fx);
         if (v.spec.stand) { v.walk = (v.walk || 0) + Math.abs(v.v) * dt * 1.6; char.pose(v.walk, Math.min(.9, Math.abs(v.v) / 9), false); char.armL.rotation.x = char.armR.rotation.x = -1.2; if (inp.turbo && v.turbo && Math.abs(v.v) > 12 && v.type === 'rollator') kids.earn('rollator'); }
         const o = v.spec.fly && v.y > 3 ? { hit: false } : vehicleObstacles(v.x, v.z, v.r * .9, v); if (o.hit) { const d = Math.hypot(o.x - v.x, o.z - v.z); v.x = o.x; v.z = o.z; v.v *= .7; if (d > .1 && hitCool <= 0) { hitCool = .4; A.bump(); } }
         if (sp > 6 && hitCool <= 0) { hitCool = .4; A.bump(); cam.shake = .4; }
@@ -2450,7 +2469,7 @@
       }
       if (v.spec.open) char.group.visible = true;
       tx = v.x; tz = v.z; ty = (v.y || 0) + (v.isTrain ? 3 : 1.3); dist = Math.max(v.type === 'heli' ? 20 : v.type === 'keymobil' ? 16 : v.type === 'drake' ? 17 : v.spec.remote ? 7 : v.isTrain ? 15 : v.r > 2 ? 13 : Math.max(7, v.r * 4), (v.spec.cam || 9) * cam.zoom); if (v.isTrain) pitch = Math.max(pitch, .4);
-      if (drag.id == null) { cam.idle += dt; if (cam.idle > 3.2) { const want = v.h + Math.PI, speed = Math.abs(v.v) > .5 ? 1.25 : .72; cam.yaw += BI.angDiff(cam.yaw, want) * Math.min(1, dt * speed); } }
+      if (drag.id == null) { cam.idle += dt; if (cam.idle > (Math.abs(v.v) > 2 ? .9 : 3.2)) { const want = v.h + Math.PI, speed = Math.abs(v.v) > .5 ? (v.spec.fly ? 1.25 : 2.4) : .72; cam.yaw += BI.angDiff(cam.yaw, want) * Math.min(1, dt * speed); } }
       pitch = BI.lerp(pitch, Math.abs(v.v) > 12 ? .3 : .42, .02);
     } else { tx = P.x; ty = P.y + 1.3; tz = P.z; dist = 7.2 * cam.zoom; const sh = Math.max(build.shelter(P.x, P.z), W.shelter ? W.shelter(P.x, P.z) : 0); cam.sp = BI.damp(cam.sp || 0, sh === 2 ? 1.12 : sh === 1 ? .85 : 0, 3, dt); if (cam.sp > .04 && !build.active) pitch = Math.max(pitch, cam.sp); if (innen && innen.inside) { /* Puppenstube: Raum (fast) ganz im Bild – Blick auf die Raummitte, Abstand passend zu Bildschirmbreite und Raumgröße */
         const R = innen.inside, k = R.hw > 8 ? .15 : .65, asp = Math.max(.3, innerWidth / Math.max(1, innerHeight)), tv = Math.tan(camera.fov * Math.PI / 360), th = tv * asp;
@@ -2576,7 +2595,7 @@
     else if (state === 'menu') { char.group.position.set(P.x, 0, P.z); char.group.rotation.y = P.h; char.pose(t * 2, 0, Math.sin(t) > .6); }
     updateWorldActors(dt); updateRange(dt); updateRemote(dt); innen.update(dt); cheats.update(dt, t); istory.update(dt); einstieg.update(dt, state === 'play'); if (cheats.inf() && save.stars < 999999) { save.stars = 999999; $('starN').textContent = save.stars; } smode.update(dt, t); fussball.update(dt, performance.now() / 1000); huepf.update(dt, t); taschi.update(dt, performance.now() / 1000); portale.update(dt, performance.now() / 1000); flair.update(dt, performance.now() / 1000); wunsch.update(dt, performance.now() / 1000); dlg.update(); maerchen.update(dt, performance.now() / 1000); schluessel.update(dt, performance.now() / 1000); sammeln.update(dt, performance.now() / 1000); if (shareT > 0 && (shareT -= dt) <= 0) shareRoom(); if ((roomSigT -= dt) <= 0) { roomSigT = 1.2; const sg = []; for (const [id] of remoteRooms) if (remote.has(id)) sg.push(id + slotOf(id)); if (sg.sort().join() + '|' + mySlot() !== roomSig) refreshRooms(); } schatz.update(dt, performance.now() / 1000); tafeln.update(dt); updateEmojis(dt); updateBubbles(dt); updateGame(dt); kids.update(dt); cinema.update(); story.update(dt, state === 'play', { hud: $('mission').hidden, idle: !P.veh && !mission && !shopOpen && !guideOpen && !parentOpen && !kids.busy() && !cinema.open }); updateGuide(dt); updateParent(dt); garden.update(dt, t); farm.update(dt, t); weather.update(dt, t); town.update(dt, t); beauty.update(dt, t, night, weather.wx); updateParties(dt); camp.update(dt, t, night); { const kk = Math.max(weather.wx, combat.dim); if (Math.abs(kk - wxK) > .004) { wxK = kk; applyWx(); } } pool.update(dt, t); bade.update(dt, t); mplus.update(dt, t); themen.update(dt, t); schwamm.update(dt, t); raetsel.update(dt, t); play.update(dt, t); obby.update(dt, t); park.update(dt, t); tycoon.update(dt, t); rainbow.update(dt, t); pups.update(dt, t); dampf.update(dt, t); drachen.update(dt, t); prisma.update(dt, t); einsatz.update(dt, t); express.update(dt, t); parcours.update(dt); gadgets.update(dt, t); meta.update(dt, t); sendNet(dt); updateFlatsLife(dt); updateSleep(dt);
     if (state === 'play') { fun.update(dt, t); combat.update(dt, t); } build.update(dt, t); vox.update(dt, t); atlantis.update(dt, t); zotik.update(dt, t); wald.update(dt); gear.update(); radio.update(dt, t); autoRadio.update(dt); wasch.update(dt); if (build.active && vox.count !== lastVC) { lastVC = vox.count; updateBuildCount(); }
-    W.update(t, dt, night); fx.update(dt, renderer.domElement.height);
+    W.update(t, dt, night); cozy.update(dt, t, P.x, P.z, P.y, atlIn || !!(innen && innen.inside)); fx.update(dt, renderer.domElement.height);
     tv.update(dt, t); updateCamera(dt);
     if (state === 'play') { hudTick -= dt; if (hudTick <= 0) { hudTick = .1; updateButtons(false); updateArrow(); updateGauge(); } }
     if (state !== 'menu') A.music(dt, night > .5, BI.zoneAt(P.x, P.z, { cinema: cinema.open, obby: obby.run }));
