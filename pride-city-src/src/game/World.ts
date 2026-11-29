@@ -67,7 +67,7 @@ export interface Rect { x: number; z: number; hx: number; hz: number }
 /** Schlanke Requisiten (Laternen, Masten, Bänke, Bäume): runde Kollision und Ausblenden, wenn sie der Kamera im Weg stehen */
 export interface Prop { x: number; z: number; r: number; o: TransformNode[]; solid: boolean }
 export interface Car {
-  o: Node3; path: Vector3[]; seg: number; u: number; v: number; kind?: string; /** vorübergehend aus dem Verkehr (Parade) */ off?: boolean;
+  o: Node3; path: Vector3[]; seg: number; u: number; v: number; kind?: string; /** vorübergehend aus dem Verkehr (Parade) */ off?: boolean; /** ausgebrannt: steht still, bis CityScene es freigibt */ wreck?: number;
   /** Straßennetz: von Kreuzung a nach b, aktuelles Tempo, Abbiegebogen, Spurabstand zur Mitte */
   a?: number; b?: number; cur?: number; lat?: number; jam?: number; wait?: number; /** wartet an der Ampel (oder hinter jemandem, der wartet) */ held?: boolean;
   turn?: { p0: Vector3; p1: Vector3; p2: Vector3; u: number; len: number; to: number };
@@ -1058,13 +1058,14 @@ export class World {
     // ein Auto je Bild prüfen: zu weit weg → außer Sicht in deiner Nähe wieder einsetzen
     if (player && cars.length) {
       const c = cars[this.respawnI++ % cars.length];
-      if (!c.off && Math.hypot(c.o.position.x - player.x, c.o.position.z - player.z) > far) {
+      if (!c.off && !c.wreck && Math.hypot(c.o.position.x - player.x, c.o.position.z - player.z) > far) {
         const v = this.view; this.placeCar(c, player.x, player.z, 34, far * .8, v ? { x: v.fx, z: v.fz } : undefined);
       }
     }
     for (let i = 0; i < cars.length; i++) {
       const c = cars[i];
       if (c.off) { c.o.position.set(0, -40, -500); continue; }
+      if (c.wreck) continue;
       if (c.a === undefined) { const e = nearestEdge(c.path[0].x, c.path[0].z); this.setLane(c, e.a, e.b, 0); c.cur = 0; c.lat = LANE; }
       const p = c.o.position, yaw = c.turn ? c.o.rotation.y : Math.atan2(c.path[1].x - c.path[0].x, c.path[1].z - c.path[0].z);
       // Nah volle, fern grobe Fassung (mit etwas Spiel, damit es nicht flackert)

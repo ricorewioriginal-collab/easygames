@@ -5,10 +5,11 @@ import type { SaveData } from '../engine/Save';
 import { post } from './social';
 import { followers } from './gram';
 
-export type Stunt = 'drift' | 'crash' | 'tempo';
+export type Stunt = 'drift' | 'crash' | 'tempo' | 'jump';
 const TITLES: Record<Stunt, string[]> = {
   drift: ['Drift des Tages 🔥', 'Seitwärts durch Rainbow City 💨', 'Wer hat dem das beigebracht?! 🏎️', 'Reifen weg, Style da ✨'],
   crash: ['Das war knapp 😱', 'Blechtanz an der Kreuzung 🙈', 'Versicherung: nein danke 😅', 'Alle okay, nur der Lack nicht 💅'],
+  jump: ['Abflug über die Regenbogen-Rampe 🌈', 'Fliegt das Auto?! Ja. 🚗✨', 'Stunt-Queen in Rainbow City 👑'],
   tempo: ['Gesehen: Raketenstart auf der Hauptstraße 🚀', 'Zu schnell für die Kamera 📸', 'Rainbow City im Zeitraffer ⚡'],
 };
 const COMMENTS = ['Ich war dabei!!', 'Wie cool ist das denn', 'Bitte mehr davon', 'Ikone 👑', 'Rainbow City liefert wieder', 'Mein Herz 😂', 'Wer ist das? Ich folge sofort'];

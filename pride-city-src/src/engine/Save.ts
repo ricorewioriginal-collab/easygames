@@ -6,7 +6,7 @@ export const KEY = 'prideCity.save';
 const OLD = 'anmachaGayLife';
 export const VERSION = 1;
 
-export interface Settings { music: number; sfx: number; quality: number; touch: number; invertY: boolean; camSpeed: number; /** Vibration (fehlt = an) */ vib?: boolean; /** Inhalte ab 18 (Flirts, Erotik angedeutet), Standard aus */ adult: boolean }
+export interface Settings { music: number; sfx: number; quality: number; touch: number; invertY: boolean; camSpeed: number; /** Vibration (fehlt = an) */ vib?: boolean; /** Blut bei Treffern (fehlt = an) */ blood?: boolean; /** Inhalte ab 18 (Flirts, Erotik angedeutet), Standard aus */ adult: boolean }
 
 export interface SaveData {
   v: number;
@@ -117,6 +117,25 @@ export class Save {
   write() {
     try { localStorage.setItem(KEY, JSON.stringify(this.data)); } catch { /* Speicher voll oder gesperrt */ }
   }
+  /* ---------- Speicherplätze: drei feste Plätze neben dem laufenden Spiel (Autosave) ---------- */
+  static readonly SLOTS = 3;
+  private slotKey(i: number) { return KEY + '.slot' + i; }
+  /** Kurzinfo eines Platzes (null = leer) */
+  slot(i: number): { at: number; data: SaveData } | null {
+    try { const r = JSON.parse(localStorage.getItem(this.slotKey(i)) || 'null'); return r && r.data ? { at: Number(r.at) || 0, data: migrate(r.data) } : null; } catch { return null; }
+  }
+  /** laufendes Spiel auf Platz i sichern */
+  saveTo(i: number) {
+    this.write();
+    try { localStorage.setItem(this.slotKey(i), JSON.stringify({ at: Date.now(), data: this.data })); return true; } catch { return false; }
+  }
+  /** Platz i wird das laufende Spiel (die Seite lädt danach neu, damit die Welt sauber startet) */
+  loadFrom(i: number) {
+    const r = this.slot(i); if (!r) return false;
+    this.data = r.data; this.write(); return true;
+  }
+  deleteSlot(i: number) { try { localStorage.removeItem(this.slotKey(i)); } catch { /* egal */ } }
+  get anySlot() { for (let i = 1; i <= Save.SLOTS; i++) if (this.slot(i)) return true; return false; }
   newGame(keepSettings = true) {
     const s = this.data.settings;
     this.data = defaults();
