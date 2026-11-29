@@ -18,17 +18,20 @@ BI.Cozy = (function () {
   }
   const col = hex => [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255];
   /* Sammler für eine Form: Positionen, Normalen, Farben (ohne Index) */
-  function Shape() { this.p = []; this.n = []; this.c = []; }
+  /* Sammler für eine Form: gleiche Punkte (Ort + Normale + Farbe) werden zusammengelegt → indiziert, viel weniger Rechenarbeit je Baum */
+  function Shape() { this.p = []; this.n = []; this.c = []; this.i = []; this.m = new Map(); }
   Shape.prototype.add = function (g, colorFn) {
     const n = g.index ? g.toNonIndexed() : g, P = n.attributes.position, N = n.attributes.normal;
     for (let i = 0; i < P.count; i++) {
       const x = P.getX(i), y = P.getY(i), z = P.getZ(i), nx = N.getX(i), ny = N.getY(i), nz = N.getZ(i), c = colorFn(x, y, z, nx, ny, nz);
-      this.p.push(x, y, z); this.n.push(nx, ny, nz); this.c.push(c[0], c[1], c[2]);
+      const key = Math.round(x * 1e3) + ',' + Math.round(y * 1e3) + ',' + Math.round(z * 1e3) + ',' + Math.round(nx * 50) + ',' + Math.round(ny * 50) + ',' + Math.round(nz * 50) + ',' + Math.round(c[0] * 60) + ',' + Math.round(c[1] * 60) + ',' + Math.round(c[2] * 60);
+      let k = this.m.get(key); if (k === undefined) { k = this.p.length / 3; this.m.set(key, k); this.p.push(x, y, z); this.n.push(nx, ny, nz); this.c.push(c[0], c[1], c[2]); } this.i.push(k);
     }
     return this;
   };
   Shape.prototype.geo = function () {
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.computeBoundingBox(); return g;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+    if (this.i.length) g.setIndex(this.i); g.computeBoundingBox(); return g;
   };
   /* weicher Klecks: Kugel mit sanften Beulen, Normalen bleiben rund (wirkt wolkig-weich) */
   function blob(r, detail, cx, cy, cz, bump, sy) {
@@ -86,9 +89,11 @@ BI.Cozy = (function () {
     const S = new Shape(), STEM = col(0x4f9a45), COLS = [0xff7aa8, 0xffd23f, 0xffffff, 0xb98cff, 0xff8a5c], Y = col(0xffd84a);
     for (let k = 0; k < 6; k++) {
       const a = k * 2.1, d = k ? .22 + h3(k, 7, 7) * .2 : 0, x = Math.sin(a) * d, z = Math.cos(a) * d, h = .28 + h3(k, 2, 9) * .16, P = col(COLS[k % COLS.length]);
-      S.add(new THREE.CylinderGeometry(.015, .02, h, 4).translate(x, h / 2, z), () => STEM);
-      for (let p = 0; p < 5; p++) { const b = p / 5 * Math.PI * 2; S.add(new THREE.SphereGeometry(.055, 6, 4).scale(1, .45, 1).translate(x + Math.sin(b) * .06, h, z + Math.cos(b) * .06), () => P); }
-      S.add(new THREE.SphereGeometry(.04, 6, 4).translate(x, h + .02, z), () => Y);
+      S.add(new THREE.CylinderGeometry(.015, .02, h, 3, 1, true).translate(x, h / 2, z), () => STEM);
+      /* Blüte: flacher Stern aus 5 runden Blättern (eine Fläche, sparsam) + gelbe Mitte */
+      const fl = new THREE.CircleGeometry(.11, 10), FP = fl.attributes.position; for (let v = 1; v < FP.count; v++) { const a = Math.atan2(FP.getY(v), FP.getX(v)), r = .07 + Math.abs(Math.cos(a * 2.5)) * .06; FP.setXY(v, Math.cos(a) * r, Math.sin(a) * r); }
+      fl.rotateX(-Math.PI / 2).translate(x, h, z); S.add(fl, () => P);
+      S.add(new THREE.CircleGeometry(.035, 6).rotateX(-Math.PI / 2).translate(x, h + .01, z), () => Y);
     }
     return S.geo();
   }
@@ -124,7 +129,7 @@ BI.Cozy = (function () {
   function tuftGeo() {
     /* Halme als Dreiecke von beiden Seiten (eigene Rückseite, damit kein Halm von hinten schwarz wirkt) */
     const S = new Shape(), LO = col(0x5a9f40), HI = col(0xc4e57c), p = [], c = [], n = [];
-    for (let k = 0; k < 11; k++) {
+    for (let k = 0; k < 8; k++) {
       const a = k * 2.4 + .3, rr = .06 + h3(k, 9, 1) * .2, h = .3 + h3(k, 4, 4) * .3, ox = Math.sin(a) * rr, oz = Math.cos(a) * rr, lx = Math.sin(a) * .12, lz = Math.cos(a) * .12, w = .06, px = Math.cos(a) * w, pz = -Math.sin(a) * w;
       const A = [ox - px, 0, oz - pz], B = [ox + px, 0, oz + pz], T = [ox + lx * 1.5, h, oz + lz * 1.5], hi = HI.map(v => v * (.92 + h3(k, 1, 1) * .16));
       p.push(...A, ...B, ...T, ...B, ...A, ...T); c.push(...LO, ...LO, ...hi, ...LO, ...LO, ...hi); for (let j = 0; j < 6; j++) n.push(0, 1, 0);
@@ -134,11 +139,11 @@ BI.Cozy = (function () {
   /* Gras rund um den Spieler + feste Blumenwiesen auf der Hauptinsel */
   C.build = function (o) {
     if (OFF) return { update() {} };
-    const { scene, W } = o, eco = !!o.eco, CELL = eco ? 2.2 : 1.45, RAD = eco ? 22 : 30, NX = Math.ceil(RAD * 2 / CELL) + 1, N = NX * NX;
+    const { scene, W } = o, eco = !!o.eco, CELL = eco ? 2.2 : 1.6, RAD = eco ? 18 : 24, NX = Math.ceil(RAD * 2 / CELL) + 1, N = NX * NX;
     const ok = new Map(), farm = W.farm;
     const grassAt = (x, z) => {
       const key = Math.round(x * 10) * 100003 + Math.round(z * 10); let v = ok.get(key); if (v !== undefined) return v;
-      const d = Math.hypot(x, z); v = d < 152 && !(farm && x > farm.x0 - 2 && x < farm.x1 + 2 && z > farm.z0 - 2 && z < farm.z1 + 2) && W.groundY(x, z) < .05 && !W.onRoad(x, z) && (!W.railSdf || W.railSdf(x, z) > 2.2) && W.free(x, z, .35);
+      const d = Math.hypot(x, z); v = d < 152 && !(W.noGrass && W.noGrass.some(q => (x - q.x) * (x - q.x) + (z - q.z) * (z - q.z) < q.r * q.r)) && !(farm && x > farm.x0 - 2 && x < farm.x1 + 2 && z > farm.z0 - 2 && z < farm.z1 + 2) && W.groundY(x, z) < .05 && !W.onRoad(x, z) && (!W.railSdf || W.railSdf(x, z) > 2.2) && W.free(x, z, .35);
       ok.set(key, v); return v;
     };
     const tuft = new THREE.InstancedMesh(tuftGeo(), windMat(), N); tuft.count = 0; tuft.frustumCulled = false; scene.add(tuft);

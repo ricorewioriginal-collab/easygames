@@ -27,6 +27,7 @@ BI.createStoryMode = function (G) {
   const info = id => { const q = G.info && G.info(id); return q ? { icon: q[1], name: q[2], text: q[3] } : { icon: '🏅', name: id, text: id }; };
   K.reqLines = I => I.req.map(id => { const q = info(id); return { ok: got(id), icon: q.icon, text: q.name + ': ' + q.text, id }; });
   const ok = I => I.req.every(got);
+  const paintKey = I => I.req.filter(got).join() + '|' + (G.path ? G.path(I.key).text : '');
   const prog = I => I.req.filter(got).length;
   /* Glaswand: durchsichtig, leuchtend, mit vielen kleinen Schlössern */
   const glass = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'); c.fillStyle = 'rgba(70,160,255,.48)'; c.fillRect(0, 0, 128, 128); c.strokeStyle = 'rgba(255,255,255,1)'; c.lineWidth = 6; c.strokeRect(2, 2, 124, 124);
@@ -37,9 +38,10 @@ BI.createStoryMode = function (G) {
   function paint(I) {
     const c = I.cv.getContext('2d'); c.clearRect(0, 0, 640, 300); c.fillStyle = 'rgba(40,24,70,.9)'; c.beginPath(); c.roundRect ? c.roundRect(6, 6, 628, 288, 32) : c.rect(6, 6, 628, 288); c.fill(); c.lineWidth = 7; c.strokeStyle = '#ffd23f'; c.stroke();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff3b0'; fit(c, '🔒 ' + I.icon + ' ' + I.name, 580, 54); c.fillText('🔒 ' + I.icon + ' ' + I.name, 320, 46);
-    c.fillStyle = '#c9cff5'; c.font = 'bold 26px Fredoka, system-ui, sans-serif'; c.fillText('Noch gesperrt – schaffe diese Aufgaben:', 320, 92);
-    K.reqLines(I).forEach((r, k) => { const t = (r.ok ? '✅ ' : '⬜ ') + r.icon + ' ' + r.text; c.fillStyle = r.ok ? '#8dffb0' : '#ffffff'; fit(c, t, 590, 29); c.fillText(t, 320, 138 + k * 44); });
-    I.tex.needsUpdate = true; I.paint = I.req.filter(got).join();
+    const pw = G.path ? G.path(I.key) : null; c.fillStyle = '#ffd98a'; if (pw && pw.text) { fit(c, '📜 ' + pw.text, 590, 28); c.fillText('📜 ' + pw.text, 320, 92); }
+    c.fillStyle = '#c9cff5'; c.font = 'bold 22px Fredoka, system-ui, sans-serif'; c.fillText(pw && pw.text ? '… oder schaffe diese Aufgaben:' : 'Noch gesperrt – schaffe diese Aufgaben:', 320, 128);
+    K.reqLines(I).forEach((r, k) => { const t = (r.ok ? '✅ ' : '⬜ ') + r.icon + ' ' + r.text; c.fillStyle = r.ok ? '#8dffb0' : '#ffffff'; fit(c, t, 590, 27); c.fillText(t, 320, 166 + k * 40); });
+    I.tex.needsUpdate = true; I.paint = paintKey(I);
   }
   function discover() { /* neue, noch nicht eingetragene Welten erkennen und mit Aufgaben versehen */
     const used = new Set(BI.STORY_ISLES.flatMap(d => d.req)), pool = (G.stickerIds ? G.stickerIds() : []).filter(id => !used.has(id) && id !== 'hero');
@@ -56,11 +58,13 @@ BI.createStoryMode = function (G) {
       K.list.push(I); (W.lock = W.lock || []).push(I.lock);
     }
   }
-  K.open = I => !K.on() || !!S().unl[I.key] || ok(I) || !!(save.cheat && save.cheat.open);
+  /* Weg der Hauptgeschichte: nach der Inselreise öffnet jede geschaffte Inselgeschichte die nächste Welt (die Sticker-Aufgaben bleiben als zweiter Weg) */
+  const pathOk = I => { try { return !!(G.path && G.path(I.key).ok); } catch (e) { return false; } };
+  K.open = I => !K.on() || !!S().unl[I.key] || ok(I) || pathOk(I) || !!(save.cheat && save.cheat.open);
   K.islands = () => { make(); return K.list; };
   /* Liegt ein Punkt in einer noch gesperrten Welt? (für „Wohin?“, Wegweiser, Hinzaubern) */
   K.lockedAt = (x, z) => { if (!K.on()) return null; make(); for (const I of K.list) if (!K.open(I) && (Math.hypot(x - I.O.x, z - I.O.z) < I.r + 14 || (I.subs || []).some(q => Math.hypot(x - q.o.x, z - q.o.z) < q.l.r + 14))) return I; return null; };
-  K.reqText = I => '🔒 ' + I.icon + ' ' + I.name + ' ist noch gesperrt. Schaffe: ' + K.reqLines(I).filter(r => !r.ok).map(r => r.icon + ' ' + r.text.split(':')[0]).join(' · ');
+  K.reqText = I => '🔒 ' + I.icon + ' ' + I.name + ' ist noch gesperrt. ' + (G.path && G.path(I.key).text ? '📜 ' + G.path(I.key).text + ' – oder schaffe: ' : 'Schaffe: ') + K.reqLines(I).filter(r => !r.ok).map(r => r.icon + ' ' + r.text.split(':')[0]).join(' · ');
   K.apply = function () {
     make(); const st = K.on(); for (const I of K.list) { const lk = st && !K.open(I); I.lock.on = lk; for (const q of I.subs || []) q.l.on = lk; I.mesh.visible = lk; I.sp.visible = lk; if (lk) paint(I); }
   };
@@ -84,8 +88,8 @@ BI.createStoryMode = function (G) {
     for (const I of K.list) if (I.mesh.visible) I.mesh.material.opacity = .78 + Math.sin(t * 2.2 + I.O.x) * .12;
     if (tmr > 0) return; tmr = .7; if (!st) return; const s = S();
     for (const I of K.list) {
-      if (I.lock.on && ok(I)) { s.unl[I.key] = 1; persist(); I.lock.on = false; I.mesh.visible = false; I.sp.visible = false; A.fanfare && A.fanfare(); fx.burst(P.x, 2.6, P.z, 40, [[1, .85, .3], [1, .5, .8], [.5, .8, 1]], 8, 1.4, 28, 6); say('🔓 Neue Welt freigeschaltet: ' + I.icon + ' ' + I.name + '!', 5200); if (A.speak) A.speak('Neue Welt freigeschaltet: ' + I.name);
-      } else if (I.lock.on && I.paint !== I.req.filter(got).join()) paint(I);
+      if (I.lock.on && (ok(I) || pathOk(I))) { s.unl[I.key] = 1; persist(); I.lock.on = false; I.mesh.visible = false; I.sp.visible = false; A.fanfare && A.fanfare(); fx.burst(P.x, 2.6, P.z, 40, [[1, .85, .3], [1, .5, .8], [.5, .8, 1]], 8, 1.4, 28, 6); say('🔓 Neue Welt freigeschaltet: ' + I.icon + ' ' + I.name + '!', 5200); if (A.speak) A.speak('Neue Welt freigeschaltet: ' + I.name);
+      } else if (I.lock.on && I.paint !== paintKey(I)) paint(I);
     }
   };
   /* Quest-Log: Welten freischalten (nur Story-Modus) */

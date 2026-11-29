@@ -32,8 +32,11 @@ BI.createStory = function (G) {
   K.index = () => S().c;
   K.data = () => ST.map(c => ({ icon: c.icon, name: c.name, intro: c.intro, tasks: c.tasks.map(t => ({ icon: t[2], text: t[3] })) }));
   /* Bewohner erzählen vom Fest und geben einen Tipp zum nächsten Ziel – so hängen Gespräche und Inselreise zusammen */
-  K.hintLine = function () { const c = K.chapter(); if (!c) { const L = G.lights && G.lights(); return L && L.n < L.of ? ['Rosi plant das Fest der Welten!', 'Alle Welten wollen mitfeiern!', 'Hast du schon ein Weltenlicht gefunden?'][(Math.random() * 3) | 0] + ' 🌟 ' + L.n + '/' + L.of + ' Weltenlichter – jede Inselgeschichte bringt eins.' : null; } const n = next(); if (!n) return null; const T = ['Hast du schon gehört? Bürgermeisterin Rosi bereitet das große Insel-Fest vor!', 'Ich freu mich so aufs Insel-Fest!', 'Rosi sagt, du hilfst beim Insel-Fest – toll!'];
+  K.hintLine = function () { if (save.mode !== 'story') return null; const c = K.chapter(); if (!c) { const L = G.lights && G.lights(); return L && L.n < L.of ? ['Rosi plant das Fest der Welten!', 'Alle Welten wollen mitfeiern!', 'Hast du schon ein Weltenlicht gefunden?'][(Math.random() * 3) | 0] + ' 🌟 ' + L.n + '/' + L.of + ' Weltenlichter – jede Inselgeschichte bringt eins.' : null; } const n = next(); if (!n) return null; const T = ['Hast du schon gehört? Bürgermeisterin Rosi bereitet das große Insel-Fest vor!', 'Ich freu mich so aufs Insel-Fest!', 'Rosi sagt, du hilfst beim Insel-Fest – toll!'];
     return T[(Math.random() * T.length) | 0] + ' Tipp: ' + n[3].replace(/ \(.*\)$/, '') + '.'; };
+  const storyOn = () => save.mode === 'story'; /* Hauptgeschichte (Kapitel, Rosi, Ansagen) nur im Story-Modus; in der Freien Welt zählt der Fortschritt still mit */
+  K.storyOn = storyOn;
+  K.total = () => ST.length + (BI.INSELSTORY ? BI.INSELSTORY.length : 0); /* Inselreise + eine Geschichte je Welt = ganze Hauptgeschichte */
   K.finish = () => { S().c = ST.length; G.persist(); renderChip(); };
   const chip = $('questChip'); BI.injectLogCss();
   /* Story-Modus: ein Ziel in einer noch gesperrten Welt (z. B. Freizeitpark) nicht als Erstes anzeigen, solange es offene Ziele gibt */
@@ -45,10 +48,12 @@ BI.createStory = function (G) {
     const w = ws[0], r = w.reqs.find(q => !q.ok); return { icon: r ? r.icon : w.icon, title: '🔓 ' + w.icon + ' ' + w.name + ' freischalten (' + w.p + '/' + w.of + ')', text: r ? r.text : '' };
   }
   function renderChip() {
-    const fq = G.farmGoal ? G.farmGoal() : ''; if (fq) { $('qcIcon').textContent = '🚜'; $('qcTitle').textContent = 'Hof-Aufgabe'; $('qcText').textContent = fq; return; } /* eine Anzeige oben: Hof-Aufgabe, sonst nächstes Inselreise-Ziel */
-    { const ig = G.islandGoal ? G.islandGoal() : null; if (ig) { $('qcIcon').textContent = ig.icon; $('qcTitle').textContent = '📜 ' + ig.title; $('qcText').textContent = ig.text; return; } }
-    const c = K.chapter(); if (!c) { const wg = worldGoal(); if (wg) { $('qcIcon').textContent = wg.icon; $('qcTitle').textContent = wg.title; $('qcText').textContent = wg.text; return; } chip.hidden = true; return; } const n = next(), k = c.tasks.filter(done).length;
-    $('qcIcon').textContent = n ? n[2] : c.icon; $('qcTitle').textContent = 'Kapitel ' + (S().c + 1) + '/' + ST.length + ' · ' + c.name + ' (' + k + '/3)'; $('qcText').textContent = n ? n[3] : '';
+    /* EINE Hauptgeschichte oben: Inselgeschichte der Welt, auf der man steht → Inselreise-Kapitel → nächste Welt der Hauptgeschichte → Hof-Aufgabe */
+    const put = (i, t, x) => { $('qcIcon').textContent = i; $('qcTitle').textContent = t; $('qcText').textContent = x; };
+    if (!storyOn()) { const ig = G.islandGoal ? G.islandGoal() : null; if (ig) return put(ig.icon, '📜 ' + ig.title, ig.text); const fq = G.farmGoal ? G.farmGoal() : ''; if (fq) return put('🚜', 'Hof-Aufgabe', fq); return; } /* Freie Welt: keine Hauptgeschichte, nur was hier vor Ort zu tun ist */
+    { const ig = G.islandGoal ? G.islandGoal() : null; if (ig) { const mg = G.mainGoal ? G.mainGoal(ST.length, K.total()) : null; if (mg && mg.key === ig.key) return put(mg.icon, mg.title, ig.text); return put(ig.icon, '📜 ' + ig.title, ig.text); } }
+    const c = K.chapter(); if (!c) { const mg = G.mainGoal ? G.mainGoal(ST.length, K.total()) : null; if (mg && !mg.locked) return put(mg.icon, mg.title, mg.text); const wg = worldGoal(); if (wg) return put(wg.icon, wg.title, wg.text); const fq = G.farmGoal ? G.farmGoal() : ''; if (fq) return put('🚜', 'Hof-Aufgabe', fq); chip.hidden = true; return; } const n = next(), k = c.tasks.filter(done).length;
+    $('qcIcon').textContent = n ? n[2] : c.icon; $('qcTitle').textContent = 'Kapitel ' + (S().c + 1) + '/' + K.total() + ' · ' + c.name + ' (' + k + '/3)'; $('qcText').textContent = n ? n[3] : '';
   }
   /* Fortschritt prüfen: abgehakte Ziele melden, Kapitel abschließen (beim Laden still nachholen) */
   function check(quiet) {
@@ -56,15 +61,16 @@ BI.createStory = function (G) {
     while (s.c < ST.length) {
       const c = ST[s.c]; if (!c.tasks.every(done)) break;
       let extra = 0; for (const t of c.tasks) if (!rw()[t[1]]) { rw()[t[1]] = 1; if (!quiet) extra++; } /* vorher (z. B. in einem früheren Kapitel) erledigte Ziele bekommen ihren Stern jetzt */
-      s.c++; moved++; s.last = 5 + extra; if (!quiet) { G.addStars(5 + extra); A.fanfare && A.fanfare(); fx.burst(P.x, 2.6, P.z, 50, [BI.C.gold, BI.C.pink, BI.C.blue, BI.C.green], 9, 1.6, 28, 7); }
+      s.c++; moved++; s.last = 5 + extra; if (!quiet) G.addStars(5 + extra); if (!quiet && storyOn()) { A.fanfare && A.fanfare(); fx.burst(P.x, 2.6, P.z, 50, [BI.C.gold, BI.C.pink, BI.C.blue, BI.C.green], 9, 1.6, 28, 7); }
       if (s.c >= ST.length) { finale(quiet); break; }
     }
-    if (moved) { G.persist(); const c = K.chapter(); if (!quiet && c) { const n = s.last; setTimeout(() => announce(c, '✅ Kapitel geschafft! +' + n + ' ⭐ · '), 900); } else if (quiet && c) say('📖 Du warst schon fleißig! Weiter geht’s mit Kapitel ' + (s.c + 1) + ': ' + c.icon + ' ' + c.name, 4200); }
+    if (moved) { G.persist(); const c = K.chapter(); if (!storyOn()) { /* still */ } else if (!quiet && c) { const n = s.last; setTimeout(() => announce(c, '✅ Kapitel geschafft! +' + n + ' ⭐ · '), 900); } else if (quiet && c) say('📖 Du warst schon fleißig! Weiter geht’s mit Kapitel ' + (s.c + 1) + ': ' + c.icon + ' ' + c.name, 4200); }
     renderChip(); if (K.open) render(); return moved;
   }
   function announce(c, pre) { const head = (pre || '').replace('👩‍💼 Bürgermeisterin Rosi: ', '') + '📖 Kapitel ' + (S().c + 1) + ': ' + c.icon + ' ' + c.name; if (G.talk) { G.talk('Bürgermeisterin Rosi', '👩‍💼', [head + ' – ' + c.intro]); return; } say((pre || '') + head, 4200); if (A.speak) A.speak(c.intro); }
   function finale(quiet) {
     const again = (save.stk || []).includes('hero'); /* wer die Reise schon vor dem Parkdirektor-Kapitel geschafft hat, bekommt den Festpreis nicht doppelt */
+    if (!storyOn()) { if (!quiet && !again) G.addStars(20); if (G.earn) G.earn('hero'); return; }
     if (!quiet && !again) { G.addStars(20); A.fanfare && A.fanfare(); for (let i = 0; i < 4; i++) setTimeout(() => fx.burst(P.x + (Math.random() - .5) * 8, 6 + Math.random() * 4, P.z + (Math.random() - .5) * 8, 60, [BI.C.gold, BI.C.pink, BI.C.blue, BI.C.green, BI.C.orange], 12, 1.8, 26, 6), i * 450); }
     if (G.earn) G.earn('hero');
     say('🏆 Die Inselreise ist geschafft! Großes Insel-Fest – du bist jetzt Inselheld! ' + (quiet || again ? '' : '+20 ⭐ ') + '· Das Feuerwerk hat man in allen Welten gesehen: Hilf jeder Welt bei ihrer Geschichte, dann feiern alle das 🌟 Fest der Welten!', 7000);
@@ -74,7 +80,7 @@ BI.createStory = function (G) {
   /* Ereignisse von außen */
   K.note = function (k) { const s = S(); if (s.ev[k]) return; const c = K.chapter(); if (!c || !c.tasks.some(t => t[0] === 'ev' && t[1] === k)) { s.ev[k] = 1; return; } s.ev[k] = 1; tick(c, k); };
   K.onEarn = function (id) { const c = K.chapter(); if (c && c.tasks.some(t => t[0] === 'stk' && t[1] === id)) tick(c, id); };
-  function tick(c, k) { const t = c.tasks.find(q => q[1] === k); if (!rw()[k]) { rw()[k] = 1; G.addStars(1); } A.ding && A.ding(); G.persist(); if (!check(false)) { setTimeout(() => say('📖 ✔ ' + t[2] + ' ' + t[3].replace(/ \(.*\)$/, '') + ' +1 ⭐', 2600), 1200); renderChip(); if (K.open) render(); } } // schließt das Ziel das Kapitel ab, spricht nur die Kapitel-Ansage (sonst würde sie abgeschnitten)
+  function tick(c, k) { const t = c.tasks.find(q => q[1] === k); if (!rw()[k]) { rw()[k] = 1; G.addStars(1); } A.ding && A.ding(); G.persist(); if (!check(false) && storyOn()) { setTimeout(() => say('📖 ✔ ' + t[2] + ' ' + t[3].replace(/ \(.*\)$/, '') + ' +1 ⭐', 2600), 1200); renderChip(); if (K.open) render(); } } // schließt das Ziel das Kapitel ab, spricht nur die Kapitel-Ansage (sonst würde sie abgeschnitten)
   /* ---------- Fenster ---------- */
   function render() {
     const s = S(), box = $('questNow'), list = $('questList'); box.innerHTML = ''; list.innerHTML = '';
@@ -88,11 +94,11 @@ BI.createStory = function (G) {
   $('questRead').addEventListener('click', () => { const c = K.chapter(); if (c && A.speak) A.speak(c.intro); });
   /* Start: bereits Geschafftes nachholen; beim allerersten Mal das erste Kapitel ansagen (kein Fenster, damit nichts im Weg ist) */
   let introT = S().seen ? -1 : (save.intro ? 2.5 : 5.5), fgT = 0; /* beim allerersten Start erst den Steuerungs-Hinweis lesen lassen */
-  K.introPending = () => introT > 0;
+  K.introPending = () => introT > 0 && storyOn(); /* Freie Welt: keine Begrüßung, die auf sich warten lässt */
   K.start = function () { check(true); renderChip(); };
   K.update = function (dt, playing, free) {
-    fgT -= dt; if (fgT <= 0) { fgT = .5; renderChip(); } chip.hidden = !playing || (K.finished() && !(G.farmGoal && G.farmGoal()) && !(G.islandGoal && G.islandGoal()) && !worldGoal()) || !free.hud; /* nach der Inselreise: Inselgeschichte bzw. nächste Welt */
-    if (introT > 0 && playing && free.idle && !document.body.classList.contains('fighting')) { /* nicht mitten in einen Kampf hineinreden */ introT -= dt; if (introT <= 0) { introT = -1; S().seen = true; const c = K.chapter(); if (c) announce(c, '👩‍💼 Bürgermeisterin Rosi: '); } }
+    fgT -= dt; if (fgT <= 0) { fgT = .5; renderChip(); } chip.hidden = !playing || !free.hud || (!storyOn() ? !((G.islandGoal && G.islandGoal()) || (G.farmGoal && G.farmGoal())) : false) || (K.finished() && !(G.farmGoal && G.farmGoal()) && !(G.islandGoal && G.islandGoal()) && !(G.mainGoal && G.mainGoal(ST.length, K.total())) && !worldGoal()) || !free.hud; /* nach der Inselreise: Inselgeschichte bzw. nächste Welt */
+    if (introT > 0 && playing && free.idle && storyOn() && !document.body.classList.contains('fighting')) { /* nicht mitten in einen Kampf hineinreden */ introT -= dt; if (introT <= 0) { introT = -1; S().seen = true; const c = K.chapter(); if (c) announce(c, '👩‍💼 Bürgermeisterin Rosi: '); } }
   };
   return K;
 };

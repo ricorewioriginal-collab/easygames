@@ -12,7 +12,8 @@ await p.click('#bMenuMore'); ok(await p.$eval('#menuMore', e => !e.hidden), '⚙
 ok(await p.$eval('#bBugM', e => e.hidden), 'Fehler melden steht nicht doppelt im Menü');
 ok(await p.evaluate(() => { const a = document.getElementById('biLanguage').getBoundingClientRect(), t = document.getElementById('ttl').getBoundingClientRect(); return a.bottom <= t.top + 2; }), 'Sprach-Schalter verdeckt das Logo nicht');
 ok(await p.evaluate(() => !document.querySelector('script[src*="i18n-en.js"]')), 'Englisch-Wörterbuch wird auf Deutsch nicht geladen');
-await p.click('#bStart');
+/* Einstieg mit Rosi gibt es im Story-Modus; die Freie Welt ist sofort ganz offen */
+await p.click('#bStartStory');
 ok(await p.evaluate(() => document.body.classList.contains('biNew') && getComputedStyle(document.getElementById('bFun')).display === 'none'), 'Neue Spieler: Spaß-Knopf erst nach Kapitel 1');
 await p.waitForFunction(() => __bi.dlg() && __bi.dlg().open, null, { timeout: 90000 });
 ok(await p.evaluate(() => !(__bi.save.daily && __bi.save.daily.d)), 'Tagesgeschenk wartet, bis Rosis Begrüßung vorbei ist');
@@ -26,7 +27,7 @@ ok(await p.evaluate(() => !document.body.classList.contains('biNew') && document
 const w = await p.evaluate(() => { const a = __bi.save.stars; __bi.einstieg.dbg.W().n = 0; for (let i = 0; i < 25; i++) __bi.einstieg.stars(1); return { done: __bi.einstieg.dbg.W().done, line: __bi.einstieg.weekLine(false) }; });
 ok(w.done === 1 && /🏆/.test(w.line), 'Wochen-Ereignis: 25 ⭐ → Wochen-Pokal (' + w.line + ')');
 await p.waitForTimeout(2500); ok(await p.evaluate(() => (__bi.save.stk || []).includes('woche')), 'Sticker „Wochen-Held“');
-ok(await p.evaluate(() => { __bi.dlg().close(); return __bi.istory.bridge(); }), 'Rosi schickt einen zur nächsten Welt (Story-Brücke)');
+ok(await p.evaluate(() => { __bi.dlg().close(); __bi.story.finish(); return __bi.istory.bridge(); }), 'Rosi schickt einen zur nächsten Welt (Story-Brücke)');
 await p.waitForTimeout(1200); ok(await p.evaluate(() => /Weltenlicht|Feuerwerk/.test(document.body.innerText)), 'Brücke spricht von Weltenlichtern');
 await p.evaluate(() => { __bi.dlg().close(); __bi.istory.credits(); }); await p.waitForTimeout(800);
 ok(await p.evaluate(() => { const c = document.getElementById('biCredits'); return !!c && /Fest der Welten/.test(c.innerText) && /Hüpf|Sonnenstern/.test(c.innerText); }), 'Abspann zeigt Fest der Welten und alle Welten');

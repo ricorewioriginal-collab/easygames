@@ -19,7 +19,7 @@ const r = await p.evaluate(async () => {
 });
 console.log(JSON.stringify(r));
 ok(/Spaß-Tag/.test(r.ch8.t) && !/Freizeitpark/.test(r.ch8.x), 'Kapitel Spaß-Tag zeigt zuerst ein erreichbares Ziel: ' + r.ch8.x);
-ok(!r.fin.hid && /🔓/.test(r.fin.t) && /freischalten/.test(r.fin.t), 'nach der Inselreise: nächste Welt oben (' + r.fin.t + ' – ' + r.fin.x + ')');
+ok(!r.fin.hid && /Kapitel 10\/27/.test(r.fin.t) && /Stadtinsel/.test(r.fin.x), 'nach der Inselreise: Hauptgeschichte geht mit der nächsten Welt weiter (' + r.fin.t + ' – ' + r.fin.x + ')');
 ok(!/🔓/.test(r.free.t) || r.free.hid, 'Freie Welt: kein Freischalt-Ziel');
 ok(errs.length === 0, 'keine JS-Fehler ' + errs.slice(0, 3).join(' | '));
 await browser.close(); console.log(fails ? fails + ' FEHLER' : 'Alles gut ✅'); process.exit(fails ? 1 : 0);

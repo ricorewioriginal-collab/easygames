@@ -12,7 +12,7 @@ await p.evaluate(() => { for (const id of ['dlgSkip', 'eSkip']) { const e = docu
 /* 1. Weiche Natur geladen */
 await p.waitForFunction(() => BI.Deko.ready, null, { timeout: 60000 }).catch(() => {});
 const nat = await p.evaluate(() => ({ cozy: !!BI.Deko.cozy, oak: BI.Deko.G.tree_oak && BI.Deko.G.tree_oak.attributes.position.count, models: !!__bi.W.treeModels, fl: BI.Cozy.flowers && BI.Cozy.flowers.count }));
-ok(nat.cozy && nat.oak > 1000 && nat.models, 'weiche Bäume statt Kenney-Ecken (' + nat.oak + ' Punkte je Baum)');
+ok(nat.cozy && nat.oak > 200 && nat.models, 'weiche Bäume statt Kenney-Ecken (' + nat.oak + ' Punkte je Baum)');
 ok(nat.fl > 100, 'Blumenwiesen: ' + nat.fl + ' Blumen');
 await p.evaluate(() => { const b = __bi, T = b.W.trees.find(t => t.kind === 'round' && Math.hypot(t.x, t.z) > 60 && b.W.free(t.x + 10, t.z, 1)) || { x: 30, z: 60 }; b.P.x = T.x + 10; b.P.z = T.z; b.cam.yaw = Math.PI / 2; b.cam.idle = 0; }); await wait(.8);
 const gr = await p.evaluate(() => ({ n: BI.Cozy.grass.count, vis: BI.Cozy.grass.visible })); ok(gr.vis && gr.n > 150, 'Grasbüschel rund um den Spieler: ' + gr.n);

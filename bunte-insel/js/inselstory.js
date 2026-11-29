@@ -143,7 +143,7 @@ BI.createInselStory = function (G) {
      und wenn alle Welten geholfen sind, feiern alle zusammen das Fest der Welten (Sticker „weltenfest“). */
   const lights = () => ST.filter(q => { const a = S()[q.key]; return a != null && a >= q.acts.length; }).length;
   K.lights = () => ({ n: lights(), of: ST.length });
-  function finish(d, quiet) { const id = 'geschichte_' + d.key.toLowerCase(), n = lights(), all = n >= ST.length; if (!quiet) { G.addStars(10); setTimeout(() => say('🏆 ' + d.icon + ' „' + d.title + '“ geschafft! ' + d.end + ' +10 ⭐ · 🌟 Weltenlicht ' + n + '/' + ST.length + ' – ' + d.npc + ' kommt zum Fest der Welten!', 7000), 1200); if (G.speak) G.speak(d.end); } if (G.earn) G.earn(id); if (!quiet && !all) setTimeout(() => K.bridge(), 9500);
+  function finish(d, quiet) { const id = 'geschichte_' + d.key.toLowerCase(), n = lights(), all = n >= ST.length; if (!quiet) { G.addStars(10); setTimeout(() => say('🏆 ' + d.icon + ' „' + d.title + '“ geschafft! ' + d.end + ' +10 ⭐ · 🌟 Weltenlicht ' + n + '/' + ST.length + ' – ' + d.npc + ' kommt zum Fest der Welten!', 7000), 1200); if (G.speak) G.speak(d.end); } if (G.earn) G.earn(id); if (!quiet && !all && save.mode === 'story') setTimeout(() => K.bridge(), 9500); /* Weiterleiten zur nächsten Welt nur im Story-Modus */
     if (all && !got('weltenfest')) { if (G.earn) G.earn('weltenfest'); if (!quiet) { G.addStars(30); setTimeout(() => { say('🎆 Alle ' + ST.length + ' Weltenlichter leuchten! Bürgermeisterin Rosi, Zotik, Mira und die Helden aller Welten feiern mit dir das große Fest der Welten auf der Bunten Insel! +30 ⭐', 9000); G.fanfare && G.fanfare(); if (G.fx) for (let i = 0; i < 6; i++) setTimeout(() => G.fx.burst(P.x + (Math.random() - .5) * 10, 6 + Math.random() * 5, P.z + (Math.random() - .5) * 10, 60, [BI.C.gold, BI.C.pink, BI.C.blue, BI.C.green, BI.C.orange], 12, 1.8, 26, 6), i * 450); if (G.speak) G.speak('Alle Weltenlichter leuchten! Jetzt feiern alle Welten zusammen das große Fest der Welten – und du bist der Held aller Welten!'); setTimeout(() => K.credits(), 9500); }, 8600); } } }
   function announce(d) { const i = S()[d.key], a = d.acts[i]; if (!a) return; const t = a.text + (i === 0 ? ' Hilf uns – dann bringst du ein 🌟 Weltenlicht zum Fest der Welten!' : ''); say(d.icon + ' ' + d.npc + ': „' + t + '“', 8800); if (G.speak) G.speak(t); }
   function start(d) { const s = S(); if (s[d.key] != null) return; s[d.key] = 0; persist(); if (!advance(d, true)) announce(d); else { const a = d.acts[s[d.key]]; if (a) announce(d); else say(d.icon + ' „' + d.title + '“ hast du schon geschafft! 🏆', 3600); } }
@@ -166,10 +166,21 @@ BI.createInselStory = function (G) {
     return { title: '📜 Inselgeschichten · 🌟 Fest der Welten', count: n + ' von ' + ST.length + ' Weltenlichtern', rows };
   };
   /* Roter Faden zwischen den Welten: Rosi zählt die Weltenlichter und schickt einen zur nächsten offenen Welt (mit „👣 Weg“) */
-  K.next = () => ST.find(d => { const a = S()[d.key]; return !(a != null && a >= d.acts.length) && BI[d.key] && !K.locked(d); }) || null;
+  /* Hauptweg: die Welten kommen in einer festen Reihenfolge (wie BI.STORY_ISLES, von nah nach fern) – jede geschaffte Welt schickt einen zur nächsten */
+  const ORDER = () => { const o = (BI.STORY_ISLES || []).map(q => q.key); return ST.slice().sort((a, b) => { const i = o.indexOf(a.key), j = o.indexOf(b.key); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); };
+  K.order = () => ORDER().map(d => d.key);
+  const isDone = d => { const a = S()[d.key]; return a != null && a >= d.acts.length; };
+  K.isDone = key => { const d = of(key); return !!(d && isDone(d)); };
+  K.next = () => ORDER().find(d => !isDone(d) && BI[d.key] && !K.locked(d)) || null;
+  /* Hauptgeschichte im Aufgaben-Chip: nächste Welt (auch wenn man nicht dort ist) – Kapitel zählen nach der Inselreise weiter */
+  K.mainGoal = function (base, total) {
+    const d = ORDER().find(q => !isDone(q) && BI[q.key]); if (!d) return null; const L = ORDER(), i = L.indexOf(d), a = S()[d.key], act = a != null ? d.acts[a] : null, here = K.cur && K.cur.d === d;
+    const isl = (BI.STORY_ISLES || []).find(q => q.key === d.key), wname = isl ? isl.name : d.title;
+    return { key: d.key, icon: d.icon, title: 'Kapitel ' + (base + i + 1) + '/' + total + ' · ' + d.icon + ' ' + d.title + (act ? ' · Akt ' + (a + 1) + '/' + d.acts.length : ''), text: here && act ? act.hint : act ? act.hint + ' (auf ' + wname + ')' : 'Reise zu ' + wname + ' – ' + d.npc + ' wartet auf dich', locked: K.locked(d) };
+  };
   K.bridge = function () {
-    const d = K.next(), n = lights(); if (!d) return false; const en = window.BunteInselI18n && BunteInselI18n.language === 'en', tr = x => (en && BunteInselI18n.t ? BunteInselI18n.t(x) : x);
-    const t = en ? (n ? '🌟 ' + n + ' of ' + ST.length + ' world lights are already shining! ' : 'All worlds saw our fireworks! ') + 'Next, ' + d.icon + ' ' + tr(d.title) + ' needs your help – ' + d.npc + ' is waiting for you there. I will show you the way!' : (n ? '🌟 Schon ' + n + ' von ' + ST.length + ' Weltenlichtern leuchten! ' : 'Alle Welten haben unser Feuerwerk gesehen! ') + 'Als Nächstes braucht ' + d.icon + ' ' + d.title + ' deine Hilfe – ' + d.npc + ' wartet dort auf dich. Ich zeige dir den Weg!';
+    const d = K.next(), n = lights(); if (!d) return false; const L = ORDER(), prev = L.slice(0, L.indexOf(d)).reverse().find(isDone) || null; const en = window.BunteInselI18n && BunteInselI18n.language === 'en', tr = x => (en && BunteInselI18n.t ? BunteInselI18n.t(x) : x);
+    const t = en ? (n ? '🌟 ' + n + ' of ' + ST.length + ' world lights are already shining! ' : 'All worlds saw our fireworks! ') + 'Next, ' + d.icon + ' ' + tr(d.title) + ' needs your help – ' + d.npc + ' is waiting for you there. I will show you the way!' : (n ? '🌟 Schon ' + n + ' von ' + ST.length + ' Weltenlichtern leuchten! ' + (prev ? 'Das Weltenlicht ' + prev.icon + ' von „' + prev.title + '“ strahlt hinüber zur nächsten Welt: ' : '') : 'Alle Welten haben unser Feuerwerk gesehen! Jede Welt hütet ein Weltenlicht – nur wenn alle leuchten, können wir zusammen das Fest der Welten feiern. Den Anfang macht ') + d.icon + ' ' + d.title + ' – ' + d.npc + ' braucht deine Hilfe und wartet dort auf dich. Ich zeige dir den Weg!';
     if (G.talk) G.talk(en ? 'Mayor Rosi' : 'Bürgermeisterin Rosi', '👩‍💼', [t]); else { say('👩‍💼 ' + t, 7000); if (G.speak) G.speak(t); }
     if (G.guide) setTimeout(() => G.guide(d.key), 600); return true;
   };
