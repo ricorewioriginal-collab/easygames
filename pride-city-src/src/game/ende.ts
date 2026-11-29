@@ -13,7 +13,8 @@ import { partners } from './bond';
 import { oriEnd, oriLabel, tarekLove } from './orient';
 import { music, sfx } from '../engine/Audio';
 
-export const PLAZA = { x: -15, z: 15 };
+/** Platz der Szene: vor dem Brunnen der Pride Plaza (Mitte -15/15), Blick weg vom Brunnen */
+export const PLAZA = { x: -16.8, z: 22.5 };
 /** Geschichte fertig erzählt: Akt V vorbei, im Story-Modus auch Tarek frei */
 export const storyOver = (s: SaveData) => act(s) === 6 && (s.flags.mode !== 'story' || !!s.flags.tarekEnd);
 const call = (who: string, color: string, text: string[]): Line[] => text.map((t) => ({ who: `📞 ${who}`, color, text: t }));
@@ -71,7 +72,7 @@ function css() {
 .pcEnd .ttl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;opacity:0;transition:opacity 1.6s;text-shadow:0 4px 24px #000a}
 .pcEnd .ttl.on{opacity:1}.pcEnd .ttl h1{margin:0;font-size:clamp(46px,10vw,120px);font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#004dff,#750787);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pcEnd .ttl p{margin:.4em 0 0;font-size:clamp(14px,2.4vw,24px);letter-spacing:.3em;text-transform:uppercase}
-.pcEnd .roll{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#0008,#000c 30%,#000c 70%,#0008);opacity:0;transition:opacity 1.2s}
+.pcEnd .roll{position:absolute;left:0;right:0;top:11vh;bottom:11vh;overflow:hidden;background:linear-gradient(#0008,#000c 30%,#000c 70%,#0008);opacity:0;transition:opacity 1.2s}
 .pcEnd .roll.on{opacity:1}.pcEnd .roll .in{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:min(90vw,640px);text-align:center;color:#fff;will-change:transform}
 .pcEnd .roll h2{margin:2.2em 0 .5em;font-size:clamp(14px,2vw,18px);letter-spacing:.25em;text-transform:uppercase;color:#ff9ad5}.pcEnd .roll p{margin:.25em 0;font-size:clamp(14px,2.1vw,19px);line-height:1.45}
 .pcEnd .roll .big{font-size:clamp(34px,6vw,64px);font-weight:900;margin:0}.pcEnd .roll small{opacity:.7}
@@ -126,11 +127,11 @@ export function playEnding(h: EndHost, s: SaveData, done: () => void) {
   css();
   const P = new Vector3(PLAZA.x, 0, PLAZA.z), me = h.player;
   const old = { pos: me.root.position.clone(), rot: me.root.rotation.y };
-  me.root.position.set(P.x, me.root.position.y, P.z); me.root.rotation.y = Math.PI;
+  me.root.position.set(P.x, me.root.position.y, P.z); me.root.rotation.y = 0;
   const { list, restore } = h.cast(CAST);
-  // Kreis um dich, alle schauen zu dir
+  // Halbkreis um dich (vorn bleibt frei für die Kamera), alle schauen zu dir
   list.forEach((c, i) => {
-    const a = (i / Math.max(1, list.length)) * Math.PI * 2 + .3, r = 3.2 + (i % 2) * .9;
+    const a = Math.PI * .4 + (i / Math.max(1, list.length - 1)) * Math.PI * 1.2, r = 3 + (i % 2) * 1.1;
     c.a.root.position.set(P.x + Math.sin(a) * r, c.a.root.position.y, P.z + Math.cos(a) * r);
     c.a.root.rotation.y = Math.atan2(P.x - c.a.root.position.x, P.z - c.a.root.position.z);
     c.a.play('idle');
@@ -159,7 +160,7 @@ export function playEnding(h: EndHost, s: SaveData, done: () => void) {
     const last = T; T += dt; box.dataset.t = T.toFixed(1);
     if (h.input().skip) { if (phase === 'scene') toRoll(); else finish(); return; }
     // Ablauf
-    cue(1.5, last, () => h.fireworks(P.x, P.z - 20, 75));
+    cue(1.5, last, () => h.fireworks(P.x, P.z - 28, 75));
     cue(6, last, () => list.forEach((c, i) => c.a.play(DANCES[i % DANCES.length], .5, .9 + (i % 3) * .08)));
     cue(8, last, () => me.play('dance2', .5));
     cue(24, last, () => { me.play('cheer', .4); sfx('glass'); });
@@ -180,19 +181,19 @@ export function playEnding(h: EndHost, s: SaveData, done: () => void) {
       cam.position.set(P.x + lerp(34, 9, k), lerp(32, 4.5, k), P.z + lerp(-30, -9, k));
       aim.set(P.x, lerp(6, 1.4, k), P.z);
     } else if (T < 22) {
-      const a = .8 + (T - 8) * .22, r = lerp(9, 7, (T - 8) / 14);
-      cam.position.set(P.x + Math.sin(a) * r, 2.6, P.z + Math.cos(a) * r); aim.set(P.x, 1.3, P.z);
+      const a = -1.3 + (T - 8) * .19, r = lerp(6.5, 5.5, (T - 8) / 14);
+      cam.position.set(P.x + Math.sin(a) * r, 3, P.z + Math.cos(a) * r); aim.set(P.x, 1.2, P.z);
     } else if (T < 32) {
-      const k = ease((T - 22) / 10), yaw = me.root.rotation.y + Math.PI;   // vor dir, langsam näher
+      const k = ease((T - 22) / 10), yaw = me.root.rotation.y;   // vor dir, langsam näher
       const d = lerp(4.2, 1.9, k);
-      cam.position.set(P.x + Math.sin(yaw) * d + Math.cos(yaw) * .5, head + lerp(.4, .05, k), P.z + Math.cos(yaw) * d - Math.sin(yaw) * .5);
+      cam.position.set(P.x + Math.sin(yaw) * d - Math.cos(yaw) * .7, head + lerp(.4, .05, k), P.z + Math.cos(yaw) * d + Math.sin(yaw) * .7);
       aim.set(P.x, head - .05, P.z);
     } else if (phase === 'scene') {
       const k = ease(Math.min(1, (T - 32) / 6));
-      cam.position.set(P.x + lerp(1.5, 6, k), lerp(head, 3, k), P.z + lerp(1.5, 12, k)); aim.set(P.x, lerp(head, 22, k), P.z - lerp(0, 20, k));
+      cam.position.set(P.x + lerp(.5, 2, k), lerp(head, 12, k), P.z + lerp(1.9, 6, k)); aim.set(P.x, lerp(head, 22, k), P.z - lerp(0, 20, k));
     } else {
       const a = (T - ROLL_AT) * .05;
-      cam.position.set(P.x + Math.sin(a) * 18, 9, P.z + 6 + Math.cos(a) * 18); aim.set(P.x, 12, P.z - 14);
+      cam.position.set(P.x + Math.sin(a) * 8, 14, P.z + Math.cos(a) * 8); aim.set(P.x, 16, P.z - 30);
     }
     cam.setTarget(aim);
     // Abspann rollt von unten nach oben

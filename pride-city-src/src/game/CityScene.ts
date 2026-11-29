@@ -138,7 +138,7 @@ export class CityScene implements GameScene {
         },
         fireworks: (x, z, sec) => this.fw.show(x, z, sec, true, 26),
         stopFireworks: () => this.fw.stop(),
-        ui: (on) => { g.hud.show(on); g.touch.show(on); if (!on) g.hud.prompt(null); },
+        ui: (on) => { g.hud.show(on); g.touch.show(on); if (!on) { g.hud.prompt(null); this.stickerMeshes.forEach((m) => m.setEnabled(false)); } else this.refreshStickers(); },
         input: () => { const i = g.engine.input, k = i.pressed('back') || i.pressed('menu'); if (k) { i.consume('back'); i.consume('menu'); } return { skip: k }; },
       }, s, () => {
         this.photo = false; this.snapCam();
@@ -1467,7 +1467,7 @@ export class CityScene implements GameScene {
     }
     // Lichtsäule: laufender Auftrag hat Vorrang (gelb), sonst das Story-Ziel (pink)
     const gm = mk.find((m) => m.id === 'gig' || m.id === 'kerb');
-    this.goalBeam((gm || mk.find((m) => m.id === 'g'))?.pos as Vector3 | undefined, t, gm ? 0xffd23b : 0xff3fb0);
+    this.goalBeam(this.cine ? undefined : (gm || mk.find((m) => m.id === 'g'))?.pos as Vector3 | undefined, t, gm ? 0xffd23b : 0xff3fb0);
     if (!busy) this.gigTick(dt);
     if (!busy) this.combat.update(dt, t);
     if (!this.gig && (this.brawl.fighting || this.brawl.chasing)) this.brawl.clear();
