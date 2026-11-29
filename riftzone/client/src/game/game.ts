@@ -953,7 +953,8 @@ export class Game {
     // Touch-Kontext
     if (this.isTouch && self) {
       this.touch.setContext({
-        interact: interact ? interact.replace(/^.*?: /, '') : null,
+        // Knopf nennt die Handlung (vorher stand beim Fahrzeug nur „Rift-Buggy“ da und sah nicht wie ein Knopf zum Einsteigen aus)
+        interact: interact ? (interact.startsWith('Einsteigen') ? '🚗 Einsteigen' : interact.startsWith('Aussteigen') ? '🚗 Aussteigen' : interact) : null,
         building: self.build,
         buildEnabled: !!s.config?.build,
         falling: mode === Mode.Freefall || mode === Mode.Glide,
