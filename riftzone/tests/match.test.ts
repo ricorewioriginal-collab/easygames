@@ -400,3 +400,24 @@ test('Wiedereinstieg: Teamkamerad holt den Riftsplitter, Ausgeschiedener kehrt p
   assert.ok(Math.hypot(me.body.x - mate.body.x, me.body.z - mate.body.z) < 12);
   assert.equal(me.slots[1]!.id, 0);
 });
+
+test('Dach: liegt auf Wandhöhe über der eigenen Zelle, steigt in Blickrichtung, wird von Wänden gehalten', () => {
+  const w = new World(flatTerrain(10));
+  // Spieler mitten in Zelle (25|25), Blick -z (yaw 0)
+  const roof = computePlacement(3, 102, 10, 102, 0, 0);
+  assert.equal(roof.kind, 14);
+  assert.equal(roof.x, 102);
+  assert.equal(roof.z, 102);
+  assert.ok(Math.abs(roof.y - roof.hy - 14) < 1e-6, `Unterkante ${roof.y - roof.hy}`);
+  const wall = makeBuilt(computePlacement(0, 102, 10, 102, 0, 0), Mat.Wood, 0);
+  w.add(wall);
+  const r = makeBuilt(roof, Mat.Wood, 0);
+  w.add(r);
+  assert.deepEqual(findUnsupported(w, 100, 100), []);
+  // Oberfläche: Süden (+z) niedrig, Norden (-z) hoch
+  const lo = w.groundAt(102, 103.8, 0.3, 20).h,
+    hi = w.groundAt(102, 100.2, 0.3, 20).h;
+  assert.ok(hi > lo + 1.5, `Schräge fehlt (${lo} → ${hi})`);
+  w.remove(wall.id);
+  assert.deepEqual(findUnsupported(w, 100, 100), [r.id]);
+});

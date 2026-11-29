@@ -7,9 +7,12 @@ export const enum BuildPiece {
   Wall = 0,
   Floor = 1,
   Ramp = 2,
+  Roof = 3,
 }
-export const BUILD_NAMES = ['Wand', 'Boden', 'Rampe'] as const;
-export const BUILD_KINDS = [Kind.BWall, Kind.BFloor, Kind.BRamp] as const;
+export const BUILD_NAMES = ['Wand', 'Boden', 'Rampe', 'Dach'] as const;
+export const BUILD_KINDS = [Kind.BWall, Kind.BFloor, Kind.BRamp, Kind.BRoof] as const;
+/** Dach: flache Schräge über der eigenen Zelle (2 m Anstieg auf 4 m) */
+export const ROOF_H = 2;
 
 export interface Placement {
   kind: Kind;
@@ -71,6 +74,19 @@ export function computePlacement(piece: BuildPiece, px: number, feetY: number, p
       cz += DZ[dir]!;
     }
     return { kind: Kind.BFloor, x: cx * GRID + GRID / 2, y: y - 0.15, z: cz * GRID + GRID / 2, hx: GRID / 2, hy: 0.15, hz: GRID / 2, dir: 0, key: `f${cx}|${y}|${cz}` };
+  }
+  if (piece === BuildPiece.Roof) {
+    // Dach: über der eigenen Zelle auf Wandhöhe (Blick nach oben: eine Etage höher, nach unten: vor einem auf Fußhöhe)
+    let cx = pcx,
+      cz = pcz,
+      y = level + WALL_H;
+    if (lookUp) y += WALL_H;
+    else if (lookDown) {
+      cx += DX[dir]!;
+      cz += DZ[dir]!;
+      y = level;
+    }
+    return { kind: Kind.BRoof, x: cx * GRID + GRID / 2, y: y + ROOF_H / 2, z: cz * GRID + GRID / 2, hx: GRID / 2, hy: ROOF_H / 2, hz: GRID / 2, dir, key: `o${cx}|${y}|${cz}` };
   }
   // Rampe: Zelle, in der der Punkt 2,2 m vor den Füßen liegt
   const ax = px + DX[dir]! * 2.2,
