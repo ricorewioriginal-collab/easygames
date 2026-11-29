@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { BUILD_COST, BUS_HEIGHT, DT, MAP_SIZE, PLAYER_HEIGHT, TICK_RATE, WATER_LEVEL } from '../../../shared/src/constants';
 import { computePlacement } from '../../../shared/src/building';
 import { GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
-import { NO_SHOOTER, Sfx, type MatchEvent } from '../../../shared/src/match';
+import { NO_SHOOTER, SUPPLY_DROP, SUPPLY_STYLE, Sfx, type MatchEvent } from '../../../shared/src/match';
 import { clamp, lerp } from '../../../shared/src/math';
 import { bodyHeight } from '../../../shared/src/movement';
 import { Kind } from '../../../shared/src/pieces';
@@ -22,7 +22,7 @@ import { LocalTransport } from '../net/local';
 import type { Transport } from '../net/transport';
 import { ThirdPersonCamera } from '../render/camera';
 import { CharacterRig, CrowdLod, type CharState } from '../render/characters';
-import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBolt, makeBuggy, makeGrenade, makeRocket, makeShell } from '../render/fx';
+import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBolt, makeBuggy, makeGrenade, makeRocket, makeShell, makeSupply } from '../render/fx';
 import type { QualityProfile } from '../render/quality';
 import type { Renderer3D } from '../render/renderer';
 import { Sky } from '../render/sky';
@@ -818,14 +818,19 @@ export class Game {
       let o = this.projectiles.get(p.id);
       if (!o) {
         const pm = WEAPONS[p.weapon]?.model;
-        o = p.weapon === GRENADE_ID ? makeGrenade() : pm === 'crossbow' ? makeBolt() : pm === 'gl' ? makeShell() : makeRocket();
+        if (p.weapon === SUPPLY_DROP) {
+          toast('📦 Versorgungskiste im Anflug!', 3500);
+          audio.play('chest', null, 0.6);
+        }
+        o = p.weapon === SUPPLY_DROP ? makeSupply() : p.weapon === GRENADE_ID ? makeGrenade() : pm === 'crossbow' ? makeBolt() : pm === 'gl' ? makeShell() : makeRocket();
         this.scene.add(o);
         this.projectiles.set(p.id, o);
         o.position.set(p.x, p.y, p.z);
       }
       const prev = o.position.clone();
       o.position.lerp(new THREE.Vector3(p.x, p.y, p.z), 0.5);
-      if (p.weapon !== GRENADE_ID) {
+      if (p.weapon === SUPPLY_DROP) o.rotation.y += 0.004;
+      else if (p.weapon !== GRENADE_ID) {
         o.lookAt(prev);
         const pm = WEAPONS[p.weapon]?.model;
         if (pm === 'gl') this.particles.emit(o.position.x, o.position.y, o.position.z, 1, 0x9a9488, 0.6, 0.5, 0.22, -0.5);
@@ -952,6 +957,20 @@ export class Game {
       const y = getTerrain().height(this.marker.x, this.marker.z) + 3;
       const sc = this.project(this.marker.x, y, this.marker.z);
       if (sc) tags.push({ x: sc[0], y: sc[1], text: `▼ ${Math.round(Math.hypot(this.marker.x - cx, this.marker.z - cz))} m`, cls: 'marker' });
+    }
+    // Versorgungskisten: fallend und gelandet (noch zu)
+    for (const p of frame.projectiles) {
+      if (p.weapon !== SUPPLY_DROP) continue;
+      const sc = this.project(p.x, p.y + 6, p.z);
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: `📦 Versorgung · ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: 'marker' });
+    }
+    const wld = s.world;
+    if (wld) {
+      for (const p of wld.pieces) {
+        if (!p || !p.alive || p.kind !== Kind.Chest || p.style !== SUPPLY_STYLE || p.state) continue;
+        const sc = this.project(p.x, p.y + 1.6, p.z);
+        if (sc) tags.push({ x: sc[0], y: sc[1], text: `📦 ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: 'marker' });
+      }
     }
     hud.tags(tags);
     // Touch-Kontext
