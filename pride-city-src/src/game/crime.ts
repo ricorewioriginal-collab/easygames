@@ -2,13 +2,14 @@
    Wer Leute haut, Gleitgel-Fallen legt oder Autos klaut, bekommt Sterne. Die Polizei verfolgt dich,
    bei Festnahme gibt es ein Bußgeld und eine Nacht Papierkram auf der Wache. Abhängen klappt, wenn dich lange niemand sieht. */
 
-export type Law = 'assault' | 'police' | 'slip' | 'indecent' | 'theft' | 'verdacht';
+export type Law = 'assault' | 'police' | 'slip' | 'indecent' | 'theft' | 'verdacht' | 'boom';
 export const LAWS: Record<Law, { name: string; stars: number; fine: number }> = {
   assault: { name: '§ 1 Hauen verboten – auch mit Glitzer', stars: 1, fine: 40 },
   police: { name: '§ 2 Keine Hand (und kein Toy) an die Polizei', stars: 2, fine: 80 },
   slip: { name: '§ 3 Gleitgel gehört nicht auf den Gehweg', stars: 1, fine: 30 },
   indecent: { name: '§ 4 Erregung öffentlichen Ärgernisses', stars: 1, fine: 25 },
   theft: { name: '§ 5 Fremde Autos bleiben fremde Autos', stars: 1, fine: 50 },
+  boom: { name: '§ 6 Autos sprengen ist kein Feuerwerk', stars: 2, fine: 120 },
   /** Akt V: falsche Anzeige des Ordnungsbunds, kein eigenes Vergehen (kein Bußgeld) */
   verdacht: { name: 'Haftbefehl nach falscher Anzeige', stars: 3, fine: 0 },
 };

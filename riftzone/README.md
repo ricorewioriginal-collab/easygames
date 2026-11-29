@@ -30,6 +30,8 @@ Fototexturen für Gelände und Gebäude, PBR-Licht mit Umgebungsreflexen und Wol
 | Baumodus / Wand Boden Rampe   | Q / Z X C, Material V              | ▦ / Wand Boden Rampe Mat                   | rechten Stick drücken   |
 | Karte / Inventar / Emotes     | M / Tab / B                        | ◫ / ☰ / ☺                                  | Select / ↓ / ↑          |
 | Markierung                    | T                                  | auf der Karte tippen                       | Steuerkreuz →           |
+| Heldenfähigkeit               | Z (englische Tastatur: Y)          | runder Heldenknopf                         | LB + RB                 |
+| Held wechseln (Riftecho)      | U                                  | 🌀 oder Inventar                           | ↓ (Inventar) → Held wechseln |
 | Pause                         | Esc                                | II                                         | Start                   |
 
 Alle Tastaturbelegungen lassen sich unter *Einstellungen → Steuerung* ändern.

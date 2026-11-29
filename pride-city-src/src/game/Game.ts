@@ -2,7 +2,7 @@
 import { fans, fanItems, sellFan, camShow } from './fanshop';
 import './furniture';   // maßstäbliche Küche, Bett und Stehlampe für alle Räume
 import { Engine } from '../engine/Engine';
-import { Save } from '../engine/Save';
+import { Save, type SaveData } from '../engine/Save';
 import { trackProgress } from '../engine/Assets';
 import { unlock, music, vol, applyVolume, sfx, nightSounds } from '../engine/Audio';
 import { Loading, Dialog, Menu, el, $, esc, hints, toast, chapterCard, bindInputMode, type Item, type Line } from '../ui/ui';
@@ -72,6 +72,7 @@ import { TANK, tankOf } from './tank';
 import { followers, fmtNum } from './gram';
 import { myRank } from './mogul';
 import { train } from './figur';
+import { ORIS, oriOf, oriLabel, oriArrive, tarekLove, matchPool } from './orient';
 import { PROFILES, profileShots, profile, dateRec, dateQuestions, finishDate, canStay, DATE_STAGE, testDue, HEALTH_INFO, GLOSSARY, feed, post, bond, TEST_EVERY, FILMS, WORKERS, isLateNight, canMeet, encounter, SAFE_DATING } from './social';
 import { DILDOS, EXTRAS, CONDOMS, ownsToy, buyToy, buyCondoms, condomLabel } from './toys';
 import { NEEDS, mood, moodIcon, moodName, change, advance, minutesUntil, track, dailyState, clock, weekday, hour, type Daily } from './life';
@@ -196,6 +197,7 @@ export class Game {
     const s = this.save;
     const items: Item[] = [];
     if (s.hasGame) items.push({ icon: '▶', label: 'Fortsetzen', sub: `${s.data.name} · ${s.data.flags.mode === 'frei' ? 'Freie Welt' : s.data.chapter > 5 ? actLabel(s.data) : 'Kapitel ' + s.data.chapter} · Tag ${s.data.day}`, big: true, fn: () => this.play() });
+    if (s.anySlot) items.push({ icon: '📂', label: 'Spiel laden', sub: 'Einen deiner Speicherplätze', fn: () => this.saveMenu(() => this.title(), false) });
     items.push({ icon: '✨', label: 'Neues Spiel', sub: 'Dein Leben in Rainbow City beginnt', big: !s.hasGame, fn: () => this.newGame() });
     items.push({ icon: '📖', label: 'Story', sub: 'Kapitel und roter Faden', fn: () => this.storyMenu(() => this.title()) });
     items.push({ icon: '🪩', label: 'Minispiele', sub: 'Tanz-Battle, Bar, Drag-Show, Dildo Jump, Toast & mehr in 3D', fn: () => this.minigames(() => this.title()) });
@@ -219,8 +221,7 @@ export class Game {
       const d = this.save.data;
       d.flags.mode = mode;
       if (mode === 'story') { d.flags.tarekIntro = true; if (!importOld) { d.name = 'Rico'; d.pronouns = 'he'; d.body = 'pc_rico'; } }
-      this.closeMenu();
-      this.fade(() => this.creator());
+      this.orientMenu(() => { this.closeMenu(); this.fade(() => this.creator()); }, false);
     };
     let importOld = false;
     if (this.save.hasGame) {
@@ -234,6 +235,24 @@ export class Game {
       return;
     }
     start();
+  }
+
+  /** Sexuelle Orientierung wählen (Spielstart) oder ändern (im Spiel): steuert Dating, Flirts, Sätze und den eigenen Treff (orient.ts) */
+  orientMenu(next: () => void, ingame = true) {
+    const s = this.save.data, cur = oriOf(s);
+    const pick = (id: string) => {
+      const was = s.flags.ori;
+      if (ingame && was && was !== id) s.flags.oriWas = was;
+      s.flags.ori = id; this.save.write(); sfx('ok');
+      const o = oriOf(s)!;
+      if (ingame && was !== id) { toast(`${o.icon} ${o.label}. Gefühle dürfen sich ändern. ${o.treff.who} meldet sich bald bei dir.`); this.city.refreshHud(); }
+      next();
+    };
+    this.openMenu(`<div class="col"><div class="panel"><h3>${ingame ? '🏳️‍🌈 Wen liebst du?' : '🏳️‍🌈 Wen liebst du in Rainbow City?'}</h3><p>${ingame ? `Jetzt: <b>${oriLabel(s)}</b>. Orientierung darf sich im Leben ändern, und hier jederzeit.` : 'Deine Orientierung bestimmt, wen du in Rainbow Match triffst, wen du anflirtest und welche Leute dich zu ihrem Treff einladen.'} ${s.flags.mode === 'story' || s.flags.tarekIntro ? 'Tarek bleibt in jedem Fall an deiner Seite: als Partner oder als bester Freund.' : ''} Du kannst es jederzeit im Pause-Menü ändern.</p><div class="slot"></div></div></div>`, [
+      ...ORIS.map((o) => ({ icon: o.icon, label: o.label + (cur?.id === o.id ? ' ✓' : ''), sub: o.text, big: cur?.id === o.id, fn: () => pick(o.id) })),
+      ...(ingame ? [{ icon: '←', label: 'Zurück', fn: next }] : []),
+    ], ingame ? next : null);
+    hints([['dpad', 'Wählen'], ['a', 'Bestätigen']]);
   }
 
   creator(fromGame = false) {
@@ -267,7 +286,8 @@ export class Game {
         chapterCard(`Kapitel ${ch.n}`, ch.title, ch.text).then(() => {
           this.dialog.say([
             { who: 'Du', color: '#444', text: 'Rainbow City. Endlich. Die Tram ist weg, der Koffer ist schwer – und überall wehen Flaggen.' },
-            ...(s.flags.tarekIntro ? [{ who: 'Du', color: '#444', text: 'Eigentlich wollten Tarek und ich heute zusammen ankommen. Neue Stadt, offene Beziehung, ein Balkon. Stattdessen hat er gestern Nacht angerufen: aus der Polizeiwache.' },
+            ...(oriArrive(s) ? [{ who: 'Du', color: '#444', text: oriArrive(s)! }] : []),
+            ...(s.flags.tarekIntro ? [{ who: 'Du', color: '#444', text: tarekLove(s) ? 'Eigentlich wollten Tarek und ich heute zusammen ankommen. Neue Stadt, offene Beziehung, ein Balkon. Stattdessen hat er gestern Nacht angerufen: aus der Polizeiwache.' : 'Eigentlich wollten Tarek und ich heute zusammen ankommen. Bester Freund, gemeinsame WG, ein Balkon. Stattdessen hat er gestern Nacht angerufen: aus der Polizeiwache.' },
               { who: 'Du', color: '#444', text: 'Erst mal ankommen. Dann hole ich ihn da raus. Schritt für Schritt.' }] : []),
             { who: 'Du', color: '#444', text: 'Mo wollte vor ihrem Café warten. Das Kaffeeklatsch liegt die Hauptstraße runter, am Platz.' },
           ], () => { s.step = 1; this.save.write(); this.city.refreshHud(); });
@@ -836,7 +856,8 @@ export class Game {
   private dating() {
     const s = this.save.data;
     const seen = (id: string) => { const v = s.flags['sw_' + id]; return v === 'y' || v === s.day; };
-    const next = PROFILES.find((p) => !seen(p.id));
+    // nur Profile, die zu deiner Orientierung passen (orient.ts)
+    const next = matchPool(s, PROFILES).find((p) => !seen(p.id));
     if (next?.id !== this.photoFor) { this.photoFor = next?.id || ''; this.photoIdx = 0; }
     const shots = next ? profileShots(next, s.settings.adult) : [];
     // Foto der Figur (wird beim ersten Mal gerendert); Blättern ändert nur Bild, Punkte und Zähler
@@ -1292,11 +1313,34 @@ export class Game {
       { icon: '📱', label: 'Handy', sub: 'Status, Ziele, Karte, Jobs, Kontakte', fn: () => this.phone() },
       { icon: '📖', label: 'Story', sub: 'Kapitel und Entscheidungen', fn: () => this.storyMenu(() => { this.closeMenu(); this.pauseMenu(); }) },
       { icon: '👗', label: 'Kleiderschrank', sub: 'Figur, Outfit und Pronomen', fn: () => this.fade(() => this.creator(true)) },
+      { icon: '🏳️‍🌈', label: 'Orientierung', sub: `${oriLabel(s)} · jederzeit änderbar`, fn: () => this.orientMenu(() => { this.closeMenu(); this.pauseMenu(); }) },
       { icon: '🌐', label: 'Online & Freunde', sub: this.city.friends.net.on ? `Verbunden · ${this.city.friends.list.length} in der Stadt` : 'Freund*innen einladen oder besuchen', fn: () => this.onlineMenu(() => { this.closeMenu(); this.pauseMenu(); }, back) },
       { icon: '⚙️', label: 'Optionen', fn: () => this.options(() => { this.closeMenu(); this.pauseMenu(); }) },
-      { icon: '💾', label: 'Speichern', fn: () => { this.save.write(); toast('Gespeichert.'); } },
+      { icon: '💾', label: 'Speichern & Laden', sub: 'Drei Speicherplätze und Autosave', fn: () => this.saveMenu(() => { this.closeMenu(); this.pauseMenu(); }, true) },
       { icon: '🏠', label: 'Titelbildschirm', sub: 'Speichert automatisch', fn: () => { this.save.write(); this.closeMenu(); this.where = 'city'; this.fade(() => this.title()); } },
     ], back);
+    hints([['dpad', 'Wählen'], ['a', 'Bestätigen'], ['b', 'Zurück']]);
+  }
+
+  /** Speicherplätze wie im Open-World-Krimi: Autosave läuft immer mit, dazu drei feste Plätze zum Sichern und Laden */
+  saveMenu(back: () => void, canSave: boolean) {
+    const sv = this.save, info = (d: SaveData) => `${d.name} · ${d.flags.mode === 'frei' ? 'Freie Welt' : d.chapter > 5 ? actLabel(d) : 'Kapitel ' + d.chapter} · Tag ${d.day} · ${d.money} €`;
+    const when = (t: number) => new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const items: Item[] = [];
+    if (canSave) items.push({ icon: '🔄', label: 'Autosave', sub: `${info(sv.data)} · läuft automatisch mit`, disabled: true });
+    for (let i = 1; i <= Save.SLOTS; i++) {
+      const r = sv.slot(i);
+      items.push({ icon: r ? '💾' : '▫️', label: `Platz ${i}${r ? ' · ' + when(r.at) : ' · leer'}`, sub: r ? info(r.data) : canSave ? 'Hier speichern' : 'Noch nichts gespeichert', disabled: !r && !canSave, fn: () => {
+        const opts: Item[] = [];
+        if (canSave) opts.push({ icon: '💾', label: r ? 'Überschreiben' : 'Hier speichern', fn: () => { if (sv.saveTo(i)) { sfx('coin'); toast(`💾 Gespeichert auf Platz ${i}.`); } else toast('Speichern ging nicht (Speicher voll?).'); this.saveMenu(back, canSave); } });
+        if (r) opts.push({ icon: '📂', label: 'Laden', sub: 'Ungesicherter Fortschritt seit dem letzten Speichern geht verloren', fn: () => { if (sv.loadFrom(i)) { toast('📂 Lade Spielstand …'); setTimeout(() => location.replace(location.pathname + '?play'), 300); } } });
+        if (r) opts.push({ icon: '🗑️', label: 'Löschen', fn: () => { sv.deleteSlot(i); this.saveMenu(back, canSave); } });
+        opts.push({ icon: '←', label: 'Zurück', fn: () => this.saveMenu(back, canSave) });
+        this.openMenu(`<div class="col"><div class="panel"><h3>Platz ${i}</h3><p>${r ? info(r.data) + '<br>gespeichert ' + when(r.at) : 'Leerer Speicherplatz'}</p><div class="slot"></div></div></div>`, opts, () => this.saveMenu(back, canSave));
+      } });
+    }
+    items.push({ icon: '←', label: 'Zurück', fn: back });
+    this.openMenu(`<div class="col"><div class="panel"><h3>💾 Speichern & Laden</h3><p>${canSave ? 'Das Spiel speichert laufend automatisch. Auf den drei Plätzen sicherst du dir zusätzlich Stände, zu denen du jederzeit zurück kannst.' : 'Wähle einen Speicherplatz zum Laden.'}</p><div class="slot"></div></div></div>`, items, back);
     hints([['dpad', 'Wählen'], ['a', 'Bestätigen'], ['b', 'Zurück']]);
   }
 
@@ -1312,7 +1356,9 @@ export class Game {
       pick(f.rex, { friend: 'Freundschaft', dj: 'DJ im Leuchtturm', rival: 'Rivalität' }, 'Rex'),
       f.bar ? 'Eigener Club: Leuchtturm am Hafen' : '',
       pick(f.proof, { press: 'Presse', city: 'Bezirksamt', face: 'direkte Konfrontation' }, 'Beweise gegen Glanz'),
+      f.ori ? `Orientierung: ${oriLabel(s)}` : '',
       pick(f.role, { speech: 'Rede', float: 'Club-Wagen', dance: 'Vortanzen' }, 'Rolle bei der Pride'),
+      f.spielEnde ? `🎬 Spielende erlebt an Tag ${f.spielEnde}` : '',
       f.lfIntro ? `Leuchtfeuer: ${Math.min(lfPart(s), LF_CHAPTERS.length)}/${LF_CHAPTERS.length} Rückblenden · Leuchtkraft ${lfPct(lfGlow(s))} %${f.lfEnd ? ' · Ende „' + lfEnding(lfGlow(s)).title + '“' : ''}` : '',
       f.tarekCall ? `Tarek: ${f.tarekEnd ? 'frei, Fall abgeschlossen' : f.tarekFrei ? 'frei bis zum Prozess' : 'in U-Haft'}${(() => { const w = ways(s); return w.t + w.r ? ` · Ricos Weg ${w.r}× · Tareks Weg ${w.t}×` : ''; })()}${f.tarekOpen === true ? ' · offene Beziehung' : f.tarekOpen === false ? ' · exklusiv' : ''}` : '',
       f.lichtIntro ? `Ich bin das Licht: ${Math.min(lichtPart(s), LICHT_CHAPTERS.length)}/${LICHT_CHAPTERS.length} Rückblenden · Licht ${lichtLight(s)}${f.lichtEnd ? ' · Ende „' + lichtEnding(lichtLight(s)).title + '“' : ''}` : '',
@@ -1323,6 +1369,7 @@ export class Game {
       ...ACTS.slice(1).map((a) => { const now = act(s), done = now > a.n, open = now >= a.n; return { icon: done ? '✅' : open ? '⭐' : '🔒', label: `Akt ${ROMAN[a.n - 1]}: ${a.title}`, sub: !open ? (a.n === 5 ? 'Nach Akt IV' : a.n === 4 ? 'Nach der Pride der Inseln' : 'Nach der Pride in Rainbow City') : a.n === 5 ? `${a.text} · ${Math.min(crewStep(s), CREW_STEPS)}/${CREW_STEPS} · Crew ${crewOf(s).length}${done ? ' · Haller gefasst' : ''}` : a.n === 4 ? `${a.text} · ${flutDone(s)}/${FLUT.length} Missionen${done ? ' · Kral festgenommen' : ''}` : a.n === 2 ? `${a.text} · Hochstadt ${sagaDone(s)}/${MISSIONS.length} · Sterling Nights ${nachtDone(s)}/${NACHT.length}${owns(s, 'prisma') ? ' · Club Prisma gehört dir' : ''}` : `${a.text} · ${chain(s).length - islesLeft(s).length}/${chain(s).length} Inseln${done ? ' · gefeiert' : ''}`, disabled: !open }; }),
       ...(f.mode !== 'story' ? [{ icon: '📖', label: f.mode === 'frei' ? 'Story-Modus einschalten' : 'Story-Modus mit Tarek starten', sub: f.mode === 'frei' ? 'Tarek ruft an, Akte und Anrufe laufen ab hier weiter. Dein Fortschritt bleibt.' : 'Neu: Tarek sitzt unschuldig in U-Haft. Er ruft an, du holst ihn raus, ohne Zeitdruck. Dein Fortschritt bleibt.', fn: () => { f.mode = 'story'; this.save.write(); this.city.refreshHud(); toast('📖 Story-Modus an. Halt dein Handy bereit.'); this.storyMenu(back); } }]
         : TAREK_STEPS.map((st) => { const n = tarekDone(s), done = n > st.n, open = !!f.tarekCall && n >= st.n; return { icon: done ? '✅' : open ? '💞' : '🔒', label: `Gitter und Glitzer ${st.n + 1}: ${st.title}`, sub: open || done ? st.text : st.ch > s.chapter ? (st.ch > 5 ? 'Nach der Pride' : `Ab Kapitel ${st.ch}`) : 'Noch nicht freigespielt', disabled: !open && !done }; })),
+      ...(s.flags.spielEnde ? [{ icon: '🎬', label: 'Spielende ansehen', sub: 'Das Fest der Lichter mit Abspann', fn: () => { this.closeMenu(); this.touch.show(true); if (this.where === 'city') this.city.playFinale(true); else toast('Das Spielende läuft draußen in der Stadt.'); } }] : []),
       ...(s.chapter > 5 ? [{ icon: '🏁', label: 'Abspann ansehen', fn: () => this.ending(back) }] : []),
       ...HIST_ORDER.filter((k) => s.flags['hist_' + k]).map((k) => ({ icon: '🏳️‍🌈', label: `Damals · ${HISTORY[k].year}: ${HISTORY[k].title}`, sub: HISTORY[k].text })),
       { icon: '←', label: 'Zurück', fn: back }], back);
@@ -1339,6 +1386,7 @@ export class Game {
       { icon: '🎞️', label: 'Grafik', value: () => q[st.quality + 1], left: () => { st.quality = st.quality <= -1 ? 2 : st.quality - 1; set(); }, right: () => { st.quality = st.quality >= 2 ? -1 : st.quality + 1; set(); } },
       { icon: '🎵', label: 'Musik', value: () => pct(st.music), left: () => { st.music = step(st.music, -.1); set(); }, right: () => { st.music = step(st.music, .1); set(); } },
       { icon: '🔊', label: 'Effekte', value: () => pct(st.sfx), left: () => { st.sfx = step(st.sfx, -.1); set(); }, right: () => { st.sfx = step(st.sfx, .1); set(); } },
+      { icon: '🩸', label: 'Blut', sub: 'Spritzer und Flecken bei Treffern', value: () => (st.blood !== false ? 'An' : 'Aus'), left: () => { st.blood = st.blood === false; set(); }, right: () => { st.blood = st.blood === false; set(); } },
       { icon: '📳', label: 'Vibration', sub: 'Handy und Controller', value: () => (st.vib !== false ? 'An' : 'Aus'), left: () => { st.vib = st.vib === false; set(); }, right: () => { st.vib = st.vib === false; set(); } },
       { icon: '🎥', label: 'Kamera-Tempo', value: () => st.camSpeed.toFixed(1) + '×', left: () => { st.camSpeed = Math.max(.4, +(st.camSpeed - .2).toFixed(1)); set(); }, right: () => { st.camSpeed = Math.min(2.4, +(st.camSpeed + .2).toFixed(1)); set(); } },
       { icon: '↕️', label: 'Kamera umkehren', value: () => (st.invertY ? 'An' : 'Aus'), left: () => { st.invertY = !st.invertY; set(); }, right: () => { st.invertY = !st.invertY; set(); } },

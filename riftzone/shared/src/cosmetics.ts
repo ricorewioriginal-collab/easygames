@@ -37,6 +37,16 @@ export const OUTFITS: readonly OutfitDef[] = [
   { id: 21, name: 'Templer', colors: [0xf2efe6, 0xc0141c, 0xc8a040, 0x5a5d62, 0x2a2b2e], pattern: 'split', level: 24, rarity: 3 },
   { id: 22, name: 'Orkhäuptling', colors: [0x8fcf8a, 0xa0401e, 0xffb02e, 0x6a3a1e, 0x5a3a22], pattern: 'stripes', level: 27, rarity: 4 },
   { id: 23, name: 'Speerwache', colors: [0xc89a5a, 0x2a2a2e, 0xffd23f, 0x3a2a22, 0x8a6a3a], pattern: 'panel', level: 32, rarity: 4 },
+  // Crossover-Helden aus freien Welten (shared/src/heroes.ts), Modelle von Sketchfab (CC BY, riftzone/THIRD_PARTY.md)
+  { id: 24, name: 'Robin Hood', colors: [0x5a6a3a, 0x3a2a1a, 0x6fbf4a, 0x4a3a2a, 0x2a1d12], pattern: 'plain', level: 1, rarity: 3 },
+  { id: 25, name: 'König Artus', colors: [0xb8bcc4, 0x8a1a1a, 0xffd23f, 0x6a6d72, 0x3a3b3e], pattern: 'panel', level: 1, rarity: 3 },
+  { id: 26, name: 'Sherlock Holmes', colors: [0x3a3d42, 0x6a5a4a, 0xc8a070, 0x2a2b2e, 0x1a1a1a], pattern: 'plain', level: 1, rarity: 3 },
+  { id: 27, name: 'Sun Wukong', colors: [0xc89a3a, 0x8a2a1a, 0xffb02e, 0x6a4a2a, 0x3a2a12], pattern: 'chevron', level: 1, rarity: 3 },
+  { id: 28, name: 'Graf Dracula', colors: [0xd8c8c0, 0x5a1a1a, 0xc0141c, 0x3a2a2a, 0x1a1212], pattern: 'split', level: 1, rarity: 3 },
+  { id: 29, name: 'Kopfloser Reiter', colors: [0x1d1d22, 0x3a3a42, 0xff8a3d, 0x14141a, 0x0b0b0f], pattern: 'plain', level: 1, rarity: 3 },
+  { id: 30, name: 'Beowulf', colors: [0x8a6a3a, 0x5a5d62, 0xa8b3bf, 0x4a3a2a, 0x2a2219], pattern: 'stripes', level: 1, rarity: 3 },
+  { id: 31, name: 'Minotaurus', colors: [0x6a3a2a, 0x2a2a2e, 0xa0401e, 0x3a2a22, 0x1a1412], pattern: 'panel', level: 1, rarity: 3 },
+  { id: 32, name: 'Anubis', colors: [0x2a2a2e, 0xd9a84a, 0x3ff2ff, 0xd9c89a, 0x8a6a3a], pattern: 'split', level: 1, rarity: 3 },
 ];
 
 export interface SimpleCos {

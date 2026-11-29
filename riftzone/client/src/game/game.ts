@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { BUILD_COST, BUS_HEIGHT, DT, MAP_SIZE, PLAYER_HEIGHT, TICK_RATE, WATER_LEVEL } from '../../../shared/src/constants';
 import { computePlacement } from '../../../shared/src/building';
-import { GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
-import { NO_SHOOTER, Sfx, type MatchEvent } from '../../../shared/src/match';
+import { DropKind, GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
+import { NO_SHOOTER, SUPPLY_DROP, SUPPLY_STYLE, Sfx, type MatchEvent } from '../../../shared/src/match';
 import { clamp, lerp } from '../../../shared/src/math';
 import { bodyHeight } from '../../../shared/src/movement';
 import { Kind } from '../../../shared/src/pieces';
@@ -11,6 +11,8 @@ import { PF, type Frame, type NetPlayer } from '../../../shared/src/protocol';
 import { getTerrain } from '../../../shared/src/terrain';
 import { Act, Btn, Mode, Phase, packAct, type PlacementResult, type PlayerInput } from '../../../shared/src/types';
 import { EMOTES, OUTFITS, VICTORY_POSES } from '../../../shared/src/cosmetics';
+import { Ability, HEROES, heroOutfit } from '../../../shared/src/heroes';
+import type { Cosmetics } from '../../../shared/src/types';
 import { audio, type SoundName } from '../audio/audio';
 import { h, isTouchDevice } from '../core/dom';
 import { profile } from '../core/profile';
@@ -22,7 +24,7 @@ import { LocalTransport } from '../net/local';
 import type { Transport } from '../net/transport';
 import { ThirdPersonCamera } from '../render/camera';
 import { CharacterRig, CrowdLod, type CharState } from '../render/characters';
-import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBolt, makeBuggy, makeGrenade, makeRocket, makeShell } from '../render/fx';
+import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBolt, makeBuggy, makeGrenade, makeRocket, makeShell, makeSupply } from '../render/fx';
 import type { QualityProfile } from '../render/quality';
 import type { Renderer3D } from '../render/renderer';
 import { Sky } from '../render/sky';
@@ -34,7 +36,8 @@ import { DecorView } from '../render/decor';
 import { Vegetation } from '../render/vegetation';
 import { Hud, type MateInfo } from '../ui/hud';
 import { renderMapImage } from '../ui/mapimage';
-import { EmoteWheel, InventoryView, MapView, pauseMenu, toast } from '../ui/overlays';
+import { EmoteWheel, HeroPicker, InventoryView, MapView, pauseMenu, toast } from '../ui/overlays';
+import { HeroHud } from '../ui/herohud';
 import { Session } from './session';
 
 export interface GameOptions {
@@ -56,6 +59,7 @@ interface RemoteView {
   speed: number;
   stepT: number;
   lastSeen: number;
+  hero?: number;
 }
 
 const SFX_MAP: Partial<Record<number, SoundName>> = {
@@ -92,6 +96,8 @@ export class Game {
   private hud: Hud | null = null;
   private mapView: MapView | null = null;
   private readonly inv = new InventoryView();
+  private readonly heroes = new HeroPicker();
+  private readonly heroHud = new HeroHud();
   private readonly wheel = new EmoteWheel();
   private terrainView: TerrainView | null = null;
   private structures: StructureView | null = null;
@@ -107,6 +113,7 @@ export class Game {
   private readonly crowd = new CrowdLod();
   private readonly remotes = new Map<number, RemoteView>();
   private selfRig: CharacterRig | null = null;
+  private selfHero = -1;
   private readonly vehicles = new Map<number, THREE.Group>();
   private readonly projectiles = new Map<number, THREE.Object3D>();
   private readonly ghost: THREE.Mesh;
@@ -176,7 +183,7 @@ export class Game {
     this.input.onPointerLockChange = (locked) => {
       if (!locked && !this.anyOverlay() && !this.ended && !this.isTouch && this.input.lastDevice === 'kb') this.togglePause(true);
     };
-    this.uiRoot.append(this.inv.root, this.wheel.root);
+    this.uiRoot.append(this.inv.root, this.wheel.root, this.heroes.root, this.heroHud.root);
     this.touch.show(false);
     this.wireOverlays();
     this.R.onQuality = (p) => this.applyQuality(p);
@@ -192,6 +199,12 @@ export class Game {
     this.inv.onDropAmmo = (a) => this.pendingActs.push(packAct(Act.DropAmmo, a));
     this.inv.onSelect = (s) => {
       this.pendingActs.push(packAct(Act.Slot, s));
+      this.closeOverlays();
+    };
+    this.inv.onHero = () => this.toggleOverlay('hero');
+    this.heroes.onClose = () => this.closeOverlays();
+    this.heroes.onPick = (id) => {
+      this.pendingActs.push(packAct(Act.HeroSwap, id));
       this.closeOverlays();
     };
     this.wheel.onPick = (id) => {
@@ -322,6 +335,7 @@ export class Game {
         else if (sh.a === 'inventory') this.toggleOverlay('inv');
         else if (sh.a === 'emote') this.toggleOverlay('emote');
         else if (sh.a === 'marker') this.placeMarker();
+        else if (sh.a === 'hero') this.toggleOverlay('hero');
         continue;
       }
       if (this.anyOverlay() || this.paused || !s) continue;
@@ -349,7 +363,11 @@ export class Game {
           if (this.session.config?.build) this.pendingActs.push(packAct(Act.BuildPiece, sh.n));
           break;
         case 'reload':
-          this.pendingActs.push(packAct(Act.Reload));
+          // im Baumodus bearbeitet dieselbe Taste das Bauteil im Fadenkreuz (Tür, Fenster, Loch, Rampe drehen)
+          this.pendingActs.push(packAct(s.build ? Act.Edit : Act.Reload));
+          break;
+        case 'edit':
+          this.pendingActs.push(packAct(Act.Edit));
           break;
         case 'interact':
           this.pendingActs.push(packAct(Act.InteractPress));
@@ -362,6 +380,9 @@ export class Game {
           break;
         case 'emote':
           this.pendingActs.push(packAct(Act.Emote, sh.n));
+          break;
+        case 'ability':
+          this.pendingActs.push(packAct(Act.Ability));
           break;
       }
     }
@@ -576,6 +597,7 @@ export class Game {
     // HUD
     this.updateHud(dt, frame, cx, cz);
     this.inv.render(self);
+    this.heroes.render(self);
     if (this.mapView?.open) {
       this.mapView.draw({
         x: cx,
@@ -637,9 +659,15 @@ export class Game {
       const full = rigs < maxRigs && d < 140;
       if (full) {
         rigs++;
+        // Heldenwechsel (Riftecho): Figur neu aufbauen
+        if (v.rig && v.hero !== p.hero) {
+          v.rig.dispose();
+          v.rig = null;
+        }
         if (!v.rig) {
           const ros = s.roster.get(p.id);
-          v.rig = new CharacterRig(ros?.cos ?? { outfit: 0, hat: 0, back: 0, glider: 0, pickaxe: 0, skin: 2, wrap: 0, victory: 0 });
+          v.rig = new CharacterRig(heroCos(ros?.cos ?? { outfit: 0, hat: 0, back: 0, glider: 0, pickaxe: 0, skin: 2, wrap: 0, victory: 0 }, p.hero));
+          v.hero = p.hero;
           this.scene.add(v.rig.root);
         }
         v.rig.root.visible = true;
@@ -655,7 +683,7 @@ export class Game {
       } else {
         if (v.rig) v.rig.root.visible = false;
         const ros = s.roster.get(p.id);
-        const col = OUTFITS[ros?.cos.outfit ?? 0]?.colors[0] ?? 0x8888ff;
+        const col = OUTFITS[heroOutfit(p.hero, ros?.cos.outfit ?? 0)]?.colors[0] ?? 0x8888ff;
         if (d < this.quality.viewDistance) this.crowd.add(p.x, p.y, p.z, p.h, col, p.mode === Mode.Freefall || p.mode === Mode.Swim);
       }
     }
@@ -668,8 +696,13 @@ export class Game {
     this.crowd.end();
     // Eigene Figur
     if (self && self.alive && self.body.mode !== Mode.Dead && self.body.mode !== Mode.Bus) {
+      if (this.selfRig && this.selfHero !== self.hero) {
+        this.selfRig.dispose();
+        this.selfRig = null;
+      }
       if (!this.selfRig) {
-        this.selfRig = new CharacterRig(s.roster.get(s.selfId)?.cos ?? profile.data.cos);
+        this.selfRig = new CharacterRig(heroCos(s.roster.get(s.selfId)?.cos ?? profile.data.cos, self.hero));
+        this.selfHero = self.hero;
         this.scene.add(this.selfRig.root);
       }
       this.selfRig.root.visible = true;
@@ -814,14 +847,19 @@ export class Game {
       let o = this.projectiles.get(p.id);
       if (!o) {
         const pm = WEAPONS[p.weapon]?.model;
-        o = p.weapon === GRENADE_ID ? makeGrenade() : pm === 'crossbow' ? makeBolt() : pm === 'gl' ? makeShell() : makeRocket();
+        if (p.weapon === SUPPLY_DROP) {
+          toast('📦 Versorgungskiste im Anflug!', 3500);
+          audio.play('chest', null, 0.6);
+        }
+        o = p.weapon === SUPPLY_DROP ? makeSupply() : p.weapon === GRENADE_ID ? makeGrenade() : pm === 'crossbow' ? makeBolt() : pm === 'gl' ? makeShell() : makeRocket();
         this.scene.add(o);
         this.projectiles.set(p.id, o);
         o.position.set(p.x, p.y, p.z);
       }
       const prev = o.position.clone();
       o.position.lerp(new THREE.Vector3(p.x, p.y, p.z), 0.5);
-      if (p.weapon !== GRENADE_ID) {
+      if (p.weapon === SUPPLY_DROP) o.rotation.y += 0.004;
+      else if (p.weapon !== GRENADE_ID) {
         o.lookAt(prev);
         const pm = WEAPONS[p.weapon]?.model;
         if (pm === 'gl') this.particles.emit(o.position.x, o.position.y, o.position.z, 1, 0x9a9488, 0.6, 0.5, 0.22, -0.5);
@@ -845,13 +883,12 @@ export class Game {
     const pl = computePlacement(s.buildPiece, b.x, b.y, b.z, this.camera.yaw, this.camera.pitch);
     const enough = s.mats[s.buildMat]! >= BUILD_COST || s.mats.some((m) => m >= BUILD_COST);
     (this.ghost.material as THREE.MeshBasicMaterial).color.setHex(enough ? 0x3ff2ff : 0xff4a6a);
-    if (pl.kind === Kind.BRamp) {
-      const even = (pl.dir & 1) === 0;
-      this.ghost.scale.set(even ? 4 : 4, 0.25, 4);
+    if (pl.kind === Kind.BRamp || pl.kind === Kind.BRoof) {
+      const rise = pl.hy * 2;
       this.ghost.position.set(pl.x, pl.y, pl.z);
       const ang = [0, -Math.PI / 2, Math.PI, Math.PI / 2][pl.dir]!;
-      this.ghost.rotation.set(0, ang, Math.atan2(4, 4));
-      this.ghost.scale.set(Math.hypot(4, 4), 0.2, 4);
+      this.ghost.rotation.set(0, ang, Math.atan2(rise, 4));
+      this.ghost.scale.set(Math.hypot(rise, 4), 0.2, 4);
     } else {
       this.ghost.rotation.set(0, 0, 0);
       this.ghost.position.set(pl.x, pl.y, pl.z);
@@ -949,11 +986,49 @@ export class Game {
       const sc = this.project(this.marker.x, y, this.marker.z);
       if (sc) tags.push({ x: sc[0], y: sc[1], text: `▼ ${Math.round(Math.hypot(this.marker.x - cx, this.marker.z - cz))} m`, cls: 'marker' });
     }
+    // Versorgungskisten: fallend und gelandet (noch zu)
+    for (const p of frame.projectiles) {
+      if (p.weapon !== SUPPLY_DROP) continue;
+      const sc = this.project(p.x, p.y + 6, p.z);
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: `📦 Versorgung · ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: 'marker' });
+    }
+    // Riftsplitter ausgeschiedener Teammitglieder
+    for (const it of s.items.values()) {
+      if (it.kind !== DropKind.Card || it.item === s.selfId || s.roster.get(it.item)?.team !== s.team) continue;
+      const sc = this.project(it.x, it.y + 1.6, it.z);
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: `💠 ${s.name(it.item)} · ${Math.round(Math.hypot(it.x - cx, it.z - cz))} m`, cls: 'marker' });
+    }
+    const wld = s.world;
+    if (wld) {
+      for (const p of wld.pieces) {
+        if (!p || !p.alive || p.kind !== Kind.Chest || p.style !== SUPPLY_STYLE || p.state) continue;
+        const sc = this.project(p.x, p.y + 1.6, p.z);
+        if (sc) tags.push({ x: sc[0], y: sc[1], text: `📦 ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: 'marker' });
+      }
+    }
+    // Deduktion (Sherlock Holmes): Gegner im Umkreis durch Wände
+    if (self && self.abilT > 0 && HEROES[self.hero]?.ability === Ability.Deduction) {
+      for (const p of frame.players) {
+        if (p.flags & PF.Team || p.mode === Mode.Dead || p.mode === Mode.Bus) continue;
+        const r = s.remote(p.id);
+        if (!r) continue;
+        const d = Math.hypot(r.x - cx, r.z - cz);
+        if (d > 80) continue;
+        const sc = this.project(r.x, r.y + r.h + 0.4, r.z);
+        if (sc) tags.push({ x: sc[0], y: sc[1], text: `🔍 ${Math.round(d)} m`, cls: 'marker reveal' });
+      }
+    }
     hud.tags(tags);
+    this.heroHud.update(self, this.isTouch, this.pad.connected);
+    if (this.isTouch && self) {
+      const hd = HEROES[self.hero] ?? HEROES[0]!;
+      this.touch.setAbility(hd.icon, '#' + hd.color.toString(16).padStart(6, '0'), self.abilCd > 0 ? 1 - self.abilCd / hd.cd : 1);
+    }
     // Touch-Kontext
     if (this.isTouch && self) {
       this.touch.setContext({
-        interact: interact ? interact.replace(/^.*?: /, '') : null,
+        // Knopf nennt die Handlung (vorher stand beim Fahrzeug nur „Rift-Buggy“ da und sah nicht wie ein Knopf zum Einsteigen aus)
+        interact: interact ? (interact.startsWith('Einsteigen') ? '🚗 Einsteigen' : interact.startsWith('Aussteigen') ? '🚗 Aussteigen' : interact) : null,
         building: self.build,
         buildEnabled: !!s.config?.build,
         falling: mode === Mode.Freefall || mode === Mode.Glide,
@@ -1087,6 +1162,10 @@ export class Game {
         case 'elim':
           if (e.pid === me) this.onEliminated(e.place, e.killer);
           break;
+        case 'card':
+          this.hud?.feed(`${s.name(e.by)} hat den Riftsplitter von ${s.name(e.pid)} geholt`, e.pid === me || e.by === me);
+          if (e.pid === me) this.hud?.big('Splitter geborgen!', 'Du kehrst gleich zurück', 3);
+          break;
         case 'revived':
           this.hud?.feed(`${s.name(e.by)} hat ${s.name(e.pid)} wiederbelebt`, e.pid === me || e.by === me);
           if (e.pid === me) this.hud?.big('Wiederbelebt!', '', 2);
@@ -1109,6 +1188,20 @@ export class Game {
         case 'emote':
           if (e.pid === me) this.selfEmote = e.id;
           break;
+        case 'ability':
+          this.onAbility(e);
+          break;
+        case 'hero': {
+          const hd = HEROES[e.hero];
+          if (!hd) break;
+          if (e.pid === me) {
+            this.hud?.big(`${hd.icon} ${hd.name}`, `${hd.world} · ${hd.abilityName}: ${hd.text}`, 3.5);
+            audio.play('levelUp');
+          } else if (s.roster.get(e.pid)?.team === s.team) this.hud?.feed(`${s.name(e.pid)} ist jetzt ${hd.name}`, false);
+          const r = e.pid === me ? s.self?.body : s.remote(e.pid);
+          if (r) this.particles.emit(r.x, r.y + 1, r.z, 26, 0xb64bff, 5, 0.9, 0.18, 2);
+          break;
+        }
         case 'end': {
           const win = e.winnerTeam === s.team;
           this.hud?.big(win ? 'SIEG IN DER RIFTZONE!' : 'Match beendet', win ? 'Du hast als Letzte·r überlebt' : `Gewonnen hat ${this.teamName(e.winnerTeam)}`, 6);
@@ -1126,6 +1219,39 @@ export class Game {
     }
   }
 
+  /** Sichtbare und hörbare Rückmeldung einer Heldenfähigkeit */
+  private onAbility(e: Extract<MatchEvent, { t: 'ability' }>): void {
+    const s = this.session;
+    const me = e.pid === s.selfId;
+    const hd = HEROES.find((x) => x.ability === e.ab);
+    const col = hd?.color ?? 0x3ff2ff;
+    const P = this.particles;
+    switch (e.ab) {
+      case Ability.HeroStrike:
+        P.emit(e.x, e.y + 0.3, e.z, 40, 0xd8d8e0, 9, 0.6, 0.2, 1);
+        this.flashes.flash(e.x, e.y + 1, e.z, 7, 0xffe2a0, 0.12);
+        audio.play('explosion', [e.x, e.y, e.z], 0.6);
+        if (me) this.camera.shake = Math.max(this.camera.shake, 0.6);
+        break;
+      case Ability.CloudSomersault:
+        P.emit(e.x, e.y + 0.2, e.z, 36, 0xffffff, 6, 1.1, 0.35, -1);
+        audio.play('pad', [e.x, e.y, e.z]);
+        break;
+      case Ability.ArrowLeap:
+        P.emit(e.x, e.y + 0.5, e.z, 18, col, 4, 0.5, 0.12, 2);
+        audio.play('jump', [e.x, e.y, e.z]);
+        break;
+      case Ability.BullCharge:
+        P.emit(e.x, e.y + 0.2, e.z, 24, 0x9a7a5a, 5, 0.7, 0.2, 2);
+        audio.play('land', [e.x, e.y, e.z]);
+        break;
+      default:
+        P.emit(e.x, e.y + 1, e.z, 28, col, 4, 0.9, 0.16, 1);
+        audio.play(e.ab === Ability.RoundTable || e.ab === Ability.RiftShield ? 'shield' : 'heal', [e.x, e.y, e.z]);
+    }
+    if (me && hd) this.hud?.feed(`${hd.icon} ${hd.abilityName}`, true);
+  }
+
   private teamName(team: number): string {
     const names = [...this.session.roster.values()].filter((r) => r.team === team).map((r) => r.name);
     return names.length ? names.join(' & ') : 'niemand';
@@ -1136,7 +1262,7 @@ export class Game {
     const me = s.selfId;
     const victim = s.name(e.victim);
     const killer = e.killer >= 0 ? s.name(e.killer) : '';
-    const wn = e.w === 100 ? 'Spitzhacke' : e.w === 101 ? 'Rift-Buggy' : WEAPONS[e.w]?.short ?? '';
+    const wn = e.w === 100 ? 'Spitzhacke' : e.w === 101 ? 'Rift-Buggy' : e.w === 103 ? HEROES[(e.killer === this.session.selfId ? this.session.self?.hero : this.session.remote(e.killer)?.hero) ?? 0]?.abilityName ?? 'Heldenkraft' : WEAPONS[e.w]?.short ?? '';
     let text: string;
     if (e.knock) text = killer ? `${killer} hat ${victim} niedergeschlagen (${wn})` : `${victim} wurde niedergeschlagen`;
     else if (e.killer >= 0 && e.killer !== e.victim) text = `${killer} hat ${victim} ausgeschaltet${wn ? ` (${wn}${e.head ? ', Kopftreffer' : ''})` : ''}`;
@@ -1146,6 +1272,13 @@ export class Game {
     if (e.killer === me && e.victim !== me) {
       this.hud?.big(e.knock ? `${victim} niedergeschlagen` : `${victim} ausgeschaltet`, '', 2);
       audio.play(e.knock ? 'knock' : 'elim');
+    }
+    // Im Team: Hinweis auf den Riftsplitter (Teamkameraden können ihn holen)
+    if (e.victim === me && !e.knock && (s.config?.teamSize ?? 1) > 1) {
+      setTimeout(() => {
+        const card = [...s.items.values()].some((it) => it.kind === DropKind.Card && it.item === me);
+        if (card && !this.eliminated) this.hud?.big('Ausgeschieden', 'Dein Team kann deinen 💠 Riftsplitter holen', 4);
+      }, 300);
     }
   }
 
@@ -1207,30 +1340,36 @@ export class Game {
   // ---------------- Overlays ----------------
 
   private anyOverlay(): boolean {
-    return !!this.mapView?.open || this.inv.open || this.wheel.open || this.paused;
+    return !!this.mapView?.open || this.inv.open || this.wheel.open || this.heroes.open || this.paused;
   }
 
-  private toggleOverlay(which: 'map' | 'inv' | 'emote'): void {
-    const isOpen = which === 'map' ? !!this.mapView?.open : which === 'inv' ? this.inv.open : this.wheel.open;
-    this.closeOverlays();
+  private toggleOverlay(which: 'map' | 'inv' | 'emote' | 'hero'): void {
+    const isOpen = which === 'map' ? !!this.mapView?.open : which === 'inv' ? this.inv.open : which === 'hero' ? this.heroes.open : this.wheel.open;
+    this.closeOverlays(isOpen);
     if (isOpen) return;
     if (which === 'map') this.mapView?.show(true);
     else if (which === 'inv') this.inv.show(true);
+    else if (which === 'hero') {
+      if (!this.session.self) return;
+      this.heroes.show(true);
+    }
     else this.wheel.show(true, profile.data.emotes);
     if (document.pointerLockElement) document.exitPointerLock();
     this.touch.reset();
   }
 
-  private closeOverlays(): void {
+  /** relock = false: ein anderes Fenster öffnet gleich (z. B. Inventar → Riftecho), Maus nicht wieder einfangen */
+  private closeOverlays(relock = true): void {
     this.mapView?.show(false);
     this.inv.show(false);
+    this.heroes.show(false);
     this.wheel.show(false, []);
     if (this.overlay) {
       this.overlay.remove();
       this.overlay = null;
     }
     if (this.paused) this.togglePause(false);
-    if (!this.isTouch && this.running) this.input.requestLock();
+    if (relock && !this.isTouch && this.running) this.input.requestLock();
   }
 
   private togglePause(on: boolean): void {
@@ -1332,3 +1471,8 @@ export class Game {
 
 }
 
+
+/** Kosmetik mit dem Modell des aktuellen Helden */
+function heroCos(cos: Cosmetics, hero: number): Cosmetics {
+  return { ...cos, outfit: heroOutfit(hero, cos.outfit) };
+}

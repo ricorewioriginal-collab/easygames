@@ -791,7 +791,7 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
     if (!it.alive) continue;
     const d2 = dist2(it.x, it.z, body.x, body.z);
     if (d2 > 50 * 50 || Math.abs(it.y - body.y) > 12) continue;
-    const w = wants(p, it.kind, it.item, it.rarity);
+    const w = it.kind === DropKind.Card ? (m.byId.get(it.item)?.team === p.team && it.item !== p.id ? 6 : 0) : wants(p, it.kind, it.item, it.rarity);
     if (w <= 0 || b.ignore.includes(it.id)) continue;
     const sc = w / (8 + Math.sqrt(d2));
     if (sc > bs) {

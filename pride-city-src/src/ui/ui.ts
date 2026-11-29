@@ -43,6 +43,9 @@ export function bindInputMode(input: Input) {
 export function toast(text: string, ms = 2600) {
   let box = $('#hud .toast');
   if (!box) { box = el('<div class="toast"></div>'); (document.getElementById('hud') || document.body).appendChild(box); }
+  // dieselbe Meldung nicht doppelt stapeln, höchstens drei gleichzeitig (sonst deckt der Stapel das Bild zu)
+  if ([...box.children].some((c) => c.textContent === text)) return;
+  while (box.children.length >= 3) box.firstElementChild!.remove();
   const d = el(`<div>${esc(text)}</div>`); box.appendChild(d);
   setTimeout(() => d.remove(), ms);
 }

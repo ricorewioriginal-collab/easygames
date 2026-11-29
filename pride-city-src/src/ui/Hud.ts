@@ -25,9 +25,9 @@ export class Hud {
   onStation: ((i: number) => void) | null = null;
   private needsEl!: HTMLElement;
   constructor() {
-    this.el = el(`<div id="hud" class="hidden"><div class="speedo"></div><div class="lcol"><div class="goal"></div><div class="needs"></div></div>
-      <div class="rcol"><div class="stats"></div><div class="rrow"><canvas class="radar" width="200" height="200"></canvas><div class="rside"><div class="menuBtn"><button data-k="radio" aria-label="Radiosender wechseln" hidden>📻</button><button data-k="phone" aria-label="Handy">📱</button><button data-k="menu" aria-label="Menü">☰</button></div><button class="weapon" aria-label="Waffe wechseln"></button></div></div></div>
-      <div class="markers pass"></div><div class="prompt"></div><div class="toast"></div><div class="gigbar"></div><div class="banner"></div><div class="rwheel"><div class="ring"></div><div class="mid"><em>Radio</em><b></b><small></small></div></div><button class="nowplay" aria-label="Radiosender wählen"><b></b><span></span></button><div class="wanted"></div></div>`);
+    this.el = el(`<div id="hud" class="hidden"><div class="lcol"><div class="goal"></div><div class="needs"></div><div class="hp" title="Leben"><i></i></div><button class="nowplay" aria-label="Radiosender wählen"><b></b><span></span></button></div>
+      <div class="rcol"><div class="stats"></div><div class="rrow"><canvas class="radar" width="200" height="200"></canvas><div class="rside"><div class="menuBtn"><button data-k="radio" aria-label="Radiosender wechseln" hidden>📻</button><button data-k="phone" aria-label="Handy">📱</button><button data-k="menu" aria-label="Menü">☰</button></div><button class="weapon" aria-label="Waffe wechseln"></button></div></div><div class="speedo"></div><div class="autosave">💾 Autosave</div></div>
+      <div class="markers pass"></div><div class="prompt"></div><div class="toast"></div><div class="gigbar"></div><div class="banner"></div><div class="rwheel"><div class="ring"></div><div class="mid"><em>Radio</em><b></b><small></small></div></div><div class="wanted"></div></div>`);
     document.body.appendChild(this.el);
     this.goalEl = this.el.querySelector('.goal')!; this.statsEl = this.el.querySelector('.stats')!;
     this.promptEl = this.el.querySelector('.prompt')!; this.markersEl = this.el.querySelector('.markers')!;
@@ -127,6 +127,17 @@ export class Hud {
   private bannerT = 0;
   /** Aktuelle Spaßwaffe (null = ausblenden) */
   /** Tacho beim Fahren (Tempo, beim eigenen Wagen auch der Tank) */
+  /** Lebensleiste (0–1); voll wird sie nach ein paar Sekunden ausgeblendet */
+  private hpT = 0;
+  hp(f: number) {
+    const e = this.el.querySelector<HTMLElement>('.hp')!, i = e.firstElementChild as HTMLElement, w = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%';
+    if (i.style.width !== w) i.style.width = w;
+    e.classList.toggle('low', f < .3);
+    clearTimeout(this.hpT); e.classList.add('on');
+    if (f >= .999) this.hpT = window.setTimeout(() => e.classList.remove('on'), 2500);
+  }
+  /** kurzer Hinweis, dass automatisch gespeichert wurde */
+  saved() { const e = this.el.querySelector<HTMLElement>('.autosave')!; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
   speedo(text: string | null, low = false) { const e = this.el.querySelector<HTMLElement>('.speedo')!; e.classList.toggle('on', !!text); e.classList.toggle('low', low); if (text && e.textContent !== text) e.textContent = text; }
   weapon(text: string | null) { const e = this.el.querySelector<HTMLElement>('.weapon')!; e.classList.toggle('on', !!text); if (text && e.textContent !== text) e.textContent = text; }
   private lastWanted = '';
@@ -180,7 +191,7 @@ export class Hud {
   }
   markers(list: Marker[], project?: Project) {
     const seen = new Set<string>();
-    const w = innerWidth, h = innerHeight, zones = list.length ? this.freeZones() : this.zones;
+    const w = innerWidth, h = innerHeight, zones = list.length ? [...this.freeZones()] : this.zones, fixed = zones.length;
     for (const m of list) {
       if (!project) break;
       seen.add(m.id);
@@ -197,13 +208,15 @@ export class Hud {
       if (v.behind) { x = w - x; y = h - 40; }
       // ganz im Bild (auch die Beschriftung) und nie unter Stick, Knöpfen, Hinweis oder den HUD-Spalten
       x = Math.max(ew / 2 + 4, Math.min(w - ew / 2 - 4, x)); y = Math.max(eh + 8, Math.min(h - 8, y));
-      for (let k = 0; k < 4; k++) {
+      for (let k = 0; k < 6; k++) {
         const z = zones.find((q) => x + ew / 2 > q.l && x - ew / 2 < q.r && y > q.t && y - eh < q.b);
         if (!z) break;
-        // nach oben ausweichen, oben (HUD-Spalten) nach unten
-        if (z.b < h / 2) y = z.b + eh + 6; else y = z.t - 8;
+        // nach oben ausweichen, oben (HUD-Spalten) nach unten; andere Marken: darüber stapeln
+        if (zones.indexOf(z) >= fixed) y = z.t - 4; else if (z.b < h / 2) y = z.b + eh + 6; else y = z.t - 8;
       }
       e.style.left = x + 'px'; e.style.top = y + 'px';
+      // gesetzte Marke belegt ihren Platz: die nächste überlappt sie nicht (z. B. zwei Ziele am Bildrand)
+      zones.push({ l: x - ew / 2, r: x + ew / 2, t: y - eh, b: y });
     }
     for (const [id, e] of this.markerEls) if (!seen.has(id)) { e.remove(); this.markerEls.delete(id); }
   }

@@ -659,6 +659,20 @@
         "Regenbogenviertel: kräftige Farben rund um die Pride Plaza.",
         "Passant*innen erzählen oft etwas über ihr Viertel. Beim Wechsel blendet unten ein Ortsschild ein."
       ]
+    },
+    {
+      "t": "Orientierung wählen und ändern",
+      "p": [
+        "Beim neuen Spiel fragt Pride City nach deiner sexuellen Orientierung: schwul, lesbisch, bi, pan, ace, queer/offen oder hetero (Ally). Ändern kannst du sie jederzeit im Pause-Menü unter „🏳️‍🌈 Orientierung“.",
+        "Die Wahl bestimmt, welche Profile dir Rainbow Match zeigt (beide Seiten müssen passen), mit wem du auf der Straße flirten kannst, wie Ace-Nächte enden (Tee und Kuscheln statt Bett), ob Tarek im Story-Modus Partner oder bester Freund ist, und welcher Treff dich einlädt: Chor, Lesbenstammtisch, Bi-Treff, Pan-Picknick, Ace-Spieleabend, queeres Plenum oder Ally-Workshop."
+      ]
+    },
+    {
+      "t": "Das Spielende",
+      "p": [
+        "Nach Akt V (im Story-Modus auch nach „Gitter und Glitzer“) ruft Jules an: Ab 20 Uhr feiert die ganze Stadt auf der Pride Plaza das Fest der Lichter. Dort startet die animierte Abschluss-Szene mit Feuerwerk und allen Freund*innen, danach der Abspann mit deiner Geschichte.",
+        "Danach spielst du frei weiter. Im Story-Menü kannst du das Spielende jederzeit noch einmal ansehen."
+      ]
     }
   ],
   "ratgeber": [
@@ -1152,6 +1166,23 @@
         "2. Mit dem Flitzer durch alle Ringe über dem Hafen fliegen.",
         "3. Alle zum Lichterfest einladen, auch Meerhexe Saga, dann zurück zu Liv: Finale und Lohn."
       ]
+    },
+    {
+      "t": "Finale: Das Fest der Lichter",
+      "steps": [
+        "Schließe Akt V (Haller gefasst) ab, im Story-Modus auch Tareks letzte Etappe.",
+        "Warte auf den Anruf von Jules und geh ab 20 Uhr zur Pride Plaza (Lichtsäule).",
+        "Sprich Jules an und wähle „Bereit“: Szene und Abspann laufen, mit Esc/B überspringbar.",
+        "Danach ist die Geschichte erzählt, die Stadt läuft frei weiter."
+      ]
+    },
+    {
+      "t": "Nebenauftrag: Dein Treff",
+      "steps": [
+        "Ab Kapitel 2 (oder in der freien Welt) ruft eine Person aus der Wahlfamilie an, passend zu deiner Orientierung.",
+        "Geh ab 17 Uhr zum genannten Ort (Regenbogenhaus, Café, One Love Bar, Park oder Plaza).",
+        "Nach dem Treff gibt es Geld, Ruf und eine Karte zur passenden Flagge. Wechselst du die Orientierung, lädt der nächste Treff ein."
+      ]
     }
   ],
   "faq": [
@@ -1210,6 +1241,10 @@
     {
       "q": "Wann wechseln die Live-Events?",
       "a": "Jeden Montag nach dem echten Kalender. Party und Konzert laufen in dieser Woche jeden Spieltag in ihrem Zeitfenster, das Bootsrennen tagsüber. Jeder Termin zahlt einmal pro Woche."
+    },
+    {
+      "q": "Kann ich meine Orientierung später ändern?",
+      "a": "Ja, jederzeit im Pause-Menü unter „Orientierung“. Dein Umfeld reagiert, und der passende Treff lädt dich ein. Bestehende Beziehungen bleiben."
     }
   ]
 }

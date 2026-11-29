@@ -1,7 +1,7 @@
 // Eingaben aus Tastatur/Maus, Touch und Gamepad werden hier zusammengeführt.
 import { settings, type KeyAction } from '../core/settings';
 
-export type UiAction = 'map' | 'inventory' | 'pause' | 'emote' | 'marker' | 'scoreboard';
+export type UiAction = 'map' | 'inventory' | 'pause' | 'emote' | 'marker' | 'scoreboard' | 'hero';
 
 export interface InputState {
   mx: number;
@@ -22,10 +22,12 @@ export type OneShot =
   | { k: 'piece'; n: number }
   | { k: 'reload' }
   | { k: 'interact' }
+  | { k: 'edit' }
   | { k: 'buildMat' }
   | { k: 'drop' }
   | { k: 'ui'; a: UiAction }
-  | { k: 'emote'; n: number };
+  | { k: 'emote'; n: number }
+  | { k: 'ability' };
 
 export class Input {
   readonly state: InputState = { mx: 0, mz: 0, fire: false, aim: false, jump: false, crouch: false, sprint: false, interact: false, dive: false };
@@ -126,6 +128,7 @@ export class Input {
       [K.wall, { k: 'piece', n: 0 }],
       [K.floor, { k: 'piece', n: 1 }],
       [K.ramp, { k: 'piece', n: 2 }],
+      [K.roof, { k: 'piece', n: 3 }],
       [K.reload, { k: 'reload' }],
       [K.interact, { k: 'interact' }],
       [K.buildMat, { k: 'buildMat' }],
@@ -134,6 +137,8 @@ export class Input {
       [K.inventory, { k: 'ui', a: 'inventory' }],
       [K.emote, { k: 'ui', a: 'emote' }],
       [K.marker, { k: 'ui', a: 'marker' }],
+      [K.ability, { k: 'ability' }],
+      [K.hero, { k: 'ui', a: 'hero' }],
     ];
     for (const [code, shot] of map) if (code && code === e.code) this.shots.push(shot);
   };

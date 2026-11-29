@@ -1,12 +1,17 @@
 /* Stadt-Szene (Babylon.js): Rainbow City zum Herumlaufen (Spielmodus) und als Kulisse fürs Titelmenü (Kameraflug,
    tanzende Leute). Alle Menschen sind Rocketbox-Figuren. */
+import { Spektakel } from './spektakel';
+import { CityFx } from './effekte';
+import { newBody, hurt as hurtBody, regen, heal, clinicBill, newWreck, carHit, carState, burnTick, blast, HP_MAX, type Wreck } from './leib';
+import { planRamps, buildRamps, onRamp, scoreJump, doneJumps, RAMP_H, MIN_V, type Ramp } from './sprung';
+import { nearestEdge, NODES } from './traffic';
 import { SZENE } from './szene';
 import { cullAhead } from '../engine/Cull';
 import type { GameScene } from '../engine/Engine';
-import { Vector3, TransformNode, type Mesh, type FreeCamera, type Scene, clamp, dist, col } from '../engine/bjs';
-import { planeZ, cyl, ring, glow, canvasTex, torus } from '../engine/geo';
+import { Vector3, TransformNode, type Material, type AbstractMesh, type Mesh, type FreeCamera, type Scene, clamp, dist, col } from '../engine/bjs';
+import { planeZ, cyl, ring, glow, canvasTex, torus, pbr } from '../engine/geo';
 import { Actor, streetLook, playerLook, WALK_MPS, RUN_MPS, type Look } from './Actor';
-import { World, walkable, isLand } from './World';
+import { World, walkable, isLand, type Car } from './World';
 import type { CarDef } from './vehicles';
 import { history } from './faden';
 import { stranger } from './flirt';
@@ -41,6 +46,7 @@ import { buildRingMobil, buildSilhouettes } from './toys';
 import { PLACE_THEMES, houseTheme } from './interiors';
 import { Weather, SKY, useSeason, isXmas, season } from './weather';
 import { Fireworks, XmasTree } from './feuerwerk';
+import { playEnding } from './ende';
 import { LiveCity } from './live';
 import { buildPad } from './luft';
 import { Trouble } from './trouble';
@@ -114,6 +120,39 @@ export class CityScene implements GameScene {
   photo = false;
   private photoRef: PhotoMode | null = null;
   get photos() { return (this.photoRef ||= new PhotoMode(this.g, this)); }
+  /** Offizielles Spielende (ende.ts): Fest der Lichter auf der Plaza bei Nacht, Abspann, danach frei weiterspielen */
+  playFinale(replay = false) {
+    const g = this.g, s = g.save.data;
+    if (this.cine || this.photo || this.mode !== 'play') return;
+    if (this.drive) { toast('Erst aussteigen, dann feiern.'); return; }
+    g.fade(() => {
+      const h = this.hour(); if (h < 20 && h > 4) g.pass(minutesUntil(s, 21));
+      this.photo = true;
+      playEnding({
+        camera: this.camera, player: this.player,
+        setCine: (fn) => { this.cine = fn; },
+        cast: (ids) => {
+          const list: Array<{ a: Actor; name: string; id: string; color: string }> = [], saved: Array<{ n: Npc; p: Vector3; r: number; talking: boolean }> = [];
+          for (const id of ids) {
+            const n = this.npcs.find((x) => x.def.id === id);
+            if (!n || hidden(s, id) || (n.def.night && this.world.night <= .4)) continue;
+            saved.push({ n, p: n.a.root.position.clone(), r: n.a.root.rotation.y, talking: n.talking }); n.talking = true;
+            list.push({ a: n.a, name: n.def.name, id, color: n.def.color });
+          }
+          return { list, restore: () => saved.forEach((o) => { o.n.a.root.position.copyFrom(o.p); o.n.a.root.rotation.y = o.r; o.n.talking = o.talking; o.n.a.play(o.n.def.anim || 'idle'); }) };
+        },
+        fireworks: (x, z, sec) => this.fw.show(x, z, sec, true, 26),
+        stopFireworks: () => this.fw.stop(),
+        ui: (on) => { g.hud.show(on); g.touch.show(on); if (!on) { g.hud.prompt(null); this.stickerMeshes.forEach((m) => m.setEnabled(false)); } else this.refreshStickers(); },
+        input: () => { const i = g.engine.input, k = i.pressed('back') || i.pressed('menu'); if (k) { i.consume('back'); i.consume('menu'); } return { skip: k }; },
+      }, s, () => {
+        this.photo = false; this.snapCam();
+        if (replay) return;
+        s.flags.spielEnde = s.day; g.save.write(); this.refreshHud();
+        void g.chapterCard('Ende', 'Ein Leben in allen Farben', 'Die Geschichte von Pride City ist erzählt. Die Stadt gehört dir: Jobs, Dates, Clubs, Inseln und deine Crew laufen weiter. Frei weiterspielen!');
+      });
+    });
+  }
   /** Leute im Bild (für Glitzergram): Figuren der Geschichte, Passant*innen, Partyvolk, bis 25 m vor der Kamera */
   peopleInView() {
     const cam = this.camera.position, list: Vector3[] = [];
@@ -180,6 +219,12 @@ export class CityScene implements GameScene {
     this.street = new Street(sc, this.world);
     this.street.onSpeak = (n, laugh) => { const [d, pan] = this.earOf(n.a.root.position); if (laugh) react('laugh', d, pan); else voice(n.a.avatar?.g === 'f' ? 'f' : 'm', d, pan, .96 + ((n.h ?? n.name.length) % 5) * .03); };
     await this.street.build();
+    this.fx = new CityFx(sc, this.world.root, matchMedia('(pointer: coarse)').matches);
+    // Stuntsprünge: Regenbogen-Rampen mit freier Anlauf- und Landebahn, abseits der Fahrspuren
+    { const w = this.world, free = (x: number, z: number) => walkable(x, z) && !w.colliders.some((c) => Math.abs(x - c.x) < c.hx + .6 && Math.abs(z - c.z) < c.hz + .6) && !w.props.some((q) => q.solid && Math.hypot(x - q.x, z - q.z) < q.r + .4);
+      const mids: Array<[number, number, number]> = [];
+      NODES.forEach((A, a) => A.nb.forEach((b, k) => { if (b < a) return; const B = NODES[b], yaw = Math.atan2(B.x - A.x, B.z - A.z) + ((a + k) % 2 ? Math.PI : 0); if (Math.hypot(B.x - A.x, B.z - A.z) > 25) mids.push([(A.x + B.x) / 2, (A.z + B.z) / 2, yaw]); }));
+      this.ramps = planRamps(free, (x, z) => nearestEdge(x, z).d, undefined, undefined, mids); buildRamps(sc, w.root, this.ramps); }
     // Penis-Silhouetten (18+) bzw. Herzen in Park, Himmel, Neon und Graffiti
     this.sil = buildSilhouettes(sc, this.world.root, this.world.low);
     // Welten als echte Inseln vor dem Kai (nahtlos, Isle.ts), je mit einem Flitzer am Brückentor
@@ -341,6 +386,7 @@ export class CityScene implements GameScene {
       enterHome: (after) => g.enterHome(after),
       barShift: (done) => g.barShift(done),
       credits: () => g.ending(),
+      finale: () => this.playFinale(),
       card: (k, t, x) => g.chapterCard(k, t, x).then(() => this.wissenTip(k)),
       roman: (id, game, done) => g.roman(id, game, done),
       mission: (gg) => this.startGig(gg),
@@ -594,10 +640,12 @@ export class CityScene implements GameScene {
       const o = this.drive.o, sx = Math.cos(o.rotation.y), sz = -Math.sin(o.rotation.y);
       if (this.drive.def.fly) {
         if (this.alt > 1.6 && id !== 'force') {
-          if (!walkable(o.position.x, o.position.z)) { toast('🌊 Über dem Wasser geht das nicht: erst zurück über Land fliegen.'); sfx('miss'); return; }
-          this.landing = true; toast('🛬 Landeanflug …'); return;
+          // nicht über Land: zum nächsten Landeplatz gleiten (Kai, Strand, Insel, Straße) statt abzulehnen
+          const spot = walkable(o.position.x, o.position.z) ? null : this.landSpot(o.position.x, o.position.z);
+          if (!walkable(o.position.x, o.position.z) && !spot) { toast('🌊 Hier ist weit und breit kein Land. Flieg Richtung Stadt oder Insel.'); sfx('miss'); return; }
+          this.landTo = spot; this.landing = true; toast(spot ? '🛬 Landeanflug zum nächsten Landeplatz …' : '🛬 Landeanflug …'); return;
         }
-        this.landing = false; this.g.touch.fly(false); o.rotation.x = o.rotation.z = 0;
+        this.landing = false; this.landTo = null; this.g.touch.fly(false); o.rotation.x = o.rotation.z = 0;
         this.alt = 0; o.position.y = .75; o.getChildMeshes().find((m) => m.name === 'flame')?.setEnabled(false); this.player.root.position.y = .1;
         if (!walkable(o.position.x, o.position.z)) { o.position.set(-75, .75, 19); o.rotation.y = 0; }   // über dem Meer verlassen: zurück an den Kai
       }
@@ -611,13 +659,15 @@ export class CityScene implements GameScene {
       if (this.drive.own) { const sv = this.g.save.data; sv.flags.ownX = Math.round(o.position.x * 10) / 10; sv.flags.ownZ = Math.round(o.position.z * 10) / 10; sv.flags.ownYaw = Math.round(o.rotation.y * 100) / 100; }
       if (this.drive.def.toy || rideSeat(this.drive.def) >= 0) { if (this.drive.def.ride !== 'boat') this.player.root.position.y = .1; o.rotation.x = o.rotation.z = 0; }
       o.rotation.x = o.rotation.z = 0; engineHum(null);
-      this.drive.v = 0; this.drive = null; this.parcel = -1; this.g.hud.speedo(null);
+      this.drive.v = 0; this.drive = null; this.jump = null; this.parcel = -1; this.g.hud.speedo(null);
       this.radioOff(); music('city');
       this.player.root.visible = true; this.player.play('idle');
       hints([['move', 'Laufen'], ['a', 'Aktion'], ['atk', 'Angriff'], ['wpn', 'Waffe'], ['cam', 'Kamera'], ['y', 'Menü']]);
       sfx('open');
       return;
     }
+    { const tc = id[0] === 't' ? this.world.cars[+id.slice(1)]?.o : this.street.parked[+id]?.o, w = tc && this.wrecks.get(tc as TransformNode);
+      if (w && carState(w) !== 'ok' && carState(w) !== 'smoke') { toast(w.boom ? '🔥 Das ist nur noch ein Wrack.' : '🔥 Der brennt! Lieber Abstand halten.'); sfx('miss'); return; } }
     if (id[0] === 't') {
       // Auto aus dem Verkehr: freundlich fragen statt rauszerren
       const tc = this.world.cars[+id.slice(1)]; if (!tc) return;
@@ -698,6 +748,185 @@ export class CityScene implements GameScene {
   /** Steiggeschwindigkeit (geglättet) und automatischer Landeanflug */
   private climb = 0;
   private landing = false;
+  /** Landeplatz, den der Flitzer beim Landeanflug ansteuert (wenn er nicht über Land war) */
+  private landTo: [number, number] | null = null;
+  /** Stuntsprung-Rampen und laufender Sprung (Höhe über Boden, Steiggeschwindigkeit, Flugzeit) */
+  ramps: Ramp[] = [];
+  /* ---------- Leben, Schaden, Brand und Explosion ---------- */
+  fx!: CityFx;
+  readonly spektakel = new Spektakel(this);
+  readonly body = newBody();
+  private dead = false;
+  private autoT = 45;
+  /** ausgebranntes Blech (nur echte Kopien, Verkehrs-Instanzen teilen ihr Material) und die ursprünglichen Materialien */
+  private burnt?: Material;
+  private burntOf = new Map<AbstractMesh, Material>();
+  /** kaputte Fahrzeuge (eigenes, geparkte, Verkehr): Schaden, Brand, Wrack-Zeit */
+  private wrecks = new Map<TransformNode, Wreck & { car?: Car; t: number; warned?: boolean }>();
+  /** Treffer an der Hauptfigur (Schubser, Unfall, Explosion); bei 0 K.O. und Neustart in der Klinik */
+  hurt(n: number, big = false) {
+    if (this.dead || this.mode !== 'play' || n <= 0) return;
+    const p = this.player.root.position;
+    if (this.g.save.data.settings.blood !== false) this.fx.blood(new Vector3(p.x, p.y + 1.2, p.z), big || n > 20);
+    if (n > 15) { this.shake = Math.min(.6, n / 60); buzz([30, 20, 30]); }
+    const ko = hurtBody(this.body, n); this.g.hud.hp(this.body.hp / HP_MAX);
+    if (ko) this.die();
+  }
+  /** Belohnung mit Banner (Spektakel, Nebenjobs) */
+  reward(money: number, rep: number, title: string, sub: string) { const s = this.g.save.data; s.money += money; s.rep += rep; sfx('coin'); this.refreshHud(); this.g.hud.banner(title, sub, 'good', 3600); }
+  /** Treffer an einer anderen Figur: Blutspritzer */
+  bleed(at: Vector3, big = false) { if (this.g.save.data.settings.blood !== false) this.fx.blood(new Vector3(at.x, at.y + 1.15, at.z), big); }
+  private die() {
+    this.dead = true;
+    if (this.drive) this.leaveCar();
+    const r = this.player.root; r.rotation.x = -Math.PI / 2; r.position.y = .35; this.player.play('idle');
+    sfx('heart'); buzz([80, 40, 120]); document.body.classList.add('pc-ko');
+    this.g.hud.banner('💔 AUSGEKNOCKT', 'Alles wird schwarz …', 'bad', 3000);
+    setTimeout(() => this.g.fade(() => this.respawn()), 3200);
+  }
+  private respawn() {
+    const s = this.g.save.data, bill = clinicBill(s.money);
+    document.body.classList.remove('pc-ko');
+    s.money -= bill; this.g.pass(180);
+    this.combat.wanted.clear(); this.combat.home();
+    const r = this.player.root; r.rotation.x = 0; r.position.set(-31.6, .1, -10); r.rotation.y = Math.PI / 2;
+    this.cam.yaw = this.cam.tYaw = r.rotation.y + Math.PI; this.snapCam();
+    heal(this.body); this.g.hud.hp(1); this.dead = false; this.player.play('idle');
+    this.g.save.write(); this.refreshHud();
+    this.g.hud.banner('🏥 Klinik Regenbogen', `Wieder auf den Beinen! Drei Stunden später, ${bill} € Rechnung. Die Fahndung ist vergessen.`, 'good', 4600);
+  }
+  private wreckOf(o: TransformNode, car?: Car) { let w = this.wrecks.get(o); if (!w) { w = { ...newWreck(), car, t: 0 }; this.wrecks.set(o, w); } return w; }
+  /** Schaden an einem Fahrzeug (Rauch → Feuer → Explosion) */
+  damageCar(o: TransformNode, n: number, car?: Car) {
+    if (car?.rush) this.spektakel.hit(car);
+    const w = this.wreckOf(o, car), was = carState(w), now = carHit(w, n);
+    if (now === 'fire' && was !== 'fire' && this.drive?.o === o) { sfx('miss'); toast('🔥 Dein Wagen brennt! Raus da, bevor er explodiert!', 3200); }
+    else if (now === 'smoke' && was === 'ok' && this.drive?.o === o) toast('💨 Der Motor qualmt. Noch ein paar Rempler und er fängt Feuer.', 2600);
+  }
+  private wreckTick(dt: number) {
+    const pp = this.player.root.position;
+    for (const [o, w] of this.wrecks) {
+      const p = o.position, st = carState(w);
+      const k = (r: number) => Math.max(1, Math.round(dt * r + Math.random() * .6));
+      if (st === 'smoke') { this.fx.smoke(new Vector3(p.x, p.y + 1, p.z), false, k(10)); continue; }
+      if (st === 'fire') {
+        this.fx.fire(new Vector3(p.x, p.y + .9, p.z), k(45));
+        this.fx.smoke(new Vector3(p.x, p.y + 1.8, p.z), true, k(18));
+        if (burnTick(w, dt)) this.explode(o, w);
+        continue;
+      }
+      if (st === 'boom') {
+        w.t += dt;
+        if (w.t < 14) this.fx.smoke(new Vector3(p.x, .8, p.z), true, Math.random() < dt * 12 ? 2 : 0);
+        if (w.t < 8) this.fx.fire(new Vector3(p.x, .5, p.z), Math.random() < dt * 30 ? 2 : 0);
+        // Verkehr: nach 25 s (außer Sicht) weg und neu eingesetzt; geparkte Wagen nach 45 s repariert
+        if (w.t > (w.car ? 25 : 45) && Math.hypot(p.x - pp.x, p.z - pp.z) > 35) {
+          for (const m of o.getChildMeshes()) { const mt = this.burntOf.get(m); if (mt) { m.material = mt; this.burntOf.delete(m); } }
+          o.rotation.z = 0; o.rotation.x = 0; o.position.y = .1;
+          if (w.car) { w.car.wreck = 0; w.car.o.position.set(0, -40, -500); }
+          this.wrecks.delete(o);
+        }
+      }
+    }
+  }
+  /** Zwischensequenz zur CSD-Parade (einmal je Parade-Tag, wenn du in der Stadt unterwegs bist): Kranfahrt, Straßenblick,
+      Fahrt an den Wagen entlang, Luftbild mit Feuerwerk. Danach stehst du am Straßenrand neben der Parade. Überspringen: A/B. */
+  private paradeCineOn = false;
+  private paradeCine() {
+    const head = () => this.life.parade.head()?.z ?? 0, s = this.g.save.data;
+    s.flags.paradeCine = s.day; this.paradeCineOn = true;
+    if (this.drive) this.leaveCar();
+    const hz0 = head(); this.player.root.position.set(5.6, .1, hz0 - 5); this.player.root.rotation.y = -Math.PI / 2;
+    const bars = document.createElement('div'); bars.className = 'cine';
+    const lines = ['🏳️‍🌈 CSD Rainbow City', 'Liebe ist laut.', 'Wir sind viele. Wir sind bunt.', 'Heute gehört die Straße uns.'];
+    bars.innerHTML = '<i></i><i></i><p></p><button type="button">Überspringen ▶</button>';
+    document.body.appendChild(bars); document.body.classList.add('pc-idle');
+    const p = bars.querySelector('p')!, aim = new Vector3();
+    let t = 0, shot = -1;
+    const end = () => {
+      if (!this.paradeCineOn) return;
+      this.cine = null; this.paradeCineOn = false; bars.remove(); document.body.classList.remove('pc-idle');
+      const hz = head(); this.player.root.position.set(5.6, .1, hz - 4); this.player.root.rotation.y = -Math.PI / 2;
+      this.cam.yaw = this.cam.tYaw = this.player.root.rotation.y + Math.PI; this.snapCam();
+      toast('🏳️‍🌈 Lauf mit (dicht an die Wagen) oder spring mit A auf einen Festwagen!', 4200);
+    };
+    bars.querySelector('button')!.onclick = end;
+    sfx('cheer'); this.fw.show(0, hz0 + 10, 16, false, 18);
+    this.cine = (dt: number) => {
+      t += dt; const hz = head(), inp = this.g.engine.input;
+      if (t > .6 && (inp.pressed('confirm') || inp.pressed('back'))) { end(); return; }
+      const k = Math.min(3, Math.floor(t / 4));
+      if (k !== shot) { shot = k; p.textContent = lines[k]; p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; this.fx.confetti(new Vector3(0, 6, hz + 4 + k * 6), 90); if (k) sfx(k === 3 ? 'applause' : 'cheer'); }
+      const u = t - k * 4, cp = this.camera.position;
+      // Kamera bleibt über der Hauptstraße (x = 0): links und rechts stehen Häuser
+      if (k === 0) { cp.set(3 - u * .5, 16 - u * 2.2, hz - 22 + u * 1.5); aim.set(0, 1.5, hz + 6); }
+      else if (k === 1) { cp.set(2.4, 1, hz - 7 - u * .4); aim.set(0, 2.2, hz + 6); }
+      else if (k === 2) { cp.set(4.2, 2.4, hz + 7 + u * 2.2); aim.set(0, 2, hz + 9.5 + u * 2.2); }
+      else { cp.set(-1.5, 7 + u * 4, hz + 34 + u); aim.set(0, 3, hz + 8); }
+      if (Math.random() < dt * 2.5) this.fx.confetti(new Vector3((Math.random() - .5) * 8, 5, hz + Math.random() * 30), 40);
+      this.camera.setTarget(aim);
+      if (t > 16) end();
+    };
+  }
+  private explode(o: TransformNode, w: Wreck & { car?: Car }) {
+    const p = o.position.clone(), pp = this.player.root.position;
+    if (this.drive?.o === o) { this.leaveCar(); this.hurt(120, true); }
+    this.fx.explode(p); sfx('boom'); setTimeout(() => sfx('crash'), 80);
+    const d = Math.hypot(p.x - pp.x, p.z - pp.z); this.shake = Math.min(1, 14 / Math.max(3, d)); buzz([120, 40, 80]);
+    if (!this.dead) this.hurt(blast(d), true);
+    // ausgebrannt: dunkel (wo das Modell es zulässt), auf dem Dach liegend, Brandfleck darunter
+    const burnt = this.burnt ??= pbr(this.scene, 0x161210, .95, .2);
+    for (const m of o.getChildMeshes()) if (m.getClassName() === 'Mesh' && m.material) { this.burntOf.set(m, m.material); m.material = burnt; }
+    o.rotation.z = Math.PI; o.rotation.x = 0; o.position.y = 1.45; this.fx.scorch(p.x, p.z);
+    if (w.car) { w.car.wreck = 1; w.car.v = 0; }
+    // Druckwelle: Leute fallen um, Autos daneben bekommen etwas ab (Kettenreaktion möglich)
+    for (const n of this.street.people) { const q = n.a.root.position; if (n.a.root.visible && !n.down && Math.hypot(q.x - p.x, q.z - p.z) < 7) this.combat.floor(n.a, n.name, 'Aaah!', p); }
+    for (const t of this.world.cars) { if (t.o === o || t.off) continue; const q = t.o.position, dd = Math.hypot(q.x - p.x, q.z - p.z); if (dd < 7) { this.world.knock(t, (q.x - p.x) / (dd || 1), (q.z - p.z) / (dd || 1), 9); this.damageCar(t.o, 45, t); } }
+    if (this.combat.wanted.stars === 0 && d < 40) this.combat.crime('boom', p);
+    toast('💥 BUMM! Ein Auto ist in die Luft geflogen.', 2600);
+  }
+  private jump: { vy: number; y: number; t: number; r: Ramp } | null = null;
+  /** Auto auf einer Rampe bzw. in der Luft: Höhe über dem Boden; wertet den Sprung bei der Landung */
+  private jumpTick(dt: number, c: { v: number; o: { position: Vector3; rotation: Vector3 } }) {
+    const o = c.o;
+    if (this.jump) {
+      const j = this.jump; j.t += dt; j.vy -= 20 * dt; j.y += j.vy * dt;
+      o.rotation.x = clamp(-j.vy / Math.max(6, Math.abs(c.v)) * .6, -.45, .45);
+      if (j.y > 0) return j.y;
+      this.jump = null; o.rotation.x = 0; this.shake = .35; sfx('crash'); buzz([40, 20, 40]);
+      const sv = this.g.save.data, res = scoreJump(sv, j.r.id, j.t, this.ramps.length);
+      if (res?.first) { sfx('coin'); toast(`🏁 Stuntsprung „${j.r.name}“ geschafft! ${res.n}/${this.ramps.length} · +${res.pay} € · +${res.rep} Ruf`, 4200); if (res.all) toast('🌈 Alle Stuntsprünge! Bonus +500 € und +10 Ruf. Du bist die Stunt-Queen von Rainbow City.', 6000); this.refreshHud(); }
+      else if (res) toast(`🏁 Schöner Sprung über „${j.r.name}“ (${j.t.toFixed(1)} s in der Luft)`, 2200);
+      if (res) this.stunt({ kind: 'jump', power: Math.min(1, j.t / 2) });
+      return 0;
+    }
+    for (const r of this.ramps) {
+      const u = onRamp(r, o.position.x, o.position.z, this.mv); if (u < 0) continue;
+      if (u > .88 && c.v > 2) { this.jump = { vy: Math.max(1, c.v * .42 - (c.v < MIN_V ? 3 : 0)), y: RAMP_H, t: 0, r }; sfx('whoosh'); if (c.v >= MIN_V) this.stuntShot({ kind: 'jump', power: 1 }); return RAMP_H; }
+      return u * RAMP_H;
+    }
+    return 0;
+  }
+  private edgeT = 0;
+  /** schiebt eine Position zurück vor die Skyline-Kulisse (östlich vom Hafen); true, wenn sie dort war */
+  private cityEdge(p: Vector3) {
+    if (p.x < -66) return false;
+    const zl = 74, xl = 224; let hit = false;
+    if (Math.abs(p.z) > zl) { p.z = Math.sign(p.z) * zl; hit = true; }
+    if (p.x > xl) { p.x = xl; hit = true; }
+    return hit;
+  }
+  /** nächster begehbarer Punkt in Reichweite (Ringe nach außen), frei von Hauswänden */
+  private landSpot(x: number, z: number): [number, number] | null {
+    for (let r = 4; r <= 120; r += 4) {
+      const n = Math.max(12, Math.round(r * 1.2));
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2, px = x + Math.sin(a) * r, pz = z + Math.cos(a) * r;
+        if (walkable(px, pz) && !this.world.colliders.some((c) => Math.abs(px - c.x) < c.hx + 1 && Math.abs(pz - c.z) < c.hz + 1)) return [px, pz];
+      }
+    }
+    return null;
+  }
   /** Flitzer am Weltentor: mit 18+ ein Glitzer-Dildo, sonst eine Rakete */
   private syncFlyer() {
     const adult = !!this.g.save.data.settings.adult;
@@ -731,14 +960,17 @@ export class CityScene implements GameScene {
   private stuntShot(st: { kind: Stunt; power: number }) {
     if (this.stuntCam || this.stuntCd > 0 || !this.drive || this.idleOn) return;
     if (st.kind === 'tempo' || (st.kind === 'drift' && st.power < .35) || (st.kind === 'crash' && st.power < .2)) return;
-    this.stuntCd = 25; this.slowT = 1.6;
+    if (st.kind === 'jump' && this.stuntCd > 0) return;
+    this.stuntCd = st.kind === 'jump' ? 6 : 25; this.slowT = st.kind === 'jump' ? 1.1 : 1.6;
     const el = document.createElement('div'); el.className = 'cine stuntcine';
-    el.innerHTML = `<i></i><i></i><b>${st.kind === 'crash' ? '💥 CRASH' : '🔥 DRIFT'}</b>`;
+    el.innerHTML = `<i></i><i></i><b>${st.kind === 'crash' ? '💥 CRASH' : st.kind === 'jump' ? '🏁 STUNTSPRUNG' : '🔥 DRIFT'}</b>`;
     document.body.appendChild(el);
     this.stuntCam = { t: 0, side: Math.random() < .5 ? -1 : 1, el };
   }
   private stuntView(dt: number) {
     const c = this.stuntCam!, o = this.drive?.o; c.t += dt;
+    // Sprung: Verfolgerkamera schräg hinter und über dem Wagen (seitlich stünden oft Häuser im Bild)
+    if (this.jump && o) { const p = o.position, yaw = this.mv; this.camera.position.set(p.x - Math.sin(yaw) * 7.5 + Math.cos(yaw) * 2.2, p.y + 2.6, p.z - Math.cos(yaw) * 7.5 - Math.sin(yaw) * 2.2); this.aim.set(p.x + Math.sin(yaw) * 3, p.y + .6, p.z + Math.cos(yaw) * 3); this.camera.setTarget(this.aim); return; }
     const p = o ? o.position : this.player.root.position, yaw = (o ? o.rotation.y : this.player.root.rotation.y) + c.side * (1.25 - c.t * .5);
     this.camera.position.set(p.x + Math.sin(yaw) * 6.5, p.y + 1.1 + c.t * .4, p.z + Math.cos(yaw) * 6.5);
     this.aim.set(p.x, p.y + .8, p.z); this.camera.setTarget(this.aim);
@@ -870,8 +1102,15 @@ export class CityScene implements GameScene {
     // Ohne Eingabe hält er die Höhe; über den Dächern (in der Hochstadt höher) fliegt er frei.
     if (fly) {
       const up = inp.held('rise'), down = inp.held('sink');
-      if (up || down) this.landing = false;
-      const want = this.landing ? -10 : (up ? 10 : 0) - (down ? 10 : 0);
+      if (up || down) { this.landing = false; this.landTo = null; }
+      // Landeanflug mit Ziel: erst hinfliegen (Höhe halten), dann sinken
+      let glide = false;
+      if (this.landing && this.landTo) {
+        const dx = this.landTo[0] - o.position.x, dz = this.landTo[1] - o.position.z, d = Math.hypot(dx, dz);
+        if (d > 1.5) { glide = true; const k = Math.min(1, dt * Math.min(18, d * 1.5) / d); o.position.x += dx * k; o.position.z += dz * k; o.rotation.y += (Math.atan2(Math.sin(Math.atan2(dx, dz) - o.rotation.y), Math.cos(Math.atan2(dx, dz) - o.rotation.y))) * Math.min(1, dt * 3); c.v = 0; }
+        else this.landTo = null;
+      }
+      const want = this.landing && !glide ? -10 : glide ? 0 : (up ? 10 : 0) - (down ? 10 : 0);
       this.climb += (want - this.climb) * Math.min(1, dt * 5);
       this.alt = clamp(this.alt + this.climb * dt, .75, 55);
       if (this.alt <= .76 && this.climb < 0) this.climb = 0;
@@ -912,15 +1151,19 @@ export class CityScene implements GameScene {
       o.position.x = clamp(o.position.x, ISLE_BOUNDS.x0, -60); o.position.z = clamp(o.position.z, ISLE_BOUNDS.z0, ISLE_BOUNDS.z1);
     } else if (!high) this.world.collide(o.position, c.def.ride === 'bus' ? 1.5 : 1.2);
     else { o.position.x = clamp(o.position.x, ISLE_BOUNDS.x0, 260); o.position.z = clamp(o.position.z, ISLE_BOUNDS.z0, ISLE_BOUNDS.z1); }
+    // die Skyline rund um die Stadt ist Kulisse: davor ist die Stadtgrenze (sonst fliegt man zwischen leere Klötze)
+    if (fly && this.cityEdge(o.position)) { c.v *= .5; if ((this.edgeT -= dt) <= 0) { this.edgeT = 4; toast('🏙️ Stadtgrenze: Dahinter liegt nur die Skyline. Dreh um!', 2200); } }
     // Zusammenstoß mit dem Verkehr: der andere Wagen wird mit Wucht weggeschoben, du verlierst Tempo (kein Kleben mehr)
-    if (!boat && (!fly || this.alt < 2.5)) for (const t of this.world.cars) {
+    if (!boat && (!fly || this.alt < 2.5) && !(this.jump && this.jump.y > 1.2)) for (const t of this.world.cars) {
       if (t.off) continue;
       const dx = t.o.position.x - o.position.x, dz = t.o.position.z - o.position.z, d = Math.hypot(dx, dz);
       if (d >= 3 || d < .01) continue;
       const nx = dx / d, nz = dz / d, hit = Math.abs(c.v) * Math.max(.25, Math.abs(Math.sin(this.mv) * nx + Math.cos(this.mv) * nz));
       o.position.x -= nx * (3 - d) * .5; o.position.z -= nz * (3 - d) * .5;
       if (hit > 2.5 && !t.bump) {
-        this.world.knock(t, nx, nz, hit * .8); c.v *= .45;
+        this.world.knock(t, nx, nz, hit * .8); c.v *= .45; if (t.rush) this.spektakel.hit(t);
+        if (hit > 6) { this.damageCar(t.o as TransformNode, hit * 3.2, t); if (!fly && !boat) this.damageCar(o as TransformNode, hit * 2.4); }
+        if (hit > 13 && !c.def.air) this.hurt(Math.round((hit - 13) * 1.5));
         this.shake = Math.min(.6, hit / 30); sfx(hit > 9 ? 'crash' : 'hit');
         if (hit > 9) { buzz([40, 30, 60]); if (Math.random() < .6) toast(CRASH[Math.floor(Math.random() * CRASH.length)], 2200); }
         this.stunt(this.stunts.crash(hit));
@@ -928,7 +1171,7 @@ export class CityScene implements GameScene {
     }
     if (!high && !boat && Vector3.Distance(o.position, want) > .02 && Math.abs(c.v) > 4) {
       const hard = Math.abs(c.v) > 11;
-      if (!fly) { sfx(hard ? 'crash' : 'miss'); this.shake = Math.min(.6, Math.abs(c.v) / 35); if (hard) buzz([50, 30, 50]); }
+      if (!fly) { sfx(hard ? 'crash' : 'miss'); this.shake = Math.min(.6, Math.abs(c.v) / 35); if (hard) { buzz([50, 30, 50]); if (!boat) this.damageCar(o as TransformNode, Math.abs(c.v) * 2.2); if (Math.abs(c.v) > 16) this.hurt(Math.round((Math.abs(c.v) - 16) * 2)); } }
       c.v *= hard ? .3 : .55;
     }
     // Karosserie: neigt sich in Kurven nach außen und beim Bremsen/Beschleunigen nach vorn bzw. hinten
@@ -938,7 +1181,8 @@ export class CityScene implements GameScene {
       o.rotation.z += (roll - o.rotation.z) * Math.min(1, dt * 5); o.rotation.x += (pitch - o.rotation.x) * Math.min(1, dt * 5);
       engineHum(clamp(Math.abs(c.v) / Math.max(10, st.max) * .9 + (thr > 0 ? .15 : 0), 0, 1.1));
     }
-    o.position.y = fly ? this.alt + Math.sin(performance.now() / 330) * .08 : boat ? .05 + Math.sin(performance.now() / 420) * .05 : .1;
+    const lift = !fly && !boat && !c.def.air ? this.jumpTick(dt, c) : 0;
+    o.position.y = fly ? this.alt + Math.sin(performance.now() / 330) * .08 : boat ? .05 + Math.sin(performance.now() / 420) * .05 : .1 + lift;
     this.player.root.position.copyFrom(o.position);
     // Tacho und Tank
     if (tanked) {
@@ -1347,7 +1591,8 @@ export class CityScene implements GameScene {
     // Stadtleben: Tagesablauf, Regen, Ärger (Schlägerei, Fahndung) und du
     { const trouble = this.combat.wanted.stars > 0 || this.brawl.fighting || this.brawl.chasing; this.street.life = { hour: this.hour(), rain: this.weather.rain > .2, alarm: trouble ? this.player.root.position : null, player: this.player.root.position, onFoot: !this.drive }; }
     if (this.drive && !this.drive.def.fly && !this.drive.def.air) this.street.danger = { x: this.drive.o.position.x, z: this.drive.o.position.z, yaw: this.mv, v: this.drive.v }; else this.street.danger = null;
-    if (!busy && !this.photo) { if (this.drive) this.moveCar(dt); else if (!this.life.parade.riding && !this.bus.on) this.movePlayer(dt); this.kerb.update(dt, t); }
+    if (!busy && !this.cine && this.mode === 'play' && this.life.parade.on && this.life.parade.head() && this.g.save.data.flags.paradeCine !== this.g.save.data.day && !this.dead && this.combat.wanted.stars === 0 && !this.gig && !this.drive?.def.fly && !this.isles.some((i) => i.active)) this.paradeCine();
+    if (!busy && !this.photo && !this.paradeCineOn) { if (this.drive) this.moveCar(dt); else if (!this.life.parade.riding && !this.bus.on) this.movePlayer(dt); this.kerb.update(dt, t); }
     this.idleCam(dt, !busy && !this.cine && !this.photo && this.mode === 'play');
     if (this.cine) this.cine(dt); else if (this.stuntCam) this.stuntView(dt); else this.updateCam(dt);
     this.world.follow(this.player.root.position);
@@ -1394,14 +1639,20 @@ export class CityScene implements GameScene {
       g.hud.radar(pp.x, pp.z, this.cam.yaw, [
         ...this.world.pois.filter((q) => Math.hypot(q.x - pp.x, q.z - pp.z) < 60).map((q) => ({ x: q.x, z: q.z, icon: q.icon })),
         ...this.combat.flucht.blips(this.combat.wanted.stars, pp),
+        ...(this.drive && !this.drive.def.fly ? this.ramps.filter((r) => Math.hypot(r.x - pp.x, r.z - pp.z) < 70 && !doneJumps(this.g.save.data).includes(r.id)).map((r) => ({ x: r.x, z: r.z, icon: '🏁' })) : []),
         ...mk.map((m) => ({ x: m.pos.x, z: m.pos.z, color: m.id === 'g' ? '#ff3fb0' : m.id === 'gig' ? '#ffd23b' : m.id === 'kerb' ? '#ff6ad5' : m.id === 'trouble' ? '#ff4b3b' : m.id === 'pin' ? '#3ec8ff' : '#ffffff', goal: m.id === 'g' || m.id === 'gig' || m.id === 'kerb' || m.id === 'trouble' || m.id === 'pin' })),
       ], this.gps);
     }
     // Lichtsäule: laufender Auftrag hat Vorrang (gelb), sonst das Story-Ziel (pink)
     const gm = mk.find((m) => m.id === 'gig' || m.id === 'kerb');
-    this.goalBeam((gm || mk.find((m) => m.id === 'g'))?.pos as Vector3 | undefined, t, gm ? 0xffd23b : 0xff3fb0);
+    this.goalBeam(this.cine ? undefined : (gm || mk.find((m) => m.id === 'g'))?.pos as Vector3 | undefined, t, gm ? 0xffd23b : 0xff3fb0);
     if (!busy) this.gigTick(dt);
     if (!busy) this.combat.update(dt, t);
+    if (!busy) { const was = this.body.hp; regen(this.body, dt); if (Math.floor(was) !== Math.floor(this.body.hp)) this.g.hud.hp(this.body.hp / HP_MAX); this.wreckTick(dt); }
+    this.fx.update(dt);
+    this.spektakel.update(dt, !busy && !this.cine && !this.dead && !this.gig && this.mode === 'play' && this.combat.wanted.stars === 0 && !this.isles.some((i) => i.active), this.player.root.position, this.world.night > .5);
+    // Autosave: alle 45 s (nicht im K.O., nicht während Fahndung)
+    if (!busy && !this.dead && (this.autoT -= dt) <= 0) { this.autoT = 45; if (this.combat.wanted.stars === 0) { g.save.write(); g.hud.saved(); } }
     if (!this.gig && (this.brawl.fighting || this.brawl.chasing)) this.brawl.clear();
     if (!busy) this.brawl.update(dt);
     if (this.photo) g.hud.prompt(null);

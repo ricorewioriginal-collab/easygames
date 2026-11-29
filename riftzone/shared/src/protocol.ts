@@ -1,6 +1,7 @@
 // Netzwerkprotokoll. Häufige Daten (Eingaben, Spielzustand je Tick) binär, seltene Daten (Lobby, Start,
 // Ergebnis) als JSON-Text. Wird für WebSocket (Server) und Worker-Nachrichten (Offline) gleich genutzt.
 import { INTEREST_RADIUS, MAP_SIZE } from './constants';
+import { abilitySpeed } from './heroes';
 import type { GroundItem, Match, MatchEvent, Player, Slot } from './match';
 import { bodyHeight, newBody, type Body } from './movement';
 import { makePiece, type Piece } from './pieces';
@@ -223,6 +224,14 @@ export interface SelfState {
   interactId: number;
   vstate: Vehicle | null;
   shots: number;
+  /** Crossover-Held: Held, Abklingzeit, aktive Wirkung, Riftecho (Abklingzeit, Ritual), Sekunden ohne Kampf, Tempo-Faktor */
+  hero: number;
+  abilCd: number;
+  abilT: number;
+  swapCd: number;
+  swapT: number;
+  calm: number;
+  abilSpeed: number;
 }
 
 export interface NetPlayer {
@@ -241,6 +250,9 @@ export interface NetPlayer {
   shield: number;
   vehicle: number;
   h: number;
+  hero: number;
+  /** aktive Heldenwirkung (Sturmlauf, Blutdurst, Deduktion) bzw. Riftecho-Ritual: Bit 0 Wirkung, Bit 1 Ritual */
+  fx: number;
 }
 
 export const enum PF {
@@ -325,6 +337,9 @@ const enum Ev {
   Zone,
   Phase,
   End,
+  Card,
+  Ability,
+  Hero,
 }
 
 function writeBody(w: BinWriter, b: Body): void {
@@ -480,6 +495,8 @@ function relevant(e: MatchEvent, viewer: Player | null, vx: number, vz: number):
       return near(e.x, e.z, 140) || (!!viewer && e.pid === viewer.id);
     case 'emote':
       return true;
+    case 'ability':
+      return near(e.x, e.z, 200) || (!!viewer && e.pid === viewer.id);
     default:
       return true;
   }
@@ -547,6 +564,13 @@ export function encodeFrame(m: Match, o: FrameOpts): ArrayBuffer {
       w.u8(1);
       writeVehicleFull(w, v);
     } else w.u8(0);
+    w.u8(p.hero);
+    w.u16(Math.round(p.abilCd * 10));
+    w.u8(Math.round(p.abilT * 20));
+    w.u16(Math.round(p.swapCd * 10));
+    w.u8(Math.round(p.swapT * 50));
+    w.u8(Math.min(255, Math.floor(m.time - p.combatT)));
+    w.u8(Math.round(abilitySpeed(p) * 50));
   } else w.u8(0);
   // Zone
   const z = m.zone;
@@ -601,6 +625,8 @@ export function encodeFrame(m: Match, o: FrameOpts): ArrayBuffer {
     w.u8(team || focus === q ? Math.round(q.body.mode === Mode.Downed ? q.bleed : q.hp) : 255);
     w.u8(team || focus === q ? Math.round(q.shield) : 255);
     w.i8(q.vehicle);
+    w.u8(q.hero);
+    w.u8((q.abilT > 0 ? 1 : 0) | (q.swapT > 0 ? 2 : 0));
   }
   // Fahrzeuge
   const vs = m.vehicles.filter((v) => v.alive && (v.x - vx) ** 2 + (v.z - vz) ** 2 < 500 * 500);
@@ -726,6 +752,24 @@ function writeEvent(w: BinWriter, e: MatchEvent): void {
       w.f32(e.z);
       w.i16(e.pid);
       break;
+    case 'ability':
+      w.u8(Ev.Ability);
+      w.u16(e.pid);
+      w.u8(e.ab);
+      w.f32(e.x);
+      w.f32(e.y);
+      w.f32(e.z);
+      break;
+    case 'hero':
+      w.u8(Ev.Hero);
+      w.u16(e.pid);
+      w.u8(e.hero);
+      break;
+    case 'card':
+      w.u8(Ev.Card);
+      w.u16(e.pid);
+      w.u16(e.by);
+      break;
     case 'revived':
       w.u8(Ev.Revived);
       w.u16(e.pid);
@@ -790,6 +834,12 @@ function readEvent(r: BinReader): MatchEvent | null {
       return { t: 'sfx', k: r.u8(), x: r.f32(), y: r.f32(), z: r.f32(), pid: r.i16() };
     case Ev.Revived:
       return { t: 'revived', pid: r.u16(), by: r.u16() };
+    case Ev.Card:
+      return { t: 'card', pid: r.u16(), by: r.u16() };
+    case Ev.Ability:
+      return { t: 'ability', pid: r.u16(), ab: r.u8(), x: r.f32(), y: r.f32(), z: r.f32() };
+    case Ev.Hero:
+      return { t: 'hero', pid: r.u16(), hero: r.u8() };
     case Ev.Zone:
       return { t: 'zone' };
     case Ev.Phase:
@@ -838,7 +888,21 @@ export function decodeFrame(buf: ArrayBuffer): Frame | null {
       interactId = r.i32(),
       shots = r.u32();
     const vstate = r.u8() ? readVehicleFull(r) : null;
+    const hero = r.u8(),
+      abilCd = r.u16() / 10,
+      abilT = r.u8() / 20,
+      swapCd = r.u16() / 10,
+      swapT = r.u8() / 50,
+      calm = r.u8(),
+      abilSpeed = r.u8() / 50;
     self = {
+      hero,
+      abilCd,
+      abilT,
+      swapCd,
+      swapT,
+      calm,
+      abilSpeed,
       body,
       hp,
       shield,
@@ -898,11 +962,13 @@ export function decodeFrame(buf: ArrayBuffer): Frame | null {
       emote = r.i8(),
       hp = r.u8(),
       shield = r.u8(),
-      vehicle = r.i8();
+      vehicle = r.i8(),
+      hero = r.u8(),
+      fx = r.u8();
     const tmp = newBody();
     tmp.mode = mode;
     tmp.crouch = (flags & PF.Crouch) !== 0;
-    players.push({ id, x, y, z, yaw, pitch, mode, flags, weapon, rarity, emote, hp, shield, vehicle, h: bodyHeight(tmp) });
+    players.push({ id, x, y, z, yaw, pitch, mode, flags, weapon, rarity, emote, hp, shield, vehicle, h: bodyHeight(tmp), hero, fx });
   }
   const nv = r.u8();
   const vehicles: NetVehicle[] = [];

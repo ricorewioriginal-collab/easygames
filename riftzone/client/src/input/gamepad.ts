@@ -51,12 +51,19 @@ export class GamepadInput {
     if (pressed(2)) S.push({ k: 'interact' });
     if (pressed(3)) S.push({ k: 'reload' });
     if (pressed(11)) S.push({ k: 'build' });
-    if (pressed(4)) S.push(building ? { k: 'piece', n: 0 } : { k: 'slotNext', d: -1 });
-    if (pressed(5)) S.push(building ? { k: 'piece', n: 2 } : { k: 'slotNext', d: 1 });
+    // LB + RB zusammen: Heldenfähigkeit (die zuerst gedrückte Schulter­taste wird zurückgenommen)
+    const chord = (pressed(4) && !!b[5]) || (pressed(5) && !!b[4]);
+    if (chord) {
+      S.push({ k: 'ability' });
+      if (!building) S.push({ k: 'slotNext', d: pressed(4) ? -1 : 1 });
+    } else {
+      if (pressed(4)) S.push(building ? { k: 'piece', n: 0 } : { k: 'slotNext', d: -1 });
+      if (pressed(5)) S.push(building ? { k: 'piece', n: 2 } : { k: 'slotNext', d: 1 });
+    }
     if (pressed(12)) S.push(building ? { k: 'piece', n: 1 } : { k: 'ui', a: 'emote' });
     if (pressed(13)) S.push(building ? { k: 'buildMat' } : { k: 'ui', a: 'inventory' });
     if (pressed(14)) S.push({ k: 'slot', n: 0 });
-    if (pressed(15)) S.push({ k: 'ui', a: 'marker' });
+    if (pressed(15)) S.push(building ? { k: 'piece', n: 3 } : { k: 'ui', a: 'marker' });
     this.prev = b;
   }
 }

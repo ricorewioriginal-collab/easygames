@@ -1,5 +1,6 @@
 // Spielerprofil: Name, Stufe, EP, Kosmetik, Herausforderungen, Statistik und Matchhistorie (lokal).
 import { BACKS, EMOTES, GLIDERS, HATS, OUTFITS, PICKAXES, VICTORY_POSES } from '../../../shared/src/cosmetics';
+import { heroOfOutfit } from '../../../shared/src/heroes';
 import { challengesFor, levelFromXp, matchXp, statFromResult, type Challenge, type XpLine } from '../../../shared/src/progression';
 import { defaultCosmetics, type Cosmetics, type PlacementResult } from '../../../shared/src/types';
 import { load, save } from './storage';
@@ -47,6 +48,8 @@ export interface ProfileData {
   totals: Totals;
   history: HistoryEntry[];
   seenLevel: number;
+  /** zuletzt getragenes normales Outfit (für den Riftläufer nach einem Helden) */
+  lastOutfit?: number;
 }
 
 const randomId = (): string => {
@@ -133,6 +136,7 @@ class Profile {
     return def.level <= this.level || this.data.bonusUnlocks.includes(`${kind}:${id}`);
   }
   equip(kind: keyof Cosmetics, id: number): void {
+    if (kind === 'outfit' && heroOfOutfit(id) === 0) this.data.lastOutfit = id;
     this.data.cos[kind] = id;
     this.save();
   }
