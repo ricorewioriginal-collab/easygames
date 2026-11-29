@@ -624,6 +624,8 @@ export const enum DropKind {
   Item = 0,
   Ammo = 1,
   Material = 2,
+  /** Riftsplitter eines ausgeschiedenen Teammitglieds (item = Spieler-Id) */
+  Card = 3,
 }
 
 export interface DropSpec {

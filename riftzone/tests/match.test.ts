@@ -362,3 +362,41 @@ test('Versorgungskiste fällt am Schirm, landet und enthält starke Beute', asyn
   assert.ok(loot.length >= 7, `zu wenig Beute (${loot.length})`);
   assert.ok(weapons.length >= 2 && weapons.every((i) => i.rarity >= 2), 'Versorgung braucht zwei starke Waffen');
 });
+
+test('Wiedereinstieg: Teamkamerad holt den Riftsplitter, Ausgeschiedener kehrt per Gleiter zurück', async () => {
+  const { DropKind } = await import('../shared/src/items');
+  const { REBOOT_DELAY } = await import('../shared/src/match');
+  const w = new World(flatTerrain(10));
+  const m = new Match(defaultConfig({ seed: 7, teamSize: 2, maxPlayers: 4 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
+  const mate = m.addPlayer('Kumpel', 0, false, defaultCosmetics());
+  const foe = m.addPlayer('Feind', 1, false, defaultCosmetics());
+  m.start();
+  m.phase = Phase.Play;
+  for (const [p, x] of [[me, 500], [mate, 520], [foe, 700]] as const) {
+    p.body.mode = Mode.Ground;
+    p.body.x = x;
+    p.body.z = 500;
+    p.body.y = 10;
+  }
+  m.eliminate(me, foe.id, 2, false, 0);
+  assert.equal(me.alive, false);
+  const card = m.items.find((i) => i.alive && i.kind === DropKind.Card && i.item === me.id);
+  assert.ok(card, 'kein Riftsplitter');
+  // Gegner kann ihn nicht nehmen
+  foe.body.x = card.x;
+  foe.body.z = card.z;
+  for (let i = 0; i < 6; i++) m.step();
+  assert.ok(card.alive, 'Gegner hat den Splitter genommen');
+  foe.body.x = 700;
+  mate.body.x = card.x;
+  mate.body.z = card.z;
+  for (let i = 0; i < 6; i++) m.step();
+  assert.equal(card.alive, false, 'Teamkamerad hat den Splitter nicht aufgehoben');
+  assert.ok(me.rebootAt > 0);
+  for (let i = 0; i < (REBOOT_DELAY + 0.5) * 30; i++) m.step();
+  assert.equal(me.alive, true, 'nicht zurückgekehrt');
+  assert.ok(me.body.mode === Mode.Freefall || me.body.mode === Mode.Glide, `Modus ${me.body.mode}`);
+  assert.ok(Math.hypot(me.body.x - mate.body.x, me.body.z - mate.body.z) < 12);
+  assert.equal(me.slots[1]!.id, 0);
+});

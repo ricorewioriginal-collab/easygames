@@ -15,6 +15,7 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Schrumpfender Riftsturm | ✅ 7 Phasen, steigender Schaden, Zielkreis auf Karte/Minikarte, Tempo wählbar |
 | Zufällige Beute | ✅ Bodenbeute an ~500 Punkten, Riftkisten, Munitionskisten (je Match neu ausgewürfelt) |
 | Versorgungskisten aus der Luft | ✅ Phasen 1–4 schwebt eine Kiste am Schirm in den neuen Kreis (Schild mit Entfernung), zwei starke Waffen, Munition, Schildtank, Material |
+| Wiedereinstieg im Team | ✅ Riftsplitter des Ausgeschiedenen 90 s lang aufheben → Rückkehr nach 5 s im freien Fall über dem Team (bis Sturmphase 5) |
 | Ergebnis, EP, Herausforderungen | ✅ |
 
 ## Bewegung & Kampf

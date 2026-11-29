@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { BUILD_COST, BUS_HEIGHT, DT, MAP_SIZE, PLAYER_HEIGHT, TICK_RATE, WATER_LEVEL } from '../../../shared/src/constants';
 import { computePlacement } from '../../../shared/src/building';
-import { GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
+import { DropKind, GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
 import { NO_SHOOTER, SUPPLY_DROP, SUPPLY_STYLE, Sfx, type MatchEvent } from '../../../shared/src/match';
 import { clamp, lerp } from '../../../shared/src/math';
 import { bodyHeight } from '../../../shared/src/movement';
@@ -964,6 +964,12 @@ export class Game {
       const sc = this.project(p.x, p.y + 6, p.z);
       if (sc) tags.push({ x: sc[0], y: sc[1], text: `📦 Versorgung · ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: 'marker' });
     }
+    // Riftsplitter ausgeschiedener Teammitglieder
+    for (const it of s.items.values()) {
+      if (it.kind !== DropKind.Card || it.item === s.selfId || s.roster.get(it.item)?.team !== s.team) continue;
+      const sc = this.project(it.x, it.y + 1.6, it.z);
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: `💠 ${s.name(it.item)} · ${Math.round(Math.hypot(it.x - cx, it.z - cz))} m`, cls: 'marker' });
+    }
     const wld = s.world;
     if (wld) {
       for (const p of wld.pieces) {
@@ -1111,6 +1117,10 @@ export class Game {
         case 'elim':
           if (e.pid === me) this.onEliminated(e.place, e.killer);
           break;
+        case 'card':
+          this.hud?.feed(`${s.name(e.by)} hat den Riftsplitter von ${s.name(e.pid)} geholt`, e.pid === me || e.by === me);
+          if (e.pid === me) this.hud?.big('Splitter geborgen!', 'Du kehrst gleich zurück', 3);
+          break;
         case 'revived':
           this.hud?.feed(`${s.name(e.by)} hat ${s.name(e.pid)} wiederbelebt`, e.pid === me || e.by === me);
           if (e.pid === me) this.hud?.big('Wiederbelebt!', '', 2);
@@ -1170,6 +1180,13 @@ export class Game {
     if (e.killer === me && e.victim !== me) {
       this.hud?.big(e.knock ? `${victim} niedergeschlagen` : `${victim} ausgeschaltet`, '', 2);
       audio.play(e.knock ? 'knock' : 'elim');
+    }
+    // Im Team: Hinweis auf den Riftsplitter (Teamkameraden können ihn holen)
+    if (e.victim === me && !e.knock && (s.config?.teamSize ?? 1) > 1) {
+      setTimeout(() => {
+        const card = [...s.items.values()].some((it) => it.kind === DropKind.Card && it.item === me);
+        if (card && !this.eliminated) this.hud?.big('Ausgeschieden', 'Dein Team kann deinen 💠 Riftsplitter holen', 4);
+      }, 300);
     }
   }
 

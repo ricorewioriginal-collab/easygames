@@ -376,6 +376,11 @@ export class ItemViews {
         mesh.position.y = 0.25;
         const beam = new THREE.Mesh(this.beamGeo, this.beamMat(rarityColor(it.rarity)));
         v.add(beam);
+      } else if (it.kind === DropKind.Card) {
+        // Riftsplitter: schwebender Kristall mit Lichtsäule
+        mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0).scale(0.7, 1.3, 0.7), new THREE.MeshStandardMaterial({ color: 0x8af0ff, emissive: 0x2a9ac8, roughness: 0.2, metalness: 0.4 }));
+        mesh.position.y = 0.6;
+        v.add(new THREE.Mesh(this.beamGeo, this.beamMat(0x5fe8ff)));
       } else if (it.kind === DropKind.Ammo) {
         mesh = new THREE.Mesh(ammoGeo, new THREE.MeshLambertMaterial({ vertexColors: true, color: AMMO_COLORS[it.item] ?? 0xffffff }));
       } else {
