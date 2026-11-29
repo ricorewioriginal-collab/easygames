@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "bbeab4f26f4b",
- "generated": "2026-11-30T00:00:16+01:00",
- "commit": "e59ab95b484b45d3236ac7aba6770eadb5a29e05",
+ "version": "32a6877586bd",
+ "generated": "2026-11-30T00:02:55+01:00",
+ "commit": "b697f663d2e3ab2ba8ad5125a329eff28ba07ee8",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12563,8 +12563,8 @@
   },
   {
    "p": "guides/riftzone.json",
-   "s": 22318,
-   "h": "76198778c7641c1200508ddcb5ead85236e6720ff307b682536524cd0e42c2cf"
+   "s": 22710,
+   "h": "6625e18881b84b7b8a709a2ca26a4ae517a84198e799faf1d43c8a38e0c6d0be"
   },
   {
    "p": "guides/saftblitz.json",
