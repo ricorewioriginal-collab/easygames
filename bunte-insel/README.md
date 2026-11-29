@@ -162,6 +162,9 @@ Ein Sammelspiel für jeden Tag (eigene Namen und Bilder, nichts kopiert – insp
 ## Inselmuseum 🏛️ (Hauptinsel)
 Offener, runder Pavillon mit Kuppel (`js/museum.js`, `BI.createMuseum`). **Igel-Forscherin Ida** (eigene Figur) nimmt alles aus dem Sammelbuch an: Fische schwimmen im Aquarium, Käfer flattern im Glas-Garten, Funde liegen in der Vitrine. Neue Spende +1 ⭐ (selten +3 ⭐), volle Abteilung +10 ⭐, Sticker „Museums-Forscher“ ab 10 Stücken. Ohne neue Stücke gibt Ida einen Tipp, was fehlt und wo man es findet. Wohin?-Ziel „Inselmuseum“, Aufgaben-Log, Spielstand `save.museum`. Test: `tests/museum.mjs`.
 
+## Bewohner-Wünsche 💭 (jeden Tag)
+Jeden Tag wünschen sich 3 Bewohner der Hauptinsel einen Fisch, Käfer oder Fund (`js/wuensche.js`). Über ihrem Kopf schwebt eine Gedankenblase mit dem Bild. Ansprechen: Hat man es gefangen/gefunden, wird es übergeben (+3 ⭐, Freundschaft +2), sonst sagt der Bewohner, was er möchte und wo es das gibt. Alle 3 erfüllt: +5 ⭐ und Sticker „Wunscherfüller“. Aufgaben-Log, Spielstand `save.wish`. Test: `tests/wuensche.mjs`.
+
 ## Schatzsuche 🗺️🧰 (alle Inseln)
 **Schatzmeister Piet** (Hauptinsel nahe dem Start, Knopf „🗺️ Schatzsuche starten“) gibt das erste Bilder-Rätsel (wird vorgelesen). Eine **goldene Lichtsäule** zeigt schon von Weitem, wo die Kiste steht; der Pfeil 👣 führt zur Insel. Jede Kiste = +1 ⭐ und das nächste Rätsel: Freizeitpark → Fußball-Arena → Märchenland → Funkwelle → Drachenhöhen → Regenbogenwelt → Lunaris → Atlantis (großer Schatz +10 ⭐, Sticker „Schatzjäger“; danach geht es von vorn, dann +5 ⭐). Immer nur **eine** Kiste und **ein** Strahl (sparsam). Datei `js/schatz.js`, Test `tests/schatz.mjs`.
 

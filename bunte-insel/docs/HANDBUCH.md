@@ -34,6 +34,7 @@ Die Bunte Insel ist eine große, offene Spielwelt für Kinder (ab ca. 4 Jahren, 
 - 🌍 Freie Welt: alles ist offen, man kann überall hin und alles ausprobieren – ohne Kapitel und Story-Ansagen.
 - 📖 Story-Modus: die Hauptgeschichte „Das Fest der Welten“ in 27 Kapiteln – erst die Inselreise mit Bürgermeisterin Rosi, dann jede Welt der Reihe nach. Jede geschaffte Inselgeschichte bringt ein 🌟 Weltenlicht und öffnet die nächste Welt. Man startet zuhause.
 - 🚗 Fahren: Stick in die Richtung schieben, in die man fahren will (ganz nach unten = rückwärts). In ⚙️ lässt sich „Lenkung: Klassisch“ einstellen.
+- 💭 Wünsche: Jeden Tag wünschen sich 3 Bewohner etwas (Gedankenblase über dem Kopf). Fang oder find es und sprich sie an – +3 ⭐ und Freundschaft.
 - 🏛️ Inselmuseum: Igel-Forscherin Ida stellt deine Fische, Käfer und Funde aus (+1 ⭐, seltene +3 ⭐) und verrät, was noch fehlt.
 - Der Modus lässt sich jederzeit im Pause-Menü oder in ⚙️ wechseln. Sterne, Sticker und Aufgaben gelten in beiden Modi.
 
