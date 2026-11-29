@@ -125,6 +125,8 @@ export interface GroundItem {
   y: number;
   z: number;
   alive: boolean;
+  /** Bis zu dieser Spielzeit nicht automatisch aufheben (gerade fallen gelassen) */
+  noAutoUntil?: number;
 }
 
 /** Schützen-ID für Einschlag-Ereignisse ohne Schuss (Bolzen); passt in u16 des Protokolls */
@@ -441,8 +443,16 @@ export class Match {
       else this.events.push({ t: 'item', it });
       return true;
     }
-    if (!manual) return false;
     const stack = stackSize(it.item);
+    if (!manual) {
+      // nur in freie Plätze oder passende Stapel, nie tauschen
+      let room = false;
+      for (let s = 1; s < SLOT_COUNT; s++) {
+        const sl = p.slots[s]!;
+        if (sl.id < 0 || (stack > 1 && sl.id === it.item && sl.qty < stack)) room = true;
+      }
+      if (!room) return false;
+    }
     // stapeln
     if (stack > 1) {
       for (let s = 1; s < SLOT_COUNT && it.qty > 0; s++) {
@@ -465,10 +475,14 @@ export class Match {
         break;
       }
     if (free < 0) {
+      if (!manual) {
+        this.events.push({ t: 'item', it }); // Rest bleibt liegen
+        return true;
+      }
       // tauschen mit aktuellem Platz
       const s = p.sel >= 1 ? p.sel : 1;
       const old = p.slots[s]!;
-      this.spawnItem({ kind: DropKind.Item, id: old.id, rarity: old.rarity, qty: old.qty }, p.body.x, p.body.y + 0.05, p.body.z);
+      this.spawnItem({ kind: DropKind.Item, id: old.id, rarity: old.rarity, qty: old.qty }, p.body.x, p.body.y + 0.05, p.body.z).noAutoUntil = this.time + 4;
       free = s;
     }
     const w = weapon(it.item);
@@ -661,10 +675,10 @@ export class Match {
     // Wiederbeleben (Interagieren halten)
     this.reviveLogic(p, inp);
 
-    // Automatisch Munition und Material aufsammeln
-    if (this.tick % 3 === p.id % 3) {
+    // Automatisch aufsammeln: Munition, Material, und Gegenstände, solange ein Platz frei ist (oder der Stapel passt)
+    if (this.tick % 3 === p.id % 3 && b.mode !== Mode.Vehicle) {
       for (const it of this.items) {
-        if (!it.alive || it.kind === DropKind.Item) continue;
+        if (!it.alive || (it.noAutoUntil !== undefined && it.noAutoUntil > this.time)) continue;
         if (dist2(it.x, it.z, b.x, b.z) < 2.2 && Math.abs(it.y - b.y) < 2) this.pickup(p, it, false);
       }
     }
@@ -729,7 +743,7 @@ export class Match {
         if (A < 1 || A >= SLOT_COUNT || downed) break;
         const s = p.slots[A]!;
         if (s.id < 0) break;
-        this.spawnItem({ kind: DropKind.Item, id: s.id, rarity: s.rarity, qty: s.qty }, b.x - Math.sin(p.yaw) * 1.2, b.y + 0.05, b.z - Math.cos(p.yaw) * 1.2);
+        this.spawnItem({ kind: DropKind.Item, id: s.id, rarity: s.rarity, qty: s.qty }, b.x - Math.sin(p.yaw) * 1.2, b.y + 0.05, b.z - Math.cos(p.yaw) * 1.2).noAutoUntil = this.time + 4;
         p.slots[A] = emptySlot();
         if (p.sel === A) {
           p.sel = 0;
@@ -743,7 +757,7 @@ export class Match {
         const q = Math.min(p.ammo[A]!, 30);
         if (q > 0) {
           p.ammo[A]! -= q;
-          this.spawnItem({ kind: DropKind.Ammo, id: A, rarity: 0, qty: q }, b.x - Math.sin(p.yaw) * 1.2, b.y + 0.05, b.z - Math.cos(p.yaw) * 1.2);
+          this.spawnItem({ kind: DropKind.Ammo, id: A, rarity: 0, qty: q }, b.x - Math.sin(p.yaw) * 1.2, b.y + 0.05, b.z - Math.cos(p.yaw) * 1.2).noAutoUntil = this.time + 4;
         }
         break;
       }

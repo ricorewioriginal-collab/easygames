@@ -22,6 +22,8 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | --- | --- |
 | Sprinten, Springen, Ducken, Rutschen, Klettern (Kanten bis 2,4 m), Schwimmen | ✅ |
 | Fallschaden, Sprungpads | ✅ |
+| Gleiter im Fall erneut öffnen (ab 12 m Höhe Springen drücken) | ✅ |
+| Automatisch aufheben (Waffen/Heilung in freie Plätze, Munition, Material; fallen Gelassenes erst nach 4 s) | ✅ |
 | 17 Waffen + Granate (u. a. Pistole, Revolver, MP, Wespe-Maschinenpistole, Sturmgewehr, Salvengewehr, MG, Rotations-MG mit Anlauf, Schrotflinten, Doppelflinte, Präzisionskarabiner, Jagd- und Präzisionsgewehr, Armbrust mit Bolzen im Bogen, Granatwerfer, Raketenwerfer); HUD-Symbole aus den 3D-Modellen | ✅ |
 | Seltenheitsstufen (5), Munitionsarten (5), Magazine, Nachladen, Streuung, Rückstoß, Schadensabfall, Kopftreffer | ✅ |
 | Treffererkennung | ✅ serverseitig per Strahl gegen Kapseln, mit Lag-Kompensation; Raketen/Granaten als Geschosse |

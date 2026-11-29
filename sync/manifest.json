@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "5264adf0b642",
- "generated": "2026-11-29T22:45:33+00:00",
- "commit": "5340ed45378d7ab4ebe47fd9a5bbb0df2bb63d1f",
+ "version": "59d8684486e5",
+ "generated": "2026-11-29T23:46:00+01:00",
+ "commit": "86207e905bd97c5cad66756b48d12d12754ec184",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12563,8 +12563,8 @@
   },
   {
    "p": "guides/riftzone.json",
-   "s": 21788,
-   "h": "5d3b73c34fb201420f3b371166038573385bb460fd56327e8ca1920fc940b34e"
+   "s": 22120,
+   "h": "4117b0b943b11c12ea7b6f941b79f8a7eb1d89a4c2349f5d70feeccc169789ab"
   },
   {
    "p": "guides/saftblitz.json",
@@ -17222,9 +17222,9 @@
    "h": "66b51668e4950765600a4bdab5832043ef5a4de84fa16f0f424d62672ca176ba"
   },
   {
-   "p": "riftzone/app/assets/index-e95a96130f.js",
-   "s": 1123637,
-   "h": "e95a96130f9de874426f350b0dd73263316addc6623293b72d379c601d524c17"
+   "p": "riftzone/app/assets/index-72c90756f0.js",
+   "s": 1124019,
+   "h": "72c90756f01d8a58163717b884332f1669eed6190dcd807ad8101f99e914fcf6"
   },
   {
    "p": "riftzone/app/assets/music/game.mp3",
@@ -17897,9 +17897,9 @@
    "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
   },
   {
-   "p": "riftzone/app/assets/worker-81fb13d6b0.js",
-   "s": 123293,
-   "h": "81fb13d6b0ac953e28857dfb3bf3265525581862306f243feef02c7740a02031"
+   "p": "riftzone/app/assets/worker-286a4d9285.js",
+   "s": 123673,
+   "h": "286a4d92858c4b62f8a8a39b177f7d6d2c32d04b7fc9962772b8dda817e8a519"
   },
   {
    "p": "riftzone/app/favicon.svg",
@@ -17914,7 +17914,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2084,
-   "h": "55194abbe1f5ec8e2ad55db8ac390232de7082405a065d3a54773da30fa1bb37"
+   "h": "f8de9f2b8fa7753205d7583e433aae7bd20fa211ecee74b0b7d49875bf56564a"
   },
   {
    "p": "riftzone/card.png",
@@ -20644,7 +20644,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241238,
-   "h": "b385395fe78502e01a070077ec9564c6f3ca912ec56face90c56687d03f2468c"
+   "h": "6d5a8db35335266c511d98c3d82aa42e9bf07a30aa328301752d2a282d52e2df"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

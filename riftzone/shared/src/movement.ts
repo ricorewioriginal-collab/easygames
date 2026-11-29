@@ -260,6 +260,9 @@ function tryClimb(b: Body, world: World): boolean {
  * Einen Simulationsschritt für eine Figur ausführen.
  * Bus, Fahrzeug und Tod werden vom Match behandelt (keine Bewegung hier).
  */
+/** Ab dieser Höhe über dem Boden lässt sich der Gleiter im Fall öffnen */
+export const REDEPLOY_HEIGHT = 12;
+
 export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, opts: MoveOpts): MoveResult {
   const res: MoveResult = { ev: 0, impact: 0 };
   const btn = input.buttons;
@@ -472,6 +475,14 @@ export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, 
     b.mode = grounded ? Mode.Ground : Mode.Air;
   }
 
+  // Gleiter jederzeit öffnen: im Fall aus großer Höhe Springen drücken
+  if (b.mode === Mode.Air && (pressed & Btn.Jump) !== 0 && b.vy < -2) {
+    const ground = world.groundAt(b.x, b.z, PLAYER_RADIUS, b.y).h;
+    if (b.y - ground > REDEPLOY_HEIGHT) {
+      b.mode = Mode.Glide;
+      res.ev |= MoveEv.Glide;
+    }
+  }
   // Nach Sprungpad automatisch gleiten
   if (b.mode === Mode.Air && b.canGlide && b.vy < -4) {
     const ground = world.groundAt(b.x, b.z, PLAYER_RADIUS, b.y).h;

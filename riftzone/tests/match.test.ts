@@ -246,3 +246,36 @@ test('Neue Waffen: Armbrust-Bolzen trifft direkt, Rotations-MG läuft an, Granat
   }
   assert.ok(boom, 'Granate ist nicht explodiert');
 });
+
+test('Automatisch aufheben in freie Plätze, nicht tauschen; Gleiter im Fall öffnen', async () => {
+  const { DropKind } = await import('../shared/src/items');
+  const { Btn } = await import('../shared/src/types');
+  const w = new World(flatTerrain(10));
+  const m = new Match(defaultConfig({ seed: 4, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
+  m.addPlayer('B', 1, false, defaultCosmetics());
+  m.start();
+  m.phase = Phase.Play;
+  me.body.mode = Mode.Ground;
+  me.body.x = 500;
+  me.body.z = 500;
+  me.body.y = 10;
+  m.spawnItem({ kind: DropKind.Item, id: 2, rarity: 1, qty: 30 }, 500.5, 10.05, 500);
+  for (let i = 0; i < 6; i++) m.step();
+  assert.equal(me.slots[1]!.id, 2, 'Waffe nicht automatisch aufgehoben');
+  // alle Plätze voll → nichts tauschen
+  for (let s = 1; s < me.slots.length; s++) me.slots[s] = { id: 2, rarity: 0, qty: 30 };
+  const it = m.spawnItem({ kind: DropKind.Item, id: 4, rarity: 1, qty: 5 }, 500.5, 10.05, 500);
+  for (let i = 0; i < 6; i++) m.step();
+  assert.ok(it.alive, 'bei vollem Inventar darf nichts getauscht werden');
+  // Gleiter: aus 40 m Höhe fallen und Springen drücken
+  me.body.mode = Mode.Air;
+  me.body.y = 50;
+  me.body.vy = -5;
+  let seq = 0;
+  m.pushInput(me.id, { seq: ++seq, mx: 0, mz: 0, yaw: 0, pitch: 0, buttons: 0, actions: [], viewTick: m.tick });
+  m.step();
+  m.pushInput(me.id, { seq: ++seq, mx: 0, mz: 0, yaw: 0, pitch: 0, buttons: Btn.Jump, actions: [], viewTick: m.tick });
+  m.step();
+  assert.equal(me.body.mode, Mode.Glide);
+});
