@@ -97,6 +97,9 @@ export interface Player {
   assistBy: Map<number, number>;
   place: number;
   elimTick: number;
+  /** Wiedereinstieg: Zeitpunkt der Rückkehr (0 = keiner) und wer den Splitter brachte */
+  rebootAt: number;
+  rebootBy: number;
   connected: boolean;
   spectate: number;
   /** Lag-Kompensation */
@@ -128,12 +131,18 @@ export interface GroundItem {
   alive: boolean;
   /** Bis zu dieser Spielzeit nicht automatisch aufheben (gerade fallen gelassen) */
   noAutoUntil?: number;
+  /** verschwindet zu diesem Zeitpunkt (Riftsplitter) */
+  expires?: number;
 }
 
 /** Geschoss-Kennung einer fallenden Versorgungskiste (keine Waffe) */
 export const SUPPLY_DROP = 102;
 /** Darstellungsvariante (style) gelandeter Versorgungskisten */
 export const SUPPLY_STYLE = 2;
+/** Wiedereinstieg: Splitter liegt so lange, Rückkehr nach dieser Zeit, nur bis zu dieser Sturmphase */
+export const CARD_TTL = 90;
+export const REBOOT_DELAY = 5;
+export const REBOOT_MAX_PHASE = 4;
 
 /** Schützen-ID für Einschlag-Ereignisse ohne Schuss (Bolzen); passt in u16 des Protokolls */
 export const NO_SHOOTER = 0xffff;
@@ -170,6 +179,7 @@ export type MatchEvent =
   | { t: 'emote'; pid: number; id: number }
   | { t: 'sfx'; k: number; x: number; y: number; z: number; pid: number }
   | { t: 'revived'; pid: number; by: number }
+  | { t: 'card'; pid: number; by: number }
   | { t: 'zone' }
   | { t: 'phase'; phase: Phase }
   | { t: 'end'; winnerTeam: number };
@@ -312,6 +322,8 @@ export class Match {
       assistBy: new Map(),
       place: 0,
       elimTick: 0,
+      rebootAt: 0,
+      rebootBy: -1,
       connected: true,
       spectate: -1,
       hx: new Float32Array(HIST),
@@ -435,6 +447,16 @@ export class Match {
   /** Gegenstand aufnehmen. Gibt true zurück, wenn etwas aufgenommen wurde. */
   private pickup(p: Player, it: GroundItem, manual: boolean): boolean {
     if (!it.alive) return false;
+    if (it.kind === DropKind.Card) {
+      const o = this.byId.get(it.item);
+      if (!o || o.team !== p.team || o === p || p.body.mode === Mode.Downed) return false;
+      this.removeItem(it);
+      if (o.alive || o.place) return true;
+      o.rebootAt = this.time + REBOOT_DELAY;
+      o.rebootBy = p.id;
+      this.events.push({ t: 'card', pid: o.id, by: p.id });
+      return true;
+    }
     if (it.kind === DropKind.Ammo) {
       const cap = AMMO_MAX[it.item] ?? 999;
       const add = Math.min(it.qty, cap - p.ammo[it.item]!);
@@ -587,6 +609,7 @@ export class Match {
     this.stepVehicles();
     this.stepProjectiles();
     this.stepGrowing();
+    this.stepReboot();
     if (this.phase === Phase.Play) {
       if (stepZone(this.zone, DT, this.cfg.zoneScale, this.rng, this.world.terrain)) {
         this.events.push({ t: 'zone' });
@@ -1372,6 +1395,46 @@ export class Match {
     this.events.push({ t: 'shot', pid: p.id, w: wid, ox: ray.ex, oy: ray.ey, oz: ray.ez, ex: ray.ex + dx * 2, ey: ray.ey + dy * 2, ez: ray.ez + dz * 2, hit: 0 });
   }
 
+  /** Riftsplitter verfallen lassen, Wiedereinstieg ausführen. */
+  private stepReboot(): void {
+    if (this.tick % 15 === 0) for (const it of this.items) if (it.alive && it.expires !== undefined && it.expires <= this.time) this.removeItem(it);
+    for (const p of this.players) {
+      if (!p.rebootAt || this.time < p.rebootAt) continue;
+      p.rebootAt = 0;
+      if (p.alive || p.place || this.phase !== Phase.Play) continue;
+      const by = this.byId.get(p.rebootBy);
+      const anchor = by && by.alive ? by : this.players.find((q) => q.team === p.team && q.alive);
+      if (!anchor) continue;
+      this.reboot(p, anchor);
+    }
+  }
+
+  /** Ausgeschiedenen Spieler über dem Teamkameraden absetzen: freier Fall, Gleiter, Spitzhacke und Pistole. */
+  reboot(p: Player, anchor: Player): void {
+    const b = p.body;
+    const a = this.rng.next() * Math.PI * 2;
+    b.x = clamp(anchor.body.x + Math.cos(a) * 6, 20, MAP_SIZE - 20);
+    b.z = clamp(anchor.body.z + Math.sin(a) * 6, 20, MAP_SIZE - 20);
+    b.y = Math.max(this.world.terrain.height(b.x, b.z), WATER_LEVEL) + 90;
+    b.vx = b.vy = b.vz = 0;
+    b.mode = Mode.Freefall;
+    b.canGlide = true;
+    p.alive = true;
+    p.hp = MAX_HP;
+    p.shield = 0;
+    p.bleed = 0;
+    p.slots = Array.from({ length: SLOT_COUNT }, emptySlot);
+    p.slots[0] = { id: 100, rarity: 0, qty: 0 };
+    p.slots[1] = { id: 0, rarity: 0, qty: WEAPONS[0]!.mag };
+    p.sel = 0;
+    p.ammo = [0, 0, 0, 0, 0];
+    p.ammo[WEAPONS[0]!.ammo] = 36;
+    p.mats = [0, 0, 0];
+    p.lastAttacker = -1;
+    p.queue.length = 0;
+    this.events.push({ t: 'revived', pid: p.id, by: anchor.id });
+  }
+
   /** Versorgungskiste über einem zufälligen Punkt im Zielkreis abwerfen. */
   dropSupply(): void {
     const z = this.zone;
@@ -1602,6 +1665,12 @@ export class Match {
       if (m > 0) drops.push({ kind: DropKind.Material, id: i, rarity: 0, qty: m });
     });
     if (p.body.y > WATER_LEVEL - 1.5) this.dropAround(p, drops);
+    // Riftsplitter für den Wiedereinstieg (nur im Team, solange der Sturm noch weit ist)
+    p.rebootAt = 0;
+    if (this.cfg.teamSize > 1 && this.zone.phase <= REBOOT_MAX_PHASE && this.players.some((q) => q !== p && q.team === p.team && q.alive)) {
+      const g = Math.max(this.world.groundAt(p.body.x, p.body.z, 0.3, p.body.y + 0.5).h, WATER_LEVEL);
+      this.spawnItem({ kind: DropKind.Card, id: p.id, rarity: 4, qty: 1 }, p.body.x, g + 0.05, p.body.z).expires = this.time + CARD_TTL;
+    }
     p.slots = Array.from({ length: SLOT_COUNT }, emptySlot);
     p.slots[0] = { id: 100, rarity: 0, qty: 0 };
     p.ammo = [0, 0, 0, 0, 0];
