@@ -293,6 +293,7 @@ export class Hud {
       E.buildbar.style.display = '';
       E.buildbar.replaceChildren(
         ...BUILD_NAMES.map((n, i) => h('div', { class: i === s.buildPiece ? 'sel' : '' }, d.touch ? n : `${keyLabel(settings.data.keys[(['wall', 'floor', 'ramp'] as const)[i]!])} ${n}`)),
+        ...(d.touch ? [] : [h('div', null, `${keyLabel(settings.data.keys.reload)} Bearbeiten`)]),
       );
     } else E.buildbar.style.display = 'none';
     E.hotbar.style.display = s.build ? 'none' : '';

@@ -279,3 +279,52 @@ test('Automatisch aufheben in freie Plätze, nicht tauschen; Gleiter im Fall öf
   m.step();
   assert.equal(me.body.mode, Mode.Glide);
 });
+
+test('Bearbeiten: Wand → Tür → Fenster → ganz, Boden mit Loch', async () => {
+  const { packAct, Act, Btn } = await import('../shared/src/types');
+  const { Kind } = await import('../shared/src/pieces');
+  const w = new World(flatTerrain(10));
+  const m = new Match(defaultConfig({ seed: 5, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
+  m.addPlayer('B', 1, false, defaultCosmetics());
+  m.start();
+  m.phase = Phase.Play;
+  me.body.mode = Mode.Ground;
+  me.body.x = 502;
+  me.body.z = 502;
+  me.body.y = 10;
+  me.mats[0] = 200;
+  let seq = 0;
+  const send = (buttons = 0, actions: number[] = [], yaw = 0, pitch = 0): void => {
+    m.pushInput(me.id, { seq: ++seq, mx: 0, mz: 0, yaw, pitch, buttons, actions, viewTick: m.tick });
+    m.step();
+  };
+  send(0, [packAct(Act.BuildPiece, 0)]);
+  for (let i = 0; i < 6; i++) send(Btn.Fire);
+  send(0);
+  const walls = () => w.pieces.filter((p) => p && p.alive && p.kind === Kind.BWall);
+  assert.equal(walls().length, 1);
+  const wall = walls()[0]!;
+  // Strahl durch die Wandmitte in 1,2 m Höhe (Türöffnung)
+  const through = () => w.raycast(wall.x, 11.2, wall.z + 2, 0, 0, -1, 4).piece;
+  assert.ok(through() >= 0, 'ganze Wand blockiert');
+  send(0, [packAct(Act.Edit)], 0, -0.15);
+  assert.equal(walls().length, 3, 'Tür: zwei Pfosten und Sturz');
+  assert.ok(through() < 0, 'Türöffnung ist frei');
+  send(0, [packAct(Act.Edit)], 0, -0.15);
+  assert.equal(walls().length, 4, 'Fenster: zwei Pfosten, Brüstung, Sturz');
+  send(0, [packAct(Act.Edit)], 0, -0.15);
+  assert.equal(walls().length, 1, 'wieder ganze Wand');
+  // Boden über sich (Decke): Loch in der Mitte
+  me.body.x = 510;
+  me.body.z = 510;
+  send(0, [packAct(Act.BuildPiece, 1)], 0, 1.0);
+  for (let i = 0; i < 6; i++) send(Btn.Fire, [], 0, 1.0);
+  send(0, [], 0, 1.0);
+  const floors = () => w.pieces.filter((p) => p && p.alive && p.kind === Kind.BFloor);
+  assert.equal(floors().length, 1);
+  const f = floors()[0]!;
+  send(0, [packAct(Act.Edit)], 0, 1.0);
+  assert.equal(floors().length, 4, 'Boden mit Loch: vier Streifen');
+  assert.ok(w.raycast(f.x, f.y + 2, f.z, 0, -1, 0, 2.5).piece < 0, 'Loch ist offen');
+});

@@ -1,5 +1,5 @@
 // Die autoritative Match-Simulation. Läuft im Browser-Worker (Offline-Modus) und auf dem Server.
-import { BUILD_COST, BUS_HEIGHT, BUS_SPEED, DT, DOWNED_BLEED, DOWNED_HP, EYE_HEIGHT, INTERACT_RANGE, MAP_CENTER, MAP_SIZE, MAX_HP, MAX_MATERIAL, MAX_REWIND, MAX_SHIELD, PLAYER_RADIUS, REVIVE_RANGE, REVIVE_TIME, TICK_RATE, WATER_LEVEL } from './constants';
+import { BUILD_COST, BUILD_RANGE, BUS_HEIGHT, BUS_SPEED, DT, DOWNED_BLEED, DOWNED_HP, EYE_HEIGHT, INTERACT_RANGE, MAP_CENTER, MAP_SIZE, MAX_HP, MAX_MATERIAL, MAX_REWIND, MAX_SHIELD, PLAYER_RADIUS, REVIVE_RANGE, REVIVE_TIME, TICK_RATE, WATER_LEVEL } from './constants';
 import { BUILD_KINDS, computePlacement, findUnsupported, makeBuilt, placementInRange, type BuildPiece } from './building';
 import {
   AMMO_MAX,
@@ -20,7 +20,7 @@ import {
 } from './items';
 import { Rng, clamp, dist2 } from './math';
 import { Body, bodyHeight, fallDamage, newBody, stepBody, MoveEv } from './movement';
-import { Kind, Mat, harvestMat, isBuilt, type Piece } from './pieces';
+import { Kind, Mat, harvestMat, isBuilt, makePiece, type Piece } from './pieces';
 import { Act, Btn, Mode, Phase, actA, actB, actCode, type Cosmetics, type MatchConfig, type PlacementResult, type PlayerInput, type RosterEntry } from './types';
 import { VEHICLE_RADIUS, newVehicle, seatPos, stepVehicle, type Vehicle } from './vehicle';
 import type { World } from './world';
@@ -232,6 +232,9 @@ export class Match {
   events: MatchEvent[] = [];
   /** Bauteil-Schlüssel → ID (Raster-Belegung) */
   private readonly buildKeys = new Map<string, number>();
+  /** Bearbeitete Bauteile: Rasterschlüssel → ursprüngliches Teil, aktuelle Teilstücke, Variante */
+  private readonly edits = new Map<string, { base: Piece; ids: number[]; variant: number }>();
+  private readonly editOf = new Map<number, string>();
   private readonly growing = new Map<number, number>(); // Bauteil → Wachstum 0..1
   private nextItemId = 1;
   private nextProjId = 1;
@@ -738,6 +741,9 @@ export class Match {
         break;
       case Act.Reload:
         this.startReload(p);
+        break;
+      case Act.Edit:
+        if (!downed) this.editPiece(p);
         break;
       case Act.Drop: {
         if (A < 1 || A >= SLOT_COUNT || downed) break;
@@ -1614,6 +1620,67 @@ export class Match {
     }
   }
 
+  /** Bauteil im Fadenkreuz bearbeiten: Wand → Tür → Fenster → ganz; Boden → Loch → ganz; Rampe umdrehen. */
+  editPiece(p: Player): boolean {
+    const b = p.body;
+    if (b.mode === Mode.Vehicle || b.mode === Mode.Swim) return false;
+    const ray = this.aimRay(p);
+    const hit = this.world.raycast(ray.ox, ray.oy, ray.oz, ray.dx, ray.dy, ray.dz, BUILD_RANGE + 3);
+    let key: string | undefined;
+    let pc: Piece | undefined = hit.piece >= 0 ? this.world.pieces[hit.piece] : undefined;
+    if (pc?.alive) {
+      key = this.editOf.get(pc.id);
+      if (!key) for (const [k, v] of this.buildKeys) if (v === pc.id) key = k;
+    }
+    // Blick durch eine Öffnung (Tür, Fenster, Loch): das bearbeitete Teil selbst zählt als Ziel
+    let best = hit.piece >= 0 ? hit.t : BUILD_RANGE + 3;
+    for (const [k, ed] of this.edits) {
+      const e = ed.base;
+      if (e.team !== p.team || !ed.ids.some((id) => this.world.pieces[id]?.alive)) continue;
+      const t = rayBox(ray.ox, ray.oy, ray.oz, ray.dx, ray.dy, ray.dz, e.x, e.y, e.z, e.hx, e.hy, e.hz);
+      if (t >= 0 && t < best - 0.01) {
+        best = t;
+        key = k;
+        pc = e;
+      }
+    }
+    if (!key || !pc || pc.team !== p.team || (pc.kind !== Kind.BWall && pc.kind !== Kind.BFloor && pc.kind !== Kind.BRamp)) return false;
+    const old = this.edits.get(key);
+    const ed = old && old.ids.some((id) => this.world.pieces[id]?.alive) ? old : { base: { ...pc }, ids: [pc.id], variant: 0 };
+    const nv = pc.kind === Kind.BWall ? (ed.variant + 1) % 3 : pc.kind === Kind.BFloor ? (ed.variant + 1) % 2 : 0;
+    // verbleibende Stärke übernehmen
+    let frac = 1;
+    for (const id of ed.ids) {
+      const q = this.world.pieces[id];
+      if (q?.alive) frac = Math.min(frac, q.hp / q.maxHp);
+    }
+    const base = ed.base;
+    if (pc.kind === Kind.BRamp) base.dir = (base.dir + 2) % 4;
+    const parts = editParts(base, nv);
+    const ids: number[] = [];
+    for (const [x, y, z, hx, hy, hz] of parts) {
+      const np = makePiece(base.kind, x, y, z, hx, hy, hz, { dir: base.dir, mat: base.mat, team: base.team, style: base.style });
+      np.hp = Math.max(1, Math.round(np.maxHp * frac));
+      const id = this.world.add(np);
+      ids.push(id);
+      this.editOf.set(id, key);
+      this.events.push({ t: 'pieceAdd', p: np });
+    }
+    // alte Teilstücke still entfernen (kein Einsturz: die neuen tragen schon)
+    for (const id of ed.ids) {
+      const q = this.world.pieces[id];
+      this.editOf.delete(id);
+      this.growing.delete(id);
+      if (!q?.alive) continue;
+      this.world.remove(id);
+      this.events.push({ t: 'pieceKill', id, x: q.x, y: q.y, z: q.z });
+    }
+    this.buildKeys.set(key, ids[0]!);
+    this.edits.set(key, { base, ids, variant: nv });
+    this.sfx(Sfx.Build, p);
+    return true;
+  }
+
   private tryBuild(p: Player): void {
     const b = p.body;
     if (b.mode === Mode.Swim || b.mode === Mode.Vehicle || b.mode === Mode.Downed) return;
@@ -1870,4 +1937,65 @@ export function rayCapsule(
     }
   }
   return best;
+}
+
+/** Teilstücke eines bearbeiteten Bauteils als [x, y, z, hx, hy, hz]. Variante 0 = ganz. */
+export function editParts(base: Piece, variant: number): [number, number, number, number, number, number][] {
+  const { x, y, z, hx, hy, hz } = base;
+  if (variant === 0 || base.kind === Kind.BRamp) return [[x, y, z, hx, hy, hz]];
+  if (base.kind === Kind.BFloor) {
+    // Loch 2 × 2 m in der Mitte: zwei lange und zwei kurze Streifen (je 1 m breit)
+    const e = hx / 4;
+    return [
+      [x, y, z - hz + e, hx, hy, e],
+      [x, y, z + hz - e, hx, hy, e],
+      [x - hx + e, y, z, e, hy, hz - 2 * e],
+      [x + hx - e, y, z, e, hy, hz - 2 * e],
+    ];
+  }
+  // Wand: Länge entlang x (hz dünn) oder z
+  const alongX = hx > hz;
+  const L = alongX ? hx : hz;
+  const ow = 0.8; // halbe Öffnungsbreite (1,6 m)
+  const jamb = (L - ow) / 2;
+  const bottom = y - hy;
+  const out: [number, number, number, number, number, number][] = [];
+  const seg = (off: number, half: number, y0: number, y1: number): void => {
+    const cy = (y0 + y1) / 2,
+      h = (y1 - y0) / 2;
+    if (h <= 0.01) return;
+    out.push(alongX ? [x + off, cy, z, half, h, hz] : [x, cy, z + off, hx, h, half]);
+  };
+  seg(-(ow + jamb), jamb, bottom, bottom + hy * 2);
+  seg(ow + jamb, jamb, bottom, bottom + hy * 2);
+  if (variant === 1) seg(0, ow, bottom + 2.8, bottom + hy * 2); // Tür 1,6 × 2,8 m
+  else {
+    seg(0, ow, bottom, bottom + 1.3); // Fenster 1,6 × 1,3 m
+    seg(0, ow, bottom + 2.6, bottom + hy * 2);
+  }
+  return out;
+}
+
+/** Abstand entlang des Strahls bis zum Quader (Mittelpunkt, Halbmaße), -1 = kein Treffer. */
+function rayBox(ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, cx: number, cy: number, cz: number, hx: number, hy: number, hz: number): number {
+  let t0 = 0,
+    t1 = Infinity;
+  const ax: [number, number, number, number][] = [
+    [ox, dx, cx - hx, cx + hx],
+    [oy, dy, cy - hy, cy + hy],
+    [oz, dz, cz - hz, cz + hz],
+  ];
+  for (const [o, d, lo, hi] of ax) {
+    if (Math.abs(d) < 1e-9) {
+      if (o < lo || o > hi) return -1;
+      continue;
+    }
+    let a = (lo - o) / d,
+      b = (hi - o) / d;
+    if (a > b) [a, b] = [b, a];
+    t0 = Math.max(t0, a);
+    t1 = Math.min(t1, b);
+    if (t0 > t1) return -1;
+  }
+  return t0;
 }
