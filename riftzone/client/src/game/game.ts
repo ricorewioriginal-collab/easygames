@@ -349,7 +349,11 @@ export class Game {
           if (this.session.config?.build) this.pendingActs.push(packAct(Act.BuildPiece, sh.n));
           break;
         case 'reload':
-          this.pendingActs.push(packAct(Act.Reload));
+          // im Baumodus bearbeitet dieselbe Taste das Bauteil im Fadenkreuz (Tür, Fenster, Loch, Rampe drehen)
+          this.pendingActs.push(packAct(s.build ? Act.Edit : Act.Reload));
+          break;
+        case 'edit':
+          this.pendingActs.push(packAct(Act.Edit));
           break;
         case 'interact':
           this.pendingActs.push(packAct(Act.InteractPress));

@@ -22,6 +22,7 @@ export type OneShot =
   | { k: 'piece'; n: number }
   | { k: 'reload' }
   | { k: 'interact' }
+  | { k: 'edit' }
   | { k: 'buildMat' }
   | { k: 'drop' }
   | { k: 'ui'; a: UiAction }

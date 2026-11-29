@@ -35,7 +35,8 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Zerstörbare Objekte (Wände, Häuser, Bäume, Felsen, Autos, Zäune, Kisten …) | ✅ Fundamente und Brücken sind absichtlich unzerstörbar |
 | Fahrzeug „Rift-Buggy“ (4 Sitze, Boost, Handbremse, Rammen, Schaden, Explosion) | ✅ Beifahrer können schießen |
 | Interaktive Objekte: Türen, Riftkisten, Munitionskisten, Sprungpads | ✅ |
-| Bearbeiten (Editieren) gebauter Teile, Dachstücke | ❌ nicht umgesetzt |
+| Bearbeiten gebauter Teile (Baumodus + Nachladen-Taste bzw. „✎ Bearbeiten“): Wand → Tür → Fenster → ganz, Boden → Loch → ganz, Rampe umdrehen; Ziel auch durch die Öffnung | ✅ |
+| Dachstücke | ❌ nicht umgesetzt |
 
 ## Gegner-KI
 
