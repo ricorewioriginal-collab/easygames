@@ -24,7 +24,7 @@ export function createVFig({ T, G, TOUCH }) {
   function dress(P, name, o = {}) {
     let V = null, busy = false;
     P.vf = dt => {
-      if (V) return step(P, V);
+      if (V) return step(P, V, dt);
       if (busy || !P.ready || !P.mixer) return; busy = true;
       load(name).then(g => { V = init(P, g, o); }).catch(e => { console.warn('[Zotik] Gefährte', name, e && e.message); P.vf = null; });
     };
@@ -64,8 +64,28 @@ export function createVFig({ T, G, TOUCH }) {
     return V;
   }
 
-  function step(P, V) {
+  /* Umhang/Mantel aus Gliedern, die beim Laufen nach hinten wehen und nachschwingen */
+  function cape(V, c1, c2, len = .8, wid = .42, n = 5) {
+    const top = new T.Group(), m1 = new T.MeshToonMaterial({ color: c1, gradientMap: G, side: T.DoubleSide }), m2 = new T.MeshToonMaterial({ color: c2 ?? c1, gradientMap: G, side: T.DoubleSide });
+    let par = top; const seg = [], L = len / n;
+    for (let i = 0; i < n; i++) { const g = new T.Group(), w = wid * (1 + .22 * i / n); g.position.y = i ? -L : 0;
+      const a = new T.Mesh(new T.BoxGeometry(w, L * 1.04, .022), m1); a.position.y = -L / 2; a.castShadow = !TOUCH; g.add(a);
+      const b = new T.Mesh(new T.BoxGeometry(w * .22, L * 1.04, .024), m2); b.position.y = -L / 2; g.add(b);
+      par.add(g); seg.push({ g, a: 0, v: 0 }); par = g; }
+    (V.cloth = V.cloth || []).push({ seg, t: Math.random() * 6 }); return top;
+  }
+  const _w = new T.Vector3();
+  function swing(P, V, dt) {
+    P.root.getWorldPosition(_w); const sp = V.lp && dt > 0 ? Math.min(8, _w.distanceTo(V.lp) / dt) : 0; V.lp = (V.lp || new T.Vector3()).copy(_w);
+    V.sp = (V.sp || 0) + (sp - (V.sp || 0)) * Math.min(1, dt * 6);
+    for (const C of V.cloth) { C.t += dt * (2.5 + V.sp);
+      C.seg.forEach((s, i) => { const tg = (i ? .12 : .1 + Math.min(.9, V.sp * .22)) + Math.sin(C.t * 2.2 - i * .9) * (.03 + .025 * V.sp);
+        s.v += ((tg - s.a) * 60 - s.v * 9) * dt; s.a += s.v * dt; s.g.rotation.x = s.a; }); }
+  }
+
+  function step(P, V, dt = 1 / 60) {
     for (const x of V.hide) x.visible = false;
+    if (V.cloth) swing(P, V, dt);
     const root = P.root, R = V.R; V.src.updateMatrixWorld(true); root.updateMatrixWorld(false);
     _ri.copy(root.matrixWorld).invert();
     /* Gerüst-Netz im Figurenraum (Drehung) */
@@ -88,7 +108,7 @@ export function createVFig({ T, G, TOUCH }) {
     if (V.first) { V.first = false; V.m.updateMatrixWorld(true);
       const hs = [V.db.rightwrist, V.db.leftwrist], qb = [sk.bones.find(b => norm(b.name) === 'fistr'), sk.bones.find(b => norm(b.name) === 'fistl')];
       for (const c of V.keep) { const j = qb.indexOf(c.parent); if (j >= 0 && hs[j]) hs[j].attach(c); }
-      if (V.deco) V.deco((bn, obj, off) => { const b = V.db[bn]; if (!b || !obj) return; b.getWorldPosition(_p); root.add(obj); obj.position.copy(root.worldToLocal(_p)); if (off) obj.position.add(_v.fromArray(off)); root.updateMatrixWorld(true); b.attach(obj); }, V);
+      if (V.deco) V.deco((bn, obj, off) => { const b = V.db[bn]; if (!b || !obj) return; b.getWorldPosition(_p); root.add(obj); obj.position.copy(root.worldToLocal(_p)); if (off) obj.position.add(_v.fromArray(off)); root.updateMatrixWorld(true); b.attach(obj); }, V, (c1, c2, len, wid) => cape(V, c1, c2, len, wid));
     }
   }
   return { dress, load };
