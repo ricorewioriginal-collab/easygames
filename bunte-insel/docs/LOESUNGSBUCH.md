@@ -598,7 +598,7 @@ Eine bunte Hüpf-Insel über die Brücke im Westen (🧭 → „Hüpfland“). P
 - 🐞 Käfer im Sammelbuch: 0 von 14 (Kescher im Gras)
 - 🐚 Funde im Sammelbuch: 0 von 14 (glitzernde Stellen am Strand)
 - 🎪 Heute: Angelfest – Heute beißen die Fische besser – seltene sind dreimal so oft da, und die ersten 5 Fänge geben extra ⭐!
-- 🌟 Tagesglück: heute 🐬 Delfi fangen (+2 ⭐)
+- 🌟 Tagesglück: heute 🦪 Perlmuschel fangen (+2 ⭐)
 
 ### 🎬 Dampfer-Hafen
 
@@ -857,6 +857,8 @@ So bekommst du jeden Sticker:
 | 🌞 Hüpf-Held | Schaffe die Geschichte des Hüpflands (Der Sonnenstern) |
 | 🏛️ Museums-Forscher | Bring Ida 10 Stücke ins Inselmuseum |
 | 💭 Wunscherfüller | Erfülle an einem Tag alle 3 Wünsche der Bewohner |
+| 🛠️ Bastelprofi | Bastle 5 verschiedene Sachen an Bennos Bastelbank |
+| 🏡 Dekorateur | Stell 3 gebastelte Sachen draußen auf |
 | 🌀 Portal-Finder | Finde das Taschi-Portal in Taschi-Land |
 | 🚀 Portal-Reisender | Reise durchs Portal ins Taschi-Spiel |
 | 🌀 Weltenreisender | Reise durch ein Spiel-Portal in eine andere Welt |
