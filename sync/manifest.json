@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "c26d878c5243",
- "generated": "2026-11-30T01:31:24+01:00",
- "commit": "9b20e12b990aff2f5f910df13e69e8a594d25734",
+ "version": "904b92bb4239",
+ "generated": "2026-11-30T01:45:53+01:00",
+ "commit": "c8e90cfc2afb3474a3e7cef74cb1d9b64da3ec8d",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -8068,8 +8068,13 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 112010,
-   "h": "cc18b1386e5b2838982f13426e250f6e5d72675232d18fad19265f1240e62aa9"
+   "s": 112037,
+   "h": "1d1e01d834ec8b497c9fb36f524fe53a62ca25ef0aab54d63aa85e5631081e05"
+  },
+  {
+   "p": "bunte-insel/js/accessoires.js",
+   "s": 6386,
+   "h": "2fc000983fc862d6cbfcbd355e5e8e51e34c018bbe8c8e760b87e2215d1c29ce"
   },
   {
    "p": "bunte-insel/js/arcade.js",
@@ -8123,8 +8128,8 @@
   },
   {
    "p": "bunte-insel/js/buch-data.js",
-   "s": 32029,
-   "h": "c48ad0e0cfbac1bdd04a84e258a01ab904caa17983197b747ab38b6bd50d76c2"
+   "s": 32861,
+   "h": "b7f689ad5b5a93824255c49ee8ecab1316b611068e73bf93f4ef303127944f28"
   },
   {
    "p": "bunte-insel/js/buch.js",
@@ -8143,8 +8148,8 @@
   },
   {
    "p": "bunte-insel/js/bunte-insel.min.js",
-   "s": 1981395,
-   "h": "e271a8b2973c0bdd9c027bd56fdcce3361aece264e024439b2ef5fad247e02fb"
+   "s": 1990906,
+   "h": "2f656c0e9d572f55c500876a76449184d5242a3561926c69b2d6d5c9c3b4764f"
   },
   {
    "p": "bunte-insel/js/camp.js",
@@ -8218,8 +8223,8 @@
   },
   {
    "p": "bunte-insel/js/figuren.js",
-   "s": 9577,
-   "h": "84f52e60191faa9b79e144db5b23b6452f40586833a8e8688766ae8e96705dfb"
+   "s": 13360,
+   "h": "21d274e3519c1b83c0463aa4b58522e9077757fb5a646c9259b99d74fac17fa0"
   },
   {
    "p": "bunte-insel/js/flair.js",
@@ -8278,8 +8283,8 @@
   },
   {
    "p": "bunte-insel/js/i18n-en.js",
-   "s": 294465,
-   "h": "8b5e66442a0fdb0d4b3850b19e078e7d109872b6b3362d667128cec7bd24e818"
+   "s": 296160,
+   "h": "f67c6befe9066c559f2dbc7b70b424ec9e174e8c6f15e56cc339ee325e5b34e0"
   },
   {
    "p": "bunte-insel/js/i18n.js",
@@ -8338,13 +8343,13 @@
   },
   {
    "p": "bunte-insel/js/main.js",
-   "s": 334541,
-   "h": "5cded0c5d2e7593a720228e0f21629e9f77edf1172ca9806284478af40352ac8"
+   "s": 337537,
+   "h": "299d8077cc4e3264f2a1abdd268be918eedd75de7a152d47a483c59494bd1e60"
   },
   {
    "p": "bunte-insel/js/meta.js",
-   "s": 14495,
-   "h": "7523f28ccc19a2a4854e0cca61bd53cdfaeb2c163b767127cf54353102ea9cd1"
+   "s": 14582,
+   "h": "90ba7309f936d5a4f17937af84cb508a50fcf62136c85fef72177e16545d1391"
   },
   {
    "p": "bunte-insel/js/mini.js",
@@ -8378,8 +8383,8 @@
   },
   {
    "p": "bunte-insel/js/pack.js",
-   "s": 31110,
-   "h": "aec05a62b6c9e9b9fc43f9de05daf424740bfa970833b87b9a9e1644c1d2679a"
+   "s": 32058,
+   "h": "81dc25ad58d063c2c57a5b5f792ffdf4f1adde3a6a07206d74a4b81638d6d475"
   },
   {
    "p": "bunte-insel/js/parcours.js",
@@ -8533,8 +8538,8 @@
   },
   {
    "p": "bunte-insel/js/util.js",
-   "s": 80976,
-   "h": "7caa21de0a332906ceb34b1302c4a9e55ed981732764281fea1049d0765953b9"
+   "s": 80996,
+   "h": "155a9ee6aa14bf4f4d46fec34138253f06149469bd4fea7cf729e797db67dd04"
   },
   {
    "p": "bunte-insel/js/vehicles.js",
@@ -8668,8 +8673,8 @@
   },
   {
    "p": "bunte-insel/models/figuren.bin",
-   "s": 299536,
-   "h": "475041d34766418956b70c37f2aa2bc60cd72fe6d5c83017e646b26391897281"
+   "s": 44792,
+   "h": "2b2e0d4fc6d1fe6e7ec0eb854c0f54c1cfdec6dcd981bdf775261b4c42613211"
   },
   {
    "p": "bunte-insel/models/taschis.bin",
@@ -20754,7 +20759,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241238,
-   "h": "8f56dc0e09c94d80844faf83acd5c919b4cd97b6021e1bf9f91233e3fbd143a9"
+   "h": "57443f5b5b9e8e644f97cfb08aa767f93ab5139da91f555456348733c76fa02a"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
