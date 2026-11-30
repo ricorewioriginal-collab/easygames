@@ -779,9 +779,19 @@ const CAST_KK={mira:['ad_ma',/Hat/,{r:'staff'},{hair:0x4a86f0,top:0xc8d8ff,top2:
 /* Sketchfab-Figuren (CC-BY, models/sf/) für Gäste und Märchen-Rollen: Modell, Höhe, Farbton-Drehung */
 const SF_CAST={kael:['rogue',1.78,0],toren:['ritter',1.86,0],mirael:['anime',1.62,.9],eryn:['anime',1.6,-1.6],aera:['anime',1.58,2.4],
   garrik:['ritter',1.9,.5],little:['ritter',2,-.4],stella:['anime',1.6,-.5],dame:['anime',1.62,1.7],schatzmeister:['rogue',1.72,1.3]};
+/* Gefährten als Anime-Modelle nach Master Sheet (models/vf, vfig.js); Wert: Zubehör am neuen Modell */
+const vfMat=c=>new T.MeshToonMaterial({color:c,gradientMap:TOONG});
+const VF_CAST={mira:(w,A)=>w('chest',A.cape(0x22336e,0x4a86f0),[0,-.02,-.11]),   // blauer Umhang mit Mondstreifen
+  lyra:(w,A)=>{const c=A.cape(0xece6f4,0x6a2aa8);c.scale.set(1.1,1.1,1);w('chest',c,[0,-.02,-.11])},   // langer weißer Mantel mit Lila
+  nia:()=>{},rovan:(w,A)=>w('chest',A.cape(0x2a3a5a,0x7a4a2a),[0,-.02,-.12]),
+  prof:w=>{const g=new T.Group(),bm=vfMat(0xf2f2f2),gm=vfMat(0x8a5a2a),lm=new T.MeshBasicMaterial({color:0x6ad8ff});   // weißer Bart, Schutzbrille auf der Stirn
+    const b=new T.Mesh(new T.SphereGeometry(.075,12,10),bm);b.scale.set(1,1.1,.6);b.position.set(0,.0,.07);g.add(b);
+    const mu=new T.Mesh(new T.SphereGeometry(.04,10,8),bm);mu.scale.set(1.6,.5,.6);mu.position.set(0,.045,.1);g.add(mu);
+    for(const x of[-.045,.045]){const r=new T.Mesh(new T.TorusGeometry(.03,.012,8,16),gm);r.position.set(x,.165,.1);g.add(r);const l=new T.Mesh(new T.CircleGeometry(.026,14),lm);l.position.set(x,.165,.104);g.add(l)}
+    const band=new T.Mesh(new T.TorusGeometry(.115,.01,6,24),gm);band.rotation.x=Math.PI/2;band.position.set(0,.165,.0);band.scale.set(1,1.05,1);g.add(band);w('head',g,[0,0,0])}};
 const sfCast=id=>{const c=SF_CAST[id];if(!c)return null;const P=KK.sfig(c[0],{h:c[1],hue:c[2]});return{root:P.root,kk:P}};
 function kkCast(id){if(SF_CAST[id])return sfCast(id);const c=CAST_KK[id]||CAST_KK.rovan,g=c[3]?null:GLOOK[id],pal=c[3]||{hair:g.hair,top:g.cloth,top2:g.cape||g.cloth2,pants:g.cloth2,eye:g.eye};
-  const P=KK.char(c[0],{h:c[4]||1.66*(g&&g.sc||1),hide:c[1],pal,...c[2]});return{root:P.root,kk:P}}
+  const P=KK.char(c[0],{h:c[4]||1.66*(g&&g.sc||1),hide:c[1],pal,...c[2],...(VF_CAST[id]&&!/[?&]novf/.test(location.search)?{vf:id,vfDeco:VF_CAST[id]}:{})});return{root:P.root,kk:P}}
 function makeVillager(o){
   // Stilisierte Figuren passend zu Zotik: großer Kopf mit Augen, Brauen, Mund und Wangen, Frisuren, Gürtel, Stiefel
   const root=new T.Group(),body=new T.Group();root.add(body);
