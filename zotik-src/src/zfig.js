@@ -13,11 +13,20 @@ export function createZFig({ T }) {
   const load = () => file || (file = new Promise((res, rej) => new GLTFLoader().load('models/zf/zotik.glb', res, null, rej)));
   const _q = new T.Quaternion(), _q2 = new T.Quaternion(), _m = new T.Matrix4(), _inv = new T.Matrix4(), _s = new T.Vector3(), _p = new T.Vector3();
 
+  /* Fellton aus dem Editor: nur kräftig orange Texel (Fell) werden umgefärbt, Weste, Augen und helles Fell bleiben */
+  const FUR = { value: new T.Vector3(1, 1, 1) }, FUR0 = new T.Color(0xff8a22).convertSRGBToLinear(), _c = new T.Color();
+  function furTint(o) {
+    const m = o.material = o.material.clone();
+    m.onBeforeCompile = sh => { sh.uniforms.uFur = FUR; sh.fragmentShader = 'uniform vec3 uFur;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+      '#include <map_fragment>\n  { vec3 c = diffuseColor.rgb; float k = smoothstep(.25, .5, c.r - c.b) * step(c.g, c.r); diffuseColor.rgb = mix(c, min(c * uFur, vec3(1.)), k); }'); };
+  }
+  function setFur(col) { _c.copy(col).convertSRGBToLinear(); FUR.value.set(_c.r / FUR0.r, _c.g / FUR0.g, _c.b / FUR0.b); }
+
   /** Modell an das Fuchs-Gerüst f hängen; Promise, fertig wenn sichtbar */
   function attach(f, height) {
     return load().then(g => {
       const zg = new T.Group(), m = skClone(g.scene); zg.add(m); zg.name = 'zfig';
-      const bones = {}; m.traverse(o => { if (o.isBone) bones[o.name.replace(/^mixamorig:?/, '').replace(/_\d+$/, '')] = o; if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false; if (o.material.map) o.material.map.anisotropy = 8; o.material.envMapIntensity = .55; } });
+      const bones = {}; m.traverse(o => { if (o.isBone) bones[o.name.replace(/^mixamorig:?/, '').replace(/_\d+$/, '')] = o; if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false; if (o.material.map) o.material.map.anisotropy = 8; o.material.envMapIntensity = .55; furTint(o); } });
       const mixer = new T.AnimationMixer(m), act = {};
       for (const c of g.animations) { const a = mixer.clipAction(c); a.play(); a.setEffectiveWeight(c.name === 'Idle' ? 1 : 0); act[c.name] = a; }
       mixer.update(.4); m.updateMatrixWorld(true);
@@ -43,7 +52,7 @@ export function createZFig({ T }) {
         const kn = new T.Mesh(new T.SphereGeometry(.075, 10, 8), f.mats.GR); kn.position.set(.06, -.05, .14); kn.scale.set(1, .85, .8); ring.add(kn);
         ring.position.set(n.x, n.y - .07, n.z + .01); f.body.add(ring); f.body.updateMatrixWorld(true); bones.Neck.attach(ring);
       } pin(f.handSword, 'LeftHand'); pin(f.backSword, 'Spine2');
-      const Z = { scOff: f.scarf && bones.Neck ? new T.Vector3(-.1, -.02, -.16) : null, zg, mixer, act, bones, MAP, ref, hide, w: 0, wl: 0, spd: 0, on: true };
+      const Z = { fur: FUR, scOff: f.scarf && bones.Neck ? new T.Vector3(-.1, -.02, -.16) : null, zg, mixer, act, bones, MAP, ref, hide, w: 0, wl: 0, spd: 0, on: true };
       f.zf = Z; return Z;
     });
   }
@@ -52,6 +61,7 @@ export function createZFig({ T }) {
   function tick(f, dt, mv, pose, legs) {
     const Z = f.zf; if (!Z || !Z.on) return;
     for (const o of Z.hide) o.visible = false;
+    if (f.mats && f.mats.O) setFur(f.mats.O.color);
     const run = Math.min(1, Math.max(0, (mv - .55) / .35)), walk = Math.min(1, mv / .25) * (1 - run), idle = 1 - Math.min(1, mv / .25);
     const A = Z.act; if (A.Idle) A.Idle.setEffectiveWeight(idle); if (A.Walk) A.Walk.setEffectiveWeight(walk); if (A.Run) A.Run.setEffectiveWeight(run);
     if (A.Walk) A.Walk.setEffectiveTimeScale(.75 + mv * .5); if (A.Run) A.Run.setEffectiveTimeScale(.8 + Math.max(0, mv - 1) * .4);

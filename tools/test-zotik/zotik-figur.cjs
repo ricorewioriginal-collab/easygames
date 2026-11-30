@@ -16,5 +16,7 @@ const { chromium, ARGS, open, intro } = require('./lib.cjs');
   const at = await p.evaluate(() => { const Z = __zotik, f = Z.fox, zf = f.zf, q0 = zf.bones.LeftArm.quaternion.clone(); Z.pl.iframes = 99; Z.startAttack(); let w = 0, d = 0;
     for (let i = 0; i < 12; i++) { Z.step(1 / 60, 1); Z.zfTick(1 / 60); w = Math.max(w, zf.w); d = Math.max(d, zf.bones.LeftArm.quaternion.angleTo(q0)); } return { w: +w.toFixed(2), d: +d.toFixed(2), sw: f.handSword.visible }; });
   ok('Angriff: Arm folgt der Schwerthaltung des Gerüsts', at.w > .5 && at.d > .2, JSON.stringify(at));
+  const fur = await p.evaluate(() => { const Z = __zotik, f = Z.fox, c0 = f.mats.O.color.getHex(); f.mats.O.color.setHex(0xf5a860); Z.zfTick(1 / 60); const v = f.zf.fur.value.toArray(); f.mats.O.color.setHex(c0); Z.zfTick(1 / 60); return { apr: v.map(x => +x.toFixed(2)), std: f.zf.fur.value.toArray().map(x => +x.toFixed(2)) }; });
+  ok('Fellton aus dem Editor färbt das Modell', fur.apr[2] > 2 && Math.abs(fur.std[0] - 1) < .05 && Math.abs(fur.std[2] - 1) < .05, JSON.stringify(fur));
   ok('keine Fehler', !p.errs.length, p.errs.join(' | '));
   console.log(`${res.filter(Boolean).length}/${res.length} bestanden`); await b.close(); process.exit(res.every(Boolean) ? 0 : 1); })();
