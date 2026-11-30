@@ -168,7 +168,7 @@ BI.createFun = function (G) {
     const dx = T.x - fx0, dz = T.z - fz0, l = Math.hypot(dx, dz) || 1; T.wx = dx / l; T.wz = dz / l; T.wob = 1; A.bonk(); G.say(WORDS[(Math.random() * WORDS.length) | 0], 700);
     fx.burst(T.x - T.wx * .5, 1.3, T.z - T.wz * .5, 6, [BI.C.dust, BI.C.white], 2.5, .5, 26, 6);
     for (let i = 0; i < 12; i++) fx.emit(T.x + (Math.random() - .5) * 2.2, (T.top || 3.6) + Math.random(), T.z + (Math.random() - .5) * 2.2, (Math.random() - .5) * 1.5, .5, (Math.random() - .5) * 1.5, 2.4, 24, .3 + Math.random() * .3, .75, .3, 1.5, .95);
-    if (T.cd > 0) return; T.hp--; if (Math.random() < .35) apple(T);
+    if (T.cd > 0) return; T.hp--; if (Math.random() < .35) apple(T); if (G.W.onTreeHit) G.W.onTreeHit(T); /* Basteln: manchmal fällt ein Ast herunter */
     if (T.hp <= 0) { T.cd = 25; T.hp = 5; for (let i = 0; i < 4; i++) apple(T); A.fanfare(); G.addStars(3); G.say(T.still ? '🏆 Geschafft! Der Baum schüttelt alle Äpfel ab! +3 ⭐' : '🏆 TIMBER! Der Baum fällt um! +3 ⭐', 2800); fx.burst(T.x, 3, T.z, 40, [BI.C.gold, BI.C.pink, BI.C.green, BI.C.white], 8, 1.6, 26, 9); }
   };
   function updateApples(dt) {
