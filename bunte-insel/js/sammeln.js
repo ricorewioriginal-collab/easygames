@@ -70,6 +70,7 @@ BI.createSammeln = function (G) {
   function waterSpot() {
     if (!onFoot()) return null; const lk = W.lake;
     if (lk) { const d = Math.hypot(P.x - lk.x, P.z - lk.z); if (d < lk.r + 5) { const k = d > 4.6 ? 4.5 / d : 1; return { x: P.x + (lk.x - P.x) * k, z: P.z + (lk.z - P.z) * k, y: .07, lake: true }; } }
+    if (W.stream) { const q = W.stream.near(P.x, P.z); if (q && q.d < 3.6 && q.d > .6 && P.y < .5) return { x: q.x, z: q.z, y: .07, lake: true }; } /* Bach im Bachtal (js/bachtal.js): Seefische */
     const h = isle();
     if (h && h.d > h.R - 5 && h.d < h.R + 10 && W.seaAt && !W.seaAt(P.x, P.z)) {
       const dx = (P.x - h.cx) / Math.max(.1, h.d), dz = (P.z - h.cz) / Math.max(.1, h.d);
