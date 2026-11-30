@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "813e5c0412a9",
- "generated": "2026-11-30T01:45:53+01:00",
- "commit": "c8e90cfc2afb3474a3e7cef74cb1d9b64da3ec8d",
+ "version": "c5d6a0b16d7d",
+ "generated": "2026-11-30T01:38:15+00:00",
+ "commit": "53955b7d3f6b17c2d5dbf0c1433bf8f40f780529",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -8068,8 +8068,8 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 112037,
-   "h": "1d1e01d834ec8b497c9fb36f524fe53a62ca25ef0aab54d63aa85e5631081e05"
+   "s": 112060,
+   "h": "e6893775c4f5342be747cb974c0cb7b57edf18c0b1bdd8c462f0760e4497ded8"
   },
   {
    "p": "bunte-insel/js/accessoires.js",
@@ -8107,6 +8107,11 @@
    "h": "0e2b261e61de0bca2b22b06106beeffd0e927acc917c60d9095bead9d9b68ba2"
   },
   {
+   "p": "bunte-insel/js/bachtal.js",
+   "s": 11738,
+   "h": "75d0f0cafa95ac6531802b4bd03c60ec9f3455ce4dbc094ad9a0213462eeed5c"
+  },
+  {
    "p": "bunte-insel/js/badestrand.js",
    "s": 16514,
    "h": "3ef980d0b58279336a3aa9c5ad64c2f3cbe1dd0baa2b8559e6d0404ef26307ed"
@@ -8128,8 +8133,8 @@
   },
   {
    "p": "bunte-insel/js/buch-data.js",
-   "s": 32861,
-   "h": "b7f689ad5b5a93824255c49ee8ecab1316b611068e73bf93f4ef303127944f28"
+   "s": 33067,
+   "h": "73a79d21b648b83af6722f64d168b8b0c2e9b74dc9f145cf542514f3390b29b6"
   },
   {
    "p": "bunte-insel/js/buch.js",
@@ -8148,8 +8153,8 @@
   },
   {
    "p": "bunte-insel/js/bunte-insel.min.js",
-   "s": 1990906,
-   "h": "2f656c0e9d572f55c500876a76449184d5242a3561926c69b2d6d5c9c3b4764f"
+   "s": 1999431,
+   "h": "8d5af8399fa909f12ca251e750e5700d5683ee7cc73caf9e5eb5f4d58197376b"
   },
   {
    "p": "bunte-insel/js/camp.js",
@@ -8283,8 +8288,8 @@
   },
   {
    "p": "bunte-insel/js/i18n-en.js",
-   "s": 296160,
-   "h": "f67c6befe9066c559f2dbc7b70b424ec9e174e8c6f15e56cc339ee325e5b34e0"
+   "s": 296250,
+   "h": "54552f985fec11d799194d7db7bd9b3b89e6e4d5f7bfa986a710543c4750177c"
   },
   {
    "p": "bunte-insel/js/i18n.js",
@@ -8343,8 +8348,8 @@
   },
   {
    "p": "bunte-insel/js/main.js",
-   "s": 337537,
-   "h": "299d8077cc4e3264f2a1abdd268be918eedd75de7a152d47a483c59494bd1e60"
+   "s": 337815,
+   "h": "3846ba7f5f564c14bc406b5cf343a1cc1425b379157c9ca3ad852fdd01e342ce"
   },
   {
    "p": "bunte-insel/js/meta.js",
@@ -8453,8 +8458,8 @@
   },
   {
    "p": "bunte-insel/js/sammeln.js",
-   "s": 27751,
-   "h": "96e3c97aaa40dfff03dfc409eb7931060f4f12de222be3ac0c16f7171a256a6f"
+   "s": 27948,
+   "h": "4eabd9d54a0d199dfb1191fe636d4a2948a69193831346dd6da05a28d399dcac"
   },
   {
    "p": "bunte-insel/js/schatz.js",
@@ -8568,8 +8573,8 @@
   },
   {
    "p": "bunte-insel/js/world.js",
-   "s": 91733,
-   "h": "76c71711d3e735d2ac9a7690196965b39ab5ddb61ce436a897f08e570988b6fd"
+   "s": 92426,
+   "h": "9058bf530d128c31837ae60d6870ca90a4071b358ec05935ee79423f83b418bd"
   },
   {
    "p": "bunte-insel/js/wuensche.js",
@@ -20759,7 +20764,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241239,
-   "h": "65648b6e869698d30f7e18e5f609fc5fe9ea701a54f719d5f48197c3bed978a6"
+   "h": "0eb3c81a0e1266cd7efc3cadec11105bbce49b64f909a5b12b39060cb732178c"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

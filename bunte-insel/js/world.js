@@ -95,6 +95,7 @@ BI.buildWorld = function (scene) {
       }
     }
     if (W.lock && W.lock.length) for (const o of W.lock) { if (!o.on) continue; const dx = px - o.x, dz = pz - o.z, d = Math.hypot(dx, dz); if (d < o.r) { if (d > 1e-6) { px = o.x + dx / d * o.r; pz = o.z + dz / d * o.r; } else px = o.x + o.r; hit = true; } } /* Story-Modus: noch gesperrte Welten */
+    if (W.hills && !swim && alt == null) for (const o of W.hills) { if (!o.rv) continue; const dx = px - o.x, dz = pz - o.z, d = Math.hypot(dx, dz), m = r + o.rv; if (d < m) { if (d > 1e-6) { px = o.x + dx / d * m; pz = o.z + dz / d * m; } else px = o.x + m; hit = true; } } /* Hügel (Bachtal): Fahrzeuge und Figuren fahren nicht hinauf, nur zu Fuß über die Treppe */
     if (W.dyn.length) for (const o of W.dyn) { if (!o.on) continue; const dx = px - o.x, dz = pz - o.z, d = Math.hypot(dx, dz), m = r + o.r; if (d < m) { if (d > 1e-6) { px += dx * (m - d) / d; pz += dz * (m - d) / d; } else px += m; hit = true; } } /* bewegliche Hindernisse (Rätsel-Blöcke, Tore) */
     if (W.vox && W.vox.count) { const v = W.vox.push(px, pz, r, alt == null ? 0 : alt); if (v) { px = v.x; pz = v.z; hit = true; } } /* Blöcke im Bauland */
     const rad = Math.hypot(px, pz);
@@ -834,6 +835,7 @@ BI.buildWorld = function (scene) {
     for (const t of W.stations) if (x > t.plat[0] && x < t.plat[2] && z > t.plat[1] && z < t.plat[3]) return .2;
     const S = W.ship; if (S) { const d = S.deck, r = S.ramp; if (x > d.x0 && x < d.x1 && z > d.z0 && z < d.z1) return d.y; if (x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) return d.y * (x - r.x0) / (r.x1 - r.x0); }
     if (Math.abs(x) < 2.5 && z > 156 && z < 208) return .65;
+    if (W.hills) for (const H of W.hills) { const h = H.floor(x, z); if (h != null && h <= maxY + .65) return h; } /* begehbare Hügel (js/bachtal.js) */
     if (x * x + z * z > 203 * 203 && W.seaAt(x, z)) return -.05; /* Meer: man schwimmt knapp unter der Oberfläche */
     return W.deco ? W.deco.get(x, z) : 0; /* Gehweg/Platz/Straße: auf dem Belag stehen, nicht darin */
   };
@@ -841,6 +843,7 @@ BI.buildWorld = function (scene) {
   const stepAt = (x, z, y) => { const hi = h => h > y + .7 && h < y + 1.7;
     if (W.zotik && hi(W.zotik.floor(x, z))) return true; if (W.radio && hi(W.radio.floor(x, z))) return true;
     if (W.isles) for (const I of W.isles) if (I.floor && Math.abs(x - I.x) < I.R + 12 && Math.abs(z - I.z) < I.R + 12 && hi(I.floor(x, z))) return true;
+    if (W.hills) for (const H of W.hills) { const h = H.floor(x, z); if (h != null && h > y + .7) return true; } /* Hügel-Klippen: jede zu hohe Kante ist eine Wand */
     return false; };
   W.stepWall = (x, z, y, r) => { if (x > 2800) return false; r = r == null ? .35 : r; return stepAt(x, z, y) || (r > 0 && (stepAt(x + r, z, y) || stepAt(x - r, z, y) || stepAt(x, z + r, y) || stepAt(x, z - r, y))); };
   W.onDeck = (x, z) => { const S = W.ship; return x > S.deck.x0 && x < S.deck.x1 && z > S.deck.z0 && z < S.deck.z1; };
