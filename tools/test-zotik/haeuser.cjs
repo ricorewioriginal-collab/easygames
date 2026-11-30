@@ -15,8 +15,10 @@ const { chromium, ARGS, open, intro } = require('./lib.cjs');
   const col = await p.evaluate(() => { const Z = __zotik, H = Z.HOUSES.find(q => q.sk); const t = (lx, lz) => { const o = { x: H.x + lx * H.c + lz * H.s, z: H.z - lx * H.s + lz * H.c, y: H.y + .2 }, x0 = o.x, z0 = o.z; Z.pushOut(o, .4); return Math.hypot(o.x - x0, o.z - z0) > .05; };
     return { wand: t(H.w / 2 - .2, 0), tuer: t(0, H.d / 2 - .2) }; });
   ok('Kollision: Seitenwand schiebt weg, Tür bleibt frei', col.wand && !col.tuer, JSON.stringify(col));
-  await p.evaluate(() => __zotik.switchWorld(2)); await p.waitForTimeout(500);
-  const w2 = await p.evaluate(() => __zotik.HOUSES.filter(H => H.sk).length);
-  ok('Andere Welten behalten ihren eigenen Baustil', w2 === 0, 'Welt 2: ' + w2);
+  const per = {};
+  for (const w of [2, 3, 4, 6, 7, 8, 9, 10, 11]) { await p.evaluate(n => __zotik.switchWorld(n), w);
+    await p.waitForFunction(() => { const L = __zotik.HOUSES.filter(H => H.sk); return L.length && L.every(H => H.sk.children.length > 4); }, null, { timeout: 30000 }).catch(() => { });
+    per[w] = await p.evaluate(() => { const L = __zotik.HOUSES.filter(H => H.sk); return L.length + '/' + __zotik.HOUSES.length + (L.every(H => H.sk.children.length > 4) ? '' : ' leer'); }); }
+  ok('Jede Welt (2–11 außer Aqualis) trägt eigene Hausmodelle nach WORLDS_MASTER', Object.values(per).every(v => !/^0\//.test(v) && !/leer/.test(v)), JSON.stringify(per));
   ok('keine Fehler', !p.errs.length, p.errs.join(' | '));
   console.log(`${res.filter(Boolean).length}/${res.length} bestanden`); await b.close(); process.exit(res.every(Boolean) ? 0 : 1); })();

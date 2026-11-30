@@ -463,17 +463,21 @@ const PRISM=(()=>{const g=new T.CylinderGeometry(1,1,1,3,1);g.rotateZ(Math.PI/2)
 const DOME=new T.SphereGeometry(1,TOUCH?16:28,TOUCH?8:14,0,Math.PI*2,0,Math.PI/2);
 /* Lunaris-Häuser als echte Modelle (Sketchfab CC BY, models/hs, nach Master Sheet 2.0 Nr. 9: Fachwerk, blaue Dächer): Außenhülle über dem begehbaren Haus.
    Draußen sieht man das Modell, drinnen (H.f) den bisherigen Innenraum; Kollision, Tür, Dachklettern und Einrichtung bleiben unverändert. */
-let _hsP=null;const HSK=()=>_hsP||(_hsP=new Promise((res,rej)=>new GLTFLoader().load('models/hs/hs.glb',res,null,rej)).then(g=>{const m={};
-  for(const c of g.scene.children)if(/^p_?hs\d/.test(c.name)){c.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const mt=o.material;if(mt.map)mt.map.anisotropy=TOUCH?4:8;mt.envMapIntensity=.7});m[c.name.replace(/^p_?/,'')]=c}return m}));
+const _hsP={};const HSK=(f='hs')=>_hsP[f]||(_hsP[f]=new Promise((res,rej)=>new GLTFLoader().load('models/hs/'+f+'.glb',res,null,rej)).then(g=>{const m={};
+  for(const c of g.scene.children)if(/^p_?[a-z]+\d/.test(c.name)){c.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const mt=o.material;if(mt.map)mt.map.anisotropy=TOUCH?4:8;mt.envMapIntensity=.7});m[c.name.replace(/^p_?/,'')]=c}return m}));
 const HSKIN_OK=new Set(['home','potions','magic','smith','tavern','church']);
-function houseSkin(H0,g,w,d,h,rh,kind){const k=kind==='church'?'hs4':kind==='tavern'?'hs2':kind==='smith'?'hs3':['hs1','hs3','hs2'][(Math.abs(Math.round(H0.x*7+H0.z*13)))%3];
+/* Hausmodelle je Welt nach WORLDS_MASTER (models/hs/hs<welt>.glb): Elaris Baum-/Elfenhäuser, Valdoria Fachwerk-Stadt, Solmera Lehmhäuser, Frosthain Schneehütten, Ignara Steintürme/Schmiede, Noctaris Gotik, Astralis/Elyndra/Welt 11 Türme (hs9) */
+const WSK={1:{f:'hs',pick:{church:'hs4',tavern:'hs2',smith:'hs3'},home:['hs1','hs3','hs2']},2:{f:'hs2',home:['e1','e2','e3']},3:{f:'hs3',pick:{smith:'v3'},home:['v1','v1','v3']},4:{f:'hs4',home:['s1','s2']},
+  6:{f:'hs6',home:['f1','f2'],base:{f2:.4}},7:{f:'hs7',pick:{smith:'i1'},home:['i2','i3','i1'],base:{i3:.5}},8:{f:'hs8',home:['n1','n2']},9:{f:'hs9',home:['t1'],base:{t1:.42}},10:{f:'hs9',home:['t2']},11:{f:'hs9',home:['t3']}};
+const hsWorld=HS=>{for(const k in WSK)if(HSTY[k]===HS)return(+k===1||!(WLD&&WLD.mw))&&(+k!==1||HS.f==='gable')?+k:0;return 0};
+function houseSkin(H0,g,w,d,h,rh,kind,wn=1){const W=WSK[wn],k=W.pick&&W.pick[kind]||W.home[(Math.abs(Math.round(H0.x*7+H0.z*13)))%W.home.length];const bf=W.base&&W.base[k]||1;
   H0.wm.visible=false;H0.roof.visible=H0.ceil.visible=false;for(const m of H0.wins)m.visible=false;
   const sk=new T.Group();H0.sk=sk;g.add(sk);
   /* Eingang vorn mittig (wie die Kollision): dunkle Türöffnung mit Holzrahmen vor der Fassade */
   const fz=(d+.5)/2+.02,dark=M(0x0c0806,{r:1}),fr=M(0x4a2e1c,{r:.8});sk.add(mk(G.box,dark,0,1.2,fz,1.5,2.4,.06,false));
   for(const sd of [-1,1])sk.add(mk(G.box,fr,sd*.8,1.25,fz+.03,.16,2.55,.12,false));sk.add(mk(G.box,fr,0,2.52,fz+.03,1.76,.16,.12,false));
-  HSK().then(m=>{const src=m[k];if(!src||!H0.sk)return;const c=src.clone(true),sz=src.userData.size||[1,1,1];
-    const sx=(w+.5)/sz[0],sz2=(d+.5)/sz[2],sy0=(h+rh+.8)/sz[1],sy=k==='hs4'?(sx+sz2)/2*.9:Math.max(sy0*.85,Math.min(sy0*1.3,(sx+sz2)/2));
+  HSK(W.f).then(m=>{const src=m[k];if(!src||!H0.sk)return;const c=src.clone(true),sz=src.userData.size||[1,1,1];
+    const sx=(w+.5)/(sz[0]*bf),sz2=(d+.5)/(sz[2]*bf),sy0=(h+rh+.8)/sz[1],sy=k==='hs4'||sz[1]>1.2?(sx+sz2)/2*.9:Math.max(sy0*.85,Math.min(sy0*1.3,(sx+sz2)/2));
     c.position.set(0,.15,0);c.scale.set(sx,sy,sz2);sk.add(c);renderer.shadowMap.needsUpdate=true}).catch(()=>{H0.wm.visible=true;H0.roof.visible=H0.ceil.visible=true;for(const m of H0.wins)m.visible=true;g.remove(sk);H0.sk=null})}
 function house(x,z,w,d,h,wall,roof,ry,opt){
   opt=opt||{};const g=new T.Group(),y=hgt(x,z),c=Math.cos(ry),sn=Math.sin(ry);g.position.set(x,y-.2,z);g.rotation.y=ry;
@@ -550,7 +554,7 @@ function house(x,z,w,d,h,wall,roof,ry,opt){
   if(TOWN.has(kind))TOWN.build(kind,{g,roofGroup,box,table,stool,barrel,lamp,rug,cup,solid,W2,w,d,h,t,Y,x,y,z,ry,H0,roof,wm});
   if(opt.chest){const q=W2(-w/2+t+.7,d/2-t-.8),o={id:opt.chest.id,x:q[0],z:q[1],m:makeChest(),reward:opt.chest.reward,pr:'Truhe öffnen'};o.m.position.set(q[0],y+.02,q[1]);o.m.rotation.y=ry+.4;scene.add(o.m);chests.push(o);solid(-w/2+t+.7,d/2-t-.8,.5,.4)}
   mergeStatic(roofGroup);mergeStatic(g,new Set([roofGroup,ceil,winG]));scene.add(g);colRect(x,z,w,d,ry);HOUSES.push(H0);if(opt.ar)H0.ar=1;houseClimb(H0,HS.f,w,d,h,y);
-  if(HS===HSTY[1]&&HS.f==='gable'&&!opt.ar&&!opt.noSkin&&HSKIN_OK.has(opt.kind||'home')&&!/[?&]noskin/.test(location.search))houseSkin(H0,g,w,d,h,Math.min(w,d)*.42+.6,opt.kind||'home');
+  {const wn=hsWorld(HS);if(wn&&!opt.ar&&!opt.noSkin&&HSKIN_OK.has(opt.kind||'home')&&!/[?&]noskin/.test(location.search))houseSkin(H0,g,w,d,h,Math.min(w,d)*.42+.6,opt.kind||'home',wn)}
   const gl=glow(WARM,5,x+Math.sin(ry)*d/2,y+1.6,z+Math.cos(ry)*d/2,.35*(opt.dim||1));scene.add(gl);return g;
 }
 /* Aussichtsturm je Welt: innen eine Wendeltreppe bis zur Plattform (Truhe oben), Form und Dach je Welt verschieden */
@@ -601,7 +605,7 @@ function houseClimb(H0,f,w,d,h,y){if(f==='spire')return;const B={x:H0.x,z:H0.z,c
   else if(f==='flat'){B.y=y+h+.25}else if(f==='dome'){const r0=Math.min(w,d)*.42;B.y=y+h+.22;B.f=(lx,lz)=>{const q=(lx*lx+lz*lz)/(r0*r0);return q<1?.9*r0*Math.sqrt(1-q):0}}
   else{const hh=h*.56;B.f=(lx,lz)=>hh*Math.max(0,1-Math.max(Math.abs(lx)/(w/2+.4),Math.abs(lz)/(d/2+.4)))}clbAdd(B)}
 function updHouses(dt){let cur=null;
-  for(const H of HOUSES){const dx=pl.x-H.x,dz=pl.z-H.z,lx=dx*H.c-dz*H.s,lz=dx*H.s+dz*H.c;H.in=Math.abs(lx)<H.w/2-.2&&Math.abs(lz)<H.d/2-.2&&!(H.top!=null&&pl.y>H.top-.5);if(H.in)cur=H;
+  for(const H of HOUSES){const dx=pl.x-H.x,dz=pl.z-H.z,lx=dx*H.c-dz*H.s,lz=dx*H.s+dz*H.c;H.in=Math.abs(lx)<H.w/2-.2&&Math.abs(lz)<H.d/2-.2&&!(H.top!=null&&pl.y>H.top-.5);if(H.in)cur=H;if(H.sk){const iv=H.f>0||H.in;if(H.iv!==iv){H.iv=iv;for(const o of H.sk.parent.children)if(o!==H.sk&&o!==H.roof&&o!==H.ceil&&!H.wins.includes(o))o.visible=iv}}
     const tg=H.in?1:0;if(H.f!==tg){H.f+=(tg-H.f)*Math.min(1,dt*7);if(Math.abs(H.f-tg)<.01)H.f=tg;const tr=H.f>0;if(H.wm.transparent!==tr){H.wm.transparent=tr;H.wm.needsUpdate=true}H.wm.opacity=H.fm.opacity=1-.9*H.f;H.wm.depthWrite=H.fm.depthWrite=!tr;if(H.fm.transparent!==tr){H.fm.transparent=tr;H.fm.needsUpdate=true}if(H.sk){H.sk.visible=H.f<.5;H.wm.visible=H.f>0}else{for(const m of H.wins)m.visible=H.f<.5;H.roof.visible=H.ceil.visible=H.f<.5}}}
   inH=cur;houseL.intensity+=((cur?1.0:0)-houseL.intensity)*Math.min(1,dt*7);if(cur)houseL.position.set(cur.x,cur.y+cur.h-.5,cur.z)}
 function lantern(x,z){const y=hgt(x,z),g=new T.Group();g.position.set(x,y,z);g.add(mk(G.cyl0,M(0x3a2a22),0,1.1,0,.07,2.2,.07));g.add(mk(G.sph0,M(0xffd890,{e:0xffc060,ei:2}),0,2.3,0,.22,.28,.22,false));g.add(glow(0xffc060,3.2,0,2.3,0,.75));scene.add(g);addCol(x,z,.2)}

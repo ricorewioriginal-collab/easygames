@@ -80,6 +80,27 @@ Aufbereitet mit `tools/make-zotik-houses.mjs` (verkleinert, Tür nach vorn gedre
 - hs3: „House (WIP)“ von Michael Stöter – https://sketchfab.com/3d-models/house-wip-1f640845afe94c5096ff052d952d7fd1 – CC BY 4.0
 - hs4: „Church“ von Rakshaan – https://sketchfab.com/3d-models/church-529528833b694171aca96cd83251c7dc – CC BY 4.0
 
+
+## hs/hs2–hs9.glb – Häuser der übrigen Welten nach WORLDS_MASTER (Sketchfab, CC BY 4.0)
+Aufbereitet mit `tools/make-zotik-houses.mjs`.
+- hs2 e1 (Elaris): „RTS Elf House Lv2 - Proto Series“ von BitGem – https://sketchfab.com/3d-models/rts-elf-house-lv2-proto-series-1fa30c7a2b8043a18b1cf53c79d4b9cd – CC BY 4.0
+- hs2 e2 (Elaris): „Treehouse concept“ von Piotr Pisiak – https://sketchfab.com/3d-models/treehouse-concept-2cb9edf4c11a4d52b4e3b0e8ac0d4fd9 – CC BY 4.0
+- hs2 e3 (Elaris): „Mushroom Village - House“ von Ergoni – https://sketchfab.com/3d-models/mushroom-village-house-4597d460ff1d4ed795563293f83d39a8 – CC BY 4.0
+- hs3 v1 (Valdoria): „Stilized house“ von D.Milekhin – https://sketchfab.com/3d-models/stilized-house-191a15100a9a487fa39540a208bed857 – CC BY 4.0
+- hs3 v3 (Valdoria): „The Blacksmith's“ von Aartee – https://sketchfab.com/3d-models/the-blacksmiths-d93444656b204ddd8270b9a9be0d99ec – CC BY 4.0
+- hs4 s1 (Solmera): „Stylized desert house“ von matasfizz – https://sketchfab.com/3d-models/stylized-desert-house-04bca46651cd4d2c8fbba51efb960251 – CC BY 4.0
+- hs4 s2 (Solmera): „Arabic house 4“ von Anatoli Sechenikov Vasiliev – https://sketchfab.com/3d-models/arabic-house-4-e4069e94d7b64f8da969b2c1adb3e7b3 – CC BY 4.0
+- hs6 f1 (Frosthain): „Snowy North American Chalet Cabin – Low Poly“ von ARTEL_3D – https://sketchfab.com/3d-models/snowy-north-american-chalet-cabin-low-poly-44ed4093f2904361898b9cbc3dcc1aa9 – CC BY 4.0
+- hs6 f2 (Frosthain): „Building in Christmas“ von Kayozz – https://sketchfab.com/3d-models/building-in-christmas-c3b3e36981c04ae0b35b4a3c86862eee – CC BY 4.0
+- hs7 i1 (Ignara): „The Blacksmith's“ von Aartee – https://sketchfab.com/3d-models/the-blacksmiths-d93444656b204ddd8270b9a9be0d99ec – CC BY 4.0
+- hs7 i2 (Ignara): „Temple Langlois“ von Audrey Langlois – https://sketchfab.com/3d-models/temple-langlois-089b83ea6414475ab765c4c3473de358 – CC BY 4.0
+- hs7 i3 (Ignara): „Free Stone Mage Tower“ von MarkoJantti – https://sketchfab.com/3d-models/free-stone-mage-tower-c5cb72c0bf994317912d45d2b61f7aa6 – CC BY 4.0
+- hs8 n1 (Noctaris): „Decrepit Fantasy Neo-Gothic House“ von woutrodev – https://sketchfab.com/3d-models/decrepit-fantasy-neo-gothic-house-e79d3a15c51c4b78a47b93852aa4fabb – CC BY 4.0
+- hs8 n2 (Noctaris): „FREE Gothic Victorian Mansion – 3D Environment“ von Hamanzz – https://sketchfab.com/3d-models/free-gothic-victorian-mansion-3d-environment-0149bead014141519fd8a0536c3cd3c7 – CC BY 4.0
+- hs9 t1 (Astralis): „Elven tower“ von Maki – https://sketchfab.com/3d-models/elven-tower-46fd1ab3e63d43b89245f0d8ef01a472 – CC BY 4.0
+- hs9 t2 (Elyndra): „Stylized Magic Tower“ von Alex.Latigun – https://sketchfab.com/3d-models/stylized-magic-tower-5c98a209e3b54912a87ef1d34f7b4be6 – CC BY 4.0
+- hs9 t3 (Welt 11): „Tower Fantasy Style with Crystals“ von dexhort – https://sketchfab.com/3d-models/tower-fantasy-style-with-crystals-6709e06c25a646e3abb3ec6dc1d7f42a – CC BY 4.0
+
 ## Zotik als animierte Figur (`zf/zotik.glb`)
 Aufbereitet mit `tools/make-zotik-fox.mjs` und `tools/zotik-fox-recolor.py` (nach dem Zotik-Master-Sheet umgefärbt: grüne Augen, braune Lederweste, dunkle Hose; verkleinert).
 - „KAI – The Little Fox Warrior (Animated)“ von Realidad Aumentada Empezando Desde Cero – https://sketchfab.com/3d-models/kai-the-little-fox-warrior-animated-aa56e447b578470b8d6b1b9587fd29ac – CC BY 4.0
