@@ -46,7 +46,7 @@ BI.createMeta = function (G) {
     const F = fac(), r = rate(); if (r > 0 && F.candy < cap()) { F.candy = Math.min(cap(), F.candy + r * dt); if (X.open && X.tab === 2) { X.fT = (X.fT || 0) - dt; if (X.fT <= 0) { X.fT = .5; live(); } } }
     const e = petOf(pets().eq), show = !!e && !P.veh; if (sp.visible !== show) sp.visible = show; if (!show) return;
     if (spId !== e[0]) { spId = e[0]; sp.material.map = tex(e[1]); sp.material.needsUpdate = true; }
-    const tx = P.x - Math.sin(P.h) * 1.0 + Math.cos(P.h) * 1.1, tz = P.z - Math.cos(P.h) * 1.0 - Math.sin(P.h) * 1.1; px += (tx - px) * Math.min(1, dt * 4); pz += (tz - pz) * Math.min(1, dt * 4); if (Math.hypot(px - P.x, pz - P.z) > 8) { px = tx; pz = tz; }
+    const tx = P.x - Math.sin(P.h) * 1.0 - Math.cos(P.h) * 1.1, tz = P.z - Math.cos(P.h) * 1.0 + Math.sin(P.h) * 1.1; /* links hinter dir – das Haustier läuft rechts, so stehen sie sich nicht im Weg */ px += (tx - px) * Math.min(1, dt * 4); pz += (tz - pz) * Math.min(1, dt * 4); if (Math.hypot(px - P.x, pz - P.z) > 8) { px = tx; pz = tz; }
     py += ((P.y + .9) - py) * Math.min(1, dt * 6); sp.position.set(px, py + Math.abs(Math.sin(t * (P.speed > .3 ? 7 : 2))) * (P.speed > .3 ? .3 : .08), pz);
   };
   /* ---------- Fenster ---------- */

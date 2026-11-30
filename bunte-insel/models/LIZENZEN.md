@@ -16,9 +16,10 @@ aus den unveränderten Quelldateien in `bunte-insel-src/models-src/`).
 | `kb_house`, `kb_market`, `kb_well`, `kb_watchtower`, `kb_castle` | [KayKit Medieval Builder Pack](https://kaylousberg.itch.io/kaykit-medieval-builder-pack) von Kay Lousberg (`zotik/models/kb/kb.glb`) | **CC0 1.0** |
 | `wz_tree_pink`, `wz_garden_pink`, `wz_grass_purple`, `wz_grass_green`, `wz_rock_big`, `wz_rock_med`, `wz_lamp`, `wz_arch`, `wz_plant` | „Lowpoly Stylized Fantasy Environment Pack“ von [Wizp](https://wizp.itch.io) (`zotik/models/wz/wz.glb`) | **CC0** laut Seite (frei nutzbar, nur nicht als Paket weiterverkaufen) |
 
-`figuren.bin` enthält Rumpf, rechten Arm und rechtes Bein von sechs Figuren aus den **KayKit Adventurers 2.0** von Kay Lousberg
-(Knight, Barbarian, Mage, Rogue, Ranger, Rogue_Hooded – dieselben Dateien wie in `../taschi/assets/kaykit/characters/`, Auswahl in
-`bunte-insel-src/models-src/figuren.json`), Lizenz **CC0 1.0** (https://kaylousberg.itch.io/kaykit-adventurers). Im Spiel umgefärbt und mit eigenen Köpfen kombiniert (`js/figuren.js`).
+`figuren.bin` enthält Rumpf, rechten Arm und rechtes Bein von acht Figuren aus den **Kenney Mini Characters 1.0** von Kenney (www.kenney.nl,
+https://kenney.nl/assets/mini-characters; Dateien `mini_*.glb` in `bunte-insel-src/models-src/mini/`, aus dem npm-Paket `@netforge/asset-library-files` 0.2.0,
+Auswahl in `bunte-insel-src/models-src/figuren.json`), Lizenz **CC0 1.0**. Beim Backen wird das gehäutete Modell nach Gelenken zerlegt; im Spiel werden die Teile
+weich gerundet, umgefärbt und mit eigenen Köpfen kombiniert (`js/figuren.js`). Bis November 2026 kamen die Körper aus den KayKit Adventurers 2.0 (CC0).
 
 `taschis.bin` enthält 13 Taschi-Modelle aus dem **Ultimate Monsters Bundle** von Quaternius (https://quaternius.com), dieselben Dateien wie im Taschi-Spiel
 (`../taschi/assets/models/`, Auswahl in `bunte-insel-src/models-src/taschis.json`), Lizenz **CC0 1.0** (`../taschi/assets/models/LICENSE.txt`).

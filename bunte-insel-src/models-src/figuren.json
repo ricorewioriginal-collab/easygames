@@ -1,62 +1,10 @@
 {
- "kn_body": [
-  "../../taschi/assets/kaykit/characters/Knight.glb",
-  "Knight_Body"
- ],
- "kn_arm": [
-  "../../taschi/assets/kaykit/characters/Knight.glb",
-  "Knight_ArmRight"
- ],
- "kn_leg": [
-  "../../taschi/assets/kaykit/characters/Knight.glb",
-  "Knight_LegRight"
- ],
- "ba_body": [
-  "../../taschi/assets/kaykit/characters/Barbarian.glb",
-  "Barbarian_Body"
- ],
- "ba_arm": [
-  "../../taschi/assets/kaykit/characters/Barbarian.glb",
-  "Barbarian_ArmRight"
- ],
- "ba_leg": [
-  "../../taschi/assets/kaykit/characters/Barbarian.glb",
-  "Barbarian_LegRight"
- ],
- "ma_body": [
-  "../../taschi/assets/kaykit/characters/Mage.glb",
-  "Mage_Body"
- ],
- "ma_arm": [
-  "../../taschi/assets/kaykit/characters/Mage.glb",
-  "Mage_ArmRight"
- ],
- "ro_body": [
-  "../../taschi/assets/kaykit/characters/Rogue.glb",
-  "Rogue_Body"
- ],
- "ro_arm": [
-  "../../taschi/assets/kaykit/characters/Rogue.glb",
-  "Rogue_ArmRight"
- ],
- "ro_leg": [
-  "../../taschi/assets/kaykit/characters/Rogue.glb",
-  "Rogue_LegRight"
- ],
- "ra_body": [
-  "../../taschi/assets/kaykit/characters/Ranger.glb",
-  "Ranger_Body"
- ],
- "ra_arm": [
-  "../../taschi/assets/kaykit/characters/Ranger.glb",
-  "Ranger_ArmRight"
- ],
- "ra_leg": [
-  "../../taschi/assets/kaykit/characters/Ranger.glb",
-  "Ranger_LegRight"
- ],
- "rh_body": [
-  "../../taschi/assets/kaykit/characters/Rogue_Hooded.glb",
-  "RogueHooded_Body"
- ]
+ "ro_body": ["mini/mini_male_b.glb", "body-mesh", "torso"], "ro_arm": ["mini/mini_male_b.glb", "body-mesh", "arm-right"], "ro_leg": ["mini/mini_male_b.glb", "body-mesh", "leg-right"],
+ "ra_body": ["mini/mini_male_f.glb", "body-mesh", "torso"], "ra_arm": ["mini/mini_male_f.glb", "body-mesh", "arm-right"], "ra_leg": ["mini/mini_male_f.glb", "body-mesh", "leg-right"],
+ "kn_body": ["mini/mini_male_c.glb", "body-mesh", "torso"], "kn_arm": ["mini/mini_male_c.glb", "body-mesh", "arm-right"], "kn_leg": ["mini/mini_male_c.glb", "body-mesh", "leg-right"],
+ "ba_body": ["mini/mini_male_a.glb", "body-mesh", "torso"], "ba_arm": ["mini/mini_male_a.glb", "body-mesh", "arm-right"], "ba_leg": ["mini/mini_male_a.glb", "body-mesh", "leg-right"],
+ "ma_body": ["mini/mini_female_c.glb", "body-mesh", "torso"], "ma_arm": ["mini/mini_female_c.glb", "body-mesh", "arm-right"], "ma_leg": ["mini/mini_female_c.glb", "body-mesh", "leg-right"],
+ "rh_body": ["mini/mini_female_b.glb", "body-mesh", "torso"], "rh_arm": ["mini/mini_female_b.glb", "body-mesh", "arm-right"], "rh_leg": ["mini/mini_female_b.glb", "body-mesh", "leg-right"],
+ "ov_body": ["mini/mini_male_e.glb", "body-mesh", "torso"], "ov_arm": ["mini/mini_male_e.glb", "body-mesh", "arm-right"], "ov_leg": ["mini/mini_male_e.glb", "body-mesh", "leg-right"],
+ "co_body": ["mini/mini_female_d.glb", "body-mesh", "torso"], "co_arm": ["mini/mini_female_d.glb", "body-mesh", "arm-right"], "co_leg": ["mini/mini_female_d.glb", "body-mesh", "leg-right"]
 }

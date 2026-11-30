@@ -179,6 +179,7 @@ Alle massiven Gebäude der Welten haben eine echte Haustür und eine goldene Tü
 - Freischaltbare Tiere: 🦊 Funki (Sticker Schlüsselreisender), 🦝 Räubi (Bucht-Besucher), 🦄 Sternenstaub (Karussell-Kind), 🐻 Brummi (Türöffner).
 - Maskottchen aus den Welten (z. B. Zündel, Willi, Felli) werden dort als Partner freigeschaltet.
 - Dein Kapselmonster (Rätsel-Insel) ist ebenfalls ein Begleiter, sobald du am Kapsel-Schrein ein Ei gewählt hast – es kämpft im Wald weiter mit.
+- Dein Begleiter hält immer mit dir Schritt (auch mit Flitzeschuhen oder Hoverboard), fährt im Auto mit und hüpft beim Aussteigen neben dich. Bleibt er irgendwo hängen, springt er nach kurzer Zeit zu dir. Wartest du, setzt er sich gemütlich hin.
 
 ---
 
@@ -187,6 +188,8 @@ Alle massiven Gebäude der Welten haben eine echte Haustür und eine goldene Tü
 - Unter „Mein Held“ wählst du aus über 70 Figuren: die Klassiker (Jannis, Mia, Fee Luna, Ritter Ben …), Helden aus den Welten (Käpt’n Muschel, Fee Glimmer, Drachenwächterin Brisa, Kapselmeisterin Pim, Lichtwanderer Lio, Schwammi, Orakel Okeana, Mira von Lunaris …) Gäste aus anderen easygames (Kiko, Hopsi, Krawallvogel Rudi, Pingu, Rico, Rosa, Suki …) und deinen eigenen Held im Studio.
 - 🎮 easygames-Treff (Hauptinsel, östlich vom Startplatz, im Wohin-Menü): 20 Gäste aus anderen easygames-Spielen laufen dort herum. Sprich sie an – jeder erzählt, aus welchem Spiel er kommt (+1 ⭐ pro neuem Gast). Nach 8 Gesprächen gibt es den Sticker „Gästefreund“ 🎮.
 - Spielzeugladen 🧸: 7 Reiter – Mützen, Zubehör, Spielzeug, Zimmer, Hüte & mehr, 🚗 Fahrzeuge (zum Herholen) und 💍 Style (Brillen, Ohrringe, Ketten, Stirnbänder, Masken, Bärte, Uhr, Regenbogen-/Fuchs-Look). Gekaufte Sachen liegen im Rucksack 🎒.
+- Preise: kleine Sachen (Stirnband, Ohrstecker, Brille) kosten 3–5 ⭐, Hüte und Looks 5–12 ⭐, Spielzeug und Zimmer-Deko 6–20 ⭐, große Fahrzeuge bis 35 ⭐ – ein Sparziel. Der Laden zeigt das Günstigste zuerst und sagt, wie viele Sterne noch fehlen.
+- Nützliche Accessoires (Reiter Zubehör): 👟 Flitzeschuhe (schneller laufen), ☂️ Regenschirm (sanft herunterschweben), 🔦 Taschenlampe (leuchtet nachts den Weg), 🧲 Sternen-Magnet (Sterne fliegen zu dir), 🛟 Schwimmring (schneller schwimmen), 🧭 Sternen-Kompass (Pfeil zeigt zum nächsten Stern).
 
 ---
 

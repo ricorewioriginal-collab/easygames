@@ -1,8 +1,8 @@
 'use strict';
-/* Bunte Insel – KayKit-Figuren 🧍 (KayKit Adventurers 2.0 von Kay Lousberg, CC0): Körper, Arme und Beine aller Figuren kommen aus den echten
-   KayKit-Modellen (models/figuren.bin, gebacken von bunte-insel-src/bake-models.mjs), aber angepasst: jede Figur bekommt ihre eigenen Farben
+/* Bunte Insel – Figuren-Körper 🧍 (Kenney Mini Characters 1.0, CC0 – vorher KayKit Adventurers): Körper, Arme und Beine aller Figuren kommen aus echten
+   Modellen (models/figuren.bin, gebacken von bunte-insel-src/bake-models.mjs), aber angepasst: jede Figur bekommt ihre eigenen Farben
    (Hemd, Hose, Schuhe, Haut, Handschuhe, Regenbogen-Streifen) und behält Kopf, Gesicht, Frisur, Hut und Zubehör aus BI.makeChar – so bleiben
-   Rosi, Heinz & Co. erkennbar. Sechs Schnitte: Abenteurer (ro), Waldläufer (ra), Ritter (kn), Recke (ba), Magier-Robe (ma), Kapuze (rh) –
+   Rosi, Heinz & Co. erkennbar. Acht Schnitte (siehe K.variant) –
    gewählt aus dem Aussehen (Kleid, Statur, Rüstung, Kapuzenpulli …) oder fest mit kk: 'ro' usw.
    Ohne Datei (offline beim ersten Start) bleiben die bisherigen Figuren; kommt die Datei später, werden schon gebaute Figuren an Ort und Stelle umgebaut.
    Abschalten zum Vergleichen: ?kk=0 */
@@ -22,84 +22,119 @@ BI.Figuren = (function () {
   }
   K.load = function () {
     if (off || K.ready || K.loading || K.failed || typeof fetch === 'undefined') { if (off) K.failed = true; return; } K.loading = true;
-    fetch('models/figuren.bin').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { parse(b); K.ready = true; K.loading = false; swapAll(); })
-      .catch(e => { console.warn('KayKit-Figuren nicht geladen', e); K.loading = false; K.failed = true; K.wait.length = 0; });
+    fetch('models/figuren.bin?v=kenney1').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { parse(b); K.ready = true; K.loading = false; swapAll(); })
+      .catch(e => { console.warn('Figuren-Körper nicht geladen', e); K.loading = false; K.failed = true; K.wait.length = 0; });
   };
   /* Farbklassen wie beim Umfärben im Taschi-Spiel: Haut, Grau/Metall/Stoff (Hauptfarbe), kräftige Farben (Akzent); Braun, Gold, Weiß, Schwarz bleiben,
      außer sie sind die größte Fläche des Teils (dann sind sie das Kleidungsstück selbst). */
   const hsl = {}, col = new T.Color(), lum = (r, g, b) => .3 * r + .59 * g + .11 * b;
   function kindOf(r, g, b) {
     col.setRGB(r, g, b).getHSL(hsl); const h = hsl.h, s = hsl.s, l = hsl.l;
-    if (h > .02 && h < .12 && s > .4 && l > .66) return 'skin';
     if (l < .1) return 'dark';
-    if (s < .16) return 'grey';
-    return 'h' + Math.round(h * 10) % 10 + (s > .5 ? 'S' : 's');
+    if (s < .16) return 'g' + (l < .35 ? 0 : l < .7 ? 1 : 2);
+    return 'h' + Math.round(h * 12) % 12;
   }
-  /* je Teil (einmal): Klasse je Vertex, Rangfolge der Klassen nach Fläche, hellster Wert je Klasse (für den Verlauf) */
+  /* Hautfarben je Figur: die Farben der Hand (äußerstes Viertel des Arms im T-Pose) – so passt es für helle und dunkle Haut, ohne Hemden zu erwischen */
+  const hex = (c, i) => ((c[i] * 255 + .5 | 0) << 16) | ((c[i + 1] * 255 + .5 | 0) << 8) | (c[i + 2] * 255 + .5 | 0), skins = new Map();
+  function skinOf(v) {
+    if (skins.has(v)) return skins.get(v); const g = K.G[v + '_arm'], set = new Set(); let top = .3;
+    if (g) { const cut = g.min[0] + (g.max[0] - g.min[0]) * .25; for (let i = 0; i < g.p.length; i += 3) if (g.p[i] < cut) { set.add(hex(g.c, i)); top = Math.max(top, lum(g.c[i], g.c[i + 1], g.c[i + 2])); } }
+    const r = { set, top }; skins.set(v, r); return r;
+  }
+  /* je Teil (einmal): Klasse je Vertex, Rangfolge der Klassen nach Fläche, hellster Wert je Klasse (für den Verlauf).
+     Am Rumpf zählt Haut nur oben am Hals – tiefer wird sie Hemd (geschlossene Kleidung statt offener Brust). */
   const info = new Map();
   function classes(name) {
     if (info.has(name)) return info.get(name);
-    const g = K.G[name], cnt = {}, top = {}, kinds = [];
-    for (let i = 0; i < g.c.length; i += 3) { const k = kindOf(g.c[i], g.c[i + 1], g.c[i + 2]), L = lum(g.c[i], g.c[i + 1], g.c[i + 2]); kinds.push(k); cnt[k] = (cnt[k] || 0) + 1; (top[k] || (top[k] = [])).push(L); }
+    const g = K.G[name], cnt = {}, top = {}, kinds = [], S = skinOf(name.split('_')[0]), body = /_body$/.test(name), neck = g.min[1] + (g.max[1] - g.min[1]) * .84;
+    for (let i = 0; i < g.c.length; i += 3) {
+      let k = S.set.has(hex(g.c, i)) ? 'skin' : kindOf(g.c[i], g.c[i + 1], g.c[i + 2]); if (k === 'skin' && body && g.p[i + 1] < neck) k = 'hs';
+      const L = lum(g.c[i], g.c[i + 1], g.c[i + 2]); kinds.push(k); cnt[k] = (cnt[k] || 0) + 1; (top[k] || (top[k] = [])).push(L);
+    }
     for (const k in top) { const a = top[k].sort((x, y) => x - y); top[k] = Math.max(.08, a[Math.floor(a.length * .9)]); }
     const rank = Object.keys(cnt).filter(k => k !== 'skin' && k !== 'dark').sort((a, b) => cnt[b] - cnt[a]);
-    const r = { kinds, rank, top }; info.set(name, r); return r;
+    const r = { kinds, rank, top, cnt, skinTop: S.top }; info.set(name, r); return r;
   }
-  const skinRef = lum(.93, .73, .6);
   /* Teil in ein CharacterBatch übernehmen. map(x,y,z) → [x,y,z] in Figuren-Koordinaten (mit Spiegeln), pick(kind, rank, y) → Zielfarbe (Zahl) oder null = Originalfarbe */
+  /* weicher Look: Querschnitt (x/z) zum runden Polster ziehen (Quadrat → Kreis, anteilig) und Normalen glätten – passt zu den runden Köpfen */
+  const disc = (u, w) => [u * Math.sqrt(Math.max(0, 1 - w * w / 2)), w * Math.sqrt(Math.max(0, 1 - u * u / 2))];
   function put(b, name, map, nmap, pick, skin) {
-    const g = K.G[name]; if (!g) return false; const C = classes(name), sk = new T.Color(skin), tc = new T.Color(), P = b.p, N = b.n, CC = b.c;
-    const flip = map.flip;
+    const g = K.G[name]; if (!g) return false; const C = classes(name), sk = new T.Color(skin), tc = new T.Color(), N = b.n, CC = b.c;
+    const flip = map.flip, Q = [], lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
     for (let t = 0; t < g.p.length; t += 9) {
       const order = flip ? [0, 6, 3] : [0, 3, 6];
       for (const o of order) {
-        const i = t + o, v = i / 3, x = g.p[i], y = g.p[i + 1], z = g.p[i + 2], q = map(x, y, z), nn = nmap(g.n[i], g.n[i + 1], g.n[i + 2]), l = Math.hypot(nn[0], nn[1], nn[2]) || 1;
-        P.push(q[0], q[1], q[2]); N.push(nn[0] / l, nn[1] / l, nn[2] / l);
+        const i = t + o, v = i / 3, x = g.p[i], y = g.p[i + 1], z = g.p[i + 2], q = map(x, y, z);
+        Q.push(q[0], q[1], q[2]); for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], q[a]); hi[a] = Math.max(hi[a], q[a]); }
         const r = g.c[i], gg = g.c[i + 1], bb = g.c[i + 2], k = C.kinds[v];
-        if (k === 'skin') { const f = Math.min(1.12, lum(r, gg, bb) / skinRef); CC.push(Math.min(1, sk.r * f), Math.min(1, sk.g * f), Math.min(1, sk.b * f)); continue; }
+        if (k === 'skin') { const f = Math.min(1.08, Math.max(.7, lum(r, gg, bb) / C.skinTop)); CC.push(Math.min(1, sk.r * f), Math.min(1, sk.g * f), Math.min(1, sk.b * f)); continue; }
         const want = k === 'dark' ? null : pick(k, C.rank.indexOf(k), y);
         if (want == null) { CC.push(r, gg, bb); continue; }
         tc.set(want); const f = Math.min(1.15, Math.max(.35, lum(r, gg, bb) / C.top[k]));
         CC.push(Math.min(1, tc.r * f), Math.min(1, tc.g * f), Math.min(1, tc.b * f));
       }
     }
+    const RD = map.round == null ? .6 : map.round, cx = (lo[0] + hi[0]) / 2, cz = (lo[2] + hi[2]) / 2, hx = (hi[0] - lo[0]) / 2 || 1, hz = (hi[2] - lo[2]) / 2 || 1;
+    if (RD) for (let i = 0; i < Q.length; i += 3) { const u = (Q[i] - cx) / hx, w = (Q[i + 2] - cz) / hz, d = disc(Math.max(-1, Math.min(1, u)), Math.max(-1, Math.min(1, w))); Q[i] = cx + (u + (d[0] - u) * RD) * hx; Q[i + 2] = cz + (w + (d[1] - w) * RD) * hz; }
+    /* geglättete Normalen: Flächennormalen je Position aufsummieren */
+    const acc = new Map(), key = i => Math.round(Q[i] * 2e3) + ',' + Math.round(Q[i + 1] * 2e3) + ',' + Math.round(Q[i + 2] * 2e3), fn = [];
+    for (let i = 0; i < Q.length; i += 9) {
+      const ax = Q[i + 3] - Q[i], ay = Q[i + 4] - Q[i + 1], az = Q[i + 5] - Q[i + 2], bx = Q[i + 6] - Q[i], by = Q[i + 7] - Q[i + 1], bz = Q[i + 8] - Q[i + 2];
+      const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx; fn.push(nx, ny, nz);
+      for (let j = 0; j < 9; j += 3) { const kk = key(i + j), a = acc.get(kk); if (a) { a[0] += nx; a[1] += ny; a[2] += nz; } else acc.set(kk, [nx, ny, nz]); }
+    }
+    for (let i = 0; i < Q.length; i += 3) {
+      const a = acc.get(key(i)), f = fn.slice((i / 9 | 0) * 3, (i / 9 | 0) * 3 + 3), lf = Math.hypot(f[0], f[1], f[2]) || 1, la = Math.hypot(a[0], a[1], a[2]) || 1;
+      /* harte Kanten (z. B. Schuhsohle) bleiben, wenn die geglättete Normale zu weit abweicht */
+      const dot = (a[0] * f[0] + a[1] * f[1] + a[2] * f[2]) / la / lf, n = dot > .35 ? a : f, l = dot > .35 ? la : lf;
+      b.p.push(Q[i], Q[i + 1], Q[i + 2]); N.push(n[0] / l, n[1] / l, n[2] / l);
+    }
     return true;
   }
   const dark = (c, k) => new T.Color(c).multiplyScalar(k).getHex(), mix = (a, c, t) => new T.Color(a).lerp(new T.Color(c), t).getHex();
   const RB = [0xe8453c, 0xff8a1f, 0xffd23f, 0x4cd07d, 0x3f8cff, 0x9b4de0];
+  /* Schnitte aus den Kenney Mini Characters: ro = T-Shirt mit V-Ausschnitt, ra = Weste mit Rucksack, kn = Uniform mit Abzeichen, ba = Kapuzenpulli (breit),
+     ma = Kleid, rh = Pulli, ov = Latzhose, co = Jacke/Mantel. Alte Kürzel (kk: 'ro' …) gelten weiter. */
   K.variant = function (o) {
     if (o.kk && K.G[o.kk + '_body']) return o.kk; const hat = o.hat || 'none', ct = o.ctype | 0;
-    if (o.dress) return 'ma'; if ((o.build | 0) >= 2) return 'ba'; if (o.harness || o.cape || hat === 'helmet' || hat === 'viking') return 'kn';
-    if (ct === 1) return 'rh'; if (ct === 3 || ct === 5 || o.pack) return 'ra'; return 'ro';
+    if (o.dress) return 'ma'; if (o.overall) return 'ov'; if ((o.build | 0) >= 2) return 'ba'; if (o.harness || o.cape || hat === 'helmet' || hat === 'viking') return 'kn';
+    if (ct === 1) return 'rh'; if (ct === 3) return 'co'; if (ct === 5 || o.pack) return 'ra'; return 'ro';
   };
-  /* Körper (Rumpf mit Gürtel, Kragen, Schultern): KayKit-Rumpf y .38–1.30 → Figur y .5–1.2, schmaler und flacher, damit Kopf, Arme und Zubehör passen */
+  /* Teil in eine Zielbox einpassen: Mitte x/z bleibt, y von unten (lo) bis oben (hi) */
+  const fit = (g, w, d, lo, hi) => { const cx = (g.min[0] + g.max[0]) / 2, cz = (g.min[2] + g.max[2]) / 2, sx = w / (g.max[0] - g.min[0]), sy = (hi - lo) / (g.max[1] - g.min[1]), sz = d / (g.max[2] - g.min[2]);
+    return { map: (x, y, z) => [(x - cx) * sx, lo + (y - g.min[1]) * sy, (z - cz) * sz], nmap: (a, c, e) => [a / sx, c / sy, e / sz], sy, g }; };
+  /* Körper: voller, runder Rumpf (Hemd bis Hüfte), Figur y .5–1.22, breit genug für Kopf und Arme */
   K.body = function (b, o, v, shirt, pants, skin) {
     const nm = v + '_body', g = K.G[nm]; if (!g) return false;
-    const sy = .74, sx = .6, sz = .46, map = (x, y, z) => [x * sx, .5 + (y - .38) * sy, z * sz], nmap = (a, c, d) => [a / sx, c / sy, d / sz];
+    const F = fit(g, .6, .42, .5, 1.22);
     const acc = o.logo != null ? o.logo : mix(shirt, 0xffffff, .55);
-    return put(b, nm, map, nmap, (k, r, y) => {
-      if (o.rainbow && r === 0) return RB[Math.max(0, Math.min(5, Math.floor((1.3 - y) / .92 * 6)))];
-      if (r === 0) return shirt; if (r === 1) return o.overall ? pants : dark(shirt, .72); if (k.endsWith('S')) return acc; return null;
+    const C = classes(nm), tot = C.kinds.length, small = k => (C.cnt[k] || 0) < tot * .12;
+    return put(b, nm, F.map, F.nmap, (k, r, y) => {
+      const yy = .5 + (y - g.min[1]) * F.sy;
+      if (yy < .6 && v !== 'ma') return pants; /* Hosenbund */
+      if (o.overall && k[0] === 'g') return pants; /* Latzhosen-Träger */
+      if (o.rainbow && !small(k)) return RB[Math.max(0, Math.min(5, Math.floor((1.22 - yy) / .62 * 6)))];
+      return small(k) && r > 0 ? acc : shirt;
     }, skin);
   };
-  /* Arm: KayKit-Arm im T-Pose (entlang −x) wird nach unten gedreht, Schulter = Drehpunkt; rechts gespiegelt */
+  /* Arm: Modell-Arm im T-Pose (entlang −x) wird nach unten gedreht, Schulter = Drehpunkt; rechts gespiegelt */
   K.arm = function (b, o, v, side, shirt, skin) {
-    const nm = (v === 'rh' ? 'ro' : v) + '_arm', g = K.G[nm]; if (!g) return false;
-    const L = .6, W = .62, sh = g.max[0], cy = (g.min[1] + g.max[1]) / 2, m = side > 0 ? -1 : 1;
-    const map = (x, y, z) => [m * -(y - cy) * W, (x - sh) * L, z * W], nmap = (a, c, d) => [m * -c / W, a / L, d / W]; map.flip = side > 0;
-    const sl = o.sleeve | 0, glove = o.gloves != null ? o.gloves : dark(shirt, .7);
-    return put(b, nm, map, nmap, (k, r) => r === 0 ? (sl === 2 ? skin : shirt) : r === 1 ? glove : k.endsWith('S') ? mix(shirt, 0xffffff, .5) : null, skin);
+    const nm = v + '_arm', g = K.G[nm]; if (!g) return false;
+    const L = .56 / (g.max[0] - g.min[0]), W = .2 / Math.max(g.max[1] - g.min[1], g.max[2] - g.min[2]), sh = g.max[0], cy = (g.min[1] + g.max[1]) / 2, cz = (g.min[2] + g.max[2]) / 2, m = side > 0 ? -1 : 1;
+    const map = (x, y, z) => [m * -(y - cy) * W, (x - sh) * L + .04, (z - cz) * W], nmap = (a, c, d) => [m * -c / W, a / L, d / W]; map.flip = side > 0;
+    const sl = o.sleeve | 0, glove = o.gloves != null ? o.gloves : null;
+    return put(b, nm, map, nmap, (k, r) => r === 0 ? (sl === 2 ? skin : shirt) : glove != null ? glove : dark(shirt, .82), skin);
   };
   /* Bein: Hüfte = Drehpunkt (0), Fuß unten bei −.66; unterhalb des Knöchels Schuhfarbe */
   K.leg = function (b, o, v, side, pants, shoe, skin) {
-    const nm = (v === 'rh' || v === 'ma' ? 'ro' : v) + '_leg', g = K.G[nm]; if (!g) return false;
-    const cx = (g.min[0] + g.max[0]) / 2, sy = .66 / g.max[1], s = .78, m = side > 0 ? -1 : 1;
-    const map = (x, y, z) => [m * (x - cx) * s, (y - g.max[1]) * sy, z * s], nmap = (a, c, d) => [m * a / s, c / sy, d / s]; map.flip = side > 0;
-    const bt = o.bot | 0, st = o.shoeT | 0, foot = st === 2 || st === 3 ? skin : shoe, knee = bt >= 2 ? skin : pants;
-    return put(b, nm, map, nmap, (k, r, y) => y < .16 ? foot : r === 0 ? (y < .3 && bt >= 1 ? skin : knee) : r === 1 ? dark(pants, .75) : null, skin);
+    const nm = v + '_leg', g = K.G[nm]; if (!g) return false;
+    const sy = .68 / (g.max[1] - g.min[1]), s = .2 / (g.max[0] - g.min[0]), sz = .3 / (g.max[2] - g.min[2]), cx = (g.min[0] + g.max[0]) / 2, cz = (g.min[2] + g.max[2]) / 2, m = side > 0 ? -1 : 1;
+    const map = (x, y, z) => [m * (x - cx) * s, (y - g.max[1]) * sy + .02, (z - cz) * sz + .04], nmap = (a, c, d) => [m * a / s, c / sy, d / sz]; map.flip = side > 0;
+    const bt = o.bot | 0, st = o.shoeT | 0, foot = st === 2 || st === 3 ? skin : shoe, knee = bt >= 2 ? skin : pants, h = g.max[1] - g.min[1];
+    return put(b, nm, map, nmap, (k, r, y) => { const f = (y - g.min[1]) / h; return f < .3 ? foot : (f < .55 && bt >= 1 ? skin : knee); }, skin);
   };
   K.use = o => !off && !o.classic && !o.buddy && K.ready;
-  /* Figuren, die vor dem Laden gebaut wurden, merken – danach an Ort und Stelle auf KayKit umbauen (gleiche Gruppen, nur neue Meshes) */
+  /* Figuren, die vor dem Laden gebaut wurden, merken – danach an Ort und Stelle auf die Modell-Körper umbauen (gleiche Gruppen, nur neue Meshes) */
   K.later = h => { if (!off && !K.failed && !h.group.userData.opts.classic) K.wait.push(h); };
   function swapAll() {
     const L = K.wait.splice(0);
