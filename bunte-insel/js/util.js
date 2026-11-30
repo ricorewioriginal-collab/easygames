@@ -419,7 +419,7 @@ BI.makeChar = function (o) {
   if (J) o = Object.assign({ shirt: 0x1d2342, pants: 0x7a5230, skin: 0xffd6b3, hair: 0xf3d98a, hat: 'none', shoe: 0x1d2a44 }, o);
   const shirt = o.shirt != null ? o.shirt : 0xff5a5a, pants = o.pants != null ? o.pants : 0x3d4a7a, skin = o.skin != null ? o.skin : 0xffd2a8, hair = o.hair != null ? o.hair : 0x6b4423, hat = o.hat || 'none';
   const root = new THREE.Group(), body = new BI.CharacterBatch(); root.userData.opts = o0;
-  /* KayKit-Körper (js/figuren.js): Rumpf, Arme, Beine aus den KayKit-Modellen, umgefärbt; Kopf, Gesicht, Frisur und Hut bleiben (Wiedererkennung) */
+  /* Modell-Körper (js/figuren.js, Kenney Mini Characters): Rumpf, Arme, Beine aus echten Modellen, umgefärbt; Kopf, Gesicht, Frisur und Hut bleiben (Wiedererkennung) */
   const FG = BI.Figuren, KK = FG && FG.use(o) ? FG.variant(o) : null, kkB = !!KK && FG.body(body, o, KK, shirt, pants, skin);
   if (J) { const dz = kkB ? .03 : 0; // bunter Aufdruck wie beim Marvel-Shirt
     body.sph(0, 1.085, .152 + dz, .17, 0xffffff, 3, 1, .2, .1); body.sph(0, .975, .156 + dz, .11, 0x3fd18a, 3, 1, .45, .12); body.sph(0, .86, .16 + dz, .1, 0x9a5be0, 3, 1, 1, .12); body.sph(0, .86, .168 + dz, .045, 0xe8eaff, 3, 1, 1, .1); body.sph(0, .75, .156 + dz, .14, 0xff5fa8, 3, 1, .36, .12); /* runde, weiche Aufdruck-Formen */

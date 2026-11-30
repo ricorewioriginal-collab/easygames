@@ -55,7 +55,7 @@ function decodePng(buf) {
 const linToSrgb = (c) => (c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
 
 // ---------- GLB ----------
-async function readGlb(file, pick) {
+async function readGlb(file, pick, joint) {
   let json = null, bin = null;
   if (file.endsWith('.gltf')) { json = JSON.parse(fs.readFileSync(file, 'utf8')); bin = fs.readFileSync(path.join(path.dirname(file), json.buffers[0].uri)); }
   else {
@@ -79,7 +79,7 @@ async function readGlb(file, pick) {
       views.push({ data: dst, stride: ext.byteStride });
     } else views.push({ data: new Uint8Array(bin.buffer, bin.byteOffset + (bv.byteOffset ?? 0), bv.byteLength), stride: bv.byteStride });
   }
-  const SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
+  const SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
   const accessor = (i) => {
     const a = json.accessors[i], v = views[a.bufferView], n = SIZE[a.type], out = new Float32Array(a.count * n);
     const ct = a.componentType, cs = ct === 5126 || ct === 5125 ? 4 : ct === 5122 || ct === 5123 ? 2 : 1;
@@ -112,6 +112,15 @@ async function readGlb(file, pick) {
     if (nd.mesh !== undefined) for (const p of json.meshes[nd.mesh].primitives) prims.push({ p, m: wm });
     for (const c of nd.children ?? []) visit(c, wm);
   };
+  // Gelenk-Auswahl (Kenney Mini Characters: ein gehäutetes Mesh je Figur): nur die Dreiecke, deren Ecken am Gelenk `joint` hängen, in Ruhehaltung (Gelenk-Welt × inverse Bindematrix)
+  let skinM = null;
+  if (joint) {
+    const nd = json.nodes.find((n) => n.name === pick), sk = json.skins[nd.skin], ibm = accessor(sk.inverseBindMatrices), world = new Map();
+    const walk = (ni, parent) => { const n = json.nodes[ni], m = new THREE.Matrix4().compose(new THREE.Vector3(...(n.translation ?? [0, 0, 0])), new THREE.Quaternion(...(n.rotation ?? [0, 0, 0, 1])), new THREE.Vector3(...(n.scale ?? [1, 1, 1]))), w = parent.clone().multiply(m); world.set(ni, w); for (const c of n.children ?? []) walk(c, w); };
+    for (const n of json.scenes[json.scene ?? 0].nodes) walk(n, new THREE.Matrix4());
+    skinM = { want: sk.joints.findIndex((ji) => json.nodes[ji].name === joint), mats: sk.joints.map((ji, k) => world.get(ji).clone().multiply(new THREE.Matrix4().fromArray(ibm.slice(k * 16, k * 16 + 16)))) };
+    if (skinM.want < 0) throw new Error(`${file}: Gelenk ${joint} fehlt`);
+  }
   if (pick) { const ni = json.nodes.findIndex((n) => n.name === pick); if (ni < 0) throw new Error(`${file}: Knoten ${pick} fehlt`); const nd = json.nodes[ni]; for (const c of nd.children ?? []) visit(c, new THREE.Matrix4()); if (nd.mesh !== undefined) for (const p of json.meshes[nd.mesh].primitives) prims.push({ p, m: new THREE.Matrix4() }); }
   else for (const n of json.scenes[json.scene ?? 0].nodes) visit(n, new THREE.Matrix4());
 
@@ -126,10 +135,13 @@ async function readGlb(file, pick) {
     const fc = pbr.baseColorFactor ?? [1, 1, 1, 1];
     const nm = new THREE.Matrix3().getNormalMatrix(m);
     const base = P.length / 3, v = new THREE.Vector3();
+    let jt = null;
+    if (skinM) { const J = accessor(p.attributes.JOINTS_0), Wt = accessor(p.attributes.WEIGHTS_0); jt = new Int16Array(pos.length / 3); for (let k = 0; k < jt.length; k++) { let b = 0; for (let c = 1; c < 4; c++) if (Wt[k * 4 + c] > Wt[k * 4 + b]) b = c; jt[k] = J[k * 4 + b]; } }
     for (let k = 0; k < pos.length / 3; k++) {
-      v.set(pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]).applyMatrix4(m);
+      const mk = jt ? skinM.mats[jt[k]] : m, nmk = jt ? new THREE.Matrix3().getNormalMatrix(mk) : nm;
+      v.set(pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]).applyMatrix4(mk);
       P.push(v.x, v.y, v.z);
-      if (nor) v.set(nor[k * 3], nor[k * 3 + 1], nor[k * 3 + 2]).applyMatrix3(nm).normalize();
+      if (nor) v.set(nor[k * 3], nor[k * 3 + 1], nor[k * 3 + 2]).applyMatrix3(nmk).normalize();
       else v.set(0, 1, 0);
       N.push(v.x, v.y, v.z);
       let col = [linToSrgb(fc[0]), linToSrgb(fc[1]), linToSrgb(fc[2])];
@@ -146,6 +158,7 @@ async function readGlb(file, pick) {
     const idx = p.indices !== undefined ? accessor(p.indices) : Float32Array.from({ length: pos.length / 3 }, (_, i) => i);
     const flip = m.determinant() < 0;
     for (let k = 0; k < idx.length; k += 3) {
+      if (jt && (jt[idx[k]] !== skinM.want || jt[idx[k + 1]] !== skinM.want || jt[idx[k + 2]] !== skinM.want)) continue;
       if (flip) I.push(base + idx[k], base + idx[k + 2], base + idx[k + 1]);
       else I.push(base + idx[k], base + idx[k + 1], base + idx[k + 2]);
     }
@@ -159,7 +172,7 @@ const files = fs.readdirSync(SRC).filter((f) => /\.(glb|gltf)$/.test(f)).sort();
 const PICKS = fs.existsSync(path.join(SRC, 'picks.json')) ? JSON.parse(fs.readFileSync(path.join(SRC, 'picks.json'), 'utf8')) : {};
 // deko.bin = Einzeldateien (überall gebraucht, früh geladen); welt.bin = Auswahl aus picks.json (erst in der Nähe der Welt geladen)
 const SETS = [[OUT, files.map((f) => [f.replace(/\.(glb|gltf)$/, ''), path.join(SRC, f), null])], [path.join(path.dirname(OUT), 'welt.bin'), Object.entries(PICKS).map(([k, [f, n]]) => [k, path.join(SRC, f), n])],
-  ...['taschis', 'figuren'].map((k) => [path.join(path.dirname(OUT), k + '.bin'), Object.entries(JSON.parse(fs.readFileSync(path.join(SRC, k + '.json'), 'utf8'))).map(([n, [f, nd]]) => [n, path.join(SRC, f), nd])])];
+  ...['taschis', 'figuren'].map((k) => [path.join(path.dirname(OUT), k + '.bin'), Object.entries(JSON.parse(fs.readFileSync(path.join(SRC, k + '.json'), 'utf8'))).map(([n, [f, nd, jn]]) => [n, path.join(SRC, f), nd, jn])])];
 // taschis.bin = echte Taschis aus dem Taschi-Spiel (Quaternius Ultimate Monsters, CC0); figuren.bin = KayKit-Adventurers-Teile (CC0) für BI.makeChar (js/figuren.js)
 for (const [OUTF, jobs] of SETS) {
 const meta = { v: 1, models: {} };
@@ -167,9 +180,10 @@ const chunks = [];
 let off = 0;
 const add = (u8) => { const pad = (4 - (off % 4)) % 4; if (pad) { chunks.push(new Uint8Array(pad)); off += pad; } const at = off; chunks.push(u8); off += u8.byteLength; return at; };
 let totalV = 0;
-for (const [name, file, pick] of jobs) {
+for (const [name, file, pick, joint] of jobs) {
   const f = name;
-  const { P, N, C, I } = await readGlb(file, pick);
+  let { P, N, C, I } = await readGlb(file, pick, joint);
+  if (joint) { const re = new Map(), P2 = [], N2 = [], C2 = []; I = I.map((k) => { if (!re.has(k)) { re.set(k, re.size); P2.push(P[k * 3], P[k * 3 + 1], P[k * 3 + 2]); N2.push(N[k * 3], N[k * 3 + 1], N[k * 3 + 2]); C2.push(C[k * 3], C[k * 3 + 1], C[k * 3 + 2]); } return re.get(k); }); P = P2; N = N2; C = C2; } // nur benutzte Ecken
   const vc = P.length / 3;
   if (vc > 65535) throw new Error(`${f}: zu viele Vertices`);
   const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];

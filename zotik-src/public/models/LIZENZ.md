@@ -83,3 +83,11 @@ Aufbereitet mit `tools/make-zotik-houses.mjs` (verkleinert, Tür nach vorn gedre
 ## Zotik als animierte Figur (`zf/zotik.glb`)
 Aufbereitet mit `tools/make-zotik-fox.mjs` und `tools/zotik-fox-recolor.py` (nach dem Zotik-Master-Sheet umgefärbt: grüne Augen, braune Lederweste, dunkle Hose; verkleinert).
 - „KAI – The Little Fox Warrior (Animated)“ von Realidad Aumentada Empezando Desde Cero – https://sketchfab.com/3d-models/kai-the-little-fox-warrior-animated-aa56e447b578470b8d6b1b9587fd29ac – CC BY 4.0
+
+## Gefährten als Anime-Figuren (`vf/*.glb`)
+Aufbereitet mit `tools/make-zotik-vroid.mjs` (nach dem Zotik-Master-Sheet umgefärbt, verkleinert). Alle von alex94i60 (3D動漫風角色屋), CC BY 4.0:
+- Mira: „【Anime Character】Arisa (Free / Unity 3D)“ – https://sketchfab.com/3d-models/284317925844496994d76ef4ea6024b6
+- Lyra: „【Anime Character】Megumi (Free/V2/Unity 3D)“ – https://sketchfab.com/3d-models/7fd83ee73969460b9c64d6dcedc24f58, Haare aus „【Anime Character】Latifa (Free/Bustier/Unity 3D)“ – https://sketchfab.com/3d-models/6130164ff23f40a4b6358e11c2c5a3c8
+- Nia: „【Anime Character / alex94i60】Youko (Free/Miko)“ – https://sketchfab.com/3d-models/bc240153cdfb40858317a4ec613cd804
+- Rovan: „【Anime Character】Souta (Free / Unity 3D)“ – https://sketchfab.com/3d-models/fa79710a9b7b4bf79fe4bf63edd8cfd8
+- Professorium: „【Anime Character / alex94i60】Akira (Free)“ – https://sketchfab.com/3d-models/4aaa6283e29641b2b680b9bd61c8d711
