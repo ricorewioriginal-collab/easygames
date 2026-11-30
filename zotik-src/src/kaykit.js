@@ -5,6 +5,7 @@
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { SkeletonUtils } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { qualify, QCLIP } from './quat.js';
+import { createVFig } from './vfig.js';
 const skClone = o => SkeletonUtils.clone(o);
 
 export function createKayKit({ T, G, TOUCH }) {
@@ -72,6 +73,7 @@ export function createKayKit({ T, G, TOUCH }) {
   }
   /* ===== Quaternius-Figuren: ein geteiltes Basismodell, je Rolle andere Farben und Zubehör (quat.js) ===== */
   const QS = qualify(T, G, TOUCH); let qfile = null, qH = 0;
+  const VF = createVFig({ T, G, TOUCH });   // Gefährten als Anime-Modelle über dem unsichtbaren Gerüst
   const qrload = () => qfile || (qfile = new Promise((res, rej) => new GLTFLoader().load('models/qr/qr.glb', res, null, rej)));
   const SKIN = [0xf1c9a5, 0xe8b898, 0xd9a07a, 0xc08a62, 0x9a6a46], HAIR = [0x2a1c16, 0x5a3a22, 0x8a5a2a, 0xc89a4a, 0xa8481e, 0x3a3a48], ACCENT = [0xe8c040, 0xc8ccd6, 0xd8804a];
   const lum = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11);
@@ -94,6 +96,7 @@ export function createKayKit({ T, G, TOUCH }) {
   const HF = ['long', 'zopf', 'dutt', 'zoepfe', 'bob', 'orig', 'long'], HM = ['orig', 'orig', 'zopf', 'orig', 'orig', 'long'];
   function qchar(id, o = {}) {
     const root = new T.Group(), P = { root, id, q: true, ready: false, mixer: null, act: {}, cur: '', want: 'Idle_A', once: null, swing: 0, bones: {}, speed: 1 };
+    if (o.vf) VF.dress(P, o.vf, { h: o.h || 1.7, deco: o.vfDeco && ((wear, V) => o.vfDeco(wear, QS.ACC, V)) });
     qrload().then(g => {
       const c = skClone(g.scene), tint = o.tint, pl = o.pal || {};
       if (!qH) { g.scene.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g.scene); qH = Math.max(.5, b.max.y - b.min.y); }
@@ -271,6 +274,7 @@ export function createKayKit({ T, G, TOUCH }) {
       P.mixer.update((dt + (P.acc || 0)) * P.speed); P.acc = 0; n++;
       if (P.swing > 0) { const u = P.bones['upperarmr'], l = P.bones['lowerarmr'], k = P.swing < .75 ? P.swing / .75 : 1 - (P.swing - .75) / .25 * 1.6;
         if (u) u.rotation.x -= 2.1 * k; if (l) l.rotation.x -= .6 * k; }
+      if (P.vf) P.vf(dt);
     }
     return n;
   }
