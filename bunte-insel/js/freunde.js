@@ -31,6 +31,7 @@ BI.createFreunde = function (G) {
     return null;
   };
   K.bouquet = n => gain(n, 3, 1);
+  K.wish = n => gain(n, 2, 1); /* erfüllter Tageswunsch (js/wuensche.js) */
   /* Geschenk aus der Tasche: kostet 3 Sterne, +2 Punkte, einmal am Tag je Bewohner */
   K.canGift = n => (save.stars || 0) >= 3 && rec(n).g !== day() && K.hearts(n) < 5;
   K.gift = function (n) {

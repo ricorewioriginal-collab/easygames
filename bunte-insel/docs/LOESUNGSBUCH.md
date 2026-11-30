@@ -856,6 +856,7 @@ So bekommst du jeden Sticker:
 | 🪨 Brocko-Kitzler | Kitzle Felsenkönig Brocko in seiner Burg durch |
 | 🌞 Hüpf-Held | Schaffe die Geschichte des Hüpflands (Der Sonnenstern) |
 | 🏛️ Museums-Forscher | Bring Ida 10 Stücke ins Inselmuseum |
+| 💭 Wunscherfüller | Erfülle an einem Tag alle 3 Wünsche der Bewohner |
 | 🌀 Portal-Finder | Finde das Taschi-Portal in Taschi-Land |
 | 🚀 Portal-Reisender | Reise durchs Portal ins Taschi-Spiel |
 | 🌀 Weltenreisender | Reise durch ein Spiel-Portal in eine andere Welt |
