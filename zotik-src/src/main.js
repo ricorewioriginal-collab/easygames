@@ -781,9 +781,9 @@ const SF_CAST={kael:['rogue',1.78,0],toren:['ritter',1.86,0],mirael:['anime',1.6
   garrik:['ritter',1.9,.5],little:['ritter',2,-.4],stella:['anime',1.6,-.5],dame:['anime',1.62,1.7],schatzmeister:['rogue',1.72,1.3]};
 /* Gefährten als Anime-Modelle nach Master Sheet (models/vf, vfig.js); Wert: Zubehör am neuen Modell */
 const vfMat=c=>new T.MeshToonMaterial({color:c,gradientMap:TOONG});
-const VF_CAST={mira:(w,A)=>w('chest',A.cape(0x22336e,0x4a86f0),[0,-.02,-.11]),   // blauer Umhang mit Mondstreifen
-  lyra:(w,A)=>{const c=A.cape(0xece6f4,0x6a2aa8);c.scale.set(1.1,1.1,1);w('chest',c,[0,-.02,-.11])},   // langer weißer Mantel mit Lila
-  nia:()=>{},rovan:(w,A)=>w('chest',A.cape(0x2a3a5a,0x7a4a2a),[0,-.02,-.12]),
+const VF_CAST={mira:(w,A,cape)=>w('chest',cape(0x22336e,0x4a86f0,.95,.34),[0,.1,-.11]),   // blauer Umhang mit Mondstreifen
+  lyra:(w,A,cape)=>w('chest',cape(0xece6f4,0x6a2aa8,1.05,.36),[0,.1,-.11]),   // langer weißer Mantel mit Lila
+  nia:()=>{},rovan:(w,A,cape)=>w('chest',cape(0x2a3a5a,0x7a4a2a,.85,.38),[0,.12,-.12]),
   prof:w=>{const g=new T.Group(),bm=vfMat(0xf2f2f2),gm=vfMat(0x8a5a2a),lm=new T.MeshBasicMaterial({color:0x6ad8ff});   // weißer Bart, Schutzbrille auf der Stirn
     const b=new T.Mesh(new T.SphereGeometry(.075,12,10),bm);b.scale.set(1,1.1,.6);b.position.set(0,.0,.07);g.add(b);
     const mu=new T.Mesh(new T.SphereGeometry(.04,10,8),bm);mu.scale.set(1.6,.5,.6);mu.position.set(0,.045,.1);g.add(mu);

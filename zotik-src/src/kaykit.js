@@ -96,7 +96,7 @@ export function createKayKit({ T, G, TOUCH }) {
   const HF = ['long', 'zopf', 'dutt', 'zoepfe', 'bob', 'orig', 'long'], HM = ['orig', 'orig', 'zopf', 'orig', 'orig', 'long'];
   function qchar(id, o = {}) {
     const root = new T.Group(), P = { root, id, q: true, ready: false, mixer: null, act: {}, cur: '', want: 'Idle_A', once: null, swing: 0, bones: {}, speed: 1 };
-    if (o.vf) VF.dress(P, o.vf, { h: o.h || 1.7, deco: o.vfDeco && ((wear, V) => o.vfDeco(wear, QS.ACC, V)) });
+    if (o.vf) VF.dress(P, o.vf, { h: o.h || 1.7, deco: o.vfDeco && ((wear, V, cape) => o.vfDeco(wear, QS.ACC, cape, V)) });
     qrload().then(g => {
       const c = skClone(g.scene), tint = o.tint, pl = o.pal || {};
       if (!qH) { g.scene.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g.scene); qH = Math.max(.5, b.max.y - b.min.y); }
