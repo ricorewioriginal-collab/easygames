@@ -100,6 +100,7 @@ Aufbereitet mit `tools/make-zotik-houses.mjs`.
 - hs9 t1 (Astralis): „Elven tower“ von Maki – https://sketchfab.com/3d-models/elven-tower-46fd1ab3e63d43b89245f0d8ef01a472 – CC BY 4.0
 - hs9 t2 (Elyndra): „Stylized Magic Tower“ von Alex.Latigun – https://sketchfab.com/3d-models/stylized-magic-tower-5c98a209e3b54912a87ef1d34f7b4be6 – CC BY 4.0
 - hs9 t3 (Welt 11): „Tower Fantasy Style with Crystals“ von dexhort – https://sketchfab.com/3d-models/tower-fantasy-style-with-crystals-6709e06c25a646e3abb3ec6dc1d7f42a – CC BY 4.0
+- pl k1 (Sprungplatten aller Welten): „Rock platform“ von manwolf2001 – https://sketchfab.com/3d-models/rock-platform-6f19bb29dd034781a3ff5bbc9045ab27 – CC BY 4.0
 
 ## Zotik als animierte Figur (`zf/zotik.glb`)
 Aufbereitet mit `tools/make-zotik-fox.mjs` und `tools/zotik-fox-recolor.py` (nach dem Zotik-Master-Sheet umgefärbt: grüne Augen, braune Lederweste, dunkle Hose; verkleinert).

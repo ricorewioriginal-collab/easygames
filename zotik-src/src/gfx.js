@@ -96,7 +96,7 @@ export function grassTuft() {
 export function propSet(low) {
   return {
     trunk: new T.CylinderGeometry(.5, .8, 1, low ? 8 : 12, 1), canopy: shadeY(organic(low ? 2 : 3, low ? .26 : .22, low ? 2.1 : 3.4, 11), .5, 1.08, .25), pine: shadeY(ruffleCone(low ? 14 : 22, low ? 2 : 3, .16), .5, 1.1, .2),
-    grass: grassTuft(), rock: organic(low ? 1 : 2, .34, 1.5, 23, .8), pave: organic(1, .2, 1.4, 5, .5),
+    grass: grassTuft(), rock: organic(low ? 1 : 2, .34, 1.5, 23, .8), pave: organic(low ? 1 : 2, .16, 1.5, 5, .5),   // Trittsteine: PC rund geschliffen (320 Dreiecke), Handy wie bisher
     cap: new T.SphereGeometry(1, low ? 10 : 14, low ? 6 : 8, 0, 6.283, 0, 1.6), stem: new T.CylinderGeometry(.18, .25, 1, 8, 1),
     flower: new T.SphereGeometry(1, 8, 6), crystal: crystal()
   };

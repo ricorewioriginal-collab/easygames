@@ -35,6 +35,7 @@ const PICK = [
   { file: 'hs7', name: 'i3', uid: 'c5cb72c0bf994317912d45d2b61f7aa6', rot: 0 },        // Ignara: Free Stone Mage Tower – GameAssetsFin
   { file: 'hs8', name: 'n1', uid: 'e79d3a15c51c4b78a47b93852aa4fabb', rot: 0 },        // Noctaris: Decrepit Neo-Gothic House – woutrodev
   { file: 'hs8', name: 'n2', uid: '0149bead014141519fd8a0536c3cd3c7', rot: 0, simplify: .5 },  // Noctaris: Gothic Victorian Mansion – Ham
+  { file: 'pl', name: 'k1', uid: '6f19bb29dd034781a3ff5bbc9045ab27', rot: 0 },        // Sprungplatten: Rock platform – manwolf2001
   { file: 'hs9', name: 't1', uid: '46fd1ab3e63d43b89245f0d8ef01a472', rot: -Math.PI / 2 },        // Astralis: Elven tower – Maki
   { file: 'hs9', name: 't2', uid: '5c98a209e3b54912a87ef1d34f7b4be6', rot: 0 },        // Elyndra: Stylized Magic Tower – Alex.Latigun
   { file: 'hs9', name: 't3', uid: '6709e06c25a646e3abb3ec6dc1d7f42a', rot: 0 }         // Welt 11: Tower Fantasy Style with Crystals – dexhort
