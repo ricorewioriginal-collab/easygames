@@ -1,6 +1,6 @@
 'use strict';
 /* Bunte Insel – nützliche Accessoires 🎒: Zubehör aus dem Spielzeugladen, das man anzieht UND das etwas kann.
-   👟 Flitzeschuhe (schneller laufen) · ☂️ Regenschirm (langsam herunterschweben, trocken im Regen) · 🔦 Taschenlampe (leuchtet nachts den Weg, Sterne funkeln heller)
+   👟 Flitzeschuhe (schneller laufen) · ☂️ Regenschirm (langsam herunterschweben) · 🔦 Taschenlampe (leuchtet nachts den Weg, Sterne funkeln heller)
    🧲 Sternen-Magnet (Sterne in der Nähe fliegen zu dir) · 🛟 Schwimmring (schneller schwimmen) · 🧭 Kompass (Pfeil über dem Kopf zeigt zum nächsten Stern).
    Alles hängt an save.equip[slot] wie das übrige Zubehör; die Teile werden an die aktuelle Figur gesteckt (auch nach jedem Umziehen). */
 BI.ACC_SLOTS = ['shoes', 'umbrella', 'lamp', 'magnet', 'ring', 'compass'];
@@ -11,9 +11,9 @@ BI.createAcc = function (G) {
   function umbrella() {
     const g = new T.Group(), cols = [0xff5a8a, 0xffd23f, 0x3fa0ff, 0x4cd07d];
     for (let i = 0; i < 8; i++) { const m = new T.Mesh(new T.SphereGeometry(.78, 4, 6, i * Math.PI / 4, Math.PI / 4, 0, Math.PI * .42), M(cols[i % 4])); m.material.side = T.DoubleSide; g.add(m); }
-    const stick = new T.Mesh(new T.CylinderGeometry(.025, .025, 1.25, 6), M(0x6b4423)); stick.position.y = -.55; g.add(stick);
+    const stick = new T.Mesh(new T.CylinderGeometry(.025, .025, 1.5, 6), M(0x6b4423)); stick.position.y = -.68; g.add(stick);
     const knob = new T.Mesh(new T.SphereGeometry(.06, 8, 6), M(0xffffff)); knob.position.y = .78; g.add(knob);
-    g.position.set(.42, 2.05, .05); g.rotation.z = -.12; return g;
+    g.position.set(.46, 2.45, .05); g.rotation.z = -.12; return g;
   }
   function lamp() {
     const g = new T.Group(), body = new T.Mesh(new T.CylinderGeometry(.05, .06, .26, 10), M(0x3fa0ff)); body.rotation.x = Math.PI / 2; g.add(body);
@@ -68,7 +68,7 @@ BI.createAcc = function (G) {
     const C = on('compass') && walk && G.stars; comp.visible = !!C;
     if (C) {
       let best = null, bd = 1e9; for (const s of G.stars) if (s.on) { const d = (s.x - P.x) ** 2 + (s.z - P.z) ** 2; if (d < bd) { bd = d; best = s; } }
-      if (!best) comp.visible = false; else { comp.position.set(P.x, (P.y || 0) + 2.75 + Math.sin(t * 3) * .06, P.z); comp.rotation.y = Math.atan2(best.x - P.x, best.z - P.z); comp.scale.setScalar(bd < 9 ? .6 : 1); }
+      if (!best) comp.visible = false; else { comp.position.set(P.x, (P.y || 0) + (on('umbrella') ? 3.45 : 2.75) + Math.sin(t * 3) * .06, P.z); comp.rotation.y = Math.atan2(best.x - P.x, best.z - P.z); comp.scale.setScalar(bd < 9 ? .6 : 1); }
     }
     if (on('shoes') && P.running && P.y < .1 && Math.random() < dt * 14) G.fx.burst(P.x - Math.sin(P.h) * .3, .15, P.z - Math.cos(P.h) * .3, 1, [BI.C.pink, BI.C.gold], 1.5, .4, 22, 2);
   };
