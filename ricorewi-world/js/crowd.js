@@ -48,7 +48,7 @@
       sc.remove(f.root); f.dispose();
     });
     rt.scissorTest = false; R.setRenderTarget(prevRT); R.toneMapping = prevTM; R.setClearColor(0x000000, 1);
-    return { tex: rt.texture, cols: COLS, rows, n };
+    return { tex: rt.texture, rt, cols: COLS, rows, n };
   }
   /** Karten für Plätze [{x, y, z, ry}] anlegen; update(t, hot, beat) dreht sie zur Kamera und wählt Ansicht und Haltung */
   function cards(bk, spots, opts) {
@@ -58,6 +58,7 @@
     const m = new T.MeshBasicMaterial({ map: bk.tex, alphaTest: 0.45, side: T.DoubleSide, color: new T.Color(opts.tint || '#ffffff') });
     m.onBeforeCompile = sh => { sh.vertexShader = 'attribute float tile;\n' + sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
       vUv = (uv + vec2(mod(tile, ${bk.cols}.0), floor(tile / ${bk.cols}.0))) / vec2(${bk.cols}.0, ${bk.rows}.0);`); };
+    m.customProgramCacheKey = () => 'crowd' + bk.cols + 'x' + bk.rows;   // sonst teilen sich Karten mit anderem Atlas dasselbe Shader-Programm
     const mesh = new T.InstancedMesh(g, m, n); mesh.frustumCulled = false;
     const P = spots.map((s, i) => ({ x: s.x, y: s.y || 0, z: s.z, ry: s.ry || 0, ph: Math.random() * 6.28, v: s.v != null ? s.v : Math.floor(Math.random() * bk.n), react: s.react || 0 }));
     const M4 = new T.Matrix4(), Q = new T.Quaternion(), V = new T.Vector3(), S1 = new T.Vector3(1, 1, 1), UP = new T.Vector3(0, 1, 0);

@@ -384,6 +384,7 @@
         if (!free) { C.toast('Reihe ' + (it.row + 1) + ' ist voll – versuch eine andere!'); return true; }
         if (A.mySeat) A.mySeat.busy = false; free.busy = true; A.mySeat = free;
         RW.Life.seat(free.x, free.z + 0.05, Math.PI, free.y + 0.45, 'Im Kino', '🍿', { shelf: free.shelf });
+        C.G.cam.yaw = 0; C.G.cam.pitch = 0.32; C.G.cam.dist = 1.9;
         C.toast(V.on ? '🍿 Gemütlich! Snacks kannst du auf die Ablage stellen.' : '🍿 Gemütlich! Am Terminal hinter dir oder an der Mediathek startest du einen Film.'); return true; }
       if (it.kind === 'popcorn') { if (C.S.sparks < 2) { C.toast('Das kostet 2 Funken'); return true; } C.S.sparks -= 2; C.hud(); RW.Life && RW.Life.effect({ hunger: 15, fun: 12 }, 'fullbelly'); C.bubble(C.G.player, '🍿 Mmh!', 2.5); C.save(); return true; }
       return false;
