@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "557d0e9c3f58",
- "generated": "2026-12-01T17:21:49+01:00",
- "commit": "f192618029769a12b5da9efab8dadfbbeef9a931",
+ "version": "0e98eb9e4f26",
+ "generated": "2026-12-01T20:04:16+01:00",
+ "commit": "7479ca6a6c4ec69ff14b4642daa5fbc0f79595a2",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12583,8 +12583,8 @@
   },
   {
    "p": "guides/ricorewi-world.json",
-   "s": 35097,
-   "h": "13703c2dc4131bab81f198d2b577339bc7148fa659a9a9350f4d74c001495991"
+   "s": 36731,
+   "h": "232361aed0f9e5e85d79a7bfd82ccaeb57bcfbebff448ca44401581268acf5d6"
   },
   {
    "p": "guides/ricoville.json",
@@ -17153,8 +17153,8 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 32747,
-   "h": "04c33f0714ae2be6f8928216b0fad7e552b82d2735a038ae4e27de6608c31805"
+   "s": 33623,
+   "h": "32a1c1f9f781b470554b830dc456b28712f0517aa9454de921a67e52698fb9d2"
   },
   {
    "p": "ricorewi-world/js/brainrot-chars.js",
@@ -17178,13 +17178,18 @@
   },
   {
    "p": "ricorewi-world/js/esc.js",
-   "s": 37080,
-   "h": "25a0857172e9b48d2b64d624bb0adcbb168c82bf8e52ea818e3986dd6033c3b1"
+   "s": 45336,
+   "h": "22ade6b1323844b8a5dd9368e208a7d99c2489f0efe8c07abd2e97ee4441e10b"
+  },
+  {
+   "p": "ricorewi-world/js/escmuseum.js",
+   "s": 39163,
+   "h": "ff4623523474d8a522b55ba5240afa95df75fa6983e2c820066aff952e8231c1"
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 106133,
-   "h": "7b79dd0cfab780885e546ba96e1a33c14b350372ea6df589b87da7808c8d6d8b"
+   "s": 106415,
+   "h": "10dc8bc4a1bed9ef98f3789032803b224c13a25f465237344684653216287492"
   },
   {
    "p": "ricorewi-world/js/guests3d.js",
@@ -17193,8 +17198,8 @@
   },
   {
    "p": "ricorewi-world/js/life.js",
-   "s": 27281,
-   "h": "b8d45d5655c8408efeb532df045a704c3ce52acc407d1c39e44a38520e429d25"
+   "s": 27843,
+   "h": "b345eefef7f98297fd3d0ecc67bc57e91d8c174d6c5bc98bc42a6a0bc50f5207"
   },
   {
    "p": "ricorewi-world/js/livecity.js",
@@ -17238,8 +17243,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 115885,
-   "h": "00a9c0fb92d5e4aadbfe46130532ea4239b08dda5b178ba648656c03fcd23d54"
+   "s": 116059,
+   "h": "3133bd71a756579705806c8d1deea89fb7de96f2ad3894744867fc10d9e9773c"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -17253,8 +17258,8 @@
   },
   {
    "p": "ricorewi-world/style.css",
-   "s": 32994,
-   "h": "edbc405e13a621451679211ed008f7ffbf6b714beac9970f5ab57812e95e6724"
+   "s": 36786,
+   "h": "12113910baad1dae431ede12c2f6369acf9f6ee4d50e98ab7def706a3f8f7162"
   },
   {
    "p": "ricorewi-world/sw.js",
@@ -21114,7 +21119,7 @@
   {
    "p": "sync/catalog.json",
    "s": 240965,
-   "h": "848cb0a9b3f31538f4baecd203426b16489f17862b84d594fe8d58c7ea47f2aa"
+   "h": "76ea5a7c5d260ac1007d16cc46cb53488a7d9599ab58ad94788c0a8246414e0b"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

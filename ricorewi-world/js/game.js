@@ -99,7 +99,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) }));
+    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -133,6 +133,7 @@
         else if (id === 'home') a = await RW.Build.buildLot();
         else if (id === 'mall') a = await E.buildMall();
         else if (id === 'esc') a = await RW.Esc.build();
+        else if (id === 'escmuseum') a = await RW.EscMuseum.build();
         else if (id === 'pool') a = await E.buildPool();
         else if (id.startsWith('room:')) { a = await RW.Build.visit(id.slice(5)); if (!a) return; }
         if (!id.startsWith('room:')) G.areas[id] = a;
@@ -153,7 +154,7 @@
       G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
       await populate(a);
       setRadio(areaStation(a));
-      RW.Community.onEnter(a); RW.PetLife.onEnter(a); RW.LiveCity.onEnter(a); RW.Esc.onEnter(a);
+      RW.Community.onEnter(a); RW.PetLife.onEnter(a); RW.LiveCity.onEnter(a); RW.Esc.onEnter(a); RW.EscMuseum.onEnter(a);
       $('area').textContent = areaName(a);
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
@@ -174,7 +175,7 @@
     a.group.traverse(o => { if (o.isMesh && o.userData.tex) o.userData.tex.dispose(); });
     delete G.areas[id];
   }
-  const areaName = a => a.visit ? '🏠 ' + a.title : a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena' }[a.id] || '';
+  const areaName = a => a.visit ? '🏠 ' + a.title : a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena', escmuseum: 'ESC-Museum & Kino' }[a.id] || '';
   const areaStation = a => a.station || (a.quiet || a.id === 'home' && !a.hasRadio ? null : S.fav);
 
   // Wo man aus einem Innenraum herauskommt: vor der passenden Tür der Stadt
@@ -455,6 +456,7 @@
     if (it.kind === 'petshop') return RW.PetLife.openShop();
     if (RW.LiveCity.act(it)) return;
     if (RW.Esc.act(it)) return;
+    if (RW.EscMuseum.act(it)) return;
     if (it.kind === 'dive') return dive();
     if (it.kind === 'cafe' && !it.go) return RW.Life.choice(it.label.replace(/^\S+\s/, ''), '', [{ icon: '☕', label: 'Etwas essen und trinken', run: () => { openPanel(null); act2(Object.assign({}, it, { go: 1 })); } }, { icon: '🚽', label: 'Toilette benutzen', run: () => RW.Life.doInt('toilet') }, { icon: '🧼', label: 'Hände waschen', run: () => RW.Life.doInt('washHands') }]);
     if (it.kind === 'cafe') { RW.Life.effect({ hunger: 35, fun: 8, social: 4, energy: 8 }, 'fullbelly'); bubble(G.player, '☕ Mmh, lecker!', 3); emote('cheer'); if (!S.cafeT || Date.now() - S.cafeT > 3600000) { S.cafeT = Date.now(); spark(2, 'Kaffee im Café Funkwelle'); } return; }
@@ -950,7 +952,7 @@
 
   // ---------------------------------------------------------------- Live-Welt (alle Spieler, nur online) – js/online.js
   const ON = RW.Online;
-  const AREA_NAME = id => id.startsWith('room:') ? (ON && id === 'room:' + ON.id ? 'in deinem Raum' : 'in einem Raum') : id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena' }[id] || id;
+  const AREA_NAME = id => id.startsWith('room:') ? (ON && id === 'room:' + ON.id ? 'in deinem Raum' : 'in einem Raum') : id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena', escmuseum: 'ESC-Museum & Kino' }[id] || id;
   function onlineCtx() {
     return {
       name: () => S.name || '',
@@ -1012,7 +1014,7 @@
   async function gotoArea(id) {
     openPanel(null);
     if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
-    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'home', 'esc'].includes(id)) return enter(id);
+    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'home', 'esc', 'escmuseum'].includes(id)) return enter(id);
   }
 
   // ---------------------------------------------------------------- Bewegung und Kamera
@@ -1106,7 +1108,7 @@
     if (!a.sky) dist = Math.min(dist, 4.2);
     if (G.drive) { const car = G.drive; if (Math.abs(car.v) > 2 && !drag.id) { let d = car.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 1.6); } }
     E.camera.position.set(c.cx + ox * dist, Math.max(0.35, c.cy + oy * dist), c.cz + oz * dist);
-    if (!a.sky) E.camera.position.y = Math.min(E.camera.position.y, (a.id.startsWith('club:') ? 7.5 : a.id === 'studio' ? 4.7 : a.id === 'arcade' ? 5.2 : a.id === 'esc' ? 19 : 3.4));
+    if (!a.sky) E.camera.position.y = Math.min(E.camera.position.y, (a.id.startsWith('club:') ? 7.5 : a.id === 'studio' ? 4.7 : a.id === 'arcade' ? 5.2 : a.id === 'esc' ? 19 : a.id === 'escmuseum' ? 10 : 3.4));
     E.camera.lookAt(c.cx, c.cy, c.cz);
   }
 
@@ -1183,7 +1185,7 @@
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
     updateCamera(dt);
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    E.render();
+    E.render(); RW.EscMuseum.post();
   }
 
   // ---------------------------------------------------------------- Knöpfe verdrahten
