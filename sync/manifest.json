@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "7d35765aba86",
- "generated": "2026-12-01T01:45:06+01:00",
- "commit": "40dae642866b0b826d4b0a677162fbb964ba7184",
+ "version": "e0774eb6fe26",
+ "generated": "2026-12-01T02:24:15+01:00",
+ "commit": "4204be467f1c84058b65a8eb1159ffc3fbaddef0",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17198,8 +17198,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 59975,
-   "h": "b927acb88a9d95e6545137798f305845ecf6a384d658b2cc8475f28726ad19af"
+   "s": 59988,
+   "h": "e224e594d0aeb9e6a33b0b9c92c1cbe4943c667269489b03113b24b665e61c14"
   },
   {
    "p": "ricorewi-world/js/online.js",
@@ -21089,7 +21089,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244333,
-   "h": "f53a34b503f6b6e9063a727678857f007ff1e0d9f82d7c1a1786d82a3d1e019d"
+   "h": "542aa8598430c0df6386c247589aa73e1222241ff818a6a7285f6c4d82d6a468"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
