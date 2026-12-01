@@ -4,15 +4,16 @@
   {
    "t": "Worum geht es?",
    "p": [
-    "RicoReWi World ist eine begehbare 3D-Welt rund um RicoReWi Radio. Es gibt kein Ende und keinen Verlierer: Du gestaltest deine Figur, erkundest die Stadt, hörst die 13 Sender live in ihren Clubs, triffst Bewohner und Freunde, sammelst Funken und richtest deine eigene Wohnung ein."
+    "RicoReWi World ist die gemeinsame Live-Welt von RicoReWi Radio. Alle, die das Spiel gerade spielen, sind automatisch in derselben Welt: Du siehst die anderen live mit Namen, wie sie laufen, tanzen und winken, und liest ihre Sprechblasen. Dazu kommt alles von der Homepage ricorewi-radio.de direkt ins Spiel: Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell, Rangliste und das Magazin.",
+    "RicoReWi World braucht eine Internetverbindung. Bricht sie ab, verbindet sich das Spiel von selbst neu."
    ]
   },
   {
    "t": "Start",
    "steps": [
-    "Gib auf dem Titelbild deinen Namen ein (bis 16 Zeichen) oder lass ihn leer – dann bekommst du einen Gastnamen.",
-    "Mit „Figur gestalten“ öffnest du gleich das Avatar-Studio, mit „Los geht's“ startest du am Brunnen von RicoReWi City.",
-    "Beim ersten Start erklärt ein Fenster die Steuerung; du findest es jederzeit im Menü unter „Steuerung“."
+    "Gib auf dem Titelbild deinen Namen ein (2 bis 16 Zeichen) oder lass ihn leer – dann bekommst du einen Gastnamen. Unpassende Namen werden automatisch ersetzt.",
+    "Das Titelbild zeigt, wie viele Spieler gerade in der Welt sind.",
+    "Mit „Figur gestalten“ öffnest du gleich das Avatar-Studio, mit „Los geht's“ betrittst du die Welt am Brunnen von RicoReWi City."
    ]
   },
   {
@@ -37,8 +38,27 @@
     "Sender-Meile: 7 Clubs im Norden und 6 im Süden, jeder mit Leuchtschild und Logo des Senders.",
     "AnMaCha City im Osten: das Podcast-Studio von Andrew und Marco unter dem Leucht-Bogen.",
     "Im Westen: die Spielhalle und das Haus „Mein Zuhause“.",
-    "Kiosk am Platz: öffnet das Magazin von RicoReWi Radio.",
-    "Tag und Nacht richten sich nach der Uhrzeit deines Geräts – nachts leuchten Fenster, Laternen und Schilder."
+    "Kiosk am Platz: das Magazin von RicoReWi Radio zum Lesen direkt im Spiel.",
+    "Tag und Nacht richten sich nach der Uhrzeit deines Geräts – nachts leuchten Fenster, Laternen und Schilder.",
+    "Charts-Tafel (links vom Funkturm): Top 5 der Hörer-Charts live; davor die ganze Liste mit 👍/👎-Abstimmung.",
+    "Hörer-Wand (rechts vom Funkturm): die neuesten Beiträge live; davor der Chat.",
+    "Mach-mit-Säule: Frage des Tages, Quiz, Song-Duell und Wochen-Rangliste."
+   ]
+  },
+  {
+   "t": "Chat (Hörer-Wand)",
+   "p": [
+    "Der Chat ist die Hörer-Wand aus dem „Mach mit“-Bereich von ricorewi-radio.de – dieselben Beiträge, dieselbe Moderation. In der Stadt schreibst du ins ganze Netzwerk, im Club in die Wand dieses Senders. Lesen kann jeder; schreiben geht mit deinem RicoReWi-Konto („Anmelden“, Google). Deine Beiträge erscheinen zusätzlich als Sprechblase über deiner Figur. Unpassende Beiträge meldest du mit „Melden“."
+   ]
+  },
+  {
+   "t": "Wünschen, Voting und Mach mit",
+   "list": [
+    "Wünschen: am Terminal jedes Clubs oder über das Menü – auch ohne Anmeldung; angemeldet steht dein Name dabei. Jeder Wunsch bringt 5 Funken.",
+    "Hörer-Voting: Läuft beim Sender gerade eine Abstimmung, stimmst du im Wunsch-Fenster ab, welcher Titel als Nächstes läuft.",
+    "Charts: Menü → „Charts & Voting“ oder an der Charts-Tafel; 👍 bringt einen Song nach oben, 👎 nach unten.",
+    "Mach mit: Frage des Tages und Quiz bringen je 3 Funken; mit Anmeldung zählen die Punkte wie auf der Homepage für die Wochen-Rangliste. Beim Song-Duell abstimmen geht mit Anmeldung.",
+    "Magazin: am Kiosk oder über das Menü – alle neuen Beiträge zum Lesen im Spiel."
    ]
   },
   {
@@ -49,9 +69,11 @@
    "list": [
     "Tanzfläche aus Leuchtfliesen: Stell dich darauf und wähle „Tanzen“ – alle 6 Sekunden gibt es einen Funken.",
     "DJ am Pult: Sprich ihn an, er sagt dir, welcher Song gerade läuft.",
-    "Wunsch-Terminal neben dem Ausgang: öffnet die Wunschbox des Senders auf ricorewi-radio.de.",
+    "Wunsch-Terminal neben dem Ausgang: Song im Musikpool suchen und wünschen, dazu das laufende Hörer-Voting („was läuft als Nächstes?“) – wie auf der Homepage.",
     "Bar und Lounge zum Abhängen, Bildschirm mit dem aktuellen Song.",
-    "Ausgang: bringt dich vor die Tür des Clubs zurück."
+    "Ausgang: bringt dich vor die Tür des Clubs zurück.",
+    "Bildschirm an der rechten Wand: Charts des Senders ansehen und mit 👍 oder 👎 abstimmen.",
+    "An der Bar: Club-Chat mit der Hörer-Wand dieses Senders."
    ]
   },
   {
@@ -89,16 +111,14 @@
    ]
   },
   {
-   "t": "Online & Freunde",
-   "steps": [
-    "Menü → „🌐 Online & Freunde“ → „Raum eröffnen“.",
-    "Teile den Link, den QR-Code oder den vierstelligen Code. Freunde treten von überall bei – im Browser, in der App oder am Handy.",
-    "Wer einen Code hat, gibt ihn unter „Beitreten“ ein oder öffnet einfach den Link.",
-    "Im Raum seht ihr euch in der Stadt und in denselben Clubs, mit Namen über dem Kopf, Emotes und Sprechblasen.",
-    "„Raum schließen“ beendet das Treffen für alle (Gastgeber), „Raum verlassen“ nur für dich."
-   ],
-   "p": [
-    "Bis zu acht Leute passen in einen Raum. Es gibt keinen freien Chat, sondern nur feste Sätze und Emotes – so ist das Treffen für alle Altersgruppen sicher."
+   "t": "Live mit allen",
+   "list": [
+    "Alle Spieler eines Ortes (Stadt, jeder Club, Studio, Spielhalle) sehen sich gegenseitig. Ist ein Ort sehr voll (30 Leute), öffnet automatisch ein zweiter Raum.",
+    "Deine Wohnung ist privat – dort bist du allein.",
+    "Oben zeigt „🌐 … online“, wie viele gerade da sind. Ein Tipp darauf öffnet „Wer ist online“: Dort siehst du alle mit ihrem Ort und kannst mit „Hinreisen“ direkt zu ihnen.",
+    "„Freunde einladen“ teilt einen Link, der direkt an deinen Ort führt.",
+    "Störende Spieler blendest du unter „Hier bei dir“ mit „Ausblenden“ für dich aus.",
+    "Verständigen: Emotes, feste Sätze („Sagen“) und der Chat."
    ]
   },
   {
@@ -135,11 +155,11 @@
    ]
   },
   {
-   "t": "Online-Treffen",
+   "t": "Mit anderen",
    "list": [
-    "Der Gastgeber sollte eine stabile Verbindung haben, denn alle Nachrichten laufen über ihn.",
-    "Verabredet euch per Karte: Jeder reist zum selben Club, dann tanzt ihr gemeinsam zum selben Sender.",
-    "Mit „Wo bist du? 🗺️“ und „Komm mit! ➡️“ findet ihr euch schnell."
+    "Schau in „Wer ist online“, wo gerade etwas los ist, und reise mit „Hinreisen“ hin.",
+    "Tanzt gemeinsam im selben Club – ihr hört denselben Sender live.",
+    "Mit „Wo bist du? 🗺️“ und „Komm mit! ➡️“ findet ihr euch schnell; per „Freunde einladen“ landen Freunde direkt an deinem Ort."
    ]
   },
   {
@@ -147,7 +167,8 @@
    "list": [
     "Kein Ton? Browser spielen Musik erst nach einem Tipp oder Klick – nach „Los geht's“ startet das Radio. Prüfe auch „Radio an/aus“ und die Lautstärke.",
     "Ruckelt es? In den Einstellungen „Schnell“ wählen: weniger Schatten und Bewohner.",
-    "Eine Tür reagiert nicht? Geh näher heran, bis „Aktion“ den Namen der Tür zeigt."
+    "Eine Tür reagiert nicht? Geh näher heran, bis „Aktion“ den Namen der Tür zeigt.",
+    "„Keine Verbindung zur Welt“? RicoReWi World braucht Internet – prüfe die Verbindung und tippe auf „Erneut verbinden“."
    ]
   }
  ],
@@ -197,11 +218,11 @@
  "faq": [
   {
    "q": "Brauche ich Internet?",
-   "a": "Für das Live-Radio, die Song-Anzeige und Online-Treffen ja. In den Apps funktionieren Laufen, Einrichten, Sammeln und der Shop auch ohne Verbindung."
+   "a": "Ja. RicoReWi World ist eine Live-Welt mit allen Spielern; ohne Internet lässt sie sich nicht betreten."
   },
   {
    "q": "Kann ich mit Fremden chatten?",
-   "a": "Nein. Online-Räume sind nur für Leute, denen du Link oder Code gibst, und statt freiem Chat gibt es feste Sätze und Emotes."
+   "a": "Ja, über die Hörer-Wand von ricorewi-radio.de – nur mit RicoReWi-Konto, mit derselben Moderation und einem Melden-Knopf. Ohne Konto verständigst du dich mit Emotes und festen Sätzen. Störende Spieler kannst du ausblenden."
   },
   {
    "q": "Wie komme ich aus einem anderen Spiel zurück?",
@@ -209,7 +230,7 @@
   },
   {
    "q": "Wo wünsche ich mir einen Song?",
-   "a": "Am Wunsch-Terminal in jedem Club – es öffnet die Wunschbox des Senders auf ricorewi-radio.de."
+   "a": "Am Wunsch-Terminal in jedem Club oder im Menü: Song suchen, „Wünschen“ – direkt im Spiel, wie auf ricorewi-radio.de."
   }
  ]
 }

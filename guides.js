@@ -434,17 +434,17 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "ricorewi-world": {
-  "anleitung": "RicoReWi World ist die begehbare 3D-Welt von RicoReWi Radio. Du gestaltest im Avatar-Studio deine eigene Figur und läufst durch RicoReWi City: Am Platz stehen Brunnen und Funkturm mit der Live-Anzeige „Jetzt läuft“, an der Sender-Meile liegen 13 Clubs – einer für jeden Sender des Netzwerks, mit echtem Live-Radio, DJ, Tanzfläche und Wunsch-Terminal. In AnMaCha City triffst du Andrew und Marco im Podcast-Studio, in der Spielhalle starten Automaten andere easygames, am Kiosk liest du das Magazin und in deiner Wohnung stellst du Möbel auf. Funken sammelst du in der Stadt, beim Tanzen und mit Tagesaufgaben; im Shop gibt es dafür Hüte, Tänze, Farben und Möbel. Unter „🌐 Online & Freunde“ eröffnest du einen Raum, in den Freunde per Link, QR-Code oder Code von überall beitreten.",
+  "anleitung": "RicoReWi World ist die gemeinsame Live-Welt von RicoReWi Radio: Alle, die gerade spielen, sind automatisch in derselben 3D-Welt und sehen sich live mit Namen, Emotes und Sprechblasen. Du gestaltest im Avatar-Studio deine Figur und läufst durch RicoReWi City mit Brunnen, Funkturm, Charts-Tafel, Hörer-Wand und Mach-mit-Säule. In 13 Sender-Clubs läuft der Sender live, mit DJ, Tanzfläche, Wunsch-Terminal und Charts. Alles von der Homepage ist im Spiel: Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell, Rangliste und Magazin. Dazu AnMaCha City mit Andrew und Marco, die Spielhalle mit easygames-Automaten, deine eigene Wohnung, Funken, Tagesaufgaben und der Shop. Braucht Internet.",
   "steuerung": [
-   "PC: W A S D oder Pfeiltasten laufen, Umschalt rennen, Maus ziehen dreht die Kamera, Mausrad zoomt. E = Aktion, Leertaste springen, Q/Tab wählt im Befehlsmenü, Enter führt aus, 1–6 direkt, M Karte, R Radio, Esc Menü/Zurück.",
-   "Touch: links auf den Bildschirm tippen und ziehen = laufen (ganz ausgelenkt rennen), rechts wischen = Kamera. ✋ Aktion, ⤒ springen, 💃 Emotes und Sätze, ☰ Menü.",
+   "PC: W A S D oder Pfeiltasten laufen, Umschalt rennen, Maus ziehen dreht die Kamera, Mausrad zoomt. E = Aktion, Leertaste springen, Q/Tab wählt im Befehlsmenü, Enter führt aus, 1–7 direkt, M Karte, R Radio, Esc Menü/Zurück.",
+   "Touch: links auf den Bildschirm tippen und ziehen = laufen (ganz ausgelenkt rennen), rechts wischen = Kamera. ✋ Aktion, ⤒ springen, 💃 Emotes und Sätze, 💬 Chat, ☰ Menü.",
    "Controller: linker Stick laufen, rechter Stick Kamera, Steuerkreuz ↑↓ Befehl wählen, A ausführen, B zurück, X springen, Y Emotes, RT rennen, LB/RB Kamera drehen, Start Menü, Select Karte.",
-   "TV: Pfeiltasten laufen, OK führt den markierten Befehl aus (in der Nähe von Türen und Leuten ist „Aktion“ schon gewählt), Zurück öffnet das Menü."
+   "TV: Pfeiltasten laufen, OK führt den markierten Befehl aus (vor Türen und Leuten ist „Aktion“ schon gewählt), Zurück öffnet das Menü."
   ],
   "tipps": [
+   "„Wer ist online“ zeigt, wo gerade etwas los ist – mit „Hinreisen“ bist du sofort da.",
    "Auf der Tanzfläche eines Clubs tanzen bringt alle paar Sekunden einen Funken.",
-   "Die Karte (🗺️) bringt dich sofort zu jedem Club, ins Studio, in die Spielhalle oder nach Hause.",
-   "Jeden Tag gibt es 20 Funken Bonus und drei neue Aufgaben.",
+   "Jeder Wunsch bringt 5 Funken, Frage des Tages und Quiz je 3.",
    "Mit der Radio-Box im Shop spielt dein Lieblingssender auch in deiner Wohnung."
   ]
  },

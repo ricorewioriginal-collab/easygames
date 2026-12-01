@@ -36,14 +36,18 @@
   function hud() { $('sparks').textContent = S.sparks; }
   function spark(n, why) { S.sparks += n; hud(); save(); if (why) toast('+' + n + ' ✨ ' + why); }
 
-  const panels = ['pTitle', 'pMenu', 'pAvatar', 'pShop', 'pQuests', 'pMap', 'pOnline', 'pSettings', 'pHelp', 'pTalk', 'pRadio'];
   function openPanel(id) {
-    panels.forEach(p => { $(p).hidden = p !== id; });
+    if (!id) G.panelBack = null; else if (id !== G.panel) G.panelBack = G.panel === 'pMenu' ? 'pMenu' : null;   // aus dem Menü geöffnet → Zurück führt ins Menü
+    document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== id; });
     G.panel = id || null; document.documentElement.classList.toggle('panel-open', !!id);
     if (id) { const f = $(id).querySelector('[autofocus], .primary, button:not([disabled])'); if (f && !touch) setTimeout(() => f.focus(), 30); }
     else $('scene').focus({ preventScroll: true });
   }
   G.openPanel = openPanel;
+  G.toast = (m, ms) => toast(m, ms);
+  G.spark = (n, w) => spark(n, w);
+  G.quest = (id, n, k) => quest(id, n, k);
+  G.bubble = (o, t, s) => bubble(o, t, s);
 
   // Tastatur-Navigation in Fenstern (TV-Fernbedienung): Pfeile springen zum nächsten Knopf in der Richtung
   function panelNav(e) {
@@ -63,7 +67,7 @@
     if (G.panel === 'pTitle') return;
     if (G.panel === 'pAvatar') return closeAvatar();
     if (G.panel === 'pTalk') return closeTalk();
-    if (G.panel && G.panel !== 'pMenu') return openPanel('pMenu');
+    if (G.panel && G.panel !== 'pMenu') return openPanel(G.panelBack || null);
     if (G.panel === 'pMenu') return openPanel(null);
     if (G.sub) { G.sub = null; G.cmdSel = 0; renderCmd(); return; }
     openPanel('pMenu');
@@ -71,6 +75,15 @@
 
   // ---------------------------------------------------------------- Laden
   function progress(f, txt) { $('loadBar').style.width = Math.round(f * 100) + '%'; if (txt) $('loadTxt').textContent = txt; }
+  // Erreichbarkeit der Live-Welt (Titelbild): ohne Verbindung kein Spiel
+  async function checkWorld() {
+    const b = $('btnPlay'), st = $('worldState'); st.className = 'wstate'; st.textContent = '🌐 Verbinde mit der Welt …'; b.disabled = true;
+    let r = await RW.Online.ping();
+    for (let k = 0; k < 2 && !r.ok && !r.closed; k++) { await new Promise(ok => setTimeout(ok, 1500)); r = await RW.Online.ping(); }   // kurzer Aussetzer: zweimal still wiederholen
+    G.worldOk = r.ok; b.disabled = false;
+    if (r.ok) { st.classList.add('ok'); st.textContent = r.online ? '🟢 ' + r.online + (r.online === 1 ? ' Spieler ist' : ' Spieler sind') + ' gerade in der Welt' : '🟢 Die Welt ist offen – sei die oder der Erste!'; b.textContent = "▶ Los geht's"; }
+    else { st.classList.add('err'); st.textContent = r.closed ? (r.message || 'RicoReWi World ist gerade geschlossen.') : 'Keine Verbindung zur Welt. RicoReWi World braucht Internet.'; b.textContent = '↻ Erneut verbinden'; }
+  }
   async function boot() {
     const q = S.quality != null ? S.quality : (touch || (navigator.hardwareConcurrency || 4) <= 4 ? 1 : 2);
     E.init($('scene'), q);
@@ -91,8 +104,9 @@
     setInterval(pollNow, 30000);
     loop();
     // Beitritt per Link (?join=CODE)
-    const jm = /[?&]join=([A-Za-z0-9]{4})/.exec(location.search);
-    if (jm) G.pendingJoin = jm[1].toUpperCase();
+    const om = /[?&]ort=([a-z0-9:_-]+)/.exec(location.search);
+    if (om && /^(city|studio|arcade|club:[a-z0-9_-]+)$/.test(om[1])) G.pendingArea = om[1];
+    checkWorld();
   }
 
   // ---------------------------------------------------------------- Bereiche betreten
@@ -120,7 +134,9 @@
       E.scene.fog = new T.Fog(a.bg || '#0b0d1c', a.fog[0], a.fog[1]);
       E.scene.background = a.sky ? null : new T.Color(a.bg || '#05040a');
       a.group.add(G.player.fig.root);
-      const p = at || a.spawn; G.player.pos.set(p.x, 0, p.z); G.player.ry = p.ry != null ? p.ry : a.spawn.ry; G.player.vy = 0; G.player.y = 0;
+      const p = at || a.spawn, jit = at ? 0 : 1; G.player.pos.set(p.x + (Math.random() - 0.5) * 4 * jit, 0, p.z + (Math.random() - 0.5) * 2 * jit);
+      /* nicht alle auf denselben Fleck */
+      G.player.ry = p.ry != null ? p.ry : a.spawn.ry; G.player.vy = 0; G.player.y = 0;
       G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
       await populate(a);
       setRadio(areaStation(a));
@@ -128,7 +144,7 @@
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
       G.sub = null; G.cmdSel = 0; renderCmd();
-      netState(true);
+      ON.setArea(id);
       save();
     } finally {
       fade.classList.remove('on'); G.busy = false;
@@ -174,7 +190,7 @@
     rebuildT = setTimeout(async () => {
       const old = G.player.fig, fig = await E.kit.make(S.look);
       const parent = old.root.parent; old.dispose(); G.player.fig = fig; if (parent) parent.add(fig.root);
-      netSend({ t: 'look', look: S.look });
+      ON.lookChanged();
     }, 180);
   }
 
@@ -226,7 +242,7 @@
     else if (e.code === 'KeyQ' || k === 'Tab') { e.preventDefault(); moveSel(e.shiftKey ? -1 : 1); }
     else if (e.code === 'KeyM') openMap();
     else if (e.code === 'KeyR') openRadio();
-    else if (/^Digit[1-6]$/.test(e.code)) runCmd(+e.code.slice(5) - 1);
+    else if (/^Digit[1-7]$/.test(e.code)) runCmd(+e.code.slice(5) - 1);
   });
   addEventListener('keyup', e => { keys[e.code] = false; });
   addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
@@ -296,13 +312,14 @@
     return best;
   }
   function cmdList() {
-    if (G.sub === 'emote') return D.EMOTES.filter(e => e.free || owns(e.shop)).map(e => ({ icon: e.icon, label: e.name, run: () => emote(e.id) })).concat(touch ? [{ icon: '💬', label: 'Sagen …', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } }] : [], [{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 1; renderCmd(); } }]);
-    if (G.sub === 'say') return D.PHRASES.map((t, i) => ({ icon: '💬', label: t, run: () => say(i) })).concat([{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 2; renderCmd(); } }]);
+    if (G.sub === 'emote') return D.EMOTES.filter(e => e.free || owns(e.shop)).map(e => ({ icon: e.icon, label: e.name, run: () => emote(e.id) })).concat(touch ? [{ icon: '🗨️', label: 'Sagen …', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } }] : [], [{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 1; renderCmd(); } }]);
+    if (G.sub === 'say') return D.PHRASES.map((t, i) => ({ icon: '🗨️', label: t, run: () => say(i) })).concat([{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 3; renderCmd(); } }]);
     const n = G.near;
     return [
       { icon: '✋', label: n ? n.label : 'Aktion', dis: !n, run: act, act: true },
       { icon: '💃', label: 'Emotes', run: () => { G.sub = 'emote'; G.cmdSel = 0; renderCmd(); } },
-      { icon: '💬', label: 'Sagen', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } },
+      { icon: '💬', label: 'Chat', run: () => openChat() },
+      { icon: '🗨️', label: 'Sagen', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } },
       { icon: '📻', label: 'Radio', run: openRadio },
       { icon: '🗺️', label: 'Karte', run: openMap },
       { icon: '☰', label: 'Menü', run: () => openPanel('pMenu') }
@@ -327,11 +344,15 @@
     if (it.kind === 'npc') return talk(it.npc);
     if (it.kind === 'talk') { const dj = G.area.npcs.find(n => n.kind === 'dj'); if (dj) return talk(dj); }
     if (it.kind === 'radio') return openRadio();
-    if (it.kind === 'wish') { quest('wish', 1); return openLink('https://www.ricorewi-radio.de/#' + it.station, 'Wunschbox von ' + D.station(it.station).name); }
-    if (it.kind === 'kiosk') return openLink('https://www.ricorewi-radio.de/#news', 'Magazin von RicoReWi Radio');
+    if (it.kind === 'wish') { quest('wish', 1); return RW.Site.openWish(it.station); }
+    if (it.kind === 'charts') return RW.Site.openCharts(it.station || '');
+    if (it.kind === 'chat') return openChat();
+    if (it.kind === 'mitmach') return RW.Site.openMitmach();
+    if (it.kind === 'kiosk') return RW.Site.openMagazin();
     if (it.kind === 'game') return launchGame(it.game);
     if (it.kind === 'furnish') return openShop('furn');
   }
+  function openChat() { RW.Site.openChat(G.area && G.area.station || ''); }
   function openLink(url, what) {
     const w = root.open(url, '_blank', 'noopener');
     if (!w) toast('Öffne ' + what + ': ' + url, 5000); else toast(what + ' geöffnet');
@@ -346,10 +367,10 @@
   function emote(id) {
     const e = D.EMOTES.find(x => x.id === id); if (!e) return;
     const p = G.player; p.emote = e; p.emoteT = e.loop ? 1e9 : 2.2; p.fig.play(e.anim, { once: !e.loop, restart: true, fade: 0.15 });
-    quest('emote', 1); netSend({ t: 'emote', e: id });
+    quest('emote', 1);
   }
   function stopEmote(silent) { const p = G.player; if (p && p.emote) { p.emote = null; if (!silent) p.fig.play('idle'); } }
-  function say(i) { const txt = D.PHRASES[i]; bubble(G.player, txt); netSend({ t: 'say', i }); G.sub = null; G.cmdSel = 0; }
+  function say(i) { const txt = D.PHRASES[i]; bubble(G.player, txt); ON.event('say', i); G.sub = null; G.cmdSel = 0; }
 
   // Sprechblasen über Figuren (HTML, scharf auf jedem Bildschirm)
   const bubbles = new Map();
@@ -556,7 +577,7 @@
   function closeAvatar() {
     G.editing = false; const nm = $('avName').value.trim().slice(0, 16); if (nm) S.name = nm; save();
     if (G.cam.saved) Object.assign(G.cam, G.cam.saved);
-    netSend({ t: 'look', look: S.look, name: S.name });
+    ON.lookChanged();
     openPanel(null);
   }
 
@@ -586,127 +607,50 @@
     else { G.player.pos.set(d.x, 0, d.z); G.player.ry = ry; G.cam.yaw = ry + Math.PI; }
   }
 
-  // ---------------------------------------------------------------- Online-Treffen (fire-peer, Gastgeber verteilt)
-  const NET = { role: '', code: '', peer: null, conns: new Map(), me: 'host', roster: {}, sendT: 0 };
-  const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', PRE = 'ricorewi-world-';
-  const libs = {};
-  const loadLib = (src, ok) => libs[src] || (libs[src] = new Promise((res, rej) => { if (ok()) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete libs[src]; rej(new Error('lib')); }; document.head.appendChild(s); }));
-  const loadPeer = () => loadLib('../vendor/peerjs-1.5.4.min.js', () => !!root.Peer);
-  const loadQR = () => loadLib('../vendor/qrcode-generator-1.4.4.js', () => !!root.qrcode);
-  const normCode = s => Array.from(String(s || '').toUpperCase()).filter(c => ALPHA.includes(c)).join('').slice(0, 4);
-  const netLink = () => { const u = location.href.split('#')[0].split('?')[0] + '?join=' + NET.code; return root.EasyGamesLink ? EasyGamesLink.share(u) : u; };
-  const netErr = e => ({ nocode: 'Diesen Raum gibt es nicht (mehr). Stimmt der Code?', timeout: 'Keine Verbindung – bitte nochmal versuchen.', code: 'Bitte den 4-stelligen Code eingeben.', full: 'Der Raum ist voll (8 Leute).' }[e && e.message] || 'Online ist gerade nicht erreichbar. Prüfe das Internet und versuche es nochmal.');
-  function myInfo() { return { name: S.name || 'Gast', look: S.look }; }
-  function netReg(conn, onOpen) {
-    conn.on('open', () => { NET.conns.set(conn.peer, conn); if (onOpen) onOpen(); });
-    conn.on('data', d => { if (!NET.conns.has(conn.peer)) NET.conns.set(conn.peer, conn); if (d && typeof d === 'object') netMsg(conn.peer, d, conn); });
-    const gone = () => { if (NET.conns.get(conn.peer) !== conn) return; NET.conns.delete(conn.peer); netLeave(conn.peer); };
-    conn.on('close', gone); conn.on('error', gone);
+  // ---------------------------------------------------------------- Live-Welt (alle Spieler, nur online) – js/online.js
+  const ON = RW.Online;
+  const AREA_NAME = id => id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle' }[id] || id;
+  function onlineCtx() {
+    return {
+      name: () => S.name || '',
+      look: () => S.look,
+      player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +p.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: p.fig.curName || 'idle' }; },
+      onEvent: (r, k, v) => { if (k === 'say') bubble(r, D.PHRASES[v | 0] || '…', 4); else if (k === 'chat') bubble(r, String(v), 7); },
+      onDrop: r => { const b = bubbles.get(r); if (b) { b.el.remove(); bubbles.delete(r); } },
+      onState: (st, msg) => {
+        const box = $('netDown');
+        if (st === 'ok') { box.hidden = true; if (ON.name && ON.name !== S.name && !S.name) { S.name = ON.name; save(); } }
+        else if (st === 'lost') { $('netDownTxt').textContent = 'Verbindung zur Welt verloren – verbinde neu …'; box.hidden = false; }
+        else if (st === 'closed' || st === 'full') { $('netDownTxt').textContent = msg || 'Die Welt ist gerade nicht erreichbar.'; box.hidden = false; }
+        netChip();
+      }
+    };
   }
-  async function netHost() {
-    netClose(); await loadPeer();
-    for (let k = 0; k < 6 && !NET.peer; k++) {
-      let code = ''; for (let i = 0; i < 4; i++) code += ALPHA[(Math.random() * ALPHA.length) | 0];
-      const ok = await new Promise(res => { const p = new root.Peer(PRE + code); let done = false;
-        p.on('open', () => { done = true; NET.peer = p; NET.code = code; NET.role = 'host'; res(true); });
-        p.on('error', e => { if (!done) { done = true; try { p.destroy(); } catch (x) { } res(e && e.type === 'unavailable-id' ? false : 'err'); } }); });
-      if (ok === 'err') throw new Error('broker');
-    }
-    if (!NET.peer) throw new Error('code');
-    NET.me = 'host'; NET.roster = { host: myInfo() };
-    NET.peer.on('connection', c => { if (NET.conns.size >= 7) { c.on('open', () => { try { c.send({ t: 'full' }); c.close(); } catch (e) { } }); return; } netReg(c); });
-    NET.peer.on('disconnected', () => { try { NET.peer.reconnect(); } catch (e) { } });
-    return NET.code;
+  function netChip() { const c = $('netChip'); c.hidden = false; c.textContent = ON.state === 'ok' ? '🌐 ' + Math.max(1, ON.online) + ' online' : '🌐 …'; }
+  setInterval(() => { if (G.started) netChip(); }, 3000);
+  const inviteLink = () => { const u = location.href.split('#')[0].split('?')[0] + (G.area && G.area.id !== 'home' ? '?ort=' + encodeURIComponent(G.area.id) : ''); return root.EasyGamesLink ? EasyGamesLink.share(u) : u; };
+  async function openOnline() {
+    openPanel('pOnline'); $('onCount').textContent = Math.max(1, ON.online) + ' Spieler gerade in RicoReWi World';
+    const here = ON.list();
+    $('onHere').innerHTML = here.length ? here.map(r => `<li><span>🧍 ${esc(r.name)}</span><button type="button" class="mini" data-mute="${r.id}">${ON.muted.has(r.id) ? '🔊 Einblenden' : '🔇 Ausblenden'}</button></li>`).join('') : '<li class="hint">Gerade ist hier niemand außer dir.</li>';
+    $('onAll').innerHTML = '<li class="hint">Lädt …</li>';
+    const w = await ON.who(); if (!w) { $('onAll').innerHTML = '<li class="hint">Liste gerade nicht erreichbar.</li>'; return; }
+    $('onCount').textContent = w.online + (w.online === 1 ? ' Spieler' : ' Spieler') + ' gerade in RicoReWi World';
+    $('onAll').innerHTML = w.players.filter(x => x.id !== ON.id).map(x => `<li><span>🧍 ${esc(x.n)} <small>· ${esc(AREA_NAME(x.a))}</small></span>${x.a !== 'home' && x.a !== (G.area && G.area.id) ? `<button type="button" class="mini" data-goto="${esc(x.a)}">➡️ Hinreisen</button>` : ''}</li>`).join('') || '<li class="hint">Außer dir ist gerade niemand online – lade Freunde ein!</li>';
   }
-  async function netJoin(code) {
-    code = normCode(code); if (code.length !== 4) throw new Error('code'); netClose(); await loadPeer();
-    await new Promise((res, rej) => { const p = new root.Peer(); let done = false; const fail = m => { if (done) return; done = true; try { p.destroy(); } catch (x) { } rej(new Error(m)); }; setTimeout(() => fail('timeout'), 14000);
-      p.on('error', e => { if (!done) fail(e && e.type === 'peer-unavailable' ? 'nocode' : 'broker'); });
-      p.on('open', () => { NET.peer = p; NET.role = 'guest'; NET.code = code; NET.me = p.id; netReg(p.connect(PRE + code, { reliable: true }), () => { if (done) return; done = true; res(); }); }); });
-    netSend(Object.assign({ t: 'hi' }, myInfo())); netState(true);
+  // Tafeln in der Stadt mit echten Homepage-Inhalten (Charts der Woche, neueste Beiträge der Hörer-Wand)
+  async function refreshBoards() {
+    const c = G.areas.city; if (!c || !c.chartBoard) return;
+    const top = await RW.Site.chartsTop('', 5);
+    E.drawBoard(c.chartBoard, top.map(r => ({ n: r.rank, a: r.title, b: r.artist + ' · ' + r.points + ' Punkte' })), top.length ? 'Abstimmen: hingehen und „Aktion“ – 👍 oder 👎 für jeden Song' : 'Die Charts sind gerade nicht erreichbar.');
+    const w = await RW.Site.req('mm_wall', null, '&limit=5');
+    const posts = (w.d && w.d.posts) || [];
+    E.drawBoard(c.wallBoard, posts.slice(0, 5).map(p => ({ a: (p.name || 'Gast') + ': ' + p.text, b: p.kind === 'gruss' && p.to ? '💌 an ' + p.to : p.kind === 'song' && p.track ? '🎧 ' + p.track : '' })), posts.length ? 'Live von der Hörer-Wand auf ricorewi-radio.de – hier mitschreiben!' : 'Noch keine Beiträge – schreib den ersten!');
   }
-  function netClose() { for (const [, c] of NET.conns) { try { c.close(); } catch (e) { } } NET.conns.clear(); if (NET.peer) { try { NET.peer.destroy(); } catch (e) { } } NET.peer = null; NET.role = ''; NET.code = ''; for (const id in G.remotes) dropRemote(id); NET.roster = {}; onlineUI(); }
-  // senden: Gast → Gastgeber; Gastgeber → alle (mit Absender)
-  function netSend(d) {
-    if (!NET.role) return;
-    if (NET.role === 'guest') { for (const [, c] of NET.conns) if (c.open) { try { c.send(d); } catch (e) { } } return; }
-    d = Object.assign({ from: 'host' }, d); for (const [, c] of NET.conns) if (c.open) { try { c.send(d); } catch (e) { } }
-    if (d.t === 'look' || d.t === 'hi') { NET.roster.host = myInfo(); }
-  }
-  function netMsg(peer, d, conn) {
-    if (NET.role === 'host') {
-      if (d.t === 'hi') { NET.roster[peer] = { name: String(d.name || 'Gast').slice(0, 16), look: d.look }; try { conn.send({ t: 'roster', roster: NET.roster, from: 'host' }); } catch (e) { } relay(peer, { t: 'join', name: NET.roster[peer].name, look: d.look }); toast('👋 ' + NET.roster[peer].name + ' ist da!'); onlineUI(); netState(true); return; }
-      if (d.t === 'look') { if (NET.roster[peer]) { NET.roster[peer].look = d.look; if (d.name) NET.roster[peer].name = String(d.name).slice(0, 16); } }
-      if (d.t === 'say') d.i = clamp(d.i | 0, 0, D.PHRASES.length - 1);
-      relay(peer, d); remoteMsg(peer, d); return;
-    }
-    // Gast
-    const from = d.from; if (!from || from === NET.me) return;
-    if (d.t === 'full') { toast(netErr(new Error('full')), 4000); netClose(); return; }
-    if (d.t === 'roster') { NET.roster = d.roster; for (const id in d.roster) if (id !== NET.me) remoteInfo(id, d.roster[id]); onlineUI(); return; }
-    if (d.t === 'join') { NET.roster[from] = { name: d.name, look: d.look }; remoteInfo(from, NET.roster[from]); toast('👋 ' + d.name + ' ist da!'); onlineUI(); return; }
-    if (d.t === 'leave') { netLeave(from); return; }
-    remoteMsg(from, d);
-  }
-  function relay(peer, d) { const m = Object.assign({}, d, { from: peer }); for (const [id, c] of NET.conns) if (id !== peer && c.open) { try { c.send(m); } catch (e) { } } }
-  function netLeave(peer) {
-    if (NET.role === 'host') { const n = NET.roster[peer]; delete NET.roster[peer]; relay(peer, { t: 'leave' }); if (n) toast(n.name + ' ist gegangen'); }
-    else if (peer === PRE + NET.code || peer === 'host') { toast('Der Raum wurde geschlossen.'); netClose(); return; }
-    else { delete NET.roster[peer]; }
-    dropRemote(peer); onlineUI();
-  }
-  function remoteInfo(id, info) { const r = G.remotes[id] || (G.remotes[id] = { id, pos: new T.Vector3(), tgt: new T.Vector3(), ry: 0, area: '', anim: 'idle' }); r.name = info.name; if (JSON.stringify(r.look) !== JSON.stringify(info.look)) { r.look = info.look; r.needFig = true; } }
-  function remoteMsg(id, d) {
-    if (d.t === 'look') return remoteInfo(id, { name: d.name || (G.remotes[id] || {}).name || 'Gast', look: d.look });
-    const r = G.remotes[id] || (NET.roster[id] && (remoteInfo(id, NET.roster[id]), G.remotes[id])); if (!r) return;
-    if (d.t === 'st') { r.area = d.a; r.tgt.set(d.x, d.y || 0, d.z); r.ry = d.r; if (r.anim !== d.an) { r.anim = d.an; if (r.fig) r.fig.play(d.an, { fade: 0.2 }); } if (!r.seen) { r.seen = true; r.pos.copy(r.tgt); } }
-    if (d.t === 'emote') { const e = D.EMOTES.find(x => x.id === d.e); if (e && r.fig) { r.anim = e.anim; r.fig.play(e.anim, { once: !e.loop, restart: true }); } }
-    if (d.t === 'say') bubble(r, D.PHRASES[d.i | 0] || '…', 4);
-  }
-  function dropRemote(id) { const r = G.remotes[id]; if (!r) return; if (r.fig) r.fig.dispose(); if (r.label) r.label.remove(); const b = bubbles.get(r); if (b) { b.el.remove(); bubbles.delete(r); } delete G.remotes[id]; }
-  function netState(force) {
-    if (!NET.role || !G.player) return;
-    const now = performance.now(); if (!force && now - NET.sendT < 120) return; NET.sendT = now;
-    const p = G.player, an = p.fig.curName || 'idle';
-    netSend({ t: 'st', a: G.area ? G.area.id : '', x: +p.pos.x.toFixed(2), y: +p.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an });
-  }
-  async function updateRemotes(dt) {
-    for (const id in G.remotes) {
-      const r = G.remotes[id];
-      if (r.needFig && !r.making && r.look) { r.making = true; r.needFig = false; const f = await E.kit.make(r.look); if (!G.remotes[id]) { f.dispose(); continue; } if (r.fig) r.fig.dispose(); r.fig = f; r.making = false; r.fig.play(r.anim || 'idle'); }
-      if (!r.fig) continue;
-      const here = G.area && r.area === G.area.id;
-      if (here && r.fig.root.parent !== G.area.group) G.area.group.add(r.fig.root);
-      r.fig.root.visible = here;
-      if (!r.label) { r.label = document.createElement('div'); r.label.className = 'tag'; $('labels').appendChild(r.label); }
-      r.label.textContent = r.name || 'Gast'; r.label.hidden = !here;
-      if (!here) continue;
-      r.pos.lerp(r.tgt, Math.min(1, dt * 10)); r.fig.root.position.copy(r.pos);
-      let dr = r.ry - r.fig.root.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); r.fig.root.rotation.y += dr * Math.min(1, dt * 10);
-      r.fig.update(dt); placeLabel(r.label, r.fig.root, 2.15);
-    }
-  }
-  function onlineUI() {
-    const on = !!NET.role;
-    $('onStart').hidden = on; $('onRoom').hidden = !on;
-    $('netChip').hidden = !on; if (on) $('netChip').textContent = '🌐 ' + NET.code + ' · ' + (Object.keys(NET.roster).length || 1);
-    if (!on) return;
-    $('onCode').textContent = NET.code; $('onUrl').textContent = netLink();
-    $('onPeople').innerHTML = Object.entries(NET.roster).map(([id, r]) => `<li>${id === NET.me ? '⭐' : '🧍'} ${esc(r.name)}${id === NET.me ? ' (du)' : ''}</li>`).join('');
-    $('onLeave').textContent = NET.role === 'host' ? 'Raum schließen' : 'Raum verlassen';
-  }
-  async function doHost() {
-    $('onMsg').textContent = 'Raum wird eröffnet …';
-    try {
-      await netHost(); onlineUI(); $('onMsg').textContent = '';
-      $('onQr').textContent = '…';
-      loadQR().then(() => { const q = root.qrcode(0, 'M'); q.addData(netLink()); q.make(); $('onQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }).catch(() => { $('onQr').textContent = NET.code; });
-    } catch (e) { $('onMsg').textContent = netErr(e); }
-  }
-  async function doJoin(code) {
-    $('onMsg').textContent = 'Verbinde …';
-    try { await netJoin(code); $('onMsg').textContent = ''; $('onQr').innerHTML = ''; onlineUI(); toast('🌐 Du bist im Raum ' + NET.code + '!'); }
-    catch (e) { $('onMsg').textContent = netErr(e); }
+  async function gotoArea(id) {
+    openPanel(null);
+    if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
+    if (id.startsWith('club:') || id === 'studio' || id === 'arcade') return enter(id);
   }
 
   // ---------------------------------------------------------------- Bewegung und Kamera
@@ -818,12 +762,11 @@
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt;
     if (!G.area || !G.player) return;
     readPad(dt);
-    updatePlayer(dt); updateNpcs(dt); updateSparks(dt); updateRemotes(dt);
+    updatePlayer(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
     updateCamera(dt);
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    netState();
     E.renderer.render(E.scene, E.camera);
   }
 
@@ -837,15 +780,18 @@
     $('btnMenu').addEventListener('click', () => openPanel('pMenu'));
     $('prompt').addEventListener('click', act);
     $('now').addEventListener('click', openRadio);
-    $('netChip').addEventListener('click', () => openPanel('pOnline'));
+    $('netChip').addEventListener('click', openOnline);
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', back));
     // Titel
     $('btnPlay').addEventListener('click', () => {
+      if (!G.worldOk) { checkWorld(); return; }
       const nm = $('titleName').value.trim().slice(0, 16); if (nm) S.name = nm; if (!S.name) S.name = 'Gast' + Math.floor(100 + Math.random() * 900);
       G.started = true; dailyQuests();
       if (S.bonusDay !== today()) { S.bonusDay = today(); setTimeout(() => spark(20, 'Tagesbonus – schön, dass du da bist!'), 900); } openPanel(null); setRadio(G.radio); hud(); renderCmd(); save();
       if (S.help) { S.help = false; save(); setTimeout(() => openPanel('pHelp'), 600); }
-      if (G.pendingJoin) { const c = G.pendingJoin; G.pendingJoin = null; openPanel('pOnline'); onlineUI(); doJoin(c); }
+      ON.start(onlineCtx()); ON.setArea(G.area.id); netChip();
+      refreshBoards(); setInterval(refreshBoards, 60000);
+      if (G.pendingArea && G.pendingArea !== 'city') { const a = G.pendingArea; G.pendingArea = null; setTimeout(() => gotoArea(a), 300); }
     });
     $('btnTitleAvatar').addEventListener('click', () => { $('btnPlay').click(); setTimeout(openAvatar, 50); });
     // Menü
@@ -854,7 +800,11 @@
     $('mQuests').addEventListener('click', () => { renderQuests(); openPanel('pQuests'); });
     $('mMap').addEventListener('click', openMap);
     $('mRadio').addEventListener('click', openRadio);
-    $('mOnline').addEventListener('click', () => { onlineUI(); openPanel('pOnline'); });
+    $('mOnline').addEventListener('click', openOnline);
+    $('mChat').addEventListener('click', () => openChat());
+    $('mCharts').addEventListener('click', () => RW.Site.openCharts(G.area && G.area.station || ''));
+    $('mMitmach').addEventListener('click', () => RW.Site.openMitmach());
+    $('mMag').addEventListener('click', () => RW.Site.openMagazin());
     $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setMusic').checked = S.music; openPanel('pSettings'); });
     $('mHelp').addEventListener('click', () => openPanel('pHelp'));
     $('mHome').addEventListener('click', () => { openPanel(null); travel({ x: -41.3, z: 14, ry: -Math.PI / 2 }); });
@@ -878,18 +828,20 @@
     $('radioToggle').addEventListener('click', () => { S.music = !S.music; save(); setRadio(areaStation(G.area)); $('radioToggle').textContent = S.music ? '🔇 Radio aus' : '🔊 Radio an'; });
     $('radioVol').addEventListener('input', e => { S.vol = clamp(+e.target.value / 100, 0, 1); audio.volume = S.vol; save(); });
     // Online
-    $('onHost').addEventListener('click', doHost);
-    $('onJoin').addEventListener('click', () => doJoin($('onCodeIn').value));
-    $('onCodeIn').addEventListener('input', e => { e.target.value = normCode(e.target.value); });
-    $('onLeave').addEventListener('click', () => { netSend({ t: 'leave' }); netClose(); $('onQr').innerHTML = ''; });
-    $('onCopy').addEventListener('click', async () => { const u = netLink(); try { if (navigator.share && touch) await navigator.share({ title: 'RicoReWi World', text: 'Komm in meine RicoReWi World! Code: ' + NET.code, url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert'); } } catch (e) { } });
+    $('onAll').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) gotoArea(b.dataset.goto); });
+    $('onHere').addEventListener('click', e => { const b = e.target.closest('[data-mute]'); if (!b) return; const id = b.dataset.mute; if (ON.muted.has(id)) ON.muted.delete(id); else ON.muted.add(id); openOnline(); });
+    $('onCopy').addEventListener('click', async () => { const u = inviteLink(); try { if (navigator.share && touch) await navigator.share({ title: 'RicoReWi World', text: 'Komm in die RicoReWi World – wir sind schon da!', url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert – schick ihn deinen Freunden'); } } catch (e) { } });
+    $('netRetry').addEventListener('click', () => { $('netDownTxt').textContent = 'Verbinde neu …'; ON.lookChanged(); });
+    $('chatSend').addEventListener('click', () => RW.Site.sendChat());
+    $('chatIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); RW.Site.sendChat(); } });
+    $('btnChat').addEventListener('click', () => openChat());
     // Einstellungen
     $('setQ').addEventListener('change', e => { S.quality = +e.target.value; saveNow(); toast('Grafik wird neu geladen …'); setTimeout(() => location.reload(), 500); });
     $('setMusic').addEventListener('change', e => { S.music = e.target.checked; save(); setRadio(areaStation(G.area)); });
     $('setReset').addEventListener('click', () => { if (!confirm('Wirklich alles zurücksetzen? Funken, Käufe und Aussehen gehen verloren.')) return; localStorage.removeItem(KEY); location.reload(); });
     // Pause im Hintergrund: Radio leiser stellen ist nicht nötig, Spielstand sichern
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
-    addEventListener('pagehide', saveNow);
+    addEventListener('pagehide', () => { saveNow(); ON.leave(); });
   }
 
   wire();

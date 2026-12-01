@@ -19,7 +19,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0d1c" />
-  <meta name="description" content="RicoReWi World – die begehbare 3D-Welt von RicoReWi Radio: eigene Figur, 13 Sender-Clubs mit Live-Radio, AnMaCha City mit Podcast-Studio, Spielhalle, eigene Wohnung und Online-Treffen mit Freunden. Für Handy, PC, TV und Controller." />
+  <meta name="description" content="RicoReWi World – die begehbare Live-Welt von RicoReWi Radio: alle Spieler live zusammen, eigene Figur, 13 Sender-Clubs mit Live-Radio, Wünschen, Charts-Voting, Chat, Magazin, AnMaCha City und Spielhalle. Für Handy, PC, TV und Controller." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -56,6 +56,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
   <div id="touchBtns">
     <button type="button" id="btnMenu" aria-label="Menü">☰</button>
+    <button type="button" id="btnChat" aria-label="Chat">💬</button>
     <button type="button" id="btnEmote" aria-label="Emotes">💃</button>
     <button type="button" id="btnJump" aria-label="Springen">⤒</button>
     <button type="button" id="btnAct" aria-label="Aktion">✋</button>
@@ -63,13 +64,15 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
   <div id="toast" hidden></div>
   <div id="fade"><span id="fadeTxt"></span></div>
+  <div id="netDown" hidden><div><b>🌐</b><p id="netDownTxt">Verbinde …</p><button type="button" id="netRetry">↻ Erneut verbinden</button></div></div>
 
   <!-- Laden + Titel -->
   <section class="panel title" id="pTitle">
     <div class="tcard">
       <div class="logo"><span>RicoReWi</span><b>World</b></div>
-      <p class="tagline">Deine 3D-Welt von RicoReWi Radio – 13 Sender-Clubs, AnMaCha City, Spielhalle und dein eigenes Zuhause.</p>
+      <p class="tagline">Die Live-Welt von RicoReWi Radio: Triff alle, die gerade da sind – in 13 Sender-Clubs, AnMaCha City, der Spielhalle und auf dem Platz. Wünschen, voten, chatten wie auf der Homepage.</p>
       <div id="loading"><div class="bar"><i id="loadBar"></i></div><small id="loadTxt">Wird geladen …</small></div>
+      <p class="wstate" id="worldState"></p>
       <div class="start">
         <label class="field"><span>Dein Name</span><input id="titleName" maxlength="16" placeholder="z. B. Rico" autocomplete="off" /></label>
         <button type="button" class="primary big" id="btnPlay">▶ Los geht's</button>
@@ -90,7 +93,11 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <button type="button" id="mQuests">🎯 Aufgaben</button>
         <button type="button" id="mMap">🗺️ Karte</button>
         <button type="button" id="mRadio">📻 Radio</button>
-        <button type="button" id="mOnline">🌐 Online &amp; Freunde</button>
+        <button type="button" id="mOnline">🌐 Wer ist online</button>
+        <button type="button" id="mChat">💬 Chat</button>
+        <button type="button" id="mCharts">📊 Charts &amp; Voting</button>
+        <button type="button" id="mMitmach">⚡ Mach mit</button>
+        <button type="button" id="mMag">📰 Magazin</button>
         <button type="button" id="mHome">🏠 Nach Hause</button>
         <button type="button" id="mSettings">⚙️ Einstellungen</button>
         <button type="button" id="mHelp">❓ Steuerung</button>
@@ -162,22 +169,73 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </div>
   </section>
 
-  <!-- Online -->
+  <!-- Wer ist online -->
   <section class="panel" id="pOnline" hidden>
     <div class="box">
-      <h2>🌐 Online &amp; Freunde</h2>
-      <div id="onStart">
-        <p>Lade Freunde in deine RicoReWi World ein: Sie treten per Link, QR-Code oder Code von überall bei – auf Handy, PC oder TV. Bis zu 8 Leute.</p>
-        <button type="button" class="primary" id="onHost">➕ Raum eröffnen</button>
-        <div class="join"><input id="onCodeIn" maxlength="4" placeholder="CODE" autocomplete="off" aria-label="Raum-Code" /><button type="button" id="onJoin">Beitreten</button></div>
-        <p class="hint">Zum Schutz aller gibt es keinen freien Chat: Ihr verständigt euch mit festen Sätzen und Emotes.</p>
-      </div>
-      <div id="onRoom" hidden>
-        <div class="room"><div class="qr" id="onQr"></div><div><small>Raum-Code</small><div class="code" id="onCode">····</div><small class="url" id="onUrl"></small></div></div>
-        <ul id="onPeople"></ul>
-        <div class="actions"><button type="button" id="onCopy">🔗 Link teilen</button><button type="button" id="onLeave">Raum verlassen</button></div>
-      </div>
-      <p class="msg" id="onMsg"></p>
+      <h2>🌐 Wer ist online</h2>
+      <p class="msg" id="onCount"></p>
+      <h3>Hier bei dir</h3>
+      <ul class="people" id="onHere"></ul>
+      <h3>In der ganzen Welt</h3>
+      <ul class="people" id="onAll"></ul>
+      <p class="hint">Alle, die RicoReWi World spielen, sind automatisch in derselben Welt. Zum Schutz aller gibt es Emotes, feste Sätze und den Chat der Hörer-Wand (mit Konto, moderiert). Störende Leute kannst du ausblenden.</p>
+      <div class="actions"><button type="button" id="onCopy">🔗 Freunde einladen</button><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Chat (Hörer-Wand) -->
+  <section class="panel" id="pChat" hidden>
+    <div class="box wide">
+      <h2 id="chatTitle">💬 Chat</h2>
+      <div id="chatLogin"></div>
+      <div class="chatform" id="chatForm" hidden><input id="chatIn" maxlength="220" placeholder="Schreib etwas …" autocomplete="off" aria-label="Nachricht" /><button type="button" class="primary" id="chatSend">Senden</button></div>
+      <p class="msg" id="chatMsg"></p>
+      <div class="list" id="chatList"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Wünschen + Hörer-Voting -->
+  <section class="panel" id="pWish" hidden>
+    <div class="box wide">
+      <h2 id="wishTitle">💖 Wünschen</h2>
+      <p class="msg" id="wishStatus"></p>
+      <div id="wishVote"></div>
+      <div id="wishSearch"><label class="field"><span>Song oder Interpret suchen</span><input id="wishQ" maxlength="60" placeholder="z. B. Titel oder Künstler" autocomplete="off" /></label></div>
+      <p class="msg" id="wishMsg"></p>
+      <div class="list" id="wishRes"></div>
+      <div id="wishLogin"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Charts -->
+  <section class="panel" id="pCharts" hidden>
+    <div class="box wide">
+      <h2>📊 Hörer-Charts <small id="chartWeek"></small></h2>
+      <div class="tabs" id="chartTabs"></div>
+      <p class="hint">Deine Stimme zählt: 👍 bringt einen Song nach oben, 👎 nach unten – jede Woche neu, wie auf ricorewi-radio.de.</p>
+      <p class="msg" id="chartMsg"></p>
+      <div class="list" id="chartList"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Mach mit -->
+  <section class="panel" id="pMitmach" hidden>
+    <div class="box wide">
+      <h2>⚡ Mach mit</h2>
+      <div id="mmLogin"></div>
+      <div class="list" id="mmBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Magazin -->
+  <section class="panel" id="pMag" hidden>
+    <div class="box wide">
+      <h2>📰 Magazin</h2>
+      <div class="list" id="magBody"></div>
       <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
   </section>
@@ -204,6 +262,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Umsehen:</b> rechts wischen bzw. mit der Maus ziehen, Mausrad = Abstand · Controller: rechter Stick</li>
         <li><b>Befehlsmenü</b> (unten): wählen mit Q/Tab oder Steuerkreuz ↑↓, ausführen mit Enter oder A · E = direkt „Aktion“</li>
         <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select</li>
+        <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. Chat = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
+        <li><b>Homepage im Spiel:</b> Charts-Tafel und Mach-mit-Säule am Platz, Wunsch-Terminal und Charts in jedem Club, Kiosk mit dem Magazin.</li>
         <li><b>Was es gibt:</b> 13 Sender-Clubs mit Live-Radio, Tanzfläche und Wunsch-Terminal · AnMaCha City mit Andrew &amp; Marco im Podcast-Studio · Spielhalle mit easygames-Automaten · deine Wohnung zum Einrichten · Kiosk mit dem Magazin.</li>
         <li><b>Funken ✨:</b> sammeln, tanzen, Aufgaben – im Shop gibt es Hüte, Tänze, Farben und Möbel.</li>
       </ul>
@@ -227,7 +287,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="../cloud/fire-peer.js"></script>
   <script src="js/data.js"></script>
   <script src="js/world.js"></script>
+  <script src="../cloud/anmacha-account.js"></script>
+  <script src="js/online.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>
   <script src="../gamepad.js" data-pad="info hud=l3 menu=.panel:not([hidden])" data-pad-labels="ls=Laufen; rs=Umsehen; dpad=Befehl wählen; a=Befehl ausführen; b=Zurück / Menü; x=Springen; y=Emotes; lb=Kamera links; rb=Kamera rechts; rt=Rennen; start=Menü; select=Karte" defer></script>
   <script src="../egstat.js" defer></script>

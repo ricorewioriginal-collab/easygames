@@ -261,6 +261,10 @@
     buildPlace(a, { x: -54, z: 14, w: 22, d: 18, h: 20, face: 'e', mat: fm[0], sign: 'Mein Zuhause', color: '#6cff8a', door: 'home', label: 'Deine Wohnung betreten' });
     // Kiosk am Platz
     buildKiosk(a, -12, 18);
+    // Homepage-Inhalte als Orte: Charts-Tafel, Hörer-Wand (Chat) und Mach-mit-Säule
+    a.chartBoard = buildBoard(a, -21, -10, Math.atan2(21, 16), 'Hörer-Charts der Woche', '#ffd45a', { kind: 'charts', label: 'Charts ansehen & abstimmen' });
+    a.wallBoard = buildBoard(a, 21, -10, Math.atan2(-21, 16), 'Hörer-Wand · Chat', '#22d3ee', { kind: 'chat', label: 'Chat öffnen (Hörer-Wand)' });
+    buildPillar(a, 17, 17);
 
     // Hintergrund-Skyline (nur Fassaden, ohne Kollision)
     for (let i = 0; i < 26; i++) {
@@ -380,6 +384,52 @@
     const frame = box(6, 3.2, 0.3, new T.MeshStandardMaterial({ color: '#111', metalness: 0.6, roughness: 0.4 })); frame.position.set(x, 5.2, z + 2.9); G.add(frame);
     a.screen = scr;
     a.inter.push({ x, z: z + 4.2, r: 2.6, label: 'Radio am Funkturm wählen', kind: 'radio' });
+  }
+
+  // Große Anzeigetafel auf Stelzen mit Leuchtrand; Inhalt zeichnet das Spiel (Charts, Wand-Beiträge)
+  function buildBoard(a, x, z, ry, title, color, inter) {
+    const G = a.group, g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; G.add(g);
+    const steel = new T.MeshStandardMaterial({ color: '#2a2d38', metalness: 0.8, roughness: 0.35 });
+    for (const sx of [-3.2, 3.2]) { const leg = box(0.35, 3.2, 0.35, steel); leg.position.set(sx, 1.6, -0.1); g.add(leg); }
+    const frame = box(7.6, 4.4, 0.35, steel); frame.position.set(0, 5.2, -0.2); g.add(frame);
+    const edge = box(7.7, 0.08, 0.4, new T.MeshBasicMaterial({ color, toneMapped: false })); edge.position.set(0, 7.42, -0.2); g.add(edge);
+    const tex = E.canvasTex(1024, 576, (c, W, H) => { c.fillStyle = '#07081a'; c.fillRect(0, 0, W, H); c.fillStyle = color; c.font = E.font(54); c.fillText(title, 40, 80); c.fillStyle = '#9aa3c8'; c.font = E.font(34, 600); c.fillText('Wird geladen …', 40, 160); });
+    const scr = new T.Mesh(new T.PlaneGeometry(7.2, 4.05), new T.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.position.set(0, 5.2, 0.0); g.add(scr);
+    const pl = new T.PointLight(color, 0, 9, 2); pl.position.set(0, 4.5, 2); pl.userData.max = 0.9; g.add(pl); a.lamps.push(pl);
+    a.colliders.push(rect(x, z, 2.2, 2.2));
+    const fx = x + Math.sin(ry) * 3.2, fz = z + Math.cos(ry) * 3.2;
+    a.inter.push(Object.assign({ x: fx, z: fz, r: 2.6 }, inter));
+    return { tex, title, color };
+  }
+  E.drawBoard = function (b, lines, sub) {
+    const c = b.tex.userData.g, W = 1024, H = 576;
+    const gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#0a0c22'); gr.addColorStop(1, '#16102e'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    c.fillStyle = b.color; c.fillRect(0, 0, W, 8); c.font = E.font(50); c.textBaseline = 'alphabetic'; c.fillText(b.title, 36, 72);
+    c.fillStyle = '#8a93b8'; c.font = E.font(28, 600); c.fillText(sub || '', 36, 112, W - 72);
+    lines.forEach((l, i) => {
+      const y = 170 + i * 80;
+      c.fillStyle = 'rgba(255,255,255,.06)'; E.roundRect(c, 28, y - 52, W - 56, 70, 16); c.fill();
+      if (l.n != null) { c.fillStyle = i < 3 ? b.color : '#c9cfee'; c.font = E.font(44); c.textAlign = 'center'; c.fillText(String(l.n), 78, y - 2); c.textAlign = 'left'; }
+      c.fillStyle = '#ffffff'; c.font = E.font(34, 700); c.fillText(l.a, l.n != null ? 130 : 48, y - 14, W - (l.n != null ? 180 : 100));
+      c.fillStyle = '#aab2d8'; c.font = E.font(26, 600); c.fillText(l.b || '', l.n != null ? 130 : 48, y + 14, W - (l.n != null ? 180 : 100));
+    });
+    b.tex.needsUpdate = true;
+  };
+  // Mach-mit-Säule: Litfaßsäule mit Leuchtband „MACH MIT“
+  function buildPillar(a, x, z) {
+    const G = a.group, g = new T.Group(); g.position.set(x, 0, z); G.add(g);
+    const tex = E.canvasTex(1024, 512, (c, W, H) => { const gr = c.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, '#ff3d8b'); gr.addColorStop(0.5, '#a46cff'); gr.addColorStop(1, '#22d3ee'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+      c.fillStyle = '#fff'; c.font = E.font(92); c.textAlign = 'center'; for (const ox of [W / 4, W * 3 / 4]) { c.fillText('⚡ MACH MIT', ox, 150); c.font = E.font(44, 700); c.fillText('Frage · Quiz · Duell', ox, 260); c.fillText('Rangliste', ox, 330); c.font = E.font(92); } });
+    tex.wrapS = T.RepeatWrapping;
+    const col = new T.Mesh(new T.CylinderGeometry(1.2, 1.2, 3.6, 40, 1, true), new T.MeshStandardMaterial({ map: tex, roughness: 0.6, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.35 }));
+    col.position.y = 2.2; col.castShadow = E.q > 0; g.add(col);
+    const capM = new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.6, roughness: 0.3 });
+    const cap = new T.Mesh(new T.CylinderGeometry(1.45, 1.3, 0.5, 40), capM); cap.position.y = 4.25; g.add(cap);
+    const base = new T.Mesh(new T.CylinderGeometry(1.35, 1.45, 0.4, 40), capM); base.position.y = 0.2; g.add(base);
+    const dome = new T.Mesh(new T.SphereGeometry(1.0, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), capM); dome.position.y = 4.5; g.add(dome);
+    a.updates.push(dt => { col.rotation.y += dt * 0.25; });
+    a.colliders.push(rect(x, z, 2.8, 2.8));
+    a.inter.push({ x: x - 2.1, z: z - 2.1, r: 2.4, kind: 'mitmach', label: 'Mach mit: Frage, Quiz & Duell' });
   }
 
   function buildTower2(a, x, z, w, h, mat) { const b = box(w, h, w, mat); b.position.set(x, h / 2, z); fitUV(b, w, h); a.group.add(b); a.colliders.push(rect(x, z, w, w)); }
@@ -512,6 +562,8 @@
     const tsm = new T.Mesh(new T.PlaneGeometry(0.8, 0.6), new T.MeshBasicMaterial({ map: ts, toneMapped: false })); tsm.position.set(0, 1.55, 0.05); tsm.rotation.x = -0.35; term.add(tsm);
     a.colliders.push(rect(8, 10.5, 1, 0.8));
     a.inter.push({ x: 8, z: 9.6, r: 1.6, label: 'Song wünschen bei ' + st.name, kind: 'wish', station: slug });
+    a.inter.push({ x: 11.2, z: 2.5, r: 2.2, label: 'Charts von ' + st.name + ' & abstimmen', kind: 'charts', station: slug });
+    a.inter.push({ x: -9.6, z: 7.5, r: 1.6, label: 'Club-Chat (Hörer-Wand ' + st.name + ')', kind: 'chat', station: slug });
     a.inter.push({ x: 0, z: -9, r: 1.8, label: 'Mit dem DJ reden', kind: 'talk', who: 'dj' });
     a.djSpot = { x: 0, z: -11.4, ry: 0 };
     a.dancers = E.q === 0 ? 3 : 6;
