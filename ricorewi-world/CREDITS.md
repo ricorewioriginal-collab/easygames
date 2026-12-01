@@ -28,3 +28,5 @@ Das AnMaCha-Team (Andrew, Marco, Teresa, Andy, ricorewi) ist nach den Team-Fotos
 Selbst gebaut für RicoReWi World: Stadtplan, Funkturm, Brunnen, Club-Innenräume (Tanzfläche, DJ-Pult, Bar, Lichtshow), Podcast-Studio,
 Spielhalle, Wohnung, Leuchtschilder, Bildschirme, Himmel mit Tag und Nacht, Oberfläche und Texte.
 Live-Radio und „Jetzt läuft“ kommen von laut.fm (`stream.laut.fm`, `api.laut.fm`).
+- AERU (Winddrache, nachgebaut aus `aeru/game.js`) und die Brainrot-Figuren (`js/brainrot-chars.js`, Kopie aus `brainrot-parkour/js/chars.js`) sind eigene easygames-Figuren.
+- Tattoo-Motive, Merch-Aufdrucke (Senderlogos von RicoReWi Radio) und Freibad/Mall sind eigene Zeichnungen bzw. prozedural im Spiel erzeugt.

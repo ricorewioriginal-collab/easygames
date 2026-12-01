@@ -62,6 +62,13 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <button type="button" id="btnAct" aria-label="Aktion">✋</button>
   </div>
 
+  <!-- Raum-Chat: frei schreiben, alle im Raum sehen es; wird nicht gespeichert -->
+  <div id="rchat">
+    <div id="rchatLog" aria-live="polite" hidden></div>
+    <div id="rchatBar"><input id="rchatIn" maxlength="140" placeholder="Schreib in den Raum … (Enter)" autocomplete="off" aria-label="Raum-Chat" /><button type="button" class="primary" id="rchatSend" aria-label="Senden">➤</button><button type="button" id="rchatWall" title="Hörer-Wand der Radioseite">📝</button><button type="button" id="rchatClose" aria-label="Schließen">✕</button></div>
+    <p id="rchatMsg"></p>
+  </div>
+
   <div id="toast" hidden></div>
   <div id="fade"><span id="fadeTxt"></span></div>
   <div id="netDown" hidden><div><b>🌐</b><p id="netDownTxt">Verbinde …</p><button type="button" id="netRetry">↻ Erneut verbinden</button></div></div>
@@ -95,7 +102,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <button type="button" id="mMap">🗺️ Karte</button>
         <button type="button" id="mRadio">📻 Radio</button>
         <button type="button" id="mOnline">🌐 Wer ist online</button>
-        <button type="button" id="mChat">💬 Chat</button>
+        <button type="button" id="mChat">📝 Hörer-Wand</button>
         <button type="button" id="mCharts">📊 Charts &amp; Voting</button>
         <button type="button" id="mMitmach">⚡ Mach mit</button>
         <button type="button" id="mMag">📰 Magazin</button>
@@ -134,6 +141,47 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <div class="items" id="shopList"></div>
       <p class="hint">Funken bekommst du in der Stadt (leuchtende Funken), beim Tanzen im Club, für Aufgaben und jeden Tag als Bonus.</p>
       <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Mall: Merch Store -->
+  <section class="panel" id="pMerch" hidden>
+    <div class="box wide">
+      <h2>👕 Merch Store <small><span id="merchSparks">0</span> ✨</small></h2>
+      <p class="hint">Shirts und Hoodies mit den Logos unserer Sender. Einmal gekauft, kannst du sie jederzeit wieder anziehen.</p>
+      <div class="items" id="merchList"></div>
+      <div class="actions"><button type="button" id="merchOff">Aufdruck ablegen</button><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Mall: Friseur -->
+  <section class="panel side" id="pSalon" hidden>
+    <div class="box">
+      <h2>💇 Salon Haarscharf</h2>
+      <p class="hint">Jede Änderung kostet 15 Funken.</p>
+      <h3>Frisur</h3><div class="tabs" id="salonStyles"></div>
+      <h3>Haarfarbe</h3><div class="sws" id="salonColors"></div>
+      <div class="actions"><button type="button" id="salonBeard" hidden>🧔 Bart</button><button type="button" class="primary" data-close>Fertig</button></div>
+    </div>
+  </section>
+
+  <!-- Mall: Tattoo-Studio -->
+  <section class="panel" id="pTattoo" hidden>
+    <div class="box wide">
+      <h2>🖋️ Ink &amp; Radio Tattoo</h2>
+      <h3>Stelle</h3><div class="tabs" id="tatPlace"></div>
+      <h3>Motiv</h3><div class="items" id="tatList"></div>
+      <p class="hint" id="tatHint"></p>
+      <div class="actions"><button type="button" id="tatRemove" hidden>✨ Weglasern (10 ✨)</button><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Bus -->
+  <section class="panel" id="pBus" hidden>
+    <div class="box">
+      <h2>🚌 Linie 24</h2>
+      <div class="list" id="busList"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Bleiben</button></div>
     </div>
   </section>
 
@@ -181,7 +229,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <ul class="people" id="onHere"></ul>
       <h3>In der ganzen Welt</h3>
       <ul class="people" id="onAll"></ul>
-      <p class="hint">Alle, die RicoReWi World spielen, sind automatisch in derselben Welt. Zum Schutz aller gibt es Emotes, feste Sätze und den Chat der Hörer-Wand (mit Konto, moderiert). Störende Leute kannst du ausblenden.</p>
+      <p class="hint">Alle, die RicoReWi World spielen, sind automatisch in derselben Welt. Zum Schutz aller gibt es Emotes, feste Sätze, den freien Raum-Chat (wird nicht gespeichert, Links/Kontaktdaten/Beleidigungen gesperrt, stummschalten möglich) und den Chat der Hörer-Wand (mit Konto, moderiert). Störende Leute kannst du ausblenden.</p>
       <div class="actions"><button type="button" id="onCopy">🔗 Freunde einladen</button><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
   </section>
@@ -283,10 +331,12 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Umsehen:</b> rechts wischen bzw. mit der Maus ziehen, Mausrad = Abstand · Controller: rechter Stick</li>
         <li><b>Befehlsmenü</b> (unten): wählen mit Q/Tab oder Steuerkreuz ↑↓, ausführen mit Enter oder A · E = direkt „Aktion“</li>
         <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select</li>
-        <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. Chat = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
+        <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. </li>
+        <li><b>Raum-Chat:</b> T oder 💬 – frei schreiben, alle im selben Ort lesen mit. Nichts wird gespeichert: nach einem Neustart ist der Chat leer. Links, Kontaktdaten und Beleidigungen werden blockiert, Spieler kannst du im Online-Fenster stummschalten. 📝 = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
+        <li><b>Autofahren:</b> An einem bunten Auto am Straßenrand „Aktion“ (E/A/✋) = einsteigen. Das Auto fährt in Stick-Richtung, Umschalt/RT = mehr Gas, nochmal „Aktion“ = aussteigen.</li>
         <li><b>Miteinander:</b> Stell dich zu einem anderen Spieler und wähle „Aktion“: Herz schenken, abklatschen, anstoßen, zusammen tanzen, Freund merken. Team, Fans, Superfan Fritzi, Journalisten und Gäste aus anderen Spielen sprechen dich an.</li>
         <li><b>Homepage im Spiel:</b> Charts-Tafel und Mach-mit-Säule am Platz, Wunsch-Terminal und Charts in jedem Club, Kiosk mit dem Magazin.</li>
-        <li><b>Was es gibt:</b> 13 Sender-Clubs mit Live-Radio, Tanzfläche und Wunsch-Terminal · AnMaCha City mit Andrew &amp; Marco im Podcast-Studio · Spielhalle mit easygames-Automaten · deine Wohnung zum Einrichten · Kiosk mit dem Magazin.</li>
+        <li><b>Was es gibt:</b> 13 Sender-Clubs mit Live-Radio, Tanzfläche und Wunsch-Terminal · AnMaCha City mit Andrew &amp; Marco im Podcast-Studio · Spielhalle mit easygames-Automaten · deine Wohnung zum Einrichten · Kiosk mit dem Magazin · RicoReWi Mall mit Merch Store (Senderlogos), Friseur und Tattoo-Studio · Freibad mit Becken, Sprungturm und Rutsche (Bus Linie 24) · Gäste wie Zotik, AERU und die Brainrots.</li>
         <li><b>Funken ✨:</b> sammeln, tanzen, Aufgaben – im Shop gibt es Hüte, Tänze, Farben und Möbel.</li>
       </ul>
       <div class="actions"><button type="button" class="primary" data-close>Alles klar!</button></div>
@@ -307,7 +357,11 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="../figuren/figuren.js"></script>
   <script src="../cloud/fire-peer.js"></script>
+  <script src="../cloud/anmacha-chatfilter.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/style.js"></script>
+  <script src="js/brainrot-chars.js"></script>
+  <script src="js/guests3d.js"></script>
   <script src="js/world.js"></script>
   <script src="../cloud/anmacha-account.js"></script>
   <script src="js/online.js"></script>
