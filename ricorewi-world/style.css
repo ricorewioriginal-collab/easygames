@@ -332,3 +332,33 @@ body:has(#eventBar:not([hidden])) #toast { top: calc(128px + var(--sat)); }
 .escCard.ins { display: flex; gap: 10px; align-items: flex-start; } .escCard.ins span { font-size: 24px; } .escCard.ins p { margin: 0; }
 .escCd { font-weight: 700; color: #ffd45a; }
 .escBody a, .escBody .hint a { color: #ffd45a; }
+
+/* ESC-Museum & Kino: Video liegt hinter der Szene (CSS-3D), Leinwand ist ein Loch im Bild */
+#cssView { position: fixed; inset: 0; overflow: hidden; pointer-events: none; visibility: hidden; }
+#cinemaBar { position: fixed; left: 50%; top: calc(62px + var(--sat)); transform: translateX(-50%); z-index: 25; display: flex; gap: 10px; align-items: center; padding: 8px 10px 8px 14px; border-radius: 14px; background: rgba(12, 8, 24, .88); border: 1px solid rgba(255, 212, 90, .4); max-width: min(94vw, 620px); }
+#cinemaBar b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46ch; }
+#cinemaBar small { display: block; font-size: 11px; opacity: .8; } #cinemaBar a { color: #ffd45a; }
+#cinemaBar span { display: flex; gap: 6px; } #cinemaBar button { min-width: 42px; min-height: 42px; border-radius: 10px; font-size: 18px; color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); cursor: pointer; }
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.vid { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 6px !important; border-radius: 12px; }
+.vid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #000; }
+.vid b { font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .vid small { font-size: 11px; opacity: .7; }
+.musCard { padding: 12px; border-radius: 12px; background: rgba(255, 212, 90, .08); border: 1px solid rgba(255, 212, 90, .3); } .musCard p { margin: 4px 0 8px; font-size: 13px; }
+.musSearch { display: flex; gap: 8px; } .musSearch input { flex: 1; min-width: 0; }
+.edRow { display: grid; grid-template-columns: 58px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .05); }
+.edY { font-size: 20px; font-weight: 900; color: #ffd45a; } .edI { font-size: 13px; line-height: 1.35; } .edI small { display: block; opacity: .7; font-size: 11px; }
+.edB { display: flex; flex-direction: column; gap: 4px; } .edB button { font-size: 12px; padding: 6px 8px !important; white-space: nowrap; }
+.landRow { display: grid !important; grid-template-columns: 34px 1fr; text-align: left; gap: 2px 8px; width: 100%; padding: 8px 10px !important; border-radius: 12px; }
+.landRow span { grid-row: span 2; font-size: 24px; } .landRow small { font-size: 11px; opacity: .75; }
+#musBody h3 { margin: 10px 0 4px; font-size: 14px; color: #ffd45a; }
+@media (max-width: 560px) { .edRow { grid-template-columns: 46px 1fr; } .edB { grid-column: 1 / -1; flex-direction: row; } }
+
+/* ESC-News: Leseansicht im Spiel */
+button.escItem { text-align: left; width: 100%; font: inherit; cursor: pointer; }
+.escBack { align-self: start; }
+.escArticle h2 { margin: 6px 0 2px; font-size: 20px; line-height: 1.25; } .escArticle .meta { margin: 0 0 10px; font-size: 12px; opacity: .7; }
+.escText { font-size: 15px; line-height: 1.6; } .escText img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 8px 0; }
+.escText h2, .escText h3, .escText h4 { margin: 14px 0 6px; font-size: 16px; color: #ffd45a; } .escText a { color: #ffd45a; } .escText blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #ff3df0; background: rgba(255, 255, 255, .05); }
+.escText figure { margin: 8px 0; } .escText figcaption { font-size: 12px; opacity: .7; }
+.escFrame { height: min(60vh, 560px); border-radius: 12px; overflow: hidden; background: #fff; } .escFrame iframe { width: 100%; height: 100%; border: 0; }
+.escSrc { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; opacity: .9; }

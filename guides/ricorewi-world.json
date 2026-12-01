@@ -298,9 +298,17 @@
    "t": "Douze Points Arena – das Song-Contest-Haus",
    "p": [
     "Östlich vom Platz, neben dem Podcast-Studio, steht die Douze Points Arena: eine Eventhalle im Song-Contest-Stil von RicoReWi Radio, YourTime-FM und AnMaCha24 – mit großer Bühne, LED-Wand, Laufsteg, B-Bühne, Lichtrig, Tribünen voller Fans und Fahnen aus ganz Europa. Auf der Karte heißt sie „🎤 Douze Points Arena“.",
-    "Am Sender-Pult wählst du, welcher der drei Sender in der Arena läuft. Am Terminal „ESC-News & Insights“ findest du aktuelle Nachrichten aus Song-Contest-Fanblogs, sortiert nach Vorentscheiden, Halbfinale & Finale sowie Acts & Kandidaten, dazu die Termine mit Countdown und viele Hintergrundfakten. Die Schlagzeilen laufen auch als Laufband an den Tribünen.",
+    "Am Sender-Pult wählst du, welcher der drei Sender in der Arena läuft. Am Terminal „ESC-News & Insights“ findest du aktuelle Nachrichten aus Song-Contest-Fanblogs, sortiert nach Vorentscheiden, Halbfinale & Finale sowie Acts & Kandidaten, dazu die Termine mit Countdown und viele Hintergrundfakten. Antippen öffnet den ganzen Beitrag direkt im Spiel (so, wie ihn der Blog in seinem Newsfeed anbietet); auf Wunsch auch die Originalseite im Spiel-Fenster. Die Schlagzeilen laufen auch als Laufband an den Tribünen.",
     "Über die Treppen kommst du auf die Bühne. Auf der B-Bühne startest du einen eigenen Auftritt: Die Scheinwerfer folgen dir, es gibt Pyro und Konfetti (einmal am Tag 20 Funken). Alle 75 Sekunden gibt es außerdem einen Show-Moment für alle.",
     "Am Quiz-Pult warten jeden Tag fünf Fragen rund um den Song Contest – jede richtige Antwort bringt 3 Funken, alle fünf richtig noch 10 extra."
+   ]
+  },
+  {
+   "t": "ESC-Museum & Kino",
+   "p": [
+    "In der Douze Points Arena führt links hinten eine leuchtende Tür ins ESC-Museum & Kino. Im Kinosaal laufen Videos vom offiziellen YouTube-Kanal „Eurovision Song Contest“ direkt auf der großen Leinwand – du kannst dabei weiter herumlaufen, dich in eine Reihe setzen (🍿 Platz nehmen), Popcorn holen und mit anderen reden. Je weiter du weggehst, desto leiser wird der Ton.",
+    "Am Mediathek-Terminal startest du die neuesten Uploads, die Playlist aller Uploads oder suchst frei nach Interpreten, Songs, Ländern und Shows. Oben zeigt ein Balken, was läuft, mit Quelle, Pause, Weiter, Stopp und „auf YouTube öffnen“. Beim ersten Video fragt das Spiel einmal, ob die Videos von YouTube geladen werden dürfen.",
+    "Im Museum hängen alle Ausgaben von 1956 bis 2026 als Tafeln an den Wänden – mit Gastgeberstadt, Siegerland, Interpret und Song. Antippen sucht die Show oder den Siegersong. Dazu gibt es die Länder-Wand (Siege nach Ländern), eine Info-Wand und die Siegerhalle mit dem Kristall-Mikrofon. Im Menü findest du außerdem alle Ausgaben und Länder zum Durchblättern."
    ]
   }
  ],
@@ -521,7 +529,11 @@
   },
   {
    "q": "Woher kommen die ESC-News in der Arena?",
-   "a": "Der Server sammelt die neuesten Beiträge aus Song-Contest-Fanblogs (z. B. ESC kompakt, Eurovoix, ESCXTRA, wiwibloggs) und ordnet sie nach Vorentscheiden, Shows und Acts. Gezeigt werden nur Überschrift und kurzer Auszug mit Link zum Original."
+   "a": "Der Server sammelt die neuesten Beiträge aus Song-Contest-Fanblogs (z. B. ESC kompakt, Eurovoix, ESCXTRA, wiwibloggs) und ordnet sie nach Vorentscheiden, Shows und Acts. Antippen zeigt den Beitrag direkt im Spiel – mit Quellenangabe."
+  },
+  {
+   "q": "Warum fragt das Kino, ob Videos von YouTube geladen werden dürfen?",
+   "a": "Die Videos kommen direkt vom offiziellen YouTube-Kanal und laufen im erweiterten Datenschutzmodus. Beim Abspielen werden trotzdem Daten wie die IP-Adresse an YouTube/Google übertragen – deshalb fragt das Spiel einmal vorher."
   }
  ]
 }

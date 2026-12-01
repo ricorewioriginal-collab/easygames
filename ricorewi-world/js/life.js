@@ -213,6 +213,12 @@
     if (p.pose === 'lie' && i.id !== 'bath') document.documentElement.classList.add('sleeping');
     C.renderCmd();
   }
+  /** Auf einen festen Platz setzen (z. B. Kinosessel) – Aufstehen wie gewohnt durch Laufen oder Zurück */
+  function seat(x, z, ry, y, label, icon) {
+    const G = C.G, p = G.player; C.openPanel(null); if (G.act) stop();
+    G.act = { int: { id: 'seat', label, icon: icon || '🪑', dur: 1e9 }, o: null, def: null, t: 0, T: 1e9, label, sl: { x, z, ry, y, kind: 'sit' }, extra: {}, from: { x: p.pos.x, z: p.pos.z } };
+    p.pos.set(x, 0, z); p.ry = ry; p.seated = true; p.pose = 'sit'; p.poseY = y; p.fig.play('idle', { fade: 0.2 }); C.renderCmd();
+  }
   function runAct(dt) {
     const G = C.G, a = G.act, i = a.int, k = dt / a.T;
     a.t += dt;
@@ -374,7 +380,7 @@
 
   RW.Life = {
     init(ctx) { C = ctx; defaults(); return load().then(() => { hudDraw(); $('lifeChip').addEventListener('click', () => openLife()); $('lifeBody').addEventListener('click', onLifeClick); }); },
-    canWork, shift: () => shift(),
+    canWork, shift: () => shift(), seat,
     emoIcon: () => EMO_ICON[emotion()],
     doInt(id) { const i = L && L.int.get(id); if (i) start(null, null, i); },
     load, tick, near, act, stop, pose, talkBtn, effect, open: openLife, addXp, addMood, addNeeds, skillLv, choice,

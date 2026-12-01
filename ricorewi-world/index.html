@@ -304,6 +304,16 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </div>
   </section>
 
+  <section class="panel" id="pMuseum" hidden>
+    <div class="box wide">
+      <h2>🏛️ ESC-Museum &amp; Kino <small>Videos, alle Ausgaben, Länder, Gewinner</small></h2>
+      <div class="tabs scroll" id="musTabs"></div>
+      <div id="musBody" class="escBody"></div>
+      <p class="hint">Videos: YouTube – offizieller Kanal „Eurovision Song Contest“ (EBU), abgespielt über youtube-nocookie.com.</p>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
   <section class="panel" id="pPetShop" hidden>
     <div class="box wide">
       <h2>🐾 Pfötchen-Paradies <small>Haustiere adoptieren</small></h2>
@@ -323,6 +333,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   </section>
 
   <!-- Aufgaben -->
+  <div id="cinemaBar" hidden></div>
   <div id="eventBar" hidden></div>
   <div id="splat" hidden></div>
 
@@ -487,6 +498,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Homepage im Spiel:</b> Charts-Tafel und Mach-mit-Säule am Platz, Wunsch-Terminal und Charts in jedem Club, Kiosk mit dem Magazin.</li>
         <li><b>Was es gibt:</b> 13 Sender-Clubs mit Live-Radio, Tanzfläche und Wunsch-Terminal · AnMaCha City mit Andrew &amp; Marco im Podcast-Studio · Spielhalle mit easygames-Automaten · deine Wohnung zum Einrichten · Kiosk mit dem Magazin · RicoReWi Mall mit Merch Store (Senderlogos), Friseur und Tattoo-Studio · Freibad mit Becken, Sprungturm und Rutsche (Bus Linie 24) · Gäste wie Zotik, AERU und die Brainrots.</li>
         <li><b>Douze Points Arena:</b> Song-Contest-Eventhalle östlich vom Platz – Sender-Pult (RicoReWi Radio, YourTime-FM, AnMaCha24), aktuelle ESC-News, Termine und Insights, tägliches Quiz und Auftritte auf der B-Bühne.</li>
+        <li><b>ESC-Museum &amp; Kino:</b> Durch die Tür hinten links in der Arena – Videos vom offiziellen Song-Contest-Kanal auf der Kinoleinwand (weiter herumlaufen, hinsetzen, Popcorn), freie Suche, alle Ausgaben 1956–2026, Länder und Gewinner.</li>
         <li><b>Lebendige Stadt:</b> Alle sechs Minuten ein Ereignis am Platz (Funkenregen, Flashmob, Schatzsuche, Feuerwerk) – das Banner oben kündigt es an. Wetter und Jahreszeit für alle gleich; im Winter „❄️ Schneeball werfen“, im Dezember Weihnachtsmarkt. 20 goldene Schallplatten sind in der Stadt versteckt.</li>
         <li><b>Funken ✨:</b> sammeln, tanzen, Aufgaben – im Shop gibt es Hüte, Tänze, Farben und Möbel.</li>
       </ul>
@@ -525,6 +537,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/petlife.js"></script>
   <script src="js/livecity.js"></script>
   <script src="js/esc.js"></script>
+  <script src="js/escmuseum.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>
