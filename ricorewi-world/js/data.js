@@ -230,6 +230,7 @@
     { id: 'chat', text: 'Schreib 3 Nachrichten im Raum-Chat', goal: 3, reward: 15 },
     { id: 'cook', text: 'Koch zu Hause ein Gericht', goal: 1, reward: 20 },
     { id: 'pet', text: 'Spiel 3-mal mit deinem Haustier (Ball oder Tricks)', goal: 3, reward: 20 },
+    { id: 'esc', text: 'Mach das ESC-Quiz in der Douze Points Arena', goal: 1, reward: 20 },
     { id: 'work', text: 'Arbeite eine Schicht in deinem Job', goal: 1, reward: 25 },
     { id: 'build', text: 'Stell ein neues Möbelstück auf oder bau eine Wand', goal: 1, reward: 15 },
     { id: 'social', text: 'Unterhalte dich 3-mal mit Bewohnern (💬 Mehr …)', goal: 3, reward: 20 }

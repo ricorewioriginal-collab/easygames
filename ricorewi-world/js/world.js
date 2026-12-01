@@ -303,6 +303,7 @@
     // AnMaCha City (Osten): Podcast-Studio und Hochhäuser
     buildPlace(a, { x: 54, z: 0, w: 22, d: 26, h: 18, face: 'w', mat: fm[1], sign: 'AnMaCha Podcast Studio', color: '#ff8a1e', slug: 'anmacha24', door: 'studio', label: 'AnMaCha-Podcast-Studio betreten' });
     buildTower2(a, 72, -22, 12, 44, fm[0]); buildTower2(a, 72, 22, 12, 36, fm[2]);
+    buildArena(a);
     { const e = buildPlace(a, { x: 72, z: 22, w: 12, d: 12, h: 0.01, face: 'w', mat: fm[2], sign: 'RicoReWi Mall', color: '#ff3d8b', door: 'mall', label: 'RicoReWi Mall betreten (Merch, Friseur, Tattoo)' }); void e; a.colliders.pop(); }
     buildBusStop(a, 40.6, -18);
     const cityArch = E.neonSign('AnMaCha City', '#ff8a1e', null, 9, 2.2); cityArch.position.set(40.5, 7.5, 0); cityArch.rotation.y = -Math.PI / 2;
@@ -597,6 +598,24 @@
   function buildTower2(a, x, z, w, h, mat) { const b = box(w, h, w, mat); b.position.set(x, h / 2, z); fitUV(b, w, h); a.group.add(b); a.colliders.push(rect(x, z, w, w)); }
 
   // Gebäude mit Eingang (face: Richtung der Tür n/s/e/w)
+  // Douze Points Arena (Song-Contest-Eventhalle) – außen: dunkle Halle mit Leuchtbändern, LED-Fassade und Fahnen
+  function buildArena(a) {
+    const x = 54, z = -30, w = 22, d = 16, h = 15, G = a.group;
+    const m = new T.MeshStandardMaterial({ color: '#1a1630', metalness: 0.6, roughness: 0.35, envMapIntensity: 1.2 });
+    buildPlace(a, { x, z, w, d, h, face: 'w', mat: m, sign: 'Douze Points Arena', color: '#ff3df0', door: 'esc', label: 'Douze Points Arena betreten (Song-Contest-Eventhalle)' });
+    const cols = ['#ff3df0', '#22d3ee', '#ffd45a'];
+    cols.forEach((c, i) => { const mm = new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(2.2), toneMapped: false }), y = h - 1 - i * 0.7;
+      for (const [bw, bd, bx, bz] of [[w + 0.2, 0.12, x, z - d / 2], [w + 0.2, 0.12, x, z + d / 2], [0.12, d + 0.2, x - w / 2, z], [0.12, d + 0.2, x + w / 2, z]]) { const b = box(bw, 0.14, bd, mm); b.castShadow = false; b.position.set(bx, y, bz); G.add(b); } });
+    const tex = E.canvasTex(512, 256, (g, cw, ch) => { const gr = g.createLinearGradient(0, 0, cw, ch); gr.addColorStop(0, '#3a0a5a'); gr.addColorStop(0.5, '#a0166e'); gr.addColorStop(1, '#0a3a6a'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch);
+      g.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 40; i++) g.fillRect(i * 13, 0, 2, ch); g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = E.font(58, 900); g.fillText('12 POINTS', cw / 2, 110); g.font = E.font(26, 700); g.fillText('Song-Contest-Fanhaus', cw / 2, 160); g.font = E.font(20, 600); g.fillText('RicoReWi Radio · YourTime-FM · AnMaCha24', cw / 2, 205); });
+    const scr = new T.Mesh(new T.PlaneGeometry(10, 5), new T.MeshBasicMaterial({ map: tex, toneMapped: false, color: new T.Color(1.4, 1.4, 1.4) })); scr.position.set(x - w / 2 - 0.08, 9.5, z); scr.rotation.y = -Math.PI / 2; G.add(scr);
+    const pole = new T.MeshStandardMaterial({ color: '#c8ccd8', metalness: 0.9, roughness: 0.25 });
+    ['#dd0000', '#00966e', '#006aa7', '#ffce00', '#ef4135', '#0057b7'].forEach((c, i) => { const pz = z - 6 + i * 2.4; const p = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 7, 8), pole); p.position.set(x - w / 2 - 2.6, 3.5, pz); G.add(p);
+      const f = new T.Mesh(new T.PlaneGeometry(1.4, 0.9), new T.MeshStandardMaterial({ color: c, side: T.DoubleSide, roughness: 0.8 })); f.position.set(x - w / 2 - 2.6, 6.4, pz + 0.72); f.rotation.y = Math.PI / 2; G.add(f);
+      a.updates.push((dt, t) => { f.rotation.y = Math.PI / 2 + Math.sin(t * 2 + i) * 0.15; }); });
+  }
+  E.interior = (id, w, d, h, o) => interior(id, w, d, h, o);
+
   function buildPlace(a, o) {
     const G = a.group, b = box(o.w, o.h, o.d, o.mat); b.position.set(o.x, o.h / 2, o.z); fitUV(b, Math.max(o.w, o.d), o.h); G.add(b);
     a.colliders.push(rect(o.x, o.z, o.w, o.d));

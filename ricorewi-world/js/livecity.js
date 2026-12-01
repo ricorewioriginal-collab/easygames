@@ -196,7 +196,7 @@
     const bar = $('eventBar');
     if (!ev) { const next = EVENTS[(into < startAt ? slot : slot + 1) % EVENTS.length], left = into < startAt ? startAt - into : EV_LEN / 1000 - into + startAt; bar.hidden = !(left < 45 && a && a.id === 'city'); if (!bar.hidden) bar.innerHTML = `<b>${next.icon} Gleich: ${next.name}</b><small>in ${Math.ceil(left)} s am Platz</small>`; return; }
     ev.left -= dt;
-    bar.hidden = false; bar.innerHTML = `<b>${ev.def.icon} ${ev.def.name}</b><small>${ev.def.hint} · noch ${Math.max(0, Math.ceil(ev.left))} s${ev.def.id === 'hunt' ? ' · ' + ev.got + '/5' : ''}</small>`;
+    bar.hidden = !(a && a.id === 'city'); bar.innerHTML = `<b>${ev.def.icon} ${ev.def.name}</b><small>${ev.def.hint} · noch ${Math.max(0, Math.ceil(ev.left))} s${ev.def.id === 'hunt' ? ' · ' + ev.got + '/5' : ''}</small>`;
     if (a && a.id === 'city') ev.tick(dt);
     if (ev.left <= 0) endEvent();
   }
