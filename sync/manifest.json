@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "0e98eb9e4f26",
- "generated": "2026-12-01T20:04:16+01:00",
- "commit": "7479ca6a6c4ec69ff14b4642daa5fbc0f79595a2",
+ "version": "b963da1f6620",
+ "generated": "2026-12-01T20:33:08+01:00",
+ "commit": "cba9066df76bb9af9084b30e3560ba741a862703",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17183,8 +17183,8 @@
   },
   {
    "p": "ricorewi-world/js/escmuseum.js",
-   "s": 39163,
-   "h": "ff4623523474d8a522b55ba5240afa95df75fa6983e2c820066aff952e8231c1"
+   "s": 38783,
+   "h": "91a7d56320e1732da2cb59edf55fb36f162cb95de42e17a2f60dfd08f55d4a65"
   },
   {
    "p": "ricorewi-world/js/game.js",
@@ -21119,7 +21119,7 @@
   {
    "p": "sync/catalog.json",
    "s": 240965,
-   "h": "76ea5a7c5d260ac1007d16cc46cb53488a7d9599ab58ad94788c0a8246414e0b"
+   "h": "669ae2ce1d393c4572ba08b6052bceca18a4b479180aae1d93b7c16193b8544d"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

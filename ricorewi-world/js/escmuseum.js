@@ -300,11 +300,10 @@
       if (query) {
         const re = new RegExp('(^|[^\\p{L}])' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu'), m2 = s2 => re.test(s2), hits = ED.filter(e => String(e[0]) === query || m2(e[1]) || m2(land(e[2])[0]) || e[3].some(w => m2(w[1]) || m2(w[2]) || m2(land(w[0])[0])));
         if (results && results.loading) h += '<p class="hint">Suche im offiziellen Kanal …</p>';
-        else if (results && results.nokey) h += `<p class="hint">Die Videosuche im Spiel ist auf dem Server noch nicht eingeschaltet. <a href="https://www.youtube.com/@eurovisionsongcontest/search?query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Im Kanal auf YouTube suchen ↗</a> – oder starte im Kino die Playlist aller Uploads.</p>`;
         else if (results && results.items && results.items.length) h += `<h3>Videos vom offiziellen Kanal</h3><div class="vids">${vidList(results.items)}</div>`;
-        else if (results) h += `<p class="hint">${results.limit ? 'Für heute sind genug neue Suchen gelaufen – morgen geht es weiter.' : results.fail || results.error ? 'Die Suche ist gerade nicht erreichbar.' : 'Dazu gibt es im offiziellen Kanal kein Video.'} <a href="https://www.youtube.com/@eurovisionsongcontest/search?query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Auf YouTube suchen ↗</a></p>`;
+        else if (results) h += `<p class="hint">${results.limit ? 'Für heute sind genug neue Suchen gelaufen – morgen geht es weiter.' : results.fail || results.error ? 'Die freien Such-Server antworten gerade nicht – gleich noch einmal versuchen oder im Kino die Playlist aller Uploads starten.' : 'Dazu gibt es im offiziellen Kanal kein Video.'}</p>`;
         if (hits.length) h += `<h3>Im Museum gefunden</h3>${hits.slice(0, 20).map(edRow).join('')}`;
-      } else h += '<p class="hint">Suche frei nach Interpreten, Songs, Ländern, Jahren oder Shows. Gesucht wird nur im offiziellen Kanal „Eurovision Song Contest“ – dazu passende Einträge aus dem Museum.</p>';
+      } else h += '<p class="hint">Suche frei nach Interpreten, Songs, Ländern, Jahren oder Shows. Gesucht wird nur im offiziellen Kanal „Eurovision Song Contest“ (über freie Such-Server, ohne YouTube-Konto) – dazu passende Einträge aus dem Museum.</p>';
     } else if (tab === 'jahre') {
       const list = filter ? ED.filter(e => e[2] === filter || e[3].some(w => w[0] === filter)) : ED;
       if (filter) h += `<p class="hint">${land(filter)[1]} ${land(filter)[0]}: Siege und Gastgeber-Jahre · <button type="button" data-filter="">alle zeigen</button></p>`;
