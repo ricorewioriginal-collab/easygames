@@ -265,6 +265,8 @@
     a.chartBoard = buildBoard(a, -21, -10, Math.atan2(21, 16), 'Hörer-Charts der Woche', '#ffd45a', { kind: 'charts', label: 'Charts ansehen & abstimmen' });
     a.wallBoard = buildBoard(a, 21, -10, Math.atan2(-21, 16), 'Hörer-Wand · Chat', '#22d3ee', { kind: 'chat', label: 'Chat öffnen (Hörer-Wand)' });
     buildPillar(a, 17, 17);
+    await buildCafe(a, 15, -22);
+    a.traffic = await buildTraffic(a);
     a.socialBoard = buildBoard(a, -9, 27.5, Math.PI, 'Folge RicoReWi', '#ff3d8b', { kind: 'social', label: 'RicoReWi & Social Media' });
     a.siteBoard = buildBoard(a, 9, 27.5, Math.PI, 'RicoReWi.de & ricorewi-radio.de', '#ffd45a', { kind: 'social', label: 'RicoReWi.de & Webseiten' });
 
@@ -433,6 +435,81 @@
     a.colliders.push(rect(x, z, 2.8, 2.8));
     a.inter.push({ x: x - 2.1, z: z - 2.1, r: 2.4, kind: 'mitmach', label: 'Mach mit: Frage, Quiz & Duell' });
   }
+
+  // Café „Funkwelle“: Theke mit Markise, Tische mit Sonnenschirmen und Stühlen
+  async function buildCafe(a, x, z) {
+    const G = a.group, g = new T.Group(); g.position.set(x, 0, z); G.add(g);
+    const wood = E.pbr('wood', 1, { rough: 0.5, color: '#9a7452' }), dark = new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.5, roughness: 0.4 });
+    const counter = box(4, 1.1, 1.2, wood); counter.position.set(0, 0.55, -2.4); g.add(counter);
+    const top = box(4.2, 0.08, 1.35, new T.MeshStandardMaterial({ color: '#e8e4dc', roughness: 0.25 })); top.position.set(0, 1.12, -2.4); g.add(top);
+    const back = box(4.4, 2.8, 0.3, dark); back.position.set(0, 1.4, -3.4); g.add(back);
+    // Markise gestreift
+    const stripes = E.canvasTex(256, 64, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#ffffff' : '#ff3d8b'; c.fillRect(i * 32, 0, 32, h); } });
+    const aw = new T.Mesh(new T.PlaneGeometry(4.6, 1.6), new T.MeshStandardMaterial({ map: stripes, side: T.DoubleSide, roughness: 0.8 })); aw.position.set(0, 3.1, -2.6); aw.rotation.x = -0.9; g.add(aw);
+    const sign = E.neonSign('Café Funkwelle', '#ffd45a', null, 3.6, 0.9); sign.position.set(0, 3.55, -3.2); g.add(sign);
+    // Kaffeemaschine und Tassen
+    const mach = box(0.7, 0.5, 0.45, new T.MeshStandardMaterial({ color: '#c0c6d8', metalness: 0.9, roughness: 0.25 })); mach.position.set(-1.2, 1.41, -2.6); g.add(mach);
+    for (let i = 0; i < 4; i++) { const cup = new T.Mesh(new T.CylinderGeometry(0.05, 0.04, 0.09, 12), new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.3 })); cup.position.set(0.4 + i * 0.25, 1.21, -2.2); g.add(cup); }
+    const chair = await E.model('furn/dining_chair_02.glb', 0.95), table = await E.model('furn/side_table_01.glb', 0.75);
+    const umb = new T.MeshStandardMaterial({ color: '#ff3d8b', roughness: 0.7, side: T.DoubleSide }), pole = new T.MeshStandardMaterial({ color: '#ddd', metalness: 0.8, roughness: 0.3 });
+    a.cafeSeats = [];
+    for (const [tx, tz] of [[-1.6, 0.6], [1.6, 0.6], [0, 2.8]]) {
+      const t = table.clone(); t.position.set(tx, 0, tz); g.add(t);
+      const p = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 2.4, 8), pole); p.position.set(tx, 1.2, tz); g.add(p);
+      const u = new T.Mesh(new T.ConeGeometry(1.4, 0.5, 16, 1, true), umb); u.position.set(tx, 2.45, tz); u.castShadow = E.q > 0; g.add(u);
+      for (const [cx, cz, ry] of [[0.75, 0, -Math.PI / 2], [-0.75, 0, Math.PI / 2]]) { const c = chair.clone(); c.position.set(tx + cx, 0, tz + cz); c.rotation.y = ry; g.add(c); a.cafeSeats.push({ x: x + tx + cx * 1.6, z: z + tz, ry: ry + Math.PI }); }
+      a.colliders.push(rect(x + tx, z + tz, 2.2, 0.9));
+    }
+    a.colliders.push(rect(x, z - 2.6, 4.4, 1.8));
+    a.inter.push({ x: x, z: z - 1.2, r: 1.8, kind: 'cafe', label: '☕ Kaffee holen im Café Funkwelle' });
+  }
+
+  // Straßenverkehr: Autos fahren rechts im Kreis um die Innenstadt (x/z = ±34), halten vor Fußgängern
+  async function buildTraffic(a) {
+    const kinds = ['sedan', 'hatchback', 'taxi', 'compact'], models = {};
+    for (const k of kinds) models[k] = await E.model('cars/' + k + '.glb', 4.3, { by: 'w' });
+    const L = 34, lane = 2.4, cars = [];
+    // Rundkurs (gegen den Uhrzeigersinn von oben gesehen), rechte Spur
+    const P = [[-L + lane, -L + lane], [L - lane, -L + lane], [L - lane, L - lane], [-L + lane, L - lane]];
+    const seg = P.map((p, i) => { const q = P[(i + 1) % 4]; return { p, q, len: Math.hypot(q[0] - p[0], q[1] - p[1]) }; }), total = seg.reduce((s2, x) => s2 + x.len, 0);
+    const cols = ['#c62828', '#1565c0', '#ffd45a', '#2e7d32', '#eeeeee', '#222222'];
+    const n = E.q === 0 ? 3 : 6;
+    for (let i = 0; i < n; i++) {
+      const k = kinds[i % kinds.length], m = models[k].clone(true);
+      if (k !== 'taxi') m.traverse(o => { if (o.isMesh && o.material && /body|paint|car/i.test(o.material.name || '')) { o.material = o.material.clone(); o.material.color.set(cols[i % cols.length]); } });
+      a.group.add(m); cars.push({ m, d: i * total / n, v: 7 + (i % 3) * 1.5, cur: 0 });
+    }
+    a.updates.push((dt) => {
+      const pl = RW.Game && RW.Game.player && RW.Game.player.pos;
+      for (const c of cars) {
+        // Position vorausberechnen und vor Fußgängern bremsen
+        const at = d => { let r = ((d % total) + total) % total; for (const sg of seg) { if (r <= sg.len) { const f = r / sg.len; return { x: sg.p[0] + (sg.q[0] - sg.p[0]) * f, z: sg.p[1] + (sg.q[1] - sg.p[1]) * f, ry: Math.atan2(sg.q[0] - sg.p[0], sg.q[1] - sg.p[1]) }; } r -= sg.len; } return { x: 0, z: 0, ry: 0 }; };
+        const ahead = at(c.d + 5), near = q => q && Math.hypot(ahead.x - q.x, ahead.z - q.z) < 3, blocked = near(pl) || a.npcs.some(n => near(n.pos)) || cars.some(o => o !== c && ((o.d - c.d + total) % total) < 7 && ((o.d - c.d + total) % total) > 0.1);
+        c.cur += ((blocked ? 0 : c.v) - c.cur) * Math.min(1, dt * (blocked ? 4 : 1.2));
+        c.d += c.cur * dt; const p = at(c.d), p2 = at(c.d + 1.5);
+        c.m.position.set(p.x, 0, p.z); c.m.rotation.y = Math.atan2(p2.x - p.x, p2.z - p.z);
+      }
+    });
+    return cars;
+  }
+
+  // Gastfiguren aus anderen Spielen (eigene GLB mit Animationen, z. B. Zotik, Taschi)
+  E.guest = async function (path, height) {
+    const src = await new Promise(res => E.gltf.load(A + path, g => res(g), null, () => res(null))); if (!src) return null;
+    const g = new T.Group(), sc = src.scene; sc.updateMatrixWorld(true);
+    // Höhe aus den Knochen (Skinned-Meshes haben oft eine andere Grundgröße als ihre Geometrie)
+    let y0 = Infinity, y1 = -Infinity; const v = new T.Vector3();
+    sc.traverse(o => { if (o.isBone) { o.getWorldPosition(v); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } });
+    if (!isFinite(y0) || y1 - y0 < 1e-4) { const b3 = new T.Box3().setFromObject(sc); y0 = b3.min.y; y1 = b3.max.y; }
+    const s2 = height / ((y1 - y0) * 1.08 || 1); sc.scale.multiplyScalar(s2); sc.updateMatrixWorld(true);
+    let ymin = Infinity; sc.traverse(o => { if (o.isBone) { o.getWorldPosition(v); ymin = Math.min(ymin, v.y); } }); if (isFinite(ymin)) sc.position.y -= ymin; g.add(sc);
+    sc.traverse(o => { if (o.isMesh) { o.castShadow = E.q > 0; o.receiveShadow = true; o.frustumCulled = false; } });
+    const mixer = new T.AnimationMixer(sc), clips = {}; for (const c of src.animations) clips[c.name.replace(/^.*\|/, '').toLowerCase()] = mixer.clipAction(c);
+    let cur = null;
+    const fig = { root: g, mixer, curName: '', play(n, o) { o = o || {}; const map = { walk: ['walk'], idle: ['idle'], yes: ['hello', 'wave', 'yes'], jog: ['run', 'walk'], sprint: ['run'], dance: ['wave', 'hello', 'idle'] }; const a2 = (map[n] || [n]).map(k => clips[k]).find(Boolean); if (!a2 || a2 === cur) return; a2.reset(); a2.setLoop(o.once ? T.LoopOnce : T.LoopRepeat, Infinity); a2.clampWhenFinished = !!o.once; if (cur) a2.crossFadeFrom(cur, 0.2, false); a2.play(); cur = a2; fig.curName = n; },
+      update: dt => mixer.update(dt), speed: () => { }, dispose: () => { mixer.stopAllAction(); if (g.parent) g.parent.remove(g); } };
+    fig.play('idle'); return fig;
+  };
 
   function buildTower2(a, x, z, w, h, mat) { const b = box(w, h, w, mat); b.position.set(x, h / 2, z); fitUV(b, w, h); a.group.add(b); a.colliders.push(rect(x, z, w, w)); }
 

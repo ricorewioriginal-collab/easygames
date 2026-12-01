@@ -78,6 +78,7 @@
     { id: 'hat-tophat', kind: 'hat', hat: 'tophat', name: 'Zylinder', price: 120, icon: '🎩' },
     { id: 'hat-helmet', kind: 'hat', hat: 'helmet', name: 'Helm', price: 90, icon: '⛑️' },
     { id: 'hat-crown', kind: 'hat', hat: 'crown', name: 'Krone', price: 400, icon: '👑' },
+    { id: 'hat-headphones', kind: 'hat', hat: 'headphones', name: 'Studio-Kopfhörer', price: 150, icon: '🎧' },
     { id: 'col-neon', kind: 'colors', name: 'Neonfarben', price: 80, icon: '🌈', colors: ['#39ff14', '#ff00e6', '#00f0ff', '#fff700'] },
     { id: 'col-gold', kind: 'colors', name: 'Gold & Silber', price: 150, icon: '✨', colors: ['#d4af37', '#c0c0c0', '#b87333'] },
     { id: 'emote-ninja', kind: 'emote', emote: 'ninja', name: 'Ninja-Pose', price: 60, icon: '🥷' },
@@ -94,6 +95,62 @@
     { id: 'f-cabinet', kind: 'furn', furn: 'modern_wooden_cabinet', name: 'Holzschrank', price: 150, icon: '🗄️' },
     { id: 'f-radio', kind: 'furn', furn: 'radio', name: 'Radio-Box (spielt deinen Sender)', price: 100, icon: '📻' },
     { id: 'f-poster', kind: 'furn', furn: 'poster', name: 'Sender-Poster', price: 40, icon: '🖼️' }
+  ];
+
+  // ---------------------------------------------------------------- Das AnMaCha-Team (ricorewi-radio.de/#team) als eigene Figuren
+  // Aussehen nach den Team-Fotos nachempfunden; stations = Streammanager von (dort trifft man sie im Club).
+  D.TEAM = {
+    andrew: { name: 'Andrew', badge: 'Leitung', role: 'Gründer & Leitung', tasks: 'AnMaCha-Gründer und Leitung, Radiostreams, Programmentwicklung, Marketing, Social Media, Musikredaktion und Moderation',
+      stations: ['anmacha24', 'yourtime-fm', 'chartradio24', 'clubradio24', 'special-radio', 'christmasradio24'],
+      look: { body: 'm', skin: '#f0c8a8', hair: { style: 'short', color: '#8a6a4a' }, top: '#e9ebf2', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff', hat: { type: 'headphones', color: '#1d1d22' } } },
+    marco: { name: 'Marco', badge: 'Senderinhaber', role: 'Gründer & Leitung', tasks: 'AnMaCha-Gründer und Leitung, AnMaCha-Podcast, Jingleproduktion, On-Air-Design, StationVoice, IT, Webdesign und Social Media',
+      stations: ['zockerfm'],
+      look: { body: 'm', skin: '#e8b88a', hair: { style: 'short', color: '#4a3222' }, top: '#7a2b22', topStyle: 'tee', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#1d1d22' } },
+    teresa: { name: 'Teresa', badge: 'Senderinhaberin', role: 'Musikredaktion', tasks: 'Musikredaktion, Programmentwicklung und Moderation',
+      stations: ['rockradio24', 'radiofloh'],
+      look: { body: 'w', skin: '#f3d2b3', hair: { style: 'long', color: '#d9b26a' }, top: '#3a6fd8', topStyle: 'long', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff' } },
+    andy: { name: 'Andy', badge: 'Senderinhaber', role: 'Moderation', tasks: 'Moderation',
+      stations: ['kultradio24'],
+      look: { body: 'm', skin: '#f0c8a8', hair: { style: 'buzz', color: '#b89870' }, top: '#f5f5ff', topStyle: 'long', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#1d1d22' } },
+    ricorewi: { name: 'ricorewi', badge: 'Leitung', role: 'Creator', tasks: 'Management RicoReWi Radio, IT, Entwicklung und Brain',
+      stations: ['ricorewi', 'rapradio24', 'schlagerpop24', 'anmacha24', 'yourtime-fm'],
+      look: { body: 'm', skin: '#e8b88a', hair: { style: 'short', color: '#1d1612' }, beard: '#1d1612', top: '#1d1d22', topStyle: 'long', bottom: '#161d3a', bottomStyle: 'pants', shoes: '#1d1d22', hat: { type: 'headphones', color: '#1d1d22' } } }
+  };
+  // Wer steht in welchem Club (einer je Club, nach Streammanager)
+  D.CLUB_HOST = { anmacha24: 'andrew', 'yourtime-fm': 'ricorewi', chartradio24: 'andrew', clubradio24: 'andrew', 'special-radio': 'andrew', christmasradio24: 'andrew', zockerfm: 'marco', rockradio24: 'teresa', radiofloh: 'teresa', kultradio24: 'andy', rapradio24: 'ricorewi', ricorewi: 'ricorewi', schlagerpop24: 'ricorewi' };
+  D.TEAM_URL = 'https://www.ricorewi-radio.de/#team';
+
+  // ---------------------------------------------------------------- Gastfiguren aus anderen easygames
+  D.GUESTS = [
+    { id: 'zotik', name: 'Zotik', model: 'guests/zotik.glb', height: 1.25, game: { eg: 'zotik', rr: 'zotik', title: 'Zotik – Die Splitter der Welten' }, x: -24, z: 20,
+      lines: ['Hallo! Ich bin Zotik, der Fuchs aus „Die Splitter der Welten“.', 'Ich reise durch die Welten und sammle Kristallsplitter – hier in RicoReWi City mache ich gerade Urlaub.', 'Lust auf ein Abenteuer? Komm mit in meine Welt!'] },
+    { id: 'jannis', name: 'Jannis', look: { body: 'm', skin: '#f3d2b3', hair: { style: 'bob', color: '#e3c27a' }, top: '#d62828', topStyle: 'tee', bottom: '#6b4423', bottomStyle: 'pants', shoes: '#1d1d22', size: 0.78 }, pet: 'guests/taschi.glb',
+      game: { eg: 'bunte-insel', rr: 'bunte-insel', title: 'Bunte Insel' }, x: 21, z: 21,
+      lines: ['Hi, ich bin Jannis von der Bunten Insel! Das hier ist mein Taschi.', 'Auf der Bunten Insel fahren wir RC-Auto, besuchen den Bauernhof und erleben jeden Tag was Neues.', 'Willst du mal vorbeikommen?'] },
+    { id: 'velvet', name: 'Velvet', look: { body: 'w', skin: '#b07a4e', hair: { style: 'long', color: '#c9a2ff' }, top: '#c9a2ff', topStyle: 'tank', bottom: '#2a1a3a', bottomStyle: 'pants', shoes: '#ffd45a', hat: { type: 'sunglasses', color: '#111' } },
+      game: { eg: 'pride-city', rr: 'pride-city', title: 'Pride City' }, x: 23, z: -16,
+      lines: ['Hallo Darling! Ich bin Velvet aus Pride City. 🌈', 'Bei uns ist jede und jeder willkommen – genau wie hier.', 'Schau doch mal in Pride City vorbei!'] }
+  ];
+
+  // ---------------------------------------------------------------- Schlaue Bewohner
+  // Fans: Lieblingssender + Live-Song; Superfan folgt dir (harmlos, will Autogramm); Journalisten mit Interview + echten Musikfakten (Wikipedia, Magazin)
+  D.FAN_LINES = [
+    'Auf {st} läuft gerade „{song}“ von {artist} – mein Lieblingssender, den hör ich den ganzen Tag!',
+    'Kennst du {st}? Gerade kommt „{song}“ – dreh mal auf! 🎶',
+    'Ich bin großer {st}-Fan. Im Club ist heute richtig was los!',
+    '{listeners} Leute hören gerade {st} – und ich bin einer davon! 😄'
+  ];
+  D.SUPERFAN = { name: 'Fan-Fritzi', look: { body: 'm', skin: '#f3d2b3', hair: { style: 'curly', color: '#b8312f' }, top: '#ffd45a', topStyle: 'tee', bottom: '#2a6fdb', bottomStyle: 'shorts', shoes: '#ff3d8b', hat: { type: 'cap', color: '#ff3d8b' } },
+    calls: ['Hey, warte mal! 😍', 'Darf ich ein Selfie? 📸', 'Ich bin dein größter Fan!', 'Krieg ich ein Autogramm? ✍️', 'Wo gehst du hin? Ich komm mit! 🏃'] };
+  D.JOURNALISTS = [
+    { id: 'jana', name: 'Jana Funk', job: 'Reporterin beim RicoReWi-Magazin', look: { body: 'w', skin: '#e8b88a', hair: { style: 'bob', color: '#1d1612' }, top: '#ff3d8b', topStyle: 'long', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#1d1d22', hat: { type: 'sunglasses', color: '#111' } }, x: 6, z: 26 },
+    { id: 'ole', name: 'Ole Beat', job: 'Musikjournalist', look: { body: 'm', skin: '#d39a6a', hair: { style: 'spiky', color: '#3a2a1a' }, beard: '#3a2a1a', top: '#2fd3a0', topStyle: 'long', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#f5f5ff', hat: { type: 'beanie', color: '#161d3a' } }, x: -26, z: -22 }
+  ];
+  D.INTERVIEW = [
+    { q: 'Welcher Sender läuft bei dir am meisten?', a: 'stations' },
+    { q: 'Wann hörst du am liebsten Radio?', a: ['Morgens zum Aufwachen', 'Bei der Arbeit oder Schule', 'Abends zum Entspannen', 'Beim Zocken'] },
+    { q: 'Was macht für dich ein gutes Radio aus?', a: ['Die Musik', 'Die Moderation', 'Wünsche und Mitmachen', 'Die Community'] },
+    { q: 'Wie hast du RicoReWi Radio entdeckt?', a: ['Über TikTok', 'Über Freunde', 'Über laut.fm', 'Über die Spiele'] }
   ];
   D.shopItem = id => D.SHOP.find(s => s.id === id);
 
