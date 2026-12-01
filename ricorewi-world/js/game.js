@@ -97,7 +97,8 @@
     progress(0.4, 'Dein Leben wird eingerichtet …');
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
-    RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch }));
+    RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
+    RW.Community.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -150,6 +151,7 @@
       G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
       await populate(a);
       setRadio(areaStation(a));
+      RW.Community.onEnter(a);
       $('area').textContent = areaName(a);
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
@@ -380,6 +382,7 @@
       { icon: '🗺️', label: 'Karte', run: openMap },
       RW.Life.canWork() ? { icon: '💼', label: 'Schicht beginnen', run: () => RW.Life.shift() } : { icon: '❤️', label: 'Leben', run: () => RW.Life.open() },
       G.area && G.area.id === 'home' ? { icon: '🔨', label: 'Bauen', run: () => RW.Build.start() } : G.area && G.area.visit ? { icon: G.area.liked ? '💖' : '❤️', label: G.area.liked ? 'Gefällt dir (' + (G.area.likes | 0) + ')' : 'Raum liken (' + (G.area.likes | 0) + ')', run: () => RW.Social.like() } : { icon: '🏠', label: 'Räume', run: () => RW.Social.openRooms() },
+      ...RW.Community.cmds(),
       { icon: '☰', label: 'Menü', run: () => openPanel('pMenu') }
     ];
   }
@@ -530,7 +533,8 @@
   function playerMenu(r) {
     const fr = S.friends && S.friends[r.id];
     G.talk = { n: { name: r.name, fig: r.fig, pos: r.pos, ry: r.ry, kind: 'player' }, i: 0, lines: [{ t: (fr ? '⭐ Dein Freund ' : '') + r.name + ' ist hier. Was möchtest du machen?', btns: [
-      ...Object.entries(SOCIAL).map(([k, v]) => ({ label: v.icon + ' ' + { heart: 'Herz schenken', five: 'Abklatschen', toast: 'Anstoßen', dance: 'Zusammen tanzen' }[k], primary: k === 'heart', run: () => socialDo(k, r) })),
+      ...Object.entries(SOCIAL).filter(([k]) => k !== 'dance').map(([k, v]) => ({ label: v.icon + ' ' + { heart: 'Herz schenken', five: 'Abklatschen', toast: 'Anstoßen' }[k], primary: k === 'heart', run: () => socialDo(k, r) })),
+      { label: '💃 Zum Tanz auffordern', run: () => { closeTalk(); RW.Community.danceMenu(r); } },
       { label: '👤 Profil, Nachricht, Geschenk', run: () => { closeTalk(); RW.Social.openProfile(r.id, r.name); } },
       { label: '🔇 Ausblenden', run: () => { ON.muted.add(r.id); closeTalk(); } }] }] };
     showTalk();
@@ -542,6 +546,7 @@
     G.player.ry = Math.atan2(r.pos.x - G.player.pos.x, r.pos.z - G.player.pos.z);
   }
   function onSocial(r, v) {
+    if (RW.Community.onSocial(r, String(v))) return;
     const m = /^(heart|five|toast|dance):([a-f0-9]{10})$/.exec(String(v)); if (!m) return; const k = m[1], to = m[2], def = SOCIAL[k];
     if (to === ON.id) { toast(def.icon + ' ' + r.name + ' ' + def.me, 3500); bubble(r, def.icon, 3); if (k === 'heart') { S.hearts = (S.hearts || 0) + 1; if ((S.heartsDay || '') !== today2()) { S.heartsDay = today2(); S.heartsGot = 0; } if ((S.heartsGot || 0) < 10) { S.heartsGot = (S.heartsGot || 0) + 1; S.sparks += 1; hud(); } save(); } }
     else { const t = ON.remotes[to]; bubble(r, def.icon + ' ' + (t ? t.name : ''), 3); }
@@ -810,11 +815,11 @@
   function openShop(tab) { shopTab = tab || shopTab; renderShop(); openPanel('pShop'); }
   function renderShop() {
     document.querySelectorAll('#shopTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === shopTab));
-    const kinds = { hat: ['hat'], style: ['colors', 'emote'] }[shopTab] || ['hat'];
+    const kinds = { hat: ['hat'], style: ['colors', 'emote'], cloth: ['pattern'] }[shopTab] || ['hat'];
     $('shopSparks').textContent = S.sparks;
     $('shopList').innerHTML = D.SHOP.filter(s => kinds.includes(s.kind)).map(s => {
       const own = owns(s.id), can = S.sparks >= s.price;
-      return `<button type="button" class="item${own ? ' own' : ''}" data-id="${s.id}"${!own && !can ? ' aria-disabled="true"' : ''}><i>${s.icon}</i><b>${esc(s.name)}</b><small>${own ? (s.kind === 'furn' ? 'steht in deiner Wohnung' : s.kind === 'hat' ? 'im Avatar-Studio wählbar' : 'freigeschaltet') : s.price + ' ✨'}</small></button>`;
+      return `<button type="button" class="item${own ? ' own' : ''}" data-id="${s.id}"${!own && !can ? ' aria-disabled="true"' : ''}><i>${s.icon}</i><b>${esc(s.name)}</b><small>${own ? (s.kind === 'furn' ? 'steht in deiner Wohnung' : s.kind === 'hat' || s.kind === 'pattern' ? 'im Avatar-Studio wählbar' : 'freigeschaltet') : s.price + ' ✨'}</small></button>`;
     }).join('');
   }
   async function buy(id) {
@@ -823,12 +828,15 @@
     S.sparks -= s.price; S.owned.push(id); hud(); save(); sfx(520);
     toast(s.icon + ' ' + s.name + ' gekauft!');
     if (s.kind === 'hat') { S.look.hat = { type: s.hat, color: (S.look.hat && S.look.hat.color) || '#1d1d22' }; rebuildPlayer(); }
+    if (s.kind === 'pattern') { S.look.topPat = s.pat; S.look.top2 = S.look.top2 || '#ffffff'; rebuildPlayer(); ON.lookChanged(); toast('👕 Gleich angezogen – Farbe und Hose im Avatar-Studio'); }
     renderShop();
   }
 
   // ---------------------------------------------------------------- Avatar-Studio
   const palette = () => D.COLORS.concat(...D.SHOP.filter(s => s.kind === 'colors' && owns(s.id)).map(s => s.colors));
   const hatTypes = () => [null].concat(D.SHOP.filter(s => s.kind === 'hat' && owns(s.id)).map(s => s.hat));
+  const patterns = () => [0].concat(D.SHOP.filter(s => s.kind === 'pattern' && owns(s.id)).map(s => s.pat));
+  const patName = v => v ? (D.SHOP.find(s => s.pat === v) || {}).name : 'einfarbig (Muster im Shop)';
   const ROWS = [
     { k: 'body', name: 'Körper', opts: () => ['m', 'w'], show: v => v === 'w' ? 'Frau' : 'Mann' },
     { k: 'skin', name: 'Hautton', opts: () => D.SKIN, color: true },
@@ -837,8 +845,12 @@
     { k: 'beard', name: 'Bart', opts: () => [null, '#1d1612', '#3a2a1a', '#6b4423', '#a8743a', '#e8e0d0'], color: true, none: 'ohne', when: () => S.look.body === 'm' },
     { k: 'topStyle', name: 'Oberteil', opts: () => D.TOPS.map(t => t.id), show: v => (D.TOPS.find(t => t.id === v) || {}).name },
     { k: 'top', name: 'Farbe oben', opts: palette, color: true },
+    { k: 'topPat', name: 'Muster oben', opts: patterns, show: patName },
+    { k: 'top2', name: 'Musterfarbe', opts: palette, color: true, when: () => !!S.look.topPat },
     { k: 'bottomStyle', name: 'Hose', opts: () => D.BOTTOMS.map(t => t.id), show: v => (D.BOTTOMS.find(t => t.id === v) || {}).name },
     { k: 'bottom', name: 'Farbe Hose', opts: palette, color: true },
+    { k: 'botPat', name: 'Muster Hose', opts: patterns, show: patName },
+    { k: 'bot2', name: 'Musterfarbe Hose', opts: palette, color: true, when: () => !!S.look.botPat },
     { k: 'shoes', name: 'Schuhe', opts: palette, color: true },
     { k: 'hat.type', name: 'Kopf', opts: hatTypes, show: v => v ? (D.SHOP.find(s => s.hat === v) || {}).name : 'nichts (im Shop: Hüte & Brillen)' },
     { k: 'hat.color', name: 'Farbe Kopf', opts: palette, color: true, when: () => !!S.look.hat }
@@ -911,6 +923,9 @@
       onAnim: (r, an) => remoteCar(r, an === 'drive'),
       onEvent: (r, k, v) => { if (k === 'msg') { const t = chatClean(v); if (t) { bubble(r, t, 6); chatLine(r.name, t); } } else if (k === 'say') { bubble(r, D.PHRASES[v | 0] || '…', 4); chatLine(r.name, D.PHRASES[v | 0] || '…'); } else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
       onBox: items => RW.Social.onBox(items),
+      onNews: list => RW.Community.onNews(list),
+      newsT: () => RW.Community.newsT(),
+      tag: r => r.look && r.look.crew ? RW.Community.crewTag(r.look.crew) : '',
       onRoomClosed: msg => RW.Social.onRoomClosed(msg),
       onDrop: r => { const b = bubbles.get(r); if (b) { b.el.remove(); bubbles.delete(r); } },
       onState: (st, msg) => {
@@ -1124,7 +1139,7 @@
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt;
     if (!G.area || !G.player) return;
     readPad(dt);
-    updatePlayer(dt); RW.Life.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
+    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
     updateCamera(dt);
@@ -1149,7 +1164,7 @@
       if (!G.worldOk) { checkWorld(); return; }
       const nm = $('titleName').value.trim().slice(0, 16); if (nm) S.name = nm; if (!S.name) S.name = 'Gast' + Math.floor(100 + Math.random() * 900);
       G.started = true; dailyQuests();
-      if (S.bonusDay !== today()) { S.bonusDay = today(); setTimeout(() => spark(20, 'Tagesbonus – schön, dass du da bist!'), 900); } openPanel(null); setRadio(G.radio); hud(); renderCmd(); save();
+      RW.Community.daily(); openPanel(null); setRadio(G.radio); hud(); renderCmd(); save();
       if (S.help) { S.help = false; save(); setTimeout(() => openPanel('pHelp'), 600); }
       ON.start(onlineCtx()); ON.setArea(G.area.id); netChip();
       refreshBoards(); setInterval(refreshBoards, 60000); drawCityStatic();
@@ -1173,6 +1188,7 @@
     $('mHelp').addEventListener('click', () => openPanel('pHelp'));
     $('mLife').addEventListener('click', () => RW.Life.open());
     $('mRooms').addEventListener('click', () => RW.Social.openRooms());
+    $('mCrew').addEventListener('click', () => RW.Community.openCrew());
     $('mMail').addEventListener('click', () => RW.Social.openMail());
     $('mProfile').addEventListener('click', () => RW.Social.openProfile());
     $('mHome').addEventListener('click', () => { openPanel(null); travel({ x: -41.3, z: 14, ry: -Math.PI / 2 }); });
