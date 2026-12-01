@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "ab8736089054",
- "generated": "2026-12-01T06:54:44+01:00",
- "commit": "e0fd3ac75cb569cc28878d3bd37c55cdc32fc4b7",
+ "version": "65469f523056",
+ "generated": "2026-12-01T07:16:39+01:00",
+ "commit": "e05acdac23327328dd04aa9602a11689b15d7b4e",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17218,8 +17218,8 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 19492,
-   "h": "533e1976beb01940195065066436eeebe0620ca439e9ae5292812453d5ad16a9"
+   "s": 19752,
+   "h": "4e87b673cb932f00ce3696334fbc7e2643d8974f85f9364fb1276981fdbc2e2a"
   },
   {
    "p": "ricorewi-world/js/data.js",
@@ -21119,7 +21119,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244334,
-   "h": "80e46c488c170a89c8872bd423dce78fccafaf86c540217a1e84ab46942bf909"
+   "h": "181b7134425beb57ec56d5c6d43f9b5c4be425044c098593619f6499166b3e2d"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
