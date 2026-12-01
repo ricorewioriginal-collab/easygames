@@ -182,7 +182,11 @@
     { id: 'walk', text: 'Laufe 500 Meter durch die Stadt', goal: 500, reward: 25 },
     { id: 'style', text: 'Lass dich in der Mall stylen (Merch, Friseur oder Tattoo)', goal: 1, reward: 20 },
     { id: 'swim', text: 'Schwimm 100 Meter im Freibad', goal: 100, reward: 25 },
-    { id: 'chat', text: 'Schreib 3 Nachrichten im Raum-Chat', goal: 3, reward: 15 }
+    { id: 'chat', text: 'Schreib 3 Nachrichten im Raum-Chat', goal: 3, reward: 15 },
+    { id: 'cook', text: 'Koch zu Hause ein Gericht', goal: 1, reward: 20 },
+    { id: 'work', text: 'Arbeite eine Schicht in deinem Job', goal: 1, reward: 25 },
+    { id: 'build', text: 'Stell ein neues Möbelstück auf oder bau eine Wand', goal: 1, reward: 15 },
+    { id: 'social', text: 'Unterhalte dich 3-mal mit Bewohnern (💬 Mehr …)', goal: 3, reward: 20 }
   ];
 
   // Feste Sätze für Online-Treffen (schnell per Controller; freier Text geht über den Raum-Chat).

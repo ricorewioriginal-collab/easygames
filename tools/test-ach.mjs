@@ -81,7 +81,7 @@ ok('Vollausbau: alle ' + full.total + ' Stufen erreichbar, höchster Rang');
 }
 
 // Definitionen: Schwellen steigend, Namen je Stufe, Punkte für jede Stufe
-assert.equal(A.GENRE_OF['ricolife'], 'sim'); assert.equal(Object.keys(A.GENRES).length, 7); assert.equal(ids.length, new Set(ids).size, 'Spiel nur in einer Kategorie');
+assert.equal(A.GENRE_OF['ricoville'], 'sim'); assert.equal(Object.keys(A.GENRES).length, 7); assert.equal(ids.length, new Set(ids).size, 'Spiel nur in einer Kategorie');
 assert.equal(A.RANKS[0][0], 0); assert(A.RANKS.every((r, i) => i === 0 || r[0] > A.RANKS[i - 1][0]), 'Ranggrenzen steigen');
 A.DEFS.forEach(d => { assert.equal(d.names.length, d.thr.length, d.id); assert(d.thr.every((t, i) => i === 0 || t > d.thr[i - 1]), d.id + ' steigend'); assert(d.thr.length <= A.PTS.length, d.id + ' Punkte'); assert(d.desc.includes('{n}') || d.thr.length === 1, d.id + ' Text'); });
 assert.equal(new Set(A.DEFS.map(d => d.id)).size, A.DEFS.length);

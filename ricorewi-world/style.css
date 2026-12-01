@@ -254,3 +254,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sws { display: flex; flex-wrap: wrap; gap: 8px; }
 .sw2 { width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); padding: 0 !important; }
 .sw2.on { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 212, 90, .35); }
+
+/* Leben (Bedürfnisse) */
+.chip.life { gap: 3px; padding: 6px 11px; cursor: pointer; }
+.chip.life i { font-style: normal; font-size: 18px; margin-right: 3px; }
+.chip.life s { display: block; width: 6px; height: 20px; border-radius: 3px; background: linear-gradient(to top, var(--c) var(--v), rgba(255, 255, 255, .14) 0); }
+#lifeBody h3 { margin: 14px 0 6px; font-size: 15px; color: var(--gold); }
+#lifeBody .emo { font-size: 20px; } #lifeBody .emo small { display: block; font-size: 13px; opacity: .8; margin-top: 2px; }
+.need { display: grid; grid-template-columns: 9.5em 1fr; align-items: center; gap: 8px; margin: 4px 0; font-size: 14px; }
+.need b { height: 10px; border-radius: 6px; background: linear-gradient(to right, var(--c) var(--v), rgba(255, 255, 255, .12) 0); }
+ul.rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; } ul.rel small { opacity: .7; }
+.list.choice button { text-align: left; } .list.choice button i { font-style: normal; } .list.choice button small { display: block; opacity: .7; font-size: 12px; margin-top: 2px; }
+#sleepFx { position: fixed; inset: 0; background: radial-gradient(ellipse at center, rgba(5, 6, 20, .35), rgba(5, 6, 20, .85)); opacity: 0; pointer-events: none; transition: opacity 1.2s; z-index: 4; }
+.sleeping #sleepFx { opacity: 1; }
+
+/* Baumodus */
+#buildInfo { position: fixed; top: calc(62px + var(--sat)); left: 50%; transform: translateX(-50%); padding: 8px 16px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 14px; z-index: 5; pointer-events: none; max-width: 92vw; text-align: center; }
+#buildInfo i { font-style: normal; color: #ff8a8a; }
+.tabs.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; } .tabs.scroll button { flex-shrink: 0; }
+#catList { max-height: 52vh; overflow-y: auto; }
+#catList img { width: 72px; height: 72px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+.sw3 { display: block; width: 72px; height: 48px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .25); margin: 0 auto; }
