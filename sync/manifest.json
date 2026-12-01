@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "530e2b469001",
- "generated": "2026-12-01T01:39:23+01:00",
- "commit": "1794573a3ba9f2d8106a7f6a456b3e22cdd963fe",
+ "version": "f160c6965c92",
+ "generated": "2026-12-01T01:41:59+01:00",
+ "commit": "5f5e9045229a4156a5ac8ed5ed25cabb260c3554",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12188,8 +12188,8 @@
   },
   {
    "p": "games.js",
-   "s": 52361,
-   "h": "778937245e510415c96cddba42f241e463709cee7c98e038965250cee64ac9f1"
+   "s": 52346,
+   "h": "779809c1c3093bfe19e6579aabea77e168a4da03ee0aa9a9d8ae33fcdef4111a"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12268,8 +12268,8 @@
   },
   {
    "p": "guides.js",
-   "s": 172250,
-   "h": "2ac2060db86ce43e2064dba5fedc13f7a7b8939fc0dad8ad1aaaa5be1abe2ffc"
+   "s": 172231,
+   "h": "46c73020d7fd742d45e462f4b06f473bad378d3dd94d49953185a8827c7c9993"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -21078,8 +21078,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244437,
-   "h": "22916f74248cda31e4d212f3b3b60b421ae31d51645ac7b2877786925c7e28fe"
+   "s": 244403,
+   "h": "dedaa26d47103735f876379c747c64ca510ec5c87329bf70d7b957c3528e5683"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
