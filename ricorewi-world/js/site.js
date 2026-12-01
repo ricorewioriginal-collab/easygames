@@ -173,6 +173,23 @@
   // ================================================================ Sender-Infos von laut.fm (Clubs, Steckbrief, Sendeplan)
   const LF = 'https://api.laut.fm/station/', lfCache = {};
   const lfGet = async (path, ttl) => { const k = path, c = lfCache[k]; if (c && Date.now() - c.t < (ttl || 60000)) return c.d; try { const r = await fetch(LF + path, { credentials: 'omit' }); if (!r.ok) throw 0; const d = await r.json(); lfCache[k] = { t: Date.now(), d }; return d; } catch (e) { return c ? c.d : null; } };
+  S.currentSong = async slug => { const d = await lfGet(slug + '/current_song', 30000); return d && d.title ? { title: d.title, artist: (d.artist && d.artist.name) || '' } : null; };
+  S.listeners = async slug => { const d = await lfGet(slug + '/listeners', 45000); return typeof d === 'number' ? d : null; };
+  // Echter Musikfakt: erster Satz aus dem deutschen Wikipedia-Artikel zum Künstler (nur wenn es wirklich um Musik geht)
+  const wikiCache = {};
+  S.wikiFact = async artist => {
+    const name = String(artist || '').split(/\s+(feat\.?|ft\.?|&|x|und|vs\.?)\s+|,/i)[0].trim(); if (!name) return null;
+    if (name in wikiCache) return wikiCache[name];
+    let out = null;
+    try {
+      const r = await fetch('https://de.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(name.replace(/ /g, '_')), { credentials: 'omit' });
+      if (r.ok) { const j = await r.json();
+        const txt = String(j.extract || ''), music = /(Sänger|Sängerin|Band|Musiker|Musikerin|Rapper|Rapperin|DJ|Musikprodu|Komponist|Komponistin|Musikgruppe|Duo|Songwriter|Popgruppe|Rockband|Schlagersänger|Liedermacher)/;
+        if (j.type !== 'disambiguation' && music.test(txt + ' ' + (j.description || ''))) { const sent = txt.match(/^.{20,260}?[.!?](\s|$)/); out = { text: (sent ? sent[0] : txt.slice(0, 240)).trim(), url: (j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page) || '' }; } }
+    } catch (e) { }
+    return (wikiCache[name] = out);
+  };
+  S.latestArticle = async () => { const r = await req('news_public', null, '&limit=3'); const a = (r.d.articles || [])[0]; return a ? { title: a.title } : null; };
   S.stationInfo = async slug => { const [station, last, listeners] = await Promise.all([lfGet(slug, 300000), lfGet(slug + '/last_songs', 45000), lfGet(slug + '/listeners', 45000)]); return { station, last: Array.isArray(last) ? last : [], listeners: typeof listeners === 'number' ? listeners : null }; };
   const link3 = x => typeof x === 'string' ? x : x && (x.url || x.link || x.href) || '';
   S.openStation = async function (slug) {

@@ -15,9 +15,15 @@ Alle Modelle und Texturen sind frei nutzbar (CC0 / Public Domain). Es werden kei
 | Laterne, Parkbank, Pflanzkübel, Mülleimer | `assets/props/*.glb` | Poly Haven – „street_lamp_01“, „modular_street_seating“, „planter_box_02“, „metal_trash_can“ | CC0 1.0 |
 | Möbel (Sofa, Sessel, Couchtisch, Beistelltisch, Stuhl, Holzschrank, Industrielampe, Pflanzen) | `assets/furn/*.glb` | Poly Haven – „sofa_02“, „modern_arm_chair_01“, „modern_coffee_table_01“, „side_table_01“, „dining_chair_02“, „modern_wooden_cabinet“, „industrial_pipe_lamp“, „potted_plant_01/02“ | CC0 1.0 |
 | Himmel-Spiegelungen | `assets/env/sunset.hdr` | Poly Haven (über `@pmndrs/assets`) | CC0 1.0 |
+| Autos im Straßenverkehr | `assets/cars/sedan.glb`, `hatchback.glb`, `taxi.glb`, `compact.glb` (aus Pride City übernommen) | „Generic passenger car pack“ von Comrade1280 (Sketchfab) – https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5 | CC BY 4.0 (Namensnennung) |
+| Gastfigur Zotik (Fuchs) | `assets/guests/zotik.glb` (aus dem Spiel Zotik übernommen) | „KAI – The Little Fox Warrior (Animated)“ von Realidad Aumentada Empezando Desde Cero (Sketchfab), umgefärbt nach dem Zotik-Master-Sheet | CC BY 4.0 (Namensnennung) |
+| Taschi (Haustier von Jannis) | `assets/guests/taschi.glb` (aus dem Spiel Taschi) | Quaternius – „Ultimate Monsters Bundle“ | CC0 1.0 |
 | Sender-Logos | `assets/logos/*.jpg` | RicoReWi Radio / laut.fm-Sender des Netzwerks – mit Erlaubnis von RicoReWi | alle Rechte bei RicoReWi |
 | Schrift Fredoka | `../vendor/fonts/` | Google Fonts | SIL Open Font License |
 | 3D-Grafik | `three.js` r128 (+ GLTFLoader) | https://threejs.org | MIT |
+
+Musikfakten im Spiel kommen live aus der deutschen Wikipedia (Einleitungssatz zum Künstler, Quelle wird angezeigt, CC BY-SA); Sender-Infos live von laut.fm.
+Das AnMaCha-Team (Andrew, Marco, Teresa, Andy, ricorewi) ist nach den Team-Fotos auf ricorewi-radio.de nachempfunden.
 
 Selbst gebaut für RicoReWi World: Stadtplan, Funkturm, Brunnen, Club-Innenräume (Tanzfläche, DJ-Pult, Bar, Lichtshow), Podcast-Studio,
 Spielhalle, Wohnung, Leuchtschilder, Bildschirme, Himmel mit Tag und Nacht, Oberfläche und Texte.

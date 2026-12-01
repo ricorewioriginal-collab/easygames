@@ -68,6 +68,17 @@
    ]
   },
   {
+   "t": "Team, Gäste und Bewohner",
+   "list": [
+    "Das AnMaCha-Team ist im Spiel: Andrew und Marco im Podcast-Studio, dazu in jedem Sender-Club die oder der Streammanager (Andrew, Marco, Teresa, Andy oder ricorewi) – sie erzählen, was sie im Team machen. ricorewi steht außerdem am RicoReWi.de-Schild in der Stadt.",
+    "Gäste aus anderen easygames: Zotik der Fuchs, Jannis von der Bunten Insel mit seinem Taschi und Velvet aus Pride City – sie starten auf Wunsch ihr Spiel.",
+    "Fans: Viele Bewohner haben einen Lieblingssender und erzählen, welcher Song dort gerade wirklich läuft, manchmal mit einem echten Musikfakt aus Wikipedia.",
+    "Fan-Fritzi ist dein Superfan: Er läuft dir hinterher und will ein Autogramm oder ein Selfie. Mit „Bitte lass mich kurz in Ruhe“ hat er erst mal Pause.",
+    "Die Journalisten Jana Funk und Ole Beat kommen für ein kurzes Interview auf dich zu (10 Funken, einmal am Tag) und haben Musikfakten und Tipps aus dem Magazin dabei.",
+    "Im Café Funkwelle gibt es Kaffee, auf den Straßen fahren Autos – sie halten an, wenn du davor stehst."
+   ]
+  },
+  {
    "t": "Die Sender-Clubs",
    "p": [
     "Jeder der 13 Sender hat einen eigenen Club mit eigener Ausstattung: Bühne mit Schlagzeug und Ziegelwand bei Rockradio24, Graffiti und Ghettoblaster bei Rapradio24, Glitzervorhang bei Schlagerpop24, Schallplattenwand bei Kultradio24, Weihnachtsbaum mit Schnee und Kamin bei Christmasradio24, Regenbogen und Luftballons bei RadioFloh!, Gaming-Plätze bei Zocker-FM, Weltkarte bei YourTime-FM, Galerie bei Special-Radio, Chart-Wand mit den Top 10 bei Chartradio24 und Social-Media-Wand bei RicoReWi Radio. Im Club läuft immer dieser Sender live."
@@ -126,7 +137,9 @@
     "Oben zeigt „🌐 … online“, wie viele gerade da sind. Ein Tipp darauf öffnet „Wer ist online“: Dort siehst du alle mit ihrem Ort und kannst mit „Hinreisen“ direkt zu ihnen.",
     "„Freunde einladen“ teilt einen Link, der direkt an deinen Ort führt.",
     "Störende Spieler blendest du unter „Hier bei dir“ mit „Ausblenden“ für dich aus.",
-    "Verständigen: Emotes, feste Sätze („Sagen“) und der Chat."
+    "Verständigen: Emotes, feste Sätze („Sagen“) und der Chat.",
+    "Steh nah bei einem anderen Spieler und wähle „Aktion“: Herz schenken, abklatschen, anstoßen, zusammen tanzen, als Freund merken oder ausblenden. Freunde stehen in „Wer ist online“ oben und du bekommst Bescheid, wenn sie da sind.",
+    "Party-Bonus: Tanzen andere Spieler im selben Club mit, gibt es doppelt so schnell Funken."
    ]
   },
   {

@@ -216,6 +216,19 @@
       // Grüppchen am Brunnen
       await add(randLook(50), { x: 7.8, z: 13.5, ry: -2.5, kind: 'stand', anim: 'idle', name: 'Ayla', talk: 4 });
       await add(randLook(51), { x: 8.8, z: 12.2, ry: -0.9, kind: 'stand', anim: 'yes', name: 'Can', talk: 2 });
+      // Fans: jeder Spaziergänger hat einen Lieblingssender
+      a.npcs.forEach((n, i) => { if (n.kind === 'walker' || n.kind === 'stand') n.fan = D.STATIONS[(i * 5 + 3) % D.STATIONS.length].slug; });
+      // ricorewi am RicoReWi.de-Schild, Superfan, Journalisten, Gäste aus anderen Spielen, Leute im Café
+      await add(D.TEAM.ricorewi.look, { x: 12, z: 25.5, ry: Math.PI, kind: 'team', team: 'ricorewi', anim: 'idle', name: 'ricorewi' });
+      await add(D.SUPERFAN.look, { x: 4, z: 30, kind: 'superfan', anim: 'idle', name: D.SUPERFAN.name, home: { x: 4, z: 30 } });
+      for (const j of D.JOURNALISTS) await add(j.look, { x: j.x, z: j.z, kind: 'journalist', journo: j, anim: 'idle', name: j.name, home: { x: j.x, z: j.z } });
+      for (const gs of D.GUESTS) {
+        let fig = null, look = null;
+        if (gs.model) fig = await E.guest(gs.model, gs.height); else look = gs.look;
+        if (fig) { a.group.add(fig.root); const n = { fig, pos: new T.Vector3(gs.x, 0, gs.z), ry: 0, kind: 'guest', guest: gs, name: gs.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n); }
+        else { const n = await add(look, { x: gs.x, z: gs.z, kind: 'guest', guest: gs, name: gs.name, anim: 'idle' }); if (gs.pet) { const pet = await E.guest(gs.pet, 0.7); if (pet) { a.group.add(pet.root); n.pet = pet; pet.root.position.set(gs.x + 1, 0, gs.z); } } }
+      }
+      for (const [i, seat] of (a.cafeSeats || []).slice(0, 3).entries()) await add(randLook(200 + i), { x: seat.x, z: seat.z, ry: seat.ry, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 11) % D.NAMES.length], talk: i + 6, fan: D.STATIONS[(i * 4 + 1) % D.STATIONS.length].slug });
     } else if (a.id.startsWith('club:')) {
       const st = D.station(a.id.slice(5));
       await add({ body: 'm', skin: '#b07a4e', hair: { style: 'buzz', color: '#1d1612' }, top: '#1d1d22', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: st.color, hat: { type: 'sunglasses', color: '#111' } }, { x: a.djSpot.x, z: a.djSpot.z, ry: 0, kind: 'dj', anim: 'dance', name: 'DJ ' + st.name.split(/[\s-]/)[0] });
@@ -223,8 +236,10 @@
         const an = i / a.dancers * Math.PI * 2, r = 2.4 + (i % 2) * 1.3;
         return add(randLook(100 + i + a.id.length * 7), { x: Math.cos(an) * r, z: -1 + Math.sin(an) * r, ry: Math.atan2(-Math.cos(an), -Math.sin(an)), kind: 'dancer', anim: i % 3 === 2 ? 'arms' : 'dance', name: D.NAMES[(i + 7) % D.NAMES.length], talk: i + 3 });
       }));
+      const tm = D.CLUB_HOST[st.slug]; if (tm) await add(D.TEAM[tm].look, { x: 9.2, z: 8.5, ry: -2.4, kind: 'team', team: tm, anim: 'idle', name: D.TEAM[tm].name });
+      a.npcs.forEach(n => { if (n.kind === 'dancer') n.fan = st.slug; });
     } else if (a.id === 'studio') {
-      for (const h of a.hosts) await add(D.HOSTS[h.id].look, { x: h.x, z: h.z, ry: h.ry, kind: 'host', host: h.id, anim: 'idle', name: D.HOSTS[h.id].name });
+      for (const h of a.hosts) await add(D.TEAM[h.id].look, { x: h.x, z: h.z, ry: h.ry, kind: 'host', host: h.id, team: h.id, anim: 'idle', name: D.TEAM[h.id].name });
     }
   }
 
@@ -312,6 +327,7 @@
     const p = G.player.pos; let best = null, bd = 1e9;
     for (const it of G.area.inter) { const d = Math.hypot(it.x - p.x, it.z - p.z); if (d < it.r && d < bd) { bd = d; best = it; } }
     for (const n of G.area.npcs) { if (n.kind === 'dancer' && G.area.id.startsWith('club:') && false) continue; const d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z); if (d < 1.9 && d < bd) { bd = d; best = { kind: 'npc', npc: n, label: 'Mit ' + n.name + ' reden' }; } }
+    for (const r of ON.list()) { if (!r.fig || ON.muted.has(r.id)) continue; const d = Math.hypot(r.pos.x - p.x, r.pos.z - p.z); if (d < 2.2 && d < bd) { bd = d; best = { kind: 'player', r, label: 'Mit ' + r.name + ' …' }; } }
     return best;
   }
   function cmdList() {
@@ -351,11 +367,34 @@
     if (it.kind === 'charts') return RW.Site.openCharts(it.station || '');
     if (it.kind === 'chat') return openChat();
     if (it.kind === 'station') return RW.Site.openStation(it.station);
+    if (it.kind === 'player') return playerMenu(it.r);
+    if (it.kind === 'cafe') { bubble(G.player, '☕ Mmh, lecker!', 3); emote('cheer'); if (!S.cafeT || Date.now() - S.cafeT > 3600000) { S.cafeT = Date.now(); spark(2, 'Kaffee im Café Funkwelle'); } return; }
     if (it.kind === 'social') return RW.Site.openSocial();
     if (it.kind === 'mitmach') return RW.Site.openMitmach();
     if (it.kind === 'kiosk') return RW.Site.openMagazin();
     if (it.kind === 'game') return launchGame(it.game);
     if (it.kind === 'furnish') return openShop('furn');
+  }
+  // Miteinander (wie im Club): Herz schenken, abklatschen, anstoßen, zusammen tanzen, Freunde merken
+  const SOCIAL = { heart: { icon: '❤️', me: 'hat dir ein Herz geschenkt!', other: 'schenkt ein Herz an', anim: 'yes' }, five: { icon: '✋', me: 'klatscht mit dir ab!', other: 'klatscht ab mit', anim: 'yes' }, toast: { icon: '🥂', me: 'stößt mit dir an!', other: 'stößt an mit', anim: 'arms' }, dance: { icon: '💃', me: 'will mit dir tanzen!', other: 'tanzt mit', anim: 'dance' } };
+  function playerMenu(r) {
+    const fr = S.friends && S.friends[r.id];
+    G.talk = { n: { name: r.name, fig: r.fig, pos: r.pos, ry: r.ry, kind: 'player' }, i: 0, lines: [{ t: (fr ? '⭐ Dein Freund ' : '') + r.name + ' ist hier. Was möchtest du machen?', btns: [
+      ...Object.entries(SOCIAL).map(([k, v]) => ({ label: v.icon + ' ' + { heart: 'Herz schenken', five: 'Abklatschen', toast: 'Anstoßen', dance: 'Zusammen tanzen' }[k], primary: k === 'heart', run: () => socialDo(k, r) })),
+      { label: fr ? '⭐ Kein Freund mehr' : '⭐ Als Freund merken', run: () => { S.friends = Object.assign({}, S.friends); if (fr) delete S.friends[r.id]; else S.friends[r.id] = r.name; save(); toast(fr ? 'Entfernt' : '⭐ ' + r.name + ' ist jetzt dein Freund'); closeTalk(); } },
+      { label: '🔇 Ausblenden', run: () => { ON.muted.add(r.id); closeTalk(); } }] }] };
+    showTalk();
+  }
+  function socialDo(k, r) {
+    const v = SOCIAL[k]; ON.event('social', k + ':' + r.id); closeTalk();
+    if (k === 'dance') emote('dance'); else { G.player.fig.play(v.anim, { once: true, restart: true }); G.player.emote = { id: k, loop: false }; G.player.emoteT = 1.6; }
+    bubble(G.player, v.icon + ' ' + r.name, 3); quest('emote', 1);
+    G.player.ry = Math.atan2(r.pos.x - G.player.pos.x, r.pos.z - G.player.pos.z);
+  }
+  function onSocial(r, v) {
+    const m = /^(heart|five|toast|dance):([a-f0-9]{10})$/.exec(String(v)); if (!m) return; const k = m[1], to = m[2], def = SOCIAL[k];
+    if (to === ON.id) { toast(def.icon + ' ' + r.name + ' ' + def.me, 3500); bubble(r, def.icon, 3); if (k === 'heart') { S.hearts = (S.hearts || 0) + 1; if ((S.heartsDay || '') !== today2()) { S.heartsDay = today2(); S.heartsGot = 0; } if ((S.heartsGot || 0) < 10) { S.heartsGot = (S.heartsGot || 0) + 1; S.sparks += 1; hud(); } save(); } }
+    else { const t = ON.remotes[to]; bubble(r, def.icon + ' ' + (t ? t.name : ''), 3); }
   }
   function openChat() { RW.Site.openChat(G.area && G.area.station || ''); }
   function openLink(url, what) {
@@ -393,26 +432,92 @@
   }
 
   // Gespräche
-  function talk(n) {
-    let lines;
-    if (n.kind === 'host') lines = D.HOST_TALK[n.host];
-    else if (n.kind === 'dj') { const st = D.station(G.area.id.slice(5)); lines = ['Willkommen im Club von ' + st.name + '! ' + st.desc, G.now && G.now.slug === st.slug && G.now.title ? 'Gerade läuft: ' + G.now.artist + ' – ' + G.now.title + '.' : 'Hör rein – die Musik läuft live von ' + st.name + '.', 'Stell dich auf die Tanzfläche und tanz mit – dafür gibt es Funken!', 'Wünsch dir am Terminal neben der Tür einen Song.']; }
-    else { const st = D.STATIONS[(n.talk * 3 + new Date().getDate()) % D.STATIONS.length]; lines = [D.TALK[(n.talk + new Date().getDate()) % D.TALK.length].replace('{st}', st.name)]; }
-    G.talk = { n, lines, i: 0 };
+  // Gespräche: Zeilen sind Text oder { t, btns: [{ label, run, primary }] }; Inhalte teils live (laut.fm, Wikipedia, Magazin)
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const fill = (tpl, o) => tpl.replace(/\{(\w+)\}/g, (_, k) => o[k] != null ? o[k] : '');
+  const today2 = () => new Date().toDateString();
+  async function fanLines(n, slug) {
+    const st = D.station(slug), [song, lis] = await Promise.all([RW.Site.currentSong(slug), RW.Site.listeners(slug)]);
+    const opts = D.FAN_LINES.filter(t => (!/\{song\}/.test(t) || song) && (!/\{listeners\}/.test(t) || lis));
+    const out = [fill(pick(opts), { st: st.name, song: song && song.title, artist: song && song.artist, listeners: lis })];
+    if (song && Math.random() < 0.7) { const f = await RW.Site.wikiFact(song.artist); if (f) out.push({ t: '🎓 Wusstest du? ' + f.text + ' (Quelle: Wikipedia)' }); }
+    out.push({ t: 'Hör doch mal rein – oder komm mit in den Club!', btns: [
+      { label: '📻 ' + st.name + ' hören', primary: true, run: () => { S.fav = slug; save(); if (!G.area.station) setRadio(slug); toast('📻 ' + st.name + ' läuft'); closeTalk(); } },
+      ...(G.area.id === 'club:' + slug ? [{ label: '💃 Mittanzen', run: () => { closeTalk(); emote('dance'); } }] : [{ label: '🚪 Zum Club', run: () => { closeTalk(); gotoArea('club:' + slug); } }]) ] });
+    return out;
+  }
+  async function buildLines(n) {
+    const inClub = G.area.id.startsWith('club:') ? D.station(G.area.id.slice(5)) : null;
+    if (n.team) {
+      const t = D.TEAM[n.team], sts = t.stations.map(x => D.station(x).name);
+      const out = ['Hi, ich bin ' + t.name + ' – ' + t.role + ' im AnMaCha-Team (' + t.badge + ').', 'Bei uns kümmere ich mich um ' + t.tasks + '.', 'Ich bin Streammanager von ' + (sts.length > 1 ? sts.slice(0, -1).join(', ') + ' und ' + sts[sts.length - 1] : sts[0]) + '.'];
+      if (inClub) { const song = await RW.Site.currentSong(inClub.slug); if (song) out.push('Gerade läuft hier „' + song.title + '“ von ' + song.artist + ' – gute Wahl, oder? 😄'); }
+      if (n.kind === 'host') out.push(...D.HOST_TALK[n.host].slice(1));
+      out.push({ t: 'Schön, dass du da bist! Schreib uns gern – wir freuen uns über jede Nachricht.', btns: [
+        ...(n.kind === 'host' ? [{ label: '🎮 Podcast-Spiel starten', primary: true, run: () => launchGame(D.PODCAST_GAME) }] : []),
+        ...(inClub ? [{ label: '💖 Song wünschen', primary: n.kind !== 'host', run: () => { closeTalk(); RW.Site.openWish(inClub.slug); } }] : []),
+        { label: '👥 Unser Team', run: () => openLink(D.TEAM_URL, 'Team-Seite') }] });
+      return out;
+    }
+    if (n.kind === 'dj') {
+      const song = await RW.Site.currentSong(inClub.slug), lis = await RW.Site.listeners(inClub.slug);
+      const out = ['Willkommen im Club von ' + inClub.name + '! ' + inClub.desc, song ? 'Gerade läuft: „' + song.title + '“ von ' + song.artist + (lis ? ' – ' + lis + ' Leute hören zu!' : '.') : 'Hör rein – die Musik läuft live von ' + inClub.name + '.'];
+      if (song) { const f = await RW.Site.wikiFact(song.artist); if (f) out.push('🎓 Kleiner Musikfakt: ' + f.text + ' (Quelle: Wikipedia)'); }
+      out.push({ t: 'Stell dich auf die Tanzfläche und tanz mit – dafür gibt es Funken!', btns: [{ label: '💃 Tanzen', primary: true, run: () => { closeTalk(); emote('dance'); } }, { label: '💖 Wünschen', run: () => { closeTalk(); RW.Site.openWish(inClub.slug); } }] });
+      return out;
+    }
+    if (n.kind === 'superfan') {
+      return [{ t: 'OMG, du bist es wirklich! 😍 Ich bin dein allergrößter Fan! Ich hab dich sofort erkannt!', btns: [
+        { label: '✍️ Autogramm geben', primary: true, run: () => { n.calm = G.t + 180; bubble(n, 'Danke!!! Das häng ich mir übers Bett! 🥰', 4); n.fig.play('arms', { once: true }); spark(5, 'Autogramm für Fan-Fritzi'); closeTalk(); } },
+        { label: '📸 Selfie machen', run: () => { n.calm = G.t + 120; bubble(n, 'Cheeeese! 📸 Das poste ich sofort!', 4); n.fig.play('yes', { once: true }); emote('wave'); spark(3, 'Selfie mit Fan'); closeTalk(); } },
+        { label: '🙏 Bitte lass mich kurz in Ruhe', run: () => { n.calm = G.t + 300; bubble(n, 'Okay, okay … bis später! 👋', 3); closeTalk(); } }] }];
+    }
+    if (n.kind === 'journalist') {
+      const j = n.journo, done = S.interviews && S.interviews[j.id] === today2();
+      if (done) {
+        const art = await RW.Site.latestArticle(), song = G.radio ? await RW.Site.currentSong(G.radio) : null, f = song ? await RW.Site.wikiFact(song.artist) : null;
+        return [(f ? '🎓 Musikfakt zum Song im Radio: ' + f.text + ' (Quelle: Wikipedia)' : 'Danke nochmal für das Interview vorhin!'), { t: art ? '📰 Neu im Magazin: „' + art.title + '“' : 'Schau mal ins Magazin – da steht immer was Neues!', btns: [{ label: '📰 Magazin lesen', primary: true, run: () => { closeTalk(); RW.Site.openMagazin(); } }] }];
+      }
+      const q = pick(D.INTERVIEW), answers = q.a === 'stations' ? D.STATIONS.slice().sort(() => Math.random() - 0.5).slice(0, 4).map(x => x.name) : q.a;
+      return [{ t: 'Hallo! Ich bin ' + j.name + ', ' + j.job + '. Hast du kurz Zeit für ein Interview? 🎤', btns: [
+        { label: '🎤 Klar!', primary: true, run: () => { G.talk.i++; showTalk(); } }, { label: 'Gerade nicht', run: () => { n.calm = G.t + 240; closeTalk(); } }] },
+      { t: '„' + q.q + '“', btns: answers.map(ans => ({ label: ans, run: async () => {
+        S.interviews = Object.assign({}, S.interviews, { [j.id]: today2() }); save(); spark(10, 'Interview mit ' + j.name);
+        const me = G.talk, end = art => ({ t: art ? '📰 Übrigens neu im Magazin: „' + art.title + '“' : 'Schau mal ins Magazin – da steht immer was Neues!', btns: [{ label: '📰 Magazin lesen', primary: true, run: () => { closeTalk(); RW.Site.openMagazin(); } }] });
+        me.lines = ['„' + ans + '“ – super Antwort, das notiere ich mir! ✍️ Vielleicht landest du ja im Magazin. 😉', end(null)]; me.i = 0; showTalk();
+        // Musikfakt und Magazin-Tipp nachladen (echt: Wikipedia, eigenes Magazin)
+        const song = G.radio ? await RW.Site.currentSong(G.radio) : null, f = song ? await RW.Site.wikiFact(song.artist) : null, art = await RW.Site.latestArticle();
+        if (G.talk !== me) return;
+        me.lines = [me.lines[0], ...(f ? ['🎓 Für dich ein Musikfakt zum Song im Radio („' + song.title + '“): ' + f.text + ' (Quelle: Wikipedia)'] : []), end(art)]; if (me.i > 0) me.i = 1; showTalk(); } })) }];
+    }
+    if (n.kind === 'guest') {
+      const gs = n.guest;
+      return gs.lines.slice(0, -1).concat([{ t: gs.lines[gs.lines.length - 1], btns: [{ label: '🎮 ' + gs.game.title + ' spielen', primary: true, run: () => launchGame(gs.game) }] }]);
+    }
+    if (n.fan) return fanLines(n, n.fan);
+    const st = D.STATIONS[(n.talk * 3 + new Date().getDate()) % D.STATIONS.length];
+    return [D.TALK[(n.talk + new Date().getDate()) % D.TALK.length].replace('{st}', st.name)];
+  }
+  async function talk(n) {
+    G.talk = { n, lines: ['…'], i: 0 };
     n.wasRy = n.ry; n.talking = true; n.ry = Math.atan2(G.player.pos.x - n.pos.x, G.player.pos.z - n.pos.z); n.fig.root.rotation.y = n.ry;
-    if (n.kind === 'walker' || n.kind === 'stand') n.fig.play('yes', { once: true });
+    if (n.kind !== 'dj' && n.kind !== 'dancer') n.fig.play('yes', { once: true });
     if (!n.talkedTo) { n.talkedTo = true; quest('talk', 1); }
     showTalk();
+    let lines; try { lines = await buildLines(n); } catch (e) { lines = ['Hallo! 👋']; }
+    if (G.talk && G.talk.n === n) { G.talk.lines = lines; G.talk.i = 0; showTalk(); }
   }
   function showTalk() {
-    const t = G.talk; $('talkName').textContent = t.n.name; $('talkText').textContent = t.lines[t.i];
-    const extra = t.n.kind === 'host' ? `<button type="button" class="primary" id="talkGame">🎮 Podcast-Spiel starten</button>` : '';
-    $('talkBtns').innerHTML = extra + `<button type="button" id="talkNext"${extra ? '' : ' class="primary"'}>${t.i < t.lines.length - 1 ? 'Weiter ▶' : 'Tschüss 👋'}</button>`;
-    $('talkNext').onclick = () => { if (t.i < t.lines.length - 1) { t.i++; showTalk(); } else closeTalk(); };
-    if ($('talkGame')) $('talkGame').onclick = () => launchGame(D.PODCAST_GAME);
-    openPanel('pTalk');
+    const t = G.talk, l = t.lines[t.i], obj = typeof l === 'string' ? { t: l } : l;
+    $('talkName').textContent = t.n.name + (t.n.team ? ' · ' + D.TEAM[t.n.team].badge : t.n.kind === 'journalist' ? ' · Presse' : t.n.kind === 'guest' ? ' · Gast aus „' + t.n.guest.game.title + '“' : t.n.fan ? ' · Fan von ' + D.station(t.n.fan).name : '');
+    $('talkText').textContent = obj.t;
+    const btns = obj.btns || [], last = t.i >= t.lines.length - 1;
+    $('talkBtns').innerHTML = btns.map((b, k) => `<button type="button" data-tb="${k}"${b.primary ? ' class="primary"' : ''}>${esc(b.label)}</button>`).join('') + (btns.length && t.n.kind === 'journalist' && !last ? '' : `<button type="button" id="talkNext"${btns.length ? '' : ' class="primary"'}>${last ? 'Tschüss 👋' : 'Weiter ▶'}</button>`);
+    $('talkBtns').onclick = e => { const b = e.target.closest('[data-tb]'); if (b) btns[+b.dataset.tb].run(); };
+    if ($('talkNext')) $('talkNext').onclick = () => { if (!last) { t.i++; showTalk(); } else closeTalk(); };
+    if (G.panel !== 'pTalk') openPanel('pTalk');
   }
-  function closeTalk() { const t = G.talk; if (t) { t.n.talking = false; if (t.n.kind !== 'walker') { t.n.ry = t.n.wasRy; t.n.fig.root.rotation.y = t.n.ry; t.n.fig.play(t.n.anim || 'idle'); } } G.talk = null; openPanel(null); }
+  function closeTalk() { const t = G.talk; if (t) { t.n.talking = false; if (t.n.kind !== 'walker' && t.n.kind !== 'player' && t.n.kind !== 'superfan' && t.n.kind !== 'journalist' && t.n.kind !== 'guest') { t.n.ry = t.n.wasRy; t.n.fig.root.rotation.y = t.n.ry; t.n.fig.play(t.n.anim || 'idle'); } } G.talk = null; openPanel(null); }
 
   // ---------------------------------------------------------------- Radio
   // Kein crossOrigin: laut.fm-Streams senden keine CORS-Kopfzeilen – mit crossOrigin bliebe der Ton stumm.
@@ -621,7 +726,7 @@
       name: () => S.name || '',
       look: () => S.look,
       player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +p.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: p.fig.curName || 'idle' }; },
-      onEvent: (r, k, v) => { if (k === 'say') bubble(r, D.PHRASES[v | 0] || '…', 4); else if (k === 'chat') bubble(r, String(v), 7); },
+      onEvent: (r, k, v) => { if (k === 'say') bubble(r, D.PHRASES[v | 0] || '…', 4); else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
       onDrop: r => { const b = bubbles.get(r); if (b) { b.el.remove(); bubbles.delete(r); } },
       onState: (st, msg) => {
         const box = $('netDown');
@@ -633,7 +738,11 @@
     };
   }
   function netChip() { const c = $('netChip'); c.hidden = false; c.textContent = ON.state === 'ok' ? '🌐 ' + Math.max(1, ON.online) + ' online' : '🌐 …'; }
-  setInterval(() => { if (G.started) netChip(); }, 3000);
+  setInterval(() => {
+    if (!G.started) return; netChip();
+    G.seenFriend = G.seenFriend || {};
+    for (const r of ON.list()) if (S.friends && S.friends[r.id] && !G.seenFriend[r.id]) { G.seenFriend[r.id] = true; toast('⭐ Dein Freund ' + r.name + ' ist hier!'); }
+  }, 3000);
   const inviteLink = () => { const u = location.href.split('#')[0].split('?')[0] + (G.area && G.area.id !== 'home' ? '?ort=' + encodeURIComponent(G.area.id) : ''); return root.EasyGamesLink ? EasyGamesLink.share(u) : u; };
   async function openOnline() {
     openPanel('pOnline'); $('onCount').textContent = Math.max(1, ON.online) + ' Spieler gerade in RicoReWi World';
@@ -718,7 +827,9 @@
     if (a.danceFloor && p.emote && p.emote.loop) {
       const f = a.danceFloor; if (p.pos.x > f.x0 && p.pos.x < f.x1 && p.pos.z > f.z0 && p.pos.z < f.z1) {
         p.danceT = (p.danceT || 0) + dt; quest('dance', dt);
-        if (p.danceT >= 6) { p.danceT = 0; S.sparks += 1; hud(); save(); sfx(990); }
+        const party = ON.list().filter(r => r.anim === 'dance' || r.anim === 'arms').length;   // Party-Bonus: mit anderen Spielern tanzen = doppelt so schnell
+        if (party && !G.partyToast) { G.partyToast = true; toast('🎉 Party-Bonus: Mit ' + party + (party === 1 ? ' anderem Spieler' : ' anderen Spielern') + ' tanzen bringt doppelt Funken!'); }
+        if (p.danceT >= (party ? 3 : 6)) { p.danceT = 0; S.sparks += 1; hud(); save(); sfx(990); }
       }
     }
     // Ziel in der Nähe → Befehlsmenü
@@ -750,6 +861,40 @@
     E.camera.lookAt(c.cx, c.cy, c.cz);
   }
 
+  // Schlaue Bewohner: Superfan folgt dir (bis Autogramm/„in Ruhe lassen“), Journalisten kommen für ein Interview, Gäste schlendern
+  function walkTo(n, x, z, dt, speed, stopAt) {
+    tmp.set(x - n.pos.x, 0, z - n.pos.z); const d = tmp.length();
+    if (d <= (stopAt || 0.3)) { if (n.fig.curName !== 'idle' && !n.emoting) n.fig.play('idle'); return true; }
+    n.pos.addScaledVector(tmp.normalize(), Math.min(d, speed * dt)); collide(G.area, n.pos, 0.3);
+    const tr = Math.atan2(tmp.x, tmp.z); let dr = tr - n.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); n.ry += dr * Math.min(1, dt * 6);
+    const an = speed > 2.5 ? 'jog' : 'walk'; if (n.fig.curName !== an) n.fig.play(an);
+    return false;
+  }
+  function moveSmart(n, dt) {
+    const p = G.player.pos, dist = Math.hypot(p.x - n.pos.x, p.z - n.pos.z), calm = n.calm && G.t < n.calm;
+    if (n.kind === 'superfan') {
+      if (!calm && G.started && dist < 14 && !G.panel) {
+        const bx = p.x - Math.sin(G.player.ry) * 2.4, bz = p.z - Math.cos(G.player.ry) * 2.4;
+        walkTo(n, bx, bz, dt, dist > 6 ? 4 : 2.2, 0.8);
+        if (dist < 4) { n.ry = Math.atan2(p.x - n.pos.x, p.z - n.pos.z); }
+        if (!n.callT || G.t > n.callT) { n.callT = G.t + 7 + Math.random() * 5; bubble(n, pick(D.SUPERFAN.calls), 3.5); }
+      } else walkTo(n, n.home.x, n.home.z, dt, 1.4);
+    } else if (n.kind === 'journalist') {
+      const want = !calm && G.started && !(S.interviews && S.interviews[n.journo.id] === today2()) && dist < 20 && !G.panel && (!n.nextT || G.t > n.nextT);
+      if (want) {
+        if (!n.goT) n.goT = G.t;
+        if (walkTo(n, p.x, p.z, dt, 2, 1.8)) { n.ry = Math.atan2(p.x - n.pos.x, p.z - n.pos.z); if (!n.askedT || G.t > n.askedT) { n.askedT = G.t + 12; bubble(n, 'Hast du kurz Zeit für ein Interview? 🎤', 5); } }
+        if (G.t - n.goT > 40) { n.nextT = G.t + 120; n.goT = 0; }
+      } else { n.goT = 0; walkTo(n, n.home.x, n.home.z, dt, 1.4); }
+    } else if (n.kind === 'guest') {
+      if (!n.tgt || walkTo(n, n.tgt.x, n.tgt.z, dt, 1.1)) { if (!n.waitT || G.t > n.waitT) { if (n.tgt) n.waitT = G.t + 3 + Math.random() * 4; const g = n.guest; n.tgt = { x: g.x + (Math.random() - 0.5) * 8, z: g.z + (Math.random() - 0.5) * 6 }; } }
+      if (n.waitT && G.t < n.waitT && dist < 6) { n.ry = Math.atan2(p.x - n.pos.x, p.z - n.pos.z); if (!n.hiT || G.t > n.hiT) { n.hiT = G.t + 20; bubble(n, 'Hallo! 👋', 2.5); n.fig.play('yes', { once: true }); } }
+      if (n.pet) { const pp = n.pet.root.position, bx = n.pos.x + Math.sin(n.ry + 2.2) * 1.2, bz = n.pos.z + Math.cos(n.ry + 2.2) * 1.2, dx = bx - pp.x, dz = bz - pp.z, dd = Math.hypot(dx, dz);
+        if (dd > 0.3) { pp.x += dx / dd * Math.min(dd, 2.5 * dt); pp.z += dz / dd * Math.min(dd, 2.5 * dt); n.pet.root.rotation.y = Math.atan2(dx, dz); n.pet.play('walk'); } else n.pet.play('idle'); n.pet.update(dt); }
+    }
+    n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry;
+  }
+
   // Bewohner bewegen
   function updateNpcs(dt) {
     const a = G.area;
@@ -766,6 +911,7 @@
         }
         n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry;
       }
+      else if ((n.kind === 'superfan' || n.kind === 'journalist' || n.kind === 'guest') && !n.talking) moveSmart(n, dt);
       // Figuren weit weg seltener animieren (spart Leistung)
       const far = n.pos.distanceToSquared(G.player.pos) > 900;
       n.skip = (n.skip || 0) + dt; if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; }

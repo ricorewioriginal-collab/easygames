@@ -184,6 +184,11 @@
         else if (h.type === 'cap' || h.type === 'helmet' || h.type === 'beanie') { const sh = new T.Mesh(hairGeo(I, '_' + h.type), m); sh.castShadow = true; sh.userData.shared = true; hd.add(sh); fig.extra.push(sh); if (h.type === 'cap') add(new T.BoxGeometry(rx * 1.7, 0.012, rz * 0.95), m, 0, ry * 0.5, rz * 1.12, [-0.18, 0, 0]); }
         else if (h.type === 'tophat') { add(new T.CylinderGeometry(rx * 0.85, rx * 0.85, 0.2, 18), m, 0, ry * 1.25, 0); add(new T.CylinderGeometry(rx * 1.35, rx * 1.35, 0.015, 22), m, 0, ry * 0.82, 0); }
         else if (h.type === 'crown') { const cr = add(new T.CylinderGeometry(rx * 0.8, rx * 0.8, 0.06, 10, 1, true), m, 0, ry * 1.0, 0); cr.material.side = T.DoubleSide; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; add(new T.ConeGeometry(0.018, 0.05, 4), m, Math.cos(a) * rx * 0.8, ry * 1.0 + 0.05, Math.sin(a) * rx * 0.8); } }
+        else if (h.type === 'headphones') {   // Studio-Kopfhörer: Bügel über den Kopf, Muscheln auf den Ohren
+          const pad = new T.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.6 });
+          add(new T.TorusGeometry(rx * 1.12, 0.02, 8, 30, Math.PI), m, 0, -ry * 0.05, -rz * 0.05).scale.set(1, (ry * 1.3) / (rx * 1.12), 1.15);   // Bügel über die Frisur
+          for (const sx of [-1, 1]) { add(new T.CylinderGeometry(0.048, 0.048, 0.035, 18), m, sx * rx * 1.1, -ry * 0.05, -rz * 0.05, [0, 0, Math.PI / 2]); add(new T.CylinderGeometry(0.038, 0.038, 0.02, 16), pad, sx * rx * 1.02, -ry * 0.05, -rz * 0.05, [0, 0, Math.PI / 2]); }
+        }
         else if (h.type === 'sunglasses') add(new T.BoxGeometry(rx * 1.75, 0.035, 0.01), new T.MeshStandardMaterial({ color: 0x111111, roughness: 0.2, metalness: 0.5 }), 0, ry * 0.12, rz + 0.008);
       }
       if (!parts.length) return;
