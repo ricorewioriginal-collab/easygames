@@ -37,6 +37,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <div id="hud">
     <div class="chip" id="sparkChip" title="Funken"><span>✨</span><b id="sparks">0</b></div>
     <button type="button" class="chip life" id="lifeChip" hidden aria-label="Leben"></button>
+    <button type="button" class="chip mail" id="mailChip" hidden aria-label="Post">✉️</button>
     <div class="chip area" id="area">RicoReWi City</div>
     <button type="button" class="chip net" id="netChip" hidden>🌐</button>
     <button type="button" class="now" id="now" hidden aria-label="Radio">
@@ -111,6 +112,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <button type="button" id="mMitmach">⚡ Mach mit</button>
         <button type="button" id="mMag">📰 Magazin</button>
         <button type="button" id="mSocial">✳️ RicoReWi &amp; Social</button>
+        <button type="button" id="mRooms">🏠 Räume besuchen</button>
+        <button type="button" id="mMail">✉️ Post &amp; Freunde</button>
+        <button type="button" id="mProfile">👤 Mein Profil</button>
         <button type="button" id="mLife">❤️ Leben &amp; Beruf</button>
         <button type="button" id="mHome">🏠 Nach Hause &amp; Bauen</button>
         <button type="button" id="mSettings">⚙️ Einstellungen</button>
@@ -205,6 +209,44 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <p id="chText" class="hint"></p>
       <div class="list choice" id="chList"></div>
       <div class="actions"><button type="button" id="chClose" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Räume der Spieler -->
+  <section class="panel" id="pRooms" hidden>
+    <div class="box wide">
+      <h2>🏠 Räume</h2>
+      <div class="tabs" id="roomsTabs"><button type="button" data-rt="top">🔥 Beliebt</button><button type="button" data-rt="party">🎉 Jetzt los</button><button type="button" data-rt="friends">⭐ Freunde</button><button type="button" data-rt="mine">🏡 Mein Raum</button></div>
+      <div id="roomsBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Profil -->
+  <section class="panel side" id="pProfile" hidden>
+    <div class="box">
+      <h2 id="profTitle">👤 Profil</h2>
+      <div id="profBody"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Post: Anfragen, Nachrichten, Freunde -->
+  <section class="panel side" id="pMail" hidden>
+    <div class="box">
+      <h2>✉️ Post &amp; Freunde</h2>
+      <div id="mailBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Unterhaltung -->
+  <section class="panel side" id="pThread" hidden>
+    <div class="box">
+      <h2 id="thTitle">✉️</h2>
+      <div id="thList"></div>
+      <div class="thbar"><input id="thIn" maxlength="140" placeholder="Nachricht …" autocomplete="off" aria-label="Nachricht"><button type="button" class="primary" id="thSend">➤</button></div>
+      <div class="actions"><button type="button" data-close>Zurück</button></div>
     </div>
   </section>
 
@@ -367,6 +409,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. </li>
         <li><b>Raum-Chat:</b> T oder 💬 – frei schreiben, alle im selben Ort lesen mit. Nichts wird gespeichert: nach einem Neustart ist der Chat leer. Links, Kontaktdaten und Beleidigungen werden blockiert, Spieler kannst du im Online-Fenster stummschalten. 📝 = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
         <li><b>Leben:</b> Das ❤️-Feld oben zeigt Stimmung und sieben Bedürfnisse (Hunger, Energie, Hygiene, Blase, Soziales, Spaß, Komfort). Möbel benutzen (Aktion am Objekt), im Café essen, tanzen, schwimmen und Leute ansprechen füllt sie auf. L oder ❤️ öffnet Fähigkeiten, Beruf und Bekannte; das Tempo lässt sich dort verlangsamen oder abschalten.</li>
+        <li><b>Räume &amp; Freunde:</b> Dein Grundstück ist dein Raum – andere können ihn besuchen (Menü → 🏠 Räume; offen für alle, nur Freunde oder privat). Fremde Räume findest du unter „🔥 Beliebt“ oder „🎉 Jetzt los“ und kannst sie mit ❤️ liken. Tipp einen Spieler an → „👤 Profil“: Freundschaft anfragen, ✉️ Nachricht schreiben, 🎁 Geschenk machen, 📨 einladen oder 🚫 blockieren. Post kommt auch an, wenn du offline warst (✉️ oben).</li>
         <li><b>Bauen:</b> Zu Hause „🔨 Bauen“ (Taste B, Controller über das Befehlsmenü). Das Zielfeld liegt in der Bildmitte und wandert mit Stick/WASD; Klick oder Tippen setzt direkt. Katalog (B/Y), Drehen (R/X), Rückgängig (Z), Abreißen/Verkaufen (Entf), Fertig (Esc/B).</li>
         <li><b>Autofahren:</b> An einem bunten Auto am Straßenrand „Aktion“ (E/A/✋) = einsteigen. Das Auto fährt in Stick-Richtung, Umschalt/RT = mehr Gas, nochmal „Aktion“ = aussteigen.</li>
         <li><b>Miteinander:</b> Stell dich zu einem anderen Spieler und wähle „Aktion“: Herz schenken, abklatschen, anstoßen, zusammen tanzen, Freund merken. Team, Fans, Superfan Fritzi, Journalisten und Gäste aus anderen Spielen sprechen dich an.</li>
@@ -403,6 +446,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/build.js"></script>
   <script src="../cloud/anmacha-account.js"></script>
   <script src="js/online.js"></script>
+  <script src="js/social.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>

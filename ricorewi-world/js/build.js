@@ -92,11 +92,12 @@
   }
 
   // ---------------------------------------------------------------- Grundstück aufbauen
-  async function buildLot() {
-    ensure(); await RW.Life.load();
+  /** Grundstück bauen: eigenes (id 'home') oder ein besuchter Raum (opts.id = 'room:<kennung>', opts.lot, opts.owner, opts.title) */
+  async function buildLot(opts) {
+    opts = opts || {}; const own = !opts.lot; if (own) ensure(); await RW.Life.load();
     const E = C.E;
-    const a = E.newArea('home', { bounds: { x0: X0 - 4, z0: Z0 - 4, x1: X0 + W + 4, z1: Z0 + D + 5 }, spawn: { x: 0, z: Z0 + D + 2.6, ry: Math.PI } });
-    const G = a.group; A = a;
+    const a = E.newArea(opts.id || 'home', { bounds: { x0: X0 - 4, z0: Z0 - 4, x1: X0 + W + 4, z1: Z0 + D + 5 }, spawn: { x: 0, z: Z0 + D + 2.6, ry: Math.PI } });
+    const G = a.group; if (own) A = a; a.L = own ? lot() : Object.assign({ walls: {}, floors: {}, objs: [] }, opts.lot); a.visit = !own; a.owner = opts.owner || ''; a.title = opts.title || '';
     const hemi = new T.HemisphereLight('#dbeaff', '#5a5a48', 0.85), sun = new T.DirectionalLight('#fff3dc', 1.9);
     sun.castShadow = E.q > 0; sun.shadow.mapSize.set(E.q > 1 ? 2048 : 1024, E.q > 1 ? 2048 : 1024); const sc = sun.shadow.camera; sc.left = sc.bottom = -22; sc.right = sc.top = 22; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004;
     G.add(hemi, sun, sun.target); a.light = { hemi, sun }; a.sky = E.makeSky(); G.add(a.sky); a.fog = [60, 240];
@@ -108,7 +109,7 @@
     const fence = (x, z, w, d) => { const f = E.box(w, 0.9, d, fenceM); f.position.set(x, 0.45, z); f.castShadow = E.q > 0; G.add(f); a.colliders.push(E.rect(x, z, w + 0.1, d + 0.1)); };
     fence(X0 + W / 2, Z0 - 0.1, W, 0.08); fence(X0 - 0.1, Z0 + D / 2, 0.08, D); fence(X0 + W + 0.1, Z0 + D / 2, 0.08, D);
     fence(X0 + 4.5, Z0 + D + 0.1, 9, 0.08); fence(X0 + W - 4.5, Z0 + D + 0.1, 9, 0.08);
-    const sign = E.neonSign((C.S.name ? C.S.name + 's' : 'Mein') + ' Zuhause', C.D.station(C.S.fav).color, null, 3.2, 0.8); sign.position.set(-1.9, 1.5, Z0 + D + 0.2); G.add(sign);
+    const sign = E.neonSign(own ? (C.S.name ? C.S.name + 's' : 'Mein') + ' Zuhause' : (opts.title || opts.owner + 's Raum').slice(0, 26), C.D.station(C.S.fav).color, null, 3.2, 0.8); sign.position.set(-1.9, 1.5, Z0 + D + 0.2); G.add(sign);
     for (const [x, z] of [[-16, -6], [-17, 8], [16, -10], [17, 4], [-13, -14], [12, -14], [-22, 0], [22, -2]]) { const t = E.tree(6 + (x % 3)); t.position.set(x, 0, z); G.add(t); }
     // Nachbarhäuser als Kulisse
     for (const [x, z, w, h, c] of [[-34, -2, 14, 7, '#e7d3b0'], [34, -4, 12, 9, '#c9d8c5'], [0, -30, 22, 8, '#bcd4e6'], [-30, -28, 12, 11, '#e8c5c8'], [30, -28, 14, 6, '#f2ece2']]) {
@@ -117,16 +118,16 @@
     }
     a.base = a.colliders.slice();
     a.inter.push({ x: 0, z: Z0 + D + 1.4, r: 1.8, kind: 'exit', label: '🏙️ Zurück in die Stadt' });
-    a.inter.push({ x: 2.2, z: Z0 + D + 1.2, r: 1.6, kind: 'buildStart', label: '🔨 Haus bauen und einrichten' });
+    if (own) a.inter.push({ x: 2.2, z: Z0 + D + 1.2, r: 1.6, kind: 'buildStart', label: '🔨 Haus bauen und einrichten' });
     a.root = new T.Group(); G.add(a.root);
-    rebuild();
-    a.updates.push(dt => cutaway(dt));
+    rebuild(a);
+    let ct = 0; a.updates.push(dt => { ct -= dt; if (ct <= 0) { ct = 0.12; cutaway(a); } });
     return a;
   }
 
   /** Grundstück aus dem Speicherstand neu zeichnen (nach jeder Änderung) */
-  function rebuild() {
-    const a = A, L = lot(), E = C.E; if (!a) return;
+  function rebuild(a) {
+    a = a || A; if (!a) return; if (a === A) a.L = lot(); const L = a.L, E = C.E;
     while (a.root.children.length) a.root.remove(a.root.children[0]);
     a.colliders = a.base.slice(); a.objs = []; a.wallSegs = []; a.hasRadio = false; a.decor = 0;
     // Böden (instanziert je Belag)
@@ -156,21 +157,21 @@
     }
     for (const v of verts) { const [i, j] = v.split(':').map(Number); const p = E.box(WT + 0.02, WH + 0.02, WT + 0.02, wallMat('#e9e4da')); p.position.set(X0 + i, WH / 2, Z0 + j); a.root.add(p); a.wallSegs.push({ g: p, post: true, x0: X0 + i, z0: Z0 + j, x1: X0 + i, z1: Z0 + j }); }
     // Objekte
-    for (const o of L.objs) place3d(o);
+    for (const o of L.objs) place3d(a, o);
     a.cars = [];
   }
   function bboxY(d) { let y0 = 9, y1 = 0; for (const p of d.parts) { y0 = Math.min(y0, p.p[1] - p.d[1] / 2); y1 = Math.max(y1, p.p[1] + p.d[1] / 2); } return [Math.max(0, y0 - 0.02), Math.min(WH, y1 + 0.02)]; }
-  function supportAt(i, j, skipU) { return lot().objs.find(o => !o.e && o.u !== skipU && (() => { const d = def(o.i); if (!d || d.mount || !d.func || !d.func.some(f => f === 'counter' || f === 'table' || f === 'desk')) return false; const [fw, fd] = fp(d, o.r); return i >= o.x && i < o.x + fw && j >= o.z && j < o.z + fd; })()); }
+  function supportAt(i, j, skipU, L) { return (L || lot()).objs.find(o => !o.e && o.u !== skipU && (() => { const d = def(o.i); if (!d || d.mount || !d.func || !d.func.some(f => f === 'counter' || f === 'table' || f === 'desk')) return false; const [fw, fd] = fp(d, o.r); return i >= o.x && i < o.x + fw && j >= o.z && j < o.z + fd; })()); }
   /** Weltlage eines Objekts */
-  function pose(o, d) {
+  function pose(o, d, L) {
     const ry = o.r * Math.PI / 2;
     if (o.e) { const [t, i, j] = o.e.split(':'); return t === 'h' ? { cx: X0 + +i + d.w / 2, cz: Z0 + +j, ry, y: 0, fw: d.w, fd: 0.2 } : { cx: X0 + +i, cz: Z0 + +j + d.w / 2, ry, y: 0, fw: 0.2, fd: d.w }; }
-    const [fw, fd] = fp(d, o.r), sup = d.mount === 'surface' ? supportAt(o.x, o.z, o.u) : null;
+    const [fw, fd] = fp(d, o.r), sup = d.mount === 'surface' ? supportAt(o.x, o.z, o.u, L) : null;
     return { cx: X0 + o.x + fw / 2, cz: Z0 + o.z + fd / 2, ry, y: sup ? def(sup.i).h : 0, fw, fd };
   }
-  function place3d(o) {
-    const a = A, d = def(o.i); if (!d) return;
-    const p = pose(o, d), m = RW.ObjMesh.build(d, o.a | 0, o.b | 0, true);
+  function place3d(a, o) {
+    const d = def(o.i); if (!d) return;
+    const p = pose(o, d, a.L), m = RW.ObjMesh.build(d, o.a | 0, o.b | 0, true);
     m.position.set(p.cx, p.y, p.cz); m.rotation.y = p.ry; a.root.add(m);
     const rec = Object.assign({ u: o.u, i: o.i, m, def: d }, p); a.objs.push(rec);
     if (d.func && (d.func.includes('stereo') || d.func.includes('jukebox'))) a.hasRadio = true;
@@ -180,13 +181,12 @@
   }
 
   // ---------------------------------------------------------------- Wände wegblenden (Spielen: zwischen Kamera und Figur, Baumodus: halbe Höhe)
-  let cutT = 0;
-  function cutaway(dt) {
-    cutT -= dt; if (cutT > 0 || !A || !A.wallSegs) return; cutT = 0.12;
+  function cutaway(A) {
+    if (!A.wallSegs || C.G.area !== A) return;
     const cam = C.E.camera.position, p = C.G.player && C.G.player.pos; if (!p) return;
     for (const s of A.wallSegs) {
       let low;
-      if (B) low = true;
+      if (B && A === RW.Build.area) low = true;
       else {
         const mx = (s.x0 + s.x1) / 2, mz = (s.z0 + s.z1) / 2;
         // Segment liegt zwischen Kamera und Figur (2D-Abstand zur Sichtlinie) und näher an der Kamera
@@ -194,7 +194,7 @@
         const dx = p.x + vx * t - mx, dz = p.z + vz * t - mz;
         low = t > 0.02 && t < 1.05 && Math.hypot(dx, dz) < 1.6;
       }
-      const sy = low ? (B ? 0.35 : 0.08) : 1;
+      const sy = low ? (B && A === RW.Build.area ? 0.35 : 0.08) : 1;
       if (s.g.scale.y !== sy) s.g.scale.y = sy;
     }
     if (A.objs) for (const o of A.objs) if (o.def.mount === 'wall' || o.def.mount === 'opening') { const seg = o.def.mount === 'opening'; const w = A.wallSegs.find(s => !s.post && Math.hypot((s.x0 + s.x1) / 2 - o.cx, (s.z0 + s.z1) / 2 - o.cz) < (seg ? 0.6 : 0.75)); o.m.visible = !w || w.g.scale.y > 0.5 || (seg && o.def.func && o.def.func.includes('door')); }
@@ -219,6 +219,7 @@
     G.build = null; B = null; G.player.fig.root.visible = true;
     G.player.pos.set(G.player.pos.x, 0, G.player.pos.z); C.collide(A, G.player.pos, 0.35);
     G.cam.pitch = 0.35; G.cam.dist = 6.5; $('buildInfo').hidden = true; C.save(); C.renderCmd();
+    if (RW.Social) RW.Social.publish();
   }
   function update(dt, mx, mz, mag) {
     const G = C.G, p = G.player;
@@ -320,7 +321,7 @@
   }
   function snap() { B.hist.push({ lot: JSON.stringify(lot()), sparks: C.S.sparks }); if (B.hist.length > 40) B.hist.shift(); }
   function spend(n) { if (C.S.sparks < n) { C.toast('Dir fehlen noch ' + (n - C.S.sparks) + ' Funken ✨'); return false; } C.S.sparks -= n; C.hud(); return true; }
-  function changed() { rebuild(); C.save(); }
+  function changed() { rebuild(A); C.save(); B && (B.dirty = true); }
 
   /** Hauptaktion (Aktion/A/E/Klick) */
   function apply() {
@@ -443,6 +444,10 @@
 
   RW.Build = {
     init(ctx) { C = ctx; $('catList').addEventListener('click', onCat); $('catTabs').addEventListener('click', onCat); },
+    async visit(id) {
+      const j = await RW.Online.room(id); if (j.status !== 'ok') { C.toast('🔒 ' + (j.message || 'Raum nicht erreichbar')); return null; }
+      const a = await buildLot({ id: 'room:' + id, lot: j.lot, owner: j.owner, title: j.title }); a.likes = j.likes; a.liked = j.liked; a.station = a.hasRadio && j.fav ? j.fav : null; a.quiet = !a.station; return a;
+    },
     buildLot, start, exit, update, apply, cancel, rotate, undo, cmds, pointer, key, give,
     get active() { return !!B; }, get area() { return A; }
   };
