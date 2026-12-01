@@ -99,7 +99,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) }));
+    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) }));
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -132,6 +132,7 @@
         else if (id === 'arcade') a = await E.buildArcade();
         else if (id === 'home') a = await RW.Build.buildLot();
         else if (id === 'mall') a = await E.buildMall();
+        else if (id === 'esc') a = await RW.Esc.build();
         else if (id === 'pool') a = await E.buildPool();
         else if (id.startsWith('room:')) { a = await RW.Build.visit(id.slice(5)); if (!a) return; }
         if (!id.startsWith('room:')) G.areas[id] = a;
@@ -152,7 +153,7 @@
       G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
       await populate(a);
       setRadio(areaStation(a));
-      RW.Community.onEnter(a); RW.PetLife.onEnter(a); RW.LiveCity.onEnter(a);
+      RW.Community.onEnter(a); RW.PetLife.onEnter(a); RW.LiveCity.onEnter(a); RW.Esc.onEnter(a);
       $('area').textContent = areaName(a);
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
@@ -173,7 +174,7 @@
     a.group.traverse(o => { if (o.isMesh && o.userData.tex) o.userData.tex.dispose(); });
     delete G.areas[id];
   }
-  const areaName = a => a.visit ? '🏠 ' + a.title : a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad' }[a.id] || '';
+  const areaName = a => a.visit ? '🏠 ' + a.title : a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena' }[a.id] || '';
   const areaStation = a => a.station || (a.quiet || a.id === 'home' && !a.hasRadio ? null : S.fav);
 
   // Wo man aus einem Innenraum herauskommt: vor der passenden Tür der Stadt
@@ -291,6 +292,8 @@
       for (let i = 0; i < [2, 4, 6][E.q]; i++) { const l = randLook(500 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = null; await add(l, { x: -9 + i * 3.5, z: -10 + (i % 3) * 3.5, ry: Math.PI / 2, kind: 'swimmer', anim: 'swim', name: D.NAMES[(i + 9) % D.NAMES.length], talk: i + 4, dir: i % 2 ? 1 : -1, y: -1.3 }); }
       for (const [i, lg] of a.loungers.slice(0, [2, 4, 6][E.q]).entries()) { const l = randLook(600 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = { type: 'sunglasses', color: '#111' }; await add(l, { x: lg.x + 1.2, z: lg.z, ry: -Math.PI / 2, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 13) % D.NAMES.length], talk: i + 1, fan: 'yourtime-fm' }); }
       await add({ body: 'm', skin: '#d39a6a', hair: { style: 'buzz', color: '#1d1612' }, top: '#e0503a', topStyle: 'tank', bottom: '#e0503a', bottomStyle: 'shorts', shoes: '#f5f5ff', hat: { type: 'cap', color: '#e0503a' } }, { x: -4, z: 2.6, ry: Math.PI, kind: 'stand', anim: 'idle', name: 'Bademeister Bernd', talk: 0, y: 2 });
+    } else if (a.extraNpcs) {
+      for (const o of a.extraNpcs) await add(o.look || randLook(o.seed), o);
     } else if (a.id === 'studio') {
       for (const h of a.hosts) await add(D.TEAM[h.id].look, { x: h.x, z: h.z, ry: h.ry, kind: 'host', host: h.id, team: h.id, anim: 'idle', name: D.TEAM[h.id].name });
     }
@@ -451,6 +454,7 @@
     if (it.kind === 'bus') return openBus();
     if (it.kind === 'petshop') return RW.PetLife.openShop();
     if (RW.LiveCity.act(it)) return;
+    if (RW.Esc.act(it)) return;
     if (it.kind === 'dive') return dive();
     if (it.kind === 'cafe' && !it.go) return RW.Life.choice(it.label.replace(/^\S+\s/, ''), '', [{ icon: '☕', label: 'Etwas essen und trinken', run: () => { openPanel(null); act2(Object.assign({}, it, { go: 1 })); } }, { icon: '🚽', label: 'Toilette benutzen', run: () => RW.Life.doInt('toilet') }, { icon: '🧼', label: 'Hände waschen', run: () => RW.Life.doInt('washHands') }]);
     if (it.kind === 'cafe') { RW.Life.effect({ hunger: 35, fun: 8, social: 4, energy: 8 }, 'fullbelly'); bubble(G.player, '☕ Mmh, lecker!', 3); emote('cheer'); if (!S.cafeT || Date.now() - S.cafeT > 3600000) { S.cafeT = Date.now(); spark(2, 'Kaffee im Café Funkwelle'); } return; }
@@ -931,7 +935,7 @@
     const [tx, ty] = P(0, -16); g.fillStyle = '#ff2222'; g.beginPath(); g.arc(tx, ty, 6, 0, 7); g.fill();
     if (G.area && G.area.id === 'city') { const [mx, my] = P(G.player.pos.x, G.player.pos.z); g.fillStyle = '#fff'; g.strokeStyle = '#ff3d8b'; g.lineWidth = 3; g.beginPath(); g.arc(mx, my, 8, 0, 7); g.fill(); g.stroke(); }
     const dests = [{ n: '⛲ Platz & Brunnen', x: 0, z: 20, ry: Math.PI }, { n: '📡 Funkturm', x: 0, z: -9, ry: Math.PI }].concat(
-      doors.map(d => ({ n: (d.to === 'club' ? '🎧 ' + D.station(d.station).name : d.to === 'studio' ? '🎙️ AnMaCha City – Studio' : d.to === 'arcade' ? '🕹️ Spielhalle' : d.to === 'mall' ? '🛍️ RicoReWi Mall (Merch, Friseur, Tattoo)' : '🏠 Mein Zuhause'), x: d.x, z: d.z, door: d })),
+      doors.map(d => ({ n: (d.to === 'club' ? '🎧 ' + D.station(d.station).name : d.to === 'studio' ? '🎙️ AnMaCha City – Studio' : d.to === 'arcade' ? '🕹️ Spielhalle' : d.to === 'mall' ? '🛍️ RicoReWi Mall (Merch, Friseur, Tattoo)' : d.to === 'esc' ? '🎤 Douze Points Arena (Song Contest)' : '🏠 Mein Zuhause'), x: d.x, z: d.z, door: d })),
       [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }, { n: '🚌 Bushaltestelle (Freibad)', x: 38.6, z: -18, ry: -Math.PI / 2 }]);
     $('mapList').innerHTML = dests.map((d, i) => `<button type="button" data-i="${i}">${esc(d.n)}</button>`).join('');
     $('mapList').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = dests[+b.dataset.i]; openPanel(null); travel(d); };
@@ -946,7 +950,7 @@
 
   // ---------------------------------------------------------------- Live-Welt (alle Spieler, nur online) – js/online.js
   const ON = RW.Online;
-  const AREA_NAME = id => id.startsWith('room:') ? (ON && id === 'room:' + ON.id ? 'in deinem Raum' : 'in einem Raum') : id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad' }[id] || id;
+  const AREA_NAME = id => id.startsWith('room:') ? (ON && id === 'room:' + ON.id ? 'in deinem Raum' : 'in einem Raum') : id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena' }[id] || id;
   function onlineCtx() {
     return {
       name: () => S.name || '',
@@ -1008,7 +1012,7 @@
   async function gotoArea(id) {
     openPanel(null);
     if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
-    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'home'].includes(id)) return enter(id);
+    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'home', 'esc'].includes(id)) return enter(id);
   }
 
   // ---------------------------------------------------------------- Bewegung und Kamera
@@ -1102,7 +1106,7 @@
     if (!a.sky) dist = Math.min(dist, 4.2);
     if (G.drive) { const car = G.drive; if (Math.abs(car.v) > 2 && !drag.id) { let d = car.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 1.6); } }
     E.camera.position.set(c.cx + ox * dist, Math.max(0.35, c.cy + oy * dist), c.cz + oz * dist);
-    if (!a.sky) E.camera.position.y = Math.min(E.camera.position.y, (a.id.startsWith('club:') ? 7.5 : a.id === 'studio' ? 4.7 : a.id === 'arcade' ? 5.2 : 3.4));
+    if (!a.sky) E.camera.position.y = Math.min(E.camera.position.y, (a.id.startsWith('club:') ? 7.5 : a.id === 'studio' ? 4.7 : a.id === 'arcade' ? 5.2 : a.id === 'esc' ? 19 : 3.4));
     E.camera.lookAt(c.cx, c.cy, c.cz);
   }
 

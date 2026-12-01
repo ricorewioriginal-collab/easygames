@@ -295,6 +295,15 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   </section>
 
   <!-- Pfötchen-Paradies -->
+  <section class="panel" id="pEsc" hidden>
+    <div class="box wide">
+      <h2>🎤 Douze Points Arena <small>ESC-News, Termine &amp; Insights</small></h2>
+      <div class="tabs scroll" id="escTabs"></div>
+      <div id="escBody" class="escBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
   <section class="panel" id="pPetShop" hidden>
     <div class="box wide">
       <h2>🐾 Pfötchen-Paradies <small>Haustiere adoptieren</small></h2>
@@ -477,6 +486,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Miteinander:</b> Stell dich zu einem anderen Spieler und wähle „Aktion“: Herz schenken, abklatschen, anstoßen, zusammen tanzen, Freund merken. Team, Fans, Superfan Fritzi, Journalisten und Gäste aus anderen Spielen sprechen dich an.</li>
         <li><b>Homepage im Spiel:</b> Charts-Tafel und Mach-mit-Säule am Platz, Wunsch-Terminal und Charts in jedem Club, Kiosk mit dem Magazin.</li>
         <li><b>Was es gibt:</b> 13 Sender-Clubs mit Live-Radio, Tanzfläche und Wunsch-Terminal · AnMaCha City mit Andrew &amp; Marco im Podcast-Studio · Spielhalle mit easygames-Automaten · deine Wohnung zum Einrichten · Kiosk mit dem Magazin · RicoReWi Mall mit Merch Store (Senderlogos), Friseur und Tattoo-Studio · Freibad mit Becken, Sprungturm und Rutsche (Bus Linie 24) · Gäste wie Zotik, AERU und die Brainrots.</li>
+        <li><b>Douze Points Arena:</b> Song-Contest-Eventhalle östlich vom Platz – Sender-Pult (RicoReWi Radio, YourTime-FM, AnMaCha24), aktuelle ESC-News, Termine und Insights, tägliches Quiz und Auftritte auf der B-Bühne.</li>
         <li><b>Lebendige Stadt:</b> Alle sechs Minuten ein Ereignis am Platz (Funkenregen, Flashmob, Schatzsuche, Feuerwerk) – das Banner oben kündigt es an. Wetter und Jahreszeit für alle gleich; im Winter „❄️ Schneeball werfen“, im Dezember Weihnachtsmarkt. 20 goldene Schallplatten sind in der Stadt versteckt.</li>
         <li><b>Funken ✨:</b> sammeln, tanzen, Aufgaben – im Shop gibt es Hüte, Tänze, Farben und Möbel.</li>
       </ul>
@@ -514,6 +524,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/community.js"></script>
   <script src="js/petlife.js"></script>
   <script src="js/livecity.js"></script>
+  <script src="js/esc.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>

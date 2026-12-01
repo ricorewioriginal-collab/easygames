@@ -319,3 +319,16 @@ ul.rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-
 #splat.on { animation: splatA 1.6s ease-out forwards; }
 @keyframes splatA { 0% { opacity: 1; transform: scale(.6); } 15% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
 body:has(#eventBar:not([hidden])) #toast { top: calc(128px + var(--sat)); }
+
+/* Douze Points Arena: ESC-News */
+.escBody { max-height: min(56vh, 520px); overflow-y: auto; display: grid; gap: 8px; }
+.escItem { display: block; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 61, 240, .25); color: inherit; text-decoration: none; }
+.escItem:hover, .escItem:focus { background: rgba(255, 61, 240, .14); }
+.escItem b { display: block; font-size: 15px; }
+.escItem span { display: block; font-size: 13px; opacity: .85; margin-top: 3px; }
+.escItem small, .escCard small { display: block; font-size: 11px; opacity: .65; margin-top: 4px; }
+.escCard { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+.escCard ul { margin: 6px 0 0 18px; padding: 0; } .escCard li { margin: 3px 0; } .escCard a { color: #ffd45a; }
+.escCard.ins { display: flex; gap: 10px; align-items: flex-start; } .escCard.ins span { font-size: 24px; } .escCard.ins p { margin: 0; }
+.escCd { font-weight: 700; color: #ffd45a; }
+.escBody a, .escBody .hint a { color: #ffd45a; }

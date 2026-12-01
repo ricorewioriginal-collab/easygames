@@ -293,6 +293,15 @@
     "Überall in der Stadt liegen 20 goldene Schallplatten versteckt. Jede bringt 8 Funken; wer alle findet, bekommt 100 Funken und die Krone.",
     "Tauben auf dem Platz flattern auf, wenn du ihnen zu nahe kommst. Schritte, Stadtrauschen, Vögel und Feuerwerk kannst du in den Einstellungen unter „Umgebungsgeräusche“ ausschalten."
    ]
+  },
+  {
+   "t": "Douze Points Arena – das Song-Contest-Haus",
+   "p": [
+    "Östlich vom Platz, neben dem Podcast-Studio, steht die Douze Points Arena: eine Eventhalle im Song-Contest-Stil von RicoReWi Radio, YourTime-FM und AnMaCha24 – mit großer Bühne, LED-Wand, Laufsteg, B-Bühne, Lichtrig, Tribünen voller Fans und Fahnen aus ganz Europa. Auf der Karte heißt sie „🎤 Douze Points Arena“.",
+    "Am Sender-Pult wählst du, welcher der drei Sender in der Arena läuft. Am Terminal „ESC-News & Insights“ findest du aktuelle Nachrichten aus Song-Contest-Fanblogs, sortiert nach Vorentscheiden, Halbfinale & Finale sowie Acts & Kandidaten, dazu die Termine mit Countdown und viele Hintergrundfakten. Die Schlagzeilen laufen auch als Laufband an den Tribünen.",
+    "Über die Treppen kommst du auf die Bühne. Auf der B-Bühne startest du einen eigenen Auftritt: Die Scheinwerfer folgen dir, es gibt Pyro und Konfetti (einmal am Tag 20 Funken). Alle 75 Sekunden gibt es außerdem einen Show-Moment für alle.",
+    "Am Quiz-Pult warten jeden Tag fünf Fragen rund um den Song Contest – jede richtige Antwort bringt 3 Funken, alle fünf richtig noch 10 extra."
+   ]
   }
  ],
  "ratgeber": [
@@ -391,6 +400,14 @@
     "Beim Funkenregen lohnt es sich, im Kreis um den Brunnen zu laufen – die Funken fallen im Umkreis von etwa zehn Schritten.",
     "Bei der Schatzsuche zeigen goldene Lichtsäulen den Weg; sie sind von weit her zu sehen, nachts besonders gut.",
     "Beim Flashmob reicht ein Tanz-Emote in der Nähe des Brunnens für 15 Sekunden."
+   ]
+  },
+  {
+   "t": "Song-Contest-Fans",
+   "list": [
+    "Die News aktualisieren sich automatisch etwa alle 20 Minuten. Ein Klick öffnet den ganzen Beitrag beim Blog.",
+    "Unter „📅 Termine“ steht der Countdown bis zur nächsten Show.",
+    "Das tägliche Quiz zählt auch für die Tagesaufgabe „ESC-Quiz“."
    ]
   }
  ],
@@ -501,6 +518,10 @@
   {
    "q": "Warum schneit es bei mir und bei meinem Freund gleichzeitig?",
    "a": "Wetter und Stadt-Ereignisse richten sich nach der Uhrzeit und sind für alle Spieler gleich – so erlebt ihr Schnee, Funkenregen und Feuerwerk gemeinsam."
+  },
+  {
+   "q": "Woher kommen die ESC-News in der Arena?",
+   "a": "Der Server sammelt die neuesten Beiträge aus Song-Contest-Fanblogs (z. B. ESC kompakt, Eurovoix, ESCXTRA, wiwibloggs) und ordnet sie nach Vorentscheiden, Shows und Acts. Gezeigt werden nur Überschrift und kurzer Auszug mit Link zum Original."
   }
  ]
 }
