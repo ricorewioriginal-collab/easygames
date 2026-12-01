@@ -268,6 +268,21 @@
     "Stufen steigen mit Fähigkeiten, Aufgaben, Freunden und Likes. Jede Stufe bringt Funken, manche zusätzlich Partyhut (2), Muster (3, 6, 12), Neonfarben (4), Blumenkranz (5), Ninja-Pose (8), Heiligenschein (10), Gold & Silber (15) oder die Krone (20).",
     "Neu im Shop: acht Stoffmuster (Ringel, Längsstreifen, Punkte, Karo, Diagonal, Tarnmuster, Radiowellen, Sterne) mit eigener Musterfarbe für Oberteil und Hose, dazu Partyhut, Cowboyhut, Hasenohren, Blumenkranz, Baskenmütze, Weihnachtsmütze, Teufelshörner und Heiligenschein."
    ]
+  },
+  {
+   "t": "Haustiere",
+   "p": [
+    "Im 🐾 Pfötchen-Paradies in der Mitte der RicoReWi Mall adoptierst du ein Tier: Hund, Katze, Hase, Fuchs, Papagei, Pinguin oder Babydrache – jeweils in mehreren Farben, mit eigenem Namen. Bis zu drei Tiere; eins begleitet dich, die anderen warten zu Hause.",
+    "Dein Tier folgt dir überall hin, der Papagei sitzt auf deiner Schulter, und andere Spieler sehen es. Tanzt du, tanzt es mit; sitzt oder schläfst du, macht es Pause. Im Befehlsmenü (Name des Tiers) wirfst du den Ball, fütterst (3 ✨), streichelst, bürstest (2 ✨) oder lässt es warten.",
+    "Hunger, Spaß und Pflege sinken langsam. Mit jeder Zuwendung wächst die Freundschaft – bei 10, 25 und 50 lernt es Männchen, Rolle und Tanzen. Zu Hause schläft es im Körbchen (Katalog → 🐾 Tiere) und frisst aus dem Napf (Aktion „Napf füllen“)."
+   ]
+  },
+  {
+   "t": "Buch- und Märchenfiguren im RadioFloh!-Club",
+   "p": [
+    "Im Club von RadioFloh!, dem Kinder- und Familienradio, wohnen Figuren aus berühmten alten Kinderbüchern und Märchen: Max und Moritz, der Struwwelpeter, Heidi, Pinocchio (seine Nase wächst, sobald er ins Erzählen kommt), Alice mit der Grinsekatze (die immer wieder verschwindet), Nils Holgersson mit Gänserich Martin, Rotkäppchen mit dem inzwischen friedlichen Wolf, die Bremer Stadtmusikanten, der gestiefelte Kater und der Froschkönig.",
+    "Alle Geschichten sind gemeinfrei – ihre Autorinnen und Autoren sind seit über 70 Jahren tot. Die Figuren sind nach den Original-Büchern gestaltet, nicht nach späteren Filmen oder Zeichentrickserien. Sprich sie an: Sie erzählen von ihrer Geschichte."
+   ]
   }
  ],
  "ratgeber": [
@@ -349,6 +364,14 @@
     "Gruppentänze lohnen sich: je mehr mittanzen, desto mehr Funken am Ende.",
     "Eine offene Crew wächst schneller; für eine feste Clique „nur auf Anfrage“ wählen.",
     "Täglich vorbeischauen: Die Bonus-Serie steigt bis Tag 7."
+   ]
+  },
+  {
+   "t": "Haustiere",
+   "list": [
+    "Ball werfen bringt am meisten Spaß und Freundschaft – einmal pro Minute zählt jede Aktion für die Freundschaft.",
+    "Ein Körbchen und ein Napf zu Hause halten dein Tier zufrieden, auch wenn du nicht ständig fütterst.",
+    "Der Papagei ist ideal für Partys: Er sitzt auf deiner Schulter und tanzt mit."
    ]
   }
  ],
@@ -443,6 +466,10 @@
   {
    "q": "Was passiert, wenn ich eine Party ankündige, aber mein Raum privat ist?",
    "a": "Die Party öffnet deinen Raum automatisch für alle, damit Gäste kommen können. Danach kannst du ihn unter „Mein Raum“ wieder schließen."
+  },
+  {
+   "q": "Warum gibt es keine Figuren aus aktuellen Kinderserien?",
+   "a": "Figuren aus aktuellen Serien sind urheberrechtlich geschützt – auch nachgebaut. Im RadioFloh!-Club stehen deshalb Klassiker, deren Geschichten frei verwendet werden dürfen."
   }
  ]
 }

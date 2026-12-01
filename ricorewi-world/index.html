@@ -117,6 +117,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <button type="button" id="mRooms">🏠 Räume besuchen</button>
         <button type="button" id="mMail">✉️ Post &amp; Freunde</button>
         <button type="button" id="mCrew">🏴 Crew</button>
+        <button type="button" id="mPet">🐾 Haustier</button>
         <button type="button" id="mProfile">👤 Mein Profil</button>
         <button type="button" id="mLife">❤️ Leben &amp; Beruf</button>
         <button type="button" id="mHome">🏠 Nach Hause &amp; Bauen</button>
@@ -284,6 +285,24 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </div>
   </section>
 
+  <!-- Haustier -->
+  <section class="panel side" id="pPet" hidden>
+    <div class="box">
+      <h2>🐾 Mein Haustier</h2>
+      <div id="petBody"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Pfötchen-Paradies -->
+  <section class="panel" id="pPetShop" hidden>
+    <div class="box wide">
+      <h2>🐾 Pfötchen-Paradies <small>Haustiere adoptieren</small></h2>
+      <div id="pshopBody"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
   <!-- Kaufkatalog im Baumodus -->
   <section class="panel" id="pCat" hidden>
     <div class="box wide">
@@ -446,6 +465,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Räume &amp; Freunde:</b> Dein Grundstück ist dein Raum – andere können ihn besuchen (Menü → 🏠 Räume; offen für alle, nur Freunde oder privat). Fremde Räume findest du unter „🔥 Beliebt“ oder „🎉 Jetzt los“ und kannst sie mit ❤️ liken. Tipp einen Spieler an → „👤 Profil“: Freundschaft anfragen, ✉️ Nachricht schreiben, 🎁 Geschenk machen, 📨 einladen oder 🚫 blockieren. Post kommt auch an, wenn du offline warst (✉️ oben).</li>
         <li><b>Tanzen &amp; Feiern:</b> Spieler antippen → „💃 Zum Tanz auffordern“ (Paartanz). Im Befehlsmenü „🎉 Gruppentanz starten“ – alle in der Nähe können 40 Sekunden lang mitmachen. Zusammen tanzen bringt Funken. In „🏠 Räume → Mein Raum“ kündigst du eine Party an (1–3 Std.): Discokugel und Partylicht, ganz oben in der Raumliste, alle bekommen eine Meldung.</li>
         <li><b>Gästebuch &amp; Crew:</b> In Räumen „📖 Gästebuch“ im Befehlsmenü. Menü → 🏴 Crew: eigene Crew gründen (200 ✨) oder beitreten, Crew-Zeichen über dem Kopf, Pinnwand für Mitglieder.</li>
+        <li><b>Haustiere:</b> Im 🐾 Pfötchen-Paradies in der Mall adoptieren (bis zu drei). Dein Tier folgt dir überall hin – auch andere sehen es. Im Befehlsmenü (Name des Tiers): Ball werfen, füttern, streicheln, bürsten, Tricks (ab genug Freundschaft), „Bleib hier“. Zu Hause schläft es im Körbchen und frisst aus dem Napf.</li>
+        <li><b>RadioFloh!-Club:</b> Dort triffst du Figuren aus berühmten alten Kinderbüchern und Märchen – Max &amp; Moritz, Struwwelpeter, Heidi, Pinocchio, Alice und die Grinsekatze, Nils Holgersson, Rotkäppchen, die Bremer Stadtmusikanten und mehr.</li>
         <li><b>Belohnungen:</b> Jeden Tag ein Bonus, der bis Tag 7 steigt; jede neue Stufe bringt Funken und ab und zu neue Hüte, Muster oder Farben. Muster für Oberteil und Hose gibt es im Shop (👕 Muster).</li>
         <li><b>Bauen:</b> Zu Hause „🔨 Bauen“ (Taste B, Controller über das Befehlsmenü). Das Zielfeld liegt in der Bildmitte und wandert mit Stick/WASD; Klick oder Tippen setzt direkt. Katalog (B/Y), Drehen (R/X), Rückgängig (Z), Abreißen/Verkaufen (Entf), Fertig (Esc/B).</li>
         <li><b>Autofahren:</b> An einem bunten Auto am Straßenrand „Aktion“ (E/A/✋) = einsteigen. Das Auto fährt in Stick-Richtung, Umschalt/RT = mehr Gas, nochmal „Aktion“ = aussteigen.</li>
@@ -477,6 +498,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/style.js"></script>
   <script src="js/brainrot-chars.js"></script>
   <script src="js/guests3d.js"></script>
+  <script src="js/pets.js"></script>
   <script src="js/objmesh.js"></script>
   <script src="js/world.js"></script>
   <script src="js/life.js"></script>
@@ -485,6 +507,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/online.js"></script>
   <script src="js/social.js"></script>
   <script src="js/community.js"></script>
+  <script src="js/petlife.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>
