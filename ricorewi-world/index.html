@@ -314,6 +314,15 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </div>
   </section>
 
+  <section class="panel" id="pWeb" hidden>
+    <div class="box wide web">
+      <h2><span id="webTitle">Seite</span> <small>im Spiel geöffnet</small></h2>
+      <div class="webFrame"><iframe id="webFrame" title="Seite im Spiel" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>
+      <p class="hint">Bleibt das Fenster leer, erlaubt diese Seite keine Anzeige in anderen Seiten.</p>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
   <section class="panel" id="pPetShop" hidden>
     <div class="box wide">
       <h2>🐾 Pfötchen-Paradies <small>Haustiere adoptieren</small></h2>
@@ -536,8 +545,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/community.js"></script>
   <script src="js/petlife.js"></script>
   <script src="js/livecity.js"></script>
+  <script src="js/crowd.js"></script>
   <script src="js/esc.js"></script>
   <script src="js/escmuseum.js"></script>
+  <script src="js/snacks.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>

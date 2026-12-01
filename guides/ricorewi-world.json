@@ -300,15 +300,24 @@
     "Östlich vom Platz, neben dem Podcast-Studio, steht die Douze Points Arena: eine Eventhalle im Song-Contest-Stil von RicoReWi Radio, YourTime-FM und AnMaCha24 – mit großer Bühne, LED-Wand, Laufsteg, B-Bühne, Lichtrig, Tribünen voller Fans und Fahnen aus ganz Europa. Auf der Karte heißt sie „🎤 Douze Points Arena“.",
     "Am Sender-Pult wählst du, welcher der drei Sender in der Arena läuft. Am Terminal „ESC-News & Insights“ findest du aktuelle Nachrichten aus Song-Contest-Fanblogs, sortiert nach Vorentscheiden, Halbfinale & Finale sowie Acts & Kandidaten, dazu die Termine mit Countdown und viele Hintergrundfakten. Antippen öffnet den ganzen Beitrag direkt im Spiel (so, wie ihn der Blog in seinem Newsfeed anbietet); auf Wunsch auch die Originalseite im Spiel-Fenster. Die Schlagzeilen laufen auch als Laufband an den Tribünen.",
     "Über die Treppen kommst du auf die Bühne. Auf der B-Bühne startest du einen eigenen Auftritt: Die Scheinwerfer folgen dir, es gibt Pyro und Konfetti (einmal am Tag 20 Funken). Alle 75 Sekunden gibt es außerdem einen Show-Moment für alle.",
-    "Am Quiz-Pult warten jeden Tag fünf Fragen rund um den Song Contest – jede richtige Antwort bringt 3 Funken, alle fünf richtig noch 10 extra."
+    "Am Quiz-Pult warten jeden Tag fünf Fragen rund um den Song Contest – jede richtige Antwort bringt 3 Funken, alle fünf richtig noch 10 extra.",
+    "Auf der Bühne tritt alle 50 Sekunden ein anderes Land auf: eine Fan-Sängerin oder ein Fan-Sänger in den Landesfarben mit Tanzgruppe läuft über den Laufsteg zur B-Bühne, der LED-Boden und die Leucht-Bögen leuchten in den Landesfarben, im Refrain gibt es Pyro und Konfetti. Die Auftritte sind ausgedacht – die echten Auftritte laufen im ESC-Kino nebenan. Am Stand „Fan-Snacks“ gibt es Hotdog, Getränke, Nachos, Eis und Popcorn."
    ]
   },
   {
    "t": "ESC-Museum & Kino",
    "p": [
-    "In der Douze Points Arena führt links hinten eine leuchtende Tür ins ESC-Museum & Kino. Im Kinosaal laufen Videos vom offiziellen YouTube-Kanal „Eurovision Song Contest“ direkt auf der großen Leinwand – du kannst dabei weiter herumlaufen, dich in eine Reihe setzen (🍿 Platz nehmen), Popcorn holen und mit anderen reden. Je weiter du weggehst, desto leiser wird der Ton.",
+    "In der Douze Points Arena führt hinten links eine leuchtende Tür ins ESC-Museum & Kino. Der Kinosaal hat ansteigende Reihen voller Fans aus aller Welt, Plakate der Gastgeberstädte und Fahnen unter dem Sternenhimmel. Videos vom offiziellen YouTube-Kanal „Eurovision Song Contest“ laufen direkt auf der großen Leinwand – du kannst weiter herumlaufen und dich über „🍿 Platz nehmen“ an jeder Reihe auf einen freien Sessel setzen. Je weiter du weggehst, desto leiser wird der Ton.",
+    "An der Snack-Theke kaufst du Popcorn, Nachos, ein Getränk, einen Hotdog oder Eis – du hältst es dann wirklich in der Hand (andere sehen das auch). „Essen“ nimmt einen Bissen, im Sitzen genießt du von allein. Im Kino stellst du den Snack auf die Ablage an der Armlehne und nimmst ihn später wieder.",
     "Am Mediathek-Terminal startest du die neuesten Uploads, die Playlist aller Uploads oder suchst frei nach Interpreten, Songs, Ländern und Shows. Oben zeigt ein Balken, was läuft, mit Quelle, Pause, Weiter, Stopp und „auf YouTube öffnen“. Beim ersten Video fragt das Spiel einmal, ob die Videos von YouTube geladen werden dürfen.",
     "Im Museum hängen alle Ausgaben von 1956 bis 2026 als Tafeln an den Wänden – mit Gastgeberstadt, Siegerland, Interpret und Song. Antippen sucht die Show oder den Siegersong. Dazu gibt es die Länder-Wand (Siege nach Ländern), eine Info-Wand und die Siegerhalle mit dem Kristall-Mikrofon. Im Menü findest du außerdem alle Ausgaben und Länder zum Durchblättern."
+   ]
+  },
+  {
+   "t": "Alles bleibt im Spiel",
+   "p": [
+    "Links zu anderen Seiten öffnen sich in einem Fenster im Spiel, YouTube-Videos laufen im ESC-Kino. Manche Seiten erlauben keine Anzeige in anderen Seiten – dann bleibt das Fenster leer.",
+    "Sitzen, Liegen und Chillen auf Möbeln sind sauber animiert: aufrecht sitzen, zurückgelehnt chillen, im Bett schlafen oder mit den Händen hinter dem Kopf entspannen."
    ]
   }
  ],

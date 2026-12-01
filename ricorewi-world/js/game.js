@@ -37,6 +37,7 @@
 
   function openPanel(id) {
     if (!id) G.panelBack = null; else if (id !== G.panel) G.panelBack = G.panel === 'pMenu' ? 'pMenu' : null;   // aus dem Menü geöffnet → Zurück führt ins Menü
+    if (G.panel === 'pWeb' && id !== 'pWeb') { const wf = $('webFrame'); if (wf) wf.src = 'about:blank'; }
     document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== id; });
     G.panel = id || null; document.documentElement.classList.toggle('panel-open', !!id);
     if (id) { const f = $(id).querySelector('[autofocus], .primary, button:not([disabled])'); if (f && !touch) setTimeout(() => f.focus(), 30); }
@@ -99,7 +100,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx);
+    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -415,6 +416,7 @@
       ...RW.Community.cmds(),
       ...[RW.PetLife.cmd()].filter(Boolean),
       ...RW.LiveCity.cmds(),
+      ...RW.Snacks.cmds(),
       { icon: '☰', label: 'Menü', run: () => openPanel('pMenu') }
     ];
   }
@@ -457,6 +459,7 @@
     if (RW.LiveCity.act(it)) return;
     if (RW.Esc.act(it)) return;
     if (RW.EscMuseum.act(it)) return;
+    if (RW.Snacks.act(it)) return;
     if (it.kind === 'dive') return dive();
     if (it.kind === 'cafe' && !it.go) return RW.Life.choice(it.label.replace(/^\S+\s/, ''), '', [{ icon: '☕', label: 'Etwas essen und trinken', run: () => { openPanel(null); act2(Object.assign({}, it, { go: 1 })); } }, { icon: '🚽', label: 'Toilette benutzen', run: () => RW.Life.doInt('toilet') }, { icon: '🧼', label: 'Hände waschen', run: () => RW.Life.doInt('washHands') }]);
     if (it.kind === 'cafe') { RW.Life.effect({ hunger: 35, fun: 8, social: 4, energy: 8 }, 'fullbelly'); bubble(G.player, '☕ Mmh, lecker!', 3); emote('cheer'); if (!S.cafeT || Date.now() - S.cafeT > 3600000) { S.cafeT = Date.now(); spark(2, 'Kaffee im Café Funkwelle'); } return; }
@@ -589,10 +592,22 @@
     else { const t = ON.remotes[to]; bubble(r, def.icon + ' ' + (t ? t.name : ''), 3); }
   }
   function openChat() { RW.Site.openChat(G.area && G.area.station || ''); }
-  function openLink(url, what) {
-    const w = root.open(url, '_blank', 'noopener');
-    if (!w) toast('Öffne ' + what + ': ' + url, 5000); else toast(what + ' geöffnet');
+  function openLink(url, what) { openWeb(url, what); }
+  /** Spiel-Fenster: fremde Seiten bleiben im Spiel (Bereich über der Welt, Schließen führt zurück) */
+  function openWeb(url, title) {
+    if (!/^https?:\/\//i.test(url || '')) return;
+    const yt = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(url);
+    if (yt && RW.EscMuseum) { openPanel(null); RW.EscMuseum.watch(yt[1], title); return; }
+    $('webTitle').textContent = title || new URL(url).hostname;
+    $('webFrame').src = url; openPanel('pWeb');
   }
+  G.openWeb = openWeb;
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const u = a.getAttribute('href') || ''; if (!/^https?:\/\//i.test(u) || a.hasAttribute('data-ext') || a.closest('#escBody')) return;
+    try { if (new URL(u).origin === location.origin) return; } catch (x) { return; }
+    e.preventDefault(); openWeb(u, a.textContent.trim().slice(0, 60));
+  }, true);
   function launchGame(g) {
     if (G.area && G.area.id === 'arcade') quest('arcade', 1);
     saveNow();
@@ -957,7 +972,7 @@
     return {
       name: () => S.name || '',
       look: () => S.look,
-      player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +(p.pose ? p.poseY : p.y).toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.pose === 'sit' ? 'sit' : p.pose === 'lie' ? 'down' : p.fig.curName || 'idle' }; },
+      player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +(p.pose ? p.poseY : p.y).toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.pose === 'sit' ? 'sit' : p.pose === 'lie' ? 'down' : p.fig.curName || 'idle', h: p.hold || ''  }; },
       onAnim: (r, an) => remoteCar(r, an === 'drive'),
       onEvent: (r, k, v) => { if (k === 'msg') { const t = chatClean(v); if (t) { bubble(r, t, 6); chatLine(r.name, t); } } else if (k === 'say') { bubble(r, D.PHRASES[v | 0] || '…', 4); chatLine(r.name, D.PHRASES[v | 0] || '…'); } else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
       onBox: items => RW.Social.onBox(items),
@@ -1068,7 +1083,7 @@
       if (anim === 'walk') p.fig.speed(0.6 + sp / 3.6 * 0.5);
     } else if (p.emote && !p.emote.loop) { p.emoteT -= dt; if (p.emoteT <= 0) stopEmote(); }
     p.fig.root.position.set(p.pos.x, p.y, p.pos.z); p.fig.root.rotation.y = p.ry;
-    p.fig.update(dt); RW.Life.pose(p);
+    p.fig.update(dt); RW.Life.pose(p); RW.Snacks.tick(dt);
     // Tanzen im Club bringt Funken
     if (a.danceFloor && p.emote && p.emote.loop) {
       const f = a.danceFloor; if (p.pos.x > f.x0 && p.pos.x < f.x1 && p.pos.z > f.z0 && p.pos.z < f.z1) {
