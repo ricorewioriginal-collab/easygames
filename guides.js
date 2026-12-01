@@ -433,6 +433,21 @@ window.EASYGAMES_GUIDES = {
    "Wer im Camp hilft, gewinnt Sympathie; Lästern bringt Unterhaltung, kostet aber Freunde."
   ]
  },
+ "ricorewi-world": {
+  "anleitung": "RicoReWi World ist die begehbare 3D-Welt von RicoReWi Radio – wie Club Cooee. Du gestaltest im Avatar-Studio deine eigene Figur und läufst durch RicoReWi City: Am Platz stehen Brunnen und Funkturm mit der Live-Anzeige „Jetzt läuft“, an der Sender-Meile liegen 13 Clubs – einer für jeden Sender des Netzwerks, mit echtem Live-Radio, DJ, Tanzfläche und Wunsch-Terminal. In AnMaCha City triffst du Andrew und Marco im Podcast-Studio, in der Spielhalle starten Automaten andere easygames, am Kiosk liest du das Magazin und in deiner Wohnung stellst du Möbel auf. Funken sammelst du in der Stadt, beim Tanzen und mit Tagesaufgaben; im Shop gibt es dafür Hüte, Tänze, Farben und Möbel. Unter „🌐 Online & Freunde“ eröffnest du einen Raum, in den Freunde per Link, QR-Code oder Code von überall beitreten.",
+  "steuerung": [
+   "PC: W A S D oder Pfeiltasten laufen, Umschalt rennen, Maus ziehen dreht die Kamera, Mausrad zoomt. E = Aktion, Leertaste springen, Q/Tab wählt im Befehlsmenü, Enter führt aus, 1–6 direkt, M Karte, R Radio, Esc Menü/Zurück.",
+   "Touch: links auf den Bildschirm tippen und ziehen = laufen (ganz ausgelenkt rennen), rechts wischen = Kamera. ✋ Aktion, ⤒ springen, 💃 Emotes und Sätze, ☰ Menü.",
+   "Controller: linker Stick laufen, rechter Stick Kamera, Steuerkreuz ↑↓ Befehl wählen, A ausführen, B zurück, X springen, Y Emotes, RT rennen, LB/RB Kamera drehen, Start Menü, Select Karte.",
+   "TV: Pfeiltasten laufen, OK führt den markierten Befehl aus (in der Nähe von Türen und Leuten ist „Aktion“ schon gewählt), Zurück öffnet das Menü."
+  ],
+  "tipps": [
+   "Auf der Tanzfläche eines Clubs tanzen bringt alle paar Sekunden einen Funken.",
+   "Die Karte (🗺️) bringt dich sofort zu jedem Club, ins Studio, in die Spielhalle oder nach Hause.",
+   "Jeden Tag gibt es 20 Funken Bonus und drei neue Aufgaben.",
+   "Mit der Radio-Box im Shop spielt dein Lieblingssender auch in deiner Wohnung."
+  ]
+ },
  "pride-city": {
   "anleitung": "Pride City ist der Relaunch von Gay Life!: eine queere 3D-Lebenssimulation in Rainbow City. Du gestaltest deine Figur in einer von 13 Pride-Farbwelten, ziehst in die Stadt, triffst Mo, Jules, Nova und viele andere und erlebst fünf Kapitel bis zur großen Pride-Parade: Job und Wahlfamilie, Drag-Show, dein eigener Club Leuchtturm am Hafen, die Suche nach der verschwundenen DJ Nova und ein Ende, das von deinen Entscheidungen abhängt. Außerdem erzählt Leon an der One Love Bar den Roman „Ich bin das Licht“ in zwölf Rückblenden, und im Handy liest du das ganze Buch. Die Stadt lebt: Passant*innen, Polizei, Feuerwehr, Verkehr und Autos, die du selbst fährst. Dazu der Alltag aus Gay Life!: Bedürfnisse, fünf Jobs mit Beförderung, eine begehbare Wohnung zum Schlafen, Duschen und Kochen, ein Handy mit Karte, Zielen, Kontakten, Feed und der Dating-App Rainbow Match (wischen wie bei Tinder), Dates, Wahlfamilie, ein Checkpoint mit Tests, PrEP und U=U-Infos, optional Inhalte ab 18 (nur angedeutet), Tagesziele, Sticker und Tag und Nacht. Alle Figuren sind erwachsen und frei erfunden.",
   "steuerung": [

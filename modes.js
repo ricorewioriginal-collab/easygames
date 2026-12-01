@@ -25,6 +25,7 @@ window.EASYGAMES_MODES = {
   'ricopoly': { online: true, multi: true },
   'partyverse': { online: true, multi: true },
   'pride-city': { online: true },
+  'ricorewi-world': { online: true },
   'riftzone': { online: true },
   'taschi': { online: true },
   'ricolife': { online: true },

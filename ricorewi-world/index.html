@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de" class="panel-open">
+<head>
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../pwa-icons/ricorewi-world-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RicoReWi World"><script>(function(){var ua=navigator.userAgent,fr=false;try{fr=top!==self}catch(e){fr=true}
+if(fr||/RicoReWiApp/.test(ua)||location.hostname==='appassets.local'||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
+var sa=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+if('serviceWorker' in navigator)addEventListener('load',function(){var reloadAfterUpdate=false,offered=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){function offer(w){if(offered||!w)return;offered=true;var d=document.createElement('div'),b=document.createElement('button'),t=document.createElement('span');d.id='egUpdate';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:#102747;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);font:600 14px system-ui,sans-serif';t.textContent='✨ Ein Update ist bereit';b.type='button';b.textContent='Jetzt aktualisieren';b.style.cssText='border:0;border-radius:12px;padding:9px 12px;background:#ff9e28;color:#fff;font:700 14px system-ui,sans-serif;cursor:pointer';b.onclick=function(){reloadAfterUpdate=true;b.disabled=true;b.textContent='Lädt …';w.postMessage({type:'EG_SKIP_WAITING'})};d.append(t,b);document.body.appendChild(d)}function check(){if(r.waiting&&navigator.serviceWorker.controller)offer(r.waiting)}check();r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloadAfterUpdate)location.reload()});document.addEventListener('visibilitychange',function(){if(!document.hidden)try{r.update()}catch(e){}})}).catch(function(){})});
+var dp=null,K='egPwaHide';
+function hid(){try{return Date.now()-(+localStorage.getItem(K)||0)<6048e5}catch(e){return false}}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(sa||hid())return;setTimeout(pill,4000)});
+addEventListener('appinstalled',function(){var p=document.getElementById('egPwa');if(p)p.remove()});
+function pill(){if(!dp||document.getElementById('egPwa'))return;var d=document.createElement('div');d.id='egPwa';
+d.style.cssText='position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;display:flex;gap:2px;align-items:center;background:rgba(10,12,30,.92);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.45)';
+var b=document.createElement('button'),x=document.createElement('button');
+b.textContent='\ud83d\udcf2 Als App installieren';x.textContent='\u2715';x.setAttribute('aria-label','Hinweis schließen');
+b.style.cssText='all:unset;cursor:pointer;padding:9px 6px 9px 14px';x.style.cssText='all:unset;cursor:pointer;padding:9px 13px 9px 8px;opacity:.7';
+b.onclick=function(){d.remove();dp.prompt();dp=null};x.onclick=function(){d.remove();try{localStorage.setItem(K,Date.now())}catch(e){}};
+d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},15000)}})();</script><!--/pwa-->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d1c" />
+  <meta name="description" content="RicoReWi World – die begehbare 3D-Welt von RicoReWi Radio: eigene Figur, 13 Sender-Clubs mit Live-Radio, AnMaCha City mit Podcast-Studio, Spielhalle, eigene Wohnung und Online-Treffen mit Freunden. Für Handy, PC, TV und Controller." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RicoReWi World" />
+  <link rel="icon" href="./card.jpg" />
+  <title>RicoReWi World – die 3D-Welt von RicoReWi Radio</title>
+  <link rel="stylesheet" href="../vendor/fonts/fredoka.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-label="Spielansicht RicoReWi World" tabindex="0"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <!-- Anzeige oben -->
+  <div id="hud">
+    <div class="chip" id="sparkChip" title="Funken"><span>✨</span><b id="sparks">0</b></div>
+    <div class="chip area" id="area">RicoReWi City</div>
+    <button type="button" class="chip net" id="netChip" hidden>🌐</button>
+    <button type="button" class="now" id="now" hidden aria-label="Radio">
+      <img id="nowLogo" alt="" src="assets/logos/ricorewi.jpg"><span><b id="nowSt">RicoReWi Radio</b><small id="nowSong"></small></span><i class="eq" aria-hidden="true"><s></s><s></s><s></s></i>
+    </button>
+  </div>
+
+  <!-- Hinweis bei Ziel in der Nähe -->
+  <button type="button" id="prompt" hidden><kbd class="k-key">E</kbd><kbd class="k-pad">A</kbd><span id="promptTxt"></span></button>
+
+  <!-- Befehlsmenü -->
+  <nav id="cmd" aria-label="Befehle">
+    <div id="cmdTitle">Befehle</div>
+    <div id="cmdList"></div>
+  </nav>
+
+  <!-- Touch-Steuerung -->
+  <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
+  <div id="touchBtns">
+    <button type="button" id="btnMenu" aria-label="Menü">☰</button>
+    <button type="button" id="btnEmote" aria-label="Emotes">💃</button>
+    <button type="button" id="btnJump" aria-label="Springen">⤒</button>
+    <button type="button" id="btnAct" aria-label="Aktion">✋</button>
+  </div>
+
+  <div id="toast" hidden></div>
+  <div id="fade"><span id="fadeTxt"></span></div>
+
+  <!-- Laden + Titel -->
+  <section class="panel title" id="pTitle">
+    <div class="tcard">
+      <div class="logo"><span>RicoReWi</span><b>World</b></div>
+      <p class="tagline">Deine 3D-Welt von RicoReWi Radio – 13 Sender-Clubs, AnMaCha City, Spielhalle und dein eigenes Zuhause.</p>
+      <div id="loading"><div class="bar"><i id="loadBar"></i></div><small id="loadTxt">Wird geladen …</small></div>
+      <div class="start">
+        <label class="field"><span>Dein Name</span><input id="titleName" maxlength="16" placeholder="z. B. Rico" autocomplete="off" /></label>
+        <button type="button" class="primary big" id="btnPlay">▶ Los geht's</button>
+        <button type="button" id="btnTitleAvatar">🧍 Figur gestalten</button>
+        <a class="back" href="../index.html">← Alle Spiele</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menü -->
+  <section class="panel" id="pMenu" hidden>
+    <div class="box">
+      <h2>Menü</h2>
+      <div class="grid">
+        <button type="button" class="primary" id="mResume">▶ Weiterspielen</button>
+        <button type="button" id="mAvatar">🧍 Avatar-Studio</button>
+        <button type="button" id="mShop">🛍️ Shop</button>
+        <button type="button" id="mQuests">🎯 Aufgaben</button>
+        <button type="button" id="mMap">🗺️ Karte</button>
+        <button type="button" id="mRadio">📻 Radio</button>
+        <button type="button" id="mOnline">🌐 Online &amp; Freunde</button>
+        <button type="button" id="mHome">🏠 Nach Hause</button>
+        <button type="button" id="mSettings">⚙️ Einstellungen</button>
+        <button type="button" id="mHelp">❓ Steuerung</button>
+        <button type="button" id="mExit">🚪 Alle Spiele</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avatar-Studio -->
+  <section class="panel side" id="pAvatar" hidden>
+    <div class="box">
+      <h2>Avatar-Studio</h2>
+      <label class="field"><span>Name</span><input id="avName" maxlength="16" autocomplete="off" /></label>
+      <div id="avRows"></div>
+      <div class="actions">
+        <button type="button" id="avTurn">↻ Drehen</button>
+        <button type="button" id="avRandom">🎲 Zufall</button>
+        <button type="button" class="primary" id="avDone">✔ Fertig</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section class="panel" id="pShop" hidden>
+    <div class="box wide">
+      <h2>Shop <small><span id="shopSparks">0</span> ✨</small></h2>
+      <div class="tabs" id="shopTabs">
+        <button type="button" data-tab="hat">🎩 Hüte &amp; Brillen</button>
+        <button type="button" data-tab="style">💃 Tänze &amp; Farben</button>
+        <button type="button" data-tab="furn">🛋️ Wohnung</button>
+      </div>
+      <div class="items" id="shopList"></div>
+      <p class="hint">Funken bekommst du in der Stadt (leuchtende Funken), beim Tanzen im Club, für Aufgaben und jeden Tag als Bonus.</p>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Aufgaben -->
+  <section class="panel" id="pQuests" hidden>
+    <div class="box">
+      <h2>Aufgaben von heute</h2>
+      <div id="questList"></div>
+      <p class="hint" id="questVisited"></p>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Karte -->
+  <section class="panel" id="pMap" hidden>
+    <div class="box wide map">
+      <h2>Karte – wohin?</h2>
+      <canvas id="mapCv" width="540" height="420" aria-hidden="true"></canvas>
+      <div class="dest" id="mapList"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Radio -->
+  <section class="panel" id="pRadio" hidden>
+    <div class="box wide">
+      <h2>📻 Radio</h2>
+      <p class="hint" id="radioHint"></p>
+      <div class="stations" id="radioList"></div>
+      <div class="actions">
+        <label class="vol">🔉 <input type="range" id="radioVol" min="0" max="100" value="70" aria-label="Lautstärke" /></label>
+        <button type="button" id="radioToggle">🔇 Radio aus</button>
+        <button type="button" class="primary" data-close>Schließen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online -->
+  <section class="panel" id="pOnline" hidden>
+    <div class="box">
+      <h2>🌐 Online &amp; Freunde</h2>
+      <div id="onStart">
+        <p>Lade Freunde in deine RicoReWi World ein: Sie treten per Link, QR-Code oder Code von überall bei – auf Handy, PC oder TV. Bis zu 8 Leute.</p>
+        <button type="button" class="primary" id="onHost">➕ Raum eröffnen</button>
+        <div class="join"><input id="onCodeIn" maxlength="4" placeholder="CODE" autocomplete="off" aria-label="Raum-Code" /><button type="button" id="onJoin">Beitreten</button></div>
+        <p class="hint">Zum Schutz aller gibt es keinen freien Chat: Ihr verständigt euch mit festen Sätzen und Emotes.</p>
+      </div>
+      <div id="onRoom" hidden>
+        <div class="room"><div class="qr" id="onQr"></div><div><small>Raum-Code</small><div class="code" id="onCode">····</div><small class="url" id="onUrl"></small></div></div>
+        <ul id="onPeople"></ul>
+        <div class="actions"><button type="button" id="onCopy">🔗 Link teilen</button><button type="button" id="onLeave">Raum verlassen</button></div>
+      </div>
+      <p class="msg" id="onMsg"></p>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Einstellungen -->
+  <section class="panel" id="pSettings" hidden>
+    <div class="box">
+      <h2>⚙️ Einstellungen</h2>
+      <label class="field"><span>Grafik</span>
+        <select id="setQ"><option value="0">Schnell (ältere Geräte)</option><option value="1">Normal</option><option value="2">Hoch (Schatten, mehr Bewohner)</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="setMusic" /> Radio-Musik in der Welt</label>
+      <div id="cloudMount" class="cloud"></div>
+      <div class="actions"><button type="button" id="setReset">Spielstand zurücksetzen</button><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Hilfe -->
+  <section class="panel" id="pHelp" hidden>
+    <div class="box">
+      <h2>❓ So spielst du</h2>
+      <ul class="help">
+        <li><b>Laufen:</b> Handy: links auf den Bildschirm tippen und ziehen · PC: W A S D oder Pfeile, Umschalt = rennen · Controller: linker Stick · TV: Pfeiltasten</li>
+        <li><b>Umsehen:</b> rechts wischen bzw. mit der Maus ziehen, Mausrad = Abstand · Controller: rechter Stick</li>
+        <li><b>Befehlsmenü</b> (unten): wählen mit Q/Tab oder Steuerkreuz ↑↓, ausführen mit Enter oder A · E = direkt „Aktion“</li>
+        <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select</li>
+        <li><b>Was es gibt:</b> 13 Sender-Clubs mit Live-Radio, Tanzfläche und Wunsch-Terminal · AnMaCha City mit Andrew &amp; Marco im Podcast-Studio · Spielhalle mit easygames-Automaten · deine Wohnung zum Einrichten · Kiosk mit dem Magazin.</li>
+        <li><b>Funken ✨:</b> sammeln, tanzen, Aufgaben – im Shop gibt es Hüte, Tänze, Farben und Möbel.</li>
+      </ul>
+      <div class="actions"><button type="button" class="primary" data-close>Alles klar!</button></div>
+    </div>
+  </section>
+
+  <!-- Gespräch -->
+  <section class="panel talk" id="pTalk" hidden>
+    <div class="box">
+      <b class="who" id="talkName"></b>
+      <p id="talkText"></p>
+      <div class="actions" id="talkBtns"></div>
+    </div>
+  </section>
+
+  <noscript>RicoReWi World benötigt JavaScript.</noscript>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="../figuren/figuren.js"></script>
+  <script src="../cloud/fire-peer.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+  <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>
+  <script src="../gamepad.js" data-pad="info hud=l3 menu=.panel:not([hidden])" data-pad-labels="ls=Laufen; rs=Umsehen; dpad=Befehl wählen; a=Befehl ausführen; b=Zurück / Menü; x=Springen; y=Emotes; lb=Kamera links; rb=Kamera rechts; rt=Rennen; start=Menü; select=Karte" defer></script>
+  <script src="../egstat.js" defer></script>
+</body>
+</html>
