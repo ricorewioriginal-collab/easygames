@@ -23,7 +23,54 @@
     E.pmrem = new T.PMREMGenerator(r);
     E.aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
     E.resize();
+    try { FX = fxInit(); } catch (e) { FX = null; }
   };
+  // ---------------------------------------------------------------- Leuchten (Bloom): Leuchtschilder, Lampen, Funken glühen nach
+  // Eigene kleine Nachbearbeitung ohne Zusatzbibliothek: Szene in ein HDR-Ziel, helle Teile herausfiltern, zweimal weichzeichnen,
+  // dann zusammensetzen mit ACES-Filmlook und sRGB. Nur ab mittlerer Qualität und wenn das Gerät Gleitkomma-Ziele kann.
+  let FX = null;
+  function fxInit() {
+    const r = E.renderer, gl2 = r.capabilities.isWebGL2;
+    if (E.q < 1 || (!gl2 && !r.extensions.get('OES_texture_half_float'))) return null;
+    const type = T.HalfFloatType, mk = (w, h) => new T.WebGLRenderTarget(w, h, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false });
+    const scene = gl2 && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter }) : new T.WebGLRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter });
+    if (scene.samples != null) scene.samples = 4;
+    const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(quad);
+    const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    const bright = new T.ShaderMaterial({ uniforms: { t: { value: null }, th: { value: 1.0 } }, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(th, th + 0.6, l), 1.0); }' });
+    const blur = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * 0.227; c += (texture2D(t, vUv + d * 1.385).rgb + texture2D(t, vUv - d * 1.385).rgb) * 0.316; c += (texture2D(t, vUv + d * 3.231).rgb + texture2D(t, vUv - d * 3.231).rgb) * 0.07; gl_FragColor = vec4(c, 1.0); }' });
+    const comp = new T.ShaderMaterial({ uniforms: { t: { value: null }, b1: { value: null }, b2: { value: null }, ex: { value: 1.05 }, k: { value: 0.75 }, vig: { value: 0.22 } }, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: `uniform sampler2D t, b1, b2; uniform float ex, k, vig; varying vec2 vUv;
+        vec3 RRTAndODTFit(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
+        vec3 aces(vec3 c){ const mat3 i = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777); const mat3 o = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602); c *= ex / 0.6; c = i * c; c = RRTAndODTFit(c); c = o * c; return clamp(c, 0.0, 1.0); }
+        vec3 srgb(vec3 c){ return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
+        void main(){ vec3 c = texture2D(t, vUv).rgb + (texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb) * k;
+          c = aces(c); vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; gl_FragColor = vec4(srgb(c), 1.0); }` });
+    return { scene, a1: mk(1, 1), a2: mk(1, 1), b1: mk(1, 1), b2: mk(1, 1), quad, sc, cam, bright, blur, comp, w: 0, h: 0 };
+  }
+  function fxSize() {
+    const r = E.renderer, v = r.getDrawingBufferSize(new T.Vector2()), w = Math.max(1, v.x), h = Math.max(1, v.y);
+    if (FX.w === w && FX.h === h) return; FX.w = w; FX.h = h;
+    FX.scene.setSize(w, h); FX.a1.setSize(w >> 1, h >> 1); FX.a2.setSize(w >> 1, h >> 1); FX.b1.setSize(w >> 2, h >> 2); FX.b2.setSize(w >> 2, h >> 2);
+  }
+  const pass = (m, target) => { FX.quad.material = m; E.renderer.setRenderTarget(target); E.renderer.render(FX.sc, FX.cam); };
+  E.render = function () {
+    const r = E.renderer;
+    if (E.fxOff || !FX) { if (r.toneMapping !== T.ACESFilmicToneMapping) r.toneMapping = T.ACESFilmicToneMapping; r.setRenderTarget(null); r.render(E.scene, E.camera); return; }
+    if (r.toneMapping !== T.NoToneMapping) r.toneMapping = T.NoToneMapping;   // Tonemapping macht der Abschluss-Shader (r128 würde es sonst schon ins HDR-Ziel rechnen)
+    fxSize();
+    r.setRenderTarget(FX.scene); r.render(E.scene, E.camera);   // ohne Tonemapping (Ziel ≠ Bildschirm), linear in HDR
+    FX.bright.uniforms.t.value = FX.scene.texture; FX.bright.uniforms.th.value = E.bloomTh || 0.95; pass(FX.bright, FX.a1);
+    const blurTo = (src, dst, w, h, dx, dy) => { FX.blur.uniforms.t.value = src.texture; FX.blur.uniforms.d.value.set(dx / w, dy / h); pass(FX.blur, dst); };
+    blurTo(FX.a1, FX.a2, FX.w >> 1, FX.h >> 1, 1, 0); blurTo(FX.a2, FX.a1, FX.w >> 1, FX.h >> 1, 0, 1);
+    FX.bright.uniforms.t.value = FX.a1.texture; FX.bright.uniforms.th.value = 0; pass(FX.bright, FX.b1);
+    blurTo(FX.b1, FX.b2, FX.w >> 2, FX.h >> 2, 1.6, 0); blurTo(FX.b2, FX.b1, FX.w >> 2, FX.h >> 2, 0, 1.6);
+    FX.comp.uniforms.t.value = FX.scene.texture; FX.comp.uniforms.b1.value = FX.a1.texture; FX.comp.uniforms.b2.value = FX.b1.texture; FX.comp.uniforms.ex.value = r.toneMappingExposure; FX.comp.uniforms.k.value = E.bloomK == null ? 0.75 : E.bloomK;
+    pass(FX.comp, null);
+  };
+  E.fxReady = () => !!FX;
   E.resize = function () {
     const w = root.innerWidth, h = root.innerHeight;
     E.renderer.setSize(w, h, false); E.camera.aspect = w / h; E.camera.fov = w < h ? 68 : 55; E.camera.updateProjectionMatrix();
@@ -140,6 +187,7 @@
   const lerpC = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
   E.applyDay = function (area, f) {
     const L = area.light; if (!L) return;
+    E.bloomTh = 0.9 + f * 1.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
     const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
     u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5);
     const el = 0.12 + f * 0.9; u.sunDir.value.set(-0.55, el, -0.8).normalize();
