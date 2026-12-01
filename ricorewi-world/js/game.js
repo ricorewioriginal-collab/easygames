@@ -858,7 +858,7 @@
     $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setMusic').checked = S.music; openPanel('pSettings'); });
     $('mHelp').addEventListener('click', () => openPanel('pHelp'));
     $('mHome').addEventListener('click', () => { openPanel(null); travel({ x: -41.3, z: 14, ry: -Math.PI / 2 }); });
-    $('mExit').addEventListener('click', () => { saveNow(); location.href = inBundle() ? '../' : '../index.html'; });
+    $('mExit').addEventListener('click', () => { saveNow(); location.href = '../'; });
     $('mResume').addEventListener('click', () => openPanel(null));
     // Avatar
     $('avRows').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) stepRow(b.dataset.k, +b.dataset.d); });
