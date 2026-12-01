@@ -209,14 +209,15 @@
     p.seated = !!(sl && sl.kind !== 'use');
     const an = ANIM_MAP[i.anim] || 'idle'; p.fig.play(an, { fade: 0.2 });
     p.pose = sl && sl.kind === 'sleep' ? 'lie' : sl && sl.kind === 'sit' ? 'sit' : null; p.poseY = sl ? sl.y : 0;
+    p.poseVar = p.pose === 'lie' ? (i.id === 'sleep' || i.id === 'nap' ? null : 'chill') : ['watchTV', 'listenMusic', 'relax', 'daydream', 'chill'].includes(i.id) ? 'chill' : null;
     C.bubble(p, i.icon + ' ' + i.label, durReal);
     if (p.pose === 'lie' && i.id !== 'bath') document.documentElement.classList.add('sleeping');
     C.renderCmd();
   }
   /** Auf einen festen Platz setzen (z. B. Kinosessel) – Aufstehen wie gewohnt durch Laufen oder Zurück */
-  function seat(x, z, ry, y, label, icon) {
+  function seat(x, z, ry, y, label, icon, extra) {
     const G = C.G, p = G.player; C.openPanel(null); if (G.act) stop();
-    G.act = { int: { id: 'seat', label, icon: icon || '🪑', dur: 1e9 }, o: null, def: null, t: 0, T: 1e9, label, sl: { x, z, ry, y, kind: 'sit' }, extra: {}, from: { x: p.pos.x, z: p.pos.z } };
+    G.act = { int: { id: 'seat', label, icon: icon || '🪑', dur: 1e9 }, o: null, def: null, t: 0, T: 1e9, label, sl: { x, z, ry, y, kind: 'sit' }, extra: extra || {}, from: { x: p.pos.x, z: p.pos.z } };
     p.pos.set(x, 0, z); p.ry = ry; p.seated = true; p.pose = 'sit'; p.poseY = y; p.fig.play('idle', { fade: 0.2 }); C.renderCmd();
   }
   function runAct(dt) {
@@ -243,24 +244,70 @@
   }
   function stop(byUser) {
     const G = C.G, p = G.player, a = G.act; if (!a) return;
-    G.act = null; p.seated = false; p.pose = null; p.poseY = 0;
+    G.act = null; p.seated = false; p.pose = null; p.poseY = 0; p.poseVar = null;
     document.documentElement.classList.remove('sleeping');
     if (a.sl && a.sl.kind !== 'use') { const ox = a.from.x, oz = a.from.z; p.pos.set(ox, 0, oz); }
     p.y = 0; p.fig.play('idle', { fade: 0.2 });
     if (byUser && a.shift) { C.toast('Schicht abgebrochen – kein Lohn'); }
     C.renderCmd();
   }
-  /** Haltung (Sitzen/Liegen) nach der Animation anwenden – wird nach fig.update aufgerufen */
+  /** Haltung (Sitzen/Liegen/Chillen, Snack in der Hand) nach der Animation anwenden – wird nach fig.update aufgerufen.
+   *  Knochen werden in Körper-Richtungen ausgerichtet (unabhängig von den Achsen des Skeletts): vorn = +z, links = +x, oben = +y. */
   const bones = new WeakMap();
+  let _v1, _v2, _v3, _q1, _q2, _q3, _q4;
+  function aim(b, c, dir, k) {
+    if (!b || !c) return;
+    b.getWorldPosition(_v1); c.getWorldPosition(_v2); _v2.sub(_v1); if (_v2.lengthSq() < 1e-8) return; _v2.normalize();
+    _q1.setFromUnitVectors(_v2, dir); if (k != null && k < 1) _q1.slerp(_q4.identity(), 1 - k);
+    b.getWorldQuaternion(_q2); _q2.premultiply(_q1);
+    b.parent.getWorldQuaternion(_q3); b.quaternion.copy(_q3.invert().multiply(_q2)); b.updateMatrixWorld(true);
+  }
   function pose(p) {
-    if (!p.pose) { if (p.fig.root.rotation.x) p.fig.root.rotation.x = 0; return; }
-    let b = bones.get(p.fig);
-    if (!b) { const f = n => p.fig.root.getObjectByName(n); b = { tl: f('thigh_l'), tr: f('thigh_r'), cl: f('calf_l'), cr: f('calf_r'), pe: f('pelvis') }; bones.set(p.fig, b); }
-    const r = p.fig.root; r.rotation.order = 'YXZ';
+    const T = root.THREE, r = p.fig.root, f = p.fig;
+    if (!_v1) { _v1 = new T.Vector3(); _v2 = new T.Vector3(); _v3 = new T.Vector3(); _q1 = new T.Quaternion(); _q2 = new T.Quaternion(); _q3 = new T.Quaternion(); _q4 = new T.Quaternion(); }
+    let b = bones.get(f);
+    if (!b) { const g = n => r.getObjectByName(n); b = {}; for (const n of ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'ball_l', 'ball_r', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r']) b[n] = g(n); bones.set(f, b); }
+    const t = performance.now() / 1000, ph = (p.ph = p.ph || Math.random() * 6);
+    if (!p.pose) { if (r.rotation.x) r.rotation.x = 0; if (p.hold) holdArm(p, b, t, 0.85); return; }
+    r.rotation.order = 'YXZ'; r.updateMatrixWorld(true); r.getWorldQuaternion(_q4); const RQ = _q4.clone();
+    const D = (x, y, z) => new T.Vector3(x, y, z).normalize().applyQuaternion(RQ);
     if (p.pose === 'sit') {
-      r.rotation.x = 0; r.position.y = p.poseY - 0.48;
-      if (b.tl) { b.tl.rotation.x -= 1.45; b.tr.rotation.x -= 1.45; } if (b.cl) { b.cl.rotation.x += 1.45; b.cr.rotation.x += 1.45; }
-    } else { r.rotation.x = -Math.PI / 2; r.position.y = p.poseY + 0.14; const fx = Math.sin(p.ry) * 0.85, fz = Math.cos(p.ry) * 0.85; r.position.x = p.pos.x + fx; r.position.z = p.pos.z + fz; }
+      r.rotation.x = 0; r.position.y = p.poseY; r.updateMatrixWorld(true); RQ.copy(r.getWorldQuaternion(_q4));
+      const lean = p.poseVar === 'chill' ? -0.32 : -0.1, br = Math.sin(t * 1.6 + ph) * 0.012;
+      aim(b.spine_01, b.spine_02, D(0, 1, lean + br)); aim(b.spine_03, b.neck_01, D(0, 1, lean * 0.4));
+      aim(b.neck_01, b.Head, D(Math.sin(t * 0.23 + ph) * 0.12, 1, 0.08));
+      aim(b.thigh_l, b.calf_l, D(0.1, -0.1, 1)); aim(b.thigh_r, b.calf_r, D(-0.1, -0.1, 1));
+      aim(b.calf_l, b.foot_l, D(0.02, -1, 0.15)); aim(b.calf_r, b.foot_r, D(-0.02, -1, 0.15));
+      aim(b.foot_l, b.ball_l, D(0, -0.25, 1)); aim(b.foot_r, b.ball_r, D(0, -0.25, 1));
+      if (p.poseVar === 'chill') { aim(b.upperarm_l, b.lowerarm_l, D(0.75, -0.55, -0.25)); aim(b.lowerarm_l, b.hand_l, D(0.4, -0.5, 0.5)); }
+      else { aim(b.upperarm_l, b.lowerarm_l, D(0.22, -0.85, 0.35)); aim(b.lowerarm_l, b.hand_l, D(-0.05, -0.3, 1)); }
+      if (p.hold) holdArm(p, b, t, 1, D); else if (p.poseVar === 'chill') { aim(b.upperarm_r, b.lowerarm_r, D(-0.75, -0.55, -0.25)); aim(b.lowerarm_r, b.hand_r, D(-0.4, -0.5, 0.5)); }
+      else { aim(b.upperarm_r, b.lowerarm_r, D(-0.22, -0.85, 0.35)); aim(b.lowerarm_r, b.hand_r, D(0.05, -0.3, 1)); }
+      // Becken genau auf die Sitzfläche
+      if (b.pelvis) { b.pelvis.getWorldPosition(_v3); r.position.y += p.poseY + 0.1 - _v3.y; }
+    } else {
+      r.rotation.x = -Math.PI / 2; r.position.y = p.poseY + 0.14; const fx = Math.sin(p.ry) * 0.85, fz = Math.cos(p.ry) * 0.85; r.position.x = p.pos.x + fx; r.position.z = p.pos.z + fz;
+      r.updateMatrixWorld(true); RQ.copy(r.getWorldQuaternion(_q4));
+      const br = Math.sin(t * 1.2 + ph) * 0.015;
+      aim(b.spine_01, b.spine_02, D(0, 1, br)); aim(b.neck_01, b.Head, D(0, 1, 0.22));
+      aim(b.thigh_l, b.calf_l, D(0.06, -1, 0.06)); aim(b.thigh_r, b.calf_r, D(-0.06, -1, 0.06)); aim(b.calf_l, b.foot_l, D(0.04, -1, -0.04)); aim(b.calf_r, b.foot_r, D(-0.04, -1, -0.04));
+      aim(b.foot_l, b.ball_l, D(0.1, -0.2, 1)); aim(b.foot_r, b.ball_r, D(-0.1, -0.2, 1));
+      if (p.poseVar === 'chill') {   // Hände hinter dem Kopf
+        aim(b.upperarm_l, b.lowerarm_l, D(0.8, 0.55, -0.15)); aim(b.lowerarm_l, b.hand_l, D(-0.75, 0.5, -0.3));
+        aim(b.upperarm_r, b.lowerarm_r, D(-0.8, 0.55, -0.15)); aim(b.lowerarm_r, b.hand_r, D(0.75, 0.5, -0.3));
+      } else {
+        aim(b.upperarm_l, b.lowerarm_l, D(0.18, -1, 0.05)); aim(b.lowerarm_l, b.hand_l, D(0.05, -1, 0.35));
+        aim(b.upperarm_r, b.lowerarm_r, D(-0.18, -1, 0.05)); aim(b.lowerarm_r, b.hand_r, D(-0.05, -1, 0.35));
+      }
+    }
+  }
+  /** rechter Arm hält einen Snack; beim Essen (p.eatT) geht die Hand zum Mund */
+  function holdArm(p, b, t, k, D) {
+    const T = root.THREE;
+    if (!D) { p.fig.root.updateMatrixWorld(true); const RQ = p.fig.root.getWorldQuaternion(new T.Quaternion()); D = (x, y, z) => new T.Vector3(x, y, z).normalize().applyQuaternion(RQ); }
+    const e = p.eatT > 0 ? Math.sin(Math.min(1, p.eatT / 0.9) * Math.PI) : 0;
+    aim(b.upperarm_r, b.lowerarm_r, D(-0.25, -0.9 + e * 0.4, 0.3 + e * 0.3), k);
+    aim(b.lowerarm_r, b.hand_r, D(-0.05 - e * 0.3, 0.15 + e * 0.95, 1 - e * 0.55), k);
   }
 
   // ---------------------------------------------------------------- Beruf: Schicht mit Arbeitsereignissen

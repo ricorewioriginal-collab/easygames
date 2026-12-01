@@ -47,7 +47,7 @@
   async function loop() {
     clearTimeout(timer); if (!ctx) return;
     busy = true;
-    const p = ctx.player(), body = { sid: O.sid, name: ctx.name(), area: O.area || 'city', inst: O.inst, x: p.x, y: p.y, z: p.z, r: p.r, an: p.an };
+    const p = ctx.player(), body = { sid: O.sid, name: ctx.name(), area: O.area || 'city', inst: O.inst, x: p.x, y: p.y, z: p.z, r: p.r, an: p.an, h: p.h || '' };
     if (O.lookDirty) body.look = ctx.look();
     if (prev) body.prev = prev;
     if (O.queue.length) body.ev = O.queue[0];
@@ -86,6 +86,7 @@
       if (d.l) { r.look = d.l; r.lv = d.lv; r.needFig = true; O.need.delete(d.id); } else if (d.lv !== r.lv) O.need.add(d.id);
       const last = r.snaps[r.snaps.length - 1];
       if (!last || d.t > last.t) { r.snaps.push({ t: d.t, x: d.p[0], y: d.p[1], z: d.p[2], r: d.p[3] }); if (r.snaps.length > 8) r.snaps.shift(); }
+      r.hold = d.h || '';
       if (d.a !== r.anim) { r.anim = d.a; if (r.fig) { r.fig.play(d.a === 'down' || d.a === 'sit' ? 'idle' : d.a, { fade: 0.2, once: ['jumpStart', 'land', 'yes', 'roll'].includes(d.a) }); if (ctx && ctx.onAnim) ctx.onAnim(r, d.a); } }
       // Ereignisse (Sätze, Chat-Beiträge); beim ersten Sehen nichts nachspielen
       const evs = d.e || []; const top = evs.reduce((m, e) => Math.max(m, e[0]), 0);
@@ -122,6 +123,7 @@
       r.fig.root.visible = !hide; r.fig.root.position.copy(r.pos); r.fig.root.rotation.y = r.ry; r.fig.update(dt);
       if (RW.PetLife) RW.PetLife.remote(r, dt);
       if (RW.Life) { r.pose = r.anim === 'sit' ? 'sit' : r.anim === 'down' ? 'lie' : null; r.poseY = r.pos.y; RW.Life.pose(r); }   // sitzen/liegen auf Möbeln
+      if (RW.Snacks) RW.Snacks.follow(r);
       if (!r.label) { r.label = document.createElement('div'); r.label.className = 'tag'; document.getElementById('labels').appendChild(r.label); }
       const tg = ctx && ctx.tag ? ctx.tag(r) : ''; if (r.label.dataset.t !== r.name + tg) { r.label.dataset.t = r.name + tg; r.label.innerHTML = ''; r.label.append(r.name); if (tg) { const c = document.createElement('small'); c.textContent = tg; r.label.append(c); } } r.label.hidden = hide; if (!hide) place(r.label, r.fig.root, 2.1);
     }

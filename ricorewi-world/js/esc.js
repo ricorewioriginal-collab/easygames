@@ -77,6 +77,7 @@
   function countdown() { const s = nextShow(); if (!s) return null; const ms = s.t - Date.now(); if (ms < 0) return { n: s.n, live: true }; const d = Math.floor(ms / 86400000); return { n: s.n, d, h: Math.floor(ms / 3600000) % 24 }; }
 
   // ---------------------------------------------------------------- Bau der Halle
+  let led_tiles = null, arches = [];
   let A = null, led = null, ticker = null, beams = [], crowd = null, show = { t: 0, slot: -1 }, pyro = [], confetti = null;
   const glowM = (c, k) => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k || 2), toneMapped: false });
   const STAGE = { x0: -14, x1: 14, z0: -28, z1: -17, h: 1.1 }, WALK = { x0: -1.6, x1: 1.6, z0: -17, z1: -5 }, BST = { x: 0, z: -2.5, r: 3.6 };
@@ -88,42 +89,6 @@
     // Treppen links und rechts vorne an der Bühne
     for (const sx of [-12, 12]) if (Math.abs(x - sx) < 1.6 && z >= -17 && z < -14) return h * (-14 - z) / 3;
     return 0;
-  }
-  /** Publikum: echte Figuren (wie die Spieler) in Fan-Outfits mit Fahnen einmal in eine Bildkarten-Textur rendern – je Figur zwei Haltungen */
-  async function bakeCrowd() {
-    const R = E.renderer, nV = [8, 12, 16][E.q], TW = 128, TH = 256, cols = 8, rows = Math.ceil(nV * 2 / cols);
-    const rt = new T.WebGLRenderTarget(TW * cols, TH * rows, { format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter, generateMipmaps: false });
-    const sc = new T.Scene(); sc.add(new T.HemisphereLight('#ffffff', '#5a4a70', 1.15)); const dl = new T.DirectionalLight('#ffffff', 1.1); dl.position.set(1, 3, 4); sc.add(dl);
-    const cam = new T.OrthographicCamera(-0.55, 0.55, 1.1, -1.1, 0.1, 20); cam.position.set(0, 0.97, 5); cam.lookAt(0, 0.97, 0);
-    const fk = Object.keys(FLAGS), tops = ['#ff3d8b', '#22d3ee', '#ffd45a', '#a46cff', '#f5f5ff', '#2fd3a0', '#ff7a3a', '#ff3df0', '#3a6fd8', '#ffffff', '#c0c6d8', '#111'];
-    const hats = [null, { type: 'party', color: '#ffd45a' }, { type: 'crown', color: '#ffd45a' }, { type: 'flowers', color: '#ff3d8b' }, null, { type: 'sunglasses', color: '#111' }, { type: 'band', color: '#ff3df0' }];
-    const prev = { rt: R.getRenderTarget(), tm: R.toneMapping, sz: R.getSize(new T.Vector2()), pr: R.getPixelRatio() };
-    const figs = [];
-    for (let i = 0; i < nV; i++) {
-      const l = C.randLook(1300 + i * 7); l.top = tops[i % tops.length]; l.topStyle = ['tank', 'tee', 'long'][i % 3]; l.hat = hats[i % hats.length]; l.bottom = i % 4 ? l.bottom : '#c0c6d8';
-      try { figs.push(await E.kit.make(l)); } catch (e) { figs.push(null); }
-    }
-    R.toneMapping = T.NoToneMapping; R.setRenderTarget(rt); R.setClearColor(0x000000, 0); R.clear(); rt.scissorTest = true;
-    const v = new T.Vector3(), stickM = new T.MeshStandardMaterial({ color: '#ddd' });
-    figs.forEach((f, i) => {
-      if (!f) return; sc.add(f.root); f.root.position.set(0, 0, 0); f.root.rotation.y = (i % 2 ? 0.25 : -0.25);
-      const anim = ['arms', 'jump', 'yes', 'dance'][i % 4];
-      for (let fr = 0; fr < 2; fr++) {
-        f.play(anim, { fade: 0 }); for (let s2 = 0; s2 < 6; s2++) f.update(fr ? 0.07 : 0.03); f.root.updateMatrixWorld(true);
-        // Fahne in der rechten Hand (jede zweite Figur), sonst Leuchtstab
-        const hand = f.root.getObjectByName('hand_r'), extra = new T.Group();
-        if (hand) { hand.getWorldPosition(v); extra.position.copy(v);
-          if (i % 2 === 0) { const st = new T.Mesh(new T.CylinderGeometry(0.012, 0.012, 0.75, 5), stickM); st.position.y = 0.3; extra.add(st); const fl = new T.Mesh(new T.PlaneGeometry(0.5, 0.33), new T.MeshBasicMaterial({ map: flag(fk[(i * 5) % fk.length]), side: T.DoubleSide })); fl.position.set(0.26, 0.5, 0); fl.rotation.y = 0.2; extra.add(fl); }
-          else { const g2 = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.3, 6), new T.MeshBasicMaterial({ color: ['#ff3df0', '#22d3ee', '#ffd45a'][i % 3] })); g2.position.y = 0.12; extra.add(g2); }
-          sc.add(extra); }
-        const k = i * 2 + fr, x = (k % cols) * TW, y = Math.floor(k / cols) * TH;
-        rt.viewport.set(x, y, TW, TH); rt.scissor.set(x, y, TW, TH); R.setRenderTarget(rt); R.render(sc, cam);
-        sc.remove(extra);
-      }
-      sc.remove(f.root); f.dispose();
-    });
-    rt.scissorTest = false; R.setRenderTarget(prev.rt); R.toneMapping = prev.tm; R.setClearColor(0x000000, 1);
-    return { tex: rt.texture, cols, rows, n: nV };
   }
   async function build() {
     const W = 56, Dp = 64, H = 22;
@@ -145,7 +110,10 @@
     // LED-Bodenplatten auf der Bühne (pulsieren)
     const nT = 14, tiles = new T.InstancedMesh(new T.BoxGeometry(1.9, 0.04, 1.4), new T.MeshBasicMaterial({ toneMapped: false }), nT * 6), m4 = new T.Matrix4(), col = new T.Color();
     for (let i = 0; i < nT * 6; i++) { m4.makeTranslation(-13 + (i % nT) * 2, STAGE.h + 0.02, -26.5 + Math.floor(i / nT) * 1.5 + 0.7); tiles.setMatrixAt(i, m4); tiles.setColorAt(i, col.set('#111')); }
-    G.add(tiles);
+    G.add(tiles); led_tiles = tiles;
+    // große Leucht-Bögen über der Hauptbühne (eigenes Bühnenbild)
+    arches = [];
+    for (let k2 = 0; k2 < 4; k2++) { const am = new T.MeshBasicMaterial({ color: new T.Color('#ff3df0').multiplyScalar(2), toneMapped: false }); const arc = new T.Mesh(new T.TorusGeometry(13 - k2 * 1.6, 0.09, 6, 64, Math.PI), am); arc.position.set(0, STAGE.h, -26.5 + k2 * 2.6); G.add(arc); arches.push({ arc, am, k: k2 }); }
     // Treppen
     for (const sx of [-12, 12]) for (let k = 0; k < 4; k++) { const s = E.box(3.2, STAGE.h * (k + 1) / 4, 0.75, black); s.position.set(sx, STAGE.h * (k + 1) / 8, -14.4 - k * 0.75); G.add(s); }
     // LED-Wand und Seitenbildschirme
@@ -170,7 +138,7 @@
       beams.push({ pivot, m, i, ph: i * 0.7, row: i < 9 ? 0 : i < 15 ? 1 : 2 });
     });
     const keyL = new T.SpotLight('#ffe8ff', 1.8, 60, 0.36, 0.6, 1.2); keyL.position.set(0, 16, -4); keyL.target.position.set(0, 0, -20); G.add(keyL, keyL.target);
-    const keyL2 = new T.SpotLight('#9fe8ff', 1.5, 50, 0.3, 0.6, 1.2); keyL2.position.set(0, 15, 8); keyL2.target.position.set(0, 0, -2); G.add(keyL2, keyL2.target);
+    const keyL2 = new T.SpotLight('#9fe8ff', 0.9, 40, 0.22, 0.7, 1.4); keyL2.position.set(0, 15, 8); keyL2.target.position.set(0, 0, -2); G.add(keyL2, keyL2.target);
     a.keyL = keyL2;
     // Tribünen links und rechts (Stufen), Balkon hinten über dem Eingang
     const seatM = new T.MeshStandardMaterial({ color: '#1d1a2c', roughness: 0.8 });
@@ -204,18 +172,13 @@
     }
     // Stehplätze im Innenraum (hinter dem Laufsteg-Bereich, Gänge frei)
     for (let i = 0; i < [40, 80, 120][E.q]; i++) { const x = (Math.random() - 0.5) * 26, z = -15 + Math.random() * 6; if (Math.abs(x) < 3 || Math.abs(Math.abs(x) - 12) < 2.2) continue; spots.push([x, 0, z, Math.PI]); }
-    // echte Figuren im Song-Contest-Look (Fahnen, Glitzer, Partyhüte) werden einmal als Bildkarten gerendert und hundertfach gezeigt
-    const bake = await bakeCrowd(), n = spots.length;
-    const cardG = new T.PlaneGeometry(0.95, 1.9); cardG.translate(0, 0.95, 0);
-    const tileA = new T.InstancedBufferAttribute(new Float32Array(n), 1); tileA.setUsage(T.DynamicDrawUsage); cardG.setAttribute('tile', tileA);
-    const cardM = new T.MeshBasicMaterial({ map: bake.tex, alphaTest: 0.45, side: T.DoubleSide, color: new T.Color(1.05, 1.05, 1.1) });
-    cardM.onBeforeCompile = sh => { sh.vertexShader = 'attribute float tile;\n' + sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
-      vUv = (uv + vec2(mod(tile, ${bake.cols}.0), floor(tile / ${bake.cols}.0))) / vec2(${bake.cols}.0, ${bake.rows}.0);`); };
-    const bodies = new T.InstancedMesh(cardG, cardM, n); bodies.frustumCulled = false;
-    const lightG = new T.BoxGeometry(0.05, 0.3, 0.05), lights = new T.InstancedMesh(lightG, new T.MeshBasicMaterial({ toneMapped: false }), n);
+    // echte Figuren im Song-Contest-Look (Fahnen, Partyhüte, Leuchtstäbe) – von vorn und hinten, als Bildkarten (RW.Crowd)
+    const bk = await RW.Crowd.bake({ n: [8, 12, 16][E.q], seed: 1300, flag: i => flag(fk[(i * 5) % fk.length]) });
+    const cc = RW.Crowd.cards(bk, spots.map(s2 => ({ x: s2[0], y: s2[1], z: s2[2], ry: s2[3] })), { tint: '#f0eeff' });
+    const n = spots.length, lightG = new T.BoxGeometry(0.05, 0.3, 0.05), lights = new T.InstancedMesh(lightG, new T.MeshBasicMaterial({ toneMapped: false }), n);
     const lc = ['#ff3df0', '#22d3ee', '#ffd45a', '#6cff8a', '#ffffff'];
-    const people = spots.map((p, i) => { lights.setColorAt(i, col.set(lc[(i * 7) % lc.length]).multiplyScalar(2.5)); return { x: p[0], y: p[1], z: p[2], ry: p[3], ph: Math.random() * 6.28, hand: Math.random() < 0.3, v: Math.floor(Math.random() * bake.n) }; });
-    G.add(bodies, lights); crowd = { bodies, lights, people, tileA };
+    const people = spots.map((p2, i) => { lights.setColorAt(i, col.set(lc[(i * 7) % lc.length]).multiplyScalar(2.5)); return { x: p2[0], y: p2[1], z: p2[2], ry: p2[3], ph: cc.people[i].ph, hand: Math.random() < 0.25 }; });
+    G.add(cc.mesh, lights); crowd = { cc, lights, people };
     // Pyro-Säulen vorne an der Bühne, Konfetti von oben
     const sparkTex = E.canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,190,90,.9)'); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
     for (const x of [-13, -8, 8, 13]) {
@@ -245,6 +208,7 @@
     for (let k = 0; k < 2; k++) { const tt = new T.Mesh(new T.CylinderGeometry(0.4, 0.4, 0.05, 24), metal); tt.position.set(0, 1.17, k ? 0.7 : -0.7); dj.add(tt); }
     desk(9, 14, -Math.PI / 2, 'ESC-News & Insights', '#ff3df0', { kind: 'escNews', label: '📰 ESC-News, Termine & Insights' });
     desk(9, 4, -Math.PI / 2, 'ESC-Quiz', '#ffd45a', { kind: 'escQuiz', label: '🧠 ESC-Quiz (5 Fragen am Tag)' });
+    desk(-9, 4, Math.PI / 2, 'Fan-Snacks', '#ff7a3a', { kind: 'snackShop', title: '🌭 Fan-Snacks', kinds: ['hotdog', 'drink', 'nachos', 'icecream', 'popcorn'], label: '🌭 Snacks & Getränke kaufen' });
     a.inter.push({ x: BST.x, z: BST.z, r: 2.2, kind: 'escStage', label: '🎤 Auftritt auf der B-Bühne' });
     // Durchgang zum ESC-Museum & Kino (Südwand links)
     { const door = new T.Mesh(new T.PlaneGeometry(3, 3.4), new T.MeshStandardMaterial({ color: '#15101f', metalness: 0.8, roughness: 0.2, emissive: new T.Color('#ff3df0'), emissiveIntensity: 0.15 })); door.position.set(-21, 1.7, 31.94); door.rotation.y = Math.PI; G.add(door);
@@ -267,6 +231,48 @@
   }
 
   // ---------------------------------------------------------------- LED-Wand und Laufband
+  // ---------------------------------------------------------------- Länder-Auftritte im Wechsel (für alle gleich, alle 50 s ein neues Land)
+  const PERF_LEN = 50000;
+  const LANDNAME = { de: 'Deutschland', fr: 'Frankreich', it: 'Italien', at: 'Österreich', nl: 'Niederlande', bg: 'Bulgarien', se: 'Schweden', fi: 'Finnland', dk: 'Dänemark', ie: 'Irland', be: 'Belgien', lu: 'Luxemburg', ua: 'Ukraine', pl: 'Polen', lt: 'Litauen', ee: 'Estland', es: 'Spanien', hu: 'Ungarn', ro: 'Rumänien', ch: 'Schweiz', is: 'Island', no: 'Norwegen', hr: 'Kroatien', cy: 'Zypern' };
+  const emo = k => String.fromCodePoint(...k.toUpperCase().split('').map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+  const W1 = ['Neon', 'Golden', 'Wild', 'Electric', 'Midnight', 'Crystal', 'Burning', 'Silver', 'Cosmic', 'Sweet', 'Velvet', 'Thunder'], W2 = ['Heart', 'Stars', 'Fire', 'Dreams', 'Lights', 'Love', 'Skies', 'Rhythm', 'Paradise', 'Hearts', 'Waves', 'Diamonds'];
+  const ART = ['LUMA', 'NOVA', 'KIRA', 'ELIO', 'MAJA', 'SOLÈNE', 'TAREK', 'IVY & THE ECHOES', 'BRIGHTSIDE', 'ARIA', 'DAVOR', 'LINNEA', 'MIKKEL', 'ZOÉ', 'THE NORTHERN LIGHTS', 'VELA', 'OSKAR', 'NINA STARR'];
+  const perf = { slot: -1, figs: [], d: null, busy: false };
+  function perfData(slot) { const r = mulberry(slot * 31 + 7), codes = Object.keys(LANDNAME), k = codes[Math.floor(r() * codes.length)];
+    return { k, land: LANDNAME[k], flag: emo(k), artist: ART[Math.floor(r() * ART.length)], song: W1[Math.floor(r() * W1.length)] + ' ' + W2[Math.floor(r() * W2.length)], dancers: 2 + Math.floor(r() * 3), seed: slot }; }
+  function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  async function startPerf(slot) {
+    if (perf.busy) return; perf.busy = true;
+    perf.figs.forEach(f => { f.root.parent && f.root.parent.remove(f.root); f.dispose(); }); perf.figs = [];
+    const d = perfData(slot), fl = FLAGS[d.k] || ['h', '#fff', '#888', '#444'], c1 = fl[1], c2 = fl[2] || fl[1], c3 = fl[3] || c2;
+    perf.d = d; perf.slot = slot;
+    const n = 1 + [Math.min(2, d.dancers), d.dancers, d.dancers + 1][E.q];
+    for (let i = 0; i < n; i++) {
+      const l = C.randLook(5000 + slot * 5 + i); l.top = i ? c2 : c1; l.bottom = i ? c3 : c2; l.topStyle = i ? 'tank' : 'long'; l.hat = i ? null : (slot % 3 === 0 ? { type: 'crown', color: '#ffd45a' } : slot % 3 === 1 ? { type: 'sunglasses', color: '#111' } : null);
+      try { const f = await E.kit.make(l); if (perf.slot !== slot || !A) { f.dispose(); continue; } A.group.add(f.root); f.root.position.set(i ? (i % 2 ? -1 : 1) * (2.4 + Math.floor((i - 1) / 2) * 2.2) : 0, STAGE.h, i ? -23 - Math.floor((i - 1) / 2) * 1.2 : -21); f.play(i ? 'dance' : 'idle'); perf.figs.push(f); } catch (e) { }
+    }
+    perf.busy = false; tickerDraw();
+    if (C.G.area === A) C.toast('🎤 Jetzt auf der Bühne: ' + d.flag + ' ' + d.land + ' – ' + d.artist + ' mit „' + d.song + '“ · Echte Auftritte gibt es im ESC-Kino nebenan 🎬', 5000);
+  }
+  function perfTick(dt, t) {
+    const slot = Math.floor(Date.now() / PERF_LEN);
+    if (slot !== perf.slot && !perf.busy) startPerf(slot);
+    const f0 = perf.figs[0]; if (!f0) return null;
+    const el = (Date.now() - slot * PERF_LEN) / 1000, d = perf.d;
+    // Ablauf: Hauptbühne → über den Laufsteg → B-Bühne (Refrain mit Show-Moment) → zurück → Verbeugung
+    let x = 0, z = -21, an = 'dance';
+    if (el < 8) { an = el < 2 ? 'idle' : 'arms'; }
+    else if (el < 15) { z = -21 + (el - 8) / 7 * 18.5; an = 'walk'; }
+    else if (el < 36) { z = -2.5; an = Math.floor(el / 4) % 2 ? 'dance' : 'arms'; x = Math.sin(el * 0.8) * 1.2; }
+    else if (el < 43) { z = -2.5 - (el - 36) / 7 * 18.5; an = 'walk'; }
+    else { an = el < 47 ? 'arms' : 'yes'; }
+    f0.root.position.set(x, STAGE.h, z); f0.root.rotation.y = an === 'walk' && el >= 36 ? Math.PI : 0;
+    if (f0.curName !== an) f0.play(an, { fade: 0.25 });
+    if (d && !d.showDone && el >= 22 && el < 24) { d.showDone = true; startShow(false); }
+    perf.figs.forEach((f, i) => { if (i) { const want = Math.floor(el / 6 + i) % 3 === 0 ? 'arms' : 'dance'; if (f.curName !== want) f.play(want, { fade: 0.3 }); } f.update(dt); });
+    return f0.root.position;
+  }
+
   function ledDraw(t) {
     const g = led.tex.userData.g, w = 1024, h = 384, hot = show.t > 0;
     const hue = (t * 0.03) % 1;
@@ -276,13 +282,16 @@
     g.fillStyle = 'rgba(255,255,255,.18)';
     for (let x = 0; x < w; x += 16) for (let k = 0; k < 3; k++) { const y = h / 2 + Math.sin(x * 0.012 + t * (1.5 + k * 0.4) + k * 2) * (60 + k * 40); g.fillRect(x, y, 6, 6); }
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    const mode = hot ? 3 : Math.floor(t / 7) % 3;
+    const el = (Date.now() % PERF_LEN) / 1000, pd = perf.d;
+    const mode = hot ? 3 : pd && el > 2 && el < 44 ? (Math.floor(el / 9) % 3 === 2 ? 5 : 4) : Math.floor(t / 7) % 3;
     if (mode === 0) { g.font = E.font(92, 900); g.fillStyle = '#fff'; g.shadowColor = '#ff3df0'; g.shadowBlur = 30; g.fillText('DOUZE POINTS', w / 2, h / 2 - 30); g.shadowBlur = 0; g.font = E.font(34, 700); g.fillText('RicoReWi Radio · YourTime-FM · AnMaCha24', w / 2, h / 2 + 60); }
     else if (mode === 1) { const c = countdown(); g.font = E.font(40, 700); g.fillStyle = '#ffd45a'; g.fillText(NEXT.city + ' ' + NEXT.year, w / 2, 70); g.font = E.font(84, 900); g.fillStyle = '#fff';
       if (c && c.live) g.fillText(c.n + ' – LIVE!', w / 2, h / 2 + 10); else if (c) g.fillText('noch ' + c.d + (c.d === 1 ? ' Tag' : ' Tage'), w / 2, h / 2 + 10); else g.fillText('Bis zum nächsten Mal!', w / 2, h / 2 + 10);
       g.font = E.font(34, 700); g.fillStyle = '#fff'; g.fillText(c ? 'bis zum ' + c.n : 'Neue Termine in den News', w / 2, h - 60); }
-    else { const st = D.station(A.station), nw = C.G.now; if (led.logo) g.drawImage(led.logo, 60, 72, 240, 240); g.textAlign = 'left'; g.font = E.font(30, 700); g.fillStyle = '#ffd45a'; g.fillText('JETZT LÄUFT', 340, 110); g.font = E.font(56, 900); g.fillStyle = '#fff'; g.fillText(st.name, 340, 175);
+    else if (mode === 2) { const st = D.station(A.station), nw = C.G.now; if (led.logo) g.drawImage(led.logo, 60, 72, 240, 240); g.textAlign = 'left'; g.font = E.font(30, 700); g.fillStyle = '#ffd45a'; g.fillText('JETZT LÄUFT', 340, 110); g.font = E.font(56, 900); g.fillStyle = '#fff'; g.fillText(st.name, 340, 175);
       g.font = E.font(34, 600); g.fillText(nw && nw.title ? (nw.artist + ' – ' + nw.title).slice(0, 44) : st.desc, 340, 245); }
+    if (mode === 4 && pd) { const ft = flag(pd.k); g.globalAlpha = 0.85; g.drawImage(ft.userData.c, 40, 60, 330, 220); g.globalAlpha = 1; g.textAlign = 'left'; g.fillStyle = '#ffd45a'; g.font = E.font(34, 800); g.fillText(pd.land.toUpperCase(), 410, 100); g.fillStyle = '#fff'; g.font = E.font(74, 900); g.fillText(pd.artist.slice(0, 18), 410, 185); g.font = E.font(44, 600); g.fillText('„' + pd.song + '“', 410, 255); g.font = E.font(24, 600); g.fillStyle = 'rgba(255,255,255,.8)'; g.fillText('Fan-Auftritt in der Douze Points Arena', 410, 320); }
+    if (mode === 5) { g.font = E.font(64, 900); g.fillStyle = '#fff'; g.fillText('🎬 Echte Auftritte?', w / 2, h / 2 - 50); g.font = E.font(40, 700); g.fillStyle = '#ffd45a'; g.fillText('Ab ins ESC-Kino – Tür hinten links!', w / 2, h / 2 + 30); }
     if (mode === 3) { g.font = E.font(150, 900); g.fillStyle = '#fff'; g.shadowColor = '#ffd45a'; g.shadowBlur = 40; g.fillText('12', w / 2, h / 2 - 20); g.shadowBlur = 0; g.font = E.font(60, 900); g.fillText('POINTS!', w / 2, h / 2 + 100); }
     led.tex.needsUpdate = true;
   }
@@ -291,6 +300,7 @@
     const g = ticker.tex.userData.g, w = 4096, h = 64;
     g.fillStyle = '#05030c'; g.fillRect(0, 0, w, h); g.font = E.font(34, 700); g.textBaseline = 'middle';
     const items = news && news.items && news.items.length ? news.items.slice(0, 12).map(i => (i.f ? i.f + ' ' : '') + i.t.replace(/^[\u{1F1E6}-\u{1F1FF}]{2}\s*/u, '') + '  (' + i.s + ')') : ['Douze Points Arena – das Song-Contest-Haus von RicoReWi Radio, YourTime-FM und AnMaCha24', NEXT.city + ' ' + NEXT.year + ': Halbfinale am 11. und 13. Mai, Finale am 15. Mai'];
+    items.splice(Math.min(3, items.length), 0, '🎬 Alle echten Song-Contest-Auftritte gibt es im ESC-Kino – Tür hinten links in der Arena', ...(perf.d ? ['🎤 Jetzt auf der Bühne: ' + perf.d.flag + ' ' + perf.d.land + ' – ' + perf.d.artist + ' „' + perf.d.song + '“'] : []));
     let x = 20, k = 0;
     while (x < w && k < 40) { const s = items[k % items.length]; g.fillStyle = ['#ffd45a', '#22d3ee', '#ff3df0'][k % 3]; g.fillText('★', x, h / 2); x += 44; g.fillStyle = '#fff'; g.fillText(s, x, h / 2); x += g.measureText(s).width + 50; k++; }
     ticker.tex.needsUpdate = true;
@@ -298,43 +308,44 @@
 
   // ---------------------------------------------------------------- Animation: Licht, Publikum, Show-Momente
   const SHOW_LEN = 75000;
-  let tmpM, tmpQ, tmpV, tmpS, ledT = 0;
+  let tmpM, tmpQ, tmpV, tmpS, ledT = 0, ledT2 = 0, _c = null;
   function tick(dt, t) {
-    if (!tmpM) { tmpM = new T.Matrix4(); tmpQ = new T.Quaternion(); tmpV = new T.Vector3(); tmpS = new T.Vector3(1, 1, 1); }
-    // Show-Moment alle 75 s (für alle gleichzeitig) oder nach eigenem Auftritt
-    const slot = Math.floor(Date.now() / SHOW_LEN);
-    if (slot !== show.slot) { if (show.slot >= 0) startShow(false); show.slot = slot; }
+    if (!tmpM) { _c = new T.Color(); tmpM = new T.Matrix4(); tmpQ = new T.Quaternion(); tmpV = new T.Vector3(); tmpS = new T.Vector3(1, 1, 1); }
+    // Länder-Auftritt (Show-Moment im Refrain) oder eigener Auftritt
+    const pp = perfTick(dt, t);
     if (show.t > 0) show.t -= dt;
     const hot = show.t > 0, beat = t * (hot ? 2.6 : 2.1);
     // Moving Heads
     for (const b of beams) {
       const sp = hot ? 1.8 : 0.6;
-      if (show.me && hot) { const p = C.G.player.pos; const dx = p.x - b.pivot.position.x, dz = p.z - b.pivot.position.z, dy = b.pivot.position.y - 1.2; b.pivot.rotation.set(Math.atan2(dz, dy) * 0.9, 0, -Math.atan2(dx, dy) * 0.9); }
+      const tgt = show.me && hot ? C.G.player.pos : pp && b.row !== 1 && (b.i % 2 === 0) ? pp : null;
+      if (tgt) { const p = tgt; const dx = p.x - b.pivot.position.x, dz = p.z - b.pivot.position.z, dy = b.pivot.position.y - 1.2; b.pivot.rotation.set(Math.atan2(dz, dy) * 0.9, 0, -Math.atan2(dx, dy) * 0.9); }
       else if (b.row === 2) b.pivot.rotation.set(0.25 + Math.sin(t * sp + b.ph) * 0.35, 0, Math.sin(t * sp * 0.8 + b.ph * 2) * 0.5);
       else b.pivot.rotation.set(Math.sin(t * sp + b.ph) * 0.55 - (b.row ? 0 : 0.2), 0, Math.cos(t * sp * 0.7 + b.ph) * 0.6);
       const hue = ((hot ? t * 0.4 : t * 0.05) + b.i * (hot ? 0.11 : 0.02)) % 1; b.m.color.setHSL(hue, 1, 0.55); b.m.opacity = hot ? (Math.sin(beat * Math.PI + b.i) > 0 ? 0.17 : 0.06) : 0.075;
     }
     // Publikum: wippen, bei Show-Momenten springen, Lichter schwenken
-    const P = crowd.people, cam = E.camera.position, TA = crowd.tileA.array;
+    crowd.cc.update(t, hot, beat);
+    const P = crowd.people;
     for (let i = 0; i < P.length; i++) {
-      const p = P[i], ph = p.ph, up = Math.sin(beat * Math.PI + ph), jump = Math.max(0, up) * (hot ? 0.3 : 0.05);
-      // Karte immer zur Kamera drehen (nur um die Hochachse)
-      tmpV.set(p.x, p.y + jump, p.z); tmpQ.setFromAxisAngle(T.Object3D.DefaultUp, Math.atan2(cam.x - p.x, cam.z - p.z)); tmpS.set(1, 1, 1); tmpM.compose(tmpV, tmpQ, tmpS); crowd.bodies.setMatrixAt(i, tmpM);
-      TA[i] = p.v * 2 + ((hot ? up > 0 : Math.sin(t * 1.3 + ph * 3) > 0.2) ? 1 : 0);
-      if (p.hand) { const sw = Math.sin(t * (hot ? 5 : 1.6) + ph) * 0.5; tmpV.set(p.x + Math.cos(p.ry) * 0.25 * Math.cos(sw), p.y + jump + 2.0, p.z - Math.sin(p.ry) * 0.25); tmpQ.setFromAxisAngle(new T.Vector3(Math.sin(p.ry), 0, Math.cos(p.ry)), sw); tmpM.compose(tmpV, tmpQ, tmpS); }
-      else { tmpS.set(0, 0, 0); tmpM.compose(tmpV, tmpQ, tmpS); }
-      crowd.lights.setMatrixAt(i, tmpM);
+      const p = P[i], ph = p.ph, jump = Math.max(0, Math.sin(beat * Math.PI + ph)) * (hot ? 0.3 : 0.05);
+      if (p.hand) { const sw = Math.sin(t * (hot ? 5 : 1.6) + ph) * 0.5; tmpV.set(p.x + Math.cos(p.ry) * 0.25 * Math.cos(sw), p.y + jump + 2.0, p.z - Math.sin(p.ry) * 0.25); tmpQ.setFromAxisAngle(new T.Vector3(Math.sin(p.ry), 0, Math.cos(p.ry)), sw); tmpS.set(1, 1, 1); }
+      else { tmpS.set(0, 0, 0); }
+      tmpM.compose(tmpV, tmpQ, tmpS); crowd.lights.setMatrixAt(i, tmpM);
     }
-    crowd.bodies.instanceMatrix.needsUpdate = crowd.lights.instanceMatrix.needsUpdate = true; crowd.tileA.needsUpdate = true;
-    void cam;
+    crowd.lights.instanceMatrix.needsUpdate = true;
     // Pyro
     for (const f of pyro) { const A2 = f.pts.geometry.attributes.position.array; for (let i = 0; i < f.vel.length; i++) { if (hot && A2[i * 3 + 1] < 0) { A2[i * 3 + 1] = STAGE.h; f.vel[i] = 6 + Math.random() * 5; A2[i * 3] = f.x + (Math.random() - 0.5) * 0.3; } if (A2[i * 3 + 1] >= 0) { A2[i * 3 + 1] += f.vel[i] * dt; f.vel[i] -= 9 * dt; A2[i * 3] += (Math.random() - 0.5) * dt; if (A2[i * 3 + 1] < STAGE.h - 0.1 && f.vel[i] < 0) A2[i * 3 + 1] = -10; } } f.pts.geometry.attributes.position.needsUpdate = true; }
     // Konfetti
     { const A2 = confetti.geometry.attributes.position.array; for (let i = 0; i < A2.length; i += 3) { if (A2[i + 1] > 0) { A2[i + 1] -= dt * (1.2 + (i % 7) * 0.1); A2[i] += Math.sin(t * 2 + i) * dt * 0.5; if (A2[i + 1] <= 0.05) A2[i + 1] = 0.02; } } confetti.geometry.attributes.position.needsUpdate = true; }
+    // LED-Boden und Bögen in den Landesfarben
+    { const fl = perf.d ? FLAGS[perf.d.k] : null, cs = fl ? fl.slice(1) : ['#ff3df0', '#22d3ee', '#ffd45a']; ledT2 -= dt;
+      if (ledT2 <= 0 && led_tiles) { ledT2 = 0.12; const n2 = led_tiles.count; for (let i = 0; i < n2; i++) { const xx = i % 14, zz = Math.floor(i / 14), wv = Math.sin(xx * 0.7 + zz * 0.9 - t * (hot ? 6 : 2.5)); _c.set(cs[(xx + zz + Math.floor(t * 2)) % cs.length]).multiplyScalar(wv > 0.3 ? (hot ? 2.6 : 1.4) : 0.08); led_tiles.setColorAt(i, _c); } led_tiles.instanceColor.needsUpdate = true; }
+      for (const a2 of arches) { a2.am.color.set(cs[(a2.k + Math.floor(t * (hot ? 4 : 1))) % cs.length]).multiplyScalar(hot ? 3 : 1.8); } }
     // LED-Wand (gedrosselt), Laufband, Bodenplatten
     ledT -= dt; if (ledT <= 0) { ledT = 0.1; ledDraw(t); }
     ticker.tex.offset.x = (t * 0.018) % 1;
-    if (A.keyL) A.keyL.intensity = hot ? 1.8 + Math.sin(t * 20) * 0.6 : 1.5;
+    if (A.keyL) A.keyL.intensity = hot ? 1.3 + Math.sin(t * 20) * 0.4 : 0.9;
   }
   function startShow(me) {
     show.t = me ? 20 : 12; show.me = !!me;
@@ -385,7 +396,7 @@
     const doc = new DOMParser().parseFromString('<div>' + (h || '') + '</div>', 'text/html');
     doc.querySelectorAll('script,style,iframe,object,embed,form,svg,link,meta').forEach(n => n.remove());
     doc.querySelectorAll('*').forEach(n => { for (const at of [...n.attributes]) { const k = at.name.toLowerCase(); if (k.startsWith('on') || k === 'style' || k === 'class' || k === 'id' || ((k === 'href' || k === 'src') && !/^https?:\/\//i.test(at.value))) n.removeAttribute(at.name); }
-      if (n.tagName === 'A') { n.target = '_blank'; n.rel = 'noopener nofollow'; } if (n.tagName === 'IMG') { n.loading = 'lazy'; n.referrerPolicy = 'no-referrer'; } });
+      if (n.tagName === 'A') { n.removeAttribute('target'); n.rel = 'nofollow'; } if (n.tagName === 'IMG') { n.loading = 'lazy'; n.referrerPolicy = 'no-referrer'; } });
     return doc.body.firstChild.innerHTML;
   }
   function openArticle(id, u) {
@@ -397,7 +408,7 @@
   function renderArticle() {
     const esc = C.esc, r = reading, i = r.item;
     let h = `<button type="button" class="escBack" data-back="1">← Zurück zu den News</button><article class="escArticle"><h2>${esc(i.t)}</h2><p class="meta">${esc(i.s)}${i.l === 'en' ? ' · englisch' : ''}${i.d ? ' · ' + new Date(i.d * 1000).toLocaleString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr' : ''}</p>`;
-    if (r.frame) h += `<div class="escFrame"><iframe src="${esc(i.u)}" title="${esc(i.t)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div><p class="hint">Bleibt das Fenster leer, erlaubt der Blog keine Anzeige innerhalb anderer Seiten – dann bitte die Leseansicht nutzen.</p>`;
+    if (r.frame) h += `${r.frameUrl ? '<button type="button" class="escBack" data-frame="0">← zurück zum Beitrag</button>' : ''}<div class="escFrame"><iframe src="${esc(r.frameUrl || i.u)}" title="${esc(i.t)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div><p class="hint">Bleibt das Fenster leer, erlaubt der Blog keine Anzeige innerhalb anderer Seiten – dann bitte die Leseansicht nutzen.</p>`;
     else if (r.loading) h += '<p class="hint">Beitrag wird geladen …</p>';
     else h += r.html ? `<div class="escText">${r.html}</div>` : `<p>${esc(i.x || '')}</p><p class="hint">Dieser Blog bietet im Newsfeed nur einen kurzen Auszug an.</p>`;
     h += `</article><div class="escSrc"><span>Quelle: ${esc(i.s)}</span>${r.frame ? '<button type="button" data-frame="0">📖 Leseansicht</button>' : '<button type="button" data-frame="1">🌐 Originalseite im Spiel anzeigen</button>'}</div>`;
@@ -413,7 +424,7 @@
       h += `<div class="escCard"><b>🎤 Song Contest ${NEXT.year} in ${NEXT.city} (${NEXT.country})</b><p>${NEXT.no}. Song Contest in der ${NEXT.venue}.</p><ul>${NEXT.shows.map(([n, dd]) => { const t = new Date(dd); return `<li>${n}: ${t.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${t.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr</li>`; }).join('')}</ul>${c ? `<p class="escCd">${c.live ? '🔴 ' + c.n + ' läuft gerade!' : '⏳ Noch ' + c.d + ' Tage und ' + c.h + ' Stunden bis zum ' + c.n + '.'}</p>` : '<p>Die Shows sind vorbei – die nächsten Termine stehen in den News.</p>'}</div>`;
       h += `<div class="escCard"><b>🇩🇪 Deutschland</b><p>Deutschland gehört zu den „Big Five“ und steht automatisch im Finale. Der deutsche Beitrag wird Anfang ${NEXT.year} in einer Vorentscheid-Show gesucht – Termin und Kandidaten stehen in den Vorentscheid-News.</p></div>`;
       const ve = (news && news.items || []).filter(i => i.c === 'vorentscheid').slice(0, 5);
-      if (ve.length) h += `<div class="escCard"><b>🗳️ Gerade aktuell bei den Vorentscheiden</b><ul>${ve.map(i => `<li><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a> <small>${esc(i.s)}, ${ago(i.d)}</small></li>`).join('')}</ul></div>`;
+      if (ve.length) h += `<div class="escCard"><b>🗳️ Gerade aktuell bei den Vorentscheiden</b>${ve.map(i => `<button type="button" class="escItem" data-art="${esc(i.id || '')}" data-u="${esc(i.u)}"><b>${esc(i.t)}</b><small>${esc(i.s)}, ${ago(i.d)}</small></button>`).join('')}</div>`;
       h += '<p class="hint">Stand der festen Termine: Dezember 2026 (Angaben der Veranstalter).</p>';
     } else if (tab === 'insights') {
       h += INSIGHTS.map(([i, t]) => `<div class="escCard ins"><span>${i}</span><p>${esc(t)}</p></div>`).join('');
@@ -434,7 +445,11 @@
     $('escBody').addEventListener('click', e => {
       const a = e.target.closest('[data-art]'); if (a && a.dataset.art) { openArticle(a.dataset.art, a.dataset.u); return; }
       if (e.target.closest('[data-back]')) { reading = null; render(); return; }
-      const f = e.target.closest('[data-frame]'); if (f && reading) { reading.frame = f.dataset.frame === '1'; render(); }
+      const f = e.target.closest('[data-frame]'); if (f && reading) { reading.frame = f.dataset.frame === '1'; reading.frameUrl = ''; render(); return; }
+      // Links im Beitrag bleiben im Spiel: YouTube-Videos laufen im ESC-Kino, alles andere im Spiel-Fenster
+      const l = e.target.closest('.escText a[href]'); if (l && reading) { e.preventDefault(); const u = l.getAttribute('href'), yt = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u);
+        if (yt) { C.openPanel(null); RW.EscMuseum.watch(yt[1], reading.item.t); return; }
+        reading.frame = true; reading.frameUrl = u; render(); $('escBody').scrollTop = 0; }
     });
   }
 

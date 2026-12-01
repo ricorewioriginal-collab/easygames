@@ -70,6 +70,8 @@
     else { g.fillStyle = c[0]; g.fillRect(x, y, w, h); const cx = x + w * 0.36; if (c[2]) { g.fillStyle = c[1]; g.fillRect(cx - h * 0.14, y, h * 0.28, h); g.fillRect(x, y + h * 0.36, w, h * 0.28); g.fillStyle = c[2]; g.fillRect(cx - h * 0.07, y, h * 0.14, h); g.fillRect(x, y + h * 0.43, w, h * 0.14); } else { g.fillStyle = c[1]; g.fillRect(cx - h * 0.1, y, h * 0.2, h); g.fillRect(x, y + h * 0.4, w, h * 0.2); } }
     g.restore(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   }
+  const _ft = {};
+  function flagTex(k) { return _ft[k] || (_ft[k] = E.canvasTex(96, 64, (g) => drawFlag(g, k, 0, 0, 96, 64))); }
   function fit(g, s, max, px, wgt) { let p = px; g.font = E.font(p, wgt); while (g.measureText(s).width > max && p > 10) { p -= 1; g.font = E.font(p, wgt); } return s; }
 
   // ---------------------------------------------------------------- Kino: Video hinter der Szene, per CSS-3D auf die Leinwand gelegt
@@ -108,7 +110,7 @@
     let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     if (!d) return;
     if (d.event === 'onReady' || d.event === 'initialDelivery') V.ready = true;
-    if (d.event === 'onError') { V.err = true; C.toast('📺 Dieses Video darf nicht eingebettet abgespielt werden – über „auf YouTube öffnen“ geht es trotzdem.', 6000); bar(); }
+    if (d.event === 'onError') { V.err = true; C.toast('📺 Dieses Video gibt der Kanal nicht zum Einbetten frei – bitte ein anderes auswählen.', 6000); bar(); }
     if (d.event === 'infoDelivery' && d.info) {
       if (d.info.playerState != null) { V.paused = d.info.playerState === 2; if (d.info.playerState === 0 && !V.list) C.toast('🎬 Video zu Ende – am Mediathek-Terminal wartet noch mehr.'); bar(); }
       if (d.info.videoData && d.info.videoData.title && V.list) { V.title = d.info.videoData.title; V.id = d.info.videoData.video_id || V.id; bar(); }
@@ -150,9 +152,8 @@
   function bar() {
     const b = $('cinemaBar'); if (!b) return;
     if (!V.on) { b.hidden = true; return; }
-    const url = V.list && !V.id ? 'https://www.youtube.com/playlist?list=' + V.list : 'https://www.youtube.com/watch?v=' + V.id;
     b.hidden = !(C.G.area && C.G.area.id === 'escmuseum');
-    b.innerHTML = `<div><b>${V.paused ? '⏸' : '▶'} ${C.esc(V.title)}</b><small>Quelle: ${C.esc(SOURCE)} · <a href="${url}" target="_blank" rel="noopener">auf YouTube öffnen ↗</a></small></div><span>${V.list ? '<button type="button" data-c="next" aria-label="Nächstes Video">⏭</button>' : ''}<button type="button" data-c="pause" aria-label="Pause oder weiter">${V.paused ? '▶' : '⏸'}</button><button type="button" data-c="stop" aria-label="Stopp">⏹</button></span>`;
+    b.innerHTML = `<div><b>${V.paused ? '⏸' : '▶'} ${C.esc(V.title)}</b><small>Quelle: ${C.esc(SOURCE)}</small></div><span>${V.list ? '<button type="button" data-c="next" aria-label="Nächstes Video">⏭</button>' : ''}<button type="button" data-c="pause" aria-label="Pause oder weiter">${V.paused ? '▶' : '⏸'}</button><button type="button" data-c="stop" aria-label="Stopp">⏹</button></span>`;
   }
 
   // ---------------------------------------------------------------- Bau
@@ -163,7 +164,7 @@
     const wall = new T.MeshStandardMaterial({ color: '#141226', roughness: 0.85, envMapIntensity: 0.15 });
     const a = E.interior('escmuseum', W, Dp, H, { floor, wall, hemiI: 0.3, hemiS: '#8a7ab8', hemiG: '#1a1024', ceil: '#07060d', quiet: true });
     A = a; const G = a.group; a.bg = '#05040a'; a.quiet = true; a.fog = [40, 120];
-    const ex = a.inter.find(i => i.kind === 'exit'); if (ex) { ex.kind = 'escBack'; ex.label = 'Zurück in die Douze Points Arena'; }
+    a.fog = [40, 120]; const ex = a.inter.find(i => i.kind === 'exit'); if (ex) { ex.kind = 'escBack'; ex.label = 'Zurück in die Douze Points Arena'; }
     const glowM = (c, k) => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k || 2), toneMapped: false });
     const metal = new T.MeshStandardMaterial({ color: '#202232', metalness: 0.8, roughness: 0.3 });
     // Kino: Teppich, Leinwand mit Leuchtrahmen, Vorhänge, Sitzreihen
@@ -186,28 +187,70 @@
     V.light = new T.PointLight('#c8b8ff', 1.1, 26, 1.6); V.light.position.set(0, 6, -26); G.add(V.light);
     const src = E.canvasTex(1024, 64, (g, w, h) => { g.fillStyle = '#0a0812'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = E.font(28, 600); g.fillText('Quelle der Videos: ' + SOURCE, w / 2, h / 2); });
     const srcP = new T.Mesh(new T.PlaneGeometry(9, 0.56), new T.MeshBasicMaterial({ map: src, toneMapped: false })); srcP.position.set(0, 1.05, SCR.z + 0.05); G.add(srcP);
-    // Sitzreihen (instanziert), Gänge in der Mitte und außen
-    const seatM = new T.MeshStandardMaterial({ color: '#8a0e26', roughness: 0.85, envMapIntensity: 0.3 }), rows = [], perSide = 11;
-    const seatG = new T.BoxGeometry(0.72, 0.45, 0.62); seatG.translate(0, 0.42, 0); const backG = new T.BoxGeometry(0.72, 0.75, 0.14); backG.translate(0, 0.95, 0.3);
-    const nS = 6 * perSide * 2, seats = new T.InstancedMesh(seatG, seatM, nS), backs = new T.InstancedMesh(backG, seatM, nS), m4 = new T.Matrix4();
-    let k = 0;
-    for (let r = 0; r < 6; r++) { const z = -21 + r * 2.3; rows.push(z); for (const sx of [-1, 1]) { for (let i = 0; i < perSide; i++) { m4.makeTranslation(sx * (1.9 + i * 0.86), r * 0.0, z); seats.setMatrixAt(k, m4); backs.setMatrixAt(k, m4); k++; } a.colliders.push(E.rect(sx * (1.9 + (perSide - 1) * 0.43), z + 0.15, perSide * 0.86, 0.9)); }
-      a.inter.push({ x: 0, z: z + 0.2, r: 1.15, kind: 'cinemaSeat', row: r, label: '🍿 Platz nehmen (Reihe ' + (r + 1) + ')' }); }
-    seats.castShadow = backs.castShadow = false; G.add(seats, backs); a.rows = rows;
-    // Sternenhimmel unter der Decke
-    { const n = 260, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 34; pos[i * 3 + 1] = 11.6; pos[i * 3 + 2] = -31 + Math.random() * 62; }
+    // Kinosaal mit ansteigenden Reihen (Stadion-Bestuhlung), oben eine Galerie, Treppe hinunter ins Museum
+    const ROWS = 7, RZ0 = -21.5, RDZ = 1.9, RH = 0.3, rows = [], perSide = 13, SX0 = 1.7, SDX = 0.86;
+    for (let r = 0; r < ROWS; r++) rows.push({ z: RZ0 + r * RDZ, h: r * RH });
+    const topH = (ROWS - 1) * RH, landZ1 = -5, stairZ1 = -2;
+    a.groundAt = (x, z) => {
+      if (Math.abs(x) > 17.5) return 0;
+      if (z < RZ0 - RDZ / 2 || z >= stairZ1) return 0;
+      if (z >= landZ1) return topH * (stairZ1 - z) / (stairZ1 - landZ1);
+      const r = Math.max(0, Math.min(ROWS - 1, Math.round((z - RZ0) / RDZ)));
+      return z > rows[ROWS - 1].z + RDZ / 2 ? topH : rows[r].h;
+    };
+    const stepM = new T.MeshStandardMaterial({ color: '#1d0a18', roughness: 0.9, envMapIntensity: 0.15 });
+    for (let r = 1; r < ROWS; r++) { const b = E.box(35.4, rows[r].h, RDZ, stepM); b.position.set(0, rows[r].h / 2, rows[r].z); G.add(b); }
+    { const top = rows[ROWS - 1]; const lz0 = top.z + RDZ / 2, b = E.box(35.4, topH, landZ1 - lz0, stepM); b.position.set(0, topH / 2, (lz0 + landZ1) / 2); G.add(b); }
+    for (let k = 0; k < 6; k++) { const h2 = topH * (6 - k) / 6, z = landZ1 + k * 0.5 + 0.25, b = E.box(35.4, h2, 0.5, stepM); b.position.set(0, h2 / 2, z); G.add(b);
+      const st = E.box(35.4, 0.03, 0.04, glowM(k % 2 ? '#22d3ee' : '#ff3df0', 1.6)); st.castShadow = false; st.position.set(0, h2 + 0.01, z - 0.24); G.add(st); }
+    for (let r = 1; r < ROWS; r++) for (const x of [-15.4, 0, 15.4]) { const st = E.box(1.6, 0.03, 0.04, glowM('#ffd45a', 1.8)); st.castShadow = false; st.position.set(x, rows[r].h + 0.01, rows[r].z - RDZ / 2 + 0.02); G.add(st); }
+    // Sessel mit Armlehnen und Becherhaltern
+    const seatM = new T.MeshStandardMaterial({ color: '#8a0e26', roughness: 0.85, envMapIntensity: 0.3 });
+    const seatG = new T.BoxGeometry(0.7, 0.45, 0.62); seatG.translate(0, 0.25, 0); const backG = new T.BoxGeometry(0.72, 0.85, 0.14); backG.translate(0, 0.85, 0.33);
+    const armG = new T.BoxGeometry(0.12, 0.08, 0.6); armG.translate(0, 0.66, 0); const cupG = new T.CylinderGeometry(0.05, 0.05, 0.03, 10); cupG.translate(0, 0.71, -0.2);
+    const nS = ROWS * perSide * 2, seats = new T.InstancedMesh(seatG, seatM, nS), backs = new T.InstancedMesh(backG, seatM, nS);
+    const arms = new T.InstancedMesh(armG, metal, ROWS * (perSide + 1) * 2), cups = new T.InstancedMesh(cupG, glowM('#22d3ee', 1.2), ROWS * (perSide + 1) * 2), m4 = new T.Matrix4();
+    const seatList = []; let k = 0, ka = 0;
+    rows.forEach((row, r) => {
+      for (const sx of [-1, 1]) {
+        for (let i = 0; i < perSide; i++) { const x = sx * (SX0 + i * SDX); m4.makeTranslation(x, row.h, row.z); seats.setMatrixAt(k, m4); backs.setMatrixAt(k, m4); k++; seatList.push({ x, z: row.z, y: row.h, r, shelf: { x: x + 0.43, y: row.h + 0.72, z: row.z - 0.2 }, busy: false }); }
+        for (let i = 0; i <= perSide; i++) { const x = sx * (SX0 - SDX / 2 + i * SDX); m4.makeTranslation(x, row.h, row.z); arms.setMatrixAt(ka, m4); cups.setMatrixAt(ka, m4); ka++; }
+        a.colliders.push(E.rect(sx * (SX0 + (perSide - 1) * SDX / 2), row.z + 0.1, perSide * SDX, 0.85));
+      }
+      for (const x of [0, -14.6, 14.6]) a.inter.push({ x, z: row.z, r: 1.1, kind: 'cinemaSeat', row: r, label: '🍿 Platz nehmen (Reihe ' + (r + 1) + ')' });
+    });
+    seats.castShadow = backs.castShadow = arms.castShadow = false; G.add(seats, backs, arms, cups); a.rows = rows.map(x => x.z); a.seatList = seatList;
+    // Fans aus aller Welt auf den Plätzen (sitzend, mit Popcorn & Getränk; von vorn und hinten)
+    const fanSeats = seatList.filter((s2, i) => (i * 7919) % 100 < 58);
+    fanSeats.forEach(s2 => { s2.busy = true; });
+    const bk = await RW.Crowd.bake({ n: [6, 10, 14][E.q], sit: true, seed: 2100 });
+    V.fans = RW.Crowd.cards(bk, fanSeats.map(s2 => ({ x: s2.x, y: s2.y, z: s2.z, ry: Math.PI })), { sit: true, tint: '#d8d0e8' }); G.add(V.fans.mesh);
+    // Sternenhimmel, Fahnen-Girlanden unter der Decke, Wandplakate der Gastgeberstädte
+    { const n = 320, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 34; pos[i * 3 + 1] = 11.6; pos[i * 3 + 2] = -31 + Math.random() * 62; }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); const st = new T.Points(g, new T.PointsMaterial({ size: 0.06, color: new T.Color(2, 2, 2.4), toneMapped: false })); G.add(st); }
-    // Popcorn-Stand
-    { const g = new T.Group(); g.position.set(-14.5, 0, -4); G.add(g); const b = E.box(2.4, 1.1, 1, new T.MeshStandardMaterial({ color: '#c8102e', roughness: 0.6 })); b.position.y = 0.55; g.add(b);
-      const glass = new T.Mesh(new T.BoxGeometry(1.2, 0.9, 0.8), new T.MeshStandardMaterial({ color: '#fff6c8', transparent: true, opacity: 0.45, roughness: 0.1 })); glass.position.set(0, 1.55, 0); g.add(glass);
-      const sign = E.neonSign('Popcorn', '#ffd45a', null, 2, 0.5); sign.position.set(0, 2.5, 0.1); g.add(sign);
-      a.colliders.push(E.rect(-14.5, -4, 2.6, 1.4)); a.inter.push({ x: -14.5, z: -2.6, r: 1.5, kind: 'popcorn', label: '🍿 Popcorn (2 ✨)' }); }
-    // Mediathek-Terminals
-    const desk = (x, z, ry) => { const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; G.add(g);
+    { const codes = Object.keys(LAND); for (let line = 0; line < 4; line++) { const z = -26 + line * 5.5; for (let i = 0; i < 22; i++) { const t2 = i / 21, f = new T.Mesh(new T.PlaneGeometry(0.9, 0.6), new T.MeshBasicMaterial({ map: flagTex(codes[(i + line * 5) % codes.length]), side: T.DoubleSide })); f.position.set(-16 + t2 * 32, 10.9 - Math.sin(t2 * Math.PI) * 0.9, z); G.add(f); } } }
+    const POST = [[1956, 'Lugano', 'ch'], [1974, 'Brighton', 'gb'], [1994, 'Dublin', 'ie'], [2014, 'Kopenhagen', 'dk'], [2016, 'Stockholm', 'se'], [2018, 'Lissabon', 'pt'], [2022, 'Turin', 'it'], [2023, 'Liverpool', 'gb'], [2024, 'Malmö', 'se'], [2025, 'Basel', 'ch'], [2026, 'Wien', 'at'], [2027, 'Burgas', 'bg']];
+    POST.forEach(([y, city, cc2], i) => {
+      const tex = E.canvasTex(256, 384, (g) => { const gr = g.createLinearGradient(0, 0, 256, 384); gr.addColorStop(0, ['#ff3df0', '#22d3ee', '#ffd45a', '#a46cff'][i % 4]); gr.addColorStop(1, '#14061f'); g.fillStyle = gr; g.fillRect(0, 0, 256, 384);
+        g.fillStyle = 'rgba(255,255,255,.15)'; for (let s3 = 0; s3 < 30; s3++) { g.beginPath(); g.arc((s3 * 73) % 256, (s3 * 131) % 384, 2 + (s3 % 4), 0, 7); g.fill(); }
+        drawFlag(g, cc2, 78, 60, 100, 64); g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = E.font(72, 900); g.fillText(String(y), 128, 220); fit(g, city, 230, 40, 800); g.fillText(city, 128, 275); g.font = E.font(18, 600); g.fillText(y === 2027 ? 'NÄCHSTER HALT' : 'SONG CONTEST', 128, 330); });
+      const sx = i < 6 ? -1 : 1, j2 = i % 6, pl = new T.Mesh(new T.PlaneGeometry(1.8, 2.7), new T.MeshBasicMaterial({ map: tex, toneMapped: false, color: new T.Color(0.9, 0.9, 0.9) }));
+      const z = -27 + j2 * 3.6; pl.position.set(sx * 17.9, 5.2, z); pl.rotation.y = -sx * Math.PI / 2; G.add(pl);
+      const fr = E.box(0.06, 2.9, 2.0, glowM('#ffd45a', 1.3)); fr.castShadow = false; fr.position.set(sx * 17.95, 5.2, z); G.add(fr);
+    });
+    { const sign = E.neonSign('DOUZE POINTS KINO', '#ff3df0', null, 7, 0.9); sign.position.set(0, 11.3, SCR.z + 0.15); G.add(sign); }
+    // Snack-Theke und Mediathek-Terminals am Übergang zum Museum
+    { const g = new T.Group(); g.position.set(-14, 0, 1); G.add(g); const b = E.box(3, 1.1, 1.1, new T.MeshStandardMaterial({ color: '#c8102e', roughness: 0.6 })); b.position.y = 0.55; g.add(b);
+      const glass = new T.Mesh(new T.BoxGeometry(1.2, 0.9, 0.8), new T.MeshStandardMaterial({ color: '#fff6c8', transparent: true, opacity: 0.45, roughness: 0.1 })); glass.position.set(-0.6, 1.55, 0); g.add(glass);
+      const pop = RW.Snacks.model('popcorn'); pop.scale.setScalar(2.2); pop.position.set(-0.6, 1.1, 0); g.add(pop);
+      for (const [kd, x] of [['nachos', 0.4], ['drink', 0.9], ['hotdog', 0.6]]) { const m = RW.Snacks.model(kd); m.scale.setScalar(1.6); m.position.set(x, 1.12, kd === 'hotdog' ? -0.3 : 0.2); g.add(m); }
+      const sign = E.neonSign('Snacks & Drinks', '#ffd45a', null, 3, 0.6); sign.position.set(0, 2.6, 0.1); g.add(sign);
+      a.colliders.push(E.rect(-14, 1, 3.2, 1.4)); a.inter.push({ x: -14, z: 2.4, r: 1.6, kind: 'snackShop', title: '🍿 Kino-Snacks', kinds: ['popcorn', 'nachos', 'drink', 'hotdog', 'icecream'], label: '🍿 Snacks & Getränke kaufen' }); }
+    const desk = (x, z, ry) => { const g = new T.Group(); g.position.set(x, a.groundAt(x, z), z); g.rotation.y = ry; G.add(g);
       const b = E.box(1.4, 1.05, 0.7, metal); b.position.y = 0.52; g.add(b); const sc = E.box(1.3, 0.8, 0.06, glowM('#22d3ee', 1.3)); sc.position.set(0, 1.5, -0.1); sc.rotation.x = -0.25; g.add(sc);
       const s = E.neonSign('Mediathek', '#22d3ee', null, 2, 0.45); s.position.set(0, 2.3, 0); g.add(s);
       a.colliders.push(E.rect(x, z, 1.5, 1.5)); a.inter.push({ x: x + Math.sin(ry) * 1.2, z: z + Math.cos(ry) * 1.2, r: 1.5, kind: 'mediathek', label: '🎬 Mediathek: Videos, Suche, alle Ausgaben' }); };
-    desk(14.5, -4, 0); desk(-6, 28.5, Math.PI); desk(6, 28.5, Math.PI);
+    desk(14, 1, 0); desk(-6, 28.5, Math.PI); desk(6, 28.5, Math.PI); desk(-10, -6.4, Math.PI);
     // Museum: Zeitstrahl-Tafeln aus einem Texturatlas (8 × 9 Kacheln)
     const TW = 256, TH = 227, atlas = E.canvasTex(2048, 2048, (g) => {
       ED.forEach((e, i) => {
@@ -261,7 +304,8 @@
     a.spawn = { x: 0, z: 27, ry: Math.PI };
     return a;
   }
-  function tick(dt) {
+  function tick(dt, t) {
+    if (V.fans) V.fans.update(t || performance.now() / 1000);
     if (!V.on) return;
     V.volT -= dt; if (V.volT <= 0) { V.volT = 0.5; volume(); }
   }
@@ -335,11 +379,18 @@
       if (it.kind === 'winners') { filter = ''; open('jahre'); return true; }
       if (it.kind === 'countries') { open('laender'); return true; }
       if (it.kind === 'plaque') { RW.Life.choice('🏆 Zeitstrahl', 'Welche Ausgabe möchtest du ansehen?', it.eds.map(e => ({ label: e[0] + ' · ' + e[1] + (e[3].length ? ' – ' + e[3].map(w => land(w[0])[1] + ' ' + w[1]).join(', ') : ' – abgesagt'), run: () => { query = String(e[0]); open('suche'); search(e[3].length ? e[0] + ' Grand Final Full Show' : 'Europe Shine A Light'); } }))); return true; }
-      if (it.kind === 'cinemaSeat') { const r = it.row, side = Math.random() < 0.5 ? -1 : 1, i = Math.floor(Math.random() * 4); RW.Life.seat(side * (1.9 + i * 0.86), A.rows[r] + 0.05, Math.PI, 0.45, 'Im Kino', '🍿'); if (!V.on) C.toast('🍿 Gemütlich! Am Mediathek-Terminal startest du einen Film.'); return true; }
+      if (it.kind === 'cinemaSeat') {
+        const p = C.G.player, free = A.seatList.filter(s2 => s2.r === it.row && !s2.busy).sort((x1, x2) => Math.abs(x1.x - p.pos.x) - Math.abs(x2.x - p.pos.x))[0];
+        if (!free) { C.toast('Reihe ' + (it.row + 1) + ' ist voll – versuch eine andere!'); return true; }
+        if (A.mySeat) A.mySeat.busy = false; free.busy = true; A.mySeat = free;
+        RW.Life.seat(free.x, free.z + 0.05, Math.PI, free.y + 0.45, 'Im Kino', '🍿', { shelf: free.shelf });
+        C.toast(V.on ? '🍿 Gemütlich! Snacks kannst du auf die Ablage stellen.' : '🍿 Gemütlich! Am Terminal hinter dir oder an der Mediathek startest du einen Film.'); return true; }
       if (it.kind === 'popcorn') { if (C.S.sparks < 2) { C.toast('Das kostet 2 Funken'); return true; } C.S.sparks -= 2; C.hud(); RW.Life && RW.Life.effect({ hunger: 15, fun: 12 }, 'fullbelly'); C.bubble(C.G.player, '🍿 Mmh!', 2.5); C.save(); return true; }
       return false;
     },
     onEnter(a) { if (a.id !== 'escmuseum' && V.on) stop(true); bar(); if (a.id === 'escmuseum') { E.bloomTh = 0.95; E.bloomK = 0.6; } },
+    /** Video im Kino zeigen – von überall im Spiel (geht bei Bedarf erst ins Kino) */
+    async watch(id, title) { if (!C.G.area || C.G.area.id !== 'escmuseum') { await C.enter('escmuseum', { x: 0, z: -2, ry: Math.PI }); } play(id, title || 'Video'); },
     ED, LAND, stats, _v: V, _play: (id, t, l) => play(id, t, l)
   };
 })(typeof window !== 'undefined' ? window : globalThis);
