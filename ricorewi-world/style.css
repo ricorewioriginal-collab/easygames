@@ -309,3 +309,13 @@ ul.rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-
 .tag small { display: block; font-size: 10px; opacity: .85; color: var(--gold); }
 #petBody h3, #pshopBody h3 { margin: 12px 0 6px; font-size: 15px; color: var(--gold); }
 #petBody button[disabled] { opacity: .5; }
+
+/* Stadt-Ereignisse und Schneeball-Treffer */
+#eventBar { position: fixed; left: 50%; top: calc(62px + var(--sat)); transform: translateX(-50%); z-index: 25; padding: 8px 16px; border-radius: 14px; background: linear-gradient(90deg, rgba(255, 61, 139, .92), rgba(164, 108, 255, .92)); box-shadow: 0 6px 24px rgba(255, 61, 139, .4); text-align: center; max-width: min(92vw, 560px); pointer-events: none; animation: evPulse 2s ease-in-out infinite; }
+#eventBar b { display: block; font-size: 15px; }
+#eventBar small { display: block; font-size: 12px; opacity: .9; margin-top: 2px; }
+@keyframes evPulse { 50% { box-shadow: 0 6px 34px rgba(255, 212, 90, .55); } }
+#splat { position: fixed; inset: 0; z-index: 24; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .95) 0 12%, rgba(240, 248, 255, .7) 20%, rgba(255, 255, 255, 0) 45%); opacity: 0; }
+#splat.on { animation: splatA 1.6s ease-out forwards; }
+@keyframes splatA { 0% { opacity: 1; transform: scale(.6); } 15% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+body:has(#eventBar:not([hidden])) #toast { top: calc(128px + var(--sat)); }

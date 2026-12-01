@@ -46,6 +46,7 @@
   G.toast = (m, ms) => toast(m, ms);
   G.spark = (n, w) => spark(n, w);
   G.quest = (id, n, k) => quest(id, n, k);
+  G.enter = (id, at) => enter(id, at);   // auch für Tests
   G.bubble = (o, t, s) => bubble(o, t, s);
   G.goto = id => gotoArea(id);
 
@@ -98,7 +99,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Community.init(ctx); RW.PetLife.init(ctx);
+    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) }));
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -151,7 +152,7 @@
       G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
       await populate(a);
       setRadio(areaStation(a));
-      RW.Community.onEnter(a); RW.PetLife.onEnter(a);
+      RW.Community.onEnter(a); RW.PetLife.onEnter(a); RW.LiveCity.onEnter(a);
       $('area').textContent = areaName(a);
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
@@ -409,6 +410,7 @@
       G.area && G.area.id === 'home' ? { icon: '🔨', label: 'Bauen', run: () => RW.Build.start() } : G.area && G.area.visit ? { icon: G.area.liked ? '💖' : '❤️', label: G.area.liked ? 'Gefällt dir (' + (G.area.likes | 0) + ')' : 'Raum liken (' + (G.area.likes | 0) + ')', run: () => RW.Social.like() } : { icon: '🏠', label: 'Räume', run: () => RW.Social.openRooms() },
       ...RW.Community.cmds(),
       ...[RW.PetLife.cmd()].filter(Boolean),
+      ...RW.LiveCity.cmds(),
       { icon: '☰', label: 'Menü', run: () => openPanel('pMenu') }
     ];
   }
@@ -448,6 +450,7 @@
     if (it.kind === 'tattoo') return openTattoo();
     if (it.kind === 'bus') return openBus();
     if (it.kind === 'petshop') return RW.PetLife.openShop();
+    if (RW.LiveCity.act(it)) return;
     if (it.kind === 'dive') return dive();
     if (it.kind === 'cafe' && !it.go) return RW.Life.choice(it.label.replace(/^\S+\s/, ''), '', [{ icon: '☕', label: 'Etwas essen und trinken', run: () => { openPanel(null); act2(Object.assign({}, it, { go: 1 })); } }, { icon: '🚽', label: 'Toilette benutzen', run: () => RW.Life.doInt('toilet') }, { icon: '🧼', label: 'Hände waschen', run: () => RW.Life.doInt('washHands') }]);
     if (it.kind === 'cafe') { RW.Life.effect({ hunger: 35, fun: 8, social: 4, energy: 8 }, 'fullbelly'); bubble(G.player, '☕ Mmh, lecker!', 3); emote('cheer'); if (!S.cafeT || Date.now() - S.cafeT > 3600000) { S.cafeT = Date.now(); spark(2, 'Kaffee im Café Funkwelle'); } return; }
@@ -574,6 +577,7 @@
   }
   function onSocial(r, v) {
     if (RW.Community.onSocial(r, String(v))) return;
+    if (RW.LiveCity.onSocial(r, String(v))) return;
     const m = /^(heart|five|toast|dance):([a-f0-9]{10})$/.exec(String(v)); if (!m) return; const k = m[1], to = m[2], def = SOCIAL[k];
     if (to === ON.id) { toast(def.icon + ' ' + r.name + ' ' + def.me, 3500); bubble(r, def.icon, 3); if (k === 'heart') { S.hearts = (S.hearts || 0) + 1; if ((S.heartsDay || '') !== today2()) { S.heartsDay = today2(); S.heartsGot = 0; } if ((S.heartsGot || 0) < 10) { S.heartsGot = (S.heartsGot || 0) + 1; S.sparks += 1; hud(); } save(); } }
     else { const t = ON.remotes[to]; bubble(r, def.icon + ' ' + (t ? t.name : ''), 3); }
@@ -1170,12 +1174,12 @@
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt;
     if (!G.area || !G.player) return;
     readPad(dt);
-    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
+    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
     updateCamera(dt);
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    E.renderer.render(E.scene, E.camera);
+    E.render();
   }
 
   // ---------------------------------------------------------------- Knöpfe verdrahten
@@ -1215,7 +1219,7 @@
     $('mMag').addEventListener('click', () => RW.Site.openMagazin());
     $('mSocial').addEventListener('click', () => RW.Site.openSocial());
     $('radioInfo').addEventListener('click', () => RW.Site.openStation(G.area && G.area.station || S.fav));
-    $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setMusic').checked = S.music; openPanel('pSettings'); });
+    $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setMusic').checked = S.music; $('setAmb').checked = S.amb !== false; openPanel('pSettings'); });
     $('mHelp').addEventListener('click', () => openPanel('pHelp'));
     $('mLife').addEventListener('click', () => RW.Life.open());
     $('mRooms').addEventListener('click', () => RW.Social.openRooms());
@@ -1277,6 +1281,7 @@
     $('rchatIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); sendRoom(); } else if (e.key === 'Escape') { e.preventDefault(); roomChat(false); } });
     // Einstellungen
     $('setQ').addEventListener('change', e => { S.quality = +e.target.value; saveNow(); toast('Grafik wird neu geladen …'); setTimeout(() => location.reload(), 500); });
+    $('setAmb').addEventListener('change', e => { S.amb = e.target.checked; save(); });
     $('setMusic').addEventListener('change', e => { S.music = e.target.checked; save(); setRadio(areaStation(G.area)); });
     $('setReset').addEventListener('click', () => { if (!confirm('Wirklich alles zurücksetzen? Funken, Käufe und Aussehen gehen verloren.')) return; localStorage.removeItem(KEY); location.reload(); });
     // Pause im Hintergrund: Radio leiser stellen ist nicht nötig, Spielstand sichern

@@ -283,6 +283,16 @@
     "Im Club von RadioFloh!, dem Kinder- und Familienradio, wohnen Figuren aus berühmten alten Kinderbüchern und Märchen: Max und Moritz, der Struwwelpeter, Heidi, Pinocchio (seine Nase wächst, sobald er ins Erzählen kommt), Alice mit der Grinsekatze (die immer wieder verschwindet), Nils Holgersson mit Gänserich Martin, Rotkäppchen mit dem inzwischen friedlichen Wolf, die Bremer Stadtmusikanten, der gestiefelte Kater und der Froschkönig.",
     "Alle Geschichten sind gemeinfrei – ihre Autorinnen und Autoren sind seit über 70 Jahren tot. Die Figuren sind nach den Original-Büchern gestaltet, nicht nach späteren Filmen oder Zeichentrickserien. Sprich sie an: Sie erzählen von ihrer Geschichte."
    ]
+  },
+  {
+   "t": "Lebendige Stadt: Ereignisse, Wetter und Sammeln",
+   "p": [
+    "Alle sechs Minuten passiert etwas in RicoReWi City – für alle Spieler gleichzeitig. Ein Banner oben kündigt es 45 Sekunden vorher an: ✨ Funkenregen am Brunnen (fallende Funken einsammeln), 💃 Flashmob am Brunnen (mittanzen bringt 15 Funken), 🔎 Schatzsuche (fünf goldene Schallplatten unter Lichtsäulen finden) und 🎆 Feuerwerk über dem Funkturm.",
+    "Das Wetter wechselt alle paar Minuten und ist für alle gleich: im Winter fällt Schnee, sonst gibt es ab und zu Regen. Im Dezember steht ein geschmückter Weihnachtsbaum am Platz, dazu ein Weihnachtsmarkt mit Kinderpunsch, Lebkuchen, Crêpes, Liebesäpfeln und Maronen (je 2 Funken) – und Lichterketten hängen zwischen den Laternen.",
+    "Im Winter steht im Befehlsmenü „❄️ Schneeball werfen“. Triffst du Bewohner, werfen sie manchmal zurück; triffst du andere Spieler, sehen sie den Treffer auf ihrem Bildschirm.",
+    "Überall in der Stadt liegen 20 goldene Schallplatten versteckt. Jede bringt 8 Funken; wer alle findet, bekommt 100 Funken und die Krone.",
+    "Tauben auf dem Platz flattern auf, wenn du ihnen zu nahe kommst. Schritte, Stadtrauschen, Vögel und Feuerwerk kannst du in den Einstellungen unter „Umgebungsgeräusche“ ausschalten."
+   ]
   }
  ],
  "ratgeber": [
@@ -373,6 +383,15 @@
     "Ein Körbchen und ein Napf zu Hause halten dein Tier zufrieden, auch wenn du nicht ständig fütterst.",
     "Der Papagei ist ideal für Partys: Er sitzt auf deiner Schulter und tanzt mit."
    ]
+  },
+  {
+   "t": "Stadt-Ereignisse",
+   "list": [
+    "Achte auf das Banner oben: 45 Sekunden vorher steht dort, was gleich am Platz passiert.",
+    "Beim Funkenregen lohnt es sich, im Kreis um den Brunnen zu laufen – die Funken fallen im Umkreis von etwa zehn Schritten.",
+    "Bei der Schatzsuche zeigen goldene Lichtsäulen den Weg; sie sind von weit her zu sehen, nachts besonders gut.",
+    "Beim Flashmob reicht ein Tanz-Emote in der Nähe des Brunnens für 15 Sekunden."
+   ]
   }
  ],
  "loesung": [
@@ -432,6 +451,14 @@
     "Beförderung Gastronomie: Kochen 2 + Charisma 1 → Servicekraft; Kochen 3, Charisma 3 → Barista.",
     "Rezepte: Stufe 1 Nudeln/Pfannkuchen, 3 Linsen-Curry, 5 Lasagne, 7 Festtagsbraten."
    ]
+  },
+  {
+   "t": "Goldene Schallplatten",
+   "list": [
+    "Die 20 Platten liegen fest verteilt in der ganzen Stadt, auch an Straßenrändern und zwischen den Clubs – nachts glänzen sie, ihr pinkes Etikett leuchtet.",
+    "Lauf die Ringstraße und die Gehwege vor den Clubtüren ab; die meisten liegen auf freien Flächen.",
+    "Belohnung: je Platte 8 Funken, für alle zusammen 100 Funken und die Krone."
+   ]
   }
  ],
  "faq": [
@@ -470,6 +497,10 @@
   {
    "q": "Warum gibt es keine Figuren aus aktuellen Kinderserien?",
    "a": "Figuren aus aktuellen Serien sind urheberrechtlich geschützt – auch nachgebaut. Im RadioFloh!-Club stehen deshalb Klassiker, deren Geschichten frei verwendet werden dürfen."
+  },
+  {
+   "q": "Warum schneit es bei mir und bei meinem Freund gleichzeitig?",
+   "a": "Wetter und Stadt-Ereignisse richten sich nach der Uhrzeit und sind für alle Spieler gleich – so erlebt ihr Schnee, Funkenregen und Feuerwerk gemeinsam."
   }
  ]
 }
