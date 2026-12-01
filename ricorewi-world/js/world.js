@@ -162,7 +162,7 @@
   E.box = box; E.plane = plane;
   // Kollision: achsenparallele Rechtecke (x0, z0, x1, z1)
   const rect = (cx, cz, w, d) => ({ x0: cx - w / 2, z0: cz - d / 2, x1: cx + w / 2, z1: cz + d / 2 });
-  E.rect = rect;
+  E.rect = rect; E.newArea = (id, o) => newArea(id, o);
 
   // Baum aus Rinde und Laubkarten (Alpha), fertig zum Aufstellen
   let treeParts = null;
@@ -899,6 +899,7 @@
     for (const [x, z] of [[-15, 4], [15, 4], [-6, 8], [6, 8]]) { const p = plant.clone(); p.position.set(x, 0, z); G.add(p); }
     for (const [x, ry] of [[-10, 0], [10, 0]]) { const s2 = sofa.clone(); s2.position.set(x, 0, 4); s2.rotation.y = ry + Math.PI; G.add(s2); a.colliders.push(rect(x, 4, 2.6, 1.2)); }
     const scr = E.canvasTex(1024, 512, () => {}), sm = new T.Mesh(new T.PlaneGeometry(5, 2.5), new T.MeshBasicMaterial({ map: scr, toneMapped: false })); sm.position.set(0, 3.2, 11.85); sm.rotation.y = Math.PI; G.add(sm); a.screen = scr;
+    { const wc = E.neonSign('🚻 WC', '#2fd3a0', null, 1.6, 0.5); wc.position.set(16.5, 2.6, 11.85); wc.rotation.y = Math.PI; G.add(wc); const dr = box(1.1, 2.2, 0.08, new T.MeshStandardMaterial({ color: '#d8dde6', roughness: 0.5 })); dr.position.set(16.5, 1.1, 11.9); G.add(dr); a.inter.push({ x: 16.5, z: 10.6, r: 1.6, kind: 'wc', label: '🚻 WC benutzen' }); }
     a.staff = [{ id: 'merch', x: -9, z: -9.4, ry: 0, name: 'Lina', role: 'Merch Store', look: { body: 'w', skin: '#e8b88a', hair: { style: 'pony', color: '#3a2a1a' }, top: '#ff3d8b', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff', print: 'ricorewi' } },
       { id: 'salon', x: 0.2, z: -8.4, ry: 0.4, name: 'Kemal', role: 'Friseur', look: { body: 'm', skin: '#d39a6a', hair: { style: 'spiky', color: '#1d1612' }, beard: '#1d1612', top: '#22d3ee', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#1d1d22' } },
       { id: 'tattoo', x: 12.6, z: -8.4, ry: -0.3, name: 'Ink-Ivy', role: 'Tätowiererin', look: { body: 'w', skin: '#f3d2b3', hair: { style: 'bun', color: '#7b3cff' }, top: '#1d1d22', topStyle: 'tank', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#1d1d22', tattoos: [{ d: 'rose', p: 'ul' }, { d: 'tribal', p: 'ur' }, { d: 'skull', p: 'll' }, { d: 'star', p: 'lr' }] } }];
@@ -1055,59 +1056,4 @@
     return a;
   };
 
-  // ---- Eigene Wohnung
-  E.FURN_SLOTS = {
-    sofa_02: { x: -3.2, z: -3.6, ry: 0, h: 2.6, by: 'w', c: [2.8, 1.4] }, modern_coffee_table_01: { x: -3.2, z: -1.6, ry: 0, h: 1.2, by: 'w', c: [1.2, 1.0] },
-    modern_arm_chair_01: { x: -5.6, z: -1.2, ry: Math.PI / 2, h: 1.0, c: [1, 1] }, side_table_01: { x: -1.0, z: -4.0, ry: 0, h: 0.6, c: [0.7, 0.7] },
-    potted_plant_01: { x: -6.2, z: -4.4, ry: 0, h: 1.3, c: [0.7, 0.7] }, potted_plant_02: { x: 6.3, z: -4.6, ry: 0, h: 1.8, c: [0.9, 0.9] },
-    modern_wooden_cabinet: { x: 4.2, z: -5.25, ry: 0, h: 2.4, by: 'w', c: [2.5, 0.9] }, industrial_pipe_lamp: { x: 5.0, z: -5.3, ry: -0.4, h: 0.65, onCab: true, c: [0.4, 0.4] },
-    dining_chair_02: { x: 4.4, z: 0.6, ry: Math.PI, h: 1.0, c: [0.7, 0.7] }, radio: { x: 1.3, z: -5.2, ry: 0 }, poster: { x: -3.2, z: -5.95, ry: 0 }
-  };
-
-  E.buildHome = async function (owned, fav) {
-    const W = 14, Dp = 12, H = 3.6;
-    const a = interior('home', W, Dp, H, { floor: E.pbr('wood', 1, { rough: 0.5, color: '#c49a74' }), floorRep: [3, 3], wall: new T.MeshStandardMaterial({ color: '#d8cfc2', roughness: 0.95 }), ceil: '#ece6dc', hemiI: 0.75, hemiS: '#fff4e4', hemiG: '#6b5a4a' });
-    const G = a.group; a.fog = [20, 60]; a.bg = '#20232f';
-    const l = new T.PointLight('#ffe6c8', 1.3, 20, 2); l.position.set(0, H - 0.3, -1); G.add(l);
-    // Fenster mit Blick auf die Stadt (Nachthimmel/Taghimmel)
-    const win = E.canvasTex(512, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a3a78'); gr.addColorStop(1, '#ff9a5c'); g.fillStyle = gr; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const bw = 14 + (i * 7) % 26, bh = 50 + (i * 37) % 140; g.fillStyle = '#141826'; g.fillRect(i * 20, h - bh, bw, bh); g.fillStyle = '#ffd9a0'; for (let k = 0; k < 6; k++) g.fillRect(i * 20 + 3 + (k % 2) * 6, h - bh + 8 + k * 16, 3, 5); } g.fillStyle = '#ddd'; g.fillRect(w / 2 - 3, 0, 6, h); g.fillRect(0, h / 2 - 3, w, 6); });
-    const wm = new T.Mesh(new T.PlaneGeometry(4, 2), new T.MeshBasicMaterial({ map: win })); wm.position.set(6.95, 1.9, -1); wm.rotation.y = -Math.PI / 2; G.add(wm);
-    const rug = new T.Mesh(new T.PlaneGeometry(4.4, 3), new T.MeshStandardMaterial({ map: E.tex('linen_col.jpg', 2, true), color: '#c86f8e', roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(-3.2, 0.01, -2.2); G.add(rug);
-    const bed = new T.Group(); bed.position.set(4.2, 0, 3.4); G.add(bed);
-    const frame = box(2.2, 0.45, 3, E.pbr('wood', 1, { rough: 0.5, color: '#7a5a42' })); frame.position.y = 0.23; bed.add(frame);
-    const mat2 = box(2.1, 0.28, 2.9, new T.MeshStandardMaterial({ map: E.tex('linen_col.jpg', 1, true), color: '#dfe6f5', roughness: 1 })); mat2.position.y = 0.6; bed.add(mat2);
-    const pil = box(1.6, 0.18, 0.5, new T.MeshStandardMaterial({ color: '#ffffff', roughness: 1 })); pil.position.set(0, 0.82, -1.15); bed.add(pil);
-    a.colliders.push(rect(4.2, 3.4, 2.3, 3.1));
-    a.furnGroup = new T.Group(); G.add(a.furnGroup);
-    await E.furnish(a, owned, fav);
-    a.inter.push({ x: 0, z: 0.5, r: 2.2, label: 'Wohnung einrichten', kind: 'furnish' });
-    return a;
-  };
-  E.furnish = async function (a, owned, fav) {
-    const g = a.furnGroup; while (g.children.length) g.remove(g.children[0]);
-    a.colliders = a.colliders.filter(c => !c.furn); a.radio = null;
-    const jobs = []; let cabTop = 0;
-    for (const id of owned) {
-      const s = E.FURN_SLOTS[id]; if (!s) continue;
-      if (id === 'radio') {
-        const r = new T.Group(); r.position.set(s.x, 0, s.z); g.add(r);
-        const tb = box(0.9, 0.7, 0.5, E.pbr('wood', 1, { rough: 0.5, color: '#6b4a32' })); tb.position.y = 0.35; r.add(tb);
-        const rb = box(0.6, 0.32, 0.26, new T.MeshStandardMaterial({ color: '#2a2c38', roughness: 0.4 })); rb.position.y = 0.86; r.add(rb);
-        const dial = box(0.22, 0.12, 0.02, new T.MeshBasicMaterial({ color: '#ffd45a', toneMapped: false })); dial.position.set(0.1, 0.88, 0.14); r.add(dial);
-        a.radio = r; a.colliders.push(Object.assign(rect(s.x, s.z, 1, 0.6), { furn: true }));
-        continue;
-      }
-      if (id === 'poster') {
-        const p = E.neonSign(D.station(fav).name, D.station(fav).color, fav, 2.6, 0.65); p.position.set(s.x, 2.4, s.z); g.add(p);
-        continue;
-      }
-      jobs.push(E.model('furn/' + id + '.glb', s.h, { by: s.by }).then(m => {
-        m.position.set(s.x, 0, s.z); m.rotation.y = s.ry; g.add(m); m.userData.slot = s;
-        if (id === 'modern_wooden_cabinet') cabTop = new T.Box3().setFromObject(m).max.y;
-        a.colliders.push(Object.assign(rect(s.x, s.z, s.c[0], s.c[1]), { furn: true }));
-      }));
-    }
-    await Promise.all(jobs);
-    g.children.forEach(m => { if (m.userData.slot && m.userData.slot.onCab) m.position.y = cabTop; });
-  };
 })(typeof window !== 'undefined' ? window : globalThis);

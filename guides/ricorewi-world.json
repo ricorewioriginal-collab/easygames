@@ -180,6 +180,47 @@
    "p": [
     "Neben Zotik, Jannis und Velvet besuchen dich AERU, der kleine Winddrache aus „AERU – Die Sterneninseln“, und die Brainrots aus „Brainrot Parkour“ (z. B. Pinguino Spaghettino, Hippo Ballerina, Raccoonini) – in der Stadt, im Freibad und in der Mall. Sprich sie an, sie reimen auf Italienisch und laden dich in ihr Spiel ein."
    ]
+  },
+  {
+   "t": "Leben wie in RicoLife",
+   "p": [
+    "RicoLife ist jetzt Teil von RicoReWi World. Oben neben den Funken zeigt das ❤️-Feld deine Stimmung und sieben Bedürfnisse: Hunger, Energie, Hygiene, Blase, Soziales, Spaß und Komfort. Sie sinken langsam, solange du spielst.",
+    "Aufgefüllt werden sie durch Möbel in deinem Haus (Bett, Kühlschrank und Herd, Dusche, Toilette, Sofa, Fernseher, Stereoanlage …) und durch die Welt: Café und Pool-Bar, Tanzen im Club, Schwimmen, Gespräche und Chat. Mit L oder dem ❤️-Feld öffnest du „Mein Leben“; dort kannst du das Tempo der Bedürfnisse auf „Gemütlich“ stellen oder ganz abschalten."
+   ]
+  },
+  {
+   "t": "Stimmung und Fähigkeiten",
+   "p": [
+    "Stimmungen wie „Ausgeschlafen“, „Frisch geduscht“, „Köstliches Essen“ oder „Müde“ ergeben deine Emotion. Konzentriert oder inspiriert lernst du schneller.",
+    "Zwölf Fähigkeiten steigen durch Tun bis Stufe 10: Kochen (neue Rezepte), Fitness, Malerei, Musik, Charisma, Handwerk, Gartenarbeit, Schreiben, Programmieren, Angeln, Fotografie und Logik. Jede neue Stufe bringt Funken."
+   ]
+  },
+  {
+   "t": "Kochen",
+   "p": [
+    "Am Kühlschrank oder Herd „Kochen“ wählen. Die Zutaten kosten ein paar Funken; mit höherer Kochkunst werden Nudeln, Curry, Lasagne, Maki-Platte und der Festtagsbraten frei. Anfangs brennt auch mal etwas an."
+   ]
+  },
+  {
+   "t": "Dein Grundstück bauen",
+   "p": [
+    "„🏠 Nach Hause“ bringt dich zu deinem Grundstück mit Starterhaus (Bad, Küche, Wohn- und Schlafzimmer, Garten). Am Tor oder mit „🔨 Bauen“ (Taste B) beginnt der Baumodus: Die Kamera schaut von oben, das Zielfeld liegt in der Bildmitte und wandert mit Stick/WASD.",
+    "Katalog: über 140 Objekte aus RicoLife in Funken, dazu Türen, Fenster, 13 Böden und Wandfarben (auch in Senderfarben). Wände ziehst du mit zwei Aktionen (Anfang, Ende), Böden ebenso als Rechteck. Verschieben hebt ein Objekt auf, Drehen dreht es, Abreißen/Verkaufen gibt 85 % zurück, Rückgängig nimmt Schritte samt Funken zurück. Möbel der alten Wohnung liegen im Inventar 🎁."
+   ]
+  },
+  {
+   "t": "Berufe",
+   "p": [
+    "Unter „Mein Leben“ wählst du einen Beruf: Gastronomie (Arbeitsort Café am Platz in der Stadt) oder Medien bei RicoReWi Radio (Arbeitsort RicoReWi-Radio-Club). Dort erscheint „💼 Schicht beginnen“.",
+    "In jeder Schicht passieren zwei Dinge, bei denen du entscheidest – Fähigkeiten helfen. Danach gibt es Lohn in Funken und Leistung; bei 100 % Leistung und passenden Fähigkeiten wirst du befördert, bis zur Café-Leitung bzw. Senderdirektion. Höchstens zwei Schichten am Tag."
+   ]
+  },
+  {
+   "t": "Ereignisse und Freundschaften",
+   "p": [
+    "Ab und zu passiert etwas: ein Radio-Quiz, ein Straßenmusiker, ein Stromausfall, ein Kochwettbewerb … Deine Entscheidung bringt Funken, Stimmungen oder Fähigkeitspunkte.",
+    "Bei Bewohnern führt „💬 Mehr …“ zu sozialen Handlungen: Vorstellen, Plaudern, Witze, Komplimente, tiefe Gespräche und mehr. So entstehen Freundschaften, die in „Mein Leben“ unter „Bekannte“ stehen."
+   ]
   }
  ],
  "ratgeber": [
@@ -234,6 +275,16 @@
     "Lange Spritztouren mit dem Auto bringen ab und zu Funken.",
     "Neue Aufgaben: Mall-Styling, 100 m schwimmen, 3 Nachrichten im Raum-Chat."
    ]
+  },
+  {
+   "t": "Leben und Bauen",
+   "list": [
+    "Erst schlafen, duschen und essen, wenn die Balken gelb werden – rote Balken drücken die Stimmung.",
+    "Ein Sessel neben dem Fernseher: Beim Fernsehen setzt du dich automatisch hin.",
+    "Schön eingerichtete Räume (Deko, bequeme Möbel) machen gute Laune.",
+    "Für eine Beförderung zuerst die geforderten Fähigkeiten trainieren – Spiegel (Charisma), Computer (Schreiben), Gitarre oder Klavier (Musik), Herd (Kochen).",
+    "Beim Bauen erst Wände, dann Türen und Fenster in die Wand, dann Böden und Möbel."
+   ]
   }
  ],
  "loesung": [
@@ -285,6 +336,14 @@
     "Bus Linie 24: Ostseite (ca. x 40, z −18); fährt ins Freibad und zurück.",
     "Autos: am Nord-, Ost- und Westrand der Innenstadt."
    ]
+  },
+  {
+   "t": "Leben: schnell zum Ziel",
+   "list": [
+    "Beförderung Medien: Charisma 2 + Schreiben 2 → Nachrichtensprecher*in; Charisma 4, Schreiben 3, Musik 2 → Moderator*in.",
+    "Beförderung Gastronomie: Kochen 2 + Charisma 1 → Servicekraft; Kochen 3, Charisma 3 → Barista.",
+    "Rezepte: Stufe 1 Nudeln/Pfannkuchen, 3 Linsen-Curry, 5 Lasagne, 7 Festtagsbraten."
+   ]
   }
  ],
  "faq": [
@@ -307,6 +366,10 @@
   {
    "q": "Wird der Raum-Chat gespeichert?",
    "a": "Nein. Nachrichten gehen nur an die Spieler, die gerade am selben Ort sind, und sind nach einem Neustart weg."
+  },
+  {
+   "q": "Wo ist RicoLife?",
+   "a": "RicoLife ist in RicoReWi World aufgegangen: Bedürfnisse, Fähigkeiten, Berufe, Ereignisse und das Bauen findest du jetzt hier. Alte RicoLife-Spielstände werden nicht übernommen."
   }
  ]
 }

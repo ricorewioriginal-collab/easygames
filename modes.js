@@ -28,7 +28,6 @@ window.EASYGAMES_MODES = {
   'ricorewi-world': { online: true },
   'riftzone': { online: true },
   'taschi': { online: true },
-  'ricolife': { online: true },
   'saftblitz': { multi: true },
   'funkmaler': { pad: true, online: true, multi: true, tvParam: true },
   'funkgolf': { multi: true },

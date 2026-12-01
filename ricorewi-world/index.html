@@ -19,7 +19,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0d1c" />
-  <meta name="description" content="RicoReWi World – die begehbare Live-Welt von RicoReWi Radio: alle Spieler live zusammen, eigene Figur, 13 Sender-Clubs mit Live-Radio, Wünschen, Charts-Voting, Chat, Magazin, AnMaCha City und Spielhalle. Für Handy, PC, TV und Controller." />
+  <meta name="description" content="RicoReWi World – die begehbare Live-Welt von RicoReWi Radio: alle Spieler live zusammen, eigene Figur, 13 Sender-Clubs mit Live-Radio, Wünschen, Charts-Voting, Chat, Magazin, AnMaCha City, Spielhalle, Leben wie bei den Sims mit eigenem Haus zum Bauen und Einrichten. Für Handy, PC, TV und Controller." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -36,6 +36,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <!-- Anzeige oben -->
   <div id="hud">
     <div class="chip" id="sparkChip" title="Funken"><span>✨</span><b id="sparks">0</b></div>
+    <button type="button" class="chip life" id="lifeChip" hidden aria-label="Leben"></button>
     <div class="chip area" id="area">RicoReWi City</div>
     <button type="button" class="chip net" id="netChip" hidden>🌐</button>
     <button type="button" class="now" id="now" hidden aria-label="Radio">
@@ -68,6 +69,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div id="rchatBar"><input id="rchatIn" maxlength="140" placeholder="Schreib in den Raum … (Enter)" autocomplete="off" aria-label="Raum-Chat" /><button type="button" class="primary" id="rchatSend" aria-label="Senden">➤</button><button type="button" id="rchatWall" title="Hörer-Wand der Radioseite">📝</button><button type="button" id="rchatClose" aria-label="Schließen">✕</button></div>
     <p id="rchatMsg"></p>
   </div>
+
+  <div id="buildInfo" hidden></div>
+  <div id="sleepFx" aria-hidden="true"></div>
 
   <div id="toast" hidden></div>
   <div id="fade"><span id="fadeTxt"></span></div>
@@ -107,7 +111,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <button type="button" id="mMitmach">⚡ Mach mit</button>
         <button type="button" id="mMag">📰 Magazin</button>
         <button type="button" id="mSocial">✳️ RicoReWi &amp; Social</button>
-        <button type="button" id="mHome">🏠 Nach Hause</button>
+        <button type="button" id="mLife">❤️ Leben &amp; Beruf</button>
+        <button type="button" id="mHome">🏠 Nach Hause &amp; Bauen</button>
         <button type="button" id="mSettings">⚙️ Einstellungen</button>
         <button type="button" id="mHelp">❓ Steuerung</button>
         <button type="button" id="mExit">🚪 Alle Spiele</button>
@@ -136,7 +141,6 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <div class="tabs" id="shopTabs">
         <button type="button" data-tab="hat">🎩 Hüte &amp; Brillen</button>
         <button type="button" data-tab="style">💃 Tänze &amp; Farben</button>
-        <button type="button" data-tab="furn">🛋️ Wohnung</button>
       </div>
       <div class="items" id="shopList"></div>
       <p class="hint">Funken bekommst du in der Stadt (leuchtende Funken), beim Tanzen im Club, für Aufgaben und jeden Tag als Bonus.</p>
@@ -182,6 +186,35 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <h2>🚌 Linie 24</h2>
       <div class="list" id="busList"></div>
       <div class="actions"><button type="button" class="primary" data-close>Bleiben</button></div>
+    </div>
+  </section>
+
+  <!-- Leben: Bedürfnisse, Fähigkeiten, Beruf, Bekannte -->
+  <section class="panel side" id="pLife" hidden>
+    <div class="box">
+      <h2>❤️ Mein Leben</h2>
+      <div id="lifeBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Auswahl (Aktionen, Ereignisse, Schicht, Soziales) -->
+  <section class="panel" id="pChoice" hidden>
+    <div class="box">
+      <h2 id="chTitle"></h2>
+      <p id="chText" class="hint"></p>
+      <div class="list choice" id="chList"></div>
+      <div class="actions"><button type="button" id="chClose" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Kaufkatalog im Baumodus -->
+  <section class="panel" id="pCat" hidden>
+    <div class="box wide">
+      <h2>🛋️ Katalog <small>✨ Funken</small></h2>
+      <div class="tabs scroll" id="catTabs"></div>
+      <div class="items" id="catList"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Zurück zum Bauen</button></div>
     </div>
   </section>
 
@@ -333,6 +366,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select</li>
         <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. </li>
         <li><b>Raum-Chat:</b> T oder 💬 – frei schreiben, alle im selben Ort lesen mit. Nichts wird gespeichert: nach einem Neustart ist der Chat leer. Links, Kontaktdaten und Beleidigungen werden blockiert, Spieler kannst du im Online-Fenster stummschalten. 📝 = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
+        <li><b>Leben:</b> Das ❤️-Feld oben zeigt Stimmung und sieben Bedürfnisse (Hunger, Energie, Hygiene, Blase, Soziales, Spaß, Komfort). Möbel benutzen (Aktion am Objekt), im Café essen, tanzen, schwimmen und Leute ansprechen füllt sie auf. L oder ❤️ öffnet Fähigkeiten, Beruf und Bekannte; das Tempo lässt sich dort verlangsamen oder abschalten.</li>
+        <li><b>Bauen:</b> Zu Hause „🔨 Bauen“ (Taste B, Controller über das Befehlsmenü). Das Zielfeld liegt in der Bildmitte und wandert mit Stick/WASD; Klick oder Tippen setzt direkt. Katalog (B/Y), Drehen (R/X), Rückgängig (Z), Abreißen/Verkaufen (Entf), Fertig (Esc/B).</li>
         <li><b>Autofahren:</b> An einem bunten Auto am Straßenrand „Aktion“ (E/A/✋) = einsteigen. Das Auto fährt in Stick-Richtung, Umschalt/RT = mehr Gas, nochmal „Aktion“ = aussteigen.</li>
         <li><b>Miteinander:</b> Stell dich zu einem anderen Spieler und wähle „Aktion“: Herz schenken, abklatschen, anstoßen, zusammen tanzen, Freund merken. Team, Fans, Superfan Fritzi, Journalisten und Gäste aus anderen Spielen sprechen dich an.</li>
         <li><b>Homepage im Spiel:</b> Charts-Tafel und Mach-mit-Säule am Platz, Wunsch-Terminal und Charts in jedem Club, Kiosk mit dem Magazin.</li>
@@ -362,7 +397,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/style.js"></script>
   <script src="js/brainrot-chars.js"></script>
   <script src="js/guests3d.js"></script>
+  <script src="js/objmesh.js"></script>
   <script src="js/world.js"></script>
+  <script src="js/life.js"></script>
+  <script src="js/build.js"></script>
   <script src="../cloud/anmacha-account.js"></script>
   <script src="js/online.js"></script>
   <script src="js/game.js"></script>
