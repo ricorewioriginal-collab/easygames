@@ -197,6 +197,34 @@
       for (const m of parts) { m.updateMatrix(); m.matrix.premultiply(inv); m.matrix.decompose(m.position, m.quaternion, m.scale); hd.add(m); fig.extra.push(m); }
     }
 
+    // Aufdrucke und Tattoos (L.decals): gebogene Flicken, die der Körperform folgen und am Knochen hängen.
+    // { bone: 'spine_03'|'upperarm_l'|…, img: URL|Canvas, h: Höhe (m), arc: Bogen (rad), along: Abstand längs des Knochens (m), ang: Drehung um den Knochen (0 = vorne) }
+    const texCache = {};
+    function decalTex(img) {
+      if (!img) return null; if (typeof img !== 'string') { const t = new T.CanvasTexture(img); if (srgb) t.encoding = T.sRGBEncoding; return t; }
+      if (texCache[img]) return texCache[img]; const t = new T.TextureLoader().load(img); if (srgb) t.encoding = T.sRGBEncoding; t.anisotropy = 4; return (texCache[img] = t);
+    }
+    function addDecals(fig, I, L) {
+      if (!Array.isArray(L.decals) || !L.decals.length) return;
+      fig.scene.updateMatrixWorld(true);
+      const P0 = new T.Vector3(), P1 = new T.Vector3(), Dv = new T.Vector3(), F = new T.Vector3(), X = new T.Vector3(), v = new T.Vector3(), w = new T.Vector3();
+      for (const d of L.decals.slice(0, 6)) {
+        const b = fig.bones[d.bone]; if (!b) continue; const ch = b.children.find(c => c.isBone); if (!ch) continue;
+        b.getWorldPosition(P0); ch.getWorldPosition(P1); Dv.subVectors(P1, P0).normalize();
+        F.set(0, 0, 1).addScaledVector(Dv, -Dv.z); if (F.lengthSq() < 1e-4) F.set(0, 1, 0).addScaledVector(Dv, -Dv.y); F.normalize().applyAxisAngle(Dv, d.ang || 0);
+        X.crossVectors(Dv, F).normalize();
+        const along = d.along || 0, h = d.h || 0.12, arc = d.arc || 1.4, C = P0.clone().addScaledVector(Dv, along);
+        // Radius aus der Körperform: Punkte im Streifen um den Mittelpunkt, nur in Blickrichtung des Flickens
+        const ds = []; for (let i = 0; i < I.P.length; i += 3) { v.set(I.P[i], I.P[i + 1], I.P[i + 2]).sub(C); const t = v.dot(Dv); if (Math.abs(t) > h / 2) continue; w.copy(v).addScaledVector(Dv, -t); const r = w.length(); if (r > 0.3 || r < 0.01) continue; if (w.dot(F) / r < Math.cos(arc / 2)) continue; ds.push(r); }
+        if (!ds.length) continue; ds.sort((p, q) => p - q); const R = ds[Math.floor(ds.length * 0.85)] + 0.006;
+        const g = new T.CylinderGeometry(R, R, h, 18, 1, true, -arc / 2, arc);
+        const M = new T.Matrix4().makeBasis(X, Dv, F); M.setPosition(C); g.applyMatrix4(M);
+        const mat = new T.MeshStandardMaterial({ map: decalTex(d.img), transparent: true, alphaTest: 0.08, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
+        const m = new T.Mesh(g, mat); m.renderOrder = 2;
+        const inv = new T.Matrix4().copy(b.matrixWorld).invert(); m.applyMatrix4(inv); b.add(m); fig.extra.push(m);
+      }
+    }
+
     // ------------------------------------------------------------ Figur
     const AX = new T.Vector3(), AY = new T.Vector3(), Q = new T.Quaternion(), Q2 = new T.Quaternion();
     // Knochen so drehen, dass er (zum Kind hin) in Weltrichtung dir zeigt; w = Anteil
@@ -221,6 +249,7 @@
         fig.mats.push(o.material);
       });
       addHair(fig, I, L);
+      addDecals(fig, I, L);
       const sz = L.size || 1, bulk = Math.min(1.35, Math.max(0.85, L.bulk || L.build || 1)); wrap.scale.set(sz * bulk, sz, sz * Math.sqrt(bulk));
       // Bewegungen
       const mixer = new T.AnimationMixer(rig.scene), acts = {};

@@ -112,6 +112,7 @@
 
   // ---------------------------------------------------------------- Bereiche betreten
   async function enter(id, at) {
+    if (G.drive) carOut();
     if (G.busy) return; G.busy = true;
     const fade = $('fade'); fade.classList.add('on');
     await new Promise(r => setTimeout(r, G.area ? 260 : 0));
@@ -123,6 +124,8 @@
         else if (id === 'studio') a = await E.buildStudio();
         else if (id === 'arcade') a = await E.buildArcade();
         else if (id === 'home') a = await E.buildHome(furnIds(), S.fav);
+        else if (id === 'mall') a = await E.buildMall();
+        else if (id === 'pool') a = await E.buildPool();
         G.areas[id] = a;
         // Club-Zwischenspeicher klein halten (je Club Texturen und Figuren)
         const clubs = Object.keys(G.areas).filter(k => k.startsWith('club:') && k !== id);
@@ -159,11 +162,12 @@
     a.group.traverse(o => { if (o.isMesh && o.userData.tex) o.userData.tex.dispose(); });
     delete G.areas[id];
   }
-  const areaName = a => a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause' }[a.id] || '';
+  const areaName = a => a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad' }[a.id] || '';
   const areaStation = a => a.station || (a.id === 'home' && !owns('f-radio') ? null : S.fav);
 
   // Wo man aus einem Innenraum herauskommt: vor der passenden Tür der Stadt
   function exitSpot(a) {
+    if (a.id === 'pool') return { x: 38.2, z: -18, ry: -Math.PI / 2 };
     const c = G.areas.city, it = c.inter.find(i => i.kind === 'door' && (a.id === 'club:' + i.station || i.to === a.id && i.to !== 'club'));
     if (!it) return null;
     const ry = Math.atan2(it.x - doorFace(it).x, it.z - doorFace(it).z);
@@ -202,8 +206,9 @@
     if (a.populated) { a.npcs.forEach(n => n.fig.root.visible = true); return; }
     a.populated = true;
     const add = async (look, o) => {
+      { const k = D.NAMES.indexOf(o.name); if (k >= 0 && look && (look.body === 'w') !== (k % 2 === 0)) o.name = D.NAMES[k ^ 1]; }   // Name passt zum Körper (Liste: abwechselnd weiblich/männlich)
       const fig = await E.kit.make(look); a.group.add(fig.root);
-      const n = Object.assign({ fig, pos: new T.Vector3(o.x, 0, o.z), ry: o.ry || 0, look }, o); fig.root.position.copy(n.pos); fig.root.rotation.y = n.ry;
+      const n = Object.assign({ fig, pos: new T.Vector3(o.x, o.y || 0, o.z), ry: o.ry || 0, look }, o); fig.root.position.copy(n.pos); fig.root.rotation.y = n.ry;
       fig.play(o.anim || 'idle', { fade: 0 }); if (o.anim) fig.mixer.update(Math.random() * 3);
       a.npcs.push(n); return n;
     };
@@ -222,9 +227,9 @@
       await add(D.TEAM.ricorewi.look, { x: 12, z: 25.5, ry: Math.PI, kind: 'team', team: 'ricorewi', anim: 'idle', name: 'ricorewi' });
       await add(D.SUPERFAN.look, { x: 4, z: 30, kind: 'superfan', anim: 'idle', name: D.SUPERFAN.name, home: { x: 4, z: 30 } });
       for (const j of D.JOURNALISTS) await add(j.look, { x: j.x, z: j.z, kind: 'journalist', journo: j, anim: 'idle', name: j.name, home: { x: j.x, z: j.z } });
-      for (const gs of D.GUESTS) {
+      for (const gs of D.GUESTS.concat(D.BRAINROT.filter(b => !b.area).map(D.brainrotGuest))) {
         let fig = null, look = null;
-        if (gs.model) fig = await E.guest(gs.model, gs.height); else look = gs.look;
+        if (gs.model) fig = await E.guest(gs.model, gs.height); else if (gs.proc === 'aeru') fig = RW.Guests3D.aeru(); else if (gs.br) fig = RW.Guests3D.brainrot(gs.br, 1.45); else look = gs.look;
         if (fig) { a.group.add(fig.root); const n = { fig, pos: new T.Vector3(gs.x, 0, gs.z), ry: 0, kind: 'guest', guest: gs, name: gs.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n); }
         else { const n = await add(look, { x: gs.x, z: gs.z, kind: 'guest', guest: gs, name: gs.name, anim: 'idle' }); if (gs.pet) { const pet = await E.guest(gs.pet, 0.7); if (pet) { a.group.add(pet.root); n.pet = pet; pet.root.position.set(gs.x + 1, 0, gs.z); } } }
       }
@@ -238,6 +243,18 @@
       }));
       const tm = D.CLUB_HOST[st.slug]; if (tm) await add(D.TEAM[tm].look, { x: 9.2, z: 8.5, ry: -2.4, kind: 'team', team: tm, anim: 'idle', name: D.TEAM[tm].name });
       a.npcs.forEach(n => { if (n.kind === 'dancer') n.fan = st.slug; });
+    } else if (a.id === 'mall') {
+      for (const sf of a.staff) await add(sf.look, { x: sf.x, z: sf.z, ry: sf.ry, kind: 'staff', shop: sf.id, anim: 'idle', name: sf.name, role: sf.role });
+      for (const mq of a.mannequins) { const n = await add(mq.look, { x: mq.x, z: mq.z, ry: 0, kind: 'mannequin', anim: 'idle', name: 'Schaufensterpuppe' }); if (n && n.fig.mixer) n.fig.mixer.timeScale = 0; }
+      for (let i = 0; i < [2, 4, 6][E.q]; i++) await add(randLook(300 + i), { x: -12 + i * 4.5, z: 2 + (i % 2) * 4, ry: (i % 2 ? 1 : -1) * 2.5, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 5) % D.NAMES.length], talk: i + 2, fan: D.STATIONS[(i * 3 + 2) % D.STATIONS.length].slug });
+    }
+    // Brainrot-Gäste auch in Freibad und Mall
+    for (const b of D.BRAINROT.filter(x => x.area === a.id)) { const gs = D.brainrotGuest(b), fig = RW.Guests3D.brainrot(b.br, 1.45); if (!fig) continue; a.group.add(fig.root); const n = { fig, pos: new T.Vector3(gs.x, 0, gs.z), ry: 0, kind: 'guest', guest: gs, name: gs.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n); }
+    if (a.id === 'pool') {
+      await Promise.all(Array.from({ length: a.npcCount }, (_, i) => { const k = (i * 3) % a.walk.length, p = a.walk[k]; const l = randLook(400 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; return add(l, { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[(i + 3) % D.NAMES.length], talk: i, fan: 'yourtime-fm' }); }));
+      for (let i = 0; i < [2, 4, 6][E.q]; i++) { const l = randLook(500 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = null; await add(l, { x: -9 + i * 3.5, z: -10 + (i % 3) * 3.5, ry: Math.PI / 2, kind: 'swimmer', anim: 'swim', name: D.NAMES[(i + 9) % D.NAMES.length], talk: i + 4, dir: i % 2 ? 1 : -1, y: -1.3 }); }
+      for (const [i, lg] of a.loungers.slice(0, [2, 4, 6][E.q]).entries()) { const l = randLook(600 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = { type: 'sunglasses', color: '#111' }; await add(l, { x: lg.x + 1.2, z: lg.z, ry: -Math.PI / 2, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 13) % D.NAMES.length], talk: i + 1, fan: 'yourtime-fm' }); }
+      await add({ body: 'm', skin: '#d39a6a', hair: { style: 'buzz', color: '#1d1612' }, top: '#e0503a', topStyle: 'tank', bottom: '#e0503a', bottomStyle: 'shorts', shoes: '#f5f5ff', hat: { type: 'cap', color: '#e0503a' } }, { x: -4, z: 2.6, ry: Math.PI, kind: 'stand', anim: 'idle', name: 'Bademeister Bernd', talk: 0, y: 2 });
     } else if (a.id === 'studio') {
       for (const h of a.hosts) await add(D.TEAM[h.id].look, { x: h.x, z: h.z, ry: h.ry, kind: 'host', host: h.id, team: h.id, anim: 'idle', name: D.TEAM[h.id].name });
     }
@@ -260,6 +277,7 @@
     else if (e.code === 'KeyQ' || k === 'Tab') { e.preventDefault(); moveSel(e.shiftKey ? -1 : 1); }
     else if (e.code === 'KeyM') openMap();
     else if (e.code === 'KeyR') openRadio();
+    else if (e.code === 'KeyT') { e.preventDefault(); roomChat(true); }
     else if (/^Digit[1-7]$/.test(e.code)) runCmd(+e.code.slice(5) - 1);
   });
   addEventListener('keyup', e => { keys[e.code] = false; });
@@ -325,6 +343,8 @@
   function nearest() {
     if (!G.area || !G.player) return null;
     const p = G.player.pos; let best = null, bd = 1e9;
+    if (G.drive) return { kind: 'exitcar', label: '🚶 Aussteigen' };
+    for (const car of G.area.cars || []) { const d = Math.hypot(car.pos.x - p.x, car.pos.z - p.z); if (d < 3 && d < bd) { bd = d; best = { kind: 'car', car, label: '🚗 Einsteigen und losfahren' }; } }
     for (const it of G.area.inter) { const d = Math.hypot(it.x - p.x, it.z - p.z); if (d < it.r && d < bd) { bd = d; best = it; } }
     for (const n of G.area.npcs) { if (n.kind === 'dancer' && G.area.id.startsWith('club:') && false) continue; const d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z); if (d < 1.9 && d < bd) { bd = d; best = { kind: 'npc', npc: n, label: 'Mit ' + n.name + ' reden' }; } }
     for (const r of ON.list()) { if (!r.fig || ON.muted.has(r.id)) continue; const d = Math.hypot(r.pos.x - p.x, r.pos.z - p.z); if (d < 2.2 && d < bd) { bd = d; best = { kind: 'player', r, label: 'Mit ' + r.name + ' …' }; } }
@@ -337,7 +357,7 @@
     return [
       { icon: '✋', label: n ? n.label : 'Aktion', dis: !n, run: act, act: true },
       { icon: '💃', label: 'Emotes', run: () => { G.sub = 'emote'; G.cmdSel = 0; renderCmd(); } },
-      { icon: '💬', label: 'Chat', run: () => openChat() },
+      { icon: '💬', label: 'Chat', run: () => roomChat(true) },
       { icon: '🗨️', label: 'Sagen', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } },
       { icon: '📻', label: 'Radio', run: openRadio },
       { icon: '🗺️', label: 'Karte', run: openMap },
@@ -358,6 +378,8 @@
   function act() {
     const it = G.near; if (!it || G.busy) return;
     stopEmote();
+    if (it.kind === 'car') return carIn(it.car);
+    if (it.kind === 'exitcar') return carOut();
     if (it.kind === 'door') { G.lastDoor = it; return enter(it.to === 'club' ? 'club:' + it.station : it.to); }
     if (it.kind === 'exit') return enter('city', exitSpot(G.area));
     if (it.kind === 'npc') return talk(it.npc);
@@ -368,6 +390,11 @@
     if (it.kind === 'chat') return openChat();
     if (it.kind === 'station') return RW.Site.openStation(it.station);
     if (it.kind === 'player') return playerMenu(it.r);
+    if (it.kind === 'merch') return openMerch();
+    if (it.kind === 'salon') return openSalon();
+    if (it.kind === 'tattoo') return openTattoo();
+    if (it.kind === 'bus') return openBus();
+    if (it.kind === 'dive') return dive();
     if (it.kind === 'cafe') { bubble(G.player, '☕ Mmh, lecker!', 3); emote('cheer'); if (!S.cafeT || Date.now() - S.cafeT > 3600000) { S.cafeT = Date.now(); spark(2, 'Kaffee im Café Funkwelle'); } return; }
     if (it.kind === 'social') return RW.Site.openSocial();
     if (it.kind === 'mitmach') return RW.Site.openMitmach();
@@ -375,6 +402,105 @@
     if (it.kind === 'game') return launchGame(it.game);
     if (it.kind === 'furnish') return openShop('furn');
   }
+  // ---------------------------------------------------------------- Mall: Merch, Friseur, Tattoo
+  function pay(price, what) { if (S.sparks < price) { toast('Dir fehlen noch ' + (price - S.sparks) + ' Funken ✨'); return false; } S.sparks -= price; hud(); save(); sfx(520); if (what) toast(what); return true; }
+  function openMerch() {
+    $('merchSparks').textContent = S.sparks;
+    $('merchList').innerHTML = RW.Style.MERCH.map(m => { const own = owns(m.id), on = S.look.print === m.slug && S.look.topStyle === m.style && S.look.top === m.color; return `<button type="button" class="item${own ? ' own' : ''}" data-m="${m.id}"><img src="assets/logos/${m.slug}.jpg" alt=""><b>${esc(m.name)}</b><small>${on ? '✔ trägst du gerade' : own ? 'anziehen' : m.price + ' ✨'}</small></button>`; }).join('');
+    openPanel('pMerch');
+  }
+  function openSalon() {
+    $('salonStyles').innerHTML = D.HAIR.map(h => `<button type="button" class="${S.look.hair.style === h.id ? 'on' : ''}" data-hs="${h.id}">${esc(h.name)}</button>`).join('');
+    $('salonColors').innerHTML = RW.Style.SALON_COLORS.map(c => `<button type="button" class="sw2${S.look.hair.color === c ? ' on' : ''}" data-hc="${c}" style="background:${c}" aria-label="Haarfarbe ${c}"></button>`).join('');
+    $('salonBeard').hidden = S.look.body !== 'm';
+    $('salonBeard').textContent = S.look.beard ? '🪒 Bart abrasieren (15 ✨)' : '🧔 Bart wachsen lassen (15 ✨)';
+    openPanel('pSalon');
+  }
+  function openTattoo() {
+    const ST = RW.Style, tt = S.look.tattoos || [];
+    if (!G.tatPlace) G.tatPlace = 'ur';
+    $('tatPlace').innerHTML = ST.PLACES.map(pl => { const has = tt.find(t => t.p === pl.id), d = has && ST.TATTOOS.find(x => x.id === has.d); return `<button type="button" class="${G.tatPlace === pl.id ? ' on' : ''}" data-tp="${pl.id}">${esc(pl.name)}${d ? ' · ' + esc(d.name) : ''}</button>`; }).join('');
+    $('tatList').innerHTML = ST.TATTOOS.map(t => `<button type="button" class="item" data-td="${t.id}"><canvas data-tcv="${t.id}" width="96" height="96"></canvas><b>${esc(t.name)}</b><small>${t.price} ✨</small></button>`).join('');
+    $('tatList').querySelectorAll('canvas').forEach(cv => cv.getContext('2d').drawImage(ST.tattoo(cv.dataset.tcv), 0, 0, 96, 96));
+    $('tatRemove').hidden = !tt.find(t => t.p === G.tatPlace);
+    $('tatHint').textContent = S.look.topStyle === 'long' ? 'Tipp: Mit langen Ärmeln sieht man Tattoos am Arm nicht – im Avatar-Studio T-Shirt oder Tanktop wählen.' : 'Wähle eine Stelle und ein Motiv. Weglasern kostet 10 Funken.';
+    openPanel('pTattoo');
+  }
+  function openBus() {
+    const here = G.area.id;
+    $('busList').innerHTML = [['city', '🏙️ RicoReWi City (Platz)'], ['pool', '🏖️ Freibad']].filter(x => x[0] !== here).map(x => `<button type="button" data-bus="${x[0]}">${x[1]}</button>`).join('') + '<p class="hint">Bald fahren Busse zu weiteren Orten.</p>';
+    openPanel('pBus');
+  }
+  async function restyle(change, price, what) {
+    if (!pay(price, what)) return false;
+    change(S.look); save(); await rebuildPlayer();
+    return true;
+  }
+  async function dive() {
+    const p = G.player; openPanel(null);
+    p.pos.set(-13.2, 0, -6); p.y = 3.12; p.vy = 0; p.ry = Math.PI / 2; bubble(p, '3 … 2 … 1 …', 1.5);
+    await new Promise(r => setTimeout(r, 900)); p.vy = 6; p.jumping = true; p.fig.play('jump', { fade: 0.05 });
+    const t0 = performance.now(), go = () => { const k = Math.min(1, (performance.now() - t0) / 900); p.pos.x = -13.2 + k * 4.5; if (k < 1) requestAnimationFrame(go); }; go();
+    quest('emote', 1); if (S.diveDay !== today2()) { S.diveDay = today2(); spark(5, 'Sprung vom Turm!'); }
+  }
+
+  // ---------------------------------------------------------------- Autofahren (Arcade: das Auto fährt in Stick-Richtung, Kamera folgt)
+  function carPush(a, pos, r) {
+    for (const car of a.cars || []) {
+      if (car === G.drive) continue;
+      const c = Math.cos(car.ry), s2 = Math.sin(car.ry), dx = pos.x - car.pos.x, dz = pos.z - car.pos.z;
+      const lx = dx * c - dz * s2, lz = dx * s2 + dz * c, hw = 1.0 + r, hl = 2.2 + r;   // Auto lokal: Breite x, Länge z
+      if (Math.abs(lx) < hw && Math.abs(lz) < hl) {
+        let nx = lx, nz = lz; if (hw - Math.abs(lx) < hl - Math.abs(lz)) nx = Math.sign(lx || 1) * hw; else nz = Math.sign(lz || 1) * hl;
+        pos.x = car.pos.x + nx * c + nz * s2; pos.z = car.pos.z - nx * s2 + nz * c; return true;
+      }
+    }
+    return false;
+  }
+  // Andere Spieler im Auto: Figur ausblenden, Auto an ihre Position hängen
+  function remoteCar(r, on) {
+    if (!r.fig || !E.carModels) return;
+    if (on && !r.car) { r.car = E.carClone(['sedan', 'compact', 'hatchback'][r.id.length % 3], ['#ff3d8b', '#22d3ee', '#ffd45a', '#2fd3a0'][r.id.charCodeAt(0) % 4]); r.fig.root.children.forEach(c => { c.visible = false; }); r.fig.root.add(r.car); }
+    else if (!on && r.car) { r.fig.root.remove(r.car); r.car = null; r.fig.root.children.forEach(c => { c.visible = true; }); }
+  }
+  function carIn(car) {
+    const p = G.player; G.drive = car; car.v = 0; car.ry = car.m.rotation.y;
+    p.fig.root.visible = false; p.pos.set(car.pos.x, 0, car.pos.z); p.ry = car.ry; p.y = 0; p.vy = 0;
+    G.cam.dist = Math.max(G.cam.dist, 7.5); sfx(160); toast('🚗 Los geht’s! Stick/WASD lenkt, Shift = Gas geben, E = aussteigen');
+    G.drivenT = 0; renderCmd();
+  }
+  function carOut() {
+    const p = G.player, car = G.drive; if (!car) return;
+    G.drive = null; car.v = 0;
+    const sx = Math.cos(car.ry), sz = -Math.sin(car.ry);   // Fahrerseite (links)
+    p.pos.set(car.pos.x + sx * 1.9, 0, car.pos.z + sz * 1.9); collide(G.area, p.pos, 0.35);
+    p.fig.root.visible = true; p.ry = car.ry; G.cam.dist = 6.5; sfx(260); renderCmd();
+  }
+  function driveCar(dt, mx, mz, mag) {
+    const p = G.player, a = G.area, car = G.drive, boost = keys.ShiftLeft || keys.ShiftRight || inp.padSprint;
+    let target = 0;
+    if (mag > 0.08) {
+      const yaw = G.cam.yaw, fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
+      const dx = rx * mx - fx * mz, dz = rz * mx - fz * mz, want = Math.atan2(dx, dz);
+      let d = want - car.ry; d = Math.atan2(Math.sin(d), Math.cos(d));
+      if (Math.abs(d) > 2.4 && car.v < 3) target = -5 * mag;   // rückwärts, wenn der Stick nach hinten zeigt
+      else { target = (boost ? 20 : 13) * mag * (1 - Math.min(0.6, Math.abs(d) / 3)); const steer = clamp(d, -1, 1) * 2.4 * Math.min(1, Math.abs(car.v) / 4); car.ry += steer * dt * Math.sign(car.v || 1); }
+    }
+    car.v += (target - car.v) * Math.min(1, dt * (Math.abs(target) > Math.abs(car.v) ? 1.6 : 2.6));
+    const ox = car.pos.x, oz = car.pos.z;
+    car.pos.x += Math.sin(car.ry) * car.v * dt; car.pos.z += Math.cos(car.ry) * car.v * dt;
+    const before = car.pos.clone(); collide(a, car.pos, 1.3); const hit = carPush(a, car.pos, 1.0) || before.distanceTo(car.pos) > 0.01;
+    for (const n of a.npcs) if (Math.hypot(n.pos.x - car.pos.x, n.pos.z - car.pos.z) < 2.2) { car.pos.x = ox; car.pos.z = oz; car.v *= 0.2; if (!n.honkT || G.t > n.honkT) { n.honkT = G.t + 4; bubble(n, 'Hey, pass auf! 😱', 2.5); sfx(400); } break; }
+    if (hit && Math.abs(car.v) > 6) { sfx(90); bubble(p, '💥 Rums!', 1.2); }
+    if (hit) car.v *= 0.4;
+    car.m.position.copy(car.pos); car.m.rotation.y = car.ry;
+    car.m.rotation.z = clamp(-(car.v * 0.004) * Math.sign(mx || 0), -0.04, 0.04);
+    p.pos.set(car.pos.x, 0, car.pos.z); p.ry = car.ry; p.speed = Math.abs(car.v);
+    G.drivenT = (G.drivenT || 0) + Math.abs(car.v) * dt;
+    if (G.drivenT > 300) { G.drivenT = 0; spark(3, 'Spritztour durch RicoReWi City'); }
+    nearUpdate();
+  }
+
   // Miteinander (wie im Club): Herz schenken, abklatschen, anstoßen, zusammen tanzen, Freunde merken
   const SOCIAL = { heart: { icon: '❤️', me: 'hat dir ein Herz geschenkt!', other: 'schenkt ein Herz an', anim: 'yes' }, five: { icon: '✋', me: 'klatscht mit dir ab!', other: 'klatscht ab mit', anim: 'yes' }, toast: { icon: '🥂', me: 'stößt mit dir an!', other: 'stößt an mit', anim: 'arms' }, dance: { icon: '💃', me: 'will mit dir tanzen!', other: 'tanzt mit', anim: 'dance' } };
   function playerMenu(r) {
@@ -407,14 +533,41 @@
     $('fade').classList.add('on'); $('fadeTxt').textContent = g.title + ' startet …';
     setTimeout(() => { location.href = gameUrl(g); }, 350);
   }
-  function jump() { const p = G.player; if (p && p.y <= 0.001 && !G.busy) { p.vy = 5.2; p.fig.play('jumpStart', { once: true, fade: 0.08 }); p.jumping = true; stopEmote(true); } }
+  function jump() { const p = G.player, gy = p && G.area && G.area.groundAt ? G.area.groundAt(p.pos.x, p.pos.z) : 0; if (p && p.y <= gy + 0.001 && !G.busy && !p.swimming) { p.vy = 5.2; p.fig.play('jumpStart', { once: true, fade: 0.08 }); p.jumping = true; stopEmote(true); } }
   function emote(id) {
     const e = D.EMOTES.find(x => x.id === id); if (!e) return;
     const p = G.player; p.emote = e; p.emoteT = e.loop ? 1e9 : 2.2; p.fig.play(e.anim, { once: !e.loop, restart: true, fade: 0.15 });
     quest('emote', 1);
   }
   function stopEmote(silent) { const p = G.player; if (p && p.emote) { p.emote = null; if (!silent) p.fig.play('idle'); } }
-  function say(i) { const txt = D.PHRASES[i]; bubble(G.player, txt); ON.event('say', i); G.sub = null; G.cmdSel = 0; }
+  // ---------------------------------------------------------------- Raum-Chat (frei, flüchtig: nichts wird gespeichert)
+  const CF = () => root.AnMaChaChatFilter;
+  function chatClean(v) { const t = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 140); if (!t) return ''; const f = CF(); return f ? f.mask(t) : t; }
+  function chatLine(who, text, me) {
+    const log = $('rchatLog'), el = document.createElement('div');
+    el.className = 'ln' + (me ? ' me' : ''); el.innerHTML = '<b>' + esc(who) + ':</b> ' + esc(text);
+    log.appendChild(el); while (log.children.length > 40) log.firstChild.remove();
+    log.scrollTop = log.scrollHeight; log.hidden = false;
+    setTimeout(() => el.classList.add('old'), 25000);
+  }
+  let chatLast = 0;
+  function roomChat(open) {
+    const bar = $('rchat'); bar.classList.toggle('open', !!open); $('rchatLog').hidden = false;
+    if (open) { $('rchatIn').value = ''; $('rchatMsg').textContent = ''; const f = () => { if (document.activeElement !== $('rchatIn')) $('rchatIn').focus({ preventScroll: true }); }; f(); setTimeout(f, 30); setTimeout(f, 150); } else { $('rchatIn').blur(); $('rchatMsg').textContent = ''; }
+  }
+  function sendRoom() {
+    const inp = $('rchatIn'), raw = inp.value.replace(/\s+/g, ' ').trim(); if (!raw) return roomChat(false);
+    const f = CF(), ck = f ? f.check(raw) : { ok: true, text: raw };
+    if (!ck.ok) { $('rchatMsg').textContent = '⚠️ ' + ((f && f.REASON && f.REASON[ck.reason]) || 'Bitte freundlich bleiben – keine Links, Kontaktdaten oder Beleidigungen.'); return; }
+    if (/(https?:|www\.|\.(de|com|net|org)\b|@\w|\d{5,})/i.test(raw)) { $('rchatMsg').textContent = '⚠️ Links, Kontaktdaten und Nummern gehen hier nicht.'; return; }
+    if (Date.now() - chatLast < 1600) { $('rchatMsg').textContent = '⏳ Kurz durchatmen …'; return; }
+    chatLast = Date.now(); const t = (ck.text || raw).slice(0, 140);
+    bubble(G.player, t, 6); chatLine('Du', t, true); ON.event('msg', t); quest('chat', 1);
+    inp.value = ''; $('rchatMsg').textContent = '';
+    if (touch) roomChat(false);
+  }
+
+  function say(i) { const txt = D.PHRASES[i]; bubble(G.player, txt); chatLine('Du', txt, true); ON.event('say', i); G.sub = null; G.cmdSel = 0; }
 
   // Sprechblasen über Figuren (HTML, scharf auf jedem Bildschirm)
   const bubbles = new Map();
@@ -466,6 +619,11 @@
       out.push({ t: 'Stell dich auf die Tanzfläche und tanz mit – dafür gibt es Funken!', btns: [{ label: '💃 Tanzen', primary: true, run: () => { closeTalk(); emote('dance'); } }, { label: '💖 Wünschen', run: () => { closeTalk(); RW.Site.openWish(inClub.slug); } }] });
       return out;
     }
+    if (n.kind === 'staff') {
+      const sh = { merch: ['Hi! Hier gibt es Shirts und Hoodies mit den Logos aller Sender – frisch gedruckt.', openMerch, '👕 Merch ansehen'], salon: ['Willkommen bei Haarscharf! Neue Frisur oder neue Farbe? Setz dich!', openSalon, '💇 Frisur wählen'], tattoo: ['Hey! Bei Ink & Radio stechen wir echte Motive – Notenschlüssel, Radiowelle, Rose und mehr.', openTattoo, '🖋️ Motive ansehen'] }[n.shop];
+      return [{ t: sh[0], btns: [{ label: sh[2], primary: true, run: () => { closeTalk(); sh[1](); } }] }];
+    }
+    if (n.kind === 'mannequin') return ['… (Die Schaufensterpuppe trägt Merch aus dem Store nebenan.)'];
     if (n.kind === 'superfan') {
       return [{ t: 'OMG, du bist es wirklich! 😍 Ich bin dein allergrößter Fan! Ich hab dich sofort erkannt!', btns: [
         { label: '✍️ Autogramm geben', primary: true, run: () => { n.calm = G.t + 180; bubble(n, 'Danke!!! Das häng ich mir übers Bett! 🥰', 4); n.fig.play('arms', { once: true }); spark(5, 'Autogramm für Fan-Fritzi'); closeTalk(); } },
@@ -703,16 +861,18 @@
     for (const cl of a.colliders) { if (cl.x1 - cl.x0 < 5) continue; const [x0, y0] = P(cl.x0, cl.z0); g.fillStyle = '#6b6f80'; g.fillRect(x0, y0, (cl.x1 - cl.x0) * sx, (cl.z1 - cl.z0) * sz); }
     const doors = a.inter.filter(i => i.kind === 'door');
     for (const d of doors) { const [x, y] = P(d.x, d.z); g.fillStyle = d.color || '#fff'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); }
+    { const [bx, by] = P(40.6, -18); g.fillStyle = '#ffd45a'; g.fillRect(bx - 5, by - 5, 10, 10); }
     const [tx, ty] = P(0, -16); g.fillStyle = '#ff2222'; g.beginPath(); g.arc(tx, ty, 6, 0, 7); g.fill();
     if (G.area && G.area.id === 'city') { const [mx, my] = P(G.player.pos.x, G.player.pos.z); g.fillStyle = '#fff'; g.strokeStyle = '#ff3d8b'; g.lineWidth = 3; g.beginPath(); g.arc(mx, my, 8, 0, 7); g.fill(); g.stroke(); }
     const dests = [{ n: '⛲ Platz & Brunnen', x: 0, z: 20, ry: Math.PI }, { n: '📡 Funkturm', x: 0, z: -9, ry: Math.PI }].concat(
-      doors.map(d => ({ n: (d.to === 'club' ? '🎧 ' + D.station(d.station).name : d.to === 'studio' ? '🎙️ AnMaCha City – Studio' : d.to === 'arcade' ? '🕹️ Spielhalle' : '🏠 Mein Zuhause'), x: d.x, z: d.z, door: d })),
-      [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }]);
+      doors.map(d => ({ n: (d.to === 'club' ? '🎧 ' + D.station(d.station).name : d.to === 'studio' ? '🎙️ AnMaCha City – Studio' : d.to === 'arcade' ? '🕹️ Spielhalle' : d.to === 'mall' ? '🛍️ RicoReWi Mall (Merch, Friseur, Tattoo)' : '🏠 Mein Zuhause'), x: d.x, z: d.z, door: d })),
+      [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }, { n: '🚌 Bushaltestelle (Freibad)', x: 38.6, z: -18, ry: -Math.PI / 2 }]);
     $('mapList').innerHTML = dests.map((d, i) => `<button type="button" data-i="${i}">${esc(d.n)}</button>`).join('');
     $('mapList').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = dests[+b.dataset.i]; openPanel(null); travel(d); };
     openPanel('pMap');
   }
   async function travel(d) {
+    if (G.drive) carOut();
     const ry = d.door ? Math.atan2(d.door.x - doorFace(d.door).x, d.door.z - doorFace(d.door).z) + Math.PI : d.ry;
     if (!G.area || G.area.id !== 'city') await enter('city', { x: d.x, z: d.z, ry });
     else { G.player.pos.set(d.x, 0, d.z); G.player.ry = ry; G.cam.yaw = ry + Math.PI; }
@@ -720,13 +880,14 @@
 
   // ---------------------------------------------------------------- Live-Welt (alle Spieler, nur online) – js/online.js
   const ON = RW.Online;
-  const AREA_NAME = id => id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle' }[id] || id;
+  const AREA_NAME = id => id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad' }[id] || id;
   function onlineCtx() {
     return {
       name: () => S.name || '',
       look: () => S.look,
-      player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +p.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: p.fig.curName || 'idle' }; },
-      onEvent: (r, k, v) => { if (k === 'say') bubble(r, D.PHRASES[v | 0] || '…', 4); else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
+      player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +p.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.fig.curName || 'idle' }; },
+      onAnim: (r, an) => remoteCar(r, an === 'drive'),
+      onEvent: (r, k, v) => { if (k === 'msg') { const t = chatClean(v); if (t) { bubble(r, t, 6); chatLine(r.name, t); } } else if (k === 'say') { bubble(r, D.PHRASES[v | 0] || '…', 4); chatLine(r.name, D.PHRASES[v | 0] || '…'); } else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
       onDrop: r => { const b = bubbles.get(r); if (b) { b.el.remove(); bubbles.delete(r); } },
       onState: (st, msg) => {
         const box = $('netDown');
@@ -776,7 +937,7 @@
   async function gotoArea(id) {
     openPanel(null);
     if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
-    if (id.startsWith('club:') || id === 'studio' || id === 'arcade') return enter(id);
+    if (id.startsWith('club:') || ['studio', 'arcade', 'mall', 'pool'].includes(id)) return enter(id);
   }
 
   // ---------------------------------------------------------------- Bewegung und Kamera
@@ -798,8 +959,9 @@
       mx += joy.x + (inp.padX || 0); mz += joy.y + (inp.padZ || 0);
     }
     const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
+    if (G.drive) return driveCar(dt, mx, mz, Math.min(1, l));
     const mag = Math.min(1, l), sprint = keys.ShiftLeft || keys.ShiftRight || inp.padSprint || (touch && mag > 0.95);
-    const sp = mag * (sprint ? 6.4 : 3.6);
+    const sp = mag * (sprint ? 6.4 : 3.6) * (G.player.swimming ? 0.55 : 1);
     if (mag > 0.05) {
       stopEmote(true);
       // Laufrichtung relativ zur Kamera
@@ -808,16 +970,21 @@
       const tr = Math.atan2(dx, dz); let d = tr - p.ry; d = Math.atan2(Math.sin(d), Math.cos(d)); p.ry += d * Math.min(1, dt * 12);
       const ox = p.pos.x, oz = p.pos.z;
       p.pos.x += dx / Math.max(0.001, Math.hypot(dx, dz)) * sp * dt; p.pos.z += dz / Math.max(0.001, Math.hypot(dx, dz)) * sp * dt;
-      collide(a, p.pos, 0.35);
+      collide(a, p.pos, 0.35); carPush(a, p.pos, 0.35);
       const moved = Math.hypot(p.pos.x - ox, p.pos.z - oz);
       if (a.id === 'city') { p.walked += moved; if (p.walked > 10) { quest('walk', Math.floor(p.walked)); p.walked %= 1; } }
+      else if (p.swimming) { p.swum = (p.swum || 0) + moved; if (p.swum > 10) { quest('swim', Math.floor(p.swum)); p.swum %= 1; } }
     }
     // Springen und Schwerkraft
-    if (p.vy !== 0 || p.y > 0) { p.vy -= 14 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.vy = 0; if (p.jumping) { p.jumping = false; p.fig.play('land', { once: true, fade: 0.06 }); p.landT = 0.25; } } }
+    const gy = a.groundAt ? a.groundAt(p.pos.x, p.pos.z) : 0, inWater = a.waterAt && a.waterAt(p.pos.x, p.pos.z);
+    if (p.y < gy - 0.01) { p.y = gy; p.vy = 0; }   // aus dem Becken klettern
+    if (p.vy !== 0 || p.y > gy + 0.001) { p.vy -= 14 * dt; p.y += p.vy * dt; if (p.y <= gy) { const fall = p.vy; p.y = gy; p.vy = 0; if (inWater && fall < -4) { bubble(G.player, '💦 Platsch!', 2); sfx(220); } if (p.jumping) { p.jumping = false; if (!inWater) { p.fig.play('land', { once: true, fade: 0.06 }); p.landT = 0.25; } } } }
+    p.swimming = inWater && p.y <= gy + 0.05;
     if (p.landT > 0) p.landT -= dt;
     // Bewegung abspielen
     if (!p.emote && !p.landT) {
-      const anim = p.y > 0.05 ? 'jump' : sp > 4.5 ? 'sprint' : sp > 2.6 ? 'jog' : sp > 0.3 ? 'walk' : 'idle';
+      const anim = p.swimming ? 'swim' : p.y > gy + 0.05 ? 'jump' : sp > 4.5 ? 'sprint' : sp > 2.6 ? 'jog' : sp > 0.3 ? 'walk' : 'idle';
+      if (p.swimming) p.fig.speed(sp > 0.3 ? 1 : 0.35);
       if (p.fig.curName !== anim && !(p.jumping && p.fig.curName === 'jumpStart' && p.vy > 2)) p.fig.play(anim, { fade: 0.15 });
       if (anim === 'walk') p.fig.speed(0.6 + sp / 3.6 * 0.5);
     } else if (p.emote && !p.emote.loop) { p.emoteT -= dt; if (p.emoteT <= 0) stopEmote(); }
@@ -833,6 +1000,9 @@
       }
     }
     // Ziel in der Nähe → Befehlsmenü
+    nearUpdate();
+  }
+  function nearUpdate() {
     const n = nearest(), was = G.near; G.near = n;
     if ((n && n.label) !== (was && was.label)) { if (n && !G.sub) G.cmdSel = 0; renderCmd(); }
     $('prompt').hidden = !n || !!G.panel; if (n) $('promptTxt').textContent = n.label;
@@ -843,7 +1013,7 @@
       // Kamera folgt sanft hinter die Figur
       let d = p.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 0.9);
     }
-    const head = 1.55 + p.y * 0.6;
+    const head = 1.55 + p.y * (p.y < 0 ? 0.9 : 0.6);
     const tx = p.pos.x, ty = head + (G.editing ? -0.35 : 0), tz = p.pos.z;
     c.cx += (tx - c.cx) * Math.min(1, dt * 10); c.cy += (ty - c.cy) * Math.min(1, dt * 10); c.cz += (tz - c.cz) * Math.min(1, dt * 10);
     let dist = c.dist; const ox = Math.sin(c.yaw) * Math.cos(c.pitch), oz = Math.cos(c.yaw) * Math.cos(c.pitch), oy = Math.sin(c.pitch);
@@ -856,6 +1026,7 @@
       if (out || hit) { dist = Math.max(1.2, s - 0.3); break; }
     }
     if (!a.sky) dist = Math.min(dist, 4.2);
+    if (G.drive) { const car = G.drive; if (Math.abs(car.v) > 2 && !drag.id) { let d = car.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 1.6); } }
     E.camera.position.set(c.cx + ox * dist, Math.max(0.35, c.cy + oy * dist), c.cz + oz * dist);
     if (!a.sky) E.camera.position.y = Math.min(E.camera.position.y, (a.id.startsWith('club:') ? 7.5 : a.id === 'studio' ? 4.7 : a.id === 'arcade' ? 5.2 : 3.4));
     E.camera.lookAt(c.cx, c.cy, c.cz);
@@ -888,7 +1059,7 @@
       } else { n.goT = 0; walkTo(n, n.home.x, n.home.z, dt, 1.4); }
     } else if (n.kind === 'guest') {
       if (!n.tgt || walkTo(n, n.tgt.x, n.tgt.z, dt, 1.1)) { if (!n.waitT || G.t > n.waitT) { if (n.tgt) n.waitT = G.t + 3 + Math.random() * 4; const g = n.guest; n.tgt = { x: g.x + (Math.random() - 0.5) * 8, z: g.z + (Math.random() - 0.5) * 6 }; } }
-      if (n.waitT && G.t < n.waitT && dist < 6) { n.ry = Math.atan2(p.x - n.pos.x, p.z - n.pos.z); if (!n.hiT || G.t > n.hiT) { n.hiT = G.t + 20; bubble(n, 'Hallo! 👋', 2.5); n.fig.play('yes', { once: true }); } }
+      if (n.waitT && G.t < n.waitT && dist < 6) { n.ry = Math.atan2(p.x - n.pos.x, p.z - n.pos.z); if (!n.hiT || G.t > n.hiT) { n.hiT = G.t + 20; bubble(n, n.guest.hi ? n.guest.hi[(Math.random() * n.guest.hi.length) | 0] : 'Hallo! 👋', 3); n.fig.play('yes', { once: true }); } }
       if (n.pet) { const pp = n.pet.root.position, bx = n.pos.x + Math.sin(n.ry + 2.2) * 1.2, bz = n.pos.z + Math.cos(n.ry + 2.2) * 1.2, dx = bx - pp.x, dz = bz - pp.z, dd = Math.hypot(dx, dz);
         if (dd > 0.3) { pp.x += dx / dd * Math.min(dd, 2.5 * dt); pp.z += dz / dd * Math.min(dd, 2.5 * dt); n.pet.root.rotation.y = Math.atan2(dx, dz); n.pet.play('walk'); } else n.pet.play('idle'); n.pet.update(dt); }
     }
@@ -912,6 +1083,7 @@
         n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry;
       }
       else if ((n.kind === 'superfan' || n.kind === 'journalist' || n.kind === 'guest') && !n.talking) moveSmart(n, dt);
+      else if (n.kind === 'swimmer' && !n.talking) { n.pos.x += n.dir * dt * 1.1; if (n.pos.x > 10.5 || n.pos.x < -10.5) n.dir *= -1; n.ry = n.dir > 0 ? Math.PI / 2 : -Math.PI / 2; n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry; }
       // Figuren weit weg seltener animieren (spart Leistung)
       const far = n.pos.distanceToSquared(G.player.pos) > 900;
       n.skip = (n.skip || 0) + dt; if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; }
@@ -994,12 +1166,37 @@
     $('radioVol').addEventListener('input', e => { S.vol = clamp(+e.target.value / 100, 0, 1); audio.volume = S.vol; save(); });
     // Online
     $('onAll').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) gotoArea(b.dataset.goto); });
+    // Mall und Bus
+    $('merchList').addEventListener('click', async e => {
+      const b = e.target.closest('button[data-m]'); if (!b) return;
+      const m = RW.Style.MERCH.find(x => x.id === b.dataset.m); if (!m) return;
+      const wear = l => { l.top = m.color; l.topStyle = m.style; l.print = m.slug; };
+      if (owns(m.id)) { wear(S.look); save(); rebuildPlayer(); toast('👕 Angezogen: ' + m.name); }
+      else if (await restyle(wear, m.price, '🛍️ Gekauft und angezogen: ' + m.name)) { S.owned.push(m.id); save(); quest('style', 1); }
+      openMerch();
+    });
+    $('merchOff').addEventListener('click', () => { if (!S.look.print) return; delete S.look.print; save(); rebuildPlayer(); toast('Aufdruck abgelegt'); openMerch(); });
+    $('salonStyles').addEventListener('click', async e => { const b = e.target.closest('button[data-hs]'); if (!b || S.look.hair.style === b.dataset.hs) return; if (await restyle(l => { l.hair = Object.assign({}, l.hair, { style: b.dataset.hs }); }, 15, '💇 Neue Frisur!')) openSalon(); });
+    $('salonColors').addEventListener('click', async e => { const b = e.target.closest('button[data-hc]'); if (!b || S.look.hair.color === b.dataset.hc) return; if (await restyle(l => { l.hair = Object.assign({}, l.hair, { color: b.dataset.hc }); }, 15, '🎨 Neue Haarfarbe!')) openSalon(); });
+    $('salonBeard').addEventListener('click', async () => { if (await restyle(l => { if (l.beard) delete l.beard; else l.beard = l.hair.color; }, 15, S.look.beard ? '🪒 Frisch rasiert!' : '🧔 Bart steht dir!')) openSalon(); });
+    $('tatPlace').addEventListener('click', e => { const b = e.target.closest('button[data-tp]'); if (b) { G.tatPlace = b.dataset.tp; openTattoo(); } });
+    $('tatList').addEventListener('click', async e => {
+      const b = e.target.closest('button[data-td]'); if (!b) return;
+      const t = RW.Style.TATTOOS.find(x => x.id === b.dataset.td), pl = G.tatPlace || 'ur';
+      if (await restyle(l => { l.tattoos = (l.tattoos || []).filter(x => x.p !== pl).concat([{ d: t.id, p: pl }]).slice(-4); }, t.price, '🖋️ Frisch gestochen: ' + t.name)) { quest('style', 1); openTattoo(); }
+    });
+    $('tatRemove').addEventListener('click', async () => { const pl = G.tatPlace; if (await restyle(l => { l.tattoos = (l.tattoos || []).filter(x => x.p !== pl); }, 10, '✨ Weggelasert')) openTattoo(); });
+    $('busList').addEventListener('click', e => { const b = e.target.closest('button[data-bus]'); if (!b) return; openPanel(null); sfx(330); toast('🚌 Linie 24 fährt los …'); gotoArea(b.dataset.bus); });
     $('onHere').addEventListener('click', e => { const b = e.target.closest('[data-mute]'); if (!b) return; const id = b.dataset.mute; if (ON.muted.has(id)) ON.muted.delete(id); else ON.muted.add(id); openOnline(); });
     $('onCopy').addEventListener('click', async () => { const u = inviteLink(); try { if (navigator.share && touch) await navigator.share({ title: 'RicoReWi World', text: 'Komm in die RicoReWi World – wir sind schon da!', url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert – schick ihn deinen Freunden'); } } catch (e) { } });
     $('netRetry').addEventListener('click', () => { $('netDownTxt').textContent = 'Verbinde neu …'; ON.lookChanged(); });
     $('chatSend').addEventListener('click', () => RW.Site.sendChat());
     $('chatIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); RW.Site.sendChat(); } });
-    $('btnChat').addEventListener('click', () => openChat());
+    $('btnChat').addEventListener('click', () => roomChat(!$('rchat').classList.contains('open')));
+    $('rchatSend').addEventListener('click', sendRoom);
+    $('rchatWall').addEventListener('click', () => { roomChat(false); openChat(); });
+    $('rchatClose').addEventListener('click', () => roomChat(false));
+    $('rchatIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); sendRoom(); } else if (e.key === 'Escape') { e.preventDefault(); roomChat(false); } });
     // Einstellungen
     $('setQ').addEventListener('change', e => { S.quality = +e.target.value; saveNow(); toast('Grafik wird neu geladen …'); setTimeout(() => location.reload(), 500); });
     $('setMusic').addEventListener('change', e => { S.music = e.target.checked; save(); setRadio(areaStation(G.area)); });

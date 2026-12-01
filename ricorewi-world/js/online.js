@@ -73,7 +73,7 @@
       if (d.l) { r.look = d.l; r.lv = d.lv; r.needFig = true; O.need.delete(d.id); } else if (d.lv !== r.lv) O.need.add(d.id);
       const last = r.snaps[r.snaps.length - 1];
       if (!last || d.t > last.t) { r.snaps.push({ t: d.t, x: d.p[0], y: d.p[1], z: d.p[2], r: d.p[3] }); if (r.snaps.length > 8) r.snaps.shift(); }
-      if (d.a !== r.anim) { r.anim = d.a; if (r.fig) r.fig.play(d.a, { fade: 0.2, once: ['jumpStart', 'land', 'yes', 'roll'].includes(d.a) }); }
+      if (d.a !== r.anim) { r.anim = d.a; if (r.fig) { r.fig.play(d.a, { fade: 0.2, once: ['jumpStart', 'land', 'yes', 'roll'].includes(d.a) }); if (ctx && ctx.onAnim) ctx.onAnim(r, d.a); } }
       // Ereignisse (Sätze, Chat-Beiträge); beim ersten Sehen nichts nachspielen
       const evs = d.e || []; const top = evs.reduce((m, e) => Math.max(m, e[0]), 0);
       if (r.seq == null) r.seq = top;
@@ -92,7 +92,7 @@
       if (performance.now() - r.t > TTL_MS) { drop(id); continue; }
       if (r.needFig && !r.making && r.look) {
         r.making = true; r.needFig = false;
-        E.kit.make(r.look).then(f => { if (O.remotes[id] !== r) { f.dispose(); return; } if (r.fig) r.fig.dispose(); r.fig = f; r.making = false; f.play(r.anim || 'idle', { fade: 0 }); f.root.position.copy(r.pos); }).catch(() => { r.making = false; });
+        E.kit.make(r.look).then(f => { if (O.remotes[id] !== r) { f.dispose(); return; } if (r.fig) r.fig.dispose(); r.fig = f; r.making = false; f.play(r.anim || 'idle', { fade: 0 }); f.root.position.copy(r.pos); r.car = null; if (ctx && ctx.onAnim) ctx.onAnim(r, r.anim); }).catch(() => { r.making = false; });
       }
       // Position zwischen zwei Meldungen einblenden
       const s = r.snaps; if (s.length) {

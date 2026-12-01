@@ -129,8 +129,23 @@
       lines: ['Hi, ich bin Jannis von der Bunten Insel! Das hier ist mein Taschi.', 'Auf der Bunten Insel fahren wir RC-Auto, besuchen den Bauernhof und erleben jeden Tag was Neues.', 'Willst du mal vorbeikommen?'] },
     { id: 'velvet', name: 'Velvet', look: { body: 'w', skin: '#b07a4e', hair: { style: 'long', color: '#c9a2ff' }, top: '#c9a2ff', topStyle: 'tank', bottom: '#2a1a3a', bottomStyle: 'pants', shoes: '#ffd45a', hat: { type: 'sunglasses', color: '#111' } },
       game: { eg: 'pride-city', rr: 'pride-city', title: 'Pride City' }, x: 23, z: -16,
-      lines: ['Hallo Darling! Ich bin Velvet aus Pride City. 🌈', 'Bei uns ist jede und jeder willkommen – genau wie hier.', 'Schau doch mal in Pride City vorbei!'] }
+      lines: ['Hallo Darling! Ich bin Velvet aus Pride City. 🌈', 'Bei uns ist jede und jeder willkommen – genau wie hier.', 'Schau doch mal in Pride City vorbei!'] },
+    { id: 'aeru', name: 'AERU', proc: 'aeru', game: { eg: 'aeru', rr: 'aeru', title: 'AERU – Die Sterneninseln' }, x: -22, z: -16, hi: ['Fiuuu! 🌬️', 'Hallo! Spürst du den Wind?'],
+      lines: ['Hallo! Ich bin Aeru, der kleine Winddrache von den Sterneninseln. 🐉', 'Die Stille hatte unseren Himmel verstummen lassen – mit meinem Wind habe ich die Alten aus dem Kristall befreit.', 'Hier unten hört man überall Radio. Bei uns singt nur der Wind!', 'Flieg doch mal mit mir über die Sterneninseln!'] }
   ];
+  // Brainrot-Figuren aus „Brainrot Parkour“ (BRChars-Kennung in br); sie reimen auf Italienisch wie im Spiel
+  const BR_GAME = { eg: 'brainrot-parkour', rr: 'brainrot-parkour', title: 'Brainrot Parkour' };
+  D.BRAINROT = [
+    { br: 'pinguino', x: -12, z: 14 }, { br: 'toastini', x: 13, z: 14 }, { br: 'hippo', x: -14, z: -2 }, { br: 'raccoon', x: 14, z: -2 },
+    { br: 'espressino', x: 17, z: -20 }, { br: 'cactopudel', x: -26, z: 6 },
+    { br: 'fenicottero', x: -20, z: 10, area: 'pool' }, { br: 'gelatone', x: 8, z: 8, area: 'pool' }, { br: 'pturbo', x: 24, z: 6, area: 'pool' },
+    { br: 'lavatrice', x: -3, z: 2, area: 'mall' }
+  ];
+  D.brainrotGuest = b => {
+    const c = root.BRChars && root.BRChars.byId(b.br), name = c ? c.name : b.br, say = c ? c.say : ['Mamma mia!'];
+    return { id: 'br-' + b.br, name, br: b.br, game: BR_GAME, x: b.x, z: b.z, area: b.area || 'city', hi: say,
+      lines: [say[0], 'Ciao! Ich bin ' + name + ' – ein echter Brainrot aus „Brainrot Parkour“. 😂', 'Ich liebe Radio! Am liebsten singe ich mit: „' + say[1] + '“', 'Hüpf mit mir über die Dächer – wer schafft den Parkour?'] };
+  };
 
   // ---------------------------------------------------------------- Schlaue Bewohner
   // Fans: Lieblingssender + Live-Song; Superfan folgt dir (harmlos, will Autogramm); Journalisten mit Interview + echten Musikfakten (Wikipedia, Magazin)
@@ -164,10 +179,13 @@
     { id: 'arcade', text: 'Starte ein Spiel in der Spielhalle', goal: 1, reward: 25 },
     { id: 'emote', text: 'Zeig 5 Emotes', goal: 5, reward: 15 },
     { id: 'studio', text: 'Besuche das AnMaCha-Podcast-Studio', goal: 1, reward: 20 },
-    { id: 'walk', text: 'Laufe 500 Meter durch die Stadt', goal: 500, reward: 25 }
+    { id: 'walk', text: 'Laufe 500 Meter durch die Stadt', goal: 500, reward: 25 },
+    { id: 'style', text: 'Lass dich in der Mall stylen (Merch, Friseur oder Tattoo)', goal: 1, reward: 20 },
+    { id: 'swim', text: 'Schwimm 100 Meter im Freibad', goal: 100, reward: 25 },
+    { id: 'chat', text: 'Schreib 3 Nachrichten im Raum-Chat', goal: 3, reward: 15 }
   ];
 
-  // Feste Sätze für Online-Treffen (kein freier Chat – sicher für alle Altersgruppen).
+  // Feste Sätze für Online-Treffen (schnell per Controller; freier Text geht über den Raum-Chat).
   D.PHRASES = ['Hallo! 👋', 'Cooler Sender! 📻', 'Lass tanzen! 💃', 'Komm mit! ➡️', 'Gute Musik! 🎶', 'Haha 😂', 'Danke! 🙏', 'Bis gleich! 👋', 'Wo bist du? 🗺️', 'Nice Outfit! 😎', 'Wünsch dir was! 💖', 'Gute Nacht! 🌙'];
   D.EMOTES = [
     { id: 'wave', icon: '👋', name: 'Winken', anim: 'yes', free: true },
@@ -184,6 +202,7 @@
     andrew: { name: 'Andrew', look: { body: 'm', skin: '#e8b88a', hair: { style: 'short', color: '#3a2a1a' }, beard: '#3a2a1a', top: '#ff8a1e', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff' } },
     marco: { name: 'Marco', look: { body: 'm', skin: '#f3d2b3', hair: { style: 'spiky', color: '#1d1612' }, top: '#161d3a', topStyle: 'long', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#1d1d22', hat: { type: 'cap', color: '#ffd45a' } } }
   };
+  // abwechselnd weiblich (gerade Stelle) und männlich – game.js wählt danach den passenden Namen zum Körper
   D.NAMES = ['Lena', 'Jonas', 'Mia', 'Ben', 'Emma', 'Paul', 'Sofia', 'Elias', 'Hannah', 'Noah', 'Lea', 'Finn', 'Clara', 'Luis', 'Ida', 'Tom', 'Nele', 'Max', 'Ayla', 'Can'];
   D.TALK = [
     'Hast du schon den Club von {st} gesehen? Da ist heute richtig was los!',

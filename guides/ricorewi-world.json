@@ -147,6 +147,39 @@
    "p": [
     "Name, Aussehen, Funken, Käufe, Lieblingssender, Aufgaben und dein Platz in der Stadt werden automatisch auf dem Gerät gespeichert. In den Einstellungen kannst du den Spielstand mit deinem Google-Konto sichern und auf anderen Geräten weiterspielen. Dort stellst du auch die Grafik (Schnell, Normal, Hoch) und die Radio-Musik ein."
    ]
+  },
+  {
+   "t": "Raum-Chat",
+   "p": [
+    "Mit T (PC) oder 💬 (Handy) öffnest du den Raum-Chat. Was du schreibst, lesen alle, die gerade am selben Ort sind – als Zeile im Chat und als Sprechblase über deiner Figur.",
+    "Der Chat wird nicht gespeichert: Nach einem Neustart des Spiels ist er leer. Links, Kontaktdaten und Beleidigungen werden blockiert; störende Spieler schaltest du im Online-Fenster stumm. Mit 📝 kommst du zur Hörer-Wand von ricorewi-radio.de."
+   ]
+  },
+  {
+   "t": "RicoReWi Mall",
+   "p": [
+    "Die Mall liegt im Osten der Stadt (Turm an der Ostseite, Eingang nach Westen). Drinnen gibt es drei Läden:",
+    "Merch Store: T-Shirts (60 ✨) und Hoodies (90 ✨) mit dem Logo jedes Senders – einmal gekauft, jederzeit wieder anziehbar. Salon Haarscharf: neue Frisur, Haarfarbe oder Bart für je 15 ✨. Ink & Radio Tattoo: zehn echte Motive an Ober- oder Unterarmen, Weglasern kostet 10 ✨."
+   ]
+  },
+  {
+   "t": "Freibad",
+   "p": [
+    "Die Bushaltestelle „Linie 24“ steht an der Ostseite der Stadt. Der Bus bringt dich ins Freibad mit großem Becken, Kinderbecken, Sprungturm, Rutsche, Liegewiese und Pool-Bar mit YourTime-FM.",
+    "Im Becken schwimmst du automatisch, Springen geht dort nicht. Vom Sprungturm springst du mit „Aktion“ am Turmfuß."
+   ]
+  },
+  {
+   "t": "Autofahren",
+   "p": [
+    "Bunte Autos stehen am Straßenrand. „Aktion“ daneben = einsteigen. Das Auto fährt in die Richtung, in die du den Stick bzw. WASD drückst; die Kamera folgt von hinten. Umschalt/RT gibt mehr Gas, nochmal „Aktion“ = aussteigen. Fußgänger und Gebäude bremsen dich aus."
+   ]
+  },
+  {
+   "t": "Gäste aus anderen Spielen",
+   "p": [
+    "Neben Zotik, Jannis und Velvet besuchen dich AERU, der kleine Winddrache aus „AERU – Die Sterneninseln“, und die Brainrots aus „Brainrot Parkour“ (z. B. Pinguino Spaghettino, Hippo Ballerina, Raccoonini) – in der Stadt, im Freibad und in der Mall. Sprich sie an, sie reimen auf Italienisch und laden dich in ihr Spiel ein."
+   ]
   }
  ],
  "ratgeber": [
@@ -191,6 +224,16 @@
     "Eine Tür reagiert nicht? Geh näher heran, bis „Aktion“ den Namen der Tür zeigt.",
     "„Keine Verbindung zur Welt“? RicoReWi World braucht Internet – prüfe die Verbindung und tippe auf „Erneut verbinden“."
    ]
+  },
+  {
+   "t": "Stil und Freizeit",
+   "list": [
+    "Sammle erst Funken und kauf dann ein Senderhemd – im Club deines Lieblingssenders fällst du damit auf.",
+    "Tattoos am Arm sieht man nur mit T-Shirt oder Tanktop, nicht mit Hoodie.",
+    "Täglich einmal vom Sprungturm springen bringt 5 Funken.",
+    "Lange Spritztouren mit dem Auto bringen ab und zu Funken.",
+    "Neue Aufgaben: Mall-Styling, 100 m schwimmen, 3 Nachrichten im Raum-Chat."
+   ]
   }
  ],
  "loesung": [
@@ -234,6 +277,14 @@
     "Im Club von Christmasradio24 steht ein geschmückter Weihnachtsbaum, bei RadioFloh! hängen bunte Luftballons, bei Rapradio24 gibt es eine Graffiti-Wand.",
     "Nachts leuchten am Funkturm rote Warnlichter und über der Stadt funkeln Sterne."
    ]
+  },
+  {
+   "t": "Neue Orte finden",
+   "list": [
+    "Mall: Osten der Stadt, Eingang an der Westseite des Turms (ca. x 66, z 22); auch über die Karte.",
+    "Bus Linie 24: Ostseite (ca. x 40, z −18); fährt ins Freibad und zurück.",
+    "Autos: am Nord-, Ost- und Westrand der Innenstadt."
+   ]
   }
  ],
  "faq": [
@@ -252,6 +303,10 @@
   {
    "q": "Wo wünsche ich mir einen Song?",
    "a": "Am Wunsch-Terminal in jedem Club oder im Menü: Song suchen, „Wünschen“ – direkt im Spiel, wie auf ricorewi-radio.de."
+  },
+  {
+   "q": "Wird der Raum-Chat gespeichert?",
+   "a": "Nein. Nachrichten gehen nur an die Spieler, die gerade am selben Ort sind, und sind nach einem Neustart weg."
   }
  ]
 }
