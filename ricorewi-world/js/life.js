@@ -374,6 +374,7 @@
   RW.Life = {
     init(ctx) { C = ctx; defaults(); return load().then(() => { hudDraw(); $('lifeChip').addEventListener('click', () => openLife()); $('lifeBody').addEventListener('click', onLifeClick); }); },
     canWork, shift: () => shift(),
+    emoIcon: () => EMO_ICON[emotion()],
     doInt(id) { const i = L && L.int.get(id); if (i) start(null, null, i); },
     load, tick, near, act, stop, pose, talkBtn, effect, open: openLife, addXp, addMood, addNeeds, skillLv, choice,
     get data() { return L; }, get busy() { return !!(C && C.G.act); }

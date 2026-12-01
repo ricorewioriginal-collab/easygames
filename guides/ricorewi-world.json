@@ -221,6 +221,20 @@
     "Ab und zu passiert etwas: ein Radio-Quiz, ein Straßenmusiker, ein Stromausfall, ein Kochwettbewerb … Deine Entscheidung bringt Funken, Stimmungen oder Fähigkeitspunkte.",
     "Bei Bewohnern führt „💬 Mehr …“ zu sozialen Handlungen: Vorstellen, Plaudern, Witze, Komplimente, tiefe Gespräche und mehr. So entstehen Freundschaften, die in „Mein Leben“ unter „Bekannte“ stehen."
    ]
+  },
+  {
+   "t": "Räume besuchen und zeigen",
+   "p": [
+    "Dein Grundstück ist zugleich dein Raum, den andere Spieler besuchen können – auch wenn du gerade nicht da bist. Unter Menü → 🏠 Räume → „Mein Raum“ gibst du ihm einen Namen und stellst ein, wer hinein darf: alle, nur Freunde oder niemand (privat).",
+    "„🔥 Beliebt“ zeigt die Räume mit den meisten Besuchern und Likes, „🎉 Jetzt los“ die, in denen gerade jemand ist, „⭐ Freunde“ die deiner Freunde. In einem fremden Raum kannst du Möbel benutzen (hinsetzen, tanzen, fernsehen …) und ihn im Befehlsmenü mit ❤️ liken. Bauen kann nur der Besitzer."
+   ]
+  },
+  {
+   "t": "Profile, Freunde, Nachrichten, Geschenke",
+   "p": [
+    "Jeder Spieler hat ein Profil mit Stufe, Stimmung, Beruf, besten Fähigkeiten, Lieblingssender und einem kurzen Text (Menü → 👤 Mein Profil). Tipp einen Spieler an und wähle „👤 Profil“.",
+    "Dort schickst du eine Freundschaftsanfrage, schreibst private Nachrichten, machst Geschenke (Funken oder Deko für sein Haus) oder lädst in deinen Raum ein. Post kommt beim nächsten Online-Besuch an; das ✉️ oben zeigt, wie viel Neues da ist. Nachrichten bleiben nur auf deinem Gerät gespeichert. Links, Telefonnummern, Kontaktdaten und Beleidigungen werden blockiert; mit 🚫 blendest du jemanden ganz aus."
+   ]
   }
  ],
  "ratgeber": [
@@ -284,6 +298,15 @@
     "Schön eingerichtete Räume (Deko, bequeme Möbel) machen gute Laune.",
     "Für eine Beförderung zuerst die geforderten Fähigkeiten trainieren – Spiegel (Charisma), Computer (Schreiben), Gitarre oder Klavier (Musik), Herd (Kochen).",
     "Beim Bauen erst Wände, dann Türen und Fenster in die Wand, dann Böden und Möbel."
+   ]
+  },
+  {
+   "t": "Beliebt werden",
+   "list": [
+    "Gib deinem Raum einen Namen, der Lust macht (z. B. „Strandparty“, „Rock-Lounge“) – er steht in der Raumliste.",
+    "Lade Freunde gezielt mit 📨 ein; Räume mit Besuchern stehen ganz oben.",
+    "Likes, Freunde, Aufgaben und Fähigkeiten erhöhen deine Stufe im Profil.",
+    "Eine Stereoanlage oder Jukebox im Raum spielt deinen Lieblingssender für alle Besucher."
    ]
   }
  ],
@@ -370,6 +393,10 @@
   {
    "q": "Wo ist RicoLife?",
    "a": "RicoLife ist in RicoReWi World aufgegangen: Bedürfnisse, Fähigkeiten, Berufe, Ereignisse und das Bauen findest du jetzt hier. Alte RicoLife-Spielstände werden nicht übernommen."
+  },
+  {
+   "q": "Können Fremde mir schreiben?",
+   "a": "Ja, aber nur gefiltert: keine Links, Telefonnummern, E-Mail- oder Messenger-Namen und keine Beleidigungen. Wer stört, lässt sich im Profil mit 🚫 blockieren – dann kommt von ihm nichts mehr an, und er ist unsichtbar."
   }
  ]
 }

@@ -275,3 +275,20 @@ ul.rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-
 #catList { max-height: 52vh; overflow-y: auto; }
 #catList img { width: 72px; height: 72px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
 .sw3 { display: block; width: 72px; height: 48px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .25); margin: 0 auto; }
+
+/* Treffpunkt: Räume, Profil, Post */
+.chip.mail { color: var(--gold); cursor: pointer; animation: mailPulse 1.6s ease-in-out infinite; }
+@keyframes mailPulse { 50% { box-shadow: 0 0 0 4px rgba(255, 212, 90, .25); } }
+.list.rooms button { display: grid; grid-template-columns: 1fr auto; text-align: left; gap: 2px 10px; }
+.list.rooms button small { grid-column: 1; opacity: .75; } .list.rooms button span { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 14px; }
+.fld { display: grid; gap: 6px; margin: 8px 0; font-size: 14px; }
+.fld input, .fld textarea, .thbar input { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(8, 10, 24, .7); color: inherit; font: inherit; resize: vertical; }
+.pf .pemo { font-size: 30px; margin-right: 8px; vertical-align: middle; } .bio { font-style: italic; opacity: .9; }
+.req { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .05); }
+.req span:last-child { display: flex; gap: 6px; }
+#mailBody h3 { margin: 12px 0 6px; font-size: 15px; color: var(--gold); }
+#thList { max-height: 46vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 4px 2px; }
+.pm { align-self: flex-start; max-width: 80%; padding: 7px 11px; border-radius: 14px 14px 14px 4px; background: rgba(255, 255, 255, .09); overflow-wrap: anywhere; }
+.pm.me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: rgba(255, 61, 139, .28); }
+.pm small { display: block; font-size: 11px; opacity: .6; margin-top: 2px; }
+.thbar { display: flex; gap: 6px; margin-top: 8px; } .thbar input { flex: 1; min-width: 0; }

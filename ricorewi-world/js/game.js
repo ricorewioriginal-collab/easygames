@@ -53,7 +53,7 @@
   function panelNav(e) {
     const p = G.panel && $(G.panel); if (!p) return false;
     const dirs = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }, d = dirs[e.key];
-    if (e.key === 'Escape' || e.key === 'Backspace' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); back(); return true; }
+    if (e.key === 'Escape' || e.key === 'Backspace' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); back(); return true; }
     if (!d || document.activeElement.tagName === 'INPUT' && d[1] === 0) return false;
     const els = [...p.querySelectorAll('button:not([disabled]), input, a[href], [tabindex="0"]')].filter(x => x.offsetParent);
     const cur = document.activeElement, r0 = els.includes(cur) ? cur.getBoundingClientRect() : null;
@@ -97,6 +97,7 @@
     progress(0.4, 'Dein Leben wird eingerichtet …');
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
+    RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch }));
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -130,7 +131,8 @@
         else if (id === 'home') a = await RW.Build.buildLot();
         else if (id === 'mall') a = await E.buildMall();
         else if (id === 'pool') a = await E.buildPool();
-        G.areas[id] = a;
+        else if (id.startsWith('room:')) { a = await RW.Build.visit(id.slice(5)); if (!a) return; }
+        if (!id.startsWith('room:')) G.areas[id] = a;
         // Club-Zwischenspeicher klein halten (je Club Texturen und Figuren)
         const clubs = Object.keys(G.areas).filter(k => k.startsWith('club:') && k !== id);
         if (clubs.length > 2) dropArea(clubs[0]);
@@ -154,7 +156,9 @@
       clearInterval(G.clubInfoT);
       if (id.startsWith('club:')) { const slug = id.slice(5); const fill = () => fillClub(a, slug); fill(); G.clubInfoT = setInterval(() => { if (G.area === a) fill(); }, 45000); }
       G.sub = null; G.cmdSel = 0; renderCmd();
-      ON.setArea(id);
+      ON.setArea(id === 'home' ? RW.Social.syncId() : id);
+      if (id === 'home') RW.Social.publish();
+      if (a.visit) toast('🏠 ' + a.title + ' von ' + a.owner + ' – ❤️ im Befehlsmenü, wenn er dir gefällt', 4200);
       save();
     } finally {
       fade.classList.remove('on'); G.busy = false;
@@ -166,8 +170,8 @@
     a.group.traverse(o => { if (o.isMesh && o.userData.tex) o.userData.tex.dispose(); });
     delete G.areas[id];
   }
-  const areaName = a => a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad' }[a.id] || '';
-  const areaStation = a => a.station || (a.id === 'home' && !a.hasRadio ? null : S.fav);
+  const areaName = a => a.visit ? '🏠 ' + a.title : a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad' }[a.id] || '';
+  const areaStation = a => a.station || (a.quiet || a.id === 'home' && !a.hasRadio ? null : S.fav);
 
   // Wo man aus einem Innenraum herauskommt: vor der passenden Tür der Stadt
   function exitSpot(a) {
@@ -270,7 +274,7 @@
   const joy = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
   const drag = { id: null, x: 0, y: 0 };
   addEventListener('keydown', e => {
-    if (e.target && e.target.tagName === 'INPUT') { if (e.key === 'Enter') e.target.blur(); if (e.key !== 'Escape') return; }
+    const tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA') { if (e.key === 'Enter' && tg === 'INPUT') e.target.blur(); if (e.key !== 'Escape') return; }
     if (G.panel) { if (panelNav(e)) return; return; }
     keys[e.code] = true;
     const k = e.key;
@@ -375,7 +379,7 @@
       { icon: '📻', label: 'Radio', run: openRadio },
       { icon: '🗺️', label: 'Karte', run: openMap },
       RW.Life.canWork() ? { icon: '💼', label: 'Schicht beginnen', run: () => RW.Life.shift() } : { icon: '❤️', label: 'Leben', run: () => RW.Life.open() },
-      G.area && G.area.id === 'home' ? { icon: '🔨', label: 'Bauen', run: () => RW.Build.start() } : { icon: '🏠', label: 'Nach Hause', run: () => gotoArea('home') },
+      G.area && G.area.id === 'home' ? { icon: '🔨', label: 'Bauen', run: () => RW.Build.start() } : G.area && G.area.visit ? { icon: G.area.liked ? '💖' : '❤️', label: G.area.liked ? 'Gefällt dir (' + (G.area.likes | 0) + ')' : 'Raum liken (' + (G.area.likes | 0) + ')', run: () => RW.Social.like() } : { icon: '🏠', label: 'Räume', run: () => RW.Social.openRooms() },
       { icon: '☰', label: 'Menü', run: () => openPanel('pMenu') }
     ];
   }
@@ -401,7 +405,7 @@
     if (it.kind === 'car') return carIn(it.car);
     if (it.kind === 'exitcar') return carOut();
     if (it.kind === 'door') { G.lastDoor = it; return enter(it.to === 'club' ? 'club:' + it.station : it.to); }
-    if (it.kind === 'exit') return enter('city', exitSpot(G.area));
+    if (it.kind === 'exit') return enter('city', G.area.visit ? null : exitSpot(G.area));
     if (it.kind === 'npc') return talk(it.npc);
     if (it.kind === 'talk') { const dj = G.area.npcs.find(n => n.kind === 'dj'); if (dj) return talk(dj); }
     if (it.kind === 'radio') return openRadio();
@@ -527,7 +531,7 @@
     const fr = S.friends && S.friends[r.id];
     G.talk = { n: { name: r.name, fig: r.fig, pos: r.pos, ry: r.ry, kind: 'player' }, i: 0, lines: [{ t: (fr ? '⭐ Dein Freund ' : '') + r.name + ' ist hier. Was möchtest du machen?', btns: [
       ...Object.entries(SOCIAL).map(([k, v]) => ({ label: v.icon + ' ' + { heart: 'Herz schenken', five: 'Abklatschen', toast: 'Anstoßen', dance: 'Zusammen tanzen' }[k], primary: k === 'heart', run: () => socialDo(k, r) })),
-      { label: fr ? '⭐ Kein Freund mehr' : '⭐ Als Freund merken', run: () => { S.friends = Object.assign({}, S.friends); if (fr) delete S.friends[r.id]; else S.friends[r.id] = r.name; save(); toast(fr ? 'Entfernt' : '⭐ ' + r.name + ' ist jetzt dein Freund'); closeTalk(); } },
+      { label: '👤 Profil, Nachricht, Geschenk', run: () => { closeTalk(); RW.Social.openProfile(r.id, r.name); } },
       { label: '🔇 Ausblenden', run: () => { ON.muted.add(r.id); closeTalk(); } }] }] };
     showTalk();
   }
@@ -792,7 +796,7 @@
     const q = S.quests.find(x => x.id === id); if (!q || q.done) return;
     const def = D.QUESTS.find(x => x.id === id);
     if (key) { if (q.seen.includes(key)) return; q.seen.push(key); q.prog = q.seen.length; } else q.prog = Math.min(def.goal, q.prog + n);
-    if (q.prog >= def.goal) { q.done = true; spark(def.reward, 'Aufgabe geschafft: ' + def.text); sfx(660); }
+    if (q.prog >= def.goal) { q.done = true; RW.Social.questDone(); spark(def.reward, 'Aufgabe geschafft: ' + def.text); sfx(660); }
     save();
   }
   function renderQuests() {
@@ -898,18 +902,20 @@
 
   // ---------------------------------------------------------------- Live-Welt (alle Spieler, nur online) – js/online.js
   const ON = RW.Online;
-  const AREA_NAME = id => id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad' }[id] || id;
+  const AREA_NAME = id => id.startsWith('room:') ? (ON && id === 'room:' + ON.id ? 'in deinem Raum' : 'in einem Raum') : id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad' }[id] || id;
   function onlineCtx() {
     return {
       name: () => S.name || '',
       look: () => S.look,
-      player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +p.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.fig.curName || 'idle' }; },
+      player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +(p.pose ? p.poseY : p.y).toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.pose === 'sit' ? 'sit' : p.pose === 'lie' ? 'down' : p.fig.curName || 'idle' }; },
       onAnim: (r, an) => remoteCar(r, an === 'drive'),
       onEvent: (r, k, v) => { if (k === 'msg') { const t = chatClean(v); if (t) { bubble(r, t, 6); chatLine(r.name, t); } } else if (k === 'say') { bubble(r, D.PHRASES[v | 0] || '…', 4); chatLine(r.name, D.PHRASES[v | 0] || '…'); } else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
+      onBox: items => RW.Social.onBox(items),
+      onRoomClosed: msg => RW.Social.onRoomClosed(msg),
       onDrop: r => { const b = bubbles.get(r); if (b) { b.el.remove(); bubbles.delete(r); } },
       onState: (st, msg) => {
         const box = $('netDown');
-        if (st === 'ok') { box.hidden = true; if (ON.name && ON.name !== S.name && !S.name) { S.name = ON.name; save(); } }
+        if (st === 'ok') { if (!G.onlineOnce) { G.onlineOnce = true; RW.Social.onOnline(); if (G.area && G.area.id === 'home') ON.setArea(RW.Social.syncId()); } box.hidden = true; if (ON.name && ON.name !== S.name && !S.name) { S.name = ON.name; save(); } }
         else if (st === 'lost') { $('netDownTxt').textContent = 'Verbindung zur Welt verloren – verbinde neu …'; box.hidden = false; }
         else if (st === 'closed' || st === 'full') { $('netDownTxt').textContent = msg || 'Die Welt ist gerade nicht erreichbar.'; box.hidden = false; }
         netChip();
@@ -955,7 +961,7 @@
   async function gotoArea(id) {
     openPanel(null);
     if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
-    if (id.startsWith('club:') || ['studio', 'arcade', 'mall', 'pool', 'home'].includes(id)) return enter(id);
+    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'home'].includes(id)) return enter(id);
   }
 
   // ---------------------------------------------------------------- Bewegung und Kamera
@@ -1166,6 +1172,9 @@
     $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setMusic').checked = S.music; openPanel('pSettings'); });
     $('mHelp').addEventListener('click', () => openPanel('pHelp'));
     $('mLife').addEventListener('click', () => RW.Life.open());
+    $('mRooms').addEventListener('click', () => RW.Social.openRooms());
+    $('mMail').addEventListener('click', () => RW.Social.openMail());
+    $('mProfile').addEventListener('click', () => RW.Social.openProfile());
     $('mHome').addEventListener('click', () => { openPanel(null); travel({ x: -41.3, z: 14, ry: -Math.PI / 2 }); });
     $('mExit').addEventListener('click', () => { saveNow(); location.href = '../'; });
     $('mResume').addEventListener('click', () => openPanel(null));
