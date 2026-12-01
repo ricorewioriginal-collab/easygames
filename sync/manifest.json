@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "fddf933da432",
- "generated": "2026-11-30T02:38:56+01:00",
- "commit": "5b217abf2c57113c3a9e21086c44481db3c498a4",
+ "version": "7d35765aba86",
+ "generated": "2026-12-01T01:45:06+01:00",
+ "commit": "40dae642866b0b826d4b0a677162fbb964ba7184",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -8883,8 +8883,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3005,
-   "h": "b6e6506b0d5ece9baf4ba4d6c7dd198a0857754696014cf470c77c47ed99f07c"
+   "s": 3030,
+   "h": "d805ce08c8b97dc0ce315c8e6c704cacd12862b8abbb3c5b3f4f482226c0380b"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -12188,8 +12188,8 @@
   },
   {
    "p": "games.js",
-   "s": 51458,
-   "h": "4d57b6374dc181543cc9111cc4b9f173d88f392b684b0cf747fffc6d522ba166"
+   "s": 52345,
+   "h": "5170528bdb5c9f532a91dc8245797c5fe3fe228a8f102d12c90c4a4f3bcaac88"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12268,8 +12268,8 @@
   },
   {
    "p": "guides.js",
-   "s": 170228,
-   "h": "bf3a12b438297e053d8cf421ea14be7563ba911ac6bec134d2bca1029c82cd2e"
+   "s": 172162,
+   "h": "ef51ea2d98adb12c4887fd189beed723fd23a5aab23fd2619c38d05acd000737"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -12585,6 +12585,11 @@
    "p": "guides/ricorail.json",
    "s": 39727,
    "h": "7f783c3b9af86f886086932de1c834936afdb106d09c0bf18fd670eedaf6ab2e"
+  },
+  {
+   "p": "guides/ricorewi-world.json",
+   "s": 13369,
+   "h": "d4dbc5ac8b9745033acbbba95c9b09a7ac94d3b8b6ba3e09b1c4ed56fd768120"
   },
   {
    "p": "guides/ricoville.json",
@@ -13333,8 +13338,8 @@
   },
   {
    "p": "modes.js",
-   "s": 3333,
-   "h": "e75e52091672d28e8b2acfded489184e18db6f750c8bd194d450bf3152363205"
+   "s": 3371,
+   "h": "d09e2d1e8f5f555d723dc6cbc7b6c52af328e9af33025939d9fb1220a9cd482e"
   },
   {
    "p": "partyverse/app/assets/BufferGeometryUtils-DMBVqCOs.js",
@@ -16910,6 +16915,326 @@
    "p": "ricorail/version.json",
    "s": 74,
    "h": "926bf773b541bdd26f2c95b619dd54426db9fa7dea3e5885f4984fbd7b98dfcc"
+  },
+  {
+   "p": "ricorewi-world/assets/env/sunset.hdr",
+   "s": 524337,
+   "h": "8e2c01f21c7ffd2e9bd3fafd50d9d8090d69991a9dad79b3ca36171b70ffb1c3"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/dining_chair_02.glb",
+   "s": 196708,
+   "h": "c1cdad9dbe91906b106e1062e25c4ecd94a58d73624bd08fa791b0f4c31e5596"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/industrial_pipe_lamp.glb",
+   "s": 235552,
+   "h": "e235545867d9d748938305b142308f6a6283395dea8edb0edee841d6632f703f"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/modern_arm_chair_01.glb",
+   "s": 269400,
+   "h": "c2a73185fd662a86ab333717714dfeb9c17251f4410179e6622db18292696ca6"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/modern_coffee_table_01.glb",
+   "s": 150260,
+   "h": "093207f0d785e34a369e47a1ee06c120c687771a7283f4e0d9ab897c460afff2"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/modern_wooden_cabinet.glb",
+   "s": 835488,
+   "h": "2d5796572f86a428b6db94c1813353c13134f4cc723374fb1258880d722aeb00"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/potted_plant_01.glb",
+   "s": 571804,
+   "h": "c061bb53cd057288c0a1e56971ca2565a451431ce1afb3716b04939bedbe38bc"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/potted_plant_02.glb",
+   "s": 343760,
+   "h": "4194b8d6d0c2d4f928ec061fa82139b1f00bdcd620159e4fec08f791218abe57"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/side_table_01.glb",
+   "s": 212060,
+   "h": "075a3c538af90a55ff0021cf3fd6329b9eb9f3a94c2b1a024c808d89fcfce17b"
+  },
+  {
+   "p": "ricorewi-world/assets/furn/sofa_02.glb",
+   "s": 191076,
+   "h": "c29ed9854bb6b7b0de46c06779a69e753f877ed896387ca24d7a51b2f9d374b0"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/anmacha24.jpg",
+   "s": 22087,
+   "h": "dacc9e99c97ecaf28fdc53bb3b021b1b176254403addcd7b0457c278463d2bd9"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/chartradio24.jpg",
+   "s": 23297,
+   "h": "0c2c76e649c7b92ed65e9ae0baad14373749c0c75ada769574dcc6491b2ed4dd"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/christmasradio24.jpg",
+   "s": 30577,
+   "h": "404fb9f699b1939fa99aa22c8c4e7865280ab1130ef7c335777c78cd6c891337"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/clubradio24.jpg",
+   "s": 22812,
+   "h": "f71d2b2172be0b3168ea7f3d60567b615bf47eef24e5443ec5c0042432678c6f"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/kultradio24.jpg",
+   "s": 16115,
+   "h": "e3eaebd1774608e5d069f5c0f5fc572096d6473018a1b2c320f8c108761dca7f"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/radiofloh.jpg",
+   "s": 24652,
+   "h": "8663b4ea49a0e6470ff72c75adaae4f1ab47be05f05a7c7c8cd053aa355f0305"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/rapradio24.jpg",
+   "s": 24673,
+   "h": "97f6064b26c9346448b0302cc2bafe3a2ca2c2122775cffb3a5534236eef94c4"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/ricorewi.jpg",
+   "s": 17038,
+   "h": "e3eb147a8aa27978a8af00eeff313f8d3ba4593e08ada4d3c01bf29defb88eae"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/rockradio24.jpg",
+   "s": 10715,
+   "h": "87306ad8504a3498ef27f053bfb2e2912eb7d3a52f4fa910ad67c3f75aeccd5c"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/schlagerpop24.jpg",
+   "s": 20544,
+   "h": "571fc9b5daf783eab6bf39993ecc18562f7ee71815559cdee0cd944152cdc3b4"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/special-radio.jpg",
+   "s": 14364,
+   "h": "4ed73cdce09c1dde86dd98fb72d6dbf6951b793000c30b725385156f26350d71"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/yourtime-fm.jpg",
+   "s": 18667,
+   "h": "6a0eb75215c48579a16eec5265e6d6804631c60da497f2d83f1eb18323c6d1bb"
+  },
+  {
+   "p": "ricorewi-world/assets/logos/zockerfm.jpg",
+   "s": 13836,
+   "h": "174f37c950ad4697ae86cbdcd74aadd9e88eee9e5bbd6604861c7e3d8fa0aaa2"
+  },
+  {
+   "p": "ricorewi-world/assets/props/metal_trash_can.glb",
+   "s": 90136,
+   "h": "a36a41b7a2c6dbf5f80fd139773336f1a279d6365171ac82ba804af5d66b914c"
+  },
+  {
+   "p": "ricorewi-world/assets/props/modular_street_seating.glb",
+   "s": 493776,
+   "h": "9522e7b74b3553d9a56d4cb2bcdb0f4fcfbab5c924dcff41d3631e43dd81ffb7"
+  },
+  {
+   "p": "ricorewi-world/assets/props/planter_box_02.glb",
+   "s": 90552,
+   "h": "2d9164c676e5e8253d33f2a201ec8e3ce93360c0c94b3a06772fb25d6f2c33b3"
+  },
+  {
+   "p": "ricorewi-world/assets/props/street_lamp_01.glb",
+   "s": 151856,
+   "h": "0e99c50569ea70a52dbcd84eea701a440122b5f8815ab25766af44e7a055f370"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/asphalt_col.jpg",
+   "s": 392439,
+   "h": "28ccf0254044f83e096db02989d3fb3e2f3c2302024ee973bb23a30d07103d28"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/asphalt_nor.jpg",
+   "s": 70714,
+   "h": "fcf34ba83486d60ceba48167ae5392aa2ad61d20ccbc09dcbb359dc6fcf4ecf9"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac018_col.jpg",
+   "s": 207964,
+   "h": "15e3f3cde86b30718e92484966b9465e1d339a25a45170e374b5bf18cc7a6a3f"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac018_emi.jpg",
+   "s": 18171,
+   "h": "7c6cd8876e7e052846e8f967c843828b962dfcf29f1b6013e411b4e913203add"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac018_nor.jpg",
+   "s": 77896,
+   "h": "4e7c267ef2ad163eda6c526537d254ba1fba16aaf3fe27c5ad3fb6864c8640aa"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac019_col.jpg",
+   "s": 226612,
+   "h": "d3b870e30cfd5240729390ae4d41e1f169830ff80521541b3e5f2eaa5fb1c695"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac019_emi.jpg",
+   "s": 19401,
+   "h": "ada7476849880908e7c09a54e4d1e64734c385c5ae496f0899d1af7fe9171f63"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac019_nor.jpg",
+   "s": 88779,
+   "h": "51fb5ff29b68549556cbef7ee3b3ef76cb899c58181cb86873fdb2c6ad3a642f"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac020_col.jpg",
+   "s": 237471,
+   "h": "fa2075067335dc40a089c496ec5e6af57c2cf423ade0e99bf8502033ab013d80"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac020_emi.jpg",
+   "s": 28255,
+   "h": "02cf2c5515da419820823f16677b38bb627f9b64d160dd5c4349d355d992d28c"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/fac020_nor.jpg",
+   "s": 84692,
+   "h": "233916c95098a2eaf77c9bfeaaa85aa209127788d6b3640f90b7ee01be02c948"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/grass_col.jpg",
+   "s": 241656,
+   "h": "ff8fbf3670738bbd5f4f4524e0f8051e49a628203046dd7ad93f000ef9ca5a22"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/grass_nor.jpg",
+   "s": 108401,
+   "h": "6a6d6077cfe76ca4cc9676f400cd333048538873a11920cfa17b122f81aef8aa"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/leaves.png",
+   "s": 251797,
+   "h": "0adcf2914eced0aff1ac55969730cded3341359abc423a1d67dbc82c63250228"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/linen_col.jpg",
+   "s": 38311,
+   "h": "aa3d662b8fa94231f036c1ef2eaabce94d36bcc9f44bb37ea5698ae74f36efaa"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/marble_col.jpg",
+   "s": 78612,
+   "h": "19b672cd864263f7e2b66b00bef82b35c5388ed72fc20584e8ba45393bf806bf"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/marble_nor.jpg",
+   "s": 4784,
+   "h": "3de6732b6939f55661d00f86f237c0010bcb76e8ad8cfe515493b2af6ac3be3c"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/paving_col.jpg",
+   "s": 184721,
+   "h": "861d3da7dce61548577f9f88b7411c6ba7c10d010b225045576174eae77c1ed9"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/paving_nor.jpg",
+   "s": 52743,
+   "h": "44bb01f99c5c13153cd7abc5d8c072d1640ebb5caddb352e6d819a46f5a192db"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/tree_bark_col.jpg",
+   "s": 81440,
+   "h": "1c6f11d0de46dc798d030874fcbe69621d7923b80ce09c17c447b4ae96d26b37"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/tree_bark_nor.jpg",
+   "s": 13364,
+   "h": "82ebb5c88a204f80366c16faca48d6144687f0fb52550b413fd2b757fe45624e"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/velvet_col.jpg",
+   "s": 67079,
+   "h": "62b24bbacc3c62bdb1e975e0427bcbc0b0208b4c91f4a8b14cc69717422d124f"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/velvet_nor.jpg",
+   "s": 27365,
+   "h": "45d1f457bfd1a81139c097dbe19b67ee68d058a57eae65f8fe2d56a9fac9b3bb"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/water_nor.jpg",
+   "s": 35098,
+   "h": "7d07b35a61b07b965d9ff23d224d74fad033acfcf8c924cb068863ea9984b417"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/wood_col.jpg",
+   "s": 113335,
+   "h": "24a9c4f854937a82521eb3e763bf90c7d2dd17b1d83afba918a2f10aee278c0f"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/wood_nor.jpg",
+   "s": 108416,
+   "h": "9929b4c704dbfd66ae8b3ff0ff0ba9c313e24a5dbb12be88fde251573775fa72"
+  },
+  {
+   "p": "ricorewi-world/card.jpg",
+   "s": 47024,
+   "h": "b173d058b8d1f24a9a65995cf9ca8bc197b50507ee1abfef992662b629f989fc"
+  },
+  {
+   "p": "ricorewi-world/index.html",
+   "s": 18197,
+   "h": "5c22af6dae6fe58aaa2fc09530bc2cb2b4491d0b1f280ed93574fc7b61ef14fd"
+  },
+  {
+   "p": "ricorewi-world/js/data.js",
+   "s": 11067,
+   "h": "029787bd7843583af26f73440f95622d146b2ff0c3a2f8ab8ef9e886af3a6dee"
+  },
+  {
+   "p": "ricorewi-world/js/game.js",
+   "s": 59975,
+   "h": "b927acb88a9d95e6545137798f305845ecf6a384d658b2cc8475f28726ad19af"
+  },
+  {
+   "p": "ricorewi-world/js/online.js",
+   "s": 8560,
+   "h": "d90295a930440fe592545881e83f7da214ae03b8a3dae06f3b1acff823ae1b45"
+  },
+  {
+   "p": "ricorewi-world/js/site.js",
+   "s": 21762,
+   "h": "09ba5f4b5a730f1391477de8cf25335438133866c21888c78a3f96c10baf42c3"
+  },
+  {
+   "p": "ricorewi-world/js/world.js",
+   "s": 65248,
+   "h": "db0b6c1eb7bb1b512ccd67ec8daa9ec36f50eca6132246ecbe48512a265af6b0"
+  },
+  {
+   "p": "ricorewi-world/logo.svg",
+   "s": 2767,
+   "h": "7cfd00e0d44ddc2fbb67342b786fb8894a5c8279cb5d58c7454d05c3baf55468"
+  },
+  {
+   "p": "ricorewi-world/manifest.webmanifest",
+   "s": 809,
+   "h": "0e51f7d21e169cb7c31413419ae9f1e75aa6bf8b3c84764465d91943eb034641"
+  },
+  {
+   "p": "ricorewi-world/style.css",
+   "s": 21309,
+   "h": "945a3462f641b7cd7207d402553cee57f8aa86945307cca68abc43de5a2dcb1d"
+  },
+  {
+   "p": "ricorewi-world/sw.js",
+   "s": 2027,
+   "h": "2e3f0381e449ea63ba6475b1695742465aa81a307540bddb51d5b2ccfc4dbe20"
   },
   {
    "p": "ricoville/assets/index-Ba31iYgM.js",
@@ -20763,8 +21088,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 241239,
-   "h": "870cf714a8ec07d5706123b4f84be16d2fa43b550a37477b784c737314148fcd"
+   "s": 244333,
+   "h": "f53a34b503f6b6e9063a727678857f007ff1e0d9f82d7c1a1786d82a3d1e019d"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -21847,6 +22172,11 @@
    "h": "4e86b86e9a756bd391e9c7cbf8f556741bb1901f920025bc5b2a9235e4e4e4be"
   },
   {
+   "p": "thumbs/ricorewi-world.webp",
+   "s": 16768,
+   "h": "22460257be05fd2c5396eb961974ad8b5b60b6c8515e957e583cd14733c2566b"
+  },
+  {
    "p": "thumbs/riftzone.webp",
    "s": 12196,
    "h": "e48fd0a77b7091d54a3a55f56d7b298ae77946a2d3fb714fb2473284dace9697"
@@ -21883,8 +22213,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 1935,
-   "h": "146bfb8e2d569c90d69db7ce54c16cc5230408f0e932ce864bc5879f681a515b"
+   "s": 1965,
+   "h": "a60571b01c80651ef49cd100740c936eb8c527263d2fde02b2dbc4537696fb6f"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

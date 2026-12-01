@@ -1,0 +1,736 @@
+/* RicoReWi World – Grafik und Welt: Renderer, Licht (Tageszeit), Umgebungskarte, Materialien, Stadt und Innenräume.
+   Three.js r128 + GLTFLoader, realistische Figuren aus ../figuren/, CC0-Texturen und -Modelle (Poly Haven, ambientCG) – siehe CREDITS.md. */
+(function (root) {
+  'use strict';
+  const RW = root.RW, D = RW.Data, T = root.THREE;
+  const E = RW.Engine = {};
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const A = 'assets/';
+
+  // ---------------------------------------------------------------- Grundgerüst
+  E.init = function (canvas, quality) {
+    E.q = quality;   // 0 niedrig, 1 mittel, 2 hoch
+    const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(root.devicePixelRatio || 1, [1, 1.5, 2][quality]));
+    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+    r.shadowMap.enabled = quality > 0; r.shadowMap.type = T.PCFSoftShadowMap;
+    E.scene = new T.Scene();
+    E.camera = new T.PerspectiveCamera(55, 1, 0.1, 900);
+    E.texLoader = new T.TextureLoader();
+    E.gltf = new T.GLTFLoader();
+    E.kit = root.EasyFiguren.create({ THREE: T, GLTFLoader: T.GLTFLoader, base: '../figuren/', srgb: true });
+    E.pmrem = new T.PMREMGenerator(r);
+    E.aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
+    E.resize();
+  };
+  E.resize = function () {
+    const w = root.innerWidth, h = root.innerHeight;
+    E.renderer.setSize(w, h, false); E.camera.aspect = w / h; E.camera.fov = w < h ? 68 : 55; E.camera.updateProjectionMatrix();
+  };
+
+  // ---------------------------------------------------------------- Texturen und Materialien
+  const texCache = {};
+  E.tex = function (name, rep, srgb) {
+    const key = name + '|' + (rep || 1) + '|' + !!srgb;
+    if (texCache[key]) return texCache[key];
+    const t = E.texLoader.load(A + 'tex/' + name);
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep || 1, rep || 1); t.anisotropy = E.aniso;
+    if (srgb) t.encoding = T.sRGBEncoding;
+    return (texCache[key] = t);
+  };
+  E.pbr = function (base, rep, o) {
+    o = o || {};
+    const m = new T.MeshStandardMaterial({ map: E.tex(base + '_col.jpg', rep, true), roughness: o.rough == null ? 0.85 : o.rough, metalness: o.metal || 0, color: o.color ? new T.Color(o.color) : 0xffffff });
+    if (!o.noNormal) { m.normalMap = E.tex(base + '_nor.jpg', rep); m.normalScale.set(o.ns || 1, o.ns || 1); }
+    if (o.emi) { m.emissiveMap = E.tex(base + '_emi.jpg', rep, true); m.emissive = new T.Color(o.emi); m.emissiveIntensity = 0; m.userData.night = true; }
+    if (o.envI != null) m.envMapIntensity = o.envI;
+    return m;
+  };
+  // Leuchtschild / Bildschirm aus einer Zeichenfläche
+  E.canvasTex = function (w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = E.aniso; t.userData = { c, g };
+    return t;
+  };
+  const logoImg = {};
+  E.logo = slug => logoImg[slug] || (logoImg[slug] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = A + 'logos/' + slug + '.jpg'; }));
+  E.font = (px, w) => `${w || 800} ${px}px Fredoka, "Segoe UI", system-ui, sans-serif`;
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  E.roundRect = roundRect;
+
+  // Neon-Schild mit Senderlogo und Namen
+  E.neonSign = function (text, color, slug, w, h) {
+    w = w || 6; h = h || 1.5;
+    const tex = E.canvasTex(1024, 256, (g, W, H) => {
+      g.fillStyle = '#07060f'; roundRect(g, 4, 4, W - 8, H - 8, 40); g.fill();
+      g.strokeStyle = color; g.lineWidth = 10; g.shadowColor = color; g.shadowBlur = 30; roundRect(g, 14, 14, W - 28, H - 28, 34); g.stroke();
+      g.shadowBlur = 24; g.fillStyle = '#fff'; g.font = E.font(text.length > 16 ? 82 : 100); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(text, slug ? W / 2 + 90 : W / 2, H / 2 + 6, slug ? W - 260 : W - 80);
+    });
+    if (slug) E.logo(slug).then(img => { if (!img) return; const g = tex.userData.g; g.save(); g.shadowBlur = 0; roundRect(g, 40, 38, 180, 180, 28); g.clip(); g.drawImage(img, 40, 38, 180, 180); g.restore(); tex.needsUpdate = true; });
+    const m = new T.MeshBasicMaterial({ map: tex, toneMapped: false });
+    const mesh = new T.Mesh(new T.PlaneGeometry(w, h), m); mesh.userData.tex = tex; return mesh;
+  };
+
+  // ---------------------------------------------------------------- Modelle (GLB) – auf Zielhöhe gebracht, Boden bei y = 0
+  const glbCache = {};
+  E.glb = function (path) { return glbCache[path] || (glbCache[path] = new Promise((res) => E.gltf.load(A + path, g => res(g.scene), null, () => res(null)))); };
+  E.model = async function (path, height, opt) {
+    opt = opt || {};
+    const src = await E.glb(path); if (!src) return new T.Group();
+    const o = src.clone(true), box = new T.Box3().setFromObject(o), size = box.getSize(new T.Vector3());
+    const s = height / (opt.by === 'w' ? Math.max(size.x, size.z) : size.y || 1);
+    o.scale.setScalar(s); const c = box.getCenter(new T.Vector3());
+    o.position.set(-c.x * s, -box.min.y * s, -c.z * s);
+    o.traverse(m => { if (m.isMesh) { m.castShadow = opt.shadow !== false && E.q > 0; m.receiveShadow = true; } });
+    const g = new T.Group(); g.add(o); return g;
+  };
+
+  // ---------------------------------------------------------------- Umgebungskarte aus Radiance-HDR (RGBE, mit/ohne RLE)
+  function parseHDR(buf) {
+    const b = new Uint8Array(buf); let p = 0, line = '';
+    const next = () => { line = ''; while (p < b.length && b[p] !== 10) line += String.fromCharCode(b[p++]); p++; return line; };
+    let l; while ((l = next()) !== '' && p < b.length) { /* Kopfzeilen */ }
+    const dim = next().match(/-Y (\d+) \+X (\d+)/); const h = +dim[1], w = +dim[2];
+    const out = new Uint8Array(w * h * 4);
+    for (let y = 0; y < h; y++) {
+      if (w >= 8 && w < 32768 && b[p] === 2 && b[p + 1] === 2 && !(b[p + 2] & 0x80)) {
+        p += 4; const row = new Uint8Array(w * 4);
+        for (let c = 0; c < 4; c++) { let x = 0; while (x < w) { let n = b[p++]; if (n > 128) { n -= 128; const v = b[p++]; while (n--) row[(x++) * 4 + c] = v; } else { while (n--) row[(x++) * 4 + c] = b[p++]; } } }
+        out.set(row, y * w * 4);
+      } else { out.set(b.subarray(p, p + w * 4), y * w * 4); p += w * 4; }
+    }
+    return { w, h, data: out };
+  }
+  E.loadEnv = async function () {
+    try {
+      const r = await fetch(A + 'env/sunset.hdr'); const hd = parseHDR(await r.arrayBuffer());
+      const t = new T.DataTexture(hd.data, hd.w, hd.h, T.RGBAFormat, T.UnsignedByteType);
+      t.encoding = T.RGBEEncoding; t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.flipY = true; t.mapping = T.EquirectangularReflectionMapping; t.needsUpdate = true;
+      E.envMap = E.pmrem.fromEquirectangular(t).texture; t.dispose();
+    } catch (e) { E.envMap = null; }
+  };
+
+  // ---------------------------------------------------------------- Himmel und Tageszeit
+  E.makeSky = function () {
+    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 } };
+    const m = new T.ShaderMaterial({
+      uniforms: u, side: T.BackSide, depthWrite: false, fog: false,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir; uniform float stars, time; varying vec3 vP;
+        float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
+        void main(){ float y = vP.y; vec3 c = y > 0.0 ? mix(mid, top, pow(clamp(y,0.0,1.0), 0.55)) : mix(mid, bot, clamp(-y*3.0,0.0,1.0));
+          float s = max(dot(vP, normalize(sunDir)), 0.0); c += sunCol * (pow(s, 600.0) * 4.0 + pow(s, 12.0) * 0.35);
+          if (stars > 0.0 && y > 0.05) { vec3 q = floor(vP * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
+          gl_FragColor = vec4(c, 1.0); }`
+    });
+    const sky = new T.Mesh(new T.SphereGeometry(700, 32, 16), m); sky.renderOrder = -1; sky.userData.u = u; return sky;
+  };
+  // Tageszeit nach Uhrzeit des Geräts: 0 Nacht … 1 Tag (Dämmerung dazwischen)
+  E.dayFactor = function (d) {
+    const qh = /[?&]hour=(\d+(?:\.\d+)?)/.exec(location.search), hr = qh ? +qh[1] : d.getHours() + d.getMinutes() / 60;   // ?hour=14 zum Ausprobieren
+    if (hr >= 8 && hr < 17) return 1; if (hr >= 21 || hr < 5.5) return 0;
+    if (hr >= 17) return 1 - (hr - 17) / 4; return (hr - 5.5) / 2.5;
+  };
+  const SKY = {   // Farben für Nacht (0), Abend (0.5), Tag (1)
+    top: ['#060a1f', '#2a3a78', '#4f8fe0'], mid: ['#1a1f45', '#ff9a5c', '#bcd8f5'], bot: ['#0b0d1c', '#3a2a40', '#8fa6bf'],
+    sun: ['#2a3060', '#ffb070', '#fff3dc'], hemiS: ['#30406e', '#ffc8a0', '#dbeaff'], hemiG: ['#0c0d18', '#3a2a30', '#5a5a48']
+  };
+  const lerpC = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
+  E.applyDay = function (area, f) {
+    const L = area.light; if (!L) return;
+    const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
+    u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5);
+    const el = 0.12 + f * 0.9; u.sunDir.value.set(-0.55, el, -0.8).normalize();
+    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.1;
+    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.35 + f * 0.55;
+    E.scene.fog.color.copy(lerpC(SKY.mid, f)).lerp(new T.Color('#0b0d1c'), 0.35 * (1 - f));
+    const night = Math.max(0, 1 - f * 1.6);
+    area.nightMats.forEach(m => { m.emissiveIntensity = night * (m.userData.nightMax || 1.4); });
+    area.lamps.forEach(l => { l.intensity = night * l.userData.max; });
+    E.renderer.toneMappingExposure = 0.95 + f * 0.15;
+    // Umgebungslicht (HDR) nachts dämpfen, sonst wirkt die Nacht wie ein trüber Tag
+    const envK = 0.18 + f * 0.82;
+    area.group.traverse(o => { const m = o.material; if (!m || !m.isMeshStandardMaterial) return; if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; });
+    area.night = night;
+  };
+
+  // ---------------------------------------------------------------- Bausteine
+  const box = (w, h, d, m) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.castShadow = b.receiveShadow = E.q > 0; return b; };
+  const plane = (w, h, m, rep) => { const g = new T.PlaneGeometry(w, h); if (rep) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * rep[0], uv.getY(i) * rep[1]); } const p = new T.Mesh(g, m); p.receiveShadow = true; return p; };
+  E.box = box; E.plane = plane;
+  // Kollision: achsenparallele Rechtecke (x0, z0, x1, z1)
+  const rect = (cx, cz, w, d) => ({ x0: cx - w / 2, z0: cz - d / 2, x1: cx + w / 2, z1: cz + d / 2 });
+  E.rect = rect;
+
+  // Baum aus Rinde und Laubkarten (Alpha), fertig zum Aufstellen
+  let treeParts = null;
+  // Geometrien (indiziert, gleiche Attribute) zu einer zusammenfassen – ein Zeichenaufruf statt vieler
+  function mergeGeos(list) {
+    const out = new T.BufferGeometry(), names = ['position', 'normal', 'uv'], arrs = {}, idx = [];
+    names.forEach(n => { arrs[n] = []; });
+    let off = 0;
+    for (const g of list) {
+      names.forEach(n => { arrs[n].push(...g.attributes[n].array); });
+      const ix = g.index.array; for (let i = 0; i < ix.length; i++) idx.push(ix[i] + off);
+      off += g.attributes.position.count;
+    }
+    out.setAttribute('position', new T.Float32BufferAttribute(arrs.position, 3)); out.setAttribute('normal', new T.Float32BufferAttribute(arrs.normal, 3)); out.setAttribute('uv', new T.Float32BufferAttribute(arrs.uv, 2));
+    out.setIndex(idx); out.computeBoundingSphere(); return out;
+  }
+  function tree(h) {
+    if (!treeParts) {
+      const bark = E.pbr('tree_bark', 1, { rough: 0.95 }); bark.map.repeat.set(1, 3); bark.normalMap.repeat.set(1, 3);
+      const leafT = E.texLoader.load(A + 'tex/leaves.png'); leafT.encoding = T.sRGBEncoding;
+      const leaf = new T.MeshStandardMaterial({ map: leafT, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8, color: '#9fc27a' });
+      // Krone aus Laubkarten (ab Kronenansatz); Normalen nach außen für weiches Licht
+      const n = E.q > 1 ? 16 : 11, cards = [], m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
+      for (let i = 0; i < n; i++) {
+        const a = i * 2.39996, r = 0.9 + (i % 3) * 0.45, y = (i % 5) * 0.45, sc = 1 + (i % 4) * 0.18;
+        const g = new T.PlaneGeometry(2.6, 2.6); e.set((i % 2 ? 0.4 : -0.3), a, (i % 3) * 0.3); q.setFromEuler(e);
+        m4.compose(new T.Vector3(Math.cos(a) * r * 0.8, y, Math.sin(a) * r * 0.8), q, new T.Vector3(sc, sc, sc)); g.applyMatrix4(m4);
+        const pos = g.attributes.position, nor = g.attributes.normal;
+        for (let k = 0; k < pos.count; k++) { const v = new T.Vector3(pos.getX(k), pos.getY(k) - 0.9, pos.getZ(k)).normalize(); nor.setXYZ(k, v.x, v.y, v.z); }
+        cards.push(g);
+      }
+      treeParts = { bark, leaf, trunk: new T.CylinderGeometry(0.18, 0.32, 1, 9), crown: mergeGeos(cards) };
+      cards.forEach(g => g.dispose());
+    }
+    const g = new T.Group(), tr = new T.Mesh(treeParts.trunk, treeParts.bark); tr.scale.set(1, h * 0.55, 1); tr.position.y = h * 0.275; tr.castShadow = E.q > 0; g.add(tr);
+    const c = new T.Mesh(treeParts.crown, treeParts.leaf); c.position.y = h * 0.6; c.castShadow = E.q > 0; g.add(c);
+    return g;
+  }
+  E.tree = tree;
+
+  // ---------------------------------------------------------------- Bereiche
+  // area = { id, group, colliders, spawn, inter (Ziele zum Ansprechen), update(dt, t), light, sky, nightMats, lamps, station, bounds, onEnter }
+  function newArea(id, o) {
+    return Object.assign({ id, group: new T.Group(), colliders: [], inter: [], nightMats: [], lamps: [], updates: [], npcs: [], spots: [], bounds: { x0: -12, z0: -12, x1: 12, z1: 12 } }, o || {});
+  }
+
+  // ======================================================== STADT
+  E.buildCity = async function () {
+    const a = newArea('city', { bounds: { x0: -82, z0: -72, x1: 82, z1: 72 }, spawn: { x: 0, z: 20, ry: Math.PI } });
+    const G = a.group;
+    // Licht
+    const hemi = new T.HemisphereLight('#dbeaff', '#5a5a48', 0.8), sun = new T.DirectionalLight('#fff3dc', 2);
+    sun.castShadow = E.q > 0; sun.shadow.mapSize.set(E.q > 1 ? 2048 : 1024, E.q > 1 ? 2048 : 1024);
+    const sc = sun.shadow.camera; sc.left = sc.bottom = -70; sc.right = sc.top = 70; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+    G.add(hemi, sun, sun.target); a.light = { hemi, sun }; a.sky = E.makeSky(); G.add(a.sky);
+    a.fog = [80, 330];
+
+    // Boden: Rasen, Straßenring, Gehwege, Platz
+    const grass = plane(600, 600, E.pbr('grass', 120, { rough: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02; G.add(grass);
+    const asph = E.pbr('asphalt', 1, { rough: 0.9 }), pav = E.pbr('paving', 1, { rough: 0.8 });
+    const strip = (cx, cz, w, d, m, rep, y) => { const p = plane(w, d, m, rep); p.rotation.x = -Math.PI / 2; p.position.set(cx, y || 0, cz); G.add(p); return p; };
+    strip(0, 0, 180, 150, pav, [36, 30], 0.005);   // Gehwegfläche der Innenstadt
+    for (const z of [-34, 34]) strip(0, z, 180, 10, asph, [18, 1], 0.012);
+    for (const x of [-34, 34]) strip(x, 0, 10, 58, asph, [1, 6], 0.013);
+    // Fahrbahnmarkierungen
+    const mark = new T.MeshStandardMaterial({ color: '#e8e4d8', roughness: 0.6 });
+    for (const z of [-34, 34]) for (let x = -86; x < 88; x += 6) { if (Math.abs(x) > 30 && Math.abs(x) < 38) continue; const m = plane(3, 0.16, mark); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.02, z); G.add(m); }
+    for (const x of [-34, 34]) for (let z = -26; z < 28; z += 6) { const m = plane(0.16, 3, mark); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.021, z); G.add(m); }
+    // Bordsteine
+    const curbM = new T.MeshStandardMaterial({ color: '#9a9ca3', roughness: 0.85 });
+    for (const z of [-39.1, -28.9, 28.9, 39.1]) { const c = box(180, 0.16, 0.3, curbM); c.position.set(0, 0.08, z); G.add(c); }
+    // Platz: Marmor-Ring und Brunnen
+    const marble = E.pbr('marble', 1, { rough: 0.35, envI: 0.8 });
+    const ring = new T.Mesh(new T.RingGeometry(6.5, 16, 64, 1), marble); { const uv = ring.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 6, uv.getY(i) * 6); }
+    ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.03, 6); ring.receiveShadow = true; G.add(ring);
+    buildFountain(a, 0, 6, marble);
+    a.colliders.push(rect(0, 6, 12, 12));
+
+    // Funkturm mit Kanzel, Lichtern und Laufschrift
+    buildTower(a, 0, -16);
+    a.colliders.push(rect(0, -16, 7, 7));
+
+    // Sender-Clubs: Nordreihe 7, Südreihe 6
+    const facades = ['fac018', 'fac019', 'fac020'];
+    const fm = facades.map(f => { const m = E.pbr(f, 1, { rough: 0.9, emi: '#ffd9a0' }); m.userData.nightMax = 1.6; a.nightMats.push(m); return m; });
+    const N = D.STATIONS.slice(0, 7), S = D.STATIONS.slice(7);
+    N.forEach((st, i) => buildClub(a, st, -66 + i * 22, -50, 1, fm[i % 3], 14 + (i * 7) % 10));
+    S.forEach((st, i) => buildClub(a, st, -55 + i * 22, 50, -1, fm[(i + 1) % 3], 13 + (i * 5) % 9));
+
+    // AnMaCha City (Osten): Podcast-Studio und Hochhäuser
+    buildPlace(a, { x: 54, z: 0, w: 22, d: 26, h: 18, face: 'w', mat: fm[1], sign: 'AnMaCha Podcast Studio', color: '#ff8a1e', slug: 'anmacha24', door: 'studio', label: 'AnMaCha-Podcast-Studio betreten' });
+    buildTower2(a, 72, -22, 12, 44, fm[0]); buildTower2(a, 72, 22, 12, 36, fm[2]);
+    const cityArch = E.neonSign('AnMaCha City', '#ff8a1e', null, 9, 2.2); cityArch.position.set(40.5, 7.5, 0); cityArch.rotation.y = -Math.PI / 2;
+    G.add(cityArch); addPole(G, 40.5, -5, 8.6); addPole(G, 40.5, 5, 8.6); { const bar = box(0.3, 0.3, 10.4, new T.MeshStandardMaterial({ color: '#222', metalness: 0.8, roughness: 0.4 })); bar.position.set(40.5, 8.7, 0); G.add(bar); }
+    // Westen: Spielhalle und Wohnhaus
+    buildPlace(a, { x: -54, z: -12, w: 22, d: 20, h: 13, face: 'e', mat: fm[2], sign: 'Spielhalle', color: '#22d3ee', door: 'arcade', label: 'Spielhalle betreten' });
+    buildPlace(a, { x: -54, z: 14, w: 22, d: 18, h: 20, face: 'e', mat: fm[0], sign: 'Mein Zuhause', color: '#6cff8a', door: 'home', label: 'Deine Wohnung betreten' });
+    // Kiosk am Platz
+    buildKiosk(a, -12, 18);
+    // Homepage-Inhalte als Orte: Charts-Tafel, Hörer-Wand (Chat) und Mach-mit-Säule
+    a.chartBoard = buildBoard(a, -21, -10, Math.atan2(21, 16), 'Hörer-Charts der Woche', '#ffd45a', { kind: 'charts', label: 'Charts ansehen & abstimmen' });
+    a.wallBoard = buildBoard(a, 21, -10, Math.atan2(-21, 16), 'Hörer-Wand · Chat', '#22d3ee', { kind: 'chat', label: 'Chat öffnen (Hörer-Wand)' });
+    buildPillar(a, 17, 17);
+
+    // Hintergrund-Skyline (nur Fassaden, ohne Kollision)
+    for (let i = 0; i < 26; i++) {
+      const ang = i / 26 * Math.PI * 2, rr = 120 + (i % 3) * 18, h = 30 + ((i * 37) % 50), w = 18 + (i % 4) * 5;
+      const b = box(w, h, w, fm[i % 3]); b.position.set(Math.cos(ang) * rr, h / 2, Math.sin(ang) * rr); b.castShadow = false; G.add(b);
+      fitUV(b, w, h);
+    }
+
+    // Straßenmöbel: Laternen, Bänke, Pflanzkübel, Bäume
+    const lamps = [];
+    for (let x = -77; x <= 77; x += 22) lamps.push([x, -40.2, 0]);   // zwischen den Club-Türen
+    for (let x = -66; x <= 66; x += 22) lamps.push([x, 40.2, Math.PI]);
+    for (let z = -26; z <= 26; z += 13) for (const x of [-27.8, 27.8]) lamps.push([x, z, x < 0 ? -Math.PI / 2 : Math.PI / 2]);
+    for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2 + 0.39; lamps.push([Math.cos(an) * 17, 6 + Math.sin(an) * 17, -an + Math.PI / 2]); }
+    const lampModel = await E.model('props/street_lamp_01.glb', 5.2);
+    const bulb = new T.MeshBasicMaterial({ color: '#ffd9a0', toneMapped: false });
+    let li = 0;
+    for (const [x, z, ry] of lamps) {
+      const l = lampModel.clone(); l.position.set(x, 0, z); l.rotation.y = ry; G.add(l);
+      const glow = new T.Mesh(new T.SphereGeometry(0.22, 12, 8), bulb); glow.position.set(x, 5.0, z); G.add(glow);
+      if (li++ % 3 === 0 && a.lamps.length < (E.q > 1 ? 12 : 6)) { const pl = new T.PointLight('#ffbf7a', 0, 18, 2); pl.position.set(x, 4.6, z); pl.userData.max = 1.6; G.add(pl); a.lamps.push(pl); }
+    }
+    const bench = await E.model('props/modular_street_seating.glb', 2.4, { by: 'w' });
+    for (let i = 0; i < 6; i++) { const an = i / 6 * Math.PI * 2; const b = bench.clone(); b.position.set(Math.cos(an) * 12.5, 0, 6 + Math.sin(an) * 12.5); b.rotation.y = -an + Math.PI / 2; G.add(b); a.colliders.push(rect(b.position.x, b.position.z, 1.6, 1.6)); }
+    const planter = await E.model('props/planter_box_02.glb', 1.1, { by: 'w' }), trash = await E.model('props/metal_trash_can.glb', 1.0);
+    for (const [x, z] of [[-24, -24], [24, -24], [-24, 24], [24, 24], [-8, -24], [8, -24]]) { const p = planter.clone(); p.position.set(x, 0, z); G.add(p); a.colliders.push(rect(x, z, 1.2, 1.2)); }
+    for (const [x, z] of [[-20, 26], [20, 26], [-27, -10], [27, 10]]) { const t = trash.clone(); t.position.set(x, 0, z); G.add(t); }
+    const trees = [];
+    for (let i = 0; i < 10; i++) { const an = i / 10 * Math.PI * 2 + 0.2; trees.push([Math.cos(an) * 22, 6 + Math.sin(an) * 20]); }
+    for (let x = -72; x <= 72; x += 24) trees.push([x, -26], [x, 26]);
+    for (const [x, z] of trees) { if (Math.abs(x) < 6 && z > 0) continue; if (Math.abs(x - 0) < 5 && Math.abs(z + 16) < 6) continue; const t = tree(5.5 + ((x * z) % 3 + 3) % 3 * 0.8); t.position.set(x, 0, z); t.rotation.y = x * 0.37; G.add(t); a.colliders.push(rect(x, z, 0.8, 0.8)); }
+
+    // Funken (Sammelobjekte)
+    a.sparkSpots = [];
+    for (let i = 0; i < 28; i++) {
+      const pick = [[-60 + (i * 37) % 120, -30 + (i * 13) % 4], [(i * 29) % 140 - 70, 30 + (i % 3) - 1], [-30 + (i % 2) * 60, -24 + (i * 11) % 48], [Math.cos(i) * 20, 6 + Math.sin(i) * 20]][i % 4];
+      a.sparkSpots.push({ x: pick[0], z: pick[1] });
+    }
+    // Wegpunkte für Bewohner
+    // Ring um den Platz (0–7) und Speichen zu Straßen und Gebäuden; edges = Nachbarn
+    const wring = [];
+    for (let k = 0; k < 8; k++) { const an = Math.PI / 2 + k * Math.PI / 4; wring.push([Math.cos(an) * 19.5, 6 + Math.sin(an) * 19.5]); }
+    wring[4] = [0, -24];   // Nordpunkt hinter dem Funkturm
+    a.walk = wring.concat([[0, 34], [32, 34], [-32, 34], [0, -34], [32, -34], [-32, -34], [34, 0], [-34, 0], [41, 0], [-41, -12], [-41, 14], [-60, 34], [60, 34], [-60, -34], [60, -34]]);
+    a.edges = a.walk.map(() => []);
+    const link = (p, q) => { a.edges[p].push(q); a.edges[q].push(p); };
+    for (let k = 0; k < 8; k++) link(k, (k + 1) % 8);
+    [[0, 8], [8, 9], [8, 10], [9, 14], [10, 15], [9, 20], [10, 19], [4, 11], [11, 12], [11, 13], [12, 14], [13, 15], [12, 22], [13, 21], [14, 16], [14, 6], [15, 2], [15, 17], [15, 18]].forEach(e => link(e[0], e[1]));
+    a.npcCount = [4, 8, 12][E.q];
+    a.station = null;
+    return a;
+  };
+  function fitUV(mesh, w, h) {   // Fassadentextur im Maßstab ~ 10 m je Kachel
+    const uv = mesh.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 10, uv.getY(i) * h / 10);
+  }
+  function addPole(G, x, z, h) { const p = new T.Mesh(new T.CylinderGeometry(0.14, 0.18, h, 10), new T.MeshStandardMaterial({ color: '#222', metalness: 0.8, roughness: 0.35 })); p.position.set(x, h / 2, z); p.castShadow = E.q > 0; G.add(p); }
+
+  function buildFountain(a, x, z, marble) {
+    const G = a.group;
+    const pts = [[5.6, 0], [5.8, 0.15], [5.8, 0.75], [5.5, 0.8], [5.3, 0.4], [0, 0.4]].map(p => new T.Vector2(p[0], p[1]));
+    const basin = new T.Mesh(new T.LatheGeometry(pts, 64), marble); basin.position.set(x, 0, z); basin.castShadow = basin.receiveShadow = E.q > 0; G.add(basin);
+    const col = new T.Mesh(new T.CylinderGeometry(0.45, 0.7, 2.6, 24), marble); col.position.set(x, 1.3, z); G.add(col);
+    const bowl = new T.Mesh(new T.LatheGeometry([[0, 0], [1.8, 0.05], [2.0, 0.35], [1.85, 0.42], [0, 0.25]].map(p => new T.Vector2(p[0], p[1])), 48), marble); bowl.position.set(x, 2.6, z); G.add(bowl);
+    const wn = E.tex('water_nor.jpg', 3);
+    const water = new T.MeshStandardMaterial({ color: '#1f6f8f', roughness: 0.08, metalness: 0.1, normalMap: wn, transparent: true, opacity: 0.88, envMapIntensity: 1.6 });
+    const ws = new T.Mesh(new T.CircleGeometry(5.3, 48), water); ws.rotation.x = -Math.PI / 2; ws.position.set(x, 0.62, z); G.add(ws);
+    const ws2 = new T.Mesh(new T.CircleGeometry(1.8, 32), water); ws2.rotation.x = -Math.PI / 2; ws2.position.set(x, 2.9, z); G.add(ws2);
+    // Wasserstrahlen als Partikel
+    const n = E.q > 1 ? 1400 : 700, pos = new Float32Array(n * 3), seed = new Float32Array(n), ang0 = new Float32Array(n);
+    for (let i = 0; i < n; i++) { seed[i] = Math.random(); ang0[i] = Math.random() * 6.283; }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    const drop = E.canvasTex(64, 64, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 1, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(210,240,255,.6)'); gr.addColorStop(1, 'rgba(210,240,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+    const pm = new T.PointsMaterial({ color: '#d8f2ff', map: drop, size: 0.22, transparent: true, opacity: 0.7, depthWrite: false });
+    const jets = new T.Points(geo, pm); G.add(jets);
+    a.updates.push((dt, t) => {
+      wn.offset.set(t * 0.03, t * 0.02);
+      for (let i = 0; i < n; i++) {
+        const k = (t * 0.6 + seed[i]) % 1, top = i % 2 === 0, ang = ang0[i];
+        if (top) { const r = k * 1.6, y = 3.3 + k * 2.2 - k * k * 3.4; pos[i * 3] = x + Math.cos(ang) * r; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z + Math.sin(ang) * r; }
+        else { const r = 2.0 + k * 2.6, y = 2.95 + k * 0.9 - k * k * 3.3; pos[i * 3] = x + Math.cos(ang) * r; pos[i * 3 + 1] = Math.max(0.62, y); pos[i * 3 + 2] = z + Math.sin(ang) * r; }
+      }
+      geo.attributes.position.needsUpdate = true;
+    });
+  }
+
+  function buildTower(a, x, z) {
+    const G = a.group, steel = new T.MeshStandardMaterial({ color: '#c9ccd6', metalness: 0.85, roughness: 0.35 }), red = new T.MeshStandardMaterial({ color: '#d33', metalness: 0.5, roughness: 0.4 });
+    const conc = E.pbr('marble', 2, { rough: 0.6, color: '#b8b8c0' });
+    const base = box(6, 3.2, 6, conc); base.position.set(x, 1.6, z); G.add(base);
+    const H = 58, legs = 4;
+    for (let i = 0; i < legs; i++) {
+      const ang = i / legs * Math.PI * 2 + Math.PI / 4, r0 = 3.4, r1 = 0.6;
+      const p0 = new T.Vector3(x + Math.cos(ang) * r0, 3, z + Math.sin(ang) * r0), p1 = new T.Vector3(x + Math.cos(ang) * r1, H, z + Math.sin(ang) * r1);
+      const len = p0.distanceTo(p1), leg = new T.Mesh(new T.CylinderGeometry(0.16, 0.24, len, 8), steel);
+      leg.position.copy(p0).add(p1).multiplyScalar(0.5); leg.lookAt(p1); leg.rotateX(Math.PI / 2); leg.castShadow = E.q > 0; G.add(leg);
+    }
+    for (let y = 6; y < H; y += 4) {   // Querstreben
+      const r = 3.4 - (y - 3) / (H - 3) * 2.8, ring = new T.Mesh(new T.TorusGeometry(r, 0.07, 6, 4), (y / 4) % 2 ? steel : red);
+      ring.rotation.x = Math.PI / 2; ring.position.set(x, y, z); G.add(ring);
+    }
+    // Kanzel mit Laufschrift
+    const pod = new T.Mesh(new T.CylinderGeometry(3.2, 2.4, 3, 32), new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.6, roughness: 0.3, envMapIntensity: 1.4 })); pod.position.set(x, 38, z); G.add(pod);
+    const marq = E.canvasTex(2048, 128, () => {}), mm = new T.MeshBasicMaterial({ map: marq, toneMapped: false, side: T.DoubleSide });
+    marq.wrapS = T.RepeatWrapping; const band = new T.Mesh(new T.CylinderGeometry(3.25, 3.25, 1.1, 48, 1, true), mm); band.position.set(x, 38.4, z); G.add(band);
+    a.towerText = text => {
+      const g = marq.userData.g, W = 2048; g.fillStyle = '#05060c'; g.fillRect(0, 0, W, 128); g.font = E.font(64); g.textBaseline = 'middle';
+      g.fillStyle = '#ffd45a'; g.shadowColor = '#ff3d8b'; g.shadowBlur = 18; g.fillText(text, 30, 66); marq.needsUpdate = true;
+    };
+    a.towerText('RicoReWi World  •  Willkommen!  •  13 Sender – ein Netzwerk  •  ');
+    const ant = new T.Mesh(new T.CylinderGeometry(0.08, 0.2, 14, 8), steel); ant.position.set(x, H + 7, z); G.add(ant);
+    const blinkM = new T.MeshBasicMaterial({ color: '#ff2222', toneMapped: false }), blinks = [];
+    for (const y of [20, 38 + 1.8, H, H + 14]) { const b = new T.Mesh(new T.SphereGeometry(0.35, 10, 8), blinkM); b.position.set(x, y, z + (y === H + 14 ? 0 : 0.01)); G.add(b); blinks.push(b); }
+    a.updates.push((dt, t) => { const on = Math.sin(t * 3) > 0.2; blinkM.color.setRGB(on ? 1 : 0.15, 0.05, 0.05); marq.offset.x = -t * 0.04; });
+    // LED-Wand am Sockel: „Jetzt läuft“
+    const scr = E.canvasTex(1024, 512, () => {}), sm = new T.MeshBasicMaterial({ map: scr, toneMapped: false });
+    const screen = new T.Mesh(new T.PlaneGeometry(5.6, 2.8), sm); screen.position.set(x, 5.2, z + 3.1); G.add(screen);
+    const frame = box(6, 3.2, 0.3, new T.MeshStandardMaterial({ color: '#111', metalness: 0.6, roughness: 0.4 })); frame.position.set(x, 5.2, z + 2.9); G.add(frame);
+    a.screen = scr;
+    a.inter.push({ x, z: z + 4.2, r: 2.6, label: 'Radio am Funkturm wählen', kind: 'radio' });
+  }
+
+  // Große Anzeigetafel auf Stelzen mit Leuchtrand; Inhalt zeichnet das Spiel (Charts, Wand-Beiträge)
+  function buildBoard(a, x, z, ry, title, color, inter) {
+    const G = a.group, g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; G.add(g);
+    const steel = new T.MeshStandardMaterial({ color: '#2a2d38', metalness: 0.8, roughness: 0.35 });
+    for (const sx of [-3.2, 3.2]) { const leg = box(0.35, 3.2, 0.35, steel); leg.position.set(sx, 1.6, -0.1); g.add(leg); }
+    const frame = box(7.6, 4.4, 0.35, steel); frame.position.set(0, 5.2, -0.2); g.add(frame);
+    const edge = box(7.7, 0.08, 0.4, new T.MeshBasicMaterial({ color, toneMapped: false })); edge.position.set(0, 7.42, -0.2); g.add(edge);
+    const tex = E.canvasTex(1024, 576, (c, W, H) => { c.fillStyle = '#07081a'; c.fillRect(0, 0, W, H); c.fillStyle = color; c.font = E.font(54); c.fillText(title, 40, 80); c.fillStyle = '#9aa3c8'; c.font = E.font(34, 600); c.fillText('Wird geladen …', 40, 160); });
+    const scr = new T.Mesh(new T.PlaneGeometry(7.2, 4.05), new T.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.position.set(0, 5.2, 0.0); g.add(scr);
+    const pl = new T.PointLight(color, 0, 9, 2); pl.position.set(0, 4.5, 2); pl.userData.max = 0.9; g.add(pl); a.lamps.push(pl);
+    a.colliders.push(rect(x, z, 2.2, 2.2));
+    const fx = x + Math.sin(ry) * 3.2, fz = z + Math.cos(ry) * 3.2;
+    a.inter.push(Object.assign({ x: fx, z: fz, r: 2.6 }, inter));
+    return { tex, title, color };
+  }
+  E.drawBoard = function (b, lines, sub) {
+    const c = b.tex.userData.g, W = 1024, H = 576;
+    const gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#0a0c22'); gr.addColorStop(1, '#16102e'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    c.fillStyle = b.color; c.fillRect(0, 0, W, 8); c.font = E.font(50); c.textBaseline = 'alphabetic'; c.fillText(b.title, 36, 72);
+    c.fillStyle = '#8a93b8'; c.font = E.font(28, 600); c.fillText(sub || '', 36, 112, W - 72);
+    lines.forEach((l, i) => {
+      const y = 170 + i * 80;
+      c.fillStyle = 'rgba(255,255,255,.06)'; E.roundRect(c, 28, y - 52, W - 56, 70, 16); c.fill();
+      if (l.n != null) { c.fillStyle = i < 3 ? b.color : '#c9cfee'; c.font = E.font(44); c.textAlign = 'center'; c.fillText(String(l.n), 78, y - 2); c.textAlign = 'left'; }
+      c.fillStyle = '#ffffff'; c.font = E.font(34, 700); c.fillText(l.a, l.n != null ? 130 : 48, y - 14, W - (l.n != null ? 180 : 100));
+      c.fillStyle = '#aab2d8'; c.font = E.font(26, 600); c.fillText(l.b || '', l.n != null ? 130 : 48, y + 14, W - (l.n != null ? 180 : 100));
+    });
+    b.tex.needsUpdate = true;
+  };
+  // Mach-mit-Säule: Litfaßsäule mit Leuchtband „MACH MIT“
+  function buildPillar(a, x, z) {
+    const G = a.group, g = new T.Group(); g.position.set(x, 0, z); G.add(g);
+    const tex = E.canvasTex(1024, 512, (c, W, H) => { const gr = c.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, '#ff3d8b'); gr.addColorStop(0.5, '#a46cff'); gr.addColorStop(1, '#22d3ee'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+      c.fillStyle = '#fff'; c.font = E.font(92); c.textAlign = 'center'; for (const ox of [W / 4, W * 3 / 4]) { c.fillText('⚡ MACH MIT', ox, 150); c.font = E.font(44, 700); c.fillText('Frage · Quiz · Duell', ox, 260); c.fillText('Rangliste', ox, 330); c.font = E.font(92); } });
+    tex.wrapS = T.RepeatWrapping;
+    const col = new T.Mesh(new T.CylinderGeometry(1.2, 1.2, 3.6, 40, 1, true), new T.MeshStandardMaterial({ map: tex, roughness: 0.6, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.35 }));
+    col.position.y = 2.2; col.castShadow = E.q > 0; g.add(col);
+    const capM = new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.6, roughness: 0.3 });
+    const cap = new T.Mesh(new T.CylinderGeometry(1.45, 1.3, 0.5, 40), capM); cap.position.y = 4.25; g.add(cap);
+    const base = new T.Mesh(new T.CylinderGeometry(1.35, 1.45, 0.4, 40), capM); base.position.y = 0.2; g.add(base);
+    const dome = new T.Mesh(new T.SphereGeometry(1.0, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), capM); dome.position.y = 4.5; g.add(dome);
+    a.updates.push(dt => { col.rotation.y += dt * 0.25; });
+    a.colliders.push(rect(x, z, 2.8, 2.8));
+    a.inter.push({ x: x - 2.1, z: z - 2.1, r: 2.4, kind: 'mitmach', label: 'Mach mit: Frage, Quiz & Duell' });
+  }
+
+  function buildTower2(a, x, z, w, h, mat) { const b = box(w, h, w, mat); b.position.set(x, h / 2, z); fitUV(b, w, h); a.group.add(b); a.colliders.push(rect(x, z, w, w)); }
+
+  // Gebäude mit Eingang (face: Richtung der Tür n/s/e/w)
+  function buildPlace(a, o) {
+    const G = a.group, b = box(o.w, o.h, o.d, o.mat); b.position.set(o.x, o.h / 2, o.z); fitUV(b, Math.max(o.w, o.d), o.h); G.add(b);
+    a.colliders.push(rect(o.x, o.z, o.w, o.d));
+    const dir = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[o.face], ry = Math.atan2(dir[0], dir[1]);
+    const half = (dir[0] ? o.w : o.d) / 2, fx = o.x + dir[0] * (half + 0.06), fz = o.z + dir[1] * (half + 0.06);
+    const entry = new T.Group(); entry.position.set(fx, 0, fz); entry.rotation.y = ry; G.add(entry);
+    const col = new T.Color(o.color);
+    // Türrahmen mit Leuchtkante, Glastür, Vordach
+    const frameM = new T.MeshStandardMaterial({ color: '#15161d', metalness: 0.7, roughness: 0.35 });
+    const glow = new T.MeshBasicMaterial({ color: col, toneMapped: false });
+    const fr = box(4.2, 4, 0.4, frameM); fr.position.set(0, 2, 0.1); entry.add(fr);
+    const door = new T.Mesh(new T.PlaneGeometry(3.4, 3.4), new T.MeshStandardMaterial({ color: '#0d1020', metalness: 0.9, roughness: 0.08, envMapIntensity: 2, emissive: col, emissiveIntensity: 0.12 })); door.position.set(0, 1.7, 0.31); entry.add(door);
+    for (const sx of [-1.95, 1.95]) { const s = box(0.08, 3.9, 0.08, glow); s.position.set(sx, 1.95, 0.32); entry.add(s); }
+    const top = box(4, 0.08, 0.08, glow); top.position.set(0, 3.9, 0.32); entry.add(top);
+    const can = box(6, 0.25, 2.2, frameM); can.position.set(0, 4.6, 1.2); entry.add(can);
+    const canL = box(6, 0.04, 0.06, glow); canL.position.set(0, 4.47, 2.29); entry.add(canL);
+    const sign = E.neonSign(o.sign, o.color, o.slug, 7.2, 1.8); sign.position.set(0, 6.4, 0.45); entry.add(sign);
+    const spot = new T.PointLight(col, 0, 10, 2); spot.position.set(0, 3.8, 2.2); spot.userData.max = 1.2; entry.add(spot); a.lamps.push(spot);
+    // Teppich vor dem Eingang
+    const mat = new T.Mesh(new T.PlaneGeometry(3.2, 2), new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.35), roughness: 1 })); mat.rotation.x = -Math.PI / 2; mat.position.set(0, 0.02, 1.4); entry.add(mat);
+    a.inter.push({ x: fx + dir[0] * 1.6, z: fz + dir[1] * 1.6, r: 2.2, label: o.label, kind: 'door', to: o.door, station: o.station, color: o.color });
+    return entry;
+  }
+
+  function buildClub(a, st, x, z, faceDir, mat, h) {
+    buildPlace(a, { x, z, w: 18, d: 16, h, face: faceDir > 0 ? 's' : 'n', mat, sign: st.name, color: st.color, slug: st.slug, door: 'club', station: st.slug, label: 'Club ' + st.name + ' betreten' });
+    // Dachkante in Senderfarbe
+    const edge = box(18.2, 0.35, 16.2, new T.MeshStandardMaterial({ color: st.color, emissive: st.color, emissiveIntensity: 0.25, roughness: 0.5 }));
+    edge.position.set(x, h + 0.18, z); a.group.add(edge);
+  }
+
+  function buildKiosk(a, x, z) {
+    const G = a.group, g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = 0.6; G.add(g);
+    const wood = E.pbr('wood', 1, { rough: 0.7 }), roofM = new T.MeshStandardMaterial({ color: '#ff3d8b', roughness: 0.5 });
+    const body = box(3.4, 2.4, 2.4, wood); body.position.y = 1.2; g.add(body);
+    const roof = new T.Mesh(new T.ConeGeometry(2.9, 1.2, 4), roofM); roof.rotation.y = Math.PI / 4; roof.position.y = 3.1; roof.castShadow = E.q > 0; g.add(roof);
+    const sign = E.neonSign('Magazin', '#ff3d8b', null, 3, 0.75); sign.position.set(0, 2.2, 1.22); g.add(sign);
+    // Zeitungen in der Auslage
+    const cover = E.canvasTex(512, 256, (c, W, H) => {
+      const cols = ['#ff3d8b', '#22d3ee', '#ffd45a', '#6cff8a'];
+      for (let i = 0; i < 4; i++) { c.fillStyle = '#f7f4ec'; c.fillRect(i * 128 + 6, 10, 116, 236); c.fillStyle = cols[i]; c.fillRect(i * 128 + 6, 10, 116, 44); c.fillStyle = '#111'; c.font = E.font(26); c.fillText('Magazin', i * 128 + 14, 42); c.fillStyle = '#999'; for (let l = 0; l < 7; l++) c.fillRect(i * 128 + 14, 80 + l * 22, 96 - (l % 3) * 14, 8); }
+    });
+    const disp = new T.Mesh(new T.PlaneGeometry(3, 1.1), new T.MeshStandardMaterial({ map: cover, roughness: 0.8 })); disp.position.set(0, 1.05, 1.22); disp.rotation.x = -0.25; g.add(disp);
+    a.colliders.push(rect(x, z, 3.2, 3.2));
+    a.inter.push({ x: x + Math.sin(0.6) * 2.4, z: z + Math.cos(0.6) * 2.4, r: 2.2, label: 'Magazin am Kiosk lesen', kind: 'kiosk' });
+  }
+
+  // ======================================================== INNENRÄUME
+  function interior(id, w, d, h, o) {
+    const a = newArea(id, Object.assign({ bounds: { x0: -w / 2 + 0.6, z0: -d / 2 + 0.6, x1: w / 2 - 0.6, z1: d / 2 - 0.6 }, spawn: { x: 0, z: d / 2 - 4, ry: Math.PI } }, o));
+    const G = a.group;
+    const floor = plane(w, d, o.floor, o.floorRep || [w / 4, d / 4]); floor.rotation.x = -Math.PI / 2; G.add(floor);
+    const ceil = plane(w, d, new T.MeshStandardMaterial({ color: o.ceil || '#0b0b12', roughness: 0.9 })); ceil.rotation.x = Math.PI / 2; ceil.position.y = h; G.add(ceil);
+    const wm = o.wall;
+    const walls = [[0, -d / 2, w, 0], [0, d / 2, w, Math.PI], [-w / 2, 0, d, Math.PI / 2], [w / 2, 0, d, -Math.PI / 2]];
+    for (const [x, z, len, ry] of walls) { const p = plane(len, h, wm, [len / 4, h / 4]); p.position.set(x, h / 2, z); p.rotation.y = ry; G.add(p); }
+    G.add(new T.HemisphereLight(o.hemiS || '#8a8fb0', o.hemiG || '#201a28', o.hemiI || 0.55));
+    // Ausgang
+    const exitSign = E.neonSign('Ausgang', '#6cff8a', null, 2.2, 0.55); exitSign.position.set(0, 3.4, d / 2 - 0.05); exitSign.rotation.y = Math.PI; G.add(exitSign);
+    const door = new T.Mesh(new T.PlaneGeometry(2.4, 3), new T.MeshStandardMaterial({ color: '#15161d', metalness: 0.8, roughness: 0.2, envMapIntensity: 1.5 })); door.position.set(0, 1.5, d / 2 - 0.04); door.rotation.y = Math.PI; G.add(door);
+    a.inter.push({ x: 0, z: d / 2 - 1.2, r: 1.8, label: 'Nach draußen', kind: 'exit' });
+    return a;
+  }
+  const spotlight = (G, col, x, y, z, tx, tz, i, ang) => { const s = new T.SpotLight(col, i, 30, ang || 0.5, 0.6, 1.4); s.position.set(x, y, z); s.target.position.set(tx, 0, tz); G.add(s, s.target); return s; };
+
+  // ---- Sender-Club
+  E.buildClub = async function (slug) {
+    const st = D.station(slug), c1 = new T.Color(st.color), c2 = new T.Color(st.color2);
+    const W = 26, Dp = 26, H = 8;
+    const floorM = E.pbr('marble', 3, { rough: 0.3, color: '#24242c', envI: 0.55 });
+    const wallM = E.pbr('velvet', 1, { rough: 0.95, color: c1.clone().lerp(new T.Color('#16121f'), 0.78) });
+    const a = interior('club:' + slug, W, Dp, H, { floor: floorM, wall: wallM, hemiI: 0.4, station: slug });
+    const G = a.group; a.fog = [18, 60]; a.bg = '#05040a';
+    // Tanzfläche aus Leuchtfliesen
+    const n = 8, size = 1.25, tiles = new T.InstancedMesh(new T.BoxGeometry(size * 0.96, 0.12, size * 0.96), new T.MeshBasicMaterial({ toneMapped: false }), n * n);
+    const col = new T.Color(), m4 = new T.Matrix4();
+    for (let i = 0; i < n * n; i++) { m4.makeTranslation((i % n - n / 2 + 0.5) * size, 0.06, (Math.floor(i / n) - n / 2 + 0.5) * size - 1); tiles.setMatrixAt(i, m4); tiles.setColorAt(i, col.set('#111')); }
+    G.add(tiles); a.danceFloor = rect(0, -1, n * size, n * size);
+    a.updates.push((dt, t) => {
+      const beat = Math.floor(t * 2.1);
+      for (let i = 0; i < n * n; i++) { const x = i % n, y = Math.floor(i / n), v = (Math.sin(x * 0.9 + t * 3) + Math.cos(y * 0.8 - t * 2.4) + ((x + y + beat) % 4 === 0 ? 1.4 : 0)) * 0.33; col.copy(c1).lerp(c2, (x + y) / (2 * n)).multiplyScalar(clamp01(0.12 + v * 1.25)); tiles.setColorAt(i, col); }
+      tiles.instanceColor.needsUpdate = true;
+    });
+    // DJ-Pult mit Logo, Lautsprecher, Logo-Wand
+    const djM = new T.MeshStandardMaterial({ color: '#111219', metalness: 0.6, roughness: 0.3 });
+    const dj = box(6, 1.2, 1.6, djM); dj.position.set(0, 0.6, -10.6); G.add(dj); a.colliders.push(rect(0, -10.6, 6.4, 2));
+    const djGlow = box(6.02, 0.08, 1.62, new T.MeshBasicMaterial({ color: c1, toneMapped: false })); djGlow.position.set(0, 1.2, -10.6); G.add(djGlow);
+    const decks = box(5, 0.12, 1.2, new T.MeshStandardMaterial({ color: '#2a2c38', metalness: 0.5, roughness: 0.5 })); decks.position.set(0, 1.27, -10.6); G.add(decks);
+    const logoWall = E.neonSign(st.name, st.color, st.slug, 11, 2.75); logoWall.position.set(0, 5, -12.9); G.add(logoWall);
+    const spkM = new T.MeshStandardMaterial({ map: E.canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#0c0c10'; g.fillRect(0, 0, w, h); for (const [cy, r] of [[120, 90], [330, 110], [470, 36]]) { const gr = g.createRadialGradient(w / 2, cy, 4, w / 2, cy, r); gr.addColorStop(0, '#444'); gr.addColorStop(0.6, '#151515'); gr.addColorStop(1, '#2a2a2a'); g.fillStyle = gr; g.beginPath(); g.arc(w / 2, cy, r, 0, 7); g.fill(); } }), roughness: 0.7 });
+    for (const sx of [-5.6, 5.6]) { const s = box(1.6, 3.4, 1.4, spkM); s.position.set(sx, 1.7, -10.4); G.add(s); a.colliders.push(rect(sx, -10.4, 1.8, 1.6)); }
+    // Lichtkegel (additiv), Spots
+    const beamM = new T.MeshBasicMaterial({ color: c1, transparent: true, opacity: 0.12, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false });
+    const beamM2 = beamM.clone(); beamM2.color = c2;
+    const beams = [];
+    for (let i = 0; i < 6; i++) { const geo = new T.ConeGeometry(1.4, 7.5, 24, 1, true); geo.translate(0, -3.75, 0); const b = new T.Mesh(geo, i % 2 ? beamM2 : beamM); b.position.set(-7.5 + i * 3, H - 0.2, -6); G.add(b); beams.push(b); }
+    a.updates.push((dt, t) => beams.forEach((b, i) => { b.rotation.z = Math.sin(t * 0.9 + i) * 0.5; b.rotation.x = Math.cos(t * 0.7 + i * 1.3) * 0.4; }));
+    spotlight(G, c1, -6, H - 0.3, -2, 0, -1, 2.2, 0.6); spotlight(G, c2, 6, H - 0.3, -2, 0, -1, 2.2, 0.6); spotlight(G, '#ffffff', 0, H - 0.3, 4, 0, 6, 0.8, 0.8);
+    const pl = new T.PointLight(c1, 1.2, 22, 2); pl.position.set(0, 3, -8); G.add(pl);
+    // Traversen an der Decke
+    const truss = new T.MeshStandardMaterial({ color: '#888', metalness: 0.9, roughness: 0.3 });
+    for (const z of [-6, 2]) { const t = box(20, 0.25, 0.25, truss); t.position.set(0, H - 0.6, z); G.add(t); }
+    // Bar links
+    const wood = E.pbr('wood', 2, { rough: 0.45, color: '#8a6a52' });
+    const bar = box(1.4, 1.15, 9, wood); bar.position.set(-11.3, 0.58, 3); G.add(bar); a.colliders.push(rect(-11.3, 3, 1.6, 9.2));
+    const barTop = box(1.6, 0.08, 9.2, new T.MeshStandardMaterial({ color: '#1a1a1a', metalness: 0.4, roughness: 0.15 })); barTop.position.set(-11.3, 1.2, 3); G.add(barTop);
+    const barGlow = box(0.05, 0.06, 9, new T.MeshBasicMaterial({ color: c2, toneMapped: false })); barGlow.position.set(-10.56, 0.1, 3); G.add(barGlow);
+    const shelves = box(0.4, 2.6, 7, new T.MeshStandardMaterial({ color: '#111', roughness: 0.6 })); shelves.position.set(-12.75, 2.4, 3); G.add(shelves);
+    const bottleM = [c1, c2, new T.Color('#9fe')].map(c => new T.MeshStandardMaterial({ color: c, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.85, emissive: c, emissiveIntensity: 0.25 }));
+    for (let i = 0; i < 18; i++) { const bt = new T.Mesh(new T.CylinderGeometry(0.07, 0.09, 0.42, 10), bottleM[i % 3]); bt.position.set(-12.45, 1.75 + Math.floor(i / 9) * 1.1, 0.2 + (i % 9) * 0.65); G.add(bt); }
+    const stool = await E.model('furn/dining_chair_02.glb', 1.0);
+    for (let i = 0; i < 4; i++) { const s = stool.clone(); s.position.set(-9.9, 0, -0.3 + i * 2.2); s.rotation.y = -Math.PI / 2; G.add(s); }
+    // Lounge rechts
+    const sofa = await E.model('furn/sofa_02.glb', 2.6, { by: 'w' }), tbl = await E.model('furn/modern_coffee_table_01.glb', 1.2, { by: 'w' }), plant = await E.model('furn/potted_plant_02.glb', 1.7);
+    for (const [z, ry] of [[-1, -Math.PI / 2], [6, -Math.PI / 2]]) { const s = sofa.clone(); s.position.set(11.6, 0, z); s.rotation.y = ry; G.add(s); const t = tbl.clone(); t.position.set(9.8, 0, z); G.add(t); a.colliders.push(rect(11.6, z, 1.6, 2.8), rect(9.8, z, 1.2, 1.2)); }
+    for (const [x, z] of [[12, -11.8], [-12, -11.8], [12, 11.8], [-12, 11.8]]) { const p = plant.clone(); p.position.set(x, 0, z); G.add(p); }
+    // Deko je Sender
+    await clubDeco(a, st, c1, c2, H);
+    // Jetzt-läuft-Bildschirm und Wunsch-Terminal
+    const scr = E.canvasTex(1024, 512, () => {}), screen = new T.Mesh(new T.PlaneGeometry(6, 3), new T.MeshBasicMaterial({ map: scr, toneMapped: false }));
+    screen.position.set(12.9, 4.6, 2.5); screen.rotation.y = -Math.PI / 2; G.add(screen); a.screen = scr;
+    const term = new T.Group(); term.position.set(8, 0, 10.5); G.add(term);
+    const tb = box(0.9, 1.3, 0.6, new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.6, roughness: 0.3 })); tb.position.y = 0.65; term.add(tb);
+    const ts = E.canvasTex(256, 192, (g, w, h) => { g.fillStyle = st.color; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = E.font(40); g.textAlign = 'center'; g.fillText('💖 Wunsch', w / 2, 80); g.font = E.font(26, 600); g.fillText('Song wünschen', w / 2, 140); });
+    const tsm = new T.Mesh(new T.PlaneGeometry(0.8, 0.6), new T.MeshBasicMaterial({ map: ts, toneMapped: false })); tsm.position.set(0, 1.55, 0.05); tsm.rotation.x = -0.35; term.add(tsm);
+    a.colliders.push(rect(8, 10.5, 1, 0.8));
+    a.inter.push({ x: 8, z: 9.6, r: 1.6, label: 'Song wünschen bei ' + st.name, kind: 'wish', station: slug });
+    a.inter.push({ x: 11.2, z: 2.5, r: 2.2, label: 'Charts von ' + st.name + ' & abstimmen', kind: 'charts', station: slug });
+    a.inter.push({ x: -9.6, z: 7.5, r: 1.6, label: 'Club-Chat (Hörer-Wand ' + st.name + ')', kind: 'chat', station: slug });
+    a.inter.push({ x: 0, z: -9, r: 1.8, label: 'Mit dem DJ reden', kind: 'talk', who: 'dj' });
+    a.djSpot = { x: 0, z: -11.4, ry: 0 };
+    a.dancers = E.q === 0 ? 3 : 6;
+    return a;
+  };
+  async function clubDeco(a, st, c1, c2, H) {
+    const G = a.group, deco = st.deco;
+    if (deco === 'disco' || deco === 'schlager' || deco === 'club' || deco === 'lounge') {   // Spiegelkugel
+      const ball = new T.Mesh(new T.IcosahedronGeometry(0.9, 3), new T.MeshStandardMaterial({ color: '#ddd', metalness: 1, roughness: 0.08, flatShading: true, envMapIntensity: 2.5 }));
+      ball.position.set(0, H - 1.6, -1); G.add(ball); a.updates.push(dt => { ball.rotation.y += dt * 0.6; });
+      const chain = box(0.03, 0.8, 0.03, new T.MeshStandardMaterial({ color: '#aaa', metalness: 1 })); chain.position.set(0, H - 0.4, -1); G.add(chain);
+    }
+    if (deco === 'xmas' || deco === 'family') {   // Tannenbaum mit Lichtern / Luftballons
+      if (deco === 'xmas') {
+        const tg = new T.Group(); tg.position.set(9.5, 0, -9.5); G.add(tg);
+        const green = new T.MeshStandardMaterial({ color: '#1f5a2c', roughness: 0.9 });
+        for (let i = 0; i < 4; i++) { const c = new T.Mesh(new T.ConeGeometry(2.2 - i * 0.45, 2, 20), green); c.position.y = 1.2 + i * 1.1; c.castShadow = E.q > 0; tg.add(c); }
+        const lightM = [new T.MeshBasicMaterial({ color: '#ffd45a', toneMapped: false }), new T.MeshBasicMaterial({ color: '#ff4f4f', toneMapped: false })];
+        for (let i = 0; i < 40; i++) { const y = 0.6 + i * 0.12, r = 2.1 - y * 0.42; const l = new T.Mesh(new T.SphereGeometry(0.07, 6, 4), lightM[i % 2]); l.position.set(Math.cos(i * 1.9) * r, y, Math.sin(i * 1.9) * r); tg.add(l); }
+        const star = new T.Mesh(new T.OctahedronGeometry(0.35), lightM[0]); star.position.y = 5.4; tg.add(star);
+        a.colliders.push(rect(9.5, -9.5, 3, 3));
+      } else {
+        const cols = ['#ff4f6d', '#ffd45a', '#22d3ee', '#6cff8a', '#a46cff'];
+        for (let i = 0; i < 14; i++) { const b = new T.Mesh(new T.SphereGeometry(0.4, 16, 12), new T.MeshStandardMaterial({ color: cols[i % 5], roughness: 0.2, metalness: 0.1 })); b.scale.y = 1.2; b.position.set(-10 + (i % 7) * 3.3, H - 1 - (i % 3) * 0.4, -12 + Math.floor(i / 7) * 24 * 0.5); G.add(b); }
+      }
+    }
+    if (deco === 'rock' || deco === 'street') {   // Verstärker / Graffiti-Wand
+      if (deco === 'rock') {
+        const amp = new T.MeshStandardMaterial({ map: E.canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#1a1a1a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#333'; for (let i = 0; i < w; i += 8) { g.beginPath(); g.moveTo(i, 40); g.lineTo(i, h); g.stroke(); } g.fillStyle = '#d4af37'; g.font = E.font(30); g.fillText('ROCK', 16, 32); }), roughness: 0.8 });
+        for (let i = 0; i < 4; i++) { const b = box(1.6, 1.4, 0.9, amp); b.position.set(-4 + i * 2.6, 0.7 + (i % 2) * 1.4, -12.3); G.add(b); }
+      } else {
+        const gtex = E.canvasTex(1024, 512, (g, w, h) => { g.fillStyle = '#3a3a40'; g.fillRect(0, 0, w, h); const cols = [st.color, st.color2, '#22d3ee', '#fff']; for (let i = 0; i < 26; i++) { g.strokeStyle = cols[i % 4]; g.lineWidth = 10 + (i % 5) * 6; g.beginPath(); g.moveTo(Math.random() * w, Math.random() * h); g.bezierCurveTo(Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h); g.stroke(); } g.font = E.font(130); g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 12; g.strokeText('RAP', 330, 300); g.fillText('RAP', 330, 300); });
+        const wall = new T.Mesh(new T.PlaneGeometry(12, 6), new T.MeshStandardMaterial({ map: gtex, roughness: 0.9 })); wall.position.set(-12.95, 3, -4); wall.rotation.y = Math.PI / 2; G.add(wall);
+      }
+    }
+    if (deco === 'rave') {   // Laser
+      const lm = new T.MeshBasicMaterial({ color: c2, transparent: true, opacity: 0.7, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
+      const ls = [];
+      for (let i = 0; i < 10; i++) { const l = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 30, 4), lm); l.position.set(0, H - 0.5, -12.5); G.add(l); ls.push(l); }
+      a.updates.push((dt, t) => ls.forEach((l, i) => { l.rotation.set(Math.PI / 2 + Math.sin(t * 1.3 + i) * 0.35, 0, -0.9 + i * 0.2 + Math.sin(t * 0.8) * 0.2); }));
+    }
+  }
+
+  // ---- AnMaCha-Podcast-Studio
+  E.buildStudio = async function () {
+    const W = 18, Dp = 16, H = 5;
+    const a = interior('studio', W, Dp, H, { floor: E.pbr('wood', 1, { rough: 0.55, color: '#b8916c' }), floorRep: [4, 4], wall: new T.MeshStandardMaterial({ map: foamTex(), roughness: 1, color: '#3a3f55' }), ceil: '#1a1c26', hemiI: 0.7, hemiS: '#ffe2c4', station: 'anmacha24' });
+    const G = a.group; a.fog = [20, 60]; a.bg = '#0d0f18';
+    const ceilL = new T.PointLight('#ffd9b0', 1.4, 30, 2); ceilL.position.set(0, H - 0.4, -1); G.add(ceilL);
+    spotlight(G, '#ffffff', 0, H - 0.2, 2, 0, -3, 1.4, 0.7);
+    // Moderationstisch mit Mikros
+    const wood = E.pbr('wood', 1, { rough: 0.4, color: '#a07a5a' });
+    const desk = box(5, 0.12, 2.2, wood); desk.position.set(0, 1.0, -3.5); G.add(desk);
+    for (const sx of [-2.3, 2.3]) { const l = box(0.12, 1, 2, new T.MeshStandardMaterial({ color: '#222', metalness: 0.7 })); l.position.set(sx, 0.5, -3.5); G.add(l); }
+    a.colliders.push(rect(0, -3.5, 5.2, 2.4));
+    const micM = new T.MeshStandardMaterial({ color: '#222', metalness: 0.8, roughness: 0.3 }), grill = new T.MeshStandardMaterial({ color: '#888', metalness: 0.9, roughness: 0.4 });
+    for (const sx of [-1.2, 1.2]) {
+      const arm = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.8, 6), micM); arm.position.set(sx, 1.45, -3.1); arm.rotation.x = 0.6; G.add(arm);
+      const mic = new T.Mesh(new T.CylinderGeometry(0.07, 0.06, 0.24, 14), grill); mic.position.set(sx, 1.72, -2.75); mic.rotation.x = 1.2; G.add(mic);
+      const lap = box(0.5, 0.02, 0.35, new T.MeshStandardMaterial({ color: '#c0c6d8', metalness: 0.8, roughness: 0.3 })); lap.position.set(sx * 0.4, 1.07, -3.6); G.add(lap);
+    }
+    const onAir = E.neonSign('ON AIR', '#ff2222', null, 3, 0.75); onAir.position.set(0, 3.9, -7.94); G.add(onAir);
+    a.updates.push((dt, t) => { onAir.material.color.setScalar(Math.sin(t * 2.2) > -0.3 ? 1 : 0.35); });
+    const logo = E.neonSign('AnMaCha Podcast', '#ff8a1e', 'anmacha24', 7, 1.75); logo.position.set(-8.94, 2.8, -2); logo.rotation.y = Math.PI / 2; G.add(logo);
+    const sofa = await E.model('furn/sofa_02.glb', 2.6, { by: 'w' }); sofa.position.set(6.5, 0, 2); sofa.rotation.y = -Math.PI / 2; G.add(sofa); a.colliders.push(rect(6.5, 2, 1.6, 2.8));
+    const plant = await E.model('furn/potted_plant_01.glb', 1.4); for (const [x, z] of [[8, -7], [-8, 7]]) { const p = plant.clone(); p.position.set(x, 0, z); G.add(p); }
+    const lamp = await E.model('furn/industrial_pipe_lamp.glb', 1.8); lamp.position.set(-7.6, 0, -6.6); G.add(lamp);
+    // Konsole: Podcast-Spiel starten
+    const con = box(1.2, 1.1, 0.6, new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.6, roughness: 0.3 })); con.position.set(5.5, 0.55, -6); G.add(con); a.colliders.push(rect(5.5, -6, 1.3, 0.8));
+    const cs = E.canvasTex(256, 192, (g, w, h) => { g.fillStyle = '#ff8a1e'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = E.font(34); g.textAlign = 'center'; g.fillText('🎮 Podcast-', w / 2, 80); g.fillText('Spiel', w / 2, 125); });
+    const csm = new T.Mesh(new T.PlaneGeometry(1, 0.75), new T.MeshBasicMaterial({ map: cs, toneMapped: false })); csm.position.set(5.5, 1.35, -5.7); csm.rotation.x = -0.35; G.add(csm);
+    a.inter.push({ x: 5.5, z: -5, r: 1.6, label: 'Podcast-Spiel starten', kind: 'game', game: D.PODCAST_GAME });
+    a.hosts = [{ id: 'andrew', x: -1.2, z: -4.9, ry: 0 }, { id: 'marco', x: 1.2, z: -4.9, ry: 0 }];
+    return a;
+  };
+  function foamTex() {
+    const t = E.canvasTex(256, 256, (g, w, h) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const gr = g.createLinearGradient(x * 64, y * 64, x * 64 + 64, y * 64 + 64); const flip = (x + y) % 2; gr.addColorStop(0, flip ? '#4a4f66' : '#2c3044'); gr.addColorStop(1, flip ? '#2c3044' : '#4a4f66'); g.fillStyle = gr; g.fillRect(x * 64 + 1, y * 64 + 1, 62, 62); } });
+    t.wrapS = t.wrapT = T.RepeatWrapping; return t;
+  }
+
+  // ---- Spielhalle
+  E.buildArcade = async function () {
+    const W = 26, Dp = 20, H = 5.5;
+    const carpet = new T.MeshStandardMaterial({ map: E.canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#120a24'; g.fillRect(0, 0, w, h); const cols = ['#ff3d8b', '#22d3ee', '#ffd45a', '#6cff8a']; for (let i = 0; i < 70; i++) { g.strokeStyle = cols[i % 4]; g.lineWidth = 3; g.beginPath(); const x = (i * 97) % w, y = (i * 61) % h; if (i % 3 === 0) g.arc(x, y, 10 + i % 14, 0, 7); else if (i % 3 === 1) { g.moveTo(x, y); g.lineTo(x + 26, y + 10); g.lineTo(x + 6, y + 30); } else g.strokeRect(x, y, 18, 18); g.stroke(); } }), roughness: 1 });
+    carpet.map.wrapS = carpet.map.wrapT = T.RepeatWrapping;
+    const a = interior('arcade', W, Dp, H, { floor: carpet, floorRep: [5, 4], wall: new T.MeshStandardMaterial({ color: '#141026', roughness: 0.9 }), hemiI: 0.45, spawn: { x: 0, z: 2.4, ry: Math.PI } });
+    const G = a.group; a.fog = [20, 60]; a.bg = '#07050f';
+    // Neonleisten an der Decke
+    const neon = ['#ff3d8b', '#22d3ee', '#ffd45a'];
+    for (let i = 0; i < 3; i++) { const n = box(22, 0.08, 0.12, new T.MeshBasicMaterial({ color: neon[i], toneMapped: false })); n.position.set(0, H - 0.15, -6 + i * 6); G.add(n); const pl = new T.PointLight(neon[i], 0.9, 16, 2); pl.position.set(0, H - 0.8, -6 + i * 6); G.add(pl); }
+    const sign = E.neonSign('easygames Spielhalle', '#22d3ee', null, 10, 2.5); sign.position.set(0, 3.6, -9.94); G.add(sign);
+    // Automaten
+    const bodyM = new T.MeshStandardMaterial({ color: '#191b26', metalness: 0.5, roughness: 0.35 });
+    D.ARCADE.forEach((g, i) => {
+      const row = i < 6 ? 0 : 1, k = i % 6, x = -9.5 + k * 3.8, z = row ? 4.2 : -4.2, ry = row ? Math.PI : 0;
+      const cab = new T.Group(); cab.position.set(x, 0, z); cab.rotation.y = ry; G.add(cab);
+      const body = box(1.3, 2.1, 1.0, bodyM); body.position.y = 1.05; cab.add(body);
+      const side = new T.MeshBasicMaterial({ color: g.color, toneMapped: false });
+      for (const sx of [-0.66, 0.66]) { const s = box(0.03, 2.1, 1.0, side); s.position.set(sx, 1.05, 0); cab.add(s); }
+      const panel = box(1.3, 0.12, 0.5, new T.MeshStandardMaterial({ color: '#2a2c38', roughness: 0.4 })); panel.position.set(0, 1.0, 0.65); panel.rotation.x = 0.25; cab.add(panel);
+      for (let b = 0; b < 4; b++) { const btn = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.04, 12), new T.MeshBasicMaterial({ color: neon[b % 3], toneMapped: false })); btn.position.set(-0.3 + b * 0.2, 1.08, 0.7); cab.add(btn); }
+      const scr = E.canvasTex(256, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, g.color); gr.addColorStop(1, '#120a24'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = E.font(30); c.textAlign = 'center'; c.fillText(g.title, w / 2, h / 2, w - 20); });
+      const screen = new T.Mesh(new T.PlaneGeometry(1.05, 0.85), new T.MeshBasicMaterial({ map: scr, toneMapped: false })); screen.position.set(0, 1.65, 0.51); screen.rotation.x = -0.12; cab.add(screen);
+      const img = new Image(); img.onload = () => { const c = scr.userData.g; c.drawImage(img, 0, 0, 256, 256); c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(0, 200, 256, 56); c.fillStyle = '#fff'; c.font = E.font(26); c.textAlign = 'center'; c.fillText(g.title, 128, 238, 240); scr.needsUpdate = true; };
+      const srcs = RW.gameCards ? RW.gameCards(g) : []; img.onerror = () => { if (srcs.length) img.src = srcs.shift(); }; if (srcs.length) img.src = srcs.shift();
+      const marq = E.canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#05060c'; c.fillRect(0, 0, w, h); c.fillStyle = g.color; c.shadowColor = g.color; c.shadowBlur = 12; c.font = E.font(32); c.textAlign = 'center'; c.fillText(g.title, w / 2, 44, w - 16); });
+      const mq = new T.Mesh(new T.PlaneGeometry(1.25, 0.3), new T.MeshBasicMaterial({ map: marq, toneMapped: false })); mq.position.set(0, 2.25, 0.4); cab.add(mq);
+      const top = box(1.3, 0.35, 0.8, bodyM); top.position.set(0, 2.25, 0); cab.add(top);
+      a.colliders.push(rect(x, z, 1.4, 1.2));
+      a.inter.push({ x, z: z + (row ? -1.3 : 1.3), r: 1.25, label: g.title + ' spielen', kind: 'game', game: g });
+    });
+    return a;
+  };
+
+  // ---- Eigene Wohnung
+  E.FURN_SLOTS = {
+    sofa_02: { x: -3.2, z: -3.6, ry: 0, h: 2.6, by: 'w', c: [2.8, 1.4] }, modern_coffee_table_01: { x: -3.2, z: -1.6, ry: 0, h: 1.2, by: 'w', c: [1.2, 1.0] },
+    modern_arm_chair_01: { x: -5.6, z: -1.2, ry: Math.PI / 2, h: 1.0, c: [1, 1] }, side_table_01: { x: -1.0, z: -4.0, ry: 0, h: 0.6, c: [0.7, 0.7] },
+    potted_plant_01: { x: -6.2, z: -4.4, ry: 0, h: 1.3, c: [0.7, 0.7] }, potted_plant_02: { x: 6.3, z: -4.6, ry: 0, h: 1.8, c: [0.9, 0.9] },
+    modern_wooden_cabinet: { x: 4.2, z: -5.25, ry: 0, h: 2.4, by: 'w', c: [2.5, 0.9] }, industrial_pipe_lamp: { x: 5.0, z: -5.3, ry: -0.4, h: 0.65, onCab: true, c: [0.4, 0.4] },
+    dining_chair_02: { x: 4.4, z: 0.6, ry: Math.PI, h: 1.0, c: [0.7, 0.7] }, radio: { x: 1.3, z: -5.2, ry: 0 }, poster: { x: -3.2, z: -5.95, ry: 0 }
+  };
+
+  E.buildHome = async function (owned, fav) {
+    const W = 14, Dp = 12, H = 3.6;
+    const a = interior('home', W, Dp, H, { floor: E.pbr('wood', 1, { rough: 0.5, color: '#c49a74' }), floorRep: [3, 3], wall: new T.MeshStandardMaterial({ color: '#d8cfc2', roughness: 0.95 }), ceil: '#ece6dc', hemiI: 0.75, hemiS: '#fff4e4', hemiG: '#6b5a4a' });
+    const G = a.group; a.fog = [20, 60]; a.bg = '#20232f';
+    const l = new T.PointLight('#ffe6c8', 1.3, 20, 2); l.position.set(0, H - 0.3, -1); G.add(l);
+    // Fenster mit Blick auf die Stadt (Nachthimmel/Taghimmel)
+    const win = E.canvasTex(512, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a3a78'); gr.addColorStop(1, '#ff9a5c'); g.fillStyle = gr; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const bw = 14 + (i * 7) % 26, bh = 50 + (i * 37) % 140; g.fillStyle = '#141826'; g.fillRect(i * 20, h - bh, bw, bh); g.fillStyle = '#ffd9a0'; for (let k = 0; k < 6; k++) g.fillRect(i * 20 + 3 + (k % 2) * 6, h - bh + 8 + k * 16, 3, 5); } g.fillStyle = '#ddd'; g.fillRect(w / 2 - 3, 0, 6, h); g.fillRect(0, h / 2 - 3, w, 6); });
+    const wm = new T.Mesh(new T.PlaneGeometry(4, 2), new T.MeshBasicMaterial({ map: win })); wm.position.set(6.95, 1.9, -1); wm.rotation.y = -Math.PI / 2; G.add(wm);
+    const rug = new T.Mesh(new T.PlaneGeometry(4.4, 3), new T.MeshStandardMaterial({ map: E.tex('linen_col.jpg', 2, true), color: '#c86f8e', roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(-3.2, 0.01, -2.2); G.add(rug);
+    const bed = new T.Group(); bed.position.set(4.2, 0, 3.4); G.add(bed);
+    const frame = box(2.2, 0.45, 3, E.pbr('wood', 1, { rough: 0.5, color: '#7a5a42' })); frame.position.y = 0.23; bed.add(frame);
+    const mat2 = box(2.1, 0.28, 2.9, new T.MeshStandardMaterial({ map: E.tex('linen_col.jpg', 1, true), color: '#dfe6f5', roughness: 1 })); mat2.position.y = 0.6; bed.add(mat2);
+    const pil = box(1.6, 0.18, 0.5, new T.MeshStandardMaterial({ color: '#ffffff', roughness: 1 })); pil.position.set(0, 0.82, -1.15); bed.add(pil);
+    a.colliders.push(rect(4.2, 3.4, 2.3, 3.1));
+    a.furnGroup = new T.Group(); G.add(a.furnGroup);
+    await E.furnish(a, owned, fav);
+    a.inter.push({ x: 0, z: 0.5, r: 2.2, label: 'Wohnung einrichten', kind: 'furnish' });
+    return a;
+  };
+  E.furnish = async function (a, owned, fav) {
+    const g = a.furnGroup; while (g.children.length) g.remove(g.children[0]);
+    a.colliders = a.colliders.filter(c => !c.furn); a.radio = null;
+    const jobs = []; let cabTop = 0;
+    for (const id of owned) {
+      const s = E.FURN_SLOTS[id]; if (!s) continue;
+      if (id === 'radio') {
+        const r = new T.Group(); r.position.set(s.x, 0, s.z); g.add(r);
+        const tb = box(0.9, 0.7, 0.5, E.pbr('wood', 1, { rough: 0.5, color: '#6b4a32' })); tb.position.y = 0.35; r.add(tb);
+        const rb = box(0.6, 0.32, 0.26, new T.MeshStandardMaterial({ color: '#2a2c38', roughness: 0.4 })); rb.position.y = 0.86; r.add(rb);
+        const dial = box(0.22, 0.12, 0.02, new T.MeshBasicMaterial({ color: '#ffd45a', toneMapped: false })); dial.position.set(0.1, 0.88, 0.14); r.add(dial);
+        a.radio = r; a.colliders.push(Object.assign(rect(s.x, s.z, 1, 0.6), { furn: true }));
+        continue;
+      }
+      if (id === 'poster') {
+        const p = E.neonSign(D.station(fav).name, D.station(fav).color, fav, 2.6, 0.65); p.position.set(s.x, 2.4, s.z); g.add(p);
+        continue;
+      }
+      jobs.push(E.model('furn/' + id + '.glb', s.h, { by: s.by }).then(m => {
+        m.position.set(s.x, 0, s.z); m.rotation.y = s.ry; g.add(m); m.userData.slot = s;
+        if (id === 'modern_wooden_cabinet') cabTop = new T.Box3().setFromObject(m).max.y;
+        a.colliders.push(Object.assign(rect(s.x, s.z, s.c[0], s.c[1]), { furn: true }));
+      }));
+    }
+    await Promise.all(jobs);
+    g.children.forEach(m => { if (m.userData.slot && m.userData.slot.onCab) m.position.y = cabTop; });
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

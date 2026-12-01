@@ -2751,6 +2751,43 @@
    "trailer": null
   },
   {
+   "id": "ricorewi-world",
+   "title": "RicoReWi World – die 3D-Welt von RicoReWi Radio",
+   "desc": "Die gemeinsame Live-Welt von RicoReWi Radio in 3D: Alle, die gerade spielen, sind automatisch in derselben Welt und sehen sich live – mit Namen, Emotes und Sprechblasen. Eigene realistische Figur, RicoReWi City mit Funkturm, Charts-Tafel und Hörer-Wand, 13 Sender-Clubs mit Live-Radio, DJ und Tanzfläche. Alles von der Homepage im Spiel: 🌐 Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell und Magazin. Dazu AnMaCha City mit Andrew & Marco, Spielhalle mit easygames-Automaten, eigene Wohnung, Funken und Shop. Für Handy, PC, TV und Controller – braucht Internet.",
+   "icon": "🌍",
+   "img": "ricorewi-world/card.jpg",
+   "bg": "linear-gradient(145deg,#ff3d8b,#7b3cff 50%,#22d3ee)",
+   "glow": "rgba(255,61,139,.55)",
+   "path": "ricorewi-world/",
+   "modes": {
+    "online": true
+   },
+   "multiplayer": true,
+   "guide": {
+    "anleitung": "RicoReWi World ist die gemeinsame Live-Welt von RicoReWi Radio: Alle, die gerade spielen, sind automatisch in derselben 3D-Welt und sehen sich live mit Namen, Emotes und Sprechblasen. Du gestaltest im Avatar-Studio deine Figur und läufst durch RicoReWi City mit Brunnen, Funkturm, Charts-Tafel, Hörer-Wand und Mach-mit-Säule. In 13 Sender-Clubs läuft der Sender live, mit DJ, Tanzfläche, Wunsch-Terminal und Charts. Alles von der Homepage ist im Spiel: Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell, Rangliste und Magazin. Dazu AnMaCha City mit Andrew und Marco, die Spielhalle mit easygames-Automaten, deine eigene Wohnung, Funken, Tagesaufgaben und der Shop. Braucht Internet.",
+    "steuerung": [
+     "PC: W A S D oder Pfeiltasten laufen, Umschalt rennen, Maus ziehen dreht die Kamera, Mausrad zoomt. E = Aktion, Leertaste springen, Q/Tab wählt im Befehlsmenü, Enter führt aus, 1–7 direkt, M Karte, R Radio, Esc Menü/Zurück.",
+     "Touch: links auf den Bildschirm tippen und ziehen = laufen (ganz ausgelenkt rennen), rechts wischen = Kamera. ✋ Aktion, ⤒ springen, 💃 Emotes und Sätze, 💬 Chat, ☰ Menü.",
+     "Controller: linker Stick laufen, rechter Stick Kamera, Steuerkreuz ↑↓ Befehl wählen, A ausführen, B zurück, X springen, Y Emotes, RT rennen, LB/RB Kamera drehen, Start Menü, Select Karte.",
+     "TV: Pfeiltasten laufen, OK führt den markierten Befehl aus (vor Türen und Leuten ist „Aktion“ schon gewählt), Zurück öffnet das Menü."
+    ],
+    "tipps": [
+     "„Wer ist online“ zeigt, wo gerade etwas los ist – mit „Hinreisen“ bist du sofort da.",
+     "Auf der Tanzfläche eines Clubs tanzen bringt alle paar Sekunden einen Funken.",
+     "Jeder Wunsch bringt 5 Funken, Frage des Tages und Quiz je 3.",
+     "Mit der Radio-Box im Shop spielt dein Lieblingssender auch in deiner Wohnung."
+    ]
+   },
+   "size": 7734403,
+   "files": 64,
+   "offline": true,
+   "cloud": {
+    "game": "ricorewi-world",
+    "prefix": "rrWorld."
+   },
+   "trailer": null
+  },
+  {
    "id": "pride-city",
    "title": "Pride City – Ein Leben in allen Farben",
    "desc": "Der Relaunch von Gay Life!: queere 3D-Lebenssimulation in Rainbow City mit realistischen Figuren in Pride-Farben. Eigene Figur mit 13 Farbwelten, Hauttönen und Pronomen, Story in fünf Kapiteln bis zur Pride-Parade, dazu der Roman „Ich bin das Licht“ als Leons Geschichte in zwölf Rückblenden (und komplett zum Lesen), der Jugendroman „Leuchtfeuer“ als Finns Geschichte am Leuchtturm in 16 Rückblenden, beide Original-Romanspiele und das komplette Gay Life! mit allen 14 Minispielen eingebaut, spielbare Drag-Show mit Buch-Hymne und Klavierlicht-Songs, Leon und Lady Luma spielbar, eigener Club am Hafen mit Barkeeper-Minispiel, Tanz-Battle in 3D, belebte Stadt mit Polizei, Feuerwehr und fahrbaren Autos, Dating, Jobs, Wohnung, Tag und Nacht. Konsolen-Menü, Controller, Touch im Hoch- und Querformat. Speicherstand lokal und per Google.",

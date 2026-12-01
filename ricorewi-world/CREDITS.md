@@ -1,0 +1,24 @@
+# RicoReWi World – Herkunft und Lizenzen
+
+Alle Modelle und Texturen sind frei nutzbar (CC0 / Public Domain). Es werden keine Schlüssel gebraucht; Online-Treffen laufen über `../cloud/fire-peer.js`.
+
+| Was | Datei(en) | Herkunft | Lizenz |
+|---|---|---|---|
+| Figuren (Spieler, Bewohner, DJs, Andrew & Marco) mit Animationen | `../figuren/` (gemeinsam für alle easygames) | Quaternius – „Universal Base Characters“, „Universal Animation Library 1/2“ | CC0 1.0 |
+| Gehwegplatten, Rasen | `assets/tex/paving_*`, `grass_*` | ambientCG – „PavingStones038“, „Grass001“ | CC0 1.0 |
+| Asphalt | `assets/tex/asphalt_*` | Poly Haven – „asphalt_02“ | CC0 1.0 |
+| Hausfassaden mit Nachtfenstern | `assets/tex/fac018_*`, `fac019_*`, `fac020_*` | ambientCG – „Facade018A–C“, „Facade019A–C“, „Facade020A–C“ (Nachtfenster aus den beleuchteten Varianten B/C abgeleitet) | CC0 1.0 |
+| Rinde, Laub | `assets/tex/tree_bark_*`, `leaves.png` | ambientCG – „Bark014“, „LeafSet024“ | CC0 1.0 |
+| Marmor, Samt, Leinen | `assets/tex/marble_*`, `velvet_*`, `linen_col.jpg` | ambientCG – „Marble016“, „Fabric003“, „Fabric001“ | CC0 1.0 |
+| Holzdielen | `assets/tex/wood_*` | Poly Haven – „brown_planks_05“ | CC0 1.0 |
+| Wasserwellen (Normalenkarte) | `assets/tex/water_nor.jpg` | selbst erzeugt (aus Pride City) | CC0 1.0 |
+| Laterne, Parkbank, Pflanzkübel, Mülleimer | `assets/props/*.glb` | Poly Haven – „street_lamp_01“, „modular_street_seating“, „planter_box_02“, „metal_trash_can“ | CC0 1.0 |
+| Möbel (Sofa, Sessel, Couchtisch, Beistelltisch, Stuhl, Holzschrank, Industrielampe, Pflanzen) | `assets/furn/*.glb` | Poly Haven – „sofa_02“, „modern_arm_chair_01“, „modern_coffee_table_01“, „side_table_01“, „dining_chair_02“, „modern_wooden_cabinet“, „industrial_pipe_lamp“, „potted_plant_01/02“ | CC0 1.0 |
+| Himmel-Spiegelungen | `assets/env/sunset.hdr` | Poly Haven (über `@pmndrs/assets`) | CC0 1.0 |
+| Sender-Logos | `assets/logos/*.jpg` | RicoReWi Radio / laut.fm-Sender des Netzwerks – mit Erlaubnis von RicoReWi | alle Rechte bei RicoReWi |
+| Schrift Fredoka | `../vendor/fonts/` | Google Fonts | SIL Open Font License |
+| 3D-Grafik | `three.js` r128 (+ GLTFLoader) | https://threejs.org | MIT |
+
+Selbst gebaut für RicoReWi World: Stadtplan, Funkturm, Brunnen, Club-Innenräume (Tanzfläche, DJ-Pult, Bar, Lichtshow), Podcast-Studio,
+Spielhalle, Wohnung, Leuchtschilder, Bildschirme, Himmel mit Tag und Nacht, Oberfläche und Texte.
+Live-Radio und „Jetzt läuft“ kommen von laut.fm (`stream.laut.fm`, `api.laut.fm`).

@@ -1,0 +1,128 @@
+/* RicoReWi World – Spieldaten: Sender, Spielhalle, Shop, Aufgaben, Bewohner, Sätze. */
+(function (root) {
+  'use strict';
+  const W = root.RW = root.RW || {};
+  const D = W.Data = {};
+
+  // Die 13 Sender des Netzwerks (laut.fm). deco: Einrichtung des Clubs.
+  D.STATIONS = [
+    { slug: 'ricorewi', name: 'RicoReWi Radio', desc: 'Der Sender der RicoReWi-Familie.', color: '#ffd45a', color2: '#ff3d8b', deco: 'lounge' },
+    { slug: 'anmacha24', name: 'AnMaCha24', desc: 'Musik, die mich anmacht!', color: '#ff8a1e', color2: '#ffd45a', deco: 'club' },
+    { slug: 'chartradio24', name: 'Chartradio24', desc: 'Deine Charts immer und überall.', color: '#ff4f6d', color2: '#ffd45a', deco: 'club' },
+    { slug: 'clubradio24', name: 'Clubradio24', desc: '… erlebe den Beat!', color: '#a46cff', color2: '#22d3ee', deco: 'rave' },
+    { slug: 'schlagerpop24', name: 'Schlagerpop24', desc: 'Bester Schlagerpop für dich!', color: '#ff6fb0', color2: '#ffd45a', deco: 'schlager' },
+    { slug: 'rapradio24', name: 'Rapradio24', desc: 'Dein Rapradio.', color: '#ffcf3a', color2: '#ff4f4f', deco: 'street' },
+    { slug: 'rockradio24', name: 'Rockradio24', desc: 'Wir rocken das!', color: '#e0503a', color2: '#ffb347', deco: 'rock' },
+    { slug: 'kultradio24', name: 'Kultradio24', desc: 'Da läuft meine Lieblingsmusik!', color: '#ff9fd0', color2: '#5fd7ff', deco: 'disco' },
+    { slug: 'yourtime-fm', name: 'YourTime-FM', desc: 'Zeit für dein nächstes Abenteuer!', color: '#2fd3a0', color2: '#5fb8ff', deco: 'lounge' },
+    { slug: 'special-radio', name: 'Special-Radio', desc: 'Zeit für andere Musik!', color: '#5fb8ff', color2: '#a46cff', deco: 'lounge' },
+    { slug: 'zockerfm', name: 'Zocker-FM', desc: 'Die beste Musik zum Zocken.', color: '#6cff8a', color2: '#22d3ee', deco: 'rave' },
+    { slug: 'christmasradio24', name: 'Christmasradio24', desc: 'Dein Weihnachtsradio.', color: '#4fd06a', color2: '#ff4f4f', deco: 'xmas' },
+    { slug: 'radiofloh', name: 'RadioFloh!', desc: 'Dein Kinder- und Familienradio.', color: '#ffa94d', color2: '#6cff8a', deco: 'family' }
+  ];
+  D.station = slug => D.STATIONS.find(s => s.slug === slug) || D.STATIONS[0];
+
+  // Spielhalle: Automaten für andere easygames. eg = Ordner auf easygames, rr = Spiel-ID im Radioportal/App-Bündel.
+  D.ARCADE = [
+    { eg: 'anmacha-kart', ext: 'jpg', rr: 'kart-rush', title: 'Kart Rush', color: '#ff4f6d' },
+    { eg: 'anmacha-quiz', ext: 'png', rr: 'quiz', title: 'Das Quiz!', color: '#ffd45a' },
+    { eg: 'funkgolf', ext: 'jpg', rr: 'funkgolf', title: 'Funk-Minigolf', color: '#6cff8a' },
+    { eg: 'anmacha-gold-reels', ext: 'png', rr: 'gold-reels', title: 'AnMaCha Casino', color: '#ffcf3a' },
+    { eg: 'anmacha-snake', ext: 'jpg', rr: 'snake', title: 'Snake 3D', color: '#22d3ee' },
+    { eg: 'anmacha-radio-match', ext: 'jpg', rr: 'radio-match', title: 'Royal Radio Match', color: '#a46cff' },
+    { eg: 'anmacha-flipper', ext: 'jpg', rr: 'flipper', title: 'Flipper', color: '#ff8a1e' },
+    { eg: 'anmacha-tower-defense', ext: 'jpg', rr: 'tower-defense', title: 'Tower Defense', color: '#5fb8ff' },
+    { eg: 'krawallvoegel', ext: 'svg', rr: 'krawallvoegel', title: 'Krawallvögel', color: '#e0503a' },
+    { eg: 'anmacha-koffer-dealer', ext: 'png', rr: 'koffer-dealer', title: 'Koffer DEALER', color: '#2fd3a0' },
+    { eg: 'radio-maze', ext: 'svg', rr: 'radio-maze', title: 'Radio Maze', color: '#ff9fd0' },
+    { eg: 'anmacha-undercover', ext: 'png', rr: 'undercover', title: 'Undercover', color: '#ff6fb0' }
+  ];
+  D.PODCAST_GAME = { eg: 'anmacha-podcast-tycoon', ext: 'svg', rr: 'podcast-tycoon', title: 'AnMaCha – Der Podcast' };
+
+  // Aussehen: Auswahl im Avatar-Studio (frei) und Shop (mit Funken).
+  D.SKIN = ['#f3d2b3', '#e8b88a', '#d39a6a', '#b07a4e', '#8a5a36', '#5e3b22'];
+  D.HAIRCOL = ['#1d1612', '#3a2a1a', '#6b4423', '#a8743a', '#d9b26a', '#e8e0d0', '#b8312f', '#ff6fb0', '#5fb8ff', '#6cff8a'];
+  D.COLORS = ['#ffffff', '#161d3a', '#1d1d22', '#ff3d8b', '#ffd45a', '#22d3ee', '#6cff8a', '#a46cff', '#ff8a1e', '#e0503a', '#2fd3a0', '#c0c6d8'];
+  D.HAIR = [
+    { id: 'short', name: 'Kurz' }, { id: 'buzz', name: 'Buzz' }, { id: 'spiky', name: 'Stachel' }, { id: 'mohawk', name: 'Irokese' },
+    { id: 'curly', name: 'Locken' }, { id: 'bob', name: 'Bob' }, { id: 'long', name: 'Lang' }, { id: 'pony', name: 'Zopf' }, { id: 'bun', name: 'Dutt' }, { id: 'bald', name: 'Glatze' }
+  ];
+  D.TOPS = [{ id: 'tee', name: 'T-Shirt' }, { id: 'tank', name: 'Tanktop' }, { id: 'long', name: 'Langarm' }];
+  D.BOTTOMS = [{ id: 'pants', name: 'Lange Hose' }, { id: 'shorts', name: 'Shorts' }];
+
+  // Shop: Hüte, Farben, Tänze und Möbel für die eigene Wohnung. price in Funken.
+  D.SHOP = [
+    { id: 'hat-cap', kind: 'hat', hat: 'cap', name: 'Basecap', price: 40, icon: '🧢' },
+    { id: 'hat-beanie', kind: 'hat', hat: 'beanie', name: 'Mütze', price: 40, icon: '🧶' },
+    { id: 'hat-sunglasses', kind: 'hat', hat: 'sunglasses', name: 'Sonnenbrille', price: 60, icon: '🕶️' },
+    { id: 'hat-band', kind: 'hat', hat: 'band', name: 'Stirnband', price: 50, icon: '🎽' },
+    { id: 'hat-tophat', kind: 'hat', hat: 'tophat', name: 'Zylinder', price: 120, icon: '🎩' },
+    { id: 'hat-helmet', kind: 'hat', hat: 'helmet', name: 'Helm', price: 90, icon: '⛑️' },
+    { id: 'hat-crown', kind: 'hat', hat: 'crown', name: 'Krone', price: 400, icon: '👑' },
+    { id: 'col-neon', kind: 'colors', name: 'Neonfarben', price: 80, icon: '🌈', colors: ['#39ff14', '#ff00e6', '#00f0ff', '#fff700'] },
+    { id: 'col-gold', kind: 'colors', name: 'Gold & Silber', price: 150, icon: '✨', colors: ['#d4af37', '#c0c0c0', '#b87333'] },
+    { id: 'emote-ninja', kind: 'emote', emote: 'ninja', name: 'Ninja-Pose', price: 60, icon: '🥷' },
+    { id: 'emote-punch', kind: 'emote', emote: 'punch', name: 'Tanz „Boxer“', price: 80, icon: '🥊' },
+    { id: 'emote-roll', kind: 'emote', emote: 'roll', name: 'Rolle', price: 100, icon: '🤸' },
+    { id: 'f-sofa', kind: 'furn', furn: 'sofa_02', name: 'Sofa', price: 120, icon: '🛋️' },
+    { id: 'f-arm', kind: 'furn', furn: 'modern_arm_chair_01', name: 'Sessel', price: 80, icon: '💺' },
+    { id: 'f-table', kind: 'furn', furn: 'modern_coffee_table_01', name: 'Couchtisch', price: 60, icon: '🪵' },
+    { id: 'f-side', kind: 'furn', furn: 'side_table_01', name: 'Beistelltisch', price: 40, icon: '🟫' },
+    { id: 'f-plant1', kind: 'furn', furn: 'potted_plant_01', name: 'Zimmerpflanze', price: 50, icon: '🪴' },
+    { id: 'f-plant2', kind: 'furn', furn: 'potted_plant_02', name: 'Große Pflanze', price: 70, icon: '🌿' },
+    { id: 'f-lamp', kind: 'furn', furn: 'industrial_pipe_lamp', name: 'Industrielampe', price: 60, icon: '💡' },
+    { id: 'f-chair', kind: 'furn', furn: 'dining_chair_02', name: 'Stuhl', price: 30, icon: '🪑' },
+    { id: 'f-cabinet', kind: 'furn', furn: 'modern_wooden_cabinet', name: 'Holzschrank', price: 150, icon: '🗄️' },
+    { id: 'f-radio', kind: 'furn', furn: 'radio', name: 'Radio-Box (spielt deinen Sender)', price: 100, icon: '📻' },
+    { id: 'f-poster', kind: 'furn', furn: 'poster', name: 'Sender-Poster', price: 40, icon: '🖼️' }
+  ];
+  D.shopItem = id => D.SHOP.find(s => s.id === id);
+
+  // Tägliche Aufgaben (3 je Tag aus diesem Pool, belohnt mit Funken).
+  D.QUESTS = [
+    { id: 'clubs', text: 'Besuche 3 verschiedene Sender-Clubs', goal: 3, reward: 30 },
+    { id: 'dance', text: 'Tanze 60 Sekunden auf einer Tanzfläche', goal: 60, reward: 30 },
+    { id: 'sparks', text: 'Sammle 15 Funken in der Stadt', goal: 15, reward: 25 },
+    { id: 'wish', text: 'Öffne ein Wunsch-Terminal', goal: 1, reward: 20 },
+    { id: 'talk', text: 'Sprich mit 3 Bewohnern', goal: 3, reward: 20 },
+    { id: 'arcade', text: 'Starte ein Spiel in der Spielhalle', goal: 1, reward: 25 },
+    { id: 'emote', text: 'Zeig 5 Emotes', goal: 5, reward: 15 },
+    { id: 'studio', text: 'Besuche das AnMaCha-Podcast-Studio', goal: 1, reward: 20 },
+    { id: 'walk', text: 'Laufe 500 Meter durch die Stadt', goal: 500, reward: 25 }
+  ];
+
+  // Feste Sätze für Online-Treffen (kein freier Chat – sicher für alle Altersgruppen).
+  D.PHRASES = ['Hallo! 👋', 'Cooler Sender! 📻', 'Lass tanzen! 💃', 'Komm mit! ➡️', 'Gute Musik! 🎶', 'Haha 😂', 'Danke! 🙏', 'Bis gleich! 👋', 'Wo bist du? 🗺️', 'Nice Outfit! 😎', 'Wünsch dir was! 💖', 'Gute Nacht! 🌙'];
+  D.EMOTES = [
+    { id: 'wave', icon: '👋', name: 'Winken', anim: 'yes', free: true },
+    { id: 'dance', icon: '💃', name: 'Tanzen', anim: 'dance', free: true, loop: true },
+    { id: 'cheer', icon: '🎉', name: 'Jubeln', anim: 'arms', free: true, loop: true },
+    { id: 'jump', icon: '⬆️', name: 'Springen', anim: 'jump', free: true },
+    { id: 'ninja', icon: '🥷', name: 'Ninja-Pose', anim: 'ninja', shop: 'emote-ninja', loop: true },
+    { id: 'punch', icon: '🥊', name: 'Boxer', anim: 'punch', shop: 'emote-punch', loop: true },
+    { id: 'roll', icon: '🤸', name: 'Rolle', anim: 'roll', shop: 'emote-roll' }
+  ];
+
+  // Bewohner: Andrew & Marco (AnMaCha-Podcast) und Leute in der Stadt.
+  D.HOSTS = {
+    andrew: { name: 'Andrew', look: { body: 'm', skin: '#e8b88a', hair: { style: 'short', color: '#3a2a1a' }, beard: '#3a2a1a', top: '#ff8a1e', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff' } },
+    marco: { name: 'Marco', look: { body: 'm', skin: '#f3d2b3', hair: { style: 'spiky', color: '#1d1612' }, top: '#161d3a', topStyle: 'long', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#1d1d22', hat: { type: 'cap', color: '#ffd45a' } } }
+  };
+  D.NAMES = ['Lena', 'Jonas', 'Mia', 'Ben', 'Emma', 'Paul', 'Sofia', 'Elias', 'Hannah', 'Noah', 'Lea', 'Finn', 'Clara', 'Luis', 'Ida', 'Tom', 'Nele', 'Max', 'Ayla', 'Can'];
+  D.TALK = [
+    'Hast du schon den Club von {st} gesehen? Da ist heute richtig was los!',
+    'Am Funkturm kannst du sehen, was gerade auf deinem Sender läuft.',
+    'In der Spielhalle stehen Automaten mit allen easygames – probier mal Kart Rush!',
+    'Andrew und Marco nehmen drüben in AnMaCha City gerade eine neue Folge auf.',
+    'Sammle die leuchtenden Funken – im Shop gibt es dafür Hüte, Tänze und Möbel.',
+    'Auf der Tanzfläche bekommst du Funken, solange du tanzt.',
+    'Deine eigene Wohnung ist im Haus mit dem grünen Schild – richte sie ein!',
+    'Mit „Online“ lädst du Freunde in deine Welt ein, per Link oder QR-Code.',
+    'Am Wunsch-Terminal im Club kannst du dir beim Sender einen Song wünschen.',
+    'Der Kiosk am Platz hat das neue Magazin von RicoReWi Radio.'
+  ];
+  D.HOST_TALK = {
+    andrew: ['Hey, ich bin Andrew! Willkommen in AnMaCha City.', 'Wir nehmen hier den AnMaCha-Podcast auf – willst du selbst mal ans Mikro?', 'Tipp: Im Podcast-Spiel jagst du Themen-Funken und schaltest Störsender ab.'],
+    marco: ['Moin, Marco hier! Schön, dass du vorbeischaust.', 'Auf AnMaCha24 läuft Musik, die mich anmacht – hör mal rein!', 'Wenn du Lust auf Action hast: Drück auf „Podcast-Spiel starten“.']
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

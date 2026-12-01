@@ -20,6 +20,7 @@ const CARDS = {
   'spielesammlung': ['3D · BRETT & KARTEN', ['SPIELE-', 'SAMMLUNG'], '🎲', ['🃏', '🀄']],
   'gay-life': ['LEBENSSIMULATION', ['GAY', 'LIFE!'], '🏳️‍🌈', ['🏠', '🍸']],
   'pride-city': ['QUEERE LEBENSSIMULATION', ['PRIDE', 'CITY'], '🏳️‍🌈', ['🪩', '🏠']],
+  'ricorewi-world': ['3D-WELT · ONLINE', ['RICOREWI', 'WORLD'], '🌍', ['📻', '🎧']],
   'anmacha-klotzfunk': ['VOXEL-SANDBOX · 3D', ['KLOTZ-', 'FUNK'], '🧱', ['⛏️', '💎']],
   'partyverse': ['3D-PARTYSPIEL', ['PARTY-', 'VERSE'], '🎲', ['🎉', '🎈']],
   'fabelkick': ['FANTASY-FUSSBALL · 3D', ['FABEL', 'KICK'], '⚽', ['🐒', '🐉']],

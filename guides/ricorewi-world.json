@@ -1,0 +1,236 @@
+{
+ "id": "ricorewi-world",
+ "handbuch": [
+  {
+   "t": "Worum geht es?",
+   "p": [
+    "RicoReWi World ist die gemeinsame Live-Welt von RicoReWi Radio. Alle, die das Spiel gerade spielen, sind automatisch in derselben Welt: Du siehst die anderen live mit Namen, wie sie laufen, tanzen und winken, und liest ihre Sprechblasen. Dazu kommt alles von der Homepage ricorewi-radio.de direkt ins Spiel: Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell, Rangliste und das Magazin.",
+    "RicoReWi World braucht eine Internetverbindung. Bricht sie ab, verbindet sich das Spiel von selbst neu."
+   ]
+  },
+  {
+   "t": "Start",
+   "steps": [
+    "Gib auf dem Titelbild deinen Namen ein (2 bis 16 Zeichen) oder lass ihn leer – dann bekommst du einen Gastnamen. Unpassende Namen werden automatisch ersetzt.",
+    "Das Titelbild zeigt, wie viele Spieler gerade in der Welt sind.",
+    "Mit „Figur gestalten“ öffnest du gleich das Avatar-Studio, mit „Los geht's“ betrittst du die Welt am Brunnen von RicoReWi City."
+   ]
+  },
+  {
+   "t": "Das Befehlsmenü",
+   "p": [
+    "Unten links steht das Befehlsmenü: Aktion, Emotes, Sagen, Radio, Karte und Menü. Sobald du vor einer Tür, einem Automaten, einem Terminal oder einer Person stehst, zeigt „Aktion“ an, was passiert, und ist schon ausgewählt. Am Handy übernehmen die runden Knöpfe rechts diese Aufgaben."
+   ],
+   "list": [
+    "Aktion: Tür öffnen, mit Leuten reden, Spiel starten, Song wünschen, Magazin lesen, Wohnung einrichten.",
+    "Emotes: Winken, Tanzen, Jubeln, Springen und im Shop gekaufte Tänze.",
+    "Sagen: feste Sätze als Sprechblase – auch für deine Freunde im Online-Raum sichtbar.",
+    "Radio: Lieblingssender wählen, Radio an/aus, Lautstärke.",
+    "Karte: Übersicht der Stadt und Schnellreise.",
+    "Menü: Avatar-Studio, Shop, Aufgaben, Online, Einstellungen und mehr."
+   ]
+  },
+  {
+   "t": "RicoReWi City",
+   "list": [
+    "Platz mit Marmorbrunnen, Bänken und Bäumen – hier startest du.",
+    "Funkturm mit Laufschrift und großer Anzeige „Jetzt läuft“ für deinen Lieblingssender; davor kannst du den Sender wechseln.",
+    "Sender-Meile: 7 Clubs im Norden und 6 im Süden, jeder mit Leuchtschild und Logo des Senders.",
+    "AnMaCha City im Osten: das Podcast-Studio von Andrew und Marco unter dem Leucht-Bogen.",
+    "Im Westen: die Spielhalle und das Haus „Mein Zuhause“.",
+    "Kiosk am Platz: das Magazin von RicoReWi Radio zum Lesen direkt im Spiel.",
+    "Tag und Nacht richten sich nach der Uhrzeit deines Geräts – nachts leuchten Fenster, Laternen und Schilder.",
+    "Charts-Tafel (links vom Funkturm): Top 5 der Hörer-Charts live; davor die ganze Liste mit 👍/👎-Abstimmung.",
+    "Hörer-Wand (rechts vom Funkturm): die neuesten Beiträge live; davor der Chat.",
+    "Mach-mit-Säule: Frage des Tages, Quiz, Song-Duell und Wochen-Rangliste."
+   ]
+  },
+  {
+   "t": "Chat (Hörer-Wand)",
+   "p": [
+    "Der Chat ist die Hörer-Wand aus dem „Mach mit“-Bereich von ricorewi-radio.de – dieselben Beiträge, dieselbe Moderation. In der Stadt schreibst du ins ganze Netzwerk, im Club in die Wand dieses Senders. Lesen kann jeder; schreiben geht mit deinem RicoReWi-Konto („Anmelden“, Google). Deine Beiträge erscheinen zusätzlich als Sprechblase über deiner Figur. Unpassende Beiträge meldest du mit „Melden“."
+   ]
+  },
+  {
+   "t": "Wünschen, Voting und Mach mit",
+   "list": [
+    "Wünschen: am Terminal jedes Clubs oder über das Menü – auch ohne Anmeldung; angemeldet steht dein Name dabei. Jeder Wunsch bringt 5 Funken.",
+    "Hörer-Voting: Läuft beim Sender gerade eine Abstimmung, stimmst du im Wunsch-Fenster ab, welcher Titel als Nächstes läuft.",
+    "Charts: Menü → „Charts & Voting“ oder an der Charts-Tafel; 👍 bringt einen Song nach oben, 👎 nach unten.",
+    "Mach mit: Frage des Tages und Quiz bringen je 3 Funken; mit Anmeldung zählen die Punkte wie auf der Homepage für die Wochen-Rangliste. Beim Song-Duell abstimmen geht mit Anmeldung.",
+    "Magazin: am Kiosk oder über das Menü – alle neuen Beiträge zum Lesen im Spiel."
+   ]
+  },
+  {
+   "t": "Die Sender-Clubs",
+   "p": [
+    "Jeder der 13 Sender hat einen eigenen Club mit seiner Farbe, seinem Logo und eigener Deko (zum Beispiel Laser, Spiegelkugel, Verstärker, Graffiti oder Weihnachtsbaum). Im Club läuft immer dieser Sender live."
+   ],
+   "list": [
+    "Tanzfläche aus Leuchtfliesen: Stell dich darauf und wähle „Tanzen“ – alle 6 Sekunden gibt es einen Funken.",
+    "DJ am Pult: Sprich ihn an, er sagt dir, welcher Song gerade läuft.",
+    "Wunsch-Terminal neben dem Ausgang: Song im Musikpool suchen und wünschen, dazu das laufende Hörer-Voting („was läuft als Nächstes?“) – wie auf der Homepage.",
+    "Bar und Lounge zum Abhängen, Bildschirm mit dem aktuellen Song.",
+    "Ausgang: bringt dich vor die Tür des Clubs zurück.",
+    "Bildschirm an der rechten Wand: Charts des Senders ansehen und mit 👍 oder 👎 abstimmen.",
+    "An der Bar: Club-Chat mit der Hörer-Wand dieses Senders."
+   ]
+  },
+  {
+   "t": "AnMaCha City und das Podcast-Studio",
+   "p": [
+    "Im Studio sitzen Andrew und Marco am Mikrofon. Sprich sie an – sie erzählen vom AnMaCha-Podcast und starten auf Wunsch das Spiel „AnMaCha – Der Podcast“. Auch die Konsole rechts im Studio startet es. Im Studio läuft AnMaCha24."
+   ]
+  },
+  {
+   "t": "Spielhalle",
+   "p": [
+    "Zwölf Automaten starten andere easygames: Kart Rush, Das Quiz!, Funk-Minigolf, AnMaCha Casino, Snake 3D, Royal Radio Match, Flipper, Tower Defense, Krawallvögel, Koffer DEALER, Radio Maze und Undercover. Stell dich vor einen Automaten und wähle „spielen“. Mit der Zurück-Taste des Browsers oder der App kommst du wieder in die Welt; dein Platz in der Stadt bleibt gespeichert."
+   ]
+  },
+  {
+   "t": "Deine Wohnung",
+   "p": [
+    "Im Haus „Mein Zuhause“ wohnst du. Anfangs stehen dort Bett, Teppich und Fenster. Alles, was du im Shop unter „Wohnung“ kaufst, steht sofort an seinem Platz: Sofa, Sessel, Couchtisch, Beistelltisch, Pflanzen, Lampe, Stuhl, Holzschrank, Sender-Poster und die Radio-Box, die deinen Lieblingssender spielt. In der Mitte des Zimmers öffnet „Wohnung einrichten“ direkt den Möbel-Shop."
+   ]
+  },
+  {
+   "t": "Funken, Shop und Aufgaben",
+   "list": [
+    "Funken ✨ liegen leuchtend in der Stadt; eingesammelte erscheinen nach anderthalb Minuten neu.",
+    "Tanzen im Club bringt Funken, jede erledigte Tagesaufgabe 15 bis 30 Funken, jeder neue Tag 20 Funken Bonus.",
+    "Shop: Hüte und Brillen (Basecap, Mütze, Sonnenbrille, Stirnband, Helm, Zylinder, Krone), Tänze (Ninja-Pose, Boxer, Rolle), Farbpakete (Neon, Gold & Silber) und Möbel.",
+    "Gekaufte Hüte setzt du im Avatar-Studio auf, Farbpakete erweitern dort alle Farbwahlen.",
+    "Aufgaben: Jeden Tag drei neue, zum Beispiel drei Clubs besuchen, 60 Sekunden tanzen, 15 Funken sammeln, mit drei Bewohnern reden oder 500 Meter laufen."
+   ]
+  },
+  {
+   "t": "Avatar-Studio",
+   "p": [
+    "Mit den Pfeilen ◀ ▶ stellst du Körper, Hautton, Frisur (zehn Schnitte), Haarfarbe, Bart, Oberteil, Hose, Schuhe und Kopfbedeckung samt Farben ein; die Figur ändert sich sofort. „Drehen“ zeigt dich von der Seite, „Zufall“ würfelt ein ganz neues Aussehen. „Fertig“ speichert auch deinen Namen."
+   ]
+  },
+  {
+   "t": "Live mit allen",
+   "list": [
+    "Alle Spieler eines Ortes (Stadt, jeder Club, Studio, Spielhalle) sehen sich gegenseitig. Ist ein Ort sehr voll (30 Leute), öffnet automatisch ein zweiter Raum.",
+    "Deine Wohnung ist privat – dort bist du allein.",
+    "Oben zeigt „🌐 … online“, wie viele gerade da sind. Ein Tipp darauf öffnet „Wer ist online“: Dort siehst du alle mit ihrem Ort und kannst mit „Hinreisen“ direkt zu ihnen.",
+    "„Freunde einladen“ teilt einen Link, der direkt an deinen Ort führt.",
+    "Störende Spieler blendest du unter „Hier bei dir“ mit „Ausblenden“ für dich aus.",
+    "Verständigen: Emotes, feste Sätze („Sagen“) und der Chat."
+   ]
+  },
+  {
+   "t": "Speichern",
+   "p": [
+    "Name, Aussehen, Funken, Käufe, Lieblingssender, Aufgaben und dein Platz in der Stadt werden automatisch auf dem Gerät gespeichert. In den Einstellungen kannst du den Spielstand mit deinem Google-Konto sichern und auf anderen Geräten weiterspielen. Dort stellst du auch die Grafik (Schnell, Normal, Hoch) und die Radio-Musik ein."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Für den Einstieg",
+   "list": [
+    "Erst ins Avatar-Studio: Dein Aussehen siehst du überall, auch bei Freunden online.",
+    "Öffne die Karte und reise in drei verschiedene Clubs – das ist oft schon eine Tagesaufgabe.",
+    "Wähle im Radio deinen Lieblingssender: Er spielt dann am Funkturm, in der Stadt und zu Hause."
+   ]
+  },
+  {
+   "t": "Schnell zu Funken kommen",
+   "list": [
+    "In einem Club auf die Tanzfläche stellen und „Tanzen“ wählen: Das läuft weiter, bis du dich bewegst – ideal, während du Radio hörst.",
+    "Die Runde um den Platz und an der Sender-Meile entlang lohnt sich: Dort liegen viele Funken, und du schaffst nebenbei die Lauf-Aufgabe.",
+    "Die Aufgaben jeden Tag erledigen: Zusammen bringen sie 55 bis 85 Funken."
+   ]
+  },
+  {
+   "t": "Klug einkaufen",
+   "list": [
+    "Günstiger Start: Basecap oder Mütze (40 Funken) und ein Stuhl (30) – so sieht man schnell, dass sich Sammeln lohnt.",
+    "Die Radio-Box (100) macht deine Wohnung erst gemütlich, weil dort sonst kein Radio läuft.",
+    "Farbpakete wirken auf alle Kleidungsstücke zugleich und sind deshalb besonders ergiebig.",
+    "Die Krone (400) ist das teuerste Stück – ein Ziel für Fleißige."
+   ]
+  },
+  {
+   "t": "Mit anderen",
+   "list": [
+    "Schau in „Wer ist online“, wo gerade etwas los ist, und reise mit „Hinreisen“ hin.",
+    "Tanzt gemeinsam im selben Club – ihr hört denselben Sender live.",
+    "Mit „Wo bist du? 🗺️“ und „Komm mit! ➡️“ findet ihr euch schnell; per „Freunde einladen“ landen Freunde direkt an deinem Ort."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Kein Ton? Browser spielen Musik erst nach einem Tipp oder Klick – nach „Los geht's“ startet das Radio. Prüfe auch „Radio an/aus“ und die Lautstärke.",
+    "Ruckelt es? In den Einstellungen „Schnell“ wählen: weniger Schatten und Bewohner.",
+    "Eine Tür reagiert nicht? Geh näher heran, bis „Aktion“ den Namen der Tür zeigt.",
+    "„Keine Verbindung zur Welt“? RicoReWi World braucht Internet – prüfe die Verbindung und tippe auf „Erneut verbinden“."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Alle Orte auf einen Blick",
+   "list": [
+    "Norden (von Westen nach Osten): RicoReWi Radio, AnMaCha24, Chartradio24, Clubradio24, Schlagerpop24, Rapradio24, Rockradio24.",
+    "Süden (von Westen nach Osten): Kultradio24, YourTime-FM, Special-Radio, Zocker-FM, Christmasradio24, RadioFloh!.",
+    "Osten: AnMaCha City mit Podcast-Studio, daneben zwei Hochhäuser.",
+    "Westen: Spielhalle (nördlich) und Mein Zuhause (südlich).",
+    "Mitte: Brunnen, Funkturm mit Anzeige, Kiosk mit dem Magazin."
+   ]
+  },
+  {
+   "t": "Alle 13 Clubs besuchen",
+   "steps": [
+    "Öffne die Karte und reise der Reihe nach zu jedem Club.",
+    "Wähle vor der Tür „Aktion“, schau dich kurz um und nimm den Ausgang.",
+    "Unter Menü → Aufgaben siehst du, wie viele der 13 Clubs du schon besucht hast."
+   ]
+  },
+  {
+   "t": "Die Wohnung komplett einrichten",
+   "p": [
+    "Alle elf Möbelstücke zusammen kosten 800 Funken: Sofa 120, Holzschrank 150, Radio-Box 100, Sessel 80, Große Pflanze 70, Couchtisch 60, Industrielampe 60 (steht auf dem Schrank, sobald du ihn hast), Zimmerpflanze 50, Beistelltisch 40, Sender-Poster 40 und Stuhl 30. Das Poster zeigt immer deinen Lieblingssender."
+   ]
+  },
+  {
+   "t": "Alles freischalten",
+   "list": [
+    "Hüte & Brillen: 800 Funken für alle sieben.",
+    "Tänze: Ninja-Pose 60, Boxer 80, Rolle 100.",
+    "Farben: Neon 80, Gold & Silber 150.",
+    "Insgesamt kostet der komplette Shop 2.070 Funken."
+   ]
+  },
+  {
+   "t": "Geheimnisse",
+   "list": [
+    "Der DJ jedes Clubs verrät, welcher Song gerade läuft.",
+    "Im Club von Christmasradio24 steht ein geschmückter Weihnachtsbaum, bei RadioFloh! hängen bunte Luftballons, bei Rapradio24 gibt es eine Graffiti-Wand.",
+    "Nachts leuchten am Funkturm rote Warnlichter und über der Stadt funkeln Sterne."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Brauche ich Internet?",
+   "a": "Ja. RicoReWi World ist eine Live-Welt mit allen Spielern; ohne Internet lässt sie sich nicht betreten."
+  },
+  {
+   "q": "Kann ich mit Fremden chatten?",
+   "a": "Ja, über die Hörer-Wand von ricorewi-radio.de – nur mit RicoReWi-Konto, mit derselben Moderation und einem Melden-Knopf. Ohne Konto verständigst du dich mit Emotes und festen Sätzen. Störende Spieler kannst du ausblenden."
+  },
+  {
+   "q": "Wie komme ich aus einem anderen Spiel zurück?",
+   "a": "Mit der Zurück-Taste des Browsers oder der App. Dein Platz in der Stadt und alle Funken bleiben gespeichert."
+  },
+  {
+   "q": "Wo wünsche ich mir einen Song?",
+   "a": "Am Wunsch-Terminal in jedem Club oder im Menü: Song suchen, „Wünschen“ – direkt im Spiel, wie auf ricorewi-radio.de."
+  }
+ ]
+}
