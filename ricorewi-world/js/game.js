@@ -419,6 +419,7 @@
       ...[RW.PetLife.cmd()].filter(Boolean),
       ...RW.LiveCity.cmds(),
       ...RW.Snacks.cmds(),
+      ...RW.Venues.cmds(),
       { icon: '☰', label: 'Menü', run: () => openPanel('pMenu') }
     ];
   }
@@ -1111,6 +1112,16 @@
   }
   function updateCamera(dt) {
     const c = G.cam, p = G.player;
+    // Kino-Ansicht: im Kinosessel sitzt man mit Blick auf die ganze Leinwand (Figur ausgeblendet, Blickwinkel passend)
+    const sc = G.act && G.act.extra && G.act.extra.screen;
+    if (sc && !G.cinemaFree) {
+      const hx = p.pos.x, hy = (p.poseY || 0.45) + 0.78, hz = p.pos.z + 0.05, dx = sc.x - hx, dy = sc.y - hy, dz = sc.z - hz, d = Math.hypot(dx, dz);
+      E.camera.position.set(hx, hy, hz); E.camera.lookAt(hx + dx, hy + dy * 0.85, hz + dz);
+      const asp = E.camera.aspect, vH = 2 * Math.atan(sc.h / 2 * 1.12 / d), vW = 2 * Math.atan(sc.w / 2 * 1.08 / asp / d), fov = Math.min(105, Math.max(40, Math.max(vH, vW) * 180 / Math.PI));
+      if (Math.abs(E.camera.fov - fov) > 0.3) { E.camera.fov = fov; E.camera.updateProjectionMatrix(); }
+      p.fig.root.visible = false; G.cinemaCam = true; return;
+    }
+    if (G.cinemaCam) { G.cinemaCam = false; p.fig.root.visible = true; E.camera.fov = 55; E.camera.updateProjectionMatrix(); }
     if (!G.panel && !drag.id && !G.editing && !G.build && !G.act && (Math.abs(joy.x) + Math.abs(inp.padX || 0) + (keys.KeyA || keys.KeyD || keys.ArrowLeft || keys.ArrowRight ? 1 : 0)) > 0.3 && !keys.ArrowUp && !keys.KeyW) {
       // Kamera folgt sanft hinter die Figur
       let d = p.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 0.9);
@@ -1124,7 +1135,7 @@
     for (let s = 0.5; s <= dist; s += 0.25) {
       const x = c.cx + ox * s, z = c.cz + oz * s;
       const out = !a.sky && (x < a.bounds.x0 - 0.3 || x > a.bounds.x1 + 0.3 || z < a.bounds.z0 - 0.3 || z > a.bounds.z1 + 0.3);
-      const hit = a.colliders.some(q => q.x1 - q.x0 > 4 && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
+      const hit = a.colliders.some(q => !q.nocam && q.x1 - q.x0 > 4 && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
       if (out || hit) { dist = Math.max(1.2, s - 0.3); break; }
     }
     if (!a.sky) dist = Math.min(dist, 4.2);

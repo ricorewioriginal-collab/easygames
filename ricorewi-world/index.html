@@ -58,11 +58,11 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <!-- Touch-Steuerung -->
   <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
   <div id="touchBtns">
-    <button type="button" id="btnMenu" aria-label="Menü">☰</button>
-    <button type="button" id="btnChat" aria-label="Chat">💬</button>
-    <button type="button" id="btnEmote" aria-label="Emotes">💃</button>
-    <button type="button" id="btnJump" aria-label="Springen">⤒</button>
-    <button type="button" id="btnAct" aria-label="Aktion">✋</button>
+    <button type="button" id="btnMenu" aria-label="Menü mit allen Funktionen">☰</button>
+    <button type="button" id="btnChat" data-k="Y" aria-label="Chat (Y)">💬</button>
+    <button type="button" id="btnEmote" data-k="X" aria-label="Emotes (X)">💃</button>
+    <button type="button" id="btnJump" data-k="B" aria-label="Springen (B)">⤒</button>
+    <button type="button" id="btnAct" data-k="A" aria-label="Aktion (A)">✋</button>
   </div>
 
   <!-- Raum-Chat: frei schreiben, alle im Raum sehen es; wird nicht gespeichert -->

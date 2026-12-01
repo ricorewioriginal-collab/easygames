@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "b3cf1833a4be",
- "generated": "2026-12-01T21:22:05+01:00",
- "commit": "a2ad8372f1b61d79355fde8b6add61889917775c",
+ "version": "6dbc508d2e4a",
+ "generated": "2026-12-01T22:03:10+01:00",
+ "commit": "89af4e3fa04f579f0864bb4cd329b299799522b4",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12583,8 +12583,8 @@
   },
   {
    "p": "guides/ricorewi-world.json",
-   "s": 39795,
-   "h": "927f16b256e254d87af8d90bbe2db189e021d9399d64609a29c627b7ff1a32a5"
+   "s": 40333,
+   "h": "19c3e88a57c2b807a685b08c1d69b449e95c78537f08f832b84794e281a65ca8"
   },
   {
    "p": "guides/ricoville.json",
@@ -17153,8 +17153,8 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 35145,
-   "h": "15119a71db1f434e3e359e0c2ee9cad13faef7a2f8baf1958e32ecf1a84f9b33"
+   "s": 35226,
+   "h": "3df2165e17165b5dd06f03db3d77a15562608742befe85ee8ab2317a35482bdf"
   },
   {
    "p": "ricorewi-world/js/brainrot-chars.js",
@@ -17188,13 +17188,13 @@
   },
   {
    "p": "ricorewi-world/js/escmuseum.js",
-   "s": 44898,
-   "h": "34602fde1436e645aa20846e8797b37a1c7dd5d3b09d8ef43772ae86fb1c5dd8"
+   "s": 44912,
+   "h": "4a9f867ee92e33a5e9e43b12dbf0f1e52e0ea876f7d33cc6cf50e66c22ff181e"
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 108771,
-   "h": "9ad6a287ec3d86dcacca5b706cc4f0e819f402cbd02d40381a230c1334065943"
+   "s": 109754,
+   "h": "b52de9471a1ecb4c9c76d81d8989173d405f13e19aabf3004a577afb0c397fd8"
   },
   {
    "p": "ricorewi-world/js/guests3d.js",
@@ -17258,8 +17258,8 @@
   },
   {
    "p": "ricorewi-world/js/venues.js",
-   "s": 35009,
-   "h": "67c792c0b490194343b32e8fad76649bb423939d250ed5216b86c6e5104a38f6"
+   "s": 35331,
+   "h": "94649682381fecbb87613c768b9c56e42cc67f5693b302f2eadf13cab081b811"
   },
   {
    "p": "ricorewi-world/js/world.js",
@@ -17278,8 +17278,8 @@
   },
   {
    "p": "ricorewi-world/style.css",
-   "s": 37144,
-   "h": "a979543c7061c8f081abf40bfce3a53796a47b13ea5bdb36ff7fb169a51e5b13"
+   "s": 38346,
+   "h": "648cab3ef582aae64bff5b677d72959cda0535ed69cfa5484496f05b97cf5137"
   },
   {
    "p": "ricorewi-world/sw.js",
@@ -21139,7 +21139,7 @@
   {
    "p": "sync/catalog.json",
    "s": 240965,
-   "h": "888d09719860b5c5ac4548a94b4691effb47d8f00d3541884205878e6aa7655d"
+   "h": "9903a58f52b543d0e87b4aee8a7b7f3a3651220dadf0dd0c3c78a92496e2f571"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
