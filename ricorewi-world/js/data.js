@@ -6,19 +6,38 @@
 
   // Die 13 Sender des Netzwerks (laut.fm). deco: Einrichtung des Clubs.
   D.STATIONS = [
-    { slug: 'ricorewi', name: 'RicoReWi Radio', desc: 'Der Sender der RicoReWi-Familie.', color: '#ffd45a', color2: '#ff3d8b', deco: 'lounge' },
-    { slug: 'anmacha24', name: 'AnMaCha24', desc: 'Musik, die mich anmacht!', color: '#ff8a1e', color2: '#ffd45a', deco: 'club' },
-    { slug: 'chartradio24', name: 'Chartradio24', desc: 'Deine Charts immer und überall.', color: '#ff4f6d', color2: '#ffd45a', deco: 'club' },
+    { slug: 'ricorewi', name: 'RicoReWi Radio', desc: 'Der Sender der RicoReWi-Familie.', color: '#ffd45a', color2: '#ff3d8b', deco: 'ricorewi' },
+    { slug: 'anmacha24', name: 'AnMaCha24', desc: 'Musik, die mich anmacht!', color: '#ff8a1e', color2: '#ffd45a', deco: 'anmacha' },
+    { slug: 'chartradio24', name: 'Chartradio24', desc: 'Deine Charts immer und überall.', color: '#ff4f6d', color2: '#ffd45a', deco: 'charts' },
     { slug: 'clubradio24', name: 'Clubradio24', desc: '… erlebe den Beat!', color: '#a46cff', color2: '#22d3ee', deco: 'rave' },
     { slug: 'schlagerpop24', name: 'Schlagerpop24', desc: 'Bester Schlagerpop für dich!', color: '#ff6fb0', color2: '#ffd45a', deco: 'schlager' },
     { slug: 'rapradio24', name: 'Rapradio24', desc: 'Dein Rapradio.', color: '#ffcf3a', color2: '#ff4f4f', deco: 'street' },
     { slug: 'rockradio24', name: 'Rockradio24', desc: 'Wir rocken das!', color: '#e0503a', color2: '#ffb347', deco: 'rock' },
     { slug: 'kultradio24', name: 'Kultradio24', desc: 'Da läuft meine Lieblingsmusik!', color: '#ff9fd0', color2: '#5fd7ff', deco: 'disco' },
-    { slug: 'yourtime-fm', name: 'YourTime-FM', desc: 'Zeit für dein nächstes Abenteuer!', color: '#2fd3a0', color2: '#5fb8ff', deco: 'lounge' },
-    { slug: 'special-radio', name: 'Special-Radio', desc: 'Zeit für andere Musik!', color: '#5fb8ff', color2: '#a46cff', deco: 'lounge' },
-    { slug: 'zockerfm', name: 'Zocker-FM', desc: 'Die beste Musik zum Zocken.', color: '#6cff8a', color2: '#22d3ee', deco: 'rave' },
+    { slug: 'yourtime-fm', name: 'YourTime-FM', desc: 'Zeit für dein nächstes Abenteuer!', color: '#2fd3a0', color2: '#5fb8ff', deco: 'travel' },
+    { slug: 'special-radio', name: 'Special-Radio', desc: 'Zeit für andere Musik!', color: '#5fb8ff', color2: '#a46cff', deco: 'art' },
+    { slug: 'zockerfm', name: 'Zocker-FM', desc: 'Die beste Musik zum Zocken.', color: '#6cff8a', color2: '#22d3ee', deco: 'gaming' },
     { slug: 'christmasradio24', name: 'Christmasradio24', desc: 'Dein Weihnachtsradio.', color: '#4fd06a', color2: '#ff4f4f', deco: 'xmas' },
     { slug: 'radiofloh', name: 'RadioFloh!', desc: 'Dein Kinder- und Familienradio.', color: '#ffa94d', color2: '#6cff8a', deco: 'family' }
+  ];
+  // RicoReWi im Netz (ricorewi.de, Social Media) – Social-Wand in der Stadt und Menü „RicoReWi & Social“
+  D.SOCIAL = [
+    { icon: '🎵', name: 'TikTok', who: '@ricorewi', url: 'https://www.tiktok.com/@ricorewi', note: 'Videos, Musik & LIVE von RicoReWi' },
+    { icon: '🎬', name: 'TikTok', who: '@ricorewi_musicandmedia', url: 'https://www.tiktok.com/@ricorewi_musicandmedia', note: 'Musik & Media' },
+    { icon: '📸', name: 'Instagram', who: '@ricorewi_official', url: 'https://www.instagram.com/ricorewi_official/', note: 'Bilder & Storys' },
+    { icon: '🎙️', name: 'TikTok', who: '@anmacha.radioproduktion', url: 'https://www.tiktok.com/@anmacha.radioproduktion', note: 'AnMaCha Radioproduktion' },
+    { icon: '📷', name: 'Instagram', who: '@dieanmacha', url: 'https://www.instagram.com/dieanmacha/', note: 'AnMaCha – Andrew & Marco' },
+    { icon: '🤖', name: 'Telegram', who: '@easygames_ricorewiBot', url: 'https://t.me/easygames_ricorewiBot', note: 'easygames-Bot' }
+  ];
+  D.SITES = [
+    { icon: '📻', name: 'ricorewi-radio.de', url: 'https://www.ricorewi-radio.de/', note: 'Das Radioportal: 13 Sender, Wünsche, Charts, Mach mit' },
+    { icon: '✳️', name: 'RicoReWi.de', url: 'https://www.ricorewi.de/', note: 'Ich bin RicoReWi – kreativ, echt, vielseitig' },
+    { icon: '🎶', name: 'Musik', url: 'https://www.ricorewi.de/musik/', note: 'Songs von RicoReWi mit Player und Texten' },
+    { icon: '📚', name: 'Bücher', url: 'https://www.ricorewi.de/buecher/', note: 'Die Bücher von RicoReWi' },
+    { icon: '🎮', name: 'Games', url: 'https://www.ricorewi.de/games.html', note: 'Alle easygames im Browser' },
+    { icon: '🎤', name: 'Show Me Your Voice', url: 'https://smyv.ricorewi.de/', note: 'Die Voice-Casting-Show' },
+    { icon: '🎧', name: 'AnMaCha', url: 'https://anmacha.de/', note: 'Das AnMaCha-Radionetzwerk' },
+    { icon: '⬇️', name: 'Downloads', url: 'https://www.ricorewi.de/#downloads', note: 'Apps und Software' }
   ];
   D.station = slug => D.STATIONS.find(s => s.slug === slug) || D.STATIONS[0];
 

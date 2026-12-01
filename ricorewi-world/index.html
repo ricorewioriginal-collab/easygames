@@ -69,7 +69,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <!-- Laden + Titel -->
   <section class="panel title" id="pTitle">
     <div class="tcard">
-      <div class="logo"><span>RicoReWi</span><b>World</b></div>
+      <div class="logo"><img src="assets/logos/ricorewi.jpg" alt="" class="tlogo"><span>RicoReWi</span><b>World</b><small>by RicoReWi Radio</small></div>
       <p class="tagline">Die Live-Welt von RicoReWi Radio: Triff alle, die gerade da sind – in 13 Sender-Clubs, AnMaCha City, der Spielhalle und auf dem Platz. Wünschen, voten, chatten wie auf der Homepage.</p>
       <div id="loading"><div class="bar"><i id="loadBar"></i></div><small id="loadTxt">Wird geladen …</small></div>
       <p class="wstate" id="worldState"></p>
@@ -77,6 +77,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <label class="field"><span>Dein Name</span><input id="titleName" maxlength="16" placeholder="z. B. Rico" autocomplete="off" /></label>
         <button type="button" class="primary big" id="btnPlay">▶ Los geht's</button>
         <button type="button" id="btnTitleAvatar">🧍 Figur gestalten</button>
+        <div class="tlinks"><a href="https://www.ricorewi-radio.de/" target="_blank" rel="noopener">📻 ricorewi-radio.de</a><a href="https://www.ricorewi.de/" target="_blank" rel="noopener">✳️ RicoReWi.de</a><a href="https://www.tiktok.com/@ricorewi" target="_blank" rel="noopener">🎵 TikTok</a><a href="https://www.instagram.com/ricorewi_official/" target="_blank" rel="noopener">📸 Instagram</a></div>
         <a class="back" href="../">← Alle Spiele</a>
       </div>
     </div>
@@ -98,6 +99,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <button type="button" id="mCharts">📊 Charts &amp; Voting</button>
         <button type="button" id="mMitmach">⚡ Mach mit</button>
         <button type="button" id="mMag">📰 Magazin</button>
+        <button type="button" id="mSocial">✳️ RicoReWi &amp; Social</button>
         <button type="button" id="mHome">🏠 Nach Hause</button>
         <button type="button" id="mSettings">⚙️ Einstellungen</button>
         <button type="button" id="mHelp">❓ Steuerung</button>
@@ -163,6 +165,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <div class="stations" id="radioList"></div>
       <div class="actions">
         <label class="vol">🔉 <input type="range" id="radioVol" min="0" max="100" value="70" aria-label="Lautstärke" /></label>
+        <button type="button" id="radioInfo">ℹ️ Sender-Infos</button>
         <button type="button" id="radioToggle">🔇 Radio aus</button>
         <button type="button" class="primary" data-close>Schließen</button>
       </div>
@@ -227,6 +230,24 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <h2>⚡ Mach mit</h2>
       <div id="mmLogin"></div>
       <div class="list" id="mmBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Sender-Steckbrief -->
+  <section class="panel" id="pStation" hidden>
+    <div class="box wide">
+      <h2 id="stTitle">Sender</h2>
+      <div class="list" id="stBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- RicoReWi & Social Media -->
+  <section class="panel" id="pSocial" hidden>
+    <div class="box wide">
+      <h2>✳️ RicoReWi &amp; Social Media</h2>
+      <div class="list" id="soBody"></div>
       <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
   </section>

@@ -265,6 +265,8 @@
     a.chartBoard = buildBoard(a, -21, -10, Math.atan2(21, 16), 'Hörer-Charts der Woche', '#ffd45a', { kind: 'charts', label: 'Charts ansehen & abstimmen' });
     a.wallBoard = buildBoard(a, 21, -10, Math.atan2(-21, 16), 'Hörer-Wand · Chat', '#22d3ee', { kind: 'chat', label: 'Chat öffnen (Hörer-Wand)' });
     buildPillar(a, 17, 17);
+    a.socialBoard = buildBoard(a, -9, 27.5, Math.PI, 'Folge RicoReWi', '#ff3d8b', { kind: 'social', label: 'RicoReWi & Social Media' });
+    a.siteBoard = buildBoard(a, 9, 27.5, Math.PI, 'RicoReWi.de & ricorewi-radio.de', '#ffd45a', { kind: 'social', label: 'RicoReWi.de & Webseiten' });
 
     // Hintergrund-Skyline (nur Fassaden, ohne Kollision)
     for (let i = 0; i < 26; i++) {
@@ -373,7 +375,7 @@
       const g = marq.userData.g, W = 2048; g.fillStyle = '#05060c'; g.fillRect(0, 0, W, 128); g.font = E.font(64); g.textBaseline = 'middle';
       g.fillStyle = '#ffd45a'; g.shadowColor = '#ff3d8b'; g.shadowBlur = 18; g.fillText(text, 30, 66); marq.needsUpdate = true;
     };
-    a.towerText('RicoReWi World  •  Willkommen!  •  13 Sender – ein Netzwerk  •  ');
+    a.towerText('RicoReWi World  •  ricorewi-radio.de  •  RicoReWi.de  •  TikTok @ricorewi  •  Instagram @ricorewi_official  •  ');
     const ant = new T.Mesh(new T.CylinderGeometry(0.08, 0.2, 14, 8), steel); ant.position.set(x, H + 7, z); G.add(ant);
     const blinkM = new T.MeshBasicMaterial({ color: '#ff2222', toneMapped: false }), blinks = [];
     for (const y of [20, 38 + 1.8, H, H + 14]) { const b = new T.Mesh(new T.SphereGeometry(0.35, 10, 8), blinkM); b.position.set(x, y, z + (y === H + 14 ? 0 : 0.01)); G.add(b); blinks.push(b); }
@@ -402,7 +404,7 @@
     return { tex, title, color };
   }
   E.drawBoard = function (b, lines, sub) {
-    const c = b.tex.userData.g, W = 1024, H = 576;
+    const c = b.tex.userData.g, W = c.canvas.width, H = c.canvas.height;
     const gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#0a0c22'); gr.addColorStop(1, '#16102e'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
     c.fillStyle = b.color; c.fillRect(0, 0, W, 8); c.font = E.font(50); c.textBaseline = 'alphabetic'; c.fillText(b.title, 36, 72);
     c.fillStyle = '#8a93b8'; c.font = E.font(28, 600); c.fillText(sub || '', 36, 112, W - 72);
@@ -523,7 +525,7 @@
     const dj = box(6, 1.2, 1.6, djM); dj.position.set(0, 0.6, -10.6); G.add(dj); a.colliders.push(rect(0, -10.6, 6.4, 2));
     const djGlow = box(6.02, 0.08, 1.62, new T.MeshBasicMaterial({ color: c1, toneMapped: false })); djGlow.position.set(0, 1.2, -10.6); G.add(djGlow);
     const decks = box(5, 0.12, 1.2, new T.MeshStandardMaterial({ color: '#2a2c38', metalness: 0.5, roughness: 0.5 })); decks.position.set(0, 1.27, -10.6); G.add(decks);
-    const logoWall = E.neonSign(st.name, st.color, st.slug, 11, 2.75); logoWall.position.set(0, 5, -12.9); G.add(logoWall);
+    const logoWall = E.neonSign(st.name, st.color, st.slug, 10, 2.5); logoWall.position.set(0, 4.5, -12.9); G.add(logoWall);
     const spkM = new T.MeshStandardMaterial({ map: E.canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#0c0c10'; g.fillRect(0, 0, w, h); for (const [cy, r] of [[120, 90], [330, 110], [470, 36]]) { const gr = g.createRadialGradient(w / 2, cy, 4, w / 2, cy, r); gr.addColorStop(0, '#444'); gr.addColorStop(0.6, '#151515'); gr.addColorStop(1, '#2a2a2a'); g.fillStyle = gr; g.beginPath(); g.arc(w / 2, cy, r, 0, 7); g.fill(); } }), roughness: 0.7 });
     for (const sx of [-5.6, 5.6]) { const s = box(1.6, 3.4, 1.4, spkM); s.position.set(sx, 1.7, -10.4); G.add(s); a.colliders.push(rect(sx, -10.4, 1.8, 1.6)); }
     // Lichtkegel (additiv), Spots
@@ -553,6 +555,7 @@
     for (const [x, z] of [[12, -11.8], [-12, -11.8], [12, 11.8], [-12, 11.8]]) { const p = plant.clone(); p.position.set(x, 0, z); G.add(p); }
     // Deko je Sender
     await clubDeco(a, st, c1, c2, H);
+    clubScreens(a, st);
     // Jetzt-läuft-Bildschirm und Wunsch-Terminal
     const scr = E.canvasTex(1024, 512, () => {}), screen = new T.Mesh(new T.PlaneGeometry(6, 3), new T.MeshBasicMaterial({ map: scr, toneMapped: false }));
     screen.position.set(12.9, 4.6, 2.5); screen.rotation.y = -Math.PI / 2; G.add(screen); a.screen = scr;
@@ -569,43 +572,170 @@
     a.dancers = E.q === 0 ? 3 : 6;
     return a;
   };
+  // Ausstattung je Sender (Thema aus data.js „deco“) – jeder Club sieht anders aus
   async function clubDeco(a, st, c1, c2, H) {
-    const G = a.group, deco = st.deco;
-    if (deco === 'disco' || deco === 'schlager' || deco === 'club' || deco === 'lounge') {   // Spiegelkugel
-      const ball = new T.Mesh(new T.IcosahedronGeometry(0.9, 3), new T.MeshStandardMaterial({ color: '#ddd', metalness: 1, roughness: 0.08, flatShading: true, envMapIntensity: 2.5 }));
-      ball.position.set(0, H - 1.6, -1); G.add(ball); a.updates.push(dt => { ball.rotation.y += dt * 0.6; });
-      const chain = box(0.03, 0.8, 0.03, new T.MeshStandardMaterial({ color: '#aaa', metalness: 1 })); chain.position.set(0, H - 0.4, -1); G.add(chain);
-    }
-    if (deco === 'xmas' || deco === 'family') {   // Tannenbaum mit Lichtern / Luftballons
-      if (deco === 'xmas') {
-        const tg = new T.Group(); tg.position.set(9.5, 0, -9.5); G.add(tg);
-        const green = new T.MeshStandardMaterial({ color: '#1f5a2c', roughness: 0.9 });
-        for (let i = 0; i < 4; i++) { const c = new T.Mesh(new T.ConeGeometry(2.2 - i * 0.45, 2, 20), green); c.position.y = 1.2 + i * 1.1; c.castShadow = E.q > 0; tg.add(c); }
-        const lightM = [new T.MeshBasicMaterial({ color: '#ffd45a', toneMapped: false }), new T.MeshBasicMaterial({ color: '#ff4f4f', toneMapped: false })];
-        for (let i = 0; i < 40; i++) { const y = 0.6 + i * 0.12, r = 2.1 - y * 0.42; const l = new T.Mesh(new T.SphereGeometry(0.07, 6, 4), lightM[i % 2]); l.position.set(Math.cos(i * 1.9) * r, y, Math.sin(i * 1.9) * r); tg.add(l); }
-        const star = new T.Mesh(new T.OctahedronGeometry(0.35), lightM[0]); star.position.y = 5.4; tg.add(star);
-        a.colliders.push(rect(9.5, -9.5, 3, 3));
-      } else {
-        const cols = ['#ff4f6d', '#ffd45a', '#22d3ee', '#6cff8a', '#a46cff'];
-        for (let i = 0; i < 14; i++) { const b = new T.Mesh(new T.SphereGeometry(0.4, 16, 12), new T.MeshStandardMaterial({ color: cols[i % 5], roughness: 0.2, metalness: 0.1 })); b.scale.y = 1.2; b.position.set(-10 + (i % 7) * 3.3, H - 1 - (i % 3) * 0.4, -12 + Math.floor(i / 7) * 24 * 0.5); G.add(b); }
-      }
-    }
-    if (deco === 'rock' || deco === 'street') {   // Verstärker / Graffiti-Wand
-      if (deco === 'rock') {
-        const amp = new T.MeshStandardMaterial({ map: E.canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#1a1a1a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#333'; for (let i = 0; i < w; i += 8) { g.beginPath(); g.moveTo(i, 40); g.lineTo(i, h); g.stroke(); } g.fillStyle = '#d4af37'; g.font = E.font(30); g.fillText('ROCK', 16, 32); }), roughness: 0.8 });
-        for (let i = 0; i < 4; i++) { const b = box(1.6, 1.4, 0.9, amp); b.position.set(-4 + i * 2.6, 0.7 + (i % 2) * 1.4, -12.3); G.add(b); }
-      } else {
-        const gtex = E.canvasTex(1024, 512, (g, w, h) => { g.fillStyle = '#3a3a40'; g.fillRect(0, 0, w, h); const cols = [st.color, st.color2, '#22d3ee', '#fff']; for (let i = 0; i < 26; i++) { g.strokeStyle = cols[i % 4]; g.lineWidth = 10 + (i % 5) * 6; g.beginPath(); g.moveTo(Math.random() * w, Math.random() * h); g.bezierCurveTo(Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h); g.stroke(); } g.font = E.font(130); g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 12; g.strokeText('RAP', 330, 300); g.fillText('RAP', 330, 300); });
-        const wall = new T.Mesh(new T.PlaneGeometry(12, 6), new T.MeshStandardMaterial({ map: gtex, roughness: 0.9 })); wall.position.set(-12.95, 3, -4); wall.rotation.y = Math.PI / 2; G.add(wall);
-      }
-    }
-    if (deco === 'rave') {   // Laser
-      const lm = new T.MeshBasicMaterial({ color: c2, transparent: true, opacity: 0.7, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
-      const ls = [];
-      for (let i = 0; i < 10; i++) { const l = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 30, 4), lm); l.position.set(0, H - 0.5, -12.5); G.add(l); ls.push(l); }
+    const G = a.group, deco = st.deco, add = (m, x, y, z) => { m.position.set(x, y, z); G.add(m); return m; };
+    const glow = c => new T.MeshBasicMaterial({ color: c, toneMapped: false });
+    const std = (c, r, m) => new T.MeshStandardMaterial({ color: c, roughness: r == null ? 0.5 : r, metalness: m || 0 });
+    const mirrorBall = () => {
+      const ball = add(new T.Mesh(new T.IcosahedronGeometry(0.9, 3), new T.MeshStandardMaterial({ color: '#ddd', metalness: 1, roughness: 0.08, flatShading: true, envMapIntensity: 2.5 })), 0, H - 1.6, -1);
+      a.updates.push(dt => { ball.rotation.y += dt * 0.6; }); add(box(0.03, 0.8, 0.03, std('#aaa', 0.3, 1)), 0, H - 0.4, -1);
+      // Lichtpunkte der Spiegelkugel an den Wänden
+      const dots = new T.Group(); G.add(dots); const dm = new T.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0.55, toneMapped: false });
+      for (let i = 0; i < 60; i++) { const d = new T.Mesh(new T.CircleGeometry(0.07, 8), dm); const ang = i * 0.7, w = i % 4; d.position.set(w === 0 ? -12.9 : w === 1 ? 12.9 : Math.cos(ang) * 11, 1.5 + (i * 37 % 50) / 10, w === 2 ? -12.9 : w === 3 ? 12.9 : Math.sin(ang) * 11); d.lookAt(0, d.position.y, -1); dots.add(d); }
+      a.updates.push((dt, t) => { dots.rotation.y = t * 0.08; });
+    };
+    const posterWall = (items, x, z, ry, w, h) => {   // Bilderwand aus gezeichneten Postern
+      const tex = E.canvasTex(1024, 512, (c, W, Hh) => { c.fillStyle = '#0c0b14'; c.fillRect(0, 0, W, Hh); items.forEach((it, i) => { const cx = (i % 4) * 256 + 14, cy = Math.floor(i / 4) * 256 + 14; c.fillStyle = it.bg; E.roundRect(c, cx, cy, 228, 228, 18); c.fill(); c.font = E.font(96); c.textAlign = 'center'; c.fillText(it.icon, cx + 114, cy + 120); c.fillStyle = '#fff'; c.font = E.font(28); c.fillText(it.t, cx + 114, cy + 196, 210); }); });
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, roughness: 0.7, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.25 })); m.position.set(x, h / 2 + 1.6, z); m.rotation.y = ry; G.add(m);
+    };
+    const speakerStack = (x, z) => { for (let k = 0; k < 2; k++) add(box(1.2, 1.2, 1, std('#141418', 0.7)), x, 0.6 + k * 1.25, z); };
+    const neonText = (txt, col, x, y, z, ry, w) => { w = Math.min(w || 4, 6.4); y = Math.min(y, 7.05); const s2 = E.neonSign(txt, col, null, w, Math.min(w / 4, 1.4)); s2.position.set(x, y, z); s2.rotation.y = ry || 0; G.add(s2); return s2; };
+    const snow = () => {   // fallender Schnee
+      const n = 600, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 25; pos[i * 3 + 1] = Math.random() * H; pos[i * 3 + 2] = (Math.random() - 0.5) * 25; }
+      const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+      const pts = new T.Points(geo, new T.PointsMaterial({ color: '#ffffff', size: 0.08, transparent: true, opacity: 0.85, depthWrite: false })); G.add(pts);
+      a.updates.push(dt => { for (let i = 0; i < n; i++) { pos[i * 3 + 1] -= dt * (0.6 + (i % 5) * 0.12); pos[i * 3] += Math.sin(i + pos[i * 3 + 1]) * dt * 0.1; if (pos[i * 3 + 1] < 0) pos[i * 3 + 1] = H; } geo.attributes.position.needsUpdate = true; });
+    };
+    const lasers = (col) => {
+      const lm = new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.7, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false }), ls = [];
+      for (let i = 0; i < 10; i++) { const l = add(new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 30, 4), lm), 0, H - 0.5, -12.5); ls.push(l); }
       a.updates.push((dt, t) => ls.forEach((l, i) => { l.rotation.set(Math.PI / 2 + Math.sin(t * 1.3 + i) * 0.35, 0, -0.9 + i * 0.2 + Math.sin(t * 0.8) * 0.2); }));
+    };
+    const ledWall = (x, y, z, w, h, ry, cols) => {   // LED-Videowand mit Muster im Takt
+      const tex = E.canvasTex(256, 128, () => {}), c = tex.userData.g, m = add(new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex, toneMapped: false })), x, y, z); m.rotation.y = ry || 0;
+      let acc = 0; a.updates.push((dt, t) => { acc += dt; if (acc < 0.08) return; acc = 0; for (let yy = 0; yy < 16; yy++) for (let xx = 0; xx < 32; xx++) { const v = Math.sin(xx * 0.4 + t * 3) + Math.cos(yy * 0.5 - t * 2) + Math.sin((xx + yy) * 0.2 + t); c.fillStyle = cols[(Math.floor(v * 1.5) % cols.length + cols.length) % cols.length]; c.globalAlpha = 0.35 + Math.abs(v) / 4; c.fillRect(xx * 8, yy * 8, 7, 7); } c.globalAlpha = 1; tex.needsUpdate = true; });
+    };
+    if (['ricorewi', 'anmacha', 'charts', 'schlager', 'disco', 'travel', 'art'].includes(deco)) mirrorBall();
+    if (deco === 'ricorewi') {   // RicoReWi: Wall of Fame mit Social Media, goldene Akzente
+      posterWall([{ icon: '🎵', t: '@ricorewi', bg: '#1d1d22' }, { icon: '📸', t: '@ricorewi_official', bg: '#7b3cff' }, { icon: '🎶', t: 'RicoReWi Musik', bg: '#ff3d8b' }, { icon: '📚', t: 'Bücher', bg: '#2a6fdb' }, { icon: '🎮', t: 'easygames', bg: '#22a06b' }, { icon: '🎤', t: 'Show Me Your Voice', bg: '#e0503a' }, { icon: '📻', t: '13 Sender', bg: '#ffb347' }, { icon: '✳️', t: 'RicoReWi.de', bg: '#161d3a' }], -12.95, -7, Math.PI / 2, 8, 4);
+      neonText('KREATIV. ECHT. VIELSEITIG.', '#ffd45a', 0, 7.2, -12.85, 0, 8);
+    }
+    if (deco === 'anmacha') {   // AnMaCha24: Mikrofone und On-Air-Schild der Radioproduktion
+      neonText('ON AIR', '#ff2222', -9, 6.6, -12.85, 0, 3); neonText('Musik, die mich anmacht!', '#ff8a1e', 0, 7.2, -12.85, 0, 7);
+      for (const x of [-4.2, 4.2]) { add(new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1.4, 8), std('#222', 0.3, 0.8)), x, 1.9, -10.4); const mic = add(new T.Mesh(new T.CylinderGeometry(0.11, 0.09, 0.35, 16), std('#888', 0.35, 0.9)), x, 2.75, -10.4); mic.rotation.x = 0.3; }
+      posterWall([{ icon: '🎙️', t: 'Andrew', bg: '#ff8a1e' }, { icon: '🎧', t: 'Marco', bg: '#161d3a' }, { icon: '📻', t: 'AnMaCha24', bg: '#ffd45a' }, { icon: '🔥', t: 'Podcast', bg: '#e0503a' }], -12.95, -7, Math.PI / 2, 8, 2);
+    }
+    if (deco === 'charts') {   // Chartradio24: große Chart-Wand (wird live mit den Top 10 gefüllt)
+      a.chartWall = { tex: E.canvasTex(1024, 1024, () => {}), title: 'Chartradio24 · Top 10', color: st.color };
+      const m = add(new T.Mesh(new T.PlaneGeometry(7, 7), new T.MeshBasicMaterial({ map: a.chartWall.tex, toneMapped: false })), -12.93, 4.2, -6.5); m.rotation.y = Math.PI / 2;
+      for (let i = 0; i < 5; i++) { const s2 = add(new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 0.25 + i * 0.25, 24), std(['#d4af37', '#c0c0c0', '#b87333', st.color, st.color2][i], 0.3, 0.8)), 9 - i * 1.2, (0.25 + i * 0.25) / 2, -11.6); s2.castShadow = E.q > 0; }
+    }
+    if (deco === 'schlager') {   // Schlagerpop24: Glitzervorhang, Herzen
+      const cur = E.canvasTex(256, 512, (c, W, Hh) => { c.fillStyle = '#2a0f1f'; c.fillRect(0, 0, W, Hh); for (let i = 0; i < 1500; i++) { c.fillStyle = ['#ff6fb0', '#ffd45a', '#ffffff', '#ff9fd0'][i % 4]; c.fillRect(Math.random() * W, Math.random() * Hh, 2, 3); } });
+      const cm = add(new T.Mesh(new T.PlaneGeometry(10, 5.5), new T.MeshStandardMaterial({ map: cur, emissive: '#ffffff', emissiveMap: cur, emissiveIntensity: 0.6, roughness: 0.3, metalness: 0.6 })), 0, 5.2, -12.8);
+      a.updates.push((dt, t) => { cm.material.emissiveIntensity = 0.45 + Math.sin(t * 4) * 0.2; });
+      for (const [x, z] of [[-9, -12.85], [9, -12.85]]) neonText('❤', '#ff6fb0', x, 5.6, z, 0, 2);
+      neonText('Bester Schlagerpop für dich!', '#ffd45a', 0, 7.4, 12.85, Math.PI, 7);
+    }
+    if (deco === 'rock') {   // Rockradio24: Bühne mit Schlagzeug, Verstärkerwand, Ziegelwand
+      const brick = E.canvasTex(512, 512, (c, W, Hh) => { c.fillStyle = '#3a1a14'; c.fillRect(0, 0, W, Hh); for (let y = 0; y < 16; y++) for (let x = -1; x < 9; x++) { c.fillStyle = ['#7a3424', '#8a3c2a', '#6a2c1e'][(x + y) % 3]; c.fillRect(x * 64 + (y % 2) * 32 + 2, y * 32 + 2, 60, 28); } });
+      brick.wrapS = brick.wrapT = T.RepeatWrapping; brick.repeat.set(4, 2);
+      add(new T.Mesh(new T.PlaneGeometry(26, 8), new T.MeshStandardMaterial({ map: brick, roughness: 0.95 })), 0, 4, -12.94);
+      const stage = add(box(10, 0.5, 3, std('#1a1a1a', 0.6)), 0, 0.25, -11.2); stage.receiveShadow = true;
+      const amp = new T.MeshStandardMaterial({ map: E.canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#1a1a1a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#333'; for (let i = 0; i < w; i += 8) { c.beginPath(); c.moveTo(i, 40); c.lineTo(i, h); c.stroke(); } c.fillStyle = '#d4af37'; c.font = E.font(30); c.fillText('ROCK 24', 16, 32); }), roughness: 0.8 });
+      for (let i = 0; i < 6; i++) add(box(1.6, 1.4, 0.9, amp), -10.5 + (i % 3) * 1.7, 0.7 + Math.floor(i / 3) * 1.4, -12.3);
+      const drum = new T.Group(); drum.position.set(7.5, 0.5, -11.6); G.add(drum); const shell = std('#a01c1c', 0.3, 0.4), chrome = std('#ccc', 0.2, 1);
+      const kick = new T.Mesh(new T.CylinderGeometry(0.55, 0.55, 0.5, 24), shell); kick.rotation.x = Math.PI / 2; kick.position.y = 0.55; drum.add(kick);
+      for (const [x, y, r] of [[-0.6, 0.95, 0.3], [0.6, 0.95, 0.3], [0, 1.05, 0.25]]) { const t2 = new T.Mesh(new T.CylinderGeometry(r, r, 0.25, 20), shell); t2.position.set(x, y, 0.2); drum.add(t2); }
+      for (const x of [-1.1, 1.1]) { const cy = new T.Mesh(new T.CylinderGeometry(0.4, 0.4, 0.02, 24), std('#d4af37', 0.25, 1)); cy.position.set(x, 1.6, 0); drum.add(cy); const stand = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 1.1, 6), chrome); stand.position.set(x, 1.05, 0); drum.add(stand); }
+      neonText('WIR ROCKEN DAS!', '#ff6a3a', 0, 7.2, -12.8, 0, 7);
+    }
+    if (deco === 'street') {   // Rapradio24: Graffiti-Wand, Ghettoblaster, Leucht-Schriftzug
+      const gtex = E.canvasTex(1024, 512, (g, w, h) => { g.fillStyle = '#3a3a40'; g.fillRect(0, 0, w, h); const cols = [st.color, st.color2, '#22d3ee', '#fff']; for (let i = 0; i < 26; i++) { g.strokeStyle = cols[i % 4]; g.lineWidth = 10 + (i % 5) * 6; g.beginPath(); g.moveTo(Math.random() * w, Math.random() * h); g.bezierCurveTo(Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h); g.stroke(); } g.font = E.font(130); g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 12; g.strokeText('RAP 24', 250, 300); g.fillText('RAP 24', 250, 300); });
+      const wall = add(new T.Mesh(new T.PlaneGeometry(10, 5), new T.MeshStandardMaterial({ map: gtex, roughness: 0.9 })), -12.95, 3, -6.5); wall.rotation.y = Math.PI / 2;
+      const bb = new T.Group(); bb.position.set(8, 0.6, -11.4); G.add(bb); const body = new T.Mesh(new T.BoxGeometry(2.2, 1.2, 0.6), std('#222', 0.4, 0.5)); bb.add(body);
+      const cone = std('#111', 0.6); for (const x of [-0.65, 0.65]) { const sp = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.05, 24), cone); sp.rotation.x = Math.PI / 2; sp.position.set(x, -0.05, 0.31); bb.add(sp); const ring = new T.Mesh(new T.TorusGeometry(0.43, 0.04, 8, 24), std('#ccc', 0.2, 1)); ring.position.set(x, -0.05, 0.32); bb.add(ring); }
+      a.updates.push((dt, t) => { const k = 1 + Math.max(0, Math.sin(t * 13)) * 0.04; bb.scale.set(k, k, k); });
+      neonText('Dein Rapradio.', st.color, 0, 7.2, -12.8, 0, 6);
+    }
+    if (deco === 'disco') {   // Kultradio24: Kassetten- und Schallplattenwand, Retro-Neon
+      const vinyl = E.canvasTex(1024, 512, (c, W, Hh) => { c.fillStyle = '#120a1c'; c.fillRect(0, 0, W, Hh); for (let i = 0; i < 12; i++) { const x = 90 + (i % 6) * 170, y = 130 + Math.floor(i / 6) * 250; c.fillStyle = '#0a0a0a'; c.beginPath(); c.arc(x, y, 76, 0, 7); c.fill(); c.strokeStyle = '#222'; for (let r = 30; r < 76; r += 6) { c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); } c.fillStyle = ['#ff9fd0', '#5fd7ff', '#ffd45a', '#a46cff'][i % 4]; c.beginPath(); c.arc(x, y, 26, 0, 7); c.fill(); } });
+      const vw = add(new T.Mesh(new T.PlaneGeometry(10, 5), new T.MeshStandardMaterial({ map: vinyl, roughness: 0.4, metalness: 0.2 })), -12.95, 3.6, -6.5); vw.rotation.y = Math.PI / 2;
+      neonText('80er · 90er · Kult', '#ff9fd0', 0, 7.2, -12.85, 0, 6); neonText('Lieblingsmusik!', '#5fd7ff', 0, 7.4, 12.85, Math.PI, 5);
+    }
+    if (deco === 'xmas') {   // Christmasradio24: Tannenbaum, Schnee, Geschenke, Kamin
+      const tg = new T.Group(); tg.position.set(9.5, 0, -9.5); G.add(tg);
+      const green = std('#1f5a2c', 0.9);
+      for (let i = 0; i < 4; i++) { const c = new T.Mesh(new T.ConeGeometry(2.2 - i * 0.45, 2, 20), green); c.position.y = 1.2 + i * 1.1; c.castShadow = E.q > 0; tg.add(c); }
+      const lightM = [glow('#ffd45a'), glow('#ff4f4f')];
+      for (let i = 0; i < 40; i++) { const y = 0.6 + i * 0.12, r = 2.1 - y * 0.42; const l = new T.Mesh(new T.SphereGeometry(0.07, 6, 4), lightM[i % 2]); l.position.set(Math.cos(i * 1.9) * r, y, Math.sin(i * 1.9) * r); tg.add(l); }
+      const star = new T.Mesh(new T.OctahedronGeometry(0.35), lightM[0]); star.position.y = 5.4; tg.add(star);
+      a.colliders.push(rect(9.5, -9.5, 3, 3));
+      for (let i = 0; i < 7; i++) { const g2 = add(box(0.5 + (i % 3) * 0.2, 0.4 + (i % 2) * 0.25, 0.5, std(['#c62828', '#2e7d32', '#f9a825', '#1565c0'][i % 4], 0.6)), 8 + (i % 4) * 0.7, 0.25, -7 + Math.floor(i / 4) * 0.8); g2.rotation.y = i; }
+      const fp = add(box(3, 2.4, 0.8, std('#6d4c41', 0.8)), -8, 1.2, -12.5); const fire = add(new T.Mesh(new T.PlaneGeometry(1.6, 1), glow('#ff8a1e')), -8, 0.8, -12.08);
+      a.updates.push((dt, t) => { fire.material.color.setHSL(0.07 + Math.sin(t * 9) * 0.02, 1, 0.5 + Math.sin(t * 13) * 0.08); });
+      void fp; snow(); neonText('Frohe Weihnachten!', '#ff4f4f', 0, 7.2, -12.85, 0, 6);
+    }
+    if (deco === 'family') {   // RadioFloh!: Luftballons, Regenbogen, Spielwürfel
+      const cols = ['#ff4f6d', '#ffd45a', '#22d3ee', '#6cff8a', '#a46cff'];
+      const balloons = [];
+      for (let i = 0; i < 16; i++) { const b = add(new T.Mesh(new T.SphereGeometry(0.4, 16, 12), std(cols[i % 5], 0.2, 0.1)), -10 + (i % 8) * 2.9, H - 1 - (i % 3) * 0.4, i < 8 ? -11 : 11); b.scale.y = 1.2; balloons.push(b); }
+      a.updates.push((dt, t) => balloons.forEach((b, i) => { b.position.y = H - 1.2 - (i % 3) * 0.4 + Math.sin(t * 1.3 + i) * 0.12; }));
+      const rb = new T.Group(); rb.position.set(0, 0, -12.6); G.add(rb);
+      ['#ff4f4f', '#ffa94d', '#ffd45a', '#6cff8a', '#22d3ee', '#a46cff'].forEach((c, i) => { const t2 = new T.Mesh(new T.TorusGeometry(5.6 - i * 0.35, 0.17, 8, 40, Math.PI), std(c, 0.5)); rb.add(t2); });
+      for (let i = 0; i < 8; i++) { const cube = add(box(0.8, 0.8, 0.8, std(cols[i % 5], 0.5)), -9 + (i % 4) * 1, 0.4 + Math.floor(i / 4) * 0.8, 9.5); cube.rotation.y = i * 0.4; }
+      neonText('Dein Kinder- und Familienradio', '#ffa94d', 0, 7.3, 12.85, Math.PI, 8);
+    }
+    if (deco === 'rave') { lasers(c2); ledWall(0, 7.0, -12.8, 10, 1.6, 0, [st.color, st.color2, '#ffffff']); neonText('… erlebe den Beat!', st.color2, 0, 7.0, 12.85, Math.PI, 5); }
+    if (deco === 'gaming') {   // Zocker-FM: Gaming-Plätze mit Monitoren und RGB
+      lasers(c1);
+      for (let i = 0; i < 3; i++) {
+        const gx = -10 + i * 3.3, gz = -11.6;
+        add(box(2.6, 0.08, 1.1, std('#111', 0.3, 0.5)), gx, 0.95, gz); add(box(0.08, 0.95, 1, std('#111', 0.3, 0.5)), gx - 1.25, 0.48, gz); add(box(0.08, 0.95, 1, std('#111', 0.3, 0.5)), gx + 1.25, 0.48, gz);
+        const scr = E.canvasTex(256, 144, (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, ['#22d3ee', '#6cff8a', '#a46cff'][i]); gr.addColorStop(1, '#0b0d1c'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = E.font(26); c.fillText(['GG WP', 'LEVEL UP', 'PRESS START'][i], 16, 80); });
+        const mon = add(new T.Mesh(new T.PlaneGeometry(1.5, 0.85), new T.MeshBasicMaterial({ map: scr, toneMapped: false })), gx, 1.65, gz - 0.25);
+        void mon; add(box(2.6, 0.03, 0.05, glow(i % 2 ? c1 : c2)), gx, 0.9, gz + 0.56);
+      }
+      ledWall(0, 7.0, -12.8, 10, 1.6, 0, [st.color, st.color2, '#a46cff']); neonText('Die beste Musik zum Zocken.', st.color, 0, 7.4, 12.85, Math.PI, 7);
+    }
+    if (deco === 'travel') {   // YourTime-FM: Weltkarte, Koffer, Reiseschilder
+      const map = E.canvasTex(1024, 512, (c, W, Hh) => { c.fillStyle = '#0d3b4f'; c.fillRect(0, 0, W, Hh); c.fillStyle = '#2fd3a0'; const blobs = [[200, 170, 120, 80], [260, 330, 60, 110], [520, 160, 90, 70], [560, 300, 80, 120], [760, 190, 160, 90], [840, 380, 70, 50]]; blobs.forEach(([x, y, w, h]) => { c.beginPath(); c.ellipse(x, y, w, h, 0.3, 0, 7); c.fill(); }); c.strokeStyle = '#ffd45a'; c.setLineDash([12, 10]); c.lineWidth = 5; c.beginPath(); c.moveTo(200, 170); c.quadraticCurveTo(400, 40, 560, 160); c.quadraticCurveTo(700, 80, 800, 200); c.stroke(); c.font = E.font(60); c.fillText('✈️', 470, 110); });
+      const mw = add(new T.Mesh(new T.PlaneGeometry(10, 5), new T.MeshStandardMaterial({ map: map, roughness: 0.7, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.2 })), -12.95, 3.8, -6.5); mw.rotation.y = Math.PI / 2;
+      for (let i = 0; i < 3; i++) add(box(0.9, 0.65 - i * 0.12, 0.35, std(['#e0503a', '#2a6fdb', '#ffd45a'][i], 0.4, 0.2)), 9 + i * 0.3, 0.33 + i * 0.6, -11.5);
+      neonText('Zeit für dein nächstes Abenteuer!', '#2fd3a0', 0, 7.3, 12.85, Math.PI, 8);
+    }
+    if (deco === 'art') {   // Special-Radio: Galerie mit abstrakten Bildern
+      const arts = [0, 1, 2].map(k => E.canvasTex(256, 320, (c, w, h) => { c.fillStyle = ['#f2efe6', '#161d3a', '#5fb8ff'][k]; c.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { c.fillStyle = ['#a46cff', '#5fb8ff', '#ff3d8b', '#ffd45a', '#111'][(i + k) % 5]; if (i % 2) { c.beginPath(); c.arc(Math.random() * w, Math.random() * h, 20 + Math.random() * 60, 0, 7); c.fill(); } else c.fillRect(Math.random() * w, Math.random() * h, 30 + Math.random() * 120, 10 + Math.random() * 60); } }));
+      arts.forEach((t2, k) => { const fr = add(box(0.12, 2.9, 2.4, std('#d4af37', 0.3, 0.9)), -12.9, 3.6, -10 + k * 3.2); void fr; const pic = add(new T.Mesh(new T.PlaneGeometry(2.1, 2.6), new T.MeshStandardMaterial({ map: t2, roughness: 0.8 })), -12.82, 3.6, -10 + k * 3.2); pic.rotation.y = Math.PI / 2; });
+      neonText('Zeit für andere Musik!', '#a46cff', 0, 7.3, 12.85, Math.PI, 6);
     }
   }
+
+  // Info-Wände im Club: Inhalte live von laut.fm (Steckbrief, Programm, Top-Künstler, zuletzt gespielt) – gezeichnet von E.drawClubInfo
+  function clubScreens(a, st) {
+    const G = a.group, mk = (x, y, z, ry, w, h, tw, th) => { const tex = E.canvasTex(tw || 1024, th || 640, (c, W, Hh) => { c.fillStyle = '#07081a'; c.fillRect(0, 0, W, Hh); }); const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex, toneMapped: false })); m.position.set(x, y, z); m.rotation.y = ry; G.add(m); const fr = box(w + 0.2, h + 0.2, 0.08, new T.MeshStandardMaterial({ color: '#111', metalness: 0.6, roughness: 0.4 })); fr.position.copy(m.position); fr.rotation.y = ry; fr.translateZ(-0.06); G.add(fr); return tex; };
+    a.info = {
+      program: mk(-9.4, 5.2, -12.86, 0, 6, 3.75),           // hinten links: Jetzt im Programm / Danach / Hörer
+      artists: mk(9.4, 5.2, -12.86, 0, 6, 3.75),            // hinten rechts: Top-Künstler & Genres
+      profile: mk(-7.2, 3.6, 12.86, Math.PI, 6, 3.75),      // vorne links: Steckbrief
+      last: mk(7.2, 3.6, 12.86, Math.PI, 6, 3.75)            // vorne rechts: zuletzt gespielt
+    };
+    a.inter.push({ x: -7.2, z: 10.6, r: 2.4, label: 'Alles über ' + st.name + ' (Programm, Social Media)', kind: 'station', station: st.slug });
+  }
+  E.drawClubInfo = function (a, st, info) {
+    const P = (tex, title, lines, foot) => {
+      const c = tex.userData.g, W = 1024, H = 640;
+      const gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#0a0c22'); gr.addColorStop(1, '#170f2c'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+      c.fillStyle = st.color; c.fillRect(0, 0, W, 10); c.font = E.font(52); c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillText(title, 40, 84, W - 80);
+      let y = 160; for (const l of lines) { if (y > H - 70) break; c.fillStyle = l.c || '#ffffff'; c.font = E.font(l.s || 36, l.w || 700); const words = String(l.t).split(' '); let line = '';
+        for (const wd of words) { const tt = line ? line + ' ' + wd : wd; if (c.measureText(tt).width > W - 80 && line) { c.fillText(line, 40, y); y += (l.s || 36) + 12; line = wd; if (y > H - 70) break; } else line = tt; }
+        if (y <= H - 70) { c.fillText(line, 40, y); y += (l.s || 36) + (l.gap || 16); } }
+      if (foot) { c.fillStyle = '#8a93b8'; c.font = E.font(28, 600); c.fillText(foot, 40, H - 30, W - 80); }
+      tex.needsUpdate = true;
+    };
+    const d = info.station || {}, hm = s => s ? String(s).padStart(2, '0') + ':00' : '';
+    const cur = d.current_playlist, nxt = d.next_playlist;
+    P(a.info.program, '📻 Jetzt im Programm', [
+      { t: cur ? cur.name : 'Musik nonstop', s: 46, c: st.color },
+      { t: cur ? 'bis ' + hm(cur.end_time) + ' Uhr' : '', s: 30, w: 600, c: '#b8c0e0', gap: 30 },
+      { t: nxt ? 'Danach: ' + nxt.name : '', s: 36 }, { t: nxt ? 'ab ' + hm(nxt.hour) + ' Uhr' : '', s: 30, w: 600, c: '#b8c0e0', gap: 30 },
+      { t: info.listeners != null ? '🎧 ' + info.listeners + ' hören gerade zu' : '', s: 38, c: '#6cff8a' }
+    ], 'Sendeplan & mehr: am Steckbrief vorne links');
+    P(a.info.artists, '⭐ Top-Künstler', (d.top_artists || []).slice(0, 6).map((n, i) => ({ t: (i + 1) + '. ' + n, s: 38, gap: 10 })).concat([{ t: (d.genres || []).slice(0, 6).join(' · '), s: 28, w: 600, c: st.color2 }]), 'Genres bei ' + st.name);
+    P(a.info.profile, st.name, [{ t: d.format || st.desc, s: 40, c: st.color }, { t: d.description || '', s: 28, w: 500, c: '#e8eaff' }], (d.location ? '📍 ' + d.location : '') + (d.djs ? '  ·  🎙️ ' + d.djs : ''));
+    P(a.info.last, '🎶 Zuletzt gespielt', (info.last || []).slice(0, 6).map(s2 => ({ t: s2.title + ' – ' + ((s2.artist && s2.artist.name) || ''), s: 32, w: 600, gap: 12 })), 'Hier anschauen: „Aktion“ vorne links');
+  };
 
   // ---- AnMaCha-Podcast-Studio
   E.buildStudio = async function () {

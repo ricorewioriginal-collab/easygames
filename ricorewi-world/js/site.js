@@ -14,8 +14,9 @@
   const user = () => { try { return (A() && A().user && A().user()) || null; } catch (e) { return null; } };
   const login = () => { try { A() && A().login(); } catch (e) { } };
   const ago = t => { const s = Math.max(0, Date.now() / 1000 - t); return s < 60 ? 'gerade eben' : s < 3600 ? 'vor ' + Math.floor(s / 60) + ' Min.' : s < 86400 ? 'vor ' + Math.floor(s / 3600) + ' Std.' : 'vor ' + Math.floor(s / 86400) + ' T.'; };
+  const PUBLIC = ['news_public', 'wish_info', 'wish_pool', 'wish_vote_state'];   // ohne Anmeldung abrufen (keine Vorab-Anfrage nötig)
   async function req(action, body, qs) {
-    const h = {}; if (token()) h.Authorization = 'Bearer ' + token(); if (body) h['Content-Type'] = 'application/json';
+    const h = {}; if (token() && !PUBLIC.includes(action)) h.Authorization = 'Bearer ' + token(); if (body) h['Content-Type'] = 'application/json';
     try { const r = await fetch(API + '?action=' + action + (qs || ''), { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', credentials: 'omit' }); const d = await r.json().catch(() => ({})); return { code: r.status, d }; }
     catch (e) { return { code: 0, d: { status: 'error', message: 'Keine Verbindung – bitte gleich noch einmal versuchen.' } }; }
   }
@@ -168,6 +169,36 @@
     if (z) { z.disabled = true; const r = await req('mm_quiz_answer', { option: +z.dataset.z, nick, scope: '' }); if (r.d.status !== 'ok') RW.Game.toast(r.d.message || 'Ging nicht.'); else RW.Game.spark(3, 'Quiz des Tages'); loadMm(); }
     if (d) { if (!user()) { login(); return; } d.disabled = true; const r = await req('wish_duel_vote', { station: duelSt, round_id: +d.dataset.round, track_id: +d.dataset.duel }); if (r.d.status === 'ok') { try { localStorage.setItem('rrWorld.duel:' + duelSt + ':' + d.dataset.round, d.dataset.duel); } catch (er) { } RW.Game.toast('⚡ Stimme gezählt!'); } else RW.Game.toast(r.d.message || 'Ging nicht.'); loadMm(); }
   });
+
+  // ================================================================ Sender-Infos von laut.fm (Clubs, Steckbrief, Sendeplan)
+  const LF = 'https://api.laut.fm/station/', lfCache = {};
+  const lfGet = async (path, ttl) => { const k = path, c = lfCache[k]; if (c && Date.now() - c.t < (ttl || 60000)) return c.d; try { const r = await fetch(LF + path, { credentials: 'omit' }); if (!r.ok) throw 0; const d = await r.json(); lfCache[k] = { t: Date.now(), d }; return d; } catch (e) { return c ? c.d : null; } };
+  S.stationInfo = async slug => { const [station, last, listeners] = await Promise.all([lfGet(slug, 300000), lfGet(slug + '/last_songs', 45000), lfGet(slug + '/listeners', 45000)]); return { station, last: Array.isArray(last) ? last : [], listeners: typeof listeners === 'number' ? listeners : null }; };
+  const link3 = x => typeof x === 'string' ? x : x && (x.url || x.link || x.href) || '';
+  S.openStation = async function (slug) {
+    const st = D.station(slug);
+    $('stTitle').textContent = st.name; $('stBody').innerHTML = '<p class="hint">Lädt …</p>'; RW.Game.openPanel('pStation');
+    const [info, sched] = await Promise.all([S.stationInfo(slug), lfGet(slug + '/schedule', 600000)]);
+    const d = info.station || {}, tp = d.third_parties || {}, day = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][new Date().getDay()], hr = new Date().getHours();
+    const today = (Array.isArray(sched) ? sched : []).filter(x => x.day === day).sort((a1, b1) => a1.hour - b1.hour);
+    const links = [['🎧 laut.fm', d.page_url || 'https://laut.fm/' + slug], ['🌐 Website', link3(tp.website)], ['📸 Instagram', link3(tp.instagram)], ['📻 ricorewi-radio.de', PORTAL + '#' + slug]].filter(l => l[1]);
+    $('stBody').innerHTML = `<div class="sthead"><img src="assets/logos/${slug}.jpg" alt=""><div><b style="color:${st.color}">${esc(d.format || st.desc)}</b>${info.listeners != null ? `<small>🎧 ${info.listeners} hören gerade zu</small>` : ''}${d.location ? `<small>📍 ${esc(d.location)}</small>` : ''}${d.djs ? `<small>🎙️ ${esc(d.djs)}</small>` : ''}</div></div>`
+      + (d.description ? `<p>${esc(d.description)}</p>` : '')
+      + ((d.genres || []).length ? `<div class="chips">${d.genres.map(g => `<span>${esc(g)}</span>`).join('')}</div>` : '')
+      + `<div class="actions left"><button type="button" class="primary" data-st="wish">💖 Wünschen</button><button type="button" data-st="charts">📊 Charts</button><button type="button" data-st="chat">💬 Chat</button><button type="button" data-st="go">🚪 Zum Club</button></div>`
+      + (today.length ? `<h3>🗓️ Sendeplan heute</h3><div class="list sched">${today.map(x => `<div class="row2${hr >= x.hour && hr < (x.end_time || 24) ? ' now' : ''}"><span><b>${esc(x.name)}</b><small>${String(x.hour).padStart(2, '0')}:00–${String(x.end_time || 24).padStart(2, '0')}:00 Uhr</small></span>${hr >= x.hour && hr < (x.end_time || 24) ? '<em>läuft</em>' : ''}</div>`).join('')}</div>` : '')
+      + ((d.top_artists || []).length ? `<h3>⭐ Top-Künstler</h3><div class="chips">${d.top_artists.slice(0, 10).map(n => `<span>${esc(n)}</span>`).join('')}</div>` : '')
+      + (info.last.length ? `<h3>🎶 Zuletzt gespielt</h3><div class="list">${info.last.slice(0, 8).map(x => `<div class="row2"><span><b>${esc(x.title)}</b><small>${esc((x.artist && x.artist.name) || '')}</small></span><small>${x.started_at ? new Date(String(x.started_at).replace(' ', 'T').replace(/ ([+-]\d{4})$/, '$1')).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : ''}</small></div>`).join('')}</div>` : '')
+      + `<h3>🔗 ${esc(st.name)} im Netz</h3><div class="links">${links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>`;
+    $('stBody').onclick = e => { const b = e.target.closest('[data-st]'); if (!b) return; const k = b.dataset.st;
+      if (k === 'wish') S.openWish(slug); else if (k === 'charts') S.openCharts(slug); else if (k === 'chat') S.openChat(slug); else { RW.Game.openPanel(null); RW.Game.goto('club:' + slug); } };
+  };
+
+  // ================================================================ RicoReWi & Social Media
+  S.openSocial = function () {
+    $('soBody').innerHTML = `<p>RicoReWi – <b>kreativ. echt. vielseitig.</b> Musik, Radio, Bücher, Games und Software: alles von RicoReWi im Netz.</p><h3>📱 Folge RicoReWi</h3><div class="sites">${D.SOCIAL.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><i>${x.icon}</i><span><b>${esc(x.name)} ${esc(x.who)}</b><small>${esc(x.note)}</small></span></a>`).join('')}</div><h3>🌐 Webseiten</h3><div class="sites">${D.SITES.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><i>${x.icon}</i><span><b>${esc(x.name)}</b><small>${esc(x.note)}</small></span></a>`).join('')}</div>`;
+    RW.Game.openPanel('pSocial');
+  };
 
   // ================================================================ Magazin (Kiosk)
   let mag = [];
