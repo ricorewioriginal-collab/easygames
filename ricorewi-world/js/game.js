@@ -48,6 +48,7 @@
   G.spark = (n, w) => spark(n, w);
   G.quest = (id, n, k) => quest(id, n, k);
   G.bubble = (o, t, s) => bubble(o, t, s);
+  G.goto = id => gotoArea(id);
 
   // Tastatur-Navigation in Fenstern (TV-Fernbedienung): Pfeile springen zum nächsten Knopf in der Richtung
   function panelNav(e) {
@@ -55,7 +56,7 @@
     const dirs = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }, d = dirs[e.key];
     if (e.key === 'Escape' || e.key === 'Backspace' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); back(); return true; }
     if (!d || document.activeElement.tagName === 'INPUT' && d[1] === 0) return false;
-    const els = [...p.querySelectorAll('button:not([disabled]), input, [tabindex="0"]')].filter(x => x.offsetParent);
+    const els = [...p.querySelectorAll('button:not([disabled]), input, a[href], [tabindex="0"]')].filter(x => x.offsetParent);
     const cur = document.activeElement, r0 = els.includes(cur) ? cur.getBoundingClientRect() : null;
     if (!r0) { if (els[0]) els[0].focus(); e.preventDefault(); return true; }
     const cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2; let best = null, bs = 1e9;
@@ -143,6 +144,8 @@
       $('area').textContent = areaName(a);
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
+      clearInterval(G.clubInfoT);
+      if (id.startsWith('club:')) { const slug = id.slice(5); const fill = () => fillClub(a, slug); fill(); G.clubInfoT = setInterval(() => { if (G.area === a) fill(); }, 45000); }
       G.sub = null; G.cmdSel = 0; renderCmd();
       ON.setArea(id);
       save();
@@ -347,6 +350,8 @@
     if (it.kind === 'wish') { quest('wish', 1); return RW.Site.openWish(it.station); }
     if (it.kind === 'charts') return RW.Site.openCharts(it.station || '');
     if (it.kind === 'chat') return openChat();
+    if (it.kind === 'station') return RW.Site.openStation(it.station);
+    if (it.kind === 'social') return RW.Site.openSocial();
     if (it.kind === 'mitmach') return RW.Site.openMitmach();
     if (it.kind === 'kiosk') return RW.Site.openMagazin();
     if (it.kind === 'game') return launchGame(it.game);
@@ -410,7 +415,8 @@
   function closeTalk() { const t = G.talk; if (t) { t.n.talking = false; if (t.n.kind !== 'walker') { t.n.ry = t.n.wasRy; t.n.fig.root.rotation.y = t.n.ry; t.n.fig.play(t.n.anim || 'idle'); } } G.talk = null; openPanel(null); }
 
   // ---------------------------------------------------------------- Radio
-  const audio = new Audio(); audio.preload = 'none'; audio.crossOrigin = 'anonymous';
+  // Kein crossOrigin: laut.fm-Streams senden keine CORS-Kopfzeilen – mit crossOrigin bliebe der Ton stumm.
+  const audio = new Audio(); audio.preload = 'none'; audio.setAttribute('playsinline', '');
   G.radio = null;
   function setRadio(slug) {
     G.radio = slug; G.now = null;
@@ -647,6 +653,17 @@
     const posts = (w.d && w.d.posts) || [];
     E.drawBoard(c.wallBoard, posts.slice(0, 5).map(p => ({ a: (p.name || 'Gast') + ': ' + p.text, b: p.kind === 'gruss' && p.to ? '💌 an ' + p.to : p.kind === 'song' && p.track ? '🎧 ' + p.track : '' })), posts.length ? 'Live von der Hörer-Wand auf ricorewi-radio.de – hier mitschreiben!' : 'Noch keine Beiträge – schreib den ersten!');
   }
+  // Club-Wände mit Live-Inhalten des Senders (laut.fm) und – bei Chartradio24 – den Top 10
+  async function fillClub(a, slug) {
+    if (!a.info || !RW.Site) return;
+    const info = await RW.Site.stationInfo(slug); E.drawClubInfo(a, D.station(slug), info);
+    if (a.chartWall) { const top = await RW.Site.chartsTop(slug, 10); E.drawBoard(a.chartWall, top.map(r => ({ n: r.rank, a: r.title, b: r.artist })), top.length ? 'Abstimmen am Bildschirm rechts' : 'Charts gerade nicht erreichbar'); }
+  }
+  function drawCityStatic() {
+    const c = G.areas.city; if (!c || !c.socialBoard) return;
+    E.drawBoard(c.socialBoard, D.SOCIAL.slice(0, 5).map(x => ({ a: x.icon + ' ' + x.name + ' ' + x.who, b: x.note })), 'Hingehen und „Aktion“ – öffnet die Profile');
+    E.drawBoard(c.siteBoard, D.SITES.slice(0, 5).map(x => ({ a: x.icon + ' ' + x.name, b: x.note })), 'Ich bin RicoReWi – kreativ. echt. vielseitig.');
+  }
   async function gotoArea(id) {
     openPanel(null);
     if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
@@ -790,7 +807,7 @@
       if (S.bonusDay !== today()) { S.bonusDay = today(); setTimeout(() => spark(20, 'Tagesbonus – schön, dass du da bist!'), 900); } openPanel(null); setRadio(G.radio); hud(); renderCmd(); save();
       if (S.help) { S.help = false; save(); setTimeout(() => openPanel('pHelp'), 600); }
       ON.start(onlineCtx()); ON.setArea(G.area.id); netChip();
-      refreshBoards(); setInterval(refreshBoards, 60000);
+      refreshBoards(); setInterval(refreshBoards, 60000); drawCityStatic();
       if (G.pendingArea && G.pendingArea !== 'city') { const a = G.pendingArea; G.pendingArea = null; setTimeout(() => gotoArea(a), 300); }
     });
     $('btnTitleAvatar').addEventListener('click', () => { $('btnPlay').click(); setTimeout(openAvatar, 50); });
@@ -805,6 +822,8 @@
     $('mCharts').addEventListener('click', () => RW.Site.openCharts(G.area && G.area.station || ''));
     $('mMitmach').addEventListener('click', () => RW.Site.openMitmach());
     $('mMag').addEventListener('click', () => RW.Site.openMagazin());
+    $('mSocial').addEventListener('click', () => RW.Site.openSocial());
+    $('radioInfo').addEventListener('click', () => RW.Site.openStation(G.area && G.area.station || S.fav));
     $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setMusic').checked = S.music; openPanel('pSettings'); });
     $('mHelp').addEventListener('click', () => openPanel('pHelp'));
     $('mHome').addEventListener('click', () => { openPanel(null); travel({ x: -41.3, z: 14, ry: -Math.PI / 2 }); });
