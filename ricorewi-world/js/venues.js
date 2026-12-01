@@ -43,7 +43,7 @@
       for (const sx of [-1, 1]) {
         for (let i = 0; i < per; i++) { const x = sx * (o.sx0 + i * o.sdx); m4.makeTranslation(x, row.h, row.z); seats.setMatrixAt(k, m4); backs.setMatrixAt(k, m4); k++; list.push({ x, z: row.z, y: row.h, r, shelf: { x: x + o.sdx / 2, y: row.h + 0.72, z: row.z - 0.22 }, busy: false }); }
         for (let i = 0; i <= per; i++) { m4.makeTranslation(sx * (o.sx0 - o.sdx / 2 + i * o.sdx), row.h, row.z); arms.setMatrixAt(ka, m4); cups.setMatrixAt(ka, m4); ka++; }
-        a.colliders.push(E.rect(sx * (o.sx0 + (per - 1) * o.sdx / 2), row.z + 0.1, per * o.sdx, 0.85));
+        { const rc = E.rect(sx * (o.sx0 + (per - 1) * o.sdx / 2), row.z + 0.1, per * o.sdx, 0.85); rc.nocam = true; a.colliders.push(rc); }
       }
       for (const x of [0, -o.halfW + 1.2, o.halfW - 1.2]) a.inter.push({ x, z: row.z, r: 1.1, kind: 'venueSeat', row: r, label: '🍿 Platz nehmen (Reihe ' + (r + 1) + ')' });
     });
@@ -61,8 +61,8 @@
     const p = C.G.player, free = a.seatList.filter(s => s.r === it.row && !s.busy).sort((x1, x2) => Math.abs(x1.x - p.pos.x) - Math.abs(x2.x - p.pos.x))[0];
     if (!free) { C.toast('Reihe ' + (it.row + 1) + ' ist voll – versuch eine andere!'); return; }
     if (a.mySeat) a.mySeat.busy = false; free.busy = true; a.mySeat = free;
-    RW.Life.seat(free.x, free.z + 0.05, Math.PI, free.y + 0.45, a.id === 'kino' ? 'Im Kino' : 'Platz', '🍿', { shelf: free.shelf });
-    C.G.cam.yaw = 0; C.G.cam.pitch = 0.32; C.G.cam.dist = 1.9;   // über die Schulter, über der Rückenlehne
+    RW.Life.seat(free.x, free.z + 0.05, Math.PI, free.y + 0.45, a.id === 'kino' ? 'Im Kino' : 'Platz', '🍿', { shelf: free.shelf, screen: a.scrInfo });
+    C.G.cinemaFree = false; C.G.cam.yaw = 0; C.G.cam.pitch = 0.32; C.G.cam.dist = 1.9;
     C.toast(a.screen3d && a.screen3d.on ? '🍿 Viel Spaß! Snacks kannst du auf die Ablage stellen.' : '🍿 Gemütlich! Am Programm-Terminal startest du einen ' + LIB[a.lib].what + '.');
   }
   function posterTex(title, sub, c1, c2) {
@@ -87,7 +87,7 @@
     // Saal: Leinwand 20 × 11,25, Leuchtrahmen, Akustik-Paneele, LED-Linien, Stadion-Bestuhlung, Sternenhimmel
     const scr = { x: 0, y: 7.4, z: -31.7, w: 20, h: 11.25 };
     const poster = E.canvasTex(1280, 720, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#051a2e'); gr.addColorStop(1, '#1d0b33'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.fillStyle = '#22d3ee'; g.font = E.font(48, 800); g.fillText('RICOREWI KINO · SAAL 1', w / 2, 220); g.fillStyle = '#fff'; g.font = E.font(92, 900); g.fillText('Gleich geht’s los 🍿', w / 2, 360); g.font = E.font(38, 600); g.fillText('Film am Programm-Terminal auswählen', w / 2, 460); g.font = E.font(26, 500); g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('Filme von Netzkino, Moviedome, weloadtv, Dzango und KinoCheck – über YouTube', w / 2, 620); });
-    a.screen3d = S3.create(a, Object.assign({ poster, px: 1280 }, scr));
+    a.screen3d = S3.create(a, Object.assign({ poster, px: 1280 }, scr)); a.scrInfo = scr;
     const metal = new T.MeshStandardMaterial({ color: '#1b1e2a', metalness: 0.8, roughness: 0.3 });
     const fr = E.box(scr.w + 0.6, scr.h + 0.6, 0.3, metal); fr.position.set(0, scr.y, scr.z - 0.2); G.add(fr);
     for (const [w, h, x, y] of [[scr.w + 0.7, 0.08, 0, scr.h / 2 + 0.32], [scr.w + 0.7, 0.08, 0, -scr.h / 2 - 0.32]]) { const s = E.box(w, h, 0.05, glowM('#22d3ee', 2)); s.castShadow = false; s.position.set(0, scr.y + y, scr.z - 0.02); G.add(s); }
@@ -156,7 +156,7 @@
     a.groundAt = (x, z) => Math.abs(x) < 6 && z > -12.45 && z < -7.95 ? 0.5 : 0;
     const scr = { x: 0, y: 4.25, z: -12.75, w: 8.8, h: 4.95 };
     const poster = E.canvasTex(1280, 720, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#2a0a3a'); gr.addColorStop(1, '#0a1a3a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.fillStyle = '#ff3df0'; g.font = E.font(64, 900); g.fillText('MIC DROP KARAOKE', w / 2, 260); g.fillStyle = '#fff'; g.font = E.font(42, 700); g.fillText('Song an der Jukebox auswählen 🎤', w / 2, 380); g.font = E.font(28, 500); g.fillStyle = 'rgba(255,255,255,.75)'; g.fillText('Karaoke-Videos von Sing King und KaraFun – über YouTube', w / 2, 560); });
-    a.screen3d = S3.create(a, Object.assign({ poster, px: 1280 }, scr));
+    a.screen3d = S3.create(a, Object.assign({ poster, px: 1280 }, scr)); a.scrInfo = scr;
     { const f = E.box(scr.w + 0.4, scr.h + 0.4, 0.2, new T.MeshStandardMaterial({ color: '#111', metalness: 0.7 })); f.position.set(0, scr.y, scr.z - 0.12); G.add(f); }
     const micM = new T.MeshStandardMaterial({ color: '#cfd3da', metalness: 0.9, roughness: 0.25 });
     const mic = new T.Group(); mic.position.set(0, 0.5, -9); G.add(mic);
@@ -302,6 +302,7 @@
       return false;
     },
     onEnter(a) { S3.onEnter(a); if (a.vrScreen) visualRadio(a); if (a.lib === 'kino') refreshPosters(a); bar(); },
-    bar
+    bar,
+    cmds() { const x = C.G.act && C.G.act.extra && C.G.act.extra.screen; return x ? [{ icon: '🎥', label: C.G.cinemaFree ? 'Kino-Ansicht (ganze Leinwand)' : 'Kamera frei drehen', run: () => { C.G.cinemaFree = !C.G.cinemaFree; C.renderCmd(); } }] : []; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

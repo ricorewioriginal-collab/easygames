@@ -215,7 +215,7 @@
       for (const sx of [-1, 1]) {
         for (let i = 0; i < perSide; i++) { const x = sx * (SX0 + i * SDX); m4.makeTranslation(x, row.h, row.z); seats.setMatrixAt(k, m4); backs.setMatrixAt(k, m4); k++; seatList.push({ x, z: row.z, y: row.h, r, shelf: { x: x + 0.43, y: row.h + 0.72, z: row.z - 0.2 }, busy: false }); }
         for (let i = 0; i <= perSide; i++) { const x = sx * (SX0 - SDX / 2 + i * SDX); m4.makeTranslation(x, row.h, row.z); arms.setMatrixAt(ka, m4); cups.setMatrixAt(ka, m4); ka++; }
-        a.colliders.push(E.rect(sx * (SX0 + (perSide - 1) * SDX / 2), row.z + 0.1, perSide * SDX, 0.85));
+        { const rc = E.rect(sx * (SX0 + (perSide - 1) * SDX / 2), row.z + 0.1, perSide * SDX, 0.85); rc.nocam = true; a.colliders.push(rc); }
       }
       for (const x of [0, -14.6, 14.6]) a.inter.push({ x, z: row.z, r: 1.1, kind: 'cinemaSeat', row: r, label: '🍿 Platz nehmen (Reihe ' + (r + 1) + ')' });
     });
@@ -383,8 +383,8 @@
         const p = C.G.player, free = A.seatList.filter(s2 => s2.r === it.row && !s2.busy).sort((x1, x2) => Math.abs(x1.x - p.pos.x) - Math.abs(x2.x - p.pos.x))[0];
         if (!free) { C.toast('Reihe ' + (it.row + 1) + ' ist voll – versuch eine andere!'); return true; }
         if (A.mySeat) A.mySeat.busy = false; free.busy = true; A.mySeat = free;
-        RW.Life.seat(free.x, free.z + 0.05, Math.PI, free.y + 0.45, 'Im Kino', '🍿', { shelf: free.shelf });
-        C.G.cam.yaw = 0; C.G.cam.pitch = 0.32; C.G.cam.dist = 1.9;
+        RW.Life.seat(free.x, free.z + 0.05, Math.PI, free.y + 0.45, 'Im Kino', '🍿', { shelf: free.shelf, screen: SCR });
+        C.G.cinemaFree = false;
         C.toast(V.on ? '🍿 Gemütlich! Snacks kannst du auf die Ablage stellen.' : '🍿 Gemütlich! Am Terminal hinter dir oder an der Mediathek startest du einen Film.'); return true; }
       if (it.kind === 'popcorn') { if (C.S.sparks < 2) { C.toast('Das kostet 2 Funken'); return true; } C.S.sparks -= 2; C.hud(); RW.Life && RW.Life.effect({ hunger: 15, fun: 12 }, 'fullbelly'); C.bubble(C.G.player, '🍿 Mmh!', 2.5); C.save(); return true; }
       return false;
