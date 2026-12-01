@@ -307,3 +307,5 @@ ul.rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-
 #confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: conf 2.6s cubic-bezier(.2, .6, .4, 1) forwards; }
 @keyframes conf { to { top: 105vh; transform: translateX(60px) rotate(720deg); opacity: .9; } }
 .tag small { display: block; font-size: 10px; opacity: .85; color: var(--gold); }
+#petBody h3, #pshopBody h3 { margin: 12px 0 6px; font-size: 15px; color: var(--gold); }
+#petBody button[disabled] { opacity: .5; }

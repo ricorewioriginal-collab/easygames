@@ -231,6 +231,7 @@
       C.quest('cook', 1);
     }
     if (i.id === 'snack') C.bubble(G.player, '🥪 Mmh!', 2);
+    if (i.id === 'fillBowl' && RW.PetLife) RW.PetLife.bowl();
     if (i.id === 'sleep') C.toast('☀️ Ausgeschlafen!');
     C.spark(1); C.save();
   }

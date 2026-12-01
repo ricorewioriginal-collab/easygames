@@ -98,7 +98,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Community.init(ctx);
+    RW.Community.init(ctx); RW.PetLife.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -151,7 +151,7 @@
       G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
       await populate(a);
       setRadio(areaStation(a));
-      RW.Community.onEnter(a);
+      RW.Community.onEnter(a); RW.PetLife.onEnter(a);
       $('area').textContent = areaName(a);
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
@@ -212,6 +212,30 @@
   }
 
   // Bewohner eines Bereichs (beim ersten Betreten)
+  // Buch- und Märchenfiguren (RadioFloh!-Club): Menschen als Figuren in Kindergröße, Tiere aus pets.js
+  async function storyGuest(a, f, add) {
+    const gs = Object.assign({ game: null }, f);
+    if (f.anim) {
+      const fig = RW.Pets.story(f.anim); a.group.add(fig.root);
+      const n = { fig, pos: new T.Vector3(f.x, 0, f.z), ry: Math.PI, kind: 'guest', guest: gs, name: f.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n);
+      if (f.fade) { const grin = new T.Mesh(new T.TorusGeometry(0.09, 0.022, 8, 20, Math.PI), new T.MeshBasicMaterial({ color: '#ffffff' })); grin.rotation.z = Math.PI; grin.visible = false; a.group.add(grin); n.grin = grin; }
+      return n;
+    }
+    const n = await add(f.look, { x: f.x, z: f.z, kind: 'guest', guest: gs, name: f.name, anim: 'idle' });
+    if (f.nose) {   // Pinocchio: Holznase am Kopfknochen (in Grundhaltung gebaut, dann an den Knochen gehängt)
+      const hd = n.fig.bones && (n.fig.bones.head || n.fig.bones.Head);
+      if (hd) {
+        const r0 = n.fig.root; r0.position.set(0, 0, 0); r0.rotation.y = 0; r0.updateMatrixWorld(true);
+        const hp = hd.getWorldPosition(new T.Vector3()), nose = new T.Mesh(new T.ConeGeometry(0.022, 0.12, 10), new T.MeshStandardMaterial({ color: '#c88a50', roughness: 0.7 }));
+        nose.geometry.translate(0, 0.06, 0); nose.rotation.x = Math.PI / 2; nose.position.set(hp.x, hp.y + 0.1, hp.z + 0.1); nose.updateMatrix();
+        nose.matrix.premultiply(new T.Matrix4().copy(hd.matrixWorld).invert()); nose.matrix.decompose(nose.position, nose.quaternion, nose.scale); hd.add(nose); n.nose = nose;
+        r0.position.copy(n.pos); r0.rotation.y = n.ry;
+      }
+    }
+    n.fig.root.scale.setScalar(f.kid || 1);
+    if (f.kid) n.kid = { head: n.fig.bones.Head, chest: n.fig.bones.spine_03 };   // Kinderproportionen: größerer Kopf, schmalere Schultern
+    return n;
+  }
   async function populate(a) {
     if (a.populated) { a.npcs.forEach(n => n.fig.root.visible = true); return; }
     a.populated = true;
@@ -253,6 +277,7 @@
       }));
       const tm = D.CLUB_HOST[st.slug]; if (tm) await add(D.TEAM[tm].look, { x: 9.2, z: 8.5, ry: -2.4, kind: 'team', team: tm, anim: 'idle', name: D.TEAM[tm].name });
       a.npcs.forEach(n => { if (n.kind === 'dancer') n.fan = st.slug; });
+      if (st.slug === 'radiofloh') for (const f of D.FLOH) await storyGuest(a, f, add);
     } else if (a.id === 'mall') {
       for (const sf of a.staff) await add(sf.look, { x: sf.x, z: sf.z, ry: sf.ry, kind: 'staff', shop: sf.id, anim: 'idle', name: sf.name, role: sf.role });
       for (const mq of a.mannequins) { const n = await add(mq.look, { x: mq.x, z: mq.z, ry: 0, kind: 'mannequin', anim: 'idle', name: 'Schaufensterpuppe' }); if (n && n.fig.mixer) n.fig.mixer.timeScale = 0; }
@@ -383,6 +408,7 @@
       RW.Life.canWork() ? { icon: '💼', label: 'Schicht beginnen', run: () => RW.Life.shift() } : { icon: '❤️', label: 'Leben', run: () => RW.Life.open() },
       G.area && G.area.id === 'home' ? { icon: '🔨', label: 'Bauen', run: () => RW.Build.start() } : G.area && G.area.visit ? { icon: G.area.liked ? '💖' : '❤️', label: G.area.liked ? 'Gefällt dir (' + (G.area.likes | 0) + ')' : 'Raum liken (' + (G.area.likes | 0) + ')', run: () => RW.Social.like() } : { icon: '🏠', label: 'Räume', run: () => RW.Social.openRooms() },
       ...RW.Community.cmds(),
+      ...[RW.PetLife.cmd()].filter(Boolean),
       { icon: '☰', label: 'Menü', run: () => openPanel('pMenu') }
     ];
   }
@@ -421,6 +447,7 @@
     if (it.kind === 'salon') return openSalon();
     if (it.kind === 'tattoo') return openTattoo();
     if (it.kind === 'bus') return openBus();
+    if (it.kind === 'petshop') return RW.PetLife.openShop();
     if (it.kind === 'dive') return dive();
     if (it.kind === 'cafe' && !it.go) return RW.Life.choice(it.label.replace(/^\S+\s/, ''), '', [{ icon: '☕', label: 'Etwas essen und trinken', run: () => { openPanel(null); act2(Object.assign({}, it, { go: 1 })); } }, { icon: '🚽', label: 'Toilette benutzen', run: () => RW.Life.doInt('toilet') }, { icon: '🧼', label: 'Hände waschen', run: () => RW.Life.doInt('washHands') }]);
     if (it.kind === 'cafe') { RW.Life.effect({ hunger: 35, fun: 8, social: 4, energy: 8 }, 'fullbelly'); bubble(G.player, '☕ Mmh, lecker!', 3); emote('cheer'); if (!S.cafeT || Date.now() - S.cafeT > 3600000) { S.cafeT = Date.now(); spark(2, 'Kaffee im Café Funkwelle'); } return; }
@@ -679,6 +706,7 @@
     }
     if (n.kind === 'guest') {
       const gs = n.guest;
+      if (!gs.game) return gs.lines.slice();
       return gs.lines.slice(0, -1).concat([{ t: gs.lines[gs.lines.length - 1], btns: [{ label: '🎮 ' + gs.game.title + ' spielen', primary: true, run: () => launchGame(gs.game) }] }]);
     }
     if (n.fan) return fanLines(n, n.fan);
@@ -696,7 +724,7 @@
   }
   function showTalk() {
     const t = G.talk, l = t.lines[t.i], obj = typeof l === 'string' ? { t: l } : l;
-    $('talkName').textContent = t.n.name + (t.n.team ? ' · ' + D.TEAM[t.n.team].badge : t.n.kind === 'journalist' ? ' · Presse' : t.n.kind === 'guest' ? ' · Gast aus „' + t.n.guest.game.title + '“' : t.n.fan ? ' · Fan von ' + D.station(t.n.fan).name : '');
+    $('talkName').textContent = t.n.name + (t.n.team ? ' · ' + D.TEAM[t.n.team].badge : t.n.kind === 'journalist' ? ' · Presse' : t.n.kind === 'guest' ? (t.n.guest.from ? ' · aus „' + t.n.guest.from + '“' : ' · Gast aus „' + t.n.guest.game.title + '“') : t.n.fan ? ' · Fan von ' + D.station(t.n.fan).name : '');
     $('talkText').textContent = obj.t;
     const lb = RW.Life.talkBtn(t.n), btns = (obj.btns || []).concat(lb && !(obj.btns || []).length ? [lb] : []), last = t.i >= t.lines.length - 1;
     $('talkBtns').innerHTML = btns.map((b, k) => `<button type="button" data-tb="${k}"${b.primary ? ' class="primary"' : ''}>${esc(b.label)}</button>`).join('') + (btns.length && t.n.kind === 'journalist' && !last ? '' : `<button type="button" id="talkNext"${btns.length ? '' : ' class="primary"'}>${last ? 'Tschüss 👋' : 'Weiter ▶'}</button>`);
@@ -1100,6 +1128,9 @@
         if (G.t - n.goT > 40) { n.nextT = G.t + 120; n.goT = 0; }
       } else { n.goT = 0; walkTo(n, n.home.x, n.home.z, dt, 1.4); }
     } else if (n.kind === 'guest') {
+      if (n.nose) { const w = n.talking ? 2.4 : 1; n.nose.scale.y += (w - n.nose.scale.y) * Math.min(1, dt * 2); }
+      if (n.grin) { const ph = (G.t + n.pos.x) % 12, gone = ph > 8.5; n.fig.root.visible = !gone; n.grin.visible = gone; if (gone) { n.grin.position.set(n.pos.x, 0.62, n.pos.z + 0.12); n.grin.rotation.y = n.ry; } }
+      if (n.guest.stay) { if (dist < 7) n.ry = Math.atan2(p.x - n.pos.x, p.z - n.pos.z); n.fig.root.rotation.y = n.ry; n.fig.play(dist < 7 && Math.sin(G.t * 0.7) > 0.3 ? 'yes' : 'idle'); return; }
       if (!n.tgt || walkTo(n, n.tgt.x, n.tgt.z, dt, 1.1)) { if (!n.waitT || G.t > n.waitT) { if (n.tgt) n.waitT = G.t + 3 + Math.random() * 4; const g = n.guest; n.tgt = { x: g.x + (Math.random() - 0.5) * 8, z: g.z + (Math.random() - 0.5) * 6 }; } }
       if (n.waitT && G.t < n.waitT && dist < 6) { n.ry = Math.atan2(p.x - n.pos.x, p.z - n.pos.z); if (!n.hiT || G.t > n.hiT) { n.hiT = G.t + 20; bubble(n, n.guest.hi ? n.guest.hi[(Math.random() * n.guest.hi.length) | 0] : 'Hallo! 👋', 3); n.fig.play('yes', { once: true }); } }
       if (n.pet) { const pp = n.pet.root.position, bx = n.pos.x + Math.sin(n.ry + 2.2) * 1.2, bz = n.pos.z + Math.cos(n.ry + 2.2) * 1.2, dx = bx - pp.x, dz = bz - pp.z, dd = Math.hypot(dx, dz);
@@ -1128,7 +1159,7 @@
       else if (n.kind === 'swimmer' && !n.talking) { n.pos.x += n.dir * dt * 1.1; if (n.pos.x > 10.5 || n.pos.x < -10.5) n.dir *= -1; n.ry = n.dir > 0 ? Math.PI / 2 : -Math.PI / 2; n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry; }
       // Figuren weit weg seltener animieren (spart Leistung)
       const far = n.pos.distanceToSquared(G.player.pos) > 900;
-      n.skip = (n.skip || 0) + dt; if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; }
+      n.skip = (n.skip || 0) + dt; if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
     }
   }
 
@@ -1139,7 +1170,7 @@
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt;
     if (!G.area || !G.player) return;
     readPad(dt);
-    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
+    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
     updateCamera(dt);
@@ -1189,6 +1220,7 @@
     $('mLife').addEventListener('click', () => RW.Life.open());
     $('mRooms').addEventListener('click', () => RW.Social.openRooms());
     $('mCrew').addEventListener('click', () => RW.Community.openCrew());
+    $('mPet').addEventListener('click', () => RW.PetLife.open());
     $('mMail').addEventListener('click', () => RW.Social.openMail());
     $('mProfile').addEventListener('click', () => RW.Social.openProfile());
     $('mHome').addEventListener('click', () => { openPanel(null); travel({ x: -41.3, z: 14, ry: -Math.PI / 2 }); });

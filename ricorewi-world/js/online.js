@@ -95,7 +95,7 @@
     }
     for (const k in O.remotes) if (!seen.has(k)) drop(k);
   }
-  function drop(id) { const r = O.remotes[id]; if (!r) return; if (r.fig) r.fig.dispose(); if (r.label) r.label.remove(); if (ctx && ctx.onDrop) ctx.onDrop(r); delete O.remotes[id]; O.need.delete(id); }
+  function drop(id) { const r = O.remotes[id]; if (!r) return; if (r.fig) r.fig.dispose(); if (r.pet) r.pet.fig.dispose(); if (r.label) r.label.remove(); if (ctx && ctx.onDrop) ctx.onDrop(r); delete O.remotes[id]; O.need.delete(id); }
 
   /** Je Bild: Figuren laden, Position aus dem Puffer, Namen. */
   O.update = function (dt, area, place) {
@@ -120,6 +120,7 @@
       const hide = O.muted.has(id);
       if (r.fig.root.parent !== area.group) area.group.add(r.fig.root);
       r.fig.root.visible = !hide; r.fig.root.position.copy(r.pos); r.fig.root.rotation.y = r.ry; r.fig.update(dt);
+      if (RW.PetLife) RW.PetLife.remote(r, dt);
       if (RW.Life) { r.pose = r.anim === 'sit' ? 'sit' : r.anim === 'down' ? 'lie' : null; r.poseY = r.pos.y; RW.Life.pose(r); }   // sitzen/liegen auf Möbeln
       if (!r.label) { r.label = document.createElement('div'); r.label.className = 'tag'; document.getElementById('labels').appendChild(r.label); }
       const tg = ctx && ctx.tag ? ctx.tag(r) : ''; if (r.label.dataset.t !== r.name + tg) { r.label.dataset.t = r.name + tg; r.label.innerHTML = ''; r.label.append(r.name); if (tg) { const c = document.createElement('small'); c.textContent = tg; r.label.append(c); } } r.label.hidden = hide; if (!hide) place(r.label, r.fig.root, 2.1);

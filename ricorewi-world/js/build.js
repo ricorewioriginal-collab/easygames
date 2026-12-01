@@ -17,7 +17,7 @@
     { id: 'grassf', name: 'Kunstrasen', c: '#5f8f4e', p: 'carpet' }, { id: '', name: 'Boden entfernen', c: '#5f8f4e', p: 'none' }
   ];
   const WALLC = ['#f2ece2', '#ffffff', '#d8cfc2', '#e7d3b0', '#c9d8c5', '#bcd4e6', '#e8c5c8', '#d9c2e6', '#ffe39a', '#f6a6c4', '#9fe3ef', '#2a2d38', '#7a5a42', '#5a6b8a'];
-  const CATS = [['inv', '🎁 Inventar'], ['living', '🛋️ Wohnen'], ['sleep', '🛏️ Schlafen'], ['kitchen', '🍳 Küche'], ['appliance', '🔌 Geräte'], ['bath', '🛁 Bad'], ['hobby', '🎸 Hobby'], ['office', '💻 Büro'], ['fitness', '💪 Fitness'], ['light', '💡 Licht'], ['deco', '🖼️ Deko'], ['garden', '🌳 Garten'], ['kids', '🧸 Spielen'], ['pet', '🐠 Aquarium'], ['door', '🚪 Türen'], ['window', '🪟 Fenster'], ['floor', '🟫 Böden'], ['paint', '🎨 Wandfarbe']];
+  const CATS = [['inv', '🎁 Inventar'], ['living', '🛋️ Wohnen'], ['sleep', '🛏️ Schlafen'], ['kitchen', '🍳 Küche'], ['appliance', '🔌 Geräte'], ['bath', '🛁 Bad'], ['hobby', '🎸 Hobby'], ['office', '💻 Büro'], ['fitness', '💪 Fitness'], ['light', '💡 Licht'], ['deco', '🖼️ Deko'], ['garden', '🌳 Garten'], ['kids', '🧸 Spielen'], ['pet', '🐾 Tiere'], ['door', '🚪 Türen'], ['window', '🪟 Fenster'], ['floor', '🟫 Böden'], ['paint', '🎨 Wandfarbe']];
   const OLD_FURN = { 'f-sofa': 'sofa-fjordruhe', 'f-arm': 'sessel-ohrenkuss', 'f-table': 'couchtisch-eichenrund', 'f-side': 'nachttisch-nachtwache', 'f-plant1': 'pflanze-gummibaum-gustav', 'f-plant2': 'pflanze-monstera-mia', 'f-lamp': 'stehlampe-bogenlicht', 'f-chair': 'stuhl-muschel', 'f-cabinet': 'sideboard-kiefernlinie', 'f-radio': 'stereo-vinylglueck', 'f-poster': 'bild-abendrot' };
 
   let C, A = null, B = null, catTab = 'living';
