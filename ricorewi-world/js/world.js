@@ -373,6 +373,7 @@
     [[0, 8], [8, 9], [8, 10], [9, 14], [10, 15], [9, 20], [10, 19], [4, 11], [11, 12], [11, 13], [12, 14], [13, 15], [12, 22], [13, 21], [14, 16], [14, 6], [15, 2], [15, 17], [15, 18]].forEach(e => link(e[0], e[1]));
     a.npcCount = [4, 8, 12][E.q];
     a.station = null;
+    buildKinoOut(a); buildKaraokeOut(a);   // zuletzt: räumt den Bauplatz von Laternen/Bäumen frei
     return a;
   };
   function fitUV(mesh, w, h) {   // Fassadentextur im Maßstab ~ 10 m je Kachel
@@ -616,6 +617,36 @@
       a.updates.push((dt, t) => { f.rotation.y = Math.PI / 2 + Math.sin(t * 2 + i) * 0.15; }); });
   }
   E.interior = (id, w, d, h, o) => interior(id, w, d, h, o);
+  /** Bauplatz frei räumen: Laternen, Bäume, Bänke usw. innerhalb der Grundfläche (+Rand) entfernen */
+  function clearLot(a, x, z, w, d) {
+    const x0 = x - w / 2 - 1.5, x1 = x + w / 2 + 1.5, z0 = z - d / 2 - 1.5, z1 = z + d / 2 + 1.5;
+    a.colliders = a.colliders.filter(c => !(c.x0 >= x0 && c.x1 <= x1 && c.z0 >= z0 && c.z1 <= z1));
+    for (const o of a.group.children.slice()) { const p = o.position; if (p.x > x0 && p.x < x1 && p.z > z0 && p.z < z1 && !o.isLight) a.group.remove(o); }
+    a.inter = a.inter.filter(i => !(i.x > x0 && i.x < x1 && i.z > z0 && i.z < z1));
+  }
+  // RicoReWi Kino (außen): moderne Glasfassade, LED-Band, Programm-Anzeige, Plakate
+  function buildKinoOut(a) {
+    const x = 54, z = 30, w = 22, d = 14, h = 12, G = a.group; clearLot(a, x, z, w, d);
+    const m = new T.MeshStandardMaterial({ color: '#141c2c', metalness: 0.7, roughness: 0.2, envMapIntensity: 1.6 });
+    buildPlace(a, { x, z, w, d, h, face: 'w', mat: m, sign: 'RicoReWi Kino', color: '#22d3ee', door: 'kino', label: 'RicoReWi Kino betreten (Filme auf der großen Leinwand)' });
+    const cy = new T.MeshBasicMaterial({ color: new T.Color('#22d3ee').multiplyScalar(2.2), toneMapped: false });
+    for (const y of [h - 0.6, 6.2]) { const b = box(0.14, 0.12, d + 0.2, cy); b.castShadow = false; b.position.set(x - w / 2 - 0.05, y, z); G.add(b); }
+    const mq = E.canvasTex(512, 220, (g, cw, ch) => { g.fillStyle = '#050810'; g.fillRect(0, 0, cw, ch); g.textAlign = 'center'; g.fillStyle = '#22d3ee'; g.font = E.font(30, 800); g.fillText('HEUTE IM KINO', cw / 2, 44); g.fillStyle = '#fff'; g.font = E.font(30, 900); g.fillText('Programm wird geladen …', cw / 2, 120); });
+    const mqM = new T.Mesh(new T.PlaneGeometry(7, 3), new T.MeshBasicMaterial({ map: mq, toneMapped: false, color: new T.Color(1.3, 1.3, 1.3) })); mqM.position.set(x - w / 2 - 0.1, 8.4, z); mqM.rotation.y = -Math.PI / 2; G.add(mqM);
+    a.kinoMarquee = mq; if (RW.Venues) setTimeout(() => RW.Venues.marquee(mq), 3000);
+    const tall = E.neonSign('KINO', '#22d3ee', null, 4, 1.4); tall.position.set(x - w / 2 - 0.2, 10.6, z - 5); tall.rotation.y = -Math.PI / 2; G.add(tall);
+    ['#ff3df0', '#ffd45a', '#a46cff', '#22d3ee'].forEach((c, i) => { const p = new T.Mesh(new T.PlaneGeometry(1.6, 2.4), new T.MeshBasicMaterial({ map: E.canvasTex(128, 192, (g) => { const gr = g.createLinearGradient(0, 0, 128, 192); gr.addColorStop(0, c); gr.addColorStop(1, '#0a0d18'); g.fillStyle = gr; g.fillRect(0, 0, 128, 192); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = E.font(18, 900); g.fillText(['ACTION', 'KOMÖDIE', 'HORROR', 'FAMILIE'][i], 64, 110); }), toneMapped: false }));
+      p.position.set(x - w / 2 - 0.08, 2.2, z + (i < 2 ? -5.5 + i * 2 : 3.5 + (i - 2) * 2)); p.rotation.y = -Math.PI / 2; G.add(p); });
+  }
+  // Karaoke-Bar „Mic Drop“ (außen)
+  function buildKaraokeOut(a) {
+    const x = -54, z = -34, w = 18, d = 12, h = 9, G = a.group; clearLot(a, x, z, w, d);
+    const m = new T.MeshStandardMaterial({ color: '#2a0f3a', metalness: 0.4, roughness: 0.35, envMapIntensity: 1.2 });
+    buildPlace(a, { x, z, w, d, h, face: 'e', mat: m, sign: 'Karaoke Mic Drop', color: '#ff3df0', door: 'karaoke', label: 'Karaoke-Bar „Mic Drop“ betreten (Karaoke & Portal zu SHOW ME YOUR VOICE)' });
+    const mc = E.neonSign('🎤 KARAOKE', '#ffd45a', null, 6, 1.3); mc.position.set(x + w / 2 + 0.15, 7.2, z); mc.rotation.y = Math.PI / 2; G.add(mc);
+    const pk = new T.MeshBasicMaterial({ color: new T.Color('#ff3df0').multiplyScalar(2.2), toneMapped: false });
+    for (const y of [h - 0.5, 5.4]) { const b = box(0.14, 0.12, d + 0.2, pk); b.castShadow = false; b.position.set(x + w / 2 + 0.05, y, z); G.add(b); }
+  }
 
   function buildPlace(a, o) {
     const G = a.group, b = box(o.w, o.h, o.d, o.mat); b.position.set(o.x, o.h / 2, o.z); fitUV(b, Math.max(o.w, o.d), o.h); G.add(b);
@@ -739,6 +770,8 @@
     // Jetzt-läuft-Bildschirm und Wunsch-Terminal
     const scr = E.canvasTex(1024, 512, () => {}), screen = new T.Mesh(new T.PlaneGeometry(6, 3), new T.MeshBasicMaterial({ map: scr, toneMapped: false }));
     screen.position.set(12.9, 4.6, 2.5); screen.rotation.y = -Math.PI / 2; G.add(screen); a.screen = scr;
+    // Visual Radio des Senders auf der Leinwand (echte Seite von ricorewi-radio.de, Ton kommt weiter vom Spiel-Radio)
+    if (RW.Screen3D) { screen.visible = false; a.vrScreen = RW.Screen3D.create(a, { x: 12.88, y: 4.4, z: 2.5, w: 7.6, h: 4.275, ry: -Math.PI / 2, poster: scr, px: 1280 }); const vf = box(0.15, 4.6, 7.9, new T.MeshStandardMaterial({ color: '#111', metalness: 0.7 })); vf.position.set(12.95, 4.4, 2.5); G.add(vf); }
     const term = new T.Group(); term.position.set(8, 0, 10.5); G.add(term);
     const tb = box(0.9, 1.3, 0.6, new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.6, roughness: 0.3 })); tb.position.y = 0.65; term.add(tb);
     const ts = E.canvasTex(256, 192, (g, w, h) => { g.fillStyle = st.color; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = E.font(40); g.textAlign = 'center'; g.fillText('💖 Wunsch', w / 2, 80); g.font = E.font(26, 600); g.fillText('Song wünschen', w / 2, 140); });
