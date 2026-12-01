@@ -446,7 +446,7 @@
     init(ctx) { C = ctx; $('catList').addEventListener('click', onCat); $('catTabs').addEventListener('click', onCat); },
     async visit(id) {
       const j = await RW.Online.room(id); if (j.status !== 'ok') { C.toast('🔒 ' + (j.message || 'Raum nicht erreichbar')); return null; }
-      const a = await buildLot({ id: 'room:' + id, lot: j.lot, owner: j.owner, title: j.title }); a.likes = j.likes; a.liked = j.liked; a.station = a.hasRadio && j.fav ? j.fav : null; a.quiet = !a.station; return a;
+      const a = await buildLot({ id: 'room:' + id, lot: j.lot, owner: j.owner, title: j.title }); a.likes = j.likes; a.liked = j.liked; a.party = j.party; a.gb = j.gb || []; a.station = a.hasRadio && j.fav ? j.fav : null; a.quiet = !a.station; return a;
     },
     buildLot, start, exit, update, apply, cancel, rotate, undo, cmds, pointer, key, give,
     get active() { return !!B; }, get area() { return A; }

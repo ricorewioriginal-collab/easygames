@@ -46,7 +46,7 @@
         <label class="fld">Name deines Raums<input id="roomTitle" maxlength="40" value="${esc(s.room.title)}" placeholder="${esc((s.name || 'Mein') + 's Raum')}"></label>
         <div class="tabs" id="roomOpen">${[['all', '🌍 Für alle offen'], ['friends', '⭐ Nur Freunde'], ['closed', '🔒 Privat']].map(([k, n]) => `<button type="button" data-open="${k}"${s.room.open === k ? ' class="on"' : ''}>${n}</button>`).join('')}</div>
         <p>❤️ ${s.roomLikes | 0} Likes · Stufe ${level()}</p>
-        <div class="actions"><button type="button" class="primary" id="roomSaveBtn">💾 Speichern</button><button type="button" id="roomGoHome">🏠 Zu meinem Raum</button></div>`;
+        <div class="actions"><button type="button" class="primary" id="roomSaveBtn">💾 Speichern</button><button type="button" id="roomGoHome">🏠 Zu meinem Raum</button></div>` + RW.Community.partyHtml();
       C.openPanel('pRooms'); return;
     }
     body.innerHTML = '<p class="hint">Lade Räume …</p>'; C.openPanel('pRooms');
@@ -54,11 +54,12 @@
     if (j.status !== 'ok') { body.innerHTML = '<p class="hint">' + esc(j.message || 'Gerade nicht erreichbar.') + '</p>'; return; }
     let list = j.rooms.filter(r => !r.mine && !blocked(r.id));
     if (roomTab === 'friends') list = list.filter(r => friends()[r.id]);
-    if (roomTab === 'party') list = list.filter(r => r.visitors > 0);
-    body.innerHTML = list.length ? '<div class="list rooms">' + list.map(r => `<button type="button" data-room="${r.id}"><b>${r.open === 'friends' ? '⭐ ' : ''}${esc(r.title)}</b><small>von ${esc(r.owner)}${r.home ? ' · 🏠 ist da' : ''}</small><span>👥 ${r.visitors} · ❤️ ${r.likes}</span></button>`).join('') + '</div>'
+    if (roomTab === 'party') list = list.filter(r => r.visitors > 0 || r.party);
+    body.innerHTML = list.length ? '<div class="list rooms">' + list.map(r => `<button type="button" data-room="${r.id}"><b>${r.party ? '🎉 ' + esc(r.party) + ' · ' : ''}${r.open === 'friends' ? '⭐ ' : ''}${esc(r.title)}</b><small>von ${esc(r.owner)}${r.home ? ' · 🏠 ist da' : ''}${r.party ? ' · Party noch ' + Math.max(1, Math.round((r.until - Date.now()) / 60000)) + ' Min.' : ''}</small><span>👥 ${r.visitors} · ❤️ ${r.likes}</span></button>`).join('') + '</div>'
       : `<p class="hint">${roomTab === 'friends' ? 'Deine Freunde haben noch keine offenen Räume.' : roomTab === 'party' ? 'Gerade ist in keinem Raum etwas los – lade Leute in deinen ein!' : 'Noch keine Räume – öffne deinen eigenen!'}</p>`;
   }
   function onRooms(e) {
+    if (RW.Community.onRoomsExtra(e)) return;
     const t = e.target.closest('[data-rt]'); if (t) return openRooms(t.dataset.rt);
     const r = e.target.closest('[data-room]'); if (r) { C.openPanel(null); return visit(r.dataset.room); }
     const o = e.target.closest('[data-open]'); if (o) { S().room.open = o.dataset.open; $('roomOpen').querySelectorAll('button').forEach(b => b.classList.toggle('on', b === o)); return; }
@@ -87,7 +88,8 @@
     $('profTitle').textContent = mine ? '👤 Mein Profil' : '👤 ' + (name || 'Profil');
     if (mine) {
       const s = S();
-      body.innerHTML = `<p><b>${esc(s.name || 'Gast')}</b> · Stufe ${level()} · ${RW.Life ? RW.Life.emoIcon() : ''}</p>
+      const ct = s.look.crew ? RW.Community.crewTag(s.look.crew) : '';
+      body.innerHTML = `<p><b>${esc(s.name || 'Gast')}</b> · Stufe ${level()} · ${RW.Life ? RW.Life.emoIcon() : ''}${ct ? '<br>🏴 ' + esc(ct) : ''}</p><p class="hint">${esc(RW.Community.nextGift())}</p>
         <label class="fld">Über mich (max. 140 Zeichen, keine Links oder Kontaktdaten)<textarea id="profBio" maxlength="140" rows="3">${esc(s.bio || '')}</textarea></label>
         <p class="hint">⭐ ${Object.keys(friends()).length} Freunde · ❤️ ${s.roomLikes | 0} Likes für deinen Raum</p>
         <div class="actions"><button type="button" class="primary" id="profSave">💾 Speichern</button><button type="button" id="profRoom">🏠 Raum-Einstellungen</button></div>`;
@@ -98,7 +100,8 @@
     if (j.status !== 'ok') { body.innerHTML = '<p class="hint">' + esc(j.message || 'Nicht erreichbar.') + '</p>'; return; }
     const p = j.profile || {}, fr = friends()[id], st = p.fav && C.D.station(p.fav);
     cur.name = p.n || name;
-    body.innerHTML = `<p class="pf"><span class="pemo">${esc(p.emo || '🙂')}</span><b>${esc(cur.name)}</b> · Stufe ${p.lvl || 1}${fr ? ' · ⭐ Freund' : ''}<br><small>${j.online ? '🟢 online' + (j.where ? ' · ' + esc(C.areaLabel(j.where)) : '') : '⚪ offline'}</small></p>
+    const ctag = p.l && p.l.crew ? RW.Community.crewTag(p.l.crew) : '';
+    body.innerHTML = `<p class="pf"><span class="pemo">${esc(p.emo || '🙂')}</span><b>${esc(cur.name)}</b> · Stufe ${p.lvl || 1}${fr ? ' · ⭐ Freund' : ''}${ctag ? ' · 🏴 ' + esc(ctag) : ''}<br><small>${j.online ? '🟢 online' + (j.where ? ' · ' + esc(C.areaLabel(j.where)) : '') : '⚪ offline'}</small></p>
       ${p.bio ? `<p class="bio">„${esc(p.bio)}“</p>` : ''}
       ${p.job ? `<p>💼 ${esc(p.job)}</p>` : ''}${st ? `<p>📻 Lieblingssender: ${esc(st.name)}</p>` : ''}
       ${p.top && p.top.length ? '<p>' + p.top.map(t => esc(t[0] + ' ' + t[1] + ' ' + t[2])).join(' · ') + '</p>' : ''}
@@ -150,6 +153,7 @@
     const s = S();
     for (const x of items) {
       if (blocked(x.f)) continue;
+      if (RW.Community.onBox(x)) continue;
       if (x.k === 'pm') { const t = thread(x.f, x.n); t.msgs.push([0, x.v, x.t]); t.msgs = t.msgs.slice(-60); t.unread = (t.unread | 0) + 1; C.toast('✉️ ' + x.n + ': ' + x.v.slice(0, 60), 4000); }
       else if (x.k === 'fr') { if (!friends()[x.f] && !s.reqs.some(r => r.f === x.f)) s.reqs.push({ f: x.f, n: x.n, k: 'fr', t: x.t }); C.toast('⭐ ' + x.n + ' möchte mit dir befreundet sein', 4000); }
       else if (x.k === 'fa') { friends()[x.f] = x.n; C.toast('⭐ ' + x.n + ' ist jetzt dein Freund!', 4000); publish(); C.quest('social', 1); }

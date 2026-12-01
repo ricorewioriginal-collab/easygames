@@ -292,3 +292,18 @@ ul.rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-
 .pm.me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: rgba(255, 61, 139, .28); }
 .pm small { display: block; font-size: 11px; opacity: .6; margin-top: 2px; }
 .thbar { display: flex; gap: 6px; margin-top: 8px; } .thbar input { flex: 1; min-width: 0; }
+
+/* Gemeinschaft: Gästebuch, Crew, Bonus, Party */
+.gb { padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .06); margin: 6px 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.gb small { opacity: .6; font-size: 11px; } .gb small button { padding: 2px 6px; margin-left: 6px; font-size: 12px; }
+#gbList, #crewWall { max-height: 42vh; overflow-y: auto; }
+#crewBody h3 { margin: 12px 0 6px; font-size: 15px; } #crewBody h3 small { font-weight: 500; opacity: .7; color: inherit; }
+.chip.party { color: #fff; background: linear-gradient(90deg, #ff3d8b, #a46cff); cursor: pointer; animation: mailPulse 1.2s ease-in-out infinite; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.day { text-align: center; padding: 8px 2px; border-radius: 12px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 13px; }
+.day small { display: block; opacity: .7; } .day b { display: block; font-size: 18px; color: var(--gold); } .day i { display: block; font-style: normal; }
+.day.got { opacity: .5; } .day.now { background: rgba(255, 212, 90, .18); border-color: var(--gold); transform: scale(1.06); }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+#confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: conf 2.6s cubic-bezier(.2, .6, .4, 1) forwards; }
+@keyframes conf { to { top: 105vh; transform: translateX(60px) rotate(720deg); opacity: .9; } }
+.tag small { display: block; font-size: 10px; opacity: .85; color: var(--gold); }

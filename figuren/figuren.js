@@ -73,12 +73,15 @@
     function bodyMat(src, I, L) {
       const m = src.clone(), u = m.userData.u = {
         uD: { value: I.D }, uH: { value: I.H }, uSkin: { value: new T.Vector3(1, 1, 1) }, uSkinC: { value: new T.Color() }, uTop: { value: hex(L.top) }, uBot: { value: hex(L.bottom) },
-        uShoe: { value: hex(L.shoes) }, uBeard: { value: hex(L.beard || '#2a1a12') }, uSt: { value: new T.Vector4() }, uRefL: { value: 0.5 }, uHeadZ: { value: I.head.max.z }
+        uShoe: { value: hex(L.shoes) }, uBeard: { value: hex(L.beard || '#2a1a12') }, uSt: { value: new T.Vector4() }, uRefL: { value: 0.5 }, uHeadZ: { value: I.head.max.z },
+        uPat: { value: new T.Vector2() }, uTop2: { value: new T.Color() }, uBot2: { value: new T.Color() }
       };
       m.onBeforeCompile = sh => {
         Object.assign(sh.uniforms, u);
         sh.vertexShader = 'uniform mat4 uD; varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = (uD * vec4(transformed, 1.0)).xyz;');
-        sh.fragmentShader = 'uniform float uH, uRefL, uHeadZ; uniform vec3 uSkin, uSkinC, uTop, uBot, uShoe, uBeard; uniform vec4 uSt; varying vec3 vRest; float clothM;\n' +
+        sh.fragmentShader = 'uniform float uH, uRefL, uHeadZ; uniform vec3 uSkin, uSkinC, uTop, uBot, uShoe, uBeard, uTop2, uBot2; uniform vec4 uSt; uniform vec2 uPat; varying vec3 vRest; float clothM;\n' +
+          // Stoffmuster (L.topPat / L.botPat): 1 Ringel, 2 Längsstreifen, 3 Punkte, 4 Karo, 5 Diagonal, 6 Tarnmuster, 7 Wellen, 8 Sterne
+          'float figPat(float id, vec3 p) { if (id < 0.5) return 0.0; if (id < 1.5) return step(0.5, fract(p.y * 30.0)); if (id < 2.5) return step(0.62, fract(p.x * 34.0)); if (id < 3.5) { vec2 q = fract(vec2(p.x + p.z, p.y) * 24.0) - 0.5; return step(length(q), 0.2); } if (id < 4.5) return abs(step(0.5, fract(p.x * 13.0)) - step(0.5, fract(p.y * 13.0))); if (id < 5.5) return step(0.5, fract((p.x + p.y + p.z) * 20.0)); if (id < 6.5) { float n = sin(p.x * 41.0 + sin(p.y * 23.0) * 2.0) + sin(p.y * 37.0 + sin(p.x * 29.0) * 2.0) + sin((p.x + p.y + p.z) * 31.0); return step(0.55, n); } if (id < 7.5) return step(0.55, fract(p.y * 22.0 + sin((p.x + p.z) * 55.0) * 0.35)); vec2 c = fract(vec2(p.x + p.z, p.y) * 9.0) - 0.5; float a = atan(c.y, c.x), r = length(c); return step(r, 0.16 + 0.07 * cos(a * 5.0)); }\n' +
           sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
   {
     float h = vRest.y / uH, ax = abs(vRest.x), lum = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
@@ -100,8 +103,8 @@
     float top = uSt.x > 0.5 ? max(torso, sleeve) : 0.0;
     float shoe = 1.0 - smoothstep(0.058 - e, 0.058 + e, h), sole = 1.0 - smoothstep(0.012, 0.016, h);
     float sock = uSt.y < 1.5 ? smoothstep(0.058, 0.062, h) * (1.0 - smoothstep(0.088, 0.092, h)) * uSt.z : 0.0;
-    col = mix(col, uBot * mix(1.0, sh, 0.45), bot);
-    col = mix(col, uTop * mix(1.0, sh, 0.45), top * (1.0 - bot));
+    col = mix(col, mix(uBot, uBot2, figPat(uPat.y, vRest)) * mix(1.0, sh, 0.45), bot);
+    col = mix(col, mix(uTop, uTop2, figPat(uPat.x, vRest)) * mix(1.0, sh, 0.45), top * (1.0 - bot));
     col = mix(col, vec3(0.92), sock);
     col = mix(col, uShoe * mix(1.0, sh, 0.3), shoe); col = mix(col, vec3(0.95), sole * shoe);
     // Bart: unteres Gesicht vorne
@@ -121,6 +124,7 @@
       u.uRefL.value = I.ref.r * 0.3 + I.ref.g * 0.59 + I.ref.b * 0.11; u.uSkinC.value.copy(s);
       u.uTop.value.copy(lin(L.top || '#5b6cff')); u.uBot.value.copy(lin(L.bottom || '#2c3554'));
       u.uShoe.value.copy(lin(L.shoes || '#f4f4f8')); u.uBeard.value.copy(lin(L.beard || '#2a1a12'));
+      u.uPat.value.set(L.topPat | 0, L.botPat | 0); u.uTop2.value.copy(lin(L.top2 || '#ffffff')); u.uBot2.value.copy(lin(L.bot2 || '#ffffff'));
       u.uSt.value.set(STYLE[L.topStyle || 'tee'] || 0, STYLE[L.bottomStyle || 'shorts'] || 0, L.socks === false ? 0 : 1, L.beard ? 1 : 0);
     }
 
@@ -189,6 +193,14 @@
           add(new T.TorusGeometry(rx * 1.12, 0.02, 8, 30, Math.PI), m, 0, -ry * 0.05, -rz * 0.05).scale.set(1, (ry * 1.3) / (rx * 1.12), 1.15);   // Bügel über die Frisur
           for (const sx of [-1, 1]) { add(new T.CylinderGeometry(0.048, 0.048, 0.035, 18), m, sx * rx * 1.1, -ry * 0.05, -rz * 0.05, [0, 0, Math.PI / 2]); add(new T.CylinderGeometry(0.038, 0.038, 0.02, 16), pad, sx * rx * 1.02, -ry * 0.05, -rz * 0.05, [0, 0, Math.PI / 2]); }
         }
+        else if (h.type === 'party') { add(new T.ConeGeometry(rx * 0.55, 0.24, 18), m, rx * 0.15, ry * 1.25, 0, [0, 0, -0.18]); add(new T.SphereGeometry(0.03, 10, 8), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), rx * 0.15 + 0.04, ry * 1.25 + 0.12, 0); }
+        else if (h.type === 'cowboy') { add(new T.CylinderGeometry(rx * 0.78, rx * 0.9, 0.13, 18), m, 0, ry * 1.05, 0); const b = add(new T.CylinderGeometry(rx * 1.7, rx * 1.7, 0.014, 26), m, 0, ry * 0.8, 0); b.scale.set(1, 1, 0.85); add(new T.TorusGeometry(rx * 0.86, 0.012, 6, 22), new T.MeshStandardMaterial({ color: 0x2a1a10 }), 0, ry * 0.86, 0, [Math.PI / 2, 0, 0]); }
+        else if (h.type === 'bunny') { for (const sx of [-1, 1]) { const e = add(new T.SphereGeometry(0.035, 12, 10), m, sx * rx * 0.42, ry * 1.4, -rz * 0.1, [0, 0, sx * -0.18]); e.scale.set(0.8, 3.2, 0.5); const i = add(new T.SphereGeometry(0.02, 10, 8), new T.MeshStandardMaterial({ color: 0xffb6c8 }), sx * rx * 0.42, ry * 1.4, -rz * 0.1 + 0.014, [0, 0, sx * -0.18]); i.scale.set(0.8, 3.2, 0.4); } add(new T.TorusGeometry(rx * 1.04, 0.012, 6, 26, Math.PI), m, 0, ry * 0.5, -rz * 0.1).scale.set(1, (ry * 0.75) / (rx * 1.04), 1); }
+        else if (h.type === 'flowers') { const ring = add(new T.TorusGeometry(rx * 1.02, 0.012, 6, 28), new T.MeshStandardMaterial({ color: 0x3f7f3a }), 0, ry * 0.62, 0, [Math.PI / 2 - 0.12, 0, 0]); ring.scale.set(1, rz / rx, 1); const cols = [m.color.getHex(), 0xffffff, 0xffd45a, 0xff7eb6, 0x9fd4ff]; for (let i = 0; i < 11; i++) { const a = i / 11 * Math.PI * 2; add(new T.SphereGeometry(0.024, 10, 8), new T.MeshStandardMaterial({ color: cols[i % cols.length], roughness: 0.7 }), Math.cos(a) * rx * 1.02, ry * 0.62 + Math.sin(a) * 0.012, Math.sin(a) * rz * 1.02); } }
+        else if (h.type === 'halo') { const t = add(new T.TorusGeometry(rx * 0.75, 0.014, 8, 30), new T.MeshBasicMaterial({ color: 0xffe27a }), 0, ry * 1.45, 0, [Math.PI / 2, 0, 0]); t.renderOrder = 2; }
+        else if (h.type === 'horns') for (const sx of [-1, 1]) add(new T.ConeGeometry(0.022, 0.09, 10), m, sx * rx * 0.48, ry * 1.12, rz * 0.15, [0.15, 0, sx * -0.35]);
+        else if (h.type === 'beret') { const b = add(new T.SphereGeometry(rx * 1.08, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), m, -rx * 0.12, ry * 0.85, 0, [0, 0, 0.2]); b.scale.set(1, 0.38, 1.02); add(new T.CylinderGeometry(0.008, 0.008, 0.035, 6), m, -rx * 0.12, ry * 1.27, 0); }
+        else if (h.type === 'santa') { add(new T.ConeGeometry(rx * 0.95, 0.3, 18), m, rx * 0.1, ry * 1.25, -rz * 0.05, [0.2, 0, -0.35]); const w = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }); add(new T.TorusGeometry(rx * 0.98, 0.04, 8, 26), w, 0, ry * 0.82, 0, [Math.PI / 2, 0, 0]).scale.set(1, rz / rx, 1); add(new T.SphereGeometry(0.04, 10, 8), w, rx * 0.65, ry * 1.25 + 0.05, -rz * 0.2); }
         else if (h.type === 'sunglasses') add(new T.BoxGeometry(rx * 1.75, 0.035, 0.01), new T.MeshStandardMaterial({ color: 0x111111, roughness: 0.2, metalness: 0.5 }), 0, ry * 0.12, rz + 0.008);
       }
       if (!parts.length) return;

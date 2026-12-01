@@ -52,6 +52,7 @@
     if (prev) body.prev = prev;
     if (O.queue.length) body.ev = O.queue[0];
     if (O.need.size) body.need = [...O.need].slice(0, 30);
+    if (ctx.newsT) body.nt = ctx.newsT();
     const sent = Date.now();
     try {
       const j = await call('world_sync', body, 5000);
@@ -62,6 +63,7 @@
         O.id = j.id; O.name = j.name; O.inst = j.inst; if (typeof j.online === 'number') O.online = j.online;
         if (j.area === O.area) apply(j.players || []);
         if (j.box && j.box.length && ctx.onBox) ctx.onBox(j.box);
+        if (j.news && j.news.length && ctx.onNews) ctx.onNews(j.news);
         O.lastOk = performance.now(); setState('ok');
       } else if (j.closedRoom) { if (ctx.onRoomClosed) ctx.onRoomClosed(j.message); }
       else if (j.closed) setState('closed', j.message);
@@ -120,7 +122,7 @@
       r.fig.root.visible = !hide; r.fig.root.position.copy(r.pos); r.fig.root.rotation.y = r.ry; r.fig.update(dt);
       if (RW.Life) { r.pose = r.anim === 'sit' ? 'sit' : r.anim === 'down' ? 'lie' : null; r.poseY = r.pos.y; RW.Life.pose(r); }   // sitzen/liegen auf Möbeln
       if (!r.label) { r.label = document.createElement('div'); r.label.className = 'tag'; document.getElementById('labels').appendChild(r.label); }
-      r.label.textContent = r.name; r.label.hidden = hide; if (!hide) place(r.label, r.fig.root, 2.1);
+      const tg = ctx && ctx.tag ? ctx.tag(r) : ''; if (r.label.dataset.t !== r.name + tg) { r.label.dataset.t = r.name + tg; r.label.innerHTML = ''; r.label.append(r.name); if (tg) { const c = document.createElement('small'); c.textContent = tg; r.label.append(c); } } r.label.hidden = hide; if (!hide) place(r.label, r.fig.root, 2.1);
     }
   };
   O.list = () => Object.values(O.remotes);

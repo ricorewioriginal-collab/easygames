@@ -235,6 +235,39 @@
     "Jeder Spieler hat ein Profil mit Stufe, Stimmung, Beruf, besten Fähigkeiten, Lieblingssender und einem kurzen Text (Menü → 👤 Mein Profil). Tipp einen Spieler an und wähle „👤 Profil“.",
     "Dort schickst du eine Freundschaftsanfrage, schreibst private Nachrichten, machst Geschenke (Funken oder Deko für sein Haus) oder lädst in deinen Raum ein. Post kommt beim nächsten Online-Besuch an; das ✉️ oben zeigt, wie viel Neues da ist. Nachrichten bleiben nur auf deinem Gerät gespeichert. Links, Telefonnummern, Kontaktdaten und Beleidigungen werden blockiert; mit 🚫 blendest du jemanden ganz aus."
    ]
+  },
+  {
+   "t": "Paartanz und Gruppentanz",
+   "p": [
+    "Tipp einen Spieler an und wähle „💃 Zum Tanz auffordern“, dann den Tanz (Clubtanz, Hände hoch, Ninja-Moves, Boxer-Groove). Nimmt die andere Person an, stellt ihr euch gegenüber und tanzt zusammen.",
+    "„🎉 Gruppentanz starten“ im Befehlsmenü (Stadt, Clubs, Räume, Freibad) lädt alle in der Nähe ein – ein leuchtender Ring zeigt die Tanzfläche, 40 Sekunden lang können alle „Mitmachen“. Gemeinsames Tanzen füllt Spaß und Soziales und bringt Funken (bis zu 40 am Tag, beim Gruppentanz je nach Größe extra)."
+   ]
+  },
+  {
+   "t": "Partys",
+   "p": [
+    "Unter Menü → 🏠 Räume → „Mein Raum“ kündigst du eine Party mit Motto für 1 bis 3 Stunden an. Dein Grundstück bekommt Discokugel, bunte Strahler und eine Leuchtschrift; die Party steht ganz oben in der Raumliste und alle Spieler bekommen eine Meldung mit 🎉-Knopf oben. Höchstens sechs Partys am Tag."
+   ]
+  },
+  {
+   "t": "Gästebuch",
+   "p": [
+    "In jedem Raum gibt es im Befehlsmenü „📖 Gästebuch“. Besucher hinterlassen einen Gruß (gefiltert wie der Chat), der Besitzer bekommt eine Meldung und kann Einträge löschen."
+   ]
+  },
+  {
+   "t": "Crews",
+   "p": [
+    "Menü → 🏴 Crew: Gründe eine Crew (200 Funken) mit Namen, Zeichen und Farbe – offen für alle oder nur auf Anfrage – oder tritt einer bestehenden bei („Crews finden“). Das Crew-Zeichen steht bei allen anderen unter deinem Namen. Mitglieder haben eine gemeinsame Pinnwand; die Leitung nimmt Anfragen an und kann Mitglieder entfernen. Du kannst in einer Crew sein; verlässt die Leitung die Crew, übernimmt das älteste Mitglied."
+   ]
+  },
+  {
+   "t": "Tagesbonus, Stufen und neue Kleidung",
+   "p": [
+    "Beim ersten Start am Tag gibt es den Tagesbonus: 20, 30, 40 … bis 120 Funken an Tag 7 plus ein Deko-Geschenk. Wer einen Tag auslässt, beginnt wieder bei Tag 1.",
+    "Stufen steigen mit Fähigkeiten, Aufgaben, Freunden und Likes. Jede Stufe bringt Funken, manche zusätzlich Partyhut (2), Muster (3, 6, 12), Neonfarben (4), Blumenkranz (5), Ninja-Pose (8), Heiligenschein (10), Gold & Silber (15) oder die Krone (20).",
+    "Neu im Shop: acht Stoffmuster (Ringel, Längsstreifen, Punkte, Karo, Diagonal, Tarnmuster, Radiowellen, Sterne) mit eigener Musterfarbe für Oberteil und Hose, dazu Partyhut, Cowboyhut, Hasenohren, Blumenkranz, Baskenmütze, Weihnachtsmütze, Teufelshörner und Heiligenschein."
+   ]
   }
  ],
  "ratgeber": [
@@ -307,6 +340,15 @@
     "Lade Freunde gezielt mit 📨 ein; Räume mit Besuchern stehen ganz oben.",
     "Likes, Freunde, Aufgaben und Fähigkeiten erhöhen deine Stufe im Profil.",
     "Eine Stereoanlage oder Jukebox im Raum spielt deinen Lieblingssender für alle Besucher."
+   ]
+  },
+  {
+   "t": "Gemeinschaft",
+   "list": [
+    "Party ankündigen und dann Freunde gezielt mit 📨 einladen – so füllt sich der Raum am schnellsten.",
+    "Gruppentänze lohnen sich: je mehr mittanzen, desto mehr Funken am Ende.",
+    "Eine offene Crew wächst schneller; für eine feste Clique „nur auf Anfrage“ wählen.",
+    "Täglich vorbeischauen: Die Bonus-Serie steigt bis Tag 7."
    ]
   }
  ],
@@ -397,6 +439,10 @@
   {
    "q": "Können Fremde mir schreiben?",
    "a": "Ja, aber nur gefiltert: keine Links, Telefonnummern, E-Mail- oder Messenger-Namen und keine Beleidigungen. Wer stört, lässt sich im Profil mit 🚫 blockieren – dann kommt von ihm nichts mehr an, und er ist unsichtbar."
+  },
+  {
+   "q": "Was passiert, wenn ich eine Party ankündige, aber mein Raum privat ist?",
+   "a": "Die Party öffnet deinen Raum automatisch für alle, damit Gäste kommen können. Danach kannst du ihn unter „Mein Raum“ wieder schließen."
   }
  ]
 }
