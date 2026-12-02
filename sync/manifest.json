@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "f3674a8902b5",
- "generated": "2026-12-02T21:07:14+01:00",
- "commit": "88f480d410011c5be9ac32bbf73835f33af6d2e7",
+ "version": "55418c57c67d",
+ "generated": "2026-12-02T21:15:49+01:00",
+ "commit": "0065309ee4cf24b6469a135e76c1191a1d0429dd",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17423,8 +17423,8 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 38133,
-   "h": "585b1a56aeb0051a1f55aa599104a9486c28901b625b30c6899dfa7815a98aa7"
+   "s": 38170,
+   "h": "6086b177a69178ffc6460e9436374deae98f2a3561283482bb274fd3bce19e41"
   },
   {
    "p": "ricorewi-world/js/brainrot-chars.js",
@@ -17458,8 +17458,8 @@
   },
   {
    "p": "ricorewi-world/js/esc.js",
-   "s": 55911,
-   "h": "01ce749a1fecb8ce1d40262d365a53386961af04969b7eb40e4006d737c1c902"
+   "s": 55675,
+   "h": "1f4ccf5f4fc1c31cf6b80cd074c5458586a65862d02eebe4d91319e44eee793e"
   },
   {
    "p": "ricorewi-world/js/escmuseum.js",
@@ -17468,8 +17468,8 @@
   },
   {
    "p": "ricorewi-world/js/fest.js",
-   "s": 52079,
-   "h": "e85962db062f591d52066e44a0b8a291eadb8c2bed46abdd2d203202e39e49fc"
+   "s": 53343,
+   "h": "e8a1ca3d622ed8b8ac3812a903e27c1f82eeabe3d6dd2e9d680f890e10c6a802"
   },
   {
    "p": "ricorewi-world/js/game.js",
@@ -17530,6 +17530,11 @@
    "p": "ricorewi-world/js/screen3d.js",
    "s": 6941,
    "h": "0d49330a63606e242b6fe02ceff5c997a909a2ce9b57aa3934c83e1c13793d49"
+  },
+  {
+   "p": "ricorewi-world/js/show.js",
+   "s": 31871,
+   "h": "b325fc513da23a5470d656b39a19fb67cad6443267b476ed94c50cf78c0c8fdb"
   },
   {
    "p": "ricorewi-world/js/site.js",
@@ -21439,7 +21444,7 @@
   {
    "p": "sync/catalog.json",
    "s": 240966,
-   "h": "b9534728526d5e1a79bdba3ae206c6d2943417efcd5cabedc3f4fae37f0abaa6"
+   "h": "56642ab4925c4a01a4139126bbde694822ac02f23ac20233dc56386eb43d08fe"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
