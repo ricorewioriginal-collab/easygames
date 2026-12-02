@@ -97,6 +97,10 @@
     const a = E.interior('esc', W, Dp, H, { floor, wall, hemiI: 0.32, hemiS: '#6a5aa0', hemiG: '#140a20', ceil: '#05050a', station: S().escSt || 'ricorewi' });
     A = a; const G = a.group; a.fog = [30, 90]; a.bg = '#030208'; a.groundAt = groundAt; a.quiet = false;
     a.spawn = { x: 0, z: 27, ry: Math.PI };
+    // Bühnen-Truppe: Sänger mit Mikro, synchrone Tänzer, Band – passend zum Song (RW.Show)
+    perf.crew = RW.Show.crew(G, { y: STAGE.h, lead: [0, -21], dancers: [[-2.4, -22.6], [2.4, -22.6], [-4.6, -23.8], [4.6, -23.8]], back: [[-3.2, -25.2], [3.2, -25.2]],
+      band: { gtr: [-3.4, -22.4], bass: [3.4, -22.4], drums: [0, -25.6] }, dj: null, w: 22, q: E.q });
+    perf.figs = []; perf.slot = -1; perf.busy = false;
     const metal = new T.MeshStandardMaterial({ color: '#1b1c24', metalness: 0.85, roughness: 0.3 });
     const black = new T.MeshStandardMaterial({ color: '#0a0a10', metalness: 0.3, roughness: 0.5, envMapIntensity: 0.5 });
     // Bühne, Laufsteg, B-Bühne mit Leuchtkanten
@@ -245,14 +249,12 @@
   function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   async function startPerf(slot) {
     if (perf.busy) return; perf.busy = true;
-    perf.figs.forEach(f => { f.root.parent && f.root.parent.remove(f.root); f.dispose(); }); perf.figs = [];
-    const d = perfData(slot), fl = FLAGS[d.k] || ['h', '#fff', '#888', '#444'], c1 = fl[1], c2 = fl[2] || fl[1], c3 = fl[3] || c2;
+    const d = perfData(slot), fl = FLAGS[d.k] || ['h', '#fff', '#888', '#444'], c1 = fl[1], c2 = fl[2] || fl[1];
     perf.d = d; perf.slot = slot;
-    const n = 1 + [Math.min(2, d.dancers), d.dancers, d.dancers + 1][E.q];
-    for (let i = 0; i < n; i++) {
-      const l = C.randLook(5000 + slot * 5 + i); l.top = i ? c2 : c1; l.bottom = i ? c3 : c2; l.topStyle = i ? 'tank' : 'long'; l.hat = i ? null : (slot % 3 === 0 ? { type: 'crown', color: '#ffd45a' } : slot % 3 === 1 ? { type: 'sunglasses', color: '#111' } : null);
-      try { const f = await E.kit.make(l); if (perf.slot !== slot || !A) { f.dispose(); continue; } A.group.add(f.root); f.root.position.set(i ? (i % 2 ? -1 : 1) * (2.4 + Math.floor((i - 1) / 2) * 2.2) : 0, STAGE.h, i ? -23 - Math.floor((i - 1) / 2) * 1.2 : -21); f.play(i ? 'dance' : 'idle'); perf.figs.push(f); } catch (e) { }
-    }
+    // Stil und Stimme je Auftritt; Outfits in den Landesfarben
+    const style = ['pop', 'dance', 'ballad', 'schlager', 'folk', 'disco', 'rock', 'pop'][slot % 8];
+    await perf.crew.set({ artist: d.artist, title: d.song, style, voice: RW.Show.voice(d.artist, slot), colors: [c1, c2], seed: slot }).catch(() => {});
+    perf.figs = perf.crew.figs;
     perf.busy = false; tickerDraw();
     if (C.G.area === A && !S().ytOk) C.toast('🎤 Jetzt auf der Bühne: ' + d.flag + ' ' + d.land + ' – ' + d.artist + ' mit „' + d.song + '“ · Echte Auftritte gibt es im ESC-Kino nebenan 🎬', 5000);
   }
@@ -300,23 +302,21 @@
   function liveEnd() {
     if (live.ended) return; live.ended = true;
     startShow(false); C.toast('💯 Douze points! Gleich kommt der nächste Auftritt …', 3500);
-    perf.figs.forEach((f, i) => f.play(i ? 'clap' : 'wave', { fade: 0.3 }));
+    perf.crew.bow = true; perf.crew.lead && perf.crew.lead.play('wave', { fade: 0.3 });
     setTimeout(liveNext, 7000);
   }
   async function livePerformers(got) {
-    perf.figs.forEach(f => { f.root.parent && f.root.parent.remove(f.root); f.dispose(); }); perf.figs = [];
     const L = RW.EscMuseum.land(got.w[0]), k = got.w[0];
     perf.d = { k, land: got.cur ? 'EUROVISION' : L[0], flag: got.cur ? '🎤' : L[1], artist: got.w[1], song: got.w[2], dancers: 2 + (got.e[0] % 3), seed: got.e[0], live: true, cur: !!got.cur, year: got.e[0] };
     perf.slot = -2; tickerDraw();
-    const fem = Math.random() < 0.55, n = 1 + [2, perf.d.dancers, perf.d.dancers + 1][E.q];
-    for (let i = 0; i < n; i++) {
-      const l = C.randLook(9000 + got.e[0] * 7 + i); if (RW.People) l.people = RW.People.pick(got.e[0] * 3 + i * 5, i ? (i % 2 ? 'w' : 'm') : fem ? 'w' : 'm');
-      try { const f = await E.kit.make(l); if (!A || C.G.area !== A) { f.dispose(); continue; } A.group.add(f.root); f.root.position.set(i ? (i % 2 ? -1 : 1) * (2.4 + Math.floor((i - 1) / 2) * 2.2) : 0, STAGE.h, i ? -23 - Math.floor((i - 1) / 2) * 1.2 : -21); f.play(i ? 'dance2' : 'idle'); perf.figs.push(f); } catch (e) { }
-    }
+    // Figur und Show passend zum echten Video: Stimme und Stil des Siegertitels (RW.Show.ESC), sonst aus Künstler/Titel
+    const yr = got.e[0], es = !got.cur && RW.Show.ESC[yr], seed = (yr * 7 + got.w[1].length) | 0;
+    await perf.crew.set({ artist: got.w[1], title: got.w[2], style: es ? es[1] : RW.Show.classify({ title: got.w[2] }), voice: es ? es[0] : RW.Show.voice(got.w[1], seed), seed }).catch(() => {});
+    perf.crew.auto = false; perf.figs = perf.crew.figs;
   }
   /** Ablauf eines echten Auftritts entlang der Videolänge: Intro → Laufsteg → B-Bühne (Show-Moment im Refrain) → zurück → Verbeugung */
   function liveTick(dt) {
-    const f0 = perf.figs[0], scr = A.liveScr; if (!f0) return null;
+    const f0 = perf.crew.lead, scr = A.liveScr; if (!f0) { perf.crew.tick(dt, performance.now() / 1000); return null; }
     const cur = scr.time != null && scr.timeAt ? scr.time + (scr.paused ? 0 : (performance.now() - scr.timeAt) / 1000) : (performance.now() - live.start) / 1000;
     const dur = scr.dur > 30 ? scr.dur : 180, u = Math.min(1, cur / dur), d = perf.d;
     let x = 0, z = -21, an = 'dance';
@@ -325,17 +325,18 @@
     else if (u < 0.72) { z = -2.5; x = Math.sin(cur * 0.6) * 1.4; an = ['dance', 'cheer', 'dance3', 'wave'][Math.floor(cur / 7) % 4]; }
     else if (u < 0.82) { z = -2.5 - (u - 0.72) / 0.1 * 18.5; an = 'walk'; }
     else an = live.ended ? 'wave' : u > 0.96 ? 'wave' : 'dance';
+    if (perf.crew.S && perf.crew.S.slow && an !== 'walk' && an !== 'wave') an = ['idle', 'talk', 'idle'][Math.floor(cur / 9) % 3];   // Ballade: ruhig stehen statt tanzen
     f0.root.position.set(x, STAGE.h, z); f0.root.rotation.y = an === 'walk' && u >= 0.72 ? Math.PI : 0;
     if (f0.curName !== an) f0.play(an, { fade: 0.3 });
     if (d && !d.showDone && u >= 0.55) { d.showDone = true; startShow(false); }
-    perf.figs.forEach((f, i) => { if (i && !live.ended) { const want = ['dance2', 'dance', 'dance3', 'clap'][Math.floor(cur / 8 + i) % 4]; if (f.curName !== want) f.play(want, { fade: 0.3 }); } f.update(dt); });
+    perf.crew.tick(dt, cur);
     return f0.root.position;
   }
   function perfTick(dt, t) {
     if (live.on) return liveTick(dt);
     const slot = Math.floor(Date.now() / PERF_LEN);
     if (slot !== perf.slot && !perf.busy && !live.busy) startPerf(slot);
-    const f0 = perf.figs[0]; if (!f0) return null;
+    perf.crew.auto = false; const f0 = perf.crew.lead; if (!f0) { perf.crew.tick(dt, t); return null; }
     const el = (Date.now() - slot * PERF_LEN) / 1000, d = perf.d;
     // Ablauf: Hauptbühne → über den Laufsteg → B-Bühne (Refrain mit Show-Moment) → zurück → Verbeugung
     let x = 0, z = -21, an = 'dance';
@@ -344,10 +345,11 @@
     else if (el < 36) { z = -2.5; an = Math.floor(el / 4) % 2 ? 'dance' : 'arms'; x = Math.sin(el * 0.8) * 1.2; }
     else if (el < 43) { z = -2.5 - (el - 36) / 7 * 18.5; an = 'walk'; }
     else { an = el < 47 ? 'arms' : 'yes'; }
+    if (perf.crew.S && perf.crew.S.slow && an !== 'walk' && an !== 'yes') an = el % 18 < 9 ? 'idle' : 'talk';
     f0.root.position.set(x, STAGE.h, z); f0.root.rotation.y = an === 'walk' && el >= 36 ? Math.PI : 0;
     if (f0.curName !== an) f0.play(an, { fade: 0.25 });
     if (d && !d.showDone && el >= 22 && el < 24) { d.showDone = true; startShow(false); }
-    perf.figs.forEach((f, i) => { if (i) { const want = Math.floor(el / 6 + i) % 3 === 0 ? 'arms' : 'dance'; if (f.curName !== want) f.play(want, { fade: 0.3 }); } f.update(dt); });
+    perf.crew.bow = el >= 43; perf.crew.tick(dt, t);
     return f0.root.position;
   }
 

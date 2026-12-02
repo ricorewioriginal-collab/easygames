@@ -307,9 +307,10 @@
     for (const sx of [-W / 2 - 1.4, W / 2 + 1.4]) for (let k = 0; k < 3; k++) { const b = E.box(1.6, 1.5, 1.4, spk); b.position.set(sx, 0.75 + k * 1.52, D / 2 - 1.2); g.add(b); }
     const desk = E.box(3, 1.05, 1, M('#111')); desk.position.set(0, H + 0.52, -1.4); g.add(desk);
     const deskL = E.box(3.02, 0.06, 1.02, glow('#22d3ee', 1.6)); deskL.position.set(0, H + 0.62, -1.4); g.add(deskL);
-    const mic = new T.Group(); mic.position.set(0, H, 1.6); g.add(mic);
-    const ms = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 1.55, 6), mats.metal); ms.position.y = 0.78; mic.add(ms); const mb = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 0.03, 16), mats.metal); mic.add(mb);
-    const mh = new T.Mesh(new T.SphereGeometry(0.045, 10, 8), M('#222', { metalness: 0.6 })); mh.position.set(0, 1.58, 0.08); mic.add(mh);
+    // Show-Truppe: richtet sich nach dem Song, den man gerade hört (Radio oder RicoReWi Music) – Sänger mit Mikro, Tänzer, Band oder DJ
+    const crew = RW.Show.crew(g, { y: H, lead: [0, 1.7], dancers: [[-2.6, 0.7], [2.6, 0.7], [-5, -0.3], [5, -0.3]], back: [[-3, -1.6], [3, -1.6]],
+      band: { gtr: [-3.8, 0.9], bass: [3.8, 0.9], drums: [0, -2.4] }, dj: [0, -2.25], w: 14, q: E.q });
+    crew.onSet = c => { desk.visible = deskL.visible = !!c.S.dj; beams.forEach((b, i) => b.material.color.set(c.S.col[i % 2])); };
     // Lichtkegel (additiv), PAR-Scheinwerfer
     const beams = [], beamG = new T.ConeGeometry(1.4, 12, 18, 1, true); beamG.translate(0, -6, 0);
     for (let i = 0; i < 6; i++) { const m = new T.MeshBasicMaterial({ color: ACTS[i].col, transparent: true, opacity: 0.13, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false }); const b = new T.Mesh(beamG, m); b.position.set(-W / 2 + 2 + i * (W - 4) / 5, 9.3, D / 2 - 0.4); g.add(b); beams.push(b); const par = new T.Mesh(new T.CylinderGeometry(0.2, 0.25, 0.4, 10), M('#111')); par.position.copy(b.position); g.add(par); }
@@ -319,20 +320,32 @@
     a.colliders.push(E.rect(-144, 2, D + 0.2, W + 4)); a.colliders.push(E.rect(-136.2, 2, 0.3, W - 2));
     for (const sx of [-W / 2 - 1.4, W / 2 + 1.4]) { const [wx, wz] = toWorld(-144, 2, Math.PI / 2, sx, D / 2 - 1.2); a.colliders.push(E.rect(wx, wz, 1.8, 1.8)); }
     // Wand zeichnen (ca. 6 Bilder pro Sekunde)
-    let ledT = 0, lastAct = '';
+    let ledT = 0, lastAct = '', infoT = 0; const cur = { key: '', info: null };
+    // Was hört man gerade? RicoReWi Music, sonst Radio-Titel (laut.fm), sonst der Act im Programm
+    const nowInfo = () => {
+      const M = RW.Music && RW.Music.active() && RW.Music.current(), G = C.G, A = actNow().act;
+      if (M) return { song: true, artist: M.a || M.aa || 'RicoReWi Music', title: M.t || '', genre: M.g || '', deco: 'ricorewi', src: 'RicoReWi Music' };
+      if (G.now && G.now.title && G.radio) { const st = RW.Data.station(G.radio); return { song: true, artist: G.now.artist || st.name, title: G.now.title, deco: st.deco, src: st.name }; }
+      return { song: false, artist: A.name, title: A.genre, genre: A.genre, deco: (RW.Data.station(A.st) || {}).deco, src: '' };
+    };
     const draw = t => {
       const c2 = led.image.getContext('2d'), w = 1024, h = 448, N = actNow(), A = N.act;
       const gr = c2.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#08060f'); gr.addColorStop(0.5, new T.Color(A.col).multiplyScalar(0.35).getStyle()); gr.addColorStop(1, '#08060f'); c2.fillStyle = gr; c2.fillRect(0, 0, w, h);
       for (let i = 0; i < 48; i++) { const v = (Math.sin(t * 6 + i * 0.6) * 0.5 + 0.5) * (Math.sin(t * 2.3 + i * 0.21) * 0.5 + 0.5); const bh = 20 + v * 200; c2.fillStyle = i % 2 ? A.col : '#ffffff'; c2.globalAlpha = 0.5; c2.fillRect(i * 21.3 + 2, h - bh, 16, bh); }
       c2.globalAlpha = 1; c2.textAlign = 'center'; c2.fillStyle = '#fff'; c2.font = E.font(30, 800); c2.fillText('● LIVE · OPEN-AIR FESTPLATZ', w / 2, 60);
-      c2.fillStyle = A.col; c2.font = E.font(96, 900); c2.fillText(A.name, w / 2, 190); c2.fillStyle = '#fff'; c2.font = E.font(38, 700); c2.fillText(A.genre + ' · ' + RW.Data.station(A.st).name, w / 2, 250);
-      c2.font = E.font(26, 700); c2.fillStyle = 'rgba(255,255,255,.8)'; c2.fillText('Danach: ' + N.next.name + ' in ' + Math.ceil(N.left / 60) + ' Min.', w / 2, 300);
+      const I = cur.info, col = crew.S ? crew.S.col[0] : A.col;
+      if (I && I.song) { c2.fillStyle = col; c2.font = E.font(84, 900); c2.fillText(I.artist.slice(0, 26), w / 2, 180, w - 60); c2.fillStyle = '#fff'; c2.font = E.font(42, 700); c2.fillText('„' + I.title.slice(0, 40) + '“', w / 2, 244, w - 60);
+        c2.font = E.font(26, 700); c2.fillStyle = 'rgba(255,255,255,.8)'; c2.fillText((crew.S ? crew.S.name + '-Show' : 'Live') + ' · ' + I.src, w / 2, 300, w - 60); }
+      else { c2.fillStyle = A.col; c2.font = E.font(96, 900); c2.fillText(A.name, w / 2, 190); c2.fillStyle = '#fff'; c2.font = E.font(38, 700); c2.fillText(A.genre + ' · ' + RW.Data.station(A.st).name, w / 2, 250);
+        c2.font = E.font(26, 700); c2.fillStyle = 'rgba(255,255,255,.8)'; c2.fillText('Danach: ' + N.next.name + ' in ' + Math.ceil(N.left / 60) + ' Min.', w / 2, 300); }
       led.needsUpdate = true; return A;
     };
     a.updates.push((dt, t) => {
       for (let i = 0; i < beams.length; i++) { const b = beams[i]; b.rotation.z = Math.sin(t * 0.8 + i) * 0.5; b.rotation.x = 0.35 + Math.sin(t * 0.6 + i * 1.7) * 0.3; }
-      ledT -= dt; const near = C.G.player && C.G.player.pos.x < -96;
-      if (ledT <= 0 && near) { ledT = 0.16; const A = draw(t); if (A.name !== lastAct) { lastAct = A.name; beams.forEach((b, i) => b.material.color.set(i % 2 ? A.col : '#ffffff')); rides.onAct && rides.onAct(A); } }
+      ledT -= dt; infoT -= dt; const near = C.G.player && C.G.player.pos.x < -96;
+      if (near && infoT <= 0) { infoT = 1.5; const I = nowInfo(), k = I.artist + '|' + I.title; if (k !== cur.key) { cur.key = k; cur.info = I; crew.set(I).catch(e => console.warn('Show:', e && e.message)); ledT = 0; } }
+      if (near) crew.tick(dt, t);
+      if (ledT <= 0 && near) { ledT = 0.16; const A = draw(t); if (A.name !== lastAct) { lastAct = A.name; rides.onAct && rides.onAct(A); } }
     });
     draw(0);
     rides.stage = { singer: { x: -144 + 1.6, z: 2, ry: Math.PI / 2, y: H }, dj: { x: -144 - 1.9, z: 2, ry: Math.PI / 2, y: H } };
@@ -457,8 +470,6 @@
     for (let i = 0; i < crowdN; i++) { const row = Math.floor(i / 5), col = i % 5; list.push({ m: (i * 3 + 1) % 13, x: -133.5 + row * 1.8 + (col % 2) * 0.4, z: -4 + col * 3 + (row % 2) * 1.2, ry: -Math.PI / 2 + (col - 2) * 0.12, anim: ['dance', 'cheer', 'clap', 'dance', 'wave'][(i * 2) % 5], fan: actNow().act.st, hold: XM && i % 3 === 0 ? 'gluehwein' : sea === 'kirmes' && i % 4 === 0 ? 'drink' : '' }); }
     const tN = [3, 6, 8][q];
     for (let i = 0; i < tN; i++) { const t = tables[i % tables.length], an = (i < tables.length ? 0 : Math.PI) + 0.5; list.push({ m: (i * 4 + 6) % 13, x: t[0] + Math.cos(an) * 0.75, z: t[1] + Math.sin(an) * 0.75, ry: Math.atan2(-Math.cos(an), -Math.sin(an)), anim: i % 2 ? 'laugh' : 'talk', hold: XM ? (i % 3 === 2 ? 'punsch' : 'gluehwein') : sea === 'kirmes' ? ['zuckerwatte', 'bratwurst', 'drink'][i % 3] : 'drink' }); }
-    // Sänger und DJ auf der Bühne
-    const S2 = rides.stage; list.push({ m: 3, x: S2.singer.x, z: S2.singer.z, ry: S2.singer.ry, y: S2.singer.y, anim: 'cheer', name: 'Live-Act' }, { m: 9, x: S2.dj.x, z: S2.dj.z, ry: S2.dj.ry, y: S2.dj.y, anim: 'dance', name: 'DJ' });
     await people(a, list);
     a.updates.push(dt => rideTick(dt));
   }
