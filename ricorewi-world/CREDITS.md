@@ -37,6 +37,10 @@ Live-Radio und „Jetzt läuft“ kommen von laut.fm (`stream.laut.fm`, `api.lau
 
 | Was | Datei(en) | Herkunft | Lizenz |
 |---|---|---|---|
-| 13 Stadtbewohner (Anzug, Bluse, Rock, Pulli …) | `assets/people/pc_c*.glb` | „Citizen NPC Pack“ von 00amza (Sketchfab), auf das Rocketbox-Skelett gebracht – wie in Pride City (`../pride-city/CREDITS.md`) | CC BY 4.0 |
+| Stadtbewohner und Outfits (Anzug, Bluse, Rock, Pulli, RicoReWi …) | `assets/people/pc_c*.glb`, `pc_rico.glb` | „Citizen NPC Pack“ von 00amza (Sketchfab), auf das Rocketbox-Skelett gebracht – wie in Pride City (`../pride-city/CREDITS.md`) | CC BY 4.0 |
+| Street-Outfits | `pc_gangster.glb`, `pc_streetg.glb` | „Gangster Rigged“ / „Street Gangster“ von PropShop (Sketchfab) | CC BY 4.0 |
+| Tarek | `pc_yakuza.glb` | „Yakuza“ von Abrazafarolas (Sketchfab) | CC BY 4.0 |
+| Polizei, Feuerwehr, Ärztin | `pc_police_*.glb`, `pc_fire_*.glb`, `pc_medic_f.glb` | Aayush.Bhattarai, benhimarthi18, ArtIsInFormation, UMassDML (Sketchfab) | CC BY 4.0 |
+| Köchin, Kurier | `Chef_Female_01.glb`, `Delivery_Male_01.glb` | Microsoft Rocketbox Avatar Library | MIT |
 | Bewegungen (Stehen, Gehen, Laufen, Winken, Tanzen, Jubeln, Klatschen, Lachen, Sitzen, Reden) | `assets/people/{m,f}_*.glb` | Microsoft Rocketbox Avatar Library | MIT |
 | Titelbild (Key-Art) | `assets/keyart.jpg`, `card.jpg` | RicoReWi | eigenes Bild |

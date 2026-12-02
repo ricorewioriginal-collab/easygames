@@ -118,19 +118,19 @@
   D.TEAM = {
     andrew: { name: 'Andrew', badge: 'Leitung', role: 'Gründer & Leitung', tasks: 'AnMaCha-Gründer und Leitung, Radiostreams, Programmentwicklung, Marketing, Social Media, Musikredaktion und Moderation',
       stations: ['anmacha24', 'yourtime-fm', 'chartradio24', 'clubradio24', 'special-radio', 'christmasradio24'],
-      look: { body: 'm', skin: '#f0c8a8', hair: { style: 'short', color: '#8a6a4a' }, top: '#e9ebf2', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff', hat: { type: 'headphones', color: '#1d1d22' } } },
+      look: { people: 'pc_c03', body: 'm', skin: '#f0c8a8', hair: { style: 'short', color: '#8a6a4a' }, top: '#e9ebf2', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff', hat: { type: 'headphones', color: '#1d1d22' } } },
     marco: { name: 'Marco', badge: 'Senderinhaber', role: 'Gründer & Leitung', tasks: 'AnMaCha-Gründer und Leitung, AnMaCha-Podcast, Jingleproduktion, On-Air-Design, StationVoice, IT, Webdesign und Social Media',
       stations: ['zockerfm'],
-      look: { body: 'm', skin: '#e8b88a', hair: { style: 'short', color: '#4a3222' }, top: '#7a2b22', topStyle: 'tee', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#1d1d22' } },
+      look: { people: 'pc_c06', body: 'm', skin: '#e8b88a', hair: { style: 'short', color: '#4a3222' }, top: '#7a2b22', topStyle: 'tee', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#1d1d22' } },
     teresa: { name: 'Teresa', badge: 'Senderinhaberin', role: 'Musikredaktion', tasks: 'Musikredaktion, Programmentwicklung und Moderation',
       stations: ['rockradio24', 'radiofloh'],
-      look: { body: 'w', skin: '#f3d2b3', hair: { style: 'long', color: '#d9b26a' }, top: '#3a6fd8', topStyle: 'long', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff' } },
+      look: { people: 'pc_c14', body: 'w', skin: '#f3d2b3', hair: { style: 'long', color: '#d9b26a' }, top: '#3a6fd8', topStyle: 'long', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff' } },
     andy: { name: 'Andy', badge: 'Senderinhaber', role: 'Moderation', tasks: 'Moderation',
       stations: ['kultradio24'],
-      look: { body: 'm', skin: '#f0c8a8', hair: { style: 'buzz', color: '#b89870' }, top: '#f5f5ff', topStyle: 'long', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#1d1d22' } },
+      look: { people: 'pc_c10', body: 'm', skin: '#f0c8a8', hair: { style: 'buzz', color: '#b89870' }, top: '#f5f5ff', topStyle: 'long', bottom: '#2a2f45', bottomStyle: 'pants', shoes: '#1d1d22' } },
     ricorewi: { name: 'ricorewi', badge: 'Leitung', role: 'Creator', tasks: 'Management RicoReWi Radio, IT, Entwicklung und Brain',
       stations: ['ricorewi', 'rapradio24', 'schlagerpop24', 'anmacha24', 'yourtime-fm'],
-      look: { body: 'm', skin: '#e8b88a', hair: { style: 'short', color: '#1d1612' }, beard: '#1d1612', top: '#1d1d22', topStyle: 'long', bottom: '#161d3a', bottomStyle: 'pants', shoes: '#1d1d22', hat: { type: 'headphones', color: '#1d1d22' } } }
+      look: { people: 'pc_rico', body: 'm', skin: '#e8b88a', hair: { style: 'short', color: '#1d1612' }, beard: '#1d1612', top: '#1d1d22', topStyle: 'long', bottom: '#161d3a', bottomStyle: 'pants', shoes: '#1d1d22', hat: { type: 'headphones', color: '#1d1d22' } } }
   };
   // Wer steht in welchem Club (einer je Club, nach Streammanager)
   D.CLUB_HOST = { anmacha24: 'andrew', 'yourtime-fm': 'ricorewi', chartradio24: 'andrew', clubradio24: 'andrew', 'special-radio': 'andrew', christmasradio24: 'andrew', zockerfm: 'marco', rockradio24: 'teresa', radiofloh: 'teresa', kultradio24: 'andy', rapradio24: 'ricorewi', ricorewi: 'ricorewi', schlagerpop24: 'ricorewi' };
@@ -245,7 +245,15 @@
     { id: 'jump', icon: '⬆️', name: 'Springen', anim: 'jump', free: true },
     { id: 'ninja', icon: '🥷', name: 'Ninja-Pose', anim: 'ninja', shop: 'emote-ninja', loop: true },
     { id: 'punch', icon: '🥊', name: 'Boxer', anim: 'punch', shop: 'emote-punch', loop: true },
-    { id: 'roll', icon: '🤸', name: 'Rolle', anim: 'roll', shop: 'emote-roll' }
+    { id: 'roll', icon: '🤸', name: 'Rolle', anim: 'roll', shop: 'emote-roll' },
+    // nur echte Figuren (Rocketbox-Bewegungen)
+    { id: 'shuffle', icon: '🕺', name: 'Shuffle', anim: 'dance2', free: true, loop: true, real: true },
+    { id: 'disco', icon: '🪩', name: 'Disco-Tanz', anim: 'dance3', free: true, loop: true, real: true },
+    { id: 'clap', icon: '👏', name: 'Klatschen', anim: 'clap', free: true, loop: true, real: true },
+    { id: 'laugh', icon: '😂', name: 'Lachen', anim: 'laugh', free: true, real: true },
+    { id: 'selfie', icon: '🤳', name: 'Selfie', anim: 'phone', free: true, loop: true, real: true },
+    { id: 'erzaehlen', icon: '🗣️', name: 'Erzählen', anim: 'talk', free: true, loop: true, real: true },
+    { id: 'cheers', icon: '🥂', name: 'Anstoßen', anim: 'drink', free: true, real: true }
   ];
 
   // Bewohner: Andrew & Marco (AnMaCha-Podcast) und Leute in der Stadt.

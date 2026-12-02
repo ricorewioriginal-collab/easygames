@@ -372,6 +372,7 @@
 
   RW.EscMuseum = {
     init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; D = RW.Data; bindUi(); },
+    winners: () => ED, consent: go => consent(go), vsearch: q => vcall(q), land: k => land(k),
     build, post,
     act(it) {
       if (it.kind === 'escBack') { C.enter('esc', { x: -21, z: 28.6, ry: Math.PI }); return true; }

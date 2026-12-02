@@ -475,7 +475,7 @@
       }
       return false;
     },
-    riding: () => !!ride, endRide
+    riding: () => !!ride, endRide, addRide: (k, r) => { rides[k] = r; }
   };
   E = RW.Engine;
 })(typeof window !== 'undefined' ? window : globalThis);

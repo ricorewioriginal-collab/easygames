@@ -140,14 +140,14 @@
   }
   function cmds() {
     const p = C.G.player, k = KINDS[p.hold]; if (!k) return [];
-    const out = [{ icon: k.icon, label: k.name + ' essen', run: () => bite(true) }];
+    const out = [{ icon: k.icon, label: k.name + (/drink|gluehwein|punsch/.test(p.hold) ? ' trinken' : ' essen'), run: () => bite(true), act: true }];
     const seat = C.G.act && C.G.act.sl && C.G.act.extra && C.G.act.extra.shelf;
     out.push({ icon: '⬇️', label: seat ? 'Auf die Ablage stellen' : 'Abstellen', run: () => dropAt(p, seat || null) });
     return out;
   }
   RW.Snacks = {
     init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; },
-    KINDS, model, follow, cmds, buy, shopChoice, give,
+    KINDS, model, follow, cmds, buy, shopChoice, give, eat: () => bite(true),
     tick(dt) {
       const p = C.G.player; if (!p) return;
       if (p.eatT > 0) p.eatT = Math.max(0, p.eatT - dt);

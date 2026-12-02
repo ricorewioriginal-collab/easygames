@@ -44,6 +44,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <button type="button" class="now" id="now" hidden aria-label="Radio">
       <img id="nowLogo" alt="" src="assets/logos/ricorewi.jpg"><span><b id="nowSt">RicoReWi Radio</b><small id="nowSong"></small></span><i class="eq" aria-hidden="true"><s></s><s></s><s></s></i>
     </button>
+    <div class="musicBar" id="musicBar" hidden></div>
   </div>
 
   <!-- Hinweis bei Ziel in der Nähe -->
@@ -110,33 +111,18 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   </section>
 
   <!-- Menü -->
-  <section class="panel" id="pMenu" hidden>
+  <section class="panel cmenu" id="pMenu" hidden>
     <div class="box">
-      <h2>Menü</h2>
-      <div class="grid">
-        <button type="button" class="primary" id="mResume">▶ Weiterspielen</button>
-        <button type="button" id="mAvatar">🧍 Avatar-Studio</button>
-        <button type="button" id="mShop">🛍️ Shop</button>
-        <button type="button" id="mQuests">🎯 Aufgaben</button>
-        <button type="button" id="mMap">🗺️ Karte</button>
-        <button type="button" id="mRadio">📻 Radio</button>
-        <button type="button" id="mOnline">🌐 Wer ist online</button>
-        <button type="button" id="mChat">📝 Hörer-Wand</button>
-        <button type="button" id="mCharts">📊 Charts &amp; Voting</button>
-        <button type="button" id="mMitmach">⚡ Mach mit</button>
-        <button type="button" id="mMag">📰 Magazin</button>
-        <button type="button" id="mSocial">✳️ RicoReWi &amp; Social</button>
-        <button type="button" id="mRooms">🏠 Räume besuchen</button>
-        <button type="button" id="mMail">✉️ Post &amp; Freunde</button>
-        <button type="button" id="mCrew">🏴 Crew</button>
-        <button type="button" id="mPet">🐾 Haustier</button>
-        <button type="button" id="mProfile">👤 Mein Profil</button>
-        <button type="button" id="mLife">❤️ Leben &amp; Beruf</button>
-        <button type="button" id="mHome">🏠 Nach Hause &amp; Bauen</button>
-        <button type="button" id="mSettings">⚙️ Einstellungen</button>
-        <button type="button" id="mHelp">❓ Steuerung</button>
-        <button type="button" id="mExit">🚪 Alle Spiele</button>
-      </div>
+      <div class="mhead"><div class="mprof"><i id="mProfIc">R</i><div><b id="mProfName">Gast</b><small id="mProfSub">RicoReWi City</small></div></div><b class="msp" id="mSparks">✨ 0</b></div>
+      <button type="button" class="primary mresume" id="mResume">▶ Weiterspielen</button>
+      <h3>🎮 Spielen</h3>
+      <div class="mgrid"><button type="button" class="mt" id="mMap"><i>🗺️</i><span>Karte</span></button><button type="button" class="mt" id="mQuests"><i>🎯</i><span>Aufgaben</span></button><button type="button" class="mt" id="mShop"><i>🛍️</i><span>Shop</span></button><button type="button" class="mt" id="mAvatar"><i>👗</i><span>Figur &amp; Outfits</span></button><button type="button" class="mt" id="mPhoto"><i>📸</i><span>Fotomodus</span></button><button type="button" class="mt" id="mHome"><i>🏠</i><span>Zuhause &amp; Bauen</span></button></div>
+      <h3>📻 Radio &amp; Community</h3>
+      <div class="mgrid"><button type="button" class="mt" id="mRadio"><i>📻</i><span>Radio</span></button><button type="button" class="mt" id="mMusic"><i>🎵</i><span>RicoReWi Music</span></button><button type="button" class="mt" id="mCharts"><i>📊</i><span>Charts &amp; Voting</span></button><button type="button" class="mt" id="mChat"><i>📝</i><span>Hörer-Wand</span></button><button type="button" class="mt" id="mMitmach"><i>⚡</i><span>Mach mit</span></button><button type="button" class="mt" id="mMag"><i>📰</i><span>Magazin</span></button><button type="button" class="mt" id="mOnline"><i>🌐</i><span>Wer ist online</span></button></div>
+      <h3>💖 Mein Leben</h3>
+      <div class="mgrid"><button type="button" class="mt" id="mProfile"><i>👤</i><span>Profil</span></button><button type="button" class="mt" id="mLife"><i>❤️</i><span>Leben &amp; Beruf</span></button><button type="button" class="mt" id="mMail"><i>✉️</i><span>Post &amp; Freunde</span></button><button type="button" class="mt" id="mRooms"><i>🚪</i><span>Räume besuchen</span></button><button type="button" class="mt" id="mCrew"><i>🏴</i><span>Crew</span></button><button type="button" class="mt" id="mPet"><i>🐾</i><span>Haustier</span></button></div>
+      <h3>⚙️ System</h3>
+      <div class="mgrid"><button type="button" class="mt" id="mSettings"><i>⚙️</i><span>Einstellungen</span></button><button type="button" class="mt" id="mHelp"><i>🎮</i><span>Steuerung</span></button><button type="button" class="mt" id="mSocial"><i>✳️</i><span>RicoReWi &amp; Social</span></button><button type="button" class="mt" id="mExit"><i>🕹️</i><span>Alle Spiele</span></button></div>
     </div>
   </section>
 
@@ -145,6 +131,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="box">
       <h2>Avatar-Studio</h2>
       <label class="field"><span>Name</span><input id="avName" maxlength="16" autocomplete="off" /></label>
+      <h3 class="wardH">👗 Kleiderschrank <small id="avWardSub"></small></h3>
+      <div class="ward" id="avWard"></div>
+      <div class="kitT"><button type="button" id="avKit"></button></div>
       <div id="avRows"></div>
       <div class="actions">
         <button type="button" id="avTurn">↻ Drehen</button>
@@ -392,6 +381,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="box wide">
       <h2>📻 Radio</h2>
       <p class="hint" id="radioHint"></p>
+      <button type="button" class="primary musBtn" id="radioMusic">🎵 RicoReWi Music – eigene Songs statt Radio (Autoplay)</button>
       <div class="stations" id="radioList"></div>
       <div class="actions">
         <label class="vol">🔉 <input type="range" id="radioVol" min="0" max="100" value="70" aria-label="Lautstärke" /></label>
@@ -478,6 +468,16 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="box wide">
       <h2>✳️ RicoReWi &amp; Social Media</h2>
       <div class="list" id="soBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- RicoReWi Music -->
+  <section class="panel" id="pMusic" hidden>
+    <div class="box wide">
+      <h2>🎵 RicoReWi Music &amp; Media</h2>
+      <div class="tabs" id="musTabs2"></div>
+      <div class="musBody" id="musBody2"></div>
       <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
   </section>
@@ -578,6 +578,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/screen3d.js"></script>
   <script src="js/venues.js"></script>
   <script src="js/fest.js"></script>
+  <script src="js/photo.js"></script>
+  <script src="js/districts.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/studio.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>
