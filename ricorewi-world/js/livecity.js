@@ -42,22 +42,9 @@
     a.colliders.push(E.rect(p.x, p.z, 3.6, 3.6));
     a.updates.push((dt, t) => { star.rotation.y = t; bulbs.forEach((b, i) => { b.visible = Math.sin(t * 2 + i) > -0.6; }); });
     a.inter.push({ x: p.x, z: p.z + 2.6, r: 2, kind: 'xtree', label: '🎄 Wunsch an den Weihnachtsbaum hängen' });
-    // Weihnachtsmarkt: Buden mit Lichtern
-    const STALLS = [['☕ Kinderpunsch', 'Heißer Kinderpunsch mit Zimt – wärmt die Hände!', { hunger: 10, fun: 10, comfort: 12 }], ['🍪 Lebkuchen', 'Ein Lebkuchenherz mit „RicoReWi“ in Zuckerschrift.', { hunger: 22, fun: 6 }], ['🥞 Crêpes', 'Crêpe mit Schokolade, noch warm.', { hunger: 30, fun: 8 }], ['🍎 Liebesäpfel', 'Rot glänzend und knackig.', { hunger: 15, fun: 10 }], ['🌰 Maronen', 'Heiße Maronen in der Tüte.', { hunger: 18, comfort: 8 }]];
-    const wood = E.pbr('wood', 1, { rough: 0.6, color: '#8a5a3a' }), roofM = new T.MeshStandardMaterial({ color: '#f4f8ff', roughness: 0.9 });
-    const spots = [[-20, 22], [-6, 24], [8, 24], [20, 22], [22, 12]];
-    STALLS.forEach((s, i) => {
-      const q = free(a, spots[i][0], spots[i][1], 1.8); if (!q) return;
-      const h = new T.Group(); h.position.set(q.x, 0, q.z); h.rotation.y = Math.atan2(-q.x, 6 - q.z); g.add(h);
-      const body = E.box(2.6, 2, 1.6, wood); body.position.y = 1; h.add(body);
-      const roof = new T.Mesh(new T.ConeGeometry(2.3, 1, 4), roofM); roof.rotation.y = Math.PI / 4; roof.position.y = 2.5; roof.scale.set(1, 1, 0.75); h.add(roof);
-      const counter = E.box(2.7, 0.12, 0.5, wood); counter.position.set(0, 1.05, 0.95); h.add(counter);
-      for (let k = 0; k < 9; k++) { const b = new T.Mesh(bg, glow(['#ffd45a', '#ff7a3a', '#ff3d8b'][k % 3], 2.4)); b.position.set(-1.2 + k * 0.3, 2.05 - Math.sin(k / 8 * Math.PI) * 0.12, 0.85); h.add(b); }
-      const sign = E.neonSign(s[0], '#ffd45a', null, 2.2, 0.55); sign.position.set(0, 2.25, 0.86); h.add(sign);
-      a.colliders.push(E.rect(q.x, q.z, 2.4, 2.4));
-      const fx = Math.sin(h.rotation.y), fz = Math.cos(h.rotation.y);
-      a.inter.push({ x: q.x + fx * 1.8, z: q.z + fz * 1.8, r: 1.7, kind: 'stall', stall: s, label: s[0] + ' (2 ✨)' });
-    });
+    // Der Weihnachtsmarkt steht jetzt groß auf dem Festplatz im Westen (js/fest.js) – hier nur der Hinweis
+    void bg; void glow; void free;
+    const hint = E.neonSign('🎄 Weihnachtsmarkt → Festplatz (Westen)', '#ffd45a', null, 5.4, 0.8); hint.position.set(p.x, 1.2, p.z + 3.8); g.add(hint);
   }
   // Lichterketten zwischen den Laternen (ganzjährig, im Winter bunter)
   function buildLights(a) {

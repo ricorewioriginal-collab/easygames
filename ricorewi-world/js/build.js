@@ -111,11 +111,13 @@
     fence(X0 + 4.5, Z0 + D + 0.1, 9, 0.08); fence(X0 + W - 4.5, Z0 + D + 0.1, 9, 0.08);
     const sign = E.neonSign(own ? (C.S.name ? C.S.name + 's' : 'Mein') + ' Zuhause' : (opts.title || opts.owner + 's Raum').slice(0, 26), C.D.station(C.S.fav).color, null, 3.2, 0.8); sign.position.set(-1.9, 1.5, Z0 + D + 0.2); G.add(sign);
     for (const [x, z] of [[-16, -6], [-17, 8], [16, -10], [17, 4], [-13, -14], [12, -14], [-22, 0], [22, -2]]) { const t = E.tree(6 + (x % 3)); t.position.set(x, 0, z); G.add(t); }
-    // Nachbarhäuser als Kulisse
-    for (const [x, z, w, h, c] of [[-34, -2, 14, 7, '#e7d3b0'], [34, -4, 12, 9, '#c9d8c5'], [0, -30, 22, 8, '#bcd4e6'], [-30, -28, 12, 11, '#e8c5c8'], [30, -28, 14, 6, '#f2ece2']]) {
-      const hs = E.box(w, h, 10, new T.MeshStandardMaterial({ color: c, roughness: 0.9 })); hs.position.set(x, h / 2, z); G.add(hs);
-      const rf = new T.Mesh(new T.ConeGeometry(w * 0.75, 3, 4), new T.MeshStandardMaterial({ color: '#8a4b3c', roughness: 0.8 })); rf.position.set(x, h + 1.5, z); rf.rotation.y = Math.PI / 4; rf.scale.z = 10 / w; G.add(rf);
+    // Innenhof mitten in RicoReWi City: ringsum dieselben Wohnblöcke wie in der Stadt (Fenster leuchten abends)
+    const fm = E.facadeMats(a);
+    for (const [x, z, w, h, d, k] of [[0, -26, 70, 24, 12, 0], [-31, 2, 12, 18, 44, 1], [31, 0, 12, 21, 44, 2], [-20, 30, 26, 16, 10, 1], [20, 30, 26, 19, 10, 0], [-48, -40, 20, 34, 20, 2], [46, -42, 22, 40, 20, 1]]) {
+      const b = E.box(w, h, d, fm[k]); b.position.set(x, h / 2, z); b.castShadow = false; b.receiveShadow = true; E.fitUV(b, Math.max(w, d), h); G.add(b);
+      const cap = E.box(w + 0.4, 0.5, d + 0.4, new T.MeshStandardMaterial({ color: '#5a4e48', roughness: 0.9 })); cap.position.set(x, h + 0.25, z); G.add(cap);
     }
+    const arch = E.neonSign('🏢 RicoReWi City – Wohnhof', C.D.station(C.S.fav).color, null, 4.6, 0.9); arch.position.set(0, 4.2, 25); arch.rotation.y = Math.PI; G.add(arch);
     a.base = a.colliders.slice();
     a.inter.push({ x: 0, z: Z0 + D + 1.4, r: 1.8, kind: 'exit', label: '🏙️ Zurück in die Stadt' });
     if (own) a.inter.push({ x: 2.2, z: Z0 + D + 1.2, r: 1.6, kind: 'buildStart', label: '🔨 Haus bauen und einrichten' });
@@ -156,6 +158,12 @@
       verts.add(t === 'h' ? i + ':' + j : i + ':' + j); verts.add(t === 'h' ? (+i + 1) + ':' + j : i + ':' + (+j + 1));
     }
     for (const v of verts) { const [i, j] = v.split(':').map(Number); const p = E.box(WT + 0.02, WH + 0.02, WT + 0.02, wallMat('#e9e4da')); p.position.set(X0 + i, WH / 2, Z0 + j); a.root.add(p); a.wallSegs.push({ g: p, post: true, x0: X0 + i, z0: Z0 + j, x1: X0 + i, z1: Z0 + j }); }
+    // Eintreten = direkt in der Wohnung: hinter der Haustür (südlichste Tür) starten, Blick in die Wohnung
+    let front = null;
+    for (const o of L.objs) { if (!o.e) continue; const d = def(o.i); if (!d || !d.func || !d.func.includes('door')) continue; const [t, i, j] = o.e.split(':'); if (t === 'h' && (!front || +j > front.j)) front = { i: +i, j: +j, w: d.w || 1 }; }
+    a.spawn = front ? { x: X0 + front.i + front.w / 2, z: Z0 + front.j - 1.3, ry: Math.PI } : { x: 0, z: Z0 + D + 2.6, ry: Math.PI };
+    a.inter = a.inter.filter(it => it.kind !== 'exit' || !it.door);
+    if (front) a.inter.push({ x: a.spawn.x, z: Z0 + front.j - 0.55, r: 1.1, kind: 'exit', door: true, label: '🏙️ Raus in die Stadt' });
     // Objekte
     for (const o of L.objs) place3d(a, o);
     a.cars = [];
@@ -197,7 +205,7 @@
       const sy = low ? (B && A === RW.Build.area ? 0.35 : 0.08) : 1;
       if (s.g.scale.y !== sy) s.g.scale.y = sy;
     }
-    if (A.objs) for (const o of A.objs) if (o.def.mount === 'wall' || o.def.mount === 'opening') { const seg = o.def.mount === 'opening'; const w = A.wallSegs.find(s => !s.post && Math.hypot((s.x0 + s.x1) / 2 - o.cx, (s.z0 + s.z1) / 2 - o.cz) < (seg ? 0.6 : 0.75)); o.m.visible = !w || w.g.scale.y > 0.5 || (seg && o.def.func && o.def.func.includes('door')); }
+    if (A.objs) for (const o of A.objs) if (o.def.mount === 'wall' || o.def.mount === 'opening') { const seg = o.def.mount === 'opening'; const w = A.wallSegs.find(s => !s.post && Math.hypot((s.x0 + s.x1) / 2 - o.cx, (s.z0 + s.z1) / 2 - o.cz) < (seg ? 0.6 : 0.75)); o.m.visible = !w || w.g.scale.y > 0.5 || (seg && o.def.func && o.def.func.includes('door') && Math.hypot(o.cx - p.x, o.cz - p.z) > 2.4); }
   }
 
   // ---------------------------------------------------------------- Baumodus

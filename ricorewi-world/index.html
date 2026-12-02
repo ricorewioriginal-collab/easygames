@@ -82,19 +82,31 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
   <!-- Laden + Titel -->
   <section class="panel title" id="pTitle">
-    <div class="tcard">
-      <div class="logo"><img src="assets/logos/ricorewi.jpg" alt="" class="tlogo"><span>RicoReWi</span><b>World</b><small>by RicoReWi Radio</small></div>
-      <p class="tagline">Die Live-Welt von RicoReWi Radio: Triff alle, die gerade da sind – in 13 Sender-Clubs, AnMaCha City, der Spielhalle und auf dem Platz. Wünschen, voten, chatten wie auf der Homepage.</p>
-      <div id="loading"><div class="bar"><i id="loadBar"></i></div><small id="loadTxt">Wird geladen …</small></div>
-      <p class="wstate" id="worldState"></p>
-      <div class="start">
-        <label class="field"><span>Dein Name</span><input id="titleName" maxlength="16" placeholder="z. B. Rico" autocomplete="off" /></label>
-        <button type="button" class="primary big" id="btnPlay">▶ Los geht's</button>
-        <button type="button" id="btnTitleAvatar">🧍 Figur gestalten</button>
-        <div class="tlinks"><a href="https://www.ricorewi-radio.de/" target="_blank" rel="noopener">📻 ricorewi-radio.de</a><a href="https://www.ricorewi.de/" target="_blank" rel="noopener">✳️ RicoReWi.de</a><a href="https://www.tiktok.com/@ricorewi" target="_blank" rel="noopener">🎵 TikTok</a><a href="https://www.instagram.com/ricorewi_official/" target="_blank" rel="noopener">📸 Instagram</a></div>
-        <a class="back" href="../">← Alle Spiele</a>
-      </div>
+    <div class="kart" aria-hidden="true"><i></i></div>
+    <header class="ttop">
+      <div class="logo"><img src="assets/logos/ricorewi.jpg" alt="" class="tlogo"><div><span>RicoReWi</span><b>World</b><small>by RicoReWi Radio</small></div></div>
+      <div class="tprof" id="tProf"><i id="tProfIc">👤</i><div><b id="tProfName">Gast</b><small id="tProfSub">nicht angemeldet</small></div></div>
+    </header>
+    <div id="loading">
+      <p class="ltip" id="loadTip">Tipp: Im Westen der Stadt wartet der Festplatz – im Winter mit Weihnachtsmarkt, im Sommer mit Kirmes.</p>
+      <div class="lrow"><span class="spin"></span><small id="loadTxt">Wird geladen …</small><em id="loadPct">0 %</em></div>
+      <div class="bar"><i id="loadBar"></i></div>
     </div>
+    <div class="start">
+      <p class="wstate" id="worldState"></p>
+      <div class="tiles">
+        <button type="button" class="tile big" id="btnPlay"><i>▶</i><b>Spielen</b><small>Live-Welt betreten</small></button>
+        <button type="button" class="tile" id="btnTitleAvatar"><i>🧍</i><b>Figur</b><small>Aussehen gestalten</small></button>
+        <button type="button" class="tile" id="btnTitleCloud"><i>☁️</i><b>Konto</b><small>Google &amp; Spielstand</small></button>
+        <a class="tile" href="../"><i>🎮</i><b>Alle Spiele</b><small>easygames</small></a>
+      </div>
+      <div class="tname">
+        <label class="field"><span id="titleNameLbl">Dein Name</span><input id="titleName" maxlength="16" placeholder="z. B. Rico" autocomplete="off" /></label>
+        <p class="nhint" id="nameHint">🔐 Mit Google anmelden – dann gehört dein Name nur dir und ist auf jedem Gerät gleich.</p>
+      </div>
+      <div class="tlinks"><a href="https://www.ricorewi-radio.de/" target="_blank" rel="noopener">📻 ricorewi-radio.de</a><a href="https://www.ricorewi.de/" target="_blank" rel="noopener">✳️ RicoReWi.de</a><a href="https://www.tiktok.com/@ricorewi" target="_blank" rel="noopener">🎵 TikTok</a><a href="https://www.instagram.com/ricorewi_official/" target="_blank" rel="noopener">📸 Instagram</a></div>
+    </div>
+    <footer class="tfoot"><span><kbd class="pa">A</kbd> Auswählen</span><span><kbd class="pb">B</kbd> Zurück</span><span class="tclock" id="tClock"></span></footer>
   </section>
 
   <!-- Menü -->
@@ -550,6 +562,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/pets.js"></script>
   <script src="js/objmesh.js"></script>
   <script src="js/world.js"></script>
+  <script src="js/people.js"></script>
   <script src="js/life.js"></script>
   <script src="js/build.js"></script>
   <script src="../cloud/anmacha-account.js"></script>
@@ -564,6 +577,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/snacks.js"></script>
   <script src="js/screen3d.js"></script>
   <script src="js/venues.js"></script>
+  <script src="js/fest.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>

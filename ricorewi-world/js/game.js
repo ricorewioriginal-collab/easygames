@@ -78,15 +78,55 @@
   }
 
   // ---------------------------------------------------------------- Laden
-  function progress(f, txt) { $('loadBar').style.width = Math.round(f * 100) + '%'; if (txt) $('loadTxt').textContent = txt; }
+  function progress(f, txt) { $('loadBar').style.width = Math.round(f * 100) + '%'; $('loadPct').textContent = Math.round(f * 100) + ' %'; if (txt) $('loadTxt').textContent = txt; }
+  // Ladebildschirm: wechselnde Tipps, Uhr unten rechts (wie auf der Konsole)
+  const TIPS = ['Tipp: Im Westen der Stadt wartet der Festplatz – im Winter mit Weihnachtsmarkt, im Sommer mit Kirmes und Riesenrad.', 'Tipp: Das Freibad liegt im Süden – einfach durch die Gasse zwischen den Clubs laufen.', 'Tipp: Glühwein, Crêpes und Popcorn hältst du wirklich in der Hand – und kannst sie im Sitzen genießen.', 'Tipp: Auf der Open-Air-Bühne spielen alle paar Minuten neue Live-Acts – das Radio wechselt mit.', 'Tipp: Mit Google angemeldet gehört dein Name nur dir – auf jedem Gerät.', 'Tipp: In jedem Sender-Club läuft das Visual Radio auf der großen Leinwand.', 'Tipp: Im Kino und in der Karaokebar schaust du Filme und Songs direkt im Spiel.'];
+  { let k = 0; const tipT = setInterval(() => { if ($('pTitle').classList.contains('ready')) return clearInterval(tipT); k = (k + 1) % TIPS.length; $('loadTip').textContent = TIPS[k]; }, 4200); }
+  const clock = () => { const d = new Date(); $('tClock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  clock(); setInterval(clock, 15000);
+  // ---------------------------------------------------------------- Fester Name über das Google-Konto (Cloud-Speicherung)
+  const cloudUser = () => { try { return root.AnMaChaCloud && root.AnMaChaCloud.user ? root.AnMaChaCloud.user() : null; } catch (e) { return null; } };
+  async function nameCall(name) {
+    const Cl = root.AnMaChaCloud, tok = Cl && Cl.serverToken ? await Cl.serverToken().catch(() => null) : null;
+    if (!tok) return { status: 'error', login: true, message: 'Bitte zuerst mit Google anmelden.' };
+    try { const r = await fetch(ON.api + '?action=world_name', { method: 'POST', headers: { 'Content-Type': 'text/plain', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ name }), cache: 'no-store', credentials: 'omit' }); return await r.json().catch(() => ({ status: 'error', net: true, message: 'Server antwortet nicht.' })); }
+    catch (e) { return { status: 'error', net: true, message: 'Keine Verbindung.' }; }
+  }
+  function nameUi() {
+    const u = cloudUser(), inp = $('titleName'), h = $('nameHint'), lock = !!(u && S.nameTk && S.name);
+    $('tProfName').textContent = S.name || (u && u.name) || 'Gast'; $('tProfIc').textContent = ((S.name || (u && u.name) || '?').trim()[0] || '?').toUpperCase();
+    $('tProfSub').textContent = u ? (lock ? '🔒 Name gesichert' : '☁️ ' + (u.name || 'Google-Konto')) : 'nicht angemeldet'; $('tProf').classList.toggle('locked', lock);
+    inp.readOnly = lock && !G.nameEdit; $('titleNameLbl').textContent = lock && !G.nameEdit ? 'Dein Name 🔒' : 'Dein Name';
+    if (G.nameErr) { h.className = 'nhint err'; h.textContent = G.nameErr; return; }
+    if (!u) { h.className = 'nhint'; h.innerHTML = '🔐 <button type="button" id="nameLogin">Mit Google anmelden</button> – dann gehört dein Name nur dir und ist auf jedem Gerät gleich.'; const b = $('nameLogin'); if (b) b.onclick = () => { try { root.AnMaChaCloud.signIn(); } catch (e) { openPanel('pSettings'); G.panelBack = 'pTitle'; } }; }
+    else if (lock && !G.nameEdit) { h.className = 'nhint ok'; h.innerHTML = '🔒 Dein Name ist mit deinem Google-Konto reserviert – niemand sonst kann ihn nutzen. <button type="button" id="nameEditB">Ändern</button>'; $('nameEditB').onclick = () => { G.nameEdit = true; nameUi(); inp.focus(); inp.select(); }; }
+    else { h.className = 'nhint'; h.textContent = '☁️ Angemeldet: Beim Start wird dein Name fest für dich reserviert.'; }
+  }
+  async function nameSync() {
+    const u = cloudUser(); if (!u) { if (G.nameUid) { G.nameUid = null; } return nameUi(); }
+    if (G.nameUid === u.uid) return nameUi(); G.nameUid = u.uid;
+    const j = await nameCall('');
+    if (j.status === 'ok' && j.name) { S.name = j.name; S.nameTk = j.ticket; save(); if ($('pTitle').classList.contains('ready')) $('titleName').value = S.name; }
+    else if (j.status === 'ok') { S.nameTk = ''; if (!S.name && u.name) S.name = u.name.split(' ')[0].slice(0, 16); }
+    nameUi();
+  }
+  /** vor dem Start: angemeldet → Namen reservieren (oder Fehler zeigen); nicht angemeldet → frei wie bisher */
+  async function nameClaim(nm) {
+    const u = cloudUser(); if (!u) return true;
+    if (S.nameTk && nm === S.name && !G.nameEdit) return true;
+    const j = await nameCall(nm);
+    if (j.status === 'ok') { S.name = j.name; S.nameTk = j.ticket; G.nameEdit = false; G.nameErr = ''; save(); nameUi(); return true; }
+    if (j.net || j.login) return true;   // ohne Verbindung trotzdem spielen
+    G.nameErr = '⚠️ ' + (j.message || 'Name nicht möglich.'); nameUi(); setTimeout(() => { G.nameErr = ''; }, 6000); return false;
+  }
   // Erreichbarkeit der Live-Welt (Titelbild): ohne Verbindung kein Spiel
   async function checkWorld() {
     const b = $('btnPlay'), st = $('worldState'); st.className = 'wstate'; st.textContent = '🌐 Verbinde mit der Welt …'; b.disabled = true;
     let r = await RW.Online.ping();
     for (let k = 0; k < 2 && !r.ok && !r.closed; k++) { await new Promise(ok => setTimeout(ok, 1500)); r = await RW.Online.ping(); }   // kurzer Aussetzer: zweimal still wiederholen
     G.worldOk = r.ok; b.disabled = false;
-    if (r.ok) { st.classList.add('ok'); st.textContent = r.online ? '🟢 ' + r.online + (r.online === 1 ? ' Spieler ist' : ' Spieler sind') + ' gerade in der Welt' : '🟢 Die Welt ist offen – sei die oder der Erste!'; b.textContent = "▶ Los geht's"; }
-    else { st.classList.add('err'); st.textContent = r.closed ? (r.message || 'RicoReWi World ist gerade geschlossen.') : 'Keine Verbindung zur Welt. RicoReWi World braucht Internet.'; b.textContent = '↻ Erneut verbinden'; }
+    if (r.ok) { st.classList.add('ok'); st.textContent = r.online ? '🟢 ' + r.online + (r.online === 1 ? ' Spieler ist' : ' Spieler sind') + ' gerade in der Welt' : '🟢 Die Welt ist offen – sei die oder der Erste!'; b.innerHTML = '<i>▶</i><b>Spielen</b><small>Live-Welt betreten</small>'; }
+    else { st.classList.add('err'); st.textContent = r.closed ? (r.message || 'RicoReWi World ist gerade geschlossen.') : 'Keine Verbindung zur Welt. RicoReWi World braucht Internet.'; b.innerHTML = '<i>↻</i><b>Erneut verbinden</b><small>Die Welt braucht Internet</small>'; }
   }
   async function boot() {
     const q = S.quality != null ? S.quality : (touch || (navigator.hardwareConcurrency || 4) <= 4 ? 1 : 2);
@@ -100,7 +140,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) }));
+    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) }));
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -109,7 +149,8 @@
     spawnSparks();
     progress(1, 'Fertig!');
     $('loading').hidden = true; $('pTitle').classList.add('ready');
-    $('titleName').value = S.name || '';
+    $('titleName').value = S.name || ''; nameSync(); { const nt = setInterval(() => { if (G.started) return clearInterval(nt); nameSync(); }, 2500); }
+    $('titleName').addEventListener('input', () => { G.nameErr = ''; })
     setInterval(pollNow, 30000);
     loop();
     // Beitritt per Link (?join=CODE)
@@ -120,6 +161,8 @@
 
   // ---------------------------------------------------------------- Bereiche betreten
   async function enter(id, at) {
+    if (id === 'pool') return travel(E.poolSpot());   // Freibad ist ein Stadtteil (zu Fuß erreichbar)
+    if (id === 'fest') return travel(E.festSpot());
     if (G.drive) carOut();
     if (G.busy) return; G.busy = true;
     const fade = $('fade'); fade.classList.add('on');
@@ -137,7 +180,6 @@
         else if (id === 'escmuseum') a = await RW.EscMuseum.build();
         else if (id === 'kino') a = await RW.Venues.buildKino();
         else if (id === 'karaoke') a = await RW.Venues.buildKaraoke();
-        else if (id === 'pool') a = await E.buildPool();
         else if (id.startsWith('room:')) { a = await RW.Build.visit(id.slice(5)); if (!a) return; }
         if (!id.startsWith('room:')) G.areas[id] = a;
         // Club-Zwischenspeicher klein halten (je Club Texturen und Figuren)
@@ -151,14 +193,14 @@
       E.scene.fog = new T.Fog(a.bg || '#0b0d1c', a.fog[0], a.fog[1]);
       E.scene.background = a.sky ? null : new T.Color(a.bg || '#05040a');
       a.group.add(G.player.fig.root);
-      const p = at || a.spawn, jit = at ? 0 : 1; G.player.pos.set(p.x + (Math.random() - 0.5) * 4 * jit, 0, p.z + (Math.random() - 0.5) * 2 * jit);
+      const p = at || a.spawn, jit = at || a.id === 'home' || a.visit ? 0 : 1; G.player.pos.set(p.x + (Math.random() - 0.5) * 4 * jit, 0, p.z + (Math.random() - 0.5) * 2 * jit);
       /* nicht alle auf denselben Fleck */
       G.player.ry = p.ry != null ? p.ry : a.spawn.ry; G.player.vy = 0; G.player.y = 0;
       G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
       await populate(a);
       setRadio(areaStation(a));
       RW.Community.onEnter(a); RW.PetLife.onEnter(a); RW.LiveCity.onEnter(a); RW.Esc.onEnter(a); RW.EscMuseum.onEnter(a); RW.Venues.onEnter(a);
-      $('area').textContent = areaName(a);
+      $('area').textContent = areaName(a); G.zone = null;
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
       clearInterval(G.clubInfoT);
@@ -183,7 +225,6 @@
 
   // Wo man aus einem Innenraum herauskommt: vor der passenden Tür der Stadt
   function exitSpot(a) {
-    if (a.id === 'pool') return { x: 38.2, z: -18, ry: -Math.PI / 2 };
     const c = G.areas.city, it = c.inter.find(i => i.kind === 'door' && (a.id === 'club:' + i.station || i.to === a.id && i.to !== 'club'));
     if (!it) return null;
     const ry = Math.atan2(it.x - doorFace(it).x, it.z - doorFace(it).z);
@@ -202,6 +243,8 @@
       beard: !w && r(10) > 0.7 ? '#3a2a1a' : null, hat: r(11) > 0.75 ? { type: pick(['cap', 'beanie', 'sunglasses', 'band'], 12), color: pick(D.COLORS, 13) } : null, size: 0.94 + r(14) * 0.12
     };
   }
+  // Echte Stadtbewohner (js/people.js): Modell nach Nummer, Körper passend für Namen
+  function personLook(i) { const r = Math.sin((i + 3) * 7919) * 1e4; return { people: i, body: RW.People.gender(i) === 'f' ? 'w' : 'm', size: 0.96 + (r - Math.floor(r)) * 0.08 }; }
   async function makePlayer() {
     const fig = await E.kit.make(S.look);
     G.cam = { yaw: Math.PI, pitch: 0.32, dist: 6.5, cx: 0, cy: 0, cz: 0 };
@@ -247,8 +290,8 @@
     a.populated = true;
     const add = async (look, o) => {
       { const k = D.NAMES.indexOf(o.name); if (k >= 0 && look && (look.body === 'w') !== (k % 2 === 0)) o.name = D.NAMES[k ^ 1]; }   // Name passt zum Körper (Liste: abwechselnd weiblich/männlich)
-      const fig = await E.kit.make(look); a.group.add(fig.root);
-      const n = Object.assign({ fig, pos: new T.Vector3(o.x, o.y || 0, o.z), ry: o.ry || 0, look }, o); fig.root.position.copy(n.pos); fig.root.rotation.y = n.ry;
+      const fig = (look && look.people != null && RW.People && await RW.People.make(look.people, { size: look.size })) || await E.kit.make(look); a.group.add(fig.root);
+      const n = Object.assign({ fig, pos: new T.Vector3(o.x, o.y || 0, o.z), ry: o.ry || 0, look, wait: 0, people: !!fig.people, jog: !!fig.people && o.kind === 'walker' && (o.talk || 0) % 6 === 5 }, o); fig.root.position.copy(n.pos); fig.root.rotation.y = n.ry;
       fig.play(o.anim || 'idle', { fade: 0 }); if (o.anim) fig.mixer.update(Math.random() * 3);
       a.npcs.push(n); return n;
     };
@@ -256,11 +299,11 @@
       const n = a.npcCount;
       await Promise.all(Array.from({ length: n }, (_, i) => {
         const k = (i * 5) % a.walk.length, p = a.walk[k];
-        return add(randLook(i), { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[i % D.NAMES.length], talk: i });
+        return add(personLook(i), { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[i % D.NAMES.length], talk: i });
       }));
       // Grüppchen am Brunnen
-      await add(randLook(50), { x: 7.8, z: 13.5, ry: -2.5, kind: 'stand', anim: 'idle', name: 'Ayla', talk: 4 });
-      await add(randLook(51), { x: 8.8, z: 12.2, ry: -0.9, kind: 'stand', anim: 'yes', name: 'Can', talk: 2 });
+      await add(personLook(12), { x: 7.8, z: 13.5, ry: -2.5, kind: 'stand', anim: 'talk', name: 'Ayla', talk: 4 });
+      await add(personLook(9), { x: 8.8, z: 12.2, ry: -0.9, kind: 'stand', anim: 'laugh', name: 'Can', talk: 2 });
       // Fans: jeder Spaziergänger hat einen Lieblingssender
       a.npcs.forEach((n, i) => { if (n.kind === 'walker' || n.kind === 'stand') n.fan = D.STATIONS[(i * 5 + 3) % D.STATIONS.length].slug; });
       // ricorewi am RicoReWi.de-Schild, Superfan, Journalisten, Gäste aus anderen Spielen, Leute im Café
@@ -273,7 +316,7 @@
         if (fig) { a.group.add(fig.root); const n = { fig, pos: new T.Vector3(gs.x, 0, gs.z), ry: 0, kind: 'guest', guest: gs, name: gs.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n); }
         else { const n = await add(look, { x: gs.x, z: gs.z, kind: 'guest', guest: gs, name: gs.name, anim: 'idle' }); if (gs.pet) { const pet = await E.guest(gs.pet, 0.7); if (pet) { a.group.add(pet.root); n.pet = pet; pet.root.position.set(gs.x + 1, 0, gs.z); } } }
       }
-      for (const [i, seat] of (a.cafeSeats || []).slice(0, 3).entries()) await add(randLook(200 + i), { x: seat.x, z: seat.z, ry: seat.ry, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 11) % D.NAMES.length], talk: i + 6, fan: D.STATIONS[(i * 4 + 1) % D.STATIONS.length].slug });
+      for (const [i, seat] of (a.cafeSeats || []).slice(0, 3).entries()) await add(personLook(4 + i * 3), { x: seat.sx, z: seat.sz, ry: seat.sry, kind: 'stand', anim: 'sit', sat: true, name: D.NAMES[(i + 11) % D.NAMES.length], talk: i + 6, fan: D.STATIONS[(i * 4 + 1) % D.STATIONS.length].slug });
     } else if (a.id.startsWith('club:')) {
       const st = D.station(a.id.slice(5));
       await add({ body: 'm', skin: '#b07a4e', hair: { style: 'buzz', color: '#1d1612' }, top: '#1d1d22', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: st.color, hat: { type: 'sunglasses', color: '#111' } }, { x: a.djSpot.x, z: a.djSpot.z, ry: 0, kind: 'dj', anim: 'dance', name: 'DJ ' + st.name.split(/[\s-]/)[0] });
@@ -287,15 +330,16 @@
     } else if (a.id === 'mall') {
       for (const sf of a.staff) await add(sf.look, { x: sf.x, z: sf.z, ry: sf.ry, kind: 'staff', shop: sf.id, anim: 'idle', name: sf.name, role: sf.role });
       for (const mq of a.mannequins) { const n = await add(mq.look, { x: mq.x, z: mq.z, ry: 0, kind: 'mannequin', anim: 'idle', name: 'Schaufensterpuppe' }); if (n && n.fig.mixer) n.fig.mixer.timeScale = 0; }
-      for (let i = 0; i < [2, 4, 6][E.q]; i++) await add(randLook(300 + i), { x: -12 + i * 4.5, z: 2 + (i % 2) * 4, ry: (i % 2 ? 1 : -1) * 2.5, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 5) % D.NAMES.length], talk: i + 2, fan: D.STATIONS[(i * 3 + 2) % D.STATIONS.length].slug });
+      for (let i = 0; i < [2, 4, 6][E.q]; i++) await add(personLook(5 + i * 2), { x: -12 + i * 4.5, z: 2 + (i % 2) * 4, ry: (i % 2 ? 1 : -1) * 2.5, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 5) % D.NAMES.length], talk: i + 2, fan: D.STATIONS[(i * 3 + 2) % D.STATIONS.length].slug });
     }
     // Brainrot-Gäste auch in Freibad und Mall
-    for (const b of D.BRAINROT.filter(x => x.area === a.id)) { const gs = D.brainrotGuest(b), fig = RW.Guests3D.brainrot(b.br, 1.45); if (!fig) continue; a.group.add(fig.root); const n = { fig, pos: new T.Vector3(gs.x, 0, gs.z), ry: 0, kind: 'guest', guest: gs, name: gs.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n); }
-    if (a.id === 'pool') {
-      await Promise.all(Array.from({ length: a.npcCount }, (_, i) => { const k = (i * 3) % a.walk.length, p = a.walk[k]; const l = randLook(400 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; return add(l, { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[(i + 3) % D.NAMES.length], talk: i, fan: 'yourtime-fm' }); }));
-      for (let i = 0; i < [2, 4, 6][E.q]; i++) { const l = randLook(500 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = null; await add(l, { x: -9 + i * 3.5, z: -10 + (i % 3) * 3.5, ry: Math.PI / 2, kind: 'swimmer', anim: 'swim', name: D.NAMES[(i + 9) % D.NAMES.length], talk: i + 4, dir: i % 2 ? 1 : -1, y: -1.3 }); }
-      for (const [i, lg] of a.loungers.slice(0, [2, 4, 6][E.q]).entries()) { const l = randLook(600 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = { type: 'sunglasses', color: '#111' }; await add(l, { x: lg.x + 1.2, z: lg.z, ry: -Math.PI / 2, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 13) % D.NAMES.length], talk: i + 1, fan: 'yourtime-fm' }); }
-      await add({ body: 'm', skin: '#d39a6a', hair: { style: 'buzz', color: '#1d1612' }, top: '#e0503a', topStyle: 'tank', bottom: '#e0503a', bottomStyle: 'shorts', shoes: '#f5f5ff', hat: { type: 'cap', color: '#e0503a' } }, { x: -4, z: 2.6, ry: Math.PI, kind: 'stand', anim: 'idle', name: 'Bademeister Bernd', talk: 0, y: 2 });
+    for (const b of D.BRAINROT.filter(x => x.area === a.id || (x.area === 'pool' && a.pool))) { const gs = D.brainrotGuest(b); if (b.area === 'pool' && a.pool) { gs.x = a.pool.ox - b.x; gs.z = a.pool.oz - b.z; } const fig = RW.Guests3D.brainrot(b.br, 1.45); if (!fig) continue; a.group.add(fig.root); const n = { fig, pos: new T.Vector3(gs.x, 0, gs.z), ry: 0, kind: 'guest', guest: gs, name: gs.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n); }
+    if (a.pool) {   // Freibad (Stadtteil im Süden): Badegäste, Schwimmer, Leute auf den Liegen, Bademeister
+      const P = a.pool, wi = P.wi || [];
+      await Promise.all(Array.from({ length: [2, 4, 6][E.q] }, (_, i) => { const k = wi[(i * 3) % Math.max(1, wi.length)] || 0, p = a.walk[k]; const l = randLook(400 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; return add(l, { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[(i + 3) % D.NAMES.length], talk: i, fan: 'yourtime-fm', zone: 'pool' }); }));
+      for (let i = 0; i < [2, 4, 6][E.q]; i++) { const l = randLook(500 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = null; await add(l, { x: P.ox + 9 - i * 3.5, z: P.oz + 10 - (i % 3) * 3.5, ry: -Math.PI / 2, kind: 'swimmer', anim: 'swim', name: D.NAMES[(i + 9) % D.NAMES.length], talk: i + 4, dir: i % 2 ? 1 : -1, y: -1.3, sx0: P.ox - 10.5, sx1: P.ox + 10.5 }); }
+      for (const [i, lg] of a.loungers.slice(0, [2, 4, 6][E.q]).entries()) { const l = randLook(600 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = { type: 'sunglasses', color: '#111' }; await add(l, { x: lg.x - 1.2, z: lg.z, ry: Math.PI / 2, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 13) % D.NAMES.length], talk: i + 1, fan: 'yourtime-fm' }); }
+      await add({ body: 'm', skin: '#d39a6a', hair: { style: 'buzz', color: '#1d1612' }, top: '#e0503a', topStyle: 'tank', bottom: '#e0503a', bottomStyle: 'shorts', shoes: '#f5f5ff', hat: { type: 'cap', color: '#e0503a' } }, { x: P.ox + 4, z: P.oz - 2.6, ry: 0, kind: 'stand', anim: 'idle', name: 'Bademeister Bernd', talk: 0, y: 2 });
     } else if (a.extraNpcs) {
       for (const o of a.extraNpcs) await add(o.look || randLook(o.seed), o);
     } else if (a.id === 'studio') {
@@ -463,6 +507,7 @@
     if (RW.Esc.act(it)) return;
     if (RW.EscMuseum.act(it)) return;
     if (RW.Snacks.act(it)) return;
+    if (RW.Fest.act(it)) return;
     if (RW.Venues.act(it)) return;
     if (it.kind === 'dive') return dive();
     if (it.kind === 'cafe' && !it.go) return RW.Life.choice(it.label.replace(/^\S+\s/, ''), '', [{ icon: '☕', label: 'Etwas essen und trinken', run: () => { openPanel(null); act2(Object.assign({}, it, { go: 1 })); } }, { icon: '🚽', label: 'Toilette benutzen', run: () => RW.Life.doInt('toilet') }, { icon: '🧼', label: 'Hände waschen', run: () => RW.Life.doInt('washHands') }]);
@@ -498,7 +543,7 @@
   }
   function openBus() {
     const here = G.area.id;
-    $('busList').innerHTML = [['city', '🏙️ RicoReWi City (Platz)'], ['pool', '🏖️ Freibad']].filter(x => x[0] !== here).map(x => `<button type="button" data-bus="${x[0]}">${x[1]}</button>`).join('') + '<p class="hint">Bald fahren Busse zu weiteren Orten.</p>';
+    $('busList').innerHTML = [['city', '🏙️ RicoReWi City (Platz)'], ['pool', '🏖️ Freibad (Süden)'], ['fest', '🎡 Festplatz (Westen)']].filter(x => x[0] !== here).map(x => `<button type="button" data-bus="${x[0]}">${x[1]}</button>`).join('') + '<p class="hint">Freibad und Festplatz erreichst du auch zu Fuß – folge den Wegweisern.</p>';
     openPanel('pBus');
   }
   async function restyle(change, price, what) {
@@ -961,7 +1006,7 @@
     if (G.area && G.area.id === 'city') { const [mx, my] = P(G.player.pos.x, G.player.pos.z); g.fillStyle = '#fff'; g.strokeStyle = '#ff3d8b'; g.lineWidth = 3; g.beginPath(); g.arc(mx, my, 8, 0, 7); g.fill(); g.stroke(); }
     const dests = [{ n: '⛲ Platz & Brunnen', x: 0, z: 20, ry: Math.PI }, { n: '📡 Funkturm', x: 0, z: -9, ry: Math.PI }].concat(
       doors.map(d => ({ n: (d.to === 'club' ? '🎧 ' + D.station(d.station).name : d.to === 'studio' ? '🎙️ AnMaCha City – Studio' : d.to === 'arcade' ? '🕹️ Spielhalle' : d.to === 'mall' ? '🛍️ RicoReWi Mall (Merch, Friseur, Tattoo)' : d.to === 'esc' ? '🎤 Douze Points Arena (Song Contest)' : d.to === 'kino' ? '🎬 RicoReWi Kino (Filme)' : d.to === 'karaoke' ? '🎙️ Karaoke-Bar „Mic Drop“' : '🏠 Mein Zuhause'), x: d.x, z: d.z, door: d })),
-      [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }, { n: '🚌 Bushaltestelle (Freibad)', x: 38.6, z: -18, ry: -Math.PI / 2 }]);
+      [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }, { n: '🏖️ Freibad (Süden)', x: 0, z: 70, ry: 0 }, { n: '🎡 Festplatz – Weihnachtsmarkt/Kirmes (Westen)', x: -84, z: 1.5, ry: -Math.PI / 2 }, { n: '🚌 Bushaltestelle', x: 38.6, z: -18, ry: -Math.PI / 2 }]);
     $('mapList').innerHTML = dests.map((d, i) => `<button type="button" data-i="${i}">${esc(d.n)}</button>`).join('');
     $('mapList').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = dests[+b.dataset.i]; openPanel(null); travel(d); };
     openPanel('pMap');
@@ -979,6 +1024,8 @@
   function onlineCtx() {
     return {
       name: () => S.name || '',
+      ticket: () => S.nameTk || '',
+      onNameTaken: nm => { if (S.name === nm) return; toast('🔒 Der Name „' + S.name + '“ gehört schon jemand anderem – du spielst als ' + nm + '. Im Titelbild kannst du einen eigenen wählen.', 6000); S.name = nm; S.nameTk = ''; save(); },
       look: () => S.look,
       player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +(p.pose ? p.poseY : p.y).toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.pose === 'sit' ? 'sit' : p.pose === 'lie' ? 'down' : p.fig.curName || 'idle', h: p.hold || ''  }; },
       onAnim: (r, an) => remoteCar(r, an === 'drive'),
@@ -1037,7 +1084,7 @@
   async function gotoArea(id) {
     openPanel(null);
     if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
-    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'home', 'esc', 'escmuseum', 'kino', 'karaoke'].includes(id)) return enter(id);
+    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'fest', 'home', 'esc', 'escmuseum', 'kino', 'karaoke'].includes(id)) return enter(id);
   }
 
   // ---------------------------------------------------------------- Bewegung und Kamera
@@ -1189,17 +1236,30 @@
       if (n.kind === 'walker' && !n.talking) {
         const w = a.walk[n.to];
         tmp.set(w[0] - n.pos.x, 0, w[1] - n.pos.z); const d = tmp.length();
-        if (n.wait > 0) { n.wait -= dt; if (n.fig.curName !== 'idle') n.fig.play('idle'); }
+        // Leben in der Stadt: stehen bleiben und quatschen, dem Spieler zuwinken, joggen, an Wegpunkten umschauen
+        const pp = G.player.pos, pd = Math.hypot(pp.x - n.pos.x, pp.z - n.pos.z);
+        if (n.wait <= 0 && !n.waved && pd < 3.2 && Math.random() < dt * 0.8) { n.waved = true; n.wait = 2.2; n.waveT = 2.2; n.face = Math.atan2(pp.x - n.pos.x, pp.z - n.pos.z); }
+        if (pd > 12) n.waved = false;
+        if (n.wait <= 0 && !n.chat && n.people && Math.random() < dt * 0.05) { const o = a.npcs.find(m => m !== n && m.kind === 'walker' && !m.chat && !m.talking && m.wait <= 0 && Math.hypot(m.pos.x - n.pos.x, m.pos.z - n.pos.z) < 3); if (o) { const t2 = 6 + Math.random() * 8; n.chat = o; o.chat = n; n.wait = o.wait = t2; n.face = Math.atan2(o.pos.x - n.pos.x, o.pos.z - n.pos.z); o.face = n.face + Math.PI; } }
+        if (n.wait > 0) {
+          n.wait -= dt;
+          if (n.face != null) { let dr = n.face - n.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); n.ry += dr * Math.min(1, dt * 5); }
+          const want = n.waveT > 0 ? 'wave' : n.chat ? (Math.sin(n.wait * 0.7 + (n.talk || 0)) > 0.4 ? 'laugh' : 'talk') : 'idle';
+          if (n.waveT > 0) n.waveT -= dt;
+          if (n.fig.curName !== want) n.fig.play(want);
+          if (n.wait <= 0) { n.chat = null; n.face = null; }
+        }
         else if (d < 0.4) { n.at = n.to; const nb = a.edges[n.at]; n.to = nb[(Math.random() * nb.length) | 0]; if (Math.random() < 0.25) n.wait = 2 + Math.random() * 4; }
         else {
-          const sp = 1.35; n.pos.addScaledVector(tmp.normalize(), Math.min(d, sp * dt));
+          const jog = n.jog && n.people, sp = jog ? 3.1 : 1.35; n.pos.addScaledVector(tmp.normalize(), Math.min(d, sp * dt));
           const tr = Math.atan2(tmp.x, tmp.z); let dr = tr - n.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); n.ry += dr * Math.min(1, dt * 6);
-          if (n.fig.curName !== 'walk') n.fig.play('walk');
+          if (n.fig.curName !== (jog ? 'run' : 'walk')) n.fig.play(jog ? 'run' : 'walk');
         }
         n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry;
       }
       else if ((n.kind === 'superfan' || n.kind === 'journalist' || n.kind === 'guest') && !n.talking) moveSmart(n, dt);
-      else if (n.kind === 'swimmer' && !n.talking) { n.pos.x += n.dir * dt * 1.1; if (n.pos.x > 10.5 || n.pos.x < -10.5) n.dir *= -1; n.ry = n.dir > 0 ? Math.PI / 2 : -Math.PI / 2; n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry; }
+      else if (n.kind === 'swimmer' && !n.talking) { n.pos.x += n.dir * dt * 1.1; if (n.pos.x > (n.sx1 != null ? n.sx1 : 10.5) || n.pos.x < (n.sx0 != null ? n.sx0 : -10.5)) n.dir *= -1; n.ry = n.dir > 0 ? Math.PI / 2 : -Math.PI / 2; n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry; }
+      if (n.hold) RW.Snacks.follow(n);
       // Figuren weit weg seltener animieren (spart Leistung)
       const far = n.pos.distanceToSquared(G.player.pos) > 900;
       n.skip = (n.skip || 0) + dt; if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
@@ -1207,7 +1267,7 @@
   }
 
   // ---------------------------------------------------------------- Hauptschleife
-  let last = performance.now(), dayT = 0;
+  let last = performance.now(), dayT = 0, zoneT = 0;
   function loop() {
     requestAnimationFrame(loop);
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt;
@@ -1216,6 +1276,9 @@
     updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
+    // Stadtteile (Freibad, Festplatz): eigener Name und eigenes Radio, sobald man drin ist
+    zoneT -= dt; if (zoneT <= 0) { zoneT = 0.4; const a = G.area, p = G.player.pos, z = (a.zones || []).find(q => p.x > q.x0 && p.x < q.x1 && p.z > q.z0 && p.z < q.z1) || null;
+      if (z !== G.zone) { G.zone = z; $('area').textContent = z ? (z.icon || '📍') + ' ' + z.name : areaName(a); setRadio(z && z.station ? z.station : areaStation(a)); if (z) toast((z.icon || '📍') + ' ' + z.name + (z.hint ? ' – ' + z.hint : ''), 2600); } }
     updateCamera(dt);
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
     E.render(); RW.EscMuseum.post(); RW.Screen3D.post();
@@ -1234,9 +1297,13 @@
     $('netChip').addEventListener('click', openOnline);
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', back));
     // Titel
-    $('btnPlay').addEventListener('click', () => {
+    $('btnPlay').addEventListener('click', async () => {
       if (!G.worldOk) { checkWorld(); return; }
-      const nm = $('titleName').value.trim().slice(0, 16); if (nm) S.name = nm; if (!S.name) S.name = 'Gast' + Math.floor(100 + Math.random() * 900);
+      if (G.starting) return;
+      const nm = $('titleName').value.trim().slice(0, 16);
+      G.starting = true; const ok = nm ? await nameClaim(nm) : true; G.starting = false; if (!ok) return;
+      if (nm && !cloudUser()) { if (nm !== S.name) S.nameTk = ''; S.name = nm; } else if (nm && !S.nameTk) S.name = nm;
+      if (!S.name) S.name = 'Gast' + Math.floor(100 + Math.random() * 900);
       G.started = true; dailyQuests();
       RW.Community.daily(); openPanel(null); setRadio(G.radio); hud(); renderCmd(); save();
       if (S.help) { S.help = false; save(); setTimeout(() => openPanel('pHelp'), 600); }
@@ -1244,7 +1311,8 @@
       refreshBoards(); setInterval(refreshBoards, 60000); drawCityStatic();
       if (G.pendingArea && G.pendingArea !== 'city') { const a = G.pendingArea; G.pendingArea = null; setTimeout(() => gotoArea(a), 300); }
     });
-    $('btnTitleAvatar').addEventListener('click', () => { $('btnPlay').click(); setTimeout(openAvatar, 50); });
+    $('btnTitleAvatar').addEventListener('click', () => { $('btnPlay').click(); setTimeout(openAvatar, 400); });
+    $('btnTitleCloud').addEventListener('click', () => { openPanel('pSettings'); G.panelBack = 'pTitle'; });
     // Menü
     $('mAvatar').addEventListener('click', openAvatar);
     $('mShop').addEventListener('click', () => openShop());
