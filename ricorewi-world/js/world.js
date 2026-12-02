@@ -255,12 +255,37 @@
   // ---------------------------------------------------------------- Bereiche
   // area = { id, group, colliders, spawn, inter (Ziele zum Ansprechen), update(dt, t), light, sky, nightMats, lamps, station, bounds, onEnter }
   function newArea(id, o) {
-    return Object.assign({ id, group: new T.Group(), colliders: [], inter: [], nightMats: [], lamps: [], updates: [], npcs: [], spots: [], bounds: { x0: -12, z0: -12, x1: 12, z1: 12 } }, o || {});
+    return Object.assign({ id, group: new T.Group(), colliders: [], inter: [], nightMats: [], lamps: [], updates: [], npcs: [], spots: [], zones: [], bounds: { x0: -12, z0: -12, x1: 12, z1: 12 } }, o || {});
   }
 
   // ======================================================== STADT
+  // Stadtteile außerhalb der Innenstadt [x0, z0, x1, z1]: Freibad (Süden), Festplatz (Westen)
+  const DISTRICTS = [[-40, 72, 40, 134], [-150, -32, -86, 36]];
+  E.DISTRICTS = DISTRICTS;
+  /** Fußwege zu den Stadtteilen: Gasse zwischen den Süd-Clubs zum Freibad, Gasse zwischen Spielhalle und Wohnhaus zum Festplatz */
+  function paths(a) {
+    const G = a.group, pav = E.pbr('paving', 1, { rough: 0.8, color: '#d8d2c6' }), curb = new T.MeshStandardMaterial({ color: '#9a9ca3', roughness: 0.85 });
+    const strip = (cx, cz, w, d) => { const p = plane(w, d, pav, [Math.max(1, w / 3), Math.max(1, d / 3)]); p.rotation.x = -Math.PI / 2; p.position.set(cx, 0.008, cz); G.add(p); };
+    strip(0, 60, 4, 28); strip(-75.5, 1.5, 21, 6.5);
+    // Wegweiser
+    const sign = (x, z, ry, txt, col) => { const s2 = E.neonSign(txt, col, null, 3.4, 0.8); s2.position.set(x, 3.2, z); s2.rotation.y = ry; G.add(s2); addPole(G, x, z, 3); };
+    sign(2.6, 40.6, Math.PI, '🏖️ Freibad geradeaus', '#22d3ee'); sign(-41.6, 5.6, Math.PI / 2, '🎡 Festplatz geradeaus', '#ffd45a');
+    // Laternen entlang der Wege
+    E.model('props/street_lamp_01.glb', 5.2).then(m => { for (const [x, z, ry] of [[2.6, 66, Math.PI / 2], [-2.6, 66, -Math.PI / 2], [-80, 5.4, Math.PI]]) { const l = m.clone(); l.position.set(x, 0, z); l.rotation.y = ry; G.add(l); } });
+    void curb;
+    // Wegpunkte der Bewohner bis in die Stadtteile verlängern
+    const add = (x, z) => { a.walk.push([x, z]); a.edges.push([]); return a.walk.length - 1; };
+    const link = (p, q) => { a.edges[p].push(q); a.edges[q].push(p); };
+    const nearest = (x, z) => { let b = 0, bd = 1e9; a.walk.forEach((w, i) => { const d = Math.hypot(w[0] - x, w[1] - z); if (d < bd) { bd = d; b = i; } }); return b; };
+    // Süden → Freibad
+    const s1 = add(0, 44), s2 = add(0, 62), s3 = add(0, 76); link(nearest(0, 34), s1); link(s1, s2); link(s2, s3);
+    if (a.pool) { const pw = a.pool.wi = a.pool.walk.map(w => add(w[0], w[1])); pw.forEach((k, i) => link(k, pw[(i + 1) % pw.length])); let b = pw[0], bd = 1e9; for (const k of pw) { const d = Math.hypot(a.walk[k][0], a.walk[k][1] - 76); if (d < bd) { bd = d; b = k; } } link(s3, b); }
+    // Westen → Festplatz
+    const w1 = add(-41, 1.5), w2 = add(-70, 1.5), w3 = add(-90, 1.5); link(nearest(-41, 0), w1); link(w1, w2); link(w2, w3);
+    if (a.fest && a.fest.walk) { const fw = a.fest.walk.map(w => add(w[0], w[1])); fw.forEach((k, i) => { if (i) link(fw[i - 1], k); }); link(fw[fw.length - 1], fw[3]); link(w3, fw[0]); }
+  }
   E.buildCity = async function () {
-    const a = newArea('city', { bounds: { x0: -82, z0: -72, x1: 82, z1: 72 }, spawn: { x: 0, z: 20, ry: Math.PI } });
+    const a = newArea('city', { bounds: { x0: -152, z0: -72, x1: 82, z1: 136 }, spawn: { x: 0, z: 20, ry: Math.PI } });
     const G = a.group;
     // Licht
     const hemi = new T.HemisphereLight('#dbeaff', '#5a5a48', 0.8), sun = new T.DirectionalLight('#fff3dc', 2);
@@ -270,7 +295,8 @@
     a.fog = [80, 330];
 
     // Boden: Rasen, Straßenring, Gehwege, Platz
-    const grass = plane(600, 600, E.pbr('grass', 120, { rough: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02; G.add(grass);
+    // Rasen mit Aussparung für die Becken des Freibads (Süden)
+    { const gm = E.pbr('grass', 1, { rough: 1 }); for (const [x0, z0, x1, z1] of [[-300, -300, 300, 89], [-300, 123, 300, 300], [-300, 89, -30, 123], [30, 89, 300, 123]]) { const gp = plane(x1 - x0, z1 - z0, gm, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); } }
     const asph = E.pbr('asphalt', 1, { rough: 0.9 }), pav = E.pbr('paving', 1, { rough: 0.8 });
     const strip = (cx, cz, w, d, m, rep, y) => { const p = plane(w, d, m, rep); p.rotation.x = -Math.PI / 2; p.position.set(cx, y || 0, cz); G.add(p); return p; };
     strip(0, 0, 180, 150, pav, [36, 30], 0.005);   // Gehwegfläche der Innenstadt
@@ -327,6 +353,7 @@
     // Hintergrund-Skyline (nur Fassaden, ohne Kollision)
     for (let i = 0; i < 26; i++) {
       const ang = i / 26 * Math.PI * 2, rr = 120 + (i % 3) * 18, h = 30 + ((i * 37) % 50), w = 18 + (i % 4) * 5;
+      { const bx = Math.cos(ang) * rr, bz = Math.sin(ang) * rr; if (DISTRICTS.some(d => bx + w / 2 > d[0] - 6 && bx - w / 2 < d[2] + 6 && bz + w / 2 > d[1] - 6 && bz - w / 2 < d[3] + 6)) continue; }
       const b = box(w, h, w, fm[i % 3]); b.position.set(Math.cos(ang) * rr, h / 2, Math.sin(ang) * rr); b.castShadow = false; G.add(b);
       fitUV(b, w, h);
     }
@@ -371,11 +398,18 @@
     const link = (p, q) => { a.edges[p].push(q); a.edges[q].push(p); };
     for (let k = 0; k < 8; k++) link(k, (k + 1) % 8);
     [[0, 8], [8, 9], [8, 10], [9, 14], [10, 15], [9, 20], [10, 19], [4, 11], [11, 12], [11, 13], [12, 14], [13, 15], [12, 22], [13, 21], [14, 16], [14, 6], [15, 2], [15, 17], [15, 18]].forEach(e => link(e[0], e[1]));
-    a.npcCount = [4, 8, 12][E.q];
     a.station = null;
     buildKinoOut(a); buildKaraokeOut(a);   // zuletzt: räumt den Bauplatz von Laternen/Bäumen frei
+    // Neue Stadtteile zu Fuß: Freibad im Süden, Festplatz (Weihnachtsmarkt, Kirmes, Open-Air-Konzerte) im Westen
+    await poolDistrict(a, 0, 103);
+    await RW.Fest.build(a, E);
+    paths(a);
+    a.npcCount = [6, 12, 16][E.q];
     return a;
   };
+  E.fitUV = (m, w, h) => fitUV(m, w, h);
+  /** Stadt-Fassaden (Ziegel, Fenster leuchten nachts) – auch für Wohnung und Innenhof */
+  E.facadeMats = a => ['fac018', 'fac019', 'fac020'].map(f => { const m = E.pbr(f, 1, { rough: 0.9, emi: '#ffd9a0' }); m.userData.nightMax = 1.6; a.nightMats.push(m); return m; });
   function fitUV(mesh, w, h) {   // Fassadentextur im Maßstab ~ 10 m je Kachel
     const uv = mesh.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 10, uv.getY(i) * h / 10);
   }
@@ -512,7 +546,7 @@
       const t = table.clone(); t.position.set(tx, 0, tz); g.add(t);
       const p = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 2.4, 8), pole); p.position.set(tx, 1.2, tz); g.add(p);
       const u = new T.Mesh(new T.ConeGeometry(1.4, 0.5, 16, 1, true), umb); u.position.set(tx, 2.45, tz); u.castShadow = E.q > 0; g.add(u);
-      for (const [cx, cz, ry] of [[0.75, 0, -Math.PI / 2], [-0.75, 0, Math.PI / 2]]) { const c = chair.clone(); c.position.set(tx + cx, 0, tz + cz); c.rotation.y = ry; g.add(c); a.cafeSeats.push({ x: x + tx + cx * 1.6, z: z + tz, ry: ry + Math.PI }); }
+      for (const [cx, cz, ry] of [[0.75, 0, -Math.PI / 2], [-0.75, 0, Math.PI / 2]]) { const c = chair.clone(); c.position.set(tx + cx, 0, tz + cz); c.rotation.y = ry; g.add(c); a.cafeSeats.push({ x: x + tx + cx * 1.6, z: z + tz, ry: ry + Math.PI, sx: x + tx + cx, sz: z + tz, sry: ry }); }
       a.colliders.push(rect(x + tx, z + tz, 2.2, 0.9));
     }
     a.colliders.push(rect(x, z - 2.6, 4.4, 1.8));
@@ -1017,15 +1051,10 @@
   };
 
   // ---- Freibad: großes Becken zum Schwimmen, Kinderbecken, Sprungturm, Rutsche, Liegewiese, Pool-Bar mit YourTime-FM
-  E.buildPool = async function () {
-    const a = newArea('pool', { bounds: { x0: -38, z0: -30, x1: 38, z1: 30 }, spawn: { x: 0, z: 24, ry: Math.PI }, station: 'yourtime-fm' });
+  // Freibad liegt jetzt in der Stadt (Süden, zu Fuß erreichbar): Inhalt in lokalen Koordinaten, die Stadt verschiebt und dreht ihn (poolDistrict)
+  function poolContent() {
+    const a = newArea('pool', { station: 'yourtime-fm' });
     const G = a.group;
-    const hemi = new T.HemisphereLight('#dbeaff', '#5a5a48', 0.8), sun = new T.DirectionalLight('#fff3dc', 2);
-    sun.castShadow = E.q > 0; sun.shadow.mapSize.set(E.q > 1 ? 2048 : 1024, E.q > 1 ? 2048 : 1024); const sc = sun.shadow.camera; sc.left = sc.bottom = -45; sc.right = sc.top = 45; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004;
-    G.add(hemi, sun, sun.target); a.light = { hemi, sun }; a.sky = E.makeSky(); G.add(a.sky); a.fog = [70, 260];
-    // Wiese rund um das Bad (das Deck in der Mitte bleibt offen, damit die Becken nach unten frei sind)
-    const grassM = E.pbr('grass', 1, { rough: 1 });
-    for (const [x0, z0, x1, z1] of [[-200, -200, 200, -20], [-200, 14, 200, 200], [-200, -20, -30, 14], [30, -20, 200, 14]]) { const gp = plane(x1 - x0, z1 - z0, grassM, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); }
     // Becken: Kacheln aus der Zeichenfläche, Wasser mit bewegter Normalenkarte
     const tile = E.canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#e8f6fb'; c.fillRect(0, 0, w, h); c.fillStyle = '#7fc6e4'; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2 === 0) c.fillRect(x * 32 + 1, y * 32 + 1, 30, 30); c.strokeStyle = '#c8e6f2'; c.lineWidth = 2; for (let i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32, h); c.moveTo(0, i * 32); c.lineTo(w, i * 32); c.stroke(); } });
     tile.wrapS = tile.wrapT = T.RepeatWrapping; tile.repeat.set(8, 4);
@@ -1080,17 +1109,31 @@
     // Zaun und Eingang mit Bus
     const fenceM = new T.MeshStandardMaterial({ color: '#2a2d38', metalness: 0.6, roughness: 0.4 });
     for (const [x, z, w, d] of [[0, -30, 76, 0.1], [-38, 0, 0.1, 60], [38, 0, 0.1, 60], [-21, 30, 34, 0.1], [21, 30, 34, 0.1]]) { const f = box(w, 1.4, d, fenceM); f.position.set(x, 0.7, z); f.material = fenceM; G.add(f); }
-    const gate = E.neonSign('Freibad RicoReWi City', '#22d3ee', null, 6, 1.5); gate.position.set(0, 3.4, 29.9); gate.rotation.y = Math.PI; G.add(gate);
-    a.inter.push({ x: 0, z: 27.5, r: 2.4, kind: 'bus', label: '🚌 Bus zurück in die Stadt' });
+    const gate = E.neonSign('Freibad RicoReWi City', '#22d3ee', null, 6, 1.5); gate.position.set(0, 3.4, 30.1); G.add(gate);
+    for (const gx of [-3.4, 3.4]) { const gp = new T.Mesh(new T.CylinderGeometry(0.12, 0.14, 4.2, 10), fenceM); gp.position.set(gx, 2.1, 30); G.add(gp); }
     // Wasser- und Bodenhöhe für Schwimmen und Spieler
     a.groundAt = (x, z) => { for (const pl of pools) if (x > pl.x0 + 0.2 && x < pl.x1 - 0.2 && z > pl.z0 + 0.2 && z < pl.z1 - 0.2) return pl.swim ? -1.3 : -pl.depth; return 0; };
     a.waterAt = (x, z) => pools.some(pl => pl.swim && x > pl.x0 + 0.2 && x < pl.x1 - 0.2 && z > pl.z0 + 0.2 && z < pl.z1 - 0.2);
     a.walk = [[-20, 4], [-10, 3], [0, 3], [10, 3], [20, 4], [27, -6], [20, -16], [0, -16], [-20, -16], [-27, -6]];
     a.edges = a.walk.map((_, i) => [(i + 1) % a.walk.length, (i + a.walk.length - 1) % a.walk.length]);
-    a.npcCount = [3, 5, 7][E.q];
-    a.sparkSpots = [];
     return a;
-  };
+  }
+  /** Freibad als Stadtteil: lokale Lage (x, z) → Stadt (Mitte ox/oz, um 180° gedreht, Eingang zeigt zur Stadt) */
+  async function poolDistrict(a, ox, oz) {
+    const p = poolContent(), g = p.group; g.position.set(ox, 0, oz); g.rotation.y = Math.PI; a.group.add(g);
+    const W = (x, z) => [ox - x, oz - z], L = (x, z) => [ox - x, oz - z];
+    for (const c of p.colliders) { const [x0, z0] = W(c.x1, c.z1), [x1, z1] = W(c.x0, c.z0); a.colliders.push({ x0, z0, x1, z1 }); }
+    for (const it of p.inter) { const [x, z] = W(it.x, it.z); a.inter.push(Object.assign({}, it, { x, z })); }
+    a.loungers = p.loungers.map(l => { const [x, z] = W(l.x, l.z); return { x, z }; });
+    a.updates.push(...p.updates);
+    const gA = p.groundAt, wA = p.waterAt;
+    a.groundAt = (x, z) => { if (Math.abs(x - ox) > 40 || Math.abs(z - oz) > 40) return 0; const [lx, lz] = L(x, z); return gA(lx, lz); };
+    a.waterAt = (x, z) => { if (Math.abs(x - ox) > 40 || Math.abs(z - oz) > 40) return false; const [lx, lz] = L(x, z); return wA(lx, lz); };
+    a.pool = { ox, oz, x0: ox - 38, z0: oz - 30, x1: ox + 38, z1: oz + 30, walk: p.walk.map(w => W(w[0], w[1])), swimX: [ox - 10.5, ox + 10.5], swimZ: oz + 6 };
+    a.zones.push({ id: 'pool', name: 'Freibad', icon: '🏖️', hint: 'Pool-Bar mit YourTime-FM', station: 'yourtime-fm', x0: ox - 38, z0: oz - 30, x1: ox + 38, z1: oz + 30 });
+  }
+  E.poolSpot = () => ({ x: 0, z: 70, ry: 0 });
+  E.festSpot = () => ({ x: -84, z: 1.5, ry: -Math.PI / 2 });
   function rail2() { return new T.MeshStandardMaterial({ color: '#c0c6d8', metalness: 0.9, roughness: 0.25 }); }
 
   // ---- AnMaCha-Podcast-Studio

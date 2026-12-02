@@ -346,6 +346,39 @@
     "Auf dem Handy liegen rechts vier Aktionstasten wie auf einem Controller: A (✋ Aktion), B (⤒ Springen), X (💃 Emotes) und Y (💬 Chat). Alle weiteren Funktionen – Radio, Karte, Leben, Räume, Bauen und mehr – findest du über die Menü-Taste ☰ darüber.",
     "Im Kinosessel (RicoReWi Kino und ESC-Kino) schaust du automatisch auf die ganze Leinwand, egal in welcher Reihe du sitzt. „🎥 Kamera frei drehen“ schaltet zurück auf die normale Ansicht."
    ]
+  },
+  {
+   "t": "Offene Stadt: Freibad und Festplatz zu Fuß",
+   "p": [
+    "Das Freibad liegt jetzt direkt im Süden der Stadt: Lauf durch die Gasse zwischen den Clubs (Wegweiser „🏖️ Freibad geradeaus“). Im Freibad wechselt das Radio auf YourTime-FM.",
+    "Im Westen liegt der Festplatz – durch die Gasse zwischen Spielhalle und Wohnhaus. Bus und Karte bringen dich auf Wunsch auch direkt hin."
+   ]
+  },
+  {
+   "t": "Weihnachtsmarkt, Kirmes und Konzerte",
+   "p": [
+    "Vom 20. November bis 6. Januar steht auf dem Festplatz der Weihnachtsmarkt: Holzbuden mit Lichterketten und Schnee auf den Dächern, Glühwein-Pyramide, großer Baum und Kinderkarussell. Glühwein, Punsch, Crêpes, Bratwurst, gebrannte Mandeln und Lebkuchen hältst du echt in der Hand.",
+    "Von März bis Oktober ist Kirmes: Riesenrad, Kettenkarussell, Autoscooter, Losbude, Zuckerwatte und Bratwurst. Fahrgeschäfte kosten 1–2 Funken – einfach hingehen und mitfahren; Laufen oder „Zurück“ zum Aussteigen.",
+    "Das ganze Jahr spielt auf der Open-Air-Bühne alle drei Minuten ein neuer Live-Act mit Lichtshow und LED-Wand – das Radio wechselt passend zum Act, sobald du vor der Bühne stehst."
+   ]
+  },
+  {
+   "t": "Deine Wohnung",
+   "p": [
+    "„Deine Wohnung betreten“ bringt dich direkt hinter deine Haustür in die Wohnung. Rundherum liegt ein Innenhof mitten in RicoReWi City. Mit „🏙️ Raus in die Stadt“ an der Tür geht es zurück."
+   ]
+  },
+  {
+   "t": "Fester Name mit Google",
+   "p": [
+    "Wenn du dich im Titelbild über „Konto“ mit Google anmeldest, wird dein Name fest für dich reserviert: Er erscheint auf jedem Gerät automatisch und niemand sonst kann ihn benutzen. Über „Ändern“ kannst du einen anderen freien Namen wählen – der alte wird dann wieder frei."
+   ]
+  },
+  {
+   "t": "Echte Stadtbewohner",
+   "p": [
+    "Die Leute in der Stadt laufen frei herum, bleiben stehen und quatschen miteinander, joggen, winken dir zu und besuchen Freibad und Festplatz. Sie haben echte Kleidung und Bewegungen (Gehen, Laufen, Reden, Lachen, Tanzen, Klatschen, Sitzen)."
+   ]
   }
  ],
  "ratgeber": [
@@ -452,6 +485,12 @@
     "Die News aktualisieren sich automatisch etwa alle 20 Minuten. Ein Klick öffnet den ganzen Beitrag beim Blog.",
     "Unter „📅 Termine“ steht der Countdown bis zur nächsten Show.",
     "Das tägliche Quiz zählt auch für die Tagesaufgabe „ESC-Quiz“."
+   ]
+  },
+  {
+   "t": "Funken auf dem Festplatz",
+   "list": [
+    "An der Losbude (Kirmes) kostet ein Los 1 Funken – mit Glück gewinnst du bis zu 20. Das Riesenrad kostet 2 Funken und fährt eine ganze Runde mit Blick über die Stadt."
    ]
   }
  ],
@@ -570,6 +609,14 @@
   {
    "q": "Warum fragt das Kino, ob Videos von YouTube geladen werden dürfen?",
    "a": "Die Videos kommen direkt vom offiziellen YouTube-Kanal und laufen im erweiterten Datenschutzmodus. Beim Abspielen werden trotzdem Daten wie die IP-Adresse an YouTube/Google übertragen – deshalb fragt das Spiel einmal vorher."
+  },
+  {
+   "q": "Warum muss ich meinen Namen nicht mehr jedes Mal eingeben?",
+   "a": "Dein Name wird im Spielstand gespeichert. Mit Google angemeldet ist er zusätzlich fest für dein Konto reserviert und kommt auf jedem Gerät automatisch – kein anderer Spieler kann ihn dann verwenden."
+  },
+  {
+   "q": "Wo ist der Weihnachtsmarkt?",
+   "a": "Auf dem Festplatz im Westen der Stadt. Im Frühling und Sommer steht dort stattdessen die Kirmes; die Open-Air-Bühne gibt es das ganze Jahr."
   }
  ]
 }

@@ -47,7 +47,7 @@
   async function loop() {
     clearTimeout(timer); if (!ctx) return;
     busy = true;
-    const p = ctx.player(), body = { sid: O.sid, name: ctx.name(), area: O.area || 'city', inst: O.inst, x: p.x, y: p.y, z: p.z, r: p.r, an: p.an, h: p.h || '' };
+    const p = ctx.player(), body = { sid: O.sid, name: ctx.name(), area: O.area || 'city', inst: O.inst, x: p.x, y: p.y, z: p.z, r: p.r, an: p.an, h: p.h || '', tk: ctx.ticket ? ctx.ticket() : '' };
     if (O.lookDirty) body.look = ctx.look();
     if (prev) body.prev = prev;
     if (O.queue.length) body.ev = O.queue[0];
@@ -60,7 +60,7 @@
         if (body.look) O.lookDirty = false; if (body.ev) O.queue.shift(); if (body.prev === prev) prev = null;
         const rtt = Date.now() - sent, off = j.now - (sent + rtt / 2);
         O.off = O.off == null ? off : O.off + (off - O.off) * 0.1;
-        O.id = j.id; O.name = j.name; O.inst = j.inst; if (typeof j.online === 'number') O.online = j.online;
+        O.id = j.id; O.name = j.name; O.inst = j.inst; if (j.nameTaken && ctx.onNameTaken) ctx.onNameTaken(j.name); if (typeof j.online === 'number') O.online = j.online;
         if (j.area === O.area) apply(j.players || []);
         if (j.box && j.box.length && ctx.onBox) ctx.onBox(j.box);
         if (j.news && j.news.length && ctx.onNews) ctx.onNews(j.news);

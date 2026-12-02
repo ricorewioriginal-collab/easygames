@@ -1,6 +1,6 @@
 # RicoReWi World – Herkunft und Lizenzen
 
-Alle Modelle und Texturen sind frei nutzbar (CC0 / Public Domain). Es werden keine Schlüssel gebraucht; Online-Treffen laufen über `../cloud/fire-peer.js`.
+Alle Modelle und Texturen sind frei nutzbar (CC0 / Public Domain) – außer den Stadtbewohnern unten (CC BY 4.0 / MIT, Namensnennung). Es werden keine Schlüssel gebraucht; Online-Treffen laufen über `../cloud/fire-peer.js`.
 
 | Was | Datei(en) | Herkunft | Lizenz |
 |---|---|---|---|
@@ -32,3 +32,11 @@ Live-Radio und „Jetzt läuft“ kommen von laut.fm (`stream.laut.fm`, `api.lau
 - Tattoo-Motive, Merch-Aufdrucke (Senderlogos von RicoReWi Radio) und Freibad/Mall sind eigene Zeichnungen bzw. prozedural im Spiel erzeugt.
 - Haustiere und Tiere der Buchfiguren sind eigene, prozedural erzeugte Modelle (js/pets.js).
 - Figuren im RadioFloh!-Club stammen aus gemeinfreien Werken (Wilhelm Busch, Heinrich Hoffmann, Johanna Spyri, Carlo Collodi, Lewis Carroll, Selma Lagerlöf, Brüder Grimm); gestaltet nach den Original-Büchern, nicht nach späteren Verfilmungen.
+
+## Stadtbewohner (`assets/people/`, `js/people.js`)
+
+| Was | Datei(en) | Herkunft | Lizenz |
+|---|---|---|---|
+| 13 Stadtbewohner (Anzug, Bluse, Rock, Pulli …) | `assets/people/pc_c*.glb` | „Citizen NPC Pack“ von 00amza (Sketchfab), auf das Rocketbox-Skelett gebracht – wie in Pride City (`../pride-city/CREDITS.md`) | CC BY 4.0 |
+| Bewegungen (Stehen, Gehen, Laufen, Winken, Tanzen, Jubeln, Klatschen, Lachen, Sitzen, Reden) | `assets/people/{m,f}_*.glb` | Microsoft Rocketbox Avatar Library | MIT |
+| Titelbild (Key-Art) | `assets/keyart.jpg`, `card.jpg` | RicoReWi | eigenes Bild |
