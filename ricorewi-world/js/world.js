@@ -1159,36 +1159,111 @@
   E.beachSpot = () => ({ x: 92, z: 0, ry: Math.PI / 2 });
   function rail2() { return new T.MeshStandardMaterial({ color: '#c0c6d8', metalness: 0.9, roughness: 0.25 }); }
 
-  // ---- AnMaCha-Podcast-Studio
+  // ---- AnMaCha-Podcast-Studio – Look wie im Spiel „AnMaCha – Der Podcast“: dunkle Akustikplatten mit orangen Akzenten,
+  // LED-Wand mit AnMaCha-Logo und Equalizer, langer Moderationstisch mit Logo-Front, Mikroarme mit Popschutz, Mischpult, Laptop „AnMaCha24 LIVE“
+  const amLogo = (w, h, bg) => E.canvasTex(w, h, (g, W2, H2) => {
+    if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(0, 0, W2, H2, H2 * 0.18) : g.rect(0, 0, W2, H2); g.fill(); }
+    const r = H2 * 0.32, cx = H2 * 0.5, cy = H2 * 0.5;
+    g.fillStyle = '#ff8a1e'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(cx - r * 0.32, cy - r * 0.48); g.lineTo(cx + r * 0.52, cy); g.lineTo(cx - r * 0.32, cy + r * 0.48); g.closePath(); g.fill();
+    g.font = E.font(Math.round(H2 * 0.42), 700); g.textBaseline = 'middle'; g.textAlign = 'left';
+    g.fillStyle = '#fff'; g.fillText('AnMa', H2 * 0.95, cy + H2 * 0.02); const mw = g.measureText('AnMa').width; g.fillStyle = '#ff8a1e'; g.fillText('Cha', H2 * 0.95 + mw, cy + H2 * 0.02);
+  });
+  const signPlane = (G, tex, w, h, x, y, z, ry, back) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })); m.position.set(x, y, z); m.rotation.y = ry || 0; G.add(m);
+    if (back) { const b = new T.Mesh(new T.PlaneGeometry(w * 1.04, h * 1.08), new T.MeshStandardMaterial({ color: '#0b0b10', roughness: 0.4 })); b.position.copy(m.position); b.rotation.y = m.rotation.y; b.translateZ(-0.03); G.add(b); }
+    return m;
+  };
+  function studioMic(G, x, y, z, ry) {
+    const g = new T.Group(), dark = new T.MeshStandardMaterial({ color: '#1a1b22', roughness: 0.35, metalness: 0.6 }), mesh = new T.MeshStandardMaterial({ color: '#2c2e38', roughness: 0.4, metalness: 0.8 });
+    const cyl = (r1, r2, h, m, px, py, pz) => { const c = new T.Mesh(new T.CylinderGeometry(r1, r2, h, 16), m); c.position.set(px, py, pz); c.castShadow = true; g.add(c); return c; };
+    cyl(0.05, 0.05, 0.04, dark, 0, 0, 0);
+    cyl(0.012, 0.012, 0.42, dark, 0, 0.2, 0).rotation.z = 0.25;
+    cyl(0.012, 0.012, 0.42, dark, -0.12, 0.42, 0.14).rotation.x = 1.1;
+    cyl(0.045, 0.04, 0.2, mesh, -0.12, 0.52, 0.34).rotation.x = 1.35;
+    cyl(0.048, 0.048, 0.02, new T.MeshStandardMaterial({ color: '#ff8a1e', roughness: 0.4, emissive: '#401800' }), -0.12, 0.535, 0.29).rotation.x = 1.35;
+    const pop = new T.Mesh(new T.CircleGeometry(0.08, 24), new T.MeshStandardMaterial({ color: '#111', transparent: true, opacity: 0.55, side: T.DoubleSide })); pop.position.set(-0.12, 0.56, 0.47); g.add(pop);
+    g.position.set(x, y, z); g.rotation.y = ry || 0; G.add(g); return g;
+  }
   E.buildStudio = async function () {
-    const W = 18, Dp = 16, H = 5;
-    const a = interior('studio', W, Dp, H, { floor: E.pbr('wood', 1, { rough: 0.55, color: '#b8916c' }), floorRep: [4, 4], wall: new T.MeshStandardMaterial({ map: foamTex(), roughness: 1, color: '#3a3f55' }), ceil: '#1a1c26', hemiI: 0.7, hemiS: '#ffe2c4', station: 'anmacha24' });
-    const G = a.group; a.fog = [20, 60]; a.bg = '#0d0f18';
-    const ceilL = new T.PointLight('#ffd9b0', 1.4, 30, 2); ceilL.position.set(0, H - 0.4, -1); G.add(ceilL);
-    spotlight(G, '#ffffff', 0, H - 0.2, 2, 0, -3, 1.4, 0.7);
-    // Moderationstisch mit Mikros
-    const wood = E.pbr('wood', 1, { rough: 0.4, color: '#a07a5a' });
-    const desk = box(5, 0.12, 2.2, wood); desk.position.set(0, 1.0, -3.5); G.add(desk);
-    for (const sx of [-2.3, 2.3]) { const l = box(0.12, 1, 2, new T.MeshStandardMaterial({ color: '#222', metalness: 0.7 })); l.position.set(sx, 0.5, -3.5); G.add(l); }
-    a.colliders.push(rect(0, -3.5, 5.2, 2.4));
-    const micM = new T.MeshStandardMaterial({ color: '#222', metalness: 0.8, roughness: 0.3 }), grill = new T.MeshStandardMaterial({ color: '#888', metalness: 0.9, roughness: 0.4 });
-    for (const sx of [-1.2, 1.2]) {
-      const arm = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.8, 6), micM); arm.position.set(sx, 1.45, -3.1); arm.rotation.x = 0.6; G.add(arm);
-      const mic = new T.Mesh(new T.CylinderGeometry(0.07, 0.06, 0.24, 14), grill); mic.position.set(sx, 1.72, -2.75); mic.rotation.x = 1.2; G.add(mic);
-      const lap = box(0.5, 0.02, 0.35, new T.MeshStandardMaterial({ color: '#c0c6d8', metalness: 0.8, roughness: 0.3 })); lap.position.set(sx * 0.4, 1.07, -3.6); G.add(lap);
+    const W = 18, Dp = 16, H = 6, BZ = -7.9;
+    const floor = new T.MeshStandardMaterial({ roughness: 0.55, metalness: 0.1, map: E.canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#3a2a1e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? '0,0,0' : '255,220,180'},${Math.random() * 0.12})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 1); } for (let y = 0; y < h; y += 32) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, y, w, 2); for (let x = (y / 32 % 2) * 64; x < w; x += 128) g.fillRect(x, y, 2, 32); } }) });
+    floor.map.wrapS = floor.map.wrapT = T.RepeatWrapping;
+    const a = interior('studio', W, Dp, H, { floor, floorRep: [5, 4], wall: new T.MeshStandardMaterial({ color: '#1b1c24', roughness: 0.85 }), ceil: '#121318', hemiI: 0.3, hemiS: '#ffe6d0', hemiG: '#201a30', station: 'anmacha24' });
+    const G = a.group; a.fog = [20, 60]; a.bg = '#0c0d14';
+    // Akustikplatten (wie im Podcast-Spiel): grau mit vereinzelt orangen Platten, an Rück- und Seitenwänden
+    const pA = new T.MeshStandardMaterial({ color: '#191a22', roughness: 0.95, envMapIntensity: 0.2 }), pB = new T.MeshStandardMaterial({ color: '#c85f0c', roughness: 0.9, emissive: '#200a00', envMapIntensity: 0.2 });
+    const tiles = [[], []], pg = new T.BoxGeometry(1.05, 1.05, 0.12);
+    for (let x = -W / 2 + 1; x <= W / 2 - 1; x += 1.2) for (let y = 0.9; y < H - 0.3; y += 1.2) { if (Math.abs(x) < 3.6 && y > 1.4 && y < 4.9) continue; tiles[(Math.round(x + y * 3) % 5 === 0) ? 1 : 0].push([x, y, BZ, 0]); }
+    for (let z = BZ + 1; z <= Dp / 2 - 1; z += 1.2) for (let y = 0.9; y < H - 0.3; y += 1.2) { if (z > 3.5 && y < 3) continue; tiles[(Math.round(z * 2 + y) % 7 === 0) ? 1 : 0].push([-W / 2 + 0.1, y, z, Math.PI / 2]); tiles[0].push([W / 2 - 0.1, y, z, Math.PI / 2]); }
+    const dm = new T.Object3D();
+    tiles.forEach((list, k) => { const im = new T.InstancedMesh(pg, k ? pB : pA, list.length); list.forEach((p, i) => { dm.position.set(p[0], p[1], p[2]); dm.rotation.set(0, p[3], 0); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); im.receiveShadow = true; G.add(im); });
+    // LED-Wand hinter dem Tisch: Logo, „ON AIR“ und Equalizer
+    const led = E.canvasTex(1024, 512, () => {}), ledM = new T.Mesh(new T.PlaneGeometry(6.6, 3.3), new T.MeshBasicMaterial({ map: led, toneMapped: false })); ledM.position.set(0, 3.15, BZ + 0.24); G.add(ledM);
+    const ledB = box(6.9, 3.6, 0.15, new T.MeshStandardMaterial({ color: '#0b0b10', roughness: 0.3, metalness: 0.5 })); ledB.position.set(0, 3.15, BZ + 0.14); G.add(ledB);
+    let hype = 55, ledT = 0;
+    const drawLed = t => {
+      const g = led.image.getContext('2d'), w = 1024, h = 512, hue = 20 + (100 - hype) * 1.8;
+      const grd = g.createLinearGradient(0, 0, w, h); grd.addColorStop(0, 'hsl(' + hue + ',90%,' + (12 + hype * 0.12) + '%)'); grd.addColorStop(1, '#07070c'); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 48; i++) { const v = (0.2 + 0.8 * Math.abs(Math.sin(t * (2 + (i % 7)) + i))) * (0.3 + hype / 140); g.fillStyle = 'hsla(' + (hue + i * 2) + ',95%,60%,.55)'; g.fillRect(i * 21.3 + 2, h - v * h * 0.55, 17, v * h * 0.55); }
+      const r = 70; g.fillStyle = '#ff8a1e'; g.beginPath(); g.arc(150, 150, r, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(128, 116); g.lineTo(190, 150); g.lineTo(128, 184); g.fill();
+      g.font = E.font(110, 700); g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = '#fff'; g.fillText('AnMa', 250, 155); g.fillStyle = '#ff8a1e'; g.fillText('Cha', 250 + g.measureText('AnMa').width, 155);
+      g.font = E.font(54, 700); g.fillStyle = Math.sin(t * 4) > -0.2 ? '#ff4040' : '#802020'; g.fillText('● ON AIR', 255, 250);
+      g.font = E.font(38, 600); g.fillStyle = '#ffe2c0'; g.fillText('„Seid Ihr bereit, angemacht zu werden?“', 60, 330);
+      led.needsUpdate = true;
+    };
+    drawLed(0);
+    // Moderationstisch (wie im Spiel): dunkle Platte, Front mit AnMaCha-Logo, orange Leuchtkante
+    const desk = new T.Group(); desk.position.set(0, 0, -4.4); G.add(desk);
+    const dTop = box(4.2, 0.08, 1.2, new T.MeshStandardMaterial({ color: '#16171c', roughness: 0.35, metalness: 0.3 })); dTop.position.y = 1.06; dTop.castShadow = dTop.receiveShadow = true; desk.add(dTop);
+    const dFront = box(4.1, 1.0, 0.06, new T.MeshStandardMaterial({ color: '#111218', roughness: 0.4 })); dFront.position.set(0, 0.53, 0.55); desk.add(dFront);
+    signPlane(desk, amLogo(1024, 256, '#111218'), 2.6, 0.65, 0, 0.6, 0.59);
+    const edge = box(4.1, 0.05, 0.05, new T.MeshBasicMaterial({ color: '#ff8a1e', toneMapped: false })); edge.position.set(0, 1.02, 0.6); desk.add(edge);
+    studioMic(desk, -0.95, 1.1, -0.15, Math.PI + 0.2); studioMic(desk, 0.95, 1.1, -0.15, Math.PI - 0.2);
+    // Mischpult mit Fadern und VU-Metern
+    const mix = new T.Group(); mix.position.set(0, 1.14, 0.1); mix.rotation.x = -0.25; desk.add(mix);
+    mix.add(box(0.9, 0.08, 0.5, new T.MeshStandardMaterial({ color: '#22242c', metalness: 0.6, roughness: 0.4 })));
+    for (let i = 0; i < 8; i++) { const f = box(0.03, 0.05, 0.12, i % 3 ? new T.MeshStandardMaterial({ color: '#dddddd' }) : new T.MeshStandardMaterial({ color: '#ff8a1e', emissive: '#803000' })); f.position.set(-0.36 + i * 0.1, 0.05, 0.05 + (i * 37 % 5) * 0.02); mix.add(f); const k = new T.Mesh(new T.CylinderGeometry(0.018, 0.018, 0.03, 12), new T.MeshStandardMaterial({ color: '#111' })); k.position.set(-0.36 + i * 0.1, 0.05, -0.12); mix.add(k); }
+    const vu = [0, 1].map(i => { const v = box(0.04, 0.2, 0.01, new T.MeshBasicMaterial({ color: '#40ff80', toneMapped: false })); v.position.set(0.38 + i * 0.06, 1.25, 0.32); desk.add(v); return v; });
+    // Laptop „AnMaCha24 LIVE“
+    const lap = new T.Group(); lap.position.set(1.65, 1.1, 0.1); lap.rotation.y = -0.4; desk.add(lap);
+    const alu = new T.MeshStandardMaterial({ color: '#b0b4bc', metalness: 0.8, roughness: 0.3 });
+    lap.add(box(0.5, 0.02, 0.34, alu)); const scr = box(0.5, 0.32, 0.015, alu); scr.position.set(0, 0.16, -0.17); scr.rotation.x = -0.25; lap.add(scr);
+    const sp = new T.Mesh(new T.PlaneGeometry(0.46, 0.28), new T.MeshBasicMaterial({ toneMapped: false, map: E.canvasTex(512, 312, (g, w, h) => { g.fillStyle = '#111218'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ff8a1e'; g.lineWidth = 8; g.strokeRect(10, 10, w - 20, h - 20); g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = E.font(90, 700); g.fillText('AnMaCha24', w / 2, 140); g.fillStyle = '#ff8a1e'; g.fillText('LIVE', w / 2, 240); }) }));
+    sp.position.set(0, 0.16, -0.16); sp.rotation.x = -0.25; lap.add(sp);
+    [-1.5, 1.4].forEach(x => { const hp = new T.Mesh(new T.TorusGeometry(0.1, 0.018, 8, 20, Math.PI), new T.MeshStandardMaterial({ color: '#111', roughness: 0.4 })); hp.position.set(x, 1.12, 0.25); hp.rotation.x = -Math.PI / 2; desk.add(hp); });
+    a.colliders.push(rect(0, -4.4, 4.4, 1.4));
+    // Schilder: AnMaCha-Logo und „Wir ♥ Medien“
+    signPlane(G, amLogo(1024, 320, null), 2.6, 0.8, -5.8, 4.7, BZ + 0.12);
+    signPlane(G, E.canvasTex(512, 128, (g, w, h) => { g.fillStyle = '#14161f'; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.font = E.font(70, 700); g.fillText('Wir ♥ Medien', w / 2, h / 2 + 4); }), 2.2, 0.55, 5.6, 4.7, BZ + 0.12);
+    const onAir = E.neonSign('ON AIR', '#ff2222', null, 2.4, 0.6); onAir.position.set(0, 5.35, BZ + 0.12); G.add(onAir);
+    // Ringlichter auf Stativen
+    for (const sx of [-3.4, 3.4]) {
+      const rg = new T.Group(); rg.position.set(sx, 0, -2.6); rg.rotation.y = sx < 0 ? -0.5 : 0.5; G.add(rg);
+      const pole = new T.Mesh(new T.CylinderGeometry(0.018, 0.018, 1.9, 8), new T.MeshStandardMaterial({ color: '#1a1b22', metalness: 0.6 })); pole.position.y = 0.95; rg.add(pole);
+      for (let i = 0; i < 3; i++) { const leg = new T.Mesh(new T.CylinderGeometry(0.012, 0.012, 0.5, 6), pole.material); const an = i / 3 * Math.PI * 2; leg.position.set(Math.cos(an) * 0.2, 0.1, Math.sin(an) * 0.2); leg.rotation.set(Math.sin(an) * 1.1, 0, -Math.cos(an) * 1.1); rg.add(leg); }
+      const ring = new T.Mesh(new T.TorusGeometry(0.32, 0.035, 12, 48), new T.MeshBasicMaterial({ color: '#fff6ea', toneMapped: false })); ring.position.y = 2.15; rg.add(ring);
+      const rl = new T.PointLight('#fff2e0', 0.3, 4, 2); rl.position.set(0, 2.15, 0.3); rg.add(rl);
     }
-    const onAir = E.neonSign('ON AIR', '#ff2222', null, 3, 0.75); onAir.position.set(0, 3.9, -7.94); G.add(onAir);
-    a.updates.push((dt, t) => { onAir.material.color.setScalar(Math.sin(t * 2.2) > -0.3 ? 1 : 0.35); });
-    const logo = E.neonSign('AnMaCha Podcast', '#ff8a1e', 'anmacha24', 7, 1.75); logo.position.set(-8.94, 2.8, -2); logo.rotation.y = Math.PI / 2; G.add(logo);
-    const sofa = await E.model('furn/sofa_02.glb', 2.6, { by: 'w' }); sofa.position.set(6.5, 0, 2); sofa.rotation.y = -Math.PI / 2; G.add(sofa); a.colliders.push(rect(6.5, 2, 1.6, 2.8));
-    const plant = await E.model('furn/potted_plant_01.glb', 1.4); for (const [x, z] of [[8, -7], [-8, 7]]) { const p = plant.clone(); p.position.set(x, 0, z); G.add(p); }
-    const lamp = await E.model('furn/industrial_pipe_lamp.glb', 1.8); lamp.position.set(-7.6, 0, -6.6); G.add(lamp);
+    // Licht wie im Spiel: warmes Key-Light, orange und blaue Rim-Lights
+    const key = new T.SpotLight('#ffe2c0', 1.6, 22, 0.6, 0.5); key.position.set(0, 5.5, 0); key.target.position.set(0, 1.2, -4.8); G.add(key, key.target);
+    const rimA = new T.PointLight('#ff8a1e', 2.2, 10); rimA.position.set(-3, 3, -6.6); G.add(rimA);
+    const rimB = new T.PointLight('#3d7dff', 1.8, 10); rimB.position.set(3, 3, -6.6); G.add(rimB);
+    a.updates.push((dt, t) => {
+      ledT -= dt; if (ledT <= 0) { ledT = 0.12; hype = 55 + Math.sin(t * 0.2) * 25; drawLed(t); }
+      vu.forEach((v, i) => { v.scale.y = 0.3 + Math.abs(Math.sin(t * (7 + i * 2.3))) * 0.7; });
+      onAir.material.color.setScalar(Math.sin(t * 2.2) > -0.3 ? 1 : 0.35);
+    });
+    // Lounge: Sofa, Pflanzen, Lampe
+    const sofa = await E.model('furn/sofa_02.glb', 2.6, { by: 'w' }); sofa.position.set(6.8, 0, 2.5); sofa.rotation.y = -Math.PI / 2; G.add(sofa); a.colliders.push(rect(6.8, 2.5, 1.6, 2.8));
+    const plant = await E.model('furn/potted_plant_01.glb', 1.4); for (const [x, z] of [[8, -7], [-8, 7], [-8, -7]]) { const p = plant.clone(); p.position.set(x, 0, z); G.add(p); }
     // Konsole: Podcast-Spiel starten
-    const con = box(1.2, 1.1, 0.6, new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.6, roughness: 0.3 })); con.position.set(5.5, 0.55, -6); G.add(con); a.colliders.push(rect(5.5, -6, 1.3, 0.8));
+    const con = box(1.2, 1.1, 0.6, new T.MeshStandardMaterial({ color: '#16171c', metalness: 0.6, roughness: 0.3 })); con.position.set(5.5, 0.55, -6); G.add(con); a.colliders.push(rect(5.5, -6, 1.3, 0.8));
+    const cEdge = box(1.22, 0.04, 0.62, new T.MeshBasicMaterial({ color: '#ff8a1e', toneMapped: false })); cEdge.position.set(5.5, 1.1, -6); G.add(cEdge);
     const cs = E.canvasTex(256, 192, (g, w, h) => { g.fillStyle = '#ff8a1e'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = E.font(34); g.textAlign = 'center'; g.fillText('🎮 Podcast-', w / 2, 80); g.fillText('Spiel', w / 2, 125); });
     const csm = new T.Mesh(new T.PlaneGeometry(1, 0.75), new T.MeshBasicMaterial({ map: cs, toneMapped: false })); csm.position.set(5.5, 1.35, -5.7); csm.rotation.x = -0.35; G.add(csm);
     a.inter.push({ x: 5.5, z: -5, r: 1.6, label: 'Podcast-Spiel starten', kind: 'game', game: D.PODCAST_GAME });
-    a.hosts = [{ id: 'andrew', x: -1.2, z: -4.9, ry: 0 }, { id: 'marco', x: 1.2, z: -4.9, ry: 0 }];
+    a.hosts = [{ id: 'andrew', x: -0.95, z: -5.5, ry: 0 }, { id: 'marco', x: 0.95, z: -5.5, ry: 0 }];
     return a;
   };
   function foamTex() {
