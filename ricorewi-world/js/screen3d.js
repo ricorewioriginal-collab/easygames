@@ -55,6 +55,7 @@
     if (d.event === 'onError') { s.err = true; s.onErr && s.onErr(); }
     if (d.event === 'infoDelivery' && d.info) {
       if (d.info.playerState != null) { s.paused = d.info.playerState === 2; if (d.info.playerState === 0 && s.onEnd) s.onEnd(); s.onState && s.onState(); }
+      if (d.info.duration) s.dur = d.info.duration; if (d.info.currentTime != null) { s.time = d.info.currentTime; s.timeAt = performance.now(); }
       if (d.info.videoData && d.info.videoData.title) { s.title = d.info.videoData.title; s.vid = d.info.videoData.video_id || s.vid; s.onState && s.onState(); }
     }
   }

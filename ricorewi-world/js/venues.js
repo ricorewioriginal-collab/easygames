@@ -114,6 +114,16 @@
       const s = E.neonSign('Programm', '#22d3ee', null, 2, 0.45); s.position.set(0, 2.3, 0); g.add(s);
       a.colliders.push(E.rect(x, z, 1.4, 1.4)); a.inter.push({ x: x + Math.sin(ry) * 1.2, z: z + Math.cos(ry) * 1.2, r: 1.5, kind: 'venueLib', label: '🎬 Programm: Filme nach Kategorien, Suche' }); };
     term(13, 16, 0); term(-6, 6, 0); term(6, 6, 0);
+    // Kinokasse: Karten fürs heutige Programm kaufen – beim Betreten von Saal 1 startet der Film automatisch
+    { const g = new T.Group(); g.position.set(14.2, 0, 10.5); g.rotation.y = -Math.PI / 2; G.add(g);
+      const desk = E.box(4.4, 1.15, 1.1, new T.MeshStandardMaterial({ color: '#141a2a', metalness: 0.5, roughness: 0.3 })); desk.position.y = 0.58; g.add(desk);
+      const top = E.box(4.5, 0.06, 1.2, glowM('#ffd45a', 1.5)); top.position.y = 1.18; g.add(top);
+      const glass = new T.Mesh(new T.PlaneGeometry(4.2, 1.1), new T.MeshStandardMaterial({ color: '#9fe8ff', transparent: true, opacity: 0.18, roughness: 0.05, metalness: 0.4 })); glass.position.set(0, 1.8, 0.45); g.add(glass);
+      const tix = E.box(0.5, 0.02, 0.25, new T.MeshStandardMaterial({ color: '#ffd45a' })); for (let i = 0; i < 4; i++) { const tt = tix.clone(); tt.position.set(-1.4 + i * 0.12, 1.22 + i * 0.02, 0.2); tt.rotation.y = i * 0.2; g.add(tt); }
+      const s2 = E.neonSign('🎟️ Kinokasse', '#ffd45a', null, 3.6, 0.8); s2.position.set(0, 3.3, 0.1); g.add(s2);
+      a.progTex = E.canvasTex(512, 320, () => {}); const pb = new T.Mesh(new T.PlaneGeometry(4.2, 2.6), new T.MeshBasicMaterial({ map: a.progTex, toneMapped: false })); pb.position.set(0, 5.1, -0.2); g.add(pb);
+      a.colliders.push(E.rect(14.2, 10.5, 1.4, 4.6)); a.inter.push({ x: 12.6, z: 10.5, r: 1.8, kind: 'kinoKasse', label: '🎟️ Kinokarten kaufen (Film startet in Saal 1)' });
+      a.extraNpcs = (a.extraNpcs || []).concat([{ look: { people: 'pc_c09' }, x: 15.0, z: 10.5, ry: -Math.PI / 2, kind: 'stand', anim: 'talk', name: 'Kassiererin Lena', talk: 3 }]); }
     a.posters = [];
     for (let i = 0; i < 8; i++) { const sx = i < 4 ? -1 : 1, j = i % 4, m = new T.Mesh(new T.PlaneGeometry(2.2, 3.3), new T.MeshBasicMaterial({ map: posterTex('Bald im Kino', 'RICOREWI KINO', ['#22d3ee', '#ff3df0', '#ffd45a', '#a46cff'][i % 4], '#0a0d18'), toneMapped: false, color: new T.Color(0.95, 0.95, 0.95) }));
       const z = 9 + j * 5; m.position.set(sx * 19.85, 3.4, z); m.rotation.y = -sx * Math.PI / 2; G.add(m);
@@ -128,6 +138,63 @@
     a.spawn = { x: 0, z: 27, ry: Math.PI };
     refreshPosters(a);
     return a;
+  }
+  // ---------------------------------------------------------------- Kinokasse und Tagesprogramm
+  const dayNum = () => Math.floor((Date.now() / 864e5) + 1 / 24);
+  async function program() {
+    const j = await libCall('kino', '', ''); if (!j || !j.items || !j.items.length) return [];
+    const it = j.items.slice(), out = []; let r = dayNum() * 7919;
+    while (out.length < Math.min(5, it.length)) { r = (r * 16807) % 2147483647; out.push(it.splice(r % it.length, 1)[0]); }
+    return out;
+  }
+  function drawProgram(a, list) {
+    if (!a.progTex) return; const g = a.progTex.image.getContext('2d'), w = 512, h = 320;
+    g.fillStyle = '#0a0d18'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffd45a'; g.lineWidth = 4; g.strokeRect(4, 4, w - 8, h - 8);
+    g.fillStyle = '#ffd45a'; g.font = E.font(30, 900); g.textAlign = 'center'; g.fillText('HEUTE IM PROGRAMM', w / 2, 44);
+    g.textAlign = 'left'; g.font = E.font(21, 700);
+    list.slice(0, 5).forEach((v, i) => { g.fillStyle = ['#22d3ee', '#ff3df0', '#ffd45a', '#a46cff', '#6cff8a'][i]; g.fillText('🎬 ' + String(18 + i) + ':' + (i % 2 ? '30' : '00'), 20, 92 + i * 46); g.fillStyle = '#fff'; g.fillText(shortTitle(v.t).slice(0, 30), 132, 92 + i * 46); });
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.font = E.font(17, 600); g.textAlign = 'center'; g.fillText('Karte 3 ✨ · Film startet beim Betreten von Saal 1', w / 2, h - 18);
+    a.progTex.needsUpdate = true;
+  }
+  async function kasse(a) {
+    const list = await program(); drawProgram(a, list);
+    if (!list.length) return C.toast('🎟️ Das Programm wird gerade geladen – gleich noch einmal versuchen.');
+    const t = S().kinoTicket;
+    const head = t && t.day === dayNum() && !t.used ? 'Du hast schon eine Karte für „' + shortTitle(t.t) + '“. Neue Karte kaufen?' : 'Welchen Film möchtest du sehen? Die Karte kostet 3 Funken – der Film startet automatisch, sobald du Saal 1 betrittst.';
+    RW.Life.choice('🎟️ Kinokasse – heute im Programm', head, list.map((v, i) => ({ label: '🎬 ' + (18 + i) + ':' + (i % 2 ? '30' : '00') + ' · ' + shortTitle(v.t).slice(0, 40) + ' – 3 ✨', primary: i === 0, run: () => {
+      if (S().sparks < 3) { C.toast('Dir fehlen ' + (3 - S().sparks) + ' Funken ✨'); return; }
+      S().sparks -= 3; S().kinoTicket = { id: v.id, t: v.t, s: v.s, day: dayNum() }; C.hud(); C.save(); C.openPanel(null); C.sfx(760);
+      C.toast('🎟️ Karte für „' + shortTitle(v.t) + '“ – ab in Saal 1, der Film startet beim Betreten. Popcorn nicht vergessen! 🍿', 5000);
+      kinoChat('Kassiererin Lena', 'Viel Spaß im Saal 1! 🍿');
+    } })).concat([{ label: 'Lieber selbst einen Film aussuchen', run: () => { C.openPanel(null); openLib('kino'); } }]));
+  }
+  function ticketCheck(a) {
+    const t = S().kinoTicket, p = C.G.player; if (!t || t.used || t.day !== dayNum() || !a.screen3d) return;
+    if (p.pos.z > 2.6 || Math.abs(p.pos.x) > 19) return;
+    t.used = true; C.save();
+    C.toast('🎟️ Karte gescannt – „' + shortTitle(t.t) + '“ beginnt! Such dir einen Platz 🍿', 5000);
+    play(a, { id: t.id, t: t.t, s: t.s });
+    setTimeout(() => kinoChat(pickName(), 'Endlich geht\'s los! 🎬'), 2500);
+  }
+  // ---------------------------------------------------------------- Kino-Chat: echte Spieler schreiben (Y), die Zuschauer reagieren
+  const NPC_IDLE = { kino: ['Psst, gleich kommt die beste Szene 🤫', 'Wie gut ist das bitte 😍', 'Hat jemand Taschentücher? 🥲', 'Ich liebe dieses Kino ❤️', 'Wer hat das Popcorn geklaut? 🍿😄', 'Die Musik ist so stark 🎶', 'Uff, spannend! 😬', 'Den muss ich nochmal sehen 🔁'],
+    karaoke: ['Zugabe! 👏', 'Wer singt als Nächstes? 🎤', 'Den Song liebe ich! 🎶', 'Lauter! 🔊', 'Gänsehaut 😍', 'Alle zusammen! 🙌'] };
+  const REPLIES = [[/popcorn|nacho|snack|hunger|essen/i, ['Ich hol gleich Nachschub 🍿', 'Teilst du? 😄', 'Popcorn ist Pflicht im Kino! 🍿']], [/geil|cool|super|toll|mega|krass|liebe|schön|nice|stark|wow/i, ['Finde ich auch! 🔥', 'Absolut! 😍', 'Bester Abend heute ✨']],
+    [/langweilig|öde|doof|schlecht|müde/i, ['Gib ihm noch 10 Minuten 😅', 'Ich find\'s spannend!', 'Warte ab, gleich kommt\'s! 👀']], [/hallo|hi\b|hey|moin|servus|grüß/i, ['Hey! 👋 Gute Plätze hast du!', 'Hi! Schön, dass du da bist 🍿', 'Moin! 😊']],
+    [/haha|lol|😂|🤣|witzig|lustig/i, ['😂😂', 'Ich lach mich weg!', 'Haha, genau! 😆']], [/angst|gruselig|horror|creepy/i, ['Ich halt mir die Augen zu 🙈', 'Bloß nicht hinsehen 😱']], [/psst|leise|ruhe/i, ['Pssst 🤫', '🤐']],
+    [/sing|song|lied|zugabe/i, ['Zugabe! 👏', 'Du singst super! 🎤']], [/\?/, ['Gute Frage – ich glaub, das kommt gleich 👀', 'Keine Ahnung, aber ich bin gespannt!', 'Frag mich nach dem Film nochmal 😄']]];
+  const KC = { t: 20, busy: 0 };
+  const pickName = () => { const N = (RW.Data && RW.Data.NAMES) || ['Lena', 'Kai']; return N[(Math.random() * N.length) | 0]; };
+  function kinoChat(name, text) { C.chatLine && C.chatLine((C.G.area && C.G.area.lib === 'karaoke' ? '🎤 ' : '🍿 ') + name, text); }
+  function onChat(name, text, me) {
+    const a = C.G.area; if (!a || !a.lib || KC.busy > 2) return;
+    const rule = REPLIES.find(r => r[0].test(text)), L = rule ? rule[1] : NPC_IDLE[a.lib] || NPC_IDLE.kino, n = 1 + (Math.random() < 0.35 ? 1 : 0);
+    for (let i = 0; i < n; i++) { KC.busy++; setTimeout(() => { KC.busy--; if (C.G.area === a) kinoChat(pickName(), (me ? '' : '@' + name + ' ') + L[(Math.random() * L.length) | 0]); }, 1600 + i * 2200 + Math.random() * 1500); }
+  }
+  function chatTick(dt, a) {
+    if (!a.lib || !a.screen3d || !a.screen3d.on) return;
+    KC.t -= dt; if (KC.t > 0) return; KC.t = 30 + Math.random() * 45;
+    const L = NPC_IDLE[a.lib] || NPC_IDLE.kino; kinoChat(pickName(), L[(Math.random() * L.length) | 0]);
   }
   function refreshPosters(a) {
     libCall('kino', '', '').then(j => {
@@ -285,6 +352,8 @@
 
   function tick(dt) {
     const a = C.G.area; if (!a) return;
+    if (a.lib === 'kino') ticketCheck(a);
+    chatTick(dt, a);
     if (a.singing) { const p = C.G.player; if (Math.hypot(p.pos.x, p.pos.z + 9.6) > 1.2) endSing(a); else if (p.fig.curName !== 'arms' && p.fig.curName !== 'dance') p.fig.play(Math.floor(Date.now() / 4000) % 2 ? 'dance' : 'arms', { fade: 0.3 }); }
   }
 
@@ -294,6 +363,7 @@
     act(it) {
       const a = C.G.area;
       if (it.kind === 'venueLib') { openLib(a.lib); return true; }
+      if (it.kind === 'kinoKasse') { kasse(a); return true; }
       if (it.kind === 'venueSeat') { sit(a, it); return true; }
       if (it.kind === 'venueSofa') { RW.Life.seat(it.sx, it.sz, it.ry, 0.45, 'Chillen', '🛋️', {}); C.G.player.poseVar = 'chill'; return true; }
       if (it.kind === 'venuePoster') { const v = a.posters[it.idx].userData.v; if (!v) { openLib('kino'); return true; } RW.Life.choice('🎞️ ' + shortTitle(v.t), v.t + ' – Quelle: YouTube, ' + srcName('kino', v.s), [{ label: '▶ Im Saal 1 zeigen', primary: true, run: () => { C.openPanel(null); play(a, v); } }, { label: '🎬 Ganzes Programm', run: () => openLib('kino') }]); return true; }
@@ -301,7 +371,8 @@
       if (it.kind === 'smyvPortal') { RW.Life.choice('🌀 SHOW ME YOUR VOICE', 'Das Castingshow-Spiel von RicoReWi: Avatar bauen, vor der Jury singen, Votes sammeln und eine ganze Staffel vom Casting bis zum Finale spielen. Durch das Portal geht es direkt ins Spiel.', [{ label: '🎤 Ab ins Casting!', primary: true, run: () => { C.openPanel(null); C.launchGame({ title: 'SHOW ME YOUR VOICE', eg: 'show-me-your-voice', rr: 'show-me-your-voice' }); } }, { label: 'Später', run: () => C.openPanel(null) }]); return true; }
       return false;
     },
-    onEnter(a) { S3.onEnter(a); if (a.vrScreen) visualRadio(a); if (a.lib === 'kino') refreshPosters(a); bar(); },
+    onEnter(a) { S3.onEnter(a); if (a.vrScreen) visualRadio(a); if (a.lib === 'kino') { refreshPosters(a); program().then(l => drawProgram(a, l)); } if (a.lib) { KC.t = 15; setTimeout(() => { if (C.G.area === a) C.toast('💬 ' + (a.lib === 'kino' ? 'Kino' : 'Karaoke') + '-Chat: Schreib mit Y (Chat) – andere Spieler und die Zuschauer reagieren', 4500); }, 3500); } bar(); },
+    onChat,
     bar,
     cmds() { const x = C.G.act && C.G.act.extra && C.G.act.extra.screen; return x ? [{ icon: '🎥', label: C.G.cinemaFree ? 'Kino-Ansicht (ganze Leinwand)' : 'Kamera frei drehen', run: () => { C.G.cinemaFree = !C.G.cinemaFree; C.renderCmd(); } }] : []; }
   };

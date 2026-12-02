@@ -266,7 +266,8 @@
     const T = root.THREE, r = p.fig.root, f = p.fig;
     if (!_v1) { _v1 = new T.Vector3(); _v2 = new T.Vector3(); _v3 = new T.Vector3(); _q1 = new T.Quaternion(); _q2 = new T.Quaternion(); _q3 = new T.Quaternion(); _q4 = new T.Quaternion(); }
     let b = bones.get(f);
-    if (!b) { const g = n => r.getObjectByName(n); b = {}; for (const n of ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'ball_l', 'ball_r', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r']) b[n] = g(n); bones.set(f, b); }
+    if (!b) { const RBN = { pelvis: 'Pelvis', spine_01: 'Spine', spine_02: 'Spine1', spine_03: 'Spine2', neck_01: 'Neck', Head: 'Head', thigh_l: 'L_Thigh', thigh_r: 'R_Thigh', calf_l: 'L_Calf', calf_r: 'R_Calf', foot_l: 'L_Foot', foot_r: 'R_Foot', ball_l: 'L_Toe0', ball_r: 'R_Toe0', upperarm_l: 'L_UpperArm', upperarm_r: 'R_UpperArm', lowerarm_l: 'L_Forearm', lowerarm_r: 'R_Forearm', hand_l: 'L_Hand', hand_r: 'R_Hand' };
+      const g = n => r.getObjectByName(n) || (f.people && RBN[n] ? r.getObjectByName('Bip01_' + RBN[n]) : null); b = {}; for (const n of ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'ball_l', 'ball_r', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r']) b[n] = g(n); bones.set(f, b); }
     const t = performance.now() / 1000, ph = (p.ph = p.ph || Math.random() * 6);
     if (!p.pose) { if (r.rotation.x) r.rotation.x = 0; if (p.hold) holdArm(p, b, t, 0.85); return; }
     r.rotation.order = 'YXZ'; r.updateMatrixWorld(true); r.getWorldQuaternion(_q4); const RQ = _q4.clone();

@@ -54,7 +54,7 @@
   const flagTex = {};
   function flag(k) {
     if (flagTex[k]) return flagTex[k];
-    const f = FLAGS[k];
+    const f = FLAGS[k] || ['h', '#ffffff', '#c0c6d8', '#5a6070'];
     return flagTex[k] = E.canvasTex(96, 64, (g, w, h) => {
       if (f[0] === 'h' || f[0] === 'h2') { const n = f.length - 1; for (let i = 0; i < n; i++) { g.fillStyle = f[i + 1]; g.fillRect(0, i * h / n, w, h / n + 1); } }
       else if (f[0] === 'v') { for (let i = 0; i < 3; i++) { g.fillStyle = f[i + 1]; g.fillRect(i * w / 3, 0, w / 3 + 1, h); } }
@@ -120,6 +120,8 @@
     const ledTex = E.canvasTex(1024, 384, () => { }); led = { tex: ledTex, mode: 0, t: 0, logo: null };
     const ledM = new T.MeshBasicMaterial({ map: ledTex, toneMapped: false, color: new T.Color(1.12, 1.12, 1.12) });
     const wallLed = new T.Mesh(new T.PlaneGeometry(34, 12.75), ledM); wallLed.position.set(0, STAGE.h + 7, -30.6); G.add(wallLed);
+    // echte Auftritte: YouTube-Video mittig auf der LED-Wand (16:9), links und rechts läuft die Wand weiter
+    a.liveScr = RW.Screen3D.create(a, { x: 0, y: STAGE.h + 7, z: -30.5, w: 22.6, h: 12.71, ry: 0, poster: ledTex, vol: 1.25 });
     const frame = E.box(35, 13.6, 0.5, metal); frame.position.set(0, STAGE.h + 7, -31); G.add(frame);
     for (const sx of [-1, 1]) { const sc = new T.Mesh(new T.PlaneGeometry(7, 10), ledM.clone()); sc.material.map = ledTex; sc.position.set(sx * 22.5, 9.5, -27); sc.rotation.y = -sx * 0.45; G.add(sc); sc.material.map = ledTex; }
     // Lichtrig mit Moving Heads und Lichtkegeln
@@ -252,11 +254,87 @@
       try { const f = await E.kit.make(l); if (perf.slot !== slot || !A) { f.dispose(); continue; } A.group.add(f.root); f.root.position.set(i ? (i % 2 ? -1 : 1) * (2.4 + Math.floor((i - 1) / 2) * 2.2) : 0, STAGE.h, i ? -23 - Math.floor((i - 1) / 2) * 1.2 : -21); f.play(i ? 'dance' : 'idle'); perf.figs.push(f); } catch (e) { }
     }
     perf.busy = false; tickerDraw();
-    if (C.G.area === A) C.toast('🎤 Jetzt auf der Bühne: ' + d.flag + ' ' + d.land + ' – ' + d.artist + ' mit „' + d.song + '“ · Echte Auftritte gibt es im ESC-Kino nebenan 🎬', 5000);
+    if (C.G.area === A && !S().ytOk) C.toast('🎤 Jetzt auf der Bühne: ' + d.flag + ' ' + d.land + ' – ' + d.artist + ' mit „' + d.song + '“ · Echte Auftritte gibt es im ESC-Kino nebenan 🎬', 5000);
+  }
+  // ---------------------------------------------------------------- Echte Auftritte (YouTube, offizieller ESC-Kanal) mit Ton in zufälliger Reihenfolge
+  const live = { on: false, asked: false, busy: false, played: [], fails: 0, start: 0, dur: 180, next: 0 };
+  const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ');
+  function liveAsk() {
+    if (live.asked || !RW.EscMuseum || !RW.EscMuseum.consent) return; live.asked = true;
+    if (S().ytOk) return liveOn();
+    RW.Life.choice('🎤 Echte ESC-Auftritte', 'Auf der großen LED-Wand laufen echte Auftritte vom offiziellen YouTube-Kanal „Eurovision Song Contest“ mit Ton – in zufälliger Reihenfolge, die Figuren auf der Bühne performen dazu. Die Videos laufen im erweiterten Datenschutzmodus (youtube-nocookie.com); beim Abspielen werden trotzdem Daten wie deine IP-Adresse an YouTube/Google übertragen.', [
+      { label: '▶ Ja, Auftritte zeigen', primary: true, run: () => { S().ytOk = true; C.save(); C.openPanel(null); liveOn(); } },
+      { label: 'Lieber nicht (nur Radio)', run: () => C.openPanel(null) }]);
+  }
+  function liveOn() { live.on = true; live.fails = 0; C.setRadio && C.setRadio(null); liveNext(); }
+  function liveOff(radio) { live.on = false; if (A && A.liveScr) RW.Screen3D.unload(A.liveScr); if (radio && C.G.area === A) C.setRadio && C.setRadio(A.station); }
+  async function liveNext() {
+    if (!live.on || live.busy || !A || C.G.area !== A) return; live.busy = true;
+    const W = RW.EscMuseum.winners().filter(e => e[0] >= 1974 && e[3].length);
+    let got = null;
+    for (let k = 0; k < 4 && !got; k++) {
+      const pool = W.filter(e => !live.played.includes(e[0])), e = (pool.length ? pool : W)[Math.floor(Math.random() * (pool.length || W.length))], w = e[3][0];
+      live.played.push(e[0]); if (live.played.length > 25) live.played.shift();
+      const j = await RW.EscMuseum.vsearch(w[1] + ' ' + w[2]).catch(() => null);
+      const items = j && j.items || [], a1 = norm(w[1]).split(' ').filter(x => x.length > 2)[0] || norm(w[1]), s1 = norm(w[2]).split(' ').filter(x => x.length > 2)[0] || norm(w[2]);
+      const hit = items.find(v => norm(v.t).includes(a1) && norm(v.t).includes(s1)) || items.find(v => norm(v.t).includes(a1) || norm(v.t).includes(s1));
+      if (hit) got = { e, w, v: hit };
+    }
+    if (!got) {   // sonst: aktuelle Auftritte aus den neuesten Uploads des Kanals („Künstler – Song | Land | Grand Final …“)
+      const j = await RW.EscMuseum.vsearch('').catch(() => null), perfs = (j && j.items || []).filter(v => /grand final|semi-final|semi final|live/i.test(v.t) && / - /.test(v.t) && !live.played.includes(v.id));
+      const v = perfs[Math.floor(Math.random() * perfs.length)];
+      if (v) { live.played.push(v.id); const m = v.t.split('|').map(x => x.trim()), as = (m[0] || '').split(' - '), yr = (/(19|20)\d\d/.exec(v.t) || [new Date().getFullYear()])[0];
+        got = { e: [+yr, '', '', []], w: ['xx', (as[0] || 'ESC').slice(0, 40), (as[1] || '').replace(/\(.*?\)/g, '').trim().slice(0, 40)], v, cur: true }; }
+    }
+    live.busy = false;
+    if (!live.on || C.G.area !== A) return;
+    if (!got) { if (++live.fails >= 2) { C.toast('🎤 Echte Auftritte sind gerade nicht erreichbar – die Länder-Show läuft weiter.'); liveOff(true); } else setTimeout(liveNext, 4000); return; }
+    live.fails = 0;
+    const L = RW.EscMuseum.land(got.w[0]), scr = A.liveScr;
+    scr.onEnd = () => liveEnd(); scr.onErr = () => setTimeout(liveNext, 500); scr.dur = 0; scr.time = 0;
+    RW.Screen3D.load(scr, RW.Screen3D.ytSrc(got.v.id), 'yt', got.v.t);
+    live.start = performance.now(); live.dur = 180; live.ended = false;
+    await livePerformers(got);
+    C.toast('🎤 Live auf der Bühne: ' + (got.cur ? '' : L[1] + ' ') + got.w[1] + ' – „' + got.w[2] + '“' + (got.cur ? ' (' + got.e[0] + ')' : ' (Sieger ' + got.e[0] + ')') + ' · Quelle: Eurovision Song Contest / YouTube', 6000);
+  }
+  function liveEnd() {
+    if (live.ended) return; live.ended = true;
+    startShow(false); C.toast('💯 Douze points! Gleich kommt der nächste Auftritt …', 3500);
+    perf.figs.forEach((f, i) => f.play(i ? 'clap' : 'wave', { fade: 0.3 }));
+    setTimeout(liveNext, 7000);
+  }
+  async function livePerformers(got) {
+    perf.figs.forEach(f => { f.root.parent && f.root.parent.remove(f.root); f.dispose(); }); perf.figs = [];
+    const L = RW.EscMuseum.land(got.w[0]), k = got.w[0];
+    perf.d = { k, land: got.cur ? 'EUROVISION' : L[0], flag: got.cur ? '🎤' : L[1], artist: got.w[1], song: got.w[2], dancers: 2 + (got.e[0] % 3), seed: got.e[0], live: true, cur: !!got.cur, year: got.e[0] };
+    perf.slot = -2; tickerDraw();
+    const fem = Math.random() < 0.55, n = 1 + [2, perf.d.dancers, perf.d.dancers + 1][E.q];
+    for (let i = 0; i < n; i++) {
+      const l = C.randLook(9000 + got.e[0] * 7 + i); if (RW.People) l.people = RW.People.pick(got.e[0] * 3 + i * 5, i ? (i % 2 ? 'w' : 'm') : fem ? 'w' : 'm');
+      try { const f = await E.kit.make(l); if (!A || C.G.area !== A) { f.dispose(); continue; } A.group.add(f.root); f.root.position.set(i ? (i % 2 ? -1 : 1) * (2.4 + Math.floor((i - 1) / 2) * 2.2) : 0, STAGE.h, i ? -23 - Math.floor((i - 1) / 2) * 1.2 : -21); f.play(i ? 'dance2' : 'idle'); perf.figs.push(f); } catch (e) { }
+    }
+  }
+  /** Ablauf eines echten Auftritts entlang der Videolänge: Intro → Laufsteg → B-Bühne (Show-Moment im Refrain) → zurück → Verbeugung */
+  function liveTick(dt) {
+    const f0 = perf.figs[0], scr = A.liveScr; if (!f0) return null;
+    const cur = scr.time != null && scr.timeAt ? scr.time + (scr.paused ? 0 : (performance.now() - scr.timeAt) / 1000) : (performance.now() - live.start) / 1000;
+    const dur = scr.dur > 30 ? scr.dur : 180, u = Math.min(1, cur / dur), d = perf.d;
+    let x = 0, z = -21, an = 'dance';
+    if (u < 0.12) an = u < 0.04 ? 'idle' : 'talk';
+    else if (u < 0.22) { z = -21 + (u - 0.12) / 0.1 * 18.5; an = 'walk'; }
+    else if (u < 0.72) { z = -2.5; x = Math.sin(cur * 0.6) * 1.4; an = ['dance', 'cheer', 'dance3', 'wave'][Math.floor(cur / 7) % 4]; }
+    else if (u < 0.82) { z = -2.5 - (u - 0.72) / 0.1 * 18.5; an = 'walk'; }
+    else an = live.ended ? 'wave' : u > 0.96 ? 'wave' : 'dance';
+    f0.root.position.set(x, STAGE.h, z); f0.root.rotation.y = an === 'walk' && u >= 0.72 ? Math.PI : 0;
+    if (f0.curName !== an) f0.play(an, { fade: 0.3 });
+    if (d && !d.showDone && u >= 0.55) { d.showDone = true; startShow(false); }
+    perf.figs.forEach((f, i) => { if (i && !live.ended) { const want = ['dance2', 'dance', 'dance3', 'clap'][Math.floor(cur / 8 + i) % 4]; if (f.curName !== want) f.play(want, { fade: 0.3 }); } f.update(dt); });
+    return f0.root.position;
   }
   function perfTick(dt, t) {
+    if (live.on) return liveTick(dt);
     const slot = Math.floor(Date.now() / PERF_LEN);
-    if (slot !== perf.slot && !perf.busy) startPerf(slot);
+    if (slot !== perf.slot && !perf.busy && !live.busy) startPerf(slot);
     const f0 = perf.figs[0]; if (!f0) return null;
     const el = (Date.now() - slot * PERF_LEN) / 1000, d = perf.d;
     // Ablauf: Hauptbühne → über den Laufsteg → B-Bühne (Refrain mit Show-Moment) → zurück → Verbeugung
@@ -283,14 +361,14 @@
     for (let x = 0; x < w; x += 16) for (let k = 0; k < 3; k++) { const y = h / 2 + Math.sin(x * 0.012 + t * (1.5 + k * 0.4) + k * 2) * (60 + k * 40); g.fillRect(x, y, 6, 6); }
     g.textAlign = 'center'; g.textBaseline = 'middle';
     const el = (Date.now() % PERF_LEN) / 1000, pd = perf.d;
-    const mode = hot ? 3 : pd && el > 2 && el < 44 ? (Math.floor(el / 9) % 3 === 2 ? 5 : 4) : Math.floor(t / 7) % 3;
+    const mode = hot ? 3 : pd && pd.live ? (Math.floor(t / 10) % 4 === 3 ? 2 : 4) : pd && el > 2 && el < 44 ? (Math.floor(el / 9) % 3 === 2 ? 5 : 4) : Math.floor(t / 7) % 3;
     if (mode === 0) { g.font = E.font(92, 900); g.fillStyle = '#fff'; g.shadowColor = '#ff3df0'; g.shadowBlur = 30; g.fillText('DOUZE POINTS', w / 2, h / 2 - 30); g.shadowBlur = 0; g.font = E.font(34, 700); g.fillText('RicoReWi Radio · YourTime-FM · AnMaCha24', w / 2, h / 2 + 60); }
     else if (mode === 1) { const c = countdown(); g.font = E.font(40, 700); g.fillStyle = '#ffd45a'; g.fillText(NEXT.city + ' ' + NEXT.year, w / 2, 70); g.font = E.font(84, 900); g.fillStyle = '#fff';
       if (c && c.live) g.fillText(c.n + ' – LIVE!', w / 2, h / 2 + 10); else if (c) g.fillText('noch ' + c.d + (c.d === 1 ? ' Tag' : ' Tage'), w / 2, h / 2 + 10); else g.fillText('Bis zum nächsten Mal!', w / 2, h / 2 + 10);
       g.font = E.font(34, 700); g.fillStyle = '#fff'; g.fillText(c ? 'bis zum ' + c.n : 'Neue Termine in den News', w / 2, h - 60); }
     else if (mode === 2) { const st = D.station(A.station), nw = C.G.now; if (led.logo) g.drawImage(led.logo, 60, 72, 240, 240); g.textAlign = 'left'; g.font = E.font(30, 700); g.fillStyle = '#ffd45a'; g.fillText('JETZT LÄUFT', 340, 110); g.font = E.font(56, 900); g.fillStyle = '#fff'; g.fillText(st.name, 340, 175);
       g.font = E.font(34, 600); g.fillText(nw && nw.title ? (nw.artist + ' – ' + nw.title).slice(0, 44) : st.desc, 340, 245); }
-    if (mode === 4 && pd) { const ft = flag(pd.k); g.globalAlpha = 0.85; g.drawImage(ft.userData.c, 40, 60, 330, 220); g.globalAlpha = 1; g.textAlign = 'left'; g.fillStyle = '#ffd45a'; g.font = E.font(34, 800); g.fillText(pd.land.toUpperCase(), 410, 100); g.fillStyle = '#fff'; g.font = E.font(74, 900); g.fillText(pd.artist.slice(0, 18), 410, 185); g.font = E.font(44, 600); g.fillText('„' + pd.song + '“', 410, 255); g.font = E.font(24, 600); g.fillStyle = 'rgba(255,255,255,.8)'; g.fillText('Fan-Auftritt in der Douze Points Arena', 410, 320); }
+    if (mode === 4 && pd) { const ft = flag(pd.k); g.globalAlpha = 0.85; g.drawImage(ft.userData.c, 40, 60, 330, 220); g.globalAlpha = 1; g.textAlign = 'left'; g.fillStyle = '#ffd45a'; g.font = E.font(34, 800); g.fillText(pd.land.toUpperCase(), 410, 100); g.fillStyle = '#fff'; g.font = E.font(74, 900); g.fillText(pd.artist.slice(0, 18), 410, 185); g.font = E.font(44, 600); g.fillText('„' + pd.song + '“', 410, 255); g.font = E.font(24, 600); g.fillStyle = 'rgba(255,255,255,.8)'; g.fillText(pd.live ? (pd.cur ? '🎤 ' : '🏆 Sieger ') + pd.year + ' · echter Auftritt live auf der Leinwand' : 'Fan-Auftritt in der Douze Points Arena', 410, 320); }
     if (mode === 5) { g.font = E.font(64, 900); g.fillStyle = '#fff'; g.fillText('🎬 Echte Auftritte?', w / 2, h / 2 - 50); g.font = E.font(40, 700); g.fillStyle = '#ffd45a'; g.fillText('Ab ins ESC-Kino – Tür hinten links!', w / 2, h / 2 + 30); }
     if (mode === 3) { g.font = E.font(150, 900); g.fillStyle = '#fff'; g.shadowColor = '#ffd45a'; g.shadowBlur = 40; g.fillText('12', w / 2, h / 2 - 20); g.shadowBlur = 0; g.font = E.font(60, 900); g.fillText('POINTS!', w / 2, h / 2 + 100); }
     led.tex.needsUpdate = true;
@@ -464,7 +542,8 @@
       if (it.kind === 'escMuseum') { C.enter('escmuseum'); return true; }
       return false;
     },
-    onEnter(a) { if (a.id === 'esc') { a.station = S().escSt || a.station; E.bloomTh = 0.85; E.bloomK = 0.85; loadNews().then(tickerDraw); } },
+    live: () => live,
+    onEnter(a) { if (a.id === 'esc') { a.station = S().escSt || a.station; E.bloomTh = 0.85; E.bloomK = 0.85; loadNews().then(tickerDraw); live.asked = false; live.on = false; setTimeout(() => { if (C.G.area === a && C.G.started) liveAsk(); }, 2500); } else if (live.on) { live.on = false; } },
     _show: () => startShow(false), _news: () => news, QUIZ, INSIGHTS, NEXT
   };
 })(typeof window !== 'undefined' ? window : globalThis);

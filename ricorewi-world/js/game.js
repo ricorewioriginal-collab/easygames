@@ -15,6 +15,8 @@
   });
   let S;
   try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = DEF(); }
+  // Umstellung auf echte Figuren: wer noch keine Wahl getroffen hat, bekommt eine passende echte Figur (Baukasten bleibt im Avatar-Studio wählbar)
+  if (S.look && S.look.people === undefined) S.look.people = S.look.body === 'w' ? 'pc_c02' : 'pc_c03';
   let saveT = 0;
   const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 400); };
   function saveNow() { try { if (G.player && G.area && G.area.id === 'city') S.pos = { x: +G.player.pos.x.toFixed(2), z: +G.player.pos.z.toFixed(2), ry: +G.player.ry.toFixed(2) }; localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
@@ -40,6 +42,7 @@
     if (G.panel === 'pWeb' && id !== 'pWeb') { const wf = $('webFrame'); if (wf) wf.src = 'about:blank'; }
     document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== id; });
     G.panel = id || null; document.documentElement.classList.toggle('panel-open', !!id);
+    if (id === 'pMenu') { $('mProfName').textContent = S.name || 'Gast'; $('mProfIc').textContent = ((S.name || 'G').trim()[0] || 'G').toUpperCase(); $('mSparks').textContent = '✨ ' + S.sparks; $('mProfSub').textContent = (G.zone ? G.zone.name : G.area ? areaName(G.area) : '') + (S.nameTk ? ' · 🔒' : ''); }
     if (id) { const f = $(id).querySelector('[autofocus], .primary, button:not([disabled])'); if (f && !touch) setTimeout(() => f.focus(), 30); }
     else $('scene').focus({ preventScroll: true });
   }
@@ -67,6 +70,7 @@
   }
   function back() {
     if (G.panel === 'pTitle') return;
+    if (G.photo) return RW.Photo.close();
     if (!G.panel && G.build) { if (!RW.Build.cancel()) RW.Build.exit(); renderCmd(); return; }
     if (!G.panel && G.act) return RW.Life.stop(true);
     if (G.panel === 'pAvatar') return closeAvatar();
@@ -137,10 +141,10 @@
     progress(0.25, 'Figuren …');
     await E.kit.load();
     progress(0.4, 'Dein Leben wird eingerichtet …');
-    const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
+    const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) }));
+    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) }));
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -163,6 +167,8 @@
   async function enter(id, at) {
     if (id === 'pool') return travel(E.poolSpot());   // Freibad ist ein Stadtteil (zu Fuß erreichbar)
     if (id === 'fest') return travel(E.festSpot());
+    if (id === 'park') return travel(E.parkSpot());
+    if (id === 'beach') return travel(E.beachSpot());
     if (G.drive) carOut();
     if (G.busy) return; G.busy = true;
     const fade = $('fade'); fade.classList.add('on');
@@ -180,6 +186,7 @@
         else if (id === 'escmuseum') a = await RW.EscMuseum.build();
         else if (id === 'kino') a = await RW.Venues.buildKino();
         else if (id === 'karaoke') a = await RW.Venues.buildKaraoke();
+        else if (id === 'musicstudio') a = await RW.Studio.build();
         else if (id.startsWith('room:')) { a = await RW.Build.visit(id.slice(5)); if (!a) return; }
         if (!id.startsWith('room:')) G.areas[id] = a;
         // Club-Zwischenspeicher klein halten (je Club Texturen und Figuren)
@@ -199,7 +206,8 @@
       G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
       await populate(a);
       setRadio(areaStation(a));
-      RW.Community.onEnter(a); RW.PetLife.onEnter(a); RW.LiveCity.onEnter(a); RW.Esc.onEnter(a); RW.EscMuseum.onEnter(a); RW.Venues.onEnter(a);
+      RW.Photo.posePoints(a);
+      RW.Community.onEnter(a); RW.PetLife.onEnter(a); RW.LiveCity.onEnter(a); RW.Esc.onEnter(a); RW.EscMuseum.onEnter(a); RW.Venues.onEnter(a); RW.Studio.onEnter(a);
       $('area').textContent = areaName(a); G.zone = null;
       if (id.startsWith('club:')) { const slug = id.slice(5); if (!S.visited.includes(slug)) { S.visited.push(slug); } quest('clubs', 0, slug); }
       if (id === 'studio') quest('studio', 1);
@@ -220,7 +228,7 @@
     a.group.traverse(o => { if (o.isMesh && o.userData.tex) o.userData.tex.dispose(); });
     delete G.areas[id];
   }
-  const areaName = a => a.visit ? '🏠 ' + a.title : a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena', escmuseum: 'ESC-Museum & Kino', kino: 'RicoReWi Kino', karaoke: 'Karaoke-Bar „Mic Drop“' }[a.id] || '';
+  const areaName = a => a.visit ? '🏠 ' + a.title : a.id === 'city' ? 'RicoReWi City' : a.id.startsWith('club:') ? 'Club ' + D.station(a.id.slice(5)).name : { studio: 'AnMaCha-Podcast-Studio', arcade: 'Spielhalle', home: 'Mein Zuhause', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena', escmuseum: 'ESC-Museum & Kino', kino: 'RicoReWi Kino', karaoke: 'Karaoke-Bar „Mic Drop“', musicstudio: 'RicoReWi Music & Media Studio' }[a.id] || '';
   const areaStation = a => a.station || (a.quiet || a.id === 'home' && !a.hasRadio ? null : S.fav);
 
   // Wo man aus einem Innenraum herauskommt: vor der passenden Tür der Stadt
@@ -240,7 +248,8 @@
     return {
       body: w ? 'w' : 'm', skin: pick(D.SKIN, 2), hair: { style: pick(hairs, 3), color: pick(D.HAIRCOL.slice(0, 7), 4) }, top: pick(D.COLORS, 5), topStyle: pick(['tee', 'tank', 'long'], 6),
       bottom: pick(['#161d3a', '#1d1d22', '#2a2f45', '#5a4a3a', '#c0c6d8'], 7), bottomStyle: r(8) > 0.75 ? 'shorts' : 'pants', shoes: pick(['#f5f5ff', '#1d1d22', '#ff3d8b', '#c0c6d8'], 9),
-      beard: !w && r(10) > 0.7 ? '#3a2a1a' : null, hat: r(11) > 0.75 ? { type: pick(['cap', 'beanie', 'sunglasses', 'band'], 12), color: pick(D.COLORS, 13) } : null, size: 0.94 + r(14) * 0.12
+      beard: !w && r(10) > 0.7 ? '#3a2a1a' : null, hat: r(11) > 0.75 ? { type: pick(['cap', 'beanie', 'sunglasses', 'band'], 12), color: pick(D.COLORS, 13) } : null, size: 0.94 + r(14) * 0.12,
+      people: RW.People ? RW.People.pick(Math.floor(r(15) * 97), w ? 'w' : 'm') : ''   // echte Figur (Baukasten nur noch für Badesachen)
     };
   }
   // Echte Stadtbewohner (js/people.js): Modell nach Nummer, Körper passend für Namen
@@ -290,7 +299,7 @@
     a.populated = true;
     const add = async (look, o) => {
       { const k = D.NAMES.indexOf(o.name); if (k >= 0 && look && (look.body === 'w') !== (k % 2 === 0)) o.name = D.NAMES[k ^ 1]; }   // Name passt zum Körper (Liste: abwechselnd weiblich/männlich)
-      const fig = (look && look.people != null && RW.People && await RW.People.make(look.people, { size: look.size })) || await E.kit.make(look); a.group.add(fig.root);
+      const fig = await E.kit.make(look); a.group.add(fig.root);
       const n = Object.assign({ fig, pos: new T.Vector3(o.x, o.y || 0, o.z), ry: o.ry || 0, look, wait: 0, people: !!fig.people, jog: !!fig.people && o.kind === 'walker' && (o.talk || 0) % 6 === 5 }, o); fig.root.position.copy(n.pos); fig.root.rotation.y = n.ry;
       fig.play(o.anim || 'idle', { fade: 0 }); if (o.anim) fig.mixer.update(Math.random() * 3);
       a.npcs.push(n); return n;
@@ -336,9 +345,9 @@
     for (const b of D.BRAINROT.filter(x => x.area === a.id || (x.area === 'pool' && a.pool))) { const gs = D.brainrotGuest(b); if (b.area === 'pool' && a.pool) { gs.x = a.pool.ox - b.x; gs.z = a.pool.oz - b.z; } const fig = RW.Guests3D.brainrot(b.br, 1.45); if (!fig) continue; a.group.add(fig.root); const n = { fig, pos: new T.Vector3(gs.x, 0, gs.z), ry: 0, kind: 'guest', guest: gs, name: gs.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n); }
     if (a.pool) {   // Freibad (Stadtteil im Süden): Badegäste, Schwimmer, Leute auf den Liegen, Bademeister
       const P = a.pool, wi = P.wi || [];
-      await Promise.all(Array.from({ length: [2, 4, 6][E.q] }, (_, i) => { const k = wi[(i * 3) % Math.max(1, wi.length)] || 0, p = a.walk[k]; const l = randLook(400 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; return add(l, { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[(i + 3) % D.NAMES.length], talk: i, fan: 'yourtime-fm', zone: 'pool' }); }));
-      for (let i = 0; i < [2, 4, 6][E.q]; i++) { const l = randLook(500 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = null; await add(l, { x: P.ox + 9 - i * 3.5, z: P.oz + 10 - (i % 3) * 3.5, ry: -Math.PI / 2, kind: 'swimmer', anim: 'swim', name: D.NAMES[(i + 9) % D.NAMES.length], talk: i + 4, dir: i % 2 ? 1 : -1, y: -1.3, sx0: P.ox - 10.5, sx1: P.ox + 10.5 }); }
-      for (const [i, lg] of a.loungers.slice(0, [2, 4, 6][E.q]).entries()) { const l = randLook(600 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.hat = { type: 'sunglasses', color: '#111' }; await add(l, { x: lg.x - 1.2, z: lg.z, ry: Math.PI / 2, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 13) % D.NAMES.length], talk: i + 1, fan: 'yourtime-fm' }); }
+      await Promise.all(Array.from({ length: [2, 4, 6][E.q] }, (_, i) => { const k = wi[(i * 3) % Math.max(1, wi.length)] || 0, p = a.walk[k]; const l = randLook(400 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.people = ''; return add(l, { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[(i + 3) % D.NAMES.length], talk: i, fan: 'yourtime-fm', zone: 'pool' }); }));
+      for (let i = 0; i < [2, 4, 6][E.q]; i++) { const l = randLook(500 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.people = ''; l.hat = null; await add(l, { x: P.ox + 9 - i * 3.5, z: P.oz + 10 - (i % 3) * 3.5, ry: -Math.PI / 2, kind: 'swimmer', anim: 'swim', name: D.NAMES[(i + 9) % D.NAMES.length], talk: i + 4, dir: i % 2 ? 1 : -1, y: -1.3, sx0: P.ox - 10.5, sx1: P.ox + 10.5 }); }
+      for (const [i, lg] of a.loungers.slice(0, [2, 4, 6][E.q]).entries()) { const l = randLook(600 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.people = ''; l.hat = { type: 'sunglasses', color: '#111' }; await add(l, { x: lg.x - 1.2, z: lg.z, ry: Math.PI / 2, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 13) % D.NAMES.length], talk: i + 1, fan: 'yourtime-fm' }); }
       await add({ body: 'm', skin: '#d39a6a', hair: { style: 'buzz', color: '#1d1612' }, top: '#e0503a', topStyle: 'tank', bottom: '#e0503a', bottomStyle: 'shorts', shoes: '#f5f5ff', hat: { type: 'cap', color: '#e0503a' } }, { x: P.ox + 4, z: P.oz - 2.6, ry: 0, kind: 'stand', anim: 'idle', name: 'Bademeister Bernd', talk: 0, y: 2 });
     } else if (a.extraNpcs) {
       for (const o of a.extraNpcs) await add(o.look || randLook(o.seed), o);
@@ -447,11 +456,12 @@
   }
   function cmdList() {
     if (G.build) return RW.Build.cmds();
-    if (G.sub === 'emote') return D.EMOTES.filter(e => e.free || owns(e.shop)).map(e => ({ icon: e.icon, label: e.name, run: () => emote(e.id) })).concat(touch ? [{ icon: '🗨️', label: 'Sagen …', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } }] : [], [{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 1; renderCmd(); } }]);
+    if (G.sub === 'emote') return D.EMOTES.filter(e => (e.free || owns(e.shop)) && (!e.real || G.player.fig.people)).map(e => ({ icon: e.icon, label: e.name, run: () => emote(e.id) })).concat(touch ? [{ icon: '🗨️', label: 'Sagen …', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } }] : [], [{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 1; renderCmd(); } }]);
     if (G.sub === 'say') return D.PHRASES.map((t, i) => ({ icon: '🗨️', label: t, run: () => say(i) })).concat([{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 3; renderCmd(); } }]);
     const n = G.near;
     return [
       { icon: '✋', label: n ? n.label : 'Aktion', dis: !n, run: act, act: true },
+      ...RW.Snacks.cmds(),
       { icon: '💃', label: 'Emotes', run: () => { G.sub = 'emote'; G.cmdSel = 0; renderCmd(); } },
       { icon: '💬', label: 'Chat', run: () => roomChat(true) },
       { icon: '🗨️', label: 'Sagen', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } },
@@ -462,7 +472,6 @@
       ...RW.Community.cmds(),
       ...[RW.PetLife.cmd()].filter(Boolean),
       ...RW.LiveCity.cmds(),
-      ...RW.Snacks.cmds(),
       ...RW.Venues.cmds(),
       { icon: '☰', label: 'Menü', run: () => openPanel('pMenu') }
     ];
@@ -481,7 +490,9 @@
   function act2(it) { const was = G.near; G.near = it; act(); G.near = was; }
   function act() {
     if (G.build) return RW.Build.apply();
-    const it = G.near; if (!it || G.busy) return;
+    const it = G.near;
+    if (!it && G.player.hold && !G.busy && RW.Snacks.KINDS[G.player.hold]) return RW.Snacks.eat();   // A-Taste: Gekauftes essen/trinken
+    if (!it || G.busy) return;
     stopEmote();
     if (it.kind === 'lifeObj' || it.kind === 'lifeStop' || it.kind === 'lifeShift') return RW.Life.act(it);
     if (it.kind === 'buildStart') return RW.Build.start();
@@ -508,6 +519,9 @@
     if (RW.EscMuseum.act(it)) return;
     if (RW.Snacks.act(it)) return;
     if (RW.Fest.act(it)) return;
+    if (RW.Photo.act(it)) return;
+    if (RW.Districts.act(it)) return;
+    if (RW.Studio.act(it)) return;
     if (RW.Venues.act(it)) return;
     if (it.kind === 'dive') return dive();
     if (it.kind === 'cafe' && !it.go) return RW.Life.choice(it.label.replace(/^\S+\s/, ''), '', [{ icon: '☕', label: 'Etwas essen und trinken', run: () => { openPanel(null); act2(Object.assign({}, it, { go: 1 })); } }, { icon: '🚽', label: 'Toilette benutzen', run: () => RW.Life.doInt('toilet') }, { icon: '🧼', label: 'Hände waschen', run: () => RW.Life.doInt('washHands') }]);
@@ -543,7 +557,7 @@
   }
   function openBus() {
     const here = G.area.id;
-    $('busList').innerHTML = [['city', '🏙️ RicoReWi City (Platz)'], ['pool', '🏖️ Freibad (Süden)'], ['fest', '🎡 Festplatz (Westen)']].filter(x => x[0] !== here).map(x => `<button type="button" data-bus="${x[0]}">${x[1]}</button>`).join('') + '<p class="hint">Freibad und Festplatz erreichst du auch zu Fuß – folge den Wegweisern.</p>';
+    $('busList').innerHTML = [['city', '🏙️ RicoReWi City (Platz)'], ['pool', '🏖️ Freibad (Süden)'], ['fest', '🎡 Festplatz (Westen)'], ['park', '🌳 Stadtpark (Norden)'], ['beach', '🏝️ Strand (Osten)']].filter(x => x[0] !== here).map(x => `<button type="button" data-bus="${x[0]}">${x[1]}</button>`).join('') + '<p class="hint">Freibad und Festplatz erreichst du auch zu Fuß – folge den Wegweisern.</p>';
     openPanel('pBus');
   }
   async function restyle(change, price, what) {
@@ -669,6 +683,19 @@
     const p = G.player; p.emote = e; p.emoteT = e.loop ? 1e9 : 2.2; p.fig.play(e.anim, { once: !e.loop, restart: true, fade: 0.15 });
     quest('emote', 1);
   }
+  // Zusammen tanzen (wie in Club Cooee): Figur und Gegenüber tanzen synchron zueinander gedreht
+  function pairDance(n) {
+    closeTalk(); const p = G.player, an = ['dance', 'dance2', 'dance3'][(Math.random() * 3) | 0];
+    const dx = n.pos.x - p.pos.x, dz = n.pos.z - p.pos.z, d = Math.hypot(dx, dz) || 1;
+    p.pos.set(n.pos.x - dx / d * 1.1, 0, n.pos.z - dz / d * 1.1); p.ry = Math.atan2(dx, dz); n.ry = p.ry + Math.PI; n.fig.root.rotation.y = n.ry;
+    p.emote = { id: 'pair', anim: an, loop: true }; p.emoteT = 1e9; p.fig.play(an, { restart: true, fade: 0.2 });
+    n.talking = true; n.pairT = 24; n.fig.play(an, { restart: true, fade: 0.2 }); G.pair = n;
+    bubble(n, ['Na klar, lass tanzen! 💃', 'Yes! 🕺', 'Ich liebe diesen Song! 🎶'][(Math.random() * 3) | 0], 3); quest('dance', 1); RW.Life.effect({ social: 8, fun: 6 });
+  }
+  function pairTick(dt) {
+    const n = G.pair; if (!n) return; n.pairT -= dt;
+    if (n.pairT <= 0 || !G.player.emote || G.player.emote.id !== 'pair') { G.pair = null; n.talking = false; n.fig.play(n.anim || 'idle', { fade: 0.3 }); if (n.pairT <= 0) { stopEmote(); bubble(n, 'Das war super! 🥰', 3); } }
+  }
   function stopEmote(silent) { const p = G.player; if (p && p.emote) { p.emote = null; if (!silent) p.fig.play('idle'); } }
   // ---------------------------------------------------------------- Raum-Chat (frei, flüchtig: nichts wird gespeichert)
   const CF = () => root.AnMaChaChatFilter;
@@ -692,7 +719,7 @@
     if (/(https?:|www\.|\.(de|com|net|org)\b|@\w|\d{5,})/i.test(raw)) { $('rchatMsg').textContent = '⚠️ Links, Kontaktdaten und Nummern gehen hier nicht.'; return; }
     if (Date.now() - chatLast < 1600) { $('rchatMsg').textContent = '⏳ Kurz durchatmen …'; return; }
     chatLast = Date.now(); const t = (ck.text || raw).slice(0, 140);
-    bubble(G.player, t, 6); chatLine('Du', t, true); ON.event('msg', t); quest('chat', 1); RW.Life.effect({ social: 3 });
+    bubble(G.player, t, 6); chatLine('Du', t, true); ON.event('msg', t); quest('chat', 1); RW.Life.effect({ social: 3 }); RW.Venues.onChat && RW.Venues.onChat('Du', t, true);
     inp.value = ''; $('rchatMsg').textContent = '';
     if (touch) roomChat(false);
   }
@@ -800,7 +827,8 @@
     const t = G.talk, l = t.lines[t.i], obj = typeof l === 'string' ? { t: l } : l;
     $('talkName').textContent = t.n.name + (t.n.team ? ' · ' + D.TEAM[t.n.team].badge : t.n.kind === 'journalist' ? ' · Presse' : t.n.kind === 'guest' ? (t.n.guest.from ? ' · aus „' + t.n.guest.from + '“' : ' · Gast aus „' + t.n.guest.game.title + '“') : t.n.fan ? ' · Fan von ' + D.station(t.n.fan).name : '');
     $('talkText').textContent = obj.t;
-    const lb = RW.Life.talkBtn(t.n), btns = (obj.btns || []).concat(lb && !(obj.btns || []).length ? [lb] : []), last = t.i >= t.lines.length - 1;
+    const lb = RW.Life.talkBtn(t.n), pd = t.n.fig && t.n.fig.people && G.player.fig.people && !(obj.btns || []).length && ['walker', 'stand', 'host'].includes(t.n.kind) ? { label: '💃 Zusammen tanzen', run: () => pairDance(t.n) } : null;
+    const btns = (obj.btns || []).concat(lb && !(obj.btns || []).length ? [lb] : []).concat(pd ? [pd] : []), last = t.i >= t.lines.length - 1;
     $('talkBtns').innerHTML = btns.map((b, k) => `<button type="button" data-tb="${k}"${b.primary ? ' class="primary"' : ''}>${esc(b.label)}</button>`).join('') + (btns.length && t.n.kind === 'journalist' && !last ? '' : `<button type="button" id="talkNext"${btns.length ? '' : ' class="primary"'}>${last ? 'Tschüss 👋' : 'Weiter ▶'}</button>`);
     $('talkBtns').onclick = e => { const b = e.target.closest('[data-tb]'); if (b) btns[+b.dataset.tb].run(); };
     if ($('talkNext')) $('talkNext').onclick = () => { if (!last) { t.i++; showTalk(); } else closeTalk(); };
@@ -813,11 +841,13 @@
   const audio = new Audio(); audio.preload = 'none'; audio.setAttribute('playsinline', '');
   G.radio = null;
   // Radio-Wächter: Ton weiter, falls der Browser/die App den Stream angehalten hat (z. B. nach Bereichswechsel ohne Fingertipp)
-  setInterval(() => { if (G.radio && S.music && G.started && audio.paused && audio.dataset.slug === G.radio) audio.play().catch(() => { radioBlocked = true; }); }, 3000);
+  const musicOn = () => RW.Music && RW.Music.active();
+  setInterval(() => { if (!musicOn() && G.radio && S.music && G.started && audio.paused && audio.dataset.slug === G.radio) audio.play().catch(() => { radioBlocked = true; }); }, 3000);
   let radioBlocked = false;
-  addEventListener('pointerdown', () => { if (G.radio && S.music && G.started && audio.paused) { if (audio.dataset.slug !== G.radio || !audio.src) { audio.src = 'https://stream.laut.fm/' + G.radio; audio.dataset.slug = G.radio; } audio.play().then(() => { radioBlocked = false; }).catch(() => { }); } }, true);
+  addEventListener('pointerdown', () => { if (!musicOn() && G.radio && S.music && G.started && audio.paused) { if (audio.dataset.slug !== G.radio || !audio.src) { audio.src = 'https://stream.laut.fm/' + G.radio; audio.dataset.slug = G.radio; } audio.play().then(() => { radioBlocked = false; }).catch(() => { }); } }, true);
   function setRadio(slug) {
     G.radio = slug; G.now = null;
+    if (musicOn()) { audio.pause(); audio.dataset.slug = ''; radioChip(); return; }   // RicoReWi Music läuft statt Radio
     if (!slug || !S.music || !G.started) { audio.pause(); audio.removeAttribute('src'); try { audio.load(); } catch (e) { } }
     else if (audio.dataset.slug !== slug || audio.paused) { audio.src = 'https://stream.laut.fm/' + slug; audio.dataset.slug = slug; audio.volume = S.vol; audio.play().catch(() => { }); }
     if (!slug || !S.music) audio.dataset.slug = '';
@@ -944,6 +974,7 @@
   const patterns = () => [0].concat(D.SHOP.filter(s => s.kind === 'pattern' && owns(s.id)).map(s => s.pat));
   const patName = v => v ? (D.SHOP.find(s => s.pat === v) || {}).name : 'einfarbig (Muster im Shop)';
   const ROWS = [
+    { k: 'size', name: 'Größe', opts: () => [0.92, 0.96, 1, 1.04, 1.08], show: v => ({ 0.92: 'klein', 0.96: 'eher klein', 1: 'mittel', 1.04: 'eher groß', 1.08: 'groß' })[v] || 'mittel' },
     { k: 'body', name: 'Körper', opts: () => ['m', 'w'], show: v => v === 'w' ? 'Frau' : 'Mann' },
     { k: 'skin', name: 'Hautton', opts: () => D.SKIN, color: true },
     { k: 'hair.style', name: 'Frisur', opts: () => D.HAIR.map(h => h.id), show: v => (D.HAIR.find(h => h.id === v) || {}).name },
@@ -967,7 +998,23 @@
     const ps = k.split('.'); if (ps.length === 2) { S.look[ps[0]] = Object.assign({}, S.look[ps[0]] || {}, { [ps[1]]: v }); } else S.look[k] = v;
     if (k === 'body' && v === 'w') S.look.beard = null;
   }
+  // Kleiderschrank: echte Figuren (js/people.js) mit Vorschaubild, gratis oder für Funken; Baukasten-Figur bleibt wählbar
+  const outfitOwned = id => { const m = RW.People.byId(id); return m && (m[4] === 0 || (S.outfits || []).includes(id)); };
+  function renderWard() {
+    const real = !!S.look.people, list = RW.People.MODELS.filter(m => m[4] >= 0 || (m[0] === 'pc_rico' && S.name && /^ricorewi$/i.test(S.name)));
+    $('avWard').innerHTML = list.map(m => { const on = S.look.people === m[0], own = outfitOwned(m[0]); return `<button type="button" data-outfit="${m[0]}" class="${on ? 'on' : ''}"><img alt="" data-th="${m[0]}" src="${RW.People.thumbCache[m[0]] || ''}"><b>${esc(m[2])}</b><small>${esc(m[3])}</small><em>${on ? '✔ an' : own ? (m[4] ? 'gekauft' : 'gratis') : m[4] + ' ✨'}</em></button>`; }).join('');
+    $('avWardSub').textContent = real ? '· echte Figur, ' + list.length + ' Outfits' : '· gerade Baukasten-Figur';
+    $('avKit').textContent = real ? '🎨 Lieber Baukasten-Figur (Haare, Farben, Muster selbst wählen)' : '👗 Zurück zur echten Figur';
+    RW.People.thumbs(list.map(m => m[0]), (id, url) => { const im = document.querySelector('#avWard img[data-th="' + id + '"]'); if (im) im.src = url; });
+  }
+  function wearOutfit(id) {
+    const m = RW.People.byId(id); if (!m) return;
+    if (!outfitOwned(id)) { if (!pay(m[4], '👗 Outfit „' + m[2] + '“ gekauft')) return; S.outfits = (S.outfits || []).concat(id); }
+    S.look.people = id; S.look.body = m[1] === 'f' ? 'w' : 'm'; save(); renderAvatar(); rebuildPlayer(); sfx(660);
+  }
   function renderAvatar() {
+    renderWard();
+    if (S.look.people) { $('avRows').innerHTML = ROWS.filter(r => r.k === 'size').map(r => { const v = getK(r.k); return `<div class="row"><span class="rl">${r.name}</span><button type="button" data-k="${r.k}" data-d="-1">◀</button><span class="rv">${esc(r.show ? r.show(v) : v)}</span><button type="button" data-k="${r.k}" data-d="1">▶</button></div>`; }).join(''); return; }
     $('avRows').innerHTML = ROWS.filter(r => !r.when || r.when()).map(r => {
       const v = getK(r.k), val = r.color ? (v ? `<span class="sw" style="background:${esc(v)}"></span>` : r.none) : esc(r.show ? r.show(v) : v);
       return `<div class="row"><span class="rl">${r.name}</span><button type="button" data-k="${r.k}" data-d="-1" aria-label="${r.name} zurück">◀</button><span class="rv">${val}</span><button type="button" data-k="${r.k}" data-d="1" aria-label="${r.name} weiter">▶</button></div>`;
@@ -978,7 +1025,7 @@
     setK(k, o[i]); renderAvatar(); rebuildPlayer(); save();
   }
   function openAvatar() {
-    G.editing = true; $('avName').value = S.name || ''; renderAvatar(); openPanel('pAvatar');
+    G.editing = true; $('avName').value = S.name || ''; $('avName').readOnly = !!S.nameTk; renderAvatar(); openPanel('pAvatar');
     G.cam.saved = { yaw: G.cam.yaw, pitch: G.cam.pitch, dist: G.cam.dist };
     G.cam.yaw = G.player.ry; G.cam.pitch = 0.12; G.cam.dist = 3.4;
     stopEmote(true); G.player.fig.play('idle');
@@ -1005,8 +1052,8 @@
     const [tx, ty] = P(0, -16); g.fillStyle = '#ff2222'; g.beginPath(); g.arc(tx, ty, 6, 0, 7); g.fill();
     if (G.area && G.area.id === 'city') { const [mx, my] = P(G.player.pos.x, G.player.pos.z); g.fillStyle = '#fff'; g.strokeStyle = '#ff3d8b'; g.lineWidth = 3; g.beginPath(); g.arc(mx, my, 8, 0, 7); g.fill(); g.stroke(); }
     const dests = [{ n: '⛲ Platz & Brunnen', x: 0, z: 20, ry: Math.PI }, { n: '📡 Funkturm', x: 0, z: -9, ry: Math.PI }].concat(
-      doors.map(d => ({ n: (d.to === 'club' ? '🎧 ' + D.station(d.station).name : d.to === 'studio' ? '🎙️ AnMaCha City – Studio' : d.to === 'arcade' ? '🕹️ Spielhalle' : d.to === 'mall' ? '🛍️ RicoReWi Mall (Merch, Friseur, Tattoo)' : d.to === 'esc' ? '🎤 Douze Points Arena (Song Contest)' : d.to === 'kino' ? '🎬 RicoReWi Kino (Filme)' : d.to === 'karaoke' ? '🎙️ Karaoke-Bar „Mic Drop“' : '🏠 Mein Zuhause'), x: d.x, z: d.z, door: d })),
-      [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }, { n: '🏖️ Freibad (Süden)', x: 0, z: 70, ry: 0 }, { n: '🎡 Festplatz – Weihnachtsmarkt/Kirmes (Westen)', x: -84, z: 1.5, ry: -Math.PI / 2 }, { n: '🚌 Bushaltestelle', x: 38.6, z: -18, ry: -Math.PI / 2 }]);
+      doors.map(d => ({ n: (d.to === 'club' ? '🎧 ' + D.station(d.station).name : d.to === 'musicstudio' ? '🎵 RicoReWi Music & Media Studio' : d.to === 'studio' ? '🎙️ AnMaCha City – Studio' : d.to === 'arcade' ? '🕹️ Spielhalle' : d.to === 'mall' ? '🛍️ RicoReWi Mall (Merch, Friseur, Tattoo)' : d.to === 'esc' ? '🎤 Douze Points Arena (Song Contest)' : d.to === 'kino' ? '🎬 RicoReWi Kino (Filme)' : d.to === 'karaoke' ? '🎙️ Karaoke-Bar „Mic Drop“' : '🏠 Mein Zuhause'), x: d.x, z: d.z, door: d })),
+      [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }, { n: '🏖️ Freibad (Süden)', x: 0, z: 70, ry: 0 }, { n: '🎡 Festplatz – Weihnachtsmarkt/Kirmes (Westen)', x: -84, z: 1.5, ry: -Math.PI / 2 }, { n: '🌳 Stadtpark – See, Spielplatz, Fußball (Norden)', x: 11, z: -66, ry: Math.PI }, { n: '🏝️ Strand – Beach Bar, Volleyball, Meer (Osten)', x: 92, z: 0, ry: Math.PI / 2 }, { n: '🚌 Bushaltestelle', x: 38.6, z: -18, ry: -Math.PI / 2 }]);
     $('mapList').innerHTML = dests.map((d, i) => `<button type="button" data-i="${i}">${esc(d.n)}</button>`).join('');
     $('mapList').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = dests[+b.dataset.i]; openPanel(null); travel(d); };
     openPanel('pMap');
@@ -1020,7 +1067,7 @@
 
   // ---------------------------------------------------------------- Live-Welt (alle Spieler, nur online) – js/online.js
   const ON = RW.Online;
-  const AREA_NAME = id => id.startsWith('room:') ? (ON && id === 'room:' + ON.id ? 'in deinem Raum' : 'in einem Raum') : id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena', escmuseum: 'ESC-Museum & Kino', kino: 'RicoReWi Kino', karaoke: 'Karaoke-Bar' }[id] || id;
+  const AREA_NAME = id => id.startsWith('room:') ? (ON && id === 'room:' + ON.id ? 'in deinem Raum' : 'in einem Raum') : id === 'city' ? 'Stadt' : id === 'home' ? 'zu Hause' : id.startsWith('club:') ? 'Club ' + D.station(id.slice(5)).name : { studio: 'Podcast-Studio', arcade: 'Spielhalle', mall: 'RicoReWi Mall', pool: 'Freibad', esc: 'Douze Points Arena', escmuseum: 'ESC-Museum & Kino', kino: 'RicoReWi Kino', karaoke: 'Karaoke-Bar', musicstudio: 'Music & Media Studio' }[id] || id;
   function onlineCtx() {
     return {
       name: () => S.name || '',
@@ -1029,7 +1076,7 @@
       look: () => S.look,
       player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +(p.pose ? p.poseY : p.y).toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.pose === 'sit' ? 'sit' : p.pose === 'lie' ? 'down' : p.fig.curName || 'idle', h: p.hold || ''  }; },
       onAnim: (r, an) => remoteCar(r, an === 'drive'),
-      onEvent: (r, k, v) => { if (k === 'msg') { const t = chatClean(v); if (t) { bubble(r, t, 6); chatLine(r.name, t); } } else if (k === 'say') { bubble(r, D.PHRASES[v | 0] || '…', 4); chatLine(r.name, D.PHRASES[v | 0] || '…'); } else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
+      onEvent: (r, k, v) => { if (k === 'msg') { const t = chatClean(v); if (t) { bubble(r, t, 6); chatLine(r.name, t); RW.Venues.onChat && RW.Venues.onChat(r.name, t, false); } } else if (k === 'say') { bubble(r, D.PHRASES[v | 0] || '…', 4); chatLine(r.name, D.PHRASES[v | 0] || '…'); } else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
       onBox: items => RW.Social.onBox(items),
       onNews: list => RW.Community.onNews(list),
       newsT: () => RW.Community.newsT(),
@@ -1084,7 +1131,7 @@
   async function gotoArea(id) {
     openPanel(null);
     if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
-    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'fest', 'home', 'esc', 'escmuseum', 'kino', 'karaoke'].includes(id)) return enter(id);
+    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'fest', 'park', 'beach', 'home', 'esc', 'escmuseum', 'kino', 'karaoke', 'musicstudio'].includes(id)) return enter(id);
   }
 
   // ---------------------------------------------------------------- Bewegung und Kamera
@@ -1138,7 +1185,7 @@
       if (anim === 'walk') p.fig.speed(0.6 + sp / 3.6 * 0.5);
     } else if (p.emote && !p.emote.loop) { p.emoteT -= dt; if (p.emoteT <= 0) stopEmote(); }
     p.fig.root.position.set(p.pos.x, p.y, p.pos.z); p.fig.root.rotation.y = p.ry;
-    p.fig.update(dt); RW.Life.pose(p); RW.Snacks.tick(dt); RW.Screen3D.tick(dt);
+    p.fig.update(dt); RW.Life.pose(p); RW.Snacks.tick(dt); RW.Screen3D.tick(dt); pairTick(dt);
     // Tanzen im Club bringt Funken
     if (a.danceFloor && p.emote && p.emote.loop) {
       const f = a.danceFloor; if (p.pos.x > f.x0 && p.pos.x < f.x1 && p.pos.z > f.z0 && p.pos.z < f.z1) {
@@ -1155,7 +1202,9 @@
     const n = nearest(), was = G.near; G.near = n;
     const work = !G.build && RW.Life.canWork(); if (work !== G.canWork) { G.canWork = work; if (work) toast('💼 Hier ist dein Arbeitsplatz – im Befehlsmenü „Schicht beginnen“'); renderCmd(); }
     if ((n && n.label) !== (was && was.label)) { if (n && !G.sub) G.cmdSel = 0; renderCmd(); }
-    $('prompt').hidden = !n || !!G.panel; if (n) $('promptTxt').textContent = n.label;
+    const hk = !n && G.player.hold && RW.Snacks.KINDS[G.player.hold];
+    $('prompt').hidden = !(n || hk) || !!G.panel; if (n) $('promptTxt').textContent = n.label; else if (hk) $('promptTxt').textContent = hk.icon + ' ' + hk.name + (/drink|gluehwein|punsch/.test(G.player.hold) ? ' trinken' : ' essen');
+    $('btnAct').textContent = hk ? hk.icon : '✋';
   }
   function updateCamera(dt) {
     const c = G.cam, p = G.player;
@@ -1261,8 +1310,10 @@
       else if (n.kind === 'swimmer' && !n.talking) { n.pos.x += n.dir * dt * 1.1; if (n.pos.x > (n.sx1 != null ? n.sx1 : 10.5) || n.pos.x < (n.sx0 != null ? n.sx0 : -10.5)) n.dir *= -1; n.ry = n.dir > 0 ? Math.PI / 2 : -Math.PI / 2; n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry; }
       if (n.hold) RW.Snacks.follow(n);
       // Figuren weit weg seltener animieren (spart Leistung)
-      const far = n.pos.distanceToSquared(G.player.pos) > 900;
-      n.skip = (n.skip || 0) + dt; if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
+      const d2 = n.pos.distanceToSquared(G.player.pos), far = d2 > 900, hide = a.id === 'city' && d2 > 5200 && !n.always;   // > ~72 m: ausblenden (große offene Stadt)
+      if (n.fig.root.visible === hide) n.fig.root.visible = !hide;
+      n.skip = (n.skip || 0) + dt; if (hide) { if (n.skip > 1) n.skip = 0; continue; }
+      if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
     }
   }
 
@@ -1276,6 +1327,8 @@
     updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
+    // Schatten folgen der Figur (große offene Stadt): Sonne samt Ziel mit dem Spieler mitführen, auf 4 m gerastert gegen Flimmern
+    { const L = G.area.light; if (L && L.sun && L.sunOff && G.area.id === 'city') { const px = Math.round(G.player.pos.x / 4) * 4, pz = Math.round(G.player.pos.z / 4) * 4; if (L.sun.target.position.x !== px || L.sun.target.position.z !== pz) { L.sun.target.position.set(px, 0, pz); L.sun.target.updateMatrixWorld(); } L.sun.position.set(px + L.sunOff.x, L.sunOff.y, pz + L.sunOff.z); } }
     // Stadtteile (Freibad, Festplatz): eigener Name und eigenes Radio, sobald man drin ist
     zoneT -= dt; if (zoneT <= 0) { zoneT = 0.4; const a = G.area, p = G.player.pos, z = (a.zones || []).find(q => p.x > q.x0 && p.x < q.x1 && p.z > q.z0 && p.z < q.z1) || null;
       if (z !== G.zone) { G.zone = z; $('area').textContent = z ? (z.icon || '📍') + ' ' + z.name : areaName(a); setRadio(z && z.station ? z.station : areaStation(a)); if (z) toast((z.icon || '📍') + ' ' + z.name + (z.hint ? ' – ' + z.hint : ''), 2600); } }
@@ -1326,6 +1379,7 @@
     $('mMag').addEventListener('click', () => RW.Site.openMagazin());
     $('mSocial').addEventListener('click', () => RW.Site.openSocial());
     $('radioInfo').addEventListener('click', () => RW.Site.openStation(G.area && G.area.station || S.fav));
+    $('mPhoto').addEventListener('click', () => RW.Photo.open());
     $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setMusic').checked = S.music; $('setAmb').checked = S.amb !== false; openPanel('pSettings'); });
     $('mHelp').addEventListener('click', () => openPanel('pHelp'));
     $('mLife').addEventListener('click', () => RW.Life.open());
@@ -1339,8 +1393,10 @@
     $('mResume').addEventListener('click', () => openPanel(null));
     // Avatar
     $('avRows').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) stepRow(b.dataset.k, +b.dataset.d); });
+    $('avWard').addEventListener('click', e => { const b = e.target.closest('button[data-outfit]'); if (b) wearOutfit(b.dataset.outfit); });
+    $('avKit').addEventListener('click', () => { if (S.look.people) { S.look.lastPeople = S.look.people; S.look.people = ''; } else S.look.people = S.look.lastPeople || (S.look.body === 'w' ? 'pc_c02' : 'pc_c03'); save(); renderAvatar(); rebuildPlayer(); });
     $('avDone').addEventListener('click', closeAvatar);
-    $('avRandom').addEventListener('click', () => { const l = randLook((Math.random() * 1e4) | 0); l.hat = null; l.size = 1; S.look = l; renderAvatar(); rebuildPlayer(); save(); });
+    $('avRandom').addEventListener('click', () => { const real = !!S.look.people, l = randLook((Math.random() * 1e4) | 0); l.hat = null; l.size = 1; if (real) { const own = RW.People.MODELS.filter(m => outfitOwned(m[0]) && m[4] >= 0); l.people = own[(Math.random() * own.length) | 0][0]; } else l.people = ''; S.look = l; renderAvatar(); rebuildPlayer(); save(); });
     $('avTurn').addEventListener('click', () => { G.cam.yaw += Math.PI / 2; });
     // Shop
     $('shopTabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { shopTab = b.dataset.tab; renderShop(); } });
@@ -1348,11 +1404,13 @@
     // Radio
     $('radioList').addEventListener('click', e => {
       const b = e.target.closest('button[data-slug]'); if (!b) return;
-      S.fav = b.dataset.slug; S.music = true; save(); toast('📻 ' + D.station(S.fav).name + ' ist dein Lieblingssender');
+      if (musicOn()) RW.Music.stop(false); S.fav = b.dataset.slug; S.music = true; save(); toast('📻 ' + D.station(S.fav).name + ' ist dein Lieblingssender');
       if (!G.area.station) setRadio(areaStation(G.area)); openPanel(null);
     });
     $('radioToggle').addEventListener('click', () => { S.music = !S.music; save(); setRadio(areaStation(G.area)); $('radioToggle').textContent = S.music ? '🔇 Radio aus' : '🔊 Radio an'; });
-    $('radioVol').addEventListener('input', e => { S.vol = clamp(+e.target.value / 100, 0, 1); audio.volume = S.vol; save(); });
+    $('radioVol').addEventListener('input', e => { S.vol = clamp(+e.target.value / 100, 0, 1); audio.volume = S.vol; RW.Music.setVol(S.vol); save(); });
+    $('radioMusic').addEventListener('click', () => RW.Music.open());
+    $('mMusic').addEventListener('click', () => RW.Music.open());
     // Online
     $('onAll').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) gotoArea(b.dataset.goto); });
     // Mall und Bus

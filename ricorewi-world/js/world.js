@@ -20,7 +20,11 @@
     E.texLoader = new T.TextureLoader();
     E.gltf = new T.GLTFLoader();
     E.kit = root.EasyFiguren.create({ THREE: T, GLTFLoader: T.GLTFLoader, base: '../figuren/', srgb: true });
-    const mk = E.kit.make; E.kit.make = look => mk(RW.Style ? RW.Style.kit(look) : look);   // Merch-Aufdrucke und Tattoos
+    const mk = E.kit.make; E.kit.make = async look => {
+      // Echte Figur (js/people.js): look.people = Modell-Kennung; sonst Baukasten-Figur mit Merch-Aufdrucken und Tattoos
+      if (look && look.people != null && look.people !== '' && RW.People) { const f = await RW.People.make(look.people, { size: look.size }).catch(() => null); if (f) return f; }
+      return mk(RW.Style ? RW.Style.kit(look) : look);
+    };
     E.pmrem = new T.PMREMGenerator(r);
     E.aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
     E.resize();
@@ -192,7 +196,7 @@
     const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
     u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5);
     const el = 0.12 + f * 0.9; u.sunDir.value.set(-0.55, el, -0.8).normalize();
-    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.1;
+    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.1;
     L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.35 + f * 0.55;
     E.scene.fog.color.copy(lerpC(SKY.mid, f)).lerp(new T.Color('#0b0d1c'), 0.35 * (1 - f));
     const night = Math.max(0, 1 - f * 1.6);
@@ -260,7 +264,7 @@
 
   // ======================================================== STADT
   // Stadtteile außerhalb der Innenstadt [x0, z0, x1, z1]: Freibad (Süden), Festplatz (Westen)
-  const DISTRICTS = [[-40, 72, 40, 134], [-150, -32, -86, 36]];
+  const DISTRICTS = [[-40, 72, 40, 134], [-150, -32, -86, 36], [-62, -144, 62, -72], [86, -60, 400, 60]];
   E.DISTRICTS = DISTRICTS;
   /** Fußwege zu den Stadtteilen: Gasse zwischen den Süd-Clubs zum Freibad, Gasse zwischen Spielhalle und Wohnhaus zum Festplatz */
   function paths(a) {
@@ -269,7 +273,7 @@
     strip(0, 60, 4, 28); strip(-75.5, 1.5, 21, 6.5);
     // Wegweiser
     const sign = (x, z, ry, txt, col) => { const s2 = E.neonSign(txt, col, null, 3.4, 0.8); s2.position.set(x, 3.2, z); s2.rotation.y = ry; G.add(s2); addPole(G, x, z, 3); };
-    sign(2.6, 40.6, Math.PI, '🏖️ Freibad geradeaus', '#22d3ee'); sign(-41.6, 5.6, Math.PI / 2, '🎡 Festplatz geradeaus', '#ffd45a');
+    sign(2.6, 40.6, Math.PI, '🏖️ Freibad geradeaus', '#22d3ee'); sign(-41.6, 5.6, Math.PI / 2, '🎡 Festplatz geradeaus', '#ffd45a'); sign(13.6, -40.6, 0, '🌳 Stadtpark geradeaus', '#6cff8a'); sign(70, 37.6, -Math.PI / 2, '🏝️ Strand →', '#22d3ee'); sign(70, -37.6, -Math.PI / 2, '🏝️ Strand →', '#22d3ee');
     // Laternen entlang der Wege
     E.model('props/street_lamp_01.glb', 5.2).then(m => { for (const [x, z, ry] of [[2.6, 66, Math.PI / 2], [-2.6, 66, -Math.PI / 2], [-80, 5.4, Math.PI]]) { const l = m.clone(); l.position.set(x, 0, z); l.rotation.y = ry; G.add(l); } });
     void curb;
@@ -285,7 +289,7 @@
     if (a.fest && a.fest.walk) { const fw = a.fest.walk.map(w => add(w[0], w[1])); fw.forEach((k, i) => { if (i) link(fw[i - 1], k); }); link(fw[fw.length - 1], fw[3]); link(w3, fw[0]); }
   }
   E.buildCity = async function () {
-    const a = newArea('city', { bounds: { x0: -152, z0: -72, x1: 82, z1: 136 }, spawn: { x: 0, z: 20, ry: Math.PI } });
+    const a = newArea('city', { bounds: { x0: -152, z0: -146, x1: 230, z1: 136 }, spawn: { x: 0, z: 20, ry: Math.PI } });
     const G = a.group;
     // Licht
     const hemi = new T.HemisphereLight('#dbeaff', '#5a5a48', 0.8), sun = new T.DirectionalLight('#fff3dc', 2);
@@ -399,11 +403,12 @@
     for (let k = 0; k < 8; k++) link(k, (k + 1) % 8);
     [[0, 8], [8, 9], [8, 10], [9, 14], [10, 15], [9, 20], [10, 19], [4, 11], [11, 12], [11, 13], [12, 14], [13, 15], [12, 22], [13, 21], [14, 16], [14, 6], [15, 2], [15, 17], [15, 18]].forEach(e => link(e[0], e[1]));
     a.station = null;
-    buildKinoOut(a); buildKaraokeOut(a);   // zuletzt: räumt den Bauplatz von Laternen/Bäumen frei
+    buildKinoOut(a); buildKaraokeOut(a); buildMusicOut(a);   // zuletzt: räumt den Bauplatz von Laternen/Bäumen frei
     // Neue Stadtteile zu Fuß: Freibad im Süden, Festplatz (Weihnachtsmarkt, Kirmes, Open-Air-Konzerte) im Westen
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
-    paths(a);
+    await RW.Districts.build(a, E);
+    paths(a); RW.Districts.link(a); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };
@@ -673,6 +678,22 @@
       p.position.set(x - w / 2 - 0.08, 2.2, z + (i < 2 ? -5.5 + i * 2 : 3.5 + (i - 2) * 2)); p.rotation.y = -Math.PI / 2; G.add(p); });
   }
   // Karaoke-Bar „Mic Drop“ (außen)
+  // RicoReWi Music & Media Studio (außen): schwarzer Glaskubus mit Gold-LED, Cover-Wand an der Seite, Plattenspieler-Logo
+  function buildMusicOut(a) {
+    const x = 77, z = -22, w = 16, d = 16, h = 14, G = a.group; clearLot(a, x, z, w, d); clearLot(a, x, z - 13, 5, 9);   // auch den Platz vor der Tür (Laterne)
+    const m = new T.MeshStandardMaterial({ color: '#0c0b10', metalness: 0.85, roughness: 0.15, envMapIntensity: 2 });
+    buildPlace(a, { x, z, w, d, h, face: 'n', mat: m, sign: 'RicoReWi Music & Media', color: '#ffd45a', door: 'musicstudio', label: 'RicoReWi Music & Media Studio betreten (eigene Songs, Release-Wand, Gesangskabine)' });
+    const gold = new T.MeshBasicMaterial({ color: new T.Color('#ffd45a').multiplyScalar(2.2), toneMapped: false }), lila = new T.MeshBasicMaterial({ color: new T.Color('#a46cff').multiplyScalar(2.2), toneMapped: false });
+    for (const [y, mm] of [[h - 0.4, gold], [h - 1.1, lila], [0.25, gold]]) for (const [bw, bd, bx, bz] of [[w + 0.2, 0.12, x, z - d / 2], [w + 0.2, 0.12, x, z + d / 2], [0.12, d + 0.2, x - w / 2, z], [0.12, d + 0.2, x + w / 2, z]]) { const b = box(bw, 0.12, bd, mm); b.castShadow = false; b.position.set(bx, y, bz); G.add(b); }
+    // Glasbänder mit warmem Licht
+    for (let k = 0; k < 3; k++) { const gl = new T.Mesh(new T.PlaneGeometry(w - 2, 0.9), new T.MeshBasicMaterial({ color: new T.Color('#ffcf8a').multiplyScalar(0.9), toneMapped: false })); gl.position.set(x, 6 + k * 2.4, z - d / 2 - 0.02); gl.rotation.y = Math.PI; G.add(gl); }
+    // Riesige Schallplatte an der Westseite (zur Stadt)
+    const disc = new T.Group(); disc.position.set(x - w / 2 - 0.25, 8, z); disc.rotation.y = -Math.PI / 2; G.add(disc);
+    const rec = new T.Mesh(new T.CircleGeometry(4.2, 64), new T.MeshStandardMaterial({ color: '#08080b', roughness: 0.25, metalness: 0.4 })); disc.add(rec);
+    for (let r = 1.6; r < 4.1; r += 0.35) { const ring = new T.Mesh(new T.RingGeometry(r, r + 0.02, 64), new T.MeshBasicMaterial({ color: '#2a2a33' })); ring.position.z = 0.01; disc.add(ring); }
+    const lab = new T.Mesh(new T.CircleGeometry(1.4, 48), new T.MeshBasicMaterial({ map: E.canvasTex(256, 256, (g, cw, ch) => { g.fillStyle = '#ffd45a'; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill(); g.fillStyle = '#0c0b10'; g.font = E.font(40, 900); g.textAlign = 'center'; g.fillText('RicoReWi', 128, 112); g.font = E.font(26, 700); g.fillText('Music & Media', 128, 150); g.beginPath(); g.arc(128, 128, 8, 0, 7); g.fill(); }), toneMapped: false })); lab.position.z = 0.02; disc.add(lab);
+    a.updates.push((dt, t) => { disc.rotation.z = -t * 0.6; });
+  }
   function buildKaraokeOut(a) {
     const x = -54, z = -34, w = 18, d = 12, h = 9, G = a.group; clearLot(a, x, z, w, d);
     const m = new T.MeshStandardMaterial({ color: '#2a0f3a', metalness: 0.4, roughness: 0.35, envMapIntensity: 1.2 });
@@ -1134,6 +1155,8 @@
   }
   E.poolSpot = () => ({ x: 0, z: 70, ry: 0 });
   E.festSpot = () => ({ x: -84, z: 1.5, ry: -Math.PI / 2 });
+  E.parkSpot = () => ({ x: 11, z: -66, ry: Math.PI });
+  E.beachSpot = () => ({ x: 92, z: 0, ry: Math.PI / 2 });
   function rail2() { return new T.MeshStandardMaterial({ color: '#c0c6d8', metalness: 0.9, roughness: 0.25 }); }
 
   // ---- AnMaCha-Podcast-Studio
