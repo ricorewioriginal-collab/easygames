@@ -1182,7 +1182,8 @@
       const anim = p.swimming ? 'swim' : p.y > gy + 0.05 ? 'jump' : sp > 4.5 ? 'sprint' : sp > 2.6 ? 'jog' : sp > 0.3 ? 'walk' : 'idle';
       if (p.swimming) p.fig.speed(sp > 0.3 ? 1 : 0.35);
       if (p.fig.curName !== anim && !(p.jumping && p.fig.curName === 'jumpStart' && p.vy > 2)) p.fig.play(anim, { fade: 0.15 });
-      if (anim === 'walk') p.fig.speed(0.6 + sp / 3.6 * 0.5);
+      if (p.fig.people) { if (anim === 'walk') p.fig.speed(Math.max(0.6, sp / 1.35)); else if (anim === 'jog' || anim === 'sprint') p.fig.speed(Math.min(1.7, sp / 3.3)); }   // Schrittlänge passt zur Geschwindigkeit (keine rutschenden Füße)
+      else if (anim === 'walk') p.fig.speed(0.6 + sp / 3.6 * 0.5);
     } else if (p.emote && !p.emote.loop) { p.emoteT -= dt; if (p.emoteT <= 0) stopEmote(); }
     p.fig.root.position.set(p.pos.x, p.y, p.pos.z); p.fig.root.rotation.y = p.ry;
     p.fig.update(dt); RW.Life.pose(p); RW.Snacks.tick(dt); RW.Screen3D.tick(dt); pairTick(dt);
