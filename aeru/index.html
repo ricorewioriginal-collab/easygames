@@ -15,7 +15,7 @@ b.textContent='\ud83d\udcf2 Als App installieren';x.textContent='\u2715';x.setAt
 b.style.cssText='all:unset;cursor:pointer;padding:9px 6px 9px 14px';x.style.cssText='all:unset;cursor:pointer;padding:9px 13px 9px 8px;opacity:.7';
 b.onclick=function(){d.remove();dp.prompt();dp=null};x.onclick=function(){d.remove();try{localStorage.setItem(K,Date.now())}catch(e){}};
 d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},15000)}})();</script><!--/pwa-->
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b2a35"><meta name="description" content="Aeru – Die Sterneninseln. Ein eigenständiges 3D-Drachenabenteuer für Browser und Handy."><title>AERU · Die Sterneninseln</title><link rel="icon" href="card.svg" type="image/svg+xml"><link rel="icon" href="card.png" type="image/png"><link rel="apple-touch-icon" href="card.png"><link rel="stylesheet" href="style.css?v=spyro14"><script src="../cloud/anmacha-cloud.js" data-game="aeru" data-prefix="aeru-save-v1" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b2a35"><meta name="description" content="Aeru – Die Sterneninseln. Ein eigenständiges 3D-Drachenabenteuer für Browser und Handy."><title>AERU · Die Sterneninseln</title><link rel="icon" href="card.svg" type="image/svg+xml"><link rel="icon" href="card.png" type="image/png"><link rel="apple-touch-icon" href="card.png"><link rel="stylesheet" href="style.css?v=nextgen1"><script src="../cloud/anmacha-cloud.js" data-game="aeru" data-prefix="aeru-save-v1" defer></script>
 </head>
 <body>
 <div id="boot" role="status" aria-label="AERU lädt"><div class="bootCard"><div class="bootDragon" aria-hidden="true"><i></i><i></i><i></i></div><div class="bootLogo">AERU</div><small class="bootSub">DIE STERNENINSELN</small><div class="bootBar"><i id="bootFill"></i></div><p id="bootTip">Der Wind trägt dich, wenn du ihn lässt.</p></div></div>
@@ -38,6 +38,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <canvas id="map" width="160" height="160" aria-label="Minikarte" hidden></canvas>
 <div id="bossHud" hidden><small id="bossName">VESPER</small><div><i id="bossBar"></i></div><span id="bossHint"></span></div>
 <div id="toast" role="status"></div>
+<div id="letterbox" aria-hidden="true"><i></i><i></i></div>
+<div id="chapterCard" hidden aria-live="polite"><small id="ccLabel"></small><strong id="ccTitle"></strong><span id="ccText"></span></div>
+<section id="cine" hidden aria-live="polite"><div class="cineBox"><small id="cineLabel"></small><p id="cineText"></p></div><button id="cineSkip" class="skip">Überspringen ⏭</button></section>
+<div id="trophy" hidden role="status"><i>🏆</i><div><small>TROPHÄE FREIGESCHALTET</small><strong id="trophyName"></strong><span id="trophyText"></span></div></div>
 <div id="worldCard" aria-hidden="true"><small id="worldNo">WELT 1</small><strong id="worldName"></strong><em id="worldTitle"></em></div>
 <div id="padHelp" aria-hidden="true"></div>
 <button id="prompt" hidden><kbd id="promptKey">R</kbd><span id="promptText"></span></button>
@@ -67,18 +71,18 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <section id="dialog" hidden aria-modal="true" role="dialog" aria-labelledby="speaker"><div class="portrait" id="portrait">✧</div><div class="dialogBody"><div class="nameplate"><h2 id="speaker"></h2><small id="role"></small></div><p id="speech" aria-live="polite"></p><button id="skip" class="skip" hidden>Überspringen ⏭</button><button id="next" class="next">Weiter ▾</button></div></section>
 <section id="notice" class="overlay centered" hidden><div class="panel"><small>SPIELSTAND ÜBERNOMMEN</small><h2>Willkommen zurück</h2><div id="noticeText"></div><nav class="pauseButtons"><button id="noticeOk" class="primary">Verstanden</button></nav></div></section>
 <section id="ending" class="overlay centered" hidden><div class="panel">
-  <small>DER LETZTE MORGEN</small><h2>Sechs Kerne. Ein offener Himmel.</h2>
+  <small>DER NACHTGARTEN BLÜHT</small><h2>Sieben Kerne. Ein offener Himmel.</h2>
   <div id="credits" class="credits"><div class="creditsRoll">
-    <p>Aeru hat die Windlaternen geweckt, die Erinnerungen des Bernsteinhains gehört, Vesper zugehört statt ihn nur zu besiegen, die Windwege geknüpft, das Echo der Wahrheit gefunden und den eingesperrten Wind befreit.</p>
-    <p>Der Himmelshafen in den Morgenruinen steht wieder offen – für alle, die sich im Himmel verirren.</p>
-    <h3>Mit</h3><p>Mira · Edda · Pip · Oru · Fenn · Nim · Sela · Ivo · Tavi · Luma · Tessa · Kito · Yara · Elin · Boro · Neri · Juno · Vela<br>und Vesper, Sternenwächter</p>
+    <p>Aeru hat die Windlaternen geweckt, die Erinnerungen des Bernsteinhains gehört, Vesper zugehört statt ihn nur zu besiegen, die Windwege geknüpft, das Echo der Wahrheit gefunden, den eingesperrten Wind befreit und den letzten Samen der Stille zum Blühen gebracht.</p>
+    <p>Der Himmelshafen in den Morgenruinen steht wieder offen – für alle, die sich im Himmel verirren. Und im Nachtgarten blüht jeden Abend Morgenschein.</p>
+    <h3>Mit</h3><p>Mira · Edda · Pip · Oru · Fenn · Nim · Sela · Ivo · Tavi · Luma · Tessa · Kito · Yara · Elin · Boro · Neri · Juno · Vela · Sorel · Mott · Pilla<br>und Vesper, Sternenwächter</p>
     <h3>AERU – Die Sterneninseln</h3><p>Figuren, Welt, Geschichte und Musik wurden für dieses Spiel erstellt.<br>Bäume und Felsen: Wizp (CC0) · Gegner: Quaternius (CC0)<br>Three.js (MIT-Lizenz).</p>
   </div></div>
   <p id="endingStats"></p>
   <nav class="pauseButtons"><button id="explore" class="primary">Weiter erkunden</button><button id="endTitle" class="secondary">Titelbild</button><a class="secondary" href="../">Spielesammlung</a></nav>
 </div></section>
 <div id="error" class="overlay centered" hidden><div class="panel"><h2>Aeru kann hier nicht zeichnen.</h2><p id="errorText">Bitte öffne das Spiel in einem aktuellen Browser.</p><nav class="pauseButtons"><button class="primary" onclick="location.reload()">Neu laden</button><a class="secondary" href="https://ricorewioriginal-collab.github.io/easygames/aeru/" target="_blank" rel="noopener">Im Browser öffnen</a><a class="secondary" href="../">Zur Spielesammlung</a></nav></div></div>
-<script src="vendor/three-compatible.min.js?v=128" onload="__aeruBoot()"></script><script src="../vendor/three-r128-gltfloader.js" onload="__aeruBoot()"></script><script src="content.js?v=spyro14" onload="__aeruBoot()"></script><script src="story.js?v=spyro14" onload="__aeruBoot()"></script><script src="quests.js?v=spyro14" onload="__aeruBoot()"></script><script src="game.js?v=spyro14" onload="__aeruBoot()"></script>
+<script src="vendor/three-compatible.min.js?v=128" onload="__aeruBoot()"></script><script src="../vendor/three-r128-gltfloader.js" onload="__aeruBoot()"></script><script src="content.js?v=nextgen1" onload="__aeruBoot()"></script><script src="story.js?v=nextgen1" onload="__aeruBoot()"></script><script src="quests.js?v=nextgen1" onload="__aeruBoot()"></script><script src="game.js?v=nextgen1" onload="__aeruBoot()"></script>
 <script src="../gamepad.js" data-pad-labels="ls=Laufen/Fliegen (analog); rs=Kamera; dpad=Bewegt/Menü; a=Springen · nochmal: Gleiten · dann Flügelschlag; b=Feueratem; x=Rammstoß · halten: Ansturm; y=Sprechen/Portal; rt=Flug an/aus; lt=Rammstoß · im Flug sinken; lb=Kamera links; rb=Kamera rechts; r3=Kamera hinter Aeru; select=Tagebuch; start=Pause" data-pad="a=Space/Enter b=KeyF x=ShiftLeft y=KeyR lt=ShiftLeft rt=KeyG lb=KeyQ rb=KeyE r3=KeyC select=KeyJ start=KeyP rs=none" defer></script>
 <script src="../egstat.js" defer></script>
 <script src="../bunte-insel/rueckweg.js" defer></script>

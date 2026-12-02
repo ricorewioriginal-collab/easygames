@@ -28,6 +28,8 @@ Grundlage: Masterprompt „AERU – Die Sterneninseln“ (Phasen A–F). Diese D
 - **Spyro-Ausbau, Schritt 6 (13.11.2026):** Heimatwelt „Heimathain“ in Welt 1 mit Ältestem Ormun und sechs Levelportalen (öffnen mit dem Leuchtkern der Vorwelt), Heimtor in jeder anderen Welt, Gleiten per Doppelsprung wie auf der PS1 (ohne Flügelkraft, Ramm lässt fallen, dritter Druck = Flug). → `tests/welten.cjs`, `tests/spyro.cjs`
 - **Spyro-Ausbau, Schritt 7 (13.11.2026):** Freie Burgen und Türme (KayKit Medieval Hexagon, CC0): Burg des Ältesten und sieben Türme im Heimathain, ein Burgturm in jedem Gebiet (mit Kollision), Bergkulisse rund um jede Welt, dichtes Gras in den Gebieten. Die Felsen unter den Inseln ragen nicht mehr durch den Boden (vorher ohne Kollision begehbar). → `tests/welten.cjs`
 
+- **Next-Gen-Ausbau (02.12.2026):** Kino-Grafik (Bloom, Farbstimmung, Vignette), neuer Himmel, Bäume im Wind, Lichtteilchen, Prolog-Kinosequenz, Kapitel-/Boss-/Rückblickkarten, Dialogkamera mit Kinobalken, Trefferstopp/Kamerawackeln/Blickfeld, 16 Trophäen, ruhiges HUD, Flügelmembran, Abspann erst nach Kapitel 7. → `nextgen.cjs`, `story.cjs`, Browsertest. Wie flüssig die Kino-Grafik auf echten Handys läuft, ist nicht gemessen (nur SwiftShader).
+
 ## Umgesetzt, aber nicht vollständig getestet
 
 - **Leistung auf echten Geräten:** Nur unter SwiftShader (Software-Rendering, keine GPU) gemessen, siehe TESTING.md. Echte Handys und Grafikkarten wurden nicht getestet.
@@ -42,7 +44,6 @@ Grundlage: Masterprompt „AERU – Die Sterneninseln“ (Phasen A–F). Diese D
 ## Offen
 
 - Test auf echten Geräten (mindestens ein Android-Handy, ein iPhone, ein Notebook mit integrierter Grafik) und Eintrag der Messwerte in TESTING.md.
-- Bäume und Gras bewegen sich nicht im Wind.
 - Sprachausgabe nutzt die Stimme des Geräts (keine eigene Vertonung); Texte nur auf Deutsch.
 - Spyro-Ausbau, nächste Schritte: Aeru selbst bleibt das eigene Modell (der freie Quaternius-Drache kann nur fliegen, nicht laufen); mehr Sound-Effekte und Animationen.
 

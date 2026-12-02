@@ -110,6 +110,18 @@
       "p": [
         "In jeder Welt stehen links und rechts neben dem Inselstart zwei bunte Portale: links zur Bunten Insel, rechts nach Zotik. Stell dich davor und drück zweimal Sprechen (R, REDEN oder Dreieck/X) – beim ersten Mal fragt das Spiel nach, beim zweiten Mal speichert es deinen Spielstand und reist los. In der Bunten Insel und in Zotik führt dich der Knopf „🐉 Zurück zu AERU“ oben in der Mitte wieder zurück; du landest im Titelbild und setzt deine Reise fort."
       ]
+    },
+    {
+      "t": "Kino, Trophäen und Grafik",
+      "list": [
+        "Prolog: Ein neues Abenteuer beginnt mit einer Kamerafahrt über die Sterneninseln. Leertaste/Enter/Tippen zeigt den nächsten Text, Esc oder „Überspringen“ überspringt alles.",
+        "Kapitelkarten: Jedes Kapitel und jeder Boss wird mit einer großen Titelkarte angekündigt. Beim Fortsetzen erinnert „Bisher geschah“ an das letzte abgeschlossene Kapitel.",
+        "Gespräche: Steht die Figur in der Nähe, zeigt die Kamera beide Drachen von der Seite, mit Kinobalken oben und unten. „Reduzierte Bewegung“ schaltet das ab.",
+        "Trophäen: 16 Trophäen (z. B. Erster Funke, Himmelsherr, Sieben Lichter, Weltenbummler). Neue Trophäen erscheinen rechts mit Klang; die Liste mit Fortschritt steht unten im Tagebuch.",
+        "Ruhiges HUD: Die Zähler oben blenden sich aus, wenn sich eine Weile nichts ändert, und kommen bei jedem Fund oder im Pausenmenü zurück.",
+        "Kino-Grafik (Einstellung, Standard an, ab „Ausgewogen“): Glanz um helle Stellen, Farbstimmung je Welt, Vignette, Himmel mit Sonne und ziehenden Wolken, Bäume im Wind und schwebende Lichtteilchen. Auf schwachen Geräten abschalten oder „Sparsam“ wählen.",
+        "Spielgefühl: Kurzer Trefferstopp und Kamerawackeln bei Treffern, das Blickfeld weitet sich beim Ansturm, in Schwung-Ringen und bei schnellem Flug."
+      ]
     }
   ],
   "ratgeber": [
@@ -149,6 +161,15 @@
         "Bosse vor dem passenden Questschritt suchen: Der Kampf beginnt erst, wenn der Schritt aktiv ist und Aeru die Arena betritt.",
         "Im Flug ohne Flügelkraft weit hinaus fliegen. Achte auf die Warnung der Leiste.",
         "Das Sternentor benutzen wollen, bevor der Leuchtkern der Insel da ist („Das Sternentor schläft“)."
+      ]
+    },
+    {
+      "t": "Trophäen sammeln",
+      "list": [
+        "Weltenbummler: Besuche jede Welt einmal – über Sternentore, Weltentore oder die Inselwahl im Pausenmenü.",
+        "Himmelsherr: Jede Welt hat drei Himmelsinseln mit Truhen (Ost, West, Süd). Nimm einen Aufwind und folge den hellblauen Schwung-Ringen.",
+        "Edelsteinjäger: Alle Edelsteine einer einzigen Welt genügen – Körbe zerbrechen, den Eierdieb und den Wächter nicht vergessen.",
+        "Herz für alle: Alle Nebenaufträge stehen im Tagebuch; Figuren mit grüner Markierung haben einen Auftrag."
       ]
     }
   ],
@@ -241,7 +262,7 @@
         "Befreie die vier Kristalldrachen dieser Welt: je einer steht in den vier Gebieten hinter den Brücken (Minikarte hellblau). Berühren genügt.",
         "Sprich mit Neri.",
         "Stell dich der Stille am Hafentor (Bosskampf).",
-        "Sprich mit Neri und Vesper – Leuchtkern 6 und Abspann („Sechs Kerne. Ein offener Himmel.“). Danach kannst du mit „Weiter erkunden“ frei weiterspielen.",
+        "Sprich mit Neri und Vesper – Leuchtkern 6. Am Ende des Gesprächs fallen dunkle Samen aus der Stille: Weiter durch das Sternentor in den Nachtgarten.",
         "Nebenquest „Die Hafensiegel“ (Vela): Siegel von beiden Außeninseln holen."
       ]
     },
@@ -255,7 +276,7 @@
       ]
     },
     {
-      "t": "Kapitel 7 (Epilog): Nachtgarten – Samen im Himmel",
+      "t": "Kapitel 7 (Finale): Nachtgarten – Samen im Himmel",
       "steps": [
         "Reise durch das Sternentor in den Nachtgarten und sprich mit Sorel (Gärtnerin der Nacht).",
         "Vertreibe vier Nachtmotten.",
@@ -263,7 +284,7 @@
         "Befreie die vier Kristalldrachen dieser Welt: je einer steht in den vier Gebieten hinter den Brücken (Minikarte hellblau). Berühren genügt.",
         "Bring Pilla (Samenhüterin) die Samen.",
         "Stell dich der Nachtblüte am Gartentor (Bosskampf).",
-        "Sprich mit Sorel – Leuchtkern 7.",
+        "Sprich mit Sorel – Leuchtkern 7 und Abspann („Sieben Kerne. Ein offener Himmel.“). Danach kannst du mit „Weiter erkunden“ frei weiterspielen.",
         "Nebenquest „Laternen für die Nacht“ (Mott): drei Windlaternen entzünden und Mott vom Licht erzählen."
       ]
     },

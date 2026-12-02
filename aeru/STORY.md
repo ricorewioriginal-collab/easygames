@@ -12,7 +12,7 @@ Alle Inhalte stehen als Daten in `story.js`. Die Quest-Engine (`quests.js`) lies
 | 4 | Wolkenriffe | Die verlorenen Windwege | Flugkapitel: Tessa retten, drei Windwege (Ringe) knüpfen, Vesper stellt sich Luma. |
 | 5 | Kristallklamm | Das Echo der Wahrheit | Laternen auf Kristalltürmen, Stille-Schatten, Ringe. Wahrheit: Die Stille ist eingesperrter Wind – und sie holt sich Vesper. |
 | 6 | Morgenruinen | Der letzte Morgen | Leuchtfeuer, Hafenwindwege, Finale gegen die Stille (3 Phasen, Anker im Flug). Abspann, dann freies Weiterspielen. |
-| 7 | Nachtgarten | Samen im Himmel | Epilog nach dem Abspann: Aus der Stille sind dunkle Samen gefallen. Sorel, Mott und Pilla bitten Aeru, Nachtmotten zu vertreiben, drei Nachtsamen von den Himmelsinseln zu holen und sich der Nachtblüte zu stellen (3 Phasen, Dornenkugeln). |
+| 7 | Nachtgarten | Samen im Himmel | Finale (seit dem Next-Gen-Ausbau kommt der Abspann erst hier): Aus der Stille sind dunkle Samen gefallen. Sorel, Mott und Pilla bitten Aeru, Nachtmotten zu vertreiben, drei Nachtsamen von den Himmelsinseln zu holen und sich der Nachtblüte zu stellen (3 Phasen, Dornenkugeln). |
 
 ## Roter Faden
 
@@ -33,7 +33,9 @@ Jede Hauptquest setzt die vorige voraus (`when: 'done:…'`). Leuchtkerne gibt e
 9. `c6_harbor` Ankunft → Neri → Juno → Leuchtfeuer → Ringe → vier Kristalldrachen → Neri
 10. `c6_finale` Boss Stille → Neri und Vesper · **Kern 6, Abspann**
 11. `c7_garden` Ankunft → Sorel → vier Nachtmotten → drei Nachtsamen (Himmelsinseln Ost, West, Süd) → vier Kristalldrachen → Pilla
-12. `c7_bloom` Boss Nachtblüte → Sorel · **Kern 7**
+12. `c7_bloom` Boss Nachtblüte → Sorel · **Kern 7, Abspann**
+
+Kapitel 6 endet nicht mehr mit dem Abspann: Am Ende von `c6_end` fallen dunkle Samen aus der Stille und führen in den Nachtgarten. Präsentation: Prolog als Kinosequenz (nur bei neuem Abenteuer), Kapitelkarte beim ersten Ziel jedes Kapitels (Flag `card:<n>`), „Bisher geschah“ beim Fortsetzen, Bosskarte beim ersten Kampfstart.
 
 Nebenquest `c7_mott` (Laternen für die Nacht). Der Epilog ist optional: Der Abspann kommt nach Kapitel 6.
 

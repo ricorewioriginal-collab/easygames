@@ -144,3 +144,12 @@ Fensterwechsel oder verdeckter Tab pausiert das Spiel und löst alle gedrückten
 
 
 - **Talcharakter je Welt** (`land` in `content.js`): `hills`/`freq` (Hügel), `deep` (Tal tiefer, Wolkenriffe), `klamm` (Schluchten mit flachem Grund 5,5 m unter dem Tal, Kristallklamm), `props`/`parts` (Bewuchs). Weltentor, Rücktor und Heimtor liegen relativ zu Nord- und Südgebiet.
+
+## Next-Gen-Präsentation
+
+- **Kino-Grafik** (Einstellung „Kino-Grafik“, Standard an, ab Stufe Ausgewogen): Szene in ein Zielbild mit 4× Kantenglättung (WebGL 2), Glanz (Bloom aus hellen Stellen, ¼ Auflösung, zwei Weichzeichner-Durchgänge), Farbstimmung je Welt (Tönung, Sättigung), Kontrast, Vignette, feines Rauschen gegen Farbstufen. Bei einem Fehler schaltet sie sich selbst ab.
+- **Himmel**: Verlauf, Sonne mit Hof, Horizontdunst, ziehende Schleierwolken (prozedural). **Bäume wiegen im Wind**, **schwebende Lichtteilchen** (Pollen, im Nachtgarten Glühwürmchen) – je ein Draw Call.
+- **Kino**: Prolog-Kamerafahrt mit Erzähler (vorgelesen), Kapitel- und Bosskarten, „Bisher geschah“ beim Fortsetzen, Dialogkamera als seitliche Zweier-Einstellung mit Kinobalken (Sichtprüfung per Strahl, sonst normale Kamera).
+- **Spielgefühl**: Trefferstopp, Kamerawackeln, Blitz bei Bosstreffern, Blickfeld weitet sich bei Ansturm, Schwung-Ring und schnellem Flug. „Reduzierte Bewegung“ dämpft alles.
+- **Trophäen**: 16 Stück mit Einblendung und Liste im Tagebuch (Flags `trophy:<id>`). **Ruhiges HUD**: Zähler blenden sich nach 9 s ohne Änderung aus, die Ziel-Begründung nach 12 s.
+- **Aeru**: Flügel als Membran zwischen Fingerknochen.

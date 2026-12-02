@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "6dbc508d2e4a",
- "generated": "2026-12-01T22:03:10+01:00",
- "commit": "89af4e3fa04f579f0864bb4cd329b299799522b4",
+ "version": "66965a39cd8b",
+ "generated": "2026-12-02T14:46:46+00:00",
+ "commit": "e613f5624270c01b7b6723766c8ac74350fbc4f4",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -348,13 +348,13 @@
   },
   {
    "p": "aeru/game.js",
-   "s": 215315,
-   "h": "8890e73b7d73880104a7c0cc3df930f9c3e997d64a3de3fc07b876c11b73d70c"
+   "s": 240359,
+   "h": "343b5d2129b9d18e2e2f0872021a00ddad6fcafea354c42acfce77d42e535e7a"
   },
   {
    "p": "aeru/index.html",
-   "s": 15723,
-   "h": "8fe7c9d3f6d0a3041a9361481335c089e01aa878c39f448a8d611a024d8e5d1b"
+   "s": 16423,
+   "h": "3d0cc8d8aa4a59d5caf0fe47c3231b115a211663c7880ad1cbff8999bf8e15db"
   },
   {
    "p": "aeru/manifest.webmanifest",
@@ -408,13 +408,13 @@
   },
   {
    "p": "aeru/story.js",
-   "s": 48333,
-   "h": "6181b1b18c7f9197e3914cc5368e3791eaa47f5112e9d391d3329e10007111ee"
+   "s": 48858,
+   "h": "c4db6655d847817772084ca9de3bcc68818f2ae60e954f795329d1e99c470890"
   },
   {
    "p": "aeru/style.css",
-   "s": 34634,
-   "h": "c79b9ba428a468e5728c5637622f21981d47c0598c078eeea64aeb50c08a8010"
+   "s": 38967,
+   "h": "951297eea9852834dc85a2c06d6bff01f08914475bd9f416716f85a90cdac1ac"
   },
   {
    "p": "aeru/sw.js",
@@ -12283,8 +12283,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 26078,
-   "h": "4ab273f5f7f78028955fd9a67af8e72606fcc091461e39ba11bca773852144a4"
+   "s": 28192,
+   "h": "0acdac45396df9a0252b1336d956f1f041ec0d2b3336765ee351af8700cecb27"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -21139,7 +21139,7 @@
   {
    "p": "sync/catalog.json",
    "s": 240965,
-   "h": "9903a58f52b543d0e87b4aee8a7b7f3a3651220dadf0dd0c3c78a92496e2f571"
+   "h": "92245899715ea8003638aa13f0d5a942b4f8c2136560733ad4c9111372365b26"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
