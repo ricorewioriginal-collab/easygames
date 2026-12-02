@@ -31,9 +31,10 @@
       for (const t of c.tracks) {
         if (!/^Bip01\.position$/.test(t.name)) continue;
         const v = t.values, n = v.length / 3; if (n < 2) continue;
-        // Drift: Differenz erstes → letztes Bild gleichmäßig abziehen; danach waagerecht zur Mitte zentrieren
-        const d = [v[(n - 1) * 3] - v[0], 0, v[(n - 1) * 3 + 2] - v[2]];
-        for (let i = 0; i < n; i++) { const f = i / (n - 1); v[i * 3] -= d[0] * f; v[i * 3 + 2] -= d[2] * f; }
+        // Vorwärtsdrift (in welcher Achse auch immer – Rocketbox ist Z-oben exportiert): Differenz erstes → letztes Bild gleichmäßig
+        // abziehen. Das Auf und Ab beim Gehen bleibt, weil es über eine Schleife keine Netto-Änderung hat.
+        const d = [0, 1, 2].map(k => v[(n - 1) * 3 + k] - v[k]);
+        for (let i = 0; i < n; i++) { const f = i / (n - 1); for (let k = 0; k < 3; k++) v[i * 3 + k] -= d[k] * f; }
       }
       c.name = key; return c;
     }));
@@ -58,6 +59,16 @@
     scene.traverse(o => { if (o.isBone) { const y = o.getWorldPosition(new T.Vector3()).y; top = Math.max(top, y); bot = Math.min(bot, y); } });
     return (info[file] = { h: Math.max(0.01, top - bot), bot });
   }
+  /** tiefster Hautpunkt (Modell-Einheiten) in Bild 0 der Stehpose – CPU-Skinning über eine Stichprobe der Eckpunkte */
+  function footLevel(scene, c0) {
+    const mx = new T.AnimationMixer(scene); if (c0) { const ac = mx.clipAction(c0); ac.play(); mx.update(0.0001); }
+    scene.updateMatrixWorld(true); let min = 1e9; const v = new T.Vector3();
+    scene.traverse(o => { if (!o.isSkinnedMesh) return; o.skeleton.update(); const pos = o.geometry.attributes.position, st = Math.max(1, Math.floor(pos.count / 2500));
+      for (let i = 0; i < pos.count; i += st) { v.fromBufferAttribute(pos, i); o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld); if (v.y < min) min = v.y; } });
+    mx.stopAllAction(); mx.uncacheRoot(scene);
+    // zurück in die Ruhepose, Messung relativ zum Modell-Ursprung
+    return min === 1e9 ? 0 : min;
+  }
   async function make(n, opt) {
     opt = opt || {};
     const M = typeof n === 'string' ? MODELS.find(m => m[0] === n) || MODELS[0] : MODELS[((n | 0) % CITIZENS + CITIZENS) % CITIZENS];
@@ -66,7 +77,9 @@
     const rig = cloneRig(gl.scene), I = measure(M[0], gl.scene);
     // Kopfknochen liegt ~0.1 m unter dem Scheitel, Fußknochen ~0.08 m über dem Boden
     const want = (opt.height || (M[1] === 'f' ? 1.66 : 1.78)) * (opt.size || 1), s = (want - 0.17) / I.h;
-    const inner = new T.Group(); inner.add(rig.scene); inner.scale.setScalar(s); inner.position.y = -(I.bot * s) + 0.075;
+    // Füße genau auf den Boden: tiefsten Hautpunkt in der Stehpose einmal je Modell messen (statt Knochen-Schätzung)
+    if (I.foot == null) { const c0 = await clip(M[1], 'idle'); I.foot = footLevel(rig.scene, c0); }
+    const inner = new T.Group(); inner.add(rig.scene); inner.scale.setScalar(s); inner.position.y = -(I.foot * s);
     const wrap = new T.Group(); wrap.add(inner);
     const mixer = new T.AnimationMixer(rig.scene), acts = {};
     const fig = { root: wrap, mixer, bones: { Head: rig.bones.Bip01_Head, head: rig.bones.Bip01_Head }, model: M[0], g: M[1], people: true, cur: null, curName: null, want: null };

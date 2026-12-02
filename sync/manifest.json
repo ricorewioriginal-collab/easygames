@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "b73e944bcbb2",
- "generated": "2026-12-02T20:19:14+01:00",
- "commit": "b0d2e5be51928e144e016cdb53e6681b4be4de90",
+ "version": "f3674a8902b5",
+ "generated": "2026-12-02T21:07:14+01:00",
+ "commit": "88f480d410011c5be9ac32bbf73835f33af6d2e7",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17473,8 +17473,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 126279,
-   "h": "aa9c88f726b98a37d7d7785c35bf7cf3070d6ceaa813cc9e9a9a78fce171d6e9"
+   "s": 126528,
+   "h": "36c793d319e32fb7adf46fac8483e06460563079adf2983f9564a498b2dd0705"
   },
   {
    "p": "ricorewi-world/js/guests3d.js",
@@ -17508,8 +17508,8 @@
   },
   {
    "p": "ricorewi-world/js/people.js",
-   "s": 9656,
-   "h": "5af90cd2a0890c0b18b4858b0eceddfa1871a4d88cc1b6f2de34395040d3bc42"
+   "s": 10841,
+   "h": "8be32e53f4814b2c18a03e6179334e0fc95f831456eea046733a438b21278a65"
   },
   {
    "p": "ricorewi-world/js/petlife.js",
@@ -21439,7 +21439,7 @@
   {
    "p": "sync/catalog.json",
    "s": 240966,
-   "h": "adb2e3db1fbbc8ad6e76ba8af2f8e187c18f799bd1f974e65028997ffb681c00"
+   "h": "b9534728526d5e1a79bdba3ae206c6d2943417efcd5cabedc3f4fae37f0abaa6"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
