@@ -121,10 +121,10 @@ vec2 d=vUv-.5;c*=1.-dot(d,d)*vig*1.8;c=mix(c,vec3(1.),flash);c+=(h(vUv*913.+t)-.
       resize() { const v = renderer.getDrawingBufferSize(new T.Vector2()); w = Math.max(4, v.x); hgt = Math.max(4, v.y); main.setSize(w, hgt); const q = Math.max(2, Math.round(w / 4)), r = Math.max(2, Math.round(hgt / 4)); a.setSize(q, r); b.setSize(q, r); },
       render() {
         if (main.width !== Math.max(4, renderer.getDrawingBufferSize(tmpV2).x)) this.resize();
-        renderer.setRenderTarget(main); renderer.render(scene, camera);
+        renderer.setRenderTarget(main); renderer.render(scene, camera); const ri = renderer.info.render, calls = ri.calls, tris = ri.triangles;
         bright.uniforms.src.value = main.texture; pass(bright, a);
         for (const k of [1, 2]) { blur.uniforms.src.value = a.texture; blur.uniforms.dir.value.set(k / a.width, 0); pass(blur, b); blur.uniforms.src.value = b.texture; blur.uniforms.dir.value.set(0, k / a.height); pass(blur, a); }
-        comp.uniforms.src.value = main.texture; comp.uniforms.glow.value = a.texture; comp.uniforms.t.value = time % 100; pass(comp, null);
+        comp.uniforms.src.value = main.texture; comp.uniforms.glow.value = a.texture; comp.uniforms.t.value = time % 100; pass(comp, null); ri.calls = calls + 6; ri.triangles = tris + 12;   // Leistungsanzeige: Szene plus Nachbearbeitung
       }
     };
   } catch (e) { console.warn('AERU: Nachbearbeitung aus', e); return null; }
@@ -185,7 +185,13 @@ function mesh(shape, c, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx, parent = 
   const m = new T.Mesh(geos[shape], mat(c, glow)); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }
 function ring(x, y, z, r, c, parent = world) { const m = new T.Mesh(ringGeo(r), mat(c, true)); m.position.set(x, y, z); parent.add(m); return m; }
-const wingGeos = [-1, 1].map(s => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, s * 1.8, .5, .3, s * 1.15, 0, 1.05, 0, 0, 0, s * 1.6, .85, -.3, s * 1.8, .5, .3], 3)); g.computeVertexNormals(); shared.add(g); return g; });
+// Flügel wie Fledermaus-/Drachenschwingen: Membran zwischen vier Fingern mit gewölbtem Rand, innen dunkler (Farbverlauf über Eckenfarben).
+const WING_EDGE = [[1.0, .78, -.42, .9], [1.95, .62, -.36, 1], [1.5, .46, -.02, .82], [2.0, .46, .32, 1], [1.38, .3, .58, .82], [1.55, .24, .98, 1], [.95, .14, .86, .82], [.76, .05, 1.16, .95], [.12, 0, .52, .75]];
+const wingGeos = [-1, 1].map(s => { const pos = [], col = [];
+  for (let i = 0; i < WING_EDGE.length - 1; i++) { const a = WING_EDGE[i], b = WING_EDGE[i + 1]; pos.push(0, 0, 0, s * a[0], a[1], a[2], s * b[0], b[1], b[2]); col.push(.62, .62, .62, a[3], a[3], a[3], b[3], b[3], b[3]); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); shared.add(g); return g; });
+const wingMats = new Map();
+function wingMat(c) { if (!wingMats.has(c)) wingMats.set(c, new T.MeshStandardMaterial({color: linearColor(c), vertexColors: true, side: T.DoubleSide, roughness: .55, emissive: linearColor(c), emissiveIntensity: .12})); return wingMats.get(c); }
 // Drachen (Aeru, Mira, Statuen, Vesper): weich schattierte Rundformen statt Facetten, Gelenke als Gruppen für den Laufzyklus.
 // Vorne ist −z. Der Körper hängt in userData.rig (Wippen beim Laufen), Beine drehen um die Hüfte, der Schwanz schwingt in drei Gliedern.
 const smoothMats = new Map(), orbGeo = new T.SphereGeometry(1, 16, 11), hornGeo = new T.ConeGeometry(1, 1, 12); shared.add(orbGeo); shared.add(hornGeo);
@@ -222,7 +228,7 @@ function dragon(c = '#46b6ad', accent = '#e8b875', scale = 1) {
   part(seg, hornGeo, accent, 0, .08, .62, .16, .42, .05, Math.PI / 2 + .35); part(seg, hornGeo, accent, 0, -.02, .58, .05, .3, .12, Math.PI / 2 - .2);
   // Flügel: Haut plus Knochen
   const wings = [];
-  [-1, 1].forEach((s, i) => { const w = new T.Group(); w.position.set(s * .42, 1.12, .02); const wm = new T.Mesh(wingGeos[i], mat(accent, false, true)); wm.castShadow = true; w.add(wm); part(w, hornGeo, c, s * .75, .25, .08, .06, 1.65, .06, 0, s * -1.18); part(w, orbGeo, c, 0, 0, 0, .1, .1, .1); rig.add(w); wings.push(w); });
+  [-1, 1].forEach((s, i) => { const w = new T.Group(); w.position.set(s * .42, 1.12, .02); const wm = new T.Mesh(wingGeos[i], wingMat(accent)); wm.castShadow = true; w.add(wm); for (const k of [1, 3, 5]) { const e = WING_EDGE[k], f = part(w, hornGeo, c, s * e[0] / 2, e[1] / 2 + .02, e[2] / 2, .035, Math.hypot(e[0], e[1], e[2]), .035); f.lookAt(w.localToWorld(new T.Vector3(s * e[0], e[1] + .02, e[2]))); f.rotateX(Math.PI / 2); } part(w, hornGeo, c, s * .75, .25, .08, .06, 1.65, .06, 0, s * -1.18); part(w, orbGeo, c, 0, 0, 0, .1, .1, .1); rig.add(w); wings.push(w); });
   g.scale.setScalar(scale); g.userData = {wings, legs, tail, tailSegs, head, rig}; return g;
 }
 const player = dragon(); scene.add(player);
@@ -1862,7 +1868,17 @@ function recapCard() {
   showCard('BISHER GESCHAH', story.chapters[lastDone].title, story.chapters[lastDone].summary, 7.5);
 }
 // Dialogkamera: Über die Schulter des Zuhörers auf den Sprecher, mit Kinobalken. Nur wenn die Figur in der Nähe steht.
-let dialogFocus = null;
+let dialogFocus = null; const dialogShot = {key: '', ok: false}, shotRay = new T.Raycaster(), rayDir = new T.Vector3();
+function shotClear(from, to, npc) {
+  if (typeof shotRay.intersectObjects !== 'function' || !world.children) return true;
+  rayDir.subVectors(to, from); const len = rayDir.length(); if (!len) return false; rayDir.divideScalar(len);
+  shotRay.set(from, rayDir); shotRay.far = len + .6; shotRay.camera = camera;
+  // Gras, Boden und Wege nicht prüfen (das Gelände deckt heightAt ab) – spart auf dem Handy viel Rechenzeit.
+  const ground = new Set(groundMats.values()), targets = world.children.filter(o => !(o.isInstancedMesh && o.count > 1500) && !ground.has(o.material) && !o.isPoints);
+  const hits = []; for (const t of targets) { if (t.visible === false) continue; try { shotRay.intersectObject(t, true, hits); } catch {} }
+  for (const h of hits) { let o = h.object, mine = false; while (o) { if (o === player || o === npc.g) { mine = true; break; } o = o.parent; } if (!mine && h.object.visible !== false) return false; }
+  return true;
+}
 const camFocus = new T.Vector3(), camLook = new T.Vector3();
 function dialogCamera(dt) {
   if (mode !== 'dialog' || !dialogCurrent || settings.reducedMotion) { document.body.classList.toggle('talking', false); return false; }
@@ -1870,12 +1886,24 @@ function dialogCamera(dt) {
   if (line.who !== 'aeru') { const n = npcs.get(line.who); if (n?.present) dialogFocus = n; }
   const n = dialogFocus; if (!n || !n.present || dist(state, n) > 14 || dist(state, n) < .6) { document.body.classList.toggle('talking', false); return false; }
   document.body.classList.toggle('talking', true);
-  const aeruTalks = line.who === 'aeru', dx = n.x - state.x, dz = n.z - state.z, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L;
-  const ax = aeruTalks ? n.x : state.x, az = aeruTalks ? n.z : state.z, ay = aeruTalks ? n.y : state.y, sgn = aeruTalks ? -1 : 1;
-  const back = 3.6 + Math.min(4, L * .35); camFocus.set(ax - ux * sgn * back - uz * 2.9, ay + 2.5, az - uz * sgn * back + ux * 2.9);
-  camFocus.y = Math.max(camFocus.y, heightAt(camFocus.x, camFocus.z) + 1, floorAt(camFocus.x, camFocus.z, ay + 3) + 1);
-  const k = .72, tx = aeruTalks ? state.x * k + n.x * (1 - k) : n.x * k + state.x * (1 - k), tz = aeruTalks ? state.z * k + n.z * (1 - k) : n.z * k + state.z * (1 - k), ty = (aeruTalks ? state.y : n.y) + 1.4;
-  camera.position.lerp(camFocus, 1 - Math.exp(-dt * 4)); camLook.set(tx, ty, tz); camera.lookAt(camLook);
+  // Zweier-Einstellung von der Seite: beide im Bild, der Sprecher etwas näher an der Bildmitte. Die Seite wird je Zeile einmal
+  // per Strahl geprüft (Bäume, Säulen, Tore, Gelände); ist keine Seite frei, bleibt die normale Kamera.
+  const aeruTalks = line.who === 'aeru', dx = n.x - state.x, dz = n.z - state.z, L = Math.max(.6, Math.hypot(dx, dz)), ux = dx / L, uz = dz / L;
+  const mx = (state.x + n.x) / 2, mz = (state.z + n.z) / 2, my = Math.max(state.y, n.y), lean = aeruTalks ? -1 : 1;
+  const k = .62, tx = aeruTalks ? state.x * k + n.x * (1 - k) : n.x * k + state.x * (1 - k), tz = aeruTalks ? state.z * k + n.z * (1 - k) : n.z * k + state.z * (1 - k);
+  camLook.set(tx, my + 1.3, tz);
+  const key = dialogCurrent.id + ':' + dialogIndex;
+  if (dialogShot.key !== key) {
+    dialogShot.key = key; dialogShot.ok = false;
+    for (const [side, dd] of [[1, 1], [-1, 1], [1, .7], [-1, .7]]) {
+      const dist0 = (4.2 + L * .55) * dd; tmpVec.set(mx - uz * dist0 * side - ux * lean * 1.4, my + 2.2, mz + ux * dist0 * side - uz * lean * 1.4);
+      tmpVec.y = Math.max(tmpVec.y, heightAt(tmpVec.x, tmpVec.z) + 1.2, floorAt(tmpVec.x, tmpVec.z, my + 3) + 1.2);
+      if (shotClear(camLook, tmpVec, n)) { camFocus.copy(tmpVec); dialogShot.ok = true; break; }
+    }
+    if (dialogShot.ok && camera.position.distanceTo(camFocus) > 6) camera.position.copy(camFocus);
+  }
+  if (!dialogShot.ok) { document.body.classList.toggle('talking', false); return false; }
+  camera.position.lerp(camFocus, 1 - Math.exp(-dt * 3.5)); camera.lookAt(camLook);
   return true;
 }
 
@@ -2024,7 +2052,7 @@ function openDialog(id, lines, done) {
 function nextDialog() {
   dialogCurrent = dialogQueue.shift() || null;
   if (!dialogCurrent) return;
-  clearInput(); dialogIndex = 0; dialogFocus = null; if (mode === 'play') mode = 'dialog';
+  clearInput(); dialogIndex = 0; dialogFocus = null; dialogShot.key = ''; if (mode === 'play') mode = 'dialog';
   $('dialog').hidden = false; $('prompt').hidden = true; $('skip').hidden = !save.seen[dialogCurrent.id];
   showLine(); if (!TEST) $('next').focus();
 }
