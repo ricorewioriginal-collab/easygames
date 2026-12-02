@@ -10,7 +10,8 @@
   // ---------------------------------------------------------------- Grundgerüst
   E.init = function (canvas, quality) {
     E.q = quality;   // 0 niedrig, 1 mittel, 2 hoch
-    const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance' });
+    const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance', alpha: true });
+    r.setClearColor(0x000000, 1);   // deckend; nur „Leinwand-Löcher“ (Kino-Video dahinter) schreiben Alpha 0
     r.setPixelRatio(Math.min(root.devicePixelRatio || 1, [1, 1.5, 2][quality]));
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = quality > 0; r.shadowMap.type = T.PCFSoftShadowMap;
@@ -19,10 +20,58 @@
     E.texLoader = new T.TextureLoader();
     E.gltf = new T.GLTFLoader();
     E.kit = root.EasyFiguren.create({ THREE: T, GLTFLoader: T.GLTFLoader, base: '../figuren/', srgb: true });
+    const mk = E.kit.make; E.kit.make = look => mk(RW.Style ? RW.Style.kit(look) : look);   // Merch-Aufdrucke und Tattoos
     E.pmrem = new T.PMREMGenerator(r);
     E.aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
     E.resize();
+    try { FX = fxInit(); } catch (e) { FX = null; }
   };
+  // ---------------------------------------------------------------- Leuchten (Bloom): Leuchtschilder, Lampen, Funken glühen nach
+  // Eigene kleine Nachbearbeitung ohne Zusatzbibliothek: Szene in ein HDR-Ziel, helle Teile herausfiltern, zweimal weichzeichnen,
+  // dann zusammensetzen mit ACES-Filmlook und sRGB. Nur ab mittlerer Qualität und wenn das Gerät Gleitkomma-Ziele kann.
+  let FX = null;
+  function fxInit() {
+    const r = E.renderer, gl2 = r.capabilities.isWebGL2;
+    if (E.q < 1 || (!gl2 && !r.extensions.get('OES_texture_half_float'))) return null;
+    const type = T.HalfFloatType, mk = (w, h) => new T.WebGLRenderTarget(w, h, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false });
+    const scene = gl2 && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter }) : new T.WebGLRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter });
+    if (scene.samples != null) scene.samples = 4;
+    const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(quad);
+    const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    const bright = new T.ShaderMaterial({ uniforms: { t: { value: null }, th: { value: 1.0 } }, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(th, th + 0.6, l), 1.0); }' });
+    const blur = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * 0.227; c += (texture2D(t, vUv + d * 1.385).rgb + texture2D(t, vUv - d * 1.385).rgb) * 0.316; c += (texture2D(t, vUv + d * 3.231).rgb + texture2D(t, vUv - d * 3.231).rgb) * 0.07; gl_FragColor = vec4(c, 1.0); }' });
+    const comp = new T.ShaderMaterial({ uniforms: { t: { value: null }, b1: { value: null }, b2: { value: null }, ex: { value: 1.05 }, k: { value: 0.75 }, vig: { value: 0.22 } }, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: `uniform sampler2D t, b1, b2; uniform float ex, k, vig; varying vec2 vUv;
+        vec3 RRTAndODTFit(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
+        vec3 aces(vec3 c){ const mat3 i = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777); const mat3 o = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602); c *= ex / 0.6; c = i * c; c = RRTAndODTFit(c); c = o * c; return clamp(c, 0.0, 1.0); }
+        vec3 srgb(vec3 c){ return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
+        void main(){ vec4 s = texture2D(t, vUv); vec3 c = s.rgb + (texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb) * k; float a = clamp(s.a, 0.0, 1.0);
+          c = aces(c); vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; gl_FragColor = vec4(srgb(c) * a, a); }` });
+    return { scene, a1: mk(1, 1), a2: mk(1, 1), b1: mk(1, 1), b2: mk(1, 1), quad, sc, cam, bright, blur, comp, w: 0, h: 0 };
+  }
+  function fxSize() {
+    const r = E.renderer, v = r.getDrawingBufferSize(new T.Vector2()), w = Math.max(1, v.x), h = Math.max(1, v.y);
+    if (FX.w === w && FX.h === h) return; FX.w = w; FX.h = h;
+    FX.scene.setSize(w, h); FX.a1.setSize(w >> 1, h >> 1); FX.a2.setSize(w >> 1, h >> 1); FX.b1.setSize(w >> 2, h >> 2); FX.b2.setSize(w >> 2, h >> 2);
+  }
+  const pass = (m, target) => { FX.quad.material = m; E.renderer.setRenderTarget(target); E.renderer.render(FX.sc, FX.cam); };
+  E.render = function () {
+    const r = E.renderer;
+    if (E.fxOff || !FX) { if (r.toneMapping !== T.ACESFilmicToneMapping) r.toneMapping = T.ACESFilmicToneMapping; r.setRenderTarget(null); r.render(E.scene, E.camera); return; }
+    if (r.toneMapping !== T.NoToneMapping) r.toneMapping = T.NoToneMapping;   // Tonemapping macht der Abschluss-Shader (r128 würde es sonst schon ins HDR-Ziel rechnen)
+    fxSize();
+    r.setRenderTarget(FX.scene); r.render(E.scene, E.camera);   // ohne Tonemapping (Ziel ≠ Bildschirm), linear in HDR
+    FX.bright.uniforms.t.value = FX.scene.texture; FX.bright.uniforms.th.value = E.bloomTh || 0.95; pass(FX.bright, FX.a1);
+    const blurTo = (src, dst, w, h, dx, dy) => { FX.blur.uniforms.t.value = src.texture; FX.blur.uniforms.d.value.set(dx / w, dy / h); pass(FX.blur, dst); };
+    blurTo(FX.a1, FX.a2, FX.w >> 1, FX.h >> 1, 1, 0); blurTo(FX.a2, FX.a1, FX.w >> 1, FX.h >> 1, 0, 1);
+    FX.bright.uniforms.t.value = FX.a1.texture; FX.bright.uniforms.th.value = 0; pass(FX.bright, FX.b1);
+    blurTo(FX.b1, FX.b2, FX.w >> 2, FX.h >> 2, 1.6, 0); blurTo(FX.b2, FX.b1, FX.w >> 2, FX.h >> 2, 0, 1.6);
+    FX.comp.uniforms.t.value = FX.scene.texture; FX.comp.uniforms.b1.value = FX.a1.texture; FX.comp.uniforms.b2.value = FX.b1.texture; FX.comp.uniforms.ex.value = r.toneMappingExposure; FX.comp.uniforms.k.value = E.bloomK == null ? 0.75 : E.bloomK;
+    pass(FX.comp, null);
+  };
+  E.fxReady = () => !!FX;
   E.resize = function () {
     const w = root.innerWidth, h = root.innerHeight;
     E.renderer.setSize(w, h, false); E.camera.aspect = w / h; E.camera.fov = w < h ? 68 : 55; E.camera.updateProjectionMatrix();
@@ -139,6 +188,7 @@
   const lerpC = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
   E.applyDay = function (area, f) {
     const L = area.light; if (!L) return;
+    E.bloomTh = 0.9 + f * 1.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
     const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
     u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5);
     const el = 0.12 + f * 0.9; u.sunDir.value.set(-0.55, el, -0.8).normalize();
@@ -161,7 +211,7 @@
   E.box = box; E.plane = plane;
   // Kollision: achsenparallele Rechtecke (x0, z0, x1, z1)
   const rect = (cx, cz, w, d) => ({ x0: cx - w / 2, z0: cz - d / 2, x1: cx + w / 2, z1: cz + d / 2 });
-  E.rect = rect;
+  E.rect = rect; E.newArea = (id, o) => newArea(id, o);
 
   // Baum aus Rinde und Laubkarten (Alpha), fertig zum Aufstellen
   let treeParts = null;
@@ -254,6 +304,9 @@
     // AnMaCha City (Osten): Podcast-Studio und Hochhäuser
     buildPlace(a, { x: 54, z: 0, w: 22, d: 26, h: 18, face: 'w', mat: fm[1], sign: 'AnMaCha Podcast Studio', color: '#ff8a1e', slug: 'anmacha24', door: 'studio', label: 'AnMaCha-Podcast-Studio betreten' });
     buildTower2(a, 72, -22, 12, 44, fm[0]); buildTower2(a, 72, 22, 12, 36, fm[2]);
+    buildArena(a);
+    { const e = buildPlace(a, { x: 72, z: 22, w: 12, d: 12, h: 0.01, face: 'w', mat: fm[2], sign: 'RicoReWi Mall', color: '#ff3d8b', door: 'mall', label: 'RicoReWi Mall betreten (Merch, Friseur, Tattoo)' }); void e; a.colliders.pop(); }
+    buildBusStop(a, 40.6, -18);
     const cityArch = E.neonSign('AnMaCha City', '#ff8a1e', null, 9, 2.2); cityArch.position.set(40.5, 7.5, 0); cityArch.rotation.y = -Math.PI / 2;
     G.add(cityArch); addPole(G, 40.5, -5, 8.6); addPole(G, 40.5, 5, 8.6); { const bar = box(0.3, 0.3, 10.4, new T.MeshStandardMaterial({ color: '#222', metalness: 0.8, roughness: 0.4 })); bar.position.set(40.5, 8.7, 0); G.add(bar); }
     // Westen: Spielhalle und Wohnhaus
@@ -267,6 +320,7 @@
     buildPillar(a, 17, 17);
     await buildCafe(a, 15, -22);
     a.traffic = await buildTraffic(a);
+    buildDrivables(a);
     a.socialBoard = buildBoard(a, -9, 27.5, Math.PI, 'Folge RicoReWi', '#ff3d8b', { kind: 'social', label: 'RicoReWi & Social Media' });
     a.siteBoard = buildBoard(a, 9, 27.5, Math.PI, 'RicoReWi.de & ricorewi-radio.de', '#ffd45a', { kind: 'social', label: 'RicoReWi.de & Webseiten' });
 
@@ -319,6 +373,7 @@
     [[0, 8], [8, 9], [8, 10], [9, 14], [10, 15], [9, 20], [10, 19], [4, 11], [11, 12], [11, 13], [12, 14], [13, 15], [12, 22], [13, 21], [14, 16], [14, 6], [15, 2], [15, 17], [15, 18]].forEach(e => link(e[0], e[1]));
     a.npcCount = [4, 8, 12][E.q];
     a.station = null;
+    buildKinoOut(a); buildKaraokeOut(a);   // zuletzt: räumt den Bauplatz von Laternen/Bäumen frei
     return a;
   };
   function fitUV(mesh, w, h) {   // Fassadentextur im Maßstab ~ 10 m je Kachel
@@ -468,6 +523,7 @@
   async function buildTraffic(a) {
     const kinds = ['sedan', 'hatchback', 'taxi', 'compact'], models = {};
     for (const k of kinds) models[k] = await E.model('cars/' + k + '.glb', 4.3, { by: 'w' });
+    E.carModels = models;
     const L = 34, lane = 2.4, cars = [];
     // Rundkurs (gegen den Uhrzeigersinn von oben gesehen), rechte Spur
     const P = [[-L + lane, -L + lane], [L - lane, -L + lane], [L - lane, L - lane], [-L + lane, L - lane]];
@@ -493,6 +549,21 @@
     return cars;
   }
 
+  // Fahrbare Autos am Straßenrand (RicoReWi-Flotte in Senderfarben): E = einsteigen
+  E.carClone = function (kind, color) {
+    const m = E.carModels[kind] || E.carModels.sedan, c = m.clone(true);
+    if (color) c.traverse(o => { if (o.isMesh && o.material && /body|paint|car/i.test(o.material.name || '')) { o.material = o.material.clone(); o.material.color.set(color); } });
+    return c;
+  };
+  function buildDrivables(a) {
+    a.cars = [];
+    const spots = [[-14, 37.2, Math.PI / 2, 'sedan', '#ff3d8b'], [10, 37.2, -Math.PI / 2, 'compact', '#22d3ee'], [37.2, 6, Math.PI, 'hatchback', '#ffd45a'], [-37.2, -8, 0, 'sedan', '#2fd3a0']];
+    for (const [x, z, ry, kind, col] of spots) {
+      const m = E.carClone(kind, col); m.position.set(x, 0, z); m.rotation.y = ry; a.group.add(m);
+      const car = { m, kind, color: col, pos: m.position, ry, v: 0, home: { x, z, ry } }; a.cars.push(car);
+    }
+  }
+
   // Gastfiguren aus anderen Spielen (eigene GLB mit Animationen, z. B. Zotik, Taschi)
   E.guest = async function (path, height) {
     const src = await new Promise(res => E.gltf.load(A + path, g => res(g), null, () => res(null))); if (!src) return null;
@@ -511,9 +582,72 @@
     fig.play('idle'); return fig;
   };
 
+  // Bushaltestelle „Linie 24“: fährt zum Freibad (und später zu weiteren Orten)
+  function buildBusStop(a, x, z) {
+    const G = a.group, g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = -Math.PI / 2; G.add(g);
+    const steel = new T.MeshStandardMaterial({ color: '#2a2d38', metalness: 0.8, roughness: 0.35 }), glass = new T.MeshStandardMaterial({ color: '#bfe4ff', transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.2 });
+    for (const sx of [-1.8, 1.8]) { const p = box(0.1, 2.6, 0.1, steel); p.position.set(sx, 1.3, -0.7); g.add(p); }
+    const roof = box(4, 0.12, 1.8, steel); roof.position.set(0, 2.65, -0.2); g.add(roof);
+    const back = new T.Mesh(new T.PlaneGeometry(3.6, 2.2), glass); back.position.set(0, 1.4, -0.72); g.add(back);
+    const bench = box(2.6, 0.08, 0.45, E.pbr('wood', 1, { rough: 0.5 })); bench.position.set(0, 0.5, -0.45); g.add(bench);
+    const ad = E.canvasTex(512, 768, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#22d3ee'); gr.addColorStop(1, '#2fd3a0'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = E.font(70); c.textAlign = 'center'; c.fillText('🏖️ Freibad', w / 2, 200); c.font = E.font(40, 700); c.fillText('Sommer, Sonne,', w / 2, 330); c.fillText('YourTime-FM', w / 2, 390); c.font = E.font(34, 600); c.fillText('Linie 24 · alle 5 Min.', w / 2, 600); });
+    const poster = new T.Mesh(new T.PlaneGeometry(1.1, 1.65), new T.MeshBasicMaterial({ map: ad, toneMapped: false })); poster.position.set(1.4, 1.5, -0.69); g.add(poster);
+    const sign = E.neonSign('🚌 Linie 24', '#ffd45a', null, 2.4, 0.6); sign.position.set(-1.9, 3.2, -0.7); g.add(sign);
+    a.colliders.push(rect(x + 0.4, z, 1.2, 4));
+    a.inter.push({ x: x - 1.2, z, r: 2.2, kind: 'bus', label: '🚌 Bus nehmen (Freibad …)' });
+  }
+
   function buildTower2(a, x, z, w, h, mat) { const b = box(w, h, w, mat); b.position.set(x, h / 2, z); fitUV(b, w, h); a.group.add(b); a.colliders.push(rect(x, z, w, w)); }
 
   // Gebäude mit Eingang (face: Richtung der Tür n/s/e/w)
+  // Douze Points Arena (Song-Contest-Eventhalle) – außen: dunkle Halle mit Leuchtbändern, LED-Fassade und Fahnen
+  function buildArena(a) {
+    const x = 54, z = -30, w = 22, d = 16, h = 15, G = a.group;
+    const m = new T.MeshStandardMaterial({ color: '#1a1630', metalness: 0.6, roughness: 0.35, envMapIntensity: 1.2 });
+    buildPlace(a, { x, z, w, d, h, face: 'w', mat: m, sign: 'Douze Points Arena', color: '#ff3df0', door: 'esc', label: 'Douze Points Arena betreten (Song-Contest-Eventhalle)' });
+    const cols = ['#ff3df0', '#22d3ee', '#ffd45a'];
+    cols.forEach((c, i) => { const mm = new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(2.2), toneMapped: false }), y = h - 1 - i * 0.7;
+      for (const [bw, bd, bx, bz] of [[w + 0.2, 0.12, x, z - d / 2], [w + 0.2, 0.12, x, z + d / 2], [0.12, d + 0.2, x - w / 2, z], [0.12, d + 0.2, x + w / 2, z]]) { const b = box(bw, 0.14, bd, mm); b.castShadow = false; b.position.set(bx, y, bz); G.add(b); } });
+    const tex = E.canvasTex(512, 256, (g, cw, ch) => { const gr = g.createLinearGradient(0, 0, cw, ch); gr.addColorStop(0, '#3a0a5a'); gr.addColorStop(0.5, '#a0166e'); gr.addColorStop(1, '#0a3a6a'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch);
+      g.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 40; i++) g.fillRect(i * 13, 0, 2, ch); g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = E.font(58, 900); g.fillText('12 POINTS', cw / 2, 110); g.font = E.font(26, 700); g.fillText('Song-Contest-Fanhaus', cw / 2, 160); g.font = E.font(20, 600); g.fillText('RicoReWi Radio · YourTime-FM · AnMaCha24', cw / 2, 205); });
+    const scr = new T.Mesh(new T.PlaneGeometry(10, 5), new T.MeshBasicMaterial({ map: tex, toneMapped: false, color: new T.Color(1.4, 1.4, 1.4) })); scr.position.set(x - w / 2 - 0.08, 9.5, z); scr.rotation.y = -Math.PI / 2; G.add(scr);
+    const pole = new T.MeshStandardMaterial({ color: '#c8ccd8', metalness: 0.9, roughness: 0.25 });
+    ['#dd0000', '#00966e', '#006aa7', '#ffce00', '#ef4135', '#0057b7'].forEach((c, i) => { const pz = z - 6 + i * 2.4; const p = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 7, 8), pole); p.position.set(x - w / 2 - 2.6, 3.5, pz); G.add(p);
+      const f = new T.Mesh(new T.PlaneGeometry(1.4, 0.9), new T.MeshStandardMaterial({ color: c, side: T.DoubleSide, roughness: 0.8 })); f.position.set(x - w / 2 - 2.6, 6.4, pz + 0.72); f.rotation.y = Math.PI / 2; G.add(f);
+      a.updates.push((dt, t) => { f.rotation.y = Math.PI / 2 + Math.sin(t * 2 + i) * 0.15; }); });
+  }
+  E.interior = (id, w, d, h, o) => interior(id, w, d, h, o);
+  /** Bauplatz frei räumen: Laternen, Bäume, Bänke usw. innerhalb der Grundfläche (+Rand) entfernen */
+  function clearLot(a, x, z, w, d) {
+    const x0 = x - w / 2 - 1.5, x1 = x + w / 2 + 1.5, z0 = z - d / 2 - 1.5, z1 = z + d / 2 + 1.5;
+    a.colliders = a.colliders.filter(c => !(c.x0 >= x0 && c.x1 <= x1 && c.z0 >= z0 && c.z1 <= z1));
+    for (const o of a.group.children.slice()) { const p = o.position; if (p.x > x0 && p.x < x1 && p.z > z0 && p.z < z1 && !o.isLight) a.group.remove(o); }
+    a.inter = a.inter.filter(i => !(i.x > x0 && i.x < x1 && i.z > z0 && i.z < z1));
+  }
+  // RicoReWi Kino (außen): moderne Glasfassade, LED-Band, Programm-Anzeige, Plakate
+  function buildKinoOut(a) {
+    const x = 54, z = 30, w = 22, d = 14, h = 12, G = a.group; clearLot(a, x, z, w, d);
+    const m = new T.MeshStandardMaterial({ color: '#141c2c', metalness: 0.7, roughness: 0.2, envMapIntensity: 1.6 });
+    buildPlace(a, { x, z, w, d, h, face: 'w', mat: m, sign: 'RicoReWi Kino', color: '#22d3ee', door: 'kino', label: 'RicoReWi Kino betreten (Filme auf der großen Leinwand)' });
+    const cy = new T.MeshBasicMaterial({ color: new T.Color('#22d3ee').multiplyScalar(2.2), toneMapped: false });
+    for (const y of [h - 0.6, 6.2]) { const b = box(0.14, 0.12, d + 0.2, cy); b.castShadow = false; b.position.set(x - w / 2 - 0.05, y, z); G.add(b); }
+    const mq = E.canvasTex(512, 220, (g, cw, ch) => { g.fillStyle = '#050810'; g.fillRect(0, 0, cw, ch); g.textAlign = 'center'; g.fillStyle = '#22d3ee'; g.font = E.font(30, 800); g.fillText('HEUTE IM KINO', cw / 2, 44); g.fillStyle = '#fff'; g.font = E.font(30, 900); g.fillText('Programm wird geladen …', cw / 2, 120); });
+    const mqM = new T.Mesh(new T.PlaneGeometry(7, 3), new T.MeshBasicMaterial({ map: mq, toneMapped: false, color: new T.Color(1.3, 1.3, 1.3) })); mqM.position.set(x - w / 2 - 0.1, 8.4, z); mqM.rotation.y = -Math.PI / 2; G.add(mqM);
+    a.kinoMarquee = mq; if (RW.Venues) setTimeout(() => RW.Venues.marquee(mq), 3000);
+    const tall = E.neonSign('KINO', '#22d3ee', null, 4, 1.4); tall.position.set(x - w / 2 - 0.2, 10.6, z - 5); tall.rotation.y = -Math.PI / 2; G.add(tall);
+    ['#ff3df0', '#ffd45a', '#a46cff', '#22d3ee'].forEach((c, i) => { const p = new T.Mesh(new T.PlaneGeometry(1.6, 2.4), new T.MeshBasicMaterial({ map: E.canvasTex(128, 192, (g) => { const gr = g.createLinearGradient(0, 0, 128, 192); gr.addColorStop(0, c); gr.addColorStop(1, '#0a0d18'); g.fillStyle = gr; g.fillRect(0, 0, 128, 192); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = E.font(18, 900); g.fillText(['ACTION', 'KOMÖDIE', 'HORROR', 'FAMILIE'][i], 64, 110); }), toneMapped: false }));
+      p.position.set(x - w / 2 - 0.08, 2.2, z + (i < 2 ? -5.5 + i * 2 : 3.5 + (i - 2) * 2)); p.rotation.y = -Math.PI / 2; G.add(p); });
+  }
+  // Karaoke-Bar „Mic Drop“ (außen)
+  function buildKaraokeOut(a) {
+    const x = -54, z = -34, w = 18, d = 12, h = 9, G = a.group; clearLot(a, x, z, w, d);
+    const m = new T.MeshStandardMaterial({ color: '#2a0f3a', metalness: 0.4, roughness: 0.35, envMapIntensity: 1.2 });
+    buildPlace(a, { x, z, w, d, h, face: 'e', mat: m, sign: 'Karaoke Mic Drop', color: '#ff3df0', door: 'karaoke', label: 'Karaoke-Bar „Mic Drop“ betreten (Karaoke & Portal zu SHOW ME YOUR VOICE)' });
+    const mc = E.neonSign('🎤 KARAOKE', '#ffd45a', null, 6, 1.3); mc.position.set(x + w / 2 + 0.15, 7.2, z); mc.rotation.y = Math.PI / 2; G.add(mc);
+    const pk = new T.MeshBasicMaterial({ color: new T.Color('#ff3df0').multiplyScalar(2.2), toneMapped: false });
+    for (const y of [h - 0.5, 5.4]) { const b = box(0.14, 0.12, d + 0.2, pk); b.castShadow = false; b.position.set(x + w / 2 + 0.05, y, z); G.add(b); }
+  }
+
   function buildPlace(a, o) {
     const G = a.group, b = box(o.w, o.h, o.d, o.mat); b.position.set(o.x, o.h / 2, o.z); fitUV(b, Math.max(o.w, o.d), o.h); G.add(b);
     a.colliders.push(rect(o.x, o.z, o.w, o.d));
@@ -636,6 +770,8 @@
     // Jetzt-läuft-Bildschirm und Wunsch-Terminal
     const scr = E.canvasTex(1024, 512, () => {}), screen = new T.Mesh(new T.PlaneGeometry(6, 3), new T.MeshBasicMaterial({ map: scr, toneMapped: false }));
     screen.position.set(12.9, 4.6, 2.5); screen.rotation.y = -Math.PI / 2; G.add(screen); a.screen = scr;
+    // Visual Radio des Senders auf der Leinwand (echte Seite von ricorewi-radio.de, Ton kommt weiter vom Spiel-Radio)
+    if (RW.Screen3D) { screen.visible = false; a.vrScreen = RW.Screen3D.create(a, { x: 12.88, y: 4.4, z: 2.5, w: 7.6, h: 4.275, ry: -Math.PI / 2, poster: scr, px: 1280 }); const vf = box(0.15, 4.6, 7.9, new T.MeshStandardMaterial({ color: '#111', metalness: 0.7 })); vf.position.set(12.95, 4.4, 2.5); G.add(vf); }
     const term = new T.Group(); term.position.set(8, 0, 10.5); G.add(term);
     const tb = box(0.9, 1.3, 0.6, new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.6, roughness: 0.3 })); tb.position.y = 0.65; term.add(tb);
     const ts = E.canvasTex(256, 192, (g, w, h) => { g.fillStyle = st.color; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = E.font(40); g.textAlign = 'center'; g.fillText('💖 Wunsch', w / 2, 80); g.font = E.font(26, 600); g.fillText('Song wünschen', w / 2, 140); });
@@ -814,6 +950,149 @@
     P(a.info.last, '🎶 Zuletzt gespielt', (info.last || []).slice(0, 6).map(s2 => ({ t: s2.title + ' – ' + ((s2.artist && s2.artist.name) || ''), s: 32, w: 600, gap: 12 })), 'Hier anschauen: „Aktion“ vorne links');
   };
 
+  // ---- RicoReWi Mall: Merch-Store, Friseur und Tattoo-Studio unter einem Dach
+  E.buildMall = async function () {
+    const W = 36, Dp = 24, H = 6.5;
+    const a = interior('mall', W, Dp, H, { floor: E.pbr('marble', 4, { rough: 0.22, color: '#e8e4dc', envI: 0.8 }), floorRep: [6, 4], wall: new T.MeshStandardMaterial({ color: '#f1ece4', roughness: 0.9 }), ceil: '#ffffff', hemiI: 0.95, hemiS: '#ffffff', hemiG: '#9a8f80' });
+    const G = a.group; a.fog = [30, 80]; a.bg = '#e8e4dc';
+    for (const x of [-12, 0, 12]) for (const z of [-4, 6]) { const l = new T.PointLight('#fff2dc', 0.6, 18, 2); l.position.set(x, H - 0.4, z); G.add(l); const pan = box(3, 0.05, 1, new T.MeshBasicMaterial({ color: '#fffaf0' })); pan.position.set(x, H - 0.03, z); G.add(pan); }
+    const shop = (x, title, color, kind, label) => {
+      const fr = box(10.6, 0.5, 0.3, new T.MeshStandardMaterial({ color: '#1b1e2b', metalness: 0.5, roughness: 0.4 })); fr.position.set(x, 4.6, -6.5); G.add(fr);
+      const s2 = E.neonSign(title, color, null, 6, 1.5); s2.position.set(x, 5.45, -6.3); G.add(s2);
+      for (const sx of [-5.3, 5.3]) { const p = box(0.3, 4.6, 0.3, new T.MeshStandardMaterial({ color: '#1b1e2b' })); p.position.set(x + sx, 2.3, -6.5); G.add(p); }
+      const fl = new T.Mesh(new T.PlaneGeometry(10.4, 5.4), new T.MeshStandardMaterial({ color: new T.Color(color).lerp(new T.Color('#ffffff'), 0.75), roughness: 0.8 })); fl.rotation.x = -Math.PI / 2; fl.position.set(x, 0.01, -9.2); G.add(fl);
+      a.inter.push({ x, z: -5.2, r: 2.6, kind, label });
+    };
+    shop(-12, 'Merch Store', '#ff3d8b', 'merch', '👕 Merch Store: Shirts & Hoodies mit Senderlogos');
+    shop(0, 'Salon Haarscharf', '#22d3ee', 'salon', '💇 Friseur: Frisur und Haarfarbe');
+    shop(12, 'Ink & Radio Tattoo', '#a46cff', 'tattoo', '🖋️ Tattoo-Studio: echte Tattoos stechen lassen');
+    // Merch: Kleiderstangen mit Shirts (Senderlogos) und Schaufensterpuppen in Merch
+    await RW.Style.preload();
+    const rail = new T.MeshStandardMaterial({ color: '#c0c6d8', metalness: 0.9, roughness: 0.25 });
+    D.STATIONS.forEach((st, i) => {
+      const x = -16.4 + (i % 7) * 1.25, z = -11.3 + Math.floor(i / 7) * 0.02, y = i < 7 ? 2.6 : 1.2;
+      const tex = E.canvasTex(256, 256, (c, w, h) => { c.fillStyle = st.color; c.beginPath(); c.moveTo(60, 30); c.lineTo(100, 20); c.quadraticCurveTo(128, 50, 156, 20); c.lineTo(196, 30); c.lineTo(250, 80); c.lineTo(215, 115); c.lineTo(196, 100); c.lineTo(196, 240); c.lineTo(60, 240); c.lineTo(60, 100); c.lineTo(41, 115); c.lineTo(6, 80); c.closePath(); c.fill(); const pr = RW.Style.print(st.slug); if (pr) c.drawImage(pr, 88, 70, 80, 80); });
+      const m = new T.Mesh(new T.PlaneGeometry(1.1, 1.1), new T.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.1, roughness: 0.8, side: T.DoubleSide })); m.position.set(x, y, z); G.add(m);
+    });
+    for (const y of [3.2, 1.8]) { const r = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 9, 8), rail); r.rotation.z = Math.PI / 2; r.position.set(-12.6, y, -11.4); G.add(r); }
+    const counterM = E.pbr('wood', 1, { rough: 0.45, color: '#8a6a52' });
+    const cnt = box(3, 1, 0.8, counterM); cnt.position.set(-9, 0.5, -8.6); G.add(cnt); a.colliders.push(rect(-9, -8.6, 3.2, 1));
+    // Friseur: zwei Stühle vor Spiegeln, Trockenhaube, Regal
+    for (const x of [-2.4, 2.4]) {
+      const ch = new T.Group(); ch.position.set(x, 0, -9.6); G.add(ch);
+      const base = new T.Mesh(new T.CylinderGeometry(0.3, 0.35, 0.1, 20), rail); base.position.y = 0.05; ch.add(base);
+      const col = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.45, 10), rail); col.position.y = 0.3; ch.add(col);
+      const seat = box(0.6, 0.15, 0.6, new T.MeshStandardMaterial({ color: '#1d1d22', roughness: 0.4 })); seat.position.y = 0.6; ch.add(seat);
+      const back = box(0.6, 0.7, 0.12, seat.material); back.position.set(0, 1, -0.28); ch.add(back);
+      const mir = new T.Mesh(new T.PlaneGeometry(1.2, 1.6), new T.MeshStandardMaterial({ color: '#dfe8f0', metalness: 1, roughness: 0.03, envMapIntensity: 2.2 })); mir.position.set(x, 1.7, -11.9); G.add(mir);
+      const mf = box(1.35, 1.75, 0.05, new T.MeshStandardMaterial({ color: '#d4af37', metalness: 0.8, roughness: 0.3 })); mf.position.set(x, 1.7, -11.95); G.add(mf);
+      a.colliders.push(rect(x, -9.6, 0.8, 0.8));
+    }
+    const hood = new T.Mesh(new T.SphereGeometry(0.35, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), new T.MeshStandardMaterial({ color: '#f5f5ff', roughness: 0.3 })); hood.rotation.x = Math.PI; hood.position.set(4.4, 1.7, -10.8); G.add(hood);
+    // Tattoo: Liege, Motivwand mit echten Motiven, Lampe
+    const flash = E.canvasTex(1024, 512, (c, w, h) => { c.fillStyle = '#f5ecd7'; c.fillRect(0, 0, w, h); RW.Style.TATTOOS.forEach((t, i) => { const x = 20 + (i % 5) * 200, y = 20 + Math.floor(i / 5) * 245; c.drawImage(RW.Style.tattoo(t.id), x, y, 180, 180); c.fillStyle = '#15161c'; c.font = E.font(22, 700); c.textAlign = 'center'; c.fillText(t.name, x + 90, y + 215, 190); }); });
+    const fw = new T.Mesh(new T.PlaneGeometry(7, 3.5), new T.MeshStandardMaterial({ map: flash, roughness: 0.8 })); fw.position.set(12, 2.6, -11.9); G.add(fw);
+    const bed = box(0.8, 0.6, 2, new T.MeshStandardMaterial({ color: '#1d1d22', roughness: 0.35 })); bed.position.set(14.6, 0.5, -9.4); G.add(bed); a.colliders.push(rect(14.6, -9.4, 1, 2.2));
+    const lamp = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 2, 8), rail); lamp.position.set(13.8, 1, -10.6); G.add(lamp);
+    const lh = new T.Mesh(new T.ConeGeometry(0.22, 0.25, 16, 1, true), new T.MeshStandardMaterial({ color: '#a46cff', side: T.DoubleSide })); lh.position.set(14.2, 2, -10.2); lh.rotation.z = 0.8; G.add(lh);
+    // Mitte: Sitzbänke, Pflanzen, Brunnen-Säule mit Bildschirm
+    const plant = await E.model('furn/potted_plant_02.glb', 1.8), sofa = await E.model('furn/sofa_02.glb', 2.4, { by: 'w' });
+    for (const [x, z] of [[-15, 4], [15, 4], [-6, 8], [6, 8]]) { const p = plant.clone(); p.position.set(x, 0, z); G.add(p); }
+    for (const [x, ry] of [[-10, 0], [10, 0]]) { const s2 = sofa.clone(); s2.position.set(x, 0, 4); s2.rotation.y = ry + Math.PI; G.add(s2); a.colliders.push(rect(x, 4, 2.6, 1.2)); }
+    const scr = E.canvasTex(1024, 512, (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#ff3d8b'); gr.addColorStop(1, '#7b3cff'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = E.font(86); c.fillText('RicoReWi Mall', w / 2, 170); c.font = E.font(44, 700); c.fillText('👕 Merch · 💇 Friseur · 🖋️ Tattoo', w / 2, 290); c.fillText('🐾 Pfötchen-Paradies', w / 2, 370); c.font = E.font(32, 600); c.fillText('Shirts und Hoodies mit den Logos aller Sender', w / 2, 450); }), sm = new T.Mesh(new T.PlaneGeometry(5, 2.5), new T.MeshBasicMaterial({ map: scr, toneMapped: false })); sm.position.set(0, 3.2, 11.85); sm.rotation.y = Math.PI; G.add(sm); a.screen = scr;
+    { const wc = E.neonSign('🚻 WC', '#2fd3a0', null, 1.6, 0.5); wc.position.set(16.5, 2.6, 11.85); wc.rotation.y = Math.PI; G.add(wc); const dr = box(1.1, 2.2, 0.08, new T.MeshStandardMaterial({ color: '#d8dde6', roughness: 0.5 })); dr.position.set(16.5, 1.1, 11.9); G.add(dr); a.inter.push({ x: 16.5, z: 10.6, r: 1.6, kind: 'wc', label: '🚻 WC benutzen' }); }
+    // Pfötchen-Paradies: Tierhandlung in der Mitte der Mall (Haustiere adoptieren)
+    { const ctr = box(4.2, 1, 1.2, E.pbr('wood', 1, { rough: 0.5, color: '#c8a27a' })); ctr.position.set(0, 0.5, 6.2); G.add(ctr); a.colliders.push(rect(0, 6.2, 4.4, 1.4));
+      const sg = E.neonSign('🐾 Pfötchen-Paradies', '#ffa94d', null, 4.4, 1.1); sg.position.set(0, 2.7, 6.2); G.add(sg);
+      const kinds = Object.keys(RW.Pets.KINDS); a.petDisplay = [];
+      kinds.forEach((k, i) => { const f = RW.Pets.make(k, i % 2); f.play(k === 'parrot' ? 'sit' : 'sit'); const x = -1.8 + i * 0.6; f.root.position.set(x, 1.0, 6.2); f.root.rotation.y = Math.PI; G.add(f.root); a.petDisplay.push(f); });
+      a.updates.push(dt => a.petDisplay.forEach(f => f.update(dt)));
+      a.inter.push({ x: 0, z: 4.9, r: 2.2, kind: 'petshop', label: '🐾 Haustier adoptieren' }); }
+    a.staff = [{ id: 'merch', x: -9, z: -9.4, ry: 0, name: 'Lina', role: 'Merch Store', look: { body: 'w', skin: '#e8b88a', hair: { style: 'pony', color: '#3a2a1a' }, top: '#ff3d8b', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#f5f5ff', print: 'ricorewi' } },
+      { id: 'salon', x: 0.2, z: -8.4, ry: 0.4, name: 'Kemal', role: 'Friseur', look: { body: 'm', skin: '#d39a6a', hair: { style: 'spiky', color: '#1d1612' }, beard: '#1d1612', top: '#22d3ee', topStyle: 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#1d1d22' } },
+      { id: 'tattoo', x: 12.6, z: -8.4, ry: -0.3, name: 'Ink-Ivy', role: 'Tätowiererin', look: { body: 'w', skin: '#f3d2b3', hair: { style: 'bun', color: '#7b3cff' }, top: '#1d1d22', topStyle: 'tank', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#1d1d22', tattoos: [{ d: 'rose', p: 'ul' }, { d: 'tribal', p: 'ur' }, { d: 'skull', p: 'll' }, { d: 'star', p: 'lr' }] } }];
+    a.mannequins = D.STATIONS.slice(0, 3).map((st, i) => ({ x: -16 + i * 1.4, z: -8.2, look: { body: i === 1 ? 'w' : 'm', skin: '#d8d8d8', hair: { style: 'bald', color: '#ccc' }, top: st.color, topStyle: i === 2 ? 'long' : 'tee', bottom: '#1d1d22', bottomStyle: 'pants', shoes: '#ffffff', print: st.slug } }));
+    a.dancers = 0;
+    return a;
+  };
+
+  // ---- Freibad: großes Becken zum Schwimmen, Kinderbecken, Sprungturm, Rutsche, Liegewiese, Pool-Bar mit YourTime-FM
+  E.buildPool = async function () {
+    const a = newArea('pool', { bounds: { x0: -38, z0: -30, x1: 38, z1: 30 }, spawn: { x: 0, z: 24, ry: Math.PI }, station: 'yourtime-fm' });
+    const G = a.group;
+    const hemi = new T.HemisphereLight('#dbeaff', '#5a5a48', 0.8), sun = new T.DirectionalLight('#fff3dc', 2);
+    sun.castShadow = E.q > 0; sun.shadow.mapSize.set(E.q > 1 ? 2048 : 1024, E.q > 1 ? 2048 : 1024); const sc = sun.shadow.camera; sc.left = sc.bottom = -45; sc.right = sc.top = 45; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004;
+    G.add(hemi, sun, sun.target); a.light = { hemi, sun }; a.sky = E.makeSky(); G.add(a.sky); a.fog = [70, 260];
+    // Wiese rund um das Bad (das Deck in der Mitte bleibt offen, damit die Becken nach unten frei sind)
+    const grassM = E.pbr('grass', 1, { rough: 1 });
+    for (const [x0, z0, x1, z1] of [[-200, -200, 200, -20], [-200, 14, 200, 200], [-200, -20, -30, 14], [30, -20, 200, 14]]) { const gp = plane(x1 - x0, z1 - z0, grassM, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); }
+    // Becken: Kacheln aus der Zeichenfläche, Wasser mit bewegter Normalenkarte
+    const tile = E.canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#e8f6fb'; c.fillRect(0, 0, w, h); c.fillStyle = '#7fc6e4'; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2 === 0) c.fillRect(x * 32 + 1, y * 32 + 1, 30, 30); c.strokeStyle = '#c8e6f2'; c.lineWidth = 2; for (let i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32, h); c.moveTo(0, i * 32); c.lineTo(w, i * 32); c.stroke(); } });
+    tile.wrapS = tile.wrapT = T.RepeatWrapping; tile.repeat.set(8, 4);
+    const tileM = new T.MeshStandardMaterial({ map: tile, roughness: 0.25 });
+    const deckM = E.pbr('paving', 1, { rough: 0.7, color: '#f2efe6' });
+    const pools = a.pools = [{ x0: -12, z0: -12, x1: 12, z1: 0, depth: 1.9, swim: true }, { x0: 16, z0: -10, x1: 24, z1: -2, depth: 0.45, swim: false }];
+    // Deck um die Becken (aus Platten zusammengesetzt, damit die Becken offen bleiben)
+    const deck = (x0, z0, x1, z1) => { const p = plane(x1 - x0, z1 - z0, deckM, [(x1 - x0) / 3, (z1 - z0) / 3]); p.rotation.x = -Math.PI / 2; p.position.set((x0 + x1) / 2, 0.01, (z0 + z1) / 2); G.add(p); };
+    deck(-30, -20, 30, -12); deck(-30, 0, 30, 14); deck(-30, -12, -12, 0); deck(12, -12, 16, 0); deck(24, -12, 30, 0); deck(16, -12, 24, -10); deck(16, -2, 24, 0);
+    const wn = E.tex('water_nor.jpg', 6);
+    const waterM = new T.MeshStandardMaterial({ color: '#2fa8d8', roughness: 0.05, metalness: 0.1, normalMap: wn, transparent: true, opacity: 0.78, envMapIntensity: 1.6 });
+    for (const pl of pools) {
+      const w = pl.x1 - pl.x0, d = pl.z1 - pl.z0, cx = (pl.x0 + pl.x1) / 2, cz = (pl.z0 + pl.z1) / 2;
+      const fl = plane(w, d, tileM); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, -pl.depth, cz); G.add(fl);
+      for (const [x, z, len, ry] of [[cx, pl.z0, w, 0], [cx, pl.z1, w, Math.PI], [pl.x0, cz, d, Math.PI / 2], [pl.x1, cz, d, -Math.PI / 2]]) { const wl = plane(len, pl.depth, tileM); wl.position.set(x, -pl.depth / 2, z); wl.rotation.y = ry; G.add(wl); }
+      const wa = plane(w, d, waterM); wa.rotation.x = -Math.PI / 2; wa.position.set(cx, -0.25, cz); G.add(wa);
+      const rim = new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4 });
+      for (const [x, z, bw, bd] of [[cx, pl.z0, w + 0.6, 0.3], [cx, pl.z1, w + 0.6, 0.3], [pl.x0, cz, 0.3, d], [pl.x1, cz, 0.3, d]]) { const r = box(bw, 0.12, bd, rim); r.position.set(x, 0.06, z); G.add(r); }
+    }
+    a.updates.push((dt, t) => { wn.offset.set(t * 0.02, t * 0.015); });
+    // Bahnenleinen
+    for (let i = 1; i < 4; i++) { const ln = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 24, 6), new T.MeshStandardMaterial({ color: i % 2 ? '#e0503a' : '#ffd45a' })); ln.rotation.z = Math.PI / 2; ln.position.set(0, -0.22, -12 + i * 3); G.add(ln); }
+    // Sprungturm am Beckenende
+    const st2 = new T.MeshStandardMaterial({ color: '#d8dde6', roughness: 0.5, metalness: 0.3 });
+    const tower = box(1.6, 3, 1.6, st2); tower.position.set(-14, 1.5, -6); G.add(tower); a.colliders.push(rect(-14, -6, 1.8, 1.8));
+    const board = box(2.8, 0.12, 0.6, new T.MeshStandardMaterial({ color: '#2fa8d8', roughness: 0.4 })); board.position.set(-12, 3.05, -6); G.add(board);
+    const lad = box(0.6, 3, 0.1, rail2()); lad.position.set(-14.85, 1.5, -6); G.add(lad);
+    a.inter.push({ x: -15.8, z: -6, r: 1.8, kind: 'dive', label: '🤸 Vom Sprungturm springen' });
+    // Rutsche (gewundenes Rohr)
+    const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40, an = t * Math.PI * 1.6; pts.push(new T.Vector3(10 + Math.cos(an) * 3 * (1 - t * 0.2), 4.2 - t * 4.0, -14 + Math.sin(an) * 3)); }
+    const slide = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 80, 0.55, 12, false), new T.MeshStandardMaterial({ color: '#ff3d8b', roughness: 0.3, side: T.DoubleSide, transparent: true, opacity: 0.92 })); slide.castShadow = E.q > 0; G.add(slide);
+    const st3 = box(1.4, 4.2, 1.4, st2); st3.position.set(13, 2.1, -14); G.add(st3); a.colliders.push(rect(13, -14, 1.6, 1.6));
+    // Liegewiese: Liegen mit Handtüchern, Sonnenschirme, Bäume
+    const towelCols = D.STATIONS.map(x => x.color);
+    a.loungers = [];
+    for (let i = 0; i < 12; i++) {
+      const x = -26 + (i % 6) * 4, z = i < 6 ? 6 : 10;
+      const l = box(0.8, 0.3, 2, new T.MeshStandardMaterial({ color: '#f5f5ff', roughness: 0.6 })); l.position.set(x, 0.3, z); G.add(l);
+      const tw = box(0.75, 0.04, 1.9, new T.MeshStandardMaterial({ color: towelCols[i % towelCols.length], roughness: 0.9 })); tw.position.set(x, 0.47, z); G.add(tw);
+      a.colliders.push(rect(x, z, 0.9, 2.1)); a.loungers.push({ x, z });
+      if (i % 2 === 0) { const p = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 2.4, 8), rail2()); p.position.set(x + 2, 1.2, z); G.add(p); const u = new T.Mesh(new T.ConeGeometry(1.5, 0.5, 16, 1, true), new T.MeshStandardMaterial({ color: towelCols[(i + 3) % towelCols.length], side: T.DoubleSide, roughness: 0.7 })); u.position.set(x + 2, 2.45, z); u.castShadow = E.q > 0; G.add(u); }
+    }
+    for (const [x, z] of [[-34, -24], [-34, 0], [-34, 20], [34, -24], [34, 0], [34, 20], [0, -26], [-18, -26], [18, -26]]) { const t = tree(6); t.position.set(x, 0, z); G.add(t); a.colliders.push(rect(x, z, 0.8, 0.8)); }
+    // Pool-Bar mit Radio (YourTime-FM) und Bildschirm
+    const bar = box(5, 1.1, 1.4, E.pbr('wood', 1, { rough: 0.5, color: '#9a7452' })); bar.position.set(20, 0.55, 12); G.add(bar); a.colliders.push(rect(20, 12, 5.2, 1.6));
+    const roofB = new T.Mesh(new T.ConeGeometry(4, 1.6, 6), new T.MeshStandardMaterial({ color: '#d9b26a', roughness: 1 })); roofB.position.set(20, 3.6, 12.6); roofB.castShadow = E.q > 0; G.add(roofB);
+    for (const [px, pz] of [[17.6, 13.4], [22.4, 13.4]]) { const p = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 3, 8), E.pbr('wood', 1, { color: '#7a5a42' })); p.position.set(px, 1.5, pz); G.add(p); }
+    const bsign = E.neonSign('Pool-Bar · YourTime-FM', '#2fd3a0', 'yourtime-fm', 5, 1.25); bsign.position.set(20, 2.4, 11.25); bsign.rotation.y = Math.PI; G.add(bsign);
+    a.inter.push({ x: 20, z: 10.6, r: 2, kind: 'cafe', label: '🍹 Erfrischung an der Pool-Bar' });
+    // Bademeister-Hochsitz
+    const ls = box(0.8, 2, 0.8, new T.MeshStandardMaterial({ color: '#e0503a', roughness: 0.5 })); ls.position.set(-4, 1, 2.6); G.add(ls); a.colliders.push(rect(-4, 2.6, 1, 1));
+    // Zaun und Eingang mit Bus
+    const fenceM = new T.MeshStandardMaterial({ color: '#2a2d38', metalness: 0.6, roughness: 0.4 });
+    for (const [x, z, w, d] of [[0, -30, 76, 0.1], [-38, 0, 0.1, 60], [38, 0, 0.1, 60], [-21, 30, 34, 0.1], [21, 30, 34, 0.1]]) { const f = box(w, 1.4, d, fenceM); f.position.set(x, 0.7, z); f.material = fenceM; G.add(f); }
+    const gate = E.neonSign('Freibad RicoReWi City', '#22d3ee', null, 6, 1.5); gate.position.set(0, 3.4, 29.9); gate.rotation.y = Math.PI; G.add(gate);
+    a.inter.push({ x: 0, z: 27.5, r: 2.4, kind: 'bus', label: '🚌 Bus zurück in die Stadt' });
+    // Wasser- und Bodenhöhe für Schwimmen und Spieler
+    a.groundAt = (x, z) => { for (const pl of pools) if (x > pl.x0 + 0.2 && x < pl.x1 - 0.2 && z > pl.z0 + 0.2 && z < pl.z1 - 0.2) return pl.swim ? -1.3 : -pl.depth; return 0; };
+    a.waterAt = (x, z) => pools.some(pl => pl.swim && x > pl.x0 + 0.2 && x < pl.x1 - 0.2 && z > pl.z0 + 0.2 && z < pl.z1 - 0.2);
+    a.walk = [[-20, 4], [-10, 3], [0, 3], [10, 3], [20, 4], [27, -6], [20, -16], [0, -16], [-20, -16], [-27, -6]];
+    a.edges = a.walk.map((_, i) => [(i + 1) % a.walk.length, (i + a.walk.length - 1) % a.walk.length]);
+    a.npcCount = [3, 5, 7][E.q];
+    a.sparkSpots = [];
+    return a;
+  };
+  function rail2() { return new T.MeshStandardMaterial({ color: '#c0c6d8', metalness: 0.9, roughness: 0.25 }); }
+
   // ---- AnMaCha-Podcast-Studio
   E.buildStudio = async function () {
     const W = 18, Dp = 16, H = 5;
@@ -885,59 +1164,4 @@
     return a;
   };
 
-  // ---- Eigene Wohnung
-  E.FURN_SLOTS = {
-    sofa_02: { x: -3.2, z: -3.6, ry: 0, h: 2.6, by: 'w', c: [2.8, 1.4] }, modern_coffee_table_01: { x: -3.2, z: -1.6, ry: 0, h: 1.2, by: 'w', c: [1.2, 1.0] },
-    modern_arm_chair_01: { x: -5.6, z: -1.2, ry: Math.PI / 2, h: 1.0, c: [1, 1] }, side_table_01: { x: -1.0, z: -4.0, ry: 0, h: 0.6, c: [0.7, 0.7] },
-    potted_plant_01: { x: -6.2, z: -4.4, ry: 0, h: 1.3, c: [0.7, 0.7] }, potted_plant_02: { x: 6.3, z: -4.6, ry: 0, h: 1.8, c: [0.9, 0.9] },
-    modern_wooden_cabinet: { x: 4.2, z: -5.25, ry: 0, h: 2.4, by: 'w', c: [2.5, 0.9] }, industrial_pipe_lamp: { x: 5.0, z: -5.3, ry: -0.4, h: 0.65, onCab: true, c: [0.4, 0.4] },
-    dining_chair_02: { x: 4.4, z: 0.6, ry: Math.PI, h: 1.0, c: [0.7, 0.7] }, radio: { x: 1.3, z: -5.2, ry: 0 }, poster: { x: -3.2, z: -5.95, ry: 0 }
-  };
-
-  E.buildHome = async function (owned, fav) {
-    const W = 14, Dp = 12, H = 3.6;
-    const a = interior('home', W, Dp, H, { floor: E.pbr('wood', 1, { rough: 0.5, color: '#c49a74' }), floorRep: [3, 3], wall: new T.MeshStandardMaterial({ color: '#d8cfc2', roughness: 0.95 }), ceil: '#ece6dc', hemiI: 0.75, hemiS: '#fff4e4', hemiG: '#6b5a4a' });
-    const G = a.group; a.fog = [20, 60]; a.bg = '#20232f';
-    const l = new T.PointLight('#ffe6c8', 1.3, 20, 2); l.position.set(0, H - 0.3, -1); G.add(l);
-    // Fenster mit Blick auf die Stadt (Nachthimmel/Taghimmel)
-    const win = E.canvasTex(512, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a3a78'); gr.addColorStop(1, '#ff9a5c'); g.fillStyle = gr; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const bw = 14 + (i * 7) % 26, bh = 50 + (i * 37) % 140; g.fillStyle = '#141826'; g.fillRect(i * 20, h - bh, bw, bh); g.fillStyle = '#ffd9a0'; for (let k = 0; k < 6; k++) g.fillRect(i * 20 + 3 + (k % 2) * 6, h - bh + 8 + k * 16, 3, 5); } g.fillStyle = '#ddd'; g.fillRect(w / 2 - 3, 0, 6, h); g.fillRect(0, h / 2 - 3, w, 6); });
-    const wm = new T.Mesh(new T.PlaneGeometry(4, 2), new T.MeshBasicMaterial({ map: win })); wm.position.set(6.95, 1.9, -1); wm.rotation.y = -Math.PI / 2; G.add(wm);
-    const rug = new T.Mesh(new T.PlaneGeometry(4.4, 3), new T.MeshStandardMaterial({ map: E.tex('linen_col.jpg', 2, true), color: '#c86f8e', roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(-3.2, 0.01, -2.2); G.add(rug);
-    const bed = new T.Group(); bed.position.set(4.2, 0, 3.4); G.add(bed);
-    const frame = box(2.2, 0.45, 3, E.pbr('wood', 1, { rough: 0.5, color: '#7a5a42' })); frame.position.y = 0.23; bed.add(frame);
-    const mat2 = box(2.1, 0.28, 2.9, new T.MeshStandardMaterial({ map: E.tex('linen_col.jpg', 1, true), color: '#dfe6f5', roughness: 1 })); mat2.position.y = 0.6; bed.add(mat2);
-    const pil = box(1.6, 0.18, 0.5, new T.MeshStandardMaterial({ color: '#ffffff', roughness: 1 })); pil.position.set(0, 0.82, -1.15); bed.add(pil);
-    a.colliders.push(rect(4.2, 3.4, 2.3, 3.1));
-    a.furnGroup = new T.Group(); G.add(a.furnGroup);
-    await E.furnish(a, owned, fav);
-    a.inter.push({ x: 0, z: 0.5, r: 2.2, label: 'Wohnung einrichten', kind: 'furnish' });
-    return a;
-  };
-  E.furnish = async function (a, owned, fav) {
-    const g = a.furnGroup; while (g.children.length) g.remove(g.children[0]);
-    a.colliders = a.colliders.filter(c => !c.furn); a.radio = null;
-    const jobs = []; let cabTop = 0;
-    for (const id of owned) {
-      const s = E.FURN_SLOTS[id]; if (!s) continue;
-      if (id === 'radio') {
-        const r = new T.Group(); r.position.set(s.x, 0, s.z); g.add(r);
-        const tb = box(0.9, 0.7, 0.5, E.pbr('wood', 1, { rough: 0.5, color: '#6b4a32' })); tb.position.y = 0.35; r.add(tb);
-        const rb = box(0.6, 0.32, 0.26, new T.MeshStandardMaterial({ color: '#2a2c38', roughness: 0.4 })); rb.position.y = 0.86; r.add(rb);
-        const dial = box(0.22, 0.12, 0.02, new T.MeshBasicMaterial({ color: '#ffd45a', toneMapped: false })); dial.position.set(0.1, 0.88, 0.14); r.add(dial);
-        a.radio = r; a.colliders.push(Object.assign(rect(s.x, s.z, 1, 0.6), { furn: true }));
-        continue;
-      }
-      if (id === 'poster') {
-        const p = E.neonSign(D.station(fav).name, D.station(fav).color, fav, 2.6, 0.65); p.position.set(s.x, 2.4, s.z); g.add(p);
-        continue;
-      }
-      jobs.push(E.model('furn/' + id + '.glb', s.h, { by: s.by }).then(m => {
-        m.position.set(s.x, 0, s.z); m.rotation.y = s.ry; g.add(m); m.userData.slot = s;
-        if (id === 'modern_wooden_cabinet') cabTop = new T.Box3().setFromObject(m).max.y;
-        a.colliders.push(Object.assign(rect(s.x, s.z, s.c[0], s.c[1]), { furn: true }));
-      }));
-    }
-    await Promise.all(jobs);
-    g.children.forEach(m => { if (m.userData.slot && m.userData.slot.onCab) m.position.y = cabTop; });
-  };
 })(typeof window !== 'undefined' ? window : globalThis);

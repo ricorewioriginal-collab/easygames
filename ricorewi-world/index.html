@@ -19,7 +19,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0d1c" />
-  <meta name="description" content="RicoReWi World – die begehbare Live-Welt von RicoReWi Radio: alle Spieler live zusammen, eigene Figur, 13 Sender-Clubs mit Live-Radio, Wünschen, Charts-Voting, Chat, Magazin, AnMaCha City und Spielhalle. Für Handy, PC, TV und Controller." />
+  <meta name="description" content="RicoReWi World – die begehbare Live-Welt von RicoReWi Radio: alle Spieler live zusammen, eigene Figur, 13 Sender-Clubs mit Live-Radio, Wünschen, Charts-Voting, Chat, Magazin, AnMaCha City, Spielhalle, Leben wie bei den Sims mit eigenem Haus zum Bauen und Einrichten. Für Handy, PC, TV und Controller." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -36,6 +36,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <!-- Anzeige oben -->
   <div id="hud">
     <div class="chip" id="sparkChip" title="Funken"><span>✨</span><b id="sparks">0</b></div>
+    <button type="button" class="chip life" id="lifeChip" hidden aria-label="Leben"></button>
+    <button type="button" class="chip mail" id="mailChip" hidden aria-label="Post">✉️</button>
+    <button type="button" class="chip party" id="partyChip" hidden>🎉</button>
     <div class="chip area" id="area">RicoReWi City</div>
     <button type="button" class="chip net" id="netChip" hidden>🌐</button>
     <button type="button" class="now" id="now" hidden aria-label="Radio">
@@ -55,12 +58,23 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <!-- Touch-Steuerung -->
   <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
   <div id="touchBtns">
-    <button type="button" id="btnMenu" aria-label="Menü">☰</button>
-    <button type="button" id="btnChat" aria-label="Chat">💬</button>
-    <button type="button" id="btnEmote" aria-label="Emotes">💃</button>
-    <button type="button" id="btnJump" aria-label="Springen">⤒</button>
-    <button type="button" id="btnAct" aria-label="Aktion">✋</button>
+    <button type="button" id="btnMenu" aria-label="Menü mit allen Funktionen">☰</button>
+    <button type="button" id="btnChat" data-k="Y" aria-label="Chat (Y)">💬</button>
+    <button type="button" id="btnEmote" data-k="X" aria-label="Emotes (X)">💃</button>
+    <button type="button" id="btnJump" data-k="B" aria-label="Springen (B)">⤒</button>
+    <button type="button" id="btnAct" data-k="A" aria-label="Aktion (A)">✋</button>
   </div>
+
+  <!-- Raum-Chat: frei schreiben, alle im Raum sehen es; wird nicht gespeichert -->
+  <div id="rchat">
+    <div id="rchatLog" aria-live="polite" hidden></div>
+    <div id="rchatBar"><input id="rchatIn" maxlength="140" placeholder="Schreib in den Raum … (Enter)" autocomplete="off" aria-label="Raum-Chat" /><button type="button" class="primary" id="rchatSend" aria-label="Senden">➤</button><button type="button" id="rchatWall" title="Hörer-Wand der Radioseite">📝</button><button type="button" id="rchatClose" aria-label="Schließen">✕</button></div>
+    <p id="rchatMsg"></p>
+  </div>
+
+  <div id="buildInfo" hidden></div>
+  <div id="sleepFx" aria-hidden="true"></div>
+  <div id="confetti" hidden aria-hidden="true"></div>
 
   <div id="toast" hidden></div>
   <div id="fade"><span id="fadeTxt"></span></div>
@@ -95,12 +109,18 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <button type="button" id="mMap">🗺️ Karte</button>
         <button type="button" id="mRadio">📻 Radio</button>
         <button type="button" id="mOnline">🌐 Wer ist online</button>
-        <button type="button" id="mChat">💬 Chat</button>
+        <button type="button" id="mChat">📝 Hörer-Wand</button>
         <button type="button" id="mCharts">📊 Charts &amp; Voting</button>
         <button type="button" id="mMitmach">⚡ Mach mit</button>
         <button type="button" id="mMag">📰 Magazin</button>
         <button type="button" id="mSocial">✳️ RicoReWi &amp; Social</button>
-        <button type="button" id="mHome">🏠 Nach Hause</button>
+        <button type="button" id="mRooms">🏠 Räume besuchen</button>
+        <button type="button" id="mMail">✉️ Post &amp; Freunde</button>
+        <button type="button" id="mCrew">🏴 Crew</button>
+        <button type="button" id="mPet">🐾 Haustier</button>
+        <button type="button" id="mProfile">👤 Mein Profil</button>
+        <button type="button" id="mLife">❤️ Leben &amp; Beruf</button>
+        <button type="button" id="mHome">🏠 Nach Hause &amp; Bauen</button>
         <button type="button" id="mSettings">⚙️ Einstellungen</button>
         <button type="button" id="mHelp">❓ Steuerung</button>
         <button type="button" id="mExit">🚪 Alle Spiele</button>
@@ -128,8 +148,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <h2>Shop <small><span id="shopSparks">0</span> ✨</small></h2>
       <div class="tabs" id="shopTabs">
         <button type="button" data-tab="hat">🎩 Hüte &amp; Brillen</button>
+        <button type="button" data-tab="cloth">👕 Muster</button>
         <button type="button" data-tab="style">💃 Tänze &amp; Farben</button>
-        <button type="button" data-tab="furn">🛋️ Wohnung</button>
       </div>
       <div class="items" id="shopList"></div>
       <p class="hint">Funken bekommst du in der Stadt (leuchtende Funken), beim Tanzen im Club, für Aufgaben und jeden Tag als Bonus.</p>
@@ -137,7 +157,205 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </div>
   </section>
 
+  <!-- Mall: Merch Store -->
+  <section class="panel" id="pMerch" hidden>
+    <div class="box wide">
+      <h2>👕 Merch Store <small><span id="merchSparks">0</span> ✨</small></h2>
+      <p class="hint">Shirts und Hoodies mit den Logos unserer Sender. Einmal gekauft, kannst du sie jederzeit wieder anziehen.</p>
+      <div class="items" id="merchList"></div>
+      <div class="actions"><button type="button" id="merchOff">Aufdruck ablegen</button><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Mall: Friseur -->
+  <section class="panel side" id="pSalon" hidden>
+    <div class="box">
+      <h2>💇 Salon Haarscharf</h2>
+      <p class="hint">Jede Änderung kostet 15 Funken.</p>
+      <h3>Frisur</h3><div class="tabs" id="salonStyles"></div>
+      <h3>Haarfarbe</h3><div class="sws" id="salonColors"></div>
+      <div class="actions"><button type="button" id="salonBeard" hidden>🧔 Bart</button><button type="button" class="primary" data-close>Fertig</button></div>
+    </div>
+  </section>
+
+  <!-- Mall: Tattoo-Studio -->
+  <section class="panel" id="pTattoo" hidden>
+    <div class="box wide">
+      <h2>🖋️ Ink &amp; Radio Tattoo</h2>
+      <h3>Stelle</h3><div class="tabs" id="tatPlace"></div>
+      <h3>Motiv</h3><div class="items" id="tatList"></div>
+      <p class="hint" id="tatHint"></p>
+      <div class="actions"><button type="button" id="tatRemove" hidden>✨ Weglasern (10 ✨)</button><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Bus -->
+  <section class="panel" id="pBus" hidden>
+    <div class="box">
+      <h2>🚌 Linie 24</h2>
+      <div class="list" id="busList"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Bleiben</button></div>
+    </div>
+  </section>
+
+  <!-- Leben: Bedürfnisse, Fähigkeiten, Beruf, Bekannte -->
+  <section class="panel side" id="pLife" hidden>
+    <div class="box">
+      <h2>❤️ Mein Leben</h2>
+      <div id="lifeBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Auswahl (Aktionen, Ereignisse, Schicht, Soziales) -->
+  <section class="panel" id="pChoice" hidden>
+    <div class="box">
+      <h2 id="chTitle"></h2>
+      <p id="chText" class="hint"></p>
+      <div class="list choice" id="chList"></div>
+      <div class="actions"><button type="button" id="chClose" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Räume der Spieler -->
+  <section class="panel" id="pRooms" hidden>
+    <div class="box wide">
+      <h2>🏠 Räume</h2>
+      <div class="tabs" id="roomsTabs"><button type="button" data-rt="top">🔥 Beliebt</button><button type="button" data-rt="party">🎉 Jetzt los</button><button type="button" data-rt="friends">⭐ Freunde</button><button type="button" data-rt="mine">🏡 Mein Raum</button></div>
+      <div id="roomsBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Profil -->
+  <section class="panel side" id="pProfile" hidden>
+    <div class="box">
+      <h2 id="profTitle">👤 Profil</h2>
+      <div id="profBody"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Post: Anfragen, Nachrichten, Freunde -->
+  <section class="panel side" id="pMail" hidden>
+    <div class="box">
+      <h2>✉️ Post &amp; Freunde</h2>
+      <div id="mailBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Unterhaltung -->
+  <section class="panel side" id="pThread" hidden>
+    <div class="box">
+      <h2 id="thTitle">✉️</h2>
+      <div id="thList"></div>
+      <div class="thbar"><input id="thIn" maxlength="140" placeholder="Nachricht …" autocomplete="off" aria-label="Nachricht"><button type="button" class="primary" id="thSend">➤</button></div>
+      <div class="actions"><button type="button" data-close>Zurück</button></div>
+    </div>
+  </section>
+
+  <!-- Gästebuch -->
+  <section class="panel side" id="pGb" hidden>
+    <div class="box">
+      <h2 id="gbTitle">📖 Gästebuch</h2>
+      <div id="gbForm" class="thbar"><input id="gbIn" maxlength="140" placeholder="Schreib etwas Nettes …" autocomplete="off" aria-label="Gästebuch-Eintrag"><button type="button" class="primary" id="gbSend">➤</button></div>
+      <div id="gbList"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Crew -->
+  <section class="panel side" id="pCrew" hidden>
+    <div class="box">
+      <h2>🏴 Crew</h2>
+      <div class="tabs" id="crewTabs"><button type="button" data-ct="mine">🏴 Meine Crew</button><button type="button" data-ct="find">🔎 Crews finden</button></div>
+      <div id="crewBody"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Täglicher Bonus -->
+  <section class="panel" id="pDaily" hidden>
+    <div class="box">
+      <h2>🎁 Täglicher Bonus</h2>
+      <div class="days" id="dailyDays"></div>
+      <p class="hint" id="dailyTxt"></p>
+      <div class="actions"><button type="button" class="primary" id="dailyClaim">✨ Abholen</button></div>
+    </div>
+  </section>
+
+  <!-- Haustier -->
+  <section class="panel side" id="pPet" hidden>
+    <div class="box">
+      <h2>🐾 Mein Haustier</h2>
+      <div id="petBody"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Pfötchen-Paradies -->
+  <section class="panel" id="pEsc" hidden>
+    <div class="box wide">
+      <h2>🎤 Douze Points Arena <small>ESC-News, Termine &amp; Insights</small></h2>
+      <div class="tabs scroll" id="escTabs"></div>
+      <div id="escBody" class="escBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="pMuseum" hidden>
+    <div class="box wide">
+      <h2>🏛️ ESC-Museum &amp; Kino <small>Videos, alle Ausgaben, Länder, Gewinner</small></h2>
+      <div class="tabs scroll" id="musTabs"></div>
+      <div id="musBody" class="escBody"></div>
+      <p class="hint">Videos: YouTube – offizieller Kanal „Eurovision Song Contest“ (EBU), abgespielt über youtube-nocookie.com.</p>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="pWeb" hidden>
+    <div class="box wide web">
+      <h2><span id="webTitle">Seite</span> <small>im Spiel geöffnet</small></h2>
+      <div class="webFrame"><iframe id="webFrame" title="Seite im Spiel" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>
+      <p class="hint">Bleibt das Fenster leer, erlaubt diese Seite keine Anzeige in anderen Seiten.</p>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="pLib" hidden>
+    <div class="box wide">
+      <h2 id="libTitle">Programm</h2>
+      <div class="tabs scroll" id="libTabs"></div>
+      <div id="libBody" class="escBody"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="pPetShop" hidden>
+    <div class="box wide">
+      <h2>🐾 Pfötchen-Paradies <small>Haustiere adoptieren</small></h2>
+      <div id="pshopBody"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
+  <!-- Kaufkatalog im Baumodus -->
+  <section class="panel" id="pCat" hidden>
+    <div class="box wide">
+      <h2>🛋️ Katalog <small>✨ Funken</small></h2>
+      <div class="tabs scroll" id="catTabs"></div>
+      <div class="items" id="catList"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Zurück zum Bauen</button></div>
+    </div>
+  </section>
+
   <!-- Aufgaben -->
+  <div id="venueBar" hidden></div>
+  <div id="cinemaBar" hidden></div>
+  <div id="eventBar" hidden></div>
+  <div id="splat" hidden></div>
+
   <section class="panel" id="pQuests" hidden>
     <div class="box">
       <h2>Aufgaben von heute</h2>
@@ -181,7 +399,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <ul class="people" id="onHere"></ul>
       <h3>In der ganzen Welt</h3>
       <ul class="people" id="onAll"></ul>
-      <p class="hint">Alle, die RicoReWi World spielen, sind automatisch in derselben Welt. Zum Schutz aller gibt es Emotes, feste Sätze und den Chat der Hörer-Wand (mit Konto, moderiert). Störende Leute kannst du ausblenden.</p>
+      <p class="hint">Alle, die RicoReWi World spielen, sind automatisch in derselben Welt. Zum Schutz aller gibt es Emotes, feste Sätze, den freien Raum-Chat (wird nicht gespeichert, Links/Kontaktdaten/Beleidigungen gesperrt, stummschalten möglich) und den Chat der Hörer-Wand (mit Konto, moderiert). Störende Leute kannst du ausblenden.</p>
       <div class="actions"><button type="button" id="onCopy">🔗 Freunde einladen</button><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
   </section>
@@ -269,6 +487,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <select id="setQ"><option value="0">Schnell (ältere Geräte)</option><option value="1">Normal</option><option value="2">Hoch (Schatten, mehr Bewohner)</option></select>
       </label>
       <label class="check"><input type="checkbox" id="setMusic" /> Radio-Musik in der Welt</label>
+      <label class="check"><input type="checkbox" id="setAmb" /> Umgebungsgeräusche (Schritte, Stadt, Vögel, Feuerwerk)</label>
       <div id="cloudMount" class="cloud"></div>
       <div class="actions"><button type="button" id="setReset">Spielstand zurücksetzen</button><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
@@ -283,10 +502,26 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Umsehen:</b> rechts wischen bzw. mit der Maus ziehen, Mausrad = Abstand · Controller: rechter Stick</li>
         <li><b>Befehlsmenü</b> (unten): wählen mit Q/Tab oder Steuerkreuz ↑↓, ausführen mit Enter oder A · E = direkt „Aktion“</li>
         <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select</li>
-        <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. Chat = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
+        <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. </li>
+        <li><b>Raum-Chat:</b> T oder 💬 – frei schreiben, alle im selben Ort lesen mit. Nichts wird gespeichert: nach einem Neustart ist der Chat leer. Links, Kontaktdaten und Beleidigungen werden blockiert, Spieler kannst du im Online-Fenster stummschalten. 📝 = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
+        <li><b>Leben:</b> Das ❤️-Feld oben zeigt Stimmung und sieben Bedürfnisse (Hunger, Energie, Hygiene, Blase, Soziales, Spaß, Komfort). Möbel benutzen (Aktion am Objekt), im Café essen, tanzen, schwimmen und Leute ansprechen füllt sie auf. L oder ❤️ öffnet Fähigkeiten, Beruf und Bekannte; das Tempo lässt sich dort verlangsamen oder abschalten.</li>
+        <li><b>Räume &amp; Freunde:</b> Dein Grundstück ist dein Raum – andere können ihn besuchen (Menü → 🏠 Räume; offen für alle, nur Freunde oder privat). Fremde Räume findest du unter „🔥 Beliebt“ oder „🎉 Jetzt los“ und kannst sie mit ❤️ liken. Tipp einen Spieler an → „👤 Profil“: Freundschaft anfragen, ✉️ Nachricht schreiben, 🎁 Geschenk machen, 📨 einladen oder 🚫 blockieren. Post kommt auch an, wenn du offline warst (✉️ oben).</li>
+        <li><b>Tanzen &amp; Feiern:</b> Spieler antippen → „💃 Zum Tanz auffordern“ (Paartanz). Im Befehlsmenü „🎉 Gruppentanz starten“ – alle in der Nähe können 40 Sekunden lang mitmachen. Zusammen tanzen bringt Funken. In „🏠 Räume → Mein Raum“ kündigst du eine Party an (1–3 Std.): Discokugel und Partylicht, ganz oben in der Raumliste, alle bekommen eine Meldung.</li>
+        <li><b>Gästebuch &amp; Crew:</b> In Räumen „📖 Gästebuch“ im Befehlsmenü. Menü → 🏴 Crew: eigene Crew gründen (200 ✨) oder beitreten, Crew-Zeichen über dem Kopf, Pinnwand für Mitglieder.</li>
+        <li><b>Haustiere:</b> Im 🐾 Pfötchen-Paradies in der Mall adoptieren (bis zu drei). Dein Tier folgt dir überall hin – auch andere sehen es. Im Befehlsmenü (Name des Tiers): Ball werfen, füttern, streicheln, bürsten, Tricks (ab genug Freundschaft), „Bleib hier“. Zu Hause schläft es im Körbchen und frisst aus dem Napf.</li>
+        <li><b>RadioFloh!-Club:</b> Dort triffst du Figuren aus berühmten alten Kinderbüchern und Märchen – Max &amp; Moritz, Struwwelpeter, Heidi, Pinocchio, Alice und die Grinsekatze, Nils Holgersson, Rotkäppchen, die Bremer Stadtmusikanten und mehr.</li>
+        <li><b>Belohnungen:</b> Jeden Tag ein Bonus, der bis Tag 7 steigt; jede neue Stufe bringt Funken und ab und zu neue Hüte, Muster oder Farben. Muster für Oberteil und Hose gibt es im Shop (👕 Muster).</li>
+        <li><b>Bauen:</b> Zu Hause „🔨 Bauen“ (Taste B, Controller über das Befehlsmenü). Das Zielfeld liegt in der Bildmitte und wandert mit Stick/WASD; Klick oder Tippen setzt direkt. Katalog (B/Y), Drehen (R/X), Rückgängig (Z), Abreißen/Verkaufen (Entf), Fertig (Esc/B).</li>
+        <li><b>Autofahren:</b> An einem bunten Auto am Straßenrand „Aktion“ (E/A/✋) = einsteigen. Das Auto fährt in Stick-Richtung, Umschalt/RT = mehr Gas, nochmal „Aktion“ = aussteigen.</li>
         <li><b>Miteinander:</b> Stell dich zu einem anderen Spieler und wähle „Aktion“: Herz schenken, abklatschen, anstoßen, zusammen tanzen, Freund merken. Team, Fans, Superfan Fritzi, Journalisten und Gäste aus anderen Spielen sprechen dich an.</li>
         <li><b>Homepage im Spiel:</b> Charts-Tafel und Mach-mit-Säule am Platz, Wunsch-Terminal und Charts in jedem Club, Kiosk mit dem Magazin.</li>
-        <li><b>Was es gibt:</b> 13 Sender-Clubs mit Live-Radio, Tanzfläche und Wunsch-Terminal · AnMaCha City mit Andrew &amp; Marco im Podcast-Studio · Spielhalle mit easygames-Automaten · deine Wohnung zum Einrichten · Kiosk mit dem Magazin.</li>
+        <li><b>Was es gibt:</b> 13 Sender-Clubs mit Live-Radio, Tanzfläche und Wunsch-Terminal · AnMaCha City mit Andrew &amp; Marco im Podcast-Studio · Spielhalle mit easygames-Automaten · deine Wohnung zum Einrichten · Kiosk mit dem Magazin · RicoReWi Mall mit Merch Store (Senderlogos), Friseur und Tattoo-Studio · Freibad mit Becken, Sprungturm und Rutsche (Bus Linie 24) · Gäste wie Zotik, AERU und die Brainrots.</li>
+        <li><b>Douze Points Arena:</b> Song-Contest-Eventhalle östlich vom Platz – Sender-Pult (RicoReWi Radio, YourTime-FM, AnMaCha24), aktuelle ESC-News, Termine und Insights, tägliches Quiz und Auftritte auf der B-Bühne.</li>
+        <li><b>RicoReWi Kino:</b> Im Osten – Filme nach Kategorien von Netzkino, Moviedome, weloadtv, Dzango und KinoCheck auf der großen Leinwand, Snack-Theke, Sitzreihen voller Fans.</li>
+        <li><b>Karaoke-Bar „Mic Drop“:</b> Im Westen – Karaoke-Songs an der Jukebox, mitsingen auf der Bühne, Portal zu SHOW ME YOUR VOICE.</li>
+        <li><b>Radio-Clubs:</b> Visual Radio des Senders auf der Leinwand.</li>
+        <li><b>ESC-Museum &amp; Kino:</b> Durch die Tür hinten links in der Arena – Videos vom offiziellen Song-Contest-Kanal auf der Kinoleinwand (weiter herumlaufen, hinsetzen, Popcorn), freie Suche, alle Ausgaben 1956–2026, Länder und Gewinner.</li>
+        <li><b>Lebendige Stadt:</b> Alle sechs Minuten ein Ereignis am Platz (Funkenregen, Flashmob, Schatzsuche, Feuerwerk) – das Banner oben kündigt es an. Wetter und Jahreszeit für alle gleich; im Winter „❄️ Schneeball werfen“, im Dezember Weihnachtsmarkt. 20 goldene Schallplatten sind in der Stadt versteckt.</li>
         <li><b>Funken ✨:</b> sammeln, tanzen, Aufgaben – im Shop gibt es Hüte, Tänze, Farben und Möbel.</li>
       </ul>
       <div class="actions"><button type="button" class="primary" data-close>Alles klar!</button></div>
@@ -307,10 +542,28 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="../figuren/figuren.js"></script>
   <script src="../cloud/fire-peer.js"></script>
+  <script src="../cloud/anmacha-chatfilter.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/style.js"></script>
+  <script src="js/brainrot-chars.js"></script>
+  <script src="js/guests3d.js"></script>
+  <script src="js/pets.js"></script>
+  <script src="js/objmesh.js"></script>
   <script src="js/world.js"></script>
+  <script src="js/life.js"></script>
+  <script src="js/build.js"></script>
   <script src="../cloud/anmacha-account.js"></script>
   <script src="js/online.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/community.js"></script>
+  <script src="js/petlife.js"></script>
+  <script src="js/livecity.js"></script>
+  <script src="js/crowd.js"></script>
+  <script src="js/esc.js"></script>
+  <script src="js/escmuseum.js"></script>
+  <script src="js/snacks.js"></script>
+  <script src="js/screen3d.js"></script>
+  <script src="js/venues.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>

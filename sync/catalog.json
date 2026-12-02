@@ -47,42 +47,6 @@
    "trailer": null
   },
   {
-   "id": "ricolife",
-   "title": "RicoLife 3D – Dein Leben. Deine Regeln.",
-   "desc": "Eigenständige 3D-Lebenssimulation in einer lebendigen offenen Stadt: eigenen Haushalt erstellen, begehbare Häuser bauen und einrichten, Bedürfnisse und Emotionen erleben, Berufe ausüben, Freundschaften und Familien gründen, Lebensgeschichten entdecken. Frei spielbar, auch offline, mit optionalem Google-Spielstand. Für Handy, PC und Controller.",
-   "icon": "🏡",
-   "img": "ricolife/card.svg",
-   "bg": "linear-gradient(145deg,#123a50,#4b8d8e 54%,#e5b16b)",
-   "glow": "rgba(139,212,194,.45)",
-   "path": "ricolife/",
-   "modes": {
-    "online": true
-   },
-   "multiplayer": true,
-   "guide": {
-    "anleitung": "RicoLife 3D ist eine Lebenssimulation in der Hafenstadt Lindenhafen. Du spielst eine der drei Familien (Familie Sonnberg, die Loft-WG Kaiweg oder Hedwig & Jonas) oder erstellst im Figureneditor deinen eigenen Haushalt mit bis zu acht Personen, Haustieren, Merkmalen, Lebenszielen und Aussehen. Deine Figuren haben sieben Bedürfnisse wie Hunger, Energie und Spaß und zeigen Gefühle; tippe Gegenstände, Personen oder den Boden an und wähle eine Handlung, oder lass sie selbst entscheiden. Bis zu acht Befehle stehen in der Warteschlange und lassen sich abbrechen. Kochen, essen, abwaschen, duschen, schlafen, Fähigkeiten üben, Freundschaften und Liebe pflegen, Kinder großziehen, eine Feier geben oder in der Stadt Freunde besuchen. Über das Handy bewirbst du dich auf neun Berufe; im Café, in der Praxis und beim Radio arbeitest du sichtbar vor Ort. Im Kauf- und Baumodus richtest du dein Haus ein, ziehst Wände, Räume, Türen, Fenster und Treppen auf bis zu zwei Etagen, mit Rückgängig und Wiederholen, oder stellst ein Fertighaus auf. Rechnungen kommen jeden Montag. Drei Geschichten mit je acht Aufgaben und viele Zufallsereignisse begleiten dich, Jahreszeiten und Wetter verändern die Stadt. Im Mehrspieler besuchen dich bis zu drei Freunde über einen Raumcode mit ihrer eigenen Figur. Gespeichert wird auf drei Plätzen im Browser, mit Export und Import, optional mit Google auf allen Geräten.",
-    "steuerung": [
-     "Smartphone und Tablet: Antippen öffnet das Aktionsmenü, ein Finger verschiebt die Kamera, zwei Finger drehen und zoomen. Die Knöpfe rechts öffnen Menü, Kauf- und Baumodus, Handy, Karte, Etage und Wandansicht.",
-     "PC: Klick wählt Aktionen, linke Maustaste ziehen verschiebt, rechte dreht, Mausrad zoomt. WASD/Pfeile bewegen, Q/E drehen, Leertaste pausiert, 1–3 Tempo, Tab nächste Figur, B Kaufen, N Bauen, F Lebensmodus, P Handy, M Karte, R dreht Möbel, Strg+Z/Strg+Y rückgängig/wiederholen, V Wände, Bild↑/↓ Stockwerk, Esc Menü. Tasten sind umbelegbar.",
-     "Controller: linker Stick Kamera, rechter Stick drehen/zoomen, A wählt in der Bildmitte, LB/RB wechseln die Figur, Steuerkreuz Tempo und Etage, Start Pausemenü, B zurück; in Menüs bewegt das Steuerkreuz den Fokus."
-    ],
-    "tipps": [
-     "Kochen lohnt sich: Nudeln reichen für vier Personen und machen satter als ein Snack.",
-     "Rechnungen pünktlich bezahlen, sonst wird nach drei Tagen der Strom abgestellt.",
-     "Gute Stimmung vor der Arbeit bringt mehr Leistung und schnellere Beförderungen.",
-     "Freundschaften verblassen, wenn man sich lange nicht sieht: ab und zu anrufen oder einladen."
-    ]
-   },
-   "size": 1693341,
-   "files": 13,
-   "offline": true,
-   "cloud": {
-    "game": "ricolife",
-    "prefix": "ricolife.save.,ricolife.profile"
-   },
-   "trailer": null
-  },
-  {
    "id": "ricorail",
    "title": "Easygames Train Simulator 3D",
    "desc": "Deine Eisenbahn. Deine Strecken. Deine Welt. Eisenbahnsimulator in 3D mit 4 nachgebildeten Strecken in Deutschland und 4 Fantasiewelten, 11 Führerständen, Fahrphysik, Signalen und vereinfachter PZB, Fahrplan, Güterverkehr und Rangieren, Stellwerk, 64 Szenarien mit Karriere und Prüfungen, Bahngesellschaft und Strecken-Editor. Wetter, Tag und Nacht, 7 Kameras; Touch, Tastatur und Gamepad, offline spielbar.",
@@ -740,7 +704,7 @@
      "Das Tagebuch zeigt das aktuelle Ziel; ein Kompass und ein Lichtstrahl weisen den Weg."
     ]
    },
-   "size": 3890510,
+   "size": 3890680,
    "files": 20,
    "offline": true,
    "cloud": {
@@ -2753,7 +2717,7 @@
   {
    "id": "ricorewi-world",
    "title": "RicoReWi World – die 3D-Welt von RicoReWi Radio",
-   "desc": "Die gemeinsame Live-Welt von RicoReWi Radio in 3D: Alle, die gerade spielen, sind automatisch in derselben Welt und sehen sich live – mit Namen, Emotes und Sprechblasen. Eigene realistische Figur, RicoReWi City mit Funkturm, Charts-Tafel und Hörer-Wand, 13 Sender-Clubs mit Live-Radio, DJ und Tanzfläche. Alles von der Homepage im Spiel: 🌐 Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell und Magazin. Dazu AnMaCha City mit Andrew & Marco, Spielhalle mit easygames-Automaten, eigene Wohnung, Funken und Shop. Für Handy, PC, TV und Controller – braucht Internet.",
+   "desc": "Die gemeinsame Live-Welt von RicoReWi Radio in 3D: Alle, die gerade spielen, sind automatisch in derselben Welt und sehen sich live – mit Namen, Emotes und Sprechblasen. Eigene realistische Figur, RicoReWi City mit Funkturm, Charts-Tafel und Hörer-Wand, 13 Sender-Clubs mit Live-Radio, DJ und Tanzfläche. Alles von der Homepage im Spiel: 🌐 Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell und Magazin. Dazu AnMaCha City mit Andrew & Marco, Spielhalle mit easygames-Automaten, Raum-Chat, Mall, Freibad und Autos. Neu: das Leben aus RicoLife – Bedürfnisse, Fähigkeiten, Berufe, Ereignisse, Freundschaften und ein eigenes Grundstück zum Bauen und Einrichten wie bei den Sims. Für Handy, PC, TV und Controller – braucht Internet.",
    "icon": "🌍",
    "img": "ricorewi-world/card.jpg",
    "bg": "linear-gradient(145deg,#ff3d8b,#7b3cff 50%,#22d3ee)",
@@ -2778,8 +2742,8 @@
      "Mit der Radio-Box im Shop spielt dein Lieblingssender auch in deiner Wohnung."
     ]
    },
-   "size": 11760064,
-   "files": 70,
+   "size": 12494709,
+   "files": 88,
    "offline": true,
    "cloud": {
     "game": "ricorewi-world",

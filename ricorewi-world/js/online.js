@@ -21,6 +21,15 @@
     } finally { clearTimeout(to); }
   }
   O.call = call;
+  // Räume, Profile, Post (Treffpunkt)
+  const req = async (a, b, ms) => { try { const j = await call(a, Object.assign({ sid: O.sid }, b || {}), ms || 7000); return j; } catch (e) { return { status: 'error', message: 'Keine Verbindung – bitte gleich noch einmal.' }; } };
+  O.rooms = () => req('world_rooms');
+  O.room = id => req('world_room', { id });
+  O.roomSave = b => req('world_room_save', b, 9000);
+  O.like = id => req('world_room_like', { id });
+  O.profile = id => req('world_profile', { id });
+  O.profileSave = b => req('world_profile_save', b);
+  O.send = (to, k, v, name) => req('world_send', { to, k, v, name });
 
   /** Erreichbarkeit + Zahl der Spieler (Titelbild). */
   O.ping = async () => { try { const j = await call('world_who', null, 6000); if (j.status === 'ok') { O.online = j.online | 0; return { ok: true, online: O.online }; } return { ok: false, closed: !!j.closed, message: j.message }; } catch (e) { return { ok: false }; } };
@@ -38,11 +47,12 @@
   async function loop() {
     clearTimeout(timer); if (!ctx) return;
     busy = true;
-    const p = ctx.player(), body = { sid: O.sid, name: ctx.name(), area: O.area || 'city', inst: O.inst, x: p.x, y: p.y, z: p.z, r: p.r, an: p.an };
+    const p = ctx.player(), body = { sid: O.sid, name: ctx.name(), area: O.area || 'city', inst: O.inst, x: p.x, y: p.y, z: p.z, r: p.r, an: p.an, h: p.h || '' };
     if (O.lookDirty) body.look = ctx.look();
     if (prev) body.prev = prev;
     if (O.queue.length) body.ev = O.queue[0];
     if (O.need.size) body.need = [...O.need].slice(0, 30);
+    if (ctx.newsT) body.nt = ctx.newsT();
     const sent = Date.now();
     try {
       const j = await call('world_sync', body, 5000);
@@ -52,8 +62,11 @@
         O.off = O.off == null ? off : O.off + (off - O.off) * 0.1;
         O.id = j.id; O.name = j.name; O.inst = j.inst; if (typeof j.online === 'number') O.online = j.online;
         if (j.area === O.area) apply(j.players || []);
+        if (j.box && j.box.length && ctx.onBox) ctx.onBox(j.box);
+        if (j.news && j.news.length && ctx.onNews) ctx.onNews(j.news);
         O.lastOk = performance.now(); setState('ok');
-      } else if (j.closed) setState('closed', j.message);
+      } else if (j.closedRoom) { if (ctx.onRoomClosed) ctx.onRoomClosed(j.message); }
+      else if (j.closed) setState('closed', j.message);
       else if (j.full) setState('full', j.message);
       else if (j._code >= 400 && j._code < 500) O.lookDirty = true;
     } catch (e) { /* Netz weg – siehe unten */ }
@@ -73,7 +86,8 @@
       if (d.l) { r.look = d.l; r.lv = d.lv; r.needFig = true; O.need.delete(d.id); } else if (d.lv !== r.lv) O.need.add(d.id);
       const last = r.snaps[r.snaps.length - 1];
       if (!last || d.t > last.t) { r.snaps.push({ t: d.t, x: d.p[0], y: d.p[1], z: d.p[2], r: d.p[3] }); if (r.snaps.length > 8) r.snaps.shift(); }
-      if (d.a !== r.anim) { r.anim = d.a; if (r.fig) r.fig.play(d.a, { fade: 0.2, once: ['jumpStart', 'land', 'yes', 'roll'].includes(d.a) }); }
+      r.hold = d.h || '';
+      if (d.a !== r.anim) { r.anim = d.a; if (r.fig) { r.fig.play(d.a === 'down' || d.a === 'sit' ? 'idle' : d.a, { fade: 0.2, once: ['jumpStart', 'land', 'yes', 'roll'].includes(d.a) }); if (ctx && ctx.onAnim) ctx.onAnim(r, d.a); } }
       // Ereignisse (Sätze, Chat-Beiträge); beim ersten Sehen nichts nachspielen
       const evs = d.e || []; const top = evs.reduce((m, e) => Math.max(m, e[0]), 0);
       if (r.seq == null) r.seq = top;
@@ -82,7 +96,7 @@
     }
     for (const k in O.remotes) if (!seen.has(k)) drop(k);
   }
-  function drop(id) { const r = O.remotes[id]; if (!r) return; if (r.fig) r.fig.dispose(); if (r.label) r.label.remove(); if (ctx && ctx.onDrop) ctx.onDrop(r); delete O.remotes[id]; O.need.delete(id); }
+  function drop(id) { const r = O.remotes[id]; if (!r) return; if (r.fig) r.fig.dispose(); if (r.pet) r.pet.fig.dispose(); if (r.label) r.label.remove(); if (ctx && ctx.onDrop) ctx.onDrop(r); delete O.remotes[id]; O.need.delete(id); }
 
   /** Je Bild: Figuren laden, Position aus dem Puffer, Namen. */
   O.update = function (dt, area, place) {
@@ -92,7 +106,7 @@
       if (performance.now() - r.t > TTL_MS) { drop(id); continue; }
       if (r.needFig && !r.making && r.look) {
         r.making = true; r.needFig = false;
-        E.kit.make(r.look).then(f => { if (O.remotes[id] !== r) { f.dispose(); return; } if (r.fig) r.fig.dispose(); r.fig = f; r.making = false; f.play(r.anim || 'idle', { fade: 0 }); f.root.position.copy(r.pos); }).catch(() => { r.making = false; });
+        E.kit.make(r.look).then(f => { if (O.remotes[id] !== r) { f.dispose(); return; } if (r.fig) r.fig.dispose(); r.fig = f; r.making = false; f.play(r.anim || 'idle', { fade: 0 }); f.root.position.copy(r.pos); r.car = null; if (ctx && ctx.onAnim) ctx.onAnim(r, r.anim); }).catch(() => { r.making = false; });
       }
       // Position zwischen zwei Meldungen einblenden
       const s = r.snaps; if (s.length) {
@@ -107,8 +121,11 @@
       const hide = O.muted.has(id);
       if (r.fig.root.parent !== area.group) area.group.add(r.fig.root);
       r.fig.root.visible = !hide; r.fig.root.position.copy(r.pos); r.fig.root.rotation.y = r.ry; r.fig.update(dt);
+      if (RW.PetLife) RW.PetLife.remote(r, dt);
+      if (RW.Life) { r.pose = r.anim === 'sit' ? 'sit' : r.anim === 'down' ? 'lie' : null; r.poseY = r.pos.y; RW.Life.pose(r); }   // sitzen/liegen auf Möbeln
+      if (RW.Snacks) RW.Snacks.follow(r);
       if (!r.label) { r.label = document.createElement('div'); r.label.className = 'tag'; document.getElementById('labels').appendChild(r.label); }
-      r.label.textContent = r.name; r.label.hidden = hide; if (!hide) place(r.label, r.fig.root, 2.1);
+      const tg = ctx && ctx.tag ? ctx.tag(r) : ''; if (r.label.dataset.t !== r.name + tg) { r.label.dataset.t = r.name + tg; r.label.innerHTML = ''; r.label.append(r.name); if (tg) { const c = document.createElement('small'); c.textContent = tg; r.label.append(c); } } r.label.hidden = hide; if (!hide) place(r.label, r.fig.root, 2.1);
     }
   };
   O.list = () => Object.values(O.remotes);

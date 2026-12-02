@@ -147,6 +147,205 @@
    "p": [
     "Name, Aussehen, Funken, Käufe, Lieblingssender, Aufgaben und dein Platz in der Stadt werden automatisch auf dem Gerät gespeichert. In den Einstellungen kannst du den Spielstand mit deinem Google-Konto sichern und auf anderen Geräten weiterspielen. Dort stellst du auch die Grafik (Schnell, Normal, Hoch) und die Radio-Musik ein."
    ]
+  },
+  {
+   "t": "Raum-Chat",
+   "p": [
+    "Mit T (PC) oder 💬 (Handy) öffnest du den Raum-Chat. Was du schreibst, lesen alle, die gerade am selben Ort sind – als Zeile im Chat und als Sprechblase über deiner Figur.",
+    "Der Chat wird nicht gespeichert: Nach einem Neustart des Spiels ist er leer. Links, Kontaktdaten und Beleidigungen werden blockiert; störende Spieler schaltest du im Online-Fenster stumm. Mit 📝 kommst du zur Hörer-Wand von ricorewi-radio.de."
+   ]
+  },
+  {
+   "t": "RicoReWi Mall",
+   "p": [
+    "Die Mall liegt im Osten der Stadt (Turm an der Ostseite, Eingang nach Westen). Drinnen gibt es drei Läden:",
+    "Merch Store: T-Shirts (60 ✨) und Hoodies (90 ✨) mit dem Logo jedes Senders – einmal gekauft, jederzeit wieder anziehbar. Salon Haarscharf: neue Frisur, Haarfarbe oder Bart für je 15 ✨. Ink & Radio Tattoo: zehn echte Motive an Ober- oder Unterarmen, Weglasern kostet 10 ✨."
+   ]
+  },
+  {
+   "t": "Freibad",
+   "p": [
+    "Die Bushaltestelle „Linie 24“ steht an der Ostseite der Stadt. Der Bus bringt dich ins Freibad mit großem Becken, Kinderbecken, Sprungturm, Rutsche, Liegewiese und Pool-Bar mit YourTime-FM.",
+    "Im Becken schwimmst du automatisch, Springen geht dort nicht. Vom Sprungturm springst du mit „Aktion“ am Turmfuß."
+   ]
+  },
+  {
+   "t": "Autofahren",
+   "p": [
+    "Bunte Autos stehen am Straßenrand. „Aktion“ daneben = einsteigen. Das Auto fährt in die Richtung, in die du den Stick bzw. WASD drückst; die Kamera folgt von hinten. Umschalt/RT gibt mehr Gas, nochmal „Aktion“ = aussteigen. Fußgänger und Gebäude bremsen dich aus."
+   ]
+  },
+  {
+   "t": "Gäste aus anderen Spielen",
+   "p": [
+    "Neben Zotik, Jannis und Velvet besuchen dich AERU, der kleine Winddrache aus „AERU – Die Sterneninseln“, und die Brainrots aus „Brainrot Parkour“ (z. B. Pinguino Spaghettino, Hippo Ballerina, Raccoonini) – in der Stadt, im Freibad und in der Mall. Sprich sie an, sie reimen auf Italienisch und laden dich in ihr Spiel ein."
+   ]
+  },
+  {
+   "t": "Leben wie in RicoLife",
+   "p": [
+    "RicoLife ist jetzt Teil von RicoReWi World. Oben neben den Funken zeigt das ❤️-Feld deine Stimmung und sieben Bedürfnisse: Hunger, Energie, Hygiene, Blase, Soziales, Spaß und Komfort. Sie sinken langsam, solange du spielst.",
+    "Aufgefüllt werden sie durch Möbel in deinem Haus (Bett, Kühlschrank und Herd, Dusche, Toilette, Sofa, Fernseher, Stereoanlage …) und durch die Welt: Café und Pool-Bar, Tanzen im Club, Schwimmen, Gespräche und Chat. Mit L oder dem ❤️-Feld öffnest du „Mein Leben“; dort kannst du das Tempo der Bedürfnisse auf „Gemütlich“ stellen oder ganz abschalten."
+   ]
+  },
+  {
+   "t": "Stimmung und Fähigkeiten",
+   "p": [
+    "Stimmungen wie „Ausgeschlafen“, „Frisch geduscht“, „Köstliches Essen“ oder „Müde“ ergeben deine Emotion. Konzentriert oder inspiriert lernst du schneller.",
+    "Zwölf Fähigkeiten steigen durch Tun bis Stufe 10: Kochen (neue Rezepte), Fitness, Malerei, Musik, Charisma, Handwerk, Gartenarbeit, Schreiben, Programmieren, Angeln, Fotografie und Logik. Jede neue Stufe bringt Funken."
+   ]
+  },
+  {
+   "t": "Kochen",
+   "p": [
+    "Am Kühlschrank oder Herd „Kochen“ wählen. Die Zutaten kosten ein paar Funken; mit höherer Kochkunst werden Nudeln, Curry, Lasagne, Maki-Platte und der Festtagsbraten frei. Anfangs brennt auch mal etwas an."
+   ]
+  },
+  {
+   "t": "Dein Grundstück bauen",
+   "p": [
+    "„🏠 Nach Hause“ bringt dich zu deinem Grundstück mit Starterhaus (Bad, Küche, Wohn- und Schlafzimmer, Garten). Am Tor oder mit „🔨 Bauen“ (Taste B) beginnt der Baumodus: Die Kamera schaut von oben, das Zielfeld liegt in der Bildmitte und wandert mit Stick/WASD.",
+    "Katalog: über 140 Objekte aus RicoLife in Funken, dazu Türen, Fenster, 13 Böden und Wandfarben (auch in Senderfarben). Wände ziehst du mit zwei Aktionen (Anfang, Ende), Böden ebenso als Rechteck. Verschieben hebt ein Objekt auf, Drehen dreht es, Abreißen/Verkaufen gibt 85 % zurück, Rückgängig nimmt Schritte samt Funken zurück. Möbel der alten Wohnung liegen im Inventar 🎁."
+   ]
+  },
+  {
+   "t": "Berufe",
+   "p": [
+    "Unter „Mein Leben“ wählst du einen Beruf: Gastronomie (Arbeitsort Café am Platz in der Stadt) oder Medien bei RicoReWi Radio (Arbeitsort RicoReWi-Radio-Club). Dort erscheint „💼 Schicht beginnen“.",
+    "In jeder Schicht passieren zwei Dinge, bei denen du entscheidest – Fähigkeiten helfen. Danach gibt es Lohn in Funken und Leistung; bei 100 % Leistung und passenden Fähigkeiten wirst du befördert, bis zur Café-Leitung bzw. Senderdirektion. Höchstens zwei Schichten am Tag."
+   ]
+  },
+  {
+   "t": "Ereignisse und Freundschaften",
+   "p": [
+    "Ab und zu passiert etwas: ein Radio-Quiz, ein Straßenmusiker, ein Stromausfall, ein Kochwettbewerb … Deine Entscheidung bringt Funken, Stimmungen oder Fähigkeitspunkte.",
+    "Bei Bewohnern führt „💬 Mehr …“ zu sozialen Handlungen: Vorstellen, Plaudern, Witze, Komplimente, tiefe Gespräche und mehr. So entstehen Freundschaften, die in „Mein Leben“ unter „Bekannte“ stehen."
+   ]
+  },
+  {
+   "t": "Räume besuchen und zeigen",
+   "p": [
+    "Dein Grundstück ist zugleich dein Raum, den andere Spieler besuchen können – auch wenn du gerade nicht da bist. Unter Menü → 🏠 Räume → „Mein Raum“ gibst du ihm einen Namen und stellst ein, wer hinein darf: alle, nur Freunde oder niemand (privat).",
+    "„🔥 Beliebt“ zeigt die Räume mit den meisten Besuchern und Likes, „🎉 Jetzt los“ die, in denen gerade jemand ist, „⭐ Freunde“ die deiner Freunde. In einem fremden Raum kannst du Möbel benutzen (hinsetzen, tanzen, fernsehen …) und ihn im Befehlsmenü mit ❤️ liken. Bauen kann nur der Besitzer."
+   ]
+  },
+  {
+   "t": "Profile, Freunde, Nachrichten, Geschenke",
+   "p": [
+    "Jeder Spieler hat ein Profil mit Stufe, Stimmung, Beruf, besten Fähigkeiten, Lieblingssender und einem kurzen Text (Menü → 👤 Mein Profil). Tipp einen Spieler an und wähle „👤 Profil“.",
+    "Dort schickst du eine Freundschaftsanfrage, schreibst private Nachrichten, machst Geschenke (Funken oder Deko für sein Haus) oder lädst in deinen Raum ein. Post kommt beim nächsten Online-Besuch an; das ✉️ oben zeigt, wie viel Neues da ist. Nachrichten bleiben nur auf deinem Gerät gespeichert. Links, Telefonnummern, Kontaktdaten und Beleidigungen werden blockiert; mit 🚫 blendest du jemanden ganz aus."
+   ]
+  },
+  {
+   "t": "Paartanz und Gruppentanz",
+   "p": [
+    "Tipp einen Spieler an und wähle „💃 Zum Tanz auffordern“, dann den Tanz (Clubtanz, Hände hoch, Ninja-Moves, Boxer-Groove). Nimmt die andere Person an, stellt ihr euch gegenüber und tanzt zusammen.",
+    "„🎉 Gruppentanz starten“ im Befehlsmenü (Stadt, Clubs, Räume, Freibad) lädt alle in der Nähe ein – ein leuchtender Ring zeigt die Tanzfläche, 40 Sekunden lang können alle „Mitmachen“. Gemeinsames Tanzen füllt Spaß und Soziales und bringt Funken (bis zu 40 am Tag, beim Gruppentanz je nach Größe extra)."
+   ]
+  },
+  {
+   "t": "Partys",
+   "p": [
+    "Unter Menü → 🏠 Räume → „Mein Raum“ kündigst du eine Party mit Motto für 1 bis 3 Stunden an. Dein Grundstück bekommt Discokugel, bunte Strahler und eine Leuchtschrift; die Party steht ganz oben in der Raumliste und alle Spieler bekommen eine Meldung mit 🎉-Knopf oben. Höchstens sechs Partys am Tag."
+   ]
+  },
+  {
+   "t": "Gästebuch",
+   "p": [
+    "In jedem Raum gibt es im Befehlsmenü „📖 Gästebuch“. Besucher hinterlassen einen Gruß (gefiltert wie der Chat), der Besitzer bekommt eine Meldung und kann Einträge löschen."
+   ]
+  },
+  {
+   "t": "Crews",
+   "p": [
+    "Menü → 🏴 Crew: Gründe eine Crew (200 Funken) mit Namen, Zeichen und Farbe – offen für alle oder nur auf Anfrage – oder tritt einer bestehenden bei („Crews finden“). Das Crew-Zeichen steht bei allen anderen unter deinem Namen. Mitglieder haben eine gemeinsame Pinnwand; die Leitung nimmt Anfragen an und kann Mitglieder entfernen. Du kannst in einer Crew sein; verlässt die Leitung die Crew, übernimmt das älteste Mitglied."
+   ]
+  },
+  {
+   "t": "Tagesbonus, Stufen und neue Kleidung",
+   "p": [
+    "Beim ersten Start am Tag gibt es den Tagesbonus: 20, 30, 40 … bis 120 Funken an Tag 7 plus ein Deko-Geschenk. Wer einen Tag auslässt, beginnt wieder bei Tag 1.",
+    "Stufen steigen mit Fähigkeiten, Aufgaben, Freunden und Likes. Jede Stufe bringt Funken, manche zusätzlich Partyhut (2), Muster (3, 6, 12), Neonfarben (4), Blumenkranz (5), Ninja-Pose (8), Heiligenschein (10), Gold & Silber (15) oder die Krone (20).",
+    "Neu im Shop: acht Stoffmuster (Ringel, Längsstreifen, Punkte, Karo, Diagonal, Tarnmuster, Radiowellen, Sterne) mit eigener Musterfarbe für Oberteil und Hose, dazu Partyhut, Cowboyhut, Hasenohren, Blumenkranz, Baskenmütze, Weihnachtsmütze, Teufelshörner und Heiligenschein."
+   ]
+  },
+  {
+   "t": "Haustiere",
+   "p": [
+    "Im 🐾 Pfötchen-Paradies in der Mitte der RicoReWi Mall adoptierst du ein Tier: Hund, Katze, Hase, Fuchs, Papagei, Pinguin oder Babydrache – jeweils in mehreren Farben, mit eigenem Namen. Bis zu drei Tiere; eins begleitet dich, die anderen warten zu Hause.",
+    "Dein Tier folgt dir überall hin, der Papagei sitzt auf deiner Schulter, und andere Spieler sehen es. Tanzt du, tanzt es mit; sitzt oder schläfst du, macht es Pause. Im Befehlsmenü (Name des Tiers) wirfst du den Ball, fütterst (3 ✨), streichelst, bürstest (2 ✨) oder lässt es warten.",
+    "Hunger, Spaß und Pflege sinken langsam. Mit jeder Zuwendung wächst die Freundschaft – bei 10, 25 und 50 lernt es Männchen, Rolle und Tanzen. Zu Hause schläft es im Körbchen (Katalog → 🐾 Tiere) und frisst aus dem Napf (Aktion „Napf füllen“)."
+   ]
+  },
+  {
+   "t": "Buch- und Märchenfiguren im RadioFloh!-Club",
+   "p": [
+    "Im Club von RadioFloh!, dem Kinder- und Familienradio, wohnen Figuren aus berühmten alten Kinderbüchern und Märchen: Max und Moritz, der Struwwelpeter, Heidi, Pinocchio (seine Nase wächst, sobald er ins Erzählen kommt), Alice mit der Grinsekatze (die immer wieder verschwindet), Nils Holgersson mit Gänserich Martin, Rotkäppchen mit dem inzwischen friedlichen Wolf, die Bremer Stadtmusikanten, der gestiefelte Kater und der Froschkönig.",
+    "Alle Geschichten sind gemeinfrei – ihre Autorinnen und Autoren sind seit über 70 Jahren tot. Die Figuren sind nach den Original-Büchern gestaltet, nicht nach späteren Filmen oder Zeichentrickserien. Sprich sie an: Sie erzählen von ihrer Geschichte."
+   ]
+  },
+  {
+   "t": "Lebendige Stadt: Ereignisse, Wetter und Sammeln",
+   "p": [
+    "Alle sechs Minuten passiert etwas in RicoReWi City – für alle Spieler gleichzeitig. Ein Banner oben kündigt es 45 Sekunden vorher an: ✨ Funkenregen am Brunnen (fallende Funken einsammeln), 💃 Flashmob am Brunnen (mittanzen bringt 15 Funken), 🔎 Schatzsuche (fünf goldene Schallplatten unter Lichtsäulen finden) und 🎆 Feuerwerk über dem Funkturm.",
+    "Das Wetter wechselt alle paar Minuten und ist für alle gleich: im Winter fällt Schnee, sonst gibt es ab und zu Regen. Im Dezember steht ein geschmückter Weihnachtsbaum am Platz, dazu ein Weihnachtsmarkt mit Kinderpunsch, Lebkuchen, Crêpes, Liebesäpfeln und Maronen (je 2 Funken) – und Lichterketten hängen zwischen den Laternen.",
+    "Im Winter steht im Befehlsmenü „❄️ Schneeball werfen“. Triffst du Bewohner, werfen sie manchmal zurück; triffst du andere Spieler, sehen sie den Treffer auf ihrem Bildschirm.",
+    "Überall in der Stadt liegen 20 goldene Schallplatten versteckt. Jede bringt 8 Funken; wer alle findet, bekommt 100 Funken und die Krone.",
+    "Tauben auf dem Platz flattern auf, wenn du ihnen zu nahe kommst. Schritte, Stadtrauschen, Vögel und Feuerwerk kannst du in den Einstellungen unter „Umgebungsgeräusche“ ausschalten."
+   ]
+  },
+  {
+   "t": "Douze Points Arena – das Song-Contest-Haus",
+   "p": [
+    "Östlich vom Platz, neben dem Podcast-Studio, steht die Douze Points Arena: eine Eventhalle im Song-Contest-Stil von RicoReWi Radio, YourTime-FM und AnMaCha24 – mit großer Bühne, LED-Wand, Laufsteg, B-Bühne, Lichtrig, Tribünen voller Fans und Fahnen aus ganz Europa. Auf der Karte heißt sie „🎤 Douze Points Arena“.",
+    "Am Sender-Pult wählst du, welcher der drei Sender in der Arena läuft. Am Terminal „ESC-News & Insights“ findest du aktuelle Nachrichten aus Song-Contest-Fanblogs, sortiert nach Vorentscheiden, Halbfinale & Finale sowie Acts & Kandidaten, dazu die Termine mit Countdown und viele Hintergrundfakten. Antippen öffnet den ganzen Beitrag direkt im Spiel (so, wie ihn der Blog in seinem Newsfeed anbietet); auf Wunsch auch die Originalseite im Spiel-Fenster. Die Schlagzeilen laufen auch als Laufband an den Tribünen.",
+    "Über die Treppen kommst du auf die Bühne. Auf der B-Bühne startest du einen eigenen Auftritt: Die Scheinwerfer folgen dir, es gibt Pyro und Konfetti (einmal am Tag 20 Funken). Alle 75 Sekunden gibt es außerdem einen Show-Moment für alle.",
+    "Am Quiz-Pult warten jeden Tag fünf Fragen rund um den Song Contest – jede richtige Antwort bringt 3 Funken, alle fünf richtig noch 10 extra.",
+    "Auf der Bühne tritt alle 50 Sekunden ein anderes Land auf: eine Fan-Sängerin oder ein Fan-Sänger in den Landesfarben mit Tanzgruppe läuft über den Laufsteg zur B-Bühne, der LED-Boden und die Leucht-Bögen leuchten in den Landesfarben, im Refrain gibt es Pyro und Konfetti. Die Auftritte sind ausgedacht – die echten Auftritte laufen im ESC-Kino nebenan. Am Stand „Fan-Snacks“ gibt es Hotdog, Getränke, Nachos, Eis und Popcorn."
+   ]
+  },
+  {
+   "t": "ESC-Museum & Kino",
+   "p": [
+    "In der Douze Points Arena führt hinten links eine leuchtende Tür ins ESC-Museum & Kino. Der Kinosaal hat ansteigende Reihen voller Fans aus aller Welt, Plakate der Gastgeberstädte und Fahnen unter dem Sternenhimmel. Videos vom offiziellen YouTube-Kanal „Eurovision Song Contest“ laufen direkt auf der großen Leinwand – du kannst weiter herumlaufen und dich über „🍿 Platz nehmen“ an jeder Reihe auf einen freien Sessel setzen. Je weiter du weggehst, desto leiser wird der Ton.",
+    "An der Snack-Theke kaufst du Popcorn, Nachos, ein Getränk, einen Hotdog oder Eis – du hältst es dann wirklich in der Hand (andere sehen das auch). „Essen“ nimmt einen Bissen, im Sitzen genießt du von allein. Im Kino stellst du den Snack auf die Ablage an der Armlehne und nimmst ihn später wieder.",
+    "Am Mediathek-Terminal startest du die neuesten Uploads, die Playlist aller Uploads oder suchst frei nach Interpreten, Songs, Ländern und Shows. Oben zeigt ein Balken, was läuft, mit Quelle, Pause, Weiter, Stopp und „auf YouTube öffnen“. Beim ersten Video fragt das Spiel einmal, ob die Videos von YouTube geladen werden dürfen.",
+    "Im Museum hängen alle Ausgaben von 1956 bis 2026 als Tafeln an den Wänden – mit Gastgeberstadt, Siegerland, Interpret und Song. Antippen sucht die Show oder den Siegersong. Dazu gibt es die Länder-Wand (Siege nach Ländern), eine Info-Wand und die Siegerhalle mit dem Kristall-Mikrofon. Im Menü findest du außerdem alle Ausgaben und Länder zum Durchblättern."
+   ]
+  },
+  {
+   "t": "Alles bleibt im Spiel",
+   "p": [
+    "Links zu anderen Seiten öffnen sich in einem Fenster im Spiel, YouTube-Videos laufen im ESC-Kino. Manche Seiten erlauben keine Anzeige in anderen Seiten – dann bleibt das Fenster leer.",
+    "Sitzen, Liegen und Chillen auf Möbeln sind sauber animiert: aufrecht sitzen, zurückgelehnt chillen, im Bett schlafen oder mit den Händen hinter dem Kopf entspannen."
+   ]
+  },
+  {
+   "t": "RicoReWi Kino",
+   "p": [
+    "Im Osten der Stadt (gegenüber der Douze Points Arena, neben der Mall) steht das RicoReWi Kino mit Glasfassade und Programm-Anzeige. Im Foyer gibt es Snack-Theke, Sofas, Plakatwand „Jetzt im Kino“ und Programm-Terminals, dahinter Saal 1 mit großer Leinwand, ansteigenden Reihen und Fans auf vielen Plätzen.",
+    "Am Programm-Terminal wählst du Filme nach Kategorien (Action, Komödie, Horror, Thriller & Krimi, Drama, Sci-Fi & Fantasy, Familie & Kinder, Liebe, Western & Abenteuer, Doku, Trailer) oder suchst frei. Die Filme kommen kostenlos und legal von den YouTube-Kanälen Netzkino, Moviedome, weloadtv, Dzango und KinoCheck und laufen auf der Leinwand im Saal – du kannst dabei herumlaufen, dich setzen und Snacks essen. Mit „▶ Netzkino“ usw. läuft das ganze Programm eines Anbieters am Stück (⏭ für den nächsten Film). Das Programm wächst jede Stunde."
+   ]
+  },
+  {
+   "t": "Karaoke-Bar „Mic Drop“",
+   "p": [
+    "Im Westen der Stadt (hinter der Spielhalle) liegt die Karaoke-Bar „Mic Drop“ mit Bühne, Mikrofon, Leinwand, Diskokugel, Bar, Lounge und Gästen an den Tischen. An der Jukebox suchst du einen Karaoke-Song aus (Sing King, KaraFun über YouTube), dann geht es ans Mikro auf der Bühne: „🎤 Ans Mikro – mitsingen!“. Einmal am Tag gibt ein ganzer Auftritt 15 Funken.",
+    "Das leuchtende Portal führt direkt ins Castingshow-Spiel SHOW ME YOUR VOICE – dort singst du wirklich vor der Jury."
+   ]
+  },
+  {
+   "t": "Visual Radio in den Clubs",
+   "p": [
+    "In jedem Radio-Club läuft an der rechten Wand das Visual Radio des Senders – dasselbe wie auf ricorewi-radio.de mit Cover, Musikvideo und Songtext. Der Ton kommt weiter vom Radio im Spiel."
+   ]
+  },
+  {
+   "t": "Steuerung wie auf der Konsole",
+   "p": [
+    "Auf dem Handy liegen rechts vier Aktionstasten wie auf einem Controller: A (✋ Aktion), B (⤒ Springen), X (💃 Emotes) und Y (💬 Chat). Alle weiteren Funktionen – Radio, Karte, Leben, Räume, Bauen und mehr – findest du über die Menü-Taste ☰ darüber.",
+    "Im Kinosessel (RicoReWi Kino und ESC-Kino) schaust du automatisch auf die ganze Leinwand, egal in welcher Reihe du sitzt. „🎥 Kamera frei drehen“ schaltet zurück auf die normale Ansicht."
+   ]
   }
  ],
  "ratgeber": [
@@ -191,6 +390,69 @@
     "Eine Tür reagiert nicht? Geh näher heran, bis „Aktion“ den Namen der Tür zeigt.",
     "„Keine Verbindung zur Welt“? RicoReWi World braucht Internet – prüfe die Verbindung und tippe auf „Erneut verbinden“."
    ]
+  },
+  {
+   "t": "Stil und Freizeit",
+   "list": [
+    "Sammle erst Funken und kauf dann ein Senderhemd – im Club deines Lieblingssenders fällst du damit auf.",
+    "Tattoos am Arm sieht man nur mit T-Shirt oder Tanktop, nicht mit Hoodie.",
+    "Täglich einmal vom Sprungturm springen bringt 5 Funken.",
+    "Lange Spritztouren mit dem Auto bringen ab und zu Funken.",
+    "Neue Aufgaben: Mall-Styling, 100 m schwimmen, 3 Nachrichten im Raum-Chat."
+   ]
+  },
+  {
+   "t": "Leben und Bauen",
+   "list": [
+    "Erst schlafen, duschen und essen, wenn die Balken gelb werden – rote Balken drücken die Stimmung.",
+    "Ein Sessel neben dem Fernseher: Beim Fernsehen setzt du dich automatisch hin.",
+    "Schön eingerichtete Räume (Deko, bequeme Möbel) machen gute Laune.",
+    "Für eine Beförderung zuerst die geforderten Fähigkeiten trainieren – Spiegel (Charisma), Computer (Schreiben), Gitarre oder Klavier (Musik), Herd (Kochen).",
+    "Beim Bauen erst Wände, dann Türen und Fenster in die Wand, dann Böden und Möbel."
+   ]
+  },
+  {
+   "t": "Beliebt werden",
+   "list": [
+    "Gib deinem Raum einen Namen, der Lust macht (z. B. „Strandparty“, „Rock-Lounge“) – er steht in der Raumliste.",
+    "Lade Freunde gezielt mit 📨 ein; Räume mit Besuchern stehen ganz oben.",
+    "Likes, Freunde, Aufgaben und Fähigkeiten erhöhen deine Stufe im Profil.",
+    "Eine Stereoanlage oder Jukebox im Raum spielt deinen Lieblingssender für alle Besucher."
+   ]
+  },
+  {
+   "t": "Gemeinschaft",
+   "list": [
+    "Party ankündigen und dann Freunde gezielt mit 📨 einladen – so füllt sich der Raum am schnellsten.",
+    "Gruppentänze lohnen sich: je mehr mittanzen, desto mehr Funken am Ende.",
+    "Eine offene Crew wächst schneller; für eine feste Clique „nur auf Anfrage“ wählen.",
+    "Täglich vorbeischauen: Die Bonus-Serie steigt bis Tag 7."
+   ]
+  },
+  {
+   "t": "Haustiere",
+   "list": [
+    "Ball werfen bringt am meisten Spaß und Freundschaft – einmal pro Minute zählt jede Aktion für die Freundschaft.",
+    "Ein Körbchen und ein Napf zu Hause halten dein Tier zufrieden, auch wenn du nicht ständig fütterst.",
+    "Der Papagei ist ideal für Partys: Er sitzt auf deiner Schulter und tanzt mit."
+   ]
+  },
+  {
+   "t": "Stadt-Ereignisse",
+   "list": [
+    "Achte auf das Banner oben: 45 Sekunden vorher steht dort, was gleich am Platz passiert.",
+    "Beim Funkenregen lohnt es sich, im Kreis um den Brunnen zu laufen – die Funken fallen im Umkreis von etwa zehn Schritten.",
+    "Bei der Schatzsuche zeigen goldene Lichtsäulen den Weg; sie sind von weit her zu sehen, nachts besonders gut.",
+    "Beim Flashmob reicht ein Tanz-Emote in der Nähe des Brunnens für 15 Sekunden."
+   ]
+  },
+  {
+   "t": "Song-Contest-Fans",
+   "list": [
+    "Die News aktualisieren sich automatisch etwa alle 20 Minuten. Ein Klick öffnet den ganzen Beitrag beim Blog.",
+    "Unter „📅 Termine“ steht der Countdown bis zur nächsten Show.",
+    "Das tägliche Quiz zählt auch für die Tagesaufgabe „ESC-Quiz“."
+   ]
   }
  ],
  "loesung": [
@@ -234,6 +496,30 @@
     "Im Club von Christmasradio24 steht ein geschmückter Weihnachtsbaum, bei RadioFloh! hängen bunte Luftballons, bei Rapradio24 gibt es eine Graffiti-Wand.",
     "Nachts leuchten am Funkturm rote Warnlichter und über der Stadt funkeln Sterne."
    ]
+  },
+  {
+   "t": "Neue Orte finden",
+   "list": [
+    "Mall: Osten der Stadt, Eingang an der Westseite des Turms (ca. x 66, z 22); auch über die Karte.",
+    "Bus Linie 24: Ostseite (ca. x 40, z −18); fährt ins Freibad und zurück.",
+    "Autos: am Nord-, Ost- und Westrand der Innenstadt."
+   ]
+  },
+  {
+   "t": "Leben: schnell zum Ziel",
+   "list": [
+    "Beförderung Medien: Charisma 2 + Schreiben 2 → Nachrichtensprecher*in; Charisma 4, Schreiben 3, Musik 2 → Moderator*in.",
+    "Beförderung Gastronomie: Kochen 2 + Charisma 1 → Servicekraft; Kochen 3, Charisma 3 → Barista.",
+    "Rezepte: Stufe 1 Nudeln/Pfannkuchen, 3 Linsen-Curry, 5 Lasagne, 7 Festtagsbraten."
+   ]
+  },
+  {
+   "t": "Goldene Schallplatten",
+   "list": [
+    "Die 20 Platten liegen fest verteilt in der ganzen Stadt, auch an Straßenrändern und zwischen den Clubs – nachts glänzen sie, ihr pinkes Etikett leuchtet.",
+    "Lauf die Ringstraße und die Gehwege vor den Clubtüren ab; die meisten liegen auf freien Flächen.",
+    "Belohnung: je Platte 8 Funken, für alle zusammen 100 Funken und die Krone."
+   ]
   }
  ],
  "faq": [
@@ -252,6 +538,38 @@
   {
    "q": "Wo wünsche ich mir einen Song?",
    "a": "Am Wunsch-Terminal in jedem Club oder im Menü: Song suchen, „Wünschen“ – direkt im Spiel, wie auf ricorewi-radio.de."
+  },
+  {
+   "q": "Wird der Raum-Chat gespeichert?",
+   "a": "Nein. Nachrichten gehen nur an die Spieler, die gerade am selben Ort sind, und sind nach einem Neustart weg."
+  },
+  {
+   "q": "Wo ist RicoLife?",
+   "a": "RicoLife ist in RicoReWi World aufgegangen: Bedürfnisse, Fähigkeiten, Berufe, Ereignisse und das Bauen findest du jetzt hier. Alte RicoLife-Spielstände werden nicht übernommen."
+  },
+  {
+   "q": "Können Fremde mir schreiben?",
+   "a": "Ja, aber nur gefiltert: keine Links, Telefonnummern, E-Mail- oder Messenger-Namen und keine Beleidigungen. Wer stört, lässt sich im Profil mit 🚫 blockieren – dann kommt von ihm nichts mehr an, und er ist unsichtbar."
+  },
+  {
+   "q": "Was passiert, wenn ich eine Party ankündige, aber mein Raum privat ist?",
+   "a": "Die Party öffnet deinen Raum automatisch für alle, damit Gäste kommen können. Danach kannst du ihn unter „Mein Raum“ wieder schließen."
+  },
+  {
+   "q": "Warum gibt es keine Figuren aus aktuellen Kinderserien?",
+   "a": "Figuren aus aktuellen Serien sind urheberrechtlich geschützt – auch nachgebaut. Im RadioFloh!-Club stehen deshalb Klassiker, deren Geschichten frei verwendet werden dürfen."
+  },
+  {
+   "q": "Warum schneit es bei mir und bei meinem Freund gleichzeitig?",
+   "a": "Wetter und Stadt-Ereignisse richten sich nach der Uhrzeit und sind für alle Spieler gleich – so erlebt ihr Schnee, Funkenregen und Feuerwerk gemeinsam."
+  },
+  {
+   "q": "Woher kommen die ESC-News in der Arena?",
+   "a": "Der Server sammelt die neuesten Beiträge aus Song-Contest-Fanblogs (z. B. ESC kompakt, Eurovoix, ESCXTRA, wiwibloggs) und ordnet sie nach Vorentscheiden, Shows und Acts. Antippen zeigt den Beitrag direkt im Spiel – mit Quellenangabe."
+  },
+  {
+   "q": "Warum fragt das Kino, ob Videos von YouTube geladen werden dürfen?",
+   "a": "Die Videos kommen direkt vom offiziellen YouTube-Kanal und laufen im erweiterten Datenschutzmodus. Beim Abspielen werden trotzdem Daten wie die IP-Adresse an YouTube/Google übertragen – deshalb fragt das Spiel einmal vorher."
   }
  ]
 }

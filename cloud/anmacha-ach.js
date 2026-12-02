@@ -79,7 +79,7 @@
     action: ['concrete-pulse', 'challenge-show', 'kuechen-chaos', 'brainrot-parkour', 'krawallvoegel', 'huepfstrasse', 'funk-survivor', 'easyclash', 'rico-flap', 'radio-maze', 'pufi-farbwind', 'funkrenner', 'funkparcours', 'kart', 'turbokick', 'riftzone', 'flipper', 'snake', 'showdown', 'fabelkick', 'funkgolf', 'bowling-bahn', 'darts-arena', 'saftblitz', 'tortenschlacht', 'sendemast-sumo', 'wolkenhopser'],
     denken: ['wortspiele', 'fall-akte', 'kraterkommando', 'funkblasen', 'mahjong', 'colorpop-universe', 'radio-match', 'memory', 'wobbel', 'frequenzrad', 'tower-defense', 'wortfunk', 'wortgitter', 'frequenzminen', 'deluxe-2048'],
     quiz: ['quiz', 'stadt-land-plus', 'gesucht', 'hoererwahl', 'preisradar', 'machmichaus', 'zeitsprung', 'zeitsprung-wissen', 'zeitsprung-movie', 'zeitsprung-radio', 'zeitsprung-castingshow', 'zeitsprung-kinderserien', 'zeitsprung-eurovision', 'koffer-dealer', 'funkmaler', 'funkgalgen', 'radio-bingo'],
-    sim: ['ricoville', 'ricolife', 'ricorail', 'mimori', 'markthalle', 'funkhaus', 'klotzfunk', 'bunte-insel', 'anmacha-podcast-tycoon', 'pestwacht', 'sonnenhof'],
+    sim: ['ricoville', 'ricorail', 'mimori', 'markthalle', 'funkhaus', 'klotzfunk', 'bunte-insel', 'anmacha-podcast-tycoon', 'pestwacht', 'sonnenhof'],
     tisch: ['konfetti-party', 'werwolf-nacht', 'funk-billard', 'ricopoly', 'partyverse', 'spielesammlung', 'stapelrausch', 'gold-reels', 'anmacha-undercover', 'spinwelten'],
     musik: ['groove-arena', 'prismrush', 'show-me-your-voice', 'beat-studio', 'klavierlicht']
   };
