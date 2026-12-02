@@ -15,7 +15,7 @@ const store = {get(k) { try { return localStorage.getItem(k); } catch { return n
 // ───────── Einstellungen ─────────
 const SETTINGS_KEY = 'aeru-settings';
 const DEFAULTS = {volume: .8, music: true, quality: 'auto', camSens: 1, touchSens: 1, camAssist: true, flightAssist: false, guide: true, voice: true,
-  reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, textSpeed: 'normal', uiSize: 'normal', perf: false};
+  reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, textSpeed: 'normal', uiSize: 'normal', perf: false, postFx: true};
 const settings = (() => {
   const s = {...DEFAULTS};
   try {
@@ -68,10 +68,89 @@ const lightScale = Number(T.REVISION) < 150 ? 1 : Math.PI;
 const hemi = new T.HemisphereLight(0xeaf2ff, 0x5a5236, .7 * lightScale); scene.add(hemi);
 const sun = new T.DirectionalLight(0xffefd5, 1.05 * lightScale); sun.position.set(-22, 45, 28); sun.castShadow = true;
 Object.assign(sun.shadow.camera, {left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 110}); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias = -.0007; scene.add(sun);
-const sky = new T.Mesh(new T.SphereGeometry(280, 24, 16), new T.ShaderMaterial({side: T.BackSide, uniforms: {top: {value: new T.Color('#397f95')}, bottom: {value: new T.Color('#d5d9bf')}, dim: {value: 0}},
+// Himmel: Verlauf, Sonne mit Hof, Dunst am Horizont und ziehende Schleierwolken (prozedural, ein Draw Call).
+// Rechnet linear und gibt über die Ausgabekodierung aus, damit er mit und ohne Nachbearbeitung gleich aussieht.
+const skyU = {top: {value: new T.Color('#397f95')}, bottom: {value: new T.Color('#d5d9bf')}, dim: {value: 0}, sunDir: {value: new T.Vector3(-.4, .6, .5)}, sunCol: {value: new T.Color('#fff1d6')}, t: {value: 0}, clouds: {value: 1}};
+const sky = new T.Mesh(new T.SphereGeometry(280, 32, 20), new T.ShaderMaterial({side: T.BackSide, depthWrite: false, uniforms: skyU,
   vertexShader: 'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'varying vec3 v;uniform vec3 top;uniform vec3 bottom;uniform float dim;void main(){float h=clamp(normalize(v).y*.9+.3,0.,1.);gl_FragColor=vec4(mix(bottom,top,h)*(1.-dim*.55),1.);' + (Number(T.REVISION) >= 150 ? '\n#include <colorspace_fragment>' : '') + '\n}'}));
+  fragmentShader: `varying vec3 v;uniform vec3 top,bottom,sunCol,sunDir;uniform float dim,t,clouds;
+float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n2(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+void main(){vec3 d=normalize(v);float h=clamp(d.y*.9+.3,0.,1.);vec3 lo=lin(bottom),hi=lin(top),sc=lin(sunCol);
+vec3 c=mix(lo,hi,pow(h,.85));float sd=max(dot(d,normalize(sunDir)),0.);
+c+=sc*(pow(sd,6.)*.18+pow(sd,48.)*.45)+sc*smoothstep(.9975,.9992,sd)*2.2;
+c=mix(c,lo*1.1,pow(1.-abs(d.y),8.)*.45);
+if(d.y>0.&&clouds>0.){vec2 uv=d.xz/(d.y+.22)*1.4+vec2(t*.010,t*.004);float n=fbm(uv);float cl=smoothstep(.5,.82,n)*smoothstep(0.,.22,d.y);
+vec3 cc=mix(lo*1.2+vec3(.05),sc*1.1,.45+.4*pow(sd,4.));c=mix(c,cc,cl*.6*clouds);}
+gl_FragColor=vec4(c*(1.-dim*.55),1.);
+#include <encodings_fragment>
+}`}));
+sky.renderOrder = -10; sky.frustumCulled = false;
 scene.add(sky);
+
+// ───────── Nachbearbeitung (Next-Gen-Look) ─────────
+// Szene in ein Zielbild (mit Kantenglättung), helle Stellen weichgezeichnet als Glanz (Bloom), dann Farbstimmung je Welt,
+// Vignette und feines Rauschen gegen Farbstufen in einem Durchgang. Nur mit echtem WebGL und ab Grafikstufe „Ausgewogen“.
+const post = (() => {
+  if (canvasMode || typeof renderer.setRenderTarget !== 'function' || !renderer.capabilities) return null;
+  try {
+    const gl2 = renderer.capabilities.isWebGL2, half = gl2 && !!renderer.extensions.get('EXT_color_buffer_float');
+    const type = half ? T.HalfFloatType : T.UnsignedByteType;
+    const main = gl2 && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(4, 4, {type}) : new T.WebGLRenderTarget(4, 4, {type});
+    if (main.samples !== undefined) main.samples = 4;
+    const a = new T.WebGLRenderTarget(4, 4, {type, depthBuffer: false}), b = new T.WebGLRenderTarget(4, 4, {type, depthBuffer: false});
+    const cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc = new T.Scene(), quad = new T.Mesh(new T.PlaneGeometry(2, 2)); quad.frustumCulled = false; sc.add(quad);
+    const vs = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', base = {vertexShader: vs, depthTest: false, depthWrite: false};
+    const bright = new T.ShaderMaterial({...base, uniforms: {src: {value: null}, th: {value: .62}},
+      fragmentShader: 'uniform sampler2D src;uniform float th;varying vec2 vUv;void main(){vec3 c=texture2D(src,vUv).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,th+.3,l),1.);}'});
+    const blur = new T.ShaderMaterial({...base, uniforms: {src: {value: null}, dir: {value: new T.Vector2()}},
+      fragmentShader: 'uniform sampler2D src;uniform vec2 dir;varying vec2 vUv;void main(){vec3 c=texture2D(src,vUv).rgb*.227;c+=(texture2D(src,vUv+dir*1.385).rgb+texture2D(src,vUv-dir*1.385).rgb)*.316;c+=(texture2D(src,vUv+dir*3.231).rgb+texture2D(src,vUv-dir*3.231).rgb)*.07;gl_FragColor=vec4(c,1.);}'});
+    const comp = new T.ShaderMaterial({...base, uniforms: {src: {value: null}, glow: {value: null}, strength: {value: .5}, tint: {value: new T.Color(1, 1, 1)}, sat: {value: 1.1}, contrast: {value: 1.04}, vig: {value: .32}, t: {value: 0}, flash: {value: 0}},
+      fragmentShader: `uniform sampler2D src,glow;uniform float strength,sat,contrast,vig,t,flash;uniform vec3 tint;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec3 srgb(vec3 c){c=max(c,0.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+void main(){vec3 c=texture2D(src,vUv).rgb+texture2D(glow,vUv).rgb*strength;
+float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat)*tint;c=srgb(c);c=(c-.5)*contrast+.5;
+vec2 d=vUv-.5;c*=1.-dot(d,d)*vig*1.8;c=mix(c,vec3(1.),flash);c+=(h(vUv*913.+t)-.5)/200.;gl_FragColor=vec4(c,1.);}`});
+    let w = 4, hgt = 4;
+    const pass = (m, target) => { quad.material = m; renderer.setRenderTarget(target); renderer.render(sc, cam); };
+    return {
+      grade: comp.uniforms,
+      resize() { const v = renderer.getDrawingBufferSize(new T.Vector2()); w = Math.max(4, v.x); hgt = Math.max(4, v.y); main.setSize(w, hgt); const q = Math.max(2, Math.round(w / 4)), r = Math.max(2, Math.round(hgt / 4)); a.setSize(q, r); b.setSize(q, r); },
+      render() {
+        if (main.width !== Math.max(4, renderer.getDrawingBufferSize(tmpV2).x)) this.resize();
+        renderer.setRenderTarget(main); renderer.render(scene, camera);
+        bright.uniforms.src.value = main.texture; pass(bright, a);
+        for (const k of [1, 2]) { blur.uniforms.src.value = a.texture; blur.uniforms.dir.value.set(k / a.width, 0); pass(blur, b); blur.uniforms.src.value = b.texture; blur.uniforms.dir.value.set(0, k / a.height); pass(blur, a); }
+        comp.uniforms.src.value = main.texture; comp.uniforms.glow.value = a.texture; comp.uniforms.t.value = time % 100; pass(comp, null);
+      }
+    };
+  } catch (e) { console.warn('AERU: Nachbearbeitung aus', e); return null; }
+})();
+const tmpV2 = new T.Vector2();
+// Schwebende Lichtteilchen (Pollen am Tag, Glühwürmchen in der Nacht): ein Punktwolken-Draw-Call, die Teilchen wandern im
+// Shader mit und umhüllen immer die Kamera – keine Arbeit auf der CPU.
+const motesU = {camPos: {value: new T.Vector3()}, t: {value: 0}, color: {value: new T.Color('#fff3c4')}, size: {value: .14}, scale: {value: 400}, glow: {value: .7}};
+const motes = (() => {
+  const n = 700, p = new Float32Array(n * 3); let seed = 4242; for (let i = 0; i < p.length; i++) { seed = (seed * 1664525 + 1013904223) >>> 0; p[i] = seed / 4294967296; }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
+  const m = new T.Points(g, new T.ShaderMaterial({uniforms: motesU, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+    vertexShader: `uniform vec3 camPos;uniform float t,size,scale;varying float vA;
+void main(){vec3 box=vec3(44.,16.,44.);vec3 p=position*box;p.x+=sin(t*.35+position.y*21.)*1.6;p.z+=cos(t*.27+position.x*17.)*1.6;p.y+=t*.3*(.25+position.z);
+vec3 rel=mod(p-camPos+box*.5,box)-box*.5;vec4 mv=modelViewMatrix*vec4(camPos+rel,1.);
+gl_PointSize=clamp(size*scale/max(-mv.z,.5),1.,24.);gl_Position=projectionMatrix*mv;
+vA=smoothstep(22.,5.,length(rel))*smoothstep(.4,2.5,-mv.z)*(.45+.55*sin(t*2.3+position.x*40.));}`,
+    fragmentShader: 'uniform vec3 color;uniform float glow;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(color*glow,vA*smoothstep(.5,.05,d));}'}));
+  m.frustumCulled = false; m.renderOrder = 5; scene.add(m); return m;
+})();
+const MOTE_STYLE = [['#fff3c4', .55], ['#ffd08a', .7], ['#cfe2ff', .8], ['#e8fff6', .5], ['#e5ccff', .85], ['#ffd9a8', .7], ['#c9a2ff', 1.2]];
+function applyMotes(index) { const [c, g] = MOTE_STYLE[index] || MOTE_STYLE[0]; motesU.color.value.set(c); if (motesU.color.value.convertSRGBToLinear) motesU.color.value.convertSRGBToLinear(); motesU.glow.value = g; motes.geometry.setDrawRange(0, preset === QUALITY.hoch ? 700 : preset === QUALITY.ausgewogen ? 360 : 0); }
+const usePost = () => !!post && preset !== QUALITY.sparsam && settings.postFx;
+// Farbstimmung je Welt: Tönung, Sättigung, Glanzstärke (Nachtgarten und Sternenwarte leuchten stärker).
+const GRADE = [{tint: '#fff6ea', sat: 1.12, glow: .45}, {tint: '#fff0dd', sat: 1.1, glow: .5}, {tint: '#e9f0ff', sat: 1.05, glow: .7}, {tint: '#f2fbff', sat: 1.12, glow: .45}, {tint: '#f4ecff', sat: 1.08, glow: .65}, {tint: '#fff0e2', sat: 1.1, glow: .55}, {tint: '#efe6ff', sat: 1.15, glow: .85}];
+function applyGrade(index) { if (!post) return; const g = GRADE[index] || GRADE[0]; post.grade.tint.value.set(g.tint); post.grade.sat.value = g.sat; post.grade.strength.value = g.glow; }
 function applyQuality() {
   const name = settings.quality === 'auto' ? autoLevel : settings.quality;
   preset = QUALITY[name];
@@ -299,9 +378,19 @@ function placeSceneryModels(index) {
     add(name, new T.Matrix4().compose(tmpP, tmpQ, tmpS).multiply(part.norm));
   });
   for (const [name, list] of groups) for (const pc of sceneryPart(name).pieces) {
-    const inst = new T.InstancedMesh(pc.geometry, pc.material, list.length); inst.castShadow = !name.startsWith('grass') && !name.startsWith('mountain'); inst.receiveShadow = true;
+    const inst = new T.InstancedMesh(pc.geometry, /tree|pine|birch|bush|spooky/i.test(name) ? swayMat(pc.material) : pc.material, list.length); inst.castShadow = !name.startsWith('grass') && !name.startsWith('mountain'); inst.receiveShadow = true;
     list.forEach((m, i) => inst.setMatrixAt(i, tmpM.multiplyMatrices(m, pc.m))); inst.instanceMatrix.needsUpdate = true; inst.frustumCulled = false; world.add(inst);
   }
+}
+// Bäume wiegen im Wind: Ausschlag wächst mit der Höhe über dem Stammfuß (quadratisch), Phase je Baum aus seiner Lage.
+// Eigene Materialkopie, damit Felsen mit derselben Palette still stehen.
+const swayMats = new Map();
+function swayMat(src) {
+  if (swayMats.has(src)) return swayMats.get(src);
+  const m = src.clone();
+  m.onBeforeCompile = sh => { sh.uniforms.uWind = windUniform; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uWind;').replace('#include <project_vertex>',
+    'vec4 mvPosition = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nmvPosition = instanceMatrix * mvPosition; float hgt = max(mvPosition.y - instanceMatrix[3].y, 0.); float ph = instanceMatrix[3].x * .21 + instanceMatrix[3].z * .17;\nmvPosition.x += (sin(uWind * 1.3 + ph) + .4 * sin(uWind * 3.1 + ph * 2.)) * hgt * hgt * .0055; mvPosition.z += cos(uWind * 1.1 + ph) * hgt * hgt * .003;\n#endif\nmvPosition = modelViewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;'); };
+  swayMats.set(src, m); return m;
 }
 // Skelett-Kopie (wie SkeletonUtils.clone): jede Figur bekommt eigene Knochen, damit Bewegungen unabhängig laufen.
 function cloneSkinned(src) {
@@ -622,7 +711,7 @@ function addCrate(x, y, z, jewel = null, steel = false) {
 }
 function breakCrate(c) {
   c.broken = true; c.g.visible = false; c.col.crown = 0; c.col.trunkTop = -100;
-  spark(c.x, c.y + .6, c.z, '#e6c278', 16); spark(c.x, c.y + .6, c.z, '#a8763f', 10); sfx.crate(); rumble(70, .35);
+  spark(c.x, c.y + .6, c.z, '#e6c278', 16); spark(c.x, c.y + .6, c.z, '#a8763f', 10); sfx.crate(); rumble(70, .35); juice(.03, .12);
   spawnFalter(c.x, c.y + 1, c.z);
   if (c.jewel && !c.jewel.got) { c.jewel.hidden = false; c.jewel.y = c.y + 1.4; }
   if (!breakCrate.told) { breakCrate.told = true; toast('Schatzkorb zerbrochen · Fang den Lichtfalter, er heilt ein Herz'); }
@@ -1019,9 +1108,9 @@ function buildLevel(index, titleOnly = false) {
   world = new T.Group(); scene.add(world);
   resetTerrain(0); pathList = []; pathPts = []; sceneryPlan = []; crates = []; clearFalter(); regions = []; jewels = []; jewelBatches = []; dragonStatues = []; thief = null; worldGates = []; chests = []; boostRings = []; gusts = []; updrafts = []; flightRings = []; solids = []; treeColliders = []; gems = []; torches = []; enemies = []; npcs = new Map(); items = []; fallbackTrees = []; clouds = []; checkpoints = []; anchors = []; boss = null; birds = null; pond = null;
   clearEffects(); particlePool.forEach(p => { p.life = 0; p.m.visible = false; });
-  clearInput(); accumulator = 0; save.level = index; resetTerrain(index);
+  clearInput(); accumulator = 0; save.level = index; if (save.__live) save.flags['visit:' + index] = true; resetTerrain(index);
   const cfg = levels[index];
-  sky.material.uniforms.top.value.set(cfg.sky); sky.material.uniforms.bottom.value.set(cfg.fog); sky.material.uniforms.dim.value = 0; scene.fog = new T.Fog(linearColor(cfg.fog), 85, 215);
+  skyU.top.value.set(cfg.sky); skyU.bottom.value.set(cfg.fog); skyU.dim.value = 0; skyU.sunCol.value.set(cfg.light?.sun || '#fff1d6'); skyU.sunDir.value.copy(sun.position).normalize(); skyU.clouds.value = preset === QUALITY.sparsam ? 0 : 1; applyGrade(index); applyMotes(index); scene.fog = new T.Fog(linearColor(cfg.fog), 85, 215);
   sun.color.set(cfg.light.sun); sun.intensity = cfg.light.sunI * lightScale; hemi.intensity = cfg.light.hemi * lightScale;
   island(0, 0, cfg.mainRadius || 27); island(37, 2, 7, 1); island(-36, -5, 6, 2);
   const regionEnemies = buildRegions(index);
@@ -1319,7 +1408,7 @@ function movePlayer(dt) {
     state.stamina = Math.min(maxStamina(), state.stamina + dt * 45);
     if (!wasGround && lake && floor === lake.y && Math.hypot(state.x - lake.x, state.z - lake.z) < lake.r) { spark(state.x, -.1, state.z, '#cfefff', 14); whoosh(.3, .06, 500); if (!movePlayer.swimTold) { movePlayer.swimTold = true; toast('Schwimmen · ans Ufer: einfach hinschwimmen oder springen'); } }
     if (state.stomp) bashLand();
-    else if (!wasGround) { if (fallSpeed < -9) { state.landing = .2; sfx.land(); spark(state.x, state.y + .2, state.z, '#e9e2c8', 8); } else if (fallSpeed < -4) sfx.step(); }
+    else if (!wasGround) { if (fallSpeed < -9) { state.landing = .2; sfx.land(); juice(0, Math.min(.35, -fallSpeed * .015)); spark(state.x, state.y + .2, state.z, '#e9e2c8', 8); } else if (fallSpeed < -4) sfx.step(); }
   } else state.onGround = false;
   if (state.onGround && length > .1) { state.stepDist += Math.hypot(state.vx, state.vz) * dt; if (state.stepDist > 1.7) { state.stepDist = 0; if (state.swim) { spark(state.x, -.1, state.z, '#cfefff', 4); whoosh(.18, .025, 450); } else sfx.step(); } }
   if (starGlow) state.stamina = maxStamina();
@@ -1382,6 +1471,9 @@ function makeEnemy(kind, x, z) {
   const anim = enemyModel(kind, body);
   return {kind, def, g, body, warn, anim, x, z, homeX: x, homeZ: z, hp: def.hp, state: 'patrol', t: 0, cool: 1 + Math.random(), dirX: 0, dirZ: 0, pulse: 0, respawn: 0};
 }
+// Spielgefühl: kurzer Trefferstopp, Kamerawackeln und heller Blitz bei großen Momenten (reduzierte Bewegung dämpft).
+const fx = {shake: 0, stop: 0, flash: 0, fov: 0};
+function juice(stop = 0, shake = 0, flash = 0) { if (settings.reducedMotion) { shake *= .25; flash *= .4; } fx.stop = Math.max(fx.stop, stop); fx.shake = Math.max(fx.shake, shake); fx.flash = Math.max(fx.flash, flash); }
 function hitEnemy(e, fx, fz) {
   if (e.kind === 'schatten' && e.state !== 'recover' && e.state !== 'dash') {
     // Schatten weichen direkten Angriffen aus und sind erst nach ihrem Sprung verwundbar.
@@ -1389,7 +1481,7 @@ function hitEnemy(e, fx, fz) {
     if (!hitEnemy.told) { hitEnemy.told = true; toast('Der Schatten weicht aus · warte, bis er springt'); }
     return;
   }
-  e.hp--; e.pulse = .18; e.x += fx * 2; e.z += fz * 2; spark(e.x, 1, e.z, '#e2d4a9'); sfx.hit();
+  e.hp--; e.pulse = .18; e.x += fx * 2; e.z += fz * 2; spark(e.x, 1, e.z, '#e2d4a9'); sfx.hit(); juice(e.hp <= 0 ? .09 : .05, e.hp <= 0 ? .28 : .14);
   if (e.state === 'windup') { e.state = 'recover'; e.t = .8; e.warn.visible = false; }
   if (e.hp <= 0) { e.state = 'dead'; e.g.visible = false; e.respawn = e.guard ? Infinity : 20; note(550, .22, .03); spawnFalter(e.x, (e.g.position.y || 0) + 1.2, e.z);
     if (e.guard) { e.guard.hidden = false; e.guard.x = e.x; e.guard.z = e.z; e.guard.y = 1.2; sfx.story(); spark(e.x, 1.5, e.z, '#c57bff', 30); rumble(260, .8); toast('Wächter besiegt · Ein lila Edelstein liegt frei'); } quests.emit({type: 'enemy', level: save.level, kind: e.kind}); }
@@ -1459,7 +1551,7 @@ function lightLantern(t) {
 function setLantern(t, lit) { t.lit = lit; t.light.material = mat(lit ? '#a6ffe0' : '#59647b', true); t.halo.visible = lit; }
 function hurt(kx = 0, kz = 0) {
   if (invulnerable > 0 || mode !== 'play') return;
-  state.hp--; invulnerable = 1.3; sfx.hurt(); rumble(220, .7); spark(state.x, state.y + 1, state.z, '#ffb4a2');
+  state.hp--; invulnerable = 1.3; sfx.hurt(); rumble(220, .7); spark(state.x, state.y + 1, state.z, '#ffb4a2'); juice(.07, .4);
   const k = Math.hypot(kx, kz) || 1; state.vx += kx / k * 7; state.vz += kz / k * 7; if (state.onGround) state.vy = 5;
   retrigger($('vignette'), 'hurt');
   if (state.hp <= 0) { state.hp = 0; respawn('Der Wind fängt dich auf. Versuch es noch einmal.'); }
@@ -1495,6 +1587,7 @@ function makeBoss(id) {
   b.done = () => save.flags['boss:' + id] === true;
   b.refresh = () => { g.visible = !b.done(); if (b.done()) { b.active = false; b.state = 'idle'; clearAnchors(); } };
   b.start = () => {
+    if (!b.introDone) { const [bn, bt] = def.name.split(' · '); showCard('BOSS', bn, bt || '', 4); juice(0, .3, .25); }
     b.active = true; b.phase = b.phaseIndex(); b.phaseStart = def.phases[b.phase].from; b.hp = Math.min(b.hp, b.phaseStart); b.state = 'rest'; b.t = 1.6;
     state.checkpoint = {x: 0, y: 3, z: -17.6}; save.checkpoint = {level: save.level, x: 0, y: 3, z: -17.6};
     if (def.phases[b.phase].anchors) spawnAnchors();
@@ -1516,7 +1609,7 @@ function makeBoss(id) {
     b.hit = .5; spark(c3.x, c3.y + 2, c3.z, '#fff0c0', 30); sfx.right(); damage(1);
   };
   function damage(n) {
-    b.hp = Math.max(0, b.hp - n); save.boss[id] = b.hp; persist();
+    b.hp = Math.max(0, b.hp - n); save.boss[id] = b.hp; persist(); juice(.14, .45, b.hp <= 0 ? .6 : .18);
     if (b.hp <= 0) { finish(); return; }
     const p = b.phaseIndex();
     if (p !== b.phase) {
@@ -1679,10 +1772,118 @@ function travel(index, arrive = null) {
   persist(); resetDialogs(); $('pauseMenu').hidden = true; save.checkpoint = arrive ? {level: index, ...arrive} : null; mode = 'play'; clearInput(); buildLevel(index); persist(); quests.refresh(); return true;
 }
 
+
+
+// ───────── Trophäen ─────────
+// Wie auf der Konsole: Freischalten mit Einblendung, Liste im Tagebuch. Gespeichert als Flag „trophy:<id>“ im Spielstand.
+const sideQuests = () => story.quests.filter(q => q.kind === 'side'), sideDone = () => sideQuests().filter(q => quests.status(q.id) === 'done').length;
+const coreCount = () => save.cores.filter(Boolean).length, freedCount = () => (save.dragons || []).reduce((n, l) => n + (Array.isArray(l) ? l.length : 0), 0);
+const visitedCount = () => Object.keys(save.flags).filter(k => k.startsWith('visit:')).length;
+const TROPHIES = [
+  ['funke', 'Erster Funke', 'Den ersten Himmelssplitter gefunden', () => [totalGems(), 1]],
+  ['sammler', 'Splittersammler', '50 Himmelssplitter gesammelt', () => [totalGems(), 50]],
+  ['splitter', 'Splitterkönig', 'Alle Himmelssplitter gesammelt', () => [totalGems(), TOTAL_GEMS]],
+  ['truhe', 'Truhenfinder', 'Die erste Himmelstruhe geöffnet', () => [totalChests(), 1]],
+  ['himmel', 'Himmelsherr', 'Alle Himmelstruhen geöffnet', () => [totalChests(), TOTAL_CHESTS]],
+  ['juwel', 'Edelsteinjäger', 'Alle Edelsteine einer Welt gefunden', () => [jewelTotal() && jewelValue() >= jewelTotal() ? 1 : 0, 1]],
+  ['ring', 'Ringflieger', 'Durch einen Himmelsring geflogen', () => [save.rings.some(r => r.length) ? 1 : 0, 1]],
+  ['drachen', 'Kristallretter', 'Zehn Kristalldrachen befreit', () => [freedCount(), 10]],
+  ['vesper', 'Zugehört', 'Vesper in der Sternenwarte gestellt', () => [save.flags['boss:vesper'] ? 1 : 0, 1]],
+  ['stille', 'Offener Himmel', 'Die Stille befreit', () => [save.flags['boss:stille'] ? 1 : 0, 1]],
+  ['bluete', 'Morgenschein', 'Die Nachtblüte zum Blühen gebracht', () => [save.flags['boss:bluete'] ? 1 : 0, 1]],
+  ['kerne3', 'Kernkraft', 'Drei Leuchtkerne entfacht', () => [coreCount(), 3]],
+  ['kerne', 'Sieben Lichter', 'Alle Leuchtkerne entfacht', () => [coreCount(), LEVEL_COUNT]],
+  ['helfer', 'Hilfsbereit', 'Drei Nebenaufträge erledigt', () => [sideDone(), 3]],
+  ['herz', 'Herz für alle', 'Alle Nebenaufträge erledigt', () => [sideDone(), sideQuests().length]],
+  ['reise', 'Weltenbummler', 'Alle Welten besucht', () => [visitedCount(), LEVEL_COUNT]]
+];
+let trophyQueue = [], trophyUntil = 0, trophyTimer = 0;
+function checkTrophies() {
+  if (!save?.__live) return;
+  for (const [id, name, text, prog] of TROPHIES) { if (save.flags['trophy:' + id]) continue; const [have, need] = prog(); if (have >= need) { save.flags['trophy:' + id] = true; trophyQueue.push([name, text]); persist(); } }
+}
+function showTrophies() {
+  if (trophyUntil && time > trophyUntil) { trophyUntil = 0; $('trophy').hidden = true; }
+  if (trophyUntil || !trophyQueue.length || mode === 'cine') return;
+  const [name, text] = trophyQueue.shift(); setText('trophyName', name); setText('trophyText', text);
+  const el = $('trophy'); el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  trophyUntil = time + 4.2; chord([660, 880, 1320], .5, .03); rumble(120, .3);
+}
+function trophyJournal() {
+  const got = TROPHIES.filter(([id]) => save.flags['trophy:' + id]).length;
+  return `<div class="jChapter"><h3>Trophäen · ${got} / ${TROPHIES.length}</h3><ul class="jTrophies">${TROPHIES.map(([id, name, text, prog]) => { const done = !!save.flags['trophy:' + id], [have, need] = prog(); return `<li class="${done ? 'done' : ''}"><b>${done ? '🏆' : '○'} ${esc(name)}</b>${esc(text)}${!done && need > 1 ? ` · ${Math.min(have, need)}/${need}` : ''}</li>`; }).join('')}</ul></div>`;
+}
+
+// ───────── Kino: Prolog, Kapitelkarten, Bossauftritte, Dialogkamera ─────────
+// Kinosequenzen fahren die Kamera auf festen Bahnen (weich beschleunigt) und zeigen Erzählertext zwischen Kinobalken.
+// Leertaste/Enter/Tippen: nächste Einstellung; Esc oder „Überspringen“: alles überspringen.
+let cine = null, cardUntil = 0;
+const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+function prologueShots() {
+  const sx = state.x, sy = state.y, sz = state.z;
+  return [
+    {label: 'DIE STERNENINSELN', text: 'Über dem Wolkenmeer schweben die Sterneninseln. Ihr Wind trägt sie, seit es Himmel gibt.', from: [-70, 46, 70], to: [40, 40, 78], look: [0, 0, 0], dur: 7},
+    {label: 'DIE LEUCHTKERNE', text: 'Sieben Leuchtkerne nähren diesen Wind – einer für jede Insel. Solange sie leuchten, fliegt jeder Drache frei.', from: [46, 24, -2], to: [18, 15, -40], look: [PORTAL.x, 5, PORTAL.z], dur: 7},
+    {label: 'DIE STILLE', text: 'Doch seit drei Nächten wird der Wind leiser. Laternen erlöschen. Die Alten erstarren zu Kristall. Niemand weiß, warum.', from: [-30, 10, 44], to: [-8, 6, 34], look: [sx, sy + 1, sz], dur: 7.5},
+    {label: 'AERU', text: 'In den Windwiesen schläft ein junger Drache. Er ist klein, er ist mutig – und er hat noch Flügel.', from: [sx + 6, sy + 3.5, sz + 8], to: [sx + 2.2, sy + 1.8, sz + 4.2], look: [sx, sy + .8, sz], dur: 6.5}
+  ];
+}
+function playCine(shots, done) {
+  if (!shots.length) { done?.(); return; }
+  cine = {shots, i: 0, t: 0, done}; mode = 'cine'; clearInput(); document.body.classList.add('cine'); $('cine').hidden = false; showHUD(false); showShot();
+}
+function showShot() { const sh = cine.shots[cine.i]; setText('cineLabel', sh.label || ''); setText('cineText', sh.text); retrigger($('cineText'), 'on'); speakLine({text: sh.text, who: 'erzaehler'}); }
+function nextShot() { if (!cine) return; if (++cine.i >= cine.shots.length) { endCine(); return; } cine.t = 0; note(520, .08, .015); showShot(); }
+function endCine() {
+  if (!cine) return; const c = cine; cine = null; speakLine(null); $('cine').hidden = true; document.body.classList.remove('cine');
+  mode = 'play'; showHUD(true); last = performance.now(); c.done?.();
+}
+function updateCine(dt) {
+  const sh = cine.shots[cine.i]; cine.t += dt; const k = ease(Math.min(1, cine.t / sh.dur));
+  camera.position.set(sh.from[0] + (sh.to[0] - sh.from[0]) * k, sh.from[1] + (sh.to[1] - sh.from[1]) * k, sh.from[2] + (sh.to[2] - sh.from[2]) * k);
+  camera.lookAt(sh.look[0], sh.look[1], sh.look[2]);
+  if (cine.t >= sh.dur + 1.2) nextShot();
+}
+// Karte über dem Spiel (blockiert nichts): Kapitelbeginn, Rückblick beim Fortsetzen, Bossauftritt.
+function showCard(label, title, text, seconds = 4.8) {
+  setText('ccLabel', label); setText('ccTitle', title); setText('ccText', text || ''); cardUntil = time + seconds;
+  const el = $('chapterCard'); el.hidden = false; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+}
+function chapterCards(o) {
+  if (!o || mode !== 'play' || cine) return;
+  const c = o.quest.chapter, key = 'card:' + c; if (save.flags[key]) return;
+  save.flags[key] = true; persist(); sfx.story();
+  showCard('KAPITEL ' + (c + 1), story.chapters[c].title, o.quest.why);
+}
+function recapCard() {
+  let lastDone = -1; story.chapters.forEach((ch, c) => { if (quests.chapterDone(c)) lastDone = c; });
+  if (lastDone < 0) return;
+  for (let c = 0; c <= lastDone; c++) save.flags['card:' + c] = true;
+  showCard('BISHER GESCHAH', story.chapters[lastDone].title, story.chapters[lastDone].summary, 7.5);
+}
+// Dialogkamera: Über die Schulter des Zuhörers auf den Sprecher, mit Kinobalken. Nur wenn die Figur in der Nähe steht.
+let dialogFocus = null;
+const camFocus = new T.Vector3(), camLook = new T.Vector3();
+function dialogCamera(dt) {
+  if (mode !== 'dialog' || !dialogCurrent || settings.reducedMotion) { document.body.classList.toggle('talking', false); return false; }
+  const line = dialogCurrent.lines[dialogIndex]; if (!line) return false;
+  if (line.who !== 'aeru') { const n = npcs.get(line.who); if (n?.present) dialogFocus = n; }
+  const n = dialogFocus; if (!n || !n.present || dist(state, n) > 14 || dist(state, n) < .6) { document.body.classList.toggle('talking', false); return false; }
+  document.body.classList.toggle('talking', true);
+  const aeruTalks = line.who === 'aeru', dx = n.x - state.x, dz = n.z - state.z, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L;
+  const ax = aeruTalks ? n.x : state.x, az = aeruTalks ? n.z : state.z, ay = aeruTalks ? n.y : state.y, sgn = aeruTalks ? -1 : 1;
+  const back = 3.6 + Math.min(4, L * .35); camFocus.set(ax - ux * sgn * back - uz * 2.9, ay + 2.5, az - uz * sgn * back + ux * 2.9);
+  camFocus.y = Math.max(camFocus.y, heightAt(camFocus.x, camFocus.z) + 1, floorAt(camFocus.x, camFocus.z, ay + 3) + 1);
+  const k = .72, tx = aeruTalks ? state.x * k + n.x * (1 - k) : n.x * k + state.x * (1 - k), tz = aeruTalks ? state.z * k + n.z * (1 - k) : n.z * k + state.z * (1 - k), ty = (aeruTalks ? state.y : n.y) + 1.4;
+  camera.position.lerp(camFocus, 1 - Math.exp(-dt * 4)); camLook.set(tx, ty, tz); camera.lookAt(camLook);
+  return true;
+}
+
 // ───────── Kamera ─────────
 function updateCamera(dt) {
   windUniform.value = time;
   tmpVec.set(state.x, state.y, state.z); visualPosition.lerp(tmpVec, 1 - Math.exp(-dt * 24)); player.position.copy(visualPosition);
+  if (dialogCamera(dt)) return;
   // Kamerahilfe: Rückkehr hinter Aeru, wenn der Spieler die Kamera eine Weile nicht bewegt hat.
   if (settings.camAssist && time > camManualUntil && mode === 'play') {
     const input = inputDirection(), moving = Math.hypot(state.vx, state.vz) > 2;
@@ -1711,6 +1912,10 @@ function updateCamera(dt) {
     const ox = camera.position.x - t.x, oy = camera.position.y - t.cy, oz = camera.position.z - t.z, d = Math.hypot(ox, oy, oz), R = t.crown + .4;
     if (d < R && d > 0) camera.position.set(t.x + ox / d * R, t.cy + oy / d * R, t.z + oz / d * R);
   }
+  // Tempo-Gefühl: Blickfeld weitet sich beim Ansturm, im Schwung-Ring und bei schnellem Flug; Wackeln nach Treffern.
+  const baseFov = innerHeight > innerWidth ? 58 : 52, kick = settings.reducedMotion ? 0 : (state.charge > 0 ? 7 : 0) + (state.boost > 0 ? 9 : 0) + (state.flight ? Math.min(5, Math.hypot(state.vx, state.vz) * .35) : 0);
+  fx.fov = approach(fx.fov, kick, 4, dt); if (Math.abs(camera.fov - baseFov - fx.fov) > .02) { camera.fov = baseFov + fx.fov; camera.updateProjectionMatrix(); }
+  if (fx.shake > .002) { camera.position.x += (Math.random() - .5) * fx.shake; camera.position.y += (Math.random() - .5) * fx.shake * .7; camera.position.z += (Math.random() - .5) * fx.shake; fx.shake *= Math.exp(-dt * 9); }
   camera.lookAt(cameraTarget);
 }
 
@@ -1744,6 +1949,7 @@ function objectiveTarget(o) {
   }
   return null;
 }
+let hudSig = '', hudChanged = 0, questSig = '', questChanged = 0;
 function updateHUD() {
   if (!save || !state) return;
   setCount('gems', totalGems()); setCount('cores', save.cores.filter(Boolean).length); setCount('chests', totalChests());
@@ -1752,6 +1958,7 @@ function updateHUD() {
   $('health').setAttribute('aria-label', `Lebensenergie ${state.hp} von ${max}`);
   setText('region', levels[save.level].name);
   const o = quests.mainObjective();
+  chapterCards(o);
   let label, title, detail, why = '';
   if (o) {
     label = `KAPITEL ${o.quest.chapter + 1} · ${story.chapters[o.quest.chapter].title.toUpperCase()}`;
@@ -1763,6 +1970,11 @@ function updateHUD() {
     detail = `${totalGems()} / ${TOTAL_GEMS} Splitter · Nebenaufträge ${story.quests.filter(q => q.kind === 'side' && quests.status(q.id) === 'done').length} / ${story.quests.filter(q => q.kind === 'side').length}`;
   } else { label = 'REISE'; title = 'Unterwegs'; detail = ''; }
   const side = quests.sideObjectives(save.level)[0];
+  // Ruhiges HUD wie auf der Konsole: Zähler blenden sich aus, wenn sich nichts ändert; das Ziel bleibt, Erklärung nur bei Neuem.
+  const sig = totalGems() + ':' + totalChests() + ':' + jewelValue() + ':' + coreCount() + ':' + state.hp;
+  if (sig !== hudSig) { hudSig = sig; hudChanged = time; } if (title !== questSig) { questSig = title; questChanged = time; }
+  $('hud').classList.toggle('idle', mode === 'play' && time - hudChanged > 9 && !boss?.active);
+  $('quest').classList.toggle('quiet', time - questChanged > 12);
   setText('questLabel', label); setText('objective', title); setText('detail', detail); setText('why', why);
   setText('sideObjective', side ? '◇ ' + side.quest.title + ': ' + side.step.text + (side.need ? ` (${side.have}/${side.need})` : '') : '');
   currentTarget = settings.guide ? objectiveTarget(o) : null;
@@ -1812,7 +2024,7 @@ function openDialog(id, lines, done) {
 function nextDialog() {
   dialogCurrent = dialogQueue.shift() || null;
   if (!dialogCurrent) return;
-  clearInput(); dialogIndex = 0; if (mode === 'play') mode = 'dialog';
+  clearInput(); dialogIndex = 0; dialogFocus = null; if (mode === 'play') mode = 'dialog';
   $('dialog').hidden = false; $('prompt').hidden = true; $('skip').hidden = !save.seen[dialogCurrent.id];
   showLine(); if (!TEST) $('next').focus();
 }
@@ -1839,7 +2051,7 @@ function advance() {
 }
 function closeDialog() {
   const d = dialogCurrent; dialogCurrent = null; typing = null; speakLine(null); if (d && story.dialogs[d.id]) save.seen[d.id] = 1;
-  $('dialog').hidden = true; if (mode === 'dialog') mode = 'play';
+  $('dialog').hidden = true; document.body.classList.remove('talking'); if (mode === 'dialog') mode = 'play';
   d?.done?.();
   if (dialogQueue.length) nextDialog();
   else if (endingPending && mode === 'play') { endingPending = false; showEnding(); }
@@ -1852,7 +2064,7 @@ function resetDialogs() { dialogQueue = []; dialogCurrent = null; typing = null;
 // Pausenmenü mit Reiter: Reise · Tagebuch · Einstellungen.
 function pause(tab = 'travelTab') {
   if (mode !== 'play' && mode !== 'dialog') return;
-  pausedFrom = mode; mode = 'pause'; clearInput(); persist();
+  pausedFrom = mode; mode = 'pause'; clearInput(); persist(); hudChanged = questChanged = time;
   $('pauseMenu').hidden = false; $('dialog').hidden = true; showTab(tab);
   for (let i = 0; i < LEVEL_COUNT; i++) { const b = $('travel' + i); b.disabled = !(i === 0 || save.cores[i - 1]); b.textContent = levels[i].name + (save.cores[i] ? ' ✓' : ''); }
   if (!TEST) $('resume').focus();
@@ -1881,13 +2093,14 @@ function renderJournal() {
   });
   const n = totalGems();
   html += `<div class="jChapter"><h3>Sammlung · ${n} / ${TOTAL_GEMS} Splitter</h3><ul class="jUpgrades">${story.upgrades.map(u => `<li class="${n >= u.gems ? 'done' : ''}">${n >= u.gems ? '✓' : '○'} ${u.gems} · ${esc(u.text)}</li>`).join('')}</ul><p class="jSummary">Laternen ${save.lit.flat().length} / 18 · Himmelsringe ${save.rings.flat().length} / 9</p><p class="jSummary">Kristalldrachen ${totalDragons()} / ${LEVEL_COUNT * 4} · Dracheneier ${totalEggs()} / ${LEVEL_COUNT} · Edelsteine dieser Welt ${jewelValue()} / ${jewelTotal()}</p></div>`;
+  html += trophyJournal();
   $('journalBody').innerHTML = html;
 }
 const SETTING_ROWS = [
   ['volume', 'Lautstärke', 'range', 0, 1, .1], ['music', 'Musik', 'toggle'], ['voice', 'Sprachausgabe (Dialoge vorlesen)', 'toggle'], ['quality', 'Grafik', 'cycle', ['auto', 'sparsam', 'ausgewogen', 'hoch']],
   ['camSens', 'Kamera-Empfindlichkeit', 'range', .3, 2.5, .1], ['touchSens', 'Touch-Empfindlichkeit', 'range', .3, 2.5, .1], ['camAssist', 'Kamerahilfe', 'toggle'],
   ['flightAssist', 'Flughilfe (weniger Kraftverbrauch)', 'toggle'], ['guide', 'Zielhinweise und Kompass', 'toggle'], ['textSpeed', 'Text', 'cycle', ['normal', 'sofort']],
-  ['reducedMotion', 'Reduzierte Bewegung', 'toggle'], ['uiSize', 'Bediengröße', 'cycle', ['normal', 'gross']], ['perf', 'Leistungsanzeige', 'toggle']];
+  ['postFx', 'Kino-Grafik (Glanz, Farbstimmung)', 'toggle'], ['reducedMotion', 'Reduzierte Bewegung', 'toggle'], ['uiSize', 'Bediengröße', 'cycle', ['normal', 'gross']], ['perf', 'Leistungsanzeige', 'toggle']];
 const VALUE_LABEL = {auto: 'Automatisch', sparsam: 'Sparsam', ausgewogen: 'Ausgewogen', hoch: 'Hoch', normal: 'Normal', sofort: 'Sofort', gross: 'Groß'};
 function settingLabel(row) { const [k, , type] = row, v = settings[k]; if (type === 'toggle') return v ? 'an' : 'aus'; if (type === 'range') return Math.round(v * 100) + ' %'; if (k === 'quality') return uiCache.get('qualityValue') || VALUE_LABEL[v]; return VALUE_LABEL[v] || v; }
 function renderSettings() {
@@ -1932,7 +2145,8 @@ function start(resume) {
   buildLevel(save.level); mode = 'play'; showHUD(true);
   const begin = () => { quests.refresh(); refreshWorld(); updateHUD(); persist(); };
   if (resume && save.migration?.notes?.length) { const notes = save.migration.notes; save.migration.shown = true; persist(); showNotice(['Dein Spielstand stammt aus einer früheren Version von AERU. Nichts wurde gelöscht; eine Sicherung liegt im Browser.', ...notes], begin); }
-  else begin();
+  else if (!resume && !TEST && !canvasMode) playCine(prologueShots(), begin);
+  else { begin(); if (resume) recapCard(); }
 }
 function toTitle() {
   persist(); resetDialogs(); mode = 'title'; save.__live = false;
@@ -1973,6 +2187,7 @@ addEventListener('keydown', e => {
   if (!menuOpen && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
   if (e.repeat) return;
   if (mode === 'play' && document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  if (mode === 'cine') { e.preventDefault(); if (e.code === 'Escape' || e.code === 'KeyX') endCine(); else if (['Space', 'Enter', 'KeyR'].includes(e.code)) nextShot(); return; }
   if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); if (mode === 'pause') resume(); else pause(); return; }
   if (e.code === 'KeyJ' && (mode === 'play' || mode === 'dialog')) { pause('journalTab'); return; }
   if (mode === 'dialog') { if (e.code === 'KeyR' || e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); advance(); } else if (e.code === 'KeyX' || e.code === 'Backspace') skipDialog(); return; }
@@ -2014,7 +2229,7 @@ for (const [id, fn, hold] of BUTTONS) {
 }
 $('prompt').addEventListener('pointerdown', e => { e.preventDefault(); talk(); });
 $('start').onclick = () => start(false); $('continue').onclick = () => start(true);
-$('next').onclick = e => { e.stopPropagation(); advance(); }; $('skip').onclick = e => { e.stopPropagation(); skipDialog(); };
+$('next').onclick = e => { e.stopPropagation(); advance(); }; $('cine').onclick = () => nextShot(); $('cineSkip').onclick = e => { e.stopPropagation(); endCine(); }; $('skip').onclick = e => { e.stopPropagation(); skipDialog(); };
 $('dialog').addEventListener('click', advance);
 $('pause').onclick = () => pause(); $('journal').onclick = () => pause('journalTab'); $('resume').onclick = resume;
 $('rescue').onclick = () => { resume(); if (mode === 'play') respawn('Zurück am letzten Rastpunkt'); };
@@ -2054,6 +2269,7 @@ function update(dt) {
   $('talk').classList.toggle('ready', !!near);
   if (dirty) { dirty = false; refreshWorld(); updateHUD(); persist(); }
   if (time - lastSave > 15) { persist(); lastSave = time; }
+  trophyTimer -= dt; if (trophyTimer <= 0) { trophyTimer = 1; checkTrophies(); }
 }
 const birdM = new T.Matrix4(), birdE = new T.Euler(), birdS = new T.Vector3(.18, .5, .18);
 let lastPerf = null, hudTimer = 0, perfFrames = 0, perfTime = 0, perfWorst = 0, autoWindow = [], goodWindows = 0;
@@ -2080,7 +2296,9 @@ function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(.1, (now - (last || now)) / 1000); last = now; time += dt;
   readPad(dt);
-  if (mode === 'play') { accumulator += dt; while (accumulator >= TICK && mode === 'play') { update(TICK); accumulator -= TICK; } } else accumulator = 0;
+  const simDt = fx.stop > 0 ? (fx.stop -= dt, dt * .1) : dt;
+  if (mode === 'play') { accumulator += simDt; while (accumulator >= TICK && mode === 'play') { update(TICK); accumulator -= TICK; } } else accumulator = 0;
+  if (post) { post.grade.flash.value = fx.flash; fx.flash = Math.max(0, fx.flash - dt * 2.2); }
   for (const d of updrafts) { const ch = d.g.children; for (let i = 1; i < ch.length; i++) ch[i].position.y = (time * 3 + (i - 1) * d.height / 4) % d.height; }
   if (mode !== 'pause') animateEnemies(dt);
   updateFunkel(dt); updateJewelMeshes();
@@ -2106,13 +2324,17 @@ function animate(now) {
   if (mode === 'play' && state) { hudTimer -= dt; if (hudTimer <= 0) { hudTimer = .25; updateHUD(); } }
   for (const p of particlePool) { if (p.life <= 0) continue; p.life -= dt; if (p.life <= 0) { p.m.visible = false; continue; } p.m.position.addScaledVector(p.v, dt); p.v.y -= dt * 4; p.m.scale.multiplyScalar(.985); }
   if (state && audio && windGain) { const speed = Math.hypot(state.vx, state.vy, state.vz), base = mode === 'play' ? (state.onGround ? .012 : .02 + Math.min(.06, speed * .004)) : 0; windGain.gain.value = approach(windGain.gain.value, base, 4, dt); windFilter.frequency.value = levels[save.level].music.wind + speed * 40; }
-  if (mode === 'title') { const a = .35 + Math.sin(time * .08) * .2; camera.position.set(15 + Math.sin(a) * 14, 9, 25); camera.lookAt(0, 2, 1); player.position.set(8, 1.5 + Math.sin(time * 2) * .2, 10); player.rotation.set(0, -.6, 0); player.scale.setScalar(1); player.userData.wings.forEach((w, i) => w.rotation.z = (i ? 1 : -1) * (.1 + Math.sin(time * 3) * .2)); beam.visible = false; }
+  if (mode === 'cine' && cine) updateCine(dt);
+  else if (mode === 'title') { const a = .35 + Math.sin(time * .08) * .2; camera.position.set(15 + Math.sin(a) * 14, 9, 25); camera.lookAt(0, 2, 1); player.position.set(8, 1.5 + Math.sin(time * 2) * .2, 10); player.rotation.set(0, -.6, 0); player.scale.setScalar(1); player.userData.wings.forEach((w, i) => w.rotation.z = (i ? 1 : -1) * (.1 + Math.sin(time * 3) * .2)); beam.visible = false; }
   else if (state) { updateCamera(dt); if (mode === 'play' || mode === 'dialog') updateCompass(); }
   if (mode === 'play' && audio && audio.state === 'running') music(dt);
   if (typing) { const speed = 55, n = Math.floor((time - typing.t) * speed); if (n >= typing.text.length) { $('speech').textContent = typing.text; typing = null; } else if (n !== typing.n) { typing.n = n; $('speech').textContent = typing.text.slice(0, n); } }
   if (time > toastUntil) $('toast').classList.remove('show');
+  if (state && save) showTrophies();
+  if (cardUntil && time > cardUntil) { cardUntil = 0; $('chapterCard').classList.remove('on'); }
   if ((mode === 'play' || mode === 'dialog') && state) { mapTimer -= dt; if (mapTimer <= 0) { mapTimer = 1 / 15; drawMap(); } const fill = Math.round(state.stamina / maxStamina() * 100) + '%'; if (uiCache.get('flightFill') !== fill) { uiCache.set('flightFill', fill); $('flightFill').style.width = fill; } setText('flightState', state.onGround ? 'FLÜGELKRAFT' : state.flight ? 'IM FLUG' : 'IM SPRUNG'); $('flightHud').classList.toggle('low', state.stamina < 20); $('fly').classList.toggle('active', state.flight); $('fly').setAttribute('aria-pressed', String(state.flight)); }
-  try { renderer.render(scene, camera); } catch (e) { graphicsFailed(e.message); }
+  skyU.t.value = time; sky.position.copy(camera.position); windUniform.value = time; motesU.t.value = time; motesU.camPos.value.copy(camera.position); motesU.scale.value = (renderer.getDrawingBufferSize ? renderer.getDrawingBufferSize(tmpV2).y : 400) * camera.projectionMatrix.elements[5] / 2;
+  try { if (usePost()) post.render(); else renderer.render(scene, camera); } catch (e) { if (usePost()) { settings.postFx = false; console.warn('AERU: Nachbearbeitung abgeschaltet', e); } else graphicsFailed(e.message); }
   measure(dt);
 }
 function music(dt) {
@@ -2206,6 +2428,8 @@ if (TEST) window.aeruTest = {
     layout: {trees: treeColliders.map(t => ({...t})), gems: gems.map(g => ({x: g.x, y: g.y, z: g.z, id: g.id})), torches: torches.map(t => ({x: t.x, y: t.y, z: t.z, id: t.id, lit: t.lit})), rings: flightRings.map(r => ({x: r.x, y: r.y, z: r.z})), updrafts: updrafts.map(u => ({x: u.x, y: u.y, z: u.z, height: u.height})), solids: solids.map(s => ({...s})), checkpoints}, settings: {...settings}, quality: {auto: autoLevel, scale: renderScale}}),
   teleport: (x, y, z, yaw = 0) => { Object.assign(state, {x, y, z, yaw, vy: 0, vx: 0, vz: 0, flight: false, dodge: 0, charge: 0}); },
   strike, talk, jump: jumpPress, flight, dodge, travel, pause, resume, advance, skipDialog, frame: animate, step: update, level: buildLevel, floorAt,
+  trophies: () => TROPHIES.filter(([id]) => save.flags['trophy:' + id]).map(([id]) => id), checkTrophies,
+  playCine: (shots, done) => playCine(shots || prologueShots(), done), nextShot, endCine, cineState: () => cine && {i: cine.i, n: cine.shots.length}, showCard, card: () => ({label: uiCache.get('ccLabel'), title: uiCache.get('ccTitle'), on: cardUntil > time}),
   finishDialog: () => { let guard = 0; while (mode === 'dialog' && guard++ < 500) { typing = null; advance(); } },
   hold: (what, v) => { if (what === 'jump') jumpHeld = v; if (what === 'attack') attackHeld = v; if (what === 'dive') diveHeld = v; },
   lose: () => { state.hp = 1; invulnerable = 0; hurt(); },

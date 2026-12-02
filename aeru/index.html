@@ -38,6 +38,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <canvas id="map" width="160" height="160" aria-label="Minikarte" hidden></canvas>
 <div id="bossHud" hidden><small id="bossName">VESPER</small><div><i id="bossBar"></i></div><span id="bossHint"></span></div>
 <div id="toast" role="status"></div>
+<div id="letterbox" aria-hidden="true"><i></i><i></i></div>
+<div id="chapterCard" hidden aria-live="polite"><small id="ccLabel"></small><strong id="ccTitle"></strong><span id="ccText"></span></div>
+<section id="cine" hidden aria-live="polite"><div class="cineBox"><small id="cineLabel"></small><p id="cineText"></p></div><button id="cineSkip" class="skip">Überspringen ⏭</button></section>
+<div id="trophy" hidden role="status"><i>🏆</i><div><small>TROPHÄE FREIGESCHALTET</small><strong id="trophyName"></strong><span id="trophyText"></span></div></div>
 <div id="worldCard" aria-hidden="true"><small id="worldNo">WELT 1</small><strong id="worldName"></strong><em id="worldTitle"></em></div>
 <div id="padHelp" aria-hidden="true"></div>
 <button id="prompt" hidden><kbd id="promptKey">R</kbd><span id="promptText"></span></button>
@@ -67,11 +71,11 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <section id="dialog" hidden aria-modal="true" role="dialog" aria-labelledby="speaker"><div class="portrait" id="portrait">✧</div><div class="dialogBody"><div class="nameplate"><h2 id="speaker"></h2><small id="role"></small></div><p id="speech" aria-live="polite"></p><button id="skip" class="skip" hidden>Überspringen ⏭</button><button id="next" class="next">Weiter ▾</button></div></section>
 <section id="notice" class="overlay centered" hidden><div class="panel"><small>SPIELSTAND ÜBERNOMMEN</small><h2>Willkommen zurück</h2><div id="noticeText"></div><nav class="pauseButtons"><button id="noticeOk" class="primary">Verstanden</button></nav></div></section>
 <section id="ending" class="overlay centered" hidden><div class="panel">
-  <small>DER LETZTE MORGEN</small><h2>Sechs Kerne. Ein offener Himmel.</h2>
+  <small>DER NACHTGARTEN BLÜHT</small><h2>Sieben Kerne. Ein offener Himmel.</h2>
   <div id="credits" class="credits"><div class="creditsRoll">
-    <p>Aeru hat die Windlaternen geweckt, die Erinnerungen des Bernsteinhains gehört, Vesper zugehört statt ihn nur zu besiegen, die Windwege geknüpft, das Echo der Wahrheit gefunden und den eingesperrten Wind befreit.</p>
-    <p>Der Himmelshafen in den Morgenruinen steht wieder offen – für alle, die sich im Himmel verirren.</p>
-    <h3>Mit</h3><p>Mira · Edda · Pip · Oru · Fenn · Nim · Sela · Ivo · Tavi · Luma · Tessa · Kito · Yara · Elin · Boro · Neri · Juno · Vela<br>und Vesper, Sternenwächter</p>
+    <p>Aeru hat die Windlaternen geweckt, die Erinnerungen des Bernsteinhains gehört, Vesper zugehört statt ihn nur zu besiegen, die Windwege geknüpft, das Echo der Wahrheit gefunden, den eingesperrten Wind befreit und den letzten Samen der Stille zum Blühen gebracht.</p>
+    <p>Der Himmelshafen in den Morgenruinen steht wieder offen – für alle, die sich im Himmel verirren. Und im Nachtgarten blüht jeden Abend Morgenschein.</p>
+    <h3>Mit</h3><p>Mira · Edda · Pip · Oru · Fenn · Nim · Sela · Ivo · Tavi · Luma · Tessa · Kito · Yara · Elin · Boro · Neri · Juno · Vela · Sorel · Mott · Pilla<br>und Vesper, Sternenwächter</p>
     <h3>AERU – Die Sterneninseln</h3><p>Figuren, Welt, Geschichte und Musik wurden für dieses Spiel erstellt.<br>Bäume und Felsen: Wizp (CC0) · Gegner: Quaternius (CC0)<br>Three.js (MIT-Lizenz).</p>
   </div></div>
   <p id="endingStats"></p>

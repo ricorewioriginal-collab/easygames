@@ -170,7 +170,7 @@ function flyTo(h, tx, ty, tz, {maxTicks = 900, land = false} = {}) {
   h = load({storage: {'aeru-save-v1': JSON.stringify(all)}}); h.els.continue.onclick(); h.els.noticeOk.onclick(); h.finish(); s = h.snap();
   assert.equal(s.quests.c6_harbor, 'done'); assert.notEqual(s.quests.c6_finale, 'done'); assert.equal(s.objective.quest, 'c6_finale'); assert.equal(s.save.cores[5], false, 'Horizontkern erst nach dem neuen Finale');
   assert(h.api.travel(2), 'Inselwahl bleibt offen'); h.finish(); assert(h.api.travel(5)); h.finish();
-  const d = createDriver(h); d.fightBoss('stille'); h.tick(2); d.finish(); d.talkTo('neri'); assert.equal(h.snap().mode, 'ending', 'altes Ende führt ins neue Finale');
+  const d = createDriver(h); d.fightBoss('stille'); h.tick(2); d.finish(); d.talkTo('neri'); assert.equal(h.snap().save.cores[5], true, 'altes Ende führt ins neue Finale'); assert.equal(h.snap().objective.quest, 'c7_garden', 'danach geht es in den Nachtgarten');
   ok('Version-2-Spielstand mit alter Erweiterung → neues Finale');
   // Lücken und halbe Rätsel.
   const gap = {version: 2, level: 4, collected: [[], [5], [], [], [9], []], lit: [[0], [0, 2], [], [], [], []], rings: [], cores: [true, false, true, false, true, false], side: [false, true]};

@@ -223,7 +223,7 @@ quests: [
  steps:[
   {text:'Stell dich der Stille am Hafentor', hint:'Phase 1: Wellen überspringen · Phase 2: Anker in den Aufwinden zerstören · Phase 3: Vesper hilft dir', goal:{type:'boss', id:'stille'}, where:'arena', after:'c6_freed'},
   {text:'Sprich mit Neri und Vesper', goal:{type:'talk', npc:'neri'}, dialog:'c6_end'}
- ], reward:{core:5, ending:true}},
+ ], reward:{core:5}},
 {id:'c6_vela', chapter:5, level:5, kind:'side', giver:'vela', when:'step:c6_harbor:1', title:'Die Hafensiegel',
  why:'Vela fehlen die alten Hafensiegel.',
  steps:[
@@ -249,7 +249,7 @@ quests: [
  steps:[
   {text:'Stell dich der Nachtblüte am Gartentor', hint:'Phase 1: Wellen überspringen · Phase 2: Dornenkugeln mit Wind zerstreuen · Phase 3: Wellen und rote Kreise', goal:{type:'boss', id:'bluete'}, where:'arena', after:'c7_bloom_down'},
   {text:'Sprich mit Sorel', goal:{type:'talk', npc:'sorel'}, dialog:'c7_end'}
- ], reward:{core:6}},
+ ], reward:{core:6, ending:true}},
 {id:'c7_mott', chapter:6, level:6, kind:'side', giver:'mott', when:'step:c7_garden:1', title:'Laternen für die Nacht',
  why:'Mott will, dass der Garten leuchtet.',
  steps:[
@@ -434,7 +434,10 @@ c6_end:[['neri','Aeru, Vesper – der Hafen ist offen. Zum ersten Mal seit der L
  ['neri','Dieses Tor bleibt offen. Für jeden, der sich im Himmel verirrt.'],
  ['vesper','Dann bleibe ich als Wächter hier. Nicht als Sammler. Als einer, der aufmacht.'],
  ['aeru','Sechs Kerne. Sechs Inseln. Und ein Hafen für alle.'],
- ['vesper','Danke, Windkind. Du hast mich nicht besiegt. Du hast gewartet, bis ich zuhöre.']],
+ ['vesper','Danke, Windkind. Du hast mich nicht besiegt. Du hast gewartet, bis ich zuhöre.'],
+ ['neri','Wartet. Seht ihr das? Wo die Stille verweht, fallen dunkle Funken vom Himmel – nach Westen, Richtung Nachtgarten.'],
+ ['vesper','Samen. Die Stille hat Samen getragen, die ganze Zeit. Wenn sie Wurzeln schlagen, wird es wieder still.'],
+ ['aeru','Dann fliege ich hinterher. Ein letztes Mal durch das Sternentor.']],
 c6_vela_ask:[['vela','Die beiden Außeninseln tragen die alten Hafensiegel. Ohne sie bleibt eine Seite unserer Chronik leer.'],['vela','Ihre Splitter liegen ganz im Osten und Westen.']],
 c6_vela_thanks:[['vela','Beide Siegel sind zurück. Auf der nächsten Seite der Chronik steht dein Name, Aeru.'],['aeru','Schreib dazu: experimentelle Landungen.']],
 
@@ -459,7 +462,9 @@ c7_bloom_down:[['bluete','… Ich bin … offen? Es ist hell. Ich blühe?'],
 c7_end:[['sorel','Der Garten leuchtet. Kein dunkler Same mehr – nur Blüten, die sich nach dem Himmel richten.'],
  ['pilla','Wir nennen die Blume Morgenschein.'],
  ['sorel','Danke, Aeru. Sieben Inseln, sieben Kerne. Und über jeder Insel gibt es noch kleine Himmelsinseln mit Truhen. Wer sucht, findet.'],
- ['aeru','Dann suche ich weiter. Ich habe noch Flügelkraft übrig.']],
+ ['aeru','Dann suche ich weiter. Ich habe noch Flügelkraft übrig.'],
+ ['vesper','Aeru! Der Hafen, die Warte, die Wiesen – überall weht wieder Wind. Alle warten auf dich, um zu feiern.'],
+ ['aeru','Sieben Kerne. Ein offener Himmel. Dann los – ich fliege voraus!']],
 c7_mott_ask:[['mott','Pst! Ich fange Laternen. Nicht die kaputten – die schlafenden. Im Garten stehen drei und warten auf Wind.']],
 c7_mott_thanks:[['mott','Alle drei leuchten! Jetzt sieht man auch die Motten schon von weitem.'],['aeru','Das macht es leichter, sie zu rammen.']],
 

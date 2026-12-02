@@ -91,36 +91,27 @@ if (require.main === module) {
   const h = load(), d = createDriver(h), {api, els} = h, story = h.context.AERU_STORY;
   assert.equal(h.context.AERU_QUESTS.validate(story).join(' | '), '', 'Storydaten sind vollständig und verweisen nur auf vorhandene Quests, Figuren, Dialoge und Objekte');
   els.start.onclick(); d.finish();
-  // Erwartete Dialogreihenfolge der Hauptgeschichte aus den Storydaten.
-  const expected = [], epilog = [];
-  for (const q of story.quests.filter(q => q.kind === 'main')) for (const s of q.steps) for (const id of [s.dialog, s.after]) if (id) (q.chapter <= 5 ? expected : epilog).push(id);
+  // Erwartete Dialogreihenfolge der Hauptgeschichte aus den Storydaten (alle sieben Kapitel, Abspann nach dem Nachtgarten).
+  const expected = [];
+  for (const q of story.quests.filter(q => q.kind === 'main')) for (const s of q.steps) for (const id of [s.dialog, s.after]) if (id) expected.push(id);
   const chaptersSeen = new Set();
   let guard = 0;
-  while (d.snap().mode !== 'ending' && guard++ < 400) { const o = d.snap().objective; if (o) chaptersSeen.add(story.quests.find(q => q.id === o.quest).chapter); if (process.env.TRACE) console.log(guard, o && o.quest + ":" + o.step, o && o.text, d.snap().mode); d.step(); }
+  while (d.snap().mode !== 'ending' && guard++ < 500) { const o = d.snap().objective; if (o) chaptersSeen.add(story.quests.find(q => q.id === o.quest).chapter); if (process.env.TRACE) console.log(guard, o && o.quest + ":" + o.step, o && o.text, d.snap().mode); d.step(); }
   assert.equal(d.snap().mode, 'ending', 'Abspann erreicht');
-  assert.deepEqual([...chaptersSeen].sort(), [0, 1, 2, 3, 4, 5], 'alle sechs Kapitel der Hauptgeschichte durchlaufen');
-  const mainLog = d.log.filter(id => expected.includes(id));
-  assert.deepEqual(mainLog, expected, 'Storydialoge in der richtigen Reihenfolge, keiner doppelt, keiner fehlt');
+  assert.deepEqual([...chaptersSeen].sort(), [0, 1, 2, 3, 4, 5, 6], 'alle sieben Kapitel durchlaufen');
+  assert.deepEqual(d.log.filter(id => expected.includes(id)), expected, 'Storydialoge in der richtigen Reihenfolge, keiner doppelt, keiner fehlt');
   const s = d.snap();
-  assert(s.save.cores.slice(0, 6).every(Boolean) && !s.save.cores[6], 'sechs Leuchtkerne, der siebte wartet im Nachtgarten');
-  assert(story.quests.filter(q => q.kind === 'main' && q.chapter <= 5).every(q => s.quests[q.id] === 'done'), 'alle Hauptquests der sechs Kapitel abgeschlossen');
-  assert(s.save.flags['boss:vesper'] && s.save.flags['boss:stille'], 'beide Bosse besiegt');
+  assert(s.save.cores.every(Boolean), 'alle sieben Leuchtkerne');
+  assert(story.quests.filter(q => q.kind === 'main').every(q => s.quests[q.id] === 'done'), 'alle Hauptquests abgeschlossen');
+  assert(s.save.flags['boss:vesper'] && s.save.flags['boss:stille'] && s.save.flags['boss:bluete'], 'alle drei Bosse besiegt');
+  assert(s.save.level === 6 && s.enemies.some(x => x.kind === 'motte') && s.enemies.some(x => x.kind === 'wurzel'), 'neue Gegnertypen im Nachtgarten');
   // Freies Weiterspielen nach dem Abspann.
   els.explore.onclick(); assert.equal(d.snap().mode, 'play');
+  d.talkTo('sorel'); assert(d.log.at(-1) === 'react:sorel', 'Sorel reagiert auf das Ende');
   assert(api.travel(0), 'Inselwahl nach dem Ende'); d.finish(); assert.equal(d.snap().save.level, 0);
   d.talkTo('mira'); assert(d.log.at(-1) === 'react:mira', 'Mira reagiert auf das Ende');
   assert(api.travel(5)); d.finish(); assert(d.snap().npcs.some(n => n.id === 'vesper'), 'Vesper wohnt nach dem Ende im Hafen');
-  const stored = JSON.parse(h.stored['aeru-save-v1']); assert(stored.quests.c6_finale.s === 'done');
-  // Epilog: Nachtgarten (siebte Welt) mit neuen Gegnern, Himmelsinsel-Samen und der Nachtblüte.
-  api.travel(5); d.finish(); guard = 0;
-  while (d.snap().objective && guard++ < 200) { const o = d.snap().objective; chaptersSeen.add(story.quests.find(q => q.id === o.quest).chapter); d.step(); }
-  assert(!d.snap().objective, 'Epilog vollständig durchgespielt'); const e = d.snap();
-  assert.deepEqual([...chaptersSeen].sort(), [0, 1, 2, 3, 4, 5, 6], 'alle sieben Kapitel');
-  assert.deepEqual(d.log.filter(id => epilog.includes(id)), epilog, 'Epilogdialoge in der richtigen Reihenfolge');
-  assert(e.save.cores.every(Boolean) && e.save.flags['boss:bluete'], 'sieben Kerne, Nachtblüte besiegt');
-  assert(story.quests.filter(q => q.kind === 'main').every(q => e.quests[q.id] === 'done'), 'alle Hauptquests abgeschlossen');
-  assert(e.save.level === 6 && e.enemies.some(x => x.kind === 'motte') && e.enemies.some(x => x.kind === 'wurzel'), 'neue Gegnertypen im Nachtgarten');
-  d.talkTo('sorel'); assert(d.log.at(-1) === 'react:sorel', 'Sorel reagiert auf das Ende');
-  console.log(`PASS story: 7 Kapitel (6 + Nachtgarten), ${story.quests.filter(q => q.kind === 'main').length} Hauptquests, ${expected.length + epilog.length} Storydialoge in Reihenfolge, beide Bosse, Abspann, freies Weiterspielen, Reaktionen nach dem Ende.`);
+  const stored = JSON.parse(h.stored['aeru-save-v1']); assert(stored.quests.c7_bloom.s === 'done');
+  console.log(`PASS story: 7 Kapitel, ${story.quests.filter(q => q.kind === 'main').length} Hauptquests, ${expected.length} Storydialoge in Reihenfolge, drei Bosse, Abspann nach dem Nachtgarten, freies Weiterspielen, Reaktionen nach dem Ende.`);
 }
 module.exports = {createDriver};
