@@ -263,8 +263,8 @@
   }
 
   // ======================================================== STADT
-  // Stadtteile außerhalb der Innenstadt [x0, z0, x1, z1]: Freibad (Süden), Festplatz (Westen)
-  const DISTRICTS = [[-40, 72, 40, 134], [-150, -32, -86, 36], [-62, -144, 62, -72], [86, -60, 400, 60]];
+  // Stadtteile außerhalb der Innenstadt [x0, z0, x1, z1]: Neo City (Nordwesten), Freibad (Süden), Festplatz (Westen)
+  const DISTRICTS = [[-262, -260, -68, -40], [-40, 72, 40, 134], [-150, -32, -86, 36], [-62, -144, 62, -72], [86, -60, 400, 60]];
   E.DISTRICTS = DISTRICTS;
   /** Fußwege zu den Stadtteilen: Gasse zwischen den Süd-Clubs zum Freibad, Gasse zwischen Spielhalle und Wohnhaus zum Festplatz */
   function paths(a) {
@@ -408,7 +408,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };
@@ -636,7 +636,7 @@
     a.inter.push({ x: x - 1.2, z, r: 2.2, kind: 'bus', label: '🚌 Bus nehmen (Freibad …)' });
   }
 
-  function buildTower2(a, x, z, w, h, mat) { const b = box(w, h, w, mat); b.position.set(x, h / 2, z); fitUV(b, w, h); a.group.add(b); a.colliders.push(rect(x, z, w, w)); }
+  function buildTower2(a, x, z, w, h, mat) { const b = box(w, h, w, mat); b.position.set(x, h / 2, z); fitUV(b, w, h); a.group.add(b); a.colliders.push(Object.assign(rect(x, z, w, w), { h })); }
 
   // Gebäude mit Eingang (face: Richtung der Tür n/s/e/w)
   // Douze Points Arena (Song-Contest-Eventhalle) – außen: dunkle Halle mit Leuchtbändern, LED-Fassade und Fahnen
@@ -705,7 +705,7 @@
 
   function buildPlace(a, o) {
     const G = a.group, b = box(o.w, o.h, o.d, o.mat); b.position.set(o.x, o.h / 2, o.z); fitUV(b, Math.max(o.w, o.d), o.h); G.add(b);
-    a.colliders.push(rect(o.x, o.z, o.w, o.d));
+    a.colliders.push(Object.assign(rect(o.x, o.z, o.w, o.d), { h: o.h }));
     const dir = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[o.face], ry = Math.atan2(dir[0], dir[1]);
     const half = (dir[0] ? o.w : o.d) / 2, fx = o.x + dir[0] * (half + 0.06), fz = o.z + dir[1] * (half + 0.06);
     const entry = new T.Group(); entry.position.set(fx, 0, fz); entry.rotation.y = ry; G.add(entry);

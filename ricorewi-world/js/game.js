@@ -84,7 +84,7 @@
   // ---------------------------------------------------------------- Laden
   function progress(f, txt) { $('loadBar').style.width = Math.round(f * 100) + '%'; $('loadPct').textContent = Math.round(f * 100) + ' %'; if (txt) $('loadTxt').textContent = txt; }
   // Ladebildschirm: wechselnde Tipps, Uhr unten rechts (wie auf der Konsole)
-  const TIPS = ['Tipp: Im Westen der Stadt wartet der Festplatz – im Winter mit Weihnachtsmarkt, im Sommer mit Kirmes und Riesenrad.', 'Tipp: Das Freibad liegt im Süden – einfach durch die Gasse zwischen den Clubs laufen.', 'Tipp: Glühwein, Crêpes und Popcorn hältst du wirklich in der Hand – und kannst sie im Sitzen genießen.', 'Tipp: Auf der Open-Air-Bühne spielen alle paar Minuten neue Live-Acts – das Radio wechselt mit.', 'Tipp: Mit Google angemeldet gehört dein Name nur dir – auf jedem Gerät.', 'Tipp: In jedem Sender-Club läuft das Visual Radio auf der großen Leinwand.', 'Tipp: Im Kino und in der Karaokebar schaust du Filme und Songs direkt im Spiel.'];
+  const TIPS = ['Tipp: Im Nordwesten liegt Neo City – am Skyport stehen fliegende Autos bereit.', 'Tipp: In der Nexus Lounge warten Style-Battle, Stuhltanz und die Raritäten-Börse.', 'Tipp: Die Story „Die letzte Frequenz“ kannst du jederzeit pausieren und frei weiterspielen.', 'Tipp: Im Westen der Stadt wartet der Festplatz – im Winter mit Weihnachtsmarkt, im Sommer mit Kirmes und Riesenrad.', 'Tipp: Das Freibad liegt im Süden – einfach durch die Gasse zwischen den Clubs laufen.', 'Tipp: Glühwein, Crêpes und Popcorn hältst du wirklich in der Hand – und kannst sie im Sitzen genießen.', 'Tipp: Auf der Open-Air-Bühne spielen alle paar Minuten neue Live-Acts – das Radio wechselt mit.', 'Tipp: Mit Google angemeldet gehört dein Name nur dir – auf jedem Gerät.', 'Tipp: In jedem Sender-Club läuft das Visual Radio auf der großen Leinwand.', 'Tipp: Im Kino und in der Karaokebar schaust du Filme und Songs direkt im Spiel.'];
   { let k = 0; const tipT = setInterval(() => { if ($('pTitle').classList.contains('ready')) return clearInterval(tipT); k = (k + 1) % TIPS.length; $('loadTip').textContent = TIPS[k]; }, 4200); }
   const clock = () => { const d = new Date(); $('tClock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
   clock(); setInterval(clock, 15000);
@@ -141,10 +141,10 @@
     progress(0.25, 'Figuren …');
     await E.kit.load();
     progress(0.4, 'Dein Leben wird eingerichtet …');
-    const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r) => collide(a, p, r), today };
+    const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r, y) => collide(a, p, r, y), travel: d => travel(d), today };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) }));
+    RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) }));
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -165,11 +165,13 @@
 
   // ---------------------------------------------------------------- Bereiche betreten
   async function enter(id, at) {
+    if (id === 'neo') return travel(RW.Future.CITY.plaza);
+    if (id === 'nexus') return travel(RW.Future.CITY.nexus);
     if (id === 'pool') return travel(E.poolSpot());   // Freibad ist ein Stadtteil (zu Fuß erreichbar)
     if (id === 'fest') return travel(E.festSpot());
     if (id === 'park') return travel(E.parkSpot());
     if (id === 'beach') return travel(E.beachSpot());
-    if (G.drive) carOut();
+    if (G.drive) carOut(true);
     if (G.busy) return; G.busy = true;
     const fade = $('fade'); fade.classList.add('on');
     await new Promise(r => setTimeout(r, G.area ? 260 : 0));
@@ -310,6 +312,7 @@
         const k = (i * 5) % a.walk.length, p = a.walk[k];
         return add(personLook(i), { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[i % D.NAMES.length], talk: i });
       }));
+      await Promise.all((a.extraWalk || []).map((k, i) => add(personLook(n + 3 + i), { x: a.walk[k][0], z: a.walk[k][1], kind: 'walker', at: k, to: k, name: D.NAMES[(n + i * 3) % D.NAMES.length], talk: n + i })));   // Neo City
       // Grüppchen am Brunnen
       await add(personLook(12), { x: 7.8, z: 13.5, ry: -2.5, kind: 'stand', anim: 'talk', name: 'Ayla', talk: 4 });
       await add(personLook(9), { x: 8.8, z: 12.2, ry: -0.9, kind: 'stand', anim: 'laugh', name: 'Can', talk: 2 });
@@ -358,7 +361,8 @@
 
   // ---------------------------------------------------------------- Eingabe
   const keys = {};
-  const inp = { mx: 0, mz: 0, sprint: false, camX: 0, camY: 0 };
+  G.keys = keys; G.touch = touch;
+  const inp = G.inp = { mx: 0, mz: 0, sprint: false, camX: 0, camY: 0 };
   const joy = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
   const drag = { id: null, x: 0, y: 0 };
   addEventListener('keydown', e => {
@@ -418,7 +422,7 @@
   // Controller (gamepad.js liefert immer das Standard-Layout; Fenster bedient gamepad.js selbst)
   const padPrev = [];
   function readPad(dt) {
-    inp.padX = inp.padZ = 0; inp.padSprint = false;
+    inp.padX = inp.padZ = 0; inp.padSprint = inp.padFire = inp.padUp = inp.padDown = false;
     const list = navigator.getGamepads ? navigator.getGamepads() : [];
     for (const p of list) {
       if (!p || !p.connected) continue;
@@ -427,14 +431,16 @@
       if (!G.panel) {
         inp.padX += ax(0); inp.padZ += ax(1);
         G.cam.yaw -= ax(2) * dt * 2.6; G.cam.pitch = clamp(G.cam.pitch + ax(3) * dt * 1.8, -0.15, 1.15);
-        inp.padSprint = bt(7) || bt(10);
+        // Action-Modus mit Waffe: RT schießt, LB/RB wechselt; im Flugauto: X steigt, LT sinkt
+        const armed = RW.Action.on() && RW.Action.state.drawn !== 'fist', flying = !!(G.drive && G.drive.fly);
+        inp.padFire = armed && bt(7); inp.padUp = flying && bt(2); inp.padDown = flying && bt(6); inp.padSprint = (!armed && bt(7)) || bt(10);
         if (pressed(0)) runCmd(G.cmdSel);   // A: gewählter Befehl
         if (pressed(1)) back();              // B: zurück / Menü
-        if (pressed(2)) { if (G.build) { RW.Build.rotate(); renderCmd(); } else jump(); }              // X: springen (Baumodus: drehen)
+        if (pressed(2)) { if (G.build) { RW.Build.rotate(); renderCmd(); } else if (!flying) jump(); }              // X: springen (Baumodus: drehen)
         if (pressed(3)) { if (G.build) RW.Build.key({ code: 'KeyB' }); else { G.sub = 'emote'; G.cmdSel = 0; renderCmd(); } }   // Y: Emotes (Baumodus: Katalog)
         if (pressed(12)) moveSel(-1); if (pressed(13)) moveSel(1);
         if (pressed(9)) openPanel('pMenu'); if (pressed(8)) openMap();
-        if (pressed(4)) G.cam.yaw += 0.6; if (pressed(5)) G.cam.yaw -= 0.6;
+        if (armed) { if (pressed(4)) RW.Action.pick(-1); if (pressed(5)) RW.Action.pick(1); } else { if (pressed(4)) G.cam.yaw += 0.6; if (pressed(5)) G.cam.yaw -= 0.6; }
       } else if (G.panel === 'pTitle' && pressed(0) && document.activeElement === document.body) $('btnPlay').click();
       for (let i = 0; i < 17; i++) padPrev[i] = bt(i);
       break;
@@ -445,22 +451,26 @@
   function nearest() {
     if (!G.area || !G.player) return null;
     const p = G.player.pos; let best = null, bd = 1e9;
-    if (G.drive) return { kind: 'exitcar', label: '🚶 Aussteigen' };
+    if (RW.Action.frozen) return null;
+    if (G.drive) return G.drive.air ? null : { kind: 'exitcar', label: '🚶 Aussteigen' };
+    { const m = RW.Story.near(p); if (m) return m; }
     if (G.build) return null;
-    for (const car of G.area.cars || []) { const d = Math.hypot(car.pos.x - p.x, car.pos.z - p.z); if (d < 3 && d < bd) { bd = d; best = { kind: 'car', car, label: '🚗 Einsteigen und losfahren' }; } }
+    for (const car of G.area.cars || []) { if (car.pos.y > 1.5 || car.gone > 0 || car.burn > 0) continue; const d = Math.hypot(car.pos.x - p.x, car.pos.z - p.z); if (d < 3 && d < bd) { bd = d; best = { kind: 'car', car, label: car.fly ? '🛸 ' + car.spec.name + ' fliegen' : '🚗 Einsteigen und losfahren' }; } }
+    { const tr = RW.Action.nearTraffic(p); if (tr && tr.d < bd) { bd = tr.d; best = { kind: 'jack', c: tr.c, label: '🚨 Auto kapern' }; } }
     for (const it of G.area.inter) { const d = Math.hypot(it.x - p.x, it.z - p.z); if (d < it.r && d < bd) { bd = d; best = it; } }
-    for (const n of G.area.npcs) { if (n.kind === 'dancer' && G.area.id.startsWith('club:') && false) continue; const d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z); if (d < 1.9 && d < bd) { bd = d; best = { kind: 'npc', npc: n, label: 'Mit ' + n.name + ' reden' }; } }
+    for (const n of G.area.npcs) { if (n.down || n.flee > 0 || ['cop', 'gang', 'target', 'vega', 'bot'].includes(n.kind)) continue; if (n.kind === 'dancer' && G.area.id.startsWith('club:') && false) continue; const d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z); if (d < 1.9 && d < bd) { bd = d; best = { kind: 'npc', npc: n, label: 'Mit ' + n.name + ' reden' }; } }
     for (const r of ON.list()) { if (!r.fig || ON.muted.has(r.id)) continue; const d = Math.hypot(r.pos.x - p.x, r.pos.z - p.z); if (d < 2.2 && d < bd) { bd = d; best = { kind: 'player', r, label: 'Mit ' + r.name + ' …' }; } }
     const lf = RW.Life.near(p, bd); if (lf) best = lf.best;
     return best;
   }
   function cmdList() {
     if (G.build) return RW.Build.cmds();
-    if (G.sub === 'emote') return D.EMOTES.filter(e => (e.free || owns(e.shop)) && (!e.real || G.player.fig.people)).map(e => ({ icon: e.icon, label: e.name, run: () => emote(e.id) })).concat(touch ? [{ icon: '🗨️', label: 'Sagen …', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } }] : [], [{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 1; renderCmd(); } }]);
+    if (G.sub === 'emote') return D.EMOTES.filter(e => (e.free || owns(e.shop)) && (!e.real || G.player.fig.people)).map(e => ({ icon: e.icon, label: e.name, run: () => emote(e.id) })).concat(touch ? [{ icon: '🗨️', label: 'Sagen …', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } }] : [], [{ icon: '🤳', label: 'Posen …', run: () => { G.sub = null; RW.Szene.poses(); } }, { icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 1; renderCmd(); } }]);
     if (G.sub === 'say') return D.PHRASES.map((t, i) => ({ icon: '🗨️', label: t, run: () => say(i) })).concat([{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 3; renderCmd(); } }]);
     const n = G.near;
     return [
       { icon: '✋', label: n ? n.label : 'Aktion', dis: !n, run: act, act: true },
+      ...RW.Action.cmds(), ...RW.Story.cmds(),
       ...RW.Snacks.cmds(),
       { icon: '💃', label: 'Emotes', run: () => { G.sub = 'emote'; G.cmdSel = 0; renderCmd(); } },
       { icon: '💬', label: 'Chat', run: () => roomChat(true) },
@@ -489,6 +499,7 @@
   // ---------------------------------------------------------------- Aktionen
   function act2(it) { const was = G.near; G.near = it; act(); G.near = was; }
   function act() {
+    if (RW.Story.press()) return;
     if (G.build) return RW.Build.apply();
     const it = G.near;
     if (!it && G.player.hold && !G.busy && RW.Snacks.KINDS[G.player.hold]) return RW.Snacks.eat();   // A-Taste: Gekauftes essen/trinken
@@ -514,6 +525,7 @@
     if (it.kind === 'tattoo') return openTattoo();
     if (it.kind === 'bus') return openBus();
     if (it.kind === 'petshop') return RW.PetLife.openShop();
+    if (RW.Story.act(it) || RW.Action.act(it) || RW.Future.act(it) || RW.Szene.act(it)) return;
     if (RW.LiveCity.act(it)) return;
     if (RW.Esc.act(it)) return;
     if (RW.EscMuseum.act(it)) return;
@@ -557,7 +569,7 @@
   }
   function openBus() {
     const here = G.area.id;
-    $('busList').innerHTML = [['city', '🏙️ RicoReWi City (Platz)'], ['pool', '🏖️ Freibad (Süden)'], ['fest', '🎡 Festplatz (Westen)'], ['park', '🌳 Stadtpark (Norden)'], ['beach', '🏝️ Strand (Osten)']].filter(x => x[0] !== here).map(x => `<button type="button" data-bus="${x[0]}">${x[1]}</button>`).join('') + '<p class="hint">Freibad und Festplatz erreichst du auch zu Fuß – folge den Wegweisern.</p>';
+    $('busList').innerHTML = [['city', '🏙️ RicoReWi City (Platz)'], ['pool', '🏖️ Freibad (Süden)'], ['fest', '🎡 Festplatz (Westen)'], ['park', '🌳 Stadtpark (Norden)'], ['beach', '🏝️ Strand (Osten)'], ['neo', '🌃 Neo City (Nordwesten)'], ['nexus', '💜 Nexus Lounge']].filter(x => x[0] !== here).map(x => `<button type="button" data-bus="${x[0]}">${x[1]}</button>`).join('') + '<p class="hint">Freibad und Festplatz erreichst du auch zu Fuß – folge den Wegweisern.</p>';
     openPanel('pBus');
   }
   async function restyle(change, price, what) {
@@ -595,11 +607,16 @@
   function carIn(car) {
     const p = G.player; G.drive = car; car.v = 0; car.ry = car.m.rotation.y;
     p.fig.root.visible = false; p.pos.set(car.pos.x, 0, car.pos.z); p.ry = car.ry; p.y = 0; p.vy = 0;
-    G.cam.dist = Math.max(G.cam.dist, 7.5); sfx(160); toast('🚗 Los geht’s! Stick/WASD lenkt, Shift = Gas geben, E = aussteigen');
+    G.cam.dist = Math.max(G.cam.dist, 7.5); sfx(160); if (car.fly) { car.vy = 0; toast(touch ? '🛸 Stick lenkt, ▲ steigt, ▼ sinkt – zum Aussteigen landen' : '🛸 WASD lenkt, Leertaste steigt, C sinkt, Shift = Schub – zum Aussteigen landen', 4600); }
+    else toast('🚗 Los geht’s! Stick/WASD lenkt, Shift = Gas geben, E = aussteigen');
     G.drivenT = 0; renderCmd();
   }
-  function carOut() {
-    const p = G.player, car = G.drive; if (!car) return;
+  G.carIn = car => carIn(car); G.carPush = (a, q, r) => carPush(a, q, r); G.carOut = f => carOut(f);
+  /** aussteigen; force: auch in der Luft (Explosion, Schnellreise) – die Figur steht dann unten, das Auto sinkt */
+  function carOut(force) {
+    const p = G.player, car = G.drive; if (!car || car.air && !force) return;
+    if (!car.air && car.fly && car.pos.y > 1.5 && !force) return toast('🛸 Hier oben ist kein Ausgang – lande auf der Straße');
+    car.air = false; if (car.fly) car.m.rotation.x = car.m.rotation.z = 0; p.y = 0;
     G.drive = null; car.v = 0;
     const sx = Math.cos(car.ry), sz = -Math.sin(car.ry);   // Fahrerseite (links)
     p.pos.set(car.pos.x + sx * 1.9, 0, car.pos.z + sz * 1.9); collide(G.area, p.pos, 0.35);
@@ -607,6 +624,7 @@
   }
   function driveCar(dt, mx, mz, mag) {
     const p = G.player, a = G.area, car = G.drive, boost = keys.ShiftLeft || keys.ShiftRight || inp.padSprint;
+    if (car.fly) { RW.Future.fly(dt, mx, mz, mag, boost); return nearUpdate(); }
     let target = 0;
     if (mag > 0.08) {
       const yaw = G.cam.yaw, fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
@@ -619,8 +637,9 @@
     const ox = car.pos.x, oz = car.pos.z;
     car.pos.x += Math.sin(car.ry) * car.v * dt; car.pos.z += Math.cos(car.ry) * car.v * dt;
     const before = car.pos.clone(); collide(a, car.pos, 1.3); const hit = carPush(a, car.pos, 1.0) || before.distanceTo(car.pos) > 0.01;
-    for (const n of a.npcs) if (Math.hypot(n.pos.x - car.pos.x, n.pos.z - car.pos.z) < 2.2) { car.pos.x = ox; car.pos.z = oz; car.v *= 0.2; if (!n.honkT || G.t > n.honkT) { n.honkT = G.t + 4; bubble(n, 'Hey, pass auf! 😱', 2.5); sfx(400); } break; }
-    if (hit && Math.abs(car.v) > 6) { sfx(90); bubble(p, '💥 Rums!', 1.2); }
+    RW.Action.carHits(car, ox, oz);
+    if (hit && Math.abs(car.v) > 6) { bubble(p, '💥 Rums!', 1.2); RW.Action.crash(car, Math.abs(car.v)); }
+    if (G.drive !== car) return;
     if (hit) car.v *= 0.4;
     car.m.position.copy(car.pos); car.m.rotation.y = car.ry;
     car.m.rotation.z = clamp(-(car.v * 0.004) * Math.sign(mx || 0), -0.04, 0.04);
@@ -637,6 +656,7 @@
     G.talk = { n: { name: r.name, fig: r.fig, pos: r.pos, ry: r.ry, kind: 'player' }, i: 0, lines: [{ t: (fr ? '⭐ Dein Freund ' : '') + r.name + ' ist hier. Was möchtest du machen?', btns: [
       ...Object.entries(SOCIAL).filter(([k]) => k !== 'dance').map(([k, v]) => ({ label: v.icon + ' ' + { heart: 'Herz schenken', five: 'Abklatschen', toast: 'Anstoßen' }[k], primary: k === 'heart', run: () => socialDo(k, r) })),
       { label: '💃 Zum Tanz auffordern', run: () => { closeTalk(); RW.Community.danceMenu(r); } },
+      { label: '💎 Rarität verschenken', run: () => { closeTalk(); RW.Szene.giftRare(r); } },
       { label: '👤 Profil, Nachricht, Geschenk', run: () => { closeTalk(); RW.Social.openProfile(r.id, r.name); } },
       { label: '🔇 Ausblenden', run: () => { ON.muted.add(r.id); closeTalk(); } }] }] };
     showTalk();
@@ -677,7 +697,7 @@
     $('fade').classList.add('on'); $('fadeTxt').textContent = g.title + ' startet …';
     setTimeout(() => { location.href = gameUrl(g); }, 350);
   }
-  function jump() { const p = G.player, gy = p && G.area && G.area.groundAt ? G.area.groundAt(p.pos.x, p.pos.z) : 0; if (p && p.y <= gy + 0.001 && !G.busy && !p.swimming) { p.vy = 5.2; p.fig.play('jumpStart', { once: true, fade: 0.08 }); p.jumping = true; stopEmote(true); } }
+  function jump() { if (G.drive || RW.Action.frozen) return; const p = G.player, gy = p && G.area && G.area.groundAt ? G.area.groundAt(p.pos.x, p.pos.z) : 0; if (p && p.y <= gy + 0.001 && !G.busy && !p.swimming) { p.vy = 5.2; p.fig.play('jumpStart', { once: true, fade: 0.08 }); p.jumping = true; stopEmote(true); } }
   function emote(id) {
     const e = D.EMOTES.find(x => x.id === id); if (!e) return;
     const p = G.player; p.emote = e; p.emoteT = e.loop ? 1e9 : 2.2; p.fig.play(e.anim, { once: !e.loop, restart: true, fade: 0.15 });
@@ -1039,27 +1059,28 @@
 
   // ---------------------------------------------------------------- Karte (Schnellreise)
   function openMap() {
-    const c = $('mapCv'), g = c.getContext('2d'), a = G.areas.city, W = c.width, H = c.height, sx = W / 180, sz = H / 140;
-    const P = (x, z) => [(x + 90) * sx, (z + 70) * sz];
+    const c = $('mapCv'), g = c.getContext('2d'), a = G.areas.city, W = c.width, H = c.height, sx = W / 490, sz = H / 400;   // ganze Welt: x −260…230, z −256…144
+    const P = (x, z) => [(x + 260) * sx, (z + 256) * sz], box = (x0, z0, x1, z1, c) => { const [u, v] = P(x0, z0); g.fillStyle = c; g.fillRect(u, v, (x1 - x0) * sx, (z1 - z0) * sz); };
     g.fillStyle = '#1d3a24'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#4a4d58'; const [px, pz] = P(-90, -75); g.fillRect(px, pz, W, H);
+    box(-90, -75, 90, 75, '#4a4d58'); box(88, -52, 150, 52, '#c9b27a'); box(150, -60, 230, 60, '#2f7fa0'); box(-104, -100, -68, -39, '#4a4d58'); box(-252, -248, -88, -96, '#28304a'); for (const r of a.roads || []) box(r[0], r[1], r[2], r[3], '#5a6684');
     g.fillStyle = '#2a2c34'; for (const z of [-34, 34]) { const [x0, y0] = P(-90, z - 5); g.fillRect(x0, y0, W, 10 * sz); } for (const x of [-34, 34]) { const [x0, y0] = P(x - 5, -29); g.fillRect(x0, y0, 10 * sx, 58 * sz); }
     g.fillStyle = '#d8d2c4'; let [fx, fz] = P(0, 6); g.beginPath(); g.arc(fx, fz, 16 * sx, 0, 7); g.fill(); g.fillStyle = '#3aa0c8'; g.beginPath(); g.arc(fx, fz, 5.5 * sx, 0, 7); g.fill();
     for (const cl of a.colliders) { if (cl.x1 - cl.x0 < 5) continue; const [x0, y0] = P(cl.x0, cl.z0); g.fillStyle = '#6b6f80'; g.fillRect(x0, y0, (cl.x1 - cl.x0) * sx, (cl.z1 - cl.z0) * sz); }
     const doors = a.inter.filter(i => i.kind === 'door');
-    for (const d of doors) { const [x, y] = P(d.x, d.z); g.fillStyle = d.color || '#fff'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); }
+    for (const d of doors) { const [x, y] = P(d.x, d.z); g.fillStyle = d.color || '#fff'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
+    { g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 ' + Math.round(W / 34) + 'px sans-serif'; for (const [x, z, t] of [[-170, -170, '🌐'], [-198, -200, '🛸'], [-135, -200, '🗼'], [-135, -138, '💜'], [-98, -55, '🚓'], [-98, -78, '🏥'], [-72, -72, '🎨'], [0, -108, '🌳'], [0, 103, '🏖️'], [-118, 2, '🎡'], [118, 0, '🏝️']].concat(RW.Action.on() ? [[a.gunSpot[0], a.gunSpot[1], '🔫']] : [])) { const [u, v] = P(x, z); g.fillText(t, u, v); } const m = RW.Story.marker(); if (m) { const [u, v] = P(m.x, m.z); g.fillStyle = '#ffd45a'; g.strokeStyle = '#000'; g.lineWidth = 2; g.beginPath(); g.arc(u, v, 8, 0, 7); g.fill(); g.stroke(); } }
     { const [bx, by] = P(40.6, -18); g.fillStyle = '#ffd45a'; g.fillRect(bx - 5, by - 5, 10, 10); }
     const [tx, ty] = P(0, -16); g.fillStyle = '#ff2222'; g.beginPath(); g.arc(tx, ty, 6, 0, 7); g.fill();
     if (G.area && G.area.id === 'city') { const [mx, my] = P(G.player.pos.x, G.player.pos.z); g.fillStyle = '#fff'; g.strokeStyle = '#ff3d8b'; g.lineWidth = 3; g.beginPath(); g.arc(mx, my, 8, 0, 7); g.fill(); g.stroke(); }
     const dests = [{ n: '⛲ Platz & Brunnen', x: 0, z: 20, ry: Math.PI }, { n: '📡 Funkturm', x: 0, z: -9, ry: Math.PI }].concat(
       doors.map(d => ({ n: (d.to === 'club' ? '🎧 ' + D.station(d.station).name : d.to === 'musicstudio' ? '🎵 RicoReWi Music & Media Studio' : d.to === 'studio' ? '🎙️ AnMaCha City – Studio' : d.to === 'arcade' ? '🕹️ Spielhalle' : d.to === 'mall' ? '🛍️ RicoReWi Mall (Merch, Friseur, Tattoo)' : d.to === 'esc' ? '🎤 Douze Points Arena (Song Contest)' : d.to === 'kino' ? '🎬 RicoReWi Kino (Filme)' : d.to === 'karaoke' ? '🎙️ Karaoke-Bar „Mic Drop“' : '🏠 Mein Zuhause'), x: d.x, z: d.z, door: d })),
-      [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }, { n: '🏖️ Freibad (Süden)', x: 0, z: 70, ry: 0 }, { n: '🎡 Festplatz – Weihnachtsmarkt/Kirmes (Westen)', x: -84, z: 1.5, ry: -Math.PI / 2 }, { n: '🌳 Stadtpark – See, Spielplatz, Fußball (Norden)', x: 11, z: -66, ry: Math.PI }, { n: '🏝️ Strand – Beach Bar, Volleyball, Meer (Osten)', x: 92, z: 0, ry: Math.PI / 2 }, { n: '🚌 Bushaltestelle', x: 38.6, z: -18, ry: -Math.PI / 2 }]);
+      [{ n: '📰 Kiosk (Magazin)', x: -10.2, z: 20.2, ry: 0.6 }, { n: '🏖️ Freibad (Süden)', x: 0, z: 70, ry: 0 }, { n: '🎡 Festplatz – Weihnachtsmarkt/Kirmes (Westen)', x: -84, z: 1.5, ry: -Math.PI / 2 }, { n: '🌃 Neo City – Holo-Globus & Skyline (Nordwesten)', x: RW.Future.CITY.plaza.x, z: RW.Future.CITY.plaza.z, ry: Math.PI }, { n: '🛸 Skyport – fliegende Autos (Neo City)', x: RW.Future.CITY.skyport.x, z: RW.Future.CITY.skyport.z, ry: -Math.PI / 2 }, { n: '💜 Nexus Lounge – Tanzen, Style-Battle, Stuhltanz, Raritäten', x: RW.Future.CITY.nexus.x, z: RW.Future.CITY.nexus.z, ry: Math.PI }, ...(RW.Action.on() ? [{ n: '🔫 Eisen-Ede – Ausrüstung', x: a.gunSpot[0], z: a.gunSpot[1] + 3.4, ry: Math.PI }] : []), { n: '🌳 Stadtpark – See, Spielplatz, Fußball (Norden)', x: 11, z: -66, ry: Math.PI }, { n: '🏝️ Strand – Beach Bar, Volleyball, Meer (Osten)', x: 92, z: 0, ry: Math.PI / 2 }, { n: '🚌 Bushaltestelle', x: 38.6, z: -18, ry: -Math.PI / 2 }]);
     $('mapList').innerHTML = dests.map((d, i) => `<button type="button" data-i="${i}">${esc(d.n)}</button>`).join('');
     $('mapList').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = dests[+b.dataset.i]; openPanel(null); travel(d); };
     openPanel('pMap');
   }
   async function travel(d) {
-    if (G.drive) carOut();
+    if (G.drive) carOut(true);
     const ry = d.door ? Math.atan2(d.door.x - doorFace(d.door).x, d.door.z - doorFace(d.door).z) + Math.PI : d.ry;
     if (!G.area || G.area.id !== 'city') await enter('city', { x: d.x, z: d.z, ry });
     else { G.player.pos.set(d.x, 0, d.z); G.player.ry = ry; G.cam.yaw = ry + Math.PI; }
@@ -1131,14 +1152,16 @@
   async function gotoArea(id) {
     openPanel(null);
     if (id === 'city') return travel({ x: 0, z: 20, ry: Math.PI });
-    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'fest', 'park', 'beach', 'home', 'esc', 'escmuseum', 'kino', 'karaoke', 'musicstudio'].includes(id)) return enter(id);
+    if (id.startsWith('club:') || id.startsWith('room:') || ['studio', 'arcade', 'mall', 'pool', 'fest', 'park', 'beach', 'home', 'esc', 'escmuseum', 'kino', 'karaoke', 'musicstudio', 'neo', 'nexus'].includes(id)) return enter(id);
   }
 
   // ---------------------------------------------------------------- Bewegung und Kamera
   const tmp = new T.Vector3();
-  function collide(a, p, r) {
+  /** y = Flughöhe: Gebäude, über denen man fliegt, halten nicht auf */
+  function collide(a, p, r, y) {
     const b = a.bounds; p.x = clamp(p.x, b.x0, b.x1); p.z = clamp(p.z, b.z0, b.z1);
     for (const c of a.colliders) {
+      if (y && c.h != null && y > c.h) continue;
       if (p.x > c.x0 - r && p.x < c.x1 + r && p.z > c.z0 - r && p.z < c.z1 + r) {
         const dl = p.x - (c.x0 - r), dr = c.x1 + r - p.x, du = p.z - (c.z0 - r), dd = c.z1 + r - p.z, m = Math.min(dl, dr, du, dd);
         if (m === dl) p.x = c.x0 - r; else if (m === dr) p.x = c.x1 + r; else if (m === du) p.z = c.z0 - r; else p.z = c.z1 + r;
@@ -1154,6 +1177,7 @@
     }
     const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
     if (G.build) { RW.Build.update(dt, mx, mz, Math.min(1, l)); nearUpdate(); return; }
+    if (RW.Action.frozen) { p.fig.play('idle'); p.fig.root.position.set(p.pos.x, p.y, p.pos.z); p.fig.update(dt); RW.Action.pose(p); G.near = null; return; }
     if (G.drive) return driveCar(dt, mx, mz, Math.min(1, l));
     if (G.act) { if (l > 0.35 && !G.act.shift) RW.Life.stop(); else { mx = mz = 0; } }
     const mag = Math.min(1, l), sprint = keys.ShiftLeft || keys.ShiftRight || inp.padSprint || (touch && mag > 0.95);
@@ -1186,7 +1210,7 @@
       else if (anim === 'walk') p.fig.speed(0.6 + sp / 3.6 * 0.5);
     } else if (p.emote && !p.emote.loop) { p.emoteT -= dt; if (p.emoteT <= 0) stopEmote(); }
     p.fig.root.position.set(p.pos.x, p.y, p.pos.z); p.fig.root.rotation.y = p.ry;
-    p.fig.update(dt); RW.Life.pose(p); RW.Snacks.tick(dt); RW.Screen3D.tick(dt); pairTick(dt);
+    p.fig.update(dt); RW.Life.pose(p); RW.Action.pose(p); RW.Snacks.tick(dt); RW.Screen3D.tick(dt); pairTick(dt);
     // Tanzen im Club bringt Funken
     if (a.danceFloor && p.emote && p.emote.loop) {
       const f = a.danceFloor; if (p.pos.x > f.x0 && p.pos.x < f.x1 && p.pos.z > f.z0 && p.pos.z < f.z1) {
@@ -1223,7 +1247,7 @@
       // Kamera folgt sanft hinter die Figur
       let d = p.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 0.9);
     }
-    const head = 1.55 + p.y * (p.y < 0 ? 0.9 : 0.6);
+    const head = 1.55 + p.y * (G.drive ? 1 : p.y < 0 ? 0.9 : 0.6);
     const tx = p.pos.x, ty = head + (G.editing ? -0.35 : 0), tz = p.pos.z;
     c.cx += (tx - c.cx) * Math.min(1, dt * 10); c.cy += (ty - c.cy) * Math.min(1, dt * 10); c.cz += (tz - c.cz) * Math.min(1, dt * 10);
     let dist = c.dist; const ox = Math.sin(c.yaw) * Math.cos(c.pitch), oz = Math.cos(c.yaw) * Math.cos(c.pitch), oy = Math.sin(c.pitch);
@@ -1232,7 +1256,7 @@
     for (let s = 0.5; s <= dist; s += 0.25) {
       const x = c.cx + ox * s, z = c.cz + oz * s;
       const out = !a.sky && (x < a.bounds.x0 - 0.3 || x > a.bounds.x1 + 0.3 || z < a.bounds.z0 - 0.3 || z > a.bounds.z1 + 0.3);
-      const hit = a.colliders.some(q => !q.nocam && q.x1 - q.x0 > 4 && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
+      const hit = a.colliders.some(q => !q.nocam && !(G.drive && q.h != null && c.cy + oy * s > q.h) && q.x1 - q.x0 > 4 && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
       if (out || hit) { dist = Math.max(1.2, s - 0.3); break; }
     }
     if (!a.sky) dist = Math.min(dist, 4.2);
@@ -1282,8 +1306,10 @@
   // Bewohner bewegen
   function updateNpcs(dt) {
     const a = G.area;
-    for (const n of a.npcs) {
-      if (n.kind === 'walker' && !n.talking) {
+    for (const n of a.npcs.slice()) {
+      const own = RW.Action.npc(n, dt); if (n.gone) continue;   // liegt, flieht, Polizei, Gegner
+      if (own) { /* bewegt sich in js/action.js */ }
+      else if (n.kind === 'walker' && !n.talking) {
         const w = a.walk[n.to];
         tmp.set(w[0] - n.pos.x, 0, w[1] - n.pos.z); const d = tmp.length();
         // Leben in der Stadt: stehen bleiben und quatschen, dem Spieler zuwinken, joggen, an Wegpunkten umschauen
@@ -1314,7 +1340,7 @@
       const d2 = n.pos.distanceToSquared(G.player.pos), far = d2 > 900, hide = a.id === 'city' && d2 > 5200 && !n.always;   // > ~72 m: ausblenden (große offene Stadt)
       if (n.fig.root.visible === hide) n.fig.root.visible = !hide;
       n.skip = (n.skip || 0) + dt; if (hide) { if (n.skip > 1) n.skip = 0; continue; }
-      if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
+      if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; RW.Action.after(n); if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
     }
   }
 
@@ -1326,6 +1352,7 @@
     if (!G.area || !G.player) return;
     readPad(dt);
     updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
+    RW.Action.tick(dt); RW.Story.tick(dt); RW.Szene.tick(dt);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
     // Schatten folgen der Figur (große offene Stadt): Sonne samt Ziel mit dem Spieler mitführen, auf 4 m gerastert gegen Flimmern
@@ -1365,6 +1392,8 @@
       refreshBoards(); setInterval(refreshBoards, 60000); drawCityStatic();
       if (G.pendingArea && G.pendingArea !== 'city') { const a = G.pendingArea; G.pendingArea = null; setTimeout(() => gotoArea(a), 300); }
     });
+    $('btnStory').addEventListener('click', () => { if (!G.worldOk) return checkWorld(); $('btnPlay').click(); const t = setInterval(() => { if (!G.started) return; if (G.panel) return; clearInterval(t); if (RW.Story.active) RW.Story.start(); else RW.Story.menu(); }, 500); });
+    $('mStory').addEventListener('click', () => RW.Story.menu()); $('mBadges').addEventListener('click', () => RW.Szene.openBadges()); $('setAction').addEventListener('click', () => RW.Action.settings());
     $('btnTitleAvatar').addEventListener('click', () => { $('btnPlay').click(); setTimeout(openAvatar, 400); });
     $('btnTitleCloud').addEventListener('click', () => { openPanel('pSettings'); G.panelBack = 'pTitle'; });
     // Menü

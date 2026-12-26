@@ -89,7 +89,7 @@
     if (mine) {
       const s = S();
       const ct = s.look.crew ? RW.Community.crewTag(s.look.crew) : '';
-      body.innerHTML = `<p><b>${esc(s.name || 'Gast')}</b> · Stufe ${level()} · ${RW.Life ? RW.Life.emoIcon() : ''}${ct ? '<br>🏴 ' + esc(ct) : ''}</p><p class="hint">${esc(RW.Community.nextGift())}</p>
+      body.innerHTML = `<p><b>${esc(s.name || 'Gast')}</b> · Stufe ${level()} · ${RW.Life ? RW.Life.emoIcon() : ''}${ct ? '<br>🏴 ' + esc(ct) : ''}${RW.Szene.line() ? '<br>🏅 ' + esc(RW.Szene.line()) : ''}</p><p class="hint">${esc(RW.Community.nextGift())}</p>
         <label class="fld">Über mich (max. 140 Zeichen, keine Links oder Kontaktdaten)<textarea id="profBio" maxlength="140" rows="3">${esc(s.bio || '')}</textarea></label>
         <p class="hint">⭐ ${Object.keys(friends()).length} Freunde · ❤️ ${s.roomLikes | 0} Likes für deinen Raum</p>
         <div class="actions"><button type="button" class="primary" id="profSave">💾 Speichern</button><button type="button" id="profRoom">🏠 Raum-Einstellungen</button></div>`;
