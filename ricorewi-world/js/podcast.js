@@ -31,7 +31,7 @@
   // ---------------------------------------------------------------- Kapitel-Aufträge in der Stadt
   let job = null, beam = null;
   const goal = (t, s) => RW.Faden.goal(t, s, 'pod');
-  function mark(p) { if (!beam) { beam = new T.Mesh(new T.CylinderGeometry(.9, .9, 40, 20, 1, true), new T.MeshBasicMaterial({ color: new T.Color('#ff8a1e').convertSRGBToLinear().multiplyScalar(2), transparent: true, opacity: .2, depthWrite: false, side: T.DoubleSide, toneMapped: false })); beam.position.y = 20; beam.userData.keep = 1; G.areas.city.group.add(beam); } beam.visible = !!p; if (p) { beam.position.x = p.x; beam.position.z = p.z; } }
+  function mark(p) { if (!beam) { beam = new T.Mesh(new T.CylinderGeometry(.9, .9, 40, 20, 1, true), new T.MeshBasicMaterial({ color: new T.Color('#ff8a1e').convertSRGBToLinear().multiplyScalar(2), transparent: true, opacity: .13, depthWrite: false, side: T.FrontSide, toneMapped: false })); beam.position.y = 20; beam.userData.keep = 1; G.areas.city.group.add(beam); } beam.visible = !!p; if (p) { beam.position.x = p.x; beam.position.z = p.z; } }
   const RINGS = [[34, 20], [20, 34], [-20, 34], [-34, 12], [-34, -20], [-12, -34], [20, -34], [34, -12]];
   async function start(i) {
     if (!X) await load(); const c = X.chapters[i]; if (!c) return; stop(); shut(); RW.Faden.hold(); if (G.area.id !== 'city') await C.enter('city'); RW.Faden.card(c.when, c.title); const ty = c.obj.type; job = { c, i, ty, l: [], n: 0, hp: 5, t: 0, wait: true }; const me = job;

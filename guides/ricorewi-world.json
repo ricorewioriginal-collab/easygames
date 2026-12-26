@@ -13,13 +13,13 @@
    "steps": [
     "Gib auf dem Titelbild deinen Namen ein (2 bis 16 Zeichen) oder lass ihn leer – dann bekommst du einen Gastnamen. Unpassende Namen werden automatisch ersetzt.",
     "Das Titelbild zeigt, wie viele Spieler gerade in der Welt sind.",
-    "Mit „Figur gestalten“ öffnest du gleich das Avatar-Studio, mit „Los geht's“ betrittst du die Welt am Brunnen von RicoReWi City."
+    "Neu dabei? Dann gestaltest du zuerst deine Figur. Mit „Figur“ kommst du jederzeit zurück ins Studio, mit „Spielen“ betrittst du die Welt am Brunnen von RicoReWi City."
    ]
   },
   {
-   "t": "Das Befehlsmenü",
+   "t": "Anzeige und Befehle",
    "p": [
-    "Unten links steht das Befehlsmenü: Aktion, Emotes, Sagen, Radio, Karte und Menü. Sobald du vor einer Tür, einem Automaten, einem Terminal oder einer Person stehst, zeigt „Aktion“ an, was passiert, und ist schon ausgewählt. Am Handy übernehmen die runden Knöpfe rechts diese Aufgaben."
+    "Die Anzeige bleibt frei: Karte unten links (auf dem Handy oben links), Funken und Radio oben rechts, dein Ziel als kurzer Text. Der Ortsname erscheint groß, wenn du ein Viertel betrittst. Stehst du vor einer Tür, einem Fahrzeug oder einer Person, erscheint ein Hinweis, und die große Aktionstaste wird weiß. Alle weiteren Befehle öffnest du mit Q oder Tab, am Controller mit dem Steuerkreuz und auf dem Handy mit der Taste mit den drei Punkten. Danach verschwindet die Liste von selbst."
    ],
    "list": [
     "Aktion: Tür öffnen, mit Leuten reden, Spiel starten, Song wünschen, Magazin lesen, Wohnung einrichten.",
@@ -27,7 +27,7 @@
     "Sagen: feste Sätze als Sprechblase – auch für deine Freunde im Online-Raum sichtbar.",
     "Radio: Lieblingssender wählen, Radio an/aus, Lautstärke.",
     "Karte: Übersicht der Stadt und Schnellreise.",
-    "Menü: Avatar-Studio, Shop, Aufgaben, Online, Einstellungen und mehr."
+    "Menü (Esc, Start oder die Taste mit den drei Strichen): vier Seiten – Spielen, Radio, Leben, System."
    ]
   },
   {
@@ -119,14 +119,23 @@
     "Funken ✨ liegen leuchtend in der Stadt; eingesammelte erscheinen nach anderthalb Minuten neu.",
     "Tanzen im Club bringt Funken, jede erledigte Tagesaufgabe 15 bis 30 Funken, jeder neue Tag 20 Funken Bonus.",
     "Shop: Hüte und Brillen (Basecap, Mütze, Sonnenbrille, Stirnband, Helm, Zylinder, Krone), Tänze (Ninja-Pose, Boxer, Rolle), Farbpakete (Neon, Gold & Silber) und Möbel.",
-    "Gekaufte Hüte setzt du im Avatar-Studio auf, Farbpakete erweitern dort alle Farbwahlen.",
+    "Gekaufte Hüte setzt du im Figurenstudio auf, Farbpakete erweitern dort alle Farbwahlen.",
     "Aufgaben: Jeden Tag drei neue, zum Beispiel drei Clubs besuchen, 60 Sekunden tanzen, 15 Funken sammeln, mit drei Bewohnern reden oder 500 Meter laufen."
    ]
   },
   {
-   "t": "Avatar-Studio",
+   "t": "Deine Figur gestalten",
    "p": [
-    "Mit den Pfeilen ◀ ▶ stellst du Körper, Hautton, Frisur (zehn Schnitte), Haarfarbe, Bart, Oberteil, Hose, Schuhe und Kopfbedeckung samt Farben ein; die Figur ändert sich sofort. „Drehen“ zeigt dich von der Seite, „Zufall“ würfelt ein ganz neues Aussehen. „Fertig“ speichert auch deinen Namen."
+    "Im Studio (Titelbild → Figur oder Menü → Figur & Outfits) siehst du deine Figur groß in 3D. Ziehen dreht sie, die Musiktaste lässt sie tanzen."
+   ],
+   "list": [
+    "Person: 16 Gesichter, passend zu jedem Körper.",
+    "Outfit: über 20 Kleidungsstile, viele gratis, besondere für Funken.",
+    "Statur: fünf Körperformen, fünf Größen, acht Hauttöne oder eine eigene Farbe.",
+    "Haare und Farben: Haare, Oberteil, Hose oder Rock und Schuhe frei einfärben. „Original“ stellt die Fotofarbe wieder her.",
+    "Kopf: Hüte, Brillen, Kopfhörer und mehr.",
+    "Zufall würfelt einen kompletten Look, der Pfeil im Kreis macht alles rückgängig.",
+    "„Comic-Figur“ führt zur Baukasten-Figur mit Frisuren und Mustern."
    ]
   },
   {
@@ -226,7 +235,7 @@
    "t": "Räume besuchen und zeigen",
    "p": [
     "Dein Grundstück ist zugleich dein Raum, den andere Spieler besuchen können – auch wenn du gerade nicht da bist. Unter Menü → 🏠 Räume → „Mein Raum“ gibst du ihm einen Namen und stellst ein, wer hinein darf: alle, nur Freunde oder niemand (privat).",
-    "„🔥 Beliebt“ zeigt die Räume mit den meisten Besuchern und Likes, „🎉 Jetzt los“ die, in denen gerade jemand ist, „⭐ Freunde“ die deiner Freunde. In einem fremden Raum kannst du Möbel benutzen (hinsetzen, tanzen, fernsehen …) und ihn im Befehlsmenü mit ❤️ liken. Bauen kann nur der Besitzer."
+    "„🔥 Beliebt“ zeigt die Räume mit den meisten Besuchern und Likes, „🎉 Jetzt los“ die, in denen gerade jemand ist, „⭐ Freunde“ die deiner Freunde. In einem fremden Raum kannst du Möbel benutzen (hinsetzen, tanzen, fernsehen …) und ihn in der Befehlsliste mit ❤️ liken. Bauen kann nur der Besitzer."
    ]
   },
   {
@@ -240,7 +249,7 @@
    "t": "Paartanz und Gruppentanz",
    "p": [
     "Tipp einen Spieler an und wähle „💃 Zum Tanz auffordern“, dann den Tanz (Clubtanz, Hände hoch, Ninja-Moves, Boxer-Groove). Nimmt die andere Person an, stellt ihr euch gegenüber und tanzt zusammen.",
-    "„🎉 Gruppentanz starten“ im Befehlsmenü (Stadt, Clubs, Räume, Freibad) lädt alle in der Nähe ein – ein leuchtender Ring zeigt die Tanzfläche, 40 Sekunden lang können alle „Mitmachen“. Gemeinsames Tanzen füllt Spaß und Soziales und bringt Funken (bis zu 40 am Tag, beim Gruppentanz je nach Größe extra)."
+    "„🎉 Gruppentanz starten“ in der Befehlsliste (Stadt, Clubs, Räume, Freibad) lädt alle in der Nähe ein – ein leuchtender Ring zeigt die Tanzfläche, 40 Sekunden lang können alle „Mitmachen“. Gemeinsames Tanzen füllt Spaß und Soziales und bringt Funken (bis zu 40 am Tag, beim Gruppentanz je nach Größe extra)."
    ]
   },
   {
@@ -252,7 +261,7 @@
   {
    "t": "Gästebuch",
    "p": [
-    "In jedem Raum gibt es im Befehlsmenü „📖 Gästebuch“. Besucher hinterlassen einen Gruß (gefiltert wie der Chat), der Besitzer bekommt eine Meldung und kann Einträge löschen."
+    "In jedem Raum gibt es in der Befehlsliste „📖 Gästebuch“. Besucher hinterlassen einen Gruß (gefiltert wie der Chat), der Besitzer bekommt eine Meldung und kann Einträge löschen."
    ]
   },
   {
@@ -273,7 +282,7 @@
    "t": "Haustiere",
    "p": [
     "Im 🐾 Pfötchen-Paradies in der Mitte der RicoReWi Mall adoptierst du ein Tier: Hund, Katze, Hase, Fuchs, Papagei, Pinguin oder Babydrache – jeweils in mehreren Farben, mit eigenem Namen. Bis zu drei Tiere; eins begleitet dich, die anderen warten zu Hause.",
-    "Dein Tier folgt dir überall hin, der Papagei sitzt auf deiner Schulter, und andere Spieler sehen es. Tanzt du, tanzt es mit; sitzt oder schläfst du, macht es Pause. Im Befehlsmenü (Name des Tiers) wirfst du den Ball, fütterst (3 ✨), streichelst, bürstest (2 ✨) oder lässt es warten.",
+    "Dein Tier folgt dir überall hin, der Papagei sitzt auf deiner Schulter, und andere Spieler sehen es. Tanzt du, tanzt es mit; sitzt oder schläfst du, macht es Pause. In der Befehlsliste (Name des Tiers) wirfst du den Ball, fütterst (3 ✨), streichelst, bürstest (2 ✨) oder lässt es warten.",
     "Hunger, Spaß und Pflege sinken langsam. Mit jeder Zuwendung wächst die Freundschaft – bei 10, 25 und 50 lernt es Männchen, Rolle und Tanzen. Zu Hause schläft es im Körbchen (Katalog → 🐾 Tiere) und frisst aus dem Napf (Aktion „Napf füllen“)."
    ]
   },
@@ -289,7 +298,7 @@
    "p": [
     "Alle sechs Minuten passiert etwas in RicoReWi City – für alle Spieler gleichzeitig. Ein Banner oben kündigt es 45 Sekunden vorher an: ✨ Funkenregen am Brunnen (fallende Funken einsammeln), 💃 Flashmob am Brunnen (mittanzen bringt 15 Funken), 🔎 Schatzsuche (fünf goldene Schallplatten unter Lichtsäulen finden) und 🎆 Feuerwerk über dem Funkturm.",
     "Das Wetter wechselt alle paar Minuten und ist für alle gleich: im Winter fällt Schnee, sonst gibt es ab und zu Regen. Im Dezember steht ein geschmückter Weihnachtsbaum am Platz, dazu ein Weihnachtsmarkt mit Kinderpunsch, Lebkuchen, Crêpes, Liebesäpfeln und Maronen (je 2 Funken) – und Lichterketten hängen zwischen den Laternen.",
-    "Im Winter steht im Befehlsmenü „❄️ Schneeball werfen“. Triffst du Bewohner, werfen sie manchmal zurück; triffst du andere Spieler, sehen sie den Treffer auf ihrem Bildschirm.",
+    "Im Winter steht in der Befehlsliste „❄️ Schneeball werfen“. Triffst du Bewohner, werfen sie manchmal zurück; triffst du andere Spieler, sehen sie den Treffer auf ihrem Bildschirm.",
     "Überall in der Stadt liegen 20 goldene Schallplatten versteckt. Jede bringt 8 Funken; wer alle findet, bekommt 100 Funken und die Krone.",
     "Tauben auf dem Platz flattern auf, wenn du ihnen zu nahe kommst. Schritte, Stadtrauschen, Vögel und Feuerwerk kannst du in den Einstellungen unter „Umgebungsgeräusche“ ausschalten."
    ]
@@ -343,7 +352,7 @@
   {
    "t": "Steuerung wie auf der Konsole",
    "p": [
-    "Auf dem Handy liegen rechts vier Aktionstasten wie auf einem Controller: A (✋ Aktion), B (⤒ Springen), X (💃 Emotes) und Y (💬 Chat). Alle weiteren Funktionen – Radio, Karte, Leben, Räume, Bauen und mehr – findest du über die Menü-Taste ☰ darüber.",
+    "Auf dem Handy liegen rechts ruhige, durchsichtige Tasten: groß die Aktion, daneben Springen, darüber Befehle, Emotes und Chat. Handy und Menü sitzen oben rechts. Am Controller: A Aktion, B Zurück, X Springen, Y Emotes.",
     "Im Kinosessel (RicoReWi Kino und ESC-Kino) schaust du automatisch auf die ganze Leinwand, egal in welcher Reihe du sitzt. „🎥 Kamera frei drehen“ schaltet zurück auf die normale Ansicht."
    ]
   },
@@ -383,7 +392,7 @@
   {
    "t": "Echte Figuren und Kleiderschrank",
    "p": [
-    "Deine Figur und alle Bewohner sind jetzt echte Menschen mit echten Bewegungen. Im Avatar-Studio (Menü → Figur & Outfits) wählst du im Kleiderschrank aus über 20 Outfits – viele gratis, besondere (Street, Uniformen, Köchin, Kurier …) für Funken. Die Baukasten-Figur mit eigenen Haaren und Farben bleibt wählbar.",
+    "Deine Figur und alle Bewohner sind echte Menschen mit echten Bewegungen. Im Figurenstudio wählst du aus über 20 Outfits – viele gratis, besondere (Street, Uniformen, Köchin, Kurier …) für Funken – und mischst sie mit Gesicht, Statur und eigenen Farben.",
     "Neue Emotes für echte Figuren: Shuffle, Disco-Tanz, Klatschen, Lachen, Selfie, Erzählen und Anstoßen."
    ]
   },
@@ -642,13 +651,64 @@
     "In der Spielzeugkiste liegen Hoverboard, Konfetti-Bazooka, Blasenkanone, Disco-Kugel und Jetpack. Neues gibt es, je bunter die Stadt wird, oder für Funken.",
     "Unterwegs triffst du auf spontane Begegnungen: einen Radiodieb, Fans, einen Straßenmusiker, eine Paketbotin, RicoReWi im Livestream oder Funkenregen. Abschalten: Handy → Stimmung."
    ]
+  },
+  {
+   "t": "Gespräche wie im Film",
+   "p": [
+    "Sprichst du jemanden an, fährt die Kamera an die Figuren heran. Sie reden, lachen, winken und reagieren auf dich. Du wählst deine Antwort direkt im Bild, deine Figur spricht sie aus, und dein Gegenüber antwortet passend."
+   ],
+   "list": [
+    "Kompliment, Witz, Tipp oder frech: Bewohner merken sich, wie du zu ihnen bist.",
+    "Wer dich richtig mag, schenkt dir Funken.",
+    "Die leisen Stimmlaute schaltest du in den Einstellungen aus."
+   ]
+  },
+  {
+   "t": "Sunset Drive und Südstadt",
+   "p": [
+    "Der Strandboulevard im Südosten: fünf Pastellhotels mit Neonschrift, Terrassen, Palmen und Promenade am Meer. Abends leuchten die Fassaden, die Straßen glänzen. Westlich davon liegt die Südstadt mit Rathaus, Markt, Läden und Hochhäusern. Autos, Busse und Räder fahren nach Ampeln, auf den Gehwegen sind viele Menschen unterwegs."
+   ]
+  },
+  {
+   "t": "Tageszeit im Zeitraffer",
+   "p": [
+    "Ein Tag in RicoReWi World dauert 48 Minuten, für alle gleich. So erlebst du Morgen, Sonnenuntergang und Neonnacht in einer Runde. Unter Einstellungen → Tageszeit stellst du auf echte Uhrzeit um. Radio, Bahn und Ereignisse laufen immer nach echter Zeit."
+   ]
+  },
+  {
+   "t": "S-Bahn fahren",
+   "steps": [
+    "Geh zum Hauptbahnhof in der Südstadt oder zu einer Station: Flughafen, Regenbogenviertel, Südstrand.",
+    "Schau auf die Anzeigetafel. Bahnsteig B erreichst du über die Brücke.",
+    "Steig ein, sobald die Türen offen sind. Im Zug kannst du herumlaufen, dich setzen und aus dem Fenster schauen.",
+    "Beim nächsten Halt aussteigen – oder einfach weiterfahren."
+   ]
+  },
+  {
+   "t": "Flughafen und Isla Frequenza",
+   "steps": [
+    "Fahr mit der S-Bahn bis Flughafen oder reise per Karte hin.",
+    "Hol dir am Schalter oder Automaten eine Bordkarte.",
+    "Geh durch die Kontrolle zum Gate, das auf der Tafel steht.",
+    "Steig über die Fluggastbrücke ein. Du kannst durch Kabine, Küche und Cockpit gehen oder dich ans Fenster setzen.",
+    "Nach gut anderthalb Minuten landest du auf der Isla Frequenza."
+   ],
+   "list": [
+    "Auf der Insel: Strand, Lagune mit Riff, Wasserfall, Seilrutsche, Strandbar, Tanzfläche, Lagerfeuer, Wasserbungalows und vergrabene Schätze."
+   ]
+  },
+  {
+   "t": "13 Minispiele in 3D",
+   "p": [
+    "Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Casting-Tag, Turmsprung, Blackout-Party und mehr spielst du mit deiner eigenen Figur auf einer ganzen Bühne. Überall gleich: Richtung mit Stick, Pfeiltasten oder Ziehen, dazu eine Aktionstaste. Deine Rekorde bleiben gespeichert."
+   ]
   }
  ],
  "ratgeber": [
   {
    "t": "Für den Einstieg",
    "list": [
-    "Erst ins Avatar-Studio: Dein Aussehen siehst du überall, auch bei Freunden online.",
+    "Erst ins Figurenstudio: Dein Aussehen siehst du überall, auch bei Freunden online.",
     "Öffne die Karte und reise in drei verschiedene Clubs – das ist oft schon eine Tagesaufgabe.",
     "Wähle im Radio deinen Lieblingssender: Er spielt dann am Funkturm, in der Stadt und zu Hause."
    ]
@@ -681,7 +741,7 @@
   {
    "t": "Häufige Fehler",
    "list": [
-    "Kein Ton? Browser spielen Musik erst nach einem Tipp oder Klick – nach „Los geht's“ startet das Radio. Prüfe auch „Radio an/aus“ und die Lautstärke.",
+    "Kein Ton? Browser spielen Musik erst nach einem Tipp oder Klick – nach „Spielen“ startet das Radio. Prüfe auch „Radio an/aus“ und die Lautstärke.",
     "Ruckelt es? In den Einstellungen „Schnell“ wählen: weniger Schatten und Bewohner.",
     "Eine Tür reagiert nicht? Geh näher heran, bis „Aktion“ den Namen der Tür zeigt.",
     "„Keine Verbindung zur Welt“? RicoReWi World braucht Internet – prüfe die Verbindung und tippe auf „Erneut verbinden“."
@@ -782,6 +842,15 @@
     "Wechsle in der Aufnahme nach jedem Thema zwischen Andrew und Marco, das erhöht die Kombo.",
     "Das Hoverboard hast du von Anfang an – damit bist du doppelt so schnell.",
     "Bei Coups aufteilen statt hinterherlaufen: Jede Lampe und jeder Falter zählt für alle."
+   ]
+  },
+  {
+   "t": "Großstadt genießen",
+   "list": [
+    "Zum Sonnenuntergang an den Sunset Drive: Dort sieht die Stadt am schönsten aus.",
+    "Ein geparktes Auto nehmen und vom Strand über den Boulevard in die Südstadt fahren.",
+    "Mit der S-Bahn zum Flughafen fahren und den nächsten Flug nehmen, statt per Karte zu springen: Unterwegs triffst du Leute.",
+    "Auf der Insel zuerst den Berg hoch, dann mit der Seilrutsche zum Strand."
    ]
   }
  ],
@@ -923,6 +992,16 @@
     "Eine Minute auf einer Bank sitzen.",
     "Waschsalon: Maschine 7."
    ]
+  },
+  {
+   "t": "Neue Abzeichen",
+   "list": [
+    "Abgehoben: einmal zur Isla Frequenza fliegen.",
+    "Pendler: fünfmal mit der S-Bahn zur nächsten Station fahren.",
+    "Bühnenstar: in acht verschiedenen Minispielen Punkte holen.",
+    "Unverwechselbar: eine eigene Figur gestalten.",
+    "Sonnenanbeter: den Sunset Drive besuchen."
+   ]
   }
  ],
  "faq": [
@@ -997,6 +1076,14 @@
   {
    "q": "Muss ich die Hauptgeschichte spielen?",
    "a": "Nein. Handy → oberste Karte → „Pausieren“. Dann verschwindet das Ziel und du spielst frei. Fortsetzen geht jederzeit."
+  },
+  {
+   "q": "Warum ist es im Spiel dunkel, obwohl es bei mir Tag ist?",
+   "a": "Die Tageszeit läuft im Zeitraffer, ein Tag dauert 48 Minuten. In den Einstellungen kannst du auf echte Uhrzeit umstellen."
+  },
+  {
+   "q": "Kann ich meine alte Figur behalten?",
+   "a": "Ja. Dein gespeichertes Aussehen bleibt, bis du es selbst änderst. Auch die bunte Baukasten-Figur gibt es weiter."
   }
  ]
 }

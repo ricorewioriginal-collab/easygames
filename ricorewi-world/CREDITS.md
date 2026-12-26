@@ -65,3 +65,6 @@ Bilder in `assets/led/` und Texte in `data/pride-wand.json`: PRIDE by RicoReWi (
 
 ## Medienwelt und Podcast Studio
 Texte, Quizfragen und 277 Sprachaufnahmen in `data/podcast.json` und `assets/podcast/`: aus „AnMaCha Podcast Tycoon“ (eigenes Spiel, `../anmacha-podcast-tycoon`), übernommen mit `tools/make-world-podcast.cjs`. Katze `assets/podcast/cat.glb`: Quaternius „Ultimate Monsters“, CC0. Geschichte „Dreizehn Frequenzen“, Wandbilder, Rampen, Funkmasten und Spielzeug sind selbst gebaut.
+
+## Oberfläche, Großstadt und Reisen
+Symbole in `js/icons.js`: Font Awesome Free 6 (fontawesome.com), CC BY 4.0. Schrift Saira (`assets/fonts/saira-*.woff2`): Omnibus-Type, SIL Open Font License 1.1. Südstadt, Sunset Drive, Bahnhöfe, Züge, Flughafen, Flugzeuge, Isla Frequenza, Palmen, Fassaden und alle 13 Minispiel-Bühnen sind selbst gebaut.

@@ -1,0 +1,61 @@
+/* RicoReWi World – Gespräche wie im Film: Kamera über die Schulter, Figuren sprechen und reagieren, Text läuft mit, Antworten stehen im Bild
+ *  und werden von der eigenen Figur wirklich ausgesprochen. Alle Geschichten, Angestellten und Passanten nutzen dasselbe System:
+ *  js/story.js (dialog), js/life.js (choice) und das Ansprechen in js/game.js rufen line(), choices() und end() auf. */
+(function (root) {
+  'use strict';
+  const RW = root.RW = root.RW || {}; const $ = id => document.getElementById(id); let C, T, E, G, S, ac = null; const pick = l => l[Math.random() * l.length | 0], ang = d => Math.atan2(Math.sin(d), Math.cos(d));
+  let cur = null, typ = null, idle = 0, cam = null, partner = null; const st = { on: false };
+  // ---------------------------------------------------------------- Wer spricht?
+  const clean = s => String(s || '').replace(/^[^\wÄÖÜäöüß]+/, '').toLowerCase().trim();
+  function figure(name) {
+    const k = clean(name), p = G.player.pos; if (!k || /^(du|kanal grau|bordküche)$/.test(k) || name === S.name) return null; let b = null, bd = 13; const test = n => { if (!n.fig || !n.fig.root || !n.fig.root.visible || n.gone || n.fig.root.scale.x < .5) return; const q = clean(n.name); if (!q || !(q === k || q.includes(k) || k.includes(q))) return; const d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z); if (d < bd) { bd = d; b = n; } }; (G.area.npcs || []).forEach(test); if (G.area.id === 'city' && RW.Reise) RW.Reise.FIG.forEach(test); return b;
+  }
+  const other = () => { if (partner && partner.fig && partner.fig.root.visible && Math.hypot(partner.pos.x - G.player.pos.x, partner.pos.z - G.player.pos.z) < 9) return partner; return null; };
+  // ---------------------------------------------------------------- Kamera: Schulterblick, wechselt mit dem Sprecher
+  function shot(me) {
+    const n = other(); if (!n || G.ride || G.drive || G.up || !G.player.fig.root.visible) { cam = null; return; } const p = G.player.pos, y = G.player.y || 0, a = Math.atan2(n.pos.x - p.x, n.pos.z - p.z), d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z), ny = n.fig.root.position.y || 0; if (d < .3) { cam = null; return; } const side = cam && cam.side || (Math.random() < .5 ? 1 : -1), from = me ? n.pos : p, fy = me ? ny : y, to = me ? p : n.pos, ty = me ? y : ny, w = me ? a + Math.PI : a, h = Math.max(.8, 1.75 - d * .3); const sx = Math.cos(w) * .74 * side, sz = -Math.sin(w) * .74 * side; const P = [from.x - Math.sin(w) * h + sx, fy + 1.62, from.z - Math.cos(w) * h + sz], L = [to.x - sx * .1, ty + 1.45, to.z - sz * .1]; const bl = (G.area.colliders || []).some(q => !q.nocam && (q.h == null || q.h > 2) && P[0] > q.x0 - .1 && P[0] < q.x1 + .1 && P[2] > q.z0 - .1 && P[2] < q.z1 + .1); if (bl) { P[0] = (p.x + n.pos.x) / 2 + Math.cos(a) * 1.9 * side; P[2] = (p.z + n.pos.z) / 2 - Math.sin(a) * 1.9 * side; L[0] = (p.x + n.pos.x) / 2; L[2] = (p.z + n.pos.z) / 2; }
+    cam = { P, L, side, t: 0, x: cam ? cam.x : null };
+  }
+  function camera(dt) {
+    if (!st.on || !cam || G.shot) return false; const c = E.camera; cam.t += dt; const jump = !cam.x; if (jump) cam.x = { p: c.position.clone(), l: new T.Vector3().copy(c.position).add(new T.Vector3(0, 0, -3).applyQuaternion(c.quaternion)) }; const k = Math.min(1, dt * 5.5), dr = Math.min(.14, cam.t * .018); cam.x.p.lerp(_a.set(cam.P[0] + (cam.L[0] - cam.P[0]) * dr, cam.P[1], cam.P[2] + (cam.L[2] - cam.P[2]) * dr), k); cam.x.l.lerp(_b.set(cam.L[0], cam.L[1], cam.L[2]), k); c.position.copy(cam.x.p); c.lookAt(cam.x.l); if (c.fov !== 40 && c.aspect > 1) { c.fov += (40 - c.fov) * k; c.updateProjectionMatrix(); st.fov = 1; } return true;
+  }
+  let _a, _b;
+  function on() { if (st.on) return; st.on = true; idle = 0; document.documentElement.classList.add('talk-on'); const n = other(); if (n) { const p = G.player; p.ry = Math.atan2(n.pos.x - p.pos.x, n.pos.z - p.pos.z); n.talkRy = n.ry; } }
+  function end() { if (!st.on) return; st.on = false; typ = null; cur = null; cam = null; document.documentElement.classList.remove('talk-on'); const n = partner; if (n && n.fig && n.stay) n.fig.play(n.stay); else if (n && n.fig && n.fig.curName !== 'walk') n.fig.play(n.anim || 'idle'); if (G.player && G.player.fig && !G.act) G.player.fig.play('idle'); partner = null; if (st.fov) { st.fov = 0; E.resize(); } }
+  // ---------------------------------------------------------------- Stimme: leise Silben in der Tonlage der Figur
+  const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 9973; return h; };
+  function blip(n) { try { if (S.vol === 0 || S.silben === false) return; ac = ac || new (root.AudioContext || root.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(), base = 120 + hash(n) % 150; o.type = 'triangle'; o.frequency.setValueAtTime(base * (1 + Math.random() * .22), t); o.frequency.linearRampToValueAtTime(base * (.9 + Math.random() * .2), t + .06); f.type = 'bandpass'; f.frequency.value = 500 + Math.random() * 900; f.Q.value = 1.4; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.05 * (S.vol == null ? .7 : S.vol), t + .012); g.gain.exponentialRampToValueAtTime(.0004, t + .075); o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .09); } catch (e) { /* ohne Ton */ } }
+  const mood = t => /haha|witz|lach|😂|😅|kichert/i.test(t) ? 'laugh' : /danke|bravo|toll|super|geschafft|perfekt/i.test(t) ? 'clap' : /^(hey|hallo|hi|willkommen|aloha|moin|tschüss|bis )/i.test(t) ? 'wave' : /!\s*$/.test(t) && t.length < 40 ? 'cheer' : 'talk';
+  /** eine Zeile sprechen; who = Name („Du“ = eigene Figur) */
+  function line(who, txt, el, voiced) {
+    const me = who === 'Du' || who === S.name, n = me ? null : figure(who); if (n) partner = n; on(); const f = me ? G.player.fig : n && n.fig; if (f && !(me && G.act)) { const m = mood(txt); f.play(m, { fade: .2 }); if (m !== 'talk' && m !== 'laugh') { const a = cur = {}; setTimeout(() => { if (cur === a && st.on) f.play('talk', { fade: .3 }); }, 1100); } const o = me ? other() && other().fig : G.player.fig; if (o && !(o === G.player.fig && G.act)) o.play('idle', { fade: .3 }); } shot(me); const p = el.querySelector('p'); typ = { p, txt, i: 0, t: 0, who: me ? S.name || 'Du' : who, quiet: !!voiced }; p.textContent = ''; const gh = document.createElement('span'); gh.className = 'rest'; gh.textContent = txt; p.appendChild(document.createTextNode('')); p.appendChild(gh);
+  }
+  const full = () => { if (!typ) return; typ.p.textContent = typ.txt; typ = null; };
+  function tick(dt) {
+    if (typ) { typ.t += dt * 46; const i = Math.min(typ.txt.length, typ.t | 0); if (i !== typ.i) { if (!typ.quiet && (i / 3 | 0) !== (typ.i / 3 | 0) && /[a-zäöü]/i.test(typ.txt[i - 1] || '')) blip(typ.who); typ.i = i; if (typ.p.childNodes.length > 1) { typ.p.firstChild.nodeValue = typ.txt.slice(0, i); typ.p.lastChild.textContent = typ.txt.slice(i); } if (i >= typ.txt.length) full(); } }
+    const busy = RW.Story.talking || G.panel === 'pTalk' || G.panel === 'pChoice' && $('pChoice').classList.contains('dlg'); if (st.on) { idle = busy ? 0 : idle + dt; if (idle > .35) end(); const n = partner; if (n && n.fig && n.fig.root && !n.fix && !G.ride) { const w = Math.atan2(G.player.pos.x - n.pos.x, G.player.pos.z - n.pos.z); n.ry += ang(w - n.ry) * Math.min(1, dt * 6); n.fig.root.rotation.y = n.ry; } }
+  }
+  // ---------------------------------------------------------------- Antworten im Bild
+  /** Auswahl als Gespräch darstellen? */
+  function isTalk(title, items, o) { return !!(o && o.who) || /^💬/.test(title) || st.on && !(o && o.box) || items.some(i => /^„/.test(i.label)); }
+  function choices(title, text, items, o) {
+    const p = $('pChoice'), d = isTalk(title, items, o); p.classList.toggle('dlg', d); if (!d) return; const who = (o && o.who) || title.replace(/^💬\s*/, ''), n = figure(who); if (n) partner = n; on(); shot(false); st.sel = false; $('chTitle').textContent = who; $('chList').querySelectorAll('button').forEach((b, i) => { b.style.setProperty('--i', i); if (i < 9) b.dataset.nr = i + 1; });
+  }
+  /** Antwort wird erst gesprochen, dann passiert sie; true = übernommen */
+  function answer(it) { const p = $('pChoice'); if (!p.classList.contains('dlg')) return false; if (st.sel) return true; const t = String(it.label).replace(/^[^\wÄÖÜäöü„“"]+/, '').trim(), sp = /^„/.test(t) || /[?!.,]/.test(t) && t.length > 9; if (!sp) return false; st.sel = true; const q = t.replace(/^„|“$/g, ''), el = $('storyTalk'); el.innerHTML = '<b>' + C.esc(S.name || 'Du') + '</b><p></p>'; el.dataset.w = 'du'; el.hidden = false; p.classList.add('said'); line('Du', q, el); const ms = Math.min(1700, 520 + q.length * 24); setTimeout(() => { p.classList.remove('said'); full(); if (!RW.Story.talking) el.hidden = true; st.sel = false; if (G.panel === 'pChoice') it.run(); }, ms); return true; }
+
+  // ---------------------------------------------------------------- Passanten: echte kleine Gespräche mit Folgen
+  const RE = {
+    lob: { l: ['Dein Style ist der Hammer!', 'Du hast eine richtig gute Ausstrahlung.', 'Ich mag, wie du läufst. Sehr entschlossen.'], a: ['Oh! Danke, das rettet meinen Tag.', 'Sag das bitte noch mal, wenn meine Ex vorbeikommt.', 'Du bist ja süß. Moment, ich werde rot.'], m: 'clap', n: 2 },
+    witz: { l: ['Was macht ein DJ beim Bäcker? Brötchen auflegen!', 'Kennst du den Nullturm? Null Humor!', 'Treffen sich zwei Radios. Rauscht das eine: Lange nicht gehört!'], a: ['Haha! Der war so schlecht, dass er gut war.', 'Haha, nein. Einfach nein. Okay, doch.', 'Den erzähle ich weiter und behaupte, er ist von mir.'], m: 'laugh', n: 1, fail: ['Hm. Den muss ich erst übersetzen.', 'Ich lache später. Vielleicht Dienstag.'] },
+    tipp: { l: ['Weißt du, wo hier was los ist?'], a: ['Klar! Da drüben gibt’s noch was Graues zum Bemalen. Ich zeig’s dir auf der Karte.', 'Am Hauptbahnhof ist immer Leben. Und vom Flughafen aus geht’s auf eine Insel, die ist ein Traum.', 'Probier mal die dreizehn Geheimnisse. Mein Cousin kennt zwei davon.'], m: 'talk', n: 1 },
+    frech: { l: ['Du stehst mir im Weg.', 'Na, heute schon produktiv rumgestanden?'], a: ['Ich STEHE hier nicht. Ich posiere.', 'Charmant wie eine Ampelphase.', 'Pass auf, sonst singe ich.'], m: 'wave', n: -1 }
+  };
+  function replies(n) {
+    const F = S.kennt || (S.kennt = {}), k = n.name || 'Passant', v = F[k] | 0, go = id => () => { const r = RE[id], bad = r.fail && Math.random() < .3, q = pick(r.l), a = bad ? pick(r.fail) : pick(r.a); F[k] = Math.max(-5, Math.min(10, v + (bad ? 0 : r.n))); const ks = Object.keys(F); if (ks.length > 60) delete F[ks[0]]; G.talk.lines = [{ t: q, me: 1 }, { t: a, mood: bad ? 'talk' : r.m }, ...(F[k] >= 6 && v < 6 ? [{ t: 'Weißt du was? Wir sind jetzt offiziell befreundet. Hier, für dich.', gift: 1 }] : [])]; G.talk.i = 0; G.talk.re = 1; if (id === 'tipp') { const z = RW.Welt.spots()[0]; if (z) RW.Faden.goal('Tipp von ' + k, 'Schau auf die Karte: der farbige Punkt in deiner Nähe', 'welt'); setTimeout(() => RW.Faden.goal(null, null, 'welt'), 9000); } RW.Life.effect({ social: r.n > 0 ? 8 : 3, fun: id === 'witz' ? 8 : 2 }); C.showTalk(); };
+    return [{ label: 'Kompliment machen', run: go('lob') }, { label: 'Witz erzählen', run: go('witz') }, { label: 'Nach einem Tipp fragen', run: go('tipp') }, { label: 'Frech sein', run: go('frech') }];
+  }
+  /** Fenster „Ansprechen“ (js/game.js showTalk): Zeile sprechen lassen */
+  function person(n, o) { partner = n; if (o.gift) { C.spark(8, 'Neue Freundschaft'); RW.Pride._ && RW.Pride._.confetti(2); } const box = { querySelector: () => $('talkText') }; $('pTalk').classList.toggle('me', !!o.me); if (o.me) $('talkName').textContent = S.name || 'Du'; line(o.me ? 'Du' : n.name, o.t, box); partner = n; shot(!!o.me); if (o.mood && n.fig) n.fig.play(o.mood, { fade: .2 }); }
+  RW.Talk = { init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; _a = new T.Vector3(); _b = new T.Vector3(); }, line, full, tick, camera, choices, answer, replies, person, end, get typing() { return !!typ; }, get on() { return st.on; }, set partner(n) { partner = n; } };
+})(typeof window !== 'undefined' ? window : globalThis);
