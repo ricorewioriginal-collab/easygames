@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "80c79d5f1258",
- "generated": "2026-12-26T05:18:41+01:00",
- "commit": "489c67103bdec5bc8899ff922649ab40e81069cf",
+ "version": "079025c2503b",
+ "generated": "2026-12-26T05:42:42+01:00",
+ "commit": "bb8e6a6e038be569857adc91746141af4ddf69be",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -8958,8 +8958,8 @@
   },
   {
    "p": "cloud/anmacha-ach.js",
-   "s": 25204,
-   "h": "4597fbb3b9868dbb15e91a2f7399e5c2221d734b03ca89f0e9e1b3f420feaa09"
+   "s": 25222,
+   "h": "072f6e79afc44724af785f8f75a1ba1724fc669b9150fd2a25b9f3e42b050933"
   },
   {
    "p": "cloud/anmacha-board.js",
