@@ -62,3 +62,6 @@ Figuren im Märchengarten nach gemeinfreien Märchen (Brüder Grimm, Hans Christ
 
 ## LED-Wände und Innenräume
 Bilder in `assets/led/` und Texte in `data/pride-wand.json`: PRIDE by RicoReWi (pride.ricorewi.de), RicoReWi.de und RicoReWi Radio, eigene Inhalte. Die 25 Innenräume (`js/innenhaus.js`) sind selbst gebaut.
+
+## Medienwelt und Podcast Studio
+Texte, Quizfragen und 277 Sprachaufnahmen in `data/podcast.json` und `assets/podcast/`: aus „AnMaCha Podcast Tycoon“ (eigenes Spiel, `../anmacha-podcast-tycoon`), übernommen mit `tools/make-world-podcast.cjs`. Katze `assets/podcast/cat.glb`: Quaternius „Ultimate Monsters“, CC0. Geschichte „Dreizehn Frequenzen“, Wandbilder, Rampen, Funkmasten und Spielzeug sind selbst gebaut.

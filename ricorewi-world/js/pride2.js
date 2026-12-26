@@ -16,7 +16,7 @@
   const car = (kind, color) => { const m = RW.Engine.carClone(kind, color); G.areas.city.group.add(m); return m; };
   function runner(m, pts, loop) { let s = 0; const seg = pts.slice(loop ? 0 : 1).map((p, i) => loop ? [p, pts[(i + 1) % pts.length]] : [pts[i], p]).map(([a, b]) => [a, b, Math.hypot(b[0] - a[0], b[1] - a[1])]), len = seg.reduce((n, q) => n + q[2], 0); return { m, len, get s() { return s; }, move(d) { s += d; let r = loop ? s % len : Math.min(s, len - .01); for (const [a, b, l] of seg) { if (r <= l) { const u = r / l, w = Math.atan2(b[0] - a[0], b[1] - a[1]); m.position.set(a[0] + (b[0] - a[0]) * u + Math.cos(w) * 2.2, 0, a[1] + (b[1] - a[1]) * u - Math.sin(w) * 2.2); m.rotation.y += Math.atan2(Math.sin(w - m.rotation.y), Math.cos(w - m.rotation.y)) * .14; return; } r -= l; } } }; }
   function chase(o) {   // dranbleiben: 24 s in Reichweite sammeln
-    C.openPanel(null); const m = car(o.kind || 'suv', o.color || '#6a6e76'), r = runner(m, LOOP, true); r.move(o.from || 40); act3 = { kind: 'chase', o, r, hold: 0, off: 0, m }; C.toast('🚨 ' + o.title + ' – steig in ein Auto und bleib dran!', 4200); C.renderCmd();
+    C.openPanel(null); const m = car(o.kind || 'suv', o.color || '#6a6e76'), r = runner(m, o.city ? [[-34, 34], [34, 34], [34, -34], [-34, -34]] : LOOP, true); r.move(o.from || 40); act3 = { kind: 'chase', o, r, hold: 0, off: 0, m }; C.toast('🚨 ' + o.title + ' – steig in ein Auto und bleib dran!', 4200); C.renderCmd();
   }
   function race(t) {
     if (!G.drive || G.drive.fly) return C.toast('🏎️ Steig zuerst in ein Auto (kein Flugauto) – vor der Werkstatt und am Straßenrand stehen welche.', 4200);
@@ -24,7 +24,7 @@
   }
   function stop() { if (!act3) return; if (act3.m) G.areas.city.group.remove(act3.m); if (act3.kind === 'rings') RW.Future.stopRings(); act3 = null; H.unmark(); H.goal(); C.renderCmd(); }
   function run3(dt, out) {
-    const k = act3, p = G.player.pos; if (!out) { stop(); C.toast('Abgebrochen – du hast das Viertel verlassen'); return; }
+    const k = act3, p = G.player.pos; if (!out) { stop(); C.toast('Abgebrochen – du bist nicht mehr draußen'); return; }
     if (k.kind === 'chase') {
       const d = Math.hypot(k.m.position.x - p.x, k.m.position.z - p.z), inCar = !!G.drive; k.r.move((!inCar ? 3 : d < 14 ? 12.4 : d < 30 ? 10.4 : 8) * dt); H.mark(k.m.position.x, k.m.position.z); if (inCar && d < 28) k.hold += dt; k.off = inCar && d > 85 ? k.off + dt : 0;
       H.goal('🚨 ' + k.o.title, inCar ? Math.round(d) + ' m · ' + (d < 28 ? 'dranbleiben ' : 'näher ran! ') + Math.min(100, Math.round(k.hold / 24 * 100)) + ' %' : 'Steig in ein Auto'); if (k.off > 9) { stop(); return C.toast('Der Wagen ist entwischt. Versuch es gleich noch einmal.', 3800); } if (k.hold >= 24) { const f = k.o.done; stop(); C.sfx(990); f(); }
@@ -104,7 +104,7 @@
   }
   function act(it) { if (it.kind === 'pcFerry') { ferry(); return true; } return false; }
   const races = () => TRACKS.filter(t => ((S.pc || {}).race || {})[t.id]).length;
-  RW.Pride2 = { ready: false, init(ctx, h) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; H = h; H.TR.tarek = { k: 'tq', list: tarek, name: 'Gitter und Glitzer' }; },
+  RW.Pride2 = { chase: o => chase(o), ready: false, init(ctx, h) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; H = h; H.TR.tarek = { k: 'tq', list: tarek, name: 'Gitter und Glitzer' }; },
     setup(x) { X = x; RW.Pride2.ready = true; RW.Inseln.names(x.isles); RW.Minis.GAMES.casting.cues = x.cues; Object.assign(P(), { police: { x: RW.Future.CITY.police.x + 1.4, z: RW.Future.CITY.police.z, ry: 1.57, name: 'Polizeiwache' } }); const s = H.q(); if (s.v !== 2) { if ((s.q | 0) >= 35) { s.q = 38; s.f.ende = true; } else if ((s.q | 0) === 34) s.q = 33; s.v = 2; } },
     flut, tick, act, busy: () => !!act3, stop, garage, school, radio, live, liveGo, ferry, isleTalk, done, races, floatColor, dressFloat, isleInfo: () => done() + ' von 9 geholfen', _: { chase, race, TRACKS, st, act3: () => act3, tarek, tune, show, float, fly, mine, own: () => own } };
   void N; void me;
