@@ -73,7 +73,7 @@
   }
   function uvBox(w, h, d) {   // Kasten mit gleichmäßigen Fenstern an den Seiten
     const g = new T.BoxGeometry(w, h, d), u = g.attributes.uv, n = g.attributes.normal;
-    for (let i = 0; i < u.count; i++) { const side = Math.abs(n.getY(i)) < .5, len = Math.abs(n.getX(i)) > .5 ? d : w; if (side) u.setXY(i, u.getX(i) * Math.max(1, Math.round(len / 14)), u.getY(i) * h / 34); else u.setXY(i, 0.01, 0.01); }
+    for (let i = 0; i < u.count; i++) { const side = Math.abs(n.getY(i)) < .5, len = Math.abs(n.getX(i)) > .5 ? d : w; if (side) u.setXY(i, u.getX(i) * Math.max(1, Math.round(len / 14)), u.getY(i) * h / 34); else u.setXY(i, 0.12, 0.999); }   // Dach: dunkle Fuge der Fassadentextur (kein Leuchtstreifen)
     return g;
   }
   const col = (a, x, z, w, d, h) => { const c = E.rect(x, z, w, d); c.h = h; a.colliders.push(c); return c; };
@@ -107,7 +107,7 @@
       [-220, -246, 20, 10, 70, 0], [-190, -246, 16, 10, 48, 1], [-150, -246, 20, 10, 60, 2], [-118, -246, 16, 10, 46, 0], [-86, -210, 10, 18, 44, 1], [-86, -180, 10, 14, 56, 2], [-86, -148, 10, 18, 38, 0]];
     for (const [x, z, w, d, h, f] of towers) {
       geos[f].push(at(uvBox(w, h, d), x, h / 2, z)); geos[f].push(at(uvBox(w * .62, 8, d * .62), x, h + 4, z)); col(a, x, z, w, d, h + 8);
-      const e = edges[['c', 'v', 'p'][f]]; for (const sx of [-1, 1]) for (const sz of [-1, 1]) e.push(at(new T.BoxGeometry(.16, h, .16), x + sx * w / 2, h / 2, z + sz * d / 2)); e.push(at(new T.BoxGeometry(w + .3, .25, d + .3), x, h, z));
+      const e = edges[['c', 'v', 'p'][f]]; for (const sx of [-1, 1]) for (const sz of [-1, 1]) e.push(at(new T.BoxGeometry(.16, h, .16), x + sx * w / 2, h / 2, z + sz * d / 2)); for (const q of [-1, 1]) e.push(at(new T.BoxGeometry(w + .3, .25, .16), x, h, z + q * d / 2), at(new T.BoxGeometry(.16, .25, d + .3), x + q * w / 2, h, z));
     }
     // Nullturm: Wahrzeichen (Kegelstumpf mit Ringen)
     { const nx = -135, nz = -200, g = new T.CylinderGeometry(5.5, 9, 74, 8, 1); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 4, u.getY(i) * 2.4); g.translate(nx, 37, nz); geos[1].push(g); col(a, nx, nz, 16, 16, 74); col(a, nx, nz, 11, 11, 76);
