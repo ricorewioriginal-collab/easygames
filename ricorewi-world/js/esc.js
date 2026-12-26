@@ -138,7 +138,7 @@
     heads.forEach(([x, y, z], i) => {
       const pivot = new T.Group(); pivot.position.set(x, y, z); G.add(pivot);
       const hd = E.box(0.5, 0.6, 0.5, metal); hd.castShadow = false; pivot.add(hd);
-      const m = new T.MeshBasicMaterial({ color: new T.Color('#ff3df0'), transparent: true, opacity: 0.16, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false });
+      const m = new T.MeshBasicMaterial({ color: new T.Color('#ff3df0'), transparent: true, opacity: 0.16, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false }); RW.Echt.strahl(m);
       const b = new T.Mesh(cone, m); b.scale.set(1, y + 0.5, 1); pivot.add(b);
       const lens = new T.Mesh(new T.CircleGeometry(0.2, 12), glowM('#ffffff', 3)); lens.rotation.x = Math.PI / 2; lens.position.y = -0.31; pivot.add(lens);
       beams.push({ pivot, m, i, ph: i * 0.7, row: i < 9 ? 0 : i < 15 ? 1 : 2 });
@@ -228,7 +228,7 @@
       { look: D.TEAM.ricorewi.look, x: -10.6, z: 14, ry: Math.PI / 2, kind: 'team', team: 'ricorewi', anim: 'idle', name: 'ricorewi' },
       { look: D.TEAM.andrew.look, x: 10.6, z: 11.5, ry: -Math.PI / 2, kind: 'team', team: 'andrew', anim: 'idle', name: 'Andrew' }
     ];
-    for (let i = 0; i < [3, 6, 8][E.q]; i++) a.extraNpcs.push({ seed: 900 + i, x: -7 + (i % 4) * 4.6 + (i > 3 ? 2 : 0), z: 1 + Math.floor(i / 4) * 3.5, ry: Math.PI, kind: 'stand', anim: i % 2 ? 'arms' : 'dance', name: D.NAMES[(i * 3 + 5) % D.NAMES.length], talk: i });
+    for (let i = 0; i < [3, 6, 8][E.q]; i++) a.extraNpcs.push({ seed: 900 + i, x: -7 + (i % 4) * 4.6 + (i > 3 ? 2 : 0), z: 1 + Math.floor(i / 4) * 3.5, ry: Math.PI, kind: 'stand', anim: i % 2 ? 't_s_jubel' : 't_s_wippen', name: D.NAMES[(i * 3 + 5) % D.NAMES.length], talk: i });
     a.updates.push(tick);
     a.danceFloor = E.rect(0, -6, 26, 20);
     loadNews();
@@ -302,7 +302,7 @@
   function liveEnd() {
     if (live.ended) return; live.ended = true;
     startShow(false); C.toast('💯 Douze points! Gleich kommt der nächste Auftritt …', 3500);
-    perf.crew.bow = true; perf.crew.lead && perf.crew.lead.play('wave', { fade: 0.3 });
+    perf.crew.bow = true; perf.crew.lead && perf.crew.lead.play('t_s_bogen');
     setTimeout(liveNext, 7000);
   }
   async function livePerformers(got) {
@@ -315,17 +315,18 @@
     perf.crew.auto = false; perf.figs = perf.crew.figs;
   }
   /** Ablauf eines echten Auftritts entlang der Videolänge: Intro → Laufsteg → B-Bühne (Show-Moment im Refrain) → zurück → Verbeugung */
+  const SA = () => (perf.crew.S && perf.crew.S.leadMoves || ['t_s_sing'])[0];   // Haltung passend zum Stil: Pop, Ballade, Rock, Rap
   function liveTick(dt) {
     const f0 = perf.crew.lead, scr = A.liveScr; if (!f0) { perf.crew.tick(dt, performance.now() / 1000); return null; }
     const cur = scr.time != null && scr.timeAt ? scr.time + (scr.paused ? 0 : (performance.now() - scr.timeAt) / 1000) : (performance.now() - live.start) / 1000;
     const dur = scr.dur > 30 ? scr.dur : 180, u = Math.min(1, cur / dur), d = perf.d;
     let x = 0, z = -21, an = 'dance';
-    if (u < 0.12) an = u < 0.04 ? 'idle' : 'talk';
+    if (u < 0.12) an = u < 0.04 ? 'idle' : SA();
     else if (u < 0.22) { z = -21 + (u - 0.12) / 0.1 * 18.5; an = 'walk'; }
-    else if (u < 0.72) { z = -2.5; x = Math.sin(cur * 0.6) * 1.4; an = ['dance', 'cheer', 'dance3', 'wave'][Math.floor(cur / 7) % 4]; }
+    else if (u < 0.72) { z = -2.5; x = Math.sin(cur * 0.6) * 1.4; an = SA(); }
     else if (u < 0.82) { z = -2.5 - (u - 0.72) / 0.1 * 18.5; an = 'walk'; }
-    else an = live.ended ? 'wave' : u > 0.96 ? 'wave' : 'dance';
-    if (perf.crew.S && perf.crew.S.slow && an !== 'walk' && an !== 'wave') an = ['idle', 'talk', 'idle'][Math.floor(cur / 9) % 3];   // Ballade: ruhig stehen statt tanzen
+    else an = live.ended ? 't_s_bogen' : u > 0.96 ? 'wave' : SA();
+       // Ballade: ruhig stehen statt tanzen
     f0.root.position.set(x, STAGE.h, z); f0.root.rotation.y = an === 'walk' && u >= 0.72 ? Math.PI : 0;
     if (f0.curName !== an) f0.play(an, { fade: 0.3 });
     if (d && !d.showDone && u >= 0.55) { d.showDone = true; startShow(false); }
@@ -340,16 +341,16 @@
     const el = (Date.now() - slot * PERF_LEN) / 1000, d = perf.d;
     // Ablauf: Hauptbühne → über den Laufsteg → B-Bühne (Refrain mit Show-Moment) → zurück → Verbeugung
     let x = 0, z = -21, an = 'dance';
-    if (el < 8) { an = el < 2 ? 'idle' : 'arms'; }
+    if (el < 8) { an = el < 2 ? 'idle' : SA(); }
     else if (el < 15) { z = -21 + (el - 8) / 7 * 18.5; an = 'walk'; }
-    else if (el < 36) { z = -2.5; an = Math.floor(el / 4) % 2 ? 'dance' : 'arms'; x = Math.sin(el * 0.8) * 1.2; }
+    else if (el < 36) { z = -2.5; an = SA(); x = Math.sin(el * 0.8) * 1.2; }
     else if (el < 43) { z = -2.5 - (el - 36) / 7 * 18.5; an = 'walk'; }
-    else { an = el < 47 ? 'arms' : 'yes'; }
-    if (perf.crew.S && perf.crew.S.slow && an !== 'walk' && an !== 'yes') an = el % 18 < 9 ? 'idle' : 'talk';
+    else { an = el < 46 ? SA() : 't_s_bogen'; }
+    
     f0.root.position.set(x, STAGE.h, z); f0.root.rotation.y = an === 'walk' && el >= 36 ? Math.PI : 0;
     if (f0.curName !== an) f0.play(an, { fade: 0.25 });
     if (d && !d.showDone && el >= 22 && el < 24) { d.showDone = true; startShow(false); }
-    perf.crew.bow = el >= 43; perf.crew.tick(dt, t);
+    perf.crew.bow = el >= 46; perf.crew.tick(dt, t);
     return f0.root.position;
   }
 

@@ -182,7 +182,7 @@
     if (q.fig.root.parent !== C.G.area.group) C.G.area.group.add(q.fig.root);
     if (d > 12) q.pos.set(tx, 0, tz);
     if (d > 0.25) { const sp = Math.min(d * 3, 7), st = Math.min(d, sp * dt); q.pos.x += dx / d * st; q.pos.z += dz / d * st; q.ry = Math.atan2(dx, dz); q.fig.play(sp > 4.5 ? 'jog' : 'walk'); }
-    else q.fig.play(['dance', 'arms', 'ninja', 'punch'].includes(r.anim) ? 'dance' : r.anim === 'sit' ? 'sit' : r.anim === 'down' ? 'sleep' : 'idle');
+    else q.fig.play((/^t_/.test(r.anim) || ['dance', 'arms', 'ninja', 'punch'].includes(r.anim)) ? 'dance' : r.anim === 'sit' ? 'sit' : r.anim === 'down' ? 'sleep' : 'idle');
     q.fig.update(dt);
     q.fig.root.visible = r.fig.root.visible && r.anim !== 'drive';
     q.fig.root.position.set(q.pos.x, fly && d < 0.5 ? r.pos.y + 1.48 : 0, q.pos.z); q.fig.root.rotation.y = q.ry;

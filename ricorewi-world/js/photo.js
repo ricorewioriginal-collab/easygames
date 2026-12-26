@@ -4,7 +4,7 @@
   'use strict';
   const RW = root.RW = root.RW || {};
   let C, E, bar = null, pi = 0, ci = 0, frozen = false;
-  const POSES_REAL = [['idle', '🧍 Stehen'], ['wave', '👋 Winken'], ['cheer', '🙌 Jubeln'], ['dance', '💃 Tanzen'], ['dance2', '🕺 Shuffle'], ['dance3', '🪩 Disco'], ['phone', '🤳 Selfie'], ['laugh', '😂 Lachen'], ['clap', '👏 Klatschen'], ['talk', '🗣️ Erzählen']];
+  const POSES_REAL = [['t_babydoll', 'Babydoll'], ['t_gangnam', 'Gangnam'], ['t_callme', 'Call Me'], ['t_s_flex', 'Muskeln zeigen'], ['idle', '🧍 Stehen'], ['wave', '👋 Winken'], ['cheer', '🙌 Jubeln'], ['dance', '💃 Tanzen'], ['dance2', '🕺 Shuffle'], ['dance3', '🪩 Disco'], ['phone', '🤳 Selfie'], ['laugh', '😂 Lachen'], ['clap', '👏 Klatschen'], ['talk', '🗣️ Erzählen']];
   const POSES_KIT = [['idle', '🧍 Stehen'], ['yes', '👋 Winken'], ['arms', '🙌 Jubeln'], ['dance', '💃 Tanzen'], ['ninja', '🥷 Ninja']];
   const CAMS = [{ n: 'Porträt', d: 2.4, p: 0.06, h: 0.25 }, { n: 'Ganzkörper', d: 4.2, p: 0.12, h: 0 }, { n: 'Von oben', d: 5.5, p: 0.75, h: 0 }, { n: 'Weit', d: 9, p: 0.22, h: 0 }];
   const $ = id => document.getElementById(id);

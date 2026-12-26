@@ -145,7 +145,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r, y) => collide(a, p, r, y), travel: d => travel(d), today, chatSay: t => sendText(t), openMap: () => openMap(), setRadio: x => setRadio(x), rebuild: () => rebuildPlayer(), showTalk: () => showTalk() };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Vice.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx);
+    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -270,7 +270,7 @@
   function rebuildPlayer() {
     clearTimeout(rebuildT);
     rebuildT = setTimeout(async () => {
-      const old = G.player.fig, fig = await E.kit.make(S.look);
+      const old = G.player.fig, fig = await E.kit.make(RW.Sport.cur ? Object.assign({}, S.look, { sport: RW.Sport.cur }) : S.look);
       const parent = old.root.parent; old.dispose(); G.player.fig = fig; if (parent) parent.add(fig.root);
       ON.lookChanged();
     }, 180);
@@ -353,9 +353,9 @@
     for (const b of D.BRAINROT.filter(x => x.area === a.id || (x.area === 'pool' && a.pool))) { const gs = D.brainrotGuest(b); if (b.area === 'pool' && a.pool) { gs.x = a.pool.ox - b.x; gs.z = a.pool.oz - b.z; } const fig = RW.Guests3D.brainrot(b.br, 1.45); if (!fig) continue; a.group.add(fig.root); const n = { fig, pos: new T.Vector3(gs.x, 0, gs.z), ry: 0, kind: 'guest', guest: gs, name: gs.name, at: 0 }; fig.root.position.copy(n.pos); a.npcs.push(n); }
     if (a.pool) {   // Freibad (Stadtteil im Süden): Badegäste, Schwimmer, Leute auf den Liegen, Bademeister
       const P = a.pool, wi = P.wi || [];
-      await Promise.all(Array.from({ length: [2, 4, 6][E.q] }, (_, i) => { const k = wi[(i * 3) % Math.max(1, wi.length)] || 0, p = a.walk[k]; const l = randLook(400 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.people = ''; return add(l, { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[(i + 3) % D.NAMES.length], talk: i, fan: 'yourtime-fm', zone: 'pool' }); }));
-      for (let i = 0; i < [2, 4, 6][E.q]; i++) { const l = randLook(500 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.people = ''; l.hat = null; await add(l, { x: P.ox + 9 - i * 3.5, z: P.oz + 10 - (i % 3) * 3.5, ry: -Math.PI / 2, kind: 'swimmer', anim: 'swim', name: D.NAMES[(i + 9) % D.NAMES.length], talk: i + 4, dir: i % 2 ? 1 : -1, y: -1.3, sx0: P.ox - 10.5, sx1: P.ox + 10.5 }); }
-      for (const [i, lg] of a.loungers.slice(0, [2, 4, 6][E.q]).entries()) { const l = randLook(600 + i); l.topStyle = 'tank'; l.bottomStyle = 'shorts'; l.people = ''; l.hat = { type: 'sunglasses', color: '#111' }; await add(l, { x: lg.x - 1.2, z: lg.z, ry: Math.PI / 2, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 13) % D.NAMES.length], talk: i + 1, fan: 'yourtime-fm' }); }
+      await Promise.all(Array.from({ length: [2, 4, 6][E.q] }, (_, i) => { const k = wi[(i * 3) % Math.max(1, wi.length)] || 0, p = a.walk[k]; const l = randLook(400 + i); l.sport = 'bade'; return add(l, { x: p[0], z: p[1], kind: 'walker', at: k, to: k, name: D.NAMES[(i + 3) % D.NAMES.length], talk: i, fan: 'yourtime-fm', zone: 'pool' }); }));
+      for (let i = 0; i < [2, 4, 6][E.q]; i++) { const l = randLook(500 + i); l.sport = 'bade'; l.hat = null; await add(l, { x: P.ox + 9 - i * 3.5, z: P.oz + 10 - (i % 3) * 3.5, ry: -Math.PI / 2, kind: 'swimmer', anim: 'swim', name: D.NAMES[(i + 9) % D.NAMES.length], talk: i + 4, dir: i % 2 ? 1 : -1, y: -1.3, sx0: P.ox - 10.5, sx1: P.ox + 10.5 }); }
+      for (const [i, lg] of a.loungers.slice(0, [2, 4, 6][E.q]).entries()) { const l = randLook(600 + i); l.sport = 'bade'; await add(l, { x: lg.x - 1.2, z: lg.z, ry: Math.PI / 2, kind: 'stand', anim: 'idle', name: D.NAMES[(i + 13) % D.NAMES.length], talk: i + 1, fan: 'yourtime-fm' }); }
       await add({ body: 'm', skin: '#d39a6a', hair: { style: 'buzz', color: '#1d1612' }, top: '#e0503a', topStyle: 'tank', bottom: '#e0503a', bottomStyle: 'shorts', shoes: '#f5f5ff', hat: { type: 'cap', color: '#e0503a' } }, { x: P.ox + 4, z: P.oz - 2.6, ry: 0, kind: 'stand', anim: 'idle', name: 'Bademeister Bernd', talk: 0, y: 2 });
     } else if (a.extraNpcs) {
       for (const o of a.extraNpcs) await add(o.look || randLook(o.seed), o);
@@ -442,7 +442,7 @@
         if (pressed(0)) runCmd(G.cmdSel);   // A: gewählter Befehl
         if (pressed(1)) back();              // B: zurück / Menü
         if (pressed(2)) { if (G.build) { RW.Build.rotate(); renderCmd(); } else if (!flying) jump(); }              // X: springen (Baumodus: drehen)
-        if (pressed(3)) { if (G.build) RW.Build.key({ code: 'KeyB' }); else { G.sub = 'emote'; G.cmdSel = 0; renderCmd(); } }   // Y: Emotes (Baumodus: Katalog)
+        if (pressed(3)) { if (G.build) RW.Build.key({ code: 'KeyB' }); else { G.sub = 'tanz'; G.cmdSel = 0; renderCmd(); } }   // Y: Emotes (Baumodus: Katalog)
         if (pressed(12)) moveSel(-1); if (pressed(13)) moveSel(1);
         if (pressed(9)) openPanel('pMenu'); if (pressed(8)) openMap();
         if (armed) { if (pressed(4)) RW.Action.pick(-1); if (pressed(5)) RW.Action.pick(1); } else { if (pressed(4)) G.cam.yaw += 0.6; if (pressed(5)) G.cam.yaw -= 0.6; }
@@ -467,11 +467,12 @@
     for (const n of G.area.npcs) { if (n.down || n.off || n.flee > 0 || ['cop', 'gang', 'target', 'vega', 'bot', 'faden', 'podfan'].includes(n.kind)) continue; if (n.kind === 'dancer' && G.area.id.startsWith('club:') && false) continue; const d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z); if (d < 1.9 && d < bd) { bd = d; best = { kind: 'npc', npc: n, label: 'Mit ' + n.name + ' reden' }; } }
     for (const r of ON.list()) { if (!r.fig || ON.muted.has(r.id)) continue; const d = Math.hypot(r.pos.x - p.x, r.pos.z - p.z); if (d < 2.2 && d < bd) { bd = d; best = { kind: 'player', r, label: 'Mit ' + r.name + ' …' }; } }
     const lf = RW.Life.near(p, bd); if (lf) best = lf.best;
-    return best;
+    return best || RW.Disco.near();
   }
   function cmdList() {
     if (G.build) return RW.Build.cmds();
-    if (G.sub === 'emote') return D.EMOTES.filter(e => (e.free || owns(e.shop)) && (!e.real || G.player.fig.people)).map(e => ({ icon: e.icon, label: e.name, run: () => emote(e.id) })).concat(touch ? [{ icon: '🗨️', label: 'Sagen …', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } }] : [], [{ icon: '🤳', label: 'Posen …', run: () => { G.sub = null; RW.Szene.poses(); } }, { icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 1; renderCmd(); } }]);
+    if (G.sub === 'tanz') return [{ icon: '💃', label: 'Mit der Crowd', run: () => RW.Disco.tanz('crowd') }].concat(RW.Tanz.LIST.map(k => ({ icon: '💃', label: RW.Tanz.name(k), run: () => RW.Disco.tanz('t_' + k) })), [{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; renderCmd(); } }]);
+    if (G.sub === 'emote') return [{ icon: '💃', label: 'Tänze …', run: () => { if (touch) { G.sub = null; RW.Disco.toggle(); } else { G.sub = 'tanz'; G.cmdSel = 0; } renderCmd(); } }].concat(D.EMOTES.filter(e => !e.tanz && (e.free || owns(e.shop)) && (!e.real || G.player.fig.people)).map(e => ({ icon: e.icon, label: e.name, run: () => emote(e.id) }))).concat(touch ? [{ icon: '🗨️', label: 'Sagen …', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } }] : [], [{ icon: '🤳', label: 'Posen …', run: () => { G.sub = null; RW.Szene.poses(); } }, { icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 1; renderCmd(); } }]);
     if (G.sub === 'say') return D.PHRASES.map((t, i) => ({ icon: '🗨️', label: t, run: () => say(i) })).concat([{ icon: '◀', label: 'Zurück', run: () => { G.sub = null; G.cmdSel = 3; renderCmd(); } }]);
     const n = G.near;
     return [
@@ -479,6 +480,7 @@
       { icon: '📱', label: 'Handy', run: () => RW.Handy.open() }, ...RW.Welt.cmds(), ...RW.Podcast.cmds(), { icon: '🧸', label: 'Spielzeugkiste', run: () => RW.Welt.box() },
       ...RW.Action.cmds(), ...RW.Story.cmds(),
       ...RW.Snacks.cmds(),
+      { icon: '💃', label: 'Tanzen', run: () => RW.Disco.toggle() },
       { icon: '💃', label: 'Emotes', run: () => { G.sub = 'emote'; G.cmdSel = 0; renderCmd(); } },
       { icon: '💬', label: 'Chat', run: () => roomChat(true) },
       { icon: '🗨️', label: 'Sagen', run: () => { G.sub = 'say'; G.cmdSel = 0; renderCmd(); } },
@@ -713,7 +715,7 @@
   }
   // Zusammen tanzen (wie in Club Cooee): Figur und Gegenüber tanzen synchron zueinander gedreht
   function pairDance(n) {
-    closeTalk(); const p = G.player, an = ['dance', 'dance2', 'dance3'][(Math.random() * 3) | 0];
+    closeTalk(); const p = G.player, an = 't_' + RW.Tanz.LIST[(Math.random() * RW.Tanz.LIST.length) | 0];
     const dx = n.pos.x - p.pos.x, dz = n.pos.z - p.pos.z, d = Math.hypot(dx, dz) || 1;
     p.pos.set(n.pos.x - dx / d * 1.1, 0, n.pos.z - dz / d * 1.1); p.ry = Math.atan2(dx, dz); n.ry = p.ry + Math.PI; n.fig.root.rotation.y = n.ry;
     p.emote = { id: 'pair', anim: an, loop: true }; p.emoteT = 1e9; p.fig.play(an, { restart: true, fade: 0.2 });
@@ -1105,7 +1107,8 @@
       ticket: () => S.nameTk || '',
       onNameTaken: nm => { if (S.name === nm) return; toast('🔒 Der Name „' + S.name + '“ gehört schon jemand anderem – du spielst als ' + nm + '. Im Titelbild kannst du einen eigenen wählen.', 6000); S.name = nm; S.nameTk = ''; save(); },
       look: () => S.look,
-      player: () => { const p = G.player; return { x: +p.pos.x.toFixed(2), y: +(p.pose ? p.poseY : p.y).toFixed(2), z: +p.pos.z.toFixed(2), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.pose === 'sit' ? 'sit' : p.pose === 'lie' ? 'down' : p.fig.curName || 'idle', h: p.hold || ''  }; },
+      player: () => { const p = G.player, tz = !G.drive && RW.Tanz.code(p.fig.curName), q = (v, k) => tz || p.fig.curName === 'dance3' ? (Math.round(v * 10) * 10 + k) / 100 : +v.toFixed(2);   // Tanznummer reist in der zweiten Nachkommastelle mit (Bewegung „dance3“)
+        return { x: q(p.pos.x, tz % 10), y: +(p.pose ? p.poseY : p.y).toFixed(2), z: q(p.pos.z, tz / 10 | 0), r: +p.ry.toFixed(2), an: G.drive ? 'drive' : p.pose === 'sit' ? 'sit' : p.pose === 'lie' ? 'down' : tz ? 'dance3' : /^t_/.test(p.fig.curName || '') ? 'dance' : p.fig.curName || 'idle', h: p.hold || '' }; },
       onAnim: (r, an) => remoteCar(r, an === 'drive'),
       onEvent: (r, k, v) => { if (k === 'msg') { const t = chatClean(v); if (t) { bubble(r, t, 6); chatLine(r.name, t); RW.Venues.onChat && RW.Venues.onChat(r.name, t, false); } } else if (k === 'say') { bubble(r, D.PHRASES[v | 0] || '…', 4); chatLine(r.name, D.PHRASES[v | 0] || '…'); } else if (k === 'chat') bubble(r, String(v), 7); else if (k === 'social') onSocial(r, v); },
       onBox: items => RW.Social.onBox(items),
@@ -1229,7 +1232,7 @@
     if (a.danceFloor && p.emote && p.emote.loop) {
       const f = a.danceFloor; if (p.pos.x > f.x0 && p.pos.x < f.x1 && p.pos.z > f.z0 && p.pos.z < f.z1) {
         p.danceT = (p.danceT || 0) + dt; quest('dance', dt); RW.Life.effect({ fun: dt * 0.6, social: dt * 0.25, energy: -dt * 0.1 });
-        const party = ON.list().filter(r => r.anim === 'dance' || r.anim === 'arms').length;   // Party-Bonus: mit anderen Spielern tanzen = doppelt so schnell
+        const party = ON.list().filter(r => /^t_/.test(r.anim) || r.anim === 'dance' || r.anim === 'arms').length;   // Party-Bonus: mit anderen Spielern tanzen = doppelt so schnell
         if (party && !G.partyToast) { G.partyToast = true; toast('🎉 Party-Bonus: Mit ' + party + (party === 1 ? ' anderem Spieler' : ' anderen Spielern') + ' tanzen bringt doppelt Funken!'); }
         if (p.danceT >= (party ? 3 : 6)) { p.danceT = 0; S.sparks += 1; hud(); save(); sfx(990); }
       }
@@ -1371,7 +1374,7 @@
     if (!G.area || !G.player) return;
     if (RW.Figur.on && RW.Figur.frame(dt)) return;   // Figur gestalten
     if (RW.Minis.cur && RW.Minis.frame(dt)) return;   // Minispiel auf der Bühne
-    readPad(dt); RW.Reise.tick(dt); RW.Reise.pre(); RW.Stadt.tick(dt); RW.Vice.tick(dt); RW.UI.tick(dt); RW.Talk.tick(dt);
+    readPad(dt); RW.Reise.tick(dt); RW.Reise.pre(); RW.Stadt.tick(dt); RW.Vice.tick(dt); RW.Sport.tick(dt); RW.Disco.tick(dt); RW.UI.tick(dt); RW.Talk.tick(dt);
     updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     RW.Action.tick(dt); RW.Story.tick(dt); RW.Szene.tick(dt); RW.Pride.tick(dt); RW.Podcast.tick(dt); RW.Koop.tick(dt); RW.Welt.tick(dt); RW.Faden.tick(dt); RW.Handy.tick(dt);
     for (const u of G.area.updates) u(dt, G.t);
@@ -1392,7 +1395,7 @@
     addEventListener('resize', () => E.renderer && E.resize());
     $('cmdList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) runCmd(+b.dataset.i); });
     $('btnAct').addEventListener('click', act); $('btnJump').addEventListener('click', jump);
-    $('btnEmote').addEventListener('click', () => { G.sub = G.sub === 'emote' ? null : 'emote'; G.cmdSel = 0; renderCmd(); });
+    $('btnEmote').addEventListener('click', () => RW.Disco.toggle());
     $('btnMenu').addEventListener('click', () => openPanel('pMenu'));
     $('prompt').addEventListener('click', act);
     $('now').addEventListener('click', openRadio);

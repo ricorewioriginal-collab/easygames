@@ -62,7 +62,7 @@
   }
   function joinGroup() {
     if (!offer) return; ON.event('social', 'gj:' + offer.leader); group = { leader: offer.leader, style: offer.style, until: offer.until, n: 2 };
-    const r = ON.remotes[offer.leader]; startDance(offer.style, r); offer = null; C.renderCmd();
+    const r = ON.remotes[offer.leader]; if (r && RW.Tanz.has(r.anim)) RW.Disco.tanz(r.anim); else startDance(offer.style, r); offer = null; C.renderCmd();
   }
   function showRing(pos, d) {
     hideRing(); const a = C.G.area; if (!a) return;
@@ -80,7 +80,7 @@
     const dancing = p.emote && p.emote.loop;
     if (!dancing) { if (pair) pair = null; if (group && group.leader !== ON.id) group = null; return; }
     // Bonus: zu zweit oder in der Gruppe tanzen (höchstens 40 Funken am Tag)
-    const partners = ON.list().filter(r => (r.anim === 'dance' || r.anim === 'arms' || r.anim === 'ninja' || r.anim === 'punch') && Math.hypot(r.pos.x - p.pos.x, r.pos.z - p.pos.z) < 6).length;
+    const partners = ON.list().filter(r => (r.anim === 'dance' || r.anim === 'arms' || r.anim === 'ninja' || r.anim === 'punch' || /^t_/.test(r.anim)) && Math.hypot(r.pos.x - p.pos.x, r.pos.z - p.pos.z) < 6).length;
     if (!partners) return;
     bonusT += dt;
     RW.Life.effect({ fun: dt * 0.8, social: dt * 0.6 });

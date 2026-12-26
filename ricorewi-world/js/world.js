@@ -9,7 +9,7 @@
 
   // ---------------------------------------------------------------- Grundgerüst
   E.init = function (canvas, quality) {
-    E.q = quality;   // 0 niedrig, 1 mittel, 2 hoch
+    if (RW.Echt) RW.Echt.init(T, quality); E.q = quality;   // 0 niedrig, 1 mittel, 2 hoch
     const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance', alpha: true });
     r.setClearColor(0x000000, 1);   // deckend; nur „Leinwand-Löcher“ (Kino-Video dahinter) schreiben Alpha 0
     r.setPixelRatio(Math.min(root.devicePixelRatio || 1, [1, 1.5, 2][quality]));
@@ -20,10 +20,11 @@
     E.texLoader = new T.TextureLoader();
     E.gltf = new T.GLTFLoader();
     E.kit = root.EasyFiguren.create({ THREE: T, GLTFLoader: T.GLTFLoader, base: '../figuren/', srgb: true });
-    const mk = E.kit.make; E.kit.make = async look => {
+    const mk = E.kitRaw = E.kit.make; E.kit.make = async look => {
+      if (look && look.sport && RW.Sport) { const f = await RW.Sport.make(look, look.sport).catch(e => { console.warn('Sportfigur', e); return null; }); if (f) return f; }
       // Echte Figur (js/people.js): look.people = Modell-Kennung; sonst Baukasten-Figur mit Merch-Aufdrucken und Tattoos
       if (look && look.people != null && look.people !== '' && RW.People) { const f = await RW.People.make(look.people, { size: look.size, look }).catch(() => null); if (f) return f; }
-      return mk(RW.Style ? RW.Style.kit(look) : look);
+      const kf = await mk(RW.Style ? RW.Style.kit(look) : look); return RW.Tanz ? RW.Tanz.wrap(kf) : kf;
     };
     E.pmrem = new T.PMREMGenerator(r);
     E.aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
@@ -203,17 +204,17 @@
     E.bloomTh = 0.9 + f * 1.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
     const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
     u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5);
-    u.hz.value.copy(lerpC(SKY.hz, f)); u.sunS.value = Math.max(0, 1 - Math.abs(f - .46) * 2.9); E.grade = E.grade || new T.Vector3(); E.grade.set(.55 + (1 - f) * .45, Math.max(0, 1 - Math.abs(f - .36) * 1.9), 1.16 + (1 - f) * .06);
+    u.hz.value.copy(lerpC(SKY.hz, f)); u.sunS.value = Math.max(0, 1 - Math.abs(f - .46) * 2.9); E.grade = E.grade || new T.Vector3(); E.grade.set(.55 + (1 - f) * .45, Math.max(0, 1 - Math.abs(f - .36) * 1.9), 1.06 + (1 - f) * .12);
     const el = f < .3 ? 0.55 : 0.12 + Math.max(0, f - .42) * 1.4; u.sunDir.value.set(-0.55, el, -0.8).normalize();
-    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.1;
-    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.42 + f * 0.5 + Math.max(0, .5 - Math.abs(f - .45)) * .7;
+    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.75;
+    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.42 + f * 0.12 + Math.max(0, .5 - Math.abs(f - .45)) * .7;
     (E.scene0 || E.scene).fog.color.copy(lerpC(SKY.mid, f)).lerp(lerpC(SKY.hz, f), .5).lerp(new T.Color('#0b0d1c'), 0.42 * (1 - f));
     const night = Math.max(0, 1 - f * 1.3);
     area.nightMats.forEach(m => { m.emissiveIntensity = Math.max(m.userData.nightMin || 0, night * (m.userData.nightMax || 1.4)); });
     area.lamps.forEach(l => { l.intensity = night * l.userData.max; });
-    E.renderer.toneMappingExposure = 1 - f * 0.08;
+    E.renderer.toneMappingExposure = 1 - f * 0.12;
     // Umgebungslicht (HDR) nachts dämpfen, sonst wirkt die Nacht wie ein trüber Tag
-    const envK = 0.18 + f * 0.82;
+    const envK = 0.18 + f * 0.6;
     area.group.traverse(o => { const m = o.material; if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .32 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; });
     area.night = night;
   };
@@ -417,7 +418,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Welt.build(a); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Disco.build(a); RW.Welt.build(a); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };
@@ -805,7 +806,7 @@
     for (const sx of [-5.6, 5.6]) { const s = box(1.6, 3.4, 1.4, spkM); s.position.set(sx, 1.7, -10.4); G.add(s); a.colliders.push(rect(sx, -10.4, 1.8, 1.6)); }
     // Lichtkegel (additiv), Spots
     const beamM = new T.MeshBasicMaterial({ color: c1, transparent: true, opacity: 0.12, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false });
-    const beamM2 = beamM.clone(); beamM2.color = c2;
+    const beamM2 = beamM.clone(); beamM2.color = c2; RW.Echt.strahl(beamM); RW.Echt.strahl(beamM2);
     const beams = [];
     for (let i = 0; i < 6; i++) { const geo = new T.ConeGeometry(1.4, 7.5, 24, 1, true); geo.translate(0, -3.75, 0); const b = new T.Mesh(geo, i % 2 ? beamM2 : beamM); b.position.set(-7.5 + i * 3, H - 0.2, -6); G.add(b); beams.push(b); }
     a.updates.push((dt, t) => beams.forEach((b, i) => { b.rotation.z = Math.sin(t * 0.9 + i) * 0.5; b.rotation.x = Math.cos(t * 0.7 + i * 1.3) * 0.4; }));
