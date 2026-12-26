@@ -97,6 +97,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <p class="wstate" id="worldState"></p>
       <div class="tiles">
         <button type="button" class="tile big" id="btnPlay"><i>▶</i><b>Spielen</b><small>Live-Welt betreten</small></button>
+        <button type="button" class="tile story" id="btnStory"><i>📖</i><b>Story</b><small>Die letzte Frequenz · ab 18</small></button>
         <button type="button" class="tile" id="btnTitleAvatar"><i>🧍</i><b>Figur</b><small>Aussehen gestalten</small></button>
         <button type="button" class="tile" id="btnTitleCloud"><i>☁️</i><b>Konto</b><small>Google &amp; Spielstand</small></button>
         <a class="tile" href="../"><i>🎮</i><b>Alle Spiele</b><small>easygames</small></a>
@@ -116,11 +117,11 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <div class="mhead"><div class="mprof"><i id="mProfIc">R</i><div><b id="mProfName">Gast</b><small id="mProfSub">RicoReWi City</small></div></div><b class="msp" id="mSparks">✨ 0</b></div>
       <button type="button" class="primary mresume" id="mResume">▶ Weiterspielen</button>
       <h3>🎮 Spielen</h3>
-      <div class="mgrid"><button type="button" class="mt" id="mMap"><i>🗺️</i><span>Karte</span></button><button type="button" class="mt" id="mQuests"><i>🎯</i><span>Aufgaben</span></button><button type="button" class="mt" id="mShop"><i>🛍️</i><span>Shop</span></button><button type="button" class="mt" id="mAvatar"><i>👗</i><span>Figur &amp; Outfits</span></button><button type="button" class="mt" id="mPhoto"><i>📸</i><span>Fotomodus</span></button><button type="button" class="mt" id="mHome"><i>🏠</i><span>Zuhause &amp; Bauen</span></button></div>
+      <div class="mgrid"><button type="button" class="mt" id="mStory"><i>📖</i><span>Story</span></button><button type="button" class="mt" id="mMap"><i>🗺️</i><span>Karte</span></button><button type="button" class="mt" id="mQuests"><i>🎯</i><span>Aufgaben</span></button><button type="button" class="mt" id="mShop"><i>🛍️</i><span>Shop</span></button><button type="button" class="mt" id="mAvatar"><i>👗</i><span>Figur &amp; Outfits</span></button><button type="button" class="mt" id="mPhoto"><i>📸</i><span>Fotomodus</span></button><button type="button" class="mt" id="mHome"><i>🏠</i><span>Zuhause &amp; Bauen</span></button></div>
       <h3>📻 Radio &amp; Community</h3>
       <div class="mgrid"><button type="button" class="mt" id="mRadio"><i>📻</i><span>Radio</span></button><button type="button" class="mt" id="mMusic"><i>🎵</i><span>RicoReWi Music</span></button><button type="button" class="mt" id="mCharts"><i>📊</i><span>Charts &amp; Voting</span></button><button type="button" class="mt" id="mChat"><i>📝</i><span>Hörer-Wand</span></button><button type="button" class="mt" id="mMitmach"><i>⚡</i><span>Mach mit</span></button><button type="button" class="mt" id="mMag"><i>📰</i><span>Magazin</span></button><button type="button" class="mt" id="mOnline"><i>🌐</i><span>Wer ist online</span></button></div>
       <h3>💖 Mein Leben</h3>
-      <div class="mgrid"><button type="button" class="mt" id="mProfile"><i>👤</i><span>Profil</span></button><button type="button" class="mt" id="mLife"><i>❤️</i><span>Leben &amp; Beruf</span></button><button type="button" class="mt" id="mMail"><i>✉️</i><span>Post &amp; Freunde</span></button><button type="button" class="mt" id="mRooms"><i>🚪</i><span>Räume besuchen</span></button><button type="button" class="mt" id="mCrew"><i>🏴</i><span>Crew</span></button><button type="button" class="mt" id="mPet"><i>🐾</i><span>Haustier</span></button></div>
+      <div class="mgrid"><button type="button" class="mt" id="mProfile"><i>👤</i><span>Profil</span></button><button type="button" class="mt" id="mLife"><i>❤️</i><span>Leben &amp; Beruf</span></button><button type="button" class="mt" id="mMail"><i>✉️</i><span>Post &amp; Freunde</span></button><button type="button" class="mt" id="mRooms"><i>🚪</i><span>Räume besuchen</span></button><button type="button" class="mt" id="mCrew"><i>🏴</i><span>Crew</span></button><button type="button" class="mt" id="mPet"><i>🐾</i><span>Haustier</span></button><button type="button" class="mt" id="mBadges"><i>🏅</i><span>Abzeichen</span></button></div>
       <h3>⚙️ System</h3>
       <div class="mgrid"><button type="button" class="mt" id="mSettings"><i>⚙️</i><span>Einstellungen</span></button><button type="button" class="mt" id="mHelp"><i>🎮</i><span>Steuerung</span></button><button type="button" class="mt" id="mSocial"><i>✳️</i><span>RicoReWi &amp; Social</span></button><button type="button" class="mt" id="mExit"><i>🕹️</i><span>Alle Spiele</span></button></div>
     </div>
@@ -283,6 +284,15 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <div class="days" id="dailyDays"></div>
       <p class="hint" id="dailyTxt"></p>
       <div class="actions"><button type="button" class="primary" id="dailyClaim">✨ Abholen</button></div>
+    </div>
+  </section>
+
+  <!-- Abzeichen -->
+  <section class="panel" id="pBadges" hidden>
+    <div class="box wide">
+      <h2>🏅 Abzeichen <small id="badgeSub"></small></h2>
+      <div id="badgeList"></div>
+      <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
   </section>
 
@@ -500,6 +510,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       </label>
       <label class="check"><input type="checkbox" id="setMusic" /> Radio-Musik in der Welt</label>
       <label class="check"><input type="checkbox" id="setAmb" /> Umgebungsgeräusche (Schritte, Stadt, Vögel, Feuerwerk)</label>
+      <button type="button" id="setAction" class="wide">🔞 Action-Modus: Waffen, Polizei, Blut (ab 18) …</button>
       <div id="cloudMount" class="cloud"></div>
       <div class="actions"><button type="button" id="setReset">Spielstand zurücksetzen</button><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
@@ -514,6 +525,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Umsehen:</b> rechts wischen bzw. mit der Maus ziehen, Mausrad = Abstand · Controller: rechter Stick</li>
         <li><b>Befehlsmenü</b> (unten): wählen mit Q/Tab oder Steuerkreuz ↑↓, ausführen mit Enter oder A · E = direkt „Aktion“</li>
         <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select</li>
+        <li><b>Neo City:</b> Im Nordwesten, durch das Tor an der Nordstraße oder per Karte/Bus. Flugautos stehen am Skyport: Leertaste · X · ▲ steigt, C · LT · ▼ sinkt, zum Aussteigen landen. Skyring-Rennen, Neonmarkt und die 💜 Nexus Lounge (Style-Battle, Stuhltanz, Raritäten-Börse).</li>
+        <li><b>Action-Modus (ab 18, freiwillig):</b> F · rechte Maustaste · RT · 👊 schlägt oder schießt, X · RB · 🔁 wechselt die Waffe. Straftaten bringen Sterne: Entkomme der Polizei oder lackiere bei „Lack &amp; Weg“ um. Verhaftet = Waffen weg und Kaution. An, aus und Blut: ⚙️ Einstellungen.</li>
+        <li><b>Story:</b> 📖 im Titelbild oder Menü – acht Missionen mit Vega, jederzeit pausierbar.</li>
         <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. </li>
         <li><b>Raum-Chat:</b> T oder 💬 – frei schreiben, alle im selben Ort lesen mit. Nichts wird gespeichert: nach einem Neustart ist der Chat leer. Links, Kontaktdaten und Beleidigungen werden blockiert, Spieler kannst du im Online-Fenster stummschalten. 📝 = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
         <li><b>Leben:</b> Das ❤️-Feld oben zeigt Stimmung und sieben Bedürfnisse (Hunger, Energie, Hygiene, Blase, Soziales, Spaß, Komfort). Möbel benutzen (Aktion am Objekt), im Café essen, tanzen, schwimmen und Leute ansprechen füllt sie auf. L oder ❤️ öffnet Fähigkeiten, Beruf und Bekannte; das Tempo lässt sich dort verlangsamen oder abschalten.</li>
@@ -581,12 +595,16 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/fest.js"></script>
   <script src="js/photo.js"></script>
   <script src="js/districts.js"></script>
+  <script src="js/future.js"></script>
+  <script src="js/action.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/szene.js"></script>
   <script src="js/music.js"></script>
   <script src="js/studio.js"></script>
   <script src="js/game.js"></script>
   <script src="js/site.js"></script>
   <script src="../cloud/anmacha-cloud.js" data-game="ricorewi-world" data-prefix="rrWorld." data-mount="#cloudMount" data-hint="Spielstand (Funken, Aussehen, Wohnung) mit deinem Google-Konto sichern und auf allen Geräten weiterspielen." defer></script>
-  <script src="../gamepad.js" data-pad="info hud=l3 menu=.panel:not([hidden])" data-pad-labels="ls=Laufen; rs=Umsehen; dpad=Befehl wählen; a=Befehl ausführen; b=Zurück / Menü; x=Springen; y=Emotes; lb=Kamera links; rb=Kamera rechts; rt=Rennen; start=Menü; select=Karte" defer></script>
+  <script src="../gamepad.js" data-pad="info hud=l3 menu=.panel:not([hidden])" data-pad-labels="ls=Laufen; rs=Umsehen; dpad=Befehl wählen; a=Befehl ausführen; b=Zurück / Menü; x=Springen; y=Emotes; lb=Kamera links / Waffe zurück; rb=Kamera rechts / nächste Waffe; rt=Rennen / Schießen; lt=Flugauto sinken; start=Menü; select=Karte" defer></script>
   <script src="../egstat.js" defer></script>
 </body>
 </html>

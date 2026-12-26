@@ -427,6 +427,70 @@
    "p": [
     "Hast du etwas gekauft, zeigt die A-Taste (✋) das Essen/Trinken an, wenn nichts anderes in der Nähe ist. Im Sitzen isst deine Figur von allein."
    ]
+  },
+  {
+   "t": "Neo City",
+   "p": [
+    "Im Nordwesten der offenen Welt liegt Neo City, die Stadt der Zukunft. Du kommst über die neue Nordstraße hinter den Clubs und durch das große Tor hinein – oder per Karte, Bus und Flugauto."
+   ],
+   "list": [
+    "Neo Plaza mit Holo-Globus, Nullturm mit Lichtstrahl, Schwebebahn und Luftverkehr in drei Höhen.",
+    "Skyport: Landeplätze mit fliegenden Autos (Komet, Manta, Atlas Taxi). Ein weiteres steht an der Südstraße der Innenstadt.",
+    "Neonmarkt mit Snacks, Kaffee und dem Ausrüster „Plasma & Co“.",
+    "Skyring-Rennen: durch elf leuchtende Ringe fliegen, Bestzeit wird gespeichert."
+   ]
+  },
+  {
+   "t": "Fliegende Autos",
+   "list": [
+    "Einsteigen mit „Aktion“, lenken wie beim normalen Auto.",
+    "Steigen: Leertaste, X am Controller oder ▲. Sinken: C, LT oder ▼. Umschalt gibt Schub.",
+    "Du kannst auf Dächern landen. Aussteigen geht nur unten auf der Straße.",
+    "Stehen gelassene Autos kommen von allein an ihren Platz zurück."
+   ]
+  },
+  {
+   "t": "Nexus Lounge",
+   "list": [
+    "Tanzfläche unter freiem Himmel mit DJ, Neon Bar, Lounge und Whirlpool – alle Spieler sehen sich dort live, Tanzen bringt Funken.",
+    "Style-Battle: Motto lesen, über den Laufsteg gehen, drei Emotes oder Posen zeigen, drei Jury-Wertungen bekommen.",
+    "Stuhltanz: gegen fünf Bewohner, wer bei Musikstopp keinen Stuhl hat, ist raus.",
+    "Posenwand und „Posen …“ im Emote-Menü: Die Figur hält still, passend zum Fotomodus.",
+    "Raritäten-Börse: jeden Tag drei andere von zwölf Sammlermöbeln. Aufstellen zu Hause über Bauen → Inventar, verschenken über das Spielermenü."
+   ]
+  },
+  {
+   "t": "Abzeichen",
+   "p": [
+    "Menü → Abzeichen zeigt 24 Abzeichen, zum Beispiel für besuchte Clubs, Freunde, Raritäten, Flüge oder die Story. Bis zu drei davon stehen in deinem Profil."
+   ]
+  },
+  {
+   "t": "Action-Modus (ab 18, freiwillig)",
+   "p": [
+    "Beim ersten Start fragt das Spiel, ob du volljährig bist und den Action-Modus möchtest – mit oder ohne Blut. Ohne Zustimmung bleibt die Welt friedlich wie bisher. Ändern kannst du das jederzeit in den Einstellungen."
+   ],
+   "list": [
+    "Angreifen: F, rechte Maustaste, RT oder der runde Knopf 👊. Waffe wechseln: X, LB/RB oder 🔁.",
+    "Waffen und Munition gibt es bei Eisen-Ede in der Innenstadt und bei Plasma & Co in Neo City: Pistole, MP, Schrotflinte, Plasmawerfer und Schutzweste.",
+    "Treffbar sind nur erfundene Stadtbewohner. Team, Gäste, Märchenfiguren und andere Spieler sind geschützt. In Gebäuden und in der Nexus Lounge gibt es keine Gewalt.",
+    "Fahrende Autos kannst du kapern. Beschädigte Autos qualmen, brennen und explodieren."
+   ]
+  },
+  {
+   "t": "Fahndung und Strafen",
+   "list": [
+    "Straftaten bringen ein bis fünf Sterne. Bei einem Stern will die Polizei dich festnehmen, ab zwei Sternen schießt sie, ab vier kommt der Hubschrauber.",
+    "Entkommen: aus dem Blick der Polizei verschwinden und warten – die Sterne blinken – oder bei „Lack & Weg“ an der Nordstraße für 20 Funken umlackieren.",
+    "Verhaftet: Alle Waffen weg und Kaution. Du stehst vor der Polizeiwache.",
+    "Erledigt: Die Klinik versorgt dich gegen eine Gebühr, deine Waffen behältst du."
+   ]
+  },
+  {
+   "t": "Story: Die letzte Frequenz",
+   "p": [
+    "Neben dem freien Spiel gibt es eine Story mit acht Missionen und zwei Enden. Starten über „Story“ im Titelbild oder im Menü. Vega wartet am gelben Licht auf dem Platz. Du kannst die Story jederzeit pausieren und frei weiterspielen; scheiterst du, bekommst du deine Ausrüstung zurück und versuchst es neu."
+   ]
   }
  ],
  "ratgeber": [
@@ -540,6 +604,16 @@
    "list": [
     "An der Losbude (Kirmes) kostet ein Los 1 Funken – mit Glück gewinnst du bis zu 20. Das Riesenrad kostet 2 Funken und fährt eine ganze Runde mit Blick über die Stadt."
    ]
+  },
+  {
+   "t": "Neo City und Action",
+   "list": [
+    "Zum Üben im Flugauto erst hoch steigen, dann Gas geben – über den Dächern ist Platz.",
+    "Bei drei Sternen hilft ein Flugauto mehr als jede Waffe: hoch, weg, warten.",
+    "Eine Schutzweste vor den Missionen 6 und 8 spart dir oft einen zweiten Versuch.",
+    "Im Style-Battle zählt das Outfit zum Motto mehr als der teuerste Hut; drei verschiedene Posen bringen immer Punkte.",
+    "Beim Stuhltanz nah am Kreis laufen und nie zwischen zwei Stühlen stehen bleiben."
+   ]
   }
  ],
  "loesung": [
@@ -607,6 +681,19 @@
     "Lauf die Ringstraße und die Gehwege vor den Clubtüren ab; die meisten liegen auf freien Flächen.",
     "Belohnung: je Platte 8 Funken, für alle zusammen 100 Funken und die Krone."
    ]
+  },
+  {
+   "t": "Story: alle Missionen",
+   "steps": [
+    "Sendepause: Auto nehmen, zur Nordstraße hinter den Clubs fahren, Versteck am gelben Licht erreichen. Belohnung: Pistole.",
+    "Störgeräusche: Im Stadtpark fünf Drohnen abschießen.",
+    "Expresslieferung: In 110 Sekunden erst zur Südkreuzung, dann zum Strandsender im Osten.",
+    "Heiße Spur: Trupp am Festplatz ausschalten, danach zwei Sterne loswerden – „Lack & Weg“ ist der schnellste Weg.",
+    "Neon am Horizont: Durch das Tor, am Skyport ins Flugauto und durch sieben Ringe.",
+    "Funkstille brechen: Drei Störmasten in Neo City zerstören, erst die Wachen.",
+    "Über den Dächern: Das fliehende Flugauto verfolgen und aus dem Wagen abschießen.",
+    "Die letzte Frequenz: Zwei Wellen am Nullturm, dann Madame Null. Danach entscheidest du dich zwischen zwei Enden."
+   ]
   }
  ],
  "faq": [
@@ -665,6 +752,14 @@
   {
    "q": "Wo ist der Weihnachtsmarkt?",
    "a": "Auf dem Festplatz im Westen der Stadt. Im Frühling und Sommer steht dort stattdessen die Kirmes; die Open-Air-Bühne gibt es das ganze Jahr."
+  },
+  {
+   "q": "Sehen andere Spieler, wenn ich im Action-Modus bin?",
+   "a": "Sie sehen dich laufen, fahren und fliegen, aber keine Waffen, kein Blut und keine Polizei. Das alles läuft nur auf deinem Gerät, und du kannst andere Spieler nicht verletzen."
+  },
+  {
+   "q": "Wie schalte ich Blut oder Gewalt ab?",
+   "a": "Menü → Einstellungen → Action-Modus. Dort wählst du mit Blut, ohne Blut oder ganz friedlich."
   }
  ]
 }
