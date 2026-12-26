@@ -496,7 +496,7 @@
    "t": "Regenbogenviertel",
    "p": [
     "Im Südwesten der offenen Welt, hinter dem großen Regenbogen an der Allee, liegt das Regenbogenviertel: Pride Plaza mit Bühne, Regenbogenhaus, Café, Clubs, Theater Kaleidoskop, Park mit Wasserturm und der Hafen mit Leuchtturm. Du erreichst es zu Fuß, mit dem Auto, per Karte oder Bus. Alles Wichtige steht in der 🌈 Regenbogen-App im Menü.",
-    "Die Geschichte „Ein Leben in allen Farben“ beginnt bei Mo am Café: fünf Kapitel rund um das Regenbogenhaus, danach acht Missionen mit dem Haus Vega und zum Schluss die Lichterkette. Du kannst sie jederzeit pausieren. Das Viertel, die Kiez-Meile und der Märchengarten sind Friedenszonen: Waffen bleiben stecken."
+    "Die Geschichte „Ein Leben in allen Farben“ beginnt bei Mo am Café: fünf Kapitel rund um das Regenbogenhaus, danach acht Missionen mit dem Haus Vega und „Die graue Flut“. Als zweite Geschichte gibt es „Gitter und Glitzer“ mit Tarek. Du kannst sie jederzeit pausieren. Das Viertel, die Kiez-Meile und der Märchengarten sind Friedenszonen: Waffen bleiben stecken."
    ]
   },
   {
@@ -518,7 +518,7 @@
   {
    "t": "Minispiele, Kiez-Meile und Parade",
    "list": [
-    "Acht Minispiele: Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Beinetag, Sauna-Aufguss und Leuchtturm-Licht. Richtung mit Pfeilen, Stick oder Tippen, Aktion mit Leertaste, A oder Tippen.",
+    "Zwölf Minispiele: Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Beinetag, Sauna-Aufguss, Leuchtturm-Licht, Casting-Tag, Turmsprung, Blackout-Party und Toast-Glasur. Richtung mit Pfeilen, Stick oder Tippen, Aktion mit Leertaste, A oder Tippen.",
     "Kiez-Meile: drei Revuen mit Tanzshows (Boys, Ladies, alle zusammen), Bars und Clubs.",
     "Samstags von 12 bis 18 Uhr fährt die CSD-Parade mit Festwagen durchs Viertel."
    ]
@@ -527,6 +527,30 @@
    "t": "Märchengarten",
    "p": [
     "Im Nordosten: Dornröschens Schloss, Lebkuchenhaus, Rapunzels Turm und der Brunnen des Froschkönigs, dazu Karussell, Trampoline und Rutsche. Jeden Tag liegen dort sieben Sterntaler. Im Radio läuft RadioFloh!."
+   ]
+  },
+  {
+   "t": "Inseln der Farben",
+   "p": [
+    "Im Meer östlich des Strands liegen neun Inseln: Glitzeria, Playa Arcoíris, Lindenhof, Sternwerder Rummel, Rostwerk, Kap Zuflucht, Smaragdland, Wunderland und Perlenbucht. Die Fähre fährt am Leuchtturm im Regenbogenviertel ab und ist kostenlos, fliegen geht auch.",
+    "Auf jeder Insel bittet dich jemand um Hilfe: acht Fundstücke sammeln, mit dem Glitzer-Flitzer durch die Regenbogenringe fliegen, alle einladen und zurückkommen."
+   ]
+  },
+  {
+   "t": "Werkstatt, Rennen und Festwagen",
+   "list": [
+    "Garage Schraubenschlüssel am Westende der Pride-Straße: eigenen Wagen kaufen und tunen (Lack, Felgen, Neon, Fahrwerk, Sound, Extra).",
+    "TV-Show „Aufgemotzt!“: Einmal am Tag berätst du Kundschaft. Achte auf den Wunsch und das Budget.",
+    "Drei Straßenrennen gegen Pia, Dee und Tarek.",
+    "Eigener CSD-Festwagen: Samstags zwischen 12 und 18 Uhr neben ihm herlaufen, dann bewertet ihn die Jury."
+   ]
+  },
+  {
+   "t": "Flugschule, Radioshow und Live-Event",
+   "list": [
+    "Captain Sunny am Leuchtturm: Schnupperflug mit dem Hubschrauber, danach Rundflüge und Lieferflüge zu den Inseln.",
+    "„Rainbow Talk“ im Regenbogenhaus: Drei Leute rufen an, du antwortest. Einmal am Tag.",
+    "Heute live (Regenbogen-App): jeden Tag ein anderes Konzert oder eine Party."
    ]
   }
  ],
@@ -750,7 +774,18 @@
     "Kapitel 4: Jules, Hinweise von Rex, Bruno und Kim, Fotos im Studio, Wasserturm im Park, zurück zu Jules.",
     "Kapitel 5: Jules, dann Lena, Bruno und Tariq ins Team holen, Parade auf der Pride Plaza.",
     "Haus Vega: acht Missionen bei Vega, Dee, Yusuf, Ines, Piet und Aurelia Kron. Belohnung: Beteiligung am Theater Kaleidoskop.",
-    "Die Lichterkette: Tom am Hafen, Parolen an Waschsalon, Galerie und Bar Komet übermalen, Ines, Leuchtturm."
+    "Die graue Flut: Tom am Hafen, Parolen an Waschsalon, Galerie und Bar Komet übermalen, den grauen Wagen im Auto verfolgen (in der Nähe bleiben, bis 100 % voll sind), Viktor Kral, Mappe zur Polizeiwache, Haus Möwe auf Kap Zuflucht, Ines, Lichterkette am Leuchtturm."
+   ]
+  },
+  {
+   "t": "Gitter und Glitzer: alle Schritte",
+   "steps": [
+    "Tarek in der Polizeiwache an der Nordstraße besuchen.",
+    "Mira am Regenbogenhaus, dann Strandbar und Taxifahrerin an der Haltestelle.",
+    "50 Funken Kaution zu Mira bringen.",
+    "Mit Lady Luma oder Flos Schlüssel zum Büro am Grand Hotel Aurora, danach zurück zu Mira.",
+    "Tarek abholen.",
+    "Tarek vor der One Love Bar treffen und Orlando im Auto verfolgen."
    ]
   }
  ],
