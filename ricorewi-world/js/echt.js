@@ -40,7 +40,7 @@
         #ifdef USE_MAP
           float glas = wand * smoothstep(0.004, 0.05, diffuseColor.b - diffuseColor.r) * (1.0 - smoothstep(0.10, 0.22, eL)) * step(2.0, eP.y); roughnessFactor = mix(roughnessFactor, 0.10, glas); eC = mix(eC, diffuseColor.rgb * 0.8, glas);
         #endif
-        eHoehe += ((korn - 0.5) * 0.0022 * st + (gross - 0.5) * 0.004) * nah; diffuseColor.rgb = eC; }`);
+        eHoehe += ((korn - 0.5) * 0.0022 * st + (gross - 0.5) * 0.004) * nah * (0.35 + 0.65 * wand); diffuseColor.rgb = eC; }`);
     // feine Unebenheit
     if (q > 0) add('normal_fragment_maps', `if (vEcht.w > 0.5 && roughnessFactor > 0.3) { vec3 ex = dFdx(vViewPosition), ey = dFdy(vViewPosition), ea = cross(ey, normal), eb = cross(normal, ex); float ed = dot(ex, ea); vec3 eg = sign(ed) * (dFdx(eHoehe) * ea + dFdy(eHoehe) * eb); normal = normalize(abs(ed) * normal + eg); }`);
   }

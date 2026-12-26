@@ -14,11 +14,12 @@
     ['pc_c12', 'm', 'Holzfäller', 'Hemdjacke, Bart', 15], ['pc_yakuza', 'm', 'Tarek', 'Anzug, Tattoos', 25], ['pc_gangster', 'm', 'Street', 'Tanktop, Tuch', 20], ['pc_streetg', 'm', 'Street Ink', 'Tattoos, Tuch', 25],
     ['Chef_Female_01', 'f', 'Köchin', 'Kochjacke', 15], ['Delivery_Male_01', 'm', 'Kurier', 'Lieferdienst', 15], ['pc_medic_f', 'f', 'Ärztin', 'Kittel', 20],
     ['pc_police_f', 'f', 'Polizistin', 'Uniform', 30], ['pc_police_m', 'm', 'Polizist', 'Uniform', 30], ['pc_fire_f', 'f', 'Feuerwehrfrau', 'Einsatzkleidung', 30], ['pc_fire_m', 'm', 'Feuerwehrmann', 'Einsatzkleidung', 30],
-    ['pc_rico', 'm', 'RicoReWi', 'Trainingsjacke, Kette (nur Team)', -1],
+    ['pc_rico', 'm', 'RicoReWi', 'Trainingsjacke, Kette, Bart (nur Team)', -1],
     // Weitere Menschen aus aller Welt (Microsoft Rocketbox, MIT). Reihenfolge nie ändern: die Nummern stehen in gespeicherten Figuren.
     ['pc_r13', 'f', 'Elif', 'Blazer, Jeans', 0], ['pc_r14', 'f', 'Amira', 'Kopftuch, Kaftan', 0], ['pc_r15', 'f', 'Kasia', 'Rosa Bluse, Jeans', 0], ['pc_r16', 'f', 'Naomi', 'Partykleid', 0], ['pc_r17', 'f', 'Sofia', 'Shirt, Jeans', 0], ['pc_r18', 'f', 'Olga', 'Lederjacke, Stiefel', 0], ['pc_r19', 'f', 'Grace', 'Hosenanzug', 0], ['pc_r20', 'f', 'Jo', 'Tanktop, Cargohose', 0],
     ['pc_r21', 'm', 'Emre', 'Sakko, Jeans', 0], ['pc_r22', 'm', 'Dmitri', 'Brauner Hoodie', 0], ['pc_r23', 'm', 'Samuel', 'Jeansjacke', 0], ['pc_r24', 'm', 'Khalid', 'Thawb, Kufija', 0], ['pc_r25', 'm', 'Yusuf', 'Kurta, Kappe', 0], ['pc_r26', 'm', 'Can', 'Weißes Hemd', 0], ['pc_r27', 'm', 'Diego', 'Fußballtrikot', 10], ['pc_r28', 'm', 'Piotr', 'Olives Hemd', 0], ['pc_r29', 'm', 'Alex', 'Sportdress', 10], ['pc_r30', 'm', 'Dr. Arslan', 'Arztkittel', 20], ['pc_r31', 'm', 'Kapitän', 'Pilotenuniform', 30], ['pc_r32', 'f', 'Kapitänin', 'Pilotenuniform', 30],
-    ['pc_o03', 'm', 'Hiro', 'Jacke, Shirt', 0], ['pc_o14', 'f', 'Mei', 'Bluse, weiße Hose', 0], ['pc_o06', 'm', 'Jin', 'Pulli, rot', 0], ['pc_o07', 'f', 'Yuna', 'Bluse, dunkler Rock', 0]
+    ['pc_o03', 'm', 'Hiro', 'Jacke, Shirt', 0], ['pc_o14', 'f', 'Mei', 'Bluse, weiße Hose', 0], ['pc_o06', 'm', 'Jin', 'Pulli, rot', 0], ['pc_o07', 'f', 'Yuna', 'Bluse, dunkler Rock', 0],
+    ['pc_marco', 'm', 'Marco', 'Team-Polo (nur Team)', -1], ['pc_andrew', 'm', 'Andrew', 'Team-Polo (nur Team)', -1], ['pc_andy', 'm', 'Andy', 'Weißes Hemd (nur Team)', -1], ['pc_teresa', 'f', 'Teresa', 'Blumenbluse (nur Team)', -1]
   ];
   /** Kennung → Datei: die ersten 13 behalten ihre Kennung (Story, Spielstände), sehen aber vielfältiger aus */
   const FILE = { pc_c02: 'pc_r00', pc_c01: 'pc_r01', pc_c05: 'pc_r02', pc_c03: 'pc_r03', pc_c07: 'pc_r04', pc_c06: 'pc_r05', pc_c09: 'pc_r06', pc_c04: 'pc_r07', pc_c13: 'pc_r08', pc_c08: 'pc_r09', pc_c14: 'pc_r10', pc_c10: 'pc_r11', pc_c11: 'pc_r12', pc_o03: 'pc_c03', pc_o14: 'pc_c14', pc_o06: 'pc_c06', pc_o07: 'pc_c07' };
