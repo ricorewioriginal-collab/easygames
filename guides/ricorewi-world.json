@@ -71,7 +71,7 @@
    "t": "Team, Gäste und Bewohner",
    "list": [
     "Das AnMaCha-Team ist im Spiel: Andrew und Marco im Podcast-Studio, dazu in jedem Sender-Club die oder der Streammanager (Andrew, Marco, Teresa, Andy oder ricorewi) – sie erzählen, was sie im Team machen. ricorewi steht außerdem am RicoReWi.de-Schild in der Stadt.",
-    "Gäste aus anderen easygames: Zotik der Fuchs, Jannis von der Bunten Insel mit seinem Taschi und Velvet aus Pride City – sie starten auf Wunsch ihr Spiel.",
+    "Gäste aus anderen easygames: Zotik der Fuchs und Jannis von der Bunten Insel mit seinem Taschi – sie starten auf Wunsch ihr Spiel.",
     "Fans: Viele Bewohner haben einen Lieblingssender und erzählen, welcher Song dort gerade wirklich läuft, manchmal mit einem echten Musikfakt aus Wikipedia.",
     "Fan-Fritzi ist dein Superfan: Er läuft dir hinterher und will ein Autogramm oder ein Selfie. Mit „Bitte lass mich kurz in Ruhe“ hat er erst mal Pause.",
     "Die Journalisten Jana Funk und Ole Beat kommen für ein kurzes Interview auf dich zu (10 Funken, einmal am Tag) und haben Musikfakten und Tipps aus dem Magazin dabei.",
@@ -178,7 +178,7 @@
   {
    "t": "Gäste aus anderen Spielen",
    "p": [
-    "Neben Zotik, Jannis und Velvet besuchen dich AERU, der kleine Winddrache aus „AERU – Die Sterneninseln“, und die Brainrots aus „Brainrot Parkour“ (z. B. Pinguino Spaghettino, Hippo Ballerina, Raccoonini) – in der Stadt, im Freibad und in der Mall. Sprich sie an, sie reimen auf Italienisch und laden dich in ihr Spiel ein."
+    "Neben Zotik und Jannis besuchen dich AERU, der kleine Winddrache aus „AERU – Die Sterneninseln“, und die Brainrots aus „Brainrot Parkour“ (z. B. Pinguino Spaghettino, Hippo Ballerina, Raccoonini) – in der Stadt, im Freibad und in der Mall. Sprich sie an, sie reimen auf Italienisch und laden dich in ihr Spiel ein."
    ]
   },
   {
@@ -491,6 +491,43 @@
    "p": [
     "Neben dem freien Spiel gibt es eine Story mit acht Missionen und zwei Enden. Starten über „Story“ im Titelbild oder im Menü. Vega wartet am gelben Licht auf dem Platz. Du kannst die Story jederzeit pausieren und frei weiterspielen; scheiterst du, bekommst du deine Ausrüstung zurück und versuchst es neu."
    ]
+  },
+  {
+   "t": "Regenbogenviertel",
+   "p": [
+    "Im Südwesten der offenen Welt, hinter dem großen Regenbogen an der Allee, liegt das Regenbogenviertel: Pride Plaza mit Bühne, Regenbogenhaus, Café, Clubs, Theater Kaleidoskop, Park mit Wasserturm und der Hafen mit Leuchtturm. Du erreichst es zu Fuß, mit dem Auto, per Karte oder Bus. Alles Wichtige steht in der 🌈 Regenbogen-App im Menü.",
+    "Die Geschichte „Ein Leben in allen Farben“ beginnt bei Mo am Café: fünf Kapitel rund um das Regenbogenhaus, danach acht Missionen mit dem Haus Vega und zum Schluss die Lichterkette. Du kannst sie jederzeit pausieren. Das Viertel, die Kiez-Meile und der Märchengarten sind Friedenszonen: Waffen bleiben stecken."
+   ]
+  },
+  {
+   "t": "Arbeiten, Taxi und eigene Geschäfte",
+   "list": [
+    "Schichten in Boutique, Muckibude, Studio, Club Prisma und Regenbogenhaus: drei Situationen, gute Antworten bringen mehr Lohn und Beförderungen. Höchstens drei Schichten am Tag.",
+    "Aufträge (Regenbogen-App): Stationen in der Zeit ablaufen, jeder zahlt einmal am Tag.",
+    "Regenbogen-Taxi: in ein Auto steigen, Fahrgast abholen und ans Ziel bringen. Serien geben Trinkgeld.",
+    "Mein Imperium: Läden, Bars, Clubs und Hotels kaufen, Team und Ausbau bezahlen, Feste und Clubnächte veranstalten. Einnahmen kommen jeden Tag, bis zu sieben Tage rückwirkend."
+   ]
+  },
+  {
+   "t": "Leute, Dating und Drag",
+   "p": [
+    "Figuren im Viertel erzählen dir jeden Tag ein Stück ihrer Geschichte. Leon (One Love Bar) und Finn (Leuchtturm) erzählen in Rückblenden aus den Romanen „Ich bin das Licht“ und „Leuchtfeuer“ von RicoReWi. Beide Bücher kannst du in der Regenbogen-App vollständig lesen.",
+    "Rainbow Match ist ab 18: Dates, Nachrichten, Geschenke, Beziehung, Hochzeit auf der Pride Plaza und Regenbogenfamilie. In der Drag-Liga im Haus Vega stellst du deinen Look zusammen und gewinnst fünf Lip-Sync-Battles."
+   ]
+  },
+  {
+   "t": "Minispiele, Kiez-Meile und Parade",
+   "list": [
+    "Acht Minispiele: Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Beinetag, Sauna-Aufguss und Leuchtturm-Licht. Richtung mit Pfeilen, Stick oder Tippen, Aktion mit Leertaste, A oder Tippen.",
+    "Kiez-Meile: drei Revuen mit Tanzshows (Boys, Ladies, alle zusammen), Bars und Clubs.",
+    "Samstags von 12 bis 18 Uhr fährt die CSD-Parade mit Festwagen durchs Viertel."
+   ]
+  },
+  {
+   "t": "Märchengarten",
+   "p": [
+    "Im Nordosten: Dornröschens Schloss, Lebkuchenhaus, Rapunzels Turm und der Brunnen des Froschkönigs, dazu Karussell, Trampoline und Rutsche. Jeden Tag liegen dort sieben Sterntaler. Im Radio läuft RadioFloh!."
+   ]
   }
  ],
  "ratgeber": [
@@ -614,6 +651,15 @@
     "Im Style-Battle zählt das Outfit zum Motto mehr als der teuerste Hut; drei verschiedene Posen bringen immer Punkte.",
     "Beim Stuhltanz nah am Kreis laufen und nie zwischen zwei Stühlen stehen bleiben."
    ]
+  },
+  {
+   "t": "Regenbogenviertel",
+   "list": [
+    "Zuerst Kapitel 1 spielen: Das bringt Ruf, und mit Ruf werden Geschäfte frei.",
+    "Für den Club Leuchtturm in Kapitel 3 brauchst du 60 Funken. Zwei Schichten und ein paar Aufträge reichen.",
+    "In der Drag-Liga macht jedes Teil in der passenden Kategorie die Gegnerin leichter.",
+    "Bei Problemen in deinen Geschäften halbieren sich die Einnahmen – schnell beheben."
+   ]
   }
  ],
  "loesung": [
@@ -694,6 +740,18 @@
     "Über den Dächern: Das fliehende Flugauto verfolgen und aus dem Wagen abschießen.",
     "Die letzte Frequenz: Zwei Wellen am Nullturm, dann Madame Null. Danach entscheidest du dich zwischen zwei Enden."
    ]
+  },
+  {
+   "t": "Ein Leben in allen Farben: alle Schritte",
+   "steps": [
+    "Kapitel 1: Mo am Café, Koffer in die WG, Jules im Regenbogenhaus, drei Unterschriften (ehrlich erklären, worum es geht), zurück zu Jules, Tanz-Battle gegen Rex.",
+    "Kapitel 2: Mo fragen, eine Schicht arbeiten, sechs Leute kennenlernen, Essen bei Hilde auf der Plaza.",
+    "Kapitel 3: Nova, Look in der Boutique, Drag-Show, Gespräch mit Rex, Club Leuchtturm für 60 Funken eröffnen.",
+    "Kapitel 4: Jules, Hinweise von Rex, Bruno und Kim, Fotos im Studio, Wasserturm im Park, zurück zu Jules.",
+    "Kapitel 5: Jules, dann Lena, Bruno und Tariq ins Team holen, Parade auf der Pride Plaza.",
+    "Haus Vega: acht Missionen bei Vega, Dee, Yusuf, Ines, Piet und Aurelia Kron. Belohnung: Beteiligung am Theater Kaleidoskop.",
+    "Die Lichterkette: Tom am Hafen, Parolen an Waschsalon, Galerie und Bar Komet übermalen, Ines, Leuchtturm."
+   ]
   }
  ],
  "faq": [
@@ -760,6 +818,10 @@
   {
    "q": "Wie schalte ich Blut oder Gewalt ab?",
    "a": "Menü → Einstellungen → Action-Modus. Dort wählst du mit Blut, ohne Blut oder ganz friedlich."
+  },
+  {
+   "q": "Wo finde ich die Geschichten und Romane aus Pride City?",
+   "a": "Im Regenbogenviertel im Südwesten und in der 🌈 Regenbogen-App im Menü."
   }
  ]
 }

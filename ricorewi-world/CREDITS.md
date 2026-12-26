@@ -44,3 +44,17 @@ Live-Radio und „Jetzt läuft“ kommen von laut.fm (`stream.laut.fm`, `api.lau
 | Köchin, Kurier | `Chef_Female_01.glb`, `Delivery_Male_01.glb` | Microsoft Rocketbox Avatar Library | MIT |
 | Bewegungen (Stehen, Gehen, Laufen, Winken, Tanzen, Jubeln, Klatschen, Lachen, Sitzen, Reden) | `assets/people/{m,f}_*.glb` | Microsoft Rocketbox Avatar Library | MIT |
 | Titelbild (Key-Art) | `assets/keyart.jpg`, `card.jpg` | RicoReWi | eigenes Bild |
+
+## Regenbogenviertel (früher eigenes Spiel „Pride City“)
+
+| Was | Datei(en) | Herkunft | Lizenz |
+|---|---|---|---|
+| Autos Sport, SUV, Pickup, Coupé | `assets/cars/*_lo.glb` | „Generic passenger car pack“ von Comrade1280 (Sketchfab) | CC BY 4.0 |
+| Pride-Bus | `assets/rides/bus.glb` | „City Bus - rigged \| RoAZ-5236“ von Yo.Ri (Sketchfab) | CC BY 4.0 |
+| Boot im Hafen | `assets/rides/boat.glb` | „Riva aquarama lamborghini“ von Anton Kovalev (Sketchfab) | CC BY 4.0 |
+| Zugmaschine der Festwagen | `assets/rides/flatbed.glb` | „Lightbody '90 MD Flatbed“ von Daniel Zhabotinsky (Sketchfab) | CC BY 4.0 |
+| Strandsand | `assets/tex/sand_*.jpg` | Poly Haven – „coast_sand_01“ | CC0 1.0 |
+| Romane „Ich bin das Licht“, „Leuchtfeuer“ samt Titelbildern | `data/romane/` | RicoReWi (Ricardo Ramon Reimer Wiebe) | alle Rechte beim Autor |
+
+Fahrzeuge ausgerichtet, vereinfacht und verkleinert. Häuser, Bühnen, Schloss, Karussell, Leuchtturm und Minispiele sind selbst gebaut.
+Figuren im Märchengarten nach gemeinfreien Märchen (Brüder Grimm, Hans Christian Andersen).

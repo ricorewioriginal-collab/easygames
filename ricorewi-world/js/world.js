@@ -264,7 +264,7 @@
 
   // ======================================================== STADT
   // Stadtteile außerhalb der Innenstadt [x0, z0, x1, z1]: Neo City (Nordwesten), Freibad (Süden), Festplatz (Westen)
-  const DISTRICTS = [[-262, -260, -68, -40], [-40, 72, 40, 134], [-150, -32, -86, 36], [-62, -144, 62, -72], [86, -60, 400, 60]];
+  const DISTRICTS = [[-262, -260, -68, -40], [-40, 72, 40, 134], [-150, -32, -86, 36], [-62, -144, 62, -72], [86, -60, 400, 60], [-206, 70, -20, 222], [62, -154, 156, -62]];
   E.DISTRICTS = DISTRICTS;
   /** Fußwege zu den Stadtteilen: Gasse zwischen den Süd-Clubs zum Freibad, Gasse zwischen Spielhalle und Wohnhaus zum Festplatz */
   function paths(a) {
@@ -408,7 +408,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };
