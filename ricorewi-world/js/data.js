@@ -143,9 +143,6 @@
     { id: 'jannis', name: 'Jannis', look: { body: 'm', skin: '#f3d2b3', hair: { style: 'bob', color: '#e3c27a' }, top: '#d62828', topStyle: 'tee', bottom: '#6b4423', bottomStyle: 'pants', shoes: '#1d1d22', size: 0.78 }, pet: 'guests/taschi.glb',
       game: { eg: 'bunte-insel', rr: 'bunte-insel', title: 'Bunte Insel' }, x: 21, z: 21,
       lines: ['Hi, ich bin Jannis von der Bunten Insel! Das hier ist mein Taschi.', 'Auf der Bunten Insel fahren wir RC-Auto, besuchen den Bauernhof und erleben jeden Tag was Neues.', 'Willst du mal vorbeikommen?'] },
-    { id: 'velvet', name: 'Velvet', look: { body: 'w', skin: '#b07a4e', hair: { style: 'long', color: '#c9a2ff' }, top: '#c9a2ff', topStyle: 'tank', bottom: '#2a1a3a', bottomStyle: 'pants', shoes: '#ffd45a', hat: { type: 'sunglasses', color: '#111' } },
-      game: { eg: 'pride-city', rr: 'pride-city', title: 'Pride City' }, x: 23, z: -16,
-      lines: ['Hallo Darling! Ich bin Velvet aus Pride City. 🌈', 'Bei uns ist jede und jeder willkommen – genau wie hier.', 'Schau doch mal in Pride City vorbei!'] },
     { id: 'aeru', name: 'AERU', proc: 'aeru', game: { eg: 'aeru', rr: 'aeru', title: 'AERU – Die Sterneninseln' }, x: -22, z: -16, hi: ['Fiuuu! 🌬️', 'Hallo! Spürst du den Wind?'],
       lines: ['Hallo! Ich bin Aeru, der kleine Winddrache von den Sterneninseln. 🐉', 'Die Stille hatte unseren Himmel verstummen lassen – mit meinem Wind habe ich die Alten aus dem Kristall befreit.', 'Hier unten hört man überall Radio. Bei uns singt nur der Wind!', 'Flieg doch mal mit mir über die Sterneninseln!'] }
   ];

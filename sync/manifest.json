@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "c9fdd86941a6",
- "generated": "2026-12-26T01:56:05+01:00",
- "commit": "751d1f9240065cb08fd0dd0bac5825a17a2edad5",
+ "version": "6ce439b622f1",
+ "generated": "2026-12-26T03:16:35+01:00",
+ "commit": "afceffffd94a0ae1ee29e69d9436264c316c7d25",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12188,8 +12188,8 @@
   },
   {
    "p": "games.js",
-   "s": 52077,
-   "h": "ecd0cfb1fc3c92b36fdda63ea05bf7bcfbeb69e36ecf7c721ae63a6d8defa5c1"
+   "s": 52218,
+   "h": "c5a7117d4417896d58829b16e6691f67dee4872f78739cec97811b4eb95e2ce8"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12583,8 +12583,8 @@
   },
   {
    "p": "guides/ricorewi-world.json",
-   "s": 51568,
-   "h": "81f57d11f5bafad6f729e506706074961ef51cbe57b36fc3f6edbbfbd797f13a"
+   "s": 55752,
+   "h": "4b2b0b24fb4e2c91c91b6d7ad53e06578de02f39a0e02e5b8e61bd01cc6a9a0a"
   },
   {
    "p": "guides/ricoville.json",
@@ -16852,14 +16852,34 @@
    "h": "d1fedda9e8680e045cb21652c9f63cbdb23bcf357259c94f0cd84c12bc114d5d"
   },
   {
+   "p": "ricorewi-world/assets/cars/coupe_lo.glb",
+   "s": 113784,
+   "h": "37128b32771a0b3c06d41efb393aadaa4adbdec644722aa6369cc58aa2ae2882"
+  },
+  {
    "p": "ricorewi-world/assets/cars/hatchback.glb",
    "s": 232812,
    "h": "2f048d39451dfbb511e03bb09378bb7a021dd0274fff29d729a3ee0f8eb16ce2"
   },
   {
+   "p": "ricorewi-world/assets/cars/pickup_lo.glb",
+   "s": 113172,
+   "h": "10ee17c09b133170dcd4f88bc76f42637e9c31301084e47fc63224dcb4186be5"
+  },
+  {
    "p": "ricorewi-world/assets/cars/sedan.glb",
    "s": 269280,
    "h": "f6ec3037811ed171c9aa630f01e357abef3072bec17b1847a71f0a9c1e1ef111"
+  },
+  {
+   "p": "ricorewi-world/assets/cars/sport_lo.glb",
+   "s": 112040,
+   "h": "0dc4e11132bf3df33cf8f77464cee7e108ddcf0c511d31ef4d3a7d51759c4488"
+  },
+  {
+   "p": "ricorewi-world/assets/cars/suv_lo.glb",
+   "s": 119612,
+   "h": "8a4b78f1974875560b41302f36d528c28c5d1988ecb43a75fd2885bbb96211b7"
   },
   {
    "p": "ricorewi-world/assets/cars/taxi.glb",
@@ -17282,6 +17302,21 @@
    "h": "0e99c50569ea70a52dbcd84eea701a440122b5f8815ab25766af44e7a055f370"
   },
   {
+   "p": "ricorewi-world/assets/rides/boat.glb",
+   "s": 398628,
+   "h": "681b943a29e02ec38113991f3a04441eea7f35fd6670f442675cf6ca4b137ad0"
+  },
+  {
+   "p": "ricorewi-world/assets/rides/bus.glb",
+   "s": 188224,
+   "h": "2f6f6453b53d3dfc3a5f25d072e9c9d1c21b183372c88d145e04742bc3243455"
+  },
+  {
+   "p": "ricorewi-world/assets/rides/flatbed.glb",
+   "s": 571592,
+   "h": "d1e27bdbb211b0653ed3d0bd0954c42b77bead54d90b49236e0607f7014a00c5"
+  },
+  {
    "p": "ricorewi-world/assets/tex/asphalt_col.jpg",
    "s": 392439,
    "h": "28ccf0254044f83e096db02989d3fb3e2f3c2302024ee973bb23a30d07103d28"
@@ -17377,6 +17412,16 @@
    "h": "44bb01f99c5c13153cd7abc5d8c072d1640ebb5caddb352e6d819a46f5a192db"
   },
   {
+   "p": "ricorewi-world/assets/tex/sand_col.jpg",
+   "s": 298775,
+   "h": "081ab5f70b340e4fbc3a9875723a9e0a926e88ee60dd085cb515dca022eda287"
+  },
+  {
+   "p": "ricorewi-world/assets/tex/sand_nor.jpg",
+   "s": 73142,
+   "h": "f08daf31536f70ef64719209318e7402a97844da9c812259227e0498362cc6ba"
+  },
+  {
    "p": "ricorewi-world/assets/tex/tree_bark_col.jpg",
    "s": 81440,
    "h": "1c6f11d0de46dc798d030874fcbe69621d7923b80ce09c17c447b4ae96d26b37"
@@ -17422,14 +17467,39 @@
    "h": "b4e0b6e7ffc051c55014dd249eaf17c8e3f8b32eeaaf9b1589b6d2615c31e075"
   },
   {
+   "p": "ricorewi-world/data/regenbogen.json",
+   "s": 115654,
+   "h": "e71792238800e0ef7017398b552694e8f0a935196c1ff80308c627c7c04998bd"
+  },
+  {
+   "p": "ricorewi-world/data/romane/ich-bin-das-licht.jpg",
+   "s": 93578,
+   "h": "7747cc58a031feccb4af5edb72327106e05c51e356d9bb66d7f69bfd4613bbf2"
+  },
+  {
+   "p": "ricorewi-world/data/romane/ich-bin-das-licht.json",
+   "s": 260026,
+   "h": "3aec94f4d68aa6d713b5997dc3fb36251b10707463fc6c9d6ea9007a37b43e37"
+  },
+  {
+   "p": "ricorewi-world/data/romane/leuchtfeuer.jpg",
+   "s": 34113,
+   "h": "c4155a549de82548357eba3a51c7501bea924df7e7ecd5fa8b7a78f44521c57a"
+  },
+  {
+   "p": "ricorewi-world/data/romane/leuchtfeuer.json",
+   "s": 307353,
+   "h": "8043d7ebddc8cf84192faed852abdbf6d319d082dfb8dbed7aa5056ace7abb41"
+  },
+  {
    "p": "ricorewi-world/index.html",
-   "s": 39867,
-   "h": "0dbcdcc1fc62cc6d4ab4929c1531b008616cad87774c3ccf9d79e8f3853efd65"
+   "s": 40367,
+   "h": "974cef0e1484ffc58f48188bfbbecc77ab89b3aba0fd8c4e3cc440721400fb2b"
   },
   {
    "p": "ricorewi-world/js/action.js",
-   "s": 59280,
-   "h": "42fbd5bb3955ed50c086ba038f5e271ebeb3c51838901890d400f495e124bfcf"
+   "s": 59526,
+   "h": "d4817b39e7a9b2f1255072898c7753f3bf2a15b83f59e41d9f76170b2068adaa"
   },
   {
    "p": "ricorewi-world/js/brainrot-chars.js",
@@ -17453,8 +17523,8 @@
   },
   {
    "p": "ricorewi-world/js/data.js",
-   "s": 31871,
-   "h": "b2cb5e3872c38c0a74b454f0cc19a09782858d2e777e667d39cc05e8b93ce55e"
+   "s": 31357,
+   "h": "03e4a68f2f11722460e32a3d8cb7b84576958aeeee7350439bed98101cd48202"
   },
   {
    "p": "ricorewi-world/js/districts.js",
@@ -17483,8 +17553,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 131974,
-   "h": "63d76940e2d33dd2349b5599a9dfc48789d8a42aa230fdf1d538cc306df0712e"
+   "s": 133344,
+   "h": "d617e5f4e88b8cca0245a3555edb87452ffa4311ad8be9633feabb560061761e"
   },
   {
    "p": "ricorewi-world/js/guests3d.js",
@@ -17500,6 +17570,11 @@
    "p": "ricorewi-world/js/livecity.js",
    "s": 28775,
    "h": "7126f9ba1ba43ba90363687a2e93e9d27daa916024675215c0a229f51101f722"
+  },
+  {
+   "p": "ricorewi-world/js/minis.js",
+   "s": 25789,
+   "h": "604d15432eae43f8cc004cb42de39f130bcbcf5d2bad79b0915940a953bca56d"
   },
   {
    "p": "ricorewi-world/js/music.js",
@@ -17535,6 +17610,16 @@
    "p": "ricorewi-world/js/photo.js",
    "s": 8243,
    "h": "2d1a5bc53a02eadcd6c729c00462d92a6934842561f41554cf892477a01e3778"
+  },
+  {
+   "p": "ricorewi-world/js/pride.js",
+   "s": 90694,
+   "h": "5ee0ed3f872d1b1e966081c924e0d01ee946ae4a4f2031ec7f9a4cecbb88a430"
+  },
+  {
+   "p": "ricorewi-world/js/regenbogen.js",
+   "s": 33454,
+   "h": "5c413fa1a5dd5f8e12569d622ba67be92f04f49d4b5504b6d33c2c759cd58176"
   },
   {
    "p": "ricorewi-world/js/screen3d.js",
@@ -17578,8 +17663,8 @@
   },
   {
    "p": "ricorewi-world/js/szene.js",
-   "s": 33959,
-   "h": "56ea1d2ed2996db78455aa9664bc8320c74a4a68bbae11b2e14d3827d618a483"
+   "s": 34823,
+   "h": "0031f06a604dc1f02be02e5e3f0bfdec7efd22fcf45219bb89473759fe36917b"
   },
   {
    "p": "ricorewi-world/js/venues.js",
@@ -17588,8 +17673,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 137804,
-   "h": "9bf9dbe6b9eb19cfae02b26fa82c8be8148a480a90f20241b419e72a8369badd"
+   "s": 137878,
+   "h": "12831e0323150d30b2a34690034c88a960828ea93c8a5781da7480ed4e2fc2e3"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -17603,8 +17688,8 @@
   },
   {
    "p": "ricorewi-world/style.css",
-   "s": 60235,
-   "h": "0096a56692eb5266a5a966c38ba472bcc34e9919753755e28252c408b47856a9"
+   "s": 62720,
+   "h": "231ccad54af886efde1cdc782ffc24888728a8b1b9ada9f1d23eca76d10d9710"
   },
   {
    "p": "ricorewi-world/sw.js",
@@ -21463,8 +21548,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 241484,
-   "h": "a378cc82465be3ad9f3c9d50b1ca10834606f9064a2a85cac02c8b5038644b38"
+   "s": 241625,
+   "h": "21fdcd3321a2cb2b88fe04ac2d1d8ac3f909dd97430cad6d682ed0db9e281fbc"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

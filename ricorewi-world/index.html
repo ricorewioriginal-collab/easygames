@@ -117,7 +117,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <div class="mhead"><div class="mprof"><i id="mProfIc">R</i><div><b id="mProfName">Gast</b><small id="mProfSub">RicoReWi City</small></div></div><b class="msp" id="mSparks">✨ 0</b></div>
       <button type="button" class="primary mresume" id="mResume">▶ Weiterspielen</button>
       <h3>🎮 Spielen</h3>
-      <div class="mgrid"><button type="button" class="mt" id="mStory"><i>📖</i><span>Story</span></button><button type="button" class="mt" id="mMap"><i>🗺️</i><span>Karte</span></button><button type="button" class="mt" id="mQuests"><i>🎯</i><span>Aufgaben</span></button><button type="button" class="mt" id="mShop"><i>🛍️</i><span>Shop</span></button><button type="button" class="mt" id="mAvatar"><i>👗</i><span>Figur &amp; Outfits</span></button><button type="button" class="mt" id="mPhoto"><i>📸</i><span>Fotomodus</span></button><button type="button" class="mt" id="mHome"><i>🏠</i><span>Zuhause &amp; Bauen</span></button></div>
+      <div class="mgrid"><button type="button" class="mt" id="mStory"><i>📖</i><span>Story</span></button><button type="button" class="mt" id="mPride"><i>🌈</i><span>Regenbogen-App</span></button><button type="button" class="mt" id="mMap"><i>🗺️</i><span>Karte</span></button><button type="button" class="mt" id="mQuests"><i>🎯</i><span>Aufgaben</span></button><button type="button" class="mt" id="mShop"><i>🛍️</i><span>Shop</span></button><button type="button" class="mt" id="mAvatar"><i>👗</i><span>Figur &amp; Outfits</span></button><button type="button" class="mt" id="mPhoto"><i>📸</i><span>Fotomodus</span></button><button type="button" class="mt" id="mHome"><i>🏠</i><span>Zuhause &amp; Bauen</span></button></div>
       <h3>📻 Radio &amp; Community</h3>
       <div class="mgrid"><button type="button" class="mt" id="mRadio"><i>📻</i><span>Radio</span></button><button type="button" class="mt" id="mMusic"><i>🎵</i><span>RicoReWi Music</span></button><button type="button" class="mt" id="mCharts"><i>📊</i><span>Charts &amp; Voting</span></button><button type="button" class="mt" id="mChat"><i>📝</i><span>Hörer-Wand</span></button><button type="button" class="mt" id="mMitmach"><i>⚡</i><span>Mach mit</span></button><button type="button" class="mt" id="mMag"><i>📰</i><span>Magazin</span></button><button type="button" class="mt" id="mOnline"><i>🌐</i><span>Wer ist online</span></button></div>
       <h3>💖 Mein Leben</h3>
@@ -380,7 +380,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <section class="panel" id="pMap" hidden>
     <div class="box wide map">
       <h2>Karte – wohin?</h2>
-      <canvas id="mapCv" width="540" height="420" aria-hidden="true"></canvas>
+      <canvas id="mapCv" width="540" height="529" aria-hidden="true"></canvas>
       <div class="dest" id="mapList"></div>
       <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
     </div>
@@ -528,6 +528,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Neo City:</b> Im Nordwesten, durch das Tor an der Nordstraße oder per Karte/Bus. Flugautos stehen am Skyport: Leertaste · X · ▲ steigt, C · LT · ▼ sinkt, zum Aussteigen landen. Skyring-Rennen, Neonmarkt und die 💜 Nexus Lounge (Style-Battle, Stuhltanz, Raritäten-Börse).</li>
         <li><b>Action-Modus (ab 18, freiwillig):</b> F · rechte Maustaste · RT · 👊 schlägt oder schießt, X · RB · 🔁 wechselt die Waffe. Straftaten bringen Sterne: Entkomme der Polizei oder lackiere bei „Lack &amp; Weg“ um. Verhaftet = Waffen weg und Kaution. An, aus und Blut: ⚙️ Einstellungen.</li>
         <li><b>Story:</b> 📖 im Titelbild oder Menü – acht Missionen mit Vega, jederzeit pausierbar.</li>
+        <li><b>Regenbogenviertel:</b> 🌈 Regenbogen-App im Menü oder zu Fuß nach Südwesten – Geschichte, Schichten, Aufträge, Taxi, eigene Geschäfte, Rainbow Match (ab 18), Drag-Liga, Minispiele, Kiez-Meile und samstags die CSD-Parade. Im Nordosten liegt der Märchengarten.</li>
         <li><b>Live-Welt:</b> Alle Spieler sind automatisch in derselben Welt – du siehst sie live mit Namen, Emotes und Sprechblasen. </li>
         <li><b>Raum-Chat:</b> T oder 💬 – frei schreiben, alle im selben Ort lesen mit. Nichts wird gespeichert: nach einem Neustart ist der Chat leer. Links, Kontaktdaten und Beleidigungen werden blockiert, Spieler kannst du im Online-Fenster stummschalten. 📝 = Hörer-Wand von ricorewi-radio.de (mit Konto).</li>
         <li><b>Leben:</b> Das ❤️-Feld oben zeigt Stimmung und sieben Bedürfnisse (Hunger, Energie, Hygiene, Blase, Soziales, Spaß, Komfort). Möbel benutzen (Aktion am Objekt), im Café essen, tanzen, schwimmen und Leute ansprechen füllt sie auf. L oder ❤️ öffnet Fähigkeiten, Beruf und Bekannte; das Tempo lässt sich dort verlangsamen oder abschalten.</li>
@@ -599,6 +600,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/action.js"></script>
   <script src="js/story.js"></script>
   <script src="js/szene.js"></script>
+  <script src="js/regenbogen.js"></script>
+  <script src="js/minis.js"></script>
+  <script src="js/pride.js"></script>
   <script src="js/music.js"></script>
   <script src="js/studio.js"></script>
   <script src="js/game.js"></script>
