@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "079025c2503b",
- "generated": "2026-12-26T05:42:42+01:00",
- "commit": "bb8e6a6e038be569857adc91746141af4ddf69be",
+ "version": "26582181702a",
+ "generated": "2026-12-26T05:53:24+01:00",
+ "commit": "c2d7dce94a2c9ddf86e865fa1de511eccdc414e9",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12583,8 +12583,8 @@
   },
   {
    "p": "guides/ricorewi-world.json",
-   "s": 57835,
-   "h": "d4d31adde7e00151e33b8bb06153389fca54719904c3f6e5442121f83da7ffbf"
+   "s": 60268,
+   "h": "c160929bb0743ed74d492a0ea8336dfbc85b65f08329fa58ecd4075f509af5da"
   },
   {
    "p": "guides/ricoville.json",
@@ -16952,6 +16952,211 @@
    "h": "b410e41e5680208948ddf33f48c81d15d5bc2f2805479a4dd54ee52f0ac83a56"
   },
   {
+   "p": "ricorewi-world/assets/led/aufklaerung.webp",
+   "s": 77318,
+   "h": "7f1f7b68eaf72cf3f32d05a08d83b89ed1372a3f09edee9f49dc72946dd4bb6a"
+  },
+  {
+   "p": "ricorewi-world/assets/led/b-david-und-die-wunderbanane.webp",
+   "s": 6728,
+   "h": "5a650599c52ebed86d59fd671b11790a4eaa6c14af448ae0a1a51dbd07f53717"
+  },
+  {
+   "p": "ricorewi-world/assets/led/b-die-regenbogenbande.webp",
+   "s": 6706,
+   "h": "8639a2d2a9f2c5ac1c71727dd83479ea0cb3cf85c417097bd892f9de19b639ef"
+  },
+  {
+   "p": "ricorewi-world/assets/led/b-glamour.webp",
+   "s": 12488,
+   "h": "66a9d437c905e7d7c8a044a4dc2e629c4a2027371b1187e2f59424fcde0d74bc"
+  },
+  {
+   "p": "ricorewi-world/assets/led/b-im-licht-meiner-wahrheit.webp",
+   "s": 9886,
+   "h": "6478810cf7637576ba2782c0539bbefb7a46c81d1b0a6328e872458cd3e28b0d"
+  },
+  {
+   "p": "ricorewi-world/assets/led/b-livecraft.webp",
+   "s": 19570,
+   "h": "83e20f03de788f9c5a67e1ce4eec8026f3a9139d2ad4e87c9fbfcf4a07f661ff"
+  },
+  {
+   "p": "ricorewi-world/assets/led/b-romeo-und-julian.webp",
+   "s": 13288,
+   "h": "ab8cb180fd8ff733b2129524bbdb37cdbaee46eff96979316c0fd2c163f21a28"
+  },
+  {
+   "p": "ricorewi-world/assets/led/b-unter-der-oberflaeche.webp",
+   "s": 8070,
+   "h": "085482f6e6317b45669ba7cd4b50cd7e1aebf41ab4c142cee65c0565797a2feb"
+  },
+  {
+   "p": "ricorewi-world/assets/led/b-zwischen-den-welten.webp",
+   "s": 29568,
+   "h": "e5d04ce6ed3739c58a6b6820ec6b1cb55d1355fbca738e1d0ea99f0fb2c2d671"
+  },
+  {
+   "p": "ricorewi-world/assets/led/games.webp",
+   "s": 28848,
+   "h": "967d86fa1314836aa40167ed217967959dd40ff83be5143bceee83ee7976ec3c"
+  },
+  {
+   "p": "ricorewi-world/assets/led/pride.webp",
+   "s": 21052,
+   "h": "eab41decb94eb460a0dbf8e86cdbce610024dbd98a2cb7dbfdd16a5be864a915"
+  },
+  {
+   "p": "ricorewi-world/assets/led/radio.webp",
+   "s": 6568,
+   "h": "810bc4e6592a6eb49db06f26eb1200144263cbb7e9a713872601f3e6a1845dd4"
+  },
+  {
+   "p": "ricorewi-world/assets/led/ricorewi.webp",
+   "s": 7608,
+   "h": "597d58150a13eb7deb3d8cd3678a320e17996d45a7b052cca762ba1a1b0304f1"
+  },
+  {
+   "p": "ricorewi-world/assets/led/smyv.webp",
+   "s": 17712,
+   "h": "3d22c847efc343d34118c169bc4d44111973ad1a0e75128b8b02dc3539f2039e"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-ben-maik-mohammed-2.webp",
+   "s": 17190,
+   "h": "89add180b05f01c79b8fb000c3228ca3cfee29aa486d5b20ab39dbb5381db577"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-ben-maik-mohammed.webp",
+   "s": 16954,
+   "h": "c44672dbb7803f8c0d4c345e890b2315b26f2094f9e3f8099799a21105320ead"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-drag-ballroom.webp",
+   "s": 13120,
+   "h": "9addc7f08002cf364e9f334660b9cbf5e22f8e41dad72561e8d5d0bcb6039b2d"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-drag-king-travestie.webp",
+   "s": 16676,
+   "h": "e42ed35759eb1255fb86415bad248112fa97d18c54152bdb9d70a237c7692251"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-pride-quiz.webp",
+   "s": 16328,
+   "h": "b00e77cab72a5e78b1c37aa56c717bac9dacef1ac4e2ecad6323bc5c3445003d"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-pride-werbespot.webp",
+   "s": 24046,
+   "h": "f5e2a3469395ba1bedd31203774d46617159f5070a94e9d55251d2a9535a59a1"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-queer-kulturen.webp",
+   "s": 10662,
+   "h": "880135f73c1087fe52a90f2ad733a5bc1c478b1bf10e1939fafb5d70254ce051"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-queere-serien.webp",
+   "s": 11774,
+   "h": "0288c6de0ab38ea547848ca09a62e48be47eb157caa5d82842c97bc073b581cf"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-schwestern-indulgenz.webp",
+   "s": 15186,
+   "h": "8c79847bbf035195ec6438c5e8bb81c5fde3b5f1f703391a18f447806c3dca77"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-stonewall-csd.webp",
+   "s": 13236,
+   "h": "4dc4d761b60d9a695e0b3492d97e401d13e047f8dd0b5a03e3dc3dace1eae607"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-weihnachtsgeschichte.webp",
+   "s": 19286,
+   "h": "f5e1a5c7eec6d97f95cc61c081e5b1780c95b9928bf36dbe11c3e392828ba0c0"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-ally.webp",
+   "s": 14280,
+   "h": "76032b150bf699653626e16ca473041c24a6cc7026355d140b4e79b983cd0ebf"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-bisexualitaet.webp",
+   "s": 13870,
+   "h": "4841c56fea2431f62b42d9ef74eb6a1df599ed54faf16447ef381996a799fa3a"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-codes.webp",
+   "s": 13578,
+   "h": "8ec2e1d3a3f3d1502249f175d43c1daad02b360b6bbc4587a5f387a6d528be46"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-coming-out-tipps.webp",
+   "s": 13460,
+   "h": "dc7daf83e81345f8d8782e26edc740757b0aa295c53c0226415eeacb429b6f58"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-coming-out-warum.webp",
+   "s": 14464,
+   "h": "84d1e461e1553fdf1c697d3c9df1cca120dab5b61462638baafbe7f4f78b3c33"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-disability-pride.webp",
+   "s": 12096,
+   "h": "f07d1c720552613d014ac5096456c2634fa740b69135b213bdf4b7a4c93485bf"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-glaube-queer.webp",
+   "s": 13994,
+   "h": "5df2d615fd1459b823999b64c962f78ae4ee05d255040b8cfdb4de764d5ee4dc"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-keine-krankheit.webp",
+   "s": 13156,
+   "h": "dd37797444a78af1e30d553b88c943c768d78b41b45731baf86118ff5a0bb943"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-lexikon.webp",
+   "s": 11944,
+   "h": "d78d3e59c00c9b6ec7b34ec7e0ac65e09b858b42a50516515d860a17e6798a4d"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-liebe-geschichte.webp",
+   "s": 14224,
+   "h": "4a0788e3e6e5e93f17d5887c870ba539ede1c01c1d55dfa1b8daffcdf9f2b758"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-paragraf-175.webp",
+   "s": 9728,
+   "h": "08dda1b8b7d399834ee4bdf083c073b9387b8e9a45b8d7e4f76080f692bd5c5e"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-queeres-leben.webp",
+   "s": 14686,
+   "h": "07a773c9ed51c0869eb7f66d80b268cc3fa9c9a2d03a445512a2afd594679fbb"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-tierreich.webp",
+   "s": 11622,
+   "h": "c065fdc04588c7855d4e016e57957679335f64b0cf6c7d9438e40d92550e649c"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-unrecht-system.webp",
+   "s": 12214,
+   "h": "60d1636905f1d3d01cb5b5dd4b12e90553c06eef4b762a7bec9d5197471f3c22"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-wandel.webp",
+   "s": 13488,
+   "h": "c404864da768e4da6f7f70821bacbd5181d8e63e6fa018a9baf86cacec66589c"
+  },
+  {
+   "p": "ricorewi-world/assets/led/v-wissen-warum-csd.webp",
+   "s": 13098,
+   "h": "5d26b7d3bfb1b5bc0309a94cb5b70ecc5b327e592b80c7a2e29fb5865f8ead87"
+  },
+  {
    "p": "ricorewi-world/assets/logos/anmacha24.jpg",
    "s": 22087,
    "h": "dacc9e99c97ecaf28fdc53bb3b021b1b176254403addcd7b0457c278463d2bd9"
@@ -17472,6 +17677,11 @@
    "h": "b4e0b6e7ffc051c55014dd249eaf17c8e3f8b32eeaaf9b1589b6d2615c31e075"
   },
   {
+   "p": "ricorewi-world/data/pride-wand.json",
+   "s": 60542,
+   "h": "f1a9f35a1732a791a1d2bd344746fb73978c6c49dadb756f249faddcb952a700"
+  },
+  {
    "p": "ricorewi-world/data/regenbogen.json",
    "s": 115654,
    "h": "e71792238800e0ef7017398b552694e8f0a935196c1ff80308c627c7c04998bd"
@@ -17503,8 +17713,8 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 40445,
-   "h": "d45e49c9d24f39b06bfba5f123623d6380964698f15ea38797ed741a7e06065d"
+   "s": 40603,
+   "h": "3bcf31799710436cd26bb8e79f64536798cfb39995d37dffd95a2401d350baa8"
   },
   {
    "p": "ricorewi-world/js/action.js",
@@ -17563,8 +17773,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 133781,
-   "h": "18cc4c677c60e29ac629e85fffb8a6c8ff1ce969c3f677aea87990348a21d0af"
+   "s": 136011,
+   "h": "344259eeeacc539f99653ea52d4d4a231f50539ca174ca8c638c0bab66b8dcd3"
   },
   {
    "p": "ricorewi-world/js/guests3d.js",
@@ -17572,19 +17782,34 @@
    "h": "f393707bfa5a35bd848db4e5125ec080fccf2b1852bb2107d1ea0cb1fc31f02d"
   },
   {
+   "p": "ricorewi-world/js/innen.js",
+   "s": 25394,
+   "h": "02dfd8355116c890c7e432a079b9d229bff36aed1a91dc04d862cba6399cfcbc"
+  },
+  {
+   "p": "ricorewi-world/js/innenhaus.js",
+   "s": 81902,
+   "h": "54fd8ccc56df12729688953acf31648ee0f089a411a5eb8d765f629375c81a87"
+  },
+  {
    "p": "ricorewi-world/js/inseln.js",
    "s": 15171,
    "h": "cb707228c1e49d10dfb727c6d1e78020c522187580d60f23ad62b1a354ca4a54"
   },
   {
+   "p": "ricorewi-world/js/ledwand.js",
+   "s": 24810,
+   "h": "eeb921fbea3e21f3be3402bf02013eccc4abe551b35cf197cb532dd6598c734d"
+  },
+  {
    "p": "ricorewi-world/js/life.js",
-   "s": 32592,
-   "h": "5a8ec968210aa9e7a8ca5b32566091ee85642483f30074601c60dcab11988b1b"
+   "s": 32630,
+   "h": "b4ee5534d289a816c1bf927c98155a8ec7811aeac8dfa587a42ae553403a8e79"
   },
   {
    "p": "ricorewi-world/js/livecity.js",
-   "s": 28775,
-   "h": "7126f9ba1ba43ba90363687a2e93e9d27daa916024675215c0a229f51101f722"
+   "s": 29028,
+   "h": "95c42473d8405e3c40ecb2fddf46567575e855d5ebe11657020df9065f22dfcb"
   },
   {
    "p": "ricorewi-world/js/minis.js",
@@ -17628,8 +17853,8 @@
   },
   {
    "p": "ricorewi-world/js/pride.js",
-   "s": 94686,
-   "h": "7c507f0efe6110720057a88e680bc736b338f4f994828c43789b0da600dd51d7"
+   "s": 94875,
+   "h": "68ef226bf83a996a77bfc1c1361792d351d6255a640184f04341dcfcc7729816"
   },
   {
    "p": "ricorewi-world/js/pride2.js",
@@ -17638,8 +17863,8 @@
   },
   {
    "p": "ricorewi-world/js/regenbogen.js",
-   "s": 33644,
-   "h": "ff8fc93a9bd449baa6fd8baf9cf40479d003eff9897cd7ce98ebbe7f3dda73e4"
+   "s": 33879,
+   "h": "b39721526a0df3762a6a89135beaadb7877e5ea4b4f134e90895fe915c541035"
   },
   {
    "p": "ricorewi-world/js/screen3d.js",
@@ -17683,8 +17908,13 @@
   },
   {
    "p": "ricorewi-world/js/szene.js",
-   "s": 35227,
-   "h": "a8dad2dbe67416fd5ac4ccaa8aebdbf85123d60e061e3629637aeecc7d28bff5"
+   "s": 35667,
+   "h": "cfd0bd037c1faf119e8aecc1d6d1d70a66ac144b85418471d2754ee64c721800"
+  },
+  {
+   "p": "ricorewi-world/js/tempo.js",
+   "s": 6549,
+   "h": "be923fe76a7bddb55cedafb4d528136f15639200803d6b2ec49a2806e7903a75"
   },
   {
    "p": "ricorewi-world/js/venues.js",
@@ -17693,8 +17923,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 137904,
-   "h": "d1fc7db1d93d2236dafb05c0296d98abee89dc2937c3ef95af3fce8824599500"
+   "s": 138122,
+   "h": "98b3c5ee024bf1953fff02b904439b94c7655cfda940bfcc12835e2ddcd82cf0"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -17708,8 +17938,8 @@
   },
   {
    "p": "ricorewi-world/style.css",
-   "s": 62720,
-   "h": "231ccad54af886efde1cdc782ffc24888728a8b1b9ada9f1d23eca76d10d9710"
+   "s": 63828,
+   "h": "c292e28d4df2a7c2a3ff4f936782d47bda413cd04c9432faedb6baeea3387270"
   },
   {
    "p": "ricorewi-world/sw.js",
@@ -21569,7 +21799,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241625,
-   "h": "f96ff642487357324d345e6493357b8eb115c51b8df7f1dc625caf1b498aee95"
+   "h": "d6f73184fd2249334c1a7860752f76d35423f440065454fb88d4ed5a4daa6861"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

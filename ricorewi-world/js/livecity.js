@@ -54,8 +54,9 @@
     for (let x = -77; x < 77 - 22; x += 22) pairs.push([[x, -40.2], [x + 22, -40.2]]);
     for (let x = -66; x < 66; x += 22) pairs.push([[x, 40.2], [x + 22, 40.2]]);
     const cols = winter() ? ['#ff3d8b', '#ffd45a', '#22d3ee', '#2fd3a0', '#ff7a3a'] : ['#ffe2a8'];
-    let k = 0;
-    for (const [p0, p1] of pairs) { const n = 14; for (let i = 1; i < n; i++) { const t = i / n, sag = Math.sin(t * Math.PI) * 0.9; const b = new T.Mesh(bg, glow(cols[k++ % cols.length], 2.4)); b.position.set(p0[0] + (p1[0] - p0[0]) * t, 4.6 - sag, p0[1] + (p1[1] - p0[1]) * t); g.add(b); } }
+    let k = 0; const parts = [];
+    for (const [p0, p1] of pairs) { const n = 14; for (let i = 1; i < n; i++) { const t = i / n, sag = Math.sin(t * Math.PI) * 0.9; const b = bg.clone(); (parts[k++ % cols.length] = parts[(k - 1) % cols.length] || []).push(b); b.translate(p0[0] + (p1[0] - p0[0]) * t, 4.6 - sag, p0[1] + (p1[1] - p0[1]) * t); } }
+    parts.forEach((l, i) => { const m = new T.Mesh(RW.Inseln.merge(l), glow(cols[i], 2.4)); m.userData.keep = 1; g.add(m); });   // je Farbe ein Zeichenaufruf statt hunderter
     city.lights = g;
   }
 
@@ -82,7 +83,7 @@
     wxT -= dt; if (wxT <= 0) { wxT = 20; const k = weatherFor(); if (k !== wxKind) { setWeather(k); if (k !== 'clear') C.toast(k === 'snow' ? '❄️ Es fängt an zu schneien!' : '🌧️ Es regnet – such dir ein Dach (oder tanz im Regen)!', 3500); } }
     if (!wx) return;
     if (wx.parent !== a.group) { if (wx.parent) wx.parent.remove(wx); if (a.sky) a.group.add(wx); }
-    if (!a.sky) return;
+    wx.visible = !C.G.indoor; if (!a.sky || C.G.indoor) return;
     const cam = E.camera.position, p = wx.geometry.attributes.position, A = p.array, snow = wx.userData.kind === 'snow', t = C.G.t;
     for (let i = 0; i < A.length; i += 3) {
       A[i + 1] -= dt * (snow ? 1.6 : 16); if (snow) A[i] += Math.sin(t + i) * dt * 0.4;

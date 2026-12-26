@@ -59,3 +59,6 @@ Live-Radio und „Jetzt läuft“ kommen von laut.fm (`stream.laut.fm`, `api.lau
 
 Fahrzeuge ausgerichtet, vereinfacht und verkleinert. Häuser, Bühnen, Schloss, Karussell, Leuchtturm und Minispiele sind selbst gebaut.
 Figuren im Märchengarten nach gemeinfreien Märchen (Brüder Grimm, Hans Christian Andersen); Smaragdland, Wunderland und Perlenbucht nach den gemeinfreien Büchern von L. Frank Baum, Lewis Carroll und Hans Christian Andersen.
+
+## LED-Wände und Innenräume
+Bilder in `assets/led/` und Texte in `data/pride-wand.json`: PRIDE by RicoReWi (pride.ricorewi.de), RicoReWi.de und RicoReWi Radio, eigene Inhalte. Die 25 Innenräume (`js/innenhaus.js`) sind selbst gebaut.

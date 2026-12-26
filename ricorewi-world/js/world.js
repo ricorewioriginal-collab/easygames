@@ -76,6 +76,7 @@
     pass(FX.comp, null);
   };
   E.fxReady = () => !!FX;
+  E.fxTarget = () => { const r = E.renderer; if (FX && !E.fxOff) { r.toneMapping = T.NoToneMapping; r.setRenderTarget(FX.scene); } };   // gleiche Ausgabe wie beim Zeichnen (für js/tempo.js: Shader vorab übersetzen)
   E.resize = function () {
     const w = root.innerWidth, h = root.innerHeight;
     E.renderer.setSize(w, h, false); E.camera.aspect = w / h; E.camera.fov = w < h ? 68 : 55; E.camera.updateProjectionMatrix();

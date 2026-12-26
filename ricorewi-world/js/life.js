@@ -153,6 +153,7 @@
     const G = C.G, a = G.area; let best = null;
     if (!L || !a) return null;
     if (G.act) return { d: 0, best: { kind: 'lifeStop', label: '⏹ ' + G.act.label + ' beenden' } };
+    if (G.up || G.glide) return null;
     if (a.objs) for (const o of a.objs) {
       const def = L.obj.get(o.i); if (!def || !def.func || !intsFor(def).length) continue;
       const d = Math.hypot(o.cx - p.x, o.cz - p.z) - Math.max(o.fw, o.fd) / 2;
