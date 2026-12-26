@@ -1273,7 +1273,7 @@
     const cs = E.canvasTex(256, 192, (g, w, h) => { g.fillStyle = '#ff8a1e'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = E.font(34); g.textAlign = 'center'; g.fillText('🎙️ Regie', w / 2, 84); g.fillText('REC', w / 2, 130); });
     const csm = new T.Mesh(new T.PlaneGeometry(1, 0.75), new T.MeshBasicMaterial({ map: cs, toneMapped: false })); csm.position.set(5.5, 1.35, -5.7); csm.rotation.x = -0.35; G.add(csm);
     a.inter.push({ x: 5.5, z: -5, r: 1.6, label: '🎙️ Regiepult: Podcast', kind: 'podDesk' });
-    a.hosts = [{ id: 'andrew', x: -0.95, z: -5.5, ry: 0 }, { id: 'marco', x: 0.95, z: -5.5, ry: 0 }];
+    a.hosts = [{ id: 'marco', x: -0.95, z: -5.5, ry: 0 }, { id: 'andrew', x: 0.95, z: -5.5, ry: 0 }];
     return a;
   };
   function foamTex() {

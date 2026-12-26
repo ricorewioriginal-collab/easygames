@@ -75,6 +75,7 @@ Symbole in `js/icons.js`: Font Awesome Free 6 (fontawesome.com), CC BY 4.0. Schr
 |---|---|---|---|
 | Bewohner der Stadt (33 Figuren) | `assets/people/pc_r00.glb` … `pc_r32.glb` | Microsoft Rocketbox Avatar Library, umgewandelt mit `tools/rocketbox-glb.py` | MIT |
 | RicoReWi (nach dem Pride-City-Cover) | `pc_rico.glb` | Körper und Kopf Microsoft Rocketbox, Bart, Farben und Schmuck selbst gebaut (`tools/rico-figur.py`) | MIT |
+| Team: Marco, Andrew, Andy, Teresa | `pc_marco.glb`, `pc_andrew.glb`, `pc_andy.glb`, `pc_teresa.glb` | Grundlage Microsoft Rocketbox; Frisur, Bart, Statur und Kleidung nach Team-Fotos nachgebaut, ohne Foto-Texturen (`tools/team-figuren.py`) | MIT |
 | Hiro, Mei, Jin, Yuna | `pc_c03.glb`, `pc_c14.glb`, `pc_c06.glb`, `pc_c07.glb` | „Citizen NPC Pack“ von 00amza (Sketchfab) | CC BY 4.0 |
 | Körper unter Bade- und Sportsachen | `mh_m1.glb` … `mh_f4.glb` | MakeHuman (wie in Pride City) | CC0 1.0 |
 

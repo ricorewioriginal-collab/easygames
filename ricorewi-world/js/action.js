@@ -85,7 +85,7 @@
   }
 
   // ---------------------------------------------------------------- Bewohner: wer ist treffbar, fliehen, fallen, aufstehen
-  const harmable = n => !n.down && !n.real && !n.team && (n.kind === 'cop' || n.kind === 'gang' || n.kind === 'target' || (n.kind === 'walker' || n.kind === 'stand') && n.fig.people && /^pc_c\d/.test(n.fig.model || ''));
+  const harmable = n => !n.down && !n.real && !n.team && (n.kind === 'cop' || n.kind === 'gang' || n.kind === 'target' || (n.kind === 'walker' || n.kind === 'stand') && n.fig.people && /^pc_[cro]\d/.test(n.fig.model || ''));
   const isPed = n => n.kind === 'walker' || n.kind === 'stand';
   function scare(n, x, z) { if (!isPed(n) || n.down || n.talking || !n.fig.people || Math.hypot(n.pos.x - x, n.pos.z - z) > 26) return; if (!n.flee) { n.home0 = n.home0 || { x: n.pos.x, z: n.pos.z, ry: n.ry }; if (Math.random() < .3) C.bubble(n, ['Hilfe! 😱', 'Lauft!', 'Polizei!', 'Oh nein!'][Math.random() * 4 | 0], 2); } n.flee = 6 + Math.random() * 4; n.fx = x; n.fz = z; }
   function hit(n, dmg, dx, dz, mine, push) {

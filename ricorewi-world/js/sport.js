@@ -93,7 +93,7 @@
   }
   const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
   /** look + art: 'bade' | 'gym' */
-  const ANGEZOGEN = /^pc_r(14|24|25|31|32)$/;   // Kopftuch, Thawb, Uniform: bleiben am Wasser so, wie sie sind
+  const ANGEZOGEN = /^pc_(r14|r24|r25|r31|r32|marco|andrew|andy|teresa)$/;   // Kopftuch, Thawb, Uniform: bleiben am Wasser so, wie sie sind
   async function make(look, art) {
     const L = Object.assign({}, look); if (typeof L.people === 'number') L.people = RW.People.MODELS[RW.People.num(L.people)][0]; const real = !!L.people && RW.People.byId(L.people); if (real && (ANGEZOGEN.test(real[0]) || ANGEZOGEN.test(RW.People.MODELS[RW.People.plan(L.people).f][0]))) { const f = await RW.People.make(L.people, { look: L, size: L.size, anim: 'idle' }); if (f) return f; } if (real) await RW.People.clipOf(real[1], 'idle'); const w = real ? real[1] === 'f' : L.body === 'w', sd = hash(JSON.stringify([L.people, L.top, L.name || '', L.seed || 0])), pal = art === 'gym' ? GYM : BADE, R = real ? await echt(L, art, w, sd).catch(() => null) : null; if (R) return R; const K = real ? await kopf(null, L).catch(() => null) : null;
     const col = L.sportCol || pal[sd % pal.length], kl = { body: w ? 'w' : 'm', skin: K ? K.skin : L.skin, hair: K ? { style: 'bald' } : L.hair, beard: K ? null : L.beard, top: col, topStyle: 'none', bottom: col, bot2: '#ffffff', botPat: art === 'bade' && sd % 3 === 1 ? [1, 7, 5][sd % 3] : 0, bottomStyle: 'shorts', shoes: '#f4f4f8', socks: false, hat: K ? null : L.hat, size: L.size || 1, bulk: 1 };

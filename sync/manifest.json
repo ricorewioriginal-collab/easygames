@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "d4b02b8d6a60",
- "generated": "2026-12-26T19:27:05+01:00",
- "commit": "fe02aeb6cc53cdfcde0b1866f677dba66acc31c1",
+ "version": "7a87e810b41e",
+ "generated": "2026-12-26T20:05:26+01:00",
+ "commit": "efabf3c20f3ebaed892b7a317cb6a3ec08c60510",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17432,6 +17432,16 @@
    "h": "593d3a58b7563d315fda57714f8254ae66362c370b210a45268f63955cdb7856"
   },
   {
+   "p": "ricorewi-world/assets/people/pc_andrew.glb",
+   "s": 447296,
+   "h": "ccd21cdff117f3abb9cedf5b3afc9170b68f7d1e805f4d5a9689525c93553bb2"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_andy.glb",
+   "s": 537844,
+   "h": "3725d202a5e544ecbc1fecd3b60d229a53337866e378f78d3a67412bc999036e"
+  },
+  {
    "p": "ricorewi-world/assets/people/pc_c03.glb",
    "s": 312012,
    "h": "384e7f3a5d92f4edf7bfe4fa32f55f90adaa680d9089763c52616a6dc0f58c86"
@@ -17470,6 +17480,11 @@
    "p": "ricorewi-world/assets/people/pc_gangster.glb",
    "s": 758368,
    "h": "ea456320cf9db6df84fabea292dda6b5b82c3684292df543186172312b3a06a9"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_marco.glb",
+   "s": 599992,
+   "h": "740b15060e025caebff21d0e4d2e5ebe9e9137abf2ce7f3d123523807aec86a1"
   },
   {
    "p": "ricorewi-world/assets/people/pc_medic_f.glb",
@@ -17660,6 +17675,11 @@
    "p": "ricorewi-world/assets/people/pc_streetg.glb",
    "s": 777764,
    "h": "695b9d23b947fb9636cb2d74362e883e48ea7e5b5924e3777ae22ec98d281ec0"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_teresa.glb",
+   "s": 838756,
+   "h": "c38d0a11cee9a9b433f561dd9a51e9412eb25da30e1c78480aa24ef04f197374"
   },
   {
    "p": "ricorewi-world/assets/people/pc_yakuza.glb",
@@ -19293,8 +19313,8 @@
   },
   {
    "p": "ricorewi-world/js/action.js",
-   "s": 61648,
-   "h": "85cb6bafe60a66a26825dd299f8c946fdd109f838075a1176644ca928aef4ec3"
+   "s": 61652,
+   "h": "05e665bfa36c8b3afbe015c7daa0727f9aaf1376c0b4c72d6268a14ca26b784b"
   },
   {
    "p": "ricorewi-world/js/bau.js",
@@ -19328,8 +19348,8 @@
   },
   {
    "p": "ricorewi-world/js/data.js",
-   "s": 31357,
-   "h": "03e4a68f2f11722460e32a3d8cb7b84576958aeeee7350439bed98101cd48202"
+   "s": 31366,
+   "h": "1b6c4cc6c3414ee4ca5127121f1ee20cdd9f47ad33ab1a53b28cab6d5bac2d0e"
   },
   {
    "p": "ricorewi-world/js/disco.js",
@@ -19343,8 +19363,8 @@
   },
   {
    "p": "ricorewi-world/js/echt.js",
-   "s": 5085,
-   "h": "fb791dfab96d1c56ed9874612f9c8c28ec85b8e69f3db1906170f90664c49a13"
+   "s": 5108,
+   "h": "631a8b4ee42a0110d0129cc6be4ee9a68b0b39805ecdabeae6cc2ce109abaeb6"
   },
   {
    "p": "ricorewi-world/js/esc.js",
@@ -19458,8 +19478,8 @@
   },
   {
    "p": "ricorewi-world/js/people.js",
-   "s": 34128,
-   "h": "859096984fe3f15eb037664ec53f5590b880d3414bea6de3c102600df5807e8c"
+   "s": 34363,
+   "h": "b11d89d268579378ccb9af897bc3cee73f88ab807ce24e9da4a4302c4a83b0be"
   },
   {
    "p": "ricorewi-world/js/petlife.js",
@@ -19479,7 +19499,7 @@
   {
    "p": "ricorewi-world/js/podcast.js",
    "s": 45723,
-   "h": "5c35218718c2477222f66ab12eebaaea10b615c090ca646409c401aca6e57cd8"
+   "h": "176ea2a43db175608fd1c44965804f483caaadce0c52c8d80135b152ca56d6c3"
   },
   {
    "p": "ricorewi-world/js/pride.js",
@@ -19528,8 +19548,8 @@
   },
   {
    "p": "ricorewi-world/js/sport.js",
-   "s": 29942,
-   "h": "5e018fbe6a5ddf7c9f82b76e5a026bb1f693f628ff792bf167354d4057febf3b"
+   "s": 29971,
+   "h": "4f78aa7a26113ab9427021e681bf8740682ee7e169ae6c0e8a3cd61a61f42dc1"
   },
   {
    "p": "ricorewi-world/js/stadt.js",
@@ -19589,7 +19609,7 @@
   {
    "p": "ricorewi-world/js/world.js",
    "s": 141004,
-   "h": "25002f8513a8029d62dedc7ddb0f5c621a5938f10a86f0ae0a82c5f2ef634e89"
+   "h": "94b1a12f387c79b92c7b0cb8f1f2bd8e4c805fe853461e2dd44bddfff762508f"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -23469,7 +23489,7 @@
   {
    "p": "sync/catalog.json",
    "s": 242151,
-   "h": "08f9a6033c0bdbc05ff1654483c24cf82fd4ca17ae301f3ce4ba3db2cdcbec59"
+   "h": "3a30c3b677fc54b1e277b6df836b91a2c8c62beb58ac9bf91d382dc52fbbf92d"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
