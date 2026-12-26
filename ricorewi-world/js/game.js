@@ -1080,7 +1080,7 @@
     const doors = a.inter.filter(i => i.kind === 'door');
     for (const d of doors) { const [x, y] = P(d.x, d.z); g.fillStyle = d.color || '#fff'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
     { g.textAlign = 'center'; g.textBaseline = 'middle'; const L = (x, z, t, s2) => { const [u, v] = P(x, z); g.font = '800 ' + (s2 || 25) + 'px Saira, sans-serif'; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = 'rgba(5,6,12,.85)'; g.strokeText(t, u, v); g.fillStyle = '#fff'; g.fillText(t, u, v); }; for (const [x, z, t] of [[-168, -178, 'NEO CITY'], [-205, -9, 'JVA STILLWASSER', 18], [0, -112, 'STADTPARK'], [106, -112, 'MÄRCHENGARTEN'], [0, 0, 'INNENSTADT'], [-118, 0, 'FESTPLATZ'], [118, 0, 'STRAND'], [0, 104, 'FREIBAD'], [110, 96, 'SUNSET DRIVE'], [62, 168, 'SÜDSTADT'], [-122, 124, 'REGENBOGENVIERTEL'], [-128, 200, 'KIEZ-MEILE'], [-300, 184, 'FLUGHAFEN'], [60, 246, 'HAUPTBAHNHOF'], [314, 216, 'ISLA FREQUENZA'], [320, -160, 'INSELN DER FARBEN']]) L(x, z, t); for (const i of RW.Inseln.isles) if (i.d) L(i.x, i.z, i.d.name, 15); const m = (RW.Koop.busy && RW.Koop.marker()) || RW.Podcast.marker() || RW.Story.marker() || RW.Pride.marker() || RW.Faden.marker(); for (const [x, z, c] of RW.Welt.spots()) { const [u, v] = P(x, z); g.fillStyle = c; g.beginPath(); g.arc(u, v, 6, 0, 7); g.fill(); } if (m) { const [u, v] = P(m.x, m.z); g.fillStyle = '#ff3d8b'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.arc(u, v, 14, 0, 7); g.fill(); g.stroke(); } }
-    { const [bx, by] = P(40.6, -18); g.fillStyle = '#ffd45a'; g.fillRect(bx - 5, by - 5, 10, 10); }
+    { const [bx, by] = P(40.6, -9.5); g.fillStyle = '#ffd45a'; g.fillRect(bx - 5, by - 5, 10, 10); }
     const [tx, ty] = P(0, -16); g.fillStyle = '#ff2222'; g.beginPath(); g.arc(tx, ty, 6, 0, 7); g.fill();
     if (G.area && G.area.id === 'city') { const [mx, my] = P(G.player.pos.x, G.player.pos.z); g.fillStyle = '#fff'; g.strokeStyle = '#ff3d8b'; g.lineWidth = 3; g.beginPath(); g.arc(mx, my, 12, 0, 7); g.fill(); g.stroke(); }
     const dests = [{ n: '✈️ Flughafen – Abflug zur Isla Frequenza', x: -300, z: 213, ry: Math.PI }, { n: '🚉 Hauptbahnhof', x: 60, z: 198, ry: 0 }, { n: '🏙️ Südstadt – Rathaus & Markt', x: 34, z: 183, ry: Math.PI }, { n: '🌴 Sunset Drive – Strandboulevard', x: 147, z: 128, ry: Math.PI }, { n: '⛲ Platz & Brunnen', x: 0, z: 20, ry: Math.PI }, { n: '📡 Funkturm', x: 0, z: -9, ry: Math.PI }].concat(
@@ -1182,6 +1182,7 @@
         if (m === dl) p.x = c.x0 - r; else if (m === dr) p.x = c.x1 + r; else if (m === du) p.z = c.z0 - r; else p.z = c.z1 + r;
       }
     }
+    if (a.id === 'city') RW.Koll.push(p, r, y);
   }
   function updatePlayer(dt) {
     const p = G.player, a = G.area;
