@@ -123,6 +123,7 @@
 
   /** Haustier bauen: Art, Fellfarbe (Index), Größe */
   function make(kind, ci, scale) {
+    { const f = RW.Tiere && RW.Tiere.pet(kind, ci, scale); if (f) return f; }   // Hund und Katze: echte Körper mit Fell (js/tiere.js)
     const K = KINDS[kind] || KINDS.dog, col = K.cols[(ci | 0) % K.cols.length], c = col[0], m = col[1], s = scale || 1;
     if (kind === 'cat') return quad({ c, m, k: 0.7 * s, bodyL: 0.42, bodyH: 0.22, bodyW: 0.12, head: 0.11, legLen: 0.16, leg: 0.025, tail: 'thin', tailL: 0.3, ears: 'point', eye: '#6aa83a' });
     if (kind === 'bunny') return quad({ c, m, k: 0.62 * s, bodyL: 0.36, bodyH: 0.28, bodyW: 0.14, head: 0.12, legLen: 0.08, leg: 0.035, tail: 'pom', m2: '#ffffff', ears: 'long', hop: true });
