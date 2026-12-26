@@ -583,6 +583,65 @@
    "p": [
     "Das Spiel passt die Auflösung an, wenn dein Gerät nicht hinterherkommt, und erhöht sie wieder, sobald Luft ist. Ruckelt es trotzdem, wähle in den Einstellungen eine niedrigere Grafikstufe."
    ]
+  },
+  {
+   "t": "Hauptgeschichte: Dreizehn Frequenzen",
+   "p": [
+    "Der rote Faden führt dich in sieben Kapiteln und einem Finale durch die ganze Welt: RicoReWi City, Neo City, AnMaCha Podcast Studio, Regenbogenviertel und die Inseln. Der Konzern „Monolith“ will alle Sender durch einen einzigen grauen Ton ersetzen. Mit Juno, Milan und Edda holst du die dreizehn Stimmen zurück.",
+    "Dein nächstes Ziel steht immer oben auf dem Bildschirm und leuchtet pink in der Welt. Pausieren, fortsetzen und zum Ziel reisen: Handy → oberste Karte. Die Geschichte kommt ohne Waffen aus. Die Geschichten aus dem Regenbogenviertel und „Die letzte Frequenz“ (ab 18) bleiben zusätzlich erhalten: Menü → Geschichten."
+   ]
+  },
+  {
+   "t": "Dein Handy",
+   "p": [
+    "Knopf 📱 oder Taste P. Dort findest du deinen Weg, Nachrichten, Crew-Coups, Viertel, Karte, Podcast, Kamera, Spielzeug, Radio, Musik, Freunde, Räume, Crew, Abzeichen und Geheimnisse.",
+    "In „Clips“ mischen sich erfundene Beiträge der Stadtbewohner mit echten Beiträgen von PRIDE by RicoReWi und RicoReWi Radio. Echte Beiträge sind als solche gekennzeichnet. Unter „Stimmung“ wählst du dein eigenes Licht, zum Beispiel Goldene Stunde oder Neonnacht."
+   ]
+  },
+  {
+   "t": "Crew-Coups: zusammen spielen",
+   "p": [
+    "Alle acht Minuten startet ein Crew-Coup, für alle Spieler zur gleichen Zeit am gleichen Ort. Handy → Coups zeigt den nächsten, bringt dich hin und lädt Leute in deiner Nähe über den Raum-Chat ein."
+   ],
+   "list": [
+    "Signal halten: gemeinsam in drei Sendekreisen stehen.",
+    "Lichterfang: zwölf Lichtfalter einfangen.",
+    "Lichterkette: zwölf Lampen anmachen.",
+    "Flashdance: zusammen tanzen, bis die Stimmung überläuft.",
+    "Bühnenwagen-Konvoi: den Wagen auf seiner Runde begleiten.",
+    "Je mehr echte Mitspieler dabei sind, desto schneller geht es und desto höher ist der Bonus. Bist du allein, helfen Juno und Milan. Üben geht jederzeit."
+   ]
+  },
+  {
+   "t": "AnMaCha Podcast Studio: selbst auf Sendung",
+   "p": [
+    "Am Regiepult im Studio spielst du 17 Kapitel mit Andrew und Marco. Jedes beginnt mit einem Auftrag in der Stadt und endet mit einer Live-Aufnahme. Die Stimmen sind die Aufnahmen aus dem AnMaCha-Spiel; das eigenständige Spiel gibt es weiterhin bei easygames."
+   ],
+   "list": [
+    "In der Stadt liegen jeden Tag zwölf Themen-Funken. Sie werden zu Themenkarten für deine Folgen.",
+    "Während der Aufnahme: Thema, Pointe, Übergabe, Jingle, Soundboard, Hörerfrage und ein Spezial-Moment. Störungen musst du schnell lösen.",
+    "Hörer bringen Abos, Abos bringen Ränge vom Garagen-Podcast aufwärts.",
+    "Mit Funken baust du das Studio aus. In den Sender-Clubs kannst du als Gast moderieren."
+   ]
+  },
+  {
+   "t": "Farbe für die Viertel",
+   "p": [
+    "Neun Gebiete warten darauf, wieder bunt zu werden. Alles, was du tust, zählt. Am meisten bringen diese Aufgaben:"
+   ],
+   "list": [
+    "24 graue Parolen mit einem Wandbild übersprühen.",
+    "11 Funkmasten befreien.",
+    "8 Stunt-Rampen mit dem Auto nehmen.",
+    "Den Stand siehst du im Handy unter „Viertel“, offene Aufgaben auf der kleinen Karte."
+   ]
+  },
+  {
+   "t": "Spielzeug und Begegnungen",
+   "p": [
+    "In der Spielzeugkiste liegen Hoverboard, Konfetti-Bazooka, Blasenkanone, Disco-Kugel und Jetpack. Neues gibt es, je bunter die Stadt wird, oder für Funken.",
+    "Unterwegs triffst du auf spontane Begegnungen: einen Radiodieb, Fans, einen Straßenmusiker, eine Paketbotin, RicoReWi im Livestream oder Funkenregen. Abschalten: Handy → Stimmung."
+   ]
   }
  ],
  "ratgeber": [
@@ -715,6 +774,15 @@
     "In der Drag-Liga macht jedes Teil in der passenden Kategorie die Gegnerin leichter.",
     "Bei Problemen in deinen Geschäften halbieren sich die Einnahmen – schnell beheben."
    ]
+  },
+  {
+   "t": "Medienwelt",
+   "list": [
+    "Sammle Themen-Funken vor der Aufnahme: Ohne Karten bleibt nur Alltagsgeplauder.",
+    "Wechsle in der Aufnahme nach jedem Thema zwischen Andrew und Marco, das erhöht die Kombo.",
+    "Das Hoverboard hast du von Anfang an – damit bist du doppelt so schnell.",
+    "Bei Coups aufteilen statt hinterherlaufen: Jede Lampe und jeder Falter zählt für alle."
+   ]
   }
  ],
  "loesung": [
@@ -828,6 +896,33 @@
     "Grand Hotel Aurora: Fünfmal klingeln bringt ein Gratis-Pralinchen.",
     "Skybar: Vom Dach aus trägt dich der Gleitschirm rund 60 Meter weit. Lenke mit der Laufrichtung."
    ]
+  },
+  {
+   "t": "Dreizehn Frequenzen: alle Kapitel",
+   "steps": [
+    "Kapitel 1: Juno am Brunnen, Milan am Funkturm, drei Sender-Clubs betreten, acht Sekunden im Club tanzen.",
+    "Kapitel 2: Drei Lieferungen mit dem Auto, 24 Sekunden am grauen Lieferwagen bleiben, dann nach Hause.",
+    "Kapitel 3: Neo City, sieben Ringe mit dem Flugauto vom Skyport, Taktprobe bei Edda in der Nexus Lounge.",
+    "Kapitel 4: Im Podcast-Studio eine Folge aufnehmen, Kapitel oder freie Folge.",
+    "Kapitel 5: Vier graue LED-Wände mit der richtigen Antwort zurückholen, dann einen Crew-Coup schaffen (Üben zählt auch).",
+    "Kapitel 6: Funkrelais auf der Smaragd-Insel ausrichten, danach zu Juno an den Strand.",
+    "Kapitel 7: Plan im Club Leuchtturm wählen, Boutique und Garage besuchen, fünf Signalkerne holen und zum Regenbogenhaus fliehen. „Leise“ macht die Suchlichter langsam, „Laut“ lenkt sie regelmäßig ab, „Charmant“ schaltet eines aus.",
+    "Finale: Am Funkturm bleiben und tanzen, bis alle dreizehn Sender leuchten."
+   ]
+  },
+  {
+   "t": "Die dreizehn Geheimnisse",
+   "list": [
+    "Im Handy „Wählen“: 0815, 1978, 2012, 4711 und 9999. Die 1313 startet ein Feuerwerk.",
+    "Tastatur: Hoch, hoch, runter, runter, links, rechts, links, rechts, B, A.",
+    "Nachts am See im Stadtpark: die große Ente.",
+    "Mit dem Jetpack über 40 Meter steigen.",
+    "Zehn goldene Kassetten, zum Beispiel am Funkturm, am Strand, in Neo City und auf den Inseln.",
+    "Neo City nachts, alle zwanzig Minuten: unter das UFO stellen.",
+    "Am Funkturm stehen, wenn die Uhr Minute 13 zeigt.",
+    "Eine Minute auf einer Bank sitzen.",
+    "Waschsalon: Maschine 7."
+   ]
   }
  ],
  "faq": [
@@ -898,6 +993,10 @@
   {
    "q": "Wo finde ich die Geschichten und Romane aus Pride City?",
    "a": "Im Regenbogenviertel im Südwesten und in der 🌈 Regenbogen-App im Menü."
+  },
+  {
+   "q": "Muss ich die Hauptgeschichte spielen?",
+   "a": "Nein. Handy → oberste Karte → „Pausieren“. Dann verschwindet das Ziel und du spielst frei. Fortsetzen geht jederzeit."
   }
  ]
 }

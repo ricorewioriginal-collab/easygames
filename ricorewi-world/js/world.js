@@ -409,7 +409,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); RW.Welt.build(a); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };
@@ -1261,9 +1261,9 @@
     // Konsole: Podcast-Spiel starten
     const con = box(1.2, 1.1, 0.6, new T.MeshStandardMaterial({ color: '#16171c', metalness: 0.6, roughness: 0.3 })); con.position.set(5.5, 0.55, -6); G.add(con); a.colliders.push(rect(5.5, -6, 1.3, 0.8));
     const cEdge = box(1.22, 0.04, 0.62, new T.MeshBasicMaterial({ color: '#ff8a1e', toneMapped: false })); cEdge.position.set(5.5, 1.1, -6); G.add(cEdge);
-    const cs = E.canvasTex(256, 192, (g, w, h) => { g.fillStyle = '#ff8a1e'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = E.font(34); g.textAlign = 'center'; g.fillText('🎮 Podcast-', w / 2, 80); g.fillText('Spiel', w / 2, 125); });
+    const cs = E.canvasTex(256, 192, (g, w, h) => { g.fillStyle = '#ff8a1e'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = E.font(34); g.textAlign = 'center'; g.fillText('🎙️ Regie', w / 2, 84); g.fillText('REC', w / 2, 130); });
     const csm = new T.Mesh(new T.PlaneGeometry(1, 0.75), new T.MeshBasicMaterial({ map: cs, toneMapped: false })); csm.position.set(5.5, 1.35, -5.7); csm.rotation.x = -0.35; G.add(csm);
-    a.inter.push({ x: 5.5, z: -5, r: 1.6, label: 'Podcast-Spiel starten', kind: 'game', game: D.PODCAST_GAME });
+    a.inter.push({ x: 5.5, z: -5, r: 1.6, label: '🎙️ Regiepult: Podcast', kind: 'podDesk' });
     a.hosts = [{ id: 'andrew', x: -0.95, z: -5.5, ry: 0 }, { id: 'marco', x: 0.95, z: -5.5, ry: 0 }];
     return a;
   };

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "26582181702a",
- "generated": "2026-12-26T05:53:24+01:00",
- "commit": "c2d7dce94a2c9ddf86e865fa1de511eccdc414e9",
+ "version": "fdb0fc5d86f4",
+ "generated": "2026-12-26T06:48:50+01:00",
+ "commit": "cb1d89d231c4c55e4c42247b46746baedba401b4",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12188,8 +12188,8 @@
   },
   {
    "p": "games.js",
-   "s": 52218,
-   "h": "c5a7117d4417896d58829b16e6691f67dee4872f78739cec97811b4eb95e2ce8"
+   "s": 52413,
+   "h": "fbf135b088df05d799e360cb6ddb7ca04d2711ed4588cd55dc26f268851731be"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12583,8 +12583,8 @@
   },
   {
    "p": "guides/ricorewi-world.json",
-   "s": 60268,
-   "h": "c160929bb0743ed74d492a0ea8336dfbc85b65f08329fa58ecd4075f509af5da"
+   "s": 66172,
+   "h": "5844bd93ff17270bb8af0be6500402f84fb65072e41faa8114dddb2345e8f45b"
   },
   {
    "p": "guides/ricoville.json",
@@ -17487,6 +17487,1396 @@
    "h": "6846aa6f9b494f26b67ae4dc24d999f06ba2433ee1cabb2144ef025c6423bac0"
   },
   {
+   "p": "ricorewi-world/assets/podcast/10ddjf1.mp3",
+   "s": 12260,
+   "h": "03675e29e2d5f79bd69579cfaa4c43d7f1adba642ea56c1e64a9a6b7bfbcaad6"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/10hu7sg.mp3",
+   "s": 20612,
+   "h": "c22990e81dc87b5145bedf41eb1fc1a3e9ce94d34c605a100e38409c857630cb"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/10zji9w.mp3",
+   "s": 15356,
+   "h": "765b001eae0ba9f88a0b347dfec32e9ad1f463884a3ac4f7992e4cd2001d8fc4"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/113xgtm.mp3",
+   "s": 6356,
+   "h": "db23203f1c236b3be4731f3fb2a863bbe7d7d97950ac36e6ef6a8837a820506c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/118hqvl.mp3",
+   "s": 3692,
+   "h": "52bc93262cb3412b054b53ee990ab9e1af220b69a725f08cb47b619f268c0a22"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/11hsky0.mp3",
+   "s": 13412,
+   "h": "83a8c4119c8ef2ab4d418bf5546893b5206e9f732deb76d948eef243a24fd378"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/11l17th.mp3",
+   "s": 19460,
+   "h": "1755955229ab68098a12527d0aca1d3c0d3565af6c3f2f68e2d7b7d667c3033d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/11ncmiz.mp3",
+   "s": 5564,
+   "h": "22ef1e3ff14629dc420493be680aed0cf851fe96f1f3225a1d12f075dd630150"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/11r1ts6.mp3",
+   "s": 8300,
+   "h": "71ca17158e6b95c202c72481d078ad0b40b41d0f8b51f36e3dee9f530c7e7def"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/125odid.mp3",
+   "s": 19820,
+   "h": "d2724f1995a15a923f529a4505700d2abb800936c10e3ca6f2ab162dbb7a2294"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/12euxxs.mp3",
+   "s": 9812,
+   "h": "4fb4354474a164d87266c5b931c866775b3a9404564e9a880c776bdb97903725"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/12ou0an.mp3",
+   "s": 9956,
+   "h": "dc10eb7e5c66f42834475c237d377d1b0780cd762ec325d1aefcc99574ef4002"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/132ql85.mp3",
+   "s": 2540,
+   "h": "2489819946eb1511947eea1d92a4fd77830ad8191ae0a8269f3db1fd1583200f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/138nmoh.mp3",
+   "s": 8012,
+   "h": "e420ab5c0660c5eb0e4382d3a753f28473ffbdec94497f39958148bd91b32024"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/13g6ojr.mp3",
+   "s": 13988,
+   "h": "1e1767064fb6940d7b9572aecc5b025dcb4d585638c3389035815fa02bc746fe"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/13t78jy.mp3",
+   "s": 20972,
+   "h": "e77c26db38838879318cf8455ddd2fbe822bc3586fae7c97f0d4e2f05b6705f0"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/13zbn48.mp3",
+   "s": 3764,
+   "h": "f98a59641ef71f5a5d9c0af7f1a3372f1af4b6da630206fb7338eda38eca1428"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/14gd6im.mp3",
+   "s": 15932,
+   "h": "fe3226ba2bf6b674537ff5be275534835e5a45e43dc5e247e0d5d6e582ddb2e0"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/14ii4xy.mp3",
+   "s": 8516,
+   "h": "96743556c3b8d4e0c26b14dc4c1028927c4bf11ac99b17c17fc5e3f8d85b4ae0"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/14iqe6s.mp3",
+   "s": 11972,
+   "h": "3ab741faad80b157a386bfe77a3262bd4e3f1b7b804efcd3816d84347c0033b3"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/14lsoal.mp3",
+   "s": 10100,
+   "h": "5ccd82e27eb84685c11c0a640a5d8a82115cbfa0bdf1a0658daa7c8cf2f3359d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/14oqnml.mp3",
+   "s": 7076,
+   "h": "020942ef354f093448050bab2a6e24aaac0aa8272a062efe34b5f30bc6f3662d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1555zf3.mp3",
+   "s": 31196,
+   "h": "5f6b3e5f166b4fcbc559d8fefa26a13ce30bf26bb846cd4d421b5001624a4eff"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/15bueuo.mp3",
+   "s": 20180,
+   "h": "26f1065b0284f8b9a2eb87b16d895d38b64ac0a40b73c83108ec87f1cd3e92bf"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/160wak7.mp3",
+   "s": 10892,
+   "h": "0e18a6a9bcc83d2894045d88685d82c71e5f241b61b842d9b0fe7dd7728c6099"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/16fecv4.mp3",
+   "s": 9884,
+   "h": "b5ac221768ff2d9c6695658605c54e22c174ada02e06337731e0a6a0d6d14da1"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/16g5t9b.mp3",
+   "s": 3980,
+   "h": "0d3d9a27090480bd6ad93f2b03c9e85b2fa5c066c043dcedde81b34334122f63"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/16rhzzq.mp3",
+   "s": 25940,
+   "h": "da9c469d8f26f1a31378e433473a8e5496e9cd131912a5bb090d959932444059"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/176spo8.mp3",
+   "s": 4556,
+   "h": "7518c0fca42bf6c82e9a414242920bdfb81fd3c6047ad31b825fcb1ecc5fb44e"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/17fd2v9.mp3",
+   "s": 14564,
+   "h": "3ca108d24366acf6661d4d8029f5e738b8f6029071e07cdecbafdeaceef221d6"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/17qcf7j.mp3",
+   "s": 16364,
+   "h": "1f9749e5d9147807079ddb0d41b94fe4067629b74f5d60dc2bfb404e14dda697"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1857pur.mp3",
+   "s": 27020,
+   "h": "ebb2e7d421d7284ce4cb5d55885f58d53c1de5cdcf58e8a33b139a6d5e2d4383"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/18nftv8.mp3",
+   "s": 10532,
+   "h": "7c614de07191c6d8af52ad1f575bee59777381999545e400883a0345f354d46b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/19047uf.mp3",
+   "s": 6140,
+   "h": "0fc0dec25da6250d2d4bb8388584147959d69e18e27a8db3ee9730bb5338dbc1"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/194yvev.mp3",
+   "s": 16868,
+   "h": "51c6a13af97048d8cefa1634f544d9b28afcb2cad203b599f2333c581a8dc92f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/196rg26.mp3",
+   "s": 15356,
+   "h": "ef9468526a47a6c92fb69ecd52a4cf56f67380f9def1a73c58cc74c82f90beea"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/19wzrfk.mp3",
+   "s": 4700,
+   "h": "8c1ec5c83b0309833a68e766202259719888f957b297761d050ffc995c355da0"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1a06u8y.mp3",
+   "s": 9380,
+   "h": "0bbcee00accb462dadaaf2c797bdf5ff1e1e9fe50cc8da4f3914d70e68f0adba"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1a6qmy6.mp3",
+   "s": 4268,
+   "h": "17ad7cbe1d3bc29f348aeb9ddbb3e8887ecb571b8718de84614c2fc7c1557ee2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1aj9143.mp3",
+   "s": 10028,
+   "h": "24d1a1da1598c0de540969747076045abe5c32c1e72d142c39bf0486e62a9edc"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1aja0li.mp3",
+   "s": 11900,
+   "h": "9a026f4791fe12f03050ca65d2167c35aa15ccad60425449b6de95ec7dbc496f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1b43r2u.mp3",
+   "s": 6356,
+   "h": "4488e1b7e62c8ad947576104cfdf6355505c3d756c707433420b8cd34939ebc5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1b9yx2q.mp3",
+   "s": 9956,
+   "h": "6c1485b4dc5ceb5293b8288f2f8b01272f411d4c5237dd49e5a45fb91c1ab9d6"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1bbq9wi.mp3",
+   "s": 18452,
+   "h": "0b76269c302f56881aed81a7c91f94d5640c333f95d5a52ef1b4ee2d599849c4"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1bfa8y7.mp3",
+   "s": 9884,
+   "h": "aa33a42bcf9091d58e47f9fa82e17e40c9561e32719f38e134ca01ec43968db7"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1bffc9g.mp3",
+   "s": 5852,
+   "h": "7565fb0d6160f3cddda23643b87126dec1b0c8b2ef81c5828b3c85d10625b7d6"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1bszd6t.mp3",
+   "s": 5348,
+   "h": "878cc164d70794b8099a8d137905758602c41476098045486810cc7ce01c502c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ciesd7.mp3",
+   "s": 19244,
+   "h": "e0d988d7e96a16a90d2dfb6c3e074714295fbef9f9f3876184e477b5a7536c84"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1cnrr1m.mp3",
+   "s": 16292,
+   "h": "b28f9b7292f90fb3d785e1e7335bb7e99d47e3f80896ded675e744c8e30a6eec"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1d1xyte.mp3",
+   "s": 26084,
+   "h": "928f26c0666d753f9390b9152bb025a2a541f05c97a9542f9a2471ba8a2b69df"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1dbb746.mp3",
+   "s": 12980,
+   "h": "131d08df57d2145e75a4a2990fedaefd115faffdbb944279cabd83858bf9ed78"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1dik9dk.mp3",
+   "s": 19316,
+   "h": "6feb0737946ceac69e5072697b10df4afdd8df953500b27abc4615395ed2b05c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1dk1vo6.mp3",
+   "s": 8588,
+   "h": "2404959606ac9d62fa0f105546ab0422219d2ab381437c642ca7a94cef3abb4f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1dnd3mo.mp3",
+   "s": 4916,
+   "h": "200afe4a5d38b58ae3a80fba96ba328844498839987d6e6ffcfd01607b7c0694"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1dqkegr.mp3",
+   "s": 8948,
+   "h": "1783d9d69b46d8169412f597faca7a1318962ac8b61f74d7c93f9d6c0d9e7116"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1e1n02o.mp3",
+   "s": 9884,
+   "h": "959c8f7771cbe3343859ffc4460e0b907f91cbba2e192a0bec6e722d5e1e5493"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1eb0hn2.mp3",
+   "s": 18092,
+   "h": "ebaa0d4f108d7828b29dbf25ca8139269d58225a09f8606d198e9d8ae026ccd3"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1esvryj.mp3",
+   "s": 15356,
+   "h": "78b9d869da769485de7f5e47dc2a8d9e4d5daf79cd8b900c8db14ceba06af560"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ev2fci.mp3",
+   "s": 25796,
+   "h": "51b70020bb44bdfe0b449c5a8f84e6ef44fa920d1debc804f8c48c87647ddbcc"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1f2saor.mp3",
+   "s": 10604,
+   "h": "cfcd1450146e4dc1f2e1e75188c1f494212a73a1afebb5e2ad90cd6722fd4962"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1f3gtbp.mp3",
+   "s": 5204,
+   "h": "5a4792919850d7338c0229b1168e653284861b5cfaae352a80fd35fb94742278"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1f47btn.mp3",
+   "s": 44156,
+   "h": "ae0581d6ad840f9fad8ffbd63efce0c0dbeff371d38a0974635bc2a94ab95249"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1f53icn.mp3",
+   "s": 5348,
+   "h": "9e5607083fc0d73bb8c149f351a00b178fe431d55700c1c1c2772c6ae851b137"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1fd1trp.mp3",
+   "s": 20180,
+   "h": "4c00a7da1108d943bbaaff622622aeba01d036fb18ea991cea95718ee07686af"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1fgz2ga.mp3",
+   "s": 16508,
+   "h": "972087e3d55dc6a2b0867a8919e3aae640647a4038dfd2743408df05fe0aa782"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1fhswu7.mp3",
+   "s": 3260,
+   "h": "bc2a593628e66168933502b472b7b9150aabbdc2228d643ebf0b7f601a6e771b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1fr29m2.mp3",
+   "s": 18596,
+   "h": "00e61ceeca467f5307b6d8471aa9db5131970d629d9c608d1b84996bf57b4783"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1g35yj6.mp3",
+   "s": 27308,
+   "h": "f350fae7eeed3e5896edd9e0c4e87832b3259329d3db870e8ee0f4ae377137fa"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1gqcqpy.mp3",
+   "s": 6644,
+   "h": "9389711c70616f60db89868c5f9a6ceb9e54bc8070b7c48605277958be6b0c12"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1gsu1wb.mp3",
+   "s": 18596,
+   "h": "5b093ddee05a349cbbb4d86b2f45a84b4b13e4ba719c6a67cfeb538975a96c07"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1guzrgo.mp3",
+   "s": 6716,
+   "h": "a30e0f6629c331fc2a4e22a912725676015c306df56a485d19a7f1bea92b7960"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1gv4z1r.mp3",
+   "s": 9092,
+   "h": "2eef8aef5427dc080bf385b0236bdd68cdc2386f6bdb2c54ca746f60c797d535"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1h85jol.mp3",
+   "s": 13484,
+   "h": "6ae85ee545e7b9a6d04af1c17163d10b85da70cb35b2a52a2f49f6a0c8cb95fc"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1hbo5mu.mp3",
+   "s": 3332,
+   "h": "cf559964481c0743030c7616c13f437989db3ec297739aaed8ab2986ca52c1eb"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1hlca3j.mp3",
+   "s": 17444,
+   "h": "9c5a1bce9f9614f96fbfc8cba2a656168b74abe91901469b327ab462692085c3"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ht5oxe.mp3",
+   "s": 4340,
+   "h": "fd7c3eaa736ca156c2113c03c4bd882e12b9bb9cf801905139258addf732a587"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1i0o0ez.mp3",
+   "s": 10532,
+   "h": "e0f96520b9cb890fb93829ee6e91588fd934cfdc187eedaa0257dee1c4f51d53"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ii8tq3.mp3",
+   "s": 7580,
+   "h": "f3992402b6eb1573aeb0417d41df8e3fddf7d6cb5fe13183c29f477fb02eacf2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ijtvm5.mp3",
+   "s": 4268,
+   "h": "77a0a3a3ccedbbef9a3601dfb4d61b4c8518ed8c7667d1296081660c380ac6b8"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1izloy9.mp3",
+   "s": 17156,
+   "h": "46e3b5cc485b40da876ab9cf28e90a021f6cb228e2c73c6d0a00af76ebc681ba"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1j1vn1b.mp3",
+   "s": 6428,
+   "h": "be8e6b2b015299f4f8f014f7128c711875dd5adadfb42a329992e0f82dd1f0df"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1jklrdf.mp3",
+   "s": 13916,
+   "h": "2e9b647a382526652312221bc863745dece30d9711b55e4a315cfda89fa9f280"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1k5q85z.mp3",
+   "s": 13124,
+   "h": "eea1638bd1482135385f189140d2e7eb626c8fc29e100c31101e83721352631d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ladjk6.mp3",
+   "s": 13628,
+   "h": "8439a81afa331c8a1a1c594193b7acb209de68491440c469f5e7b483429acf08"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1lc4sfd.mp3",
+   "s": 11684,
+   "h": "6257919fab8d3faee602e3e2cd21babf75a2e4e7e9cd4a05ca361d71034fe6b8"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1llu9fy.mp3",
+   "s": 6500,
+   "h": "c33744fc45ffe47b9ec42f307d8539ff6d01644e2ab17ea7aef40e759c88cb23"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1lq74f8.mp3",
+   "s": 24140,
+   "h": "75ac814c1e4debc46f124773d6c9ae318226725dbd48107ed09511258f9990f1"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1lxycl6.mp3",
+   "s": 20396,
+   "h": "c8b6282bda9d52e544f1812147aa139c1eb971b33ba7b844eed5d66a3a08d265"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1m22gro.mp3",
+   "s": 11396,
+   "h": "188e3cf65eb183ba0ba8f009f508c5b5a901c6813928abc7e35cb9cf902854c5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1m22vc5.mp3",
+   "s": 12620,
+   "h": "b48190b55da0200fb9585d25fba46fafa4d6110703359276619966b1fd210b0b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1md243m.mp3",
+   "s": 9668,
+   "h": "9f8086e631cd2de28a4fb22b665f32139f026357758826632974878d67f84e1a"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1mdl46r.mp3",
+   "s": 12044,
+   "h": "3fa84d33aca89975db17c53fbfce6a1d96b3f7a6225540e3b1e1d1a832c14f55"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1mlxauu.mp3",
+   "s": 11900,
+   "h": "b80dd5fa8bbe8f865bbc538af8f4366cbb91a1633b064d0a32766c385a5b2782"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1msyjw5.mp3",
+   "s": 25220,
+   "h": "d0144891ecd4dbf61b499af2626ba2df8b128463dae67a16d626b4b1fed37529"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1mtwdos.mp3",
+   "s": 8444,
+   "h": "6e26f163dfe865ff35e9e183a7f23619145cad4bec7ade48d8526b3df8e7482c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1mzxtk5.mp3",
+   "s": 6284,
+   "h": "546f4d9c0737e0cc322306e623d9d2f410cfd3e91e0d6e4b3e4c2183525b7891"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1naaiw4.mp3",
+   "s": 10244,
+   "h": "064582334a01d6e6065a9770ac27f9090a4c742fb7e67f1eb6593c6a39d20dcd"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1nt07uh.mp3",
+   "s": 40556,
+   "h": "563088632b190cc6e7530a0157b121a2b23382d9f6aaaff8ef7846b863ab6d76"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1nz6v6y.mp3",
+   "s": 20324,
+   "h": "da9c5307086afa39857875e9c365b3e0ec83c3617b7d7df5ce3a43b5ecde53fa"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1nznji5.mp3",
+   "s": 1172,
+   "h": "cd2f01827d01647313cc3bf193c5c6dabce6563b411c20b4bb64ad408844af98"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1o3lhj8.mp3",
+   "s": 15284,
+   "h": "07fa4c48c898d7a15ed294b2cf53c7956980715515b1b72d9d0d24fb593a68ca"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1o66op3.mp3",
+   "s": 7364,
+   "h": "47abd429138bb30e2500f30dc533922f0ea27be945d071f9a6398e17cfe023ca"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1oaadm2.mp3",
+   "s": 11180,
+   "h": "ec7d594a9f9b1f663616fee3ff90e0e7989b43736c63b64d733a7a05a450158b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1p5tctj.mp3",
+   "s": 14852,
+   "h": "824681356c8211fce6ccb51499793a1c2f1c79bc8d7eb72648fd9351cd483167"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1pb7dkv.mp3",
+   "s": 15140,
+   "h": "d7cf1e5e4c5e9dabd156786c6483b1cd30691eb3a2a00bf86c45914f64291e9b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1pc5qhp.mp3",
+   "s": 4196,
+   "h": "e96644b4ebe05fefc7bceb800bcd559e0056b3ebda9b3a62f2c19125920581ba"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1pnguh.mp3",
+   "s": 9668,
+   "h": "f80f0beabc829f02cc982594059917cc63aa48661b2c0d25b7f9d8bdc9eca253"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ppjprk.mp3",
+   "s": 6428,
+   "h": "dedeb77c6189f29108de04b84e488e25ad8618613fcd62a9f4a4ce23c4b6cc8d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ptkijy.mp3",
+   "s": 24212,
+   "h": "359bab45e69dbe8ebad8c4d94bca2d2046a43870020c06132cb8574d40226509"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1pyg2jv.mp3",
+   "s": 19820,
+   "h": "8edb1718ff4ab3db2bf463e948ebf1cd42d2efefc8c058b2f0d206b76224f49f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1qe91rq.mp3",
+   "s": 13556,
+   "h": "fef79049c1b54c253a696533b6e920e11f5ef1f76e2ff9c6c66686e50e652635"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1qnp5bs.mp3",
+   "s": 5492,
+   "h": "7711a5b63877ba70dca01fdd4cf814fb4e99f3385914513269502fe3da9f1e47"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ra1n1e.mp3",
+   "s": 20324,
+   "h": "a5750d5d77f5c3b242d0d20b2b06b1e5c318759e6cb229acf6d7726e537c3049"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1rfxapb.mp3",
+   "s": 25508,
+   "h": "7367b3b9a1e7ae45d7297fde9e266fcb342ae1cd35ed5ea58284c17b4f9fb89d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1rpaofa.mp3",
+   "s": 4412,
+   "h": "c8285e9ae5548b3dfdeaf499eb14b4bc41adfcdfb433c76ba4ed6482c95c134c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1rqqc2b.mp3",
+   "s": 2828,
+   "h": "8e7666a297511d5e47711f61eb7ee51871b396b9caf8f1a0aae00c9c4b14e5e0"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1sg18si.mp3",
+   "s": 10748,
+   "h": "e8832d790793cff1e4c8725f71183d6d1be562dfad0f93bae7a28b9d4f2ae0ec"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1sjz5i8.mp3",
+   "s": 23852,
+   "h": "9aef211eb5212bbc6c05199b50354cb8770dc75e6318d14d54fa599fd0ed916d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1sqiqcs.mp3",
+   "s": 9524,
+   "h": "78b5a1f7ee66a5b55b1d5ce3034a33aca33e2f4e8540a9b4c5c7ae6fc559c541"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1t7b2fr.mp3",
+   "s": 14852,
+   "h": "728f63e7c8fce5ce4ae0b1581e0d24b57d1c5e2c966483dba03e2a4b3d6a1f3d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1tq2cq3.mp3",
+   "s": 10532,
+   "h": "1eeaf9a67dd9678122e8605b6d221069c5bba33b942dd3e23d0af5782b43a498"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1u3styj.mp3",
+   "s": 10892,
+   "h": "42c233a49fd01544d48e9dfacadd2e23f68a09dc61450a4b3049ea816e6b4d55"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1u3ys74.mp3",
+   "s": 18524,
+   "h": "82f3469816d19f8745cc860cd53ff8e6e0c345d4eef9542ff51f5050273cd7eb"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1u4v0uu.mp3",
+   "s": 6428,
+   "h": "5c180385e401a3b2ddf258dcb11448e2fc934c9837b23731b8057559c2db6833"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1udhow3.mp3",
+   "s": 4124,
+   "h": "1f8f96c16d2fd2ca337dc81bc8bdac08d0e7d7d074d21e82f12e7683fad89889"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1ug3o2x.mp3",
+   "s": 7076,
+   "h": "5289fbfd6fe60fa20a5d5f1c062a328ea63d43ffe9637f894a7c120a0fb0018c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1uv467j.mp3",
+   "s": 3836,
+   "h": "2325951881452d4ea4bf0d2005a4466c806e4b065a57176f82932d1e6844e0fe"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1uyr4lt.mp3",
+   "s": 6788,
+   "h": "71cc551fcace6af33bcc75aa05517cda3b2a9d95fee49b471d2113d5c33e8764"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1vaza6v.mp3",
+   "s": 12548,
+   "h": "8377bb545369991c8ef27e569e108d18840c57f13fbcd614a63fdb2cf771f2d7"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1vrlokq.mp3",
+   "s": 14708,
+   "h": "69abfa7feff7dda1d9f1f64a8b4b3f52d28f0abc3f975f10a41975d18443211a"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1vukxm2.mp3",
+   "s": 10028,
+   "h": "6def9fd08621be5486113bbc3c5542a8c94d9fe9d725d93cd92bf38b604b458f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1wavqk7.mp3",
+   "s": 11900,
+   "h": "3874dc1a1929fe804e6d5ca7d53d9c24758b31ff1dd34932093c3529ea77ef50"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1wqpz0q.mp3",
+   "s": 18956,
+   "h": "ff581b3c16ee9b955bebfdb64d9fd88241b0a14a977f219a22004abe578c7c52"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1x4tpkn.mp3",
+   "s": 21908,
+   "h": "6c5b2d2c0607d4475f62da8c9ad69e5e51f8b2d5faceba21a8303d7de374fe01"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1x54f5p.mp3",
+   "s": 12116,
+   "h": "90629e09f6cbe668d3a1474b867295ad0d36b4693fca3fc3d3cef18d99f24ec9"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1xi64xu.mp3",
+   "s": 20180,
+   "h": "55a0a60f968c36fd1472579b1d3b6d5eee81fec6f1c229941c1b887affd9b605"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1xmqmgg.mp3",
+   "s": 5492,
+   "h": "36253ca271c0d5ea60eac90fee12a0455bf80f52c400744fcffba5e2032735cb"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1xpfxzx.mp3",
+   "s": 16796,
+   "h": "7ecb44d9b0e001dbdce3062d4443464b34882a68cfb1f8af9e67d4c365327ce5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1xrribp.mp3",
+   "s": 10748,
+   "h": "d4fe9bb0cfc35266f6583b02551bb154b94ebededeefad0435f7a6215fdccb0f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1xth29e.mp3",
+   "s": 4628,
+   "h": "e98cdd037abdb7c2e92265ddef1852714aef5c82576e82b4cdb1fad77d903d35"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1y4ry3f.mp3",
+   "s": 17732,
+   "h": "fe9b76ea85c87820b38e5947c1152cc1cd0d88a37bee49ab09c95b5efae60461"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1yaj7gh.mp3",
+   "s": 31412,
+   "h": "e3937458628b42a33c0fe5e0c5b335a609fbc677d0542f0290359e46339b7723"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1yqjrsv.mp3",
+   "s": 14276,
+   "h": "577ee621f70073f668aba464cdf40addec3445fa28cc9f8c1c6786b8bd79ae9e"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1yubx4k.mp3",
+   "s": 12620,
+   "h": "339666d94746b195d2ad93225acfd3a49e6709042460843db2f4054791842b7a"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/1yyu2dr.mp3",
+   "s": 14276,
+   "h": "648ab32463d2b27d1cd8f6679988851838b57d15e1321e794023d5ff9e25c58f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/21da9a.mp3",
+   "s": 9380,
+   "h": "ca8e4a0e4044a0b1b5ca2cb8588496daec0526ffb3367ebea34bf6efeb3f8087"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/28mrca.mp3",
+   "s": 7364,
+   "h": "d41f0121232ca5ed01ab1aecad7e044f86d0af21b562ac185f5b24f492c1c224"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/2inqav.mp3",
+   "s": 10100,
+   "h": "14c8888f9a412b82c3ede183d8f41c3298954a199826414c12584514cc352d15"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/2ixtbh.mp3",
+   "s": 8660,
+   "h": "77620b6a79c2fc87b55029bdd9e04a372e36840e923cd8b599e1d70f7e149008"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/35idna.mp3",
+   "s": 13124,
+   "h": "064b0ba8511104a16e2c9fbb8f4678105a5c3071656660deb5686da1e0dbf31c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/3a44fm.mp3",
+   "s": 13340,
+   "h": "9ae7a11f29a35671f3e1acdd7dbd8b1376d76e4b493da56fbb1876812fe6f4fa"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/3fyfis.mp3",
+   "s": 11036,
+   "h": "70487c25736f395b28b013e265fff1152774a1cc37ea565130c15664eeb36ad2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/40067b.mp3",
+   "s": 4988,
+   "h": "6eed079328ced876354616975de9d031a656d759ef82b76107922a28ba95ce35"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/4hvsa2.mp3",
+   "s": 26732,
+   "h": "6d9c758fb14de0c8487e5de21e2abb142873acb1e88a8bd8cb194da6011e505d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/4u54kt.mp3",
+   "s": 4412,
+   "h": "c8654f551399162e3126491f9d1cc7583ef950163a2d6490c989413d9f99bd25"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/53q7sw.mp3",
+   "s": 27236,
+   "h": "4a9da6eb5b6240ad6549f1a1a109bcf0c0ef9f4499bfbf50a4c488aa9f4cd24b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/5lt09q.mp3",
+   "s": 13484,
+   "h": "52753c79967688649b5b5e2a0bd52713c1a22047df49a42d6b3b3b8a5fadd447"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/5o9eoq.mp3",
+   "s": 18452,
+   "h": "f95ef62dce0075359669fea3eef35a80742c2337b58dd0e3a6528678891d01d5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/6l4ep2.mp3",
+   "s": 25796,
+   "h": "740f8155dcd594d23db08b0017a5069320a968f4533c70af9c0739d22a63d27e"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/731eh6.mp3",
+   "s": 12116,
+   "h": "5fe65b8ed78489acdb5a64471d6efc433f8dd97a80cd4cb57ab5478e184f3f7f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/76ah5v.mp3",
+   "s": 2828,
+   "h": "15d6214883d3252881117d6950174b028e61f614d0264b188c762c269fd3169f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/7nvlo.mp3",
+   "s": 22484,
+   "h": "eebc45bda78f089ae84419f788bb00fdf9fd59d7c2b2204fafd9d109c14e43ad"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/7pwpab.mp3",
+   "s": 20540,
+   "h": "43d4b50dc97795f0b0d8ad1d24b09ee3f2b1c594ed44963d3e49a491d9bcad31"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/7qzbq6.mp3",
+   "s": 2540,
+   "h": "e94371be7af7fc52563b0d827505a4c09b5238891a4b9e4851874e6ca9895a5d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/7utrc5.mp3",
+   "s": 14636,
+   "h": "cf5bcb1d6d55744f5e753706135846221a8f0b98e6cb198e51600c5224bfaaf3"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/8diwqg.mp3",
+   "s": 3260,
+   "h": "cd58a89a6e8679ca7052fb161e1b74c8f690c90488be53363c8f0a87a02bc596"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/96pu9d.mp3",
+   "s": 12260,
+   "h": "e7ebb55c9ae0ce45b1e5c952787802e4f9885b61e7d1d0640ee1b9ddc754f448"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/9l9bmf.mp3",
+   "s": 3044,
+   "h": "9de551b33e11910f2bcc70a2b37622484a7e7d41730e283da1d058212c998d39"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/9rn299.mp3",
+   "s": 5132,
+   "h": "ac6341a8387b847faa8aead768332ea63904bd5e46c65c8da4f63d255a9e7b20"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/9wnh6u.mp3",
+   "s": 8300,
+   "h": "d357b95c1db2a49c191809edbdaad0e7b82fac1e0895d825aaf272db6df6a9fa"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/a2gmsj.mp3",
+   "s": 25004,
+   "h": "ea191b5f63fb4098c89c0155e0d7bbadc1edceaee0efa17bc35a61cc2c515646"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/afs4hw.mp3",
+   "s": 14564,
+   "h": "6c43f760061c4166004c3fe1afa233300b04a24ed7deb56eb54a5fdc6ee998f5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ai14tb.mp3",
+   "s": 16868,
+   "h": "e88960026135f5e1ad4638fa8c1707999fe86e2809d94433e3a54b301e5ec0bb"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/aikiq2.mp3",
+   "s": 18740,
+   "h": "e8366891b119716d2360ba98e80ba5e1cff0e462be2f58ddc39fe6aa8d76c851"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ak94ek.mp3",
+   "s": 4700,
+   "h": "e1e7459331d3ac8291412598d5815966fec7025863855f00a304ad0959837128"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/avayf6.mp3",
+   "s": 11540,
+   "h": "341403ab2452731935d5f6cac642475e3cfe58cd6b1f2b1d187effd0f081ea5f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ayh42g.mp3",
+   "s": 16364,
+   "h": "8d618a3075c5993dcc9935ed98125e5753c3c03872d2570f1431826548c949fb"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/c69ym4.mp3",
+   "s": 11972,
+   "h": "5017dc6809596fdbf7d43cc2d3797c76a3fd8de55f6c7651d804de01214d04f0"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/c981cc.mp3",
+   "s": 10388,
+   "h": "c31c17badb95af30bd4aa1923ef6c41831580585ab06614cb1fa1626e92b2b88"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/cat.glb",
+   "s": 62220,
+   "h": "20fbb85ebf3ab576511fa5f5bea6fbfc52c245d053e5964dfe96778e187e9c9f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/cm2mmv.mp3",
+   "s": 16436,
+   "h": "e7432fead5077f442fff74ea0e88d239bd3bf452adb89f9f482409045923fdd2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/cpp6od.mp3",
+   "s": 12260,
+   "h": "0e5cda960b75aefcfbaea4c846ad077d350d52820861d267e1d2a27a1870e050"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/cr67v7.mp3",
+   "s": 11684,
+   "h": "9dd351af54bdd4717b857c879b710391da19f901f59355a625d2c9ad6484b3e2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/cvcu1w.mp3",
+   "s": 8372,
+   "h": "7852eab4f90bd8ff28a1df1b1b693d9a0708b0bf1eb1b48c2c17575a5a8751da"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/cvphai.mp3",
+   "s": 21908,
+   "h": "e27c8667f943d514f32e8c7c8c067a72ad374ea335d6cff2f88e173bcbbfcb1f"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/czieqd.mp3",
+   "s": 7364,
+   "h": "472c5752e1812176a61e42d97be9a3225c0ad0514852fe3b9ec12b71657d56e7"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/dp5hh8.mp3",
+   "s": 9164,
+   "h": "161bbee6b3f53f30e6b7b0961e41541430c492ce63656e78ca5d910d8802c9b5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/drox00.mp3",
+   "s": 14996,
+   "h": "44cbe100d218b3c35af82149ba04e014ab052c5b3ae703dd191177bd6f3b4a88"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/dxqcum.mp3",
+   "s": 10172,
+   "h": "d0c884ab8a21295b70e6952bf9e5a459b3f6e2357f88775616ba0e5a0681dc45"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/e4n7tj.mp3",
+   "s": 13412,
+   "h": "498d15d2d35e027c3bc0bb27cde6c5d4e965832238a175a409673b1a4128816e"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/e614u6.mp3",
+   "s": 13196,
+   "h": "72a810e4eb8526ee562e3b216d90b15676ebb7c17b83da107325fa0bfa9ab40c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ebge1b.mp3",
+   "s": 16724,
+   "h": "5cea3a43ce61833556d1bcd5c4d2d7ec85c478ba275c335a1cc2f798e7747153"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ebgodx.mp3",
+   "s": 8948,
+   "h": "77a61e9b8bf4cbf0fb930a6ced2463345278276d713c22457dc1237fedf16f92"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/epzelz.mp3",
+   "s": 11324,
+   "h": "2822f46990c5586f18030b058b0ec9395f07b936a2a334a82c4bc480c4043661"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/erad17.mp3",
+   "s": 19100,
+   "h": "98b3d3fe5e5256a87395747be37fb57aebb4daeb8fb7aa8e6dc6623a7d173c6c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/et7ks8.mp3",
+   "s": 6644,
+   "h": "0e5592de41fea7449843a0da37d14fba41b33a15aa3e59295d495de12d1e4132"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/et8bm7.mp3",
+   "s": 4484,
+   "h": "2845664b9b8c5a21d2ee3395f762ffca210c81d59e09ec006de3defa6f50c937"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/etgicj.mp3",
+   "s": 12908,
+   "h": "0a908f6f7ffb818ce21cbdad67831bc93645447a67839cd12ea6954be72f31d9"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/fh9wsy.mp3",
+   "s": 3260,
+   "h": "bafb98bc8dd442c0e5d78538139a57242afc3a43eaeb9a491cc24fff8d03db0b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/fl7m1a.mp3",
+   "s": 27812,
+   "h": "55b8e6c65c8ba36b0605eeaea59d77e46d5f8203bd7d35cfffb07b083d2a1887"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/g51ryw.mp3",
+   "s": 6788,
+   "h": "e2d8927c920831e659d46670bd13b8e7ef91c5db7f5a05e9aa32a6debc093bf5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/gig4m0.mp3",
+   "s": 18668,
+   "h": "9abdb043f2aaa7dd145bee678d26170ecb1fe6d4a987ee6d4c4b249d97c79b06"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/givilr.mp3",
+   "s": 10460,
+   "h": "d89cc18b6abcb58f21f99c8042bc38ecb29ea59608e2dfa73daa8bcb45d0b5ea"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/gjlkzc.mp3",
+   "s": 16076,
+   "h": "c26c2b11a38f51e633bdc5a2ae18eca729aa06d7a506632c8a9d99b5aac003da"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/gkm07n.mp3",
+   "s": 11108,
+   "h": "cb6a29c7ca64a7531559b5cef8f1699472752b8abc690217f7ae5fadf7f752a4"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/gsaq6h.mp3",
+   "s": 16508,
+   "h": "f98f8a602c84d902fcbac94144635420d599f7222d72c230fb15defdfe4cc27a"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/gvkdkn.mp3",
+   "s": 11036,
+   "h": "8113507b08093ed85f30daf3876a28e146fca973efc9dd97f6100b5f30d737e3"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/gzcm03.mp3",
+   "s": 15356,
+   "h": "c78a962509215911a6a1e8b9f9bcb455975bbf5a7616ec09f16c055617fe1683"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/h3zn0v.mp3",
+   "s": 13340,
+   "h": "55d533a6bf7b980c88699a166504555e60e79a924103645db081d8de47c5ce98"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/haqp7c.mp3",
+   "s": 15572,
+   "h": "a4466ed37b10384106e8ad72bf6b59df5d8f3920069759a25ec41cf59e83284e"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/hh5oef.mp3",
+   "s": 7220,
+   "h": "33c11730ffbd10bdbd8f7d0126d3b922f5ad3660e5cb6c612940150c98ec0847"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/hi6yu9.mp3",
+   "s": 13052,
+   "h": "04fabe8066c856875ef0415bdff9442cbddc9b70cad4a7fae4409d125824e852"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/hj6se4.mp3",
+   "s": 15140,
+   "h": "f7a7dd87719fc4f3e2ea7eddc52f3c0036ee84a85f0c96a0dc35f2f8853d5c97"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/hsk94j.mp3",
+   "s": 23060,
+   "h": "05bf2cd8d6818c0fc4119fb56d6bebbe51c2d166b410d3494fc82c9a09fd6073"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/hwvt8w.mp3",
+   "s": 6860,
+   "h": "1a65cb4bc9a87c6d72d2a3f9f31c83769b899bacc7e4b53df1ac07d9d593bfd2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/i4llew.mp3",
+   "s": 22844,
+   "h": "585d140c71c01af5a70fb7a64cdc76b4ea250a249b9e06171568387daee85d83"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/il04xq.mp3",
+   "s": 11900,
+   "h": "c2b5e673baf977fece44f0fc07479839d124d7aaae8da3079a66f8d58883c9dd"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/irwowe.mp3",
+   "s": 8156,
+   "h": "38e65648880138ca361c2ba8231f5d48c820d324df246a5d1b6492d74a6daab2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/j6yrah.mp3",
+   "s": 8444,
+   "h": "fc450d100d0387a79a23c7498345df555eb172ec0ffc01d84a7f8550f51bee48"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ja28j4.mp3",
+   "s": 3116,
+   "h": "6815f8efca41bb4a242188b63f18a201f4d3ba7b242d15a76891408a750ee309"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/jdny7r.mp3",
+   "s": 9020,
+   "h": "93e7e683813d9d361e7e16c2cda5b8014f988f693962ac7a353195d3b9e65a1d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/jenilf.mp3",
+   "s": 10532,
+   "h": "a4dab21743ac5db56c3c0f7621f2dd68b5384e14335517a047e09949f0e626e8"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/jks04h.mp3",
+   "s": 8948,
+   "h": "5afc76fe63bc34ccfb33ed7bc712c5a85cdca25f54c18c03870e07a6101664a3"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/k6yj4a.mp3",
+   "s": 13196,
+   "h": "0bc28db6220f8d05d6b1b38fe21721356abce1a7aac065c16fdc6d865e25d754"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/kd8vkb.mp3",
+   "s": 11684,
+   "h": "29f93ff1b1fbafbc333cea6e0499aedfd775265951b51540b37d0c47629836ed"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/kvd3z3.mp3",
+   "s": 3908,
+   "h": "52589d953b20d9d75776252b86baefcd8a3468d87ef6f7cdf3377c531b804607"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/l3rjlg.mp3",
+   "s": 34580,
+   "h": "2772b3fa902fb136e25cfec679cc57ce05712c2b5893746547403557edd605ef"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/li7koe.mp3",
+   "s": 23060,
+   "h": "a501ae553054d4e9ae590f02249c18e33de6781e06dd379066ebdf1491023203"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/lvudkz.mp3",
+   "s": 21044,
+   "h": "a3f22860af0086008e28d733e0cd77711931caefbb939e6c89d2a61ff34a2980"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/m0tsu.mp3",
+   "s": 5708,
+   "h": "96b994ffd47aa7a500eab5f277d2ff8f8200ec710525c32c8c160310b49d7add"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/nqud38.mp3",
+   "s": 17516,
+   "h": "99a56de512946653fb13fb46fc12452e51009a70116ede20ffc2ab02945525d3"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/nw0ic4.mp3",
+   "s": 24932,
+   "h": "ef1d2e2957a182612cc142c92fa3eca52be7c23ae928bdf66cc33d75ccdfdf14"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/nw132h.mp3",
+   "s": 12332,
+   "h": "a131a4fe8927b79dc4a9deadfbfb9e05b4be46d285be15b69a859758f3b9abbc"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/nxgmiy.mp3",
+   "s": 4052,
+   "h": "88835b51de4d39f0e79a93e78107b4f8154d35c630cca6acc9fa9cd8498f2fd3"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/o7j6ub.mp3",
+   "s": 7292,
+   "h": "f4daf27df5a177a957556ec1f9b4fce3cb7f6dd6fe84dae05139a7f3d2cbc8b7"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/o89n1k.mp3",
+   "s": 11108,
+   "h": "ee4002656d96c7eb454f01bcd916bab9d2fb07a0d7425ce1d08857394d5ffea9"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/odej47.mp3",
+   "s": 26012,
+   "h": "2b144bf3b0e03803f321631fdcb1818fb76dfaa3754e2c6467b56b71326c8429"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/orpfid.mp3",
+   "s": 6428,
+   "h": "f6e27c508b8d17cfce2454bc16295a6c2d44bd73a4a5c5d18c9d645f339bb5f2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/oxc0rk.mp3",
+   "s": 18308,
+   "h": "2c27b76dd385c3505cf1f19487e1a589a8488108eb9af49edf7f1b80a04d778c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/p42cg8.mp3",
+   "s": 14204,
+   "h": "dfa9db0f6c9cdb743e40530d05cc7323eda1799a730c0d847cf6e4273fcf52ef"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/p6ucod.mp3",
+   "s": 26876,
+   "h": "f945418406de6045b89551a38b98a231bc428b52b040ee22855a97a09a05119b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ppqa1p.mp3",
+   "s": 4196,
+   "h": "94b15ff1243fd88d599aad9ca380f400ff0877d01e289128bc06d0eafe7e1086"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ptmsjb.mp3",
+   "s": 16868,
+   "h": "397f285b1e7d976aa939a003e23925b1c23e23d5f4240fae357f213b7be67142"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/qaxf5c.mp3",
+   "s": 12908,
+   "h": "82e739e4184edf6cdb19a6889521e1ae97445ff2da31929576a82a7605579203"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/qd5mzs.mp3",
+   "s": 15788,
+   "h": "2a1b1724df9d4429e34f2052554d263560c8e3decfb0784e31529843365e2d6a"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/qjlkps.mp3",
+   "s": 18956,
+   "h": "fe9cdbbb172159a8891f0b3a36f62a584027a1c5cbefe5a7a1c3230dc6aabfd8"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/qmuzk1.mp3",
+   "s": 19460,
+   "h": "bc7ed134ac3b6f6f01a304c83ed766298f9d736b2585d284ff831ff8902461b4"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/qmvu6v.mp3",
+   "s": 15644,
+   "h": "6fe9657d89812acfa65a6cededea41778be683cf7478ee066621de7f29d9480c"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/qtwpx8.mp3",
+   "s": 13844,
+   "h": "64f8f210b906bd716cdccd0bfcd282339d8029f3c3713da73e613d9aa9aaeca7"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/r0bn4a.mp3",
+   "s": 14132,
+   "h": "5af9327c2a41f967e581b3fd43fa4b78eb3fcc5469661f028ce47458e046c509"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/rkpe6q.mp3",
+   "s": 15860,
+   "h": "f473c504d4c471a5eea9d4f3fbbfac4a72f0d63f621a9433ae710a9f2b8d3815"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/soaf8v.mp3",
+   "s": 12116,
+   "h": "58d42488b45753249b094d900466493c89c4740aff158d91c52e4749bf4fbb1a"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/u45g0i.mp3",
+   "s": 15860,
+   "h": "86703586f90795ef12a4c3bd681af40c53e4a987c8ede4892c1ec59a58aecd20"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/uadekf.mp3",
+   "s": 11324,
+   "h": "e6cfe66cb5c8afee779e958d9420a4646ea11d0d56f78b3bbcd280faeea4fc71"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ucjrb.mp3",
+   "s": 9668,
+   "h": "b37002b445c661e4bb3532fd7b96cc7fc72c1fb6a4cad53460f874bde6b2f054"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ucz4cu.mp3",
+   "s": 27956,
+   "h": "d1e41c7ca388724e705a9642ee97b91c0d4c3a668bcb5c14c2f48514ec9dbe7b"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/uirq5r.mp3",
+   "s": 18380,
+   "h": "9917d230cc6c97a7812b80bd279c06324ad293fbe03ba6420e4d2d4de44d6f2d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/v5cwzc.mp3",
+   "s": 17228,
+   "h": "20b4a4018c979cb68d1f7dda0d3251fb97d5c1441f4d66ba1e0fa108c8c076bb"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/vfi3sn.mp3",
+   "s": 8156,
+   "h": "2beb0a2d71e9869af2111416f7f05eed8f8c07f30cd50390a2f249acd5c9c0c5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/vh87cy.mp3",
+   "s": 5420,
+   "h": "1c293a58c54d9fe432c6fee4e90b6d5137616f2fbe511748f4b7b3a43d0641e5"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/vi1p4y.mp3",
+   "s": 4484,
+   "h": "94d02565dc0c0c7ff5cc21a11403cfd7c054d2ec60727e3fca15ba0d86660366"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/vobbmr.mp3",
+   "s": 12980,
+   "h": "aaa7158379b57be55acb6fefd6e3b7b707004dfa406436f6331563fdc4424c5a"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/vscp6t.mp3",
+   "s": 10028,
+   "h": "79e9aa17bd361447877dceb55a701b28eeb7799d015b2408a7cd9f32554d8993"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/vte7th.mp3",
+   "s": 9236,
+   "h": "a0feaa1cda65e85415a42ea75f4e698a96bc1ddaa1ef889e43fc99817cacbb50"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/vumaks.mp3",
+   "s": 10388,
+   "h": "10d28e79565195359791db5297a3883d54925a93f50170444c9c02d6299da925"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/w46ou6.mp3",
+   "s": 12980,
+   "h": "de7d5fd0a846eab2d2e97346eef22f6b00006ac824913af7d8b323f87b3ae306"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/wlwqv5.mp3",
+   "s": 12188,
+   "h": "99d85a46edd63f88b21487d951ebb0db2552f5e10c4fe9cd12f0900e28b061a2"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/x3tk8w.mp3",
+   "s": 8732,
+   "h": "31d81b6f6040f4241d74d01d34ce24507823f0263bcae9f9f3cc7aec4cc30496"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/xd9v3x.mp3",
+   "s": 6356,
+   "h": "e3101576451fb4865e36ac823ee6767320db7b4cc61e15685812f9870e61c9c0"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/xejdqq.mp3",
+   "s": 6788,
+   "h": "9ba043c0c3f82201ec81baf87d564e0a63441a7ae0bea4ef72da5bcada9f6832"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/yaewku.mp3",
+   "s": 4700,
+   "h": "c1e8df02ae8b50c6a65a7e104a43252c27a399f35f5c13a60982fc0e81fc1b32"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/yqbfyz.mp3",
+   "s": 23132,
+   "h": "df6875c49450482adfd8e3a40c26f26c73545cf75b6477c116f94bde29f99810"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/yr78p6.mp3",
+   "s": 24644,
+   "h": "d0b0a47a7b2fac0670c030dfb0fef245cc838fa660df232c55d435e821ed389d"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/ys6336.mp3",
+   "s": 31916,
+   "h": "f16ab5bb857fd5eac81e01cb5519eb40fb9c7ce78407b9fbc3ed61c1e60bc7d6"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/yz5xqk.mp3",
+   "s": 7076,
+   "h": "a32c4b5783b336b9d72a6f9bafce157f56e7b89f05d880ef0d6c198be715b6fc"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/znlinq.mp3",
+   "s": 23708,
+   "h": "962fe0f30d390904abdc1d4cd757b4a23dd7f6a1e9056be585eb9338af3f3625"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/zuswaq.mp3",
+   "s": 13196,
+   "h": "be260e5eadb7e6716c48c08c13ca209492d5a374f107f098cbba584351254878"
+  },
+  {
+   "p": "ricorewi-world/assets/podcast/zwompq.mp3",
+   "s": 10316,
+   "h": "1706f98e1671780620e85c37075edfb965c4027c3e9a3e28afdd3f94d3ef156e"
+  },
+  {
    "p": "ricorewi-world/assets/props/metal_trash_can.glb",
    "s": 90136,
    "h": "a36a41b7a2c6dbf5f80fd139773336f1a279d6365171ac82ba804af5d66b914c"
@@ -17677,6 +19067,11 @@
    "h": "b4e0b6e7ffc051c55014dd249eaf17c8e3f8b32eeaaf9b1589b6d2615c31e075"
   },
   {
+   "p": "ricorewi-world/data/podcast.json",
+   "s": 46592,
+   "h": "c4e2b130d6cf928f7d4bee0db45e2d05008101bcb6559c72beac7df806eaef9d"
+  },
+  {
    "p": "ricorewi-world/data/pride-wand.json",
    "s": 60542,
    "h": "f1a9f35a1732a791a1d2bd344746fb73978c6c49dadb756f249faddcb952a700"
@@ -17713,13 +19108,13 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 40603,
-   "h": "3bcf31799710436cd26bb8e79f64536798cfb39995d37dffd95a2401d350baa8"
+   "s": 40882,
+   "h": "843a7b0b672b1df0c0b9445b795d409a23a9dde90f8e6af3c1e62b08f796561c"
   },
   {
    "p": "ricorewi-world/js/action.js",
-   "s": 59649,
-   "h": "0faf62a551f42df483c108789b5096fa0d9a328bb05eb7d471c363c315e43299"
+   "s": 59731,
+   "h": "2e1e7f5c2172cce020c65ef2192d6e71d97e7c01c979659a620c12f8c936b46a"
   },
   {
    "p": "ricorewi-world/js/brainrot-chars.js",
@@ -17762,6 +19157,11 @@
    "h": "51d2a1c25e26de9c177b6466208f21f21dc461dd517196bbc67038195f23b515"
   },
   {
+   "p": "ricorewi-world/js/faden.js",
+   "s": 34123,
+   "h": "89ca9b1ebdbd511eacf45f11c29b8d7299da654ec83d1f26fe16180b581bbd4e"
+  },
+  {
    "p": "ricorewi-world/js/fest.js",
    "s": 53343,
    "h": "e8a1ca3d622ed8b8ac3812a903e27c1f82eeabe3d6dd2e9d680f890e10c6a802"
@@ -17773,13 +19173,18 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 136011,
-   "h": "344259eeeacc539f99653ea52d4d4a231f50539ca174ca8c638c0bab66b8dcd3"
+   "s": 137492,
+   "h": "da90b7ac674edccf58318ab24bc95bb7170f6b8b41c9eb1ce872dddd504a726f"
   },
   {
    "p": "ricorewi-world/js/guests3d.js",
    "s": 6408,
    "h": "f393707bfa5a35bd848db4e5125ec080fccf2b1852bb2107d1ea0cb1fc31f02d"
+  },
+  {
+   "p": "ricorewi-world/js/handy.js",
+   "s": 12884,
+   "h": "cdec34dbe4886fed7ce7e4b3ed4849666ef6348b57f4c96017d195e484e90157"
   },
   {
    "p": "ricorewi-world/js/innen.js",
@@ -17795,6 +19200,11 @@
    "p": "ricorewi-world/js/inseln.js",
    "s": 15171,
    "h": "cb707228c1e49d10dfb727c6d1e78020c522187580d60f23ad62b1a354ca4a54"
+  },
+  {
+   "p": "ricorewi-world/js/koop.js",
+   "s": 14612,
+   "h": "b601a8623079387ff3c89504b9bbab0743288572e308dd2e9ae5d053ade4fcd3"
   },
   {
    "p": "ricorewi-world/js/ledwand.js",
@@ -17852,14 +19262,19 @@
    "h": "2d1a5bc53a02eadcd6c729c00462d92a6934842561f41554cf892477a01e3778"
   },
   {
+   "p": "ricorewi-world/js/podcast.js",
+   "s": 45723,
+   "h": "08bd5991d5026c98f10503574fc477c5f9a8cd99f4c683a44d7e9ae52fa8188b"
+  },
+  {
    "p": "ricorewi-world/js/pride.js",
    "s": 94875,
    "h": "68ef226bf83a996a77bfc1c1361792d351d6255a640184f04341dcfcc7729816"
   },
   {
    "p": "ricorewi-world/js/pride2.js",
-   "s": 38831,
-   "h": "56df934703e696ec648ff0e91f23cbf0820c3e446db785b3285ff7dac5adf595"
+   "s": 38907,
+   "h": "e5d488aac2e53507167f577a44aa6f58e40d488581aab833c04d72174b476bd9"
   },
   {
    "p": "ricorewi-world/js/regenbogen.js",
@@ -17893,8 +19308,8 @@
   },
   {
    "p": "ricorewi-world/js/story.js",
-   "s": 23892,
-   "h": "ea3b115e5f8b4cd3ffd42d7cda69a91de8271772a0fb4817155de5cae6133ec0"
+   "s": 24149,
+   "h": "7ccb3d1e5721bf87fb025339dfc697852ed744ec1a112dae98087f9a9f0fbb35"
   },
   {
    "p": "ricorewi-world/js/studio.js",
@@ -17908,8 +19323,8 @@
   },
   {
    "p": "ricorewi-world/js/szene.js",
-   "s": 35667,
-   "h": "cfd0bd037c1faf119e8aecc1d6d1d70a66ac144b85418471d2754ee64c721800"
+   "s": 36599,
+   "h": "c50c402a46161d16c1109b8ff38dacc62e6cbe1189e17487d3be9cd0bf53025f"
   },
   {
    "p": "ricorewi-world/js/tempo.js",
@@ -17922,9 +19337,14 @@
    "h": "a43ab8f6852dd528a7e5ba13ffcb8f67815ced70636af27ec69f8af381814139"
   },
   {
+   "p": "ricorewi-world/js/welt.js",
+   "s": 34193,
+   "h": "32ede083513cfdd7e5ffe15bce7293c50f29448bc7093e594529033af8320087"
+  },
+  {
    "p": "ricorewi-world/js/world.js",
-   "s": 138122,
-   "h": "98b3c5ee024bf1953fff02b904439b94c7655cfda940bfcc12835e2ddcd82cf0"
+   "s": 138124,
+   "h": "ad8d80dff922d2633a7272696bba809461501f126044fc36b244af82d4b574a1"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -17938,8 +19358,8 @@
   },
   {
    "p": "ricorewi-world/style.css",
-   "s": 63828,
-   "h": "c292e28d4df2a7c2a3ff4f936782d47bda413cd04c9432faedb6baeea3387270"
+   "s": 75173,
+   "h": "c233977674ee814fbe287beb91c61f2b53db4f0d940f551454940394b7326872"
   },
   {
    "p": "ricorewi-world/sw.js",
@@ -21798,8 +23218,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 241625,
-   "h": "d6f73184fd2249334c1a7860752f76d35423f440065454fb88d4ed5a4daa6861"
+   "s": 241820,
+   "h": "f91b2e95bad15ceca9b9af285d6e000f03bf29e62946781c0f6c4c4e5af6d82f"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

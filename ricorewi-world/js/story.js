@@ -54,7 +54,7 @@
 
   // ---------------------------------------------------------------- Dialoge (Untertitel, weiter mit Aktion oder von allein)
   function dialog(lines, done) { talk = { lines, i: -1, done, t: 0 }; nextLine(); }
-  function nextLine() { if (!talk) return; talk.i++; if (talk.i >= talk.lines.length) { const d = talk.done; talk = null; $('storyTalk').hidden = true; document.documentElement.classList.remove('story-talk'); if (d) d(); return; } const [who, txt] = talk.lines[talk.i], el = $('storyTalk'); el.hidden = false; document.documentElement.classList.add('story-talk'); el.dataset.w = who === DU ? 'du' : who === NULLA ? 'null' : ''; el.innerHTML = '<b>' + C.esc(who === DU ? S.name || DU : who) + '</b><p>' + C.esc(txt) + '</p><small>weiter ▸</small>'; talk.t = 2.2 + txt.length * .055; if (who === VEGA && vega) vega.fig.play('talk'); }
+  function nextLine() { if (!talk) return; talk.i++; if (talk.i >= talk.lines.length) { const d = talk.done; talk = null; $('storyTalk').hidden = true; document.documentElement.classList.remove('story-talk'); if (d) d(); return; } const [who, txt, org] = talk.lines[talk.i], el = $('storyTalk'); el.hidden = false; document.documentElement.classList.add('story-talk'); el.dataset.w = who === DU ? 'du' : who === NULLA ? 'null' : ''; el.innerHTML = '<b>' + C.esc(who === DU ? S.name || DU : who) + '</b><p>' + C.esc(txt) + '</p><small>weiter ▸</small>'; talk.t = 2.2 + txt.length * .055; { const cl = RW.Podcast && RW.Podcast.voice(who, org || txt), me = talk, i0 = talk.i; if (cl) cl.addEventListener('loadedmetadata', () => { if (talk === me && talk.i === i0 && cl.duration > 1) talk.t = Math.max(talk.t, cl.duration + .5); }); } if (who === VEGA && vega) vega.fig.play('talk'); }
 
   // ---------------------------------------------------------------- Ziel in der Welt
   function free(x, z, r) { const a = G.areas.city; for (let i = 0; i < 60; i++) { const q = i * 2.4, d = i ? 1.1 * Math.sqrt(i) : 0, px = x + Math.cos(q) * d, pz = z + Math.sin(q) * d; if (!a.colliders.some(c => px > c.x0 - r && px < c.x1 + r && pz > c.z0 - r && pz < c.z1 + r)) return { x: px, z: pz }; } return { x, z }; }
@@ -142,7 +142,7 @@
   }
   RW.Story = {
     init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; void E; void MID; G = C.G; S = C.S; dom(); if (S.story && S.story.on) document.documentElement.classList.add('story-on'); },
-    tick, fail, after, start, quit, menu, marker, MISSIONS, begin,
+    tick, fail, after, start, quit, menu, marker, MISSIONS, begin, dialog,
     /** Aktion: Dialog weiter oder Mission bei Vega annehmen; true = verbraucht */
     press() { if (talk) { nextLine(); return true; } return false; },
     near(p) { return active() && !cur && !talk && vega && vega.pos && !st().end && Math.hypot(vega.pos.x - p.x, vega.pos.z - p.z) < 3 ? { kind: 'vega', label: '📖 Mission ' + (st().m + 1) + ': ' + MISSIONS[st().m].name } : null; },
