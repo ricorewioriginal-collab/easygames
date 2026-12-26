@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "b943ebb7fabf",
- "generated": "2026-12-26T18:42:58+01:00",
- "commit": "1def59cc57c48199c3607d354f426d6482173b34",
+ "version": "d4b02b8d6a60",
+ "generated": "2026-12-26T19:27:05+01:00",
+ "commit": "fe02aeb6cc53cdfcde0b1866f677dba66acc31c1",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17653,8 +17653,8 @@
   },
   {
    "p": "ricorewi-world/assets/people/pc_rico.glb",
-   "s": 463148,
-   "h": "5e9a8e5b4b77a892ddc0f94be4d8f803a2412e384b2e01253dbb0c37ed149e06"
+   "s": 648216,
+   "h": "b614c9010e8d32bd97a04c3c79cecca074eabfc78f98a49321076aa2ae6637dd"
   },
   {
    "p": "ricorewi-world/assets/people/pc_streetg.glb",
@@ -19458,8 +19458,8 @@
   },
   {
    "p": "ricorewi-world/js/people.js",
-   "s": 34122,
-   "h": "b5836a41efaf246495e7c838e7f2bbb0d3f5d2cc18900de8347c2acb36b80b18"
+   "s": 34128,
+   "h": "859096984fe3f15eb037664ec53f5590b880d3414bea6de3c102600df5807e8c"
   },
   {
    "p": "ricorewi-world/js/petlife.js",
@@ -19528,8 +19528,8 @@
   },
   {
    "p": "ricorewi-world/js/sport.js",
-   "s": 29909,
-   "h": "4e1c1e32cb00fa43f0c8c21d48d2794d9a1d6b42c5d5f6e3eb25e7a8a91669fd"
+   "s": 29942,
+   "h": "5e018fbe6a5ddf7c9f82b76e5a026bb1f693f628ff792bf167354d4057febf3b"
   },
   {
    "p": "ricorewi-world/js/stadt.js",
@@ -23469,7 +23469,7 @@
   {
    "p": "sync/catalog.json",
    "s": 242151,
-   "h": "dec8c08c0c006b823688fecf3cb1752807105390c5610cc3b15b9e89a8f981a2"
+   "h": "08f9a6033c0bdbc05ff1654483c24cf82fd4ca17ae301f3ce4ba3db2cdcbec59"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
