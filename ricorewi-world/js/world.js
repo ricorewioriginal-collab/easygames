@@ -22,7 +22,7 @@
     E.kit = root.EasyFiguren.create({ THREE: T, GLTFLoader: T.GLTFLoader, base: '../figuren/', srgb: true });
     const mk = E.kit.make; E.kit.make = async look => {
       // Echte Figur (js/people.js): look.people = Modell-Kennung; sonst Baukasten-Figur mit Merch-Aufdrucken und Tattoos
-      if (look && look.people != null && look.people !== '' && RW.People) { const f = await RW.People.make(look.people, { size: look.size }).catch(() => null); if (f) return f; }
+      if (look && look.people != null && look.people !== '' && RW.People) { const f = await RW.People.make(look.people, { size: look.size, look }).catch(() => null); if (f) return f; }
       return mk(RW.Style ? RW.Style.kit(look) : look);
     };
     E.pmrem = new T.PMREMGenerator(r);
@@ -38,7 +38,7 @@
     const r = E.renderer, gl2 = r.capabilities.isWebGL2;
     if (E.q < 1 || (!gl2 && !r.extensions.get('OES_texture_half_float'))) return null;
     const type = T.HalfFloatType, mk = (w, h) => new T.WebGLRenderTarget(w, h, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false });
-    const scene = gl2 && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter }) : new T.WebGLRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter });
+    const scene = gl2 && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, stencilBuffer: true }) : new T.WebGLRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, stencilBuffer: true });
     if (scene.samples != null) scene.samples = 4;
     const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(quad);
     const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -46,13 +46,15 @@
       fragmentShader: 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(th, th + 0.6, l), 1.0); }' });
     const blur = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false,
       fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * 0.227; c += (texture2D(t, vUv + d * 1.385).rgb + texture2D(t, vUv - d * 1.385).rgb) * 0.316; c += (texture2D(t, vUv + d * 3.231).rgb + texture2D(t, vUv - d * 3.231).rgb) * 0.07; gl_FragColor = vec4(c, 1.0); }' });
-    const comp = new T.ShaderMaterial({ uniforms: { t: { value: null }, b1: { value: null }, b2: { value: null }, ex: { value: 1.05 }, k: { value: 0.75 }, vig: { value: 0.22 } }, vertexShader: vs, depthTest: false, depthWrite: false,
-      fragmentShader: `uniform sampler2D t, b1, b2; uniform float ex, k, vig; varying vec2 vUv;
+    const comp = new T.ShaderMaterial({ uniforms: { t: { value: null }, b1: { value: null }, b2: { value: null }, ex: { value: 1.05 }, k: { value: 0.75 }, vig: { value: 0.22 }, gr: { value: new T.Vector3(.5, 0, 1.12) } }, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: `uniform sampler2D t, b1, b2; uniform float ex, k, vig; uniform vec3 gr; varying vec2 vUv;
         vec3 RRTAndODTFit(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
         vec3 aces(vec3 c){ const mat3 i = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777); const mat3 o = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602); c *= ex / 0.6; c = i * c; c = RRTAndODTFit(c); c = o * c; return clamp(c, 0.0, 1.0); }
         vec3 srgb(vec3 c){ return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
         void main(){ vec4 s = texture2D(t, vUv); vec3 c = s.rgb + (texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb) * k; float a = clamp(s.a, 0.0, 1.0);
-          c = aces(c); vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; gl_FragColor = vec4(srgb(c) * a, a); }` });
+          c = aces(c);
+          { float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(vec3(0.0), mix(vec3(l), c, gr.z)); float lo = 1.0 - smoothstep(0.0, 0.32, l), hi = smoothstep(0.18, 0.85, l); c *= mix(vec3(1.0), vec3(0.90, 0.98, 1.14), lo * gr.x); c *= mix(vec3(1.0), vec3(1.10, 0.985, 0.94), hi * gr.x); c = mix(c, c * vec3(1.06, 0.95, 1.06) + vec3(0.010, 0.0, 0.018) * lo, gr.y); }   // Farbabstimmung: kühle Schatten, warme Lichter, abends Magenta
+          vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; gl_FragColor = vec4(srgb(c) * a, a); }` });
     return { scene, a1: mk(1, 1), a2: mk(1, 1), b1: mk(1, 1), b2: mk(1, 1), quad, sc, cam, bright, blur, comp, w: 0, h: 0 };
   }
   function fxSize() {
@@ -72,7 +74,7 @@
     blurTo(FX.a1, FX.a2, FX.w >> 1, FX.h >> 1, 1, 0); blurTo(FX.a2, FX.a1, FX.w >> 1, FX.h >> 1, 0, 1);
     FX.bright.uniforms.t.value = FX.a1.texture; FX.bright.uniforms.th.value = 0; pass(FX.bright, FX.b1);
     blurTo(FX.b1, FX.b2, FX.w >> 2, FX.h >> 2, 1.6, 0); blurTo(FX.b2, FX.b1, FX.w >> 2, FX.h >> 2, 0, 1.6);
-    FX.comp.uniforms.t.value = FX.scene.texture; FX.comp.uniforms.b1.value = FX.a1.texture; FX.comp.uniforms.b2.value = FX.b1.texture; FX.comp.uniforms.ex.value = r.toneMappingExposure; FX.comp.uniforms.k.value = E.bloomK == null ? 0.75 : E.bloomK;
+    FX.comp.uniforms.t.value = FX.scene.texture; FX.comp.uniforms.b1.value = FX.a1.texture; FX.comp.uniforms.b2.value = FX.b1.texture; FX.comp.uniforms.ex.value = r.toneMappingExposure; if (E.grade) FX.comp.uniforms.gr.value.copy(E.grade); FX.comp.uniforms.k.value = E.bloomK == null ? 0.75 : E.bloomK;
     pass(FX.comp, null);
   };
   E.fxReady = () => !!FX;
@@ -98,6 +100,7 @@
     if (!o.noNormal) { m.normalMap = E.tex(base + '_nor.jpg', rep); m.normalScale.set(o.ns || 1, o.ns || 1); }
     if (o.emi) { m.emissiveMap = E.tex(base + '_emi.jpg', rep, true); m.emissive = new T.Color(o.emi); m.emissiveIntensity = 0; m.userData.night = true; }
     if (o.envI != null) m.envMapIntensity = o.envI;
+    if (base === 'asphalt') m.userData.wet = 1;   // glänzt nachts (js/vice.js)
     return m;
   };
   // Leuchtschild / Bildschirm aus einer Zeichenfläche
@@ -167,14 +170,18 @@
 
   // ---------------------------------------------------------------- Himmel und Tageszeit
   E.makeSky = function () {
-    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 } };
+    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 }, hz: { value: new T.Color() }, sunS: { value: 0 } };
     const m = new T.ShaderMaterial({
       uniforms: u, side: T.BackSide, depthWrite: false, fog: false,
       vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir; uniform float stars, time; varying vec3 vP;
+      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir, hz; uniform float stars, time, sunS; varying vec3 vP;
         float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
+        float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(vec3(i, 1.0)), h(vec3(i + vec2(1.0, 0.0), 1.0)), f.x), mix(h(vec3(i + vec2(0.0, 1.0), 1.0)), h(vec3(i + vec2(1.0, 1.0), 1.0)), f.x), f.y); }
         void main(){ float y = vP.y; vec3 c = y > 0.0 ? mix(mid, top, pow(clamp(y,0.0,1.0), 0.55)) : mix(mid, bot, clamp(-y*3.0,0.0,1.0));
-          float s = max(dot(vP, normalize(sunDir)), 0.0); c += sunCol * (pow(s, 600.0) * 4.0 + pow(s, 12.0) * 0.35);
+          c = mix(hz, c, smoothstep(-0.02, 0.24, abs(y)));
+          float s = max(dot(vP, normalize(sunDir)), 0.0); c += sunCol * (pow(s, 600.0) * 4.0 * (1.0 - sunS) + pow(s, 12.0) * 0.35);
+          if (sunS > 0.01) { float d = acos(clamp(s, 0.0, 1.0)); c = mix(c, mix(vec3(2.6, 0.55, 0.42), vec3(2.8, 1.7, 0.7), clamp((y - sunDir.y) * 7.0 + 0.5, 0.0, 1.0)), sunS * (1.0 - smoothstep(0.098, 0.104, d))); c += vec3(0.9, 0.25, 0.3) * sunS * exp(-d * 5.0) * 0.55; }
+          if (y > 0.015) { vec2 p = vP.xz / (y + 0.16) * vec2(0.9, 2.1); float cl = n2(p + time * 0.004) * 0.55 + n2(p * 2.3 + 7.0) * 0.3 + n2(p * 5.1) * 0.15; cl = smoothstep(0.52, 0.82, cl) * smoothstep(0.015, 0.14, y) * (1.0 - smoothstep(0.5, 0.95, y)); c = mix(c, mix(mid, hz, 0.65) * 1.12 + sunCol * 0.10, cl * 0.62); }
           if (stars > 0.0 && y > 0.05) { vec3 q = floor(vP * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
           gl_FragColor = vec4(c, 1.0); }`
     });
@@ -182,13 +189,13 @@
   };
   // Tageszeit nach Uhrzeit des Geräts: 0 Nacht … 1 Tag (Dämmerung dazwischen)
   E.dayFactor = function (d) {
-    const qh = /[?&]hour=(\d+(?:\.\d+)?)/.exec(location.search), hr = qh ? +qh[1] : d.getHours() + d.getMinutes() / 60;   // ?hour=14 zum Ausprobieren
+    const qh = /[?&]hour=(\d+(?:\.\d+)?)/.exec(location.search), vh = RW.Vice && RW.Vice.hour(), hr = qh ? +qh[1] : vh != null ? vh : d.getHours() + d.getMinutes() / 60;   // ?hour=14 zum Ausprobieren
     if (hr >= 8 && hr < 17) return 1; if (hr >= 21 || hr < 5.5) return 0;
     if (hr >= 17) return 1 - (hr - 17) / 4; return (hr - 5.5) / 2.5;
   };
   const SKY = {   // Farben für Nacht (0), Abend (0.5), Tag (1)
-    top: ['#060a1f', '#2a3a78', '#4f8fe0'], mid: ['#1a1f45', '#ff9a5c', '#bcd8f5'], bot: ['#0b0d1c', '#3a2a40', '#8fa6bf'],
-    sun: ['#2a3060', '#ffb070', '#fff3dc'], hemiS: ['#30406e', '#ffc8a0', '#dbeaff'], hemiG: ['#0c0d18', '#3a2a30', '#5a5a48']
+    top: ['#070720', '#35247c', '#2f86dc'], mid: ['#241352', '#ff5f8c', '#74c4f0'], bot: ['#0b0d1c', '#3a2040', '#8fa6bf'], hz: ['#7a2470', '#ffa95c', '#d6ecf6'],
+    sun: ['#3a3478', '#ff9a62', '#fff0d2'], hemiS: ['#4a4c98', '#ffc4c4', '#d8ecff'], hemiG: ['#1a0f28', '#4a2a4a', '#6a5f4c']
   };
   const lerpC = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
   E.applyDay = function (area, f) {
@@ -196,17 +203,18 @@
     E.bloomTh = 0.9 + f * 1.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
     const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
     u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5);
-    const el = 0.12 + f * 0.9; u.sunDir.value.set(-0.55, el, -0.8).normalize();
+    u.hz.value.copy(lerpC(SKY.hz, f)); u.sunS.value = Math.max(0, 1 - Math.abs(f - .46) * 2.9); E.grade = E.grade || new T.Vector3(); E.grade.set(.55 + (1 - f) * .45, Math.max(0, 1 - Math.abs(f - .36) * 1.9), 1.16 + (1 - f) * .06);
+    const el = f < .3 ? 0.55 : 0.12 + Math.max(0, f - .42) * 1.4; u.sunDir.value.set(-0.55, el, -0.8).normalize();
     L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.1;
-    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.35 + f * 0.55;
-    E.scene.fog.color.copy(lerpC(SKY.mid, f)).lerp(new T.Color('#0b0d1c'), 0.35 * (1 - f));
-    const night = Math.max(0, 1 - f * 1.6);
-    area.nightMats.forEach(m => { m.emissiveIntensity = night * (m.userData.nightMax || 1.4); });
+    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.42 + f * 0.5 + Math.max(0, .5 - Math.abs(f - .45)) * .7;
+    (E.scene0 || E.scene).fog.color.copy(lerpC(SKY.mid, f)).lerp(lerpC(SKY.hz, f), .5).lerp(new T.Color('#0b0d1c'), 0.42 * (1 - f));
+    const night = Math.max(0, 1 - f * 1.3);
+    area.nightMats.forEach(m => { m.emissiveIntensity = Math.max(m.userData.nightMin || 0, night * (m.userData.nightMax || 1.4)); });
     area.lamps.forEach(l => { l.intensity = night * l.userData.max; });
-    E.renderer.toneMappingExposure = 0.95 + f * 0.15;
+    E.renderer.toneMappingExposure = 1 - f * 0.08;
     // Umgebungslicht (HDR) nachts dämpfen, sonst wirkt die Nacht wie ein trüber Tag
     const envK = 0.18 + f * 0.82;
-    area.group.traverse(o => { const m = o.material; if (!m || !m.isMeshStandardMaterial) return; if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; });
+    area.group.traverse(o => { const m = o.material; if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .32 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; });
     area.night = night;
   };
 
@@ -301,7 +309,7 @@
 
     // Boden: Rasen, Straßenring, Gehwege, Platz
     // Rasen mit Aussparung für die Becken des Freibads (Süden)
-    { const gm = E.pbr('grass', 1, { rough: 1 }); for (const [x0, z0, x1, z1] of [[-300, -300, 300, 89], [-300, 123, 300, 300], [-300, 89, -30, 123], [30, 89, 300, 123]]) { const gp = plane(x1 - x0, z1 - z0, gm, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); } }
+    { const gm = E.pbr('grass', 1, { rough: 1 }); for (const [x0, z0, x1, z1] of [[-400, -400, 300, 89], [-400, 123, 200, 400], [-400, 89, -30, 123], [30, 89, 300, 123]]) { const gp = plane(x1 - x0, z1 - z0, gm, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); } }
     const asph = E.pbr('asphalt', 1, { rough: 0.9 }), pav = E.pbr('paving', 1, { rough: 0.8 });
     const strip = (cx, cz, w, d, m, rep, y) => { const p = plane(w, d, m, rep); p.rotation.x = -Math.PI / 2; p.position.set(cx, y || 0, cz); G.add(p); return p; };
     strip(0, 0, 180, 150, pav, [36, 30], 0.005);   // Gehwegfläche der Innenstadt
@@ -364,7 +372,7 @@
     }
 
     // Straßenmöbel: Laternen, Bänke, Pflanzkübel, Bäume
-    const lamps = [];
+    const lamps = a.lampPos = [];
     for (let x = -77; x <= 77; x += 22) lamps.push([x, -40.2, 0]);   // zwischen den Club-Türen
     for (let x = -66; x <= 66; x += 22) lamps.push([x, 40.2, Math.PI]);
     for (let z = -26; z <= 26; z += 13) for (const x of [-27.8, 27.8]) lamps.push([x, z, x < 0 ? -Math.PI / 2 : Math.PI / 2]);
@@ -409,7 +417,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); RW.Welt.build(a); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Welt.build(a); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };

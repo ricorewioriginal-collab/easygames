@@ -138,9 +138,9 @@
   function choice(title, text, items, opts) {
     $('chTitle').textContent = title; $('chText').textContent = text || ''; $('chText').hidden = !text;
     $('chList').innerHTML = items.map((it, i) => `<button type="button" data-ch="${i}"${it.dis ? ' disabled' : ''}${it.primary ? ' class="primary"' : ''}>${it.icon ? '<i>' + it.icon + '</i> ' : ''}${C.esc(it.label)}${it.sub ? '<small>' + C.esc(it.sub) + '</small>' : ''}</button>`).join('');
-    $('chList').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; const it = items[+b.dataset.ch]; if (it && !it.dis) it.run(); };
+    $('chList').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; const it = items[+b.dataset.ch]; if (it && !it.dis && !RW.Talk.answer(it)) it.run(); };
     $('chClose').hidden = !!(opts && opts.noClose);
-    C.openPanel('pChoice');
+    RW.Talk.choices(title, text, items, opts); C.openPanel('pChoice');
   }
 
   // ---------------------------------------------------------------- Objekt-Aktionen

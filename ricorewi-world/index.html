@@ -27,7 +27,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <link rel="icon" href="./card.jpg" />
   <title>RicoReWi World – die 3D-Welt von RicoReWi Radio</title>
   <link rel="stylesheet" href="../vendor/fonts/fredoka.css" />
+  <link rel="stylesheet" href="assets/fonts/saira.css" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="modern.css" />
 </head>
 <body>
   <canvas id="scene" aria-label="Spielansicht RicoReWi World" tabindex="0"></canvas>
@@ -523,7 +525,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <ul class="help">
         <li><b>Laufen:</b> Handy: links auf den Bildschirm tippen und ziehen · PC: W A S D oder Pfeile, Umschalt = rennen · Controller: linker Stick · TV: Pfeiltasten</li>
         <li><b>Umsehen:</b> rechts wischen bzw. mit der Maus ziehen, Mausrad = Abstand · Controller: rechter Stick</li>
-        <li><b>Befehlsmenü</b> (unten): wählen mit Q/Tab oder Steuerkreuz ↑↓, ausführen mit Enter oder A · E = direkt „Aktion“</li>
+        <li><b>Befehle:</b> E, A oder die große Taste = Aktion · weitere Befehle mit Q/Tab, Steuerkreuz ↑↓ oder der Taste mit den drei Punkten, ausführen mit Enter, A oder Tippen</li>
         <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select</li>
         <li><b>Neo City:</b> Im Nordwesten, durch das Tor an der Nordstraße oder per Karte/Bus. Flugautos stehen am Skyport: Leertaste · X · ▲ steigt, C · LT · ▼ sinkt, zum Aussteigen landen. Skyring-Rennen, Neonmarkt und die 💜 Nexus Lounge (Style-Battle, Stuhltanz, Raritäten-Börse).</li>
         <li><b>Action-Modus (ab 18, freiwillig):</b> F · rechte Maustaste · RT · 👊 schlägt oder schießt, X · RB · 🔁 wechselt die Waffe. Straftaten bringen Sterne: Entkomme der Polizei oder lackiere bei „Lack &amp; Weg“ um. Verhaftet = Waffen weg und Kaution. An, aus und Blut: ⚙️ Einstellungen.</li>
@@ -578,6 +580,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/objmesh.js"></script>
   <script src="js/world.js"></script>
   <script src="js/people.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/show.js"></script>
   <script src="js/life.js"></script>
   <script src="js/build.js"></script>
@@ -605,15 +608,23 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/innenhaus.js"></script>
   <script src="js/ledwand.js"></script>
   <script src="js/regenbogen.js"></script>
-  <script src="js/minis.js"></script>
+  <script src="js/buehne.js"></script>
   <script src="js/inseln.js"></script>
   <script src="js/pride.js"></script>
   <script src="js/pride2.js"></script>
+  <script src="js/bau.js"></script>
+  <script src="js/reise.js"></script>
+  <script src="js/flug.js"></script>
+  <script src="js/stadt.js"></script>
+  <script src="js/vice.js"></script>
   <script src="js/podcast.js"></script>
   <script src="js/koop.js"></script>
   <script src="js/welt.js"></script>
   <script src="js/faden.js"></script>
   <script src="js/handy.js"></script>
+  <script src="js/gespraech.js"></script>
+  <script src="js/figur.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/music.js"></script>
   <script src="js/studio.js"></script>
   <script src="js/game.js"></script>
