@@ -41,7 +41,7 @@
     if (!id) G.panelBack = null; else if (id !== G.panel) G.panelBack = G.panel === 'pMenu' ? 'pMenu' : null;   // aus dem Menü geöffnet → Zurück führt ins Menü
     if (G.panel === 'pWeb' && id !== 'pWeb') { const wf = $('webFrame'); if (wf) wf.src = 'about:blank'; }
     document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== id; });
-    G.panel = id || null; document.documentElement.classList.toggle('panel-open', !!id);
+    G.panel = id || null; document.documentElement.classList.toggle('panel-open', !!id); if (id && !$('toast').hidden) { clearTimeout(toast.t); $('toast').hidden = true; }   // alter Hinweis liegt sonst über dem Fenster
     if (id === 'pMenu') { $('mProfName').textContent = S.name || 'Gast'; $('mProfIc').textContent = ((S.name || 'G').trim()[0] || 'G').toUpperCase(); $('mSparks').textContent = S.sparks + ' Funken'; $('mProfSub').textContent = (G.zone ? G.zone.name : G.area ? areaName(G.area) : '') + (S.nameTk ? ' · 🔒' : ''); }
     if (id) { const f = $(id).querySelector('[autofocus], .primary, button:not([disabled])'); if (f && !touch) setTimeout(() => f.focus(), 30); }
     else $('scene').focus({ preventScroll: true });

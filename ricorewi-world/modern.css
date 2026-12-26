@@ -116,3 +116,8 @@ html.talk-on::before, html.talk-on::after { content: ''; position: fixed; left: 
 .tanz-on #cmd, .tanz-on #actHud, .tanz-on #keyHint, .tanz-on #zoneBig, .tanz-on #prompt, .tanz-on #touchBtns, .tanz-on #joy { visibility: hidden !important; } .touch.tanz-on #actHud { visibility: visible !important; }
 
 @media (max-width: 620px) and (orientation: portrait) { .touch.modern #zoneBig { bottom: calc(334px + var(--sab)); } }
+/* Hinweise und Symbole: nie über Handy, Fenstern oder Knöpfen */
+.panel-open #uwProf { visibility: hidden; }
+html.modern.panel-open body #toast, html.touch.modern.panel-open body #toast.show { top: calc(8px + var(--sat)) !important; padding: 7px 13px; font-size: 14px; }
+@media (max-width: 620px) and (orientation: portrait) { .touch.modern.act-on #prompt { left: auto; right: calc(144px + var(--sar)); transform: none; max-width: calc(100vw - 160px); } html.touch.modern.act-on body #eventBar { top: calc(326px + var(--sat)) !important; } }
+@media (max-height: 520px) { .touch.modern #uwProf { right: auto; left: calc(174px + var(--sal)); top: calc(44px + var(--sat)); } .touch.modern.act-on #toast { max-width: 236px; } }
