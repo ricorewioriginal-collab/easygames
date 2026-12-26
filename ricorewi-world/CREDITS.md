@@ -53,8 +53,9 @@ Live-Radio und „Jetzt läuft“ kommen von laut.fm (`stream.laut.fm`, `api.lau
 | Pride-Bus | `assets/rides/bus.glb` | „City Bus - rigged \| RoAZ-5236“ von Yo.Ri (Sketchfab) | CC BY 4.0 |
 | Boot im Hafen | `assets/rides/boat.glb` | „Riva aquarama lamborghini“ von Anton Kovalev (Sketchfab) | CC BY 4.0 |
 | Zugmaschine der Festwagen | `assets/rides/flatbed.glb` | „Lightbody '90 MD Flatbed“ von Daniel Zhabotinsky (Sketchfab) | CC BY 4.0 |
+| Glitzer-Flitzer der Inseln | `assets/rides/hoverbike.glb` | „Hover bike - The Rocket“ von TuppsM (Sketchfab) | CC BY 4.0 |
 | Strandsand | `assets/tex/sand_*.jpg` | Poly Haven – „coast_sand_01“ | CC0 1.0 |
 | Romane „Ich bin das Licht“, „Leuchtfeuer“ samt Titelbildern | `data/romane/` | RicoReWi (Ricardo Ramon Reimer Wiebe) | alle Rechte beim Autor |
 
 Fahrzeuge ausgerichtet, vereinfacht und verkleinert. Häuser, Bühnen, Schloss, Karussell, Leuchtturm und Minispiele sind selbst gebaut.
-Figuren im Märchengarten nach gemeinfreien Märchen (Brüder Grimm, Hans Christian Andersen).
+Figuren im Märchengarten nach gemeinfreien Märchen (Brüder Grimm, Hans Christian Andersen); Smaragdland, Wunderland und Perlenbucht nach den gemeinfreien Büchern von L. Frank Baum, Lewis Carroll und Hans Christian Andersen.

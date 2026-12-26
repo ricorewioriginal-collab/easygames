@@ -209,7 +209,7 @@
   // ---------------------------------------------------------------- Fliegen
   const held = { up: false, down: false };   // Handy-Knöpfe
   /** Höhe des höchsten Daches unter der Stelle, auf dem man gerade landen kann */
-  function floorAt(a, x, z, y) { let h = 0; for (const c of a.colliders) if (c.h && c.h > h && c.h <= y + .6 && x > c.x0 - .6 && x < c.x1 + .6 && z > c.z0 - .6 && z < c.z1 + .6) h = c.h; return h; }
+  function floorAt(a, x, z, y) { let h = a.isleY ? a.isleY(x, z) : 0; for (const c of a.colliders) if (c.h && c.h > h && c.h <= y + .6 && x > c.x0 - .6 && x < c.x1 + .6 && z > c.z0 - .6 && z < c.z1 + .6) h = c.h; return h; }
   let measured = false;
   function measure(a) {   // Gebäude ohne bekannte Höhe einmal von oben vermessen (große Gebäude; kleine gelten als 7 m)
     if (measured) return; measured = true; const rc = new T.Raycaster(), list = []; a.group.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && o.geometry.boundingSphere !== undefined && o !== a.sky) list.push(o); });
