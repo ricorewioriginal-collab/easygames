@@ -154,10 +154,7 @@
     const sign = E.neonSign('🏝️ RicoReWi Beach', '#22d3ee', null, 6, 1.3); sign.position.set(BEACH.x0 + 0.5, 4.4, 0); sign.rotation.y = Math.PI / 2; G.add(sign);
     for (const pz of [-3.6, 3.6]) { const p = new T.Mesh(new T.CylinderGeometry(0.16, 0.2, 4.6, 10), M('#2a2d38')); p.position.set(BEACH.x0 + 0.5, 2.3, pz); G.add(p); a.colliders.push(E.rect(BEACH.x0 + 0.5, pz, 0.5, 0.5)); }
     // Palmen
-    const palm = (x, z, s) => { const g = new T.Group(); g.position.set(x, 0, z); G.add(g); let y = 0; const tm = M('#8a6a44', { roughness: 1 }); for (let i = 0; i < 7; i++) { const seg = new T.Mesh(new T.CylinderGeometry(0.2 - i * 0.015, 0.24 - i * 0.015, 1.1 * s, 8), tm); seg.position.set(Math.sin(i * 0.25) * 0.25 * i * 0.2, y + 0.55 * s, 0); seg.rotation.z = -0.06 * i; g.add(seg); y += 1.05 * s; }
-      const lm = M('#2f8a3a', { roughness: 0.8, side: T.DoubleSide }); for (let k = 0; k < 8; k++) { const lf = new T.Mesh(new T.PlaneGeometry(0.7, 3.2, 1, 4), lm); const pos = lf.geometry.attributes.position; for (let v = 0; v < pos.count; v++) { const yy = pos.getY(v); pos.setZ(v, -Math.pow((yy + 1.6) / 3.2, 2) * 1.2); } lf.geometry.computeVertexNormals(); lf.position.set(0.5, y, 0); lf.rotation.set(-1.1, k / 8 * Math.PI * 2, 0, 'YXZ'); lf.translateY(1.4); g.add(lf); }
-      a.colliders.push(E.rect(x, z, 0.5, 0.5)); };
-    [[100, -40, 1], [104, 22, 1.1], [98, 42, 0.95], [140, -44, 1.05], [136, 44, 1], [112, 8, 0.9], [146, 30, 1.1]].forEach(p => palm(p[0], p[1], p[2]));
+    { const PL = [[100, -40, 1], [104, 22, 1.1], [98, 42, 0.95], [140, -44, 1.05], [136, 44, 1], [112, 8, 0.9], [146, 30, 1.1]]; RW.Vice.palmen(PL.map(p => [p[0], p[1], p[2] * .92]), { group: G }); PL.forEach(p => a.colliders.push(E.rect(p[0], p[1], 0.5, 0.5))); }
     // Beach-Bar (Strohdach)
     { const x = 110, z = -26, g = new T.Group(); g.position.set(x, 0, z); G.add(g);
       const straw = new T.MeshStandardMaterial({ map: canvasTex(128, 64, (c2, w, h) => { c2.fillStyle = '#c9a256'; c2.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { c2.fillStyle = `rgba(${120 + (i % 60)},${90 + (i % 40)},40,.6)`; c2.fillRect((i * 13) % w, (i * 7) % h, 1, 8); } }, [6, 2]), roughness: 1 });

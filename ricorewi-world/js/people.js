@@ -49,6 +49,8 @@
       c.name = key; return c;
     }));
   }
+  /** Nur zeichnen, was die Kamera sieht: Kugel um die ganze Figur, groß genug für jede Bewegung */
+  const sicht = o => { o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, .95, 0), 1.7); o.frustumCulled = true; };
   // Skelett samt Haut klonen (wie ../figuren, ohne SkeletonUtils)
   function cloneRig(src) {
     const c = src.clone(true), bones = {};
@@ -56,7 +58,7 @@
     c.traverse(o => {
       if (!o.isSkinnedMesh) return;
       const sk = o.skeleton; o.bind(new T.Skeleton(sk.bones.map(b => bones[b.name]), sk.boneInverses.map(m => m.clone())), o.bindMatrix.clone());
-      o.frustumCulled = false; o.castShadow = RW.Engine.q > 0; o.receiveShadow = true;
+      sicht(o); o.castShadow = RW.Engine.q > 0; o.receiveShadow = true;
     });
     return { scene: c, bones };
   }
@@ -139,9 +141,9 @@
   }
   /** Kopf ohne Kragen und Brust, unten waagerecht abgeschlossen (hj = Kopfgelenk in Ruhelage) */
   const teile = new Map();
-  function kopfTeil(g0, hj, w) { const key = g0.uuid; let g = teile.get(key); if (g) return g; const p = g0.attributes.position, ix = g0.index, I = [], c = hj.y - .03; for (let i = 0; i < ix.count; i += 3) { const t = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (Math.max(p.getY(t[0]), p.getY(t[1]), p.getY(t[2])) > c) I.push(...t); } g = g0.clone(); g.userData = g0.userData; g.setIndex(I); const q = g.attributes.position; for (let i = 0; i < q.count; i++) if (q.getY(i) < c + (w ? 0 : .034)) { const x = q.getX(i) - hj.x, z = q.getZ(i) - hj.z, l = Math.hypot(x, z) || 1, k = Math.min(1, (q.getY(i) < c ? .057 : .072) / l); q.setXYZ(i, hj.x + x * k, Math.max(c, q.getY(i)), hj.z + z * k); } teile.set(key, g); return g; }
+  function kopfTeil(g0, hj, w) { const key = g0.uuid; let g = teile.get(key); if (g) return g; const p = g0.attributes.position, ix = g0.index, I = [], c = hj.y - .03; for (let i = 0; i < ix.count; i += 3) { const t = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (Math.max(p.getY(t[0]), p.getY(t[1]), p.getY(t[2])) > c) I.push(...t); } g = g0.clone(); g.userData = g0.userData; g.setIndex(I); const q = g.attributes.position; for (let i = 0; i < q.count; i++) if (q.getY(i) < c + (w ? 0 : .034)) { const x = q.getX(i) - hj.x, z = q.getZ(i) - hj.z, l = Math.hypot(x, z) || 1, k = Math.min(1, (q.getY(i) < c ? .057 : .072) / l); q.setXYZ(i, hj.x + x * k, Math.max(c, q.getY(i)), hj.z + z * k); } g.boundingSphere = new T.Sphere(new T.Vector3(0, .95, 0), 1.7); teile.set(key, g); return g; }
   /** Hals und Ausschnitt des eigenen Kopfes: bleibt am Körper, wenn ein anderes Gesicht gewählt ist */
-  function halsTeil(g0, hj) { const key = 'h' + g0.uuid; let g = teile.get(key); if (g) return g; const p = g0.attributes.position, ix = g0.index, I = [], c = hj.y + .012, R = j => Math.hypot(p.getX(j) - hj.x, p.getZ(j) - hj.z); for (let i = 0; i < ix.count; i += 3) { const t = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (Math.min(...t.map(j => p.getY(j))) < c - .002 && t.every(j => p.getY(j) > c || p.getY(j) < hj.y - .075 || R(j) < .118)) I.push(...t); } g = g0.clone(); g.userData = g0.userData; g.setIndex(I); const q = g.attributes.position; for (let i = 0; i < q.count; i++) if (q.getY(i) > c) { const k = Math.min(1, .05 / (R(i) || 1)); q.setXYZ(i, hj.x + (p.getX(i) - hj.x) * k, c, hj.z + (p.getZ(i) - hj.z) * k); } teile.set(key, g); return g; }
+  function halsTeil(g0, hj) { const key = 'h' + g0.uuid; let g = teile.get(key); if (g) return g; const p = g0.attributes.position, ix = g0.index, I = [], c = hj.y + .012, R = j => Math.hypot(p.getX(j) - hj.x, p.getZ(j) - hj.z); for (let i = 0; i < ix.count; i += 3) { const t = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (Math.min(...t.map(j => p.getY(j))) < c - .002 && t.every(j => p.getY(j) > c || p.getY(j) < hj.y - .075 || R(j) < .118)) I.push(...t); } g = g0.clone(); g.userData = g0.userData; g.setIndex(I); const q = g.attributes.position; for (let i = 0; i < q.count; i++) if (q.getY(i) > c) { const k = Math.min(1, .05 / (R(i) || 1)); q.setXYZ(i, hj.x + (p.getX(i) - hj.x) * k, c, hj.z + (p.getZ(i) - hj.z) * k); } g.boundingSphere = new T.Sphere(new T.Vector3(0, .95, 0), 1.7); teile.set(key, g); return g; }
   const gelenk = o => new T.Vector3().setFromMatrixPosition(o.skeleton.boneInverses[o.skeleton.bones.findIndex(b => /_Head$/.test(b.name))].clone().invert());
   async function make(n, opt) {
     opt = opt || {}; const L = opt.look || opt;
@@ -155,7 +157,7 @@
     if (I.foot == null) { const c0 = await clip(M[1], 'idle'); I.foot = footLevel(rig.scene, c0); }
     // anderes Gesicht: Kopf des zweiten Modells an dieses Skelett binden
     let headO = null, swap = false, hairO = [], halsO = null; const bodyO = []; rig.scene.traverse(o => { if (o.isSkinnedMesh) { if (isHead(o.material)) headO = o; else if (isHair(o.material)) hairO.push(o); else bodyO.push(o); } });
-    if (gf !== gl && headO) { let src = null; gf.scene.traverse(o => { if (o.isSkinnedMesh && isHead(o.material)) src = o; }); if (src && src.skeleton.bones.every(b => rig.bones[b.name])) { const c = src.clone(); c.material = src.material; c.position.copy(headO.position); c.quaternion.copy(headO.quaternion); c.scale.copy(headO.scale); c.bind(new T.Skeleton(src.skeleton.bones.map(b => rig.bones[b.name]), src.skeleton.boneInverses.map(m => m.clone())), src.bindMatrix.clone()); c.frustumCulled = false; c.castShadow = headO.castShadow; c.receiveShadow = true; headO.parent.add(c); halsO = headO; const hj0 = gelenk(halsO), hj1 = gelenk(c); regions(halsO); regions(c); halsO.userData.hals = 1; halsO.geometry = halsTeil(halsO.geometry, hj0); c.geometry = kopfTeil(c.geometry, hj1, FM[1] === 'f'); if (!d.skin) d.haut = RW.Sport.haut(src, /Head|Neck|Nose|Cheek/, .55); headO = c; swap = true; for (const h of hairO) h.parent.remove(h); hairO = []; const hs = []; gf.scene.traverse(o => { if (o.isSkinnedMesh && isHair(o.material)) hs.push(o); }); for (const h of hs) { const k = h.clone(); k.material = h.material; k.bind(c.skeleton, h.bindMatrix.clone()); k.frustumCulled = false; k.castShadow = c.castShadow; k.receiveShadow = true; c.parent.add(k); hairO.push(k); } } }
+    if (gf !== gl && headO) { let src = null; gf.scene.traverse(o => { if (o.isSkinnedMesh && isHead(o.material)) src = o; }); if (src && src.skeleton.bones.every(b => rig.bones[b.name])) { const c = src.clone(); c.material = src.material; c.position.copy(headO.position); c.quaternion.copy(headO.quaternion); c.scale.copy(headO.scale); c.bind(new T.Skeleton(src.skeleton.bones.map(b => rig.bones[b.name]), src.skeleton.boneInverses.map(m => m.clone())), src.bindMatrix.clone()); sicht(c); c.castShadow = headO.castShadow; c.receiveShadow = true; headO.parent.add(c); halsO = headO; const hj0 = gelenk(halsO), hj1 = gelenk(c); regions(halsO); regions(c); halsO.userData.hals = 1; halsO.geometry = halsTeil(halsO.geometry, hj0); c.geometry = kopfTeil(c.geometry, hj1, FM[1] === 'f'); if (!d.skin) d.haut = RW.Sport.haut(src, /Head|Neck|Nose|Cheek/, .55); headO = c; swap = true; for (const h of hairO) h.parent.remove(h); hairO = []; const hs = []; gf.scene.traverse(o => { if (o.isSkinnedMesh && isHair(o.material)) hs.push(o); }); for (const h of hs) { const k = h.clone(); k.material = h.material; k.bind(c.skeleton, h.bindMatrix.clone()); sicht(k); k.castShadow = c.castShadow; k.receiveShadow = true; c.parent.add(k); hairO.push(k); } } }
     if (d.top || d.bottom || d.shoes || d.hair || d.skin || d.build !== 1 || d.f !== d.b) { try { let own = null; gl.scene.traverse(o => { if (o.isSkinnedMesh && isHead(o.material)) own = o; }); const ref = own ? regions(own).ref : null; for (const o of bodyO) dye(o, L, d, s, ref); if (headO) dye(headO, L, Object.assign({}, d, { haut: null }), s); if (halsO) dye(halsO, L, Object.assign({}, d, { hair: 0, hals: 1 }), s); if (d.hair) for (const h of hairO) if (/_hair$/.test(h.material.name)) farbe(h, L); } catch (e) { /* ohne Umfärben */ } }
     const inner = new T.Group(); inner.add(rig.scene); inner.scale.setScalar(s); inner.position.y = -(I.foot * s);
     const wrap = new T.Group(); wrap.add(inner);
@@ -200,7 +202,7 @@
       });
     }
   }
-  RW.People = { load, kopfTeil, CITY, num, FACES, clipOf: clip, BUILDS, enc, dec, plan, MODELS, CITIZENS, CLIP, make, preload, byId, thumbs, thumbCache, gender: n => (typeof n === 'string' ? (byId(n) || MODELS[0]) : MODELS[num(n)])[1],
+  RW.People = { sicht, load, kopfTeil, CITY, num, FACES, clipOf: clip, BUILDS, enc, dec, plan, MODELS, CITIZENS, CLIP, make, preload, byId, thumbs, thumbCache, gender: n => (typeof n === 'string' ? (byId(n) || MODELS[0]) : MODELS[num(n)])[1],
     /** Stadtbewohner passend zum Körper (w/m) für Zufallsfiguren */
     pick: (i, body) => { const L = CITY.map(k => MODELS[k]).filter(m => !body || (body === 'w') === (m[1] === 'f')); return L[((i | 0) % L.length + L.length) % L.length][0]; } };
 })(typeof window !== 'undefined' ? window : globalThis);

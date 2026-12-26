@@ -28,9 +28,9 @@
         #else
           float st = 1.0;
         #endif
-        float gross = eR(eU * 0.31 + 3.0) * 0.6 + eR(eU * 1.3) * 0.4, korn = ${q > 0 ? 'eR(eU * 19.0) * 0.6 + eR(eU * 47.0) * 0.4' : 'eR(eU * 21.0)'}; vec3 eC = diffuseColor.rgb;
+        float gross = ${q > 0 ? 'eR(eU * 0.31 + 3.0) * 0.6 + eR(eU * 1.3) * 0.4' : 'eR(eU * 0.7)'}, korn = ${q > 0 ? 'eR(eU * 19.0) * 0.6 + eR(eU * 47.0) * 0.4' : '0.5'}; vec3 eC = diffuseColor.rgb;
         eC *= 1.0 + st * ((gross - 0.5) * 0.34 + (korn - 0.5) * 0.17 * nah);
-        float fahne = smoothstep(0.52, 0.9, eR(vec2(eU.x * 2.3, eU.y * 0.16))) * wand; eC *= mix(vec3(1.0), vec3(0.74, 0.70, 0.66), fahne * st * 0.55);
+        ${q > 0 ? 'float fahne = smoothstep(0.52, 0.9, eR(vec2(eU.x * 2.3, eU.y * 0.16))) * wand; eC *= mix(vec3(1.0), vec3(0.74, 0.70, 0.66), fahne * st * 0.55);' : ''}
         float sockel = exp(-max(eP.y - 0.1, 0.0) * 1.5) * wand * step(-0.6, eP.y); eC *= mix(vec3(1.0), vec3(0.60, 0.57, 0.55), sockel * st * 0.6);
         #ifndef USE_MAP
           float satt = (max(eC.r, max(eC.g, eC.b)) - min(eC.r, min(eC.g, eC.b))) / max(0.02, max(eC.r, max(eC.g, eC.b))), platte = step(0.9, eN.y) * step(eP.y, 1.3) * step(-0.5, eP.y) * smoothstep(0.10, 0.16, eL) * (1.0 - smoothstep(0.45, 0.62, satt)) * (1.0 - smoothstep(20.0, 60.0, eD));
@@ -44,5 +44,7 @@
     // feine Unebenheit
     if (q > 0) add('normal_fragment_maps', `if (vEcht.w > 0.5 && roughnessFactor > 0.3) { vec3 ex = dFdx(vViewPosition), ey = dFdy(vViewPosition), ea = cross(ey, normal), eb = cross(normal, ex); float ed = dot(ex, ea); vec3 eg = sign(ed) * (dFdx(eHoehe) * ea + dFdy(eHoehe) * eb); normal = normalize(abs(ed) * normal + eg); }`);
   }
-  RW.Echt = { init };
+  /** Lichtstrahl: weiche Ränder und Auslaufen nach unten statt harter Kegelform */
+  function strahl(m) { m.onBeforeCompile = s => { s.vertexShader = 'varying vec3 vSn, vSp; varying float vSv;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vSn = normalMatrix * normal; vSp = -mvPosition.xyz; vSv = uv.y;'); s.fragmentShader = 'varying vec3 vSn, vSp; varying float vSv;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n { float k = abs(dot(normalize(vSn), normalize(vSp))); diffuseColor.a *= pow(k, 2.2) * pow(clamp(vSv, 0., 1.), 1.7) * smoothstep(1.5, 7., length(vSp)) * 1.5; }'); }; m.customProgramCacheKey = () => 'strahl'; return m; }
+  RW.Echt = { init, strahl };
 })(typeof window !== 'undefined' ? window : globalThis);

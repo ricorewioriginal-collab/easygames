@@ -234,7 +234,7 @@
     // Diskokugel, Lichter
     const ball = new T.Mesh(new T.IcosahedronGeometry(0.55, 2), new T.MeshStandardMaterial({ color: '#ffffff', metalness: 1, roughness: 0.15, flatShading: true, envMapIntensity: 2.5 })); ball.position.set(0, H - 1.2, -2); G.add(ball);
     const beams = [];
-    for (let i = 0; i < 8; i++) { const geo = new T.ConeGeometry(0.9, 6.5, 18, 1, true); geo.translate(0, -3.25, 0); const m = new T.MeshBasicMaterial({ color: new T.Color(['#ff3df0', '#22d3ee', '#ffd45a', '#a46cff'][i % 4]), transparent: true, opacity: 0.1, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false }); const b = new T.Mesh(geo, m); b.position.set(-9 + i * 2.6, H - 0.2, -6 + (i % 2) * 6); G.add(b); beams.push(b); }
+    for (let i = 0; i < 8; i++) { const geo = new T.ConeGeometry(0.9, 6.5, 18, 1, true); geo.translate(0, -3.25, 0); const m = new T.MeshBasicMaterial({ color: new T.Color(['#ff3df0', '#22d3ee', '#ffd45a', '#a46cff'][i % 4]), transparent: true, opacity: 0.1, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false }); RW.Echt.strahl(m); const b = new T.Mesh(geo, m); b.position.set(-9 + i * 2.6, H - 0.2, -6 + (i % 2) * 6); G.add(b); beams.push(b); }
     const spot = new T.SpotLight('#ffe8ff', 1.6, 18, 0.3, 0.5, 1.5); spot.position.set(0, H - 0.3, -4); spot.target.position.set(0, 0.5, -9); G.add(spot, spot.target); a.spot = spot;
     a.updates.push((dt, t) => { ball.rotation.y = t * 0.6; beams.forEach((b, i) => { b.rotation.z = Math.sin(t * 0.8 + i) * 0.5; b.rotation.x = Math.cos(t * 0.6 + i * 1.3) * 0.4; }); spot.intensity = a.singing ? 2.6 + Math.sin(t * 6) * 0.4 : 1.4; });
     // Neon, Bar mit Hockern, Lounge, Jukebox

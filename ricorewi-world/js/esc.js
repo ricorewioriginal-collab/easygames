@@ -138,7 +138,7 @@
     heads.forEach(([x, y, z], i) => {
       const pivot = new T.Group(); pivot.position.set(x, y, z); G.add(pivot);
       const hd = E.box(0.5, 0.6, 0.5, metal); hd.castShadow = false; pivot.add(hd);
-      const m = new T.MeshBasicMaterial({ color: new T.Color('#ff3df0'), transparent: true, opacity: 0.16, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false });
+      const m = new T.MeshBasicMaterial({ color: new T.Color('#ff3df0'), transparent: true, opacity: 0.16, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false }); RW.Echt.strahl(m);
       const b = new T.Mesh(cone, m); b.scale.set(1, y + 0.5, 1); pivot.add(b);
       const lens = new T.Mesh(new T.CircleGeometry(0.2, 12), glowM('#ffffff', 3)); lens.rotation.x = Math.PI / 2; lens.position.y = -0.31; pivot.add(lens);
       beams.push({ pivot, m, i, ph: i * 0.7, row: i < 9 ? 0 : i < 15 ? 1 : 2 });

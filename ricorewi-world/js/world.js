@@ -806,7 +806,7 @@
     for (const sx of [-5.6, 5.6]) { const s = box(1.6, 3.4, 1.4, spkM); s.position.set(sx, 1.7, -10.4); G.add(s); a.colliders.push(rect(sx, -10.4, 1.8, 1.6)); }
     // Lichtkegel (additiv), Spots
     const beamM = new T.MeshBasicMaterial({ color: c1, transparent: true, opacity: 0.12, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false });
-    const beamM2 = beamM.clone(); beamM2.color = c2;
+    const beamM2 = beamM.clone(); beamM2.color = c2; RW.Echt.strahl(beamM); RW.Echt.strahl(beamM2);
     const beams = [];
     for (let i = 0; i < 6; i++) { const geo = new T.ConeGeometry(1.4, 7.5, 24, 1, true); geo.translate(0, -3.75, 0); const b = new T.Mesh(geo, i % 2 ? beamM2 : beamM); b.position.set(-7.5 + i * 3, H - 0.2, -6); G.add(b); beams.push(b); }
     a.updates.push((dt, t) => beams.forEach((b, i) => { b.rotation.z = Math.sin(t * 0.9 + i) * 0.5; b.rotation.x = Math.cos(t * 0.7 + i * 1.3) * 0.4; }));

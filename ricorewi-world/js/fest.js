@@ -313,7 +313,7 @@
     crew.onSet = c => { desk.visible = deskL.visible = !!c.S.dj; beams.forEach((b, i) => b.material.color.set(c.S.col[i % 2])); };
     // Lichtkegel (additiv), PAR-Scheinwerfer
     const beams = [], beamG = new T.ConeGeometry(1.4, 12, 18, 1, true); beamG.translate(0, -6, 0);
-    for (let i = 0; i < 6; i++) { const m = new T.MeshBasicMaterial({ color: ACTS[i].col, transparent: true, opacity: 0.13, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false }); const b = new T.Mesh(beamG, m); b.position.set(-W / 2 + 2 + i * (W - 4) / 5, 9.3, D / 2 - 0.4); g.add(b); beams.push(b); const par = new T.Mesh(new T.CylinderGeometry(0.2, 0.25, 0.4, 10), M('#111')); par.position.copy(b.position); g.add(par); }
+    for (let i = 0; i < 6; i++) { const m = new T.MeshBasicMaterial({ color: ACTS[i].col, transparent: true, opacity: 0.13, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false }); RW.Echt.strahl(m); const b = new T.Mesh(beamG, m); b.position.set(-W / 2 + 2 + i * (W - 4) / 5, 9.3, D / 2 - 0.4); g.add(b); beams.push(b); const par = new T.Mesh(new T.CylinderGeometry(0.2, 0.25, 0.4, 10), M('#111')); par.position.copy(b.position); g.add(par); }
     // Absperrung
     const bar = E.box(0.12, 1.1, W, M('#c0c6d8', { metalness: 0.8 })); bar.position.set(0, 0, 0); g.updateMatrixWorld(true);
     const barW = new T.Mesh(new T.BoxGeometry(0.15, 1.1, W - 2), mats.metal); barW.position.set(-136.2, 0.55, 2); G.add(barW);
