@@ -552,6 +552,37 @@
     "„Rainbow Talk“ im Regenbogenhaus: Drei Leute rufen an, du antwortest. Einmal am Tag.",
     "Heute live (Regenbogen-App): jeden Tag ein anderes Konzert oder eine Party."
    ]
+  },
+  {
+   "t": "Begehbare Häuser im Regenbogenviertel",
+   "p": [
+    "Alle 25 Häuser im Regenbogenviertel haben offene Türen. Lauf einfach hinein, es gibt keinen Ladebildschirm. Andere Spieler siehst du drinnen live.",
+    "Jedes Haus hat ein eigenes Thema, Leute zum Reden und mindestens eine besondere Aktion. Möbel wie Sofas, Laufbänder oder Betten benutzt du wie zu Hause. Am Tresen (💬) bekommst du wie bisher Schichten, Minispiele, Essen und Geschäfte."
+   ],
+   "list": [
+    "Club Prisma: Lichtpult für die LED-Tanzfläche",
+    "Regenbogenhaus: Wunschbaum lesen und behängen",
+    "Muckibude: Hau den Lukas, Boxring und Kater „Muskel“",
+    "Theater Kaleidoskop: Vorhang ziehen und auf die Bühne",
+    "Kino Astra: echte PRIDE-Videos auf der Leinwand",
+    "Bar Komet: Schwerkraft ausschalten",
+    "Galerie Farbrausch: Farbkanone abfeuern",
+    "Revue „Alle zusammen“: Lichttreppe nachspielen",
+    "Skybar Wolke 7: Aufzug zur Dachterrasse und Absprung mit dem Gleitschirm"
+   ]
+  },
+  {
+   "t": "LED-Wände",
+   "p": [
+    "Auf acht großen Wänden im Regenbogenviertel und in einigen Häusern laufen echte Inhalte von pride.ricorewi.de, ricorewi.de und ricorewi-radio.de: Mythen und Fakten, Heute in der Geschichte, Persönlichkeiten, Flaggen, Videos, Bücher, neue Musik, laufende Radiotitel und das Magazin.",
+    "Stell dich davor und drück Aktion. Du kannst blättern, alles lesen, ein Video auf der Wand oder im Fenster ansehen, einen Song oder Sender einschalten, die passende Webseite öffnen oder den Inhalt im Chat zeigen."
+   ]
+  },
+  {
+   "t": "Flüssige Grafik",
+   "p": [
+    "Das Spiel passt die Auflösung an, wenn dein Gerät nicht hinterherkommt, und erhöht sie wieder, sobald Luft ist. Ruckelt es trotzdem, wähle in den Einstellungen eine niedrigere Grafikstufe."
+   ]
   }
  ],
  "ratgeber": [
@@ -786,6 +817,16 @@
     "Mit Lady Luma oder Flos Schlüssel zum Büro am Grand Hotel Aurora, danach zurück zu Mira.",
     "Tarek abholen.",
     "Tarek vor der One Love Bar treffen und Orlando im Auto verfolgen."
+   ]
+  },
+  {
+   "t": "Regenbogenviertel: Geheimnisse in den Häusern",
+   "list": [
+    "Waschsalon: Öffne die „kaputte“ Maschine 7 ganz rechts. Dahinter liegt eine geheime Schaumdisco.",
+    "Muckibude: Drück beim Lukas, wenn die Figur oben im Schwung ist. Über 92 % Kraft klingelt die Glocke.",
+    "Lichttreppe: Vier Stufen leuchten nacheinander auf. Merk dir die Farben und wähle sie danach in derselben Reihenfolge.",
+    "Grand Hotel Aurora: Fünfmal klingeln bringt ein Gratis-Pralinchen.",
+    "Skybar: Vom Dach aus trägt dich der Gleitschirm rund 60 Meter weit. Lenke mit der Laufrichtung."
    ]
   }
  ],
