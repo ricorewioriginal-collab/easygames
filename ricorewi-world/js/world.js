@@ -339,14 +339,14 @@
     const fm = facades.map(f => { const m = E.pbr(f, 1, { rough: 0.9, emi: '#ffd9a0' }); m.userData.nightMax = 1.6; a.nightMats.push(m); return m; });
     const N = D.STATIONS.slice(0, 7), S = D.STATIONS.slice(7);
     N.forEach((st, i) => buildClub(a, st, -66 + i * 22, -50, 1, fm[i % 3], 14 + (i * 7) % 10));
-    S.forEach((st, i) => buildClub(a, st, -55 + i * 22, 50, -1, fm[(i + 1) % 3], 13 + (i * 5) % 9));
+    S.forEach((st, i) => buildClub(a, st, i === 5 ? 75 : -55 + i * 22, 50, -1, fm[(i + 1) % 3], 13 + (i * 5) % 9));
 
     // AnMaCha City (Osten): Podcast-Studio und Hochhäuser
     buildPlace(a, { x: 54, z: 0, w: 22, d: 26, h: 18, face: 'w', mat: fm[1], sign: 'AnMaCha Podcast Studio', color: '#ff8a1e', slug: 'anmacha24', door: 'studio', label: 'AnMaCha-Podcast-Studio betreten' });
-    buildTower2(a, 72, -22, 12, 44, fm[0]); buildTower2(a, 72, 22, 12, 36, fm[2]);
+    buildTower2(a, 72, 20, 12, 36, fm[2]);   // an der Nordseite steht das Music & Media Studio
     buildArena(a);
-    { const e = buildPlace(a, { x: 72, z: 22, w: 12, d: 12, h: 0.01, face: 'w', mat: fm[2], sign: 'RicoReWi Mall', color: '#ff3d8b', door: 'mall', label: 'RicoReWi Mall betreten (Merch, Friseur, Tattoo)' }); void e; a.colliders.pop(); }
-    buildBusStop(a, 40.6, -18);
+    { const e = buildPlace(a, { x: 72, z: 20, w: 12, d: 12, h: 0.01, face: 's', mat: fm[2], sign: 'RicoReWi Mall', color: '#ff3d8b', door: 'mall', label: 'RicoReWi Mall betreten (Merch, Friseur, Tattoo)' }); void e; a.colliders.pop(); }
+    buildBusStop(a, 40.6, -9.5);
     const cityArch = E.neonSign('AnMaCha City', '#ff8a1e', null, 9, 2.2); cityArch.position.set(40.5, 7.5, 0); cityArch.rotation.y = -Math.PI / 2;
     G.add(cityArch); addPole(G, 40.5, -5, 8.6); addPole(G, 40.5, 5, 8.6); { const bar = box(0.3, 0.3, 10.4, new T.MeshStandardMaterial({ color: '#222', metalness: 0.8, roughness: 0.4 })); bar.position.set(40.5, 8.7, 0); G.add(bar); }
     // Westen: Spielhalle und Wohnhaus
@@ -418,7 +418,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Disco.build(a); RW.Welt.build(a); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Disco.build(a); RW.Knast.build(a); RW.Welt.build(a); RW.Leben.build(a); RW.Unter.build(a); await RW.Koll.load(); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };
@@ -651,7 +651,7 @@
   // Gebäude mit Eingang (face: Richtung der Tür n/s/e/w)
   // Douze Points Arena (Song-Contest-Eventhalle) – außen: dunkle Halle mit Leuchtbändern, LED-Fassade und Fahnen
   function buildArena(a) {
-    const x = 54, z = -30, w = 22, d = 16, h = 15, G = a.group;
+    const x = 54, z = -21.2, w = 22, d = 14.6, h = 15, G = a.group;
     const m = new T.MeshStandardMaterial({ color: '#1a1630', metalness: 0.6, roughness: 0.35, envMapIntensity: 1.2 });
     buildPlace(a, { x, z, w, d, h, face: 'w', mat: m, sign: 'Douze Points Arena', color: '#ff3df0', door: 'esc', label: 'Douze Points Arena betreten (Song-Contest-Eventhalle)' });
     const cols = ['#ff3df0', '#22d3ee', '#ffd45a'];
@@ -675,7 +675,7 @@
   }
   // RicoReWi Kino (außen): moderne Glasfassade, LED-Band, Programm-Anzeige, Plakate
   function buildKinoOut(a) {
-    const x = 54, z = 30, w = 22, d = 14, h = 12, G = a.group; clearLot(a, x, z, w, d);
+    const x = 54, z = 21.2, w = 22, d = 14, h = 12, G = a.group; clearLot(a, x, z, w, d);
     const m = new T.MeshStandardMaterial({ color: '#141c2c', metalness: 0.7, roughness: 0.2, envMapIntensity: 1.6 });
     buildPlace(a, { x, z, w, d, h, face: 'w', mat: m, sign: 'RicoReWi Kino', color: '#22d3ee', door: 'kino', label: 'RicoReWi Kino betreten (Filme auf der großen Leinwand)' });
     const cy = new T.MeshBasicMaterial({ color: new T.Color('#22d3ee').multiplyScalar(2.2), toneMapped: false });
@@ -690,7 +690,7 @@
   // Karaoke-Bar „Mic Drop“ (außen)
   // RicoReWi Music & Media Studio (außen): schwarzer Glaskubus mit Gold-LED, Cover-Wand an der Seite, Plattenspieler-Logo
   function buildMusicOut(a) {
-    const x = 77, z = -22, w = 16, d = 16, h = 14, G = a.group; clearLot(a, x, z, w, d); clearLot(a, x, z - 13, 5, 9);   // auch den Platz vor der Tür (Laterne)
+    const x = 77, z = -20.2, w = 16, d = 16, h = 14, G = a.group; clearLot(a, x, z, w, d); clearLot(a, x, z - 13, 5, 9);   // auch den Platz vor der Tür (Laterne)
     const m = new T.MeshStandardMaterial({ color: '#0c0b10', metalness: 0.85, roughness: 0.15, envMapIntensity: 2 });
     buildPlace(a, { x, z, w, d, h, face: 'n', mat: m, sign: 'RicoReWi Music & Media', color: '#ffd45a', door: 'musicstudio', label: 'RicoReWi Music & Media Studio betreten (eigene Songs, Release-Wand, Gesangskabine)' });
     const gold = new T.MeshBasicMaterial({ color: new T.Color('#ffd45a').multiplyScalar(2.2), toneMapped: false }), lila = new T.MeshBasicMaterial({ color: new T.Color('#a46cff').multiplyScalar(2.2), toneMapped: false });
@@ -705,12 +705,12 @@
     a.updates.push((dt, t) => { disc.rotation.z = -t * 0.6; });
   }
   function buildKaraokeOut(a) {
-    const x = -54, z = -34, w = 18, d = 12, h = 9, G = a.group; clearLot(a, x, z, w, d);
+    const x = -76, z = -20.4, w = 18, d = 12, h = 9, G = a.group; clearLot(a, x, z, w, d); clearLot(a, x, z - 7.5, 6, 2);
     const m = new T.MeshStandardMaterial({ color: '#2a0f3a', metalness: 0.4, roughness: 0.35, envMapIntensity: 1.2 });
-    buildPlace(a, { x, z, w, d, h, face: 'e', mat: m, sign: 'Karaoke Mic Drop', color: '#ff3df0', door: 'karaoke', label: 'Karaoke-Bar „Mic Drop“ betreten (Karaoke & Portal zu SHOW ME YOUR VOICE)' });
-    const mc = E.neonSign('🎤 KARAOKE', '#ffd45a', null, 6, 1.3); mc.position.set(x + w / 2 + 0.15, 7.2, z); mc.rotation.y = Math.PI / 2; G.add(mc);
+    buildPlace(a, { x, z, w, d, h, face: 'n', mat: m, sign: 'Karaoke Mic Drop', color: '#ff3df0', door: 'karaoke', label: 'Karaoke-Bar „Mic Drop“ betreten (Karaoke & Portal zu SHOW ME YOUR VOICE)' });
+    const mc = E.neonSign('🎤 KARAOKE', '#ffd45a', null, 6, 1.3); mc.position.set(x, 8.1, z - d / 2 - 0.15); mc.rotation.y = Math.PI; G.add(mc);
     const pk = new T.MeshBasicMaterial({ color: new T.Color('#ff3df0').multiplyScalar(2.2), toneMapped: false });
-    for (const y of [h - 0.5, 5.4]) { const b = box(0.14, 0.12, d + 0.2, pk); b.castShadow = false; b.position.set(x + w / 2 + 0.05, y, z); G.add(b); }
+    for (const y of [h - 0.5, 5.4]) { const b = box(w + 0.2, 0.12, 0.14, pk); b.castShadow = false; b.position.set(x, y, z - d / 2 - 0.05); G.add(b); }
   }
 
   function buildPlace(a, o) {

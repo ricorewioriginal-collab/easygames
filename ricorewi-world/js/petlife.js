@@ -190,7 +190,7 @@
 
   RW.PetLife = {
     init(ctx) { C = ctx; T = root.THREE; defaults(); $('petBody').addEventListener('click', onPet); $('petBody').addEventListener('keydown', e => e.stopPropagation()); $('pshopBody').addEventListener('click', onShop); $('pshopBody').addEventListener('keydown', e => e.stopPropagation()); },
-    onEnter, tick, open, openShop, remote, act,
+    sync() { lookSync(true); onEnter(C.G.area); }, onEnter, tick, open, openShop, remote, act,
     cmd() { const p = cur(); return p ? { icon: K()[p.k].icon, label: p.n, run: open } : null; },
     bowl() { const p = cur(); if (p) { p.hunger = 100; if (P) { P.trickT = C.G.t + 3; P.fig.play('eat'); } } }
   };

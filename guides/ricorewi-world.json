@@ -718,6 +718,94 @@
     "Im Studio „Muckibude Muskelkater“ kannst du mittrainieren: Curls, Kniebeugen, Drücken und Posen.",
     "Abschalten: Einstellungen, „Badesachen am Wasser, Sportsachen im Studio“."
    ]
+  },
+  {
+   "t": "JVA Stillwasser",
+   "p": [
+    "Das Gefängnis steht auf dem Feld westlich vom Festplatz (Buchstabe J auf der Karte). Am Pförtnerhaus rechts vom Tor meldest du dich zum Besuch an.",
+    "Nach ein paar Minuten ruft dich dein Lieblingsmensch von dort an. Du bestimmst, wer das ist. Bist du schon mit jemandem zusammen, sitzt diese Person ein.",
+    "Drei Wege führen raus: leise in Uniform, laut mit Sprengladung oder Auto, oder sauber mit Kaution (80 Funken).",
+    "Danach begleitet dich die Person: Sie läuft mit, fährt mit und kämpft mit. Anrufen geht im Handy unter „Herzen“."
+   ]
+  },
+  {
+   "t": "Selbst verhaftet",
+   "p": [
+    "Wer im Action-Modus mit drei oder mehr Sternen gefasst wird, landet in Zelle 2. Du kannst Kaution zahlen, ausbrechen oder dich abholen lassen."
+   ]
+  },
+  {
+   "t": "Bewohner mit Charakter",
+   "list": [
+    "Mutige wehren sich und helfen anderen, Ängstliche laufen weg, Coole heben die Hände, manche filmen dich mit dem Handy.",
+    "Läufst du jemandem zu lange hinterher, merkt die Person das und reagiert.",
+    "Befehl „heimlich folgen“: Bleib 4 bis 14 Meter dahinter. Dreht sich die Person um, bleib stehen. Am Ende wartet eines von fünf Geheimnissen."
+   ]
+  },
+  {
+   "t": "Paare, Familien und Demos",
+   "p": [
+    "Durch die Stadt laufen Paare Hand in Hand, Familien mit Kindern und Kinderwagen, Leute mit Hund und Cliquen, die tanzen.",
+    "Ab und zu zieht eine Demo los, zum Beispiel die erfundenen „Pfotenfreunde e. V.“. Du kannst mitlaufen, unterschreiben oder spenden.",
+    "Kinder, Familien, Tiere und Demonstrierende sind immer geschützt."
+   ]
+  },
+  {
+   "t": "Straßenhunde und Katzen",
+   "p": [
+    "Streuner sind erst scheu. Mit Futter und Streicheln wächst ihr Vertrauen. Ab 30 laufen sie eine Weile mit, ab 60 kannst du sie adoptieren.",
+    "Rennen, Autos und Schüsse machen ihnen Angst."
+   ]
+  },
+  {
+   "t": "Gangs",
+   "p": [
+    "Die Kiezkönige und die Neonwölfe haben eigene Ecken. Sie vergeben Aufträge, verleihen eine Leibwache und nehmen Beleidigungen ernst."
+   ]
+  },
+  {
+   "t": "Flirten und Dates (ab 18)",
+   "p": [
+    "Sprich Erwachsene an und wähle „Flirten“. Triffst du ihren Humor, bekommst du die Nummer. Unter „Herzen“ im Handy verabredest du dich, ab Nähe 60 könnt ihr zusammenkommen."
+   ]
+  },
+  {
+   "t": "Waffen (Action-Modus, ab 18)",
+   "list": [
+    "Neu: Baseballschläger, Neon-Katana, Taser, Revolver, Sturmgewehr, Präzisionsgewehr, Granaten, Raketenwerfer und die Bass-Bazooka.",
+    "Auswahl: Waffennamen antippen, Wechselknopf halten oder V drücken.",
+    "Zeitlupe: Knopf „Zeitlupe“ oder B."
+   ]
+  },
+  {
+   "t": "Spätis",
+   "p": [
+    "Sechs Spätis (S auf der Karte) verkaufen Essen, Masken, Wechselkleidung, Dietriche und Rubbellose. Im Action-Modus kann man sie auch ausrauben, danach gibt es bis zum nächsten Tag Hausverbot."
+   ]
+  },
+  {
+   "t": "Steckbrief der Polizei",
+   "p": [
+    "Unter den Sternen siehst du, was die Polizei über dich weiß: Kleidung, Auto, Kamerabild. Außer Sicht umziehen oder das Auto wechseln verkürzt die Suche. Steht jemand von der Polizei nah bei dir, kannst du auch aufgeben."
+   ]
+  },
+  {
+   "t": "Einsatzfahrzeuge",
+   "p": [
+    "An der Straße bei Klinik und Polizeiwache stehen Rettungswagen, Feuerwehr und Streife. Einsteigen und im Befehlsmenü den Einsatz starten. Jede Stufe zahlt mehr."
+   ]
+  },
+  {
+   "t": "Großer Coup, Börse und Können",
+   "p": [
+    "Drei neue Handy-Apps: „Großer Coup“ plant den Überfall auf den Tresorwagen vom Kanal Grau. An der „Börse“ handelst du mit Spielgeld, und die Kurse reagieren auf die Stadt. „Können“ zeigt, was du durch Üben verbessert hast."
+   ]
+  },
+  {
+   "t": "Ego-Sicht",
+   "p": [
+    "Im Befehlsmenü oder mit O wechselst du in die Sicht aus den eigenen Augen, auch im Auto."
+   ]
   }
  ],
  "ratgeber": [
@@ -876,6 +964,22 @@
     "Statur „muskulös“ sieht man am Strand und im Studio am besten.",
     "Figuren mit Kopftuch, Thawb oder Uniform bleiben auch am Wasser angezogen."
    ]
+  },
+  {
+   "t": "Ausbruch ohne Alarm",
+   "list": [
+    "In Uniform sehen dich Wachen erst aus gut drei Metern. Geh nicht direkt an ihnen vorbei.",
+    "Der Balken mit dem Auge zeigt, wie misstrauisch sie sind.",
+    "Das Kontrollpult steht ganz hinten am Ostende des Trakts, Zelle 13 in der Mitte der Südseite."
+   ]
+  },
+  {
+   "t": "Schnell zu Funken",
+   "list": [
+    "Schrott-Schorsch (€ auf der Karte) sucht jeden Tag einen anderen Autotyp und zahlt dafür fast das Doppelte.",
+    "Aktien vom Kanal Grau fallen nach dem Coup stark. Vorher verkaufen, danach kaufen.",
+    "Mit Begleitung an der Seite füllt sich die Kasse beim Späti-Überfall schneller."
+   ]
   }
  ],
  "loesung": [
@@ -1026,6 +1130,25 @@
     "Unverwechselbar: eine eigene Figur gestalten.",
     "Sonnenanbeter: den Sunset Drive besuchen."
    ]
+  },
+  {
+   "t": "Die fünf Geheimnisse beim Verfolgen",
+   "list": [
+    "Ein Versteck mit Funken.",
+    "Ein Treffen mit einem Boten vom Kanal Grau.",
+    "Ein Heiratsantrag.",
+    "Futter für Straßenkatzen.",
+    "Eine heimliche Tanzprobe."
+   ]
+  },
+  {
+   "t": "Der große Coup",
+   "list": [
+    "Drei Fotos am Skyport in Neo City machen.",
+    "Sprengladung kaufen, Crew wählen, Fluchtwagen an der Markierung abstellen.",
+    "Hecktüren sprengen, vier Säcke einpacken, Polizei abhängen, zu Schrott-Schorsch.",
+    "Big Benno öffnet die Türen in halber Zeit, mit Volt gibt es einen Stern weniger."
+   ]
   }
  ],
  "faq": [
@@ -1112,6 +1235,18 @@
   {
    "q": "Sind die Tänze die Originale?",
    "a": "Die Schritte sind nach den bekannten Tänzen selbst animiert. Die Originalmusik ist aus rechtlichen Gründen nicht dabei."
+  },
+  {
+   "q": "Kann ich die neuen Inhalte auch friedlich spielen?",
+   "a": "Ja. Ohne Action-Modus holst du deinen Lieblingsmenschen leise oder mit Kaution aus der JVA. Demos, Tiere, Einsätze, Begegnungen, Börse und heimliches Folgen gehen auch friedlich. Waffen, Überfälle und der Coup brauchen den Action-Modus ab 18."
+  },
+  {
+   "q": "Können Kinder oder Tiere im Spiel verletzt werden?",
+   "a": "Nein. Kinder, Familien, Tiere, Demonstrierende und Figuren nach echten Menschen sind immer geschützt."
+  },
+  {
+   "q": "Geht es an der Börse um echtes Geld?",
+   "a": "Nein. Es gibt nur Funken, also Spielgeld."
   }
  ]
 }

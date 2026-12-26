@@ -19,7 +19,9 @@
     ['pc_r13', 'f', 'Elif', 'Blazer, Jeans', 0], ['pc_r14', 'f', 'Amira', 'Kopftuch, Kaftan', 0], ['pc_r15', 'f', 'Kasia', 'Rosa Bluse, Jeans', 0], ['pc_r16', 'f', 'Naomi', 'Partykleid', 0], ['pc_r17', 'f', 'Sofia', 'Shirt, Jeans', 0], ['pc_r18', 'f', 'Olga', 'Lederjacke, Stiefel', 0], ['pc_r19', 'f', 'Grace', 'Hosenanzug', 0], ['pc_r20', 'f', 'Jo', 'Tanktop, Cargohose', 0],
     ['pc_r21', 'm', 'Emre', 'Sakko, Jeans', 0], ['pc_r22', 'm', 'Dmitri', 'Brauner Hoodie', 0], ['pc_r23', 'm', 'Samuel', 'Jeansjacke', 0], ['pc_r24', 'm', 'Khalid', 'Thawb, Kufija', 0], ['pc_r25', 'm', 'Yusuf', 'Kurta, Kappe', 0], ['pc_r26', 'm', 'Can', 'Weißes Hemd', 0], ['pc_r27', 'm', 'Diego', 'Fußballtrikot', 10], ['pc_r28', 'm', 'Piotr', 'Olives Hemd', 0], ['pc_r29', 'm', 'Alex', 'Sportdress', 10], ['pc_r30', 'm', 'Dr. Arslan', 'Arztkittel', 20], ['pc_r31', 'm', 'Kapitän', 'Pilotenuniform', 30], ['pc_r32', 'f', 'Kapitänin', 'Pilotenuniform', 30],
     ['pc_o03', 'm', 'Hiro', 'Jacke, Shirt', 0], ['pc_o14', 'f', 'Mei', 'Bluse, weiße Hose', 0], ['pc_o06', 'm', 'Jin', 'Pulli, rot', 0], ['pc_o07', 'f', 'Yuna', 'Bluse, dunkler Rock', 0],
-    ['pc_marco', 'm', 'Marco', 'Team-Polo (nur Team)', -1], ['pc_andrew', 'm', 'Andrew', 'Team-Polo (nur Team)', -1], ['pc_andy', 'm', 'Andy', 'Weißes Hemd (nur Team)', -1], ['pc_teresa', 'f', 'Teresa', 'Blumenbluse (nur Team)', -1]
+    ['pc_marco', 'm', 'Marco', 'Team-Polo (nur Team)', -1], ['pc_andrew', 'm', 'Andrew', 'Team-Polo (nur Team)', -1], ['pc_andy', 'm', 'Andy', 'Weißes Hemd (nur Team)', -1], ['pc_teresa', 'f', 'Teresa', 'Blumenbluse (nur Team)', -1],
+    // Kinder in der Stadt (Microsoft Rocketbox, MIT): nur Bewohner, nicht wählbar und immer geschützt
+    ['pc_k01', 'f', 'Mila', 'Kind', -2], ['pc_k02', 'f', 'Zoe', 'Kind', -2], ['pc_k03', 'm', 'Emil', 'Kind', -2], ['pc_k04', 'm', 'Noel', 'Kind', -2]
   ];
   /** Kennung → Datei: die ersten 13 behalten ihre Kennung (Story, Spielstände), sehen aber vielfältiger aus */
   const FILE = { pc_c02: 'pc_r00', pc_c01: 'pc_r01', pc_c05: 'pc_r02', pc_c03: 'pc_r03', pc_c07: 'pc_r04', pc_c06: 'pc_r05', pc_c09: 'pc_r06', pc_c04: 'pc_r07', pc_c13: 'pc_r08', pc_c08: 'pc_r09', pc_c14: 'pc_r10', pc_c10: 'pc_r11', pc_c11: 'pc_r12', pc_o03: 'pc_c03', pc_o14: 'pc_c14', pc_o06: 'pc_c06', pc_o07: 'pc_c07' };
@@ -63,6 +65,8 @@
     });
     return { scene: c, bones };
   }
+  /** Kinder nutzen dieselben Bewegungen, nur sitzt die Hüfte tiefer */
+  const kl = {}; function klein(c, k) { if (kl[k]) return kl[k]; const d = c.clone(); for (const t of d.tracks) if (/^Bip01\.position$/.test(t.name)) t.values = t.values.map(v => v * .77); return (kl[k] = d); }
   const info = {};
   /** Ruhepose vermessen: Höhe (über die Kopf- und Fußknochen) für den Maßstab */
   function measure(file, scene) {
@@ -155,7 +159,7 @@
     // Kopfknochen liegt ~0.1 m unter dem Scheitel, Fußknochen ~0.08 m über dem Boden
     const want = (opt.height || (M[1] === 'f' ? 1.66 : 1.78)) * (opt.size || L.size || 1), s = (want - 0.17) / I.h;
     // Füße genau auf den Boden: tiefsten Hautpunkt in der Stehpose einmal je Modell messen (statt Knochen-Schätzung)
-    if (I.foot == null) { const c0 = await clip(M[1], 'idle'); I.foot = footLevel(rig.scene, c0); }
+    if (I.foot == null) { let c0 = await clip(M[1], 'idle'); if (c0 && /^pc_k/.test(M[0])) c0 = klein(c0, M[1] + 'idle'); I.foot = footLevel(rig.scene, c0); }
     // anderes Gesicht: Kopf des zweiten Modells an dieses Skelett binden
     let headO = null, swap = false, hairO = [], halsO = null; const bodyO = []; rig.scene.traverse(o => { if (o.isSkinnedMesh) { if (isHead(o.material)) headO = o; else if (isHair(o.material)) hairO.push(o); else bodyO.push(o); } });
     if (gf !== gl && headO) { let src = null; gf.scene.traverse(o => { if (o.isSkinnedMesh && isHead(o.material)) src = o; }); if (src && src.skeleton.bones.every(b => rig.bones[b.name])) { const c = src.clone(); c.material = src.material; c.position.copy(headO.position); c.quaternion.copy(headO.quaternion); c.scale.copy(headO.scale); c.bind(new T.Skeleton(src.skeleton.bones.map(b => rig.bones[b.name]), src.skeleton.boneInverses.map(m => m.clone())), src.bindMatrix.clone()); sicht(c); c.castShadow = headO.castShadow; c.receiveShadow = true; headO.parent.add(c); halsO = headO; const hj0 = gelenk(halsO), hj1 = gelenk(c); regions(halsO); regions(c); halsO.userData.hals = 1; halsO.geometry = halsTeil(halsO.geometry, hj0); c.geometry = kopfTeil(c.geometry, hj1, FM[1] === 'f'); if (!d.skin) d.haut = RW.Sport.haut(src, /Head|Neck|Nose|Cheek/, .55); headO = c; swap = true; for (const h of hairO) h.parent.remove(h); hairO = []; const hs = []; gf.scene.traverse(o => { if (o.isSkinnedMesh && isHair(o.material)) hs.push(o); }); for (const h of hs) { const k = h.clone(); k.material = h.material; k.bind(c.skeleton, h.bindMatrix.clone()); sicht(k); k.castShadow = c.castShadow; k.receiveShadow = true; c.parent.add(k); hairO.push(k); } } }
@@ -163,10 +167,10 @@
     const inner = new T.Group(); inner.add(rig.scene); inner.scale.setScalar(s); inner.position.y = -(I.foot * s);
     const wrap = new T.Group(); wrap.add(inner);
     if (L.hat && L.hat.type && dec(id)) { wrap.updateMatrixWorld(true); try { hat(null, rig, L.hat, headO, s); } catch (e) { /* ohne Hut */ } }
-    const mixer = new T.AnimationMixer(rig.scene), acts = {};
+    const mixer = new T.AnimationMixer(rig.scene), acts = {}, kind = /^pc_k/.test(M[0]);
     const fig = { root: wrap, mixer, bones: { Head: rig.bones.Bip01_Head, head: rig.bones.Bip01_Head }, model: M[0], g: M[1], people: true, cur: null, curName: null, want: null };
     const start = async (name, o) => {
-      const key = CLIP[name] || name, c = await clip(M[1], key); if (!c || fig.disposed) return;
+      const key = CLIP[name] || name; let c = await clip(M[1], key); if (kind && c) c = klein(c, M[1] + key); if (!c || fig.disposed) return;
       if (fig.want !== name) return;   // inzwischen etwas anderes gewünscht
       const a = acts[key] || (acts[key] = mixer.clipAction(c)); const fade = o.fade == null ? 0.25 : o.fade;
       a.timeScale = o.speed || 1;

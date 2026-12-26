@@ -41,7 +41,7 @@
     if (!id) G.panelBack = null; else if (id !== G.panel) G.panelBack = G.panel === 'pMenu' ? 'pMenu' : null;   // aus dem Menü geöffnet → Zurück führt ins Menü
     if (G.panel === 'pWeb' && id !== 'pWeb') { const wf = $('webFrame'); if (wf) wf.src = 'about:blank'; }
     document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== id; });
-    G.panel = id || null; document.documentElement.classList.toggle('panel-open', !!id);
+    G.panel = id || null; document.documentElement.classList.toggle('panel-open', !!id); if (id && !$('toast').hidden) { clearTimeout(toast.t); $('toast').hidden = true; }   // alter Hinweis liegt sonst über dem Fenster
     if (id === 'pMenu') { $('mProfName').textContent = S.name || 'Gast'; $('mProfIc').textContent = ((S.name || 'G').trim()[0] || 'G').toUpperCase(); $('mSparks').textContent = S.sparks + ' Funken'; $('mProfSub').textContent = (G.zone ? G.zone.name : G.area ? areaName(G.area) : '') + (S.nameTk ? ' · 🔒' : ''); }
     if (id) { const f = $(id).querySelector('[autofocus], .primary, button:not([disabled])'); if (f && !touch) setTimeout(() => f.focus(), 30); }
     else $('scene').focus({ preventScroll: true });
@@ -145,7 +145,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r, y) => collide(a, p, r, y), travel: d => travel(d), today, chatSay: t => sendText(t), openMap: () => openMap(), setRadio: x => setRadio(x), rebuild: () => rebuildPlayer(), showTalk: () => showTalk() };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
+    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -458,13 +458,13 @@
     const p = G.player.pos; let best = null, bd = 1e9;
     if (RW.Action.frozen) return null;
     if (G.drive) return G.drive.air ? null : { kind: 'exitcar', label: '🚶 Aussteigen' };
-    { const m = RW.Story.near(p) || (G.up || G.glide ? null : RW.Reise.near(p) || RW.Podcast.near(p) || RW.Faden.near(p) || RW.Welt.near(p)); if (m) return m; }
+    { const m = RW.Story.near(p) || (G.up || G.glide ? null : RW.Reise.near(p) || RW.Podcast.near(p) || RW.Faden.near(p) || RW.Welt.near(p) || RW.Unter.near(p) || RW.Leben.near(p)); if (m) return m; }
     if (G.build || G.glide) return null;
     if (G.up) { for (const it of G.area.inter) { const d = Math.hypot(it.x - p.x, it.z - p.z); if (it.up && d < it.r && d < bd) { bd = d; best = it; } } const lf = RW.Life.near(p, bd); return lf ? lf.best : best; }   // auf dem Dach der Skybar
     for (const car of G.area.cars || []) { if (car.pos.y > 1.5 || car.gone > 0 || car.burn > 0) continue; const d = Math.hypot(car.pos.x - p.x, car.pos.z - p.z); if (d < 3 && d < bd) { bd = d; best = { kind: 'car', car, label: car.fly ? '🛸 ' + car.spec.name + ' fliegen' : '🚗 Einsteigen und losfahren' }; } }
     { const tr = RW.Action.nearTraffic(p); if (tr && tr.d < bd) { bd = tr.d; best = { kind: 'jack', c: tr.c, label: '🚨 Auto kapern' }; } }
     for (const it of G.area.inter) { if (it.up) continue; const d = Math.hypot(it.x - p.x, it.z - p.z); if (d < it.r && d < bd) { bd = d; best = it; } }
-    for (const n of G.area.npcs) { if (n.down || n.off || n.flee > 0 || ['cop', 'gang', 'target', 'vega', 'bot', 'faden', 'podfan'].includes(n.kind)) continue; if (n.kind === 'dancer' && G.area.id.startsWith('club:') && false) continue; const d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z); if (d < 1.9 && d < bd) { bd = d; best = { kind: 'npc', npc: n, label: 'Mit ' + n.name + ' reden' }; } }
+    for (const n of G.area.npcs) { if (n.down || n.off || n.flee > 0 || ['cop', 'gang', 'target', 'vega', 'bot', 'faden', 'podfan', 'leute'].includes(n.kind) || n.fight > 0 || n.ergib > 0) continue; if (n.kind === 'dancer' && G.area.id.startsWith('club:') && false) continue; const d = Math.hypot(n.pos.x - p.x, n.pos.z - p.z); if (d < 1.9 && d < bd) { bd = d; best = { kind: 'npc', npc: n, label: 'Mit ' + n.name + ' reden' }; } }
     for (const r of ON.list()) { if (!r.fig || ON.muted.has(r.id)) continue; const d = Math.hypot(r.pos.x - p.x, r.pos.z - p.z); if (d < 2.2 && d < bd) { bd = d; best = { kind: 'player', r, label: 'Mit ' + r.name + ' …' }; } }
     const lf = RW.Life.near(p, bd); if (lf) best = lf.best;
     return best || RW.Disco.near();
@@ -478,7 +478,7 @@
     return [
       { icon: '✋', label: n ? n.label : 'Aktion', dis: !n, run: act, act: true },
       { icon: '📱', label: 'Handy', run: () => RW.Handy.open() }, ...RW.Welt.cmds(), ...RW.Podcast.cmds(), { icon: '🧸', label: 'Spielzeugkiste', run: () => RW.Welt.box() },
-      ...RW.Action.cmds(), ...RW.Story.cmds(),
+      ...RW.Action.cmds(), ...RW.Leben.cmds(), ...RW.Knast.cmds(), ...RW.Unter.cmds(), ...RW.Story.cmds(),
       ...RW.Snacks.cmds(),
       { icon: '💃', label: 'Tanzen', run: () => RW.Disco.toggle() },
       { icon: '💃', label: 'Emotes', run: () => { G.sub = 'emote'; G.cmdSel = 0; renderCmd(); } },
@@ -521,7 +521,7 @@
     if (it.kind === 'exitcar') return carOut();
     if (it.kind === 'door') { G.lastDoor = it; return enter(it.to === 'club' ? 'club:' + it.station : it.to); }
     if (it.kind === 'exit') return enter('city', G.area.visit ? null : exitSpot(G.area));
-    if (RW.Podcast.act(it) || RW.Faden.act(it) || RW.Welt.act(it) || RW.Pride.act(it)) return;
+    if (RW.Podcast.act(it) || RW.Faden.act(it) || RW.Welt.act(it) || RW.Leben.act(it) || RW.Knast.act(it) || RW.Unter.act(it) || RW.Pride.act(it)) return;
     if (it.kind === 'npc') return talk(it.npc);
     if (it.kind === 'talk') { const dj = G.area.npcs.find(n => n.kind === 'dj'); if (dj) return talk(dj); }
     if (it.kind === 'radio') return openRadio();
@@ -641,7 +641,7 @@
       const dx = rx * mx - fx * mz, dz = rz * mx - fz * mz, want = Math.atan2(dx, dz);
       let d = want - car.ry; d = Math.atan2(Math.sin(d), Math.cos(d));
       if (Math.abs(d) > 2.4 && car.v < 3) target = -5 * mag;   // rückwärts, wenn der Stick nach hinten zeigt
-      else { target = (boost ? 20 : 13) * mag * (1 - Math.min(0.6, Math.abs(d) / 3)); const steer = clamp(d, -1, 1) * 2.4 * Math.min(1, Math.abs(car.v) / 4); car.ry += steer * dt * Math.sign(car.v || 1); }
+      else { target = (boost ? 20 : 13) * RW.Unter.tempo() * mag * (1 - Math.min(0.6, Math.abs(d) / 3)); const steer = clamp(d, -1, 1) * 2.4 * Math.min(1, Math.abs(car.v) / 4); car.ry += steer * dt * Math.sign(car.v || 1); }
     }
     car.v += (target - car.v) * Math.min(1, dt * (Math.abs(target) > Math.abs(car.v) ? 1.6 : 2.6));
     const ox = car.pos.x, oz = car.pos.z;
@@ -1079,8 +1079,8 @@
     const P = (x, z) => [(x - mx0) * sx, (z - mz0) * sz]; g.drawImage(RW.Action.mapBase(), 0, 0);
     const doors = a.inter.filter(i => i.kind === 'door');
     for (const d of doors) { const [x, y] = P(d.x, d.z); g.fillStyle = d.color || '#fff'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
-    { g.textAlign = 'center'; g.textBaseline = 'middle'; const L = (x, z, t, s2) => { const [u, v] = P(x, z); g.font = '800 ' + (s2 || 25) + 'px Saira, sans-serif'; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = 'rgba(5,6,12,.85)'; g.strokeText(t, u, v); g.fillStyle = '#fff'; g.fillText(t, u, v); }; for (const [x, z, t] of [[-168, -178, 'NEO CITY'], [0, -112, 'STADTPARK'], [106, -112, 'MÄRCHENGARTEN'], [0, 0, 'INNENSTADT'], [-118, 0, 'FESTPLATZ'], [118, 0, 'STRAND'], [0, 104, 'FREIBAD'], [110, 96, 'SUNSET DRIVE'], [62, 168, 'SÜDSTADT'], [-122, 124, 'REGENBOGENVIERTEL'], [-128, 200, 'KIEZ-MEILE'], [-300, 184, 'FLUGHAFEN'], [60, 246, 'HAUPTBAHNHOF'], [314, 216, 'ISLA FREQUENZA'], [320, -160, 'INSELN DER FARBEN']]) L(x, z, t); for (const i of RW.Inseln.isles) if (i.d) L(i.x, i.z, i.d.name, 15); const m = (RW.Koop.busy && RW.Koop.marker()) || RW.Podcast.marker() || RW.Story.marker() || RW.Pride.marker() || RW.Faden.marker(); for (const [x, z, c] of RW.Welt.spots()) { const [u, v] = P(x, z); g.fillStyle = c; g.beginPath(); g.arc(u, v, 6, 0, 7); g.fill(); } if (m) { const [u, v] = P(m.x, m.z); g.fillStyle = '#ff3d8b'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.arc(u, v, 14, 0, 7); g.fill(); g.stroke(); } }
-    { const [bx, by] = P(40.6, -18); g.fillStyle = '#ffd45a'; g.fillRect(bx - 5, by - 5, 10, 10); }
+    { g.textAlign = 'center'; g.textBaseline = 'middle'; const L = (x, z, t, s2) => { const [u, v] = P(x, z); g.font = '800 ' + (s2 || 25) + 'px Saira, sans-serif'; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = 'rgba(5,6,12,.85)'; g.strokeText(t, u, v); g.fillStyle = '#fff'; g.fillText(t, u, v); }; for (const [x, z, t] of [[-168, -178, 'NEO CITY'], [-205, -9, 'JVA STILLWASSER', 18], [0, -112, 'STADTPARK'], [106, -112, 'MÄRCHENGARTEN'], [0, 0, 'INNENSTADT'], [-118, 0, 'FESTPLATZ'], [118, 0, 'STRAND'], [0, 104, 'FREIBAD'], [110, 96, 'SUNSET DRIVE'], [62, 168, 'SÜDSTADT'], [-122, 124, 'REGENBOGENVIERTEL'], [-128, 200, 'KIEZ-MEILE'], [-300, 184, 'FLUGHAFEN'], [60, 246, 'HAUPTBAHNHOF'], [314, 216, 'ISLA FREQUENZA'], [320, -160, 'INSELN DER FARBEN']]) L(x, z, t); for (const i of RW.Inseln.isles) if (i.d) L(i.x, i.z, i.d.name, 15); const m = (RW.Koop.busy && RW.Koop.marker()) || RW.Podcast.marker() || RW.Story.marker() || RW.Pride.marker() || RW.Faden.marker(); for (const [x, z, c] of RW.Welt.spots()) { const [u, v] = P(x, z); g.fillStyle = c; g.beginPath(); g.arc(u, v, 6, 0, 7); g.fill(); } if (m) { const [u, v] = P(m.x, m.z); g.fillStyle = '#ff3d8b'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.arc(u, v, 14, 0, 7); g.fill(); g.stroke(); } }
+    { const [bx, by] = P(40.6, -9.5); g.fillStyle = '#ffd45a'; g.fillRect(bx - 5, by - 5, 10, 10); }
     const [tx, ty] = P(0, -16); g.fillStyle = '#ff2222'; g.beginPath(); g.arc(tx, ty, 6, 0, 7); g.fill();
     if (G.area && G.area.id === 'city') { const [mx, my] = P(G.player.pos.x, G.player.pos.z); g.fillStyle = '#fff'; g.strokeStyle = '#ff3d8b'; g.lineWidth = 3; g.beginPath(); g.arc(mx, my, 12, 0, 7); g.fill(); g.stroke(); }
     const dests = [{ n: '✈️ Flughafen – Abflug zur Isla Frequenza', x: -300, z: 213, ry: Math.PI }, { n: '🚉 Hauptbahnhof', x: 60, z: 198, ry: 0 }, { n: '🏙️ Südstadt – Rathaus & Markt', x: 34, z: 183, ry: Math.PI }, { n: '🌴 Sunset Drive – Strandboulevard', x: 147, z: 128, ry: Math.PI }, { n: '⛲ Platz & Brunnen', x: 0, z: 20, ry: Math.PI }, { n: '📡 Funkturm', x: 0, z: -9, ry: Math.PI }].concat(
@@ -1182,6 +1182,7 @@
         if (m === dl) p.x = c.x0 - r; else if (m === dr) p.x = c.x1 + r; else if (m === du) p.z = c.z0 - r; else p.z = c.z1 + r;
       }
     }
+    if (a.id === 'city') RW.Koll.push(p, r, y);
   }
   function updatePlayer(dt) {
     const p = G.player, a = G.area;
@@ -1370,12 +1371,12 @@
   let last = performance.now(), dayT = 0, zoneT = 0;
   function loop() {
     requestAnimationFrame(loop);
-    const now = performance.now(), raw = Math.min(0.05, (now - last) / 1000), dt = G.dt = G.dt ? G.dt + (raw - G.dt) * (Math.abs(raw - G.dt) > 0.02 ? 0.5 : 0.25) : raw; last = now; G.t += dt;   // geglättet: einzelne Zeitsprünge lassen Figur und Kamera nicht mehr zucken
+    const now = performance.now(), raw = Math.min(0.05, (now - last) / 1000), dt = (G.dt = G.dt ? G.dt + (raw - G.dt) * (Math.abs(raw - G.dt) > 0.02 ? 0.5 : 0.25) : raw) * (G.slow || 1); last = now; G.t += dt;   // geglättet: einzelne Zeitsprünge lassen Figur und Kamera nicht mehr zucken
     if (!G.area || !G.player) return;
     if (RW.Figur.on && RW.Figur.frame(dt)) return;   // Figur gestalten
     if (RW.Minis.cur && RW.Minis.frame(dt)) return;   // Minispiel auf der Bühne
     readPad(dt); RW.Reise.tick(dt); RW.Reise.pre(); RW.Stadt.tick(dt); RW.Vice.tick(dt); RW.Sport.tick(dt); RW.Disco.tick(dt); RW.UI.tick(dt); RW.Talk.tick(dt);
-    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
+    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); RW.Leben.tick(dt); RW.Knast.tick(dt); RW.Unter.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     RW.Action.tick(dt); RW.Story.tick(dt); RW.Szene.tick(dt); RW.Pride.tick(dt); RW.Podcast.tick(dt); RW.Koop.tick(dt); RW.Welt.tick(dt); RW.Faden.tick(dt); RW.Handy.tick(dt);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
@@ -1386,7 +1387,7 @@
       if (z !== G.zone) { G.zone = z; $('area').textContent = z ? (z.icon || '📍') + ' ' + z.name : areaName(a); setRadio(z && z.station ? z.station : areaStation(a)); if (z) toast((z.icon || '📍') + ' ' + z.name + (z.hint ? ' – ' + z.hint : ''), 2600); } }
     updateCamera(dt); if (G.area.sky && G.area.id === 'city') G.area.sky.position.set(E.camera.position.x, 0, E.camera.position.z); if (G.roll) E.camera.rotateZ(G.roll); if (G.shake) { E.camera.position.y += (Math.random() - .5) * G.shake; G.shake = 0; }
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    RW.Tempo.tick(dt); E.render(); RW.EscMuseum.post(); RW.Screen3D.post();
+    RW.Leben.nach(); RW.Unter.kamera(); RW.Tempo.tick(dt); E.render(); RW.EscMuseum.post(); RW.Screen3D.post();
   }
 
   // ---------------------------------------------------------------- Knöpfe verdrahten
