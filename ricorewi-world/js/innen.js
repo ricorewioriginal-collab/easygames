@@ -111,7 +111,7 @@
   }
   async function crew(H, on) {   // Leute im Haus: nur solange man in der Nähe ist
     if (!on) { for (const n of H.crew || []) { n.gone = true; n.fig.dispose(); const i = A.npcs.indexOf(n); if (i >= 0) A.npcs.splice(i, 1); } H.crew = null; return; }
-    if (H.crew) return; const me = H.crew = []; for (const f of H.figs.slice(0, [3, 5, 8][E.q])) { const fig = await RW.People.make(f.m, { anim: f.anim, size: f.size }); if (!fig) continue; if (H.crew !== me) { fig.dispose(); return; } const [x, z] = H.W(f.x, f.z), n = { fig, pos: new T.Vector3(x, 0, z), ry: H.ry + f.rot * DEG, kind: 'innen', name: f.name || 'Gast', lines: f.lines || ['Schön hier drin, oder?'], wait: 0 }; fig.root.position.set(x, f.y + .045, z); fig.root.rotation.y = n.ry; A.group.add(fig.root); A.npcs.push(n); me.push(n); if (f.anim === 'sit') { n.seatY = f.y; } }
+    if (H.crew) return; const me = H.crew = []; for (const f of H.figs.slice(0, [3, 5, 8][E.q])) { const gy = /^gym:/.test(f.m), fig = gy ? await E.kit.make({ people: f.m.slice(4), sport: 'gym', size: f.size }) : await RW.People.make(f.m, { anim: f.anim, size: f.size }); if (gy && fig) { fig.play(f.anim, { fade: 0 }); RW.Sport.hanteln(fig, f.anim); } if (!fig) continue; if (H.crew !== me) { fig.dispose(); return; } const [x, z] = H.W(f.x, f.z), n = { fig, pos: new T.Vector3(x, 0, z), ry: H.ry + f.rot * DEG, kind: 'innen', name: f.name || 'Gast', lines: f.lines || ['Schön hier drin, oder?'], wait: 0 }; fig.root.position.set(x, f.y + .045, z); fig.root.rotation.y = n.ry; A.group.add(fig.root); A.npcs.push(n); me.push(n); if (f.anim === 'sit') { n.seatY = f.y; } }
   }
   let acc = 0, cur = null, L3 = [];
   function tick(dt) {
@@ -137,5 +137,5 @@
     for (let i = 0; i < 2; i++) { const l = new T.PointLight('#ffd9a8', 0, 15, 1.4); l.userData.first = 1; l.position.set(-111, 3, 120); a.group.add(l); L3.push(l); }
   }
   function act(it) { if (it.kind !== 'innen') return false; it.fn(); return true; }
-  RW.Innen = { init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; if (!S.innen) S.innen = {}; }, shell, backs, start, tick, act, TALL, list, byId, build, show, count: () => ((S.innen || {}).n || []).length, inner: id => byId[id] && byId[id].poi, _: { lift, glide } };
+  RW.Innen = { get list() { return list; }, init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; if (!S.innen) S.innen = {}; }, shell, backs, start, tick, act, TALL, list, byId, build, show, count: () => ((S.innen || {}).n || []).length, inner: id => byId[id] && byId[id].poi, _: { lift, glide } };
 })(typeof window !== 'undefined' ? window : globalThis);

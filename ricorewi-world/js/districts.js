@@ -230,7 +230,7 @@
   async function people(a) {
     const N = RW.Data.NAMES;
     for (const [i, o] of a.parkNpcs.entries()) {
-      const f = await RW.People.make(o.m, { anim: o.anim }); if (!f) continue;
+      const f = await RW.Sport.leute(a, o.m, { anim: o.anim }, o.x, o.z); if (!f) continue;
       const pos = new T.Vector3(o.x, o.y || 0, o.z); f.root.position.copy(pos); f.root.rotation.y = o.ry || 0; if (o.lie) { f.root.rotation.x = -Math.PI / 2; f.root.position.y = 0.55; f.root.position.z -= 0.75; } a.group.add(f.root); f.mixer.update(Math.random() * 3);
       const n = { fig: f, pos, ry: o.ry || 0, kind: o.baller ? 'baller' : 'stand', anim: o.anim, name: o.name || N[(i * 7 + 5) % N.length], talk: i + 4, baller: o.baller, home: new T.Vector3(o.x, 0, o.z) };
       a.npcs.push(n);
@@ -287,7 +287,7 @@
   }
   // ---------------------------------------------------------------- Belebung: viele Menschen in Park, Strand und Festplatz
   async function crowd(a) {
-    const N = RW.Data.NAMES, PM = RW.People.MODELS.slice(0, RW.People.CITIZENS);
+    const N = RW.Data.NAMES, PM = RW.People.CITY.map(k => RW.People.MODELS[k]);
     const fN = N.filter((_, k) => k % 2 === 0), mN = N.filter((_, k) => k % 2 === 1);
     let seq = 0; const nameFor = m => { const g = RW.People.gender(m); const L = g === 'f' ? fN : mN; return L[(seq++ * 7 + 3) % L.length]; };
     const model = i => PM[(i * 5 + 3) % PM.length][0];
@@ -312,7 +312,7 @@
       const sea = a.fest.season, hold = sea === 'xmas' ? ['gluehwein', 'crepe', 'punsch', 'mandeln'] : ['zuckerwatte', 'bratwurst', 'drink', 'icecream'];
       [[-114, -3.6, Math.PI], [-105, -3.6, Math.PI], [-96, 7.6, 0], [-114, 7.6, 0], [-100, 0, 1.2], [-110, 3, -2]].forEach(([x, z, ry], i) => stand(model(i + 100), x, z, ry, i < 4 ? 'idle' : 'talk', { hold: hold[i % hold.length] })); }
     for (const [i, o] of list.entries()) {
-      const f = await RW.People.make(o.m, { anim: o.kind === 'walker' ? 'walk' : o.anim }); if (!f) continue;
+      const f = await RW.Sport.leute(a, o.m, { anim: o.kind === 'walker' ? 'walk' : o.anim }, o.x, o.z); if (!f) continue;
       const pos = new T.Vector3(o.x, o.y || 0, o.z); f.root.position.copy(pos); f.root.rotation.y = o.ry || 0; a.group.add(f.root); f.mixer.update(Math.random() * 3);
       a.npcs.push({ fig: f, pos, ry: o.ry || 0, kind: o.kind, anim: o.anim, name: nameFor(o.m), talk: i + 10, at: o.at, to: o.to, wait: 0, people: true, jog: !!o.jog, hold: o.hold || '', fan: RW.Data.STATIONS[(i * 5 + 1) % RW.Data.STATIONS.length].slug });
     }

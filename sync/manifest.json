@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "32c591ac38fc",
- "generated": "2026-12-26T11:03:58+00:00",
- "commit": "d34719c59fbfedf3a17eab7387c4e024b9f8f219",
+ "version": "58fb463ebe41",
+ "generated": "2026-12-26T17:41:46+01:00",
+ "commit": "3efa2b61fc0d5da1107a42d09ddc3634129ceb5f",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12188,8 +12188,8 @@
   },
   {
    "p": "games.js",
-   "s": 52611,
-   "h": "744107f1b5ed2e97d4044febad0c09f4a18f12703eb5c2c5bb5ecfe63f4a88c9"
+   "s": 52744,
+   "h": "ed73af8cb31cda9153e9a70366e5859fefc5c060838ddaf3021ada83781e75b5"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12583,8 +12583,8 @@
   },
   {
    "p": "guides/ricorewi-world.json",
-   "s": 70630,
-   "h": "c49d94c1e1f959ace3885820ba5fb4a15bfc2b22fe435fb819dadc77c32d5e92"
+   "s": 72168,
+   "h": "c79435f4942e80c0deb9f79dd0c8a4130e69a758f6a9e4feb18775ff3cf86b7c"
   },
   {
    "p": "guides/ricoville.json",
@@ -17392,29 +17392,49 @@
    "h": "bb54b03536a540d6ae76784cffb63967936dc4caa18917a339908ba5fa5b828c"
   },
   {
-   "p": "ricorewi-world/assets/people/pc_c01.glb",
-   "s": 381748,
-   "h": "20d7696ff003cea21c3b5ebb12a5f7a17a63fd30f7d369ac5a5fb2364adfb454"
+   "p": "ricorewi-world/assets/people/mh_f1.glb",
+   "s": 462692,
+   "h": "d763bcb02cd7582ab5ef4c1652af31273d49861b0f570b08b42ceb5409c42a44"
   },
   {
-   "p": "ricorewi-world/assets/people/pc_c02.glb",
-   "s": 350896,
-   "h": "cde960dcd9a7f19eec667fdee25fb4031e69e4c0128a35b680d002da217bb2cc"
+   "p": "ricorewi-world/assets/people/mh_f2.glb",
+   "s": 462620,
+   "h": "aa15c3b0c39e1397bb0795b75f2ad00c436d5c953256354b62aaf67f23854ff6"
+  },
+  {
+   "p": "ricorewi-world/assets/people/mh_f3.glb",
+   "s": 462700,
+   "h": "5f0b837f5aa3dbd9edfd8ede7503c4bbd78c12b9a7d63625f1a17194c6377fa6"
+  },
+  {
+   "p": "ricorewi-world/assets/people/mh_f4.glb",
+   "s": 462404,
+   "h": "bf26d19f8cbd2dc8d7bac11fdef0afe372ade54888c4c299f8f16210c0773ef7"
+  },
+  {
+   "p": "ricorewi-world/assets/people/mh_m1.glb",
+   "s": 465252,
+   "h": "6cbb2c2f2f961c7d8ef736cd8c3e76158d6e97d4f48309c90b7e654f96384ea6"
+  },
+  {
+   "p": "ricorewi-world/assets/people/mh_m2.glb",
+   "s": 465784,
+   "h": "39c887148f4a755e6faa4e823e850199138e90d393c1c7de056ecaad264e451d"
+  },
+  {
+   "p": "ricorewi-world/assets/people/mh_m3.glb",
+   "s": 465620,
+   "h": "5d9622569ec4295b49dcd16036db6cf3e3976781a08e31f2dd9950858c6cff83"
+  },
+  {
+   "p": "ricorewi-world/assets/people/mh_m4.glb",
+   "s": 464968,
+   "h": "593d3a58b7563d315fda57714f8254ae66362c370b210a45268f63955cdb7856"
   },
   {
    "p": "ricorewi-world/assets/people/pc_c03.glb",
    "s": 312012,
    "h": "384e7f3a5d92f4edf7bfe4fa32f55f90adaa680d9089763c52616a6dc0f58c86"
-  },
-  {
-   "p": "ricorewi-world/assets/people/pc_c04.glb",
-   "s": 350176,
-   "h": "9ffad810df0aa9c192ad094bad58a28ba75ce2c36b50b595a2e202c748ccb2c9"
-  },
-  {
-   "p": "ricorewi-world/assets/people/pc_c05.glb",
-   "s": 394400,
-   "h": "a343b370fa08594e1dd4e4ccc6d46ac7b10591c96ac48130ade0795130f9a53a"
   },
   {
    "p": "ricorewi-world/assets/people/pc_c06.glb",
@@ -17427,34 +17447,9 @@
    "h": "d5980bbc9777a06cd29431f65e26a5a3189d3451f153063892ca027e051ece24"
   },
   {
-   "p": "ricorewi-world/assets/people/pc_c08.glb",
-   "s": 368264,
-   "h": "23770aaddcf1d187cd312bed7c5eab706b536063c23e0bec8e2228bfa0c236c7"
-  },
-  {
-   "p": "ricorewi-world/assets/people/pc_c09.glb",
-   "s": 317212,
-   "h": "0d535cd3a847b866aca589a2a633bdd7107db556faa21d165cecb33bf82943eb"
-  },
-  {
-   "p": "ricorewi-world/assets/people/pc_c10.glb",
-   "s": 337452,
-   "h": "d08c4323e1c38034d494b0b54af98a43ddd6f21bb103856bccd49325ea9d56ae"
-  },
-  {
-   "p": "ricorewi-world/assets/people/pc_c11.glb",
-   "s": 358036,
-   "h": "ca7dbd8010c216131e3799f0c1b481ba3baf96e010859010ea3d782695b71549"
-  },
-  {
    "p": "ricorewi-world/assets/people/pc_c12.glb",
    "s": 391676,
    "h": "3d1fb6c117d33076e007e78e4a792d00df8a995a1529b00b477632499119502c"
-  },
-  {
-   "p": "ricorewi-world/assets/people/pc_c13.glb",
-   "s": 347784,
-   "h": "64134927feff2572279cb7081fa89a20ecfa177723351bc999f5adcd9ffded39"
   },
   {
    "p": "ricorewi-world/assets/people/pc_c14.glb",
@@ -17490,6 +17485,171 @@
    "p": "ricorewi-world/assets/people/pc_police_m.glb",
    "s": 814320,
    "h": "2860e29f387efe7b0b1f97a8e8044ec12c5d75fc6eb191d2611b9a2aec9761e8"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r00.glb",
+   "s": 591692,
+   "h": "aa4533159ab0c9e75264630a58357a5805f53bac30468c7d6de82286558744e1"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r01.glb",
+   "s": 495940,
+   "h": "aa470746cf4ef473b0a8da3b5f0301f8c194d857cd0aeffea125be75306215ad"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r02.glb",
+   "s": 622868,
+   "h": "56417a5defb027dd6ff2ad494740360fd59392f9375c99622f5d7150d3bb07ee"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r03.glb",
+   "s": 443232,
+   "h": "c9726590e8efa70c36083d53e449bf939550efe5be71b978c2814abe99b0f932"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r04.glb",
+   "s": 672280,
+   "h": "0b5cb631584ebeeabe9b3a4204ad353e77a360e1ad6546490a010496b80afd1f"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r05.glb",
+   "s": 580256,
+   "h": "808ec2570dba676a3b8fb93f03de3e3b07690ccc55150c01f2e43e2f369023aa"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r06.glb",
+   "s": 743700,
+   "h": "93aba081097e922a785a86ef2e5ff64f7919d1972b162adddbe0ff63900207f5"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r07.glb",
+   "s": 426280,
+   "h": "da043043521d354060a44651898b0d4365842f4829b8c84b1190f7367853cc4b"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r08.glb",
+   "s": 654436,
+   "h": "ae79c9fb71583217423ff4df97b0dc7fccc76eaaa34b680bff3c14a58340d324"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r09.glb",
+   "s": 619832,
+   "h": "2a4584ab14de9d9f5d76f7412f6c28ae02c4d561f1ee70508b0f94a45f2082b8"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r10.glb",
+   "s": 607964,
+   "h": "1d00fe9228b763a0a48872572cc070cb93a93f433db2dd15b7c2107a11cd05b3"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r11.glb",
+   "s": 523532,
+   "h": "3308f5f0833efc081359e44be9598226ca4d9d9368e19c619d07f7b9bde33278"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r12.glb",
+   "s": 459824,
+   "h": "75d8bcf3a281422192683f3226fae3640678a0623c6a740b4bf0c390c0b0b896"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r13.glb",
+   "s": 645592,
+   "h": "3cb9ec3e23aebb3be8cd65e21a54bab2d5d97354fdd15b8a8e163b4e5f106ffd"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r14.glb",
+   "s": 511200,
+   "h": "9da71c4d529e9cfee1e947d1d64d9f8758a9b62b125353418035c95f27c9ae7f"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r15.glb",
+   "s": 610224,
+   "h": "f273f0d83d7ff4c2f6cf57d26fe46fa4c726d0faadfa0e3e0c6b9b1c4ea32fca"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r16.glb",
+   "s": 787748,
+   "h": "ee75974b19ae892142cfe5f36d79d6eb876bb2dfd0209570f003a53aa6d92a10"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r17.glb",
+   "s": 591296,
+   "h": "e6402da9865755e9bb39ecab8edf8f0e0f5dc84396deaa202f5b1a0705286afe"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r18.glb",
+   "s": 592644,
+   "h": "09fba531e26fd468db37a9e68ec062835ea726b373301f88978755ea49b19c04"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r19.glb",
+   "s": 591024,
+   "h": "c14486e225a2cb95d8a57c98a282a2cd11004a91cd3f55414f52fff04569acf9"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r20.glb",
+   "s": 553992,
+   "h": "b454a87878732386c3c8c9348d4a1fe260951223c9854a3bb6e21c040968a306"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r21.glb",
+   "s": 497796,
+   "h": "cda0149b4e36add31d132f89047a34b29bcbba0e50e0feccaa0543a4667de9f8"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r22.glb",
+   "s": 425504,
+   "h": "5ab3f832838f86b1a4be6381b827294b4a824a01615ba6217dc418e942da5431"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r23.glb",
+   "s": 482812,
+   "h": "0eb3f3bd0190c9cb2b9836bbe15f3ffeefe6b6ece09342b8c4bca5e06a3a66d0"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r24.glb",
+   "s": 427024,
+   "h": "60679b884e96f5720e218aee4dfbb702c5ce56fbbe309cebc3f419ef99dac550"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r25.glb",
+   "s": 447476,
+   "h": "eef5d89c9a880a71c022a704eaecc293090c9f3358405ca97dc938863f8fe815"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r26.glb",
+   "s": 393616,
+   "h": "238bbc1a43073436bee6ce8b35ba08d49fb1be5866ea4403639cdb76b23e2e27"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r27.glb",
+   "s": 621488,
+   "h": "655a5d873d345613a6193aa18d59ce65f1553510f0a0bf7c6128f9f33fabfecc"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r28.glb",
+   "s": 416492,
+   "h": "c669b070a4d5e6d17ccda7ce2de6d16661522bdb1cbae0cff5f2066e53862200"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r29.glb",
+   "s": 443068,
+   "h": "369958ee95aeba160e310e74609de924c8217f9c47c004481bf356dc1757563c"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r30.glb",
+   "s": 532180,
+   "h": "b74037e46f0fb0c81a33361b6649d9efcebb8aa92b5c1be776b90f10b90d304e"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r31.glb",
+   "s": 474620,
+   "h": "023555cce36229adadf97e6030adf7007f4cf4c19a102032b8696a1cd11c2eb8"
+  },
+  {
+   "p": "ricorewi-world/assets/people/pc_r32.glb",
+   "s": 491516,
+   "h": "6a21228bb2284de66c195ce29752ff6885be9031ebd9530241f544e7aef16d7f"
   },
   {
    "p": "ricorewi-world/assets/people/pc_rico.glb",
@@ -19128,8 +19288,8 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 41373,
-   "h": "cda13642d54c76bc9f834e458d241321582a0c1b455cafa74521657d0146e45e"
+   "s": 41523,
+   "h": "4071b6451bd3d48bd83b6b88b3c8b64002312b89bc234173dbb84f5fcafa6f99"
   },
   {
    "p": "ricorewi-world/js/action.js",
@@ -19148,8 +19308,8 @@
   },
   {
    "p": "ricorewi-world/js/buehne.js",
-   "s": 70251,
-   "h": "e3e4c1d88c02bf3e37be2cf385449a8815805cc16194119a678309b7e36c61a6"
+   "s": 70429,
+   "h": "3679d840a68b15ce99ab6cfd78eadaddd59ba3f39472877106b3ac64629226d7"
   },
   {
    "p": "ricorewi-world/js/build.js",
@@ -19158,8 +19318,8 @@
   },
   {
    "p": "ricorewi-world/js/community.js",
-   "s": 25986,
-   "h": "cc1c73ffcd826811e23d935b6b6f48bc0d52f8ede9707ae3e6ad9bc5741a85b1"
+   "s": 26066,
+   "h": "94d3281ba82acd6d8741b9e3f7da4338a04556318c6431a40d4ebd31fa3e7efc"
   },
   {
    "p": "ricorewi-world/js/crowd.js",
@@ -19172,14 +19332,24 @@
    "h": "03e4a68f2f11722460e32a3d8cb7b84576958aeeee7350439bed98101cd48202"
   },
   {
+   "p": "ricorewi-world/js/disco.js",
+   "s": 10350,
+   "h": "c8c57c0fa9e8be4c0915963f94168493600a493f8e52eca128adf137b93627ed"
+  },
+  {
    "p": "ricorewi-world/js/districts.js",
-   "s": 44907,
-   "h": "587baf9aef4792bf1cc890057d7770e86e7088c65a7a1c4aea31f866b2c67b3d"
+   "s": 44932,
+   "h": "c417642178a9561589f8bd76bce55c555b01b4da8c5338ac7164da0b4eeaa84f"
+  },
+  {
+   "p": "ricorewi-world/js/echt.js",
+   "s": 4326,
+   "h": "b9ecf6508ea091d52be100e3b4d46acb74ef2668003712674e65d06a15b3c2c2"
   },
   {
    "p": "ricorewi-world/js/esc.js",
-   "s": 55675,
-   "h": "1f4ccf5f4fc1c31cf6b80cd074c5458586a65862d02eebe4d91319e44eee793e"
+   "s": 55485,
+   "h": "8b6e7c0400128503023e3b1216c3db13366ed2117cc7330989c72e7022f1879f"
   },
   {
    "p": "ricorewi-world/js/escmuseum.js",
@@ -19193,18 +19363,18 @@
   },
   {
    "p": "ricorewi-world/js/fest.js",
-   "s": 53343,
-   "h": "e8a1ca3d622ed8b8ac3812a903e27c1f82eeabe3d6dd2e9d680f890e10c6a802"
+   "s": 53490,
+   "h": "1282ca3741667b952c20186fafefeada953294f78d7edd59f39c6871b1929c88"
   },
   {
    "p": "ricorewi-world/js/figur.js",
-   "s": 17334,
-   "h": "04a8cbe8698f41d2c222431f0b65015368583fc87948b23273540eebd0a577a5"
+   "s": 17314,
+   "h": "eb1bd9a6accd4c373bc67041c434b170151e05dabea3e57d086af2e64ee63c46"
   },
   {
    "p": "ricorewi-world/js/flug.js",
    "s": 62432,
-   "h": "bd4db211d9112205b9ff42fd227c250623867c2d2b931473187411de426e5676"
+   "h": "6f285dae684c88fd918836461fe29bc9b2ee9c7f7ea607eef8df103005b287f4"
   },
   {
    "p": "ricorewi-world/js/future.js",
@@ -19213,8 +19383,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 139472,
-   "h": "b5980d9d16ecaa68438173782356b7a15983f71fcaaa5f5a7b54c399bdbf6e15"
+   "s": 140278,
+   "h": "9ce7563183379f79243a212dd2c738c93a8dffe023588d862ce8b1f61a9a825f"
   },
   {
    "p": "ricorewi-world/js/gespraech.js",
@@ -19238,13 +19408,13 @@
   },
   {
    "p": "ricorewi-world/js/innen.js",
-   "s": 25394,
-   "h": "02dfd8355116c890c7e432a079b9d229bff36aed1a91dc04d862cba6399cfcbc"
+   "s": 25606,
+   "h": "6392bd92079d0d22f7ee5acec7886c56a7ea13774fa0e0c80e6fa4bdc36e73a1"
   },
   {
    "p": "ricorewi-world/js/innenhaus.js",
-   "s": 81902,
-   "h": "54fd8ccc56df12729688953acf31648ee0f089a411a5eb8d765f629375c81a87"
+   "s": 82935,
+   "h": "946c96281bba67ec530e4f29e22cda49b3a8040d354d0e44a68fac76b91dc508"
   },
   {
    "p": "ricorewi-world/js/inseln.js",
@@ -19253,8 +19423,8 @@
   },
   {
    "p": "ricorewi-world/js/koop.js",
-   "s": 14610,
-   "h": "30ff071e06e25aaeefa0e0cb7c7ca4da39d22d0ffff7fe61aef48fb2dca61093"
+   "s": 14614,
+   "h": "c5872d3d2430f982431b5b4e707190132f69ccd4766f47b4b6b83fd6596ae1b0"
   },
   {
    "p": "ricorewi-world/js/ledwand.js",
@@ -19268,8 +19438,8 @@
   },
   {
    "p": "ricorewi-world/js/livecity.js",
-   "s": 29028,
-   "h": "95c42473d8405e3c40ecb2fddf46567575e855d5ebe11657020df9065f22dfcb"
+   "s": 29009,
+   "h": "edbc2e07a0fe62f189ad7cb3c56c65a3098f0975e4fc38ac75637e2d89f84f47"
   },
   {
    "p": "ricorewi-world/js/music.js",
@@ -19283,18 +19453,18 @@
   },
   {
    "p": "ricorewi-world/js/online.js",
-   "s": 10257,
-   "h": "9c7fa95bc285b975ce9c5344f8298f834e5883c2faf54b87c2220825ce2b55f0"
+   "s": 10502,
+   "h": "d6ef946849d094307e8252005e44b9e3ff5cae85873069b8897cb66df91b93ee"
   },
   {
    "p": "ricorewi-world/js/people.js",
-   "s": 27673,
-   "h": "6ecd2e0bdc04720d9b5674a7169cf3472c5eba5c2a8749bcaf6d5cdbbad05eaf"
+   "s": 33807,
+   "h": "cfa417891fb1621af04b2094a85ecfc82c15ae2b4d077c0be199eafe453fba95"
   },
   {
    "p": "ricorewi-world/js/petlife.js",
-   "s": 16258,
-   "h": "951ac3fae87a9caf26a8307d01c181468649ae590249a23f535880609836b6d1"
+   "s": 16282,
+   "h": "4b15aa9d52b27c3a22a876943440a0eacc8f17d948ae65cfc95c1ed4c4b8ef09"
   },
   {
    "p": "ricorewi-world/js/pets.js",
@@ -19303,8 +19473,8 @@
   },
   {
    "p": "ricorewi-world/js/photo.js",
-   "s": 8243,
-   "h": "2d1a5bc53a02eadcd6c729c00462d92a6934842561f41554cf892477a01e3778"
+   "s": 8354,
+   "h": "d7e1f5a083e9b2425be69863763c29213510b6affa1196cd8c42192987fe892a"
   },
   {
    "p": "ricorewi-world/js/podcast.js",
@@ -19323,8 +19493,8 @@
   },
   {
    "p": "ricorewi-world/js/regenbogen.js",
-   "s": 33879,
-   "h": "b39721526a0df3762a6a89135beaadb7877e5ea4b4f134e90895fe915c541035"
+   "s": 33961,
+   "h": "0c437ac5aa0084c291a1d2921e0871cdde323664dd06c46f043f6019b69d4556"
   },
   {
    "p": "ricorewi-world/js/reise.js",
@@ -19338,8 +19508,8 @@
   },
   {
    "p": "ricorewi-world/js/show.js",
-   "s": 31871,
-   "h": "b325fc513da23a5470d656b39a19fb67cad6443267b476ed94c50cf78c0c8fdb"
+   "s": 35491,
+   "h": "e92aee84032265437b25b129dbf20f428feaf8fa29988d1d0ee93c5a1323a66f"
   },
   {
    "p": "ricorewi-world/js/site.js",
@@ -19357,9 +19527,14 @@
    "h": "738c31e1e4713839d8d4db18298f9a4cf56f20d3d9c5dfccfd5c20799eab2d11"
   },
   {
+   "p": "ricorewi-world/js/sport.js",
+   "s": 29922,
+   "h": "33548529f5a0eecd1c5a4bfde90810369a091be2b0346a4fddd7899d38dec7b8"
+  },
+  {
    "p": "ricorewi-world/js/stadt.js",
-   "s": 52294,
-   "h": "4b08128b156bf3576f652933bafa8830c09ef9eaedc3b33d9419aedd97788bdc"
+   "s": 52349,
+   "h": "8364f4183fd8473ca7853a5abf643a8c9cea65571d036f3189c9d96fc1a8263e"
   },
   {
    "p": "ricorewi-world/js/story.js",
@@ -19382,24 +19557,29 @@
    "h": "46bac14a31c4088bf241d755af068fe7c737843e5c56772fc8f6688160f644d3"
   },
   {
+   "p": "ricorewi-world/js/tanz.js",
+   "s": 41299,
+   "h": "fcb8456716845602aefdc310f61fb526cb8e9828cb0d8b32d7ec668332725b15"
+  },
+  {
    "p": "ricorewi-world/js/tempo.js",
    "s": 6549,
    "h": "be923fe76a7bddb55cedafb4d528136f15639200803d6b2ec49a2806e7903a75"
   },
   {
    "p": "ricorewi-world/js/ui.js",
-   "s": 9944,
-   "h": "047a738853fe02c06a38b12217c4b0c68d4cc8c58469c79f13064add2ef94cd7"
+   "s": 10281,
+   "h": "6d3b19bfd8372cdc500964badb95f29681052c992cdb2a3946518f42e71682d2"
   },
   {
    "p": "ricorewi-world/js/venues.js",
-   "s": 43203,
-   "h": "a43ab8f6852dd528a7e5ba13ffcb8f67815ced70636af27ec69f8af381814139"
+   "s": 43329,
+   "h": "f2e2c7fc334b65f47940e9a8b2b42b1e911f7fdac67bc8c2b5ce392834b4596e"
   },
   {
    "p": "ricorewi-world/js/vice.js",
-   "s": 17815,
-   "h": "80338f6531d26c51354bb42380feb518c80af9cbb0288efe103532957d3e8346"
+   "s": 18750,
+   "h": "7f58e13b08e50c825933c65435f511016f0db6aa89e16a7ed22b37fdcbe82930"
   },
   {
    "p": "ricorewi-world/js/welt.js",
@@ -19408,8 +19588,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 140665,
-   "h": "a50385bfee317ab7bea04e31670c59fb68977d9ed5ddd2e9d7e60ed5b1ca9e68"
+   "s": 140957,
+   "h": "1ff4d8fcf76865491f2f2b01f144bff435610909eb3d7f7e6fd56a81eda6ea89"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -19423,8 +19603,8 @@
   },
   {
    "p": "ricorewi-world/modern.css",
-   "s": 38333,
-   "h": "4753d17b93b81fe2ce5945d4a10d7a9bcaed6691d9d7b06b9ae553997e3ec968"
+   "s": 39975,
+   "h": "912c2e4c356e8fd6288b8c8ec2b1fe6b566a78c6c270baa6461714c116a19b85"
   },
   {
    "p": "ricorewi-world/style.css",
@@ -23288,8 +23468,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242018,
-   "h": "5cbb5e5e28e49254f39aacc368582f3607164749cb8f14b4e1b650821c3c4a30"
+   "s": 242151,
+   "h": "fba2804229afa369e25714e74f1a9e682ab33685667acd9c09607dc325bc8fba"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

@@ -332,12 +332,12 @@
   function sing(a) {
     const s = a.screen3d; if (!s.on) { openLib('karaoke'); return; }
     if (a.singing) return endSing(a);
-    const p = C.G.player; p.pos.set(0, 0, -9.6); p.ry = 0; p.y = 0.5; a.singing = true; p.fig.play('arms', { fade: 0.2 }); C.renderCmd();
+    const p = C.G.player; p.pos.set(0, 0, -9.6); p.ry = 0; p.y = 0.5; a.singing = true; p.fig.play('t_s_sing'); a.mic = a.mic || RW.Show.micHand(); a.group.add(a.mic); a.mic.visible = true; C.renderCmd();
     C.bubble(p, '🎤🎶', 3); C.toast('🎤 Du stehst auf der Bühne – sing mit! (Laufen beendet den Auftritt)', 3500);
     a.singFrom = Date.now();
   }
   function endSing(a, done) {
-    a.singing = false; const sec = (Date.now() - (a.singFrom || Date.now())) / 1000;
+    a.singing = false; if (a.mic) a.mic.visible = false; C.G.player.fig.play('idle'); const sec = (Date.now() - (a.singFrom || Date.now())) / 1000;
     if (sec > 40) { const d = C.today(); if (S().karaokeDay !== d) { S().karaokeDay = d; C.spark(15, 'Karaoke-Auftritt! 🎤'); RW.Life && RW.Life.addMood('partyfun'); C.save(); } else C.toast('👏 Applaus für deinen Auftritt!'); }
     if (done) C.toast('🎶 Song zu Ende – Applaus! 👏');
   }
@@ -354,7 +354,7 @@
     const a = C.G.area; if (!a) return;
     if (a.lib === 'kino') ticketCheck(a);
     chatTick(dt, a);
-    if (a.singing) { const p = C.G.player; if (Math.hypot(p.pos.x, p.pos.z + 9.6) > 1.2) endSing(a); else if (p.fig.curName !== 'arms' && p.fig.curName !== 'dance') p.fig.play(Math.floor(Date.now() / 4000) % 2 ? 'dance' : 'arms', { fade: 0.3 }); }
+    if (a.singing) { const p = C.G.player; if (Math.hypot(p.pos.x, p.pos.z + 9.6) > 1.2) endSing(a); else { if (p.fig.curName !== 't_s_sing') p.fig.play('t_s_sing'); p.fig.root.updateMatrixWorld(true); RW.Show.mikro(p.fig, a.mic, a.group); } }
   }
 
   RW.Venues = {

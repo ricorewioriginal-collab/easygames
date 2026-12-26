@@ -702,6 +702,22 @@
    "p": [
     "Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Casting-Tag, Turmsprung, Blackout-Party und mehr spielst du mit deiner eigenen Figur auf einer ganzen Bühne. Überall gleich: Richtung mit Stick, Pfeiltasten oder Ziehen, dazu eine Aktionstaste. Deine Rekorde bleiben gespeichert."
    ]
+  },
+  {
+   "t": "Tanzen: 17 Tänze für alle Clubs",
+   "p": [
+    "Drücke G (Handy: Notensymbol, Controller: Y). Unten öffnet sich die Tanzleiste. Nachempfunden sind bekannte Tänze wie Babydoll, Call Me Maybe, Gangnam Style, Macarena, Moonwalk, Griddy, Floss, Jerusalema oder der Mittwochs-Tanz.",
+    "„Mit der Crowd“ tanzt immer den Tanz, der gerade im Club läuft. Alle tanzen auf denselben Schlag, auch deine Mitspieler. Das geht überall: in Clubs, am Strand, auf der Straße und vor den Bühnen.",
+    "Die Bewegungen sind selbst animiert. Die Originalsongs sind nicht enthalten, im Club läuft der jeweilige Radiosender."
+   ]
+  },
+  {
+   "t": "Strand, Freibad und Fitnessstudio",
+   "p": [
+    "Am Wasser wechselt deine Figur von selbst in Badesachen, im Fitnessstudio in Sportsachen. Danach trägt sie wieder dein Outfit.",
+    "Im Studio „Muckibude Muskelkater“ kannst du mittrainieren: Curls, Kniebeugen, Drücken und Posen.",
+    "Abschalten: Einstellungen, „Badesachen am Wasser, Sportsachen im Studio“."
+   ]
   }
  ],
  "ratgeber": [
@@ -851,6 +867,14 @@
     "Ein geparktes Auto nehmen und vom Strand über den Boulevard in die Südstadt fahren.",
     "Mit der S-Bahn zum Flughafen fahren und den nächsten Flug nehmen, statt per Karte zu springen: Unterwegs triffst du Leute.",
     "Auf der Insel zuerst den Berg hoch, dann mit der Seilrutsche zum Strand."
+   ]
+  },
+  {
+   "t": "Figur finden",
+   "list": [
+    "Im Figurenstudio gibt es über 40 Menschen aus aller Welt. Du kannst Gesicht und Outfit frei mischen.",
+    "Statur „muskulös“ sieht man am Strand und im Studio am besten.",
+    "Figuren mit Kopftuch, Thawb oder Uniform bleiben auch am Wasser angezogen."
    ]
   }
  ],
@@ -1084,6 +1108,10 @@
   {
    "q": "Kann ich meine alte Figur behalten?",
    "a": "Ja. Dein gespeichertes Aussehen bleibt, bis du es selbst änderst. Auch die bunte Baukasten-Figur gibt es weiter."
+  },
+  {
+   "q": "Sind die Tänze die Originale?",
+   "a": "Die Schritte sind nach den bekannten Tänzen selbst animiert. Die Originalmusik ist aus rechtlichen Gründen nicht dabei."
   }
  ]
 }

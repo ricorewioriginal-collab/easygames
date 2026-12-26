@@ -68,3 +68,14 @@ Texte, Quizfragen und 277 Sprachaufnahmen in `data/podcast.json` und `assets/pod
 
 ## Oberfläche, Großstadt und Reisen
 Symbole in `js/icons.js`: Font Awesome Free 6 (fontawesome.com), CC BY 4.0. Schrift Saira (`assets/fonts/saira-*.woff2`): Omnibus-Type, SIL Open Font License 1.1. Südstadt, Sunset Drive, Bahnhöfe, Züge, Flughafen, Flugzeuge, Isla Frequenza, Palmen, Fassaden und alle 13 Minispiel-Bühnen sind selbst gebaut.
+
+## Menschen aus aller Welt, Badesachen und Tänze
+
+| Was | Datei(en) | Herkunft | Lizenz |
+|---|---|---|---|
+| Bewohner der Stadt (33 Figuren) | `assets/people/pc_r00.glb` … `pc_r32.glb` | Microsoft Rocketbox Avatar Library, umgewandelt mit `tools/rocketbox-glb.py` | MIT |
+| Hiro, Mei, Jin, Yuna | `pc_c03.glb`, `pc_c14.glb`, `pc_c06.glb`, `pc_c07.glb` | „Citizen NPC Pack“ von 00amza (Sketchfab) | CC BY 4.0 |
+| Körper unter Bade- und Sportsachen | `mh_m1.glb` … `mh_f4.glb` | MakeHuman (wie in Pride City) | CC0 1.0 |
+
+Die Figuren sind erfundene Personen. Badesachen, Sportsachen, Muskeln und Schweißperlen zeichnet `js/sport.js`; die Körper erscheinen im Spiel nur bekleidet.
+Tänze und Bühnenbewegungen (`js/tanz.js`) sind selbst animiert, nachempfunden bekannten Tänzen; Originalmusik ist nicht enthalten. Oberflächen der Stadt: `js/echt.js`.
