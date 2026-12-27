@@ -107,6 +107,7 @@
       if (performance.now() - r.t > TTL_MS) { drop(id); continue; }
       if (r.needFig && !r.making && r.look) {
         r.making = true; r.needFig = false;
+        if (r.look.people && r.look.form == null) r.look.form = 2;
         E.kit.make(r.sportM ? Object.assign({}, r.look, { sport: r.sportM }) : r.look).then(f => { if (O.remotes[id] !== r) { f.dispose(); return; } if (r.fig) r.fig.dispose(); r.fig = f; r.making = false; f.play(r.anim || 'idle', { fade: 0 }); f.root.position.copy(r.pos); r.car = null; if (ctx && ctx.onAnim) ctx.onAnim(r, r.anim); }).catch(() => { r.making = false; });
       }
       // Position zwischen zwei Meldungen einblenden

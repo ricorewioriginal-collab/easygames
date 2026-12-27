@@ -418,7 +418,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Disco.build(a); RW.Knast.build(a); RW.Welt.build(a); RW.Leben.build(a); RW.Unter.build(a); await RW.Koll.load(); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Disco.build(a); RW.Knast.build(a); RW.Welt.build(a); RW.Leben.build(a); RW.Strasse.build(a); RW.Unter.build(a); await RW.Koll.load(); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };

@@ -17,6 +17,7 @@
   try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = DEF(); }
   // Umstellung auf echte Figuren: wer noch keine Wahl getroffen hat, bekommt eine passende echte Figur (Baukasten bleibt im Avatar-Studio wählbar)
   if (S.look && S.look.people === undefined) S.look.people = S.look.body === 'w' ? 'pc_c02' : 'pc_c03';
+  if (S.look && S.look.form == null && RW.Form) { let b = 1; try { b = S.look.people ? RW.People.plan(S.look.people).build : 1; } catch (e) { /* normal */ } S.look.form = RW.Form.ALT[b] || 2; }
   let saveT = 0;
   const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 400); };
   function saveNow() { try { if (G.player && G.area && G.area.id === 'city') S.pos = { x: +G.player.pos.x.toFixed(2), z: +G.player.pos.z.toFixed(2), ry: +G.player.ry.toFixed(2) }; localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
@@ -145,7 +146,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r, y) => collide(a, p, r, y), travel: d => travel(d), today, chatSay: t => sendText(t), openMap: () => openMap(), setRadio: x => setRadio(x), rebuild: () => rebuildPlayer(), showTalk: () => showTalk() };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
+    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -458,7 +459,7 @@
     const p = G.player.pos; let best = null, bd = 1e9;
     if (RW.Action.frozen) return null;
     if (G.drive) return G.drive.air ? null : { kind: 'exitcar', label: '🚶 Aussteigen' };
-    { const m = RW.Story.near(p) || (G.up || G.glide ? null : RW.Reise.near(p) || RW.Podcast.near(p) || RW.Faden.near(p) || RW.Welt.near(p) || RW.Unter.near(p) || RW.Leben.near(p)); if (m) return m; }
+    { const m = RW.Story.near(p) || (G.up || G.glide ? null : RW.Reise.near(p) || RW.Podcast.near(p) || RW.Faden.near(p) || RW.Welt.near(p) || RW.Unter.near(p) || RW.Strasse.near(p) || RW.Leben.near(p)); if (m) return m; }
     if (G.build || G.glide) return null;
     if (G.up) { for (const it of G.area.inter) { const d = Math.hypot(it.x - p.x, it.z - p.z); if (it.up && d < it.r && d < bd) { bd = d; best = it; } } const lf = RW.Life.near(p, bd); return lf ? lf.best : best; }   // auf dem Dach der Skybar
     for (const car of G.area.cars || []) { if (car.pos.y > 1.5 || car.gone > 0 || car.burn > 0) continue; const d = Math.hypot(car.pos.x - p.x, car.pos.z - p.z); if (d < 3 && d < bd) { bd = d; best = { kind: 'car', car, label: car.fly ? '🛸 ' + car.spec.name + ' fliegen' : '🚗 Einsteigen und losfahren' }; } }
@@ -521,7 +522,7 @@
     if (it.kind === 'exitcar') return carOut();
     if (it.kind === 'door') { G.lastDoor = it; return enter(it.to === 'club' ? 'club:' + it.station : it.to); }
     if (it.kind === 'exit') return enter('city', G.area.visit ? null : exitSpot(G.area));
-    if (RW.Podcast.act(it) || RW.Faden.act(it) || RW.Welt.act(it) || RW.Leben.act(it) || RW.Knast.act(it) || RW.Unter.act(it) || RW.Pride.act(it)) return;
+    if (RW.Podcast.act(it) || RW.Faden.act(it) || RW.Welt.act(it) || RW.Strasse.act(it) || RW.Leben.act(it) || RW.Knast.act(it) || RW.Unter.act(it) || RW.Pride.act(it)) return;
     if (it.kind === 'npc') return talk(it.npc);
     if (it.kind === 'talk') { const dj = G.area.npcs.find(n => n.kind === 'dj'); if (dj) return talk(dj); }
     if (it.kind === 'radio') return openRadio();
@@ -1376,7 +1377,7 @@
     if (RW.Figur.on && RW.Figur.frame(dt)) return;   // Figur gestalten
     if (RW.Minis.cur && RW.Minis.frame(dt)) return;   // Minispiel auf der Bühne
     readPad(dt); RW.Reise.tick(dt); RW.Reise.pre(); RW.Stadt.tick(dt); RW.Vice.tick(dt); RW.Sport.tick(dt); RW.Disco.tick(dt); RW.UI.tick(dt); RW.Talk.tick(dt);
-    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); RW.Leben.tick(dt); RW.Knast.tick(dt); RW.Unter.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
+    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); RW.Leben.tick(dt); RW.Strasse.tick(dt); RW.Knast.tick(dt); RW.Unter.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     RW.Action.tick(dt); RW.Story.tick(dt); RW.Szene.tick(dt); RW.Pride.tick(dt); RW.Podcast.tick(dt); RW.Koop.tick(dt); RW.Welt.tick(dt); RW.Faden.tick(dt); RW.Handy.tick(dt);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
@@ -1387,7 +1388,7 @@
       if (z !== G.zone) { G.zone = z; $('area').textContent = z ? (z.icon || '📍') + ' ' + z.name : areaName(a); setRadio(z && z.station ? z.station : areaStation(a)); if (z) toast((z.icon || '📍') + ' ' + z.name + (z.hint ? ' – ' + z.hint : ''), 2600); } }
     updateCamera(dt); if (G.area.sky && G.area.id === 'city') G.area.sky.position.set(E.camera.position.x, 0, E.camera.position.z); if (G.roll) E.camera.rotateZ(G.roll); if (G.shake) { E.camera.position.y += (Math.random() - .5) * G.shake; G.shake = 0; }
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    RW.Leben.nach(); RW.Unter.kamera(); RW.Tempo.tick(dt); E.render(); RW.EscMuseum.post(); RW.Screen3D.post();
+    RW.Leben.nach(); RW.Strasse.nach(); RW.Unter.kamera(); RW.Tempo.tick(dt); E.render(); RW.EscMuseum.post(); RW.Screen3D.post();
   }
 
   // ---------------------------------------------------------------- Knöpfe verdrahten
