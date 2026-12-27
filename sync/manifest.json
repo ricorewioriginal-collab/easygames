@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "e539a7267b4a",
- "generated": "2026-12-27T03:53:17+01:00",
- "commit": "f089a2ffbbccd57e80eafabfbc0f9ad02741f617",
+ "version": "2068a378c3ae",
+ "generated": "2026-12-27T04:12:29+01:00",
+ "commit": "bfeb40010cd7a48d6b5710f3d5863a5796cdb676",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -19478,8 +19478,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 142331,
-   "h": "fb2b0b3ef3362fdd86233bff52f588b18f763a076c60cc5d95448f0885e4ccb9"
+   "s": 142432,
+   "h": "5ba9f27ce75390ac12574c8eaa680eecb306d3dcbcea23404a39b8c94f0c789b"
   },
   {
    "p": "ricorewi-world/js/gespraech.js",
@@ -19588,8 +19588,8 @@
   },
   {
    "p": "ricorewi-world/js/people.js",
-   "s": 49236,
-   "h": "9858ff33ad6ffcfe74d0cd4f9913011b43ba4082e44bcb9e7cc8ee90ce9eaad9"
+   "s": 49247,
+   "h": "a3cc06a7b6ec89a79f18d32f87cce39271b46b6f2118e9c3831b26ea8d153f88"
   },
   {
    "p": "ricorewi-world/js/peruecke.js",
@@ -19743,8 +19743,8 @@
   },
   {
    "p": "ricorewi-world/js/volk.js",
-   "s": 5024,
-   "h": "5afcacefcf73ae08f8dcce5cc5dc55df9c5d3f979e302057c5bc7c4c64ee361b"
+   "s": 5053,
+   "h": "5fe8f933d82ff5d84428cca288ca3991e3e1935a9d06b33daefcc936d890e493"
   },
   {
    "p": "ricorewi-world/js/welt.js",
@@ -23634,7 +23634,7 @@
   {
    "p": "sync/catalog.json",
    "s": 242538,
-   "h": "d2693ce8d455eb9fdb55b51a836db18faa3edd996af9aec3a96e05484a5c4986"
+   "h": "5d0ce970d6c91b78b068bb47ae2690a2ce1a9f3c6a3801dbe1e7e4735ecbcba2"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
