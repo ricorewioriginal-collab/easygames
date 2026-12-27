@@ -67,7 +67,7 @@
   }
   const pass = (m, target) => { FX.quad.material = m; E.renderer.setRenderTarget(target); E.renderer.render(FX.sc, FX.cam); };
   E.render = function () {
-    const r = E.renderer;
+    const r = E.renderer; if (E.scene.autoUpdate) RW.Ruhe.an(E.scene); RW.Ruhe.tick(E.scene);
     if (E.fxOff || !FX) { if (r.toneMapping !== T.ACESFilmicToneMapping) r.toneMapping = T.ACESFilmicToneMapping; r.setRenderTarget(null); r.render(E.scene, E.camera); return; }
     if (r.toneMapping !== T.NoToneMapping) r.toneMapping = T.NoToneMapping;   // Tonemapping macht der Abschluss-Shader (r128 würde es sonst schon ins HDR-Ziel rechnen)
     fxSize();
@@ -306,7 +306,7 @@
     // Licht
     const hemi = new T.HemisphereLight('#dbeaff', '#5a5a48', 0.8), sun = new T.DirectionalLight('#fff3dc', 2);
     sun.castShadow = E.q > 0; sun.shadow.mapSize.set(E.q > 1 ? 2048 : 1024, E.q > 1 ? 2048 : 1024);
-    const sc = sun.shadow.camera; sc.left = sc.bottom = -70; sc.right = sc.top = 70; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+    const sc = sun.shadow.camera; const sw = E.q > 1 ? 70 : 42; sc.left = sc.bottom = -sw; sc.right = sc.top = sw; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
     G.add(hemi, sun, sun.target); a.light = { hemi, sun }; a.sky = E.makeSky(); G.add(a.sky);
     a.fog = [80, 330];
 

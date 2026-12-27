@@ -153,7 +153,7 @@
     G.player = await makePlayer();
     await enter('city', S.pos);
     spawnSparks();
-    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.lowFx && S.quality == null) E.fxOff = true; RW.Tempo.start(G.areas.city); RW.Tempo.warm();
+    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } if (S.lowFx && S.quality == null) E.fxOff = true; RW.Tempo.start(G.areas.city); RW.Tempo.warm();
     progress(1, 'Fertig!');
     $('loading').hidden = true; $('pTitle').classList.add('ready');
     $('titleName').value = S.name || ''; nameSync(); { const nt = setInterval(() => { if (G.started) return clearInterval(nt); nameSync(); }, 2500); }
@@ -1250,6 +1250,7 @@
     $('prompt').hidden = !(n || hk) || !!G.panel; if (n) $('promptTxt').textContent = RW.UI.plain(n.label); else if (hk) $('promptTxt').textContent = hk.name + (/drink|gluehwein|punsch/.test(G.player.hold) ? ' trinken' : ' essen');
     RW.UI.act(n, hk);
   }
+  let wand = [], wandA = null, wandN = 0, wandT = 0, wandX = 0, wandZ = 0;
   function updateCamera(dt) {
     const c = G.cam, p = G.player; RW.Schiff.vor();
     if (RW.Talk.camera(dt) || RW.Faden.camera(dt)) return;
@@ -1275,10 +1276,11 @@
     const a = G.area;
     if (G.ride && G.act && G.act.ride) { const v = G.ride, y = v.floor() + (v.kind === 'zug' ? 1.3 : 1.22), sl = G.act.sl; p.fig.root.visible = false; G.rideCam = true; E.camera.position.set(sl.x + ox * .1, y, sl.z + oz * .1); E.camera.lookAt(sl.x - ox * 4, y - oy * 3 + .1, sl.z - oz * 4); return; }
     if (G.ride) { dist = Math.min(dist, RW.Reise.camDist(c.cx, c.cz, c.cy, ox, oz, oy, dist)); p.fig.root.visible = dist > 0.75; G.rideCam = true; } else if (G.rideCam) { G.rideCam = false; p.fig.root.visible = true; }
+    if (wandA !== a || wandN !== a.colliders.length || G.t > wandT || Math.abs(wandX - c.cx) + Math.abs(wandZ - c.cz) > 3) { wandA = a; wandN = a.colliders.length; wandT = G.t + .5; wandX = c.cx; wandZ = c.cz; const r = dist + 5; wand = a.colliders.filter(q => !q.nocam && c.cx > q.x0 - r && c.cx < q.x1 + r && c.cz > q.z0 - r && c.cz < q.z1 + r); }
     if (!G.ride) for (let s = 0.5; s <= dist; s += 0.25) {
       const x = c.cx + ox * s, z = c.cz + oz * s;
       const out = !a.sky && (x < a.bounds.x0 - 0.3 || x > a.bounds.x1 + 0.3 || z < a.bounds.z0 - 0.3 || z > a.bounds.z1 + 0.3);
-      const hit = a.colliders.some(q => !q.nocam && !((G.drive || c.cy > 3) && q.h != null && c.cy + oy * s > q.h) && !(q.y0 != null && c.cy + oy * s < q.y0) && (q.x1 - q.x0 > 4 || G.indoor && q.z1 - q.z0 > 4) && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
+      const hit = wand.some(q => !q.nocam && !((G.drive || c.cy > 3) && q.h != null && c.cy + oy * s > q.h) && !(q.y0 != null && c.cy + oy * s < q.y0) && (q.x1 - q.x0 > 4 || G.indoor && q.z1 - q.z0 > 4) && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
       const door = G.indoor && !G.up && (x < G.indoor.H.x0 + 0.3 || x > G.indoor.H.x1 - 0.3 || z < G.indoor.H.z0 + 0.3 || z > G.indoor.H.z1 - 0.3);
       if (out || hit || door) { dist = Math.max(1.2, s - 0.3); break; }
     }
@@ -1362,11 +1364,11 @@
       else if (n.kind === 'swimmer' && !n.talking) { n.pos.x += n.dir * dt * 1.1; if (n.pos.x > (n.sx1 != null ? n.sx1 : 10.5) || n.pos.x < (n.sx0 != null ? n.sx0 : -10.5)) n.dir *= -1; n.ry = n.dir > 0 ? Math.PI / 2 : -Math.PI / 2; n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry; }
       if (n.hold) RW.Snacks.follow(n);
       // Figuren weit weg seltener animieren (spart Leistung)
-      const d2 = n.pos.distanceToSquared(G.player.pos), far = d2 > 900, hide = a.id === 'city' && d2 > [1500, 2700, 5200][E.q] && !n.always;   // > ~72 m: ausblenden (große offene Stadt)
+      const d2 = n.pos.distanceToSquared(G.player.pos), hide = a.id === 'city' && d2 > [1500, 2700, 5200][E.q] && !n.always;   // > ~72 m: ausblenden (große offene Stadt)
       if (n.fig.root.visible === hide) n.fig.root.visible = !hide;
       if (n.volk && !n.down && !(n.flee > 0)) continue;   // bewegt volk.js (auch Sitzen und Liegen)
       n.skip = (n.skip || 0) + dt; if (hide) { if (n.skip > 1) n.skip = 0; continue; }
-      if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; RW.Action.after(n); if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
+      const fd = Math.sqrt(d2); if (n.skip > (fd < 9 || n.gun ? 0 : fd < 18 ? .02 + E.last * .014 : fd < 32 ? .05 + E.last * .02 : .11 + E.last * .03)) { n.fig.update(n.skip); n.skip = 0; RW.Action.after(n); if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
     }
   }
 
@@ -1390,7 +1392,7 @@
       if (z !== G.zone) { G.zone = z; $('area').textContent = z ? (z.icon || '📍') + ' ' + z.name : areaName(a); setRadio(z && z.station ? z.station : areaStation(a)); if (z) toast((z.icon || '📍') + ' ' + z.name + (z.hint ? ' – ' + z.hint : ''), 2600); } }
     RW.Koerper.tick(dt); RW.Stil.tick(dt); updateCamera(dt); if (G.area.sky && G.area.id === 'city') G.area.sky.position.set(E.camera.position.x, 0, E.camera.position.z); if (G.roll) E.camera.rotateZ(G.roll); if (G.shake) { E.camera.position.y += (Math.random() - .5) * G.shake; G.shake = 0; }
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    RW.Leben.nach(); RW.Strasse.nach(); RW.Rad.nach(dt); RW.Koerper.nach(dt); RW.Unter.kamera(); RW.Tempo.tick(dt); E.render(); RW.EscMuseum.post(); RW.Screen3D.post();
+    RW.Leben.nach(); RW.Strasse.nach(); RW.Rad.nach(dt); RW.Koerper.nach(dt); RW.Unter.kamera(); RW.Tempo.tick(dt); E.render(); RW.EscMuseum.post(); RW.Screen3D.post(); RW.Tempo.ende(performance.now() - now);
   }
 
   // ---------------------------------------------------------------- Knöpfe verdrahten
