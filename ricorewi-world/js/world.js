@@ -20,7 +20,9 @@
     E.texLoader = new T.TextureLoader();
     E.gltf = new T.GLTFLoader();
     E.kit = root.EasyFiguren.create({ THREE: T, GLTFLoader: T.GLTFLoader, base: '../figuren/', srgb: true });
-    const mk = E.kitRaw = E.kit.make; E.kit.make = async look => {
+    // Skelett-Texturen beim Entfernen wieder freigeben, sonst wächst der Speicher mit jeder Begegnung
+    const frei = f => { if (!f || !f.root || f.frei) return f; f.frei = 1; const d = f.dispose; f.dispose = () => { f.root.traverse(o => { const k = o.isSkinnedMesh && o.skeleton; if (k && k.boneTexture) { k.boneTexture.dispose(); k.boneTexture = undefined; } }); if (d) d.call(f); }; return f; };
+    const mk = E.kitRaw = E.kit.make; E.kit.make = async look => frei(await mach(look)); const mach = async look => {
       if (look && look.sport && RW.Sport) { const f = await RW.Sport.make(look, look.sport).catch(e => { console.warn('Sportfigur', e); return null; }); if (f) return f; }
       // Echte Figur (js/people.js): look.people = Modell-Kennung; sonst Baukasten-Figur mit Merch-Aufdrucken und Tattoos
       if (look && look.people != null && look.people !== '' && RW.People) { const f = await RW.People.make(look.people, { size: look.size, look }).catch(() => null); if (f) return f; }
