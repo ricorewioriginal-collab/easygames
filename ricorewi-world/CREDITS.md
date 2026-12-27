@@ -85,3 +85,6 @@ Symbole in `js/icons.js`: Font Awesome Free 6 (fontawesome.com), CC BY 4.0. Schr
 
 Die Figuren sind erfundene Personen. Badesachen, Sportsachen, Muskeln und Schweißperlen zeichnet `js/sport.js`; die Körper erscheinen im Spiel nur bekleidet.
 Tänze und Bühnenbewegungen (`js/tanz.js`) sind selbst animiert, nachempfunden bekannten Tänzen; Originalmusik ist nicht enthalten. Oberflächen der Stadt: `js/echt.js`.
+
+## Kaserne, Schloss, Villa, Kreuzfahrtschiff und Filmset
+Gebäude, Panzer, Schiff, Delfine und Requisiten (`js/macht.js`, `js/schiff.js`, `js/szene2.js`) sind selbst gebaut. Personen, Parteien und Königshaus sind frei erfunden, ohne echte Abzeichen oder Wappen.

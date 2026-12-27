@@ -825,6 +825,58 @@
    "p": [
     "Im Befehlsmenü oder mit O wechselst du in die Sicht aus den eigenen Augen, auch im Auto."
    ]
+  },
+  {
+   "t": "Kaserne Funkenfels (Bundeswehr)",
+   "p": [
+    "Nördlich vom Stadtpark. Bei Stabsfeldwebel Krüger auf dem Appellplatz meldest du dich. Nach Hindernisbahn und Laser-Schießbahn gibt es Einsätze: Hochwasser, Blindgänger, Konvoi und im Action-Modus das Lager der Rauschkommandos.",
+    "Mit jedem Einsatz steigst du auf. Ab Unteroffizier darfst du den Panzer im Hangar fahren. Ohne Action-Modus verschießt er Konfetti. Bei fünf Sternen helfen Soldatinnen und Soldaten der Polizei."
+   ]
+  },
+  {
+   "t": "Wahlkampf und Rathaus",
+   "p": [
+    "Vor dem Rathaus in der Südstadt wartet Wahlleiterin Petra Plakat. Such dir eine erfundene Partei aus, kleb Plakate, führ vier Bürgergespräche und gewinn das TV-Duell. Danach rufst du den Wahltag aus.",
+    "Gewählt? Dann kannst du einmal am Tag ein Gesetz ändern, zum Beispiel höhere Löhne oder halbe Preise am Imbiss."
+   ]
+  },
+  {
+   "t": "Schloss Frequenzien",
+   "p": [
+    "Im Nordosten regiert König Ferdinand XIII. mit Königin Adelheid. Finde seine Krone, eröffne den Ball und lass dich zum Ritter, zur Dame oder zur Hoheit der Herzen schlagen. Prinz Leopold hat auch einen Wunsch."
+   ]
+  },
+  {
+   "t": "Villa Buonanotte und Reviere",
+   "p": [
+    "Im Westen empfängt Don Salvatore. Fünf Aufträge führen zu einer Entscheidung: Familie oder Kommissarin.",
+    "In der Handy-App „Reviere“ siehst du acht Gebiete. Du eroberst sie im Tanzduell oder im Action-Modus im Bandenkampf mit zwei Wellen. Jedes Revier bringt alle fünf Minuten zwei Funken und kann angegriffen werden."
+   ]
+  },
+  {
+   "t": "Kreuzfahrtschiff MS Frequenzia",
+   "p": [
+    "Das Schiff liegt am Anleger im Süden. Am schnellsten kommst du über die Handy-App „Kreuzfahrt“ hin. Fünf Decks sind über Treppen und Aufzug verbunden: Maschinenraum, Rezeption, Läden und Kabine, Restaurant und Spielesalon, Theater, Spa und Vordeck, Pool, Wellenbar und Brücke, Sonnendeck mit Rutsche.",
+    "Direktor Fabio an der Rezeption gibt dir Kabine 101 und vier Missionen. Bei der Kapitänin auf der Brücke legst du ab, fährst zurück oder gehst auf der Isla Frequenza an Land."
+   ]
+  },
+  {
+   "t": "Streiche",
+   "p": [
+    "Im Befehlsmenü oder über die Handy-App „Streiche“: Furzkissen, Tortenwurf, Geldschein an der Schnur, Riesen-Gummiente, Flashmob, falscher Reporter und lebende Statue. Je mehr du spielst, desto höher dein Rang. Eine Torte kannst du auch auf andere Spieler werfen."
+   ]
+  },
+  {
+   "t": "Filmset und Filmszenen",
+   "p": [
+    "Am Filmset in der Südstadt spielst du in vier kurzen Filmen die Hauptrolle. Zwischen den Szenen entscheidest du, wie du spielst. Außerdem passieren in der Stadt ab und zu kleine Filmszenen vor deinen Augen."
+   ]
+  },
+  {
+   "t": "Mateo und Valentina",
+   "p": [
+    "Mateo Reyes triffst du am Strand, Valentina Cruz an der Werkstatt am Kiez. Beide haben eine eigene Geschichte in fünf Teilen. Am Ende steht Freundschaft oder, ab 18, Liebe. Als Paar findest du die beiden im Handy unter „Herzen“."
+   ]
   }
  ],
  "ratgeber": [
@@ -998,6 +1050,14 @@
     "Schrott-Schorsch (€ auf der Karte) sucht jeden Tag einen anderen Autotyp und zahlt dafür fast das Doppelte.",
     "Aktien vom Kanal Grau fallen nach dem Coup stark. Vorher verkaufen, danach kaufen.",
     "Mit Begleitung an der Seite füllt sich die Kasse beim Späti-Überfall schneller."
+   ]
+  },
+  {
+   "t": "Neue Orte schnell nutzen",
+   "list": [
+    "Werde zuerst Bürgermeister oder Bürgermeisterin und wähle „Faire Löhne“. Danach zahlen alle Berufe 40 Prozent mehr.",
+    "Auf dem Schiff bekommst du Essen, Dusche, WC und Schlaf umsonst.",
+    "Kleine Reviere im Tanzduell holen ist leichter als im Bandenkampf."
    ]
   }
  ],
@@ -1174,6 +1234,24 @@
    "p": [
     "Der Code ist 734: drei Eingangsbögen plus vier, zwei Bahnsteige plus einer, vier Halte der Linie P1."
    ]
+  },
+  {
+   "t": "Das goldene Mikrofon",
+   "p": [
+    "Bei jedem Spiel ist es jemand anderes. Handschuhe und Rosenparfüm: Magnus. Kein Handschuh, aber Parfüm: Dolores. Handschuhe ohne Parfüm: Baptiste. Beides nicht: Tim."
+   ]
+  },
+  {
+   "t": "Der Maulwurf in der Villa",
+   "p": [
+    "Auch hier wechselt die Lösung. Toni und der Gärtner waren im Garten, Nonna und der Gärtner haben Mehl an den Händen, Luca und Toni tragen Sonnenbrillen, Luca und Nonna reden viel."
+   ]
+  },
+  {
+   "t": "Sturm auf See",
+   "p": [
+    "Ventile im Maschinenraum in der Reihenfolge Rot, Blau, Gelb, Grün schließen. Danach mit dem Aufzug zu Deck 4 und das Schiff 24 Sekunden in der grünen Mitte halten."
+   ]
   }
  ],
  "faq": [
@@ -1280,6 +1358,14 @@
   {
    "q": "Meine Figur wird langsam und gähnt. Was tun?",
    "a": "Sie ist müde. Such dir eine Schlafkoje, dein Zuhause, die Hotelsuite oder einen Bungalow. Unterwegs hilft unter Befehle das Nickerchen."
+  },
+  {
+   "q": "Ich bin auf See und die Stadt ist weg. Wie komme ich zurück?",
+   "a": "Sprich auf der Brücke (Deck 4) mit der Kapitänin und wähle „Zurück in den Hafen“ oder „Landgang“."
+  },
+  {
+   "q": "Sind die Parteien, der König und die Bundeswehr-Figuren echt?",
+   "a": "Nein. Alle Personen, Parteien und das Königshaus sind frei erfunden."
   }
  ]
 }
