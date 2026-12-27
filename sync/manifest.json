@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "8001176dbd6d",
- "generated": "2026-12-27T06:07:55+01:00",
- "commit": "53750bdce183a66a4bfeeea06d93dd24bc00c537",
+ "version": "6dc5bf66b5e4",
+ "generated": "2026-12-27T07:12:58+01:00",
+ "commit": "6fcc09a772f25ca804fc46a0da4c6a1d3ac460e3",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -19468,8 +19468,8 @@
   },
   {
    "p": "ricorewi-world/js/form.js",
-   "s": 15653,
-   "h": "3cddb3cbece788bb15a1984b16c292352beaea9b5841f73e31f91a59e6e73aff"
+   "s": 15697,
+   "h": "d66db7e938805f0c3d98a2b347ab5a20fa22cdcf859586ca889478dca6c633bb"
   },
   {
    "p": "ricorewi-world/js/future.js",
@@ -19593,8 +19593,8 @@
   },
   {
    "p": "ricorewi-world/js/people.js",
-   "s": 49247,
-   "h": "a3cc06a7b6ec89a79f18d32f87cce39271b46b6f2118e9c3831b26ea8d153f88"
+   "s": 49368,
+   "h": "770815738589fe4d55dd1325c6f03ec0d81adf16667d311017af4a1be163fef1"
   },
   {
    "p": "ricorewi-world/js/peruecke.js",
@@ -19768,8 +19768,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 141354,
-   "h": "0609b710d739880ffcdcbd535c707d06a093b81b3c5a0ab787df862cb6b49fa7"
+   "s": 141807,
+   "h": "9fec9ff4c6be0e8c328a220cc904f47d587a55449d1ba2a0a10a4ca1fed8f087"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -23649,7 +23649,7 @@
   {
    "p": "sync/catalog.json",
    "s": 242669,
-   "h": "df1cfd620e96a836eb36e239a6d2be4f6a3d5c057ebc2f41e4bfe17405f5c952"
+   "h": "e1394aed7c757e5bfca6f724e30237d21986dd86856362d26240d983e8be650c"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
