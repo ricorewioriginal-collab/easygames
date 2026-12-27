@@ -31,6 +31,15 @@
    ]
   },
   {
+   "t": "Neu: Zweiräder, Flughafen, Bahnhof und Menschen auf der Straße",
+   "p": [
+    "In der ganzen Stadt und auf Isla Frequenza stehen Fahrräder, E-Scooter, Roller und Motorräder. Stell dich daneben und drück die Aktionstaste. Über Handy → Zweirad kommt eins direkt zu dir. Auf dem Fahrrad trittst du sichtbar in die Pedale, mit Rennen sprintest du. Unter Befehle findest du Klingel, Hupe und Wheelie. Steht ein Mitspieler mit Auto, Roller oder Motorrad neben dir, kannst du bei ihm mitfahren.",
+    "Der Flughafen RicoReWi International ist ein modernes Terminal: Leitsystem, Check-in, Sicherheitskontrolle mit Scannern, Rollsteige, Gates und Gepäckausgabe. An der Gepäckausgabe kannst du eine 90-Sekunden-Schicht als Koffersortierer machen. Der Hauptbahnhof hat eine neue Halle, Aufzüge, Automaten, ein Klavier zum Spielen und das geheimnisvolle Schließfach 13.",
+    "Vierzehn Menschen leben in der Stadt auf der Straße. Du kannst mit ihnen reden, Essen, Geld oder eine Decke geben und ihre Tiere füttern. Wer dir vertraut, zieht mit deiner Hilfe in ein Zimmer vom Lichtblick. Bei Jule in der Suppenküche kannst du mithelfen.",
+    "Im Figur-Studio gibt es sieben Körperformen von dünn bis dick, dazu Körperhaar, Perücken, Make-up und zwei neue Hauptfiguren: Mateo Reyes und Valentina Cruz."
+   ]
+  },
+  {
    "t": "RicoReWi City",
    "list": [
     "Platz mit Marmorbrunnen, Bänken und Bäumen – hier startest du.",
@@ -1149,6 +1158,12 @@
     "Hecktüren sprengen, vier Säcke einpacken, Polizei abhängen, zu Schrott-Schorsch.",
     "Big Benno öffnet die Türen in halber Zeit, mit Volt gibt es einen Stern weniger."
    ]
+  },
+  {
+   "t": "Schließfach 13 am Hauptbahnhof",
+   "p": [
+    "Der Code ist 734: drei Eingangsbögen plus vier, zwei Bahnsteige plus einer, vier Halte der Linie P1."
+   ]
   }
  ],
  "faq": [
@@ -1247,6 +1262,10 @@
   {
    "q": "Geht es an der Börse um echtes Geld?",
    "a": "Nein. Es gibt nur Funken, also Spielgeld."
+  },
+  {
+   "q": "Wie komme ich an ein Fahrrad oder Motorrad?",
+   "a": "Entweder an einem der Stellplätze in der Stadt oder über Handy → Zweirad. Fahrrad und E-Scooter sind kostenlos."
   }
  ]
 }

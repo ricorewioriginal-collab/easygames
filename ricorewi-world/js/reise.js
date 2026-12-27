@@ -122,5 +122,5 @@
     if (RW.Flug) RW.Flug.tick(dt, t); for (const r of RW.Online.list ? RW.Online.list() : []) if (r.fig && r.pos) for (const v of V) if (v.kind === 'flug' && v.g.visible) { const [x, z] = loc(v, r.pos.x, r.pos.z); if (inBox(v.box, x, z, 1)) r.fig.root.position.y = v.floor(); }
   }
   function near(p) { const v = G.ride; if (!v || !v.near) return null; const [x, z] = loc(v, p.x, p.z); return v.near(x, z); }
-  RW.Reise = { init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; B = RW.Bau; }, build, tick, pre, camDist, clamp, outer, near, sit, loc, wor, V, STOPS, departures, talkTo, folk, FIG, inter, shop, chime, tone, say, horn, timetable, trainAt, now, clock: () => hall && hall.ck, get A() { return A; } };
+  RW.Reise = { init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; B = RW.Bau; }, build, tick, pre, camDist, clamp, outer, near, sit, loc, wor, V, STOPS, departures, talkTo, folk, FIG, inter, shop, chime, tone, ac: () => ac, say, horn, timetable, trainAt, now, clock: () => hall && hall.ck, get A() { return A; } };
 })(typeof window !== 'undefined' ? window : globalThis);

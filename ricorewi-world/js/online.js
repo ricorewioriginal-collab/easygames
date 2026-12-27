@@ -87,6 +87,7 @@
       const last = r.snaps[r.snaps.length - 1];
       if (!last || d.t > last.t) { r.snaps.push({ t: d.t, x: d.p[0], y: d.p[1], z: d.p[2], r: d.p[3] }); if (r.snaps.length > 8) r.snaps.shift(); }
       r.hold = d.h || '';
+      { const e = v => { const c = Math.round(v * 100) % 10; return (c + 10) % 10; }, k = ['drive', 'sit', 'drink'].includes(d.a) ? e(d.p[0]) + e(d.p[2]) * 10 : 0; if (k !== r.code) { r.code = k; if (d.a === r.anim && ctx && ctx.onAnim) ctx.onAnim(r, d.a); } }
       if (d.a === 'dance3' && RW.Tanz) { const e = v => { const c = Math.round(v * 100) % 10; return (c + 10) % 10; }, n = RW.Tanz.byCode(e(d.p[0]) + e(d.p[2]) * 10); if (n) d.a = n; }
       if (d.a !== r.anim) { r.anim = d.a; if (r.fig) { r.fig.play(d.a === 'down' || d.a === 'sit' ? 'idle' : d.a, { fade: 0.2, once: ['jumpStart', 'land', 'yes', 'roll'].includes(d.a) }); if (ctx && ctx.onAnim) ctx.onAnim(r, d.a); } }
       // Ereignisse (Sätze, Chat-Beiträge); beim ersten Sehen nichts nachspielen
@@ -108,7 +109,7 @@
       if (r.needFig && !r.making && r.look) {
         r.making = true; r.needFig = false;
         if (r.look.people && r.look.form == null) r.look.form = 2;
-        E.kit.make(r.sportM ? Object.assign({}, r.look, { sport: r.sportM }) : r.look).then(f => { if (O.remotes[id] !== r) { f.dispose(); return; } if (r.fig) r.fig.dispose(); r.fig = f; r.making = false; f.play(r.anim || 'idle', { fade: 0 }); f.root.position.copy(r.pos); r.car = null; if (ctx && ctx.onAnim) ctx.onAnim(r, r.anim); }).catch(() => { r.making = false; });
+        E.kit.make(r.sportM ? Object.assign({}, r.look, { sport: r.sportM }) : r.look).then(f => { if (O.remotes[id] !== r) { f.dispose(); return; } if (r.fig) r.fig.dispose(); r.fig = f; r.making = false; f.play(r.anim || 'idle', { fade: 0 }); f.root.position.copy(r.pos); r.car = null; if (r.radO) { r.radO.f = f; } if (ctx && ctx.onAnim) ctx.onAnim(r, r.anim); }).catch(() => { r.making = false; });
       }
       // Position zwischen zwei Meldungen einblenden
       const s = r.snaps; if (s.length) {
