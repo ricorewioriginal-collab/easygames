@@ -1363,6 +1363,7 @@
       // Figuren weit weg seltener animieren (spart Leistung)
       const d2 = n.pos.distanceToSquared(G.player.pos), far = d2 > 900, hide = a.id === 'city' && d2 > [1500, 2700, 5200][E.q] && !n.always;   // > ~72 m: ausblenden (große offene Stadt)
       if (n.fig.root.visible === hide) n.fig.root.visible = !hide;
+      if (n.volk && !n.down && !(n.flee > 0)) continue;   // bewegt volk.js (auch Sitzen und Liegen)
       n.skip = (n.skip || 0) + dt; if (hide) { if (n.skip > 1) n.skip = 0; continue; }
       if (!far || n.skip > 0.1) { n.fig.update(n.skip); n.skip = 0; RW.Action.after(n); if (n.kid) { if (n.kid.head) n.kid.head.scale.setScalar(1.32); if (n.kid.chest) n.kid.chest.scale.set(0.82, 1, 0.85); } }
     }
