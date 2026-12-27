@@ -205,7 +205,7 @@
     const G = C.G, p = G.player; C.openPanel(null);
     if (G.act) stop();
     const durReal = clamp(i.dur / 6, 4, 14), sl = o ? slotFor(o, def, i) : null;
-    G.act = { int: i, o, def, t: 0, T: durReal, label: i.label, sl, extra: extra || {}, from: { x: p.pos.x, z: p.pos.z } };
+    G.act = { int: i, o, def, t: 0, T: durReal, label: i.label, sl, extra: extra || {}, from: { x: p.pos.x, z: p.pos.z, y: p.y } };
     if (sl) { p.pos.set(sl.x, 0, sl.z); p.ry = sl.ry; }
     p.seated = !!(sl && sl.kind !== 'use');
     const an = ANIM_MAP[i.anim] || 'idle'; p.fig.play(an, { fade: 0.2 });
@@ -218,7 +218,7 @@
   /** Auf einen festen Platz setzen (z. B. Kinosessel) – Aufstehen wie gewohnt durch Laufen oder Zurück */
   function seat(x, z, ry, y, label, icon, extra) {
     const G = C.G, p = G.player; C.openPanel(null); if (G.act) stop();
-    G.act = { int: { id: 'seat', label, icon: icon || '🪑', dur: 1e9 }, o: null, def: null, t: 0, T: 1e9, label, sl: { x, z, ry, y, kind: 'sit' }, extra: extra || {}, from: { x: p.pos.x, z: p.pos.z } };
+    G.act = { int: { id: 'seat', label, icon: icon || '🪑', dur: 1e9 }, o: null, def: null, t: 0, T: 1e9, label, sl: { x, z, ry, y, kind: 'sit' }, extra: extra || {}, from: { x: p.pos.x, z: p.pos.z, y: p.y } };
     p.pos.set(x, 0, z); p.ry = ry; p.seated = true; p.pose = 'sit'; p.poseY = y; p.fig.play('idle', { fade: 0.2 }); C.renderCmd();
   }
   function runAct(dt) {
@@ -248,7 +248,7 @@
     G.act = null; p.seated = false; p.pose = null; p.poseY = 0; p.poseVar = null;
     document.documentElement.classList.remove('sleeping');
     if (a.sl && a.sl.kind !== 'use') { const ox = a.from.x, oz = a.from.z; p.pos.set(ox, 0, oz); }
-    p.y = 0; p.fig.play('idle', { fade: 0.2 });
+    p.y = a.from && a.from.y > .3 ? a.from.y : 0; p.fig.play('idle', { fade: 0.2 });
     if (byUser && a.shift) { C.toast('Schicht abgebrochen – kein Lohn'); }
     C.renderCmd();
   }
