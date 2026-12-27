@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "d69cef19e2de",
- "generated": "2026-12-27T00:35:00+01:00",
- "commit": "c2664ad1580aa666c3456e9fe4f6271defdcfcd7",
+ "version": "e4d1fa391642",
+ "generated": "2026-12-27T01:31:58+01:00",
+ "commit": "ed9b61155851b322634ce3ca36a586fe490d0ca5",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -19433,8 +19433,8 @@
   },
   {
    "p": "ricorewi-world/js/figur.js",
-   "s": 19261,
-   "h": "dd82223abcf6454e05af00a1006a2e065883809d7c3595ee91a527fedc611658"
+   "s": 19584,
+   "h": "0fa21d30a7e1be289810439e97a74145d03f57cf0a1822b7fd65ae94e4bd00f8"
   },
   {
    "p": "ricorewi-world/js/flug.js",
@@ -19538,8 +19538,8 @@
   },
   {
    "p": "ricorewi-world/js/people.js",
-   "s": 46478,
-   "h": "97ae8c5f12de606e2a8cf18e700d5d55526d3d0c1087eb088ae5313127a555f9"
+   "s": 46505,
+   "h": "5b3b625cbe552b9484f19397e25916864478adb631135c7c30afabb720156287"
   },
   {
    "p": "ricorewi-world/js/peruecke.js",
@@ -19613,8 +19613,8 @@
   },
   {
    "p": "ricorewi-world/js/sport.js",
-   "s": 30197,
-   "h": "69b35de1d35ea176fd3d3a11630dc3314a569b640b856a8370e1cbd1e8dada65"
+   "s": 35910,
+   "h": "ca9bf8ddaa84c2e3ee9f887ad2ac50224d3830f4afaf7a5e27b930a4586fac09"
   },
   {
    "p": "ricorewi-world/js/stadt.js",
@@ -23564,7 +23564,7 @@
   {
    "p": "sync/catalog.json",
    "s": 242304,
-   "h": "114fda11ebc5fde6eefb190a7570eb3e8cde015e5cb2bb480762ddebdb309270"
+   "h": "2744ab4374951b509f03e5600bdcc1cc3139e53b30d80f35b90e5d6ada49d397"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
