@@ -121,3 +121,10 @@ html.talk-on::before, html.talk-on::after { content: ''; position: fixed; left: 
 html.modern.panel-open body #toast, html.touch.modern.panel-open body #toast.show { top: calc(8px + var(--sat)) !important; padding: 7px 13px; font-size: 14px; }
 @media (max-width: 620px) and (orientation: portrait) { .touch.modern.act-on #prompt { left: auto; right: calc(144px + var(--sar)); transform: none; max-width: calc(100vw - 160px); } html.touch.modern.act-on body #eventBar { top: calc(326px + var(--sat)) !important; } }
 @media (max-height: 520px) { .touch.modern #uwProf { right: auto; left: calc(174px + var(--sal)); top: calc(44px + var(--sat)); } .touch.modern.act-on #toast { max-width: 236px; } }
+/* Handy: Ereignisleiste kurz zeigen, klein halten und dann ausblenden – sie lag sonst dauerhaft über der eigenen Figur */
+@keyframes evKurz { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
+html.touch.modern body #eventBar { animation: evKurz 7s ease-in forwards; padding: 6px 12px; max-width: min(62vw, 300px); }
+html.touch.modern body #eventBar b { font-size: 12.5px; line-height: 1.2; }
+html.touch.modern body #eventBar small { display: none; }
+/* Menü und Handy nicht über dem Senderlogo */
+@media (orientation: portrait) { .touch.modern #btnMenu, .touch.modern #btnPhone, .touch.modern.act-on #btnPhone { top: calc(150px + var(--sat)); } }

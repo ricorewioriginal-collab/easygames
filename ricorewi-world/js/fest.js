@@ -342,7 +342,7 @@
     };
     a.updates.push((dt, t) => {
       for (let i = 0; i < beams.length; i++) { const b = beams[i]; b.rotation.z = Math.sin(t * 0.8 + i) * 0.5; b.rotation.x = 0.35 + Math.sin(t * 0.6 + i * 1.7) * 0.3; const bt = RW.Tanz.now() * 124 / 60; b.material.opacity = crew.S && crew.S.slow ? .1 : .06 + .15 * Math.exp(-((bt + (i % 2)) % 2) * 2.4); }
-      ledT -= dt; infoT -= dt; const near = C.G.player && C.G.player.pos.x < -96;
+      ledT -= dt; infoT -= dt; const near = C.G.player && Math.hypot(C.G.player.pos.x + 144, C.G.player.pos.z - 2) < 105;
       if (near && infoT <= 0) { infoT = 1.5; const I = nowInfo(), k = I.artist + '|' + I.title; if (k !== cur.key) { cur.key = k; cur.info = I; crew.set(I).catch(e => console.warn('Show:', e && e.message)); ledT = 0; } }
       if (near) crew.tick(dt, t);
       if (ledT <= 0 && near) { ledT = 0.16; const A = draw(t); if (A.name !== lastAct) { lastAct = A.name; rides.onAct && rides.onAct(A); } }

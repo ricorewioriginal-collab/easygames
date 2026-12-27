@@ -204,7 +204,7 @@
       ev.dancers = []; ev.danceT = 0;
       (async () => { for (let i = 0; i < [5, 8, 12][E.q]; i++) { const an = i / [5, 8, 12][E.q] * 6.28, r = 9.5; const f = await E.kit.make(C.randLook(700 + i)); if (!ev || ev.def.id !== 'flashmob') { f.dispose(); return; } f.root.position.set(fountain.x + Math.cos(an) * r, 0, fountain.z + Math.sin(an) * r); f.root.rotation.y = Math.atan2(-Math.cos(an), -Math.sin(an)) + Math.PI; a.group.add(f.root); f.play('dance'); ev.dancers.push(f); } })();
       ev.objs = []; ev.tick = dt => {
-        ev.dancers.forEach((f, i) => { f.play(RW.Disco.dran('flashmob')); f.update(dt); });
+        const fd = Math.hypot(C.G.player.pos.x - fountain.x, C.G.player.pos.z - fountain.z), da = fd < 75; ev.dancers.forEach(f => { f.root.visible = da; if (!da) return; f.play(RW.Disco.dran('flashmob')); RW.Tempo.fig(f, dt, fd); });
         const p = C.G.player; if (p.emote && p.emote.loop && Math.hypot(p.pos.x - fountain.x, p.pos.z - fountain.z) < 13) { ev.danceT += dt; if (ev.danceT > 15 && !ev.rewarded) { ev.rewarded = true; C.spark(15, 'Flashmob mitgetanzt!'); RW.Life && RW.Life.addMood('partyfun'); } }
       };
     } else if (def.id === 'hunt') {

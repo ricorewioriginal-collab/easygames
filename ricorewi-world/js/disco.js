@@ -25,7 +25,7 @@
   const weg = o => { if (!o.figs) return; const l = o.figs; o.figs = null; l.forEach(f => f.dispose()); };
   let bt = 0; function truppen(dt) {
     const p = G.player.pos, city = G.area.id === 'city'; bt -= dt; if (bt <= 0) { bt = .5; nah = null; for (const o of TR) { o.d = city ? Math.hypot(o.x - p.x, o.z - p.z) : 999; if (!o.figs && o.d < 42) hol(o); else if (o.figs && o.d > 60) weg(o); if (o.mit !== false && o.d < 11 && (!nah || o.d < nah.d)) nah = o; } }
-    const t = now(); for (const o of TR) { if (!o.figs) continue; const id = o.moves ? 't_' + o.moves[Math.floor(t / SLOT) % o.moves.length] : dran(o.id), n = o.figs.length, c = Math.cos(o.ry), s = Math.sin(o.ry); o.figs.forEach((f, i) => { const [x, z] = form(o, i, n, t); f.root.position.set(o.x + c * x + s * z, o.y, o.z - s * x + c * z); f.root.rotation.y = o.ry; f.play(id); f.update(dt); }); }
+    const t = now(); for (const o of TR) { if (!o.figs) continue; const id = o.moves ? 't_' + o.moves[Math.floor(t / SLOT) % o.moves.length] : dran(o.id), n = o.figs.length, c = Math.cos(o.ry), s = Math.sin(o.ry); o.figs.forEach((f, i) => { const [x, z] = form(o, i, n, t); f.root.position.set(o.x + c * x + s * z, o.y, o.z - s * x + c * z); f.root.rotation.y = o.ry; f.play(id); RW.Tempo.fig(f, dt, o.d); }); }
   }
   // ---------------------------------------------------------------- Club: Crowd tanzt gemeinsam, einzelne wippen am Rand
   let ct = 0; function club(dt) {

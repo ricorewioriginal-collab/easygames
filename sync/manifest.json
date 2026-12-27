@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "6dc5bf66b5e4",
- "generated": "2026-12-27T07:12:58+01:00",
- "commit": "6fcc09a772f25ca804fc46a0da4c6a1d3ac460e3",
+ "version": "b2c28f9745ae",
+ "generated": "2026-12-27T11:14:42+00:00",
+ "commit": "6f0f8e7782c8742aacc72604a0cd71c756b3fb89",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -19378,8 +19378,8 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 42216,
-   "h": "fc603b410abab8a2fe760563d2c14ca59fc6583d210b15659ca2a15f55d099fc"
+   "s": 42253,
+   "h": "0dbd27e5b1f7809ee1692072f406d56bdadbaffb714e8b3e666c7f38f6a9c339"
   },
   {
    "p": "ricorewi-world/js/action.js",
@@ -19423,8 +19423,8 @@
   },
   {
    "p": "ricorewi-world/js/disco.js",
-   "s": 10350,
-   "h": "c8c57c0fa9e8be4c0915963f94168493600a493f8e52eca128adf137b93627ed"
+   "s": 10362,
+   "h": "cca79daa53718d1deba2c4fdb631038f4968180eff6c4dcddc32e7cf87777d8c"
   },
   {
    "p": "ricorewi-world/js/districts.js",
@@ -19453,8 +19453,8 @@
   },
   {
    "p": "ricorewi-world/js/fest.js",
-   "s": 53509,
-   "h": "7e0ba2ebde2f01ba45f946081c20bbb1785ece1b5e344eb7df67d7e15e1a672d"
+   "s": 53549,
+   "h": "3eeebadc6e23b65daf01b636d7e6ebb6424906a4474b877ada30a0ecaa7d4be3"
   },
   {
    "p": "ricorewi-world/js/figur.js",
@@ -19478,8 +19478,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 142788,
-   "h": "4ae4e0cc7a89039066bebef10b9cdf6b690bbdcae8032c7ce611d312aacbe753"
+   "s": 143401,
+   "h": "ecd7f5328963fd407cc718825e7907de3c080f65b98a714877d6b4c4326a4ab6"
   },
   {
    "p": "ricorewi-world/js/gespraech.js",
@@ -19533,8 +19533,8 @@
   },
   {
    "p": "ricorewi-world/js/koerper.js",
-   "s": 38968,
-   "h": "92ec16160b75e9f1515d85813dedbe039731c1b8cddac9a006bd08cb2f6115e6"
+   "s": 38521,
+   "h": "1bb0e774c7aa72db7a21c946ad109f32f98aeaaaa20aefb40f300d2448d08cf2"
   },
   {
    "p": "ricorewi-world/js/koll.js",
@@ -19563,8 +19563,8 @@
   },
   {
    "p": "ricorewi-world/js/livecity.js",
-   "s": 29009,
-   "h": "edbc2e07a0fe62f189ad7cb3c56c65a3098f0975e4fc38ac75637e2d89f84f47"
+   "s": 29152,
+   "h": "87c0676dc380b16b20a3bb67fdb74bb761b183c5e890e82eade633b9a56e2f4a"
   },
   {
    "p": "ricorewi-world/js/macht.js",
@@ -19573,8 +19573,8 @@
   },
   {
    "p": "ricorewi-world/js/modern.js",
-   "s": 52821,
-   "h": "cd7decd3bc6f2e46f6a7fa550089d9181e6aa9986aa5926b89c4e3c764f167b6"
+   "s": 52746,
+   "h": "3c8e2a0261358a38bc04f140a53d37986b29089a3740f1be0a1e8ccf22cba0f5"
   },
   {
    "p": "ricorewi-world/js/music.js",
@@ -19593,8 +19593,8 @@
   },
   {
    "p": "ricorewi-world/js/people.js",
-   "s": 49368,
-   "h": "770815738589fe4d55dd1325c6f03ec0d81adf16667d311017af4a1be163fef1"
+   "s": 49549,
+   "h": "3c754a127624132162ef2ddda253d82c6fcf41b155c5ce068da96c008b362554"
   },
   {
    "p": "ricorewi-world/js/peruecke.js",
@@ -19647,6 +19647,11 @@
    "h": "c015493f02fe6dcca3400e653be2a768311758b6f2423d3fa879e3cc5d0ebb96"
   },
   {
+   "p": "ricorewi-world/js/ruhe.js",
+   "s": 4168,
+   "h": "d58f22d4659c8a7caa56996859c0772fecc7848bdaba006848427e7bc443b770"
+  },
+  {
    "p": "ricorewi-world/js/schiff.js",
    "s": 67919,
    "h": "525f5617cd307029eae24d63b34fc2a9f7e98f271080479e5abf4ed5816d5253"
@@ -19683,8 +19688,8 @@
   },
   {
    "p": "ricorewi-world/js/stadt.js",
-   "s": 55006,
-   "h": "d5c0e2038b6cc757b282e220d721b1624e7c738ed19de8fe0ac03ae3a0bc0664"
+   "s": 55018,
+   "h": "05e16abcca5274c65f8b927513161bef35542bc6944f32a007d32275f4d6a6c3"
   },
   {
    "p": "ricorewi-world/js/stil.js",
@@ -19723,13 +19728,13 @@
   },
   {
    "p": "ricorewi-world/js/tanz.js",
-   "s": 41313,
-   "h": "1557b81fd30a0ca8d313f5ea4d19a58f07ab66f7d1784ebc1e0e4b5535ad4ce4"
+   "s": 41371,
+   "h": "e3417fac0f482e9d5a0673a36d576ce85b57ce24971423bb3cafb394e64be045"
   },
   {
    "p": "ricorewi-world/js/tempo.js",
-   "s": 6549,
-   "h": "be923fe76a7bddb55cedafb4d528136f15639200803d6b2ec49a2806e7903a75"
+   "s": 8902,
+   "h": "4a3501cb0b35757b00b321a659503d7535f08e832925dc4d6c59843638414b58"
   },
   {
    "p": "ricorewi-world/js/tiere.js",
@@ -19758,8 +19763,8 @@
   },
   {
    "p": "ricorewi-world/js/volk.js",
-   "s": 5053,
-   "h": "5fe8f933d82ff5d84428cca288ca3991e3e1935a9d06b33daefcc936d890e493"
+   "s": 5069,
+   "h": "6ec2617e71ecef36c4d813166b8a60d29fb6b113f66b8bdcb4d2147642951800"
   },
   {
    "p": "ricorewi-world/js/welt.js",
@@ -19768,8 +19773,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 141807,
-   "h": "9fec9ff4c6be0e8c328a220cc904f47d587a55449d1ba2a0a10a4ca1fed8f087"
+   "s": 141905,
+   "h": "ca3849a08532385665de26e713841cbabf007620149d19409b04447f7265dd8a"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -19783,8 +19788,8 @@
   },
   {
    "p": "ricorewi-world/modern.css",
-   "s": 40822,
-   "h": "e0b5bbbab0ed4e5c1c445c6c3043a1282f0c0a24ac58969248907357a939c4f8"
+   "s": 41472,
+   "h": "226d0185ec602318c19d907423a8ce945afd0c18fd471b13ca853b97a0922fbf"
   },
   {
    "p": "ricorewi-world/style.css",
@@ -23649,7 +23654,7 @@
   {
    "p": "sync/catalog.json",
    "s": 242669,
-   "h": "e1394aed7c757e5bfca6f724e30237d21986dd86856362d26240d983e8be650c"
+   "h": "9c19083fc957f992ba15790e46bb4c937505b9fd0edf4bc99a01ce6969fcb814"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
