@@ -31,6 +31,16 @@
    ]
   },
   {
+   "t": "Neu: Urlaub, Karriere und Körpergefühl",
+   "p": [
+    "Isla Frequenza ist jetzt eine richtige Urlaubsinsel. In der Arena del Sol wechselt alle 70 Sekunden die Live-Show, im Cine Paraíso laufen Filme auf großer Leinwand, im Teatro Coral spielt ein Ensemble drei kurze Stücke, und im Club Flamingo tanzt eine Burlesque-Revue mit Federfächern. Auf der Senderallee stehen alle 13 Sender zum Antippen. Im Hotel Grand Frequenza checkst du bei Inés ein und fährst mit dem Aufzug in deine Suite oder zum Pool auf dem Dach. In einen der vier Strandbungalows kannst du dauerhaft einziehen. Dazu kommen Beachvolleyball, Jetski und Aussichtspunkte.",
+    "Handy → Superstar: Tritt auf der Straße oder auf Bühnen auf und tippe, wenn die Note im Ring ist. Fans bringen dich von der Straßenmusik bis zur Legende. Handy → Berufe: Lieferdienst, Feuerwehr, Rettungsdienst, Müllabfuhr, Küche und Fremdenführung, jeweils mit Aufstieg.",
+    "Bedürfnisse erfüllst du jetzt überall: WC- und Duschhäuser, Imbisswagen und Schlafkojen stehen in der ganzen Stadt. Handy → Bedürfnisse zeigt den Weg. Man sieht deiner Figur an, wie es ihr geht: Sie gähnt, schleppt sich, hält sich den Bauch oder kippt um, wenn du es übertreibst.",
+    "In den Läden Haarscharf und Nadel & Tinte bekommst du neue Frisuren, Haarfarben, Bärte und Tattoos. Mitspieler sehen Frisur, Bart und Tattoos ebenfalls.",
+    "Genussmittel gibt es nur ab 18 und nur, wenn der Action-Modus freigeschaltet ist. Sie haben Folgen: Schwanken, Kater und Strafe am Steuer."
+   ]
+  },
+  {
    "t": "Neu: Zweiräder, Flughafen, Bahnhof und Menschen auf der Straße",
    "p": [
     "In der ganzen Stadt und auf Isla Frequenza stehen Fahrräder, E-Scooter, Roller und Motorräder. Stell dich daneben und drück die Aktionstaste. Über Handy → Zweirad kommt eins direkt zu dir. Auf dem Fahrrad trittst du sichtbar in die Pedale, mit Rennen sprintest du. Unter Befehle findest du Klingel, Hupe und Wheelie. Steht ein Mitspieler mit Auto, Roller oder Motorrad neben dir, kannst du bei ihm mitfahren.",
@@ -1266,6 +1276,10 @@
   {
    "q": "Wie komme ich an ein Fahrrad oder Motorrad?",
    "a": "Entweder an einem der Stellplätze in der Stadt oder über Handy → Zweirad. Fahrrad und E-Scooter sind kostenlos."
+  },
+  {
+   "q": "Meine Figur wird langsam und gähnt. Was tun?",
+   "a": "Sie ist müde. Such dir eine Schlafkoje, dein Zuhause, die Hotelsuite oder einen Bungalow. Unterwegs hilft unter Befehle das Nickerchen."
   }
  ]
 }
