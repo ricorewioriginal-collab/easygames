@@ -23,7 +23,9 @@
     // Kinder in der Stadt (Microsoft Rocketbox, MIT): nur Bewohner, nicht wählbar und immer geschützt
     ['pc_k01', 'f', 'Mila', 'Kind', -2], ['pc_k02', 'f', 'Zoe', 'Kind', -2], ['pc_k03', 'm', 'Emil', 'Kind', -2], ['pc_k04', 'm', 'Noel', 'Kind', -2],
     // Hauptfiguren zum Verlieben (tools/helden-figuren.py, erfunden)
-    ['pc_h1', 'm', 'Mateo Reyes', 'Weißes Hemd, dunkle Hose', 0], ['pc_h2', 'f', 'Valentina Cruz', 'Graues Shirt, Jeans', 0]
+    ['pc_h1', 'm', 'Mateo Reyes', 'Weißes Hemd, dunkle Hose', 0], ['pc_h2', 'f', 'Valentina Cruz', 'Graues Shirt, Jeans', 0],
+    // Kaserne Funkenfels (tools/soldaten-figuren.py)
+    ['pc_bw1', 'm', 'Soldat', 'Feldanzug mit Helm', -1], ['pc_bw2', 'f', 'Soldatin', 'Feldanzug mit Helm', -1], ['pc_bw3', 'm', 'Offizier', 'Feldanzug mit Mütze', -1]
   ];
   /** Kennung → Datei: die ersten 13 behalten ihre Kennung (Story, Spielstände), sehen aber vielfältiger aus */
   const FILE = { pc_c02: 'pc_r00', pc_c01: 'pc_r01', pc_c05: 'pc_r02', pc_c03: 'pc_r03', pc_c07: 'pc_r04', pc_c06: 'pc_r05', pc_c09: 'pc_r06', pc_c04: 'pc_r07', pc_c13: 'pc_r08', pc_c08: 'pc_r09', pc_c14: 'pc_r10', pc_c10: 'pc_r11', pc_c11: 'pc_r12', pc_o03: 'pc_c03', pc_o14: 'pc_c14', pc_o06: 'pc_c06', pc_o07: 'pc_c07' };
