@@ -177,7 +177,11 @@ export function createKayKit({ T, G, TOUCH }) {
           mats.set(k, mm); }
         m.material = mats.get(k); m.castShadow = !TOUCH; m.frustumCulled = false; });
       g.scene.updateMatrixWorld(true); g.scene.traverse(m => { if (m.isSkinnedMesh) m.skeleton.update(); });
-      if (!H['sf' + id]) { const b = new T.Box3().setFromObject(g.scene, true); H['sf' + id] = { h: Math.max(1e-4, b.max.y - b.min.y), y: b.min.y }; }
+      if (!H['sf' + id]) { const b = new T.Box3().setFromObject(g.scene, true); let y0 = b.min.y, h = b.max.y - b.min.y;
+        /* Box3 kennt in dieser three-Fassung keine Knochen: Figuren, deren Skelett die Größe ändert (anime.glb), sonst rund 100-fach zu groß → an der gebeugten Haut messen */
+        const v = new T.Vector3(); let a = 1e9, z = -1e9; g.scene.traverse(m => { if (!m.isSkinnedMesh) return; const n = m.geometry.attributes.position.count, st = Math.max(1, n / 400 | 0); for (let i = 0; i < n; i += st) { m.boneTransform(i, v); v.applyMatrix4(m.matrixWorld); a = Math.min(a, v.y); z = Math.max(z, v.y); } });
+        if (z - a > h * 3) { y0 = a; h = z - a; }
+        H['sf' + id] = { h: Math.max(1e-4, h), y: y0 }; }
       const q = H['sf' + id], sc = (o.h || 1.7) / q.h; c.scale.setScalar(sc); c.position.y = -q.y * sc; if (o.ry) c.rotation.y = o.ry;
       const body = new T.Group(); body.add(c); root.add(body); P.body = body; P.model = c;
       if (g.animations.length) {   // eigene Bewegungen des Modells: Stehen, Gehen/Laufen, Angriff, Tod
@@ -293,23 +297,28 @@ export function createKayKit({ T, G, TOUCH }) {
   /** Viele Requisiten als Instanzen: list = [{k, x, y, z, ry, s}] */
   /** q.h: Zielhöhe statt Faktor (aus der Ruhegröße des Teils) */
   const PH = {};
+  /* in Raster-Zellen (40 m): was außerhalb des Bildes liegt, wird nicht gezeichnet */
   function place(par, list, f) {
     if (!list.length) return;
     props(f).then(m => {
-      const by = {}; for (const q of list) if (m[q.k]) (by[q.k] = by[q.k] || []).push(q);
+      const all = {}, by = {}, kOf = {}; for (const q of list) if (m[q.k]) (all[q.k] = all[q.k] || []).push(q);
+      const tri = {}; for (const k in all) { let t = 0; m[k].traverse(o => { if (o.isMesh) t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); tri[k] = t * all[k].length; }   // nur schwere Sätze (Wälder) teilen, sonst kosten die Zellen mehr als sie sparen
+      for (const k in all) for (const q of all[k]) { const c = tri[k] > 150000 ? k + '|' + Math.floor(q.x / 40) + ',' + Math.floor(q.z / 40) : k; (by[c] = by[c] || []).push(q); kOf[c] = k; }
       const ob = new T.Object3D(), M4 = new T.Matrix4();
-      for (const k in by) {
-        const src = m[k]; src.updateMatrixWorld(true); const inv = new T.Matrix4().copy(src.matrixWorld).invert();
+      for (const c in by) {
+        const k = kOf[c], src = m[k]; src.updateMatrixWorld(true); const inv = new T.Matrix4().copy(src.matrixWorld).invert();
         if (PH[k] === undefined) { const b = new T.Box3().setFromObject(src); PH[k] = Math.max(.05, b.max.y - b.min.y); }
         src.traverse(o => { if (!o.isMesh) return;
           const loc = new T.Matrix4().multiplyMatrices(inv, o.matrixWorld);
-          const im = new T.InstancedMesh(o.geometry, o.material, by[k].length); im.castShadow = !TOUCH; im.receiveShadow = true;
-          by[k].forEach((q, i) => { (q._h || (q._h = [])).push([im, i]); ob.position.set(q.x, q.y || 0, q.z); ob.rotation.set(0, q.ry || 0, 0); ob.scale.setScalar(q.h ? q.h / PH[k] * (q.s || 1) : q.s || 1); ob.updateMatrix(); M4.multiplyMatrices(ob.matrix, loc); im.setMatrixAt(i, M4); });
-          if (by[k].some(q => q.tint)) { const cc = new T.Color(); by[k].forEach((q, i) => im.setColorAt(i, cc.set(q.tint || 0xffffff))); im.instanceColor.needsUpdate = true; }
-          im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere && im.computeBoundingSphere(); im.frustumCulled = false; par.add(im); });
+          const im = new T.InstancedMesh(c === k ? o.geometry : cellGeo(o.geometry), o.material, by[c].length); im.castShadow = !TOUCH; im.receiveShadow = true;
+          by[c].forEach((q, i) => { (q._h || (q._h = [])).push([im, i]); ob.position.set(q.x, q.y || 0, q.z); ob.rotation.set(0, q.ry || 0, 0); ob.scale.setScalar(q.h ? q.h / PH[k] * (q.s || 1) : q.s || 1); ob.updateMatrix(); M4.multiplyMatrices(ob.matrix, loc); im.setMatrixAt(i, M4); });
+          if (by[c].some(q => q.tint)) { const cc = new T.Color(); by[c].forEach((q, i) => im.setColorAt(i, cc.set(q.tint || 0xffffff))); im.instanceColor.needsUpdate = true; }
+          im.instanceMatrix.needsUpdate = true; im.frustumCulled = c !== k; if (c !== k) cellSphere(im); par.add(im); });
       }
     }).catch(e => console.warn('KayKit-Requisiten', f, e && e.message));
   }
+  function cellGeo(g0) { const g = new T.BufferGeometry(); g.index = g0.index; for (const n in g0.attributes) g.setAttribute(n, g0.attributes[n]); for (const q of g0.groups) g.addGroup(q.start, q.count, q.materialIndex); if (!g0.boundingSphere) g0.computeBoundingSphere(); g.userData.bs = g0.boundingSphere; return g; }
+  function cellSphere(im) { const g = im.geometry, b = new T.Box3(), s = new T.Sphere(), M4 = new T.Matrix4(); for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, M4); s.copy(g.userData.bs).applyMatrix4(M4); b.expandByPoint(s.center.clone().addScalar(s.radius)); b.expandByPoint(s.center.clone().addScalar(-s.radius)); } g.boundingSphere = b.getBoundingSphere(new T.Sphere()); }
   /* ein Teil aus place() ausblenden (zerschlagen) */
   const Z4 = new T.Matrix4().makeScale(0, 0, 0);
   function hideQ(q) { for (const [im, i] of q._h || []) { im.setMatrixAt(i, Z4); im.instanceMatrix.needsUpdate = true; } }

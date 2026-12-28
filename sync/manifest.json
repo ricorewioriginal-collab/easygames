@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "f7eb0291035d",
- "generated": "2026-12-28T04:52:37+01:00",
- "commit": "d2ccbe5dea06c49c40ae2e107b3c5221435242ba",
+ "version": "fe95bb4542d0",
+ "generated": "2026-12-28T05:00:01+01:00",
+ "commit": "fcdc7988052de491d5a1e48db62754323d214622",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -24369,7 +24369,7 @@
   {
    "p": "sync/catalog.json",
    "s": 243004,
-   "h": "cad014fe5324829a9fb4f98458515b005ff20aa643eee4e2f9fb27645f517c94"
+   "h": "640ec258857c793a046b39b3f33bdd5a5bdfcb60313e46bf2d03a1109652660b"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -80023,8 +80023,8 @@
   },
   {
    "p": "zotik/assets/index-V9fYmJYD.js",
-   "s": 3111215,
-   "h": "2ec5c4193a414005d66165e96bc57a3415ccf44f3427cfe2974eeced686687c1"
+   "s": 3112599,
+   "h": "ed40b996885a80b7802d168feabce3ce0ed78a206ecc781b0afaa036d13b6c4f"
   },
   {
    "p": "zotik/assets/ktxTextureLoader-DyWJVOPQ.js",
