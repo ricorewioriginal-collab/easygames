@@ -315,14 +315,18 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "FunkhausReality": {
-  "anleitung": "Live-WG im Radiostudio: Du ziehst mit 5 bis 7 Mitbewohnern (Menschen und KI) ins Funkhaus ein, die Hörer schauen zu. Jede Woche hat drei Tage mit je 3 Aktionen (plaudern, kochen, Allianz schmieden, sticheln, Geheimnisse anvertrauen, Gerüchte streuen, Studio-Auftritt, entspannen), dann folgen Wochenaufgabe (Sieger ist immun), geheime Nominierung im Beichtstuhl und das Hörervotum, wer ausziehen muss. Bei den letzten Drei wählen die Hörer den Liebling der Staffel.",
+  "anleitung": "Du ziehst selbst ins Reality-Haus ein und läufst frei durch Loft, Garten und Baustelle. Rede mit deinen Mitbewohnern, schmiede Allianzen, erfülle Aufträge und gewinne in der Arena Macht. Einmal pro Woche wird nominiert, dann muss in der Live-Show jemand gehen. Bei den letzten Drei entscheidet das Finale. Sechs Formate mit eigenen Regeln, online mit bis zu 4 Menschen, dazu ein TikTok-LIVE-Modus, in dem der Chat abstimmt.",
   "steuerung": [
-   "PC: Maus, Aktionen und Knöpfe anklicken.",
-   "Touch: Aktionen und Knöpfe antippen.",
-   "Handys koppeln: Jeder Mensch (bis zu 4) bekommt ein privates Pad für Tagesplan, Nominierung und Wochenaufgabe. Ohne Handy wird das Gerät herumgereicht (Bereit?-Schirm)."
+   "PC: WASD oder Pfeile laufen, E/Enter/Leertaste Aktion (Arena: Springen), Q zweite Aktion, Maus ziehen dreht die Kamera, Tab zeigt die Bewohner, Esc das Menü.",
+   "Touch: links Joystick, rechts Aktionsknopf, Wischen dreht die Kamera.",
+   "Controller: linker Stick laufen, rechter Stick Kamera, A Aktion, X zweite Aktion, Select Bewohner, Start Menü.",
+   "Online: Jeder Mitspieler sieht das Haus auf dem eigenen Gerät und spielt seinen eigenen Bewohner."
   ],
   "tipps": [
-   "Wer beliebt ist, bleibt im Haus."
+   "Schau auf die Eigenschaften im Gespräch und wähle die Antwort, die dazu passt.",
+   "Iss, schlafe und trainiere vor der Arena: Deine Form macht dich schneller.",
+   "Sprich dich vor der Nominierung mit zwei Leuten auf denselben Namen ab.",
+   "Das rote Telefon bringt Glück oder Pech, wer abhebt, trägt die Folgen."
   ]
  },
  "MachMichAus": {
