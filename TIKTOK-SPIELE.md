@@ -64,12 +64,10 @@ TikTok LIVE ──► Brücke (tools/tiktok-bridge.mjs · Node / tools/tiktok-br
 
 Einbinden in `<spiel>/index.html` **nach** dem Spielcode: `<script src="tiktok.js"></script>`.
 
-### Abstimmungen und freier Chat: `onEvent` (optional)
-
-Entscheidet der Chat selbst etwas im Spiel (Zahl oder Name tippen), setzt das Spiel zusätzlich
-`window.EasyGamesStream.onEvent = (ev, profil) => …`. Es bekommt jedes LIVE-Ereignis (`{type:'chat', user, text}`, `gift`, `like` …) vor der
-normalen Belegung; `return true` heißt „erledigt“ (keine Einblendung, kein Chat-Befehl). Außerhalb einer Abstimmung `false` zurückgeben.
-Vorbild: **Urwaldlager** – `anmacha-urwaldlager/js/live.js` (Prüfungswahl, Rauswahl, Krönung, Zuschauer-Joker) und `tiktok.js`.
+**Optional – jeder Kommentar roh:** `window.EasyGamesStream.onEvent(ev, profil)` bekommt jedes LIVE-Ereignis (`chat`, `gift`, `like`,
+`follow` …), bevor die Belegung greift. Gibt es `true` zurück, gilt der Kommentar als verarbeitet. So kann ein Spiel Namen statt fester
+Befehle auswerten (Vorbild: `FunkhausReality/tiktok.js` – Votum per Name oder Zahl, `!rein`, `!rede Mira`; `anmacha-urwaldlager/js/live.js` – zeitlich begrenzte Abstimmungen mit Balken). Die festen Befehle in
+`defaults.commands` trotzdem angeben: Sie erscheinen in der Legende und funktionieren auch mit älteren Fassungen von `stream-tiktok.js`.
 
 ### Regeln
 

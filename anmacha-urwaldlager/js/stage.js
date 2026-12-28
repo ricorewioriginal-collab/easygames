@@ -80,7 +80,7 @@
         const deck = new T.Mesh(new T.BoxGeometry(7, 0.3, 4), wood); deck.position.set(0, 0.15, -1.5); deck.receiveShadow = deck.castShadow = true; sc.add(deck);
         for (let i = -3; i <= 3; i++) { const p = new T.Mesh(new T.CylinderGeometry(0.09, 0.1, 1.2, 6), dark); p.position.set(i, 0.9, -3.4); sc.add(p); }
         const rail = new T.Mesh(new T.BoxGeometry(7, 0.1, 0.1), dark); rail.position.set(0, 1.45, -3.4); sc.add(rail);
-        const board = R.sign(['URWALDLAGER', 'Die Promi-Show im Dschungel'], 3.2, 1.1, { bg: '#5a3a1e', w: 512, h: 176, font: '900 60px system-ui' });
+        const board = this.board = R.sign(['URWALDLAGER', 'Die Promi-Show im Dschungel'], 3.2, 1.1, { bg: '#5a3a1e', w: 512, h: 176, font: '900 60px system-ui' });
         board.position.set(0, 2.6, -3.5); sc.add(board);
         for (const x of [-3.6, 3.6]) {
           const pole = new T.Mesh(new T.CylinderGeometry(0.08, 0.1, 2, 6), dark); pole.position.set(x, 1.15, -1.2); sc.add(pole);

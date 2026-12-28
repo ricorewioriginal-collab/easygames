@@ -332,3 +332,6 @@ kbd.g-switch { background: #2b2b30; color: #fff; border-color: #777; }
 .dot { display: inline-block; width: .95em; height: .95em; border-radius: 50%; border: 2px solid #fff; background: #3fd06b; vertical-align: -.12em; margin: 0 .15em; } .dot.alt { background: #26352c; }
 .tt-on:not(.portrait) .livevote:not(.side) { width: min(620px, calc(100vw - 500px)); min-width: 380px; } .tt-on.portrait .livevote, .tt-on.portrait .ttcards { top: calc(186px + var(--safeT)); }
 .voting .ttcards { top: auto !important; bottom: 22vh; } .voting .lv-r.two { gap: 4px 6px; }
+
+/* Banner unten, wenn ein Gesicht im Bild ist (Krönung) */
+#banner.low { place-items: end center; padding-bottom: max(6vh, env(safe-area-inset-bottom)); }

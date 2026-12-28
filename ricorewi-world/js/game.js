@@ -16,7 +16,9 @@
   let S;
   try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = DEF(); }
   // Umstellung auf echte Figuren: wer noch keine Wahl getroffen hat, bekommt eine passende echte Figur (Baukasten bleibt im Avatar-Studio wählbar)
-  if (S.look && S.look.people === undefined) S.look.people = S.look.body === 'w' ? 'pc_c02' : 'pc_c03';
+  if (S.look && S.look.people === undefined) S.look.people = 'pc_rico';
+  // RicoReWi ist die Hauptfigur: Wer seine Figur nie selbst gestaltet hat, spielt ihn (umziehen und umgestalten geht jederzeit im Handy)
+  if (S.look && !S.figur && !S.ricoHeld) { S.look.people = 'pc_rico'; S.look.body = 'm'; S.look.top = S.look.bottom = S.look.shoes = undefined; } S.ricoHeld = 1;
   if (S.look && S.look.form == null && RW.Form) { let b = 1; try { b = S.look.people ? RW.People.plan(S.look.people).build : 1; } catch (e) { /* normal */ } S.look.form = RW.Form.ALT[b] || 2; }
   let saveT = 0;
   const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 400); };
@@ -39,7 +41,7 @@
   function spark(n, why) { S.sparks += n; hud(); save(); if (why) toast('+' + n + ' ✨ ' + why); }
 
   function openPanel(id) {
-    if (!id) G.panelBack = null; else if (id !== G.panel) G.panelBack = G.panel === 'pMenu' ? 'pMenu' : null;   // aus dem Menü geöffnet → Zurück führt ins Menü
+    if (!id) G.panelBack = null; else if (id !== G.panel) G.panelBack = G.panel === 'pMenu' ? 'pMenu' : id !== 'pPhone' && (G.panel === 'pPhone' || G.vomHandy) ? 'pPhone' : null; if (id === 'pPhone') G.vomHandy = null;   // aus dem Menü geöffnet → Zurück führt ins Menü
     if (G.panel === 'pWeb' && id !== 'pWeb') { const wf = $('webFrame'); if (wf) wf.src = 'about:blank'; }
     document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== id; });
     G.panel = id || null; document.documentElement.classList.toggle('panel-open', !!id); if (id && !$('toast').hidden) { clearTimeout(toast.t); $('toast').hidden = true; }   // alter Hinweis liegt sonst über dem Fenster
@@ -71,13 +73,14 @@
   }
   function back() {
     if (G.panel === 'pTitle') return;
+    if (RW.Kino.an) return RW.Kino._.schluss(true);
     if (G.photo) return RW.Photo.close();
     if (!G.panel && G.build) { if (!RW.Build.cancel()) RW.Build.exit(); renderCmd(); return; }
     if (!G.panel && G.act) return RW.Life.stop(true);
     if (G.panel === 'pAvatar') return closeAvatar();
     if (G.panel === 'pFigur') return RW.Figur.close();
     if (G.panel === 'pTalk') return closeTalk();
-    if (G.panel && G.panel !== 'pMenu') return openPanel(G.panelBack || null);
+    if (G.panel && G.panel !== 'pMenu') { const z = G.panelBack; if (z === 'pPhone') { G.vomHandy = null; return RW.Handy.open(); } return openPanel(z || null); }
     if (G.panel === 'pMenu') return openPanel(null);
     if (G.sub) { G.sub = null; G.cmdSel = 0; renderCmd(); return; }
     openPanel('pMenu');
@@ -147,14 +150,14 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r, y) => collide(a, p, r, y), travel: d => travel(d), today, chatSay: t => sendText(t), openMap: () => openMap(), setRadio: x => setRadio(x), rebuild: () => rebuildPlayer(), showTalk: () => showTalk() };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Modern.init(ctx); RW.Rad.init(ctx); RW.Koerper.init(ctx); RW.Stil.init(ctx); RW.Volk.init(ctx); RW.Insel.init(ctx); RW.Star.init(ctx); RW.Macht.init(ctx); RW.Schiff.init(ctx); RW.Szene2.init(ctx); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
+    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Regen.init(ctx); RW.Kino.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Modern.init(ctx); RW.Rad.init(ctx); RW.Koerper.init(ctx); RW.Stil.init(ctx); RW.Volk.init(ctx); RW.Insel.init(ctx); RW.Star.init(ctx); RW.Macht.init(ctx); RW.Schiff.init(ctx); RW.Szene2.init(ctx); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
     G.player = await makePlayer();
     await enter('city', S.pos);
     spawnSparks();
-    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Tempo.start(G.areas.city); RW.Tempo.warm();
+    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Schilder.build(G.areas.city); RW.Tempo.start(G.areas.city); RW.Regen.build(G.areas.city); RW.Tempo.warm();
     progress(1, 'Fertig!');
     $('loading').hidden = true; $('pTitle').classList.add('ready');
     $('titleName').value = S.name || ''; nameSync(); { const nt = setInterval(() => { if (G.started) return clearInterval(nt); nameSync(); }, 2500); }
@@ -212,7 +215,7 @@
       const p = at || a.spawn, jit = at || a.id === 'home' || a.visit ? 0 : 1; G.player.pos.set(p.x + (Math.random() - 0.5) * 4 * jit, 0, p.z + (Math.random() - 0.5) * 2 * jit);
       /* nicht alle auf denselben Fleck */
       G.player.ry = p.ry != null ? p.ry : a.spawn.ry; G.player.vy = 0; G.player.y = 0;
-      G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = 0.32; G.cam.dist = a.sky ? 6.5 : 5;
+      G.cam.yaw = G.player.ry + Math.PI; G.cam.pitch = a.sky ? 0.13 : 0.24; G.cam.dist = a.sky ? 3.4 : 4;
       await populate(a);
       setRadio(areaStation(a));
       RW.Photo.posePoints(a);
@@ -265,7 +268,7 @@
   function personLook(i) { const r = Math.sin((i + 3) * 7919) * 1e4; return { people: i, body: RW.People.gender(i) === 'f' ? 'w' : 'm', size: 0.96 + (r - Math.floor(r)) * 0.08 }; }
   async function makePlayer() {
     const fig = await E.kit.make(S.look);
-    G.cam = { yaw: Math.PI, pitch: 0.32, dist: 6.5, cx: 0, cy: 0, cz: 0 };
+    G.cam = { yaw: Math.PI, pitch: 0.13, dist: 3.4, sch: 0, cx: 0, cy: 0, cz: 0 };
     return { fig, pos: new T.Vector3(), ry: 0, vy: 0, y: 0, speed: 0, emote: null, emoteT: 0, walked: 0 };
   }
   let rebuildT = 0;
@@ -619,7 +622,7 @@
   function carIn(car) {
     const p = G.player; G.drive = car; car.v = 0; car.ry = car.m.rotation.y;
     p.fig.root.visible = false; p.pos.set(car.pos.x, 0, car.pos.z); p.ry = car.ry; p.y = 0; p.vy = 0; if (car.rad) { RW.Rad.auf(car); sfx(160); G.drivenT = 0; return renderCmd(); }
-    G.cam.dist = Math.max(G.cam.dist, 7.5); sfx(160); if (car.fly) { car.vy = 0; toast(touch ? '🛸 Stick lenkt, ▲ steigt, ▼ sinkt – zum Aussteigen landen' : '🛸 WASD lenkt, Leertaste steigt, C sinkt, Shift = Schub – zum Aussteigen landen', 4600); }
+    if (G.cam.dist < 7.5) G.cam.zuFuss = G.cam.dist; G.cam.dist = Math.max(G.cam.dist, 7.5); G.cam.pitch = Math.max(G.cam.pitch, .24); sfx(160); if (car.fly) { car.vy = 0; toast(touch ? '🛸 Stick lenkt, ▲ steigt, ▼ sinkt – zum Aussteigen landen' : '🛸 WASD lenkt, Leertaste steigt, C sinkt, Shift = Schub – zum Aussteigen landen', 4600); }
     else toast('🚗 Los geht’s! Stick/WASD lenkt, Shift = Gas geben, E = aussteigen');
     G.drivenT = 0; renderCmd();
   }
@@ -632,7 +635,7 @@
     G.drive = null; car.v = 0; if (car.rad) RW.Rad.ab(car);
     const sx = Math.cos(car.ry), sz = -Math.sin(car.ry);   // Fahrerseite (links)
     p.pos.set(car.pos.x + sx * 1.9, 0, car.pos.z + sz * 1.9); collide(G.area, p.pos, 0.35);
-    p.fig.root.visible = true; p.ry = car.ry; G.cam.dist = 6.5; sfx(260); renderCmd();
+    p.fig.root.visible = true; p.ry = car.ry; G.cam.dist = G.cam.zuFuss || 3.4; G.cam.pitch = Math.min(G.cam.pitch, .16); sfx(260); renderCmd();
   }
   function driveCar(dt, mx, mz, mag) {
     const p = G.player, a = G.area, car = G.drive, boost = keys.ShiftLeft || keys.ShiftRight || inp.padSprint;
@@ -1035,9 +1038,9 @@
     if (k === 'body' && v === 'w') S.look.beard = null;
   }
   // Kleiderschrank: echte Figuren (js/people.js) mit Vorschaubild, gratis oder für Funken; Baukasten-Figur bleibt wählbar
-  const outfitOwned = id => { const m = RW.People.byId(id); return m && (m[4] === 0 || (S.outfits || []).includes(id)); };
+  const outfitOwned = id => { const m = RW.People.byId(id); return m && (id === 'pc_rico' || m[4] === 0 || (S.outfits || []).includes(id)); };
   function renderWard() {
-    const real = !!S.look.people, list = RW.People.MODELS.filter(m => m[4] >= 0 || (m[0] === 'pc_rico' && S.name && /^ricorewi$/i.test(S.name)));
+    const real = !!S.look.people, list = RW.People.MODELS.filter(m => m[4] >= 0 || m[0] === 'pc_rico');
     $('avWard').innerHTML = list.map(m => { const on = S.look.people === m[0], own = outfitOwned(m[0]); return `<button type="button" data-outfit="${m[0]}" class="${on ? 'on' : ''}"><img alt="" data-th="${m[0]}" src="${RW.People.thumbCache[m[0]] || ''}"><b>${esc(m[2])}</b><small>${esc(m[3])}</small><em>${on ? '✔ an' : own ? (m[4] ? 'gekauft' : 'gratis') : m[4] + ' ✨'}</em></button>`; }).join('');
     $('avWardSub').textContent = real ? '· echte Figur, ' + list.length + ' Outfits' : '· gerade Baukasten-Figur';
     $('avKit').textContent = real ? '🎨 Lieber Baukasten-Figur (Haare, Farben, Muster selbst wählen)' : '👗 Zurück zur echten Figur';
@@ -1254,7 +1257,7 @@
   let wand = [], wandA = null, wandN = 0, wandT = 0, wandX = 0, wandZ = 0;
   function updateCamera(dt) {
     const c = G.cam, p = G.player; RW.Schiff.vor();
-    if (RW.Talk.camera(dt) || RW.Faden.camera(dt)) return;
+    if (RW.Kino.camera(dt) || RW.Talk.camera(dt) || RW.Faden.camera(dt)) return;
     // Kino-Ansicht: im Kinosessel sitzt man mit Blick auf die ganze Leinwand (Figur ausgeblendet, Blickwinkel passend)
     const sc = G.act && G.act.extra && G.act.extra.screen;
     if (sc && !G.cinemaFree) {
@@ -1289,9 +1292,12 @@
     if (G.indoor) { dist = Math.min(dist, G.indoor.h > 5 ? 5 : 3.8); if (oy > 0) dist = Math.min(dist, Math.max(1.2, (G.indoor.h - .3 - c.cy) / Math.max(.05, oy))); }
     if (G.drive) { const car = G.drive; if (Math.abs(car.v) > 2 && !drag.id) { let d = car.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 1.6); } }
     if (a.id === 'city') dist = RW.Schiff.kam(c.cx, c.cz, c.cy, ox, oz, oy, dist); if (a.id === 'city' && !G.ride) dist = RW.Tempo.sicht(c.cx, c.cy, c.cz, ox, oy, oz, dist, dt);
-    E.camera.position.set(c.cx + ox * dist, Math.max(0.35, c.cy + oy * dist), c.cz + oz * dist);
+    // Schulterblick: zu Fuß steht die Figur etwas links im Bild, wie in großen Open-World-Spielen; Rennen zieht leicht auf
+    const nah = a.sky && !G.drive && !G.ride && !G.build && !G.editing && !G.indoor && !p.pose && dist < 5 ? 1 : 0, ren = nah && (p.speed0 || 0) > 5 ? 1 : 0; c.sch += (nah * Math.min(1, dist / 2.4) - c.sch) * Math.min(1, dt * 5); c.ren = (c.ren || 0) + (ren - (c.ren || 0)) * Math.min(1, dt * 3);
+    const sx = Math.cos(c.yaw) * .46 * c.sch, sz = -Math.sin(c.yaw) * .46 * c.sch, fv = (innerWidth < innerHeight ? 68 : 55) + c.ren * 6; if (Math.abs(E.camera.fov - fv) > .2 && !G.shot) { E.camera.fov = fv; E.camera.updateProjectionMatrix(); }
+    E.camera.position.set(c.cx + ox * dist + sx, Math.max(0.35, c.cy + oy * dist), c.cz + oz * dist + sz);
     if (!a.sky) E.camera.position.y = Math.min(E.camera.position.y, (a.id.startsWith('club:') ? 7.5 : a.id === 'studio' ? 4.7 : a.id === 'arcade' ? 5.2 : a.id === 'esc' ? 19 : a.id === 'escmuseum' ? 10 : a.id === 'kino' ? 12.5 : a.id === 'karaoke' ? 6.6 : 3.4));
-    E.camera.lookAt(c.cx, c.cy, c.cz);
+    E.camera.lookAt(c.cx + sx, c.cy, c.cz + sz);
   }
 
   // Schlaue Bewohner: Superfan folgt dir (bis Autogramm/„in Ruhe lassen“), Journalisten kommen für ein Interview, Gäste schlendern
@@ -1395,11 +1401,13 @@
       if (z !== G.zone) { G.zone = z; $('area').textContent = z ? (z.icon || '📍') + ' ' + z.name : areaName(a); setRadio(z && z.station ? z.station : areaStation(a)); if (z) toast((z.icon || '📍') + ' ' + z.name + (z.hint ? ' – ' + z.hint : ''), 2600); } }
     RW.Koerper.tick(dt); RW.Stil.tick(dt); updateCamera(dt); if (G.area.sky && G.area.id === 'city') G.area.sky.position.set(E.camera.position.x, 0, E.camera.position.z); if (G.roll) E.camera.rotateZ(G.roll); if (G.shake) { E.camera.position.y += (Math.random() - .5) * G.shake; G.shake = 0; }
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    RW.Leben.nach(); RW.Strasse.nach(); RW.Rad.nach(dt); RW.Koerper.nach(dt); RW.Unter.kamera(); RW.Tempo.tick(dt); E.render(); RW.EscMuseum.post(); RW.Screen3D.post(); RW.Tempo.ende(performance.now() - now);
+    RW.Leben.nach(); RW.Strasse.nach(); RW.Rad.nach(dt); RW.Koerper.nach(dt); RW.Unter.kamera(); RW.Kino.tick(dt); RW.Tempo.tick(dt); RW.Regen.tick(dt); E.render(); RW.EscMuseum.post(); RW.Screen3D.post(); RW.Tempo.ende(performance.now() - now);
   }
 
   // ---------------------------------------------------------------- Knöpfe verdrahten
   function wire() {
+    // Zurück-Taste des Handys: schließt Fenster Schritt für Schritt, statt das Spiel zu verlassen
+    try { history.pushState({ rw: 1 }, ''); addEventListener('popstate', () => { if (!G.started || G.panel === 'pTitle') return; history.pushState({ rw: 1 }, ''); back(); }); } catch (e) { /* eingebettet ohne Verlauf */ }
     bindPointer();
     addEventListener('resize', () => E.renderer && E.resize());
     $('cmdList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) runCmd(+b.dataset.i); });
@@ -1414,7 +1422,6 @@
     $('btnPlay').addEventListener('click', async () => {
       if (!G.worldOk) { checkWorld(); return; }
       if (G.starting) return;
-      if (S.help && !S.figur) return RW.Figur.open(() => $('btnPlay').click());   // Neue: zuerst die eigene Figur
       const nm = $('titleName').value.trim().slice(0, 16);
       G.starting = true; const ok = nm ? await nameClaim(nm) : true; G.starting = false; if (!ok) return;
       if (nm && !cloudUser()) { if (nm !== S.name) S.nameTk = ''; S.name = nm; } else if (nm && !S.nameTk) S.name = nm;
@@ -1422,7 +1429,7 @@
       G.started = true; dailyQuests();
       RW.Community.daily(); openPanel(null); setRadio(G.radio); hud(); renderCmd(); save();
       if (S.help) { S.help = false; save(); setTimeout(() => openPanel('pHelp'), 600); }
-      ON.start(onlineCtx()); ON.setArea(G.area.id); netChip();
+      ON.start(onlineCtx()); ON.setArea(G.area.id); netChip(); if (!S.vorspann && !G.pendingArea && G.area.id === 'city' && !/[?&](join|hour)=/.test(location.search)) setTimeout(() => { if (!G.panel || G.panel === 'pHelp' || G.panel === 'pChoice') { const p = G.panel; RW.Kino.vorspann(() => { if (p === 'pHelp') openPanel('pHelp'); }); } }, 900);
       refreshBoards(); setInterval(refreshBoards, 60000); drawCityStatic();
       if (G.pendingArea && G.pendingArea !== 'city') { const a = G.pendingArea; G.pendingArea = null; setTimeout(() => gotoArea(a), 300); }
     });
@@ -1444,7 +1451,7 @@
     $('mSocial').addEventListener('click', () => RW.Site.openSocial());
     $('radioInfo').addEventListener('click', () => RW.Site.openStation(G.area && G.area.station || S.fav));
     $('mPhoto').addEventListener('click', () => RW.Photo.open());
-    $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setMusic').checked = S.music; $('setAmb').checked = S.amb !== false; openPanel('pSettings'); });
+    $('mSettings').addEventListener('click', () => { $('setQ').value = String(E.q); $('setWx').value = S.wetter || ''; $('setMusic').checked = S.music; $('setAmb').checked = S.amb !== false; openPanel('pSettings'); });
     $('mHelp').addEventListener('click', () => openPanel('pHelp'));
     $('mLife').addEventListener('click', () => RW.Life.open());
     $('mRooms').addEventListener('click', () => RW.Social.openRooms());
@@ -1509,6 +1516,7 @@
     $('rchatClose').addEventListener('click', () => roomChat(false));
     $('rchatIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); sendRoom(); } else if (e.key === 'Escape') { e.preventDefault(); roomChat(false); } });
     // Einstellungen
+    $('setWx').addEventListener('change', e => { S.wetter = e.target.value; save(); RW.LiveCity.neuWetter(); });
     $('setQ').addEventListener('change', e => { S.quality = +e.target.value; saveNow(); toast('Grafik wird neu geladen …'); setTimeout(() => location.reload(), 500); });
     $('setAmb').addEventListener('change', e => { S.amb = e.target.checked; save(); });
     $('setMusic').addEventListener('change', e => { S.music = e.target.checked; save(); setRadio(areaStation(G.area)); });

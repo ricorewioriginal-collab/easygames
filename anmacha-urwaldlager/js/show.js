@@ -398,23 +398,27 @@
       rank.forEach((c, i) => { const f = UL.makeFig(c.look); f.root.position.set((i - 1) * 1.6, y0, 0.6); f.root.rotation.y = 0; s.scene.add(f.root); s.figs.push(f); c._fig = f; });
       // Abschlussshow: alle ausgeschiedenen Camper kommen zurück und stehen im Halbkreis
       S.campers.filter(c => !rank.includes(c)).forEach((c, i) => { const sd = i % 2 ? 1 : -1, k = i >> 1, f = UL.makeFig(c.look); f.root.position.set(sd * (3.0 + k * 0.9), y0, -1.8 + k * 0.9); f.root.rotation.y = -sd * 0.9; s.scene.add(f.root); s.figs.push(f); (s.fans = s.fans || []).push(f); });
+      if (s.board) s.board.visible = false;   // dort steht jetzt der Thron
       s.throne = throne(s, y0); s.fw = R.particles(s.scene, { n: 260, size: 0.14, gravity: -2.5, life: 2.2 }); s.updaters.push(dt => s.fw.update(dt));
     });
     st.cine.cut(new T.Vector3(0, 2.2, 6.5), new T.Vector3(0, 1.2, 0));
     st.noClose = true; await recap(st);
     await st.line('mats', 'Die Zuschauer haben abgestimmt. Hier ist das Ergebnis.');
-    UL.Audio.sfx('tense'); await UI.banner('Platz 3', rank[2].name, 1800); await st.mod('third', { n: rank[2].name });
-    UL.Audio.sfx('tense'); await UI.banner('Platz 2', rank[1].name, 1800); await st.mod('second', { n: rank[1].name });
+    // Kamera geht auf den jeweils Genannten
+    const near = (c, d) => { const P = c._fig.root.position; st.cine.move(new T.Vector3(P.x * 1.15, P.y + 1.65, P.z + 2.9), new T.Vector3(P.x, P.y + 1.35, P.z), d); };
+    near(rank[2], 1.4);
+    UL.Audio.sfx('tense'); await UI.banner('Platz 3', rank[2].name, 1800, true); await st.mod('third', { n: rank[2].name }); near(rank[1], 1.4);
+    UL.Audio.sfx('tense'); await UI.banner('Platz 2', rank[1].name, 1800, true); await st.mod('second', { n: rank[1].name });
     const w = rank[0]; S.rank = rank.map(c => c.id);
     await st.line('mats', D.MOD.winner[0][1]);
-    UL.Audio.sfx('drum'); await UL.sleep(UL.bot ? 0.1 : 1.2);
+    UL.Audio.sfx('drum'); near(w, 2.2); await UL.sleep(UL.bot ? 0.1 : 2.4);
     // Krone aufsetzen
     const crowned = UL.makeFig(Object.assign({}, w.look, { hat: 'krone', hatColor: 0xffc000 }));
     crowned.root.position.copy(w._fig.root.position); st.scene.remove(w._fig.root); st.scene.add(crowned.root); st.figs.push(crowned); crowned.play('cheer');
     UL.Audio.sfx('fanfare'); UL.Audio.sfx('cheer'); UL.Audio.music('finale');
     if (st.env && st.env.cheer !== undefined) st.env.cheer = 3;
     st.cine.move(crowned.root.position.clone().add(new T.Vector3(0, 1.6, 3)), crowned.root.position.clone().add(new T.Vector3(0, 1.2, 0)), 1.2);
-    await UI.banner('👑 ' + Show.form(w), w.name, 2600);
+    await UI.banner('👑 ' + Show.form(w), w.name, 2600, true);
     // Auf den Thron, Feuerwerk, alle jubeln
     const tp = st.throne.position; crowned.root.position.set(tp.x, tp.y + 0.3, tp.z + 0.9); crowned.root.rotation.y = 0; crowned.release(); crowned.set('idle'); st.crowned = crowned;
     rank.filter(c => c !== w).forEach((c, i) => { c._fig.root.position.set(i ? 1.7 : -1.7, tp.y + 0.3, tp.z + 1.0); c._fig.root.rotation.y = i ? -0.3 : 0.3; c._fig.play('cheer'); }); (st.fans || []).forEach(f => f.play('cheer'));

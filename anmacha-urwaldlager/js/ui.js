@@ -213,8 +213,8 @@
     const t = document.createElement('div'); t.className = 'toast'; t.dataset.k = text; t.innerHTML = `<i>${icon}</i>${esc(text)}`;
     $('#toasts').appendChild(t); setTimeout(() => t.classList.add('out'), ms); setTimeout(() => t.remove(), ms + 400);
   };
-  UI.banner = (big, small, ms = 2200) => new Promise(res => {
-    const b = $('#banner'); b.innerHTML = `<div class="bn-in"><div class="bn-big">${esc(big)}</div>${small ? `<div class="bn-small">${esc(small)}</div>` : ''}</div>`; b.hidden = false;
+  UI.banner = (big, small, ms = 2200, low = false) => new Promise(res => {
+    const b = $('#banner'); b.classList.toggle('low', low); b.innerHTML = `<div class="bn-in"><div class="bn-big">${esc(big)}</div>${small ? `<div class="bn-small">${esc(small)}</div>` : ''}</div>`; b.hidden = false;
     b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
     UL.after(ms / 1000 * (UL.bot ? 0.1 : 1), () => { b.hidden = true; res(); });
   });
