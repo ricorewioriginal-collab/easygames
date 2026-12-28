@@ -22,7 +22,7 @@
   /** Neue Teile der Stadt stückweise suchen (je Bild ein paar Hundert), statt alle 5 Sekunden alles auf einmal */
   let stapel = null, neuI = null; function suche() {
     if (!stapel) { stapel = [A.group]; neuI = []; } const tag = A.tagMat;
-    for (let n = 500; n > 0 && stapel.length; n--) { const o = stapel.pop(); if (o.isPointLight && !o.userData.pool && !o.userData.spec) { o.userData.spec = 1; o.visible = false; specs.push(o); } if (o.material && tag) { if (Array.isArray(o.material)) o.material.forEach(tag); else tag(o.material); } aufnehmen(o, neuI); const k = o.children; for (let i = k.length - 1; i >= 0; i--) stapel.push(k[i]); }
+    for (let n = 500; n > 0 && stapel.length; n--) { const o = stapel.pop(); if (o.isLight || o.isInstancedMesh) o.layers.enable(5); if (o.isPointLight && !o.userData.pool && !o.userData.spec) { o.userData.spec = 1; o.visible = false; specs.push(o); } if (o.material && tag) { if (Array.isArray(o.material)) o.material.forEach(tag); else tag(o.material); } aufnehmen(o, neuI); const k = o.children; for (let i = k.length - 1; i >= 0; i--) stapel.push(k[i]); }
     if (stapel.length) return false; items = neuI; stapel = neuI = null; specs = specs.filter(l => l.parent); return true;
   }
   const aufnehmen = (o, items) => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && o.frustumCulled && !o.userData.keep) { const g = o.geometry; if (g && g.attributes.position && g.attributes.position.count) { if (!g.boundingSphere) g.computeBoundingSphere(); const m = o.material; o.userData.cr = Math.max(g.boundingSphere.radius, m && m.isMeshBasicMaterial ? .5 : .2); items.push(o); } } };

@@ -33,12 +33,12 @@
   const EBENE = 5; let wk = null, wr = null, seite = 0, letzt = 0, ox = 1e9, oz = 1e9, laeuft = 0;
   function spiegel() {
     const n = E.handy ? 128 : 256, fx = E.fxReady() && !E.fxOff; wr = new T.WebGLCubeRenderTarget(n, { type: fx ? T.HalfFloatType : T.UnsignedByteType, format: T.RGBAFormat, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, encoding: fx ? T.LinearEncoding : T.sRGBEncoding });
-    wk = new T.CubeCamera(.6, 130, wr); wk.children.forEach(c => { c.layers = new T.Layers(); c.layers.set(EBENE); }); U.uUmg.value = wr.texture; U.uMitte.value = new T.Vector3();
+    wk = new T.CubeCamera(.6, E.handy ? 75 : 130, wr); wk.children.forEach(c => { c.layers = new T.Layers(); c.layers.set(EBENE); }); U.uUmg.value = wr.texture; U.uMitte.value = new T.Vector3();
   }
   /** Lichter, Himmel, Palmen und Häuser gehören ins Spiegelbild, Figuren nicht (zu teuer) */
   function ebenen() { const s = E.scene0 || E.scene; s.traverse(o => { if (o.isLight || o.isInstancedMesh || o.userData && o.userData.u) o.layers.enable(EBENE); }); }
   function spiegelTick() {
-    const p = G.player.pos, t = performance.now(), weg = hyp(p.x - ox, p.z - oz); if (!laeuft) { if (weg < 5 && t - letzt < 9000) return; laeuft = 1; seite = 0; ox = p.x; oz = p.z; wk.position.set(p.x, 2.2 + Math.max(0, G.player.y), p.z); wk.updateMatrixWorld(true); ebenen(); }
+    const p = G.player.pos, t = performance.now(), weg = hyp(p.x - ox, p.z - oz); if (!laeuft) { if (weg < 5 && t - letzt < 9000) return; laeuft = 1; seite = 0; ox = p.x; oz = p.z; wk.position.set(p.x, 2.2 + Math.max(0, G.player.y), p.z); wk.updateMatrixWorld(true); }
     if (G.fr2 = (G.fr2 | 0) + 1, G.fr2 % (E.handy ? 4 : 2)) return;
     const r = E.renderer, i = seite === 3 ? 4 : seite, tx = wr.texture; if (i > 5) return; const f = E.scene.fog, su = r.shadowMap.needsUpdate, ex = r.toneMappingExposure; r.shadowMap.needsUpdate = false; if (E.belichtung) r.toneMappingExposure = E.belichtung();
     U.uDa.value0 = U.uDa.value; const da = U.uDa.value; U.uDa.value = 0; tx.generateMipmaps = i === 5; r.setRenderTarget(wr, i); r.render(E.scene, wk.children[i]); r.setRenderTarget(null); U.uDa.value = da; r.shadowMap.needsUpdate = su; r.toneMappingExposure = ex; void f;
