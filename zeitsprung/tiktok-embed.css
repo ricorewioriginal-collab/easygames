@@ -1,0 +1,58 @@
+/* TikTok-LIVE-Modus in der Ausgabe (iframe): eingeloggte Antwort und nummerierte Lücken im Zeitstrahl */
+html.zs-live .timeline{counter-reset:slot}
+html.zs-live .slot{counter-increment:slot;font-size:0!important}
+html.zs-live .slot::after{content:counter(slot);font:800 22px/1 ZSDisplay,sans-serif}
+html.zs-live .zs-locked{border-color:#fff!important;border-style:solid!important;box-shadow:0 0 0 3px #fff,0 0 34px rgba(255,255,255,.35)!important}
+html.zs-live .quiz-options .zs-locked::after{content:"🔒";margin-left:auto;font-size:18px}
+
+/* LIVE-Layout: Frage und alle Antworten sind ohne Scrollen im Bild, sonst kann der Chat nicht mitspielen */
+html.zs-live .host-card,html.zs-live .music-info,html.zs-live .broadcast-head .overline{display:none!important}
+html.zs-live #game{padding-bottom:22px}
+html.zs-live .scoreboard:has(.score-chip:only-child){display:none}
+html.zs-live[data-lv-kind=quiz] .mystery-card{display:none}
+html.zs-live .studio-portal:not(:has(#playMusic:not(.hidden))):not(:has([data-provider=visual])){display:none}
+html.zs-live .timeline{flex-wrap:wrap;overflow:visible}
+html.zs-live .time-card{flex:1 1 84px;max-width:170px;min-height:0;height:auto;padding:7px}
+html.zs-live .time-card small{display:none}
+html.zs-live .time-card .year{font-size:17px}
+html.zs-live .time-card strong{font-size:11px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.zs-live .slot{flex:0 0 34px;min-height:52px;height:auto}
+html.zs-live .next-button{min-height:50px}
+@media (min-width:981px){
+  html.zs-live .show-layout{grid-template-columns:320px minmax(220px,.8fr) minmax(400px,1.2fr)}
+  html.zs-live .studio-col{grid-column:2}
+  html.zs-live .broadcast-head{padding:8px 18px}
+}
+@media (max-width:980px){
+  html.zs-live #game{padding:calc(70px + var(--lv-h,150px)) 12px 12px;gap:7px}
+  html.zs-live .broadcast-head{display:none}
+  html.zs-live .show-layout{flex-direction:column;gap:7px;flex:none}
+  html.zs-live .studio-col,html.zs-live .play-col{gap:7px;align-self:stretch}
+  html.zs-live .score-chip{padding:3px 4px 3px 10px;font-size:12px}
+  html.zs-live .mystery-card{padding:8px 12px;order:-1;border-radius:16px;min-height:0;height:auto}
+  html.zs-live .record-center{display:none}
+  html.zs-live #mysteryTitle{font-size:16px}
+  html.zs-live .portal-top{display:none}
+  html.zs-live .player-box{aspect-ratio:auto;height:64px}
+  html.zs-live .player-box:has(iframe){height:170px}
+  html.zs-live .player-box[data-provider=visual]{height:96px}
+  html.zs-live .player-placeholder{font-size:26px;gap:4px}
+  html.zs-live .portal-bottom{padding:6px}
+  html.zs-live .portal-bottom button{min-height:36px;font-size:12.5px}
+  html.zs-live .challenge{padding:10px 14px;border-radius:16px}
+  html.zs-live #questionTitle{font-size:clamp(15px,4.2vw,20px);margin:4px 0 0}
+  html.zs-live #questionHint{display:none}
+  html.zs-live .quiz-options{grid-template-columns:1fr 1fr;gap:7px}
+  html.zs-live .quiz-options button{min-height:54px;padding:7px 9px 7px 7px;gap:8px;font-size:13px;border-radius:14px;overflow-wrap:anywhere}
+  html.zs-live .quiz-options button b{width:32px;height:32px;border-radius:10px;font-size:14px}
+  html.zs-live .timeline{gap:5px;padding:2px 0 4px}
+  html.zs-live #timelineWrap{padding:9px 10px}
+  html.zs-live .time-card{flex:1 1 58px;padding:6px;border-radius:11px}
+  html.zs-live .time-card .year{font-size:14px;white-space:nowrap}
+  html.zs-live .time-card strong{font-size:10px;-webkit-line-clamp:1}
+  html.zs-live .slot{flex:0 0 28px;min-height:42px;border-radius:10px;padding:0}
+  html.zs-live .slot::after{font-size:16px}
+  html.zs-live .result{padding:9px 13px}
+  html.zs-live .result h3{font-size:14px}
+  html.zs-live .result p{font-size:12px}
+}

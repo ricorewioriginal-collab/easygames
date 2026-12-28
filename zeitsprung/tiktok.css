@@ -1,0 +1,69 @@
+/* ZEITSPRUNG × TikTok LIVE: Chat-Pult, Einblendungen, Finale (Logik: tiktok.js) */
+.live-note{display:none;margin:0 0 12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;line-height:1.45}
+body[data-live=chat] .live-note{display:block}
+body[data-live=chat] #playerRows,body[data-live=chat] #addPlayer,body[data-live=chat] #joinHint{display:none}
+body.live-on .hints{display:none}body.live-on .toast{top:10px}
+.field-live{grid-column:1/-1}
+.live-panel{position:fixed;z-index:5;left:clamp(14px,2.2vw,34px);bottom:22px;width:320px;padding:14px;border-radius:22px;pointer-events:none;
+  background:linear-gradient(150deg,rgba(18,20,44,.88),rgba(9,10,26,.86)) padding-box,linear-gradient(120deg,#25f4ee,#fe2c55) border-box;border:2px solid transparent;box-shadow:0 20px 50px rgba(0,0,0,.5);display:grid;gap:10px}
+.live-panel button{pointer-events:auto}
+.lv-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#lvConn{font:800 10px/1 ZSText,sans-serif;letter-spacing:.12em;padding:6px 9px;border-radius:99px;background:rgba(255,255,255,.12);color:#dfe3ff}
+#lvConn.on{background:#fe2c55;color:#fff}#lvConn.test{background:#ffe14a;color:#141018}
+.lv-duel{display:flex;align-items:center;gap:7px;margin-left:auto}
+.lv-duel small{font:800 10px/1 ZSText,sans-serif;letter-spacing:.1em;color:var(--mute)}
+.lv-duel b{font:800 22px/1 ZSDisplay,sans-serif}.lv-duel i{font-style:normal;color:var(--mute)}
+#lvStudio{color:var(--a)}#lvChat{color:#25f4ee}
+.lv-main{display:flex;align-items:center;gap:12px}
+.lv-main strong{display:block;font:800 16px/1.2 ZSDisplay,sans-serif}
+.lv-main span{display:block;margin-top:4px;font-size:13px;color:#d3d8f5}
+.lv-ring{--deg:calc(var(--p,0)*360deg);flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#0b0c1d 62%,transparent 64%),conic-gradient(#25f4ee var(--deg),rgba(255,255,255,.14) 0)}
+.lv-ring b{font:800 21px/1 ZSDisplay,sans-serif}
+.hurry .lv-ring{background:radial-gradient(#0b0c1d 62%,transparent 64%),conic-gradient(#fe2c55 var(--deg),rgba(255,255,255,.14) 0)}
+.hurry .lv-ring b{color:#ff7088}
+.lv-badges{font:800 12px/1.3 ZSText,sans-serif;color:#ffe14a}
+.lv-bars{display:grid;gap:5px}.lv-bars[hidden]{display:none}
+.lv-bars.many{grid-template-columns:1fr 1fr}
+.lv-bars div{position:relative;display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 10px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.07);font:800 12.5px/1 ZSText,sans-serif}
+.lv-bars div::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:rgba(255,255,255,.2);transition:width .5s}
+.lv-bars .ok{box-shadow:inset 0 0 0 1.5px #47f59a}.lv-bars .ok::before{background:#15804e}
+.lv-bars b,.lv-bars span{position:relative}
+.lv-av{flex:none;width:28px;height:28px;border-radius:50%;padding:2px;display:grid;place-items:center;overflow:hidden;font:800 12px/1 ZSText,sans-serif;color:#fff;background:radial-gradient(#1c1530 60%,transparent 62%),conic-gradient(#25f4ee,#fe2c55,#25f4ee)}
+.lv-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.lv-pops{display:flex;gap:4px;height:28px;overflow:hidden}
+.lv-pops .lv-av{animation:lvPop .4s cubic-bezier(.2,1.6,.4,1)}@keyframes lvPop{from{transform:scale(.2)}}
+[data-phase=reveal] .lv-pops{display:none}
+.lv-best small{font:800 10px/1 ZSText,sans-serif;letter-spacing:.12em;color:#25f4ee}
+.lv-best ol,.lv-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.lv-best li,.lv-list li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.lv-best li i,.lv-list li i{font-style:normal;min-width:20px;text-align:center}
+.lv-best li span:not(.lv-av),.lv-list li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-best li b,.lv-list li b{color:#ffe14a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv-tip{margin:0;font-size:12px;line-height:1.35;color:#c5cbea;min-height:2.7em}
+.lv-actions{display:flex;gap:6px}
+.lv-actions button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.1);font:800 12.5px/1 ZSText,sans-serif;white-space:nowrap}
+.lv-actions button:hover{background:rgba(255,255,255,.2)}.lv-actions #lvSettings{flex:0 0 42px}
+.live-cards{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:8;display:grid;gap:6px;justify-items:center;width:min(92vw,520px);pointer-events:none}
+.lv-card{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:15px;line-height:1.25;border:2px solid transparent;background:linear-gradient(#120d26,#120d26) padding-box,linear-gradient(100deg,#25f4ee,#fe2c55) border-box;box-shadow:0 10px 28px rgba(0,0,0,.5);animation:lvIn .4s cubic-bezier(.2,1.4,.4,1),lvOut .4s 4.3s forwards}
+.lv-card b{color:#ffe14a}@keyframes lvIn{from{transform:translateY(-16px) scale(.85);opacity:0}}@keyframes lvOut{to{opacity:0}}
+.live-fx{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.lv-stamp{position:absolute;left:50%;top:44%;white-space:nowrap;font:900 clamp(28px,6vw,84px)/1.1 ZSDisplay,sans-serif;color:#fff;text-shadow:3px 3px 0 #fe2c55,-3px -3px 0 #25f4ee,0 12px 40px #000;animation:lvStamp 1.9s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes lvStamp{0%{transform:translate(-50%,-50%) scale(2.4);opacity:0}20%{transform:translate(-50%,-50%);opacity:1}80%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(-50%,-50%) scale(1.05);opacity:0}}
+.live-final{width:min(640px,100%);text-align:center}
+.live-final h2{font-size:clamp(23px,4vw,38px);line-height:1.1}
+.lf-score{margin:0;font:800 18px/1.2 ZSDisplay,sans-serif;color:var(--a)}
+.lf-podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end}
+.lf-podium>div{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:18px 18px 8px 8px;background:rgba(255,255,255,.07);min-width:0}
+.lf-podium .p1{grid-column:2;grid-row:1;padding-bottom:34px;background:linear-gradient(#6b5210,rgba(255,225,74,.12))}.lf-podium .p2{grid-column:1;grid-row:1;padding-bottom:20px}.lf-podium .p3{grid-column:3;grid-row:1}
+.lf-podium i{font-style:normal;font-size:26px}.lf-podium .lv-av{width:56px;height:56px;font-size:22px}
+.lf-podium b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lf-podium div>span:last-child{font-size:12px;color:#d3d8f5}
+.live-final .lv-list{text-align:left}
+.ls-status{margin:0;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.45;font-weight:700;background:rgba(255,255,255,.07)}.ls-status.on{background:#0f5d3a}
+.ls-check{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45}.ls-check input{flex:none;width:22px;height:22px;accent-color:#fe2c55}
+@media (max-width:980px){
+  .live-panel{top:62px;bottom:auto;left:12px;right:12px;width:auto;padding:10px;gap:6px 12px;grid-template-columns:1.1fr 1fr;align-items:center}
+  .lv-top,.lv-badges,.lv-actions{grid-column:1/-1}.lv-ring{width:50px;height:50px}.lv-ring b{font-size:17px}.lv-main strong{font-size:13px}.lv-main span{font-size:12px}
+  .lv-tip,.lv-pops{display:none}.lv-bars{grid-column:1}.lv-bars div{height:20px}.lv-best{grid-column:2;grid-row:2/span 2}.lv-main{grid-column:1}.live-panel:has(#lvTopBox[hidden]) .lv-main{grid-column:1/-1}
+  .lv-best li{font-size:12px}.lv-best .lv-av{width:22px;height:22px;font-size:10px}.lv-actions button{min-height:34px}
+  .live-cards{top:58px}
+}

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "f7eb0291035d",
- "generated": "2026-12-28T04:52:37+01:00",
- "commit": "d2ccbe5dea06c49c40ae2e107b3c5221435242ba",
+ "version": "a94262803f08",
+ "generated": "2026-12-28T05:00:01+01:00",
+ "commit": "fcdc7988052de491d5a1e48db62754323d214622",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -13008,8 +13008,8 @@
   },
   {
    "p": "guides/zeitsprung.json",
-   "s": 9736,
-   "h": "3dd42bb52be159e790b6c3c1a6b210e0919ad8adc327087a5facf82d286285b1"
+   "s": 11533,
+   "h": "07902cd636ad4dd297519fc0419f1be42166d11133587611624e55dc85d2b97c"
   },
   {
    "p": "guides/zotik.json",
@@ -24369,7 +24369,7 @@
   {
    "p": "sync/catalog.json",
    "s": 243004,
-   "h": "cad014fe5324829a9fb4f98458515b005ff20aa643eee4e2f9fb27645f517c94"
+   "h": "73f1b1ba79a21c729ffa4e0eb4982be4f01ab9866c6e00dfe8be0615938e67ee"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -26353,8 +26353,8 @@
   },
   {
    "p": "zeitsprung/app.js",
-   "s": 39083,
-   "h": "47895489784ecdc8c50371bd0f456621f35c0ab661ec172dcf869c4731860d00"
+   "s": 40615,
+   "h": "a478331618c06fd7e8e378bf7a1b9fea9a8805c27e02db34083090d1e670d208"
   },
   {
    "p": "zeitsprung/card.png",
@@ -26498,8 +26498,8 @@
   },
   {
    "p": "zeitsprung/index.html",
-   "s": 12156,
-   "h": "9e72e32482d972d0457e9128c9fae8e4a8689b15bcbb91998f30aa94c2774fee"
+   "s": 16545,
+   "h": "38e7f01ca5bfa8ffc8bff36d76a1278f644896f9a3411f883b5a0a48ae5bcf9f"
   },
   {
    "p": "zeitsprung/input.js",
@@ -26540,6 +26540,21 @@
    "p": "zeitsprung/sw.js",
    "s": 2010,
    "h": "f598f2a1693888b657cf26f08ecc28eb8355dadeb7d691cbf375dbfa300a1a05"
+  },
+  {
+   "p": "zeitsprung/tiktok-embed.css",
+   "s": 3725,
+   "h": "6286f13cb17caefe45d5bbd83a406407282b8c993e8fc7ab13f22d4eab8d341a"
+  },
+  {
+   "p": "zeitsprung/tiktok.css",
+   "s": 7520,
+   "h": "dcc9a88c4b8c17a8b8e759d9851a13649b6aaabf47720470497ba8f836f4bec6"
+  },
+  {
+   "p": "zeitsprung/tiktok.js",
+   "s": 26472,
+   "h": "b41b40a40f1346516655fdfbcbb42069dd54175741b768e111fb26e6f1cb455e"
   },
   {
    "p": "zeitsprung/vo/1002pof.mp3",
