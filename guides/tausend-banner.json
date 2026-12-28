@@ -1,0 +1,188 @@
+{
+ "id": "tausend-banner",
+ "handbuch": [
+  {
+   "t": "Ziel des Spiels",
+   "p": [
+    "Du führst einen einzelnen Helden in eine Schlacht mit Hunderten Soldaten. Gewonnen ist sie, sobald der feindliche Heerführer fällt. Verloren ist sie, wenn du besiegt wirst, dein eigener Fürst im Startlager fällt oder die Zeit von 25 Minuten abläuft.",
+    "Das Land, die Höfe und alle Figuren sind erfunden. Nur der Affenkönig Wukong stammt aus der alten Sage „Reise nach Westen“."
+   ]
+  },
+  {
+   "t": "Hauptmenü und Modi",
+   "list": [
+    "Feldzug: Wähle Kranichhof, Tigerhof oder Lotushof. Jeder Hof hat fünf Schlachten mit eigener Geschichte. Eine gewonnene Schlacht öffnet die nächste.",
+    "Freie Schlacht: Jedes bereits gewonnene Gefecht mit jedem Helden noch einmal spielen. Die erste Schlacht jedes Hofs ist immer offen.",
+    "Prüfungen: „Tausend Banner“ verlangt 1.000 besiegte Gegner in 10 Minuten. „Letzte Mauer“ schickt endlose Wellen.",
+    "Zu zweit: geteilter Bildschirm an einem Gerät. Spieler 2 nutzt einen Controller; sind zwei angeschlossen, spielt jeder mit seinem eigenen.",
+    "Schmiede: Jade in dauerhafte Verbesserungen für alle Helden stecken.",
+    "Rekorde, Optionen und Anleitung."
+   ]
+  },
+  {
+   "t": "Bedienung",
+   "list": [
+    "Touch: linke Hälfte ziehen = laufen, rechte Hälfte ziehen = Kamera. Knöpfe: Schlag, Wucht, Zorn, Sprung, Rolle, Block (halten), Pferd, Pause.",
+    "Tastatur und Maus: WASD oder Pfeile, J/Linksklick Schlag, K/Rechtsklick Wucht, L oder R Drachenzorn, Leertaste Sprung, C oder Strg Rolle, Umschalt Block, F Pferd, Q/E oder Maus Kamera, V Kamera ausrichten, M Karte, P oder Esc Pause.",
+    "Controller: linker Stick laufen, rechter Stick Kamera, X Schlag, Y Wucht, B Drachenzorn, A Sprung, LB oder LT Block, RB Rolle, RT Pferd, R3 Kamera ausrichten, Select Karte, Start Pause.",
+    "Fernbedienung: Pfeile laufen, OK Schlag, OK gedrückt halten Wucht, Zurück Pause. Die Kamera folgt von selbst."
+   ]
+  },
+  {
+   "t": "Ketten aus Schlag und Wucht",
+   "p": [
+    "Drücke Schlag mehrmals hintereinander für eine Kette. Ein Wuchtangriff beendet sie, und je nachdem, wie viele Schläge davor kamen, passiert etwas anderes."
+   ],
+   "list": [
+    "Nur Wucht: Elementwelle nach vorn.",
+    "1 Schlag, Wucht: schleudert Gegner in die Luft. Danach kannst du mit Sprung hinterher.",
+    "2 Schläge, Wucht: schnelle Trefferfolge, betäubt.",
+    "3 Schläge, Wucht: Rundumschlag, stößt alle weg.",
+    "4 Schläge, Wucht: Hochwerfen und Aufprall.",
+    "5 Schläge, Wucht: Elementschlag mit großer Fläche. Dafür brauchst du mindestens eine Waffe aus Eisen.",
+    "Schlag im Sprung und Wucht im Sprung (Bodenschlag). Schlag aus vollem Lauf: Sturmangriff."
+   ]
+  },
+  {
+   "t": "Leisten und Anzeige",
+   "list": [
+    "Grün: Leben. Unter 30 Prozent wird die Leiste rot.",
+    "Blau: Drachenzorn. Er füllt sich durch Treffer, eigene und eingesteckte. Ist er voll, macht dich der Zornangriff unverwundbar. Unter 30 Prozent Leben wird daraus der Wahre Drachenzorn mit mehr Schaden und Element.",
+    "Oben in der Mitte: Leben des nächsten Offiziers oder Lagerhauptmanns.",
+    "Karte: Quadrate sind Lager, Kreise sind Offiziere, Balken quer über einem Weg sind geschlossene Tore. Die gelbe Leiste unter einem Lager zeigt, wie viel Kraft es noch hat.",
+    "Moral: das Kräfteverhältnis beider Seiten."
+   ]
+  },
+  {
+   "t": "Lager, Tore und Moral",
+   "p": [
+    "Jedes feindliche Lager hat eine Zahl von Wachen. Jeder besiegte Gegner senkt sie, der Lagerhauptmann mit Schild um ein Drittel. Ist sie leer, gehört das Lager dir, die Banner wechseln die Farbe und angrenzende Tore öffnen sich.",
+    "Feindliche Offiziere können Lager zurückerobern, wenn sie länger unbewacht bleiben. Hohe Moral hilft deinen Verbündeten in Gefechten, die du gerade nicht siehst."
+   ]
+  },
+  {
+   "t": "Schlachtross",
+   "p": [
+    "Rufe dein Pferd mit der Pferdetaste. Steht es neben dir, steigst du mit derselben Taste auf und wieder ab. Im Galopp überrennst du Soldaten, Schlag und Wucht schlagen nach rechts und links. Schwere Treffer von Offizieren werfen dich ab."
+   ]
+  },
+  {
+   "t": "Gegenstände",
+   "list": [
+    "Teigtasche: heilt etwa ein Fünftel. Große Teigtasche: heilt ganz.",
+    "Blaue Kalebasse: füllt den Drachenzorn.",
+    "Rotes Schwert, blauer Schild, grüner Ring: doppelter Angriff, halber Schaden oder mehr Tempo für 25 Sekunden.",
+    "Jade: Währung der Schmiede.",
+    "Rote Kiste: Waffe. Sie zählt für den Rang der Waffe deines Helden.",
+    "Kisten und Krüge kannst du zerschlagen."
+   ]
+  },
+  {
+   "t": "Fortschritt",
+   "p": [
+    "Helden sammeln Erfahrung und steigen bis Stufe 50 auf. Erbeutete Waffen verbessern den Rang: Bambusgriff, Eisen (3 Waffen), Stahl (8), Drachenstahl (16), Himmelsklinge (28). Ab Eisen sind fünf, ab Stahl sechs Schläge in Folge möglich.",
+    "Der Spielstand liegt auf dem Gerät. Mit der Google-Anmeldung folgt er dir auf andere Geräte. Auch nach einer Niederlage bleiben Erfahrung, Jade und Waffen erhalten."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Für den Einstieg",
+   "list": [
+    "Beginne mit Lin Yao im Kranichhof: schnelle Klinge, ausgewogene Werte.",
+    "Halte dich an den Auftrag oben links. Er führt dich durch die Tore.",
+    "Nutze oft „3 Schläge, Wucht“, sobald du umringt bist.",
+    "Zerschlage Krüge und Kisten, bevor du ein neues Lager angreifst."
+   ]
+  },
+  {
+   "t": "Gegen Offiziere",
+   "list": [
+    "Block hebt Ketten auf. Nach dem letzten Hieb des Gegners ist deine Lücke.",
+    "Wirf Offiziere mit „1 Schlag, Wucht“ hoch und schlage in der Luft nach.",
+    "Nach vielen Treffern hintereinander bricht ein Offizier aus und schlägt schwer zurück. Rolle dann zur Seite.",
+    "Der Drachenzorn trifft Offiziere besonders gut, wenn wenige Soldaten dazwischen stehen."
+   ]
+  },
+  {
+   "t": "Schlachtführung",
+   "list": [
+    "Bei einem Hilferuf entscheidet, wer ruft: Fällt der Fürst im Startlager, ist die Schlacht vorbei. Das Pferd bringt dich schnell zurück.",
+    "Auf offenen Plätzen warten oft Hinterhalte. Geh mit voller Zornleiste hinein.",
+    "Wasser, Klippen und Mauern sind Grenzen. Dränge Gegner dorthin, dann können sie nicht ausweichen."
+   ]
+  },
+  {
+   "t": "Für Profis",
+   "list": [
+    "Rang S gibt es für viele besiegte Gegner (ab 320), wenig Zeit (unter 9 Minuten) und wenig eingesteckten Schaden.",
+    "Höhere Schwierigkeit bringt mehr Erfahrung, Jade und Punkte.",
+    "Der Wahre Drachenzorn lohnt sich: Halte dich im Finale kurz unter 30 Prozent Leben und zünde ihn dann."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Kranichhof",
+   "steps": [
+    "Das Krähenbanner: Mühlendorf oder Westlager, dann Krähenfort. Das Fort öffnet das Tor zum Rabenthron. Besiege Gu Yan.",
+    "Die Brücken von Kranichfurt: Über die Mondinsel zur Reiherinsel, dann Uferlager. Es öffnet die Flussburg. Besiege Huo Lei.",
+    "Nebel im Bambusmeer: Ahnentempel erobern, über den Schlangenpfad zum Jadetempel. Alternative über Dorf und Schattenlager. Besiege Ye Ming.",
+    "Feuer auf dem Glutfluss: Signalturm im Westen erobern, dann brennt die Flotte. Über den Nordkai zum Flaggschiff und Hai Lang besiegen.",
+    "Der Aschenthron: West- oder Ostviertel, innerer Hof, Drachentreppe, Thron. Besiege Mo Jue."
+   ]
+  },
+  {
+   "t": "Tigerhof",
+   "steps": [
+    "Blut am Eisenpass: Falkenhorst, Erstes Tor, Zweites Tor, Zitadelle. Besiege Gu Yan.",
+    "Streit um die Krähenfelder: Westlager, Krähenfort oder Ostlager. Besiege Fürst Bai.",
+    "Sturm auf den Winterhafen: Lagerhäuser, Nordkai, Flaggschiff. Besiege Xia Lan.",
+    "Die Schattenprobe: Ahnentempel oder Dorf und Schattenlager, dann Jadetempel. Besiege Ye Ming.",
+    "Der Aschenthron: wie beim Kranichhof, mit Bai Qing und Zhao Feng als Hilfe."
+   ]
+  },
+  {
+   "t": "Lotushof",
+   "steps": [
+    "Das versteckte Dorf: Dorf befreien, dann über das Schattenlager zum Jadetempel. Besiege Gu Yan.",
+    "Blüten auf dem Wasser: Inseln, Uferlager, Flussburg. Besiege Fürst Bai.",
+    "Durch das Eiserne Tor: Falkenhorst, beide Tore, Zitadelle. Besiege Huo Lei.",
+    "Die gestohlene Flotte: Alte Werft, Lagerhäuser, Nordkai, Flaggschiff. Besiege Hai Lang.",
+    "Der Aschenthron: wie beim Kranichhof, mit Lin Yao und Huo Lei als Hilfe."
+   ]
+  },
+  {
+   "t": "Freischaltungen",
+   "list": [
+    "Mo Jue, der Aschenkanzler: gewinne mit einem beliebigen Hof die fünfte Schlacht.",
+    "Affenkönig Wukong: besiege insgesamt 10.000 Gegner."
+   ]
+  },
+  {
+   "t": "Prüfungen",
+   "list": [
+    "Tausend Banner: Bleib in Bewegung und nutze Flächenangriffe. Helden mit Stab, Glefe oder Hammer sind am schnellsten. Nach je 150 Gegnern erscheint ein Offizier.",
+    "Letzte Mauer: Jede zweite Welle bringt einen Offizier. Teigtaschen gibt es nach jeder Welle, eine große nach jeder dritten."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Das Spiel ruckelt. Was hilft?",
+   "a": "Stelle in den Optionen die Grafik auf „Sparsam“. Das Spiel senkt die Auflösung auch von selbst, wenn die Bildrate fällt."
+  },
+  {
+   "q": "Wie spielt man zu zweit?",
+   "a": "Im Hauptmenü „Zu zweit“ wählen und einen Controller anschließen. Spieler 1 nutzt Tastatur und Maus oder den ersten von zwei Controllern."
+  },
+  {
+   "q": "Warum ist das Tor zu?",
+   "a": "Tore öffnen sich, wenn du ein angrenzendes Lager eroberst. Auf der Karte sind sie als Balken quer über dem Weg eingezeichnet."
+  },
+  {
+   "q": "Verliere ich etwas, wenn ich scheitere?",
+   "a": "Nein. Erfahrung, Jade und gefundene Waffen bleiben."
+  }
+ ]
+}

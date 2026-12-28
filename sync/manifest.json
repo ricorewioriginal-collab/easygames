@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "3977174127ad",
- "generated": "2026-12-28T08:17:31+01:00",
- "commit": "a99d16b2135179ccf5d2e61e55051bf966f91150",
+ "version": "0cb0e7e581fc",
+ "generated": "2026-12-28T13:19:28+00:00",
+ "commit": "baa2491a722419af520a179e7039d997a60d0e69",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -9193,8 +9193,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3017,
-   "h": "50b0ab8aff8b7402f67d4122765a08ec3222490a293bc2fe48cd70581c41272d"
+   "s": 3045,
+   "h": "c504ed9037c97096cf26eaf7907a14d38ac678b4c0c6623b53d79deaa82e9e2b"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -12498,8 +12498,8 @@
   },
   {
    "p": "games.js",
-   "s": 53180,
-   "h": "28ad234a41925c1da9c3b67c515df27c17e1e02875dc1e1f19ae4a91dd40bb02"
+   "s": 53931,
+   "h": "6cc88e45118d7ce1942033707efbd08a54a4f4d8c5c81a0b20dbfa11e623a92b"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12578,8 +12578,8 @@
   },
   {
    "p": "guides.js",
-   "s": 170350,
-   "h": "08d07bd942e35ed443b4389748afd7e0c62083f876824127cecbedcb92727357"
+   "s": 171950,
+   "h": "4a07b1865fbe9f4dff841f158afe77c57188a9bdcc83b37f1b87b9032219db97"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -12945,6 +12945,11 @@
    "p": "guides/taschi.json",
    "s": 46399,
    "h": "34ad6952cbbfe0d8f7b45ddb4b78120131a254aaa89ed0f171f05bf39eefe794"
+  },
+  {
+   "p": "guides/tausend-banner.json",
+   "s": 9582,
+   "h": "f34496dae0060de1a9f067496086e2179eab63c61ba0f52ab8e0091004f03323"
   },
   {
    "p": "guides/tortenschlacht.json",
@@ -13643,8 +13648,8 @@
   },
   {
    "p": "modes.js",
-   "s": 3339,
-   "h": "ed565238ad41a2060f37ce67412219ec0d99931d546d893bd9ad22b662f6edb7"
+   "s": 3376,
+   "h": "3c11eb8abf30507a3e9e9101dbc2e648f81ded65f618915dc6780d53bc4422f6"
   },
   {
    "p": "partyverse/app/assets/BufferGeometryUtils-DMBVqCOs.js",
@@ -24368,8 +24373,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 243004,
-   "h": "2be58955066105b5238907578ab45ce1cb9ea39660a7bed05c5b0d1eca05807e"
+   "s": 245878,
+   "h": "1e36e6e93480464ee6f0acd560824af58e7f5ce244de3b382eeb39169ce20864"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -25202,6 +25207,641 @@
    "h": "722bcf0e7eabd6475f355575a277281e7e06f4b502f56bec7941107073f113e2"
   },
   {
+   "p": "tausend-banner/assets/fig/soldat.json",
+   "s": 28819,
+   "h": "9270741c12af3ebfa5ba9b6edc405d48516948b1be67f7921a6acac5690b5d4e"
+  },
+  {
+   "p": "tausend-banner/assets/fonts/OFL.txt",
+   "s": 5424,
+   "h": "0defe4807af026ba4e576d25f0ec6a40a6890e4ed749e953ac53b8af479d666b"
+  },
+  {
+   "p": "tausend-banner/assets/fonts/notoserif-black.woff",
+   "s": 21832,
+   "h": "15a8eeec227a745b41b66509e79002db97c12624b76c1fac5e8b6b06719e4e49"
+  },
+  {
+   "p": "tausend-banner/assets/fonts/notoserif-bold.woff",
+   "s": 22096,
+   "h": "e3e950013fc435e3c5f1fd7a2c19c5c2795c88ad08685c2f6c0056ab269da803"
+  },
+  {
+   "p": "tausend-banner/assets/fonts/saira-600.woff2",
+   "s": 17980,
+   "h": "d20f5b8d2d6a1a236cf776fa3ac0bec671503824cbed5dedf656b61930dc87ee"
+  },
+  {
+   "p": "tausend-banner/assets/fonts/saira-800.woff2",
+   "s": 17984,
+   "h": "5afa98eefcd54d5e7c4d9e5dc5a01a8ae61dc6ad91e2bbc0aaed82525063ae91"
+  },
+  {
+   "p": "tausend-banner/assets/music/battle1.mp3",
+   "s": 829484,
+   "h": "48e02177ca0e174fed4554eb58d7086d9cb18ff262fb79c48fd9eeb22b5106f6"
+  },
+  {
+   "p": "tausend-banner/assets/music/battle2.mp3",
+   "s": 731838,
+   "h": "4bdc40ac96c6653a536334f71a168c9548165231386cc93c1c9435a1464d4f6f"
+  },
+  {
+   "p": "tausend-banner/assets/music/lose.mp3",
+   "s": 98787,
+   "h": "80abe431bfb1357135dade36986e422bb90a3539bcad89bcae93209c50460848"
+  },
+  {
+   "p": "tausend-banner/assets/music/menu.mp3",
+   "s": 761461,
+   "h": "5a548ac88f4dac7c28f6126f0bca12639785f5c6aa96b5158960d07d25e8bc10"
+  },
+  {
+   "p": "tausend-banner/assets/music/win.mp3",
+   "s": 106101,
+   "h": "bd57d7ff3e9c0794e0d1e15b2b767807bf899c4d2864f925e00e822ec8e2ad24"
+  },
+  {
+   "p": "tausend-banner/assets/nature.glb",
+   "s": 2470200,
+   "h": "e80a87bfcac66310288d0e33b78ea340486078ed291ca8a4efcd622c24efa998"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/ambient.mp3",
+   "s": 384984,
+   "h": "8602dbdeb37a9b05448cdcaa37209524f056342bc39aa1db3f4c127ceb73dfe7"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/block1.mp3",
+   "s": 3387,
+   "h": "f72ac4461c9c832530e9f07f95e68cd16ba542993463344cd292c2a4f5e613cf"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/block2.mp3",
+   "s": 3387,
+   "h": "c808d4fa78b8b1d8acc331bba05de5a1a869775e593f23386eb2009e5322ea85"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/bow.mp3",
+   "s": 3805,
+   "h": "037704166fc249fca65ca2bdf8d4b80a20b5826b8cead7545df7dffd3ff0bb04"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/clash1.mp3",
+   "s": 4641,
+   "h": "5a7ea8514fadef8d42c9cf582bff645202a0b3f634f9e925e99f754a354d11b6"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/clash2.mp3",
+   "s": 4641,
+   "h": "c65fd8a3fb14692fa65d16915719ff340e21d273de5a6cacef797261b7eaede6"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/clash3.mp3",
+   "s": 4641,
+   "h": "e91681a03b81f7f81160cca207ba0bcd0e1f03aad31a04fdc5b5e47d6c8602cc"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/click.mp3",
+   "s": 1925,
+   "h": "74f27f869fc5d1c52f945d107fa2d745e33825011a53cdd205afd6db52f33dd5"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/cry1.mp3",
+   "s": 3178,
+   "h": "0d1133f7a0b4dff2f7920d2dea3f740b4354db03e9ef2f7eb57da64ed52dd418"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/cry2.mp3",
+   "s": 2551,
+   "h": "77aa88802afba310ba2d638dd09e504a113fc1819e269126b999f24c48ebb1d2"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/cry3.mp3",
+   "s": 4014,
+   "h": "f9d9fcb1a41540d90273c173827951552e30d78c94eac8536478bfa28b21aaa8"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/cry4.mp3",
+   "s": 2760,
+   "h": "5d40c27936a04407db7c8dbeaef26cc98fcaf5c49fc3d536856e0166b005dad8"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/cry5.mp3",
+   "s": 2551,
+   "h": "8cd7555f5d46a2eb3f6524bd26b905a79c2c1d1d057d035a3ccc085ed1a69472"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/cry6.mp3",
+   "s": 3805,
+   "h": "1a8f90ba948488b456a604354ff6ffd5f1084a8bdfd9cc3ac3cbce9d89d25209"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/door-1.mp3",
+   "s": 11956,
+   "h": "3fa72910c0c2bbcf6a32a1feb6016e27ec35080a0203463cda553cf664efa1d6"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/drum.mp3",
+   "s": 9448,
+   "h": "f728daa27449b7ff0380ca528082ba85f96a834e86a31d27737169ebfd03d0c6"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/elem_fire.mp3",
+   "s": 7776,
+   "h": "578cd84f6f5d73ee98fcac8a74b1365991cb4685c9b84c90e31c72ab52aa493a"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/elem_ice.mp3",
+   "s": 7776,
+   "h": "5c740338b4edea4232791fe7ec5c92b69e1c464f5ed0a66bb39c8d565d7fc249"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/elem_light.mp3",
+   "s": 7776,
+   "h": "d662853d0d300f0922f8e15d44bc31663f921599e78687c0a260a1d1f424fe09"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/elem_none.mp3",
+   "s": 7776,
+   "h": "0fcb73b3defdd521cd0051ac282d4a458075e3c25fddb860ed1ccd8dfb0a443a"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/elem_thunder.mp3",
+   "s": 7776,
+   "h": "9805b38d11b130df42d3981f07e596ab21f577c27e8c502ec05a0ec415a896bb"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/elem_wind.mp3",
+   "s": 7776,
+   "h": "e02a73dec36b70e2b6553d3b2d5c0d8a994d816b1c2d43d91b9412a11004bdb1"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/explosion-1.mp3",
+   "s": 39228,
+   "h": "6e6fe160e16d2cdda57407919b37e322b6830444bf0274ae272bb77074ea7eca"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/gong.mp3",
+   "s": 36615,
+   "h": "b3fffe8a9aaee64454e3f3725c3c0c45e8ad34be6eec968a51851957031635e8"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/gongLow.mp3",
+   "s": 36615,
+   "h": "066b1e6e5b004f8eb730c6f254e367e9d594ad97d7d08411d7c77d5c0931cad1"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/harvestWood-1.mp3",
+   "s": 6941,
+   "h": "070493741e1be22ea0f9ac0c78f9cd1f629a7992bc5a962b611166e1881a696c"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/harvestWood-2.mp3",
+   "s": 7881,
+   "h": "323b8fb977413ee3c07e1dad041eac4eba7a6c2a650449b55058f80e2766eb02"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/heavy1.mp3",
+   "s": 4641,
+   "h": "0780612fe6af32cbff1856e9305d96465126af26ec94d4603e0dffb9d1e9c5e3"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/heavy2.mp3",
+   "s": 4641,
+   "h": "b34664c49de99a3afc26397419199c14bcb832ee0102b09b55afbc6ba3972f87"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/hit1.mp3",
+   "s": 2342,
+   "h": "2fffdfaf044c38ce29249abb4f15ed1f0c934c18f034a9eeeecf2ce6ede5cdea"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/hit2.mp3",
+   "s": 2342,
+   "h": "3bafd68b5a1d7d9b9f3300590c2e4ac512f8dc33a3e3571a6f790fcadc90ce9b"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/hit3.mp3",
+   "s": 2342,
+   "h": "e0a0b8a027719a3e3aa4b49ad7f4e322d6a63b392b0cfcd62187d28c096109ef"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/hoof.mp3",
+   "s": 1506,
+   "h": "13f3e589d8df6d7c1eb6cb7d3d5877db308d8ecea726ed973eb5cb8cee2575a9"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/horn.mp3",
+   "s": 15299,
+   "h": "d0eca1edac0b8654966b14ffe8cb3205489c8ec49b553014b173e582622dbaad"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/horn2.mp3",
+   "s": 15717,
+   "h": "27769fdba5a921710b54ca4438470ef03b0b1149fbfde62038c7bf78ea3d9eda"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/horse.mp3",
+   "s": 13773,
+   "h": "db75edb20672b617af47fd5b4a663e4453e6689897ae471f2d5e3e4ca43abb1e"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/hover.mp3",
+   "s": 1612,
+   "h": "de28c4373e0d8699c6281a85bf089c793705cc769525c341a2f13f2eca9bb5a6"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/hurt-1.mp3",
+   "s": 5060,
+   "h": "0c60ad929bf5f31377d7998359c7d3d3b73d60b1e3d308d4f7562336bb99676c"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/hurt-2.mp3",
+   "s": 5687,
+   "h": "36ab64e8a9d27d0adc691887befb11b19c7b0d6341ab97b0a20cee1d67625b6a"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/item.mp3",
+   "s": 6104,
+   "h": "feb1721ac5e29ea8aa582f2719cf21c21687bcb3379701540b4c7018c3b03602"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/jump-1.mp3",
+   "s": 8508,
+   "h": "8bc1ff69adce80568e4d2950ed56fbba0ffb0a8eb66b6bcab54bc58e8af873a1"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/land.mp3",
+   "s": 7881,
+   "h": "3b2d41863d9184d5461810eaf2b0a00ef14555491f91ad4739f050c43af0269d"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/mile.mp3",
+   "s": 19688,
+   "h": "bb851a135681e0dd03eda71b92872b84eefbdae89fc8ad084cefbfbbb01659b3"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/musou.mp3",
+   "s": 13418,
+   "h": "895cdcc125fa5297cff6ebb4c0fe8efaabe861b465cd601a81e8b1ced295f764"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/shieldBreak.mp3",
+   "s": 12270,
+   "h": "ea0374207f7bd7a57f216955c1da52cb6ecfb7cd88d7aaf6c23b4c3f9bb2c520"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/slam.mp3",
+   "s": 9448,
+   "h": "f2f20664f7c24e46576b6dad0c25050d91860f8e62a203f1665e3a6574eab4c2"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/step-1.mp3",
+   "s": 6000,
+   "h": "7e1e42e815ceed77a3b551b50b339fe093a04262825c7ca41de1f5e7d1002cf8"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/step-2.mp3",
+   "s": 5687,
+   "h": "301afbc3fb7fbd9da6602608b3c6c0028612fe3de6a56bc82d8248a97546dffe"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/step-3.mp3",
+   "s": 4747,
+   "h": "af8ccad416a3e4005614dabe299a588600c24518490717c52a6cde09285face5"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/swing-1.mp3",
+   "s": 7568,
+   "h": "84c69e3b5b8f025c1900fd6bbcf0b1d25952cd42649ed7640fc0d1336d79f00b"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/swing-2.mp3",
+   "s": 6314,
+   "h": "4aa1cadfa59674fadff2df644da3c363aaad45f7e361274a63202ff7f7b7017b"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/throw.mp3",
+   "s": 6941,
+   "h": "e1a9cad4bef51cfaf45d158028d8ec090a509ba88e18d9be8c3474e7e1b67d9f"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/whistle.mp3",
+   "s": 4641,
+   "h": "136b8b91806dc85d8ce5b53cc532b9ddc6c1737198c9a4ce7b9befc4d5a417a1"
+  },
+  {
+   "p": "tausend-banner/assets/sfx/wind.mp3",
+   "s": 257088,
+   "h": "c0d0fe4140c19b5aa019812179fc8656239312a5d6df42dd7c1bf63b5c199efa"
+  },
+  {
+   "p": "tausend-banner/assets/tex/cobble_d.webp",
+   "s": 142948,
+   "h": "fcd2d4541acf1c4c1f1401ef2269d70ce2633d1282bc26793aa42920cfb7cc88"
+  },
+  {
+   "p": "tausend-banner/assets/tex/cobble_n.webp",
+   "s": 45998,
+   "h": "0eb9cbe77f0102c5cbb6e5b40ddebc430029e4652c37d23489ce65a2c59c0878"
+  },
+  {
+   "p": "tausend-banner/assets/tex/desert_d.webp",
+   "s": 75926,
+   "h": "5add1509eabc2a054e973e72de3b967c29e74cddaf2ce9f416d1ced48a599263"
+  },
+  {
+   "p": "tausend-banner/assets/tex/desert_n.webp",
+   "s": 70292,
+   "h": "0f626e2fe814b111996abddb95465ac911d890469a3d7d40361cfb3c5f1281b8"
+  },
+  {
+   "p": "tausend-banner/assets/tex/forest_d.webp",
+   "s": 321398,
+   "h": "b661dff993fb405a4bc654d1afa6011d4f417a815d5cdd9ac0d2b42ed64046bb"
+  },
+  {
+   "p": "tausend-banner/assets/tex/forest_n.webp",
+   "s": 93238,
+   "h": "410014cde57c9cff3a02952056b2968841a5a07877d4fd01cb6da4984ae99eb0"
+  },
+  {
+   "p": "tausend-banner/assets/tex/grass_d.webp",
+   "s": 176456,
+   "h": "8b6623b6636522c786eeb50ba36490cb57a99e04827a8cbe018ac8b4b121f991"
+  },
+  {
+   "p": "tausend-banner/assets/tex/grass_n.webp",
+   "s": 101018,
+   "h": "2584a33698740023da7c88c060264ae89ad52087e22e570e11d3c35ffb5b1785"
+  },
+  {
+   "p": "tausend-banner/assets/tex/mud_d.webp",
+   "s": 172870,
+   "h": "623f573d2bf4378faf99c7ea9ba880d0663ab1f1ac25eef14570b61cc9a6681b"
+  },
+  {
+   "p": "tausend-banner/assets/tex/mud_n.webp",
+   "s": 88994,
+   "h": "622041d87f1457fffc8f2c3f429336a56b8e41f436b322570067a67e65b241ba"
+  },
+  {
+   "p": "tausend-banner/assets/tex/plaster_d.webp",
+   "s": 100572,
+   "h": "2477b1d322d334284d6032c44a7a6ae453db30682e8721e3c078171e185ab1c4"
+  },
+  {
+   "p": "tausend-banner/assets/tex/plaster_n.webp",
+   "s": 58130,
+   "h": "b117996e347ab3da5adb4c842966d6f636641d05970c858b6d259cf5a00a54e5"
+  },
+  {
+   "p": "tausend-banner/assets/tex/rock_d.webp",
+   "s": 296276,
+   "h": "8c8ff10ca23d756ca7589ebf1d5f97a9bb6f9fe0890b13580c69615fde2a6b3b"
+  },
+  {
+   "p": "tausend-banner/assets/tex/rock_n.webp",
+   "s": 49032,
+   "h": "27ff702ac6ed447c92af5505e5f4c29474b4e4b18203612a2254e2fc325df23c"
+  },
+  {
+   "p": "tausend-banner/assets/tex/sand_d.webp",
+   "s": 235970,
+   "h": "330451f72662707e34ef4783f99f1a77439382a668d1fa3df4bebb47f2aa9ca2"
+  },
+  {
+   "p": "tausend-banner/assets/tex/sand_n.webp",
+   "s": 68488,
+   "h": "dbc8781656d207a31d13c5a3bf32768b4131ad746ea4f8ea48ea45882b0d7967"
+  },
+  {
+   "p": "tausend-banner/assets/tex/slate_d.webp",
+   "s": 180092,
+   "h": "07f131c2ecff649d2527ea0dfc339323f638533c0832604b10e8d09b1dae8c2a"
+  },
+  {
+   "p": "tausend-banner/assets/tex/slate_n.webp",
+   "s": 34182,
+   "h": "2b64cc1290f5a3c18675d07bc7a227fbd608568f90d0a3af34c3bfc9c8d94c01"
+  },
+  {
+   "p": "tausend-banner/assets/tex/snow_d.webp",
+   "s": 70112,
+   "h": "58a37e8fd085a4a8cc6f46c1cfd4fb5db05d1b6ab7314ab9fc21d056ba136657"
+  },
+  {
+   "p": "tausend-banner/assets/tex/snow_n.webp",
+   "s": 57802,
+   "h": "2fcd9d193df55aa159a8c4facf175ec12a9e58999dcb1db992aa1948a91dd59c"
+  },
+  {
+   "p": "tausend-banner/assets/tex/stone_d.webp",
+   "s": 183746,
+   "h": "d08d1ef2d8bf08583850ddcc6f8c06aea71868d908331ccd16afefcc3c4a06d0"
+  },
+  {
+   "p": "tausend-banner/assets/tex/stone_n.webp",
+   "s": 86138,
+   "h": "2a10bbab1d1d3fd75c4408d6927ee2a91aa2b155b559c79f6b542fc1bf7b3788"
+  },
+  {
+   "p": "tausend-banner/assets/tex/wood_d.webp",
+   "s": 61012,
+   "h": "8961048222f22bb939ac1ea0706bcd3346d4b4448c92b2b50c1bea6dacf901d3"
+  },
+  {
+   "p": "tausend-banner/assets/tex/wood_n.webp",
+   "s": 12756,
+   "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
+  },
+  {
+   "p": "tausend-banner/card.jpg",
+   "s": 146997,
+   "h": "7f9b401fec78d93a85a033d655ccee3fc23a5919333a5b21e183da911355672b"
+  },
+  {
+   "p": "tausend-banner/index.html",
+   "s": 6422,
+   "h": "8db9a76cf2e417b1b695067c78d8702c04cccfb5d689d38d2c679dc85d29e05e"
+  },
+  {
+   "p": "tausend-banner/js/anims.js",
+   "s": 37891,
+   "h": "b0a07a659b5e1de08050eca3b72ca5efd19a706be5b15426c9c718bf775619fe"
+  },
+  {
+   "p": "tausend-banner/js/audio.js",
+   "s": 4471,
+   "h": "cd495af0560419287ed4c1345ae9363e09f58e503137844a4712717a12d17241"
+  },
+  {
+   "p": "tausend-banner/js/battle.js",
+   "s": 41551,
+   "h": "013117851889a201be9e657e67a0eec88e5ac37a7b9e609cae8fc875d1820e0e"
+  },
+  {
+   "p": "tausend-banner/js/cast.js",
+   "s": 9112,
+   "h": "e214a25a376b5991a9162255d8bfcf6df2c6e0caf97f3a9f7c064f98f8108110"
+  },
+  {
+   "p": "tausend-banner/js/crowd.js",
+   "s": 16815,
+   "h": "74179d1db80ca1b00d5a87434345bde8debe93e0ec806fc74b2a42a8a1947bfb"
+  },
+  {
+   "p": "tausend-banner/js/fighter.js",
+   "s": 29064,
+   "h": "1b39e2eea3f4fbb7b9b7c7d45ffd413d176bef9e9ec2bd177a3e975f94c1cc92"
+  },
+  {
+   "p": "tausend-banner/js/fx.js",
+   "s": 17249,
+   "h": "c95a62687f0d07621b5cb6a69658c906f902badb7e88f5e859d7e6a3de093d64"
+  },
+  {
+   "p": "tausend-banner/js/horse.js",
+   "s": 7254,
+   "h": "afa2a4864c178baf51de8bb77cad91d965bc0180c68f8770864c123f098f4c56"
+  },
+  {
+   "p": "tausend-banner/js/input.js",
+   "s": 7636,
+   "h": "131d5264bc0824de5751fe408676ff6a513ce10f3d10b3b5f8ef455871954845"
+  },
+  {
+   "p": "tausend-banner/js/looks.js",
+   "s": 30110,
+   "h": "b211fea00ce234cd0daa241bdcb83a32ad37429867649ce22ca1de6fa0640fec"
+  },
+  {
+   "p": "tausend-banner/js/main.js",
+   "s": 38643,
+   "h": "0375450384e9a1bf004bee2ffd32c3c3d21588fb961281bc39d97646f9df008f"
+  },
+  {
+   "p": "tausend-banner/js/maps.js",
+   "s": 8684,
+   "h": "0c9fbe6b5fc2e1a692b867bea539e1332db74a14cf27277d85ce5157670a3468"
+  },
+  {
+   "p": "tausend-banner/js/rig.js",
+   "s": 20960,
+   "h": "8aaa2b72263e343827f1b475e3299c5da3e7da4f0265d00b76b3ebfcadfee272"
+  },
+  {
+   "p": "tausend-banner/js/save.js",
+   "s": 3026,
+   "h": "717a5b6f088d70d073c7ee61cb5671a528e9fc3911d857f8df213baeaff7ca0e"
+  },
+  {
+   "p": "tausend-banner/js/stages.js",
+   "s": 26036,
+   "h": "68be8049850e10dc4fec7b6b800196b22b7c7078c97fe93e50ed0772e45c54e5"
+  },
+  {
+   "p": "tausend-banner/js/ui.js",
+   "s": 10351,
+   "h": "84ccd05652ffc2d8fd0acbed4f821f01a181636cfa785ddc10e48ed182c316f4"
+  },
+  {
+   "p": "tausend-banner/js/world.js",
+   "s": 58109,
+   "h": "6a54857fb6c522069d7a22163c5d73687f6bfc7daf039ef1503324069704ef7e"
+  },
+  {
+   "p": "tausend-banner/manifest.webmanifest",
+   "s": 801,
+   "h": "06bff196817489161c71cef8272ab51f08f36220000a62217a683f7bebb55603"
+  },
+  {
+   "p": "tausend-banner/style.css",
+   "s": 22780,
+   "h": "3d64c0eeed0b8def296429fa42d63fea34a1f25533ef03b46a30701a4fd1854c"
+  },
+  {
+   "p": "tausend-banner/sw.js",
+   "s": 2019,
+   "h": "ff8fcc54f28f48cb9b3d9b8635488442dd083032b9339c5d2bd12191b68f77a6"
+  },
+  {
+   "p": "tausend-banner/tiktok.js",
+   "s": 6674,
+   "h": "8958b74b20a2e7abd10d25dff6e93fd9ab3e5cffddd286e0f0da2be94584ef00"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/loaders/GLTFLoader.js",
+   "s": 108522,
+   "h": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/postprocessing/EffectComposer.js",
+   "s": 4651,
+   "h": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/postprocessing/MaskPass.js",
+   "s": 2231,
+   "h": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/postprocessing/OutputPass.js",
+   "s": 2398,
+   "h": "13817fc7a87f662d29d2c5e00f44d3a4588c9afac4a372de0cacb0e44e368ffd"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/postprocessing/Pass.js",
+   "s": 1706,
+   "h": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/postprocessing/RenderPass.js",
+   "s": 1915,
+   "h": "1c90c085312871c4bcdccfcf519499c6276dd503363fcf7cb7f703add45cf4a2"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/postprocessing/ShaderPass.js",
+   "s": 1576,
+   "h": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/postprocessing/UnrealBloomPass.js",
+   "s": 12406,
+   "h": "8f09315c0cec117a0ca2494d3e3586035b3c4323d6dcb037537cc51b04c3cdba"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/shaders/CopyShader.js",
+   "s": 571,
+   "h": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/shaders/LuminosityHighPassShader.js",
+   "s": 1192,
+   "h": "3d841cc594a0c1767d1b0185720b32761a0133c5f1b70b56658e28f2fb9b7900"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/shaders/OutputShader.js",
+   "s": 1393,
+   "h": "53a52e430c27bc36ceaab8ae90a2b4af7b02672d7ee4b29d6ba3c28e09c92c2a"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/utils/BufferGeometryUtils.js",
+   "s": 31906,
+   "h": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+  },
+  {
+   "p": "tausend-banner/vendor/addons/utils/SkeletonUtils.js",
+   "s": 8007,
+   "h": "83748c5072a5ce96e9d68d8efda908a1f1a06c0b5fd2618edc3e54a361a8fd5b"
+  },
+  {
+   "p": "tausend-banner/vendor/three.module.min.js",
+   "s": 670681,
+   "h": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+  },
+  {
    "p": "telegram.js",
    "s": 3709,
    "h": "db01e9ce78f5e273fdda8e6b961d9465052e374d0c517081ac7ffa992d8b31ae"
@@ -25492,9 +26132,14 @@
    "h": "a6c265e22b0ed103c600b2c2d4cb475a713ef28ca82c59a9b85d1d087845e2b6"
   },
   {
+   "p": "thumbs/tausend-banner.webp",
+   "s": 40306,
+   "h": "660c821cb7bc8703392b00b27d817bfd35aa62c523d45821e0aa9e367b0d953f"
+  },
+  {
    "p": "thumbs/thumbs.js",
-   "s": 1965,
-   "h": "64ff02cfbaff838790c90f594ff1e429ea5506b201e46f08ce1a6c262028f0bc"
+   "s": 1995,
+   "h": "1eb5b039ff28284f7f11bccf8680c6378f6faa4a5e10e5efbc0895bb6471e807"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
