@@ -40,6 +40,11 @@ GAMES.forEach((x, i) => {
 Object.keys(MODES).forEach(k => { if (!ids.has(k)) warn(`modes.js: "${k}" ist kein Spiel in games.js`); });
 Object.keys(GUIDES).forEach(k => { if (!ids.has(k)) warn(`guides.js: "${k}" ist kein Spiel in games.js`); });
 
+// Ansicht „TikTok LIVE“ (tiktok-live.js): jedes Spiel mit eigener tiktok.js steht drin, Bilder vorhanden
+const TTL = load('tiktok-live.js').EASYGAMES_TIKTOK || { full: [], extra: [] };
+TTL.full.concat(TTL.extra).forEach(x => { if (!ids.has(x.id)) err(`tiktok-live.js: "${x.id}" ist kein Spiel in games.js`); (x.shots || []).forEach(s => { if (!fs.existsSync(path.join(root, 'shots/tiktok', s + '.webp'))) err(`tiktok-live.js: Bild shots/tiktok/${s}.webp fehlt`); }); });
+GAMES.forEach(x => { if (x.path && !isUrl(x.path) && fs.existsSync(path.join(root, x.path, 'tiktok.js')) && !TTL.full.some(t => t.id === x.id)) warn(`${x.id}: hat tiktok.js, fehlt aber in der Ansicht „TikTok LIVE“ (tiktok-live.js)`); });
+
 // Einbindung: überall dieselben iframe-Freigaben, damit eingebettete Spiele (auch neue) alles dürfen
 const ALLOW = (fs.readFileSync(path.join(root, 'easygames.js'), 'utf8').match(/var FRAME_ALLOW = '([^']+)'/) || [])[1];
 if (!ALLOW) err('easygames.js: FRAME_ALLOW nicht gefunden');
