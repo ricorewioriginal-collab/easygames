@@ -6,6 +6,47 @@
  },
  "games": [
   {
+   "id": "tausend-banner",
+   "title": "Tausend Banner – Krieger der Drei Höfe",
+   "desc": "Einer gegen tausend: 3D-Schlachten-Action in einem erfundenen alten China mit Hunderten Soldaten auf dem Feld. Elf Helden mit acht Waffenarten, Ketten aus Schlag und Wucht, Drachenzorn, Block, Rolle und Schlachtross. Drei Feldzüge mit 15 Schlachten auf 6 Karten: Lager erobern, Tore öffnen, Offiziere besiegen, Verbündete retten. Dazu freie Schlacht, Prüfung mit 1.000 Gegnern, endlose Wellen, Schmiede, vier Schwierigkeitsgrade und geteilter Bildschirm für zwei. Handy, PC, TV und Controller.",
+   "icon": "🐉",
+   "img": "tausend-banner/card.jpg",
+   "bg": "linear-gradient(145deg,#0f4a52,#d03a22 55%,#e2b453)",
+   "glow": "rgba(208,58,34,.55)",
+   "path": "tausend-banner/",
+   "modes": {
+    "multi": true
+   },
+   "multiplayer": true,
+   "guide": {
+    "anleitung": "Tausend Banner ist ein 3D-Schlachtenspiel: Du kämpfst als einzelner Held gegen Hunderte Soldaten. Erobere feindliche Lager, indem du Wachen und Lagerhauptmann besiegst. Eroberte Lager öffnen Tore, heben die Moral und bringen dich zum feindlichen Heerführer. Fällt er, ist die Schlacht gewonnen. Fällst du oder dein eigener Fürst, ist sie verloren. Aus Schlag und Wucht baust du Ketten: Je mehr Schläge vor der Wucht kommen, desto anders fällt der Wuchtangriff aus. Ist die Zornleiste voll, entfesselst du den Drachenzorn. Drei Höfe haben je einen Feldzug mit fünf Schlachten, dazu kommen freie Schlacht, zwei Prüfungen und ein Modus zu zweit auf geteiltem Bildschirm.",
+    "steuerung": [
+     "Touch: links ziehen = laufen, rechts ziehen = Kamera, Knöpfe für Schlag, Wucht, Zorn, Sprung, Rolle, Block und Pferd.",
+     "Tastatur und Maus: WASD oder Pfeile laufen, J/Linksklick Schlag, K/Rechtsklick Wucht, L oder R Drachenzorn, Leertaste Sprung, C oder Strg Rolle, Umschalt Block, F Pferd, Q/E oder Maus Kamera, M Karte, P/Esc Pause.",
+     "Gamecontroller: linker Stick laufen, rechter Stick Kamera, X Schlag, Y Wucht, B Drachenzorn, A Sprung, LB/LT Block, RB Rolle, RT Pferd, Select Karte, Start Pause.",
+     "Fernbedienung: Pfeile laufen, OK Schlag, OK halten Wucht, Zurück Pause."
+    ],
+    "tipps": [
+     "Besiege zuerst den Lagerhauptmann mit dem großen Schild: Das nimmt dem Lager ein Drittel seiner Kraft.",
+     "Drei Schläge und dann Wucht räumen rundherum alles weg, wenn du umzingelt bist.",
+     "Heb dir den Drachenzorn für Offiziere auf. Währenddessen bist du unverwundbar."
+    ]
+   },
+   "size": 10374137,
+   "files": 127,
+   "offline": true,
+   "cloud": {
+    "game": "tausend-banner",
+    "prefix": "tausendbanner-"
+   },
+   "trailer": {
+    "v16": "promo/tausend-banner-trailer-16x9.mp4",
+    "v9": "promo/tausend-banner-trailer-9x16.mp4",
+    "p16": "promo/tausend-banner-trailer-16x9.jpg",
+    "p9": "promo/tausend-banner-trailer-9x16.jpg"
+   }
+  },
+  {
    "id": "concrete-pulse",
    "title": "Skate Legends – Skateboarding 3D",
    "desc": "Skate Legends – Skateboard-Action in modernem 3D mit Konsolen-Menüs: Fahre durch fünf Parks (Hafenkante, Dachgarten, Neonbucht, Gleisdepot, Trockenkanal) mit Rampen, Pools, Rails, Ledges, Treppen und versteckten Bereichen. Über 40 Flip-, Grab-, Grind-, Lip- und Manual-Tricks, Wallrides und Wallies, Drehungen bis 1080, Combos, Gaps und Spezialtricks. Karriere mit 60 Zielen, Stat-Punkte aus Zielen, grünen Marken und Medaillen, Wettbewerb mit Jury und Medaillen, Highscore-Lauf, Freies Fahren, Duell und S-K-A-T-E für 2 bis 4 Spieler an einem Gerät. Park-Editor mit 16 Bauteilen für bis zu 8 eigene Parks, Replays mit Zeitlupe und drei Kameras. Spielbare Stars Zotik, Ricardo, Andrew und Marco, 6 weitere Skater und ein voll einstellbarer eigener Skater (Körper, Frisur, Bart, Brille, Kleidung, Extras, Brett, Fahrstil), 11 Boards, eigene Musik. Einfach-Modus, Touch, Maus, Tastatur und Gamecontroller; Offline-PWA und Google-Spielstand.",
