@@ -1951,7 +1951,8 @@ const ARR=()=>({E,NPC,chests,herbs,COL,CAMCOL,HOUSES,animObjs,INT,OB,PLAT,CLB,TW
 /* Ressourcen, die das ganze Spiel über bestehen (Lunaris, geteilte Geometrien, Material-Cache): werden beim Weltwechsel nie freigegeben */
 let PERSIST=null;
 function persistSnap(){if(PERSIST)return;PERSIST=new Set([...Object.values(G),...Object.values(PG),SMILE,ringG,telGeo]);scene.traverse(o=>{if(o.geometry)PERSIST.add(o.geometry);const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>PERSIST.add(x))})}
-function disposeTree(root){if(!PERSIST)return;const mc=new Set(MC.values());root.traverse(o=>{if(o.geometry&&!PERSIST.has(o.geometry))o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(!PERSIST.has(x)&&!mc.has(x))x.dispose()})})}
+function disposeTree(root){if(!PERSIST)return;const mc=new Set(MC.values());root.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton)o.skeleton.dispose();   /* Knochen-Textur je Figur, sonst bleiben je Weltwechsel rund 100 liegen */
+  if(o.geometry&&!PERSIST.has(o.geometry))o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(!PERSIST.has(x)&&!mc.has(x))x.dispose()})})}
 function dropProj(p){scene.remove(p.m);p.m.traverse(o=>{if(o.material)o.material.dispose()})}
 function clearRuntime(keepTel){for(const q of ZON){scene.remove(q.m);q.m.material.dispose()}ZON.length=0;for(const p of projs)dropProj(p);projs.length=0;for(const r of rings){scene.remove(r.m);r.m.material.dispose()}rings.length=0;for(const d of drops)scene.remove(d.m);drops.length=0;
   if(!keepTel)for(const e of E){scene.remove(e.tel);e.tel.material.dispose()}}
@@ -2640,6 +2641,7 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];
     skyTower(bg,t%5,w,d,hb,C);twr.add(bg);addCol(x,z,Math.hypot(w,d)/2);t++}scene.add(mergeStatic(twr))}
   if(AM){const ag=new T.Group();scene.add(ag);const wl=[],bA={house:(...a)=>house(...a),box(x,y,z,w,hh,d,col,o){ag.add(mk(G.box,o&&o.tex?TX.tri(o.tex,col,Object.assign({s:.5,gain:1.7},o.to)):M(col),x,y+hh/2,z,w,hh,d))},cyl(x,y,z,r,hh,col){ag.add(mk(G.cyl0,M(col),x,y+hh/2,z,r,hh,r))},sph(x,y,z,sx,sy,sz,col,op){ag.add(mk(G.sph0,M(col,(op&&op.mat)||{}),x,y,z,sx,sy,sz,false))},glow(c,sz,x,y,z,a){ag.add(glow(c,sz,x,y,z,a))},addCol};
     arealDress({C:{KK,TX,T,PLAT,addCol,colFree,inHouse:(x,z,r)=>inHouseR(x,z,r),climb:o=>clbAdd(o),NAT,natTint:C.leaf,natOpt:{mix:NMIX,glow:emi?.2:0,gain:n===6?1.9:1.35}},w:CW,b:bA,g:ag,h,M:AM,R2:R,blk,busy:[],roadD:(x,z)=>Math.abs(x-pathx(z)),wallList:wl,TOUCH,mk,G,MAT:M});
+    mergeStatic(ag);   /* Stadtviertel: über 1000 Einzelteile je Material zusammenfassen */
     TNC=1;for(const [x,z,k] of wl)tree(k,x,z);TNC=0}
   for(const im of ims){im.count=im.userData.n;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}
   NAT.place(scene,NLW,{mix:NMIX,glow:emi?.2:0,gain:n===6?1.9:1.35});if(PALMS.length)KK.place(scene,PALMS,'sf');
