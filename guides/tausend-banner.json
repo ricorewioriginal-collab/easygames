@@ -12,9 +12,13 @@
    "t": "Hauptmenü und Modi",
    "list": [
     "Feldzug: Wähle Kranichhof, Tigerhof oder Lotushof. Jeder Hof hat fünf Schlachten mit eigener Geschichte. Eine gewonnene Schlacht öffnet die nächste.",
+    "Heldenwege: Jeder der elf Helden hat eine eigene Geschichte mit drei Kapiteln, manche mit Sonderregeln wie Zeitlimit oder ohne Drachenzorn. Am Ende wartet die legendäre Waffe des Helden.",
+    "Heute: drei Tagesaufträge und die Schlacht des Tages, jeden Tag neu. Wer alle drei Aufträge erledigt, bekommt zusätzlich 300 Jade und eine seltene Waffe.",
     "Freie Schlacht: Jedes bereits gewonnene Gefecht mit jedem Helden noch einmal spielen. Die erste Schlacht jedes Hofs ist immer offen.",
     "Prüfungen: „Tausend Banner“ verlangt 1.000 besiegte Gegner in 10 Minuten. „Letzte Mauer“ schickt endlose Wellen.",
-    "Zu zweit: geteilter Bildschirm an einem Gerät. Spieler 2 nutzt einen Controller; sind zwei angeschlossen, spielt jeder mit seinem eigenen.",
+    "🌐 Zu zweit online: Ein Spieler eröffnet einen Raum, der andere tritt per Link, QR-Code oder Code bei, von überall. Beide kämpfen auf dem eigenen Gerät in derselben Schlacht.",
+    "Zu zweit an einem Gerät: geteilter Bildschirm. Spieler 2 nutzt einen Controller; sind zwei angeschlossen, spielt jeder mit seinem eigenen.",
+    "Waffenkammer: erbeutete Waffen anlegen, schärfen oder einschmelzen.",
     "Schmiede: Jade in dauerhafte Verbesserungen für alle Helden stecken.",
     "Rekorde, Optionen und Anleitung."
    ]
@@ -57,7 +61,20 @@
    "t": "Lager, Tore und Moral",
    "p": [
     "Jedes feindliche Lager hat eine Zahl von Wachen. Jeder besiegte Gegner senkt sie, der Lagerhauptmann mit Schild um ein Drittel. Ist sie leer, gehört das Lager dir, die Banner wechseln die Farbe und angrenzende Tore öffnen sich.",
-    "Feindliche Offiziere können Lager zurückerobern, wenn sie länger unbewacht bleiben. Hohe Moral hilft deinen Verbündeten in Gefechten, die du gerade nicht siehst."
+    "Feindliche Offiziere können Lager zurückerobern, wenn sie länger unbewacht bleiben. Hohe Moral hilft deinen Verbündeten in Gefechten, die du gerade nicht siehst.",
+    "Der Heerführer ist geschützt, solange zu wenige seiner Lager gefallen sind. Eine Meldung zeigt, wie viele noch fehlen. Vorher richtest du bei ihm nur wenig Schaden an."
+   ]
+  },
+  {
+   "t": "Zu zweit online",
+   "p": [
+    "Der Gastgeber wählt Schlacht und Schwierigkeit, danach sucht sich jeder seinen Helden aus. Erfahrung, Jade und Waffen sammelt jeder für den eigenen Spielstand."
+   ],
+   "list": [
+    "Pausiert einer, steht die Schlacht für beide.",
+    "Fällt ein Held, kämpft der andere weiter. Verloren ist erst, wenn beide am Boden liegen.",
+    "Bricht die Verbindung ab, kämpft der Gastgeber allein weiter. Der Gast behält Erfahrung und Beute bis dahin.",
+    "Der Code gilt, solange der Raum offen ist."
    ]
   },
   {
@@ -83,6 +100,18 @@
     "Helden sammeln Erfahrung und steigen bis Stufe 50 auf. Erbeutete Waffen verbessern den Rang: Bambusgriff, Eisen (3 Waffen), Stahl (8), Drachenstahl (16), Himmelsklinge (28). Ab Eisen sind fünf, ab Stahl sechs Schläge in Folge möglich.",
     "Der Spielstand liegt auf dem Gerät. Mit der Google-Anmeldung folgt er dir auf andere Geräte. Auch nach einer Niederlage bleiben Erfahrung, Jade und Waffen erhalten."
    ]
+  },
+  {
+   "t": "Waffen und Eigenschaften",
+   "p": [
+    "Besiegte Offiziere lassen rote Kisten fallen. Nach der Schlacht wird jede Kiste zu einer Waffe mit Seltenheit: Schlicht, Gut, Selten, Meisterlich oder Legendär. Je seltener, desto mehr Eigenschaften.",
+    "Jeder Held trägt nur seine Waffenart. Höhere Schwierigkeit bringt bessere Waffen."
+   ],
+   "list": [
+    "Eigenschaften: Angriff, Leben, Abwehr, Chance auf doppelten Schaden, Drachenzorn je Treffer, Heilung je besiegtem Gegner, Schlagtempo, Reichweite, Jade und Erfahrung.",
+    "Schärfen kostet Jade und geht bis +5.",
+    "Einschmelzen bringt Jade. In die Kammer passen 60 Waffen; ist sie voll, wird die schlechteste ungenutzte eingeschmolzen."
+   ]
   }
  ],
  "ratgeber": [
@@ -102,6 +131,14 @@
     "Wirf Offiziere mit „1 Schlag, Wucht“ hoch und schlage in der Luft nach.",
     "Nach vielen Treffern hintereinander bricht ein Offizier aus und schlägt schwer zurück. Rolle dann zur Seite.",
     "Der Drachenzorn trifft Offiziere besonders gut, wenn wenige Soldaten dazwischen stehen."
+   ]
+  },
+  {
+   "t": "Länger stark werden",
+   "list": [
+    "Hole täglich die drei Aufträge und die Schlacht des Tages ab, das bringt am schnellsten Jade und seltene Waffen.",
+    "Spiele zuerst den Heldenweg deiner Lieblingsfigur, die legendäre Waffe trägt dich durch das Finale.",
+    "Behalte zwei Waffen: eine mit Heilung je besiegtem Gegner für Massen, eine mit Chance auf doppelten Schaden für Offiziere."
    ]
   },
   {
@@ -164,6 +201,94 @@
    "list": [
     "Tausend Banner: Bleib in Bewegung und nutze Flächenangriffe. Helden mit Stab, Glefe oder Hammer sind am schnellsten. Nach je 150 Gegnern erscheint ein Offizier.",
     "Letzte Mauer: Jede zweite Welle bringt einen Offizier. Teigtaschen gibt es nach jeder Welle, eine große nach jeder dritten."
+   ]
+  },
+  {
+   "t": "Heldenweg Lin Yao",
+   "steps": [
+    "Die Prüfung am Südtor (Nordwall): Erobere Alte Kaserne oder Mittelwerk oder Sternentor, dann Lampenlöscher Gao besiegen.",
+    "Das Spiegelduell (Jadesee): Erobere Spiegelinsel oder Nebelfeste, dann Klingenhändler Ouyang besiegen. Nur 14 Minuten Zeit.",
+    "Frostmorgen (Nordwall): Erobere Alte Kaserne oder Mittelwerk oder Sternentor, dann Wallherr Tuo Ba besiegen. Du kämpfst allein. Lohn: Frostmorgen."
+   ]
+  },
+  {
+   "t": "Heldenweg Bai Qing",
+   "steps": [
+    "Sieben Brunnen (Oase der Sieben Brunnen): Erobere Roter Brunnen oder Skorpionnest, dann Brunnenherr Azar besiegen.",
+    "Wettlauf am Eisenpass (Eisenpass): Erobere Zweites Tor, dann Zollmeister Ma Kun besiegen. Nur 12 Minuten Zeit.",
+    "Morgenrot über der Oase (Oase der Sieben Brunnen): Erobere Roter Brunnen oder Skorpionnest, dann Giftmischerin Shi besiegen. Stärkere Offiziere (+2 Stufen). Lohn: Morgenrot."
+   ]
+  },
+  {
+   "t": "Heldenweg Meister Shu",
+   "steps": [
+    "Eine Partie am See (Jadesee): Erobere Spiegelinsel oder Nebelfeste, dann Spielmeisterin Pei besiegen.",
+    "Der gestohlene Wind (Kranichfurt): Erobere Uferlager oder Westwehr, dann Admiral Hai Dong besiegen. Nur 13 Minuten Zeit.",
+    "Die leere Rechnung (Wolkengipfel): Erobere Adlerhorst, dann Sternendeuter Yuan besiegen. Kein Drachenzorn. Lohn: Himmelskreis."
+   ]
+  },
+  {
+   "t": "Heldenweg Huo Lei",
+   "steps": [
+    "Räuber im eigenen Haus (Eisenpass): Erobere Zweites Tor, dann Räuberkönig Dorn besiegen.",
+    "Donner in der Mitternacht (Nordwall): Erobere Alte Kaserne oder Mittelwerk oder Sternentor, dann Kerkermeister Nuo besiegen. Nur 13 Minuten Zeit.",
+    "Der höfliche Krieg (Oase der Sieben Brunnen): Erobere Roter Brunnen oder Skorpionnest, dann Feldherr Bai Heng besiegen. Stärkere Offiziere (+2 Stufen). Lohn: Bergbrecher."
+   ]
+  },
+  {
+   "t": "Heldenweg Yan Zhi",
+   "steps": [
+    "Zwei gleiche Schritte (Bambusmeer): Erobere Schattenlager, dann Schattenfänger Bo besiegen.",
+    "Das Schiff nach nirgendwo (Glutfluss): Erobere Nordkai, dann Kapitän Eisbart besiegen. Nur 10 Minuten Zeit.",
+    "Glut unter der Asche (Kaiserstadt): Erobere Drachentreppe, dann Kettenherrin Xun besiegen. Du kämpfst allein. Lohn: Zwillingsglut."
+   ]
+  },
+  {
+   "t": "Heldenweg Kang Wu",
+   "steps": [
+    "Die Ernte (Krähenfelder): Erobere Krähenfort, dann Brandreiter Huo Shan besiegen.",
+    "Der lange Weg des Brotes (Oase der Sieben Brunnen): Erobere Roter Brunnen oder Skorpionnest, dann Wüstenfuchs Rashi besiegen. Stärkere Offiziere (+1 Stufen).",
+    "Der Schwur der Brüder (Eisenpass): Erobere Zweites Tor, dann Belagerer Tong besiegen. Du kämpfst allein. Nur 16 Minuten Zeit. Lohn: Drachenrücken."
+   ]
+  },
+  {
+   "t": "Heldenweg Mei Lian",
+   "steps": [
+    "Tee am Jadesee (Jadesee): Erobere Spiegelinsel oder Nebelfeste, dann General Tie Shan besiegen.",
+    "Das Schweigen der Mönche (Wolkengipfel): Erobere Adlerhorst, dann Söldnerin Rotkralle besiegen. Kein Drachenzorn.",
+    "Das letzte Angebot (Kaiserstadt): Erobere Drachentreppe, dann Zeremonienmeister Lu besiegen. Du kämpfst allein. Stärkere Offiziere (+1 Stufen). Lohn: Blütensturm."
+   ]
+  },
+  {
+   "t": "Heldenweg Zhao Feng",
+   "steps": [
+    "Der Mann mit seinem Gesicht (Bambusmeer): Erobere Schattenlager, dann Der falsche Zhao Feng besiegen.",
+    "Die Nacht, in der er zu spät kam (Nordwall): Erobere Alte Kaserne oder Mittelwerk oder Sternentor, dann Hauptmann Sheng besiegen. Nur 11 Minuten Zeit.",
+    "Der Schild im See (Jadesee): Erobere Spiegelinsel oder Nebelfeste, dann Grabräuber Han Mu besiegen. Stärkere Offiziere (+2 Stufen). Lohn: Winterschwur."
+   ]
+  },
+  {
+   "t": "Heldenweg Xia Lan",
+   "steps": [
+    "Verkleidet (Kranichfurt): Erobere Uferlager oder Westwehr, dann Verwalter Qu besiegen.",
+    "Das Bündnis der Unwilligen (Wolkengipfel): Erobere Adlerhorst, dann Wächterin Bai Yun besiegen. Nur 14 Minuten Zeit.",
+    "Licht für alle (Oase der Sieben Brunnen): Erobere Roter Brunnen oder Skorpionnest, dann Statthalter Falsch-Lotus besiegen. Stärkere Offiziere (+2 Stufen). Lohn: Lichtlotus."
+   ]
+  },
+  {
+   "t": "Heldenweg Mo Jue",
+   "steps": [
+    "Der Kanzler (Kaiserstadt): Erobere Drachentreppe, dann Gardeoberst Bai Rong besiegen.",
+    "Das Buch der Asche (Wolkengipfel): Erobere Adlerhorst, dann Archivar Stein besiegen. Kein Drachenzorn.",
+    "Die Nacht der Fackeln (Kaiserstadt): Erobere Drachentreppe, dann Schwertjungfer Lan Yi besiegen. Du kämpfst allein. Stärkere Offiziere (+1 Stufen). Lohn: Kaiserende."
+   ]
+  },
+  {
+   "t": "Heldenweg Affenkönig Wukong",
+   "steps": [
+    "Wer stahl die Pfirsiche? (Wolkengipfel): Erobere Adlerhorst, dann Pfirsichdieb Lolo besiegen.",
+    "Die Trommel des Drachenkönigs (Jadesee): Erobere Spiegelinsel oder Nebelfeste, dann Festmeisterin Tan besiegen. Nur 12 Minuten Zeit.",
+    "Tausend gegen einen Affen (Nordwall): Erobere Alte Kaserne oder Mittelwerk oder Sternentor, dann Himmelsstürmer Kuo besiegen. Du kämpfst allein. Stärkere Offiziere (+2 Stufen). Lohn: Wolkenstab."
    ]
   }
  ],

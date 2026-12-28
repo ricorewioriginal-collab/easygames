@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "f84e294cb7cb",
- "generated": "2026-12-28T20:56:16+01:00",
- "commit": "770eadb550bc8fddc732debb6742464782a2a2ae",
+ "version": "786ecf30d58d",
+ "generated": "2026-12-28T21:09:26+01:00",
+ "commit": "682e368b7bc34779d37660b2a0fa064e48b56f77",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12498,8 +12498,8 @@
   },
   {
    "p": "games.js",
-   "s": 53931,
-   "h": "6cc88e45118d7ce1942033707efbd08a54a4f4d8c5c81a0b20dbfa11e623a92b"
+   "s": 54021,
+   "h": "9a2bdb0230cf017f7a0d6afac508a85c89b5e206d08b8f33d8b8023498023aca"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12948,8 +12948,8 @@
   },
   {
    "p": "guides/tausend-banner.json",
-   "s": 9582,
-   "h": "f34496dae0060de1a9f067496086e2179eab63c61ba0f52ab8e0091004f03323"
+   "s": 17186,
+   "h": "1a425e06aecef116b6127f875e7457b7f2af6f8030daeef0ac8320b96e0b167b"
   },
   {
    "p": "guides/tortenschlacht.json",
@@ -13648,8 +13648,8 @@
   },
   {
    "p": "modes.js",
-   "s": 3376,
-   "h": "3c11eb8abf30507a3e9e9101dbc2e648f81ded65f618915dc6780d53bc4422f6"
+   "s": 3390,
+   "h": "0d1a4bf212112c7fb236f6c6b43e5fcca2a32574af079eec04671238d3b63b7f"
   },
   {
    "p": "partyverse/app/assets/BufferGeometryUtils-DMBVqCOs.js",
@@ -22832,6 +22832,16 @@
    "h": "fa1186dca3c7f2481c3bf9dcbb1efbc5c18cb6a339ad482a955a4d6a69dc797c"
   },
   {
+   "p": "shots/tiktok/tausendbanner-hoch.webp",
+   "s": 62824,
+   "h": "0d2896cb942037fa326e89d1bc98c4192ebb0916b1aa9d9d02d95805c3ee75fd"
+  },
+  {
+   "p": "shots/tiktok/tausendbanner-quer.webp",
+   "s": 146588,
+   "h": "eb3785cdb0122fea66017df807ad37738cbebf235ca9a91380d0e77a7135ffba"
+  },
+  {
    "p": "shots/tiktok/urwaldlager-hoch.webp",
    "s": 83454,
    "h": "94697352383054c4db6c17e52c9d2e0b4aa59016c2432a6a3673fcb4a9e392d3"
@@ -24418,8 +24428,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 246068,
-   "h": "f49f69c4ce6cf824764e632b354b15cd174bdb0af882417cbaa82e6181eaad82"
+   "s": 246178,
+   "h": "af77d100cc299dc356e36a7d3c13c8fdd303d6bb9bc23e3f4e67a5ebff71651f"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -25708,8 +25718,8 @@
   },
   {
    "p": "tausend-banner/index.html",
-   "s": 6422,
-   "h": "8db9a76cf2e417b1b695067c78d8702c04cccfb5d689d38d2c679dc85d29e05e"
+   "s": 6525,
+   "h": "59ee972a8743118ef1d7ad61c3f94960d7533e2ee8c54a387bcd9f4413555776"
   },
   {
    "p": "tausend-banner/js/anims.js",
@@ -25722,9 +25732,14 @@
    "h": "cd495af0560419287ed4c1345ae9363e09f58e503137844a4712717a12d17241"
   },
   {
+   "p": "tausend-banner/js/auftrag.js",
+   "s": 4424,
+   "h": "5903802344ae10956763ee686dc62172479d2b1a127cdeb2b475f630dc3200b2"
+  },
+  {
    "p": "tausend-banner/js/battle.js",
-   "s": 41551,
-   "h": "013117851889a201be9e657e67a0eec88e5ac37a7b9e609cae8fc875d1820e0e"
+   "s": 47195,
+   "h": "65d14b5aca0d2da85ece3d1fd3b122c22c71d77b25453da797b0ba4616fdcb68"
   },
   {
    "p": "tausend-banner/js/cast.js",
@@ -25733,13 +25748,13 @@
   },
   {
    "p": "tausend-banner/js/crowd.js",
-   "s": 16815,
-   "h": "74179d1db80ca1b00d5a87434345bde8debe93e0ec806fc74b2a42a8a1947bfb"
+   "s": 18305,
+   "h": "363547b4f3a813703c1187fc36002670ee5457ead60c19552c63cf2a8762b897"
   },
   {
    "p": "tausend-banner/js/fighter.js",
-   "s": 29064,
-   "h": "1b39e2eea3f4fbb7b9b7c7d45ffd413d176bef9e9ec2bd177a3e975f94c1cc92"
+   "s": 30976,
+   "h": "331711b8d2068cd6be0b7eaa4c0bb0ac3d011729f05ab2048c6323fd800a08f8"
   },
   {
    "p": "tausend-banner/js/fx.js",
@@ -25763,13 +25778,18 @@
   },
   {
    "p": "tausend-banner/js/main.js",
-   "s": 38643,
-   "h": "0375450384e9a1bf004bee2ffd32c3c3d21588fb961281bc39d97646f9df008f"
+   "s": 62320,
+   "h": "96cee9a1e5aa4a267d9e951b69899ebe72851b038d98584aac72c108104dc38f"
   },
   {
    "p": "tausend-banner/js/maps.js",
-   "s": 8684,
-   "h": "0c9fbe6b5fc2e1a692b867bea539e1332db74a14cf27277d85ce5157670a3468"
+   "s": 14547,
+   "h": "83931c4c154e5442c27aa45a0f7d4e11f90a51cda6886b0a583dbe96434e98ae"
+  },
+  {
+   "p": "tausend-banner/js/netz.js",
+   "s": 18578,
+   "h": "153d9c2a6ac42b29b1afaf86929aa2d633fdfa969d0bd63e4f67a325f6e0e105"
   },
   {
    "p": "tausend-banner/js/rig.js",
@@ -25778,23 +25798,33 @@
   },
   {
    "p": "tausend-banner/js/save.js",
-   "s": 3026,
-   "h": "717a5b6f088d70d073c7ee61cb5671a528e9fc3911d857f8df213baeaff7ca0e"
+   "s": 4521,
+   "h": "1367cbd4d9c01f6a965367e395704541b9b34a78de714d0ef7e97945e1dce7df"
   },
   {
    "p": "tausend-banner/js/stages.js",
-   "s": 26036,
-   "h": "68be8049850e10dc4fec7b6b800196b22b7c7078c97fe93e50ed0772e45c54e5"
+   "s": 26090,
+   "h": "e6736a5c3ebc92c4c3a77c4a413f6b75e58940cb2c7cc57f48831838f31388f8"
   },
   {
    "p": "tausend-banner/js/ui.js",
-   "s": 10351,
-   "h": "84ccd05652ffc2d8fd0acbed4f821f01a181636cfa785ddc10e48ed182c316f4"
+   "s": 10452,
+   "h": "3ccfb687a4bce9614d5e0c6b270a80058c77602a6f23ef753987fa814ac2810a"
+  },
+  {
+   "p": "tausend-banner/js/waffen.js",
+   "s": 3640,
+   "h": "eaa2b60d4ca15afdffdd9da500fa11f0f76f3b3587d7d56e06dee4997b6470c5"
+  },
+  {
+   "p": "tausend-banner/js/wege.js",
+   "s": 24918,
+   "h": "b24b8828dd198d29749559c0784377c58e68cc435aacb9354193846abe221ebd"
   },
   {
    "p": "tausend-banner/js/world.js",
-   "s": 58109,
-   "h": "6a54857fb6c522069d7a22163c5d73687f6bfc7daf039ef1503324069704ef7e"
+   "s": 58876,
+   "h": "fd3619bf3aabebe4a33e9e612758b3407a364c65269a1f4b434f9d71633a6a83"
   },
   {
    "p": "tausend-banner/manifest.webmanifest",
@@ -25803,8 +25833,8 @@
   },
   {
    "p": "tausend-banner/style.css",
-   "s": 22780,
-   "h": "3d64c0eeed0b8def296429fa42d63fea34a1f25533ef03b46a30701a4fd1854c"
+   "s": 26553,
+   "h": "9d96380227e407877c912566579291898bffed4558aab8c2112a058da5bf2ccf"
   },
   {
    "p": "tausend-banner/sw.js",
@@ -25813,8 +25843,8 @@
   },
   {
    "p": "tausend-banner/tiktok.js",
-   "s": 6674,
-   "h": "8958b74b20a2e7abd10d25dff6e93fd9ab3e5cffddd286e0f0da2be94584ef00"
+   "s": 6690,
+   "h": "0a5e9f801ef1060928993015d23eadd7dd6d417179de3473a0f317ab3ca3f946"
   },
   {
    "p": "tausend-banner/vendor/addons/loaders/GLTFLoader.js",
@@ -26223,8 +26253,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 14834,
-   "h": "04d7e366b8536fda98c5209cad9ec25ba40918c4581b52d3b2c6082ff9a259dd"
+   "s": 15658,
+   "h": "657b0380c99cbb0f26cd77f4c96b472156379afd2512b280e09a68232cacd39f"
   },
   {
    "p": "tortenschlacht/card.jpg",
