@@ -77,7 +77,7 @@
   }
   // ================================================================ Takt
   let lry = 0; function tick(dt) {
-    if (!A || !G.player || !G.started) return; if (mit) { const r = mit.r, p = G.player; mit.t += dt; if (RW.Online.remotes[r.id] !== r || r.anim !== 'drive' || !city()) aus(); else { p.pos.set(r.pos.x, 0, r.pos.z); p.ry = r.ry; p.y = 0; } }
+    if (!A || !G.player || !G.started) return; if (mit) { const r = mit.r, p = G.player; mit.t += dt; if (!RW.Online.list().includes(r) || r.anim !== 'drive' || !city()) aus(); else { p.pos.set(r.pos.x, 0, r.pos.z); p.ry = r.ry; p.y = 0; } }
     if (!city()) { ton(0); return; } fahrerTick(dt);
     for (const c of LIST) if (c !== G.drive) c.m.visible = !(c.gone > 0) && hyp(c.pos.x - G.player.pos.x, c.pos.z - G.player.pos.z) < 85;
     const c = G.drive; if (c && c.rad) {
