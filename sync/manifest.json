@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "b2aca2d746a0",
- "generated": "2026-12-28T04:29:21+01:00",
- "commit": "5d39f60e19730c7f856702acaa89a709c7854ebe",
+ "version": "f7eb0291035d",
+ "generated": "2026-12-28T04:52:37+01:00",
+ "commit": "d2ccbe5dea06c49c40ae2e107b3c5221435242ba",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -20068,13 +20068,13 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 42631,
-   "h": "136953336a87c606b8a49b1242976d04a8f4518d0b0448b680eaa3d51ce6ea71"
+   "s": 42705,
+   "h": "207acebb396594ecf9164731edfba4f8962bcaddcd598bc2379c6597a3b1bd28"
   },
   {
    "p": "ricorewi-world/js/action.js",
-   "s": 74470,
-   "h": "d99f896c202934c2f0cc979a5a286a19500bd463bb33cc0c2ad6e62b6f35bb27"
+   "s": 74516,
+   "h": "e1ebe8affbca1cfc8b88842923ccbb8ae6256c43fbae1ff020deba13351ef6fc"
   },
   {
    "p": "ricorewi-world/js/bau.js",
@@ -20138,8 +20138,13 @@
   },
   {
    "p": "ricorewi-world/js/faden.js",
-   "s": 34333,
-   "h": "23be79c4c2ddeb85bd77088d905615b4708e2d96a9ec413d19dd59e0efd9b8de"
+   "s": 35266,
+   "h": "1640d71b766ec9634f994923bd11f5109e28db4ab6e467761075a7366f77548c"
+  },
+  {
+   "p": "ricorewi-world/js/fahr.js",
+   "s": 10905,
+   "h": "380d1baa3f15f9944581a9d6a0013503c29688f9b0e28fdb2937c7bd16b1b453"
   },
   {
    "p": "ricorewi-world/js/fest.js",
@@ -20150,6 +20155,11 @@
    "p": "ricorewi-world/js/figur.js",
    "s": 20705,
    "h": "913ba4c90b5f12f7ab163b62b42de0f1f6147828744f91c021e2be11b43d808e"
+  },
+  {
+   "p": "ricorewi-world/js/film.js",
+   "s": 15868,
+   "h": "a599c69378938c39830aca3371a3414c9504c87931216bd1d3d5591537472434"
   },
   {
    "p": "ricorewi-world/js/flug.js",
@@ -20168,8 +20178,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 146217,
-   "h": "4028cee9ea11eb163a2a44e8309f457a0eb9de483cbee321ba5070904df6f78f"
+   "s": 145559,
+   "h": "60fb55010a8e9b717d3230c547db0ae5e64dd535e31cda12635dc500002605e7"
   },
   {
    "p": "ricorewi-world/js/gespraech.js",
@@ -20218,8 +20228,8 @@
   },
   {
    "p": "ricorewi-world/js/kino.js",
-   "s": 12640,
-   "h": "50c7d0a66477735c71e84d83d1f2f5d8cc1c6dac40ba1120f27c9f0c65666196"
+   "s": 13245,
+   "h": "976c8a8b5050f32dec3d085b5643d1b9908ea6bba8129c650c110ec2bd208725"
   },
   {
    "p": "ricorewi-world/js/knast.js",
@@ -20243,8 +20253,8 @@
   },
   {
    "p": "ricorewi-world/js/leben.js",
-   "s": 86036,
-   "h": "86a670ebe75d356921211fccae3d8e8a82cb3ea72fbcbc69c0fd0faea8602037"
+   "s": 86380,
+   "h": "3dfbe3246efe9a98e12f5384626066f97693ffa6b75e191bc9d4ae58651c9f53"
   },
   {
    "p": "ricorewi-world/js/ledwand.js",
@@ -20318,8 +20328,8 @@
   },
   {
    "p": "ricorewi-world/js/pride.js",
-   "s": 94875,
-   "h": "37533944f1a0fe9f6d79f86f9fb9d9b63ce10cc3f35f2f75209aadde15b7cb76"
+   "s": 95665,
+   "h": "953b8247834daa0971e2b0ff006b00a43ae52811140175e1381687ae8e54f20c"
   },
   {
    "p": "ricorewi-world/js/pride2.js",
@@ -20393,8 +20403,8 @@
   },
   {
    "p": "ricorewi-world/js/stadt.js",
-   "s": 55018,
-   "h": "05e16abcca5274c65f8b927513161bef35542bc6944f32a007d32275f4d6a6c3"
+   "s": 59085,
+   "h": "60700b02e06fca0cd847f3f5dc84405343c7a3de44e9b84efe6be22f226ff447"
   },
   {
    "p": "ricorewi-world/js/stil.js",
@@ -20478,8 +20488,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 149430,
-   "h": "efd33d428e73acb5c8a57941e5ab0267a0c8e4184f5921da787ff61c845f27dc"
+   "s": 150072,
+   "h": "ca2a40eac8ed9dd1082b034c845b6a75a53ce59dd65847feee44836641188836"
   },
   {
    "p": "ricorewi-world/logo.svg",
@@ -24359,7 +24369,7 @@
   {
    "p": "sync/catalog.json",
    "s": 243004,
-   "h": "4180152e541bb4774af0d392b66687295b21c9ac92e10de674282368364fdf15"
+   "h": "cad014fe5324829a9fb4f98458515b005ff20aa643eee4e2f9fb27645f517c94"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
