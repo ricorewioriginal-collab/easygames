@@ -150,14 +150,14 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r, y) => collide(a, p, r, y), travel: d => travel(d), today, chatSay: t => sendText(t), openMap: () => openMap(), setRadio: x => setRadio(x), rebuild: () => rebuildPlayer(), showTalk: () => showTalk() };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Regen.init(ctx); RW.Kino.init(ctx); RW.Film.init(ctx); RW.Fahr.init(ctx); ctx.touch = touch; RW.Zwei.init(ctx); RW.Lan.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Modern.init(ctx); RW.Rad.init(ctx); RW.Koerper.init(ctx); RW.Stil.init(ctx); RW.Volk.init(ctx); RW.Insel.init(ctx); RW.Star.init(ctx); RW.Macht.init(ctx); RW.Schiff.init(ctx); RW.Szene2.init(ctx); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
+    RW.Next.init(); RW.Gesicht.init(ctx); RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Regen.init(ctx); RW.Kino.init(ctx); RW.Film.init(ctx); RW.Fahr.init(ctx); ctx.touch = touch; RW.Zwei.init(ctx); RW.Lan.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Modern.init(ctx); RW.Rad.init(ctx); RW.Koerper.init(ctx); RW.Stil.init(ctx); RW.Volk.init(ctx); RW.Insel.init(ctx); RW.Star.init(ctx); RW.Macht.init(ctx); RW.Schiff.init(ctx); RW.Szene2.init(ctx); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
     G.player = await makePlayer();
     await enter('city', S.pos);
     spawnSparks();
-    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Schilder.build(G.areas.city); RW.Tempo.start(G.areas.city); RW.Regen.build(G.areas.city); RW.Tempo.warm();
+    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Schilder.build(G.areas.city); RW.Next.build(G.areas.city); RW.Tempo.start(G.areas.city); RW.Regen.build(G.areas.city); RW.Tempo.warm();
     progress(1, 'Fertig!');
     $('loading').hidden = true; $('pTitle').classList.add('ready');
     $('titleName').value = S.name || ''; nameSync(); { const nt = setInterval(() => { if (G.started) return clearInterval(nt); nameSync(); }, 2500); }
@@ -757,6 +757,7 @@
   // Sprechblasen über Figuren (HTML, scharf auf jedem Bildschirm)
   const bubbles = new Map();
   function bubble(owner, txt, ms) {
+    if (owner && owner.fig && /[a-zäöü]{2}/i.test(txt)) RW.Gesicht.rede(owner.fig, Math.min(ms || 3, .4 + String(txt).length * .06));
     let b = bubbles.get(owner);
     if (!b) { b = { el: document.createElement('div') }; b.el.className = 'bubble'; $('labels').appendChild(b.el); bubbles.set(owner, b); }
     b.el.textContent = txt; b.until = G.t + (ms || 4) ; b.el.hidden = false;
@@ -1394,7 +1395,7 @@
       if (z !== G.zone) { G.zone = z; $('area').textContent = z ? (z.icon || '📍') + ' ' + z.name : areaName(a); setRadio(z && z.station ? z.station : areaStation(a)); if (z) toast((z.icon || '📍') + ' ' + z.name + (z.hint ? ' – ' + z.hint : ''), 2600); } }
     RW.Koerper.tick(dt); RW.Stil.tick(dt); updateCamera(dt); if (G.area.sky && G.area.id === 'city') G.area.sky.position.set(E.camera.position.x, 0, E.camera.position.z); if (G.roll) E.camera.rotateZ(G.roll); if (G.shake) { E.camera.position.y += (Math.random() - .5) * G.shake; G.shake = 0; }
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    RW.Leben.nach(); RW.Strasse.nach(); RW.Rad.nach(dt); RW.Koerper.nach(dt); RW.Unter.kamera(); RW.Kino.tick(dt); RW.Fahr.tick(dt); RW.Tempo.tick(dt); RW.Regen.tick(dt); RW.Lan.tick(dt); if (RW.Zwei.da) RW.Zwei.bild(dt); else E.render(); RW.EscMuseum.post(); RW.Screen3D.post(); RW.Tempo.ende(performance.now() - now);
+    RW.Leben.nach(); RW.Strasse.nach(); RW.Rad.nach(dt); RW.Koerper.nach(dt); RW.Unter.kamera(); RW.Kino.tick(dt); RW.Fahr.tick(dt); RW.Next.tick(dt); E.frei = !!(G.area.sky && !G.indoor && G.area.id === 'city'); RW.Tempo.tick(dt); RW.Regen.tick(dt); RW.Lan.tick(dt); if (RW.Zwei.da) RW.Zwei.bild(dt); else E.render(); RW.EscMuseum.post(); RW.Screen3D.post(); RW.Tempo.ende(performance.now() - now);
   }
 
   // ---------------------------------------------------------------- Knöpfe verdrahten
