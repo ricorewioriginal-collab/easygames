@@ -494,6 +494,11 @@
   function onEvent(ev) {
     var e = eff(), who = ev.user || 'Jemand';
     if (ev.user && (ev.pic || ev.handle)) { prof[who] = { pic: /^https:\/\//.test(ev.pic || '') ? ev.pic : '', handle: String(ev.handle || '').slice(0, 40) }; var pk = Object.keys(prof); if (pk.length > 400) delete prof[pk[0]]; }
+    // Spiele mit eigener Chat-Auswertung (z. B. Funkhaus Reality: Abstimmung mit Namen, !rede Mira) bekommen jedes Ereignis roh;
+    // true = Kommentar ist verarbeitet, dann keine Belegung mehr. Nur in der Quelle, die das Spiel steuert.
+    if (!NOGAME && (VIEW === 'all' || VIEW === 'game')) {
+      try { var gs = gameWin(); gs = gs && gs.EasyGamesStream; if (gs && typeof gs.onEvent === 'function' && gs.onEvent(ev, profile(who)) === true) { if (ev.type === 'chat') ttCount('cmds'); return; } } catch (x) { }
+    }
     if (ev.type === 'chat') {
       var word = String(ev.text || '').trim().toLowerCase().split(/\s+/)[0].replace(/^[!\/#]/, '');
       if (bomb && word === bomb.word) { bomb.got[who] = 1; return; }

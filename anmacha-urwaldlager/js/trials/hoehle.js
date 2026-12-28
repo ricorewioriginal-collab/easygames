@@ -11,9 +11,9 @@
     env: () => ({ none: true }),
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
-      sc.background = R.lin(0x010101); sc.fog = new T.Fog(R.lin(0x010101), 4, 15);
-      ctx.amb = new T.AmbientLight(0xffffff, 0.06); sc.add(ctx.amb);
-      const W = ctx.short ? 5 : 6, H = ctx.short ? 4 : 5;
+      sc.background = R.lin(0x010101); sc.fog = new T.Fog(R.lin(0x010101), 9, 20);
+      ctx.amb = new T.AmbientLight(0x9ab0d0, 0.6); sc.add(ctx.amb);
+      const W = ctx.short ? 5 : 8, H = ctx.short ? 4 : 6;
       ctx.W = W; ctx.H = H; ctx.cells = UL.Trials.maze(W, H, rng);
       const ox = -W * CS / 2, oz = -H * CS / 2; ctx.ox = ox; ctx.oz = oz;
       // Felsboden und -wände (Rauschen-Textur, Wände als Instanzen mit etwas Unregelmäßigkeit)
@@ -59,8 +59,8 @@
         ctx.bats.push({ a, e, home: a.root.position.clone(), wake: 0, fly: 0, ph: rng.range(0, 6), gone: false });
       }
       // Taschenlampe (Lichtkegel in Blickrichtung) und schwaches Eigenlicht
-      ctx.lamp = new T.SpotLight(R.lin(0xfff0d0), 3.6, 14, 0.55, 0.45, 1); sc.add(ctx.lamp, ctx.lamp.target);
-      ctx.glow = new T.PointLight(R.lin(0xffe0a0), 0.45, 4); sc.add(ctx.glow);
+      ctx.lamp = new T.SpotLight(R.lin(0xfff0d0), 6.5, 16, 0.62, 0.5, 0.9); sc.add(ctx.lamp, ctx.lamp.target);
+      ctx.glow = new T.PointLight(R.lin(0xffe0a0), 1.3, 6); sc.add(ctx.glow);
       ctx.on = true; ctx.batt = 1; ctx.panic = 0;
       // Eingang
       const [ex, ez] = cellPos([0, 0]);
@@ -92,8 +92,8 @@
       if (ctx.on) ctx.batt = Math.max(0, ctx.batt - dt / (ctx.short ? 34 : 46) * ctx.k);
       const lit = ctx.on ? (ctx.batt > 0.15 ? 1 : 0.25 + Math.random() * 0.25 * (ctx.batt > 0 ? 1 : 0)) : 0;
       const ry = f.root.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry);
-      ctx.lamp.intensity = 3.6 * lit * (0.6 + ctx.batt * 0.4); ctx.lamp.position.set(p.x + fx * 0.3, 1.3, p.z + fz * 0.3); ctx.lamp.target.position.set(p.x + fx * 5, 0, p.z + fz * 5);
-      ctx.glow.position.set(p.x, 1.6, p.z); ctx.glow.intensity = ctx.on ? 0.45 : 0.15;
+      ctx.lamp.intensity = 6.5 * lit * (0.6 + ctx.batt * 0.4); ctx.lamp.position.set(p.x + fx * 0.3, 1.3, p.z + fz * 0.3); ctx.lamp.target.position.set(p.x + fx * 5, 0, p.z + fz * 5);
+      ctx.glow.position.set(p.x, 1.6, p.z); ctx.glow.intensity = ctx.on ? 1.3 : 0.5;
       for (const b of ctx.batts) { if (!b.visible) continue; b.rotation.y += dt * 2; if (Math.hypot(b.position.x - p.x, b.position.z - p.z) < 0.7) { b.visible = false; ctx.batt = Math.min(1, ctx.batt + 0.45); UL.Audio.sfx('ok'); UI_toast('Ersatzbatterie!'); } }
       // Fledermäuse: im Lichtkegel aufwachen, Schwarm fliegt dem Spieler ins Gesicht
       for (const b of ctx.bats) {
@@ -119,7 +119,7 @@
       ctx.overlay(ctx.t < 6 ? `<div class="lbl">🔦 ${UL.In.glyph('alt')} = Licht an/aus · rote Augen = Fledermäuse, nicht anleuchten!</div>` : '');
       // Kamera: schräg von hinten-oben (Wände verdecken so nicht)
       const port = UL.portrait();
-      ctx.cam.position.lerp(new T.Vector3(p.x - fx * 1.2, port ? 7.6 : 7.5, p.z - fz * 1.2 + (port ? 2.6 : 2.8)), 1 - Math.exp(-4 * dt)); ctx.cam.lookAt(p.x + fx * 0.8, 0, p.z + fz * 0.8);
+      ctx.cam.position.lerp(new T.Vector3(p.x, port ? 9 : 8.2, p.z + 3.4), 1 - Math.exp(-4 * dt)); ctx.cam.lookAt(ctx.cam.position.x, 0, ctx.cam.position.z - 3);
     },
     bot(dt, ctx, I) {
       const p = ctx.player.root.position, W = ctx.W, H = ctx.H;

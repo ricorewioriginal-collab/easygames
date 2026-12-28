@@ -21,7 +21,7 @@
       this.theme = theme; this.tod = tod;
       const sc = this.scene, studio = theme === 'studio';
       if (studio) { this.env = UL.Env.studio(sc, { radius: 17, screenText: ['URWALDLAGER', tod === 'day' ? 'DAS CAMP · LIVE' : 'DER ABEND IM CAMP'] }); this.updaters.push(dt => this.env.update(dt)); if (tod !== 'day') { sc.children.forEach(o => { if (o.isHemisphereLight) o.intensity = 0.3; if (o.isDirectionalLight) o.intensity = 0.35; }); } }
-      else this.env = UL.Env.jungle(sc, { tod, radius: 16, clear: [{ x: 0, z: 0, r: 12 }, { x: 0, z: -14, r: 3 }], water: { x: 8, z: -4, r: 3.2 }, seed: 21 });
+      else this.env = UL.Env.jungle(sc, { tod, radius: 16, clear: [{ x: 0, z: 0, r: 12 }, { x: 0, z: -14, r: 3 }, { x: 0, z: -21, r: 7.5, k: 0.4 }], water: { x: 8, z: -4, r: 3.2 }, seed: 21 });
       this.h = (x, z) => studio || !this.env.height ? 0 : this.env.height(x, z);
       if (studio) {   // Dschungel-Kulisse auf der Bühne: Sandboden, Palmen in Kübeln, Rasenflecken
         const sand = new T.Mesh(new T.CircleGeometry(13.2, 48), R.mat(0x9a7a4a)); sand.rotation.x = -Math.PI / 2; sand.position.y = 0.01; sand.receiveShadow = true; sc.add(sand);
@@ -188,21 +188,23 @@
     await UI.fade(false, 0.4);
     const me = UL.Show.vit(meO.c);
     // hungrig oder müde: weniger Kraft für Aktionen
-    const MAXE = Math.max(2, ENERGY - (me.slp < 35 && !UL.Show.hasLux('kaffee') ? 1 : 0) - (me.hun < 30 ? 1 : 0));
-    const day = st.day = { energy: MAXE, carry: null, event: false, eventT: UL.rand(25, 45), chestOpen: false, busy: false, done: false, talked: {} };
+    const MAXE = (UL.Show.isChief(me) ? 1 : 0) + Math.max(2, ENERGY - (me.slp < 35 && !UL.Show.hasLux('kaffee') ? 1 : 0) - (me.hun < 30 ? 1 : 0));
+    const day = st.day = { energy: MAXE, carry: null, ring: S.day >= 2 && S.day % 2 === 0 && !UL.bot, event: false, eventT: UL.rand(25, 45), chestOpen: false, busy: false, done: false, talked: {} };
     // Schatzkiste an manchen Tagen
     const chestSpots = [[-3, 9], [9.5, 8], [-10, 2], [4, -9], [-4, -9.5]];
     let chest = null;
     if (S.day % 2 === 0 || Math.random() < 0.35) { const [x, z] = UL.pick(chestSpots); chest = A.sized('kd_chest', 0.7); chest.position.set(x, st.h(x, z), z); chest.rotation.y = Math.atan2(-x, -z); st.scene.add(chest); st.solid.push({ x, z, r: 0.5 }); chest.userData.p = { x, z }; }
     // Trag-Objekte
     const carryObj = { holz: R.log(0.8, 0.09), wasser: new T.Mesh(new T.CylinderGeometry(0.16, 0.13, 0.3, 10), R.mat(0x8a8f99)) };
+    if (S.mission && S.mission.day !== S.day) S.mission = null;
+    if (day.ring) UL.after(6, () => { if (!day.done) { UL.Audio.sfx('phone'); UI.toast('Das Buschtelefon klingelt! Geh ran – aber unauffällig.', '📞', 4500); const p = st.poi.phone; UL.Tags.set('n:ring', v => v.set(p.x, st.h(p.x, p.z) + 3.4, p.z), '📞 klingelt', 'tag ex'); } });
     let chatT = 3;
     if (!UL.bot) UI.toast(`Tag ${S.day}: Hilf im Camp, rede mit den anderen – du hast ${MAXE} Aktionen.${MAXE < ENERGY ? (me.hun < 30 ? ' Dein Magen knurrt.' : '') + (me.slp < 35 ? ' Du bist todmüde.' : '') : ''}`, '🌴', 4200);
 
     const near = (p, r) => Math.hypot(meO.x - p.x, meO.z - p.z) < r;
     const rank0 = UL.Phone.rank(me).pos;
     const rankChip = () => { const r = UL.Phone.rank(me), d = rank0 - r.pos; return `<span class="chip ${d > 0 ? 'up' : d < 0 ? 'warn' : ''}">📺 Platz ${r.pos}/${r.n}${d > 0 ? ' ▲' : d < 0 ? ' ▼' : ''}</span>`; };
-    const hud = () => UI.hud(`<span class="chip big">📅 Tag ${S.day}/${S.days}</span><span class="chip">⚡ ${'●'.repeat(day.energy)}${'○'.repeat(MAXE - day.energy)}</span><span class="chip ${me.hun < 30 ? 'warn' : ''}">🍗 ${Math.round(me.hun)}</span><span class="chip ${me.slp < 35 ? 'warn' : ''}">😴 ${Math.round(me.slp)}</span><span class="chip">❤️ ${Math.round(me.sym)} · 😂 ${Math.round(me.ent)}</span>${rankChip()}${(me.lux || []).length ? `<span class="chip">🎒 ${(me.lux || []).map(id => { const l = D.LUX.find(x => x.id === id); return UL.Show.hasLux(id) ? l.icon + (S.luxUses && S.luxUses[id] != null ? '×' + S.luxUses[id] : '') : '🚫'; }).join(' ')}</span>` : ''}${day.carry ? `<span class="chip">${day.carry === 'holz' ? '🪵 Holz' : '🪣 Wasser'}</span>` : ''}${wxChip()}`);
+    const hud = () => UI.hud(`<span class="chip big">📅 Tag ${S.day}/${S.days}</span><span class="chip">⚡ ${'●'.repeat(day.energy)}${'○'.repeat(MAXE - day.energy)}</span><span class="chip ${me.hun < 30 ? 'warn' : ''}">🍗 ${Math.round(me.hun)}</span><span class="chip ${me.slp < 35 ? 'warn' : ''}">😴 ${Math.round(me.slp)}</span><span class="chip">❤️ ${Math.round(me.sym)} · 😂 ${Math.round(me.ent)}</span>${S.mission && !S.mission.done ? `<span class="chip">🕵️ ${S.mission.have}/${S.mission.need}</span>` : ''}${UL.Show.isChief(me) ? '<span class="chip">🎖️ Teamchef</span>' : ''}${rankChip()}${(me.lux || []).length ? `<span class="chip">🎒 ${(me.lux || []).map(id => { const l = D.LUX.find(x => x.id === id); return UL.Show.hasLux(id) ? l.icon + (S.luxUses && S.luxUses[id] != null ? '×' + S.luxUses[id] : '') : '🚫'; }).join(' ')}</span>` : ''}${day.carry ? `<span class="chip">${day.carry === 'holz' ? '🪵 Holz' : '🪣 Wasser'}</span>` : ''}${wxChip()}`);
     const wxChip = () => { const K = UL.Weather && UL.Weather.get(); return K && theme !== 'studio' ? `<span class="chip ${K.rain && !S.tarp ? 'warn' : ''}">${K.icon} ${K.name}${K.rain ? (S.tarp ? ' · ⛺ Plane' : '') : ''}</span>` : ''; };
     hud();
 
@@ -247,6 +249,11 @@
       return true;
     }
     async function phone() {
+      if (day.ring) {
+        day.ring = false; UL.Tags.del('n:ring'); const m = UL.pick(D.MISSIONS); meO.f.play('interact');
+        const ok = await UI.choose('🕵️ Geheime Mission: ' + m.name, `„Psst. Hier ist die Regie. ${esc(m.text)}“<br><small>Belohnung: zwei Extra-Portionen fürs Camp. Verrätst du etwas, ist sie geplatzt.</small>`, [{ label: 'Mission annehmen', icon: '🤫', value: 1 }, { label: 'Lieber nicht', icon: '🙅', value: 0 }], { who: 'Stimme aus dem Off', icon: '📞' });
+        if (ok) { S.mission = Object.assign({ have: 0, day: S.day, done: false }, m); hud(); } return;
+      }
       // eigenes Interview-Set: zwei Fragen aus dem Off, Zuschauer reagieren sofort
       UL.Tags.clear();
       const r = await UL.Phone.interview({ theme: S.theme, me, others: Show.alive().filter(c => c.id !== 'me') });
@@ -335,7 +342,7 @@
     }
     async function endDay(ask) {
       if (ask && day.energy > 0) { const ok = await UI.choose('Tag beenden?', `Du hast noch ${day.energy} Aktionen übrig. Wer im Camp hilft, sammelt Sympathie.`, [{ label: 'Ja, ab zum Abendessen', icon: '🌅', value: 1 }, { label: 'Weiter im Camp', icon: '🌴', value: 2 }]); if (ok !== 1) return; }
-      day.done = true; UI.cmd([]); UI.hint({}); UL.Tags.clear(); UI.hud('');
+      day.done = true; Camp.live = null; if (UL.Live) UL.Live.cancel(); UI.cmd([]); UI.hint({}); UL.Tags.clear(); UI.hud('');
       await UI.fade(true, 0.5);
       resolve();
     }
@@ -344,6 +351,9 @@
     // ---------- Gespräche, Lästereien und Zoff unter den Mit-Campern ----------
     const scene = { t: UL.rand(8, 14), cur: null };
     st.talks = scene; st.meO = meO;   // für Tests
+    // Eingriffe der Live-Zuschauer (tiktok.js)
+    Camp.live = { zoff: () => { if (scene.cur || npcs.length < 2 || day.done) return false; scene.force = true; scene.t = 0; return true; }, regen: () => { const K = UL.Weather && UL.Weather.get(); if (theme === 'studio' || !K || K.rain || day.done) return false; S.weather = 'regen'; UL.Weather.attach(st, 'regen'); Show.log('Die Zuschauer schicken Platzregen.', '🌧️'); hud(); return true; } };
+    if (UL.Live) UL.after(18, () => { if (day.done || R.stage !== st) return; UL.Live.vote({ title: 'Was soll im Camp passieren?', side: true, sec: 20, opts: [{ id: 'zoff', label: 'Zoff!', icon: '💥', words: ['zoff', 'streit'] }, { id: 'paket', label: 'Luxuspaket', icon: '🎁', words: ['paket', 'luxus'] }, { id: 'regen', label: 'Platzregen', icon: '🌧️', words: ['regen'] }] }).then(r => { if (!r || day.done) return; UI.toast('Der Chat hat entschieden: ' + { zoff: 'Zoff!', paket: 'Luxuspaket!', regen: 'Platzregen!' }[r.win], '🗳️', 3000); if (r.win === 'paket') { S.bonusFood = (S.bonusFood || 0) + 1; npcs.forEach(o => { if (Math.random() < 0.6) o.f.play('cheer'); }); UL.Audio.sfx('cheer'); Show.log('Die Zuschauer schicken ein Luxuspaket.', '🎁'); } else if (Camp.live) Camp.live[r.win](); }); });
     const fmtS = (txt, a, b) => txt.replace(/\{a\}/g, Show.first(a.c)).replace(/\{b\}/g, Show.first(b.c)).replace(/\{m\}/g, Show.first(me));
     function sceneEnd(cur) {
       for (const o of [cur.a, cur.b]) { o.state = 'idle'; o.t = UL.rand(1, 3); o.f.set('idle'); }
@@ -379,8 +389,8 @@
       const free = npcs.filter(o => o.state !== 'busy' && o.state !== 'walk');
       if (free.length < 2) return;
       const [a, b] = UL.rng.shuffle(free), rab = a.c.rel[b.c.id] ?? 50, ram = a.c.rel.me ?? 50;
-      const kind = Math.random() < 0.25 + (rab < 45 ? 0.3 : 0) + a.c.t.drama * 0.2 ? 'fight' : ram < 45 && Math.random() < 0.6 ? 'gossip' : 'chat';
-      a.state = 'busy'; a.f.set('idle');
+      const kind = scene.force ? 'fight' : Math.random() < 0.25 + (rab < 45 ? 0.3 : 0) + a.c.t.drama * 0.2 ? 'fight' : ram < 45 && Math.random() < 0.6 ? 'gossip' : 'chat';
+      scene.force = false; a.state = 'busy'; a.f.set('idle');
       const ang = Math.random() * 6.28, p = { x: a.x + Math.cos(ang) * 1.3, z: a.z + Math.sin(ang) * 1.3 }; st.push(p);
       b.tx = p.x; b.tz = p.z; b.act = 'idle'; b.state = 'walk';
       scene.cur = { a, b, kind, lines: UL.pick(D.SCENES[kind]), i: 0, next: 0.3, go: false, wait: 6 };
@@ -541,6 +551,7 @@
       let c = UI.cmdTick();
       if (UL.bot) c = botPick(cmds);
       if (!c) return;
+      Show.did(c.id);
       if (c.id === 'talk') busy(() => talk(c.o));
       else if (c.id === 'holz') { day.carry = 'holz'; meO.f.play('pickup'); UL.Audio.sfx('chop'); hud(); }
       else if (c.id === 'wasser') { day.carry = 'wasser'; meO.f.play('pickup'); UL.Audio.sfx('splash'); hud(); }
@@ -762,50 +773,42 @@
   function bubble2(o, at, text) { UL.Tags.bubble(o.c.id, at(o), text, 2.4); }
 
   // ---------- Auszug in der Nacht ----------
-  Camp.exit = ({ theme, safe, last2, out }) => new Promise(async (resolve) => {
-    const Show = UL.Show;
-    await UI.fade(true, 0.3);
-    UI.cmd([]); UI.hud(''); UI.hint({});
-    const st = new CampStage(theme, 'night');
-    const all = safe.concat([last2, out]);
-    const figs = cast(st, UL.rng.shuffle(all));
-    figs.forEach((o, i) => seat(st, o, i));
-    R.set(st);
-    UL.Audio.music('tense'); UL.Audio.atmo(theme === 'studio' ? 'studio' : 'night');
-    const cam = { p: new T.Vector3(0, 3, 7), l: new T.Vector3(0, 0.8, 0) };
-    st.update = (dt) => { st.tick(dt); st.camera.position.lerp(cam.p, 1 - Math.exp(-3 * dt)); st.camera.lookAt(cam.l); };
-    const focus = c => { const o = figs.find(x => x.c === c); if (!o) return; const p = o.f.root.position, d = new T.Vector3(p.x, 0, p.z).normalize(); cam.p.copy(p).add(new T.Vector3(-d.x * 2.4, 1.1, -d.z * 2.4)); cam.l.copy(p).add(new T.Vector3(0, 0.9, 0)); };
-    st.camera.position.copy(cam.p); st.camera.lookAt(cam.l);
-    await UI.fade(false, 0.5);
-    UL.Audio.sfx('phone');
-    await UI.banner('Die Entscheidung', 'Wer muss das Lager verlassen?', 1800);
-    for (const [w, t] of [UL.pick(D.MOD.exitIntro)]) await UI.say(w, t);
-    if (safe.length) {
-      const names = safe.map(c => c.name);
-      UL.Audio.sfx('drum');
-      await UI.say('lotte', names.length > 1 ? `Sicher sind: ${names.slice(0, -1).join(', ')} und ${names[names.length - 1]}.` : `Sicher ist: ${names[0]}.`);
-      figs.forEach(o => { if (safe.includes(o.c)) o.f.play('cheer'); });
-    }
-    cam.p.set(0, 2.2, 5); cam.l.set(0, 0.8, 0);
-    await UI.say('mats', `Jetzt sind nur noch zwei übrig: ${last2.name} und ${out.name}.`);
-    focus(last2); UL.Audio.sfx('tense'); await UL.sleep(UL.bot ? 0.05 : 1.4);
-    focus(out); await UL.sleep(UL.bot ? 0.05 : 1.4);
-    UL.Audio.sfx('drum');
-    await UI.say('lotte', UI.fmt(UL.pick(D.MOD.safe)[1], { n: last2.name }));
-    const oo = figs.find(x => x.c === out);
-    focus(out);
-    await UI.say('mats', UI.fmt(UL.pick(D.MOD.out)[1], { n: out.name }));
-    if (out.id !== 'me') {
-      oo.f.set('idle'); oo.f.play('cheer');
-      UL.Tags.bubble(out.id, v => v.copy(oo.f.root.position).add(new T.Vector3(0, 2.2, 0)), UL.pick(['Danke für alles, ihr Lieben!', 'Ich komm wieder. Mit Pizza!', 'Endlich ein richtiges Bett!', out.quote]), 3.4);
-      await UL.sleep(UL.bot ? 0.05 : 1.8);
-      // zum Ausgang laufen
-      const ex = st.poi.exit; let tt = 0;
-      cam.p.set(ex.x + 3, 3, ex.z + 9); cam.l.set(ex.x, 1, ex.z);
-      await new Promise(r => { const upd = st.update; st.update = (dt) => { upd(dt); tt += dt; const p = oo.f.root.position, dx = ex.x - p.x, dz = ex.z - 2 - p.z, d = Math.hypot(dx, dz); if (d > 0.3 && tt < 6) { p.x += dx / d * 2.2 * dt; p.z += dz / d * 2.2 * dt; p.y = st.h(p.x, p.z); oo.f.root.rotation.y = Math.atan2(dx, dz); oo.f.move(2.2); } else { st.update = upd; r(); } }; });
-    }
-    UL.Tags.clear();
-    await UI.fade(true, 0.5);
-    resolve(out.id);
-  });
+  Camp.exit = async ({ theme, safe, last2, out }) => {
+    const Show = UL.Show, V = (x, y, z) => new T.Vector3(x, y, z), C = UL.Cut, wait = s => UL.sleep(UL.bot ? 0.05 : s), first = Show.first;
+    await UI.fade(true, 0.3); UI.cmd([]); UI.hud(''); UI.hint({}); C.begin(false);
+    const st = new CampStage(theme, 'night'), figs = cast(st, UL.rng.shuffle(safe.concat([last2, out]))), sc = st.scene; UL.Tags.clear();
+    // Halbkreis am Feuer, Moderatoren kommen über die Brücke
+    figs.forEach((o, i) => { const n = figs.length, a = (n > 1 ? i / (n - 1) - 0.5 : 0) * 3.6, x = Math.sin(a) * 3.0, z = Math.cos(a) * 3.0; place(st, o, x, z, Math.atan2(-x, -4.2 - z)); o.f.set('idle'); });
+    const hosts = D.HOSTS.map((h, i) => { const f = UL.makeFig(h.look, i ? 1.82 : 1.72); sc.add(f.root); st.figs.push(f); return f; });
+    const key = new T.PointLight(R.lin(0xffd0a0), 1.3, 12); key.position.set(0, 4, 0.5); sc.add(key);
+    const cam = { p: V(2.8, 1.8, -7.4), l: V(0, 1.3, -11), k: 3 }, sparks = R.particles(sc, { n: 320, size: 0.2, gravity: -3, life: 1.8 }); st.updaters.push(dt => sparks.update(dt));
+    let hz = -11.8, walk = null; const head = f => f.root.position.clone().add(V(0, f.height * 0.87, 0)); hosts.forEach(h => { h.root.rotation.y = 0; });
+    st.update = dt => { st.tick(dt); if (hz < -3.6) { hz = Math.min(-3.6, hz + 1.7 * dt * (UL.bot ? 20 : 1)); hosts.forEach((h, i) => { h.root.position.set(i ? 0.6 : -0.6, st.h(0, hz), hz); h.move(hz < -3.6 ? 1.7 : 0); }); } if (walk) walk(dt); st.camera.position.lerp(cam.p, 1 - Math.exp(-cam.k * dt)); cam.c = (cam.c || cam.l.clone()).lerp(cam.l, 1 - Math.exp(-cam.k * 1.4 * dt)); st.camera.lookAt(cam.c); };
+    st.camera.position.copy(cam.p); figs.forEach(o => o.f.lookAt(v => v.copy(hosts[0].root.position).setY(1.6))); R.set(st);
+    UL.Audio.music('tense'); UL.Audio.atmo(theme === 'studio' ? 'studio' : 'night'); await UI.fade(false, 0.5); UL.Audio.sfx('phone'); C.lower('Die Entscheidung', 'Für einen ist die Reise heute zu Ende'); await wait(2.6);
+    cam.p.set(0, 1.75, 0.2); cam.l.set(0, 1.45, -3.6); await wait(1.6); C.lower('');
+    const [w0, t0] = UL.pick(D.MOD.exitIntro); await UI.say(w0, t0);
+    const oOf = c => figs.find(o => o.c === c), close = o => { const h = head(o.f), d = V(0, 0, -4.2).sub(o.f.root.position).setY(0).normalize(); cam.p.copy(h).addScaledVector(d, UL.portrait() ? 1.75 : 1.35).add(V(0.12, 0.02, 0)); cam.l.copy(h); cam.k = 5; };
+    const free = o => { o.f.play('cheer'); UL.Audio.sfx('yay'); }, S1 = UL.rng.shuffle(safe), solo = S1.slice(0, UL.bot ? 1 : 3), rest = S1.slice(3);
+    if (rest.length) { cam.p.set(-2.6, 2.1, -2.4); cam.l.set(0, 1.2, 2.6); UL.Audio.sfx('drum'); await UI.say('lotte', `${rest.length > 1 ? `Durchatmen dürfen: ${rest.map(first).join(', ').replace(/, ([^,]*)$/, ' und $1')}. Ihr bleibt.` : `${first(rest[0])}, du darfst durchatmen. Du bleibst.`}`); rest.forEach(c => free(oOf(c))); await wait(1.2); }
+    for (const c of solo) { const o = oOf(c); close(o); UL.Audio.sfx('tense'); await UI.say(UL.pick(['lotte', 'mats']), c.id === 'me' ? `${first(c)} … deine Reise …` : `${first(c)} …`, { auto: 1.6 }); await wait(UL.rand(0.9, 1.7)); await UI.say(UL.pick(['lotte', 'mats']), UL.pick(['… geht weiter. Du bleibst!', '… du bist es nicht. Weiter im Lager!', '… die Zuschauer wollen mehr von dir sehen!']), { auto: 2.2 }); free(o); await wait(0.9); }
+    // Die letzten zwei
+    const A = oOf(last2), B = oOf(out); [A, B].forEach((o, i) => { place(st, o, i ? 0.55 : -0.55, 1.2, Math.PI); o.f.release(); o.f.set('idle'); }); const mid = V(0, 1.45, 1.2); cam.p.set(0, 1.55, -1.3); cam.l.copy(mid);
+    await UI.say('mats', `Bleiben ${first(last2)} und ${first(out)}. Für einen von euch endet das Abenteuer jetzt.`);
+    for (let i = 0; i < (UL.bot ? 0 : 3); i++) { close(i % 2 ? B : A); UL.Audio.sfx('drum'); await wait(1.25 - i * 0.2); }
+    cam.p.set(0, 1.55, -0.9); cam.l.copy(mid); await UI.say('lotte', 'Es ist …', { auto: 1.2 }); UL.Audio.sfx('tense'); await wait(2.6); close(B); UL.Audio.sfx('gong');
+    await UI.say('lotte', `… ${out.name}.`, { auto: 2.6 }); UL.Audio.sfx('gasp'); A.f.play('idle2'); await wait(0.7);
+    const say = (c, t) => UI.say('camp', t, { name: first(c), tag: c.id });
+    if (out.id === 'me' && !UL.bot) { const i = await UI.choose('Dein letzter Satz im Lager', '', [{ label: 'Danke. Ihr wart meine Familie hier drin.', icon: '💚', value: 0 }, { label: 'Endlich ein Bett. Und Pizza. Und ein Klo!', icon: '🍕', value: 1 }, { label: 'Ihr habt den Falschen rausgewählt!', icon: '😤', value: 2 }], { cls: 'clear low' }); Show.change(out, [{ sym: 4 }, { ent: 4 }, { ent: 4, sym: -3 }][i]); B.f.play(i === 1 ? 'cheer' : 'interact'); await wait(1.4); } else await say(out, UL.pick(['Ich bin nicht traurig. Ich bin nur … doch, ich bin traurig.', 'Ich hab hier drin mehr gelernt als in zehn Jahren Showgeschäft.', 'Wer meine Bohnen will: Sie gehören euch. Alle.', out.quote || 'Macht es gut!']));
+    // Umarmung mit dem engsten Freund, dann über die Brücke; Feuerwerk
+    const pal = figs.filter(o => o !== B).sort((a, b) => (b.c.rel[out.id] ?? 50) - (a.c.rel[out.id] ?? 50))[0];
+    if (pal && !UL.bot) { const P = B.f.root.position; place(st, pal, P.x - 0.42, P.z + 0.02, Math.PI / 2); B.f.root.rotation.y = -Math.PI / 2; const hug = (f, g, s) => f.reach('r', v => v.copy(g.root.position).add(V(s * 0.14, 1.28, 0.14))).reach('l', v => v.copy(g.root.position).add(V(s * 0.14, 1.2, -0.16))); hug(pal.f, B.f, 1); hug(B.f, pal.f, -1); pal.f.lookAt(null); B.f.lookAt(null); cam.p.set(P.x + 0.4, 1.6, P.z - 2.1); cam.l.set(P.x - 0.2, 1.4, P.z); await say(pal.c, UL.pick(['Ohne dich wird es hier still.', 'Wir sehen uns draußen. Ich bring Schokolade mit!', 'Du warst mein Lieblingsmensch hier.'])); for (const f of [pal.f, B.f]) f.reach('r', null).reach('l', null); }
+    const p = B.f.root.position, ex = st.poi.exit, studio = theme === 'studio'; UL.Audio.music('finale'); C.lower(out.name, `${out.job || ''} · verlässt das Lager an Tag ${Show.S.day}`); figs.forEach(o => { if (o !== B) { o.f.lookAt(v => v.copy(p).setY(1.5)); if (Math.random() < 0.6) UL.after(UL.rand(0, 2), () => o.f.play('cheer')); } }); let rock = 0;
+    const br = z => studio || z > -13 ? st.h(0, z) : 1.1 - Math.sin(UL.clamp((z + 25) / 12, 0, 1) * Math.PI) * 1.2;
+    await new Promise(res => { let t = 0; walk = dt => { t += dt; const tz = studio ? ex.z : -23, dx = -p.x, dz = tz - p.z, d = Math.hypot(dx * 1.5, dz); if (d < 0.3 || t > (UL.bot ? 0.1 : 15)) { walk = null; B.f.move(0); res(); return; } p.x += UL.clamp(dx, -1, 1) * 1.6 * dt; if (Math.abs(p.z + 3.6) < 1.3 && Math.abs(p.x) < 1.4) p.x += 1.8 * dt * (p.x < 0 ? -1 : 1); p.z -= 2 * dt; p.y = UL.damp(p.y, br(p.z), 8, dt); B.f.root.rotation.y = Math.PI; B.f.move(2); if (p.z < -5) { cam.k = 2.2; cam.p.set(3.4, p.y + 2, p.z - 6.5); cam.l.set(p.x, p.y + 1.2, p.z); } else { cam.p.set(3.2, 2, p.z + 3.4); cam.l.set(p.x, 1.2, p.z); }
+      key.position.set(p.x + 1.2, p.y + 3.4, p.z + 1.6);
+      if (p.z < -11 && (rock -= dt) <= 0) { rock = 0.35; for (const s of [-1, 1]) sparks.burst(s * 2.2, p.y + 0.4, p.z - 1.5, 26, 1.2, 5.5, [0xffd23a, 0xff8a2a, 0xffffff]); UL.Audio.sfx('whoosh'); } }; });
+    if (!UL.bot && out.id !== 'me') { hosts.forEach((h, i) => { h.root.position.set(i ? 1.0 : -1.0, p.y, p.z - (studio ? 0 : 0.6)); h.root.rotation.y = i ? -1 : 1; h.lookAt(v => v.copy(p).setY(p.y + 1.55)); }); B.f.root.rotation.y = 0.0; B.f.play('idle2'); cam.k = 6; cam.p.set(0.3, p.y + 1.7, p.z + 2.6); cam.l.set(0, p.y + 1.4, p.z); C.lower(''); await wait(0.6); await UI.say('mats', `${first(out)}, wer holt sich die Krone?`); const fav = pal ? pal.c : last2; await say(out, UL.pick([`${first(fav)}. Das Herz hat ${first(fav)} auf jeden Fall.`, `Ganz ehrlich? ${first(fav)}. Und jetzt: Wo ist das Buffet?`])); }
+    await UI.fade(true, 0.5); C.end(); UL.Tags.clear(); return out.id;
+  };
 })();

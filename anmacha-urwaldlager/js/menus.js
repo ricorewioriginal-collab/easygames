@@ -34,7 +34,7 @@
   M.TitleStage = TitleStage;
 
   M.title = () => {
-    if (UI._cap) UI._cap.fin(); document.querySelectorAll('#ui .tui, #ui .tint').forEach(e => e.remove()); document.getElementById('meter').hidden = true; document.getElementById('banner').hidden = true;
+    if (UI._cap) UI._cap.fin(); if (UL.Live) UL.Live.cancel(); if (UL.Cut) UL.Cut.end(); document.querySelectorAll('#ui .tui, #ui .tint, #ui .starptr, #ui .aiskip, #ui .cutlogo, #ui .phonecam').forEach(e => e.remove()); document.getElementById('meter').hidden = true; document.getElementById('banner').hidden = true;
     UI.closeAll(); UL.Tags.clear(); UI.hud(''); UI.cmd([]); UI.hint({}); UL.paused = false;
     if (!(R.stage instanceof TitleStage)) R.set(new TitleStage());
     UI.fade(false, 0.5);
@@ -190,12 +190,15 @@
       ${tog('autoRun', 'Immer rennen')}
       ${tog('shake', 'Bildschirm wackeln')}
       ${tog('hints', 'Tasten-Hinweise anzeigen')}
+      <span>TikTok-Zuschauer stimmen ab</span><select class="field" data-live>${[['auto', 'Automatisch (wenn TikTok läuft)'], ['off', 'Aus'], ['demo', 'Demo (Chat simuliert)']].map(([v, l]) => `<option value="${v}" ${(S.live || 'auto') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      ${tog('liveGift', 'Geschenke zählen bei Abstimmungen extra')}
       ${PN ? `<span>Controller-Symbole</span><select class="field" data-ps>${[['auto', 'Automatisch'], ['ps', 'PlayStation ✕○□△'], ['switch', 'Nintendo Switch'], ['xbox', 'Xbox']].map(([v, l]) => `<option value="${v}" ${PN.style() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <span>Bestätigen-Taste</span><select class="field" data-pc>${[['auto', 'Automatisch (Switch: A rechts)'], ['bottom', 'Unten (✕ / A unten)'], ['right', 'Rechts (Nintendo-Art)']].map(([v, l]) => `<option value="${v}" ${PN.confirm() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}
       </div><div class="row" style="margin-top:14px"><button class="btn" data-ok><b>Fertig</b></button></div></div>`, { onBack: () => fin() });
     const fin = () => { UL.saveSettings(); UL.Audio.vol(); UI.close(p); };
     p.el.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => { const k = b.dataset.tog; S[k] = !S[k]; b.classList.toggle('on', S[k]); b.textContent = S[k] ? 'An' : 'Aus'; UL.saveSettings(); if (k === 'hints') UI.hint(UI._hint || {}); });
     p.el.querySelectorAll('[data-rng]').forEach(r => r.oninput = () => { S[r.dataset.rng] = +r.value; UL.Audio.vol(); UL.saveSettings(); });
+    p.el.querySelector('[data-live]').onchange = e => { S.live = e.target.value; UL.saveSettings(); };
     p.el.querySelector('[data-q]').onchange = e => { S.quality = e.target.value; UL.saveSettings(); UI.toast('Grafik wird beim nächsten Start ganz umgestellt.', '🖥️'); R.pixel = S.quality === 'low' ? 0.75 : S.quality === 'mid' ? Math.min(1.5, devicePixelRatio) : Math.min(2, devicePixelRatio); R.resize(); };
     const ps = p.el.querySelector('[data-ps]'); if (ps) ps.onchange = e => { PN.style(e.target.value); UI.drawCmd(); };
     const pc = p.el.querySelector('[data-pc]'); if (pc) pc.onchange = e => { PN.confirm(e.target.value); };
@@ -240,10 +243,10 @@
     const p = UI.open(`<div class="box"><h2>ℹ️ Mitwirkende & Lizenzen</h2>
       <p><b>Urwaldlager</b> – ein AnMaCha-Spiel für easygames. Show, Moderatoren, Camper, Sprüche und Prüfungen sind frei erfunden und angelehnt an das bekannte Format „Promis im Dschungelcamp“. Keine echten Personen, Logos oder Musik der TV-Sendung.</p>
       <h3>3D-Modelle (frei, CC0)</h3>
-      <p>Figuren: <b>KayKit Adventurers</b> von Kay Lousberg (kaylousberg.com), umgefärbt zu Campern, Moderatoren und Lager-Arzt.<br>
+      <p>Menschen: <b>Microsoft Rocketbox Avatar Library</b> (MIT-Lizenz). Rückfall-Figuren: <b>KayKit Adventurers</b> von Kay Lousberg.<br>
       Möbel und Requisiten: <b>KayKit Furniture Bits</b> und <b>Dungeon Pack</b> (Kay Lousberg).<br>
       Pflanzen, Felsen, Feuerstelle, Essen: <b>Kenney Nature Kit / Food Kit</b> (kenney.nl).<br>
-      Tiere: <b>Quaternius</b> (quaternius.com). Palmen, Kokospalmen, Seerosen: <b>Wizp</b> Lowpoly Stylized Fantasy Environment.</p>
+      Tiere: <b>Quaternius</b> (quaternius.com). Seerosen: <b>Wizp</b> Lowpoly Stylized Fantasy Environment. Palmen, Bäume, Büsche und Gras sind eigens für das Spiel gezeichnet.</p>
       <h3>Poly Haven (frei, CC0)</h3>
       <p>Himmel, Boden-, Holz- und Rindentexturen sowie Farne, Tropenpflanzen, Felsen, Eimer und Kiste von <b>Poly Haven</b> (polyhaven.com) – u. a. Greg Zaal, Jarod Guest, Rob Tuytel, Rico Cilliers, Dario Barresi, Dimitrios Savva, Jenelle van Heerden, James Ray Cock, Jurita Burger. Details: textures/LIZENZ.md.</p>
       <h3>Technik</h3><p>three.js (MIT). Musik und Geräusche werden im Browser erzeugt. Details: models/LIZENZ.md.</p>

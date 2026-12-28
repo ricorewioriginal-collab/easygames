@@ -2352,9 +2352,9 @@
   {
    "id": "FunkhausReality",
    "title": "Funkhaus Reality",
-   "desc": "Die Live-WG im Radiostudio: Allianzen schmieden, Gerüchte streuen, im Beichtstuhl nominieren – die Hörer entscheiden, wer geht. 3D-Haus, Wochenaufgaben, 1–4 Menschen mit privaten Handy-Pads gegen KI-Mitbewohner.",
+   "desc": "Zieh ins Reality-Haus! 3D-Haus, Allianzen, Arena und Votum. Online und mit TikTok LIVE.",
    "icon": "🏠",
-   "img": "FunkhausReality/card.png",
+   "img": "FunkhausReality/card.jpg",
    "bg": "linear-gradient(145deg,#1a1a6a,#ff2d95 55%,#00e5ff)",
    "glow": "rgba(255,45,149,.55)",
    "path": "FunkhausReality/",
@@ -2364,22 +2364,26 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "Live-WG im Radiostudio: Du ziehst mit 5 bis 7 Mitbewohnern (Menschen und KI) ins Funkhaus ein, die Hörer schauen zu. Jede Woche hat drei Tage mit je 3 Aktionen (plaudern, kochen, Allianz schmieden, sticheln, Geheimnisse anvertrauen, Gerüchte streuen, Studio-Auftritt, entspannen), dann folgen Wochenaufgabe (Sieger ist immun), geheime Nominierung im Beichtstuhl und das Hörervotum, wer ausziehen muss. Bei den letzten Drei wählen die Hörer den Liebling der Staffel.",
+    "anleitung": "Du ziehst selbst ins Reality-Haus ein und läufst frei durch Loft, Garten und Baustelle. Rede mit deinen Mitbewohnern, schmiede Allianzen, erfülle Aufträge und gewinne in der Arena Macht. Einmal pro Woche wird nominiert, dann muss in der Live-Show jemand gehen. Bei den letzten Drei entscheidet das Finale. Sechs Formate mit eigenen Regeln, online mit bis zu 4 Menschen, dazu ein TikTok-LIVE-Modus, in dem der Chat abstimmt.",
     "steuerung": [
-     "PC: Maus, Aktionen und Knöpfe anklicken.",
-     "Touch: Aktionen und Knöpfe antippen.",
-     "Handys koppeln: Jeder Mensch (bis zu 4) bekommt ein privates Pad für Tagesplan, Nominierung und Wochenaufgabe. Ohne Handy wird das Gerät herumgereicht (Bereit?-Schirm)."
+     "PC: WASD oder Pfeile laufen, E/Enter/Leertaste Aktion (Arena: Springen), Q zweite Aktion, Maus ziehen dreht die Kamera, Tab zeigt die Bewohner, Esc das Menü.",
+     "Touch: links Joystick, rechts Aktionsknopf, Wischen dreht die Kamera.",
+     "Controller: linker Stick laufen, rechter Stick Kamera, A Aktion, X zweite Aktion, Select Bewohner, Start Menü.",
+     "Online: Jeder Mitspieler sieht das Haus auf dem eigenen Gerät und spielt seinen eigenen Bewohner."
     ],
     "tipps": [
-     "Wer beliebt ist, bleibt im Haus."
+     "Schau auf die Eigenschaften im Gespräch und wähle die Antwort, die dazu passt.",
+     "Iss, schlafe und trainiere vor der Arena: Deine Form macht dich schneller.",
+     "Sprich dich vor der Nominierung mit zwei Leuten auf denselben Namen ab.",
+     "Das rote Telefon bringt Glück oder Pech, wer abhebt, trägt die Folgen."
     ]
    },
-   "size": 1812245,
-   "files": 33,
+   "size": 12979560,
+   "files": 90,
    "offline": true,
    "cloud": {
     "game": "funkhaus",
-    "prefix": "fhPhoneName,fhHumans,fhSnd,fhTts"
+    "prefix": "fhr"
    },
    "trailer": null
   },
@@ -2600,7 +2604,7 @@
   {
    "id": "anmacha-urwaldlager",
    "title": "Urwaldlager",
-   "desc": "Die Promi-Show in 3D – im Dschungel oder im TV-Studio: Die Zuschauer schicken dich in dreizehn Urwaldprüfungen, du sammelst Sterne fürs Essen, hältst das Camp am Laufen, überstehst die Auszüge und kämpfst im Finale um die Krone. Für Handy, PC, TV und Controller.",
+   "desc": "Die Promi-Show in 3D – im Dschungel oder im TV-Studio: Mit dem Helikopter ins Camp, in achtzehn Urwaldprüfungen Sterne fürs Essen holen, Zoff und geheime Missionen überstehen, die Auszugsnächte überleben und im Finale den Zyklon bezwingen. Auf TikTok LIVE entscheidet der Chat. Für Handy, PC, TV und Controller.",
    "icon": "🌴",
    "img": "anmacha-urwaldlager/card.jpg",
    "bg": "linear-gradient(145deg,#0f3a2a,#2ea84d 50%,#ffcf4a)",
@@ -2620,8 +2624,8 @@
      "Wer im Camp hilft, gewinnt Sympathie; Lästern bringt Unterhaltung, kostet aber Freunde."
     ]
    },
-   "size": 20495280,
-   "files": 87,
+   "size": 20648895,
+   "files": 92,
    "offline": true,
    "cloud": {
     "game": "urwaldlager",

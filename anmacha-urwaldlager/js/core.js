@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const UL = window.UL = window.UL || {};
-  UL.VERSION = '3.0.0';
+  UL.VERSION = '4.0.0';
   const Q = new URLSearchParams(location.search);
   UL.query = Q;
   UL.debug = Q.has('debug');
@@ -36,7 +36,7 @@
     del(k) { try { localStorage.removeItem('ul_' + k); } catch (e) { } }
   };
 
-  const DEF = { quality: 'auto', music: 0.5, sfx: 0.8, voice: true, sens: 1, invertY: false, shake: true, autoRun: false, hints: true };
+  const DEF = { quality: 'auto', music: 0.5, sfx: 0.8, voice: true, sens: 1, invertY: false, shake: true, autoRun: false, hints: true, live: 'auto', liveGift: true };
   UL.settings = Object.assign({}, DEF, UL.store.get('settings', {}));
   UL.saveSettings = () => UL.store.set('settings', UL.settings);
 

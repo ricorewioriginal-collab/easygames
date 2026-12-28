@@ -41,12 +41,12 @@
   }
 
   UL.Trials.reg('dinner', {
-    env: (theme) => theme === 'studio' ? {} : { tod: 'evening', radius: 12, clear: [{ x: 0, z: 0, r: 5 }], seed: 33 },
+    env: (theme) => theme === 'studio' ? {} : { tod: 'day', radius: 12, clear: [{ x: 0, z: 0, r: 5 }], seed: 33 },
     setup(ctx) {
       const sc = ctx.scene;
       // gedeckter Tisch mit Tischtuch, Kerzen; Moderatoren sitzen gegenüber
       const table = new T.Mesh(new T.BoxGeometry(2.6, 0.08, 1.4), R.mat(0x6b4426)); table.position.set(0, 0.85, 0); table.castShadow = table.receiveShadow = true; sc.add(table);
-      const cloth = new T.Mesh(new T.BoxGeometry(2.62, 0.02, 1.0), R.mat(ctx.theme === 'studio' ? 0x2a2a44 : 0xf2eedd)); cloth.position.set(0, 0.9, 0); cloth.receiveShadow = true; sc.add(cloth);
+      const cloth = new T.Mesh(new T.BoxGeometry(2.62, 0.02, 1.0), R.mat(ctx.theme === 'studio' ? 0x2a2a44 : 0x8a3a30)); cloth.position.set(0, 0.9, 0); cloth.receiveShadow = true; sc.add(cloth);
       for (const x of [-1.2, 1.2]) for (const z of [-0.6, 0.6]) { const l = new T.Mesh(new T.BoxGeometry(0.08, 0.85, 0.08), R.mat(0x5a3a1e)); l.position.set(x, 0.42, z); sc.add(l); }
       if (UL.A.has('kd_candle_triple')) for (const x of [-0.9, 0.9]) { const c = UL.A.sized('kd_candle_triple', 0.3); c.position.set(x, 0.91, -0.3); sc.add(c); const f = R.fire(0.06); f.position.set(x, 1.2, -0.3); ctx.stage.add(f); }
       const cloche = new T.Mesh(new T.SphereGeometry(0.28, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), new T.MeshLambertMaterial({ color: R.lin(0xd8dde4), emissive: R.lin(0x202428) })); cloche.position.set(0, 0.92, 0.2); cloche.castShadow = true; sc.add(cloche); ctx.cloche = cloche;
@@ -57,7 +57,7 @@
       ctx.player.root.position.set(0, 0, 1.25); ctx.player.root.rotation.y = Math.PI;
       ctx.intro = { pos: new T.Vector3(1.6, 1.8, 2.4), look: new T.Vector3(0, 1, 0) };
       // Stühle
-      for (const z of [-1.25, 1.25]) { const s = UL.A.sized('kd_stool', 0.55); s.position.set(0, 0, z); sc.add(s); }
+      for (const [x, z] of [[-0.7, -1.25], [0.7, -1.25], [0, 1.25]]) { const s = UL.A.sized('kd_stool', 0.5); s.position.set(x, 0, z); sc.add(s); }
       ctx.tint = document.createElement('div'); ctx.tint.className = 'tint'; document.getElementById('ui').prepend(ctx.tint);
       // Gabel, die man selbst über den Teller führt
       const fork = ctx.fork = new T.Group(), steel = R.mat(0xd0d4da), inner = new T.Group(); inner.rotation.x = 0.85; fork.rotation.y = 0.55; fork.add(inner);
@@ -68,7 +68,7 @@
       ctx.fp = new T.Vector2(0, 0.12); ctx.bites = [];
       ctx.cam.position.set(1.6, 1.8, 2.4); ctx.cam.lookAt(0, 1, 0);
     },
-    start(ctx) { ctx.player.root.visible = false; this.next(ctx); },
+    start(ctx) { ctx.player.root.visible = false; ctx.hosts.forEach(h => { h.set('sit'); h.root.position.y = -0.02; }); ctx.crew.forEach((c, i) => { c.root.position.set(i ? -2.3 : 2.3, 0, -1.6); }); this.next(ctx); },
     next(ctx) {
       ctx.course++;
       (ctx.bites || []).forEach(b => ctx.scene.remove(b.m)); ctx.bites = [];
@@ -145,7 +145,7 @@
       ctx.bob = Math.max(0, (ctx.bob || 0) - dt * 6);
       const sway = ctx.gag * 0.06, drinkTilt = ctx.phase === 'drink' && (I.altD || I.okD) ? 0.08 : 0;
       ctx.cam.position.set(Math.sin(ctx.t * 7) * sway + ctx.bal * 0.05, 1.45 + Math.sin(ctx.t * 5) * sway * 0.5 - ctx.bob * 0.03 - drinkTilt * 0.6, 1.15 - drinkTilt * 1.4);
-      ctx.cam.lookAt(0, 0.95 - ctx.bob * 0.02, -0.05); ctx.cam.rotateZ(ctx.bal * 0.38);
+      ctx.cam.lookAt(0, 1.02 - ctx.bob * 0.02, -0.05); ctx.cam.rotateZ(ctx.bal * 0.38);
       // Hinweis statt Balken
       const face = ctx.gag > 0.7 ? '🤮' : ctx.gag > 0.4 ? '🤢' : ctx.gag > 0.15 ? '😬' : '🙂';
       const lbl = ctx.phase === 'aim' ? `🍴 Gabel führen und aufspießen: ${G('ok')}` : ctx.phase === 'chew' ? `😖 Kauen: ${G('ok')} drücken (${ctx.chews}/3) · Würgen mit dem Stick ausgleichen` : ctx.phase === 'drink' ? `🥤 Trinken: ${G('alt')} oder ${G('ok')} halten · Würgen mit dem Stick ausgleichen` : '';

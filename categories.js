@@ -11,7 +11,7 @@ window.EASYGAMES_CATS = {
   ],
   of: {
     // Abenteuer
-    'kiko-sterneninseln': 'abenteuer', 'taschi': 'abenteuer', 'zotik': 'abenteuer', 'aeru': 'abenteuer', 'anmacha-quest-rpg': 'abenteuer', 'anmacha-urwaldlager': 'abenteuer', 'pride-city': 'abenteuer', 'schatzfieber': 'abenteuer',
+    'kiko-sterneninseln': 'abenteuer', 'taschi': 'abenteuer', 'zotik': 'abenteuer', 'aeru': 'abenteuer', 'anmacha-quest-rpg': 'abenteuer', 'anmacha-urwaldlager': 'abenteuer', 'pride-city': 'abenteuer', 'FunkhausReality': 'abenteuer', 'schatzfieber': 'abenteuer',
     // Action
     'concrete-pulse': 'action', 'saftblitz': 'action', 'funkgolf': 'action', 'tortenschlacht': 'action', 'sendemast-sumo': 'action', 'wolkenhopser': 'action', 'huepfstrasse': 'action', 'funk-survivor': 'action', 'easyclash': 'action', 'bowling-bahn': 'action', 'kuechen-chaos': 'action', 'konfetti-party': 'action', 'brainrot-parkour': 'action', 'challenge-show': 'action', 'groove-arena': 'musik', 'darts-arena': 'action', 'krawallvoegel': 'action', 'rico-flap': 'action', 'radio-maze': 'action', 'pufi-farbwind': 'action', 'riftzone': 'action', 'funkrenner': 'action', 'anmacha-flipper': 'action', 'anmacha-snake': 'action', 'anmacha-showdown': 'action', 'anmacha-kart': 'action', 'anmacha-funkparcours': 'action', 'anmacha-podcast-tycoon': 'action', 'turbokick': 'action', 'fabelkick': 'action',
     // Puzzle
@@ -19,7 +19,7 @@ window.EASYGAMES_CATS = {
     // Quiz
     'funkmaler': 'quiz', 'zeitsprung': 'quiz', 'radio-bingo': 'quiz', 'anmacha-quiz': 'quiz', 'anmacha-koffer-dealer': 'quiz', 'anmacha-gesucht': 'quiz', 'anmacha-hoererwahl': 'quiz', 'anmacha-preisradar': 'quiz', 'MachMichAus': 'quiz',
     // Simulation
-    'ricorewi-world': 'sim', 'ricorail': 'sim', 'ricoville': 'sim', 'mimori': 'sim', 'FunkhausReality': 'sim', 'anmacha-markthalle': 'sim', 'anmacha-klotzfunk': 'sim', 'bunte-insel': 'sim', 'sonnenhof': 'sim', 'pestwacht': 'sim',
+    'ricorewi-world': 'sim', 'ricorail': 'sim', 'ricoville': 'sim', 'mimori': 'sim', 'anmacha-markthalle': 'sim', 'anmacha-klotzfunk': 'sim', 'bunte-insel': 'sim', 'sonnenhof': 'sim', 'pestwacht': 'sim',
     // Tisch
     'ricopoly': 'tisch', 'partyverse': 'tisch', 'anmacha-gold-reels': 'tisch', 'spielesammlung': 'tisch', 'anmacha-undercover': 'tisch', 'werwolf-nacht': 'tisch', 'spinwelten': 'tisch', 'funk-billard': 'tisch',
     // Musik

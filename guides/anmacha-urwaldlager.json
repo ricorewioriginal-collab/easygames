@@ -5,7 +5,7 @@
    "t": "Worum geht es?",
    "p": [
     "Urwaldlager ist eine erfundene Promi-Show in 3D. Du spielst einen Promi, ziehst mit anderen Campern ins Lager und willst am Ende zum Urwaldkönig, zur Urwaldkönigin oder zum Urwald-Royal gekrönt werden.",
-    "Die Show findet wahlweise im Dschungel oder im TV-Studio statt. Beide Kulissen haben dieselben Regeln und dieselben dreizehn Prüfungen."
+    "Die Show findet wahlweise im Dschungel oder im TV-Studio statt. Beide Kulissen haben dieselben Regeln und dieselben achtzehn Prüfungen. Zwischensequenzen wie Vorspann, Anflug, Sternenverkündung und Auszug kannst du jederzeit überspringen."
    ]
   },
   {
@@ -13,7 +13,7 @@
    "list": [
     "Weiterspielen: setzt die gespeicherte Staffel am Morgen des aktuellen Tages fort.",
     "Neue Staffel: Kulisse (Dschungel oder TV-Studio), Länge, Schwierigkeit und deinen Promi wählen.",
-    "Prüfungen spielen: alle dreizehn Prüfungen einzeln üben, im Dschungel oder im Studio, mit Bestwerten.",
+    "Prüfungen spielen: alle Prüfungen, das Fan-Quiz und den Gruppenmarsch einzeln üben, im Dschungel oder im Studio, mit Bestwerten.",
     "Einstellungen: Grafik, Lautstärke, Sprachausgabe der Moderatoren, Kamera, Tastenhinweise, Controller-Stil.",
     "Steuerung: Übersicht für Tastatur, PlayStation, Switch und Handy.",
     "Speichern mit Google und Mitwirkende & Lizenzen."
@@ -38,7 +38,8 @@
    "t": "Ablauf eines Tages",
    "steps": [
     "Morgen: Die Moderatoren Lotte Brandt und Mats Feldmann verkünden, wen die Zuschauer in die Urwaldprüfung schicken. Am ersten Tag bist immer du dran.",
-    "Prüfung: Spielst du selbst, holst du Sterne. Muss jemand anderes ran, siehst du das Ergebnis.",
+    "Prüfung: Die Moderatoren stellen dir vorher eine Frage, deine Antwort zählt für die Zuschauer. Doc Rudi gibt einen Sicherheitshinweis, dann geht es los. Muss jemand anderes ran, kannst du zuschauen.",
+    "Sternenverkündung: Zurück im Lager sagst du dem Camp, wie viele Sterne es sind – direkt, dankbar oder mit fieser Kunstpause.",
     "Camp: Du läufst frei herum und hast vier Aktionen.",
     "Deine Figur: Im Editor wählst du unter „Person“ einen von sechs echten Menschen. Hut, Halstuch und Sonnenbrille passen auf alle.",
     "Abendessen: Jeder Stern ist eine Portion. Du entscheidest, ob du teilst, zugreifst oder verzichtest.",
@@ -47,7 +48,9 @@
     "Hunger 🍗 und Schlaf 😴: Tagsüber wirst du hungrig, das Abendessen macht satt. Bist du sehr hungrig oder todmüde, hast du am nächsten Tag eine Aktion weniger.",
     "Nachtwache: Jede dritte Nacht hältst du Wache. Hol Holz vom Stapel, leg am Feuer nach und lauf zu leuchtenden Augen, um Tiere von den Vorräten zu verscheuchen. Brennt das Feuer durch, schlafen alle gut.",
     "Auszug: In den letzten Tagen muss jeden Abend der unbeliebteste Camper gehen.",
-    "Am letzten Tag folgt das Finale."
+    "Am letzten Tag folgt das Finale.",
+    "Teamchef: Alle drei Tage bekommt das Lager einen neuen Teamchef. Er ist an dem Tag vor der Prüfung geschützt und verteilt den Klodienst. Bist du es, hast du eine Aktion mehr.",
+    "Geheime Mission: An geraden Tagen klingelt das Buschtelefon. Nimmst du die Mission an und erfüllst sie am selben Tag, gibt es zwei Extra-Portionen."
    ]
   },
   {
@@ -64,7 +67,9 @@
     "Das IBES-Fan-Quiz: Fragen zur deutschen Dschungelshow und zum britischen Original, einzeln unter „Prüfungen spielen“.",
     "Der Schlamm-Parcours: Rundkurs mit Stämmen, Balken, Schlamm, Sandsäcken und Kisten.",
     "Die Lianen-Rutsche: drei Fahrten an der Seilrutsche, lenken, Beine anziehen, bremsen.",
-    "Fiese Kisten: In der Kiste schaust du von oben hinein, der Stern leuchtet immer sichtbar über Tieren und Schleim. Auf dem Handy tippst du einfach auf den Stern – die Hand fährt hin und greift zu. Mit Stick oder Tasten führst du die Hand selbst und greifst mit der Aktionstaste."
+    "Fiese Kisten: In der Kiste schaust du von oben hinein, der Stern leuchtet immer sichtbar über Tieren und Schleim. Auf dem Handy tippst du einfach auf den Stern – die Hand fährt hin und greift zu. Mit Stick oder Tasten führst du die Hand selbst und greifst mit der Aktionstaste.",
+    "Der Zyklon: Finalprüfung auf der gefluteten Rutsche. Nach oben laufen, Sterne losrütteln und bei der Sirene festklammern, bis die Wasserwalze vorbei ist.",
+    "Sterne sitzen fest: In vielen Prüfungen musst du sie erst losschrauben, abreißen oder aushaken. Der Ring zeigt, wie weit du bist – Stick kreisen, hin und her bewegen oder die Aktionstaste tippen."
    ]
   },
   {
@@ -105,7 +110,19 @@
   {
    "t": "Finale und Krönung",
    "p": [
-    "Am letzten Tag stehen drei Camper im Finale. Du spielst drei kurze Prüfungen als Menü: Vorspeise, Hauptgang und Nachtisch. Danach verkünden die Moderatoren Platz drei, Platz zwei und den Sieger, der die Krone bekommt."
+    "Am letzten Tag stehen drei Camper im Finale. Du spielst drei kurze Prüfungen als Menü: das Dinner als Vorspeise, die Kisten als Hauptgang und den Zyklon als Nachtisch. Danach verkünden die Moderatoren Platz drei, Platz zwei und den Sieger, der die Krone bekommt."
+   ]
+  },
+  {
+   "t": "TikTok-Modus: der Chat entscheidet",
+   "p": [
+    "Läuft die TikTok-Steuerung (Windows-App oder Stream-Overlay), stimmen deine Zuschauer live ab. Ohne TikTok entscheidet wie gewohnt das simulierte Publikum."
+   ],
+   "list": [
+    "Abstimmungen: Wer muss in die Prüfung, welche Prüfung, wer wird Teamchef, wer bleibt im Lager und wer bekommt die Krone. Zuschauer schreiben die Zahl oder den Namen in den Chat, jede Person hat eine Stimme.",
+    "Zur Halbzeit einer Prüfung wählt der Chat einen Joker: Nerven beruhigen, zehn Sekunden extra, Kakerlaken oder Schleim. Im Camp bestimmt er, was passiert.",
+    "Geschenke lösen eigene Aktionen aus, zum Beispiel Schleim, Kakerlaken-Regen, Riesenspinne, Tropensturm, Extra-Zeit oder einen geschenkten Stern. Die Belegung änderst du in der Windows-App unter TikTok LIVE.",
+    "Unter Einstellungen kannst du das Live-Voting ausschalten, Geschenke nicht mitzählen lassen oder mit einem simulierten Demo-Chat ausprobieren."
    ]
   },
   {
@@ -234,22 +251,22 @@
   {
    "t": "Ekel-Kisten und Dschungel-Dinner",
    "list": [
-    "Kisten: Selbst am Tisch entlanglaufen und an einer Kiste mit Aktion hineingreifen. Der leuchtende Stern zeigt, wo er im Stroh liegt. Wird der Ekel zu groß, mit der zweiten Taste aus der Kiste gehen und eine andere probieren.",
+    "Kisten: Selbst am Tisch entlanglaufen und an einer Kiste mit Aktion hineingreifen. Der leuchtende Stern zeigt, wo er im Stroh liegt. Am Stern den Stick im Kreis drehen oder Aktion tippen, bis er losgeschraubt ist. Wird der Ekel zu groß, mit der zweiten Taste aus der Kiste gehen und eine andere probieren.",
     "Dinner: Mit dem Stick die Gabel über den Teller führen und zustechen, sobald ein Happen hell aufleuchtet – daneben stechen lässt die Tiere flüchten. Danach dreimal kauen und dabei mit dem Stick gegen das Kippen des Bildes lenken. Drinks mit der zweiten Taste (oder Aktion) gedrückt leer trinken und bei starkem Würgen kurz absetzen."
    ]
   },
   {
    "t": "Schlammbecken, Wackelsteg, Tunnel",
    "list": [
-    "Schlammbecken: Sterne am Grund nacheinander holen, bei einem Drittel Luft auftauchen, Aale haben feste Kreisbahnen.",
-    "Wackelsteg: gegen den Wind lenken, nur gehen, wenn das Gleichgewicht ruhig ist, rote Planken warnen vor Lücken.",
+    "Schlammbecken: am Stern die Aktionstaste halten, bis der Karabiner offen ist, bei einem Drittel Luft auftauchen, Aale haben feste Kreisbahnen.",
+    "Wackelsteg: gegen den Wind lenken, nur gehen, wenn das Gleichgewicht ruhig ist, rote Planken warnen vor Lücken. In der zweiten Hälfte schwingen Baumstämme quer: kurz davor warten und durchgehen, wenn der Stamm außen ist.",
     "Tunnel: dem Sternkompass folgen, bei vollem Ekel kurz stehen bleiben."
    ]
   },
   {
    "t": "Dusche, Wissens-Tank, Parcours, Rutsche",
    "list": [
-    "Dusche: Leuchtende Rohre zeigen, was kommt: gelb ist ein Stern, grün Schleim, blau Fisch, rot Krabbeltiere. Ducken schützt, fängt aber keine Sterne.",
+    "Dusche: Leuchtende Rohre zeigen, was kommt: gelb ist ein Stern, grün Schleim, blau Fisch, rot Krabbeltiere. Ducken schützt, fängt aber keine Sterne. Beim Großen Guss sofort unter ein grün markiertes Rohr laufen.",
     "Wissens-Tank: ruhig lesen, es gibt 15 Sekunden pro Frage; drei Fehler füllen den Tank.",
     "Parcours: springen vor Stämmen, ducken unter Balken und Sandsäcken, in die freie Spur bei Kisten, Schlamm umlaufen.",
     "Rutsche: früh zur freien Seite lenken, Beine anziehen bei tiefen Ästen, ab dem Bremsen-Hinweis bremsen."
@@ -277,7 +294,7 @@
    "list": [
     "Sternen-Bach: Immer nur einen Stern tragen und am Rand zurück zum Netz waten. Rollt ein Ball auf dich zu, mit der Aktionstaste zur Seite hechten – wer getroffen wird, verliert seinen Stern.",
     "Blindfahrt: Fahr langsam und hör auf den Beifahrer. Bei „Achtung, Fass!“ sofort lenken, bei „Stopp!“ die Aktionstaste halten, bis der Stern gegriffen ist. Verhaspelt er sich, korrigiert er sich gleich.",
-    "Ekel-Box: Kopf drehen, bis das Fadenkreuz gelb leuchtet, dann die Aktionstaste halten. Rotes Fadenkreuz heißt Spinnennest – nicht zubeißen. Steigt die Panik über drei Viertel, die zweite Taste halten und ruhig atmen.",
+    "Ekel-Box: Kopf drehen, bis das Fadenkreuz gelb leuchtet, dann die Aktionstaste halten. Rotes Fadenkreuz heißt Spinnennest – nicht zubeißen. Nach dem Zubeißen den Stick schnell hin und her bewegen, bis der Stern abreißt. Steigt die Panik über drei Viertel, die zweite Taste halten und ruhig atmen.",
     "Madengrab: Die eigene Hand mit dem Stick zu einer Schraube führen, Aktion gedrückt halten zum Zupacken und dabei den Stick im Kreis drehen (oder Aktion schnell tippen), bis die Schraube herausfällt. Die Reihenfolge ist frei. Bei hoher Panik kurz ruhig atmen – eine Panikattacke dreht alle Schrauben ein Stück zurück."
    ]
   },
@@ -288,6 +305,22 @@
     "Höhlenlabyrinth: Sterne sieht man nur im Lichtkegel, also in jede Sackgasse hineinleuchten. Rote Augen an der Decke sind Fledermäuse: kurz das Licht ausmachen und vorbeigehen. Grüne Ersatzbatterien füllen die Lampe auf.",
     "Floßrennen: Aktion im ruhigen Takt drücken (etwa zweimal pro Sekunde), dann zeigt der Bildschirm Im Takt und das Floß wird schneller. Hektisches Drücken bringt weniger. Bojen mit Sternen anfahren, Felsen und Treibholz umfahren. Platz 1 bringt zwei Bonussterne.",
     "Kletterwand: Den Stick zum nächsten Griff halten, der Ring zeigt ihn an, dann Aktion. Grüne Griffe füllen die Kraft auf, braune Griffe brechen nach gut einer Sekunde weg. Die Glocke oben beendet die Prüfung, also vorher die Sterne an den Griffen mitnehmen."
+   ]
+  },
+  {
+   "t": "Der Zyklon",
+   "list": [
+    "Heult die Sirene, bleiben knapp zwei Sekunden: zweite Taste halten und erst loslassen, wenn die Welle durch ist.",
+    "Festklammern kostet Griffkraft. Nicht auf Vorrat halten, sonst fehlt sie bei der nächsten Welle.",
+    "Sterne direkt nach einer Welle losrütteln, dann ist am meisten Zeit.",
+    "Ab dem ersten Drittel rollen Bälle: in der Mitte laufen und zur freien Seite ausweichen."
+   ]
+  },
+  {
+   "t": "Steinschlag an der Kletterwand",
+   "list": [
+    "Ein roter Streifen auf der Wand zeigt, wo ein Stein fällt. Zur Seite klettern oder die zweite Taste halten.",
+    "Vor langen Strecken an einem grünen Griff ausruhen, bis die Kraft voll ist."
    ]
   }
  ],
@@ -335,6 +368,10 @@
   {
    "q": "Warum bewegen sich die Figuren so echt?",
    "a": "Gehen, Rennen, Stehen, Jubeln und Sitzen sind echte Bewegungsaufnahmen (Motion Capture) aus der freien Rocketbox-Bibliothek, getrennt für Frauen und Männer. Beim Tauchen liegt die Figur waagerecht im Wasser und schwimmt im ruhigen Kraul-Rhythmus."
+  },
+  {
+   "q": "Wie probiere ich die Abstimmungen ohne LIVE aus?",
+   "a": "Stell unter Einstellungen bei „TikTok-Zuschauer stimmen ab“ auf Demo. Dann stimmt ein simulierter Chat ab."
   }
  ]
 }

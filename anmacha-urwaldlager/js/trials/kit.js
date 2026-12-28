@@ -5,6 +5,7 @@
   const Tr = UL.Trials = { impl: {} };
   Tr.reg = (id, impl) => { Tr.impl[id] = impl; };
 
+  const EYE = new T.Vector3(0, 1.45, 0);
   class TrialStage extends R.Stage {
     constructor(theme, envOpts = {}) {
       super();
@@ -16,7 +17,7 @@
       this.updaters.push(dt => this.parts.update(dt));
       this.cine = new UL.Cine(this.camera);
     }
-    update(dt) { this.tick(dt); if (this.ctx && this.ctx._frame) this.ctx._frame(dt); }
+    update(dt) { this.tick(dt); const c = this.ctx; if (c && c._frame) c._frame(dt); if (c && !c.running && c.cineOn) this.cine.update(dt); }
   }
   Tr.Stage = TrialStage;
 
@@ -54,7 +55,7 @@
         if (stage.env && stage.env.cheer !== undefined) stage.env.cheer = 1.2;
         if (ctx.hosts && Math.random() < 0.5) UL.pick(ctx.hosts).play('cheer');
         hud(true);
-        if (ctx.stars >= max) UL.after(0.6, () => ctx.end('alle')); else if (Math.random() < 0.35) quip('star');
+        if (ctx.stars >= max && !impl.goal) UL.after(0.9, () => ctx.end('alle')); else if (Math.random() < 0.35) quip('star');
         ctx._lastStar = ctx.t;
       },
       bad(txt, kind) {
@@ -70,6 +71,23 @@
       },
       end(reason) { if (ctx.done) return; ctx.done = true; ctx.running = false; ctx.reason = reason || 'ende'; finish(); },
       player: null,
+      // Mini-Aufgabe mit Fortschrittsring: o merkt sich den Stand. kind: turn (Stick kreisen), wiggle (hin und her), hold (halten), tap (tippen).
+      // Aktionstaste tippen geht immer als Ersatz. need = Aufwand (1 ≈ 2 Sekunden). Rückgabe true = geschafft
+      work(o, dt, { kind = 'turn', need = 1, icon = '⭐', label = '' } = {}) {
+        const I = ctx.inp, w = o._w = o._w || { p: 0, a: null, s: 0, tk: 0 }; let d = 0;
+        if (auto) d = dt * 0.5 * (ai ? 0.6 + (ai.skill ?? 0.6) * 0.5 : 1);
+        else {
+          const m = Math.hypot(I.mx, I.my);
+          if (kind === 'turn') { if (m > 0.5) { const a = Math.atan2(I.my, I.mx); if (w.a !== null) { let q = a - w.a; q = Math.atan2(Math.sin(q), Math.cos(q)); d += Math.min(0.5, Math.abs(q)) / 6.28 * 0.42; } w.a = a; } else w.a = null; }
+          else if (kind === 'wiggle') { const sg = Math.abs(I.mx) > 0.45 ? Math.sign(I.mx) : Math.abs(I.my) > 0.45 ? Math.sign(I.my) * 2 : 0; if (sg && sg !== w.s) { w.s = sg; d += 0.1; } }
+          else if (kind === 'hold' && I.okD) d += dt * 0.5;
+          if (I.ok) d += 0.085;
+        }
+        w.p = Math.min(1, w.p + d / need); w.tk -= dt; if (d > 0 && w.tk <= 0) { w.tk = 0.16; UL.Audio.sfx('tick'); }
+        const how = { turn: '🔄 Stick kreisen', wiggle: '↔️ Stick hin und her', hold: 'Halten', tap: 'Tippen' }[kind];
+        ctx.overlay(`<div class="work ${kind}"><div class="ring" style="--p:${Math.round(w.p * 100)}%"><span>${icon}</span></div><div class="lbl">${label}<br><small>${how} oder ${In.glyph('ok')} tippen</small></div></div>`);
+        if (w.p >= 1) { o._w = null; ctx.overlay(''); return true; } return false;
+      },
       // eigenes Overlay für die Prüfung (Takt-Leiste, Antworten …)
       overlay(html) { if (!ctx.ui) { ctx.ui = document.createElement('div'); ctx.ui.className = 'tui'; document.getElementById('ui').insertBefore(ctx.ui, document.getElementById('cap')); } ctx.ui.innerHTML = html; ctx.ui.hidden = !html; return ctx.ui; }
     };
@@ -86,22 +104,51 @@
     // Sanitäter Doc Rudi und Ranger Kalle stehen bei jeder Prüfung bereit
     { const sd = new T.Vector3(Math.cos(ctx.hostRy), 0, -Math.sin(ctx.hostRy)), bk = new T.Vector3(Math.sin(ctx.hostRy), 0, Math.cos(ctx.hostRy)).multiplyScalar(-0.6);
       ctx.crew = [[UL.D.DOC, 2.0], [UL.D.RANGER, -2.0]].map(([d, k]) => { const f = UL.makeFig(d.look, d === UL.D.DOC ? 1.7 : 1.85); f.root.position.copy(ctx.hostPos).addScaledVector(sd, k).add(bk); f.root.rotation.y = ctx.hostRy + (k > 0 ? -0.3 : 0.3); stage.scene.add(f.root); stage.figs.push(f); return f; });
-      ctx.doc = ctx.crew[0]; ctx.ranger = ctx.crew[1]; }
+      ctx.doc = ctx.crew[0]; ctx.ranger = ctx.crew[1];
+      const eye = v => ctx.player.root.visible || !ctx.running ? v.setFromMatrixPosition(ctx.player.root.matrixWorld).add(EYE) : v.copy(ctx.cam.position);
+      ctx.hosts.concat(ctx.crew).forEach(f => f.lookAt(eye)); }
     R.set(stage);
     UL.Audio.music('tense'); UL.Audio.atmo(impl.atmo || (theme === 'studio' ? 'studio' : 'jungle'));
     UI.hint({}); UI.cmd([]); UI.hud('');
     const vars = { n: ctx.name, t: def.name, m: max };
+    // Der Prüfling kommt mit Ranger Kalle zu den Moderatoren; danach steht er wieder dort, wo die Prüfung ihn braucht
+    async function walkIn() {
+      UL.Cut.begin(); const r = ctx.player.root, keep = { par: r.parent, p: r.position.clone(), q: r.rotation.clone(), s: r.scale.clone(), v: r.visible }, side = new T.Vector3(fw.z, 0, -fw.x), end = hp.clone().addScaledVector(fw, 1.45).addScaledVector(side, 0.95), from = end.clone().addScaledVector(fw, impl.walkIn ? 6.5 : 0);
+      ctx._home = () => { ctx._home = null; wk = null; ctx.player.lookAt(null); ctx.player.release(); ctx.player.set('idle'); keep.par.add(r); r.position.copy(keep.p); r.rotation.copy(keep.q); r.scale.copy(keep.s); r.visible = keep.v; };
+      stage.scene.add(r); r.visible = true; r.scale.setScalar(1); r.position.copy(from); r.rotation.set(0, Math.atan2(-fw.x, -fw.z), 0); let k = impl.walkIn ? 0 : 1, wk = null;
+      ctx.player.lookAt(v => v.copy(hp).setY(hp.y + 1.55)); wk = dt => { if (k >= 1) return; k = Math.min(1, k + dt / 3.6); r.position.lerpVectors(from, end, k); ctx.player.move(k < 1 ? 1.8 : 0); if (k >= 1) r.rotation.y = Math.atan2(hp.x - end.x, hp.z - end.z); }; stage.updaters.push(dt => wk && wk(dt));
+      r.rotation.y = Math.atan2(-fw.x, -fw.z) + (k >= 1 ? 0.5 : 0);
+      if (impl.walkIn) { UL.Cut.lower(ctx.name, 'Auf dem Weg zur ' + UL.D.SHOW.trial); stage.cine.cut(from.clone().addScaledVector(side, 2.4).addScaledVector(fw, -2.6).add(new T.Vector3(0, 1.3, 0)), from.clone().add(new T.Vector3(0, 1.2, 0))); stage.cine.move(end.clone().addScaledVector(side, 2.3).addScaledVector(fw, 1.2).add(new T.Vector3(0, 1.5, 0)), end.clone().add(new T.Vector3(0, 1.3, 0)), 3.6); await UL.Cut.wait(3.5); UL.Cut.lower(''); }
+      if (UL.Cut.skipped) { k = 1; r.position.copy(end); r.rotation.y = Math.atan2(hp.x - end.x, hp.z - end.z); }
+    }
+    // Kurzes Gespräch vor der Prüfung: deine Antwort hören die Zuschauer
+    async function interview() {
+      const q = UL.pick(UL.D.PRETALK), head = ctx.player.root.position.clone().add(new T.Vector3(0, 1.5, 0)); await UL.Cut.say(UL.pick(['lotte', 'mats']), UI.fmt(q.q, vars)); if (UL.Cut.skipped) return;
+      stage.cine.move(head.clone().addScaledVector(fw, -1.55).add(new T.Vector3(0, 0.06, 0)), head.clone(), 0.8); ctx.player.lookAt(v => v.copy(ctx.cam.position));
+      const i = await UI.choose('', '', q.a.map((a, k) => ({ label: a[0], icon: a[3], value: k })), { cls: 'clear low' }), a = q.a[i || 0]; UL.talk(ctx.player.tag, 1.6); ctx.player.play(a[2] >= 4 ? 'cheer' : 'interact');
+      if (UL.Show.S && UL.Show.me) UL.Show.change(UL.Show.me(), { sym: a[1], ent: a[2] }); if (UL.Phone) UL.Phone.react({ sym: a[1], ent: a[2] }, null); await UL.Cut.wait(1.5);
+      stage.cine.move(hp.clone().add(fw.clone().multiplyScalar(3.4)).add(new T.Vector3(0, 1.7, 0)), hp.clone().add(new T.Vector3(0, 1.4, 0)), 0.8); await UL.Cut.say(UL.pick(['lotte', 'mats']), a[4]);
+    }
     // Intro: Kamera auf die Moderatoren, dann Rundflug über die Prüfung
+    const cs = { p: ctx.cam.position.clone(), q: ctx.cam.quaternion.clone() }; ctx.cineOn = !UL.bot;
+    ctx.camStart = () => { ctx.cineOn = false; ctx.cam.position.copy(cs.p); ctx.cam.quaternion.copy(cs.q); };   // Startblick der Prüfung
     const hp = ctx.hostPos, fw = new T.Vector3(Math.sin(ctx.hostRy), 0, Math.cos(ctx.hostRy));
     stage.cine.cut(hp.clone().add(fw.clone().multiplyScalar(5)).add(new T.Vector3(0, 1.8, 0)), hp.clone().add(new T.Vector3(0, 1.3, 0)));
     await UI.fade(false, 0.4);
     if (!UL.bot) {
       await UI.banner(def.icon + ' ' + def.name, short ? 'Finale · ' + (opt.course || '') : UL.D.SHOW.trial);
-      for (const [w, t] of [UL.pick(UL.D.MOD.intro)]) await UI.say(w, UI.fmt(t, vars));
-      if (ctx.intro) { stage.cine.move(ctx.intro.pos, ctx.intro.look, 2.5); await UI.say(UL.pick(['lotte', 'mats']), def.desc); }
-      else await UI.say(UL.pick(['lotte', 'mats']), def.desc);
+      await walkIn();
+      stage.cine.cut(hp.clone().add(fw.clone().multiplyScalar(4.4)).add(new T.Vector3(0, 1.75, 0)), hp.clone().add(new T.Vector3(0, 1.25, 0)));
+      for (const [w, t] of [UL.pick(UL.D.MOD.intro)]) await UL.Cut.say(w, UI.fmt(t, vars));
+      if (!UL.Cut.skipped && !opt.practice && !short && !ai) await interview();
+      if (ctx.intro) {   // Kamerafahrt über die Prüfung, dabei erklären die Moderatoren den Ablauf
+        const a = ctx.intro.pos, l = ctx.intro.look, q = a.clone().sub(l).applyAxisAngle(new T.Vector3(0, 1, 0), 0.7).multiplyScalar(0.85).add(l); stage.cine.move(a, l, 1.6);
+        const says = UL.Cut.say(UL.pick(['lotte', 'mats']), def.desc); UL.after(1.7, () => { if (!ctx.running && !ctx.done) stage.cine.move(q, l, 5); }); await says;
+      } else await UL.Cut.say(UL.pick(['lotte', 'mats']), def.desc);
+      if (!short && !UL.Cut.skipped) { const dp = ctx.doc.root.position; stage.cine.move(dp.clone().add(fw.clone().multiplyScalar(2.2)).add(new T.Vector3(0, 1.5, 0)), dp.clone().add(new T.Vector3(0, 1.35, 0)), 0.9); ctx.doc.play('interact'); await UL.Cut.say('doc', UL.D.SAFETY[id] || UL.pick(UL.D.SAFETY.all)); }
       if (ctx.wx) await UI.say('mats', `${ctx.wx.icon} Und dazu ${ctx.wx.name === 'Gewitter' ? 'dieses Gewitter' : 'der Tropenregen'}: Alles ist nass und rutschig – ihr habt heute weniger Zeit!`);
     }
+    UL.Cut.end(); if (ctx._home) { ctx._home(); }
     if (ai && !UL.bot) {
       await UI.say(UL.pick(['lotte', 'mats']), UL.pick([`Und jetzt schauen wir ${ctx.name} zu. Wird ${ctx.name} sich trauen?`, `${ctx.name} ist dran – das Camp drückt die Daumen!`, `Mal sehen, ob ${ctx.name} heute Sterne holt … oder den Satz sagt.`]));
       const b = document.createElement('button'); b.className = 'aiskip'; b.textContent = '⏩ Überspringen';
@@ -111,9 +158,10 @@
       const go = await UI.choose(def.icon + ' ' + def.name, `<b>Ziel:</b> ${max} Sterne${ctx.time ? ` · <b>Zeit:</b> ${UL.fmtTime(ctx.time)}` : ''}<br>${ctlHtml(def.ctrl)}`, [
         { label: 'Los geht’s!', icon: '⭐', value: 'go' }, { label: UL.D.SHOW.exit, icon: '🏳️', sub: 'Prüfung gar nicht erst antreten – das Camp bekommt nichts.', value: 'quit' }], { cls: 'clear' });
       if (go === 'quit') { ctx.quit = true; ctx.end('quit'); return; }
+      await UI.fade(true, 0.2); if (ctx.camStart) ctx.camStart(); UI.fade(false, 0.3);
     }
     if (impl.start) impl.start(ctx);
-    UI.hint(ai ? { select: 'Überspringen' } : Object.fromEntries(def.ctrl.map(([k, t]) => [k, t]).concat(impl.orbit && !def.ctrl.some(c => c[0] === 'look') ? [['look', 'Kamera']] : []).concat([['select', 'Halten: Abbruch']])));
+    UI.hint(ai ? { select: 'Überspringen' } : Object.fromEntries(def.ctrl.map(([k, t]) => [k, t]).concat(def.ctrl.filter(c => c[2]).map(c => [c[0] + 'T', c[2]])).concat(impl.orbit && !def.ctrl.some(c => c[0] === 'look') ? [['look', 'Kamera']] : []).concat([['select', 'Halten: Abbruch']])));
     UL.Audio.music('trial'); UL.Audio.voicePitch = opt.form === 'm' ? 0.62 : opt.form === 'w' ? 1.05 : 0.85;
     if (!UL.bot) { for (const n of ['3', '2', '1']) { UL.Audio.sfx('drum'); await UI.banner(n, '', 650); } UL.Audio.sfx('gong'); UI.banner('LOS!', '', 700); }
     ctx.running = true;
@@ -131,9 +179,10 @@
         if (!(ai && ai.hes > 0)) impl.bot(dt, ctx, I);
       }
       else { I.mx = In.move.x; I.my = In.move.y; I.ok = In.pressed('ok'); I.okD = In.down('ok'); I.alt = In.pressed('alt'); I.altD = In.down('alt'); I.lx = In.look.x; I.ly = In.look.y; I.menu = In.pressed('menu'); }
+      if (ctx.gust && !auto) I.mx = UL.clamp(I.mx + ctx.gust, -1, 1);
       if (UL.query.get('fast') && ctx.t > 6) { ctx.end('zeit'); return; }   // nur für automatische Tests
       if (ctx.time) { ctx.time -= dt; if (ctx.time <= 0) { ctx.time = 0; ctx.end('zeit'); return; }
-        if (!ctx._half && ctx.time < ctx.timeMax / 2) { ctx._half = 1; quip('half', true); }
+        if (!ctx._half && ctx.time < ctx.timeMax / 2) { ctx._half = 1; quip('half', true); if (!ai && UL.Live) UL.Live.vote({ title: `Zuschauer-Joker für ${ctx.name}`, side: true, sec: 12, opts: [{ id: 'ruhe', label: 'Nerven beruhigen', icon: '😮‍💨', words: ['ruhe', 'helfen'] }, { id: 'zeit', label: '+10 Sekunden', icon: '⏱️', words: ['zeit'] }, { id: 'kakerlaken', label: 'Kakerlaken!', icon: '🪳', words: ['kakerlaken'] }, { id: 'schleim', label: 'Schleim!', icon: '🟢', words: ['schleim'] }] }).then(r => { if (r && ctx.running) { UI.toast('Der Chat hat entschieden!', '🗳️', 1800); Tr.chaos(r.win, 'Chat'); } }); }
         if (!ctx._last && ctx.time < 10 && ctx.timeMax > 30) { ctx._last = 1; quip('last', true); } }
       if (ctx.t - (ctx._lastStar || 0) > 22 && ctx.stars < max) { ctx._lastStar = ctx.t; quip('slow'); }
       if (orbit) orbit.restore();
@@ -219,8 +268,13 @@
     }
     UL.Trials.current = ctx;
 
+    // Sterne werden einzeln aufgedeckt
+    async function reveal(n) {
+      const el = document.createElement('div'); el.className = 'tui'; el.innerHTML = `<div class="reveal">${'<i>⭐</i>'.repeat(max)}</div>`; document.getElementById('ui').insertBefore(el, document.getElementById('cap')); const l = el.querySelectorAll('i');
+      await UL.sleep(0.5); for (let i = 0; i < n; i++) { l[i].classList.add('on'); UL.Audio.sfx('star'); await UL.sleep(n > 6 ? 0.2 : 0.3); } await UL.sleep(0.9); el.remove();
+    }
     async function finish() {
-      UL.Trials.current = null; Tr.crawlClear();
+      UL.Trials.current = null; Tr.crawlClear(); if (UL.Live) UL.Live.cancel(); if (UL.Cut.on) UL.Cut.end(); if (ctx._dark) { ctx._dark.remove(); }
       UI.hint({}); document.getElementById('meter').hidden = true;
       if (impl.finish) try { impl.finish(ctx); } catch (e) { console.error(e); }
       if (ctx.ui) { ctx.ui.remove(); ctx.ui = null; }
@@ -235,10 +289,13 @@
       UL.Audio.music('show');
       if (!UL.bot) {
         await UI.banner(ctx.quit ? 'ABBRUCH!' : ctx.reason === 'alle' ? 'ALLE STERNE!' : ctx.reason === 'zeit' ? 'ZEIT!' : 'ENDE!', ctx.quit ? '„' + UL.D.SHOW.exit + '“' : '', 1500);
+        ctx.cam.near = 0.1; ctx.cam.updateProjectionMatrix(); stage.cine.cut(ctx.cam.position.clone(), hp.clone().add(new T.Vector3(0, 1.3, 0))); ctx.cineOn = true;
         stage.cine.move(hp.clone().add(fw.clone().multiplyScalar(4.2)).add(new T.Vector3(0, 1.7, 0)), hp.clone().add(new T.Vector3(0, 1.3, 0)), 1.2);
         ctx.hosts.forEach(h => UL.faceTo(h, hp.x + fw.x * 5, hp.z + fw.z * 5));
         const key = ctx.quit ? 'quit' : stars >= max * 0.75 ? 'good' : stars >= max * 0.4 ? 'mid' : 'bad';
         if (key === 'good') { UL.Audio.sfx('cheer'); ctx.hosts.forEach(h => h.play('cheer')); }
+        if (ctx.player.root.visible && !impl.noOut) { const r = ctx.player.root, side = new T.Vector3(fw.z, 0, -fw.x); stage.scene.attach(r); r.scale.setScalar(1); r.position.copy(hp).addScaledVector(fw, 1.3).addScaledVector(side, 1); r.rotation.set(0, Math.atan2(hp.x - r.position.x + fw.x * 2, hp.z - r.position.z + fw.z * 2), 0); ctx.player.release(); ctx.player.swim = false; ctx.player.set('idle'); ctx.player.play(key === 'good' ? 'cheer' : 'idle2'); }
+        if (!ctx.quit) await reveal(stars);
         await UI.mod(key, vars);
         // Doc Rudi schaut nach dem Prüfling (bei Abbruch immer, sonst manchmal)
         if (ctx.doc && (ctx.quit || Math.random() < (key === 'good' ? 0.3 : 0.6))) {
@@ -258,8 +315,10 @@
   const SHOUT = { scream: ['AAAAH!', 'HILFE!', 'NEIN, NEIN, NEIN!', 'Ich will nach Hause!'], yuck: ['IIIIH!', 'Bäääh!', 'Igitt!', 'Das stinkt!'], ugh: ['Uff!', 'Autsch!', 'Mist!', 'Oh nee …'] };
   Tr.shout = (text, tone = 'red') => {
     const ui = document.getElementById('ui'); if (!ui) return;
+    if (UL.settings.shake === false && tone === 'red') tone = 'gold2';
+    const old = ui.querySelectorAll('.shout, .flash'); if (tone === 'gold' && ui.querySelector('.shout.red, .shout.green')) return; old.forEach(o => o.remove());   // immer nur ein Ausruf im Bild
     const f = document.createElement('div'); f.className = 'flash ' + tone; ui.appendChild(f); setTimeout(() => f.remove(), 450);
-    const s = document.createElement('div'); s.className = 'shout ' + tone; s.textContent = text; s.style.left = (30 + Math.random() * 40) + '%'; ui.appendChild(s); setTimeout(() => s.remove(), 1300);
+    const s = document.createElement('div'); s.className = 'shout ' + tone; s.textContent = text; s.style.left = UL.portrait() ? '50%' : (42 + Math.random() * 16) + '%'; ui.appendChild(s); setTimeout(() => s.remove(), 1300);
   };
 
   // ---------- Ekel-Gekrabbel über den Bildschirm (Kakerlaken, Spinnen, Maden) ----------
@@ -318,12 +377,32 @@
     const base = Math.min(W, H) * 0.075;
     for (let i = 0; i < n && bugs2.length < 40; i++) {
       const side = Math.floor(Math.random() * 4), x = side === 0 ? -base : side === 1 ? W + base : Math.random() * W, y = side === 2 ? -base : side === 3 ? H + base : Math.random() * H;
-      const k2 = UL.pick(kinds);
-      bugs2.push({ k: k2, x, y, a: Math.atan2(H * (0.3 + Math.random() * 0.4) - y, W * (0.2 + Math.random() * 0.6) - x), turn: 0, v: base * (k2 === 'maggot' ? 0.8 : k2 === 'spider' ? 4 : 3) * (0.7 + Math.random() * 0.6), s: base * (k2 === 'spider' ? 1.3 : k2 === 'maggot' ? 0.9 : 1) * (0.7 + Math.random() * 0.6), ws: k2 === 'spider' ? 22 : 30, ph: Math.random() * 6, stop: 0, life: life * (0.6 + Math.random() * 0.8) });
+      const k2 = UL.pick(kinds) === 'giant' ? 'spider' : UL.pick(kinds), big = kinds[0] === 'giant' ? 5.5 : 1;
+      bugs2.push({ k: k2, x, y, a: Math.atan2(H * (0.3 + Math.random() * 0.4) - y, W * (0.2 + Math.random() * 0.6) - x), turn: 0, v: (big > 1 ? 0.55 : 1) * base * (k2 === 'maggot' ? 0.8 : k2 === 'spider' ? 4 : 3) * (0.7 + Math.random() * 0.6), s: big * base * (k2 === 'spider' ? 1.3 : k2 === 'maggot' ? 0.9 : 1) * (0.7 + Math.random() * 0.6), ws: big > 1 ? 9 : k2 === 'spider' ? 22 : 30, big, ph: Math.random() * 6, stop: 0, life: life * (0.6 + Math.random() * 0.8) });
     }
     if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(crawlLoop); }
   };
   Tr.crawlClear = () => { bugs2.length = 0; if (cv) { cx.clearRect(0, 0, cv.width, cv.height); cv.hidden = true; } };
+
+  // ---------- Plagen und Hilfen, die Zuschauer (TikTok-Modus) in eine laufende Prüfung schicken ----------
+  Tr.chaos = (kind, user = '', k = 1) => {
+    const ctx = Tr.current; if (!ctx || !ctx.running) return false; const impl = Tr.impl[ctx.id], st = ctx.stage, nerv = v => { for (const m of ['ekel', 'panic']) if (typeof ctx[m] === 'number' && !(m === 'panic' && ctx[m] > 1)) ctx[m] = UL.clamp(ctx[m] + v, 0, 0.97); };
+    if (impl.chaos && impl.chaos(ctx, kind)) { return true; }
+    const q = new T.Vector3().setFromMatrixPosition(ctx.player.root.matrixWorld); if (!ctx.player.root.visible) { ctx.cam.getWorldDirection(q); q.multiplyScalar(1.4).add(ctx.cam.position); q.y -= 0.9; }
+    if (kind === 'schleim') { st.parts.burst(q.x, q.y + 2.6, q.z, 90, 1.1, -1, [0x6fdc3a, 0x9aff6a, 0x4aa020]); Tr.slime(); UL.Audio.sfx('slime'); UL.Audio.sfx('yuck'); nerv(0.18); }
+    else if (kind === 'kakerlaken') { Tr.crawl(16, ['roach', 'roach', 'beetle', 'maggot'], 4); st.parts.burst(q.x, q.y + 2.4, q.z, 60, 1.2, -0.6, [0x2a1408, 0x4a2410]); UL.Audio.sfx('scream'); nerv(0.22); }
+    else if (kind === 'spinne') { Tr.crawl(1, ['giant'], 5); UL.Audio.sfx('scream'); R.shake = 0.7; nerv(0.25); }
+    else if (kind === 'sturm') { let t = 4; const d = Math.random() < 0.5 ? -1 : 1; UL.Audio.sfx('wave'); const f = dt => { t -= dt; R.shake = Math.max(R.shake, 0.35); if (ctx.running) { if (typeof ctx.wind === 'number') ctx.wind = d * 0.8; ctx.gust = d * 0.35; } if (t <= 0) { ctx.gust = 0; const i = st.updaters.indexOf(f); if (i >= 0) st.updaters.splice(i, 1); } }; st.updaters.push(f); }
+    else if (kind === 'dunkel') { if (ctx._dark) return false; const d = ctx._dark = document.createElement('div'); d.className = 'tint darkness'; document.getElementById('ui').prepend(d); UL.Audio.sfx('gasp'); UL.after(6, () => { d.remove(); ctx._dark = null; }); }
+    else if (kind === 'zeitweg') { if (!ctx.time) return false; ctx.time = Math.max(5, ctx.time - 8); UL.Audio.sfx('bad'); }
+    else if (kind === 'zeit') { if (!ctx.time) return false; ctx.time += 10; UL.Audio.sfx('ok'); }
+    else if (kind === 'ruhe') { nerv(-0.35 * k); if (typeof ctx.air === 'number') ctx.air = Math.min(1, ctx.air + 0.3 * k); if (typeof ctx.kraft === 'number') ctx.kraft = Math.min(1, ctx.kraft + 0.3 * k); }
+    else if (kind === 'stern') { if (ctx.stars >= ctx.max) return false; ctx.addStar(q.setY(q.y + 1.8)); }
+    else return false;
+    return true;
+  };
+  // Schleim läuft übers Bild
+  Tr.slime = () => { const ui = document.getElementById('ui'), d = document.createElement('div'); d.className = 'slimefx'; for (let i = 0; i < 9; i++) { const s = document.createElement('i'); s.style.cssText = `left:${i * 11.5 + Math.random() * 5 - 3}%;width:${9 + Math.random() * 9}%;height:${30 + Math.random() * 55}%;animation-delay:${(Math.random() * 0.5).toFixed(2)}s`; d.appendChild(s); } ui.prepend(d); setTimeout(() => d.remove(), 4200); };
 
   // ---------- Bausteine für mehrere Prüfungen ----------
   // Verfolgerkamera hinter einer Figur
@@ -333,10 +412,20 @@
     cam.position.lerp(want, 1 - Math.exp(-k * dt));
     cam.lookAt(fig.root.position.x, fig.root.position.y + look, fig.root.position.z);
   };
+  // Kakerlake: gegliederter Körper, Flügeldecken, sechs Beine, Fühler – ein Netz mit Eckenfarben (r128: von Hand zusammengefügt)
+  let rG = null;
+  function roachGeo() {
+    if (rG) return rG; const P = [], N = [], C = [], X = [];
+    const add = (geo, c, M) => { geo.applyMatrix4(M); const p = geo.attributes.position, nn = geo.attributes.normal, o = P.length / 3; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(nn.getX(i), nn.getY(i), nn.getZ(i)); C.push(c, c * 0.94, c * 0.86); } const ix = geo.index; for (let i = 0; i < ix.count; i++) X.push(ix.getX(i) + o); };
+    const M = (x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(sx, sy, sz));
+    add(new T.SphereGeometry(0.5, 9, 6), 1.5, M(0, 0.05, -0.12, 0.74, 0.34, 1.2)); for (const s of [-1, 1]) add(new T.SphereGeometry(0.5, 7, 5), 2.4, M(s * 0.12, 0.1, -0.2, 0.5, 0.3, 1.12, 0, s * 0.06)); add(new T.SphereGeometry(0.5, 8, 5), 1.9, M(0, 0.08, 0.36, 0.62, 0.34, 0.42)); add(new T.SphereGeometry(0.5, 7, 5), 0.9, M(0, 0.02, 0.6, 0.32, 0.26, 0.26));
+    for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) { const a = (i - 1) * 0.6; add(new T.BoxGeometry(1, 1, 1), 1.7, M(s * 0.48, -0.03, 0.26 - i * 0.26, 0.42, 0.035, 0.05, 0, a * s, s * 0.35)); add(new T.BoxGeometry(1, 1, 1), 1.3, M(s * 0.76, -0.08, 0.26 - i * 0.26 - a * 0.26, 0.3, 0.025, 0.03, 0, a * s * 1.3, -s * 0.45)); } add(new T.BoxGeometry(1, 1, 1), 1.6, M(s * 0.24, 0.1, 0.98, 0.016, 0.016, 0.72, -0.12, s * 0.42)); }
+    rG = new T.BufferGeometry(); rG.setAttribute('position', new T.Float32BufferAttribute(P, 3)); rG.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); rG.setAttribute('color', new T.Float32BufferAttribute(C, 3)); rG.setIndex(X); rG.userData.keep = true; return rG;
+  }
   // Krabbeltiere (instanziert): Käfer/Kakerlaken als kleine Körper
   Tr.bugs = (scene, n, color = 0x3a2210) => {
-    const g = new T.SphereGeometry(0.5, 8, 6); g.scale(1, 0.45, 1.5);
-    const m = new T.InstancedMesh(g, new T.MeshLambertMaterial({ color: R.lin(color) }), n); m.castShadow = false;
+    const g = roachGeo();
+    const m = new T.InstancedMesh(g, new T.MeshPhongMaterial({ color: R.lin(color), vertexColors: true, shininess: 70, specular: 0x554433 }), n); m.castShadow = false; m.frustumCulled = false;
     scene.add(m);
     const list = []; for (let i = 0; i < n; i++) list.push({ x: 0, y: 0, z: 0, r: 0, s: 0.05, vx: 0, vz: 0 });
     const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S = new T.Vector3(), P = new T.Vector3();

@@ -7,8 +7,9 @@
   const A = UL.A = {};
   const files = new Map();
   A.ready = false;
+  const keepAll = g => { g.scene.traverse(o => { if (o.geometry) o.geometry.userData.keep = true; for (const m of [].concat(o.material || [])) { m.userData.keep = true; if (m.map) m.map.userData = Object.assign({}, m.map.userData, { keep: true }); } }); return g; };
   A.load = url => {
-    if (!files.has(url)) files.set(url, new Promise((res, rej) => new T.GLTFLoader().load(url, res, undefined, rej)));
+    if (!files.has(url)) files.set(url, new Promise((res, rej) => new T.GLTFLoader().load(url, g => res(keepAll(g)), undefined, rej)));
     return files.get(url);
   };
 
@@ -22,7 +23,7 @@
     const fix = FIXCOL[m.name];
     const n = new T.MeshLambertMaterial({ color: fix ? new T.Color(fix).convertSRGBToLinear() : m.color ? m.color.clone() : 0xffffff, map: m.map || null, skinning: !!skinning, transparent: !!m.transparent, opacity: m.opacity == null ? 1 : m.opacity, alphaTest: m.alphaTest || 0, side: m.side, vertexColors: !!m.vertexColors });
     if (m.emissive && m.emissive.getHex()) n.emissive = m.emissive.clone();
-    matCache.set(key, n);
+    n.userData.keep = true; matCache.set(key, n);
     return n;
   }
   A.lambertOf = lambertOf;
@@ -36,6 +37,8 @@
     return c;
   };
   A.has = n => !!parts[n];
+  A.setPart = (n, g) => { g.updateMatrixWorld(true); g.userData.box = partBox(g); parts[n] = g; };
+  A.alias = (n, o) => { if (parts[o]) parts[n] = parts[o]; };
   // Teil auf Größe bringen: Höhe h (oder Breite) und Boden auf y=0
   A.sized = (name, h, by = 'y') => {
     const g = new T.Group(), c = A.part(name); g.add(c);
@@ -66,7 +69,7 @@
         m.compose(p, q, s).multiply(base).multiply(local);
         im.setMatrixAt(i, m);
       });
-      im.castShadow = !!opts.shadow; im.receiveShadow = !!opts.receive;
+      im.castShadow = !!opts.shadow; im.receiveShadow = !!opts.receive; if (o.customDepthMaterial) im.customDepthMaterial = o.customDepthMaterial;
       out.add(im);
     });
     return out;
@@ -187,7 +190,7 @@
       }
     }
     cx.putImageData(data, 0, 0);
-    const t = new T.CanvasTexture(cv); t.flipY = tex.flipY; t.encoding = T.sRGBEncoding; t.magFilter = T.NearestFilter; t.minFilter = T.LinearFilter; t.generateMipmaps = false;
+    const t = new T.CanvasTexture(cv); t.userData = { keep: true }; t.flipY = tex.flipY; t.encoding = T.sRGBEncoding; t.magFilter = T.NearestFilter; t.minFilter = T.LinearFilter; t.generateMipmaps = false;
     recolorCache.set(key, t);
     return t;
   }
@@ -206,7 +209,7 @@
     };
     if (head && bones.head) {
       const lo = head.min, hi = head.max;
-      const cx = (lo.x + hi.x) / 2, cz = (lo.z + hi.z) / 2, r = (hi.x - lo.x) / 2, dz = (hi.z - lo.z) / 2, top = hi.y, H = hi.y - lo.y;
+      const cx = (lo.x + hi.x) / 2, cz = (lo.z + hi.z) / 2, r = (hi.x - lo.x) / 2, dz = (hi.z - lo.z) / 2, top = hi.y - (inst.userData.rbFig && look.hat ? r * ({ cap: 0.34, band: 0.42, kopftuch: 0.3, busch: 0.24, tropen: 0.3, blumen: 0.34, krone: 0.2 }[look.hat] || 0) : 0), H = hi.y - lo.y;
       const hat = look.hat;
       if (hat === 'busch') {   // Buschhut mit breiter Krempe
         put(new T.CylinderGeometry(r * 1.55, r * 1.6, r * 0.06, 20), look.hatColor || 0xb08850, bones.head, cx, top - r * 0.32, cz);
@@ -248,16 +251,31 @@
     if (look.mic && hand) {   // Handmikrofon der Moderatoren
       const p = new T.Vector3(); hand.getWorldPosition(p); const lp = inst.worldToLocal(p);
       const g = new T.Group(); g.position.copy(lp); inst.add(g);
-      const s = 0.09 * u;
+      const s = 0.066 * u;
       const b = new T.Mesh(new T.CylinderGeometry(s * 0.35, s * 0.25, s * 2.4, 8), am(0x1c1f26)); b.position.y = s * 0.6; g.add(b);
       const h = new T.Mesh(new T.SphereGeometry(s * 0.6, 10, 8), am(0x9aa3ad)); h.position.y = s * 2; g.add(h);
       const f = new T.Mesh(new T.BoxGeometry(s * 0.9, s * 0.6, s * 0.9), am(look.micColor || 0xffb000)); f.position.y = s * 1.3; g.add(f);
-      g.updateMatrixWorld(true); hand.attach(g);
+      if (inst.userData.rbFig) { inst.remove(g); g.position.set(0, 0, 0); g.scale.setScalar(1 / u); inst.userData.mic = g; } else { g.updateMatrixWorld(true); hand.attach(g); }
     }
     if (look.cards && handL) {   // Moderationskarten
       const p = new T.Vector3(); handL.getWorldPosition(p); const lp = inst.worldToLocal(p);
       put(new T.BoxGeometry(0.16 * u, 0.24 * u, 0.02 * u), 0xfff6dc, handL, lp.x, lp.y + 0.08 * u, lp.z + 0.02 * u, 0.3);
     }
+  }
+
+  // Hilfen für die Haltung: Knochen in Weltachsen drehen, Zwei-Knochen-IK (Arm/Bein)
+  const _a = new T.Vector3(), _b = new T.Vector3(), _c = new T.Vector3(), _d = new T.Vector3(), _e = new T.Vector3(), _f = new T.Vector3(), _g = new T.Vector3(), _q = new T.Quaternion(), _q2 = new T.Quaternion(), _q3 = new T.Quaternion(), _q4 = new T.Quaternion();
+  const LIMB = [['r', 'Bip01_R_UpperArm', 'Bip01_R_Forearm', 'Bip01_R_Hand', 0], ['l', 'Bip01_L_UpperArm', 'Bip01_L_Forearm', 'Bip01_L_Hand', 0], ['fr', 'Bip01_R_Thigh', 'Bip01_R_Calf', 'Bip01_R_Foot', 1], ['fl', 'Bip01_L_Thigh', 'Bip01_L_Calf', 'Bip01_L_Foot', 1]];
+  function worldRot(b, dq) { b.parent.getWorldQuaternion(_q3); b.getWorldQuaternion(_q4); _q4.premultiply(dq); b.quaternion.copy(_q3.invert()).multiply(_q4); b.updateMatrixWorld(true); }
+  function solve(fig, U, L, E, target, w, leg, side) {
+    if (!U || !L || !E) return;
+    const a = U.getWorldPosition(_a), b = L.getWorldPosition(_b), c = E.getWorldPosition(_c), t = _d.lerpVectors(c, target, w);
+    const l1 = a.distanceTo(b), l2 = b.distanceTo(c), dir = _e.subVectors(t, a); let d = dir.length(); const mx = (l1 + l2) * 0.995; if (d > mx) { d = mx; } dir.normalize(); t.copy(a).addScaledVector(dir, d);
+    // Ellbogen nach unten-außen, Knie nach vorn
+    fig.root.getWorldQuaternion(_q); const pole = _f.set(leg ? side * 0.25 : side * 0.55, leg ? 0.1 : -0.8, leg ? 1 : -0.25).applyQuaternion(_q); pole.addScaledVector(dir, -pole.dot(dir)).normalize();
+    const ca = UL.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), el = _g.copy(a).addScaledVector(dir, l1 * ca).addScaledVector(pole, l1 * Math.sqrt(1 - ca * ca));
+    _q2.setFromUnitVectors(b.sub(a).normalize(), el.sub(a).normalize()); worldRot(U, _q2);
+    L.getWorldPosition(_b); E.getWorldPosition(_c); _q2.setFromUnitVectors(_c.sub(_b).normalize(), _f.subVectors(t, _b).normalize()); worldRot(L, _q2);
   }
 
   const HIDE_BASE = /_Helmet|_Cape|Mage_Hat|Spellbook_open/;
@@ -278,7 +296,7 @@
     // echter Mensch: eigene Textur, gemeinsame (umgerechnete) Bewegungen
     buildRb(src) {
       const inst = cloneRig(src.scene);
-      inst.userData.headBox = src.headBox;
+      inst.userData.headBox = src.headBox; inst.userData.rbFig = true;
       inst.traverse(o => {
         if (!o.isMesh) return;
         const conv = m => new T.MeshLambertMaterial({ map: m.map || null, color: 0xffffff, skinning: !!o.isSkinnedMesh, alphaTest: m.alphaTest || 0, side: m.alphaTest ? T.DoubleSide : T.FrontSide });
@@ -293,7 +311,8 @@
       inst.scale.setScalar(k);
       inst.position.set(-(b.min.x + b.max.x) / 2 * k, -b.min.y * k, -(b.min.z + b.max.z) / 2 * k);
       this.inst = inst; this.rb = true;
-      this.root.add(inst);
+      this.root.add(inst); if (inst.userData.mic) { this.mic = inst.userData.mic; this.root.add(this.mic); }
+      this.initPose();
       // Bodenkontakt: Zehenhöhe in Ruhehaltung merken; die Bewegungen senken die Hüfte, update() hebt die Figur dann wieder auf den Boden
       this.toes = [B.Bip01_L_Toe0 || B.Bip01_L_Foot, B.Bip01_R_Toe0 || B.Bip01_R_Foot].filter(Boolean);
       if (this.toes.length) { const r0 = this.root, sv = r0.matrix.clone(); r0.matrix.identity(); r0.matrixWorld.identity(); inst.updateMatrixWorld(true); this.toeBind = Math.min(...this.toes.map(t => t.matrixWorld.elements[13])); r0.matrix.copy(sv); r0.updateMatrixWorld(true); this.instY = inst.position.y; this.lift = 0; }
@@ -369,12 +388,68 @@
     update(dt) {
       if (!this.mixer) return;
       if (this.one && this.oneT !== Infinity) { this.oneT -= dt; if (this.oneT <= 0) this.release(); }
+      if (this.bindQ) for (const [b, q] of this.bindQ) b.quaternion.copy(q);   // Finger/Gesicht vor jeder Bewegung in Grundstellung
       this.mixer.update(dt);
+      this.ground(dt);
+      if (this.rb) this.pose(dt);
+    }
+    ground(dt) {
       if (this.toes && this.toes.length && this.root.parent) {   // Füße nie im Boden (Messung vom letzten Bild, ohne Zusatzkosten)
         const e = this.root.matrixWorld.elements, sy = Math.hypot(e[4], e[5], e[6]) || 1;
         if (this.swim || this.base === 'sit' || e[5] / sy < 0.9) { this.lift = 0; this.inst.position.y = this.instY - (this.base === 'sit' && this.mocap && !this.one ? 0.1 : 0); return; }   // Sitzen: Stuhl-Aufnahme etwas tiefer auf Baumstamm/Bank   // liegend/schwimmend: keine Bodenkorrektur
         let mn = Infinity; for (const t of this.toes) mn = Math.min(mn, (t.matrixWorld.elements[13] - e[13]) / sy);
         if (isFinite(mn)) { const raw = mn - this.lift, want = Math.max(0, this.toeBind - raw); this.lift += (want - this.lift) * Math.min(1, dt * 12); this.inst.position.y = this.instY + this.lift; }
+      }
+    }
+    // ---------- Haltung über der Bewegungsaufnahme: Hände/Füße zu einem Ziel (IK), Blick, Mund, Blinzeln ----------
+    initPose() {
+      const B = this.bones; this.ik = {}; this.talkT = 0; this.blinkT = 1 + Math.random() * 4; this.gazeY = this.gazeP = 0; this.jawA = 0;
+      this.face = { jaw: B.Bip01_MJaw, lids: [B.Bip01_LEyeBlinkTop, B.Bip01_REyeBlinkTop].filter(Boolean), low: [B.Bip01_LEyeBlinkBottom, B.Bip01_REyeBlinkBottom] };
+      this.bindQ = [B.Bip01_MJaw].filter(Boolean).map(b => [b, b.quaternion.clone()]);
+      this.lidP = this.face.lids.map(b => b.position.clone());
+    }
+    // side: 'r' | 'l' (Hände) oder 'fr' | 'fl' (Füße); target: Vector3 in Weltkoordinaten oder Funktion(v); null = loslassen
+    reach(side, target, k = 9) { if (!this.ik) return this; const o = this.ik[side] = this.ik[side] || { w: 0, v: new T.Vector3() }; o.t = target || null; o.k = k; return this; }
+    lookAt(target) { this.gaze = target || null; return this; }
+    talk(sec) { this.talkT = Math.max(this.talkT || 0, sec); }
+    pose(dt) {
+      const B = this.bones, ik = this.ik; if (!ik) return;
+      const act = ik.r || ik.l || ik.fr || ik.fl || this.mic || this.gaze || Math.abs(this.gazeY) > 0.01;
+      const sp = UL.talkNow && UL.talkNow(this.tag); if (sp) this.talkT = Math.max(this.talkT, 0.12);
+      // Mund: Kiefer klappt im Sprechrhythmus
+      if (this.talkT > 0) this.talkT -= dt;
+      this.mt = (this.mt || Math.random() * 9) + dt;
+      const open = this.talkT > 0 ? Math.max(0, 0.45 + 0.55 * Math.sin(this.mt * 17) * Math.sin(this.mt * 6.3 + 1)) : this.scream > 0 ? 1.5 : 0;
+      if (this.scream > 0) this.scream -= dt;
+      this.jawA = UL.damp(this.jawA, open, 22, dt);
+      if (this.face.jaw && this.jawA > 0.01) this.face.jaw.rotateZ(this.jawA * 0.13);
+      // Blinzeln
+      this.blinkT -= dt; const bl = this.blinkT < 0.13 ? 1 : 0; if (this.blinkT < 0) this.blinkT = 1.8 + Math.random() * 4;
+      if (bl !== this.bl) { this.bl = bl; this.face.lids.forEach((b, i) => { b.position.copy(this.lidP[i]); if (bl && this.face.low[i]) b.position.x = UL.lerp(b.position.x, this.face.low[i].position.x, 0.9); }); }
+      if (!act) return;
+      this.root.updateWorldMatrix(true, true);
+      // Blick: Hals und Kopf drehen sich zum Ziel (höchstens so weit, wie ein Mensch kann)
+      if (this.gaze || Math.abs(this.gazeY) + Math.abs(this.gazeP) > 0.01) {
+        let wy = 0, wp = 0;
+        if (this.gaze) { const t = typeof this.gaze === 'function' ? this.gaze(_a) || _a : _a.copy(this.gaze); B.head.getWorldPosition(_b); t.sub(_b); this.root.getWorldQuaternion(_q).invert(); t.applyQuaternion(_q); wy = Math.atan2(t.x, t.z); if (Math.abs(wy) > 2.2) wy = 0; wy = UL.clamp(wy, -1.05, 1.05); wp = UL.clamp(-Math.atan2(t.y, Math.hypot(t.x, t.z)), -0.5, 0.6); }
+        this.gazeY = UL.damp(this.gazeY, wy, 5, dt); this.gazeP = UL.damp(this.gazeP, wp, 5, dt);
+        this.root.getWorldQuaternion(_q); const up = _c.set(0, 1, 0).applyQuaternion(_q), rt = _d.set(1, 0, 0).applyQuaternion(_q);
+        for (const [b, k] of [[B.Bip01_Neck, 0.4], [B.head, 0.6]]) { if (!b) continue; _q2.setFromAxisAngle(up, this.gazeY * k); worldRot(b, _q2); _q2.setFromAxisAngle(rt, this.gazeP * k); worldRot(b, _q2); }
+      }
+      // Moderatoren halten das Mikrofon: beim Sprechen am Mund, sonst vor der Brust
+      if (this.mic && !(ik.r && ik.r.t && !ik.r.mic)) {
+        const o = ik.r = ik.r || { w: 1, v: new T.Vector3(), mic: true }; o.mic = true; o.k = 7; o.t = o.t || new T.Vector3();
+        this.micUp = UL.damp(this.micUp || 0, this.talkT > 0 ? 1 : 0, 6, dt); const h = this.height;
+        o.t.set(-0.06 * h + 0.03, h * UL.lerp(0.63, 0.735, this.micUp), h * UL.lerp(0.17, 0.15, this.micUp)); this.root.localToWorld(o.t); if (this.one && this.one !== 'interact' && this.one !== 'use' && this.one !== 'idle2') o.t = null;
+      }
+      for (const [s, up, lo, en, leg] of LIMB) {
+        const o = ik[s]; if (!o) continue; o.w = UL.damp(o.w, o.t ? 1 : 0, o.k || 9, dt); if (o.t) { typeof o.t === 'function' ? o.t(o.v) : o.v.copy(o.t); } if (o.w < 0.01) continue;
+        solve(this, B[up], B[lo], B[en], o.v, o.w, leg, s === 'r' || s === 'fr' ? -1 : 1);
+      }
+      if (this.mic) {   // Mikrofon liegt in der Faust und zeigt zum Mund
+        const H = B.handr, F = B.Bip01_R_Finger2 || H; H.updateWorldMatrix(true, true); H.getWorldPosition(_a); F.getWorldPosition(_b); _a.lerp(_b, 0.75);
+        B.head.getWorldPosition(_c); this.root.getWorldQuaternion(_q); _c.y += this.height * 0.03; _c.add(_d.set(0, 0, this.height * 0.085).applyQuaternion(_q)); _c.sub(_a).normalize();
+        this.mic.position.copy(this.root.worldToLocal(_a)); _q2.setFromUnitVectors(_d.set(0, 1, 0), _c); this.mic.quaternion.copy(_q.invert()).multiply(_q2);
       }
     }
     bonePos(name, out = new T.Vector3()) { const b = this.bones[name]; if (b) b.getWorldPosition(out); else this.root.getWorldPosition(out); return out; }
@@ -457,6 +532,7 @@
       }
     }).catch(e => { done++; console.warn('Modell fehlt', url, e); if (k.startsWith('rb:')) { rbFail[k.slice(3)] = true; rbFlush(k.slice(3)); } });
     await Promise.all(list.map(take));
+    if (UL.Flora) UL.Flora.install(A);
     A.ready = true;
     Object.keys(rbPend).forEach(id => { if (rbSrc[id] || rbFail[id]) rbFlush(id); });
     // übrige echte Figuren im Hintergrund nachladen (Titelbild und Editor überbrücken die Zeit)

@@ -25,7 +25,7 @@
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       sc.background = R.lin(0x020302); sc.fog = new T.Fog(R.lin(0x020302), 1, 11);
-      sc.add(new T.AmbientLight(0xffffff, 0.07));
+      sc.add(new T.AmbientLight(0xffffff, 0.16));
       const W = ctx.short ? 5 : 7, Hh = ctx.short ? 4 : 5;
       ctx.W = W; ctx.H = Hh; ctx.cells = maze(W, Hh, ctx.rng);
       const ox = -W * CS / 2, oz = -Hh * CS / 2; ctx.ox = ox; ctx.oz = oz;
@@ -82,8 +82,8 @@
       ctx.crit = [];
       for (let i = 0; i < Math.round(5 * ctx.k); i++) { const bat = new A.Animal(i % 2 ? 'bat' : 'crab', i % 2 ? 0.4 : 0.3); const x = ctx.rng.int(0, W - 1), y = ctx.rng.int(0, Hh - 1); bat.root.position.set(ox + x * CS + CS / 2, i % 2 ? 0.8 : 0, oz + y * CS + CS / 2); sc.add(bat.root); ctx.crit.push({ a: bat, fly: i % 2 === 1, ph: ctx.rng.next() * 6, home: bat.root.position.clone() }); }
       // Stirnlampe
-      const lamp = ctx.lamp = new T.SpotLight(R.lin(0xfff2d0), 2.2, 12, 0.62, 0.45, 1.2); sc.add(lamp, lamp.target);
-      const glow = new T.PointLight(R.lin(0xffe0a0), 0.35, 3); sc.add(glow); ctx.glow = glow;
+      const lamp = ctx.lamp = new T.SpotLight(R.lin(0xfff2d0), 4.2, 14, 0.66, 0.5, 1.1); sc.add(lamp, lamp.target);
+      const glow = new T.PointLight(R.lin(0xffe0a0), 0.8, 4); sc.add(glow); ctx.glow = glow;
       ctx.pos = new T.Vector3(ox + CS / 2, 0.55, oz + CS / 2); ctx.yaw = Math.PI; ctx.ekel = 0; ctx.panic = 0; ctx.pitch = 0;
       // Eingang mit Moderatoren (draußen am Tunnelanfang, Licht von oben)
       ctx.hostPos.set(ox + CS / 2 - 1.1, 0, oz - 2.6); ctx.hostRy = 0.3;
@@ -135,7 +135,8 @@
       if (touch && Math.random() < dt * (1 + touch * 0.5)) { UL.Trials.crawl(1, ['roach', 'spider', 'beetle'], 1.4); if (Math.random() < 0.3) UL.Audio.sfx('yuck'); }
       if (ctx.ekel >= 1 && ctx.panic <= 0) { ctx.panic = 2.5; ctx.ekel = 0.5; ctx.bad('Panik! Kurz durchatmen …', 'scream'); }
       // Sterne
-      for (const s of ctx.starObjs) { if (!s.visible) continue; s.rotation.y += dt * 2; s.position.y = 0.45 + Math.sin(ctx.t * 3 + s.position.x) * 0.05; const d = s.position.distanceTo(p); if (d < 0.75 && (I.ok || d < 0.5)) { s.visible = false; ctx.addStar(s.position); } }
+      for (const s of ctx.starObjs) { if (!s.visible) continue; s.rotation.y += dt * 2; s.position.y = 0.45 + Math.sin(ctx.t * 3 + s.position.x) * 0.05; }
+      const hook = ctx.starObjs.find(s => s.visible && s.position.distanceTo(p) < 0.95); if (hook && ctx.panic <= 0) { if (ctx.work(hook, dt, { kind: 'hold', need: 0.9, icon: '🔩', label: 'Stern abschrauben' })) { hook.visible = false; ctx.addStar(hook.position); } } else ctx.overlay(ctx.panic > 0 ? '<div class="lbl">😱 Durchatmen …</div>' : '');
       ctx.meters = [{ label: '🪲 Ekel', v: ctx.ekel, danger: ctx.ekel > 0.7 }];
       // Kompass: Richtung zum nächsten Stern (Geräusch)
       let best = null, bd = 1e9; for (const s of ctx.starObjs) if (s.visible) { const d = s.position.distanceTo(p); if (d < bd) { bd = d; best = s; } }
@@ -152,7 +153,7 @@
       const prev = new Map([[cx + ',' + cy, null]]), q = [[cx, cy]]; let goal = null;
       while (q.length) { const [x, y] = q.shift(); if (targets.has(x + ',' + y)) { goal = [x, y]; break; } const c = ctx.cells[y * W + x];
         for (const [d, a, b] of [['n', x, y - 1], ['s', x, y + 1], ['e', x + 1, y], ['w', x - 1, y]]) { if (c[d] || a < 0 || b < 0 || a >= W || b >= H) continue; const k = a + ',' + b; if (!prev.has(k)) { prev.set(k, [x, y]); q.push([a, b]); } } }
-      if (!goal) return;
+      if (!goal) return; if (ctx.starObjs.some(s => s.visible && s.position.distanceTo(p) < 0.7)) return;
       let step = goal; while (prev.get(step.join(',')) && prev.get(step.join(',')).join(',') !== cx + ',' + cy) step = prev.get(step.join(','));
       const tx = ctx.ox + step[0] * CS + CS / 2, tz = ctx.oz + step[1] * CS + CS / 2;
       const want = Math.atan2(tx - p.x, tz - p.z); const da = ((want - ctx.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;

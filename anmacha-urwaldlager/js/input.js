@@ -155,7 +155,7 @@
       const k = In.kind(), t = (GLY[k] || GLY.xbox)[b] || b, c = (COL[k] || {})[b];
       return `<kbd class="g g-${k}${t.length > 2 ? ' wide' : ''}"${c ? ` style="--gc:${c}"` : ''}>${t}</kbd>`;
     }
-    if (dev === 'touch') return '';
+    if (dev === 'touch') return b === 'ok' ? '<i class="dot"></i>' : b === 'alt' ? '<i class="dot alt"></i>' : '';
     return `<kbd class="g g-kb${KB[b].length > 2 ? ' wide' : ''}">${KB[b]}</kbd>`;
   };
 
