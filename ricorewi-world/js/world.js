@@ -12,6 +12,8 @@
     if (RW.Echt) RW.Echt.init(T, quality); E.q = quality;   // 0 niedrig, 1 mittel, 2 hoch
     // Sparsamer Weg für Handy, Tablet, Fernseher: direkt auf den Bildschirm zeichnen statt über große HDR-Zwischenbilder (dort bremst der Speicher, nicht die Rechenleistung)
     E.handy = quality === 0 || quality === 1 && (E.spar || !root.matchMedia || root.matchMedia('(pointer: coarse)').matches || !root.matchMedia('(pointer: fine)').matches);   // auch Fernseher, „Schnell“ und Rechner, die vorher zu langsam waren if (E.handy) handyLook();
+    // Lampenlicht auf Straßen glänzt, brennt aber nicht mehr zu weißen Flecken aus
+    for (const k of ['standard', 'physical']) { const l = T.ShaderLib[k]; if (l && !l.fragmentShader.includes('glanzDeckel')) l.fragmentShader = l.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n float glanzDeckel = mix( 6.0, 0.22, smoothstep( 0.2, 0.5, material.specularRoughness ) ); reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / glanzDeckel;'); }
     const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance', alpha: true });
     r.setClearColor(0x000000, 1);   // deckend; nur „Leinwand-Löcher“ (Kino-Video dahinter) schreiben Alpha 0
     r.setPixelRatio(Math.min(root.devicePixelRatio || 1, [1, 1.5, 2][quality]));
@@ -43,7 +45,8 @@
   function handyLook() {
     const K = 'tonemapping_pars_fragment', c = T.ShaderChunk[K]; if (!c || c.includes('handyLook')) return;
     T.ShaderChunk[K] = c.replace(/vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/, `vec3 CustomToneMapping( vec3 color ) { // handyLook – die Belichtung trägt in Vierer-Schritten den Abendton mit
-      float ab = floor( toneMappingExposure * 0.25 ), ex = toneMappingExposure - ab * 4.0, rg = floor( ab / 11.0 ); ab = ( ab - rg * 11.0 ) * 0.1; rg *= 0.125; color *= ex / 0.6;
+      float ab = floor( toneMappingExposure * 0.25 ), ex = toneMappingExposure - ab * 4.0, rg = floor( ab / 11.0 ); ab = ( ab - rg * 11.0 ) * 0.1; rg *= 0.125; color *= ex / 0.6; color /= 1.0 + 0.8 * max( 0.0, max( color.r, max( color.g, color.b ) ) - 0.5 );   // helle Flächen in der Sonne behalten Zeichnung
+     
       const mat3 ein = mat3( 0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777 ); const mat3 aus = mat3( 1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602 );
       vec3 c = clamp( aus * RRTAndODTFit( ein * color ), 0.0, 1.0 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = max( vec3( 0.0 ), mix( vec3( l ), c, 1.10 - 0.34 * rg ) );
       return c * mix( vec3( 0.95, 0.99, 1.07 ), vec3( 1.05, 0.993, 0.97 ), smoothstep( 0.05, 0.6, l ) ) * mix( vec3( 1.0 ), vec3( 1.06, 0.95, 1.06 ), ab ) + vec3( 0.010, 0.0, 0.018 ) * ab * ( 1.0 - smoothstep( 0.0, 0.32, l ) ); }`);

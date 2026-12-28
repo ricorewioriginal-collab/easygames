@@ -26,7 +26,7 @@
     for (const q in s.anim || {}) { if (q === 'du') G.player.fig.play(s.anim[q]); else if (K.figs[q]) K.figs[q].anim = s.anim[q]; } if (s.an) s.an(K); if (RW.Tempo.sofort) { schnitt(0); RW.Tempo.sofort(); }
   }
   function schluss(skip) {
-    const K = k; if (!K) return; k = null; const p = G.player, o = K.o; el.hidden = true; const fd = $('fade'); fd.classList.add('on'); setTimeout(() => { for (const n of K.figs) n.fig.dispose(); G.area.group.remove(K.g); if (o.du && o.du.sitz != null) { p.pose = null; p.seated = false; } p.fig.root.visible = K.sicht; if (o.zurueck !== false && !o.bleib) { p.pos.set(K.von.x, 0, K.von.z); p.y = K.von.y; p.ry = K.von.ry; } p.fig.play('idle'); G.busy = false; document.documentElement.classList.remove('kino', 'kino-an'); E.resize(); G.cam.yaw = p.ry + pi; G.cam.cx = p.pos.x; G.cam.cz = p.pos.z; fd.classList.remove('on'); if (o.ende) o.ende(!!skip, K); }, 340);
+    const K = k; if (!K) return; k = null; const p = G.player, o = K.o; el.hidden = true; const fd = $('fade'); fd.classList.add('on'); setTimeout(() => { for (const n of K.figs) n.fig.dispose(); if (RW.Leben.verstecke) RW.Leben.verstecke(null); for (const n of G.area.npcs) if (n.kSicht != null) { if (n.fig && n.fig.root) n.fig.root.visible = n.kSicht; n.kSicht = null; } G.area.group.remove(K.g); if (o.du && o.du.sitz != null) { p.pose = null; p.seated = false; } p.fig.root.visible = K.sicht; if (o.zurueck !== false && !o.bleib) { p.pos.set(K.von.x, 0, K.von.z); p.y = K.von.y; p.ry = K.von.ry; } p.fig.play('idle'); G.busy = false; document.documentElement.classList.remove('kino', 'kino-an'); E.resize(); G.cam.yaw = p.ry + pi; G.cam.cx = p.pos.x; G.cam.cz = p.pos.z; fd.classList.remove('on'); if (o.ende) o.ende(!!skip, K); }, 340);
   }
   function schnitt(dt) { const K = k, s = K.sh, u = Math.min(1, K.st / K.d), e = K.o.weich === false ? u : u * u * (3 - 2 * u), m = (a, b) => a.map((v, i) => v + (b[i] - v) * (s.wahl ? Math.min(1, K.st / 9) : e)), a = m(K.p, K.to), b = m(K.l, K.lo), w = s.ruhig ? 0 : .012, t = G.t; const c = E.camera; c.position.set(a[0] + Math.sin(t * 1.1) * w, a[1] + Math.sin(t * 1.7) * w, a[2] + Math.cos(t * .9) * w); c.lookAt(b[0], b[1], b[2]); const f = (s.fov || 46) * (innerWidth < innerHeight ? 1.18 : 1); if (Math.abs(c.fov - f) > .05) { c.fov = f; c.updateProjectionMatrix(); } void dt; }
   /** in updateCamera zuerst: true = die Regie führt */
@@ -34,8 +34,10 @@
   function tick(dt) {
     if (!k || !k.sh.p) return; const K = k; K.st += dt; const dp = G.player; for (const n of K.figs) { if (n.fig.curName !== n.anim && !n.pose) n.fig.play(n.anim); n.fig.root.visible = true; n.fig.root.position.copy(n.pos); n.fig.root.rotation.y = n.ry; n.fig.update(dt); if (n.pose) RW.Life.pose(n); } if (K.o.takt) K.o.takt(K, dt);
     // Passanten nicht durchs Bild laufen lassen
-    if (!K.o.abs) for (const n of G.area.npcs) { const d = Math.hypot(n.pos.x - K.o.x, n.pos.z - K.o.z); if (d < 4.2 && n.fig && n.fig.root) n.fig.root.visible = false; } void dp; if (K.st >= K.d) weiter();
+    for (const n of G.area.npcs) if (n.fig && n.fig.root && !frei(n.pos.x, n.pos.z)) { if (n.kSicht == null) n.kSicht = n.fig.root.visible; n.fig.root.visible = false; } else if (n.kSicht != null && n.fig) { n.fig.root.visible = n.kSicht; n.kSicht = null; } if (RW.Leben.verstecke) RW.Leben.verstecke(frei); void dp; if (K.st >= K.d) weiter();
   }
+  /** Raum der Szene: dort und dicht vor der Kamera laufen keine Passanten */
+  function frei(x, z) { if (!k || k.o.passanten) return true; const o = k.o, c = E.camera.position; return !(!o.abs && Math.hypot(x - o.x, z - o.z) < (o.raum || 6)) && Math.hypot(x - c.x, z - c.z) > 3.4; }
   /** Gespräch zu zweit */
   function zweier(o, zeilen, fertig) {
     const N = o.name, sz = o.sitz, a = .44, h = sz != null ? 1.12 : 1.52, dreh = sz != null ? 0 : pi / 2 - .22, bank = o.bau || (sz != null ? (g, B) => { const b = B.lot(g, { tile: 0 }), holz = B.mat('#9a6a42', { roughness: .8 }), st = B.mat('#2b2e36', { roughness: .45, metalness: .5 }); for (const z of [-.16, 0, .16]) b.box(holz, 2.1, .05, .13, 0, .43, z); for (const y of [.62, .8]) b.box(holz, 2.1, .12, .04, 0, y, -.27); for (const x of [-.85, .85]) { b.box(st, .06, .43, .42, x, .21, 0); b.box(st, .05, .5, .05, x, .65, -.27); } b.done(); } : null);
@@ -54,5 +56,5 @@
       { p: [p.pos.x - Math.sin(p.ry) * 3.2, 2.2, p.pos.z - Math.cos(p.ry) * 3.2], to: [p.pos.x - Math.sin(p.ry) * 9, 13, p.pos.z - Math.cos(p.ry) * 9], l: [p.pos.x + Math.sin(p.ry) * 8, 2, p.pos.z + Math.cos(p.ry) * 8], lo: [p.pos.x + Math.sin(p.ry) * 30, 6, p.pos.z + Math.cos(p.ry) * 30], t: 4.2, text: 'RicoReWi World', titel: 1, an: () => C.sfx(90) }], ende: () => { S.vorspann = 1; C.save(); if (fertig) fertig(); } });
   }
   function init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; void vp; void vl; dom(); }
-  RW.Kino = { init, spiel, zweier, vorspann, camera, tick, get an() { return !!k; }, _: { get k() { return k; }, weiter, schluss } };
+  RW.Kino = { frei, init, spiel, zweier, vorspann, camera, tick, get an() { return !!k; }, _: { get k() { return k; }, weiter, schluss } };
 })(typeof window !== 'undefined' ? window : globalThis);
