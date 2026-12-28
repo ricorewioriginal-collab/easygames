@@ -4,7 +4,6 @@ import { SFX, Audio_ } from './audio.js';
 import { initPair, JOIN, loadScript } from './pair.js';
 import { CHARS, validChar, charName, charGame, charGroups, charInfo, STATS } from './chars.js';
 import { createUI, ICON } from './menu.js';
-import { makePickView, makeThumbs } from './pickview.js';
 import { stick, hold } from './stick.js';
 import { makeCommentator } from './commentary.js';
 import { makeHost } from './host.js';
@@ -26,9 +25,9 @@ if (JOIN) {
   const fontsP = document.fonts ? Promise.all(['italic 800 40px "Titan Display"', '600 20px "Titan Cond"', '500 16px "Titan Text"'].map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
   try { await loadScript(THREE_URL); } catch (e) { $('errTxt').textContent = 'Die 3D-Bibliothek konnte nicht geladen werden (Internet?).'; $('err').hidden = false; throw e; }
   // Figuren: Lader + gemeinsame easygames-Figuren + Figuren-Liste aller Spiele (fehlt etwas, läuft das Spiel trotzdem)
-  await Promise.all(['../vendor/three-r128-gltfloader.js', '../figuren/figuren.js', '../easyclash/js/roster.js', '../anmacha-podcast-tycoon/src/people.js'].map(u => loadScript(u).catch(e => console.warn(e))));
+  await Promise.all(['../vendor/three-r128-gltfloader.js', '../easyclash/js/roster.js'].map(u => loadScript(u).catch(e => console.warn(e))));
   ui.boot.progress(38, 'Baue das Studio …'); await Promise.race([fontsP, new Promise(r => setTimeout(r, 4000))]); await frame();
-  const { Arena } = await import('./scene.js');
+  const { Arena } = await import('./scene.js'), { makePickView, makeThumbs } = await import('./pickview.js');
   let booting = true; const texDone = new Promise(res => { const M = window.THREE.DefaultLoadingManager; M.onProgress = (u, n, total) => { if (booting) ui.boot.progress(60 + 38 * n / total, `Lade Läufer und Logos (${n}/${total}) …`); }; M.onLoad = () => res(); setTimeout(res, 8000); });
   const arena = new Arena($('cv'), Array.from({ length: 16 }, (_, i) => `logos/${String(i + 1).padStart(2, '0')}.png`));
   addEventListener('resize', () => arena.resize());
@@ -164,7 +163,7 @@ if (JOIN) {
   const seg = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; SFX.click(); $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); fn(+b.dataset.v); });
   seg('sgPl', v => { S.n = v; fillNames(); push(); }); seg('sgView', v => setView(v ? 'back' : 'side')); seg('sgCourse', v => { S.tc = v; loadScene(v); });
   function loadScene(ci) { const c = typeof ci === 'number' ? COURSES[ci] : ci; if (curCourse !== c) { curCourse = c; arena.setCourse(c); } }
-  function look(i) { return arena.setLook(COLORS[i], LOGO[i], S.chars[i]); }
+  function look(i) { return arena.setLook(COLORS[i], LOGO[i], S.chars[i], S.names[i]); }
   // ------------------------------------------------------------ Figurenwahl im Konsolen-Stil
   // 3D-Drehteller (eigene Bühne), Steckbrief mit Stil-Profil, Karussell aller Figuren (nach Spiel, Reiter springen), Läufer-Umschalter.
   // Pfeile ←/→ = Figur (wird sofort übernommen), ↑/↓ oder LB/RB bzw. Q/E = Spiel, Enter/A = Fertig, Esc/B = Fertig.
