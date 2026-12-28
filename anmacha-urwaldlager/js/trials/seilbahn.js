@@ -88,6 +88,7 @@
       const cy = ctx.cy(ctx.z);
       ctx.trolley.position.set(0, cy - 0.05, ctx.z);
       ctx.hang.position.set(0, cy - 0.15, ctx.z);
+      const f = ctx.player; f.reach('r', v => v.set(-0.13, cy - 0.12, ctx.z)).reach('l', v => v.set(0.13, cy - 0.12, ctx.z));   // Hände am Griff der Rolle
       ctx.hang.rotation.set(-ctx.legs * 0.95 + Math.min(0.25, ctx.v * 0.02), 0, -ctx.x / 2.4, 'XZY');
     },
     update(dt, ctx) {
@@ -142,7 +143,7 @@
       const want = new T.Vector3(ctx.x * 0.5 + 0.9, p.y - (port ? 0.2 : 0.6), ctx.z - (port ? 5.2 : 4.2));
       ctx.cam.position.lerp(want, 1 - Math.exp(-6 * dt)); ctx.cam.lookAt(ctx.x * 0.3, p.y - 1.5, ctx.z + 5);
     },
-    finish(ctx) { const f = ctx.player.root; ctx.scene.attach(f); f.rotation.set(0, Math.PI, 0); f.scale.setScalar(1); f.position.set(0.6, ctx.D.y1 - ARM - 0.1, ctx.D.L / 2 + 2.2); ctx.player.release(); },
+    finish(ctx) { const f = ctx.player.root; ctx.scene.attach(f); f.rotation.set(0, Math.PI, 0); f.scale.setScalar(1); f.position.set(0.6, ctx.D.y1 - ARM - 0.1, ctx.D.L / 2 + 2.2); ctx.player.release(); ctx.player.reach('r', null).reach('l', null); },
     bot(dt, ctx, I) {
       if (ctx.wait > 0) return;
       const zB = ctx.D.L / 2, left = zB + 0.6 - ctx.z;

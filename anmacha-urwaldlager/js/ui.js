@@ -130,14 +130,14 @@
   UI.say = (who, text, opts = {}) => new Promise(res => {
     const cap = $('#cap');
     const name = opts.name || (UL.D.HOSTS.find(h => h.id === who) || {}).name || (who === 'doc' ? UL.D.DOC.name : who === 'ranger' ? UL.D.RANGER.name : who === 'off' ? 'Stimme aus dem Off' : who);
-    cap.innerHTML = `<div class="cap-in ${who}"><div class="cap-who">${PORTRAIT[who] || opts.icon || '💬'} ${esc(name)}</div><div class="cap-txt">${esc(text)}</div><div class="cap-go">${In.glyph('ok')}<span>${In.device === 'touch' ? 'Tippen' : 'Weiter'}</span></div></div>`;
-    cap.hidden = false;
+    cap.innerHTML = `<div class="cap-in ${who}"><div class="cap-who">${PORTRAIT[who] || opts.icon || '💬'} ${esc(name)}</div><div class="cap-txt">${esc(text)}</div><div class="cap-go">${In.device === 'touch' ? '' : In.glyph('ok')}<span>${In.device === 'touch' ? 'Tippen' : 'Weiter'}</span></div></div>`;
+    cap.hidden = false; const tk = opts.tag || who; UL.talk && UL.talk(tk, UL.bot ? 0.1 : 1.2 + text.length * 0.062);
     const spoken = opts.voice !== false && (who === 'lotte' || who === 'mats' || who === 'doc' || who === 'ranger') && Voice.say(text, who);
     const minT = 0.35, auto = opts.auto != null ? opts.auto : Math.min(9, 2.2 + text.length * 0.055) * (UL.bot ? 0.05 : 1);
     // mit Stimme: weiter erst, wenn der Satz zu Ende gesprochen ist (kurze Pause danach); Notbremse, falls das Gerät kein Ende meldet
     const maxT = spoken ? Math.min(30, Math.max(auto, 2.5 + text.length / 11)) : auto;
     let t = 0, done = false, endAt = -1;
-    const fin = () => { if (done) return; done = true; cap.hidden = true; cap.onclick = null; UI._cap = null; Voice.stop(); res(); };
+    const fin = () => { if (done) return; done = true; cap.hidden = true; cap.onclick = null; UI._cap = null; Voice.stop(); UL.hush && UL.hush(tk); res(); };
     cap.onclick = () => { if (t > minT) fin(); };
     UI._cap = { tick(dt) { t += dt; if (t > minT && (In.pressed('ok') || In.pressed('back'))) { In.eat('ok'); fin(); }
       if (!auto) return;
@@ -145,7 +145,7 @@
       else if (t > auto) fin(); }, fin };
   });
   UI.sayAll = async (lines, vars = {}) => { for (const [who, txt] of lines) await UI.say(who, UI.fmt(txt, vars)); };
-  UI.fmt = (s, v) => String(s).replace(/\{(\w)\}/g, (m, k) => v[k] != null ? v[k] : m);
+  UI.fmt = (s, v) => String(s).replace(/\{(\w)\}/g, (m, k) => v[k] != null ? v[k] : m).replace(/(^|\D)1 (Stern|Mahlzeit)en?(?=\W|$)/g, '$11 $2').replace(/(^|\D)0 Sterne/g, '$1Null Sterne');
   UI.mod = async (key, vars = {}, all = false) => {
     const L = UL.D.MOD[key]; if (!L) return;
     if (all) return UI.sayAll(L, vars);
@@ -168,7 +168,7 @@
     if (!cmd.list.length) { el.hidden = true; return; }
     el.hidden = false;
     el.innerHTML = `<div class="cmd-h">KOMMANDO <span>${In.device === 'pad' ? In.glyph('up') + In.glyph('down') : In.device === 'kb' ? '<kbd class="g g-kb">1–' + Math.min(9, cmd.list.length) + '</kbd>' : ''}</span></div>` +
-      cmd.list.map((c, i) => `<button class="cmd-i ${i === cmd.sel ? 'sel' : ''} ${c.hot ? 'hot' : ''}" data-i="${i}"><i>${c.icon || '▸'}</i><span>${esc(c.label)}</span>${i === cmd.sel ? `<em>${In.glyph('ok')}</em>` : ''}</button>`).join('');
+      cmd.list.map((c, i) => `<button class="cmd-i ${i === cmd.sel ? 'sel' : ''} ${c.hot ? 'hot' : ''}" data-i="${i}"><i>${c.icon || '▸'}</i><span>${esc(c.label)}</span>${i === cmd.sel ? `<em>${In.device === 'touch' ? '' : In.glyph('ok')}</em>` : ''}</button>`).join('');
     el.querySelectorAll('.cmd-i').forEach(b => {
       b.onclick = (e) => { cmd.sel = +b.dataset.i; drawCmd(); cmd.fire = true; };
     });
@@ -208,11 +208,13 @@
   // ---------- HUD ----------
   UI.hud = (html) => { const el = $('#hud'); el.innerHTML = html; el.hidden = !html; const c = $('#cmd'); if (c) c.style.top = html && document.documentElement.classList.contains('dev-touch') ? Math.round(el.getBoundingClientRect().bottom + 8) + 'px' : ''; };
   UI.toast = (text, icon = '✨', ms = 2600) => {
-    const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i>${icon}</i>${esc(text)}`;
+    const box = $('#toasts'); for (const o of [...box.children]) if (o.dataset.k === text) o.remove();
+    while (box.children.length > 2) box.firstChild.remove();   // höchstens drei Meldungen, nie doppelt
+    const t = document.createElement('div'); t.className = 'toast'; t.dataset.k = text; t.innerHTML = `<i>${icon}</i>${esc(text)}`;
     $('#toasts').appendChild(t); setTimeout(() => t.classList.add('out'), ms); setTimeout(() => t.remove(), ms + 400);
   };
-  UI.banner = (big, small, ms = 2200) => new Promise(res => {
-    const b = $('#banner'); b.innerHTML = `<div class="bn-in"><div class="bn-big">${esc(big)}</div>${small ? `<div class="bn-small">${esc(small)}</div>` : ''}</div>`; b.hidden = false;
+  UI.banner = (big, small, ms = 2200, low = false) => new Promise(res => {
+    const b = $('#banner'); b.classList.toggle('low', low); b.innerHTML = `<div class="bn-in"><div class="bn-big">${esc(big)}</div>${small ? `<div class="bn-small">${esc(small)}</div>` : ''}</div>`; b.hidden = false;
     b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
     UL.after(ms / 1000 * (UL.bot ? 0.1 : 1), () => { b.hidden = true; res(); });
   });

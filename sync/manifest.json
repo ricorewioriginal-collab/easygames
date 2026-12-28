@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "fda6bd0f2187",
- "generated": "2026-12-28T04:19:28+01:00",
- "commit": "3311f08842457b3a1ba9e5e66ed3e57221ad3216",
+ "version": "b2aca2d746a0",
+ "generated": "2026-12-28T04:29:21+01:00",
+ "commit": "5d39f60e19730c7f856702acaa89a709c7854ebe",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -7713,53 +7713,68 @@
   },
   {
    "p": "anmacha-urwaldlager/card.jpg",
-   "s": 59077,
-   "h": "432b3fc300761c54beef4010498f168ed8b5925add0fcd9198f68613ed91a110"
+   "s": 84694,
+   "h": "65ddb15d0b8495fcd71686a5446c8db76a2722ccc65f4f4f93c6b63b063f1ea0"
   },
   {
    "p": "anmacha-urwaldlager/index.html",
-   "s": 8354,
-   "h": "151032cf17d2223a33110b66a9a939b2b0a71fd8bc94ae6964bb1aec68c92851"
+   "s": 8538,
+   "h": "93fca26b707309a00c28e2c1dd55dbd819ca428a361b3442bb7e4c9d37952914"
   },
   {
    "p": "anmacha-urwaldlager/js/assets.js",
-   "s": 31528,
-   "h": "06b330796f51cb754dbbfd8e1ac9dde550dcd56e2a736e348f3f986cf2505a67"
+   "s": 39445,
+   "h": "24fb4ce1fb5ab2c4245354354ef6a1f4972967ac10ef7a775387795ca60e26b0"
   },
   {
    "p": "anmacha-urwaldlager/js/audio.js",
-   "s": 14016,
-   "h": "e540b71abf426ae5322db7ec160a332d3f4fae5bbd34fc48296cb2ab9a77d80c"
+   "s": 14389,
+   "h": "7d710009e39573aa9b4f24b18c0e4a8f1d1c9268acbe9d616432fcd7c754519e"
   },
   {
    "p": "anmacha-urwaldlager/js/camp.js",
-   "s": 66243,
-   "h": "7cb54cdaf4100b9eea573677b089b7d95f2a4ee2e68744adebe3ea36ba9d2033"
+   "s": 73830,
+   "h": "cebd9ba37f6efcabe59085ac275a16488b3553279f8110bae064d06b050d422b"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/cine.js",
+   "s": 16714,
+   "h": "a828e7979c6e5ba531e9647ad0063f99a9733e6fcb542a632d52973b650f16af"
   },
   {
    "p": "anmacha-urwaldlager/js/core.js",
-   "s": 3579,
-   "h": "fdc29b03107858d56e909a11555afe7e47b9f0c48c7df98152afff65cc3db30a"
+   "s": 3609,
+   "h": "2b989f8574aefd38921dcb53ad9fa1f10561653970efd8ad901d22e39c310157"
   },
   {
    "p": "anmacha-urwaldlager/js/data.js",
-   "s": 42355,
-   "h": "a949a49065e04395a654276b0094d5b4986c3eee4c1c6902c1a30e3c06956af0"
+   "s": 47707,
+   "h": "c31c8582aa6928edeeff75b593a0abee7b0d2f47030c7bdbfa5a89592aeb8451"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/flora.js",
+   "s": 16850,
+   "h": "1607b2029eff1d6afe40f01e9f073b7ca7d1c0bb999d70a60c6e103d30789644"
   },
   {
    "p": "anmacha-urwaldlager/js/input.js",
-   "s": 14624,
-   "h": "4f7d5c0e6bb6f2ada854a16d731b2b647ea2f74f3a37bb63f1053e8f77b7dd6d"
+   "s": 14703,
+   "h": "275218035c849c1651763230e7993c8b16bc12345a93210487f9b130da679ab2"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/live.js",
+   "s": 6424,
+   "h": "3beaa3a86eddcce0053cdb221b8375f54d2d864430ab713cb762254b09ab4664"
   },
   {
    "p": "anmacha-urwaldlager/js/main.js",
-   "s": 3261,
-   "h": "76bf24c3dd2bdcc26300b4482b5114f41e44575436be195548f6db6fc0f236d0"
+   "s": 3347,
+   "h": "a14dd16f6f0359ce59e606521cdb98ed8fc8ef223e4f05c48efe70a2758ab9be"
   },
   {
    "p": "anmacha-urwaldlager/js/menus.js",
-   "s": 23907,
-   "h": "74b24bb6db25fb3fab620f59ca0193a1ce20bf3ae6c57fa1e1e9234bd235e23d"
+   "s": 24547,
+   "h": "698f5367fbceb3851dd6c3578075a7a15507c9e8f603fb5924c20de75b372361"
   },
   {
    "p": "anmacha-urwaldlager/js/phone.js",
@@ -7773,18 +7788,18 @@
   },
   {
    "p": "anmacha-urwaldlager/js/render.js",
-   "s": 30209,
-   "h": "9970bee827aa81515fbae74367328e13b971b459ab9cd82745a29296c3ba0002"
+   "s": 35858,
+   "h": "f2cdaf25534517b876184fce5de60968717b75fe58228f41ade59543cf50bc36"
   },
   {
    "p": "anmacha-urwaldlager/js/show.js",
-   "s": 38436,
-   "h": "c3a32ab08a56ec97087e524b487587b5cde2b9f7f315aa439b2bd765e7a9b951"
+   "s": 43888,
+   "h": "dc3b7a68d454bd6497c260ddf81eb3d6d34df19f5418c6844a3a9f848630f53c"
   },
   {
    "p": "anmacha-urwaldlager/js/stage.js",
-   "s": 10084,
-   "h": "0c7832fa0aa2f17a3aeaee0a3ba3490006c5218b0217e3b6b07aa391333f88ff"
+   "s": 11314,
+   "h": "bdefd3a121d4cdbdc084dc0a23cc40230654543c6446bf06087d72541053bc71"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/bach.js",
@@ -7793,63 +7808,63 @@
   },
   {
    "p": "anmacha-urwaldlager/js/trials/blind.js",
-   "s": 12926,
-   "h": "8e6b9361d783ecab53b717244842e067307b31f74e63a32d9400e9265e82e243"
+   "s": 13212,
+   "h": "6656ded67d034deaf79efc8b7a6a15127300b6a11b5181005754af872c2ae693"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/box.js",
-   "s": 11476,
-   "h": "3c82def1f7fda219197c470e00a0926d2fdf75094942dff67ab25b3fc33eb343"
+   "s": 11936,
+   "h": "1274952e902e7200cb7ab2a39a13f923d12e27fec95c3d11220a700b112ab24c"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/dinner.js",
-   "s": 16521,
-   "h": "190c48d61fe14ce6db70b61d5d7546292de696a0cbd80f3ea24aa2c9b6c68d04"
+   "s": 16697,
+   "h": "7f2bc91aef25068737fc63c302ed0b827a06bfd23a336595e753b9d4877d635f"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/dusche.js",
-   "s": 9502,
-   "h": "571ca99682191265b03844330fd7019b48c2e6effa5d2648f70f0bb18699a968"
+   "s": 11017,
+   "h": "2f7cff2dcb8e82c9278791feed3a5e8a0e2f4c03c3d48e534c8a42743b6589e8"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/floss.js",
-   "s": 11227,
-   "h": "74fb029d3b0721e0d72b24ed42e4cc6521fb1c95ef6ff378bf0d50165e5ab93c"
+   "s": 12658,
+   "h": "64f08a4fc2f759f70e78a4e26b7a790c4dc5797b9ce7bc3221dde589b2d5f455"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/grab.js",
-   "s": 12820,
-   "h": "c6ad808de5662f406fc5a059bd6417b2893da42db25d1000500242beb21c3325"
+   "s": 12312,
+   "h": "c7a7361719fd4e6c13cf90f250fd952251a66748586632a4cabc85face60e3c2"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/hoehle.js",
-   "s": 13250,
-   "h": "fd72fb128c488c6245ed0b9fc30d0c800d9c670385d52ca1c4d9e02de1378d93"
+   "s": 13220,
+   "h": "b530186c2e94a19b4f9fdcd30ae9e518790f66a7d36d7ae37cfcf1c77fd6aaeb"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/kisten.js",
-   "s": 19419,
-   "h": "654b16603d087a4b6cb3ede4084f5c140937218890ffc5d00ec65eac4e1bb0d3"
+   "s": 21165,
+   "h": "228d6c8e661accefd4881b45ed01a3da9dfc8c5fa0cd111274f784622e5d76dd"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/kit.js",
-   "s": 27614,
-   "h": "3052bdbdf76930907ec3bf65577521fca897793f7ffaac42606805948a973469"
+   "s": 40986,
+   "h": "9779a4f7ab221d9d3595f00485878640f6da18f84f6f1d44fb04f7dc7bbfaa40"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/klettern.js",
-   "s": 10215,
-   "h": "5b8ba07d1392042123d129a0f8f4a223368423faa74acc98ae42c2bbefbeb328"
+   "s": 13785,
+   "h": "9310b8724db162e76421eb471b162f3e7bebc2df0352334dc4afe8739ebe43a9"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/marsch.js",
-   "s": 9555,
-   "h": "6d538104478b92d95aa0234aa50157a10a37a0a1db80a512d460801fba45e375"
+   "s": 9915,
+   "h": "91d4f4eefa12cd918150674ea8ac38d8c64400a7baa0aad27cd6bd7a581e55fb"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/parcours.js",
-   "s": 13126,
-   "h": "f1e6a7dec43599057c223a17969d734451414819427352d2553607d0f4fcb227"
+   "s": 13532,
+   "h": "60766f99665f23d77d1fdb221422fac1cda2f77931c3c163e7e2bfb0b5fc2d19"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/quiz.js",
@@ -7858,33 +7873,38 @@
   },
   {
    "p": "anmacha-urwaldlager/js/trials/schlangen.js",
-   "s": 11066,
-   "h": "22b93ce038ed631b916418ce179998dec13b25f6dda0b109c9a7233407ab1a6e"
+   "s": 11604,
+   "h": "20a8cbd65be2aae59ec7f0454750bdf1fe49753c3849d47ac85ffd64737074b0"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/seilbahn.js",
-   "s": 11013,
-   "h": "43e986983fcb1b9926f1ca37f92a19bd668d037ef9a23ad41221039ed29e7c83"
+   "s": 11216,
+   "h": "a2bcd79aca70f603e25648815bf53e579fb1445051062c9b1f533f8723936a67"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/steg.js",
-   "s": 9353,
-   "h": "44c8219ae9edf48e0a305b33dc6fd287e0b1cbe010b5faa93af4e9f7ced48faa"
+   "s": 11088,
+   "h": "9ff513cdea32bdee7eb53b02020e92ffeefea5c774e8ebf447ebabd41ee80dcf"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/tauchen.js",
-   "s": 9043,
-   "h": "0e683942e6cae32a6e1b5c4a74d4a5c52a16dc9442e2533082004d13c91797e7"
+   "s": 9697,
+   "h": "461f8b776d5daa2a4b7931539c2e9c21d2f6a21ac4a83ef56a0fb346856c5ca8"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/tunnel.js",
-   "s": 13835,
-   "h": "87981b40b02be3e05b7d43a2c904ed8f5ad39282102537f1d835bcee515bc608"
+   "s": 14150,
+   "h": "7d5e01be862aa52dd10eb6beb3ee8a91da303d42c136b85a5bf51e7dbb5d2368"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/trials/zyklon.js",
+   "s": 12982,
+   "h": "ebf08298389526adec30705ee940e5c68088218493d13a9138f989238da665b6"
   },
   {
    "p": "anmacha-urwaldlager/js/ui.js",
-   "s": 15011,
-   "h": "dcf165d998514e8a32af94b0ecaa0284c1110d92ec180b9a2e1826b0f7c2feae"
+   "s": 15562,
+   "h": "a5fe94317ea08d338e8a7fe76bf386aa19c4b65d6f8dd5f0eed18bb36841bbb4"
   },
   {
    "p": "anmacha-urwaldlager/js/watch.js",
@@ -8088,8 +8108,8 @@
   },
   {
    "p": "anmacha-urwaldlager/style.css",
-   "s": 28505,
-   "h": "f9614ce06c7d6e441997cd32e2ab620557b4d32bfcb8601e79d15ccfea3c6e4e"
+   "s": 36429,
+   "h": "dee25a1542332dbaaa4d925cdb5d2d5b919edf1e36f4fe9cf88e2b8903aa4b8a"
   },
   {
    "p": "anmacha-urwaldlager/sw.js",
@@ -8135,6 +8155,11 @@
    "p": "anmacha-urwaldlager/textures/wood.jpg",
    "s": 30902,
    "h": "a7d31f39db23cc3689c0bd07e6ac071558fa3b214dbe17099979aeb0c1d9b994"
+  },
+  {
+   "p": "anmacha-urwaldlager/tiktok.js",
+   "s": 5745,
+   "h": "bfa7fbde0aeb7803a066c049d9b1ddc3d184474bc1f83b2c9d9bcf23635d9f92"
   },
   {
    "p": "anmacha-urwaldlager/vendor/GLTFLoader.js",
@@ -12473,8 +12498,8 @@
   },
   {
    "p": "games.js",
-   "s": 53132,
-   "h": "bfa27bef7471aa9d9b580681324d0349bec26ead508de433dcf63e23697ac470"
+   "s": 53180,
+   "h": "28ad234a41925c1da9c3b67c515df27c17e1e02875dc1e1f19ae4a91dd40bb02"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12673,8 +12698,8 @@
   },
   {
    "p": "guides/anmacha-urwaldlager.json",
-   "s": 22168,
-   "h": "c5b08f37bdbf6719f84c854319afbf4cc5e2418c08052c5027007f282f0a41ac"
+   "s": 25567,
+   "h": "60f94f6102c2b5b326249cf5303e048c54d6251be8f7a9fc8dee65088c4b136d"
   },
   {
    "p": "guides/beat-studio.json",
@@ -24333,8 +24358,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242956,
-   "h": "bf58e96d0f86e85272d73e5468fdd3cce8407ba1fea2badf55cc3d55c0126cc4"
+   "s": 243004,
+   "h": "4180152e541bb4774af0d392b66687295b21c9ac92e10de674282368364fdf15"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -25268,8 +25293,8 @@
   },
   {
    "p": "thumbs/anmacha-urwaldlager.webp",
-   "s": 31610,
-   "h": "352e3dd603461b1f48ff5371d2a0ffc2d85c38bc78c26a279f86780fec780ff5"
+   "s": 47808,
+   "h": "22d516e39f13fceacb9b0667905ebb181b5f24df81d0cd90f6697b5419ae3156"
   },
   {
    "p": "thumbs/beat-studio.webp",
@@ -25459,7 +25484,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 1965,
-   "h": "805fdbde087323e784a3a1036acc3408d3f44471d83a6db696dca419aa1f1425"
+   "h": "64ff02cfbaff838790c90f594ff1e429ea5506b201e46f08ce1a6c262028f0bc"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

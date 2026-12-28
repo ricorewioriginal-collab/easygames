@@ -5,7 +5,7 @@
   const N = 4, SP = 1.5;   // Rohr-Raster N×N, Abstand
 
   UL.Trials.reg('dusche', {
-    orbit: true, relMove: true,
+    orbit: true, relMove: true, walkIn: true,
     env: (theme) => theme === 'studio' ? {} : { tod: 'day', radius: 14, clear: [{ x: 0, z: 0, r: 6 }], seed: 66 },
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio', half = (N - 1) * SP / 2;
@@ -40,7 +40,7 @@
       const p = ctx.rng.pick(free);
       let kind = 'slime';
       const r = ctx.rng.next();
-      if (ctx.starsLeft > 0 && r < 0.42) kind = 'star'; else if (r < 0.62) kind = 'fish'; else if (r < 0.8) kind = 'bugs';
+      if (ctx.starsLeft > 0 && r < 0.27) kind = 'star'; else if (r < 0.52) kind = 'fish'; else if (r < 0.76) kind = 'bugs';
       if (kind === 'star') ctx.starsLeft--;
       p.warn = kind === 'star' ? 0.9 : 0.75 / Math.max(0.8, ctx.k * 0.9); p.kind = kind;
       p.mouth.material.emissive = R.lin(kind === 'star' ? 0xffc000 : kind === 'slime' ? 0x40ff40 : kind === 'fish' ? 0x80a0ff : 0xff6030);
@@ -57,6 +57,7 @@
       UL.Audio.sfx(p.kind === 'star' ? 'pick' : 'slime');
     },
     // Pfützen auf dem Boden, die langsam verblassen
+    chaos(ctx, kind) { const k = { schleim: 'slime', kakerlaken: 'bugs' }[kind]; if (!k) return false; for (const p of ctx.rng.shuffle(ctx.pipes.filter(p => !p.warn)).slice(0, 6)) { p.warn = 0.9; p.kind = k; p.mouth.material.emissive = R.lin(0xff3010); } return true; },
     splat(ctx, x, z, col) {
       ctx.splats = ctx.splats || [];
       const m = new T.Mesh(new T.CircleGeometry(UL.rand(0.3, 0.55), 12), new T.MeshLambertMaterial({ color: R.lin(col), transparent: true, opacity: 0.85, depthWrite: false }));
@@ -69,6 +70,10 @@
       // Taktung steigt mit der Zeit
       const prog = 1 - ctx.time / ctx.timeMax;
       ctx.spawnT -= dt; if (ctx.spawnT <= 0) { ctx.spawnT = UL.lerp(1.15, 0.5, prog) / ctx.k; this.spawn(ctx); if (prog > 0.5 && Math.random() < 0.4) this.spawn(ctx); }
+      // Großer Guss: alle Rohre auf einmal, nur drei Plätze bleiben trocken (grün)
+      const w = prog > 0.72 ? 2 : prog > 0.38 ? 1 : 0;
+      if (w > (ctx.gush || 0)) { ctx.gush = w; UL.Audio.sfx('siren'); UL.UI.banner('GROSSER GUSS!', 'Unter ein grünes Rohr!', 1300); const safe = ctx.rng.shuffle(ctx.pipes).slice(0, 3); for (const p of ctx.pipes) { if (safe.includes(p)) { p.warn = 0; p.safe = 2.6; p.mouth.material.emissive = R.lin(0x20ff60); continue; } p.warn = 2.1; p.kind = ctx.rng.pick(['slime', 'fish', 'bugs']); p.mouth.material.emissive = R.lin(0xff3010); } ctx.spawnT = 3.4; }
+      for (const p of ctx.pipes) if (p.safe > 0) { p.safe -= dt; if (!p.ring) { p.ring = new T.Mesh(new T.RingGeometry(0.42, 0.56, 28), new T.MeshBasicMaterial({ color: 0x40ff70 })); p.ring.rotation.x = -Math.PI / 2; p.ring.position.set(p.x, 0.36, p.z); ctx.scene.add(p.ring); } p.ring.visible = p.safe > 0; if (p.safe <= 0) p.mouth.material.emissive = R.lin(0x000000); }
       for (const p of ctx.pipes) { if (p.warn > 0) { p.warn -= dt; p.pipe.position.y = 4.25 + Math.sin(ctx.t * 50) * 0.02; if (p.warn <= 0) { p.warn = 0; p.pipe.position.y = 4.25; this.drop(ctx, p); } } }
       // Spielfigur
       ctx.duck = I.altD ? Math.min(1, ctx.duck + dt * 6) : Math.max(0, ctx.duck - dt * 6);
@@ -101,6 +106,7 @@
     },
     finish(ctx) { if (ctx.goo) ctx.goo.remove(); ctx.player.root.scale.y = 1; },
     bot(dt, ctx, I) {
+      const sf = ctx.pipes.filter(p => p.safe > 0).sort((a, b) => Math.hypot(a.x - ctx.px, a.z - ctx.pz) - Math.hypot(b.x - ctx.px, b.z - ctx.pz))[0]; if (sf) { I.mx = UL.clamp((sf.x - ctx.px) * 3, -1, 1); I.my = UL.clamp((sf.z - ctx.pz) * 3, -1, 1); return; }
       // zum Rohr, aus dem bald ein Stern kommt; Schleim-Rohre meiden
       let target = null;
       for (const it of ctx.items) if (it.kind === 'star') target = it;

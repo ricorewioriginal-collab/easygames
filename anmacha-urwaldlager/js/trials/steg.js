@@ -2,19 +2,20 @@
 (function () {
   'use strict';
   const UL = window.UL, T = THREE, R = UL.R, A = UL.A;
-  const LEN = 34, H = 6;   // Länge und Höhe des Stegs
+  const LEN = 54, H = 6;   // Länge und Höhe des Stegs
 
   UL.Trials.reg('steg', {
+    goal: true,
     orbit: true,
-    env: (theme) => theme === 'studio' ? { radius: 20 } : { tod: 'day', radius: 22, ring: true, clear: [{ x: 0, z: 0, r: 4 }], seed: 55, y: -3, density: 0.6 },
+    env: (theme) => theme === 'studio' ? { radius: 30 } : { tod: 'day', radius: 32, ring: true, clear: [{ x: 0, z: 0, r: 4 }], seed: 55, y: -3, density: 0.6 },
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       const z0 = -LEN / 2;
       // Schlucht: Klippen an beiden Enden, unten Fluss (Dschungel) bzw. Schaumstoff-Becken (Studio)
       if (!studio) {
         const rock = R.mat(0x6a5a48);
-        for (const s of [-1, 1]) { const c = new T.Mesh(new T.BoxGeometry(40, H + 4, 10), rock); c.position.set(0, (H - 4) / 2, s * (LEN / 2 + 5)); c.receiveShadow = true; sc.add(c); const top = new T.Mesh(new T.BoxGeometry(40, 0.2, 10), R.mat(0x4f9a3a)); top.position.set(0, H + 0.02, s * (LEN / 2 + 5)); sc.add(top); }
-        for (const s of [-1, 1]) { const w = new T.Mesh(new T.BoxGeometry(8, H + 4, LEN + 20), rock); w.position.set(s * 14, (H - 4) / 2, 0); sc.add(w); const top = new T.Mesh(new T.BoxGeometry(8, 0.2, LEN + 20), R.mat(0x4f9a3a)); top.position.set(s * 14, H + 0.02, 0); sc.add(top); }
+        for (const s of [-1, 1]) { const c = new T.Mesh(new T.BoxGeometry(40, H + 4, 10), rock); c.position.set(0, (H - 4) / 2, s * (LEN / 2 + 5)); c.receiveShadow = true; sc.add(c); const top = new T.Mesh(new T.BoxGeometry(40, 0.2, 10), R.mat(0x4a6430)); top.position.set(0, H + 0.02, s * (LEN / 2 + 5)); sc.add(top); }
+        for (const s of [-1, 1]) { const w = new T.Mesh(new T.BoxGeometry(8, H + 4, LEN + 20), rock); w.position.set(s * 14, (H - 4) / 2, 0); sc.add(w); const top = new T.Mesh(new T.BoxGeometry(8, 0.2, LEN + 20), R.mat(0x4a6430)); top.position.set(s * 14, H + 0.02, 0); sc.add(top); }
         const river = R.water(30, LEN + 10, 0x2a8a9a, 0.95); river.position.y = -2.5; ctx.stage.add(river);
         sc.add(A.instanced('palm2', [{ x: -8, z: -LEN / 2 - 3, y: H }, { x: 9, z: -LEN / 2 - 6, y: H }, { x: -9, z: LEN / 2 + 4, y: H }, { x: 7, z: LEN / 2 + 3, y: H }, { x: -12, z: -6, y: H }, { x: 12, z: 4, y: H }, { x: 13, z: -10, y: H }, { x: -13, z: 9, y: H }], 9, { shadow: true }));
       } else {
@@ -44,6 +45,8 @@
         const s = R.star(0.4); s.position.set(side * 1.05, H + 1.2, z); s.userData.side = side; sc.add(s); ctx.starObjs.push(s);
         const line = new T.Mesh(new T.CylinderGeometry(0.01, 0.01, 1.2, 4), rope); line.position.set(side * 1.05, H + 1.8, z); sc.add(line);
       }
+      // Pendelstämme in der zweiten Hälfte: warten, bis der Weg frei ist
+      ctx.logs = []; for (const f of [0.12, 0.27, 0.41]) { const z = LEN * f, g = new T.Group(); g.position.set(0, H + 7.5, z); const lg = R.log(1.5, 0.34); lg.rotation.y = Math.PI / 2; lg.position.y = -6.9; g.add(lg); for (const s of [-0.5, 0.5]) { const r = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 6.6, 5), R.mat(0xd9c08a)); r.position.set(0, -3.3, s); g.add(r); } sc.add(g); ctx.logs.push({ g, z, ph: ctx.rng.range(0, 6), cd: 0 }); const b = new T.Mesh(new T.BoxGeometry(5, 0.2, 0.2), R.mat(0x5a3a1e)); b.position.set(0, H + 7.5, z); sc.add(b); for (const s of [-2.4, 2.4]) { const p = new T.Mesh(new T.CylinderGeometry(0.1, 0.13, 8, 7), R.mat(0x5a3a1e)); p.position.set(s, H + 3.6, z); sc.add(p); } }
       ctx.z = z0 + 1; ctx.lean = 0; ctx.leanV = 0; ctx.wind = 0; ctx.windT = 2; ctx.jump = 0; ctx.fall = 0; ctx.check = ctx.z; ctx.reach = 0;
       ctx.player.root.position.set(0, H, ctx.z);
       ctx.hostPos.set(-2.2, H, z0 - 1.5); ctx.hostRy = 0.6;
@@ -76,6 +79,7 @@
       if (I.alt && ctx.jump <= 0) { ctx.jump = 0.7; fig.play('jump'); UL.Audio.sfx('jump'); }
       if (ctx.jump > 0) { ctx.jump -= dt; ctx.z += 1.2 * dt; }
       const jy = ctx.jump > 0 ? Math.sin((0.7 - ctx.jump) / 0.7 * Math.PI) * 0.6 : 0;
+      for (const l of ctx.logs) { const a = Math.sin(ctx.t * (1.25 + ctx.k * 0.25) + l.ph) * 0.62; l.g.rotation.z = a; l.cd -= dt; if (l.cd <= 0 && Math.abs(ctx.z - l.z) < 0.75 && Math.abs(Math.sin(a) * 6.9) < 0.75) { l.cd = 1.5; ctx.leanV += (Math.cos(ctx.t * (1.25 + ctx.k * 0.25) + l.ph) > 0 ? 1 : -1) * 1.5; R.shake = 0.9; UL.Audio.sfx('chop'); UL.Trials.shout('RUMMS!', 'red'); } }
       // Lücke ohne Sprung → Absturz
       if (ctx.jump <= 0) for (const gz of ctx.gaps) if (Math.abs(ctx.z - gz) < 0.18) { this.fall(ctx, 'Lücke übersehen!'); return; }
       if (Math.abs(ctx.lean) > 1) { this.fall(ctx, 'Abgestürzt!'); return; }
@@ -90,6 +94,8 @@
       for (const s of ctx.starObjs) if (s.visible) { s.rotation.y += dt * 1.6; s.position.y = H + 1.2 + Math.sin(ctx.t * 2 + s.position.z) * 0.08; }
       if (ctx.z >= LEN / 2 - 0.5) { ctx.end('ziel'); }
       // Figur
+      const gs = ctx.starObjs.find(s => s.visible && Math.abs(s.position.z - ctx.z) < 1.5), rh = Math.abs(ctx.lean) > 0.35;   // Hände: Stern greifen, sonst am Seil bzw. rudern
+      for (const [sd, s] of [['l', 1], ['r', -1]]) fig.reach(sd, ctx.reach > 0 && gs && gs.userData.side === s ? gs.position : rh ? v => v.set(s * 0.85 + ctx.lean * 0.25, H + 1.45 - s * ctx.lean * 0.5, ctx.z + 0.1) : null);
       fig.root.position.set(ctx.lean * 0.25, H + jy, ctx.z);
       fig.root.rotation.z = -ctx.lean * 0.5; fig.root.rotation.y = 0;
       if (ctx.jump <= 0 && !fig.one) fig.move(fwd * sp);
@@ -101,10 +107,10 @@
       Tcam(ctx, dt);
     },
     fall(ctx, txt) { ctx.fall = 1.4; ctx.bad(txt + ' Zurück zum letzten Halt.', 'scream'); ctx.player.play('faint', { hold: true }); UL.Audio.sfx('whoosh'); },
-    finish(ctx) { if (ctx.windArrow) ctx.windArrow.remove(); const f = ctx.player.root; f.rotation.z = 0; f.rotation.y = Math.PI; f.position.set(-0.8, H, -LEN / 2 - 1.2); ctx.player.release(); },
+    finish(ctx) { if (ctx.windArrow) ctx.windArrow.remove(); const f = ctx.player.root; f.rotation.z = 0; f.rotation.y = Math.PI; f.position.set(-0.8, H, -LEN / 2 - 1.2); ctx.player.release(); ctx.player.reach('r', null).reach('l', null); },
     bot(dt, ctx, I) {
       I.mx = UL.clamp(-ctx.lean * 2.2 - ctx.leanV * 1.2 - ctx.wind * 0.5, -1, 1);
-      if (Math.abs(ctx.lean) < 0.45) I.my = -1;
+      if (Math.abs(ctx.lean) < 0.45 && !ctx.logs.some(l => l.z - ctx.z > 0.3 && l.z - ctx.z < 1.5 && Math.abs(l.g.rotation.z) < 0.3)) I.my = -1;
       for (const gz of ctx.gaps) if (gz - ctx.z > 0.25 && gz - ctx.z < 0.75) I.alt = true;
       for (const s of ctx.starObjs) if (s.visible && Math.abs(s.position.z - ctx.z) < 0.5) I.ok = true;
     }

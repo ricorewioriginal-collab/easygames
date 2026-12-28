@@ -3,10 +3,10 @@
 (function () {
   'use strict';
   const UL = window.UL, T = THREE, R = UL.R;
-  const RAD = 6.2, SEG = 12;   // Grubenradius, Glieder je Schlange
+  const RAD = 6.2, SEG = 30;   // Grubenradius, Glieder je Schlange
 
   UL.Trials.reg('schlangen', {
-    orbit: true, relMove: true,
+    orbit: true, relMove: true, walkIn: false,
     env: (theme) => theme === 'studio' ? { radius: 15 } : { tod: 'day', radius: 16, clear: [{ x: 0, z: 0, r: 8 }], seed: 37 },
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
@@ -30,8 +30,8 @@
       }
       rng.shuffle(ctx.baskets).slice(0, ctx.max).forEach(b => b.star = true);
       // Schlangen: Glieder als Instanzen (eine Zeichnung für alle), Kopf mit Augen
-      const nS = Math.round((ctx.short ? 5 : 7) * ctx.k);
-      const segG = new T.SphereGeometry(0.13, 8, 6); segG.scale(1, 0.7, 1.4);
+      const nS = Math.round((ctx.short ? 7 : 11) * ctx.k);
+      const segG = new T.SphereGeometry(0.105, 9, 6); segG.scale(1, 0.8, 1.15);
       ctx.segIM = new T.InstancedMesh(segG, new T.MeshLambertMaterial({ color: 0xffffff }), nS * SEG); sc.add(ctx.segIM);
       const COLS = [0x3a6a2a, 0x8a6a2a, 0x2a4a3a, 0x6a4a2a, 0x4a7a3a], cl = new T.Color();
       ctx.snakes = [];
@@ -42,7 +42,7 @@
         const tongue = new T.Mesh(new T.BoxGeometry(0.02, 0.01, 0.16), new T.MeshBasicMaterial({ color: 0xd02030 })); tongue.position.set(0, -0.02, 0.24); head.add(tongue);
         sc.add(head);
         const sn = { head, tongue, x: Math.cos(a) * d, z: Math.sin(a) * d, dir: rng.range(0, 6.28), alert: 0, strike: 0, cool: 0, ph: rng.range(0, 6), trail: [] };
-        for (let k = 0; k < SEG; k++) { sn.trail.push({ x: sn.x, z: sn.z }); cl.set(k % 3 === 1 ? 0xb8a050 : col).convertSRGBToLinear(); ctx.segIM.setColorAt(i * SEG + k, cl); }
+        for (let k = 0; k < SEG; k++) { sn.trail.push({ x: sn.x, z: sn.z }); cl.set(k % 5 === 2 ? 0xc8a850 : k % 5 === 4 ? 0x1c1a10 : col).convertSRGBToLinear(); ctx.segIM.setColorAt(i * SEG + k, cl); }
         ctx.snakes.push(sn);
       }
       ctx.segIM.instanceColor.needsUpdate = true;
@@ -71,9 +71,12 @@
       // Körbe: davorstellen und Knopf drücken
       let near = null, nd = 1.25;
       for (const b of ctx.baskets) { if (b.done) continue; const d = Math.hypot(b.x - p.x, b.z - p.z); if (d < nd) { nd = d; near = b; } }
-      if (near && I.ok && ctx.stun <= 0) {
+      let rum = false;
+      if (near && ctx.stun <= 0 && !near.lidOff && I.ok) { near.lidOff = true; near.lid.position.set(0.3, 0.3, 0); near.lid.rotation.z = 1.2; UL.Audio.sfx('pick'); f.play('pickup'); }
+      if (near && near.lidOff && ctx.stun <= 0) { rum = true; ctx.noise = Math.max(ctx.noise, sneak ? 0.3 : 1.5); f.reach('r', v => v.set(near.x, 0.42, near.z)); } else f.reach('r', null);
+      if (rum && ctx.work(near, dt, { kind: 'hold', need: 0.85, icon: '🧺', label: 'Im Korb wühlen (leise!)' })) {
         near.done = true; f.play('pickup'); UL.Audio.sfx('pick');
-        near.lid.position.set(0.3, 0.3, 0); near.lid.rotation.z = 1.2;
+        f.reach('r', null);
         if (near.star) { const s = R.star(0.32); s.position.set(near.x, 1.0, near.z); ctx.scene.add(s); UL.after(0.7, () => ctx.scene.remove(s)); ctx.addStar(s.position.clone()); }
         else { ctx.bad('Eine Schlange im Korb!', 'scream'); ctx.stun = 0.8; f.play('hit'); for (const sn of ctx.snakes) if (Math.hypot(sn.x - p.x, sn.z - p.z) < 3.5) sn.alert = Math.max(sn.alert, 0.8); }
       }
@@ -93,11 +96,11 @@
         const r = Math.hypot(sn.x, sn.z); if (r > RAD - 0.5) { sn.dir = Math.atan2(-sn.x, -sn.z) + UL.rand(-0.5, 0.5); sn.x *= (RAD - 0.5) / r; sn.z *= (RAD - 0.5) / r; }
         // Körper folgt dem Kopf (Schlängellinie)
         const tr = sn.trail; tr[0].x = sn.x; tr[0].z = sn.z;
-        for (let k = 1; k < SEG; k++) { const a = tr[k - 1], b = tr[k], ddx = b.x - a.x, ddz = b.z - a.z, dd = Math.hypot(ddx, ddz) || 1; b.x = a.x + ddx / dd * 0.14; b.z = a.z + ddz / dd * 0.14; }
+        for (let k = 1; k < SEG; k++) { const a = tr[k - 1], b = tr[k], ddx = b.x - a.x, ddz = b.z - a.z, dd = Math.hypot(ddx, ddz) || 1; b.x = a.x + ddx / dd * 0.075; b.z = a.z + ddz / dd * 0.075; }
         const rise = UL.clamp((sn.alert - 0.35) * 1.4, 0, 0.55) + (sn.strike > 0 ? 0.1 : 0);
         for (let k = 0; k < SEG; k++) {
-          const t = tr[k], wig = Math.sin(ctx.t * 6 - k * 0.8 + sn.ph) * 0.06 * (1 - rise), up = k < 4 ? rise * (4 - k) / 4 : 0;
-          V.set(t.x + Math.cos(sn.dir) * wig, 0.08 + up, t.z - Math.sin(sn.dir) * wig); Q.setFromAxisAngle(UL.Y || (UL.Y = new T.Vector3(0, 1, 0)), sn.dir); S.setScalar(1 - k / SEG * 0.55);
+          const t = tr[k], wig = Math.sin(ctx.t * 6 - k * 0.42 + sn.ph) * 0.07 * (1 - rise), up = k < 9 ? rise * Math.pow((9 - k) / 9, 1.4) : 0;
+          V.set(t.x + Math.cos(sn.dir) * wig, 0.08 + up, t.z - Math.sin(sn.dir) * wig); Q.setFromAxisAngle(UL.Y || (UL.Y = new T.Vector3(0, 1, 0)), sn.dir); S.setScalar(k < 3 ? 0.8 + k * 0.08 : 1 - Math.pow(k / SEG, 2.2) * 0.8);
           M.compose(V, Q, S); ctx.segIM.setMatrixAt(i * SEG + k, M);
         }
         sn.head.position.set(sn.x + Math.sin(sn.dir) * 0.12, 0.12 + rise * 1.05, sn.z + Math.cos(sn.dir) * 0.12); sn.head.rotation.y = sn.dir;
@@ -108,7 +111,7 @@
       const wake = Math.max(...ctx.snakes.map(s => Math.hypot(s.x - p.x, s.z - p.z) < 3 ? s.alert : 0), 0);
       ctx.meters = [{ label: '🐍 Unruhe', v: wake, danger: wake > 0.6, color: wake > 0.6 ? '#e04030' : '#7ac05a' }];
       ctx.extraHud = `<span class="chip">${sneak ? '🤫 Schleichen' : '🚶 Gehen'}</span><span class="chip">🧺 ${ctx.baskets.filter(b => !b.done).length} Körbe zu</span>`;
-      ctx.overlay(near && ctx.stun <= 0 ? `<div class="lbl">🧺 Korb öffnen: ${UL.In.glyph('ok')}</div>` : ctx.t < 6 ? `<div class="lbl">🤫 ${UL.In.glyph('alt')} halten = schleichen, dann bleiben die Schlangen ruhig</div>` : '');
+      if (!rum) ctx.overlay(near && ctx.stun <= 0 ? `<div class="lbl">🧺 Korb öffnen: ${UL.In.glyph('ok')}</div>` : ctx.t < 6 ? `<div class="lbl">🤫 ${UL.In.glyph('alt')} halten = schleichen, dann bleiben die Schlangen ruhig</div>` : '');
       if (!ctx.baskets.some(b => !b.done && b.star)) ctx.end('alle');
       const port = UL.portrait();
       ctx.cam.position.lerp(new T.Vector3(p.x * 0.8, port ? 6.2 : 5.6, p.z + (port ? 5.4 : 5.2)), 1 - Math.exp(-4 * dt)); ctx.cam.lookAt(p.x, 0.5, p.z - 0.8);

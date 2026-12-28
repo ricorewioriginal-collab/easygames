@@ -95,11 +95,12 @@
 
   // Tag 1: Einzug
   Show.arrival = async () => {
-    const S = Show.S, st = await hostSet('day');
-    await UI.banner(D.SHOW.title, S.theme === 'studio' ? 'Die Promi-Show im Studio' : D.SHOW.sub, 2400);
+    const S = Show.S; if (UL.Cut) await UL.Cut.opening(S); if (Show.abort) return;
+    const st = await hostSet('day'), seen = UL.Cut && !UL.Cut.skipped && !UL.bot;
+    if (!seen) await UI.banner(D.SHOW.title, S.theme === 'studio' ? 'Die Promi-Show im Studio' : D.SHOW.sub, 2400);
     await st.mod(S.theme === 'studio' ? 'welcomeStudio' : 'welcome', { k: S.campers.length }, true);
     const cards = S.campers.map(c => `<div class="cast"><b>${esc(c.name)}</b><small>${esc(c.job || '')}${c.id === 'me' ? ' · <em>Du</em>' : ''}</small></div>`).join('');
-    await UI.choose('Die Camper', `<div class="castgrid">${cards}</div>`, [{ label: 'Ab ins Lager!', icon: '🌴', value: 1 }], { wide: true });
+    if (!seen) await UI.choose('Die Camper', `<div class="castgrid">${cards}</div>`, [{ label: 'Ab ins Lager!', icon: '🌴', value: 1 }], { wide: true });
     await Show.pickLux(st);
     const rv = byId(S.rival), bd = byId(S.buddy);
     if (rv) await st.line('lotte', `Ein Auge solltet ihr auf ${rv.name} haben – ${firstName(rv)} sagt, was sie denkt. Und zwar über jeden. Besonders über ${firstName(me())}.`.replace(' sie ', rv.form === 'm' ? ' er ' : ' sie '));
@@ -131,6 +132,8 @@
       { label: 'Zu Fuß durch den Dschungel', icon: '🥾', sub: 'Ein Marsch durchs Dickicht – mit allen anderen Campern.', value: 'walk' }], { cls: 'clear' });
     if (how === 'heli') { UL.Audio.sfx('whoosh'); await st.line('lotte', 'Der Helikopter hebt ab … und landet mitten im Dschungel. Den Rest müsst ihr laufen!'); }
     else await st.line('lotte', 'Rucksäcke auf, Wanderschuhe an – und ab ins Dickicht!');
+    if (UL.Cut) await UL.Cut.travel(how, team); if (Show.abort) return;
+    if (UL.Cut && S.theme !== 'studio' && !UL.bot) st = await hostSet('day');
     await st.line('mats', 'Aber nicht so schnell: Unterwegs wartet die erste Gruppenprüfung. Sammelt gemeinsam die Sterne – sie landen heute Abend auf euren Tellern.');
     const r = await UL.Trials.run('marsch', { theme: S.theme, diff: S.diff, name: me().name, look: me().look, form: me().form, seed: S.seed + 7, heli: how === 'heli', team, practice: true });
     if (Show.abort) return;
@@ -143,7 +146,8 @@
   // Morgen: Zuschauer wählen
   Show.morning = async () => {
     const S = Show.S, st = await hostSet('day');
-    await UI.banner(`Tag ${S.day}`, `${alive().length} Camper im Lager`, 1600);
+    if (!UL.bot) { st.cine.cut(new T.Vector3(-7, S.theme === 'studio' ? 7 : 11, 17), new T.Vector3(0, 3, -6)); st.cine.move(new T.Vector3(0, 2.2, 4.9), new T.Vector3(0, 1.5, -1.4), 3.2); UL.Audio.sfx('gong'); }   // Kamerakran in den Morgen
+    await UI.banner(`Tag ${S.day}`, `${alive().length} Camper im Lager`, UL.bot ? 1600 : 3000);
     await st.mod('morning', { d: S.day });
     { const K = UL.Weather && UL.Weather.get(); if (K && S.theme !== 'studio') { await st.line('mats', `${K.icon} Wetterbericht: ${K.say}`); if (K.rain) Show.log(`Wetter: ${K.name}.`, K.icon); } }
     // Was bisher geschah
@@ -152,7 +156,22 @@
     const rv = byId(S.rival);
     if (rv && !rv.out && (me().rel[rv.id] ?? 50) < 35 && Math.random() < 0.5) await st.line('mats', `Die Zuschauer fragen sich: Wann knallt es endlich zwischen ${firstName(me())} und ${firstName(rv)}?`);
     await morningClips(st);
+    if (S.day % 3 === 2 && !UL.bot) await chiefVote(st);
   };
+  // Teamchef: alle drei Tage bestimmen Camp oder Live-Zuschauer, wer das Sagen hat (Schutz vor der Prüfung, Extra-Aktion, verteilt den Klodienst)
+  async function chiefVote(st) {
+    const S = Show.S, list = alive(), m = me(); await st.line('lotte', 'Das Lager braucht einen neuen Teamchef. Der ist heute vor der Prüfung geschützt – und darf Befehle geben.');
+    const v = UL.Live ? await UL.Live.vote({ title: 'Wer wird Teamchef?', sec: 25, names: true, opts: UL.Live.people(list) }) : null; if (Show.abort) return;
+    const pts = c => v ? v.t[c.id] : list.reduce((a, o) => a + (o === c ? 0 : (o.rel[c.id] ?? 50)), 0) / Math.max(1, list.length - 1) + UL.rand(-9, 9), chief = v ? byId(v.win) : list.slice().sort((a, b) => pts(b) - pts(a))[0];
+    S.chief = { id: chief.id, day: S.day }; UL.Audio.sfx('fanfare'); await UI.banner('🎖️ ' + chief.name, 'Teamchef für heute', 1800); Show.log(`${chief.name} wird Teamchef.`, '🎖️');
+    const others = list.filter(c => c !== chief); if (!others.length) return;
+    if (chief === m) { Show.change(m, { sym: 2, ent: 2 }); const id = await UI.choose('🎖️ Du bist Teamchef', 'Wer putzt heute das Klo?', others.map(c => ({ label: c.name, value: c.id, sub: (c.rel.me ?? 50) < 40 ? 'Kann dich ohnehin nicht leiden.' : (c.rel.me ?? 50) > 65 ? 'Ein Freund. Das wird wehtun.' : c.job })).concat([{ label: 'Ich mach es selbst', icon: '🧽', sub: 'Vorbild sein: Sympathie im Camp und bei den Zuschauern.', value: 'me' }])); if (Show.abort) return;
+      if (id === 'me') { Show.change(m, { sym: 5 }); others.forEach(c => Show.rel(m, c, 4)); Show.log(`${m.name} putzt als Teamchef selbst das Klo.`, '🧽'); await st.line('mats', 'Der Chef putzt selbst! Das gibt Punkte.'); } else { const c = byId(id); Show.rel(m, c, -9); Show.change(m, { ent: 3 }); Show.log(`Teamchef ${firstName(m)} verdonnert ${firstName(c)} zum Klodienst.`, '🧽'); await st.line('lotte', `${firstName(c)} und die Klobürste. Wir sind sehr gespannt auf dieses Duell.`); } }
+    else { const v2 = UL.rng.chance(chief.rel.me < 45 ? 0.8 : 0.35); if (v2) { Show.rel(m, chief, -4); Show.change(m, { sym: 2, ent: 2 }); Show.log(`Teamchef ${firstName(chief)} schickt ${firstName(m)} zum Klodienst.`, '🧽'); await st.line('mats', `Und als Erstes teilt ${firstName(chief)} den Klodienst ein: ${firstName(m)}! Zufall? Wir glauben nicht.`); } }
+  }
+  Show.isChief = c => { const S = Show.S; return !!(S && S.chief && S.chief.day === S.day && S.chief.id === c.id); };
+  // Geheime Missionen aus dem Buschtelefon
+  Show.did = kind => { const S = Show.S, q = S && S.mission; if (!q || q.done || !q.kinds.includes(kind)) return; q.have++; UL.Audio.sfx('ok'); if (q.have >= q.need) { q.done = true; S.bonusFood = (S.bonusFood || 0) + 2; Show.change(me(), { sym: 3, ent: 5 }); Show.log(`Geheime Mission erfüllt: ${q.name}.`, '🕵️'); UL.Audio.sfx('fanfare'); UI.toast('Geheime Mission erfüllt! Zwei Extra-Portionen heute Abend.', '🕵️', 4200); } };
   // Was gestern im Buschtelefon gesagt wurde – Mit-Camper (oft über dich) und dein eigener Satz
   async function morningClips(st) {
     const S = Show.S, m = me(), npcs = alive().filter(c => c.id !== 'me');
@@ -178,7 +197,8 @@
   function pick() {
     const S = Show.S, list = alive();
     if (S.forceMe) { S.forceMe = false; return me(); }
-    const m = me(), others = list.filter(c => c.id !== 'me');
+    const m = me(), others = list.filter(c => c.id !== 'me' && !Show.isChief(c));
+    if (Show.isChief(m) && others.length) return UL.pick(others);   // Teamchef ist geschützt
     // Auffällige (Drama, Unterhaltung) und Unbeliebte werden öfter gewählt – der Spieler oft, aber nicht immer
     let pMe = 0.6 + (m.ent - 50) / 200 + (50 - m.sym) / 300 + (S.lastPick !== 'me' ? 0.22 : -0.12);
     pMe = UL.clamp(pMe, 0.4, 0.9);
@@ -190,15 +210,21 @@
   }
   function nextTrial() {
     const S = Show.S;
-    const ids = D.TRIALS.map(t => t.id).filter(id => id !== S.lastTrial);
+    const ids = D.TRIALS.map(t => t.id).filter(id => id !== S.lastTrial && id !== 'zyklon');   // der Zyklon bleibt dem Finale vorbehalten
     ids.sort((a, b) => (S.used[a] || 0) - (S.used[b] || 0) + UL.rand(-0.4, 0.4));
     return ids[0];
   }
   Show.trialPhase = async () => {
-    const S = Show.S, st = R.stage, c = pick(), id = nextTrial(), def = D.TRIAL[id];
+    const S = Show.S, st = R.stage; let id = nextTrial(), v = null, v2 = null; const cand = alive().filter(o => !Show.isChief(o));
+    // TikTok-Modus: der Chat wählt den Prüfling und die Prüfung
+    if (UL.Live && UL.Live.active()) {
+      if (S.day > 1) { if (st.line) await st.line('mats', 'Und jetzt seid ihr dran, live im Chat: Wer muss heute in die Prüfung?'); v = await UL.Live.vote({ title: 'Wer muss in die Prüfung?', sec: 35, names: true, opts: UL.Live.people(cand) }); if (Show.abort) return; }
+      const three = [id].concat(UL.rng.shuffle(D.TRIALS.map(t => t.id).filter(x => x !== id && x !== 'zyklon' && x !== S.lastTrial))).slice(0, 3); v2 = await UL.Live.vote({ title: 'Welche Prüfung soll es sein?', sec: 20, names: true, opts: three.map(x => ({ id: x, label: D.TRIAL[x].name, icon: D.TRIAL[x].icon, words: [D.TRIAL[x].name.replace(/^(Der|Die|Das) /, '')] })) }); if (Show.abort) return; if (v2) id = v2.win;
+    }
+    const c = v ? byId(v.win) : pick(), def = D.TRIAL[id];
     S.used[id] = (S.used[id] || 0) + 1; S.lastTrial = id;
     const again = S.lastPick === c.id; S.lastPick = c.id;
-    if (S.day > 1 && !UL.bot) await Show.voteBoard('📞 Zuschauer-Voting', 'Wer muss heute in die Prüfung?', c, alive().map(o => ({ c: o, w: Math.max(1, o.ent * 0.8 + (100 - o.sym) * 0.4) })));
+    if (S.day > 1 && !UL.bot) await Show.voteBoard(v ? '📱 Euer Live-Voting' : '📞 Zuschauer-Voting', v ? `${v.n} Zuschauer haben im Chat abgestimmt.` : 'Wer muss heute in die Prüfung?', c, cand.map(o => ({ c: o, w: v ? v.t[o.id] + 0.001 : Math.max(1, o.ent * 0.8 + (100 - o.sym) * 0.4) })));
     UL.Audio.sfx('drum');
     if (st.mod) await st.mod(again ? 'pickAgain' : 'pick', { n: c.id === 'me' ? c.name : c.name });
     c.trials++;
@@ -210,6 +236,7 @@
       // Entzug: wer abbricht, muss einen Luxusartikel für zwei Tage abgeben
       const own = (c.lux || []).filter(Show.hasLux);
       if (r.quit && own.length) { const l = D.LUX.find(x => x.id === UL.pick(own)); S.luxGone = { id: l.id, back: S.day + 2 }; Show.log(`Entzug! ${D.RANGER.name} sammelt ${firstName(c)}s ${l.name} für zwei Tage ein.`, '🎒'); if (!UL.bot) await UI.say('ranger', `Abgebrochen ist abgebrochen. Dein ${l.name} ${l.icon} bleibt zwei Tage bei mir.`); Show.change(c, { ent: 3 }); c.mood = Math.max(0, (c.mood || 0.5) - 0.2); }
+      const nw = UL.Cut ? await UL.Cut.starNews(c, r) : {}; if (nw.style === 1) { Show.change(c, { ent: 4 }); alive().forEach(o => { if (o !== c) Show.rel(o, c, -1); }); } else if (nw.style === 2) { Show.change(c, { sym: 3 }); alive().forEach(o => { if (o !== c) Show.rel(o, c, 2); }); }
     } else {
       const sim = simTrial(c, def);
       const how = UL.bot ? 'sim' : await UI.choose(def.icon + ' ' + def.name, `<p><b>${esc(c.name)}</b> muss in die Prüfung „${def.name}“. Willst du zusehen, wie ${firstName(c)} sich schlägt?</p>`, [
@@ -221,13 +248,12 @@
         if (Show.abort) return;
         if (r.skip) { r.stars = Math.max(r.stars, sim.stars); r.quit = sim.quit && !r.stars; if (r.quit) r.stars = 0; }
         applyTrial(c, r, def);
-        if (r.skip) await UI.choose(def.icon + ' ' + def.name, `<p><b>${esc(c.name)}</b> war in der Prüfung.</p><div class="stars">${'⭐'.repeat(r.stars)}<span class="off">${'⭐'.repeat(r.max - r.stars)}</span></div><p>${r.quit ? 'Abgebrochen.' : r.stars + ' Portionen fürs Camp.'}</p>`, [{ label: 'Ab ins Camp', icon: '🔥', value: 1 }]);
+        if (UL.Cut) await UL.Cut.starNews(c, r);
         return;
       }
       const r = sim;
       applyTrial(c, r, def);
-      await st.line(UL.pick(['lotte', 'mats']), r.quit ? `${firstName(c)} hat bei „${def.name}“ den Satz gesagt: „${D.SHOW.exit}“ – keine Sterne.` : `${firstName(c)} holt bei „${def.name}“ ${r.stars} von ${r.max} Sternen.`);
-      await UI.choose(def.icon + ' ' + def.name, `<p><b>${esc(c.name)}</b> war in der Prüfung.</p><div class="stars">${'⭐'.repeat(r.stars)}<span class="off">${'⭐'.repeat(r.max - r.stars)}</span></div><p>${r.quit ? 'Abgebrochen.' : r.stars + ' Portionen fürs Camp.'}</p>`, [{ label: 'Ab ins Camp', icon: '🔥', value: 1 }]);
+      if (UL.Cut && !UL.bot) await UL.Cut.starNews(c, r);
     }
   };
   function simTrial(c, def) {
@@ -285,12 +311,14 @@
 
   // Nacht: wer muss gehen?
   Show.exitNight = async () => {
-    const S = Show.S, list = alive();
-    const scored = list.map(c => ({ c, p: pop(c) + UL.rand(-4, 4) })).sort((a, b) => b.p - a.p);
+    const S = Show.S, list = alive(); let v = null;
+    if (UL.Live && UL.Live.active()) { const h = await hostSet('night'); await h.line('lotte', 'Jetzt zählt jede Stimme! Schreibt in den Chat, wer im Lager bleiben soll. Wer die wenigsten Stimmen hat, muss gehen.'); v = await UL.Live.vote({ title: 'Wer soll BLEIBEN?', sec: 45, names: true, opts: UL.Live.people(list, '💚') }); if (Show.abort) return; }
+    const scored = list.map(c => ({ c, p: v ? v.t[c.id] + pop(c) / 1000 : pop(c) + UL.rand(-4, 4) })).sort((a, b) => b.p - a.p);
     const out = scored[scored.length - 1].c, last2 = scored[scored.length - 2].c;
-    if (!UL.bot) await Show.voteBoard('📞 Anrufe der Zuschauer', 'Woche 2: Die Zuschauer rufen für ihren Liebling an. Wer die wenigsten Anrufe bekommt, muss gehen.', out, scored.map(x => ({ c: x.c, w: Math.max(1, x.p) })), true);
+    if (!UL.bot) await UL.sleep(0.2);
     const res = await UL.Camp.exit({ theme: S.theme, safe: scored.slice(0, -2).map(x => x.c), last2, out });
-    out.out = true; out.outDay = S.day;
+    out.out = true; out.outDay = S.day; if (Show.abort) return;
+    if (!UL.bot) await Show.voteBoard(v ? '📱 So habt ihr abgestimmt' : '📞 So haben die Zuschauer angerufen', `${out.name} hatte die wenigsten Stimmen.`, out, scored.map(x => ({ c: x.c, w: Math.max(v ? 0.001 : 1, x.p) })), true);
     if (out.id === S.rival) Show.log(`Der große Rivale ${firstName(out)} ist raus!`, '🎭');
     Show.log(`${out.name} muss das Lager verlassen.`, '🚪');
     alive().forEach(c => { c.sym = UL.clamp(c.sym + ((out.rel[c.id] ?? 50) - 50) * 0.02, 0, 100); });
@@ -362,29 +390,35 @@
       st = await hostSet('day');
     }
     // Krönung
-    const rank = fin.map(c => ({ c, p: pop(c) + UL.rand(-3, 3) })).sort((a, b) => b.p - a.p).map(x => x.c);
+    if (UL.Live && UL.Live.active()) await st.line('lotte', 'Das letzte Voting der Staffel. Wer bekommt die Krone? Ihr entscheidet, jetzt, im Chat!');
+    const lv = UL.Live ? await UL.Live.vote({ title: 'Wer bekommt die KRONE?', sec: 60, names: true, opts: UL.Live.people(fin, '👑') }) : null; if (Show.abort) return;
+    const rank = fin.map(c => ({ c, p: lv ? lv.t[c.id] + pop(c) / 1000 : pop(c) + UL.rand(-3, 3) })).sort((a, b) => b.p - a.p).map(x => x.c);
     st = await hostSet('night', s => {
       const y0 = s.theme === 'studio' ? 0 : 0.3;
       rank.forEach((c, i) => { const f = UL.makeFig(c.look); f.root.position.set((i - 1) * 1.6, y0, 0.6); f.root.rotation.y = 0; s.scene.add(f.root); s.figs.push(f); c._fig = f; });
       // Abschlussshow: alle ausgeschiedenen Camper kommen zurück und stehen im Halbkreis
       S.campers.filter(c => !rank.includes(c)).forEach((c, i) => { const sd = i % 2 ? 1 : -1, k = i >> 1, f = UL.makeFig(c.look); f.root.position.set(sd * (3.0 + k * 0.9), y0, -1.8 + k * 0.9); f.root.rotation.y = -sd * 0.9; s.scene.add(f.root); s.figs.push(f); (s.fans = s.fans || []).push(f); });
+      if (s.board) s.board.visible = false;   // dort steht jetzt der Thron
       s.throne = throne(s, y0); s.fw = R.particles(s.scene, { n: 260, size: 0.14, gravity: -2.5, life: 2.2 }); s.updaters.push(dt => s.fw.update(dt));
     });
     st.cine.cut(new T.Vector3(0, 2.2, 6.5), new T.Vector3(0, 1.2, 0));
-    await recap(st);
+    st.noClose = true; await recap(st);
     await st.line('mats', 'Die Zuschauer haben abgestimmt. Hier ist das Ergebnis.');
-    UL.Audio.sfx('tense'); await UI.banner('Platz 3', rank[2].name, 1800); await st.mod('third', { n: rank[2].name });
-    UL.Audio.sfx('tense'); await UI.banner('Platz 2', rank[1].name, 1800); await st.mod('second', { n: rank[1].name });
+    // Kamera geht auf den jeweils Genannten
+    const near = (c, d) => { const P = c._fig.root.position; st.cine.move(new T.Vector3(P.x * 1.15, P.y + 1.65, P.z + 2.9), new T.Vector3(P.x, P.y + 1.35, P.z), d); };
+    near(rank[2], 1.4);
+    UL.Audio.sfx('tense'); await UI.banner('Platz 3', rank[2].name, 1800, true); await st.mod('third', { n: rank[2].name }); near(rank[1], 1.4);
+    UL.Audio.sfx('tense'); await UI.banner('Platz 2', rank[1].name, 1800, true); await st.mod('second', { n: rank[1].name });
     const w = rank[0]; S.rank = rank.map(c => c.id);
     await st.line('mats', D.MOD.winner[0][1]);
-    UL.Audio.sfx('drum'); await UL.sleep(UL.bot ? 0.1 : 1.2);
+    UL.Audio.sfx('drum'); near(w, 2.2); await UL.sleep(UL.bot ? 0.1 : 2.4);
     // Krone aufsetzen
     const crowned = UL.makeFig(Object.assign({}, w.look, { hat: 'krone', hatColor: 0xffc000 }));
     crowned.root.position.copy(w._fig.root.position); st.scene.remove(w._fig.root); st.scene.add(crowned.root); st.figs.push(crowned); crowned.play('cheer');
     UL.Audio.sfx('fanfare'); UL.Audio.sfx('cheer'); UL.Audio.music('finale');
     if (st.env && st.env.cheer !== undefined) st.env.cheer = 3;
     st.cine.move(crowned.root.position.clone().add(new T.Vector3(0, 1.6, 3)), crowned.root.position.clone().add(new T.Vector3(0, 1.2, 0)), 1.2);
-    await UI.banner('👑 ' + Show.form(w), w.name, 2600);
+    await UI.banner('👑 ' + Show.form(w), w.name, 2600, true);
     // Auf den Thron, Feuerwerk, alle jubeln
     const tp = st.throne.position; crowned.root.position.set(tp.x, tp.y + 0.3, tp.z + 0.9); crowned.root.rotation.y = 0; crowned.release(); crowned.set('idle'); st.crowned = crowned;
     rank.filter(c => c !== w).forEach((c, i) => { c._fig.root.position.set(i ? 1.7 : -1.7, tp.y + 0.3, tp.z + 1.0); c._fig.root.rotation.y = i ? -0.3 : 0.3; c._fig.play('cheer'); }); (st.fans || []).forEach(f => f.play('cheer'));

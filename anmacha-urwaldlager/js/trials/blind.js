@@ -73,7 +73,7 @@
       ctx.blind = document.createElement('div'); ctx.blind.className = 'tint blindfold'; document.getElementById('ui').prepend(ctx.blind);
       ctx.cam.position.set(0, 4, -7); ctx.cam.lookAt(0, 1, 0);
     },
-    start(ctx) { ctx.player.set('sit'); ctx.co.set('sit'); ctx.blind.classList.add('on'); UL.Audio.sfx('gasp'); },
+    start(ctx) { ctx.player.set('sit'); ctx.co.set('sit'); ctx.player.lookAt(null); ctx.blind.classList.add('on'); UL.Audio.sfx('gasp'); },
     say(ctx, key) {
       if (ctx.call === key && ctx.callT > 0) return;
       const fresh = ctx.call !== key; ctx.call = key; ctx.callT = 0.5;
@@ -97,7 +97,7 @@
       if (ctx.hitCD > 0) ctx.hitCD -= dt;
       for (const b of ctx.barrels) { const dx = p.x - b.x, dz = p.z - b.z, d = Math.hypot(dx, dz); if (d < 1.3) { p.x = b.x + dx / d * 1.3; p.z = b.z + dz / d * 1.3; if (ctx.hitCD <= 0 && Math.abs(ctx.v) > 1) { ctx.hitCD = 1.2; ctx.v *= -0.3; R.shake = 0.6; UL.Audio.sfx('bad'); ctx.bad('RUMMS – Fass gerammt!', 'scream'); b.o.rotation.z = 0.3; } } }
       car.position.set(p.x, 0, p.z); car.rotation.y = ctx.yaw; car.rotation.z = Math.sin(ctx.t * 13) * 0.012 * Math.abs(ctx.v);
-      car.userData.wheel.rotation.z = -steer * 1.2;
+      car.userData.wheel.rotation.z = -steer * 1.2; if (!ctx._w) { ctx._w = 1; const w = car.userData.wheel; ctx.player.reach('r', v => w.localToWorld(v.set(-0.19, 0.03, 0))).reach('l', v => w.localToWorld(v.set(0.19, 0.03, 0))); }
       if (Math.abs(ctx.v) > 1 && Math.random() < dt * 10) ctx.stage.parts.burst(p.x - Math.sin(ctx.yaw) * 1.5, 0.2, p.z - Math.cos(ctx.yaw) * 1.5, 3, 1, 1.5, ctx.theme === 'studio' ? [0x8a8a9a] : [0x6a4a2a, 0x8a6a3a]);
       // Schlamm-/Ekel-Duschen
       if (ctx.mud > 0) ctx.mud -= dt;
@@ -145,7 +145,7 @@
       ctx.cam.position.lerp(new T.Vector3(p.x - Math.sin(ctx.yaw) * back, ch, p.z - Math.cos(ctx.yaw) * back), 1 - Math.exp(-3 * dt));
       ctx.cam.lookAt(p.x + Math.sin(ctx.yaw) * 2, 1, p.z + Math.cos(ctx.yaw) * 2);
     },
-    finish(ctx) { if (ctx.blind) ctx.blind.remove(); },
+    finish(ctx) { ctx.player.reach('r', null).reach('l', null); ctx.scene.attach(ctx.player.root); if (ctx.blind) ctx.blind.remove(); },
     bot(dt, ctx, I) {
       // folgt den Ansagen wie ein Mensch
       const k = ctx.call;
