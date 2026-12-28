@@ -57,6 +57,7 @@
     '.egh-hero-b{padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}.egh-eyebrow{color:var(--a2);font-weight:800;letter-spacing:.12em;font-size:.72rem;text-transform:uppercase}' +
     '.egh-hero-b h3{margin:0;font-size:clamp(1.3rem,3.2vw,2rem);line-height:1.15}.egh-hero-b p{margin:0;color:var(--m);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
     '.egh-play{align-self:flex-start;padding:11px 22px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--a),var(--a2));color:#0a0a12;font-weight:800}' +
+    '.egh .egh-ttb{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 18px;padding:14px 18px;border:1px solid rgba(254,44,85,.55);border-radius:var(--r);background:rgba(254,44,85,.12);text-align:left;text-transform:none;letter-spacing:normal}.egh-ttb span{flex:1;min-width:0}.egh-ttb b,.egh-ttb small{display:block}.egh-ttb small{color:var(--m);font-size:.85rem;margin-top:2px}.egh-ttb i{flex:none;font-style:normal;font-weight:800;padding:9px 16px;border-radius:999px;background:#fe2c55;color:#fff}.egh-ttb:focus-visible{outline:3px solid #25f4ee;outline-offset:2px}' +
     '.egh h4{margin:18px 0 10px;font-size:1.05rem}.egh-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}.egh-trs{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}.egh-tr{flex:0 0 min(260px,72vw);display:grid;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.egh-tr span{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--l);background:#000 center/cover}.egh-tr span::after{content:"▶";position:absolute;inset:auto auto 10px 10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--a2));color:#0a0a12;font-size:15px}.egh-tr:hover span,.egh-tr:focus-visible span{outline:2px solid var(--a)}.egh-dt{position:fixed;inset:0;z-index:2147482400;background:rgba(4,6,16,.86);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.egh-dt>div{width:min(100%,760px);max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;background:#0f1538;color:#eef1ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5)}.egh-dt-m{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000 center/cover;border:0}.egh-dt-tk{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px 0}.egh-dt-tk button{font:inherit;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;cursor:pointer}.egh-dt-tk button[aria-pressed=true]{background:#ff8a1e;border-color:#ff8a1e;color:#111}.egh-dt-b{padding:16px 18px 20px;display:grid;gap:10px}.egh-dt h3{margin:0;font-size:1.35rem}.egh-dt small{color:#9aa5bd}.egh-dt p{margin:0;color:#c3cbdd;line-height:1.55}.egh-dt ul{margin:0;padding-left:20px;color:#c3cbdd;line-height:1.5}.egh-dt-a{display:flex;flex-wrap:wrap;gap:8px}.egh-dt-a button{padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:700;cursor:pointer}.egh-dt-a button[data-dplay]{border:0;background:linear-gradient(135deg,#b57cff,#22d3ee);color:#0a0a12}.egh-dt h4{margin:6px 0 0;font-size:1rem}.egh-tv{position:fixed;inset:0;z-index:2147482400;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}.egh-tv video{max-width:min(100%,1100px);max-height:calc(100vh - 110px);border-radius:12px;background:#000}.egh-tv div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.egh-tv button{padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:700;cursor:pointer}.egh-tv button[data-tvplay]{border:0;background:linear-gradient(135deg,#b57cff,#22d3ee);color:#0a0a12}.egh-row .egh-it{flex:0 0 150px}' +
     '.egh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}' +
     '.egh-it{position:relative;min-width:0;display:flex}.egh-card{position:relative;display:flex;flex-direction:column;width:100%;min-width:0;height:100%;margin:0;color:inherit;font:inherit;text-transform:none;letter-spacing:normal;text-align:left;padding:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--l);background:var(--c);transition:transform .15s,border-color .15s}' +
@@ -109,6 +110,7 @@
   }
   function deep() {
     var m = /^#games\/([\w-]+)/.exec(root.location.hash); if (!m || !S.games.length) return;
+    if (m[1] === 'tiktok-live') { if (root.EASYGAMES_TIKTOK && S.cat !== '__tt') { S.cat = '__tt'; S.q = ''; renderAll(); } return; }
     if (S.pl && !S.pl.hidden && S.cur && S.cur.id === m[1]) return;
     if (S.games.some(function (x) { return x.id === m[1]; })) open(m[1]);
   }
@@ -122,6 +124,8 @@
     if (root.EASYGAMES_CATS) { S.cats = root.EASYGAMES_CATS; return Promise.resolve(); }
     return loadScript(EG + 'categories.js').then(function () { S.cats = root.EASYGAMES_CATS || { list: [], of: {} }; });
   }
+  // Ansicht „TikTok LIVE“ (tiktok-live.js, dieselbe wie auf der easygames-Startseite); fehlt die Datei, bleibt der Hub wie gewohnt
+  function loadTt() { return root.EASYGAMES_TIKTOK ? Promise.resolve() : loadScript(EG + 'tiktok-live.js'); }
   function catOf(g) { return (S.cats && S.cats.of && S.cats.of[g.id]) || ''; }
   function checkLive() {
     if (doc.hidden || !S.mounts.length) return;
@@ -191,27 +195,30 @@
   }
   function dayPick() { var d = new Date(), n = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate(); return S.games.length ? S.games[n % S.games.length] : null; }
   function render(m) {
-    var f = favs(), q = S.q.trim().toLowerCase(), list = S.games.filter(function (g) {
-      if (S.cat === '__fav') { if (f.indexOf(g.id) < 0) return false; } else if (S.cat && catOf(g) !== S.cat) return false;
+    var f = favs(), q = S.q.trim().toLowerCase(), TT = root.EASYGAMES_TIKTOK, tt = !!TT && S.cat === '__tt' && !q, list = S.games.filter(function (g) {
+      if (S.cat === '__tt') { } else if (S.cat === '__fav') { if (f.indexOf(g.id) < 0) return false; } else if (S.cat && catOf(g) !== S.cat) return false;
       return !q || (g.title + ' ' + (g.desc || '')).toLowerCase().indexOf(q) >= 0;
     });
     var counts = {}; S.games.forEach(function (g) { var c = catOf(g); counts[c] = (counts[c] || 0) + 1; });
     var chips = '<button class="egh-chip" type="button" data-cat="" aria-pressed="' + (S.cat === '') + '">🎮 Alle <small>' + S.games.length + '</small></button>' +
       '<button class="egh-chip" type="button" data-cat="__fav" aria-pressed="' + (S.cat === '__fav') + '">♥ Favoriten <small>' + f.filter(function (id) { return S.games.some(function (g) { return g.id === id; }); }).length + '</small></button>' +
+      (TT ? '<button class="egh-chip" type="button" data-cat="__tt" aria-pressed="' + (S.cat === '__tt') + '">🎁 TikTok LIVE <small>' + TT.full.length + '</small></button>' : '') +
       (S.cats && S.cats.list || []).map(function (c) { return '<button class="egh-chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (S.cat === c.id) + '">' + c.icon + ' ' + esc(c.short) + ' <small>' + (counts[c.id] || 0) + '</small></button>'; }).join('');
     var hero = '', pick = !q && !S.cat ? dayPick() : null;
     if (pick) hero = '<section class="egh-hero"><div class="egh-hero-i" style="background-image:' + esc(pick.img ? 'none' : (pick.bg || 'none')) + '">' + (pick.img ? '<img src="' + esc(EG + pick.img) + '" alt="">' : esc(pick.icon || '🎮')) + '</div>' +
       '<div class="egh-hero-b"><span class="egh-eyebrow">Spiel des Tages</span><h3>' + esc(short(pick.title)) + '</h3><p>' + esc(pick.desc || '') + '</p><button class="egh-play" type="button" data-play="' + esc(pick.id) + '">▶ Jetzt spielen</button></div></section>';
+    if (TT && !q && !S.cat) hero += '<button class="egh-ttb" type="button" data-cat="__tt"><span><b>🎁 TikTok LIVE: Dein Chat spielt mit</b><small>' + TT.full.length + ' Spiele mit Bildern aus dem Einsatz und Anleitung</small></span><i>Ansehen</i></button>';
     var trs = !q && !S.cat ? S.games.filter(function (g) { return g.trailer && !/^https?:/.test(g.path); }) : [];
     var tr = trs.length ? '<h4>🎬 Trailer</h4><div class="egh-trs">' + trs.map(function (g) { return tlist(g).map(function (t, k) { var pic = t.p16 || t.p9 || g.img, nm = short(g.title) + (k ? ' · Trailer ' + (k + 1) : ''); return '<button class="egh-tr" type="button" data-tr="' + esc(g.id) + '" data-tk="' + k + '" aria-label="Trailer: ' + esc(nm) + '"><span style="background-image:url(&quot;' + esc(pic ? EG + pic : '') + '&quot;)"></span><b>' + esc(nm) + '</b></button>'; }).join(''); }).join('') + '</div>' : '';
     var rec = '', rl = !q && !S.cat ? recents().map(function (id) { return S.games.filter(function (g) { return g.id === id; })[0]; }).filter(Boolean) : [];
     if (rl.length) rec = '<h4>Weiterspielen</h4><div class="egh-row">' + rl.map(cardHtml).join('') + '</div>';
-    var title = S.cat === '__fav' ? 'Meine Favoriten' : S.cat ? ((S.cats.list.filter(function (c) { return c.id === S.cat; })[0] || {}).label || '') : 'Alle Spiele';
-    m.el.innerHTML = '<div class="egh"><div class="egh-bar"><input class="egh-s" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen" value="' + esc(S.q) + '" autocomplete="off"><span class="egh-n">' + list.length + ' Spiele</span></div>' +
-      '<div class="egh-chips" role="group" aria-label="Kategorien">' + chips + '</div>' + hero + tr + rec + '<h4>' + esc(title) + '</h4>' +
-      (list.length ? '<div class="egh-grid">' + list.map(cardHtml).join('') + '</div>' : '<div class="egh-empty">' + (S.cat === '__fav' ? 'Noch keine Favoriten – tippe auf ♡ bei einem Spiel.' : 'Nichts gefunden.') + '</div>') + '</div>';
+    var title = q && S.cat === '__tt' ? 'Alle Spiele' : S.cat === '__fav' ? 'Meine Favoriten' : S.cat ? ((S.cats.list.filter(function (c) { return c.id === S.cat; })[0] || {}).label || '') : 'Alle Spiele';
+    m.el.innerHTML = '<div class="egh"><div class="egh-bar"><input class="egh-s" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen" value="' + esc(S.q) + '" autocomplete="off"><span class="egh-n">' + (tt ? TT.full.length : list.length) + ' Spiele</span></div>' +
+      '<div class="egh-chips" role="group" aria-label="Kategorien">' + chips + '</div>' + (tt ? '<div data-tt></div>' : hero + tr + rec + '<h4>' + esc(title) + '</h4>' +
+      (list.length ? '<div class="egh-grid">' + list.map(cardHtml).join('') + '</div>' : '<div class="egh-empty">' + (S.cat === '__fav' ? 'Noch keine Favoriten – tippe auf ♡ bei einem Spiel.' : 'Nichts gefunden.') + '</div>')) + '</div>';
     var root0 = m.el.firstChild, th = m.theme || {};
     Object.keys(th).forEach(function (k) { root0.style.setProperty('--egh-' + k, th[k]); });
+    if (tt) TT.mount(m.el.querySelector('[data-tt]'), { base: EG, games: S.games, play: open });
     var inp = m.el.querySelector('.egh-s');
     inp.addEventListener('input', function () { S.q = inp.value; var pos = inp.selectionStart; renderAll(); var n = m.el.querySelector('.egh-s'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } });
   }
@@ -303,7 +310,7 @@
       if (t) detail(t.dataset.tr, t.dataset.tk); else if (dt && !h) detail(dt.dataset.det); else if (h) { e.stopPropagation(); toggleFav(h.dataset.fav); } else if (p) open(p.dataset.play); else if (c) { S.cat = c.dataset.cat; renderAll(); }
     });
     el.innerHTML = '<div class="egh"><div class="egh-empty">Spiele werden geladen …</div></div>';
-    (S.games.length ? Promise.resolve() : Promise.all([loadCatalog(), loadCats()])).then(function () { render(m); deep(); sync.seen = (LS.getItem(FAV) || '') + '|' + (LS.getItem(REC) || ''); syncNow(); })
+    (S.games.length ? Promise.resolve() : Promise.all([loadCatalog(), loadCats(), loadTt()])).then(function () { render(m); deep(); sync.seen = (LS.getItem(FAV) || '') + '|' + (LS.getItem(REC) || ''); syncNow(); })
       .catch(function () { el.innerHTML = '<div class="egh"><div class="egh-empty">Die Spieleliste ist gerade nicht erreichbar. <a href="' + esc(EG) + '" target="_blank" rel="noopener" style="color:inherit">Zu easygames</a></div></div>'; });
     return m;
   }

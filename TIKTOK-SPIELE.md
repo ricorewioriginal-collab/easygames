@@ -116,3 +116,5 @@ Die Einblendung gehört **ins Spiel** (nicht ins Overlay), damit sie in der Wind
 2. Windows-App: Bibliothek → „🎁 TikTok LIVE“ → Verbinden, dann „⚙ Belegung bearbeiten“ beim Spiel.
 3. Automatisch: `NODE_PATH=$(npm root -g) node tools/test-stream-tiktok.cjs` (allgemein), danach `node tools/check-games.js`.
 4. Screenshot der Einblendung mit Profilbild im Overlay mitliefern.
+5. Spiel in `tiktok-live.js` unter `full` eintragen, dazu ein Bild quer (1120×630) und eins hochkant (540×960) nach `shots/tiktok/<name>.webp`. Daraus entsteht die
+   Ansicht „🎁 TikTok LIVE“ auf der Startseite (`#tiktok-live`) und im Spiele-Hub (RicoReWi Radio, ricorewi.de: `#games/tiktok-live`).

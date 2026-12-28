@@ -644,6 +644,12 @@
      "v9": "promo/zotik-trailer2-9x16.mp4",
      "p16": "promo/zotik-trailer2-16x9.jpg",
      "p9": "promo/zotik-trailer2-9x16.jpg"
+    },
+    {
+     "v16": "promo/zotik-trailer3-16x9.mp4",
+     "v9": "promo/zotik-trailer3-9x16.mp4",
+     "p16": "promo/zotik-trailer3-16x9.jpg",
+     "p9": "promo/zotik-trailer3-9x16.jpg"
     }
    ]
   },
