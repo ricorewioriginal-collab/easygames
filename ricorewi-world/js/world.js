@@ -43,9 +43,9 @@
   function handyLook() {
     const K = 'tonemapping_pars_fragment', c = T.ShaderChunk[K]; if (!c || c.includes('handyLook')) return;
     T.ShaderChunk[K] = c.replace(/vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/, `vec3 CustomToneMapping( vec3 color ) { // handyLook – die Belichtung trägt in Vierer-Schritten den Abendton mit
-      float ab = floor( toneMappingExposure * 0.25 ), ex = toneMappingExposure - ab * 4.0; ab *= 0.1; color *= ex / 0.6;
+      float ab = floor( toneMappingExposure * 0.25 ), ex = toneMappingExposure - ab * 4.0, rg = floor( ab / 11.0 ); ab = ( ab - rg * 11.0 ) * 0.1; rg *= 0.125; color *= ex / 0.6;
       const mat3 ein = mat3( 0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777 ); const mat3 aus = mat3( 1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602 );
-      vec3 c = clamp( aus * RRTAndODTFit( ein * color ), 0.0, 1.0 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = max( vec3( 0.0 ), mix( vec3( l ), c, 1.10 ) );
+      vec3 c = clamp( aus * RRTAndODTFit( ein * color ), 0.0, 1.0 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = max( vec3( 0.0 ), mix( vec3( l ), c, 1.10 - 0.34 * rg ) );
       return c * mix( vec3( 0.95, 0.99, 1.07 ), vec3( 1.05, 0.993, 0.97 ), smoothstep( 0.05, 0.6, l ) ) * mix( vec3( 1.0 ), vec3( 1.06, 0.95, 1.06 ), ab ) + vec3( 0.010, 0.0, 0.018 ) * ab * ( 1.0 - smoothstep( 0.0, 0.32, l ) ); }`);
     // Glanzlichter nur auf Flächen, die wirklich glänzen; Umgebungsglanz ohne die aufwendige Mehrfachstreuung (kaum sichtbar)
     const L = 'lights_physical_pars_fragment'; T.ShaderChunk[L] = T.ShaderChunk[L].replace(/(\t#else\s*)(reflectedLight\.directSpecular \+= \( 1\.0 - clearcoatDHR \) \* irradiance \* BRDF_Specular_GGX)/, '$1if ( material.specularRoughness < 0.68 ) $2')
@@ -87,7 +87,7 @@
   const pass = (m, target) => { FX.quad.material = m; E.renderer.setRenderTarget(target); E.renderer.render(FX.sc, FX.cam); };
   E.render = function () {
     const r = E.renderer; if (E.scene.autoUpdate) RW.Ruhe.an(E.scene); RW.Ruhe.tick(E.scene);
-    if (E.fxOff || !FX) { if (r.toneMapping !== E.tm()) r.toneMapping = E.tm(); r.setRenderTarget(null); const ex = r.toneMappingExposure; if (E.handy) r.toneMappingExposure = ex + 4 * Math.round((E.grade ? E.grade.y : 0) * 10); r.render(E.scene, E.camera); r.toneMappingExposure = ex; return; }
+    if (E.fxOff || !FX) { if (r.toneMapping !== E.tm()) r.toneMapping = E.tm(); r.setRenderTarget(null); const ex = r.toneMappingExposure; if (E.handy) r.toneMappingExposure = E.belichtung(); r.render(E.scene, E.camera); r.toneMappingExposure = ex; return; }
     if (r.toneMapping !== T.NoToneMapping) r.toneMapping = T.NoToneMapping;   // Tonemapping macht der Abschluss-Shader (r128 würde es sonst schon ins HDR-Ziel rechnen)
     fxSize();
     r.setRenderTarget(FX.scene); r.render(E.scene, E.camera);   // ohne Tonemapping (Ziel ≠ Bildschirm), linear in HDR
@@ -99,6 +99,8 @@
     FX.comp.uniforms.t.value = FX.scene.texture; FX.comp.uniforms.b1.value = FX.a1.texture; FX.comp.uniforms.b2.value = FX.b1.texture; FX.comp.uniforms.ex.value = r.toneMappingExposure; if (E.grade) FX.comp.uniforms.gr.value.copy(E.grade); FX.comp.uniforms.k.value = E.bloomK == null ? 0.75 : E.bloomK;
     pass(FX.comp, null);
   };
+  /** Belichtung samt Abendton und Regengrau für die Farbrechnung im Material (js/regen.js zeichnet damit auch das Spiegelbild) */
+  E.belichtung = () => { const ex = E.renderer.toneMappingExposure; return E.handy ? ex + 4 * (Math.max(0, Math.min(10, Math.round((E.grade ? E.grade.y : 0) * 10))) + 11 * Math.round((RW.Regen ? RW.Regen.k : 0) * 8)) : ex; };
   E.fxReady = () => !!FX;
   E.fxTarget = () => { const r = E.renderer; if (FX && !E.fxOff) { r.toneMapping = T.NoToneMapping; r.setRenderTarget(FX.scene); } };   // gleiche Ausgabe wie beim Zeichnen (für js/tempo.js: Shader vorab übersetzen)
   E.resize = function () {
@@ -205,11 +207,11 @@
 
   // ---------------------------------------------------------------- Himmel und Tageszeit
   E.makeSky = function () {
-    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 }, hz: { value: new T.Color() }, sunS: { value: 0 } };
+    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 }, hz: { value: new T.Color() }, sunS: { value: 0 }, grau: { value: 0 }, grauF: { value: new T.Color('#c3cad3') } };
     const m = new T.ShaderMaterial({
       uniforms: u, side: T.BackSide, depthWrite: false, fog: false,
       vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir, hz; uniform float stars, time, sunS; varying vec3 vP;
+      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir, hz, grauF; uniform float stars, time, sunS, grau; varying vec3 vP;
         float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
         float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(vec3(i, 1.0)), h(vec3(i + vec2(1.0, 0.0), 1.0)), f.x), mix(h(vec3(i + vec2(0.0, 1.0), 1.0)), h(vec3(i + vec2(1.0, 1.0), 1.0)), f.x), f.y); }
         void main(){ float y = vP.y; vec3 c = y > 0.0 ? mix(mid, top, pow(clamp(y,0.0,1.0), 0.55)) : mix(mid, bot, clamp(-y*3.0,0.0,1.0));
@@ -218,6 +220,7 @@
           if (sunS > 0.01) { float d = acos(clamp(s, 0.0, 1.0)); c = mix(c, mix(vec3(2.6, 0.55, 0.42), vec3(2.8, 1.7, 0.7), clamp((y - sunDir.y) * 7.0 + 0.5, 0.0, 1.0)), sunS * (1.0 - smoothstep(0.098, 0.104, d))); c += vec3(0.9, 0.25, 0.3) * sunS * exp(-d * 5.0) * 0.55; }
           if (y > 0.015) { vec2 p = vP.xz / (y + 0.16) * vec2(0.9, 2.1); float cl = n2(p + time * 0.004) * 0.55 + n2(p * 2.3 + 7.0) * 0.3 + n2(p * 5.1) * 0.15; cl = smoothstep(0.52, 0.82, cl) * smoothstep(0.015, 0.14, y) * (1.0 - smoothstep(0.5, 0.95, y)); c = mix(c, mix(mid, hz, 0.65) * 1.12 + sunCol * 0.10, cl * 0.62); }
           if (stars > 0.0 && y > 0.05) { vec3 q = floor(vP * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
+          if (grau > 0.01) { vec2 p = vP.xz / (abs(y) + 0.22); float w = n2(p * 1.1 + time * 0.01) * 0.6 + n2(p * 2.7) * 0.4; c = mix(c, grauF * (0.78 + 0.34 * w) * mix(1.12, 0.92, clamp(y * 2.0, 0.0, 1.0)), grau); }   // geschlossene Regendecke
           gl_FragColor = vec4(c, 1.0);
           #include <tonemapping_fragment>
           #include <encodings_fragment>
@@ -246,7 +249,7 @@
     L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.75;
     L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.42 + f * 0.12 + Math.max(0, .5 - Math.abs(f - .45)) * .7;
     (E.scene0 || E.scene).fog.color.copy(lerpC(SKY.mid, f)).lerp(lerpC(SKY.hz, f), .5).lerp(new T.Color('#0b0d1c'), 0.42 * (1 - f));
-    const night = Math.max(0, 1 - f * 1.3);
+    const night = Math.max(0, 1 - f * 1.3, (RW.Regen ? RW.Regen.k : 0) * .62);   // bei Regen gehen Laternen und Schilder an
     area.nightMats.forEach(m => { m.emissiveIntensity = Math.max(m.userData.nightMin || 0, night * (m.userData.nightMax || 1.4)); });
     area.lamps.forEach(l => { l.intensity = night * l.userData.max; });
     E.renderer.toneMappingExposure = 1 - f * 0.12;
@@ -255,7 +258,7 @@
     // Beim ersten Mal alles auf einmal, danach stückweise im Hintergrund (js/tempo.js) – ein Durchlauf über 30.000 Teile wäre ein Ruckler
     const eins = m => { if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .68 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; }; area.tagMat = m => { if (m._tag !== f) { m._tag = f; eins(m); } };
     if (!area.tagEin || area.id !== 'city' || Math.abs(area.tagEin - f) > .05) area.group.traverse(o => { if (o.material) for (const m of [].concat(o.material)) area.tagMat(m); }); area.tagEin = f;
-    area.night = night;
+    area.night = night; if (E.nachTag) E.nachTag(area, f);
   };
 
   // ---------------------------------------------------------------- Bausteine
