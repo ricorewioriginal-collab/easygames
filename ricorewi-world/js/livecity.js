@@ -61,16 +61,17 @@
   }
 
   // ---------------------------------------------------------------- Wetter (Schnee/Regen) als Teilchen um die Kamera
-  let wx = null, wxKind = 'clear', wxT = 0;
+  let erstT = 0, wx = null, wxKind = 'clear', wxT = 0;
   function weatherFor() {
+    if (S().wetter) return S().wetter; if (!S().regenGesehen) { if (!erstT) erstT = now(); if (now() - erstT < 600000) return 'rain'; S().regenGesehen = 1; }   // einmal zum Kennenlernen: der neue Regen
     const slot = Math.floor(now() / 480000), r = rng(slot * 7 + 3)();   // alle 8 Minuten neu, für alle gleich
-    if (winter()) return r < 0.65 ? 'snow' : 'clear';
+    if (winter()) return r < 0.3 ? 'snow' : r < 0.62 ? 'rain' : 'clear';
     if (month() >= 5 && month() <= 7) return r < 0.12 ? 'rain' : 'clear';
     return r < 0.3 ? 'rain' : 'clear';
   }
   function setWeather(kind) {
     if (wx) { wx.parent && wx.parent.remove(wx); wx = null; }
-    wxKind = kind; if (kind === 'clear') return;
+    wxKind = kind; if (kind !== 'snow') return;   // Regen zeichnet js/regen.js
     const n = kind === 'snow' ? [400, 900, 1500][E.q] : [500, 1100, 1800][E.q], pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 50; pos[i * 3 + 1] = Math.random() * 22; pos[i * 3 + 2] = (Math.random() - 0.5) * 50; }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3));
@@ -142,7 +143,7 @@
   function ambTick(dt) {
     if (!C.G.started) return;
     if (!amb) ambience(); if (!amb) return;
-    const a = C.G.area, out = a && a.sky, want = vol() * (out ? (wxKind === 'rain' ? 0.12 : 0.05) : 0.015);
+    const a = C.G.area, out = a && a.sky, want = vol() * (out ? (wxKind === 'rain' ? 0.17 : 0.05) : 0.015);
     amb.g.gain.value += (want - amb.g.gain.value) * Math.min(1, dt * 2); amb.f.frequency.value = wxKind === 'rain' ? 2400 : 700;
     // Schritte
     const p = C.G.player; if (!p || !p.fig) return; const n = p.fig.curName, rate = n === 'walk' ? 0.5 : n === 'jog' ? 0.36 : n === 'sprint' ? 0.29 : 0;
@@ -307,6 +308,6 @@
     // für Tests: Ereignis/Wetter sofort auslösen
     _event(id) { if (ev) endEvent(); const d = EVENTS.find(e => e.id === id); if (d) { evSlot = Math.floor(now() / EV_LEN); startEvent(d, d.dur); } },
     _weather(k) { setWeather(k); wxT = 1e9; },
-    get weather() { return wxKind; }
+    get weather() { return wxKind; }, get wetter() { return wxKind; }, neuWetter() { wxT = 0; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

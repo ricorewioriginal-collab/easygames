@@ -92,8 +92,10 @@
   // ---------------------------------------------------------------- Live-Aufnahme
   let sh = null, mini = null; const V = id => $('pod' + id);
   function record(cfg) {
+    if (!cfg.club && G.area.id !== 'studio') { shut(); C.toast('🎙️ Ab ins Studio – Andrew und Marco warten schon', 2200); return C.enter('studio').then(() => { let n = 0; const los = () => { if (G.area.id === 'studio' && !G.busy) return record(cfg); if (n++ < 40) setTimeout(los, 150); }; los(); }); }
+    if (!cfg.club) { const p = G.player; p.pos.set(3.4, 0, 1.6); p.ry = Math.PI + .5; for (const h of G.area.npcs) if (h.fig && h.fig.root) { h.fig.root.visible = true; } }
     const s = q(); if (RW.Music.active()) RW.Music.stop(); C.radioOff(); const cards = s.cards.splice(0, 9).map(c => ({ r: c.r, p: c.p + (s.up.sofa ? 1 : 0) })); sh = { cfg, round: 0, rounds: cfg.rounds, hype: 50 + (s.up.neon ? 10 : 0), lis: 0, combo: 1, spk: 'andrew', last: '', jing: 2, sp: 0, cards, cool: {}, swap: false, next: 0 };
-    V('Say').hidden = true; V('Chat').innerHTML = ''; V('Out').hidden = true; C.openPanel('pPod'); G.shot = { hold: true, p: [0, 1.95, -.9], l: [0, 1.45, -5.4] }; top(); talk('n', 'Wir sind ON AIR!'); C.sfx(880); later(1500, () => { talk('andrew', pick(['Hallo und herzlich willkommen zu AnMaCha – Der Podcast!', 'Seid Ihr bereit, angemacht zu werden? Willkommen!'])); later(2600, round); });
+    V('Say').hidden = true; V('Chat').innerHTML = ''; V('Out').hidden = true; C.openPanel('pPod'); const hk = innerWidth < innerHeight; G.shot = { hold: true, p: hk ? [0, 1.95, -.5] : [0, 1.95, -.9], l: hk ? [0, .35, -5.4] : [0, 1.45, -5.4] }; top(); talk('n', 'Wir sind ON AIR!'); C.sfx(880); later(1500, () => { talk('andrew', pick(['Hallo und herzlich willkommen zu AnMaCha – Der Podcast!', 'Seid Ihr bereit, angemacht zu werden? Willkommen!'])); later(2600, round); });
   }
   let tos = []; function later(ms, fn) { const me = sh; tos.push(setTimeout(() => { if (sh === me && sh) { if (clip && !clip.paused && !clip.ended && clip.duration && clip.duration - clip.currentTime > .4 && !fn.w) { fn.w = 1; return later(Math.min(5000, (clip.duration - clip.currentTime) * 1000), fn); } fn(); } }, ms)); }
   function abort() { sh = null; mini = null; tos.forEach(clearTimeout); tos = []; G.shot = null; if (clip) clip.pause(); C.radioOn(); }

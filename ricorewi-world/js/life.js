@@ -135,10 +135,12 @@
   }
 
   // ---------------------------------------------------------------- Auswahlfenster (Aktionen, Ereignisse, Schicht, Soziales)
+  const G2 = () => C.G;
   function choice(title, text, items, opts) {
+    $('chClose').textContent = C.G.vomHandy || C.G.panel === 'pPhone' ? '‹ Zurück zum Handy' : 'Schließen';
     $('chTitle').textContent = title; $('chText').textContent = text || ''; $('chText').hidden = !text;
     $('chList').innerHTML = items.map((it, i) => `<button type="button" data-ch="${i}"${it.dis ? ' disabled' : ''}${it.primary ? ' class="primary"' : ''}>${it.icon ? '<i>' + it.icon + '</i> ' : ''}${C.esc(it.label)}${it.sub ? '<small>' + C.esc(it.sub) + '</small>' : ''}</button>`).join('');
-    $('chList').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; const it = items[+b.dataset.ch]; if (it && !it.dis && !RW.Talk.answer(it)) it.run(); };
+    $('chList').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; const it = items[+b.dataset.ch]; if (!it || it.dis || RW.Talk.answer(it)) return; const h = G2().vomHandy, z = h && /^\W*(Zurück|Schließen|Abbrechen|Später|Lieber nicht|Doch (lieber )?nicht|Nichts|Weitergehen|Fertig)/i.test(it.label); it.run(); if (z && !G2().panel) RW.Handy.open(); };
     $('chClose').hidden = !!(opts && opts.noClose);
     RW.Talk.choices(title, text, items, opts); C.openPanel('pChoice');
   }

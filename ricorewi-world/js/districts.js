@@ -17,7 +17,7 @@
 
   function plane(w, d, m, rep) { const p = new T.Mesh(new T.PlaneGeometry(w, d), m); if (rep && m.map) { m.map.repeat.set(rep[0], rep[1]); } p.rotation.x = -Math.PI / 2; p.receiveShadow = true; return p; }
   function canvasTex(w, h, f, rep) { const t = E.canvasTex(w, h, f); t.wrapS = t.wrapT = T.RepeatWrapping; if (rep) t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; }
-  function waterMat(col, op, rep) { const wn = E.tex('water_nor.jpg', rep || 6); const m = new T.MeshStandardMaterial({ color: col, roughness: 0.06, metalness: 0.15, normalMap: wn, transparent: true, opacity: op, envMapIntensity: 1.7 }); return m; }
+  function waterMat(col, op, rep) { const wn = E.tex('water_nor.jpg', rep || 6); const m = new T.MeshStandardMaterial({ color: col, roughness: 0.06, metalness: 0.15, normalMap: wn, transparent: true, opacity: op, envMapIntensity: 1.7 }); (E.wasser = E.wasser || []).push(m); return m; }
 
   // ---------------------------------------------------------------- Ball (Fußball, Volleyball) mit einfacher Physik
   const balls = [];
