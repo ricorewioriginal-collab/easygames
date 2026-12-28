@@ -42,11 +42,12 @@
     let dt = (now - last) / 1000; last = now;
     if (dt > 0.1) dt = 0.1; if (dt <= 0) dt = 0.001;
     In.update(dt);
+    if (UL.Cut) UL.Cut.tick();
     UI.tickOverlay(dt);
     const blocked = UI.update(dt);
     if (blocked || UI._cap) { In.eat(); In.move.x = In.move.y = 0; In.look.x = In.look.y = 0; }
     if (!UL.paused) {
-      UL.tickTimers(dt);
+      UL.tickTimers(dt); UL.Flora.t.value += dt; if (UL.Live) UL.Live.tick(dt);
       const s = R.stage;
       if (s && s.update) { try { s.update(dt); } catch (e) { console.error(e); } }
       if (In.pressed('start') && !blocked && !UI._cap && s && !s.noPause) UL.Menus.pause();

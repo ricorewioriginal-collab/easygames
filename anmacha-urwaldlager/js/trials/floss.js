@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const UL = window.UL, T = THREE, R = UL.R, A = UL.A;
-  const LEN = 170, HALF = 4.2;
+  const LEN = 280, HALF = 4.2;
   const cx = z => Math.sin(z * 0.035) * 5 + Math.sin(z * 0.09) * 1.4;   // Flusslauf
 
   function raft(look, sc, stage) {
@@ -18,6 +18,7 @@
   }
 
   UL.Trials.reg('floss', {
+    goal: true,
     env: () => ({ none: true }), atmo: 'river',
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
@@ -25,7 +26,7 @@
       ctx.L = UL.Env.lights(sc, { shadowSize: 18, sunI: 1.1, hemiI: 0.8 });
       // Wasser und Ufer (Uferband folgt dem Flusslauf und verdeckt das Wasser daneben)
       const w = R.water(40, LEN + 60, studio ? 0x2a6aa3 : 0x3a8a7a, 0.95); w.position.set(0, 0, -LEN / 2 + 10); sc.add(w); ctx.stage.updaters.push(w.userData.update);
-      const bankM = R.mat(studio ? 0x3a3848 : 0x4f9a3a), mudM = R.mat(0x8a6a44);
+      const bankM = R.mat(studio ? 0x3a3848 : 0x4a6430), mudM = R.mat(0x8a6a44);
       for (const s of [-1, 1]) {
         const pos = [], pos2 = [];
         for (let z = 20; z >= -LEN - 30; z -= 2) { const x = cx(z) + s * HALF; pos.push(x + s * 0.8, 0.3, z, x + s * 40, 0.6, z); pos2.push(x - s * 0.2, 0.02, z, x + s * 0.9, 0.32, z); }
@@ -38,7 +39,8 @@
       // Palmen und Büsche am Ufer
       const palms = [], bush = [];
       for (let z = 10; z > -LEN - 20; z -= 3.2) for (const s of [-1, 1]) { const x = cx(z) + s * (HALF + rng.range(1.5, 7)); (rng.next() < 0.55 ? palms : bush).push({ x, y: 0.4, z: z + rng.range(-1, 1), ry: rng.range(0, 6), s: rng.range(0.7, 1.1) }); }
-      sc.add(A.instanced('tree_palm', palms, 4.6, { shadow: false })); sc.add(A.instanced('bush_large', bush, 1.4));
+      sc.add(A.instanced('tree_palm', palms.filter((_, i) => i % 2), 8, { shadow: false })); sc.add(A.instanced('ancient_tree_1', palms.filter((_, i) => !(i % 2)).map(p => Object.assign({}, p, { x: p.x + Math.sign(p.x - cx(p.z)) * 4 })), 11)); sc.add(A.instanced('bush_large', bush, 1.8)); sc.add(A.instanced('ph_fern', bush.map(b => Object.assign({}, b, { x: b.x - Math.sign(b.x - cx(b.z)) * 0.9, z: b.z + 1.3 })), 1.2)); sc.add(A.instanced('grass_green_group', palms.map(b => Object.assign({}, b, { x: cx(b.z) + Math.sign(b.x - cx(b.z)) * (HALF + 0.9), y: 0.25 })), 0.8));
+      ctx.wood = UL.Flora.walls(sc, 6, 0, UL.Env.TOD.day);
       // Felsen und Treibholz, Sterne an Bojen
       ctx.rocks = [];
       for (let z = -18; z > -LEN + 10; z -= rng.range(7, 11)) {
@@ -114,7 +116,9 @@
       // Kamera hinter dem Floß
       const port = UL.portrait();
       ctx.cam.position.lerp(new T.Vector3(ctx.x * 0.6 + cx(ctx.z) * 0.4, port ? 6.5 : 4.4, ctx.z + (port ? 9 : 7)), 1 - Math.exp(-4 * dt)); { const lz = ctx.z - (port ? 2.5 : 6); ctx.cam.lookAt(cx(lz), 0.4, lz); }
-      ctx.L.follow(ctx.x, ctx.z);
+      ctx.L.follow(ctx.x, ctx.z); ctx.wood.position.z = ctx.z - 14; ctx.wood.position.x = cx(ctx.z);
+      // Stromschnellen: schneller, aber das Floß tanzt
+      const rap = (-ctx.z % 90) > 58 && ctx.z > -LEN; if (rap) { ctx.v = Math.min(8.2, ctx.v + 2.2 * dt); ctx.x += Math.sin(ctx.t * 2.3) * 1.5 * dt; if (Math.random() < 0.6) ctx.stage.parts.burst(ctx.x + UL.rand(-2, 2), 0.1, ctx.z - UL.rand(0, 3), 4, 1.2, 1.6, [0xffffff, 0xe0f4fa]); } if (rap !== ctx.rap) { ctx.rap = rap; if (rap) { UL.UI.banner('Stromschnellen!', '', 900); UL.Audio.sfx('wave'); } }
     },
     finish(ctx) { ctx.rivals.forEach((o, i) => UL.Tags.del('fl:' + i)); ctx.player.root.visible = true; },
     bot(dt, ctx, I) {

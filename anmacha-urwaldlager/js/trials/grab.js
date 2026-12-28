@@ -2,10 +2,10 @@
 (function () {
   'use strict';
   const UL = window.UL, T = THREE, R = UL.R, A = UL.A;
-  const LW = 0.85, LL = 2.3, DY = 1.0, TURNS = 2.2;   // halbe Breite/Länge der Kiste, Deckelhöhe, Umdrehungen je Schraube
+  const LW = 0.85, LL = 2.3, DY = 1.0, TURNS = 3.4;   // halbe Breite/Länge der Kiste, Deckelhöhe, Umdrehungen je Schraube
 
   UL.Trials.reg('grab', {
-    env: (theme) => theme === 'studio' ? {} : { tod: 'evening', radius: 14, clear: [{ x: 0, z: 0, r: 5 }], seed: 77 },
+    env: (theme) => theme === 'studio' ? {} : { tod: 'day', radius: 14, clear: [{ x: 0, z: 0, r: 5 }], seed: 77 },
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       // Grube mit Holzkiste, Plexiglas-Deckel, Erdhaufen
@@ -41,11 +41,7 @@
       ctx.wm = new T.InstancedMesh(wg, new T.MeshLambertMaterial({ color: R.lin(0xe0c080) }), 260); sc.add(ctx.wm);
       ctx.wl = []; for (let i = 0; i < 260; i++) ctx.wl.push({ on: false, x: 0, y: -9, z: 0, r: 0, ph: Math.random() * 6 });
       // eigene Hand unter dem Deckel (wie bei den fiesen Kisten)
-      const hand = ctx.hand = new T.Group(), skin = R.mat(0xf0c8a8);
-      const palm = new T.Mesh(new T.BoxGeometry(0.12, 0.04, 0.13), skin); hand.add(palm);
-      for (let f = 0; f < 4; f++) { const fi = new T.Mesh(new T.CylinderGeometry(0.013, 0.014, 0.08, 6), skin); fi.rotation.x = Math.PI / 2; fi.position.set(-0.042 + f * 0.028, 0, -0.1); hand.add(fi); }
-      const arm = new T.Mesh(new T.CylinderGeometry(0.022, 0.028, 0.5, 8), R.mat(ctx.look.shirt || 0xc8372d)); arm.rotation.x = Math.PI / 2; arm.position.set(0, -0.01, 0.31); hand.add(arm);
-      hand.scale.setScalar(2); hand.traverse(o => { if (o.isMesh) o.castShadow = true; }); sc.add(hand); ctx.hp = new T.Vector2(0, 0.6);
+      const hand = ctx.hand = UL.Trials.hand(ctx.look.shirt || 0xc8372d); hand.scale.setScalar(1.7); sc.add(hand); ctx.hp = new T.Vector2(0, 0.6);
       ctx.tint = document.createElement('div'); ctx.tint.className = 'tint'; document.getElementById('ui').prepend(ctx.tint);
       ctx.cur = 0; ctx.panic = 0.1; ctx.prevA = null; ctx.stun = 0; ctx.loadT = 2.5; ctx.fill = 0;
       ctx.hostPos.set(-3.8, 0, -3.6); ctx.hostRy = 0.8;
@@ -108,13 +104,13 @@
         ctx.hp.x = UL.damp(ctx.hp.x, b.g.position.x, 10, dt); ctx.hp.y = UL.damp(ctx.hp.y, b.g.position.z, 10, dt);
         const m = Math.hypot(I.mx, I.my);
         if (m > 0.55) { const a = Math.atan2(I.my, I.mx); if (ctx.prevA !== null) { let d = a - ctx.prevA; d = Math.atan2(Math.sin(d), Math.cos(d)); b.turn += Math.abs(d) / (Math.PI * 2) * (ctx.fill > 0.3 ? 0.8 : 1); } ctx.prevA = a; } else ctx.prevA = null;
-        if (I.ok) b.turn += 0.07;
+        if (I.ok) b.turn += 0.17;
         if (Math.random() < dt * 4 && m > 0.55) UL.Audio.sfx('tick');
         if (b.turn >= TURNS) { b.done = true; b.head.visible = false; b.star.visible = false; b.num.visible = false; ctx.addStar(b.g.position.clone()); ctx.player.play('cheer', { speed: 1.4 }); ctx.prevA = null; ctx.cur++; }
       } else ctx.prevA = null;
       // Schrauben zeigen den Fortschritt selbst: drehen sich heraus und wackeln kurz vor dem Ende
       ctx.bolts.forEach(x => { if (x.done) return; const k = x.turn / TURNS; x.head.rotation.y = x.turn * Math.PI * 2; x.head.position.set(k > 0.75 ? Math.sin(t * 40) * 0.006 : 0, -0.05 - k * 0.14, 0); x.num.scale.setScalar(x === b ? 1.25 + Math.sin(t * 8) * 0.12 : 0.8); });
-      H.position.set(ctx.hp.x, DY - (grip ? 0.1 : 0.16) - (ctx.stun > 0 ? 0.1 : 0), ctx.hp.y); H.rotation.set(grip ? -0.3 : 0, Math.atan2(-ctx.hp.x, 0.25 - ctx.hp.y), ctx.stun > 0 ? Math.sin(t * 30) * 0.3 : grip && ctx.prevA !== null ? Math.sin(ctx.prevA) * 0.35 : Math.sin(t * 4) * 0.05);
+      H.position.set(ctx.hp.x, DY - (grip ? 0.1 : 0.16) - (ctx.stun > 0 ? 0.1 : 0), ctx.hp.y); H.userData.curl(grip ? 0.85 : 0.1); H.rotation.set(grip ? -0.3 : 0, Math.atan2(-ctx.hp.x, 0.25 - ctx.hp.y), ctx.stun > 0 ? Math.sin(t * 30) * 0.3 : grip && ctx.prevA !== null ? Math.sin(ctx.prevA) * 0.35 : Math.sin(t * 4) * 0.05);
       if (ctx.cur >= ctx.bolts.length) { ctx.end('alle'); return; }
       ctx.meters = [];
       const pf = ctx.panic > 0.75 ? '😱' : ctx.panic > 0.45 ? '😰' : '😬';

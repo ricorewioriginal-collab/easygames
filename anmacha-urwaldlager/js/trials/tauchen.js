@@ -55,7 +55,9 @@
       ctx.yaw -= I.lx * 1.2 + (tank ? I.mx * 1.9 * dt : 0);
       const under = p.y < WY - 0.35;
       // Bewegung relativ zur Kamera
+      const hook = ctx.starObjs.find(s => s.visible && s.position.distanceTo(p) < 1.05);
       if (ctx.stun > 0) ctx.stun -= dt;
+      else if (hook && I.okD && !I.altD) v.lerp(hook.position.clone().sub(p).multiplyScalar(2), 1 - Math.exp(-8 * dt));   // am Stern festhalten
       else {
         const f = new T.Vector3(Math.sin(ctx.yaw), 0, Math.cos(ctx.yaw)), r = new T.Vector3(f.z, 0, -f.x);
         const acc = 5.5;
@@ -70,7 +72,7 @@
       if (p.y < WY - DEPTH + 0.35) { p.y = WY - DEPTH + 0.35; v.y = Math.max(0, v.y); }
       const d = Math.hypot(p.x, p.z); if (d > RAD - 0.6) { p.x *= (RAD - 0.6) / d; p.z *= (RAD - 0.6) / d; }
       // Luft
-      if (under) { ctx.air -= dt / (16 / ctx.k); if (ctx.air <= 0) { ctx.air = 0; v.y = 6; ctx.stun = 1.5; ctx.bad('Luft! Schnell nach oben!'); } }
+      if (under) { ctx.air -= dt / (17 / ctx.k); if (ctx.air <= 0) { ctx.air = 0; v.y = 6; ctx.stun = 1.5; ctx.bad('Luft! Schnell nach oben!'); } }
       else ctx.air = Math.min(1, ctx.air + dt * 0.45);
       // Figur: waagerecht schwimmen, an der Oberfläche aufrecht
       const fig = ctx.player.root; fig.position.copy(p).add(new T.Vector3(0, under ? -0.4 : -1.25, 0));
@@ -79,7 +81,8 @@
       ctx.player.swim = under;
       ctx.player.move(under ? 1.2 + hv * 0.3 : hv > 0.3 ? 1.4 : 0);
       // Sterne einsammeln
-      for (const s of ctx.starObjs) { if (!s.visible) continue; s.rotation.y += dt * 1.5; if (s.position.distanceTo(p) < 0.9) { s.visible = false; ctx.addStar(s.position); } }
+      for (const s of ctx.starObjs) { if (!s.visible) continue; s.rotation.y += dt * 1.5; }
+      if (hook && ctx.stun <= 0) { ctx.player.reach('r', hook.position); if (ctx.work(hook, dt, { kind: 'hold', need: 0.75 * ctx.k, icon: '🪝', label: 'Karabiner öffnen' })) { hook.visible = false; ctx.addStar(hook.position); } } else { ctx.player.reach('r', null); ctx.overlay(ctx.t < 7 ? `<div class="lbl">${UL.In.glyph('ok')} abtauchen · ${UL.In.glyph('alt')} auftauchen und Luft holen</div>` : ''); }
       // Aale
       for (const e of ctx.eels) {
         e.a += e.sp * dt; e.o.position.set(Math.cos(e.a) * e.r, e.y + Math.sin(ctx.t * 2 + e.r) * 0.3, Math.sin(e.a) * e.r);
@@ -100,7 +103,7 @@
       }
       ctx.meters = [{ label: '🫧 Luft', v: ctx.air, danger: ctx.air < 0.3, color: ctx.air < 0.3 ? '' : '#5ad1ff' }];
     },
-    finish(ctx) { ctx.player.swim = false; const f = ctx.player.root; f.rotation.x = 0; f.rotation.order = 'XYZ'; f.position.set(-RAD + 1, ctx.theme === 'studio' ? 0.6 : 0, -RAD + 1); f.rotation.y = 0.8; if (ctx.scene.fog && ctx.fogAbove) { ctx.scene.fog.color.copy(ctx.fogAbove.c); ctx.scene.fog.near = ctx.fogAbove.n; ctx.scene.fog.far = ctx.fogAbove.f; } },
+    finish(ctx) { ctx.player.swim = false; ctx.player.reach('r', null); const f = ctx.player.root; f.rotation.x = 0; f.rotation.order = 'XYZ'; f.position.set(-RAD + 1, ctx.theme === 'studio' ? 0.6 : 0, -RAD + 1); f.rotation.y = 0.8; if (ctx.scene.fog && ctx.fogAbove) { ctx.scene.fog.color.copy(ctx.fogAbove.c); ctx.scene.fog.near = ctx.fogAbove.n; ctx.scene.fog.far = ctx.fogAbove.f; } },
     bot(dt, ctx, I) {
       const p = ctx.pos;
       if (ctx.air < 0.28 || ctx.surf) { ctx.surf = ctx.air < 0.95; I.altD = true; return; }
@@ -110,6 +113,7 @@
       // Kamera-Gieren auf das Ziel drehen und vorwärts
       const want = Math.atan2(dx, dz); let da = ((want - ctx.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
       I.lx = -UL.clamp(da, -0.1, 0.1);
+      if (Math.hypot(dx, dy, dz) < 0.95) { I.okD = true; return; }
       if (Math.abs(da) < 0.8) I.my = -1;
       if (dy < -0.3) I.okD = true; else if (dy > 0.3) I.altD = true;
     }

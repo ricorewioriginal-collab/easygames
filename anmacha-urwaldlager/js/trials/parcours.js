@@ -10,7 +10,7 @@
   const yawAt = s => { const a = s / RC; return Math.atan2(Math.cos(a), -Math.sin(a)); };
 
   UL.Trials.reg('parcours', {
-    orbit: true,
+    orbit: true, goal: true,
     env: (theme) => theme === 'studio' ? { radius: RC + W + 4 } : { tod: 'day', radius: RC + 7, clear: [{ x: 0, z: 0, r: RC + W + 2, k: 0.4 }], seed: 88, density: 0.8 },
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
@@ -37,7 +37,7 @@
       for (let i = 0; i < n; i++) ctx.obs.push(this.build(ctx, order[i], 7 + i * gap));
       // Sterne: Lücken zwischen Hindernissen, über Stämmen, unter Balken, in freien Spuren
       const cand = [];
-      const laps = ctx.short ? 1 : 2;
+      const laps = ctx.short ? 1 : 3;
       for (let lap = 0; lap < laps; lap++) {
         ctx.obs.forEach((o, i) => {
           const mid = o.s + gap / 2;
@@ -130,11 +130,12 @@
       if (ctx.s >= C * (ctx.lap + 1)) {
         ctx.lap++;
         if (ctx.lap >= ctx.laps) { ctx.end('ziel'); }
-        else { UL.UI.banner('🏁 Letzte Runde!', '', 1400); UL.Audio.sfx('gong'); ctx.starObjs.forEach(s => { if (s.userData.lap === ctx.lap) s.visible = true; else if (s.userData.lap < ctx.lap) s.visible = false; }); }
+        else { UL.UI.banner(ctx.lap === ctx.laps - 1 ? '🏁 Letzte Runde!' : '💦 Regenmaschine an!', ctx.lap === 1 ? 'Der Boden wird rutschig' : '', 1400); UL.Audio.sfx('gong'); ctx.starObjs.forEach(s => { if (s.userData.lap === ctx.lap) s.visible = true; else if (s.userData.lap < ctx.lap) s.visible = false; }); }
       }
       // Sterne
       const body = new T.Vector3().copy(fig.root.position); body.y += ctx.duck > 0.5 ? 0.45 : 0.9;
       for (const s of ctx.starObjs) { if (!s.visible) continue; s.rotation.y += dt * 2; if (s.userData.lap === ctx.lap && s.position.distanceTo(body) < 0.8) { s.visible = false; ctx.addStar(s.position); } }
+      if (ctx.lap >= 1) { const q = fig.root.position; for (let i = 0; i < 3; i++) ctx.stage.parts.burst(q.x + UL.rand(-4, 4), 4.5, q.z + UL.rand(-4, 4), 2, 0.2, -4, [0xbfe0ee]); if (ctx.stun <= 0) ctx.lat = UL.clamp(ctx.lat + Math.sin(ctx.t * 1.7) * 0.55 * ctx.lap * dt, -W + 0.35, W - 0.35); }
       this.place(ctx, dt);
       if (!fig.one && ground) fig.move(ctx.sp * (ctx.duck > 0.5 ? 0.6 : 1));
       ctx.meters = [{ label: '🏁 Strecke', v: UL.clamp(ctx.s / (C * ctx.laps), 0, 1), color: '#5ad1ff' }];

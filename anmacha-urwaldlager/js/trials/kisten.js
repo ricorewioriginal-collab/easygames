@@ -16,7 +16,9 @@
     add(t, IN.h, IN.d, -IN.w / 2 - t / 2, IN.h / 2, 0);
     add(t, IN.h, IN.d, IN.w / 2 + t / 2, IN.h / 2, 0);
     // Stroh am Boden
-    const straw = new T.Mesh(new T.PlaneGeometry(IN.w, IN.d), R.mat(0x8a6a36)); straw.rotation.x = -Math.PI / 2; straw.position.y = 0.005; g.add(straw);
+    const straw = new T.Mesh(new T.PlaneGeometry(IN.w, IN.d), R.mat(0x5a4222)); straw.rotation.x = -Math.PI / 2; straw.position.y = 0.005; g.add(straw);
+    const hm = new T.InstancedMesh(new T.BoxGeometry(0.17, 0.003, 0.005), new T.MeshLambertMaterial({ color: 0xffffff }), 260), MM = new T.Matrix4(), QQ = new T.Quaternion(), PP = new T.Vector3(), SS = new T.Vector3(1, 1, 1), CC = new T.Color();   // echte Strohhalme
+    for (let i = 0; i < 260; i++) { QQ.setFromEuler(new T.Euler(0, Math.random() * 6.28, (Math.random() - 0.5) * 0.12)); PP.set((Math.random() - 0.5) * (IN.w - 0.14), 0.008 + Math.random() * 0.02, (Math.random() - 0.5) * (IN.d - 0.14)); hm.setMatrixAt(i, MM.compose(PP, QQ, SS)); hm.setColorAt(i, CC.setHSL(0.11 + Math.random() * 0.02, 0.5, 0.3 + Math.random() * 0.28).convertSRGBToLinear()); } g.add(hm);
     return g;
   }
 
@@ -56,7 +58,9 @@
     return g;
   }
 
+  UL.Trials.hand = makeHand;   // auch im Madengrab
   UL.Trials.reg('kisten', {
+    walkIn: true,
     env: (theme) => theme === 'studio' ? {} : { tod: 'day', radius: 14, clear: [{ x: 0, z: 0, r: 6 }], seed: 21 },
     setup(ctx) {
       const sc = ctx.scene, n = ctx.max;
@@ -208,17 +212,24 @@
         ctx.ekel = UL.clamp(ctx.ekel + touch * dt * 0.55 * ctx.k - dt * 0.12, 0, 1);
         if (touch > 0.3 && ctx.t - (ctx._yk || 0) > 2.2 && Math.random() < dt * 1.5) { ctx._yk = ctx.t; UL.Audio.sfx(Math.random() < 0.5 ? 'yuck' : 'gasp'); if (Math.random() < 0.5) UL.Trials.shout(UL.pick(['Iiih, es krabbelt!', 'Bäh, glibberig!', 'Das bewegt sich!']), 'green'); }
         if (touch > 0.9 && Math.random() < dt * 3) UL.Audio.sfx('crunch');
-        if (ctx.ekel >= 1) { ctx.ekel = 0.45; ctx.stun = 2.2; ctx.grab = 0; ctx.bad('Iiiih! Hand zurückgezogen!', 'yuck'); }
-        // Stern greifen
-        if (ctx.grab > 0.15 && ctx.grab < 0.32 && !b.done) {
+        if (ctx.ekel >= 1) { ctx.ekel = 0.45; ctx.stun = 2.2; ctx.grab = 0; if (b.lock) { b.lock = false; if (b._w) b._w.p *= 0.6; ctx.overlay(''); } ctx.bad('Iiiih! Hand zurückgezogen!', 'yuck'); }
+        // Stern sitzt auf einer Schraube: festhalten und losdrehen, während die Bewohner über die Hand krabbeln
+        if (b.lock) {
+          const s = b.star.position; ctx.hp.set(s.x - b.x, s.z); ctx.hand.position.set(s.x, b.y + 0.05, s.z); ctx.hand.userData.curl(0.9); ctx.hand.rotation.y = Math.sin(ctx.t * 9) * 0.35;
+          for (const q of b.bugs) { const dx = s.x - q.x, dz = s.z - q.z, d = Math.hypot(dx, dz); if (d > 0.05) q.r = Math.atan2(dx, dz) + (Math.random() - 0.5) * 1.5; }
+          ctx.ekel = UL.clamp(ctx.ekel + dt * 0.1 * ctx.k, 0, 1); b.star.rotation.z += dt * 2;
+          if (ctx.work(b, dt, { kind: 'turn', need: 1.25, icon: '🔩', label: 'Stern losschrauben' })) {
+            b.done = true; b.lock = false; ctx.addStar(s); b.star.visible = false; ctx.hand.visible = false;
+            UL.after(0.7, () => { if (ctx.running) { if (ctx.boxes.every(x => x.done)) ctx.end('alle'); else this.leave(ctx); } }); ctx.cur = -1; return;
+          }
+        }
+        else if (ctx.grab > 0.15 && ctx.grab < 0.32 && !b.done) {
           const s = b.star.position; if ((s.x - hx) ** 2 + (s.z - hz) ** 2 < 0.075 * 0.075) {
-            b.done = true; ctx.addStar(s); b.star.visible = false; 
-            ctx.hand.visible = false; UL.after(0.7, () => { if (ctx.running) { if (ctx.boxes.every(x => x.done)) ctx.end('alle'); else this.leave(ctx); } });
-            ctx.cur = -1; return;
+            b.lock = true; ctx.tap = null; UL.Audio.sfx('pick'); if (UL.In.rumble) UL.In.rumble(80, 0.3, 0.3);
           }
         }
       }
-      if (I.alt) { this.leave(ctx); return; }
+      if (I.alt) { b.lock = false; this.leave(ctx); return; }
       ctx.meters = [{ label: '🤢 Ekel', v: ctx.ekel, danger: ctx.ekel > 0.7 }];
       // Stern leuchtet leicht, wenn die Hand nah ist
       const d = Math.hypot(b.star.position.x - (b.x + ctx.hp.x), b.star.position.z - ctx.hp.y);
@@ -227,7 +238,7 @@
     finish(ctx) { removeEventListener('pointerdown', ctx._pd); ctx.hand.visible = false; ctx.player.root.visible = true; ctx.player.root.position.set(0, 0, 1.4); ctx.player.root.rotation.y = 0; ctx.player.play(ctx.stars >= ctx.max / 2 ? 'cheer' : 'hit'); },
     bot(dt, ctx, I) {
       if (ctx.mode !== 'box') { const t = ctx.boxes.find(x => !x.done), p = ctx.player.root.position; if (!t) return; const dx = t.x - p.x, dz = 1.0 - p.z; if (Math.abs(dx) > 0.2 || Math.abs(dz) > 0.3) { I.mx = UL.clamp(dx * 4, -1, 1); I.my = UL.clamp(dz * 4, -1, 1); } else I.ok = true; return; }
-      const b = ctx.boxes[ctx.cur]; if (!b || ctx.stun > 0) return;
+      const b = ctx.boxes[ctx.cur]; if (!b || ctx.stun > 0 || b.lock) return;
       const tx = b.star.position.x - b.x - ctx.hp.x, tz = b.star.position.z - ctx.hp.y, d = Math.hypot(tx, tz);
       if (d > 0.03) { I.mx = UL.clamp(tx * 12, -1, 1); I.my = UL.clamp(tz * 12, -1, 1); } else if (ctx.grab <= 0) I.ok = true;
     }

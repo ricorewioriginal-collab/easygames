@@ -64,6 +64,13 @@ TikTok LIVE ──► Brücke (tools/tiktok-bridge.mjs · Node / tools/tiktok-br
 
 Einbinden in `<spiel>/index.html` **nach** dem Spielcode: `<script src="tiktok.js"></script>`.
 
+### Abstimmungen und freier Chat: `onEvent` (optional)
+
+Entscheidet der Chat selbst etwas im Spiel (Zahl oder Name tippen), setzt das Spiel zusätzlich
+`window.EasyGamesStream.onEvent = (ev, profil) => …`. Es bekommt jedes LIVE-Ereignis (`{type:'chat', user, text}`, `gift`, `like` …) vor der
+normalen Belegung; `return true` heißt „erledigt“ (keine Einblendung, kein Chat-Befehl). Außerhalb einer Abstimmung `false` zurückgeben.
+Vorbild: **Urwaldlager** – `anmacha-urwaldlager/js/live.js` (Prüfungswahl, Rauswahl, Krönung, Zuschauer-Joker) und `tiktok.js`.
+
 ### Regeln
 
 - **`run(user, profil)`**: `user` = Anzeigename, `profil = { pic, handle }` – `pic` ist das TikTok-Profilbild (https, kann leer

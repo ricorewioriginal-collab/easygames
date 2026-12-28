@@ -14,7 +14,7 @@
   };
   Tags.del = (id) => { const t = Tags.list.get(id); if (t) { t.el.remove(); Tags.list.delete(id); } };
   Tags.clear = () => { Tags.list.forEach(t => t.el.remove()); Tags.list.clear(); };
-  Tags.bubble = (id, getPos, text, sec = 3) => Tags.set('b:' + id, getPos, UL.esc(text), 'bubble', sec);
+  Tags.bubble = (id, getPos, text, sec = 3) => (UL.talk && UL.talk(id, Math.min(sec, 0.6 + text.length * 0.055)), 0) || Tags.set('b:' + id, getPos, UL.esc(text), 'bubble', sec);
   Tags.update = (dt, cam) => {
     if (!cam) return;
     const w = innerWidth, h = innerHeight, vis = [];
@@ -51,7 +51,13 @@
   };
 
   // ---------- Figuren-Helfer ----------
-  UL.makeFig = (look, h) => new A.Figure(look, { height: h || 1.75 });
+  // Figur mit Kennung (wer spricht gerade?) – Moderatoren, Doc, Ranger und Camper bewegen beim Reden den Mund
+  const tagOf = look => { const D = UL.D; for (const c of D.HOSTS.concat([D.DOC, D.RANGER], D.CAST)) if (c.look === look) return c.id; const S = UL.Show && UL.Show.S, m = S && S.campers.find(c => c.look === look); return m ? m.id : ''; };
+  UL.makeFig = (look, h) => { const f = new A.Figure(look, { height: h || 1.75 }); f.tag = tagOf(look); return f; };
+  const talkers = new Map();
+  UL.talk = (id, sec) => { if (id) talkers.set(id, performance.now() + sec * 1000); };
+  UL.hush = id => talkers.delete(id);
+  UL.talkNow = id => !!id && (talkers.get(id) || 0) > performance.now();
   UL.faceTo = (fig, x, z) => { fig.root.rotation.y = Math.atan2(x - fig.root.position.x, z - fig.root.position.z); };
 
   // ---------- Moderationsposten ----------
@@ -68,7 +74,7 @@
         const front = R.sign(['URWALDLAGER', 'Die Promi-Show'], 2.6, 0.7, { w: 512, h: 140, font: '900 54px system-ui' }); front.position.set(0, 0.5, -0.55); sc.add(front);
         this.spot = new T.SpotLight(R.lin(0xfff2d0), 1.3, 30, 0.5, 0.6); this.spot.position.set(0, 9, 7); this.spot.target.position.set(0, 1, -1.5); sc.add(this.spot, this.spot.target);
       } else {
-        this.env = Env().jungle(sc, { tod, radius: 10, clear: [{ x: 0, z: 0, r: 6 }], seed: 11 });
+        this.env = Env().jungle(sc, { tod, radius: 10, clear: [{ x: 0, z: 1.5, r: 8.5, k: 0.5 }], seed: 11 });
         // Plattform aus Planken mit Geländer, Schild, Fackeln
         const wood = R.mat(0x8a5a32), dark = R.mat(0x5a3a1e);
         const deck = new T.Mesh(new T.BoxGeometry(7, 0.3, 4), wood); deck.position.set(0, 0.15, -1.5); deck.receiveShadow = deck.castShadow = true; sc.add(deck);

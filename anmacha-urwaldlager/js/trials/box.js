@@ -14,6 +14,7 @@
   }
 
   UL.Trials.reg('box', {
+    walkIn: true,
     env: (theme) => theme === 'studio' ? {} : { tod: 'day', radius: 14, clear: [{ x: 0, z: 0, r: 5 }], seed: 57 },
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
@@ -107,7 +108,7 @@
       if (ctx.panic >= 1 && ctx.stun <= 0) { ctx.stun = 2; ctx.panic = 0.55; ctx.grab = 0; R.shake = 1; ctx.bad('PANIKATTACKE!', 'scream'); UL.Trials.crawl(12, undefined, 2); }
       if (ctx.stun > 0) ctx.stun -= dt;
       // Kopf drehen (Stick oder Wischen), nicht beim ruhigen Atmen
-      if (ctx.stun <= 0 && !calm) {
+      if (ctx.stun <= 0 && !calm && !ctx.bite) {
         ctx.yaw -= I.mx * 1.9 * dt + I.lx * 1.2;
         ctx.pitch = UL.clamp(ctx.pitch - I.my * 1.3 * dt - I.ly * 0.8, -0.55, 0.45);
       } else if (ctx.stun > 0) { ctx.yaw += Math.sin(t * 17) * 0.02; }
@@ -118,13 +119,17 @@
       let aim = null, best = 0.18;
       for (const s of ctx.slots) { if (s.used) continue; const d = s.wp.clone().sub(cam.position).normalize(); const a = Math.acos(UL.clamp(d.dot(fw), -1, 1)); if (a < best) { best = a; aim = s; } }
       ctx.aim = aim;
+      if (ctx.bite) { ctx.aim = aim = ctx.bite; if (ctx.stun > 0 || calm) { ctx.bite = null; } }
       for (const s of ctx.slots) if (!s.used) s.o.scale.setScalar(s.o.userData.b * (s === aim ? 1.3 + Math.sin(t * 10) * 0.08 : 1));
-      if (aim && I.okD && ctx.stun <= 0 && !calm) {
+      if (ctx.bite) {   // festgebissen: Kopf hin und her, bis der Stern abreißt
+        ctx.yaw += Math.sin(t * 11) * 0.012; ctx.panic += 0.03 * ctx.k * dt;
+        if (ctx.work(aim, dt, { kind: 'wiggle', need: 1.1, icon: '😬', label: 'Stern abreißen' })) { aim.used = true; aim.o.visible = false; ctx.bite = null; ctx.addStar(aim.wp); UL.Audio.sfx('pick'); }
+      } else if (aim && I.okD && ctx.stun <= 0 && !calm) {
         ctx.grab += dt;
         if (aim.trap) { aim.used = true; aim.o.visible = false; ctx.grab = 0; ctx.panic = Math.min(1, ctx.panic + 0.3); UL.Trials.crawl(10, ['spider', 'roach'], 3); ctx.bad('Ins Spinnennest gebissen!', 'scream'); }
-        else if (ctx.grab > 0.6) { aim.used = true; aim.o.visible = false; ctx.grab = 0; ctx.addStar(aim.wp); UL.Audio.sfx('pick'); }
+        else if (ctx.grab > 0.25) { ctx.grab = 0; ctx.bite = aim; UL.Audio.sfx('crunch'); }
       } else ctx.grab = Math.max(0, ctx.grab - dt * 2);
-      ctx.overlay(`<div class="reticle ${aim ? (aim.trap ? 'bad' : 'on') : ''}"></div><div class="lbl">${ctx.stun > 0 ? '😱 PANIK – gleich geht’s weiter …' : calm ? '😮‍💨 Ruhig atmen …' : aim ? (aim.trap ? '🕷️ Achtung: Nest!' : `⭐ Aktion halten: mit den Zähnen ziehen <span class="bar"><i style="width:${Math.round(ctx.grab / 0.6 * 100)}%"></i></span>`) : 'Kopf drehen und einen Stern anpeilen'}</div>`);
+      if (!ctx.bite) ctx.overlay(`<div class="reticle ${aim ? (aim.trap ? 'bad' : 'on') : ''}"></div><div class="lbl">${ctx.stun > 0 ? '😱 PANIK – gleich geht’s weiter …' : calm ? '😮‍💨 Ruhig atmen …' : aim ? (aim.trap ? '🕷️ Achtung: Nest!' : `⭐ ${UL.In.glyph('ok')} zubeißen`) : 'Kopf drehen und einen Stern anpeilen'}</div>`);
       ctx.meters = [{ label: '😱 Panik', v: ctx.panic, danger: ctx.panic > 0.75, color: ctx.panic > 0.75 ? '#ff4a4a' : '#ffb03a' }];
       const left = ctx.slots.filter(s => !s.used && !s.trap).length;
       if (left + ctx.stars < ctx.max) ctx.end('leer');
@@ -132,7 +137,7 @@
     },
     finish(ctx) { ctx.player.root.visible = true; ctx.cam.near = 0.1; ctx.cam.updateProjectionMatrix(); },
     bot(dt, ctx, I) {
-      if (ctx.panic > 0.8) { I.altD = true; return; }
+      if (ctx.panic > 0.8) { I.altD = true; return; } if (ctx.bite) return;
       const cam = ctx.cam;
       let best = null, ba = 9;
       for (const s of ctx.slots) { if (s.used || s.trap) continue; const yaw = Math.atan2(-s.wp.x, -s.wp.z); let dy = yaw - ctx.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) < ba) { ba = Math.abs(dy); best = { s, dy }; } }
