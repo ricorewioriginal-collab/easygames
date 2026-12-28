@@ -36,7 +36,7 @@ export function materials(base = 'assets/tex/') {
     glass: new T.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.16, envMapIntensity: 1.6, depthWrite: false, side: T.DoubleSide }),
     lambert: new T.MeshLambertMaterial({ vertexColors: true })
   };
-  M.rope.map.wrapS = M.rope.map.wrapT = T.RepeatWrapping; return M;
+  M.mat.color.setScalar(2.4); M.rope.map.wrapS = M.rope.map.wrapT = T.RepeatWrapping; return M;
 }
 
 // ---------------------------------------------------------------- Geometrien
