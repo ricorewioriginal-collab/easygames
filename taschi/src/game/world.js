@@ -431,10 +431,16 @@ export class World {
     else if (this.current?.interior) y = Math.min(y, (this.current.interior.h || 5) - 0.2);
     this.camera.position.set(x, y, z); this.camera.lookAt(t);
   }
+  // Hochformat (Handy): weiterer Blickwinkel, damit Horizont und Umgebung zu sehen sind
+  fitCamera() {
+    const c = this.camera, a = c.aspect, fov = a >= 1 ? 52 : this.current?.type === 'interior' ? 74 : 52 + Math.min(1, (1 - a) * 2) * 14;
+    if (Math.abs(c.fov - fov) > 0.1) { c.fov = fov; c.updateProjectionMatrix(); }
+  }
   snapCamera() { this.updateCamera(1, { x: 0, y: 0, zoom: 0 }, true); }
   updateCamera(dt, look, snap = false) {
     const c = this.cam, p = this.player.root.position;
     const s = this.game.settings;
+    this.fitCamera();
     c.yaw -= look.x; c.pitch = Math.max(0.12, Math.min(1.15, c.pitch + look.y * (s.get('invertY') ? -1 : 1)));
     const base = (this.current?.type === 'interior' ? 7 : 9.5) * s.get('camDistance');
     c.dist = Math.max(4, Math.min(16, (c.dist || base) + look.zoom * 2));
@@ -462,6 +468,9 @@ export class World {
     this.camera.position.set(px, cy, pz);
     if (c.shake > 0) { c.shake -= dt; this.camera.position.x += (Math.random() - 0.5) * c.shake; this.camera.position.y += (Math.random() - 0.5) * c.shake; }
     this.camera.lookAt(c.target);
+    // drinnen: Begleiter ausblenden, wenn er direkt vor der Kamera steht
+    if (this.follower && !this.mount && this.current?.type === 'interior') { const f = this.follower.c.root, close = TMP.copy(f.position).setY(f.position.y + 0.8).distanceTo(this.camera.position) < 3.4; if (close && f.visible) { f.visible = false; f.userData.tooClose = true; } else if (!close && f.userData.tooClose) { f.visible = true; f.userData.tooClose = false; } }
+    else if (this.follower?.c.root.userData.tooClose) { this.follower.c.root.visible = true; this.follower.c.root.userData.tooClose = false; }
   }
 
   // ------------------------------------------------------------------ interactions

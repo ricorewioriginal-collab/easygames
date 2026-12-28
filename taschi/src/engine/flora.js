@@ -6,6 +6,7 @@ import { THREE } from './three.js';
 import { Builder, matrix, lumpy, capsule, smoothNormals } from './geometry.js';
 import { LEAF_CELLS, leafUV } from './textures.js';
 import { createRng } from '../core/rng.js';
+import { foliageMaterial, foliageDepthMaterial } from './materials.js';
 
 const C = (c) => new THREE.Color(c);
 export const shade = (c, f) => C(c).multiplyScalar(f).getHex();
@@ -94,6 +95,12 @@ function glowPart(b, geo, color, k, m) { const g = geo.index ? geo.toNonIndexed(
 
 // Ferne Stufe einer Laubkrone: Kern plus wenige große Karten
 const farCrown = (b, o) => crown(b, { ...o, n: o.n || 9, size: 0.95, core: 0.82, coreColor: shade(o.color, 0.8) });
+
+// Laub für Bäume in Städten und Wahrzeichen: { x, y, z, r, color, top, cell? }
+export function leafMesh(specs) {
+  const b = new Builder(); specs.forEach((o, i) => crown(b, { n: 30, seed: 200 + i, sy: 0.75, size: 0.55, ...o, cell: LEAF_CELLS[o.cell || 'broad'] }));
+  const m = new THREE.Mesh(b.build(), foliageMaterial({ sway: 0.35 })); m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = foliageDepthMaterial(0.35); return m;
+}
 
 const TREES = {
   oak(h, l, p) { trunk(h, 2.8, 0.32, p.bark, { seed: 1 }); limb(h, 0.13, 1.5, p.bark, 0.05, 1.9, 0, -0.9); limb(h, 0.12, 1.4, p.bark, 0, 2.1, 0, 0.85, 0.6);

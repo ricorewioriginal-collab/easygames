@@ -3,6 +3,7 @@
 // vertex-gefärbten Teilen (wenige Draw-Calls), Vorderseite zeigt nach +z.
 import { THREE } from './three.js';
 import { Builder, matrix, roofGeometry, lumpy } from './geometry.js';
+import { leafMesh } from './flora.js';
 import { envMaterial, glowMaterial, waterMaterial } from './materials.js';
 import { windowMaterial, pavilion } from './buildings.js';
 
@@ -13,6 +14,7 @@ function pack(b, glow, extra = []) {
   const g = new THREE.Group();
   if (!b.empty) { const m = new THREE.Mesh(b.build(), envMaterial({ scale: 0.7, strength: 0.32 })); m.castShadow = true; m.receiveShadow = true; g.add(m); }
   if (glow && !glow.empty) g.add(new THREE.Mesh(glow.build(), windowMaterial));
+  if (b.leaves) g.add(leafMesh(b.leaves));
   for (const e of extra) g.add(e);
   return g;
 }
@@ -213,8 +215,8 @@ const VENUES = {
     for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; b.box(0.08, 0.32, 5.4, 0x7a5a3c, Math.sin(a) * 2.8, 0.36, Math.cos(a) * 2.8, a); }
     b.cyl(1.5, 2.2, 13, 0x6a4a32, 0, 6.5, -5.4, 12);
     for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; b.add(new THREE.CylinderGeometry(0.3, 0.6, 3.2, 6), 0x5e4230, matrix(Math.sin(a) * 2, 0.6, -5.4 + Math.cos(a) * 2, Math.cos(a) * 0.9, 0, -Math.sin(a) * 0.9)); }
-    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; b.sphere(2.6 + (i % 3) * 0.6, [0x5aa154, 0x4e8f48, 0x6fb35a][i % 3], Math.sin(a) * 4, 12 + (i % 2) * 1.4, -5.4 + Math.cos(a) * 3.4, 1, 0.7, 1, 9); }
-    b.sphere(3.6, 0x5aa154, 0, 14.2, -5.4, 1, 0.75, 1, 10);
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; if (i % 2) b.leaf({ r: 3.4, n: 40, size: 0.4, color: 0x459a42, top: 0xa8e060, x: Math.sin(a) * 4, y: 12.6, z: -5.4 + Math.cos(a) * 3.4 }); }
+    b.leaf({ r: 4, n: 46, size: 0.38, color: 0x4aa046, top: 0xb4ea66, y: 14.2, z: -5.4 });
     for (let k = 0; k < 10; k++) { const a = Math.PI * 0.2 + k / 9 * Math.PI * 1.6; b.cyl(0.1, 0.12, 1.4, 0x6a4a32, Math.sin(a) * 5.3, 1.1, Math.cos(a) * 5.3, 6); }
     for (let k = 0; k < 9; k++) { const a0 = Math.PI * 0.2 + k / 9 * Math.PI * 1.6, a1 = Math.PI * 0.2 + (k + 1) / 9 * Math.PI * 1.6; const x0 = Math.sin(a0) * 5.3, z0 = Math.cos(a0) * 5.3, x1 = Math.sin(a1) * 5.3, z1 = Math.cos(a1) * 5.3; b.add(new THREE.CylinderGeometry(0.04, 0.04, Math.hypot(x1 - x0, z1 - z0), 4), 0xd8c49a, matrix((x0 + x1) / 2, 1.6, (z0 + z1) / 2, Math.PI / 2, Math.atan2(x1 - x0, z1 - z0), 0)); }
     for (let k = 0; k < 6; k++) { const a = Math.PI * 0.6 + k / 5 * Math.PI * 0.8, x = Math.sin(a) * 3.2, z = -5.4 + Math.cos(a) * 3.2; b.box(0.03, 3, 0.03, 0x6a5a40, x, 8.2, z); glow.sphere(0.22, 0xffe08a, x, 6.6, z, 1, 1.2, 1, 8); }
@@ -331,8 +333,8 @@ export function centrepiece(kind, pal, fountain) {
       b.cyl(3, 3.2, 0.6, 0xa8a296, 0, 0.3, 0, 20); b.cyl(2.7, 2.7, 0.1, 0x6f9a4a, 0, 0.6, 0, 20);
       b.add(new THREE.CylinderGeometry(0.35, 0.6, 3.2, 8), 0x5a3a2c, matrix(0, 2.1, 0, 0.08, 0, 0.05));
       for (const [x, z, a] of [[0.8, 0.3, 0.7], [-0.7, -0.4, -0.8], [0.1, -0.8, 0.6]]) b.add(new THREE.CylinderGeometry(0.15, 0.25, 2, 6), 0x5a3a2c, matrix(x * 0.6, 3.8, z * 0.6, z * a, 0, -x * a));
-      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; b.sphere(1.1 + (i % 3) * 0.25, [0xf7b3cc, 0xf5a0bd, 0xfccde0][i % 3], Math.cos(a) * 1.5, 4.6 + (i % 2) * 0.6, Math.sin(a) * 1.5, 1, 0.8, 1, 8); }
-      b.sphere(1.5, 0xfccde0, 0, 5.6, 0, 1, 0.8, 1, 9);
+      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; b.leaf({ r: 1.4, n: 26, cell: 'petal', color: 0xf598bc, top: 0xffdcea, coreColor: 0xc87a98, x: Math.cos(a) * 1.6, y: 4.6 + (i % 2) * 0.5, z: Math.sin(a) * 1.6 }); }
+      b.leaf({ r: 1.7, n: 34, cell: 'petal', color: 0xf7a8c8, top: 0xffe2ee, y: 5.6, coreColor: 0xd88aa8 });
       for (let i = 0; i < 14; i++) { const a = i * 2.3, r = 0.8 + (i % 4) * 0.5; b.add(new THREE.CircleGeometry(0.12, 5), 0xf7b3cc, matrix(Math.cos(a) * r, 0.67, Math.sin(a) * r, -Math.PI / 2, 0, a)); }
       break;
     }
@@ -403,7 +405,7 @@ export function centrepiece(kind, pal, fountain) {
       basin(2.6, 0x8a7a5a);
       for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; b.add(new THREE.CylinderGeometry(0.25, 0.6, 3.6, 6), 0x6a4a32, matrix(Math.cos(a) * 1.6, 1.4, Math.sin(a) * 1.6, Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55)); }
       b.cyl(0.4, 0.7, 2.4, 0x5e4230, 0, 3.2, 0, 8);
-      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; b.sphere(1 + (i % 2) * 0.3, [0x5aa154, 0x6fb35a, 0x4e8f48][i % 3], Math.cos(a) * 1, 4.6 + (i % 2) * 0.4, Math.sin(a) * 1, 1, 0.75, 1, 8); }
+      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; b.leaf({ r: 1.3, n: 22, color: 0x459a42, top: 0xa8e060, x: Math.cos(a), y: 4.6 + (i % 2) * 0.4, z: Math.sin(a) }); }
       for (let k = 0; k < 6; k++) glow.sphere(0.1, 0xd6f07a, Math.cos(k * 1.1) * 2, 2.2 + (k % 3) * 0.6, Math.sin(k * 1.1) * 2, 1, 1, 1, 5);
       break;
     }
@@ -510,7 +512,7 @@ export function townDecor(kind, i, b, glow, x, y, z, a) {
     case 'blossom': {
       const [px, pz] = at(0, 0);
       if (v) { b.cyl(0.3, 0.4, 0.3, 0x9a948a, px, y + 0.15, pz, 6); b.cyl(0.1, 0.12, 0.7, 0x9a948a, px, y + 0.6, pz, 6); b.box(0.55, 0.45, 0.55, 0xa8a296, px, y + 1.15, pz, a); glow.box(0.38, 0.3, 0.57, 0xffd890, px, y + 1.15, pz, a); b.add(new THREE.ConeGeometry(0.55, 0.4, 4), 0x8a847a, matrix(px, y + 1.55, pz, 0, a + Math.PI / 4, 0)); }
-      else for (let k = 0; k < 3; k++) { const [qx, qz] = at((k - 1) * 0.55, (k % 2) * 0.2); b.sphere(0.5, [0xf7b3cc, 0xfccde0, 0xf5a0bd][k], qx, y + 0.45, qz, 1, 0.85, 1, 8); }
+      else for (let k = 0; k < 3; k++) { const [qx, qz] = at((k - 1) * 0.55, (k % 2) * 0.2); b.leaf({ r: 0.55, n: 12, cell: 'petal', color: [0xf7a0c4, 0xfcc0da, 0xf58ab4][k], top: 0xffe2ee, coreColor: 0x6a9a58, x: qx, y: y + 0.42, z: qz }); }
       return;
     }
     case 'forest': {

@@ -47,6 +47,8 @@ export class Builder {
   box(w, h, d, color, x, y, z, ry = 0, opts) { return this.add(new THREE.BoxGeometry(w, h, d), color, matrix(x, y, z, 0, ry, 0), opts); }
   cyl(rt, rb, h, color, x, y, z, seg = 8, opts) { return this.add(new THREE.CylinderGeometry(rt, rb, h, seg), color, matrix(x, y, z), opts); }
   sphere(r, color, x, y, z, sx = 1, sy = 1, sz = 1, seg = 8, opts) { return this.add(new THREE.SphereGeometry(r, seg, Math.max(4, seg - 2)), color, matrix(x, y, z, 0, 0, 0, sx, sy, sz), opts); }
+  // Laubkrone vormerken (flora.js › leafMesh baut daraus Blattwerk statt Kugeln)
+  leaf(o) { (this.leaves ||= []).push(o); return this; }
   build() { return mergeGeometries(this.parts); }
   get empty() { return !this.parts.length; }
 }

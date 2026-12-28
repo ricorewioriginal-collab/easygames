@@ -4,6 +4,7 @@ import { THREE } from './three.js';
 import { Builder, matrix, roofGeometry, roofSolid, lumpy } from './geometry.js';
 import { envMaterial, glowMaterial, waterMaterial } from './materials.js';
 import { signTexture, emblemTexture } from './textures.js';
+import { leafMesh } from './flora.js';
 
 const C = (c) => new THREE.Color(c);
 const shade = (c, f) => C(c).multiplyScalar(f).getHex();
@@ -18,6 +19,7 @@ function finish(group, b, glass) {
   const mesh = new THREE.Mesh(b.build(), envMaterial({ scale: 0.7, strength: 0.32, kind: 'house' }));
   mesh.castShadow = true; mesh.receiveShadow = true;
   group.add(mesh);
+  if (b.leaves) group.add(leafMesh(b.leaves));
   if (glass && !glass.empty) { const gm = new THREE.Mesh(glass.build(), windowMaterial); group.add(gm); }
   return group;
 }
@@ -115,7 +117,7 @@ export function house(pal, style = 'timber', variant = 0, w = 8, d = 7) {
     b.box(0.9, 0.2, 0.9, shade(pal.stone || 0x9b958a, 0.8), w * 0.22, 0.4 + wallH + roofH * 0.7 + 0.85, -d * 0.18);
   }
   if (style === 'basalt') { glass.box(0.5, 0.18, 0.5, 0xff7a2f, w * 0.22, 0.4 + wallH + roofH * 0.7 + 1, -d * 0.18); for (const sx of [-1, 1]) glass.box(0.08, wallH * 0.7, 0.06, 0xff8a3a, sx * w * 0.42, 0.4 + wallH * 0.5, d / 2 + 0.04); }
-  if (style === 'treehouse') for (let i = 0; i < 5; i++) b.sphere(1.2 + (i % 2) * 0.4, [0x5aa154, 0x6fb35a, 0x4e8f48][i % 3], (i - 2) * w * 0.22, 0.4 + wallH + roofH * 0.55 + (i % 2) * 0.5, -d * 0.35 + (i % 3) * 0.3, 1, 0.75, 1, 8);
+  if (style === 'treehouse') for (let i = 0; i < 5; i++) b.leaf({ r: 1.4 + (i % 2) * 0.4, color: 0x4a9a40, top: 0xa4dc5a, x: (i - 2) * w * 0.22, y: 0.4 + wallH + roofH * 0.55 + (i % 2) * 0.5, z: -d * 0.35 + (i % 3) * 0.3 });
   doorAt(b, 0, round ? d / 2 - 0.05 : d / 2, pal);
   const fz = round ? d / 2 * Math.sqrt(1 - 0.36) : d / 2;
   windowAt(b, glass, -w * 0.3, 2.2, fz, 1.1, 1.0, pal);
@@ -550,8 +552,7 @@ export function landmark(kind, pal) {
       const t = new Builder();
       t.cyl(2.6, 4, 22, 0x6a4a32, 0, 11, 0, 14, { shade: 0.35 });
       for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; t.add(new THREE.CylinderGeometry(0.4, 1.3, 6, 7), 0x5a3e2a, matrix(Math.cos(a) * 3.6, 1.4, Math.sin(a) * 3.6, Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9)); }
-      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.3; t.add(lumpy(new THREE.IcosahedronGeometry(5, 1), 0.18, i), i % 2 ? shade(pal.grass, 0.75) : shade(pal.grass, 0.9), matrix(Math.cos(a) * 6, 22 + (i % 2) * 3, Math.sin(a) * 6, 0, 0, 0, 1.2, 0.7, 1.2), { shade: 0.35 }); }
-      t.add(lumpy(new THREE.IcosahedronGeometry(6, 1), 0.18, 9), shade(pal.grass, 0.85), matrix(0, 27, 0, 0, 0, 0, 1.2, 0.7, 1.2), { shade: 0.35 });
+      g.add(leafMesh([...Array(6).keys()].map(i => { const a = i / 6 * Math.PI * 2 + 0.3; return { x: Math.cos(a) * 6, y: 22 + (i % 2) * 3, z: Math.sin(a) * 6, r: 5, n: 46, size: 0.36, color: 0x3f9040, top: 0xa8e060 }; }).concat({ y: 27, r: 6.4, sx: 1.2, sz: 1.2, n: 60, size: 0.34, color: 0x459a44, top: 0xb8ee6a })));
       for (let k = 0; k < 3; k++) { t.cyl(4.6, 4.6, 0.3, 0x8a6a48, 0, 6 + k * 5, 0, 16); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; t.cyl(0.06, 0.06, 1, 0x6e4e36, Math.cos(a) * 4.5, 6.6 + k * 5, Math.sin(a) * 4.5, 4); } }
       const m = add(new THREE.Mesh(t.build(), envMaterial()));
       void m;

@@ -15,6 +15,7 @@ import { loadItem } from '../engine/kaykit.js';
 import { townOf } from '../data/towns.js';
 import { Builder, matrix } from '../engine/geometry.js';
 import { lookOf } from '../engine/look.js';
+import { leafMesh } from '../engine/flora.js';
 import { envMaterial, waterMaterial, iceMaterial, lavaMaterial, glowMaterial, foliageMaterial } from '../engine/materials.js';
 import { createRng } from '../core/rng.js';
 import { distToPolyline } from '../core/noise.js';
@@ -171,6 +172,7 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
       lamps.forEach((p, i) => { const q = lamps[(i + 1) % lamps.length]; TS.bunting(benches, town.bunting, p.x, H(p.x, p.z) + 3.3, p.z, q.x, H(q.x, q.z) + 3.3, q.z, 0.9); });
     }
     const bm = new THREE.Mesh(benches.build(), envMaterial()); bm.castShadow = true; bm.receiveShadow = true; root.add(bm);
+    if (benches.leaves) root.add(leafMesh(benches.leaves));
     const lm = new THREE.Mesh(lampB.build(), envMaterial()); lm.castShadow = true; root.add(lm);
     root.add(new THREE.Mesh(lampGlow.build(), BLD.windowMaterial));
   }

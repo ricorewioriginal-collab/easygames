@@ -2,6 +2,7 @@
 // research station and the Star League hall. Each interior returns its 3D
 // group, a rectangle-based collision grid, spawn/exit points, NPC slots and
 // interaction points.
+import { leafMesh } from '../engine/flora.js';
 import { THREE } from '../engine/three.js';
 import { Builder, matrix, lumpy } from '../engine/geometry.js';
 import { envMaterial, glowMaterial } from '../engine/materials.js';
@@ -42,7 +43,7 @@ function room(b, w, d, h, { wall, floor, trim, floorKind = 'tile' }) {
   return g;
 }
 function door(b, x, z, color = 0x6a4a32) { b.box(2.2, 2.6, 0.15, shade(color, 0.8), x, 1.3, z); b.box(1.8, 2.4, 0.18, color, x, 1.2, z); b.box(2.6, 0.08, 1.6, 0xb84a4a, x, 0.04, z - 1); }
-function plant(b, x, z, s = 1) { b.cyl(0.3 * s, 0.25 * s, 0.5 * s, 0xb87a4a, x, 0.25 * s, z, 10); b.sphere(0.45 * s, 0x4f9a5a, x, 0.85 * s, z, 1, 1.1, 1, 8); b.sphere(0.3 * s, 0x6fb35a, x + 0.2 * s, 1.15 * s, z, 1, 1, 1, 7); }
+function plant(b, x, z, s = 1) { b.cyl(0.3 * s, 0.25 * s, 0.5 * s, 0xb87a4a, x, 0.25 * s, z, 10); b.leaf({ x, y: 0.95 * s, z, r: 0.55 * s, sy: 1.1, n: 18, color: 0x4a9a4a, top: 0xa4dc6a }); }
 function table(b, x, z, w = 1.6, d = 1, color = 0x9a6a44) { b.box(w, 0.1, d, color, x, 0.8, z); for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) b.box(0.08, 0.8, 0.08, shade(color, 0.8), x + sx * (w / 2 - 0.1), 0.4, z + sz * (d / 2 - 0.1)); }
 function shelf(b, x, z, w = 2.4, ry = 0, colors = [0xd8483a, 0x3a7fd0, 0xf0c040, 0x5ac88a]) {
   const rot = (dx, dz) => [x + Math.cos(ry) * dx + Math.sin(ry) * dz, z - Math.sin(ry) * dx + Math.cos(ry) * dz];
@@ -53,7 +54,7 @@ function sofa(b, x, z, ry = 0, color = 0x3a7fd0) { b.box(2.2, 0.5, 0.9, color, x
 function bed(b, x, z, color = 0xe86a6a) { b.box(1.2, 0.5, 2.2, 0x8a6444, x, 0.25, z); b.box(1.1, 0.2, 1.6, color, x, 0.55, z + 0.25); b.box(1, 0.2, 0.45, 0xffffff, x, 0.6, z - 0.75); }
 function poster(group, text, x, y, z, ry, bg) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), new THREE.MeshBasicMaterial({ map: signTexture(text, { bg, font: 46 }) })); m.position.set(x, y, z); m.rotation.y = ry; group.add(m); }
 
-function finish(group, b) { const m = new THREE.Mesh(b.build(), envMaterial({ scale: 1, strength: 0.25 })); m.castShadow = true; m.receiveShadow = true; group.add(m); return group; }
+function finish(group, b) { const m = new THREE.Mesh(b.build(), envMaterial({ scale: 1, strength: 0.25 })); m.castShadow = true; m.receiveShadow = true; group.add(m); if (b.leaves) group.add(leafMesh(b.leaves)); return group; }
 
 export function buildInterior(kind, regionId, save) {
   const region = REGIONS[Math.min(15, regionId)] || REGIONS[0];

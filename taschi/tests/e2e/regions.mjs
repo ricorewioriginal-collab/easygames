@@ -3,7 +3,7 @@
 import { startSeeded } from './helpers.mjs';
 const [dir, list = '', profile = 'high', w = 960, h = 540, hour = 11, viewArg = 'town,route,mark'] = process.argv.slice(2);
 const ids = list ? list.split(',').map(Number) : [...Array(16).keys()];
-const t = await startSeeded({ width: +w, height: +h }, (s) => { for (let r = 0; r < 17; r++) s.trainers['amb_' + r] = true; });
+const t = await startSeeded({ width: +w, height: +h, touch: process.env.TOUCH === '1' }, (s) => { for (let r = 0; r < 17; r++) s.trainers['amb_' + r] = true; });
 const { page, errors, close } = t;
 const frames = (n) => page.evaluate((n) => new Promise(r => { const f = () => (--n <= 0 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
 let failed = 0;
