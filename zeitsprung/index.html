@@ -30,6 +30,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tiktok.css">
 <script src="../cloud/fire-peer.js"></script>
 <script>window.EASYGAMES_PAD_NORMAL_ONLY = 1;</script>
 <script src="../gamepad.js"></script>
@@ -48,6 +49,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <span class="onair"><i></i>ON AIR</span>
     <button id="btnHome" class="hud-btn" type="button" aria-label="Hauptmenü" title="Hauptmenü (M)">⌂</button>
     <button id="btnPair" class="hud-btn" type="button" aria-label="Online und Handys" title="🌐 Online & Handys">🌐</button>
+    <button id="btnLive" class="hud-btn" type="button" aria-label="TikTok LIVE" title="TikTok LIVE">🎵</button>
     <button id="btnVoice" class="hud-btn" type="button" aria-label="Moderation an oder aus" aria-pressed="true" title="Moderation">🎙</button>
     <button id="btnFull" class="hud-btn" type="button" aria-label="Vollbild" title="Vollbild">⛶</button>
     <button id="btnSettings" class="hud-btn" type="button" aria-label="Einstellungen" title="Einstellungen">⚙</button>
@@ -77,6 +79,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="menu-actions">
       <button id="menuPlay" class="btn btn-main" type="button">▶ Show starten</button>
       <button id="menuOnline" class="btn btn-glass" type="button">🌐 Online & Handys</button>
+      <button id="menuLive" class="btn btn-glass" type="button">🎵 TikTok LIVE</button>
       <button id="menuGuide" class="btn btn-glass" type="button">📖 Anleitung</button>
       <a id="menuExtra" class="btn btn-glass" hidden></a>
     </div>
@@ -89,10 +92,12 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <div class="panel setup-panel">
     <div class="panel-head"><span class="kicker" id="setupKicker">SHOW VORBEREITEN</span><button id="setupBack" class="link-btn" type="button">← Ausgaben</button></div>
     <h2 id="setupTitle">Wer spielt mit?</h2>
+    <p class="live-note">🎵 Der TikTok-Chat ist der Spieler: Die Mehrheit entscheidet, jede richtige Antwort bringt eigene Punkte.</p>
     <div id="playerRows" class="player-rows"></div>
     <button id="addPlayer" class="btn btn-ghost" type="button">＋ Spieler hinzufügen</button>
     <p class="join-hint" id="joinHint">🎮 Controller oder Buzzer: einen Knopf drücken, um einem Spieler beizutreten.</p>
     <div class="setup-options">
+      <label class="field field-live"><span>🎵 TIKTOK LIVE</span><select id="optLive"><option value="aus">Aus · normale Show</option><option value="duell">Studio gegen Chat</option><option value="chat">Der Chat spielt allein</option></select></label>
       <label class="field" id="fieldCategory"><span>THEMENWELT</span><select id="optCategory"></select></label>
       <label class="field" id="fieldMode"><span>ZEITSTRAHLRUNDEN</span><select id="optMode"></select></label>
       <label class="field" id="fieldActs" hidden><span>LÄNGE DER AKTE</span><select id="optActs"><option value="1">Kurz · 1 Runde je Spieler</option><option value="2" selected>Normal · 2 Runden je Spieler</option><option value="3">Lang · 3 Runden je Spieler</option></select></label>
@@ -129,6 +134,42 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="field"><span>VERBUNDENE GERÄTE</span><ul id="deviceList" class="device-list"></ul></div>
     <p class="note" id="voiceInfo"></p>
     <div class="field"><span>SPIELSTAND & KONTO</span><div id="cloudMount" class="cloud-mount"></div></div>
+  </div>
+</div>
+
+<aside id="livePanel" class="live-panel" hidden aria-label="TikTok-Chat">
+  <div class="lv-top"><span id="lvConn"></span><div class="lv-duel" id="lvDuel"><small>STUDIO</small><b id="lvStudio">0</b><i>:</i><b id="lvChat">0</b><small>CHAT</small></div></div>
+  <div class="lv-main"><div class="lv-ring"><b id="lvClock">–</b></div><div><strong id="lvHead"></strong><span id="lvSub"></span></div></div>
+  <div id="lvBadges" class="lv-badges" hidden></div>
+  <div id="lvBars" class="lv-bars" hidden></div>
+  <div id="lvPops" class="lv-pops" aria-hidden="true"></div>
+  <div id="lvTopBox" class="lv-best"><small id="lvTopTitle"></small><ol id="lvTop"></ol></div>
+  <p id="lvTip" class="lv-tip"></p>
+  <div class="lv-actions"><button id="lvResolve" type="button">Auflösen</button><button id="lvPause" type="button">⏸ Pause</button><button id="lvSettings" type="button" aria-label="LIVE-Einstellungen">⚙</button></div>
+</aside>
+<div id="liveCards" class="live-cards" aria-live="polite"></div>
+<div id="liveFx" class="live-fx" aria-hidden="true"></div>
+
+<div id="liveFinal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lfTitle">
+  <div class="panel modal-card live-final">
+    <span class="kicker">TIKTOK LIVE · FINALE</span><h2 id="lfTitle"></h2><p id="lfScore" class="lf-score"></p>
+    <div id="lfPodium" class="lf-podium"></div><ol id="lfRest" class="lv-list"></ol>
+    <p id="lfNone" class="note">In dieser Show hat noch niemand aus dem Chat Punkte geholt.</p>
+    <div class="interlude-actions"><button id="lfAgain" class="btn btn-main" type="button">↻ Neue Show</button><button id="lfGo" class="btn btn-glass" type="button">▶ Weiterspielen</button><button id="lfClose" class="btn btn-glass" type="button">Gesamtwertung ansehen</button><button id="lfMenu" class="btn btn-glass" type="button">⌂ Hauptmenü</button></div>
+  </div>
+</div>
+
+<div id="liveSettings" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lsTitle">
+  <div class="panel modal-card">
+    <div class="panel-head"><h2 id="lsTitle">🎵 TikTok LIVE</h2><button id="lsClose" class="link-btn" type="button" aria-label="Schließen">✕</button></div>
+    <p id="lsStatus" class="ls-status"></p>
+    <p class="note">Zuschauer schreiben A, B, C oder D in den Chat. Jede richtige Antwort bringt 100 Punkte, dazu bis zu 100 fürs Tempo und einen Bonus ab 3 richtigen in Folge. Geschenke starten Show-Effekte für alle.</p>
+    <label class="field"><span>SPIELART</span><select id="lsMode"><option value="duell">Studio gegen Chat · ihr spielt gegen die Zuschauer</option><option value="chat">Der Chat spielt allein · du moderierst</option></select></label>
+    <label class="field"><span>ZEIT PRO FRAGE</span><select id="lsTime"><option value="20">20 Sekunden</option><option value="30">30 Sekunden</option><option value="45">45 Sekunden</option><option value="60">60 Sekunden</option></select></label>
+    <label class="field"><span>NÄCHSTE FRAGE</span><select id="lsAuto"><option value="0">Ich drücke selbst auf „Weiter“</option><option value="8">Automatisch nach 8 Sekunden</option><option value="12">Automatisch nach 12 Sekunden</option><option value="20">Automatisch nach 20 Sekunden</option></select></label>
+    <label class="ls-check"><input id="lsTest" type="checkbox"><span>Test-Zuschauer: 20 erfundene Zuschauer antworten mit, damit du alles ohne LIVE ausprobieren kannst. Sie kommen nicht in die Bestenliste.</span></label>
+    <div id="lsBestBox" class="field"><span>EWIGE BESTENLISTE</span><ol id="lsBest" class="lv-list"></ol><button id="lsReset" class="link-btn" type="button">Liste leeren</button></div>
+    <button id="lsGo" class="btn btn-main" type="button">▶ LIVE-Show vorbereiten</button>
   </div>
 </div>
 

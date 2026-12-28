@@ -12,6 +12,10 @@ Alle Zeitsprung-Ausgaben (Wissen, Movie, Radio, Castingshow, Kinderserien, Eurov
   dem DOM und bedient die Ausgabe über deren Knöpfe – Fragen, Regeln und Spielstände bleiben, wie sie sind.
 - `input.js`: Touch, Maus, Tastatur, Gamepads (Xbox/PlayStation/Switch), Buzz!-Buzzer und PS Move per WebHID, mit Erkennung der
   Eingabeart und Zuordnung der Geräte zu Spielern.
+- `tiktok.js` (`tiktok.css`, im iframe `tiktok-embed.css`): TikTok-LIVE-Modus. Der Chat antwortet über `window.EasyGamesStream.onEvent`
+  (`../stream-tiktok.js`), Punkte je Zuschauer, Studio gegen Chat oder Chat allein, Geschenk-Aktionen, Finale. Hält die Studio-Antwort bis
+  zum Ablauf zurück und liest die Lösung erst nach der Auflösung (`.correct` bzw. `#timeline[data-ok]`).
+  Test: `NODE_PATH=$(npm root -g) node tools/test-zeitsprung-tiktok.cjs`.
 - `voice.js`: Vitos Stimme. Vorproduzierte Edge-TTS-Clips (`vo/<schlüssel>.mp3`, Liste in `vo/index.json`); fehlende Sätze spricht
   speechSynthesis mit einer Edge-Neural-Stimme.
 

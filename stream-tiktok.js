@@ -201,6 +201,7 @@
     return pic ? '<img src="' + esc(pic) + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=&quot;' + (cls || '') + '&quot;>' + ini.replace(/'/g, '') + '</span>\'">' : '<span class="' + (cls || '') + '">' + ini + '</span>';
   }
   function toast(text, who, gimg) {
+    if (!SETUP && gameDefaults().feed === false) return;   // Spiel zeigt seine Ereignisse selbst (defaults.feed)
     var d = document.createElement('div');
     if (who && String(text).indexOf(who + ': ') === 0) {   // „Name: Text“ → Karte mit Profilbild, Name und Geschenkbild
       d.className = 'ev'; d.innerHTML = '<span class="av">' + avatar(who) + '</span><span class="t"><b>' + esc(who) + '</b><span>' + esc(String(text).slice(who.length + 2)) + '</span></span>' + (gimg ? '<img class="g" src="' + esc(gimg) + '" alt="">' : '');
@@ -471,7 +472,8 @@
       });
     });
   }
-  window.EG_TIKTOK = { run: run, profile: profile, config: function () { return cfg; }, restore: restoreSave, gameActions: gameActions, actions: ACTS };
+  window.EG_TIKTOK = { run: run, profile: profile, config: function () { return cfg; }, restore: restoreSave, gameActions: gameActions, actions: ACTS,
+    online: function () { return online; }, refresh: function () { drawLegend(); } };
 
   // ---------- Ereignisse ----------
   // Exklusive TikTok-Erfolge (cloud/anmacha-ach.js, Seite erfolge.html): Zähler je Gerät in anmacha-tiktok – nur echte LIVE-Ereignisse

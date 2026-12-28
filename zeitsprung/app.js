@@ -4,6 +4,7 @@
 import { ALL, EDITIONS, MARATHON, FIGURES, PLAYER_COLORS, byId } from './editions.js';
 import { createVoice } from './voice.js';
 import { createInput } from './input.js';
+import { createLive } from './tiktok.js';
 
 const $ = id => document.getElementById(id);
 const body = document.body;
@@ -41,9 +42,15 @@ const sfx = {
   whoosh: () => noise(.5, .12, 900, .4)
 };
 
+// ---------- TikTok LIVE (tiktok.js): Chat spielt mit ----------
+const MODALS = ['settings', 'liveSettings', 'liveFinal'];
+const openModal = () => MODALS.map($).find(m => !m.hidden) || null;
+const live = createLive({ app, voice, sfx, toast, store, busy: () => !!openModal() || !!app.pairOpen || !!pairPanelOpen(), focus: () => { clearFocus(); setTimeout(autoFocus, 50); }, prepare: () => openSetup(), menu: () => { if (app.view === 'show') leaveShow(); else enterMenu(); }, restart: () => { if (app.view === 'show') leaveShow(); else enterMenu(); openSetup(); } });
+function pairPanelOpen() { const p = showDoc()?.getElementById('pairPanel'); return p && !p.classList.contains('hidden'); }
+
 // ---------- Ansichten ----------
 function setView(v) {
-  app.view = v; body.dataset.view = v;
+  app.view = v; body.dataset.view = v; live.view();
   $('show').hidden = v !== 'show' && !app.pairOpen;
   const rects = MOBILE
     ? { title: null, menu: { x: 0, y: .05, w: 1, h: .42 }, setup: { x: 0, y: .06, w: 1, h: .32 }, show: { x: 0, y: .07, w: 1, h: .3 }, interlude: null }
@@ -57,7 +64,7 @@ function setView(v) {
 let focused = null;
 const visible = el => { if (!el || el.disabled || el.hidden) return false; const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; const cs = el.ownerDocument.defaultView.getComputedStyle(el); return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > .05; };
 function shellFocusables() {
-  if (!$('settings').hidden) return [...$('settings').querySelectorAll('button,select,input')].filter(visible);
+  const modal = openModal(); if (modal) return [...modal.querySelectorAll('button,select,input')].filter(visible);
   const root = { title: $('title'), menu: $('menu'), setup: $('setup'), interlude: $('interlude') }[app.view];
   const list = root ? [...root.querySelectorAll('button,select,input,a.btn')] : [];
   return list.concat([...document.querySelectorAll('.hud-btn')]).filter(visible);
@@ -77,7 +84,7 @@ function setFocus(el, scroll = true) {
   if (el.closest?.('#carousel')) selectEdition(+el.dataset.index, false);
   const row = el.closest?.('.player-row'); if (row) app.studio?.setShot('setup', +row.dataset.index);
 }
-function inShow() { return app.view === 'show' || app.pairOpen; }
+function inShow() { return !openModal() && (app.view === 'show' || app.pairOpen); }
 function autoFocus() {
   const list = inShow() ? showFocusables() : shellFocusables();
   if (focused && list.includes(focused)) return;
@@ -124,7 +131,8 @@ function command(cmd, arg, dev) {
   // Geräte im Setup: Knopf drücken = beitreten
   if (app.view === 'setup' && dev && dev.key !== 'kbd' && dev.player < 0 && ['ok', 'buzzer', 'answer'].includes(cmd) && dev.type !== 'pad') { joinDevice(dev); return; }
   if (app.view === 'setup' && dev && dev.type === 'pad' && dev.player < 0 && cmd === 'ok' && !focused) { joinDevice(dev); return; }
-  if (!$('settings').hidden) { if (cmd === 'back' || cmd === 'menu') closeSettings(); else if (cmd === 'nav') navigate(arg); else if (cmd === 'ok') activate(focused); return; }
+  const modal = openModal();
+  if (modal) { if (cmd === 'back' || cmd === 'menu') { if (modal.id === 'settings') closeSettings(); else if (modal.id === 'liveSettings') live.closeSettings(); } else if (cmd === 'nav') navigate(arg); else if (cmd === 'ok') activate(focused); return; }
   if (inShow()) return showCommand(cmd, arg, dev);
   if (cmd === 'nav') {
     if (app.view === 'menu' && (arg === 'left' || arg === 'right') && (!focused || focused.closest('#carousel'))) { selectEdition(app.edIndex + (arg === 'right' ? 1 : -1)); setFocus($('carousel').children[app.edIndex]); sfx.move(); return; }
@@ -225,6 +233,7 @@ function setAccent(e) {
 }
 function enterMenu() {
   if (app.view === 'boot') return;
+  live.end();
   if (app.view === 'title') { sfx.sting(); voice.say('Willkommen bei Zeitsprung, der großen Zeitreise-Show! Wählt eure Ausgabe oder spielt alle im Gesamtmodus.', { interrupt: true }); }
   app.studio?.setPlayers([]); app.studio?.preview(null); app.studio?.setShot('menu');
   selectEdition(app.edIndex, false); setView('menu');
@@ -270,6 +279,7 @@ function syncSetupStudio() {
   app.studio?.setPlayers(app.players.map((p, i) => ({ name: p.name || `Spieler ${i + 1}`, figure: p.figure, color: PLAYER_COLORS[i], score: '' })));
 }
 async function openSetup() {
+  live.end();
   const e = app.edition; sfx.ok();
   if (app.players.length === 1 && app.players[0].name === 'Spieler 1') app.players[0].figure = e.figure;
   $('setupKicker').textContent = e.id === 'gesamt' ? 'GESAMTMODUS · ALLE AUSGABEN' : `ZEITSPRUNG ${e.title}`;
@@ -296,24 +306,27 @@ function hasSave(ed) { try { return !!localStorage.getItem(ed.save); } catch (_)
 // ---------- Die Ausgabe im iframe ----------
 const frame = $('show');
 function showDoc() { try { return frame.contentDocument && frame.contentDocument.getElementById('game') ? frame.contentDocument : null; } catch (_) { return null; } }
-let observer = null;
+let observer = null, loading = null;
 function loadShow(ed, fresh = false) {
+  if (!fresh && loading?.id === ed.id) return loading.promise;   // „Show starten“ während die Ausgabe noch lädt: denselben Ladevorgang nutzen
   if (!fresh && app.show.edition === ed.id && !app.show.started && showDoc()?.getElementById('category')?.options.length > 0) return Promise.resolve(showDoc());
   app.show = { edition: ed.id, started: false, snap: null };
   observer?.disconnect(); observer = null;
-  return new Promise((resolve, reject) => {
+  const old = showDoc(), job = loading = { id: ed.id };
+  return job.promise = new Promise((resolve, reject) => {
     const url = ed.path + '?zs=1';
     let done = false;
     const check = setInterval(() => {
+      if (loading !== job) { clearInterval(check); done = true; return; }   // inzwischen wird etwas anderes geladen
       const d = showDoc();
-      if (d && d.readyState === 'complete' && d.getElementById('category')?.options.length > 0) { clearInterval(check); done = true; attachShow(d, ed); resolve(d); }
+      if (d && d !== old && d.readyState === 'complete' && d.getElementById('category')?.options.length > 0) { clearInterval(check); done = true; loading = null; attachShow(d, ed); resolve(d); }
     }, 120);
-    setTimeout(() => { if (!done) { clearInterval(check); reject(new Error('timeout')); } }, 20000);
+    setTimeout(() => { if (!done) { clearInterval(check); if (loading === job) loading = null; reject(new Error('timeout')); } }, 20000);
     frame.src = url;
   });
 }
 function attachShow(d, ed) {
-  input.attachFrame(frame.contentWindow);
+  input.attachFrame(frame.contentWindow); live.attach(d);
   d.documentElement.dataset.zsInput = input.kind();
   setAccent(app.marathon ? ed : app.edition);
   d.getElementById('pairClose')?.addEventListener('click', () => setTimeout(closePairView, 30));
@@ -355,10 +368,11 @@ function readShow() {
   }
   if (finished && !prev.finished && !app.marathon) { studio?.winner(active); sfx.fanfare(); studio?.setBanner({ top: 'SIEG!', mid: (names[active] || '').toUpperCase(), sub: 'GEWINNT ' + app.edition.name }); }
   if (!solved && prev.solved) studio?.setShot('show');
+  live.sync(d, snap);
 }
 function showFrame() { setView('show'); frame.hidden = false; setTimeout(autoFocus, 400); }
 async function startShow({ resume = false } = {}) {
-  const e = app.edition;
+  const e = app.edition; live.begin();
   if (e.id === 'gesamt') return startMarathon();
   store.set('mode', $('optMode').value);
   sfx.sting(); app.studio?.setShot('show');
@@ -429,7 +443,7 @@ function nextAct() {
   renderBoard();
   $('interGo').textContent = 'Akt starten ▶'; $('interGo').onclick = () => playAct(ed);
   $('hudAct').hidden = false; $('hudAct').textContent = `AKT ${m.act + 1}/${m.order.length}`;
-  setView('interlude'); app.studio?.setShot('menu'); app.studio?.setBanner({ top: `AKT ${m.act + 1}`, mid: ed.title, sub: 'DIE GROSSE ZEITSPRUNG-NACHT' });
+  setView('interlude'); live.interlude(() => $('interGo').click()); app.studio?.setShot('menu'); app.studio?.setBanner({ top: `AKT ${m.act + 1}`, mid: ed.title, sub: 'DIE GROSSE ZEITSPRUNG-NACHT' });
   sfx.sting(); voice.say(`Akt ${m.act + 1}: Zeitsprung ${ed.title.toLowerCase()}! ${ed.tag}.`, { interrupt: true });
 }
 function renderBoard(final = false) {
@@ -468,6 +482,7 @@ function marathonFinale() {
   setTimeout(() => app.studio?.winner(best), 200); sfx.fanfare();
   app.studio?.setBanner({ top: 'SIEG IN DER ZEITSPRUNG-NACHT', mid: (app.players[best]?.name || '').toUpperCase(), sub: `${m.totals[best]} PUNKTE` });
   voice.say(`Was für eine Nacht! ${app.players[best]?.name || 'Spieler 1'} gewinnt die große Zeitsprung-Nacht mit ${m.totals[best]} Punkten!`, { interrupt: true });
+  if (live.on()) setTimeout(live.finale, 6000);
 }
 
 // ---------- Einstellungen ----------
@@ -483,6 +498,7 @@ function wire() {
   $('pressStart').onclick = enterMenu;
   $('menuPlay').onclick = openSetup;
   $('menuOnline').onclick = openPair;
+  $('menuLive').onclick = $('btnLive').onclick = live.openSettings;
   $('menuGuide').onclick = () => { const id = app.edition.id === 'gesamt' ? 'zeitsprung' : 'zeitsprung-' + app.edition.id; location.href = `../anleitung.html?game=${id}`; };
   $('setupBack').onclick = enterMenu;
   $('addPlayer').onclick = () => { const i = addPlayer(); if (i !== null) setTimeout(() => setFocus($('playerRows').children[i]?.querySelector('input')), 50); };
