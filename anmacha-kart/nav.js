@@ -11,7 +11,7 @@ const Nav = self.Nav = (() => {
     ps: { a: '✕', b: '○', x: '□', y: '△', l: 'L1', r: 'R1', lt: 'L2', rt: 'R2', st: 'OPTIONS', se: 'SHARE', name: 'PlayStation' },
     nin: { a: 'B', b: 'A', x: 'Y', y: 'X', l: 'L', r: 'R', lt: 'ZL', rt: 'ZR', st: '+', se: '−', name: 'Nintendo' }
   };
-  let style = 'xbox', cur = null, ring = false, mode = 'touch', loop = 0, last = {}, rep = { dir: '', t: 0 }, racing = () => false, hintFn = null;
+  let style = 'xbox', cur = null, ring = false, mode = 'touch', loop = 0, last = {}, rep = { dir: '', t: 0 }, racing = () => false, padAus = () => false, hintFn = null;
   const styleOf = id => /054c|playstation|dualsense|dualshock|ps[345]|wireless controller/i.test(id) ? 'ps' : /057e|nintendo|pro controller|joy-?con|switch/i.test(id) ? 'nin' : 'xbox';
   const pads = () => { try { return Array.from(navigator.getGamepads ? navigator.getGamepads() : []).filter(Boolean); } catch (e) { return []; } };
   // Nintendo: Bestätigen rechts (A), Zurück unten (B) – wie an der Switch; sonst unten bestätigen
@@ -101,7 +101,7 @@ const Nav = self.Nav = (() => {
       if (d) dir = d;
       for (const i of [0, 1, 2, 3, 4, 5, 8, 9]) { const v = pr(p, i); if (v && !o[i]) { press[i] = 1; style = styleOf(p.id); } o[i] = v; }
     }
-    if (racing()) { rep.dir = ''; return; }
+    if (racing() || padAus()) { rep.dir = ''; return; }
     if (Object.keys(press).length || dir) setMode('pad');
     if (dir) { if (dir !== rep.dir) { rep.dir = dir; rep.t = now + 380; move(dir); } else if (now > rep.t) { rep.t = now + 110; move(dir); } } else rep.dir = '';
     const inInput = document.activeElement && document.activeElement.tagName === 'INPUT';
@@ -114,7 +114,7 @@ const Nav = self.Nav = (() => {
   }
   const kick = () => { if (!loop && pads().length) loop = requestAnimationFrame(poll); };
   function init(o) {
-    racing = o.racing || racing; hintFn = o.hints || null;
+    racing = o.racing || racing; padAus = o.padAus || padAus; hintFn = o.hints || null;
     addEventListener('gamepadconnected', e => { style = styleOf(e.gamepad.id); kick(); });
     kick(); setInterval(kick, 1000);   // manche Browser melden bereits verbundene Pads erst nach einem Tastendruck
     addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.pointerType === 'mouse' || e.pointerType === 'pen') setMode('touch'); }, true);

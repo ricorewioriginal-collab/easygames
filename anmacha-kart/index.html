@@ -21,7 +21,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#05060f">
 <title>Kart Rush: Weltentour</title>
-<link rel="preload" href="../vendor/three-r128.min.js" as="script">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
 <style>
   :root{--c:#00E5FF;--ma:#FF2D95;--v:#8B5CF6;--o:#FF9A1F;--g:#00FF88;--y:#FFD24A;--bg:#05060f;--tx:#EAF2FF;--mut:#8FA3BD}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -468,6 +469,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 #winzFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:#0b0a24;display:block}
 body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
 </style>
+<link rel="stylesheet" href="stil.css?v=20261228-kr2">
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -497,7 +499,7 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
       <button class="tile t-race" id="bSolo" data-go="race" disabled data-d="Ein Rennen auf einer Strecke deiner Wahl gegen 7 Gegner."><i>🏁</i><b>Einzelrennen</b><small>Strecke frei wählen</small></button>
       <button class="tile t-tt" data-go="tt" data-d="Allein gegen die Uhr, ohne Items – jage deine Bestzeit."><i>⏱️</i><b>Zeitfahren</b><small>Bestzeit jagen</small></button>
       <button class="tile t-free" data-go="free" data-d="Ohne Gegner, Zeitlimit und Rundenzwang – perfekt zum Driften üben."><i>🛞</i><b>Freies Fahren</b><small>Üben &amp; erkunden</small></button>
-      <button class="tile t-battle" data-go="battle" data-d="Ballonjagd, Funkpokal erobern oder Bomben-Duell – in drei eigenen Arenen gegen 7 Gegner."><i>🎈</i><b>Battle</b><small>Arenen · 3 Modi</small></button>
+      <button class="tile t-battle" data-go="battle" data-d="Ballonjagd, Funkpokal erobern oder Bomben-Duell – in fünf eigenen Arenen gegen 7 Gegner."><i>🎈</i><b>Battle</b><small>Arenen · 3 Modi</small></button>
       <button class="tile t-duo" data-go="race" data-duo="1" data-d="Zwei Fahrer in einem Kart: Der Beifahrer hält ein zweites Item, ihr tauscht die Plätze, und jede Figur hat ein Spezial-Item."><i>👥</i><b>Tandem-Rennen</b><small>Zwei Fahrer · Doppel-Items</small></button>
       <button class="tile t-coop" id="bCoop" data-d="Zu zweit in einem Kart: einer fährt, der andere wirft Items und tauscht die Fahrer – mit Gamepad, Tastatur oder Handy."><i>🤝</i><b>Koop-Kart</b><small>Zu zweit in einem Kart</small></button>
       <button class="tile t-winz" id="bWinz" data-d="Winzflitzer: winzige Flitzer auf riesigen Tischen – Frühstückstisch, Badewanne, Sandkasten und mehr, mit Meisterschaft und Duellen."><i>🚗</i><b>Winzflitzer</b><small>Rennen auf dem Tisch</small></button>
@@ -514,7 +516,7 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
     <div class="cards">
       <div class="card"><h3>RENNEN ERÖFFNEN</h3><p class="sub">Dieses Handy, Tablet oder der PC eröffnet den Raum. Freunde verbinden sich und fahren auf ihrem eigenen Bildschirm.</p><button class="big" id="multiHost">🏁 Rennen erstellen</button></div>
       <div class="card"><h3>BEI FREUNDEN MITFAHREN</h3><p class="sub">Scanne den QR-Code eines Freundes oder gib den vierstelligen Raumcode ein.</p><div class="row"><button class="big alt" id="bScan">📷 QR-CODE SCANNEN</button><button class="ghost" id="bJoin">🔑 Code eingeben</button></div></div>
-      <div class="card"><h3>GEMEINSAM AN EINEM BILDSCHIRM</h3><p class="sub">Lokaler Splitscreen mit Tastatur und/oder verbundenen Gamepads. Keine QR-Kopplung erforderlich.</p><button class="ghost" id="multiLocal">🎮 Lokalen Splitscreen öffnen</button></div>
+      <div class="card"><h3>GEMEINSAM AN EINEM BILDSCHIRM</h3><p class="sub">Splitscreen für bis zu 4 Spieler: Jeder drückt an seinem Controller eine Taste und wählt Fahrer und Kart. Die Tastatur geht auch.</p><button class="ghost" id="multiLocal">🎮 Mit mehreren Controllern spielen</button></div>
       <div class="card"><h3>KOOP: ZU ZWEIT IN EINEM KART</h3><p class="sub">Einer lenkt, der andere wirft Items (auch nach hinten) und tauscht die Fahrer. Mit Gamepad, Tastatur oder Handy.</p><button class="ghost" id="multiCoop">🤝 Koop-Kart starten</button></div>
     </div>
     <div class="cfoot"><button class="ghost nav-back" id="multiBack">← Hauptmenü</button></div>
@@ -533,7 +535,7 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
     <div class="console-pane console-showroom" data-pane="2" hidden>
       <div class="showcase"><div class="showcase-stage" id="kartStage"></div><div class="showcase-info"><span class="showcase-kicker">DEINE 3D-RENNBÜHNE</span><strong id="kartStageName">Fahrer auswählen</strong><span id="kartStageWorld">Deine Welt</span><small>Mit dem Finger drehen</small></div></div>
       <div class="pc console-player" id="pcard"></div>
-      <h3 class="console-heading">FAHRER AUSWÄHLEN</h3><div class="row chmode" id="chmode"></div><div class="chars" id="chars"></div>
+      <h3 class="console-heading">FAHRER AUSWÄHLEN</h3><div class="row chmode" id="chmode"></div><div class="row" id="chfil"></div><div class="chars" id="chars"></div>
     </div>
     <div class="console-pane console-showroom" data-pane="3" hidden>
       <div class="showcase" id="kartStageMount"><div class="showcase-stage" id="kartStageSlot"></div><div class="showcase-info"><span class="showcase-kicker">DEINE 3D-RENNBÜHNE</span><strong id="kartStageNameKart">Kart wählen</strong><span id="kartStageWorldKart">Tempo · Beschleunigung · Handling · Gewicht</span><small>Das Fahrzeug auf der Bühne drehen</small></div></div>
@@ -555,11 +557,11 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
 </div></div>
 
 <div id="lobby" class="ov" hidden><div class="box">
-  <h2>HANDYS KOPPELN</h2>
-  <p class="sub">Mitspieler scannen den QR-Code oder öffnen dieses Spiel auf ihrem Handy und geben den Code ein. Jeder kann sein eigenes Rennbild und die Touchsteuerung verwenden. Bis zu 4 Fahrer, kein TV erforderlich.</p>
-  <div id="qr"></div><div class="code" id="code">….</div><div class="info" id="pairUrl"></div><div class="info" id="tvHint" hidden style="color:var(--y);font-weight:800">📺 OK auf der Fernbedienung drücken = Vollbild · Strecke und Start wählt ihr am Handy</div>
-  <div id="lobList" style="width:100%;max-width:420px"></div>
-  <div class="row"><button class="chip" id="kbToggle">⌨️ Tastatur-Spieler an diesem Gerät</button><button class="chip" id="padAdd">🎮 Gamepad-Spieler hinzufügen</button><button class="chip" id="coopToggle">🤝 Koop: zu zweit in einem Kart</button></div><div class="info" id="coopInfo"></div>
+  <h2>STARTAUFSTELLUNG</h2>
+  <p class="sub">🎮 Controller: <b>eine Taste drücken = dabei</b> (bis zu 4 Controller) · 📱 Handys: QR-Code scannen oder Code eingeben, 🌐 online auch von überall</p>
+  <div id="lobList"></div>
+  <div class="lobnet"><div id="qr"></div><div><small class="info">RAUMCODE</small><div class="code" id="code">….</div><div class="info" id="pairUrl"></div></div></div><div class="info" id="tvHint" hidden style="color:var(--y);font-weight:800">📺 OK auf der Fernbedienung drücken = Vollbild · Strecke und Start wählt ihr am Handy</div>
+  <div class="row"><button class="chip" id="kbToggle">⌨️ Tastatur-Spieler an diesem Gerät</button><button class="chip" id="padAdd">🎮 Controller hinzufügen</button><button class="chip" id="coopToggle">🤝 Koop: zu zweit in einem Kart</button></div><div class="info" id="coopInfo"></div>
   <div class="cfoot"><button class="ghost nav-back" id="bLobBack">← Zurück</button><button class="big" id="bGo" data-nav-start disabled>RENNEN STARTEN</button></div>
 </div></div>
 
@@ -572,6 +574,8 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
     <div class="opt"><h4>📳 Vibration</h4><div class="row" id="oRumble"></div></div>
     <div class="opt" id="tiltRow" hidden><h4>📱 Handy kippen zum Lenken</h4><div class="row"><button class="chip" id="tiltBtn">Aus</button><button class="chip" id="tiltCal">◎ Mitte setzen</button><button class="chip" id="tiltInv">⇄ Richtung</button></div><div class="row" id="oTiltSens"></div></div>
     <div class="opt wide"><h4>🎛️ Tastenbelegung ändern</h4><div class="keymap" id="oMap"></div></div>
+    <div class="opt"><h4>✨ Grafik</h4><div class="row" id="oGfx"></div><small class="info" id="oGfxInfo"></small></div>
+    <div class="opt"><h4>🎵 Musik &amp; Effekte</h4><div class="row vol"><label>Musik <input type="range" id="oMus" min="0" max="100" step="5"></label><label>Effekte <input type="range" id="oSfx" min="0" max="100" step="5"></label></div></div>
     <div class="opt"><h4>🎥 Kamera</h4><div class="row" id="oCam"></div></div>
     <div class="opt"><h4>📻 Radio</h4><div class="row" id="oRadio"></div></div>
     <div class="opt wide"><h4>Steuerung</h4><div class="ctlhelp" id="oHelp"></div></div>
@@ -583,20 +587,20 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
 
 <div id="res" class="ov" hidden><div class="box"><h2 id="resTitle">Ergebnis</h2><p class="sub" id="resSub"></p><div id="resList" style="width:100%;max-width:460px;text-align:left"></div><div class="cfoot"><button class="ghost" id="bMenu">🏠 Hauptmenü</button><button class="big" id="bNext" data-nav-start>WEITER →</button></div></div></div>
 
-<div id="pause" class="ov" hidden><div class="box"><h2>PAUSE</h2><div class="cpause"><button class="big nav-back" id="bResume" data-nav-first>▶ WEITERFAHREN</button><button class="ghost" id="bQuit">🏁 Rennen beenden</button></div></div></div>
+<div id="pause" class="ov" hidden><div class="box"><h2>PAUSE</h2><p class="sub" id="pauseInfo"></p><div class="cpause"><button class="big nav-back" id="bResume" data-nav-first>▶ WEITERFAHREN</button><button class="ghost" id="bQuit">🏁 Rennen beenden</button></div></div></div>
 
 <div id="navHints" hidden></div>
 <div id="ctl"></div>
 <div id="err" hidden><div><h2>Oh nein</h2><p class="sub" id="errTxt"></p></div></div>
 
-<script src="audio.js?v=20261115-wt10"></script>
-<script src="chars.js?v=20261115-wt9"></script>
-<script src="track.js?v=20261115-wt15"></script>
-<script src="oma.js?v=20261115-wt1"></script>
-<script src="sim.js?v=20261115-wt14"></script>
-<script src="nav.js?v=20261115-wt1"></script>
-<script src="radio.js?v=20261115-wt1"></script>
-<script src="game.js?v=20261115-wt22"></script>
+<script src="audio.js?v=20261228-kr2"></script>
+<script src="chars.js?v=20261228-kr2"></script>
+<script src="track.js?v=20261228-kr2"></script>
+<script src="oma.js?v=20261228-kr2"></script>
+<script src="sim.js?v=20261228-kr2"></script>
+<script src="nav.js?v=20261228-kr2"></script>
+<script src="radio.js?v=20261228-kr2"></script>
+<script src="game.js?v=20261228-kr2"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="kart" data-prefix="akChar,akKart,akLogo,akMute,akName,akSave,akTts" defer></script>
 <script src="../gamepad.js" data-pad="info" data-pad-labels="a=Gas · Bestätigen; b=Bremsen · Zurück; rt=Gas; dpad=Lenken · Menü; ls=Lenken; lt=Bremsen; rb=Driften; x=Driften; y=Item; lb=Item · Seite; start=Pause · Los" defer></script>
 <script src="../egstat.js" defer></script>

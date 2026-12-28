@@ -14,8 +14,8 @@ window.startController = function () {
     put(`<h2>Kart Rush: Weltentour<br><small style="font-size:14px;color:var(--y)">Handy-Lenkrad · Raum ${esc(JOIN)}</small></h2>
       <div class="info">${msg ? esc(msg) : 'Gib deinen Namen ein und wähle dein Sender-Logo für das Kart.'}</div>
       <input id="cn" maxlength="14" placeholder="Dein Name" value="${esc(name)}" autocomplete="off">
-      <div class="chars" id="cch" style="align-self:center">${CHARS.map((c, i) => `<button class="${ch === i ? 'on' : ''}" data-ch="${i}"><b>${c.emoji}</b>${c.name}</button>`).join('')}</div>
-      <div class="kcards" id="ckt" style="align-self:center">${KARTS.map((k, i) => `<button class="${kt === i ? 'on' : ''}" data-kt="${i}"><b>${k.emoji}</b>${k.name}<div class="st">${esc(k.desc)}</div></button>`).join('')}</div>
+      <div class="chars" id="cch" style="align-self:center">${CHARS.map((c, i) => `<button class="${ch === i ? 'on' : ''}" data-ch="${i}"><img class="pt" alt="" loading="lazy" src="${BILD('f', c.id)}"><span>${c.name}</span></button>`).join('')}</div>
+      <div class="kcards" id="ckt" style="align-self:center">${KARTS.map((k, i) => `<button class="${kt === i ? 'on' : ''}" data-kt="${i}"><img class="kb" alt="" loading="lazy" src="${BILD('k', k.id)}"><b>${k.name}</b><div class="st">${esc(k.desc)}</div></button>`).join('')}</div>
       <div class="row" style="justify-content:center"><button class="chip" id="cl" style="display:flex;gap:10px;align-items:center"><img id="cli" src="${logoSrc(logo)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover"><span id="cln">${esc(NAMES[logo])}</span></button></div>
       <div class="row" style="justify-content:center"><button class="chip ${TILT.on ? 'on' : ''}" id="ct">📱 Kippen zum Lenken</button><button class="chip ${TILT.inv ? 'on' : ''}" id="ci">⇄ Richtung tauschen</button></div>
       <div class="row" style="justify-content:center"><button class="chip ${viewOn ? 'on' : ''}" id="cv1">🎬 Rennbild auf diesem Handy</button></div>
@@ -57,7 +57,7 @@ window.startController = function () {
   // Der Fernseher/das Hauptgerät rechnet das Rennen und schickt den Zustand; das Handy zeichnet nur die eigene Verfolger-Kamera
   // und gleitet zwischen zwei Zuständen (ruckelfrei trotz ~20 Updates pro Sekunde). Grafik wird erst bei Bedarf geladen.
   let M = null, vLoad = null, vRaf = 0, vLast = 0, vT = 0, recvAt = 0, ivl = 50, needAt = 0, trC = {};
-  const loadView = () => vLoad || (vLoad = (window.THREE ? Promise.resolve() : loadScript(CDN.three)).then(() => window.View ? 0 : loadScript('view.js'))
+  const loadView = () => vLoad || (vLoad = loadGfx()
     .then(() => Promise.all(Array.from({ length: 13 }, (_, i) => new Promise(r => { const im = new Image(); im.onload = () => r({ idx: i, im }); im.onerror = () => r(null); im.src = logoSrc(i); }))))
     .then(lg => { View.init($('cv'), lg.filter(Boolean)); addEventListener('resize', () => { if (M) View.resize(innerWidth, innerHeight, 1); }); }));
   async function onRace(m) {

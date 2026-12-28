@@ -5,9 +5,11 @@ const qp = new URLSearchParams(location.search);
 const JOIN = (qp.get('join') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6), PH = qp.get('ph') || '', TV = qp.has('tv') || /SmartTV|Smart-TV|Tizen|Web0S|WebOS|NetCast|HbbTV|AFTS|AFTM|AFTB|AFTT|AFTN|Android TV|GoogleTV|AppleTV|BRAVIA|CrKey|Viera|Roku|VIDAA|Fire TV|FireTV/i.test(navigator.userAgent);
 const NAMES = ['RicoReWi Music & Media', 'YourTime-FM', 'RapRadio 24', 'SchlagerPop 24', 'ChartRadio 24', 'ClubRadio 24', 'AnMaCha 24', 'RadioFloh!', 'RockRadio 24', 'ChristmasRadio 24', 'KultRadio 24', 'Zocker-FM', 'Special-Radio'];
 // Bibliotheken zuerst aus ../vendor (offline, App), sonst vom CDN
-const CDN = { three: ['../vendor/three-r128.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'], peer: ['../vendor/peerjs-1.5.4.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'], qr: ['../vendor/qrcode-generator-1.4.4.js', 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'], jsqr: ['../vendor/jsqr-1.4.0.js', 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'] };
+const CDN = { peer: ['../vendor/peerjs-1.5.4.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'], qr: ['../vendor/qrcode-generator-1.4.4.js', 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'], jsqr: ['../vendor/jsqr-1.4.0.js', 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'] };
 const loadOne = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { s.remove(); rej(new Error('Laden fehlgeschlagen: ' + src)); }; document.head.appendChild(s); });
 const loadScript = src => Array.isArray(src) ? src.reduce((p, u) => p.catch(() => loadOne(u)), Promise.reject()) : loadOne(src);
+const loadGfx = () => import(new URL('gfx/ansicht.js?v=20261228-kr2', document.baseURI).href);
+const BILD = (a, id) => 'assets/bilder/' + a + '-' + id + '.webp';
 const peerCfg = () => { if (!PH) return {}; const [h, p] = PH.split(':'); return { host: h, port: +p || 9000, path: '/', secure: false }; };
 const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 const fmtT = t => { if (t == null || !isFinite(t)) return '–'; const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
@@ -20,7 +22,7 @@ const TEAMC = ['#ff3b4a', '#2f7bff'], TEAMN = ['Team Rot', 'Team Blau'];
 // Tandem-Spezialitems (eigene Erfindungen): Riesenfels, Funk-Komet, Herzschild, Feuerspur
 const SP_ICON = { giga: '🗿', comet: '☄️', heart: '💖', fire: '🔥' }, SP_NAME = { giga: 'Riesenfels', comet: 'Funk-Komet', heart: 'Herzschild', fire: 'Feuerspur' };
 Object.assign(ITEM_ICON, SP_ICON); Object.assign(ITEM_NAME, SP_NAME);
-const itemHtml = (it, n) => it ? ITEM_ICON[it] + (it.endsWith('3') && n > 1 ? '<small class="cnt">×' + n + '</small>' : '') : '';
+const itemHtml = (it, n) => it ? `<img alt="${ITEM_NAME[it]}" src="${BILD('i', it.replace('3', ''))}">` + (it.endsWith('3') && n > 1 ? '<small class="cnt">×' + n + '</small>' : '') : '';
 const GP_PTS = [15, 12, 10, 8, 6, 4, 2, 1];
 const ordinal = n => n + '.';
 
@@ -132,33 +134,35 @@ const LD = (() => {
 // Ein Bild Zeit lassen, damit der Ladebalken zwischen schweren Schritten gezeichnet wird
 const nextPaint = () => new Promise(r => { let ok = false; const f = () => { if (!ok) { ok = true; r(); } }; requestAnimationFrame(() => setTimeout(f, 0)); setTimeout(f, 120); });
 
-if (JOIN) { LD.stop(); document.body.classList.add('ctrl'); loadScript('controller.js?v=20261115-wt13').then(() => window.startController && window.startController()).catch(e => { $('err').hidden = false; $('errTxt').textContent = e.message; }); }
+if (JOIN) { LD.stop(); document.body.classList.add('ctrl'); loadScript('controller.js?v=20261228-kr2').then(() => window.startController && window.startController()).catch(e => { $('err').hidden = false; $('errTxt').textContent = e.message; }); }
 else initHost();
 
 function initHost() {
   if (window.self !== window.top) $('backLink').hidden = true;
   const coarse = matchMedia('(pointer:coarse)').matches; if (coarse) document.body.classList.add('touch');
-  let save = { rmode: 'race', track: 0, laps: 3, skill: 1, name: '', logo: 6, char: 1, kart: 0, cup: 0, assist: null, best: {}, kbOn: null };
+  let save = { rmode: 'race', track: 0, laps: 3, skill: 1, name: '', logo: 6, char: 0, kart: 0, cup: 0, assist: null, best: {}, kbOn: null };
   try { const s = JSON.parse(localStorage.getItem('akSave') || 'null'); if (s && typeof s === 'object') save = Object.assign(save, s); } catch (e) {}
   const persist = () => { try { localStorage.setItem('akSave', JSON.stringify(save)); } catch (e) {} };
   const CCS = ['50 ccm', '100 ccm', '150 ccm', '🪞 Spiegel'];
   const TICON = { 'arena-funk': '📡', 'arena-neon': '🌃', 'arena-sand': '🏖️', 'arena-eis': '❄️', 'arena-lava': '🌋', wiese: '📡', strand: '🏖️', gruft: '👻', fantasia: '🏰', neon: '🌃', vulkan: '🌋', eis: '❄️', dschungel: '🌴', kosmos: '🪐', wueste: '🏜️', regenbogen: '🌈', herzportal: '💖', kristallsturm: '💎', monsterfreunde: '🐾', ahnenruinen: '🗿', drachenflug: '🐉', splitterwelten: '✨', farbeninsel: '🎨', zotik: '🦊', taschi: '🏮', aeru: '⭐', bunte: '⚓', leuchtfeuer: '🗼', sonnenhof: '🌻', ricopoly: '🏙️', wolken: '☁️', huepf: '🧱', omamarkt: '🧺', omapark: '🌳', omamall: '🛍️', omastrand: '⛱️', omaxmas: '🎄', omagrusel: '🕯️' };
   const tileVars = (a, b) => `style="--tc:${a};--tc2:${b}"`;
   // Tandem: Beifahrer (gespeichert oder automatisch passend) und Spezialitem je Figur
-  let chPick = 'drv';
+  let chPick = 'drv', chFil = '';
   const spOf = ch => (CHARS[ch] && CHARS[ch].sp) || Sim.SPECIALS[ch % Sim.SPECIALS.length];
   const coOf = ch => save.co != null && save.co !== ch && CHARS[save.co] ? save.co : (ch + 7) % CHARS.length;
   const TR = Track.DEFS; let trCache = {}; const getTrack = (i, mi) => mi ? (trCache['m' + i] || (trCache['m' + i] = Track.build(Track.mirror(TR[i])))) : trCache[i] || (trCache[i] = Track.build(TR[i]));
   // Gespeicherte Auswahl absichern: unbekannte/veraltete Werte (ältere Versionen, andere Apps) fallen auf gültige Standardwerte zurück
   const okI = (v, n, d) => { v = Number(v); return Number.isInteger(v) && v >= 0 && v < n ? v : d; };
   function fixSave() {
-    save.char = okI(save.char, CHARS.length, 1); save.kart = okI(save.kart, KARTS.length, 0); save.logo = okI(save.logo, 13, 6); save.cup = okI(save.cup, Track.CUPS.length, 0);
+    save.char = okI(save.char, CHARS.length, 0); save.kart = okI(save.kart, KARTS.length, 0); save.logo = okI(save.logo, 13, 6); save.cup = okI(save.cup, Track.CUPS.length, 0);
     save.track = okI(save.track, TR.length, 0); if (TR[save.track].arena) save.track = 0;
     const a0 = TR.findIndex(t => t.arena); save.arena = okI(save.arena, TR.length, a0); if (!TR[save.arena] || !TR[save.arena].arena) save.arena = a0;
     save.co = save.co == null ? null : okI(save.co, CHARS.length, null); save.skill = okI(save.skill, 3, 1); save.cc = save.cc == null ? null : okI(save.cc, 4, null);
     if (![2, 3, 5].includes(save.laps)) save.laps = 3; if (!['race', 'gp', 'tt', 'free', 'battle'].includes(save.rmode)) save.rmode = 'race'; if (!['ball', 'cap', 'bomb'].includes(save.bmode)) save.bmode = 'ball'; save.bteam = save.bteam === true; save.duo = save.duo === true;
     if (typeof save.name !== 'string') save.name = ''; if (!save.best || typeof save.best !== 'object') save.best = {}; save.cam = okI(save.cam, 4, 0);
   }
+  // Neue Fahrerliste (Kart Rush 2): alte Plätze der Figuren passen nicht mehr – einmalig auf die neuen Fahrer umziehen
+  if (save.fahrerV !== 2) { save.fahrerV = 2; save.char = 0; save.co = null; try { Object.keys(localStorage).filter(k => k.startsWith('akGhost:')).forEach(k => localStorage.removeItem(k)); } catch (e) {} persist(); }
   fixSave();
   let logos = [], ready = false, menuView = 'title', setupFor = 'solo', R = null, lobbyOpen = false, peer = null, room = '', players = [], loopOn = false, lastT = 0, paused = false, curTrackIdx = -1, GP = null, nVp = 1;
   const kb = { l: 0, r: 0, g: 0, b: 0, d: 0, i: 0, sw: 0, lb: 0, hn: 0, cam: 0, rn: 0, rp: 0, ro: 0 }, tc = { s: 0, g: 0, b: 0, d: 0, i: 0, sw: 0, lb: 0, hn: 0, cam: 0 };
@@ -180,7 +184,7 @@ function initHost() {
     $('rmode').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { save.rmode = b.dataset.m; persist(); renderMenu(); });
     const bt = save.rmode === 'battle'; if (bt && !(TR[save.arena] && TR[save.arena].arena)) save.arena = TR.findIndex(t => t.arena); if (!bt && TR[save.track] && TR[save.track].arena) save.track = 0;
     $('trackHeading').textContent = save.rmode === 'gp' ? 'WÄHLE DEINEN CUP' : bt ? 'WÄHLE MODUS UND ARENA' : 'WÄHLE DEINE STRECKE';
-    $('tracks').innerHTML = bt ? `<div class="row bteam" style="grid-column:1/-1;justify-content:center;gap:8px;flex-wrap:wrap"><button class="chip ${save.bteam ? '' : 'on'}" data-tm2="0">👤 Jeder gegen jeden</button><button class="chip ${save.bteam ? 'on' : ''}" data-tm2="1">🔴🔵 Teams: Rot gegen Blau</button></div>` + BMODES.map(m => `<button class="chip ctile t-battle ${(save.bmode || 'ball') === m[0] ? 'on' : ''}" data-bm="${m[0]}"><i>${m[3]}</i><b>${m[1]}</b><small>${m[2]}</small></button>`).join('') + TR.map((t, i) => t.arena ? `<button class="chip ctile ${save.arena === i ? 'on' : ''}" data-ar="${i}" ${tileVars(t.sky[0], t.ground || '#203060')}><i>${TICON[t.id] || '🏟️'}</i><b>${esc(t.name)}</b><small>🏟️ Battle-Arena</small></button>` : '').join('') : save.rmode === 'gp' ? Track.CUPS.map((c, i) => `<button class="chip ctile ${save.cup === i ? 'on' : ''}" data-cup="${i}" ${tileVars(TR[c.tracks[0]].sky[0], TR[c.tracks[c.tracks.length - 1]].ground || '#203060')}><i>${c.icon || '🏆'}</i><b>${esc(c.name)}</b><small>${c.all ? c.tracks.length + ' Strecken nacheinander – die ganze Weltentour' : c.tracks.map(t => esc(TR[t].name)).join(' · ')}</small></button>`).join('') : TR.map((t, i) => t.arena ? '' : `<button class="chip ctile ${save.track === i ? 'on' : ''}" data-t="${i}" ${tileVars(t.sky[0], t.ground || '#203060')}><i>${TICON[t.id] || '🏁'}</i><b>${esc(t.name)}</b><small>${t.world === 'oma' ? '☕ Oma-Welt' : t.world ? '★ Weltentour' : 'Klassik'}</small></button>`).join('');
+    $('tracks').innerHTML = bt ? `<div class="row bteam" style="grid-column:1/-1;justify-content:center;gap:8px;flex-wrap:wrap"><button class="chip ${save.bteam ? '' : 'on'}" data-tm2="0">👤 Jeder gegen jeden</button><button class="chip ${save.bteam ? 'on' : ''}" data-tm2="1">🔴🔵 Teams: Rot gegen Blau</button></div>` + BMODES.map(m => `<button class="chip ctile t-battle ${(save.bmode || 'ball') === m[0] ? 'on' : ''}" data-bm="${m[0]}"><i>${m[3]}</i><b>${m[1]}</b><small>${m[2]}</small></button>`).join('') + TR.map((t, i) => t.arena ? `<button class="chip ctile ${save.arena === i ? 'on' : ''}" data-ar="${i}" ${tileVars(t.sky[0], t.ground || '#203060')}><img class="tb" alt="" loading="lazy" src="${BILD('s', t.id)}"><b>${esc(t.name)}</b><small>Battle-Arena</small></button>` : '').join('') : save.rmode === 'gp' ? Track.CUPS.map((c, i) => `<button class="chip ctile ${save.cup === i ? 'on' : ''}" data-cup="${i}" ${tileVars(TR[c.tracks[0]].sky[0], TR[c.tracks[c.tracks.length - 1]].ground || '#203060')}><span class="tb4">${c.tracks.slice(0, 4).map(t => `<img alt="" loading="lazy" src="${BILD('s', TR[t].id)}">`).join('')}</span><b>${c.icon || '🏆'} ${esc(c.name)}</b><small>${c.all ? c.tracks.length + ' Strecken nacheinander – die ganze Weltentour' : c.tracks.map(t => esc(TR[t].name)).join(' · ')}</small></button>`).join('') : TR.map((t, i) => t.arena ? '' : `<button class="chip ctile ${save.track === i ? 'on' : ''}" data-t="${i}" ${tileVars(t.sky[0], t.ground || '#203060')}><img class="tb" alt="" loading="lazy" src="${BILD('s', t.id)}"><b>${esc(t.name)}</b><small>${t.world === 'oma' ? 'Oma-Welt' : t.world === 'rrw' ? 'NEU · RicoReWi World' : t.world ? 'Weltentour' : 'Klassik'}</small></button>`).join('');
     $('tracks').querySelectorAll('[data-bm]').forEach(b => b.onclick = () => { save.bmode = b.dataset.bm; persist(); renderMenu(); });
     $('tracks').querySelectorAll('[data-tm2]').forEach(b => b.onclick = () => { save.bteam = b.dataset.tm2 === '1'; persist(); renderMenu(); });
     $('tracks').querySelectorAll('[data-ar]').forEach(b => b.onclick = () => { save.arena = +b.dataset.ar; persist(); renderMenu(); if (ready) { View.setTrack(getTrack(save.arena)); curTrackIdx = save.arena; } });
@@ -195,13 +199,14 @@ function initHost() {
     $('pcard').querySelector('input').oninput = e => { save.name = e.target.value; persist(); };
     // Tandem: Fahrer und Beifahrer wählen (Beifahrer steht hinten und hält das zweite Item)
     const coI = coOf(save.char), tm = save.duo, pick = tm && chPick === 'co' ? coI : save.char;
-    $('chmode').innerHTML = (tm ? `<span class="chip on" style="pointer-events:none">👥 Tandem</span><span class="sep"></span><button class="chip ${chPick !== 'co' ? 'on' : ''}" data-cp="drv">Fahrer: ${CHARS[save.char].emoji} ${esc(CHARS[save.char].name)}</button><button class="chip ${chPick === 'co' ? 'on' : ''}" data-cp="co">Beifahrer: ${CHARS[coI].emoji} ${esc(CHARS[coI].name)}</button><small class="info">Spezialitem: ${SP_ICON[spOf(save.char)]} ${SP_NAME[spOf(save.char)]} / ${SP_ICON[spOf(coI)]} ${SP_NAME[spOf(coI)]}</small>` : '');
+    $('chmode').innerHTML = (tm ? `<span class="chip on" style="pointer-events:none">👥 Tandem</span><span class="sep"></span><button class="chip ${chPick !== 'co' ? 'on' : ''}" data-cp="drv">Fahrer: ${esc(CHARS[save.char].name)}</button><button class="chip ${chPick === 'co' ? 'on' : ''}" data-cp="co">Beifahrer: ${esc(CHARS[coI].name)}</button><small class="info">Spezialitem: ${SP_ICON[spOf(save.char)]} ${SP_NAME[spOf(save.char)]} / ${SP_ICON[spOf(coI)]} ${SP_NAME[spOf(coI)]}</small>` : '');
     
     $('chmode').querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { chPick = b.dataset.cp; renderMenu(); });
-    $('chars').innerHTML = CHARS.map((c, i) => `<button class="ctile ${pick === i ? 'on' : ''}" data-ch="${i}" ${tileVars(c.acc || '#7a5cff', c.body || '#20284b')}><b>${c.emoji}</b>${c.name}<small>${c.kind}</small></button>`).join('');
+    $('chfil').innerHTML = [['', 'Alle'], ['real', 'Echte Leute'], ['fantasie', 'Fantasie']].map(([v, t]) => `<button class="chip ${(chFil || '') === v ? 'on' : ''}" data-cf="${v}">${t}</button>`).join(''); $('chfil').querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { chFil = b.dataset.cf; renderMenu(); });
+    $('chars').innerHTML = CHARS.map((c, i) => chFil && c.gr !== chFil ? '' : `<button class="ctile ${pick === i ? 'on' : ''}" data-ch="${i}" ${tileVars(c.acc || '#7a5cff', c.body || '#20284b')}><img class="pt" alt="" loading="lazy" src="${BILD('f', c.id)}"><span>${c.name}</span><small>${c.kind}</small></button>`).join('');
     $('chars').querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { const v = +b.dataset.ch; if (tm && chPick === 'co') { if (v !== save.char) save.co = v; } else { save.char = v; if (save.co === v) save.co = null; } persist(); renderMenu(); });
     const rng = [['mv', 0.9, 1.1], ['ma', 0.85, 1.25], ['mt', 0.8, 1.2], ['mw', 0.75, 1.45]], lbl = ['Tempo', 'Beschl.', 'Lenken', 'Gewicht'];
-    $('kcards').innerHTML = KARTS.map((k, i) => `<button class="ctile ${save.kart === i ? 'on' : ''}" data-kt="${i}" ${tileVars(['#ff2d95', '#00e5ff', '#ffd24a', '#7cff6a', '#c08aff', '#ff8a3a'][i % 6], '#1a1f45')}><b>${k.emoji}</b>${k.name}${rng.map((r, j) => `<div class="bar"><i style="width:${Math.round(Math.max(8, Math.min(100, (k[r[0]] - r[1]) / (r[2] - r[1]) * 100)))}%"></i></div>`).join('')}<div class="st">${esc(k.desc)}</div></button>`).join('');
+    $('kcards').innerHTML = KARTS.map((k, i) => `<button class="ctile ${save.kart === i ? 'on' : ''}" data-kt="${i}" ${tileVars(['#ff2d95', '#00e5ff', '#ffd24a', '#7cff6a', '#c08aff', '#ff8a3a'][i % 6], '#1a1f45')}><img class="kb" alt="" loading="lazy" src="${BILD('k', k.id)}"><b>${k.name}</b>${rng.map((r, j) => `<div class="bar"><i style="width:${Math.round(Math.max(8, Math.min(100, (k[r[0]] - r[1]) / (r[2] - r[1]) * 100)))}%"></i></div>`).join('')}<div class="st">${esc(k.desc)}</div></button>`).join('');
     $('kcards').querySelectorAll('[data-kt]').forEach(b => b.onclick = () => { save.kart = +b.dataset.kt; persist(); renderMenu(); });
     $('duo').innerHTML = [['0', '👤 Einer'], ['1', '👥 Tandem']].map(([v, t]) => `<button class="chip ${(save.duo ? '1' : '0') === v ? 'on' : ''}" data-duo="${v}">${t}</button>`).join(''); $('duo').querySelectorAll('[data-duo]').forEach(b => b.onclick = () => { save.duo = b.dataset.duo === '1'; persist(); renderMenu(); });
     $('assist').innerHTML = ['Aus', 'Leicht', 'Stark'].map((s, i) => `<button class="chip ${assistLvl() === i ? 'on' : ''}" data-a="${i}">${s}</button>`).join(''); $('assist').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { save.assist = +b.dataset.a; persist(); renderMenu(); });
@@ -209,18 +214,21 @@ function initHost() {
     document.querySelectorAll('#hmTiles .tile').forEach(t => { if (t.id !== 'bTop' && t.id !== 'bTv' && t.id !== 'bWinz') t.disabled = !ready; }); $('bGoSetup').disabled = !ready;
     renderOpts();
     const ch = CHARS[save.char % CHARS.length], kt = KARTS[save.kart % KARTS.length], where = save.rmode === 'gp' ? Track.CUPS[save.cup].name : bt ? '🎈 ' + BNAME[save.bmode || 'ball'] + ' · ' + TR[save.arena].name : TR[save.track].name, mode = { race: 'Einzelrennen', gp: 'Cup', tt: 'Zeitfahren', free: 'Freies Fahren' }[save.rmode] || '';
-    $('selSum').innerHTML = `<b>${ch.emoji}</b><span>${esc((save.name || '').trim() || ch.name)}<small>${kt.emoji} ${esc(kt.name)} · ${esc(where)}</small></span><i>✎</i>`; void mode;
+    $('selSum').innerHTML = `<img class="pt" alt="" src="${BILD('f', ch.id)}"><span>${esc((save.name || '').trim() || ch.name)}<small>${esc(kt.name)} · ${esc(where)}</small></span><i>✎</i>`; void mode;
     $('bGoSetup').textContent = setupFor === 'multi' ? 'HANDYS KOPPELN ▶' : 'LOS! ▶'; $('setTitle').textContent = setupFor === 'multi' ? 'MEHRSPIELER EINRICHTEN' : save.duo ? 'TANDEM-RENNEN EINRICHTEN' : 'RENNEN EINRICHTEN';
     if (ready && View.previewKart) {
       View.previewKart($(setupStep === 3 ? 'kartStageSlot' : 'kartStage'), save.char, save.kart, save.logo);
       $('kartStageName').textContent = CHARS[save.char].name + ' · ' + KARTS[save.kart].name;
-      $('kartStageWorld').textContent = CHARS[save.char].cup ? CHARS[save.char].cup + ' · ' + CHARS[save.char].kind : 'Original-Fahrer · ' + CHARS[save.char].kind; $('kartStageNameKart').textContent = KARTS[save.kart].name; $('kartStageWorldKart').textContent = KARTS[save.kart].desc;
+      $('kartStageWorld').textContent = CHARS[save.char].kind + ' – ' + (CHARS[save.char].text || ''); $('kartStageNameKart').textContent = KARTS[save.kart].name; $('kartStageWorldKart').textContent = KARTS[save.kart].desc;
     }
   }
   // ------------------------------------------------------------------ Optionen (Ton, Lenkhilfe, Controller, Vibration, Kippen)
   function chipRow(el, opts, cur, fn) { el.innerHTML = opts.map(([v, t]) => `<button class="chip ${v === cur ? 'on' : ''}" data-v="${v}">${t}</button>`).join(''); el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { fn(b.dataset.v); renderMenu(); }); }
   function renderOpts() {
     chipRow($('oSnd'), [['1', '🔊 An'], ['0', '🔇 Aus']], AUD.muted ? '0' : '1', v => { if ((v === '0') !== AUD.muted) togSnd(); });
+    chipRow($('oGfx'), [['auto', 'Auto'], ['0', 'Niedrig'], ['1', 'Mittel'], ['2', 'Hoch'], ['3', 'Ultra']], String(save.gfx == null ? 'auto' : save.gfx), v => { save.gfx = v === 'auto' ? 'auto' : +v; persist(); if (window.View) View.setQ(save.gfx); });
+    if (window.View && View.ready) $('oGfxInfo').textContent = 'Aktiv: ' + ['Niedrig', 'Mittel', 'Hoch', 'Ultra'][View.Q] + ' · ' + Math.round(View.stand.prScale * 100) + ' % Auflösung';
+    [['oMus', 'music'], ['oSfx', 'fx']].forEach(([id, k]) => { const el = $(id); el.value = Math.round(AUD.vol(k) * 100); el.oninput = () => AUD.vol(k, el.value / 100); });
     chipRow($('oAssist'), [['0', 'Aus'], ['1', 'Leicht'], ['2', 'Stark']], String(assistLvl()), v => { save.assist = +v; persist(); });
     chipRow($('oPad'), [['auto', 'Automatisch'], ['ps', 'PlayStation'], ['nin', 'Nintendo'], ['xbox', 'Xbox']], save.padStyle || 'auto', v => { save.padStyle = v; Pads.pref = v; if (v !== 'auto') Nav.style = v; persist(); Nav.hints(); });
     chipRow($('oRumble'), [['1', 'An'], ['0', 'Aus']], save.rumble === false ? '0' : '1', v => { save.rumble = v === '1'; persist(); if (save.rumble) Nav.rumble(0.6, 0.6, 180); });
@@ -341,9 +349,9 @@ function initHost() {
 
   // ------------------------------------------------------------------ Start: Solo / Mehrspieler
   LD.start(); LD.creep(0.4);
-  Promise.all([loadLogos(), loadScript(CDN.three).then(() => { LD.creep(0); LD.add(0.45, 'Grafik wird geladen …'); return loadScript('view.js?v=20261115-wt15b'); }).then(() => LD.add(0.05))]).then(async () => {
-    View.init($('cv'), logos); View.camMode = save.cam || 0; LD.add(0.05, 'Rennstrecke wird gebaut …'); await nextPaint();
-    curTrackIdx = save.track; View.setTrack(getTrack(save.track)); View.resize(innerWidth, innerHeight, 1); LD.add(0.1, 'Shader werden vorgewärmt …'); await nextPaint();
+  Promise.all([loadLogos(), loadGfx().then(() => { LD.creep(0); LD.add(0.35, 'Grafik wird geladen …'); }), AUD.load(p => {}).catch(() => {})]).then(async () => {
+    View.setQ(save.gfx == null ? 'auto' : save.gfx); View.init($('cv'), logos); View.camMode = save.cam || 0; LD.add(0.05, 'Rennstrecke wird gebaut …'); await nextPaint();
+    curTrackIdx = save.track; View.resize(innerWidth, innerHeight, 1); LD.creep(0.3); await View.setTrack(getTrack(save.track)); LD.creep(0); LD.add(0.1, 'Shader werden vorgewärmt …'); await nextPaint();
     View.warmup(); ready = true; $('loadInfo').textContent = `${TR.length} Strecken · ${KARTS.length} Karts · ${CHARS.length} Figuren · ${logos.length} Sender-Logos`; renderMenu();
     lastT = performance.now(); loopOn = true; requestAnimationFrame(frame);
     LD.finish(() => { LD.hide(); if (TV) { setupFor = 'multi'; renderMenu(); openLobby(); } else showView('title'); });
@@ -378,7 +386,7 @@ function initHost() {
   const randCode = n => Array.from({ length: n }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
   const remotes = () => players.filter(p => p.conn);
   async function openLobby() {
-    AUD.unlock(); $('menu').hidden = true; $('lobby').hidden = false; lobbyOpen = true; players = players.filter(p => p.conn && p.conn.open); if (save.kbOn === true || (!TV && save.kbOn !== false && !remotes().length)) addKbPlayer(save.kbOn !== true); updateLobby(); remotes().forEach(p => send(p.conn, { t: 'wel', cfg: cfgMsg() }));
+    AUD.unlock(); $('menu').hidden = true; $('lobby').hidden = false; lobbyOpen = true; players = players.filter(p => p.conn && p.conn.open || p.pad != null && Pads.list().some(q => q.index === p.pad)); if (save.kbOn === true || (!TV && save.kbOn !== false && !remotes().length)) addKbPlayer(save.kbOn !== true); updateLobby(); remotes().forEach(p => send(p.conn, { t: 'wel', cfg: cfgMsg() }));
     if (!peer) {
       $('code').textContent = '….'; $('pairUrl').textContent = 'Verbinde …';
       try { await Promise.all([window.Peer || loadScript(CDN.peer), window.qrcode || loadScript(CDN.qr)]); } catch (e) { $('pairUrl').textContent = 'Koppeln nicht möglich (Internet?)'; return; }
@@ -423,11 +431,31 @@ function initHost() {
   const cfgMsg = () => ({ opts: TR.map((t, i) => t.arena ? null : ['t' + i, t.name]).filter(Boolean).concat(Track.CUPS.map((c, i) => ['c' + i, '🏆 ' + c.name])), sel: save.rmode === 'gp' ? 'c' + save.cup : 't' + save.track, laps: save.laps });
   function onGone(c) { const i = players.findIndex(p => p.conn === c); if (i < 0) return; const p = players[i]; p.gone = true; if (R && R.S.state !== 'done') { const k = R.S.karts[R.humans.indexOf(p)]; if (k) k.auto = true; } else { players.splice(i, 1); } updateLobby(); }
   function updateLobby() {
-    $('lobList').innerHTML = players.map((p, i) => `<div class="pc glass" style="--c:${SLOTC[i]}"><img alt="" src="${logoSrc(p.logo)}" style="border-color:${SLOTC[i]}"><b style="flex:1;text-align:left">${CHARS[p.char % CHARS.length].emoji}${KARTS[(p.kart || 0) % KARTS.length].emoji} ${esc(p.name)}</b><span class="info">${p.conn ? (p.view ? '📱 eigenes Bild' : '📱 gekoppelt') : p.pad != null ? '🎮 Gamepad' : coarse ? '👆 dieses Gerät' : '⌨️ Tastatur'}</span></div>`).join('') || '<p class="info">Noch niemand verbunden.</p>';
+    const art = p => p.conn ? (p.view ? '📱 Handy · eigenes Bild' : '📱 Handy') : p.pad != null ? '🎮 Controller ' + (p.pad + 1) : coarse ? '👆 dieses Gerät' : '⌨️ Tastatur';
+    $('lobList').innerHTML = [0, 1, 2, 3].map(i => { const p = players[i]; if (!p) return `<div class="slot leer" style="--c:${SLOTC[i]}"><i>+</i><b>Platz ${i + 1} frei</b><small>Taste am Controller drücken<br>oder QR-Code scannen</small></div>`;
+      const c = CHARS[p.char % CHARS.length], k = KARTS[(p.kart || 0) % KARTS.length], w = !p.conn; return `<div class="slot" style="--c:${SLOTC[i]}"><span class="nr">${i + 1}</span>${w ? `<button class="weg" data-raus="${i}" aria-label="Spieler entfernen">✕</button>` : ''}<img class="fg" alt="" src="${BILD('f', c.id)}"><div class="wahl">${w ? `<button data-w="${i},c,-1" aria-label="Voriger Fahrer">‹</button>` : ''}<b>${esc(c.name)}</b>${w ? `<button data-w="${i},c,1" aria-label="Nächster Fahrer">›</button>` : ''}</div><img class="kt" alt="" src="${BILD('k', k.id)}"><div class="wahl kl">${w ? `<button data-w="${i},k,-1" aria-label="Voriges Kart">‹</button>` : ''}<span>${esc(k.name)}</span>${w ? `<button data-w="${i},k,1" aria-label="Nächstes Kart">›</button>` : ''}</div><small>${esc(p.name)} · ${art(p)}</small>${p.pad != null ? '<small class="tip">◀▶ Fahrer · ▲▼ Kart · Ⓑ raus · START los</small>' : ''}</div>`; }).join('');
+    $('lobList').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const [i, w, d] = b.dataset.w.split(','); waehle(players[+i], w, +d); }); $('lobList').querySelectorAll('[data-raus]').forEach(b => b.onclick = () => raus(players[+b.dataset.raus]));
     $('bGo').disabled = !players.length; $('kbToggle').classList.toggle('on', players.some(p => p.kbp)); $('coopToggle').classList.toggle('on', !!save.coop);
     $('coopInfo').textContent = save.coop ? (players.length >= 2 ? '🤝 Koop: ' + players.map((p, i) => i % 2 ? '' : esc(p.name) + ' fährt' + (players[i + 1] ? ', ' + esc(players[i + 1].name) + ' wirft Items und tauscht' : '')).filter(Boolean).join(' · ') : '🤝 Koop: Noch ein Spieler nötig – der zweite wirft Items und tauscht die Fahrer.') : '';
   }
-  $('padAdd').onclick = () => { const used = new Set(players.filter(p => p.pad != null).map(p => p.pad)), pad = Pads.list().find(p => !used.has(p.index)); if (!pad) { $('padAdd').textContent = '🎮 Kein Gamepad – Taste am Gamepad drücken'; setTimeout(() => { $('padAdd').textContent = '🎮 Gamepad-Spieler hinzufügen'; }, 2500); return; } if (players.length < 4) players.push({ name: 'Gamepad ' + (used.size + 1), logo: save.logo, char: save.char, kart: save.kart, conn: null, input: { s: 0, g: 0, b: 0, d: 0, i: 0 }, pad: pad.index }); updateLobby(); };
+  // Lokaler Mehrspieler: Jeder angeschlossene Controller tritt mit einem Tastendruck bei und wählt selbst Fahrer und Kart
+  function waehle(p, w, d) { if (!p) return; const L = w === 'c' ? CHARS : KARTS, f = w === 'c' ? 'char' : 'kart'; p[f] = ((p[f] || 0) + d + L.length) % L.length; if (p.kbp && !p.conn) { save[f] = p[f]; persist(); } AUD.sfx.tick(); updateLobby(); }
+  function raus(p) { if (!p) return; players = players.filter(q => q !== p); if (p.kbp) { save.kbOn = false; persist(); } AUD.sfx.back(); updateLobby(); }
+  const freierFahrer = () => [0, 5, 1, 4, 6, 25, 22, 28].find(c => !players.some(p => p.char === c)) || 0;
+  function padRein(idx) { if (players.some(p => p.pad === idx)) return; if (players.some(p => p.kbAuto)) players = players.filter(p => !p.kbAuto); if (players.length >= 4) return; const n = players.length + 1; players.push({ name: 'Spieler ' + n, logo: (save.logo + n * 3) % 13, char: freierFahrer(), kart: (n - 1) % KARTS.length, conn: null, input: { s: 0, g: 0, b: 0, d: 0, i: 0 }, pad: idx }); AUD.sfx.got(); Nav.rumble(0.5, 0.7, 160, idx); updateLobby(); }
+  const padVor = {}; setInterval(() => {
+    const L = Pads.list(); if (!lobbyOpen) { L.forEach(p => { padVor[p.index] = null; }); return; }
+    for (const p of L) {
+      const b = i => !!(p.buttons[i] && p.buttons[i].pressed), x = p.axes[0] || 0, y = p.axes[1] || 0, st = { a: b(0) || b(2) || b(3) || b(1) || b(9), b: b(Pads.style(p) === 'nin' ? 0 : 1), s: b(9), l: b(14) || x < -0.6, r: b(15) || x > 0.6, u: b(12) || y < -0.6, d: b(13) || y > 0.6 };
+      const v = padVor[p.index]; padVor[p.index] = st; const pl = players.find(q => q.pad === p.index);
+      if (!v) { if (st.a && !pl) padRein(p.index); continue; } const neu = k => st[k] && !v[k];   // wer die Lobby per Controller öffnet, ist sofort dabei
+      if (!pl) { if (neu('b') && !players.some(q => q.pad != null)) { $('bLobBack').click(); return; } if (neu('a')) padRein(p.index); continue; }
+      if (neu('s')) { if (!$('bGo').disabled) { $('bGo').click(); return; } } else if (neu('b')) { players = players.filter(q => q !== pl); AUD.sfx.back(); updateLobby(); } else if (neu('l')) waehle(pl, 'c', -1); else if (neu('r')) waehle(pl, 'c', 1); else if (neu('u')) waehle(pl, 'k', 1); else if (neu('d')) waehle(pl, 'k', -1);
+    }
+  }, 40);
+  $('padAdd').onclick = () => { const p = Pads.list().find(q => !players.some(z => z.pad === q.index)); if (p) return padRein(p.index); $('padAdd').textContent = '🎮 Bitte eine Taste am Controller drücken'; setTimeout(() => { $('padAdd').textContent = '🎮 Controller hinzufügen'; }, 2500); };
+  // Controller mitten im Rennen getrennt (Akku leer, Kabel raus): anhalten statt weiterfahren lassen
+  addEventListener('gamepaddisconnected', e => { const i = e.gamepad.index; if (R && !R.ended && players.some(p => p.pad === i)) { $('bPause').click(); $('pauseInfo').textContent = '🎮 Controller ' + (i + 1) + ' wurde getrennt. Bitte wieder verbinden.'; } else if (lobbyOpen) { players = players.filter(p => p.pad !== i); updateLobby(); } renderMenu(); });
   addEventListener('gamepadconnected', () => { renderMenu(); });
   $('kbToggle').onclick = () => { if (players.some(p => p.kbp)) players = players.filter(p => !p.kbp); else if (players.length < 4) addKbPlayer(); save.kbOn = players.some(p => p.kbp); persist(); updateLobby(); };
   $('coopToggle').onclick = () => { save.coop = !save.coop; persist(); updateLobby(); };
@@ -459,7 +487,7 @@ function initHost() {
     R.vis = humans.map((_, i) => i).filter(i => !(humans[i].conn && humans[i].view)); if (!R.vis.length) R.vis = [0]; R.rid = ++raceNo; R.snapAt = 0; R.fxq = [];
     nVp = Math.min(4, R.vis.length); $('tbar').classList.toggle('mid', nVp > 1); View.resize(innerWidth, innerHeight, nVp); View.setupRace(S, R.vis.slice(0, 4)); ghostLoad(); buildHud(); buildMap();
     humans.forEach(p => { if (p.conn && p.view) sendRace(p); }); R.gun.forEach(g => { g.p.input = { s: 0, g: 0, b: 0, d: 0, i: 0 }; g.p.itemPending = 0; if (g.p.conn && g.p.view) sendRace(g.p, g.ki); });
-    document.body.classList.add('racing'); themeCol(R && R.tr && R.tr.def.sky ? R.tr.def.sky[0] : null); $('menu').hidden = true; $('res').hidden = true; $('hud').hidden = false; $('tbar').hidden = false; AUD.bed('race'); RADIO.resume();
+    document.body.classList.add('racing'); themeCol(R && R.tr && R.tr.def.sky ? R.tr.def.sky[0] : null); $('menu').hidden = true; $('res').hidden = true; $('hud').hidden = false; $('tbar').hidden = false; AUD.bed('race', GP.battle ? 'battle' : tr.def); RADIO.resume();
     const raceLoad = $('raceLoad'); raceLoad.hidden = false; raceLoad.querySelector('.race-load-title').textContent = TR[tIdx].name; raceLoad.querySelector('.race-load-sub').textContent = GP.battle ? 'BATTLE · ' + BNAME[GP.battle].toUpperCase() : GP.free ? 'FREIES FAHREN' : GP.gp ? Track.CUPS[save.cup].name : 'ARCADE-RENNEN'; raceLoad.querySelector('.race-load-tip').textContent = GP.battle ? { ball: 'Jeder Treffer kostet einen Ballon. Mit Turbo rammen klaut einen!', cap: 'Schnapp dir den Funkpokal und halte ihn – Treffer lassen ihn fallen.', bomb: 'Bomben rollen aus und explodieren – die Druckwelle trifft alle in der Nähe.' }[GP.battle] : ['Drifte durch Kurven und löse einen Mini-Turbo aus.','Nutze Boostfelder und Windschatten zum Überholen.','Meide Hindernisse – wähle deine Ideallinie.'][tIdx % 3]; R.introLoading = true; const t0 = performance.now(); View.prepare(racers.map(r => r.char).concat(racers.filter(r => r.co != null).map(r => r.co)), 6000).then(() => { if (!R || R.S !== S) return; R.introTimer = setTimeout(() => { if (R && R.S === S) { R.introLoading = false; raceLoad.hidden = true; push('grid'); } }, Math.max(0, 1350 - (performance.now() - t0))); }); paused = false;
   }
   function banner(t, sub, ms, cls) { const b = $('banner'); b.innerHTML = esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : ''); b.className = 'pop'; b.style.color = cls || '#fff'; b.hidden = false; void b.offsetWidth; clearTimeout(banner.k); if (ms) banner.k = setTimeout(() => { b.hidden = true; }, ms); }
@@ -514,14 +542,14 @@ function initHost() {
     switch (e.t) {
       case 'go': banner('LOS!', '', 800, '#7cff9a'); AUD.sfx.beep(true); break;
       case 'rocket': if (isHuman(e.k)) { AUD.sfx.boost(); hmsg(e.k, e.tier > 2 ? '🚀🚀 DOPPELTURBO-START!' : e.tier > 1 ? '🚀 RAKETENSTART!' : '🔥 GUTER START!', 1.5); } { const k = S.karts[e.k]; if (k) View.burst(k.x - Math.sin(k.th) * 2.4, 0.8, k.z - Math.cos(k.th) * 2.4, e.tier > 1 ? 0xff9a1f : 0x66ccff, 14 + e.tier * 6, 5, 3); } break;
-      case 'stall': if (isHuman(e.k)) { AUD.sfx.wall(); hmsg(e.k, '💨 Motor abgewürgt – zu früh Gas!', 1.6); } break;
+      case 'stall': if (isHuman(e.k)) { AUD.sfx.stall(); hmsg(e.k, '💨 Motor abgewürgt – zu früh Gas!', 1.6); } break;
       case 'box': if (isHuman(e.k)) AUD.sfx.box(); break;
-      case 'coin': if (isHuman(e.k)) AUD.sfx.coin(); break;
+      case 'coin': if (isHuman(e.k)) AUD.sfx.coin(S.karts[e.k].coins); break;
       case 'jump': if (isHuman(e.k)) AUD.sfx.pad(); break;
-      case 'trick': if (isHuman(e.k)) { AUD.sfx.coin(); hmsg(e.k, 'TRICK!', 0.9); } break;
+      case 'trick': if (isHuman(e.k)) { AUD.sfx.trick(); hmsg(e.k, 'TRICK!', 0.9); } break;
       case 'got': if (isHuman(e.k)) { AUD.sfx.got(); hmsg(e.k, OMA.item(chOf(e.k), e.item, ITEM_NAME[e.item]), 1.2); } break;
       case 'use': if (isHuman(e.k)) { const os = OMA.say(chOf(e.k), e.item === 'boost' ? 'boost' : 'use'); if (os && Math.random() < 0.5) hmsg(e.k, '💬 ' + os, 1.4); (({ boost: AUD.sfx.boost, shield: AUD.sfx.shield, rocket: AUD.sfx.rocket, mine: AUD.sfx.drop, banana: AUD.sfx.drop, rock: AUD.sfx.throw, bomb: AUD.sfx.throw, flash: () => {}, fog: AUD.sfx.fogs, giga: AUD.sfx.throw, comet: AUD.sfx.thunder, heart: AUD.sfx.shield, fire: AUD.sfx.boost })[e.item] || (() => {}))(); if (SP_NAME[e.item]) hmsg(e.k, ITEM_ICON[e.item] + ' ' + SP_NAME[e.item].toUpperCase() + '!', 1.3); } break;
-      case 'swap': if (isHuman(e.k)) { AUD.sfx.got(); const k = S.karts[e.k]; hmsg(e.k, '⇄ ' + (CHARS[k.sw ? k.co : k.char] || {}).name + ' fährt!', 1.1); } break;
+      case 'swap': if (isHuman(e.k)) { AUD.sfx.swap(); const k = S.karts[e.k]; hmsg(e.k, '⇄ ' + (CHARS[k.sw ? k.co : k.char] || {}).name + ' fährt!', 1.1); } break;
       case 'comet': AUD.sfx.thunder(); (e.ids || []).forEach(id => { if (isHuman(id)) hmsg(id, '☄️ FUNK-KOMET!', 1.3); }); break;
       case 'burn': AUD.sfx.hit(); break;
       case 'pop': if (isHuman(e.k)) hmsg(e.k, e.n > 0 ? '🎈 BALLON GEPLATZT! Noch ' + e.n : '💥 LETZTER BALLON!', 1.4); if (isHuman(e.by) && e.by !== e.k) hmsg(e.by, '🎯 TREFFER! ' + esc(S.karts[e.k].name), 1.2); break;
@@ -541,7 +569,7 @@ function initHost() {
       case 'pad': if (isHuman(e.k)) AUD.sfx.pad(); break;
       case 'miniturbo': if (isHuman(e.k)) { AUD.sfx.mini(e.tier); hmsg(e.k, ['', 'MINI-TURBO', 'SUPER-TURBO', 'ULTRA-TURBO'][e.tier], 1); } break;
       case 'boom': AUD.sfx.boom(); break;
-      case 'lap': if (GP.tt && e.k === 0) ghostLap(e.time); if (isHuman(e.k)) { AUD.sfx.lap(); const left = S.laps - e.lap; hmsg(e.k, left === 1 ? 'LETZTE RUNDE!' : left > 1 ? 'RUNDE ' + (e.lap + 1) : '', 1.8); if (GP.tt || true) noteLap(e.k, e.time); } break;
+      case 'lap': if (GP.tt && e.k === 0) ghostLap(e.time); if (isHuman(e.k)) { AUD.sfx.lap(); const left = S.laps - e.lap; if (left === 1 && !GP.tt) AUD.letzteRunde(); hmsg(e.k, left === 1 ? 'LETZTE RUNDE!' : left > 1 ? 'RUNDE ' + (e.lap + 1) : '', 1.8); if (GP.tt || true) noteLap(e.k, e.time); } break;
       case 'finish': if (isHuman(e.k)) { const k = S.karts[e.k]; if (!R.firstFin) { R.firstFin = true; AUD.sfx.finish(); } hmsg(e.k, k.rank === 1 ? '🏆 SIEG!' : 'ZIEL! Platz ' + k.rank, 4); if (e.k === 0 && !GP.multi) { const os = OMA.say(chOf(e.k), k.rank <= 3 ? 'win' : 'lose'); banner(k.rank === 1 ? 'SIEG!' : 'ZIEL!', 'Platz ' + k.rank + (os ? ' · „' + os + '“' : ''), os ? 3200 : 2200, '#ffd24a'); } const p = R.humans[e.k]; if (p.conn) send(p.conn, { t: 'ev', e: 'fin', pos: k.rank }); } break;
     }
   }
@@ -564,17 +592,18 @@ function initHost() {
     return out;
   }
   // Zusatzaktionen (nur Flanken): Kamera, Rückblick, Hupe, Radio
-  function extraActs(p, ki, r) { const pv = p._pv || (p._pv = {}), up = k => r[k] && !pv[k]; if (up('cam')) { const m = View.camNext(ki); save.cam = View.camMode; persist(); hmsg(ki, '🎥 ' + m, 1.1); } View.setBack(ki, !!r.lb); if (up('hn')) { AUD.sfx.horn ? AUD.sfx.horn() : AUD.sfx.box(); View.honk(ki); } if (up('rn')) RADIO.step(1); if (up('rp')) RADIO.step(-1); if (up('ro')) RADIO.toggle(); ['cam', 'lb', 'hn', 'rn', 'rp', 'ro'].forEach(k => { pv[k] = r[k]; }); }
+  function extraActs(p, ki, r) { const pv = p._pv || (p._pv = {}), up = k => r[k] && !pv[k]; if (up('cam')) { const m = View.camNext(ki); save.cam = View.camMode; persist(); hmsg(ki, '🎥 ' + m, 1.1); } View.setBack(ki, !!r.lb); if (up('hn')) { AUD.sfx.horn(ki % 2); View.honk(ki); } if (up('rn')) RADIO.step(1); if (up('rp')) RADIO.step(-1); if (up('ro')) RADIO.toggle(); ['cam', 'lb', 'hn', 'rn', 'rp', 'ro'].forEach(k => { pv[k] = r[k]; }); }
   function finishRace() {
     if (R.ended) return; R.ended = true; AUD.engine(false); AUD.bed('off'); document.body.classList.remove('racing'); themeCol(null); $('hud').hidden = true; $('tbar').hidden = true; $('banner').hidden = true;
     const res = Sim.results(R.S); GP.race++; const finalGp = GP.gp && GP.race >= GP.order.length;
+    { const b = Math.min(...res.filter(r => r.k.human).map(r => r.pos)); AUD.ergebnis(b); setTimeout(() => { if (R && R.ended && !AUD.muted) AUD.bed('menu'); }, 9000); }
     res.forEach(r => { GP.pts[r.k.k] += GP_PTS[r.pos - 1] || 0; });
     const humanBest = R.humans.length === 1 ? res.find(r => r.k.k === 0) : null;
     if (humanBest && humanBest.finished && !GP.multi && !GP.battle) { const id = R.tr.def.id, b = save.best[id] || (save.best[id] = {}); const key = 'race' + save.laps; if (!b[key] || humanBest.time < b[key]) { b[key] = humanBest.time; persist(); } }
     const rows = GP.gp ? res.slice().sort((a, b) => GP.pts[b.k.k] - GP.pts[a.k.k] || a.pos - b.pos) : res;
     $('resTitle').textContent = GP.battle && GP.teams ? (R.S.winTeam >= 0 ? (R.S.winTeam ? '🔵 ' : '🔴 ') + TEAMN[R.S.winTeam] + ' gewinnt!' : '🤝 Unentschieden') : GP.battle ? '🎈 Battle · ' + BNAME[GP.battle] : finalGp ? '🏆 Cup-Wertung' : GP.gp ? `Ergebnis ${GP.race}/${GP.order.length} – ${R.tr.def.name}` : GP.tt ? 'Zeitfahren' : R.tr.def.name;
     $('resSub').textContent = GP.battle ? (GP.teams ? BNAME[GP.battle] + ' · ' : '') + R.tr.def.name + ' · ' + (R.S.t >= R.S.lim ? 'Zeit abgelaufen' : 'Entschieden') : R.newBest && !GP.multi ? '🏆 Neue Bestrunde: ' + fmtT(R.newBest) : GP.gp ? 'Punkte: 15 · 12 · 10 · 8 · 6 · 4 · 2 · 1' : '';
-    $('resList').innerHTML = rows.map((r, i) => { const hi = r.k.human, ci = hi ? r.k.k % 4 : -1; return `<div class="brow" style="--sc:${GP.teams ? TEAMC[r.team] : hi ? SLOTC[ci] : '#9fb4d6'}"><span>${GP.gp ? i + 1 : r.pos}. ${GP.teams ? (r.team ? '🔵 ' : '🔴 ') : ''}${CHARS[r.k.char % CHARS.length].emoji} ${esc(r.k.name)}${GP.battle ? '' : r.finished ? '' : ' (nicht im Ziel)'} <small style="color:var(--mut)">${r.best ? '⏱ ' + fmtT(r.best) : ''}</small></span><b>${GP.battle ? (GP.battle === 'ball' ? (r.finished ? '🎈 ' + r.score : '💥 raus') : GP.battle === 'cap' ? '📻 ' + r.score.toFixed(1) + ' s' : '💣 ' + r.score + ' P.') : GP.gp ? GP.pts[r.k.k] + ' P.' : fmtT(r.time)}</b></div>`; }).join('');
+    $('resList').innerHTML = rows.map((r, i) => { const hi = r.k.human, ci = hi ? r.k.k % 4 : -1; return `<div class="brow" style="--sc:${GP.teams ? TEAMC[r.team] : hi ? SLOTC[ci] : '#9fb4d6'}"><span>${GP.gp ? i + 1 : r.pos}. ${GP.teams ? (r.team ? '🔵 ' : '🔴 ') : ''}<img class="pt" alt="" src="${BILD('f', CHARS[r.k.char % CHARS.length].id)}"> ${esc(r.k.name)}${GP.battle ? '' : r.finished ? '' : ' (nicht im Ziel)'} <small style="color:var(--mut)">${r.best ? '⏱ ' + fmtT(r.best) : ''}</small></span><b>${GP.battle ? (GP.battle === 'ball' ? (r.finished ? '🎈 ' + r.score : '💥 raus') : GP.battle === 'cap' ? '📻 ' + r.score.toFixed(1) + ' s' : '💣 ' + r.score + ' P.') : GP.gp ? GP.pts[r.k.k] + ' P.' : fmtT(r.time)}</b></div>`; }).join('');
     $('bNext').textContent = GP.gp && !finalGp ? 'NÄCHSTE STRECKE' : 'NOCH EINMAL'; $('res').hidden = false; push('res');
     R.humans.map((p, i) => [p, i]).concat(R.gun.map(g => [g.p, g.ki])).forEach(([p, i]) => { if (p.conn) send(p.conn, { t: 'ev', e: 'res', pos: res.find(r => r.k.k === i).pos }); });
     R.finalGp = finalGp;
@@ -583,11 +612,11 @@ function initHost() {
   $('bMenu').onclick = toMenu;
   // Statusleiste am Handy in Himmelsfarbe statt schwarzem Balken über dem Rennbild
   function themeCol(c) { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = c || '#05060f'; }
-  function toMenu() { themeCol(null); if (R && R.introTimer) clearTimeout(R.introTimer); $('raceLoad').hidden = true; R = null; $('res').hidden = true; $('pause').hidden = true; $('hud').hidden = true; $('tbar').hidden = true; $('banner').hidden = true; document.body.classList.remove('racing'); AUD.engine(false); AUD.bed('menu'); showView('title'); nVp = 1; View.resize(innerWidth, innerHeight, 1); players.forEach(p => { if (p.conn) send(p.conn, { t: 'st', ph: 'lobby' }); }); players = players.filter(p => p.conn && !p.gone); if (TV) openLobby(); }
+  function toMenu() { themeCol(null); if (R && R.introTimer) clearTimeout(R.introTimer); $('raceLoad').hidden = true; R = null; $('res').hidden = true; $('pause').hidden = true; $('hud').hidden = true; $('tbar').hidden = true; $('banner').hidden = true; document.body.classList.remove('racing'); AUD.engine(false); AUD.bed('menu'); showView('title'); nVp = 1; View.resize(innerWidth, innerHeight, 1); players.forEach(p => { if (p.conn) send(p.conn, { t: 'st', ph: 'lobby' }); }); players = players.filter(p => p.conn && !p.gone || p.pad != null); if (TV) openLobby(); }
   { const lb = $('bLook'), on = v => e => { e.preventDefault(); tc.lb = v; }; ['pointerdown'].forEach(t => lb.addEventListener(t, on(1))); ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => lb.addEventListener(t, on(0)));
     $('bCam').onclick = () => { if (!R) return; const m = View.camNext(R.vis[0] || 0); save.cam = View.camMode; persist(); hmsg(R.vis[0] || 0, '🎥 ' + m, 1.1); };
     $('bRadio').onclick = () => RADIO.step(1); let rt = 0; $('bRadio').addEventListener('contextmenu', e => { e.preventDefault(); RADIO.toggle(false); }); }
-  $('bPause').onclick = () => { if (R && !R.ended) { paused = true; R.dirty = true; $('pause').hidden = false; } }; $('bResume').onclick = () => { paused = false; $('pause').hidden = true; }; $('bQuit').onclick = toMenu;
+  $('bPause').onclick = () => { $('pauseInfo').textContent = ''; if (R && !R.ended) { paused = true; R.dirty = true; $('pause').hidden = false; } }; $('bResume').onclick = () => { paused = false; $('pause').hidden = true; }; $('bQuit').onclick = toMenu;
   // Controller: im Rennen liest das Spiel den Pad selbst (Gas, Lenken …) – die Menü-Steuerung von gamepad.js ruht dann; Start = Pause
   let padStart = false; setInterval(() => { const racing = !!(R && !R.ended && !paused); const typing = !racing && document.activeElement && document.activeElement.tagName === 'INPUT'; if (window.EasyGamesPad && EasyGamesPad.enabled() !== typing) EasyGamesPad.enabled(typing); const st = Pads.list().some(p => p.buttons && p.buttons[9] && p.buttons[9].pressed); if (st && !padStart && racing) $('bPause').click(); padStart = st; }, 80);
 
@@ -613,7 +642,7 @@ function initHost() {
       S.events = fe;                      // alle Ereignisse dieses Bildes an die Effekte (auch bei 30 fps keine verschluckten Treffer/Turbos)
       if (acc >= 1 / 60) acc = 0;        // Rückstand nach Hängern verwerfen statt aufzustauen
       if (S.state === 'grid' && !R.introLoading) { const c = Math.ceil(S.count - 0.2); if (c !== R.lastCount && c >= 1 && c <= 3) { R.lastCount = c; banner(String(c), '', 900, c === 1 ? '#ffd24a' : '#fff'); AUD.sfx.beep(false); } }
-      const k0 = S.karts[0]; AUD.engine(S.state !== 'done' && !paused, Math.max(0, k0.vf) / 36, k0.boostT > 0, k0.drift && k0.vf > 10 ? (k0.dTier || 0) + 1 : 0);
+      const k0 = S.karts[0]; AUD.engine(S.state !== 'done' && !paused, Math.max(0, k0.vf) / 36, k0.boostT > 0, k0.drift && k0.vf > 10 ? (k0.dTier || 0) + 1 : 0, { rough: k0.rough, luft: k0.airT > 0, schwebt: KARTS[k0.kart % KARTS.length].id === 'gleiter', tief: { cruiser: 0.78, monster: 0.74, funkbus: 0.7, flitzer: 1.16, dragster: 0.86, rollator: 1.2 }[KARTS[k0.kart % KARTS.length].id] || 1 });
       updateHud(dt); if ((R.snapAt -= dt) <= 0) { R.snapAt = 0.05; sendSnap(); } R.pushAt -= dt; if (R.pushAt <= 0) { R.pushAt = 0.15; push(S.state === 'grid' ? 'grid' : 'race'); }
       if (S.state === 'done' && !GP.free) finishRace();
     }
@@ -625,6 +654,6 @@ function initHost() {
   addEventListener('keydown', e => { if (keyGrab) { e.preventDefault(); const f = keyGrab; keyGrab = null; f(e.key === 'Escape' ? null : e.key.toLowerCase()); return; } if (e.target && e.target.tagName === 'INPUT') return; const k = KEYS[e.key.toLowerCase()]; if (k && (R || 'lrgbdi'.includes(k) && k.length === 1)) { kb[k] = 1; if (R) e.preventDefault(); } if (e.key === 'm' || e.key === 'M') togSnd(); if (e.key === 'Escape' && R && !R.ended) $('bPause').click(); });
   addEventListener('keyup', e => { const k = KEYS[(e.key || '').toLowerCase()]; if (k) kb[k] = 0; });
   addEventListener('blur', () => { Object.keys(kb).forEach(k => kb[k] = 0); });
-  Nav.init({ racing: () => winzOpen || !!(R && !R.ended && !paused && $('pause').hidden) });
-  window.__ak = { get R() { return R; }, kb, tc, save, beginSeries, get players() { return players; }, set players(v) { players = v; } };
+  Nav.init({ padAus: () => lobbyOpen, racing: () => winzOpen || !!(R && !R.ended && !paused && $('pause').hidden) });
+  window.__ak = { onEvent, hmsg, banner, toMenu, startRace, get GP() { return GP; }, get lobby() { return lobbyOpen; }, get R() { return R; }, kb, tc, save, beginSeries, get players() { return players; }, set players(v) { players = v; } };
 }
