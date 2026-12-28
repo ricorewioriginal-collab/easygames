@@ -17,6 +17,7 @@ import { adventurersFor } from '../data/towns.js';
 import { createCreature, displayScale } from '../engine/creatures.js';
 import { disposeTree } from '../engine/renderer.js';
 import { regionPool, levelRange } from '../logic/encounters.js';
+import { lookOf } from '../engine/look.js';
 import { createRng } from '../core/rng.js';
 import { makeMonster } from '../logic/monster.js';
 import { globalUniforms, glowMaterial } from '../engine/materials.js';
@@ -201,7 +202,7 @@ export class World {
     const q = this.game.quality;
     this.scene.fog = new THREE.Fog(pal.fog, q.drawDistance * 0.45, q.drawDistance * 1.15);
     this.camera.far = q.drawDistance * 2.5; this.camera.updateProjectionMatrix();
-    this.game.sky.setPalette(pal, fixedNight);
+    this.game.sky.setPalette(pal, fixedNight, lookOf(this.current.region));
     const r = this.current.region;
     const weathers = r === 16 ? ['stars', 'clear'] : REGIONS[r].weather;
     this.setWeather(weathers[Math.floor(Math.random() * weathers.length)]);
@@ -530,6 +531,7 @@ export class World {
       if (d > 0.3) f.root.rotation.y += angDiff(Math.atan2(dx, dz), f.root.rotation.y) * Math.min(1, dt * 6);
       f.setMoving(fs); f.update(dt);
     }
+    { const pp = this.player.root.position; globalUniforms.uPush.value.set(pp.x, pp.y, pp.z, this.mount ? 1.9 : 1.15); }   // Gras weicht aus
     this.updateNPCs(dt);
     this.updateWild(dt, active);
     for (const pz of this.puzzles) pz.update(dt);

@@ -7,14 +7,15 @@ import { TYPES } from '../data/types.js';
 import { buildTerrain } from '../engine/terrain.js';
 import { heightAt, HALF, CELL, CELLS, grassAt } from '../logic/layout.js';
 import { buildWalkGrid } from '../logic/walkgrid.js';
-import { InstanceField, vegetationGeometry, rockGeometry, tallGrassGeometry, tuftGeometry, flowerGeometry, carpetGeometry, MATERIALS } from '../engine/vegetation.js';
+import { InstanceField, vegetationGeometry, rockGeometry, tallGrassGeometry, tuftGeometry, flowerGeometry, carpetGeometry, decorGeometry, MATERIALS } from '../engine/vegetation.js';
 import { SIZE } from '../logic/layout.js';
 import * as BLD from '../engine/buildings.js';
 import * as TS from '../engine/townstyle.js';
 import { loadItem } from '../engine/kaykit.js';
 import { townOf } from '../data/towns.js';
 import { Builder, matrix } from '../engine/geometry.js';
-import { envMaterial, waterMaterial, glowMaterial, foliageMaterial } from '../engine/materials.js';
+import { lookOf } from '../engine/look.js';
+import { envMaterial, waterMaterial, iceMaterial, lavaMaterial, glowMaterial, foliageMaterial } from '../engine/materials.js';
 import { createRng } from '../core/rng.js';
 import { distToPolyline } from '../core/noise.js';
 import { particleTexture } from '../engine/textures.js';
@@ -25,8 +26,8 @@ export const SUMMIT_PALETTE = { grass: 0xb8b4d0, grass2: 0x9a98c0, dirt: 0xd8d0e
 
 export function paletteFor(r) {
   if (r === 16) return { ...SUMMIT_PALETTE, stone: 0xc8c4d8 };
-  const p = REGIONS[r].palette;
-  return { ...p, cobble: townOf(r).cobble, stone: { volcanic: 0x5a5050, snow: 0xb8c4cc, crystal: 0x8a88a0, mesa: 0xc89a6a }[REGIONS[r].biome] || 0xa8a296, leaf: p.leaf, blossom: REGIONS[r].biome === 'grove' ? 0xf7b3cc : 0xf5a9c6 };
+  const p = { cobble: townOf(r).cobble, ...REGIONS[r].palette, ...lookOf(r).pal };
+  return { ...p, stone: { volcanic: 0x5a5050, snow: 0xb8c4cc, crystal: 0x8a88a0, mesa: 0xc89a6a }[REGIONS[r].biome] || 0xa8a296, leaf: p.leaf, blossom: REGIONS[r].biome === 'grove' ? 0xf7b3cc : 0xf5a9c6 };
 }
 
 const HOUSE_STYLE = { valley: 'timber', coast: 'plaster', plains: 'timber', grove: 'plaster', forest: 'timber', cliffs: 'stone', volcanic: 'stone', 'meadow-night': 'plaster', swamp: 'stilts', snow: 'snow', canopy: 'timber', savanna: 'adobe', crystal: 'stone', 'bay-night': 'plaster', mesa: 'adobe', sky: 'dome' };
@@ -34,6 +35,7 @@ const HOUSE_STYLE = { valley: 'timber', coast: 'plaster', plains: 'timber', grov
 export async function buildRegionMap(L, { quality, onProgress = () => {}, save }) {
   const r = L.region, pal = paletteFor(r);
   const region = REGIONS[r];
+  const look = lookOf(r);
   const root = new THREE.Group(); root.name = 'region:' + r;
   const animators = [], interact = [], dynamic = [];
   const H = (x, z) => heightAt(L, x, z);
@@ -44,6 +46,7 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
   await frame();
   const terrain = buildTerrain(L, pal, quality.terrainRes > 1024 ? 'high' : 'medium');
   root.add(terrain);
+  const mask = terrain.userData.mask;
   onProgress(0.25, 'Wasser und Wege …');
   await frame();
 
@@ -52,7 +55,7 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
   for (const w of L.water) {
     if (w.kind === 'lake' || w.kind === 'ice') {
       const geo = new THREE.CircleGeometry(1, 48);
-      const mat = w.kind === 'ice' ? new THREE.MeshPhongMaterial({ color: 0xd8f0fa, shininess: 120, specular: 0xffffff, transparent: true, opacity: 0.92 }) : waterMaterial(w.swamp ? 0x4f7a5a : pal.water);
+      const mat = w.kind === 'ice' ? iceMaterial(mask) : waterMaterial(w.swamp ? 0x4f7a5a : pal.water, { mask, ...(w.swamp ? { opacity: 0.92, deep: 0x1f3a30 } : {}) });
       const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.scale.set(w.rx + 0.6, w.rz + 0.6, 1);
       m.position.set(w.cx, w.kind === 'ice' ? -0.25 : L.waterLevel, w.cz); m.receiveShadow = true; root.add(m); if (w.kind === 'lake') surfaces.push(m);
     } else if (w.kind === 'river' || w.kind === 'lava') {
@@ -66,11 +69,10 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
         if (i) { const a = (i - 1) * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }   // gegen den Uhrzeigersinn von oben: Flussoberfläche zeigt nach oben
       }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-      const mat = w.kind === 'lava' ? new THREE.MeshBasicMaterial({ color: 0xff6a2a }) : waterMaterial(pal.water);
-      if (w.kind === 'lava') { mat.onBeforeCompile = (s) => { s.uniforms.uTime = { value: 0 }; }; animators.push((t) => mat.color.setHSL(0.04 + Math.sin(t * 2) * 0.01, 1, 0.5 + Math.sin(t * 3) * 0.05)); }
+      const mat = w.kind === 'lava' ? lavaMaterial() : waterMaterial(pal.water, { mask });
       const m = new THREE.Mesh(g, mat); m.receiveShadow = true; root.add(m); if (w.kind === 'river') surfaces.push(m);
     } else if (w.kind === 'sea' || w.kind === 'bay') {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(600, 600, 1, 1), waterMaterial(pal.water, { opacity: 0.9 }));
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(600, 600, 1, 1), waterMaterial(pal.water, { opacity: 0.93, mask }));
       m.rotation.x = -Math.PI / 2; m.position.y = L.waterLevel - (w.cliff ? 6 : 0); root.add(m); surfaces.push(m);
     } else if (w.kind === 'clouds') {
       const cm = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshLambertMaterial({ color: 0xfaf4ff, emissive: 0x6a6080, emissiveIntensity: 0.25 }));
@@ -321,14 +323,25 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
     for (let k = 0; k < 6; k++) { const x = cx + (rng.next() - 0.5) * 3, z = cz + (rng.next() - 0.5) * 3; if (!okGround(x, z) || insideBuilding(L, x, z) || waterNear(L, x, z)) continue; field.add('flower', x, H(x, z), z, 0.8 + rng.next() * 0.5, rng.next() * 6, col); i++; }
   }
   types.add('tuft'); types.add('flower');
-  const leafPal = { ...pal, leaf: new THREE.Color(pal.grass).multiplyScalar(L.biome === 'snow' ? 0.6 : 0.78).getHex() };
+  // Kleinteile des Gebiets (Muscheln, Pilze, Heuballen, Laternen …), locker gestreut
+  for (const [kind, count] of look.decor) {
+    const n = Math.round(count * Math.max(0.3, quality.tufts)), solo = count < 80;   // große Teile stehen einzeln und abseits der Wege
+    for (let i = 0, tries = 0; i < n && tries < n * 6; tries++) {
+      const x = (rng.next() - 0.5) * 2 * (HALF - 14), z = (rng.next() - 0.5) * 2 * (HALF - 14);
+      if (!okGround(x, z) || insideBuilding(L, x, z) || waterNear(L, x, z)) continue;
+      if (solo && (grassAt(L, x, z) || L.roads.some(rd => distToPolyline(x, z, rd.pts) < rd.width / 2 + 1.6) || Math.hypot(x - L.landmark.x, z - L.landmark.z) < 9)) continue;
+      field.add('decor_' + kind, x, H(x, z) - 0.02, z, (solo ? 0.9 : 0.85) + rng.next() * 0.55, rng.next() * 6.28, new THREE.Color(1, 1, 1).offsetHSL(0, 0, (rng.next() - 0.5) * 0.1).getHex()); types.add('decor_' + kind); i++;
+    }
+  }
+  const leafPal = { ...pal, leaf: look.leaf, leaf2: look.leaf2, blossom: look.blossom || pal.blossom };
   const geos = {};
   for (const t of types) {
-    if (t.startsWith('rock_')) { const g = rockGeometry(t.slice(5) === 'crystal' ? 'crystal' : L.biome === 'snow' ? 'snow' : t.slice(5), t.slice(5) === 'crystal' ? (pal.accent || 0xbff4ff) : pal.rock); geos[t] = { ...g, material: MATERIALS.rock(), castShadow: quality.shadows > 0, receiveShadow: true }; }
-    else if (t === 'tallgrass') geos[t] = { high: tallGrassGeometry(new THREE.Color(pal.grass).multiplyScalar(0.72).getHex()), material: MATERIALS.grass(), castShadow: false, far: 0.6 };
-    else if (t === 'tuft') geos[t] = { high: tuftGeometry(new THREE.Color(pal.grass2 || pal.grass).multiplyScalar(0.85).getHex()), material: MATERIALS.grass(), far: 0.35 };
+    if (t.startsWith('rock_')) { const g = rockGeometry(t.slice(5), t.slice(5) === 'crystal' ? (pal.accent || 0xbff4ff) : pal.rock, r); geos[t] = { ...g, material: MATERIALS.rock(), castShadow: quality.shadows > 0, receiveShadow: true }; }
+    else if (t === 'tallgrass') geos[t] = { high: tallGrassGeometry(new THREE.Color(pal.grass).multiplyScalar(0.8).getHex(), look.tip, look.grass), material: MATERIALS.grass(), castShadow: false, far: 0.6 };
+    else if (t === 'tuft') geos[t] = { high: tuftGeometry(new THREE.Color(pal.grass2 || pal.grass).multiplyScalar(0.8).getHex(), look.tip), material: MATERIALS.grass(), far: 0.35 };
     else if (t === 'flower') geos[t] = { high: flowerGeometry(), material: foliageMaterial({ sway: 0.5, detail: false }), far: 0.4 };
-    else { const g = vegetationGeometry(t, leafPal); geos[t] = { ...g, material: t === 'crystal' ? MATERIALS.rock() : MATERIALS.foliage(), castShadow: quality.shadows > 0, receiveShadow: false, extent: t === 'giant' ? 10 : 0 }; }
+    else if (t.startsWith('decor_')) geos[t] = { high: decorGeometry(t.slice(6), leafPal), material: MATERIALS.decor(), castShadow: quality.shadows > 1024, receiveShadow: true, far: 0.42 };
+    else { const g = vegetationGeometry(t, leafPal, r); geos[t] = { ...g, material: MATERIALS.foliage(), depth: MATERIALS.foliageDepth(), castShadow: quality.shadows > 0, receiveShadow: true, extent: t === 'giant' ? 12 : 0 }; }
   }
   root.add(field.build(geos));
   // dichter Grasteppich in der Nähe der Kamera (nur auf grünem Boden; Farbe vom bemalten Boden)
@@ -348,6 +361,7 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
 function buildCarpet(L, terrain, quality, rng, H) {
   const img = terrain.material.map?.image;
   if (!img || !img.getContext || ['snow', 'summit', 'ash'].includes(L.cfg.ground)) return null;
+  const mk = terrain.userData.mask.image, dry = ['dry', 'rocky'].includes(L.cfg.ground);
   const res = img.width, data = img.getContext('2d').getImageData(0, 0, res, res).data;
   const field = new InstanceField({ chunk: 12, lodDistance: 1e9, drawDistance: quality.carpetDistance || 30 });
   const sp = quality.carpet, c = new THREE.Color();
@@ -355,7 +369,8 @@ function buildCarpet(L, terrain, quality, rng, H) {
     const px = x + (rng.next() - 0.5) * sp * 0.9, pz = z + (rng.next() - 0.5) * sp * 0.9;
     const ix = Math.min(res - 1, Math.max(0, Math.floor((px + HALF) / SIZE * res))), iy = Math.min(res - 1, Math.max(0, Math.floor((pz + HALF) / SIZE * res)));
     const k = (iy * res + ix) * 4, r = data[k], g = data[k + 1], b = data[k + 2];
-    if (!(g > r * 1.06 && g > b * 1.12 && g > 60)) continue;          // nur auf Gras (Wege, Sand, Fels, Pflaster bleiben frei)
+    const mi = Math.min(mk.height - 1, Math.max(0, Math.floor((pz + HALF) / SIZE * mk.height))) * mk.width + Math.min(mk.width - 1, Math.max(0, Math.floor((px + HALF) / SIZE * mk.width)));
+    if (mk.data[mi * 4] < 165 || (dry && rng.next() < 0.35)) continue;          // nur auf Gras (Wege, Sand, Fels, Pflaster bleiben frei)
     if (insideBuilding(L, px, pz) || waterNear(L, px, pz)) continue;
     c.setRGB(r / 255, g / 255, b / 255).multiplyScalar(1.02);
     field.add('carpet', px, H(px, pz) - 0.02, pz, 0.75 + rng.next() * 0.6, rng.next() * 6.28, c.getHex());

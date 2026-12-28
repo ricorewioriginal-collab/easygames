@@ -15,7 +15,7 @@ windowMaterial.userData.shared = true;
 export function setNightGlow(f) { windowMaterial.emissiveIntensity = f * 0.9; }
 
 function finish(group, b, glass) {
-  const mesh = new THREE.Mesh(b.build(), envMaterial({ scale: 0.7, strength: 0.32 }));
+  const mesh = new THREE.Mesh(b.build(), envMaterial({ scale: 0.7, strength: 0.32, kind: 'house' }));
   mesh.castShadow = true; mesh.receiveShadow = true;
   group.add(mesh);
   if (glass && !glass.empty) { const gm = new THREE.Mesh(glass.build(), windowMaterial); group.add(gm); }

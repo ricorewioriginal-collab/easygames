@@ -419,7 +419,8 @@ function computeHeights(L, noise) {
     // boundary cliffs (open at the gates)
     const edge = Math.max(Math.abs(x), Math.abs(z));
     const gateOpen = Math.abs(x) < 9 && Math.abs(z) > 80;
-    if (!isSky && !gateOpen) h += smoothstep(HALF - 22, HALF - 4, edge) * (14 + amp);
+    // niedriger, aber steiler Rand mit bewegter Krone: dahinter ist der Horizont des Gebiets zu sehen
+    if (!isSky && !gateOpen) h += smoothstep(HALF - 21, HALF - 9, edge) * (10.5 + amp * 0.3 + (noise.fbm(x * 0.045 + 31, z * 0.045 + 17, 3) - 0.4) * 9 * smoothstep(HALF - 13, HALF - 6, edge));
     // landmark specifics
     if (L.landmark.kind === 'volcano') { const d = Math.hypot(x - L.landmark.x, z - L.landmark.z); h += Math.max(0, 26 - d * 1.15) + (d < 9 ? -(9 - d) * 1.2 : 0); }
     if (L.landmark.kind === 'crystalspires' || L.biome === 'crystal') h += mask * smoothstep(40, 90, Math.hypot(x, z)) * 6;

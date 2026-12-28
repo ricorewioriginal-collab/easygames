@@ -1,7 +1,14 @@
 // Renderer setup, graphics profiles, adaptive resolution, profiling and
 // resource disposal for map changes.
 import { THREE } from './three.js';
-import { Post } from './post.js';
+import { Post, SHOULDER_GLSL } from './post.js';
+
+// Ohne Nachbearbeitung (Stufe „Leistung“) läuft derselbe weiche Lichterauslauf direkt
+// in den Materialien. Umgeschaltet wird über die Belichtung, ohne neue Shader zu bauen.
+if (!THREE.ShaderChunk.tonemapping_pars_fragment.includes('softShoulder')) {
+  THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',
+    SHOULDER_GLSL + '\nvec3 CustomToneMapping( vec3 color ) { return toneMappingExposure > 0.5 ? softShoulder(color) : color; }');
+}
 
 // Performance budget (documented in docs/ARCHITEKTUR.md):
 // mobile target 30–60 fps, ≤ 150 draw calls, ≤ 350k triangles per frame.
@@ -34,7 +41,7 @@ export class Renderer {
     // Stylised pipeline: colours are authored in display space, so the
     // renderer outputs linearly without tone mapping (bright, saturated look).
     this.renderer.outputEncoding = THREE.LinearEncoding;
-    this.renderer.toneMapping = THREE.NoToneMapping;
+    this.renderer.toneMapping = THREE.CustomToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.setClearColor(0x87b8d8);
@@ -94,15 +101,18 @@ export class Renderer {
     for (const o of hidden) o.visible = false;
   }
   // grade: Farbabstimmung der Nachbearbeitung ('day', 'battle', 'indoor')
-  render(scene, camera, grade = 'day') {
+  // regionGrade: Farbabstimmung des Gebiets (look.js)
+  render(scene, camera, grade = 'day', regionGrade = null) {
     this.renderer.info.reset();
-    if (this.profile.post && this.postOn !== false) {
+    const post = this.profile.post && this.postOn !== false;
+    this.renderer.toneMappingExposure = post ? 0 : 1;
+    if (post) {
       try {
         if (this.post && this.post.lite !== !!this.profile.postLite) { this.post.dispose(); this.post = null; }
         this.post ||= new Post(this.renderer, { lite: !!this.profile.postLite });
-        if (this.post.gradeName !== grade) this.post.grade(grade);
+        if (this.post.gradeName !== grade || this.post.region !== regionGrade) this.post.grade(grade, regionGrade);
         this.post.render(scene, camera);
-      } catch (e) { console.warn('TASCHI: Nachbearbeitung aus', e); this.postOn = false; this.renderer.setRenderTarget(null); this.renderer.render(scene, camera); }
+      } catch (e) { console.warn('TASCHI: Nachbearbeitung aus', e); this.postOn = false; this.renderer.toneMappingExposure = 1; this.renderer.setRenderTarget(null); this.renderer.render(scene, camera); }
     } else this.renderer.render(scene, camera);
     const info = this.renderer.info;
     this.stats.calls = info.render.calls; this.stats.tris = info.render.triangles; this.stats.geos = info.memory.geometries; this.stats.tex = info.memory.textures;
@@ -114,6 +124,7 @@ export class Renderer {
 export function disposeTree(obj) {
   const mats = new Set(), geos = new Set(), texs = new Set();
   obj.traverse(o => {
+    if (o.userData.mask) texs.add(o.userData.mask);   // Geländemaske
     if (o.geometry && !o.geometry.userData?.shared) geos.add(o.geometry);
     const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
     for (const m of ms) {

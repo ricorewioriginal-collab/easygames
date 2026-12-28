@@ -121,7 +121,7 @@ export function createCreature(id, { outline = true, shiny = false } = {}) {
     if (builder.empty) return null;
     const geo = builder.build();
     const m = new THREE.Mesh(geo, mat); m.castShadow = true; parent.add(m); meshes.push(m);
-    if (withOutline) { const o = new THREE.Mesh(geo, outlineMaterial(0x202638)); o.scale.setScalar(1.05); m.add(o); }
+    if (withOutline) { const o = new THREE.Mesh(geo, outlineMaterial()); m.add(o); }
     return m;
   };
   // seeded proportions
@@ -401,7 +401,7 @@ function createZotikCreature(sp, outline) {
   const body = new THREE.Group(); root.add(body);
   const z = buildZotikRig((b, parent) => {
     const geo = b.build(), m = new THREE.Mesh(geo, mat); m.castShadow = true; parent.add(m); meshes.push(m);
-    if (outline) { const o = new THREE.Mesh(geo, outlineMaterial(0x202638)); o.scale.setScalar(1.05); m.add(o); }
+    if (outline) { const o = new THREE.Mesh(geo, outlineMaterial()); m.add(o); }
   }, { scale: 0.62 });
   root.remove(z.fig); body.add(z.fig);
   const B = z.bones;

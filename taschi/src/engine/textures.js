@@ -18,6 +18,76 @@ export function cached(key, make) { if (!cache.has(key)) { const t = make(); t.u
 
 const hex = (c) => '#' + new THREE.Color(c).getHexString();
 
+// Kachelbares, weiches Rauschen (fbm) auf 0…1 gestreckt; Grundlage für Flecken, Wolkenschatten und Wellen
+function tileNoise(n, seed, period = 4, oct = 4, gain = 0.5) {
+  const rng = createRng(seed), out = new Float32Array(n * n);
+  let amp = 1;
+  for (let o = 0; o < oct; o++, period *= 2, amp *= gain) {
+    const g = Float32Array.from({ length: period * period }, () => rng.next());
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const fx = x / n * period, fy = y / n * period, i = Math.floor(fx), j = Math.floor(fy);
+      let u = fx - i, v = fy - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+      const i1 = (i + 1) % period, j1 = (j + 1) % period;
+      out[y * n + x] += amp * ((g[j * period + i] * (1 - u) + g[j * period + i1] * u) * (1 - v) + (g[j1 * period + i] * (1 - u) + g[j1 * period + i1] * u) * v);
+    }
+  }
+  let lo = Infinity, hi = -Infinity; for (const v of out) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  for (let i = 0; i < out.length; i++) out[i] = (out[i] - lo) / (hi - lo);
+  return out;
+}
+
+// Wasser: RG = Neigung der Oberfläche, B = Höhe
+export function rippleTexture() {
+  return cached('ripple', () => {
+    const n = 128, h = tileNoise(n, 'ripple', 5, 4, 0.55), d = new Uint8Array(n * n * 4);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const k = y * n + x, dx = h[y * n + (x + 1) % n] - h[y * n + (x + n - 1) % n], dy = h[((y + 1) % n) * n + x] - h[((y + n - 1) % n) * n + x];
+      d[k * 4] = Math.max(0, Math.min(255, 128 + dx * 900)); d[k * 4 + 1] = Math.max(0, Math.min(255, 128 + dy * 900)); d[k * 4 + 2] = h[k] * 255; d[k * 4 + 3] = 255;
+    }
+    const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+    return t;
+  });
+}
+
+// Blattatlas 4×2 Felder: R = Helligkeit, G = Deckung. Die Ecke (0,0) ist weiß und voll
+// gedeckt, damit Stämme und Halme ohne UV dieselbe Zeichenoperation nutzen.
+export const LEAF_CELLS = { solid: 0, broad: 1, small: 2, needle: 3, palm: 4, strand: 5, fern: 6, petal: 7 };
+export function leafUV(cell, u, v) { const c = cell % 4, r = Math.floor(cell / 4), m = 0.012; return [(c + m + u * (1 - 2 * m)) / 4, (r + m + v * (1 - 2 * m)) / 2]; }
+export function leafAtlas() {
+  return cached('leafAtlas', () => {
+    const S = 256, W = S * 4, H = S * 2, lum = canvas(W, H), msk = canvas(W, H), L = lum.getContext('2d'), M = msk.getContext('2d'), rng = createRng('leaves');
+    L.fillStyle = '#a0a0a0'; L.fillRect(0, 0, W, H); M.fillStyle = '#000'; M.fillRect(0, 0, W, H);
+    const both = (f) => { f(L, true); f(M, false); };
+    // ein Blatt: Spitze in Richtung a, Länge l, Breite w
+    const leaf = (x, y, a, l, w, g, vein = true) => both((c, lumi) => {
+      c.save(); c.translate(x, y); c.rotate(a);
+      const v = Math.round(g * 255); let fill = '#fff';
+      if (lumi) { const gr = c.createLinearGradient(0, -w, 0, w); gr.addColorStop(0, `rgb(${v},${v},${v})`); gr.addColorStop(0.5, `rgb(${Math.min(255, v + 26)},0,0)`.replace(/,0,0/, `,${Math.min(255, v + 26)},${Math.min(255, v + 26)}`)); gr.addColorStop(1, `rgb(${v * 0.78 | 0},${v * 0.78 | 0},${v * 0.78 | 0})`); fill = gr; }
+      c.fillStyle = fill; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(l * 0.35, -w, l, 0); c.quadraticCurveTo(l * 0.35, w, 0, 0); c.fill();
+      if (lumi && vein) { c.strokeStyle = 'rgba(70,70,70,.35)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(l * 0.05, 0); c.lineTo(l * 0.9, 0); c.stroke(); }
+      c.restore();
+    });
+    const cell = (i, draw) => { const x = (i % 4) * S, y = Math.floor(i / 4) * S; for (const c of [L, M]) { c.save(); c.beginPath(); c.rect(x + 2, y + 2, S - 4, S - 4); c.clip(); c.translate(x, y); } draw(); L.restore(); M.restore(); };
+    for (const c of [L, M]) { c.fillStyle = '#fff'; c.fillRect(0, 0, S, S); }
+    const cluster = (n, len, wid, rad) => { for (let i = 0; i < n; i++) { const t = i / n, a = rng.next() * 6.283, r = Math.sqrt(1 - t * 0.98) * rad * (0.75 + rng.next() * 0.25); leaf(S / 2 + Math.cos(a) * r * 0.62, S / 2 + Math.sin(a) * r * 0.62, a + (rng.next() - 0.5) * 1.5, len * (0.75 + rng.next() * 0.5), wid * (0.8 + rng.next() * 0.4), 0.5 + 0.42 * t + rng.next() * 0.08); } };
+    cell(1, () => cluster(84, 46, 14, 112));
+    cell(2, () => cluster(90, 36, 11, 108));
+    cell(3, () => { for (let b = 0; b < 9; b++) { const a = -Math.PI / 2 + (b - 4) * 0.33, l = 112 - Math.abs(b - 4) * 8; for (let k = 4; k < 15; k++) { const d = k / 15 * l; for (const s of [-1, 1]) leaf(S / 2 + Math.cos(a) * d, S * 0.92 + Math.sin(a) * d * 1.75, a + s * 0.75, 30 - k, 4.6, 0.55 + k * 0.025, false); } } });
+    cell(4, () => { both((c, l) => { c.strokeStyle = l ? '#b8b8b8' : '#fff'; c.lineWidth = 7; c.beginPath(); c.moveTo(4, S / 2); c.quadraticCurveTo(S * 0.5, S * 0.42, S - 8, S / 2); c.stroke(); });
+      for (let k = 0; k < 22; k++) { const t = 0.06 + k / 23, x = t * S, y = S / 2 - Math.sin(t * Math.PI) * 10; const l = 108 * Math.sin(Math.min(1, t * 1.25 + 0.2) * Math.PI * 0.86) + 12; for (const s of [-1, 1]) leaf(x, y, s * (1.12 - t * 0.55), l, 9, 0.6 + (k % 2) * 0.16 + (s > 0 ? 0 : 0.1), false); } });
+    cell(5, () => { for (let b = 0; b < 7; b++) { const x0 = 22 + b * 35; const len = 190 + (b * 37) % 56; both((c, l) => { c.strokeStyle = l ? '#8c8c8c' : '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 0); c.lineTo(x0 + 4, len); c.stroke(); }); for (let k = 0; k < len / 13; k++) for (const s of [-1, 1]) leaf(x0 + 2, 6 + k * 13, Math.PI / 2 - s * 0.7, 26, 5.5, 0.55 + rng.next() * 0.4, false); } });
+    cell(6, () => { both((c, l) => { c.strokeStyle = l ? '#909090' : '#fff'; c.lineWidth = 5; c.beginPath(); c.moveTo(S / 2, S - 2); c.lineTo(S / 2, 14); c.stroke(); });
+      for (let k = 0; k < 17; k++) { const t = k / 17, y = S - 26 - t * (S - 44), l = (1 - t) * 104 + 12; for (const s of [-1, 1]) leaf(S / 2, y, s > 0 ? -0.42 : Math.PI + 0.42, l, 9.5 - t * 4, 0.62 + t * 0.3, false); } });
+    cell(7, () => { for (let i = 0; i < 15; i++) { const a = i * 2.4, r = i ? 26 + Math.sqrt(i) * 19 : 0, cx = S / 2 + Math.cos(a) * r, cy = S / 2 + Math.sin(a) * r, g = 0.72 + rng.next() * 0.26; for (let p = 0; p < 5; p++) leaf(cx, cy, p * 1.2566 + a, 30, 15, g, false); both((c, l) => { c.fillStyle = l ? '#fff' : '#fff'; c.beginPath(); c.arc(cx, cy, 5, 0, 7); c.fill(); }); } });
+    const a = L.getImageData(0, 0, W, H).data, b = M.getImageData(0, 0, W, H).data, out = new Uint8Array(W * H * 4);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 4; out[k] = a[k]; out[k + 1] = b[k]; out[k + 2] = 0; out[k + 3] = 255; }
+    const t = new THREE.DataTexture(out, W, H, THREE.RGBAFormat);   // Zeile 0 = oben: v wächst im Bild nach unten
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+    return t;
+  });
+}
+
 // Grayscale detail noise used to break up flat vertex colours.
 export function detailTexture() {
   return cached('detail', () => {
@@ -35,6 +105,10 @@ export function detailTexture() {
       const px = rng.next() * 256, py = rng.next() * 256;
       x.beginPath(); x.moveTo(px, py); x.lineTo(px + (rng.next() - 0.5) * 4, py - 3 - rng.next() * 5); x.stroke();
     }
+    // Kanal G: großflächiges, weiches Rauschen (Flecken, Wolkenschatten)
+    const img = x.getImageData(0, 0, 256, 256), soft = tileNoise(256, 'detail-soft', 4, 5, 0.52);
+    for (let i = 0; i < soft.length; i++) img.data[i * 4 + 1] = soft[i] * 255;
+    x.putImageData(img, 0, 0);
     return finish(c, { srgb: false });
   });
 }

@@ -4,6 +4,7 @@ import { venueName } from '../data/towns.js';
 import { THREE } from '../engine/three.js';
 import { Renderer, PROFILES } from '../engine/renderer.js';
 import { Sky } from '../engine/sky.js';
+import { lookOf } from '../engine/look.js';
 import { globalUniforms } from '../engine/materials.js';
 import { Preview } from '../engine/preview.js';
 import { Settings } from '../core/settings.js';
@@ -469,15 +470,15 @@ export class Game {
           // Kampf in der offenen Welt: Weltszene mit der Kampfkamera zeichnen
           this.world.current.map.update(globalUniforms.uTime.value, dt, bs.camera, bs.focus);
           this.sky.update(dt, this.save.worldTime, bs.focus, bs.camera);
-          this.renderer.render(this.world.scene, bs.camera, 'day');
-        } else this.renderer.render(bs.scene, bs.camera, 'battle');
+          this.renderer.render(this.world.scene, bs.camera, 'day', this.regionGrade());
+        } else this.renderer.render(bs.scene, bs.camera, bs.indoor ? 'indoor' : 'battle', bs.indoor ? null : lookOf(bs.region).grade);
       } else {
         if (this.state === STATES.TITLE) this.titleCamera(dt);
         else this.world.update(dt, this.input, worldActive);
         if (this.coop && this.state === STATES.WORLD) this.coop.update(dt);
         if (this.state !== STATES.TITLE && this.world.player) this.sky.update(dt, this.save.worldTime, this.world.player.root.position, this.world.camera);
         else this.sky.update(dt, 10 * 60, new THREE.Vector3(0, 0, 14), this.world.camera);
-        this.renderer.render(this.world.scene, this.world.camera, this.world.current?.type === 'interior' ? 'indoor' : 'day');
+        this.renderer.render(this.world.scene, this.world.camera, this.world.current?.type === 'interior' ? 'indoor' : 'day', this.regionGrade());
       }
       this.preview.update(dt);
       this.hud.update(dt);
@@ -486,6 +487,7 @@ export class Game {
     };
     requestAnimationFrame(frame);
   }
+  regionGrade() { const c = this.world.current; return c?.type === 'region' ? lookOf(c.region).grade : null; }
   titleCamera(dt) {
     this.titleT += dt * 0.05;
     const c = this.world.camera;

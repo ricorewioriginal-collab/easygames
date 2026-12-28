@@ -49,7 +49,7 @@ export class BattleScene {
   buildStage(region, indoor) {
     if (this.root) { this.scene.remove(this.root); disposeTree(this.root); }
     const root = new THREE.Group(); this.root = root; this.scene.add(root);
-    const r = Math.min(16, region ?? 0);
+    const r = Math.min(16, region ?? 0); this.region = r; this.indoor = !!indoor;
     const pal = paletteFor(r);
     const biome = r === 16 ? 'summit' : REGIONS[r].biome;
     const night = this.game.sky?.night ?? 0;
@@ -103,12 +103,12 @@ export class BattleScene {
         const a = rng.next() * Math.PI * 2, d = 14 + rng.next() * 16;
         if (a > 0.5 && a < 1.4) continue; // keep camera side open
         if (t && t !== 'giant') {
-          geos[t] ||= vegetationGeometry(t, leafPal).high;
-          const m = new THREE.Mesh(geos[t], t === 'crystal' ? MATERIALS.rock() : MATERIALS.foliage());
+          geos[t] ||= vegetationGeometry(t, leafPal, r).high;
+          const m = new THREE.Mesh(geos[t], MATERIALS.foliage());
           m.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); m.scale.setScalar(0.9 + rng.next() * 0.7); m.rotation.y = rng.next() * 6; root.add(m);
         }
       }
-      const rg = rockGeometry(biome === 'snow' ? 'snow' : 'round', pal.rock).high;
+      const rg = rockGeometry('round', pal.rock, r).high;
       for (let i = 0; i < 10; i++) { const a = rng.next() * Math.PI * 2, d = 10 + rng.next() * 6; if (a > 0.4 && a < 1.5) continue; const m = new THREE.Mesh(rg, MATERIALS.rock()); m.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); m.scale.setScalar(0.7 + rng.next()); root.add(m); }
       if (cfg.water === 'sea' || cfg.water === 'bay' || cfg.water === 'seaLow') { const sea = new THREE.Mesh(new THREE.CircleGeometry(80, 32, Math.PI * 0.95, Math.PI * 0.7), new THREE.MeshPhongMaterial({ color: pal.water, shininess: 80 })); sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.03, -8); root.add(sea); }
     }

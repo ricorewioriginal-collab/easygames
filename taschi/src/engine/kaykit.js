@@ -50,7 +50,7 @@ function toonify(root, outline, keep, recolor = null) {
     o.material = m; o.castShadow = true; o.receiveShadow = false;
     keep.push(m);
     if (outline && o.isSkinnedMesh) {
-      const ol = new THREE.SkinnedMesh(o.geometry, outlineMaterial(0.005));
+      const ol = new THREE.SkinnedMesh(o.geometry, outlineMaterial(0.0036));
       ol.bind(o.skeleton, o.bindMatrix); ol.frustumCulled = false;
       o.parent.add(ol); ol.position.copy(o.position); ol.quaternion.copy(o.quaternion); ol.scale.copy(o.scale);
       ol.userData.outlineOf = o; keep.push(ol.material);
