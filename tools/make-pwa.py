@@ -77,11 +77,25 @@ def manifest(g):
     }
 
 
+# Spiele, die während des Spielens laufend Figuren/Bilder/Geräusche nachladen: Schon geladene Mediendateien kommen sofort aus dem
+# Speicher (kein Warten auf wackeliges Netz) und werden je Start höchstens einmal im Hintergrund aufgefrischt.
+MEDIEN_SOFORT = {'ricorewi-world'}
+MEDIEN = r"""  if (/\.(glb|gltf|bin|jpe?g|png|webp|svg|mp3|ogg|m4a|wav|woff2?)$/i.test(url.pathname)) {   // Medien: sofort aus dem Speicher, im Hintergrund auffrischen
+    e.respondWith(caches.open(CACHE).then(cache => cache.match(req).then(hit => {
+      const holen = () => fetch(req).then(res => { if (res.ok && res.status === 200) cache.put(req, res.clone()); return res; });
+      if (!hit) return holen().catch(() => new Promise(ok => setTimeout(ok, 1500)).then(holen));
+      if (!frisch.has(url.pathname)) { frisch.add(url.pathname); e.waitUntil(new Promise(ok => setTimeout(ok, 8000)).then(holen).catch(() => {})); }
+      return hit;
+    })));
+    return;
+  }
+"""
+
 SW = r"""/* %(title)s – Service Worker (erzeugt von tools/make-pwa.py, nicht von Hand ändern).
    Netz zuerst: jeder Start holt den aktuellen Stand (der Browser prüft per ETag, große Dateien kommen bei „unverändert“ nicht neu).
    Fällt das Netz aus oder antwortet es länger als 4 s, kommt die zuletzt geladene Fassung aus dem Cache – so läuft das Spiel auch offline,
    sobald es einmal gespielt wurde (auch Bibliotheken von CDNs). Ein neues Spiel wird erst nach Klick aktiviert; alte Zwischenspeicher werden dann gelöscht. */
-const CACHE = 'eg-%(id)s-v%(cache_version)s';
+const CACHE = 'eg-%(id)s-v%(cache_version)s';%(menge)s
 self.addEventListener('install', () => {});
 self.addEventListener('message', e => { if (e.data && e.data.type === 'EG_SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('activate', e => {
@@ -95,7 +109,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(CACHE).then(cache => cache.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok || res.type === 'opaque') cache.put(req, res.clone()); return res; }))));
     return;
   }
-  e.respondWith(caches.open(CACHE).then(cache => cache.match(req, { ignoreSearch: req.mode === 'navigate' }).then(hit => {
+%(medien)s  e.respondWith(caches.open(CACHE).then(cache => cache.match(req, { ignoreSearch: req.mode === 'navigate' }).then(hit => {
     const net = fetch(req).then(res => { if (res.ok && res.status === 200) cache.put(req, res.clone()); return res; });
     if (!hit) return net;
     return Promise.race([net, new Promise((_, no) => setTimeout(no, 4000))]).catch(() => hit);
@@ -207,7 +221,7 @@ def main():
             continue
         n += 1
         write(os.path.join(d, 'manifest.webmanifest'), json.dumps(manifest(g), ensure_ascii=False, indent=2) + '\n', check, problems)
-        write(os.path.join(d, 'sw.js'), SW % {'id': g['id'], 'title': g['title'].replace('*/', ''), 'cache_version': CACHE_VERSION.get(g['id'], 2)}, check, problems)
+        write(os.path.join(d, 'sw.js'), SW % {'menge': ' const frisch = new Set();' if g['id'] in MEDIEN_SOFORT else '', 'medien': MEDIEN if g['id'] in MEDIEN_SOFORT else '', 'id': g['id'], 'title': g['title'].replace('*/', ''), 'cache_version': CACHE_VERSION.get(g['id'], 2)}, check, problems)
         html = open(idx, encoding='utf-8').read()
         write(idx, patch_html(g, html), check, problems)
         need = [os.path.join(ROOT, 'pwa-icons', '%s-%s.png' % (g['id'], s)) for s in ('192', '512', '180', 'maskable-512')]

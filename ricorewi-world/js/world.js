@@ -10,11 +10,13 @@
   // ---------------------------------------------------------------- Grundgerüst
   E.init = function (canvas, quality) {
     if (RW.Echt) RW.Echt.init(T, quality); E.q = quality;   // 0 niedrig, 1 mittel, 2 hoch
+    // Sparsamer Weg für Handy, Tablet, Fernseher: direkt auf den Bildschirm zeichnen statt über große HDR-Zwischenbilder (dort bremst der Speicher, nicht die Rechenleistung)
+    E.handy = quality === 0 || quality === 1 && (E.spar || !root.matchMedia || root.matchMedia('(pointer: coarse)').matches || !root.matchMedia('(pointer: fine)').matches);   // auch Fernseher, „Schnell“ und Rechner, die vorher zu langsam waren if (E.handy) handyLook();
     const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance', alpha: true });
     r.setClearColor(0x000000, 1);   // deckend; nur „Leinwand-Löcher“ (Kino-Video dahinter) schreiben Alpha 0
     r.setPixelRatio(Math.min(root.devicePixelRatio || 1, [1, 1.5, 2][quality]));
-    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
-    r.shadowMap.enabled = quality > 0; r.shadowMap.type = T.PCFSoftShadowMap;
+    r.outputEncoding = T.sRGBEncoding; r.toneMapping = E.tm(); r.toneMappingExposure = 1.05;
+    r.shadowMap.enabled = quality > 0; r.shadowMap.type = E.handy ? T.PCFShadowMap : T.PCFSoftShadowMap;
     E.scene = new T.Scene();
     E.camera = new T.PerspectiveCamera(55, 1, 0.1, 900);
     E.texLoader = new T.TextureLoader();
@@ -29,17 +31,34 @@
       const kf = await mk(RW.Style ? RW.Style.kit(look) : look); return RW.Tanz ? RW.Tanz.wrap(kf) : kf;
     };
     E.pmrem = new T.PMREMGenerator(r);
-    E.aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
+    E.aniso = Math.min(E.handy ? 4 : 8, r.capabilities.getMaxAnisotropy());
     E.resize();
     try { FX = fxInit(); } catch (e) { FX = null; }
   };
   // ---------------------------------------------------------------- Leuchten (Bloom): Leuchtschilder, Lampen, Funken glühen nach
   // Eigene kleine Nachbearbeitung ohne Zusatzbibliothek: Szene in ein HDR-Ziel, helle Teile herausfiltern, zweimal weichzeichnen,
   // dann zusammensetzen mit ACES-Filmlook und sRGB. Nur ab mittlerer Qualität und wenn das Gerät Gleitkomma-Ziele kann.
-  let FX = null;
+  let FX = null; E.tm = () => E.handy ? T.CustomToneMapping : T.ACESFilmicToneMapping;
+  // Farblook des Abschluss-Bildes (ACES, kühle Schatten, warme Lichter, etwas mehr Sättigung) gleich im Material rechnen
+  function handyLook() {
+    const K = 'tonemapping_pars_fragment', c = T.ShaderChunk[K]; if (!c || c.includes('handyLook')) return;
+    T.ShaderChunk[K] = c.replace(/vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/, `vec3 CustomToneMapping( vec3 color ) { // handyLook – die Belichtung trägt in Vierer-Schritten den Abendton mit
+      float ab = floor( toneMappingExposure * 0.25 ), ex = toneMappingExposure - ab * 4.0; ab *= 0.1; color *= ex / 0.6;
+      const mat3 ein = mat3( 0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777 ); const mat3 aus = mat3( 1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602 );
+      vec3 c = clamp( aus * RRTAndODTFit( ein * color ), 0.0, 1.0 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = max( vec3( 0.0 ), mix( vec3( l ), c, 1.10 ) );
+      return c * mix( vec3( 0.95, 0.99, 1.07 ), vec3( 1.05, 0.993, 0.97 ), smoothstep( 0.05, 0.6, l ) ) * mix( vec3( 1.0 ), vec3( 1.06, 0.95, 1.06 ), ab ) + vec3( 0.010, 0.0, 0.018 ) * ab * ( 1.0 - smoothstep( 0.0, 0.32, l ) ); }`);
+    // Glanzlichter nur auf Flächen, die wirklich glänzen; Umgebungsglanz ohne die aufwendige Mehrfachstreuung (kaum sichtbar)
+    const L = 'lights_physical_pars_fragment'; T.ShaderChunk[L] = T.ShaderChunk[L].replace(/(\t#else\s*)(reflectedLight\.directSpecular \+= \( 1\.0 - clearcoatDHR \) \* irradiance \* BRDF_Specular_GGX)/, '$1if ( material.specularRoughness < 0.68 ) $2')
+      .replace(/vec3 singleScattering = vec3\( 0\.0 \);[\s\S]*?reflectedLight\.indirectDiffuse \+= diffuse \* cosineWeightedIrradiance;/, 'vec2 fab = integrateSpecularBRDF( saturate( dot( geometry.normal, geometry.viewDir ) ), material.specularRoughness ); vec3 glanz = material.specularColor * fab.x + fab.y; reflectedLight.indirectSpecular += clearcoatInv * radiance * glanz; reflectedLight.indirectDiffuse += ( 1.0 - glanz ) * material.diffuseColor * irradiance * RECIPROCAL_PI;');
+    // Schatten: vier Proben mit weichem Übergang statt siebzehn
+    const P = 'shadowmap_pars_fragment', p = T.ShaderChunk[P], i = p.indexOf('#if defined( SHADOWMAP_TYPE_PCF )'), j = p.indexOf('#elif', i); if (i > 0 && j > i) T.ShaderChunk[P] = p.slice(0, i) + `#if defined( SHADOWMAP_TYPE_PCF )
+      vec2 tx = 1.0 / shadowMapSize, q = shadowCoord.xy * shadowMapSize - 0.5, fq = fract( q ), b0 = ( floor( q ) + 0.5 ) * tx;
+      shadow = mix( mix( texture2DCompare( shadowMap, b0, shadowCoord.z ), texture2DCompare( shadowMap, b0 + vec2( tx.x, 0.0 ), shadowCoord.z ), fq.x ), mix( texture2DCompare( shadowMap, b0 + vec2( 0.0, tx.y ), shadowCoord.z ), texture2DCompare( shadowMap, b0 + tx, shadowCoord.z ), fq.x ), fq.y );
+    ` + p.slice(j);
+  }
   function fxInit() {
     const r = E.renderer, gl2 = r.capabilities.isWebGL2;
-    if (E.q < 1 || (!gl2 && !r.extensions.get('OES_texture_half_float'))) return null;
+    if (E.q < 1 || E.handy || (!gl2 && !r.extensions.get('OES_texture_half_float'))) return null;
     const type = T.HalfFloatType, mk = (w, h) => new T.WebGLRenderTarget(w, h, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false });
     const scene = gl2 && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, stencilBuffer: true }) : new T.WebGLRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, stencilBuffer: true });
     if (scene.samples != null) scene.samples = 4;
@@ -68,7 +87,7 @@
   const pass = (m, target) => { FX.quad.material = m; E.renderer.setRenderTarget(target); E.renderer.render(FX.sc, FX.cam); };
   E.render = function () {
     const r = E.renderer; if (E.scene.autoUpdate) RW.Ruhe.an(E.scene); RW.Ruhe.tick(E.scene);
-    if (E.fxOff || !FX) { if (r.toneMapping !== T.ACESFilmicToneMapping) r.toneMapping = T.ACESFilmicToneMapping; r.setRenderTarget(null); r.render(E.scene, E.camera); return; }
+    if (E.fxOff || !FX) { if (r.toneMapping !== E.tm()) r.toneMapping = E.tm(); r.setRenderTarget(null); const ex = r.toneMappingExposure; if (E.handy) r.toneMappingExposure = ex + 4 * Math.round((E.grade ? E.grade.y : 0) * 10); r.render(E.scene, E.camera); r.toneMappingExposure = ex; return; }
     if (r.toneMapping !== T.NoToneMapping) r.toneMapping = T.NoToneMapping;   // Tonemapping macht der Abschluss-Shader (r128 würde es sonst schon ins HDR-Ziel rechnen)
     fxSize();
     r.setRenderTarget(FX.scene); r.render(E.scene, E.camera);   // ohne Tonemapping (Ziel ≠ Bildschirm), linear in HDR
@@ -162,12 +181,25 @@
     }
     return { w, h, data: out };
   }
+  /** Handy: Das Umgebungslicht einmal in sechs Richtungen messen und fest in die Shader schreiben (statt 16 Bildzugriffe je Bildpunkt).
+   *  Nur glatte Flächen (Lack, Glas, Wasser) spiegeln weiter das echte Umgebungsbild. */
+  function handyLicht() {
+    const K = 'envmap_physical_pars_fragment', c = T.ShaderChunk[K], r = E.renderer; if (!c || c.includes('handyLicht')) return;
+    const m = new T.ShaderMaterial({ uniforms: { envMap: { value: E.envMap } }, depthTest: false, depthWrite: false, vertexShader: 'void main(){ gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
+      fragmentShader: '#define ENVMAP_TYPE_CUBE_UV\nuniform sampler2D envMap; vec4 envMapTexelToLinear( vec4 v ){ return ' + (E.envMap.encoding === T.RGBEEncoding ? 'RGBEToLinear( v )' : 'v') + '; }\n#include <cube_uv_reflection_fragment>\nvoid main(){ float i = floor( gl_FragCoord.x ); vec3 d = i < 1.0 ? vec3( 1.0, 0.0, 0.001 ) : i < 2.0 ? vec3( -1.0, 0.0, 0.001 ) : i < 3.0 ? vec3( 0.0, 1.0, 0.001 ) : i < 4.0 ? vec3( 0.0, -1.0, 0.001 ) : i < 5.0 ? vec3( 0.001, 0.0, 1.0 ) : vec3( 0.001, 0.0, -1.0 ); gl_FragColor = LinearToRGBE( vec4( textureCubeUV( envMap, normalize( d ), 1.0 ).rgb, 1.0 ) ); }' });
+    const rt = new T.WebGLRenderTarget(6, 1, { minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthBuffer: false }), sc = new T.Scene(), qd = new T.Mesh(new T.PlaneGeometry(2, 2), m), b = new Uint8Array(24); qd.frustumCulled = false; sc.add(qd);
+    const tm = r.toneMapping; r.toneMapping = T.NoToneMapping; r.setRenderTarget(rt); r.render(sc, new T.Camera()); r.readRenderTargetPixels(rt, 0, 0, 6, 1, b); r.setRenderTarget(null); r.toneMapping = tm; rt.dispose(); m.dispose(); qd.geometry.dispose();
+    const V = []; for (let i = 0; i < 6; i++) { const e = Math.pow(2, b[i * 4 + 3] - 128) / 255; V.push('vec3( ' + [0, 1, 2].map(k => (b[i * 4 + k] * e).toFixed(5)).join(', ') + ' )'); } E.licht6 = V; if (!V.some(s => /[1-9]/.test(s))) return;
+    T.ShaderChunk[K] = c.replace('vec3 getLightProbeIndirectIrradiance(', `vec3 handyLicht( vec3 n ) { vec3 q = n * n; return q.x * ( n.x > 0.0 ? ${V[0]} : ${V[1]} ) + q.y * ( n.y > 0.0 ? ${V[2]} : ${V[3]} ) + q.z * ( n.z > 0.0 ? ${V[4]} : ${V[5]} ); }\n\tvec3 getLightProbeIndirectIrradiance(`)
+      .replace('vec4 envMapColor = textureCubeUV( envMap, worldNormal, 1.0 );', 'vec4 envMapColor = vec4( handyLicht( worldNormal ), 1.0 );')
+      .replace('vec4 envMapColor = textureCubeUV( envMap, reflectVec, roughness );', 'vec4 envMapColor = vec4( roughness > 0.42 ? handyLicht( reflectVec ) : bilinearCubeUV( envMap, reflectVec, floor( roughnessToMip( roughness ) + 0.5 ) ), 1.0 );');
+  }
   E.loadEnv = async function () {
     try {
       const r = await fetch(A + 'env/sunset.hdr'); const hd = parseHDR(await r.arrayBuffer());
       const t = new T.DataTexture(hd.data, hd.w, hd.h, T.RGBAFormat, T.UnsignedByteType);
       t.encoding = T.RGBEEncoding; t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.flipY = true; t.mapping = T.EquirectangularReflectionMapping; t.needsUpdate = true;
-      E.envMap = E.pmrem.fromEquirectangular(t).texture; t.dispose();
+      E.envMap = E.pmrem.fromEquirectangular(t).texture; t.dispose(); if (E.handy) try { handyLicht(); } catch (e) { console.warn('Umgebungslicht', e); }
     } catch (e) { E.envMap = null; }
   };
 
@@ -186,7 +218,10 @@
           if (sunS > 0.01) { float d = acos(clamp(s, 0.0, 1.0)); c = mix(c, mix(vec3(2.6, 0.55, 0.42), vec3(2.8, 1.7, 0.7), clamp((y - sunDir.y) * 7.0 + 0.5, 0.0, 1.0)), sunS * (1.0 - smoothstep(0.098, 0.104, d))); c += vec3(0.9, 0.25, 0.3) * sunS * exp(-d * 5.0) * 0.55; }
           if (y > 0.015) { vec2 p = vP.xz / (y + 0.16) * vec2(0.9, 2.1); float cl = n2(p + time * 0.004) * 0.55 + n2(p * 2.3 + 7.0) * 0.3 + n2(p * 5.1) * 0.15; cl = smoothstep(0.52, 0.82, cl) * smoothstep(0.015, 0.14, y) * (1.0 - smoothstep(0.5, 0.95, y)); c = mix(c, mix(mid, hz, 0.65) * 1.12 + sunCol * 0.10, cl * 0.62); }
           if (stars > 0.0 && y > 0.05) { vec3 q = floor(vP * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
-          gl_FragColor = vec4(c, 1.0); }`
+          gl_FragColor = vec4(c, 1.0);
+          #include <tonemapping_fragment>
+          #include <encodings_fragment>
+        }`
     });
     const sky = new T.Mesh(new T.SphereGeometry(700, 32, 16), m); sky.renderOrder = -1; sky.userData.u = u; return sky;
   };
@@ -217,7 +252,9 @@
     E.renderer.toneMappingExposure = 1 - f * 0.12;
     // Umgebungslicht (HDR) nachts dämpfen, sonst wirkt die Nacht wie ein trüber Tag
     const envK = 0.18 + f * 0.6;
-    area.group.traverse(o => { const m = o.material; if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .32 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; });
+    // Beim ersten Mal alles auf einmal, danach stückweise im Hintergrund (js/tempo.js) – ein Durchlauf über 30.000 Teile wäre ein Ruckler
+    const eins = m => { if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .68 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; }; area.tagMat = m => { if (m._tag !== f) { m._tag = f; eins(m); } };
+    if (!area.tagEin || area.id !== 'city' || Math.abs(area.tagEin - f) > .05) area.group.traverse(o => { if (o.material) for (const m of [].concat(o.material)) area.tagMat(m); }); area.tagEin = f;
     area.night = night;
   };
 
@@ -306,7 +343,7 @@
     // Licht
     const hemi = new T.HemisphereLight('#dbeaff', '#5a5a48', 0.8), sun = new T.DirectionalLight('#fff3dc', 2);
     sun.castShadow = E.q > 0; sun.shadow.mapSize.set(E.q > 1 ? 2048 : 1024, E.q > 1 ? 2048 : 1024);
-    const sc = sun.shadow.camera; const sw = E.q > 1 ? 70 : 42; sc.left = sc.bottom = -sw; sc.right = sc.top = sw; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+    const sc = sun.shadow.camera; const sw = E.q > 1 ? 70 : E.handy ? 27 : 42; sc.left = sc.bottom = -sw; sc.right = sc.top = sw; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
     G.add(hemi, sun, sun.target); a.light = { hemi, sun }; a.sky = E.makeSky(); G.add(a.sky);
     a.fog = [80, 330];
 

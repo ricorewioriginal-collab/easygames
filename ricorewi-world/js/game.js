@@ -125,18 +125,19 @@
     if (j.net || j.login) return true;   // ohne Verbindung trotzdem spielen
     G.nameErr = '⚠️ ' + (j.message || 'Name nicht möglich.'); nameUi(); setTimeout(() => { G.nameErr = ''; }, 6000); return false;
   }
-  // Erreichbarkeit der Live-Welt (Titelbild): ohne Verbindung kein Spiel
+  // Erreichbarkeit der Live-Welt (Titelbild): Spielen geht immer, die Welt verbindet sich im Hintergrund (nur „geschlossen“ sperrt)
   async function checkWorld() {
-    const b = $('btnPlay'), st = $('worldState'); st.className = 'wstate'; st.textContent = '🌐 Verbinde mit der Welt …'; b.disabled = true;
+    const b = $('btnPlay'), st = $('worldState'); st.className = 'wstate'; st.textContent = '🌐 Verbinde mit der Welt …'; G.worldOk = true; b.disabled = false; b.innerHTML = '<i>▶</i><b>Spielen</b><small>Live-Welt betreten</small>';
     let r = await RW.Online.ping();
     for (let k = 0; k < 2 && !r.ok && !r.closed; k++) { await new Promise(ok => setTimeout(ok, 1500)); r = await RW.Online.ping(); }   // kurzer Aussetzer: zweimal still wiederholen
-    G.worldOk = r.ok; b.disabled = false;
+    G.worldOk = r.ok || !r.closed; if (G.started) return;
     if (r.ok) { st.classList.add('ok'); st.textContent = r.online ? '🟢 ' + r.online + (r.online === 1 ? ' Spieler ist' : ' Spieler sind') + ' gerade in der Welt' : '🟢 Die Welt ist offen – sei die oder der Erste!'; b.innerHTML = '<i>▶</i><b>Spielen</b><small>Live-Welt betreten</small>'; }
-    else { st.classList.add('err'); st.textContent = r.closed ? (r.message || 'RicoReWi World ist gerade geschlossen.') : 'Keine Verbindung zur Welt. RicoReWi World braucht Internet.'; b.innerHTML = '<i>↻</i><b>Erneut verbinden</b><small>Die Welt braucht Internet</small>'; }
+    else if (r.closed) { st.classList.add('err'); st.textContent = r.message || 'RicoReWi World ist gerade geschlossen.'; b.innerHTML = '<i>↻</i><b>Erneut verbinden</b><small>Gerade geschlossen</small>'; }
+    else { st.textContent = '📶 Schwache Verbindung – du kannst trotzdem spielen'; setTimeout(() => { if (!G.started) checkWorld(); }, 15000); }
   }
   async function boot() {
     const q = S.quality != null ? S.quality : (touch || (navigator.hardwareConcurrency || 4) <= 4 ? 1 : 2);
-    E.init($('scene'), q);
+    E.spar = !!S.lowFx; E.init($('scene'), q);
     progress(0.1, 'Licht und Himmel …');
     await E.loadEnv();
     E.scene.environment = E.envMap;
@@ -153,7 +154,7 @@
     G.player = await makePlayer();
     await enter('city', S.pos);
     spawnSparks();
-    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } if (S.lowFx && S.quality == null) E.fxOff = true; RW.Tempo.start(G.areas.city); RW.Tempo.warm();
+    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Tempo.start(G.areas.city); RW.Tempo.warm();
     progress(1, 'Fertig!');
     $('loading').hidden = true; $('pTitle').classList.add('ready');
     $('titleName').value = S.name || ''; nameSync(); { const nt = setInterval(() => { if (G.started) return clearInterval(nt); nameSync(); }, 2500); }
@@ -1121,13 +1122,13 @@
       onState: (st, msg) => {
         const box = $('netDown');
         if (st === 'ok') { if (!G.onlineOnce) { G.onlineOnce = true; RW.Social.onOnline(); if (G.area && G.area.id === 'home') ON.setArea(RW.Social.syncId()); } box.hidden = true; if (ON.name && ON.name !== S.name && !S.name) { S.name = ON.name; save(); } }
-        else if (st === 'lost') { $('netDownTxt').textContent = 'Verbindung zur Welt verloren – verbinde neu …'; box.hidden = false; }
+        else if (st === 'lost') { box.hidden = true; toast('📶 Schwache Verbindung – spiel einfach weiter, andere Spieler kommen gleich zurück.', 3200); }
         else if (st === 'closed' || st === 'full') { $('netDownTxt').textContent = msg || 'Die Welt ist gerade nicht erreichbar.'; box.hidden = false; }
         netChip();
       }
     };
   }
-  function netChip() { const c = $('netChip'); c.hidden = false; c.textContent = ON.state === 'ok' ? '🌐 ' + Math.max(1, ON.online) + ' online' : '🌐 …'; }
+  function netChip() { const c = $('netChip'); c.hidden = false; c.textContent = ON.state === 'ok' ? '🌐 ' + Math.max(1, ON.online) + ' online' : '📶 verbinde …'; }
   setInterval(() => {
     if (!G.started) return; netChip();
     G.seenFriend = G.seenFriend || {};
@@ -1287,7 +1288,7 @@
     if (!a.sky) dist = Math.min(dist, 4.2);
     if (G.indoor) { dist = Math.min(dist, G.indoor.h > 5 ? 5 : 3.8); if (oy > 0) dist = Math.min(dist, Math.max(1.2, (G.indoor.h - .3 - c.cy) / Math.max(.05, oy))); }
     if (G.drive) { const car = G.drive; if (Math.abs(car.v) > 2 && !drag.id) { let d = car.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 1.6); } }
-    if (a.id === 'city') dist = RW.Schiff.kam(c.cx, c.cz, c.cy, ox, oz, oy, dist);
+    if (a.id === 'city') dist = RW.Schiff.kam(c.cx, c.cz, c.cy, ox, oz, oy, dist); if (a.id === 'city' && !G.ride) dist = RW.Tempo.sicht(c.cx, c.cy, c.cz, ox, oy, oz, dist, dt);
     E.camera.position.set(c.cx + ox * dist, Math.max(0.35, c.cy + oy * dist), c.cz + oz * dist);
     if (!a.sky) E.camera.position.y = Math.min(E.camera.position.y, (a.id.startsWith('club:') ? 7.5 : a.id === 'studio' ? 4.7 : a.id === 'arcade' ? 5.2 : a.id === 'esc' ? 19 : a.id === 'escmuseum' ? 10 : a.id === 'kino' ? 12.5 : a.id === 'karaoke' ? 6.6 : 3.4));
     E.camera.lookAt(c.cx, c.cy, c.cz);
@@ -1376,12 +1377,14 @@
   let last = performance.now(), dayT = 0, zoneT = 0;
   function loop() {
     requestAnimationFrame(loop);
-    const now = performance.now(), raw = Math.min(0.05, (now - last) / 1000), dt = (G.dt = G.dt ? G.dt + (raw - G.dt) * (Math.abs(raw - G.dt) > 0.02 ? 0.5 : 0.25) : raw) * (G.slow || 1); last = now; G.t += dt;   // geglättet: einzelne Zeitsprünge lassen Figur und Kamera nicht mehr zucken
+    const now = performance.now(); if (E.handy && now - last < (G.takt || 15)) return;   // gleichmäßiger Takt (js/tempo.js)
+    const raw = Math.min(0.13, (now - last) / 1000), dt = (G.dt = G.dt ? G.dt + (raw - G.dt) * (Math.abs(raw - G.dt) > 0.02 ? 0.5 : 0.25) : raw) * (G.slow || 1); last = now; G.t += dt;   // geglättet: einzelne Zeitsprünge lassen Figur und Kamera nicht mehr zucken
     if (!G.area || !G.player) return;
     if (RW.Figur.on && RW.Figur.frame(dt)) return;   // Figur gestalten
     if (RW.Minis.cur && RW.Minis.frame(dt)) return;   // Minispiel auf der Bühne
     readPad(dt); RW.Reise.tick(dt); RW.Reise.pre(); RW.Stadt.tick(dt); RW.Vice.tick(dt); RW.Sport.tick(dt); RW.Disco.tick(dt); RW.UI.tick(dt); RW.Talk.tick(dt);
-    updatePlayer(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); RW.Leben.tick(dt); RW.Strasse.tick(dt); RW.Modern.tick(dt); RW.Rad.tick(dt); RW.Volk.tick(dt); RW.Insel.tick(dt, G.t); RW.Star.tick(dt); RW.Macht.tick(dt); RW.Schiff.tick(dt); RW.Szene2.tick(dt); RW.Knast.tick(dt); RW.Unter.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
+    if (dt > 0.045) { const n = Math.ceil(dt / 0.034); for (let i = 0; i < n; i++) updatePlayer(dt / n); } else updatePlayer(dt);   // langsame Bilder: in kleinen Schritten, damit man in Echtzeit läuft und an nichts vorbeirutscht
+    RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); RW.Leben.tick(dt); RW.Strasse.tick(dt); RW.Modern.tick(dt); RW.Rad.tick(dt); RW.Volk.tick(dt); RW.Insel.tick(dt, G.t); RW.Star.tick(dt); RW.Macht.tick(dt); RW.Schiff.tick(dt); RW.Szene2.tick(dt); RW.Knast.tick(dt); RW.Unter.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     RW.Action.tick(dt); RW.Story.tick(dt); RW.Szene.tick(dt); RW.Pride.tick(dt); RW.Podcast.tick(dt); RW.Koop.tick(dt); RW.Welt.tick(dt); RW.Faden.tick(dt); RW.Handy.tick(dt);
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
