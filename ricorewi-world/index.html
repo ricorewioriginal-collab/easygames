@@ -100,6 +100,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <div class="tiles">
         <button type="button" class="tile big" id="btnPlay"><i>▶</i><b>Spielen</b><small>Live-Welt betreten</small></button>
         <button type="button" class="tile story" id="btnStory"><i>📖</i><b>Story</b><small>Die letzte Frequenz · ab 18</small></button>
+        <button type="button" class="tile" id="btnLokal"><i>👥</i><b>Zusammen</b><small>auch ohne Internet</small></button>
         <button type="button" class="tile" id="btnTitleAvatar"><i>🧍</i><b>Figur</b><small>Aussehen gestalten</small></button>
         <button type="button" class="tile" id="btnTitleCloud"><i>☁️</i><b>Konto</b><small>Google &amp; Spielstand</small></button>
         <a class="tile" href="../"><i>🎮</i><b>Alle Spiele</b><small>easygames</small></a>
@@ -119,7 +120,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <div class="mhead"><div class="mprof"><i id="mProfIc">R</i><div><b id="mProfName">Gast</b><small id="mProfSub">RicoReWi City</small></div></div><b class="msp" id="mSparks">✨ 0</b></div>
       <button type="button" class="primary mresume" id="mResume">▶ Weiterspielen</button>
       <h3>🎮 Spielen</h3>
-      <div class="mgrid"><button type="button" class="mt" id="mHandy"><i>📱</i><span>Handy</span></button><button type="button" class="mt" id="mStory"><i>📖</i><span>Geschichten</span></button><button type="button" class="mt" id="mPride"><i>🌈</i><span>Regenbogen-App</span></button><button type="button" class="mt" id="mMap"><i>🗺️</i><span>Karte</span></button><button type="button" class="mt" id="mQuests"><i>🎯</i><span>Aufgaben</span></button><button type="button" class="mt" id="mShop"><i>🛍️</i><span>Shop</span></button><button type="button" class="mt" id="mAvatar"><i>👗</i><span>Figur &amp; Outfits</span></button><button type="button" class="mt" id="mPhoto"><i>📸</i><span>Fotomodus</span></button><button type="button" class="mt" id="mHome"><i>🏠</i><span>Zuhause &amp; Bauen</span></button></div>
+      <div class="mgrid"><button type="button" class="mt" id="mHandy"><i>📱</i><span>Handy</span></button><button type="button" class="mt" id="mStory"><i>📖</i><span>Geschichten</span></button><button type="button" class="mt" id="mPride"><i>🌈</i><span>Regenbogen-App</span></button><button type="button" class="mt" id="mLokal"><i>👥</i><span>Zusammen spielen</span></button><button type="button" class="mt" id="mMap"><i>🗺️</i><span>Karte</span></button><button type="button" class="mt" id="mQuests"><i>🎯</i><span>Aufgaben</span></button><button type="button" class="mt" id="mShop"><i>🛍️</i><span>Shop</span></button><button type="button" class="mt" id="mAvatar"><i>👗</i><span>Figur &amp; Outfits</span></button><button type="button" class="mt" id="mPhoto"><i>📸</i><span>Fotomodus</span></button><button type="button" class="mt" id="mHome"><i>🏠</i><span>Zuhause &amp; Bauen</span></button></div>
       <h3>📻 Radio &amp; Community</h3>
       <div class="mgrid"><button type="button" class="mt" id="mRadio"><i>📻</i><span>Radio</span></button><button type="button" class="mt" id="mMusic"><i>🎵</i><span>RicoReWi Music</span></button><button type="button" class="mt" id="mCharts"><i>📊</i><span>Charts &amp; Voting</span></button><button type="button" class="mt" id="mChat"><i>📝</i><span>Hörer-Wand</span></button><button type="button" class="mt" id="mMitmach"><i>⚡</i><span>Mach mit</span></button><button type="button" class="mt" id="mMag"><i>📰</i><span>Magazin</span></button><button type="button" class="mt" id="mOnline"><i>🌐</i><span>Wer ist online</span></button></div>
       <h3>💖 Mein Leben</h3>
@@ -404,6 +405,15 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </div>
   </section>
 
+  <!-- Zusammen spielen: ein Gerät oder mehrere, auch ohne Internet (js/lan.js, js/zwei.js) -->
+  <section class="panel" id="pLokal" hidden>
+    <div class="box wide">
+      <h2>👥 Zusammen spielen</h2>
+      <div id="lkBody"></div>
+      <div class="actions"><button type="button" data-close>Schließen</button></div>
+    </div>
+  </section>
+
   <!-- Wer ist online -->
   <section class="panel" id="pOnline" hidden>
     <div class="box">
@@ -633,6 +643,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/kino.js"></script>
   <script src="js/film.js"></script>
   <script src="js/fahr.js"></script>
+  <script src="js/zwei.js"></script>
+  <script src="js/lan.js"></script>
   <script src="js/schilder.js"></script>
   <script src="js/insel.js"></script>
   <script src="js/karriere.js"></script>

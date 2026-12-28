@@ -2775,7 +2775,8 @@
    "glow": "rgba(255,61,139,.55)",
    "path": "ricorewi-world/",
    "modes": {
-    "online": true
+    "online": true,
+    "multi": true
    },
    "multiplayer": true,
    "guide": {
@@ -2794,8 +2795,8 @@
      "Mit der Radio-Box im Shop spielt dein Lieblingssender auch in deiner Wohnung."
     ]
    },
-   "size": 72317883,
-   "files": 672,
+   "size": 72366525,
+   "files": 674,
    "offline": true,
    "cloud": {
     "game": "ricorewi-world",

@@ -24,7 +24,7 @@
   // Räume, Profile, Post (Treffpunkt)
   const req = async (a, b, ms) => { try { const j = await call(a, Object.assign({ sid: O.sid }, b || {}), ms || 7000); return j; } catch (e) { return { status: 'error', message: 'Keine Verbindung – bitte gleich noch einmal.' }; } };
   O.rooms = () => req('world_rooms');
-  O.room = id => req('world_room', { id });
+  O.room = id => O.lan ? RW.Lan.holRaum(id) : req('world_room', { id });
   O.roomSave = b => req('world_room_save', b, 9000);
   O.like = id => req('world_room_like', { id });
   O.profile = id => req('world_profile', { id });
@@ -33,10 +33,10 @@
 
   /** Erreichbarkeit + Zahl der Spieler (Titelbild). */
   O.ping = async () => { try { const j = await call('world_who', null, 6000); if (j.status === 'ok') { O.online = j.online | 0; return { ok: true, online: O.online }; } return { ok: false, closed: !!j.closed, message: j.message }; } catch (e) { return { ok: false }; } };
-  O.who = async () => { try { const j = await call('world_who', null, 6000); return j.status === 'ok' ? j : null; } catch (e) { return null; } };
+  O.who = async () => { if (O.lan) return { status: 'ok', online: RW.Lan.liste().length + 1, players: RW.Lan.liste() }; try { const j = await call('world_who', null, 6000); return j.status === 'ok' ? j : null; } catch (e) { return null; } };
 
   // ---------------------------------------------------------------- Melden und Empfangen
-  let ctx = null, timer = 0, busy = false, prev = null;
+  let ctx = null, timer = 0, busy = false, prev = null, gen = 0;
   O.start = function (c) { ctx = c; O.state = 'connecting'; O.lastOk = performance.now(); loop(); };
   O.stop = function () { clearTimeout(timer); ctx = null; O.state = 'idle'; };
   O.setArea = function (id) { if (O.area && O.area !== id) prev = [O.area, O.inst]; O.area = id; for (const k in O.remotes) drop(k); kick(); };
@@ -53,13 +53,13 @@
     if (O.queue.length) body.ev = O.queue[0];
     if (O.need.size) body.need = [...O.need].slice(0, 30);
     if (ctx.newsT) body.nt = ctx.newsT();
-    const sent = Date.now();
+    const sent = Date.now(), g = gen;
     try {
-      const j = await call('world_sync', body, 5000);
+      const j = O.lan ? RW.Lan.sync(body) : await call('world_sync', body, 5000); if (g !== gen) return;   // inzwischen Server ↔ Direktverbindung gewechselt
       if (j.status === 'ok') {
         if (body.look) O.lookDirty = false; if (body.ev) O.queue.shift(); if (body.prev === prev) prev = null;
         const rtt = Date.now() - sent, off = j.now - (sent + rtt / 2);
-        O.off = O.off == null ? off : O.off + (off - O.off) * 0.1;
+        O.off = O.off == null || O.lan ? off : O.off + (off - O.off) * 0.1;
         O.id = j.id; O.name = j.name; O.inst = j.inst; if (j.nameTaken && ctx.onNameTaken) ctx.onNameTaken(j.name); if (typeof j.online === 'number') O.online = j.online;
         if (j.area === O.area) apply(j.players || []);
         if (j.box && j.box.length && ctx.onBox) ctx.onBox(j.box);
@@ -70,9 +70,10 @@
       else if (j.full) setState('full', j.message);
       else if (j._code >= 400 && j._code < 500) O.lookDirty = true;
     } catch (e) { /* Netz weg – siehe unten */ }
+    if (g !== gen) return;
     busy = false;
     if (performance.now() - O.lastOk > 7000 && O.state === 'ok') setState('lost');
-    if (ctx) timer = setTimeout(loop, document.hidden ? 2500 : O.state === 'ok' ? 450 : 1500);
+    if (ctx) timer = setTimeout(loop, document.hidden ? 2500 : O.lan ? 90 : O.state === 'ok' ? 450 : 1500);
   }
   function setState(s, msg) { if (O.state === s) return; O.state = s; if (ctx && ctx.onState) ctx.onState(s, msg); }
 
@@ -102,7 +103,7 @@
 
   /** Je Bild: Figuren laden, Position aus dem Puffer, Namen. */
   O.update = function (dt, area, place) {
-    const now = Date.now() + (O.off || 0) - DELAY;
+    const now = Date.now() + (O.off || 0) - (O.lan ? 190 : DELAY);
     for (const id in O.remotes) {
       const r = O.remotes[id];
       if (performance.now() - r.t > TTL_MS) { drop(id); continue; }
@@ -131,9 +132,13 @@
       const tg = ctx && ctx.tag ? ctx.tag(r) : ''; if (r.label.dataset.t !== r.name + tg) { r.label.dataset.t = r.name + tg; r.label.innerHTML = ''; r.label.append(r.name); if (tg) { const c = document.createElement('small'); c.textContent = tg; r.label.append(c); } } r.label.hidden = hide; if (!hide) place(r.label, r.fig.root, 2.1);
     }
   };
-  O.list = () => Object.values(O.remotes);
+  O.extra = [];   // zweite Person am selben Gerät (js/zwei.js)
+  O.list = () => O.extra.length ? Object.values(O.remotes).concat(O.extra) : Object.values(O.remotes);
+  // Direktverbindung ohne Internet (js/lan.js) statt Server: gleiche Antworten, eigene Kennung
+  function wechsel(l) { gen++; O.lan = l; for (const k in O.remotes) drop(k); O.off = null; O.queue = []; O.need.clear(); O.lookDirty = true; O.inst = 0; prev = null; if (l) O.id = l.id; O.lastOk = performance.now(); if (ctx && ctx.onLan) ctx.onLan(); busy = false; kick(); }
+  O.lanAn = l => wechsel(l); O.lanAus = () => wechsel(null);
   O.leave = function () {
-    if (!O.area) return;
+    if (!O.area || O.lan) return;
     const b = JSON.stringify({ sid: O.sid, area: O.area, inst: O.inst });
     try { if (navigator.sendBeacon) navigator.sendBeacon(API + '?action=world_leave', new Blob([b], { type: 'text/plain' })); else fetch(API + '?action=world_leave', { method: 'POST', body: b, keepalive: true, headers: { 'Content-Type': 'text/plain' } }); } catch (e) { }
   };

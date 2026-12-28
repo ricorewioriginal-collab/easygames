@@ -96,5 +96,5 @@
     schirmTick(dt); if (G.started) redeTick(dt);
   }
   function build(a) { A = a; a.group.updateMatrixWorld(true); spiegel(); regen(); schirme(); RW.Regen.n = boeden(); ebenen(); E.nachTag = himmel; }
-  RW.Regen = { EBENE, init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; void C; }, build, tick, get k() { return k; }, _: { U, get wr() { return wr; }, REDE } };
+  RW.Regen = { kam: p => { if (faeden && faeden.visible) faeden.userData.m.value.set(p.x, Math.max(0, p.y - 4), p.z); }, EBENE, init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; void C; }, build, tick, get k() { return k; }, _: { U, get wr() { return wr; }, REDE } };
 })(typeof window !== 'undefined' ? window : globalThis);
