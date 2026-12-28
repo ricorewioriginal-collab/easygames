@@ -42,7 +42,7 @@
     actions: ACTS.map(a => ({ id: a.id, icon: a.icon, label: a.label, run: (u, pf) => run(a, u, pf) })),
     onEvent: (ev, pf) => UL.settings.live === 'off' ? false : UL.Live.event(ev, pf),
     defaults: {
-      cooldown: 5,
+      cooldown: 5, top: false,
       commands: [['klatschen', 'game:jubel'], ['schleim', 'game:schleim'], ['kakerlaken', 'game:kakerlaken'], ['ruhe', 'game:ruhe']],
       gifts: [
         { gift: 'Rose', icon: '🌹', action: 'game:jubel', label: 'Anfeuern' },

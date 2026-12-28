@@ -136,7 +136,11 @@
     A.setPart('ancient_tree_1', T1); A.setPart('tree_fat', T2); A.setPart('garden_tree_green', T1); A.setPart('tree_dark', T2); A.setPart('birch1', T2);
     A.setPart('bush_large', bush(13, 1.1)); A.setPart('bush', bush(8, 0.8, 'leafA')); A.setPart('plant_bush', bush(8, 0.8));
     A.setPart('garden_plant_1', banana()); A.setPart('grass_green_group', grass());
-    for (const n of ['rock_large', 'rock_small', 'rock_big_1', 'rock_big_2', 'rock_medium_1', 'rock_medium_2']) if (A.has('ph_rock')) A.alias(n, 'ph_rock');
+    if (A.has('ph_rock')) {   // echte Felsen; schmaler, damit Aussehen und Hindernis-Größe zusammenpassen
+      const rock = (k, ky) => { const g = new T.Group(), c = A.part('ph_rock'); c.scale.set(c.scale.x * k, c.scale.y * ky, c.scale.z * k); g.add(c); return g; }, R1 = rock(0.5, 1), R2 = rock(0.42, 1.9);
+      for (const n of ['rock_large', 'rock_small', 'rock_big_1', 'rock_big_2', 'rock_medium_1', 'rock_medium_2']) A.setPart(n, R1);
+      A.setPart('rock_tall', R2);
+    }
   };
 
   // ---------- Waldsaum ringsum: zwei gemalte Baumreihen, die im Dunst verschwinden ----------

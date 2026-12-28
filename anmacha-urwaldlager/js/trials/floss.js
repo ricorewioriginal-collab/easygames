@@ -26,12 +26,13 @@
       ctx.L = UL.Env.lights(sc, { shadowSize: 18, sunI: 1.1, hemiI: 0.8 });
       // Wasser und Ufer (Uferband folgt dem Flusslauf und verdeckt das Wasser daneben)
       const w = R.water(40, LEN + 60, studio ? 0x2a6aa3 : 0x3a8a7a, 0.95); w.position.set(0, 0, -LEN / 2 + 10); sc.add(w); ctx.stage.updaters.push(w.userData.update);
-      const bankM = R.mat(studio ? 0x3a3848 : 0x4a6430), mudM = R.mat(0x8a6a44);
+      new T.TextureLoader().load('textures/ground-grass.jpg', t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.encoding = T.sRGBEncoding; bankM.map = t; bankM.needsUpdate = true; });
+      const bankM = studio ? R.mat(0x3a3848) : new T.MeshLambertMaterial({ color: R.lin(0xa8b878) }), mudM = R.mat(0x8a6a44);
       for (const s of [-1, 1]) {
         const pos = [], pos2 = [];
         for (let z = 20; z >= -LEN - 30; z -= 2) { const x = cx(z) + s * HALF; pos.push(x + s * 0.8, 0.3, z, x + s * 40, 0.6, z); pos2.push(x - s * 0.2, 0.02, z, x + s * 0.9, 0.32, z); }
         for (const [arr, m] of [[pos, bankM], [pos2, mudM]]) {
-          const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); const idx = [];
+          const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); const idx = [], uv = []; for (let i = 0; i < arr.length; i += 3) uv.push(arr[i] / 4, arr[i + 2] / 4); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
           for (let i = 0; i < arr.length / 6 - 1; i++) { const a = i * 2; s > 0 ? idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2) : idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
           g.setIndex(idx); g.computeVertexNormals(); const mesh = new T.Mesh(g, m); mesh.receiveShadow = true; sc.add(mesh);
         }

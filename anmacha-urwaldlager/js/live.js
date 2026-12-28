@@ -10,6 +10,8 @@
   L.mode = mode;
   L.active = () => { const m = mode(); return !UL.bot && (m === 'demo' || (m === 'auto' && (bridge() || (L.seen && Date.now() - L.seen < 6e5)))); };
 
+  setInterval(() => document.documentElement.classList.toggle('tt-on', bridge()), 1500);   // Platz für Legende und Ereignisse lassen
+
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
   // Text → Nummer der Möglichkeit (Zahl oder Name)
   function match(o, text) {
@@ -45,8 +47,8 @@
     return new Promise(res => {
       const el = document.createElement('div'); el.className = 'livevote' + (side ? ' side' : ''); document.getElementById('ui').appendChild(el);
       const o = L.cur = { title, opts, t: sec, el, by: new Map(), dirty: true, side, names, last: null, demo: 0.6 };
-      o.fin = r => { if (L.cur === o) L.cur = null; el.classList.add('out'); setTimeout(() => el.remove(), 350); res(r); };
-      UL.Audio.sfx('phone'); draw(o);
+      o.fin = r => { if (L.cur === o) { L.cur = null; document.documentElement.classList.remove('voting'); } el.classList.add('out'); setTimeout(() => el.remove(), 350); res(r); };
+      UL.Audio.sfx('phone'); draw(o); if (!side) document.documentElement.classList.add('voting');
     });
   };
   const DEMO = ['mia.live', 'JonasTV', 'Kati', 'dschungelfan88', 'Olli', 'Schnuffel', 'Tom_K', 'Nele', 'xX_Lara', 'Opa Horst'];

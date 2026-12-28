@@ -209,7 +209,7 @@
     };
     if (head && bones.head) {
       const lo = head.min, hi = head.max;
-      const cx = (lo.x + hi.x) / 2, cz = (lo.z + hi.z) / 2, r = (hi.x - lo.x) / 2, dz = (hi.z - lo.z) / 2, top = hi.y, H = hi.y - lo.y;
+      const cx = (lo.x + hi.x) / 2, cz = (lo.z + hi.z) / 2, r = (hi.x - lo.x) / 2, dz = (hi.z - lo.z) / 2, top = hi.y - (inst.userData.rbFig && look.hat ? r * ({ cap: 0.34, band: 0.42, kopftuch: 0.3, busch: 0.24, tropen: 0.3, blumen: 0.34, krone: 0.2 }[look.hat] || 0) : 0), H = hi.y - lo.y;
       const hat = look.hat;
       if (hat === 'busch') {   // Buschhut mit breiter Krempe
         put(new T.CylinderGeometry(r * 1.55, r * 1.6, r * 0.06, 20), look.hatColor || 0xb08850, bones.head, cx, top - r * 0.32, cz);

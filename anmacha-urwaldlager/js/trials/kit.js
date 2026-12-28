@@ -17,7 +17,7 @@
       this.updaters.push(dt => this.parts.update(dt));
       this.cine = new UL.Cine(this.camera);
     }
-    update(dt) { this.tick(dt); if (this.ctx && this.ctx._frame) this.ctx._frame(dt); }
+    update(dt) { this.tick(dt); const c = this.ctx; if (c && c._frame) c._frame(dt); if (c && !c.running && c.cineOn) this.cine.update(dt); }
   }
   Tr.Stage = TrialStage;
 
@@ -130,6 +130,8 @@
       stage.cine.move(hp.clone().add(fw.clone().multiplyScalar(3.4)).add(new T.Vector3(0, 1.7, 0)), hp.clone().add(new T.Vector3(0, 1.4, 0)), 0.8); await UL.Cut.say(UL.pick(['lotte', 'mats']), a[4]);
     }
     // Intro: Kamera auf die Moderatoren, dann Rundflug über die Prüfung
+    const cs = { p: ctx.cam.position.clone(), q: ctx.cam.quaternion.clone() }; ctx.cineOn = !UL.bot;
+    ctx.camStart = () => { ctx.cineOn = false; ctx.cam.position.copy(cs.p); ctx.cam.quaternion.copy(cs.q); };   // Startblick der Prüfung
     const hp = ctx.hostPos, fw = new T.Vector3(Math.sin(ctx.hostRy), 0, Math.cos(ctx.hostRy));
     stage.cine.cut(hp.clone().add(fw.clone().multiplyScalar(5)).add(new T.Vector3(0, 1.8, 0)), hp.clone().add(new T.Vector3(0, 1.3, 0)));
     await UI.fade(false, 0.4);
@@ -159,7 +161,7 @@
       await UI.fade(true, 0.2); if (ctx.camStart) ctx.camStart(); UI.fade(false, 0.3);
     }
     if (impl.start) impl.start(ctx);
-    UI.hint(ai ? { select: 'Überspringen' } : Object.fromEntries(def.ctrl.map(([k, t]) => [k, t]).concat(impl.orbit && !def.ctrl.some(c => c[0] === 'look') ? [['look', 'Kamera']] : []).concat([['select', 'Halten: Abbruch']])));
+    UI.hint(ai ? { select: 'Überspringen' } : Object.fromEntries(def.ctrl.map(([k, t]) => [k, t]).concat(def.ctrl.filter(c => c[2]).map(c => [c[0] + 'T', c[2]])).concat(impl.orbit && !def.ctrl.some(c => c[0] === 'look') ? [['look', 'Kamera']] : []).concat([['select', 'Halten: Abbruch']])));
     UL.Audio.music('trial'); UL.Audio.voicePitch = opt.form === 'm' ? 0.62 : opt.form === 'w' ? 1.05 : 0.85;
     if (!UL.bot) { for (const n of ['3', '2', '1']) { UL.Audio.sfx('drum'); await UI.banner(n, '', 650); } UL.Audio.sfx('gong'); UI.banner('LOS!', '', 700); }
     ctx.running = true;
@@ -287,6 +289,7 @@
       UL.Audio.music('show');
       if (!UL.bot) {
         await UI.banner(ctx.quit ? 'ABBRUCH!' : ctx.reason === 'alle' ? 'ALLE STERNE!' : ctx.reason === 'zeit' ? 'ZEIT!' : 'ENDE!', ctx.quit ? '„' + UL.D.SHOW.exit + '“' : '', 1500);
+        ctx.cam.near = 0.1; ctx.cam.updateProjectionMatrix(); stage.cine.cut(ctx.cam.position.clone(), hp.clone().add(new T.Vector3(0, 1.3, 0))); ctx.cineOn = true;
         stage.cine.move(hp.clone().add(fw.clone().multiplyScalar(4.2)).add(new T.Vector3(0, 1.7, 0)), hp.clone().add(new T.Vector3(0, 1.3, 0)), 1.2);
         ctx.hosts.forEach(h => UL.faceTo(h, hp.x + fw.x * 5, hp.z + fw.z * 5));
         const key = ctx.quit ? 'quit' : stars >= max * 0.75 ? 'good' : stars >= max * 0.4 ? 'mid' : 'bad';

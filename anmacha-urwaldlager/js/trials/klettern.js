@@ -45,6 +45,7 @@
       ctx.ring = new T.Mesh(new T.TorusGeometry(0.24, 0.035, 6, 20), new T.MeshBasicMaterial({ color: 0xffffff })); ctx.ring.visible = false; sc.add(ctx.ring);
       // Sicherungsseil
       ctx.rope = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0, WH + 0.6, 0.3), new T.Vector3()]), new T.LineBasicMaterial({ color: 0xffd040 })); sc.add(ctx.rope);
+      ctx.topY = Math.max(...ctx.holds.map(h => h.y)) - 0.01;   // oberste Griffreihe (Zufallswand: liegt nicht immer gleich hoch)
       ctx.cur = null; ctx.pos = new T.Vector3(0, 0.35, 0.9); ctx.from = null; ctx.mv = 0; ctx.kraft = 1; ctx.fall = 0;
       ctx.player.root.position.copy(ctx.pos); ctx.player.root.rotation.y = Math.PI;
       ctx.hostPos.set(-WW / 2 - 1.6, 0, 3.2); ctx.hostRy = 2.4;
@@ -77,7 +78,7 @@
       const I = ctx.inp, f = ctx.player;
       // Bewegung zum Griff (oder Sturz zurück)
       if (ctx.mv > 0) {
-        ctx.mv = Math.max(0, ctx.mv - dt / (ctx.fall ? 0.7 : 0.3));
+        ctx.mv = Math.max(0, ctx.mv - dt / (ctx.fall ? 0.7 : 0.42));
         const to = ctx.cur ? this.body(ctx.cur) : new T.Vector3(ctx.from.x, 0.35, 0.9), k = UL.smooth ? UL.smooth(1 - ctx.mv) : 1 - ctx.mv;
         f.root.position.lerpVectors(ctx.from, to, k); if (!ctx.fall) f.root.position.y += Math.sin(k * Math.PI) * 0.12;
         if (ctx.mv === 0) ctx.fall = 0;
@@ -106,7 +107,7 @@
       ctx.target = best; ctx.ring.visible = !!best; if (best) { ctx.ring.position.set(best.x, best.y, 0.2); ctx.ring.material.color.setHex(best.kind === 'rest' ? 0x7aff8a : best.kind === 'loose' ? 0xffa040 : 0xffffff); }
       if (I.ok && best && !ctx.fall) this.grab(ctx, best);
       // ganz oben: Glocke läuten
-      if (ctx.cur && ctx.cur.y > WH - 1.0 && ctx.topStar.visible && ctx.mv === 0) { ctx.topStar.visible = false; ctx.addStar(ctx.topStar.position.clone()); UL.Audio.sfx('gong'); ctx.bell.rotation.z = 0.5; f.reach('r', ctx.bell.getWorldPosition(new T.Vector3())); UL.Trials.shout('GIPFEL!', 'gold'); UL.after(1.6, () => ctx.end('gipfel')); }
+      if (ctx.cur && ctx.cur.y >= ctx.topY && ctx.topStar.visible && ctx.mv === 0) { ctx.topStar.visible = false; ctx.addStar(ctx.topStar.position.clone()); UL.Audio.sfx('gong'); ctx.bell.rotation.z = 0.5; f.reach('r', ctx.bell.getWorldPosition(new T.Vector3())); UL.Trials.shout('GIPFEL!', 'gold'); UL.after(1.6, () => ctx.end('gipfel')); }
       ctx.bell.rotation.z *= 0.95;
       f.root.rotation.y = Math.PI; f.root.rotation.z = ctx.cur && ctx.mv === 0 ? Math.sin(ctx.t * 2) * 0.03 : 0;
       ctx.rope.geometry.attributes.position.setXYZ(1, f.root.position.x, f.root.position.y + 1.0, f.root.position.z); ctx.rope.geometry.attributes.position.needsUpdate = true;
@@ -124,10 +125,10 @@
       const cur = ctx.cur, hx = cur ? cur.x : ctx.player.root.position.x, hy = cur ? cur.y : 1.0;
       if (cur && cur.kind === 'rest' && ctx.kraft < 0.75) return;
       let best = null, bs = -1e9;
-      for (const h of ctx.holds) { if (h.gone || h === cur) continue; const ox = h.x - hx, oy = h.y - hy, d = Math.hypot(ox, oy); if (d > (cur ? REACH : 1.4) * 0.95 || oy < 0.15) continue; const s = oy + (h.star ? 1.5 : 0) + (h.kind === 'rest' && ctx.kraft < 0.5 ? 2 : 0) - (h.kind === 'loose' ? 1 : 0); if (s > bs) { bs = s; best = h; } }
+      for (const h of ctx.holds) { if (h.gone || h === cur) continue; const ox = h.x - hx, oy = h.y - hy, d = Math.hypot(ox, oy); if (d > (cur ? REACH : 1.4) * 0.95 || (oy < 0.15 && !h.star)) continue; const nx = ctx.holds.filter(q => q.star && q.y > hy - 0.5).sort((a, b) => a.y - b.y)[0], s = oy + (h.star ? 4 : 0) - (nx ? Math.abs(h.x - nx.x) * 0.5 : 0) + (h.kind === 'rest' && ctx.kraft < 0.5 ? 2 : 0) - (h.kind === 'loose' ? 1 : 0); if (s > bs) { bs = s; best = h; } }
       if (!best) return;
       const ox = best.x - hx, oy = best.y - hy, d = Math.hypot(ox, oy) || 1; I.mx = ox / d; I.my = -oy / d;
-      if (ctx.target === best) I.ok = true;
+      ctx._bw = (ctx._bw || 0) + dt; if (ctx.target && (ctx.target === best || ctx._bw > 0.8) && ctx._bw > 0.35) { I.ok = true; ctx._bw = 0; }
     }
   });
 })();

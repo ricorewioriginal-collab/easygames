@@ -320,7 +320,7 @@ kbd.g-switch { background: #2b2b30; color: #fff; border-color: #777; }
 .ttcards { position: fixed; z-index: 2147482000; left: 50%; top: calc(112px + var(--safeT)); transform: translateX(-50%); display: grid; gap: 6px; width: min(400px, 88vw); pointer-events: none; }
 .ttcards > div { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: 14px; background: rgba(12, 14, 18, .93); border: 1px solid #fff3; box-shadow: 0 8px 24px #000a; animation: capIn .3s; transition: opacity .4s; } .ttcards > .out { opacity: 0; }
 .ttcards .av { flex: none; width: 42px; height: 42px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #25f4ee, #fe2c55); display: grid; place-items: center; font: 900 18px system-ui; color: #fff; } .ttcards .av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; } .ttcards b, .ttcards small { display: block; } .ttcards b { font: 800 16px system-ui; } .ttcards small { font: 600 14px system-ui; color: #dfe6ee; } .ttcards i { margin-left: auto; font: 28px system-ui; }
-.reveal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: clamp(26px, 5.4vw, 44px); min-height: 1.3em; } .reveal i { font-style: normal; filter: grayscale(1) brightness(.35); transition: none; } .reveal i.on { filter: none; animation: bn .35s cubic-bezier(.2, 1.7, .4, 1); }
+.reveal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: clamp(20px, 4.4vw, 40px); min-height: 1.3em; } .reveal i { font-style: normal; filter: grayscale(1) brightness(.35); transition: none; } .reveal i.on { filter: none; animation: bn .35s cubic-bezier(.2, 1.7, .4, 1); }
 @media (max-width: 560px) { .lv-r.two { grid-template-columns: 1fr 1fr; } .lv-o { padding: 6px 7px; gap: 6px; font-size: 13px; } .livevote { top: calc(58px + var(--safeT)); padding: 10px; } }
 @media (prefers-reduced-motion: reduce) { .shout, .cutlogo, .flash { animation-duration: .01s; } .flash { display: none; } }
 
@@ -328,3 +328,7 @@ kbd.g-switch { background: #2b2b30; color: #fff; border-color: #777; }
 .slimefx { position: absolute; inset: 0; pointer-events: none !important; overflow: hidden; z-index: 7; } .slimefx i { position: absolute; top: -90%; border-radius: 0 0 60px 60px; background: linear-gradient(90deg, #4f9a1c, #8fe03a 35%, #b8ff62 48%, #5aa822); opacity: .9; animation: slime 4s ease-in forwards; } @keyframes slime { 0% { top: -90%; } 22% { top: -4%; } 60% { top: 0; opacity: .85; } 100% { top: 60%; opacity: 0; } }
 .panel.low { align-content: end; background: transparent; padding-bottom: calc(10vh + var(--safeB)); } .panel.low .box { width: min(640px, 100%); padding: 12px; }
 .shout.gold2 { color: var(--gold); } .flash.gold2 { display: none; }
+.portrait #toasts { top: calc(176px + var(--safeT)); }
+.dot { display: inline-block; width: .95em; height: .95em; border-radius: 50%; border: 2px solid #fff; background: #3fd06b; vertical-align: -.12em; margin: 0 .15em; } .dot.alt { background: #26352c; }
+.tt-on:not(.portrait) .livevote:not(.side) { width: min(620px, calc(100vw - 500px)); min-width: 380px; } .tt-on.portrait .livevote, .tt-on.portrait .ttcards { top: calc(186px + var(--safeT)); }
+.voting .ttcards { top: auto !important; bottom: 22vh; } .voting .lv-r.two { gap: 4px 6px; }

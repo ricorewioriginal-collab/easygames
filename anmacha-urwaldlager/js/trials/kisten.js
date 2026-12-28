@@ -138,7 +138,7 @@
         f.root.rotation.y = UL.angDamp(f.root.rotation.y, Math.atan2(I.mx, I.my), 10, dt);
       } else f.root.rotation.y = UL.angDamp(f.root.rotation.y, Math.PI, 4, dt);
       f.move(m > 0.15 ? 2.2 * m : 0);
-      let near = null; for (const b of ctx.boxes) if (!b.done && Math.abs(b.x - p.x) < 0.42 && p.z < 1.5) near = b;
+      let near = null, nd = 0.62; if (p.z < 1.75) for (const b of ctx.boxes) { const d = Math.abs(b.x - p.x); if (!b.done && d < nd) { nd = d; near = b; } }
       ctx.boxes.forEach(b => { if (b.num) b.num.scale.setScalar(b === near ? 1.3 + Math.sin(ctx.t * 8) * 0.1 : 1); });
       const G = UL.In.glyph;
       ctx.overlay(near ? `<div class="lbl">📦 Kiste ${near.i + 1}: ${NAME[near.kind]} – ${G('ok')} Hand hineinstecken</div>` : '<div class="lbl">🚶 Lauf zu einer Kiste am Tisch</div>');
@@ -157,7 +157,7 @@
       UL.UI.hint({ move: 'Hand führen', ok: 'Greifen', alt: 'Raus aus der Kiste', altT: 'Raus', select: 'Halten: Abbruch' });
       const b = ctx.boxes[i];
       // Stern immer sichtbar: über Schleim und Tieren, leuchtend
-      b.star.traverse(o => { if (o.isSprite) { o.scale.setScalar(1.4); return; } if (o.material) { o.material = o.material.clone(); o.material.depthTest = false; o.material.transparent = true; } }); b.star.renderOrder = 10;
+      b.star.traverse(o => { if (o.isSprite) { o.scale.setScalar(1.7); return; } if (o.material) { o.material = o.material.clone(); o.material.depthTest = false; o.material.transparent = true; } }); b.star.renderOrder = 10;
       if (b.num) b.num.visible = false;
       ctx.player.root.visible = false;
       ctx.extraHud = `<span class="chip">📦 Kiste ${i + 1}: ${NAME[b.kind]}</span>`;
@@ -209,7 +209,7 @@
         for (const c of b.crit) if (!c.fly && (c.o.position.x - hx) ** 2 + (c.o.position.z - hz) ** 2 < 0.09 * 0.09) touch += 2;
         for (const c of b.crit) if (c.fly && Math.abs(c.o.position.y - (b.y + low)) < 0.08 && (c.o.position.x - hx) ** 2 + (c.o.position.z - hz) ** 2 < 0.08 * 0.08) touch += 3;
         if (b.slime) touch += (Math.abs(I.mx) + Math.abs(I.my)) * 0.3;
-        ctx.ekel = UL.clamp(ctx.ekel + touch * dt * 0.55 * ctx.k - dt * 0.12, 0, 1);
+        ctx.ekel = UL.clamp(ctx.ekel + Math.min(3, touch) * dt * (b.lock ? 0.03 : 0.26) * ctx.k - dt * (b.lock ? 0 : 0.14), 0, 1);
         if (touch > 0.3 && ctx.t - (ctx._yk || 0) > 2.2 && Math.random() < dt * 1.5) { ctx._yk = ctx.t; UL.Audio.sfx(Math.random() < 0.5 ? 'yuck' : 'gasp'); if (Math.random() < 0.5) UL.Trials.shout(UL.pick(['Iiih, es krabbelt!', 'Bäh, glibberig!', 'Das bewegt sich!']), 'green'); }
         if (touch > 0.9 && Math.random() < dt * 3) UL.Audio.sfx('crunch');
         if (ctx.ekel >= 1) { ctx.ekel = 0.45; ctx.stun = 2.2; ctx.grab = 0; if (b.lock) { b.lock = false; if (b._w) b._w.p *= 0.6; ctx.overlay(''); } ctx.bad('Iiiih! Hand zurückgezogen!', 'yuck'); }
@@ -217,7 +217,7 @@
         if (b.lock) {
           const s = b.star.position; ctx.hp.set(s.x - b.x, s.z); ctx.hand.position.set(s.x, b.y + 0.05, s.z); ctx.hand.userData.curl(0.9); ctx.hand.rotation.y = Math.sin(ctx.t * 9) * 0.35;
           for (const q of b.bugs) { const dx = s.x - q.x, dz = s.z - q.z, d = Math.hypot(dx, dz); if (d > 0.05) q.r = Math.atan2(dx, dz) + (Math.random() - 0.5) * 1.5; }
-          ctx.ekel = UL.clamp(ctx.ekel + dt * 0.1 * ctx.k, 0, 1); b.star.rotation.z += dt * 2;
+          ctx.ekel = UL.clamp(ctx.ekel + dt * 0.075 * ctx.k, 0, 1); b.star.rotation.z += dt * 2;
           if (ctx.work(b, dt, { kind: 'turn', need: 1.25, icon: '🔩', label: 'Stern losschrauben' })) {
             b.done = true; b.lock = false; ctx.addStar(s); b.star.visible = false; ctx.hand.visible = false;
             UL.after(0.7, () => { if (ctx.running) { if (ctx.boxes.every(x => x.done)) ctx.end('alle'); else this.leave(ctx); } }); ctx.cur = -1; return;
@@ -233,7 +233,7 @@
       ctx.meters = [{ label: '🤢 Ekel', v: ctx.ekel, danger: ctx.ekel > 0.7 }];
       // Stern leuchtet leicht, wenn die Hand nah ist
       const d = Math.hypot(b.star.position.x - (b.x + ctx.hp.x), b.star.position.z - ctx.hp.y);
-      b.star.scale.setScalar(0.16 * (1 + Math.max(0, 0.2 - d) * 1.5 + Math.sin(ctx.t * 6) * 0.03));
+      b.star.scale.setScalar(0.12 * (1 + Math.max(0, 0.2 - d) * 1.5 + Math.sin(ctx.t * 6) * 0.03));
     },
     finish(ctx) { removeEventListener('pointerdown', ctx._pd); ctx.hand.visible = false; ctx.player.root.visible = true; ctx.player.root.position.set(0, 0, 1.4); ctx.player.root.rotation.y = 0; ctx.player.play(ctx.stars >= ctx.max / 2 ? 'cheer' : 'hit'); },
     bot(dt, ctx, I) {

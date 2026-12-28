@@ -11,8 +11,8 @@
     env: () => ({ none: true }),
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
-      sc.background = R.lin(0x010101); sc.fog = new T.Fog(R.lin(0x010101), 7, 19);
-      ctx.amb = new T.AmbientLight(0x9ab0d0, 0.26); sc.add(ctx.amb);
+      sc.background = R.lin(0x010101); sc.fog = new T.Fog(R.lin(0x010101), 9, 20);
+      ctx.amb = new T.AmbientLight(0x9ab0d0, 0.6); sc.add(ctx.amb);
       const W = ctx.short ? 5 : 8, H = ctx.short ? 4 : 6;
       ctx.W = W; ctx.H = H; ctx.cells = UL.Trials.maze(W, H, rng);
       const ox = -W * CS / 2, oz = -H * CS / 2; ctx.ox = ox; ctx.oz = oz;
@@ -119,7 +119,7 @@
       ctx.overlay(ctx.t < 6 ? `<div class="lbl">🔦 ${UL.In.glyph('alt')} = Licht an/aus · rote Augen = Fledermäuse, nicht anleuchten!</div>` : '');
       // Kamera: schräg von hinten-oben (Wände verdecken so nicht)
       const port = UL.portrait();
-      ctx.cam.position.lerp(new T.Vector3(p.x - fx * 1.2, port ? 7.4 : 6.3, p.z - fz * 1.2 + (port ? 2.6 : 2.5)), 1 - Math.exp(-4 * dt)); ctx.cam.lookAt(p.x + fx * 0.8, 0, p.z + fz * 0.8);
+      ctx.cam.position.lerp(new T.Vector3(p.x, port ? 9 : 8.2, p.z + 3.4), 1 - Math.exp(-4 * dt)); ctx.cam.lookAt(ctx.cam.position.x, 0, ctx.cam.position.z - 3);
     },
     bot(dt, ctx, I) {
       const p = ctx.player.root.position, W = ctx.W, H = ctx.H;

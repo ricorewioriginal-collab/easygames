@@ -279,8 +279,8 @@
 
   const TOD = {
     day: { top: 0x4a8fd0, mid: 0xc4dfe6, bot: 0x7f9a70, fog: 0xb4c9b4, sun: 0xffe6bc, sunI: 1.55, hemi: 0.74, sky: 0xcfe2ea, ground: 0x46502c, wall: 0xffffff },
-    evening: { top: 0x2b3c78, mid: 0xff9a5a, bot: 0x5a4a3a, fog: 0xb87a56, sun: 0xffa860, sunI: 1.25, hemi: 0.6, sky: 0xffc39a, ground: 0x3a2a2a, wall: 0xb87a56 },
-    night: { top: 0x050b1e, mid: 0x112a3e, bot: 0x0a140e, fog: 0x0c1c22, sun: 0x8fb0ff, sunI: 0.55, hemi: 0.5, sky: 0x4a6aa8, ground: 0x10180e, wall: 0x22384a }
+    evening: { top: 0x2b3c78, mid: 0xff9a5a, bot: 0x5a4a3a, fog: 0xa8806a, sun: 0xffbe8a, sunI: 1.05, hemi: 0.62, sky: 0xe8c4b0, ground: 0x3a2a2a, wall: 0xb87a56 },
+    night: { top: 0x050b1e, mid: 0x112a3e, bot: 0x0a140e, fog: 0x0c1c22, sun: 0x8fb0ff, sunI: 0.75, hemi: 0.72, sky: 0x4a6aa8, ground: 0x10180e, wall: 0x22384a }
   };
   Env.TOD = TOD;
 
@@ -348,7 +348,7 @@
     }
     put('bush_large', 34, radius - 6, radius + 14, 1.2, 2.2);
     put('garden_plant_1', 40, 4, radius + 10, 0.8, 1.6);
-    put('grass_green_group', 70, 2, radius + 8, 0.4, 0.8);
+    put('grass_green_group', 260 * (R.quality() === 'low' ? 0.35 : 1), 2, radius + 26, 0.5, 1.0); put('garden_plant_1', 34, radius, radius + 26, 1.4, 2.4); put('bush_large', 40, radius + 6, radius + 28, 1.6, 2.8); put('palm2', 16, radius + 3, radius + 24, 7, 10, { shadow: true });
     put('bush', 30, 6, radius + 6, 0.7, 1.2);
     put('flower_red', 30, 4, radius + 2, 0.3, 0.5);
     put('rock_big_1', 8, radius - 4, radius + 20, 1.5, 3.5);
@@ -372,8 +372,8 @@
   Env.studio = (scene, { radius = 16, mood = 'show', seed = 3, audience = true, screenText = ['URWALDLAGER', 'LIVE AUS DEM STUDIO'] } = {}) => {
     scene.background = lin(0x07070d);
     scene.fog = new T.Fog(lin(0x07070d), 30, 90);
-    const hemi = new T.HemisphereLight(lin(0x9db8ff), lin(0x221a2a), 0.55); scene.add(hemi);
-    const key = new T.DirectionalLight(lin(0xfff2e0), 0.85); key.position.set(8, 20, 14); scene.add(key); scene.add(key.target);
+    const hemi = new T.HemisphereLight(lin(0xb4c4ff), lin(0x3a2e40), 0.85); scene.add(hemi);
+    const key = new T.DirectionalLight(lin(0xfff2e0), 1.3); key.position.set(8, 20, 14); scene.add(key); scene.add(key.target);
     if (R.quality() !== 'low') { key.castShadow = true; const sz = R.quality() === 'high' ? 2048 : 1024; key.shadow.mapSize.set(sz, sz); const c = key.shadow.camera; c.left = c.bottom = -radius - 4; c.right = c.top = radius + 4; c.far = 80; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; }
     const g = new T.Group(); scene.add(g);
     // Boden: dunkel glänzend mit Leuchtringen

@@ -101,7 +101,7 @@
       ctx.worms.sync(t);
       // Panik
       const calm = I.altD && ctx.stun <= 0;
-      ctx.panic += (near * 0.006 + wn * 0.00012 + 0.012) * ctx.k * dt;
+      ctx.panic += (near * 0.0035 + wn * 0.00008 + 0.01) * ctx.k * dt;
       if (calm) ctx.panic -= 0.3 * dt;
       ctx.panic = UL.clamp(ctx.panic, 0, 1);
       if (Math.random() < dt * (0.3 + ctx.panic)) UL.Trials.crawl(1, ['roach', 'maggot', 'spider'], 1.6);
@@ -119,10 +119,10 @@
       let aim = null, best = 0.18;
       for (const s of ctx.slots) { if (s.used) continue; const d = s.wp.clone().sub(cam.position).normalize(); const a = Math.acos(UL.clamp(d.dot(fw), -1, 1)); if (a < best) { best = a; aim = s; } }
       ctx.aim = aim;
-      if (ctx.bite) { ctx.aim = aim = ctx.bite; if (ctx.stun > 0 || calm) { ctx.bite = null; } }
+      if (ctx.bite) { ctx.aim = aim = ctx.bite; if (ctx.stun > 0 || calm) { ctx.bite = null; ctx.overlay(''); } }
       for (const s of ctx.slots) if (!s.used) s.o.scale.setScalar(s.o.userData.b * (s === aim ? 1.3 + Math.sin(t * 10) * 0.08 : 1));
       if (ctx.bite) {   // festgebissen: Kopf hin und her, bis der Stern abreißt
-        ctx.yaw += Math.sin(t * 11) * 0.012; ctx.panic += 0.03 * ctx.k * dt;
+        ctx.yaw += Math.sin(t * 11) * 0.012; ctx.panic += 0.015 * ctx.k * dt;
         if (ctx.work(aim, dt, { kind: 'wiggle', need: 1.1, icon: '😬', label: 'Stern abreißen' })) { aim.used = true; aim.o.visible = false; ctx.bite = null; ctx.addStar(aim.wp); UL.Audio.sfx('pick'); }
       } else if (aim && I.okD && ctx.stun <= 0 && !calm) {
         ctx.grab += dt;
@@ -137,7 +137,7 @@
     },
     finish(ctx) { ctx.player.root.visible = true; ctx.cam.near = 0.1; ctx.cam.updateProjectionMatrix(); },
     bot(dt, ctx, I) {
-      if (ctx.panic > 0.8) { I.altD = true; return; } if (ctx.bite) return;
+      if (ctx.bite) return; if (ctx.panic > 0.7 || ctx._br) { ctx._br = ctx.panic > 0.3; I.altD = true; return; }
       const cam = ctx.cam;
       let best = null, ba = 9;
       for (const s of ctx.slots) { if (s.used || s.trap) continue; const yaw = Math.atan2(-s.wp.x, -s.wp.z); let dy = yaw - ctx.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) < ba) { ba = Math.abs(dy); best = { s, dy }; } }

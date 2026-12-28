@@ -43,7 +43,7 @@
       ctx.hostPos.set(-RAD - 2, studio ? WY + 0.6 : 0.2, -RAD + 2.5); ctx.hostRy = 0.8;
       ctx.intro = { pos: new T.Vector3(0, 6, RAD + 4), look: new T.Vector3(0, -1, 0) };
       ctx.fogAbove = sc.fog ? { c: sc.fog.color.clone(), n: sc.fog.near, f: sc.fog.far } : null;
-      ctx.murk = R.lin(studio ? 0x1f5a6a : 0x3a4a22);
+      ctx.murk = R.lin(studio ? 0x2f7a8a : 0x5a7038);
       UL.Trials.sign(ctx, 0, -RAD - 2.2, 0);
       ctx.cam.position.set(0, 3, -RAD - 3); ctx.cam.lookAt(0, 0, 0);
     },
@@ -98,7 +98,7 @@
       // trübes Wasser, wenn die Kamera untertaucht
       const camUnder = ctx.cam.position.y < WY;
       if (sc.fog && ctx.fogAbove) {
-        if (camUnder) { sc.fog.color.copy(ctx.murk); sc.fog.near = 0.5; sc.fog.far = 9 / Math.max(0.8, ctx.k); }
+        if (camUnder) { sc.fog.color.copy(ctx.murk); sc.fog.near = 2; sc.fog.far = 16 / Math.max(0.8, ctx.k); }
         else { sc.fog.color.copy(ctx.fogAbove.c); sc.fog.near = ctx.fogAbove.n; sc.fog.far = ctx.fogAbove.f; }
       }
       ctx.meters = [{ label: '🫧 Luft', v: ctx.air, danger: ctx.air < 0.3, color: ctx.air < 0.3 ? '' : '#5ad1ff' }];

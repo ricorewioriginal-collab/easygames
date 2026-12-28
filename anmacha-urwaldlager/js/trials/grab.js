@@ -9,11 +9,11 @@
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       // Grube mit Holzkiste, Plexiglas-Deckel, Erdhaufen
-      const dirt = R.mat(studio ? 0x2a2833 : 0x4a3420), wood = R.mat(studio ? 0x8a8f99 : 0x6a4626);
+      const dirt = R.mat(studio ? 0x2a2833 : 0x3d3224), wood = R.mat(studio ? 0x8a8f99 : 0x6a4626);
       const pit = new T.Mesh(new T.BoxGeometry(LW * 2 + 0.4, 0.05, LL * 2 + 0.4), R.mat(0x1a120a)); pit.position.y = DY - 1.0; sc.add(pit);
       for (const [x, z, w, d] of [[0, -LL - 0.1, LW * 2 + 0.4, 0.2], [0, LL + 0.1, LW * 2 + 0.4, 0.2], [-LW - 0.1, 0, 0.2, LL * 2 + 0.4], [LW + 0.1, 0, 0.2, LL * 2 + 0.4]]) { const s = new T.Mesh(new T.BoxGeometry(w, 1.0, d), wood); s.position.set(x, DY - 0.5, z); sc.add(s); }
       const lid = new T.Mesh(new T.PlaneGeometry(LW * 2, LL * 2), new T.MeshLambertMaterial({ color: 0xcfefff, transparent: true, opacity: 0.1, depthWrite: false })); lid.rotation.x = -Math.PI / 2; lid.position.y = DY + 0.01; sc.add(lid);
-      for (let i = 0; i < 10; i++) { const m = new T.Mesh(new T.SphereGeometry(UL.rand(0.5, 1.1), 8, 6), dirt); m.scale.y = 0.4; const a = i / 10 * Math.PI * 2; m.position.set(Math.cos(a) * 2.4 * (1 + (i % 2) * 0.3), DY, Math.sin(a) * 3.2); sc.add(m); }
+      for (let i = 0; i < 10; i++) { const m = new T.Mesh(new T.SphereGeometry(UL.rand(0.5, 1.1), 18, 10), dirt); m.scale.y = 0.4; const a = i / 10 * Math.PI * 2; m.position.set(Math.cos(a) * 2.4 * (1 + (i % 2) * 0.3), DY, Math.sin(a) * 3.2); sc.add(m); }
       // Erdwall rundherum: die Kiste wirkt eingegraben
       for (const [x, z, w, d] of [[0, -LL - 1.0, LW * 2 + 3.6, 1.6], [0, LL + 1.0, LW * 2 + 3.6, 1.6], [-LW - 1.0, 0, 1.6, LL * 2 + 0.4], [LW + 1.0, 0, 1.6, LL * 2 + 0.4]]) { const e = new T.Mesh(new T.BoxGeometry(w, DY + 0.05, d), dirt); e.position.set(x, (DY + 0.05) / 2, z); e.receiveShadow = true; sc.add(e); }
       // Trichter/Rohre, aus denen Tiere kommen

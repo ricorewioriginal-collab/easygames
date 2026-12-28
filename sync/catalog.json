@@ -2600,7 +2600,7 @@
   {
    "id": "anmacha-urwaldlager",
    "title": "Urwaldlager",
-   "desc": "Die Promi-Show in 3D – im Dschungel oder im TV-Studio: Die Zuschauer schicken dich in dreizehn Urwaldprüfungen, du sammelst Sterne fürs Essen, hältst das Camp am Laufen, überstehst die Auszüge und kämpfst im Finale um die Krone. Für Handy, PC, TV und Controller.",
+   "desc": "Die Promi-Show in 3D – im Dschungel oder im TV-Studio: Mit dem Helikopter ins Camp, in achtzehn Urwaldprüfungen Sterne fürs Essen holen, Zoff und geheime Missionen überstehen, die Auszugsnächte überleben und im Finale den Zyklon bezwingen. Auf TikTok LIVE entscheidet der Chat. Für Handy, PC, TV und Controller.",
    "icon": "🌴",
    "img": "anmacha-urwaldlager/card.jpg",
    "bg": "linear-gradient(145deg,#0f3a2a,#2ea84d 50%,#ffcf4a)",
@@ -2620,8 +2620,8 @@
      "Wer im Camp hilft, gewinnt Sympathie; Lästern bringt Unterhaltung, kostet aber Freunde."
     ]
    },
-   "size": 20495280,
-   "files": 87,
+   "size": 20648315,
+   "files": 92,
    "offline": true,
    "cloud": {
     "game": "urwaldlager",

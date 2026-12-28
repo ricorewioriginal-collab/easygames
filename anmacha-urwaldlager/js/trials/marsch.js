@@ -108,6 +108,7 @@
     },
     finish(ctx) { ctx.team.forEach((m, i) => UL.Tags.del('m:' + i)); },
     bot(dt, ctx, I) {
+      { const p = ctx.player.root.position; ctx._sk = (ctx._lp && Math.hypot(p.x - ctx._lp.x, p.z - ctx._lp.z) < 0.4 * dt) ? 0.9 : (ctx._sk || 0) - dt; ctx._lp = p.clone(); if (ctx._sk > 0) { ctx._sd = ctx._sd || (Math.random() < 0.5 ? -1 : 1); const a = Math.atan2(-p.x, -p.z) + ctx._sd * 1.4; I.mx = Math.sin(a); I.my = Math.cos(a); return; } ctx._sd = 0; }
       const p = ctx.player.root.position; let best = null, bd = 1e9;
       for (const s of ctx.starObjs) { if (!s.visible) continue; const d = Math.hypot(s.position.x - p.x, s.position.z - p.z); if (d < bd) { bd = d; best = s; } }
       if (!best) return;

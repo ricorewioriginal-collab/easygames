@@ -243,10 +243,10 @@
     const p = UI.open(`<div class="box"><h2>ℹ️ Mitwirkende & Lizenzen</h2>
       <p><b>Urwaldlager</b> – ein AnMaCha-Spiel für easygames. Show, Moderatoren, Camper, Sprüche und Prüfungen sind frei erfunden und angelehnt an das bekannte Format „Promis im Dschungelcamp“. Keine echten Personen, Logos oder Musik der TV-Sendung.</p>
       <h3>3D-Modelle (frei, CC0)</h3>
-      <p>Figuren: <b>KayKit Adventurers</b> von Kay Lousberg (kaylousberg.com), umgefärbt zu Campern, Moderatoren und Lager-Arzt.<br>
+      <p>Menschen: <b>Microsoft Rocketbox Avatar Library</b> (MIT-Lizenz). Rückfall-Figuren: <b>KayKit Adventurers</b> von Kay Lousberg.<br>
       Möbel und Requisiten: <b>KayKit Furniture Bits</b> und <b>Dungeon Pack</b> (Kay Lousberg).<br>
       Pflanzen, Felsen, Feuerstelle, Essen: <b>Kenney Nature Kit / Food Kit</b> (kenney.nl).<br>
-      Tiere: <b>Quaternius</b> (quaternius.com). Palmen, Kokospalmen, Seerosen: <b>Wizp</b> Lowpoly Stylized Fantasy Environment.</p>
+      Tiere: <b>Quaternius</b> (quaternius.com). Seerosen: <b>Wizp</b> Lowpoly Stylized Fantasy Environment. Palmen, Bäume, Büsche und Gras sind eigens für das Spiel gezeichnet.</p>
       <h3>Poly Haven (frei, CC0)</h3>
       <p>Himmel, Boden-, Holz- und Rindentexturen sowie Farne, Tropenpflanzen, Felsen, Eimer und Kiste von <b>Poly Haven</b> (polyhaven.com) – u. a. Greg Zaal, Jarod Guest, Rob Tuytel, Rico Cilliers, Dario Barresi, Dimitrios Savva, Jenelle van Heerden, James Ray Cock, Jurita Burger. Details: textures/LIZENZ.md.</p>
       <h3>Technik</h3><p>three.js (MIT). Musik und Geräusche werden im Browser erzeugt. Details: models/LIZENZ.md.</p>
