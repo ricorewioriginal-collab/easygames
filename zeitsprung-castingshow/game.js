@@ -274,7 +274,7 @@ function win(points=1) { currentPlayer().score+=points;tone(660,.22);setTimeout(
 function answerTimeline(position,timeline=sortedTimeline()) {
   if(state.solved||state.current?.type!=='timeline')return;
   const event=state.current.event,previous=timeline[position-1],following=timeline[position];
-  const correct=(!previous||previous.year<=event.year)&&(!following||event.year<=following.year);
+  const correct=(!previous||previous.year<=event.year)&&(!following||event.year<=following.year);ui.timeline.dataset.ok=[...timeline,0].map((_,i)=>i).filter(i=>(!i||timeline[i-1].year<=event.year)&&(i===timeline.length||event.year<=timeline[i].year)).join();
   if(correct){currentPlayer().timeline.push(event);win();}else tone(230,.4,'triangle');
   completeRound(correct,`${correct?'Treffer!':'Nicht ganz.'} ${event.title}: ${formatYear(event.year)}.`,`${event.info}. Der Moment gehört ins Jahr ${formatYear(event.year)}.`);
 }
