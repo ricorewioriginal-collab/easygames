@@ -2,7 +2,9 @@
  *  Motor mit Gängen, Handbremse (Leertaste oder Sprungknopf halten), Tacho, Scheinwerferkegel. Die Kamera zieht mit dem Tempo auf. */
 (function (root) {
   'use strict';
-  const RW = root.RW = root.RW || {}, cl = (v, a, b) => Math.max(a, Math.min(b, v)), ang = d => Math.atan2(Math.sin(d), Math.cos(d)); let C, T, E, G, S; const st = { hb: false, vx: 0, vz: 0, v: 0, car: null, drift: 0, sm: 0, gas: 0, dk: 0 };
+  const RW = root.RW = root.RW || {}, cl = (v, a, b) => Math.max(a, Math.min(b, v)), ang = d => Math.atan2(Math.sin(d), Math.cos(d)); let C, T, E, G, S; const zustand = () => ({ hb: false, vx: 0, vz: 0, v: 0, car: null, drift: 0, sm: 0, gas: 0, dk: 0 }); let st = zustand();
+  /** zweiter Fahrer am selben Gerät: eigener Fahrzustand und eigene Blickrichtung */
+  function mit(z, yaw, f) { const a = st, y = G.cam.yaw; st = z; G.cam.yaw = yaw; try { f(); } finally { st = a; G.cam.yaw = y; } }
   function rein(car) { st.car = car; st.vx = Math.sin(car.ry) * car.v; st.vz = Math.cos(car.ry) * car.v; st.v = car.v; st.drift = 0; car.m.rotation.order = 'YXZ'; car._rad = []; car.m.traverse(o => { if (/^wheel_/i.test(o.name || '')) { o.rotation.order = 'YXZ'; car._rad.push({ o, vorn: /_f/i.test(o.name) }); } }); }
   /** ein Schritt; bewegt car.pos und car.ry, hält car.v (Tempo nach vorn) aktuell */
   function fahre(car, dt, mx, mz, mag, boost) {
@@ -44,5 +46,5 @@
     C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; const s = document.createElement('style'); s.textContent = '#tacho{position:fixed;right:calc(26px + env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));z-index:5;color:#fff;text-align:right;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.7)}#tacho b{display:block;font:900 52px/.9 var(--hd,sans-serif);letter-spacing:-.03em}#tacho small{font:700 13px var(--hd,sans-serif);opacity:.8}#tacho.drift b{color:#ffd45a}.touch #tacho{right:auto;bottom:auto;left:calc(170px + env(safe-area-inset-left));top:calc(62px + env(safe-area-inset-top));text-align:left}.touch #tacho b{font-size:34px}.kino #tacho,.panel-open #tacho,.talk-on #tacho{visibility:hidden}'; document.head.appendChild(s);
     const b = document.getElementById('btnJump'); if (b) { b.addEventListener('pointerdown', () => { if (G.drive && !G.drive.fly) st.hb = true; }); for (const k of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(k, () => { st.hb = false; }); } addEventListener('keydown', e => { if (e.code === 'Space' && G.drive && !G.drive.fly) st.hb = true; }); addEventListener('keyup', e => { if (e.code === 'Space') st.hb = false; });
   }
-  RW.Fahr = { init, fahre, haltung, tick, st };
+  RW.Fahr = { init, fahre, haltung, tick, mit, zustand, get st() { return st; } };
 })(typeof window !== 'undefined' ? window : globalThis);
