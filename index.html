@@ -428,6 +428,7 @@
       <button class="chip2" data-f="multi" aria-pressed="false">👥 Mehrspieler</button>
     </div>
   <p class="devhint" id="devHint"></p>
+  <div class="hidden" id="ttView" style="scroll-margin-top:150px"></div>
   <div class="grid" id="grid"></div>
   <p class="empty hidden" id="empty">Kein Spiel gefunden.</p>
 
@@ -471,6 +472,7 @@
     <strong style="display:block;margin-bottom:6px">🎁 TikTok LIVE: Deine Zuschauer steuern das Spiel</strong>
     <span style="display:block;color:#b8c7d8;margin-bottom:12px">Kommentare („links“, „spring“), Geschenke (🌹 Rose = A, 🌌 Galaxy = Neustart) und Likes steuern jedes Spiel – frei einstellbar, mit Geschenke-Legende im Bild. Am einfachsten mit easygames für Windows („🎁 TikTok LIVE“), sonst mit der TikTok-Start.bat und dem Stream-Overlay.</span>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <a class="pill" href="#tiktok-live" style="display:inline-flex;border:1px solid rgba(236,72,153,.9);padding:10px 17px;border-radius:999px;color:white;text-decoration:none;background:rgba(236,72,153,.35)">🎁 Spiele &amp; Bilder ansehen</a>
     <a class="pill" href="einbinden.html#tiktok" style="display:inline-flex;border:1px solid rgba(236,72,153,.7);padding:10px 17px;border-radius:999px;color:white;text-decoration:none;background:rgba(236,72,153,.2)">📖 So geht’s</a>
     <a class="pill" href="tools/TikTok-Start.bat" download style="display:inline-flex;border:1px solid rgba(236,72,153,.45);padding:10px 17px;border-radius:999px;color:white;text-decoration:none;background:rgba(236,72,153,.08)">⬇ TikTok-Start.bat</a>
     </div>
@@ -579,6 +581,7 @@
 <script src="cloud/anmacha-cloud.js" data-game="home" data-prefix="eg-fav,eg-recent" data-ui="off" data-board="off" defer></script>
 <script src="cloud/anmacha-account.js" defer></script>
 <script src="categories.js"></script>
+<script src="tiktok-live.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 // Kartenbild: kleines WebP-Vorschaubild (tools/make-thumbs.py), sonst das Original
@@ -645,27 +648,34 @@ GAMES.forEach((g, i) => {
   $('grid').appendChild(c);
 });
 const tiles = [...$('grid').children];
+const TTL = window.EASYGAMES_TIKTOK, TTF = '__tt';   // Ansicht „TikTok LIVE“ (tiktok-live.js)
 let heroSync = () => {}, favF = false, catF = '', modeF = '', heroOn = false, recentOn = false, heroGame = '', OFF = {};   // OFF: vom Betreiber ausgeblendete Spiele { id: true } (Spiele-Verwaltung, config/games)
 function filt() {
   const q = $('q').value.trim().toLowerCase(); let n = 0;
-  tiles.forEach(t => { const m = !OFF[t.dataset.id] && (!q || t.dataset.s.includes(q)) && (!modeF || (' ' + t.dataset.m + ' ').includes(' ' + modeF + ' ')) && (!catF || t.dataset.c === catF) && (!favF || favs().includes(t.dataset.id)); t.hidden = !m; if (m) n++; });
+  if (q && catF === TTF) catF = '';   // Suche läuft immer über alle Spiele
+  const tt = catF === TTF; $('ttView').classList.toggle('hidden', !tt); ['grid', 'chips', 'devHint'].forEach(x => $(x).classList.toggle('hidden', tt)); document.querySelector('.sectitle').classList.toggle('hidden', tt);
+  if (tt && !$('ttView').firstChild) TTL.mount($('ttView'), { base, games: GAMES, play: id => openGame(GAMES.findIndex(g => g.id === id)) });
+  tiles.forEach(t => { const m = !OFF[t.dataset.id] && (!q || t.dataset.s.includes(q)) && (!modeF || (' ' + t.dataset.m + ' ').includes(' ' + modeF + ' ')) && (!catF || tt || t.dataset.c === catF) && (!favF || favs().includes(t.dataset.id)); t.hidden = !m; if (m) n++; });
   document.querySelectorAll('[data-gid]').forEach(x => { x.hidden = !!OFF[x.dataset.gid]; });
   heroSync();
   $('count').textContent = n + (n === 1 ? ' Spiel' : ' Spiele');
   $('empty').classList.toggle('hidden', n > 0);
   const filtering = !!(q || modeF || catF || favF);
   $('feat').classList.toggle('hidden', filtering); $('rows').classList.toggle('hidden', filtering); $('hero').classList.toggle('hidden', !heroOn || ![...$('hero').querySelectorAll('.hslide')].some(x => !x.hidden)); $('recent').classList.toggle('hidden', filtering || !recentOn);
-  $('gridTitle').textContent = q ? 'Ergebnisse' : favF ? '♥ Meine Favoriten' : catF ? CATI[catF].icon + ' ' + CATI[catF].label : modeF ? 'Passende Spiele' : 'Alle Spiele';
+  $('gridTitle').textContent = q ? 'Ergebnisse' : favF ? '♥ Meine Favoriten' : tt ? 'TikTok LIVE' : catF ? CATI[catF].icon + ' ' + CATI[catF].label : modeF ? 'Passende Spiele' : 'Alle Spiele';
   document.querySelectorAll('#cats .cat').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.c || '') === catF)));
   const fb = $('favBtn'); if (fb) { fb.setAttribute('aria-pressed', String(favF)); syncFav(); }
 }
 $('q').addEventListener('input', filt);
+function openTt() { $('q').value = ''; favF = false; catF = TTF; filt(); $('ttView').scrollIntoView({ block: 'start' }); }
+addEventListener('hashchange', () => { if (TTL && location.hash === '#tiktok-live') openTt(); });
 $('favBtn').addEventListener('click', () => { favF = !favF; if (favF) catF = ''; filt(); if (favF) $('gridTitle').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 (function cats() {
   const nav = $('cats'), h = (t, cls, txt) => { const e = document.createElement(t); e.className = cls; e.textContent = txt; return e; }, mk = (c, label, n) => { const b = h('button', 'cat', ''); b.type = 'button'; b.dataset.c = c ? c.id : ''; b.append(h('span', 'ci', c ? c.icon : '🎮'), h('span', 'cl', label), h('small', '', String(n))); return b; };
   nav.appendChild(mk(null, 'Alle', GAMES.length));
+  if (TTL) nav.appendChild(mk({ id: TTF, icon: '🎁' }, 'TikTok LIVE', TTL.full.length));
   CATS.list.forEach(c => { const n = GAMES.filter(g => CATS.of[g.id] === c.id).length; if (n) nav.appendChild(mk(c, c.short, n)); });
-  nav.addEventListener('click', e => { const b = e.target.closest('.cat'); if (!b) return; catF = b.dataset.c; favF = false; filt(); if (catF) $('gridTitle').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  nav.addEventListener('click', e => { const b = e.target.closest('.cat'); if (!b) return; catF = b.dataset.c; favF = false; if (catF === TTF) $('q').value = ''; filt(); if (catF) $(catF === TTF ? 'ttView' : 'gridTitle').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('menuBtn').addEventListener('click', () => { const o = $('menu').classList.toggle('open'); $('menuBtn').setAttribute('aria-expanded', String(o)); });
 })();
 $('chips').querySelectorAll('.chip2[data-f]').forEach(b => { if (b.dataset.f && !tiles.some(t => (' ' + t.dataset.m + ' ').includes(' ' + b.dataset.f + ' '))) b.hidden = true; });   // Arten ohne Spiel ausblenden
@@ -1176,6 +1186,7 @@ if (isTv) { const f = heroOn ? $('hero').querySelector('.primary') : tiles[0] &&
 // Direktlink zur Spieleliste: ...#anmacha-flipper öffnet das Spiel gleich
 const start = GAMES.findIndex(g => '#' + g.id === location.hash);
 if (start >= 0) openGame(start, true);
+else if (TTL && location.hash === '#tiktok-live') openTt();
 // Telegram-Mini-App mit Startlink t.me/<bot>?startapp=<spiel-id>: Spiel öffnen, sobald Telegram bereit ist (liest vorher noch die Adresse)
 else if (window.EG_TG && window.EG_TG.start) window.EG_TG.ready.then(() => { const i = GAMES.findIndex(g => g.id.toLowerCase() === window.EG_TG.start.toLowerCase()); if (i >= 0 && cur < 0) openGame(i); });
 </script>
