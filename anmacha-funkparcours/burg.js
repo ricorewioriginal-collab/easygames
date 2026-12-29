@@ -52,7 +52,9 @@ export class Burg {
   reset(p) { p.splash = 0; if (p.lost) { p.out = true; return; } p.x = p.cpx; p.y = p.cpy + 0.02; p.z = p.cpz; p.vx = p.vy = p.vz = 0; p.g = true; p.yaw = Math.PI; p.wait = 0.4; p.inv = 1.5; this.emit('back', p); }
   knock(p, vx, vy, vz, s) { if (p.inv > 0 || p.fin || p.splash > 0) return; p.vx = vx; p.vy = vy; p.vz = vz; p.g = false; p.stun = s; p.dive = 0; p.push = true; p.hits++; p.inv = s + 0.5; this.emit('hit', p); }
   /** Uhr und bewegte Teile weiterstellen, danach alle lokalen Figuren (inputs: Map p → Eingabe) */
-  tick(inputs, frozen) { this.ev.length = 0; if (!frozen) this.t += DT; if (this.move) this.move(this.t); for (const p of this.ps) { if (p.remote) continue; if (p.inv > 0) p.inv -= DT; this.step(p, frozen ? {} : inputs.get(p) || (p.bot ? this.think(p) : {})); } }
+  tick(inputs, frozen) { this.ev.length = 0; if (!frozen) this.t += DT; if (this.move) this.move(this.t); for (const p of this.ps) { if (p.remote) continue; if (p.inv > 0) p.inv -= DT; this.step(p, frozen ? {} : inputs.get(p) || (p.bot ? this.think(p) : {})); } if (!frozen) this.crowdOut(); }
+  /** Kandidaten schieben sich sanft auseinander */
+  crowdOut() { const P = this.ps; for (let i = 0; i < P.length; i++) { const a = P[i]; if (a.remote || a.splash > 0 || a.out) continue; for (let k = 0; k < P.length; k++) { const b = P[k]; if (k === i || b.splash > 0 || b.out || Math.abs(a.y - b.y) > 1) continue; const dx = a.x - b.x, dz = a.z - b.z, d = hyp(dx, dz); if (d < 0.6 && d > 1e-3) { const f = (0.6 - d) * (this.id === 'steine' || this.id === 'staemme' || this.id === 'bruecke' ? 0.015 : 0.07); a.x += dx / d * f; a.z += dz / d * f; } } } }
   // ---------------------------------------------------------------- Computer-Kandidaten
   think(p) { const b = p.bot; if (p.fin || p.splash > 0) return {}; if (this.t < b.wait) return {}; const o = this['ai_' + this.id](p, b) || {}; if (b.sl) { o.mx *= b.sl; o.mz *= b.sl; } return o; }
   to(p, x, z) { const dx = x - p.x, dz = z - p.z, l = hyp(dx, dz) || 1; return { mx: dx / l, mz: dz / l, l }; }

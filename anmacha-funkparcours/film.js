@@ -13,12 +13,12 @@ export function makeFilm(arena, root, { fast = () => 1 } = {}) {
   el.addEventListener('pointerdown', e => { e.preventDefault(); skip(); }); addEventListener('keydown', e => { if (cur && !e.repeat && /^(Space|Enter|NumpadEnter|Escape|KeyE)$/.test(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); skip(); } }, true);
   const pads = () => { for (const g of navigator.getGamepads ? navigator.getGamepads() : []) if (g && g.buttons[0] && g.buttons[0].pressed) return true; return false; };
   /** shots nacheinander zeigen → Promise(true = übersprungen) */
-  function play(shots, { bars = true, cls = '' } = {}) {
+  function play(shots, { bars = true, cls = '', on: A = arena } = {}) {
     if (window.__fpNoFilm) return Promise.resolve(false); stop(); return new Promise(res => {
       let i = -1, t = 0, ph = pads(); const me = cur = { t: 0, skip: false }; el.hidden = false; el.className = (bars ? 'bars ' : '') + cls; ft.innerHTML = fs.innerHTML = '';
-      const end = sk => { if (cur !== me) return; const s = shots[i]; if (s && s.off) s.off(); cur = null; arena.film = null; arena.timeScale = 1; arena.post.fade = 0; el.hidden = true; res(sk); };
+      const end = sk => { if (cur !== me) return; const s = shots[i]; if (s && s.off) s.off(); cur = null; A.film = null; A.timeScale = 1; arena.post.fade = 0; el.hidden = true; res(sk); };
       me.end = end; const next = () => { if (i >= 0 && shots[i].off) shots[i].off(); i++; t = 0; if (i >= shots.length) return end(false); if (shots[i].on) shots[i].on(); };
-      arena.film = dt => { dt *= fast(); if (cur !== me) return null; if (i < 0) next(); const p = pads(); if (p && !ph) skip(); ph = p; me.t += dt; t += dt; let s = shots[i]; if (me.skip || !s) { end(true); return null; } if (t >= s.d) { next(); s = shots[i]; if (!s || cur !== me) return null; } const k = Math.min(1, t / s.d); if (s.tick) s.tick(k, dt, t); arena.timeScale = s.slow || 1; arena.post.fade = s.fin && t < 0.25 ? 1 - t / 0.25 : s.fout && t > s.d - 0.25 ? 1 - (s.d - t) / 0.25 : 0; return s.cam(k, t); };
+      A.film = dt => { dt *= fast(); if (cur !== me) return null; if (i < 0) next(); const p = pads(); if (p && !ph) skip(); ph = p; me.t += dt; t += dt; let s = shots[i]; if (me.skip || !s) { end(true); return null; } if (t >= s.d) { next(); s = shots[i]; if (!s || cur !== me) return null; } const k = Math.min(1, t / s.d); if (s.tick) s.tick(k, dt, t); A.timeScale = s.slow || 1; arena.post.fade = s.fin && t < 0.25 ? 1 - t / 0.25 : s.fout && t > s.d - 0.25 ? 1 - (s.d - t) / 0.25 : 0; return s.cam(k, t); };
     });
   }
   function stop() { if (cur) cur.end(true); }
@@ -38,7 +38,7 @@ export function makeFilm(arena, root, { fast = () => 1 } = {}) {
     g.position.set(-45, 0.4, 0); arena.s.add(g); return (pod = { g, a: [] });
   }
   return {
-    play, stop, get on() { return !!cur; },
+    play, stop, title, move, get on() { return !!cur; },
     /** Eröffnung der Show: Kranfahrt über Publikum, Flug über das Wasser, Blick auf Steilwand und Buzzer */
     opening(course, sfx) { const L = course.length, H = course.o[course.o.length - 1].y || 5; return play([
       { d: 3.0, fin: 1, on() { title('Live aus dem Titanstudio', 'TITANPARCOURS', course.name); arena.cheer(1); arena.fire(4, true); sfx.jubel(0.8); arena.led.text([['HERZLICH WILLKOMMEN', '#ffffff', 0.34]]); }, cam: move([10, 9.5, 14], [22, 6.2, 10], [18, 5, -14], [24, 3, -4], 46, 40) },

@@ -1,12 +1,14 @@
 /* Titanparcours – Spielablauf: Einzelläufe nacheinander (Show mit 3 Parcours oder Training), Zeiten werden verglichen. */
 import { Sim, COURSES, DT, PH, fmtTime, rank, pointsFor, standings, makeCourse } from './engine.js';
-import { SFX, Audio_ } from './audio.js';
+import { SFX, Audio_, Music } from './audio.js';
 import { initPair, JOIN, loadScript } from './pair.js';
-import { CHARS, validChar, charName, charGame, charGroups, charInfo, STATS } from './chars.js';
+import { CHARS, charLook, validChar, charName, charGame, charGroups, charInfo, STATS } from './chars.js';
 import { createUI, ICON } from './menu.js';
 import { stick, hold } from './stick.js';
 import { makeCommentator } from './commentary.js';
-import { makeHost } from './host.js';
+import { makeNet, RAUM } from './netz.js';
+import { makeInputs } from './eingabe.js';
+import { SPIELE } from './burg.js';
 import { makeTips } from './tips.js';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 const THREE_URL = '../vendor/three-r128.min.js';   // lokal: lädt schnell und läuft auch offline
@@ -27,20 +29,20 @@ if (JOIN) {
   // Figuren: Lader + gemeinsame easygames-Figuren + Figuren-Liste aller Spiele (fehlt etwas, läuft das Spiel trotzdem)
   await Promise.all(['../vendor/three-r128-gltfloader.js', '../easyclash/js/roster.js'].map(u => loadScript(u).catch(e => console.warn(e))));
   ui.boot.progress(38, 'Baue das Studio …'); await Promise.race([fontsP, new Promise(r => setTimeout(r, 4000))]); await frame();
-  const { Arena } = await import('./scene.js'), { makePickView, makeThumbs } = await import('./pickview.js');
+  const { Arena } = await import('./scene.js'), { makePickView, makeThumbs } = await import('./pickview.js'), { createModes } = await import('./modi.js'), { makeFilm } = await import('./film.js');
   let booting = true; const texDone = new Promise(res => { const M = window.THREE.DefaultLoadingManager; M.onProgress = (u, n, total) => { if (booting) ui.boot.progress(60 + 38 * n / total, `Lade Läufer und Logos (${n}/${total}) …`); }; M.onLoad = () => res(); setTimeout(res, 8000); });
   const arena = new Arena($('cv'), Array.from({ length: 16 }, (_, i) => `logos/${String(i + 1).padStart(2, '0')}.png`));
   addEventListener('resize', () => arena.resize());
   ui.boot.progress(60, 'Lade Senderlogos …');
   { const im = new Image(); im.onload = () => { $('brandImg').src = im.src; $('brandImg').hidden = false; $('brandText').hidden = true; document.querySelector('.cm-tag').hidden = true; }; im.onerror = () => {}; im.src = 'logo.png'; }
 
-  const S = { mode: 'show', n: 2, names: store.get('fpNames', []).slice(0, 4), chars: store.get('fpChars', [0, 1, 3, 2]).slice(0, 4), tc: 0 };
+  const S = { mode: 'show', n: 2, names: store.get('fpNames', []).slice(0, 4), chars: store.get('fpChars', [0, 1, 3, 2]).slice(0, 4), tc: 0, bots: store.get('fpBots', 3), skill: store.get('fpSkill', 1), burg: 'tour' };
   for (let i = 0; i < 4; i++) { if (!S.names[i]) S.names[i] = 'Läufer ' + (i + 1); if (!validChar(S.chars[i])) S.chars[i] = i; }
-  let G = null, token = 0, pending = null, curCourse = null, snd = store.get('fpSnd', true), keys = 0, touchM = 0, stickM = 0, paused = false; const phoneM = [0, 0, 0, 0];
+  let G = null, token = 0, pending = null, curCourse = null, snd = store.get('fpSnd', true), keys = 0, touchM = 0, stickM = 0, paused = false; const phoneM = [0, 0, 0, 0], phoneV = [0, 0, 0, 0]; let stkX = 0, stkY = 0;
   Audio_.setOn(snd);
   const FAST = () => window.__fpFast || 1, sleep = ms => new Promise(r => setTimeout(r, ms / FAST()));
   const bests = () => store.get('fpBest3', {});
-  const show = id => { for (const s of ['menu', 'setup', 'game']) $(s).hidden = s !== id; if (id === 'menu') ui.menu.refresh(); };
+  const show = id => { for (const s of ['menu', 'setup', 'game']) $(s).hidden = s !== id; if (id !== 'game') { Music.play('mus-menu'); Music.crowd(0); } if (id === 'menu') ui.menu.refresh(); };
   const setSnd = () => { const b = $('bSound'); b.querySelector('.ic').innerHTML = snd ? ICON.sound : ICON.mute; b.querySelector('.lb').textContent = snd ? 'Ton: an' : 'Ton: aus'; $('bSnd').textContent = snd ? '🔊' : '🔇'; $('aSnd').querySelector('.ai').textContent = snd ? '🔊' : '🔇'; $('bPSnd').textContent = snd ? '🔊 Ton: an' : '🔇 Ton: aus'; };
   const toggleSnd = () => { snd = !snd; Audio_.setOn(snd); store.set('fpSnd', snd); setSnd(); SFX.click(); };
   setSnd();
@@ -51,8 +53,8 @@ if (JOIN) {
   $('cardBox').addEventListener('click', e => { const b = e.target.closest('button[id]'); if (b) { SFX.click(); fire(b.id); } });
   const commentator=makeCommentator();
   // Moderatoren-Szene nach geschaffter Steilwand: RicoReWi und Yukoo am Pult
-  const host = makeHost($('game'));
-  const hostScene = (r, ci) => window.__fpNoHost ? Promise.resolve() : host.play({ final: ci === COURSES.length - 1, fast: FAST(), say: (k, o) => { const d = commentator.say(k, o); return [d, commentator.idx(k)]; } });
+  const film = makeFilm(arena, $('game'), { fast: FAST });
+  const hostScene = (r, ci) => window.__fpNoHost ? Promise.resolve() : film.host({ final: ci === COURSES.length - 1, say: (k, o) => { const d = commentator.say(k, o); return [d, commentator.idx(k)]; } });
   // Live-Regie: verfolgt den Läufer und moderiert genau dort, wo er gerade ist (Hindernis, Griff, Treffer, Zeit, Bestzeit).
   let D=null;
   const nameKey=(n,pre)=>{const m=/^Läufer ([1-4])$/.exec(String(n||'').trim());return m?pre+m[1]:pre+'x';};
@@ -84,7 +86,7 @@ if (JOIN) {
     if(D.still>3.5){D.still=-6;commentator.say('idle',{ifIdle:true,cooldown:12});}
     for(const [T,k] of [[MAXT-60,'t60'],[MAXT-30,'t30'],[MAXT-10,'t10']])if(t>=T&&!D[k]){D[k]=true;commentator.say(k,{priority:k==='t10'});}
   }
-  function abort() { pause(false); commentator.stop();D=null;token++; const p = pending; pending = null; $('card').hidden = true; $('big').hidden = true; G = null; padOn(false); arena.setGhost(null); if (p) p.res('abort'); push(); }
+  function abort() { pause(false); modes.clean(); arena.idle = null; commentator.stop();D=null;token++; const p = pending; pending = null; $('card').hidden = true; $('big').hidden = true; G = null; padOn(false); arena.setGhost(null); if (p) p.res('abort'); push(); }
   const rows = (runs, pl, upto) => { const ord = rank(runs.map(r => r || { finished: false, dist: -1 })); return ord.filter(i => runs[i]).map((i, k) => { const r = runs[i]; return `<div class="tr ${r.finished ? '' : 'dnf'}" style="--pc:${CSS[i]}"><em>${k + 1}.</em><b>${esc(pl[i].name)}</b><span>${r.finished ? fmtTime(r.time) : r.why}</span>${upto != null ? `<em>+${r.pts || 0}</em>` : ''}</div>`; }).join(''); };
 
   // ------------------------------------------------------------ Eingabe
@@ -94,7 +96,7 @@ if (JOIN) {
   addEventListener('keyup', e => { const b = keyBit(e.code) | KEYMAP[e.code]; if (b) keys &= ~b; });
   addEventListener('blur', () => { keys = 0; touchM = 0; });
   // Touch: Stick links (Bits 1/2, nach unten 8), rechts Springen (Bit 4) und Ducken (Bit 8), dazu Pause und Ton
-  const stk = stick($('stick'), m => { stickM = m; }), jumpUp = hold(document.querySelector('#pad [data-k="j"]'), () => { touchM |= 4; }, () => { touchM &= ~4; }), duckUp = hold(document.querySelector('#pad [data-k="d"]'), () => { touchM |= 8; }, () => { touchM &= ~8; }), grabBtn = document.querySelector('#pad [data-k="g"]'), grabUp = hold(grabBtn, () => { touchM |= 16; }, () => { touchM &= ~16; });
+  const stk = stick($('stick'), m => { stickM = m; }, (vx, vy) => { stkX = vx; stkY = vy; }), jumpUp = hold(document.querySelector('#pad [data-k="j"]'), () => { touchM |= 4; }, () => { touchM &= ~4; }), duckUp = hold(document.querySelector('#pad [data-k="d"]'), () => { touchM |= 8; }, () => { touchM &= ~8; }), grabBtn = document.querySelector('#pad [data-k="g"]'), grabUp = hold(grabBtn, () => { touchM |= 16; }, () => { touchM &= ~16; });
   const tips = makeTips($('tip'));
   // ------------------------------------------------------------ Kamera selbst steuern: Maus/Finger ziehen = drehen, Mausrad/zwei Finger = zoomen, Doppelklick/-tipp = zurück; Gamepad rechter Stick, R3 = zurück
   { const cv = $('cv'), pts = new Map(); let pinch = 0, lastTap = 0;
@@ -115,7 +117,7 @@ if (JOIN) {
   function pause(on) {
     if (on && (!G || paused || G.over)) return; if (!on && !paused) return;
     paused = on; $('pause').hidden = !on; keys = touchM = stickM = 0;
-    if (on) { commentator.stop(); $('pzInfo').textContent = G.course.name + (G.mode === 'train' ? ' · Training' : ' · ' + G.players[G.cur].name); $('bRestart').hidden = G.mode !== 'train'; voiceUI(); SFX.click(); $('bResume').focus({ preventScroll: true }); }
+    if (on) { commentator.stop(); $('pzInfo').textContent = G.course.name + (G.mode === 'train' ? ' · Training' : G.par ? '' : ' · ' + G.players[G.cur].name); $('bRestart').hidden = G.mode !== 'train'; voiceUI(); SFX.click(); $('bResume').focus({ preventScroll: true }); }
   }
   document.querySelectorAll('.pz-it').forEach(b => b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') b.focus({ preventScroll: true }); }));
   $('bResume').onclick = () => { SFX.click(); pause(false); };
@@ -137,17 +139,40 @@ if (JOIN) {
     names: () => S.names.slice(0, G ? G.players.length : S.n),
     freeSlot: () => { const n = G ? G.players.length : S.mode === 'train' ? 1 : S.n; for (let i = 0; i < n; i++) if (!pair.has(i)) return i; return -1; },
     onJoin: (slot, name) => { S.names[slot] = name; if (G && G.players[slot]) G.players[slot].name = name; store.set('fpNames', S.names); fillNames(); if (G) updateTop(); },
-    onMessage: (slot, m) => { if (m.t === 'in') phoneM[slot] = (m.v | 0) & 31; else if (m.t === 'ready' && G && G.cur === slot) fire('bReady'); },
-    onChange: () => { for (let i = 0; i < 4; i++) if (!pair.has(i)) phoneM[i] = 0; push(); },
+    onMessage: (slot, m) => { if (m.t === 'in') { phoneV[slot] = m.v | 0; phoneM[slot] = (m.v | 0) & 31; } else if (m.t === 'ready' && G && G.cur === slot) fire('bReady'); },
+    onChange: () => { for (let i = 0; i < 4; i++) if (!pair.has(i)) phoneM[i] = phoneV[i] = 0; inputs.assign(); push(); },
     snapshot: () => snapshot()
   });
   const push = () => pair.push();
   function snapshot() {
     if (!G) return { view: 'menu' };
+    if (G.par && !G.over) return { view: 'game', par: 1, frei: G.frei ? 1 : 0, cur: G.cur, phase: G.phase === 'ready' ? 'done' : G.phase, cname: G.course.name, players: G.players.map((p, i) => ({ n: p.name, p: p.pts, c: i })), say: G.say || 'Gleich geht es los …' };
     if (G.over) return { view: 'end', players: G.players.map((p, i) => ({ n: p.name, p: p.pts, c: i })), order: standings(G.players), say: G.say };
     return { view: 'game', cur: G.cur, phase: G.phase, cname: G.course.name, players: G.players.map((p, i) => ({ n: p.name, p: p.pts, c: i })), say: G.say || '' };
   }
 
+  // ------------------------------------------------------------ gleichzeitige Spielarten (Rennen, Burg) und Online-Raum
+  const inputs = makeInputs({ phone: i => phoneV[i], hasPhone: i => pair.has(i), touch, touchState: () => ({ m: touchM | stickM, x: stkX, y: stkY }) });
+  let lob = null; const net = makeNet({ liste: () => lobby(true), msg: m => { if (m.t === 'start') startNet(m); else if (m.t === 'raus' || m.t !== 'raum') modes.message(m); }, weg: t => { const run = !!G; abort(); show('menu'); $('netz').hidden = true; if (run || t) toast(t); }, laeuft: () => !!G });
+  const modes = createModes({ arena, ui, SFX, Music, film, big: (...a) => big(...a), redFlash: () => redFlash(), ask, fire, inp: inputs, net, S, store, touch, FAST, sleep, commentator, show, padOn: v => padOn(v), push: () => push(), pair, abort, start: (m, o) => start(m, o), lobby: () => { show('menu'); lobby(); }, loadScene, lookOf: (ci, css) => charLook(ci, css).ath || null,
+    A: tok => async p => { const v = await p; if (tok !== token) throw ABORT; return v; }, setG: g => (G = g) });
+  const toast = t => { if (!t) return; const d = document.createElement('div'); d.className = 'toast glass'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 4200); };
+  const meInfo = () => ({ n: S.names[0], c: S.chars[0] });
+  function lobby(upd) {   // Online-Raum: anlegen, beitreten, Leute sehen, Spiel wählen
+    const el = $('netz'), box = $('netzBox'); if (upd && el.hidden) return; el.hidden = false; const msg = lob || ''; lob = null;
+    if (!net.on) {
+      box.innerHTML = `<h2>🌐 Online spielen</h2><p class="info">Bis zu 8 Leute, jeder am eigenen Gerät – Browser, App, Handy oder TV. Mitspieler treten per Link oder Code von überall bei, dann startet ihr gemeinsam ein Duell-Rennen oder die Chaos-Burg.</p>${msg ? `<div class="info bad">${esc(msg)}</div>` : ''}<div class="fld">Dein Name<input id="nzName" maxlength="14" value="${esc(S.names[0])}" autocomplete="off"></div><button class="btn green" id="nzNeu">Raum eröffnen</button><div class="fld">Oder mit Code beitreten<div class="row"><input id="nzCode" maxlength="6" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="btn blue" id="nzRein">Beitreten</button></div></div><button class="btn ghost" id="bNetzX">Zurück</button>`;
+      const nm = () => { S.names[0] = ($('nzName').value || '').trim().slice(0, 14) || 'Läufer 1'; store.set('fpNames', S.names); }, busy = t => { box.innerHTML = `<h2>🌐 Online spielen</h2><div class="info">${esc(t)}</div><button class="btn ghost" id="bNetzX">Abbrechen</button>`; $('bNetzX').onclick = () => { net.close(); lobby(); }; };
+      $('nzNeu').onclick = () => { SFX.click(); nm(); busy('Eröffne den Raum …'); net.open(meInfo()).then(() => lobby(), e => { lob = e.message; lobby(); }); }; const rein = c => { nm(); busy('Trete Raum ' + c + ' bei …'); net.join(c, meInfo()).then(() => { SFX.ding(); lobby(); }, e => { lob = e.message; lobby(); }); }; $('nzRein').onclick = () => { SFX.click(); const c = $('nzCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length >= 4) rein(c); }; $('bNetzX').onclick = () => { SFX.click(); el.hidden = true; ui.menu.refresh(); }; if (lobby.auto) { const c = lobby.auto; lobby.auto = ''; $('nzCode').value = c; $('nzRein').focus({ preventScroll: true }); }
+      return;
+    }
+    const u = net.url(), sel = lobby.sel || (lobby.sel = 'race'); box.innerHTML = `<h2>🌐 Raum ${esc(net.room)}</h2><div class="nz"><div class="nzq" id="nzQr"></div><div class="nzl">${net.list.map(p => `<div class="tr" style="--pc:${['#ff6fb0', '#00b8d9', '#ffd24a', '#8b5cf6', '#ff6a1a', '#2ee58a', '#ff5252', '#9ad1ff'][p.id % 8]}"><b>${esc(p.n)}</b><span>${esc(charName(p.c))}${p.id === 0 ? ' · Gastgeber' : ''}</span></div>`).join('')}</div></div><div class="row"><button class="btn blue small" id="nzLink">🔗 Link teilen</button><button class="btn ghost small" id="nzFig">Figur ändern</button></div>${net.host ? `<div class="fld">Was spielt ihr?<div class="seg wrap" id="nzSel"><button data-v="race">🏁 Duell-Rennen</button><button data-v="tour">🏰 Burg-Tour</button>${SPIELE.map(q => `<button data-v="${q.id}">${q.icon} ${esc(q.n)}</button>`).join('')}</div></div><button class="btn green" id="nzLos">${net.list.length > 1 ? 'Alle starten ▶' : 'Allein starten ▶'}</button>` : '<div class="hint">Der Gastgeber wählt das Spiel und startet gleich.</div>'}<button class="btn ghost" id="bNetzX">Raum verlassen</button>`;
+    (window.qrcode ? Promise.resolve() : loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js')).then(() => { const q = window.qrcode(0, 'M'); q.addData(u); q.make(); if ($('nzQr')) $('nzQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }).catch(() => { if ($('nzQr')) $('nzQr').hidden = true; });
+    $('nzLink').onclick = async () => { SFX.click(); try { if (navigator.share && touch) await navigator.share({ title: 'Titanparcours', text: 'Spiel mit mir Titanparcours! Raum ' + net.room, url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert'); } } catch (e) { if (e.name !== 'AbortError') prompt('Link zum Raum:', u); } };
+    $('nzFig').onclick = () => { SFX.click(); toast('Die Figur gilt ab dem nächsten Raum.'); }; $('nzFig').hidden = true; $('bNetzX').onclick = () => { SFX.click(); net.close(); lobby(); };
+    if (net.host) { const mark = () => $('nzSel').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === lobby.sel)); mark(); $('nzSel').onclick = e => { const b = e.target.closest('button'); if (b) { SFX.click(); lobby.sel = b.dataset.v; mark(); } }; $('nzLos').onclick = () => { SFX.click(); const m = { t: 'start', w: lobby.sel }; net.send(m); startNet(m); }; }
+  }
+  function startNet(m) { $('netz').hidden = true; if (m.w === 'race') start('race', { online: true, n: 1, bots: 0, skill: 1, rounds: 3 }); else start('burg', { online: true, n: 1, bots: 0, skill: 0.6, spiel: m.w === 'tour' || SPIELE.some(q => q.id === m.w) ? m.w : 'tour' }); }
   // ------------------------------------------------------------ Menü / Einrichtung
   function fillNames() {
     const n = S.mode === 'train' ? 1 : S.n; $('names').innerHTML = Array.from({ length: n }, (_, i) => `<div class="nm" style="--pc:${CSS[i]}"><input data-i="${i}" maxlength="14" value="${esc(S.names[i])}" aria-label="Name Läufer ${i + 1}" autocomplete="off"><button class="chb" data-c="${i}" aria-label="Figur wählen"><span class="chb-ic">${ICON.chars}</span>${esc(charName(S.chars[i]))}<span class="chb-go">ändern ▸</span></button></div>`).join('');
@@ -155,13 +180,15 @@ if (JOIN) {
     $('names').querySelectorAll('input').forEach(inp => inp.oninput = () => { S.names[+inp.dataset.i] = inp.value.trim().slice(0, 14) || 'Läufer ' + (+inp.dataset.i + 1); store.set('fpNames', S.names); });
   }
   function setupView(mode) {
-    S.mode = mode; const tr = mode === 'train'; $('setTitle').textContent = tr ? 'Training' : 'Neue Show'; $('fldPl').hidden = tr; $('fldCourse').hidden = !tr;
-    $('setInfo').textContent = tr ? 'Übe einen Parcours. Deine Bestzeit wird gespeichert und als Geist mitgeschickt.' : 'Vorrunde, Halbfinale, Finale – jede Show mit neu gemischten Hindernissen. Nur wer ins Ziel kommt, ist in der nächsten Runde. Sieger ist, wer am Ende die meisten Punkte hat.';
+    S.mode = mode; const tr = mode === 'train', rc = mode === 'race', bu = mode === 'burg'; $('setTitle').textContent = tr ? 'Training' : rc ? 'Duell-Rennen' : bu ? 'Chaos-Burg' : 'Neue Show'; $('fldPl').hidden = tr; $('fldCourse').hidden = !tr; $('fldBots').hidden = !rc; $('fldSkill').hidden = !(rc || bu); $('fldBurg').hidden = !bu; $('fldView').hidden = bu;
+    const mk = (id, v) => $(id).querySelectorAll('button').forEach(q => q.classList.toggle('on', q.dataset.v === String(v))); mk('sgBots', S.bots); mk('sgSkill', S.skill); { const B = store.get('fpBurg1', {}); $('sgBurg').innerHTML = `<button data-v="tour" class="hero">🏰 Burg-Tour<br><small>alle 8 Spiele, 3 Herzen</small></button>` + SPIELE.map(q => `<button data-v="${q.id}">${q.icon} ${esc(q.n)}${B[q.id] ? `<br><small>🏅 ${fmtTime(B[q.id])}</small>` : ''}</button>`).join(''); mk('sgBurg', S.burg); }
+    $('setInfo').textContent = rc ? 'Alle laufen gleichzeitig, drei Rennen. Zu mehreren teilt sich der Bildschirm. Wer ins Wasser fällt, startet am letzten Podest neu.' : bu ? 'Freies 3D-Burgspiel im Stil verrückter Spielshows: Tour durch alle acht Prüfungen bis zum Sturm auf die Burg – oder jedes Spiel einzeln.' : tr ? 'Übe einen Parcours. Deine Bestzeit wird gespeichert und als Geist mitgeschickt.' : 'Vorrunde, Halbfinale, Finale – jede Show mit neu gemischten Hindernissen. Nur wer ins Ziel kommt, ist in der nächsten Runde. Sieger ist, wer am Ende die meisten Punkte hat.';
     const b = bests(); $('sgCourse').innerHTML = COURSES.map((c, i) => `<button data-v="${i}" class="${i === S.tc ? 'on' : ''}">${esc(c.name)}${b[i] ? `<br><small>${fmtTime(b[i].t)}</small>` : ''}</button>`).join('');
     $('sgPl').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.v === S.n)); fillNames(); show('setup'); loadScene(S.tc);
   }
   const seg = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; SFX.click(); $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); fn(+b.dataset.v); });
-  seg('sgPl', v => { S.n = v; fillNames(); push(); }); seg('sgView', v => setView(v ? 'back' : 'side')); seg('sgCourse', v => { S.tc = v; loadScene(v); });
+  $('sgBurg').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; SFX.click(); S.burg = b.dataset.v; $('sgBurg').querySelectorAll('button').forEach(q => q.classList.toggle('on', q === b)); });
+  seg('sgBots', v => { S.bots = v; store.set('fpBots', v); }); seg('sgSkill', v => { S.skill = v; store.set('fpSkill', v); }); seg('sgPl', v => { S.n = v; fillNames(); push(); }); seg('sgView', v => setView(v ? 'back' : 'side')); seg('sgCourse', v => { S.tc = v; loadScene(v); });
   function loadScene(ci) { const c = typeof ci === 'number' ? COURSES[ci] : ci; if (curCourse !== c) { curCourse = c; arena.setCourse(c); } }
   function look(i) { return arena.setLook(COLORS[i], LOGO[i], S.chars[i], S.names[i]); }
   // ------------------------------------------------------------ Figurenwahl im Konsolen-Stil
@@ -239,13 +266,14 @@ if (JOIN) {
     const A = async p => { const v = await p; if (tok !== token) throw ABORT; return v; };
     const course = crs || COURSES[ci]; commentator.stop(); D=null; G.course = course; G.cur = pi; G.phase = 'ready'; G.say = ''; phoneM[pi] = 0; updateTop(); show('game'); padOn(false); $('clock').textContent = fmtTime(0);
     loadScene(course); look(pi); G.sim = null; let ghost = null; if (G.mode === 'train') { const b = bests()[ci]; ghost = b ? b.g : null; } else if (leader && leader.g) ghost = leader.g; G.ghost = ghost; arena.setGhost(ghost);
-    push();
+    push(); Music.play('mus-lauf'); Music.crowd(0.5); if (G.mode === 'show' && !G.opened) { G.opened = 1; await A(film.opening(course, SFX)); }
     const ph = hasPhone(pi);
     await A(ask(`<div class="card"><h2 style="color:${CSS[pi]}">${esc(G.players[pi].name)}</h2><div class="sub">${esc(course.name)}${G.mode === 'train' ? ' · Training' : ` · Lauf ${pi + 1} von ${G.players.length}`}</div>${runs.some(Boolean) ? `<div class="tbl">${rows(runs, G.players)}</div>` : ''}${ghost ? '<div class="hint">👻 Der Geist zeigt die Bestzeit.</div>' : ''}<div class="hint ${ph ? 'ph' : ''}">${ph ? '📱 Tippe am Handy auf „Bereit"' : 'Bereit? Leertaste oder Button'}</div><button class="btn green" id="bReady">Bereit!</button></div>`, ['bReady']));
+    await A(look(pi)); const tIn = performance.now(), introP = G.mode === 'show' ? film.intro(G.players[pi].name, S.chars[pi], CSS[pi], pi + 1, course.o[0].y) : Promise.resolve();
     // Die Vorstellung vor dem visuellen Countdown sprechen, nicht die Zahlen verzögert nachholen.
     let talk=commentator.say(nameKey(G.players[pi].name,'name_'),{priority:true});
     if(pi===0)talk+=commentator.say('intro_'+ci)+0.12;
-    await A(sleep(Math.max(1950,talk*1000+250)));
+    const skipped = await A(introP); if (!skipped) await A(sleep(Math.max(300, Math.max(1950, talk * 1000 + 250) - (performance.now() - tIn) * FAST())));
     G.phase = 'count'; push(); keys = touchM = 0;
     for (const n of [3, 2, 1]) { big(String(n), '', 700); SFX.count(); await A(sleep(800)); }
     big('LOS!', '', 800); SFX.go(); commentator.say('go',{priority:true}); arena.fire(1); G.phase = 'run'; push();
@@ -270,7 +298,7 @@ if (JOIN) {
     if (res.finished) { const ob = bests()[ci]; commentator.say(!ob || res.time < ob.t ? 'fin_best' : 'fin', { priority: true }); res.why = ''; SFX.top(); ui.rumble(0.4, 0.8, 300); arena.confetti(sim.x, sim.y); SFX.clap(1.4); big('ZIEL! ' + fmtTime(res.time), 'sm', 1600); }
     else { const d = res.dead; commentator.say(d === 'time' ? 'time' : d === 'wall' ? 'wallfail' : 'water', { priority: true }); res.why = d === 'time' ? 'Zeit ab' : d === 'wall' ? `Wand · ${Math.round(res.dist)} m` : `Baden · ${Math.round(res.dist)} m`; if (d === 'water') { arena.splash(sim.x); arena.alarm(); SFX.splash(); SFX.fail(); redFlash(); ui.rumble(1, 1, 420); } else { SFX.buzz(); if (d === 'wall') SFX.sad(); } big(d === 'time' ? 'ZEIT ABGELAUFEN' : d === 'wall' ? 'WAND NICHT GESCHAFFT' : 'PLATSCH!', 'bad sm', 1500); }
     res.g = rec; G.say = res.finished ? fmtTime(res.time) : res.why; push();
-    await A(sleep(1700)); return res;
+    if (G.mode === 'show' && res.finished) { await A(sleep(250)); await A(film.finish(sim.x, sim.y, fmtTime(res.time), leader && res.time < leader.t || !leader && runs.some(Boolean))); } else if (res.dead === 'water') { await A(film.fall(sim.x)); await A(sleep(500)); } else await A(sleep(1700)); return res;
   }
 
   const bestUpdate = (ci, res, name) => { if (!res.finished) return false; const b = bests(); if (!b[ci] || res.time < b[ci].t) { b[ci] = { t: Math.round(res.time * 100) / 100, n: name, g: res.g }; store.set('fpBest3', b); return true; } return false; };
@@ -303,19 +331,20 @@ if (JOIN) {
       const outNow = idx.filter(i => !runs[i].finished).map(i => G.players[i].name);
       await A(ask(`<div class="card"><h2>Wertung · ${esc(course.name)}</h2><div class="tbl">${rows(runs, G.players, 1)}</div>${outNow.length ? `<div class="sub bad">Ausgeschieden: ${outNow.map(esc).join(', ')}</div>` : ''}${np > 1 ? `<div class="sub">Gesamt: ${standings(G.players).map(i => esc(G.players[i].name) + ' ' + G.players[i].pts).join(' · ')}</div>` : ''}<button class="btn green" id="bNext">${last ? 'Endstand ▶' : 'Weiter: ' + esc(COURSES[ci + 1].name) + ' ▶'}</button></div>`, ['bNext']));
     }
-    const ord = standings(G.players), w = G.players[ord[0]]; const champ = alive[ord[0]]; commentator.say(np > 1 ? nameKey(w.name, 'win_') : champ ? 'win_solo' : 'out_final', { priority: true }); G.over = true; G.say = np > 1 ? w.name + ' gewinnt!' : champ ? 'Geschafft!' : 'Finale verpasst'; push(); SFX.fanfare(); arena.confetti(arena.cx, 2); look(ord[0]);
+    const ord = standings(G.players), w = G.players[ord[0]]; const champ = alive[ord[0]]; commentator.say(np > 1 ? nameKey(w.name, 'win_') : champ ? 'win_solo' : 'out_final', { priority: true }); G.over = true; G.say = np > 1 ? w.name + ' gewinnt!' : champ ? 'Geschafft!' : 'Finale verpasst'; push(); SFX.fanfare(); Music.play('mus-sieg'); if (champ || np > 1) await A(film.podium(ord.slice(0, 3).map(i => ({ name: G.players[i].name, look: charLook(S.chars[i], CSS[i]).ath || null })), SFX)); film.clear(); Music.play('mus-menu'); arena.led.text([['TITANPARCOURS', '#ffffff', 0.36]]); arena.confetti(arena.cx, 2); look(ord[0]);
     const pick = await A(ask(`<div class="card"><h2>${np > 1 ? '🏆 ' + esc(w.name) + ' gewinnt!' : champ ? '🏆 Titan! Show geschafft!' : 'Finale knapp verpasst'}</h2><div class="tbl">${ord.map((i, k) => `<div class="tr" style="--pc:${CSS[i]}"><em>${k + 1}.</em><b>${esc(G.players[i].name)}</b><span>${G.players[i].pts} Pkt</span><em>${G.players[i].secs.toFixed(1)} s</em></div>`).join('')}</div><div class="prize"><img src="logos/16.png" alt="RicoReWi Radioportal" width="56" height="56"><div><b>Hauptgewinn: Ruhm &amp; Ehre</b><small>gestiftet vom RicoReWi Radioportal 😉</small></div></div><div class="row"><button class="btn green" id="bAgain">Nochmal</button><button class="btn ghost" id="bToMenu">Menü</button></div></div>`, ['bAgain', 'bToMenu']));
     if (pick === 'bAgain') start('show'); else { abort(); show('menu'); }
   }
-  function start(mode) { abort(); const tok = token; coroutine(tok, mode).catch(e => { if (e !== ABORT) throw e; }); }
+  function start(mode, o) { abort(); const tok = token; const O = o || { n: S.n, bots: S.n + S.bots > 6 ? 6 - S.n : S.bots, skill: [0.35, 0.65, 0.95][S.skill] || 0.65, spiel: S.burg }; (mode === 'race' ? modes.race(tok, O) : mode === 'burg' ? modes.burg(tok, O) : coroutine(tok, mode)).catch(e => { if (e !== ABORT) throw e; }); }
 
   // ------------------------------------------------------------ Hauptschleife
   let last = performance.now();
   function loop(now) {
     const raw = Math.min(0.05, (now - last) / 1000), dt = raw * FAST(); last = now;
-    padM = ui.gamepad(raw, !!G && !paused && !pending && (G.phase === 'run' || G.phase === 'count'));
+    padM = ui.gamepad(raw, !!G && !paused && !pending && (G.phase === 'run' || G.phase === 'count' || film.on));
     if (G && !paused) camPad(raw);
     arena.attract = !G && !$('menu').hidden && curCourse ? curCourse.length * (0.5 - 0.5 * Math.cos(arena.time * 0.045)) : null;
+    if (modes.active) { modes.frame(paused && !net.on ? 0 : dt); requestAnimationFrame(loop); return; }
     if (G && G.tick && !paused) G.tick(dt);
     const sim = G && G.sim, run = sim && (G.phase === 'run' || G.phase === 'done' || G.phase === 'board');
     arena.frame(run ? sim : null, paused ? 0 : dt, run && G.ghost ? ghostAt(G.ghost, sim.t) : G && G.ghost ? ghostAt(G.ghost, 0) : null, 2, G && G.alpha != null ? G.alpha : 1);
@@ -325,7 +354,7 @@ if (JOIN) {
   // ------------------------------------------------------------ Verdrahtung
   // ------------------------------------------------------------ Hauptmenü: Aktionen und Info-Feld
   function onMenu(id) {
-    if (id === 'show' || id === 'train') { Audio_.unlock(); setupView(id); $('bStart').focus({ preventScroll: true }); }
+    if (id === 'netz') { Audio_.unlock(); lobby(); } else if (id === 'show' || id === 'train' || id === 'race' || id === 'burg') { Audio_.unlock(); setupView(id); $('bStart').focus({ preventScroll: true }); }
     else if (id === 'chars') { Audio_.unlock(); loadScene(S.tc); pickChar(0, 'menu'); }
     else if (id === 'pair') pair.open();
     else if (id === 'rules') { $('rules').hidden = false; $('rulesOk').focus({ preventScroll: true }); }
@@ -336,9 +365,12 @@ if (JOIN) {
   function panel(id) {
     const b = bests(), done = COURSES.filter((c, i) => b[i]).length;
     if (id === 'show') return `<h3>Show starten</h3><p>Die große Hindernis-Show: Vorrunde, Halbfinale und Finale – jedes Mal mit neu gemischten Hindernissen. Nur wer ins Ziel kommt, ist eine Runde weiter; am Ende gewinnt, wer die meisten Punkte hat.</p><div class="cm-stats"><div><b>1–4</b><small>Läufer</small></div><div><b>3</b><small>Parcours</small></div><div><b>${charGroups().reduce((a, g) => a + g.list.length, 0)}</b><small>Figuren</small></div></div>${go('show', 'Show einrichten')}`;
+    if (id === 'race') return `<h3>Duell-Rennen</h3><p>Alle gleichzeitig auf der Strecke! Zu zweit bis viert mit geteiltem Bildschirm (Tastatur, Gamepads, Handys) oder gegen bis zu drei Computer-Gegner.</p><div class="cm-stats"><div><b>1–4</b><small>am Gerät</small></div><div><b>8</b><small>online</small></div><div><b>3</b><small>Rennen</small></div></div>${go('race', 'Rennen einrichten')}`;
+    if (id === 'burg') return `<h3>Chaos-Burg</h3><p>Der freie Modus: Raus aus dem Studio, rein in den Burggraben. Acht verrückte Prüfungen mit freier 3D-Bewegung – von den Trittsteinen bis zum Sturm auf Graf Platsch.</p><div class="cm-stats"><div><b>8</b><small>Spiele</small></div><div><b>❤️❤️❤️</b><small>pro Tour</small></div><div><b>${Object.keys(store.get('fpBurg1', {})).length}/6</b><small>Bestzeiten</small></div></div>${go('burg', 'Zur Burg')}`;
+    if (id === 'netz') return `<h3>🌐 Online spielen</h3><p>Bis zu 8 Leute, jeder am eigenen Gerät. Raum eröffnen, Link oder Code schicken – Mitspieler treten von überall bei. Für Duell-Rennen und Chaos-Burg.</p>${go('netz', 'Online-Raum')}`;
     if (id === 'train') return `<h3>Training</h3><p>Ein Parcours, so oft du willst. Deine Bestzeit wird gespeichert und läuft als Geist mit.</p><div class="cm-stats">${COURSES.map((c, i) => `<div><b>${b[i] ? fmtTime(b[i].t) : '–'}</b><small>${esc(c.name)}</small></div>`).join('')}</div><p class="h">${done ? `${done} von ${COURSES.length} Parcours geschafft.` : 'Noch keine Bestzeit – ab ins Ziel!'}</p>${go('train', 'Training wählen')}`;
     if (id === 'chars') { const c = charInfo(S.chars[0]); return `<h3>Läufer</h3><p>Wähle deine Figur: ${CHARS.length} Titanparcours-Läufer und Gaststars aus allen easygames – mit 3D-Vorschau zum Drehen.</p><div class="cm-stats"><div><b>${esc(c.n)}</b><small>${esc(c.role)}</small></div><div><b>${charGroups().reduce((a, g) => a + g.list.length, 0)}</b><small>Figuren</small></div><div><b>${charGroups().length}</b><small>Spiele</small></div></div>${go('chars', 'Figur wählen')}`; }
-    if (id === 'pair') return `<h3>Online & Handys</h3><p>QR-Code scannen oder Code eingeben, auch übers Internet: Jedes Handy wird das Steuer-Pad eines Läufers (bis zu 4) und meldet „Bereit".</p><p class="h">Ohne Handy spielt ihr abwechselnd an diesem Gerät.</p>${go('pair', 'Koppeln')}`;
+    if (id === 'pair') return `<h3>Handys als Pads</h3><p>QR-Code scannen oder Code eingeben, auch übers Internet: Jedes Handy wird das Steuer-Pad eines Läufers (bis zu 4) und meldet „Bereit".</p><p class="h">Ohne Handy spielt ihr abwechselnd an diesem Gerät.</p>${go('pair', 'Koppeln')}`;
     if (id === 'rules') return `<h3>So wird gespielt</h3><div class="cm-keys2">${touch ? '<span>🕹️ Stick</span><span>laufen</span><span>⤒ Springen</span><span>springen (länger halten = höher)</span><span>✊ Greifen</span><span>in der Luft festhalten</span>' : '<span><kbd>←</kbd><kbd>→</kbd> <kbd>A</kbd><kbd>D</kbd></span><span>laufen</span><span><kbd>Leertaste</kbd> <kbd>W</kbd></span><span>springen (länger halten = höher)</span><span><kbd>↓</kbd> <kbd>S</kbd> <kbd>Shift</kbd></span><span>ducken, mit Anlauf rutschen</span><span><kbd>E</kbd> <kbd>F</kbd> <kbd>X</kbd></span><span>greifen (Seil, Ringe, Stangen, Leisten)</span><span><kbd>Esc</kbd></span><span>Pause</span>'}<span>🎮 <kbd class="gp">L</kbd></span><span>laufen, nach unten ducken</span><span><kbd class="gp a">A</kbd> <kbd class="gp b">B</kbd> <kbd class="gp x">X</kbd></span><span>springen · ducken · greifen</span><span><kbd class="gp">☰</kbd></span><span>Start = Pause</span></div><p class="h">An Stangen, Seil, Ringen und Griffleisten musst du selbst zupacken: im Sprung in Griffweite die Greifen-Taste drücken. Verpasst = Wasser! Wer ins Wasser fällt, ist raus – dann zählt die Strecke.</p>${go('rules', 'Alle Regeln')}`;
     if (id === 'sound') return `<h3>Ton</h3><p>Musik und Effekte sind gerade <b>${snd ? 'an' : 'aus'}</b>.</p>${go('sound', snd ? 'Ton aus' : 'Ton an')}`;
     return `<h3>Alle Spiele</h3><p>Zurück zur Spielesammlung.</p>${go('home', 'Zur Sammlung')}`;
@@ -357,7 +389,8 @@ if (JOIN) {
   document.addEventListener('visibilitychange',()=>{if(document.hidden)commentator.stop()});
   $('bSnd').onclick = toggleSnd; $('aSnd').onclick = toggleSnd; $('aMenu').onclick = () => pause(true);
   addEventListener('keydown', e => { if ((e.code === 'Escape' || e.code === 'KeyP') && !$('game').hidden && !pending && !paused) { e.preventDefault(); pause(true); } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && G && G.phase === 'run') pause(true); });
-  window.__fp = { get G() { return G; }, tips, input: () => readInput(), S, arena, COURSES, ui, vo: commentator, host, makeCourse, start, loadScene }; requestAnimationFrame(loop);
-  await texDone; booting = false; ui.boot.ready(() => { show('menu'); ui.menu.show('show'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && G && G.phase === 'run' && !net.on) pause(true); });
+  $('bPMus').onclick = () => { SFX.click(); Music.setOn(!Music.on); musUI(); }; const musUI = () => { $('bPMus').textContent = Music.on ? '🎵 Musik: an' : '🎵 Musik: aus'; }; musUI();
+  window.__fp = { modes, net, film, inputs, Music, get paused() { return paused; }, lobby, get G() { return G; }, tips, input: () => readInput(), S, arena, COURSES, ui, vo: commentator, makeCourse, start, loadScene }; requestAnimationFrame(loop);
+  await texDone; booting = false; ui.boot.ready(() => { show('menu'); ui.menu.show('show'); if (RAUM) { lobby.auto = RAUM; lobby(); } });
 }

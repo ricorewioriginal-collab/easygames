@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../pwa-icons/anmacha-funkparcours-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Titanparcours"><script>(function(){var ua=navigator.userAgent,fr=false;try{fr=top!==self}catch(e){fr=true}
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../pwa-icons/anmacha-funkparcours-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Titanparcours"><script src="../cloud/fire-peer.js"></script><script>(function(){var ua=navigator.userAgent,fr=false;try{fr=top!==self}catch(e){fr=true}
 if(fr||/RicoReWiApp/.test(ua)||location.hostname==='appassets.local'||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
 var sa=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
 if('serviceWorker' in navigator)addEventListener('load',function(){var reloadAfterUpdate=false,offered=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){function offer(w){if(offered||!w)return;offered=true;var d=document.createElement('div'),b=document.createElement('button'),t=document.createElement('span');d.id='egUpdate';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:#102747;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);font:600 14px system-ui,sans-serif';t.textContent='✨ Ein Update ist bereit';b.type='button';b.textContent='Jetzt aktualisieren';b.style.cssText='border:0;border-radius:12px;padding:9px 12px;background:#ff9e28;color:#fff;font:700 14px system-ui,sans-serif;cursor:pointer';b.onclick=function(){reloadAfterUpdate=true;b.disabled=true;b.textContent='Lädt …';w.postMessage({type:'EG_SKIP_WAITING'})};d.append(t,b);document.body.appendChild(d)}function check(){if(r.waiting&&navigator.serviceWorker.controller)offer(r.waiting)}check();r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloadAfterUpdate)location.reload()});document.addEventListener('visibilitychange',function(){if(!document.hidden)try{r.update()}catch(e){}})}).catch(function(){})});
@@ -50,9 +50,12 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </header>
     <nav class="cm-nav" id="cmNav" aria-label="Hauptmenü">
       <button class="cm-it hero" id="bPlay" data-m="show" style="--i:0;--t1:#ff7a1f;--t2:#b8320a"><span class="ic"></span><span class="lb">Show starten<small>1–4 Läufer · 3 Parcours</small></span></button>
-      <button class="cm-it" id="bTrain" data-m="train" style="--i:1;--t1:#2e8bff;--t2:#123a8a"><span class="ic"></span><span class="lb">Training<small>Bestzeit jagen</small></span></button>
+      <button class="cm-it" id="bRace" data-m="race" style="--i:1;--t1:#e2325a;--t2:#5a0f3a"><span class="ic"></span><span class="lb">Duell-Rennen<small>alle gleichzeitig</small></span></button>
+      <button class="cm-it" id="bBurg" data-m="burg" style="--i:2;--t1:#3fae4a;--t2:#0f5a55"><span class="ic"></span><span class="lb">Chaos-Burg<small>freier Modus · 8 Spiele</small></span></button>
+      <button class="cm-it" id="bNetz" data-m="netz" style="--i:3;--t1:#18a0d8;--t2:#0b3a75"><span class="ic"></span><span class="lb">🌐 Online<small>bis 8 Leute</small></span></button>
+      <button class="cm-it" id="bTrain" data-m="train" style="--i:4;--t1:#2e8bff;--t2:#123a8a"><span class="ic"></span><span class="lb">Training<small>Bestzeit jagen</small></span></button>
       <button class="cm-it" id="bChars" data-m="chars" style="--i:2;--t1:#5b6cff;--t2:#26206b"><span class="ic"></span><span class="lb">Läufer<small id="cmCharName">Figur wählen</small></span></button>
-      <button class="cm-it" id="bPairMenu" data-m="pair" style="--i:3;--t1:#18b4a8;--t2:#0b4b55"><span class="ic"></span><span class="lb">Online & Handys<small>Handys als Pads, auch online</small></span></button>
+      <button class="cm-it" id="bPairMenu" data-m="pair" style="--i:3;--t1:#18b4a8;--t2:#0b4b55"><span class="ic"></span><span class="lb">Handys als Pads<small>koppeln, auch online</small></span></button>
       <button class="cm-it" id="bRules" data-m="rules" style="--i:4;--t1:#ffc93c;--t2:#8a5a00"><span class="ic"></span><span class="lb">So wird gespielt<small>Steuerung & Regeln</small></span></button>
       <button class="cm-it" id="bSound" data-m="sound" style="--i:5;--t1:#7d8596;--t2:#2a2f3b"><span class="ic"></span><span class="lb">Ton: an</span></button>
       <button class="cm-it" id="bHome" data-m="home" style="--i:6;--t1:#4a5162;--t2:#1b1f29"><span class="ic"></span><span class="lb">Alle Spiele<small>Zur Sammlung</small></span></button>
@@ -68,6 +71,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="fld" id="fldPl">Läufer<div class="seg" id="sgPl"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
     <div id="names" class="names"></div>
     <div class="fld" id="fldView">Ansicht<div class="seg" id="sgView"><button data-v="0" class="on">↔ Seitlich</button><button data-v="1">⬆ Von hinten</button></div></div>
+    <div class="fld" id="fldBots" hidden>Computer-Gegner<div class="seg" id="sgBots"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+    <div class="fld" id="fldSkill" hidden>Stärke der Gegner<div class="seg" id="sgSkill"><button data-v="0">Locker</button><button data-v="1">Fair</button><button data-v="2">Titan</button></div></div>
+    <div class="fld" id="fldBurg" hidden>Was darf es sein?<div class="seg wrap" id="sgBurg"></div></div>
     <div class="fld" id="fldCourse">Parcours<div class="seg" id="sgCourse"></div></div>
     <div class="info" id="setInfo">Drei Parcours, jeder Läufer allein auf der Strecke. Die Zeiten werden verglichen – Sieger ist, wer am Ende die meisten Punkte hat.</div>
     <div class="row"><button class="btn green" id="bStart">Los geht's!</button><button class="btn blue" id="bPairSetup">📱 Koppeln</button><button class="btn ghost" id="bSetBack">Zurück</button></div>
@@ -119,6 +125,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <div id="qr"></div><div id="code">….</div><div class="info" id="pairUrl"></div><div class="info" id="pairList">Noch kein Handy verbunden.</div>
   <button class="btn green" id="bPairOk">Fertig</button>
 </div></div>
+<div id="netz" class="dialog" hidden><div class="panel glass wide" id="netzBox"></div></div>
 <section id="ctl" class="screen" aria-live="polite"></section>
 
 <div id="rules" class="dialog" hidden><div class="panel glass">
@@ -130,8 +137,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <li><b>Hindernisse:</b> Trittsteine, Stufensprung, Drehwalzen (weiterlaufen, sie schieben zurück), Rollstämme (ducken!), Sandsäcke, Bruchplatten, Seilschwung, Tunnel mit niedrigen Toren (ducken oder durchrutschen), Ringschwung, Klippenhänger (Griffleisten, mit Sprung zur nächsten), Lachsleiter (im Takt springen, zu früh rutscht die Stange ab), Schiebebrücke, Fahrstuhl, Trampolin, Hangelstangen und die Steilwand mit <b>drei Versuchen</b>.</li>
     <li><b>Figuren:</b> Im Hauptmenü unter „Läufer“ oder in der Einrichtung (Knopf unter dem Namen) wählst du für jeden Läufer eine Figur – mit 3D-Vorschau zum Drehen.</li>
     <li><b>Show:</b> Vorrunde, Halbfinale, Finale. Platz 1 bekommt die meisten Punkte. Ein Geist zeigt den bisher Schnellsten.</li>
+    <li><b>Duell-Rennen:</b> Alle laufen gleichzeitig, zu mehreren mit geteiltem Bildschirm, gegen Computer-Gegner oder 🌐 online. Nach einem Sturz geht es am letzten Podest weiter.</li>
+    <li><b>Chaos-Burg:</b> Freier 3D-Modus mit acht Spielen. Laufen in alle Richtungen (WASD, Pfeile, Stick), <b>Springen</b> und <b>Hechten</b> (Shift/E, B oder „Ducken“). Drei Herzen für die Tour, Platz 1 schenkt eins dazu. Beim Sturm auf die Burg spritzt die Springen-Taste Wasser.</li>
     <li><b>Training:</b> Ein Parcours, deine Bestzeit wird gespeichert – und als Geist mitgeschickt. Im Pausemenü kannst du den Lauf neu starten.</li>
-    <li><b>Handys:</b> Über „🌐 Online & Handys" wird jedes Handy zum Pad eines Läufers und sagt „Bereit".</li>
+    <li><b>Handys:</b> Über „Handys als Pads" wird jedes Handy zum Pad eines Läufers und sagt „Bereit".</li>
   </ul>
   <button class="btn" id="rulesOk">Verstanden</button>
 </div></div>
@@ -141,6 +150,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <button class="pz-it" id="bResume">▶ Weiter</button>
     <button class="pz-it" id="bRestart">↺ Lauf neu starten</button>
     <button class="pz-it" id="bPSnd">🔊 Ton: an</button>
+    <button class="pz-it" id="bPMus">🎵 Musik: an</button>
     <button class="pz-it" id="bPVoice">🎙️ Kommentator: an</button>
     <button class="pz-it" id="bPView">🎥 Ansicht: seitlich</button>
     <button class="pz-it" id="bPCam">🔄 Kamera zurücksetzen</button>
@@ -151,6 +161,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 </div></div>
 <div id="err" hidden><div><h2>Oh nein</h2><p id="errTxt"></p></div></div>
 <script type="module" src="main.js"></script>
+<script src="tiktok.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="funkparcours" data-prefix="fpPhoneName,fpBest3,fpNames,fpChars,fpSnd" defer></script>
 <script src="../gamepad.js" data-pad="info" data-pad-labels="a=Springen / OK; y=Springen; b=Ducken / Zurück; x=Greifen; rb=Greifen; rt=Greifen; start=Pause; select=Zurück; dpad=Laufen, ↓ Ducken; ls=Laufen, ↓ Ducken; rs=Kamera" defer></script>
 <script src="../egstat.js" defer></script>

@@ -61,7 +61,9 @@ class Song:
         write(name, y, gain, kb)
 def write(name, y, gain=.9, kb=96):
     if y.ndim == 1: y = np.stack([y, y], 1)
-    y = y / np.percentile(np.abs(y), 99.7) * .8; y = np.tanh(y * 1.15) * gain
+    if name.startswith('mus'):   # Klangbild: Bässe zähmen, Mitten und Höhen öffnen (zirkulär, Schleife bleibt nahtlos)
+        f = np.fft.rfftfreq(len(y), 1 / SR); q = np.interp(np.log2(np.maximum(f, 1)), np.log2([1, 28, 45, 110, 250, 700, 2500, 6000, 20000]), [0, .05, .34, .42, .9, 1.7, 2.3, 2.1, 1.6]); y = np.fft.irfft(np.fft.rfft(y, axis=0) * q[:, None], len(y), axis=0)
+    y = y / np.percentile(np.abs(y), 99.7) * .8; y = np.tanh(y * 1.15) * min(gain, .82)
     f = tempfile.mktemp('.wav'); wavfile.write(f, SR, (np.clip(y, -1, 1) * 32700).astype('<i2')); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-b:a', f'{kb}k', '-ar', '44100', OUT + name + '.mp3'], check=True); os.remove(f); print(name, round(len(y) / SR, 2), 's', os.path.getsize(OUT + name + '.mp3') // 1024, 'KB')
 
 def drums(s, a, n, lvl=2):

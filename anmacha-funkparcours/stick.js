@@ -7,11 +7,12 @@ export const DUCK_HTML = '<button class="act duck" data-k="d" aria-label="Ducken
 const DEAD = 0.28, DOWN = 0.55;
 
 // Stick: Finger irgendwo im Stick-Feld aufsetzen, der Knopf folgt bis zum Rand. onMask(bits) nur bei Änderung.
-export function stick(el, onMask) {
+export function stick(el, onMask, onVec) {
   const knob = el.querySelector('b'); let id = null, cx = 0, cy = 0, R = 1, m = 0;
   const set = (dx, dy) => {
     const d = Math.hypot(dx, dy), k = d > R ? R / d : 1; dx *= k; dy *= k;
     knob.style.transform = `translate(${dx}px,${dy}px)`;
+    if (onVec) onVec(dx / R, dy / R);
     const back = document.documentElement.classList.contains('fp-back'), v = back ? Math.max(-1, Math.min(1, (dx - dy) / R)) : dx / R, nm = (v < -DEAD ? 1 : v > DEAD ? 2 : 0) | (!back && dy / R > DOWN ? 8 : 0); if (nm !== m) { m = nm; onMask(m); }   // von hinten: hoch/rechts = vorwärts, runter/links = zurück
   };
   const end = e => { if (e.pointerId !== id) return; id = null; el.classList.remove('on'); set(0, 0); };
