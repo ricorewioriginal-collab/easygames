@@ -660,6 +660,8 @@ isra: Nihl. Es reicht. Komm nach Hause.
 @ab !nihl
 @beben
 : Was übrig bleibt, wenn alle schweigen, ist kein Frieden. Es ist ein Herz, das vergessen hat, wofür es schlägt.
+: Isra legt euch im Vorbeigehen die Hand auf die Schulter. Ihr erinnert euch wieder daran, wie sich Kraft anfühlt.
+@heilen
 @ab isra
 @mus finale
 @kampf herz
