@@ -20,7 +20,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0c1013">
 <title>Tausend Banner – Krieger der Drei Höfe</title>
-<meta name="description" content="Tausend Banner: 3D-Schlachten-Action mit Hunderten Soldaten. Elf Helden, drei Feldzüge, Lager erobern, Offiziere besiegen, Drachenzorn entfesseln. Für Handy, PC, TV und Controller, auch zu zweit.">
+<meta name="description" content="Tausend Banner: 3D-Schlachten-Action mit Hunderten Soldaten. Elf Helden, 48 Schlachten, seltene Waffen, Lager erobern, Drachenzorn entfesseln. Für Handy, PC, TV und Controller, online zu zweit.">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
@@ -43,6 +43,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <section id="boot"><div class="seal">千旗</div><h1>Tausend Banner</h1><p id="bootT">Truppen sammeln sich …</p><div class="bar"><i id="bootB"></i></div></section>
 <noscript>Tausend Banner braucht JavaScript und WebGL 2.</noscript>
 <script>addEventListener('error',function(e){var b=document.getElementById('bootT');if(b&&!window.TB_READY)b.textContent='Das Spiel konnte nicht starten: '+(e.message||'Datei fehlt')+'. Bitte neu laden.'});</script>
+<script src="../cloud/fire-peer.js"></script>
+<script src="../vendor/qrcode-generator-1.4.4.js"></script>
 <script type="module" src="js/main.js"></script>
 <script src="tiktok.js" defer></script>
 <script src="../cloud/anmacha-cloud.js" data-game="tausend-banner" data-prefix="tausendbanner-" defer></script>

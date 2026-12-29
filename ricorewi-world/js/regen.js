@@ -7,12 +7,13 @@
   const U = { uNass: { value: 0 }, uUmg: { value: null }, uMitte: { value: null }, uZeit: { value: 0 }, uDa: { value: 0 } };
   // ---------------------------------------------------------------- nasse Oberflächen
   function nass(s) {
-    s.uniforms.uNass = U.uNass; s.uniforms.uUmg = U.uUmg; s.uniforms.uMitte = U.uMitte; s.uniforms.uZeit = U.uZeit; s.uniforms.uDa = U.uDa;
+    s.uniforms.uNass = U.uNass; s.uniforms.uUmg = U.uUmg; s.uniforms.uMitte = U.uMitte; s.uniforms.uZeit = U.uZeit; s.uniforms.uDa = U.uDa; s.uniforms.uDet = RW.Next.U.uDet; s.uniforms.uTagD = RW.Next.U.uTag;
     s.vertexShader = 'varying vec3 vWelt;\n' + s.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\n vec4 wQ = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\n wQ = instanceMatrix * wQ;\n#endif\n vWelt = ( modelMatrix * wQ ).xyz;');
-    s.fragmentShader = `varying vec3 vWelt; uniform float uNass, uZeit, uDa; uniform samplerCube uUmg; uniform vec3 uMitte; float gNass, gPf;
+    s.fragmentShader = `varying vec3 vWelt; uniform sampler2D uDet; uniform float uTagD, uNass, uZeit, uDa; uniform samplerCube uUmg; uniform vec3 uMitte; float gNass, gPf;
       float rH( vec2 p ){ return fract( sin( dot( p, vec2( 41.3, 289.1 ) ) ) * 9137.13 ); }
       float rN( vec2 p ){ vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( rH( i ), rH( i + vec2( 1.0, 0.0 ) ), f.x ), mix( rH( i + vec2( 0.0, 1.0 ) ), rH( i + 1.0 ), f.x ), f.y ); }
     ` + s.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      ` + (E.handy || !E.q ? RW.Next.BODEN.replace('vWelt.xz * 0.041 ).rgb, d2 = texture2D( uDet, vWelt.xz * 0.173 + 0.31 ).rgb', 'vWelt.xz * 0.11 ).rgb, d2 = d1') : RW.Next.BODEN) + `
       gNass = 0.0; gPf = 0.0; if ( uNass > 0.01 ) { float oben = inverseTransformDirection( normalize( vNormal ), viewMatrix ).y;
         gNass = smoothstep( 0.8, 0.97, oben ) * ( 1.0 - smoothstep( 0.3, 0.55, abs( vWelt.y ) ) ) * uNass; if ( gNass > 0.01 ) gPf = smoothstep( 0.56, 0.68, rN( vWelt.xz * 0.17 ) * 0.72 + rN( vWelt.xz * 0.71 ) * 0.28 ) * gNass;
         diffuseColor.rgb *= 1.0 - 0.14 * uNass - 0.36 * gNass - 0.12 * gPf; roughnessFactor = mix( roughnessFactor, mix( 0.66, 0.56, gPf ), gNass ); }`)
@@ -27,7 +28,7 @@
   function boeden() {   // nur Materialien, die auf flachen, bodennahen Flächen liegen
     const M = new Set(), nein = m => !m || !m.isMeshStandardMaterial || m.transparent || Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') || m.metalness > .6;
     A.group.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !o.geometry) return; const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const e = o.matrixWorld.elements, b = g.boundingBox; if (!b) return; let lo = 1e9, sx = 0; for (let i = 0; i < 8; i++) { const x = i & 1 ? b.max.x : b.min.x, y = i & 2 ? b.max.y : b.min.y, z = i & 4 ? b.max.z : b.min.z, wy = e[1] * x + e[5] * y + e[9] * z + e[13]; lo = Math.min(lo, wy); } sx = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); if (lo > .3 || lo < -.6 || sx < 5) return; for (const m of [].concat(o.material)) if (!nein(m)) M.add(m); });
-    M.forEach(m => { const gras = m.map && m.map.image && /grass|sand/.test(m.map.image.src || ''); if (gras) return; m.onBeforeCompile = nass; m.needsUpdate = true; m.userData.nass = 1; }); return M.size;
+    M.forEach(m => { const gras = m.map && m.map.image && /grass|sand/.test(m.map.image.src || ''); if (gras) return; if (m.userData.wet) m.defines = Object.assign({}, m.defines, { ASPHALT: 1 }); m.onBeforeCompile = nass; m.needsUpdate = true; m.userData.nass = 1; }); return M.size;
   }
   // ---------------------------------------------------------------- Spiegelbild der Umgebung
   const EBENE = 5; let wk = null, wr = null, seite = 0, letzt = 0, ox = 1e9, oz = 1e9, laeuft = 0;
@@ -90,11 +91,13 @@
   }
   function tick(dt) {
     if (!A || !G.player) return; const hier = G.area && G.area.id === 'city'; U.uZeit.value = (U.uZeit.value + dt) % 600; ziel = hier && RW.LiveCity.wetter === 'rain' ? 1 : 0; k += Math.sign(ziel - k) * Math.min(Math.abs(ziel - k), dt / (gesetzt < 0 ? .01 : 9)); U.uNass.value = k;
-    if (!hier) { if (ut) sag(''); return; } const innen = !!G.indoor; faeden.visible = ringe.visible = k > .03 && !innen; faeden.userData.m.value.set(E.camera.position.x, Math.max(0, E.camera.position.y - 4), E.camera.position.z);
+    if (!hier) { if (ut) sag(''); return; } const innen = !!G.indoor || k > .03 && gedeckt(); faeden.visible = ringe.visible = k > .03 && !innen; faeden.userData.m.value.set(E.camera.position.x, Math.max(0, E.camera.position.y - 4), E.camera.position.z);
     if (Math.abs(gesetzt - k) > .06 || k !== gesetzt && (k === 0 || k === 1)) { gesetzt = k; E.applyDay(A, E.dayFactor(new Date())); }
     if (k > .05 && !innen && G.started) spiegelTick(); if (U.uDa.value > 0) U.uDa.value = Math.min(1, U.uDa.value + dt * .8); if (k <= .05) { U.uDa.value = 0; ox = 1e9; }
     schirmTick(dt); if (G.started) redeTick(dt);
   }
+  // Unter Dächern von Schiff, Bahnhof und Flughafen regnet es nicht: einmal je Schritt nach oben schauen
+  let dx0 = 1e9, dz0 = 1e9, dy0 = 0, dZu = false, dStr = null; function gedeckt() { const p = G.player, z = G.zone && G.zone.id || ''; if (G.ride) return true; if (!/^(airport|bf|schiff|i_|schloss|isla)/.test(z)) { dx0 = 1e9; return false; } if (z === 'schiff') return p.y < RW.Schiff.ort.D[4] - 1.2 && !(p.y > RW.Schiff.ort.D[3] - 1 && p.pos.z - RW.Schiff.ort.Z(0) > 26.4); if (hyp(p.pos.x - dx0, p.pos.z - dz0) < 1.6 && Math.abs(p.y - dy0) < 1.5) return dZu; dx0 = p.pos.x; dz0 = p.pos.z; dy0 = p.y; dStr = dStr || new T.Raycaster(); dStr.far = 24; dStr.camera = E.camera; dStr.set(new T.Vector3(p.pos.x, p.y + 2.1, p.pos.z), new T.Vector3(0, 1, 0)); dZu = dStr.intersectObject(A.group, true).some(h => h.object.isMesh && !h.object.isSkinnedMesh && !h.object.userData.keep && !(h.object.userData && h.object.userData.u)); return dZu; }
   function build(a) { A = a; a.group.updateMatrixWorld(true); spiegel(); regen(); schirme(); RW.Regen.n = boeden(); ebenen(); E.nachTag = himmel; }
   RW.Regen = { kam: p => { if (faeden && faeden.visible) faeden.userData.m.value.set(p.x, Math.max(0, p.y - 4), p.z); }, EBENE, init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; void C; }, build, tick, get k() { return k; }, _: { U, get wr() { return wr; }, REDE } };
 })(typeof window !== 'undefined' ? window : globalThis);

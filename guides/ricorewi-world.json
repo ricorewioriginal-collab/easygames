@@ -1,1383 +1,1471 @@
 {
- "id": "ricorewi-world",
- "handbuch": [
-  {
-   "t": "Worum geht es?",
-   "p": [
-    "RicoReWi World ist die gemeinsame Live-Welt von RicoReWi Radio. Alle, die das Spiel gerade spielen, sind automatisch in derselben Welt: Du siehst die anderen live mit Namen, wie sie laufen, tanzen und winken, und liest ihre Sprechblasen. Dazu kommt alles von der Homepage ricorewi-radio.de direkt ins Spiel: Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell, Rangliste und das Magazin.",
-    "RicoReWi World braucht eine Internetverbindung. Bricht sie ab, verbindet sich das Spiel von selbst neu."
-   ]
-  },
-  {
-   "t": "Zusammen spielen, auch ohne Internet",
-   "p": [
-    "Im Titelbild auf „Zusammen“ tippen oder im Menü „Zusammen spielen“ öffnen."
-   ],
-   "list": [
-    "Zu zweit an einem PC, Laptop oder TV: Der Bildschirm teilt sich. Spieler 2 drückt am zweiten Controller Start oder nimmt die Pfeiltasten (Enter = Aktion, Strg rechts = Springen, Punkt = Tanzen, Shift rechts = Rennen).",
-    "Mehrere Geräte, bis zu acht: Alle gehen ins selbe WLAN oder in den Hotspot eines Handys. Ein Gerät tippt auf „Runde starten“, das andere auf „Mitmachen“ und scannt den QR-Code. Danach zeigt es seinen eigenen Code zurück.",
-    "Hat das erste Gerät keine Kamera, tippst du dort den kurzen Code ab.",
-    "Beendet das erste Gerät die Runde, spielen alle anderen allein weiter."
-   ]
-  },
-  {
-   "t": "Start",
-   "steps": [
-    "Gib auf dem Titelbild deinen Namen ein (2 bis 16 Zeichen) oder lass ihn leer – dann bekommst du einen Gastnamen. Unpassende Namen werden automatisch ersetzt.",
-    "Das Titelbild zeigt, wie viele Spieler gerade in der Welt sind.",
-    "Neu dabei? Dann gestaltest du zuerst deine Figur. Mit „Figur“ kommst du jederzeit zurück ins Studio, mit „Spielen“ betrittst du die Welt am Brunnen von RicoReWi City."
-   ]
-  },
-  {
-   "t": "Anzeige und Befehle",
-   "p": [
-    "Die Anzeige bleibt frei: Karte unten links (auf dem Handy oben links), Funken und Radio oben rechts, dein Ziel als kurzer Text. Der Ortsname erscheint groß, wenn du ein Viertel betrittst. Stehst du vor einer Tür, einem Fahrzeug oder einer Person, erscheint ein Hinweis, und die große Aktionstaste wird weiß. Alle weiteren Befehle öffnest du mit Q oder Tab, am Controller mit dem Steuerkreuz und auf dem Handy mit der Taste mit den drei Punkten. Danach verschwindet die Liste von selbst."
-   ],
-   "list": [
-    "Aktion: Tür öffnen, mit Leuten reden, Spiel starten, Song wünschen, Magazin lesen, Wohnung einrichten.",
-    "Emotes: Winken, Tanzen, Jubeln, Springen und im Shop gekaufte Tänze.",
-    "Sagen: feste Sätze als Sprechblase – auch für deine Freunde im Online-Raum sichtbar.",
-    "Radio: Lieblingssender wählen, Radio an/aus, Lautstärke.",
-    "Karte: Übersicht der Stadt und Schnellreise.",
-    "Menü (Esc, Start oder die Taste mit den drei Strichen): vier Seiten – Spielen, Radio, Leben, System."
-   ]
-  },
-  {
-   "t": "Neu: Urlaub, Karriere und Körpergefühl",
-   "p": [
-    "Isla Frequenza ist jetzt eine richtige Urlaubsinsel. In der Arena del Sol wechselt alle 70 Sekunden die Live-Show, im Cine Paraíso laufen Filme auf großer Leinwand, im Teatro Coral spielt ein Ensemble drei kurze Stücke, und im Club Flamingo tanzt eine Burlesque-Revue mit Federfächern. Auf der Senderallee stehen alle 13 Sender zum Antippen. Im Hotel Grand Frequenza checkst du bei Inés ein und fährst mit dem Aufzug in deine Suite oder zum Pool auf dem Dach. In einen der vier Strandbungalows kannst du dauerhaft einziehen. Dazu kommen Beachvolleyball, Jetski und Aussichtspunkte.",
-    "Handy → Superstar: Tritt auf der Straße oder auf Bühnen auf und tippe, wenn die Note im Ring ist. Fans bringen dich von der Straßenmusik bis zur Legende. Handy → Berufe: Lieferdienst, Feuerwehr, Rettungsdienst, Müllabfuhr, Küche und Fremdenführung, jeweils mit Aufstieg.",
-    "Bedürfnisse erfüllst du jetzt überall: WC- und Duschhäuser, Imbisswagen und Schlafkojen stehen in der ganzen Stadt. Handy → Bedürfnisse zeigt den Weg. Man sieht deiner Figur an, wie es ihr geht: Sie gähnt, schleppt sich, hält sich den Bauch oder kippt um, wenn du es übertreibst.",
-    "In den Läden Haarscharf und Nadel & Tinte bekommst du neue Frisuren, Haarfarben, Bärte und Tattoos. Mitspieler sehen Frisur, Bart und Tattoos ebenfalls.",
-    "Genussmittel gibt es nur ab 18 und nur, wenn der Action-Modus freigeschaltet ist. Sie haben Folgen: Schwanken, Kater und Strafe am Steuer."
-   ]
-  },
-  {
-   "t": "Neu: Zweiräder, Flughafen, Bahnhof und Menschen auf der Straße",
-   "p": [
-    "In der ganzen Stadt und auf Isla Frequenza stehen Fahrräder, E-Scooter, Roller und Motorräder. Stell dich daneben und drück die Aktionstaste. Über Handy → Zweirad kommt eins direkt zu dir. Auf dem Fahrrad trittst du sichtbar in die Pedale, mit Rennen sprintest du. Unter Befehle findest du Klingel, Hupe und Wheelie. Steht ein Mitspieler mit Auto, Roller oder Motorrad neben dir, kannst du bei ihm mitfahren.",
-    "Der Flughafen RicoReWi International ist ein modernes Terminal: Leitsystem, Check-in, Sicherheitskontrolle mit Scannern, Rollsteige, Gates und Gepäckausgabe. An der Gepäckausgabe kannst du eine 90-Sekunden-Schicht als Koffersortierer machen. Der Hauptbahnhof hat eine neue Halle, Aufzüge, Automaten, ein Klavier zum Spielen und das geheimnisvolle Schließfach 13.",
-    "Vierzehn Menschen leben in der Stadt auf der Straße. Du kannst mit ihnen reden, Essen, Geld oder eine Decke geben und ihre Tiere füttern. Wer dir vertraut, zieht mit deiner Hilfe in ein Zimmer vom Lichtblick. Bei Jule in der Suppenküche kannst du mithelfen.",
-    "Im Figur-Studio gibt es sieben Körperformen von dünn bis dick, dazu Körperhaar, Perücken, Make-up und zwei neue Hauptfiguren: Mateo Reyes und Valentina Cruz."
-   ]
-  },
-  {
-   "t": "RicoReWi City",
-   "list": [
-    "Platz mit Marmorbrunnen, Bänken und Bäumen – hier startest du.",
-    "Funkturm mit Laufschrift und großer Anzeige „Jetzt läuft“ für deinen Lieblingssender; davor kannst du den Sender wechseln.",
-    "Sender-Meile: 7 Clubs im Norden und 6 im Süden, jeder mit Leuchtschild und Logo des Senders.",
-    "AnMaCha City im Osten: das Podcast-Studio von Andrew und Marco unter dem Leucht-Bogen.",
-    "Im Westen: die Spielhalle und das Haus „Mein Zuhause“.",
-    "Kiosk am Platz: das Magazin von RicoReWi Radio zum Lesen direkt im Spiel.",
-    "Tag und Nacht richten sich nach der Uhrzeit deines Geräts – nachts leuchten Fenster, Laternen und Schilder.",
-    "Charts-Tafel (links vom Funkturm): Top 5 der Hörer-Charts live; davor die ganze Liste mit 👍/👎-Abstimmung.",
-    "Hörer-Wand (rechts vom Funkturm): die neuesten Beiträge live; davor der Chat.",
-    "Mach-mit-Säule: Frage des Tages, Quiz, Song-Duell und Wochen-Rangliste."
-   ]
-  },
-  {
-   "t": "Chat (Hörer-Wand)",
-   "p": [
-    "Der Chat ist die Hörer-Wand aus dem „Mach mit“-Bereich von ricorewi-radio.de – dieselben Beiträge, dieselbe Moderation. In der Stadt schreibst du ins ganze Netzwerk, im Club in die Wand dieses Senders. Lesen kann jeder; schreiben geht mit deinem RicoReWi-Konto („Anmelden“, Google). Deine Beiträge erscheinen zusätzlich als Sprechblase über deiner Figur. Unpassende Beiträge meldest du mit „Melden“."
-   ]
-  },
-  {
-   "t": "Wünschen, Voting und Mach mit",
-   "list": [
-    "Wünschen: am Terminal jedes Clubs oder über das Menü – auch ohne Anmeldung; angemeldet steht dein Name dabei. Jeder Wunsch bringt 5 Funken.",
-    "Hörer-Voting: Läuft beim Sender gerade eine Abstimmung, stimmst du im Wunsch-Fenster ab, welcher Titel als Nächstes läuft.",
-    "Charts: Menü → „Charts & Voting“ oder an der Charts-Tafel; 👍 bringt einen Song nach oben, 👎 nach unten.",
-    "Mach mit: Frage des Tages und Quiz bringen je 3 Funken; mit Anmeldung zählen die Punkte wie auf der Homepage für die Wochen-Rangliste. Beim Song-Duell abstimmen geht mit Anmeldung.",
-    "Magazin: am Kiosk oder über das Menü – alle neuen Beiträge zum Lesen im Spiel."
-   ]
-  },
-  {
-   "t": "RicoReWi & Social Media",
-   "p": [
-    "Am Südrand des Platzes stehen zwei Tafeln: „Folge RicoReWi“ mit TikTok (@ricorewi, @ricorewi_musicandmedia, @anmacha.radioproduktion) und Instagram (@ricorewi_official, @dieanmacha) sowie „RicoReWi.de & ricorewi-radio.de“ mit Musik, Büchern, Games, Show Me Your Voice und AnMaCha. „Aktion“ davor oder Menü → „RicoReWi & Social“ öffnet alle Links."
-   ]
-  },
-  {
-   "t": "Team, Gäste und Bewohner",
-   "list": [
-    "Das AnMaCha-Team ist im Spiel: Andrew und Marco im Podcast-Studio, dazu in jedem Sender-Club die oder der Streammanager (Andrew, Marco, Teresa, Andy oder ricorewi) – sie erzählen, was sie im Team machen. ricorewi steht außerdem am RicoReWi.de-Schild in der Stadt.",
-    "Gäste aus anderen easygames: Zotik der Fuchs und Jannis von der Bunten Insel mit seinem Taschi – sie starten auf Wunsch ihr Spiel.",
-    "Fans: Viele Bewohner haben einen Lieblingssender und erzählen, welcher Song dort gerade wirklich läuft, manchmal mit einem echten Musikfakt aus Wikipedia.",
-    "Fan-Fritzi ist dein Superfan: Er läuft dir hinterher und will ein Autogramm oder ein Selfie. Mit „Bitte lass mich kurz in Ruhe“ hat er erst mal Pause.",
-    "Die Journalisten Jana Funk und Ole Beat kommen für ein kurzes Interview auf dich zu (10 Funken, einmal am Tag) und haben Musikfakten und Tipps aus dem Magazin dabei.",
-    "Im Café Funkwelle gibt es Kaffee, auf den Straßen fahren Autos – sie halten an, wenn du davor stehst."
-   ]
-  },
-  {
-   "t": "Die Sender-Clubs",
-   "p": [
-    "Jeder der 13 Sender hat einen eigenen Club mit eigener Ausstattung: Bühne mit Schlagzeug und Ziegelwand bei Rockradio24, Graffiti und Ghettoblaster bei Rapradio24, Glitzervorhang bei Schlagerpop24, Schallplattenwand bei Kultradio24, Weihnachtsbaum mit Schnee und Kamin bei Christmasradio24, Regenbogen und Luftballons bei RadioFloh!, Gaming-Plätze bei Zocker-FM, Weltkarte bei YourTime-FM, Galerie bei Special-Radio, Chart-Wand mit den Top 10 bei Chartradio24 und Social-Media-Wand bei RicoReWi Radio. Im Club läuft immer dieser Sender live."
-   ],
-   "list": [
-    "Tanzfläche aus Leuchtfliesen: Stell dich darauf und wähle „Tanzen“ – alle 6 Sekunden gibt es einen Funken.",
-    "DJ am Pult: Sprich ihn an, er sagt dir, welcher Song gerade läuft.",
-    "Wunsch-Terminal neben dem Ausgang: Song im Musikpool suchen und wünschen, dazu das laufende Hörer-Voting („was läuft als Nächstes?“) – wie auf der Homepage.",
-    "Bar und Lounge zum Abhängen, Bildschirm mit dem aktuellen Song.",
-    "Ausgang: bringt dich vor die Tür des Clubs zurück.",
-    "Bildschirm an der rechten Wand: Charts des Senders ansehen und mit 👍 oder 👎 abstimmen.",
-    "An der Bar: Club-Chat mit der Hörer-Wand dieses Senders.",
-    "Info-Wände mit Live-Inhalten von laut.fm: hinten „Jetzt im Programm“ mit Hörerzahl und „Top-Künstler“, vorne „Zuletzt gespielt“ und der Steckbrief.",
-    "Am Steckbrief (vorne links) öffnet „Aktion“ alles über den Sender: Beschreibung, Genres, Sendeplan von heute, Top-Künstler, zuletzt gespielte Songs und Links zu laut.fm, Website und Instagram."
-   ]
-  },
-  {
-   "t": "AnMaCha City und das Podcast-Studio",
-   "p": [
-    "Im Studio sitzen Andrew und Marco am Mikrofon. Sprich sie an – sie erzählen vom AnMaCha-Podcast und starten auf Wunsch das Spiel „AnMaCha – Der Podcast“. Auch die Konsole rechts im Studio startet es. Im Studio läuft AnMaCha24."
-   ]
-  },
-  {
-   "t": "Spielhalle",
-   "p": [
-    "Zwölf Automaten starten andere easygames: Kart Rush, Das Quiz!, Funk-Minigolf, AnMaCha Casino, Snake 3D, Royal Radio Match, Flipper, Tower Defense, Krawallvögel, Koffer DEALER, Radio Maze und Undercover. Stell dich vor einen Automaten und wähle „spielen“. Mit der Zurück-Taste des Browsers oder der App kommst du wieder in die Welt; dein Platz in der Stadt bleibt gespeichert."
-   ]
-  },
-  {
-   "t": "Deine Wohnung",
-   "p": [
-    "Im Haus „Mein Zuhause“ wohnst du. Anfangs stehen dort Bett, Teppich und Fenster. Alles, was du im Shop unter „Wohnung“ kaufst, steht sofort an seinem Platz: Sofa, Sessel, Couchtisch, Beistelltisch, Pflanzen, Lampe, Stuhl, Holzschrank, Sender-Poster und die Radio-Box, die deinen Lieblingssender spielt. In der Mitte des Zimmers öffnet „Wohnung einrichten“ direkt den Möbel-Shop."
-   ]
-  },
-  {
-   "t": "Funken, Shop und Aufgaben",
-   "list": [
-    "Funken ✨ liegen leuchtend in der Stadt; eingesammelte erscheinen nach anderthalb Minuten neu.",
-    "Tanzen im Club bringt Funken, jede erledigte Tagesaufgabe 15 bis 30 Funken, jeder neue Tag 20 Funken Bonus.",
-    "Shop: Hüte und Brillen (Basecap, Mütze, Sonnenbrille, Stirnband, Helm, Zylinder, Krone), Tänze (Ninja-Pose, Boxer, Rolle), Farbpakete (Neon, Gold & Silber) und Möbel.",
-    "Gekaufte Hüte setzt du im Figurenstudio auf, Farbpakete erweitern dort alle Farbwahlen.",
-    "Aufgaben: Jeden Tag drei neue, zum Beispiel drei Clubs besuchen, 60 Sekunden tanzen, 15 Funken sammeln, mit drei Bewohnern reden oder 500 Meter laufen."
-   ]
-  },
-  {
-   "t": "Deine Figur gestalten",
-   "p": [
-    "Im Studio (Titelbild → Figur oder Menü → Figur & Outfits) siehst du deine Figur groß in 3D. Ziehen dreht sie, die Musiktaste lässt sie tanzen."
-   ],
-   "list": [
-    "Person: 16 Gesichter, passend zu jedem Körper.",
-    "Outfit: über 20 Kleidungsstile, viele gratis, besondere für Funken.",
-    "Statur: fünf Körperformen, fünf Größen, acht Hauttöne oder eine eigene Farbe.",
-    "Haare und Farben: Haare, Oberteil, Hose oder Rock und Schuhe frei einfärben. „Original“ stellt die Fotofarbe wieder her.",
-    "Kopf: Hüte, Brillen, Kopfhörer und mehr.",
-    "Zufall würfelt einen kompletten Look, der Pfeil im Kreis macht alles rückgängig.",
-    "„Comic-Figur“ führt zur Baukasten-Figur mit Frisuren und Mustern."
-   ]
-  },
-  {
-   "t": "Live mit allen",
-   "list": [
-    "Alle Spieler eines Ortes (Stadt, jeder Club, Studio, Spielhalle) sehen sich gegenseitig. Ist ein Ort sehr voll (30 Leute), öffnet automatisch ein zweiter Raum.",
-    "Deine Wohnung ist privat – dort bist du allein.",
-    "Oben zeigt „🌐 … online“, wie viele gerade da sind. Ein Tipp darauf öffnet „Wer ist online“: Dort siehst du alle mit ihrem Ort und kannst mit „Hinreisen“ direkt zu ihnen.",
-    "„Freunde einladen“ teilt einen Link, der direkt an deinen Ort führt.",
-    "Störende Spieler blendest du unter „Hier bei dir“ mit „Ausblenden“ für dich aus.",
-    "Verständigen: Emotes, feste Sätze („Sagen“) und der Chat.",
-    "Steh nah bei einem anderen Spieler und wähle „Aktion“: Herz schenken, abklatschen, anstoßen, zusammen tanzen, als Freund merken oder ausblenden. Freunde stehen in „Wer ist online“ oben und du bekommst Bescheid, wenn sie da sind.",
-    "Party-Bonus: Tanzen andere Spieler im selben Club mit, gibt es doppelt so schnell Funken."
-   ]
-  },
-  {
-   "t": "Speichern",
-   "p": [
-    "Name, Aussehen, Funken, Käufe, Lieblingssender, Aufgaben und dein Platz in der Stadt werden automatisch auf dem Gerät gespeichert. In den Einstellungen kannst du den Spielstand mit deinem Google-Konto sichern und auf anderen Geräten weiterspielen. Dort stellst du auch die Grafik (Schnell, Normal, Hoch) und die Radio-Musik ein."
-   ]
-  },
-  {
-   "t": "Raum-Chat",
-   "p": [
-    "Mit T (PC) oder 💬 (Handy) öffnest du den Raum-Chat. Was du schreibst, lesen alle, die gerade am selben Ort sind – als Zeile im Chat und als Sprechblase über deiner Figur.",
-    "Der Chat wird nicht gespeichert: Nach einem Neustart des Spiels ist er leer. Links, Kontaktdaten und Beleidigungen werden blockiert; störende Spieler schaltest du im Online-Fenster stumm. Mit 📝 kommst du zur Hörer-Wand von ricorewi-radio.de."
-   ]
-  },
-  {
-   "t": "RicoReWi Mall",
-   "p": [
-    "Die Mall liegt im Osten der Stadt (Turm an der Ostseite, Eingang nach Westen). Drinnen gibt es drei Läden:",
-    "Merch Store: T-Shirts (60 ✨) und Hoodies (90 ✨) mit dem Logo jedes Senders – einmal gekauft, jederzeit wieder anziehbar. Salon Haarscharf: neue Frisur, Haarfarbe oder Bart für je 15 ✨. Ink & Radio Tattoo: zehn echte Motive an Ober- oder Unterarmen, Weglasern kostet 10 ✨."
-   ]
-  },
-  {
-   "t": "Freibad",
-   "p": [
-    "Die Bushaltestelle „Linie 24“ steht an der Ostseite der Stadt. Der Bus bringt dich ins Freibad mit großem Becken, Kinderbecken, Sprungturm, Rutsche, Liegewiese und Pool-Bar mit YourTime-FM.",
-    "Im Becken schwimmst du automatisch, Springen geht dort nicht. Vom Sprungturm springst du mit „Aktion“ am Turmfuß."
-   ]
-  },
-  {
-   "t": "Autofahren",
-   "p": [
-    "Bunte Autos stehen am Straßenrand. „Aktion“ daneben = einsteigen. Das Auto fährt in die Richtung, in die du den Stick bzw. WASD drückst; die Kamera folgt von hinten. Umschalt/RT gibt mehr Gas, nochmal „Aktion“ = aussteigen. Fußgänger und Gebäude bremsen dich aus."
-   ]
-  },
-  {
-   "t": "Gäste aus anderen Spielen",
-   "p": [
-    "Neben Zotik und Jannis besuchen dich AERU, der kleine Winddrache aus „AERU – Die Sterneninseln“, und die Brainrots aus „Brainrot Parkour“ (z. B. Pinguino Spaghettino, Hippo Ballerina, Raccoonini) – in der Stadt, im Freibad und in der Mall. Sprich sie an, sie reimen auf Italienisch und laden dich in ihr Spiel ein."
-   ]
-  },
-  {
-   "t": "Leben wie in RicoLife",
-   "p": [
-    "RicoLife ist jetzt Teil von RicoReWi World. Oben neben den Funken zeigt das ❤️-Feld deine Stimmung und sieben Bedürfnisse: Hunger, Energie, Hygiene, Blase, Soziales, Spaß und Komfort. Sie sinken langsam, solange du spielst.",
-    "Aufgefüllt werden sie durch Möbel in deinem Haus (Bett, Kühlschrank und Herd, Dusche, Toilette, Sofa, Fernseher, Stereoanlage …) und durch die Welt: Café und Pool-Bar, Tanzen im Club, Schwimmen, Gespräche und Chat. Mit L oder dem ❤️-Feld öffnest du „Mein Leben“; dort kannst du das Tempo der Bedürfnisse auf „Gemütlich“ stellen oder ganz abschalten."
-   ]
-  },
-  {
-   "t": "Stimmung und Fähigkeiten",
-   "p": [
-    "Stimmungen wie „Ausgeschlafen“, „Frisch geduscht“, „Köstliches Essen“ oder „Müde“ ergeben deine Emotion. Konzentriert oder inspiriert lernst du schneller.",
-    "Zwölf Fähigkeiten steigen durch Tun bis Stufe 10: Kochen (neue Rezepte), Fitness, Malerei, Musik, Charisma, Handwerk, Gartenarbeit, Schreiben, Programmieren, Angeln, Fotografie und Logik. Jede neue Stufe bringt Funken."
-   ]
-  },
-  {
-   "t": "Kochen",
-   "p": [
-    "Am Kühlschrank oder Herd „Kochen“ wählen. Die Zutaten kosten ein paar Funken; mit höherer Kochkunst werden Nudeln, Curry, Lasagne, Maki-Platte und der Festtagsbraten frei. Anfangs brennt auch mal etwas an."
-   ]
-  },
-  {
-   "t": "Dein Grundstück bauen",
-   "p": [
-    "„🏠 Nach Hause“ bringt dich zu deinem Grundstück mit Starterhaus (Bad, Küche, Wohn- und Schlafzimmer, Garten). Am Tor oder mit „🔨 Bauen“ (Taste B) beginnt der Baumodus: Die Kamera schaut von oben, das Zielfeld liegt in der Bildmitte und wandert mit Stick/WASD.",
-    "Katalog: über 140 Objekte aus RicoLife in Funken, dazu Türen, Fenster, 13 Böden und Wandfarben (auch in Senderfarben). Wände ziehst du mit zwei Aktionen (Anfang, Ende), Böden ebenso als Rechteck. Verschieben hebt ein Objekt auf, Drehen dreht es, Abreißen/Verkaufen gibt 85 % zurück, Rückgängig nimmt Schritte samt Funken zurück. Möbel der alten Wohnung liegen im Inventar 🎁."
-   ]
-  },
-  {
-   "t": "Berufe",
-   "p": [
-    "Unter „Mein Leben“ wählst du einen Beruf: Gastronomie (Arbeitsort Café am Platz in der Stadt) oder Medien bei RicoReWi Radio (Arbeitsort RicoReWi-Radio-Club). Dort erscheint „💼 Schicht beginnen“.",
-    "In jeder Schicht passieren zwei Dinge, bei denen du entscheidest – Fähigkeiten helfen. Danach gibt es Lohn in Funken und Leistung; bei 100 % Leistung und passenden Fähigkeiten wirst du befördert, bis zur Café-Leitung bzw. Senderdirektion. Höchstens zwei Schichten am Tag."
-   ]
-  },
-  {
-   "t": "Ereignisse und Freundschaften",
-   "p": [
-    "Ab und zu passiert etwas: ein Radio-Quiz, ein Straßenmusiker, ein Stromausfall, ein Kochwettbewerb … Deine Entscheidung bringt Funken, Stimmungen oder Fähigkeitspunkte.",
-    "Bei Bewohnern führt „💬 Mehr …“ zu sozialen Handlungen: Vorstellen, Plaudern, Witze, Komplimente, tiefe Gespräche und mehr. So entstehen Freundschaften, die in „Mein Leben“ unter „Bekannte“ stehen."
-   ]
-  },
-  {
-   "t": "Räume besuchen und zeigen",
-   "p": [
-    "Dein Grundstück ist zugleich dein Raum, den andere Spieler besuchen können – auch wenn du gerade nicht da bist. Unter Menü → 🏠 Räume → „Mein Raum“ gibst du ihm einen Namen und stellst ein, wer hinein darf: alle, nur Freunde oder niemand (privat).",
-    "„🔥 Beliebt“ zeigt die Räume mit den meisten Besuchern und Likes, „🎉 Jetzt los“ die, in denen gerade jemand ist, „⭐ Freunde“ die deiner Freunde. In einem fremden Raum kannst du Möbel benutzen (hinsetzen, tanzen, fernsehen …) und ihn in der Befehlsliste mit ❤️ liken. Bauen kann nur der Besitzer."
-   ]
-  },
-  {
-   "t": "Profile, Freunde, Nachrichten, Geschenke",
-   "p": [
-    "Jeder Spieler hat ein Profil mit Stufe, Stimmung, Beruf, besten Fähigkeiten, Lieblingssender und einem kurzen Text (Menü → 👤 Mein Profil). Tipp einen Spieler an und wähle „👤 Profil“.",
-    "Dort schickst du eine Freundschaftsanfrage, schreibst private Nachrichten, machst Geschenke (Funken oder Deko für sein Haus) oder lädst in deinen Raum ein. Post kommt beim nächsten Online-Besuch an; das ✉️ oben zeigt, wie viel Neues da ist. Nachrichten bleiben nur auf deinem Gerät gespeichert. Links, Telefonnummern, Kontaktdaten und Beleidigungen werden blockiert; mit 🚫 blendest du jemanden ganz aus."
-   ]
-  },
-  {
-   "t": "Paartanz und Gruppentanz",
-   "p": [
-    "Tipp einen Spieler an und wähle „💃 Zum Tanz auffordern“, dann den Tanz (Clubtanz, Hände hoch, Ninja-Moves, Boxer-Groove). Nimmt die andere Person an, stellt ihr euch gegenüber und tanzt zusammen.",
-    "„🎉 Gruppentanz starten“ in der Befehlsliste (Stadt, Clubs, Räume, Freibad) lädt alle in der Nähe ein – ein leuchtender Ring zeigt die Tanzfläche, 40 Sekunden lang können alle „Mitmachen“. Gemeinsames Tanzen füllt Spaß und Soziales und bringt Funken (bis zu 40 am Tag, beim Gruppentanz je nach Größe extra)."
-   ]
-  },
-  {
-   "t": "Partys",
-   "p": [
-    "Unter Menü → 🏠 Räume → „Mein Raum“ kündigst du eine Party mit Motto für 1 bis 3 Stunden an. Dein Grundstück bekommt Discokugel, bunte Strahler und eine Leuchtschrift; die Party steht ganz oben in der Raumliste und alle Spieler bekommen eine Meldung mit 🎉-Knopf oben. Höchstens sechs Partys am Tag."
-   ]
-  },
-  {
-   "t": "Gästebuch",
-   "p": [
-    "In jedem Raum gibt es in der Befehlsliste „📖 Gästebuch“. Besucher hinterlassen einen Gruß (gefiltert wie der Chat), der Besitzer bekommt eine Meldung und kann Einträge löschen."
-   ]
-  },
-  {
-   "t": "Crews",
-   "p": [
-    "Menü → 🏴 Crew: Gründe eine Crew (200 Funken) mit Namen, Zeichen und Farbe – offen für alle oder nur auf Anfrage – oder tritt einer bestehenden bei („Crews finden“). Das Crew-Zeichen steht bei allen anderen unter deinem Namen. Mitglieder haben eine gemeinsame Pinnwand; die Leitung nimmt Anfragen an und kann Mitglieder entfernen. Du kannst in einer Crew sein; verlässt die Leitung die Crew, übernimmt das älteste Mitglied."
-   ]
-  },
-  {
-   "t": "Tagesbonus, Stufen und neue Kleidung",
-   "p": [
-    "Beim ersten Start am Tag gibt es den Tagesbonus: 20, 30, 40 … bis 120 Funken an Tag 7 plus ein Deko-Geschenk. Wer einen Tag auslässt, beginnt wieder bei Tag 1.",
-    "Stufen steigen mit Fähigkeiten, Aufgaben, Freunden und Likes. Jede Stufe bringt Funken, manche zusätzlich Partyhut (2), Muster (3, 6, 12), Neonfarben (4), Blumenkranz (5), Ninja-Pose (8), Heiligenschein (10), Gold & Silber (15) oder die Krone (20).",
-    "Neu im Shop: acht Stoffmuster (Ringel, Längsstreifen, Punkte, Karo, Diagonal, Tarnmuster, Radiowellen, Sterne) mit eigener Musterfarbe für Oberteil und Hose, dazu Partyhut, Cowboyhut, Hasenohren, Blumenkranz, Baskenmütze, Weihnachtsmütze, Teufelshörner und Heiligenschein."
-   ]
-  },
-  {
-   "t": "Haustiere",
-   "p": [
-    "Im 🐾 Pfötchen-Paradies in der Mitte der RicoReWi Mall adoptierst du ein Tier: Hund, Katze, Hase, Fuchs, Papagei, Pinguin oder Babydrache – jeweils in mehreren Farben, mit eigenem Namen. Bis zu drei Tiere; eins begleitet dich, die anderen warten zu Hause.",
-    "Dein Tier folgt dir überall hin, der Papagei sitzt auf deiner Schulter, und andere Spieler sehen es. Tanzt du, tanzt es mit; sitzt oder schläfst du, macht es Pause. In der Befehlsliste (Name des Tiers) wirfst du den Ball, fütterst (3 ✨), streichelst, bürstest (2 ✨) oder lässt es warten.",
-    "Hunger, Spaß und Pflege sinken langsam. Mit jeder Zuwendung wächst die Freundschaft – bei 10, 25 und 50 lernt es Männchen, Rolle und Tanzen. Zu Hause schläft es im Körbchen (Katalog → 🐾 Tiere) und frisst aus dem Napf (Aktion „Napf füllen“)."
-   ]
-  },
-  {
-   "t": "Buch- und Märchenfiguren im RadioFloh!-Club",
-   "p": [
-    "Im Club von RadioFloh!, dem Kinder- und Familienradio, wohnen Figuren aus berühmten alten Kinderbüchern und Märchen: Max und Moritz, der Struwwelpeter, Heidi, Pinocchio (seine Nase wächst, sobald er ins Erzählen kommt), Alice mit der Grinsekatze (die immer wieder verschwindet), Nils Holgersson mit Gänserich Martin, Rotkäppchen mit dem inzwischen friedlichen Wolf, die Bremer Stadtmusikanten, der gestiefelte Kater und der Froschkönig.",
-    "Alle Geschichten sind gemeinfrei – ihre Autorinnen und Autoren sind seit über 70 Jahren tot. Die Figuren sind nach den Original-Büchern gestaltet, nicht nach späteren Filmen oder Zeichentrickserien. Sprich sie an: Sie erzählen von ihrer Geschichte."
-   ]
-  },
-  {
-   "t": "Lebendige Stadt: Ereignisse, Wetter und Sammeln",
-   "p": [
-    "Alle sechs Minuten passiert etwas in RicoReWi City – für alle Spieler gleichzeitig. Ein Banner oben kündigt es 45 Sekunden vorher an: ✨ Funkenregen am Brunnen (fallende Funken einsammeln), 💃 Flashmob am Brunnen (mittanzen bringt 15 Funken), 🔎 Schatzsuche (fünf goldene Schallplatten unter Lichtsäulen finden) und 🎆 Feuerwerk über dem Funkturm.",
-    "Das Wetter wechselt alle paar Minuten und ist für alle gleich: im Winter fällt Schnee, sonst gibt es ab und zu Regen. Im Dezember steht ein geschmückter Weihnachtsbaum am Platz, dazu ein Weihnachtsmarkt mit Kinderpunsch, Lebkuchen, Crêpes, Liebesäpfeln und Maronen (je 2 Funken) – und Lichterketten hängen zwischen den Laternen.",
-    "Im Winter steht in der Befehlsliste „❄️ Schneeball werfen“. Triffst du Bewohner, werfen sie manchmal zurück; triffst du andere Spieler, sehen sie den Treffer auf ihrem Bildschirm.",
-    "Überall in der Stadt liegen 20 goldene Schallplatten versteckt. Jede bringt 8 Funken; wer alle findet, bekommt 100 Funken und die Krone.",
-    "Tauben auf dem Platz flattern auf, wenn du ihnen zu nahe kommst. Schritte, Stadtrauschen, Vögel und Feuerwerk kannst du in den Einstellungen unter „Umgebungsgeräusche“ ausschalten."
-   ]
-  },
-  {
-   "t": "Douze Points Arena – das Song-Contest-Haus",
-   "p": [
-    "Östlich vom Platz, neben dem Podcast-Studio, steht die Douze Points Arena: eine Eventhalle im Song-Contest-Stil von RicoReWi Radio, YourTime-FM und AnMaCha24 – mit großer Bühne, LED-Wand, Laufsteg, B-Bühne, Lichtrig, Tribünen voller Fans und Fahnen aus ganz Europa. Auf der Karte heißt sie „🎤 Douze Points Arena“.",
-    "Am Sender-Pult wählst du, welcher der drei Sender in der Arena läuft. Am Terminal „ESC-News & Insights“ findest du aktuelle Nachrichten aus Song-Contest-Fanblogs, sortiert nach Vorentscheiden, Halbfinale & Finale sowie Acts & Kandidaten, dazu die Termine mit Countdown und viele Hintergrundfakten. Antippen öffnet den ganzen Beitrag direkt im Spiel (so, wie ihn der Blog in seinem Newsfeed anbietet); auf Wunsch auch die Originalseite im Spiel-Fenster. Die Schlagzeilen laufen auch als Laufband an den Tribünen.",
-    "Über die Treppen kommst du auf die Bühne. Auf der B-Bühne startest du einen eigenen Auftritt: Die Scheinwerfer folgen dir, es gibt Pyro und Konfetti (einmal am Tag 20 Funken). Alle 75 Sekunden gibt es außerdem einen Show-Moment für alle.",
-    "Am Quiz-Pult warten jeden Tag fünf Fragen rund um den Song Contest – jede richtige Antwort bringt 3 Funken, alle fünf richtig noch 10 extra.",
-    "Auf der Bühne tritt alle 50 Sekunden ein anderes Land auf: eine Fan-Sängerin oder ein Fan-Sänger in den Landesfarben mit Tanzgruppe läuft über den Laufsteg zur B-Bühne, der LED-Boden und die Leucht-Bögen leuchten in den Landesfarben, im Refrain gibt es Pyro und Konfetti. Die Auftritte sind ausgedacht – die echten Auftritte laufen im ESC-Kino nebenan. Am Stand „Fan-Snacks“ gibt es Hotdog, Getränke, Nachos, Eis und Popcorn."
-   ]
-  },
-  {
-   "t": "ESC-Museum & Kino",
-   "p": [
-    "In der Douze Points Arena führt hinten links eine leuchtende Tür ins ESC-Museum & Kino. Der Kinosaal hat ansteigende Reihen voller Fans aus aller Welt, Plakate der Gastgeberstädte und Fahnen unter dem Sternenhimmel. Videos vom offiziellen YouTube-Kanal „Eurovision Song Contest“ laufen direkt auf der großen Leinwand – du kannst weiter herumlaufen und dich über „🍿 Platz nehmen“ an jeder Reihe auf einen freien Sessel setzen. Je weiter du weggehst, desto leiser wird der Ton.",
-    "An der Snack-Theke kaufst du Popcorn, Nachos, ein Getränk, einen Hotdog oder Eis – du hältst es dann wirklich in der Hand (andere sehen das auch). „Essen“ nimmt einen Bissen, im Sitzen genießt du von allein. Im Kino stellst du den Snack auf die Ablage an der Armlehne und nimmst ihn später wieder.",
-    "Am Mediathek-Terminal startest du die neuesten Uploads, die Playlist aller Uploads oder suchst frei nach Interpreten, Songs, Ländern und Shows. Oben zeigt ein Balken, was läuft, mit Quelle, Pause, Weiter, Stopp und „auf YouTube öffnen“. Beim ersten Video fragt das Spiel einmal, ob die Videos von YouTube geladen werden dürfen.",
-    "Im Museum hängen alle Ausgaben von 1956 bis 2026 als Tafeln an den Wänden – mit Gastgeberstadt, Siegerland, Interpret und Song. Antippen sucht die Show oder den Siegersong. Dazu gibt es die Länder-Wand (Siege nach Ländern), eine Info-Wand und die Siegerhalle mit dem Kristall-Mikrofon. Im Menü findest du außerdem alle Ausgaben und Länder zum Durchblättern."
-   ]
-  },
-  {
-   "t": "Alles bleibt im Spiel",
-   "p": [
-    "Links zu anderen Seiten öffnen sich in einem Fenster im Spiel, YouTube-Videos laufen im ESC-Kino. Manche Seiten erlauben keine Anzeige in anderen Seiten – dann bleibt das Fenster leer.",
-    "Sitzen, Liegen und Chillen auf Möbeln sind sauber animiert: aufrecht sitzen, zurückgelehnt chillen, im Bett schlafen oder mit den Händen hinter dem Kopf entspannen."
-   ]
-  },
-  {
-   "t": "RicoReWi Kino",
-   "p": [
-    "Im Osten der Stadt (gegenüber der Douze Points Arena, neben der Mall) steht das RicoReWi Kino mit Glasfassade und Programm-Anzeige. Im Foyer gibt es Snack-Theke, Sofas, Plakatwand „Jetzt im Kino“ und Programm-Terminals, dahinter Saal 1 mit großer Leinwand, ansteigenden Reihen und Fans auf vielen Plätzen.",
-    "Am Programm-Terminal wählst du Filme nach Kategorien (Action, Komödie, Horror, Thriller & Krimi, Drama, Sci-Fi & Fantasy, Familie & Kinder, Liebe, Western & Abenteuer, Doku, Trailer) oder suchst frei. Die Filme kommen kostenlos und legal von den YouTube-Kanälen Netzkino, Moviedome, weloadtv, Dzango und KinoCheck und laufen auf der Leinwand im Saal – du kannst dabei herumlaufen, dich setzen und Snacks essen. Mit „▶ Netzkino“ usw. läuft das ganze Programm eines Anbieters am Stück (⏭ für den nächsten Film). Das Programm wächst jede Stunde."
-   ]
-  },
-  {
-   "t": "Karaoke-Bar „Mic Drop“",
-   "p": [
-    "Im Westen der Stadt (hinter der Spielhalle) liegt die Karaoke-Bar „Mic Drop“ mit Bühne, Mikrofon, Leinwand, Diskokugel, Bar, Lounge und Gästen an den Tischen. An der Jukebox suchst du einen Karaoke-Song aus (Sing King, KaraFun über YouTube), dann geht es ans Mikro auf der Bühne: „🎤 Ans Mikro – mitsingen!“. Einmal am Tag gibt ein ganzer Auftritt 15 Funken.",
-    "Das leuchtende Portal führt direkt ins Castingshow-Spiel SHOW ME YOUR VOICE – dort singst du wirklich vor der Jury."
-   ]
-  },
-  {
-   "t": "Visual Radio in den Clubs",
-   "p": [
-    "In jedem Radio-Club läuft an der rechten Wand das Visual Radio des Senders – dasselbe wie auf ricorewi-radio.de mit Cover, Musikvideo und Songtext. Der Ton kommt weiter vom Radio im Spiel."
-   ]
-  },
-  {
-   "t": "Steuerung wie auf der Konsole",
-   "p": [
-    "Auf dem Handy liegen rechts ruhige, durchsichtige Tasten: groß die Aktion, daneben Springen, darüber Befehle, Emotes und Chat. Handy und Menü sitzen oben rechts. Am Controller: A Aktion, B Zurück, X Springen, Y Emotes.",
-    "Im Kinosessel (RicoReWi Kino und ESC-Kino) schaust du automatisch auf die ganze Leinwand, egal in welcher Reihe du sitzt. „🎥 Kamera frei drehen“ schaltet zurück auf die normale Ansicht."
-   ]
-  },
-  {
-   "t": "Offene Stadt: Freibad und Festplatz zu Fuß",
-   "p": [
-    "Das Freibad liegt jetzt direkt im Süden der Stadt: Lauf durch die Gasse zwischen den Clubs (Wegweiser „🏖️ Freibad geradeaus“). Im Freibad wechselt das Radio auf YourTime-FM.",
-    "Im Westen liegt der Festplatz – durch die Gasse zwischen Spielhalle und Wohnhaus. Bus und Karte bringen dich auf Wunsch auch direkt hin."
-   ]
-  },
-  {
-   "t": "Weihnachtsmarkt, Kirmes und Konzerte",
-   "p": [
-    "Vom 20. November bis 6. Januar steht auf dem Festplatz der Weihnachtsmarkt: Holzbuden mit Lichterketten und Schnee auf den Dächern, Glühwein-Pyramide, großer Baum und Kinderkarussell. Glühwein, Punsch, Crêpes, Bratwurst, gebrannte Mandeln und Lebkuchen hältst du echt in der Hand.",
-    "Von März bis Oktober ist Kirmes: Riesenrad, Kettenkarussell, Autoscooter, Losbude, Zuckerwatte und Bratwurst. Fahrgeschäfte kosten 1–2 Funken – einfach hingehen und mitfahren; Laufen oder „Zurück“ zum Aussteigen.",
-    "Das ganze Jahr spielt auf der Open-Air-Bühne alle drei Minuten ein neuer Live-Act mit Lichtshow und LED-Wand – das Radio wechselt passend zum Act, sobald du vor der Bühne stehst."
-   ]
-  },
-  {
-   "t": "Deine Wohnung",
-   "p": [
-    "„Deine Wohnung betreten“ bringt dich direkt hinter deine Haustür in die Wohnung. Rundherum liegt ein Innenhof mitten in RicoReWi City. Mit „🏙️ Raus in die Stadt“ an der Tür geht es zurück."
-   ]
-  },
-  {
-   "t": "Fester Name mit Google",
-   "p": [
-    "Wenn du dich im Titelbild über „Konto“ mit Google anmeldest, wird dein Name fest für dich reserviert: Er erscheint auf jedem Gerät automatisch und niemand sonst kann ihn benutzen. Über „Ändern“ kannst du einen anderen freien Namen wählen – der alte wird dann wieder frei."
-   ]
-  },
-  {
-   "t": "Echte Stadtbewohner",
-   "p": [
-    "Die Leute in der Stadt laufen frei herum, bleiben stehen und quatschen miteinander, joggen, winken dir zu und besuchen Freibad und Festplatz. Sie haben echte Kleidung und Bewegungen (Gehen, Laufen, Reden, Lachen, Tanzen, Klatschen, Sitzen)."
-   ]
-  },
-  {
-   "t": "Echte Figuren und Kleiderschrank",
-   "p": [
-    "Deine Figur und alle Bewohner sind echte Menschen mit echten Bewegungen. Im Figurenstudio wählst du aus über 20 Outfits – viele gratis, besondere (Street, Uniformen, Köchin, Kurier …) für Funken – und mischst sie mit Gesicht, Statur und eigenen Farben.",
-    "Neue Emotes für echte Figuren: Shuffle, Disco-Tanz, Klatschen, Lachen, Selfie, Erzählen und Anstoßen."
-   ]
-  },
-  {
-   "t": "Club-Cooee-Feeling: Posen, Zusammen tanzen, Fotomodus",
-   "p": [
-    "In den Clubs leuchten Pose-Punkte rund um die Tanzfläche – drauflaufen und Aktion drücken.",
-    "Sprich einen Bewohner an und wähle „💃 Zusammen tanzen“ – ihr tanzt synchron.",
-    "📸 Fotomodus (Menü): Pose und Kamera wählen, einfrieren und ein Foto im Hochformat mit RicoReWi-World-Rahmen speichern oder teilen."
-   ]
-  },
-  {
-   "t": "Stadtpark und Strand",
-   "p": [
-    "Im Norden (Gasse zwischen den Clubs) liegt der Stadtpark: See zum Schwimmen mit Tretbooten, Spielplatz mit Schaukel, Rutsche und Wippe, Fußballplatz mit echtem Ball und zwei Mitspielern (Tor = 3 Funken), Eisdiele, Bänke und Picknickdecken.",
-    "Im Osten liegt der Strand: Meer zum Schwimmen, Beach Bar, Liegen mit Sonnenschirmen, Beachvolleyball gegen Lena und Noah, Steg mit Bananenboot und ein Lagerfeuer."
-   ]
-  },
-  {
-   "t": "RicoReWi Music & Media",
-   "p": [
-    "Das Studio neben der Arena zeigt die eigenen Songs von RicoReWi Music & Media: Release-Wand mit echten Covern, großer Bildschirm mit mitlaufendem Songtext, Mischpult, Gesangskabine mit ON AIR, Plattenspieler und Jukebox.",
-    "Überall im Spiel kannst du statt Radio „🎵 RicoReWi Music“ hören (Radio-Fenster oder Menü): Autoplay mit Weiter/Zurück, Zufall, Releases und Künstler. 📻 schaltet zurück zum Radio."
-   ]
-  },
-  {
-   "t": "Kino: Kasse und Kino-Chat",
-   "p": [
-    "An der Kinokasse im Foyer kaufst du für 3 Funken eine Karte für einen Film aus dem Tagesprogramm – der Film startet automatisch, sobald du Saal 1 betrittst. Selbst aussuchen geht weiterhin am Programm-Terminal.",
-    "Im Kino und in der Karaokebar ist der Chat ein Kino-Chat: Andere Spieler schreiben mit und die Zuschauer reagieren auf das, was du schreibst."
-   ]
-  },
-  {
-   "t": "Echte ESC-Auftritte in der Arena",
-   "p": [
-    "In der Douze Points Arena laufen – nach einmaliger Zustimmung – echte Auftritte vom offiziellen Eurovision-Kanal mit Ton auf der großen LED-Wand, in zufälliger Reihenfolge. Die Figuren auf der Bühne performen passend dazu: Intro, Laufsteg, B-Bühne mit Show-Moment, Verbeugung."
-   ]
-  },
-  {
-   "t": "Essen und Trinken",
-   "p": [
-    "Hast du etwas gekauft, zeigt die A-Taste (✋) das Essen/Trinken an, wenn nichts anderes in der Nähe ist. Im Sitzen isst deine Figur von allein."
-   ]
-  },
-  {
-   "t": "Neo City",
-   "p": [
-    "Im Nordwesten der offenen Welt liegt Neo City, die Stadt der Zukunft. Du kommst über die neue Nordstraße hinter den Clubs und durch das große Tor hinein – oder per Karte, Bus und Flugauto."
-   ],
-   "list": [
-    "Neo Plaza mit Holo-Globus, Nullturm mit Lichtstrahl, Schwebebahn und Luftverkehr in drei Höhen.",
-    "Skyport: Landeplätze mit fliegenden Autos (Komet, Manta, Atlas Taxi). Ein weiteres steht an der Südstraße der Innenstadt.",
-    "Neonmarkt mit Snacks, Kaffee und dem Ausrüster „Plasma & Co“.",
-    "Skyring-Rennen: durch elf leuchtende Ringe fliegen, Bestzeit wird gespeichert."
-   ]
-  },
-  {
-   "t": "Fliegende Autos",
-   "list": [
-    "Einsteigen mit „Aktion“, lenken wie beim normalen Auto.",
-    "Steigen: Leertaste, X am Controller oder ▲. Sinken: C, LT oder ▼. Umschalt gibt Schub.",
-    "Du kannst auf Dächern landen. Aussteigen geht nur unten auf der Straße.",
-    "Stehen gelassene Autos kommen von allein an ihren Platz zurück."
-   ]
-  },
-  {
-   "t": "Nexus Lounge",
-   "list": [
-    "Tanzfläche unter freiem Himmel mit DJ, Neon Bar, Lounge und Whirlpool – alle Spieler sehen sich dort live, Tanzen bringt Funken.",
-    "Style-Battle: Motto lesen, über den Laufsteg gehen, drei Emotes oder Posen zeigen, drei Jury-Wertungen bekommen.",
-    "Stuhltanz: gegen fünf Bewohner, wer bei Musikstopp keinen Stuhl hat, ist raus.",
-    "Posenwand und „Posen …“ im Emote-Menü: Die Figur hält still, passend zum Fotomodus.",
-    "Raritäten-Börse: jeden Tag drei andere von zwölf Sammlermöbeln. Aufstellen zu Hause über Bauen → Inventar, verschenken über das Spielermenü."
-   ]
-  },
-  {
-   "t": "Abzeichen",
-   "p": [
-    "Menü → Abzeichen zeigt 24 Abzeichen, zum Beispiel für besuchte Clubs, Freunde, Raritäten, Flüge oder die Story. Bis zu drei davon stehen in deinem Profil."
-   ]
-  },
-  {
-   "t": "Action-Modus (ab 18, freiwillig)",
-   "p": [
-    "Beim ersten Start fragt das Spiel, ob du volljährig bist und den Action-Modus möchtest – mit oder ohne Blut. Ohne Zustimmung bleibt die Welt friedlich wie bisher. Ändern kannst du das jederzeit in den Einstellungen."
-   ],
-   "list": [
-    "Angreifen: F, rechte Maustaste, RT oder der runde Knopf 👊. Waffe wechseln: X, LB/RB oder 🔁.",
-    "Waffen und Munition gibt es bei Eisen-Ede in der Innenstadt und bei Plasma & Co in Neo City: Pistole, MP, Schrotflinte, Plasmawerfer und Schutzweste.",
-    "Treffbar sind nur erfundene Stadtbewohner. Team, Gäste, Märchenfiguren und andere Spieler sind geschützt. In Gebäuden und in der Nexus Lounge gibt es keine Gewalt.",
-    "Fahrende Autos kannst du kapern. Beschädigte Autos qualmen, brennen und explodieren."
-   ]
-  },
-  {
-   "t": "Fahndung und Strafen",
-   "list": [
-    "Straftaten bringen ein bis fünf Sterne. Bei einem Stern will die Polizei dich festnehmen, ab zwei Sternen schießt sie, ab vier kommt der Hubschrauber.",
-    "Entkommen: aus dem Blick der Polizei verschwinden und warten – die Sterne blinken – oder bei „Lack & Weg“ an der Nordstraße für 20 Funken umlackieren.",
-    "Verhaftet: Alle Waffen weg und Kaution. Du stehst vor der Polizeiwache.",
-    "Erledigt: Die Klinik versorgt dich gegen eine Gebühr, deine Waffen behältst du."
-   ]
-  },
-  {
-   "t": "Story: Die letzte Frequenz",
-   "p": [
-    "Neben dem freien Spiel gibt es eine Story mit acht Missionen und zwei Enden. Starten über „Story“ im Titelbild oder im Menü. Vega wartet am gelben Licht auf dem Platz. Du kannst die Story jederzeit pausieren und frei weiterspielen; scheiterst du, bekommst du deine Ausrüstung zurück und versuchst es neu."
-   ]
-  },
-  {
-   "t": "Regenbogenviertel",
-   "p": [
-    "Im Südwesten der offenen Welt, hinter dem großen Regenbogen an der Allee, liegt das Regenbogenviertel: Pride Plaza mit Bühne, Regenbogenhaus, Café, Clubs, Theater Kaleidoskop, Park mit Wasserturm und der Hafen mit Leuchtturm. Du erreichst es zu Fuß, mit dem Auto, per Karte oder Bus. Alles Wichtige steht in der 🌈 Regenbogen-App im Menü.",
-    "Die Geschichte „Ein Leben in allen Farben“ beginnt bei Mo am Café: fünf Kapitel rund um das Regenbogenhaus, danach acht Missionen mit dem Haus Vega und „Die graue Flut“. Als zweite Geschichte gibt es „Gitter und Glitzer“ mit Tarek. Du kannst sie jederzeit pausieren. Das Viertel, die Kiez-Meile und der Märchengarten sind Friedenszonen: Waffen bleiben stecken."
-   ]
-  },
-  {
-   "t": "Arbeiten, Taxi und eigene Geschäfte",
-   "list": [
-    "Schichten in Boutique, Muckibude, Studio, Club Prisma und Regenbogenhaus: drei Situationen, gute Antworten bringen mehr Lohn und Beförderungen. Höchstens drei Schichten am Tag.",
-    "Aufträge (Regenbogen-App): Stationen in der Zeit ablaufen, jeder zahlt einmal am Tag.",
-    "Regenbogen-Taxi: in ein Auto steigen, Fahrgast abholen und ans Ziel bringen. Serien geben Trinkgeld.",
-    "Mein Imperium: Läden, Bars, Clubs und Hotels kaufen, Team und Ausbau bezahlen, Feste und Clubnächte veranstalten. Einnahmen kommen jeden Tag, bis zu sieben Tage rückwirkend."
-   ]
-  },
-  {
-   "t": "Leute, Dating und Drag",
-   "p": [
-    "Figuren im Viertel erzählen dir jeden Tag ein Stück ihrer Geschichte. Leon (One Love Bar) und Finn (Leuchtturm) erzählen in Rückblenden aus den Romanen „Ich bin das Licht“ und „Leuchtfeuer“ von RicoReWi. Beide Bücher kannst du in der Regenbogen-App vollständig lesen.",
-    "Rainbow Match ist ab 18: Dates, Nachrichten, Geschenke, Beziehung, Hochzeit auf der Pride Plaza und Regenbogenfamilie. In der Drag-Liga im Haus Vega stellst du deinen Look zusammen und gewinnst fünf Lip-Sync-Battles."
-   ]
-  },
-  {
-   "t": "Minispiele, Kiez-Meile und Parade",
-   "list": [
-    "Zwölf Minispiele: Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Beinetag, Sauna-Aufguss, Leuchtturm-Licht, Casting-Tag, Turmsprung, Blackout-Party und Toast-Glasur. Richtung mit Pfeilen, Stick oder Tippen, Aktion mit Leertaste, A oder Tippen.",
-    "Kiez-Meile: drei Revuen mit Tanzshows (Boys, Ladies, alle zusammen), Bars und Clubs.",
-    "Samstags von 12 bis 18 Uhr fährt die CSD-Parade mit Festwagen durchs Viertel."
-   ]
-  },
-  {
-   "t": "Märchengarten",
-   "p": [
-    "Im Nordosten: Dornröschens Schloss, Lebkuchenhaus, Rapunzels Turm und der Brunnen des Froschkönigs, dazu Karussell, Trampoline und Rutsche. Jeden Tag liegen dort sieben Sterntaler. Im Radio läuft RadioFloh!."
-   ]
-  },
-  {
-   "t": "Inseln der Farben",
-   "p": [
-    "Im Meer östlich des Strands liegen neun Inseln: Glitzeria, Playa Arcoíris, Lindenhof, Sternwerder Rummel, Rostwerk, Kap Zuflucht, Smaragdland, Wunderland und Perlenbucht. Die Fähre fährt am Leuchtturm im Regenbogenviertel ab und ist kostenlos, fliegen geht auch.",
-    "Auf jeder Insel bittet dich jemand um Hilfe: acht Fundstücke sammeln, mit dem Glitzer-Flitzer durch die Regenbogenringe fliegen, alle einladen und zurückkommen."
-   ]
-  },
-  {
-   "t": "Werkstatt, Rennen und Festwagen",
-   "list": [
-    "Garage Schraubenschlüssel am Westende der Pride-Straße: eigenen Wagen kaufen und tunen (Lack, Felgen, Neon, Fahrwerk, Sound, Extra).",
-    "TV-Show „Aufgemotzt!“: Einmal am Tag berätst du Kundschaft. Achte auf den Wunsch und das Budget.",
-    "Drei Straßenrennen gegen Pia, Dee und Tarek.",
-    "Eigener CSD-Festwagen: Samstags zwischen 12 und 18 Uhr neben ihm herlaufen, dann bewertet ihn die Jury."
-   ]
-  },
-  {
-   "t": "Flugschule, Radioshow und Live-Event",
-   "list": [
-    "Captain Sunny am Leuchtturm: Schnupperflug mit dem Hubschrauber, danach Rundflüge und Lieferflüge zu den Inseln.",
-    "„Rainbow Talk“ im Regenbogenhaus: Drei Leute rufen an, du antwortest. Einmal am Tag.",
-    "Heute live (Regenbogen-App): jeden Tag ein anderes Konzert oder eine Party."
-   ]
-  },
-  {
-   "t": "Begehbare Häuser im Regenbogenviertel",
-   "p": [
-    "Alle 25 Häuser im Regenbogenviertel haben offene Türen. Lauf einfach hinein, es gibt keinen Ladebildschirm. Andere Spieler siehst du drinnen live.",
-    "Jedes Haus hat ein eigenes Thema, Leute zum Reden und mindestens eine besondere Aktion. Möbel wie Sofas, Laufbänder oder Betten benutzt du wie zu Hause. Am Tresen (💬) bekommst du wie bisher Schichten, Minispiele, Essen und Geschäfte."
-   ],
-   "list": [
-    "Club Prisma: Lichtpult für die LED-Tanzfläche",
-    "Regenbogenhaus: Wunschbaum lesen und behängen",
-    "Muckibude: Hau den Lukas, Boxring und Kater „Muskel“",
-    "Theater Kaleidoskop: Vorhang ziehen und auf die Bühne",
-    "Kino Astra: echte PRIDE-Videos auf der Leinwand",
-    "Bar Komet: Schwerkraft ausschalten",
-    "Galerie Farbrausch: Farbkanone abfeuern",
-    "Revue „Alle zusammen“: Lichttreppe nachspielen",
-    "Skybar Wolke 7: Aufzug zur Dachterrasse und Absprung mit dem Gleitschirm"
-   ]
-  },
-  {
-   "t": "LED-Wände",
-   "p": [
-    "Auf acht großen Wänden im Regenbogenviertel und in einigen Häusern laufen echte Inhalte von pride.ricorewi.de, ricorewi.de und ricorewi-radio.de: Mythen und Fakten, Heute in der Geschichte, Persönlichkeiten, Flaggen, Videos, Bücher, neue Musik, laufende Radiotitel und das Magazin.",
-    "Stell dich davor und drück Aktion. Du kannst blättern, alles lesen, ein Video auf der Wand oder im Fenster ansehen, einen Song oder Sender einschalten, die passende Webseite öffnen oder den Inhalt im Chat zeigen."
-   ]
-  },
-  {
-   "t": "Flüssige Grafik",
-   "p": [
-    "Das Spiel passt die Auflösung an, wenn dein Gerät nicht hinterherkommt, und erhöht sie wieder, sobald Luft ist. Ruckelt es trotzdem, wähle in den Einstellungen eine niedrigere Grafikstufe."
-   ]
-  },
-  {
-   "t": "Hauptgeschichte: Dreizehn Frequenzen",
-   "p": [
-    "Der rote Faden führt dich in sieben Kapiteln und einem Finale durch die ganze Welt: RicoReWi City, Neo City, AnMaCha Podcast Studio, Regenbogenviertel und die Inseln. Der Konzern „Monolith“ will alle Sender durch einen einzigen grauen Ton ersetzen. Mit Juno, Milan und Edda holst du die dreizehn Stimmen zurück.",
-    "Dein nächstes Ziel steht immer oben auf dem Bildschirm und leuchtet pink in der Welt. Pausieren, fortsetzen und zum Ziel reisen: Handy → oberste Karte. Die Geschichte kommt ohne Waffen aus. Die Geschichten aus dem Regenbogenviertel und „Die letzte Frequenz“ (ab 18) bleiben zusätzlich erhalten: Menü → Geschichten."
-   ]
-  },
-  {
-   "t": "Dein Handy",
-   "p": [
-    "Knopf 📱 oder Taste P. Dort findest du deinen Weg, Nachrichten, Crew-Coups, Viertel, Karte, Podcast, Kamera, Spielzeug, Radio, Musik, Freunde, Räume, Crew, Abzeichen und Geheimnisse.",
-    "In „Clips“ mischen sich erfundene Beiträge der Stadtbewohner mit echten Beiträgen von PRIDE by RicoReWi und RicoReWi Radio. Echte Beiträge sind als solche gekennzeichnet. Unter „Stimmung“ wählst du dein eigenes Licht, zum Beispiel Goldene Stunde oder Neonnacht."
-   ]
-  },
-  {
-   "t": "Crew-Coups: zusammen spielen",
-   "p": [
-    "Alle acht Minuten startet ein Crew-Coup, für alle Spieler zur gleichen Zeit am gleichen Ort. Handy → Coups zeigt den nächsten, bringt dich hin und lädt Leute in deiner Nähe über den Raum-Chat ein."
-   ],
-   "list": [
-    "Signal halten: gemeinsam in drei Sendekreisen stehen.",
-    "Lichterfang: zwölf Lichtfalter einfangen.",
-    "Lichterkette: zwölf Lampen anmachen.",
-    "Flashdance: zusammen tanzen, bis die Stimmung überläuft.",
-    "Bühnenwagen-Konvoi: den Wagen auf seiner Runde begleiten.",
-    "Je mehr echte Mitspieler dabei sind, desto schneller geht es und desto höher ist der Bonus. Bist du allein, helfen Juno und Milan. Üben geht jederzeit."
-   ]
-  },
-  {
-   "t": "AnMaCha Podcast Studio: selbst auf Sendung",
-   "p": [
-    "Am Regiepult im Studio spielst du 17 Kapitel mit Andrew und Marco. Jedes beginnt mit einem Auftrag in der Stadt und endet mit einer Live-Aufnahme. Die Stimmen sind die Aufnahmen aus dem AnMaCha-Spiel; das eigenständige Spiel gibt es weiterhin bei easygames."
-   ],
-   "list": [
-    "In der Stadt liegen jeden Tag zwölf Themen-Funken. Sie werden zu Themenkarten für deine Folgen.",
-    "Während der Aufnahme: Thema, Pointe, Übergabe, Jingle, Soundboard, Hörerfrage und ein Spezial-Moment. Störungen musst du schnell lösen.",
-    "Hörer bringen Abos, Abos bringen Ränge vom Garagen-Podcast aufwärts.",
-    "Mit Funken baust du das Studio aus. In den Sender-Clubs kannst du als Gast moderieren."
-   ]
-  },
-  {
-   "t": "Farbe für die Viertel",
-   "p": [
-    "Neun Gebiete warten darauf, wieder bunt zu werden. Alles, was du tust, zählt. Am meisten bringen diese Aufgaben:"
-   ],
-   "list": [
-    "24 graue Parolen mit einem Wandbild übersprühen.",
-    "11 Funkmasten befreien.",
-    "8 Stunt-Rampen mit dem Auto nehmen.",
-    "Den Stand siehst du im Handy unter „Viertel“, offene Aufgaben auf der kleinen Karte."
-   ]
-  },
-  {
-   "t": "Spielzeug und Begegnungen",
-   "p": [
-    "In der Spielzeugkiste liegen Hoverboard, Konfetti-Bazooka, Blasenkanone, Disco-Kugel und Jetpack. Neues gibt es, je bunter die Stadt wird, oder für Funken.",
-    "Unterwegs triffst du auf spontane Begegnungen: einen Radiodieb, Fans, einen Straßenmusiker, eine Paketbotin, RicoReWi im Livestream oder Funkenregen. Abschalten: Handy → Stimmung."
-   ]
-  },
-  {
-   "t": "Gespräche wie im Film",
-   "p": [
-    "Sprichst du jemanden an, fährt die Kamera an die Figuren heran. Sie reden, lachen, winken und reagieren auf dich. Du wählst deine Antwort direkt im Bild, deine Figur spricht sie aus, und dein Gegenüber antwortet passend."
-   ],
-   "list": [
-    "Kompliment, Witz, Tipp oder frech: Bewohner merken sich, wie du zu ihnen bist.",
-    "Wer dich richtig mag, schenkt dir Funken.",
-    "Die leisen Stimmlaute schaltest du in den Einstellungen aus."
-   ]
-  },
-  {
-   "t": "Sunset Drive und Südstadt",
-   "p": [
-    "Der Strandboulevard im Südosten: fünf Pastellhotels mit Neonschrift, Terrassen, Palmen und Promenade am Meer. Abends leuchten die Fassaden, die Straßen glänzen. Westlich davon liegt die Südstadt mit Rathaus, Markt, Läden und Hochhäusern. Autos, Busse und Räder fahren nach Ampeln, auf den Gehwegen sind viele Menschen unterwegs."
-   ]
-  },
-  {
-   "t": "Tageszeit im Zeitraffer",
-   "p": [
-    "Ein Tag in RicoReWi World dauert 48 Minuten, für alle gleich. So erlebst du Morgen, Sonnenuntergang und Neonnacht in einer Runde. Unter Einstellungen → Tageszeit stellst du auf echte Uhrzeit um. Radio, Bahn und Ereignisse laufen immer nach echter Zeit."
-   ]
-  },
-  {
-   "t": "S-Bahn fahren",
-   "steps": [
-    "Geh zum Hauptbahnhof in der Südstadt oder zu einer Station: Flughafen, Regenbogenviertel, Südstrand.",
-    "Schau auf die Anzeigetafel. Bahnsteig B erreichst du über die Brücke.",
-    "Steig ein, sobald die Türen offen sind. Im Zug kannst du herumlaufen, dich setzen und aus dem Fenster schauen.",
-    "Beim nächsten Halt aussteigen – oder einfach weiterfahren."
-   ]
-  },
-  {
-   "t": "Flughafen und Isla Frequenza",
-   "steps": [
-    "Fahr mit der S-Bahn bis Flughafen oder reise per Karte hin.",
-    "Hol dir am Schalter oder Automaten eine Bordkarte.",
-    "Geh durch die Kontrolle zum Gate, das auf der Tafel steht.",
-    "Steig über die Fluggastbrücke ein. Du kannst durch Kabine, Küche und Cockpit gehen oder dich ans Fenster setzen.",
-    "Nach gut anderthalb Minuten landest du auf der Isla Frequenza."
-   ],
-   "list": [
-    "Auf der Insel: Strand, Lagune mit Riff, Wasserfall, Seilrutsche, Strandbar, Tanzfläche, Lagerfeuer, Wasserbungalows und vergrabene Schätze."
-   ]
-  },
-  {
-   "t": "13 Minispiele in 3D",
-   "p": [
-    "Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Casting-Tag, Turmsprung, Blackout-Party und mehr spielst du mit deiner eigenen Figur auf einer ganzen Bühne. Überall gleich: Richtung mit Stick, Pfeiltasten oder Ziehen, dazu eine Aktionstaste. Deine Rekorde bleiben gespeichert."
-   ]
-  },
-  {
-   "t": "Tanzen: 17 Tänze für alle Clubs",
-   "p": [
-    "Drücke G (Handy: Notensymbol, Controller: Y). Unten öffnet sich die Tanzleiste. Nachempfunden sind bekannte Tänze wie Babydoll, Call Me Maybe, Gangnam Style, Macarena, Moonwalk, Griddy, Floss, Jerusalema oder der Mittwochs-Tanz.",
-    "„Mit der Crowd“ tanzt immer den Tanz, der gerade im Club läuft. Alle tanzen auf denselben Schlag, auch deine Mitspieler. Das geht überall: in Clubs, am Strand, auf der Straße und vor den Bühnen.",
-    "Die Bewegungen sind selbst animiert. Die Originalsongs sind nicht enthalten, im Club läuft der jeweilige Radiosender."
-   ]
-  },
-  {
-   "t": "Strand, Freibad und Fitnessstudio",
-   "p": [
-    "Am Wasser wechselt deine Figur von selbst in Badesachen, im Fitnessstudio in Sportsachen. Danach trägt sie wieder dein Outfit.",
-    "Im Studio „Muckibude Muskelkater“ kannst du mittrainieren: Curls, Kniebeugen, Drücken und Posen.",
-    "Abschalten: Einstellungen, „Badesachen am Wasser, Sportsachen im Studio“."
-   ]
-  },
-  {
-   "t": "JVA Stillwasser",
-   "p": [
-    "Das Gefängnis steht auf dem Feld westlich vom Festplatz (Buchstabe J auf der Karte). Am Pförtnerhaus rechts vom Tor meldest du dich zum Besuch an.",
-    "Nach ein paar Minuten ruft dich dein Lieblingsmensch von dort an. Du bestimmst, wer das ist. Bist du schon mit jemandem zusammen, sitzt diese Person ein.",
-    "Drei Wege führen raus: leise in Uniform, laut mit Sprengladung oder Auto, oder sauber mit Kaution (80 Funken).",
-    "Danach begleitet dich die Person: Sie läuft mit, fährt mit und kämpft mit. Anrufen geht im Handy unter „Herzen“."
-   ]
-  },
-  {
-   "t": "Selbst verhaftet",
-   "p": [
-    "Wer im Action-Modus mit drei oder mehr Sternen gefasst wird, landet in Zelle 2. Du kannst Kaution zahlen, ausbrechen oder dich abholen lassen."
-   ]
-  },
-  {
-   "t": "Bewohner mit Charakter",
-   "list": [
-    "Mutige wehren sich und helfen anderen, Ängstliche laufen weg, Coole heben die Hände, manche filmen dich mit dem Handy.",
-    "Läufst du jemandem zu lange hinterher, merkt die Person das und reagiert.",
-    "Befehl „heimlich folgen“: Bleib 4 bis 14 Meter dahinter. Dreht sich die Person um, bleib stehen. Am Ende wartet eines von fünf Geheimnissen."
-   ]
-  },
-  {
-   "t": "Paare, Familien und Demos",
-   "p": [
-    "Durch die Stadt laufen Paare Hand in Hand, Familien mit Kindern und Kinderwagen, Leute mit Hund und Cliquen, die tanzen.",
-    "Ab und zu zieht eine Demo los, zum Beispiel die erfundenen „Pfotenfreunde e. V.“. Du kannst mitlaufen, unterschreiben oder spenden.",
-    "Kinder, Familien, Tiere und Demonstrierende sind immer geschützt."
-   ]
-  },
-  {
-   "t": "Straßenhunde und Katzen",
-   "p": [
-    "Streuner sind erst scheu. Mit Futter und Streicheln wächst ihr Vertrauen. Ab 30 laufen sie eine Weile mit, ab 60 kannst du sie adoptieren.",
-    "Rennen, Autos und Schüsse machen ihnen Angst."
-   ]
-  },
-  {
-   "t": "Gangs",
-   "p": [
-    "Die Kiezkönige und die Neonwölfe haben eigene Ecken. Sie vergeben Aufträge, verleihen eine Leibwache und nehmen Beleidigungen ernst."
-   ]
-  },
-  {
-   "t": "Flirten und Dates (ab 18)",
-   "p": [
-    "Sprich Erwachsene an und wähle „Flirten“. Triffst du ihren Humor, bekommst du die Nummer. Unter „Herzen“ im Handy verabredest du dich, ab Nähe 60 könnt ihr zusammenkommen."
-   ]
-  },
-  {
-   "t": "Waffen (Action-Modus, ab 18)",
-   "list": [
-    "Neu: Baseballschläger, Neon-Katana, Taser, Revolver, Sturmgewehr, Präzisionsgewehr, Granaten, Raketenwerfer und die Bass-Bazooka.",
-    "Auswahl: Waffennamen antippen, Wechselknopf halten oder V drücken.",
-    "Zeitlupe: Knopf „Zeitlupe“ oder B."
-   ]
-  },
-  {
-   "t": "Spätis",
-   "p": [
-    "Sechs Spätis (S auf der Karte) verkaufen Essen, Masken, Wechselkleidung, Dietriche und Rubbellose. Im Action-Modus kann man sie auch ausrauben, danach gibt es bis zum nächsten Tag Hausverbot."
-   ]
-  },
-  {
-   "t": "Steckbrief der Polizei",
-   "p": [
-    "Unter den Sternen siehst du, was die Polizei über dich weiß: Kleidung, Auto, Kamerabild. Außer Sicht umziehen oder das Auto wechseln verkürzt die Suche. Steht jemand von der Polizei nah bei dir, kannst du auch aufgeben."
-   ]
-  },
-  {
-   "t": "Einsatzfahrzeuge",
-   "p": [
-    "An der Straße bei Klinik und Polizeiwache stehen Rettungswagen, Feuerwehr und Streife. Einsteigen und im Befehlsmenü den Einsatz starten. Jede Stufe zahlt mehr."
-   ]
-  },
-  {
-   "t": "Großer Coup, Börse und Können",
-   "p": [
-    "Drei neue Handy-Apps: „Großer Coup“ plant den Überfall auf den Tresorwagen vom Kanal Grau. An der „Börse“ handelst du mit Spielgeld, und die Kurse reagieren auf die Stadt. „Können“ zeigt, was du durch Üben verbessert hast."
-   ]
-  },
-  {
-   "t": "Ego-Sicht",
-   "p": [
-    "Im Befehlsmenü oder mit O wechselst du in die Sicht aus den eigenen Augen, auch im Auto."
-   ]
-  },
-  {
-   "t": "Kaserne Funkenfels (Bundeswehr)",
-   "p": [
-    "Nördlich vom Stadtpark. Bei Stabsfeldwebel Krüger auf dem Appellplatz meldest du dich. Nach Hindernisbahn und Laser-Schießbahn gibt es Einsätze: Hochwasser, Blindgänger, Konvoi und im Action-Modus das Lager der Rauschkommandos.",
-    "Mit jedem Einsatz steigst du auf. Ab Unteroffizier darfst du den Panzer im Hangar fahren. Ohne Action-Modus verschießt er Konfetti. Bei fünf Sternen helfen Soldatinnen und Soldaten der Polizei."
-   ]
-  },
-  {
-   "t": "Wahlkampf und Rathaus",
-   "p": [
-    "Vor dem Rathaus in der Südstadt wartet Wahlleiterin Petra Plakat. Such dir eine erfundene Partei aus, kleb Plakate, führ vier Bürgergespräche und gewinn das TV-Duell. Danach rufst du den Wahltag aus.",
-    "Gewählt? Dann kannst du einmal am Tag ein Gesetz ändern, zum Beispiel höhere Löhne oder halbe Preise am Imbiss."
-   ]
-  },
-  {
-   "t": "Schloss Frequenzien",
-   "p": [
-    "Im Nordosten regiert König Ferdinand XIII. mit Königin Adelheid. Finde seine Krone, eröffne den Ball und lass dich zum Ritter, zur Dame oder zur Hoheit der Herzen schlagen. Prinz Leopold hat auch einen Wunsch."
-   ]
-  },
-  {
-   "t": "Villa Buonanotte und Reviere",
-   "p": [
-    "Im Westen empfängt Don Salvatore. Fünf Aufträge führen zu einer Entscheidung: Familie oder Kommissarin.",
-    "In der Handy-App „Reviere“ siehst du acht Gebiete. Du eroberst sie im Tanzduell oder im Action-Modus im Bandenkampf mit zwei Wellen. Jedes Revier bringt alle fünf Minuten zwei Funken und kann angegriffen werden."
-   ]
-  },
-  {
-   "t": "Kreuzfahrtschiff MS Frequenzia",
-   "p": [
-    "Das Schiff liegt am Anleger im Süden. Am schnellsten kommst du über die Handy-App „Kreuzfahrt“ hin. Fünf Decks sind über Treppen und Aufzug verbunden: Maschinenraum, Rezeption, Läden und Kabine, Restaurant und Spielesalon, Theater, Spa und Vordeck, Pool, Wellenbar und Brücke, Sonnendeck mit Rutsche.",
-    "Direktor Fabio an der Rezeption gibt dir Kabine 101 und vier Missionen. Bei der Kapitänin auf der Brücke legst du ab, fährst zurück oder gehst auf der Isla Frequenza an Land."
-   ]
-  },
-  {
-   "t": "Streiche",
-   "p": [
-    "Im Befehlsmenü oder über die Handy-App „Streiche“: Furzkissen, Tortenwurf, Geldschein an der Schnur, Riesen-Gummiente, Flashmob, falscher Reporter und lebende Statue. Je mehr du spielst, desto höher dein Rang. Eine Torte kannst du auch auf andere Spieler werfen."
-   ]
-  },
-  {
-   "t": "Filmset und Filmszenen",
-   "p": [
-    "Am Filmset in der Südstadt spielst du in vier kurzen Filmen die Hauptrolle. Zwischen den Szenen entscheidest du, wie du spielst. Außerdem passieren in der Stadt ab und zu kleine Filmszenen vor deinen Augen."
-   ]
-  },
-  {
-   "t": "Mateo und Valentina",
-   "p": [
-    "Mateo Reyes triffst du am Strand, Valentina Cruz an der Werkstatt am Kiez. Beide haben eine eigene Geschichte in fünf Teilen. Am Ende steht Freundschaft oder, ab 18, Liebe. Als Paar findest du die beiden im Handy unter „Herzen“."
-   ]
-  }
- ],
- "ratgeber": [
-  {
-   "t": "Für den Einstieg",
-   "list": [
-    "Erst ins Figurenstudio: Dein Aussehen siehst du überall, auch bei Freunden online.",
-    "Öffne die Karte und reise in drei verschiedene Clubs – das ist oft schon eine Tagesaufgabe.",
-    "Wähle im Radio deinen Lieblingssender: Er spielt dann am Funkturm, in der Stadt und zu Hause."
-   ]
-  },
-  {
-   "t": "Schnell zu Funken kommen",
-   "list": [
-    "In einem Club auf die Tanzfläche stellen und „Tanzen“ wählen: Das läuft weiter, bis du dich bewegst – ideal, während du Radio hörst.",
-    "Die Runde um den Platz und an der Sender-Meile entlang lohnt sich: Dort liegen viele Funken, und du schaffst nebenbei die Lauf-Aufgabe.",
-    "Die Aufgaben jeden Tag erledigen: Zusammen bringen sie 55 bis 85 Funken."
-   ]
-  },
-  {
-   "t": "Klug einkaufen",
-   "list": [
-    "Günstiger Start: Basecap oder Mütze (40 Funken) und ein Stuhl (30) – so sieht man schnell, dass sich Sammeln lohnt.",
-    "Die Radio-Box (100) macht deine Wohnung erst gemütlich, weil dort sonst kein Radio läuft.",
-    "Farbpakete wirken auf alle Kleidungsstücke zugleich und sind deshalb besonders ergiebig.",
-    "Die Krone (400) ist das teuerste Stück – ein Ziel für Fleißige."
-   ]
-  },
-  {
-   "t": "Mit anderen",
-   "list": [
-    "Schau in „Wer ist online“, wo gerade etwas los ist, und reise mit „Hinreisen“ hin.",
-    "Tanzt gemeinsam im selben Club – ihr hört denselben Sender live.",
-    "Mit „Wo bist du? 🗺️“ und „Komm mit! ➡️“ findet ihr euch schnell; per „Freunde einladen“ landen Freunde direkt an deinem Ort."
-   ]
-  },
-  {
-   "t": "Häufige Fehler",
-   "list": [
-    "Kein Ton? Browser spielen Musik erst nach einem Tipp oder Klick – nach „Spielen“ startet das Radio. Prüfe auch „Radio an/aus“ und die Lautstärke.",
-    "Ruckelt es? In den Einstellungen „Schnell“ wählen: weniger Schatten und Bewohner.",
-    "Eine Tür reagiert nicht? Geh näher heran, bis „Aktion“ den Namen der Tür zeigt.",
-    "„Keine Verbindung zur Welt“? RicoReWi World braucht Internet – prüfe die Verbindung und tippe auf „Erneut verbinden“."
-   ]
-  },
-  {
-   "t": "Stil und Freizeit",
-   "list": [
-    "Sammle erst Funken und kauf dann ein Senderhemd – im Club deines Lieblingssenders fällst du damit auf.",
-    "Tattoos am Arm sieht man nur mit T-Shirt oder Tanktop, nicht mit Hoodie.",
-    "Täglich einmal vom Sprungturm springen bringt 5 Funken.",
-    "Lange Spritztouren mit dem Auto bringen ab und zu Funken.",
-    "Neue Aufgaben: Mall-Styling, 100 m schwimmen, 3 Nachrichten im Raum-Chat."
-   ]
-  },
-  {
-   "t": "Leben und Bauen",
-   "list": [
-    "Erst schlafen, duschen und essen, wenn die Balken gelb werden – rote Balken drücken die Stimmung.",
-    "Ein Sessel neben dem Fernseher: Beim Fernsehen setzt du dich automatisch hin.",
-    "Schön eingerichtete Räume (Deko, bequeme Möbel) machen gute Laune.",
-    "Für eine Beförderung zuerst die geforderten Fähigkeiten trainieren – Spiegel (Charisma), Computer (Schreiben), Gitarre oder Klavier (Musik), Herd (Kochen).",
-    "Beim Bauen erst Wände, dann Türen und Fenster in die Wand, dann Böden und Möbel."
-   ]
-  },
-  {
-   "t": "Beliebt werden",
-   "list": [
-    "Gib deinem Raum einen Namen, der Lust macht (z. B. „Strandparty“, „Rock-Lounge“) – er steht in der Raumliste.",
-    "Lade Freunde gezielt mit 📨 ein; Räume mit Besuchern stehen ganz oben.",
-    "Likes, Freunde, Aufgaben und Fähigkeiten erhöhen deine Stufe im Profil.",
-    "Eine Stereoanlage oder Jukebox im Raum spielt deinen Lieblingssender für alle Besucher."
-   ]
-  },
-  {
-   "t": "Gemeinschaft",
-   "list": [
-    "Party ankündigen und dann Freunde gezielt mit 📨 einladen – so füllt sich der Raum am schnellsten.",
-    "Gruppentänze lohnen sich: je mehr mittanzen, desto mehr Funken am Ende.",
-    "Eine offene Crew wächst schneller; für eine feste Clique „nur auf Anfrage“ wählen.",
-    "Täglich vorbeischauen: Die Bonus-Serie steigt bis Tag 7."
-   ]
-  },
-  {
-   "t": "Haustiere",
-   "list": [
-    "Ball werfen bringt am meisten Spaß und Freundschaft – einmal pro Minute zählt jede Aktion für die Freundschaft.",
-    "Ein Körbchen und ein Napf zu Hause halten dein Tier zufrieden, auch wenn du nicht ständig fütterst.",
-    "Der Papagei ist ideal für Partys: Er sitzt auf deiner Schulter und tanzt mit."
-   ]
-  },
-  {
-   "t": "Stadt-Ereignisse",
-   "list": [
-    "Achte auf das Banner oben: 45 Sekunden vorher steht dort, was gleich am Platz passiert.",
-    "Beim Funkenregen lohnt es sich, im Kreis um den Brunnen zu laufen – die Funken fallen im Umkreis von etwa zehn Schritten.",
-    "Bei der Schatzsuche zeigen goldene Lichtsäulen den Weg; sie sind von weit her zu sehen, nachts besonders gut.",
-    "Beim Flashmob reicht ein Tanz-Emote in der Nähe des Brunnens für 15 Sekunden."
-   ]
-  },
-  {
-   "t": "Song-Contest-Fans",
-   "list": [
-    "Die News aktualisieren sich automatisch etwa alle 20 Minuten. Ein Klick öffnet den ganzen Beitrag beim Blog.",
-    "Unter „📅 Termine“ steht der Countdown bis zur nächsten Show.",
-    "Das tägliche Quiz zählt auch für die Tagesaufgabe „ESC-Quiz“."
-   ]
-  },
-  {
-   "t": "Funken auf dem Festplatz",
-   "list": [
-    "An der Losbude (Kirmes) kostet ein Los 1 Funken – mit Glück gewinnst du bis zu 20. Das Riesenrad kostet 2 Funken und fährt eine ganze Runde mit Blick über die Stadt."
-   ]
-  },
-  {
-   "t": "Neo City und Action",
-   "list": [
-    "Zum Üben im Flugauto erst hoch steigen, dann Gas geben – über den Dächern ist Platz.",
-    "Bei drei Sternen hilft ein Flugauto mehr als jede Waffe: hoch, weg, warten.",
-    "Eine Schutzweste vor den Missionen 6 und 8 spart dir oft einen zweiten Versuch.",
-    "Im Style-Battle zählt das Outfit zum Motto mehr als der teuerste Hut; drei verschiedene Posen bringen immer Punkte.",
-    "Beim Stuhltanz nah am Kreis laufen und nie zwischen zwei Stühlen stehen bleiben."
-   ]
-  },
-  {
-   "t": "Regenbogenviertel",
-   "list": [
-    "Zuerst Kapitel 1 spielen: Das bringt Ruf, und mit Ruf werden Geschäfte frei.",
-    "Für den Club Leuchtturm in Kapitel 3 brauchst du 60 Funken. Zwei Schichten und ein paar Aufträge reichen.",
-    "In der Drag-Liga macht jedes Teil in der passenden Kategorie die Gegnerin leichter.",
-    "Bei Problemen in deinen Geschäften halbieren sich die Einnahmen – schnell beheben."
-   ]
-  },
-  {
-   "t": "Medienwelt",
-   "list": [
-    "Sammle Themen-Funken vor der Aufnahme: Ohne Karten bleibt nur Alltagsgeplauder.",
-    "Wechsle in der Aufnahme nach jedem Thema zwischen Andrew und Marco, das erhöht die Kombo.",
-    "Das Hoverboard hast du von Anfang an – damit bist du doppelt so schnell.",
-    "Bei Coups aufteilen statt hinterherlaufen: Jede Lampe und jeder Falter zählt für alle."
-   ]
-  },
-  {
-   "t": "Großstadt genießen",
-   "list": [
-    "Zum Sonnenuntergang an den Sunset Drive: Dort sieht die Stadt am schönsten aus.",
-    "Ein geparktes Auto nehmen und vom Strand über den Boulevard in die Südstadt fahren.",
-    "Mit der S-Bahn zum Flughafen fahren und den nächsten Flug nehmen, statt per Karte zu springen: Unterwegs triffst du Leute.",
-    "Auf der Insel zuerst den Berg hoch, dann mit der Seilrutsche zum Strand."
-   ]
-  },
-  {
-   "t": "Figur finden",
-   "list": [
-    "Im Figurenstudio gibt es über 40 Menschen aus aller Welt. Du kannst Gesicht und Outfit frei mischen.",
-    "Statur „muskulös“ sieht man am Strand und im Studio am besten.",
-    "Figuren mit Kopftuch, Thawb oder Uniform bleiben auch am Wasser angezogen."
-   ]
-  },
-  {
-   "t": "Ausbruch ohne Alarm",
-   "list": [
-    "In Uniform sehen dich Wachen erst aus gut drei Metern. Geh nicht direkt an ihnen vorbei.",
-    "Der Balken mit dem Auge zeigt, wie misstrauisch sie sind.",
-    "Das Kontrollpult steht ganz hinten am Ostende des Trakts, Zelle 13 in der Mitte der Südseite."
-   ]
-  },
-  {
-   "t": "Schnell zu Funken",
-   "list": [
-    "Schrott-Schorsch (€ auf der Karte) sucht jeden Tag einen anderen Autotyp und zahlt dafür fast das Doppelte.",
-    "Aktien vom Kanal Grau fallen nach dem Coup stark. Vorher verkaufen, danach kaufen.",
-    "Mit Begleitung an der Seite füllt sich die Kasse beim Späti-Überfall schneller."
-   ]
-  },
-  {
-   "t": "Neue Orte schnell nutzen",
-   "list": [
-    "Werde zuerst Bürgermeister oder Bürgermeisterin und wähle „Faire Löhne“. Danach zahlen alle Berufe 40 Prozent mehr.",
-    "Auf dem Schiff bekommst du Essen, Dusche, WC und Schlaf umsonst.",
-    "Kleine Reviere im Tanzduell holen ist leichter als im Bandenkampf."
-   ]
-  }
- ],
- "loesung": [
-  {
-   "t": "Alle Orte auf einen Blick",
-   "list": [
-    "Norden (von Westen nach Osten): RicoReWi Radio, AnMaCha24, Chartradio24, Clubradio24, Schlagerpop24, Rapradio24, Rockradio24.",
-    "Süden (von Westen nach Osten): Kultradio24, YourTime-FM, Special-Radio, Zocker-FM, Christmasradio24, RadioFloh!.",
-    "Osten: AnMaCha City mit Podcast-Studio, daneben zwei Hochhäuser.",
-    "Westen: Spielhalle (nördlich) und Mein Zuhause (südlich).",
-    "Mitte: Brunnen, Funkturm mit Anzeige, Kiosk mit dem Magazin."
-   ]
-  },
-  {
-   "t": "Alle 13 Clubs besuchen",
-   "steps": [
-    "Öffne die Karte und reise der Reihe nach zu jedem Club.",
-    "Wähle vor der Tür „Aktion“, schau dich kurz um und nimm den Ausgang.",
-    "Unter Menü → Aufgaben siehst du, wie viele der 13 Clubs du schon besucht hast."
-   ]
-  },
-  {
-   "t": "Die Wohnung komplett einrichten",
-   "p": [
-    "Alle elf Möbelstücke zusammen kosten 800 Funken: Sofa 120, Holzschrank 150, Radio-Box 100, Sessel 80, Große Pflanze 70, Couchtisch 60, Industrielampe 60 (steht auf dem Schrank, sobald du ihn hast), Zimmerpflanze 50, Beistelltisch 40, Sender-Poster 40 und Stuhl 30. Das Poster zeigt immer deinen Lieblingssender."
-   ]
-  },
-  {
-   "t": "Alles freischalten",
-   "list": [
-    "Hüte & Brillen: 800 Funken für alle sieben.",
-    "Tänze: Ninja-Pose 60, Boxer 80, Rolle 100.",
-    "Farben: Neon 80, Gold & Silber 150.",
-    "Insgesamt kostet der komplette Shop 2.070 Funken."
-   ]
-  },
-  {
-   "t": "Geheimnisse",
-   "list": [
-    "Der DJ jedes Clubs verrät, welcher Song gerade läuft.",
-    "Im Club von Christmasradio24 steht ein geschmückter Weihnachtsbaum, bei RadioFloh! hängen bunte Luftballons, bei Rapradio24 gibt es eine Graffiti-Wand.",
-    "Nachts leuchten am Funkturm rote Warnlichter und über der Stadt funkeln Sterne."
-   ]
-  },
-  {
-   "t": "Neue Orte finden",
-   "list": [
-    "Mall: Osten der Stadt, Eingang an der Westseite des Turms (ca. x 66, z 22); auch über die Karte.",
-    "Bus Linie 24: Ostseite (ca. x 40, z −18); fährt ins Freibad und zurück.",
-    "Autos: am Nord-, Ost- und Westrand der Innenstadt."
-   ]
-  },
-  {
-   "t": "Leben: schnell zum Ziel",
-   "list": [
-    "Beförderung Medien: Charisma 2 + Schreiben 2 → Nachrichtensprecher*in; Charisma 4, Schreiben 3, Musik 2 → Moderator*in.",
-    "Beförderung Gastronomie: Kochen 2 + Charisma 1 → Servicekraft; Kochen 3, Charisma 3 → Barista.",
-    "Rezepte: Stufe 1 Nudeln/Pfannkuchen, 3 Linsen-Curry, 5 Lasagne, 7 Festtagsbraten."
-   ]
-  },
-  {
-   "t": "Goldene Schallplatten",
-   "list": [
-    "Die 20 Platten liegen fest verteilt in der ganzen Stadt, auch an Straßenrändern und zwischen den Clubs – nachts glänzen sie, ihr pinkes Etikett leuchtet.",
-    "Lauf die Ringstraße und die Gehwege vor den Clubtüren ab; die meisten liegen auf freien Flächen.",
-    "Belohnung: je Platte 8 Funken, für alle zusammen 100 Funken und die Krone."
-   ]
-  },
-  {
-   "t": "Story: alle Missionen",
-   "steps": [
-    "Sendepause: Auto nehmen, zur Nordstraße hinter den Clubs fahren, Versteck am gelben Licht erreichen. Belohnung: Pistole.",
-    "Störgeräusche: Im Stadtpark fünf Drohnen abschießen.",
-    "Expresslieferung: In 110 Sekunden erst zur Südkreuzung, dann zum Strandsender im Osten.",
-    "Heiße Spur: Trupp am Festplatz ausschalten, danach zwei Sterne loswerden – „Lack & Weg“ ist der schnellste Weg.",
-    "Neon am Horizont: Durch das Tor, am Skyport ins Flugauto und durch sieben Ringe.",
-    "Funkstille brechen: Drei Störmasten in Neo City zerstören, erst die Wachen.",
-    "Über den Dächern: Das fliehende Flugauto verfolgen und aus dem Wagen abschießen.",
-    "Die letzte Frequenz: Zwei Wellen am Nullturm, dann Madame Null. Danach entscheidest du dich zwischen zwei Enden."
-   ]
-  },
-  {
-   "t": "Ein Leben in allen Farben: alle Schritte",
-   "steps": [
-    "Kapitel 1: Mo am Café, Koffer in die WG, Jules im Regenbogenhaus, drei Unterschriften (ehrlich erklären, worum es geht), zurück zu Jules, Tanz-Battle gegen Rex.",
-    "Kapitel 2: Mo fragen, eine Schicht arbeiten, sechs Leute kennenlernen, Essen bei Hilde auf der Plaza.",
-    "Kapitel 3: Nova, Look in der Boutique, Drag-Show, Gespräch mit Rex, Club Leuchtturm für 60 Funken eröffnen.",
-    "Kapitel 4: Jules, Hinweise von Rex, Bruno und Kim, Fotos im Studio, Wasserturm im Park, zurück zu Jules.",
-    "Kapitel 5: Jules, dann Lena, Bruno und Tariq ins Team holen, Parade auf der Pride Plaza.",
-    "Haus Vega: acht Missionen bei Vega, Dee, Yusuf, Ines, Piet und Aurelia Kron. Belohnung: Beteiligung am Theater Kaleidoskop.",
-    "Die graue Flut: Tom am Hafen, Parolen an Waschsalon, Galerie und Bar Komet übermalen, den grauen Wagen im Auto verfolgen (in der Nähe bleiben, bis 100 % voll sind), Viktor Kral, Mappe zur Polizeiwache, Haus Möwe auf Kap Zuflucht, Ines, Lichterkette am Leuchtturm."
-   ]
-  },
-  {
-   "t": "Gitter und Glitzer: alle Schritte",
-   "steps": [
-    "Tarek in der Polizeiwache an der Nordstraße besuchen.",
-    "Mira am Regenbogenhaus, dann Strandbar und Taxifahrerin an der Haltestelle.",
-    "50 Funken Kaution zu Mira bringen.",
-    "Mit Lady Luma oder Flos Schlüssel zum Büro am Grand Hotel Aurora, danach zurück zu Mira.",
-    "Tarek abholen.",
-    "Tarek vor der One Love Bar treffen und Orlando im Auto verfolgen."
-   ]
-  },
-  {
-   "t": "Regenbogenviertel: Geheimnisse in den Häusern",
-   "list": [
-    "Waschsalon: Öffne die „kaputte“ Maschine 7 ganz rechts. Dahinter liegt eine geheime Schaumdisco.",
-    "Muckibude: Drück beim Lukas, wenn die Figur oben im Schwung ist. Über 92 % Kraft klingelt die Glocke.",
-    "Lichttreppe: Vier Stufen leuchten nacheinander auf. Merk dir die Farben und wähle sie danach in derselben Reihenfolge.",
-    "Grand Hotel Aurora: Fünfmal klingeln bringt ein Gratis-Pralinchen.",
-    "Skybar: Vom Dach aus trägt dich der Gleitschirm rund 60 Meter weit. Lenke mit der Laufrichtung."
-   ]
-  },
-  {
-   "t": "Dreizehn Frequenzen: alle Kapitel",
-   "steps": [
-    "Kapitel 1: Juno am Brunnen, Milan am Funkturm, drei Sender-Clubs betreten, acht Sekunden im Club tanzen.",
-    "Kapitel 2: Drei Lieferungen mit dem Auto, 24 Sekunden am grauen Lieferwagen bleiben, dann nach Hause.",
-    "Kapitel 3: Neo City, sieben Ringe mit dem Flugauto vom Skyport, Taktprobe bei Edda in der Nexus Lounge.",
-    "Kapitel 4: Im Podcast-Studio eine Folge aufnehmen, Kapitel oder freie Folge.",
-    "Kapitel 5: Vier graue LED-Wände mit der richtigen Antwort zurückholen, dann einen Crew-Coup schaffen (Üben zählt auch).",
-    "Kapitel 6: Funkrelais auf der Smaragd-Insel ausrichten, danach zu Juno an den Strand.",
-    "Kapitel 7: Plan im Club Leuchtturm wählen, Boutique und Garage besuchen, fünf Signalkerne holen und zum Regenbogenhaus fliehen. „Leise“ macht die Suchlichter langsam, „Laut“ lenkt sie regelmäßig ab, „Charmant“ schaltet eines aus.",
-    "Finale: Am Funkturm bleiben und tanzen, bis alle dreizehn Sender leuchten."
-   ]
-  },
-  {
-   "t": "Die dreizehn Geheimnisse",
-   "list": [
-    "Im Handy „Wählen“: 0815, 1978, 2012, 4711 und 9999. Die 1313 startet ein Feuerwerk.",
-    "Tastatur: Hoch, hoch, runter, runter, links, rechts, links, rechts, B, A.",
-    "Nachts am See im Stadtpark: die große Ente.",
-    "Mit dem Jetpack über 40 Meter steigen.",
-    "Zehn goldene Kassetten, zum Beispiel am Funkturm, am Strand, in Neo City und auf den Inseln.",
-    "Neo City nachts, alle zwanzig Minuten: unter das UFO stellen.",
-    "Am Funkturm stehen, wenn die Uhr Minute 13 zeigt.",
-    "Eine Minute auf einer Bank sitzen.",
-    "Waschsalon: Maschine 7."
-   ]
-  },
-  {
-   "t": "Neue Abzeichen",
-   "list": [
-    "Abgehoben: einmal zur Isla Frequenza fliegen.",
-    "Pendler: fünfmal mit der S-Bahn zur nächsten Station fahren.",
-    "Bühnenstar: in acht verschiedenen Minispielen Punkte holen.",
-    "Unverwechselbar: eine eigene Figur gestalten.",
-    "Sonnenanbeter: den Sunset Drive besuchen."
-   ]
-  },
-  {
-   "t": "Die fünf Geheimnisse beim Verfolgen",
-   "list": [
-    "Ein Versteck mit Funken.",
-    "Ein Treffen mit einem Boten vom Kanal Grau.",
-    "Ein Heiratsantrag.",
-    "Futter für Straßenkatzen.",
-    "Eine heimliche Tanzprobe."
-   ]
-  },
-  {
-   "t": "Der große Coup",
-   "list": [
-    "Drei Fotos am Skyport in Neo City machen.",
-    "Sprengladung kaufen, Crew wählen, Fluchtwagen an der Markierung abstellen.",
-    "Hecktüren sprengen, vier Säcke einpacken, Polizei abhängen, zu Schrott-Schorsch.",
-    "Big Benno öffnet die Türen in halber Zeit, mit Volt gibt es einen Stern weniger."
-   ]
-  },
-  {
-   "t": "Schließfach 13 am Hauptbahnhof",
-   "p": [
-    "Der Code ist 734: drei Eingangsbögen plus vier, zwei Bahnsteige plus einer, vier Halte der Linie P1."
-   ]
-  },
-  {
-   "t": "Das goldene Mikrofon",
-   "p": [
-    "Bei jedem Spiel ist es jemand anderes. Handschuhe und Rosenparfüm: Magnus. Kein Handschuh, aber Parfüm: Dolores. Handschuhe ohne Parfüm: Baptiste. Beides nicht: Tim."
-   ]
-  },
-  {
-   "t": "Der Maulwurf in der Villa",
-   "p": [
-    "Auch hier wechselt die Lösung. Toni und der Gärtner waren im Garten, Nonna und der Gärtner haben Mehl an den Händen, Luca und Toni tragen Sonnenbrillen, Luca und Nonna reden viel."
-   ]
-  },
-  {
-   "t": "Sturm auf See",
-   "p": [
-    "Ventile im Maschinenraum in der Reihenfolge Rot, Blau, Gelb, Grün schließen. Danach mit dem Aufzug zu Deck 4 und das Schiff 24 Sekunden in der grünen Mitte halten."
-   ]
-  }
- ],
- "faq": [
-  {
-   "q": "Brauche ich Internet?",
-   "a": "Nur beim ersten Mal, damit alles geladen wird. Danach startet das Spiel auch ohne Internet, und über „Zusammen spielen“ könnt ihr euch im selben WLAN oder Hotspot direkt verbinden. Radio, Charts, Chat der Homepage und die gemeinsame Live-Welt brauchen Internet."
-  },
-  {
-   "q": "Kann ich mit Fremden chatten?",
-   "a": "Ja, über die Hörer-Wand von ricorewi-radio.de – nur mit RicoReWi-Konto, mit derselben Moderation und einem Melden-Knopf. Ohne Konto verständigst du dich mit Emotes und festen Sätzen. Störende Spieler kannst du ausblenden."
-  },
-  {
-   "q": "Wie komme ich aus einem anderen Spiel zurück?",
-   "a": "Mit der Zurück-Taste des Browsers oder der App. Dein Platz in der Stadt und alle Funken bleiben gespeichert."
-  },
-  {
-   "q": "Wo wünsche ich mir einen Song?",
-   "a": "Am Wunsch-Terminal in jedem Club oder im Menü: Song suchen, „Wünschen“ – direkt im Spiel, wie auf ricorewi-radio.de."
-  },
-  {
-   "q": "Wird der Raum-Chat gespeichert?",
-   "a": "Nein. Nachrichten gehen nur an die Spieler, die gerade am selben Ort sind, und sind nach einem Neustart weg."
-  },
-  {
-   "q": "Wo ist RicoLife?",
-   "a": "RicoLife ist in RicoReWi World aufgegangen: Bedürfnisse, Fähigkeiten, Berufe, Ereignisse und das Bauen findest du jetzt hier. Alte RicoLife-Spielstände werden nicht übernommen."
-  },
-  {
-   "q": "Können Fremde mir schreiben?",
-   "a": "Ja, aber nur gefiltert: keine Links, Telefonnummern, E-Mail- oder Messenger-Namen und keine Beleidigungen. Wer stört, lässt sich im Profil mit 🚫 blockieren – dann kommt von ihm nichts mehr an, und er ist unsichtbar."
-  },
-  {
-   "q": "Was passiert, wenn ich eine Party ankündige, aber mein Raum privat ist?",
-   "a": "Die Party öffnet deinen Raum automatisch für alle, damit Gäste kommen können. Danach kannst du ihn unter „Mein Raum“ wieder schließen."
-  },
-  {
-   "q": "Warum gibt es keine Figuren aus aktuellen Kinderserien?",
-   "a": "Figuren aus aktuellen Serien sind urheberrechtlich geschützt – auch nachgebaut. Im RadioFloh!-Club stehen deshalb Klassiker, deren Geschichten frei verwendet werden dürfen."
-  },
-  {
-   "q": "Warum schneit es bei mir und bei meinem Freund gleichzeitig?",
-   "a": "Wetter und Stadt-Ereignisse richten sich nach der Uhrzeit und sind für alle Spieler gleich – so erlebt ihr Schnee, Funkenregen und Feuerwerk gemeinsam."
-  },
-  {
-   "q": "Woher kommen die ESC-News in der Arena?",
-   "a": "Der Server sammelt die neuesten Beiträge aus Song-Contest-Fanblogs (z. B. ESC kompakt, Eurovoix, ESCXTRA, wiwibloggs) und ordnet sie nach Vorentscheiden, Shows und Acts. Antippen zeigt den Beitrag direkt im Spiel – mit Quellenangabe."
-  },
-  {
-   "q": "Warum fragt das Kino, ob Videos von YouTube geladen werden dürfen?",
-   "a": "Die Videos kommen direkt vom offiziellen YouTube-Kanal und laufen im erweiterten Datenschutzmodus. Beim Abspielen werden trotzdem Daten wie die IP-Adresse an YouTube/Google übertragen – deshalb fragt das Spiel einmal vorher."
-  },
-  {
-   "q": "Warum muss ich meinen Namen nicht mehr jedes Mal eingeben?",
-   "a": "Dein Name wird im Spielstand gespeichert. Mit Google angemeldet ist er zusätzlich fest für dein Konto reserviert und kommt auf jedem Gerät automatisch – kein anderer Spieler kann ihn dann verwenden."
-  },
-  {
-   "q": "Wo ist der Weihnachtsmarkt?",
-   "a": "Auf dem Festplatz im Westen der Stadt. Im Frühling und Sommer steht dort stattdessen die Kirmes; die Open-Air-Bühne gibt es das ganze Jahr."
-  },
-  {
-   "q": "Sehen andere Spieler, wenn ich im Action-Modus bin?",
-   "a": "Sie sehen dich laufen, fahren und fliegen, aber keine Waffen, kein Blut und keine Polizei. Das alles läuft nur auf deinem Gerät, und du kannst andere Spieler nicht verletzen."
-  },
-  {
-   "q": "Wie schalte ich Blut oder Gewalt ab?",
-   "a": "Menü → Einstellungen → Action-Modus. Dort wählst du mit Blut, ohne Blut oder ganz friedlich."
-  },
-  {
-   "q": "Wo finde ich die Geschichten und Romane aus Pride City?",
-   "a": "Im Regenbogenviertel im Südwesten und in der 🌈 Regenbogen-App im Menü."
-  },
-  {
-   "q": "Muss ich die Hauptgeschichte spielen?",
-   "a": "Nein. Handy → oberste Karte → „Pausieren“. Dann verschwindet das Ziel und du spielst frei. Fortsetzen geht jederzeit."
-  },
-  {
-   "q": "Warum ist es im Spiel dunkel, obwohl es bei mir Tag ist?",
-   "a": "Die Tageszeit läuft im Zeitraffer, ein Tag dauert 48 Minuten. In den Einstellungen kannst du auf echte Uhrzeit umstellen."
-  },
-  {
-   "q": "Kann ich meine alte Figur behalten?",
-   "a": "Ja. Dein gespeichertes Aussehen bleibt, bis du es selbst änderst. Auch die bunte Baukasten-Figur gibt es weiter."
-  },
-  {
-   "q": "Sind die Tänze die Originale?",
-   "a": "Die Schritte sind nach den bekannten Tänzen selbst animiert. Die Originalmusik ist aus rechtlichen Gründen nicht dabei."
-  },
-  {
-   "q": "Kann ich die neuen Inhalte auch friedlich spielen?",
-   "a": "Ja. Ohne Action-Modus holst du deinen Lieblingsmenschen leise oder mit Kaution aus der JVA. Demos, Tiere, Einsätze, Begegnungen, Börse und heimliches Folgen gehen auch friedlich. Waffen, Überfälle und der Coup brauchen den Action-Modus ab 18."
-  },
-  {
-   "q": "Können Kinder oder Tiere im Spiel verletzt werden?",
-   "a": "Nein. Kinder, Familien, Tiere, Demonstrierende und Figuren nach echten Menschen sind immer geschützt."
-  },
-  {
-   "q": "Geht es an der Börse um echtes Geld?",
-   "a": "Nein. Es gibt nur Funken, also Spielgeld."
-  },
-  {
-   "q": "Wie komme ich an ein Fahrrad oder Motorrad?",
-   "a": "Entweder an einem der Stellplätze in der Stadt oder über Handy → Zweirad. Fahrrad und E-Scooter sind kostenlos."
-  },
-  {
-   "q": "Meine Figur wird langsam und gähnt. Was tun?",
-   "a": "Sie ist müde. Such dir eine Schlafkoje, dein Zuhause, die Hotelsuite oder einen Bungalow. Unterwegs hilft unter Befehle das Nickerchen."
-  },
-  {
-   "q": "Ich bin auf See und die Stadt ist weg. Wie komme ich zurück?",
-   "a": "Sprich auf der Brücke (Deck 4) mit der Kapitänin und wähle „Zurück in den Hafen“ oder „Landgang“."
-  },
-  {
-   "q": "Sind die Parteien, der König und die Bundeswehr-Figuren echt?",
-   "a": "Nein. Alle Personen, Parteien und das Königshaus sind frei erfunden."
-  }
- ]
+  "id": "ricorewi-world",
+  "handbuch": [
+    {
+      "t": "Worum geht es?",
+      "p": [
+        "RicoReWi World ist die gemeinsame Live-Welt von RicoReWi Radio. Alle, die das Spiel gerade spielen, sind automatisch in derselben Welt: Du siehst die anderen live mit Namen, wie sie laufen, tanzen und winken, und liest ihre Sprechblasen. Dazu kommt alles von der Homepage ricorewi-radio.de direkt ins Spiel: Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell, Rangliste und das Magazin.",
+        "RicoReWi World braucht eine Internetverbindung. Bricht sie ab, verbindet sich das Spiel von selbst neu."
+      ]
+    },
+    {
+      "t": "Zusammen spielen, auch ohne Internet",
+      "p": [
+        "Im Titelbild auf „Zusammen“ tippen oder im Menü „Zusammen spielen“ öffnen."
+      ],
+      "list": [
+        "Zu zweit an einem PC, Laptop oder TV: Der Bildschirm teilt sich. Spieler 2 drückt am zweiten Controller Start oder nimmt die Pfeiltasten (Enter = Aktion, Strg rechts = Springen, Punkt = Tanzen, Shift rechts = Rennen).",
+        "Mehrere Geräte, bis zu acht: Alle gehen ins selbe WLAN oder in den Hotspot eines Handys. Ein Gerät tippt auf „Runde starten“, das andere auf „Mitmachen“ und scannt den QR-Code. Danach zeigt es seinen eigenen Code zurück.",
+        "Hat das erste Gerät keine Kamera, tippst du dort den kurzen Code ab.",
+        "Beendet das erste Gerät die Runde, spielen alle anderen allein weiter."
+      ]
+    },
+    {
+      "t": "Start",
+      "steps": [
+        "Gib auf dem Titelbild deinen Namen ein (2 bis 16 Zeichen) oder lass ihn leer – dann bekommst du einen Gastnamen. Unpassende Namen werden automatisch ersetzt.",
+        "Das Titelbild zeigt, wie viele Spieler gerade in der Welt sind.",
+        "Neu dabei? Dann gestaltest du zuerst deine Figur. Mit „Figur“ kommst du jederzeit zurück ins Studio, mit „Spielen“ betrittst du die Welt am Brunnen von RicoReWi City."
+      ]
+    },
+    {
+      "t": "Anzeige und Befehle",
+      "p": [
+        "Die Anzeige bleibt frei: Karte unten links (auf dem Handy oben links), Funken und Radio oben rechts, dein Ziel als kurzer Text. Der Ortsname erscheint groß, wenn du ein Viertel betrittst. Stehst du vor einer Tür, einem Fahrzeug oder einer Person, erscheint ein Hinweis, und die große Aktionstaste wird weiß. Alle weiteren Befehle öffnest du mit Q oder Tab, am Controller mit dem Steuerkreuz und auf dem Handy mit der Taste mit den drei Punkten. Danach verschwindet die Liste von selbst."
+      ],
+      "list": [
+        "Aktion: Tür öffnen, mit Leuten reden, Spiel starten, Song wünschen, Magazin lesen, Wohnung einrichten.",
+        "Emotes: Winken, Tanzen, Jubeln, Springen und im Shop gekaufte Tänze.",
+        "Sagen: feste Sätze als Sprechblase – auch für deine Freunde im Online-Raum sichtbar.",
+        "Radio: Lieblingssender wählen, Radio an/aus, Lautstärke.",
+        "Karte: Übersicht der Stadt und Schnellreise.",
+        "Menü (Esc, Start oder die Taste mit den drei Strichen): vier Seiten – Spielen, Radio, Leben, System."
+      ]
+    },
+    {
+      "t": "Neu: Urlaub, Karriere und Körpergefühl",
+      "p": [
+        "Isla Frequenza ist jetzt eine richtige Urlaubsinsel. In der Arena del Sol wechselt alle 70 Sekunden die Live-Show, im Cine Paraíso laufen Filme auf großer Leinwand, im Teatro Coral spielt ein Ensemble drei kurze Stücke, und im Club Flamingo tanzt eine Burlesque-Revue mit Federfächern. Auf der Senderallee stehen alle 13 Sender zum Antippen. Im Hotel Grand Frequenza checkst du bei Inés ein und fährst mit dem Aufzug in deine Suite oder zum Pool auf dem Dach. In einen der vier Strandbungalows kannst du dauerhaft einziehen. Dazu kommen Beachvolleyball, Jetski und Aussichtspunkte.",
+        "Handy → Superstar: Tritt auf der Straße oder auf Bühnen auf und tippe, wenn die Note im Ring ist. Fans bringen dich von der Straßenmusik bis zur Legende. Handy → Berufe: Lieferdienst, Feuerwehr, Rettungsdienst, Müllabfuhr, Küche und Fremdenführung, jeweils mit Aufstieg.",
+        "Bedürfnisse erfüllst du jetzt überall: WC- und Duschhäuser, Imbisswagen und Schlafkojen stehen in der ganzen Stadt. Handy → Bedürfnisse zeigt den Weg. Man sieht deiner Figur an, wie es ihr geht: Sie gähnt, schleppt sich, hält sich den Bauch oder kippt um, wenn du es übertreibst.",
+        "In den Läden Haarscharf und Nadel & Tinte bekommst du neue Frisuren, Haarfarben, Bärte und Tattoos. Mitspieler sehen Frisur, Bart und Tattoos ebenfalls.",
+        "Genussmittel gibt es nur ab 18 und nur, wenn der Action-Modus freigeschaltet ist. Sie haben Folgen: Schwanken, Kater und Strafe am Steuer."
+      ]
+    },
+    {
+      "t": "Neu: Zweiräder, Flughafen, Bahnhof und Menschen auf der Straße",
+      "p": [
+        "In der ganzen Stadt und auf Isla Frequenza stehen Fahrräder, E-Scooter, Roller und Motorräder. Stell dich daneben und drück die Aktionstaste. Über Handy → Zweirad kommt eins direkt zu dir. Auf dem Fahrrad trittst du sichtbar in die Pedale, mit Rennen sprintest du. Unter Befehle findest du Klingel, Hupe und Wheelie. Steht ein Mitspieler mit Auto, Roller oder Motorrad neben dir, kannst du bei ihm mitfahren.",
+        "Der Flughafen RicoReWi International ist ein modernes Terminal: Leitsystem, Check-in, Sicherheitskontrolle mit Scannern, Rollsteige, Gates und Gepäckausgabe. An der Gepäckausgabe kannst du eine 90-Sekunden-Schicht als Koffersortierer machen. Der Hauptbahnhof hat eine neue Halle, Aufzüge, Automaten, ein Klavier zum Spielen und das geheimnisvolle Schließfach 13.",
+        "Vierzehn Menschen leben in der Stadt auf der Straße. Du kannst mit ihnen reden, Essen, Geld oder eine Decke geben und ihre Tiere füttern. Wer dir vertraut, zieht mit deiner Hilfe in ein Zimmer vom Lichtblick. Bei Jule in der Suppenküche kannst du mithelfen.",
+        "Im Figur-Studio gibt es sieben Körperformen von dünn bis dick, dazu Körperhaar, Perücken, Make-up und zwei neue Hauptfiguren: Mateo Reyes und Valentina Cruz."
+      ]
+    },
+    {
+      "t": "RicoReWi City",
+      "list": [
+        "Platz mit Marmorbrunnen, Bänken und Bäumen – hier startest du.",
+        "Funkturm mit Laufschrift und großer Anzeige „Jetzt läuft“ für deinen Lieblingssender; davor kannst du den Sender wechseln.",
+        "Sender-Meile: 7 Clubs im Norden und 6 im Süden, jeder mit Leuchtschild und Logo des Senders.",
+        "AnMaCha City im Osten: das Podcast-Studio von Andrew und Marco unter dem Leucht-Bogen.",
+        "Im Westen: die Spielhalle und das Haus „Mein Zuhause“.",
+        "Kiosk am Platz: das Magazin von RicoReWi Radio zum Lesen direkt im Spiel.",
+        "Tag und Nacht richten sich nach der Uhrzeit deines Geräts – nachts leuchten Fenster, Laternen und Schilder.",
+        "Charts-Tafel (links vom Funkturm): Top 5 der Hörer-Charts live; davor die ganze Liste mit 👍/👎-Abstimmung.",
+        "Hörer-Wand (rechts vom Funkturm): die neuesten Beiträge live; davor der Chat.",
+        "Mach-mit-Säule: Frage des Tages, Quiz, Song-Duell und Wochen-Rangliste."
+      ]
+    },
+    {
+      "t": "Chat (Hörer-Wand)",
+      "p": [
+        "Der Chat ist die Hörer-Wand aus dem „Mach mit“-Bereich von ricorewi-radio.de – dieselben Beiträge, dieselbe Moderation. In der Stadt schreibst du ins ganze Netzwerk, im Club in die Wand dieses Senders. Lesen kann jeder; schreiben geht mit deinem RicoReWi-Konto („Anmelden“, Google). Deine Beiträge erscheinen zusätzlich als Sprechblase über deiner Figur. Unpassende Beiträge meldest du mit „Melden“."
+      ]
+    },
+    {
+      "t": "Wünschen, Voting und Mach mit",
+      "list": [
+        "Wünschen: am Terminal jedes Clubs oder über das Menü – auch ohne Anmeldung; angemeldet steht dein Name dabei. Jeder Wunsch bringt 5 Funken.",
+        "Hörer-Voting: Läuft beim Sender gerade eine Abstimmung, stimmst du im Wunsch-Fenster ab, welcher Titel als Nächstes läuft.",
+        "Charts: Menü → „Charts & Voting“ oder an der Charts-Tafel; 👍 bringt einen Song nach oben, 👎 nach unten.",
+        "Mach mit: Frage des Tages und Quiz bringen je 3 Funken; mit Anmeldung zählen die Punkte wie auf der Homepage für die Wochen-Rangliste. Beim Song-Duell abstimmen geht mit Anmeldung.",
+        "Magazin: am Kiosk oder über das Menü – alle neuen Beiträge zum Lesen im Spiel."
+      ]
+    },
+    {
+      "t": "RicoReWi & Social Media",
+      "p": [
+        "Am Südrand des Platzes stehen zwei Tafeln: „Folge RicoReWi“ mit TikTok (@ricorewi, @ricorewi_musicandmedia, @anmacha.radioproduktion) und Instagram (@ricorewi_official, @dieanmacha) sowie „RicoReWi.de & ricorewi-radio.de“ mit Musik, Büchern, Games, Show Me Your Voice und AnMaCha. „Aktion“ davor oder Menü → „RicoReWi & Social“ öffnet alle Links."
+      ]
+    },
+    {
+      "t": "Team, Gäste und Bewohner",
+      "list": [
+        "Das AnMaCha-Team ist im Spiel: Andrew und Marco im Podcast-Studio, dazu in jedem Sender-Club die oder der Streammanager (Andrew, Marco, Teresa, Andy oder ricorewi) – sie erzählen, was sie im Team machen. ricorewi steht außerdem am RicoReWi.de-Schild in der Stadt.",
+        "Gäste aus anderen easygames: Zotik der Fuchs und Jannis von der Bunten Insel mit seinem Taschi – sie starten auf Wunsch ihr Spiel.",
+        "Fans: Viele Bewohner haben einen Lieblingssender und erzählen, welcher Song dort gerade wirklich läuft, manchmal mit einem echten Musikfakt aus Wikipedia.",
+        "Fan-Fritzi ist dein Superfan: Er läuft dir hinterher und will ein Autogramm oder ein Selfie. Mit „Bitte lass mich kurz in Ruhe“ hat er erst mal Pause.",
+        "Die Journalisten Jana Funk und Ole Beat kommen für ein kurzes Interview auf dich zu (10 Funken, einmal am Tag) und haben Musikfakten und Tipps aus dem Magazin dabei.",
+        "Im Café Funkwelle gibt es Kaffee, auf den Straßen fahren Autos – sie halten an, wenn du davor stehst."
+      ]
+    },
+    {
+      "t": "Die Sender-Clubs",
+      "p": [
+        "Jeder der 13 Sender hat einen eigenen Club mit eigener Ausstattung: Bühne mit Schlagzeug und Ziegelwand bei Rockradio24, Graffiti und Ghettoblaster bei Rapradio24, Glitzervorhang bei Schlagerpop24, Schallplattenwand bei Kultradio24, Weihnachtsbaum mit Schnee und Kamin bei Christmasradio24, Regenbogen und Luftballons bei RadioFloh!, Gaming-Plätze bei Zocker-FM, Weltkarte bei YourTime-FM, Galerie bei Special-Radio, Chart-Wand mit den Top 10 bei Chartradio24 und Social-Media-Wand bei RicoReWi Radio. Im Club läuft immer dieser Sender live."
+      ],
+      "list": [
+        "Tanzfläche aus Leuchtfliesen: Stell dich darauf und wähle „Tanzen“ – alle 6 Sekunden gibt es einen Funken.",
+        "DJ am Pult: Sprich ihn an, er sagt dir, welcher Song gerade läuft.",
+        "Wunsch-Terminal neben dem Ausgang: Song im Musikpool suchen und wünschen, dazu das laufende Hörer-Voting („was läuft als Nächstes?“) – wie auf der Homepage.",
+        "Bar und Lounge zum Abhängen, Bildschirm mit dem aktuellen Song.",
+        "Ausgang: bringt dich vor die Tür des Clubs zurück.",
+        "Bildschirm an der rechten Wand: Charts des Senders ansehen und mit 👍 oder 👎 abstimmen.",
+        "An der Bar: Club-Chat mit der Hörer-Wand dieses Senders.",
+        "Info-Wände mit Live-Inhalten von laut.fm: hinten „Jetzt im Programm“ mit Hörerzahl und „Top-Künstler“, vorne „Zuletzt gespielt“ und der Steckbrief.",
+        "Am Steckbrief (vorne links) öffnet „Aktion“ alles über den Sender: Beschreibung, Genres, Sendeplan von heute, Top-Künstler, zuletzt gespielte Songs und Links zu laut.fm, Website und Instagram."
+      ]
+    },
+    {
+      "t": "AnMaCha City und das Podcast-Studio",
+      "p": [
+        "Im Studio sitzen Andrew und Marco am Mikrofon. Sprich sie an – sie erzählen vom AnMaCha-Podcast und starten auf Wunsch das Spiel „AnMaCha – Der Podcast“. Auch die Konsole rechts im Studio startet es. Im Studio läuft AnMaCha24."
+      ]
+    },
+    {
+      "t": "Spielhalle",
+      "p": [
+        "Zwölf Automaten starten andere easygames: Kart Rush, Das Quiz!, Funk-Minigolf, AnMaCha Casino, Snake 3D, Royal Radio Match, Flipper, Tower Defense, Krawallvögel, Koffer DEALER, Radio Maze und Undercover. Stell dich vor einen Automaten und wähle „spielen“. Mit der Zurück-Taste des Browsers oder der App kommst du wieder in die Welt; dein Platz in der Stadt bleibt gespeichert."
+      ]
+    },
+    {
+      "t": "Deine Wohnung",
+      "p": [
+        "Im Haus „Mein Zuhause“ wohnst du. Anfangs stehen dort Bett, Teppich und Fenster. Alles, was du im Shop unter „Wohnung“ kaufst, steht sofort an seinem Platz: Sofa, Sessel, Couchtisch, Beistelltisch, Pflanzen, Lampe, Stuhl, Holzschrank, Sender-Poster und die Radio-Box, die deinen Lieblingssender spielt. In der Mitte des Zimmers öffnet „Wohnung einrichten“ direkt den Möbel-Shop."
+      ]
+    },
+    {
+      "t": "Funken, Shop und Aufgaben",
+      "list": [
+        "Funken ✨ liegen leuchtend in der Stadt; eingesammelte erscheinen nach anderthalb Minuten neu.",
+        "Tanzen im Club bringt Funken, jede erledigte Tagesaufgabe 15 bis 30 Funken, jeder neue Tag 20 Funken Bonus.",
+        "Shop: Hüte und Brillen (Basecap, Mütze, Sonnenbrille, Stirnband, Helm, Zylinder, Krone), Tänze (Ninja-Pose, Boxer, Rolle), Farbpakete (Neon, Gold & Silber) und Möbel.",
+        "Gekaufte Hüte setzt du im Figurenstudio auf, Farbpakete erweitern dort alle Farbwahlen.",
+        "Aufgaben: Jeden Tag drei neue, zum Beispiel drei Clubs besuchen, 60 Sekunden tanzen, 15 Funken sammeln, mit drei Bewohnern reden oder 500 Meter laufen."
+      ]
+    },
+    {
+      "t": "Deine Figur gestalten",
+      "p": [
+        "Im Studio (Titelbild → Figur oder Menü → Figur & Outfits) siehst du deine Figur groß in 3D. Ziehen dreht sie, die Musiktaste lässt sie tanzen."
+      ],
+      "list": [
+        "Person: 16 Gesichter, passend zu jedem Körper.",
+        "Outfit: über 20 Kleidungsstile, viele gratis, besondere für Funken.",
+        "Statur: fünf Körperformen, fünf Größen, acht Hauttöne oder eine eigene Farbe.",
+        "Haare und Farben: Haare, Oberteil, Hose oder Rock und Schuhe frei einfärben. „Original“ stellt die Fotofarbe wieder her.",
+        "Kopf: Hüte, Brillen, Kopfhörer und mehr.",
+        "Zufall würfelt einen kompletten Look, der Pfeil im Kreis macht alles rückgängig.",
+        "„Comic-Figur“ führt zur Baukasten-Figur mit Frisuren und Mustern."
+      ]
+    },
+    {
+      "t": "Live mit allen",
+      "list": [
+        "Alle Spieler eines Ortes (Stadt, jeder Club, Studio, Spielhalle) sehen sich gegenseitig. Ist ein Ort sehr voll (30 Leute), öffnet automatisch ein zweiter Raum.",
+        "Deine Wohnung ist privat – dort bist du allein.",
+        "Oben zeigt „🌐 … online“, wie viele gerade da sind. Ein Tipp darauf öffnet „Wer ist online“: Dort siehst du alle mit ihrem Ort und kannst mit „Hinreisen“ direkt zu ihnen.",
+        "„Freunde einladen“ teilt einen Link, der direkt an deinen Ort führt.",
+        "Störende Spieler blendest du unter „Hier bei dir“ mit „Ausblenden“ für dich aus.",
+        "Verständigen: Emotes, feste Sätze („Sagen“) und der Chat.",
+        "Steh nah bei einem anderen Spieler und wähle „Aktion“: Herz schenken, abklatschen, anstoßen, zusammen tanzen, als Freund merken oder ausblenden. Freunde stehen in „Wer ist online“ oben und du bekommst Bescheid, wenn sie da sind.",
+        "Party-Bonus: Tanzen andere Spieler im selben Club mit, gibt es doppelt so schnell Funken."
+      ]
+    },
+    {
+      "t": "Speichern",
+      "p": [
+        "Name, Aussehen, Funken, Käufe, Lieblingssender, Aufgaben und dein Platz in der Stadt werden automatisch auf dem Gerät gespeichert. In den Einstellungen kannst du den Spielstand mit deinem Google-Konto sichern und auf anderen Geräten weiterspielen. Dort stellst du auch die Grafik (Schnell, Normal, Hoch) und die Radio-Musik ein."
+      ]
+    },
+    {
+      "t": "Raum-Chat",
+      "p": [
+        "Mit T (PC) oder 💬 (Handy) öffnest du den Raum-Chat. Was du schreibst, lesen alle, die gerade am selben Ort sind – als Zeile im Chat und als Sprechblase über deiner Figur.",
+        "Der Chat wird nicht gespeichert: Nach einem Neustart des Spiels ist er leer. Links, Kontaktdaten und Beleidigungen werden blockiert; störende Spieler schaltest du im Online-Fenster stumm. Mit 📝 kommst du zur Hörer-Wand von ricorewi-radio.de."
+      ]
+    },
+    {
+      "t": "RicoReWi Mall",
+      "p": [
+        "Die Mall liegt im Osten der Stadt (Turm an der Ostseite, Eingang nach Westen). Drinnen gibt es drei Läden:",
+        "Merch Store: T-Shirts (60 ✨) und Hoodies (90 ✨) mit dem Logo jedes Senders – einmal gekauft, jederzeit wieder anziehbar. Salon Haarscharf: neue Frisur, Haarfarbe oder Bart für je 15 ✨. Ink & Radio Tattoo: zehn echte Motive an Ober- oder Unterarmen, Weglasern kostet 10 ✨."
+      ]
+    },
+    {
+      "t": "Freibad",
+      "p": [
+        "Die Bushaltestelle „Linie 24“ steht an der Ostseite der Stadt. Der Bus bringt dich ins Freibad mit großem Becken, Kinderbecken, Sprungturm, Rutsche, Liegewiese und Pool-Bar mit YourTime-FM.",
+        "Im Becken schwimmst du automatisch, Springen geht dort nicht. Vom Sprungturm springst du mit „Aktion“ am Turmfuß."
+      ]
+    },
+    {
+      "t": "Autofahren",
+      "p": [
+        "Bunte Autos stehen am Straßenrand. „Aktion“ daneben = einsteigen. Das Auto fährt in die Richtung, in die du den Stick bzw. WASD drückst; die Kamera folgt von hinten. Umschalt/RT gibt mehr Gas, nochmal „Aktion“ = aussteigen. Fußgänger und Gebäude bremsen dich aus."
+      ]
+    },
+    {
+      "t": "Gäste aus anderen Spielen",
+      "p": [
+        "Neben Zotik und Jannis besuchen dich AERU, der kleine Winddrache aus „AERU – Die Sterneninseln“, und die Brainrots aus „Brainrot Parkour“ (z. B. Pinguino Spaghettino, Hippo Ballerina, Raccoonini) – in der Stadt, im Freibad und in der Mall. Sprich sie an, sie reimen auf Italienisch und laden dich in ihr Spiel ein."
+      ]
+    },
+    {
+      "t": "Leben wie in RicoLife",
+      "p": [
+        "RicoLife ist jetzt Teil von RicoReWi World. Oben neben den Funken zeigt das ❤️-Feld deine Stimmung und sieben Bedürfnisse: Hunger, Energie, Hygiene, Blase, Soziales, Spaß und Komfort. Sie sinken langsam, solange du spielst.",
+        "Aufgefüllt werden sie durch Möbel in deinem Haus (Bett, Kühlschrank und Herd, Dusche, Toilette, Sofa, Fernseher, Stereoanlage …) und durch die Welt: Café und Pool-Bar, Tanzen im Club, Schwimmen, Gespräche und Chat. Mit L oder dem ❤️-Feld öffnest du „Mein Leben“; dort kannst du das Tempo der Bedürfnisse auf „Gemütlich“ stellen oder ganz abschalten."
+      ]
+    },
+    {
+      "t": "Stimmung und Fähigkeiten",
+      "p": [
+        "Stimmungen wie „Ausgeschlafen“, „Frisch geduscht“, „Köstliches Essen“ oder „Müde“ ergeben deine Emotion. Konzentriert oder inspiriert lernst du schneller.",
+        "Zwölf Fähigkeiten steigen durch Tun bis Stufe 10: Kochen (neue Rezepte), Fitness, Malerei, Musik, Charisma, Handwerk, Gartenarbeit, Schreiben, Programmieren, Angeln, Fotografie und Logik. Jede neue Stufe bringt Funken."
+      ]
+    },
+    {
+      "t": "Kochen",
+      "p": [
+        "Am Kühlschrank oder Herd „Kochen“ wählen. Die Zutaten kosten ein paar Funken; mit höherer Kochkunst werden Nudeln, Curry, Lasagne, Maki-Platte und der Festtagsbraten frei. Anfangs brennt auch mal etwas an."
+      ]
+    },
+    {
+      "t": "Dein Grundstück bauen",
+      "p": [
+        "„🏠 Nach Hause“ bringt dich zu deinem Grundstück mit Starterhaus (Bad, Küche, Wohn- und Schlafzimmer, Garten). Am Tor oder mit „🔨 Bauen“ (Taste B) beginnt der Baumodus: Die Kamera schaut von oben, das Zielfeld liegt in der Bildmitte und wandert mit Stick/WASD.",
+        "Katalog: über 140 Objekte aus RicoLife in Funken, dazu Türen, Fenster, 13 Böden und Wandfarben (auch in Senderfarben). Wände ziehst du mit zwei Aktionen (Anfang, Ende), Böden ebenso als Rechteck. Verschieben hebt ein Objekt auf, Drehen dreht es, Abreißen/Verkaufen gibt 85 % zurück, Rückgängig nimmt Schritte samt Funken zurück. Möbel der alten Wohnung liegen im Inventar 🎁."
+      ]
+    },
+    {
+      "t": "Berufe",
+      "p": [
+        "Unter „Mein Leben“ wählst du einen Beruf: Gastronomie (Arbeitsort Café am Platz in der Stadt) oder Medien bei RicoReWi Radio (Arbeitsort RicoReWi-Radio-Club). Dort erscheint „💼 Schicht beginnen“.",
+        "In jeder Schicht passieren zwei Dinge, bei denen du entscheidest – Fähigkeiten helfen. Danach gibt es Lohn in Funken und Leistung; bei 100 % Leistung und passenden Fähigkeiten wirst du befördert, bis zur Café-Leitung bzw. Senderdirektion. Höchstens zwei Schichten am Tag."
+      ]
+    },
+    {
+      "t": "Ereignisse und Freundschaften",
+      "p": [
+        "Ab und zu passiert etwas: ein Radio-Quiz, ein Straßenmusiker, ein Stromausfall, ein Kochwettbewerb … Deine Entscheidung bringt Funken, Stimmungen oder Fähigkeitspunkte.",
+        "Bei Bewohnern führt „💬 Mehr …“ zu sozialen Handlungen: Vorstellen, Plaudern, Witze, Komplimente, tiefe Gespräche und mehr. So entstehen Freundschaften, die in „Mein Leben“ unter „Bekannte“ stehen."
+      ]
+    },
+    {
+      "t": "Räume besuchen und zeigen",
+      "p": [
+        "Dein Grundstück ist zugleich dein Raum, den andere Spieler besuchen können – auch wenn du gerade nicht da bist. Unter Menü → 🏠 Räume → „Mein Raum“ gibst du ihm einen Namen und stellst ein, wer hinein darf: alle, nur Freunde oder niemand (privat).",
+        "„🔥 Beliebt“ zeigt die Räume mit den meisten Besuchern und Likes, „🎉 Jetzt los“ die, in denen gerade jemand ist, „⭐ Freunde“ die deiner Freunde. In einem fremden Raum kannst du Möbel benutzen (hinsetzen, tanzen, fernsehen …) und ihn in der Befehlsliste mit ❤️ liken. Bauen kann nur der Besitzer."
+      ]
+    },
+    {
+      "t": "Profile, Freunde, Nachrichten, Geschenke",
+      "p": [
+        "Jeder Spieler hat ein Profil mit Stufe, Stimmung, Beruf, besten Fähigkeiten, Lieblingssender und einem kurzen Text (Menü → 👤 Mein Profil). Tipp einen Spieler an und wähle „👤 Profil“.",
+        "Dort schickst du eine Freundschaftsanfrage, schreibst private Nachrichten, machst Geschenke (Funken oder Deko für sein Haus) oder lädst in deinen Raum ein. Post kommt beim nächsten Online-Besuch an; das ✉️ oben zeigt, wie viel Neues da ist. Nachrichten bleiben nur auf deinem Gerät gespeichert. Links, Telefonnummern, Kontaktdaten und Beleidigungen werden blockiert; mit 🚫 blendest du jemanden ganz aus."
+      ]
+    },
+    {
+      "t": "Paartanz und Gruppentanz",
+      "p": [
+        "Tipp einen Spieler an und wähle „💃 Zum Tanz auffordern“, dann den Tanz (Clubtanz, Hände hoch, Ninja-Moves, Boxer-Groove). Nimmt die andere Person an, stellt ihr euch gegenüber und tanzt zusammen.",
+        "„🎉 Gruppentanz starten“ in der Befehlsliste (Stadt, Clubs, Räume, Freibad) lädt alle in der Nähe ein – ein leuchtender Ring zeigt die Tanzfläche, 40 Sekunden lang können alle „Mitmachen“. Gemeinsames Tanzen füllt Spaß und Soziales und bringt Funken (bis zu 40 am Tag, beim Gruppentanz je nach Größe extra)."
+      ]
+    },
+    {
+      "t": "Partys",
+      "p": [
+        "Unter Menü → 🏠 Räume → „Mein Raum“ kündigst du eine Party mit Motto für 1 bis 3 Stunden an. Dein Grundstück bekommt Discokugel, bunte Strahler und eine Leuchtschrift; die Party steht ganz oben in der Raumliste und alle Spieler bekommen eine Meldung mit 🎉-Knopf oben. Höchstens sechs Partys am Tag."
+      ]
+    },
+    {
+      "t": "Gästebuch",
+      "p": [
+        "In jedem Raum gibt es in der Befehlsliste „📖 Gästebuch“. Besucher hinterlassen einen Gruß (gefiltert wie der Chat), der Besitzer bekommt eine Meldung und kann Einträge löschen."
+      ]
+    },
+    {
+      "t": "Crews",
+      "p": [
+        "Menü → 🏴 Crew: Gründe eine Crew (200 Funken) mit Namen, Zeichen und Farbe – offen für alle oder nur auf Anfrage – oder tritt einer bestehenden bei („Crews finden“). Das Crew-Zeichen steht bei allen anderen unter deinem Namen. Mitglieder haben eine gemeinsame Pinnwand; die Leitung nimmt Anfragen an und kann Mitglieder entfernen. Du kannst in einer Crew sein; verlässt die Leitung die Crew, übernimmt das älteste Mitglied."
+      ]
+    },
+    {
+      "t": "Tagesbonus, Stufen und neue Kleidung",
+      "p": [
+        "Beim ersten Start am Tag gibt es den Tagesbonus: 20, 30, 40 … bis 120 Funken an Tag 7 plus ein Deko-Geschenk. Wer einen Tag auslässt, beginnt wieder bei Tag 1.",
+        "Stufen steigen mit Fähigkeiten, Aufgaben, Freunden und Likes. Jede Stufe bringt Funken, manche zusätzlich Partyhut (2), Muster (3, 6, 12), Neonfarben (4), Blumenkranz (5), Ninja-Pose (8), Heiligenschein (10), Gold & Silber (15) oder die Krone (20).",
+        "Neu im Shop: acht Stoffmuster (Ringel, Längsstreifen, Punkte, Karo, Diagonal, Tarnmuster, Radiowellen, Sterne) mit eigener Musterfarbe für Oberteil und Hose, dazu Partyhut, Cowboyhut, Hasenohren, Blumenkranz, Baskenmütze, Weihnachtsmütze, Teufelshörner und Heiligenschein."
+      ]
+    },
+    {
+      "t": "Haustiere",
+      "p": [
+        "Im 🐾 Pfötchen-Paradies in der Mitte der RicoReWi Mall adoptierst du ein Tier: Hund, Katze, Hase, Fuchs, Papagei, Pinguin oder Babydrache – jeweils in mehreren Farben, mit eigenem Namen. Bis zu drei Tiere; eins begleitet dich, die anderen warten zu Hause.",
+        "Dein Tier folgt dir überall hin, der Papagei sitzt auf deiner Schulter, und andere Spieler sehen es. Tanzt du, tanzt es mit; sitzt oder schläfst du, macht es Pause. In der Befehlsliste (Name des Tiers) wirfst du den Ball, fütterst (3 ✨), streichelst, bürstest (2 ✨) oder lässt es warten.",
+        "Hunger, Spaß und Pflege sinken langsam. Mit jeder Zuwendung wächst die Freundschaft – bei 10, 25 und 50 lernt es Männchen, Rolle und Tanzen. Zu Hause schläft es im Körbchen (Katalog → 🐾 Tiere) und frisst aus dem Napf (Aktion „Napf füllen“)."
+      ]
+    },
+    {
+      "t": "Buch- und Märchenfiguren im RadioFloh!-Club",
+      "p": [
+        "Im Club von RadioFloh!, dem Kinder- und Familienradio, wohnen Figuren aus berühmten alten Kinderbüchern und Märchen: Max und Moritz, der Struwwelpeter, Heidi, Pinocchio (seine Nase wächst, sobald er ins Erzählen kommt), Alice mit der Grinsekatze (die immer wieder verschwindet), Nils Holgersson mit Gänserich Martin, Rotkäppchen mit dem inzwischen friedlichen Wolf, die Bremer Stadtmusikanten, der gestiefelte Kater und der Froschkönig.",
+        "Alle Geschichten sind gemeinfrei – ihre Autorinnen und Autoren sind seit über 70 Jahren tot. Die Figuren sind nach den Original-Büchern gestaltet, nicht nach späteren Filmen oder Zeichentrickserien. Sprich sie an: Sie erzählen von ihrer Geschichte."
+      ]
+    },
+    {
+      "t": "Lebendige Stadt: Ereignisse, Wetter und Sammeln",
+      "p": [
+        "Alle sechs Minuten passiert etwas in RicoReWi City – für alle Spieler gleichzeitig. Ein Banner oben kündigt es 45 Sekunden vorher an: ✨ Funkenregen am Brunnen (fallende Funken einsammeln), 💃 Flashmob am Brunnen (mittanzen bringt 15 Funken), 🔎 Schatzsuche (fünf goldene Schallplatten unter Lichtsäulen finden) und 🎆 Feuerwerk über dem Funkturm.",
+        "Das Wetter wechselt alle paar Minuten und ist für alle gleich: im Winter fällt Schnee, sonst gibt es ab und zu Regen. Im Dezember steht ein geschmückter Weihnachtsbaum am Platz, dazu ein Weihnachtsmarkt mit Kinderpunsch, Lebkuchen, Crêpes, Liebesäpfeln und Maronen (je 2 Funken) – und Lichterketten hängen zwischen den Laternen.",
+        "Im Winter steht in der Befehlsliste „❄️ Schneeball werfen“. Triffst du Bewohner, werfen sie manchmal zurück; triffst du andere Spieler, sehen sie den Treffer auf ihrem Bildschirm.",
+        "Überall in der Stadt liegen 20 goldene Schallplatten versteckt. Jede bringt 8 Funken; wer alle findet, bekommt 100 Funken und die Krone.",
+        "Tauben auf dem Platz flattern auf, wenn du ihnen zu nahe kommst. Schritte, Stadtrauschen, Vögel und Feuerwerk kannst du in den Einstellungen unter „Umgebungsgeräusche“ ausschalten."
+      ]
+    },
+    {
+      "t": "Douze Points Arena – das Song-Contest-Haus",
+      "p": [
+        "Östlich vom Platz, neben dem Podcast-Studio, steht die Douze Points Arena: eine Eventhalle im Song-Contest-Stil von RicoReWi Radio, YourTime-FM und AnMaCha24 – mit großer Bühne, LED-Wand, Laufsteg, B-Bühne, Lichtrig, Tribünen voller Fans und Fahnen aus ganz Europa. Auf der Karte heißt sie „🎤 Douze Points Arena“.",
+        "Am Sender-Pult wählst du, welcher der drei Sender in der Arena läuft. Am Terminal „ESC-News & Insights“ findest du aktuelle Nachrichten aus Song-Contest-Fanblogs, sortiert nach Vorentscheiden, Halbfinale & Finale sowie Acts & Kandidaten, dazu die Termine mit Countdown und viele Hintergrundfakten. Antippen öffnet den ganzen Beitrag direkt im Spiel (so, wie ihn der Blog in seinem Newsfeed anbietet); auf Wunsch auch die Originalseite im Spiel-Fenster. Die Schlagzeilen laufen auch als Laufband an den Tribünen.",
+        "Über die Treppen kommst du auf die Bühne. Auf der B-Bühne startest du einen eigenen Auftritt: Die Scheinwerfer folgen dir, es gibt Pyro und Konfetti (einmal am Tag 20 Funken). Alle 75 Sekunden gibt es außerdem einen Show-Moment für alle.",
+        "Am Quiz-Pult warten jeden Tag fünf Fragen rund um den Song Contest – jede richtige Antwort bringt 3 Funken, alle fünf richtig noch 10 extra.",
+        "Auf der Bühne tritt alle 50 Sekunden ein anderes Land auf: eine Fan-Sängerin oder ein Fan-Sänger in den Landesfarben mit Tanzgruppe läuft über den Laufsteg zur B-Bühne, der LED-Boden und die Leucht-Bögen leuchten in den Landesfarben, im Refrain gibt es Pyro und Konfetti. Die Auftritte sind ausgedacht – die echten Auftritte laufen im ESC-Kino nebenan. Am Stand „Fan-Snacks“ gibt es Hotdog, Getränke, Nachos, Eis und Popcorn."
+      ]
+    },
+    {
+      "t": "ESC-Museum & Kino",
+      "p": [
+        "In der Douze Points Arena führt hinten links eine leuchtende Tür ins ESC-Museum & Kino. Der Kinosaal hat ansteigende Reihen voller Fans aus aller Welt, Plakate der Gastgeberstädte und Fahnen unter dem Sternenhimmel. Videos vom offiziellen YouTube-Kanal „Eurovision Song Contest“ laufen direkt auf der großen Leinwand – du kannst weiter herumlaufen und dich über „🍿 Platz nehmen“ an jeder Reihe auf einen freien Sessel setzen. Je weiter du weggehst, desto leiser wird der Ton.",
+        "An der Snack-Theke kaufst du Popcorn, Nachos, ein Getränk, einen Hotdog oder Eis – du hältst es dann wirklich in der Hand (andere sehen das auch). „Essen“ nimmt einen Bissen, im Sitzen genießt du von allein. Im Kino stellst du den Snack auf die Ablage an der Armlehne und nimmst ihn später wieder.",
+        "Am Mediathek-Terminal startest du die neuesten Uploads, die Playlist aller Uploads oder suchst frei nach Interpreten, Songs, Ländern und Shows. Oben zeigt ein Balken, was läuft, mit Quelle, Pause, Weiter, Stopp und „auf YouTube öffnen“. Beim ersten Video fragt das Spiel einmal, ob die Videos von YouTube geladen werden dürfen.",
+        "Im Museum hängen alle Ausgaben von 1956 bis 2026 als Tafeln an den Wänden – mit Gastgeberstadt, Siegerland, Interpret und Song. Antippen sucht die Show oder den Siegersong. Dazu gibt es die Länder-Wand (Siege nach Ländern), eine Info-Wand und die Siegerhalle mit dem Kristall-Mikrofon. Im Menü findest du außerdem alle Ausgaben und Länder zum Durchblättern."
+      ]
+    },
+    {
+      "t": "Alles bleibt im Spiel",
+      "p": [
+        "Links zu anderen Seiten öffnen sich in einem Fenster im Spiel, YouTube-Videos laufen im ESC-Kino. Manche Seiten erlauben keine Anzeige in anderen Seiten – dann bleibt das Fenster leer.",
+        "Sitzen, Liegen und Chillen auf Möbeln sind sauber animiert: aufrecht sitzen, zurückgelehnt chillen, im Bett schlafen oder mit den Händen hinter dem Kopf entspannen."
+      ]
+    },
+    {
+      "t": "RicoReWi Kino",
+      "p": [
+        "Im Osten der Stadt (gegenüber der Douze Points Arena, neben der Mall) steht das RicoReWi Kino mit Glasfassade und Programm-Anzeige. Im Foyer gibt es Snack-Theke, Sofas, Plakatwand „Jetzt im Kino“ und Programm-Terminals, dahinter Saal 1 mit großer Leinwand, ansteigenden Reihen und Fans auf vielen Plätzen.",
+        "Am Programm-Terminal wählst du Filme nach Kategorien (Action, Komödie, Horror, Thriller & Krimi, Drama, Sci-Fi & Fantasy, Familie & Kinder, Liebe, Western & Abenteuer, Doku, Trailer) oder suchst frei. Die Filme kommen kostenlos und legal von den YouTube-Kanälen Netzkino, Moviedome, weloadtv, Dzango und KinoCheck und laufen auf der Leinwand im Saal – du kannst dabei herumlaufen, dich setzen und Snacks essen. Mit „▶ Netzkino“ usw. läuft das ganze Programm eines Anbieters am Stück (⏭ für den nächsten Film). Das Programm wächst jede Stunde."
+      ]
+    },
+    {
+      "t": "Karaoke-Bar „Mic Drop“",
+      "p": [
+        "Im Westen der Stadt (hinter der Spielhalle) liegt die Karaoke-Bar „Mic Drop“ mit Bühne, Mikrofon, Leinwand, Diskokugel, Bar, Lounge und Gästen an den Tischen. An der Jukebox suchst du einen Karaoke-Song aus (Sing King, KaraFun über YouTube), dann geht es ans Mikro auf der Bühne: „🎤 Ans Mikro – mitsingen!“. Einmal am Tag gibt ein ganzer Auftritt 15 Funken.",
+        "Das leuchtende Portal führt direkt ins Castingshow-Spiel SHOW ME YOUR VOICE – dort singst du wirklich vor der Jury."
+      ]
+    },
+    {
+      "t": "Visual Radio in den Clubs",
+      "p": [
+        "In jedem Radio-Club läuft an der rechten Wand das Visual Radio des Senders – dasselbe wie auf ricorewi-radio.de mit Cover, Musikvideo und Songtext. Der Ton kommt weiter vom Radio im Spiel."
+      ]
+    },
+    {
+      "t": "Steuerung wie auf der Konsole",
+      "p": [
+        "Auf dem Handy liegen unten rechts nur noch die Tasten, die du ständig brauchst: groß der Angriff, daneben Springen und darüber die Aktion, sobald etwas in der Nähe ist. Oben rechts sitzen Handy und „Mehr“ (drei Punkte): Tanzen, Durchblick, Waffe, Karte, Chat, Radio, Mitspieler, alle Befehle und Menü. Am Controller: A Aktion, B Zurück, X Springen, Y Emotes, rechter Stick gedrückt Durchblick.",
+        "Im Kinosessel (RicoReWi Kino und ESC-Kino) schaust du automatisch auf die ganze Leinwand, egal in welcher Reihe du sitzt. „🎥 Kamera frei drehen“ schaltet zurück auf die normale Ansicht."
+      ]
+    },
+    {
+      "t": "Offene Stadt: Freibad und Festplatz zu Fuß",
+      "p": [
+        "Das Freibad liegt jetzt direkt im Süden der Stadt: Lauf durch die Gasse zwischen den Clubs (Wegweiser „🏖️ Freibad geradeaus“). Im Freibad wechselt das Radio auf YourTime-FM.",
+        "Im Westen liegt der Festplatz – durch die Gasse zwischen Spielhalle und Wohnhaus. Bus und Karte bringen dich auf Wunsch auch direkt hin."
+      ]
+    },
+    {
+      "t": "Weihnachtsmarkt, Kirmes und Konzerte",
+      "p": [
+        "Vom 20. November bis 6. Januar steht auf dem Festplatz der Weihnachtsmarkt: Holzbuden mit Lichterketten und Schnee auf den Dächern, Glühwein-Pyramide, großer Baum und Kinderkarussell. Glühwein, Punsch, Crêpes, Bratwurst, gebrannte Mandeln und Lebkuchen hältst du echt in der Hand.",
+        "Von März bis Oktober ist Kirmes: Riesenrad, Kettenkarussell, Autoscooter, Losbude, Zuckerwatte und Bratwurst. Fahrgeschäfte kosten 1–2 Funken – einfach hingehen und mitfahren; Laufen oder „Zurück“ zum Aussteigen.",
+        "Das ganze Jahr spielt auf der Open-Air-Bühne alle drei Minuten ein neuer Live-Act mit Lichtshow und LED-Wand – das Radio wechselt passend zum Act, sobald du vor der Bühne stehst."
+      ]
+    },
+    {
+      "t": "Deine Wohnung",
+      "p": [
+        "„Deine Wohnung betreten“ bringt dich direkt hinter deine Haustür in die Wohnung. Rundherum liegt ein Innenhof mitten in RicoReWi City. Mit „🏙️ Raus in die Stadt“ an der Tür geht es zurück."
+      ]
+    },
+    {
+      "t": "Fester Name mit Google",
+      "p": [
+        "Wenn du dich im Titelbild über „Konto“ mit Google anmeldest, wird dein Name fest für dich reserviert: Er erscheint auf jedem Gerät automatisch und niemand sonst kann ihn benutzen. Über „Ändern“ kannst du einen anderen freien Namen wählen – der alte wird dann wieder frei."
+      ]
+    },
+    {
+      "t": "Echte Stadtbewohner",
+      "p": [
+        "Die Leute in der Stadt laufen frei herum, bleiben stehen und quatschen miteinander, joggen, winken dir zu und besuchen Freibad und Festplatz. Sie haben echte Kleidung und Bewegungen (Gehen, Laufen, Reden, Lachen, Tanzen, Klatschen, Sitzen)."
+      ]
+    },
+    {
+      "t": "Echte Figuren und Kleiderschrank",
+      "p": [
+        "Deine Figur und alle Bewohner sind echte Menschen mit echten Bewegungen. Im Figurenstudio wählst du aus über 20 Outfits – viele gratis, besondere (Street, Uniformen, Köchin, Kurier …) für Funken – und mischst sie mit Gesicht, Statur und eigenen Farben.",
+        "Neue Emotes für echte Figuren: Shuffle, Disco-Tanz, Klatschen, Lachen, Selfie, Erzählen und Anstoßen."
+      ]
+    },
+    {
+      "t": "Club-Cooee-Feeling: Posen, Zusammen tanzen, Fotomodus",
+      "p": [
+        "In den Clubs leuchten Pose-Punkte rund um die Tanzfläche – drauflaufen und Aktion drücken.",
+        "Sprich einen Bewohner an und wähle „💃 Zusammen tanzen“ – ihr tanzt synchron.",
+        "📸 Fotomodus (Menü): Pose und Kamera wählen, einfrieren und ein Foto im Hochformat mit RicoReWi-World-Rahmen speichern oder teilen."
+      ]
+    },
+    {
+      "t": "Stadtpark und Strand",
+      "p": [
+        "Im Norden (Gasse zwischen den Clubs) liegt der Stadtpark: See zum Schwimmen mit Tretbooten, Spielplatz mit Schaukel, Rutsche und Wippe, Fußballplatz mit echtem Ball und zwei Mitspielern (Tor = 3 Funken), Eisdiele, Bänke und Picknickdecken.",
+        "Im Osten liegt der Strand: Meer zum Schwimmen, Beach Bar, Liegen mit Sonnenschirmen, Beachvolleyball gegen Lena und Noah, Steg mit Bananenboot und ein Lagerfeuer."
+      ]
+    },
+    {
+      "t": "RicoReWi Music & Media",
+      "p": [
+        "Das Studio neben der Arena zeigt die eigenen Songs von RicoReWi Music & Media: Release-Wand mit echten Covern, großer Bildschirm mit mitlaufendem Songtext, Mischpult, Gesangskabine mit ON AIR, Plattenspieler und Jukebox.",
+        "Überall im Spiel kannst du statt Radio „🎵 RicoReWi Music“ hören (Radio-Fenster oder Menü): Autoplay mit Weiter/Zurück, Zufall, Releases und Künstler. 📻 schaltet zurück zum Radio."
+      ]
+    },
+    {
+      "t": "Kino: Kasse und Kino-Chat",
+      "p": [
+        "An der Kinokasse im Foyer kaufst du für 3 Funken eine Karte für einen Film aus dem Tagesprogramm – der Film startet automatisch, sobald du Saal 1 betrittst. Selbst aussuchen geht weiterhin am Programm-Terminal.",
+        "Im Kino und in der Karaokebar ist der Chat ein Kino-Chat: Andere Spieler schreiben mit und die Zuschauer reagieren auf das, was du schreibst."
+      ]
+    },
+    {
+      "t": "Echte ESC-Auftritte in der Arena",
+      "p": [
+        "In der Douze Points Arena laufen – nach einmaliger Zustimmung – echte Auftritte vom offiziellen Eurovision-Kanal mit Ton auf der großen LED-Wand, in zufälliger Reihenfolge. Die Figuren auf der Bühne performen passend dazu: Intro, Laufsteg, B-Bühne mit Show-Moment, Verbeugung."
+      ]
+    },
+    {
+      "t": "Essen und Trinken",
+      "p": [
+        "Hast du etwas gekauft, zeigt die A-Taste (✋) das Essen/Trinken an, wenn nichts anderes in der Nähe ist. Im Sitzen isst deine Figur von allein."
+      ]
+    },
+    {
+      "t": "Neo City",
+      "p": [
+        "Im Nordwesten der offenen Welt liegt Neo City, die Stadt der Zukunft. Du kommst über die neue Nordstraße hinter den Clubs und durch das große Tor hinein – oder per Karte, Bus und Flugauto."
+      ],
+      "list": [
+        "Neo Plaza mit Holo-Globus, Nullturm mit Lichtstrahl, Schwebebahn und Luftverkehr in drei Höhen.",
+        "Skyport: Landeplätze mit fliegenden Autos (Komet, Manta, Atlas Taxi). Ein weiteres steht an der Südstraße der Innenstadt.",
+        "Neonmarkt mit Snacks, Kaffee und dem Ausrüster „Plasma & Co“.",
+        "Skyring-Rennen: durch elf leuchtende Ringe fliegen, Bestzeit wird gespeichert."
+      ]
+    },
+    {
+      "t": "Fliegende Autos",
+      "list": [
+        "Einsteigen mit „Aktion“, lenken wie beim normalen Auto.",
+        "Steigen: Leertaste, X am Controller oder ▲. Sinken: C, LT oder ▼. Umschalt gibt Schub.",
+        "Du kannst auf Dächern landen. Aussteigen geht nur unten auf der Straße.",
+        "Stehen gelassene Autos kommen von allein an ihren Platz zurück."
+      ]
+    },
+    {
+      "t": "Nexus Lounge",
+      "list": [
+        "Tanzfläche unter freiem Himmel mit DJ, Neon Bar, Lounge und Whirlpool – alle Spieler sehen sich dort live, Tanzen bringt Funken.",
+        "Style-Battle: Motto lesen, über den Laufsteg gehen, drei Emotes oder Posen zeigen, drei Jury-Wertungen bekommen.",
+        "Stuhltanz: gegen fünf Bewohner, wer bei Musikstopp keinen Stuhl hat, ist raus.",
+        "Posenwand und „Posen …“ im Emote-Menü: Die Figur hält still, passend zum Fotomodus.",
+        "Raritäten-Börse: jeden Tag drei andere von zwölf Sammlermöbeln. Aufstellen zu Hause über Bauen → Inventar, verschenken über das Spielermenü."
+      ]
+    },
+    {
+      "t": "Abzeichen",
+      "p": [
+        "Menü → Abzeichen zeigt 24 Abzeichen, zum Beispiel für besuchte Clubs, Freunde, Raritäten, Flüge oder die Story. Bis zu drei davon stehen in deinem Profil."
+      ]
+    },
+    {
+      "t": "Action-Modus (ab 18, freiwillig)",
+      "p": [
+        "Beim ersten Start fragt das Spiel, ob du volljährig bist und den Action-Modus möchtest – mit oder ohne Blut. Ohne Zustimmung bleibt die Welt friedlich wie bisher. Ändern kannst du das jederzeit in den Einstellungen."
+      ],
+      "list": [
+        "Angreifen: F, rechte Maustaste, RT oder der runde Knopf 👊. Waffe wechseln: X, LB/RB oder 🔁.",
+        "Waffen und Munition gibt es bei Eisen-Ede in der Innenstadt und bei Plasma & Co in Neo City: Pistole, MP, Schrotflinte, Plasmawerfer und Schutzweste.",
+        "Treffbar sind nur erfundene Stadtbewohner. Team, Gäste, Märchenfiguren und andere Spieler sind geschützt. In Gebäuden und in der Nexus Lounge gibt es keine Gewalt.",
+        "Fahrende Autos kannst du kapern. Beschädigte Autos qualmen, brennen und explodieren."
+      ]
+    },
+    {
+      "t": "Fahndung und Strafen",
+      "list": [
+        "Straftaten bringen ein bis fünf Sterne. Bei einem Stern will die Polizei dich festnehmen, ab zwei Sternen schießt sie, ab vier kommt der Hubschrauber.",
+        "Entkommen: aus dem Blick der Polizei verschwinden und warten – die Sterne blinken – oder bei „Lack & Weg“ an der Nordstraße für 20 Funken umlackieren.",
+        "Verhaftet: Alle Waffen weg und Kaution. Du stehst vor der Polizeiwache.",
+        "Erledigt: Die Klinik versorgt dich gegen eine Gebühr, deine Waffen behältst du."
+      ]
+    },
+    {
+      "t": "Story: Die letzte Frequenz",
+      "p": [
+        "Neben dem freien Spiel gibt es eine Story mit acht Missionen und zwei Enden. Starten über „Story“ im Titelbild oder im Menü. Vega wartet am gelben Licht auf dem Platz. Du kannst die Story jederzeit pausieren und frei weiterspielen; scheiterst du, bekommst du deine Ausrüstung zurück und versuchst es neu."
+      ]
+    },
+    {
+      "t": "Regenbogenviertel",
+      "p": [
+        "Im Südwesten der offenen Welt, hinter dem großen Regenbogen an der Allee, liegt das Regenbogenviertel: Pride Plaza mit Bühne, Regenbogenhaus, Café, Clubs, Theater Kaleidoskop, Park mit Wasserturm und der Hafen mit Leuchtturm. Du erreichst es zu Fuß, mit dem Auto, per Karte oder Bus. Alles Wichtige steht in der 🌈 Regenbogen-App im Menü.",
+        "Die Geschichte „Ein Leben in allen Farben“ beginnt bei Mo am Café: fünf Kapitel rund um das Regenbogenhaus, danach acht Missionen mit dem Haus Vega und „Die graue Flut“. Als zweite Geschichte gibt es „Gitter und Glitzer“ mit Tarek. Du kannst sie jederzeit pausieren. Das Viertel, die Kiez-Meile und der Märchengarten sind Friedenszonen: Waffen bleiben stecken."
+      ]
+    },
+    {
+      "t": "Arbeiten, Taxi und eigene Geschäfte",
+      "list": [
+        "Schichten in Boutique, Muckibude, Studio, Club Prisma und Regenbogenhaus: drei Situationen, gute Antworten bringen mehr Lohn und Beförderungen. Höchstens drei Schichten am Tag.",
+        "Aufträge (Regenbogen-App): Stationen in der Zeit ablaufen, jeder zahlt einmal am Tag.",
+        "Regenbogen-Taxi: in ein Auto steigen, Fahrgast abholen und ans Ziel bringen. Serien geben Trinkgeld.",
+        "Mein Imperium: Läden, Bars, Clubs und Hotels kaufen, Team und Ausbau bezahlen, Feste und Clubnächte veranstalten. Einnahmen kommen jeden Tag, bis zu sieben Tage rückwirkend."
+      ]
+    },
+    {
+      "t": "Leute, Dating und Drag",
+      "p": [
+        "Figuren im Viertel erzählen dir jeden Tag ein Stück ihrer Geschichte. Leon (One Love Bar) und Finn (Leuchtturm) erzählen in Rückblenden aus den Romanen „Ich bin das Licht“ und „Leuchtfeuer“ von RicoReWi. Beide Bücher kannst du in der Regenbogen-App vollständig lesen.",
+        "Rainbow Match ist ab 18: Dates, Nachrichten, Geschenke, Beziehung, Hochzeit auf der Pride Plaza und Regenbogenfamilie. In der Drag-Liga im Haus Vega stellst du deinen Look zusammen und gewinnst fünf Lip-Sync-Battles."
+      ]
+    },
+    {
+      "t": "Minispiele, Kiez-Meile und Parade",
+      "list": [
+        "Zwölf Minispiele: Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Beinetag, Sauna-Aufguss, Leuchtturm-Licht, Casting-Tag, Turmsprung, Blackout-Party und Toast-Glasur. Richtung mit Pfeilen, Stick oder Tippen, Aktion mit Leertaste, A oder Tippen.",
+        "Kiez-Meile: drei Revuen mit Tanzshows (Boys, Ladies, alle zusammen), Bars und Clubs.",
+        "Samstags von 12 bis 18 Uhr fährt die CSD-Parade mit Festwagen durchs Viertel."
+      ]
+    },
+    {
+      "t": "Märchengarten",
+      "p": [
+        "Im Nordosten: Dornröschens Schloss, Lebkuchenhaus, Rapunzels Turm und der Brunnen des Froschkönigs, dazu Karussell, Trampoline und Rutsche. Jeden Tag liegen dort sieben Sterntaler. Im Radio läuft RadioFloh!."
+      ]
+    },
+    {
+      "t": "Inseln der Farben",
+      "p": [
+        "Im Meer östlich des Strands liegen neun Inseln: Glitzeria, Playa Arcoíris, Lindenhof, Sternwerder Rummel, Rostwerk, Kap Zuflucht, Smaragdland, Wunderland und Perlenbucht. Die Fähre fährt am Leuchtturm im Regenbogenviertel ab und ist kostenlos, fliegen geht auch.",
+        "Auf jeder Insel bittet dich jemand um Hilfe: acht Fundstücke sammeln, mit dem Glitzer-Flitzer durch die Regenbogenringe fliegen, alle einladen und zurückkommen."
+      ]
+    },
+    {
+      "t": "Werkstatt, Rennen und Festwagen",
+      "list": [
+        "Garage Schraubenschlüssel am Westende der Pride-Straße: eigenen Wagen kaufen und tunen (Lack, Felgen, Neon, Fahrwerk, Sound, Extra).",
+        "TV-Show „Aufgemotzt!“: Einmal am Tag berätst du Kundschaft. Achte auf den Wunsch und das Budget.",
+        "Drei Straßenrennen gegen Pia, Dee und Tarek.",
+        "Eigener CSD-Festwagen: Samstags zwischen 12 und 18 Uhr neben ihm herlaufen, dann bewertet ihn die Jury."
+      ]
+    },
+    {
+      "t": "Flugschule, Radioshow und Live-Event",
+      "list": [
+        "Captain Sunny am Leuchtturm: Schnupperflug mit dem Hubschrauber, danach Rundflüge und Lieferflüge zu den Inseln.",
+        "„Rainbow Talk“ im Regenbogenhaus: Drei Leute rufen an, du antwortest. Einmal am Tag.",
+        "Heute live (Regenbogen-App): jeden Tag ein anderes Konzert oder eine Party."
+      ]
+    },
+    {
+      "t": "Begehbare Häuser im Regenbogenviertel",
+      "p": [
+        "Alle 25 Häuser im Regenbogenviertel haben offene Türen. Lauf einfach hinein, es gibt keinen Ladebildschirm. Andere Spieler siehst du drinnen live.",
+        "Jedes Haus hat ein eigenes Thema, Leute zum Reden und mindestens eine besondere Aktion. Möbel wie Sofas, Laufbänder oder Betten benutzt du wie zu Hause. Am Tresen (💬) bekommst du wie bisher Schichten, Minispiele, Essen und Geschäfte."
+      ],
+      "list": [
+        "Club Prisma: Lichtpult für die LED-Tanzfläche",
+        "Regenbogenhaus: Wunschbaum lesen und behängen",
+        "Muckibude: Hau den Lukas, Boxring und Kater „Muskel“",
+        "Theater Kaleidoskop: Vorhang ziehen und auf die Bühne",
+        "Kino Astra: echte PRIDE-Videos auf der Leinwand",
+        "Bar Komet: Schwerkraft ausschalten",
+        "Galerie Farbrausch: Farbkanone abfeuern",
+        "Revue „Alle zusammen“: Lichttreppe nachspielen",
+        "Skybar Wolke 7: Aufzug zur Dachterrasse und Absprung mit dem Gleitschirm"
+      ]
+    },
+    {
+      "t": "LED-Wände",
+      "p": [
+        "Auf acht großen Wänden im Regenbogenviertel und in einigen Häusern laufen echte Inhalte von pride.ricorewi.de, ricorewi.de und ricorewi-radio.de: Mythen und Fakten, Heute in der Geschichte, Persönlichkeiten, Flaggen, Videos, Bücher, neue Musik, laufende Radiotitel und das Magazin.",
+        "Stell dich davor und drück Aktion. Du kannst blättern, alles lesen, ein Video auf der Wand oder im Fenster ansehen, einen Song oder Sender einschalten, die passende Webseite öffnen oder den Inhalt im Chat zeigen."
+      ]
+    },
+    {
+      "t": "Flüssige Grafik",
+      "p": [
+        "Das Spiel passt die Auflösung an, wenn dein Gerät nicht hinterherkommt, und erhöht sie wieder, sobald Luft ist. Ruckelt es trotzdem, wähle in den Einstellungen eine niedrigere Grafikstufe."
+      ]
+    },
+    {
+      "t": "Hauptgeschichte: Dreizehn Frequenzen",
+      "p": [
+        "Der rote Faden führt dich in sieben Kapiteln und einem Finale durch die ganze Welt: RicoReWi City, Neo City, AnMaCha Podcast Studio, Regenbogenviertel und die Inseln. Der Konzern „Monolith“ will alle Sender durch einen einzigen grauen Ton ersetzen. Mit Juno, Milan und Edda holst du die dreizehn Stimmen zurück.",
+        "Dein nächstes Ziel steht immer oben auf dem Bildschirm und leuchtet pink in der Welt. Pausieren, fortsetzen und zum Ziel reisen: Handy → oberste Karte. Die Geschichte kommt ohne Waffen aus. Die Geschichten aus dem Regenbogenviertel und „Die letzte Frequenz“ (ab 18) bleiben zusätzlich erhalten: Menü → Geschichten."
+      ]
+    },
+    {
+      "t": "Dein Handy",
+      "p": [
+        "Knopf 📱 oder Taste P. Dort findest du deinen Weg, Nachrichten, Crew-Coups, Viertel, Karte, Podcast, Kamera, Spielzeug, Radio, Musik, Freunde, Räume, Crew, Abzeichen und Geheimnisse.",
+        "In „Clips“ mischen sich erfundene Beiträge der Stadtbewohner mit echten Beiträgen von PRIDE by RicoReWi und RicoReWi Radio. Echte Beiträge sind als solche gekennzeichnet. Unter „Stimmung“ wählst du dein eigenes Licht, zum Beispiel Goldene Stunde oder Neonnacht."
+      ]
+    },
+    {
+      "t": "Crew-Coups: zusammen spielen",
+      "p": [
+        "Alle acht Minuten startet ein Crew-Coup, für alle Spieler zur gleichen Zeit am gleichen Ort. Handy → Coups zeigt den nächsten, bringt dich hin und lädt Leute in deiner Nähe über den Raum-Chat ein."
+      ],
+      "list": [
+        "Signal halten: gemeinsam in drei Sendekreisen stehen.",
+        "Lichterfang: zwölf Lichtfalter einfangen.",
+        "Lichterkette: zwölf Lampen anmachen.",
+        "Flashdance: zusammen tanzen, bis die Stimmung überläuft.",
+        "Bühnenwagen-Konvoi: den Wagen auf seiner Runde begleiten.",
+        "Je mehr echte Mitspieler dabei sind, desto schneller geht es und desto höher ist der Bonus. Bist du allein, helfen Juno und Milan. Üben geht jederzeit."
+      ]
+    },
+    {
+      "t": "AnMaCha Podcast Studio: selbst auf Sendung",
+      "p": [
+        "Am Regiepult im Studio spielst du 17 Kapitel mit Andrew und Marco. Jedes beginnt mit einem Auftrag in der Stadt und endet mit einer Live-Aufnahme. Die Stimmen sind die Aufnahmen aus dem AnMaCha-Spiel; das eigenständige Spiel gibt es weiterhin bei easygames."
+      ],
+      "list": [
+        "In der Stadt liegen jeden Tag zwölf Themen-Funken. Sie werden zu Themenkarten für deine Folgen.",
+        "Während der Aufnahme: Thema, Pointe, Übergabe, Jingle, Soundboard, Hörerfrage und ein Spezial-Moment. Störungen musst du schnell lösen.",
+        "Hörer bringen Abos, Abos bringen Ränge vom Garagen-Podcast aufwärts.",
+        "Mit Funken baust du das Studio aus. In den Sender-Clubs kannst du als Gast moderieren."
+      ]
+    },
+    {
+      "t": "Farbe für die Viertel",
+      "p": [
+        "Neun Gebiete warten darauf, wieder bunt zu werden. Alles, was du tust, zählt. Am meisten bringen diese Aufgaben:"
+      ],
+      "list": [
+        "24 graue Parolen mit einem Wandbild übersprühen.",
+        "11 Funkmasten befreien.",
+        "8 Stunt-Rampen mit dem Auto nehmen.",
+        "Den Stand siehst du im Handy unter „Viertel“, offene Aufgaben auf der kleinen Karte."
+      ]
+    },
+    {
+      "t": "Spielzeug und Begegnungen",
+      "p": [
+        "In der Spielzeugkiste liegen Hoverboard, Konfetti-Bazooka, Blasenkanone, Disco-Kugel und Jetpack. Neues gibt es, je bunter die Stadt wird, oder für Funken.",
+        "Unterwegs triffst du auf spontane Begegnungen: einen Radiodieb, Fans, einen Straßenmusiker, eine Paketbotin, RicoReWi im Livestream oder Funkenregen. Abschalten: Handy → Stimmung."
+      ]
+    },
+    {
+      "t": "Gespräche wie im Film",
+      "p": [
+        "Sprichst du jemanden an, fährt die Kamera an die Figuren heran. Sie reden, lachen, winken und reagieren auf dich. Du wählst deine Antwort direkt im Bild, deine Figur spricht sie aus, und dein Gegenüber antwortet passend."
+      ],
+      "list": [
+        "Kompliment, Witz, Tipp oder frech: Bewohner merken sich, wie du zu ihnen bist.",
+        "Wer dich richtig mag, schenkt dir Funken.",
+        "Die leisen Stimmlaute schaltest du in den Einstellungen aus."
+      ]
+    },
+    {
+      "t": "Sunset Drive und Südstadt",
+      "p": [
+        "Der Strandboulevard im Südosten: fünf Pastellhotels mit Neonschrift, Terrassen, Palmen und Promenade am Meer. Abends leuchten die Fassaden, die Straßen glänzen. Westlich davon liegt die Südstadt mit Rathaus, Markt, Läden und Hochhäusern. Autos, Busse und Räder fahren nach Ampeln, auf den Gehwegen sind viele Menschen unterwegs."
+      ]
+    },
+    {
+      "t": "Tageszeit im Zeitraffer",
+      "p": [
+        "Ein Tag in RicoReWi World dauert 48 Minuten, für alle gleich. So erlebst du Morgen, Sonnenuntergang und Neonnacht in einer Runde. Unter Einstellungen → Tageszeit stellst du auf echte Uhrzeit um. Radio, Bahn und Ereignisse laufen immer nach echter Zeit."
+      ]
+    },
+    {
+      "t": "S-Bahn fahren",
+      "steps": [
+        "Geh zum Hauptbahnhof in der Südstadt oder zu einer Station: Flughafen, Regenbogenviertel, Südstrand.",
+        "Schau auf die Anzeigetafel. Bahnsteig B erreichst du über die Brücke.",
+        "Steig ein, sobald die Türen offen sind. Im Zug kannst du herumlaufen, dich setzen und aus dem Fenster schauen.",
+        "Beim nächsten Halt aussteigen – oder einfach weiterfahren."
+      ]
+    },
+    {
+      "t": "Flughafen und Isla Frequenza",
+      "steps": [
+        "Fahr mit der S-Bahn bis Flughafen oder reise per Karte hin.",
+        "Hol dir am Schalter oder Automaten eine Bordkarte.",
+        "Geh durch die Kontrolle zum Gate, das auf der Tafel steht.",
+        "Steig über die Fluggastbrücke ein. Du kannst durch Kabine, Küche und Cockpit gehen oder dich ans Fenster setzen.",
+        "Nach gut anderthalb Minuten landest du auf der Isla Frequenza."
+      ],
+      "list": [
+        "Auf der Insel: Strand, Lagune mit Riff, Wasserfall, Seilrutsche, Strandbar, Tanzfläche, Lagerfeuer, Wasserbungalows und vergrabene Schätze."
+      ]
+    },
+    {
+      "t": "13 Minispiele in 3D",
+      "p": [
+        "Tanz-Battle, Barkeeper, Raketen-Hüpfer, Parade-Runner, Glitzer-Match, Casting-Tag, Turmsprung, Blackout-Party und mehr spielst du mit deiner eigenen Figur auf einer ganzen Bühne. Überall gleich: Richtung mit Stick, Pfeiltasten oder Ziehen, dazu eine Aktionstaste. Deine Rekorde bleiben gespeichert."
+      ]
+    },
+    {
+      "t": "Tanzen: 17 Tänze für alle Clubs",
+      "p": [
+        "Drücke G (Handy: Notensymbol, Controller: Y). Unten öffnet sich die Tanzleiste. Nachempfunden sind bekannte Tänze wie Babydoll, Call Me Maybe, Gangnam Style, Macarena, Moonwalk, Griddy, Floss, Jerusalema oder der Mittwochs-Tanz.",
+        "„Mit der Crowd“ tanzt immer den Tanz, der gerade im Club läuft. Alle tanzen auf denselben Schlag, auch deine Mitspieler. Das geht überall: in Clubs, am Strand, auf der Straße und vor den Bühnen.",
+        "Die Bewegungen sind selbst animiert. Die Originalsongs sind nicht enthalten, im Club läuft der jeweilige Radiosender."
+      ]
+    },
+    {
+      "t": "Strand, Freibad und Fitnessstudio",
+      "p": [
+        "Am Wasser wechselt deine Figur von selbst in Badesachen, im Fitnessstudio in Sportsachen. Danach trägt sie wieder dein Outfit.",
+        "Im Studio „Muckibude Muskelkater“ kannst du mittrainieren: Curls, Kniebeugen, Drücken und Posen.",
+        "Abschalten: Einstellungen, „Badesachen am Wasser, Sportsachen im Studio“."
+      ]
+    },
+    {
+      "t": "JVA Stillwasser",
+      "p": [
+        "Das Gefängnis steht auf dem Feld westlich vom Festplatz (Buchstabe J auf der Karte). Am Pförtnerhaus rechts vom Tor meldest du dich zum Besuch an.",
+        "Nach ein paar Minuten ruft dich dein Lieblingsmensch von dort an. Du bestimmst, wer das ist. Bist du schon mit jemandem zusammen, sitzt diese Person ein.",
+        "Drei Wege führen raus: leise in Uniform, laut mit Sprengladung oder Auto, oder sauber mit Kaution (80 Funken).",
+        "Danach begleitet dich die Person: Sie läuft mit, fährt mit und kämpft mit. Anrufen geht im Handy unter „Herzen“."
+      ]
+    },
+    {
+      "t": "Selbst verhaftet",
+      "p": [
+        "Wer im Action-Modus mit drei oder mehr Sternen gefasst wird, landet in Zelle 2. Du kannst Kaution zahlen, ausbrechen oder dich abholen lassen."
+      ]
+    },
+    {
+      "t": "Bewohner mit Charakter",
+      "list": [
+        "Mutige wehren sich und helfen anderen, Ängstliche laufen weg, Coole heben die Hände, manche filmen dich mit dem Handy.",
+        "Läufst du jemandem zu lange hinterher, merkt die Person das und reagiert.",
+        "Befehl „heimlich folgen“: Bleib 4 bis 14 Meter dahinter. Dreht sich die Person um, bleib stehen. Am Ende wartet eines von fünf Geheimnissen."
+      ]
+    },
+    {
+      "t": "Paare, Familien und Demos",
+      "p": [
+        "Durch die Stadt laufen Paare Hand in Hand, Familien mit Kindern und Kinderwagen, Leute mit Hund und Cliquen, die tanzen.",
+        "Ab und zu zieht eine Demo los, zum Beispiel die erfundenen „Pfotenfreunde e. V.“. Du kannst mitlaufen, unterschreiben oder spenden.",
+        "Kinder, Familien, Tiere und Demonstrierende sind immer geschützt."
+      ]
+    },
+    {
+      "t": "Straßenhunde und Katzen",
+      "p": [
+        "Streuner sind erst scheu. Mit Futter und Streicheln wächst ihr Vertrauen. Ab 30 laufen sie eine Weile mit, ab 60 kannst du sie adoptieren.",
+        "Rennen, Autos und Schüsse machen ihnen Angst."
+      ]
+    },
+    {
+      "t": "Gangs",
+      "p": [
+        "Die Kiezkönige und die Neonwölfe haben eigene Ecken. Sie vergeben Aufträge, verleihen eine Leibwache und nehmen Beleidigungen ernst."
+      ]
+    },
+    {
+      "t": "Flirten und Dates (ab 18)",
+      "p": [
+        "Sprich Erwachsene an und wähle „Flirten“. Triffst du ihren Humor, bekommst du die Nummer. Unter „Herzen“ im Handy verabredest du dich, ab Nähe 60 könnt ihr zusammenkommen."
+      ]
+    },
+    {
+      "t": "Waffen (Action-Modus, ab 18)",
+      "list": [
+        "Neu: Baseballschläger, Neon-Katana, Taser, Revolver, Sturmgewehr, Präzisionsgewehr, Granaten, Raketenwerfer und die Bass-Bazooka.",
+        "Auswahl: Waffennamen antippen, Wechselknopf halten oder V drücken.",
+        "Zeitlupe: Knopf „Zeitlupe“ oder B."
+      ]
+    },
+    {
+      "t": "Spätis",
+      "p": [
+        "Sechs Spätis (S auf der Karte) verkaufen Essen, Masken, Wechselkleidung, Dietriche und Rubbellose. Im Action-Modus kann man sie auch ausrauben, danach gibt es bis zum nächsten Tag Hausverbot."
+      ]
+    },
+    {
+      "t": "Steckbrief der Polizei",
+      "p": [
+        "Unter den Sternen siehst du, was die Polizei über dich weiß: Kleidung, Auto, Kamerabild. Außer Sicht umziehen oder das Auto wechseln verkürzt die Suche. Steht jemand von der Polizei nah bei dir, kannst du auch aufgeben."
+      ]
+    },
+    {
+      "t": "Einsatzfahrzeuge",
+      "p": [
+        "An der Straße bei Klinik und Polizeiwache stehen Rettungswagen, Feuerwehr und Streife. Einsteigen und im Befehlsmenü den Einsatz starten. Jede Stufe zahlt mehr."
+      ]
+    },
+    {
+      "t": "Großer Coup, Börse und Können",
+      "p": [
+        "Drei neue Handy-Apps: „Großer Coup“ plant den Überfall auf den Tresorwagen vom Kanal Grau. An der „Börse“ handelst du mit Spielgeld, und die Kurse reagieren auf die Stadt. „Können“ zeigt, was du durch Üben verbessert hast."
+      ]
+    },
+    {
+      "t": "Ego-Sicht",
+      "p": [
+        "Im Befehlsmenü oder mit O wechselst du in die Sicht aus den eigenen Augen, auch im Auto."
+      ]
+    },
+    {
+      "t": "Kaserne Funkenfels (Bundeswehr)",
+      "p": [
+        "Nördlich vom Stadtpark. Bei Stabsfeldwebel Krüger auf dem Appellplatz meldest du dich. Nach Hindernisbahn und Laser-Schießbahn gibt es Einsätze: Hochwasser, Blindgänger, Konvoi und im Action-Modus das Lager der Rauschkommandos.",
+        "Mit jedem Einsatz steigst du auf. Ab Unteroffizier darfst du den Panzer im Hangar fahren. Ohne Action-Modus verschießt er Konfetti. Bei fünf Sternen helfen Soldatinnen und Soldaten der Polizei."
+      ]
+    },
+    {
+      "t": "Wahlkampf und Rathaus",
+      "p": [
+        "Vor dem Rathaus in der Südstadt wartet Wahlleiterin Petra Plakat. Such dir eine erfundene Partei aus, kleb Plakate, führ vier Bürgergespräche und gewinn das TV-Duell. Danach rufst du den Wahltag aus.",
+        "Gewählt? Dann kannst du einmal am Tag ein Gesetz ändern, zum Beispiel höhere Löhne oder halbe Preise am Imbiss."
+      ]
+    },
+    {
+      "t": "Schloss Frequenzien",
+      "p": [
+        "Im Nordosten regiert König Ferdinand XIII. mit Königin Adelheid. Finde seine Krone, eröffne den Ball und lass dich zum Ritter, zur Dame oder zur Hoheit der Herzen schlagen. Prinz Leopold hat auch einen Wunsch."
+      ]
+    },
+    {
+      "t": "Villa Buonanotte und Reviere",
+      "p": [
+        "Im Westen empfängt Don Salvatore. Fünf Aufträge führen zu einer Entscheidung: Familie oder Kommissarin.",
+        "In der Handy-App „Reviere“ siehst du acht Gebiete. Du eroberst sie im Tanzduell oder im Action-Modus im Bandenkampf mit zwei Wellen. Jedes Revier bringt alle fünf Minuten zwei Funken und kann angegriffen werden."
+      ]
+    },
+    {
+      "t": "Kreuzfahrtschiff MS Frequenzia",
+      "p": [
+        "Das Schiff liegt am Anleger im Süden. Am schnellsten kommst du über die Handy-App „Kreuzfahrt“ hin. Fünf Decks sind über Treppen und Aufzug verbunden: Maschinenraum, Rezeption, Läden und Kabine, Restaurant und Spielesalon, Theater, Spa und Vordeck, Pool, Wellenbar und Brücke, Sonnendeck mit Rutsche.",
+        "Direktor Fabio an der Rezeption gibt dir Kabine 101 und vier Missionen. Bei der Kapitänin auf der Brücke legst du ab, fährst zurück oder gehst auf der Isla Frequenza an Land."
+      ]
+    },
+    {
+      "t": "Streiche",
+      "p": [
+        "Im Befehlsmenü oder über die Handy-App „Streiche“: Furzkissen, Tortenwurf, Geldschein an der Schnur, Riesen-Gummiente, Flashmob, falscher Reporter und lebende Statue. Je mehr du spielst, desto höher dein Rang. Eine Torte kannst du auch auf andere Spieler werfen."
+      ]
+    },
+    {
+      "t": "Filmset und Filmszenen",
+      "p": [
+        "Am Filmset in der Südstadt spielst du in vier kurzen Filmen die Hauptrolle. Zwischen den Szenen entscheidest du, wie du spielst. Außerdem passieren in der Stadt ab und zu kleine Filmszenen vor deinen Augen."
+      ]
+    },
+    {
+      "t": "Mateo und Valentina",
+      "p": [
+        "Mateo Reyes triffst du am Strand, Valentina Cruz an der Werkstatt am Kiez. Beide haben eine eigene Geschichte in fünf Teilen. Am Ende steht Freundschaft oder, ab 18, Liebe. Als Paar findest du die beiden im Handy unter „Herzen“."
+      ]
+    },
+    {
+      "t": "Durchblick: die Stadt hacken",
+      "p": [
+        "Halte dein Handy hoch und schalte die Stadt um. Einschalten mit Taste H, am Controller mit dem rechten Stick, auf dem Handy unter „Mehr“. Schau etwas an und wähle mit 1, 2, 3 oder tippe darauf."
+      ],
+      "list": [
+        "Ampeln: alles auf Rot oder die Kreuzung überlasten.",
+        "Kameras: hindurchschauen und Gegner markieren.",
+        "Poller: Straße für Verfolger sperren.",
+        "Gullys: Dampfstoß. Stell dich darauf und du fliegst hoch.",
+        "Trafos: Stromausfall, danach verliert die Polizei deine Spur.",
+        "Autos: Alarm, ferngesteuert losfahren, im Action-Modus auch überhitzen.",
+        "Leute: kurzer erfundener Steckbrief, Radio auf die Kopfhörer, Fehlalarm. Echte Mitspieler und das Team bleiben außen vor."
+      ]
+    },
+    {
+      "t": "Werkstatt „Lack & Weg“ und Garage",
+      "p": [
+        "Fahr mit einem Auto in die Werkstatt im Norden und drück Aktion. Du wählst Lack, Oberfläche, Streifen, Felgen, Neon, Scheiben, Spoiler, Dachaufbau, Hupe, Motor, Panzerung, Hydraulik und Auspuff-Flammen.",
+        "Bis zu sechs umgebaute Autos stehen in deiner Garage. Über Handy → Garage steht das Auto neben dir. Unter Handy → Leibwache rufst du Verstärkung."
+      ]
+    },
+    {
+      "t": "Chaos im Action-Modus",
+      "p": [
+        "Autos verbeulen dort, wo es kracht, Scheiben reißen, Teile fliegen. Rote Fässer explodieren, Hydranten sprühen Wasser. Wer Unfug an Unfug reiht, erhöht den Chaos-Zähler und bekommt am Ende Funken.",
+        "Waffen gehen überall in der offenen Stadt. Nur im Regenbogenviertel mit dem Kiez und im Märchengarten bleiben sie stecken, in Clubs und Räumen gilt Hausrecht."
+      ],
+      "list": [
+        "Entenwerfer, Schrumpfstrahl, Konfettikanone und das Schwarze Loch gibt es im Waffenladen.",
+        "Aus dem Sprint zuschlagen: Ansturm. In der Luft zuschlagen: Bodenschlag."
+      ]
+    },
+    {
+      "t": "Graffiti sprühen",
+      "p": [
+        "Stell dich nah vor eine Wand oder ein Auto und wähle unter „Mehr“ oder in den Befehlen „Graffiti“. Du nimmst ein Motiv, schreibst eigenen Text oder malst selbst mit dem Finger. Deine letzten 24 Werke bleiben an den Wänden.",
+        "Im Action-Modus gibt das Chaos-Punkte. Sieht es jemand, kommt die Polizei. Im friedlichen Modus freuen sich die Leute über die Farbe."
+      ]
+    },
+    {
+      "t": "Klavier spielen",
+      "p": [
+        "Das Klavier im Atrium des Kreuzfahrtschiffs und der Flügel im Hauptbahnhof sind echt spielbar. Tippe auf die Tasten oder nutze am PC A bis L für die weißen und W, E, Z, U, O, P für die schwarzen Tasten. Bei „Lied“ leuchtet immer die nächste Taste. Für jedes fertige Lied gibt es beim ersten Mal 10 Funken."
+      ]
+    },
+    {
+      "t": "Neue Streiche",
+      "p": [
+        "Unter „Mehr“ → Streiche."
+      ],
+      "list": [
+        "Gleitgel: Pfütze, auf der Leute, Polizei, Autos und du selbst ausrutschen. Gibt es auch als Wurfflasche im Waffenladen.",
+        "Farbbombe: Alle in der Nähe werden für eine Weile bunt.",
+        "Ballons: Jemand hebt ab und landet sanft.",
+        "Stinkbombe und Hühnerregen: Probier es aus."
+      ]
+    },
+    {
+      "t": "Eine Nacht zu zweit (ab 18)",
+      "p": [
+        "Mit deinem Partner, deiner Partnerin oder ab Nähe 45 kannst du „Zu dir oder zu mir?“ wählen. Die Szene ist nur angedeutet: Tür zu, Licht aus, Schnitt, nächster Morgen."
+      ]
+    }
+  ],
+  "ratgeber": [
+    {
+      "t": "Für den Einstieg",
+      "list": [
+        "Erst ins Figurenstudio: Dein Aussehen siehst du überall, auch bei Freunden online.",
+        "Öffne die Karte und reise in drei verschiedene Clubs – das ist oft schon eine Tagesaufgabe.",
+        "Wähle im Radio deinen Lieblingssender: Er spielt dann am Funkturm, in der Stadt und zu Hause."
+      ]
+    },
+    {
+      "t": "Schnell zu Funken kommen",
+      "list": [
+        "In einem Club auf die Tanzfläche stellen und „Tanzen“ wählen: Das läuft weiter, bis du dich bewegst – ideal, während du Radio hörst.",
+        "Die Runde um den Platz und an der Sender-Meile entlang lohnt sich: Dort liegen viele Funken, und du schaffst nebenbei die Lauf-Aufgabe.",
+        "Die Aufgaben jeden Tag erledigen: Zusammen bringen sie 55 bis 85 Funken."
+      ]
+    },
+    {
+      "t": "Klug einkaufen",
+      "list": [
+        "Günstiger Start: Basecap oder Mütze (40 Funken) und ein Stuhl (30) – so sieht man schnell, dass sich Sammeln lohnt.",
+        "Die Radio-Box (100) macht deine Wohnung erst gemütlich, weil dort sonst kein Radio läuft.",
+        "Farbpakete wirken auf alle Kleidungsstücke zugleich und sind deshalb besonders ergiebig.",
+        "Die Krone (400) ist das teuerste Stück – ein Ziel für Fleißige."
+      ]
+    },
+    {
+      "t": "Mit anderen",
+      "list": [
+        "Schau in „Wer ist online“, wo gerade etwas los ist, und reise mit „Hinreisen“ hin.",
+        "Tanzt gemeinsam im selben Club – ihr hört denselben Sender live.",
+        "Mit „Wo bist du? 🗺️“ und „Komm mit! ➡️“ findet ihr euch schnell; per „Freunde einladen“ landen Freunde direkt an deinem Ort."
+      ]
+    },
+    {
+      "t": "Häufige Fehler",
+      "list": [
+        "Kein Ton? Browser spielen Musik erst nach einem Tipp oder Klick – nach „Spielen“ startet das Radio. Prüfe auch „Radio an/aus“ und die Lautstärke.",
+        "Ruckelt es? In den Einstellungen „Schnell“ wählen: weniger Schatten und Bewohner.",
+        "Eine Tür reagiert nicht? Geh näher heran, bis „Aktion“ den Namen der Tür zeigt.",
+        "„Keine Verbindung zur Welt“? RicoReWi World braucht Internet – prüfe die Verbindung und tippe auf „Erneut verbinden“."
+      ]
+    },
+    {
+      "t": "Stil und Freizeit",
+      "list": [
+        "Sammle erst Funken und kauf dann ein Senderhemd – im Club deines Lieblingssenders fällst du damit auf.",
+        "Tattoos am Arm sieht man nur mit T-Shirt oder Tanktop, nicht mit Hoodie.",
+        "Täglich einmal vom Sprungturm springen bringt 5 Funken.",
+        "Lange Spritztouren mit dem Auto bringen ab und zu Funken.",
+        "Neue Aufgaben: Mall-Styling, 100 m schwimmen, 3 Nachrichten im Raum-Chat."
+      ]
+    },
+    {
+      "t": "Leben und Bauen",
+      "list": [
+        "Erst schlafen, duschen und essen, wenn die Balken gelb werden – rote Balken drücken die Stimmung.",
+        "Ein Sessel neben dem Fernseher: Beim Fernsehen setzt du dich automatisch hin.",
+        "Schön eingerichtete Räume (Deko, bequeme Möbel) machen gute Laune.",
+        "Für eine Beförderung zuerst die geforderten Fähigkeiten trainieren – Spiegel (Charisma), Computer (Schreiben), Gitarre oder Klavier (Musik), Herd (Kochen).",
+        "Beim Bauen erst Wände, dann Türen und Fenster in die Wand, dann Böden und Möbel."
+      ]
+    },
+    {
+      "t": "Beliebt werden",
+      "list": [
+        "Gib deinem Raum einen Namen, der Lust macht (z. B. „Strandparty“, „Rock-Lounge“) – er steht in der Raumliste.",
+        "Lade Freunde gezielt mit 📨 ein; Räume mit Besuchern stehen ganz oben.",
+        "Likes, Freunde, Aufgaben und Fähigkeiten erhöhen deine Stufe im Profil.",
+        "Eine Stereoanlage oder Jukebox im Raum spielt deinen Lieblingssender für alle Besucher."
+      ]
+    },
+    {
+      "t": "Gemeinschaft",
+      "list": [
+        "Party ankündigen und dann Freunde gezielt mit 📨 einladen – so füllt sich der Raum am schnellsten.",
+        "Gruppentänze lohnen sich: je mehr mittanzen, desto mehr Funken am Ende.",
+        "Eine offene Crew wächst schneller; für eine feste Clique „nur auf Anfrage“ wählen.",
+        "Täglich vorbeischauen: Die Bonus-Serie steigt bis Tag 7."
+      ]
+    },
+    {
+      "t": "Haustiere",
+      "list": [
+        "Ball werfen bringt am meisten Spaß und Freundschaft – einmal pro Minute zählt jede Aktion für die Freundschaft.",
+        "Ein Körbchen und ein Napf zu Hause halten dein Tier zufrieden, auch wenn du nicht ständig fütterst.",
+        "Der Papagei ist ideal für Partys: Er sitzt auf deiner Schulter und tanzt mit."
+      ]
+    },
+    {
+      "t": "Stadt-Ereignisse",
+      "list": [
+        "Achte auf das Banner oben: 45 Sekunden vorher steht dort, was gleich am Platz passiert.",
+        "Beim Funkenregen lohnt es sich, im Kreis um den Brunnen zu laufen – die Funken fallen im Umkreis von etwa zehn Schritten.",
+        "Bei der Schatzsuche zeigen goldene Lichtsäulen den Weg; sie sind von weit her zu sehen, nachts besonders gut.",
+        "Beim Flashmob reicht ein Tanz-Emote in der Nähe des Brunnens für 15 Sekunden."
+      ]
+    },
+    {
+      "t": "Song-Contest-Fans",
+      "list": [
+        "Die News aktualisieren sich automatisch etwa alle 20 Minuten. Ein Klick öffnet den ganzen Beitrag beim Blog.",
+        "Unter „📅 Termine“ steht der Countdown bis zur nächsten Show.",
+        "Das tägliche Quiz zählt auch für die Tagesaufgabe „ESC-Quiz“."
+      ]
+    },
+    {
+      "t": "Funken auf dem Festplatz",
+      "list": [
+        "An der Losbude (Kirmes) kostet ein Los 1 Funken – mit Glück gewinnst du bis zu 20. Das Riesenrad kostet 2 Funken und fährt eine ganze Runde mit Blick über die Stadt."
+      ]
+    },
+    {
+      "t": "Neo City und Action",
+      "list": [
+        "Zum Üben im Flugauto erst hoch steigen, dann Gas geben – über den Dächern ist Platz.",
+        "Bei drei Sternen hilft ein Flugauto mehr als jede Waffe: hoch, weg, warten.",
+        "Eine Schutzweste vor den Missionen 6 und 8 spart dir oft einen zweiten Versuch.",
+        "Im Style-Battle zählt das Outfit zum Motto mehr als der teuerste Hut; drei verschiedene Posen bringen immer Punkte.",
+        "Beim Stuhltanz nah am Kreis laufen und nie zwischen zwei Stühlen stehen bleiben."
+      ]
+    },
+    {
+      "t": "Regenbogenviertel",
+      "list": [
+        "Zuerst Kapitel 1 spielen: Das bringt Ruf, und mit Ruf werden Geschäfte frei.",
+        "Für den Club Leuchtturm in Kapitel 3 brauchst du 60 Funken. Zwei Schichten und ein paar Aufträge reichen.",
+        "In der Drag-Liga macht jedes Teil in der passenden Kategorie die Gegnerin leichter.",
+        "Bei Problemen in deinen Geschäften halbieren sich die Einnahmen – schnell beheben."
+      ]
+    },
+    {
+      "t": "Medienwelt",
+      "list": [
+        "Sammle Themen-Funken vor der Aufnahme: Ohne Karten bleibt nur Alltagsgeplauder.",
+        "Wechsle in der Aufnahme nach jedem Thema zwischen Andrew und Marco, das erhöht die Kombo.",
+        "Das Hoverboard hast du von Anfang an – damit bist du doppelt so schnell.",
+        "Bei Coups aufteilen statt hinterherlaufen: Jede Lampe und jeder Falter zählt für alle."
+      ]
+    },
+    {
+      "t": "Großstadt genießen",
+      "list": [
+        "Zum Sonnenuntergang an den Sunset Drive: Dort sieht die Stadt am schönsten aus.",
+        "Ein geparktes Auto nehmen und vom Strand über den Boulevard in die Südstadt fahren.",
+        "Mit der S-Bahn zum Flughafen fahren und den nächsten Flug nehmen, statt per Karte zu springen: Unterwegs triffst du Leute.",
+        "Auf der Insel zuerst den Berg hoch, dann mit der Seilrutsche zum Strand."
+      ]
+    },
+    {
+      "t": "Figur finden",
+      "list": [
+        "Im Figurenstudio gibt es über 40 Menschen aus aller Welt. Du kannst Gesicht und Outfit frei mischen.",
+        "Statur „muskulös“ sieht man am Strand und im Studio am besten.",
+        "Figuren mit Kopftuch, Thawb oder Uniform bleiben auch am Wasser angezogen."
+      ]
+    },
+    {
+      "t": "Ausbruch ohne Alarm",
+      "list": [
+        "In Uniform sehen dich Wachen erst aus gut drei Metern. Geh nicht direkt an ihnen vorbei.",
+        "Der Balken mit dem Auge zeigt, wie misstrauisch sie sind.",
+        "Das Kontrollpult steht ganz hinten am Ostende des Trakts, Zelle 13 in der Mitte der Südseite."
+      ]
+    },
+    {
+      "t": "Schnell zu Funken",
+      "list": [
+        "Schrott-Schorsch (€ auf der Karte) sucht jeden Tag einen anderen Autotyp und zahlt dafür fast das Doppelte.",
+        "Aktien vom Kanal Grau fallen nach dem Coup stark. Vorher verkaufen, danach kaufen.",
+        "Mit Begleitung an der Seite füllt sich die Kasse beim Späti-Überfall schneller."
+      ]
+    },
+    {
+      "t": "Neue Orte schnell nutzen",
+      "list": [
+        "Werde zuerst Bürgermeister oder Bürgermeisterin und wähle „Faire Löhne“. Danach zahlen alle Berufe 40 Prozent mehr.",
+        "Auf dem Schiff bekommst du Essen, Dusche, WC und Schlaf umsonst.",
+        "Kleine Reviere im Tanzduell holen ist leichter als im Bandenkampf."
+      ]
+    },
+    {
+      "t": "Polizei abschütteln",
+      "list": [
+        "Poller hinter dir hochfahren, wenn ein Streifenwagen folgt.",
+        "Stromausfall am Trafo auslösen und in eine Nebenstraße abbiegen.",
+        "Der Durchblick-Akku lädt sich von selbst wieder auf."
+      ]
+    }
+  ],
+  "loesung": [
+    {
+      "t": "Alle Orte auf einen Blick",
+      "list": [
+        "Norden (von Westen nach Osten): RicoReWi Radio, AnMaCha24, Chartradio24, Clubradio24, Schlagerpop24, Rapradio24, Rockradio24.",
+        "Süden (von Westen nach Osten): Kultradio24, YourTime-FM, Special-Radio, Zocker-FM, Christmasradio24, RadioFloh!.",
+        "Osten: AnMaCha City mit Podcast-Studio, daneben zwei Hochhäuser.",
+        "Westen: Spielhalle (nördlich) und Mein Zuhause (südlich).",
+        "Mitte: Brunnen, Funkturm mit Anzeige, Kiosk mit dem Magazin."
+      ]
+    },
+    {
+      "t": "Alle 13 Clubs besuchen",
+      "steps": [
+        "Öffne die Karte und reise der Reihe nach zu jedem Club.",
+        "Wähle vor der Tür „Aktion“, schau dich kurz um und nimm den Ausgang.",
+        "Unter Menü → Aufgaben siehst du, wie viele der 13 Clubs du schon besucht hast."
+      ]
+    },
+    {
+      "t": "Die Wohnung komplett einrichten",
+      "p": [
+        "Alle elf Möbelstücke zusammen kosten 800 Funken: Sofa 120, Holzschrank 150, Radio-Box 100, Sessel 80, Große Pflanze 70, Couchtisch 60, Industrielampe 60 (steht auf dem Schrank, sobald du ihn hast), Zimmerpflanze 50, Beistelltisch 40, Sender-Poster 40 und Stuhl 30. Das Poster zeigt immer deinen Lieblingssender."
+      ]
+    },
+    {
+      "t": "Alles freischalten",
+      "list": [
+        "Hüte & Brillen: 800 Funken für alle sieben.",
+        "Tänze: Ninja-Pose 60, Boxer 80, Rolle 100.",
+        "Farben: Neon 80, Gold & Silber 150.",
+        "Insgesamt kostet der komplette Shop 2.070 Funken."
+      ]
+    },
+    {
+      "t": "Geheimnisse",
+      "list": [
+        "Der DJ jedes Clubs verrät, welcher Song gerade läuft.",
+        "Im Club von Christmasradio24 steht ein geschmückter Weihnachtsbaum, bei RadioFloh! hängen bunte Luftballons, bei Rapradio24 gibt es eine Graffiti-Wand.",
+        "Nachts leuchten am Funkturm rote Warnlichter und über der Stadt funkeln Sterne."
+      ]
+    },
+    {
+      "t": "Neue Orte finden",
+      "list": [
+        "Mall: Osten der Stadt, Eingang an der Westseite des Turms (ca. x 66, z 22); auch über die Karte.",
+        "Bus Linie 24: Ostseite (ca. x 40, z −18); fährt ins Freibad und zurück.",
+        "Autos: am Nord-, Ost- und Westrand der Innenstadt."
+      ]
+    },
+    {
+      "t": "Leben: schnell zum Ziel",
+      "list": [
+        "Beförderung Medien: Charisma 2 + Schreiben 2 → Nachrichtensprecher*in; Charisma 4, Schreiben 3, Musik 2 → Moderator*in.",
+        "Beförderung Gastronomie: Kochen 2 + Charisma 1 → Servicekraft; Kochen 3, Charisma 3 → Barista.",
+        "Rezepte: Stufe 1 Nudeln/Pfannkuchen, 3 Linsen-Curry, 5 Lasagne, 7 Festtagsbraten."
+      ]
+    },
+    {
+      "t": "Goldene Schallplatten",
+      "list": [
+        "Die 20 Platten liegen fest verteilt in der ganzen Stadt, auch an Straßenrändern und zwischen den Clubs – nachts glänzen sie, ihr pinkes Etikett leuchtet.",
+        "Lauf die Ringstraße und die Gehwege vor den Clubtüren ab; die meisten liegen auf freien Flächen.",
+        "Belohnung: je Platte 8 Funken, für alle zusammen 100 Funken und die Krone."
+      ]
+    },
+    {
+      "t": "Story: alle Missionen",
+      "steps": [
+        "Sendepause: Auto nehmen, zur Nordstraße hinter den Clubs fahren, Versteck am gelben Licht erreichen. Belohnung: Pistole.",
+        "Störgeräusche: Im Stadtpark fünf Drohnen abschießen.",
+        "Expresslieferung: In 110 Sekunden erst zur Südkreuzung, dann zum Strandsender im Osten.",
+        "Heiße Spur: Trupp am Festplatz ausschalten, danach zwei Sterne loswerden – „Lack & Weg“ ist der schnellste Weg.",
+        "Neon am Horizont: Durch das Tor, am Skyport ins Flugauto und durch sieben Ringe.",
+        "Funkstille brechen: Drei Störmasten in Neo City zerstören, erst die Wachen.",
+        "Über den Dächern: Das fliehende Flugauto verfolgen und aus dem Wagen abschießen.",
+        "Die letzte Frequenz: Zwei Wellen am Nullturm, dann Madame Null. Danach entscheidest du dich zwischen zwei Enden."
+      ]
+    },
+    {
+      "t": "Ein Leben in allen Farben: alle Schritte",
+      "steps": [
+        "Kapitel 1: Mo am Café, Koffer in die WG, Jules im Regenbogenhaus, drei Unterschriften (ehrlich erklären, worum es geht), zurück zu Jules, Tanz-Battle gegen Rex.",
+        "Kapitel 2: Mo fragen, eine Schicht arbeiten, sechs Leute kennenlernen, Essen bei Hilde auf der Plaza.",
+        "Kapitel 3: Nova, Look in der Boutique, Drag-Show, Gespräch mit Rex, Club Leuchtturm für 60 Funken eröffnen.",
+        "Kapitel 4: Jules, Hinweise von Rex, Bruno und Kim, Fotos im Studio, Wasserturm im Park, zurück zu Jules.",
+        "Kapitel 5: Jules, dann Lena, Bruno und Tariq ins Team holen, Parade auf der Pride Plaza.",
+        "Haus Vega: acht Missionen bei Vega, Dee, Yusuf, Ines, Piet und Aurelia Kron. Belohnung: Beteiligung am Theater Kaleidoskop.",
+        "Die graue Flut: Tom am Hafen, Parolen an Waschsalon, Galerie und Bar Komet übermalen, den grauen Wagen im Auto verfolgen (in der Nähe bleiben, bis 100 % voll sind), Viktor Kral, Mappe zur Polizeiwache, Haus Möwe auf Kap Zuflucht, Ines, Lichterkette am Leuchtturm."
+      ]
+    },
+    {
+      "t": "Gitter und Glitzer: alle Schritte",
+      "steps": [
+        "Tarek in der Polizeiwache an der Nordstraße besuchen.",
+        "Mira am Regenbogenhaus, dann Strandbar und Taxifahrerin an der Haltestelle.",
+        "50 Funken Kaution zu Mira bringen.",
+        "Mit Lady Luma oder Flos Schlüssel zum Büro am Grand Hotel Aurora, danach zurück zu Mira.",
+        "Tarek abholen.",
+        "Tarek vor der One Love Bar treffen und Orlando im Auto verfolgen."
+      ]
+    },
+    {
+      "t": "Regenbogenviertel: Geheimnisse in den Häusern",
+      "list": [
+        "Waschsalon: Öffne die „kaputte“ Maschine 7 ganz rechts. Dahinter liegt eine geheime Schaumdisco.",
+        "Muckibude: Drück beim Lukas, wenn die Figur oben im Schwung ist. Über 92 % Kraft klingelt die Glocke.",
+        "Lichttreppe: Vier Stufen leuchten nacheinander auf. Merk dir die Farben und wähle sie danach in derselben Reihenfolge.",
+        "Grand Hotel Aurora: Fünfmal klingeln bringt ein Gratis-Pralinchen.",
+        "Skybar: Vom Dach aus trägt dich der Gleitschirm rund 60 Meter weit. Lenke mit der Laufrichtung."
+      ]
+    },
+    {
+      "t": "Dreizehn Frequenzen: alle Kapitel",
+      "steps": [
+        "Kapitel 1: Juno am Brunnen, Milan am Funkturm, drei Sender-Clubs betreten, acht Sekunden im Club tanzen.",
+        "Kapitel 2: Drei Lieferungen mit dem Auto, 24 Sekunden am grauen Lieferwagen bleiben, dann nach Hause.",
+        "Kapitel 3: Neo City, sieben Ringe mit dem Flugauto vom Skyport, Taktprobe bei Edda in der Nexus Lounge.",
+        "Kapitel 4: Im Podcast-Studio eine Folge aufnehmen, Kapitel oder freie Folge.",
+        "Kapitel 5: Vier graue LED-Wände mit der richtigen Antwort zurückholen, dann einen Crew-Coup schaffen (Üben zählt auch).",
+        "Kapitel 6: Funkrelais auf der Smaragd-Insel ausrichten, danach zu Juno an den Strand.",
+        "Kapitel 7: Plan im Club Leuchtturm wählen, Boutique und Garage besuchen, fünf Signalkerne holen und zum Regenbogenhaus fliehen. „Leise“ macht die Suchlichter langsam, „Laut“ lenkt sie regelmäßig ab, „Charmant“ schaltet eines aus.",
+        "Finale: Am Funkturm bleiben und tanzen, bis alle dreizehn Sender leuchten."
+      ]
+    },
+    {
+      "t": "Die dreizehn Geheimnisse",
+      "list": [
+        "Im Handy „Wählen“: 0815, 1978, 2012, 4711 und 9999. Die 1313 startet ein Feuerwerk.",
+        "Tastatur: Hoch, hoch, runter, runter, links, rechts, links, rechts, B, A.",
+        "Nachts am See im Stadtpark: die große Ente.",
+        "Mit dem Jetpack über 40 Meter steigen.",
+        "Zehn goldene Kassetten, zum Beispiel am Funkturm, am Strand, in Neo City und auf den Inseln.",
+        "Neo City nachts, alle zwanzig Minuten: unter das UFO stellen.",
+        "Am Funkturm stehen, wenn die Uhr Minute 13 zeigt.",
+        "Eine Minute auf einer Bank sitzen.",
+        "Waschsalon: Maschine 7."
+      ]
+    },
+    {
+      "t": "Neue Abzeichen",
+      "list": [
+        "Abgehoben: einmal zur Isla Frequenza fliegen.",
+        "Pendler: fünfmal mit der S-Bahn zur nächsten Station fahren.",
+        "Bühnenstar: in acht verschiedenen Minispielen Punkte holen.",
+        "Unverwechselbar: eine eigene Figur gestalten.",
+        "Sonnenanbeter: den Sunset Drive besuchen."
+      ]
+    },
+    {
+      "t": "Die fünf Geheimnisse beim Verfolgen",
+      "list": [
+        "Ein Versteck mit Funken.",
+        "Ein Treffen mit einem Boten vom Kanal Grau.",
+        "Ein Heiratsantrag.",
+        "Futter für Straßenkatzen.",
+        "Eine heimliche Tanzprobe."
+      ]
+    },
+    {
+      "t": "Der große Coup",
+      "list": [
+        "Drei Fotos am Skyport in Neo City machen.",
+        "Sprengladung kaufen, Crew wählen, Fluchtwagen an der Markierung abstellen.",
+        "Hecktüren sprengen, vier Säcke einpacken, Polizei abhängen, zu Schrott-Schorsch.",
+        "Big Benno öffnet die Türen in halber Zeit, mit Volt gibt es einen Stern weniger."
+      ]
+    },
+    {
+      "t": "Schließfach 13 am Hauptbahnhof",
+      "p": [
+        "Der Code ist 734: drei Eingangsbögen plus vier, zwei Bahnsteige plus einer, vier Halte der Linie P1."
+      ]
+    },
+    {
+      "t": "Das goldene Mikrofon",
+      "p": [
+        "Bei jedem Spiel ist es jemand anderes. Handschuhe und Rosenparfüm: Magnus. Kein Handschuh, aber Parfüm: Dolores. Handschuhe ohne Parfüm: Baptiste. Beides nicht: Tim."
+      ]
+    },
+    {
+      "t": "Der Maulwurf in der Villa",
+      "p": [
+        "Auch hier wechselt die Lösung. Toni und der Gärtner waren im Garten, Nonna und der Gärtner haben Mehl an den Händen, Luca und Toni tragen Sonnenbrillen, Luca und Nonna reden viel."
+      ]
+    },
+    {
+      "t": "Sturm auf See",
+      "p": [
+        "Ventile im Maschinenraum in der Reihenfolge Rot, Blau, Gelb, Grün schließen. Danach mit dem Aufzug zu Deck 4 und das Schiff 24 Sekunden in der grünen Mitte halten."
+      ]
+    },
+    {
+      "t": "Die drei Server",
+      "p": [
+        "Die Server stehen in Neo City, am Südplatz und westlich der Innenstadt. Im Rätsel drehst du die Leitungen, bis der Strom von links oben nach rechts unten fließt. Fang am Blitz an und arbeite dich Feld für Feld vor."
+      ]
+    },
+    {
+      "t": "Klavierlieder",
+      "p": [
+        "Der leuchtenden Taste folgen, Tempo ist egal. Falsche Töne schaden nicht. „Für Elise“ ist das kürzeste Lied."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Brauche ich Internet?",
+      "a": "Nur beim ersten Mal, damit alles geladen wird. Danach startet das Spiel auch ohne Internet, und über „Zusammen spielen“ könnt ihr euch im selben WLAN oder Hotspot direkt verbinden. Radio, Charts, Chat der Homepage und die gemeinsame Live-Welt brauchen Internet."
+    },
+    {
+      "q": "Kann ich mit Fremden chatten?",
+      "a": "Ja, über die Hörer-Wand von ricorewi-radio.de – nur mit RicoReWi-Konto, mit derselben Moderation und einem Melden-Knopf. Ohne Konto verständigst du dich mit Emotes und festen Sätzen. Störende Spieler kannst du ausblenden."
+    },
+    {
+      "q": "Wie komme ich aus einem anderen Spiel zurück?",
+      "a": "Mit der Zurück-Taste des Browsers oder der App. Dein Platz in der Stadt und alle Funken bleiben gespeichert."
+    },
+    {
+      "q": "Wo wünsche ich mir einen Song?",
+      "a": "Am Wunsch-Terminal in jedem Club oder im Menü: Song suchen, „Wünschen“ – direkt im Spiel, wie auf ricorewi-radio.de."
+    },
+    {
+      "q": "Wird der Raum-Chat gespeichert?",
+      "a": "Nein. Nachrichten gehen nur an die Spieler, die gerade am selben Ort sind, und sind nach einem Neustart weg."
+    },
+    {
+      "q": "Wo ist RicoLife?",
+      "a": "RicoLife ist in RicoReWi World aufgegangen: Bedürfnisse, Fähigkeiten, Berufe, Ereignisse und das Bauen findest du jetzt hier. Alte RicoLife-Spielstände werden nicht übernommen."
+    },
+    {
+      "q": "Können Fremde mir schreiben?",
+      "a": "Ja, aber nur gefiltert: keine Links, Telefonnummern, E-Mail- oder Messenger-Namen und keine Beleidigungen. Wer stört, lässt sich im Profil mit 🚫 blockieren – dann kommt von ihm nichts mehr an, und er ist unsichtbar."
+    },
+    {
+      "q": "Was passiert, wenn ich eine Party ankündige, aber mein Raum privat ist?",
+      "a": "Die Party öffnet deinen Raum automatisch für alle, damit Gäste kommen können. Danach kannst du ihn unter „Mein Raum“ wieder schließen."
+    },
+    {
+      "q": "Warum gibt es keine Figuren aus aktuellen Kinderserien?",
+      "a": "Figuren aus aktuellen Serien sind urheberrechtlich geschützt – auch nachgebaut. Im RadioFloh!-Club stehen deshalb Klassiker, deren Geschichten frei verwendet werden dürfen."
+    },
+    {
+      "q": "Warum schneit es bei mir und bei meinem Freund gleichzeitig?",
+      "a": "Wetter und Stadt-Ereignisse richten sich nach der Uhrzeit und sind für alle Spieler gleich – so erlebt ihr Schnee, Funkenregen und Feuerwerk gemeinsam."
+    },
+    {
+      "q": "Woher kommen die ESC-News in der Arena?",
+      "a": "Der Server sammelt die neuesten Beiträge aus Song-Contest-Fanblogs (z. B. ESC kompakt, Eurovoix, ESCXTRA, wiwibloggs) und ordnet sie nach Vorentscheiden, Shows und Acts. Antippen zeigt den Beitrag direkt im Spiel – mit Quellenangabe."
+    },
+    {
+      "q": "Warum fragt das Kino, ob Videos von YouTube geladen werden dürfen?",
+      "a": "Die Videos kommen direkt vom offiziellen YouTube-Kanal und laufen im erweiterten Datenschutzmodus. Beim Abspielen werden trotzdem Daten wie die IP-Adresse an YouTube/Google übertragen – deshalb fragt das Spiel einmal vorher."
+    },
+    {
+      "q": "Warum muss ich meinen Namen nicht mehr jedes Mal eingeben?",
+      "a": "Dein Name wird im Spielstand gespeichert. Mit Google angemeldet ist er zusätzlich fest für dein Konto reserviert und kommt auf jedem Gerät automatisch – kein anderer Spieler kann ihn dann verwenden."
+    },
+    {
+      "q": "Wo ist der Weihnachtsmarkt?",
+      "a": "Auf dem Festplatz im Westen der Stadt. Im Frühling und Sommer steht dort stattdessen die Kirmes; die Open-Air-Bühne gibt es das ganze Jahr."
+    },
+    {
+      "q": "Sehen andere Spieler, wenn ich im Action-Modus bin?",
+      "a": "Sie sehen dich laufen, fahren und fliegen, aber keine Waffen, kein Blut und keine Polizei. Das alles läuft nur auf deinem Gerät, und du kannst andere Spieler nicht verletzen."
+    },
+    {
+      "q": "Wie schalte ich Blut oder Gewalt ab?",
+      "a": "Menü → Einstellungen → Action-Modus. Dort wählst du mit Blut, ohne Blut oder ganz friedlich."
+    },
+    {
+      "q": "Wo finde ich die Geschichten und Romane aus Pride City?",
+      "a": "Im Regenbogenviertel im Südwesten und in der 🌈 Regenbogen-App im Menü."
+    },
+    {
+      "q": "Muss ich die Hauptgeschichte spielen?",
+      "a": "Nein. Handy → oberste Karte → „Pausieren“. Dann verschwindet das Ziel und du spielst frei. Fortsetzen geht jederzeit."
+    },
+    {
+      "q": "Warum ist es im Spiel dunkel, obwohl es bei mir Tag ist?",
+      "a": "Die Tageszeit läuft im Zeitraffer, ein Tag dauert 48 Minuten. In den Einstellungen kannst du auf echte Uhrzeit umstellen."
+    },
+    {
+      "q": "Kann ich meine alte Figur behalten?",
+      "a": "Ja. Dein gespeichertes Aussehen bleibt, bis du es selbst änderst. Auch die bunte Baukasten-Figur gibt es weiter."
+    },
+    {
+      "q": "Sind die Tänze die Originale?",
+      "a": "Die Schritte sind nach den bekannten Tänzen selbst animiert. Die Originalmusik ist aus rechtlichen Gründen nicht dabei."
+    },
+    {
+      "q": "Kann ich die neuen Inhalte auch friedlich spielen?",
+      "a": "Ja. Ohne Action-Modus holst du deinen Lieblingsmenschen leise oder mit Kaution aus der JVA. Demos, Tiere, Einsätze, Begegnungen, Börse und heimliches Folgen gehen auch friedlich. Waffen, Überfälle und der Coup brauchen den Action-Modus ab 18."
+    },
+    {
+      "q": "Können Kinder oder Tiere im Spiel verletzt werden?",
+      "a": "Nein. Kinder, Familien, Tiere, Demonstrierende und Figuren nach echten Menschen sind immer geschützt."
+    },
+    {
+      "q": "Geht es an der Börse um echtes Geld?",
+      "a": "Nein. Es gibt nur Funken, also Spielgeld."
+    },
+    {
+      "q": "Wie komme ich an ein Fahrrad oder Motorrad?",
+      "a": "Entweder an einem der Stellplätze in der Stadt oder über Handy → Zweirad. Fahrrad und E-Scooter sind kostenlos."
+    },
+    {
+      "q": "Meine Figur wird langsam und gähnt. Was tun?",
+      "a": "Sie ist müde. Such dir eine Schlafkoje, dein Zuhause, die Hotelsuite oder einen Bungalow. Unterwegs hilft unter Befehle das Nickerchen."
+    },
+    {
+      "q": "Ich bin auf See und die Stadt ist weg. Wie komme ich zurück?",
+      "a": "Sprich auf der Brücke (Deck 4) mit der Kapitänin und wähle „Zurück in den Hafen“ oder „Landgang“."
+    },
+    {
+      "q": "Sind die Parteien, der König und die Bundeswehr-Figuren echt?",
+      "a": "Nein. Alle Personen, Parteien und das Königshaus sind frei erfunden."
+    },
+    {
+      "q": "Wie höre ich auf zu tanzen?",
+      "a": "Tippe auf „Aufhören“, wähle „Tanz beenden“ oder lauf einfach los."
+    }
+  ]
 }

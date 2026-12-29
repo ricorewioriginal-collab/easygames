@@ -1,0 +1,6 @@
+/* Aufruf: NODE_PATH=$(npm root -g) node tools/kart-rush/fahrer.cjs [--kulissen] [id …]  (Server auf Repo-Wurzel, Port 8080) → anmacha-kart/assets/fahrer/<id>.kfh */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), R = path.resolve(__dirname, '../..');
+(async () => { const KUL = process.argv.includes('--kulissen'), L = JSON.parse(fs.readFileSync(__dirname + (KUL ? '/kulissen.json' : '/liste.json'))), w = process.argv.slice(2).filter(a => a[0] !== '-'), b = await chromium.launch({ args: ['--no-sandbox'] });
+  let sum = 0; for (const o of L) { if (w.length && !w.includes(o.id)) continue; const p = await b.newPage(); p.on('pageerror', e => console.log('ERR', o.id, e.message)); await p.goto('http://127.0.0.1:8080/tools/kart-rush/fahrer.html'); await p.waitForFunction('window.ok');
+    try { const r = await p.evaluate(([o, KUL_]) => bake(Object.assign({ size: KUL_ ? 1 : 1.55, prop: KUL_ }, o)), [o, KUL]); const f = Buffer.from(r.b64, 'base64'); delete r.b64; fs.writeFileSync(R + '/anmacha-kart/assets/' + (KUL ? 'kulissen/' : 'fahrer/') + o.id + '.kfh', f); sum += f.length; console.log(o.id, (f.length / 1024 | 0) + 'KB', JSON.stringify(r)); } catch (e) { console.log('FEHLER', o.id, e.message.slice(0, 400)); } await p.close(); }
+  console.log('Summe', (sum / 1e6).toFixed(1), 'MB'); await b.close(); })();

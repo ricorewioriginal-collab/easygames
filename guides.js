@@ -250,7 +250,9 @@ window.EASYGAMES_GUIDES = {
   ],
   "tipps": [
    "Mit der Lenkhilfe (Aus, Leicht, Stark) wird das Fahren am Handy einfacher.",
-   "Die Oma-Bande aus dem früheren Oma-Rennen fährt jetzt hier mit: sieben Omas und Opa Kalle, der Raketen-Rollator und sechs Stadt-Strecken im Kaffee-Cup, Kuchen-Cup und Großen Rentenpokal."
+   "Oma Erna und Opa Kalle aus dem früheren Oma-Rennen fahren hier mit, samt Raketen-Rollator und sechs Stadt-Strecken im Kaffee-Cup, Kuchen-Cup und Großen Rentenpokal.",
+   "Mehrere Controller: In der Startaufstellung drückt jeder an seinem Controller eine Taste und wählt Fahrer und Kart (bis zu 4 Spieler).",
+   "TikTok LIVE: Mit der Kachel „🎵 TikTok LIVE“ fährt dein Chat mit, lenkt dich oder wählt die Strecken."
   ]
  },
  "wobbel": {
@@ -302,11 +304,12 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "anmacha-funkparcours": {
-  "anleitung": "Titanparcours, das Hindernis-Zeitspiel nach dem Vorbild der Ninja-Shows: Jeder Läufer rennt allein über den Parcours, es zählt die Zeit; wer ins Wasser fällt, ist raus und wird nach der Strecke gewertet. Die Show hat Vorrunde, Halbfinale und Finale (3 Parcours, 1 bis 4 Läufer), Platz 1 bekommt die meisten Punkte. Im Training jagst du auf einem Parcours deine Bestzeit; ein Geist zeigt den bisher Schnellsten.",
+  "anleitung": "Titanparcours, das Hindernis-Zeitspiel nach dem Vorbild der Ninja-Shows: Jeder Läufer rennt allein über den Parcours, es zählt die Zeit; wer ins Wasser fällt, ist raus und wird nach der Strecke gewertet. Die Show hat Vorrunde, Halbfinale und Finale (3 Parcours, 1 bis 4 Läufer), Platz 1 bekommt die meisten Punkte. Im Training jagst du auf einem Parcours deine Bestzeit; ein Geist zeigt den bisher Schnellsten. Dazu: Duell-Rennen (alle gleichzeitig, auch gegen Computer), die Chaos-Burg mit acht freien 3D-Spielen und 🌐 Online-Räume für bis zu 8 Leute.",
   "steuerung": [
    "PC: Laufen mit A/D oder Pfeil links/rechts; Springen mit Leertaste, Pfeil hoch oder W (länger halten = höher); Ducken mit Pfeil runter, S oder Shift (mit Anlauf rutschen); Esc oder P = Pause; im Menü Pfeiltasten, Enter, Esc.",
    "Touch: Stick links zum Laufen (runterziehen = ducken), Knöpfe Springen und Ducken, Pause.",
    "Gamepad wie auf der Konsole: Stick oder Steuerkreuz laufen, A springen, B oder Stick runter ducken, Start = Pausemenü; im Menü A = OK, B = Zurück. Vibriert bei Treffern.",
+   "Chaos-Burg: Stick oder WASD frei laufen, Leertaste/A springen, Shift/E/B hechten.",
    "Handys koppeln: Jedes Handy wird das Steuer-Pad eines Läufers (bis zu 4) und meldet Bereit."
   ],
   "tipps": [
