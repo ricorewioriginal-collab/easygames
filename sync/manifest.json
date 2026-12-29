@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "d52e9fb14e1a",
- "generated": "2026-12-29T21:05:26+01:00",
- "commit": "fc8a1145bcd496eb906a685e460afa6d53e39318",
+ "version": "8b484141811f",
+ "generated": "2026-12-29T21:07:10+01:00",
+ "commit": "9c3acadee579e35abcceb9ca27ce0a76430f4983",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -21158,8 +21158,8 @@
   },
   {
    "p": "retro-suite/js/games/dachduell.js",
-   "s": 30868,
-   "h": "604fa4833812eb2cdc77d5418bf2a10a76c321b0538b17a49642560ae5bfeaa5"
+   "s": 31295,
+   "h": "dabe47a2be26d921dbb84ed7ab6c55a379f5479e2f24fd781bf120e9bf91609a"
   },
   {
    "p": "retro-suite/js/games/echotiefe.js",
@@ -21193,8 +21193,8 @@
   },
   {
    "p": "retro-suite/js/games/korallenstern.js",
-   "s": 25490,
-   "h": "40e388bafa18b4d56cea31b53ae8a1167316160396cf5c925deaa98632f583e5"
+   "s": 26274,
+   "h": "c81bf3d66d5b25462a705813cebaf980ccd134cce16256043de4a903c1dfb2be"
   },
   {
    "p": "retro-suite/js/games/kruemelrennen.js",
@@ -21228,8 +21228,8 @@
   },
   {
    "p": "retro-suite/js/games/stunde.js",
-   "s": 43846,
-   "h": "c8a12ae8006de19e178eb42d6dc49e599a012860a4e65497fcf30323c31f9400"
+   "s": 44478,
+   "h": "9cfe2b6894579eae005b01fd18311a67bb4328f61010890948f8c6f9bd44e0ee"
   },
   {
    "p": "retro-suite/js/games/sturmkiel.js",
@@ -21248,8 +21248,8 @@
   },
   {
    "p": "retro-suite/js/kit.js",
-   "s": 8693,
-   "h": "03901e6fdbc1cdd1e989c76b2815b10149f037074bde429c55886b75d8b54324"
+   "s": 9823,
+   "h": "f89277d0e5cd9230fa40ae159e0c9a88997e4125542152030cd1ee4bd1e3b33b"
   },
   {
    "p": "retro-suite/js/sound.js",
@@ -29694,7 +29694,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249390,
-   "h": "43184f3015a0f7c91202533d18f69ff8a3dd5d1efaf5ac995f5490cab46c9740"
+   "h": "9ad8635b5d07979a27ca3ed069e533666cdbc173db19327526cca3a37af588c3"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
