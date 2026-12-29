@@ -1,0 +1,209 @@
+{
+ "id": "retro-suite",
+ "handbuch": [
+  {
+   "t": "Worum es geht",
+   "p": [
+    "Die Retro Gamesuite ist eine Sammlung aus sechs eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level, Geschichten und Musik sind neu erfunden. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen."
+   ]
+  },
+  {
+   "t": "Start, Regal und Rückwege",
+   "steps": [
+    "Nach dem Laden drückst du Start und stehst vor dem Spielregal.",
+    "Wähle mit links und rechts ein Modul und bestätige. Es öffnet sich das Titelmenü des Spiels.",
+    "Wähle dort Gebiet, Strecke, Schwierigkeit oder Spielstand. Kurz wird das Modul eingesteckt, dann geht es los.",
+    "In der Pause findest du Weiterspielen, Neu starten, Anleitung, Optionen, Titelmenü, Spielauswahl und Zurück zu easygames."
+   ]
+  },
+  {
+   "t": "Kupferkalle",
+   "p": [
+    "Der kleine Kessel-Roboter Kalle entzündet sechs Leuchtfeuer und stellt sich dann dem Großen Rost. Er hat vier Druckpunkte (gegen den Endgegner fünf). Kontrolllampen merken sich deinen Fortschritt im Gebiet."
+   ],
+   "list": [
+    "A springt, ein zweites A in der Luft löst den Dampfstoß aus: höher springen und alles direkt darunter wegblasen.",
+    "A danach halten: langsam sinken, solange Restdampf da ist.",
+    "B macht einen Dampfspurt nach vorn, der Gegner wegschiebt. X in der Luft ist der Stampfer, Y halten lässt Kalle rennen.",
+    "40 Zahnräder geben einen Druckpunkt zurück. In jedem Gebiet mit Leuchtfeuer liegt ein blauer Bauplan."
+   ]
+  },
+  {
+   "t": "Sturmkiel",
+   "p": [
+    "Sechs Segelgleiter fahren fünf Runden. Du fährst von allein, lenkst und zündest Böen. Der Windpokal besteht aus vier Rennen mit 10, 7, 5, 3, 2 und 1 Punkt."
+   ],
+   "list": [
+    "Kristalle füllen bis zu drei Böen. A oder hoch zündet eine.",
+    "B oder runter halten und lenken: driften. Gelbe Funken geben beim Loslassen kurzen, rosa Funken langen Schub.",
+    "X ist ein Windstoß, der nahe Gegner bremst (kostet eine halbe Böe). Y bremst, L und R driften direkt.",
+     "Leuchtstreifen beschleunigen. Neben der Bahn wirst du etwa halb so schnell.",
+    "Im Titelmenü wählst du unter sechs Piloten."
+   ]
+  },
+  {
+   "t": "Moorlicht",
+   "p": [
+    "Runa soll drei erloschene Moorlichter wecken. Jeder Schrein endet mit einem Wächter. Der Spielstand wird bei jedem Raumwechsel gesichert."
+   ],
+   "list": [
+    "A schlägt mit dem Glockenstab und spricht Leute an.",
+    "B oder langes A benutzt das Werkzeug, L und R wechseln es. X trinkt Moortee, Y ist eine Ausweichrolle.",
+    "Glocke: Kristalle und Panzerkäfer. Laterne: Dornen und Feuerschalen. Windschuhe: Morast und Abgründe.",
+    "Glühwürmchen tauschst du in Ried gegen Moortee und einen schärferen Stab."
+   ]
+  },
+  {
+   "t": "Korallenstern",
+   "p": [
+    "Dein Tauchschiff Seepferd feuert von allein. Getroffen wirst du nur am rosa Punkt in der Mitte. Vier Abschnitte haben je einen Endgegner."
+   ],
+   "list": [
+    "A löst die Schallwelle aus: Sie löscht Geschosse und trifft alle Gegner.",
+    "B halten: langsamer und genauer fliegen. X wechselt gesammelte Waffen, Y ist ein Turbo-Ausweichen.",
+    "Leuchtkugeln bringen Fächerkoralle, Lichtlanze, Suchlarven oder Begleiter.",
+    "Schnelle Abschüsse hintereinander erhöhen die Punkte bis auf das Achtfache."
+   ]
+  },
+  {
+   "t": "Dachduell",
+   "p": [
+    "Zwei gewonnene Runden zu je 60 Sekunden entscheiden. Im Hausturnier wartet nach vier Nachbarn der Hausmeister Herr Knauf."
+   ],
+   "list": [
+    "A Faust, B Tritt, runter + A Feger, runter + B Aufwärtshaken, in der Luft Sprungtritt.",
+    "Zurück halten blockt. Tiefe Angriffe blockst du geduckt, Sprungtritte im Stehen.",
+    "X setzt ab halber Leiste das Spezial der Figur ein, bei voller Leiste geht auch vorwärts + A. Y wirft aus nächster Nähe, auch durch die Deckung.",
+    "Zu zweit spielt ihr an einer Tastatur oder mit zwei Controllern."
+   ]
+  },
+  {
+   "t": "Die letzte Stunde",
+   "p": [
+    "In Stundental steht die Zeit still. Mila, Oskar und später Fenn reisen über eine Karte mit zwölf Orten und holen die Federn der großen Uhr zurück."
+   ],
+   "list": [
+    "Ist der Balken einer Figur voll, wählst du Angriff, Künste, Beutel oder Abwarten.",
+    "A im richtigen Moment, wenn sich der Kreis schließt: anderthalbfacher Schaden oder halber Schaden bei Gegnern.",
+    "Grüne Orte heilen kostenlos und haben einen Laden.",
+    "Besiegte Orte kannst du zum Trainieren wieder betreten."
+   ]
+  },
+  {
+   "t": "Bedienung",
+   "list": [
+    "Tastatur: Pfeile oder WASD, Leertaste oder Enter = A, J oder Umschalt = B, L = X, I oder F = Y, Q = L, E = R, Esc oder P = Pause.",
+    "Touch: Steuerkreuz links, die vier Knöpfe A, B, X und Y rechts im Kreuz, je nach Spiel dazu L und R, Pause oben rechts.",
+    "Controller: Stick oder Steuerkreuz, unterer Knopf = A, rechter = B, linker = Y, oberer = X, Schultertasten = L und R, Start = Pause.",
+    "TV: Pfeile, OK und Zurück reichen zum Spielen. Für das Kampfspiel und den Shooter ist ein Controller bequemer."
+   ]
+  },
+  {
+   "t": "Speichern, Sterne und Erfolge",
+   "p": [
+    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt zwölf Erfolge, die auch auf der Erfolge-Seite erscheinen."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Für den Einstieg",
+   "p": [
+    "Beginne mit den Dachgassen in Kupferkalle oder einem Einzelrennen auf dem Salzspiegel. Beide erklären die Grundidee in wenigen Minuten. In Dachduell und Korallenstern ist Leicht ein guter Anfang."
+   ]
+  },
+  {
+   "t": "Besser werden",
+   "list": [
+    "Kupferkalle: Heb dir den Dampfstoß auf, bis du über dem Gegner oder über der zweiten Hälfte der Lücke bist.",
+    "Sturmkiel: Drifte früh in die Kurve und lass erst bei rosa Funken los.",
+    "Moorlicht: Schlag zu, wenn der Käfer auf dem Rücken liegt, und geh danach wieder auf Abstand.",
+    "Korallenstern: Halte B in dichtem Feuer und beobachte nur den rosa Punkt.",
+    "Dachduell: Faust, Faust, Tritt und dann Spezial ist eine sichere Kette.",
+    "Die letzte Stunde: Kaufe zuerst Ausrüstung, dann Tee."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Auf Gegner springen ohne Dampfstoß kostet Kalle einen Druckpunkt.",
+    "Mehrere Böen gleichzeitig bringen nichts. Zünde sie nacheinander.",
+    "Verklemmte Steinblöcke in Moorlicht: Raum verlassen und wieder betreten.",
+    "Tiefe Feger lassen sich im Stehen nicht blocken."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Kupferkalle: Gebiete und Endgegner",
+   "list": [
+    "Reihenfolge: Dachgassen, Uhrturm, Glasgarten, Moosmaschine, Frostwerk, Eisschlot, Der Große Rost.",
+    "Baupläne liegen auf der oberen von zwei Bühnen. Spring auf die untere und von dort mit Dampfstoß weiter.",
+    "Hohe Stufen direkt nach einem Ventil schaffst du nur mit dessen Luftstrom.",
+    "Der Große Rost verträgt sechs Treffer. Spring über ihn und löse den Dampfstoß auf dem Deckel aus. Nach seinem Sprung laufen Wellen am Boden: hüpfen."
+   ]
+  },
+  {
+   "t": "Moorlicht: Weg durch das Abenteuer",
+   "steps": [
+    "Von Ried nach Westen zum Schwarzen Ufer, dann nach Norden in den Schilfgrund: Wurzelschrein.",
+    "Halle der Klänge: Läute bei allen drei Kristallen innerhalb von sieben Sekunden. Danach findest du die Laterne.",
+    "Wurzelkönig: Glocke läuten, wenn er steht, dann zuschlagen.",
+    "Über die Glühwiese in den Dornenhag, Dornen mit der Laterne verbrennen: Wasserschrein.",
+    "Vier Feuerschalen entzünden, danach beide Blöcke auf die Platten schieben. Im nächsten Raum liegen die Windschuhe.",
+    "Flutauge: mit Laternenfeuer treffen, dann zuschlagen.",
+    "Vom Schilfgrund nach Norden zum Windkliff: Sturmschrein. Dort Kristalle und Feuerschalen zusammen aktivieren.",
+    "Sturmkrähe: dem Sturzflug ausweichen, danach liegt sie am Boden.",
+    "Nebeltor nördlich vom Alten Steg: Der Nebelfürst braucht nacheinander Glocke, Laterne und Ausweichen."
+   ]
+  },
+  {
+   "t": "Moorlicht: die vier Kerzen",
+   "list": [
+    "Glühwiese: rechts oben, bei den Dornen.",
+    "Wurzelkammer: rechts neben der Halle der Klänge.",
+    "Überflutete Zelle: links neben dem Raum der Gewichte, hinter Dornen.",
+    "Krähennest: rechts im Sturmschrein, über zwei Abgründe."
+   ]
+  },
+  {
+   "t": "Korallenstern: Endgegner",
+   "list": [
+    "Laternenrochen: seine Fächer lassen Lücken, bleib in Bewegung und halte Abstand.",
+    "Ankerkrake: bei Ringen aus Geschossen zwischen zwei Kugeln stehen bleiben.",
+    "Magmaqualle: langsam mit der Spirale mitfliegen und auf Funken von unten achten.",
+    "Der Schlund: Beim Einsaugen nach links gegenhalten und die Schallwelle benutzen."
+   ]
+  },
+  {
+   "t": "Die letzte Stunde: Route",
+   "list": [
+    "Vor der Kuckuckswarte Stundental besuchen und Gute Ausrüstung kaufen. Danach kommt Fenn dazu.",
+    "Am Rastplatz Feine, in der Letzten Herberge Meisterliche Ausrüstung kaufen.",
+    "Zeigerspinne: Schildwache aktiv halten und mit Morgentau oder Heilsand heilen.",
+    "Der Stillstand: Unruh und Zwölf Schläge mit gutem Moment nutzen, Heilung nie unter die Hälfte der Leben rutschen lassen."
+   ]
+  },
+  {
+   "t": "Freischaltungen",
+   "list": [
+    "Gebiete in Kupferkalle und Übungsabschnitte in Korallenstern öffnen sich der Reihe nach.",
+    "Herr Knauf wird spielbar, sobald du das Hausturnier auf irgendeiner Stufe gewinnst."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Sind das die alten Originalspiele?",
+   "a": "Nein. Es sind neue, eigene Spiele, die sich an den Genres der 16-Bit-Zeit orientieren."
+  },
+  {
+   "q": "Kann ich offline spielen?",
+   "a": "Ja, sobald die Sammlung einmal geladen wurde."
+  },
+  {
+   "q": "Wo stelle ich das Röhrenbild ein?",
+   "a": "Im Regal oder in der Pause unter Optionen."
+  }
+ ]
+}

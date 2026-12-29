@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "d568626eae1f",
- "generated": "2026-12-29T03:14:17+01:00",
- "commit": "63cabfbb06c522f3fab3454d08b740b47f8302c8",
+ "version": "8dc72b1e5be7",
+ "generated": "2026-12-29T06:10:44+01:00",
+ "commit": "c3ee97437055a32bc785028adb6c4ba42e8bc1fe",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -10958,8 +10958,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3045,
-   "h": "c504ed9037c97096cf26eaf7907a14d38ac678b4c0c6623b53d79deaa82e9e2b"
+   "s": 3070,
+   "h": "afc3e1ef6c1407704a9d71c205d7a7e1d661b9e77fc6ff2f8572d436cb854eb0"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -11033,8 +11033,8 @@
   },
   {
    "p": "cloud/anmacha-ach.js",
-   "s": 25240,
-   "h": "4658b492efaf36ef535bd3b9f9a7b1be0aa764a260a41916a871a7d9b94c8bd1"
+   "s": 25255,
+   "h": "70b5ada8a94f8aead0ef8f86cb05c90209a862aec948d2f6d273bb50c7a0c195"
   },
   {
    "p": "cloud/anmacha-board.js",
@@ -14263,8 +14263,8 @@
   },
   {
    "p": "games.js",
-   "s": 53934,
-   "h": "118364ab181158800e14efeec2fe9c32c4291c2780bd050b6b7ba510207977c7"
+   "s": 54721,
+   "h": "f3aca133b0be4084ffcc68880e061450e9cd0486de44992fe33dd710a245a236"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14343,8 +14343,8 @@
   },
   {
    "p": "guides.js",
-   "s": 172421,
-   "h": "a66ac9dd756c366f80bcb113cf90a9470ecea0d8208cf22cf9cf15d1b279eea9"
+   "s": 173752,
+   "h": "9d700e7b447621cf8f0ca1a8471d3cc20140a4edd252bcab21bba6ff65fa3f12"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -14640,6 +14640,11 @@
    "p": "guides/radio-maze.json",
    "s": 14401,
    "h": "a5f24ee66fb3acbb40a123789defea4cf78cb9326e8fe407d1b2cf9095b33cae"
+  },
+  {
+   "p": "guides/retro-suite.json",
+   "s": 9853,
+   "h": "02d9112c43e9fc8b347518d88aba271495f884cc51c3708bbe9db55611f44b2d"
   },
   {
    "p": "guides/rico-flap.json",
@@ -15413,8 +15418,8 @@
   },
   {
    "p": "modes.js",
-   "s": 3403,
-   "h": "6cd86e830ed26b7e76fc2aac83387f9607b12aa2e28a5cd0ecacd962fb987139"
+   "s": 3437,
+   "h": "84db81b73347e2dad5bb89bc382900ffef258a6085bd9a2385288d0c47e03316"
   },
   {
    "p": "partyverse/app/assets/BufferGeometryUtils-DMBVqCOs.js",
@@ -18625,6 +18630,91 @@
    "p": "ranglisten.html",
    "s": 11559,
    "h": "0d3ef791a984091dd00ce7c54689a298ee450f0e67976001e427aee1b3743f89"
+  },
+  {
+   "p": "retro-suite/card.jpg",
+   "s": 68298,
+   "h": "60f77e29c4a6d3e461ba1d21bfdc7d46e5587da668780d96f3cf6c7b2d634343"
+  },
+  {
+   "p": "retro-suite/index.html",
+   "s": 9333,
+   "h": "3194c76577f48f7149b7d3f2d04004565cbf90254aed558ceada652a976a2acb"
+  },
+  {
+   "p": "retro-suite/js/app.js",
+   "s": 21074,
+   "h": "3d985ea0292d54175ab03a59e038ae3d6a46f76932cb97186c6d3b0d2041a80f"
+  },
+  {
+   "p": "retro-suite/js/core.js",
+   "s": 14777,
+   "h": "8634f962f0eab8d0b388926be3a2cc3d14328bb772ecdc2d92bff09b430c8093"
+  },
+  {
+   "p": "retro-suite/js/games/brausebande.js",
+   "s": 23551,
+   "h": "a66c53042693631d27566a9431130b9140ef798aa5ff250c5ebfc3466ab75e92"
+  },
+  {
+   "p": "retro-suite/js/games/dachduell.js",
+   "s": 29876,
+   "h": "35d288c29639c1b38de88dc34073fa9971ac3900f0bf2154a58d8c2a0b9bd961"
+  },
+  {
+   "p": "retro-suite/js/games/korallenstern.js",
+   "s": 24422,
+   "h": "e7dbfecc04428c4dd124ee4a618af27b6dd11b77378a188d7f4671c6bf22ca4c"
+  },
+  {
+   "p": "retro-suite/js/games/kupferkalle.js",
+   "s": 27656,
+   "h": "2c512413ef97aa94e957549c7c7a7314df5ad844d46f05732d4eb97a3e8bf3aa"
+  },
+  {
+   "p": "retro-suite/js/games/moorlicht.js",
+   "s": 50085,
+   "h": "4d99407bb99f31c2403128db3317c60fb457bd09ad6409cfc5a7f44d4744a69a"
+  },
+  {
+   "p": "retro-suite/js/games/perlenfall.js",
+   "s": 16818,
+   "h": "3d99c728fcbeac40eba3e5b039b786ca02a9155cb5304671e27a30039b72ed05"
+  },
+  {
+   "p": "retro-suite/js/games/stunde.js",
+   "s": 37807,
+   "h": "afda925cab0fd252ea7500e80311836a735dff64acc5b26f01ad9d4543744589"
+  },
+  {
+   "p": "retro-suite/js/games/sturmkiel.js",
+   "s": 23906,
+   "h": "e604ad2e9102c6cb5842f603ea9640ff644525fd5adbe600ff5783b929ef588b"
+  },
+  {
+   "p": "retro-suite/js/kit.js",
+   "s": 6523,
+   "h": "e639aa653d5f458e49ec631bb989a14a77e08a787477d3f40c0df3e3c02ddaac"
+  },
+  {
+   "p": "retro-suite/js/sound.js",
+   "s": 10413,
+   "h": "b6f59cf86f95d090b5f9dfccea551b6b4023c9d54c2e3c86d1b08f4ac7242b26"
+  },
+  {
+   "p": "retro-suite/manifest.webmanifest",
+   "s": 799,
+   "h": "8969a0cb643c22f677556247d2acdd05c84c911b5404c50780a4b8dd9b9224d6"
+  },
+  {
+   "p": "retro-suite/style.css",
+   "s": 10694,
+   "h": "c5f2000e645eefd559405945923024f17e9444db2a0858528ca20572f6b82c6c"
+  },
+  {
+   "p": "retro-suite/sw.js",
+   "s": 2018,
+   "h": "10dfa7cd7076146af20d9354a2027ff01d48395490e029fb463bd00744e21070"
   },
   {
    "p": "rico-flap/card.png",
@@ -26283,8 +26373,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 246590,
-   "h": "a543f762f677691731aa548c7d130a7a3348bdef41d5ebf502cba4330a3c1b2b"
+   "s": 249006,
+   "h": "4295ece20e4603d9f42f2cb090de96aeba239ce08c89183e7bb3335232845308"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -28057,6 +28147,11 @@
    "h": "f0a623c25f451d87ddc3542bf18f6266edeceed9c9a124b5385af3eedea9aa9d"
   },
   {
+   "p": "thumbs/retro-suite.webp",
+   "s": 22024,
+   "h": "6a15354cee50d0ae64a853c985b7b999ae53d31d03a0ba49ea2ec5c6bd7c12a3"
+  },
+  {
    "p": "thumbs/ricopoly.webp",
    "s": 60732,
    "h": "4e86b86e9a756bd391e9c7cbf8f556741bb1901f920025bc5b2a9235e4e4e4be"
@@ -28108,8 +28203,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 1995,
-   "h": "b75dd92932231640a3b3c933ebdcdfcc1312dffe42b53fb17d006afc53f8b096"
+   "s": 2022,
+   "h": "82022e118e3d40b74930fa7fa9364eaecf2b982779a1bdd192dc95f9866ad569"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
