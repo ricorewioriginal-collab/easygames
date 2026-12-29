@@ -514,13 +514,13 @@
         "Angreifen: F, rechte Maustaste, RT oder der runde Knopf 👊. Waffe wechseln: X, LB/RB oder 🔁.",
         "Waffen und Munition gibt es bei Eisen-Ede in der Innenstadt und bei Plasma & Co in Neo City: Pistole, MP, Schrotflinte, Plasmawerfer und Schutzweste.",
         "Treffbar sind nur erfundene Stadtbewohner. Team, Gäste, Märchenfiguren und andere Spieler sind geschützt. In Gebäuden und in der Nexus Lounge gibt es keine Gewalt.",
-        "Fahrende Autos kannst du kapern. Beschädigte Autos qualmen, brennen und explodieren."
+        "Klauen (Action-Modus): Stell dich neben ein fahrendes Auto, einen Transporter, Bus oder ein Fahrrad und drück Aktion. Du zerrst den Fahrer raus und fährst los. Manche geben Gas, wehren sich oder rufen die Polizei. Geparkte Autos knackst du, auch Streifenwagen kannst du klauen. Beschädigte Autos qualmen, brennen und explodieren."
       ]
     },
     {
       "t": "Fahndung und Strafen",
       "list": [
-        "Straftaten bringen ein bis fünf Sterne. Bei einem Stern will die Polizei dich festnehmen, ab zwei Sternen schießt sie, ab vier kommt der Hubschrauber.",
+        "Straftaten bringen ein bis fünf Sterne. Bei einem und zwei Sternen spricht die Polizei dich erst an: zahlen, entschuldigen, Ausrede, mitkommen, wegrennen oder Widerstand. Geschossen wird erst bei Widerstand oder ab drei Sternen, ab vier kommt der Hubschrauber.",
         "Entkommen: aus dem Blick der Polizei verschwinden und warten – die Sterne blinken – oder bei „Lack & Weg“ an der Nordstraße für 20 Funken umlackieren.",
         "Verhaftet: Alle Waffen weg und Kaution. Du stehst vor der Polizeiwache.",
         "Erledigt: Die Klinik versorgt dich gegen eine Gebühr, deine Waffen behältst du."
@@ -952,6 +952,12 @@
       "t": "Eine Nacht zu zweit (ab 18)",
       "p": [
         "Mit deinem Partner, deiner Partnerin oder ab Nähe 45 kannst du „Zu dir oder zu mir?“ wählen. Die Szene ist nur angedeutet: Tür zu, Licht aus, Schnitt, nächster Morgen."
+      ]
+    },
+    {
+      "t": "Mit allen reden",
+      "p": [
+        "Geh nah an eine Person und drück Aktion, auch bei Tanzgruppen, Sitzenden und der Polizei. Du kannst grüßen, Komplimente machen, Witze erzählen, nach Tipps fragen, abklatschen, ein Selfie machen, Funken schenken oder frech werden. Im Action-Modus kannst du manche Leute auch schubsen oder ausrauben."
       ]
     }
   ],
