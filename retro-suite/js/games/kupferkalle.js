@@ -13,6 +13,12 @@
     { n: 'Eisschlot', th: 2, s: 'g9 f b g8 a6 g5 a6 g7 r g8 w3 g7 s4 g7 k v g5 u5 g7 b m10 g6 f g7 r B g9 a5 g3 a5 g3 a5 g8 k b b s3 g7 s3 g8 u3 g6 m10 g5 m9 g8 f r g8 w3 g7 c5 g9 X' },
     { n: 'Der Große Rost', th: 3, s: 'g34', boss: true }
   ];
+  // Zweites Buch: 13 weitere Gebiete aus geprüften Bausteinen, am Ende der Weißglut-Kessel
+  [['Hafenkräne', 0], ['Nebelspeicher', 0], ['Orchideenrohr', 1], ['Pilzkessel', 1], ['Rutschwerk', 2], ['Polarturbine', 2], ['Schlackenfeld', 3], ['Gießerei', 3], ['Mondbahnhof', 0], ['Tropendampf', 1], ['Gletscherlok', 2], ['Hochofen Neun', 3], ['Kesselkrone', 3]].forEach(([n, th], i) => {
+    const r = RS.rng(i * 71 + 19), B = ['a4 g6', 'a5 g7', '_3 g6 b', 'u2 g7 b', 'd2 g8 c4', 's2 g7', 's3 g8', 'm8 g8', 'm10 g8', 'v g6 u4 g9', 'w2 g7 b', 'g7 f', 'g8 r', 'g8 b b p3,5 c3', 'a5 g4 a4 g7', 'g8 f b', 'u1 g6 s2 g7', 'd3 g9 b']; let s = 'g11 c4', last = -1; const L = 15 + (i >> 1);
+    for (let k = 0; k < L; k++) { let q = r() * B.length | 0; if (q === last) q = (q + 5) % B.length; last = q; s += ' ' + B[q]; if (k === (L >> 1)) s += ' g8 k'; if (k === Math.floor(L * .7)) s += ' g10 B'; } LV.push({ n, th, s: s + ' g10 c5 X' });
+  });
+  LV.push({ n: 'Weißglut', th: 3, s: 'g34', boss: true, hard: 1 });
   const TH = [
     { sky: ['#2b1b4d', '#7a3b6e', '#e8795a', '#ffd28a'], top: '#d9714a', top2: '#8f3b34', in: '#5a3a5c', in2: '#48304e', far: '#5a2f63', mid: '#3a2350', glow: '#ffc46b' },
     { sky: ['#0f3d4a', '#2c7f78', '#9fd6a0', '#f4f2c0'], top: '#6fc05a', top2: '#2f7a48', in: '#5c5038', in2: '#4a4030', far: '#2d766c', mid: '#1d5553', glow: '#d8ff9a' },
@@ -89,13 +95,13 @@
     const at = (px, py) => { const x = px / T | 0, y = py / T | 0; return px < 0 || x >= M.cols.length ? 1 : y < 0 ? 0 : y >= ROWS ? 0 : M.cols[x][y]; };
     const he = { x: 40, y: 15 * T, vx: 0, vy: 0, dir: 1, gr: true, coy: 0, buf: 0, air: 1, fuel: 60, hp: 4, inv: 0, dash: 0, dcd: 0, jet: 0, on: null };
     let cx = 0, cy = 40, t = 0, gears = 0, plan = false, falls = 0, cp = { x: 40, y: 15 * T }, done = 0, shake = 0, shots = [], total = M.ent.filter(e => e.k === 'gear').length, hits = 0;
-    let boss = L.boss ? { x: 420, y: 15 * T, vy: 0, hp: 6, t: 0, st: 'walk', dir: -1, inv: 0 } : null; if (boss) { total = 0; he.hp = 5; }
+    let boss = L.boss ? { x: 420, y: 15 * T, vy: 0, hp: L.hard ? 10 : 6, t: 0, st: 'walk', dir: -1, inv: 0 } : null; if (boss) { total = 0; he.hp = 5; }
     const hurt = () => { if (he.inv > 0 || done) return; he.hp--; hits++; he.inv = 90; he.pound = 0; he.vy = -3.4; he.vx = -he.dir * 2.2; shake = 8; RS.S.fx('hurt'); parts.burst(he.x, he.y - 10, 12, ['#e08a4a', '#fff'], 2.4, 26, .1); if (he.hp <= 0) back(true); };
     const back = full => { falls++; if (boss && full) { done = -1; return; } he.pound = 0; he.x = cp.x; he.y = cp.y; he.vx = he.vy = 0; he.inv = 80; if (full) he.hp = 4; shots = []; };
     const kill = e => { e.dead = true; RS.S.fx('pop'); parts.burst(e.x, e.y - 8, 14, ['#b3522e', '#ffd24a', '#fff'], 2.6, 28, .08); for (let i = 0; i < 2; i++) M.ent.push({ k: 'gear', x: e.x - 6 + i * 12, y: e.y - 16, free: 1 }); total += 2; he.air = 1; };
     const step = I => {
       t++; parts.up(); if (shake > 0) shake--;
-      if (done) { if (done > 0) { he.vx = 0; if (t % 8 === 0) parts.burst(M.goal.x, M.goal.y - 66, 10, ['#ffe27a', '#ff9a4a', '#fff'], 3, 40, .04); if (done++ > 110) fin(); } else if (done-- < -30) api.end({ win: false, title: 'Kessel leer!', lines: [['Rost-Treffer', 6 - boss.hp + ' / 6']] }); return; }
+      if (done) { if (done > 0) { he.vx = 0; if (t % 8 === 0) parts.burst(M.goal.x, M.goal.y - 66, 10, ['#ffe27a', '#ff9a4a', '#fff'], 3, 40, .04); if (done++ > 110) fin(); } else if (done-- < -30) api.end({ win: false, title: 'Kessel leer!', lines: [['Rost-Treffer', (L.hard ? 10 : 6) - boss.hp]] }); return; }
       const mv = (I.right ? 1 : 0) - (I.left ? 1 : 0), ice = L.th === 2 && he.gr ? .5 : 1;
       if (he.dash > 0) { he.dash--; he.vx = he.dir * 5; he.vy = 0; parts.add(he.x - he.dir * 10, he.y - 9 + Math.random() * 6 - 3, -he.dir * 1.5, Math.random() - .5, 18, '#eef6ff', 4); }
       else { if (mv) { he.dir = mv; he.vx += mv * (he.gr ? .22 : .17) * ice; } else he.vx *= he.gr ? (ice < 1 ? .96 : .78) : .95; { const mx = I.y ? 3.15 : 2.5; he.vx = RS.clamp(he.vx, -mx, mx); } if (Math.abs(he.vx) < .05) he.vx = 0; }
@@ -143,7 +149,7 @@
       cx += (RS.clamp(he.x + he.dir * 36 - W / 2, 0, M.w - W) - cx) * .1; cy += (RS.clamp(he.y - 170, 0, ROWS * T - H) - cy) * .08;
     };
     const bossStep = () => {
-      const b = boss; b.t++; if (b.inv > 0) b.inv--; const mad = b.hp <= 3 ? 1.4 : 1;
+      const b = boss; b.t++; if (b.inv > 0) b.inv--; const mad = b.hp <= 3 || L.hard ? 1.4 : 1;
       if (b.st === 'walk') { b.dir = he.x < b.x ? -1 : 1; b.x += b.dir * .7 * mad; if (b.t > 110 / mad) { b.t = 0; b.st = b.n++ % 3 === 2 ? 'spit' : 'crouch'; } b.n = b.n || 1; }
       else if (b.st === 'crouch') { if (b.t > 34) { b.st = 'air'; b.vy = -7.6; b.vx = RS.clamp((he.x - b.x) / 48, -3.2, 3.2); RS.S.fx('jump'); } }
       else if (b.st === 'air') { b.vy += .32; b.y += b.vy; b.x += b.vx; if (b.y >= 15 * T) { b.y = 15 * T; b.st = 'walk'; b.t = 0; shake = 16; RS.S.fx('boom'); [-1, 1].forEach(d => shots.push({ x: b.x + d * 34, y: b.y - 5, vx: d * 2.5, vy: 0, l: 130, wave: 1 })); parts.burst(b.x, b.y, 26, ['#c96c3a', '#ffcf4a', '#5a2c2a'], 4, 36, .12); } }
@@ -156,7 +162,7 @@
     const fin = () => {
       const rich = total ? gears / total >= .8 : hits <= 2, stars = 1 + (plan || (boss && falls === 0) ? 1 : 0) + (rich ? 1 : 0), best = RS.load('kk', {}), b = best[o.lv] || {}, sec = Math.round(t / 60), score = gears * 50 + (plan ? 1000 : 0) + Math.max(0, 180 - sec) * 10 + he.hp * 200 + (boss ? 5000 : 0);
       best[o.lv] = { stars: Math.max(stars, b.stars || 0), score: Math.max(score, b.score || 0), time: Math.min(sec, b.time || 9999) }; RS.save('kk', best);
-      api.end({ win: true, title: boss ? 'Der Große Rost ist besiegt!' : 'Leuchtfeuer entzündet!', stars, score, best: score > (b.score || 0), lines: boss ? [['Zeit', sec + ' s'], ['Treffer kassiert', hits]] : [['Zahnräder', gears + ' / ' + total], ['Bauplan', plan ? 'gefunden' : 'fehlt'], ['Zeit', sec + ' s']], next: LV[o.lv + 1] ? { lv: o.lv + 1 } : null, finale: boss ? 'Über den Dächern brennen wieder alle sechs Leuchtfeuer. Kalle setzt Teewasser auf – diesmal nur zum Trinken.' : '' });
+      api.end({ win: true, title: boss ? L.n + ' ist besiegt!' : 'Leuchtfeuer entzündet!', stars, score, best: score > (b.score || 0), lines: boss ? [['Zeit', sec + ' s'], ['Treffer kassiert', hits]] : [['Zahnräder', gears + ' / ' + total], ['Bauplan', plan ? 'gefunden' : 'fehlt'], ['Zeit', sec + ' s']], next: LV[o.lv + 1] ? { lv: o.lv + 1 } : null, finale: L.hard ? 'Der letzte Kessel kühlt ab. Kalle hat jetzt einundzwanzig Lampen angezündet – und zum ersten Mal selbst eine Beule, auf die er stolz ist.' : boss ? 'Über den Dächern brennen wieder alle sechs Leuchtfeuer. Kalle setzt Teewasser auf – diesmal nur zum Trinken.' : '' });
     };
     const draw = g => {
       const sx = shake && RS.opts.shake ? (Math.random() - .5) * shake * .6 : 0, X = Math.round(cx + sx), Y = Math.round(cy + (shake && RS.opts.shake ? (Math.random() - .5) * shake * .5 : 0));
@@ -183,7 +189,7 @@
       // Anzeige
       for (let i = 0; i < (boss ? 5 : 4); i++) { P.e(g, '#1a1426', 14 + i * 15, 14, 6.4); P.e(g, i < he.hp ? '#58d6c8' : '#4a4460', 14 + i * 15, 14, 5); if (i < he.hp) P.r(g, '#dffcf4', 12 + i * 15, 11, 3, 2); }
       if (he.fuel < 60) RS.bar(g, he.x - X - 14, he.y - Y - 34, 28, 4, he.fuel / 60, '#cfe4f4');
-      if (boss) { txt(g, 'Der Große Rost', W / 2, 238, '#ffd9b0', .5); RS.bar(g, W / 2 - 90, 250, 180, 8, boss.hp / 6, '#ff7a3c'); }
+      if (boss) { txt(g, L.n, W / 2, 238, '#ffd9b0', .5); RS.bar(g, W / 2 - 90, 250, 180, 8, boss.hp / (L.hard ? 10 : 6), '#ff7a3c'); }
       else { spr(g, a.gear[0], W - 98, 20); txt(g, gears + '/' + total, W - 34, 11, '#ffe9a8', 1); if (plan) spr(g, a.plan, W - 118, 23); }
       if (t < 130) { const k = Math.min(1, t / 15, (130 - t) / 15); g.globalAlpha = k; P.r(g, '#120d1c', 0, 104, W, 44); txt(g, L.n, W / 2, 112, '#ffe9a8', .5, 2); txt(g, boss ? 'Dampf von oben auf den Deckel!' : 'Gebiet ' + (o.lv + 1) + ' – entzünde das Leuchtfeuer', W / 2, 134, '#ffffff', .5); g.globalAlpha = 1; }
     };
@@ -193,7 +199,7 @@
     id: 'kalle', title: 'KUPFERKALLE', sub: 'Dampf im Kessel', genre: 'Jump\'n\'Run', col: ['#ff9a5a', '#5a2f63'], music: 'kupfer', levels: LV.length,
     help: ['Lauf nach rechts und entzünde das Leuchtfeuer am Ende.', '{A} springt. Nochmal {A} in der Luft: Dampfstoß – er hebt dich höher und bläst Rostwesen unter dir weg.', '{A} halten: mit Restdampf langsam sinken.', '{B} macht einen Dampfspurt nach vorn, der Gegner wegschiebt.', '{Y} halten: schneller rennen. {X} in der Luft: Stampfer mit Druckwelle.', 'Vorsicht: Einfach auf Gegner draufspringen tut Kalle weh!'],
     tips: ['Der Dampfstoß trifft alles direkt unter Kalle.', 'Ventile am Boden pusten dich weit nach oben.', 'In jedem Gebiet liegt ein blauer Bauplan auf einer hohen Bühne.'],
-    items() { const b = RS.load('kk', {}); return LV.map((l, i) => ({ label: (i + 1) + '. ' + l.n, sub: b[i] ? 'Rekord ' + b[i].score : l.boss ? 'Endgegner' : ['Dächer', 'Gewächshaus', 'Eis'][l.th], stars: b[i] ? b[i].stars : 0, opts: { lv: i }, locked: i > 0 && !b[i - 1] })); },
+    items() { const b = RS.load('kk', {}); return LV.map((l, i) => ({ label: (i + 1) + '. ' + l.n, sub: b[i] ? 'Rekord ' + b[i].score : l.boss ? 'Endgegner' : ['Dächer', 'Gewächshaus', 'Eis', 'Glut'][l.th], stars: b[i] ? b[i].stars : 0, opts: { lv: i }, locked: i > 0 && !b[i - 1] })); },
     start, cover(g, t) { const a = art(); g.drawImage(a.th[0].sky, 0, 0); RS.glow(g, 350, 100, 90, '#ffc46b', .7); P.e(g, '#ffe6b0', 350, 100, 26); RS.layer(g, a.th[0].far, t * .3, 10); RS.layer(g, a.th[0].mid, t * .8, 20); for (let x = -((t * 1.6) % 16); x < W; x += 16) { g.drawImage(a.th[0].tiles[1], Math.round(x), 222); for (let y = 238; y < 270; y += 16) g.drawImage(a.th[0].tiles[0], Math.round(x), y); } g.save(); g.translate(150, 224); g.scale(3, 3); spr(g, a.run[(t / 6 | 0) % 4], 0, 2); g.restore(); for (let i = 0; i < 4; i++) { g.save(); g.translate(250 + i * 40, 180 - Math.sin(i / 3 * 3.14) * 26); g.scale(2, 2); spr(g, a.gear[((t / 8 | 0) + i) % 4], 0, 0); g.restore(); } for (let i = 0; i < 5; i++) P.e(g, '#f2f8ff', 100 - i * 18 - (t % 20) * .7, 176 - i * 6, 9 - i * 1.4); }
   });
   RS.kalle = { LV, build };
