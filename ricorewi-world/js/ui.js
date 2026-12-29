@@ -11,7 +11,7 @@
   }
   function icons() {
     for (const id in ICON) { const b = $(id), i = b && b.querySelector('i'); if (i) i.innerHTML = ic(ICON[id]); } const gp = document.querySelector('.tiles a.tile i'); if (gp) gp.innerHTML = ic('gamepad');
-    const T = { btnMenu: 'bars', btnChat: 'comment', btnEmote: 'music', btnJump: 'angles-up', btnAct: 'hand', btnPhone: 'mobile-screen-button', btnUp: 'arrow-up', btnDown: 'arrow-up', btnFire: 'bullseye', btnSwap: 'rotate' }; for (const id in T) if ($(id)) $(id).innerHTML = ic(T[id]); $('mailChip').innerHTML = ic('envelope');
+    const T = { btnMenu: 'bars', btnChat: 'comment', btnEmote: 'music', btnJump: 'angles-up', btnAct: 'hand', btnPhone: 'mobile-screen-button', btnHack: 'eye', btnUp: 'arrow-up', btnDown: 'arrow-up', btnFire: 'bullseye', btnSwap: 'rotate' }; for (const id in T) if ($(id)) $(id).innerHTML = ic(T[id]); $('mailChip').innerHTML = ic('envelope');
     const m = document.createElement('button'); m.type = 'button'; m.id = 'btnMore'; m.setAttribute('aria-label', 'Alle Befehle'); m.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/></g></svg>'; m.addEventListener('click', () => { if ($('cmd').classList.contains('open')) shut(); else cmd(9); }); $('touchBtns').appendChild(m);
   }
   // Überschriften, Reiter und Fußknöpfe ohne vorangestellte Emojis (auch bei später gefüllten Fenstern)

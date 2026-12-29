@@ -13,7 +13,7 @@
     // Sparsamer Weg für Handy, Tablet, Fernseher: direkt auf den Bildschirm zeichnen statt über große HDR-Zwischenbilder (dort bremst der Speicher, nicht die Rechenleistung)
     E.handy = quality === 0 || quality === 1 && (E.spar || !root.matchMedia || root.matchMedia('(pointer: coarse)').matches || !root.matchMedia('(pointer: fine)').matches);   // auch Fernseher, „Schnell“ und Rechner, die vorher zu langsam waren if (E.handy) handyLook();
     // Lampenlicht auf Straßen glänzt, brennt aber nicht mehr zu weißen Flecken aus
-    for (const k of ['standard', 'physical']) { const l = T.ShaderLib[k]; if (l && !l.fragmentShader.includes('glanzDeckel')) l.fragmentShader = l.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n float glanzDeckel = mix( 6.0, 0.22, smoothstep( 0.2, 0.5, material.specularRoughness ) ); reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / glanzDeckel;'); }
+    for (const k of ['standard', 'physical']) { const l = T.ShaderLib[k]; if (l && !l.fragmentShader.includes('glanzDeckel')) l.fragmentShader = l.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n float glanzDeckel = mix( 6.0, 0.22, smoothstep( 0.2, 0.5, material.specularRoughness ) ); reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / glanzDeckel;\n #ifdef RUHIG\n reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, vec3( 0.2 ) );\n #endif'); }
     const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance', alpha: true });
     r.setClearColor(0x000000, 1);   // deckend; nur „Leinwand-Löcher“ (Kino-Video dahinter) schreiben Alpha 0
     r.setPixelRatio(Math.min(root.devicePixelRatio || 1, [1, 1.5, 2][quality]));
@@ -284,7 +284,7 @@
     L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.75;
     L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.42 + f * 0.12 + Math.max(0, .5 - Math.abs(f - .45)) * .7;
     (E.scene0 || E.scene).fog.color.copy(lerpC(SKY.mid, f)).lerp(lerpC(SKY.hz, f), .5).lerp(new T.Color('#0b0d1c'), 0.42 * (1 - f));
-    const night = Math.max(0, 1 - f * 1.3, (RW.Regen ? RW.Regen.k : 0) * .62);   // bei Regen gehen Laternen und Schilder an
+    const night = Math.max(0, 1 - f * 1.3, (RW.Regen ? RW.Regen.k : 0) * .62) * (E.strom === 0 ? 0 : 1);   // bei Regen gehen Laternen und Schilder an
     area.nightMats.forEach(m => { m.emissiveIntensity = Math.max(m.userData.nightMin || 0, night * (m.userData.nightMax || 1.4)); });
     area.lamps.forEach(l => { l.intensity = night * l.userData.max; });
     E.renderer.toneMappingExposure = 1 - f * 0.12;
@@ -680,7 +680,7 @@
   E.carClone = function (kind, color) {
     const m = E.carModels[kind] || E.carModels.sedan, c = m.clone(true);
     if (color) c.traverse(o => { if (o.isMesh && o.material && /body|paint|car/i.test(o.material.name || '')) { o.material = o.material.clone(); o.material.color.set(color); } });
-    return c;
+    c.userData.kind = E.carModels[kind] ? kind : 'sedan'; c.userData.farbe = color || null; return c;
   };
   function buildDrivables(a) {
     a.cars = [];

@@ -13,7 +13,7 @@
       float rH( vec2 p ){ return fract( sin( dot( p, vec2( 41.3, 289.1 ) ) ) * 9137.13 ); }
       float rN( vec2 p ){ vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( rH( i ), rH( i + vec2( 1.0, 0.0 ) ), f.x ), mix( rH( i + vec2( 0.0, 1.0 ) ), rH( i + 1.0 ), f.x ), f.y ); }
     ` + s.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-      ` + RW.Next.BODEN + `
+      ` + (E.handy || !E.q ? RW.Next.BODEN.replace('vWelt.xz * 0.041 ).rgb, d2 = texture2D( uDet, vWelt.xz * 0.173 + 0.31 ).rgb', 'vWelt.xz * 0.11 ).rgb, d2 = d1') : RW.Next.BODEN) + `
       gNass = 0.0; gPf = 0.0; if ( uNass > 0.01 ) { float oben = inverseTransformDirection( normalize( vNormal ), viewMatrix ).y;
         gNass = smoothstep( 0.8, 0.97, oben ) * ( 1.0 - smoothstep( 0.3, 0.55, abs( vWelt.y ) ) ) * uNass; if ( gNass > 0.01 ) gPf = smoothstep( 0.56, 0.68, rN( vWelt.xz * 0.17 ) * 0.72 + rN( vWelt.xz * 0.71 ) * 0.28 ) * gNass;
         diffuseColor.rgb *= 1.0 - 0.14 * uNass - 0.36 * gNass - 0.12 * gPf; roughnessFactor = mix( roughnessFactor, mix( 0.66, 0.56, gPf ), gNass ); }`)
