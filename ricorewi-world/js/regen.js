@@ -91,11 +91,13 @@
   }
   function tick(dt) {
     if (!A || !G.player) return; const hier = G.area && G.area.id === 'city'; U.uZeit.value = (U.uZeit.value + dt) % 600; ziel = hier && RW.LiveCity.wetter === 'rain' ? 1 : 0; k += Math.sign(ziel - k) * Math.min(Math.abs(ziel - k), dt / (gesetzt < 0 ? .01 : 9)); U.uNass.value = k;
-    if (!hier) { if (ut) sag(''); return; } const innen = !!G.indoor; faeden.visible = ringe.visible = k > .03 && !innen; faeden.userData.m.value.set(E.camera.position.x, Math.max(0, E.camera.position.y - 4), E.camera.position.z);
+    if (!hier) { if (ut) sag(''); return; } const innen = !!G.indoor || k > .03 && gedeckt(); faeden.visible = ringe.visible = k > .03 && !innen; faeden.userData.m.value.set(E.camera.position.x, Math.max(0, E.camera.position.y - 4), E.camera.position.z);
     if (Math.abs(gesetzt - k) > .06 || k !== gesetzt && (k === 0 || k === 1)) { gesetzt = k; E.applyDay(A, E.dayFactor(new Date())); }
     if (k > .05 && !innen && G.started) spiegelTick(); if (U.uDa.value > 0) U.uDa.value = Math.min(1, U.uDa.value + dt * .8); if (k <= .05) { U.uDa.value = 0; ox = 1e9; }
     schirmTick(dt); if (G.started) redeTick(dt);
   }
+  // Unter Dächern von Schiff, Bahnhof und Flughafen regnet es nicht: einmal je Schritt nach oben schauen
+  let dx0 = 1e9, dz0 = 1e9, dy0 = 0, dZu = false, dStr = null; function gedeckt() { const p = G.player, z = G.zone && G.zone.id || ''; if (G.ride) return true; if (!/^(airport|bf|schiff|i_|schloss|isla)/.test(z)) { dx0 = 1e9; return false; } if (z === 'schiff') return p.y < RW.Schiff.ort.D[4] - 1.2 && !(p.y > RW.Schiff.ort.D[3] - 1 && p.pos.z - RW.Schiff.ort.Z(0) > 26.4); if (hyp(p.pos.x - dx0, p.pos.z - dz0) < 1.6 && Math.abs(p.y - dy0) < 1.5) return dZu; dx0 = p.pos.x; dz0 = p.pos.z; dy0 = p.y; dStr = dStr || new T.Raycaster(); dStr.far = 24; dStr.camera = E.camera; dStr.set(new T.Vector3(p.pos.x, p.y + 2.1, p.pos.z), new T.Vector3(0, 1, 0)); dZu = dStr.intersectObject(A.group, true).some(h => h.object.isMesh && !h.object.isSkinnedMesh && !h.object.userData.keep && !(h.object.userData && h.object.userData.u)); return dZu; }
   function build(a) { A = a; a.group.updateMatrixWorld(true); spiegel(); regen(); schirme(); RW.Regen.n = boeden(); ebenen(); E.nachTag = himmel; }
   RW.Regen = { kam: p => { if (faeden && faeden.visible) faeden.userData.m.value.set(p.x, Math.max(0, p.y - 4), p.z); }, EBENE, init(ctx) { C = ctx; T = root.THREE; E = RW.Engine; G = C.G; void C; }, build, tick, get k() { return k; }, _: { U, get wr() { return wr; }, REDE } };
 })(typeof window !== 'undefined' ? window : globalThis);
