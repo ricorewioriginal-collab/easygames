@@ -1,118 +1,54 @@
-/* Ton & Musik – alles wird im Browser per WebAudio erzeugt (keine Audiodateien, keine Urheberrechtsfragen). */
+/* Kart Rush: Ton. Eigene Musikstücke und Soundeffekte als Audiodateien (assets/musik, assets/sfx; Werkzeuge: tools/kart-rush/musik.py, toene.py).
+   Der Browser spielt nur ab und mischt – es wird nichts im Browser erzeugt. */
 const AUD = (() => {
-  let radioOn = false, ac = null, master = null, noiseBuf = null, muted = false, bedTimer = null, bedMode = null, step = 0, nextT = 0, tension = 0, ttsOn = false, voice = null;
-  try { muted = localStorage.getItem('akMute') === '1'; ttsOn = localStorage.getItem('akTts') === '1'; } catch (e) {}
+  const V = '?v=20261228', SFXN = 'back beep beep2 boom boost box bump click coin drop fogs gelaende got hit horn horn2 jubel lap mini1 mini2 mini3 motor1 motor2 pad quietsch rocket rolle schweb select shield slip smash splat stall swap throw thunder tick trick wall wind'.split(' ');
+  const LAENGE = { menue: 68.57143, sonne: 73.84615, nacht: 87.27273, spuk: 66.66667, abenteuer: 76.8, eis: 68.57143, feuer: 72.91139, kosmos: 82.28571, oma: 70.58824, winter: 64.86486, battle: 46.82927 };
+  const WELTMUSIK = { wiese: 'sonne', strand: 'sonne', gruft: 'spuk', fantasia: 'kosmos', neon: 'nacht', vulkan: 'feuer', eis: 'eis', dschungel: 'abenteuer', kosmos: 'kosmos', wueste: 'feuer', regenbogen: 'kosmos', herzportal: 'nacht', kristallsturm: 'eis', monsterfreunde: 'sonne', ahnenruinen: 'abenteuer', drachenflug: 'abenteuer', splitterwelten: 'kosmos', farbeninsel: 'sonne', zotik: 'abenteuer', taschi: 'spuk', aeru: 'kosmos', bunte: 'sonne', leuchtfeuer: 'nacht', sonnenhof: 'oma', ricopoly: 'nacht', wolken: 'eis', huepf: 'sonne', omamarkt: 'oma', omapark: 'oma', omamall: 'nacht', omastrand: 'sonne', omaxmas: 'winter', omagrusel: 'spuk', futurecity: 'nacht', sunsetdrive: 'nacht', regenbogenviertel: 'sonne' };
+  let ac = null, master, busM, busF, ducker, muted = false, radioOn = false, vM = 0.7, vF = 0.85, cur = null, wunsch = null, letzte = false, eng = null; const buf = new Map(), last = {};
+  try { muted = localStorage.getItem('akMute') === '1'; const v = JSON.parse(localStorage.getItem('akVol') || 'null'); if (v) { vM = v[0]; vF = v[1]; } } catch (e) { /* Standard */ }
   function ctx() {
     if (!ac) {
-      ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = muted ? 0 : 0.9; master.connect(ac.destination);
-      noiseBuf = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); master = ac.createGain(); master.gain.value = muted ? 0 : 1; const lim = ac.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 8; lim.ratio.value = 8; lim.attack.value = 0.003; lim.release.value = 0.18; master.connect(lim); lim.connect(ac.destination);
+      busM = ac.createGain(); busF = ac.createGain(); ducker = ac.createGain(); busM.gain.value = vM * 0.62; busF.gain.value = vF; busM.connect(ducker); ducker.connect(master); busF.connect(master);
     }
-    if (ac.state === 'suspended') ac.resume();
-    return ac;
+    if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac;
   }
-  const hz = n => 440 * Math.pow(2, (n - 69) / 12);                 // MIDI-Note -> Hz
-  function note(f, d, type, v, at, o) {                              // einfacher Synth-Ton mit optionalem Tiefpass / Gleitton
-    if (muted) return; try {
-      const c = ctx(), t = c.currentTime + (at || 0), os = c.createOscillator(), g = c.createGain(); o = o || {};
-      os.type = type || 'sine'; os.frequency.setValueAtTime(f, t); if (o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + d);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || 0.06, t + (o.atk || 0.012)); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      let out = g; if (o.lp) { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = o.lp; os.connect(fl); fl.connect(g); } else os.connect(g);
-      out.connect(master); os.start(t); os.stop(t + d + 0.03);
-    } catch (e) {}
+  const decode = b => new Promise((r, j) => { const p = ctx().decodeAudioData(b, r, j); if (p && p.then) p.then(r, j); });
+  const hole = url => { if (!buf.has(url)) buf.set(url, fetch(url + V).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }).then(decode).catch(e => { buf.delete(url); throw e; })); return buf.get(url); };
+  const S = {}; let geladen = null;
+  const load = () => geladen || (geladen = Promise.all(SFXN.map(n => hole('assets/sfx/' + n + '.mp3').then(b => { S[n] = b; }).catch(() => {}))));
+  function spiel(n, v = 1, rate = 1, at = 0, sperre = 0) {
+    if (muted || !S[n] || !ac) return null; const t = ac.currentTime; if (sperre && last[n] && t - last[n] < sperre) return null; last[n] = t; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = S[n]; s.playbackRate.value = rate; g.gain.value = v; s.connect(g); g.connect(busF); s.start(t + at); return s;
   }
-  function noise(d, v, at, o) {
-    if (muted) return; try {
-      const c = ctx(), t = c.currentTime + (at || 0), s = c.createBufferSource(), g = c.createGain(), fl = c.createBiquadFilter(); o = o || {};
-      s.buffer = noiseBuf; fl.type = o.type || 'bandpass'; fl.frequency.value = o.f || 2000; fl.Q.value = o.q || 0.8;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || 0.05, t + (o.atk || 0.005)); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      s.connect(fl); fl.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + d + 0.03);
-    } catch (e) {}
-  }
-  const chord = (notes, d, type, v, at, lp) => notes.forEach((n, i) => note(hz(n), d, type, v, (at || 0) + i * 0.0, { lp: lp || 2600, atk: 0.02 }));
-  let eng = null;
+  const z = (a = 0.06) => 1 + (Math.random() - 0.5) * 2 * a;
   const SFX = {
-    click: () => note(1400, 0.05, 'square', 0.025),
-    select: () => { note(hz(72), 0.12, 'triangle', 0.07); note(hz(79), 0.16, 'triangle', 0.05, 0.05); },
-    tick: () => note(hz(84), 0.05, 'sine', 0.035),
-    back: () => { note(hz(76), 0.08, 'triangle', 0.05); note(hz(69), 0.1, 'triangle', 0.04, 0.04); },
-    beep: hi => note(hi ? 1320 : 660, hi ? 0.5 : 0.18, 'square', hi ? 0.07 : 0.06),
-    horn: () => { note(hz(67), 0.32, 'square', 0.045, 0, { lp: 1800 }); note(hz(71), 0.32, 'square', 0.035, 0, { lp: 1800 }); note(hz(67), 0.22, 'square', 0.04, 0.36, { lp: 1800 }); note(hz(71), 0.22, 'square', 0.03, 0.36, { lp: 1800 }); },
-    coin: () => { note(hz(88), 0.07, 'square', 0.03, 0, { lp: 5000 }); note(hz(95), 0.16, 'square', 0.03, 0.06, { lp: 5000 }); },
-    box: () => { [76, 80, 83, 88].forEach((n, i) => note(hz(n), 0.12, 'square', 0.035, i * 0.05, { lp: 3000 })); },
-    got: () => { note(hz(84), 0.15, 'triangle', 0.06); note(hz(91), 0.2, 'triangle', 0.05, 0.08); },
-    boost: () => { noise(0.7, 0.08, 0, { type: 'bandpass', f: 600, q: 0.6, atk: 0.2 }); note(220, 0.7, 'sawtooth', 0.04, 0, { to: 700, lp: 2200 }); },
-    mini: t => { for (let i = 0; i <= t; i++) note(hz(72 + i * 4), 0.1, 'square', 0.035, i * 0.06, { lp: 2800 }); noise(0.4, 0.05, 0.05, { f: 1200, q: 0.5 }); },
-    hit: () => { note(160, 0.5, 'sawtooth', 0.09, 0, { to: 50, lp: 800 }); noise(0.35, 0.09, 0, { f: 400, q: 0.5 }); },
-    boom: () => { noise(0.5, 0.12, 0, { type: 'lowpass', f: 700, q: 0.4 }); note(90, 0.45, 'sine', 0.14, 0, { to: 35 }); },
-    wall: () => { noise(0.14, 0.07, 0, { f: 280, q: 0.8 }); note(120, 0.12, 'square', 0.04, 0, { to: 70, lp: 500 }); },
-    pad: () => { note(500, 0.35, 'sawtooth', 0.04, 0, { to: 1400, lp: 3000 }); },
-    rocket: () => { noise(0.6, 0.06, 0, { type: 'bandpass', f: 1800, q: 0.7, atk: 0.05 }); note(300, 0.5, 'sawtooth', 0.04, 0, { to: 900 }); },
-    shield: () => { [79, 83, 86].forEach((n, i) => note(hz(n), 0.4, 'sine', 0.05, i * 0.07)); },
-    lap: () => { [72, 79, 84].forEach((n, i) => note(hz(n), 0.2, 'triangle', 0.07, i * 0.09)); },
-    drop: () => { noise(0.12, 0.05, 0, { f: 600, q: 0.8 }); note(320, 0.15, 'triangle', 0.05, 0, { to: 160 }); },
-    throw: () => { noise(0.35, 0.06, 0, { type: 'bandpass', f: 1400, q: 0.6, atk: 0.04 }); note(200, 0.25, 'triangle', 0.04, 0, { to: 420 }); },
-    slip: () => { note(1100, 0.55, 'sine', 0.06, 0, { to: 220 }); noise(0.3, 0.05, 0.05, { f: 2400, q: 0.7 }); },
-    smash: () => { noise(0.22, 0.1, 0, { f: 350, q: 0.7 }); note(110, 0.2, 'square', 0.06, 0, { to: 55, lp: 600 }); },
-    splat: () => { noise(0.18, 0.06, 0, { f: 900, q: 0.5 }); note(500, 0.12, 'sine', 0.04, 0, { to: 200 }); },
-    thunder: () => { note(2400, 0.2, 'sawtooth', 0.06, 0, { to: 120, lp: 3000 }); noise(1.1, 0.14, 0.05, { type: 'lowpass', f: 500, q: 0.4 }); note(60, 0.9, 'sine', 0.16, 0.1, { to: 35 }); },
-    fogs: () => { noise(0.9, 0.06, 0, { type: 'bandpass', f: 700, q: 0.4, atk: 0.3 }); [64, 67, 71].forEach((n, i) => note(hz(n), 0.6, 'sine', 0.03, i * 0.1)); },
-    bump: () => note(200, 0.08, 'square', 0.04, 0, { to: 120, lp: 600 }),
-    finish: () => { [60, 64, 67, 72, 76, 79, 84].forEach((n, i) => { note(hz(n), 0.5, 'sawtooth', 0.05, i * 0.1, { lp: 3000 }); }); chord([60, 67, 72, 76, 84], 1.8, 'sawtooth', 0.05, 0.8, 3200); SFX.applause(4, 0.8); },
-    applause: (d, v) => { const n = Math.round(d * 38); for (let i = 0; i < n; i++) noise(0.04 + Math.random() * 0.05, (v || 0.6) * 0.03 * (0.6 + Math.random() * 0.8), Math.random() * d, { f: 1500 + Math.random() * 3500, q: 0.6 }); },
-    win: () => SFX.finish(),
-    intro: () => { noise(0.5, 0.06, 0, { type: 'bandpass', f: 900, q: 0.5, atk: 0.25 }); [55, 62, 67, 71, 74].forEach((n, i) => note(hz(n), 0.8, 'sawtooth', 0.04, 0.1 + i * 0.14, { lp: 2400 })); }
+    click: () => spiel('click', 0.5), select: () => spiel('select', 0.6), tick: () => spiel('tick', 0.4, z(0.03), 0, 0.03), back: () => spiel('back', 0.5), beep: hi => spiel(hi ? 'beep2' : 'beep', 0.6), horn: k => spiel(k ? 'horn2' : 'horn', 0.4, 1, 0, 0.4),
+    coin: n => spiel('coin', 0.5, 1 + Math.min(10, n || 0) * 0.02, 0, 0.03), box: () => spiel('box', 0.7), rolle: () => spiel('rolle', 0.25, z(0.15)), got: () => spiel('got', 0.6), boost: () => spiel('boost', 0.85, z(0.03), 0, 0.15), mini: t => spiel('mini' + Math.max(1, Math.min(3, t || 1)), 0.85), hit: () => spiel('hit', 0.9, z()),
+    boom: () => spiel('boom', 0.9, z(), 0, 0.08), wall: () => spiel('wall', 0.6, z(0.1), 0, 0.12), pad: () => spiel('pad', 0.8, z(0.03), 0, 0.1), rocket: () => spiel('rocket', 0.7, z()), shield: () => spiel('shield', 0.65), lap: () => spiel('lap', 0.75), drop: () => spiel('drop', 0.6, z()), throw: () => spiel('throw', 0.7, z()), slip: () => spiel('slip', 0.8), smash: () => spiel('smash', 0.7, z(0.1), 0, 0.08), splat: () => spiel('splat', 0.55, z(0.1), 0, 0.08),
+    thunder: () => spiel('thunder', 1), fogs: () => spiel('fogs', 0.7), bump: () => spiel('bump', 0.6, z(0.12), 0, 0.1), trick: () => spiel('trick', 0.7), swap: () => spiel('swap', 0.7), stall: () => spiel('stall', 0.8), finish: () => { spiel('jubel', 0.8); }, applause: () => spiel('jubel', 0.6), win: () => spiel('jubel', 0.8), intro: () => spiel('jubel', 0.35)
   };
-  // Motorgeräusch (ein durchgehender Oszillator, Tonhöhe folgt dem Tempo)
-  function engine(on, sp, boost, drift) {
-    if (muted || !on) { if (eng) { try { eng.g.gain.setTargetAtTime(0.0001, ac.currentTime, 0.1); if (eng.sg) eng.sg.gain.setTargetAtTime(0.0001, ac.currentTime, 0.05); } catch (e) {} } return; }
-    try {
-      const c = ctx(); if (!eng) { const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter(); o.type = 'sawtooth'; o2.type = 'square'; fl.type = 'lowpass'; fl.frequency.value = 700; g.gain.value = 0.0001; o.connect(fl); o2.connect(fl); fl.connect(g); g.connect(master); o.start(); o2.start(); eng = { o, o2, g, fl }; }
-      const t = c.currentTime; eng.o.frequency.setTargetAtTime(48 + sp * 120 + (boost ? 25 : 0), t, 0.06); eng.o2.frequency.setTargetAtTime(24 + sp * 60, t, 0.06); eng.fl.frequency.setTargetAtTime(500 + sp * 1500, t, 0.08); eng.g.gain.setTargetAtTime(0.028 + sp * 0.02, t, 0.1);
-      // Reifenquietschen beim Driften (Rauschschleife, Tonhöhe steigt mit der Turbo-Stufe)
-      if (!eng.sg) { const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); n.buffer = noiseBuf; n.loop = true; f.type = 'bandpass'; f.Q.value = 6; f.frequency.value = 1800; g.gain.value = 0.0001; n.connect(f); f.connect(g); g.connect(master); n.start(); eng.sg = g; eng.sf = f; }
-      eng.sg.gain.setTargetAtTime(drift ? 0.012 + drift * 0.004 : 0.0001, t, drift ? 0.05 : 0.08); if (drift) eng.sf.frequency.setTargetAtTime(1500 + drift * 320 + Math.random() * 120, t, 0.05);
-    } catch (e) {}
+  // ---- Motor des ersten Fahrers: zwei Schleifen (tief/hoch) überblendet, dazu Wind, Reifen und Gelände
+  const schleife = n => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = S[n]; s.loop = true; s.loopStart = 0.15; s.loopEnd = S[n].duration - 0.3; g.gain.value = 0; s.connect(g); g.connect(busF); s.start(); return { s, g }; };
+  function engine(on, sp, boost, drift, o) {
+    if (!ac || !S.motor1 || !S.motor2) return; const t = ac.currentTime; if (!on || muted) { if (eng) for (const k in eng) eng[k].g.gain.setTargetAtTime(0, t, 0.08); return; }
+    if (!eng) { if (!S.quietsch || !S.wind || !S.gelaende || !S.schweb) return; eng = {}; for (const n of ['motor1', 'motor2', 'wind', 'quietsch', 'gelaende', 'schweb']) eng[n] = schleife(n); } o = o || {};
+    const set = (n, v, r) => { eng[n].g.gain.setTargetAtTime(v, t, 0.07); eng[n].s.playbackRate.setTargetAtTime(r, t, 0.08); }, u = Math.max(0, Math.min(1.5, sp)), gang = u < 0.3 ? u / 0.3 : u < 0.62 ? (u - 0.3) / 0.32 * 0.85 + 0.12 : (u - 0.62) / 0.6 * 0.8 + 0.2, h = Math.min(1, u * 1.5), tief = o.tief || 1, sw = o.schwebt ? 1 : 0;   // Gangwechsel hörbar
+    set('motor1', (1 - h) * 0.2 * (1 - sw), (0.8 + gang * 0.75) * tief); set('motor2', (0.045 + h * 0.13) * (1 - sw), (0.62 + gang * 0.5 + u * 0.24 + (boost ? 0.16 : 0)) * tief); set('schweb', sw * (0.12 + u * 0.12), 0.8 + u * 0.9); set('wind', Math.max(0, u - 0.35) * 0.22, 0.8 + u * 0.5); set('quietsch', drift && !o.rough && !o.luft ? 0.1 + drift * 0.02 : 0, 0.86 + drift * 0.07); set('gelaende', o.rough && u > 0.15 && !o.luft ? 0.3 * Math.min(1, u * 2) : 0, 0.7 + u * 0.6);
   }
-  // Hintergrundmusik: 'menu' (locker) | 'race' (schneller Arcade-Groove) | 'off'
-  const MENU_BASS = [45, 45, 48, 43, 45, 45, 50, 48], MENU_ARP = [57, 60, 64, 60, 57, 62, 65, 62], RACE_BASS = [40, 40, 43, 40, 38, 38, 41, 43], RACE_LEAD = [64, 67, 71, 67, 64, 69, 72, 69];
-  function sched() {
-    if (!ac || muted || !bedMode) return; const c = ac; if (radioOn) { nextT = c.currentTime + 0.05; return; }
-    while (nextT < c.currentTime + 0.3) {
-      const t = nextT - c.currentTime;
-      if (bedMode === 'menu') {
-        const bpm = 108, st = 60 / bpm / 4, s = step % 32;
-        if (s % 4 === 0) note(hz(MENU_BASS[(s >> 2) % 8]), st * 3.5, 'sawtooth', 0.035, t, { lp: 420 });
-        if (s % 2 === 0) note(hz(MENU_ARP[(s >> 1) % 8] + 12), st * 1.6, 'triangle', 0.02, t, { lp: 2200 });
-        if (s % 8 === 0) note(55, 0.18, 'sine', 0.09, t, { to: 38 }); if (s % 4 === 2) noise(0.03, 0.015, t, { f: 6500, q: 1.2 });
-        nextT += st;
-      } else {
-        const bpm = 138, st = 60 / bpm / 4, s = step % 64, ch = (s >> 3) % 8;
-        if (s % 2 === 0) note(hz(RACE_BASS[ch]), st * 1.7, 'sawtooth', 0.04, t, { lp: 520 });
-        if (s % 4 === 0) note(60, 0.14, 'sine', 0.1, t, { to: 36 });
-        if (s % 8 === 4) noise(0.1, 0.03, t, { f: 3000, q: 0.8 });
-        if (s % 2 === 1) noise(0.02, 0.012, t, { f: 7500, q: 1.5 });
-        if ((s % 4 === 0 || s % 8 === 3 || s % 8 === 6) && s >= 16) note(hz(RACE_LEAD[ch] + (s % 16 > 7 ? 12 : 0)), st * 1.5, 'square', 0.017, t, { lp: 2400 });
-        nextT += st;
-      }
-      step++;
-    }
+  // ---- Musik: ein Stück läuft, Wechsel wird überblendet; Dateien haben Vor- und Nachlauf für nahtlose Schleifen
+  function stopp(m, d = 0.6) { if (!m) return; const t = ac.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(0, t + d); try { m.s.stop(t + d + 0.05); } catch (e) { /* schon aus */ } }
+  function starten(n) {
+    wunsch = n; if (muted || radioOn && n !== 'menue') { if (cur) { stopp(cur); cur = null; } return; } if (cur && cur.n === n) return; const alt = cur; cur = null; if (alt) stopp(alt); if (!n) return;
+    hole('assets/musik/' + n + '.mp3').then(b => { if (wunsch !== n || muted || cur) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; s.loopStart = 0.15; s.loopEnd = 0.15 + LAENGE[n]; g.gain.value = 0; g.gain.linearRampToValueAtTime(1, ac.currentTime + 0.35); s.connect(g); g.connect(busM); s.start(0, 0.15); cur = { n, s, g }; if (letzte) s.playbackRate.value = 1.06; for (const k of [...buf.keys()]) if (k.includes('musik/') && !k.includes('/' + n + '.') && !k.includes('/j_') && !k.includes('menue')) buf.delete(k); }).catch(() => {});
   }
-  function bed(mode) {
-    if (mode === bedMode) return; bedMode = mode === 'off' ? null : mode; clearInterval(bedTimer); bedTimer = null; step = 0;
-    if (bedMode && !muted) { try { ctx(); } catch (e) { return; } nextT = ac.currentTime + 0.05; bedTimer = setInterval(sched, 90); sched(); }
-  }
-  function setMute(m) {
-    muted = m; try { localStorage.setItem('akMute', m ? '1' : '0'); } catch (e) {}
-    if (master) master.gain.value = m ? 0 : 0.9; if (m) { clearInterval(bedTimer); bedTimer = null; engine(false); try { speechSynthesis.cancel(); } catch (e) {} } else if (bedMode) { const mo = bedMode; bedMode = null; bed(mo); }
-  }
-  // Moderatorstimme (Sprachausgabe des Browsers, falls vorhanden)
-  function pickVoice() { try { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^de[-_]DE/i.test(v.lang)) || vs.find(v => /^de/i.test(v.lang)) || null; } catch (e) {} }
-  try { speechSynthesis.onvoiceschanged = pickVoice; pickVoice(); } catch (e) {}
-  function say(text, done) {
-    let fin = false; const end = () => { if (!fin) { fin = true; done && done(); } };
-    if (!ttsOn || muted || !('speechSynthesis' in window)) return end();
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; if (voice) u.voice = voice; u.rate = 1.02; u.pitch = 0.95; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 9000); } catch (e) { end(); }
-  }
-  function setTts(v) { ttsOn = v; try { localStorage.setItem('akTts', v ? '1' : '0'); } catch (e) {} if (!v) try { speechSynthesis.cancel(); } catch (e) {} }
-  return { sfx: SFX, bed, engine, say, setMute, setTts, get muted() { return muted; }, get tts() { return ttsOn; }, hasTts: 'speechSynthesis' in window, unlock: () => { try { ctx(); } catch (e) {} }, radio(on) { radioOn = !!on; } };
+  function jingle(n, v = 0.9) { if (muted) return; hole('assets/musik/' + n + '.mp3').then(b => { if (muted) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = v; s.connect(g); g.connect(busM); s.start(); const t = ac.currentTime; ducker; void t; }).catch(() => {}); }
+  let modus = null, stueck = null;
+  function bed(mode, welt) { modus = mode === 'off' ? null : mode; try { ctx(); } catch (e) { return; } if (mode === 'race') { letzte = false; stueck = welt === 'battle' ? 'battle' : welt && (WELTMUSIK[welt.id] || WELTMUSIK[welt.theme]) || 'sonne'; } starten(modus === 'menu' ? 'menue' : modus === 'race' ? stueck : null); }
+  // Letzte Runde: kurzer Tusch, dann läuft die Musik schneller weiter
+  function letzteRunde() { if (letzte || modus !== 'race') return; letzte = true; if (cur) { const t = ac.currentTime, g = cur.g.gain; g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.12, t + 0.1); g.setValueAtTime(0.12, t + 1.5); g.linearRampToValueAtTime(1, t + 2.1); cur.s.playbackRate.setValueAtTime(1.06, t + 1.4); } jingle('j_letzte', 0.9); }
+  const ergebnis = pos => { jingle(pos === 1 ? 'j_sieg' : pos <= 3 ? 'j_ziel' : 'j_hinten', 0.95); };
+  function setMute(m) { muted = m; try { localStorage.setItem('akMute', m ? '1' : '0'); } catch (e) { /* egal */ } if (master) master.gain.setTargetAtTime(m ? 0 : 1, ac.currentTime, 0.03); if (m) { engine(false); if (cur) { stopp(cur, 0.1); cur = null; } } else if (modus) { ctx(); starten(modus === 'menu' ? 'menue' : stueck); } }
+  function vol(k, v) { if (v != null) { if (k === 'music') vM = v; else vF = v; if (ac) { busM.gain.setTargetAtTime(vM * 0.62, ac.currentTime, 0.03); busF.gain.setTargetAtTime(vF, ac.currentTime, 0.03); } try { localStorage.setItem('akVol', JSON.stringify([vM, vF])); } catch (e) { /* egal */ } } return k === 'music' ? vM : vF; }
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else ac.resume().catch(() => {}); });
+  return { sfx: SFX, bed, engine, load, setMute, vol, letzteRunde, ergebnis, jingle, say: (t, d) => d && d(), setTts() {}, get muted() { return muted; }, tts: false, hasTts: false, unlock: () => { try { ctx(); load(); } catch (e) { /* kein Ton */ } }, radio(on) { radioOn = !!on; if (modus === 'race') starten(stueck); }, get stand() { return { modus, laeuft: cur && cur.n, sfx: Object.keys(S).length, zustand: ac && ac.state }; } };
 })();

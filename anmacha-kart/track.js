@@ -80,6 +80,14 @@ const Track = (() => {
       pts: [[0, -220], [160, -240], [270, -160], [250, -50], [150, -10], [200, 110], [300, 170], [230, 280], [60, 270], [-40, 180], [-150, 260], [-290, 220], [-320, 80], [-220, -20], [-280, -140], [-170, -230]] }
   ];
   oma.forEach(t => DEFS.push({ ...t, world: 'oma', w: 20, pts: t.pts.map(([x, z]) => [Math.round(x * 1.15), Math.round(z * 1.15)]), props: [t.wall[0], t.wall[1], t.ground, t.road] }));
+  // Neu (Kart Rush 2): Schauplätze aus RicoReWi World. Indizes 33–35.
+  [ { id: 'futurecity', name: 'Future City', theme: 'neon', sky: ['#070a24', '#2a1a6a', '#ff4ab0'], ground: '#20263a', road: '#2a3048', wall: ['#29e6ff', '#ff3ad0'], fog: '#2a1a4a', fogR: [170, 720], light: [0.6, 0.7, '#cfe0ff', '#202040'], desc: 'Fliegende Autos, Hologramme und Hochstraßen zwischen Glastürmen.', w: 22,
+      profile: [[0, 0], [0.09, 0], [0.19, 13], [0.33, 13], [0.42, 3], [0.5, 3], [0.6, 17], [0.74, 17], [0.88, 0], [1, 0]], poly: [[-430, -180, 90], [60, -180, 70], [140, -40, 60], [300, -70, 60], [430, -230, 80], [520, 40, 110], [330, 210, 90], [120, 120, 60], [-40, 240, 80], [-260, 130, 70], [-450, 190, 90]] },
+    { id: 'sunsetdrive', name: 'Sunset Drive', theme: 'strand', sky: ['#2a3a8a', '#e0608a', '#ffc070'], ground: '#6a9a4a', road: '#5e5868', wall: ['#ff5aa8', '#3ad8e8'], fog: '#f0a088', fogR: [220, 820], light: [0.62, 0.8, '#ffb878', '#5a4a7a'], desc: 'Palmenallee, Strandhotels und Neonlicht bei Sonnenuntergang.', w: 23, mechanic: 'island',
+      poly: [[-420, 210, 110], [-120, 250, 200], [140, 190, 90], [320, 260, 100], [470, 90, 110], [330, -60, 80], [400, -230, 90], [150, -260, 100], [40, -120, 70], [-130, -170, 80], [-240, -300, 90], [-460, -120, 120]] },
+    { id: 'regenbogenviertel', name: 'Regenbogenviertel', theme: 'wiese', sky: ['#2a7ae0', '#8ad0ff', '#fff0e0'], ground: '#5fae3e', road: '#6e6e78', wall: ['#ff3a5a', '#ffb01e'], curb: ['#ff3ac0', '#3ad0ff'], fog: '#dceeff', fogR: [230, 800], light: [0.7, 0.8, '#fff4e0', '#5a8a4a'], desc: 'Bunte Häuser, Wimpel und Festwagen – die Parade macht Platz für Vollgas.', w: 21,
+      poly: [[-300, -240, 70], [-60, -240, 40], [0, -140, 40], [70, -240, 40], [320, -240, 80], [360, -20, 80], [180, 40, 50], [220, 190, 60], [60, 270, 60], [-60, 130, 50], [-180, 250, 60], [-360, 180, 80], [-240, 0, 50], [-380, -100, 60]] }
+  ].forEach(t => DEFS.push(Object.assign({ world: 'rrw', props: [t.wall[0], t.wall[1], t.ground, t.road] }, t)));
   // Eigene Streckenform je Strecke: Polygon mit Eckradien [x, z, r] (Fahrtrichtung = Reihenfolge, Start in der Mitte der ersten Kante).
   // Büroklammer, Wellen-Strand, Kartbahn, Grand Prix, H-Block, Alpha-Schleife und Acht mit Brücke, Serpentinen, Herz, Stern, Kleeblatt …
   const LAYOUT = {
@@ -115,7 +123,7 @@ const Track = (() => {
   const CUPS = [{ name: 'Sonnen-Cup', tracks: [0, 1, 3] }, { name: 'Spuk-Cup', tracks: [2, 4, 3] },
     { name: 'Elemente-Cup', tracks: [5, 6, 9] }, { name: 'Abenteuer-Cup', tracks: [7, 10, 8] }, { name: 'Portal-Cup', tracks: [11, 12, 14] }, { name: 'Fantasy-Cup', tracks: [13, 15, 16] }, { name: 'RicoReWi-Cup', tracks: [17, 16, 11] },
     { name: 'Märchen-Cup', tracks: [18, 19, 20] }, { name: 'Insel-Cup', tracks: [21, 22, 23] }, { name: 'Stadt-Cup', tracks: [24, 25, 26] },
-    { name: 'Kaffee-Cup', icon: '☕', tracks: [27, 28, 29] }, { name: 'Kuchen-Cup', icon: '🍰', tracks: [30, 31, 32] }, { name: 'Großer Rentenpokal', icon: '🏆', tracks: [29, 32, 28, 30] }];
+    { name: 'Kaffee-Cup', icon: '☕', tracks: [27, 28, 29] }, { name: 'Kuchen-Cup', icon: '🍰', tracks: [30, 31, 32] }, { name: 'Großer Rentenpokal', icon: '🏆', tracks: [29, 32, 28, 30] }, { name: 'RicoReWi-World-Cup', icon: '🌆', tracks: [34, 35, 33] }];
   // Alle-Strecken-Cup: jede Strecke einmal, Punkte über die ganze Tour
   CUPS.push({ name: 'Weltentour-Cup (alle Strecken)', icon: '🌍', all: true, tracks: DEFS.map((_, i) => i) });
   // Battle-Arenen: kurze, sehr breite Rundkurse mit Mittelinsel (eigene Layouts), nur für den Battle-Modus
@@ -163,7 +171,7 @@ const Track = (() => {
     for (let i = 0; i < N; i++) { const a = (i + N - 1) % N, b = (i + 1) % N, dx = P[b * 2] - P[a * 2], dz = P[b * 2 + 1] - P[a * 2 + 1], l = Math.hypot(dx, dz) || 1; T[i * 2] = dx / l; T[i * 2 + 1] = dz / l; Nm[i * 2] = dz / l; Nm[i * 2 + 1] = -dx / l; }
     for (let i = 0; i < N; i++) { const a = (i + N - 2) % N, b = (i + 2) % N; let da = Math.atan2(T[b * 2], T[b * 2 + 1]) - Math.atan2(T[a * 2], T[a * 2 + 1]); while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; K[i] = Math.abs(da) / (4 * len / N); }
     // Breitere Fahrbahn (mehr Platz zum Überholen und Driften), begrenzt durch die engste Kurve
-    let mk = 0; for (let i = 0; i < N; i++) mk = Math.max(mk, K[i]); const W = Math.round(Math.max(def.w, Math.min(def.w * 1.45, 2 / Math.max(mk, 1e-4) - 16)) * 2) / 2;
+    let mk = 0; for (let i = 0; i < N; i++) mk = Math.max(mk, K[i]); const W = Math.round(Math.max(def.w, Math.min(def.w * (def.arena ? 1.45 : 1.16), 2 / Math.max(mk, 1e-4) - 16)) * 2) / 2;
     const tr = { def, N, len, P, T, Nm, K, W, half: W / 2, wallD: W / 2 + 4, roughD: W / 2 + 1.2 };
     // Höhenprofil ist Teil der Streckendaten und damit für Host, Clients und Renderer identisch.
     // Weiche Rampen statt harter Sprünge; Brücken sind echte Abschnitte der Fahrbahn.
@@ -210,7 +218,7 @@ const Track = (() => {
     // Hügel erst nach den Abkürzungen setzen: deren Enden bleiben eben
     if (tr.hills) { let hs = 0; for (const ch of def.id) hs = (hs * 31 + ch.charCodeAt(0)) % 997; const free = u => !tr.cuts.some(c => u > c.a / N - 0.13 && u < c.b / N + 0.13) && u > 0.14 && u < 0.86, hl = [];
       for (let k = 0; k < 40 && hl.length < 2; k++) { const u = (0.18 + ((hs + k * 37) % 64) / 100); if (free(u) && hl.every(v => Math.abs(v - u) > 0.3)) hl.push(u); }
-      hl.sort((p, q) => p - q); profile = [[0, 0]]; hl.forEach((u, k) => { const h = k ? 5 + (hs >> 2) % 5 : 4 + hs % 4; profile.push([u - 0.11, 0], [u - 0.04, h], [u + 0.04, h], [u + 0.11, 0]); }); profile.push([1, 0]); tr.hilly = hl.length > 0; }
+      hl.sort((p, q) => p - q); profile = [[0, 0]]; hl.forEach((u, k) => { const h = k ? 8 + (hs >> 2) % 6 : 6 + hs % 5; profile.push([u - 0.11, 0], [u - 0.04, h], [u + 0.04, h], [u + 0.11, 0]); }); profile.push([1, 0]); tr.hilly = hl.length > 0; }
     // Rampen: auf den zwei ruhigsten flachen Geraden (abseits Start, Abkürzungen und Item-Reihen)
     tr.ramps = []; { const sc = []; for (let i = 40; i < N - 20; i += 2) { let k = 0; for (let j = -10; j <= 14; j++) k = Math.max(k, K[(i + j + N) % N]); const u = i / N; if (Math.abs(tr.height(i) - tr.height(i + 6)) > 0.3 || tr.cuts.some(c => i > c.a - 12 && i < c.b + 12) || Math.abs((u * 6 + 0.5) % 1 - 0.5) < 0.12) continue; sc.push([k, i]); } sc.sort((p, q) => p[0] - q[0]); for (const [, i] of sc) { if (tr.ramps.length >= 2) break; if (tr.ramps.every(r => Math.min(Math.abs(r - i), N - Math.abs(r - i)) > N / 4)) tr.ramps.push(i); } }
     // Position auf einer Abkürzung: Fortschritt t (0..1) und seitlicher Abstand e

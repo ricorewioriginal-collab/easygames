@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "530f766efa6b",
- "generated": "2026-12-29T01:20:05+01:00",
- "commit": "0cee862567156a9a2cbab84d618428082e114f92",
+ "version": "47f4c643365d",
+ "generated": "2026-12-29T01:20:07+01:00",
+ "commit": "dfadeef45c0cb6a1a36e995a1d43b94ed732941a",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -2327,34 +2327,1444 @@
    "h": "5648d4f46f4752049636a1da792e54fbeac58b2782a34ff71aa6ff846b69f2ed"
   },
   {
+   "p": "anmacha-kart/assets/bilder/f-amara.webp",
+   "s": 5152,
+   "h": "057c9c49c471abb9ea12f68622321df5c07cf9ec0a30a954ce9da68a6d5089dc"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-amira.webp",
+   "s": 3924,
+   "h": "07b78e87bc71fd360e35292252f27e968eb21a1d8700721dbad38fbf60a8d3bd"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-andrew.webp",
+   "s": 3884,
+   "h": "da16c6d28e85efce2285fb9868b837a08720a3bf401b5bdeca25da7934b9d986"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-andy.webp",
+   "s": 3198,
+   "h": "60cebf90df4c0d0431632746e7cb7fa505ca600ccbbf18cb406c4b8df47bfb1d"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-aurelia.webp",
+   "s": 5684,
+   "h": "374bf11182620e2e0cd34618fdad26fff66d44d882d940bc60f3cdc6ea45d5b5"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-buhu.webp",
+   "s": 1470,
+   "h": "34239f776a1b4007e5a125e06ad50a724efeb48003d5d54ef3f9a7d7ab3b64c2"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-dex.webp",
+   "s": 4946,
+   "h": "fbbea53265c129942055eb46633f814b2ba3ab1d2cc72f496ebbc8db809333fb"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-erna.webp",
+   "s": 4884,
+   "h": "c1c6eac358b73b18f4ca2b59761b7f6b11b8aebe366270fcbdf2245295f1e609"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-flo.webp",
+   "s": 5486,
+   "h": "0934438913db02b53c4035e837f05cde6ebf5072b9de38cba643623e84edd2d6"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-kalle.webp",
+   "s": 4554,
+   "h": "51c7ba59dbd63007fc1fdc4f41e8346f9c21d00c37aae6cc5e4105d324934462"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-koko.webp",
+   "s": 5094,
+   "h": "8cf65627557fc105439108ec48ef1135112a1761aec9fa6c0ffe0bd57804ad71"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-krax.webp",
+   "s": 6156,
+   "h": "6516a006544caca6c644ca72565d69fc1722134d47114a7505678d8b93e69dd5"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-leo.webp",
+   "s": 6528,
+   "h": "52281ce918827cbe399f4e184e3de7f379fa88322ef3af7fea9a749157e1d374"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-magier.webp",
+   "s": 8206,
+   "h": "fb175d31d578b8655337427151342628082fe67463a33c20ee96ea47142cfeef"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-magmo.webp",
+   "s": 7766,
+   "h": "b46f2983906bc2b292643ca4709f84da061c80aee65bb696052ca47294899340"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-malik.webp",
+   "s": 5078,
+   "h": "370b2df92c2290446e6571e789da98fd531ed131c99b65ea1c7b2a567d2a4232"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-marco.webp",
+   "s": 4234,
+   "h": "665d9b1f704d4d5b8a0f2186e17657a5829b350bf4cc475e1a4924748aea8d2e"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-mira.webp",
+   "s": 5204,
+   "h": "592a5d71b76d10a5583d81496aca5f208fef136b4e04e254b5d02792fffd848a"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-nala.webp",
+   "s": 8082,
+   "h": "ca8ba362461622026017ddcfbd25bf02ec36f8fb6a680c600d2dbd2f7fb1f165"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-nia.webp",
+   "s": 5830,
+   "h": "6122f72bb04d084ac751a9d667ef1a32ed83236f13bd99ca67d3343506d302dd"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-palme.webp",
+   "s": 4798,
+   "h": "f94403bea9d310a3583119b321fc7e5cfe2e65009aae3431683de8132f5ef5c1"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-prof.webp",
+   "s": 3160,
+   "h": "86bc6ba63ae86b39b78b9b277af44fe8424de0238295f5540bc4860b8964cfda"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-puggo.webp",
+   "s": 5278,
+   "h": "ffef360fb6f340a24c6a7fca983ecb8f0e255249022eb1ad010dbb8978200255"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-raven.webp",
+   "s": 6980,
+   "h": "72f6bee5ad956d4e6d9c8b46bcf9ee668e69443e18357a6449531ceb07f7da4e"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-rico.webp",
+   "s": 4920,
+   "h": "673d1693ff807334b5e9dc22ae2934b80efc11333fda899fd2aac1b48affb254"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-ritter.webp",
+   "s": 4248,
+   "h": "b297489c26ae0c69614f381a7be307d9be510c0d58bbfbc9a6b1b9fac8390ec5"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-rovan.webp",
+   "s": 6288,
+   "h": "4df7bc310f4826011948ede6e7424db009826a057c188a6010baf42a334df0b4"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-sporo.webp",
+   "s": 4586,
+   "h": "7bf28428b4629a7a4693631ba7f1ad6d4ff446aabf79da7330095e4369279e22"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-tarek.webp",
+   "s": 4728,
+   "h": "a26c7c95cccde5f62c8f764f40f5d7ab62b32d4226eedb228040f18871910053"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-taschi.webp",
+   "s": 3712,
+   "h": "0df2d404066d11fa3ee386b26c092c9971a9639f1aa8dc4372f625772800d5ad"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-teresa.webp",
+   "s": 6804,
+   "h": "02669d4b81e0dfeb5ee3e5848549ee3d063bde2f9e728ea0b6ea0edcf2949aaa"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-valentina.webp",
+   "s": 4670,
+   "h": "8c103f21cc05ca0acdf3f1c846d98430d15a0e9f33017f8f161c107d5362b2d3"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-zotik-classic.webp",
+   "s": 5902,
+   "h": "7d1b74fa801802bcde6046e58b0d27889cbfbe9562993ee76f65ed41e7307015"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/f-zotik.webp",
+   "s": 7430,
+   "h": "b6a75570b124bac85e78f5d9725c2037063ec4c0424772b0e5fe3ed98a465478"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-ballon.webp",
+   "s": 1108,
+   "h": "f8cdb569fae0f89d7a90cd4e541e635c8d590e1ecf336ba5cf586eedafa4ddf1"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-banana.webp",
+   "s": 2022,
+   "h": "b1916f99c118d5c678688fcf10b9e5347248f2237f82bd04c53368c1554c3aa0"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-bomb.webp",
+   "s": 2402,
+   "h": "81eb290c4e478039de0b444c9ba6da35e96381f9fc3cab4788371f6fa1c1f772"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-boost.webp",
+   "s": 2042,
+   "h": "6ce99425dc74a038c6e306d048c823992f782aecffe0bcafd4abb3d8bed58a9a"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-comet.webp",
+   "s": 1830,
+   "h": "4523166cfd49e33cc89741b496ff09233dcaeb31a358e44bbbc555dc6a37ac15"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-fire.webp",
+   "s": 2962,
+   "h": "8602ce04484ef3a610e082cc7115fb59c0c6821ada522c9c0cfe10e6c4e3839b"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-flash.webp",
+   "s": 1554,
+   "h": "b9febfa194b40da3567f87c7dc995452a8357d76b8b3dd9f859c85edbd2b53b3"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-fog.webp",
+   "s": 1528,
+   "h": "99fe6098d07afdfb238596d595a95b0e0bf978af0fdace3e9d464070d6155f23"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-giga.webp",
+   "s": 2836,
+   "h": "8c5e8eeb0276c633634ce89cea837dc8e841e173b3a67aa03ecda3076f9032a2"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-heart.webp",
+   "s": 2164,
+   "h": "340b09967e9c985e8f64e789d7282dcb6830213da3567922ae1f9cc37881f96f"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-kiste.webp",
+   "s": 676,
+   "h": "444d43a4ec4a78714fe1704bb0c1526019d098eb7d7586250265fa7b13d67c24"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-mine.webp",
+   "s": 3738,
+   "h": "568579399f2f771413ca2b7ead8790847e51ef2a890ec1fa4bc1862c109cd474"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-muenze.webp",
+   "s": 3064,
+   "h": "1d0da23d11ab7450c1763894f76cd57e5581e58cd8c365f373259375392cbd82"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-pokal.webp",
+   "s": 2970,
+   "h": "18089bbbe8d777bccd43e5ab288a8e834218fe4bdc2f08b115b6bf8e7a48df24"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-rock.webp",
+   "s": 2010,
+   "h": "da3208315328061764ce323e50e8227bce40498a1c3be70acca7cdcfe39e31ba"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-rocket.webp",
+   "s": 2042,
+   "h": "91c4632e3ae6a8acec4dd3727071250861303c5ed73c60f85a0febeec50945a2"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/i-shield.webp",
+   "s": 3176,
+   "h": "ad534d62e48d472f107d4e507e5ec12de269a5ccf6e54e4fb9a98e405aff4e4f"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-allrounder.webp",
+   "s": 7406,
+   "h": "acb74c11cb44e136b8ae92963cb119c1339cf5070ac0f0d1f9d7c6ca44b51436"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-buggy.webp",
+   "s": 8484,
+   "h": "fd3f87f21bd8414ef7f2805b479c9f6abfabe1bd9acb7af87fcbde5a5cf4a907"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-cruiser.webp",
+   "s": 7460,
+   "h": "9e6a45fe7d4081cbe26420357f871a6eb373d0e5b22a926884fb8f4660c45c27"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-dragster.webp",
+   "s": 7180,
+   "h": "129614ad3c9473269392510bb1eaea85be6c991dc6b42c4a0c25e06f0694d327"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-flitzer.webp",
+   "s": 7948,
+   "h": "96af5669a57540ad8399ddd2d46e17d266dfd79cb3ff6d3d45e1de207f67e146"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-funkbus.webp",
+   "s": 6888,
+   "h": "d4196b575bb094e5c313fcae15515408db5c147fe2f3026d53045913f92b4fcd"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-gleiter.webp",
+   "s": 5312,
+   "h": "5af8ddbe12cd13b51811be6ca526b02eb282982857b302cf03075ec446385f07"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-monster.webp",
+   "s": 8450,
+   "h": "a79b6cc13211b9ebad56f1ef72b18b619a7fabfab957dd6d65f116b5474620cb"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-retro.webp",
+   "s": 6264,
+   "h": "6b8859d74aee6d3b5101f201f749df650670d491edba083b7c2a576f0eb89880"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-rollator.webp",
+   "s": 7674,
+   "h": "8944d4620a8d2e8dd464edb430a9c4e32658f14d5d0464ed40aa574876ebab06"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/k-wolke.webp",
+   "s": 4842,
+   "h": "671b4e23164c7af4ce6bdc23c702fd1bcc37b7c8f8f683e20e0f19a1b7332db4"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/publikum.webp",
+   "s": 84186,
+   "h": "f9c6c364e0279d939498dd064d97fbe809ddd10e8c7b6927a1f76060a00b764d"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-aeru.webp",
+   "s": 15890,
+   "h": "aa34864ff82e7d6f425148f27ce5937ea0baf028c6e208dbb1659d1f4821a3f3"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-ahnenruinen.webp",
+   "s": 12250,
+   "h": "b8e72cbc25c40b3523d5a4e756f1faf4b637af3e4e6fe398e6a58c38e7904f7d"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-arena-eis.webp",
+   "s": 10700,
+   "h": "d9b930093016ac5cfc33c63b5a1881c508192589dd66fd94d70e16ae73ac33c6"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-arena-funk.webp",
+   "s": 11144,
+   "h": "97c278d7a4814e61c04a2b58612d964df1c94b9a2b2d1348edc8c1beaef433d6"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-arena-lava.webp",
+   "s": 12026,
+   "h": "d6364f0d8f93eb0a16e308aa1aadea8d0c1b53b88693be4307d9b627e712239b"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-arena-neon.webp",
+   "s": 25722,
+   "h": "9f229d7a2fd87adb7712031788372fd28987a759b194936c3ffc902a1546cf46"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-arena-sand.webp",
+   "s": 10628,
+   "h": "624800938a13cb6e53d318cf82cce74c389af05ac056c6b621e0f9790149034c"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-bunte.webp",
+   "s": 15156,
+   "h": "974df8eaaba3d2d36b299474f71fb7ea4bd85f438061de243ff920f915e5da08"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-drachenflug.webp",
+   "s": 19844,
+   "h": "155627bf92370711f69664c707b4657aca8497b7251fbcc345e6a78cccdf1652"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-dschungel.webp",
+   "s": 19948,
+   "h": "94777f607ac00a50cda16249388f1b706210d4294bdf788920a3c8d74284fac9"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-eis.webp",
+   "s": 10682,
+   "h": "fd2662467aad00a62f27a058a7b19c875f9b7660d56b9f20b42e34c2f17b5f05"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-fantasia.webp",
+   "s": 13792,
+   "h": "d106a6c15a5c5fe8d17c14703dc3071ed4d5bb282f278430b2d1085b314ffb51"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-farbeninsel.webp",
+   "s": 11096,
+   "h": "dc44b8ba8bddf27f2d449613a64db20a92e2295c1f14a923ee336da27b2e9329"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-futurecity.webp",
+   "s": 25434,
+   "h": "ff2d7bc9fa76df5461f3dc03ae19178bfffcce2543c8663022829789158f9021"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-gruft.webp",
+   "s": 14232,
+   "h": "3389d69c315d23c0b08a5db676d9360884db9f583cc242be7f034f62ee375d68"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-herzportal.webp",
+   "s": 17482,
+   "h": "cc7b4ab9df9951f6468fffbd803a74afb0957e79bc718af61441ac60d12a9776"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-huepf.webp",
+   "s": 21084,
+   "h": "52f7b7b7c8c2cb65627870efbc837d69163bfee5650ca6961a73247c44d317e1"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-kosmos.webp",
+   "s": 17864,
+   "h": "7072dacf09a53841b9cb0ca487b48593cfaaa7011b927cbdeb6ebd193ff58d28"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-kristallsturm.webp",
+   "s": 14620,
+   "h": "bec116f3f49b57301679ef9825dcdc80fa959238cb117c434e86a5a040ae6eb5"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-leuchtfeuer.webp",
+   "s": 11770,
+   "h": "822f88623907db11ea6eaaf8cc32d1b6a284f7a3985876fbff824101950cac17"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-monsterfreunde.webp",
+   "s": 15438,
+   "h": "cb1e8860e71b32049b74d52f363dadbf38bcc720cce1da93ff92b02486d133f3"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-neon.webp",
+   "s": 24644,
+   "h": "52fa79382dfee50a04dd786043cd8778d613b95a8510f80d36845ba882daafb0"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-omagrusel.webp",
+   "s": 13544,
+   "h": "6f6fbcb235887b0229b09749e32af1ff34c3f9750830e928cd9da0dbff3b4dcc"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-omamall.webp",
+   "s": 18958,
+   "h": "6f3041dfb94a9bdc38f0b49af925f2db5867a7562516e74c696e1890b362a4f1"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-omamarkt.webp",
+   "s": 15582,
+   "h": "dbdbe422880283e5a50d0596136bd77a82b1b5431e24068e7b6b94b8344f32fd"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-omapark.webp",
+   "s": 15582,
+   "h": "965fffb8b6a8ad71e60cbc6c23e50a20276d2da1548897b9551b90a47114fd21"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-omastrand.webp",
+   "s": 12258,
+   "h": "6c0cda5ebfa8b13357c086bb2fe2c6ce003e2da15787e7bc25ce41bc65933db0"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-omaxmas.webp",
+   "s": 19408,
+   "h": "e9d8cc9f546e2c74175e88b7b80702177185c93dc1ecae9536427b7289da3852"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-regenbogen.webp",
+   "s": 8156,
+   "h": "f5474491e33cbf0cf26fd045c2f1b572edc5a3e13ce1f7e48d0b08e3899442c4"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-regenbogenviertel.webp",
+   "s": 16416,
+   "h": "f395d910f6e0c55c60ed9f6ad615429b57de0449cb25a4dc0d44b8d26daa61bd"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-ricopoly.webp",
+   "s": 25274,
+   "h": "9110a46d736645e0844ad43248417aac265f7ebdf0575e9ecba422979d56ead4"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-sonnenhof.webp",
+   "s": 19524,
+   "h": "bb5d7fc67f219a8a00e09cfe5b324c8fdf4d73c9c8a7bc5ff6648a9b0e483450"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-splitterwelten.webp",
+   "s": 13068,
+   "h": "169c17b00d86d09988bc9046b1e785a73da867062b86e05174aebd6ba8a5880d"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-strand.webp",
+   "s": 13500,
+   "h": "5a65719af0251155b5736e642ef47d3a659f6703541b9a9386be043dbdc89267"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-sunsetdrive.webp",
+   "s": 16158,
+   "h": "149c834ff65835c654ffab01fe89be026962924d9b252ce28f1c8db0e0d1f592"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-taschi.webp",
+   "s": 19696,
+   "h": "35a5663f3ce38a35883b23f64dae2b7230234b376b5357c667d49e2f8bb2806a"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-vulkan.webp",
+   "s": 12642,
+   "h": "a1d624ba14a36967980b15ab42032e4c48de211fd40de2287d855ce2c24b15e7"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-wiese.webp",
+   "s": 15990,
+   "h": "4458c022b11b37c0f1bf184039da18105d4aebb917b90a74c78a35002a18035c"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-wolken.webp",
+   "s": 7798,
+   "h": "ac20b5acba3924766a417fda317422f46782ae42aed1362691bc855ba6aafe53"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-wueste.webp",
+   "s": 10968,
+   "h": "2f9ff46bd8b6d7fd87d61f675dcb04dfba9458a1c661abd9c792ba69f87c74e6"
+  },
+  {
+   "p": "anmacha-kart/assets/bilder/s-zotik.webp",
+   "s": 20482,
+   "h": "85339be4e1ab0e016c2d00450c34b01a621cc49ab1993c3580c2509971ff0917"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/amara.kfh",
+   "s": 216284,
+   "h": "c938058a91cd25d8c598235f40637931a185853b49cae9a0eb71f2a9240a6f1e"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/amira.kfh",
+   "s": 213284,
+   "h": "6bb7cbb5b0a733e51cbf56fa75ca04b9327496002cc3b34955c2d919b05175cf"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/andrew.kfh",
+   "s": 172432,
+   "h": "9d8cb5b0beedeb0b59b3c10bf6c546ed378a9d0b7a230bcfa3d11a09d82602b4"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/andy.kfh",
+   "s": 218872,
+   "h": "4ea66883f7c98ea271770da5dad5464f2d58c1fa510e64590c4053b36b9ff1c2"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/aurelia.kfh",
+   "s": 510360,
+   "h": "603d450abff744b804ec3ea67819582e5d1c08fa02916267cbfea413c1cf7cc4"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/buhu.kfh",
+   "s": 248620,
+   "h": "910fdcb42eda31849104430ebfbaf66810ab2d71640841c1bfaf48b4e8ec70f5"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/dex.kfh",
+   "s": 259728,
+   "h": "cd3e1bc6b63f8cdec95632d8661fa93dd3d58ee2014e51b50e6719b36f157c8e"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/erna.kfh",
+   "s": 709928,
+   "h": "121c43778809369b13f85d2b78a236ac360708cf8504e6b1f1da103697695150"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/flo.kfh",
+   "s": 325652,
+   "h": "4677139f83ca2b752edfedf863e8e7e3d53af4f4a5054751fdce62bb730f55cd"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/kalle.kfh",
+   "s": 324036,
+   "h": "5d330ba163a8234efa62dcb1cbeea2ffa7e02ad89432fa6ea7de35f3c6119167"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/koko.kfh",
+   "s": 112264,
+   "h": "be20dc82526a248b584f1798729f52b7b42431413afe3fb4fa783e5ceb322cb7"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/krax.kfh",
+   "s": 362736,
+   "h": "caba36fbe942bf89e6496c05945ae41cc54038bcb59372f5a88ead1857d31ffc"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/leo.kfh",
+   "s": 271280,
+   "h": "299a9a8e7b0ef0086342fc611f63a7c3b630dc3f4f1acba1724984eba330252a"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/magier.kfh",
+   "s": 342244,
+   "h": "a0c3a10f4beb0f7f0be66593d70acbfd5cd22daee6b4d92e4777c8b360faf339"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/magmo.kfh",
+   "s": 102188,
+   "h": "4f5b7231ea22f41f609a0d3b0b48ebc4270917d4e16cb440077e504e7836a388"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/malik.kfh",
+   "s": 190840,
+   "h": "e51c0336398cea470cd6ba2bd120177e77bcc93bb61c6c132c8a4f2f30b219d5"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/marco.kfh",
+   "s": 224292,
+   "h": "a1d80dbafe64a33ad31245535fdd400f7d92fd351aaecd35c3a3d791afee2424"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/mira.kfh",
+   "s": 473756,
+   "h": "bd7397df5107067c3a5ae054cde9486fb11b9b0b20d71f05c0aa1a01b4f1290c"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/nala.kfh",
+   "s": 329180,
+   "h": "f628dc266b9d9bf04f520038ea2b71fc10542f569dacf436ddc1b41d5b589b86"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/nia.kfh",
+   "s": 469132,
+   "h": "f58608964cfe139ebabadf3d36f3373d41d9e67b9c38530c558d7386b5274022"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/palme.kfh",
+   "s": 322644,
+   "h": "4dcb362860c42883252618dfd845d3a2ba21305c6b705ff34805656f3fc53bd8"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/prof.kfh",
+   "s": 640844,
+   "h": "04cd9998b79c91161e061cc5f5ec1519e50c9e11a88034044d6bbe107de3fbf3"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/puggo.kfh",
+   "s": 151732,
+   "h": "26ecf88167096de349069de1618435f683e11a81d48523bfd28478b702dd9310"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/raven.kfh",
+   "s": 500636,
+   "h": "9a464635516d637b049b5f02006ce3d38947ad603f89be6cd5048411d8a4e7ca"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/rico.kfh",
+   "s": 261468,
+   "h": "a63647fc8fb9ae119979fb26d461575df3d47e1ced94485aae604b5abfc47ea0"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/ritter.kfh",
+   "s": 402604,
+   "h": "894f55d5a0d85b17bd6316241affcd143c8a23f2f7aa1e32fe2425f44279b9d2"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/rovan.kfh",
+   "s": 518288,
+   "h": "9e27e0eb9f8342b587d2b2f56fa071e2c16cd63f8af61ade896ae13fc73cefa8"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/sporo.kfh",
+   "s": 262496,
+   "h": "2e1c0d5edcc18d395eb6ba5e952107c660584cd3622090b9ece5c15a275a6c45"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/tarek.kfh",
+   "s": 184864,
+   "h": "136c940e4221c6ecb4f88e29898fdbdcf7b8378ca4ee43cce2501afea1fdf022"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/taschi.kfh",
+   "s": 133292,
+   "h": "d5154e0d5eb042877cfa2e271e0395dc961669d6f8df4666a5ca91cc3221d1dd"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/teresa.kfh",
+   "s": 314688,
+   "h": "3b376c630db755e2b4763a56785b4195a4e59230dc5c5c099dc72110d3da50e0"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/valentina.kfh",
+   "s": 242096,
+   "h": "b89c985d2db99ce87deb7c75238512d372ba36018b58fff43fccbf0107e34234"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/zotik-classic.kfh",
+   "s": 579980,
+   "h": "bab634942963956df00c9bf9524e183e85cbee37e4d3191048fdeb9e0e49fc11"
+  },
+  {
+   "p": "anmacha-kart/assets/fahrer/zotik.kfh",
+   "s": 855628,
+   "h": "8db45b133d92e7f89d76a9d3ccd7a49b31aaf40599db5aeb65083c6d1aa29f98"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/auto-coupe.kfh",
+   "s": 146108,
+   "h": "9d85cf78f1f7688686db1d2030630c6a61b91fdf2b7bddf976e2db6612947f1c"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/auto-sport.kfh",
+   "s": 155912,
+   "h": "e9315301bb8d010765a54f709b6952c996584ceee88519a1af7533813a93854a"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/auto-taxi.kfh",
+   "s": 180408,
+   "h": "930760e22f96c026cc906182b9c7135938bd8686b4ec11a796aefd55a55d52df"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/baumhaus.kfh",
+   "s": 721640,
+   "h": "dbaf6b498b184e60fc0d8c42814c2671d557647304c930cffaa3e98c22a4850f"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/blockfels.kfh",
+   "s": 20244,
+   "h": "51a7386d43f0d15e092dcb767794a692ac32f1fcf39a4cac65d663d74ec941b1"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/blockfels2.kfh",
+   "s": 17564,
+   "h": "03ad949b081c820edfdd44a7993c21b74d40c7ca222ed506d0f0dfa52bf277ee"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/blume3.kfh",
+   "s": 25332,
+   "h": "79e7a16887a7523fee7a2ea99bc7719e961dabe3131ad0ed651a58869174020f"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/bogen.kfh",
+   "s": 26116,
+   "h": "76b759457bd21fa9766c6f9da1e2e30f037bc8a6bc19df47dcac833e296dee88"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/boot.kfh",
+   "s": 145616,
+   "h": "a081f48ab3c7ceb1245e27057fec8be427d2d35dae0b538b325f7c6d1f5e9345"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/elfenhaus.kfh",
+   "s": 347724,
+   "h": "0214c5cf7cc601574fd7201551428fb2de2e52284307b3ad53880475e64aa581"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/farn.kfh",
+   "s": 64496,
+   "h": "6fd2047ef2608b22da16cc681a3a01a94ae30fbef1efada6e190d8b6b8559688"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/fass.kfh",
+   "s": 27716,
+   "h": "e5038e4c886e2247e519852c223f5b8ccecdad1bde110d51a4d46c2a335e916e"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/fels.kfh",
+   "s": 62264,
+   "h": "89f01bb71a8107bcc251cce5a08273163a4fc5cab060cd2188edf37da4311e1b"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/felswand.kfh",
+   "s": 60416,
+   "h": "30b731b1c1bbc4bad92a8c5db81d3cede96f7f319f1eb23dd2ab9622e4f93c47"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/grab1.kfh",
+   "s": 25380,
+   "h": "75eb87c8b9b9bb30d7a6ff4916fade12fb9d5948e69be001fa072b954bb92fbc"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/grab2.kfh",
+   "s": 11472,
+   "h": "000ee605b2de2c1c3904d8e019b954c43115a3bf35fb1099b68c6306fbfca12d"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/grab3.kfh",
+   "s": 25716,
+   "h": "e45a5c97df0f4c9b820d0451e8a6b55ba5d48ee6e316f03a4995436b8df66733"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/gras.kfh",
+   "s": 34556,
+   "h": "71485c3af9c0c857bc531e19a3e65ad9b1b32d78c08231abb9b6fb85b452d26d"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/gruselbaum.kfh",
+   "s": 162944,
+   "h": "f5cc0b2b60629df91a439c10dab0ee7b345d547e1b9ba459b7cf4f8791ced616"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/haus1.kfh",
+   "s": 185864,
+   "h": "aaf2a71d54d38ef4ae421985ed4fc8626ac2da73ad2a2a228ddbfc55dcddbe42"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/haus2.kfh",
+   "s": 775840,
+   "h": "68712adaea7ce9f231b5ccb9989d8eb98e498a157508806f5b93de87781a8049"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/haus3.kfh",
+   "s": 631644,
+   "h": "267a06d301506e15a8c91fabfe1a2be7f7bb35ccf04665f1c63ff737bb93577b"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/kahl1.kfh",
+   "s": 18584,
+   "h": "edf3ed2e0a8c0a86f4d0e7659d73abb6ad592a50dca3f5225514ca57eaa2297b"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/kahl2.kfh",
+   "s": 38152,
+   "h": "f82032dc444566c02411a9d5b4a38abfb4d6f4c849cd7834abf4992bd9363bbb"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/kaktus1.kfh",
+   "s": 37300,
+   "h": "c49f98b84e9c88f641792a7f90375989647a0e503c5ca0e8583129370011b70a"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/kaktus2.kfh",
+   "s": 25012,
+   "h": "3242739c7536fa816a74290d6c1a9f9fb0f0300747f89b8f92da58814b385ac9"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/kirche.kfh",
+   "s": 388764,
+   "h": "c78aa491b9f1cbdb91c004b25cb5836e47aa09739d347f0e5eee5d27553c2629"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/kristallturm.kfh",
+   "s": 582928,
+   "h": "ed5387d6b241c07f3ebcd7d21ed78f2102f79ce921aded01e2a4f46376dc4c82"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/laterne.kfh",
+   "s": 14436,
+   "h": "c049e345b3e4a08639654185673412da97ad755b63692b1eec77432162a42d84"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/moosfels.kfh",
+   "s": 29056,
+   "h": "cffd48bf0d690a3bd8015f6afaffee3f229c1627c4e399e15088b525a2a96a5e"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/moosfels2.kfh",
+   "s": 29940,
+   "h": "5d401267705330bf3fdfffdde8d1040e178368a563667666de73d4fd71417397"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/pilz.kfh",
+   "s": 33428,
+   "h": "41deb4ca1cec59ea4b4931e29c64dc672a184a22fd58ae7739e4c53ee24a891e"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/pilzhaus.kfh",
+   "s": 1190596,
+   "h": "d055467c8c7e106266d1d518f38dbd449f6e0f26ce97bd984f83d1ec704d3f01"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/saeule.kfh",
+   "s": 23388,
+   "h": "02df2bb26c70f54ebba5e115ec2e0a20b2f7f59983845d5adb89570e8b675191"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/schneehaus.kfh",
+   "s": 547392,
+   "h": "98e891731450c40c5c3320a441f4a27e1eb8b759899d4874b44b4565e6f0feb6"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/spukhaus.kfh",
+   "s": 786916,
+   "h": "5a3b6fa5a811e9c6bf95aaeefae238873d92e202d12c2f59ed0f9c7bd65561ac"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/stumpf.kfh",
+   "s": 23872,
+   "h": "0a8e47b23103d81a5444f6997510cd1e3adc47b86a6e69ead4c82ba372fd90bf"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/uralt.kfh",
+   "s": 150704,
+   "h": "a07513c0a311ee1932f3bd773a2f8c4cb3a8e369774c8b63d63ebfa9fe317241"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/uraltrosa.kfh",
+   "s": 150704,
+   "h": "44c4c69b8b497e068f66625fbb499308158de393eaf733a9c2bde35d0ef3a088"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/weihnachtshaus.kfh",
+   "s": 1562220,
+   "h": "60a2d411760fdfca03f3c32e0f50236b79ddbcb2cab3817a1bb04d31a81882d9"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/wuestenfels.kfh",
+   "s": 78428,
+   "h": "23153f94cf309b5ba56d090a4edead5788c03429daf2f7c4c0694d031d0fc264"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/wuestenhaus.kfh",
+   "s": 481556,
+   "h": "4e4ed4b8b215b9ce73e8c39441e0e9a8d574e63bc2e6fd7cfd14fa91786f83d6"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/zauberturm.kfh",
+   "s": 358648,
+   "h": "44547e02e6b8198c9bfde14628b5fdc3374948edd207b5b4c5c5d6d353c02fd0"
+  },
+  {
+   "p": "anmacha-kart/assets/kulissen/zaun.kfh",
+   "s": 29940,
+   "h": "dbb1870dfb62b6ee09808efb9057336418d5409f793b559a791ed33eb3a7717f"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/abenteuer.mp3",
+   "s": 1238039,
+   "h": "6745a702d763757c6a50e1b8f57608e7730d573b0f82c2428c2184f17cb650a1"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/battle.mp3",
+   "s": 758222,
+   "h": "3af0c20970969f30f27a760bf693672444ed912e1be30b624aa8c709fda05570"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/eis.mp3",
+   "s": 1106382,
+   "h": "fd2a10bd40173a473b47a2b0bfe5544652ea984c89c60b2557390f195a171bb0"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/feuer.mp3",
+   "s": 1175763,
+   "h": "b98e3abe4af619d898cf190482282307c572f782adfc83a1c6ea21c45e82c165"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/j_hinten.mp3",
+   "s": 143404,
+   "h": "b4213739991b321f5e6c50667e34301f6a6c5cbf14679cb26add5d042fb92361"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/j_letzte.mp3",
+   "s": 66499,
+   "h": "9efccd2e30b732c5346538e01861e324e5b8d08f9a45e6395ac0d6d0558bac8c"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/j_sieg.mp3",
+   "s": 138388,
+   "h": "61e77d96fdee2a3137f4fa1adbec061637b3f0759a46e31a255b29f659cd47da"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/j_ziel.mp3",
+   "s": 110803,
+   "h": "5ddaff21247638029c8b572647d56db5580b0fc72adf09b9ca0b7be758db95c9"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/kosmos.mp3",
+   "s": 1325810,
+   "h": "4fb579847b1ad38b3a404c47b017a6cf0c500b7d7897f5bf9a0c1295c9418622"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/menue.mp3",
+   "s": 1106382,
+   "h": "12942714f51e3628f8d472c916f27d3a0c6079a1f2697fbd011f35203fec3a6a"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/musik.json",
+   "s": 289,
+   "h": "7421607a5f006d3236715b0ae5c01e744a2f2f8b37b7366c076145164b3dbf81"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/nacht.mp3",
+   "s": 1405640,
+   "h": "9761bf8dec444829dec33ae0b4d3474b4e73b9b36f92b51d52f5eff8f869a998"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/oma.mp3",
+   "s": 1138564,
+   "h": "eebc941c71df725b90b4a750f40650827226a90daf743a6d155d0ecff3578970"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/sonne.mp3",
+   "s": 1190809,
+   "h": "fb6e0b6b6a46b29608eea9f0b9e613e3678794fd54ecdfd06f7c45e4f0f4aa71"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/spuk.mp3",
+   "s": 1075871,
+   "h": "b0eb317cbc948431641c23738e7b36f8dc38ee5eb9a177993333c91913756c9f"
+  },
+  {
+   "p": "anmacha-kart/assets/musik/winter.mp3",
+   "s": 1047031,
+   "h": "0bbce7f02d2a47f57b1a12b525d363e8eb6b6c522f9bf7187652c58becd6b4fb"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/back.mp3",
+   "s": 4433,
+   "h": "e2dedb2486823825a1d822d176a17dfc1b01303f8a2234b7b026d249c6087c98"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/beep.mp3",
+   "s": 3493,
+   "h": "2d55ea8630e40fb1bd365281ce8cf1342aef9f3c75728fb866f74415b3d83430"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/beep2.mp3",
+   "s": 16658,
+   "h": "af67268a0eb498f9ae9b8b240769f075aab631f908ab7c8abbe79ecfc32b174f"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/boom.mp3",
+   "s": 39228,
+   "h": "a4b44985d6bd3738c3f87975204b963c34b3811c880e96d51ac7d316b976d7b0"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/boost.mp3",
+   "s": 22614,
+   "h": "5eab3cf77b24529b7014d5c1782db601a5f87c157fac013a6961f267f59a9013"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/box.mp3",
+   "s": 13210,
+   "h": "06f1ada46499808fb0fefaf166396a4bbb79baff71d2eaebcc5bef94478abb42"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/bump.mp3",
+   "s": 2866,
+   "h": "a093151f921d6aa0baefd6996ae876df598b20137bb3a6c3fb81c30aae5c18df"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/click.mp3",
+   "s": 1298,
+   "h": "c5d96b6e07ac78383d322e91f50cc785d492290587c2a54f3feb41ae86507edb"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/coin.mp3",
+   "s": 11956,
+   "h": "22326cd54ef431cd3b9a8b6a0c604522b4982b44e4fcfbc2e72f384752b6a152"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/drop.mp3",
+   "s": 4120,
+   "h": "10bce0a820f7db12cdc8061dc76adfc18aa4342db44a8ac643283bbcd49270fb"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/fogs.mp3",
+   "s": 15091,
+   "h": "b8181d0c2677985a86e748543a5627017a6b125b0b026cfd6d4ed0f798848d73"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/gelaende.mp3",
+   "s": 30138,
+   "h": "52a2359dd89aaf8f8078ecf8956194326c6ee5ab9781c22665308d7204591702"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/got.mp3",
+   "s": 15091,
+   "h": "3fe49d1032e6a24f52ba75b51ee290053da991ddbd967178c2ab6576e524b61e"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/hit.mp3",
+   "s": 11016,
+   "h": "f5314bade58be63e40239ec59719ea5f5b786309a6c8a00530125454fec11eea"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/horn.mp3",
+   "s": 11329,
+   "h": "0522bbe11c7ec99a66f437cde11d7cbbc3be6beb11669288ed45b857a8457224"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/horn2.mp3",
+   "s": 12897,
+   "h": "2b1f77a0cb8609320c2170c6bd57c4695efd5b9cc8dd9942fab36a6b4c00ec28"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/jubel.mp3",
+   "s": 60858,
+   "h": "b9db5d5446eeec60df9e68f95f4fd2499792b4cb1f3fee29e97de712e249923b"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/lap.mp3",
+   "s": 18539,
+   "h": "42c23127f3ce92b187bdf486635a258d7551ed04c87879942df491481db5cc35"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/mini1.mp3",
+   "s": 12270,
+   "h": "8903e09660820b9dc67dfdcfc40217a9160dfbc48631393ec2dbdc2d69524b7f"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/mini2.mp3",
+   "s": 14151,
+   "h": "ccf426e73db44e57488a538b1dd4e131dcc7f3409742353a23fbc38a16498e9e"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/mini3.mp3",
+   "s": 16658,
+   "h": "68e8139ac4dd16e63894e023bd0c9b76e40e8c47d68d100111cc0258e474e9a8"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/motor1.mp3",
+   "s": 30138,
+   "h": "daba338b6a5a0209deb4884cafbd3dab59404de43ec24c4cc6fa530a3906282a"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/motor2.mp3",
+   "s": 30138,
+   "h": "cc4a97a50e0e8c82a231889901a0f56ca68da290f3590888cc57092a94135a4d"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/pad.mp3",
+   "s": 14151,
+   "h": "31c50287230bf8ff467f5db374a2074355d88d48ee39f5b56a87b69dc3c4768f"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/quietsch.mp3",
+   "s": 25436,
+   "h": "7753a150e5b6a4e6e5c24527731a7f0587242875deea48ef4430dfe3b57eefc1"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/rocket.mp3",
+   "s": 14151,
+   "h": "7a2ea3b85d71b8c99372ef6ded71f86ccb4a8dfb3e42ad91ad7d3c01df9ac951"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/rolle.mp3",
+   "s": 1612,
+   "h": "a391f0d244e4d47c69d0dd508bed9c831f6f36a6d51464eda8719f457dcf065f"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/schweb.mp3",
+   "s": 30138,
+   "h": "1d536f1d4ac96043fcc859e1f69d36f3fe0eaccdafc4640680461dc75e84cc23"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/select.mp3",
+   "s": 9449,
+   "h": "a1b8b4bb0fc86c7f0ed59d8b4c5bd7544229a80be453b8c11b6e6d1b78a46fa1"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/shield.mp3",
+   "s": 23241,
+   "h": "29dc6e2cc320fa54bb430c2b4defbd6031e3d38fcdc54239171c4e38b20acfb3"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/slip.mp3",
+   "s": 12270,
+   "h": "e1fb8f64a0fb8eac3b4874cc1dcdf3f073620bb3c2d92aa7946a200664578112"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/smash.mp3",
+   "s": 9135,
+   "h": "640af66174c95bf73092656b50a9266e5c63aca71bad3b00dc84efb5f25aa878"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/splat.mp3",
+   "s": 3806,
+   "h": "f70600898933e8c97b3f38f7befccaba427cd020ebbced9636e2b923b9ffffc0"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/stall.mp3",
+   "s": 7881,
+   "h": "93f73673f134f64558d77c581734829eeb642c9bdf1982ee418985c3269bcd0a"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/swap.mp3",
+   "s": 10703,
+   "h": "31d46cbf81fe97027ec7a34ebb040769b3877fd200c3ea46f1e38ee0c38d7d73"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/throw.mp3",
+   "s": 5374,
+   "h": "67f3c20da1a48730db95244410db7c7563fd012aac56b8c8674fbf97d4352a3e"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/thunder.mp3",
+   "s": 23868,
+   "h": "9e7998edddef4953eefdbeabfd17129dbc74fffc672f5503092827287650e45d"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/tick.mp3",
+   "s": 1612,
+   "h": "fbb50f412fe73b41f7a4281f2b7439d4976a20c95f77166a22c573bb1b79c0ec"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/trick.mp3",
+   "s": 15405,
+   "h": "2507fbac7650ba79dbd22e1a28eaa86302b107452aa37fb8c3a11270d6da9b7a"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/wall.mp3",
+   "s": 6314,
+   "h": "8668928da1e42e14e025c437443c2bfe45f77e6fe797da1301220d4ab0ca07ae"
+  },
+  {
+   "p": "anmacha-kart/assets/sfx/wind.mp3",
+   "s": 30138,
+   "h": "4ecdbf1a30d5b9cddc9070b79d55ef183bda0b7a23803eb6971761101f0d4005"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/asphalt.webp",
+   "s": 261134,
+   "h": "e692df3a01565c1578a2310017d89f8a6d725a4d2ebea746adfeddd19fcc5148"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/asphalt_n.webp",
+   "s": 43886,
+   "h": "8003b312d72e2cc7456269e589b573eea526b5118f7efd8a4c5238199b8d0ca0"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/erde.webp",
+   "s": 195584,
+   "h": "4f55024dfa75bb4d9b251adcbc134716c7241f0772a7e7b7df23bb6433596b55"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/erde_n.webp",
+   "s": 69756,
+   "h": "dd1e7646ed5c3c062ca3fc59485e425b5a3c220b7e6caa02890c70715e82a9ce"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/fassade0.webp",
+   "s": 142546,
+   "h": "dbed22893d9171dcad58d0be079582522d1894e585a08c73411a167ddb12c909"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/fassade0_e.webp",
+   "s": 5976,
+   "h": "69f4c5c2faee14865cb32276b7f459e28a628e6888083e564448d9b8946e1a39"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/fassade8.webp",
+   "s": 117820,
+   "h": "750c528977dc79bd54a0ebecb8edeb78f6e17f6960473aacebe673dfda512708"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/fassade8_e.webp",
+   "s": 3664,
+   "h": "d8f80e871fe91132d96eddd1be72844d09f238fbd85a495a05ec85afb1595af6"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/fassade9.webp",
+   "s": 135306,
+   "h": "343c4cb828f2d5faaacfaede8ea27835f925b263419fe2a421e64640e9709c4c"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/fassade9_e.webp",
+   "s": 3800,
+   "h": "2d98db3dc4681bc763052e6a0992214078c80f008351978011b52c9e0f3a80b6"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/fels.webp",
+   "s": 238698,
+   "h": "0904344b42483cf16ce27c682f896d272e3601bf118463e51359bc76df67a93d"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/fels_n.webp",
+   "s": 38802,
+   "h": "88d62b8029328c3fcc2325041b677de8b6f8741273b028b72f0bc8e3c74e4acf"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/gras.webp",
+   "s": 194136,
+   "h": "00c168563a3a9d8e03464502f6101f231f83bbe406e31a2bb6ba86aed7807da9"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/gras_n.webp",
+   "s": 81838,
+   "h": "28f56b1c5345c54620b7dc61a70d219b5ea500edc7a364c58764b2b18cbbc3b3"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/holz.webp",
+   "s": 55586,
+   "h": "27c5095fe522b8cf9ec9ec6260f7b5149e4f78b761e6f17b5f2a0fbe820638cf"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/holz_n.webp",
+   "s": 8782,
+   "h": "aec186a71e3d4f091e85d634c692fa565d645505d128d0e6c9fdb562d0a65dd6"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/marmor.webp",
+   "s": 119618,
+   "h": "b2292d08e9ab9c1c412592186febbc176d482480cebb5d02b876eac972c83856"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/mauer.webp",
+   "s": 169600,
+   "h": "760d890782592d28bcacb34dbc50817ac7f2d4ee7e0588cc1571333830159f8a"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/mauer_n.webp",
+   "s": 68050,
+   "h": "876aaa6455964ca441edd2aedc97e5fa52d62965f7079631c4b28bd1a962824c"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/pflaster.webp",
+   "s": 122292,
+   "h": "b084ca8de3fe96bc7f7e733882343d0e3ff560eb5832f0ceb767277798b7aad2"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/pflaster_n.webp",
+   "s": 34780,
+   "h": "8674659003c7ffdb7dd445276d343f6ca208dd8c6b007f0d2583ad6563ec5a19"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/platten.webp",
+   "s": 205584,
+   "h": "d7287174aeb5bf4fb013be401bcba4282c0eaf68d05b10c83e0d14d8de70f532"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/platten_n.webp",
+   "s": 21374,
+   "h": "cc1792d6ad02a5c06c0f8300096d9867737a6ccb3a9d4dc0e6ba448a5a265531"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/rauschen.webp",
+   "s": 21586,
+   "h": "3b6a750ae65137ceb004fa868e1a910668156bb9bf2ed17271b3baff71cefa2a"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/sand.webp",
+   "s": 251844,
+   "h": "4d7cf06ee79b069d904ac4b15cc5df320b01cef123819de8a3155dcc12118260"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/sand_n.webp",
+   "s": 53102,
+   "h": "97b0d2442d135b9daca255717191dafc8880a899e405f232ac8a32083f8be19f"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/schnee.webp",
+   "s": 63512,
+   "h": "95e7c82e2193ebd578d08cc58d361415507cfccba5f7f88e8903661f7275be23"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/schnee_n.webp",
+   "s": 44472,
+   "h": "7f907b5e3a830f52370fd4e7cb0e06a25b75d602256c419c68b095889f14000d"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/wald.webp",
+   "s": 300086,
+   "h": "6ae1bfc5377750d00890b9cad6a9d9f5729648955890b7f5df515451c0da2bdd"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/wald_n.webp",
+   "s": 73162,
+   "h": "b1bc10391e5fbe46b0984e7345e4147b8edb9dc4f3986623c527d0f2f756e7d6"
+  },
+  {
+   "p": "anmacha-kart/assets/tex/wasser_n.webp",
+   "s": 15032,
+   "h": "e86bdedda28dc9a24d15c9051de45c8ec5b2c659cd385ba673930a21489f5f53"
+  },
+  {
    "p": "anmacha-kart/audio.js",
-   "s": 11334,
-   "h": "93db6ea3263b100519b3bb7d98c011f5477b8944a69d83e12b4b6613e66892b6"
+   "s": 10231,
+   "h": "3006fd01fe377d7458fd78daa0ed8cdeaef9087c080fa48855026b511639d14e"
   },
   {
    "p": "anmacha-kart/card.jpg",
-   "s": 56299,
-   "h": "be9e9ae6265ef265fa18306578e2d88e5cc0c46c33312bb6cbadf7490b49ef53"
+   "s": 74563,
+   "h": "069a1f9441efe3bc18d4c9de4e04adad173329620c0a8b19b1ae3c90fda09da3"
   },
   {
    "p": "anmacha-kart/chars.js",
-   "s": 8709,
-   "h": "9ca03c58453476dc5639388cf6464785b1475799fa76d558a209a7a8ef37465b"
+   "s": 8189,
+   "h": "78fbd99923f89d32ee61b55ebe8981061a068f8c5c3a4ba31ffc961e10dd800f"
   },
   {
    "p": "anmacha-kart/controller.js",
-   "s": 16200,
-   "h": "d1358f1ed1d3198a97d2464e420b5d85723cc43c8674da345f8532e6417018e4"
+   "s": 16211,
+   "h": "5a3b18146d54a4de07a5bf777c47e2a5b5f8a2d93affb61cc9ebc30bab76fe41"
   },
   {
    "p": "anmacha-kart/game.js",
-   "s": 91333,
-   "h": "008708b8928eb584aae937b0e99c0be19d36d5def4288da2930fa4e7f7b03352"
+   "s": 98024,
+   "h": "57ab1d9df862224d5bfc22ebc480b598a2cfbbb16a5305c4ed22833d2825ad00"
+  },
+  {
+   "p": "anmacha-kart/gfx/ansicht.js",
+   "s": 53968,
+   "h": "e35aa7277d02c46192577206be057ce7171fcaff53b4a512ebff5ba27d6962a1"
+  },
+  {
+   "p": "anmacha-kart/gfx/bau.js",
+   "s": 8936,
+   "h": "2e0a9a007ee35c899c7ee9d8083675bbaa98de1305e28e055e3ace802fd1c81e"
+  },
+  {
+   "p": "anmacha-kart/gfx/bildkette.js",
+   "s": 5878,
+   "h": "3fb05a36da542da088f34c28e6dc985214f27d0f344b302907bf19368288cd74"
+  },
+  {
+   "p": "anmacha-kart/gfx/dinge.js",
+   "s": 14395,
+   "h": "29571455fe7e49a98b7377b329bfac3cf8865e2d7d020157f1ec89cfa51ccf86"
+  },
+  {
+   "p": "anmacha-kart/gfx/fahrer.js",
+   "s": 2847,
+   "h": "8dea2984cf9de5286b49dd035e5dca3c4ba40a3e3e664f1c73dbdcb9ec5d8ad9"
+  },
+  {
+   "p": "anmacha-kart/gfx/himmel.js",
+   "s": 4128,
+   "h": "77d6ce74353505199295c8ebcc19259483e864d5a1959286cb3316c810208635"
+  },
+  {
+   "p": "anmacha-kart/gfx/karts.js",
+   "s": 28646,
+   "h": "750a862ec7128586f2713a0ccaa9153dc8442831c15381094dbfb4d3e9a69f6a"
+  },
+  {
+   "p": "anmacha-kart/gfx/lod.js",
+   "s": 2433,
+   "h": "db5dec5afe6d7253d4e830ba3cf0f057aaf34eab4d37874bed2aa4bef0fe4253"
+  },
+  {
+   "p": "anmacha-kart/gfx/natur.js",
+   "s": 16175,
+   "h": "0c3150ce8fd11802081b8eb4cbcd9409d3b1a301920c95e04e7271fef203ffde"
+  },
+  {
+   "p": "anmacha-kart/gfx/strecke.js",
+   "s": 29714,
+   "h": "45c8b51bd6adbc9f06f77ecfaab47d4b94c6156219624a85626834fe7b44431a"
+  },
+  {
+   "p": "anmacha-kart/gfx/wahrzeichen.js",
+   "s": 67959,
+   "h": "67678a970cfdf25801ada28d40453ac4bfde3fdbf8f50dbce3eb244fb5227a54"
+  },
+  {
+   "p": "anmacha-kart/gfx/welten.js",
+   "s": 45484,
+   "h": "e01152962d1dafd5c1b1939aa3e1e516047bf71cfc901a86763fc6fb5e7cc107"
   },
   {
    "p": "anmacha-kart/index.html",
-   "s": 72344,
-   "h": "47b917afd276d5af706f2bfe0e060040f2ffc14248aebac03cf38b22db52d98a"
+   "s": 74088,
+   "h": "8175423e4bc4b97542cfe9e694764b245666302146c4591472461c76841cb469"
   },
   {
    "p": "anmacha-kart/logo.png",
@@ -2428,68 +3838,18 @@
   },
   {
    "p": "anmacha-kart/manifest.webmanifest",
-   "s": 770,
-   "h": "20c26511a6592d7ef86a5508c62393cbf1517b7490727e9e0f80f4bcefc735c1"
-  },
-  {
-   "p": "anmacha-kart/models/kk/ad_ba.glb",
-   "s": 243888,
-   "h": "e9d20bc74b2c3d12ac223b8f52b47dfac51c4fb0634bc498ec23f87bcb21ec12"
-  },
-  {
-   "p": "anmacha-kart/models/kk/ad_kn.glb",
-   "s": 220180,
-   "h": "a1cd6909b4280cb77b1e32a4d26e1cc5fa253243b6ba2cf1febeb486b9b056c0"
-  },
-  {
-   "p": "anmacha-kart/models/kk/ad_ma.glb",
-   "s": 227140,
-   "h": "19e538480ebe79ecf8d63b0851882d34f919e6e7372f2b28e5efaf20f3619f8d"
-  },
-  {
-   "p": "anmacha-kart/models/kk/ad_ra.glb",
-   "s": 302508,
-   "h": "7dc3a159004a9f089b85fe68c759a8ed02fd83cf244153946da19284ffe42b16"
-  },
-  {
-   "p": "anmacha-kart/models/kk/ad_rh.glb",
-   "s": 243028,
-   "h": "3a237456e0bc41007919b28ae5722bec63054f55d18b10095b15ebb443dfe959"
-  },
-  {
-   "p": "anmacha-kart/models/kk/ad_ro.glb",
-   "s": 256984,
-   "h": "bf0e8e360211d8cf2c292516c11806d7aeb46aeea9bb7167d3db0edf6d18c1e0"
-  },
-  {
-   "p": "anmacha-kart/models/kk/sk_m.glb",
-   "s": 179036,
-   "h": "4bdfc6f779b3b0630b64e74b337c1648f36022b3b1d56ffb5528e6b1260ef296"
-  },
-  {
-   "p": "anmacha-kart/models/kk/sk_n.glb",
-   "s": 210720,
-   "h": "df5bc6c3d041fc9d55af234b9ab1ade255f949f964f3adbb910c9fd6d0607c70"
-  },
-  {
-   "p": "anmacha-kart/models/kk/sk_r.glb",
-   "s": 213720,
-   "h": "a399eed340e42134fd1018c86c932542742f78d8a14ac6e435d8cab48b0a7989"
-  },
-  {
-   "p": "anmacha-kart/models/kk/sk_w.glb",
-   "s": 241272,
-   "h": "36ab3c8eff438e44d354ed85ffa6c8d0762e874b68ccd68e3ddbcaac02b7bc39"
+   "s": 777,
+   "h": "1c474c5f2e1c90d2ed006b7bf975ede788f75be44e241fd4b1b2a9cd54de1081"
   },
   {
    "p": "anmacha-kart/nav.js",
-   "s": 11660,
-   "h": "59504406a522a51cda5a1528f6f2d1b3565aa53409f78ebf33ec0388e781d53b"
+   "s": 11732,
+   "h": "2c8577c38aa476ff89646a0e529cb99d12c2827e567371c05e4093ef83929acc"
   },
   {
    "p": "anmacha-kart/oma.js",
-   "s": 12110,
-   "h": "098306ef99c3eb582f52abf738dcc929ab091654355c4982d88a71336199092f"
+   "s": 1341,
+   "h": "458e069e914fb1497a13c51ef62b9c99df5ab1742e212ea25b411468cbed607b"
   },
   {
    "p": "anmacha-kart/radio.js",
@@ -2498,23 +3858,48 @@
   },
   {
    "p": "anmacha-kart/sim.js",
-   "s": 38760,
-   "h": "78eba1a59ab9821ee0f26a329aca17d9ba1f93480e800aba7b77db08e5776973"
+   "s": 39584,
+   "h": "c37fd05e487da1bbbbf0a14c8dd13b7b9f92b58a1678166db7cdcfeb3e24e1c8"
+  },
+  {
+   "p": "anmacha-kart/stil.css",
+   "s": 11979,
+   "h": "c3e1428a08363a8112121e8903afd72de21328bb734a041a994897ba88321ae8"
   },
   {
    "p": "anmacha-kart/sw.js",
-   "s": 1991,
-   "h": "771ebcd3ec11468a91b49442d7862ac82a11cd686401b8bd1086bc8690222d61"
+   "s": 1995,
+   "h": "3e540f8bc45be9ee6378d4b3e5743430e49c2f4bbb94738d49500e1f4854271f"
+  },
+  {
+   "p": "anmacha-kart/tiktok.js",
+   "s": 25460,
+   "h": "b85ed7950727aa620ae7a392f3004ee36dc7aee683a1805e80d973a38a1e61bb"
   },
   {
    "p": "anmacha-kart/track.js",
-   "s": 37188,
-   "h": "bd8b73c5fec03e80ec0fbb8bf14ff50b63816a500f933328d99d144e82359023"
+   "s": 39290,
+   "h": "1dcd4ff33331e34e5a0856608440aef8b6ede69baebeba508cf5e0f9f0dd1f2c"
   },
   {
-   "p": "anmacha-kart/view.js",
-   "s": 170875,
-   "h": "f28399374895750d4ac30da7ec1e2e808e91fa136fd2856c09cb5a9c5086e585"
+   "p": "anmacha-kart/vendor/addons/loaders/GLTFLoader.js",
+   "s": 108522,
+   "h": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+  },
+  {
+   "p": "anmacha-kart/vendor/addons/utils/BufferGeometryUtils.js",
+   "s": 31906,
+   "h": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+  },
+  {
+   "p": "anmacha-kart/vendor/addons/utils/SkeletonUtils.js",
+   "s": 8007,
+   "h": "83748c5072a5ce96e9d68d8efda908a1f1a06c0b5fd2618edc3e54a361a8fd5b"
+  },
+  {
+   "p": "anmacha-kart/vendor/three.module.min.js",
+   "s": 670681,
+   "h": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
   },
   {
    "p": "anmacha-kart/winzflitzer/card.jpg",
@@ -2580,11 +3965,6 @@
    "p": "anmacha-kart/winzflitzer/style.css",
    "s": 32098,
    "h": "0b99ad39cefb87b2d78aae83501ef7a585d314020c22bb44403a84f36891110c"
-  },
-  {
-   "p": "anmacha-kart/zotik-fox.js",
-   "s": 15101,
-   "h": "ceaf7943a53e0cdb38894890e47f2a13c832bb3fe2284ae891eb1b646942590c"
   },
   {
    "p": "anmacha-klotzfunk/assets/index-B55ezXFP.js",
@@ -12498,8 +13878,8 @@
   },
   {
    "p": "games.js",
-   "s": 54021,
-   "h": "9a2bdb0230cf017f7a0d6afac508a85c89b5e206d08b8f33d8b8023498023aca"
+   "s": 53919,
+   "h": "47bb291e59fb26c3a12c7716831f70b1c037209d3d5a7fc0a3c53d7e40b4566f"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -12578,8 +13958,8 @@
   },
   {
    "p": "guides.js",
-   "s": 171950,
-   "h": "4a07b1865fbe9f4dff841f158afe77c57188a9bdcc83b37f1b87b9032219db97"
+   "s": 172186,
+   "h": "abde408d6b31b38c9c2d5b4c43327801e5a106d1c57d5745f869ec1072fdafe6"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -12628,8 +14008,8 @@
   },
   {
    "p": "guides/anmacha-kart.json",
-   "s": 49730,
-   "h": "ad25edb7140e4c14eab5fa29ee6adaf212e7d45c9fd82e4a524dafb16374b679"
+   "s": 52895,
+   "h": "1b4606bd72f36e784b154049ddded8fb3b96a7ea271e6bebb42d8090aa550214"
   },
   {
    "p": "guides/anmacha-klotzfunk.json",
@@ -22867,6 +24247,16 @@
    "h": "c49780c630b5d0f17c7d1cd81f6e982ad63deb8f4e60a427428a95fca416e1a6"
   },
   {
+   "p": "shots/tiktok/kart-rush-hoch.webp",
+   "s": 66082,
+   "h": "45ecef9429d8dc5e36a9f02699bc9d2823cfc14ce5eb0515f523974ce9153fe5"
+  },
+  {
+   "p": "shots/tiktok/kart-rush-quer.webp",
+   "s": 68860,
+   "h": "25b31245782c8af14f906145e9722a6ce8bd5955926cfb99899a2bba60daea79"
+  },
+  {
    "p": "shots/tiktok/marktrausch-hoch.webp",
    "s": 53926,
    "h": "cc2efc630f9eb0224ff7f48639ecbd54a6c1eb84e0497d74c17b0841c2d6ccee"
@@ -24473,8 +25863,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 246197,
-   "h": "afff4e64316e8c1c15363e954c73bf73641dc065eb2387e0f17913168bcc07ec"
+   "s": 246337,
+   "h": "2f716b62da483b8060ac5da2c88b691607ecec3c1b175ad163b38e1d20d8d90c"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -26003,8 +27393,8 @@
   },
   {
    "p": "thumbs/anmacha-kart.webp",
-   "s": 29546,
-   "h": "4a94af0588e7014761e3c089be700ef1ec7766abd9e6323c1131fdb85be6ce7f"
+   "s": 35104,
+   "h": "746af7bc1d1a58e1fc2764e7de7f122d5c770471f5c8fbbb47c66d9601f13d2f"
   },
   {
    "p": "thumbs/anmacha-klotzfunk.webp",
@@ -26259,7 +27649,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 1995,
-   "h": "1eb5b039ff28284f7f11bccf8680c6378f6faa4a5e10e5efbc0895bb6471e807"
+   "h": "2226e1e360f6552f55eabfac3232782d5dd88f515eb9f4c9524dcc2a4bd87d31"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -26298,8 +27688,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 15658,
-   "h": "657b0380c99cbb0f26cd77f4c96b472156379afd2512b280e09a68232cacd39f"
+   "s": 16504,
+   "h": "425c15265630d1aead455a4727e5fdcfb93f342cb24a23c3dd8311a621e92968"
   },
   {
    "p": "tortenschlacht/card.jpg",

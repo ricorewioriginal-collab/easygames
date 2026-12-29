@@ -1220,7 +1220,7 @@
   {
    "id": "anmacha-kart",
    "title": "Kart Rush: Weltentour",
-   "desc": "Arcade-Kartrennen in 3D wie auf der Konsole: 33 Strecken mit eigener Form und Welt, 14 Cups, 50/100/150 cc und Spiegel, Tandem mit zwei Fahrern pro Kart, Spezialitems, Geister-Zeitfahren, Battle in 3 Arenen (Ballonjagd, Funkpokal, Bomben-Duell) und Koop-Kart zu zweit, dazu der Modus Winzflitzer (Micro-Rennen auf Küchentisch, Badewanne und Sandkasten). 36 Fahrer inkl. Zotik und der Oma-Bande, 11 Karts, 13 Radiosender. Volle Controller-Steuerung (PlayStation, Nintendo, Xbox), Touch, Kippen zum Lenken – solo, im Splitscreen oder mit bis zu 4 Handys.",
+   "desc": "Arcade-Kartrennen wie auf der Konsole, komplett neu gebaut: 36 Strecken von Sunset Drive bis Future City, 5 Battle-Arenen, 15 Cups, 34 Fahrer (RicoReWi, Marco, Andrew, Zotik alt und neu, Fantasiefiguren) und 11 Karts. Drift-Turbos, Tricks, Items, Tandem, Koop-Kart, Geister-Zeitfahren und der Modus Winzflitzer, dazu eigene Rennmusik. Bis zu 4 Controller an einem Bildschirm, 🌐 online mit Handys und ein TikTok-LIVE-Modus, in dem dein Chat mitfährt.",
    "icon": "🏎️",
    "img": "anmacha-kart/card.jpg",
    "bg": "linear-gradient(145deg,#2a78e8,#00e5ff 50%,#ff2d95)",
@@ -1242,11 +1242,13 @@
     ],
     "tipps": [
      "Mit der Lenkhilfe (Aus, Leicht, Stark) wird das Fahren am Handy einfacher.",
-     "Die Oma-Bande aus dem früheren Oma-Rennen fährt jetzt hier mit: sieben Omas und Opa Kalle, der Raketen-Rollator und sechs Stadt-Strecken im Kaffee-Cup, Kuchen-Cup und Großen Rentenpokal."
+     "Oma Erna und Opa Kalle aus dem früheren Oma-Rennen fahren hier mit, samt Raketen-Rollator und sechs Stadt-Strecken im Kaffee-Cup, Kuchen-Cup und Großen Rentenpokal.",
+     "Mehrere Controller: In der Startaufstellung drückt jeder an seinem Controller eine Taste und wählt Fahrer und Kart (bis zu 4 Spieler).",
+     "TikTok LIVE: Mit der Kachel „🎵 TikTok LIVE“ fährt dein Chat mit, lenkt dich oder wählt die Strecken."
     ]
    },
-   "size": 4640645,
-   "files": 52,
+   "size": 43013652,
+   "files": 328,
    "offline": true,
    "cloud": {
     "game": "kart",
