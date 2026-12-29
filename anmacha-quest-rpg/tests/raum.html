@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script><script type=module>
+import * as T from 'three'; import {loadNature,texReady,uTime} from '../js/kit.js'; import {Level,C} from '../js/level.js'; import {RAUM,DUNG,karte,strahl} from '../js/raeume.js';
+import {ORT,ortKarte,ortBau,INNEN,innenKarte} from '../js/orte.js'; import * as bau from '../js/bau.js';
+const q=new URLSearchParams(location.search),id=q.get('id'),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.shadowMap.enabled=true;document.body.append(r.domElement);
+await loadNature();const s=new T.Scene(),QQ={shadow:2048,motes:200,grass:1,trees:1,lights:5};let K,L;
+if(q.get('ort')){const o=q.get('ort');K=ortKarte(o);L=new Level(K,ORT[o].th,QQ,r,{seed:3,bau:ortBau(o,bau,C),sea:ORT[o].see==='N'?(x,y)=>y<4:null})}
+else if(q.get('innen')){const D=INNEN[q.get('innen')];K=innenKarte(q.get('innen'));L=new Level(K,D.th,QQ,r,{seed:3,bau:(l,A)=>{for(const [k,x,y,...a] of K.v.bau)(bau.M[k]||bau.P[k])(A,x*C,y*C,...a);for(const [x,y] of K.v.feuer||[])l.lights.push([x*C,1.2,y*C+1,'#ff9a4a',10,1])}})}
+else{K=karte(id);L=new Level(K,DUNG[RAUM[id].d].th,QQ,r,{seed:id.charCodeAt(1)});const D=RAUM[id];for(const k in D.zu||{})L.setDoor(k,D.zu[k][0]);L.setSwitch(0);if(K.em.length){const b=strahl(K.em,K.w,K.h,(x,y)=>'mn'.includes(K.c[y][x])?K.c[y][x]:null,(x,y)=>'#pcvSe'.includes(K.c[y][x]),(x,y)=>K.c[y][x]=='k');L.beam(b.seg)}}L.attach(s);
+await texReady();const c=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,300),cx=+(q.get('cx')??(K.w-1)*C/2),cz=+(q.get('cz')??(K.h-1)*C/2);uTime.value=3;for(let i=0;i<30;i++)L.update(.05,3,cx,cz);const z=+(q.get('z')||27);c.position.set(cx,z*.8,cz+z*.66);c.lookAt(cx,0,cz+.6);r.render(s,c);r.render(s,c);console.log('calls',r.info.render.calls,'tris',r.info.render.triangles);window.READY=1;
+</script>
