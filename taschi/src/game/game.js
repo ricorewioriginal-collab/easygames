@@ -5,6 +5,7 @@ import { THREE } from '../engine/three.js';
 import { Renderer, PROFILES } from '../engine/renderer.js';
 import { Sky } from '../engine/sky.js';
 import { lookOf } from '../engine/look.js';
+import * as Vista from '../logic/vista.js';
 import { globalUniforms } from '../engine/materials.js';
 import { Preview } from '../engine/preview.js';
 import { Settings } from '../core/settings.js';
@@ -397,13 +398,16 @@ export class Game {
     const c = this.world.current; if (!c) return;
     let track, amb;
     if (c.type === 'interior') { track = c.interior.music; amb = c.interior.ambience; }
-    else if (c.region === 16) { track = this.save.flags.summitDone ? 'league' : 'guild'; amb = 'wind'; }
+    else if (c.region === 16) { track = this.save.flags.summitDone ? 'league' : 'guild'; amb = 'sky'; }
     else {
       const g = REGIONS[c.region];
       const nearGuild = c.layout.guild && this.save.guild[g.guild] !== 'done' && this.world.player.root.position.distanceTo(new THREE.Vector3(c.layout.guild.x, this.world.player.root.position.y, c.layout.guild.z)) < 28;
-      track = nearGuild ? 'guild' : this.inTown() ? g.music : 'route';
-      amb = this.isNight() ? (['sea', 'lava', 'swamp', 'wind'].includes(g.ambience) ? g.ambience : 'night') : g.ambience;
+      // unterwegs: schwungvolle Reisefassung des Gebietsthemas (songs.js)
+      const own = lookOf(c.region).ambience || g.ambience;
+      track = nearGuild ? 'guild' : this.inTown() ? g.music : g.music + ':route';
+      amb = this.isNight() && ['birds', 'forest', 'jungle', 'plains', 'savanna', 'sky'].includes(own) ? 'night' : own;
     }
+    this.audio.setNight(this.isNight());
     if (force || track !== this.audio.track?.id) this.audio.play(track);
     this.audio.setAmbience(amb);
   }
@@ -569,6 +573,7 @@ export class Game {
       case 'pzhint': return this.puzzleHint(r);
       case 'wardrobe': return this.openWardrobe();
       case 'landmark': return this.ui.say([{ text: e.label + '. ' + landmarkText(r, this.world.current.layout.landmark.kind) }]);
+      case 'vista': return this.vistaView(r);
       case 'gate': return this.useGate(e);
       case 'chest': return this.openChest(e);
       case 'item': return this.pickItem(e);
@@ -1162,6 +1167,29 @@ export class Game {
     this.audio.sfx('item');
     await this.ui.say([{ text: sp.name + ' wurde gefangen! ' + (s.team.includes(caught) ? 'Es ist jetzt in deinem Team.' : 'Es wurde ins Lager geschickt.') }]);
     this.saveNow(true);
+  }
+  // 🔭 Aussichtspunkt: Kamerafahrt durchs Gebiet, beim ersten Mal Stempel und Belohnung (logic/vista.js)
+  async vistaView(r) {
+    const s = this.save, w = this.world, L = w.current.layout, lm = L.landmark, V = L.vista, big = ['volcano', 'bigtree', 'lighthouse'].includes(lm.kind);
+    this.audio.sfx('puzzle');
+    const cut = (at, o) => { const stop = this.cutscene(at, o), k = w.cine, d = k.dist, c = Math.cos(k.pitch) * d; w.camera.position.set(k.target.x + Math.sin(k.yaw) * c, Math.max(k.target.y + Math.sin(k.pitch) * d, w.current.height(k.target.x + Math.sin(k.yaw) * c, k.target.z + Math.cos(k.yaw) * c) + 1.5), k.target.z + Math.cos(k.yaw) * c); w.cam.target.copy(k.target); return stop; };
+    const skip = { el: h('div'), quit: false, onInput: (i) => { if (i.pressed('confirm') || i.pressed('back')) skip.quit = true; i.nav(); return true; } };
+    const hold = async (ms) => { for (let t = 0; t < ms && !skip.quit; t += 60) await new Promise(k => setTimeout(k, 60)); };
+    const scope = h('div.scope'); let stop = () => {};
+    this.ui.push(skip);
+    try {
+      this.ui.root.append(scope);
+      stop = cut({ x: V.x + (lm.x - V.x) * 0.4, z: V.z + (lm.z - V.z) * 0.4 }, { dist: 13, pitch: 0.2, yaw: V.ry + Math.PI, spin: 0.05 }); await hold(2200);
+      scope.remove();
+      stop(); stop = cut({ x: lm.x, y: w.current.height(lm.x, lm.z) + (big ? 12 : 4.5), z: lm.z }, { dist: big ? 40 : 21, pitch: 0.28, yaw: V.ry + 2.4, spin: 0.2 }); await hold(3600);
+      stop(); stop = cut({ x: L.plaza.x, y: w.current.height(L.plaza.x, L.plaza.z) + 2, z: L.plaza.z }, { dist: 36, pitch: 0.42, yaw: 0.5, spin: 0.13 }); await hold(3000);
+    } finally { scope.remove(); stop(); this.ui.pop(skip); }
+    const res = Vista.stamp(s, r), lines = [{ who: '🔭 ' + REGIONS[r].name, text: Vista.VISTA_TEXT[r] }];
+    if (res.first) { this.audio.sfx('levelup'); lines.push({ text: 'Neuer Stempel im Gebietspass: ' + REGIONS[r].name + ' (' + res.count + ' von 16)! Dazu ★' + res.coins + ' Sternmünzen.' }); }
+    for (const x of res.rewards) lines.push({ text: x.at + ' Stempel gesammelt! Du erhältst ' + x.count + '× ' + x.name + '.' });
+    if (res.count === 16 && res.first) lines.push({ text: 'Du hast alle 16 Aussichtspunkte gefunden. Von nun an trägst du den Titel „Weltenwanderer“!' });
+    await this.ui.say(lines);
+    if (res.first) this.saveNow(true);
   }
   // 🎬 Zwischensequenz: Kinobalken, HUD aus, Kamera kreist um die Szene.
   // at: Mittelpunkt {x, y?, z}, dist/pitch/spin optional. Liefert eine Stopp-Funktion.

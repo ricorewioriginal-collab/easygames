@@ -327,6 +327,18 @@ export class World {
     }
   }
 
+  // Untergrund für Schritte: Pflaster, Weg, Holzsteg, Schnee, Sand oder Gras
+  surfaceAt(x, z) {
+    const c = this.current; if (c.type !== 'region') return c.kind === 'cave' ? 'stone' : 'wood';
+    const L = c.layout, m = c.map.root.getObjectByName('terrain')?.userData.mask?.image; if (!m) return 'grass';
+    if (L.bridges.some(b => Math.hypot(b.x - x, b.z - z) < b.len / 2) || L.roads.some(r => r.kind === 'boardwalk' && r.pts.some(([a, b]) => Math.hypot(a - x, b - z) < r.width / 2 + 0.6))) return 'wood';
+    const k = (Math.min(m.height - 1, Math.max(0, Math.floor((z + HALF) / (HALF * 2) * m.height))) * m.width + Math.min(m.width - 1, Math.max(0, Math.floor((x + HALF) / (HALF * 2) * m.width)))) * 4;
+    if (m.data[k + 2] > 120) return 'stone';
+    if (L.cfg.ground === 'snow') return 'snow';
+    if (m.data[k + 1] > 120) return ['coast', 'bay-night', 'mesa'].includes(L.biome) ? 'sand' : 'dirt';
+    return ['ash', 'rocky', 'dry'].includes(L.cfg.ground) ? 'dirt' : 'grass';
+  }
+
   // ------------------------------------------------------------------ movement & collision
   blocked(x, z, ignore = null) {
     const c = this.current;
@@ -386,6 +398,11 @@ export class World {
       else if (ok(nx, p.position.z)) p.position.x = nx;
       else if (ok(p.position.x, nz)) p.position.z = nz;
       else speed = 0;
+      if (speed > 0 && !this.lift) {
+        // Schrittgeräusch passend zum Untergrund, im hohen Gras raschelt es
+        this.stride = (this.stride || 0) + step;
+        if (this.stride > (speed > 6 ? 1.9 : 1.35)) { this.stride = 0; const px = p.position.x, pz = p.position.z; if (this.mount?.mode === 'surf') { if (Math.random() < 0.5) this.game.audio.sfx('splash'); } else this.game.audio.sfx('step', { surface: this.surfaceAt(px, pz), run: speed > 6 }); if (this.current.type === 'region' && grassAt(this.current.layout, px, pz)) this.game.audio.sfx('rustle', { v: 1.6 }); }
+      }
       if (speed > 0) { this.stepAcc += step; this.game.onSteps?.(step); if (this.game.settings.get('camAuto') && Math.abs(m.y) > 0.3 && m.y < 0) this.cam.yaw += angDiff(p.rotation.y + Math.PI, this.cam.yaw) * dt * 0.8; }
     }
     // im Sattel sitzen die Hüften auf dem Rücken des Reit-Taschis
@@ -467,7 +484,9 @@ export class World {
     }
     this.camera.position.set(px, cy, pz);
     if (c.shake > 0) { c.shake -= dt; this.camera.position.x += (Math.random() - 0.5) * c.shake; this.camera.position.y += (Math.random() - 0.5) * c.shake; }
-    this.camera.lookAt(c.target);
+    // Hochformat: etwas höher zielen, damit statt Boden mehr Landschaft und Himmel im Bild ist
+    const lift = this.camera.aspect < 1 && this.current?.type === 'region' ? Math.min(2.6, d * 0.24) * Math.max(0, 1 - c.pitch * 0.7) : 0;
+    this.camera.lookAt(c.target.x, c.target.y + lift, c.target.z);
     // drinnen: Begleiter ausblenden, wenn er direkt vor der Kamera steht
     if (this.follower && !this.mount && this.current?.type === 'interior') { const f = this.follower.c.root, close = TMP.copy(f.position).setY(f.position.y + 0.8).distanceTo(this.camera.position) < 3.4; if (close && f.visible) { f.visible = false; f.userData.tooClose = true; } else if (!close && f.userData.tooClose) { f.visible = true; f.userData.tooClose = false; } }
     else if (this.follower?.c.root.userData.tooClose) { this.follower.c.root.visible = true; this.follower.c.root.userData.tooClose = false; }

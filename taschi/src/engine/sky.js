@@ -143,9 +143,9 @@ export class Sky {
     // warme Sonne, kühles Himmelslicht: Formen bekommen Tiefe, Schatten bleiben farbig
     const K = this.look, dim = this.weather?.dim ?? 1;
     this.sun.color.set(night > 0.7 ? 0xa6bcff : K?.sun ?? 0xfff0d0).lerp(DUSK, Math.min(0.6, dusk * 0.5));
-    this.sun.intensity = (night > 0.7 ? 0.42 : 0.24 + day * 0.68) * dim;
+    this.sun.intensity = (night > 0.7 ? 0.42 : 0.26 + day * 0.78) * dim;
     G.uSunCol.value.copy(this.sun.color).multiplyScalar(Math.min(1, this.sun.intensity * 1.1));
-    this.hemi.intensity = (0.44 + day * 0.14) * (0.4 + dim * 0.6);
+    this.hemi.intensity = (0.46 + day * 0.2) * (0.4 + dim * 0.6);
     this.hemi.color.set(K?.amb ?? 0xe9f6ff).lerp(C_HEMI_NIGHT, night * 0.75);
     this.hemi.groundColor.set(pal.grass).multiplyScalar(0.5 + day * 0.22).lerp(C_HEMI_NIGHT, night * 0.25);
     if (this.lightning > 0) { this.lightning -= dt; this.hemi.intensity += 1.5 * Math.max(0, this.lightning); }

@@ -520,3 +520,11 @@ body.cheat-disco canvas#game { animation: cheatDisco 6s linear infinite; }
 /* am Handy: Meldungen unter Zielkasten und Begleiter, nicht darüber */
 body:has(#touch:not(.hidden)):has(#hud:not(.hidden)) .toasts { top: var(--toast-top, 190px); left: max(12px, var(--safe-l)); right: 84px; transform: none; align-items: flex-start; }
 body:has(#touch:not(.hidden)):has(#hud:not(.hidden)) .toast { border-radius: 16px; text-align: left; }
+
+/* Aussichtspunkt: Blick durchs Fernrohr, Stempel im Gebietspass */
+.scope { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 0, transparent min(39vw, 39vh), rgba(0, 0, 0, .55) min(41vw, 41vh), #000 min(44vw, 44vh)); animation: fadeIn .4s; }
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 9px; }
+.stamp { aspect-ratio: 5/6; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-radius: 5px; background: #e3e8ec; color: #8a96a3; border: 3px dotted #fff; outline: 1px solid rgba(40, 60, 90, .14); text-align: center; }
+.stamp i { flex: 1; width: 100%; display: grid; place-items: center; font-style: normal; font-size: 1.7em; }
+.stamp small { font-size: .62em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.stamp.on { color: #fff; background: radial-gradient(circle at 70% 24%, var(--c) 0 13%, transparent 14%), linear-gradient(180deg, var(--a) 0 52%, var(--b) 53%); box-shadow: 0 3px 9px rgba(20, 40, 70, .25); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }

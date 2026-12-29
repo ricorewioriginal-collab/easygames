@@ -64,6 +64,7 @@ export function buildInterior(kind, regionId, save) {
   const out = { kind, region: regionId, npcs: [], interact: [], spawn: null, exit: null, light: 0xfff2dc, ambience: 'indoor', music: 'lab', animators: [], dynamic: [] };
   let group;
   const grid = (W, D) => (out.grid = new RectGrid(W, D));
+  if (kind === 'heal' || kind === 'shop') out.music = kind;
   switch (kind) {
     case 'heal': {
       w = 18; d = 13; grid(w, d);

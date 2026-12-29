@@ -71,18 +71,18 @@ const GLOW = { volcanoes: 0xff6a22, crystals: 0xb8a8ff, moonbay: 0xffe2a0, night
 
 // Höhe des Bildes als Winkel: 512 px ≈ 33° über dem Horizont
 const RAD = 100, HEIGHT = 66, DROP = HEIGHT * (H - BASE) / H;
-const MAT = (tex, tint, haze, glow) => new THREE.ShaderMaterial({
+const MAT = (tex, tint, haze, glow, foot) => new THREE.ShaderMaterial({
   // wird vor dem Gelände gezeichnet (deckende Liste, feste Reihenfolge), deshalb eigenes Mischen statt transparent
   transparent: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation,
   depthWrite: false, depthTest: false, fog: false, side: THREE.BackSide,
-  uniforms: { tex: { value: tex }, tint: { value: new THREE.Color(tint) }, glowC: { value: new THREE.Color(glow) }, haze: { value: haze }, sky: globalUniforms.uSkyBottom, night: globalUniforms.uNight, sunC: globalUniforms.uSunCol, sunD: globalUniforms.uSunDir, time: globalUniforms.uTime },
+  uniforms: { tex: { value: tex }, tint: { value: new THREE.Color(tint) }, glowC: { value: new THREE.Color(glow) }, haze: { value: haze }, foot: { value: foot }, sky: globalUniforms.uSkyBottom, night: globalUniforms.uNight, sunC: globalUniforms.uSunCol, sunD: globalUniforms.uSunDir, time: globalUniforms.uTime },
   vertexShader: 'varying vec2 vUv; varying vec3 vD; void main() { vUv = uv; vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `uniform sampler2D tex; uniform vec3 tint; uniform vec3 glowC; uniform float haze; uniform vec3 sky; uniform float night; uniform vec3 sunC; uniform vec3 sunD; uniform float time; varying vec2 vUv; varying vec3 vD;
+  fragmentShader: `uniform sampler2D tex; uniform vec3 tint; uniform vec3 glowC; uniform float haze; uniform float foot; uniform vec3 sky; uniform float night; uniform vec3 sunC; uniform vec3 sunD; uniform float time; varying vec2 vUv; varying vec3 vD;
     void main() { vec4 t = texture2D(tex, vec2(vUv.x * 2.0, vUv.y)); if (t.g < 0.01) discard;
       vec3 c = tint * (0.25 + t.r * 0.95) * mix(vec3(1.0), vec3(0.26, 0.3, 0.5), night);
       c += sunC * tint * pow(max(dot(vD, normalize(sunD)), 0.0), 6.0) * 0.25;
       float low = 1.0 - smoothstep(0.06, 0.26, vUv.y);
-      c = mix(c, sky, clamp(haze + low * 0.3, 0.0, 0.94));
+      c = mix(c, sky, clamp(haze + low * foot, 0.0, 0.94));
       c += glowC * t.b * (0.35 + night * 1.7) * (0.9 + 0.1 * sin(time * 1.3 + vUv.x * 60.0));
       gl_FragColor = vec4(c, t.g); }`
 });
@@ -108,7 +108,7 @@ export class Backdrop {
     const kind = HORIZONS[look.horizon] ? look.horizon : 'hills', [, tints] = HORIZONS[kind], tex = textures(kind);
     this.root = new THREE.Group(); this.root.name = 'backdrop';
     this.geo = new THREE.CylinderGeometry(RAD, RAD, HEIGHT, 48, 1, true); this.geo.translate(0, HEIGHT / 2 - DROP, 0);
-    this.rings = tex.map((t, i) => { const m = new THREE.Mesh(this.geo, MAT(t, tints[i], i ? 0.08 : 0.26, GLOW[kind] || 0xffffff)); m.renderOrder = -8 + i; m.frustumCulled = false; m.rotation.y = i * 1.3; this.root.add(m); return m; });
+    this.rings = tex.map((t, i) => { const m = new THREE.Mesh(this.geo, MAT(t, tints[i], i ? 0.08 : 0.26, GLOW[kind] || 0xffffff, i ? 0.1 : 0.34)); m.renderOrder = -8 + i; m.frustumCulled = false; m.rotation.y = i * 1.3; this.root.add(m); return m; });
     if (look.birds) { this.birds = birds(); this.root.add(this.birds); }
   }
   // k: Maßstab (Horizont bleibt innerhalb der Sichtweite)

@@ -206,6 +206,22 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
     place(ch, L.chest.x, L.chest.z, Math.atan2(-L.chest.x, 10 - L.chest.z));
     interact.push({ id: 'chest', kind: 'chest', x: L.chest.x, z: L.chest.z, r: 1.8, label: 'Truhe', prompt: 'Öffnen', mesh: ch });
   }
+  // Aussichtspunkt: Holzplattform mit Fernrohr und Wimpel in der Gebietsfarbe
+  if (L.vista) {
+    const v = new Builder(), brass = 0xd8a84a;
+    v.cyl(1.5, 1.6, 0.16, 0x9a744c, 0, 0.06, 0, 16); for (let i = -4; i <= 4; i++) v.box(0.03, 0.02, 2.9 * Math.sqrt(1 - (i / 5) ** 2), 0x7a5a3a, i * 0.3, 0.15, 0);
+    for (let k = 0; k < 3; k++) { const a = k * 2.094; v.add(new THREE.CylinderGeometry(0.035, 0.045, 1.25, 6), 0x5a4030, matrix(Math.cos(a) * 0.24, 0.72, Math.sin(a) * 0.24, -Math.sin(a) * 0.38, 0, Math.cos(a) * 0.38)); }
+    v.sphere(0.1, brass, 0, 1.3, 0, 1, 1, 1, 10);
+    for (const [r0, r1, l, z, c] of [[0.13, 0.15, 0.5, 0.36, 0x3a5a7a], [0.1, 0.12, 0.42, -0.04, brass], [0.07, 0.09, 0.34, -0.38, 0x3a5a7a], [0.165, 0.165, 0.06, 0.62, brass], [0.1, 0.075, 0.07, -0.57, brass]]) v.add(new THREE.CylinderGeometry(r1, r0, l, 14), c, matrix(0, 1.42 + z * 0.12, z, Math.PI / 2 - 0.12, 0, 0));
+    v.cyl(0.04, 0.05, 3, 0x7a5a3a, -1.25, 1.5, -0.5, 7); v.sphere(0.08, brass, -1.25, 3.04, -0.5, 1, 1, 1, 8);
+    const vm = new THREE.Mesh(v.build(), envMaterial()); vm.castShadow = true; vm.receiveShadow = true;
+    const G = new THREE.Group(); G.add(vm);
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.5, 8, 1).translate(0.48, 0, 0), new THREE.MeshLambertMaterial({ color: typeColor, side: THREE.DoubleSide })); flag.position.set(-1.22, 2.7, -0.5); flag.castShadow = true; G.add(flag);
+    const fp = flag.geometry.attributes.position, fx = Array.from({ length: fp.count }, (_, i) => fp.getX(i));
+    animators.push((t) => { for (let i = 0; i < fp.count; i++) fp.setZ(i, Math.sin(t * 5 - fx[i] * 5) * 0.11 * fx[i]); fp.needsUpdate = true; });
+    place(G, L.vista.x, L.vista.z, L.vista.ry);
+    interact.push({ id: 'vista', kind: 'vista', x: L.vista.x, z: L.vista.z, r: 2.3, label: 'Fernrohr', prompt: 'Aussicht' });
+  }
   // Sternennest: Kristallkranz mit Lichtsäule (Raid)
   if (L.nest) {
     const nb = new Builder();

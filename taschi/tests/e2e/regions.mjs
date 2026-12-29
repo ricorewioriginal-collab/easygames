@@ -19,9 +19,10 @@ try {
         let p, tgt;
         if (v === 'sky') { p = free(L.plaza.x + 26, L.plaza.z + 30); tgt = [p[0] * 1.2, p[1] - 90]; }
         else if (v === 'town') { p = free(L.plaza.x, L.plaza.z + L.plaza.r + 5); tgt = [L.plaza.x, L.plaza.z]; }
+        else if (v === 'vista') { p = free(L.vista.x - Math.sin(L.vista.ry) * 3, L.vista.z - Math.cos(L.vista.ry) * 3); tgt = [L.landmark.x, L.landmark.z]; }
         else if (v === 'mark') { if (!L.landmark) return false; const m = L.landmark, k = Math.hypot(m.x, m.z) || 1; p = free(m.x - m.x / k * 24, m.z - m.z / k * 24); tgt = [m.x, m.z]; }
         else { const m = L.grass[Math.min(2, L.grass.length - 1)]; p = free(m.x + m.rx + 2, m.z + 2); tgt = [m.x, m.z]; }
-        W.placePlayer(p[0], p[1], Math.atan2(tgt[0] - p[0], tgt[1] - p[1])); W.cam.pitch = v === 'sky' ? 0.12 : v === 'mark' ? 0.2 : 0.36; return true;
+        W.placePlayer(p[0], p[1], Math.atan2(tgt[0] - p[0], tgt[1] - p[1])); W.cam.pitch = matchMedia('(pointer:coarse)').matches ? 0.48 : v === 'sky' ? 0.12 : v === 'vista' ? 0.24 : v === 'mark' ? 0.2 : 0.36; return true;
       }, [v, hour]);
       if (!ok) continue;
       await frames(12);

@@ -161,7 +161,10 @@ const TAB_RENDER = {
         'Sternenliga', h('span'), h('b', {}, s.league + ' / 5'),
         'Siege', h('span'), h('b', {}, s.stats.wins || 0),
         'Sternmünzen', h('span'), h('b', {}, '★ ' + s.coins)),
-        h('h3', {}, 'Licht-Siegel'), h('div.badgecase', {}, badges)));
+        h('h3', {}, 'Licht-Siegel'), h('div.badgecase', {}, badges),
+        h('h3', {}, '🔭 Gebietspass – ' + vistaCount(s) + ' / 16 Aussichtspunkte' + (vistaCount(s) === 16 ? ' · Weltenwanderer' : '')),
+        h('div.stamps', {}, REGIONS.map((r, i) => { const on = seenVista(s, i), c = (v) => '#' + v.toString(16).padStart(6, '0'); return h('div.stamp' + (on ? '.on' : ''), { title: on ? r.name : 'Noch nicht entdeckt', style: on ? { '--a': c(r.palette.sky[0]), '--b': c(r.palette.grass), '--c': c(r.palette.accent) } : {} }, h('i', {}, on ? TYPES[r.types[0]].icon : '?'), h('small', {}, on ? r.name : '???')); })),
+        h('p.muted', {}, 'Fernrohre stehen an erhöhten Plätzen in jedem Gebiet und sind auf der Karte mit ◉ markiert. Alle vier Stempel gibt es eine Belohnung.')));
   },
   options(game, rerender) {
     const st = game.settings, ui = game.ui;
