@@ -12,6 +12,10 @@ export const HEROES = {
   fenn: { name: 'Fenn', role: 'Bogenschütze', cls: 'bow', arm: ['leicht', 'mittel'], hp: [46, 12.6], mp: [11, 2.8], str: [8, 2.0], vit: [5, 1.15], mag: [6, 1.45], agi: [12, 1.35], learn: ['wind1', 'wind2', 'blitz1', 'eile', 'heil1', 'blend', 'ruf', 'schatten1'] }
 };
 export const statAt = (h, k, lv) => { const a = HEROES[h][k]; return Math.round(a[0] + a[1] * (lv - 1)); };
+/* Talente: je Stufe ein Punkt zum freien Verteilen. Meisterstufen: alle zehn Stufen eine Entscheidung (Werte in Prozent, krit als Zahl). */
+export const TALENT = { str: ['Kraft', 1, 'Mehr Schaden mit Waffen'], mag: ['Geist', 1, 'Stärkere Zauber und Heilung'], vit: ['Ausdauer', 1, 'Mehr Abwehr'], agi: ['Tempo', 1, 'Öfter am Zug'], hp: ['Leben', 7, 'Mehr Lebenspunkte'], mp: ['Quelle', 3, 'Mehr Magiepunkte'] };
+export const MEISTER = [[10, ['Eisern', '+12 % Leben', { hp: 12 }], ['Flink', '+10 % Tempo', { agi: 10 }]], [20, ['Wucht', '+8 % Angriff', { atk: 8 }], ['Klarheit', '+10 % Geist', { mag: 10 }]], [30, ['Bollwerk', '+12 % Abwehr und Magieabwehr', { def: 12, mdef: 12 }], ['Scharfblick', '+10 kritische Treffer', { krit: 10 }]], [40, ['Vollendung', '+6 % auf Angriff, Geist und Abwehr', { atk: 6, mag: 6, def: 6 }], ['Zweites Herz', '+18 % Leben, +25 % Magiepunkte', { hp: 18, mp: 25 }]]];
+export const AUTOTAL = { sword: ['str', 'vit', 'str', 'hp', 'agi'], twin: ['str', 'agi', 'str', 'agi', 'hp'], hammer: ['str', 'vit', 'hp', 'str', 'vit'], spear: ['mag', 'hp', 'str', 'mag', 'mp'], staff: ['mag', 'mag', 'mp', 'hp', 'mag'], bow: ['str', 'agi', 'str', 'hp', 'str'] };
 export const needXp = lv => Math.round(18 + 11 * lv + 5.4 * Math.pow(lv, 1.92)); export const MAXLV = 99;
 
 /* ---------- IP-Künste (hängen an der Ausrüstung). kosten = Anteil der IP-Leiste (0–100)

@@ -12,6 +12,7 @@ Geschichte, Welt, Orte, Figuren, Kleidung, Rüstungen, Waffen, Monster, Kapselge
 | Schriften (`assets/fonts/`) | Cardo, Fira Sans | SIL OFL 1.1 (`OFL-Cardo.txt`, `OFL-FiraSans.txt`) |
 | three.js r160 (`vendor/`) | https://threejs.org | MIT |
 | Zauber-, Bogen- und Signalklänge, Klangsteine (`elem_*`, `bow`, `musou`, `slam`, `heavy`, `clash`, `cry`, `ton*`, `gut`, `perfekt`, `stufe` …) | Eigene Klänge aus `tools/tausend-banner/klang.py` und `tools/aetherion/` | – |
+| Kampf- und Zauberklänge (`k_*`) | Eigene Mischungen aus `tools/aetherion/klaenge.py`: Schlagwerkaufnahmen der „VSCO 2 Community Edition“ (Versilian Studios) und die hier genannten Geräuschaufnahmen (Explosion, Wind, Sturm, Stein, Wasser, Glas, Schwung) | Quellen CC0 1.0 |
 
 ## Geräusche mit Vorlage
 
