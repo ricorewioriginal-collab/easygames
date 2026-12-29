@@ -117,6 +117,20 @@
    ]
   },
   {
+   "t": "ZOTIK – Splitter der Welten (Retro-Fassung)",
+   "p": [
+    "Fuchs Zotik heilt elf Welten, von Lunaris bis zum Weltenriss. Gekämpft wird in Echtzeit von oben. Jede Welt läuft gleich ab: Auftrag im Dorf holen, im Umland das Rätsel lösen, den Wächter besiegen, im Tempel zwei Siegelsteine finden, den Boss schlagen und im Dorf berichten.",
+    "Das große ZOTIK in 3D öffnest du direkt aus dem Titelmenü dieses Spiels."
+   ],
+   "list": [
+    "A: Schlag, dreimal für die Kombo; sprechen und öffnen",
+    "B: Ausweichsprung, trägt dich auch über Lava, Dornen und Abgründe",
+    "X: Funkenwirbel · Y: Lichtstoß",
+    "L: Heiltrank · R: nächstes Ziel anzeigen",
+    "Brunnen: heilt und speichert · Weltenstein: Reise in geheilte Welten"
+   ]
+  },
+  {
    "t": "Brausebande",
    "p": [
     "In 40 Räumen und fünf Welten stellst du Brauseflaschen ab, die über Kreuz sprühen. Drei Kronkorken öffnen die Tür. Jeder achte Raum gehört dem Klebkönig. Dazu gibt es die Brauseschlacht mit vier Banden bis zu drei Siegen, auch zu zweit."
@@ -425,6 +439,18 @@
     "Sonnenhöhe: Sora vom Sonnenplateau, Stufe 42",
     "Himmelskrone: Großmeisterin Aurelia, Stufe 45",
     "Legenden: Sturmkron im Nebelmoor, Auraflamme in der Donnersteppe, Zotik in der Himmelskrone"
+   ]
+  },
+  {
+   "t": "ZOTIK Retro: Rätsel der Welten",
+   "list": [
+    "Lunaris, Elaris, Weltenriss: jeden Kristall mit der Klinge anschlagen.",
+    "Valdoria, Ignara: alle Ventile anschlagen, bevor das erste wieder ausgeht. Erst die Gegner am Weg besiegen, dann in einer Runde laufen.",
+    "Solmera, Aqualis, Astralis: mit dem Lichtstoß (Y) treffen, auch über den Graben.",
+    "Frosthain, Noctaris, Elyndra: die Punkte am Sockel zählen und der Reihe nach anschlagen.",
+    "Tempel: Siegelsteine erscheinen, wenn alle Gegner des Raums besiegt sind.",
+    "Bosse: Ausweichsprung durch Ringe und Schüsse, zuschlagen, wenn sie nach einem Angriff kurz stehen. Unter der Hälfte werden sie schneller.",
+    "Enden: Veyra lässt dich nach dem letzten Boss jederzeit neu wählen."
    ]
   },
   {

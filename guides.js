@@ -546,7 +546,7 @@ window.EASYGAMES_GUIDES = {
 
 
  "retro-suite": {
-  "anleitung": "Die Retro Gamesuite ist ein Regal mit zweiundzwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du ein Modul (oben kannst du nach Art filtern), danach öffnet sich das Titelmenü des Spiels. Zum Hüpfen: Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater. Tempo: Schuppenblitz, Sturmkiel und Krümelrennen. Abenteuer: Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof und TASCHI – Die 16 Lichter (Retro-Fassung). Action: Korallenstern, Blechsturm, Gassenhelden und Dachduell. Dazu Brausebande, Perlenfall und Kleckergolf. Fortschritt wird gespeichert. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
+  "anleitung": "Die Retro Gamesuite ist ein Regal mit dreiundzwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du ein Modul (oben kannst du nach Art filtern), danach öffnet sich das Titelmenü des Spiels. Zum Hüpfen: Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater. Tempo: Schuppenblitz, Sturmkiel und Krümelrennen. Abenteuer: Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof sowie TASCHI und ZOTIK als Retro-Fassungen. Action: Korallenstern, Blechsturm, Gassenhelden und Dachduell. Dazu Brausebande, Perlenfall und Kleckergolf. Fortschritt wird gespeichert. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
   "steuerung": [
    "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, I = Y, Q/E = L/R, Esc oder P = Pause.",
    "Touch: Steuerkreuz links, Knöpfe A, B, X und Y rechts, je nach Spiel L und R, Pause oben.",

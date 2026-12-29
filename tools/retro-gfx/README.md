@@ -15,3 +15,5 @@ Einzelne Figuren: Namen hinten anhängen (`… tapir-wesen.js boss0 pilz`), dana
 Der Motor `retro-suite/js/welt.js` liest `retro-suite/gfx/<ordner>/index.json`; Level stehen als Text in `js/games/tapir.js`.
 
 **TASCHI (Retro-Fassung):** `NODE_PATH=$(npm root -g) node tools/retro-gfx/taschi.cjs [kampf|welt|daten]` rendert Taschis, Häuser, Pflanzen und Wahrzeichen direkt aus `taschi/src` nach `retro-suite/gfx/taschi` und schreibt Werte, Attacken und Gebiete in `index.json`. Nach Änderungen am 3D-Spiel neu ausführen.
+
+**ZOTIK (Retro-Fassung):** `NODE_PATH=$(npm root -g) node tools/retro-gfx/zotik.cjs [held|monster|welt|daten]` rendert Zotik, Monster und Bauteile aus `zotik/models` nach `retro-suite/gfx/zotik` und übernimmt Kapiteltexte aus `zotik-src/src/main.js`.
