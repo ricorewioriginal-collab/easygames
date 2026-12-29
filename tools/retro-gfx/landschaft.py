@@ -3,7 +3,7 @@
 import json, os, random, sys
 import numpy as np
 from PIL import Image, ImageFilter, ImageDraw
-E = '/tmp/env/'; I = json.load(open(E + 'index.json')); OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../retro-suite/gfx/tapir/')
+E = '/tmp/env/'; I = json.load(open(E + 'index.json')); OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../retro-suite/gfx/', os.environ.get('SPIEL', 'tapir'), '')
 C = {}; H = 330
 def col(h): return np.array([int(h[i:i+2], 16) for i in (1, 3, 5)], float)
 def spr(n, f=0):
@@ -298,5 +298,26 @@ def boeden():
     ground('dschungel', 'erde', 3, k_gras('#2a6a1a', '#a0e048', lambda L: [L.put('bluete', L.r.uniform(0, 512), 24, L.r.uniform(.4, .6), i) for i in range(9)])); ground('wipfel', 'rinde', 5, k_moos); ground('tempel', 'quader', 7, k_stein); ground('grotte', 'hoehle', 9, k_fels('#2a5468', '#8ae0e0', g_grotte)); ground('wasser', 'sand', 11, k_sand); ground('vulkan', 'basalt', 13, k_fels('#4a2a30', '#c88a78', g_vulkan))
     for n in ('steg', 'dorn'): im = Image.open(E + n + '.png').convert('RGBA'); quant(im).save(OUT + n + '.webp', lossless=True, method=6)
     q = I['ranke']; spr('ranke').save(OUT + 'ranke.webp', lossless=True, method=6)
+def szene(name, himmel, dunst, ebenen, boden=None, sonne=None, wolken=None, ton='#ffffff'):   # Kurzform: ebenen = 3 Listen aus (Baustein, Anzahl, Fuß y, Größe, Tönung, Drehung)
+    sky(name, himmel, sonne, clouds=wolken, seed=len(name) * 7); s0 = sum(map(ord, name))
+    for k, (w, d) in enumerate(((720, .58), (960, .30), (1200, .10))):
+        L = Layer(w, s0 + k, dunst, d, ton)
+        for q in ebenen[k]:
+            n, z, y, sc, t, rot = (list(q) + [None, 0])[:6] if len(q) < 6 else q
+            if n == 'laub': L.leaves(0, w, y - 40, y, z, sc, tint=t); continue
+            if n == 'boden': L.fill(y, t); continue
+            for i in range(z): L.put(n, (i + .5) * w / z + L.r.uniform(-.25, .25) * w / z, y + L.r.uniform(-5, 5), sc * L.r.uniform(.85, 1.15), i, rot or 0, i % 2, tint=t)
+        L.shade(1.05, .78); L.save(name + str(k + 1))
+def faerben(neu, alt, c, k=None, st=1.0):   # vorhandene Bodentextur und Kante umfärben
+    T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../retro-suite/gfx/tapir/')
+    for art, f in (('boden_', c), ('kante_', k or c)):
+        a = np.asarray(Image.open(T + art + alt + '.webp').convert('RGBA')).astype(float); g = a[..., :3].mean(2, keepdims=True) / 118; a[..., :3] = np.clip((a[..., :3] * (1 - st) + g * col(f) * st), 0, 255); Image.fromarray(a.astype('uint8')).save(OUT + art + neu + '.webp', lossless=True, method=6)
+def schneider():
+    szene('knusper', ['#5a3a7a', '#c87a8a', '#ffd0a0'], '#d8a0a0', [[('tanne', 14, 290, .8), ('boden', 0, 280, 1, '#5a6a4a')], [('haus', 3, 296, .9), ('tanne', 6, 306, 1.2), ('zucker', 8, 300, .9), ('boden', 0, 296, 1, '#4a5a34')], [('tanne', 5, 336, 1.7), ('zucker', 6, 326, 1.4), ('busch', 9, 332, .8)]], sonne=(360, 120, 180, '#ffe8c0', 20), wolken=('#ffb0a0', 90, 70))
+    szene('raeuber', ['#0c1430', '#20385a', '#4a6a70'], '#30506a', [[('stamm', 14, 336, .6)], [('stamm', 6, 340, 1), ('tanne', 7, 316, 1.1), ('haus', 1, 304, .9), ('laub', 60, 330, .9)], [('stamm', 4, 350, 1.6), ('fels', 5, 332, .9), ('farn', 12, 330, 1.1)]], sonne=(110, 70, 150, '#e0e8ff', 18), ton='#c8d4ff')
+    szene('holle', ['#7ab0e0', '#c8e0f8', '#fff0f0'], '#d8e8f8', [[('fels', 9, 290, 2, '#a8c0e0'), ('tanne', 12, 290, .7, '#b8d0e0')], [('haus', 2, 300, .8, '#c0c8e0'), ('tanne', 9, 310, 1.2, '#c8dcf0'), ('boden', 0, 300, 1, '#d8e4f4')], [('tanne', 5, 336, 1.8, '#c0d8f0'), ('fels', 5, 334, .9, '#b8cce4')]], wolken=('#ffffff', 90, 110))
+    szene('dornen', ['#3a2a5a', '#a05a7a', '#f0a090'], '#a07090', [[('burg', 5, 300, .7), ('laub', 60, 290, .6, '#6a5a6a')], [('burg', 4, 330, 1), ('fels', 6, 312, 1), ('laub', 70, 320, .8, '#5a6a4a')], [('burg', 2, 350, 1.5), ('duenn', 9, 336, 1, '#5a4a3a', 0), ('ranke', 14, 200, 1), ('busch', 8, 334, .9), ('bluete', 22, 322, 1)]], sonne=(350, 150, 200, '#ffd0a0', 22))
+    szene('riesen', ['#2a6ab0', '#90c8f0', '#f0f4e8'], '#b8d0e4', [[('fels', 9, 270, 2.6, '#8a98a8'), ('burg', 1, 200, .5)], [('fels', 7, 310, 1.9, '#9a9080'), ('tanne', 6, 300, .8)], [('fels', 6, 336, 1.7, '#8a7a64'), ('busch', 6, 332, .8), ('tanne', 3, 336, 1.4)]], wolken=('#ffffff', 80, 90))
+    faerben('knusper', 'grotte', '#a8662e', '#f4e4e0'); faerben('raeuber', 'dschungel', '#7a6048', '#5a8a4a', .5); faerben('holle', 'vulkan', '#90b4dc', '#f4faff'); faerben('dornen', 'tempel', '#8a7a90', '#a898a8', .7); faerben('riesen', 'vulkan', '#9a8468', '#8ab05a')
 if __name__ == '__main__':
     for f in (sys.argv[1:] or ['dschungel', 'wipfel', 'tempel', 'halle', 'grotte', 'wasser', 'vulkan', 'fluss', 'urwald', 'krone', 'mine', 'schlund', 'vorn', 'boeden', 'packen']): globals()[f](); print(f)
