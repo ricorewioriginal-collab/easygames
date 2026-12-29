@@ -20,13 +20,13 @@
   {
    "t": "Kupferkalle",
    "p": [
-    "Der kleine Kessel-Roboter Kalle entzündet in 21 Gebieten Leuchtfeuer. Gebiet 7 und Gebiet 21 sind Endgegner. Er hat vier Druckpunkte (gegen Endgegner fünf). Kontrolllampen merken sich deinen Fortschritt im Gebiet."
+    "Der kleine Kessel-Roboter Kalle bringt die kalten Feuer der Dampfstadt zurück: fünf Welten mit je fünf Leveln, von den Kupferdächern bis zur Kesselkrone. Das fünfte Level jeder Welt ist ein Endgegner."
    ],
    "list": [
-    "A springt, ein zweites A in der Luft löst den Dampfstoß aus: höher springen und alles direkt darunter wegblasen.",
-    "A danach halten: langsam sinken, solange Restdampf da ist.",
-    "B macht einen Dampfspurt nach vorn, der Gegner wegschiebt. X in der Luft ist der Stampfer, Y halten lässt Kalle rennen.",
-    "40 Zahnräder geben einen Druckpunkt zurück. In jedem Gebiet mit Leuchtfeuer liegt ein blauer Bauplan."
+    "A springt, ein zweites A löst den Dampfstoß aus. Halten: kurz schweben.",
+    "B rollt als Dampfspurt durch Gegner, X in der Luft stampft auf den Boden.",
+    "Y halten lässt Kalle rennen.",
+    "50 Zahnräder geben ein Herz zurück. In jedem Level sind die Buchstaben D-A-M-P-F versteckt."
    ]
   },
   {
@@ -312,19 +312,19 @@
     "Verklemmte Steinblöcke in Moorlicht: Raum verlassen und wieder betreten.",
     "Tiefe Feger lassen sich im Stehen nicht blocken.",
     "In den Hüpfspielen auf Stachelwesen springen: Nimm dafür den B-Angriff.",
-    "Endgegner der Hüpfspiele angreifen, bevor Sterne um ihren Kopf kreisen."
+    "Endgegner der Hüpfspiele angreifen, bevor sie taumeln."
    ]
   }
  ],
  "loesung": [
   {
-   "t": "Kupferkalle: Gebiete und Endgegner",
+   "t": "Kupferkalle: Welten und Endgegner",
    "list": [
-    "Reihenfolge: Dachgassen, Uhrturm, Glasgarten, Moosmaschine, Frostwerk, Eisschlot, Der Große Rost, Hafenkräne, Nebelspeicher, Orchideenrohr, Pilzkessel, Rutschwerk, Polarturbine, Schlackenfeld, Gießerei, Mondbahnhof, Tropendampf, Gletscherlok, Hochofen Neun, Kesselkrone, Weißglut.",
-    "Baupläne liegen auf der oberen von zwei Bühnen. Spring auf die untere und von dort mit Dampfstoß weiter.",
-    "Hohe Stufen direkt nach einem Ventil schaffst du nur mit dessen Luftstrom.",
-    "Der Große Rost verträgt sechs Treffer. Spring über ihn und löse den Dampfstoß auf dem Deckel aus. Nach seinem Sprung laufen Wellen am Boden: hüpfen.",
-    "Weißglut verträgt zehn Treffer und ist schneller. Der Weg zum Sieg ist derselbe: über ihn springen, Dampfstoß auf den Deckel."
+    "Welten: Kupferdächer, Glasgarten, Frostwerk, Hochofen, Kesselkrone.",
+    "Endgegner: Der Große Rost, Die Moosmaschine, Frostlok Nordwind, Schlackenschlot, Weißglut.",
+    "Der Große Rost taumelt, wenn er gegen die Wand rennt. Dann auf den Deckel springen.",
+    "Frostlok Nordwind springt dreimal und taumelt danach. Über die Wellen am Boden hüpfen.",
+    "Weißglut stürzt von oben herab, läuft einmal quer durch den Raum und taumelt am Rand."
    ]
   },
   {
@@ -384,7 +384,7 @@
     "Tapir & Tukan: Kaiman Knirsch, Orchidea Schnapp, Der Steinwächter, Laternenspinne, Glutkrabbe Magmar.",
     "Flocke: Brummbär Bauz, Gräfin Gugelhupf, Kraken Kunterbunt, Die Schlafmütze, Mondfürst Gähn.",
     "Knopftheater: Der Pappdrache, Mottenkönig, Kapitän Kulisse, Das Phantom, Impresario Knopf.",
-    "Bei allen gilt: ausweichen, warten bis Sterne um den Kopf kreisen, dann treffen."
+    "Bei allen gilt: ausweichen, warten bis sie taumeln, dann treffen."
    ]
   },
   {
