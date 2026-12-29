@@ -1,6 +1,7 @@
 // Echte Bäume, Büsche, Felsen und Kakteen (assets/nature.glb, aus Poly-Haven-Scans aufbereitet, siehe THIRD_PARTY.md).
 // Je Art ein Netz mit Materialgruppen (Stamm/Rinde + Astkarten), passend zu den Maßen der bisherigen Modelle.
 import * as THREE from 'three';
+import { shrinkTextures } from './texbudget';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { leafMaterial } from './surfaces';
@@ -45,7 +46,7 @@ let pack: Promise<Record<string, NatureModel>> | null = null;
 /** Lädt und bereitet alle Arten auf; oldGeos = bisherige Netze (für die Einpassung). */
 export function loadNature(oldGeos: Record<string, THREE.BufferGeometry>): Promise<Record<string, NatureModel>> {
   if (pack) return pack;
-  pack = new Promise<THREE.Group>((res, rej) => new GLTFLoader().load('assets/nature.glb', (g) => res(g.scene), undefined, rej)).then((scene) => {
+  pack = new Promise<THREE.Group>((res, rej) => new GLTFLoader().load('assets/nature.glb', (g) => res(shrinkTextures(g.scene)), undefined, rej)).then((scene) => {
     scene.updateMatrixWorld(true);
     const byName = new Map<string, THREE.Object3D>();
     for (const c of scene.children) byName.set(c.name.replace(/^p_/, ''), c);

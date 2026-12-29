@@ -253,9 +253,16 @@ export class CharacterRig {
     }
   }
 
-  private attachHuman(f: Fig): void {
+  /** übersetzt Shader einer neuen Figur im Hintergrund (setzt das Spiel) */
+  static warm: ((o: THREE.Object3D) => Promise<unknown>) | null = null;
+
+  private attachHuman(f: Fig, ready = false): void {
     if (this.disposed) {
       f.dispose();
+      return;
+    }
+    if (!ready && CharacterRig.warm) {
+      void CharacterRig.warm(f.root).then(() => this.attachHuman(f, true));
       return;
     }
     this.human = f;

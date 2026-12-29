@@ -1,7 +1,8 @@
 // Gemeinsamer WebGL-Renderer (eine Instanz für Lobby-Vorschau und Spiel).
 import * as THREE from 'three';
 import { settings } from '../core/settings';
-import { AutoQuality, PROFILES, guessProfile, type QualityProfile } from './quality';
+import { AutoQuality, PROFILES, RELIEF, guessProfile, savedProfile, type QualityProfile } from './quality';
+import { setTextureBudget } from './texbudget';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -47,8 +48,9 @@ export class Renderer3D {
     const guess = guessProfile(ctx);
     ctx.getExtension('WEBGL_lose_context')?.loseContext();
     const q = settings.data.quality;
-    const start = q === 'auto' ? guess : q;
+    const start = q === 'auto' ? savedProfile() ?? guess : q;
     this.profile = PROFILES[start];
+    setTextureBudget(start);
     // Kantenglättung im Canvas immer an: auf Handy-GPUs (Kachel-Rendering) fast kostenlos, gilt für die Stufe Niedrig (direkt gezeichnet)
     this.gl = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: false });
     this.gl.outputColorSpace = THREE.SRGBColorSpace;
@@ -62,6 +64,10 @@ export class Renderer3D {
     this.auto.enabled = q === 'auto';
     this.auto.onChange = (n) => {
       this.profile = PROFILES[n];
+      this.resize(true);
+      this.onQuality?.(this.profile);
+    };
+    this.auto.onRelief = () => {
       this.resize(true);
       this.onQuality?.(this.profile);
     };
@@ -80,12 +86,22 @@ export class Renderer3D {
     this.canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
       console.warn('WebGL-Kontext verloren');
+      // Das Gerät hat dem Spiel die Grafik entzogen (Speicher knapp): beim nächsten Mal sparsamer, dann neu laden statt eingefrorenem Bild
+      try {
+        const low = this.profile.name === 'high' || this.profile.name === 'ultra' ? 'medium' : 'low';
+        localStorage.setItem('riftzone.autoq', low);
+        if (sessionStorage.getItem('riftzone.lost') === '2') return;
+        sessionStorage.setItem('riftzone.lost', sessionStorage.getItem('riftzone.lost') ? '2' : '1');
+      } catch {
+        return;
+      }
+      setTimeout(() => location.reload(), 400);
     });
   }
 
   /** Effektive Pixelrate: Profil × Einstellung, begrenzt auf die Geräte-Pixeldichte */
   pixelRatio(): number {
-    return Math.min(window.devicePixelRatio || 1, this.profile.pixelRatio) * settings.data.renderScale;
+    return Math.min(window.devicePixelRatio || 1, this.profile.pixelRatio) * settings.data.renderScale * RELIEF[this.auto.relief]!.scale;
   }
 
   resize(force = false): void {
@@ -133,6 +149,19 @@ export class Renderer3D {
     return c;
   }
 
+  /** Alle Shader einer Szene (oder eines Teils davon) vorab übersetzen, ohne das Bild anzuhalten. */
+  warm(what: THREE.Object3D, cam: THREE.Camera, scene?: THREE.Scene): Promise<unknown> {
+    const old = this.gl.getRenderTarget();
+    // Ziel wie beim echten Zeichnen setzen: Farbraum und Tonwerte stecken im Shader
+    if (this.profile.name !== 'low') this.gl.setRenderTarget(this.ensureComposer().renderTarget1);
+    const p = this.gl.compileAsync(what, cam, scene ?? null).catch(() => undefined).then(() => {
+      // Abschluss jetzt abholen, sonst wartet das erste Zeichnen mitten im Match darauf
+      for (const x of this.gl.info.programs ?? []) (x as unknown as { getUniforms(): unknown }).getUniforms();
+    });
+    this.gl.setRenderTarget(old);
+    return p;
+  }
+
   /** Szene mit Nachbearbeitung zeichnen */
   draw(scene: THREE.Scene, cam: THREE.Camera, bloom = 0.3): void {
     // Niedrig (schwache Handys): direkt ins Canvas mit MSAA, ohne Zwischenbilder – spart Speicherbandbreite und hält die Bildrate
@@ -148,7 +177,10 @@ export class Renderer3D {
     const c = this.ensureComposer();
     this.renderPass!.scene = scene;
     this.renderPass!.camera = cam;
-    if (this.bloom) this.bloom.strength = bloom;
+    if (this.bloom) {
+      this.bloom.strength = bloom;
+      this.bloom.enabled = RELIEF[this.auto.relief]!.bloom;
+    }
     if (this.fxaa) {
       const pr = this.gl.getPixelRatio();
       (this.fxaa.material.uniforms.resolution!.value as THREE.Vector2).set(1 / (window.innerWidth * pr), 1 / (window.innerHeight * pr));

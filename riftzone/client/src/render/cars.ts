@@ -1,6 +1,7 @@
 // Echte Automodelle (assets/cars/*.glb, „Generic passenger car pack“ von Comrade1280, CC BY 4.0 – siehe THIRD_PARTY.md).
 // Geparkte Autos: je Variante ein Netz mit Materialgruppen (für InstancedMesh). Rift-Buggy: Gruppe mit drehbaren Rädern.
 import * as THREE from 'three';
+import { shrinkTextures } from './texbudget';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { NatureModel } from './nature';
@@ -60,7 +61,7 @@ function loadAll(): Promise<Record<string, THREE.Group>> {
     [...PARKED, BUGGY].map(
       (n) =>
         new Promise<[string, THREE.Group]>((res, rej) =>
-          loader.load(`assets/cars/${n}.glb`, (g) => res([n, g.scene]), undefined, rej),
+          loader.load(`assets/cars/${n}.glb`, (g) => void shrinkTextures(g.scene).then((s) => res([n, s])), undefined, rej),
         ),
     ),
   ).then((list) => {

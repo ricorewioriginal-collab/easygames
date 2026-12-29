@@ -43,8 +43,91 @@ export function guessProfile(gl: WebGL2RenderingContext | null): Exclude<Quality
   return cores >= 8 && mem >= 8 ? 'high' : 'medium';
 }
 
-/** Senkt/hebt die Qualität, wenn die Bildrate dauerhaft nicht passt. */
+const SAVED = 'riftzone.autoq';
+/** im letzten Match gelernte Stufe dieses Geräts */
+export function savedProfile(): Exclude<QualityName, 'auto'> | null {
+  try {
+    const v = localStorage.getItem(SAVED) as Exclude<QualityName, 'auto'> | null;
+    return v && ORDER.includes(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Entlastung im laufenden Match: nur Dinge, die ohne neue Shader auskommen (sonst bliebe das Bild sekundenlang stehen). */
+export const RELIEF: readonly { scale: number; bloom: boolean; world: number }[] = [
+  { scale: 1, bloom: true, world: 1 },
+  { scale: 0.86, bloom: true, world: 1 },
+  { scale: 0.74, bloom: false, world: 1 },
+  { scale: 0.64, bloom: false, world: 0.75 },
+  { scale: 0.55, bloom: false, world: 0.6 },
+];
+
+/**
+ * Passt die Grafik an die Bildrate an. Vor und nach dem Match wechselt die ganze Stufe; im Match wird nur stufenweise entlastet
+ * (Auflösung, Leuchten, Gras, Sichtweite) und das Ergebnis für das nächste Match gemerkt.
+ */
 export class AutoQuality {
+  /** Entlastungsstufe im Match (Index in RELIEF) */
+  relief = 0;
+  private match = false;
+  private secs = 0;
+  private good = 0;
+  private relaxed = 0;
+  onRelief: ((level: number) => void) | null = null;
+
+  beginMatch(): void {
+    this.match = true;
+    this.relief = 0;
+    this.secs = this.good = this.relaxed = this.lowFor = this.highFor = this.acc = this.frames = 0;
+  }
+
+  endMatch(): void {
+    if (!this.match) return;
+    this.match = false;
+    const i = ORDER.indexOf(this.current);
+    if (this.enabled && this.secs > 40) {
+      let n = i;
+      if (this.relief >= 3 && i > 0) n = i - 1;
+      else if (this.relief === 0 && this.good > this.secs * 0.9 && i < (isMobileUA() ? 1 : 2)) n = i + 1;
+      if (n !== i) {
+        this.current = ORDER[n]!;
+        try {
+          localStorage.setItem(SAVED, this.current);
+        } catch {
+          /* egal */
+        }
+        this.onChange?.(this.current);
+      }
+    }
+    if (this.relief) {
+      this.relief = 0;
+      this.onRelief?.(0);
+    }
+  }
+
+  private inMatch(fps: number): void {
+    this.secs++;
+    if (fps > this.target) this.good++;
+    if (fps < 46) {
+      this.lowFor++;
+      this.highFor = 0;
+    } else {
+      this.lowFor = 0;
+      this.highFor = fps > this.target ? this.highFor + 1 : 0;
+    }
+    if (this.lowFor >= 2 && this.relief < RELIEF.length - 1) {
+      this.relief++;
+      this.lowFor = 0;
+      this.onRelief?.(this.relief);
+    } else if (this.highFor >= 15 && this.relief > 0 && this.relaxed < 2) {
+      this.relief--;
+      this.relaxed++;
+      this.highFor = 0;
+      this.onRelief?.(this.relief);
+    }
+  }
+
   current: Exclude<QualityName, 'auto'>;
   private acc = 0;
   private frames = 0;
@@ -67,6 +150,7 @@ export class AutoQuality {
     const fps = this.frames / this.acc;
     this.acc = 0;
     this.frames = 0;
+    if (this.match) return this.inMatch(fps);
     if (fps < this.target - 18) {
       this.lowFor++;
       this.highFor = 0;

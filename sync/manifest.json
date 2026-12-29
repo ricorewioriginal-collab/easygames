@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "9b60821a049a",
- "generated": "2026-12-29T21:42:56+01:00",
- "commit": "5eeab048908729b4f7b5c7ef2592f0bd6beef960",
+ "version": "957ce4a739e4",
+ "generated": "2026-12-29T21:47:20+01:00",
+ "commit": "abecea602da53a1c410c7af118d457076e61a550",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -25672,9 +25672,9 @@
    "h": "66125de5fca475f4fc3265a36f83581a17bb1b4fb9f19b590bba16117119d5de"
   },
   {
-   "p": "riftzone/app/assets/index-c1f62b6b9c.js",
-   "s": 1249786,
-   "h": "c1f62b6b9c0662b0c64b275307fa7b8f67bccb710a6e3301bc96a1ca14461ade"
+   "p": "riftzone/app/assets/index-01aad92114.js",
+   "s": 1256646,
+   "h": "01aad92114c55967ebe0e56b5c7d50ee72d347cecadc9cc8216d70e5a99f71fd"
   },
   {
    "p": "riftzone/app/assets/index-e742dc4a27.css",
@@ -26734,7 +26734,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2169,
-   "h": "f3dc2e4def4a5f7114b2f6d9898b8cfc8dae5ab69450189b4553a09c4c6c7b84"
+   "h": "7e515a7cba2027d3ee5cf81698c615a81a5f83c74df1bbe76af697e70f8fb910"
   },
   {
    "p": "riftzone/card.png",
@@ -29979,7 +29979,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249516,
-   "h": "d68e67abbaa08273d6cd63aab132ec262943f3f793b63bd5dab380e6160d9e73"
+   "h": "83b0e147ad1fad75a22e2896576cc4326bf44b5816b3093a6c1e4a9821ca240e"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

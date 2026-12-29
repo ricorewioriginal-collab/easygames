@@ -25,7 +25,8 @@ import type { Transport } from '../net/transport';
 import { ThirdPersonCamera } from '../render/camera';
 import { CharacterRig, CrowdLod, type CharState } from '../render/characters';
 import { Flashes, ItemViews, Particles, StormWall, Tracers, makeAirship, makeBolt, makeBuggy, makeGrenade, makeRocket, makeShell, makeSupply } from '../render/fx';
-import type { QualityProfile } from '../render/quality';
+import { RELIEF, type QualityProfile } from '../render/quality';
+import { makeHuman } from '../render/humans';
 import type { Renderer3D } from '../render/renderer';
 import { Sky } from '../render/sky';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -290,14 +291,98 @@ export class Game {
     this.camera.yaw = Math.atan2(-(bus.x1 - bus.x0), -(bus.z1 - bus.z0));
     this.terrainView.warm(new THREE.Vector3(bus.x0, 100, bus.z0));
     this.worldReady = true;
+    CharacterRig.warm = (o) => this.R.warm(o, this.camera.cam, this.scene);
+    void this.prepare();
     audio.setMusic('game');
     this.hud.big('Riftzone', `${this.opts.modeLabel} · ${s.config!.maxPlayers} Spieler`, 3.5);
     if (!this.isTouch) this.input.requestLock();
   }
 
+  /** Ladebild erst wegnehmen, wenn alles übersetzt und hochgeladen ist */
+  warmed = false;
+  /** hält je Figurenart eine Vorlage am Leben, damit ihre Shader das ganze Match bereitliegen */
+  private readonly keep = new THREE.Group();
+
+  private async prepare(): Promise<void> {
+    const s = this.session;
+    const T = s.transport as unknown as { pause?: (p: boolean) => void; online: boolean };
+    if (!T.online) T.pause?.(true);
+    const cam = this.camera.cam;
+    const limit = new Promise<void>((r) => setTimeout(r, T.online ? 7000 : 20000));
+    this.keep.visible = false;
+    this.scene.add(this.keep);
+    try {
+      cam.position.set(s.bus.x0, 120, s.bus.z0);
+      this.sky.update(0.01, cam.position);
+      this.structures!.update(cam.position);
+      // Figuren aller Teilnehmer: die eigene Gruppe zuerst
+      const outfits = [...new Set([...s.roster.values()].sort((a, b) => Number(b.team === s.team) - Number(a.team === s.team)).map((r) => r.cos.outfit))];
+      const kinds = new Set<string>();
+      const load = async (o: number): Promise<void> => {
+        const f = await makeHuman({ outfit: o, hat: 0, back: 0, glider: 0, pickaxe: 0, skin: 2, wrap: 0, victory: 0 });
+        if (!f || !this.running) return;
+        f.root.traverse((m) => {
+          const mats = (m as THREE.Mesh).isMesh ? [(m as THREE.Mesh).material].flat() : [];
+          for (const x of mats) for (const t of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap', 'alphaMap'] as const) {
+            const tex = (x as unknown as Record<string, THREE.Texture | null>)[t];
+            if (tex && !kinds.has(tex.uuid)) {
+              kinds.add(tex.uuid);
+              this.R.gl.initTexture(tex);
+            }
+          }
+        });
+        this.keep.add(f.root);
+      };
+      const buggy = makeBuggy();
+      this.keep.add(buggy);
+      const rest = outfits.splice(T.online ? 4 : 12);
+      await Promise.race([this.structures!.ready, limit]);
+      this.structures!.update(cam.position);
+      await Promise.race([Promise.all(outfits.map((o) => load(o).catch(() => undefined))), limit]);
+      if (!this.running) return;
+      await Promise.race([this.R.warm(this.scene, cam), limit]);
+      if (!this.running) return;
+      // einmal wirklich zeichnen (hinter dem Ladebild): manche Handys übersetzen erst dann zu Ende
+      const spots: [number, number, number][] = [[s.bus.x0, 120, s.bus.z0], [1150, 0, 372], [768, 0, 890]];
+      for (const [x, y, z] of spots) {
+        cam.position.set(x, y || getTerrain().height(x, z) + 3, z);
+        cam.rotation.set(-0.15, y ? this.camera.yaw : 0, 0, 'YXZ');
+        cam.updateMatrixWorld();
+        this.structures!.update(cam.position);
+        for (let i = 0; i < 40; i++) this.terrainView!.update(cam.position, 0);
+        this.vegetation!.update(0.01, cam.position, 25);
+        this.keep.visible = true;
+        this.keep.children.forEach((c, i) => c.position.set(x - 6 + (i % 7) * 2, cam.position.y - 1, z - 6 - Math.floor(i / 7) * 2));
+        this.R.draw(this.scene, cam);
+        this.keep.visible = false;
+        await new Promise((r) => setTimeout(r, 0));
+        if (!this.running) return;
+      }
+      this.vegetation!.reset();
+      this.terrainView!.warm(new THREE.Vector3(s.bus.x0, 100, s.bus.z0));
+      // übrige Figuren nach und nach, während alle noch im Luftschiff sind
+      void (async () => {
+        for (const o of rest) {
+          await new Promise((r) => setTimeout(r, 700));
+          if (!this.running) return;
+          await load(o).catch(() => undefined);
+        }
+        if (rest.length && this.running) await this.R.warm(this.keep, cam, this.scene);
+      })();
+    } catch (e) {
+      console.warn('Vorbereitung unvollständig', e);
+    } finally {
+      this.lastT = performance.now();
+      this.warmed = true;
+      this.R.auto.beginMatch();
+      if (!T.online) T.pause?.(false);
+    }
+  }
+
   private applyQuality(p: QualityProfile): void {
+    const relief = RELIEF[this.R.auto.relief]!.world;
     this.quality = p;
-    const vd = Math.min(p.viewDistance, settings.data.viewDistance * (p.viewDistance / 650));
+    const vd = Math.min(p.viewDistance, settings.data.viewDistance * (p.viewDistance / 650)) * (0.5 + relief * 0.5);
     this.sky.viewDistance = Math.max(250, vd);
     this.sky.setShadows(p.shadows && settings.data.shadows, p.shadowSize);
     if (this.terrainView) {
@@ -310,8 +395,11 @@ export class Game {
     }
     if (this.vegetation) {
       this.vegetation.shadows = p.shadows && settings.data.shadows;
-      this.vegetation.density = settings.data.grass ? p.grassDensity : 0;
-      this.vegetation.reset();
+      const dens = settings.data.grass ? p.grassDensity * relief : 0;
+      if (dens !== this.vegetation.density) {
+        this.vegetation.density = dens;
+        this.vegetation.reset();
+      }
     }
     shadeUniforms.uNearShadow.value = p.shadows && settings.data.shadows ? 1 : 0;
     this.blobs.mesh.visible = !(p.shadows && settings.data.shadows);
@@ -541,10 +629,7 @@ export class Game {
     // Tageszeit läuft langsam weiter (etwa 1 Stunde pro 2 Minuten)
     this.sky.hour = this.hourStart + this.matchTime / 120;
     const frame = s.latest;
-    if (!this.worldReady || !frame) {
-      this.R.draw(this.scene, this.camera.cam);
-      return;
-    }
+    if (!this.worldReady || !this.warmed || !frame) return; // Ladebild ist davor
     // Rückstoß abbauen
     if (this.recoil > 0) {
       const r = Math.min(this.recoil, dt * 0.6 + this.recoil * dt * 8);
@@ -980,6 +1065,9 @@ export class Game {
     return out;
   }
 
+  private supplyIn = 0;
+  private supplies: NonNullable<Session['world']>['pieces'] = [];
+
   private updateHud(dt: number, frame: Frame, cx: number, cz: number): void {
     const hud = this.hud;
     if (!hud) return;
@@ -1085,8 +1173,13 @@ export class Game {
     }
     const wld = s.world;
     if (wld) {
-      for (const p of wld.pieces) {
-        if (!p || !p.alive || p.kind !== Kind.Chest || p.style !== SUPPLY_STYLE || p.state) continue;
+      // alle Bauteile nur zweimal je Sekunde durchsehen
+      if (--this.supplyIn <= 0) {
+        this.supplyIn = 30;
+        this.supplies = wld.pieces.filter((p) => p && p.alive && p.kind === Kind.Chest && p.style === SUPPLY_STYLE);
+      }
+      for (const p of this.supplies) {
+        if (!p.alive || p.state) continue;
         const sc = this.project(p.x, p.y + 1.6, p.z);
         if (sc) tags.push({ x: sc[0], y: sc[1], text: `📦 ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: 'marker' });
       }
@@ -1590,6 +1683,7 @@ export class Game {
   /** Aufräumen */
   dispose(): void {
     this.running = false;
+    CharacterRig.warm = null;
     cancelAnimationFrame(this.raf);
     this.input.detach();
     this.touch.show(false);
@@ -1607,6 +1701,7 @@ export class Game {
       }
     });
     this.R.onQuality = null;
+    this.R.auto.endMatch();
     if (!this.session.closed) this.session.leave();
   }
 

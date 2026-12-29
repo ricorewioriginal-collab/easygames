@@ -54,6 +54,11 @@ export interface HudData {
   board: { name: string; me: boolean }[] | null;
 }
 
+/** Text nur schreiben, wenn er sich ändert (spart Neuberechnung der Seite) */
+const setTxt = (el: HTMLElement, v: string): void => {
+  if (el.textContent !== v) el.textContent = v;
+};
+
 export class Hud {
   readonly root: HTMLElement;
   private readonly el: Record<string, HTMLElement> = {};
@@ -152,6 +157,9 @@ export class Hud {
     document.documentElement.style.setProperty('--ts', String(settings.data.textScale));
   }
 
+  private compassFor = 0;
+  private compassW = 300;
+
   update(d: HudData, dt: number): void {
     const E = this.el;
     const s = d.self;
@@ -159,23 +167,23 @@ export class Hud {
     const z = d.zone;
     const zs = E.zone.lastElementChild as HTMLElement;
     if (d.phase === Phase.Bus && (!s || s.body.mode === Mode.Bus)) {
-      zs.textContent = d.busCanJump ? (d.touch ? 'Absprung' : `${keyLabel(settings.data.keys.jump)}: Abspringen`) : d.touch ? 'Start …' : 'Riftfähre startet …';
+      setTxt(zs, d.busCanJump ? (d.touch ? 'Absprung' : `${keyLabel(settings.data.keys.jump)}: Abspringen`) : d.touch ? 'Start …' : 'Riftfähre startet …');
       E.zone.classList.remove('shrinking');
     } else if (d.phase === Phase.Bus) {
-      zs.textContent = d.touch ? 'Sturm naht' : 'Sturm bildet sich nach dem Überflug';
+      setTxt(zs, d.touch ? 'Sturm naht' : 'Sturm bildet sich nach dem Überflug');
     } else if (z) {
       const out = Math.hypot(d.x - z.cx, d.z - z.cz) > z.r;
       const dist = Math.max(0, Math.hypot(d.x - z.tx, d.z - z.tz) - z.tr);
       const live = isLive(d.mode);
       const txt = live ? `${d.touch ? '' : 'Runde '}${fmtTime(z.timer)}` : z.phase >= 7 ? 'Letzte Zone' : z.shrinking ? `${d.touch ? '' : 'Sturm zieht zu '}${fmtTime(z.timer)}` : `${d.touch ? '' : 'Sturm in '}${fmtTime(z.timer)}`;
-      zs.textContent = txt + (dist > 5 ? ` · ${Math.round(dist)} m` : '');
+      setTxt(zs, txt + (dist > 5 ? ` · ${Math.round(dist)} m` : ''));
       E.zone.classList.toggle('shrinking', z.shrinking);
       zs.classList.toggle('storm-warn', out);
       E.vig.style.opacity = out ? '1' : '0';
     }
-    (E.alive.lastElementChild as HTMLElement).textContent = String(d.alive);
-    (E.kills.lastElementChild as HTMLElement).textContent = String(s?.kills ?? 0);
-    (E.coins.lastElementChild as HTMLElement).textContent = String(s?.coins ?? 0);
+    setTxt(E.alive.lastElementChild as HTMLElement, String(d.alive));
+    setTxt(E.kills.lastElementChild as HTMLElement, String(s?.kills ?? 0));
+    setTxt(E.coins.lastElementChild as HTMLElement, String(s?.coins ?? 0));
     E.coins.style.display = d.mode === 'meet' ? 'none' : '';
     // Live-Insel: wer ist da?
     const bk = d.board ? d.board.map((b) => b.name).join('|') + (s?.score ?? 0) : '';
@@ -196,7 +204,13 @@ export class Hud {
     }
     // Kompass
     const deg = ((((-d.yaw * 180) / Math.PI) % 360) + 360) % 360;
-    (E.compass.firstElementChild as HTMLElement).style.left = `${(E.compass.clientWidth || 300) / 2 - deg * 3}px`;
+    if (!d.touch) {
+      if (this.compassFor !== innerWidth) {
+        this.compassFor = innerWidth;
+        this.compassW = E.compass.clientWidth || 300;
+      }
+      (E.compass.firstElementChild as HTMLElement).style.left = `${Math.round(this.compassW / 2 - deg * 3)}px`;
+    }
     // Fadenkreuz
     const spread = Math.max(4, d.spread * 420);
     const cr = E.cross.children;
@@ -210,7 +224,10 @@ export class Hud {
       E.prompt.style.display = '';
       const key = d.touch ? '' : `<kbd>${keyLabel(settings.data.keys.interact)}</kbd>`;
       const html = key + d.interact;
-      if (E.prompt.innerHTML !== html) E.prompt.innerHTML = html;
+      if (E.prompt.dataset.k !== html) {
+        E.prompt.dataset.k = html;
+        E.prompt.innerHTML = html;
+      }
     } else E.prompt.style.display = 'none';
     if (d.touch) E.prompt.style.display = 'none';
     // Fortschrittsring
@@ -247,9 +264,9 @@ export class Hud {
       E.hp.className = 'vbar ' + (downed ? 'bleed' : 'hp');
       const hpv = downed ? s.bleed : s.hp;
       (E.hp.children[1] as HTMLElement).style.width = `${Math.max(0, hpv)}%`;
-      (E.hp.lastElementChild as HTMLElement).textContent = `${Math.ceil(Math.max(0, hpv))}`;
+      setTxt(E.hp.lastElementChild as HTMLElement, `${Math.ceil(Math.max(0, hpv))}`);
       (E.sh.children[1] as HTMLElement).style.width = `${s.shield}%`;
-      (E.sh.lastElementChild as HTMLElement).textContent = `${Math.ceil(s.shield)}`;
+      setTxt(E.sh.lastElementChild as HTMLElement, `${Math.ceil(s.shield)}`);
       E.sh.style.display = downed ? 'none' : '';
       const maxOv = 50;
       E.over.style.display = !downed && (rulesOf({ mode: d.mode }).overshield || s.over > 0) ? '' : 'none';
@@ -290,10 +307,10 @@ export class Hud {
       }
     } else E.spect.style.display = 'none';
     // Statuszeile
-    if (settings.data.showFps) E.statsLine.textContent = `${Math.round(d.fps)} FPS${d.online ? ` · ${Math.round(d.ping)} ms` : ''}`;
-    else E.statsLine.textContent = d.online ? `${Math.round(d.ping)} ms` : '';
+    if (settings.data.showFps) setTxt(E.statsLine, `${Math.round(d.fps)} FPS${d.online ? ` · ${Math.round(d.ping)} ms` : ''}`);
+    else setTxt(E.statsLine, d.online ? `${Math.round(d.ping)} ms` : '');
     // Minikarte (jedes zweite Bild)
-    if (++this.miniFrame % 2 === 0) this.drawMini(d);
+    if (++this.miniFrame % (d.touch ? 3 : 2) === 0) this.drawMini(d);
     // Abschussliste altern lassen
     for (const f of this.feedItems) f.t -= dt;
     while (this.feedItems.length && (this.feedItems[0]!.t <= 0 || this.feedItems.length > (document.body.classList.contains('is-touch') ? 3 : 6))) this.feedItems.shift()!.el.remove();
@@ -471,12 +488,11 @@ export class Hud {
     for (const t of list) {
       const w = Math.min(190, 12 + t.text.length * 6.6);
       t.x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, t.x));
-      for (let k = 0; k < done.length; k++) {
-        const o = done[k]!;
-        if (Math.abs(o.x - t.x) < (o.w + w) / 2 && Math.abs(o.y - t.y) < 17) {
-          t.y = o.y - 17;
-          k = -1;
-        }
+      // Begrenzte Versuche: Die Schleife darf nie hängen bleiben, egal was die Projektion liefert
+      for (let tries = 0; tries < 12; tries++) {
+        const o = done.find((q) => Math.abs(q.x - t.x) < (q.w + w) / 2 && Math.abs(q.y - t.y) < 16.5);
+        if (!o) break;
+        t.y = Math.floor(o.y - 17);
       }
       done.push({ x: t.x, y: t.y, w });
     }
