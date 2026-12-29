@@ -15,7 +15,8 @@ Der Ordner heißt aus Gründen der Verträglichkeit weiter `anmacha-quest-rpg`.
 | `js/kunst.js` | Schau zu jedem Zauber, jeder IP-Kunst und Gegnerfähigkeit: Ablauf, Licht, Klang (`k_*` aus `tools/aetherion/klaenge.py`), Klingenbögen je Waffe |
 | `js/casino.js` | Casino: Kasse, Klangwalzen, Siebzehn und vier, Geisterrennen (nur Spielgold) |
 | `js/tiefe.js` | Tiefe der Echos: 99 Ebenen aus einer Zufallszahl |
-| `js/figur.js`, `js/cast.js`, `js/gear.js`, `js/rig.js`, `js/anims.js`, `js/monster.js` | Figuren, sichtbare Ausrüstung, Bewegungen, Monster |
+| `js/figur.js`, `js/cast.js`, `js/gear.js`, `js/rig.js`, `js/anims.js`, `js/monster.js` | Figuren, Bewegungen, Monster |
+| `js/schmuck.js` | Sichtbare Ausrüstung: Motive für Waffen und Wappen, Kopfschmuck, Schilde, Schuhe, Halsbänder, Ringe, Sphärensteine (welches Teil wie aussieht: `OPTIK` in `js/data.js`) |
 | `js/ui.js`, `js/titel.js`, `js/nav.js`, `js/input.js` | Menüs, Titel und Laden, Auswahl, Eingabe für alle Geräte |
 | `js/save.js`, `js/erfolge.js`, `js/audio.js` | Spielstand (`anmachaQuest-aetherion-…`), Erfolge, Klang |
 | `tiktok.js` | eigene TikTok-LIVE-Aktionen |
@@ -23,6 +24,7 @@ Der Ordner heißt aus Gründen der Verträglichkeit weiter `anmacha-quest-rpg`.
 ## Prüfen
 
 ```
+node anmacha-quest-rpg/tests/ausruestung.mjs # jedes Teil hat Gestalt und Wirkung
 node anmacha-quest-rpg/tests/raeume.mjs     # alle Räume lösbar
 node anmacha-quest-rpg/tests/welt.mjs       # Wege auf der Weltkarte
 node anmacha-quest-rpg/tests/balance.mjs    # Kämpfe von Stufe 1 bis zum Ende
