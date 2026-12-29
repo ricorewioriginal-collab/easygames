@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "957ce4a739e4",
- "generated": "2026-12-29T21:47:20+01:00",
- "commit": "abecea602da53a1c410c7af118d457076e61a550",
+ "version": "f9751fe96bd0",
+ "generated": "2026-12-29T21:52:27+01:00",
+ "commit": "62bd6ced4bb998bc151608c82c940f6e4f09d52d",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15153,8 +15153,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 26782,
-   "h": "27d085e78a9b0aee15d71a2cd49f837bbcd9c40c36b33357787d0ba5f20366aa"
+   "s": 27082,
+   "h": "d98d1c467132d3e48d844e2237f425a8561d27a4e18a34ba4720d13dfc84a6ac"
   },
   {
    "p": "guides/rico-flap.json",
@@ -21003,88 +21003,263 @@
   },
   {
    "p": "retro-suite/gfx/taschi/g0.webp",
-   "s": 21890,
-   "h": "9e2f11cdc0568158aacb791f6a2d630e79083f1e639b74a2db16c4e53d95b9e0"
+   "s": 21906,
+   "h": "bab00105e5ac9bb0e72a092cfa9108c0159b08b5154dc796e2ed02b1dae15525"
   },
   {
    "p": "retro-suite/gfx/taschi/g1.webp",
-   "s": 19952,
-   "h": "a9dcbbbe5c8157a52449269e1a0953058933ed997970597af2966be6c3ddbb04"
+   "s": 19992,
+   "h": "4490d4d57b18bf51dac59b4f07880ae431e04e6b5adf776449b2a958074779bd"
   },
   {
    "p": "retro-suite/gfx/taschi/g10.webp",
-   "s": 24206,
-   "h": "593cd21a98e5708568d6de17a19cc22b4566e08fd75e9f9f59e5d6198b669fd0"
+   "s": 24198,
+   "h": "52d090f464cd88814b6d40532854e2b1641ec50dffbf76f5a5ba410c63c99ccf"
   },
   {
    "p": "retro-suite/gfx/taschi/g11.webp",
-   "s": 19248,
-   "h": "a4ec0c18d4189c124be069318f1280237a16958c30e38da1c7a60298f2f61065"
+   "s": 19218,
+   "h": "e9af6f2339cb1aa78dfbfc41262caec04222e038124b17493c1a12b99f27ea1c"
   },
   {
    "p": "retro-suite/gfx/taschi/g12.webp",
-   "s": 23718,
-   "h": "b184cd757900318b7315df602050d49cb7120b1c4a89fef86876afb2cffccdd8"
+   "s": 23704,
+   "h": "c72def15ed28e3ccacf624f57d893d4d5be33e69b470d0748f080ae00e03bf14"
   },
   {
    "p": "retro-suite/gfx/taschi/g13.webp",
-   "s": 20092,
-   "h": "3a4fb08600f213923adec483aff10e9c9dbff806097c6690f35caa634789ed5a"
+   "s": 20128,
+   "h": "a8d7910f7b989c478a5c022f7d40a17b6f7693b70fbf61d3238b4ab76ed2b2ea"
   },
   {
    "p": "retro-suite/gfx/taschi/g14.webp",
-   "s": 20878,
-   "h": "2a05aa65a3022cef8af059f2a7893a63e3f55f25aa12f626cf00f3a78b8f7a9b"
+   "s": 20884,
+   "h": "1370a94b6646e272176e6a027c448fe3fca7a67203e45e647afb8dca74b8af86"
   },
   {
    "p": "retro-suite/gfx/taschi/g15.webp",
-   "s": 19270,
-   "h": "5a4b0d4b767f5c3790d75260ceca850246709c17aba557b940831e0d5653ef59"
+   "s": 19286,
+   "h": "6a13b0f4960a9054c8136e6a161b62743516879364c65685f11df07a98be5f02"
   },
   {
    "p": "retro-suite/gfx/taschi/g2.webp",
-   "s": 19114,
-   "h": "5986bd9495200e46ff5da3a08f6ebb9b96700cb78104205df5af5b88c4581abf"
+   "s": 19150,
+   "h": "87db56dc3d32bd6d60c6648b475d7703592a04902d635660fec6e8c65a1ba9b7"
   },
   {
    "p": "retro-suite/gfx/taschi/g3.webp",
-   "s": 19982,
-   "h": "d99071b1ba65ae0d17e07bc99056d15d26f65491e7b3a4e37594b6a9156d4c5b"
+   "s": 20000,
+   "h": "5c6f9e945f80dbad2f2a93183202bd1bbb2ff01e3df2ebfe97bfe3e3c9136329"
   },
   {
    "p": "retro-suite/gfx/taschi/g4.webp",
-   "s": 21502,
-   "h": "afd8ecc4a79622acfc08c76250062eab909066968b8368e60c39d7de0e044aac"
+   "s": 21418,
+   "h": "38a9d0c7be90f3a7082aa7c0aa4b03ce50b5d79c0bf3d8a52f2ebc1b8c8e0ceb"
   },
   {
    "p": "retro-suite/gfx/taschi/g5.webp",
-   "s": 21140,
-   "h": "173d44a19a49491dc8ce9f5ddfc800dbbebb9989e04cb9acc8ce758024d8cd7a"
+   "s": 21134,
+   "h": "0a27ce534a28fa70fb76f88428bf507d254fea5485a51d8ae624ee0e5c58e564"
   },
   {
    "p": "retro-suite/gfx/taschi/g6.webp",
-   "s": 21280,
-   "h": "af4730c88adebf869ee08fcbc67ee3acb673867f9f340d2100d63ee830290b9d"
+   "s": 21212,
+   "h": "0433538a02a8cf17d5ad225400eee396cfc1c92ff5c6eb6ae2d52e331fecfb9a"
   },
   {
    "p": "retro-suite/gfx/taschi/g7.webp",
-   "s": 21482,
-   "h": "a7ecc44c2f60d9b7b107099606417e7bad830e60f945fa5689383c461ffdeb30"
+   "s": 21538,
+   "h": "bd293d97b9666b9094bfe07ef361ff986e3504e4feb4bd879d19fbb6292480fc"
   },
   {
    "p": "retro-suite/gfx/taschi/g8.webp",
-   "s": 22110,
-   "h": "4a4cf91a2341a4cdaa1e85fa485e01b4ef21e5ebb3898bedf21d712566a9bd3c"
+   "s": 22126,
+   "h": "af3561a66f533650f0a4dec440e964c18f9455cef3365c0de5b2fd4dcb68105b"
   },
   {
    "p": "retro-suite/gfx/taschi/g9.webp",
-   "s": 20424,
-   "h": "6c36348d14492a39289e24f393ee7ec7a10573ae94118588e88553cc24d9b9f7"
+   "s": 20372,
+   "h": "23da46c47e3d8d0e6c14e03448d98175e5d022bab71e8a3c37ae79d8d542d97b"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena0.webp",
+   "s": 54588,
+   "h": "602ebdb84946a556b2c2fbaf7325bf5bb8d2efd4e605916bba4dd1e265803061"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena1.webp",
+   "s": 52702,
+   "h": "0add346b7b086947ca4e1853fd5fcad98c5e436ad326034a62ec3d2208cdaf93"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena10.webp",
+   "s": 53094,
+   "h": "b365b0dab683f1542402454357cac833e24819caac455a5009e228d5c833b356"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena11.webp",
+   "s": 56042,
+   "h": "b486a57d8da055a97db955da08f86f7b945a933daa9dcffc6c2d6fff273009a6"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena12.webp",
+   "s": 53924,
+   "h": "818225fd0a81bf4b3079cf77c2f47227519e31f7522ab11f5033bb3bef7227a8"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena13.webp",
+   "s": 53288,
+   "h": "a2645c3f5bae13feb3e15871f6d8cc73ac841b723ae5b75c282f3e47ea914311"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena14.webp",
+   "s": 52974,
+   "h": "0237e3b61486f7814edcc2ca9708ebee66e22959a734143ff63e95bed89aa6c5"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena15.webp",
+   "s": 50760,
+   "h": "516d93bbc6f84a47791e19942d5afd4e3252743ef4970dd40b091f5f581abc96"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena2.webp",
+   "s": 56146,
+   "h": "98a077addeba7563b807fd3886b18af9e2efd61857588d8509290052dfd98475"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena3.webp",
+   "s": 52722,
+   "h": "8571edf15472b9f28750788e184c53c2667ed92da117211e36917ce6a5d331d9"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena4.webp",
+   "s": 55646,
+   "h": "e9d5ff7b82ae1977d83d8b0a69e1daed158547ecf6c3066fe96f423606e6e070"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena5.webp",
+   "s": 50396,
+   "h": "48340333d9e766bafc977a599acfc3ec423740d660f14239491804c480141905"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena6.webp",
+   "s": 50650,
+   "h": "803fb47aa4b74445217fe74a472e72db40d642bef035bff851d43173bec022e1"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena7.webp",
+   "s": 52566,
+   "h": "b29e37ad1cb27387d44368eed4beeac1f15cc8badee89f6f98c8e275a535e22b"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena8.webp",
+   "s": 54240,
+   "h": "c5a38326d9512856f48d0d8fb9076333c3bf3957b1450e4d61ee073adcaf99cb"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_arena9.webp",
+   "s": 49304,
+   "h": "53e2abd0e6debba3847b8e71a0a4306e9f813afe2f37316d258ae41b5c8ce2cd"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus0.webp",
+   "s": 8662,
+   "h": "9866ace0a0188350251617da8d764887e3177c8af4a8f89c662e2754289f03a4"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus1.webp",
+   "s": 8518,
+   "h": "24b36cf842fd95f586f83224c87a6fcdadf011524936c6cb97e632bdc09f424a"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus10.webp",
+   "s": 8744,
+   "h": "76c9d12e5a071a00007c565507f52daf6cd79b95a3c7587db200babd05e01dd6"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus11.webp",
+   "s": 8808,
+   "h": "114f25d94b2e9eee6f91a9efa46d802f95098099498ff869229d1f9073530642"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus12.webp",
+   "s": 8766,
+   "h": "044c07c3a81eb5299e9548c3ea2ce1040f7ba3a634f4bba54addbe044a098345"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus13.webp",
+   "s": 8584,
+   "h": "26ecfa987a330e88e797140723dc5b02a32e9ef6b6e166d4ee1118a1776e3658"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus14.webp",
+   "s": 8736,
+   "h": "b135afefbd8604ccf2637553e53f4b9a16657213c111db0b346f18bea51f6dbc"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus15.webp",
+   "s": 8582,
+   "h": "7ba4d991dcaea984972a762781596e647cc8d2a142d443c069ce1ed8146bf5c8"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus2.webp",
+   "s": 8576,
+   "h": "850de6c89b2c9036c7278d1a800eb548d9f4bdafe3787bd527591155bc4a81a0"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus3.webp",
+   "s": 8594,
+   "h": "c8475ad5a0695d81b93d5ad4777c757e259e054217bd9721d5e1baff9cb8e9b3"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus4.webp",
+   "s": 8808,
+   "h": "eabcd912882d133cd75f1a917f9bf944cc2cd2997108bd5f8810ce614360629f"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus5.webp",
+   "s": 8530,
+   "h": "20d076fbde6da48690805fa013dc47b2f54295e802c4a13046992686f44f4635"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus6.webp",
+   "s": 8872,
+   "h": "4b1816ea4fa5ccba998a0a3fd376779b031f1b2f4a507d007d7a9d865f575e19"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus7.webp",
+   "s": 8666,
+   "h": "a15feda66ca3b504cf1b9001bb6a8fa7433ebd27d798822f4295107d49cc954b"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus8.webp",
+   "s": 8868,
+   "h": "5acee1acd4286b3179e7b43bcac1725594b28ce0754f264a35992adba3e25864"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_haus9.webp",
+   "s": 8704,
+   "h": "207872693e06abf00f0cf30cec7d695f0972068f6a54b9ed20e7d0b02b82ef66"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_heil.webp",
+   "s": 20890,
+   "h": "7320786bce9180dafb9dae719f35e10dbdba9e500415830ba521f58fda177eb8"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_labor.webp",
+   "s": 18730,
+   "h": "e1a13790dcc8fbcf07efda4621ae94748000ee47b8b4212fc428bcf3af252920"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/i_laden.webp",
+   "s": 12796,
+   "h": "f5e8286e05eda9977e786ac665853fdd3dc3bf1de6be5e4b6354dd3c8e11fc26"
   },
   {
    "p": "retro-suite/gfx/taschi/index.json",
-   "s": 50843,
-   "h": "484c09c331b19ce68a7689af010e7dd2f1775e468028f94926c13497614fafac"
+   "s": 76990,
+   "h": "42887db46783efcfeef9ec0af3b8f98742bafc009597f4e5a617ce2caef062e1"
   },
   {
    "p": "retro-suite/gfx/taschi/kampf.webp",
@@ -21518,8 +21693,8 @@
   },
   {
    "p": "retro-suite/js/games/taschi.js",
-   "s": 62886,
-   "h": "9ae5580bae227c47ff39d33518d9caced05506fd7253d323cc47bc0b47ab80d9"
+   "s": 72266,
+   "h": "863a02fa258e8051fc11b4eec2426e6985d4927eff67274c13c09b138ae3a73e"
   },
   {
    "p": "retro-suite/js/games/theater.js",
@@ -29979,7 +30154,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249516,
-   "h": "83b0e147ad1fad75a22e2896576cc4326bf44b5816b3093a6c1e4a9821ca240e"
+   "h": "4c008debb0645f34093ff24b82de3f91d13c4a7d969d439d638ecccdf003baff"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
