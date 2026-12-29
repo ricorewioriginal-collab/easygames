@@ -130,6 +130,7 @@ export class App {
     this.screen?.remove();
     this.screen = el;
     this.ui.appendChild(el);
+    document.body.classList.toggle('acc', !!el.querySelector('.lbot'));
     el.querySelectorAll('button').forEach((b) => {
       b.addEventListener('click', () => audio.play('click'));
       b.addEventListener('pointerenter', () => audio.play('hover'));
@@ -147,7 +148,7 @@ export class App {
   showTitle(): void {
     this.stage.setCosmetics(this.lookCos());
     this.stage.offsetX = 0;
-    this.stage.offsetY = 0;
+    this.stage.offsetY = -0.5;
     this.stage.start();
     let gone = false;
     const go = (): void => {
@@ -162,7 +163,7 @@ export class App {
     const el = h(
       'div',
       { class: 'screen title', onclick: go, onkeydown: go, tabindex: '0' },
-      h('div', { class: 'logo big' }, 'RIFT', h('span', null, 'ZONE')),
+      h('div', { class: 'logo big' }, h('img', { src: 'assets/logo.webp', alt: 'RIFTZONE' })),
       h('p', { class: 'claim' }, 'Abspringen. Plündern. Bauen. Überleben.'),
       h('div', { class: 'grow' }),
       h('button', { class: 'btn primary' }, isTouchDevice() ? 'Tippen zum Starten' : 'Starten'),
@@ -195,7 +196,7 @@ export class App {
     return h(
       'div',
       { class: 'lhead' },
-      h('button', { class: 'logo', onclick: () => (location.href = '../../'), title: 'Alle Spiele' }, 'RIFT', h('span', null, 'ZONE')),
+      h('button', { class: 'logo', onclick: () => (location.href = '../../'), title: 'Alle Spiele' }, h('img', { src: 'assets/logo.webp', alt: 'RIFTZONE' })),
       h(
         'div',
         { class: 'ltabs' },
@@ -224,6 +225,7 @@ export class App {
     this.stage.setCosmetics(this.lookCos());
     const others = this.party ? this.party.members.filter((m) => m.id !== this.online.myId) : (this.priv?.members.filter((m) => m.id !== this.online.myId) ?? []);
     this.stage.setMates(others.map((m, i) => m.cos ?? { ...profile.data.cos, hat: 0, outfit: [1, 5, 3][i % 3]! }));
+    this.stage.yaw = Math.PI + 0.35;
     this.stage.offsetX = innerHeight < 520 ? 0.75 : 0;
     this.stage.offsetY = 0.3;
     this.stage.holding = -1;
@@ -289,7 +291,7 @@ export class App {
         'div',
         { class: 'screen lob' },
         this.head('play'),
-        h('div', { class: 'content' }, h('div', { class: 'sheet scroll' }, h('div', { class: 'row' }, h('h2', { class: 'grow' }, 'Mit Freunden spielen'), h('button', { class: 'btn small', onclick: () => this.showLobby() }, 'Fertig')), h('p', { class: 'muted' }, '🌐 Online: Ein Gerät eröffnet den Raum, alle anderen treten per Code oder Link von überall bei.'), this.partyPanel())),
+        h('div', { class: 'content' }, h('div', { class: 'sheet scroll' }, h('div', { class: 'row nw' }, h('h2', { class: 'grow' }, 'Mit Freunden spielen'), h('button', { class: 'btn small', onclick: () => this.showLobby() }, 'Fertig')), h('p', { class: 'muted' }, '🌐 Online: Ein Gerät eröffnet den Raum, alle anderen treten per Code oder Link von überall bei.'), this.partyPanel())),
       ),
     );
   }
@@ -299,7 +301,7 @@ export class App {
   showPass(): void {
     this.current = () => this.showPass();
     this.stage.offsetX = 0;
-    this.stage.offsetY = 0.75;
+    this.stage.offsetY = 0.3;
     this.stage.setCosmetics(this.lookCos());
     const L = profile.levelInfo;
     const kinds = [
@@ -331,7 +333,7 @@ export class App {
               else if (cosKind) this.stage.setCosmetics({ ...this.lookCos(), [o.kind]: o.id });
             },
           },
-          h('i', { class: 'sw' }),
+          h('span', { class: 'sw' }, h('img', { src: `assets/skins/${{ outfit: 'o', hat: 'h', back: 'b', glider: 'g', pickaxe: 'p', emote: 'e', victory: 'e' }[o.kind]}${o.kind === 'victory' ? EMOTES.findIndex((e) => e.anim === VICTORY_POSES[o.id]!.anim) : o.id}.webp`, alt: '', loading: 'lazy' })),
           h('b', null, o.name),
           h('small', null, o.label),
           h('em', { html: got ? '' : icon('lock') }, got ? `Stufe ${o.level} ✓` : ` Stufe ${o.level}`),
@@ -379,7 +381,6 @@ export class App {
     if (!settings.data.serverUrl) {
       const inp = h('input', { type: 'text', placeholder: 'Raumcode', maxlength: '5', style: 'width:110px;text-transform:uppercase' }) as HTMLInputElement;
       box.append(
-        h('p', { class: 'muted', style: 'margin:0' }, 'Online ohne Server: Ein Gerät eröffnet einen Raum und rechnet das Match, Freunde treten mit dem Code bei.'),
         h('div', { class: 'row' }, h('button', { class: 'btn small rift', onclick: () => void this.openRoom() }, 'Raum eröffnen')),
         h('div', { class: 'row' }, inp, h('button', { class: 'btn small', onclick: () => this.joinRoom(normCode(inp.value)) }, 'Beitreten')),
         h('button', { class: 'btn small ghost', onclick: () => this.showSettings(() => this.showLobby(), 'online') }, 'Eigenen Server einrichten'),
@@ -923,7 +924,7 @@ export class App {
       h(
         'div',
         { class: 'screen loading modebg', style: `background-image:linear-gradient(180deg,rgba(10,8,40,.15) 40%,rgba(10,8,40,.92)),url(assets/modes/${mode}.webp)` },
-        h('div', { class: 'logo' }, 'RIFT', h('span', null, 'ZONE')),
+        h('div', { class: 'logo' }, h('img', { src: 'assets/logo.webp', alt: 'RIFTZONE' })),
         h('div', { class: 'grow' }),
         h('h2', null, MODES[mode].name),
         h('p', { class: 'tip' }, tips[Math.floor(Math.random() * tips.length)]!),
@@ -1137,9 +1138,10 @@ export class App {
 
   showLocker(tab: 'hero' | 'outfit' | 'hat' | 'back' | 'glider' | 'pickaxe' | 'skin' | 'emote' | 'victory' = 'outfit'): void {
     this.current = () => this.showLocker(tab);
-    this.stage.offsetX = -1.3;
+    this.stage.offsetX = -1.15;
     this.stage.setCosmetics(profile.data.cos);
-    this.stage.offsetY = 0.75;
+    this.stage.offsetY = 0.3;
+    this.stage.yaw = tab === 'back' ? 0.5 : Math.PI + 0.35;
     const tabs: [typeof tab, string][] = [
       ['hero', 'Helden'],
       ['outfit', 'Outfit'],
@@ -1153,8 +1155,8 @@ export class App {
     ];
     const grid = h('div', { class: 'grid-items' });
     const cos = profile.data.cos;
-    const item = (name: string, color: number, sub: string, equipped: boolean, locked: boolean, onClick: () => void): HTMLElement =>
-      h('div', { class: `cos-item ${equipped ? 'equipped' : ''} ${locked ? 'locked' : ''}`, onclick: locked ? undefined : onClick }, h('div', { class: 'sw', style: `background:${color ? hex(color) : 'repeating-linear-gradient(45deg,#333 0 6px,#222 6px 12px)'}` }), h('div', { class: 'nm' }, name), h('small', { class: 'muted' }, sub));
+    const item = (name: string, color: number, sub: string, equipped: boolean, locked: boolean, onClick: () => void, img = ''): HTMLElement =>
+      h('button', { class: `cos-item ${equipped ? 'equipped' : ''} ${locked ? 'locked' : ''}`, onclick: locked ? undefined : onClick }, h('span', { class: 'sw', style: `--c:${color ? hex(color) : '#5a5f8a'}` }, img ? h('img', { src: `assets/skins/${img}.webp`, alt: '', loading: 'lazy' }) : ''), h('b', { class: 'nm' }, name), h('small', null, sub));
     const equip = (k: keyof Cosmetics, id: number): void => {
       profile.equip(k, id);
       this.stage.setCosmetics(profile.data.cos);
@@ -1166,18 +1168,18 @@ export class App {
       // Crossover-Helden: Outfit mit eigener Fähigkeit, Riftläufer = eigenes Outfit mit Riftschild
       const curHero = heroOfOutfit(cos.outfit);
       for (const hd of HEROES) {
-        const el = item(`${hd.icon} ${hd.name}`, hd.color, `${hd.world} · ${hd.abilityName}`, curHero === hd.id, false, () => equip('outfit', hd.outfit >= 0 ? hd.outfit : profile.data.lastOutfit ?? 0));
+        const el = item(hd.name, hd.color, `${hd.world} · ${hd.abilityName}`, curHero === hd.id, false, () => equip('outfit', hd.outfit >= 0 ? hd.outfit : profile.data.lastOutfit ?? 0), `o${hd.outfit >= 0 ? hd.outfit : profile.data.lastOutfit ?? 0}`);
         el.title = `${hd.abilityName}: ${hd.text} (Abklingzeit ${hd.cd} s)`;
         grid.append(el);
       }
     }
-    if (tab === 'outfit') OUTFITS.filter((o) => heroOfOutfit(o.id) === 0).forEach((o) => grid.append(item(o.name, o.colors[0], lockTxt(o.level) || RARITY_LABEL[o.rarity]!, cos.outfit === o.id, !profile.unlocked('outfit', o.id), () => equip('outfit', o.id))));
-    if (tab === 'hat') HATS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.hat === o.id, !profile.unlocked('hat', o.id), () => equip('hat', o.id))));
-    if (tab === 'back') BACKS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.back === o.id, !profile.unlocked('back', o.id), () => equip('back', o.id))));
-    if (tab === 'glider') GLIDERS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.glider === o.id, !profile.unlocked('glider', o.id), () => equip('glider', o.id))));
-    if (tab === 'pickaxe') PICKAXES.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.pickaxe === o.id, !profile.unlocked('pickaxe', o.id), () => equip('pickaxe', o.id))));
+    if (tab === 'outfit') OUTFITS.filter((o) => heroOfOutfit(o.id) === 0).forEach((o) => grid.append(item(o.name, o.colors[0], lockTxt(o.level) || RARITY_LABEL[o.rarity]!, cos.outfit === o.id, !profile.unlocked('outfit', o.id), () => equip('outfit', o.id), `o${o.id}`)));
+    if (tab === 'hat') HATS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.hat === o.id, !profile.unlocked('hat', o.id), () => equip('hat', o.id), o.id ? `h${o.id}` : '')));
+    if (tab === 'back') BACKS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.back === o.id, !profile.unlocked('back', o.id), () => equip('back', o.id), o.id ? `b${o.id}` : '')));
+    if (tab === 'glider') GLIDERS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.glider === o.id, !profile.unlocked('glider', o.id), () => equip('glider', o.id), `g${o.id}`)));
+    if (tab === 'pickaxe') PICKAXES.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.pickaxe === o.id, !profile.unlocked('pickaxe', o.id), () => equip('pickaxe', o.id), `p${o.id}`)));
     if (tab === 'skin') SKINS.forEach((c, i) => grid.append(item(`Ton ${i + 1}`, c, '', cos.skin === i, false, () => equip('skin', i))));
-    if (tab === 'victory') VICTORY_POSES.forEach((o) => grid.append(item(o.name, 0xffb02e, lockTxt(o.level), cos.victory === o.id, !profile.unlocked('victory', o.id), () => equip('victory', o.id))));
+    if (tab === 'victory') VICTORY_POSES.forEach((o) => grid.append(item(o.name, 0xffb02e, lockTxt(o.level), cos.victory === o.id, !profile.unlocked('victory', o.id), () => (equip('victory', o.id), this.stage.playEmote(EMOTES.findIndex((e) => e.anim === o.anim))), `e${EMOTES.findIndex((e) => e.anim === o.anim)}`)));
     if (tab === 'emote') {
       EMOTES.forEach((e) => {
         const inWheel = profile.data.emotes.includes(e.id);
@@ -1189,7 +1191,7 @@ export class App {
             profile.save();
             this.stage.playEmote(e.id);
             this.showLocker(tab);
-          }),
+          }, `e${e.id}`),
         );
       });
     }
@@ -1200,26 +1202,22 @@ export class App {
       this.head(tab === 'hero' ? 'hero' : 'locker'),
       h(
         'div',
-        { class: 'content', style: 'justify-content:flex-end' },
+        { class: 'content lk' },
         h(
           'div',
-          { class: 'panel col scroll', style: 'width:min(560px,100%);' },
-          h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Name'), nameIn, h('button', { class: 'btn small', onclick: () => (profile.setName(nameIn.value), toast('Name gespeichert'), this.showLocker(tab)) }, 'Speichern')),
-          h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showLocker(k) }, l))),
+          { class: 'sheet scroll' },
+          h('div', { class: 'tabs' }, (tab === 'hero' ? [] : tabs.slice(1)).map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showLocker(k) }, l))),
+          tab === 'hat' ? h('small', { class: 'muted' }, 'Kopfteile passen auf alle Rifter-Outfits, die Kristallkrone auch auf Helden.') : '',
           tab === 'hero'
             ? h(
                 'div',
                 { class: 'hero-lore' },
                 h('b', null, `${HEROES[heroOfOutfit(cos.outfit)]!.icon} ${HEROES[heroOfOutfit(cos.outfit)]!.abilityName}: `),
                 HEROES[heroOfOutfit(cos.outfit)]!.text,
-                h(
-                  'p',
-                  { class: 'muted' },
-                  `Die Risse der Riftzone reißen Helden aus anderen Welten herein: aus Sagen, Romanen und Mythen. Jeder bringt eine Gabe aus seiner Welt mit. Fähigkeit: ${keyLabel(settings.data.keys.ability)}, am Controller LB + RB, am Handy der runde Heldenknopf. Im Match wechselst du per Riftecho (${keyLabel(settings.data.keys.hero)}, Inventar oder 🌀): im Luftschiff frei, danach außer Kampf mit 2 s Ritual und 60 s Abklingzeit.`,
-                ),
               )
             : '',
           grid,
+            h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Name'), nameIn, h('button', { class: 'btn small', onclick: () => (profile.setName(nameIn.value), toast('Name gespeichert'), this.showLocker(tab)) }, 'Speichern')),
           h('p', { class: 'muted', style: 'font-size:.8rem' }, 'Neue Gegenstände schaltest du mit steigender Stufe frei. Erfahrung gibt es für Platzierung, Ausschaltungen und Herausforderungen.'),
         ),
       ),

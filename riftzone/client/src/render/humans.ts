@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import "../../../../figuren/figuren.js";
 import { BACKS, HATS, OUTFITS, SKINS } from "../../../shared/src/cosmetics";
+import { backModel, hatModel } from "./cosgear";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { Cosmetics } from "../../../shared/src/types";
 
@@ -457,6 +458,9 @@ function rbox(
   return g;
 }
 
+/** Weite der Kopfteile: Outfits mit Helm oder breiter Mütze brauchen mehr Platz */
+const HEAD_FIT = [1.34, 1.3, 1.16, 1.4, 1.3, 1.3, 1.18, 1.34, 1.16, 1.3, 1.2, 1.4, 1.15, 1.2, 1.12, 1.2, 1.4, 1.05];
+
 /** Ausrüstung in der Ruhepose bauen und an die Knochen hängen (Figur blickt nach +z). Nur direkt nach dem Laden aufrufen. */
 export function addGear(f: Fig, cos: Cosmetics): void {
   const B = f.bones;
@@ -479,7 +483,7 @@ export function addGear(f: Fig, cos: Cosmetics): void {
     o.id === 1 || o.id === 4 || o.id === 6 || o.id === 8 || o.id === 11
       ? 0.9
       : 1;
-  const parts: { mesh: THREE.Mesh; bone: THREE.Object3D }[] = [];
+  const parts: { mesh: THREE.Object3D; bone: THREE.Object3D }[] = [];
   const add = (
     g: THREE.BufferGeometry,
     m: THREE.Material,
@@ -497,26 +501,19 @@ export function addGear(f: Fig, cos: Cosmetics): void {
   };
   if (f.real) {
     // realistische Figur trägt eigene Kleidung: nur Rückenteil ergänzen
-    if (cos.back > 0) {
-      const bc = BACKS[cos.back]?.color ?? 0x8a5a33;
-      const glow = cos.back === 2 || cos.back === 3 || cos.back === 5;
-      const vy = pv.y + (nk.y - pv.y) * 0.55;
-      add(
-        rbox(0.3, 0.38, 0.16, 0.05),
-        gearMat(bc, false, 0.8),
-        0,
-        vy,
-        ch.z - 0.2,
-        spine,
-      );
-      add(
-        rbox(0.26, 0.025, 0.012, 0.005),
-        gearMat(glow ? bc : acc, true),
-        0,
-        vy + 0.08,
-        ch.z - 0.285,
-        spine,
-      );
+    const group = (g: THREE.Group | null, x: number, y: number, z: number, bone: THREE.Object3D): void => {
+      if (!g) return;
+      g.position.set(x, y, z);
+      g.traverse((m) => (m.castShadow = true));
+      parts.push({ mesh: g, bone });
+    };
+    group(backModel(cos.back), 0, pv.y + (nk.y - pv.y) * 0.62, ch.z - 0.13, spine);
+    const head = B.head ?? B.Head;
+    if (head && cos.hat > 0) {
+      const hp = P(head);
+      // Helden und Fantasie-Figuren tragen eigenen Kopfschmuck: dort nur die schwebende Krone
+      if (cos.hat === 5) group(hatModel(5, Math.max(0.2, f.height - hp.y)), 0, hp.y, hp.z + 0.02, head);
+      else if (cos.outfit < 18) group(hatModel(cos.hat, f.height - hp.y, HEAD_FIT[cos.outfit] ?? 1.2), 0, hp.y, hp.z + 0.025, head);
     }
   } else {
     // Weste: Rumpf von der Brust bis knapp über die Hüfte, mit Taschen und Leuchtstreifen

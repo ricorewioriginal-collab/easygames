@@ -368,6 +368,14 @@ button.quest {
   padding: 0 !important;
   backdrop-filter: none;
 }
+
+.sheet .panel {
+  box-shadow: none;
+}
+.tier b {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
 .sheet .panel::before {
   display: none;
 }
@@ -663,11 +671,209 @@ button.quest {
     display: none;
   }
 }
-/* Google-Knopf: im Hochformat unter die Reiter, damit er nichts verdeckt */
+/* Google-Knopf nur auf der Startseite der Lobby, im Hochformat unter den Reitern */
+body:not(.acc) > button[aria-label^='Mit Google'] {
+  display: none !important;
+}
 @media (max-width: 900px) and (orientation: portrait) {
-  body > button[aria-label='Mit Google speichern'],
-  body > button[aria-label^='Google'] {
+  body > button[aria-label^='Mit Google'] {
     top: calc(136px + env(safe-area-inset-top)) !important;
     bottom: auto !important;
+  }
+}
+/* Schriftzug als Bild */
+.logo img {
+  display: block;
+  width: 100%;
+}
+.lhead .logo {
+  width: clamp(104px, 13vw, 150px);
+  flex: none;
+}
+.title .logo.big {
+  width: min(620px, 88vw);
+  filter: none;
+}
+.modebg .logo {
+  width: min(220px, 46vw);
+  filter: none;
+}
+img.boot-logo {
+  width: min(520px, 80vw);
+  filter: none;
+}
+@media (max-height: 520px) {
+  .title .logo.big {
+    width: min(460px, 60vw);
+  }
+  .lhead .logo {
+    width: 92px;
+  }
+}
+
+/* Spind */
+.sheet {
+  min-height: 0;
+}
+.sheet > * {
+  flex: none;
+}
+.row.nw {
+  flex-wrap: nowrap;
+}
+.lob .btn.small,
+.result .btn.small {
+  font: 800 1rem 'Saira Condensed', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  background: rgba(255, 255, 255, 0.13);
+  border: 0;
+  box-shadow: none;
+  color: #fff;
+  min-height: 42px;
+}
+.lob .btn.small.sel,
+.lob .btn.small.rift {
+  background: #fff;
+  color: #14102f;
+}
+.lob .btn.small.danger {
+  background: #b3203f;
+}
+.lob .btn.small[disabled] {
+  opacity: 0.45;
+}
+.lob h2,
+.lob h3 {
+  font-family: 'Saira Condensed', system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+.lk {
+  align-items: stretch;
+}
+.lk .sheet {
+  width: min(560px, 100%);
+}
+.lob .tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  touch-action: pan-x;
+  scrollbar-width: none;
+  margin: 0;
+}
+.lob .tabs .btn {
+  flex: none;
+}
+.lob .grid-items {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.lob .cos-item {
+  appearance: none;
+  border: 0;
+  clip-path: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  text-align: left;
+  padding: 0 0 9px;
+  overflow: hidden;
+  cursor: pointer;
+  font: 600 0.82rem/1.2 system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  box-shadow: none;
+}
+.lob .cos-item .sw,
+.tier .sw {
+  position: relative;
+  display: block;
+  height: 112px;
+  margin: 0;
+  clip-path: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 45%, #7d74e8), color-mix(in srgb, var(--c) 40%, #2b2080) 85%);
+}
+.lob .cos-item .sw img,
+.tier .sw img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  transform: translateX(-50%);
+}
+.lob .cos-item .nm {
+  display: block;
+  margin: 8px 9px 2px;
+  font-weight: 700;
+}
+.lob .cos-item small {
+  display: block;
+  margin: 0 9px;
+  color: #c3c8f5;
+  font-size: 0.76rem;
+}
+.lob .cos-item.equipped {
+  outline: 3px solid #ffdf2e;
+  outline-offset: -3px;
+}
+.lob .cos-item.locked {
+  opacity: 1;
+  cursor: default;
+}
+.lob .cos-item.locked .sw img {
+  filter: brightness(0.35) saturate(0.3);
+}
+.tier .sw {
+  height: 96px;
+}
+.tier:not(.got) .sw {
+  filter: none;
+}
+.tier:not(.got) .sw img {
+  filter: brightness(0.75);
+}
+.lob .hero-lore {
+  border: 0;
+  clip-path: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0;
+}
+.lob .stat {
+  border: 0;
+  clip-path: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.lob > .content > .panel {
+  background: rgba(20, 14, 68, 0.9);
+  border: 0;
+  clip-path: none;
+  border-radius: 18px;
+}
+.lob > .content > .panel::before {
+  display: none;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .lk {
+    align-items: flex-end;
+    margin-top: auto;
+    flex: none;
+    height: 58%;
+  }
+  .lk .sheet {
+    max-height: 100%;
+  }
+}
+@media (max-height: 520px) {
+  .lk .sheet {
+    width: 56%;
   }
 }
