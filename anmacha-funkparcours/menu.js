@@ -8,9 +8,12 @@ const pads = () => (navigator.getGamepads ? [...navigator.getGamepads()].filter(
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const ICON = {
   show: svg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>'),
+  race: svg('<path d="M5 21V4M5 4h13l-3 4 3 4H5"/><path d="M9 4v8M13 4v8M5 8h11"/>'),
+  burg: svg('<path d="M4 21V9h2V6h2v3h2V6h4v3h2V6h2v3h2v12z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5M12 6V2l4 1.5L12 5"/>'),
+  netz: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
   train: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3M19 6l1.5-1.5"/>'),
   chars: svg('<circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="8.5" r="2.6"/><path d="M16.5 14.2A5 5 0 0 1 21.5 19"/>'),
-  pair: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+  pair: svg('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'),
   rules: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5M9 8h7M9 11.5h5"/>'),
   sound: svg('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),
   mute: svg('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>'),
@@ -62,7 +65,7 @@ export function createUI({ SFX, Audio_, touch, onMenu, panel, onPause, custom = 
   // ------------------------------------------------------------ Navigation in Dialogen und Bildschirmen
   // Ebene von oben nach unten: Dialoge, Karte, Einrichtung, Menü. Liefert [Container, Zurück-Knopf].
   function layer() {
-    for (const [id, back] of [['err', null], ['pause', 'bResume'], ['rules', 'rulesOk'], ['pair', 'bPairOk'], ['pick', 'bPickOk'], ['card', null], ['setup', 'bSetBack']]) { const el = $(id); if (el && !el.hidden) return [el, back]; }
+    for (const [id, back] of [['err', null], ['pause', 'bResume'], ['rules', 'rulesOk'], ['pair', 'bPairOk'], ['netz', 'bNetzX'], ['pick', 'bPickOk'], ['card', null], ['setup', 'bSetBack']]) { const el = $(id); if (el && !el.hidden) return [el, back]; }
     return null;
   }
   function nav(k) {
