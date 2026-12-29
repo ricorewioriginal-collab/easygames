@@ -150,14 +150,14 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r, y) => collide(a, p, r, y), travel: d => travel(d), today, chatSay: t => sendText(t), openMap: () => openMap(), setRadio: x => setRadio(x), rebuild: () => rebuildPlayer(), showTalk: () => showTalk() };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Regen.init(ctx); RW.Kino.init(ctx); RW.Film.init(ctx); RW.Fahr.init(ctx); ctx.touch = touch; RW.Zwei.init(ctx); RW.Lan.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Modern.init(ctx); RW.Rad.init(ctx); RW.Koerper.init(ctx); RW.Stil.init(ctx); RW.Volk.init(ctx); RW.Insel.init(ctx); RW.Star.init(ctx); RW.Macht.init(ctx); RW.Schiff.init(ctx); RW.Szene2.init(ctx); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
+    RW.Next.init(); RW.Gesicht.init(ctx); RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Regen.init(ctx); RW.Kino.init(ctx); RW.Film.init(ctx); RW.Fahr.init(ctx); ctx.touch = touch; RW.Zwei.init(ctx); RW.Lan.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Modern.init(ctx); RW.Rad.init(ctx); RW.Koerper.init(ctx); RW.Stil.init(ctx); RW.Volk.init(ctx); RW.Insel.init(ctx); RW.Star.init(ctx); RW.Macht.init(ctx); RW.Schiff.init(ctx); RW.Szene2.init(ctx); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Hack.init(ctx); RW.Tuning.init(ctx); RW.Wucht.init(ctx); RW.Randale.init(ctx); RW.Tasten.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
     G.player = await makePlayer();
     await enter('city', S.pos);
     spawnSparks();
-    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Schilder.build(G.areas.city); RW.Tempo.start(G.areas.city); RW.Regen.build(G.areas.city); RW.Tempo.warm();
+    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Schilder.build(G.areas.city); RW.Next.build(G.areas.city); RW.Hack.build(G.areas.city); RW.Tuning.build(G.areas.city); RW.Wucht.build(G.areas.city); RW.Randale.build(G.areas.city); RW.Tempo.start(G.areas.city); RW.Regen.build(G.areas.city); RW.Tempo.warm();
     progress(1, 'Fertig!');
     $('loading').hidden = true; $('pTitle').classList.add('ready');
     $('titleName').value = S.name || ''; nameSync(); { const nt = setInterval(() => { if (G.started) return clearInterval(nt); nameSync(); }, 2500); }
@@ -444,6 +444,7 @@
         // Action-Modus mit Waffe: RT schießt, LB/RB wechselt; im Flugauto: X steigt, LT sinkt
         const armed = RW.Action.on() && RW.Action.state.drawn !== 'fist', flying = !!(G.drive && G.drive.fly);
         inp.padFire = armed && bt(7); inp.padUp = flying && bt(2); inp.padDown = flying && bt(6); inp.padSprint = (!armed && bt(7)) || bt(10);
+        if (pressed(11)) RW.Hack.ein(); if (RW.Hack.an) { for (const [b, i] of [[0, 0], [2, 1], [3, 2]]) if (pressed(b)) RW.Hack.wahl(i); if (pressed(1)) RW.Hack.aus(); for (let i = 0; i < 17; i++) padPrev[i] = bt(i); break; }
         if (pressed(0)) runCmd(G.cmdSel);   // A: gewählter Befehl
         if (pressed(1)) back();              // B: zurück / Menü
         if (pressed(2)) { if (G.build) { RW.Build.rotate(); renderCmd(); } else if (!flying) jump(); }              // X: springen (Baumodus: drehen)
@@ -462,6 +463,7 @@
     if (!G.area || !G.player) return null;
     const p = G.player.pos; let best = null, bd = 1e9;
     if (RW.Action.frozen) return null;
+    if (G.drive && RW.Tuning.nah()) return { kind: 'tune', label: '🔧 Auto umbauen' };
     if (G.drive) return G.drive.air ? null : { kind: 'exitcar', label: '🚶 Aussteigen' };
     { const m = RW.Story.near(p) || (G.up || G.glide ? null : RW.Reise.near(p) || RW.Rad.near(p) || RW.Star.near(p) || RW.Volk.near(p) || RW.Podcast.near(p) || RW.Faden.near(p) || RW.Welt.near(p) || RW.Unter.near(p) || RW.Strasse.near(p) || RW.Leben.near(p)); if (m) return m; }
     if (G.build || G.glide) return null;
@@ -482,7 +484,7 @@
     const n = G.near;
     return [
       { icon: '✋', label: n ? n.label : 'Aktion', dis: !n, run: act, act: true },
-      { icon: '📱', label: 'Handy', run: () => RW.Handy.open() }, ...RW.Welt.cmds(), ...RW.Podcast.cmds(), { icon: '🧸', label: 'Spielzeugkiste', run: () => RW.Welt.box() },
+      { icon: '📱', label: 'Handy', run: () => RW.Handy.open() }, { icon: '👁️', label: 'Durchblick (Stadt hacken)', run: () => RW.Hack.ein() }, ...RW.Tuning.cmds(), ...RW.Welt.cmds(), ...RW.Podcast.cmds(), { icon: '🧸', label: 'Spielzeugkiste', run: () => RW.Welt.box() },
       ...RW.Rad.cmds(), ...RW.Koerper.cmds(), ...RW.Macht.cmds(), ...RW.Szene2.cmds(), ...RW.Action.cmds(), ...RW.Leben.cmds(), ...RW.Knast.cmds(), ...RW.Unter.cmds(), ...RW.Story.cmds(),
       ...RW.Snacks.cmds(),
       { icon: '💃', label: 'Tanzen', run: () => RW.Disco.toggle() },
@@ -523,7 +525,7 @@
     if (it.kind === 'buildStart') return RW.Build.start();
     if (it.kind === 'wc') return RW.Life.doInt('toilet');
     if (it.kind === 'car') return carIn(it.car);
-    if (it.kind === 'exitcar') return carOut();
+    if (it.kind === 'exitcar') return carOut(); if (it.kind === 'tune') return RW.Tuning.auf(G.drive);
     if (it.kind === 'door') { G.lastDoor = it; return enter(it.to === 'club' ? 'club:' + it.station : it.to); }
     if (it.kind === 'exit') return enter('city', G.area.visit ? null : exitSpot(G.area));
     if (RW.Rad.act(it) || RW.Volk.act(it) || RW.Star.act(it) || RW.Podcast.act(it) || RW.Faden.act(it) || RW.Welt.act(it) || RW.Strasse.act(it) || RW.Leben.act(it) || RW.Knast.act(it) || RW.Unter.act(it) || RW.Pride.act(it)) return;
@@ -757,6 +759,7 @@
   // Sprechblasen über Figuren (HTML, scharf auf jedem Bildschirm)
   const bubbles = new Map();
   function bubble(owner, txt, ms) {
+    if (owner && owner.fig && /[a-zäöü]{2}/i.test(txt)) RW.Gesicht.rede(owner.fig, Math.min(ms || 3, .4 + String(txt).length * .06));
     let b = bubbles.get(owner);
     if (!b) { b = { el: document.createElement('div') }; b.el.className = 'bubble'; $('labels').appendChild(b.el); bubbles.set(owner, b); }
     b.el.textContent = txt; b.until = G.t + (ms || 4) ; b.el.hidden = false;
@@ -1218,7 +1221,7 @@
     p.swimming = inWater && p.y <= gy + 0.05;
     if (p.landT > 0) p.landT -= dt;
     // Bewegung abspielen
-    if (G.act) { /* Haltung kommt aus RW.Life */ } else if (!p.emote && !p.landT) {
+    if (G.act) { /* Haltung kommt aus RW.Life */ } else if (!p.emote && !(p.landT > 0)) {
       const anim = p.swimming ? 'swim' : p.y > gy + 0.05 ? 'jump' : sp > 4.5 ? 'sprint' : sp > 2.6 ? 'jog' : sp > 0.3 ? 'walk' : 'idle';
       if (p.swimming) p.fig.speed(sp > 0.3 ? 1 : 0.35);
       if (p.fig.curName !== anim && !(p.jumping && p.fig.curName === 'jumpStart' && p.vy > 2)) p.fig.play(anim, { fade: 0.15 });
@@ -1384,7 +1387,7 @@
     readPad(dt); RW.Reise.tick(dt); RW.Reise.pre(); RW.Stadt.tick(dt); RW.Vice.tick(dt); RW.Sport.tick(dt); RW.Disco.tick(dt); RW.UI.tick(dt); RW.Talk.tick(dt);
     if (dt > 0.045) { const n = Math.ceil(dt / 0.034); for (let i = 0; i < n; i++) updatePlayer(dt / n); } else updatePlayer(dt);   // langsame Bilder: in kleinen Schritten, damit man in Echtzeit läuft und an nichts vorbeirutscht
     RW.Zwei.tick(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); RW.Leben.tick(dt); RW.Strasse.tick(dt); RW.Modern.tick(dt); RW.Rad.tick(dt); RW.Volk.tick(dt); RW.Insel.tick(dt, G.t); RW.Star.tick(dt); RW.Macht.tick(dt); RW.Schiff.tick(dt); RW.Szene2.tick(dt); RW.Knast.tick(dt); RW.Unter.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
-    RW.Action.tick(dt); RW.Story.tick(dt); RW.Szene.tick(dt); RW.Pride.tick(dt); RW.Podcast.tick(dt); RW.Koop.tick(dt); RW.Welt.tick(dt); RW.Faden.tick(dt); RW.Handy.tick(dt);
+    RW.Action.tick(dt); RW.Story.tick(dt); RW.Szene.tick(dt); RW.Pride.tick(dt); RW.Podcast.tick(dt); RW.Koop.tick(dt); RW.Welt.tick(dt); RW.Faden.tick(dt); RW.Handy.tick(dt); RW.Hack.tick(dt); RW.Tuning.tick(dt); RW.Wucht.tick(dt); RW.Randale.tick(dt); RW.Tasten.tick();
     for (const u of G.area.updates) u(dt, G.t);
     dayT -= dt; if (dayT <= 0 && G.area.light) { dayT = 20; E.applyDay(G.area, E.dayFactor(new Date())); }
     // Schatten folgen der Figur (große offene Stadt): Sonne samt Ziel mit dem Spieler mitführen, auf 4 m gerastert gegen Flimmern
@@ -1394,7 +1397,7 @@
       if (z !== G.zone) { G.zone = z; $('area').textContent = z ? (z.icon || '📍') + ' ' + z.name : areaName(a); setRadio(z && z.station ? z.station : areaStation(a)); if (z) toast((z.icon || '📍') + ' ' + z.name + (z.hint ? ' – ' + z.hint : ''), 2600); } }
     RW.Koerper.tick(dt); RW.Stil.tick(dt); updateCamera(dt); if (G.area.sky && G.area.id === 'city') G.area.sky.position.set(E.camera.position.x, 0, E.camera.position.z); if (G.roll) E.camera.rotateZ(G.roll); if (G.shake) { E.camera.position.y += (Math.random() - .5) * G.shake; G.shake = 0; }
     for (const [owner, b] of bubbles) { const o = owner.fig && owner.fig.root; if (!o || G.t > b.until || !o.visible || !o.parent) { b.el.hidden = true; continue; } b.el.hidden = false; placeLabel(b.el, o, 2.45); }
-    RW.Leben.nach(); RW.Strasse.nach(); RW.Rad.nach(dt); RW.Koerper.nach(dt); RW.Unter.kamera(); RW.Kino.tick(dt); RW.Fahr.tick(dt); RW.Tempo.tick(dt); RW.Regen.tick(dt); RW.Lan.tick(dt); if (RW.Zwei.da) RW.Zwei.bild(dt); else E.render(); RW.EscMuseum.post(); RW.Screen3D.post(); RW.Tempo.ende(performance.now() - now);
+    RW.Leben.nach(); RW.Strasse.nach(); RW.Rad.nach(dt); RW.Koerper.nach(dt); RW.Unter.kamera(); RW.Kino.tick(dt); RW.Fahr.tick(dt); RW.Next.tick(dt); E.frei = !!(G.area.sky && !G.indoor && G.area.id === 'city'); RW.Tempo.tick(dt); RW.Regen.tick(dt); RW.Lan.tick(dt); if (RW.Zwei.da) RW.Zwei.bild(dt); else E.render(); RW.EscMuseum.post(); RW.Screen3D.post(); RW.Tempo.ende(performance.now() - now);
   }
 
   // ---------------------------------------------------------------- Knöpfe verdrahten

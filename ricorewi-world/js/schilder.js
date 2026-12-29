@@ -32,5 +32,5 @@
       } }
     b.done(); RW.Schilder.n = n;
   }
-  RW.Schilder = { build };
+  RW.Schilder = { build, get mat() { return mat; } };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -13,7 +13,7 @@
     // Sparsamer Weg für Handy, Tablet, Fernseher: direkt auf den Bildschirm zeichnen statt über große HDR-Zwischenbilder (dort bremst der Speicher, nicht die Rechenleistung)
     E.handy = quality === 0 || quality === 1 && (E.spar || !root.matchMedia || root.matchMedia('(pointer: coarse)').matches || !root.matchMedia('(pointer: fine)').matches);   // auch Fernseher, „Schnell“ und Rechner, die vorher zu langsam waren if (E.handy) handyLook();
     // Lampenlicht auf Straßen glänzt, brennt aber nicht mehr zu weißen Flecken aus
-    for (const k of ['standard', 'physical']) { const l = T.ShaderLib[k]; if (l && !l.fragmentShader.includes('glanzDeckel')) l.fragmentShader = l.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n float glanzDeckel = mix( 6.0, 0.22, smoothstep( 0.2, 0.5, material.specularRoughness ) ); reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / glanzDeckel;'); }
+    for (const k of ['standard', 'physical']) { const l = T.ShaderLib[k]; if (l && !l.fragmentShader.includes('glanzDeckel')) l.fragmentShader = l.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n float glanzDeckel = mix( 6.0, 0.22, smoothstep( 0.2, 0.5, material.specularRoughness ) ); reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / glanzDeckel;\n #ifdef RUHIG\n reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, vec3( 0.2 ) );\n #endif'); }
     const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance', alpha: true });
     r.setClearColor(0x000000, 1);   // deckend; nur „Leinwand-Löcher“ (Kino-Video dahinter) schreiben Alpha 0
     r.setPixelRatio(Math.min(root.devicePixelRatio || 1, [1, 1.5, 2][quality]));
@@ -65,27 +65,51 @@
     const type = T.HalfFloatType, mk = (w, h) => new T.WebGLRenderTarget(w, h, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false });
     const scene = gl2 && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, stencilBuffer: true }) : new T.WebGLRenderTarget(1, 1, { type, minFilter: T.LinearFilter, magFilter: T.LinearFilter, stencilBuffer: true });
     if (scene.samples != null) scene.samples = 4;
+    // Tiefe des Bildes: für Schatten in Ecken, Dunst, Sonnenstrahlen und Kino-Unschärfe
+    if (gl2 && E.q > 0) { scene.depthTexture = new T.DepthTexture(1, 1); scene.depthTexture.format = T.DepthStencilFormat; scene.depthTexture.type = T.UnsignedInt248Type; }
     const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(quad);
     const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
     const bright = new T.ShaderMaterial({ uniforms: { t: { value: null }, th: { value: 1.0 } }, vertexShader: vs, depthTest: false, depthWrite: false,
       fragmentShader: 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(th, th + 0.6, l), 1.0); }' });
     const blur = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false,
       fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * 0.227; c += (texture2D(t, vUv + d * 1.385).rgb + texture2D(t, vUv - d * 1.385).rgb) * 0.316; c += (texture2D(t, vUv + d * 3.231).rgb + texture2D(t, vUv - d * 3.231).rgb) * 0.07; gl_FragColor = vec4(c, 1.0); }' });
-    const comp = new T.ShaderMaterial({ uniforms: { t: { value: null }, b1: { value: null }, b2: { value: null }, ex: { value: 1.05 }, k: { value: 0.75 }, vig: { value: 0.22 }, gr: { value: new T.Vector3(.5, 0, 1.12) } }, vertexShader: vs, depthTest: false, depthWrite: false,
+    const TIEFE = 'uniform sampler2D d; uniform vec2 nf; float tief(vec2 u){ float z = texture2D(d, u).r * 2.0 - 1.0; return 2.0 * nf.x * nf.y / (nf.y + nf.x - z * (nf.y - nf.x)); }';
+    // Umgebungsverdeckung in halber Auflösung: dunkelt Ecken, Traufen, Fugen und den Boden unter Autos und Figuren ab
+    const ao = new T.ShaderMaterial({ uniforms: { d: { value: null }, nf: { value: new T.Vector2(.1, 900) }, tn: { value: new T.Vector2() }, px: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, defines: { N: E.q > 1 ? 14 : 9 }, extensions: { derivatives: true },
+      fragmentShader: TIEFE + `uniform vec2 tn, px; varying vec2 vUv; vec3 ort(vec2 u, float z){ return vec3((u * 2.0 - 1.0) * tn * z, -z); }
+        void main(){ float z = tief(vUv); if (z > 120.0) { gl_FragColor = vec4(1.0, z, 0.0, 1.0); return; } vec3 p = ort(vUv, z), a = ort(vUv + vec2(px.x, 0.0), tief(vUv + vec2(px.x, 0.0))) - p, a2 = p - ort(vUv - vec2(px.x, 0.0), tief(vUv - vec2(px.x, 0.0))), b = ort(vUv + vec2(0.0, px.y), tief(vUv + vec2(0.0, px.y))) - p, b2 = p - ort(vUv - vec2(0.0, px.y), tief(vUv - vec2(0.0, px.y)));
+          vec3 n = normalize(cross(abs(a.z) < abs(a2.z) ? a : a2, abs(b.z) < abs(b2.z) ? b : b2)); float w = fract(52.9829 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.283, o = 0.0, R = 0.95, rs = min(0.16, R / (z * tn.y) * 0.5);
+          for (int i = 0; i < N; i++) { float f = (float(i) + 0.5) / float(N), q = w + float(i) * 2.4; vec2 u = vUv + vec2(cos(q) * tn.y / tn.x, sin(q)) * rs * f; float zz = tief(u); vec3 v = ort(u, zz) - p; float l2 = dot(v, v); o += max(0.0, dot(v, n) - 0.035 - z * 0.004) / (l2 + 0.06) * (1.0 - smoothstep(R * 0.8, R * 1.8, sqrt(l2))); }
+          gl_FragColor = vec4(clamp(1.0 - o * 1.15 / float(N) * mix(1.0, 0.0, smoothstep(60.0, 120.0, z)), 0.0, 1.0), z, 0.0, 1.0); }` });
+    const aoB = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec2 m = texture2D(t, vUv).rg; float s = m.r, w = 1.0; for (int i = -3; i <= 3; i++) { if (i == 0) continue; vec2 q = texture2D(t, vUv + d * float(i)).rg; float g = exp(-abs(q.g - m.g) / (0.05 + m.g * 0.02)) * (1.0 - abs(float(i)) * 0.2); s += q.r * g; w += g; } gl_FragColor = vec4(s / w, m.g, 0.0, 1.0); }' });
+    // Sonnenstrahlen: heller Himmel um die Sonne, vom Vordergrund verdeckt, in Viertelauflösung nach außen gezogen
+    const str = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: null }, nf: { value: new T.Vector2(.1, 900) }, s: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: TIEFE + 'uniform sampler2D t; uniform vec2 s; varying vec2 vUv; void main(){ vec2 st = (s - vUv) / 26.0, u = vUv; float j = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))); u += st * j; float o = 0.0, w = 1.0; for (int i = 0; i < 26; i++) { if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) { float h = step(400.0, tief(u)); vec2 q = (u - s) * vec2(1.7, 1.0); o += h * w * exp(-dot(q, q) * 5.0); } w *= 0.955; u += st; } gl_FragColor = vec4(vec3(o / 15.0), 1.0); }' });
+    const comp = new T.ShaderMaterial({ defines: scene.depthTexture ? { TIEF: 1 } : {}, uniforms: { t: { value: null }, b1: { value: null }, b2: { value: null }, ex: { value: 1.05 }, k: { value: 0.75 }, vig: { value: 0.22 }, gr: { value: new T.Vector3(.5, 0, 1.12) }, d: { value: null }, a: { value: null }, r: { value: null }, nf: { value: new T.Vector2(.1, 900) }, ds: { value: new T.Vector4(0, 0, 0, 0) }, dc: { value: new T.Color() }, sc: { value: new T.Color() }, sk: { value: 0 }, fo: { value: new T.Vector3(0, 0, 0) }, asp: { value: 1.7 } }, vertexShader: vs, depthTest: false, depthWrite: false,
       fragmentShader: `uniform sampler2D t, b1, b2; uniform float ex, k, vig; uniform vec3 gr; varying vec2 vUv;
+        #ifdef TIEF
+        ` + TIEFE + ` uniform sampler2D a, r; uniform vec4 ds; uniform vec3 dc, sc, fo; uniform float sk, asp;
+        #endif
+
         vec3 RRTAndODTFit(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
         vec3 aces(vec3 c){ const mat3 i = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777); const mat3 o = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602); c *= ex / 0.6; c = i * c; c = RRTAndODTFit(c); c = o * c; return clamp(c, 0.0, 1.0); }
         vec3 srgb(vec3 c){ return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
-        void main(){ vec4 s = texture2D(t, vUv); vec3 c = s.rgb + (texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb) * k; float a = clamp(s.a, 0.0, 1.0);
+        void main(){ vec4 s = texture2D(t, vUv); vec3 c = s.rgb; float al = clamp(s.a, 0.0, 1.0);
+          #ifdef TIEF
+          float z = tief(vUv);
+          if (fo.z > 0.01) { float cz = clamp(abs(z - fo.x) / max(z, 0.1) * 2.4 - fo.y, 0.0, 1.0) * fo.z; if (cz > 0.02) { vec3 q = c; float w = 1.0; for (int i = 0; i < 18; i++) { float f = sqrt((float(i) + 0.5) / 18.0) * cz * 0.011, g = float(i) * 2.4; vec2 u = vUv + vec2(cos(g) / asp, sin(g)) * f; float zz = tief(u), m = zz < z - 0.6 && abs(zz - fo.x) < 0.8 ? 0.0 : 1.0; q += min(texture2D(t, u).rgb, vec3(6.0)) * m; w += m; } c = q / w; } }
+          if (z < 300.0) { c *= mix(1.0, texture2D(a, vUv).r, ds.w); float dn = 1.0 - exp(-max(0.0, z - ds.y) * ds.x); c = mix(c, dc, dn * ds.z); }
+          c += sc * texture2D(r, vUv).r * sk;
+          #endif
+          c += (texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb) * k;
           c = aces(c);
           { float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(vec3(0.0), mix(vec3(l), c, gr.z)); float lo = 1.0 - smoothstep(0.0, 0.32, l), hi = smoothstep(0.18, 0.85, l); c *= mix(vec3(1.0), vec3(0.90, 0.98, 1.14), lo * gr.x); c *= mix(vec3(1.0), vec3(1.10, 0.985, 0.94), hi * gr.x); c = mix(c, c * vec3(1.06, 0.95, 1.06) + vec3(0.010, 0.0, 0.018) * lo, gr.y); }   // Farbabstimmung: kühle Schatten, warme Lichter, abends Magenta
-          vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; gl_FragColor = vec4(srgb(c) * a, a); }` });
-    return { scene, a1: mk(1, 1), a2: mk(1, 1), b1: mk(1, 1), b2: mk(1, 1), quad, sc, cam, bright, blur, comp, w: 0, h: 0 };
+          vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; gl_FragColor = vec4(srgb(c) * al, al); }` });
+    return { scene, a1: mk(1, 1), a2: mk(1, 1), b1: mk(1, 1), b2: mk(1, 1), quad, sc, cam, bright, blur, comp, ao, aoB, str, o1: mk(1, 1), o2: mk(1, 1), r1: mk(1, 1), w: 0, h: 0 };
   }
   function fxSize() {
     const r = E.renderer, v = r.getDrawingBufferSize(new T.Vector2()), w = Math.max(1, v.x), h = Math.max(1, v.y);
     if (FX.w === w && FX.h === h) return; FX.w = w; FX.h = h;
-    FX.scene.setSize(w, h); FX.a1.setSize(w >> 1, h >> 1); FX.a2.setSize(w >> 1, h >> 1); FX.b1.setSize(w >> 2, h >> 2); FX.b2.setSize(w >> 2, h >> 2);
+    FX.scene.setSize(w, h); FX.a1.setSize(w >> 1, h >> 1); FX.a2.setSize(w >> 1, h >> 1); FX.b1.setSize(w >> 2, h >> 2); FX.b2.setSize(w >> 2, h >> 2); FX.o1.setSize(w >> 1, h >> 1); FX.o2.setSize(w >> 1, h >> 1); FX.r1.setSize(w >> 2, h >> 2);
   }
   const pass = (m, target) => { FX.quad.material = m; E.renderer.setRenderTarget(target); E.renderer.render(FX.sc, FX.cam); };
   E.render = function () {
@@ -100,8 +124,16 @@
     FX.bright.uniforms.t.value = FX.a1.texture; FX.bright.uniforms.th.value = 0; pass(FX.bright, FX.b1);
     blurTo(FX.b1, FX.b2, FX.w >> 2, FX.h >> 2, 1.6, 0); blurTo(FX.b2, FX.b1, FX.w >> 2, FX.h >> 2, 0, 1.6);
     FX.comp.uniforms.t.value = FX.scene.texture; FX.comp.uniforms.b1.value = FX.a1.texture; FX.comp.uniforms.b2.value = FX.b1.texture; FX.comp.uniforms.ex.value = r.toneMappingExposure; if (E.grade) FX.comp.uniforms.gr.value.copy(E.grade); FX.comp.uniforms.k.value = E.bloomK == null ? 0.75 : E.bloomK;
+    if (FX.scene.depthTexture) raum(r);
     pass(FX.comp, null);
   };
+  /** Raumtiefe: Verdeckung, Dunst, Sonnenstrahlen, Schärfe (E.fokus = { d: Abstand, k: Stärke } für Zwischensequenzen) */
+  const sv = new T.Vector3(), sf = new T.Vector3(); function raum(r) {
+    const c = E.camera, u = FX.comp.uniforms, dt = FX.scene.depthTexture, w = FX.w, h = FX.h, ty = Math.tan(c.fov * Math.PI / 360) / (c.zoom || 1), frei = E.frei !== false && E.stimmung, st = E.stimmung || {}; u.d.value = dt; u.nf.value.set(c.near, c.far); u.asp.value = c.aspect;
+    FX.ao.uniforms.d.value = dt; FX.ao.uniforms.nf.value.set(c.near, c.far); FX.ao.uniforms.tn.value.set(ty * c.aspect, ty); FX.ao.uniforms.px.value.set(1 / w, 1 / h); const an = !(E.ruhig > 1); if (an) { pass(FX.ao, FX.o1); FX.aoB.uniforms.t.value = FX.o1.texture; FX.aoB.uniforms.d.value.set(2 / w, 0); pass(FX.aoB, FX.o2); FX.aoB.uniforms.t.value = FX.o2.texture; FX.aoB.uniforms.d.value.set(0, 2 / h); pass(FX.aoB, FX.o1); } u.a.value = FX.o1.texture;
+    const d = u.ds.value; d.set(st.dichte || 0, 14, frei ? st.dunst || 0 : 0, an ? .92 : 0); if (st.farbe) u.dc.value.copy(st.farbe); let k = 0; if (frei && st.sonne && st.strahl > .01) { c.getWorldDirection(sf); const f = sf.dot(st.sonne); if (f > .12) { sv.copy(st.sonne).multiplyScalar(300).add(c.position).project(c); k = Math.min(1, (f - .12) * 2.4) * st.strahl * Math.max(0, 1 - Math.max(0, Math.max(Math.abs(sv.x), Math.abs(sv.y)) - 1) * 1.1); if (k > .01) { FX.str.uniforms.t.value = FX.scene.texture; FX.str.uniforms.d.value = dt; FX.str.uniforms.nf.value.set(c.near, c.far); FX.str.uniforms.s.value.set(sv.x * .5 + .5, sv.y * .5 + .5); pass(FX.str, FX.r1); u.sc.value.copy(st.licht); } } }
+    u.sk.value = k > .01 ? k : 0; u.r.value = FX.r1.texture; const fo = E.fokus; u.fo.value.set(fo ? fo.d : 5, .55, fo ? fo.k : 0);
+  }
   /** Belichtung samt Abendton und Regengrau für die Farbrechnung im Material (js/regen.js zeichnet damit auch das Spiegelbild) */
   E.belichtung = () => { const ex = E.renderer.toneMappingExposure; return E.handy ? ex + 4 * (Math.max(0, Math.min(10, Math.round((E.grade ? E.grade.y : 0) * 10))) + 11 * Math.round((RW.Regen ? RW.Regen.k : 0) * 8)) : ex; };
   E.fxReady = () => !!FX;
@@ -252,7 +284,7 @@
     L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.75;
     L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.42 + f * 0.12 + Math.max(0, .5 - Math.abs(f - .45)) * .7;
     (E.scene0 || E.scene).fog.color.copy(lerpC(SKY.mid, f)).lerp(lerpC(SKY.hz, f), .5).lerp(new T.Color('#0b0d1c'), 0.42 * (1 - f));
-    const night = Math.max(0, 1 - f * 1.3, (RW.Regen ? RW.Regen.k : 0) * .62);   // bei Regen gehen Laternen und Schilder an
+    const night = Math.max(0, 1 - f * 1.3, (RW.Regen ? RW.Regen.k : 0) * .62) * (E.strom === 0 ? 0 : 1);   // bei Regen gehen Laternen und Schilder an
     area.nightMats.forEach(m => { m.emissiveIntensity = Math.max(m.userData.nightMin || 0, night * (m.userData.nightMax || 1.4)); });
     area.lamps.forEach(l => { l.intensity = night * l.userData.max; });
     E.renderer.toneMappingExposure = 1 - f * 0.12;
@@ -261,6 +293,7 @@
     // Beim ersten Mal alles auf einmal, danach stückweise im Hintergrund (js/tempo.js) – ein Durchlauf über 30.000 Teile wäre ein Ruckler
     const eins = m => { if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .68 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; }; area.tagMat = m => { if (m._tag !== f) { m._tag = f; eins(m); } };
     if (!area.tagEin || area.id !== 'city' || Math.abs(area.tagEin - f) > .05) area.group.traverse(o => { if (o.material) for (const m of [].concat(o.material)) area.tagMat(m); }); area.tagEin = f;
+    { const reg = RW.Regen ? RW.Regen.k : 0, gold = Math.max(0, 1 - Math.abs(f - .5) * 2.2), q = E.stimmung || (E.stimmung = { farbe: new T.Color(), licht: new T.Color(), sonne: new T.Vector3() }); q.farbe.copy(lerpC(SKY.hz, f)).lerp(lerpC(SKY.mid, f), .35).multiplyScalar(.34 + f * .42); q.licht.copy(lerpC(SKY.sun, f)).multiplyScalar(.35 + gold * .75); q.sonne.copy(u.sunDir.value); q.dichte = .0022 + gold * .0042 + reg * .006; q.dunst = .5 + gold * .22; q.strahl = f < .1 ? 0 : (.45 + gold * .75) * (1 - reg); }
     area.night = night; if (E.nachTag) E.nachTag(area, f);
   };
 
@@ -291,7 +324,7 @@
     if (!treeParts) {
       const bark = E.pbr('tree_bark', 1, { rough: 0.95 }); bark.map.repeat.set(1, 3); bark.normalMap.repeat.set(1, 3);
       const leafT = E.texLoader.load(A + 'tex/leaves.png'); leafT.encoding = T.sRGBEncoding;
-      const leaf = new T.MeshStandardMaterial({ map: leafT, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8, color: '#9fc27a' });
+      const leaf = new T.MeshStandardMaterial({ map: leafT, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8, color: '#9fc27a' }); E.laub = leaf;
       // Krone aus Laubkarten (ab Kronenansatz); Normalen nach außen für weiches Licht
       const n = E.q > 1 ? 16 : 11, cards = [], m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
       for (let i = 0; i < n; i++) {
@@ -647,7 +680,7 @@
   E.carClone = function (kind, color) {
     const m = E.carModels[kind] || E.carModels.sedan, c = m.clone(true);
     if (color) c.traverse(o => { if (o.isMesh && o.material && /body|paint|car/i.test(o.material.name || '')) { o.material = o.material.clone(); o.material.color.set(color); } });
-    return c;
+    c.userData.kind = E.carModels[kind] ? kind : 'sedan'; c.userData.farbe = color || null; return c;
   };
   function buildDrivables(a) {
     a.cars = [];
