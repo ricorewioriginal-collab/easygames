@@ -243,7 +243,8 @@
     };
     fig.play = (name, o = {}) => { if (fig.want === name && !o.restart) return; fig.want = name; fig.curName = name; start(name, o); };
     fig.speed = sp => { if (fig.cur) fig.cur.timeScale = sp; };
-    fig.update = dt => mixer.update(dt);
+    if (RW.Gesicht) RW.Gesicht.anlegen(fig, rig.bones);
+    fig.update = dt => { if (fig.ges) RW.Gesicht.vor(fig); mixer.update(dt); if (fig.ges) RW.Gesicht.nach(fig, dt); };
     fig.reach = () => {}; fig.aimArm = () => {};
     fig.dispose = () => { fig.disposed = true; mixer.stopAllAction(); mixer.uncacheRoot(rig.scene); rig.scene.traverse(o => { if (o.isMesh && o.material && o.material.userData.own) o.material.dispose(); const k = o.isSkinnedMesh && o.skeleton; if (k && k.boneTexture) { k.boneTexture.dispose(); k.boneTexture = undefined; } }); if (wrap.parent) wrap.parent.remove(wrap); };
     if (RW.Tanz) RW.Tanz.wrap(fig); fig.play(opt.anim || 'idle', { fade: 0 });

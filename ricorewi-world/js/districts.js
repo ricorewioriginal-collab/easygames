@@ -17,7 +17,7 @@
 
   function plane(w, d, m, rep) { const p = new T.Mesh(new T.PlaneGeometry(w, d), m); if (rep && m.map) { m.map.repeat.set(rep[0], rep[1]); } p.rotation.x = -Math.PI / 2; p.receiveShadow = true; return p; }
   function canvasTex(w, h, f, rep) { const t = E.canvasTex(w, h, f); t.wrapS = t.wrapT = T.RepeatWrapping; if (rep) t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; }
-  function waterMat(col, op, rep) { const wn = E.tex('water_nor.jpg', rep || 6); const m = new T.MeshStandardMaterial({ color: col, roughness: 0.06, metalness: 0.15, normalMap: wn, transparent: true, opacity: op, envMapIntensity: 1.7 }); (E.wasser = E.wasser || []).push(m); return m; }
+  function waterMat(col, op, rep) { const wn = E.tex('water_nor.jpg', rep || 6); const m = new T.MeshStandardMaterial({ color: col, roughness: 0.06, metalness: 0.15, normalMap: wn, transparent: true, opacity: op, envMapIntensity: 1.7 }); (E.wasser = E.wasser || []).push(m); return RW.Next.wasser(m, 0); }
 
   // ---------------------------------------------------------------- Ball (Fußball, Volleyball) mit einfacher Physik
   const balls = [];
@@ -145,9 +145,9 @@
     const sandT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#e8d3a2'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4000; i++) { const l = 190 + (i * 31) % 50; g.fillStyle = `rgba(${l},${l - 25},${l - 70},.5)`; g.fillRect((i * 97) % w, (i * 57) % h, 2, 2); } }, [18, 22]);
     const sand = plane(BEACH.x1 - BEACH.x0 + 12, BEACH.z1 - BEACH.z0, new T.MeshStandardMaterial({ map: sandT, roughness: 1, color: '#b9a271' })); sand.position.set((BEACH.x0 + BEACH.x1 + 12) / 2 - 6, 0.01, 0); G.add(sand);
     // Meer mit Brandung
-    const sm = waterMat('#1d8fb4', 0.9, 52), sea = plane(700, 1200, sm); sea.position.set(SEA_X + 350, 0.04, 120); sm.normalScale.set(.55, .55); G.add(sea);   // reicht rundum bis an den Horizont, auch südlich der Isla
+    const sm = RW.Next.wasser(waterMat('#1d8fb4', 0.96, 52), SEA_X), sea = plane(700, 1200, sm); sea.position.set(SEA_X + 350, 0.04, 120); sm.normalScale.set(.55, .55); G.add(sea);   // reicht rundum bis an den Horizont, auch südlich der Isla
     const foam = new T.Mesh(new T.PlaneGeometry(2.2, BEACH.z1 - BEACH.z0 + 40), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.45, depthWrite: false })); foam.rotation.x = -Math.PI / 2; foam.position.set(SEA_X, 0.05, 0); G.add(foam);
-    a.updates.push((dt, t) => { sm.normalMap.offset.set(t * 0.03, t * 0.012); foam.position.x = SEA_X + Math.sin(t * 0.6) * 0.9; foam.material.opacity = 0.3 + Math.sin(t * 0.6) * 0.15; });
+    a.updates.push((dt, t) => {  foam.position.x = SEA_X + Math.sin(t * 0.6) * 0.9; foam.material.opacity = 0.3 + Math.sin(t * 0.6) * 0.15; });
     // Promenade aus Holz
     const plank = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#9a6a42'; g.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(40,20,8,.5)'; g.fillRect(0, i * 16, w, 2); } }, [1, 26]);
     const prom = plane(5, BEACH.z1 - BEACH.z0, new T.MeshStandardMaterial({ map: plank, roughness: 0.85 })); prom.position.set(BEACH.x0 + 2.5, 0.03, 0); G.add(prom);

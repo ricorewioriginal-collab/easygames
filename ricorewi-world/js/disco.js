@@ -11,9 +11,10 @@
   // ---------------------------------------------------------------- Tanzleiste
   function draw() { const p = G.player, a = p.emote && p.emote.anim; $('tzList').innerHTML = [['crowd', 'Mit der Crowd', '']].concat(X.LIST.map(k => ['t_' + k, X.M[k].name, X.M[k].neu])).map(([k, n, neu]) => `<button type="button" data-t="${k}" class="${k === 'crowd' ? 'cr' : ''}${(k === 'crowd' ? crowd : !crowd && a === k) ? ' on' : ''}"><b>${n}</b>${neu ? '<em>viral</em>' : ''}</button>`).join(''); }
   function zeig(v) { open = v; $('tzBar').hidden = !v; document.documentElement.classList.toggle('tanz-on', v); if (v) { draw(); if (G.cam) { cam = { yaw: G.cam.yaw, dist: G.cam.dist, pitch: G.cam.pitch }; G.cam.yaw = G.player.ry; G.cam.dist = Math.min(5.2, G.cam.dist); G.cam.pitch = .16; } setTimeout(() => { const o = $('tzList').querySelector('.on'); if (o) o.scrollIntoView({ inline: 'center', block: 'nearest' }); }, 40); } else if (cam) { G.cam.dist = cam.dist; G.cam.pitch = cam.pitch; cam = null; } }
-  let cam = null; const toggle = () => { if (!G.started || G.panel) return; if (open) zeig(false); else { zeig(true); if (!G.player.emote || !X.has(G.player.emote.anim)) tanz(amBoden() || nah ? 'crowd' : 't_' + (S.letzterTanz || 'babydoll')); } };
+  let cam = null; const toggle = () => { if (!G.started || G.panel) return; if (open) ende(); else { zeig(true); if (!G.player.emote || !X.has(G.player.emote.anim)) tanz(amBoden() || nah ? 'crowd' : 't_' + (S.letzterTanz || 'babydoll')); } };
   const amBoden = () => { const f = G.area && G.area.danceFloor, p = G.player && G.player.pos; return !!(f && p && p.x > f.x0 && p.x < f.x1 && p.z > f.z0 && p.z < f.z1); };
-  const near = () => !open && (amBoden() || nah && nah.d < 6) && !(G.player.emote && X.has(G.player.emote.anim)) ? { kind: 'welt', label: 'Tanzen: ' + X.name(dran(nah && G.area.id === 'city' ? nah.id : ort()).slice(2)), fn: toggle } : null;
+  /** Tanz und Tanzleiste beenden */ function ende() { if (open) zeig(false); const p = G.player; if (p && p.emote && p.emote.loop) { p.emote = null; p.emoteT = 0; p.fig.speed && p.fig.speed(1); p.fig.play('idle', { fade: .2 }); } }
+  const near = () => !open && G.player.emote && G.player.emote.loop ? { kind: 'welt', label: 'Tanz beenden', fn: ende } : !open && (amBoden() || nah && nah.d < 6) && !(G.player.emote && X.has(G.player.emote.anim)) ? { kind: 'welt', label: 'Tanzen: ' + X.name(dran(nah && G.area.id === 'city' ? nah.id : ort()).slice(2)), fn: toggle } : null;
   // ---------------------------------------------------------------- Truppen in der Stadt
   const TR = [], K = (b, f, top, bottom, hut, bt) => ({ id: RW.People.enc({ b, f, top: 1, bottom: 1, shoes: 1, hair: 0, skin: 0, build: bt == null ? 1 : bt }), look: { top, bottom, shoes: '#111118', hat: hut ? { type: hut, color: '#14141a' } : null } });
   function truppe(o) { TR.push(Object.assign({ y: 0, figs: null, ry: 0, r: 3 }, o)); }
@@ -50,8 +51,8 @@
   }
   function init(ctx) {
     C = ctx; T = root.THREE; E = RW.Engine; G = C.G; S = C.S; X = RW.Tanz; for (const k of X.LIST) if (!C.D.EMOTES.some(e => e.id === 't_' + k)) C.D.EMOTES.push({ id: 't_' + k, icon: '💃', name: X.M[k].name, anim: 't_' + k, free: true, loop: true, tanz: 1 });
-    const d = document.createElement('div'); d.id = 'tzBar'; d.hidden = true; d.innerHTML = '<div class="tzTop"><b id="tzNow">Tanzen</b><button type="button" id="tzX">Fertig</button></div><div id="tzList"></div>'; document.body.appendChild(d); $('tzX').addEventListener('click', () => { zeig(false); }); $('tzList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tanz(b.dataset.t); });
+    const d = document.createElement('div'); d.id = 'tzBar'; d.hidden = true; d.innerHTML = '<div class="tzTop"><b id="tzNow">Tanzen</b><button type="button" id="tzX">Aufhören</button></div><div id="tzList"></div>'; document.body.appendChild(d); $('tzX').addEventListener('click', ende); $('tzList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tanz(b.dataset.t); });
     addEventListener('keydown', e => { if (e.code === 'KeyG' && !e.repeat && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) toggle(); });
   }
-  RW.Disco = { init, build, tick, toggle, tanz, near, dran, zeig, truppe, get open() { return open; }, get crowd() { return crowd; }, TR };
+  RW.Disco = { ende, init, build, tick, toggle, tanz, near, dran, zeig, truppe, get open() { return open; }, get crowd() { return crowd; }, TR };
 })(typeof window !== 'undefined' ? window : globalThis);
