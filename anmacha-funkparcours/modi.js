@@ -2,6 +2,7 @@
    beides an einem Gerät (1–4 Leute) oder online (bis 8, jeder am eigenen Gerät). Einzelshow und Training bleiben in main.js.
    x: Werkzeugkasten aus main.js (siehe dort createModes). */
 import { Sim, DT, makeCourse, COURSES, fmtTime, PH } from './engine.js';
+import { griff } from './griff.js';
 import { pack, Track, unpack } from './snap.js';
 import { spawn } from './gegner.js';
 import { Burg, SPIELE, spiel } from './burg.js';
@@ -47,7 +48,7 @@ export function createModes(x) {
       const finish = (p, ok, time, dist) => { p.end = { finished: ok, time, dist }; p.done = ok; p.res = ok ? fmtTime(time) : Math.round(dist) + ' m'; if (p.local) { if (o.online) net.send({ t: 'fin', r: p.end }); const i = L.indexOf(p), pl = order().indexOf(p) + 1; if (ok) { say(i, `Platz ${pl}!`, 'gut', 6000); SFX.buzzer(); SFX.jubel(0.8); arena.confetti(p.sim.x, p.sim.y); ui.rumble(1, 1, 400); } else say(i, 'Zeit abgelaufen', 'bad', 5000); } };
       const stepLocal = (p, i, dt) => {
         if (p.end) return; const c = inp.read(i), bot = window.__fpInput; if (p.wait > 0) { p.wait -= dt; if (p.wait <= 0) { const q = checkpoint(course, p.cx), s = new Sim(course); s.t = clock; s.x = s.px = q.x; s.y = s.py = q.y; s.collect(); p.sim = s; p.acc = 0; p.r.fy = null; if (p.r.ath) p.r.ath.soak = false; } return; }
-        p.acc = Math.min(p.acc + dt, 0.25); while (p.acc >= DT) { p.acc -= DT; const s = p.sim, g = s.onGround, h = s.hits, gr = s.grabs, wt = s.wallTries; s.step(bot ? bot(s) : c); p.maxX = Math.max(p.maxX, s.x); if (g && !s.onGround && s.vy > 0) SFX.jump(); else if (!g && s.onGround) SFX.land(); if (s.hits !== h) { SFX.hit(0.6); arena.impact(s.x, s.y + 1.1); if (p.r.ath) p.r.ath.hit.value = 1; ui.rumble(0.8, 1, 200); } if (s.grabs !== gr) { SFX.grab(); arena.grab(s.x, s.y + PH); } if (s.wallTries !== wt && s.wallTries < 3) say(i, 'Mehr Anlauf!', '', 1200);
+        p.acc = Math.min(p.acc + dt, 0.25); while (p.acc >= DT) { p.acc -= DT; const s = p.sim, g = s.onGround, h = s.hits, gr = s.grabs, wt = s.wallTries; s.step(bot ? bot(s) : inp.auto(i) ? (p.hilfe || (p.hilfe = griff()))(s, c) : c); p.maxX = Math.max(p.maxX, s.x); if (g && !s.onGround && s.vy > 0) SFX.jump(); else if (!g && s.onGround) SFX.land(); if (s.hits !== h) { SFX.hit(0.6); arena.impact(s.x, s.y + 1.1); if (p.r.ath) p.r.ath.hit.value = 1; ui.rumble(0.8, 1, 200); } if (s.grabs !== gr) { SFX.grab(); arena.grab(s.x, s.y + PH); } if (s.wallTries !== wt && s.wallTries < 3) say(i, 'Mehr Anlauf!', '', 1200);
           if (s.finished) { finish(p, true, clock, s.dist); break; } if (s.dead) { p.wait = 1.7; p.fell++; p.cx = s.dead === 'wall' ? course.length : s.x; if (s.dead === 'water') { arena.splash(s.x, p.r.z || 0); SFX.splash(0.7); } else SFX.raunen(); say(i, 'Platsch! Gleich geht es weiter', 'bad', 1500); ui.rumble(1, 1, 300); break; } }
         p.alpha = p.acc / DT; if (o.online && (p.sent -= dt) <= 0) { p.sent = 0.075; const a = pack(p.sim); a[0] = r2(clock); net.send({ t: 's', d: a }); }
       };

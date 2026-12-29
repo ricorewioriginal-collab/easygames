@@ -483,6 +483,7 @@ Ordner `anmacha-funkparcours/` (früher „AnMaCha Funkparcours“; Ordner, Spei
 - **Figuren/Studio:** `athlet.js` (Läufer: Rocketbox-Figuren MIT, Bewegungen CC0/MIT, gebaut mit `tools/titan-figuren.py`), `kit.js` (Material, Publikum, Partikel, Nachbearbeitung), `scene.js` (Studio und Hindernisse), `film.js` (Kamerafahrten, Vorstellung, Moderatoren-Tisch, Siegertreppchen).
 - **Spielarten:** `modi.js` (Duell-Rennen, Burg-Ablauf, Online), `gegner.js` (Computer-Gegner im Worker), `burg.js` + `burgscene.js` (Chaos-Burg), `netz.js` (Raum über `cloud/fire-peer.js`), `eingabe.js` (Tastatur, Gamepads, Handys, Touch für mehrere gleichzeitig), `tiktok.js`.
 - **Musik/Geräusche:** eigene Stücke, erzeugt mit `tools/titan-musik.py`.
+- **Handy:** `griff.js` greift bei Touch und Handy-Pads von selbst (ein Daumen kann nicht springen und punktgenau greifen), umstellbar im Pausemenü; Kamera weiter weg, Hinweise unten. Test: `node anmacha-funkparcours/tests/handy.test.mjs` (nur Stick und Springen, jedes Hindernis).
 - **Weitere Tests:** `tests/burg.test.mjs` (Bots spielen jedes Burg-Spiel), `tests/mock-peer.js` (Ersatz für den Online-Dienst im Browser-Test).
 - **Tests:** `node anmacha-funkparcours/tests/engine-tests.js` (Physik, Ducken/Rutschen, jedes Hindernis einzeln mit mehreren Startzeiten, Kollisions-Fuzz, Machbarkeit aller Parcours per Bot), Browser-Tests `tests/e2e.mjs` (Show, Training, Geist, Pausemenü, Touch) und `tests/e2e-pair.mjs` (2 Handys).
 

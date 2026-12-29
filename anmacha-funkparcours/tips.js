@@ -22,6 +22,21 @@ const T = {
   Spinnenkamin: 'Zwischen die Wände springen und {J} immer wieder drücken, um dich hochzustemmen.',
   Steilwand: 'Auf der Anlaufbahn mit {F} voll sprinten. Oben an der Kante {G}, dann mit {F} hochziehen.'
 };
+/** Handy: Der Läufer greift von selbst */
+const AUTO = {
+  Seilschwung: 'Mit {J} zum Seil, du greifst von selbst zu. {J} noch einmal, wenn das Seil nach vorn schwingt.',
+  Ringschwung: 'Mit {J} zum ersten Ring, du greifst von selbst zu. Jedes {J} bringt dich zum nächsten Ring.',
+  Trampolin: 'Aufs Trampolin springen, {F} halten. Oben greifst du von selbst zu und hangelst. Am Ende {J}.',
+  Hangelstangen: '{J} zur Stange, du greifst von selbst zu. Mit {F} hangeln, am Ende {J}.',
+  Klippenhänger: '{J} zur Leiste, du greifst von selbst zu. Mit {F} hangeln, am Ende der Leiste {J}.',
+  Lachsleiter: '{J} an die Stange, dann {J} im Takt. Nicht zu schnell tippen, sonst rutschst du ab.',
+  Kletterstange: '{J} an die Stange, dann {J} immer wieder tippen: Griff für Griff nach oben.',
+  Kletterseil: '{J} ans Seil, dann {J} immer wieder tippen: Griff für Griff nach oben.',
+  Schrägstange: '{J} zur Stange, mit {F} nach unten hangeln, unten {J}.',
+  Kurvengleiter: '{J} zum Griff, mitgleiten und am Ende {J}.',
+  Spinnenkamin: 'Zwischen die Wände springen und {J} immer wieder tippen, um dich hochzustemmen.',
+  Steilwand: 'Auf der Anlaufbahn {F} halten und voll sprinten. Oben packst du von selbst zu, {F} weiter halten.'
+};
 const KEYS = {
   keys: v => ({ F: v ? '↑ / W' : '→ / D', J: 'Leertaste', G: 'E', D: 'Shift' }),
   touch: v => ({ F: v ? 'Stick ↑' : 'Stick →', J: 'Springen', G: 'Greifen', D: 'Ducken' }),
@@ -33,7 +48,8 @@ export function makeTips(el) {
   const dev = () => document.documentElement.classList.contains('fp-pad') || padOn() ? 'pad' : document.body.classList.contains('touch') ? 'touch' : 'keys';
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
   return {
-    text(name, back) { const t = T[name]; if (!t) return ''; const k = KEYS[dev()](!!back); return t.replace(/\{([FJGD])\}/g, (_, x) => `<kbd>${esc(k[x])}</kbd>`); },
+    auto: false,
+    text(name, back) { const t = this.auto && AUTO[name] || T[name]; if (!t) return ''; const k = KEYS[dev()](!!back); return t.replace(/\{([FJGD])\}/g, (_, x) => `<kbd>${esc(k[x])}</kbd>`); },
     show(name, back, ms = 6000) { const h = this.text(name, back); if (!h) return; cur = name; head.textContent = name; body.innerHTML = h; el.hidden = false; requestAnimationFrame(() => el.classList.add('on')); clearTimeout(hideT); if (ms) hideT = setTimeout(() => this.hide(), ms); },
     hide() { clearTimeout(hideT); el.classList.remove('on'); cur = ''; hideT = setTimeout(() => { if (!cur) el.hidden = true; }, 300); },
     get cur() { return cur; }
