@@ -78,15 +78,27 @@ export class Vegetation {
     };
   }
 
-  private fill(mesh: THREE.InstancedMesh, tx: number, tz: number): void {
-    const rng = new Rng((tx * 73856093) ^ (tz * 19349663));
-    const m = new THREE.Matrix4();
-    const c = new THREE.Color();
-    const q = new THREE.Quaternion();
-    const yAxis = new THREE.Vector3(0, 1, 0);
-    let n = 0;
+  private job: { mesh: THREE.InstancedMesh; key: string; tx: number; tz: number; rng: Rng; i: number; n: number } | null = null;
+  private readonly tM = new THREE.Matrix4();
+  private readonly tC = new THREE.Color();
+  private readonly tQ = new THREE.Quaternion();
+  private readonly tP = new THREE.Vector3();
+  private readonly tS = new THREE.Vector3();
+
+  /** Eine Kachel bepflanzen, höchstens `ms` Millisekunden je Bild (sonst ruckelt es beim Laufen). true = fertig */
+  private fill(ms: number): boolean {
+    const J = this.job!;
+    const { mesh, tx, tz, rng } = J;
+    const m = this.tM,
+      c = this.tC,
+      q = this.tQ;
+    const end = performance.now() + ms;
     const count = Math.floor(this.perTile * this.density);
-    for (let i = 0; i < count; i++) {
+    for (; J.i < count; J.i++) {
+      if ((J.i & 31) === 31 && performance.now() > end) {
+        J.i++;
+        return false;
+      }
       const x = tx * TILE + rng.next() * TILE,
         z = tz * TILE + rng.next() * TILE;
       if (this.shade.blocked(x, z)) continue;
@@ -95,11 +107,13 @@ export class Vegetation {
       const b = this.terrain.biome(x, z, h, 0);
       if (b !== Biome.Meadow && b !== Biome.Forest && b !== Biome.Farm && b !== Biome.Town) continue;
       const s = 0.75 + rng.next() * 0.7;
-      q.setFromAxisAngle(yAxis, rng.next() * Math.PI);
+      const a = rng.next() * Math.PI * 0.5;
+      q.set(0, Math.sin(a), 0, Math.cos(a));
       const flower = rng.chance(0.025);
       const sy = s * (0.8 + rng.next() * 0.45) * (flower ? 0.7 : 1);
-      m.compose(new THREE.Vector3(x, h - 0.05, z), q, new THREE.Vector3(flower ? s * 0.6 : s, sy, flower ? s * 0.6 : s));
-      mesh.setMatrixAt(n, m);
+      const w = flower ? s * 0.6 : s;
+      m.compose(this.tP.set(x, h - 0.05, z), q, this.tS.set(w, sy, w));
+      mesh.setMatrixAt(J.n, m);
       if (flower) c.setHex(rng.pick([0xff6b9a, 0xffe14a, 0xffffff, 0x9a7bff]));
       else if (b === Biome.Farm) c.setRGB(0.46, 0.4, 0.09);
       else c.setRGB(0.15 + rng.next() * 0.08, 0.37 + rng.next() * 0.1, 0.05);
@@ -107,16 +121,21 @@ export class Vegetation {
         const l = 0.42 + 0.58 * this.shade.light(x, z);
         c.setRGB(c.r * l, c.g * l, c.b * (l * 0.7 + 0.3));
       }
-      mesh.setColorAt(n, c);
-      n++;
+      mesh.setColorAt(J.n, c);
+      J.n++;
     }
-    mesh.count = n;
+    mesh.count = J.n;
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    mesh.computeBoundingSphere();
+    // Hülle direkt aus der Kachel statt aus allen Halmen berechnen
+    const cx = (tx + 0.5) * TILE,
+      cz = (tz + 0.5) * TILE;
+    const y = this.terrain.height(cx, cz);
+    (mesh.boundingSphere ??= new THREE.Sphere()).set(this.tP.set(cx, y, cz), TILE * 0.71 + 12);
+    return true;
   }
 
-  update(dt: number, cam: THREE.Vector3): void {
+  update(dt: number, cam: THREE.Vector3, ms = 1.4): void {
     this.uniforms.time.value += dt;
     this.group.visible = this.density > 0;
     if (this.density <= 0) return;
@@ -133,16 +152,34 @@ export class Vegetation {
         this.pool.push(m);
       }
     }
-    let built = 0;
-    for (const k of want) {
-      if (this.tiles.has(k) || built >= 2) continue;
-      const [x, z] = k.split(',').map(Number) as [number, number];
-      const m = this.pool.pop() ?? this.newMesh();
-      m.geometry = this.density < 0.4 ? this.geoLite : this.geoFull;
-      this.fill(m, x, z);
-      m.visible = true;
-      this.tiles.set(k, m);
-      built++;
+    if (this.job && !want.has(this.job.key)) {
+      this.pool.push(this.job.mesh);
+      this.job = null;
+    }
+    const end = performance.now() + ms;
+    for (;;) {
+      if (!this.job) {
+        // nächste fehlende Kachel, die nächstgelegene zuerst
+        let best = '',
+          bd = 1e9;
+        for (const k of want) {
+          if (this.tiles.has(k)) continue;
+          const [x, z] = k.split(',').map(Number) as [number, number];
+          const d = Math.hypot((x + 0.5) * TILE - cam.x, (z + 0.5) * TILE - cam.z);
+          if (d < bd) (bd = d), (best = k);
+        }
+        if (!best) return;
+        const [tx, tz] = best.split(',').map(Number) as [number, number];
+        const mesh = this.pool.pop() ?? this.newMesh();
+        mesh.visible = false;
+        mesh.geometry = this.density < 0.4 ? this.geoLite : this.geoFull;
+        this.job = { mesh, key: best, tx, tz, rng: new Rng((tx * 73856093) ^ (tz * 19349663)), i: 0, n: 0 };
+      }
+      const left = end - performance.now();
+      if (left <= 0.05 || !this.fill(left)) return;
+      this.job.mesh.visible = true;
+      this.tiles.set(this.job.key, this.job.mesh);
+      this.job = null;
     }
   }
 
@@ -154,6 +191,8 @@ export class Vegetation {
   }
 
   reset(): void {
+    if (this.job) this.pool.push(this.job.mesh);
+    this.job = null;
     for (const [k, m] of this.tiles) {
       this.tiles.delete(k);
       m.visible = false;

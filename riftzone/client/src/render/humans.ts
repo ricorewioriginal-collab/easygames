@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import "../../../../figuren/figuren.js";
 import { BACKS, HATS, OUTFITS, SKINS } from "../../../shared/src/cosmetics";
+import { shrinkTextures } from "./texbudget";
 import { backModel, hatModel } from "./cosgear";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { Cosmetics } from "../../../shared/src/types";
@@ -161,7 +162,7 @@ const realFiles = new Map<string, Promise<THREE.Group>>();
 let animClips: Promise<THREE.AnimationClip[]> | null = null;
 const loadGlb = (url: string): Promise<THREE.Group> =>
   new Promise((res, rej) =>
-    new GLTFLoader().load(url, (g) => res(g.scene), undefined, rej),
+    new GLTFLoader().load(url, (g) => res(shrinkTextures(g.scene)), undefined, rej),
   );
 
 /** Studio-Look: Outfit-Farben kräftig auf den Stoff (Haut, Falten und Aufnäher bleiben), leuchtender Randstreif, etwas mehr Sättigung */
