@@ -445,7 +445,7 @@ body.cine #dialog { bottom: calc(11vh + 8px); }
 .towncard .loadbar { margin: 18px 0 6px; width: min(420px, 100%); height: 8px; }
 .towncard .loadtext { text-align: left; font-size: 13px; }
 @media (max-width: 600px), (max-height: 460px) { .towncard { left: 16px; bottom: max(18px, var(--safe-b)); } .townlogo { right: 10px; } .townlogo .brand.sm { --u: .3px; } .towncard .loadbar { margin-top: 10px; } }
-@media (prefers-reduced-motion: reduce) { .townart-wrap, .sparks i, .brand-em, #title .tpress { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .townart-wrap, .sparks i, .brand-em, #title .tpress, .bflash { animation: none; } }
 #boot .loadbar, .loadscreen .loadbar { margin: 26px auto 8px; height: 8px; }
 #title .tleft, #title .tright { min-height: 0; max-height: 100%; }
 #title .tright { display: grid; gap: 10px; align-content: end; overflow-y: auto; padding: 4px; }
@@ -506,3 +506,25 @@ body.cheat-disco canvas#game { animation: cheatDisco 6s linear infinite; }
 #radioTicker .rt-song { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
 @media (max-width: 1100px) { #radioTicker { top: auto; bottom: auto; top: calc(max(10px, var(--safe-t)) + 74px); left: max(12px, var(--safe-l)); transform: translate(0, -20px); max-width: calc(100vw - 150px); } #radioTicker.show { transform: none; } }
 @media (max-width: 520px) { .radiogrid { grid-template-columns: 1fr 1fr; } .rstation { padding: 8px; gap: 7px; } .rstation .rs-no { display: none; } .radiovol .rv-val { min-width: 38px; } }
+
+/* Lichtblitz bei starken Attacken */
+.bflash { position: absolute; inset: 0; pointer-events: none; opacity: 0; animation: bflash .4s ease-out; mix-blend-mode: screen; }
+@keyframes bflash { 0% { opacity: var(--k, .5); } 100% { opacity: 0; } }
+
+/* Gebietsname beim Betreten: Schriftzug mit wachsender Linie in der Farbe des Gebiets */
+.region-banner { padding: 14px 46px 12px; background: linear-gradient(90deg, transparent, rgba(8, 16, 32, .55) 18%, rgba(8, 16, 32, .55) 82%, transparent); white-space: nowrap; }
+.region-banner .ln { height: 3px; margin: 8px auto 6px; border-radius: 9px; background: linear-gradient(90deg, transparent, var(--ac, var(--gold)), transparent); animation: bannerLine 1s .15s cubic-bezier(.2, .8, .2, 1) both; }
+.region-banner .ty { font-size: clamp(12px, 1.4vw, 16px); font-weight: 600; opacity: .92; }
+@keyframes bannerLine { from { transform: scaleX(0); } }
+@media (max-width: 600px) { .region-banner { padding: 12px 26px 10px; } .region-banner .t { font-size: clamp(24px, 8.4vw, 40px); } }
+/* am Handy: Meldungen unter Zielkasten und Begleiter, nicht darüber */
+body:has(#touch:not(.hidden)):has(#hud:not(.hidden)) .toasts { top: var(--toast-top, 190px); left: max(12px, var(--safe-l)); right: 84px; transform: none; align-items: flex-start; }
+body:has(#touch:not(.hidden)):has(#hud:not(.hidden)) .toast { border-radius: 16px; text-align: left; }
+
+/* Aussichtspunkt: Blick durchs Fernrohr, Stempel im Gebietspass */
+.scope { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 0, transparent 43vmin, rgba(0, 0, 0, .55) 46vmin, #000 49vmin); animation: fadeIn .4s; }
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 9px; }
+.stamp { aspect-ratio: 5/6; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-radius: 5px; background: #e3e8ec; color: #8a96a3; border: 3px dotted #fff; outline: 1px solid rgba(40, 60, 90, .14); text-align: center; }
+.stamp i { flex: 1; width: 100%; display: grid; place-items: center; font-style: normal; font-size: 1.7em; }
+.stamp small { font-size: .62em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.stamp.on { color: #fff; background: radial-gradient(circle at 70% 24%, var(--c) 0 13%, transparent 14%), linear-gradient(180deg, var(--a) 0 52%, var(--b) 53%); box-shadow: 0 3px 9px rgba(20, 40, 70, .25); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }

@@ -5,6 +5,7 @@ import { h } from './ui.js';
 import { REGIONS } from '../data/regions.js';
 import { HALF } from '../logic/layout.js';
 import { SPECIES } from '../data/species.js';
+import { TYPES } from '../data/types.js';
 import { maxHp } from '../logic/monster.js';
 import { THREE } from '../engine/three.js';
 import { paintLayout, adventureMarks, drawMark } from './regionmap.js';
@@ -67,7 +68,9 @@ export class HUD {
   // phones; only touch the HUD when a text actually changed.
   setText(el, t) { if (el.textContent !== t) el.textContent = t; }
   banner(title, sub) {
-    const b = h('div.region-banner', {}, h('div.s', {}, sub || ''), h('div.t', {}, title));
+    const r = this.game.world.current?.region, reg = REGIONS[r], col = reg ? '#' + reg.palette.accent.toString(16).padStart(6, '0') : '#ffcf5a';
+    const b = h('div.region-banner', {}, h('div.s', {}, sub || ''), h('div.t', {}, title), h('div.ln'), reg ? h('div.ty', {}, reg.types.map(t => TYPES[t].icon + ' ' + TYPES[t].name).join('   ')) : null);
+    b.style.setProperty('--ac', col);
     this.el.append(b); setTimeout(() => b.remove(), 3500);
   }
   update(dt) {
@@ -86,12 +89,13 @@ export class HUD {
     // prompt
     const near = g.busy || g.ui.blocking ? null : w.near;
     const hint = near ? g.ui.hint('confirm') : '', ptext = near ? (near.prompt || 'Interagieren') + ': ' + (near.label || '') : '';
-    const pkey = near ? hint + '|' + ptext : '';
+    const touching = !this.touch.classList.contains('hidden');   // am Handy steht die Taste schon auf dem Knopf
+    const pkey = near ? hint + '|' + ptext + touching : '';
     if (pkey !== this.promptKey) {
       this.promptKey = pkey;
       this.prompt.classList.toggle('hidden', !near);
-      if (near) this.prompt.replaceChildren(h('span.key', {}, hint), ptext);
-      this.setText(this.aBtn, near?.prompt || 'Aktion');
+      if (near) this.prompt.replaceChildren(...(touching ? [] : [h('span.key', {}, hint)]), ptext);
+      { const t = near?.prompt || 'Aktion'; this.setText(this.aBtn, t); this.aBtn.style.fontSize = t.length > 11 ? '10.5px' : t.length > 8 ? '12px' : ''; }
     }
     if (performance.now() > this.miniNext) { this.drawMinimap(); this.updateBuddy(); this.miniNext = performance.now() + 250; }
     this.updateTags();
@@ -101,7 +105,7 @@ export class HUD {
     const m = (w.mount && s.team.find(x => x.uid === w.mount.uid)) || s.team.find(x => x.uid === s.companion && x.hp > 0) || s.team.find(x => x.hp > 0);
     this.buddy.classList.toggle('hidden', !m);
     // auf Touch-Geräten direkt unter den Zielkasten (der je nach Textlänge mehrzeilig ist)
-    if (m && !this.touch.classList.contains('hidden')) { const top = Math.round(this.loc.getBoundingClientRect().bottom + 8) + 'px'; if (this.buddy.style.top !== top) this.buddy.style.top = top; } else if (this.buddy.style.top) this.buddy.style.top = '';
+    if (m && !this.touch.classList.contains('hidden')) { const top = Math.round(this.loc.getBoundingClientRect().bottom + 8) + 'px'; if (this.buddy.style.top !== top) { this.buddy.style.top = top; document.documentElement.style.setProperty('--toast-top', 'calc(' + top + ' + 52px)'); } } else if (this.buddy.style.top) this.buddy.style.top = '';
     if (!m) return;
     const src = g.preview.thumbnail(m.id), key = m.uid + ':' + m.hp + ':' + m.lv + ':' + src.length;
     if (key === this.buddyKey) return;

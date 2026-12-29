@@ -159,9 +159,7 @@ function partMesh(builder, outline = false, mat = characterMaterial()) {
   const m = new THREE.Mesh(g, mat);
   m.castShadow = true;
   if (outline) {
-    const o = new THREE.Mesh(g, outlineMaterial());
-    o.scale.setScalar(1.06);
-    m.add(o);
+    m.add(new THREE.Mesh(g, outlineMaterial()));
   }
   return m;
 }

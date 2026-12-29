@@ -15,8 +15,9 @@ import { createCharacter, lookForRole } from '../engine/characters.js';
 import { KKCharacter } from '../engine/kaykit.js';
 import { adventurersFor } from '../data/towns.js';
 import { createCreature, displayScale } from '../engine/creatures.js';
-import { disposeTree } from '../engine/renderer.js';
+import { disposeTree, disposeActor } from '../engine/renderer.js';
 import { regionPool, levelRange } from '../logic/encounters.js';
+import { lookOf } from '../engine/look.js';
 import { createRng } from '../core/rng.js';
 import { makeMonster } from '../logic/monster.js';
 import { globalUniforms, glowMaterial } from '../engine/materials.js';
@@ -81,7 +82,7 @@ export class World {
     const ridden = this.mount && (s.team.find(m => m.uid === this.mount.uid) || this.mount.m);
     const lead = ridden || pick || s.team.find(m => m.hp > 0) || s.team[0];
     if (this.follower?.id === lead?.id && this.follower?.shiny === !!lead?.shiny) { if (this.mount) this.measureSeat(); return; }
-    if (this.follower) { this.scene.remove(this.follower.c.root); this.follower.c.dispose(); this.follower = null; }
+    if (this.follower) { this.scene.remove(this.follower.c.root); this.follower.c.dispose(); disposeActor(this.follower.c.root); this.follower = null; }
     if (!lead) return;
     const c = createCreature(lead.id, { outline: this.game.quality.outlines, shiny: !!lead.shiny });
     c.root.scale.setScalar(displayScale(lead.id, 'world'));
@@ -175,8 +176,8 @@ export class World {
   // way back out of a building; anything else frees it.
   unload(park = false) {
     if (this.parked && (!park || this.current?.type === 'region')) this.dropParked();
-    for (const n of this.npcs) this.scene.remove(n.ch.root);
-    for (const w of this.wild) { this.scene.remove(w.c.root); w.c.dispose(); }
+    for (const n of this.npcs) { this.scene.remove(n.ch.root); n.ch.dispose?.(); disposeActor(n.ch.root); }
+    for (const w of this.wild) { this.scene.remove(w.c.root); w.c.dispose(); disposeActor(w.c.root); }
     for (const p of this.puzzles) { this.scene.remove(p.group); disposeTree(p.group); }
     for (const b of this.beacons || []) this.scene.remove(b);
     for (const e of this.extras || []) { this.scene.remove(e.root); e.dispose?.(); }
@@ -201,7 +202,7 @@ export class World {
     const q = this.game.quality;
     this.scene.fog = new THREE.Fog(pal.fog, q.drawDistance * 0.45, q.drawDistance * 1.15);
     this.camera.far = q.drawDistance * 2.5; this.camera.updateProjectionMatrix();
-    this.game.sky.setPalette(pal, fixedNight);
+    this.game.sky.setPalette(pal, fixedNight, lookOf(this.current.region));
     const r = this.current.region;
     const weathers = r === 16 ? ['stars', 'clear'] : REGIONS[r].weather;
     this.setWeather(weathers[Math.floor(Math.random() * weathers.length)]);
@@ -326,6 +327,18 @@ export class World {
     }
   }
 
+  // Untergrund für Schritte: Pflaster, Weg, Holzsteg, Schnee, Sand oder Gras
+  surfaceAt(x, z) {
+    const c = this.current; if (c.type !== 'region') return c.kind === 'cave' ? 'stone' : 'wood';
+    const L = c.layout, m = c.map.root.getObjectByName('terrain')?.userData.mask?.image; if (!m) return 'grass';
+    if (L.bridges.some(b => Math.hypot(b.x - x, b.z - z) < b.len / 2) || L.roads.some(r => r.kind === 'boardwalk' && r.pts.some(([a, b]) => Math.hypot(a - x, b - z) < r.width / 2 + 0.6))) return 'wood';
+    const k = (Math.min(m.height - 1, Math.max(0, Math.floor((z + HALF) / (HALF * 2) * m.height))) * m.width + Math.min(m.width - 1, Math.max(0, Math.floor((x + HALF) / (HALF * 2) * m.width)))) * 4;
+    if (m.data[k + 2] > 120) return 'stone';
+    if (L.cfg.ground === 'snow') return 'snow';
+    if (m.data[k + 1] > 120) return ['coast', 'bay-night', 'mesa'].includes(L.biome) ? 'sand' : 'dirt';
+    return ['ash', 'rocky', 'dry'].includes(L.cfg.ground) ? 'dirt' : 'grass';
+  }
+
   // ------------------------------------------------------------------ movement & collision
   blocked(x, z, ignore = null) {
     const c = this.current;
@@ -385,6 +398,11 @@ export class World {
       else if (ok(nx, p.position.z)) p.position.x = nx;
       else if (ok(p.position.x, nz)) p.position.z = nz;
       else speed = 0;
+      if (speed > 0 && !this.lift) {
+        // Schrittgeräusch passend zum Untergrund, im hohen Gras raschelt es
+        this.stride = (this.stride || 0) + step;
+        if (this.stride > (speed > 6 ? 1.9 : 1.35)) { this.stride = 0; const px = p.position.x, pz = p.position.z; if (this.mount?.mode === 'surf') { if (Math.random() < 0.5) this.game.audio.sfx('splash'); } else this.game.audio.sfx('step', { surface: this.surfaceAt(px, pz), run: speed > 6 }); if (this.current.type === 'region' && grassAt(this.current.layout, px, pz)) this.game.audio.sfx('rustle', { v: 1.6 }); }
+      }
       if (speed > 0) { this.stepAcc += step; this.game.onSteps?.(step); if (this.game.settings.get('camAuto') && Math.abs(m.y) > 0.3 && m.y < 0) this.cam.yaw += angDiff(p.rotation.y + Math.PI, this.cam.yaw) * dt * 0.8; }
     }
     // im Sattel sitzen die Hüften auf dem Rücken des Reit-Taschis
@@ -430,10 +448,16 @@ export class World {
     else if (this.current?.interior) y = Math.min(y, (this.current.interior.h || 5) - 0.2);
     this.camera.position.set(x, y, z); this.camera.lookAt(t);
   }
+  // Hochformat (Handy): weiterer Blickwinkel, damit Horizont und Umgebung zu sehen sind
+  fitCamera() {
+    const c = this.camera, a = c.aspect, fov = a >= 1 ? 52 : this.current?.type === 'interior' ? 74 : 52 + Math.min(1, (1 - a) * 2) * 14;
+    if (Math.abs(c.fov - fov) > 0.1) { c.fov = fov; c.updateProjectionMatrix(); }
+  }
   snapCamera() { this.updateCamera(1, { x: 0, y: 0, zoom: 0 }, true); }
   updateCamera(dt, look, snap = false) {
     const c = this.cam, p = this.player.root.position;
     const s = this.game.settings;
+    this.fitCamera();
     c.yaw -= look.x; c.pitch = Math.max(0.12, Math.min(1.15, c.pitch + look.y * (s.get('invertY') ? -1 : 1)));
     const base = (this.current?.type === 'interior' ? 7 : 9.5) * s.get('camDistance');
     c.dist = Math.max(4, Math.min(16, (c.dist || base) + look.zoom * 2));
@@ -460,7 +484,12 @@ export class World {
     }
     this.camera.position.set(px, cy, pz);
     if (c.shake > 0) { c.shake -= dt; this.camera.position.x += (Math.random() - 0.5) * c.shake; this.camera.position.y += (Math.random() - 0.5) * c.shake; }
-    this.camera.lookAt(c.target);
+    // Hochformat: etwas höher zielen, damit statt Boden mehr Landschaft und Himmel im Bild ist
+    const lift = this.camera.aspect < 1 && this.current?.type === 'region' ? Math.min(2.6, d * 0.24) * Math.max(0, 1 - c.pitch * 0.7) : 0;
+    this.camera.lookAt(c.target.x, c.target.y + lift, c.target.z);
+    // drinnen: Begleiter ausblenden, wenn er direkt vor der Kamera steht
+    if (this.follower && !this.mount && this.current?.type === 'interior') { const f = this.follower.c.root, close = TMP.copy(f.position).setY(f.position.y + 0.8).distanceTo(this.camera.position) < 3.4; if (close && f.visible) { f.visible = false; f.userData.tooClose = true; } else if (!close && f.userData.tooClose) { f.visible = true; f.userData.tooClose = false; } }
+    else if (this.follower?.c.root.userData.tooClose) { this.follower.c.root.visible = true; this.follower.c.root.userData.tooClose = false; }
   }
 
   // ------------------------------------------------------------------ interactions
@@ -530,6 +559,7 @@ export class World {
       if (d > 0.3) f.root.rotation.y += angDiff(Math.atan2(dx, dz), f.root.rotation.y) * Math.min(1, dt * 6);
       f.setMoving(fs); f.update(dt);
     }
+    { const pp = this.player.root.position; globalUniforms.uPush.value.set(pp.x, pp.y, pp.z, this.mount ? 1.9 : 1.15); }   // Gras weicht aus
     this.updateNPCs(dt);
     this.updateWild(dt, active);
     for (const pz of this.puzzles) pz.update(dt);
@@ -647,7 +677,7 @@ export class World {
     }
     return { x, z };
   }
-  removeWild(w) { const i = this.wild.indexOf(w); if (i >= 0) { this.wild.splice(i, 1); this.scene.remove(w.c.root); w.c.dispose(); } }
+  removeWild(w) { const i = this.wild.indexOf(w); if (i >= 0) { this.wild.splice(i, 1); this.scene.remove(w.c.root); w.c.dispose(); disposeActor(w.c.root); } }
   inGrass() {
     const c = this.current, p = this.player.root.position;
     if (c.type === 'interior') return c.interior.encounters ? { habitat: c.interior.encounters.habitat, rate: c.interior.encounters.rate } : null;

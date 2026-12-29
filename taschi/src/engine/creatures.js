@@ -55,8 +55,10 @@ function signature(id, sp, look) {
 }
 
 // Moderner Toon-Look (materials.js › modernToon): weiche Abstufung, Randlicht, dezenter Glanz
-function creatureMaterial() {
-  return modernToon(new THREE.MeshToonMaterial({ vertexColors: true, emissive: 0x000000 }), { rim: 0.28, sheen: 0.16 });
+// skin: Fell, Schuppen oder Stein je nach Bauart und Typ
+function creatureMaterial(plan, type) {
+  const skin = plan === 'golem' || type === 'gestein' ? 'stone' : ['fish', 'serpent'].includes(plan) || (plan === 'quad' && type === 'wasser') ? 'scale' : ['wisp', 'insect'].includes(plan) || type === 'geist' || type === 'eis' ? '' : 'fur';
+  return modernToon(new THREE.MeshToonMaterial({ vertexColors: true, emissive: 0x000000 }), { rim: 0.24, sheen: { stone: 0.05, scale: 0.26, fur: 0.07, '': 0.2 }[skin], skin });
 }
 // Zotik bleibt beim bisherigen Look
 function zotikMaterial() {
@@ -83,6 +85,12 @@ function evolveFeatures(F, stage, plan) {
     F.aura = true;
   }
   return F;
+}
+// gemalte Tiefe: Unterseiten etwas dunkler und satter, Oberseiten heller
+function softShade(g) {
+  const n = g.attributes.normal, c = g.attributes.color;
+  for (let i = 0; i < c.count; i++) { const y = n.getY(i), f = 0.93 + y * 0.1; c.setXYZ(i, c.getX(i) * f, c.getY(i) * (f - Math.max(0, -y) * 0.03), c.getZ(i) * (f - Math.max(0, -y) * 0.01)); }
+  return g;
 }
 let gradient = null;
 function creatureGradient() {
@@ -111,7 +119,7 @@ export function createCreature(id, { outline = true, shiny = false } = {}) {
   const main1 = tame(main0, 0.72, 0.32, 0.66);
   const main = shiny ? mix(main1, 0xffe080, 0.45) : main1, acc = tame(acc0, 0.8, 0.22, 0.7), belly = mix(belly0, 0xfff4e4, 0.55);
   const footCol = D.next() < 0.4 ? acc : shade(main, 0.82);
-  const mat = creatureMaterial();
+  const mat = creatureMaterial(look.plan, sp.type);
   const root = new THREE.Group(); root.name = 'creature:' + id;
   const body = new THREE.Group(); root.add(body);
   const parts = { root, body };
@@ -119,9 +127,9 @@ export function createCreature(id, { outline = true, shiny = false } = {}) {
   const pivot = (name, parent, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); parts[name] = g; return g; };
   const emit = (builder, parent, withOutline = outline) => {
     if (builder.empty) return null;
-    const geo = builder.build();
+    const geo = softShade(builder.build());
     const m = new THREE.Mesh(geo, mat); m.castShadow = true; parent.add(m); meshes.push(m);
-    if (withOutline) { const o = new THREE.Mesh(geo, outlineMaterial(0x202638)); o.scale.setScalar(1.05); m.add(o); }
+    if (withOutline) { const o = new THREE.Mesh(geo, outlineMaterial()); m.add(o); }
     return m;
   };
   // seeded proportions
@@ -401,7 +409,7 @@ function createZotikCreature(sp, outline) {
   const body = new THREE.Group(); root.add(body);
   const z = buildZotikRig((b, parent) => {
     const geo = b.build(), m = new THREE.Mesh(geo, mat); m.castShadow = true; parent.add(m); meshes.push(m);
-    if (outline) { const o = new THREE.Mesh(geo, outlineMaterial(0x202638)); o.scale.setScalar(1.05); m.add(o); }
+    if (outline) { const o = new THREE.Mesh(geo, outlineMaterial()); m.add(o); }
   }, { scale: 0.62 });
   root.remove(z.fig); body.add(z.fig);
   const B = z.bones;

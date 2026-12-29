@@ -54,9 +54,9 @@ export function cloneRig(src) {
 
 // Umriss wie bei den gebauten Taschis: Rückseite, entlang der (gehäuteten) Normalen verschoben
 export function outlineMaterial(width) {
-  const m = new THREE.MeshToonMaterial({ color: 0x000000, emissive: 0x202638, side: THREE.BackSide, skinning: true });
+  const m = new THREE.MeshToonMaterial({ color: 0x000000, emissive: 0x3d3348, side: THREE.BackSide, skinning: true });
   // gleich breit auf dem Bildschirm, unabhängig von Skelett-Skalierung und Abstand
-  m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n{ vec3 vn = normalize(normalMatrix * objectNormal); gl_Position.xy += vn.xy * ' + width.toFixed(4) + ' * gl_Position.w; }'); };
+  m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n{ vec3 vn = normalize(normalMatrix * objectNormal); float asp = projectionMatrix[1][1] / projectionMatrix[0][0]; gl_Position.xy += vec2(vn.x / asp, vn.y) * ' + width.toFixed(4) + ' * gl_Position.w; }'); };
   return m;
 }
 
@@ -96,7 +96,7 @@ export class ModelCreature extends Creature {
       o.material = m; o.castShadow = true; o.receiveShadow = false;
       this.materials.push(m);
       if (this.outline && o.isSkinnedMesh) {
-        const ol = new THREE.SkinnedMesh(o.geometry, outlineMaterial(0.006));
+        const ol = new THREE.SkinnedMesh(o.geometry, outlineMaterial(0.0042));
         ol.bind(o.skeleton, o.bindMatrix); ol.frustumCulled = false;
         o.parent.add(ol); ol.position.copy(o.position); ol.quaternion.copy(o.quaternion); ol.scale.copy(o.scale);
         this.materials.push(ol.material);

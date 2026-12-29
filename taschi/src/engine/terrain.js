@@ -4,6 +4,7 @@ import { THREE } from './three.js';
 import { CELLS, CELL, HALF, SIZE, heightAt } from '../logic/layout.js';
 import { createNoise } from '../core/noise.js';
 import { terrainMaterial } from './materials.js';
+import { lookOf } from './look.js';
 
 const col = (c) => new THREE.Color(c);
 
@@ -48,6 +49,7 @@ export function paintTerrain(L, pal, res = 1024) {
   const img = x0.createImageData(small, small);
   const C = groundColors(L, pal);
   const n = CELLS + 1;
+  const base = new Uint8Array(small * small * 2);   // Grundmaske: Gras, Erde (Fels und Pflaster folgen)
   const tmp = new THREE.Color();
   const wdAt = (x, z) => {
     const fx = (x + HALF) / CELL, fz = (z + HALF) / CELL;
@@ -72,6 +74,8 @@ export function paintTerrain(L, pal, res = 1024) {
     // shores
     const wd = wdAt(x, z);
     if (wd < 4 && L.cfg.water !== 'clouds') tmp.lerp(C.sand, Math.min(1, Math.max(0, (4 - wd) / 3.2)) * 0.9);
+    const shore = L.cfg.water !== 'clouds' ? Math.min(1, Math.max(0, (4 - wd) / 3.2)) : 0;
+    base[(py * small + px) * 2] = 255 * (1 - rk) * (1 - shore); base[(py * small + px) * 2 + 1] = 255 * Math.max(rk * 0.4, shore);
     if (wd < 0.5) tmp.multiplyScalar(0.7);
     const k = (py * small + px) * 4;
     img.data[k] = Math.min(255, tmp.r * 255); img.data[k + 1] = Math.min(255, tmp.g * 255); img.data[k + 2] = Math.min(255, tmp.b * 255); img.data[k + 3] = 255;
@@ -140,16 +144,46 @@ export function paintTerrain(L, pal, res = 1024) {
   }
   // puzzle area and camp floors
   if (L.puzzle) { const [px, py] = P(L.puzzle.x - L.puzzle.size / 2 - 1, L.puzzle.z - L.puzzle.size / 2 - 1); x.fillStyle = 'rgba(110,100,85,0.35)'; x.fillRect(px, py, (L.puzzle.size + 2) * S, (L.puzzle.size + 2) * S); }
+  const mask = paintMask(L, base, small, wdAt);
   const tex = new THREE.CanvasTexture(c);
+  tex.userData = { mask };
   tex.anisotropy = 8;
   tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
   return tex;
 }
 
-export function buildTerrain(L, pal, quality) {
+// Maske für den Gelände-Shader: R Gras, G Erde/Sand, B Pflaster, A Abstand zum Wasser (−4…8)
+function paintMask(L, base, n, wdAt) {
+  const c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d'), img = x.createImageData(n, n);
+  for (let i = 0; i < n * n; i++) { img.data[i * 4] = base[i * 2]; img.data[i * 4 + 1] = base[i * 2 + 1]; img.data[i * 4 + 3] = 255; }
+  x.putImageData(img, 0, 0);
+  const S = n / SIZE; x.lineCap = 'round'; x.lineJoin = 'round';
+  const path = (rd, w, col) => { x.strokeStyle = col; x.lineWidth = w * S; x.beginPath(); rd.pts.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo']((a + HALF) * S, (b + HALF) * S)); x.stroke(); };
+  for (const rd of L.roads) if (rd.kind !== 'cobble') { path(rd, rd.width + 0.8, 'rgba(0,255,0,0.45)'); path(rd, rd.width, '#00ff00'); }
+  for (const rd of L.roads) if (rd.kind === 'cobble') path(rd, rd.width, '#0000ff');
+  if (L.plaza) { x.fillStyle = '#0000ff'; x.beginPath(); x.arc((L.plaza.x + HALF) * S, (L.plaza.z + HALF) * S, L.plaza.r * S, 0, Math.PI * 2); x.fill(); }
+  const d = x.getImageData(0, 0, n, n).data, out = new Uint8Array(d.length);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = (j * n + i) * 4; out[k] = d[k]; out[k + 1] = d[k + 1]; out[k + 2] = d[k + 2]; }
+  // Abstand zum Wasser weich zwischen den Geländepunkten
+  const N = CELLS + 1, W = L.waterDist;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const fx = Math.min(CELLS - 0.001, (i + 0.5) / n * CELLS), fz = Math.min(CELLS - 0.001, (j + 0.5) / n * CELLS), a = Math.floor(fx), b = Math.floor(fz), u = fx - a, v = fz - b;
+    const wd = L.cfg.water === 'clouds' ? 8 : (W[b * N + a] * (1 - u) + W[b * N + a + 1] * u) * (1 - v) + (W[(b + 1) * N + a] * (1 - u) + W[(b + 1) * N + a + 1] * u) * v;
+    out[(j * n + i) * 4 + 3] = Math.max(0, Math.min(255, (wd + 4) / 12 * 255));
+  }
+  void wdAt;
+  const t = new THREE.DataTexture(out, n, n, THREE.RGBAFormat);
+  t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
+  return t;
+}
+
+export function buildTerrain(L, pal, quality, lite = false) {
   const geo = buildTerrainGeometry(L);
   const tex = paintTerrain(L, pal, quality === 'high' ? 2048 : 1024);
-  const mesh = new THREE.Mesh(geo, terrainMaterial(tex));
+  const mask = tex.userData.mask;
+  const mesh = new THREE.Mesh(geo, terrainMaterial(tex, mask, lookOf(L.region).ground, lite));
+  mesh.userData.mask = mask;
   mesh.receiveShadow = true;
   mesh.name = 'terrain';
   return mesh;

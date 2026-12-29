@@ -26,7 +26,7 @@ const shot = async (page, name) => { if (dir) await page.screenshot({ path: dir 
     await page.waitForTimeout(300);
     step('Einstellungen im Titelmenü liegen oben und zeigen nur Optionen');
     await pressStart(page);
-    await page.getByText('Neues Abenteuer').click();
+    await page.getByRole('button', { name: /Neues Abenteuer/ }).first().click();
     await page.waitForSelector('#creatorview canvas', { timeout: 30000 });
     for (const g of ['Männlich', 'Weiblich', 'Divers']) { await page.getByText(g, { exact: true }).click(); await page.waitForTimeout(600); await shot(page, '11-creator-' + g); }
     await page.locator('.namebtn').click(); await page.locator('input.name').fill('Kimi'); await page.locator('input.name').press('Enter'); await page.waitForTimeout(300);

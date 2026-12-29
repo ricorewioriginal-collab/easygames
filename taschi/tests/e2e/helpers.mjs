@@ -8,14 +8,16 @@ export function loadPlaywright() {
 }
 export async function launch({ width = 1280, height = 720, touch = false, storage = null } = {}) {
   const { chromium } = loadPlaywright();
-  const port = 9100 + Math.floor(Math.random() * 600);
+  const port = 9100 + Math.floor(Math.random() * 20000);
   const server = await startServer(port);
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 });
+  // TASCHI_GFX=low: Spielablauf ohne teure Grafik prüfen (Rechner ohne Grafikkarte halten sonst die Zeitlimits nicht ein)
+  if (process.env.TASCHI_GFX) await context.addInitScript((g) => { const k = 'taschi.settings.v3', o = JSON.parse(localStorage.getItem(k) || '{}'); if (!o.graphics) { o.graphics = g; localStorage.setItem(k, JSON.stringify(o)); } }, process.env.TASCHI_GFX);
   if (storage) await context.addInitScript((s) => { if (!sessionStorage.getItem('__seeded')) { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.setItem('__seeded', '1'); } }, storage);
   const page = await context.newPage();
   const errors = [], logs = [];
-  page.on('pageerror', e => errors.push(e.message));
+  page.on('pageerror', e => errors.push(e.message + (e.stack ? ' @ ' + e.stack.split('\n').slice(1, 6).map(l => l.trim()).join(' < ') : '')));
   page.on('console', m => { if (m.type() === 'error' && !/GPU stall|favicon|ERR_TUNNEL|ERR_NAME|identitytoolkit|firestore|gstatic/.test(m.text())) errors.push(m.text()); logs.push(m.text()); });
   page.on('requestfailed', r => { const u = r.url(); if (u.includes('localhost')) errors.push('request failed ' + u); });
   page.on('response', r => { if (r.status() >= 400 && r.url().includes('localhost')) errors.push('HTTP ' + r.status() + ' ' + r.url()); });

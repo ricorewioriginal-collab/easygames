@@ -258,8 +258,28 @@ export function buildLayout(r) {
 
   // --- vegetation and rocks (deterministic scatter) ----------------------------------
   scatter(L, rng, noise);
+  addVista(L);
   return L;
 }
+
+// Aussichtspunkt mit Fernrohr (logic/vista.js): hoch gelegener, freier Platz nahe an einem Weg
+function addVista(L) {
+  let best = null;
+  for (let z = -96; z <= 100; z += 5) for (let x = -96; x <= 96; x += 5) {
+    if (!clearOf(L, x, z, 2.6) || slopeAt(L, x, z) > 0.3) continue;
+    const road = Math.min(...L.roads.map(rd => distToPolyline(x, z, rd.pts) - rd.width / 2)); if (road > 9) continue;
+    const dl = Math.hypot(x - L.landmark.x, z - L.landmark.z); if (dl < 20) continue;
+    if (L.nest && Math.hypot(x - L.nest.x, z - L.nest.z) < 6) continue;
+    const score = heightAt(L, x, z) * 1.5 - road * 0.15 - Math.abs(dl - 45) * 0.03;
+    if (!best || score > best.score) best = { x, z, score };
+  }
+  if (!best) return;
+  L.vista = { x: best.x, z: best.z, ry: Math.atan2(L.landmark.x - best.x, L.landmark.z - best.z) };
+  const near = (o) => Math.hypot(o.x - best.x, o.z - best.z) > 3.6;
+  L.trees = L.trees.filter(near); L.bushes = L.bushes.filter(near); L.rocks = L.rocks.filter(o => Math.hypot(o.x - best.x, o.z - best.z) > 4);
+  L.props.push({ kind: 'vista', x: best.x, z: best.z, r: 0.45, a: 0 });
+}
+
 
 // Meadow candidates (x before mirroring, z, radius x, radius z, habitat).
 const MEADOWS = [
@@ -419,7 +439,8 @@ function computeHeights(L, noise) {
     // boundary cliffs (open at the gates)
     const edge = Math.max(Math.abs(x), Math.abs(z));
     const gateOpen = Math.abs(x) < 9 && Math.abs(z) > 80;
-    if (!isSky && !gateOpen) h += smoothstep(HALF - 22, HALF - 4, edge) * (14 + amp);
+    // niedriger, aber steiler Rand mit bewegter Krone: dahinter ist der Horizont des Gebiets zu sehen
+    if (!isSky && !gateOpen) h += smoothstep(HALF - 21, HALF - 9, edge) * (10.5 + amp * 0.3 + (noise.fbm(x * 0.045 + 31, z * 0.045 + 17, 3) - 0.4) * 9 * smoothstep(HALF - 13, HALF - 6, edge));
     // landmark specifics
     if (L.landmark.kind === 'volcano') { const d = Math.hypot(x - L.landmark.x, z - L.landmark.z); h += Math.max(0, 26 - d * 1.15) + (d < 9 ? -(9 - d) * 1.2 : 0); }
     if (L.landmark.kind === 'crystalspires' || L.biome === 'crystal') h += mask * smoothstep(40, 90, Math.hypot(x, z)) * 6;

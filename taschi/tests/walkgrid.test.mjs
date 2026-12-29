@@ -15,6 +15,7 @@ const targets = (L) => {
   for (const s of L.signs) t.push(['sign', s.x, s.z]);
   if (L.chest) t.push(['chest', L.chest.x, L.chest.z]);
   if (L.cave) { const yaw = Math.atan2(-L.cave.x, -L.cave.z); t.push(['cave', L.cave.x + Math.sin(yaw) * 2.5, L.cave.z + Math.cos(yaw) * 2.5]); }
+  if (L.vista) t.push(['Aussichtspunkt', L.vista.x, L.vista.z]);
   if (L.legend) t.push(['legend', L.legend.x, L.legend.z + 1]);
   if (L.guild) t.push(['guild', L.guild.x, L.guild.z + 2]);
   if (L.healStation) t.push(['healStation', L.healStation.x, L.healStation.z]);

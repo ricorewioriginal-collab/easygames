@@ -42,9 +42,9 @@ try {
   await advance(page, { until: () => !!document.querySelector('.bact.fight') });
   await page.locator('.bact.bag').click(); await page.waitForTimeout(400);
   const balls = await page.locator('.bact.bag').allTextContents();
-  assert.ok(balls.filter(b => /ball/i.test(b)).length >= 6, 'Ballauswahl ' + balls.length);
+  assert.ok(balls.filter(b => /kapsel/i.test(b)).length >= 6, 'Ballauswahl ' + balls.length);
   await shot('21-balls');
-  await page.locator('.bact.bag', { hasText: 'Flinkball' }).first().click();
+  await page.locator('.bact.bag', { hasText: 'Flinkkapsel' }).first().click();
   await advance(page, { max: 120, until: () => window.__taschi.state !== 'battle' || !!document.querySelector('.bact.fight') });
   for (let k = 0; k < 20 && await G(page, () => window.__taschi.state === 'battle'); k++) {
     if (await page.locator('.bact.fight').count()) { await page.locator('.bact.fight').click(); await page.waitForTimeout(200); await page.locator('.bact.move:not(.disabled)').first().click(); }
@@ -52,7 +52,7 @@ try {
   }
   await advance(page);
   await waitIdle(page);
-  step('Mehrere Ballsorten im Kampf, Flinkball geworfen');
+  step('Mehrere Ballsorten im Kampf, Flinkkapsel geworfen');
 
   // 2. move manager and EP candy
   await page.keyboard.press('Escape');

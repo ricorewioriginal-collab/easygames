@@ -39,7 +39,7 @@ export class Builder {
     }
     g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
     if (!g.attributes.normal) g.computeVertexNormals();
-    if (g.attributes.uv) g.deleteAttribute('uv');
+    if (g.attributes.uv && !opts.uv) g.deleteAttribute('uv');
     if (g.attributes.uv2) g.deleteAttribute('uv2');
     this.parts.push(g);
     return this;
@@ -47,6 +47,8 @@ export class Builder {
   box(w, h, d, color, x, y, z, ry = 0, opts) { return this.add(new THREE.BoxGeometry(w, h, d), color, matrix(x, y, z, 0, ry, 0), opts); }
   cyl(rt, rb, h, color, x, y, z, seg = 8, opts) { return this.add(new THREE.CylinderGeometry(rt, rb, h, seg), color, matrix(x, y, z), opts); }
   sphere(r, color, x, y, z, sx = 1, sy = 1, sz = 1, seg = 8, opts) { return this.add(new THREE.SphereGeometry(r, seg, Math.max(4, seg - 2)), color, matrix(x, y, z, 0, 0, 0, sx, sy, sz), opts); }
+  // Laubkrone vormerken (flora.js › leafMesh baut daraus Blattwerk statt Kugeln)
+  leaf(o) { (this.leaves ||= []).push(o); return this; }
   build() { return mergeGeometries(this.parts); }
   get empty() { return !this.parts.length; }
 }
@@ -57,11 +59,13 @@ export function mergeGeometries(list) {
   let count = 0;
   for (const g of list) count += g.attributes.position.count;
   const pos = new Float32Array(count * 3), nor = new Float32Array(count * 3), col = new Float32Array(count * 3);
+  const uv = list.some(g => g.attributes.uv) ? new Float32Array(count * 2) : null;   // Teile ohne UV zeigen auf die weiße Ecke (0,0) des Blattatlas
   let o = 0;
   for (const g of list) {
     pos.set(g.attributes.position.array, o * 3);
     nor.set(g.attributes.normal.array, o * 3);
     if (g.attributes.color) col.set(g.attributes.color.array, o * 3); else col.fill(1, o * 3, (o + g.attributes.position.count) * 3);
+    if (uv && g.attributes.uv) uv.set(g.attributes.uv.array, o * 2);
     o += g.attributes.position.count;
     g.dispose();
   }
@@ -69,6 +73,7 @@ export function mergeGeometries(list) {
   out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
   out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  if (uv) out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   out.computeBoundingSphere();
   out.computeBoundingBox();
   return out;

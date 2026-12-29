@@ -7,6 +7,9 @@ import { MOVES, STATUS } from '../data/moves.js';
 import { TYPES, effectiveness } from '../data/types.js';
 import { ITEMS } from '../data/items.js';
 import { REGIONS } from '../data/regions.js';
+import { BattleFX } from './battle-fx.js';
+import { Backdrop } from '../engine/backdrop.js';
+import { lookOf } from '../engine/look.js';
 import * as Cheats from '../logic/cheats.js';
 import { createBattle, runTurn, replace, replaceFoe, playerOptions, activeMon, targetsFor, catchChance } from '../logic/battle.js';
 import { snapshot, applySnapshot, mirrorEvents, cleanChoices } from '../logic/link.js';
@@ -18,8 +21,8 @@ import { createCharacter, lookForRole } from '../engine/characters.js';
 import { vegetationGeometry, rockGeometry, MATERIALS } from '../engine/vegetation.js';
 import { ballModel } from '../engine/buildings.js';
 import { particleTexture } from '../engine/textures.js';
-import { glowMaterial, groundMaterial } from '../engine/materials.js';
-import { disposeTree } from '../engine/renderer.js';
+import { glowMaterial, groundMaterial, globalUniforms } from '../engine/materials.js';
+import { disposeTree, disposeActor } from '../engine/renderer.js';
 import { PANO_GLSL } from '../engine/sky.js';
 import { paletteFor } from '../world/region-map.js';
 import { h, hpBar, FocusNav } from '../ui/ui.js';
@@ -40,7 +43,7 @@ export class BattleScene {
     this.camTarget = { pos: new THREE.Vector3(-7, 3.4, 9), look: new THREE.Vector3(0.8, 1, -0.6), speed: 2.5 };
     this.lookCur = new THREE.Vector3(0.8, 1, -0.6);
     this.camLocal = new THREE.Vector3(-7, 3.4, 9); this._v = new THREE.Vector3();
-    this.inWorld = false; this.hidden = [];
+    this.inWorld = false; this.hidden = []; this.efx = new BattleFX(this);
   }
   get ui() { return this.game.ui; }
   get audio() { return this.game.audio; }
@@ -49,7 +52,7 @@ export class BattleScene {
   buildStage(region, indoor) {
     if (this.root) { this.scene.remove(this.root); disposeTree(this.root); }
     const root = new THREE.Group(); this.root = root; this.scene.add(root);
-    const r = Math.min(16, region ?? 0);
+    const r = Math.min(16, region ?? 0); this.region = r; this.indoor = !!indoor;
     const pal = paletteFor(r);
     const biome = r === 16 ? 'summit' : REGIONS[r].biome;
     const night = this.game.sky?.night ?? 0;
@@ -68,7 +71,9 @@ export class BattleScene {
           if (d.y > 0.0) c = panoClouds(c, b, normalize(d), 0.3, night, 1.0);
           #endif
           gl_FragColor = vec4(c, 1.0); }` }));
-    root.add(sky);
+    sky.renderOrder = -10; root.add(sky);
+    if (this.backdrop) { this.backdrop.dispose(); this.backdrop = null; }
+    if (!indoor) { this.backdrop = new Backdrop(lookOf(r)); root.add(this.backdrop.root); globalUniforms.uSkyBottom.value.copy(skyBot); globalUniforms.uSkyTop.value.copy(skyTop); }
     this.scene.fog = new THREE.Fog(skyBot, 30, 120);
     const day = 1 - night * (indoor ? 0 : 0.6);
     root.add(new THREE.HemisphereLight(0xf2f8ff, new THREE.Color(pal.grass).multiplyScalar(0.6), 0.55 * day + 0.2));
@@ -103,12 +108,12 @@ export class BattleScene {
         const a = rng.next() * Math.PI * 2, d = 14 + rng.next() * 16;
         if (a > 0.5 && a < 1.4) continue; // keep camera side open
         if (t && t !== 'giant') {
-          geos[t] ||= vegetationGeometry(t, leafPal).high;
-          const m = new THREE.Mesh(geos[t], t === 'crystal' ? MATERIALS.rock() : MATERIALS.foliage());
+          geos[t] ||= vegetationGeometry(t, leafPal, r).high;
+          const m = new THREE.Mesh(geos[t], MATERIALS.foliage());
           m.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); m.scale.setScalar(0.9 + rng.next() * 0.7); m.rotation.y = rng.next() * 6; root.add(m);
         }
       }
-      const rg = rockGeometry(biome === 'snow' ? 'snow' : 'round', pal.rock).high;
+      const rg = rockGeometry('round', pal.rock, r).high;
       for (let i = 0; i < 10; i++) { const a = rng.next() * Math.PI * 2, d = 10 + rng.next() * 6; if (a > 0.4 && a < 1.5) continue; const m = new THREE.Mesh(rg, MATERIALS.rock()); m.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); m.scale.setScalar(0.7 + rng.next()); root.add(m); }
       if (cfg.water === 'sea' || cfg.water === 'bay' || cfg.water === 'seaLow') { const sea = new THREE.Mesh(new THREE.CircleGeometry(80, 32, Math.PI * 0.95, Math.PI * 0.7), new THREE.MeshPhongMaterial({ color: pal.water, shininess: 80 })); sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.03, -8); root.add(sea); }
     }
@@ -173,7 +178,7 @@ export class BattleScene {
     if (appear) this.tweenScale(entry, 0.01, s, 350, true);
     return entry;
   }
-  removeModel(uid) { const e = this.models.get(uid); if (!e) return; this.root.remove(e.c.root); e.c.dispose(); this.models.delete(uid); }
+  removeModel(uid) { const e = this.models.get(uid); if (!e) return; this.root.remove(e.c.root); e.c.dispose(); disposeActor(e.c.root); this.models.delete(uid); }
   tweenScale(e, a, b, ms, flash = false) {
     return new Promise(res => {
       const t0 = performance.now();
@@ -220,7 +225,7 @@ export class BattleScene {
     const a = this.up(attacker.c.root.position, 1.1), t = target ? this.up(target.c.root.position, 1.1) : a.clone();
     const fx = mv.fx;
     const special = mv.power >= 90 || mv.pp <= 5;
-    if (special) { this.focusOn(attacker, 0.9); this.burst(a, col, 40, 1.5, 'star', 0.9); await wait(380); }
+    if (special) { this.focusOn(attacker, 0.9); this.audio.sfx('charge', { type: mv.type }); this.efx.charge(a, col, 480); this.burst(a, col, 30, 1.2, 'star', 0.8); await wait(420); }
     if (mv.power === 0 || target === attacker) {
       if (fx === 'heal' || mv.heal) this.burst(a, 0x7aff9a, 30, 1.2, 'star', 1, 1.5);
       else if (fx === 'buff') { this.burst(a, col, 26, 0.8, 'soft', 0.9, 2); attacker.c.play('special', 0.6); }
@@ -228,26 +233,17 @@ export class BattleScene {
       await wait(250); return;
     }
     attacker.c.play(special ? 'special' : 'attack', 0.55);
-    this.audio.sfx('throw');
-    switch (fx) {
-      case 'flame': case 'water': case 'leaf': case 'spark': case 'ice': case 'shadow': case 'beam':
-        await wait(180);
-        await this.projectile(a, t, col, special ? 520 : 400, fx === 'leaf' ? 'petal' : fx === 'water' ? 'drop' : fx === 'spark' || fx === 'ice' ? 'star' : 'soft', special ? 0.7 : 0.4);
-        this.burst(t, col, special ? 60 : 30, 1.4, fx === 'leaf' ? 'petal' : 'soft', 0.8);
-        break;
-      case 'rock': case 'quake':
-        await wait(260);
-        if (fx === 'quake') { this.cameraShake(0.5); this.burst(this.up(t, 0.2), col, 50, 2, 'soft', 0.8, 0.6); }
-        else { await this.projectile(t.clone().add(new THREE.Vector3(0, 5, 0)), t, col, 300, 'soft', 0.5); this.burst(t, col, 30, 1.4, 'soft', 0.7); }
-        break;
-      case 'wind':
-        await wait(200);
-        for (let i = 0; i < 3; i++) { this.burst(t.clone().add(new THREE.Vector3((Math.random() - 0.5), Math.random(), 0)), col, 14, 1.5, 'soft', 0.6); await wait(70); }
-        break;
-      default:
-        await wait(230);
-        this.burst(t, 0xffffff, 18, 1.1, 'star', 0.5);
-    }
+    this.audio.sfx('attack', { type: mv.type, fx, big: special });
+    // Nahkampf: kurzer Satz nach vorn; danach die Kamera zum Ziel, damit der Treffer groß im Bild ist
+    this.lunge(attacker, t, ['beam', 'flame', 'water', 'spark', 'ice', 'shadow', 'leaf'].includes(fx) ? 0.35 : 1.5);
+    await wait(special ? 220 : 170);
+    if (special && target) this.focusOn(target, 1.25);
+    await this.efx.play(fx, mv.type, a, t, special);
+  }
+  lunge(e, to, dist) {
+    const b = e.base, d = to.clone().sub(b).setY(0).normalize(), t0 = performance.now(), r = e.c.root;
+    const step = () => { const u = Math.min(1, (performance.now() - t0) / 420), k = Math.sin(Math.min(1, u * 1.1) * Math.PI) * dist; if (!r.parent) return; r.position.x = b.x + d.x * k; r.position.z = b.z + d.z * k; r.position.y = b.y + Math.sin(u * Math.PI) * dist * 0.22; if (u < 1) requestAnimationFrame(step); else r.position.copy(b); };
+    step();
   }
   cameraShake(s) { this.shake = s; }
   focusOn(entry, dist = 1) {
@@ -771,11 +767,13 @@ export class BattleScene {
     for (const id of offers) await this.game.offerMove(m, id);
   }
   cleanup() {
-    this.active = false;
+    this.active = false; this.efx.clear();
+    if (this.backdrop) { this.root?.remove(this.backdrop.root); this.backdrop.dispose(); this.backdrop = null; }
     this.hudEl?.remove(); this.hudEl = null; this.menuEl = null; this.logEl = null;
     for (const [uid] of this.models) this.removeModel(uid);
     for (const f of this.fx) { this.root.remove(f.pts); f.pts.geometry.dispose(); f.pts.material.dispose(); }
     this.fx = [];
+    for (const t of this.trainers) { t.ch.root.parent?.remove(t.ch.root); t.ch.dispose?.(); disposeActor(t.ch.root); }
     if (this.root) { this.root.parent?.remove(this.root); disposeTree(this.root); this.root = null; }
     for (const o of this.hidden) o.visible = true;
     this.hidden = []; this.inWorld = false; this.mounted = false;
@@ -784,6 +782,8 @@ export class BattleScene {
   get focus() { return this.root ? this.root.position : this._v.set(0, 0, 0); }
   update(dt) {
     if (!this.active) return;
+    this.efx.update(dt);
+    if (this.backdrop) this.backdrop.update(this.camera, this.game.sky?.night ?? 0);
     for (const [, e] of this.models) e.c.update(dt);
     for (const t of this.trainers) t.ch.update(dt);
     for (let i = this.fx.length - 1; i >= 0; i--) {
@@ -795,6 +795,8 @@ export class BattleScene {
       if (f.t >= f.life) { this.root?.remove(f.pts); f.pts.geometry.dispose(); f.pts.material.dispose(); this.fx.splice(i, 1); }
     }
     const k = Math.min(1, dt * this.camTarget.speed), cam = this.camera;
+    // Hochformat (Handy): weiterer Blickwinkel, damit beide Taschis ganz im Bild sind
+    const fov = cam.aspect >= 1 ? 46 : 46 + Math.min(1, (1 - cam.aspect) * 1.9) * 28; if (Math.abs(cam.fov - fov) > 0.1) { cam.fov = fov; cam.updateProjectionMatrix(); }
     this.camLocal.lerp(this.camTarget.pos, k);
     this.lookCur.lerp(this.camTarget.look, k);
     cam.position.copy(this.camLocal);
