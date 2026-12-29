@@ -8,14 +8,12 @@ import { regionPool } from '../src/logic/encounters.js';
 
 const models = SPECIES_IDS.filter(id => SPECIES[id].look.plan === 'model');
 
-test('jede Modell-Art hat ihre Datei und eine Entwicklung', () => {
+test('jede Art hat ihr Porträt, jede Modell-Art eine Entwicklung', () => {
   assert.equal(models.length, 57);
   for (const id of models) {
-    const f = new URL('../assets/models/' + SPECIES[id].look.model + '.glb', import.meta.url);
-    assert.ok(existsSync(f) && statSync(f).size > 10000, id + ' Modell');
     assert.ok(evolutionChain(id).length >= 2, id + ' ohne Entwicklung');
   }
-  assert.ok(existsSync(new URL('../assets/models/LICENSE.txt', import.meta.url)), 'Lizenzhinweis');
+  for (const id in SPECIES) { const f = new URL('../assets/portraits/' + id + '.webp', import.meta.url); assert.ok(existsSync(f) && statSync(f).size > 500, id + ' Porträt'); }
   // gleiche Modelle für Entwicklungen nur mit eigener Farbe
   for (const id of models) { const e = SPECIES[id].evo?.to; if (e && SPECIES[e].look.model === SPECIES[id].look.model) assert.ok(SPECIES[e].look.tint, e); }
 });

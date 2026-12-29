@@ -28,7 +28,14 @@ float roofW = smoothstep(0.22, 0.3, hy) * (1.0 - smoothstep(0.9, 0.96, hy)) * uR
 vec2 hd = normalize(hn.xz + vec2(1e-4)); float hu = dot(vWorldPosD.xz, vec2(-hd.y, hd.x)) * 2.4, hv = vWorldPosD.y / max(0.2, sqrt(1.0 - hy * hy)) * 2.9, row = floor(hv); hu += mod(row, 2.0) * 0.5;
 vec2 tf = vec2(fract(hu), fract(hv)); float fadeT = 1.0 - smoothstep(18.0, 46.0, length(vWorldPosD - cameraPosition));
 float tile = mix(0.72, 1.12, smoothstep(0.0, 0.35, tf.y)) * mix(0.84, 1.0, smoothstep(0.0, 0.12, min(tf.x, 1.0 - tf.x))) * (0.93 + 0.14 * fract(sin(dot(vec2(floor(hu), row), vec2(12.98, 78.2))) * 437.5));
-diffuseColor.rgb *= mix(mix(0.8, 1.06, dtl), mix(0.94, tile, fadeT), roofW);`,
+diffuseColor.rgb *= mix(mix(0.8, 1.06, dtl), mix(0.94, tile, fadeT), roofW);
+// Holz (Braun): Bretter mit Maserung; helle Wände: rauer Putz mit Wetterspuren; Sockel (Grau): Bruchstein
+vec3 hc = diffuseColor.rgb; float hmx = max(hc.r, max(hc.g, hc.b)), hmn = min(hc.r, min(hc.g, hc.b)), hs = (hmx - hmn) / max(hmx, 0.05), wallW = 1.0 - smoothstep(0.3, 0.6, hy);
+float brown = smoothstep(1.12, 1.4, hc.r / max(hc.g, 0.02)) * smoothstep(1.1, 1.5, hc.g / max(hc.b, 0.02)) * (1.0 - smoothstep(0.55, 0.75, hmx)); float hw = dot(vWorldPosD.xz, vec2(-hd.y, hd.x));
+float grain = texture2D(tDetail, vec2(hw * 2.6, vWorldPosD.y * 0.21)).r * 0.7 + texture2D(tDetail, vec2(hw * 7.0, vWorldPosD.y * 0.5)).g * 0.3; diffuseColor.rgb *= mix(1.0, 0.62 + 0.66 * grain, brown * 0.9);
+float bright = smoothstep(0.38, 0.6, hmx) * (1.0 - smoothstep(0.35, 0.6, hs)) * wallW * (1.0 - brown); float fineP = texture2D(tDetail, vec2(hw, vWorldPosD.y) * 1.9).r * 0.5 + texture2D(tDetail, vec2(hw, vWorldPosD.y) * 5.3).g * 0.5; float run = texture2D(tDetail, vec2(hw * 0.7, vWorldPosD.y * 0.06)).g;
+diffuseColor.rgb *= mix(1.0, (0.88 + 0.22 * fineP) * (0.95 + 0.08 * run), bright * uRoof); 
+float gray = (1.0 - smoothstep(0.12, 0.25, hs)) * (1.0 - smoothstep(0.62, 0.72, hmx)) * wallW; vec2 sq = vec2(hw * 1.7, vWorldPosD.y * 2.6); float sr = floor(sq.y); sq.x += mod(sr, 2.0) * 0.5 + sin(sr * 3.1) * 0.2; vec2 sfr = fract(sq); float joint = smoothstep(0.0, 0.07, min(min(sfr.x, 1.0 - sfr.x) * 0.8, min(sfr.y, 1.0 - sfr.y))); diffuseColor.rgb *= mix(1.0, (0.62 + 0.38 * joint) * (0.82 + 0.34 * fract(sin(dot(vec2(floor(sq.x), sr), vec2(12.98, 78.2))) * 437.5)), gray * uRoof * fadeT);`,
   terrain: `vec3 pc = diffuseColor.rgb; float pmx = max(pc.r, max(pc.g, pc.b)), pmn = min(pc.r, min(pc.g, pc.b));
 float wG = smoothstep(0.0, 0.05, pc.g - max(pc.r, pc.b));
 float wP = (1.0 - wG) * (1.0 - smoothstep(0.1, 0.24, (pmx - pmn) / max(pmx, 0.02))) * (1.0 - smoothstep(0.8, 0.88, pmx));   // Schnee ist kein Pflaster

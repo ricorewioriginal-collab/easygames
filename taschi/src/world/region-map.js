@@ -11,10 +11,9 @@ import { InstanceField, vegetationGeometry, rockGeometry, tallGrassGeometry, tuf
 import { SIZE } from '../logic/layout.js';
 import * as BLD from '../engine/buildings.js';
 import * as TS from '../engine/townstyle.js';
-import { loadItem } from '../engine/kaykit.js';
 import { townOf } from '../data/towns.js';
 import { Builder, matrix } from '../engine/geometry.js';
-import { lookOf } from '../engine/look.js';
+import { lookOf, natural } from '../engine/look.js';
 import { leafMesh } from '../engine/flora.js';
 import { envMaterial, waterMaterial, iceMaterial, lavaMaterial, glowMaterial, foliageMaterial } from '../engine/materials.js';
 import { createRng } from '../core/rng.js';
@@ -27,7 +26,8 @@ export const SUMMIT_PALETTE = { grass: 0xb8b4d0, grass2: 0x9a98c0, dirt: 0xd8d0e
 
 export function paletteFor(r) {
   if (r === 16) return { ...SUMMIT_PALETTE, stone: 0xc8c4d8 };
-  const p = { cobble: townOf(r).cobble, ...REGIONS[r].palette, ...lookOf(r).pal };
+  const R = { ...REGIONS[r].palette }; for (const k of ['grass', 'grass2', 'dirt', 'rock', 'roof', 'wall', 'trim', 'accent']) R[k] = natural(R[k], k === 'accent' ? 0.8 : 0.64);
+  const p = { cobble: townOf(r).cobble, ...R, ...lookOf(r).pal };
   return { ...p, stone: { volcanic: 0x5a5050, snow: 0xb8c4cc, crystal: 0x8a88a0, mesa: 0xc89a6a }[REGIONS[r].biome] || 0xa8a296, leaf: p.leaf, blossom: REGIONS[r].biome === 'grove' ? 0xf7b3cc : 0xf5a9c6 };
 }
 
@@ -413,33 +413,19 @@ function waterNear(L, x, z) {
 
 void glowMaterial;
 
-// KayKit-Deko (CC0): Schilde mit gekreuzten Schwertern an der Arena und
-// Waffenständer an der Treppe. Lädt im Hintergrund nach, blockiert den Aufbau nicht.
-const SHIELDS = ['shield_A', 'shield_B', 'shield_C'];
+// Arenavorplatz: hohe Fahnen in den Farben des Gebiets mit dem Lichtzeichen
 function arenaArmory(root, L, H, r) {
-  const arena = L.buildings.find(b => b.kind === 'arena');
-  if (!arena) return;
-  const cos = Math.cos(arena.yaw), sin = Math.sin(arena.yaw);
-  const at = (lx, ly, lz, obj, ry = 0, rz = 0, s = 1) => {
-    obj.position.set(arena.x + cos * lx + sin * lz, H(arena.x, arena.z) + ly, arena.z - sin * lx + cos * lz);
-    obj.rotation.set(0, arena.yaw + ry, rz); obj.scale.setScalar(s); root.add(obj);
-  };
-  const shield = SHIELDS[r % 3];
-  for (const sx of [-1, 1]) {
-    loadItem('sword_C').then(m => at(sx * 5.6 - 0.05, 3.9, arena.d / 2 + 0.12, m, 0, 0.75, 2)).catch(() => {});
-    loadItem('sword_C').then(m => at(sx * 5.6 + 0.05, 3.9, arena.d / 2 + 0.12, m, 0, -0.75, 2)).catch(() => {});
-    loadItem(shield).then(m => at(sx * 5.6, 5.0, arena.d / 2 + 0.3, m, 0, 0, 1.3)).catch(() => {});
+  const arena = L.buildings.find(b => b.kind === 'arena'); if (!arena) return;
+  const col = new THREE.Color(REGIONS[r]?.palette?.accent ?? 0x2b6f94), c = document.createElement('canvas'); c.width = 128; c.height = 384; const g = c.getContext('2d'), hx = '#' + col.getHexString();
+  g.fillStyle = hx; g.fillRect(0, 0, 128, 384); const sh = g.createLinearGradient(0, 0, 128, 0); for (let i = 0; i <= 6; i++) sh.addColorStop(i / 6, i % 2 ? 'rgba(0,0,0,.16)' : 'rgba(255,255,255,.08)'); g.fillStyle = sh; g.fillRect(0, 0, 128, 384);
+  g.strokeStyle = 'rgba(255,240,205,.9)'; g.lineWidth = 5; g.strokeRect(9, 9, 110, 366); g.beginPath(); g.arc(64, 120, 34, 0, 7); g.stroke(); g.fillStyle = 'rgba(255,240,205,.95)';
+  for (let k = 0; k < 8; k++) { g.save(); g.translate(64, 120); g.rotate(k * Math.PI / 4); g.beginPath(); g.moveTo(0, -25); g.lineTo(5, -8); g.lineTo(-5, -8); g.fill(); g.restore(); }
+  g.beginPath(); g.arc(64, 120, 8, 0, 7); g.fill(); for (let k = 0; k < 3; k++) g.fillRect(40 + k * 4, 200 + k * 18, 48 - k * 8, 6);
+  const mat = new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c), side: THREE.DoubleSide }), poles = new Builder();
+  for (const p of L.props.filter(p => p.kind === 'rack')) for (const dx of [-0.8, 0.8]) {
+    const x = p.x + dx, y = H(p.x, p.z); poles.cyl(0.045, 0.06, 5.4, 0x8d9299, x, y + 2.7, p.z, 12); poles.cyl(0.2, 0.26, 0.24, 0x6d7076, x, y + 0.12, p.z, 14); poles.box(0.95, 0.05, 0.05, 0x8d9299, x, y + 5.2, p.z + 0.1);
+    const geo = new THREE.PlaneGeometry(0.86, 2.9, 10, 16), P = geo.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, Math.sin(P.getX(i) * 9 + P.getY(i) * 1.4) * 0.035 * (1.45 - P.getY(i))); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y + 3.72, p.z + 0.1); m.castShadow = true; root.add(m);
   }
-  // Ständer: Holzgestell mit lehnenden Waffen
-  const rackB = new Builder();
-  for (const p of L.props.filter(p => p.kind === 'rack')) {
-    const y = H(p.x, p.z);
-    for (const dx of [-1, 1]) rackB.box(0.14, 1.7, 0.14, 0x6a4a32, p.x + dx * 1.1, y + 0.85, p.z);
-    rackB.box(2.5, 0.12, 0.14, 0x7a5a3c, p.x, y + 1.55, p.z); rackB.box(2.5, 0.1, 0.5, 0x7a5a3c, p.x, y + 0.2, p.z + 0.1);
-    ['spear_A', 'halberd', 'axe_A', 'sword_A', 'hammer_A'].forEach((n, i) => loadItem(n).then(m => {
-      m.position.set(p.x - 0.9 + i * 0.45, y + (['axe_A', 'hammer_A', 'sword_A'].includes(n) ? 0.6 : 1.0), p.z + 0.12);
-      m.rotation.set(-0.18, 0, 0); m.scale.setScalar(n === 'spear_A' || n === 'halberd' ? 0.85 : 0.95); root.add(m);
-    }).catch(() => {}));
-  }
-  if (!rackB.empty) { const m = new THREE.Mesh(rackB.build(), envMaterial()); m.castShadow = true; m.receiveShadow = true; root.add(m); }
+  if (!poles.empty) { const m = new THREE.Mesh(poles.build(), envMaterial()); m.castShadow = true; root.add(m); }
 }

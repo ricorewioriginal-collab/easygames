@@ -1,6 +1,9 @@
 // Renderer setup, graphics profiles, adaptive resolution, profiling and
 // resource disposal for map changes.
 import { THREE } from './three.js';
+import { globalCam } from './cam.js';
+import { setCreatureQuality } from './organic.js';
+import { setPeopleQuality } from './people.js';
 import { Post, SHOULDER_GLSL } from './post.js';
 
 // Ohne Nachbearbeitung (Stufe „Leistung“) läuft derselbe weiche Lichterauslauf direkt
@@ -56,6 +59,7 @@ export class Renderer {
   setProfile(name) {
     this.profileName = PROFILES[name] ? name : 'medium';
     this.profile = PROFILES[this.profileName];
+    setCreatureQuality(COARSE && this.profileName === 'high' ? 'medium' : this.profileName); setPeopleQuality(this.profileName);
     this.scale = 1; this.postOn = undefined;
     this.renderer.shadowMap.enabled = this.profile.shadows > 0;
     this.resize();
@@ -103,6 +107,7 @@ export class Renderer {
   // grade: Farbabstimmung der Nachbearbeitung ('day', 'battle', 'indoor')
   // regionGrade: Farbabstimmung des Gebiets (look.js)
   render(scene, camera, grade = 'day', regionGrade = null) {
+    globalCam.cam = camera;
     this.renderer.info.reset();
     const post = this.profile.post && this.postOn !== false;
     this.renderer.toneMappingExposure = post ? 0 : 1;

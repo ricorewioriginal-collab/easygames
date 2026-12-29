@@ -71,20 +71,20 @@ export const VENUE_SOLIDS = {
   cloudaltar: [[-3.6, -4.2, 0.9], [3.6, -4.2, 0.9]]
 };
 
-// Reisende Abenteurer (KayKit-Figuren) – zwei je Stadt, wechselnd.
+// Reisende Abenteurer – zwei je Stadt, wechselnd.
 // Platzhalter: {town} {landmark} {venue} {champion} {next}
 export const ADVENTURERS = [
-  { model: 'Knight', title: 'Ritterin', names: ['Ritterin Alva', 'Ritterin Brunhild', 'Ritterin Elske'], lines: [
-    'Ich bewache den Weg nach {next}. Kein Wildes Taschi kommt hier ungesehen vorbei!', 'Am {venue} wartet {champion}. Ich habe dort einmal zugesehen – das war ein Kampf!', 'Schild hoch, Kopf klar: so reise ich seit Jahren durch die Regionen.'] },
-  { model: 'Mage', title: 'Magier', names: ['Magier Orvin', 'Magier Selius', 'Magier Thamo'], lines: [
+  { model: 'Knight', look: { mensch: 'r18', outfit: 0x5c6a3a, cap: 0x5c6a3a, backpack: 0x5a4030, belt: true }, title: 'Rangerin', names: ['Rangerin Alva', 'Rangerin Brunhild', 'Rangerin Elske'], lines: [
+    'Ich bewache den Weg nach {next}. Kein Wildes Taschi kommt hier ungesehen vorbei!', 'Am {venue} wartet {champion}. Ich habe dort einmal zugesehen – das war ein Kampf!', 'Augen auf, Kopf klar: so reise ich seit Jahren durch die Regionen.'] },
+  { model: 'Mage', look: { mensch: 'r21', glasses: true, backpack: 0x39434f }, title: 'Lichtforscher', names: ['Lichtforscher Orvin', 'Lichtforscher Selius', 'Lichtforscher Thamo'], lines: [
     'Die Lichter der Arenen sind uralte Magie. Ich studiere sie, seit ich klein war.', '{landmark} strahlt eine seltsame Kraft aus. Spürst du sie auch?', 'Taschis spüren Magie besser als wir Menschen. Achte darauf, wie deins reagiert.'] },
-  { model: 'Ranger', title: 'Waldläuferin', names: ['Waldläuferin Kira', 'Waldläuferin Fenja', 'Waldläuferin Ylvi'], lines: [
+  { model: 'Ranger', look: { mensch: 'r20', outfit: 0x7a5c3e, pants: 0x4a5a40, backpack: 0x4a5a40, belt: true }, title: 'Waldläuferin', names: ['Waldläuferin Kira', 'Waldläuferin Fenja', 'Waldläuferin Ylvi'], lines: [
     'Im hohen Gras vor {town} habe ich heute Spuren gesehen. Ein seltenes Taschi vielleicht?', 'Wer leise geht, findet mehr Taschis. Lauf nicht immer so schnell!', 'Ich kenne jeden Pfad bis {next}. Folge den Wegweisern, dann verirrst du dich nicht.'] },
-  { model: 'Rogue', title: 'Schatzsucher', names: ['Schatzsucher Pim', 'Schatzsucher Rasko', 'Schatzsucher Juri'], lines: [
+  { model: 'Rogue', look: { mensch: 'r23', cap: 0x7a5c3e, backpack: 0xb5542a, belt: true }, title: 'Schatzsucher', names: ['Schatzsucher Pim', 'Schatzsucher Rasko', 'Schatzsucher Juri'], lines: [
     'Psst! Abseits der Wege glitzert manchmal etwas im Boden. Halt die Augen offen.', 'Bei {landmark} soll eine Truhe stehen. Ich war leider zu langsam …', 'Ein Taschi mit guter Nase findet jeden Schatz. Ich sollte mir auch eins fangen.'] },
-  { model: 'Rogue_Hooded', title: 'Kundschafterin', names: ['Kundschafterin Nira', 'Kundschafterin Saja', 'Kundschafterin Tove'], lines: [
+  { model: 'Rogue_Hooded', look: { mensch: 'r17', outfit: 0x39434f, cap: 0x24262c, backpack: 0x24262c, belt: true }, title: 'Kundschafterin', names: ['Kundschafterin Nira', 'Kundschafterin Saja', 'Kundschafterin Tove'], lines: [
     'Die Schattengilde treibt sich in der Gegend herum. Bleib wachsam.', 'Ich beobachte die Routen rund um {town}. Hier ist es ruhiger als anderswo.', 'Hast du schon die Karte geöffnet? Die Lichtsäulen zeigen, wo etwas zu tun ist.'] },
-  { model: 'Barbarian', title: 'Recke', names: ['Recke Bodo', 'Recke Hrolf', 'Recke Gunnar'], lines: [
+  { model: 'Barbarian', look: { mensch: 'r28', outfit: 0xb23a30, backpack: 0x2f5f9a, belt: true }, title: 'Bergsteiger', names: ['Bergsteiger Bodo', 'Bergsteiger Hrolf', 'Bergsteiger Gunnar'], lines: [
     'HA! {champion} hat mich besiegt – aber nächstes Mal schaffe ich es!', 'Starke Taschis brauchen gutes Training. Kämpf gegen jeden Trainer auf der Route!', 'In {town} gibt es das beste Essen weit und breit. Erst essen, dann kämpfen!'] }
 ];
 
