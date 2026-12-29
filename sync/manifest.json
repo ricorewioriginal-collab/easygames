@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "2ff59b4a0f36",
- "generated": "2026-12-29T20:51:52+01:00",
- "commit": "1e2fec5edfc552c0e84ae1022730bd8a1ff78909",
+ "version": "62ff19cb4bd1",
+ "generated": "2026-12-29T20:55:51+01:00",
+ "commit": "9bb2d4f0a94fef58ca9d3f3a3e09d1f31d5fce1c",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15153,8 +15153,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 23286,
-   "h": "09d900d764f4c34536297daac4b3492067f42bdc046ffa30a7ec4233ed9d0c4c"
+   "s": 22787,
+   "h": "353ea0af82dfe33793d2bb5226c312195b64c7530dc00c2964713728087b0814"
   },
   {
    "p": "guides/rico-flap.json",
@@ -19362,6 +19362,231 @@
    "h": "33ad2a8ae5950bd8e68b37995912f0d5fc845baaefb70920fecb31760e908ccd"
   },
   {
+   "p": "retro-suite/gfx/kalle/blechbutler.webp",
+   "s": 3870,
+   "h": "6adeaecc3fd5095743ddd3e5c2f0e3392d523eccd05e1afcd452844aecf9f62d"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/blechkaefer.webp",
+   "s": 4510,
+   "h": "a0a11734256d81b3c100c65ed3b662a8d0a1d2551a0a7a0685a25f32d07a42e2"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boden_daecher.webp",
+   "s": 21266,
+   "h": "81efbf437a5a5497eaefa6355ff0adb3576a9f6ff1e95dce30b0ce08065211e0"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boden_frost.webp",
+   "s": 23354,
+   "h": "6befae9ec9c6d8475c45e9d07e3a5740b75396b36f488245dff75d149d57d574"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boden_glas.webp",
+   "s": 22454,
+   "h": "d7ec26c13787625b8e23b3172b2a5de3e1bb25e322300fb9e0a030d55f47a141"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boden_glut.webp",
+   "s": 23452,
+   "h": "8fe2ff5d2d87271343a94ae50e26c9ccecdb5e4b5415545c68c652371dac1aa9"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boden_krone.webp",
+   "s": 21242,
+   "h": "d3a33f8603336f9cb98b78073012df24400968f4a1937a1895ab670517704ba2"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boss0.webp",
+   "s": 38700,
+   "h": "c284c726fe317dfb48409c37e4a579263afcbb0b87130ea1675083a865fbc92a"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boss1.webp",
+   "s": 46900,
+   "h": "75dcfbb72056e2b62d9477b422c9b2ca0c48afeaea39a462813353f88612c0bc"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boss2.webp",
+   "s": 36868,
+   "h": "eb3e5afcc9a0df29cba0c87aa3ea2901f1e3cc836b1e44855fe08f56e3fbf0c9"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boss3.webp",
+   "s": 40920,
+   "h": "dc5c90b1d2aa44f5880f6307c332ae51e62d337f0a56e29a60d6bf4dae78aa37"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/boss4.webp",
+   "s": 36666,
+   "h": "5d5c159ce1658225939151c7bd62ebfb26c09c2b358268bf68e234f3800bb3f2"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/daecher1.webp",
+   "s": 36078,
+   "h": "c1f70ed55ae3a1c2d0e7e9dc67dd69342bbcd08643caac2b9249067ec090458c"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/daecher2.webp",
+   "s": 55280,
+   "h": "b393927cc58aa641eb4a805806de0a3898fd2261805b78e7c79992ecbef9a6ac"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/daecher3.webp",
+   "s": 46070,
+   "h": "9ab809235a3166de205d37aed6a0641a8020d257ab73d3fd1b3bb68c1d71d02a"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/dornkugel.webp",
+   "s": 3292,
+   "h": "c4b4529385a5e7cf01956a14e652946bc4ae59a1d3f44abfc29dd4aa9fcb3268"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/federfrosch.webp",
+   "s": 6116,
+   "h": "7907d1acf43d78528c3a484dd8d0acdf84c280f5f8b74a4c0b8e5c2c6a0a2887"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/frost1.webp",
+   "s": 40962,
+   "h": "c3951e75c4509263c81e82d4d2dfe987570b8d7724c3f60827d5e96d4140392c"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/frost2.webp",
+   "s": 26902,
+   "h": "498f6860da03a8dec67816a3fd175a05b6b8f25090373b2b43a93447ae6005ac"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/frost3.webp",
+   "s": 53594,
+   "h": "4ac4041d05ecb8bd149ce1454843413790f87416270d96b6e51f6f9b36d14343"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/glas1.webp",
+   "s": 41056,
+   "h": "2bc1ff94c1eff66a4a529a9a298b7848e7d58bcb6e493bd9e2c6dc4dad95e330"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/glas2.webp",
+   "s": 47080,
+   "h": "c5b0801a852b201329f0b443991288b94d1c7d828573d088f247f099587ca289"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/glas3.webp",
+   "s": 97170,
+   "h": "cdeff9962647d1066beaae1ea56f4a473c190dd759c2b88af891fe868cf8d215"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/glut1.webp",
+   "s": 37656,
+   "h": "cd409dda01214224b146308fe6978c36d1073a8e4723b028443005bcdd0ddc0e"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/glut2.webp",
+   "s": 54118,
+   "h": "e19b20239b266d96cb1762fc88f879c179fb22b51c38938120340193015f65f8"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/glut3.webp",
+   "s": 83480,
+   "h": "686a3e7299a37419f55f670ea9d955fb612d11c9f754937e9682b245e8ad9f98"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/heizer.webp",
+   "s": 3954,
+   "h": "85fc3a15f35b18a451cd0e226a3df6051f4fdfccee6c6e5258c7e6b7a5643962"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/held.webp",
+   "s": 54438,
+   "h": "f6dcd7e80d0eb5ae33c0ecc84458e149cb542494ceabbabc43a8336504808f5e"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/himmel_daecher.webp",
+   "s": 8822,
+   "h": "30811b41d9e7b82404dc57793a122dd6f68b9d370259e5970ee1d190dd9dc329"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/himmel_frost.webp",
+   "s": 3846,
+   "h": "d8fc0eada2bc2389d4a5cafef0d46ff7e6a2cae965f4612f3fa15fd9f0f16435"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/himmel_glas.webp",
+   "s": 5650,
+   "h": "e85797054ed38706e9ba83287eaef142eae52801c0ae7b58439b892531dacc6f"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/himmel_glut.webp",
+   "s": 504,
+   "h": "fc212bf85d49390d3f524161a3caa1d2b96baeb7ad352ebc70a5a6fe79225a25"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/himmel_krone.webp",
+   "s": 6710,
+   "h": "3eec1c92f1e727395a0afb7f0a1bb6c3f0ddc837fe7ff631bf5f8e8fcf858051"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/index.json",
+   "s": 1428,
+   "h": "16cf19fd0a3e3c778e3ce55390818e37bde13c952442c477ab89343b94754b75"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/kante_daecher.webp",
+   "s": 7572,
+   "h": "5c6f29af7c99c77d64b29e96149422146125529cb1cc326da529edfbbc161329"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/kante_frost.webp",
+   "s": 4564,
+   "h": "67e39a7f2bdfc0a87028f857d9b608f5f2930141a1c83c656b3e205738e9e207"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/kante_glas.webp",
+   "s": 11222,
+   "h": "02801f2895ac80f2c5f0f0dc8e42dfc0d153be16de1d296494a07afb895661e4"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/kante_glut.webp",
+   "s": 5524,
+   "h": "8c9b1d9b9bc5a2393d7cbe47899042c515f7fd47dc01c3cf3d75c7fc8619cb4b"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/kante_krone.webp",
+   "s": 7530,
+   "h": "eff033e9f9c661f83e1114680f250e39d3a2abdb9df9d3f434381ccf79766b5f"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/krone1.webp",
+   "s": 39526,
+   "h": "f3daea5887b00380a0414fc4956c5bf59c67f2808a799dcdec352aef7e0042bf"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/krone2.webp",
+   "s": 52864,
+   "h": "ce74f1302245ed41481e49412993ed5813cd248047628d51263a4fd20e0ed09d"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/krone3.webp",
+   "s": 45850,
+   "h": "237f88026014017c8de648a4cb762e2980a589a8c34999518900d8b4467a8058"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/messingmotte.webp",
+   "s": 3226,
+   "h": "e5da205a86d318ef6894f13de1fcf17ac963140a3bcfeefdc0bcaad1276f138e"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/rostkrabbe.webp",
+   "s": 4744,
+   "h": "db6b17e988a6e6ce430a74ed88d04d3407ad6098f3e0a5d315a872afe37743e8"
+  },
+  {
+   "p": "retro-suite/gfx/kalle/titel.webp",
+   "s": 38280,
+   "h": "55eb86d9e6361f4c14974dde247fd15d9280b9e2f56d26fef849e468bc492195"
+  },
+  {
    "p": "retro-suite/gfx/lampe/basar1.webp",
    "s": 26174,
    "h": "dfb810030293cfa225b81d8bba5f81773c5918ccdb5705a3ac20a5cc30af63ee"
@@ -20609,12 +20834,12 @@
   {
    "p": "retro-suite/index.html",
    "s": 10121,
-   "h": "bfa0bca05391b1d025f78f412a342340c9fb6540d950df64e752d9510d8a752e"
+   "h": "eaaeee8e3de2282fd7ff47c009fcf5b71292b38cc00093452ec0a818c9c10785"
   },
   {
    "p": "retro-suite/js/app.js",
-   "s": 24037,
-   "h": "2412d10e2e3e6eb1085827dba27e6279ee31026fdf11bc149d9994e9f8fee92c"
+   "s": 24041,
+   "h": "73ed63bd685abd0990a584da0fd4fdea292bddd992c5078d36554d6dc119acee"
   },
   {
    "p": "retro-suite/js/core.js",
@@ -20678,8 +20903,8 @@
   },
   {
    "p": "retro-suite/js/games/kupferkalle.js",
-   "s": 28851,
-   "h": "e1f12c8ec150841d04c47408df83565289092495b397397575b8765dd5472598"
+   "s": 5622,
+   "h": "a3824f747e97b464212c6b3a40da8502549a428cb7acb2a72a1f22584fac6ec4"
   },
   {
    "p": "retro-suite/js/games/lampe.js",
@@ -20733,8 +20958,8 @@
   },
   {
    "p": "retro-suite/js/welt.js",
-   "s": 62178,
-   "h": "8f76170c81de91fda73202289809cff1aa132c562e57fef8009e5abe0cce5018"
+   "s": 62192,
+   "h": "6fb0160757f22e30414c858e6a1e9f1b9edb1cde262e2db62a3377585754f1b3"
   },
   {
    "p": "retro-suite/manifest.webmanifest",
@@ -29168,8 +29393,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249325,
-   "h": "06fa05ca4373cf7fb26b77043b24d439c230364d7b518203baa1e677e7766c3e"
+   "s": 249326,
+   "h": "e01d56acb4da5d172c7a5040d2400608445766c7d2cdf4d452c8bf479e5b17ed"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
