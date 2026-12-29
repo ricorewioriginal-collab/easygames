@@ -545,6 +545,20 @@ window.EASYGAMES_GUIDES = {
  },
 
 
+ "retro-suite": {
+  "anleitung": "Die Retro Gamesuite ist ein Regal mit zwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du ein Modul (oben kannst du nach Art filtern), danach öffnet sich das Titelmenü des Spiels. Zum Hüpfen: Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater. Rennen: Sturmkiel und Krümelrennen. Abenteuer: Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde und Hollerhof. Action: Korallenstern, Blechsturm, Gassenhelden und Dachduell. Dazu Brausebande, Perlenfall und Kleckergolf. Fortschritt wird gespeichert. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
+  "steuerung": [
+   "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, I = Y, Q/E = L/R, Esc oder P = Pause.",
+   "Touch: Steuerkreuz links, Knöpfe A, B, X und Y rechts, je nach Spiel L und R, Pause oben.",
+   "Gamecontroller: Stick oder Steuerkreuz, vier Aktionsknöpfe wie A, B, X und Y, Schultertasten L und R, Start = Pause.",
+   "Zu zweit an einer Tastatur: WASD mit F, G, H, T gegen Pfeiltasten mit J, K, L, I – oder zwei Controller."
+  ],
+  "tipps": [
+   "Was die Knöpfe im jeweiligen Spiel tun, steht vor dem Start und in der Pause unter Anleitung.",
+   "Hüpfspiele: Halte Y zum Rennen, dann springst du weiter.",
+   "Kellerlicht und Krümelrennen: Gib dein Gold im Titelmenü für dauerhafte Verbesserungen aus."
+  ]
+ },
  "wolkenhopser": {
   "anleitung": "Wolkenhopser ist ein Endlos-Springspiel: Hopsi springt von allein, sobald er von oben auf einer Plattform landet – du steuerst nur links und rechts. Wer am Rand rausläuft, kommt auf der anderen Seite wieder rein; wer unten aus dem Bild fällt, verliert. Plattformen: grün normal, blau beweglich, gestrichelt verschwindet nach einem Sprung, braun mit Riss bricht weg. Federn und Trampoline schießen dich hoch, 🧢 Propellermütze und 🚀 Raketenrucksack lassen dich fliegen, 🫧 Schutzblase rettet einmal. Monster besiegst du durch Draufspringen oder Abschießen; schwarze Löcher ziehen dich an. Mit Münzen schaltest du 8 Hopsis frei. Gebiete: Blumenwiese, Wolkenmeer, Abendhimmel, Sternennacht, Weltall. Modi: Spielen, 📅 Tagesrekord (eine Welt pro Tag für alle) und 🌐 Online-Rennen (alle springen gleichzeitig durch dieselbe Welt, jeder auf seinem Gerät; per QR-Code oder Link von überall).",
   "steuerung": [

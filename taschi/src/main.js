@@ -1,6 +1,5 @@
 // Entry point: boot screen, error handling, game start.
 import { Game } from './game/game.js';
-import './engine/models.js';   // Taschis aus 3D-Modellen anmelden
 import { LOAD_TIPS } from './ui/brand.js';
 
 const bar = document.getElementById('bootbar'), txt = document.getElementById('boottext'), boot = document.getElementById('boot');

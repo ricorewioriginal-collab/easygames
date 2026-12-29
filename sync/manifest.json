@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "3327f7011b0f",
- "generated": "2026-12-29T14:35:23+01:00",
- "commit": "4009756a811f37b8c1f071062798c24ea956828c",
+ "version": "21a0e908f1dc",
+ "generated": "2026-12-29T15:13:29+01:00",
+ "commit": "332017d032224ba4e0c273b2ed74f1970d9a9b60",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -8828,8 +8828,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 88351,
-   "h": "5153f706d1487e27373b000d3bf67dafa20e55f60d1ea9da5331a3f66f114d74"
+   "s": 88382,
+   "h": "d89707662b962daad0e8d2fb4bc5ced30eb7a19ae313ad7977c81c6347f59da4"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -8858,8 +8858,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/level.js",
-   "s": 42829,
-   "h": "da2eb47187af53df1821e8b83d30f0fc7731b2ed23fd078fb61f1e1de21ae294"
+   "s": 42887,
+   "h": "bb28f5bba67bebb4bdc4875eaa3d75cb43c182deba6df0f16037b5c848c5c16a"
   },
   {
    "p": "anmacha-quest-rpg/js/logic.js",
@@ -8878,13 +8878,13 @@
   },
   {
    "p": "anmacha-quest-rpg/js/nav.js",
-   "s": 7793,
-   "h": "77f7dd3c581441f8dc8bcc6be70b6a622a6cec62970bf2182755b38a0b179ad4"
+   "s": 7944,
+   "h": "34064a2d32a53a4ff978d7c32137df5147d97f85cf9b8b0e1803906162a25ba9"
   },
   {
    "p": "anmacha-quest-rpg/js/orte.js",
-   "s": 14054,
-   "h": "c973ca26efed4536998c494aaa968b669e990cc96e1cf57fcbd33d9cb3c8a6b2"
+   "s": 14741,
+   "h": "343c1788091706a342c340aadf94c81172ea295b4136806bbd4c5ba4812705c7"
   },
   {
    "p": "anmacha-quest-rpg/js/orte2.js",
@@ -8933,8 +8933,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/ui.js",
-   "s": 43941,
-   "h": "b01b5b6b3c31f4c4beabe924ec198d7d1e8063029670bf9050906b5471d4b490"
+   "s": 44069,
+   "h": "be593eb71f4e6c873b3bbb5a4d9be35a6f77080b50194fa3b72c5beddc6b56dd"
   },
   {
    "p": "anmacha-quest-rpg/js/welt.js",
@@ -8953,8 +8953,8 @@
   },
   {
    "p": "anmacha-quest-rpg/style.css",
-   "s": 34842,
-   "h": "06d07afa224250b200ad868dfb10a742f7b50e769be092a08efad0d68cd3918e"
+   "s": 34962,
+   "h": "62933316fd8542c08edb1702a0bf2b14d7cb8eb83b817afb528480f8ed42244e"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
@@ -8963,8 +8963,8 @@
   },
   {
    "p": "anmacha-quest-rpg/tiktok.js",
-   "s": 6785,
-   "h": "3d93557686634e5d00b1cc3820be1514069cf142fcd2ccdc5a541f0bff4dc7b3"
+   "s": 6868,
+   "h": "32a8c6a1759d1454710db66e04b43a6b6da13e460cb421dcd430548fc3143ea4"
   },
   {
    "p": "anmacha-quest-rpg/vendor/addons/loaders/GLTFLoader.js",
@@ -11278,8 +11278,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3045,
-   "h": "c504ed9037c97096cf26eaf7907a14d38ac678b4c0c6623b53d79deaa82e9e2b"
+   "s": 3070,
+   "h": "afc3e1ef6c1407704a9d71c205d7a7e1d661b9e77fc6ff2f8572d436cb854eb0"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -11353,8 +11353,8 @@
   },
   {
    "p": "cloud/anmacha-ach.js",
-   "s": 25240,
-   "h": "4658b492efaf36ef535bd3b9f9a7b1be0aa764a260a41916a871a7d9b94c8bd1"
+   "s": 25255,
+   "h": "70b5ada8a94f8aead0ef8f86cb05c90209a862aec948d2f6d273bb50c7a0c195"
   },
   {
    "p": "cloud/anmacha-board.js",
@@ -14583,8 +14583,8 @@
   },
   {
    "p": "games.js",
-   "s": 54245,
-   "h": "b5f0707744cfbcf14e6cacd14fa339ebfe87369fed4f53fbd34c4db68a6f6575"
+   "s": 55144,
+   "h": "8764a79c0b40641a998c60f95d9e3b7185440becc6a8d3765717f312b19882d6"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14663,8 +14663,8 @@
   },
   {
    "p": "guides.js",
-   "s": 171971,
-   "h": "c22c88813486ca5a7346a3b842b1c79b5f514cf4c3b6d85a60125c4f931a44e4"
+   "s": 173422,
+   "h": "5d8e5cca61a254e418e96ddcbbb46e5521e42b6243845080d349e9f0fa88b1e7"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -14962,6 +14962,11 @@
    "h": "a5f24ee66fb3acbb40a123789defea4cf78cb9326e8fe407d1b2cf9095b33cae"
   },
   {
+   "p": "guides/retro-suite.json",
+   "s": 21826,
+   "h": "7a040e2975ff818fa75e53112b8c4e9421e0526c99689ec21f0d5c648c4ef22d"
+  },
+  {
    "p": "guides/rico-flap.json",
    "s": 11639,
    "h": "7084aa96b11c3259a7d4250ecbfc4cd997927ebb92ab836d2b067effc0f39cfe"
@@ -15028,8 +15033,8 @@
   },
   {
    "p": "guides/taschi.json",
-   "s": 47205,
-   "h": "98494a36d0624e40ec698153da32b1ae33b7ee57123df6567f5d47665e5c0c4c"
+   "s": 47264,
+   "h": "e13e24380224ac4360000ece0c0be428fbd432bcde4e2145955b12f97e4b4df5"
   },
   {
    "p": "guides/tausend-banner.json",
@@ -15733,8 +15738,8 @@
   },
   {
    "p": "modes.js",
-   "s": 3403,
-   "h": "6cd86e830ed26b7e76fc2aac83387f9607b12aa2e28a5cd0ecacd962fb987139"
+   "s": 3437,
+   "h": "84db81b73347e2dad5bb89bc382900ffef258a6085bd9a2385288d0c47e03316"
   },
   {
    "p": "partyverse/app/assets/BufferGeometryUtils-DMBVqCOs.js",
@@ -18945,6 +18950,136 @@
    "p": "ranglisten.html",
    "s": 11559,
    "h": "0d3ef791a984091dd00ce7c54689a298ee450f0e67976001e427aee1b3743f89"
+  },
+  {
+   "p": "retro-suite/card.jpg",
+   "s": 89579,
+   "h": "8f0788ed65179586590a1c99ae95c53af1d0fc364896c16ebb939f1ece586666"
+  },
+  {
+   "p": "retro-suite/index.html",
+   "s": 9952,
+   "h": "f0197df2c9ca5f7444a6f2256673e1e01fa4001bf1e3e336a1603c3ae6e6677b"
+  },
+  {
+   "p": "retro-suite/js/app.js",
+   "s": 23773,
+   "h": "28a3f2f3824b10b31fbda3f7936360481e49fe734bea7ffe20002e6f06d5a63f"
+  },
+  {
+   "p": "retro-suite/js/core.js",
+   "s": 14777,
+   "h": "8634f962f0eab8d0b388926be3a2cc3d14328bb772ecdc2d92bff09b430c8093"
+  },
+  {
+   "p": "retro-suite/js/games/blechsturm.js",
+   "s": 21102,
+   "h": "00de6adb9ef2f12830d6a5a087999c4047da86fe283750728f263d226a7ceadf"
+  },
+  {
+   "p": "retro-suite/js/games/brausebande.js",
+   "s": 24361,
+   "h": "0edde74d8dda485e39444a81e84ebe3295ddeb1320b6e5b302bb12cd716c66cc"
+  },
+  {
+   "p": "retro-suite/js/games/dachduell.js",
+   "s": 30868,
+   "h": "604fa4833812eb2cdc77d5418bf2a10a76c321b0538b17a49642560ae5bfeaa5"
+  },
+  {
+   "p": "retro-suite/js/games/echotiefe.js",
+   "s": 28939,
+   "h": "8d18b64214b5ef64e66723d62b9fe06519a63115003ff77619427faf1b69bb79"
+  },
+  {
+   "p": "retro-suite/js/games/gassenhelden.js",
+   "s": 24187,
+   "h": "5deb286c6f6905f833be134b805eea723b920fb0cf1b4e4318bb37d35b7fec89"
+  },
+  {
+   "p": "retro-suite/js/games/hollerhof.js",
+   "s": 33092,
+   "h": "c45048d132a9123eddaf072cb0b2314590b61bb110294080def3326369d05e00"
+  },
+  {
+   "p": "retro-suite/js/games/huepfwelten.js",
+   "s": 35441,
+   "h": "ab4ab1cf22811405a0007d36395c8a07b43637b11cebdb8aef2aab250cc94f5a"
+  },
+  {
+   "p": "retro-suite/js/games/kellerlicht.js",
+   "s": 24135,
+   "h": "eb0bcc78ca9634bbb66d4141e8c0706636cef799adfe8f8cc1dded08e21847c0"
+  },
+  {
+   "p": "retro-suite/js/games/kleckergolf.js",
+   "s": 16616,
+   "h": "9d8bb5a9f14d1ecd3c4f96d6b600f9cff33d250027c5ed79e2aafa49a839c7ae"
+  },
+  {
+   "p": "retro-suite/js/games/korallenstern.js",
+   "s": 25490,
+   "h": "40e388bafa18b4d56cea31b53ae8a1167316160396cf5c925deaa98632f583e5"
+  },
+  {
+   "p": "retro-suite/js/games/kruemelrennen.js",
+   "s": 20144,
+   "h": "2d18e489ef808140d7676d06c9ac7d17cd6a11425da208a43cd3466fec3d592a"
+  },
+  {
+   "p": "retro-suite/js/games/kupferkalle.js",
+   "s": 28851,
+   "h": "e1f12c8ec150841d04c47408df83565289092495b397397575b8765dd5472598"
+  },
+  {
+   "p": "retro-suite/js/games/moorlicht.js",
+   "s": 55087,
+   "h": "94e2c03e5d3d24d8cb782d6f73ce83764b55ddcd458ef0e36c72d318d49a8fca"
+  },
+  {
+   "p": "retro-suite/js/games/perlenfall.js",
+   "s": 16818,
+   "h": "3d99c728fcbeac40eba3e5b039b786ca02a9155cb5304671e27a30039b72ed05"
+  },
+  {
+   "p": "retro-suite/js/games/stunde.js",
+   "s": 43846,
+   "h": "c8a12ae8006de19e178eb42d6dc49e599a012860a4e65497fcf30323c31f9400"
+  },
+  {
+   "p": "retro-suite/js/games/sturmkiel.js",
+   "s": 24957,
+   "h": "b76f91e0499a49402bf4fefce86fc088209452d472066b38ac0053ec24b0244a"
+  },
+  {
+   "p": "retro-suite/js/hops.js",
+   "s": 44180,
+   "h": "e6599880901f1d8f83774168d0a7641be6038ad187375d31e98c1b822cd16b86"
+  },
+  {
+   "p": "retro-suite/js/kit.js",
+   "s": 6523,
+   "h": "e639aa653d5f458e49ec631bb989a14a77e08a787477d3f40c0df3e3c02ddaac"
+  },
+  {
+   "p": "retro-suite/js/sound.js",
+   "s": 10413,
+   "h": "b6f59cf86f95d090b5f9dfccea551b6b4023c9d54c2e3c86d1b08f4ac7242b26"
+  },
+  {
+   "p": "retro-suite/manifest.webmanifest",
+   "s": 799,
+   "h": "8969a0cb643c22f677556247d2acdd05c84c911b5404c50780a4b8dd9b9224d6"
+  },
+  {
+   "p": "retro-suite/style.css",
+   "s": 11313,
+   "h": "6c51ead844f971d8ecf59baeb8e04f3ffae559379eb7efdf588aa681e72c8cba"
+  },
+  {
+   "p": "retro-suite/sw.js",
+   "s": 2018,
+   "h": "10dfa7cd7076146af20d9354a2027ff01d48395490e029fb463bd00744e21070"
   },
   {
    "p": "rico-flap/card.png",
@@ -24962,6 +25097,16 @@
    "h": "4a300da54fab86834b92b1e5630f47cdd16e129b00896834531edf69f57d193a"
   },
   {
+   "p": "shots/tiktok/aetherion-hoch.webp",
+   "s": 81476,
+   "h": "dec55c2e3cbbbd22b69689d649cd835e66a1b5392f0d3e41c897e413fcb06cc4"
+  },
+  {
+   "p": "shots/tiktok/aetherion-quer.webp",
+   "s": 90388,
+   "h": "4941565ed2aa995c3fc032d6cb12ca3853bf9de6ceb9adeb72461f30ceddd2be"
+  },
+  {
    "p": "shots/tiktok/einstellungen.webp",
    "s": 67394,
    "h": "25265b6840f96248953a2c9daffe8128f78db5543d884d758715e0fea26250a3"
@@ -26603,398 +26748,1748 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 246451,
-   "h": "ccaa6ab62535375f1f941478d337c681a278d4445127f6034c59d3a4f7594f04"
+   "s": 249101,
+   "h": "36f13035554e404488fe6f247af76f2cd5645dc967f09310e83617b4666e36ce"
   },
   {
-   "p": "taschi/assets/kaykit/axe_A.bin",
-   "s": 47012,
-   "h": "37ee058a478aed5df61accacbb745baf7e73ebccce1f350042389bd2bedd3ba8"
+   "p": "taschi/assets/menschen/anim_f.glb",
+   "s": 265256,
+   "h": "c59690c4da20423fea4d92aa44d370fbfc88f4a805bcb0b5c6656be72de6df3a"
   },
   {
-   "p": "taschi/assets/kaykit/axe_A.gltf",
-   "s": 3039,
-   "h": "94441195e9a690a58119bf78d6dabe90a313afc5d8a97d84604661d16840535c"
+   "p": "taschi/assets/menschen/anim_m.glb",
+   "s": 290096,
+   "h": "fec9f3993ca9376d16db0eddf85aafd329391f3a77f21b0aa998172cc45f51f2"
   },
   {
-   "p": "taschi/assets/kaykit/bow_A_withString.bin",
-   "s": 48272,
-   "h": "9b37ca7c90f9e621bef63b7fe0fc5bb9aebc2862248ccfb498b0c0faab1b8e48"
+   "p": "taschi/assets/menschen/k01.glb",
+   "s": 345632,
+   "h": "5135654c7795d53764bb982d38da9179769feeb818a4cbc29acc452648bb3e1a"
   },
   {
-   "p": "taschi/assets/kaykit/bow_A_withString.gltf",
-   "s": 4312,
-   "h": "a01fc3f9412b414efa62aed49e3556bb270d6dce11011fafded55f6af75bb152"
+   "p": "taschi/assets/menschen/k02.glb",
+   "s": 335744,
+   "h": "75f6a5cf8b4581daefedabe2993814f60a269eef981d92a4814565646599b922"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Barbarian.glb",
-   "s": 386648,
-   "h": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
+   "p": "taschi/assets/menschen/k03.glb",
+   "s": 344396,
+   "h": "91f28dcc32c7dfce8c8e1cb5c29de7d06202b6590dbb761f29b6c04935102d1b"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Knight.glb",
-   "s": 341688,
-   "h": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
+   "p": "taschi/assets/menschen/k04.glb",
+   "s": 345008,
+   "h": "40fdb909e7add00f3cbeecb0705658172d42a0448c4f32718408c6db9ca2c23c"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Mage.glb",
-   "s": 352472,
-   "h": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
+   "p": "taschi/assets/menschen/r00.glb",
+   "s": 499208,
+   "h": "47bd4c7628b13be93b70961a96304a9328e13f69fa9145b9785f834abbd35c9f"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Ranger.glb",
-   "s": 484712,
-   "h": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
+   "p": "taschi/assets/menschen/r01.glb",
+   "s": 420916,
+   "h": "762c58eaa7d91aee071c6422a819d4de9c42f9ea21c082b2e3ad354283858e5b"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Rig_Medium_General.glb",
-   "s": 828240,
-   "h": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad"
+   "p": "taschi/assets/menschen/r02.glb",
+   "s": 525276,
+   "h": "05726701cde29303347ca3770932326e1843142f75fb37fc0314545d04899350"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Rig_Medium_MovementBasic.glb",
-   "s": 689624,
-   "h": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e"
+   "p": "taschi/assets/menschen/r03.glb",
+   "s": 365840,
+   "h": "4c61808b8647d2dc36417217cb2a4765d6d48449b7c0657669956b33fd9c307a"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Rogue.glb",
-   "s": 409188,
-   "h": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
+   "p": "taschi/assets/menschen/r05.glb",
+   "s": 491588,
+   "h": "bb8ad580ef37d7a303750fa1d0480806d5ca894d800f362bdb4d98a12e424b18"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Rogue_Hooded.glb",
-   "s": 381432,
-   "h": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
+   "p": "taschi/assets/menschen/r08.glb",
+   "s": 559816,
+   "h": "5b3ff61af00b51694322b1eac86af010416fa0dcb19da96310e1a82a06513ed9"
   },
   {
-   "p": "taschi/assets/kaykit/dagger_A.bin",
-   "s": 17476,
-   "h": "99bb9f33a2c859fbec0056c40889eb803da3c1f64b8ca039e35c0ae2121ce750"
+   "p": "taschi/assets/menschen/r09.glb",
+   "s": 520992,
+   "h": "1a3ffdaf67c8dff04a389da0a4183bebc1c62db26e62a56e56b46dfb40ef2c0c"
   },
   {
-   "p": "taschi/assets/kaykit/dagger_A.gltf",
-   "s": 3042,
-   "h": "a1f98d2184ebd1d91c853173ce6f56c89787d3177ed54b50e036e8c33cbb800c"
+   "p": "taschi/assets/menschen/r10.glb",
+   "s": 512128,
+   "h": "1899f07c1ec1e51b43338d64d24ba8d699cd212c06ff6227ac61edfd91f247d6"
   },
   {
-   "p": "taschi/assets/kaykit/halberd.bin",
-   "s": 64112,
-   "h": "9a1f589764623a8b8289abcf97d242f352a134bc8274bc14ed77d984bfb04015"
+   "p": "taschi/assets/menschen/r11.glb",
+   "s": 438488,
+   "h": "6723ef1877dd97a62a5b8a381d72dd218db92b6ae7848ef2afbc7fdcfda5224d"
   },
   {
-   "p": "taschi/assets/kaykit/halberd.gltf",
-   "s": 3044,
-   "h": "0b9d3f0c56525c181b6088f652caf2eec25216d9ec5abdb59646582392ef791e"
+   "p": "taschi/assets/menschen/r12.glb",
+   "s": 380804,
+   "h": "04c59f5f7ebf09ac8ede311a4fd884e1bebc01d25b9869d7a9f424f502573dda"
   },
   {
-   "p": "taschi/assets/kaykit/hammer_A.bin",
-   "s": 23240,
-   "h": "da08cee13731cc62eebb987c709ec7220a5d5ee95076ba89b5206d3d68a80cd1"
+   "p": "taschi/assets/menschen/r13.glb",
+   "s": 562296,
+   "h": "6ed812ead31cbb192ed59e960b49ffb0ce0c442254b70ed3afda862db32bffbe"
   },
   {
-   "p": "taschi/assets/kaykit/hammer_A.gltf",
-   "s": 3042,
-   "h": "499544e3488326e5d51851c05a1fd77b515fe10e6c00ff54150e17feabd3b5ea"
+   "p": "taschi/assets/menschen/r14.glb",
+   "s": 450656,
+   "h": "6ab3ee1e0dc532593cf53904ff9a5d3755786346366f779c03df18de65897468"
   },
   {
-   "p": "taschi/assets/kaykit/shield_A.bin",
-   "s": 14604,
-   "h": "274bf02beaf4a9c8e936b62e18189c2bf11ceda1f1720b6c86dffe6ad42e60df"
+   "p": "taschi/assets/menschen/r15.glb",
+   "s": 513344,
+   "h": "2e702ef6902f22f44ea73dcd2a56f3d85c7056642cbc6b99d71098f9acdb4cf2"
   },
   {
-   "p": "taschi/assets/kaykit/shield_A.gltf",
-   "s": 3042,
-   "h": "3634e520841d408a021c247c613084299e3a57458a4d3fa1ee84a9ba37fd5d9b"
+   "p": "taschi/assets/menschen/r17.glb",
+   "s": 497336,
+   "h": "3180ebcfa40ea329ee6b33404b30508dff2dfccd7c5086eefc4b59f0f524626d"
   },
   {
-   "p": "taschi/assets/kaykit/shield_B.bin",
-   "s": 15840,
-   "h": "16ae59caefcb170de13ee252e669deacb3a396697a4487b5e08f314b6fbdb9bb"
+   "p": "taschi/assets/menschen/r18.glb",
+   "s": 502400,
+   "h": "77add632cad0619eedce6e3db098ae40fe3e615e3200cf0d9dba60ebec3089c3"
   },
   {
-   "p": "taschi/assets/kaykit/shield_B.gltf",
-   "s": 3039,
-   "h": "4dfe59a9d33a950cbac48cdef2c7cb09b95482949ad07e815722d7537726c6b6"
+   "p": "taschi/assets/menschen/r19.glb",
+   "s": 500388,
+   "h": "96d9eabdd039b6a9328999b1bd9d7f5b2a3fd57138355d87e7307bd7b173a820"
   },
   {
-   "p": "taschi/assets/kaykit/shield_C.bin",
-   "s": 27888,
-   "h": "254470c082fc712214acdd1625195de8d907acd43eda00b0b59744c6fcdd15db"
+   "p": "taschi/assets/menschen/r20.glb",
+   "s": 477592,
+   "h": "90001921e647890fe7e5dc637252150ec561dcfed3d1962a6e3c62825cd11ef4"
   },
   {
-   "p": "taschi/assets/kaykit/shield_C.gltf",
-   "s": 3040,
-   "h": "047cf9da3e52c8d8f38932d9a5649e86e7ee28c5e692d7efa767d67a64378d95"
+   "p": "taschi/assets/menschen/r21.glb",
+   "s": 414268,
+   "h": "73023b9b275cfecd36f983efcfa1eab488016f37396ee1ac4702999d7ba952f0"
   },
   {
-   "p": "taschi/assets/kaykit/spear_A.bin",
-   "s": 52736,
-   "h": "2fff457925f370c4e4ef7bfb7434bcefcc054a96c569c653be8df5687931c59d"
+   "p": "taschi/assets/menschen/r22.glb",
+   "s": 350804,
+   "h": "8cbf1551a727d0f9360b280716b80dfe867b0a3e480a2fd7d7c2cd682bd82894"
   },
   {
-   "p": "taschi/assets/kaykit/spear_A.gltf",
-   "s": 3045,
-   "h": "7299baf7d4f948b7839d616746c791fa57af74a9ccb8903692715f1fd8c947e4"
+   "p": "taschi/assets/menschen/r23.glb",
+   "s": 412416,
+   "h": "8d43105d3871a7fd576080ed995ef7e29982deb36469ff70a1e4fc8d614cb445"
   },
   {
-   "p": "taschi/assets/kaykit/staff_A.bin",
-   "s": 21016,
-   "h": "2c08abd861d4a57a85b058e1f0d5b96054bb43d1a993dd6669d3118ebbe1ac2b"
+   "p": "taschi/assets/menschen/r25.glb",
+   "s": 357852,
+   "h": "56c2412fd4ef68b56666506f6ee21c82e1f915be12db7cdcea16a4a2b812667b"
   },
   {
-   "p": "taschi/assets/kaykit/staff_A.gltf",
-   "s": 3040,
-   "h": "f369dd0b26fb9cb922141e8ac2772b4bf99a18df04e2d8848e9679f8b35fbc80"
+   "p": "taschi/assets/menschen/r28.glb",
+   "s": 340492,
+   "h": "0ddb097250173c043b3ae94f880df0df6f65566bd2047eb621b4926a39ad20ee"
   },
   {
-   "p": "taschi/assets/kaykit/sword_A.bin",
-   "s": 13496,
-   "h": "5b3d293758c6a33d792d7c2a055c71d84848e77a1c9d0f203508cc9955db4aeb"
+   "p": "taschi/assets/menschen/r29.glb",
+   "s": 361620,
+   "h": "4f11e0c671c7d1ef0648e968f5e366ded64c3d477dcfd7ce81cc0be337a40ea1"
   },
   {
-   "p": "taschi/assets/kaykit/sword_A.gltf",
-   "s": 3035,
-   "h": "137cc318e9f36339a088524243071187da8adff3b5735f1d5330ed1577f54851"
+   "p": "taschi/assets/menschen/r30.glb",
+   "s": 451320,
+   "h": "aa25f894e7ffab81bbee60d9f557a88ba6c0eb3d8bf72ab5156c27d629eefe76"
   },
   {
-   "p": "taschi/assets/kaykit/sword_C.bin",
-   "s": 16976,
-   "h": "d47c90f6991c4d8bcd551afc3903d2f7404b93b0ebfd469076b6f696e3a8b6ca"
+   "p": "taschi/assets/portraits/alpakron.webp",
+   "s": 7930,
+   "h": "282c0db6d56f8d9a42da9aab49d8916c03bb559cedac558f4c2965a545f498c2"
   },
   {
-   "p": "taschi/assets/kaykit/sword_C.gltf",
-   "s": 3038,
-   "h": "f18406c1792f90ba214bd836d88be06b498252f6e937a3bbd5e36a0617650573"
+   "p": "taschi/assets/portraits/alpuff.webp",
+   "s": 5928,
+   "h": "ff0926e42050c59b1aec08ad0c5dc005fd58a75f2bdec71b9319875ed0acf99b"
   },
   {
-   "p": "taschi/assets/kaykit/weapons_bits_texture.png",
-   "s": 17508,
-   "h": "c153429a49928594b00b53c07c4ab3d6352087b7f5df6c272d4aedfdb99a40be"
+   "p": "taschi/assets/portraits/auraflamme.webp",
+   "s": 6524,
+   "h": "9c09cbd603ca0340109c2c90b7343f9af7cba10b4b16c64b9d2ad13bb4b3d97e"
   },
   {
-   "p": "taschi/assets/models/alien.glb",
-   "s": 125076,
-   "h": "9eb262825e32ce95207243890a980ff4722e6fd6c443ef62aac520e3bc996310"
+   "p": "taschi/assets/portraits/bergkoloss.webp",
+   "s": 5466,
+   "h": "e9b7d7e73c1a61291797ab0771b267304d9971f3145cb20b3757bf4d9cfb87bc"
   },
   {
-   "p": "taschi/assets/models/alien2.glb",
-   "s": 480976,
-   "h": "746d9caf75897297dfd76678c55dc3dfe84e5b9e6ce816276db300cea11c27bb"
+   "p": "taschi/assets/portraits/blitzi.webp",
+   "s": 4198,
+   "h": "73cc931465faca4b4eaf47a3bcb41e67fe6870ed777b53097d7995863bc542e0"
   },
   {
-   "p": "taschi/assets/models/alpaking.glb",
-   "s": 147164,
-   "h": "f1a7a128256db5fede6018a715d4a92d8e2841bbddb3a49e390ce8da3f647ca7"
+   "p": "taschi/assets/portraits/blitzor.webp",
+   "s": 4466,
+   "h": "ef52bb6642ac8f5a6481cba87b90a5d3ddd25e651f5c7c6a4fd8aa3101395c37"
   },
   {
-   "p": "taschi/assets/models/alpaking2.glb",
-   "s": 248012,
-   "h": "d96b4ffd4cce49cc031d26931639953ebdfa28d0f9713577e69261c0e7f1ba39"
+   "p": "taschi/assets/portraits/bluetling.webp",
+   "s": 4154,
+   "h": "5c24a792727b1fa9507511b5a050fec5160dab2bba2edb7cc1b3ded6ccb688e4"
   },
   {
-   "p": "taschi/assets/models/armabee.glb",
-   "s": 143736,
-   "h": "9a47899a2320aa42d5f550598a981c26517c6e27723980f5d2080a557eb88dc2"
+   "p": "taschi/assets/portraits/brummblitz.webp",
+   "s": 5576,
+   "h": "cd3e8d84fa2fe21800b4463110c60b30868a4aa10807cfc3533cc9bb02c05007"
   },
   {
-   "p": "taschi/assets/models/armabee2.glb",
-   "s": 183812,
-   "h": "61a48cfba610e46abba0c98f5371d331f60ed087a55a335580cbf27ba4b3d190"
+   "p": "taschi/assets/portraits/brummritter.webp",
+   "s": 4784,
+   "h": "5bf567f976ac9464f835a402625ccc05d18638b08e488f42c658f2da6ff40e2f"
   },
   {
-   "p": "taschi/assets/models/birb.glb",
-   "s": 170792,
-   "h": "63719ca3ebae056716b7e5380d4294b3a3dcc39f6a4f54dc3e5d1af962c3ca1f"
+   "p": "taschi/assets/portraits/brummsel.webp",
+   "s": 5434,
+   "h": "a70ed0b8c3263c3dc83d405aff7822f88a75c1924ad9c8f4fa35dce3b62e9e26"
   },
   {
-   "p": "taschi/assets/models/bluedemon.glb",
-   "s": 439488,
-   "h": "6a8e743deba6f43f0f9b1e702016b04ddba1d3bf73b7101d2c86d64ae526f87c"
+   "p": "taschi/assets/portraits/buddelmaus.webp",
+   "s": 4856,
+   "h": "2d8da2df3bde4dddf75839ce084b9ab9c47a6f5472bd7d59cabe0faf05a82d6b"
   },
   {
-   "p": "taschi/assets/models/bunny.glb",
-   "s": 538360,
-   "h": "4a71eb8a80a573560fd93b39cd3c547c978d54ddd288b63000667df757dd50a2"
+   "p": "taschi/assets/portraits/doesi.webp",
+   "s": 5676,
+   "h": "9bf413f90b244d3de6c2c9fc14b68a793ba8a9de7aefe4bb3660785991e704ff"
   },
   {
-   "p": "taschi/assets/models/cactoro.glb",
-   "s": 140668,
-   "h": "2291a31287306ab430ad4c001dff5fbedba5c79854ad19ddc1c64d5fffc506ab"
+   "p": "taschi/assets/portraits/donnarion.webp",
+   "s": 4108,
+   "h": "86d23f68b8d765cdb44536acd02372f9d4bab3190c1ffa91ce0901544ff0ef48"
   },
   {
-   "p": "taschi/assets/models/cactoro2.glb",
-   "s": 471704,
-   "h": "8a332118f7c688c23e3d5d7d6058e9bbf961c8fe4d1ecdf3f4b3d12dbe91dc84"
+   "p": "taschi/assets/portraits/drakelino.webp",
+   "s": 6238,
+   "h": "12134369938db0b2bae6e7243fd1d570b275e404f57b1f3d6f8e3cbdd678712c"
   },
   {
-   "p": "taschi/assets/models/cat.glb",
-   "s": 111948,
-   "h": "aa098d43c1006110d5a4fa3a6e6d4c843c8d8d90ffccc48f5bf32e3aadf7a3a9"
+   "p": "taschi/assets/portraits/drakoflamm.webp",
+   "s": 5586,
+   "h": "ca0b710d26a990192baf29da19e680c6b2c2a70444732b3efbdd0cfde6071427"
   },
   {
-   "p": "taschi/assets/models/chicken.glb",
-   "s": 140112,
-   "h": "3390f6f6944210ed9f612bd0010165d1c443c6186638f9fc4380574bd9e5fce1"
+   "p": "taschi/assets/portraits/eiskobold.webp",
+   "s": 4958,
+   "h": "e51c53b010dcdc2049d14e7b4e74982e0d84ff0136692ad8fb8bf8edd36b1642"
   },
   {
-   "p": "taschi/assets/models/demon.glb",
-   "s": 321140,
-   "h": "9b235359e2e28a8000a92de055ab9c8a9ed123da279461d452357dbbc30de117"
+   "p": "taschi/assets/portraits/erdbrecher.webp",
+   "s": 4470,
+   "h": "66a4eadfbf8896b41b16f7186544281af8499d02c122f4a1e254a900c43da183"
   },
   {
-   "p": "taschi/assets/models/demon2.glb",
-   "s": 485516,
-   "h": "7da854e1d43428b89b1afca0feca3f323b869b1d8ed7df74d17354260b607262"
+   "p": "taschi/assets/portraits/erzzauberer.webp",
+   "s": 6716,
+   "h": "cb4447153228194f773b1252d7e75326047cc8e565aa34c38fcabe64bf7eaaec"
   },
   {
-   "p": "taschi/assets/models/dino.glb",
-   "s": 404176,
-   "h": "19b9a3841ebfd7595da9cd595b74e231da29730fe8030a2d17a021bc26b563ef"
+   "p": "taschi/assets/portraits/fellino.webp",
+   "s": 5474,
+   "h": "9905d40c62357bf72b4067b7e4fd536a4b149787d5ed72b4fd5da7713be72875"
   },
   {
-   "p": "taschi/assets/models/dragon.glb",
-   "s": 251540,
-   "h": "d8a12f3f819e86518f5a44984db611ffaaa800895da33928d66519e629615705"
+   "p": "taschi/assets/portraits/fellisto.webp",
+   "s": 5178,
+   "h": "7e9c5b6530633370640b9e09e8a04b31e4cddb1d301279d331415a19214cc5d2"
   },
   {
-   "p": "taschi/assets/models/dragon2.glb",
-   "s": 436000,
-   "h": "f660d8f48be4ea3f39639f6206a0181127e7fe7503cb4bad8d07d27d80528f3a"
+   "p": "taschi/assets/portraits/fellmajor.webp",
+   "s": 5076,
+   "h": "0208a8f3553ba162de65de82eb8b8db0b1b99ec64acd6c8a59130ed4135ee758"
   },
   {
-   "p": "taschi/assets/models/fish.glb",
-   "s": 156880,
-   "h": "1fdc84f17ce6f69e5812989788dec6f14860e48e281afbdb6a9b26cf0540d569"
+   "p": "taschi/assets/portraits/felsbrock.webp",
+   "s": 5484,
+   "h": "841869ab0633a5f08ab47373eef93d228a0d49947c6e95058478589c8588be9d"
   },
   {
-   "p": "taschi/assets/models/fish2.glb",
-   "s": 461616,
-   "h": "a04abb34053ec7b7080ca8e32ad6e8775e7b4d4b03e2cd2ef27a01e87c82fcca"
+   "p": "taschi/assets/portraits/felsgoliath.webp",
+   "s": 5838,
+   "h": "bc2c51a0bfa624d4e52b0a13a0a0a99f53b7349a4b07b9e8bb344fc29881cf07"
   },
   {
-   "p": "taschi/assets/models/frog.glb",
-   "s": 379892,
-   "h": "e649e23848548c74f22a22071ebcd5ddcf78254a9f4ce94417078a7431482309"
+   "p": "taschi/assets/portraits/felsling.webp",
+   "s": 5994,
+   "h": "5d1ef6f6e6c7b35831cfd1b59d10683d748178bac90686dfaf61bea5c0879365"
   },
   {
-   "p": "taschi/assets/models/ghost.glb",
-   "s": 203360,
-   "h": "4ed7656e2155d47b7d5fe08f31a7e764d79255f477d90040e4472552d7d5ac68"
+   "p": "taschi/assets/portraits/feuerkobold.webp",
+   "s": 5170,
+   "h": "5e3a06b8b27cd8a635dfb68dfb5760e08e294f1b75226f71a40b91bf85c6f173"
   },
   {
-   "p": "taschi/assets/models/ghostskull.glb",
-   "s": 232384,
-   "h": "d1e2268fe9621583ff879d6e6e3ace80b0a6a2373ec0139a8139c88fe6e4d942"
+   "p": "taschi/assets/portraits/flammaro.webp",
+   "s": 4956,
+   "h": "ab1666cc0c8caddc8373905db73964e2eafafb8e14059e7e12ec2e7170223251"
   },
   {
-   "p": "taschi/assets/models/glub.glb",
-   "s": 148332,
-   "h": "afa0ae7178b047cd3c210fd864aebc8b64e5608a951efc4f073bf538cb04929c"
+   "p": "taschi/assets/portraits/flatterling.webp",
+   "s": 5536,
+   "h": "44edbd47f08aaf591196f61c8e4937f43c111e894bfef7bb698c3b114d64ea3d"
   },
   {
-   "p": "taschi/assets/models/glub2.glb",
-   "s": 211496,
-   "h": "cc85f0fe7fa65b9fcbe35fddfc38f28ba564b20533a520b42f2bbb339903a878"
+   "p": "taschi/assets/portraits/floeckchen.webp",
+   "s": 5318,
+   "h": "6465591d46104af04e123df5c646b80fc597e88bd82389ce1688197183bd4a17"
   },
   {
-   "p": "taschi/assets/models/goleling.glb",
-   "s": 217332,
-   "h": "fe6b5a04aef77aa9b38afee216802823b543d2409674bc86bd8bd152cb8cebce"
+   "p": "taschi/assets/portraits/florakron.webp",
+   "s": 5246,
+   "h": "b3fc7eb5e3dd5fda02e640ccc25c10ac629f033b34f79907fdd37e46721235a7"
   },
   {
-   "p": "taschi/assets/models/goleling2.glb",
-   "s": 310836,
-   "h": "d397a35eeacbf64cd068d626fa82e8099dc2ae2155df051224c4b575a04f034d"
+   "p": "taschi/assets/portraits/flossbert.webp",
+   "s": 4236,
+   "h": "7a4e3a0bd2bb4e69bc7c225cd0472088713516861b0b6e9a001c063da86539b3"
   },
   {
-   "p": "taschi/assets/models/greenblob.glb",
-   "s": 74812,
-   "h": "31c46edd6306e4ab21bec4608b41003baa74f430f27d357b90c9b6401d88a584"
+   "p": "taschi/assets/portraits/flossi.webp",
+   "s": 5868,
+   "h": "cb16f1daf6efcf804b5a190eae59c42d460198359100e71aebe878348823f605"
   },
   {
-   "p": "taschi/assets/models/hywirl.glb",
-   "s": 200868,
-   "h": "90b8f9f252999e71c1bd4bfa76bb219c577a1ecfb10294ca0eb41f903a60d8bd"
+   "p": "taschi/assets/portraits/form_0_0.webp",
+   "s": 4798,
+   "h": "347253a227968623bc10ffc3ba42d3115c23bf246a3b6e669dcb5da5de60f52f"
   },
   {
-   "p": "taschi/assets/models/monkroose.glb",
-   "s": 421164,
-   "h": "f09adddaba213130b844807cd3cc7cd951abb155fbb08400798152d34acbd3d8"
+   "p": "taschi/assets/portraits/form_0_1.webp",
+   "s": 4186,
+   "h": "28d8a00e60095ea02420e5fc1027fddf0fa0c4f89ea4654df93714ebd55bfa94"
   },
   {
-   "p": "taschi/assets/models/mushking.glb",
-   "s": 444228,
-   "h": "45bbb9d659697d0127be159af0a58fae3fe8eef430adacaf994efcf0769b2e09"
+   "p": "taschi/assets/portraits/form_0_10.webp",
+   "s": 5944,
+   "h": "fa10a9e30a588d695f1c8503b569a21e8b6adbc86570bfa8c4e45f7b31fc7ceb"
   },
   {
-   "p": "taschi/assets/models/mushnub.glb",
-   "s": 67900,
-   "h": "04614a9d0db2a00d17cd85f4ef9c54e19cd3692530c0724b46809aa928e161e9"
+   "p": "taschi/assets/portraits/form_0_11.webp",
+   "s": 5542,
+   "h": "a458332002cbe81a26fbe53b586414b7daa20f23774d6f0deeca84410587c6b7"
   },
   {
-   "p": "taschi/assets/models/mushnub2.glb",
-   "s": 149516,
-   "h": "fe364b07af250c48073c319c0b4460239ca39daab37269a4e23217be46a3331c"
+   "p": "taschi/assets/portraits/form_0_12.webp",
+   "s": 5582,
+   "h": "67c2d8f659e0acc1a938a5a6a689afcab6a7c3682ef0f1d0a4a8f355ec2d765d"
   },
   {
-   "p": "taschi/assets/models/ninja.glb",
-   "s": 117740,
-   "h": "327c9ead9999cd25dbcda757c6c16be0cb1baee9bad224b99c917b4a9a00d15a"
+   "p": "taschi/assets/portraits/form_0_13.webp",
+   "s": 6226,
+   "h": "f1d9a0bb5233e159ada52b4257698f1fac63a5021cfdea9c26c8c009d08a5c17"
   },
   {
-   "p": "taschi/assets/models/ninja2.glb",
-   "s": 457204,
-   "h": "f9d38ed5156252a675b40a16c8a01795c16b78b464edbde1ab9fc46951ae420e"
+   "p": "taschi/assets/portraits/form_0_14.webp",
+   "s": 6852,
+   "h": "180ce4a531ec3820f32a923414bda440f1cda793dcf63c096ea852241307d5df"
   },
   {
-   "p": "taschi/assets/models/orc.glb",
-   "s": 146420,
-   "h": "7cd4898ef9f64c65bc6f84b718e723550a42709f40e0b38487f976bfc47e893b"
+   "p": "taschi/assets/portraits/form_0_15.webp",
+   "s": 6664,
+   "h": "e91f31a91cd9089b002fa3cb8260990bfb9323c0b40be483e986f21ef22d6897"
   },
   {
-   "p": "taschi/assets/models/orc2.glb",
-   "s": 512984,
-   "h": "fb5d9da18e16fd3bd6f066692576845d411acf19536d46c7598f5d701b6db19f"
+   "p": "taschi/assets/portraits/form_0_2.webp",
+   "s": 5452,
+   "h": "c6186ad66d04b01b8424ed4df57f29693bcba11a9878f7dcdf102bb92dcbebeb"
   },
   {
-   "p": "taschi/assets/models/pigeon.glb",
-   "s": 110548,
-   "h": "df8ae4e405a14d7b7d9f9354039b39be0dfe0ac5b53d373b5b660af33deaf96c"
+   "p": "taschi/assets/portraits/form_0_3.webp",
+   "s": 5170,
+   "h": "2ab51d80d59c19db964644b99b17dc5251051a4c13ce36957ff275b6f9bd3b63"
   },
   {
-   "p": "taschi/assets/models/pinkblob.glb",
-   "s": 62652,
-   "h": "34bb111a7931bb957f992e127d71fac321aaeea1bdcc7da56fa5aba55c83d783"
+   "p": "taschi/assets/portraits/form_0_4.webp",
+   "s": 6598,
+   "h": "23b57bd5516c391513f7ce97a848fa1cffa02fe0f56cf402f4aee37b2e15472a"
   },
   {
-   "p": "taschi/assets/models/spikyblob.glb",
-   "s": 185820,
-   "h": "ad5e8b1cdf8c0d328b4b44537d3da8fa98119a9a99fb6163e2f325dbb8bbecc1"
+   "p": "taschi/assets/portraits/form_0_5.webp",
+   "s": 5536,
+   "h": "b769ab80fd9f9dc36886dbdf08b4b8c5a00c768d06a0a2663a6acfbcac4ef036"
   },
   {
-   "p": "taschi/assets/models/squidle.glb",
-   "s": 308816,
-   "h": "a7c3492fbac79102c550f27306d0b07f5ab8b472f2ace9a78756a293c22d02c2"
+   "p": "taschi/assets/portraits/form_0_6.webp",
+   "s": 5356,
+   "h": "300404a46d22e4c035e68efc7da6e3fd897ff8d3dabc8a9847a281418b7e5a74"
   },
   {
-   "p": "taschi/assets/models/tribal.glb",
-   "s": 330208,
-   "h": "f42e476a67d5c3ffdfdd5dbcb29e9b9b6aaf235d118640f8fb4f2a40c4907951"
+   "p": "taschi/assets/portraits/form_0_7.webp",
+   "s": 5384,
+   "h": "9a1760bba9808005c8bf220bc7db09a42cb97576ce4b66352826706f6b538fae"
   },
   {
-   "p": "taschi/assets/models/wizard.glb",
-   "s": 89464,
-   "h": "fb577146c7624e001222f0efaed6fb553b2fadff181f1a8d2585c3940a5d1a25"
+   "p": "taschi/assets/portraits/form_0_8.webp",
+   "s": 5014,
+   "h": "3fb251981582684b8e7c3cb8863071db1e179ed780fc8792865443966ffbf8a7"
   },
   {
-   "p": "taschi/assets/models/yeti.glb",
-   "s": 111224,
-   "h": "20aaa4fc5fc3b9fe30b6109f88061f2d6f49e03b26a51ebee08f50bd1c26caaf"
+   "p": "taschi/assets/portraits/form_0_9.webp",
+   "s": 6246,
+   "h": "f0678dc4cabd793c1792cf21f875b3bf871808c5a28cae190b4b45f01030c885"
   },
   {
-   "p": "taschi/assets/models/yeti2.glb",
-   "s": 423024,
-   "h": "789fcdd3d32a1bf6ceaa0e30f9ac5d8d2c52d15fa0181d4d1d980a1b2a2ac869"
+   "p": "taschi/assets/portraits/form_10_0.webp",
+   "s": 4814,
+   "h": "d3c7ea9765a5bed8ecb159e578b0f5c1330279d91054df1d05f1c1ebb444c677"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_1.webp",
+   "s": 4970,
+   "h": "546ce3200ed2b678d86e270507d299f42c7b9f9d77aa9b109c8a0c4eed1ebffd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_10.webp",
+   "s": 6004,
+   "h": "dd0fcfa327e46440b0a6e4529a0ad74d8dff987451b35754c0fe0a753224519a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_11.webp",
+   "s": 6368,
+   "h": "8f6a2940df833509bf9e9f467de2c9885fab432439e45095f0eddf2cf6f76215"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_12.webp",
+   "s": 5792,
+   "h": "3c4d55d7f8d9b0e219fa18d524edf6e346d271145d49746e67d6062e1ef04122"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_13.webp",
+   "s": 6294,
+   "h": "1607be1908122a07ac87bd1ddce9927b8f4bec8c52fe7a183206e7ffe6337394"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_14.webp",
+   "s": 7306,
+   "h": "f7dec42c084c65b099e78c02f32ba241d3fa2de89ea98835d76c87df4d5ff924"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_15.webp",
+   "s": 6714,
+   "h": "e9c5e570b72dd1bbcf03975386a4c9fd3fbce09102a0a6e28df27893fca72f7e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_2.webp",
+   "s": 5008,
+   "h": "7a562905052f9cdc4ae2dc1fafa505369cb1663aba9cee7eb8049eab0d771969"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_3.webp",
+   "s": 5352,
+   "h": "7604f59adb44d6298038add580c94a722c4ac9f881d521849f86751a4d779195"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_4.webp",
+   "s": 5454,
+   "h": "b2d128cfe3518beb991ed201c44c13f750e64713d040bae7e5d720052db39243"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_5.webp",
+   "s": 6406,
+   "h": "366f06eefce54515d017488eafa463ecb847c0c19fc862cb60a1d8ecaf5a789b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_6.webp",
+   "s": 4782,
+   "h": "33e96abc78aeae3700f25a7d9e24d26c3f426988a57a840757ee5656cc357279"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_7.webp",
+   "s": 4850,
+   "h": "b5697670593e0ec140b4315ec064004111abd145955213f160c1931d5e80fb78"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_8.webp",
+   "s": 4482,
+   "h": "dc59e641211eb91a925f726528e1bfe08c55ba449f0c54f9fbc1a0b968f6c81e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_9.webp",
+   "s": 4596,
+   "h": "a3384ff5237292b143cc6d183fcef4dea4553dd77ee1cfb50345b325a1218bb5"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_0.webp",
+   "s": 5078,
+   "h": "4c576452491894403327b2f91ae693e7a9043283f58181f0368f24cebf43d489"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_1.webp",
+   "s": 4324,
+   "h": "26a63ba010cb4a060d459fff0e7da6723db78b7476f82bee59b4a80786abcd28"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_10.webp",
+   "s": 5366,
+   "h": "9fb2cb124de4d6968aad8c33068335123255858a5d240c69b6197e4228849a57"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_11.webp",
+   "s": 6150,
+   "h": "63f110545e71e2c4c756a7b728b1675ad42cb9ab169c827f806517ce891cd4b4"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_12.webp",
+   "s": 6252,
+   "h": "1a8b07c38dbe2774a69390f75c072215a9402e8d98e88e268ed2ef7df4d8bb47"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_13.webp",
+   "s": 6638,
+   "h": "871fc9a42b713e06d0d4c699b5a531edd0bd25243a0f5ef94b7445c742104dd0"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_14.webp",
+   "s": 7020,
+   "h": "287d3b593b42c1fe6d27db71df0dfa65e83f000d2ed9389d0da7ccd03daa6d0b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_15.webp",
+   "s": 6894,
+   "h": "87d543671e333ce53b72a6bb7ec4e28f7ffa8e63043c66067802af7199f65844"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_2.webp",
+   "s": 5982,
+   "h": "658d2375768c6ad0e34bb468423813d4e72ac25ef1588c27787c09af58da8c2b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_3.webp",
+   "s": 5252,
+   "h": "03d604c76d268731ebeb0473c856305b4e0a3efab2a54621ba8f7784fee5f0bd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_4.webp",
+   "s": 5418,
+   "h": "1d41d94a8eaa360a65be3c6aaa274d8b458e6efc68ef218a86d9847e9de60b03"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_5.webp",
+   "s": 6390,
+   "h": "fd5aa635746e0e891f6efb4dd4f9ad5754eb8ccb6ee74dbe7430b03e7e4b6cb4"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_6.webp",
+   "s": 6276,
+   "h": "fd78b71b30b7f04355c7b0e4530017bbe1e6f74f333ca8b96040b2816b6dff83"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_7.webp",
+   "s": 5662,
+   "h": "b222ef5b6ed5753c1aa59b59700c2ce3c846f3719e91429f1ea128799b20a409"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_8.webp",
+   "s": 5398,
+   "h": "8479d86d530fcc24ff53025434b26c4ed03881cee7fc82cb077c903c9d2ba0c1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_9.webp",
+   "s": 4216,
+   "h": "2e8b98decdfe5f631c5c34fd482a03c776944b393d37e54173b69e2d5d9f11c8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_0.webp",
+   "s": 4518,
+   "h": "f46d7fb2203ad89fba74aecee4419bb3165e7002ea0dd04e9924bdab01f5062c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_1.webp",
+   "s": 4118,
+   "h": "f61670b859ca6f2c320b82750f9b108930c60bc401a6f08bbae98efadc8e1cfd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_10.webp",
+   "s": 6106,
+   "h": "f88be8d08baf5b76e22911675e90f3bca7f101b8af4b8fa6ca9441aac00fc2cd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_11.webp",
+   "s": 6124,
+   "h": "4535c4265f7561d3dfaeb6b0df2bb2fd42e76ee47325f03d6b8683726f6c69bf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_12.webp",
+   "s": 5532,
+   "h": "5f0a3e1dbf773ac3256c0db09ad617779eb0035a3ce77bb8f1f7133114dc925c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_13.webp",
+   "s": 6350,
+   "h": "098052e7eec84c4828017a7572edb80d1494cffc996c0de8981901f220c342bd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_14.webp",
+   "s": 6352,
+   "h": "7492ab41ce1e0723ec2dedd5240c447d281035e01604abf951d2a0c2c8d3194a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_15.webp",
+   "s": 6700,
+   "h": "f77e6bab1e4ceb1937b31a18642c6fa6b2789ca30ca7f6a57d71e0649cdf67bc"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_2.webp",
+   "s": 5330,
+   "h": "ebb99889cdf521a6e5638c4bf156666d396e19ec2e97d3b25e30c0f9706fffa2"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_3.webp",
+   "s": 5034,
+   "h": "1313c4517f7f3f275bfd4d63ac1aacb7669e06616c4ff5143ffaea97616d8125"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_4.webp",
+   "s": 4684,
+   "h": "2c99f13ca0eea27c015a65ee5f20ec8d9f7da7e29236754e958d0fe6ad4950cc"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_5.webp",
+   "s": 5344,
+   "h": "0dacc1c70d54e40fc1379c0134f0dc504f278dc4e79fe49603e74914f6fd5063"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_6.webp",
+   "s": 4460,
+   "h": "758be38f829aac9d12aeb30b6c1858ae3284bc4571a1ac52854c0b79a775a0ba"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_7.webp",
+   "s": 4612,
+   "h": "b2ea6e9abb50185bb3e2df93f290a9891bd686211741bde5675145db07199958"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_8.webp",
+   "s": 4596,
+   "h": "bf2d7457d84745e466daa419702cc036e7f2fda6f60cfbf6703cc5ad10d85b4a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_9.webp",
+   "s": 5378,
+   "h": "5737667b21657e8aa89492a3be6468aca142559defd45d925719b837d144abcd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_0.webp",
+   "s": 4854,
+   "h": "d2e01b33c4c17a48c725de2964f4fd2646e16859991e31b73782480e8e53f5ec"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_1.webp",
+   "s": 5166,
+   "h": "40dc1752bbdd62b10337ba8561a877c9eab858d85b55a18e11e0e706f37869e6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_10.webp",
+   "s": 6578,
+   "h": "3bc89c5832126a42d52291ace8d7587df55041216922a4f84f4464f98c1f0a69"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_11.webp",
+   "s": 6830,
+   "h": "26365cca13fe904a08007b14c0cc0bf763bb74f36cd6bd53b118c1021be680d7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_12.webp",
+   "s": 5272,
+   "h": "4994af824f8d28de662ac82891689d90d39893322168d836efca1c0f919d11fe"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_13.webp",
+   "s": 6830,
+   "h": "1a26069c7cdb5abfd2b7dac2cfff574455a089c9dcdd758d544ee213dc9b8a5a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_14.webp",
+   "s": 6420,
+   "h": "3ea03e3a6b75b24996a23dee54391c871024b1d89b44b6f82a0c9a3d360f2bd0"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_15.webp",
+   "s": 6696,
+   "h": "72db7d484ad425d0c7434ba2998cf20a668ee3eb7103ff9b774db6887d24e80c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_2.webp",
+   "s": 5822,
+   "h": "5ad7607fdc819841929d3a1ffd04453ce88ff622ac55c6dbb6f6458f51735b02"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_3.webp",
+   "s": 6032,
+   "h": "f38ea0b9f2bc7b7e92d69566234e8cbfe7f6ce7b6a8cb69e6c709103ffd5a965"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_4.webp",
+   "s": 5650,
+   "h": "4ec20686ae7ba19df95f54a1a8bcff623fe2d53ed8bbb5677c56c52227bcb25d"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_5.webp",
+   "s": 5962,
+   "h": "495bd1df20013a24a1d4e1596a3dff6ee18e57d5f356d3ab492cf90c38938f32"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_6.webp",
+   "s": 5402,
+   "h": "96163462a1a865704133faa5e5ff493885eae531ead4e42756f06325c6e432a1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_7.webp",
+   "s": 5016,
+   "h": "7ccda3ddbdcd20e6ec1b31bafba5a63f85c7e5c65b2705685a143c35df30a40c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_8.webp",
+   "s": 4834,
+   "h": "d58a437b31fb3e9bb441514d419fd254fa0a9fecbeece7e95f387ba462c9cb53"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_9.webp",
+   "s": 4462,
+   "h": "933f4f4bfa3cc7a6c6bf0d7fadf753d3a592681e0de35c9931d53229fb7214ea"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_0.webp",
+   "s": 4558,
+   "h": "7ddc9aa95dcbb5c85cefaeea3e5e708dea88d44942eadaafeaeb52672cd9cf12"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_1.webp",
+   "s": 4054,
+   "h": "e1196e5c549988422b8292880fdb19788fc5cc73a18c241a80ab3198eca4fe20"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_10.webp",
+   "s": 5856,
+   "h": "811d29afbc545f2097649d7a381e65a7815d9f26b148de66ae0ce7af31c79b0f"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_11.webp",
+   "s": 5906,
+   "h": "a165a6ef762bea7f1a0b82e3ebc29c8653261b012d23bc8b16d0eb998aed62c8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_12.webp",
+   "s": 5644,
+   "h": "72cec140092519e25a216cf02e70860e1200317a7179d1c77063c598ba1e1967"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_13.webp",
+   "s": 6592,
+   "h": "2d6464d4e933aaf6006462c88d04781c0978ae70238382a3553d2573ad74c730"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_14.webp",
+   "s": 6122,
+   "h": "48e28bd5287f30737b7e66efd2763cb24ccdd7f88cd0022457b45e9703ac2acf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_15.webp",
+   "s": 6368,
+   "h": "eea1c21c3718cf18ea53be3196f8df6a9c17b34c3f7cb9ccabc84edb8767998d"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_2.webp",
+   "s": 5546,
+   "h": "7600767b5adb1b0681e76e2eaab81580227183adbbe1cd7546a3bff1185ecb67"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_3.webp",
+   "s": 4138,
+   "h": "031b74a50c68cb8c7a0dfcb49f4f9b730ecd6ab41bd55a319a2f35d8b1500afc"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_4.webp",
+   "s": 4088,
+   "h": "61265ec66553f647d41fe3de070d4337fdec801962a057a7bf7a5b13ea5c127e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_5.webp",
+   "s": 4068,
+   "h": "c8e4d160215cf8f4a8824f513649c6a2b0c34e7b2822dc8b50dfd4528ff44df6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_6.webp",
+   "s": 4964,
+   "h": "6c4f16e880d2178e0a082ac9f448a1c6acfc78663149aa53955cab3bf6eb96c5"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_7.webp",
+   "s": 5104,
+   "h": "3aedfcd36110cddfe8829eb9efbec5d99c4978daedd3e8ef55e24a5702458f46"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_8.webp",
+   "s": 4578,
+   "h": "caa82417d0e7a30e7a4e7e3715aeff82b17b859d7f6c2adfe493f2dde4647871"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_9.webp",
+   "s": 4514,
+   "h": "a04c1ffc01990507da1d8db74c450f7facd1f83b51ebadde6ddce70dc5345065"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_0.webp",
+   "s": 4520,
+   "h": "1a93d741c9b3c8da098de37586e146142638f889f6395ad755d0ef0637d53030"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_1.webp",
+   "s": 4854,
+   "h": "1486e2779e8aa4fe00cea3275040d2d6442edf6817e968998992acef4c7dae51"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_10.webp",
+   "s": 5858,
+   "h": "9e68258744201829880017b18462ac86c4195a2239717127e735a025c8b07519"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_11.webp",
+   "s": 6292,
+   "h": "c8c025913fe4913cb493197b680b10922e52ccb039610d2c830200d7e168c959"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_12.webp",
+   "s": 5124,
+   "h": "b0dfbbf2cc10e13ea79f798df4160c5d4a1ced0aedb2d901f56674d26471bc76"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_13.webp",
+   "s": 6518,
+   "h": "749edbe576bf687302fb1ee937b3107d82fe9ec0a89920da011b301833823301"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_14.webp",
+   "s": 6138,
+   "h": "59ef2dceec24a85039d451de8cc717a61fd7a237808092a11568c445b7b4453f"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_15.webp",
+   "s": 6778,
+   "h": "2f02595f974f6bd23becf3234a917816ef7c86540d5b967015b79ac56c539251"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_2.webp",
+   "s": 5774,
+   "h": "44cc08eb9b57d005bed96cb99f8ff29560b67f7902c4ae9f2fd4c9e8dc6d5269"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_3.webp",
+   "s": 5424,
+   "h": "0fb1902b506718c65b3676b3d9f5c5d0f2a96ce7a1362bd1eca085741680c5dd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_4.webp",
+   "s": 5032,
+   "h": "51b7c2c3cb8a64d1948116e418c32ff8c5ccae2fa890bc8ecf3ad25843b710a8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_5.webp",
+   "s": 5544,
+   "h": "ea8c56a7ff60dceb3933b734158661f92dc6635926e0347b445cc93022d94b90"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_6.webp",
+   "s": 5438,
+   "h": "7a58c399a15836ead3378aac464a706a4ef52417f27446e1155f9dbebb589ab1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_7.webp",
+   "s": 5036,
+   "h": "fc83ab9cccc79c7ae8a00c910b84656155aee14cf1b7f97e8faf2a7752b16242"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_8.webp",
+   "s": 4830,
+   "h": "460e33582e127f04db64cb0c017defa277bbc5e7711b4a72757509ce17a852c1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_9.webp",
+   "s": 4632,
+   "h": "c0160c2c80b238d2dcc2b145f5dd0d3fcdd85a16e4f65455d746e716d661df0a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_0.webp",
+   "s": 5824,
+   "h": "f2ffe4b7005e46a6b9e1da10cec39c92b3f433a2bd1523e54497dc11d155a5c8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_1.webp",
+   "s": 5968,
+   "h": "c160e48d2e54f670029bcbe59822a0d8f12e205006db903d861c7b338f9efca7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_10.webp",
+   "s": 5944,
+   "h": "656e9edb9f8b95e53f9203d3afeccc757b38aa40650f1f9fec49a9755ef43192"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_11.webp",
+   "s": 6084,
+   "h": "a3f471459ea03699a398f8825d1c7024d4fac0ee44b5d6609b7efb216d455784"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_12.webp",
+   "s": 5370,
+   "h": "77f20d68ca44dbef9781c661a8c34a3172d5c9b3b6ea9b2544e625df83cb1145"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_13.webp",
+   "s": 6236,
+   "h": "d97d5ed9e73e622cf20d2b55d27faaa6649aaef56c5952159c87a6c6a0e2f45e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_14.webp",
+   "s": 6242,
+   "h": "9d778d2b16ae135793cd4790e146879c5ef9ff3ab1006f932b017b89501e6088"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_15.webp",
+   "s": 6798,
+   "h": "068c2e422f145d47e2dc910a013a63acabac5914d15c8fd9576ae26bf6f0f4c1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_2.webp",
+   "s": 7016,
+   "h": "ff600553ca651e189c24f995cb08573bb926c681119d0c2e2c3f9217c9548cc6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_3.webp",
+   "s": 5436,
+   "h": "60820e282bb2a8b28f67c31273994957fb23b61166a52c8c0db53b0860dd50cf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_4.webp",
+   "s": 5202,
+   "h": "2d34bb22be7ebec9e0ee40b8aeb918dddbc2515f24f2f8850e307d3516768c46"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_5.webp",
+   "s": 5762,
+   "h": "f0dc7e2f143e0e2eaf02b73a63910a11c9557fe19078d1e019beb9fa3b802f6d"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_6.webp",
+   "s": 6082,
+   "h": "d6631b6151713ff8a994165257a4b11a919981c2fc73995bf503f0c8a6b66039"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_7.webp",
+   "s": 7356,
+   "h": "8d929a2a0e4dd662f0b74db88618cbf37f36f3813e0f0e38749ede33aa42cd47"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_8.webp",
+   "s": 6386,
+   "h": "07a221be6a488aef33886d125e20200499cc42ef20a3cecf5079d64fd3fda122"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_9.webp",
+   "s": 5590,
+   "h": "239c5abc3d70aca50b8b78aae1c628ba6f3b14e5df42d63b43ec1c87116ef3fa"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_0.webp",
+   "s": 4952,
+   "h": "824ac3461ff2336050287c5f472de3362dfc9f61f729409ccbc0406d23508ea2"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_1.webp",
+   "s": 5448,
+   "h": "43fdf62f07631ed403653bbaa0f080d2af84b1b0aa78a5e06acb5c2f290d438d"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_10.webp",
+   "s": 6312,
+   "h": "8be31a8df2f6bf0088f696c80cf31be104e2bc5286ea144a2a6a0e0ed4ffdda6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_11.webp",
+   "s": 6526,
+   "h": "986f8fd0a88120eca1d53830546bd70775c9fbfb3a01479ecb708ffbc66cee2c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_12.webp",
+   "s": 5538,
+   "h": "8db36fd45cb0a381ab905785ccc4252fe71f70d8961d7ba1d2df9b60bc6eb8f7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_13.webp",
+   "s": 6326,
+   "h": "80e39353a145fdd48aea383c1c13251d6e0fca0b80c6a8156f8b99d3a771a563"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_14.webp",
+   "s": 5522,
+   "h": "3e3e25a097d2580b6a0dd49b64ccea392ce7e27ce3b3b892f2fe582823fa2cd9"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_15.webp",
+   "s": 6202,
+   "h": "02767e39ce73f78db736203aae4ddf1ed0c7e1993c777c4fc669b683a6963ff4"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_2.webp",
+   "s": 5874,
+   "h": "e6f6d76543422d4fabb22e76d82203070e0286f9d36ad596426db5258c5d8cc6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_3.webp",
+   "s": 5324,
+   "h": "0851932e340deded150c1a990a5ede694803c8e1171b7700b0a454dc7ed1e6eb"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_4.webp",
+   "s": 5150,
+   "h": "693bcad088812f8000af07616c12e47db7b32205d3b698b816bd8f22d63e29b1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_5.webp",
+   "s": 6198,
+   "h": "183398952cabf8938fa0b6593ff26e66319388201d589d42b7cac75c59cc67f6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_6.webp",
+   "s": 5360,
+   "h": "04ba7ff2369f818b6939ec1e841e46ee560a6e99784e00880541ca285b900378"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_7.webp",
+   "s": 6158,
+   "h": "cc9bfd0d73a6e15e4d5974d16069a11cf5b7dc371bc0bef0ce018d8552990daf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_8.webp",
+   "s": 6214,
+   "h": "bdf3dd98cf0bd8fa339ce63caa12ba054531d01058741550c79e3b59f2b42fcf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_9.webp",
+   "s": 4482,
+   "h": "e261f8e7fa101f29232c05c66f127907d561c6087e3be5b4baa4446dac48c51e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_0.webp",
+   "s": 4250,
+   "h": "e5e6bf3d3bd47e1d519d488413f7e496f95005247082ad3927204df2aeb821d6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_1.webp",
+   "s": 4584,
+   "h": "88f032bbaace090eb1b13b9c2095c825a74656208bd1263ac089ede152531dd7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_10.webp",
+   "s": 6116,
+   "h": "a14c304341f19eb0a87fef1a2d9beb919af9613fa0f57a6e6de3d6074203e075"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_11.webp",
+   "s": 6630,
+   "h": "c42d308a8438366250ff3d46942b05526619effda940c5791e5c7cabd3134089"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_12.webp",
+   "s": 5486,
+   "h": "739a7ca9ccc0dd1f962e52aefd0f04b353f87fbedd2dfaddf0835d6facdd9c63"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_13.webp",
+   "s": 6306,
+   "h": "13a054ed80560deb4697ad5e7ebb45a5931c55082268f38d87c9d142561f4fa7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_14.webp",
+   "s": 6692,
+   "h": "b8b2949bf9ebc0d20c25b92866e08f07a79b4c18b6055d70b4a9c501e725da16"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_15.webp",
+   "s": 6986,
+   "h": "546f84395d603b5790cf41d38a94e9cd9e02ecd3e7056665172ea27d75515864"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_2.webp",
+   "s": 5860,
+   "h": "d6f6ba33d79ac2c6a392074bf11cdacf33dd53b7650fe2c459e6c726dfd574e1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_3.webp",
+   "s": 6830,
+   "h": "5bbbe9fa671dacb6f4876d4e835c0879a7ed6e93d82b028b4f740a3601c227fb"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_4.webp",
+   "s": 6766,
+   "h": "7c20a0709d1e1068e72860339510052f95650c79a4df35264f6936bab939a673"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_5.webp",
+   "s": 6850,
+   "h": "47723338137991ea97b5dc644815020e4776b0d30aee2dcfc7687a8b5052e23c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_6.webp",
+   "s": 6276,
+   "h": "3a0492b390912e5a0e33baa5b300b5049a29a7efc569fcb422e0f5fdf8f4fd06"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_7.webp",
+   "s": 7254,
+   "h": "5f2aa2e32880f1d74018f7c2007058fdd5b3db57a63e4f85f84b8996b3016330"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_8.webp",
+   "s": 7468,
+   "h": "692ecd42a581c91d269df7cc4a6fe021fcbe586e7626abbaca215937e2f9af52"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_9.webp",
+   "s": 4338,
+   "h": "eac503b3d9249ece0a0364dcb520b8d2e6b6e40c929fc5e0af1d436225f83127"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_0.webp",
+   "s": 4192,
+   "h": "ae848a1d7b31608c8881acbcf56577791e69c103aea5cc7de8d843a350d28e74"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_1.webp",
+   "s": 3790,
+   "h": "e6decd2335c985a062b3fc51e9e3219fae257834c42d7a566887bf0225a01e50"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_10.webp",
+   "s": 5706,
+   "h": "ede4dee33be57027fea3339cf39cbdc796810648c767af31f39eb12e82e96156"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_11.webp",
+   "s": 5712,
+   "h": "eae47be69a36cf961a4fbd7ba380a3ba8267f54ac2982b5830eec197d26a6e47"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_12.webp",
+   "s": 5208,
+   "h": "3074a0d57fcb543d850b4b388ac81d6a2fc283a985116eb031ff22dd278596f0"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_13.webp",
+   "s": 6240,
+   "h": "054add7a94df2a9151970eba2787ea046693ac93cbd673a671465dc3d15be68f"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_14.webp",
+   "s": 7198,
+   "h": "12f95f222dd7b38b61e0bd36892dde039d68a5e783bf02a5e8f9591a202a50ac"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_15.webp",
+   "s": 7142,
+   "h": "47a45148aa2215a34367a73235890890602d89b8306c08eafb73837fa4818219"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_2.webp",
+   "s": 6140,
+   "h": "28589e26e269a34694cebe1919f052aca798d80aab4a963f97e63ed58b097be6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_3.webp",
+   "s": 4776,
+   "h": "e3da572675af67c0dbb3a9a88fa0e68ed674dc6f908d3cb000c9a7e48563ca5f"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_4.webp",
+   "s": 5208,
+   "h": "a2389a6d8e3b303b06c539cd83bbf619947cf8b66a78b42843e88705d61ddbd8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_5.webp",
+   "s": 5502,
+   "h": "be6d365ffb4f90a27606e975b9cb89ffcd73d4a9d1efec8ef80bbd13fba98e84"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_6.webp",
+   "s": 4108,
+   "h": "a4545a693180bcef06373ed7ef1ec9c20acd70ddca12b9cbb0ccad66e495dad5"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_7.webp",
+   "s": 4210,
+   "h": "3ef813f2aab4fce95710ae39ba1a28c61f08a4263bf8ff2af9f1e12c3a665c90"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_8.webp",
+   "s": 6198,
+   "h": "d4da7feabb6059cacc1c11fb7ecbd401f0759c6db800b6626f686244abda6986"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_9.webp",
+   "s": 4144,
+   "h": "ee35a34014d3df8810a1f6e616c1d5f4be7884ba0289b4d13473eb8628919d1b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_0.webp",
+   "s": 3854,
+   "h": "b89ae762a5576e305952549195de1b2a1ab96a563fd3bdd063a9b04496f87734"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_1.webp",
+   "s": 3818,
+   "h": "79cb7ff1f74b4e998733f50b82b6f98b6489298a71da11bfaeeed01ea11c6914"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_10.webp",
+   "s": 6190,
+   "h": "13e8eee990e0b6f13b07e430f6d7bf21c966d05aa9074d7e4f59b4802bd594c8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_11.webp",
+   "s": 5398,
+   "h": "549155427e2ad8423c667a1753264dccbb66b5f196aba6ed066f40773bef957b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_12.webp",
+   "s": 6392,
+   "h": "1651e8179dbe54467f389b69697d1d73511b6fac714066c8c3c77c359051ba1b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_13.webp",
+   "s": 6814,
+   "h": "aae6403901f86ed8c18ef1c0e33e9ee18e14e6c04919b38e916c7263da79bf97"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_14.webp",
+   "s": 6262,
+   "h": "4c8de53467cc6347c65e5277169f829428c1c1d8bbd7bc7ecada16728da15a76"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_15.webp",
+   "s": 6746,
+   "h": "e8495bcdbbacec00d7c666fe751008c5132161c76cfc0e50953a39983cc56057"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_2.webp",
+   "s": 5666,
+   "h": "8da6b58d403a2b2a4136dd7088cc8c79031cc19c84e275a7bf92e6b562c7e3a9"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_3.webp",
+   "s": 4966,
+   "h": "85f13cef7e5a0cc8bfb970a82b54ccaa1c2293bd0a40ef015b1d41c6753b66cf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_4.webp",
+   "s": 5078,
+   "h": "57ccfbd42d6e8eca1ca3b15937aed800401d721fdf5b5dc29de43ae3069ed343"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_5.webp",
+   "s": 5674,
+   "h": "2dc4984794de6499fbf208efc47625f5972c83457d45201d0bd5ee0ca408f377"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_6.webp",
+   "s": 5400,
+   "h": "16509c514bcf675af6928c6e657b84f1eab351125d582b90b2a9f3bc44ea7718"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_7.webp",
+   "s": 5966,
+   "h": "665af0442dcc812ec2bbac2ecad22a56d50287f849e951f7fa80a4c486877f00"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_8.webp",
+   "s": 5290,
+   "h": "9ffc779ebcffb2ec3583548ef47fb262acbd58f728223e7254a89515f662f7d4"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_9.webp",
+   "s": 5650,
+   "h": "c3290303bda07cb287be1ebfcbf611092bcfe65f5259b90c3ea46c8bfb239a8b"
+  },
+  {
+   "p": "taschi/assets/portraits/frostkobold.webp",
+   "s": 4978,
+   "h": "607b22e4b855da210dc45f4a69e0e226cdc591c6c808358ea01e51b77de258d8"
+  },
+  {
+   "p": "taschi/assets/portraits/frostpfote.webp",
+   "s": 5710,
+   "h": "f7625eb0fe722e034c6ef1770eae175ef3d2954b27c120bd90c28baa28e18006"
+  },
+  {
+   "p": "taschi/assets/portraits/frostzottel.webp",
+   "s": 4570,
+   "h": "2eb5516de47068886548a51d787505dace573ae9ea3927099dd420644a47ec1e"
+  },
+  {
+   "p": "taschi/assets/portraits/funkli.webp",
+   "s": 4522,
+   "h": "c0ccd466ea06afced6d0ffdafcdc8745d6d54b4b5348eee81ed1c767e72d55c6"
+  },
+  {
+   "p": "taschi/assets/portraits/funkobold.webp",
+   "s": 4696,
+   "h": "8229e95895190399c5b17db8bbc963f466d13edd2597cc759550fedc11c4c2f7"
+  },
+  {
+   "p": "taschi/assets/portraits/funkolo.webp",
+   "s": 4702,
+   "h": "8d589f1f96ac4b17d290f3e88bdb790cb3f3cd63a4b0646398512caeb3ad7a02"
+  },
+  {
+   "p": "taschi/assets/portraits/gackel.webp",
+   "s": 6478,
+   "h": "2c91248e89f200d1fa04796cd2b911ba06404caab63eb5e87038b6f93f1e7ec9"
+  },
+  {
+   "p": "taschi/assets/portraits/geisterchen.webp",
+   "s": 6300,
+   "h": "75835db38398f6226b15f34972c11a50ea030c7743c547c1b7ac14f3bca13ef5"
+  },
+  {
+   "p": "taschi/assets/portraits/gewitterhummel.webp",
+   "s": 5814,
+   "h": "e4c75200ec1648ae13eae3bccb1461c514e9d9bec73ad8ca1b28e26c55f6a202"
+  },
+  {
+   "p": "taschi/assets/portraits/gezeitenlon.webp",
+   "s": 5942,
+   "h": "92231e9e6f0153473ad108c87fc206268142cadf762a877b7f86c85e3d107e75"
+  },
+  {
+   "p": "taschi/assets/portraits/gletscherloewe.webp",
+   "s": 5756,
+   "h": "f135a342dfce931490f997abb52fa9075a7370474016454a364ae72918cf0d1c"
+  },
+  {
+   "p": "taschi/assets/portraits/glibber.webp",
+   "s": 6838,
+   "h": "f542cbba84047b4ced4af3f34a4329147951fd18cc028a7af13b2821bebf9cba"
+  },
+  {
+   "p": "taschi/assets/portraits/glibberella.webp",
+   "s": 7536,
+   "h": "950d5045e425e94c6075853fba180fd8cd4d9248629157af797f94e815cc32ed"
+  },
+  {
+   "p": "taschi/assets/portraits/glimmstein.webp",
+   "s": 7602,
+   "h": "36f3c1ae24a34e5ebd32357841004b3bb3bd93e5cda63d42a2fe648048df647c"
+  },
+  {
+   "p": "taschi/assets/portraits/glubbadon.webp",
+   "s": 4682,
+   "h": "f75b1f8cae7c2c3d34b6ab6fd4dcd5a5374cb316447cfb85851b29dcc6ec62b3"
+  },
+  {
+   "p": "taschi/assets/portraits/glubbi.webp",
+   "s": 3912,
+   "h": "2f555472685b07f62363d9a8ba6b3e292405ec5024d0ab6259fa420f046ac477"
+  },
+  {
+   "p": "taschi/assets/portraits/glutdrach.webp",
+   "s": 6674,
+   "h": "eb8a01027542af5e45befddc0e29da7dc5baf308e5cb93ce02da9f1144b7049c"
+  },
+  {
+   "p": "taschi/assets/portraits/glutzahn.webp",
+   "s": 5918,
+   "h": "5eb338f838edd116d27522137f491fce57c1fe04c04e04cb5ebe90b826be3c52"
+  },
+  {
+   "p": "taschi/assets/portraits/goldgackel.webp",
+   "s": 5564,
+   "h": "d6d235d9cf4bb034a926a5179511891b5200759d36bbb095c9d4c902f5a274ff"
+  },
+  {
+   "p": "taschi/assets/portraits/grabolin.webp",
+   "s": 4788,
+   "h": "0296955a0689f63d7fd0e6d9fb2db8ac7757667fb4bcfdf4a962b3381f6fce74"
+  },
+  {
+   "p": "taschi/assets/portraits/grunzbrocken.webp",
+   "s": 3828,
+   "h": "8cc317ec37964f76d622c63634ca96e2db128b0ce89095c51bce42f3b0e67cd2"
+  },
+  {
+   "p": "taschi/assets/portraits/grunzel.webp",
+   "s": 3812,
+   "h": "ce35255e32708a6625a865a3672b00f68acbc778045f3950106e5e1257e3b59a"
+  },
+  {
+   "p": "taschi/assets/portraits/gruselgeist.webp",
+   "s": 6802,
+   "h": "c905097073ac0a2bbcfe6483a872df6c07016313e459ca1059b60bd11698ed98"
+  },
+  {
+   "p": "taschi/assets/portraits/gurri.webp",
+   "s": 5656,
+   "h": "0f7ad0c8fff170a809fdacb5e00e8a33bb7911ce72d93f3f973950c1f0af0b16"
+  },
+  {
+   "p": "taschi/assets/portraits/hoppla.webp",
+   "s": 5548,
+   "h": "375f0e0f06eb1e0829e3ca822bfa7ecf04105591595aff9f794de158d73a74fa"
+  },
+  {
+   "p": "taschi/assets/portraits/hopplord.webp",
+   "s": 5114,
+   "h": "746e5307ba93eb1f1239fd334eb1378b8ed1ae83b6cc093370843c7b35a4d10e"
+  },
+  {
+   "p": "taschi/assets/portraits/huschel.webp",
+   "s": 5628,
+   "h": "93883b0bb8133b7c149afadeaa1c3aeb6bfbe94ed36188f025c351fa23394c70"
+  },
+  {
+   "p": "taschi/assets/portraits/hutpilz.webp",
+   "s": 3902,
+   "h": "871a8fc34b259156de19a828a4fd287c84ac9d95ce41acf1c21f712f5afeb8b4"
+  },
+  {
+   "p": "taschi/assets/portraits/hutzel.webp",
+   "s": 4110,
+   "h": "00779c4443460d1ea20a2a8efc0fd52219278333c3608f3d96c43b4928a6a7f0"
+  },
+  {
+   "p": "taschi/assets/portraits/hutzelhut.webp",
+   "s": 4064,
+   "h": "11d06598b973ec432be1d4017877b170c1def3b5e6ff313a83ff7a468cde2a53"
+  },
+  {
+   "p": "taschi/assets/portraits/irrlicht.webp",
+   "s": 5954,
+   "h": "b44145a5693d9d813aff4c716f568d524d9adabeb3386ca1f7d11723fe6da084"
+  },
+  {
+   "p": "taschi/assets/portraits/kaeferli.webp",
+   "s": 4818,
+   "h": "085c7b1de422a6998b31dbdfeda240b4391c63b711e0724a0c4726e33eaf4440"
+  },
+  {
+   "p": "taschi/assets/portraits/kaeferon.webp",
+   "s": 4730,
+   "h": "73a170ffa83add65d3b0eddeacbef23ae4b3bf7c9fa2c2e799fd04676f61c86b"
+  },
+  {
+   "p": "taschi/assets/portraits/kaktino.webp",
+   "s": 4942,
+   "h": "d89bd9972fdf265f4c6073d895e370afdf876fdb48edda1836434e2d476e907a"
+  },
+  {
+   "p": "taschi/assets/portraits/kaktoron.webp",
+   "s": 4878,
+   "h": "bdcfb2d19d4271d65b6d352f691a58041da904bacb8ac4ba0444751743984854"
+  },
+  {
+   "p": "taschi/assets/portraits/kieselchen.webp",
+   "s": 6666,
+   "h": "b139fa712e0fa783d6bb69c44da88d1a62906eacdb2deb48ead5e3f0df0734e5"
+  },
+  {
+   "p": "taschi/assets/portraits/knister.webp",
+   "s": 4572,
+   "h": "2dd121325efabc80e3ab51994a21ea3b8f4e63ea06446405fb463c39ca1ec699"
+  },
+  {
+   "p": "taschi/assets/portraits/knistrion.webp",
+   "s": 5948,
+   "h": "1446afab5e200ff28c113b1fb89fe0fba2eb5cda2807f1aa9fdbb69a518560d5"
+  },
+  {
+   "p": "taschi/assets/portraits/kosmolino.webp",
+   "s": 3994,
+   "h": "3b9453aecce5eee3c6e3561a448709f93e141663539020a012f074eea471ff10"
+  },
+  {
+   "p": "taschi/assets/portraits/laternchen.webp",
+   "s": 6072,
+   "h": "5b2ea4e9c4bf468287ed541c459d6159b11a90150fd98eed4266b45e6d23e3cd"
+  },
+  {
+   "p": "taschi/assets/portraits/lavabrocken.webp",
+   "s": 7678,
+   "h": "3f8ddbd20fe31e0e74608299f7c7a1c8979ebca169a1187671973c676b216f36"
+  },
+  {
+   "p": "taschi/assets/portraits/magmadrach.webp",
+   "s": 6562,
+   "h": "37cf763168d673caee1e358fbe77754a67a9b69dd1a32afda9a224fdb995e5e0"
+  },
+  {
+   "p": "taschi/assets/portraits/maskerado.webp",
+   "s": 5554,
+   "h": "c407d3bba971de1709ca0a90c5700c16ead989c7c6b544459f593e17b20277ff"
+  },
+  {
+   "p": "taschi/assets/portraits/maskerl.webp",
+   "s": 6218,
+   "h": "7e24c5020ce66752b0bd6c56314a17771b01a07f654095e6859471680374638b"
+  },
+  {
+   "p": "taschi/assets/portraits/miezo.webp",
+   "s": 5098,
+   "h": "7ed1d9e9c36f931918a6abc1d3a36e27290188ca314753a683d856e4f30626e6"
+  },
+  {
+   "p": "taschi/assets/portraits/mieztiger.webp",
+   "s": 5388,
+   "h": "c8008c1b3e40e37e96e14ea32254480b2765e38e8f6e12d4728861850a6e4fb9"
+  },
+  {
+   "p": "taschi/assets/portraits/mondhueter.webp",
+   "s": 4378,
+   "h": "33c8841edcbc3c865d4936d823950a2982584029ff45719e169ec7e83aeb242a"
+  },
+  {
+   "p": "taschi/assets/portraits/mungolo.webp",
+   "s": 5258,
+   "h": "bd346c19c92c01cbea55b4b4a271bd80572123a564b0597fa79d43e3cc94c9b4"
+  },
+  {
+   "p": "taschi/assets/portraits/mungoroo.webp",
+   "s": 5500,
+   "h": "243498daefec475f499dd2f86106348464dc4617cad9f290d160118f6b09a926"
+  },
+  {
+   "p": "taschi/assets/portraits/ninjo.webp",
+   "s": 3548,
+   "h": "9bbc4c65fbd948565572ccfbed0ee56eff34171efe7d3377ba1d0c5e448a0ee3"
+  },
+  {
+   "p": "taschi/assets/portraits/ozeanwal.webp",
+   "s": 4434,
+   "h": "dd6efc8c35603bf6e1f2b1907a69e160ed7d068900115534fae5bce1647e16a8"
+  },
+  {
+   "p": "taschi/assets/portraits/panzerkaefer.webp",
+   "s": 4466,
+   "h": "32a8c5a324dd96058c9d9544b6d54ef11c6b8693fe469238f7cd5e9dbe8c79e4"
+  },
+  {
+   "p": "taschi/assets/portraits/panzerlon.webp",
+   "s": 4366,
+   "h": "b40b1a0adc190d311db0a94a0981378861661f0eaad5f23c9f644c99d75ff259"
+  },
+  {
+   "p": "taschi/assets/portraits/phantomfuerst.webp",
+   "s": 6542,
+   "h": "b5a2d53e4c23b3aa5352ea78ebde51bba42bef44d8c0a891b7b085f6c17cf6c2"
+  },
+  {
+   "p": "taschi/assets/portraits/piepgurr.webp",
+   "s": 5932,
+   "h": "8ed505629cb1292c24766268fa5b023ff6f8e4a2a25c3cb74f04e4e1717dc383"
+  },
+  {
+   "p": "taschi/assets/portraits/pilzkoenig.webp",
+   "s": 3990,
+   "h": "bf50497e4bf4bb4338f0861cd8b334e18061f946fae462d59fde5b3ee5885fbe"
+  },
+  {
+   "p": "taschi/assets/portraits/pilzling.webp",
+   "s": 3898,
+   "h": "7ce9e091c7f02c1df318d8a6166e86b891ccc68da3c975d3dba75270f3f3886c"
+  },
+  {
+   "p": "taschi/assets/portraits/plaetscher.webp",
+   "s": 4540,
+   "h": "4b704a2198be4ddcee84927c68daf712c32b5fd17cffc9c920e230470fdb5038"
+  },
+  {
+   "p": "taschi/assets/portraits/quakkoenig.webp",
+   "s": 5348,
+   "h": "ee23839fbe99b5290e16a262ef77f092a60b87a7dbc87bc633aba84a9ecccdea"
+  },
+  {
+   "p": "taschi/assets/portraits/quakon.webp",
+   "s": 5488,
+   "h": "f5336675f0bfbe9c4724d451dcb641be30b615ea3ce0d33a219f8d93e575f462"
+  },
+  {
+   "p": "taschi/assets/portraits/quappi.webp",
+   "s": 5288,
+   "h": "f9eaae06a2006b6060f569a4e12ec09d53ab3609e51f4622c874ea231838dac5"
+  },
+  {
+   "p": "taschi/assets/portraits/quappor.webp",
+   "s": 5338,
+   "h": "6d667b8507b51eeb4d96be0dd958e9f350e4f046f5044d5d42b4aa22a6e6f0e3"
+  },
+  {
+   "p": "taschi/assets/portraits/rexi.webp",
+   "s": 5918,
+   "h": "e4ac718436349498679c82df390beb4167dcbaaf4b9f7d64610507ec9f80a7c3"
+  },
+  {
+   "p": "taschi/assets/portraits/rexodon.webp",
+   "s": 5052,
+   "h": "9a87d955e2780a615805e2a121c84cafbbb6dfb9ab099e67d6f393c842bcb342"
+  },
+  {
+   "p": "taschi/assets/portraits/samenling.webp",
+   "s": 4608,
+   "h": "527b782ed7c6d7a700fddc02b8b7d616d777f86fafc74edf20a7ef44442f62a2"
+  },
+  {
+   "p": "taschi/assets/portraits/schaedelspuk.webp",
+   "s": 5518,
+   "h": "cf17f6ddc9e5a23dc83183350865e1633f537321a79cffc835328bbe5587e8f0"
+  },
+  {
+   "p": "taschi/assets/portraits/schattenninjo.webp",
+   "s": 4026,
+   "h": "3dd60c224dc42d01a050c6a899d775aa2446085805a0af1fad5c7a43599ad3f3"
+  },
+  {
+   "p": "taschi/assets/portraits/schleimi.webp",
+   "s": 7502,
+   "h": "c16998f21ed541684cf6e4d5503b937ffd3cbfd05cea9383b8df3d7da98676d0"
+  },
+  {
+   "p": "taschi/assets/portraits/schlummi.webp",
+   "s": 5634,
+   "h": "3a6b38ea978fbcde01023a8f2e44e8ecb96135c8ef26dd6185af3cebae913505"
+  },
+  {
+   "p": "taschi/assets/portraits/schlummkoloss.webp",
+   "s": 5006,
+   "h": "928711f657fe4c35d1e68cbb25c53568b5ac4ecac609ab35d1ab4ccdd90cbaa2"
+  },
+  {
+   "p": "taschi/assets/portraits/schnurrik.webp",
+   "s": 3710,
+   "h": "93e2ad13b26f303dc8d68da3896a7f5d235416b09dcddd9e03eeeca23eb955d7"
+  },
+  {
+   "p": "taschi/assets/portraits/segelfalk.webp",
+   "s": 6096,
+   "h": "ad80610acb5b49233fdeb6da02fa3da01868027ba8aea27865f89e437926245c"
+  },
+  {
+   "p": "taschi/assets/portraits/sporenfuerst.webp",
+   "s": 3760,
+   "h": "3fd8b3644540b2a2ac154953c5547958fc63a17d2255dfa3b7a3d703d13978b6"
+  },
+  {
+   "p": "taschi/assets/portraits/stachelschleim.webp",
+   "s": 10480,
+   "h": "aa859bf0f6d96b21b15a260418ccbf56caf61d38547ad338b21f5d9fc0ad1184"
+  },
+  {
+   "p": "taschi/assets/portraits/sternlaterne.webp",
+   "s": 6652,
+   "h": "4b011912e436ac4c96acf98fcbeaeaec12f210c8721435c77acaf8457819d5ed"
+  },
+  {
+   "p": "taschi/assets/portraits/sternling.webp",
+   "s": 4298,
+   "h": "601235530e22d685a9d32e50de8b6da48f121d089f42c621f8d7924320eec59d"
+  },
+  {
+   "p": "taschi/assets/portraits/strudelquapp.webp",
+   "s": 5924,
+   "h": "c57b376fde7434977f00acbe5813ea0616b6b4d9ac0a960afe47655a518a6eda"
+  },
+  {
+   "p": "taschi/assets/portraits/sturmfalk.webp",
+   "s": 6020,
+   "h": "7f2db3e026ae13420dda1a1447d1f23cd59b8adee7046176108a87b1bf7aaba7"
+  },
+  {
+   "p": "taschi/assets/portraits/sturmkron.webp",
+   "s": 7372,
+   "h": "ff78f72c591a24d2705442a526ab451e0ec3b778d15d4673f0568f694124e77a"
+  },
+  {
+   "p": "taschi/assets/portraits/sturmwirbel.webp",
+   "s": 6680,
+   "h": "92ecbc96d2748dd30816ea2f898e3a3c72cd505d0355e2849a8c34fbdd6a68c2"
+  },
+  {
+   "p": "taschi/assets/portraits/summsel.webp",
+   "s": 4706,
+   "h": "b5ad924fc48c7ce364b2a6c4f404f8c02954320926d07bc1f92fc47367dfd3e6"
+  },
+  {
+   "p": "taschi/assets/portraits/tiefenlied.webp",
+   "s": 7180,
+   "h": "18ad480f6716f1c966dc3a37605d60aa91f1179aa6ca5b476ac06c48080c7089"
+  },
+  {
+   "p": "taschi/assets/portraits/tintel.webp",
+   "s": 5986,
+   "h": "fc2b09d0b739129d9645111b8a14183d9727e6384d972572d7058d2663cde6d1"
+  },
+  {
+   "p": "taschi/assets/portraits/tintoktopus.webp",
+   "s": 5626,
+   "h": "0f822d5c7f67c21aa98cac8528c31d414c8ce270e21368d98838adc833c52003"
+  },
+  {
+   "p": "taschi/assets/portraits/troepfli.webp",
+   "s": 4620,
+   "h": "7431393b37af68e45d70e68ba9d65cb495dd76f9ea0064d1cc0b4e23d5876099"
+  },
+  {
+   "p": "taschi/assets/portraits/voltrion.webp",
+   "s": 5484,
+   "h": "6d1c658787b998568c8acf320cbb54791b851756cc2639e3365edf56569632fb"
+  },
+  {
+   "p": "taschi/assets/portraits/vulkanit.webp",
+   "s": 8448,
+   "h": "ff4641041d21d6721a6babed2ec08e276418780269cb6752e4dd833df51d9181"
+  },
+  {
+   "p": "taschi/assets/portraits/wellenspringer.webp",
+   "s": 6676,
+   "h": "bc0ed9b52ce99168b0205aef25fa181e35c7152d3533a2e2b185ee789594499b"
+  },
+  {
+   "p": "taschi/assets/portraits/wirbelchen.webp",
+   "s": 6874,
+   "h": "e7b36eca3f97d11352e6ee4b79a37174a92f8de789d99537ff410ac74a51a648"
+  },
+  {
+   "p": "taschi/assets/portraits/wolkenwidder.webp",
+   "s": 5764,
+   "h": "d092b5aa2bc1b05c17fbaf37c9c7daa92d0e6653a33dc83e376379448c4bc7d0"
+  },
+  {
+   "p": "taschi/assets/portraits/wollini.webp",
+   "s": 5940,
+   "h": "7cadcb38a12cba6a9d65f44bac2824fa598d14cf6f4bdc9f9bedef6d834e8808"
+  },
+  {
+   "p": "taschi/assets/portraits/wollmond.webp",
+   "s": 5918,
+   "h": "fbd969a2adbb3b1ff89e867bcc865454d6bc72f971f13764f785bb84c5c2fc83"
+  },
+  {
+   "p": "taschi/assets/portraits/zauberwicht.webp",
+   "s": 6628,
+   "h": "55baf6744b2141b9e59484fd3e5481081f4127ebb01f3cd7ac77c5bebde72d49"
+  },
+  {
+   "p": "taschi/assets/portraits/zotik.webp",
+   "s": 6520,
+   "h": "6081cbf43a91f1aefed68f0ddb4f7ca7e8471a4430a6e8ea2efcce3b2aa4ef2e"
+  },
+  {
+   "p": "taschi/assets/portraits/zottelchen.webp",
+   "s": 5454,
+   "h": "b601fad3731211695fd874235747a87e1f90c74b83abe9160cd99b8277605bbe"
   },
   {
    "p": "taschi/assets/textures/bark.jpg",
@@ -27028,8 +28523,8 @@
   },
   {
    "p": "taschi/card.svg",
-   "s": 183997,
-   "h": "2ae97784fc0c39c6dbd5b7a9f5fe4804a5ac1cfe9504683ad2f392c6593014fc"
+   "s": 211865,
+   "h": "db607bb6d06829da6361f83c4d68c5d52866d928b56e52aa41b41475b9129c13"
   },
   {
    "p": "taschi/classic.html",
@@ -27128,8 +28623,8 @@
   },
   {
    "p": "taschi/src/data/species.js",
-   "s": 55292,
-   "h": "b2af84fe4973f3505cd50d4df87516c4b12a4dcd8d9225cdd2919707f754997b"
+   "s": 55261,
+   "h": "7d5b13732a311e68e6442a827f42f636359ab0f69d35245e84b27f6436bec53d"
   },
   {
    "p": "taschi/src/data/story.js",
@@ -27138,8 +28633,8 @@
   },
   {
    "p": "taschi/src/data/towns.js",
-   "s": 8753,
-   "h": "429a625cd4be812f5150a49310eb76029ee5af45e394e9e2408b4638c740a98c"
+   "s": 9265,
+   "h": "0e6f0f5ed9733be8f754b5bdcb282c2fa6fa3bcae30d59bf135714c2dc55ae63"
   },
   {
    "p": "taschi/src/data/trainers.js",
@@ -27158,18 +28653,23 @@
   },
   {
    "p": "taschi/src/engine/buildings.js",
-   "s": 42252,
-   "h": "0d9f659e5a741807aaf5982c0cb8684d0b7b8e62685ea097d96745b188d6c788"
+   "s": 44018,
+   "h": "5493d8d710beee1768436c86c167df6e4a82febd3e85e8bb9c4cd5c7b588bdd8"
+  },
+  {
+   "p": "taschi/src/engine/cam.js",
+   "s": 134,
+   "h": "261ad7d70c9512dfaaf8b2ded5d2ebe5df766f6fa20bc9f4e62cc77968288069"
   },
   {
    "p": "taschi/src/engine/characters.js",
-   "s": 44210,
-   "h": "e4b6e90b6bb9bf28f23e881266d63ae74f7d70a782a351495ce3b0c6fc4b3b6e"
+   "s": 44863,
+   "h": "f5f87da419a90fc7cf816c23d325d416a089801f48717a31e3a417ea9fd4ff09"
   },
   {
    "p": "taschi/src/engine/creatures.js",
-   "s": 40287,
-   "h": "c1e62bc99f5d01c6cb90b6b957b1f0a8ecbf2f34e6dfebaf1275e85684433e80"
+   "s": 17110,
+   "h": "4b96ab78968967c8758c05f18f5eded4c564cb5d0f7426df89de99381d9ac376"
   },
   {
    "p": "taschi/src/engine/flora.js",
@@ -27182,24 +28682,19 @@
    "h": "79b1d2660501c11ec43f39ff3b135bd4271c90dfbebe0b58381b5e0e7864958c"
   },
   {
-   "p": "taschi/src/engine/kaykit.js",
-   "s": 16173,
-   "h": "7e910880dff97f4deacd6fb1ca541c9483dba4bea080ea00d70a95fb1eddfd0d"
+   "p": "taschi/src/engine/lod.js",
+   "s": 1060,
+   "h": "3935fbc40a2770b1ea05290ff7e946d06cc6cc7d7b4230c53c81c243e95fbe30"
   },
   {
    "p": "taschi/src/engine/look.js",
-   "s": 7940,
-   "h": "9dd692132d9842ccb1b177d79da016726dbc2ed93cce126f7f17ad51ec32b472"
+   "s": 9249,
+   "h": "2a24ad5d75a23ed62ef4f021897f2f1d0a1305a21c9d220bedfbec9a71a9932a"
   },
   {
    "p": "taschi/src/engine/materials.js",
-   "s": 28947,
-   "h": "4332c56edd8302313d0bdefd85062f40747745b73d0e555d9a16c0e480f76b8b"
-  },
-  {
-   "p": "taschi/src/engine/models.js",
-   "s": 8612,
-   "h": "3e5196c10c57eb9c6758c2ac4f1d2be041c13329a044d5dee0ecf492e728254d"
+   "s": 30527,
+   "h": "b15dd3f7bfd667e191fd0d73c0439cf7136b0817659cf04d40eeae8c6ca62bed"
   },
   {
    "p": "taschi/src/engine/motes.js",
@@ -27207,19 +28702,34 @@
    "h": "d2ed41f8902c3b20d1114039b243de54fc90f389ac2219102954deb8b7caf3f6"
   },
   {
+   "p": "taschi/src/engine/organic.js",
+   "s": 100482,
+   "h": "7cc4676c7626a5380c56d0676d22a520291120e9fb53fb1cdaa5f13853c5a93c"
+  },
+  {
+   "p": "taschi/src/engine/people.js",
+   "s": 30259,
+   "h": "58ae54201ed614745318c5bb22a9f78899bba078dc0169e0a69cab7f4a84a905"
+  },
+  {
    "p": "taschi/src/engine/post.js",
-   "s": 8955,
-   "h": "d69cfd602477af7405f8cb3ab2401718bf33cb50eebe8ad6921cfd05a05f385f"
+   "s": 9205,
+   "h": "8bf663971859a6474446c1401d61e243ab1b8d8077c707b0bb6c080dd72401d9"
   },
   {
    "p": "taschi/src/engine/preview.js",
-   "s": 4379,
-   "h": "5c205de21748d212a402dc281031faac36d380a328d72ce4612b305ab7574074"
+   "s": 4297,
+   "h": "19be26d8271cfc20ad1bdfe43721cd3dacc9180219ebea6cb1384308ddf5dde9"
   },
   {
    "p": "taschi/src/engine/renderer.js",
-   "s": 9111,
-   "h": "e356d268f5a9b3a4d738784ade3b0f3622d789179e561c5202e55e775f979375"
+   "s": 9405,
+   "h": "9db2defa5a4d00dc0d8dbe5ab3a94144d0b693e1c2743ac756d5dcba177ce31d"
+  },
+  {
+   "p": "taschi/src/engine/sdf.js",
+   "s": 8202,
+   "h": "0de3c5320446064839f8856a0bc999fea868be813bf34a5cb48f3e1d2c742a12"
   },
   {
    "p": "taschi/src/engine/sky.js",
@@ -27243,8 +28753,8 @@
   },
   {
    "p": "taschi/src/engine/townstyle.js",
-   "s": 49853,
-   "h": "48156f5f1da2558687464baaca3a453c855061c8486b416097e894c84b1bf48d"
+   "s": 50160,
+   "h": "332c458018012df8f7ef820371d893811f0efc1ba23552b0b4f2c4d7ddb32c0d"
   },
   {
    "p": "taschi/src/engine/vegetation.js",
@@ -27263,8 +28773,8 @@
   },
   {
    "p": "taschi/src/game/battle-scene.js",
-   "s": 57783,
-   "h": "0a7ef74d9df53c086ae4e6923e404f9cddfaf97ed2f507bcfb23aec92809c377"
+   "s": 57561,
+   "h": "849f1854b23ac4c13f06232a7ec4246f42e19ab5f17bda8cf865b015b1328120"
   },
   {
    "p": "taschi/src/game/coop.js",
@@ -27273,13 +28783,13 @@
   },
   {
    "p": "taschi/src/game/game.js",
-   "s": 99824,
-   "h": "a75c3b2943297bac1dc62868a79bfbb54e0535417f48a39202d27c56332ce1ff"
+   "s": 99682,
+   "h": "5bc86b70c31a3a196072043f6a06b6e270f69df00a3b13f47165cc0790be3a18"
   },
   {
    "p": "taschi/src/game/world.js",
-   "s": 46997,
-   "h": "6592745f84a60b00c45a71bdb3a14a6edb94a78505dfa4ff28e17b848c21acda"
+   "s": 46867,
+   "h": "f7305a4eb2064634d98c22ee0c8a792e3b6d8b64c8f61689d40e4ebed374d4e0"
   },
   {
    "p": "taschi/src/logic/ai.js",
@@ -27323,8 +28833,8 @@
   },
   {
    "p": "taschi/src/logic/layout.js",
-   "s": 35548,
-   "h": "4dd36660fe0653c84af20d0eb1bb889e7aba0a15983edb417f3f9a017d9f8b64"
+   "s": 35526,
+   "h": "761ce937d154f372c39281a89a4f5ddb7497296a0b7e8a99b076260428ed210b"
   },
   {
    "p": "taschi/src/logic/link.js",
@@ -27388,8 +28898,8 @@
   },
   {
    "p": "taschi/src/main.js",
-   "s": 1185,
-   "h": "5669f5d7d51f343fd348233210fea10424ba3d55f3ebdab0101b68725c744608"
+   "s": 1118,
+   "h": "80e9b59865c4e731ea618b2678bfedc2876528f8c207b44fba87f4263de2d313"
   },
   {
    "p": "taschi/src/ui/brand.js",
@@ -27428,8 +28938,8 @@
   },
   {
    "p": "taschi/src/ui/radio.js",
-   "s": 4494,
-   "h": "f735ba2de22a44212a0e49fea9bf84308b7e4d8e481d331adf013138f9dbc595"
+   "s": 4829,
+   "h": "8964bca69c446654e599d456de9318ea403af51579b1e82379e96e7e7c5c03b9"
   },
   {
    "p": "taschi/src/ui/regionmap.js",
@@ -27438,8 +28948,8 @@
   },
   {
    "p": "taschi/src/ui/screens.js",
-   "s": 17740,
-   "h": "1be6b521a91aee9f6eeba84e7ee8465e4ae155d6f65cf571458ff48149a5b7b6"
+   "s": 15237,
+   "h": "363ad05561b56d187e05bebc7a3a322322c520ecebec0e7d0eabee9cd5baf6b3"
   },
   {
    "p": "taschi/src/ui/style.css",
@@ -27468,8 +28978,8 @@
   },
   {
    "p": "taschi/src/world/region-map.js",
-   "s": 33180,
-   "h": "f4b1f7c40ba53c9c755b2e43dc8bb8e65ef3fdfae5a1242e63d07d70179ab766"
+   "s": 33413,
+   "h": "c03620d1ce81396ab89080218716e3ef0495a640c8a678b520e8fa0b0880178d"
   },
   {
    "p": "taschi/vite.config.mjs",
@@ -28377,6 +29887,11 @@
    "h": "f0a623c25f451d87ddc3542bf18f6266edeceed9c9a124b5385af3eedea9aa9d"
   },
   {
+   "p": "thumbs/retro-suite.webp",
+   "s": 35216,
+   "h": "9ffb7edfedd10f7100d966e6fd30b48e293612fb2898beea9fa2214723bc7cb6"
+  },
+  {
    "p": "thumbs/ricopoly.webp",
    "s": 60732,
    "h": "4e86b86e9a756bd391e9c7cbf8f556741bb1901f920025bc5b2a9235e4e4e4be"
@@ -28428,8 +29943,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 1995,
-   "h": "c0482acc5413ba473eafe5aff3704a94bb52b94d8195db6fc3bb37e54e7066a9"
+   "s": 2022,
+   "h": "0e5cd004ea3d20b5500f457fd6f747ebf69337e4b529a5f914aa1c0ed6c2a4bb"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -28468,8 +29983,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 17470,
-   "h": "1db9324676022816ab929f14e3fb51837d3bf74d4383c60b5a7f9bfd0f4cb6f7"
+   "s": 18206,
+   "h": "51c7b4db176be777da1c9c186c7ccd59138996d0e06f521c673582a1cdf47f2c"
   },
   {
    "p": "tortenschlacht/card.jpg",

@@ -1,4 +1,4 @@
-// TASCHI species catalogue – 260 species plus 57 model species (Quaternius).
+// TASCHI species catalogue – 260 species plus 57 further species.
 // IDs and names are identical to version 1 so existing saves remain valid.
 // Visual "look" descriptions drive the procedural creature builder; every
 // family shares a design language and gains features with each stage.
@@ -377,8 +377,7 @@ const EXTENDED = {
 };
 
 // ---------------------------------------------------------------------------
-// Neue Arten mit 3D-Modellen (Ultimate Monsters Bundle von Quaternius, CC0,
-// assets/models). look.model = Dateiname; look.tint = Farbton (Grad) und
+// Weitere Arten; Bauplan je Art in engine/organic.js (MODEL). look.model = frühere Modellkennung; look.tint = Farbton (Grad) und
 // Glanz für Entwicklungen, die dasselbe Modell größer und umgefärbt nutzen.
 // Angehängt: Dex-Nummern der bisherigen Arten bleiben gleich.
 // ---------------------------------------------------------------------------

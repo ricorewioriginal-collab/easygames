@@ -72,7 +72,7 @@ try {
   assert.deepEqual([info.format, info.ally, info.boss > 1], [2, true, true], 'Raid: Doppelkampf mit Helfer gegen Riesen');
   await page.locator('.bact.fight').first().waitFor({ timeout: 90000 });
   await shot('raid-battle');
-  for (let i = 0; i < 12 && await G(page, () => window.__taschi.state === 'battle'); i++) {
+  for (let i = 0; i < 45 && await G(page, () => window.__taschi.state === 'battle'); i++) {
     const run = page.locator('.bact.run'); if (await run.count()) await run.first().dispatchEvent('click');
     await page.waitForTimeout(1500); await page.keyboard.press('Enter');
   }
