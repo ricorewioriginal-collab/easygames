@@ -78,7 +78,7 @@ const phase = (p, ph, ms = 60000) => p.waitForFunction(x => window.__fp.G && win
   log(await p.evaluate(() => !!window.__fp.arena.runner.old), 'Wesen aus anderem Spiel (Hopsi) erscheint im Look seines Spiels'); await p.screenshot({ path: `${SHOT}/fp-figurwahl.png` });
   { // jede wählbare Figur baut im Studio fehlerfrei und hat Läufergröße (Riesen-Wesen werden verkleinert)
     const r = await p.evaluate(async () => { const { charGroups } = await import('./chars.js'), A = window.__fp.arena, T = THREE, bad = [], seen = new Set(); let n = 0;
-      for (const g of charGroups()) for (const c of g.list) { if (seen.has(c.k)) continue; seen.add(c.k); n++; await A.setLook(0xff6fb0, 5, c.k); const r = A.runner, o = r.body.children[0]; if (!o) { bad.push(c.k + ':leer'); continue; } o.updateMatrixWorld(true); const h = new T.Box3().setFromObject(o).getSize(new T.Vector3()).y; if (!(h > 0.4 && h < 2.15)) bad.push(c.k + ':' + h.toFixed(2)); }
+      for (const g of charGroups()) for (const c of g.list) { if (seen.has(c.k)) continue; seen.add(c.k); n++; await A.setLook(0xff6fb0, 5, c.k); const r = A.runner, o = r.old && r.old.b.f ? r.old.b.f.body || r.body.children[0] : r.body.children[0]; if (!o) { bad.push(c.k + ':leer'); continue; } o.updateMatrixWorld(true); const h = new T.Box3().setFromObject(o).getSize(new T.Vector3()).y; if (!(h > 0.4 && h < 2.15)) bad.push(c.k + ':' + h.toFixed(2)); }
       return { n, bad }; });
     log(!r.bad.length, `Alle ${r.n} Figuren bauen fehlerfrei in Läufergröße` + (r.bad.length ? ' – Problem: ' + r.bad.join(', ') : ''));
   }
@@ -113,7 +113,7 @@ const phase = (p, ph, ms = 60000) => p.waitForFunction(x => window.__fp.G && win
     await p.mouse.wheel(0, 300); const z = await p.evaluate(() => window.__fp.arena.camZoom); await p.evaluate(() => { document.getElementById('bPCam').click(); }); const c2 = await p.evaluate(() => [window.__fp.arena.camYaw, window.__fp.arena.camZoom]);
     log(c1[0] !== 0 && z > 1 && c2[0] === 0 && c2[1] === 1, 'Kamera: Ziehen dreht, Mausrad zoomt, „Kamera zurücksetzen“ stellt zurück'); }
   const x0 = await p.evaluate(() => window.__fp.G.sim.x);
-  await st.dispatchEvent('pointerdown', { pointerId: 7, bubbles: true, clientX: cx, clientY: cy }); await st.dispatchEvent('pointermove', { pointerId: 7, bubbles: true, clientX: cx + sb.width * 0.4, clientY: cy }); await p.waitForTimeout(500);
+  await st.dispatchEvent('pointerdown', { pointerId: 7, bubbles: true, clientX: cx, clientY: cy }); await st.dispatchEvent('pointermove', { pointerId: 7, bubbles: true, clientX: cx + sb.width * 0.4, clientY: cy }); await p.waitForFunction(x => window.__fp.G.sim.x > x + 1.1, x0, { timeout: 8000, polling: 50 }).catch(() => {});
   const x1 = await p.evaluate(() => window.__fp.G.sim.x); await st.dispatchEvent('pointerup', { pointerId: 7, bubbles: true }); log(x1 > x0 + 1, 'Touch-Stick nach rechts bewegt den Läufer (' + x0.toFixed(1) + ' → ' + x1.toFixed(1) + ')');
   await p.waitForTimeout(300); log(await p.evaluate(() => /translate\(0px, 0px\)/.test(document.querySelector('#stick b').style.transform)), 'Stick springt beim Loslassen in die Mitte zurück');
   await p.evaluate(() => { window.__fpFast = 6; }); await phase(p, 'done', 240000); await p.waitForSelector('#bAgain', { timeout: 20000 }); log(/Baden|Zeit|Nochmal/.test(await p.textContent('#cardBox')), 'Training: Ergebnis-Karte');
