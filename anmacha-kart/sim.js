@@ -166,14 +166,14 @@ const Sim = (() => {
   function stepKart(S, k, inp, dt) {
     const tr = S.tr, N = tr.N; if (k.out) return; k.capCd = Math.max(0, k.capCd - dt);
     k.pulse = Math.max(0, k.pulse - dt); k.hitT = Math.max(0, k.hitT - dt); k.blindT = Math.max(0, k.blindT - dt); k.slowT = Math.max(0, k.slowT - dt);
-    if (k.itemT > 0) k.itemT -= dt;
+    if (k.itemT > 0) k.itemT -= dt; if (k.gross > 0) k.gross -= dt; if (k.klein > 0) k.klein -= dt;
     // Tandem: Fahrer und Beifahrer tauschen – das Item des Beifahrers kommt nach vorn
     k.swT = Math.max(0, k.swT - dt); if (k.co != null && inp.sw && !k.swPrev && k.swT <= 0 && k.spinT <= 0 && !k.finished) { const a = k.item, an = k.itemN; k.item = k.item2; k.itemN = k.item2N; k.item2 = a; k.item2N = an; k.sw = !k.sw; k.swT = 0.5; emit(S, { t: 'swap', k: k.k }); } k.swPrev = !!inp.sw;
     if (k.fireT > 0) { k.fireT -= dt; k.fireAt -= dt; if (k.fireAt <= 0) { k.fireAt = 0.22; S.hazards.push({ kind: 'fire', x: k.x - Math.sin(k.th) * 3, z: k.z - Math.cos(k.th) * 3, t: 4, owner: k.k, _si: k.i, arm: 0.6 }); } }
     k.inv = Math.max(0, k.inv - dt); k.shieldT = Math.max(0, k.shieldT - dt); k.boostT = Math.max(0, k.boostT - dt);
     if (S.state === 'grid') { if (k.human) { if (inp.g && k.gs == null) k.gs = S.count; else if (!inp.g) k.gs = null; k.gd = !!inp.d; } inp = { s: 0, b: 0, d: false, i: false, gas: 0, g: 0 }; }
     if (k.spinT > 0) { k.spinT -= dt; inp = { s: 0, b: 0, d: false, i: false, gas: 0 }; k.th += dt * 11; }
-    const boost = k.boostT > 0, capBase = (k.human || k.finished ? VMAX * k.mv : VMAX * k.mv * (inp.cap || 1)), cap = capBase * (1 + 0.005 * (k.coins || 0)) * (boost ? 1.42 : 1) * (k.onCut && !boost ? 0.84 : 1) * (k.rough ? k.mr : 1);
+    const boost = k.boostT > 0, capBase = (k.human || k.finished ? VMAX * k.mv : VMAX * k.mv * (inp.cap || 1)), cap = capBase * (1 + 0.005 * (k.coins || 0)) * (boost ? 1.42 : 1) * (k.onCut && !boost ? 0.84 : 1) * (k.rough ? k.mr : 1) * (k.klein > 0 ? 0.86 : k.gross > 0 ? 1.06 : 1);
     // Windschatten: dicht hinter einem schnell fahrenden Rivalen liegt eine echte Überholchance.
     let drafting = false;
     if (!k.finished && S.state === 'race' && !k.rough && k.spinT <= 0 && k.vf > VMAX * 0.38) {
@@ -190,11 +190,15 @@ const Sim = (() => {
     k.draftT = Math.max(0, k.draftT - dt);
     const fx = Math.sin(k.th), fz = Math.cos(k.th), rx = -Math.cos(k.th), rz = Math.sin(k.th);
     let vf = k.vx * fx + k.vz * fz, vl = k.vx * rx + k.vz * rz;
-    const gas = k.human ? (inp.g ? 1 : 0) : (inp.gas == null ? 1 : inp.gas);
+    const gas = k.human && !k.auto ? (inp.g ? 1 : 0) : (inp.gas == null ? 1 : inp.gas);
     if (inp.b > 0.1) vf -= (vf > 0 ? BRAKE : 14) * dt * inp.b; else if (gas > 0.05) { if (vf < cap) vf += ACC * k.ma * (boost ? 2.5 : k.draftT > 0 ? 1.65 : drafting ? 1.17 : 1) * gas * Math.max(0.22, 1 - Math.max(0, vf) / cap) * dt * (vf < 0 ? 3 : 1); } else vf = vf > 0 ? Math.max(0, vf - 6 * dt) : Math.min(0, vf + 6 * dt);
     if (vf > cap) vf -= (boost ? 18 : 28) * dt; vf = clamp(vf, -9, 62);
     if (k.draftT > 0 && !boost && vf > 0) vf = Math.min(cap * 1.14, vf + 7 * dt);
-    const steer = clamp(inp.s, -1, 1), sp = Math.abs(vf) / VMAX;
+    // Lenkung weich einblenden (Tasten springen sonst hart auf voll); Gegenlenken greift schneller
+    const roh = clamp(inp.s, -1, 1); if (k.human && !k.auto) { const u = k.lenk || 0; k.lenk = u + (roh - u) * Math.min(1, dt * (roh * u < 0 ? 22 : Math.abs(roh) < Math.abs(u) ? 17 : 12)); } else k.lenk = roh;
+    // Kleiner Hüpfer beim Drücken der Drift-Taste; in der Luft gedrückt gibt es den großen Trick
+    if (inp.d && !k.dPrev && k.spinT <= 0) { if (k.airT > 0) { if (!k.trick) { k.trick = true; } } else if (vf > 8) k.hopT = 0.24; } k.dPrev = !!inp.d; if (k.hopT > 0) k.hopT -= dt;
+    const steer = k.lenk, sp = Math.abs(vf) / VMAX;
     if (inp.d && !k.drift && Math.abs(steer) > 0.3 && vf > VMAX * 0.5 && !k.rough) { k.drift = steer > 0 ? -1 : 1; k.driftT = 0; }
     if (k.drift) {
       k.driftT += dt * (0.75 + 0.35 * Math.abs(steer)) * k.md; k.dTier = k.driftT > 3.2 ? 3 : k.driftT > 1.9 ? 2 : k.driftT > 0.9 ? 1 : 0;
@@ -217,8 +221,8 @@ const Sim = (() => {
     k.i = tmp.i; k.f = tmp.f; k.d = tmp.d; k.onCut = onC;
     const ad = onC ? 0 : Math.abs(tmp.d); k.rough = ad > tr.roughD; k.wall = false;
     // Rampen: Sprung mit Trick-Turbo bei der Landung
-    if (k.airT > 0) { k.airT -= dt; if (k.airT <= 0) { k.airT = 0; k.boostT = Math.max(k.boostT, 0.75); emit(S, { t: 'trick', k: k.k }); } }
-    else if (!onC && k.vf > 12 && Math.abs(k.d) < tr.half && tr.ramps.some(r => { let a = k.prevF - r, b = k.f - r; if (a > N / 2) a -= N; else if (a < -N / 2) a += N; if (b > N / 2) b -= N; else if (b < -N / 2) b += N; return a < 0 && b >= 0; })) { k.airT = k.airMax = clamp(0.5 + k.vf / 60, 0.6, 1.1); emit(S, { t: 'jump', k: k.k }); }
+    if (k.airT > 0) { k.airT -= dt; if (k.airT <= 0) { k.airT = 0; k.boostT = Math.max(k.boostT, k.trick ? 1.35 : 0.75); emit(S, { t: 'trick', k: k.k, gross: !!k.trick }); k.trick = false; } }
+    else if (!onC && k.vf > 12 && Math.abs(k.d) < tr.half && tr.ramps.some(r => { let a = k.prevF - r, b = k.f - r; if (a > N / 2) a -= N; else if (a < -N / 2) a += N; if (b > N / 2) b -= N; else if (b < -N / 2) b += N; return a < 0 && b >= 0; })) { k.trick = false; k.airT = k.airMax = clamp(0.5 + k.vf / 60, 0.6, 1.1); emit(S, { t: 'jump', k: k.k }); }
     if (ad > tr.wallD) {
       const sg = tmp.d > 0 ? 1 : -1, nx = tr.Nm[tmp.i * 2], nz = tr.Nm[tmp.i * 2 + 1], over = ad - tr.wallD; k.x -= nx * sg * over; k.z -= nz * sg * over;
       const vn = (k.vx * nx + k.vz * nz) * sg; if (vn > 0) { k.vx -= nx * sg * vn * 1.35; k.vz -= nz * sg * vn * 1.35; if (vn > 5 && k.hitT <= 0) { emit(S, { t: 'wall', k: k.k, v: vn }); k.hitT = 0.4; } k.vf *= 0.93; }
@@ -374,6 +378,6 @@ const Sim = (() => {
     if (S.battle) return S.karts.slice().sort(bCmp(S)).map((k, i) => ({ k, pos: i + 1, time: S.t, finished: !k.out, best: null, team: k.team, score: S.battle === 'ball' ? k.bal : S.battle === 'cap' ? k.hold : k.pts }));
     const N = S.tr.N; return S.karts.map(k => ({ k, t: k.finished ? k.finT : S.t + (S.laps * N - k.rp) / Math.max(8, Math.abs(k.vf)) + 5 })).sort((a, b) => a.t - b.t).map((r, i) => ({ k: r.k, pos: i + 1, time: r.t, finished: r.k.finished, best: r.k.lapTimes.length ? Math.min(...r.k.lapTimes) : null }));
   }
-  return { create, step, results, ITEMS, SPECIALS, VMAX, BATTLE };
+  return { create, step, results, treffer: hit, ereignis: emit, fahrhilfe: botInput, ITEMS, SPECIALS, VMAX, BATTLE };
 })();
 if (typeof module !== 'undefined') module.exports = Sim;

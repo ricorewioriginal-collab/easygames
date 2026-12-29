@@ -250,7 +250,9 @@ window.EASYGAMES_GUIDES = {
   ],
   "tipps": [
    "Mit der Lenkhilfe (Aus, Leicht, Stark) wird das Fahren am Handy einfacher.",
-   "Die Oma-Bande aus dem früheren Oma-Rennen fährt jetzt hier mit: sieben Omas und Opa Kalle, der Raketen-Rollator und sechs Stadt-Strecken im Kaffee-Cup, Kuchen-Cup und Großen Rentenpokal."
+   "Oma Erna und Opa Kalle aus dem früheren Oma-Rennen fahren hier mit, samt Raketen-Rollator und sechs Stadt-Strecken im Kaffee-Cup, Kuchen-Cup und Großen Rentenpokal.",
+   "Mehrere Controller: In der Startaufstellung drückt jeder an seinem Controller eine Taste und wählt Fahrer und Kart (bis zu 4 Spieler).",
+   "TikTok LIVE: Mit der Kachel „🎵 TikTok LIVE“ fährt dein Chat mit, lenkt dich oder wählt die Strecken."
   ]
  },
  "wobbel": {

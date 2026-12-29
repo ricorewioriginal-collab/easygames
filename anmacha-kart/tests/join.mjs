@@ -7,7 +7,7 @@ const ok = (c, m) => { console.log(c ? 'OK  ' : 'FAIL', m); if (!c) fails++; };
 if (process.env.THREE) await p.route('**/three.min.js', r => r.fulfill({ path: process.env.THREE, contentType: 'application/javascript' }));
 await p.route('**/peerjs.min.js', r => r.fulfill({ body: '', contentType: 'application/javascript' }));
 await p.goto(BASE + '/anmacha-kart/index.html'); await p.waitForSelector('#bJoin', { state: 'attached', timeout: 60000 }); await p.waitForFunction(() => !document.getElementById('menu').hidden, null, { timeout: 60000 });
-ok(await p.isVisible('#bJoin'), 'Menü zeigt „Code eingeben“');
+await p.evaluate(() => document.getElementById('bMulti').click()); ok(await p.isVisible('#bJoin'), 'Mehrspieler-Menü zeigt „Code eingeben“');
 await p.click('#bJoin'); ok(await p.isVisible('#joinIn'), 'Code-Feld erscheint');
 await p.fill('#joinIn', 'ab'); await p.click('#joinGo'); ok(/4 Zeichen/.test(await p.textContent('#joinMsg')), 'zu kurzer Code wird freundlich abgelehnt');
 await p.fill('#joinIn', 'hk-yq'); ok(await p.inputValue('#joinIn') === 'HKYQ', 'Eingabe wird groß geschrieben und gesäubert (HKYQ)');

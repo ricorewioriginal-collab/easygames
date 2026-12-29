@@ -13,7 +13,7 @@
       "p": [
         "Nach dem Ladebalken erscheint das Hauptmenü im Konsolen-Stil: unten eine Reihe großer Kacheln – 🏆 Grand Prix, 🏁 Einzelrennen, ⏱️ Zeitfahren, 🛞 Freies Fahren, 🌐 Online & Handys, 🧰 Garage, 📊 Bestzeiten und 📺 TV-Modus. Oben rechts stehen Uhr, Ton, ⚙️ Optionen und dein Profil (Fahrer und Kart).",
         "Eine Modus-Kachel führt direkt zur Streckenwahl. Die Einrichtung hat vier Seiten (Modus, Strecke, Fahrer, Kart); mit L/R am Controller oder Q/E an der Tastatur blätterst du, Start bzw. Leertaste geht weiter.",
-        "In ⚙️ Optionen stellst du Ton, Lenkhilfe, die Controller-Tasten (Automatisch, PlayStation, Nintendo, Xbox), Vibration und am Handy das Kippen zum Lenken ein."
+        "In ⚙️ Optionen stellst du Grafik (Auto, Niedrig, Mittel, Hoch, Ultra), Musik- und Effekt-Lautstärke, Lenkhilfe, die Controller-Tasten (Automatisch, PlayStation, Nintendo, Xbox), Vibration und am Handy das Kippen zum Lenken ein. „Auto“ passt die Grafik selbst an dein Gerät an."
       ]
     },
     {
@@ -27,16 +27,44 @@
       ]
     },
     {
+      "t": "Fahrer und Karts",
+      "list": [
+        "34 Fahrer: echte Leute wie RicoReWi, Marco, Andrew, Andy und Teresa, Bewohner aus RicoReWi World und Fantasiefiguren. Zotik fährt in zwei Fassungen mit: der neue Zotik in Rüstung und Zotik Classic mit grünem Schal.",
+        "Die Fahrer unterscheiden sich im Aussehen und im Spezialitem (Tandem), nicht im Tempo. Über „Echte Leute“ und „Fantasie“ filterst du die Auswahl.",
+        "11 Karts mit eigenen Werten: Rush GT (ausgewogen), Volt F1 (Tempo), Dünenfuchs (Gelände), Big Block (schwer), Nitro-Dragster (Beschleunigung), Nimbus (Drift), Monster-Truck, Roadster 58, Sternengleiter, Funk-Bus und Raketen-Rollator."
+      ]
+    },
+    {
+      "t": "Strecken und Cups",
+      "p": [
+        "36 Rennstrecken und 5 Arenen. Neu ist der 🌆 RicoReWi-World-Cup mit Sunset Drive, Regenbogenviertel und Future City. Jede Strecke hat eigene Kulissen, eigenes Licht und ein passendes Musikstück; in der letzten Runde wird die Musik schneller."
+      ]
+    },
+    {
+      "t": "TikTok-LIVE-Modus (Zusatzmodus)",
+      "p": [
+        "Die Kachel „🎵 TikTok LIVE“ macht dein Rennen zum Mitmach-Stream. Ohne TikTok ändert sich am Spiel nichts. Verbinden kannst du dich in der Windows-App oder im Stream-Overlay unter „🎁 TikTok LIVE“; mit „🧪 Mit Test-Zuschauern“ probierst du alles ohne LIVE aus."
+      ],
+      "list": [
+        "🏁 Du gegen deinen Chat: Zuschauer schreiben !rein oder den Namen einer Figur (zum Beispiel „Zotik“) und übernehmen ein Gegner-Kart mit Name und Profilbild.",
+        "🕹️ Der Chat lenkt dich: „links“ oder „rechts“ – die Mehrheit steuert dein Kart, eine Fahrhilfe hält dich auf der Straße.",
+        "📺 Dauer-Show: alles läuft allein weiter, der Chat fährt und wählt die Strecken.",
+        "Befehle fürs eigene Kart: links, rechts, turbo, item (Turbo und Item alle 9 Sekunden). 50 Likes geben dem eigenen Kart einen Turbo.",
+        "25 Geschenk-Aktionen: von 🌹 Münzen über 🦖 Riesen-Kart und 🎯 Raketen bis 🌪️ Totales Chaos und 👑 Superfan. Die Belegung änderst du in der TikTok-Steuerung.",
+        "Nach dem Rennen stimmt der Chat mit 1, 2 oder 3 über die nächste Strecke ab; auf Wunsch startet sie von selbst."
+      ]
+    },
+    {
       "t": "Fahren, Driften und Turbos",
       "list": [
         "Gas geben, lenken, bremsen – bremst du im Stand weiter, fährst du rückwärts.",
         "Driften: Halte in einer Kurve die Drift-Taste, während du lenkst. Das geht ab etwa halber Höchstgeschwindigkeit. Je länger du driftest, desto stärker wird der Mini-Turbo: blau, dann orange, dann pink. Beim Loslassen zündet er.",
         "Gelbe Boost-Felder geben sofort einen kurzen Turbo. Auf jeder Strecke liegen acht davon auf verschiedenen Spuren.",
         "🪙 Münzen: Auf jeder Strecke liegen Reihen aus goldenen Münzen. Jede Münze gibt einen kurzen Schub und macht dein Kart etwas schneller (bis 10 Münzen). Wirst du getroffen, verlierst du 2 Münzen. Den Zähler siehst du unten links neben der Runde.",
-        "🦘 Rampen: Auf jeder Strecke liegen zwei Sprungrampen mit gelben Pfeilen. Fährst du schnell darüber, springst du mit einem Trick; bei der Landung gibt es einen kurzen Trick-Turbo.",
+        "🦘 Rampen: Auf jeder Strecke liegen zwei Sprungrampen mit gelben Pfeilen. Fährst du schnell darüber, springst du mit einem Trick; bei der Landung gibt es einen kurzen Trick-Turbo. Drückst du in der Luft die Drift-Taste, wird daraus ein Super-Trick mit längerem Turbo.",
         "➜ Abkürzungen: Auf zehn Strecken führt ein schmaler Weg mit dem Schild „ABKÜRZUNG“ quer durchs Innenfeld. Er ist deutlich kürzer, aber ohne Turbo etwas langsamer – mit Turbo hinein lohnt er sich am meisten.",
         "Windschatten: Fährst du dicht hinter einem schnellen Gegner, lädt sich ein Windschatten-Turbo auf und zündet von selbst.",
-        "Neben der Strecke (Gras, Sand) wirst du langsamer – außer mit dem Buggy. An den Banden prallst du ab.",
+        "Neben der Strecke (Gras, Sand) wirst du langsamer – außer mit Dünenfuchs und Monster-Truck. An den Banden prallst du ab.",
         "Lenkhilfe (Aus, Leicht, Stark) zieht dein Kart sanft Richtung Ideallinie. Spieler am Handy fahren im Mehrspieler mindestens mit „Leicht“."
       ]
     },
@@ -113,10 +141,11 @@
       "list": [
         "👥 Mehrspieler – Rennen eröffnen: Ein Handy, Tablet oder PC eröffnet den Raum. Freunde scannen den QR-Code oder geben den Raumcode ein und fahren auf ihrem eigenen Bildschirm.",
         "Bei Freunden mitfahren: 📷 QR-Code scannen oder 🔑 Code eingeben, dann VERBINDEN.",
-        "Gemeinsam an einem Bildschirm: lokaler Splitscreen mit Tastatur und/oder Gamepads, ohne QR-Kopplung. In der Lobby fügst du „⌨️ Tastatur-Spieler an diesem Gerät“ und „🎮 Gamepad-Spieler hinzufügen“ hinzu.",
+        "Mehrere Controller an einem Bildschirm: Menü → Online & Handys → „🎮 Mit mehreren Controllern spielen“. Jeder drückt an seinem Controller eine Taste und ist dabei (bis zu 4). Links/rechts wählt den Fahrer, oben/unten das Kart, ○/B steigt aus, Start beginnt das Rennen. Tastatur und Handys können zusätzlich mitfahren.",
         "Bis zu 4 menschliche Fahrer pro Rennen; die übrigen Plätze bis 8 füllen Computer-Fahrer.",
         "📺 TV-Modus: Der Fernseher zeigt die Rennen im Splitscreen, die Handys sind die Lenkräder. OK auf der Fernbedienung schaltet Vollbild ein; Strecke und Start wählt ihr am Handy.",
-        "Mitspieler können von überall per Link oder Code beitreten – ein TV ist nicht nötig."
+        "Mitspieler können von überall per Link oder Code beitreten – ein TV ist nicht nötig.",
+        "Wird ein Controller im Rennen getrennt (Akku leer), hält das Spiel an, bis er wieder da ist."
       ]
     },
     {
@@ -132,7 +161,7 @@
     {
       "t": "Oma-Welt (früher „Oma-Rennen“)",
       "p": [
-        "Das frühere Spiel Oma-Rennen ist jetzt Teil von Kart Rush. In der Garage stehen sieben Omas und Opa Kalle (Erna, Gertrud, Hilde, Lotti, Kalle, Frieda, Trude, Rosi) mit Dauerwelle, Dutt, Brille und Handtasche am Kart, dazu der Raketen-Rollator als eigenes Kart.",
+        "Das frühere Spiel Oma-Rennen ist Teil von Kart Rush. In der Garage stehen Oma Erna mit Dauerwelle und Perlenkette und Opa Kalle mit Schiebermütze, dazu der Raketen-Rollator als eigenes Kart.",
         "Sechs Stadt-Strecken: Marktplatz-Meile, Kurpark-Kurven (Tauben auf der Strecke), Einkaufszentrum (Rolltreppen-Portale), Strandpromenade, Weihnachtsmarkt und Geisterstunde im Altenheim. Sie stecken im ☕ Kaffee-Cup, 🍰 Kuchen-Cup und im 🏆 Großen Rentenpokal.",
         "Fährst du eine Oma, heißen die Items wie früher (Rheuma-Rakete, Gebiss, Handtasche, Wollknäuel, Pralinen-Lenkrakete, Regenschirm, Hörgeräte-Pfiff, Puderwolke) und deine Oma kommentiert Treffer und Siege. Auf den Oma-Strecken fährt die Oma-Bande als Gegner mit."
       ]
@@ -273,7 +302,7 @@
       "t": "Tipps für Einsteiger",
       "list": [
         "Beginne mit Gegnern auf „Anfänger“ und Lenkhilfe „Leicht“ oder „Stark“.",
-        "Der Allrounder ist für den Einstieg das beste Kart.",
+        "Der Rush GT ist für den Einstieg das beste Kart.",
         "Fahr durch die gelben Boost-Felder – sie liegen meist an Kurvenausgängen und auf Geraden.",
         "Nimm jede Item-Box mit. Selbst eine Banane hinter dir schützt vor Verfolgern.",
         "Im Freien Fahren lernst du jede Strecke in Ruhe kennen.",
@@ -294,10 +323,10 @@
     {
       "t": "Profi-Tricks",
       "list": [
-        "Das Wolkenflitzer-Kart lädt Drift-Turbos am schnellsten auf und lenkt am besten – ideal für kurvige Strecken.",
+        "Der Nimbus lädt Drift-Turbos am schnellsten auf und lenkt am besten – ideal für kurvige Strecken.",
         "Der Dragster beschleunigt brutal: perfekt nach Treffern und auf Strecken mit vielen Hindernissen.",
-        "Der Cruiser ist schwer und rammt leichte Gegner einfach weg.",
-        "Mit dem Buggy kannst du Kurven über das Gras abkürzen, weil er dort kaum langsamer wird.",
+        "Der Big Block ist schwer und rammt leichte Gegner einfach weg.",
+        "Mit dem Dünenfuchs kannst du Kurven über das Gras abkürzen, weil er dort kaum langsamer wird.",
         "Ein Boost-Feld wirkt nur, wenn dein aktueller Turbo fast vorbei ist. Fahr bewusst ins nächste Feld, wenn der letzte Schub endet.",
         "Bremsen nur kurz antippen – ein Drift ist fast immer schneller als eine Vollbremsung."
       ]
@@ -309,6 +338,15 @@
         "Den Drift zu kurz halten: Unter knapp einer Sekunde gibt es gar keinen Mini-Turbo.",
         "Durch feste Bananen und Störsignale am Rand fahren – sie bleiben das ganze Rennen liegen.",
         "Raketen blind abfeuern, wenn kein Gegner vor dir in Reichweite ist."
+      ]
+    },
+    {
+      "t": "TikTok-LIVE-Tipps",
+      "list": [
+        "Teste vor dem LIVE mit „🧪 Mit Test-Zuschauern“, ob Lautstärke und Bild passen.",
+        "Sag am Anfang laut: „Schreibt !rein, dann fahrt ihr mit!“ – Zuschauer mit eigenem Kart bleiben länger.",
+        "Halte ein Schild bereit, wenn viele Geschenke kommen: Es fängt Rakete, Fels und Dreher ab.",
+        "Für Pausen eignet sich die Dauer-Show: Rennen und Abstimmung laufen ohne dich weiter."
       ]
     },
     {
