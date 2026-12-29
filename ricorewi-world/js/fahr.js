@@ -15,7 +15,7 @@
     const hb = st.hb && !rad, a = gas > 0 ? 10.5 * gas * Math.max(0, 1 - vf / Math.max(1, max * Math.max(.35, mag))) + (vf < 5 ? 3 * gas : 0) : gas < 0 ? vf > .6 ? -21 : -6 * Math.max(0, 1 + vf / 6) : -vf * .5; vf += a * dt; if (hb) vf -= Math.sign(vf) * Math.min(Math.abs(vf), 9 * dt);
     st.lenk = (st.lenk || 0) + (lenk - (st.lenk || 0)) * Math.min(1, dt * 7); const kurve = st.lenk * 2.5 * RW.Rad.lenk(car) * Math.min(1, Math.abs(vf) / 4.5) / (1 + Math.max(0, vf - 7) * .045) * (hb ? 1.45 : 1) * (vf < -.2 ? -1 : 1); car.ry += kurve * dt;
     // Geschwindigkeit bleibt in Weltrichtung, die Reifen ziehen sie in die neue Richtung – je weniger Grip, desto mehr Drift
-    fx = Math.sin(car.ry); fz = Math.cos(car.ry); vl = st.vx * fz - st.vz * fx; const grip = (rad ? 14 : hb ? 1.7 : boost && Math.abs(st.lenk) > .7 && vf > 14 ? 4.2 : 8.5) * (1 - .38 * nass); vl *= Math.exp(-grip * dt); if (rad) vl *= .6;
+    fx = Math.sin(car.ry); fz = Math.cos(car.ry); vl = st.vx * fz - st.vz * fx; const grip = (rad ? 14 : hb ? 1.7 : boost && Math.abs(st.lenk) > .7 && vf > 14 ? 4.2 : 8.5) * (1 - .38 * nass) * (RW.Dumm.glatt(car.pos) ? .06 : 1); if (RW.Dumm.glatt(car.pos) && Math.abs(vf) > 5) car.ry += Math.sin(G.t * 3.1) * 2.6 * dt; vl *= Math.exp(-grip * dt); if (rad) vl *= .6;
     st.vx = fx * vf + fz * vl; st.vz = fz * vf - fx * vl; car.pos.x += st.vx * dt; car.pos.z += st.vz * dt; car.v = st.v = vf; st.vl = vl; st.gas += (Math.abs(gas) - st.gas) * Math.min(1, dt * 5); st.drift += ((Math.abs(vl) > 2.1 ? Math.min(1, Math.abs(vl) / 6) : 0) - st.drift) * Math.min(1, dt * 9); st.a = a; st.max = max; st.kurve = kurve;
   }
   /** nach dem Stoßtest: Haltung, Räder, Effekte */
