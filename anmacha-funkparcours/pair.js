@@ -21,7 +21,7 @@ export function initPair(h) {
   function renderList() { const el = $('pairList'); if (el) el.innerHTML = list().length ? list().map(p => `<div>📱 <b>${esc(p.name)}</b> → Spieler ${p.slot + 1}</div>`).join('') : 'Noch kein Handy verbunden.'; }
   async function open() {
     $('pair').hidden = false;
-    if (!peer) { $('code').textContent = '….'; $('pairUrl').textContent = 'Verbinde …'; try { await Promise.all([window.Peer || loadScript(CDN.peer), window.qrcode || loadScript(CDN.qr)]); } catch (e) { $('pairUrl').textContent = 'Koppeln nicht möglich (Internet?)'; return; } create(); } else show();
+    if (!peer) { $('code').textContent = '….'; $('pairUrl').textContent = 'Verbinde …'; try { await Promise.all([window.Peer || loadScript(CDN.peer), window.qrcode || loadScript(CDN.qr).catch(() => {})]); } catch (e) { $('pairUrl').textContent = 'Koppeln nicht möglich (Internet?)'; return; } create(); } else show();
   }
   function create() {
     room = randCode(4); try { peer = new Peer('fp-' + room, peerCfg()); } catch (e) { $('pairUrl').textContent = 'Koppeln nicht möglich'; return; }

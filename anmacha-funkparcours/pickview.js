@@ -2,29 +2,13 @@
    Drehteller mit Leuchtring in der Läuferfarbe, Spot + Konturlicht, Figur dreht sich langsam (ziehen = drehen) und jubelt bei der Wahl.
    Dazu Porträtbilder für die Karten, nacheinander im Leerlauf gerendert und für die Sitzung gemerkt. */
 import { charLook } from './chars.js';
-import { makeZotik, animZotik } from './zotikfig.js';
-
-let toonP = null;
-const toonReady = () => toonP || (toonP = new Promise((res, rej) => { if (window.ECModel) return res(); const s = document.createElement('script'); s.src = '../easyclash/js/model.js'; s.onload = res; s.onerror = () => { toonP = null; rej(new Error('Figur nicht ladbar')); }; document.head.appendChild(s); })
-  .then(() => { const M = window.ECModel; if (!M.__fp) { M.setup({ low: matchMedia('(pointer:coarse)').matches }); M.__fp = 1; } return M; }));
+import { makeAthlete } from './athlet.js';
+import * as Alt from './alt-figuren.js';
 const thumbs = new Map();
-/** Toon-Figuren auf Läufergröße bringen (manche Wesen sind im Ursprungsspiel riesig) – gleiche Regel wie im Studio */
-export function fitToon(m) { const T = window.THREE; m.updateMatrixWorld(true); const h = new T.Box3().setFromObject(m).getSize(new T.Vector3()).y; if (h > 2.05) m.scale.multiplyScalar(1.85 / h); m.userData.fit = m.scale.x; }   // Figur → Bild (data-URL), gilt für die ganze Sitzung
-
-/** Figur bauen: { obj, fig?, toon?, dispose } */
-async function build(kit, k, color) {
-  const T = window.THREE, L = charLook(k, color, kit && kit.fromRoster);
-  if (L.look && kit) { const P = window.AMC && window.AMC.People, f = await (P ? P.make(kit, L.look) : kit.make(L.look)); f.root.traverse(o => { o.castShadow = !!o.isMesh; }); return { obj: f.root, fig: f, dispose: () => f.dispose() }; }
-  if (L.toon && L.toon.id === 'zo-zotik') {   // Original-Zotik aus dem Spiel ZOTIK
-    const z = makeZotik(T, matchMedia('(pointer:coarse)').matches), m = z.root; m.updateMatrixWorld(true); const h = new T.Box3().setFromObject(m).getSize(new T.Vector3()).y; m.userData.fit = Math.min(1, 1.85 / h); m.scale.setScalar(m.userData.fit);
-    return { obj: m, toon: m, zotik: z.P, tt: 0, dispose: () => m.traverse(o => { if (o.geometry) o.geometry.dispose(); }) };
-  }
-  if (L.toon) {
-    const M = await toonReady(), m = M.build(L.toon); m.scale.setScalar(1.12); M.apply(m, { state: 'idle' }, 1, 0); fitToon(m);
-    m.traverse(o => { if (!o.isMesh) return; [].concat(o.material).forEach(mt => { if (mt.color && !mt.userData.lin) { mt.color.convertSRGBToLinear(); if (mt.emissive) mt.emissive.convertSRGBToLinear(); mt.userData.lin = true; } }); });
-    return { obj: m, toon: m, F: { state: 'idle' }, tt: 0, dispose: () => {} };
-  }
-  return { obj: new T.Group(), dispose: () => {} };
+/** Figur bauen: { obj, ath | alt, step(dt, jubel), dispose } */
+async function build(k, color) {
+  const L = charLook(k, color); if (L.ath) { const a = await makeAthlete(Object.assign({}, L.ath, { name: L.name })); return { obj: a.root, ath: a, sc: 1, step(dt, c) { a.play(c ? 'cheer' : 'idle', { fade: 0.35 }); a.update(dt); }, dispose: () => a.dispose() }; }
+  const b = await Alt.build(k, color); return { obj: b.root, alt: b, sc: b.s || 1, step(dt, c) { Alt.animate(b, c ? 'win' : 'idle', null, dt, 0, 0); }, dispose: () => Alt.free(b) };
 }
 function lights(T, s, accent) {
   s.add(new T.HemisphereLight(0xc8d8ff, 0x1a1008, 0.75));
@@ -60,10 +44,8 @@ export function makePickView(canvas, kit) {
     if (!drag) { spinV *= Math.pow(0.04, dt); spin += (0.32 + spinV) * dt; }
     turn.rotation.y = spin; ring.scale.setScalar(1 + Math.sin(time * 2.2) * 0.012); glowM.opacity = 0.55 + Math.sin(time * 2.2) * 0.12;
     if (cur) {
-      if (cur.appear < 1) { cur.appear = Math.min(1, cur.appear + dt * 3.2); const e = 1 - Math.pow(1 - cur.appear, 3); cur.obj.scale.setScalar((cur.toon ? cur.toon.userData.fit || 1.12 : 1) * (0.86 + 0.14 * e)); cur.obj.position.y = (1 - e) * 0.25; }
-      if (cur.fig) { cur.fig.update(dt); if (cheerT > 0 && (cheerT -= dt) <= 0) cur.fig.play('idle', { fade: 0.4 }); }
-      if (cur.zotik) { cur.tt += dt; animZotik(cur.zotik, cheerT > 0 ? 'win' : 'idle', cur.tt, 0); if (cheerT > 0) cheerT -= dt; }
-      else if (cur.toon) { cur.tt += dt; cur.F.state = cheerT > 0 ? 'win' : 'idle'; if (cheerT > 0) cheerT -= dt; window.ECModel.apply(cur.toon, cur.F, dt, cur.tt); }
+      if (cur.appear < 1) { cur.appear = Math.min(1, cur.appear + dt * 3.2); const e = 1 - Math.pow(1 - cur.appear, 3); cur.obj.scale.setScalar(cur.sc * (0.86 + 0.14 * e)); cur.obj.position.y = (1 - e) * 0.25; }
+      cur.step(dt, cheerT > 0); if (cheerT > 0) cheerT -= dt;
     }
     r.render(s, cam);
   }
@@ -77,13 +59,13 @@ export function makePickView(canvas, kit) {
     /** Figur zeigen (k = Schlüssel, color = Trikotfarbe als Zahl), cheer = kurzer Jubel */
     async show(k, color, cheer) {
       const my = ++tok; accent.setHex(color); ringM.color.copy(accent); glowM.color.copy(accent); rim.color.copy(accent);
-      let f; try { f = await build(kit, k, color); } catch (e) { console.warn('Figur', e); return; }
+      let f; try { f = await build(k, color); } catch (e) { console.warn('Figur', e); return; }
       if (my !== tok || !alive) { f.dispose(); return; }
       if (cur) { turn.remove(cur.obj); cur.dispose(); }
       cur = Object.assign(f, { appear: 0, k }); turn.add(f.obj); spinV = 2.2;
       if (cheer) this.cheer();
     },
-    cheer() { if (!cur) return; cheerT = 1.8; if (cur.fig) cur.fig.play(Math.random() < 0.5 ? 'yes' : 'dance', { fade: 0.15, restart: true }); },
+    cheer() { if (!cur) return; cheerT = 2.6; },
     get key() { return cur && cur.k; },
     dispose() { alive = false; cancelAnimationFrame(raf); if (cur) cur.dispose(); cur = null; r.dispose(); try { r.forceContextLoss(); } catch (e) {} }
   };
@@ -102,11 +84,11 @@ export function makeThumbs(kit, cb) {
     if (busy || !alive) return; const k = queue.shift(); if (k == null) return; if (thumbs.has(k)) { cb(k, thumbs.get(k)); return next(); }
     busy = true; if (!r) init();
     try {
-      const f = await build(kit, k, 0xff7a1f); if (!alive) { f.dispose(); return; }
+      const f = await build(k, 0xff7a1f); if (!alive) { f.dispose(); return; }
       const holder = new T.Group(); holder.rotation.y = 0.38; holder.add(f.obj); s.add(holder);
-      if (f.fig) f.fig.update(0.6); if (f.zotik) animZotik(f.zotik, 'idle', 0, 0); else if (f.toon) window.ECModel.apply(f.toon, { state: 'idle' }, 1, 0);
+      f.step(0.6, false);
       holder.updateMatrixWorld(true); const t = Math.tan(cam.fov * Math.PI / 360);
-      if (f.fig) { const top = 1.62 * (f.fig.look && f.fig.look.size || 1); cam.position.set(0, top - 0.08, 0.6 / t); cam.lookAt(0, top - 0.22, 0); }   // Brustbild
+      if (f.ath || (f.alt && f.alt.kind === 'fig')) { const top = f.ath ? (f.ath.fem ? 1.68 : 1.78) : 1.62; cam.position.set(0, top - 0.08, 0.6 / t); cam.lookAt(0, top - 0.22, 0); }   // Brustbild
       else { const box = new T.Box3().setFromObject(f.obj), hgt = Math.max(0.4, box.max.y - box.min.y), ty = box.min.y + hgt * 0.68; cam.position.set(0, ty + hgt * 0.05, hgt * 0.4 / t); cam.lookAt(0, ty, 0); }
       cam.updateProjectionMatrix();
       r.render(s, cam); const url = cv.toDataURL('image/png'); thumbs.set(k, url); s.remove(holder); f.dispose(); cb(k, url);

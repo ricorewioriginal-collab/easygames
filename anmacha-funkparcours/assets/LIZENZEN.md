@@ -21,7 +21,15 @@ Lizenz: https://creativecommons.org/publicdomain/zero/1.0/ – siehe auch https:
 | --- | --- |
 | `jump.mp3`, `land.mp3` | Kenney „Starter Kit 3D Platformer“, `sounds/jump.ogg` und `sounds/land.ogg` – https://github.com/KenneyNL/Starter-Kit-3D-Platformer (Assets CC0, https://kenney.nl) |
 
-Nach MP3 (Mono, 64 kbit/s) umgewandelt, damit alle Browser sie abspielen. Alle anderen Töne erzeugt das Spiel selbst (`audio.js`).
+Nach MP3 (Mono, 64 kbit/s) umgewandelt, damit alle Browser sie abspielen. Alle übrigen Dateien in `snd/` (Musik `mus-*.mp3` und Geräusche) sind eigene Werke, vollständig berechnet mit `tools/titan-musik.py` – ohne fremde Aufnahmen. Weitere Töne erzeugt `audio.js` im Spiel.
+
+## Figuren (`fig/`, `tex/crowd.webp`)
+
+| Datei | Herkunft |
+| --- | --- |
+| `*.glb` | Microsoft Rocketbox (MIT, © Microsoft) über `ricorewi-world/assets/people/`, zusammengesetzt mit `tools/titan-figuren.py` |
+| `moves.bin`, `moves.json` | Bewegungen aus Rocketbox (MIT) und der Universal Animation Library von Quaternius (CC0), auf das Rocketbox-Skelett übertragen |
+| `crowd.webp` | Publikum, aus denselben Figuren gerendert |
 
 ## Schriften (`fonts/`) – Barlow, SIL Open Font License 1.1
 
@@ -33,6 +41,6 @@ Nach MP3 (Mono, 64 kbit/s) umgewandelt, damit alle Browser sie abspielen. Alle a
 
 Barlow © 2017 The Barlow Project Authors (https://github.com/jpt/barlow), über das npm-Paket `@fontsource/barlow(-condensed)`. Lizenztext: `fonts/OFL.txt`.
 
-## Figuren
+## Gastfiguren aus anderen easygames
 
-Die Läufer kommen aus dem gemeinsamen Ordner `../figuren/` (Quaternius „Universal Base Characters“ und „Universal Animation Library“, CC0) – siehe `figuren/README.md`.
+Weitere Läufer und Wesen kommen aus dem gemeinsamen Ordner `../figuren/` (Quaternius „Universal Base Characters“ und „Universal Animation Library“, CC0) – siehe `figuren/README.md`.

@@ -1,5 +1,6 @@
 /* Titanparcours – Handy-Pad: beitreten, „Bereit" sagen, dann Stick laufen (runter = ducken), Knöpfe springen und ducken (gegriffen wird automatisch). */
 import { JOIN, CDN, peerCfg, loadScript } from './pair.js';
+import { packVec } from './eingabe.js';
 import { STICK_HTML, JUMP_HTML, DUCK_HTML, GRAB_HTML, stick, hold } from './stick.js';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 const CSS = ['#ff6fb0', '#00b8d9', '#ffd24a', '#8b5cf6'];
@@ -28,15 +29,16 @@ export function startController() {
   const head = s => { const p = s.players[s.me]; return p ? `<div class="ch" style="--pc:${CSS[s.me]}"><b>${esc(p.n)}</b><span>${p.p} Pkt</span></div>` : ''; };
   const board = s => s.players.map((p, i) => `<div class="tr ${i === s.me ? 'me' : ''}" style="--pc:${CSS[i]}"><b>${esc(p.n)}</b><span>${p.p} Pkt</span></div>`).join('');
   function render(s) {
-    const k = s.view + '|' + s.cur + '|' + s.phase + '|' + s.me; if (k === key) return; key = k; mask = 0;
+    const k = s.view + '|' + s.cur + '|' + s.phase + '|' + s.me + '|' + (s.frei ? 1 : 0); if (k === key) return; key = k; mask = 0;
     if (s.view === 'end') { put(`${head(s)}<div class="hs hint">${esc(s.say || '')}</div><div class="tbl">${(s.order || []).map((i, n) => `<div class="tr ${i === s.me ? 'me' : ''}" style="--pc:${CSS[i]}"><em>${n + 1}.</em><b>${esc(s.players[i].n)}</b><span>${s.players[i].p} Pkt</span></div>`).join('')}</div>`); return; }
     if (s.view !== 'game') { put('<div class="info">Warte aufs Spiel …</div>'); return; }
-    if (s.cur !== s.me) { put(`${head(s)}<div class="info">${esc(s.players[s.cur].n)} ist dran – ${esc(s.cname)}</div><div class="tbl">${board(s)}</div>`); return; }
+    if (s.cur !== s.me && !s.par) { put(`${head(s)}<div class="info">${esc(s.players[s.cur].n)} ist dran – ${esc(s.cname)}</div><div class="tbl">${board(s)}</div>`); return; }
     if (s.phase === 'ready') { put(`${head(s)}<div class="info">Du bist dran: <b>${esc(s.cname)}</b></div><button class="btn green" id="cr" style="min-height:120px;font-size:30px">Bereit!</button>`); $('cr').onclick = () => { tx({ t: 'ready' }); $('cr').disabled = true; }; return; }
     if (s.phase === 'count') { put(`${head(s)}<div class="bigt">3 · 2 · 1</div><div class="info">Halte dich bereit …</div>`); return; }
     if (s.phase === 'run') {
-      put(`<div class="cpad">${STICK_HTML}<div class="cacts">${DUCK_HTML}<div class="ccol">${GRAB_HTML}${JUMP_HTML}</div></div></div>`); let sm = 0, jm = 0, dm = 0, gm = 0; const upd = () => setMask(sm | jm | dm | gm);
-      stick(root.querySelector('.stick'), m => { sm = m; upd(); });
+      put(`<div class="cpad">${STICK_HTML}<div class="cacts">${DUCK_HTML}<div class="ccol">${GRAB_HTML}${JUMP_HTML}</div></div></div>`); let sm = 0, jm = 0, dm = 0, gm = 0, vx = 0, vy = 0; const upd = () => setMask(s.frei ? packVec(jm | dm | gm, vx, vy) : sm | jm | dm | gm);
+      if (s.frei) { root.querySelector('.act.grab').hidden = true; root.querySelector('.act.grab').style.display = 'none'; root.querySelector('.act.duck span:last-child').textContent = 'Hechten'; }
+      stick(root.querySelector('.stick'), m => { sm = m; upd(); }, (x, y) => { vx = x; vy = y; if (s.frei) upd(); });
       hold(root.querySelector('.act.main'), () => { jm = 4; upd(); }, () => { jm = 0; upd(); });
       hold(root.querySelector('.act.duck'), () => { dm = 8; upd(); }, () => { dm = 0; upd(); });
       hold(root.querySelector('.act.grab'), () => { gm = 16; upd(); }, () => { gm = 0; upd(); }); return;

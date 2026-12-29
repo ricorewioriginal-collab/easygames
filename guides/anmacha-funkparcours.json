@@ -15,8 +15,11 @@
    ],
    "list": [
     "🏆 Show starten: 1 bis 4 Läufer, 3 Parcours (Vorrunde, Halbfinale, Finale).",
+    "🏁 Duell-Rennen: Alle laufen gleichzeitig, am selben Gerät mit geteiltem Bildschirm oder gegen Computer-Gegner.",
+    "🏰 Chaos-Burg: der freie Modus mit acht verrückten 3D-Spielen.",
+    "🌐 Online: Raum für bis zu 8 Leute, jeder am eigenen Gerät.",
     "⏱ Training: ein Parcours deiner Wahl, so oft du willst; das Info-Feld zeigt deine Bestzeiten je Parcours und wie viele du schon geschafft hast.",
-    "🌐 Online & Handys: Handys als Steuer-Pads koppeln, auch übers Internet.",
+    "📱 Handys als Pads: Handys als Steuer-Pads koppeln, auch übers Internet.",
     "📖 So wird gespielt: alle Regeln und Hindernisse.",
     "🔊 Ton: an/aus für Musik und Effekte.",
     "🏠 Alle Spiele: zurück zur Sammlung."
@@ -125,9 +128,62 @@
    ]
   },
   {
-   "t": "Online und Handys koppeln",
+   "t": "Duell-Rennen",
    "p": [
-    "Über „🌐 Online & Handys“ zeigt das Spiel einen QR-Code, einen Link und einen vierstelligen Code. Mitspieler scannen den Code oder öffnen den Link – das klappt auch übers Internet, im Browser, in der App oder an einem anderen Gerät. Jedes Handy wird das Steuer-Pad eines Läufers (bis zu 4), sein Name wird übernommen.",
+    "Alle Läufer starten gleichzeitig auf eigenen Bahnen. Wer ins Wasser fällt, ist nicht raus, sondern startet am letzten großen Podest neu und verliert Zeit."
+   ],
+   "list": [
+    "1 bis 4 Läufer an einem Gerät; ab zwei Läufern teilt sich der Bildschirm.",
+    "0 bis 3 Computer-Gegner (höchstens 6 Läufer insgesamt) in den Stärken Locker, Fair und Titan.",
+    "Drei Rennen mit neu gemischten Hindernissen; bei vier Läufern gibt es 4 · 3 · 2 · 1 Punkte, wer nicht ankommt, bekommt 0.",
+    "Steuerung zu mehreren: Läufer 1 mit A/D, Leertaste, E und S, Läufer 2 mit Pfeilen, Enter und Punkt, dazu Gamepads und gekoppelte Handys."
+   ]
+  },
+  {
+   "t": "Chaos-Burg: der freie Modus",
+   "p": [
+    "Graf Platsch hat seine Burg geöffnet. Hier läufst du frei in alle Richtungen: Stick oder WASD laufen, Springen, Hechten (Shift, E, B oder der Knopf „Hechten“). In der Burg-Tour spielst du alle acht Spiele hintereinander und hast drei Herzen. Ein Sturz ins Wasser oder ein Volltreffer kostet ein Herz, ein erster Platz schenkt eins dazu. Jedes Spiel gibt es auch einzeln."
+   ],
+   "list": [
+    "Trittstein-Teich: Manche Steine sind Attrappen und versinken.",
+    "Rollende Riesen: den Hügel hinauf, während große Kugeln herunterrollen. Hinter Felsen bist du sicher.",
+    "Türen-Chaos: Durch Papiertüren brichst du durch, die anderen sind aus Holz.",
+    "Kanonenbrücke: über die Hängebrücke, während Kanonen von beiden Seiten schießen.",
+    "Rollstamm-Ritt: über drehende Baumstämme laufen und gegen die Drehung lenken.",
+    "Hexenbesen: Bleib auf der Scheibe, über den unteren Besen springen, unter dem oberen ducken (Hechten-Taste im Stand halten).",
+    "Labyrinth der Wächter: den Ausgang finden, ohne erwischt zu werden.",
+    "Sturm auf die Burg: Springen-Taste halten = Wasser spritzen. Erst die Wächter, dann Graf Platsch."
+   ]
+  },
+  {
+   "t": "Online spielen",
+   "p": [
+    "Unter „🌐 Online“ eröffnest du einen Raum und verschickst Link oder Code. Mitspieler treten von überall bei, im Browser, in der App, am Handy oder am TV. Jeder spielt am eigenen Gerät und sieht seinen Läufer groß."
+   ],
+   "list": [
+    "Bis zu 8 Leute je Raum. Nur der Gastgeber wählt das Spiel und startet.",
+    "Gespielt werden Duell-Rennen, die Burg-Tour oder ein einzelnes Burg-Spiel.",
+    "In der Burg-Tour online scheidet niemand dauerhaft aus: Zu jedem Spiel gibt es wieder drei Herzen.",
+    "Name und Figur stellst du vorher ein (Figur im Menü unter „Läufer“)."
+   ]
+  },
+  {
+   "t": "TikTok LIVE (freiwillig)",
+   "p": [
+    "Mit der TikTok-Steuerung von easygames greifen Zuschauer ein. Ohne TikTok ändert sich am Spiel nichts."
+   ],
+   "list": [
+    "rein schreiben = im nächsten Duell-Rennen oder Burg-Spiel mit eigenem Namen mitlaufen (ersetzt einen Computer-Gegner).",
+    "Helfen: Turbo, Superhüpfer, Schutzengel (ein Sturz zählt in der Show nicht) oder ein Herz in der Burg.",
+    "Ärgern: Schubser, Riesenball, Gegenwind, lahme Beine, Licht aus, Kanonenschlag.",
+    "Stimmung: Jubel, Feuerfontänen, Name auf der Leinwand.",
+    "Läufe mit Schutzengel zählen nicht als Bestzeit. In Online-Räumen wirken nur die Stimmungs-Aktionen."
+   ]
+  },
+  {
+   "t": "Handys als Steuer-Pads koppeln",
+   "p": [
+    "Über „📱 Handys als Pads“ zeigt das Spiel einen QR-Code, einen Link und einen vierstelligen Code. Mitspieler scannen den Code oder öffnen den Link – das klappt auch übers Internet, im Browser, in der App oder an einem anderen Gerät. Jedes Handy wird das Steuer-Pad eines Läufers (bis zu 4), sein Name wird übernommen.",
     "Ohne Handys spielt ihr abwechselnd an einem Gerät. Bild und Parcours laufen immer auf dem Hauptgerät, ideal auf dem Fernseher oder PC."
    ]
   }
@@ -187,6 +243,16 @@
     "Am Seil zu früh loslassen, während es noch zurückschwingt.",
     "Unter einem Pendelbalken oder Tor aufstehen wollen – der Kopf stößt an, das kostet Tempo.",
     "An der Lachsleiter zu früh drücken und eine Sprosse abrutschen."
+   ]
+  },
+  {
+   "t": "Tipps für die Chaos-Burg",
+   "list": [
+    "Beobachte die Mitläufer: Wo jemand sicher steht, stehst du auch sicher.",
+    "Hechten ist schneller als Laufen, aber du kannst dabei kaum lenken.",
+    "Auf der Kanonenbrücke kurz stehen bleiben, den Ball vorbeilassen, weiterlaufen.",
+    "Beim Hexenbesen sind die Besen zur Mitte hin langsamer.",
+    "Im Labyrinth bist du schneller als die Wächter: Biege ab, damit sie dich aus den Augen verlieren."
    ]
   }
  ],
@@ -257,6 +323,18 @@
     "Neben den 8 eigenen Läufern kannst du Figuren aus anderen easygames wählen – Tiere und Wesen erscheinen im Look ihres Spiels.",
     "Nach jeder geschafften Steilwand melden sich Moderator RicoReWi und Co-Kommentator Yukoo vom Kommentatorenpult. Tippen überspringt die Szene."
    ]
+  },
+  {
+   "t": "Burg-Tour gewinnen",
+   "steps": [
+    "Trittstein-Teich: zwei, drei Mitläufer vorlassen und ihren Steinen folgen.",
+    "Rollende Riesen: von Fels zu Fels, erst nach der Kugel weiter.",
+    "Türen-Chaos: schon zerbrochene Türen nutzen.",
+    "Kanonenbrücke und Rollstamm-Ritt: ruhig laufen, nur kleine Korrekturen.",
+    "Hexenbesen: nah an die Mitte stellen und bis zum Ende der Zeit durchhalten.",
+    "Labyrinth: Sackgassen meiden, bei Sichtkontakt sofort abbiegen.",
+    "Sturm auf die Burg: hinter Strohballen bleiben, Wächter einzeln ausschalten, Strahlen mit Hechten ausweichen und Graf Platsch gemeinsam nass machen."
+   ]
   }
  ],
  "faq": [
@@ -270,7 +348,7 @@
   },
   {
    "q": "Kann ich gegen den Computer spielen?",
-   "a": "Nein, jeder Läufer wird von einem Menschen gesteuert. Allein spielst du gegen die Uhr und gegen deinen Geist."
+   "a": "Ja, im Duell-Rennen (0 bis 3 Gegner) und in der Chaos-Burg. In der großen Show läuft jeder einzeln gegen die Uhr."
   },
   {
    "q": "Der Kommentator spricht nicht.",
