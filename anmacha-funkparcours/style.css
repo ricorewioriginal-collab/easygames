@@ -277,3 +277,12 @@ kbd.gp.x{background:#2a6bd8;border-color:#1b4a99}
 #game.burg #pad .act.grab{display:none}#game.burg #pad .acts{grid-template-columns:auto auto;grid-template-areas:"m s" "d j"}
 @media (orientation:portrait){.cpad .cacts{flex-direction:column;align-items:center;gap:14px}.cpad .stick{--s:min(48vw,220px)}.cpad .act.main{--s:min(38vw,170px)}}
 #game:has(#film.bars:not([hidden])) .top,#game:has(#film.bars:not([hidden])) #mhud{visibility:hidden}
+#game.auto #pad .acts{grid-template-columns:auto auto;grid-template-areas:"m s" "d j"}#pad .act[hidden]{display:none}
+@media (orientation:landscape) and (max-height:480px){#mhud .rank li:nth-child(n+5){display:none}}
+/* Handy: Hinweis nach unten (verdeckt sonst Läufer und Griff), Pause/Ton im Querformat nach oben, Konto-Knopf im Lauf weg */
+body.touch:has(#game.pl)>button{display:none!important}
+body.touch #game.pl .tip{position:fixed;top:auto;margin:0;font-size:13px;line-height:1.3;padding:7px 12px;pointer-events:none}
+@media (orientation:portrait){body.touch #game.pl .tip{left:12px;right:12px;width:auto;max-width:none;bottom:calc(232px + env(safe-area-inset-bottom));transform:none}}
+@media (orientation:landscape) and (max-height:520px){body.touch #game.pl .tip{left:calc(50% - 26px);width:min(44vw,400px);bottom:8px;transform:translateX(-50%)}
+body.touch #game.pl .top .ib{display:grid}#pad #aMenu,#pad #aSnd{display:none}#pad .acts,#game.auto #pad .acts,#game.burg #pad .acts{grid-template-areas:"d g j"}#game.auto #pad .acts,#game.burg #pad .acts{grid-template-areas:"d j"}
+.top .rinfo{flex:none;width:200px;padding:5px 12px}.top{justify-content:flex-start;width:100%!important;padding-left:max(8px,env(safe-area-inset-left))}.top .ib{width:44px;height:44px}.top .clock{padding-top:6px;padding-bottom:6px}}

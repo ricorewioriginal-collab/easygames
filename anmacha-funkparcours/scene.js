@@ -32,7 +32,7 @@ export class Arena {
     this.under = new T.PointLight(lin(0x2a9bff), 1.0, 13, 1.6); this.s.add(this.under); this.boom = new T.PointLight(lin(0xff8a2a), 0, 26); this.s.add(this.boom); this.red = new T.PointLight(lin(0xff1010), 0, 34, 1.2); this.s.add(this.red);
   }
   resize() { const w = this.cv.clientWidth || innerWidth, h = this.cv.clientHeight || innerHeight; this.w = w; this.h = h; this.r.setPixelRatio(this.pr); this.r.setSize(w, h, false); this.post.size(Math.round(w * this.pr), Math.round(h * this.pr)); this.fx.size(h * this.pr, 44); }
-  lens(asp) { const port = asp < 1; return { port, fov: port ? 56 : 41, dist: port ? 9.8 : 8.0 }; }
+  lens(asp) { const port = asp < 1, flach = !port && this.h < 480 && !(this.split && this.split.length); return { port, flach, fov: port ? 56 : 41, dist: port ? 13.6 : flach ? 9.8 : 8.0 }; }   // Handy: weiter weg, damit Seil, Ringe und die nächste Plattform zu sehen sind
 
   // ---------------------------------------------------------------- Effekte
   emit(x, y, z, vx, vy, vz, o) { this.fx.emit(x, y, z, vx, vy, vz, o); }
@@ -212,12 +212,12 @@ export class Arena {
   applyView() { const b = this.view === 'back'; for (const g of this.signs) { g.rotation.y = b ? -Math.PI / 2 : 0; g.position.z = b ? 0 : g.userData.z0; g.position.x = b ? g.userData.xb : g.userData.x0; } }
   /** Kamera cc auf den Läufer (x, y, Tempo vx) nachführen und this.cam setzen */
   follow(cc, x, y, vx, dt, asp, run) {
-    const L = this.lens(asp), back = this.view === 'back', cam = this.cam, halfW = Math.tan(L.fov * Math.PI / 360) * L.dist * asp, lead = Math.min(2.8, halfW * 0.36);
+    const L = this.lens(asp), back = this.view === 'back', cam = this.cam, halfW = Math.tan(L.fov * Math.PI / 360) * L.dist * asp, lead = Math.min(2.8, halfW * (L.port ? 0.5 : 0.36));
     const sp = (p, v, t, w) => { const f = 1 + 2 * dt * w + 1.48 * w * w * dt * dt, nv = (v + dt * w * w * (t - p)) / f; return [p + nv * dt, nv]; };
     [cc.cx, cc.cvx] = sp(cc.cx, cc.cvx, x + lead + vx * (asp < 1 ? 0.36 : Math.min(0.15, halfW * 0.02)), 5.5); [cc.cy, cc.cvy] = sp(cc.cy, cc.cvy, Math.max(y, 0.8) + 1.0, 4.2);
     const sk = this.shake, sx = Math.sin(this.time * 37) * sk * 0.5 + Math.sin(this.time * 0.7) * 0.03, sy = Math.sin(this.time * 29 + 1.3) * sk * 0.5 + Math.sin(this.time * 0.9) * 0.02, tgt = this._t || (this._t = V3(0, 0, 0)), off = this._o || (this._o = V3(0, 0, 0));
     if (back) { cam.position.set(cc.cx - (L.port ? 7.0 : 5.4) - 2.9 + sx, cc.cy + (L.port ? 2.3 : 1.6) + sy, 1.0); tgt.set(cc.cx + 3.6, cc.cy - 0.35, -0.15); let lift = 0; const px = cam.position.x; for (const o of this.course ? this.course.o : []) if (o.k === 'plat' && px > o.x - 1.2 && px < o.x + o.w + 1.2) lift = Math.max(lift, o.y + 0.9 - cam.position.y); cc.lift = damp(cc.lift, lift, 6, dt); cam.position.y += Math.max(0, cc.lift); }
-    else { cam.position.set(cc.cx - 2.5 + sx, cc.cy + 1.2 + sy, L.dist); tgt.set(cc.cx + 0.1, cc.cy - 0.12, -0.2); }
+    else { const up = L.flach ? 0.55 : 0; cam.position.set(cc.cx - 2.5 + sx, cc.cy + 1.2 + up + sy, L.dist); tgt.set(cc.cx + 0.1, cc.cy - 0.12 + up, -0.2); }
     if (this.camYaw || this.camPitch || this.camZoom !== 1) { if (back) tgt.lerp(cam.position, 0.55); off.subVectors(cam.position, tgt); const r = off.length() * this.camZoom, th = Math.atan2(off.x, off.z) + this.camYaw, ph = clamp(Math.acos(off.y / off.length()) - this.camPitch, 0.12, 1.5); cam.position.set(tgt.x + r * Math.sin(ph) * Math.sin(th), Math.max(0.5, tgt.y + r * Math.cos(ph)), tgt.z + r * Math.sin(ph) * Math.cos(th)); }
     cc.fov = damp(cc.fov, L.fov + (back ? 9 : 0) + Math.min(5, Math.abs(vx) * 0.55), 3, dt); cam.fov = cc.fov; cam.aspect = asp; cam.lookAt(tgt); cam.updateProjectionMatrix();
   }

@@ -29,7 +29,7 @@ export function startController() {
   const head = s => { const p = s.players[s.me]; return p ? `<div class="ch" style="--pc:${CSS[s.me]}"><b>${esc(p.n)}</b><span>${p.p} Pkt</span></div>` : ''; };
   const board = s => s.players.map((p, i) => `<div class="tr ${i === s.me ? 'me' : ''}" style="--pc:${CSS[i]}"><b>${esc(p.n)}</b><span>${p.p} Pkt</span></div>`).join('');
   function render(s) {
-    const k = s.view + '|' + s.cur + '|' + s.phase + '|' + s.me + '|' + (s.frei ? 1 : 0); if (k === key) return; key = k; mask = 0;
+    const k = s.view + '|' + s.cur + '|' + s.phase + '|' + s.me + '|' + (s.frei ? 1 : 0) + (s.auto ? 1 : 0); if (k === key) return; key = k; mask = 0;
     if (s.view === 'end') { put(`${head(s)}<div class="hs hint">${esc(s.say || '')}</div><div class="tbl">${(s.order || []).map((i, n) => `<div class="tr ${i === s.me ? 'me' : ''}" style="--pc:${CSS[i]}"><em>${n + 1}.</em><b>${esc(s.players[i].n)}</b><span>${s.players[i].p} Pkt</span></div>`).join('')}</div>`); return; }
     if (s.view !== 'game') { put('<div class="info">Warte aufs Spiel …</div>'); return; }
     if (s.cur !== s.me && !s.par) { put(`${head(s)}<div class="info">${esc(s.players[s.cur].n)} ist dran – ${esc(s.cname)}</div><div class="tbl">${board(s)}</div>`); return; }
@@ -37,7 +37,7 @@ export function startController() {
     if (s.phase === 'count') { put(`${head(s)}<div class="bigt">3 · 2 · 1</div><div class="info">Halte dich bereit …</div>`); return; }
     if (s.phase === 'run') {
       put(`<div class="cpad">${STICK_HTML}<div class="cacts">${DUCK_HTML}<div class="ccol">${GRAB_HTML}${JUMP_HTML}</div></div></div>`); let sm = 0, jm = 0, dm = 0, gm = 0, vx = 0, vy = 0; const upd = () => setMask(s.frei ? packVec(jm | dm | gm, vx, vy) : sm | jm | dm | gm);
-      if (s.frei) { root.querySelector('.act.grab').hidden = true; root.querySelector('.act.grab').style.display = 'none'; root.querySelector('.act.duck span:last-child').textContent = 'Hechten'; }
+      if (s.frei || s.auto) root.querySelector('.act.grab').style.display = 'none'; if (s.frei) { root.querySelector('.act.duck span:last-child').textContent = 'Hechten'; }
       stick(root.querySelector('.stick'), m => { sm = m; upd(); }, (x, y) => { vx = x; vy = y; if (s.frei) upd(); });
       hold(root.querySelector('.act.main'), () => { jm = 4; upd(); }, () => { jm = 0; upd(); });
       hold(root.querySelector('.act.duck'), () => { dm = 8; upd(); }, () => { dm = 0; upd(); });
