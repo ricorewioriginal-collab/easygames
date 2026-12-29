@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "35691206f42d",
- "generated": "2026-12-29T02:31:38+01:00",
- "commit": "7e0ab4500787d7562854ac665c5fc16d3b970ec9",
+ "version": "b31ec474ed2f",
+ "generated": "2026-12-29T02:33:11+01:00",
+ "commit": "8491081cdc706774834ffad1278cbcc8899034ea",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -2248,8 +2248,8 @@
   },
   {
    "p": "anmacha-funkparcours/modi.js",
-   "s": 29536,
-   "h": "c00505f1910c3288fc9429acc0a660304d015e409ec27fdf480790c9a46c5900"
+   "s": 29758,
+   "h": "f6eb8b650245e7fd80ce44badd97501ef39b14b3e7e46936201519c2fdb33539"
   },
   {
    "p": "anmacha-funkparcours/netz.js",
@@ -2283,8 +2283,8 @@
   },
   {
    "p": "anmacha-funkparcours/style.css",
-   "s": 41542,
-   "h": "e7a56d156700fb0e46078ad41e8560f1b520b8997c7bcd5758b895618bdf92ce"
+   "s": 41644,
+   "h": "6604f3f3caf9389e30b0444c1a41ae2f7ede10fc8d72244fe0cd40763e2daba5"
   },
   {
    "p": "anmacha-funkparcours/sw.js",
@@ -26269,7 +26269,7 @@
   {
    "p": "sync/catalog.json",
    "s": 246590,
-   "h": "53cc68154a2cf40ff850ea45bacc94c6801bb4c339dee17601ed7bbb149e286f"
+   "h": "56f3a73df054b0a376b8da1daf83389fd9b61f8074b31f726bd49c7038f758f4"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",

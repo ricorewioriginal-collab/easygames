@@ -276,3 +276,4 @@ kbd.gp.x{background:#2a6bd8;border-color:#1b4a99}
 .top .rinfo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}@media (max-width:480px){.top .rinfo{min-width:92px}.top{gap:5px}.top .rinfo b{font-size:15px}}
 #game.burg #pad .act.grab{display:none}#game.burg #pad .acts{grid-template-columns:auto auto;grid-template-areas:"m s" "d j"}
 @media (orientation:portrait){.cpad .cacts{flex-direction:column;align-items:center;gap:14px}.cpad .stick{--s:min(48vw,220px)}.cpad .act.main{--s:min(38vw,170px)}}
+#game:has(#film.bars:not([hidden])) .top,#game:has(#film.bars:not([hidden])) #mhud{visibility:hidden}
