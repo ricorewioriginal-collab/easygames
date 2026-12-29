@@ -228,6 +228,9 @@ export class OnlineTransport implements Transport {
     this.client.sendBinary(data);
   }
   leave(): void {
+    if (this.lostTimer) clearTimeout(this.lostTimer);
+    this.lostTimer = null;
+    this.onClose = null;
     this.client.send({ t: 'leaveMatch' });
     remove('reconnect');
     this.client.endMatch();

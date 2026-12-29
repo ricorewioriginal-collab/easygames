@@ -79,7 +79,10 @@ export class Input {
     if (this.canvas && !this.pointerLocked && !('ontouchstart' in window && navigator.maxTouchPoints > 0 && this.lastDevice === 'touch')) {
       try {
         const r = (this.canvas as HTMLElement & { requestPointerLock: (o?: unknown) => Promise<void> | void }).requestPointerLock({ unadjustedMovement: true });
-        if (r && typeof (r as Promise<void>).catch === 'function') (r as Promise<void>).catch(() => this.canvas!.requestPointerLock());
+        if (r && typeof (r as Promise<void>).catch === 'function') (r as Promise<void>).catch(() => {
+            const q = this.canvas!.requestPointerLock() as unknown as Promise<void> | undefined;
+            q?.catch?.(() => undefined);
+          });
       } catch {
         this.canvas.requestPointerLock();
       }

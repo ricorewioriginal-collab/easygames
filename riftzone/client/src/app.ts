@@ -15,7 +15,7 @@ import { load, save } from './core/storage';
 import { Game } from './game/game';
 import type { Session } from './game/session';
 import { LocalTransport } from './net/local';
-import { LIVE_CODES, P2PHost, guestSocket, isCode, normCode } from './net/p2p';
+import { LIVE_CODES, P2PHost, peekLive, guestSocket, isCode, normCode } from './net/p2p';
 import { OnlineClient, serverHttpUrl, type LeaderEntry, type LobbyMsg, type PartyMember, type PrivateLobby } from './net/online';
 import { LobbyStage } from './render/preview';
 import { preloadHumans } from './render/humans';
@@ -87,6 +87,7 @@ export class App {
     this.mode = { ...DEFAULT_MODE, ...load<Partial<ModeChoice>>('mode', {}), kind: 'offline' };   // Start immer offline mit Bots; online wählt man im Menü
     if (!MODES[this.mode.mode]) this.mode.mode = 'br';
     if (this.mode.mode === 'br' && !this.mode.build) this.mode.mode = 'zero';   // alte Einstellung „ohne Bauen“
+    this.watchLive();
     this.friends = load<Friend[]>('friends', []);
     this.online.onStatus = (s, reason) => {
       this.onlineState = s;
@@ -640,13 +641,12 @@ export class App {
   // ---------------- Live-Insel ----------------
 
   /** Suche nach der Live-Insel: erst als Gast auf den festen Räumen anklopfen, sonst selbst Gastgeber werden */
-  private live: { mode: 'live' | 'meet'; i: number; step: 'guest' | 'host' | 'play'; free: string[]; timer: ReturnType<typeof setTimeout> | null; run: number } | null = null;
-  private liveRun = 0;
+  private live: { mode: 'live' | 'meet'; i: number; step: 'guest' | 'host' | 'play'; codes: string[]; free: string[]; known: boolean; tries: number; timer: ReturnType<typeof setTimeout> | null } | null = null;
 
   async goLive(mode: 'live' | 'meet'): Promise<void> {
     if (this.live && this.live.step !== 'play') return;
     if (this.p2p) this.leaveRoom(false);
-    this.live = { mode, i: -1, step: 'guest', free: [], timer: null, run: ++this.liveRun };
+    this.live = { mode, i: -1, step: 'guest', codes: [], free: [], known: false, tries: 0, timer: null };
     this.liveScreen('Suche die Live-Insel …');
     if (settings.data.serverUrl && this.onlineState === 'open') {
       this.online.send({ t: 'live.join', mode });
@@ -654,12 +654,13 @@ export class App {
     }
     this.online.disconnect();
     this.onlineState = 'off';
-    this.liveNext();
+    await this.liveSearch();
   }
 
   private liveScreen(text: string): void {
     const L = this.live;
     if (!L || this.game) return;
+    this.stage.stop(); // verdeckt: Rechenzeit für den Verbindungsaufbau
     this.current = () => undefined;
     this.set(
       h(
@@ -682,23 +683,38 @@ export class App {
     this.showLobby();
   }
 
-  /** nächster fester Raum; sind alle leer, eröffnet dieses Gerät die Insel */
+  /** nachsehen, welche Inseln offen sind; dann der Reihe nach beitreten, sonst selbst eine eröffnen */
+  private async liveSearch(): Promise<void> {
+    const L = this.live;
+    if (!L) return;
+    const codes = LIVE_CODES[L.mode];
+    const p = await peekLive(codes).catch(() => null);
+    if (this.live !== L) return;
+    L.step = 'guest';
+    L.i = -1;
+    L.codes = (p ? p.open : [...codes]).filter((c) => c !== this.avoid);
+    this.avoid = '';
+    L.free = p ? p.free : [];
+    L.known = !!p;
+    this.liveNext();
+  }
+
+  /** nächster offener Raum; ist keiner mehr da, eröffnet dieses Gerät die Insel */
   private liveNext(full = false): void {
     const L = this.live;
-    if (!L || L.step === 'play') return;
+    if (!L || L.step !== 'guest') return;
     if (L.timer) clearTimeout(L.timer);
     if (this.p2p) {
-      if (!full) L.free.push(this.p2p.code);
+      if (!full && !L.known) L.free.push(this.p2p.code);
       this.p2p = null;
       this.online.disconnect();
     }
-    const codes = LIVE_CODES[L.mode];
-    if (++L.i >= codes.length) {
+    if (++L.i >= L.codes.length) {
       void this.liveHost();
       return;
     }
-    this.p2p = { role: 'guest', code: codes[L.i]!, host: null };
-    L.timer = setTimeout(() => this.liveNext(), 9000);
+    this.p2p = { role: 'guest', code: L.codes[L.i]!, host: null };
+    L.timer = setTimeout(() => this.liveNext(), 24000);
     this.onlineState = 'off';
     this.connectOnline();
   }
@@ -710,45 +726,63 @@ export class App {
     this.liveScreen('Gerade ist niemand da – du eröffnest die Insel. Wer jetzt auf „Live“ tippt, landet bei dir.');
     const host = new P2PHost(this.heights);
     let code = '';
-    let lib = true;
-    for (const c of L.free.length ? L.free : LIVE_CODES[L.mode]) {
+    let taken = false;
+    for (const c of L.free) {
       try {
-        if (await host.listenAt(c)) {
-          code = c;
-          break;
-        }
+        if (await host.listenAt(c)) code = c;
+        else taken = true;
       } catch {
-        lib = false;
-        break;
+        /* Vermittler nicht erreichbar */
       }
-      if (this.live !== L) break;
+      break;
     }
-    if (this.live !== L) {
-      host.stop();
-      return;
-    }
+    if (this.live !== L) return host.stop();
     if (!code) {
       host.stop();
-      if (lib && L.run < 3) {
-        // jemand war schneller: noch einmal als Gast versuchen
-        L.run++;
-        L.i = -1;
-        L.free = [];
-        L.step = 'guest';
-        this.liveNext();
-        return;
-      }
-      // kein Netz: Insel trotzdem spielen, nur ohne andere
-      this.live = null;
-      toast('Keine Verbindung zu anderen – du spielst die Insel mit Bots', 4500);
-      const R = MODES[L.mode];
-      this.launch(new LocalTransport(defaultConfig({ mode: L.mode, teamSize: 1, build: R.build, maxPlayers: R.players, timeOfDay: 13 }), profile.data.name, this.lookCos(), this.heights), false, R.name, L.mode);
+      if (taken && ++L.tries < 4) return this.liveSearch(); // jemand war schneller: dort mitspielen
+      this.liveAlone(L.mode);
       return;
     }
+    host.keepLive();
     host.onError = (msg) => toast(msg, 4000);
     this.p2p = { role: 'host', code, host };
     this.onlineState = 'off';
     this.connectOnline();
+  }
+
+  /** kein Netz: Insel trotzdem spielen, nur ohne andere */
+  private liveAlone(mode: 'live' | 'meet'): void {
+    this.live = null;
+    toast('Keine Verbindung zu anderen – du spielst die Insel mit Bots', 4500);
+    const R = MODES[mode];
+    this.launch(new LocalTransport(defaultConfig({ mode, teamSize: 1, build: R.build, maxPlayers: R.players, timeOfDay: 13 }), profile.data.name, this.lookCos(), this.heights), false, R.name, mode);
+  }
+
+  /** Raum, dessen Gastgeber gerade eingefroren ist */
+  private avoid = '';
+  private lastTick = -1;
+  private lastTickAt = 0;
+  private hiddenAt = 0;
+  /** Live-Wächter: friert das Gerät des Gastgebers ein (App im Hintergrund), zieht die Insel um */
+  private watchLive(): void {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.hiddenAt = Date.now();
+      else {
+        this.lastTickAt = Date.now();
+        // Gastgeber war länger weg: die anderen sind schon umgezogen, also dort wieder einsteigen
+        if (this.live?.step === 'play' && this.p2p?.role === 'host' && Date.now() - this.hiddenAt > 15000) this.liveClosed();
+      }
+    });
+    setInterval(() => {
+      const t = this.game?.session.latest?.tick ?? -1;
+      if (t !== this.lastTick || document.hidden || this.live?.step !== 'play' || this.p2p?.role !== 'guest' || !this.game?.session.latest) {
+        this.lastTick = t;
+        this.lastTickAt = Date.now();
+      } else if (Date.now() - this.lastTickAt > (this.game.session.results ? 24000 : 8000)) {
+        this.avoid = this.p2p.code;
+        this.liveClosed();
+      }
+    }, 1000);
   }
 
   /** Verbindung weg: beim Suchen weiter zum nächsten Raum, im Spiel zieht die Insel auf ein anderes Gerät um */
@@ -812,7 +846,7 @@ export class App {
         this.p2pAsk = 0;
         if (this.live) {
           if (this.live.timer) clearTimeout(this.live.timer);
-          this.live.timer = setTimeout(() => this.live?.step === 'guest' && this.liveNext(), 8000);
+          this.live.timer = setTimeout(() => this.live?.step === 'guest' && this.liveNext(), 9000);
           this.online.send({ t: 'live.join', mode: this.live.mode });
           return;
         }
@@ -954,7 +988,7 @@ export class App {
     void Promise.all([new Promise((r) => setTimeout(r, 60)), Promise.race([loadSurfaces(false, false), new Promise((r) => setTimeout(r, 6000))])]).then(() => {
       // inzwischen abgebrochen oder umgezogen
       if (id !== this.launchId) return void transport.leave();
-      let game: Game;
+      let game: Game | null = null;
       try {
         game = new Game({
           renderer: this.R,
@@ -964,7 +998,7 @@ export class App {
           ui: this.ui,
           colors: this.colors,
           onEnd: (r, selfId, winner, session) => this.onMatchEnd(r, selfId, winner, session, online, label),
-          onExit: (reason) => this.exitGame(reason),
+          onExit: (reason) => void (this.game === game && this.exitGame(reason)),
           openSettings: (onClose) => this.showSettings(() => {
             this.screen?.remove();
             this.screen = null;

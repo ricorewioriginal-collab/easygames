@@ -46,6 +46,35 @@ export function loadPeer(): Promise<PeerCtor> {
   return libP;
 }
 
+interface FireApi {
+  uid(): Promise<string>;
+  get(path: string): Promise<{ h?: string; t?: number } | null>;
+  write(path: string, data: Record<string, unknown>, pre?: Record<string, unknown>): Promise<unknown>;
+}
+const fire = (P: PeerCtor): FireApi | null => (P as unknown as { firebase?: FireApi }).firebase ?? null;
+
+/** Live-Inseln: Der Gastgeber meldet sich jede Minute; danach gilt der Raum als verlassen (übernehmbar erst nach 15 min). */
+const LIVE_BEAT = 60000;
+/** Welche festen Räume sind gerade offen, welche frei? null = Vermittler kann das nicht beantworten. */
+export async function peekLive(codes: readonly string[]): Promise<{ open: string[]; free: string[] } | null> {
+  const f = fire(await loadPeer());
+  if (!f) return null;
+  try {
+    const me = await f.uid();
+    const docs = await Promise.all(codes.map((c) => f.get('p2p/' + P2P_PREFIX + c)));
+    const open: string[] = [],
+      free: string[] = [];
+    docs.forEach((d, i) => {
+      const age = d ? Date.now() - (d.t ?? 0) : Infinity;
+      if (!d || d.h === me || age > 15 * 60000) free.push(codes[i]!);
+      else if (age < LIVE_BEAT * 2.5) open.push(codes[i]!);
+    });
+    return { open, free };
+  } catch {
+    return null;
+  }
+}
+
 /** Verbindung im Stil eines WebSockets */
 class Sock implements SockLike {
   readyState = 0;
@@ -150,6 +179,22 @@ export class P2PHost {
       return true;
     }
   }
+
+  /** Live-Insel: jede Minute ein Lebenszeichen und durchgehend zügig nach neuen Mitspielern sehen */
+  keepLive(): void {
+    void loadPeer().then((P) => {
+      const f = fire(P);
+      const beat = async (): Promise<void> => {
+        const p = this.peer as unknown as { via?: string; _act?: number } | null;
+        if (this.stopped || !p) return clearInterval(this.beatT);
+        if (p.via !== 'firebase' || !f) return;
+        p._act = Date.now() - 130000;
+        await f.write('p2p/' + P2P_PREFIX + this.code, { h: await f.uid() }, { exists: true }).catch(() => undefined);
+      };
+      this.beatT = setInterval(() => void beat(), LIVE_BEAT);
+    });
+  }
+  private beatT: ReturnType<typeof setInterval> | undefined;
 
   private accept(c: PeerConn): void {
     const id = this.next++;
