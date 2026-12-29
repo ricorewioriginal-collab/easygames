@@ -9,6 +9,18 @@
    ]
   },
   {
+   "t": "Zusammen spielen, auch ohne Internet",
+   "p": [
+    "Im Titelbild auf „Zusammen“ tippen oder im Menü „Zusammen spielen“ öffnen."
+   ],
+   "list": [
+    "Zu zweit an einem PC, Laptop oder TV: Der Bildschirm teilt sich. Spieler 2 drückt am zweiten Controller Start oder nimmt die Pfeiltasten (Enter = Aktion, Strg rechts = Springen, Punkt = Tanzen, Shift rechts = Rennen).",
+    "Mehrere Geräte, bis zu acht: Alle gehen ins selbe WLAN oder in den Hotspot eines Handys. Ein Gerät tippt auf „Runde starten“, das andere auf „Mitmachen“ und scannt den QR-Code. Danach zeigt es seinen eigenen Code zurück.",
+    "Hat das erste Gerät keine Kamera, tippst du dort den kurzen Code ab.",
+    "Beendet das erste Gerät die Runde, spielen alle anderen allein weiter."
+   ]
+  },
+  {
    "t": "Start",
    "steps": [
     "Gib auf dem Titelbild deinen Namen ein (2 bis 16 Zeichen) oder lass ihn leer – dann bekommst du einen Gastnamen. Unpassende Namen werden automatisch ersetzt.",
@@ -1257,7 +1269,7 @@
  "faq": [
   {
    "q": "Brauche ich Internet?",
-   "a": "Ja. RicoReWi World ist eine Live-Welt mit allen Spielern; ohne Internet lässt sie sich nicht betreten."
+   "a": "Nur beim ersten Mal, damit alles geladen wird. Danach startet das Spiel auch ohne Internet, und über „Zusammen spielen“ könnt ihr euch im selben WLAN oder Hotspot direkt verbinden. Radio, Charts, Chat der Homepage und die gemeinsame Live-Welt brauchen Internet."
   },
   {
    "q": "Kann ich mit Fremden chatten?",

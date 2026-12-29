@@ -5,7 +5,7 @@
 //   multi  = Mehrspieler/Duell/Splitscreen auf einem Gerät
 //   tvParam = Das Spiel kennt den Parameter ?tv (öffnet direkt die Lobby mit QR-Code für den Fernseher)
 window.EASYGAMES_MODES = {
-  'tausend-banner': { multi: true },
+  'tausend-banner': { multi: true, online: true },
   'concrete-pulse': { multi: true },
   'anmacha-undercover': { online: true },
   'spinwelten': { online: true },
@@ -26,7 +26,7 @@ window.EASYGAMES_MODES = {
   'ricopoly': { online: true, multi: true },
   'partyverse': { online: true, multi: true },
   'pride-city': { online: true },
-  'ricorewi-world': { online: true },
+  'ricorewi-world': { online: true, multi: true },
   'riftzone': { online: true },
   'taschi': { online: true },
   'saftblitz': { multi: true },

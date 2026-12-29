@@ -8,14 +8,15 @@
   {
    "id": "tausend-banner",
    "title": "Tausend Banner – Krieger der Drei Höfe",
-   "desc": "Einer gegen tausend: 3D-Schlachten-Action in einem erfundenen alten China mit Hunderten Soldaten auf dem Feld. Elf Helden mit acht Waffenarten, Ketten aus Schlag und Wucht, Drachenzorn, Block, Rolle und Schlachtross. Drei Feldzüge mit 15 Schlachten auf 6 Karten: Lager erobern, Tore öffnen, Offiziere besiegen, Verbündete retten. Dazu freie Schlacht, Prüfung mit 1.000 Gegnern, endlose Wellen, Schmiede, vier Schwierigkeitsgrade und geteilter Bildschirm für zwei. Handy, PC, TV und Controller.",
+   "desc": "Einer gegen tausend: 3D-Schlachten-Action in einem erfundenen alten China mit Hunderten Soldaten auf dem Feld. Elf Helden mit acht Waffenarten, Ketten aus Schlag und Wucht, Drachenzorn, Block, Rolle und Schlachtross. Drei Feldzüge und elf Heldenwege mit zusammen 48 Schlachten auf 10 Karten: Lager erobern, Tore öffnen, Offiziere besiegen, Verbündete retten. Online zu zweit über zwei Geräte oder am geteilten Bildschirm. Dazu seltene Waffen mit Eigenschaften, Tagesaufträge, Schlacht des Tages, Prüfung mit 1.000 Gegnern, endlose Wellen und Schmiede. Handy, PC, TV und Controller.",
    "icon": "🐉",
    "img": "tausend-banner/card.jpg",
    "bg": "linear-gradient(145deg,#0f4a52,#d03a22 55%,#e2b453)",
    "glow": "rgba(208,58,34,.55)",
    "path": "tausend-banner/",
    "modes": {
-    "multi": true
+    "multi": true,
+    "online": true
    },
    "multiplayer": true,
    "guide": {
@@ -32,8 +33,8 @@
      "Heb dir den Drachenzorn für Offiziere auf. Währenddessen bist du unverwundbar."
     ]
    },
-   "size": 10374137,
-   "files": 127,
+   "size": 10470592,
+   "files": 131,
    "offline": true,
    "cloud": {
     "game": "tausend-banner",
@@ -2777,7 +2778,8 @@
    "glow": "rgba(255,61,139,.55)",
    "path": "ricorewi-world/",
    "modes": {
-    "online": true
+    "online": true,
+    "multi": true
    },
    "multiplayer": true,
    "guide": {
@@ -2796,8 +2798,8 @@
      "Mit der Radio-Box im Shop spielt dein Lieblingssender auch in deiner Wohnung."
     ]
    },
-   "size": 72317883,
-   "files": 672,
+   "size": 72366525,
+   "files": 674,
    "offline": true,
    "cloud": {
     "game": "ricorewi-world",

@@ -1,0 +1,21 @@
+/* Tausend Banner – Tagesaufträge (drei je Tag, für alle gleich) und Erfolge. */
+import { seedRng, dayKey } from './wege.js';
+import { HEROES } from './cast.js';
+// Fortschritt je Schlacht aus dem Ergebnis r: { ko, off, cap, hits, win, rank, hero, wave, diff, story, time, weapon, net }
+const Q = [
+  ['ko', n => `Besiege ${n.toLocaleString('de-DE')} Gegner`, [400, 600, 800], r => r.ko], ['off', n => `Besiege ${n} Offiziere`, [8, 12], r => r.off], ['cap', n => `Erobere ${n} Lager`, [8, 12], r => r.cap],
+  ['win', n => `Gewinne ${n} Schlachten`, [2, 3], r => r.win ? 1 : 0], ['hits', n => `Schaffe eine Trefferkette von ${n}`, [150, 250], r => r.hits, 'max'], ['fast', () => 'Gewinne eine Schlacht in unter 10 Minuten', [1], r => r.win && r.story && r.time < 600 ? 1 : 0],
+  ['rank', () => 'Erreiche Rang A oder S', [1], r => 'SA'.includes(r.rank) && r.rank ? 1 : 0], ['wave', n => `Erreiche Welle ${n} in „Letzte Mauer“`, [5, 7], r => r.wave || 0, 'max'], ['one', n => `Besiege ${n} Gegner in einer einzigen Schlacht`, [200, 300], r => r.ko, 'max']
+];
+const START = HEROES.filter(h => !h.unlock);
+export function quests(key = dayKey()) { const r = seedRng('auftrag' + key), P = Q.slice(), out = []; while (out.length < 2) { const q = P.splice(r() * P.length | 0, 1)[0]; if (out.some(o => (o.k === 'ko' && q[0] === 'one') || (o.k === 'one' && q[0] === 'ko'))) continue; const n = q[2][r() * q[2].length | 0]; out.push({ k: q[0], n, t: q[1](n), f: q[3], max: q[4] === 'max' }); } const h = START[r() * START.length | 0]; out.push({ k: 'held', n: 1, t: `Gewinne eine Schlacht mit ${h.name}`, f: e => e.win && e.hero === h.id ? 1 : 0, hero: h.id }); return out; }
+export const PAY = [120, 120, 160], BONUS = 300;
+export function fresh(d, key = dayKey()) { return d && d.d === key && Array.isArray(d.q) && d.q.length === 3 && d.q.every(Number.isFinite) ? { d: key, q: d.q, c: Array.isArray(d.c) ? d.c : [], b: d.b ? 1 : 0, s: d.s ? 1 : 0 } : { d: key, q: [0, 0, 0], c: [], b: 0, s: 0 }; }
+export function progress(D, r) { const L = quests(D.d), done = []; L.forEach((q, i) => { const was = D.q[i], v = Math.max(0, Math.round(q.f(r) || 0)); D.q[i] = Math.min(q.n, q.max ? Math.max(was, v) : was + v); if (was < q.n && D.q[i] >= q.n) done.push(q.t); }); return done; }
+/* Erfolge im easygames-Standard (cloud/README.md): erscheinen auf der gemeinsamen Erfolge-Seite */
+export const ACH = [
+  ['erster', '🏁', 'Erster Sieg', 'Gewinne eine Schlacht.', c => c.wins >= 1], ['hof1', '🏯', 'Aschenthron', 'Schließe einen Feldzug ab.', c => c.finals >= 1], ['hof3', '👑', 'Drei Höfe', 'Schließe alle drei Feldzüge ab.', c => c.finals >= 3], ['weg1', '📜', 'Eine eigene Geschichte', 'Beende einen Heldenweg.', c => c.ways >= 1], ['weg11', '📚', 'Elf Geschichten', 'Beende alle Heldenwege.', c => c.ways >= 11],
+  ['ko1k', '⚔️', 'Tausend Banner', 'Besiege insgesamt 1.000 Gegner.', c => c.S.ko >= 1000], ['ko10k', '🌪️', 'Zehntausend', 'Besiege insgesamt 10.000 Gegner.', c => c.S.ko >= 10000], ['ko50k', '🐉', 'Drache des Schlachtfelds', 'Besiege insgesamt 50.000 Gegner.', c => c.S.ko >= 50000], ['kette', '🔗', 'Kettenmeister', 'Schaffe 500 Treffer in Folge.', c => c.S.best.hits >= 500], ['t1000', '⏱️', 'Einer gegen tausend', 'Besiege 1.000 Gegner in 10 Minuten.', c => c.S.best.t1000 > 0], ['welle10', '🧱', 'Die Mauer steht', 'Erreiche Welle 10.', c => c.S.best.wave >= 10],
+  ['rangS', '🥇', 'Makellos', 'Erreiche Rang S.', c => Object.values(c.S.done).some(d => d.rank === 'S')], ['lv50', '⭐', 'Meister der Waffe', 'Bringe einen Helden auf Stufe 50.', c => Object.values(c.S.heroes).some(h => h.lv >= 50)], ['legende', '🗡️', 'Legendär', 'Besitze eine legendäre Waffe.', c => c.S.bag.some(i => i.r === 4)], ['tage7', '📅', 'Eine Woche im Dienst', 'Erledige an 7 Tagen alle Tagesaufträge.', c => c.S.days >= 7], ['duo', '🤝', 'Zwei Banner', 'Gewinne eine Schlacht zu zweit.', c => c.S.duo >= 1]
+];
+export function achieve(c) { const K = 'anmacha-gameach.tausend-banner', neu = []; let u = {}; try { u = JSON.parse(localStorage.getItem(K) || '{}').u || {}; } catch (e) { u = {}; } for (const [id, , t, , f] of ACH) if (!u[id] && f(c)) { u[id] = Date.now(); neu.push(t); } try { localStorage.setItem(K, JSON.stringify({ t: 'Tausend Banner', d: ACH.map(([id, icon, title, desc]) => ({ id, icon, title, desc })), u })); } catch (e) { /* ohne Speicher */ } return { neu, u }; }

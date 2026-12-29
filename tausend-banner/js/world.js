@@ -12,7 +12,8 @@ const fbm = (x, y) => noise2(x, y) * 0.55 + noise2(x * 2.1 + 7, y * 2.1) * 0.3 +
 
 /* ---------- Gemeinsame Ressourcen (einmal laden) */
 const texs = {}; let nature = null; const TL = new T.TextureLoader(); let aniso = 4; export const setAniso = n => { aniso = n; for (const k in texs) if (texs[k].anisotropy !== n) { texs[k].anisotropy = n; texs[k].needsUpdate = !!texs[k].image; } };
-export function tex(name, srgb = true) { const k = name; if (texs[k]) return texs[k]; const t = TL.load(url('tex/' + name + '.webp')); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = aniso; if (srgb) t.colorSpace = T.SRGBColorSpace; return (texs[k] = t); }
+const wartet = new Set(); export const texReady = () => Promise.all([...wartet]); // alle angeforderten Oberflächen geladen (oder fehlgeschlagen)
+export function tex(name, srgb = true) { const k = name; if (texs[k]) return texs[k]; let t; const p = new Promise(ok => { t = TL.load(url('tex/' + name + '.webp'), ok, undefined, ok); }).then(() => wartet.delete(p)); wartet.add(p); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = aniso; if (srgb) t.colorSpace = T.SRGBColorSpace; return (texs[k] = t); }
 export async function loadNature() {
   if (nature) return nature; const g = await new Promise((res, rej) => new GLTFLoader().load(url('nature.glb'), res, null, rej)); nature = {}; g.scene.updateMatrixWorld(true);
   for (const root of [...g.scene.children]) { const n = root.name.replace('p_', ''), parts = []; root.traverse(o => { if (o.isMesh) { const ge = o.geometry.clone(), p = ge.attributes.position, m = new M4().copy(root.matrixWorld).invert().multiply(o.matrixWorld), pos = new Float32Array(p.count * 3), nor = new Float32Array(p.count * 3), v = new V3(), nm = new T.Matrix3().getNormalMatrix(m); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m).toArray(pos, i * 3); v.fromBufferAttribute(ge.attributes.normal, i).applyMatrix3(nm).normalize().toArray(nor, i * 3); } ge.setAttribute('position', new T.BufferAttribute(pos, 3)); ge.setAttribute('normal', new T.BufferAttribute(nor, 3)); parts.push({ geo: ge, mat: o.material, crown: /krone/.test(o.name) }); } }); nature[n] = parts; }
@@ -32,7 +33,7 @@ export function merge(list) {
 /* ---------- Baumeister: sammelt Flächen je Material */
 const c3 = new T.Color();
 class Arch {
-  constructor() { this.m = {}; this.stack = [new M4()]; }
+  constructor() { this.houses = []; this.m = {}; this.stack = [new M4()]; }
   at(x, y, z, ry = 0, s = 1) { this.stack.push(new M4().multiplyMatrices(this.stack[this.stack.length - 1], new M4().compose(new V3(x, y, z), new T.Quaternion().setFromAxisAngle(new V3(0, 1, 0), ry), new V3(s, s, s)))); return this; }
   end() { this.stack.pop(); return this; }
   add(mat, g, color = '#fff', mtx) { const o = this.m[mat] || (this.m[mat] = { p: [], n: [], u: [], c: [], i: [] }), M = mtx ? new M4().multiplyMatrices(this.stack[this.stack.length - 1], mtx) : this.stack[this.stack.length - 1], N = new T.Matrix3().getNormalMatrix(M), b = o.p.length / 3, v = new V3(), p = g.attributes.position; c3.set(color); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(M); o.p.push(v.x, v.y, v.z); v.fromBufferAttribute(g.attributes.normal, i).applyMatrix3(N).normalize(); o.n.push(v.x, v.y, v.z); o.u.push(g.attributes.uv.getX(i), g.attributes.uv.getY(i)); o.c.push(c3.r, c3.g, c3.b); } if (g.index) for (let i = 0; i < g.index.count; i++) o.i.push(g.index.getX(i) + b); else for (let i = 0; i < p.count; i++) o.i.push(i + b); return this; }
@@ -47,6 +48,7 @@ class Arch {
     for (const a of [1, -1]) for (const b of [1, -1]) { let q0 = null; for (let i = 0; i <= 5; i++) { const q = pt(b > 0 ? 0 : 2, a * b, i / 5); if (q0) { const dx = q[0] - q0[0], dy = q[1] - q0[1], dz = q[2] - q0[2], L = Math.hypot(dx, dy, dz), g = new T.BoxGeometry(0.2, 0.2, L); this.add('roof', g, o.trim || '#caa24a', new M4().compose(new V3((q[0] + q0[0]) / 2, (q[1] + q0[1]) / 2 + 0.05, (q[2] + q0[2]) / 2), new T.Quaternion().setFromUnitVectors(new V3(0, 0, 1), new V3(dx, dy, dz).normalize()), new V3(1, 1, 1))); } q0 = q; } } return this;
   }
   house(w, d, h, o = {}) { // Säulenhalle mit Podest
+    { const e = this.stack[this.stack.length - 1].elements; this.houses.push({ x: e[12], z: e[14], a: e[0], b: e[2], c: e[8], d: e[10], w: w / 2 + 1, l: d / 2 + 1 }); }
     const red = o.red || '#a3281c', b = o.base ?? 0.6; this.box('stone', w + 2, b, d + 2, 0, b / 2, 0, '#d8d2c4'); this.box('stone', Math.min(4, w * 0.5), b * 0.5, 1.4, 0, b * 0.25, d / 2 + 1.6, '#cfc8b8'); this.box('plaster', w - 0.5, h, d - 0.5, 0, b + h / 2, 0, o.wall || '#e8dcc4');
     const nx = Math.max(2, Math.round(w / 2.6)), nz = Math.max(2, Math.round(d / 2.6)); for (let i = 0; i <= nx; i++) for (const s of [1, -1]) this.cyl('wood', 0.17, 0.16, h, -w / 2 + w * i / nx, b + h / 2, s * d / 2, red, 8); for (let i = 1; i < nz; i++) for (const s of [1, -1]) this.cyl('wood', 0.17, 0.16, h, s * w / 2, b + h / 2, -d / 2 + d * i / nz, red, 8);
     this.box('wood', w + 0.3, 0.32, d + 0.3, 0, b + h - 0.1, 0, red); this.box('gold', w + 0.36, 0.08, d + 0.36, 0, b + h - 0.3, 0, '#d8b060'); for (let i = 0; i < nx; i++) { const x = -w / 2 + w * (i + 0.5) / nx, c = i === (nx >> 1); this.box('wood', w / nx - 0.7, h * 0.72, 0.1, x, b + h * 0.4, d / 2 - 0.22, c ? '#6a1a12' : '#8a3a22'); for (let k = -1; k <= 1; k++) this.box('gold', 0.05, h * 0.68, 0.05, x + k * (w / nx - 0.8) * 0.33, b + h * 0.4, d / 2 - 0.16, '#d8b060'); }
@@ -82,6 +84,8 @@ export class Field {
   y(x, z) { let h = this.grid(this.h, x, z); if (this.map.rim === 'water') for (const w of this.ways) if (w.bridge && this.seg(w, x, z) < w.w / 2 + 0.6) { const t = (x - w.a.x) * w.dx + (z - w.a.z) * w.dz; h = Math.max(h, 0.35 + Math.sin(clamp(t / w.L) * PI) * 0.9); break; } return h; }
   // Hindernisse eintragen: Kreis im Abstandsfeld sperren
   solid(x, z, r) { this.block.push({ x, z, r }); }
+  // Liegt der Punkt in einem Haus? (für die Kamera)
+  inHouse(x, z) { for (const h of this.houses || []) { const dx = x - h.x, dz = z - h.z; if (Math.abs(dx) > 14 || Math.abs(dz) > 14) continue; if (Math.abs(dx * h.a + dz * h.b) < h.w && Math.abs(dx * h.c + dz * h.d) < h.l) return true; } return false; }
   // Punkt mit Radius ins begehbare Gebiet schieben
   push(p, r) { let hit = false; for (let k = 0; k < 3; k++) { const d = this.dist(p.x, p.z) + r; if (d <= 0) break; hit = true; const e = 0.8, gx = this.dist(p.x + e, p.z) - this.dist(p.x - e, p.z), gz = this.dist(p.x, p.z + e) - this.dist(p.x, p.z - e), l = Math.hypot(gx, gz) || 1; p.x -= gx / l * d; p.z -= gz / l * d; }
     for (const b of this.block) { const dx = p.x - b.x, dz = p.z - b.z, q = b.r + r; if (Math.abs(dx) < q && Math.abs(dz) < q) { const l = Math.hypot(dx, dz); if (l < q) { hit = true; const k = l || 0.01; p.x = b.x + (dx || 0.01) / k * q; p.z = b.z + dz / k * q; } } }
@@ -123,7 +127,7 @@ export class World {
     const me = new T.Mesh(g, m); me.receiveShadow = true; me.renderOrder = 1; this.g.add(me); this.ground = me;
   }
   arch() {
-    const f = this.f, a = this.A = new Arch(), r = this.r, rim = f.map.rim, T0 = this.team; const tier = this.th === THEMES.ash ? '#4a4e58' : this.th === THEMES.winter ? '#8a94a8' : '#5e7480', place = (n, ang, extra, fn) => { const x = n.x + Math.sin(ang) * (n.r + extra), z = n.z + Math.cos(ang) * (n.r + extra); fn(x, f.y(x, z), z, ang + PI); }, free = (n, ang, m = 0.5) => n.links.every(w => { const o = w.a === n ? w.b : w.a, q = Math.atan2(o.x - n.x, o.z - n.z); let d = Math.abs(((ang - q + PI * 3) % (PI * 2)) - PI); return d > m; });
+    const f = this.f, a = this.A = new Arch(); f.houses = a.houses; const r = this.r, rim = f.map.rim, T0 = this.team; const tier = this.th === THEMES.ash ? '#4a4e58' : this.th === THEMES.winter ? '#8a94a8' : '#5e7480', place = (n, ang, extra, fn) => { const x = n.x + Math.sin(ang) * (n.r + extra), z = n.z + Math.cos(ang) * (n.r + extra); fn(x, f.y(x, z), z, ang + PI); }, free = (n, ang, m = 0.5) => n.links.every(w => { const o = w.a === n ? w.b : w.a, q = Math.atan2(o.x - n.x, o.z - n.z); let d = Math.abs(((ang - q + PI * 3) % (PI * 2)) - PI); return d > m; });
     const best = n => { let b = 0, bd = -1; for (let i = 0; i < 48; i++) { const g = i / 48 * PI * 2; let m = 9; n.links.forEach(w => { const o = w.a === n ? w.b : w.a, q = Math.atan2(o.x - n.x, o.z - n.z); m = Math.min(m, Math.abs(((g - q + PI * 3) % (PI * 2)) - PI)); }); if (m > bd) { bd = m; b = g; } } return b; };
     for (const n of f.nodes) {
       const col = n.owner === 0 ? T0[0] : T0[1], ba = best(n); n.back = ba; const inner = (ang, d, fn, rad) => { const x = n.x + Math.sin(ang) * d, z = n.z + Math.cos(ang) * d; fn(x, f.y(x, z), z, ang + PI); if (rad) f.solid(x, z, rad); };
