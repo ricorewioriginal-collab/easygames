@@ -23,6 +23,7 @@
       if (!M.schiene || edge) for (let x = 0; x < C; x++) { const X = x + MG, t = tp[X]; if (t >= hh) continue; let n1 = 9; for (let k = 1; k < 6; k++) if (tp[X - k] > t + 8 || tp[X + k] > t + 8) { n1 = k; break; } const h2 = n1 < 6 ? 48 - (5 - n1) * 2 : 48; g.drawImage(edge, ((x0 + X) % 512 + 512) % 512, 0, 1, h2, x, Math.round(t) - 20, 1, h2); }
       return ch[n] = cv; };
   }
+  RS.gelaende = terrain;
   // ---------- Spiel ----------
   RS.welt = cfg => {
     const KEY = cfg.key || cfg.id, dir = cfg.gfx, SC = cfg.szenen, NM = []; Object.keys(SC).forEach(s => NM.push('himmel_' + s, s + '1', s + '2', s + '3')); [...new Set(Object.values(SC).map(s => s.b))].forEach(b => NM.push('boden_' + b, 'kante_' + b)); [...new Set(Object.values(SC).map(s => s.v))].forEach(v => NM.push('vorn_' + v)); NM.push('steg', 'dorn', 'ranke'); let A = null, tit = null;

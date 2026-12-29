@@ -4,7 +4,7 @@
   {
    "t": "Worum es geht",
    "p": [
-    "Die Retro Gamesuite ist eine Sammlung aus zwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level und Musik sind neu erfunden, bei den Märchenspielen stehen alte, freie Märchen Pate. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen.",
+    "Die Retro Gamesuite ist eine Sammlung aus einundzwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level und Musik sind neu erfunden, bei den Märchenspielen stehen alte, freie Märchen Pate. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen.",
     "Die Spiele sind auf lange Spielzeit gebaut: viele Level, Pokale, Geschichten mit Spielstand und dauerhafte Verbesserungen."
    ]
   },
@@ -27,6 +27,18 @@
     "B rollt als Dampfspurt durch Gegner, X in der Luft stampft auf den Boden.",
     "Y halten lässt Kalle rennen.",
     "50 Zahnräder geben ein Herz zurück. In jedem Level sind die Buchstaben D-A-M-P-F versteckt."
+   ]
+  },
+  {
+   "t": "Schuppenblitz",
+   "p": [
+    "Pippa Pangolin hat es eilig. 15 Läufe in fünf Welten mit Loopings, Hügeln, Schubplatten und Federpilzen. Jede Welt hat einen freien Lauf, ein Rennen gegen den Käfer Flitz und eine Flucht vor der Staubwelle."
+   ],
+   "list": [
+    "A springt, als Schuppenkugel wirft Pippa Gegner um.",
+    "B halten und loslassen: Wirbelstart aus dem Stand. Beim Laufen rollt B sie zusammen.",
+    "X in der Luft: Luftschub nach vorn.",
+    "Funken schützen vor einem Treffer. 50 im Ziel geben einen Stern."
    ]
   },
   {
@@ -272,7 +284,7 @@
   {
    "t": "Speichern, Sterne und Erfolge",
    "p": [
-    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt 26 Erfolge, die auch auf der Erfolge-Seite erscheinen."
+    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt 27 Erfolge, die auch auf der Erfolge-Seite erscheinen."
    ]
   }
  ],
