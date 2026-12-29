@@ -15,7 +15,6 @@ import { createBattle, runTurn, replace, replaceFoe, playerOptions, activeMon, t
 import { snapshot, applySnapshot, mirrorEvents, cleanChoices } from '../logic/link.js';
 import { maxHp, xpToNext, evolve, replaceMove, genderOf } from '../logic/monster.js';
 import { createCreature, displayScale } from '../engine/creatures.js';
-import { loadSpeciesModel } from '../engine/models.js';
 import { WEATHER, weatherText } from '../logic/traits.js';
 import { createCharacter, lookForRole } from '../engine/characters.js';
 import { vegetationGeometry, rockGeometry, MATERIALS } from '../engine/vegetation.js';
@@ -327,7 +326,6 @@ export class BattleScene {
     const indoor = !!opts.indoor;
     // 3D-Modelle beider Teams vorher laden (höchstens 4 s), damit niemand unsichtbar auftaucht
     const team0 = opts.playerTeam || save.team;
-    await Promise.race([Promise.all([...team0, ...(opts.foeTeam || [])].map(m => loadSpeciesModel(m.id).catch(() => null))), new Promise(r => setTimeout(r, 4000))]);
     const w = g.world;
     this.inWorld = !indoor && w.current?.type === 'region' && !!w.player && !opts.online && !opts.exhibition && !opts.raidShare;
     if (this.inWorld) this.buildWorldStage(opts); else this.buildStage(opts.region, indoor);

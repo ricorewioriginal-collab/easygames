@@ -43,4 +43,14 @@ export const LOOKS = [
   { id: 'sternengipfel', ambience: 'sky', horizon: 'summit', ground: 'crystal', leaf: 0x8a8ad0, leaf2: 0xd0c8ff, trees: {}, bush: 'moonbush', rock: 'marble', grass: 'crystal', tip: 0xffe6a0,
     decor: [['shard', 160], ['moonstone', 120]], motes: 'fireflies', sun: 0xffe8d0, amb: 0xd0c8ff, grade: { sat: 1.12, contrast: 1.08, gain: [1.02, 0.98, 1.06], lift: [0.012, 0.004, 0.03] }, aurora: 1, moon: 1.2 }
 ];
+// Natürliche Farben: kräftige Töne dämpfen, Gelbgrün Richtung Oliv – passend zu echten Menschen und Tieren
+export function natural(c, k = 0.62) {   // ohne three.js, damit die Tests in Node laufen
+  if (typeof c !== 'number') return c;
+  const r = (c >> 16 & 255) / 255, g = (c >> 8 & 255) / 255, b = (c & 255) / 255, x = Math.max(r, g, b), n = Math.min(r, g, b), d = x - n; let l = (x + n) / 2, h = 0, s = 0;
+  if (d > 1e-5) { s = l > 0.5 ? d / (2 - x - n) : d / (x + n); h = (x === r ? (g - b) / d + (g < b ? 6 : 0) : x === g ? (b - r) / d + 2 : (r - g) / d + 4) / 6; }
+  const gr = h > 0.16 && h < 0.42; if (gr) h += (0.235 - h) * 0.35; s *= gr ? k * 0.86 : k; l *= l > 0.8 ? 1 : gr ? 0.84 : 0.93;
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, f = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  return Math.round(f(h + 1 / 3) * 255) << 16 | Math.round(f(h) * 255) << 8 | Math.round(f(h - 1 / 3) * 255);
+}
+for (const L of LOOKS) { for (const k of ['leaf', 'leaf2', 'tip', 'blossom']) if (L[k] != null) L[k] = natural(L[k], k === 'blossom' ? 0.8 : 0.66); if (L.pal) for (const k in L.pal) if (typeof L.pal[k] === 'number') L.pal[k] = natural(L.pal[k], 0.8); if (L.grade) L.grade.sat *= 0.93; }
 export const lookOf = (r) => LOOKS[Math.max(0, Math.min(16, r | 0))];

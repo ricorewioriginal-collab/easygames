@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#5a7088}</style><script type=importmap>{"imports":{"three":"../vendor/three.module.min.js"}}</script><script type=module>
+import * as T from 'three';import {loadBodies} from '../js/rig.js';import {stylize} from '../js/gear.js';import {CAST,bewohner} from '../js/cast.js';import {Figur,held} from '../js/figur.js';import {preloadMon,Creature} from '../js/monster.js';
+const q=new URLSearchParams(location.search),S=new T.Scene();S.background=new T.Color('#5a7088');S.add(new T.HemisphereLight('#fff','#667',2.2));const d=new T.DirectionalLight('#fff',2.4);d.position.set(3,6,5);S.add(d);
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.toneMapping=T.ACESFilmicToneMapping;const c=new T.PerspectiveCamera(30,innerWidth/innerHeight,.1,100);c.position.set(0,1.4,+(q.get('z')||12));c.lookAt(0,.95,0);
+await loadBodies();stylize();const L=q.get('ids').split(','),F=[],A=q.get('a')||'stehen';await preloadMon(['dornthron']);
+L.forEach((id,i)=>{let f;const x=(i-(L.length-1)/2)*+(q.get('gap')||1.1);if(id[0]==':'){const[,a,n]=id.split(':'),D=bewohner(a,+n);f=new Figur(S,D.look,D)}else{const D=CAST[id];f=new Figur(S,D.look,{...D,trail:'#fff'});if(D.unter){const m=new Creature(D.unter,{});S.add(m.g);m.g.position.x=x;window.M=m}}f.pos.x=x;f.yaw=+(q.get('ry')||0);f.play(A);F.push(f)});
+for(let i=0;i<+(q.get('n')||40);i++){F.forEach(f=>f.update(1/60,1));window.M?.update(1/60)}r.render(S,c);window.READY=1;</script>

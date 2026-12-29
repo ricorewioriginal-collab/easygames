@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script><script type=module>
+import * as T from 'three'; import {loadNature,texReady,uTime} from '../js/kit.js'; import {World} from '../js/welt.js'; import {PUNKT,WC} from '../js/weltdaten.js';
+const q=new URLSearchParams(location.search),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.shadowMap.enabled=true;document.body.append(r.domElement);
+await loadNature();const s=new T.Scene(),t0=performance.now(),W=new World({shadow:2048,motes:200,grass:1,trees:1},r,{});W.attach(s);console.log('build ms',performance.now()-t0|0);await texReady();uTime.value=3;const c=new T.PerspectiveCamera(42,innerWidth/innerHeight,.1,700);
+let i=0;for(const id of q.get('p').split(',')){const p=PUNKT[id]||{x:+id.split('_')[0],y:+id.split('_')[1]},X=p.x*WC,Z=p.y*WC,z=+(q.get('z')||22),up=+(q.get('up')||.75);for(let k=0;k<20;k++)W.update(.1,3,X,Z,0);c.position.set(X,W.y(X,Z)+(p.luft?11:0)+z*up,Z+z);c.lookAt(X,W.y(X,Z)+(p.luft?11:0)+1.5,Z);r.render(s,c);r.render(s,c);console.log(id,'calls',r.info.render.calls,'tris',r.info.render.triangles);const a=document.createElement('img');a.src=r.domElement.toDataURL('image/jpeg',.9);window['S'+i++]=a.src}
+window.READY=1;
+</script>

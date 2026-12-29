@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "Aetherion – Chronik der Sphären",
+  "name": "Aetherion – Das Lied der Vergessenen",
   "short_name": "Aetherion",
   "lang": "de",
   "start_url": "./",
@@ -10,8 +10,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#090d38",
-  "theme_color": "#0d1351",
+  "background_color": "#040710",
+  "theme_color": "#060a17",
   "categories": [
     "games"
   ],

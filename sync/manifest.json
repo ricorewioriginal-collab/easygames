@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "c332e7dbbce5",
- "generated": "2026-12-29T06:57:52+01:00",
- "commit": "868a8e956524f5cb1cd43cd4074c2d501fbdde35",
+ "version": "95859a74f485",
+ "generated": "2026-12-29T15:55:19+01:00",
+ "commit": "3a44c1a390d7c63b8991796d5532cdad11da937d",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -7852,869 +7852,1189 @@
    "h": "1ee209e94f768166d6eef56f6c5b67b8da1b0e8aded702116d7ed6c4dbe2f816"
   },
   {
-   "p": "anmacha-quest-rpg/anleitung.html",
-   "s": 17743,
-   "h": "efd43718a61552ff8240e4e7b4d9d23bbdc21db6248aad013132fabd4b4619cb"
+   "p": "anmacha-quest-rpg/assets/fonts/OFL-Cardo.txt",
+   "s": 4372,
+   "h": "8e28b778b6e1a7ff9ca72f4dee2d53120aa2856dc1bfd0be44307e365b0e45bb"
   },
   {
-   "p": "anmacha-quest-rpg/assets/cinzel-latin-700-normal-C-gK7hA8.woff",
-   "s": 17524,
-   "h": "83ea41e439a253b4d436cc895d07a0d47f714c4816a23e86df35c442eddffafb"
+   "p": "anmacha-quest-rpg/assets/fonts/OFL-FiraSans.txt",
+   "s": 4370,
+   "h": "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd"
   },
   {
-   "p": "anmacha-quest-rpg/assets/cinzel-latin-700-normal-Dkw14w9r.woff2",
-   "s": 15184,
-   "h": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+   "p": "anmacha-quest-rpg/assets/fonts/cardo-400.woff",
+   "s": 34832,
+   "h": "c3885f48f36d332035adeff50cbe11e0c4bfbcc8c11c7a67a123a5ed8ffc8f12"
   },
   {
-   "p": "anmacha-quest-rpg/assets/cinzel-latin-900-normal-BI3z7Tow.woff2",
-   "s": 14804,
-   "h": "87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7"
+   "p": "anmacha-quest-rpg/assets/fonts/cardo-700.woff",
+   "s": 24180,
+   "h": "002da12f2eaf9bb61f41315e5b5bb5e29e22c49d260e4f38a5e3918a62c375a7"
   },
   {
-   "p": "anmacha-quest-rpg/assets/cinzel-latin-900-normal-t_fSDEbn.woff",
-   "s": 17064,
-   "h": "d5d566551cd1e60b0572567c2ed5fd4c24a28d2ee9863cbb58d47bd03afe9d5f"
+   "p": "anmacha-quest-rpg/assets/fonts/fira-500.woff",
+   "s": 46280,
+   "h": "ba64c314ad154720f55ca975382395683871fd6825de0818d65df56d317f9a65"
   },
   {
-   "p": "anmacha-quest-rpg/assets/index-CitjQBdG.css",
-   "s": 417,
-   "h": "950fb90df6cb3745e31e3f7b566090d8e47ffd84f24f3e6b9a0a3d89ab1ea926"
+   "p": "anmacha-quest-rpg/assets/fonts/fira-600.woff",
+   "s": 48280,
+   "h": "b56dd68d83d4b60619a9569bbc446b243e546b0fa72c9fd8ad1fe1fa6121e4c7"
   },
   {
-   "p": "anmacha-quest-rpg/assets/index-D_Z213PD.js",
-   "s": 856044,
-   "h": "096093ed7956f1a61a4717b62edb1676a04d5efd8dda2dcced4f1de0a4c39e25"
+   "p": "anmacha-quest-rpg/assets/fonts/fira-800.woff",
+   "s": 48664,
+   "h": "b9b730cf1daab967d9e2dfb7494ba689933621396bbf0ba4c818071e50526712"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/bat.bin",
+   "s": 286940,
+   "h": "e4dd348dc3bc396b32ede89b6a228765d46d45b7029152c687acc250970daf32"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/beetle.bin",
+   "s": 356344,
+   "h": "7ad5e55727d1630dfe361b96b10803d41e4f6658e46a6aecba5d6db8bcafdbbe"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/boar.bin",
+   "s": 373716,
+   "h": "181a4e6052b6299d801e5d3b9d7f2ec880ddce2753c732eb01820f68f34ca66d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/crab.bin",
+   "s": 306960,
+   "h": "3373e86a33605b9f61b082441c2c68cb560eb801766f3231bc0096d9d0743bfc"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/dornthron.bin",
+   "s": 467196,
+   "h": "678a145ff0f572f6b7a5257eff07349cdbf8f232159c5fe078c00d515800c7ea"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/drake.bin",
+   "s": 676536,
+   "h": "b4cfab098c032bc07563dd221bab0419d5232921c2db360233ba1390b88ac194"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/eye.bin",
+   "s": 301412,
+   "h": "6172cdbe277c973e825479728f3f2373d1dbcac17174c22578502c7958ee516e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/frog.bin",
+   "s": 294412,
+   "h": "6f57d6903542f922dd12ca37ff880a77377fcd85cfcb13fadc17016e6ecac8f5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/frostling.bin",
+   "s": 167784,
+   "h": "a5d2265962f8657735f9afa2c1a16facd6a0f67dd153674be67e15832d1e5545"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/glut1.bin",
+   "s": 337840,
+   "h": "015239030e5da32df7100161f6c15b44e379ad4ca5710f777ed16e5ad560b822"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/glut2.bin",
+   "s": 415156,
+   "h": "270175a82b93f6c75bc9b9ff014b64b0995311ff17055dc4c937b4487f4e2233"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/glut3.bin",
+   "s": 400008,
+   "h": "3aecd2f0760901ff6caf4ea000b7d6ded1efb2281ffd8925d7fec77c06a6d077"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/golem.bin",
+   "s": 357652,
+   "h": "6173eaa66078229631339a5abce2c698ece2660b73422e7e375ededce746e367"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/harpy.bin",
+   "s": 310800,
+   "h": "a1659d4b02fa3a677eb7b614c9d981faba404f2a6434b7c9c2ab31c56c64d1c7"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/herz.bin",
+   "s": 208956,
+   "h": "0a2080a137fa58db620f64cba47356b0807effad7ff4f75ec6540a061fb885ae"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/imp.bin",
+   "s": 322108,
+   "h": "1c8f09faf943157c0d8490e0288be4d74e16d7ac257dfe761aee25c6f0292351"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/jelly.bin",
+   "s": 181344,
+   "h": "f98a65ab960a7bb900ccdd4788af5bf75756256d57466e57c6325ee485ddcbf5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/licht1.bin",
+   "s": 324236,
+   "h": "d2f28204983840f0b8010dab3a35118fb35a588989cf8862346ff5ab45e4f52e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/licht2.bin",
+   "s": 460448,
+   "h": "e4aeeeeb64276a4736e2e2f9e6b5bd8fd90482110262a4551107f1dfebe9e5a6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/licht3.bin",
+   "s": 446616,
+   "h": "af5699b20e0f4c373ce7f309982e2c060ce20139b64b8ec568232528ced792d0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/lizard.bin",
+   "s": 356708,
+   "h": "848166aa7ba6537973f01e440404f1cec54718a2ad86510752f169cbf5f1577f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/maw.bin",
+   "s": 340060,
+   "h": "4032c3181a1a5c6ae6343d6f8c736aa1d147d5642c7b3265c7d8cca599cb05b6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/mimic.bin",
+   "s": 339796,
+   "h": "042b25ff0b3babc9de0babf4a69cbdceeb616458fdfd352d10f186e5e7672063"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/moos1.bin",
+   "s": 344996,
+   "h": "3667bd6b7b5343e3ad70f4c323e7ecc84fa1dc6979498071e3716c2bb2f48f7e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/moos2.bin",
+   "s": 394628,
+   "h": "ac4d3fb19504c0a6515d65d318ee7e483c3bf353b8f421e74a82b9818150147d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/moos3.bin",
+   "s": 384388,
+   "h": "d602d6cee267bc2937ea223abaa7666514154befe488e122e6a1e28d8675d069"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/nihl.bin",
+   "s": 573080,
+   "h": "beed4193365931723422fcd6f712708da3cdbb5bea2f19d9c50bcc29f75fa9f8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/ogre.bin",
+   "s": 313036,
+   "h": "7818bdf4b4de65f1a30e160c5e94ec1365d1b7910b72be803d09a059245a94d3"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/pyrax.bin",
+   "s": 721208,
+   "h": "4b56564f87c61b8eec5b5327125a077ff4839c1ee962a2a0a65284fecbfbbf38"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/schatten1.bin",
+   "s": 339120,
+   "h": "2eb19533e071b178997cb78fc625441b7708484ac8dad543ebcab4cd1307e172"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/schatten2.bin",
+   "s": 424952,
+   "h": "48360f84a50f009e19f10799dd0ca6fb1f50cde83663a8db331f9deffa1a1e65"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/schatten3.bin",
+   "s": 409804,
+   "h": "0131ba04833bdc045219c1f18a7cf6fced19e2c829189e7e890dc799cb38efff"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/scorpion.bin",
+   "s": 346368,
+   "h": "aa9fdff517e9b85b8222f4b78d6931a89a0a9bcd5fa6ba024a88f9c920986f9e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/serpent.bin",
+   "s": 357264,
+   "h": "be8a4398a4797398a82c7cbdaf0c7fc3f671011b30a95f71d398e7447b0bc2d8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/shroom.bin",
+   "s": 359068,
+   "h": "908760e86355d9ba222c57520cc82943a50ed820875610dd02341869d082875b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/slime.bin",
+   "s": 290092,
+   "h": "ffcab262c12ef270ac4980dab35e6c26e66f5a984170ae4d5eaaaa7b4809874c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/spider.bin",
+   "s": 412052,
+   "h": "b1b23bc1e57f9f694a55535eab502e5baa4431fed987c7e4c5aef00dc0c288be"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/stein1.bin",
+   "s": 352964,
+   "h": "07d80c8c39f5fea8a3a15ec21ddab991487ce8041489d8b439345a9d16b5fd52"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/stein2.bin",
+   "s": 420980,
+   "h": "8d2df8e5266ff7032d720049d770e797d1cd62f4c0d1970a9de7133ae7c72207"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/stein3.bin",
+   "s": 416016,
+   "h": "970c8072f9cfd10ed43948f5bb5f167e93e8168c04143c08791201f83627f15d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/sturm1.bin",
+   "s": 339812,
+   "h": "04bc25c9bf13eca70b6f23c0fe73b33260e21622a29afa0a1775a8704fedf04e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/sturm2.bin",
+   "s": 457832,
+   "h": "3978b8fced4bd28d01fc65583cc16ae06b67025ae8274d3f447844e896c5b098"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/sturm3.bin",
+   "s": 440568,
+   "h": "cfbcee9f1abdae4ed8e3d73ce30a2237a51faedb3d9274356a8f84e8f36dab62"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/treant.bin",
+   "s": 455616,
+   "h": "8e55375296374170ba37740e881d0fe229866be5399dd7958b748e6955a165be"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/vorgal.bin",
+   "s": 579272,
+   "h": "ab2fc8800996a5294dec7940a58ef3280f375f2e344ceac98b0e285ffaeb3e9b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/welle1.bin",
+   "s": 389584,
+   "h": "f02926dd22693a806441a90f611d1b7683caeaa8a7de676f5408da9ea9847a80"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/welle2.bin",
+   "s": 427796,
+   "h": "510ec93c8136a9ee6df23dd5367b62facc318ac1b3acb3e8c59ee3cb4a6d8332"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/welle3.bin",
+   "s": 422280,
+   "h": "6155691db90be99014ca3a1526c76e1f0b6762232da221ddf2fce03a2feb35ea"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/wisp.bin",
+   "s": 173780,
+   "h": "bfba43f515d22619cdb642a4f26eb2397df761c4874982b791356d3196dd7d54"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/wolf.bin",
+   "s": 418580,
+   "h": "af21383497c1a41e9f85f27e3cdc7ff20d1dcfc098eb8aafbba8baee237ce1a5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/abschied.mp3",
+   "s": 1762925,
+   "h": "0940dbdeb5c469da750318f1016184ac1f1ebcfa189160a6168ff03983c9ab12"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/abspann.mp3",
+   "s": 3401776,
+   "h": "0e1c1ba4ac40c9b8f87e9171759b0a9db861fe0d09b635ac3bab292cbbe3ba2d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/beitritt.mp3",
+   "s": 221569,
+   "h": "06ab55b57b665ad5a75d58e5f90a58a335f5023ae9a0e953a3db488350802967"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/boss.mp3",
+   "s": 1461326,
+   "h": "2f78a2359fb68d72a4a5d6a4db3ed4ef17abb867861da45d654bd87fc00fc6a6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/ende.mp3",
+   "s": 532305,
+   "h": "54de935a05e0a915610a3a8d7e3fa3e9788ccfcad864d8e19fd5e2b596c1a878"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/fest.mp3",
+   "s": 1679905,
+   "h": "28d99c48451d311120c3877c8a1fd7cf54e08ee5260bb81147b11db2dc494c4c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/finale.mp3",
+   "s": 1900759,
+   "h": "4a7ce740d24469a9045ce6df0da119a8de609e8c49459361339811eaaa60261f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/flug.mp3",
+   "s": 1584961,
+   "h": "527652ff0437c75109381b59eac5b82883fc1083f438064c5c138f5b3d629cf9"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/frost.mp3",
+   "s": 1569802,
+   "h": "6b622a6c0d19eac01cc095f5ca55cf52a573789fa6f16a75a89cda12663f5699"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/fund.mp3",
+   "s": 118327,
+   "h": "2eb75faf2aa101ddd716d33cd554a064fd61ec259479ec85378a336acc8b0327"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/gefahr.mp3",
+   "s": 894251,
+   "h": "8b1dd5272958723e3afb5e175b31fad4f25b93f9223407f91fab2a4513dc4eaa"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/glut.mp3",
+   "s": 1700810,
+   "h": "9a7a9840106b2913427c6d28ad81d6a44b3d6fde39db3cb595bc7702e8bd5815"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/hafenau.mp3",
+   "s": 1263391,
+   "h": "028ba318cf05a90f45970372f84b6964c4465b8b723ccbefe8adb7cf247c1204"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/hoehle.mp3",
+   "s": 1634060,
+   "h": "ed773da567c7ad50383db950e8e5980b2c24378f86d76596ec39d0f73ccd42c3"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/isra.mp3",
+   "s": 1800669,
+   "h": "33da0f172bc5c50a9d4500a6b56e5ab71c21c29bab22acd67671c27c0e7032d4"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/kampf.mp3",
+   "s": 1545535,
+   "h": "f525a7d0d6335591090ac43244507502795991ef1bf3576b0212e74db5b95a62"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/kapsel.mp3",
+   "s": 155465,
+   "h": "7cc1499c21f4b7866f7b82240f11acbcd19b4c809a0919eacad3751ee833a427"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/laenge.json",
+   "s": 444,
+   "h": "c0879cfba0432d424bebbe88620fd3e145507eba0afe97ce11c45218c848be04"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/lindmark.mp3",
+   "s": 1434773,
+   "h": "95f73cebb999f339111a59e09d351cf30ce39f168a0726f38dc6e8369367f878"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/rast.mp3",
+   "s": 242237,
+   "h": "2fda563de3b9a3463934cd20dd996321ecda09f01bd48ffae3c88b44afb4e96b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/ruine.mp3",
+   "s": 1387244,
+   "h": "0972f5cfa6f785e6d4adbc67323ac54b651404eda93d5ebecbe6a15191011878"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/sieg.mp3",
+   "s": 283291,
+   "h": "3ffde45237ee70789510818eeb186e17928fb4f1e9ebc227326006aff58bbac0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/stille.mp3",
+   "s": 1731005,
+   "h": "c1d284aceb4c86e40b19cbd4a55198646f8a20d77882672eb8a76e2c809ea140"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/tiefe.mp3",
+   "s": 1619091,
+   "h": "c2458d0a9de527a1e4bbcd8f10592ca2593a9ef931a515c7a587c08acd81497e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/titel.mp3",
+   "s": 2608580,
+   "h": "74fb1ff963974a2408a7d9d340ac389f3741f8196c35345f45eee95e02e0864d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/welt.mp3",
+   "s": 1585051,
+   "h": "9af3b213b9c20bf78effc936cf0630e6dc74cc4c96c7549fe90c7ccba87e365a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/nature.glb",
+   "s": 2470200,
+   "h": "e80a87bfcac66310288d0e33b78ea340486078ed291ca8a4efcd622c24efa998"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/airship.mp3",
+   "s": 151345,
+   "h": "0342bf72fae30136a25400587c3bbf61457b161dc65990d4e37746ba12c59d05"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ambient.mp3",
+   "s": 384984,
+   "h": "8602dbdeb37a9b05448cdcaa37209524f056342bc39aa1db3f4c127ceb73dfe7"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/begegnung.mp3",
+   "s": 55587,
+   "h": "0f8fd7f82cdfeb618c58f67a4f30ed01960a5d9ad07fd570f01580825436770a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/block1.mp3",
+   "s": 3387,
+   "h": "f72ac4461c9c832530e9f07f95e68cd16ba542993463344cd292c2a4f5e613cf"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/block2.mp3",
+   "s": 3387,
+   "h": "c808d4fa78b8b1d8acc331bba05de5a1a869775e593f23386eb2009e5322ea85"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/bow.mp3",
+   "s": 3805,
+   "h": "037704166fc249fca65ca2bdf8d4b80a20b5826b8cead7545df7dffd3ff0bb04"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/bruch.mp3",
+   "s": 53513,
+   "h": "1bd5d34dbb5236e40e9b4515cbf738a7ffbaec621b4f8ae4ad829bb6eb303bf4"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/chest.mp3",
+   "s": 24809,
+   "h": "00b637c545470a6d934b70ec6a0f2199264ff2ad92c78351621c39cbec543bd6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/clash1.mp3",
+   "s": 4641,
+   "h": "5a7ea8514fadef8d42c9cf582bff645202a0b3f634f9e925e99f754a354d11b6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/clash2.mp3",
+   "s": 4641,
+   "h": "c65fd8a3fb14692fa65d16915719ff340e21d273de5a6cacef797261b7eaede6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/click.mp3",
+   "s": 1925,
+   "h": "74f27f869fc5d1c52f945d107fa2d745e33825011a53cdd205afd6db52f33dd5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/climb-1.mp3",
+   "s": 6627,
+   "h": "6bee472c6c9cfbaf5e02caa840f6f8920eaac38b8463769141c0fc893e2dd788"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/cry1.mp3",
+   "s": 3178,
+   "h": "0d1133f7a0b4dff2f7920d2dea3f740b4354db03e9ef2f7eb57da64ed52dd418"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/cry3.mp3",
+   "s": 4014,
+   "h": "f9d9fcb1a41540d90273c173827951552e30d78c94eac8536478bfa28b21aaa8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/cry5.mp3",
+   "s": 2551,
+   "h": "8cd7555f5d46a2eb3f6524bd26b905a79c2c1d1d057d035a3ccc085ed1a69472"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/door-1.mp3",
+   "s": 11956,
+   "h": "3fa72910c0c2bbcf6a32a1feb6016e27ec35080a0203463cda553cf664efa1d6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_fire.mp3",
+   "s": 7776,
+   "h": "578cd84f6f5d73ee98fcac8a74b1365991cb4685c9b84c90e31c72ab52aa493a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_ice.mp3",
+   "s": 7776,
+   "h": "5c740338b4edea4232791fe7ec5c92b69e1c464f5ed0a66bb39c8d565d7fc249"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_light.mp3",
+   "s": 7776,
+   "h": "d662853d0d300f0922f8e15d44bc31663f921599e78687c0a260a1d1f424fe09"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_none.mp3",
+   "s": 7776,
+   "h": "0fcb73b3defdd521cd0051ac282d4a458075e3c25fddb860ed1ccd8dfb0a443a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_thunder.mp3",
+   "s": 7776,
+   "h": "9805b38d11b130df42d3981f07e596ab21f577c27e8c502ec05a0ec415a896bb"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_wind.mp3",
+   "s": 7776,
+   "h": "e02a73dec36b70e2b6553d3b2d5c0d8a994d816b1c2d43d91b9412a11004bdb1"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/explosion-1.mp3",
+   "s": 39228,
+   "h": "6e6fe160e16d2cdda57407919b37e322b6830444bf0274ae272bb77074ea7eca"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/falsch.mp3",
+   "s": 33602,
+   "h": "cd5e4513a99a31f6d051eacce632af2612821b1f5ecd32822cdbf9853343f32c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/flucht.mp3",
+   "s": 32432,
+   "h": "08dfdf76bcc8dfebeb58da0a408ad6b970ea26cfda2e58d8e338b1a352e82864"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/geloest.mp3",
+   "s": 60686,
+   "h": "f7630063a5144d5aff20d155dc777a20e23bbbfd8bde6be9cf2ea2b4a2ab0a8c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/gong.mp3",
+   "s": 36615,
+   "h": "b3fffe8a9aaee64454e3f3725c3c0c45e8ad34be6eec968a51851957031635e8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/gut.mp3",
+   "s": 27401,
+   "h": "9396c804c931a9b984d7549cd71bc7554df49d862db5a375ea7ad4fbe9eaf710"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/harvestStone-1.mp3",
+   "s": 4747,
+   "h": "2649c889a0b9d8e320642fe646b649efd8d0c645d71566a2b47c6cacf39cf393"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/harvestStone-2.mp3",
+   "s": 4433,
+   "h": "f72fbf4be0d615d494fee62d5c623afb468119518da1ac120997de895d07ac5a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/harvestWood-1.mp3",
+   "s": 6941,
+   "h": "070493741e1be22ea0f9ac0c78f9cd1f629a7992bc5a962b611166e1881a696c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/heal.mp3",
+   "s": 22301,
+   "h": "a8a673cb7bda619fbaf5805252c8afa15d760584c2c31993c2eac86e794c7c68"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/heavy1.mp3",
+   "s": 4641,
+   "h": "0780612fe6af32cbff1856e9305d96465126af26ec94d4603e0dffb9d1e9c5e3"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/heavy2.mp3",
+   "s": 4641,
+   "h": "b34664c49de99a3afc26397419199c14bcb832ee0102b09b55afbc6ba3972f87"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hit1.mp3",
+   "s": 2342,
+   "h": "2fffdfaf044c38ce29249abb4f15ed1f0c934c18f034a9eeeecf2ce6ede5cdea"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hit2.mp3",
+   "s": 2342,
+   "h": "3bafd68b5a1d7d9b9f3300590c2e4ac512f8dc33a3e3571a6f790fcadc90ce9b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hit3.mp3",
+   "s": 2342,
+   "h": "e0a0b8a027719a3e3aa4b49ad7f4e322d6a63b392b0cfcd62187d28c096109ef"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hover.mp3",
+   "s": 1612,
+   "h": "de28c4373e0d8699c6281a85bf089c793705cc769525c341a2f13f2eca9bb5a6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hurt-1.mp3",
+   "s": 5060,
+   "h": "0c60ad929bf5f31377d7998359c7d3d3b73d60b1e3d308d4f7562336bb99676c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/item.mp3",
+   "s": 6104,
+   "h": "feb1721ac5e29ea8aa582f2719cf21c21687bcb3379701540b4c7018c3b03602"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/knock.mp3",
+   "s": 6627,
+   "h": "c5dd40f84a22ec7e7ec33cd4141b2518edeeca846c1c89d6fe9214b9dc4738ff"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/laden.mp3",
+   "s": 69750,
+   "h": "dc7c1d7fda70cbfdf4257f8b1bbb546556138f1481b82987aa3896d73054174e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/land.mp3",
+   "s": 7881,
+   "h": "3b2d41863d9184d5461810eaf2b0a00ef14555491f91ad4739f050c43af0269d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/musou.mp3",
+   "s": 13418,
+   "h": "895cdcc125fa5297cff6ebb4c0fe8efaabe861b465cd601a81e8b1ced295f764"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/perfekt.mp3",
+   "s": 33846,
+   "h": "281414bbde46f5ec959ba0e428cebf1ae6f7fe9b3855b60a6b3226d17ffa1183"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/phase.mp3",
+   "s": 78443,
+   "h": "7ad99cf7c442046f535306f13ae5d1adb39b199f1cf20f1b1568a7f5992ccacd"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/pickup-1.mp3",
+   "s": 4747,
+   "h": "51eccaac494b375954ced01d89beb7e7e7363ab99a0c93db3a0ef5cfcf1692b0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/pickup-2.mp3",
+   "s": 4120,
+   "h": "0f50beee731248404924a6eaffb8ed1e4c80d7ce31332adc23eba45a07883c93"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/rain.mp3",
+   "s": 321036,
+   "h": "0b92d40ea73fc33d44460c4ac8b328134d213bcb5d25610aae670772d99bfb26"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/schalter.mp3",
+   "s": 41182,
+   "h": "e4c16adbc57e21f165bab1bc8dfb4a01eef7d217e0a96e55acf302c92d978d1c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/schlaf.mp3",
+   "s": 72103,
+   "h": "8bc8dc649cf614b5c8b91535e592d308a14361f0658aa3b887f5ef21564e86ba"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/shieldBreak.mp3",
+   "s": 12270,
+   "h": "ea0374207f7bd7a57f216955c1da52cb6ecfb7cd88d7aaf6c23b4c3f9bb2c520"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/slam.mp3",
+   "s": 9448,
+   "h": "f2f20664f7c24e46576b6dad0c25050d91860f8e62a203f1665e3a6574eab4c2"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/slide-1.mp3",
+   "s": 15091,
+   "h": "bc91b78e040428534ebfa08f7f7178afdab33c42f2219fa5d1ba1834b73ff830"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/speichern.mp3",
+   "s": 65064,
+   "h": "a00450e26f4131bc8b912a67ceae601a124dd528dda67b69cbb5ea4b242bbf1b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/splash.mp3",
+   "s": 20107,
+   "h": "8fcfb6354af41b14033fdd9ddb95132609e0d0a7314031f9eeedeb1c8cced6a2"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/step-1.mp3",
+   "s": 6000,
+   "h": "7e1e42e815ceed77a3b551b50b339fe093a04262825c7ca41de1f5e7d1002cf8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/step-2.mp3",
+   "s": 5687,
+   "h": "301afbc3fb7fbd9da6602608b3c6c0028612fe3de6a56bc82d8248a97546dffe"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/step-3.mp3",
+   "s": 4747,
+   "h": "af8ccad416a3e4005614dabe299a588600c24518490717c52a6cde09285face5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/storm.mp3",
+   "s": 289271,
+   "h": "a3235ef303a21f1bc20cd144a5ea48f5a56d1eb50d02fe0209dca522c1b2d8e8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/stufe.mp3",
+   "s": 56465,
+   "h": "d58e94e00de7296f4cc0f4cd3223a07ea37c556daccfd7d612c9b3384152b66d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/swing-1.mp3",
+   "s": 7568,
+   "h": "84c69e3b5b8f025c1900fd6bbcf0b1d25952cd42649ed7640fc0d1336d79f00b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/swing-2.mp3",
+   "s": 6314,
+   "h": "4aa1cadfa59674fadff2df644da3c363aaad45f7e361274a63202ff7f7b7017b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/throw.mp3",
+   "s": 6941,
+   "h": "e1a9cad4bef51cfaf45d158028d8ec090a509ba88e18d9be8c3474e7e1b67d9f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ton0.mp3",
+   "s": 54140,
+   "h": "50d4a3f873facba1c40c187b998d458c47db364d2f463c996e78b36959c15824"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ton1.mp3",
+   "s": 48280,
+   "h": "155b5486f50d457aef97b540ab6205de2c701b1e9ced5da4263ea86cfe1ffcc6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ton2.mp3",
+   "s": 48960,
+   "h": "39cd3536d870716ace96a65202bfe39318f8b657903284d91207ad14800cd859"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ton3.mp3",
+   "s": 44543,
+   "h": "5646f4dda7b1bc8aa5fdc5c99eb3c1464ac1909d4547ec3ad6a241719f81e118"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/truhe.mp3",
+   "s": 53382,
+   "h": "a8a42834d26caea09bd238a6c49f38f2340ed0c30e67670810097dce19c243fa"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/wind.mp3",
+   "s": 257088,
+   "h": "c0d0fe4140c19b5aa019812179fc8656239312a5d6df42dd7c1bf63b5c199efa"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/bark_d.webp",
+   "s": 243996,
+   "h": "9482103713a709bb4b2ea1dabd5f4f9d919f347b7bfb426e6e17cf9939b75b0f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/bark_n.webp",
+   "s": 103324,
+   "h": "4a5dcf42e652f2bff369b7e3169152fe6eb13f7442a14c6335c8846c3fc34947"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/brick_d.webp",
+   "s": 89112,
+   "h": "be91e85a6218113e919f330369eb4806ca217cb8446c5b3186bc1e8e417c759a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/brick_n.webp",
+   "s": 85372,
+   "h": "658bff1d849e1cfd742a0028a21bae53ef8ddbc8a653d7d75ef9307bcaf346d8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/cobble_d.webp",
+   "s": 137290,
+   "h": "ceb31e194e75dc1f2f3f33ee5f2ff43b2fb504a4fe614e82ec685937489d9276"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/cobble_n.webp",
+   "s": 51122,
+   "h": "94a667eca6fdb7ca5d33774bd55bb9961c6bbe6cfa1b3b944539378abab95150"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/coral_d.webp",
+   "s": 125854,
+   "h": "dcc10d4543d007b8bc09a54c8125e29b794252d6cca73bbd6c8d25377c22bd06"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/coral_n.webp",
+   "s": 96034,
+   "h": "bb0dcc730fdde5faab474b9d50a7c28e754116d259851f8985f603e050e4b98c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/forest_d.webp",
+   "s": 318498,
+   "h": "dfdf1436c02516bd3a3ef1a63cbbc2dffdd2db302c9f368d055b7c60aa168c3b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/forest_n.webp",
+   "s": 107698,
+   "h": "de326f46cfa1469a7d9545f19ac41a38a16271359fef3c4ded329a7eeaa5ff61"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/grass_d.webp",
+   "s": 169878,
+   "h": "4b131bee43500f5c6f8f622b1cbad490f1c7d7b722950073495171ff10b87567"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/grass_n.webp",
+   "s": 117220,
+   "h": "d573acec80fb0a1ea56933a01731f086d3e1a1de64978d7aae21f0314943820f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/marble_d.webp",
+   "s": 49738,
+   "h": "b1ac475b0ffc3ae247d9aaf07c856e687edf88d3847ba89829abde46a5b5bbdd"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/marble_n.webp",
+   "s": 2182,
+   "h": "dad707e7bab042c1712db80c2f1b96c582bead575985fb35a8216e30f5c3b852"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/mud_d.webp",
+   "s": 166644,
+   "h": "162910f1681df68228d0d221b2d6065a51b4039eafc8402bc452293878b1a930"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/mud_n.webp",
+   "s": 102526,
+   "h": "00ef7fa623d83ad159a2b419836d478a7d717c4bfd621f63934bf8d76d9c68d7"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/plaster_d.webp",
+   "s": 114668,
+   "h": "cbd5d3eea51bc074cb8f75736ce8b65eaab0ff23071e71b028babb32eac2561b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/plaster_n.webp",
+   "s": 72836,
+   "h": "3797efca1e808e067498e214709aea87e86b38032528efc168d4b710aeb55e24"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/rock_d.webp",
+   "s": 290812,
+   "h": "92d87e00d38f666a767d8645d449bbb049b34162f76ae155aa855308fe143592"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/rock_n.webp",
+   "s": 62932,
+   "h": "6d6b721348ea2d3a031f9d0d46ddb5f91e44005960a6e36d41487e5d50904922"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/roof_d.webp",
+   "s": 193706,
+   "h": "673eeb09724e439ebd39077a06e3137243d7579200178847651aac2c78535929"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/roof_n.webp",
+   "s": 82120,
+   "h": "6321204fcf13afa7ec42f667d38da0ce8c8055a60919ff167c09d1977e9497da"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/sand_d.webp",
+   "s": 228350,
+   "h": "a147763bf3cd0e91908b81efe49cacef934f2a5a02eb4255ad7eb87a6d835ee2"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/sand_n.webp",
+   "s": 83770,
+   "h": "8c1b077df5be243b888c9ba5537c814c28b8f1595cd7e486259e18563ca5ffce"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/slate_d.webp",
+   "s": 218998,
+   "h": "f03adc8f2d879ecc5640ddeac18297b32055a442fb4dfd523c24e20e67774810"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/slate_n.webp",
+   "s": 36602,
+   "h": "07df18b14db397ccfea346abb0bb0158c21f5ca570d3cf23f615999d08d8b745"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/snow_d.webp",
+   "s": 68318,
+   "h": "595ea41c1aeb5a37f143442478529d0fa36f1504c4492f5bc8ce6a5b0265fbf6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/snow_n.webp",
+   "s": 76440,
+   "h": "4ff8298961039c4c01573e986fbce400fb250cf9633528b9ce8ec9a44167a065"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/stone_d.webp",
+   "s": 176660,
+   "h": "5c6f7bf56f4becace000eea579993495a83e409ee4ca8b90c06f9d2fc538a1d5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/stone_n.webp",
+   "s": 98950,
+   "h": "b07f83f463ef91f8665cd1b74a7cc7b89af63224375f49ee3e624600ec645028"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/wood_d.webp",
+   "s": 89068,
+   "h": "976c1bc1c608fa1a51fbabd6f80f2f9b5b565505cb7454574f3ed3ebd97b01ad"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/wood_n.webp",
+   "s": 13960,
+   "h": "0db29fe0a41d6e0a4841b551d2d7a6f2dd2bac74d7e968ba41e907edb51dd9c0"
   },
   {
    "p": "anmacha-quest-rpg/card.jpg",
-   "s": 39831,
-   "h": "99e73c5f696015290346cf682493abf73a1bbf14bd49bc0e60d64b99c8866358"
-  },
-  {
-   "p": "anmacha-quest-rpg/env/spruit_sunrise_1k.hdr",
-   "s": 1500948,
-   "h": "38199a31e945906f6778431e989256a92d9d78b0cfc0f902accad9f5244bf50f"
+   "s": 146808,
+   "h": "e566464fa637f51742fa15ea3966369f468fdf3d95630eb00dd23ff10c67aa89"
   },
   {
    "p": "anmacha-quest-rpg/index.html",
-   "s": 26355,
-   "h": "734e0cd00e5d3f87450821f379a151e9ea13e0052b79248e0b6c6b15116b2889"
+   "s": 6849,
+   "h": "deef51137672d76e249c083c5257910b29286d865cb9992e21ba14e35039db4a"
   },
   {
-   "p": "anmacha-quest-rpg/logo.png",
-   "s": 211550,
-   "h": "30cb03305840f2fa66db8eb71ec9f3403d9b552019467c1a3718f6cc17748373"
+   "p": "anmacha-quest-rpg/js/anims.js",
+   "s": 40080,
+   "h": "84930e220ffb06e2f2444d8f694570eb2f1d324787b6d8bbfdc124694928d061"
   },
   {
-   "p": "anmacha-quest-rpg/logo.svg",
-   "s": 2318,
-   "h": "b8d1ef4975a6e906a86a8bc540eeffb2db1a55a67eb7cba42669519b999f21f4"
+   "p": "anmacha-quest-rpg/js/audio.js",
+   "s": 5589,
+   "h": "ccb5bdef358d764ef7589f50ba42f8bc2b5f9bda51c8fe10d0834ab9244f94cd"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/battleview.js",
+   "s": 37271,
+   "h": "3dc8c9f1bf4717a1786d8c1e10ccff6ec5479382b56f1b36ae9eb06eb66b69f7"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/bau.js",
+   "s": 18634,
+   "h": "6a380ce24968869aad3010707bd2b3219035471e68b63471bbb777453c57ffdb"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/cast.js",
+   "s": 9522,
+   "h": "f934773103e1efccb3c6bf07d9a72e9987ca46fc618789a70c482188be87905a"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/data.js",
+   "s": 33232,
+   "h": "c68606a47b1abeee66103bc1207993cf8e4cb19f28a3251f7fcdb97901e0b342"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/erfolge.js",
+   "s": 2740,
+   "h": "f3499823d402dc8635b440d0361b2b9ca47cb3fbe58604534d8b7a98830956ef"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/explore.js",
+   "s": 88382,
+   "h": "d89707662b962daad0e8d2fb4bc5ced30eb7a19ae313ad7977c81c6347f59da4"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/figur.js",
+   "s": 5726,
+   "h": "62bd344b230a2239342e7696b27c3c42a63bba78c6d1b411bf743b793a506e97"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/fx.js",
+   "s": 17244,
+   "h": "401f75c8db23167d70be7698f007ede107151ae5cbd7888740fc104cbbfa58c0"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/gear.js",
+   "s": 47202,
+   "h": "a8734115c9ccacd38a8c609c0250106b1d759e307112a0866f0742588f19ce3c"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/input.js",
+   "s": 6429,
+   "h": "fba670f33bbc32cd02c971134dda2c38ffcf049a3d4ebb805cf4b9f1412cda14"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/kit.js",
+   "s": 25214,
+   "h": "14b24839865fae8b6ad8c4c5a71444e00986bf3ba5c04f8e3d22feb832606470"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/level.js",
+   "s": 42887,
+   "h": "bb28f5bba67bebb4bdc4875eaa3d75cb43c182deba6df0f16037b5c848c5c16a"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/logic.js",
+   "s": 24339,
+   "h": "8d5e500333144f4213d8191172581371cef7031f84e8c9b55dce69ca5a345ceb"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/main.js",
+   "s": 29491,
+   "h": "6af3f02472e64d57be3fc1b0364b1b7ff9455769c2706214f0a719b069aec4b6"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/monster.js",
+   "s": 12588,
+   "h": "20452828e0d4461c0dd43c563115870e8d473b57dd6ab33b46ba015c84744f2e"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/nav.js",
+   "s": 7944,
+   "h": "34064a2d32a53a4ff978d7c32137df5147d97f85cf9b8b0e1803906162a25ba9"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/orte.js",
+   "s": 14741,
+   "h": "343c1788091706a342c340aadf94c81172ea295b4136806bbd4c5ba4812705c7"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/orte2.js",
+   "s": 17560,
+   "h": "50d581b6e2e09bd59640eeb4b99af215ff2fd0aeed789710bdde38ee0ebc8fda"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/raeume.js",
+   "s": 31038,
+   "h": "fe599f801ffd01b743f5a43bb664d10d6d2a5c6728773850363bd6698c536786"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/rausch.js",
+   "s": 582,
+   "h": "2c035ec182b47a660082fcdf020e79bf711fc04a7517af4449536dddea20dfbd"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/rausch2.js",
+   "s": 233,
+   "h": "07fdd070da1c8b1354634591d2aa03c7d5c4e1f51d79202a39ea9fca1777f06c"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/rig.js",
+   "s": 21076,
+   "h": "48b4ccb28cf17c5e320a55ccce4ab437f596ede0f2eb41c53df61278644609e8"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/save.js",
+   "s": 1491,
+   "h": "d027ce2b22f27a5e031141373ce757782ca31b3c1623660fcb5a1f6f35c7c1f9"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/story.js",
+   "s": 46814,
+   "h": "b993fea9cfc9f06a75a71fa52c7fd996e85dbfc73d64fdbaa0cb6ef46ed1a87d"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/tiefe.js",
+   "s": 4663,
+   "h": "dbb65a536c3719ed3af86851e2e73f1a9b9e563e4e256780431236214e4875c4"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/titel.js",
+   "s": 6255,
+   "h": "9777fab44e40376f695840875c5c8a3d042478613795bdf0236e87ea02de33fa"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/ui.js",
+   "s": 44069,
+   "h": "be593eb71f4e6c873b3bbb5a4d9be35a6f77080b50194fa3b72c5beddc6b56dd"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/welt.js",
+   "s": 17857,
+   "h": "249db8f8152ddae3cbbebc68b38e954b436a66b1033396b6e4650172f46b4a71"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/weltdaten.js",
+   "s": 8451,
+   "h": "a7c60f9793b79d98ce900d9bb262f53108497a041fdcf5e8e3384af87ab838c6"
   },
   {
    "p": "anmacha-quest-rpg/manifest.webmanifest",
-   "s": 798,
-   "h": "6870edadbca06a62fe3440e16209b29e4df9e1daac43743f61a0ccbc4a3e0b7f"
+   "s": 802,
+   "h": "7a81b472b2a1eeafb8d83725e13e6c379c2db57105ce7a99d0d1219a516b191f"
   },
   {
-   "p": "anmacha-quest-rpg/models/bestiary/Imp.glb",
-   "s": 1285352,
-   "h": "60df350ed13bd29d2cfe7f781a96819cadb839466a435aa0d44f20c4bc75323e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bestiary/Puglin.glb",
-   "s": 498136,
-   "h": "717878aef3ebc328baadf792c907f3213998371d92e8546b86758d5eac1dade3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_1Story_GableRoof_Mat.glb",
-   "s": 182636,
-   "h": "72efb0f6c8b03dca779757bc0bd0ebcf388680af53a55a7dac1dbe1ff65c2432"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_1Story_Mat.glb",
-   "s": 297680,
-   "h": "5eb8e1a47cfe9344b82ef6d3762e09bb15e7c6f1ef4b488f4a0b45de4e224982"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_1Story_Sign_Mat.glb",
-   "s": 257292,
-   "h": "2a0d1f5264761f694a3bac2a733f35f7f5851ad2ee3f027ed6cdedcb5c479117"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_2Story_GableRoof_Mat.glb",
-   "s": 339688,
-   "h": "2e8f81e1e91aa24f6c2c0099575ab3aa384dcbaa17f8d85fe0795b3bfa6e5fa0"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_2Story_Mat.glb",
-   "s": 387092,
-   "h": "0f86fcdd43a7fe6bbc9d1a511e27ac652b949d35d5f236143c8307515c6a6f91"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_2Story_Sign_Mat.glb",
-   "s": 343244,
-   "h": "e27e5ac585fcf5129efdec2fb75b9cf5baae4a1490f01374d19b3139c61aefa3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_2Story_Slim_Mat.glb",
-   "s": 301592,
-   "h": "a719cf22437577809b3020e807abbe0ab90af693bd9a5e475c731dd6943a30c8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/Textures/colormap.png",
-   "s": 10838,
-   "h": "bc492d755caf9e64924447f065681be0d5438a33cd0acddc72f3d00fd75893be"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/barrel.glb",
-   "s": 14096,
-   "h": "ca735e8eb8f9170b3d9413ee9e30a51cb275e9597b87e0b70dd5c02f404cea4d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/chest.glb",
-   "s": 34048,
-   "h": "64cc6c44786a0833bbe53c694cbad9f10d4fdd9e99d4b5ec03fcb3b8b5dd71e0"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/column.glb",
-   "s": 11268,
-   "h": "6155d05cde0e7268b3c3db6d27a54bc2b06ff2cc09ee09e280414577b1e20717"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/gate.glb",
-   "s": 14152,
-   "h": "0e05755294d56ce1298f6b950e99d520f292efdc8c94de1ea40e2f7d5e4f88ba"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/key.glb",
-   "s": 16812,
-   "h": "b13f87b22e157761f48016f0c905adc17f54f9bbc445e536b4857e3bc118894f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/rocks.glb",
-   "s": 18452,
-   "h": "ee14136f047ef55fd0a2fc2a71739fd8ff1a8487a6c30cb249de5845a01d01ca"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/wall.glb",
-   "s": 18148,
-   "h": "ed9fc37375fc85fa21dba37c688a140114ec3cb93ed4071c2abd145d375652e1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/forest/Textures/colormap.png",
-   "s": 10659,
-   "h": "319f1087d8ed50a8794f9a8179f64671d5595f2365fdf3e47ec2d4eb74dba20f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/forest/rocks-high.glb",
-   "s": 31952,
-   "h": "226728a03989a1ce52ea64b55e3d9e2ff89004f7eaca9f74c2fafda7c84bbe49"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/forest/tree.glb",
-   "s": 23476,
-   "h": "0075d5059c1ea855fecc1dba3c6262c3a01924c50b971ddde2eb8b0b5a62851a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/Textures/colormap.png",
-   "s": 10965,
-   "h": "a94b4dc4f77a4b8aec96bde94f63912a1ce12aa98eec2c1e9a37c89e20a5f091"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/crypt.glb",
-   "s": 25048,
-   "h": "61ff55e95648a28872cedba61c9c48fac723852adad49a3a2d92e26e0c0d2909"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/pine-fall-crooked.glb",
-   "s": 35960,
-   "h": "299d2ceb57f8ca20048b955e4e2aa509ea16b1403dd2f178db9396dec5221760"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/pine-fall.glb",
-   "s": 35936,
-   "h": "1370654dc1da3615f51e31880e71d78990d5dbe7a4a0480abdbfc840fb89a6ad"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/pine.glb",
-   "s": 35920,
-   "h": "0bd5e72e2aa430e74625b3a11bd809c669c7cc58a300b028ff06814d45c2d213"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Cleric.glb",
-   "s": 1586504,
-   "h": "8ec8f6b8afe004a9dfdb3f11a91d1e0c64b6a50d4c33db2b703d261afa3f6deb"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Monk.glb",
-   "s": 1537732,
-   "h": "c8c7cdcc1c2a573d47a96b3f85dea6817df0d3024d4c7869079c8a6506ed10b8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Ranger.glb",
-   "s": 1386372,
-   "h": "36ac0872f5643e22558e336fa853e7ac855c1c55f88d51de4f40f70d9b7c4bd4"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Rogue.glb",
-   "s": 1151872,
-   "h": "b6e65bb945b1abd47aa8b071b0ff086630e99973a68dd0887f81bb159af29135"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Warrior.glb",
-   "s": 1484048,
-   "h": "a278e9da7dfa487b551d635a4d2f93c639a1f7ceeea6cd6226725415968ba2c5"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Wizard.glb",
-   "s": 1558004,
-   "h": "8a3a045a9b8fbd13777147a8326283a655771383e89feca485f2ac73013cf210"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Barbarian.glb",
-   "s": 386648,
-   "h": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Knight.glb",
-   "s": 341688,
-   "h": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Mage.glb",
-   "s": 352472,
-   "h": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Ranger.glb",
-   "s": 484712,
-   "h": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Rig_Medium_General.glb",
-   "s": 828240,
-   "h": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Rig_Medium_MovementBasic.glb",
-   "s": 689624,
-   "h": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Rogue.glb",
-   "s": 409188,
-   "h": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Rogue_Hooded.glb",
-   "s": 381432,
-   "h": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Axe.bin",
-   "s": 25348,
-   "h": "f994f9e1b3297961a2b27120adb81ccc61ef7a901586b584fa53fdba8b962cc7"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Axe.gltf",
-   "s": 3045,
-   "h": "44c8b65942cbb573c99dc14c2a188fad8c47e29ad9764d27b47e6f57bb7e4ebd"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Blade.bin",
-   "s": 20056,
-   "h": "ccf4f6642130d11650400fa649669ccdb784280eef235fac3a12a197cbc7debe"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Blade.gltf",
-   "s": 3047,
-   "h": "682a1df2eecb93dea35de628d6b93ca40d1b83586422356f3c1956741f2abf76"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Mage.glb",
-   "s": 265676,
-   "h": "aee903d0febd151dbc49a4784ad4135862b20c1b025bf433b98a08d52e5f7849"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Minion.glb",
-   "s": 318520,
-   "h": "1fadbf1bc66fd7ce008eecd0ffccc8f8089e1c2887813559ca553680a738fece"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Rogue.glb",
-   "s": 331180,
-   "h": "d5b8f074a78a9972af0966014905ea1df2e71d2c3495d37a211980e6343ee774"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Shield_Small_A.bin",
-   "s": 21688,
-   "h": "0a56f31d33ec36483163aa680279884b1b488cd634fe73541089d7032fac7962"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Shield_Small_A.gltf",
-   "s": 3069,
-   "h": "9d1d5acb0d945d36aebc57ffb9b64ad016967973e4353a632246e5c7e07346e2"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Staff.bin",
-   "s": 69244,
-   "h": "2b91a59316cea919b2a8b3d94ab85e3b5faa9fdb607a9ab633a6bb6d1e6bbf2f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Staff.gltf",
-   "s": 3057,
-   "h": "6bb554fef0889dc9e1a69a71ddae793a772fc18eea059ded61be4f8157fd2f04"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Warrior.glb",
-   "s": 367484,
-   "h": "992d5cfd6beb5565c50f742587d492f2a2cfcdfb3ffe4435aa16461c6d0e54be"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/barbarian_texture.png",
-   "s": 14424,
-   "h": "f11434d3e5e4df929dacd2c69d15734effb82babf8176a80bb040d2007f5f882"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/knight_texture.png",
-   "s": 12914,
-   "h": "028db4d1cd8b3471e6ba21686515abd4e36ae582f8b314b71ad2ab1fb5453b12"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/shield_badge_color.bin",
-   "s": 10500,
-   "h": "54ed559b5b44b1d3fa0af1abb2d97bc72793788148bb9c2af40b5e037904adc1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/shield_badge_color.gltf",
-   "s": 3090,
-   "h": "b59019f054055c5c1356a8c75a93a064f334180183112ab374526000ea6c9f2a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/shield_round_barbarian.bin",
-   "s": 11752,
-   "h": "4e948103979c35a8b4cfae14bd875b484ae23da2dc2bfe98207ad8b69a640fef"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/shield_round_barbarian.gltf",
-   "s": 3114,
-   "h": "eebdae322d2611854c4fa6befb29d9a32e0367c495b817212f8431f02ab46a1e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/skeleton_texture.png",
-   "s": 17037,
-   "h": "15741a25c53e04fa9bf3beac3bc0de442359404b1ff9be863b892cb551ad3657"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternA_red.bin",
-   "s": 7700,
-   "h": "529ee144114cef8046da3226aa0aa1b12437c7654309dc038620b06c42444998"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternA_red.gltf",
-   "s": 3070,
-   "h": "42c2caad0d644ddccbc901db086ef439788275bef92e24e66e006fe06572b362"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternA_white.bin",
-   "s": 7700,
-   "h": "c30b62c098272ac1409d66eef4abfea55a369416672a63ec9a7d165a38f816ac"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternA_white.gltf",
-   "s": 3076,
-   "h": "4a20e810a0f6f059148eb8da64ed27b5e2ee1b322d1969d6c86d7fcaa474b9f6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternB_blue.bin",
-   "s": 6888,
-   "h": "ae13242b0776efc6ef696886baedab29161ea126e2ddc0ecde959ab2f96646ae"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternB_blue.gltf",
-   "s": 3073,
-   "h": "d3fa4e7a2af8cac1a0e35d780b5a0e671db54c95b21c76ed3fbe53b410c1ea4a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternC_white.bin",
-   "s": 6888,
-   "h": "4e388a478c692e61a4bbcf74fb636791758bcd749ab7974bc17147f3ef99c750"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternC_white.gltf",
-   "s": 3076,
-   "h": "b9765561eaf31aa873c6bf5c2a955b38b07fa7f3dd2e1dee58b592edd5a0587c"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_triple_red.bin",
-   "s": 17484,
-   "h": "a5fde381d491e8c9c26f90aeb4a96217609cbe16722542bf02f94353d49805ce"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_triple_red.gltf",
-   "s": 3068,
-   "h": "6f7cd07ae8baa72a9dcb1cbd745f3593a6c57b3375c8fa8aa6d3ea330a4fac5a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/barrel_large.bin",
-   "s": 25768,
-   "h": "f6ed14f969f48ba104521223486e3be16e5b4efee6d369b61ff5fceb53bae4c7"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/barrel_large.gltf",
-   "s": 3057,
-   "h": "6a3b211d6ae6bfb028a0bbb836d5aec6d09c805c43dbd03c28543458243273cc"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/box_stacked.bin",
-   "s": 123440,
-   "h": "febbfa284448427eb92a54bc82d5406617b9dbb8edadc7b34acb80eda8db45bb"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/box_stacked.gltf",
-   "s": 3065,
-   "h": "2519548191f7b1c120a3516cab0845e9a5553d79be46fc98ac95a76b585b3559"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/candle_triple.bin",
-   "s": 9924,
-   "h": "483a4ad1141b982a58f77d292bd2dfc81c654e20bf9d47698b23b8e61779530f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/candle_triple.gltf",
-   "s": 3039,
-   "h": "aaedcfa4c76bd509e808509e2affabaacea71af8287006a157789d75fcd4fef8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/chest.bin",
-   "s": 40496,
-   "h": "2c41c61df12691a7bdae510433588ce82bbf0593622b986ae2e0981f67e48ae3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/chest.gltf",
-   "s": 5111,
-   "h": "25c1770655f555e266aadbc1936f5608ae2832a328f183277309c82c549afb5d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/chest_gold.bin",
-   "s": 80608,
-   "h": "b47929753acecb995bab5afa41233c0f87d78804c94878fc9977dc0390e9dbc4"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/chest_gold.gltf",
-   "s": 5143,
-   "h": "91d388b9bc142a37064d1ad0b3e096205b616ea4a84146873b20eb88deffbeef"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/crates_stacked.bin",
-   "s": 82068,
-   "h": "7ef3950564c1746f7f6dd0175903e6b76507351168dbb68e9516bb322ca6e48f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/crates_stacked.gltf",
-   "s": 3070,
-   "h": "ffd45fe1637f6ced570b489771958034ae41f077debca69eafd7c825318062ab"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/dungeon_texture.png",
-   "s": 17047,
-   "h": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_big_grate.bin",
-   "s": 19288,
-   "h": "4639f2612b0040f32f624894321540a3a3e4b7f5337706b91d5fc11403b42d77"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_big_grate.gltf",
-   "s": 2996,
-   "h": "696ba811077244d19bb1bcc37b419e84e5ca6c2d16e5ea75cd49cedbd7498442"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_large.bin",
-   "s": 9928,
-   "h": "d4649c85286ff59fbf4b3fc8e5b228dc63ee2bb6914dbe716ca88acc9937ab23"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_large.gltf",
-   "s": 2999,
-   "h": "c9c8807b44e18ecf1cb058b45f237008a23503e95e2d2282498730c87a734af1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_large_rocks.bin",
-   "s": 19564,
-   "h": "c1456a57bbdb36482526a0d92facefa255c106bea4cb00fd289e2acf994c53f6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_large_rocks.gltf",
-   "s": 3020,
-   "h": "ea1b2b948a6671d3eeeed692160e26a48e723d1aa179aac32cb1a13fa8e18640"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/keg.bin",
-   "s": 39660,
-   "h": "31dc451ca13dca4e9313fd590ad64ba43a9cadaccd750cde230990ab2ed07bfe"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/keg.gltf",
-   "s": 3038,
-   "h": "a7a442e4624edb6ef040482a74fdb50cc3d29dddf424cfc123b5d991bee23188"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/pillar.bin",
-   "s": 8528,
-   "h": "6fc17e077a7f071f44aa24ee6dce92a719d910363cabfc17ea0cf849983d048f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/pillar.gltf",
-   "s": 2985,
-   "h": "e82b97258de31743aa7874abebd27764e4a48b19d686f6e1493ce8209ac894b0"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/pillar_decorated.bin",
-   "s": 43960,
-   "h": "31146b0dbda9198f5cef7d94b2f02994c0aa2f7763b95a28198824b4ca4f1055"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/pillar_decorated.gltf",
-   "s": 3039,
-   "h": "e37f204f4dc911c8b5a0f13121aa7857026cd2b6d5e9a665dc67bcc247680342"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/torch_mounted.bin",
-   "s": 14180,
-   "h": "c627d80fa8b6256a887726d81880dbe88f0542eb740acada4cd6a9cbaa660ac8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/torch_mounted.gltf",
-   "s": 3060,
-   "h": "29f1cb66f59d63b8076ca412e83de474a01aa38f27ae974846ee993caf97e16d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/wall.bin",
-   "s": 35284,
-   "h": "cb081f98e2abd7f857d812534fe40c8b151b628a5b15f1c1c532fd93b46c29b2"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/wall.gltf",
-   "s": 2940,
-   "h": "e7262d242545816fde7ab138be802a50e5e4af0a5a392682a32c5657184d4de1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/wall_cracked.bin",
-   "s": 103260,
-   "h": "74e9ee48e0c44cd3ab53573ccc8008cf1eefac99ec5d6cf9c1a828b2223dd2b3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/wall_cracked.gltf",
-   "s": 2997,
-   "h": "4eb34d05e4bc5f38d7e1ba1adb9ce8cb6e73ddcf15daaec433a838c2f0bec38b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Alien.glb",
-   "s": 469420,
-   "h": "3c7b65e0c761d519dd04b3758ff5356e10fc9251ad3fac108f0cc61f34168143"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Alien_Tall.glb",
-   "s": 421948,
-   "h": "eb900c19bcefcb0b369f5c08462c06d50c3cf294beb7b5884c8a5b4dce13817b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Bat.glb",
-   "s": 393280,
-   "h": "c6e6c575df5d3a14b5388daa02fa89599924f0efd0c95e715c4c8e9821882bb6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Bee.glb",
-   "s": 404704,
-   "h": "0df2401461d79809ed3f3d1ef2c1c0e3da8933229a18df7fff3c1a99eff94cd6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Cactus.glb",
-   "s": 429204,
-   "h": "801634dc1b555ab40cd190a034567fd7f5886b43980e7201645066861424d12a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Chicken.glb",
-   "s": 293720,
-   "h": "eda90222133fea45b17c11dd48b657a336616314d8db2e45563c624b1aa7e0c0"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Crab.glb",
-   "s": 475492,
-   "h": "7204d7842b1d766c0c58a02a124b87b6950102d121f54747e40e4851a6703ede"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Cthulhu.glb",
-   "s": 435744,
-   "h": "0a6511b7f1ec5ebcea627b6b198b502c03eaccb5bd6b1791453472eed5aea8e9"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Cyclops.glb",
-   "s": 337084,
-   "h": "1e7a333fdd6c9e63ee2314c3a1307325827e7d3fd4e605297c91d02dafe1984f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Deer.glb",
-   "s": 359800,
-   "h": "26cb0a69c9355f9b6391d5f161981ea0af14ee87d5930ef74787867081a4267d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Demon.glb",
-   "s": 448004,
-   "h": "ccf2e87e3ed4e893008f687fe2baceb8c0012fce9078380aebe63ca70b97ee0e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Dragon.glb",
-   "s": 521400,
-   "h": "bdfb9e027fc179cf3de282329029c868054f2ddd2f6e59bef1f9dc3c259ce199"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Ghost.glb",
-   "s": 311900,
-   "h": "2c877aa8b542394df5c71dd5246e32253baafb7daa4ca8cc9b4f9e2a2f3295d8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_GreenDemon.glb",
-   "s": 388344,
-   "h": "a37dd902250c77795cee3fed655a8dce2edbbd6a4d0d5d241ff5e9d10dbfd365"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Mushroom.glb",
-   "s": 249752,
-   "h": "e6ce4cf7f55dc63df4302267c985b4074c94a85ec80c43e9395b70e95fc77430"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Panda.glb",
-   "s": 393504,
-   "h": "490fd46c7d48ceb1ae2d0d1437648f5eb251c50bba779d7cc43277f85b0fc831"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Penguin.glb",
-   "s": 266572,
-   "h": "264bf184316df0c9febb824167573588c9d8eabdfe9dd3b99bfc2c0692b22e03"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Pig.glb",
-   "s": 325256,
-   "h": "35c9fd0b792d740ac699dfc73517d72d556aa5dcdd426a5b820e2c06fe06fd65"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Skeleton.glb",
-   "s": 376192,
-   "h": "ce49bd4b8fbb02c151396e6ed7d98fcaa2f2fd2bcc586711988d764a47bd18b6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Skull.glb",
-   "s": 245520,
-   "h": "f6c47767c6cf66c2b4107dd48758d0f114ae993672dd9ecdd2e7eb7aefc3eaca"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Slime.glb",
-   "s": 320028,
-   "h": "b556a2ede42fd1680b2aff51f798f6c25a757e06528a7f2fa424112b2a84694d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Tree.glb",
-   "s": 409476,
-   "h": "7773ee693db4affb099ab3d94ccc5619e0f42ad15cb1f8d5bf98b7ec5a2b5864"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_YellowDragon.glb",
-   "s": 524280,
-   "h": "7c08f16b60d79a6537541b551b4af84b227e384662335491982c0a569990027c"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Yeti.glb",
-   "s": 381604,
-   "h": "f8b0d9f609bb572ab6cdd79eddbd40e1f489d809e7cbc4f0c94cb487e5b92987"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/Textures/colormap.png",
-   "s": 11143,
-   "h": "4aac939dc33195e35caf8c382ee3cb170054da763577f22d3c22692ec6afccdf"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/fountain-round.glb",
-   "s": 84848,
-   "h": "8d19741e2cca6cbdce114b950b4aa12af625979bbc17b2910ef2366834af5565"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/road.glb",
-   "s": 2788,
-   "h": "85630c89588bdc19285a7b5e894c1ddac69d7ce2b069966453800519e446f900"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/rock-large.glb",
-   "s": 18876,
-   "h": "425bea0dd3c8d9198a067a2faad1df8860c5b9eb53560ce5c67347a79852b9d1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/tree-crooked.glb",
-   "s": 19252,
-   "h": "da4349701dd3fc474f7bb03cfe8b230bec0919025d8d1ecac0d1061a23c5e910"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/tree-high-round.glb",
-   "s": 13176,
-   "h": "7f372e338cbf5514a41e8d2afda81acd67277a4c5ad4e6e35a9acfa4a6e3bc4b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/tree-high.glb",
-   "s": 20700,
-   "h": "2dbb718a81d9c3697c069495f58840f6c2002c8cdd13388be560c2199f6d03e7"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/tree.glb",
-   "s": 18188,
-   "h": "e8d81b97297de62699b92559cee7b247da84b1815df2515e42fd5a318a30b8d7"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/wall-block.glb",
-   "s": 8532,
-   "h": "daa35e5b32d7941f3dc61f64f6f9630b70441478d652989cd6c02a908b84af86"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/bow_A_withString.bin",
-   "s": 48272,
-   "h": "9b37ca7c90f9e621bef63b7fe0fc5bb9aebc2862248ccfb498b0c0faab1b8e48"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/bow_A_withString.gltf",
-   "s": 4312,
-   "h": "a01fc3f9412b414efa62aed49e3556bb270d6dce11011fafded55f6af75bb152"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/bow_B_withString.bin",
-   "s": 173472,
-   "h": "9fd233703aba359ef255037554af62b7c6920fd5565c7378ba753d5416052bcd"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/bow_B_withString.gltf",
-   "s": 4306,
-   "h": "7c6d4d8e5b568d022f3fe14dbe048fa4862f17d8055ef4bf1a28c83de4ba97c8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_A.bin",
-   "s": 23240,
-   "h": "da08cee13731cc62eebb987c709ec7220a5d5ee95076ba89b5206d3d68a80cd1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_A.gltf",
-   "s": 3042,
-   "h": "499544e3488326e5d51851c05a1fd77b515fe10e6c00ff54150e17feabd3b5ea"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_B.bin",
-   "s": 28976,
-   "h": "3c60075409aad2202fb33709bc872773f04af0d987eb8aca888186109c5def6b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_B.gltf",
-   "s": 3043,
-   "h": "90ed7353fefc6b63d8f3dac157f966205b7a5ffbeb1556a230dd6e69f04c8d82"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_C.bin",
-   "s": 32400,
-   "h": "f41f00fccda5d8aef905dc8828e2a5ccccc4971056fe1d92fe80e1325aff9fa3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_C.gltf",
-   "s": 3045,
-   "h": "238cddce1fededc0833a7b4b7fd08e41013893728afd5df05ee8c4c9352cb439"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/staff_A.bin",
-   "s": 21016,
-   "h": "2c08abd861d4a57a85b058e1f0d5b96054bb43d1a993dd6669d3118ebbe1ac2b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/staff_A.gltf",
-   "s": 3040,
-   "h": "f369dd0b26fb9cb922141e8ac2772b4bf99a18df04e2d8848e9679f8b35fbc80"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/staff_B.bin",
-   "s": 32560,
-   "h": "0d8db36107969448593704ea70b4ee59b4e9ce6ff4390eb3ffde2f6db1f7efd9"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/staff_B.gltf",
-   "s": 3041,
-   "h": "15f6015928ddb4aba4d523606571e1648942ad81c1e8ea239f1c87e3aac93833"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_A.bin",
-   "s": 13496,
-   "h": "5b3d293758c6a33d792d7c2a055c71d84848e77a1c9d0f203508cc9955db4aeb"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_A.gltf",
-   "s": 3035,
-   "h": "137cc318e9f36339a088524243071187da8adff3b5735f1d5330ed1577f54851"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_B.bin",
-   "s": 20232,
-   "h": "f076069f94986ec221cb46c71a16bc966be47ff35544db8c7f7b6623fdaf2c64"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_B.gltf",
-   "s": 3040,
-   "h": "265840768f36afc22fc75e7a5a8c98fd33d199b2b4a6b76653fd2bd37fb8093f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_C.bin",
-   "s": 16976,
-   "h": "d47c90f6991c4d8bcd551afc3903d2f7404b93b0ebfd469076b6f696e3a8b6ca"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_C.gltf",
-   "s": 3038,
-   "h": "f18406c1792f90ba214bd836d88be06b498252f6e937a3bbd5e36a0617650573"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_D.bin",
-   "s": 25980,
-   "h": "41d025afce9fe509b1244e9e136a48af6a675ca3cb80a3450328af95c59155e4"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_D.gltf",
-   "s": 3038,
-   "h": "3a475e38d3f6a52da3829b4bc78cc8a67c3945408b188f7e9092ab5c53a740ea"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_E.bin",
-   "s": 29872,
-   "h": "01db950a538d33ae2a0bcc78ffe48a03236542b9c02c0de526eba3be1f8a590a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_E.gltf",
-   "s": 3036,
-   "h": "94fa216bac0984dac29cb7d0a4ebea4b1981c131624d0fc9ecec142b230ee998"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/wand_A.bin",
-   "s": 19644,
-   "h": "ec6c0221b6fc29a4ab6874d6a66051539ff2a8cf59f7adc334ea15e2a3ace45e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/wand_A.gltf",
-   "s": 3036,
-   "h": "f914bb6a9a5d581e5f46da466a9e6cb925727997bbe0924e2fcc41e7db68f0d2"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/weapons_bits_texture.png",
-   "s": 17508,
-   "h": "c153429a49928594b00b53c07c4ab3d6352087b7f5df6c272d4aedfdb99a40be"
+   "p": "anmacha-quest-rpg/style.css",
+   "s": 34962,
+   "h": "62933316fd8542c08edb1702a0bf2b14d7cb8eb83b817afb528480f8ed42244e"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
-   "s": 2018,
-   "h": "6fc027f93eda54506852428c34bf286ef49e790d1fa17aeaacb176ec4d396ff5"
+   "s": 2022,
+   "h": "d96b460bdbfd1552359657cfc75a4d0fc45a7b7e9d9923b306d3749f93bb8407"
+  },
+  {
+   "p": "anmacha-quest-rpg/tiktok.js",
+   "s": 6868,
+   "h": "32a8c6a1759d1454710db66e04b43a6b6da13e460cb421dcd430548fc3143ea4"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/loaders/GLTFLoader.js",
+   "s": 108522,
+   "h": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/EffectComposer.js",
+   "s": 4651,
+   "h": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/MaskPass.js",
+   "s": 2231,
+   "h": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/OutputPass.js",
+   "s": 2398,
+   "h": "13817fc7a87f662d29d2c5e00f44d3a4588c9afac4a372de0cacb0e44e368ffd"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/Pass.js",
+   "s": 1706,
+   "h": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/RenderPass.js",
+   "s": 1915,
+   "h": "1c90c085312871c4bcdccfcf519499c6276dd503363fcf7cb7f703add45cf4a2"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/ShaderPass.js",
+   "s": 1576,
+   "h": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/UnrealBloomPass.js",
+   "s": 12406,
+   "h": "8f09315c0cec117a0ca2494d3e3586035b3c4323d6dcb037537cc51b04c3cdba"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/shaders/CopyShader.js",
+   "s": 571,
+   "h": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/shaders/LuminosityHighPassShader.js",
+   "s": 1192,
+   "h": "3d841cc594a0c1767d1b0185720b32761a0133c5f1b70b56658e28f2fb9b7900"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/shaders/OutputShader.js",
+   "s": 1393,
+   "h": "53a52e430c27bc36ceaab8ae90a2b4af7b02672d7ee4b29d6ba3c28e09c92c2a"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/utils/BufferGeometryUtils.js",
+   "s": 31906,
+   "h": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/utils/SkeletonUtils.js",
+   "s": 8007,
+   "h": "83748c5072a5ce96e9d68d8efda908a1f1a06c0b5fd2618edc3e54a361a8fd5b"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/three.module.min.js",
+   "s": 670681,
+   "h": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
   },
   {
    "p": "anmacha-quiz/audio.js",
@@ -14263,8 +14583,8 @@
   },
   {
    "p": "games.js",
-   "s": 54833,
-   "h": "5c56fc0fe92696f64062b59ecb201f9ca9337e1cc780efea59dd88a212af6c8a"
+   "s": 55144,
+   "h": "8764a79c0b40641a998c60f95d9e3b7185440becc6a8d3765717f312b19882d6"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14343,8 +14663,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173872,
-   "h": "f50c4cfd4391f9b9ec1ab2c4dcba4f8f4b8679d1a4e01229651c1cffaccc32d6"
+   "s": 173422,
+   "h": "5d8e5cca61a254e418e96ddcbbb46e5521e42b6243845080d349e9f0fa88b1e7"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -14428,8 +14748,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 21020,
-   "h": "4dcc1b74612dd61a8da20c80189e2287567de37988fe3ad3ca643512a100e30e"
+   "s": 26915,
+   "h": "d428bc2d5dc841e63ed870dddc5faff22835b6e14415b999e4801758b2a9b072"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -14713,8 +15033,8 @@
   },
   {
    "p": "guides/taschi.json",
-   "s": 47205,
-   "h": "98494a36d0624e40ec698153da32b1ae33b7ee57123df6567f5d47665e5c0c4c"
+   "s": 47264,
+   "h": "e13e24380224ac4360000ece0c0be428fbd432bcde4e2145955b12f97e4b4df5"
   },
   {
    "p": "guides/tausend-banner.json",
@@ -25382,6 +25702,16 @@
    "h": "4a300da54fab86834b92b1e5630f47cdd16e129b00896834531edf69f57d193a"
   },
   {
+   "p": "shots/tiktok/aetherion-hoch.webp",
+   "s": 81476,
+   "h": "dec55c2e3cbbbd22b69689d649cd835e66a1b5392f0d3e41c897e413fcb06cc4"
+  },
+  {
+   "p": "shots/tiktok/aetherion-quer.webp",
+   "s": 90388,
+   "h": "4941565ed2aa995c3fc032d6cb12ca3853bf9de6ceb9adeb72461f30ceddd2be"
+  },
+  {
    "p": "shots/tiktok/einstellungen.webp",
    "s": 67394,
    "h": "25265b6840f96248953a2c9daffe8128f78db5543d884d758715e0fea26250a3"
@@ -27023,398 +27353,1748 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249242,
-   "h": "a191a287dafdefbfb66bc5261ef5be4dddf8a344836377e30cffa3917bd5e084"
+   "s": 249103,
+   "h": "d87a893691ddf67b87ba49846515aabcae0d7a310d31afc75aabc0c5ff3c7e51"
   },
   {
-   "p": "taschi/assets/kaykit/axe_A.bin",
-   "s": 47012,
-   "h": "37ee058a478aed5df61accacbb745baf7e73ebccce1f350042389bd2bedd3ba8"
+   "p": "taschi/assets/menschen/anim_f.glb",
+   "s": 265256,
+   "h": "c59690c4da20423fea4d92aa44d370fbfc88f4a805bcb0b5c6656be72de6df3a"
   },
   {
-   "p": "taschi/assets/kaykit/axe_A.gltf",
-   "s": 3039,
-   "h": "94441195e9a690a58119bf78d6dabe90a313afc5d8a97d84604661d16840535c"
+   "p": "taschi/assets/menschen/anim_m.glb",
+   "s": 290096,
+   "h": "fec9f3993ca9376d16db0eddf85aafd329391f3a77f21b0aa998172cc45f51f2"
   },
   {
-   "p": "taschi/assets/kaykit/bow_A_withString.bin",
-   "s": 48272,
-   "h": "9b37ca7c90f9e621bef63b7fe0fc5bb9aebc2862248ccfb498b0c0faab1b8e48"
+   "p": "taschi/assets/menschen/k01.glb",
+   "s": 345632,
+   "h": "5135654c7795d53764bb982d38da9179769feeb818a4cbc29acc452648bb3e1a"
   },
   {
-   "p": "taschi/assets/kaykit/bow_A_withString.gltf",
-   "s": 4312,
-   "h": "a01fc3f9412b414efa62aed49e3556bb270d6dce11011fafded55f6af75bb152"
+   "p": "taschi/assets/menschen/k02.glb",
+   "s": 335744,
+   "h": "75f6a5cf8b4581daefedabe2993814f60a269eef981d92a4814565646599b922"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Barbarian.glb",
-   "s": 386648,
-   "h": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
+   "p": "taschi/assets/menschen/k03.glb",
+   "s": 344396,
+   "h": "91f28dcc32c7dfce8c8e1cb5c29de7d06202b6590dbb761f29b6c04935102d1b"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Knight.glb",
-   "s": 341688,
-   "h": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
+   "p": "taschi/assets/menschen/k04.glb",
+   "s": 345008,
+   "h": "40fdb909e7add00f3cbeecb0705658172d42a0448c4f32718408c6db9ca2c23c"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Mage.glb",
-   "s": 352472,
-   "h": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
+   "p": "taschi/assets/menschen/r00.glb",
+   "s": 499208,
+   "h": "47bd4c7628b13be93b70961a96304a9328e13f69fa9145b9785f834abbd35c9f"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Ranger.glb",
-   "s": 484712,
-   "h": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
+   "p": "taschi/assets/menschen/r01.glb",
+   "s": 420916,
+   "h": "762c58eaa7d91aee071c6422a819d4de9c42f9ea21c082b2e3ad354283858e5b"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Rig_Medium_General.glb",
-   "s": 828240,
-   "h": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad"
+   "p": "taschi/assets/menschen/r02.glb",
+   "s": 525276,
+   "h": "05726701cde29303347ca3770932326e1843142f75fb37fc0314545d04899350"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Rig_Medium_MovementBasic.glb",
-   "s": 689624,
-   "h": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e"
+   "p": "taschi/assets/menschen/r03.glb",
+   "s": 365840,
+   "h": "4c61808b8647d2dc36417217cb2a4765d6d48449b7c0657669956b33fd9c307a"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Rogue.glb",
-   "s": 409188,
-   "h": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
+   "p": "taschi/assets/menschen/r05.glb",
+   "s": 491588,
+   "h": "bb8ad580ef37d7a303750fa1d0480806d5ca894d800f362bdb4d98a12e424b18"
   },
   {
-   "p": "taschi/assets/kaykit/characters/Rogue_Hooded.glb",
-   "s": 381432,
-   "h": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
+   "p": "taschi/assets/menschen/r08.glb",
+   "s": 559816,
+   "h": "5b3ff61af00b51694322b1eac86af010416fa0dcb19da96310e1a82a06513ed9"
   },
   {
-   "p": "taschi/assets/kaykit/dagger_A.bin",
-   "s": 17476,
-   "h": "99bb9f33a2c859fbec0056c40889eb803da3c1f64b8ca039e35c0ae2121ce750"
+   "p": "taschi/assets/menschen/r09.glb",
+   "s": 520992,
+   "h": "1a3ffdaf67c8dff04a389da0a4183bebc1c62db26e62a56e56b46dfb40ef2c0c"
   },
   {
-   "p": "taschi/assets/kaykit/dagger_A.gltf",
-   "s": 3042,
-   "h": "a1f98d2184ebd1d91c853173ce6f56c89787d3177ed54b50e036e8c33cbb800c"
+   "p": "taschi/assets/menschen/r10.glb",
+   "s": 512128,
+   "h": "1899f07c1ec1e51b43338d64d24ba8d699cd212c06ff6227ac61edfd91f247d6"
   },
   {
-   "p": "taschi/assets/kaykit/halberd.bin",
-   "s": 64112,
-   "h": "9a1f589764623a8b8289abcf97d242f352a134bc8274bc14ed77d984bfb04015"
+   "p": "taschi/assets/menschen/r11.glb",
+   "s": 438488,
+   "h": "6723ef1877dd97a62a5b8a381d72dd218db92b6ae7848ef2afbc7fdcfda5224d"
   },
   {
-   "p": "taschi/assets/kaykit/halberd.gltf",
-   "s": 3044,
-   "h": "0b9d3f0c56525c181b6088f652caf2eec25216d9ec5abdb59646582392ef791e"
+   "p": "taschi/assets/menschen/r12.glb",
+   "s": 380804,
+   "h": "04c59f5f7ebf09ac8ede311a4fd884e1bebc01d25b9869d7a9f424f502573dda"
   },
   {
-   "p": "taschi/assets/kaykit/hammer_A.bin",
-   "s": 23240,
-   "h": "da08cee13731cc62eebb987c709ec7220a5d5ee95076ba89b5206d3d68a80cd1"
+   "p": "taschi/assets/menschen/r13.glb",
+   "s": 562296,
+   "h": "6ed812ead31cbb192ed59e960b49ffb0ce0c442254b70ed3afda862db32bffbe"
   },
   {
-   "p": "taschi/assets/kaykit/hammer_A.gltf",
-   "s": 3042,
-   "h": "499544e3488326e5d51851c05a1fd77b515fe10e6c00ff54150e17feabd3b5ea"
+   "p": "taschi/assets/menschen/r14.glb",
+   "s": 450656,
+   "h": "6ab3ee1e0dc532593cf53904ff9a5d3755786346366f779c03df18de65897468"
   },
   {
-   "p": "taschi/assets/kaykit/shield_A.bin",
-   "s": 14604,
-   "h": "274bf02beaf4a9c8e936b62e18189c2bf11ceda1f1720b6c86dffe6ad42e60df"
+   "p": "taschi/assets/menschen/r15.glb",
+   "s": 513344,
+   "h": "2e702ef6902f22f44ea73dcd2a56f3d85c7056642cbc6b99d71098f9acdb4cf2"
   },
   {
-   "p": "taschi/assets/kaykit/shield_A.gltf",
-   "s": 3042,
-   "h": "3634e520841d408a021c247c613084299e3a57458a4d3fa1ee84a9ba37fd5d9b"
+   "p": "taschi/assets/menschen/r17.glb",
+   "s": 497336,
+   "h": "3180ebcfa40ea329ee6b33404b30508dff2dfccd7c5086eefc4b59f0f524626d"
   },
   {
-   "p": "taschi/assets/kaykit/shield_B.bin",
-   "s": 15840,
-   "h": "16ae59caefcb170de13ee252e669deacb3a396697a4487b5e08f314b6fbdb9bb"
+   "p": "taschi/assets/menschen/r18.glb",
+   "s": 502400,
+   "h": "77add632cad0619eedce6e3db098ae40fe3e615e3200cf0d9dba60ebec3089c3"
   },
   {
-   "p": "taschi/assets/kaykit/shield_B.gltf",
-   "s": 3039,
-   "h": "4dfe59a9d33a950cbac48cdef2c7cb09b95482949ad07e815722d7537726c6b6"
+   "p": "taschi/assets/menschen/r19.glb",
+   "s": 500388,
+   "h": "96d9eabdd039b6a9328999b1bd9d7f5b2a3fd57138355d87e7307bd7b173a820"
   },
   {
-   "p": "taschi/assets/kaykit/shield_C.bin",
-   "s": 27888,
-   "h": "254470c082fc712214acdd1625195de8d907acd43eda00b0b59744c6fcdd15db"
+   "p": "taschi/assets/menschen/r20.glb",
+   "s": 477592,
+   "h": "90001921e647890fe7e5dc637252150ec561dcfed3d1962a6e3c62825cd11ef4"
   },
   {
-   "p": "taschi/assets/kaykit/shield_C.gltf",
-   "s": 3040,
-   "h": "047cf9da3e52c8d8f38932d9a5649e86e7ee28c5e692d7efa767d67a64378d95"
+   "p": "taschi/assets/menschen/r21.glb",
+   "s": 414268,
+   "h": "73023b9b275cfecd36f983efcfa1eab488016f37396ee1ac4702999d7ba952f0"
   },
   {
-   "p": "taschi/assets/kaykit/spear_A.bin",
-   "s": 52736,
-   "h": "2fff457925f370c4e4ef7bfb7434bcefcc054a96c569c653be8df5687931c59d"
+   "p": "taschi/assets/menschen/r22.glb",
+   "s": 350804,
+   "h": "8cbf1551a727d0f9360b280716b80dfe867b0a3e480a2fd7d7c2cd682bd82894"
   },
   {
-   "p": "taschi/assets/kaykit/spear_A.gltf",
-   "s": 3045,
-   "h": "7299baf7d4f948b7839d616746c791fa57af74a9ccb8903692715f1fd8c947e4"
+   "p": "taschi/assets/menschen/r23.glb",
+   "s": 412416,
+   "h": "8d43105d3871a7fd576080ed995ef7e29982deb36469ff70a1e4fc8d614cb445"
   },
   {
-   "p": "taschi/assets/kaykit/staff_A.bin",
-   "s": 21016,
-   "h": "2c08abd861d4a57a85b058e1f0d5b96054bb43d1a993dd6669d3118ebbe1ac2b"
+   "p": "taschi/assets/menschen/r25.glb",
+   "s": 357852,
+   "h": "56c2412fd4ef68b56666506f6ee21c82e1f915be12db7cdcea16a4a2b812667b"
   },
   {
-   "p": "taschi/assets/kaykit/staff_A.gltf",
-   "s": 3040,
-   "h": "f369dd0b26fb9cb922141e8ac2772b4bf99a18df04e2d8848e9679f8b35fbc80"
+   "p": "taschi/assets/menschen/r28.glb",
+   "s": 340492,
+   "h": "0ddb097250173c043b3ae94f880df0df6f65566bd2047eb621b4926a39ad20ee"
   },
   {
-   "p": "taschi/assets/kaykit/sword_A.bin",
-   "s": 13496,
-   "h": "5b3d293758c6a33d792d7c2a055c71d84848e77a1c9d0f203508cc9955db4aeb"
+   "p": "taschi/assets/menschen/r29.glb",
+   "s": 361620,
+   "h": "4f11e0c671c7d1ef0648e968f5e366ded64c3d477dcfd7ce81cc0be337a40ea1"
   },
   {
-   "p": "taschi/assets/kaykit/sword_A.gltf",
-   "s": 3035,
-   "h": "137cc318e9f36339a088524243071187da8adff3b5735f1d5330ed1577f54851"
+   "p": "taschi/assets/menschen/r30.glb",
+   "s": 451320,
+   "h": "aa25f894e7ffab81bbee60d9f557a88ba6c0eb3d8bf72ab5156c27d629eefe76"
   },
   {
-   "p": "taschi/assets/kaykit/sword_C.bin",
-   "s": 16976,
-   "h": "d47c90f6991c4d8bcd551afc3903d2f7404b93b0ebfd469076b6f696e3a8b6ca"
+   "p": "taschi/assets/portraits/alpakron.webp",
+   "s": 7930,
+   "h": "282c0db6d56f8d9a42da9aab49d8916c03bb559cedac558f4c2965a545f498c2"
   },
   {
-   "p": "taschi/assets/kaykit/sword_C.gltf",
-   "s": 3038,
-   "h": "f18406c1792f90ba214bd836d88be06b498252f6e937a3bbd5e36a0617650573"
+   "p": "taschi/assets/portraits/alpuff.webp",
+   "s": 5928,
+   "h": "ff0926e42050c59b1aec08ad0c5dc005fd58a75f2bdec71b9319875ed0acf99b"
   },
   {
-   "p": "taschi/assets/kaykit/weapons_bits_texture.png",
-   "s": 17508,
-   "h": "c153429a49928594b00b53c07c4ab3d6352087b7f5df6c272d4aedfdb99a40be"
+   "p": "taschi/assets/portraits/auraflamme.webp",
+   "s": 6524,
+   "h": "9c09cbd603ca0340109c2c90b7343f9af7cba10b4b16c64b9d2ad13bb4b3d97e"
   },
   {
-   "p": "taschi/assets/models/alien.glb",
-   "s": 125076,
-   "h": "9eb262825e32ce95207243890a980ff4722e6fd6c443ef62aac520e3bc996310"
+   "p": "taschi/assets/portraits/bergkoloss.webp",
+   "s": 5466,
+   "h": "e9b7d7e73c1a61291797ab0771b267304d9971f3145cb20b3757bf4d9cfb87bc"
   },
   {
-   "p": "taschi/assets/models/alien2.glb",
-   "s": 480976,
-   "h": "746d9caf75897297dfd76678c55dc3dfe84e5b9e6ce816276db300cea11c27bb"
+   "p": "taschi/assets/portraits/blitzi.webp",
+   "s": 4198,
+   "h": "73cc931465faca4b4eaf47a3bcb41e67fe6870ed777b53097d7995863bc542e0"
   },
   {
-   "p": "taschi/assets/models/alpaking.glb",
-   "s": 147164,
-   "h": "f1a7a128256db5fede6018a715d4a92d8e2841bbddb3a49e390ce8da3f647ca7"
+   "p": "taschi/assets/portraits/blitzor.webp",
+   "s": 4466,
+   "h": "ef52bb6642ac8f5a6481cba87b90a5d3ddd25e651f5c7c6a4fd8aa3101395c37"
   },
   {
-   "p": "taschi/assets/models/alpaking2.glb",
-   "s": 248012,
-   "h": "d96b4ffd4cce49cc031d26931639953ebdfa28d0f9713577e69261c0e7f1ba39"
+   "p": "taschi/assets/portraits/bluetling.webp",
+   "s": 4154,
+   "h": "5c24a792727b1fa9507511b5a050fec5160dab2bba2edb7cc1b3ded6ccb688e4"
   },
   {
-   "p": "taschi/assets/models/armabee.glb",
-   "s": 143736,
-   "h": "9a47899a2320aa42d5f550598a981c26517c6e27723980f5d2080a557eb88dc2"
+   "p": "taschi/assets/portraits/brummblitz.webp",
+   "s": 5576,
+   "h": "cd3e8d84fa2fe21800b4463110c60b30868a4aa10807cfc3533cc9bb02c05007"
   },
   {
-   "p": "taschi/assets/models/armabee2.glb",
-   "s": 183812,
-   "h": "61a48cfba610e46abba0c98f5371d331f60ed087a55a335580cbf27ba4b3d190"
+   "p": "taschi/assets/portraits/brummritter.webp",
+   "s": 4784,
+   "h": "5bf567f976ac9464f835a402625ccc05d18638b08e488f42c658f2da6ff40e2f"
   },
   {
-   "p": "taschi/assets/models/birb.glb",
-   "s": 170792,
-   "h": "63719ca3ebae056716b7e5380d4294b3a3dcc39f6a4f54dc3e5d1af962c3ca1f"
+   "p": "taschi/assets/portraits/brummsel.webp",
+   "s": 5434,
+   "h": "a70ed0b8c3263c3dc83d405aff7822f88a75c1924ad9c8f4fa35dce3b62e9e26"
   },
   {
-   "p": "taschi/assets/models/bluedemon.glb",
-   "s": 439488,
-   "h": "6a8e743deba6f43f0f9b1e702016b04ddba1d3bf73b7101d2c86d64ae526f87c"
+   "p": "taschi/assets/portraits/buddelmaus.webp",
+   "s": 4856,
+   "h": "2d8da2df3bde4dddf75839ce084b9ab9c47a6f5472bd7d59cabe0faf05a82d6b"
   },
   {
-   "p": "taschi/assets/models/bunny.glb",
-   "s": 538360,
-   "h": "4a71eb8a80a573560fd93b39cd3c547c978d54ddd288b63000667df757dd50a2"
+   "p": "taschi/assets/portraits/doesi.webp",
+   "s": 5676,
+   "h": "9bf413f90b244d3de6c2c9fc14b68a793ba8a9de7aefe4bb3660785991e704ff"
   },
   {
-   "p": "taschi/assets/models/cactoro.glb",
-   "s": 140668,
-   "h": "2291a31287306ab430ad4c001dff5fbedba5c79854ad19ddc1c64d5fffc506ab"
+   "p": "taschi/assets/portraits/donnarion.webp",
+   "s": 4108,
+   "h": "86d23f68b8d765cdb44536acd02372f9d4bab3190c1ffa91ce0901544ff0ef48"
   },
   {
-   "p": "taschi/assets/models/cactoro2.glb",
-   "s": 471704,
-   "h": "8a332118f7c688c23e3d5d7d6058e9bbf961c8fe4d1ecdf3f4b3d12dbe91dc84"
+   "p": "taschi/assets/portraits/drakelino.webp",
+   "s": 6238,
+   "h": "12134369938db0b2bae6e7243fd1d570b275e404f57b1f3d6f8e3cbdd678712c"
   },
   {
-   "p": "taschi/assets/models/cat.glb",
-   "s": 111948,
-   "h": "aa098d43c1006110d5a4fa3a6e6d4c843c8d8d90ffccc48f5bf32e3aadf7a3a9"
+   "p": "taschi/assets/portraits/drakoflamm.webp",
+   "s": 5586,
+   "h": "ca0b710d26a990192baf29da19e680c6b2c2a70444732b3efbdd0cfde6071427"
   },
   {
-   "p": "taschi/assets/models/chicken.glb",
-   "s": 140112,
-   "h": "3390f6f6944210ed9f612bd0010165d1c443c6186638f9fc4380574bd9e5fce1"
+   "p": "taschi/assets/portraits/eiskobold.webp",
+   "s": 4958,
+   "h": "e51c53b010dcdc2049d14e7b4e74982e0d84ff0136692ad8fb8bf8edd36b1642"
   },
   {
-   "p": "taschi/assets/models/demon.glb",
-   "s": 321140,
-   "h": "9b235359e2e28a8000a92de055ab9c8a9ed123da279461d452357dbbc30de117"
+   "p": "taschi/assets/portraits/erdbrecher.webp",
+   "s": 4470,
+   "h": "66a4eadfbf8896b41b16f7186544281af8499d02c122f4a1e254a900c43da183"
   },
   {
-   "p": "taschi/assets/models/demon2.glb",
-   "s": 485516,
-   "h": "7da854e1d43428b89b1afca0feca3f323b869b1d8ed7df74d17354260b607262"
+   "p": "taschi/assets/portraits/erzzauberer.webp",
+   "s": 6716,
+   "h": "cb4447153228194f773b1252d7e75326047cc8e565aa34c38fcabe64bf7eaaec"
   },
   {
-   "p": "taschi/assets/models/dino.glb",
-   "s": 404176,
-   "h": "19b9a3841ebfd7595da9cd595b74e231da29730fe8030a2d17a021bc26b563ef"
+   "p": "taschi/assets/portraits/fellino.webp",
+   "s": 5474,
+   "h": "9905d40c62357bf72b4067b7e4fd536a4b149787d5ed72b4fd5da7713be72875"
   },
   {
-   "p": "taschi/assets/models/dragon.glb",
-   "s": 251540,
-   "h": "d8a12f3f819e86518f5a44984db611ffaaa800895da33928d66519e629615705"
+   "p": "taschi/assets/portraits/fellisto.webp",
+   "s": 5178,
+   "h": "7e9c5b6530633370640b9e09e8a04b31e4cddb1d301279d331415a19214cc5d2"
   },
   {
-   "p": "taschi/assets/models/dragon2.glb",
-   "s": 436000,
-   "h": "f660d8f48be4ea3f39639f6206a0181127e7fe7503cb4bad8d07d27d80528f3a"
+   "p": "taschi/assets/portraits/fellmajor.webp",
+   "s": 5076,
+   "h": "0208a8f3553ba162de65de82eb8b8db0b1b99ec64acd6c8a59130ed4135ee758"
   },
   {
-   "p": "taschi/assets/models/fish.glb",
-   "s": 156880,
-   "h": "1fdc84f17ce6f69e5812989788dec6f14860e48e281afbdb6a9b26cf0540d569"
+   "p": "taschi/assets/portraits/felsbrock.webp",
+   "s": 5484,
+   "h": "841869ab0633a5f08ab47373eef93d228a0d49947c6e95058478589c8588be9d"
   },
   {
-   "p": "taschi/assets/models/fish2.glb",
-   "s": 461616,
-   "h": "a04abb34053ec7b7080ca8e32ad6e8775e7b4d4b03e2cd2ef27a01e87c82fcca"
+   "p": "taschi/assets/portraits/felsgoliath.webp",
+   "s": 5838,
+   "h": "bc2c51a0bfa624d4e52b0a13a0a0a99f53b7349a4b07b9e8bb344fc29881cf07"
   },
   {
-   "p": "taschi/assets/models/frog.glb",
-   "s": 379892,
-   "h": "e649e23848548c74f22a22071ebcd5ddcf78254a9f4ce94417078a7431482309"
+   "p": "taschi/assets/portraits/felsling.webp",
+   "s": 5994,
+   "h": "5d1ef6f6e6c7b35831cfd1b59d10683d748178bac90686dfaf61bea5c0879365"
   },
   {
-   "p": "taschi/assets/models/ghost.glb",
-   "s": 203360,
-   "h": "4ed7656e2155d47b7d5fe08f31a7e764d79255f477d90040e4472552d7d5ac68"
+   "p": "taschi/assets/portraits/feuerkobold.webp",
+   "s": 5170,
+   "h": "5e3a06b8b27cd8a635dfb68dfb5760e08e294f1b75226f71a40b91bf85c6f173"
   },
   {
-   "p": "taschi/assets/models/ghostskull.glb",
-   "s": 232384,
-   "h": "d1e2268fe9621583ff879d6e6e3ace80b0a6a2373ec0139a8139c88fe6e4d942"
+   "p": "taschi/assets/portraits/flammaro.webp",
+   "s": 4956,
+   "h": "ab1666cc0c8caddc8373905db73964e2eafafb8e14059e7e12ec2e7170223251"
   },
   {
-   "p": "taschi/assets/models/glub.glb",
-   "s": 148332,
-   "h": "afa0ae7178b047cd3c210fd864aebc8b64e5608a951efc4f073bf538cb04929c"
+   "p": "taschi/assets/portraits/flatterling.webp",
+   "s": 5536,
+   "h": "44edbd47f08aaf591196f61c8e4937f43c111e894bfef7bb698c3b114d64ea3d"
   },
   {
-   "p": "taschi/assets/models/glub2.glb",
-   "s": 211496,
-   "h": "cc85f0fe7fa65b9fcbe35fddfc38f28ba564b20533a520b42f2bbb339903a878"
+   "p": "taschi/assets/portraits/floeckchen.webp",
+   "s": 5318,
+   "h": "6465591d46104af04e123df5c646b80fc597e88bd82389ce1688197183bd4a17"
   },
   {
-   "p": "taschi/assets/models/goleling.glb",
-   "s": 217332,
-   "h": "fe6b5a04aef77aa9b38afee216802823b543d2409674bc86bd8bd152cb8cebce"
+   "p": "taschi/assets/portraits/florakron.webp",
+   "s": 5246,
+   "h": "b3fc7eb5e3dd5fda02e640ccc25c10ac629f033b34f79907fdd37e46721235a7"
   },
   {
-   "p": "taschi/assets/models/goleling2.glb",
-   "s": 310836,
-   "h": "d397a35eeacbf64cd068d626fa82e8099dc2ae2155df051224c4b575a04f034d"
+   "p": "taschi/assets/portraits/flossbert.webp",
+   "s": 4236,
+   "h": "7a4e3a0bd2bb4e69bc7c225cd0472088713516861b0b6e9a001c063da86539b3"
   },
   {
-   "p": "taschi/assets/models/greenblob.glb",
-   "s": 74812,
-   "h": "31c46edd6306e4ab21bec4608b41003baa74f430f27d357b90c9b6401d88a584"
+   "p": "taschi/assets/portraits/flossi.webp",
+   "s": 5868,
+   "h": "cb16f1daf6efcf804b5a190eae59c42d460198359100e71aebe878348823f605"
   },
   {
-   "p": "taschi/assets/models/hywirl.glb",
-   "s": 200868,
-   "h": "90b8f9f252999e71c1bd4bfa76bb219c577a1ecfb10294ca0eb41f903a60d8bd"
+   "p": "taschi/assets/portraits/form_0_0.webp",
+   "s": 4798,
+   "h": "347253a227968623bc10ffc3ba42d3115c23bf246a3b6e669dcb5da5de60f52f"
   },
   {
-   "p": "taschi/assets/models/monkroose.glb",
-   "s": 421164,
-   "h": "f09adddaba213130b844807cd3cc7cd951abb155fbb08400798152d34acbd3d8"
+   "p": "taschi/assets/portraits/form_0_1.webp",
+   "s": 4186,
+   "h": "28d8a00e60095ea02420e5fc1027fddf0fa0c4f89ea4654df93714ebd55bfa94"
   },
   {
-   "p": "taschi/assets/models/mushking.glb",
-   "s": 444228,
-   "h": "45bbb9d659697d0127be159af0a58fae3fe8eef430adacaf994efcf0769b2e09"
+   "p": "taschi/assets/portraits/form_0_10.webp",
+   "s": 5944,
+   "h": "fa10a9e30a588d695f1c8503b569a21e8b6adbc86570bfa8c4e45f7b31fc7ceb"
   },
   {
-   "p": "taschi/assets/models/mushnub.glb",
-   "s": 67900,
-   "h": "04614a9d0db2a00d17cd85f4ef9c54e19cd3692530c0724b46809aa928e161e9"
+   "p": "taschi/assets/portraits/form_0_11.webp",
+   "s": 5542,
+   "h": "a458332002cbe81a26fbe53b586414b7daa20f23774d6f0deeca84410587c6b7"
   },
   {
-   "p": "taschi/assets/models/mushnub2.glb",
-   "s": 149516,
-   "h": "fe364b07af250c48073c319c0b4460239ca39daab37269a4e23217be46a3331c"
+   "p": "taschi/assets/portraits/form_0_12.webp",
+   "s": 5582,
+   "h": "67c2d8f659e0acc1a938a5a6a689afcab6a7c3682ef0f1d0a4a8f355ec2d765d"
   },
   {
-   "p": "taschi/assets/models/ninja.glb",
-   "s": 117740,
-   "h": "327c9ead9999cd25dbcda757c6c16be0cb1baee9bad224b99c917b4a9a00d15a"
+   "p": "taschi/assets/portraits/form_0_13.webp",
+   "s": 6226,
+   "h": "f1d9a0bb5233e159ada52b4257698f1fac63a5021cfdea9c26c8c009d08a5c17"
   },
   {
-   "p": "taschi/assets/models/ninja2.glb",
-   "s": 457204,
-   "h": "f9d38ed5156252a675b40a16c8a01795c16b78b464edbde1ab9fc46951ae420e"
+   "p": "taschi/assets/portraits/form_0_14.webp",
+   "s": 6852,
+   "h": "180ce4a531ec3820f32a923414bda440f1cda793dcf63c096ea852241307d5df"
   },
   {
-   "p": "taschi/assets/models/orc.glb",
-   "s": 146420,
-   "h": "7cd4898ef9f64c65bc6f84b718e723550a42709f40e0b38487f976bfc47e893b"
+   "p": "taschi/assets/portraits/form_0_15.webp",
+   "s": 6664,
+   "h": "e91f31a91cd9089b002fa3cb8260990bfb9323c0b40be483e986f21ef22d6897"
   },
   {
-   "p": "taschi/assets/models/orc2.glb",
-   "s": 512984,
-   "h": "fb5d9da18e16fd3bd6f066692576845d411acf19536d46c7598f5d701b6db19f"
+   "p": "taschi/assets/portraits/form_0_2.webp",
+   "s": 5452,
+   "h": "c6186ad66d04b01b8424ed4df57f29693bcba11a9878f7dcdf102bb92dcbebeb"
   },
   {
-   "p": "taschi/assets/models/pigeon.glb",
-   "s": 110548,
-   "h": "df8ae4e405a14d7b7d9f9354039b39be0dfe0ac5b53d373b5b660af33deaf96c"
+   "p": "taschi/assets/portraits/form_0_3.webp",
+   "s": 5170,
+   "h": "2ab51d80d59c19db964644b99b17dc5251051a4c13ce36957ff275b6f9bd3b63"
   },
   {
-   "p": "taschi/assets/models/pinkblob.glb",
-   "s": 62652,
-   "h": "34bb111a7931bb957f992e127d71fac321aaeea1bdcc7da56fa5aba55c83d783"
+   "p": "taschi/assets/portraits/form_0_4.webp",
+   "s": 6598,
+   "h": "23b57bd5516c391513f7ce97a848fa1cffa02fe0f56cf402f4aee37b2e15472a"
   },
   {
-   "p": "taschi/assets/models/spikyblob.glb",
-   "s": 185820,
-   "h": "ad5e8b1cdf8c0d328b4b44537d3da8fa98119a9a99fb6163e2f325dbb8bbecc1"
+   "p": "taschi/assets/portraits/form_0_5.webp",
+   "s": 5536,
+   "h": "b769ab80fd9f9dc36886dbdf08b4b8c5a00c768d06a0a2663a6acfbcac4ef036"
   },
   {
-   "p": "taschi/assets/models/squidle.glb",
-   "s": 308816,
-   "h": "a7c3492fbac79102c550f27306d0b07f5ab8b472f2ace9a78756a293c22d02c2"
+   "p": "taschi/assets/portraits/form_0_6.webp",
+   "s": 5356,
+   "h": "300404a46d22e4c035e68efc7da6e3fd897ff8d3dabc8a9847a281418b7e5a74"
   },
   {
-   "p": "taschi/assets/models/tribal.glb",
-   "s": 330208,
-   "h": "f42e476a67d5c3ffdfdd5dbcb29e9b9b6aaf235d118640f8fb4f2a40c4907951"
+   "p": "taschi/assets/portraits/form_0_7.webp",
+   "s": 5384,
+   "h": "9a1760bba9808005c8bf220bc7db09a42cb97576ce4b66352826706f6b538fae"
   },
   {
-   "p": "taschi/assets/models/wizard.glb",
-   "s": 89464,
-   "h": "fb577146c7624e001222f0efaed6fb553b2fadff181f1a8d2585c3940a5d1a25"
+   "p": "taschi/assets/portraits/form_0_8.webp",
+   "s": 5014,
+   "h": "3fb251981582684b8e7c3cb8863071db1e179ed780fc8792865443966ffbf8a7"
   },
   {
-   "p": "taschi/assets/models/yeti.glb",
-   "s": 111224,
-   "h": "20aaa4fc5fc3b9fe30b6109f88061f2d6f49e03b26a51ebee08f50bd1c26caaf"
+   "p": "taschi/assets/portraits/form_0_9.webp",
+   "s": 6246,
+   "h": "f0678dc4cabd793c1792cf21f875b3bf871808c5a28cae190b4b45f01030c885"
   },
   {
-   "p": "taschi/assets/models/yeti2.glb",
-   "s": 423024,
-   "h": "789fcdd3d32a1bf6ceaa0e30f9ac5d8d2c52d15fa0181d4d1d980a1b2a2ac869"
+   "p": "taschi/assets/portraits/form_10_0.webp",
+   "s": 4814,
+   "h": "d3c7ea9765a5bed8ecb159e578b0f5c1330279d91054df1d05f1c1ebb444c677"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_1.webp",
+   "s": 4970,
+   "h": "546ce3200ed2b678d86e270507d299f42c7b9f9d77aa9b109c8a0c4eed1ebffd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_10.webp",
+   "s": 6004,
+   "h": "dd0fcfa327e46440b0a6e4529a0ad74d8dff987451b35754c0fe0a753224519a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_11.webp",
+   "s": 6368,
+   "h": "8f6a2940df833509bf9e9f467de2c9885fab432439e45095f0eddf2cf6f76215"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_12.webp",
+   "s": 5792,
+   "h": "3c4d55d7f8d9b0e219fa18d524edf6e346d271145d49746e67d6062e1ef04122"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_13.webp",
+   "s": 6294,
+   "h": "1607be1908122a07ac87bd1ddce9927b8f4bec8c52fe7a183206e7ffe6337394"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_14.webp",
+   "s": 7306,
+   "h": "f7dec42c084c65b099e78c02f32ba241d3fa2de89ea98835d76c87df4d5ff924"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_15.webp",
+   "s": 6714,
+   "h": "e9c5e570b72dd1bbcf03975386a4c9fd3fbce09102a0a6e28df27893fca72f7e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_2.webp",
+   "s": 5008,
+   "h": "7a562905052f9cdc4ae2dc1fafa505369cb1663aba9cee7eb8049eab0d771969"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_3.webp",
+   "s": 5352,
+   "h": "7604f59adb44d6298038add580c94a722c4ac9f881d521849f86751a4d779195"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_4.webp",
+   "s": 5454,
+   "h": "b2d128cfe3518beb991ed201c44c13f750e64713d040bae7e5d720052db39243"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_5.webp",
+   "s": 6406,
+   "h": "366f06eefce54515d017488eafa463ecb847c0c19fc862cb60a1d8ecaf5a789b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_6.webp",
+   "s": 4782,
+   "h": "33e96abc78aeae3700f25a7d9e24d26c3f426988a57a840757ee5656cc357279"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_7.webp",
+   "s": 4850,
+   "h": "b5697670593e0ec140b4315ec064004111abd145955213f160c1931d5e80fb78"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_8.webp",
+   "s": 4482,
+   "h": "dc59e641211eb91a925f726528e1bfe08c55ba449f0c54f9fbc1a0b968f6c81e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_10_9.webp",
+   "s": 4596,
+   "h": "a3384ff5237292b143cc6d183fcef4dea4553dd77ee1cfb50345b325a1218bb5"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_0.webp",
+   "s": 5078,
+   "h": "4c576452491894403327b2f91ae693e7a9043283f58181f0368f24cebf43d489"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_1.webp",
+   "s": 4324,
+   "h": "26a63ba010cb4a060d459fff0e7da6723db78b7476f82bee59b4a80786abcd28"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_10.webp",
+   "s": 5366,
+   "h": "9fb2cb124de4d6968aad8c33068335123255858a5d240c69b6197e4228849a57"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_11.webp",
+   "s": 6150,
+   "h": "63f110545e71e2c4c756a7b728b1675ad42cb9ab169c827f806517ce891cd4b4"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_12.webp",
+   "s": 6252,
+   "h": "1a8b07c38dbe2774a69390f75c072215a9402e8d98e88e268ed2ef7df4d8bb47"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_13.webp",
+   "s": 6638,
+   "h": "871fc9a42b713e06d0d4c699b5a531edd0bd25243a0f5ef94b7445c742104dd0"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_14.webp",
+   "s": 7020,
+   "h": "287d3b593b42c1fe6d27db71df0dfa65e83f000d2ed9389d0da7ccd03daa6d0b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_15.webp",
+   "s": 6894,
+   "h": "87d543671e333ce53b72a6bb7ec4e28f7ffa8e63043c66067802af7199f65844"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_2.webp",
+   "s": 5982,
+   "h": "658d2375768c6ad0e34bb468423813d4e72ac25ef1588c27787c09af58da8c2b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_3.webp",
+   "s": 5252,
+   "h": "03d604c76d268731ebeb0473c856305b4e0a3efab2a54621ba8f7784fee5f0bd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_4.webp",
+   "s": 5418,
+   "h": "1d41d94a8eaa360a65be3c6aaa274d8b458e6efc68ef218a86d9847e9de60b03"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_5.webp",
+   "s": 6390,
+   "h": "fd5aa635746e0e891f6efb4dd4f9ad5754eb8ccb6ee74dbe7430b03e7e4b6cb4"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_6.webp",
+   "s": 6276,
+   "h": "fd78b71b30b7f04355c7b0e4530017bbe1e6f74f333ca8b96040b2816b6dff83"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_7.webp",
+   "s": 5662,
+   "h": "b222ef5b6ed5753c1aa59b59700c2ce3c846f3719e91429f1ea128799b20a409"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_8.webp",
+   "s": 5398,
+   "h": "8479d86d530fcc24ff53025434b26c4ed03881cee7fc82cb077c903c9d2ba0c1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_11_9.webp",
+   "s": 4216,
+   "h": "2e8b98decdfe5f631c5c34fd482a03c776944b393d37e54173b69e2d5d9f11c8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_0.webp",
+   "s": 4518,
+   "h": "f46d7fb2203ad89fba74aecee4419bb3165e7002ea0dd04e9924bdab01f5062c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_1.webp",
+   "s": 4118,
+   "h": "f61670b859ca6f2c320b82750f9b108930c60bc401a6f08bbae98efadc8e1cfd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_10.webp",
+   "s": 6106,
+   "h": "f88be8d08baf5b76e22911675e90f3bca7f101b8af4b8fa6ca9441aac00fc2cd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_11.webp",
+   "s": 6124,
+   "h": "4535c4265f7561d3dfaeb6b0df2bb2fd42e76ee47325f03d6b8683726f6c69bf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_12.webp",
+   "s": 5532,
+   "h": "5f0a3e1dbf773ac3256c0db09ad617779eb0035a3ce77bb8f1f7133114dc925c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_13.webp",
+   "s": 6350,
+   "h": "098052e7eec84c4828017a7572edb80d1494cffc996c0de8981901f220c342bd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_14.webp",
+   "s": 6352,
+   "h": "7492ab41ce1e0723ec2dedd5240c447d281035e01604abf951d2a0c2c8d3194a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_15.webp",
+   "s": 6700,
+   "h": "f77e6bab1e4ceb1937b31a18642c6fa6b2789ca30ca7f6a57d71e0649cdf67bc"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_2.webp",
+   "s": 5330,
+   "h": "ebb99889cdf521a6e5638c4bf156666d396e19ec2e97d3b25e30c0f9706fffa2"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_3.webp",
+   "s": 5034,
+   "h": "1313c4517f7f3f275bfd4d63ac1aacb7669e06616c4ff5143ffaea97616d8125"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_4.webp",
+   "s": 4684,
+   "h": "2c99f13ca0eea27c015a65ee5f20ec8d9f7da7e29236754e958d0fe6ad4950cc"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_5.webp",
+   "s": 5344,
+   "h": "0dacc1c70d54e40fc1379c0134f0dc504f278dc4e79fe49603e74914f6fd5063"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_6.webp",
+   "s": 4460,
+   "h": "758be38f829aac9d12aeb30b6c1858ae3284bc4571a1ac52854c0b79a775a0ba"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_7.webp",
+   "s": 4612,
+   "h": "b2ea6e9abb50185bb3e2df93f290a9891bd686211741bde5675145db07199958"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_8.webp",
+   "s": 4596,
+   "h": "bf2d7457d84745e466daa419702cc036e7f2fda6f60cfbf6703cc5ad10d85b4a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_1_9.webp",
+   "s": 5378,
+   "h": "5737667b21657e8aa89492a3be6468aca142559defd45d925719b837d144abcd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_0.webp",
+   "s": 4854,
+   "h": "d2e01b33c4c17a48c725de2964f4fd2646e16859991e31b73782480e8e53f5ec"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_1.webp",
+   "s": 5166,
+   "h": "40dc1752bbdd62b10337ba8561a877c9eab858d85b55a18e11e0e706f37869e6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_10.webp",
+   "s": 6578,
+   "h": "3bc89c5832126a42d52291ace8d7587df55041216922a4f84f4464f98c1f0a69"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_11.webp",
+   "s": 6830,
+   "h": "26365cca13fe904a08007b14c0cc0bf763bb74f36cd6bd53b118c1021be680d7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_12.webp",
+   "s": 5272,
+   "h": "4994af824f8d28de662ac82891689d90d39893322168d836efca1c0f919d11fe"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_13.webp",
+   "s": 6830,
+   "h": "1a26069c7cdb5abfd2b7dac2cfff574455a089c9dcdd758d544ee213dc9b8a5a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_14.webp",
+   "s": 6420,
+   "h": "3ea03e3a6b75b24996a23dee54391c871024b1d89b44b6f82a0c9a3d360f2bd0"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_15.webp",
+   "s": 6696,
+   "h": "72db7d484ad425d0c7434ba2998cf20a668ee3eb7103ff9b774db6887d24e80c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_2.webp",
+   "s": 5822,
+   "h": "5ad7607fdc819841929d3a1ffd04453ce88ff622ac55c6dbb6f6458f51735b02"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_3.webp",
+   "s": 6032,
+   "h": "f38ea0b9f2bc7b7e92d69566234e8cbfe7f6ce7b6a8cb69e6c709103ffd5a965"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_4.webp",
+   "s": 5650,
+   "h": "4ec20686ae7ba19df95f54a1a8bcff623fe2d53ed8bbb5677c56c52227bcb25d"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_5.webp",
+   "s": 5962,
+   "h": "495bd1df20013a24a1d4e1596a3dff6ee18e57d5f356d3ab492cf90c38938f32"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_6.webp",
+   "s": 5402,
+   "h": "96163462a1a865704133faa5e5ff493885eae531ead4e42756f06325c6e432a1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_7.webp",
+   "s": 5016,
+   "h": "7ccda3ddbdcd20e6ec1b31bafba5a63f85c7e5c65b2705685a143c35df30a40c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_8.webp",
+   "s": 4834,
+   "h": "d58a437b31fb3e9bb441514d419fd254fa0a9fecbeece7e95f387ba462c9cb53"
+  },
+  {
+   "p": "taschi/assets/portraits/form_2_9.webp",
+   "s": 4462,
+   "h": "933f4f4bfa3cc7a6c6bf0d7fadf753d3a592681e0de35c9931d53229fb7214ea"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_0.webp",
+   "s": 4558,
+   "h": "7ddc9aa95dcbb5c85cefaeea3e5e708dea88d44942eadaafeaeb52672cd9cf12"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_1.webp",
+   "s": 4054,
+   "h": "e1196e5c549988422b8292880fdb19788fc5cc73a18c241a80ab3198eca4fe20"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_10.webp",
+   "s": 5856,
+   "h": "811d29afbc545f2097649d7a381e65a7815d9f26b148de66ae0ce7af31c79b0f"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_11.webp",
+   "s": 5906,
+   "h": "a165a6ef762bea7f1a0b82e3ebc29c8653261b012d23bc8b16d0eb998aed62c8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_12.webp",
+   "s": 5644,
+   "h": "72cec140092519e25a216cf02e70860e1200317a7179d1c77063c598ba1e1967"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_13.webp",
+   "s": 6592,
+   "h": "2d6464d4e933aaf6006462c88d04781c0978ae70238382a3553d2573ad74c730"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_14.webp",
+   "s": 6122,
+   "h": "48e28bd5287f30737b7e66efd2763cb24ccdd7f88cd0022457b45e9703ac2acf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_15.webp",
+   "s": 6368,
+   "h": "eea1c21c3718cf18ea53be3196f8df6a9c17b34c3f7cb9ccabc84edb8767998d"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_2.webp",
+   "s": 5546,
+   "h": "7600767b5adb1b0681e76e2eaab81580227183adbbe1cd7546a3bff1185ecb67"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_3.webp",
+   "s": 4138,
+   "h": "031b74a50c68cb8c7a0dfcb49f4f9b730ecd6ab41bd55a319a2f35d8b1500afc"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_4.webp",
+   "s": 4088,
+   "h": "61265ec66553f647d41fe3de070d4337fdec801962a057a7bf7a5b13ea5c127e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_5.webp",
+   "s": 4068,
+   "h": "c8e4d160215cf8f4a8824f513649c6a2b0c34e7b2822dc8b50dfd4528ff44df6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_6.webp",
+   "s": 4964,
+   "h": "6c4f16e880d2178e0a082ac9f448a1c6acfc78663149aa53955cab3bf6eb96c5"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_7.webp",
+   "s": 5104,
+   "h": "3aedfcd36110cddfe8829eb9efbec5d99c4978daedd3e8ef55e24a5702458f46"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_8.webp",
+   "s": 4578,
+   "h": "caa82417d0e7a30e7a4e7e3715aeff82b17b859d7f6c2adfe493f2dde4647871"
+  },
+  {
+   "p": "taschi/assets/portraits/form_3_9.webp",
+   "s": 4514,
+   "h": "a04c1ffc01990507da1d8db74c450f7facd1f83b51ebadde6ddce70dc5345065"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_0.webp",
+   "s": 4520,
+   "h": "1a93d741c9b3c8da098de37586e146142638f889f6395ad755d0ef0637d53030"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_1.webp",
+   "s": 4854,
+   "h": "1486e2779e8aa4fe00cea3275040d2d6442edf6817e968998992acef4c7dae51"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_10.webp",
+   "s": 5858,
+   "h": "9e68258744201829880017b18462ac86c4195a2239717127e735a025c8b07519"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_11.webp",
+   "s": 6292,
+   "h": "c8c025913fe4913cb493197b680b10922e52ccb039610d2c830200d7e168c959"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_12.webp",
+   "s": 5124,
+   "h": "b0dfbbf2cc10e13ea79f798df4160c5d4a1ced0aedb2d901f56674d26471bc76"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_13.webp",
+   "s": 6518,
+   "h": "749edbe576bf687302fb1ee937b3107d82fe9ec0a89920da011b301833823301"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_14.webp",
+   "s": 6138,
+   "h": "59ef2dceec24a85039d451de8cc717a61fd7a237808092a11568c445b7b4453f"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_15.webp",
+   "s": 6778,
+   "h": "2f02595f974f6bd23becf3234a917816ef7c86540d5b967015b79ac56c539251"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_2.webp",
+   "s": 5774,
+   "h": "44cc08eb9b57d005bed96cb99f8ff29560b67f7902c4ae9f2fd4c9e8dc6d5269"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_3.webp",
+   "s": 5424,
+   "h": "0fb1902b506718c65b3676b3d9f5c5d0f2a96ce7a1362bd1eca085741680c5dd"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_4.webp",
+   "s": 5032,
+   "h": "51b7c2c3cb8a64d1948116e418c32ff8c5ccae2fa890bc8ecf3ad25843b710a8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_5.webp",
+   "s": 5544,
+   "h": "ea8c56a7ff60dceb3933b734158661f92dc6635926e0347b445cc93022d94b90"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_6.webp",
+   "s": 5438,
+   "h": "7a58c399a15836ead3378aac464a706a4ef52417f27446e1155f9dbebb589ab1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_7.webp",
+   "s": 5036,
+   "h": "fc83ab9cccc79c7ae8a00c910b84656155aee14cf1b7f97e8faf2a7752b16242"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_8.webp",
+   "s": 4830,
+   "h": "460e33582e127f04db64cb0c017defa277bbc5e7711b4a72757509ce17a852c1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_4_9.webp",
+   "s": 4632,
+   "h": "c0160c2c80b238d2dcc2b145f5dd0d3fcdd85a16e4f65455d746e716d661df0a"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_0.webp",
+   "s": 5824,
+   "h": "f2ffe4b7005e46a6b9e1da10cec39c92b3f433a2bd1523e54497dc11d155a5c8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_1.webp",
+   "s": 5968,
+   "h": "c160e48d2e54f670029bcbe59822a0d8f12e205006db903d861c7b338f9efca7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_10.webp",
+   "s": 5944,
+   "h": "656e9edb9f8b95e53f9203d3afeccc757b38aa40650f1f9fec49a9755ef43192"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_11.webp",
+   "s": 6084,
+   "h": "a3f471459ea03699a398f8825d1c7024d4fac0ee44b5d6609b7efb216d455784"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_12.webp",
+   "s": 5370,
+   "h": "77f20d68ca44dbef9781c661a8c34a3172d5c9b3b6ea9b2544e625df83cb1145"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_13.webp",
+   "s": 6236,
+   "h": "d97d5ed9e73e622cf20d2b55d27faaa6649aaef56c5952159c87a6c6a0e2f45e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_14.webp",
+   "s": 6242,
+   "h": "9d778d2b16ae135793cd4790e146879c5ef9ff3ab1006f932b017b89501e6088"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_15.webp",
+   "s": 6798,
+   "h": "068c2e422f145d47e2dc910a013a63acabac5914d15c8fd9576ae26bf6f0f4c1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_2.webp",
+   "s": 7016,
+   "h": "ff600553ca651e189c24f995cb08573bb926c681119d0c2e2c3f9217c9548cc6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_3.webp",
+   "s": 5436,
+   "h": "60820e282bb2a8b28f67c31273994957fb23b61166a52c8c0db53b0860dd50cf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_4.webp",
+   "s": 5202,
+   "h": "2d34bb22be7ebec9e0ee40b8aeb918dddbc2515f24f2f8850e307d3516768c46"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_5.webp",
+   "s": 5762,
+   "h": "f0dc7e2f143e0e2eaf02b73a63910a11c9557fe19078d1e019beb9fa3b802f6d"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_6.webp",
+   "s": 6082,
+   "h": "d6631b6151713ff8a994165257a4b11a919981c2fc73995bf503f0c8a6b66039"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_7.webp",
+   "s": 7356,
+   "h": "8d929a2a0e4dd662f0b74db88618cbf37f36f3813e0f0e38749ede33aa42cd47"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_8.webp",
+   "s": 6386,
+   "h": "07a221be6a488aef33886d125e20200499cc42ef20a3cecf5079d64fd3fda122"
+  },
+  {
+   "p": "taschi/assets/portraits/form_5_9.webp",
+   "s": 5590,
+   "h": "239c5abc3d70aca50b8b78aae1c628ba6f3b14e5df42d63b43ec1c87116ef3fa"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_0.webp",
+   "s": 4952,
+   "h": "824ac3461ff2336050287c5f472de3362dfc9f61f729409ccbc0406d23508ea2"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_1.webp",
+   "s": 5448,
+   "h": "43fdf62f07631ed403653bbaa0f080d2af84b1b0aa78a5e06acb5c2f290d438d"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_10.webp",
+   "s": 6312,
+   "h": "8be31a8df2f6bf0088f696c80cf31be104e2bc5286ea144a2a6a0e0ed4ffdda6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_11.webp",
+   "s": 6526,
+   "h": "986f8fd0a88120eca1d53830546bd70775c9fbfb3a01479ecb708ffbc66cee2c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_12.webp",
+   "s": 5538,
+   "h": "8db36fd45cb0a381ab905785ccc4252fe71f70d8961d7ba1d2df9b60bc6eb8f7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_13.webp",
+   "s": 6326,
+   "h": "80e39353a145fdd48aea383c1c13251d6e0fca0b80c6a8156f8b99d3a771a563"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_14.webp",
+   "s": 5522,
+   "h": "3e3e25a097d2580b6a0dd49b64ccea392ce7e27ce3b3b892f2fe582823fa2cd9"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_15.webp",
+   "s": 6202,
+   "h": "02767e39ce73f78db736203aae4ddf1ed0c7e1993c777c4fc669b683a6963ff4"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_2.webp",
+   "s": 5874,
+   "h": "e6f6d76543422d4fabb22e76d82203070e0286f9d36ad596426db5258c5d8cc6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_3.webp",
+   "s": 5324,
+   "h": "0851932e340deded150c1a990a5ede694803c8e1171b7700b0a454dc7ed1e6eb"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_4.webp",
+   "s": 5150,
+   "h": "693bcad088812f8000af07616c12e47db7b32205d3b698b816bd8f22d63e29b1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_5.webp",
+   "s": 6198,
+   "h": "183398952cabf8938fa0b6593ff26e66319388201d589d42b7cac75c59cc67f6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_6.webp",
+   "s": 5360,
+   "h": "04ba7ff2369f818b6939ec1e841e46ee560a6e99784e00880541ca285b900378"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_7.webp",
+   "s": 6158,
+   "h": "cc9bfd0d73a6e15e4d5974d16069a11cf5b7dc371bc0bef0ce018d8552990daf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_8.webp",
+   "s": 6214,
+   "h": "bdf3dd98cf0bd8fa339ce63caa12ba054531d01058741550c79e3b59f2b42fcf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_6_9.webp",
+   "s": 4482,
+   "h": "e261f8e7fa101f29232c05c66f127907d561c6087e3be5b4baa4446dac48c51e"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_0.webp",
+   "s": 4250,
+   "h": "e5e6bf3d3bd47e1d519d488413f7e496f95005247082ad3927204df2aeb821d6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_1.webp",
+   "s": 4584,
+   "h": "88f032bbaace090eb1b13b9c2095c825a74656208bd1263ac089ede152531dd7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_10.webp",
+   "s": 6116,
+   "h": "a14c304341f19eb0a87fef1a2d9beb919af9613fa0f57a6e6de3d6074203e075"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_11.webp",
+   "s": 6630,
+   "h": "c42d308a8438366250ff3d46942b05526619effda940c5791e5c7cabd3134089"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_12.webp",
+   "s": 5486,
+   "h": "739a7ca9ccc0dd1f962e52aefd0f04b353f87fbedd2dfaddf0835d6facdd9c63"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_13.webp",
+   "s": 6306,
+   "h": "13a054ed80560deb4697ad5e7ebb45a5931c55082268f38d87c9d142561f4fa7"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_14.webp",
+   "s": 6692,
+   "h": "b8b2949bf9ebc0d20c25b92866e08f07a79b4c18b6055d70b4a9c501e725da16"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_15.webp",
+   "s": 6986,
+   "h": "546f84395d603b5790cf41d38a94e9cd9e02ecd3e7056665172ea27d75515864"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_2.webp",
+   "s": 5860,
+   "h": "d6f6ba33d79ac2c6a392074bf11cdacf33dd53b7650fe2c459e6c726dfd574e1"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_3.webp",
+   "s": 6830,
+   "h": "5bbbe9fa671dacb6f4876d4e835c0879a7ed6e93d82b028b4f740a3601c227fb"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_4.webp",
+   "s": 6766,
+   "h": "7c20a0709d1e1068e72860339510052f95650c79a4df35264f6936bab939a673"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_5.webp",
+   "s": 6850,
+   "h": "47723338137991ea97b5dc644815020e4776b0d30aee2dcfc7687a8b5052e23c"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_6.webp",
+   "s": 6276,
+   "h": "3a0492b390912e5a0e33baa5b300b5049a29a7efc569fcb422e0f5fdf8f4fd06"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_7.webp",
+   "s": 7254,
+   "h": "5f2aa2e32880f1d74018f7c2007058fdd5b3db57a63e4f85f84b8996b3016330"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_8.webp",
+   "s": 7468,
+   "h": "692ecd42a581c91d269df7cc4a6fe021fcbe586e7626abbaca215937e2f9af52"
+  },
+  {
+   "p": "taschi/assets/portraits/form_7_9.webp",
+   "s": 4338,
+   "h": "eac503b3d9249ece0a0364dcb520b8d2e6b6e40c929fc5e0af1d436225f83127"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_0.webp",
+   "s": 4192,
+   "h": "ae848a1d7b31608c8881acbcf56577791e69c103aea5cc7de8d843a350d28e74"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_1.webp",
+   "s": 3790,
+   "h": "e6decd2335c985a062b3fc51e9e3219fae257834c42d7a566887bf0225a01e50"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_10.webp",
+   "s": 5706,
+   "h": "ede4dee33be57027fea3339cf39cbdc796810648c767af31f39eb12e82e96156"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_11.webp",
+   "s": 5712,
+   "h": "eae47be69a36cf961a4fbd7ba380a3ba8267f54ac2982b5830eec197d26a6e47"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_12.webp",
+   "s": 5208,
+   "h": "3074a0d57fcb543d850b4b388ac81d6a2fc283a985116eb031ff22dd278596f0"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_13.webp",
+   "s": 6240,
+   "h": "054add7a94df2a9151970eba2787ea046693ac93cbd673a671465dc3d15be68f"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_14.webp",
+   "s": 7198,
+   "h": "12f95f222dd7b38b61e0bd36892dde039d68a5e783bf02a5e8f9591a202a50ac"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_15.webp",
+   "s": 7142,
+   "h": "47a45148aa2215a34367a73235890890602d89b8306c08eafb73837fa4818219"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_2.webp",
+   "s": 6140,
+   "h": "28589e26e269a34694cebe1919f052aca798d80aab4a963f97e63ed58b097be6"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_3.webp",
+   "s": 4776,
+   "h": "e3da572675af67c0dbb3a9a88fa0e68ed674dc6f908d3cb000c9a7e48563ca5f"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_4.webp",
+   "s": 5208,
+   "h": "a2389a6d8e3b303b06c539cd83bbf619947cf8b66a78b42843e88705d61ddbd8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_5.webp",
+   "s": 5502,
+   "h": "be6d365ffb4f90a27606e975b9cb89ffcd73d4a9d1efec8ef80bbd13fba98e84"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_6.webp",
+   "s": 4108,
+   "h": "a4545a693180bcef06373ed7ef1ec9c20acd70ddca12b9cbb0ccad66e495dad5"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_7.webp",
+   "s": 4210,
+   "h": "3ef813f2aab4fce95710ae39ba1a28c61f08a4263bf8ff2af9f1e12c3a665c90"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_8.webp",
+   "s": 6198,
+   "h": "d4da7feabb6059cacc1c11fb7ecbd401f0759c6db800b6626f686244abda6986"
+  },
+  {
+   "p": "taschi/assets/portraits/form_8_9.webp",
+   "s": 4144,
+   "h": "ee35a34014d3df8810a1f6e616c1d5f4be7884ba0289b4d13473eb8628919d1b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_0.webp",
+   "s": 3854,
+   "h": "b89ae762a5576e305952549195de1b2a1ab96a563fd3bdd063a9b04496f87734"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_1.webp",
+   "s": 3818,
+   "h": "79cb7ff1f74b4e998733f50b82b6f98b6489298a71da11bfaeeed01ea11c6914"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_10.webp",
+   "s": 6190,
+   "h": "13e8eee990e0b6f13b07e430f6d7bf21c966d05aa9074d7e4f59b4802bd594c8"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_11.webp",
+   "s": 5398,
+   "h": "549155427e2ad8423c667a1753264dccbb66b5f196aba6ed066f40773bef957b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_12.webp",
+   "s": 6392,
+   "h": "1651e8179dbe54467f389b69697d1d73511b6fac714066c8c3c77c359051ba1b"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_13.webp",
+   "s": 6814,
+   "h": "aae6403901f86ed8c18ef1c0e33e9ee18e14e6c04919b38e916c7263da79bf97"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_14.webp",
+   "s": 6262,
+   "h": "4c8de53467cc6347c65e5277169f829428c1c1d8bbd7bc7ecada16728da15a76"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_15.webp",
+   "s": 6746,
+   "h": "e8495bcdbbacec00d7c666fe751008c5132161c76cfc0e50953a39983cc56057"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_2.webp",
+   "s": 5666,
+   "h": "8da6b58d403a2b2a4136dd7088cc8c79031cc19c84e275a7bf92e6b562c7e3a9"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_3.webp",
+   "s": 4966,
+   "h": "85f13cef7e5a0cc8bfb970a82b54ccaa1c2293bd0a40ef015b1d41c6753b66cf"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_4.webp",
+   "s": 5078,
+   "h": "57ccfbd42d6e8eca1ca3b15937aed800401d721fdf5b5dc29de43ae3069ed343"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_5.webp",
+   "s": 5674,
+   "h": "2dc4984794de6499fbf208efc47625f5972c83457d45201d0bd5ee0ca408f377"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_6.webp",
+   "s": 5400,
+   "h": "16509c514bcf675af6928c6e657b84f1eab351125d582b90b2a9f3bc44ea7718"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_7.webp",
+   "s": 5966,
+   "h": "665af0442dcc812ec2bbac2ecad22a56d50287f849e951f7fa80a4c486877f00"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_8.webp",
+   "s": 5290,
+   "h": "9ffc779ebcffb2ec3583548ef47fb262acbd58f728223e7254a89515f662f7d4"
+  },
+  {
+   "p": "taschi/assets/portraits/form_9_9.webp",
+   "s": 5650,
+   "h": "c3290303bda07cb287be1ebfcbf611092bcfe65f5259b90c3ea46c8bfb239a8b"
+  },
+  {
+   "p": "taschi/assets/portraits/frostkobold.webp",
+   "s": 4978,
+   "h": "607b22e4b855da210dc45f4a69e0e226cdc591c6c808358ea01e51b77de258d8"
+  },
+  {
+   "p": "taschi/assets/portraits/frostpfote.webp",
+   "s": 5710,
+   "h": "f7625eb0fe722e034c6ef1770eae175ef3d2954b27c120bd90c28baa28e18006"
+  },
+  {
+   "p": "taschi/assets/portraits/frostzottel.webp",
+   "s": 4570,
+   "h": "2eb5516de47068886548a51d787505dace573ae9ea3927099dd420644a47ec1e"
+  },
+  {
+   "p": "taschi/assets/portraits/funkli.webp",
+   "s": 4522,
+   "h": "c0ccd466ea06afced6d0ffdafcdc8745d6d54b4b5348eee81ed1c767e72d55c6"
+  },
+  {
+   "p": "taschi/assets/portraits/funkobold.webp",
+   "s": 4696,
+   "h": "8229e95895190399c5b17db8bbc963f466d13edd2597cc759550fedc11c4c2f7"
+  },
+  {
+   "p": "taschi/assets/portraits/funkolo.webp",
+   "s": 4702,
+   "h": "8d589f1f96ac4b17d290f3e88bdb790cb3f3cd63a4b0646398512caeb3ad7a02"
+  },
+  {
+   "p": "taschi/assets/portraits/gackel.webp",
+   "s": 6478,
+   "h": "2c91248e89f200d1fa04796cd2b911ba06404caab63eb5e87038b6f93f1e7ec9"
+  },
+  {
+   "p": "taschi/assets/portraits/geisterchen.webp",
+   "s": 6300,
+   "h": "75835db38398f6226b15f34972c11a50ea030c7743c547c1b7ac14f3bca13ef5"
+  },
+  {
+   "p": "taschi/assets/portraits/gewitterhummel.webp",
+   "s": 5814,
+   "h": "e4c75200ec1648ae13eae3bccb1461c514e9d9bec73ad8ca1b28e26c55f6a202"
+  },
+  {
+   "p": "taschi/assets/portraits/gezeitenlon.webp",
+   "s": 5942,
+   "h": "92231e9e6f0153473ad108c87fc206268142cadf762a877b7f86c85e3d107e75"
+  },
+  {
+   "p": "taschi/assets/portraits/gletscherloewe.webp",
+   "s": 5756,
+   "h": "f135a342dfce931490f997abb52fa9075a7370474016454a364ae72918cf0d1c"
+  },
+  {
+   "p": "taschi/assets/portraits/glibber.webp",
+   "s": 6838,
+   "h": "f542cbba84047b4ced4af3f34a4329147951fd18cc028a7af13b2821bebf9cba"
+  },
+  {
+   "p": "taschi/assets/portraits/glibberella.webp",
+   "s": 7536,
+   "h": "950d5045e425e94c6075853fba180fd8cd4d9248629157af797f94e815cc32ed"
+  },
+  {
+   "p": "taschi/assets/portraits/glimmstein.webp",
+   "s": 7602,
+   "h": "36f3c1ae24a34e5ebd32357841004b3bb3bd93e5cda63d42a2fe648048df647c"
+  },
+  {
+   "p": "taschi/assets/portraits/glubbadon.webp",
+   "s": 4682,
+   "h": "f75b1f8cae7c2c3d34b6ab6fd4dcd5a5374cb316447cfb85851b29dcc6ec62b3"
+  },
+  {
+   "p": "taschi/assets/portraits/glubbi.webp",
+   "s": 3912,
+   "h": "2f555472685b07f62363d9a8ba6b3e292405ec5024d0ab6259fa420f046ac477"
+  },
+  {
+   "p": "taschi/assets/portraits/glutdrach.webp",
+   "s": 6674,
+   "h": "eb8a01027542af5e45befddc0e29da7dc5baf308e5cb93ce02da9f1144b7049c"
+  },
+  {
+   "p": "taschi/assets/portraits/glutzahn.webp",
+   "s": 5918,
+   "h": "5eb338f838edd116d27522137f491fce57c1fe04c04e04cb5ebe90b826be3c52"
+  },
+  {
+   "p": "taschi/assets/portraits/goldgackel.webp",
+   "s": 5564,
+   "h": "d6d235d9cf4bb034a926a5179511891b5200759d36bbb095c9d4c902f5a274ff"
+  },
+  {
+   "p": "taschi/assets/portraits/grabolin.webp",
+   "s": 4788,
+   "h": "0296955a0689f63d7fd0e6d9fb2db8ac7757667fb4bcfdf4a962b3381f6fce74"
+  },
+  {
+   "p": "taschi/assets/portraits/grunzbrocken.webp",
+   "s": 3828,
+   "h": "8cc317ec37964f76d622c63634ca96e2db128b0ce89095c51bce42f3b0e67cd2"
+  },
+  {
+   "p": "taschi/assets/portraits/grunzel.webp",
+   "s": 3812,
+   "h": "ce35255e32708a6625a865a3672b00f68acbc778045f3950106e5e1257e3b59a"
+  },
+  {
+   "p": "taschi/assets/portraits/gruselgeist.webp",
+   "s": 6802,
+   "h": "c905097073ac0a2bbcfe6483a872df6c07016313e459ca1059b60bd11698ed98"
+  },
+  {
+   "p": "taschi/assets/portraits/gurri.webp",
+   "s": 5656,
+   "h": "0f7ad0c8fff170a809fdacb5e00e8a33bb7911ce72d93f3f973950c1f0af0b16"
+  },
+  {
+   "p": "taschi/assets/portraits/hoppla.webp",
+   "s": 5548,
+   "h": "375f0e0f06eb1e0829e3ca822bfa7ecf04105591595aff9f794de158d73a74fa"
+  },
+  {
+   "p": "taschi/assets/portraits/hopplord.webp",
+   "s": 5114,
+   "h": "746e5307ba93eb1f1239fd334eb1378b8ed1ae83b6cc093370843c7b35a4d10e"
+  },
+  {
+   "p": "taschi/assets/portraits/huschel.webp",
+   "s": 5628,
+   "h": "93883b0bb8133b7c149afadeaa1c3aeb6bfbe94ed36188f025c351fa23394c70"
+  },
+  {
+   "p": "taschi/assets/portraits/hutpilz.webp",
+   "s": 3902,
+   "h": "871a8fc34b259156de19a828a4fd287c84ac9d95ce41acf1c21f712f5afeb8b4"
+  },
+  {
+   "p": "taschi/assets/portraits/hutzel.webp",
+   "s": 4110,
+   "h": "00779c4443460d1ea20a2a8efc0fd52219278333c3608f3d96c43b4928a6a7f0"
+  },
+  {
+   "p": "taschi/assets/portraits/hutzelhut.webp",
+   "s": 4064,
+   "h": "11d06598b973ec432be1d4017877b170c1def3b5e6ff313a83ff7a468cde2a53"
+  },
+  {
+   "p": "taschi/assets/portraits/irrlicht.webp",
+   "s": 5954,
+   "h": "b44145a5693d9d813aff4c716f568d524d9adabeb3386ca1f7d11723fe6da084"
+  },
+  {
+   "p": "taschi/assets/portraits/kaeferli.webp",
+   "s": 4818,
+   "h": "085c7b1de422a6998b31dbdfeda240b4391c63b711e0724a0c4726e33eaf4440"
+  },
+  {
+   "p": "taschi/assets/portraits/kaeferon.webp",
+   "s": 4730,
+   "h": "73a170ffa83add65d3b0eddeacbef23ae4b3bf7c9fa2c2e799fd04676f61c86b"
+  },
+  {
+   "p": "taschi/assets/portraits/kaktino.webp",
+   "s": 4942,
+   "h": "d89bd9972fdf265f4c6073d895e370afdf876fdb48edda1836434e2d476e907a"
+  },
+  {
+   "p": "taschi/assets/portraits/kaktoron.webp",
+   "s": 4878,
+   "h": "bdcfb2d19d4271d65b6d352f691a58041da904bacb8ac4ba0444751743984854"
+  },
+  {
+   "p": "taschi/assets/portraits/kieselchen.webp",
+   "s": 6666,
+   "h": "b139fa712e0fa783d6bb69c44da88d1a62906eacdb2deb48ead5e3f0df0734e5"
+  },
+  {
+   "p": "taschi/assets/portraits/knister.webp",
+   "s": 4572,
+   "h": "2dd121325efabc80e3ab51994a21ea3b8f4e63ea06446405fb463c39ca1ec699"
+  },
+  {
+   "p": "taschi/assets/portraits/knistrion.webp",
+   "s": 5948,
+   "h": "1446afab5e200ff28c113b1fb89fe0fba2eb5cda2807f1aa9fdbb69a518560d5"
+  },
+  {
+   "p": "taschi/assets/portraits/kosmolino.webp",
+   "s": 3994,
+   "h": "3b9453aecce5eee3c6e3561a448709f93e141663539020a012f074eea471ff10"
+  },
+  {
+   "p": "taschi/assets/portraits/laternchen.webp",
+   "s": 6072,
+   "h": "5b2ea4e9c4bf468287ed541c459d6159b11a90150fd98eed4266b45e6d23e3cd"
+  },
+  {
+   "p": "taschi/assets/portraits/lavabrocken.webp",
+   "s": 7678,
+   "h": "3f8ddbd20fe31e0e74608299f7c7a1c8979ebca169a1187671973c676b216f36"
+  },
+  {
+   "p": "taschi/assets/portraits/magmadrach.webp",
+   "s": 6562,
+   "h": "37cf763168d673caee1e358fbe77754a67a9b69dd1a32afda9a224fdb995e5e0"
+  },
+  {
+   "p": "taschi/assets/portraits/maskerado.webp",
+   "s": 5554,
+   "h": "c407d3bba971de1709ca0a90c5700c16ead989c7c6b544459f593e17b20277ff"
+  },
+  {
+   "p": "taschi/assets/portraits/maskerl.webp",
+   "s": 6218,
+   "h": "7e24c5020ce66752b0bd6c56314a17771b01a07f654095e6859471680374638b"
+  },
+  {
+   "p": "taschi/assets/portraits/miezo.webp",
+   "s": 5098,
+   "h": "7ed1d9e9c36f931918a6abc1d3a36e27290188ca314753a683d856e4f30626e6"
+  },
+  {
+   "p": "taschi/assets/portraits/mieztiger.webp",
+   "s": 5388,
+   "h": "c8008c1b3e40e37e96e14ea32254480b2765e38e8f6e12d4728861850a6e4fb9"
+  },
+  {
+   "p": "taschi/assets/portraits/mondhueter.webp",
+   "s": 4378,
+   "h": "33c8841edcbc3c865d4936d823950a2982584029ff45719e169ec7e83aeb242a"
+  },
+  {
+   "p": "taschi/assets/portraits/mungolo.webp",
+   "s": 5258,
+   "h": "bd346c19c92c01cbea55b4b4a271bd80572123a564b0597fa79d43e3cc94c9b4"
+  },
+  {
+   "p": "taschi/assets/portraits/mungoroo.webp",
+   "s": 5500,
+   "h": "243498daefec475f499dd2f86106348464dc4617cad9f290d160118f6b09a926"
+  },
+  {
+   "p": "taschi/assets/portraits/ninjo.webp",
+   "s": 3548,
+   "h": "9bbc4c65fbd948565572ccfbed0ee56eff34171efe7d3377ba1d0c5e448a0ee3"
+  },
+  {
+   "p": "taschi/assets/portraits/ozeanwal.webp",
+   "s": 4434,
+   "h": "dd6efc8c35603bf6e1f2b1907a69e160ed7d068900115534fae5bce1647e16a8"
+  },
+  {
+   "p": "taschi/assets/portraits/panzerkaefer.webp",
+   "s": 4466,
+   "h": "32a8c5a324dd96058c9d9544b6d54ef11c6b8693fe469238f7cd5e9dbe8c79e4"
+  },
+  {
+   "p": "taschi/assets/portraits/panzerlon.webp",
+   "s": 4366,
+   "h": "b40b1a0adc190d311db0a94a0981378861661f0eaad5f23c9f644c99d75ff259"
+  },
+  {
+   "p": "taschi/assets/portraits/phantomfuerst.webp",
+   "s": 6542,
+   "h": "b5a2d53e4c23b3aa5352ea78ebde51bba42bef44d8c0a891b7b085f6c17cf6c2"
+  },
+  {
+   "p": "taschi/assets/portraits/piepgurr.webp",
+   "s": 5932,
+   "h": "8ed505629cb1292c24766268fa5b023ff6f8e4a2a25c3cb74f04e4e1717dc383"
+  },
+  {
+   "p": "taschi/assets/portraits/pilzkoenig.webp",
+   "s": 3990,
+   "h": "bf50497e4bf4bb4338f0861cd8b334e18061f946fae462d59fde5b3ee5885fbe"
+  },
+  {
+   "p": "taschi/assets/portraits/pilzling.webp",
+   "s": 3898,
+   "h": "7ce9e091c7f02c1df318d8a6166e86b891ccc68da3c975d3dba75270f3f3886c"
+  },
+  {
+   "p": "taschi/assets/portraits/plaetscher.webp",
+   "s": 4540,
+   "h": "4b704a2198be4ddcee84927c68daf712c32b5fd17cffc9c920e230470fdb5038"
+  },
+  {
+   "p": "taschi/assets/portraits/quakkoenig.webp",
+   "s": 5348,
+   "h": "ee23839fbe99b5290e16a262ef77f092a60b87a7dbc87bc633aba84a9ecccdea"
+  },
+  {
+   "p": "taschi/assets/portraits/quakon.webp",
+   "s": 5488,
+   "h": "f5336675f0bfbe9c4724d451dcb641be30b615ea3ce0d33a219f8d93e575f462"
+  },
+  {
+   "p": "taschi/assets/portraits/quappi.webp",
+   "s": 5288,
+   "h": "f9eaae06a2006b6060f569a4e12ec09d53ab3609e51f4622c874ea231838dac5"
+  },
+  {
+   "p": "taschi/assets/portraits/quappor.webp",
+   "s": 5338,
+   "h": "6d667b8507b51eeb4d96be0dd958e9f350e4f046f5044d5d42b4aa22a6e6f0e3"
+  },
+  {
+   "p": "taschi/assets/portraits/rexi.webp",
+   "s": 5918,
+   "h": "e4ac718436349498679c82df390beb4167dcbaaf4b9f7d64610507ec9f80a7c3"
+  },
+  {
+   "p": "taschi/assets/portraits/rexodon.webp",
+   "s": 5052,
+   "h": "9a87d955e2780a615805e2a121c84cafbbb6dfb9ab099e67d6f393c842bcb342"
+  },
+  {
+   "p": "taschi/assets/portraits/samenling.webp",
+   "s": 4608,
+   "h": "527b782ed7c6d7a700fddc02b8b7d616d777f86fafc74edf20a7ef44442f62a2"
+  },
+  {
+   "p": "taschi/assets/portraits/schaedelspuk.webp",
+   "s": 5518,
+   "h": "cf17f6ddc9e5a23dc83183350865e1633f537321a79cffc835328bbe5587e8f0"
+  },
+  {
+   "p": "taschi/assets/portraits/schattenninjo.webp",
+   "s": 4026,
+   "h": "3dd60c224dc42d01a050c6a899d775aa2446085805a0af1fad5c7a43599ad3f3"
+  },
+  {
+   "p": "taschi/assets/portraits/schleimi.webp",
+   "s": 7502,
+   "h": "c16998f21ed541684cf6e4d5503b937ffd3cbfd05cea9383b8df3d7da98676d0"
+  },
+  {
+   "p": "taschi/assets/portraits/schlummi.webp",
+   "s": 5634,
+   "h": "3a6b38ea978fbcde01023a8f2e44e8ecb96135c8ef26dd6185af3cebae913505"
+  },
+  {
+   "p": "taschi/assets/portraits/schlummkoloss.webp",
+   "s": 5006,
+   "h": "928711f657fe4c35d1e68cbb25c53568b5ac4ecac609ab35d1ab4ccdd90cbaa2"
+  },
+  {
+   "p": "taschi/assets/portraits/schnurrik.webp",
+   "s": 3710,
+   "h": "93e2ad13b26f303dc8d68da3896a7f5d235416b09dcddd9e03eeeca23eb955d7"
+  },
+  {
+   "p": "taschi/assets/portraits/segelfalk.webp",
+   "s": 6096,
+   "h": "ad80610acb5b49233fdeb6da02fa3da01868027ba8aea27865f89e437926245c"
+  },
+  {
+   "p": "taschi/assets/portraits/sporenfuerst.webp",
+   "s": 3760,
+   "h": "3fd8b3644540b2a2ac154953c5547958fc63a17d2255dfa3b7a3d703d13978b6"
+  },
+  {
+   "p": "taschi/assets/portraits/stachelschleim.webp",
+   "s": 10480,
+   "h": "aa859bf0f6d96b21b15a260418ccbf56caf61d38547ad338b21f5d9fc0ad1184"
+  },
+  {
+   "p": "taschi/assets/portraits/sternlaterne.webp",
+   "s": 6652,
+   "h": "4b011912e436ac4c96acf98fcbeaeaec12f210c8721435c77acaf8457819d5ed"
+  },
+  {
+   "p": "taschi/assets/portraits/sternling.webp",
+   "s": 4298,
+   "h": "601235530e22d685a9d32e50de8b6da48f121d089f42c621f8d7924320eec59d"
+  },
+  {
+   "p": "taschi/assets/portraits/strudelquapp.webp",
+   "s": 5924,
+   "h": "c57b376fde7434977f00acbe5813ea0616b6b4d9ac0a960afe47655a518a6eda"
+  },
+  {
+   "p": "taschi/assets/portraits/sturmfalk.webp",
+   "s": 6020,
+   "h": "7f2db3e026ae13420dda1a1447d1f23cd59b8adee7046176108a87b1bf7aaba7"
+  },
+  {
+   "p": "taschi/assets/portraits/sturmkron.webp",
+   "s": 7372,
+   "h": "ff78f72c591a24d2705442a526ab451e0ec3b778d15d4673f0568f694124e77a"
+  },
+  {
+   "p": "taschi/assets/portraits/sturmwirbel.webp",
+   "s": 6680,
+   "h": "92ecbc96d2748dd30816ea2f898e3a3c72cd505d0355e2849a8c34fbdd6a68c2"
+  },
+  {
+   "p": "taschi/assets/portraits/summsel.webp",
+   "s": 4706,
+   "h": "b5ad924fc48c7ce364b2a6c4f404f8c02954320926d07bc1f92fc47367dfd3e6"
+  },
+  {
+   "p": "taschi/assets/portraits/tiefenlied.webp",
+   "s": 7180,
+   "h": "18ad480f6716f1c966dc3a37605d60aa91f1179aa6ca5b476ac06c48080c7089"
+  },
+  {
+   "p": "taschi/assets/portraits/tintel.webp",
+   "s": 5986,
+   "h": "fc2b09d0b739129d9645111b8a14183d9727e6384d972572d7058d2663cde6d1"
+  },
+  {
+   "p": "taschi/assets/portraits/tintoktopus.webp",
+   "s": 5626,
+   "h": "0f822d5c7f67c21aa98cac8528c31d414c8ce270e21368d98838adc833c52003"
+  },
+  {
+   "p": "taschi/assets/portraits/troepfli.webp",
+   "s": 4620,
+   "h": "7431393b37af68e45d70e68ba9d65cb495dd76f9ea0064d1cc0b4e23d5876099"
+  },
+  {
+   "p": "taschi/assets/portraits/voltrion.webp",
+   "s": 5484,
+   "h": "6d1c658787b998568c8acf320cbb54791b851756cc2639e3365edf56569632fb"
+  },
+  {
+   "p": "taschi/assets/portraits/vulkanit.webp",
+   "s": 8448,
+   "h": "ff4641041d21d6721a6babed2ec08e276418780269cb6752e4dd833df51d9181"
+  },
+  {
+   "p": "taschi/assets/portraits/wellenspringer.webp",
+   "s": 6676,
+   "h": "bc0ed9b52ce99168b0205aef25fa181e35c7152d3533a2e2b185ee789594499b"
+  },
+  {
+   "p": "taschi/assets/portraits/wirbelchen.webp",
+   "s": 6874,
+   "h": "e7b36eca3f97d11352e6ee4b79a37174a92f8de789d99537ff410ac74a51a648"
+  },
+  {
+   "p": "taschi/assets/portraits/wolkenwidder.webp",
+   "s": 5764,
+   "h": "d092b5aa2bc1b05c17fbaf37c9c7daa92d0e6653a33dc83e376379448c4bc7d0"
+  },
+  {
+   "p": "taschi/assets/portraits/wollini.webp",
+   "s": 5940,
+   "h": "7cadcb38a12cba6a9d65f44bac2824fa598d14cf6f4bdc9f9bedef6d834e8808"
+  },
+  {
+   "p": "taschi/assets/portraits/wollmond.webp",
+   "s": 5918,
+   "h": "fbd969a2adbb3b1ff89e867bcc865454d6bc72f971f13764f785bb84c5c2fc83"
+  },
+  {
+   "p": "taschi/assets/portraits/zauberwicht.webp",
+   "s": 6628,
+   "h": "55baf6744b2141b9e59484fd3e5481081f4127ebb01f3cd7ac77c5bebde72d49"
+  },
+  {
+   "p": "taschi/assets/portraits/zotik.webp",
+   "s": 6520,
+   "h": "6081cbf43a91f1aefed68f0ddb4f7ca7e8471a4430a6e8ea2efcce3b2aa4ef2e"
+  },
+  {
+   "p": "taschi/assets/portraits/zottelchen.webp",
+   "s": 5454,
+   "h": "b601fad3731211695fd874235747a87e1f90c74b83abe9160cd99b8277605bbe"
   },
   {
    "p": "taschi/assets/textures/bark.jpg",
@@ -27448,8 +29128,8 @@
   },
   {
    "p": "taschi/card.svg",
-   "s": 183997,
-   "h": "2ae97784fc0c39c6dbd5b7a9f5fe4804a5ac1cfe9504683ad2f392c6593014fc"
+   "s": 211865,
+   "h": "db607bb6d06829da6361f83c4d68c5d52866d928b56e52aa41b41475b9129c13"
   },
   {
    "p": "taschi/classic.html",
@@ -27548,8 +29228,8 @@
   },
   {
    "p": "taschi/src/data/species.js",
-   "s": 55292,
-   "h": "b2af84fe4973f3505cd50d4df87516c4b12a4dcd8d9225cdd2919707f754997b"
+   "s": 55261,
+   "h": "7d5b13732a311e68e6442a827f42f636359ab0f69d35245e84b27f6436bec53d"
   },
   {
    "p": "taschi/src/data/story.js",
@@ -27558,8 +29238,8 @@
   },
   {
    "p": "taschi/src/data/towns.js",
-   "s": 8753,
-   "h": "429a625cd4be812f5150a49310eb76029ee5af45e394e9e2408b4638c740a98c"
+   "s": 9265,
+   "h": "0e6f0f5ed9733be8f754b5bdcb282c2fa6fa3bcae30d59bf135714c2dc55ae63"
   },
   {
    "p": "taschi/src/data/trainers.js",
@@ -27578,18 +29258,23 @@
   },
   {
    "p": "taschi/src/engine/buildings.js",
-   "s": 42252,
-   "h": "0d9f659e5a741807aaf5982c0cb8684d0b7b8e62685ea097d96745b188d6c788"
+   "s": 44018,
+   "h": "5493d8d710beee1768436c86c167df6e4a82febd3e85e8bb9c4cd5c7b588bdd8"
+  },
+  {
+   "p": "taschi/src/engine/cam.js",
+   "s": 134,
+   "h": "261ad7d70c9512dfaaf8b2ded5d2ebe5df766f6fa20bc9f4e62cc77968288069"
   },
   {
    "p": "taschi/src/engine/characters.js",
-   "s": 44210,
-   "h": "e4b6e90b6bb9bf28f23e881266d63ae74f7d70a782a351495ce3b0c6fc4b3b6e"
+   "s": 44863,
+   "h": "f5f87da419a90fc7cf816c23d325d416a089801f48717a31e3a417ea9fd4ff09"
   },
   {
    "p": "taschi/src/engine/creatures.js",
-   "s": 40287,
-   "h": "c1e62bc99f5d01c6cb90b6b957b1f0a8ecbf2f34e6dfebaf1275e85684433e80"
+   "s": 17110,
+   "h": "4b96ab78968967c8758c05f18f5eded4c564cb5d0f7426df89de99381d9ac376"
   },
   {
    "p": "taschi/src/engine/flora.js",
@@ -27602,24 +29287,19 @@
    "h": "79b1d2660501c11ec43f39ff3b135bd4271c90dfbebe0b58381b5e0e7864958c"
   },
   {
-   "p": "taschi/src/engine/kaykit.js",
-   "s": 16173,
-   "h": "7e910880dff97f4deacd6fb1ca541c9483dba4bea080ea00d70a95fb1eddfd0d"
+   "p": "taschi/src/engine/lod.js",
+   "s": 1060,
+   "h": "3935fbc40a2770b1ea05290ff7e946d06cc6cc7d7b4230c53c81c243e95fbe30"
   },
   {
    "p": "taschi/src/engine/look.js",
-   "s": 7940,
-   "h": "9dd692132d9842ccb1b177d79da016726dbc2ed93cce126f7f17ad51ec32b472"
+   "s": 9249,
+   "h": "2a24ad5d75a23ed62ef4f021897f2f1d0a1305a21c9d220bedfbec9a71a9932a"
   },
   {
    "p": "taschi/src/engine/materials.js",
-   "s": 28947,
-   "h": "4332c56edd8302313d0bdefd85062f40747745b73d0e555d9a16c0e480f76b8b"
-  },
-  {
-   "p": "taschi/src/engine/models.js",
-   "s": 8612,
-   "h": "3e5196c10c57eb9c6758c2ac4f1d2be041c13329a044d5dee0ecf492e728254d"
+   "s": 30527,
+   "h": "b15dd3f7bfd667e191fd0d73c0439cf7136b0817659cf04d40eeae8c6ca62bed"
   },
   {
    "p": "taschi/src/engine/motes.js",
@@ -27627,19 +29307,34 @@
    "h": "d2ed41f8902c3b20d1114039b243de54fc90f389ac2219102954deb8b7caf3f6"
   },
   {
+   "p": "taschi/src/engine/organic.js",
+   "s": 100482,
+   "h": "7cc4676c7626a5380c56d0676d22a520291120e9fb53fb1cdaa5f13853c5a93c"
+  },
+  {
+   "p": "taschi/src/engine/people.js",
+   "s": 30259,
+   "h": "58ae54201ed614745318c5bb22a9f78899bba078dc0169e0a69cab7f4a84a905"
+  },
+  {
    "p": "taschi/src/engine/post.js",
-   "s": 8955,
-   "h": "d69cfd602477af7405f8cb3ab2401718bf33cb50eebe8ad6921cfd05a05f385f"
+   "s": 9205,
+   "h": "8bf663971859a6474446c1401d61e243ab1b8d8077c707b0bb6c080dd72401d9"
   },
   {
    "p": "taschi/src/engine/preview.js",
-   "s": 4379,
-   "h": "5c205de21748d212a402dc281031faac36d380a328d72ce4612b305ab7574074"
+   "s": 4297,
+   "h": "19be26d8271cfc20ad1bdfe43721cd3dacc9180219ebea6cb1384308ddf5dde9"
   },
   {
    "p": "taschi/src/engine/renderer.js",
-   "s": 9111,
-   "h": "e356d268f5a9b3a4d738784ade3b0f3622d789179e561c5202e55e775f979375"
+   "s": 9405,
+   "h": "9db2defa5a4d00dc0d8dbe5ab3a94144d0b693e1c2743ac756d5dcba177ce31d"
+  },
+  {
+   "p": "taschi/src/engine/sdf.js",
+   "s": 8202,
+   "h": "0de3c5320446064839f8856a0bc999fea868be813bf34a5cb48f3e1d2c742a12"
   },
   {
    "p": "taschi/src/engine/sky.js",
@@ -27663,8 +29358,8 @@
   },
   {
    "p": "taschi/src/engine/townstyle.js",
-   "s": 49853,
-   "h": "48156f5f1da2558687464baaca3a453c855061c8486b416097e894c84b1bf48d"
+   "s": 50160,
+   "h": "332c458018012df8f7ef820371d893811f0efc1ba23552b0b4f2c4d7ddb32c0d"
   },
   {
    "p": "taschi/src/engine/vegetation.js",
@@ -27683,8 +29378,8 @@
   },
   {
    "p": "taschi/src/game/battle-scene.js",
-   "s": 57783,
-   "h": "0a7ef74d9df53c086ae4e6923e404f9cddfaf97ed2f507bcfb23aec92809c377"
+   "s": 57561,
+   "h": "849f1854b23ac4c13f06232a7ec4246f42e19ab5f17bda8cf865b015b1328120"
   },
   {
    "p": "taschi/src/game/coop.js",
@@ -27693,13 +29388,13 @@
   },
   {
    "p": "taschi/src/game/game.js",
-   "s": 99824,
-   "h": "a75c3b2943297bac1dc62868a79bfbb54e0535417f48a39202d27c56332ce1ff"
+   "s": 99682,
+   "h": "5bc86b70c31a3a196072043f6a06b6e270f69df00a3b13f47165cc0790be3a18"
   },
   {
    "p": "taschi/src/game/world.js",
-   "s": 46997,
-   "h": "6592745f84a60b00c45a71bdb3a14a6edb94a78505dfa4ff28e17b848c21acda"
+   "s": 46867,
+   "h": "f7305a4eb2064634d98c22ee0c8a792e3b6d8b64c8f61689d40e4ebed374d4e0"
   },
   {
    "p": "taschi/src/logic/ai.js",
@@ -27743,8 +29438,8 @@
   },
   {
    "p": "taschi/src/logic/layout.js",
-   "s": 35548,
-   "h": "4dd36660fe0653c84af20d0eb1bb889e7aba0a15983edb417f3f9a017d9f8b64"
+   "s": 35526,
+   "h": "761ce937d154f372c39281a89a4f5ddb7497296a0b7e8a99b076260428ed210b"
   },
   {
    "p": "taschi/src/logic/link.js",
@@ -27808,8 +29503,8 @@
   },
   {
    "p": "taschi/src/main.js",
-   "s": 1185,
-   "h": "5669f5d7d51f343fd348233210fea10424ba3d55f3ebdab0101b68725c744608"
+   "s": 1118,
+   "h": "80e9b59865c4e731ea618b2678bfedc2876528f8c207b44fba87f4263de2d313"
   },
   {
    "p": "taschi/src/ui/brand.js",
@@ -27848,8 +29543,8 @@
   },
   {
    "p": "taschi/src/ui/radio.js",
-   "s": 4494,
-   "h": "f735ba2de22a44212a0e49fea9bf84308b7e4d8e481d331adf013138f9dbc595"
+   "s": 4829,
+   "h": "8964bca69c446654e599d456de9318ea403af51579b1e82379e96e7e7c5c03b9"
   },
   {
    "p": "taschi/src/ui/regionmap.js",
@@ -27858,8 +29553,8 @@
   },
   {
    "p": "taschi/src/ui/screens.js",
-   "s": 17740,
-   "h": "1be6b521a91aee9f6eeba84e7ee8465e4ae155d6f65cf571458ff48149a5b7b6"
+   "s": 15237,
+   "h": "363ad05561b56d187e05bebc7a3a322322c520ecebec0e7d0eabee9cd5baf6b3"
   },
   {
    "p": "taschi/src/ui/style.css",
@@ -27888,8 +29583,8 @@
   },
   {
    "p": "taschi/src/world/region-map.js",
-   "s": 33180,
-   "h": "f4b1f7c40ba53c9c755b2e43dc8bb8e65ef3fdfae5a1242e63d07d70179ab766"
+   "s": 33413,
+   "h": "c03620d1ce81396ab89080218716e3ef0495a640c8a678b520e8fa0b0880178d"
   },
   {
    "p": "taschi/vite.config.mjs",
@@ -28618,8 +30313,8 @@
   },
   {
    "p": "thumbs/anmacha-quest-rpg.webp",
-   "s": 13710,
-   "h": "a85d83ba01b3db9d62b599e9f013890c57fc9db9a7b863380ca24b8595fd0cc1"
+   "s": 37468,
+   "h": "7eade6c43b04f647d7a30eca3d8a585ba36bf9ea42d45f705f0cba68e9c4e4c2"
   },
   {
    "p": "thumbs/anmacha-quiz.webp",
@@ -28854,7 +30549,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2022,
-   "h": "29e32f3c2f00ec6de34ab4c9a8e9103db3b887c262c7a40a97b604e9180642e9"
+   "h": "914ed5a0953a5d8a255765519b9048b6e3f5df36ac34333342264ebb2c6b003b"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -28893,8 +30588,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 17470,
-   "h": "1db9324676022816ab929f14e3fb51837d3bf74d4383c60b5a7f9bfd0f4cb6f7"
+   "s": 18206,
+   "h": "51c7b4db176be777da1c9c186c7ccd59138996d0e06f521c673582a1cdf47f2c"
   },
   {
    "p": "tortenschlacht/card.jpg",

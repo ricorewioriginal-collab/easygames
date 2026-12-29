@@ -74,14 +74,13 @@ Geprüft: `npm test` (31 Tests inklusive Durchlauf-Simulation bis zum Sternenmei
 
 ## Modernerer Look und deutliche Entwicklungsstufen (November 2026)
 
-- Gebaute Taschis haben eine weichere Toon-Abstufung und einen hellen Randlicht-Saum (`creatureMaterial` in `src/engine/creatures.js`).
 - Jede Entwicklungsstufe sieht man sofort: Babys mit großem Kopf und kurzen Beinen, Endstufen kräftiger und hochbeiniger; Stufe 2 bekommt Rückenkamm und Musterung, Stufe 3 Hörner, schärferen Blick, Aura und einen leuchtenden Stirnstein in Typfarbe. Mit jeder Stufe wächst das Taschi sichtbar (`displayScale`).
 - Drachenflügel sind jetzt geschwungene Flughäute statt flacher Dreiecke. Bildtafel zum Vergleichen: `node tests/e2e/lineup.mjs <ordner>`.
 
 ## Neue Taschis aus 3D-Modellen (November 2026)
 
-- **57 neue Arten in 27 Entwicklungslinien** (Dex 262–318), gebaut aus dem *Ultimate Monsters Bundle* von **Quaternius** (CC0, Quelle: https://poly.pizza/bundle/Ultimate-Monsters-Bundle-5oyGWAmOB6, Lizenz in `assets/models/LICENSE.txt`). Sechs Linien nutzen die fertigen „Evolved“-Modelle, bei anderen wird aus dem einfachen das detailreiche Modell; Linien mit nur einem Modell entwickeln sich in eine größere Form mit eigenem Farbton und Glanz.
-- Technik: `src/engine/models.js` lädt die GLB-Dateien (GLTFLoader aus `../vendor`), klont Skelett und Haut, wandelt die Materialien in den Toon-Look mit Umriss um und spielt die Animationen (Stehen, Laufen, Angriff, Treffer, Freude, K.o.). Die Modelle laden im Hintergrund; Kämpfe warten kurz, bis beide Teams geladen sind.
+- **57 neue Arten in 27 Entwicklungslinien** (Dex 262–318).
+- Diese Arten nutzen seit Dezember 2026 dieselben organischen Körper wie alle anderen (Bauplan je Art: `MODEL` in `src/engine/organic.js`). Die alten GLB-Dateien liegen nur noch als Quelle für andere Spiele in `tools/modelle/`.
 - Die Arten erscheinen nach ihrem Typ automatisch in der Wildnis, bei Trainern und in der Zucht. Tests: `tests/models.test.mjs`, Browsertest `tests/e2e/models.mjs`.
 
 ## 🌐 Online: Tauschen & Kämpfen (November 2026)
@@ -112,9 +111,9 @@ Geprüft: `npm test` (31 Tests inklusive Durchlauf-Simulation bis zum Sternenmei
 
 Jede der 16 Städte hat ein eigenes Gesicht (Daten: `src/data/towns.js`, Modelle: `src/engine/townstyle.js`): eigenes Platz-Mittelstück (z. B. Ankerdenkmal, Blitzsäule, Kirschbaum, Glutschale, Eisskulptur, Sonnenobelisk), Pflasterfarbe, Laternen (Eisen, Holz, Papier, Fackel, Kristall, Muschel), Deko rund um den Platz, Wimpelketten und einen Hausstil (u. a. Pagode, Blockhaus, Rundhütte, Baumhaus, Basalt). Der Champion wartet nicht mehr überall im Pavillon, sondern an einem eigenen Ort: Kapitänsdeck, Hochspannungsring, Kirschblütenschrein, Lichtung der Ahnen, Sturmkreis, Schmiedering, Sternenplateau, Laternensteg, Eisthron, Wipfelbühne, Steppenring, Kristallkrone, Mondtempel, Sonnenterrasse und Wolkenaltar (Sonnenhain behält den Pavillon). Kollision der Orte: `VENUE_SOLIDS`. Schaubild: `node tests/e2e/towns.mjs <ordner> [regionen]`.
 
-KayKit von Kay Lousberg (kaylousberg.com, CC0): In jeder Stadt stehen zwei reisende Abenteurer (KayKit Adventurers 2.0: Ritterin, Magier, Waldläuferin, Schatzsucher, Kundschafterin, Recke) mit Ausrüstung und eigenen Sätzen (`ADVENTURERS` in `src/data/towns.js`, Figur `src/engine/kaykit.js`). Die Figuren und Rig-Animationen liegen in `assets/kaykit/characters/` (eigene Kopie, weil die Windows-App jedes Spiel nur mit seinem eigenen Ordner installiert – Modelle aus anderen Spielordnern fehlen dort). An jeder Arena hängen Schilde mit gekreuzten Schwertern, und neben der Treppe stehen Waffenständer (KayKit Fantasy Weapons Bits 1.0, `assets/kaykit/`). Schaubild: `node tests/e2e/kaykit.mjs <ordner> [region]`.
+**Echte Menschen** (`src/engine/people.js`, Modelle `assets/menschen/`): 28 Figuren mit Motion-Capture-Bewegungen aus der Microsoft Rocketbox Avatar Library (MIT, `assets/menschen/LIZENZ.md`), aufbereitet mit `python3 tools/menschen.py`. Kleidung wird im Shader umgefärbt; Cap, Rucksack, Kapselgürtel, Brille, Schürze und Halstuch passen sich der Körperform an. Rollen und Farben: `lookForRole`, `trainerLook`, `playerTrainerLook` in `src/engine/characters.js`. Alte Spielstände werden mit `humanLook` übernommen.
 
-Trainer-Look: Trainer, Arenaleiter, Champions und standardmäßig die Spielerfigur nutzen die KayKit-Abenteurer ohne Helm, Umhang und Waffen, umgefärbt (Kleidung, Akzent, Hautton per Paletten-Umfärbung) und mit eigener Ausrüstung: Abenteuerbrille am Stirnband, Rucksack und Gürtel mit Taschi-Kapseln (`trainerGear` in `src/engine/kaykit.js`, `TRAINER_MODELS`/`trainerLook` in `src/engine/characters.js`). Im Editor gibt es unter „Figur“ 🎒 Trainer (je drei Typen für Männlich und Weiblich, Divers alle sechs), Klassisch und Zotik. Auch alle Stadtbewohner und Story-Figuren nutzen diesen Stil, mit Kleidung je Rolle statt Trainer-Ausrüstung: weißer Kittel und Brille (Forscher, Professor), Schürze (Händler, Verkäufer, Handwerker), rosa Kleidung und Häubchen (Heilzentrum), Kapuze und Maske (Rüpel), kleinere Kinder (`residentLook` in `src/engine/characters.js`). Schaubild und Editor-Test: `node tests/e2e/trainers.mjs <ordner>`.
+**Taschis als echte Tiere** (`src/engine/organic.js`, `sdf.js`): Jeder Körper ist ein durchgehendes Netz aus weich verschmolzenen Formen, mit Fell in Schichten, Federn, Schuppen, Fels oder feuchter Haut. Porträts sind vorab gerendert: nach Änderungen am Aussehen `node tools/portraits.mjs [id …]` ausführen. Entfernte Figuren bekommen ein einfacheres Netz (`lod.js`).
 
 ## Steuerung und Menüs
 
@@ -147,7 +146,7 @@ Das HUD und die Kampfmenüs sind als kompakte, fokussierbare Spiel-Overlays gest
 - **Grasteppich:** dichte, einzeln gebogene Halme auf allen grünen Flächen (Stufen „Ausgewogen“ und „Hoch“), gefärbt nach dem Boden.
 - **Wasser** spiegelt den Himmel zum Rand hin (Fresnel).
 - **Echte Fotos (CC0):** Himmelswolken aus dem Poly-Haven-HDRI „Kloofendal 48d Partly Cloudy (Pure Sky)“ (der Himmel behält die Farben der Region, die Fotosonne folgt der Spielsonne). Boden, Felsen und Rinde tragen Fototexturen von ambientCG (Grass004, Ground037, PavingStones070, Rock030, Bark007), im Shader nach der Bodenfarbe gewählt. Aufbereitet als kleine Graustufenbilder (zusammen ≈ 0,6 MB) in `assets/textures/`, Quellen und Lizenz in `assets/textures/LICENSE.txt`.
-- **Figuren und Taschis:** gemeinsames „modernToon“-Material (`materials.js`) mit weicher 4-stufiger Schattierung, Randlicht und dezentem Glanz. Menschen haben größere Köpfe und Anime-Augen (Iris mit hellem Kern, Pupille, zwei Glanzpunkte, Lidstrich, Augenfarbe über `eyeColor`). Taschis bekommen eine Pupille und farbigere Iris. Zotik behält bewusst seinen bisherigen Look.
+- **Figuren und Taschis:** Menschen siehe `people.js`, Taschis siehe `organic.js`; auf „Leistung“ ohne Fellschichten und Normalen. Zotik behält bewusst seinen bisherigen Look.
 - **Kampfplatz** mit denselben Fototexturen wie das Gelände.
 - Schaubilder: `node tests/e2e/look.mjs <ordner> <präfix>` (Welt/Kampf) und `node tests/e2e/portraits.mjs <ordner>` (Gesichter und Taschis).
 

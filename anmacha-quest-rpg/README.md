@@ -1,0 +1,33 @@
+# Aetherion – Das Lied der Vergessenen
+
+Großes 3D-Rollenspiel mit eigener Geschichte. Läuft ohne Build (ES-Module, Three.js r160 in `vendor/`), offline, auf Handy, PC, TV und mit Controller.
+Der Ordner heißt aus Gründen der Verträglichkeit weiter `anmacha-quest-rpg`.
+
+## Aufbau
+
+| Datei | Inhalt |
+| --- | --- |
+| `js/story.js`, `js/orte2.js` | Szenen, Ziele, Auslöser; Bewohner, Läden, Aufträge, Arena |
+| `js/raeume.js` | alle 76 Rätselräume als Zeichenkarten (Legende oben in der Datei) |
+| `js/data.js`, `js/logic.js` | Helden, Ausrüstung, IP-Künste, Zauber, Gegner, Geister; Kampfregeln ohne Grafik |
+| `js/explore.js`, `js/battleview.js` | Erkundung mit Rätseln und Szenen; Kampf mit Takt, Kamera und Effekten |
+| `js/welt.js`, `js/weltdaten.js`, `js/orte.js`, `js/bau.js`, `js/level.js`, `js/kit.js` | Weltkarte, Städte, Häuser, Höhlen, Gelände und Pflanzen |
+| `js/tiefe.js` | Tiefe der Echos: 99 Ebenen aus einer Zufallszahl |
+| `js/figur.js`, `js/cast.js`, `js/gear.js`, `js/rig.js`, `js/anims.js`, `js/monster.js` | Figuren, sichtbare Ausrüstung, Bewegungen, Monster |
+| `js/ui.js`, `js/titel.js`, `js/nav.js`, `js/input.js` | Menüs, Titel und Laden, Auswahl, Eingabe für alle Geräte |
+| `js/save.js`, `js/erfolge.js`, `js/audio.js` | Spielstand (`anmachaQuest-aetherion-…`), Erfolge, Klang |
+| `tiktok.js` | eigene TikTok-LIVE-Aktionen |
+
+## Prüfen
+
+```
+node anmacha-quest-rpg/tests/raeume.mjs     # alle Räume lösbar
+node anmacha-quest-rpg/tests/welt.mjs       # Wege auf der Weltkarte
+node anmacha-quest-rpg/tests/balance.mjs    # Kämpfe von Stufe 1 bis zum Ende
+```
+
+`tests/bot.js` spielt die ganze Geschichte mit echten Eingaben im Browser durch, `tests/eingabe.py` prüft Tastatur, Controller und Touch,
+`tests/*.html` zeigen Figuren, Monster, Räume, Welt und Szenen einzeln.
+
+Musik und Monster neu erzeugen: `tools/aetherion/orchester.py` (braucht die VSCO-2-CE-Aufnahmen) und `tools/aetherion/monster.py`.
+Herkunft und Lizenzen: [LIZENZEN.md](LIZENZEN.md).

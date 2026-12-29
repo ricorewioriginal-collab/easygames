@@ -9,7 +9,7 @@ const THREE = fineThree(T3), capsule = fineCapsule, lathe = fineLathe;
 import { toonVertexMaterial, outlineMaterial, glowMaterial, characterMaterial } from './materials.js';
 import { createRng, hashString } from '../core/rng.js';
 import { buildZotikRig } from './zotik.js';
-import { KKCharacter } from './kaykit.js';
+import { Person, PEOPLE, OLD_IDS, personId } from './people.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const C = (c) => new THREE.Color(c);
@@ -52,68 +52,70 @@ export function resolveLook(look = {}) {
   };
 }
 
-// Trainer-Optik aus den KayKit-Abenteurern (CC0): umgefärbte Kleidung, Mütze,
-// Rucksack und Kapselgürtel statt Rüstung und Waffen – deutlich eigener Stil.
-// [Modell, Bezeichnung im Editor, Geschlecht der Figur]
-export const TRAINER_MODELS = [['Knight', 'Sportlich', 'm'], ['Barbarian', 'Kräftig', 'm'], ['Ranger', 'Abenteuerlich', 'm'], ['Mage', 'Gelehrt', 'w'], ['Rogue', 'Flink', 'w'], ['Rogue_Hooded', 'Kapuze', 'w']];
-export const TRAINER_COLORS = [0xd8483a, 0x3a7fd0, 0x2fa07a, 0xf0a030, 0x7d4fa3, 0xe86aa0, 0x3a4a5a, 0x2ab0c0];
+// Aussehen der Menschen (people.js): { mensch, outfit, pants, shoes, cap, capFront, backpack, belt, glasses, mask, apron, height }
+// outfit/pants/shoes = null lässt die Kleidung, wie sie ist. [Figur, Bezeichnung im Editor, Geschlecht]
+export const TRAINER_MODELS = Object.entries(PEOPLE).filter(([, p]) => !p[3].child).map(([id, p]) => [id, p[1] + ' · ' + p[2], p[0], p[3].hat]);
+export const TRAINER_COLORS = [0xb23a30, 0x2f5f9a, 0x2f7a5c, 0xd08a2c, 0x5f4a86, 0xb85a7c, 0x39434f, 0x2b8794, 0xe4dfd2];
+export const PANTS_COLORS = [0x2c3440, 0x3f4d63, 0x5a5244, 0x4a5a40, 0x8a7a5e, 0x24262c];
+export const KK_BAGS = [0xb5542a, 0x2f5f9a, 0x4a5a40, 0x5f4a86, 0x39434f];
+export const KK_DEFAULT = { m: 'r03', w: 'r20', d: 'r09' };
 export function trainerLook(model, seed = 0, extra = {}) {
-  const rng = createRng('kk:' + model + ':' + seed);
-  return { kk: model, outfit: TRAINER_COLORS[rng.int(0, TRAINER_COLORS.length - 1)], accent: [0xf2efe6, 0xf5cd77, 0x2a2d36, 0xffffff][rng.int(0, 3)], skin: rng.int(0, 4),
-    cap: rng.next() < 0.6 ? TRAINER_COLORS[rng.int(0, TRAINER_COLORS.length - 1)] : null, backpack: rng.next() < 0.6 ? [0xf09a3a, 0x3a7fd0, 0x7d4fa3, 0x2fa07a][rng.int(0, 3)] : null, belt: true, ...extra };
+  const id = personId(model), rng = createRng('mensch:' + id + ':' + seed), col = () => TRAINER_COLORS[rng.int(0, TRAINER_COLORS.length - 1)], cap = rng.next() < 0.55 ? col() : null;
+  return { mensch: id, outfit: rng.next() < 0.75 ? col() : null, pants: rng.next() < 0.5 ? PANTS_COLORS[rng.int(0, PANTS_COLORS.length - 1)] : null, cap, capFront: cap != null && rng.next() < 0.6 ? 0xe9e5da : null,
+    backpack: rng.next() < 0.65 ? KK_BAGS[rng.int(0, KK_BAGS.length - 1)] : null, belt: true, ...extra };
 }
-// Spielerfigur im Trainer-Stil: Startfigur je Geschlecht, Farben für den Editor
-export const KK_DEFAULT = { m: 'Knight', w: 'Rogue', d: 'Ranger' };
-export const KK_SKIN_SWATCH = [0xf2c8a8, 0xe0ac88, 0xc08a68, 0x96684e, 0x6a4a3a];
-export const KK_ACCENTS = [0xf2efe6, 0xf5cd77, 0x2a2d36, 0xd8483a, 0x3a7fd0, 0x2fa07a];
-export const KK_BAGS = [0xf09a3a, 0x3a7fd0, 0x7d4fa3, 0x2fa07a, 0xd8483a];
 export function playerTrainerLook(gender = 'm', model = null) {
-  return trainerLook(model || KK_DEFAULT[gender] || 'Knight', 0, { outfit: gender === 'w' ? 0xe86aa0 : 0x3a7fd0, accent: 0xf2efe6, skin: 1, cap: 0x3a4a5a, backpack: 0xf09a3a });
+  return { mensch: model || KK_DEFAULT[gender] || 'r03', outfit: { m: 0xb23a30, w: 0x2b8794, d: 0xd08a2c }[gender] ?? 0xb23a30, pants: gender === 'w' ? null : 0x2c3440, shoes: null, cap: { m: 0xb23a30, w: 0x2b8794, d: 0x39434f }[gender] ?? null, capFront: 0xe9e5da, backpack: { m: 0x2f5f9a, w: 0xb5542a, d: 0x4a5a40 }[gender] ?? null, belt: true };
 }
-// Trainer-Rollen: weibliche Titel (…in) bekommen eine weibliche Figur
-function trainerFor(role, name) {
-  const h = hashString('kk:' + role + ':' + name), fem = /(in|Oma|Frau|Tante)\b/.test(name.split(' ')[0] || '') ? true : /\b(Herr|Opa|Onkel)\b/.test(name) ? false : null;
-  const pool = TRAINER_MODELS.filter(m => fem === null || (m[2] === 'w') === fem);
-  const model = pool[h % pool.length][0];
-  if (role === 'leader') return trainerLook(model, name, { cap: null, accent: 0xf5cd77, backpack: null });
-  if (role === 'champion') return trainerLook(model, name, { cap: null, accent: 0xf5cd77, backpack: null, cape: true, height: 1.82 });
-  return trainerLook(model, name);
+// Ältere Spielstände: KayKit- und gebaute Figuren werden zu Menschen, Kleidungsfarben bleiben erhalten
+export function humanLook(look = {}) {
+  if (look.mensch) return look;
+  if (look.kk) return { ...look, mensch: OLD_IDS[look.kk] || 'r03', pants: look.pants ?? null, belt: look.belt !== false };
+  const L = resolveLook(look), fem = L.body === 'teenF' || ['ponytail', 'long', 'bun', 'twin'].includes(L.hair) || L.top === 'dress', d = C(L.skin), dark = d.r + d.g + d.b < 1.75;
+  if (L.body === 'child') return { mensch: dark ? 'k04' : fem ? 'k01' : 'k03', outfit: L.topColor };
+  return { mensch: fem ? (dark ? 'r19' : L.hair === 'ponytail' ? 'r20' : 'r17') : dark ? 'r09' : L.hair === 'curly' ? 'r23' : 'r03', outfit: L.topColor, pants: L.bottomColor, cap: ['cap', 'trainercap', 'beanie'].includes(L.hat) ? L.hatColor : null, backpack: L.backpack, belt: L.belt != null, glasses: L.glasses };
 }
-
-// Appearance generated from a role and a name (deterministic variety).
-// Stadtbewohner und Story-Figuren im selben KayKit-Stil, mit Kleidung je Rolle statt Trainer-Ausrüstung
-const KK_PLAIN = { cap: null, backpack: null, belt: false };
+// Rollen: weibliche Titel (…in) bekommen eine weibliche Figur
 function femOf(name, h) {
   const first = (name || '').split(' ')[0];
   if (/(in|Oma|Frau|Tante|Schwester)$/.test(first) || /\b(Oma|Frau|Tante|Schwester)\b/.test(name)) return true;
   if (/\b(Herr|Opa|Onkel|Bruder)\b/.test(name)) return false;
   return h % 2 === 0;
 }
-function kkModel(fem, h, pool = null) {
-  const list = (pool || TRAINER_MODELS.filter(m => m[2] === (fem ? 'w' : 'm')).map(m => m[0]));
-  return list[h % list.length];
+const POOL = {
+  trainer: { m: ['r12', 'r03', 'r09', 'r22', 'r05', 'r23', 'r29'], w: ['r20', 'r17', 'r00', 'r15', 'r18', 'r08'] },
+  leader: { m: ['r21', 'r23', 'r11', 'r28'], w: ['r13', 'r10', 'r18', 'r19'] },
+  champion: { m: ['r01', 'r21', 'r25'], w: ['r19', 'r13', 'r02'] },
+  town: { m: ['r11', 'r05', 'r28', 'r25', 'r21', 'r22', 'r03', 'r09'], w: ['r15', 'r02', 'r14', 'r10', 'r00', 'r13', 'r17', 'r08'] },
+  kind: { m: ['k03', 'k04'], w: ['k01', 'k02'] }
+};
+const from = (pool, fem, h) => { const l = POOL[pool][fem ? 'w' : 'm']; return l[(h >>> 3) % l.length]; };
+function trainerFor(role, name) {
+  const h = hashString('mensch:' + role + ':' + name), fem = femOf(name, h);
+  if (role === 'leader') return trainerLook(from('leader', fem, h), name, { cap: null, backpack: null, outfit: null, pants: null });
+  if (role === 'champion') return trainerLook(from('champion', fem, h), name, { cap: null, backpack: null, outfit: null, pants: null });
+  return trainerLook(from('trainer', fem, h), name);
 }
+const PLAIN = { cap: null, backpack: null, belt: false };
 export function residentLook(role, name = '') {
-  const h = hashString('kkr:' + role + ':' + name), rng = createRng('kkr:' + role + ':' + name), fem = femOf(name, h);
-  const base = (model, extra) => trainerLook(model, name + ':' + role, { ...KK_PLAIN, ...extra });
-  const pick = (a) => a[rng.int(0, a.length - 1)];
+  const h = hashString('kkr:' + role + ':' + name), rng = createRng('kkr:' + role + ':' + name), fem = femOf(name, h), pick = (a) => a[rng.int(0, a.length - 1)];
+  const base = (id, extra) => trainerLook(id, name + ':' + role, { ...PLAIN, outfit: rng.next() < 0.5 ? pick(TRAINER_COLORS) : null, pants: null, ...extra });
   switch (role) {
-    case 'kind': return base(kkModel(fem, h, ['Knight', 'Rogue', 'Ranger', 'Mage']), { height: 1.12, backpack: rng.next() < 0.5 ? pick([0xf09a3a, 0x3a7fd0, 0xe86aa0]) : null });
-    case 'forscher': return base(kkModel(fem, h, fem ? ['Mage', 'Rogue'] : ['Knight', 'Ranger']), { outfit: 0xeef0ee, accent: 0xeef0ee, glasses: rng.next() < 0.7 });
-    case 'professor': return base(kkModel(fem, h, fem ? ['Mage'] : ['Ranger', 'Barbarian']), { outfit: 0xeef0ee, accent: 0xeef0ee, glasses: true, height: 1.8 });
-    case 'haendler': return base(kkModel(fem, h, fem ? ['Rogue', 'Mage'] : ['Barbarian', 'Knight']), { apron: pick([0x7a5a3a, 0x3a7fd0, 0x2fa07a]) });
-    case 'clerk': return base(kkModel(fem, h, fem ? ['Rogue', 'Mage'] : ['Knight', 'Ranger']), { outfit: 0x3a7fd0, accent: 0xf2efe6, apron: 0x2f6ab0 });
-    case 'nurse': return base(fem ? 'Rogue' : 'Knight', { outfit: 0xf4a6b8, accent: 0xffffff, nursecap: 0xe86aa0 });
-    case 'reisender': return base(kkModel(fem, h, fem ? ['Rogue_Hooded', 'Rogue'] : ['Ranger', 'Barbarian']), { outfit: pick([0x8a6a4a, 0x6a7a3a, 0x5a6a7a]), cape: true, backpack: 0x7a5a3a });
-    case 'handwerker': return base(kkModel(fem, h, fem ? ['Rogue', 'Ranger'] : ['Barbarian', 'Ranger']), { outfit: pick([0x3a5a8a, 0x8a6a4a, 0x6a5a4a]), apron: 0x5a4030, cap: rng.next() < 0.4 ? 0x6a5a4a : null });
-    case 'grunt': return base('Rogue_Hooded', { outfit: 0x5e3a7c, accent: 0xf0974f, hood: true });
-    case 'varga': return trainerLook('Mage', 'varga', { ...KK_PLAIN, outfit: 0x4a2a6a, accent: 0xf0974f, skin: 0, cape: true, height: 1.84 });
-    case 'selma': return trainerLook('Rogue', 'selma', { ...KK_PLAIN, outfit: 0x8a4fa3, accent: 0xf0974f, skin: 2, cape: true });
-    case 'brix': return trainerLook('Ranger', 'brix', { ...KK_PLAIN, outfit: 0x5e3a7c, accent: 0xf0974f, skin: 1, cap: 0xf0974f, backpack: 0x5a5d66 });
-    case 'twin': return trainerLook(name.includes('Kora') ? 'Rogue' : 'Knight', 'twin:' + name, { ...KK_PLAIN, outfit: 0x5e3a7c, accent: 0xf0974f, skin: 1, cap: 0xf0974f, height: 1.6 });
-    case 'lyra': return trainerLook('Mage', 'lyra', { ...KK_PLAIN, outfit: 0x3c5fa8, accent: 0xffd27a, skin: 0, cape: true });
-    case 'familie': return base(kkModel(fem, h), { height: rng.next() < 0.3 ? 1.66 : 1.76 });
-    default: return base(kkModel(fem, h), {});
+    case 'kind': return base(from('kind', fem, h), { cap: rng.next() < 0.35 ? pick(TRAINER_COLORS) : null, backpack: rng.next() < 0.5 ? pick(KK_BAGS) : null });
+    case 'forscher': return base(fem ? pick(['r13', 'r10']) : 'r30', { outfit: fem ? 0xe4e4e0 : null, glasses: rng.next() < 0.7 });
+    case 'professor': return base(fem ? 'r13' : 'r30', { outfit: fem ? 0xeceae4 : null, glasses: true });
+    case 'haendler': return base(from('town', fem, h), { apron: pick([0x5a4030, 0x2f5f9a, 0x2f7a5c]) });
+    case 'clerk': return base(fem ? pick(['r15', 'r00']) : pick(['r11', 'r28']), { outfit: 0x2f5f9a, apron: 0x23303f });
+    case 'nurse': return base(fem ? 'r15' : 'r11', { outfit: fem ? 0xd98a9c : 0x7fb0b4, pants: 0xe6e6e2 });
+    case 'reisender': return base(from('trainer', fem, h), { outfit: pick([0x7a5c3e, 0x5c6a3a, 0x4d5a68]), backpack: pick([0x5a4030, 0x4a5a40, 0x39434f]), belt: true, cap: rng.next() < 0.4 ? 0x5a5244 : null });
+    case 'handwerker': return base(fem ? 'r20' : pick(['r28', 'r22', 'r05']), { outfit: pick([0x3a5a8a, 0x7a5c3e, 0x5a5244]), pants: 0x3f4d63, apron: 0x4a3626, cap: rng.next() < 0.5 ? 0xc79a2e : null });
+    case 'grunt': return base(fem ? 'r20' : pick(['r22', 'r09']), { outfit: 0x35234a, pants: 0x1d1a24, mask: 0xb0602c, cap: 0x241a34, belt: true });
+    case 'varga': return trainerLook('r19', 'varga', { ...PLAIN, outfit: 0x35234a, pants: 0x1d1a24 });
+    case 'selma': return trainerLook('r02', 'selma', { ...PLAIN, outfit: 0x5f3f78, pants: 0x4a2f60 });
+    case 'brix': return trainerLook('r21', 'brix', { ...PLAIN, outfit: 0x46325e, pants: 0x1d1a24, backpack: 0x3a3c44, belt: true });
+    case 'twin': return trainerLook(name.includes('Kora') ? 'r17' : 'r05', 'twin:' + name, { ...PLAIN, outfit: 0x46325e, pants: 0x1d1a24, cap: 0xb0602c, belt: true });
+    case 'lyra': return trainerLook('r18', 'lyra', { ...PLAIN, outfit: 0x3a5688, pants: null, belt: true });
+    default: return base(from('town', fem, h), {});
   }
 }
 
@@ -165,12 +167,12 @@ function partMesh(builder, outline = false, mat = characterMaterial()) {
 }
 
 export function createCharacter(lookIn, { outline = false } = {}) {
-  if (lookIn && lookIn.kk) {
-    // Ersatz, falls das KayKit-Modell nicht lädt: klassische Figur in ähnlichen Farben
-    const fallback = () => createCharacter({ skin: Math.min(4, lookIn.skin | 0), topColor: lookIn.outfit ?? 0x3a7fd0, accent: lookIn.accent, backpack: lookIn.backpack ?? null, body: (lookIn.height || 1.74) < 1.3 ? 'child' : 'adult' }, { outline });
-    return new KKCharacter(lookIn.kk, { outline, look: lookIn, height: lookIn.height || 1.74, fallback });
-  }
   if (lookIn && lookIn.zotik) return createZotik(outline);
+  if (!lookIn?.klassisch) {
+    // Ersatz, falls ein Modell nicht lädt: gebaute Figur in ähnlichen Farben
+    const look = humanLook(lookIn || {}), fallback = () => createCharacter({ klassisch: true, topColor: look.outfit ?? 0x3a7fd0, backpack: look.backpack ?? null, body: PEOPLE[look.mensch]?.[3].child ? 'child' : 'adult' }, { outline });
+    return new Person(look.mensch, { look, height: look.height || null, fallback });
+  }
   const L = resolveLook(lookIn);
   const P = BODY[L.body] || BODY.adult;
   const s = P.h / 1.72, w = P.w;

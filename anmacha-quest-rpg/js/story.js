@@ -1,0 +1,767 @@
+/* Aetherion – Das Lied der Vergessenen: Drehbuch, Ziele, Auslöser, Lagerfeuer-Gespräche.
+   Zeilen:  name(haltung): Text   |  : Erzähler  |  @befehl …  |  [flagge] / [!flagge] / [wahl=1] davor = nur wenn
+   Befehle: mus sfx wait auf(id dx dy) ab(id) geh(id dx dy) pose(id clip) schau(id ziel) nah weit beben blitz(farbe) schwarz hell karte(Titel|Text) wahl(merker: A | B) flag join leave gibt gear geld kampf szene tafel(Bildtext) */
+const S = {}; export const SZENE = S;
+S.intro = `
+@schwarz
+@mus isra
+@tafel Am Anfang war kein Licht. Am Anfang war ein Ton.
+@tafel Er war so schön, dass die Stille ihn behalten wollte. Also gab er ihr die Hand, und aus beiden wurde ein Lied: Berge für die tiefen Töne, Meere für die langen, Menschen für die, die zittern.
+@tafel Seitdem trägt jeder, der geboren wird, einen Klang in sich. Seinen Grundton. An ihm erkennen dich die, die dich lieben, sogar im Dunkeln.
+@tafel Jeder trägt ihn. Bis auf einen.
+@karte Prolog|Der Tonlose`;
+S.morgen = `
+@mus hafenau
+@auf mira 3 1
+@schau aren mira
+mira: Aren! Du bist wach! Das ist … ehrlich gesagt neu.
+aren: Du klopfst seit einer Viertelstunde gegen meine Tür. Mit einem Glasofen-Haken.
+mira: Mit Gefühl! Ich habe mit Gefühl geklopft. Heute ist das Fest der Töne, und du wirst einundzwanzig. Weißt du, was das heißt?
+aren: Dass sich ganz Hafenau an die Mole stellt, jeder singt seinen Ton ins Meer, und ich stehe daneben und halte die Mäntel.
+mira(traurig): …
+mira: Die Mäntel hältst du ausgezeichnet. Niemand hält Mäntel wie du.
+aren: Mira.
+mira: Ich weiß. Ich mach nur Quatsch, weil ich nicht weiß, was ich sagen soll.
+: Sie zieht etwas aus der Tasche. Eine kleine Pfeife aus grünem Glas, noch warm vom Ofen.
+mira: Hier. Zum Geburtstag. Du pfeifst doch immer diese Melodie. Die von deiner Mutter, mit dem einen Ton, der schief ist.
+aren: Der ist nicht schief. Der gehört so.
+mira(cheer): Er ist *so* schief, Aren. Aber jetzt ist er aus Glas.
+aren: … Danke. Wirklich.
+mira: Komm, Mutter Oda sucht einen Boten. Und der einzige Bote, der heute nicht singt, bist du. Sie wartet in ihrem Haus, unten rechts am Dorfplatz.
+@join mira 1
+@flag morgen`;
+S.oda1 = `
+@auf @oda 0 -2
+@schau aren @oda
+@oda: Aren, Junge. Und Mira, natürlich. Euch gibt es ja nur im Doppelpack.
+aren: Mira sagt, Ihr braucht einen Boten.
+@oda: Ich brauche jemanden, der hinsieht. Im Westen, in der Gezeitengrotte, steht der Tonstein. Seit unsere Ururgroßmütter hier Netze flickten, summt er bei Flut. Man hört ihn bis ins Bett.
+@oda: Heute Nacht hat er aufgehört.
+mira: Aufgehört? Vielleicht … ist er müde?
+@oda: Steine werden nicht müde, Kind. Und ohne seinen Ton gibt es kein Fest. Die Fischer sagen, etwas Großes sei in die Grotte gekrochen.
+aren: Und da schickt Ihr den Einzigen im Dorf, der keinen Ton hat.
+@oda: Ich schicke den Einzigen, der noch nie zu spät kam. Geht durch die Straße nach Süden aus der Stadt, dann nach Westen. Und nehmt das hier.
+@gibt trank 3
+@geld 80
+@oda: Kauft euch etwas Ordentliches zum Anziehen. Und Aren? Deine Mutter hat immer gesagt: „Wer leise ist, hört mehr.“
+@flag auftrag`;
+S.grotte1 = `
+@auf mira 1 1
+mira: Hier unten riecht es nach Seetang und schlechten Entscheidungen.
+aren: Du musst nicht mit.
+mira: Du auch nicht. Also gehen wir beide freiwillig, wie zwei sehr dumme Leute.
+: Gegner in Höhlen siehst du, bevor sie dich sehen. Sie bewegen sich nur, wenn du dich bewegst. Triffst du sie zuerst mit dem Schwert, gehört dir der erste Zug.
+@flag grotte1`;
+S.boss_krabbe = `
+@schau aren P
+mira: Aren. Der Tonstein. Da sitzt etwas drauf.
+aren: Das ist eine Krabbe.
+mira: Das ist ein *Haus* mit Scheren!
+@beben
+@mus boss
+@kampf b_krabbe
+@mus isra
+: Die Königskrabbe sinkt ins Wasser. Unter ihr liegt der Tonstein, grau und stumm.
+mira: Er ist nicht kaputt. Er ist nur … leer. Wie ein Glas, aus dem jemand getrunken hat.
+@blitz #ffffff
+@auf isra 0 -4
+@schau aren isra
+isra: Du atmest leise. Das ist selten geworden.
+aren: Wer bist du?
+isra: Jemand, der sich erinnert. Es ist eine einsame Arbeit.
+isra: Vier Stimmen waren einmal Teil des Liedes. Man hat sie eingesperrt, weil sie wehtaten: der Zorn, die Sehnsucht, die Trauer, die Hoffnung. Jetzt weckt sie jemand auf. Und sie schreien.
+mira: Die Hoffnung tut weh?
+isra: Am meisten von allen.
+isra(zeigen): Tonloser. Leg die Hand auf den Stein.
+: Du legst die Hand auf den Stein. Kein Ton kommt aus dir. Aber der Stein … atmet auf. Als hätte er nur jemanden gebraucht, der zuhört.
+@sfx geloest
+@blitz #8af0ff
+@ab isra
+aren: Sie ist weg. Hast du gesehen, wie sie …
+mira: Wie wer was?
+aren: Die Frau. Die Frau in Weiß. Du hast eben mit ihr geredet!
+mira: Aren, hier war niemand. Hast du dir den Kopf gestoßen? Zeig mal her.
+: Sie meint es ernst. In ihren Augen ist kein Funke Erinnerung.
+@flag grotte
+@flag b_krabbe`;
+S.oda2 = `
+@auf @oda 0 -2
+@oda: Der Stein summt wieder! Halb Hafenau weint vor Glück, die andere Hälfte tut so, als sei es der Wind.
+mira: Er hat nur die Hand draufgelegt. Ich habe die Krabbe erledigt. Fürs Protokoll.
+@beben
+@wait 1
+@beben
+@oda: … Das war kein Donner. Das kam aus der Ebene. Aus der Echogruft.
+aren: „Vier Stimmen, und sie schreien.“
+@oda: Wer hat dir das gesagt?
+aren: Jemand, an den sich nur ich erinnere.
+@oda: Dann hör zu, Bote. Dieser Brief muss nach Lindmark, zur Regentin. Darin steht, was meine Großmutter mir auf dem Sterbebett erzählt hat, und was ich mein Leben lang für ein Märchen hielt. Zeig ihn an der Brücke im Osten, dann lassen sie dich durch.
+mira: Lindmark! Tausend Laternen, Zuckermandeln, *richtige* Öfen! … Ich meine: wie furchtbar. Ich komme natürlich mit.
+@oda: Aren. Deine Mutter kam auch als Botin hierher. Mit dir auf dem Arm und einem Lied, das niemand kannte. Vergiss nicht zu essen.
+@flag prolog
+@karte Erstes Kapitel|Der Zorn unter der Erde`;
+S.gruft1 = `
+@auf borin 0 -4
+@schau aren borin
+borin: Halt! Wer da? Wenn ihr Knochen seid, sagt „klapper“.
+mira: … Klapper?
+borin(zeigen): Haha! Endlich jemand mit Humor. Borin. Hauptmann der Brückenwache. Ehemals siebenundzwanzig Mann. Derzeit: ich.
+aren: Was ist passiert?
+borin: Der Boden hat gebrüllt. Ich habe meine Leute hineingeschickt, um nachzusehen. Das ist zwei Tage her. Man soll niemanden irgendwo hineinschicken, wo man selbst nicht zuerst war. Das wusste ich mal.
+mira: Dann gehen wir zusammen.
+borin: Mädchen, ich habe eine Tochter in deinem Alter. Nun ja. Sie ist sechs. Aber sie sagt auch immer solche Sachen.
+@join borin 5
+: Borin schließt sich euch an!
+borin: Schwere Steine kann man schieben. Und wenn ihr euch verrannt habt: Mit der Zeitglocke fängt der Raum von vorne an. Habe ich von einem Händler. Funktioniert leider nicht bei Ehen.
+@flag gruft1`;
+S.boss_weberin = `
+@schau aren P
+borin: Da hinten! Das sind meine Leute! Eingewickelt wie Sonntagsbraten!
+mira: Und da ist die Köchin.
+@mus boss
+@kampf b_weberin
+@mus ruine
+borin: Elf … zwölf … siebenundzwanzig. Alle. Alle atmen.
+borin(traurig): Entschuldigt mich kurz. Mir ist da Staub in beide Augen geflogen.
+mira: Das ist ein sehr staubiger Raum.
+borin: Männer! Ab nach Hause! Und Harald: Das mit den Karten klären wir noch.
+@flag b_weberin`;
+S.boss_vorgal = `
+@mus gefahr
+@schau aren P
+@auf !vorgal P
+@weit
+!vorgal: LAUTER.
+borin: Bei allen Hämmern …
+!vorgal: SIE HÖREN MICH NICHT. ICH RUFE SEIT DREIHUNDERT JAHREN. LAUTER!
+aren: Wer hört dich nicht?
+!vorgal: DER STOLLEN BRACH. VIERZIG MÄNNER. DARIN MEIN SOHN. OBEN HABEN SIE DEN EINGANG ZUGEMAUERT, WEIL UNSER KLOPFEN SIE NICHT SCHLAFEN LIESS.
+!vorgal: ALSO KLOPFE ICH.
+@beben
+borin: Er ist kein Ungeheuer. Er ist ein Vater.
+mira: Er bringt die ganze Ebene zum Einsturz, Borin. Oben schlafen jetzt auch Kinder.
+borin: … Ich weiß. Darum tut es ja weh.
+@mus boss
+@kampf vorgal
+@mus abschied
+!vorgal: Es ist … leise. Hört ihr das? Niemand klopft mehr.
+aren: Sie sind längst vorausgegangen. Sie warten.
+!vorgal: Dann … sing ihm das Lied, Fremder. Das zum Einschlafen. Ich habe … den Text …
+@blitz #ffb060
+@ab !vorgal
+: Etwas geht durch dich hindurch. Kein Schlag. Eher tausend Mütter, die gleichzeitig Luft holen. Dann ist es fort. Nein. Nicht fort. Es ist jetzt *in dir*.
+mira: Aren? Du weinst.
+aren: Ich weiß nicht, warum.
+borin: Komm, Junge. Wir haben gewonnen. Weißt du, was ich jetzt mache? Ich gehe nach Hause und singe meiner Nele ihr Schlaflied. Das mit dem … mit den … 
+borin: …
+borin(traurig): Ich singe es ihr jeden Abend. Seit sechs Jahren. Wie … wie geht es?
+mira: „Schlaf, mein“ … Nein. Komisch. Bei mir ist da auch nichts.
+: Nirgendwo auf der Welt weiß heute Abend noch jemand ein Wiegenlied. Nur du. Du kennst sie plötzlich alle.
+aren: Borin. Hör zu. Ich glaube, es geht so …
+@schwarz
+@wait 1
+@flag vorgal
+@flag b_vorgal
+@karte Zweites Kapitel|Die Königin, die niemanden gehen lässt
+@hell`;
+S.lind1 = `
+@mus lindmark
+@auf lyra 0 -4
+@schau aren lyra
+lyra: Boten sind sonst schneller.
+mira: Boten werden sonst auch nicht von Spinnen gegessen!
+lyra: Kommandantin Lyra. Quellhüterin. Die Regentin hat euren Brief gelesen. Sie hat ihn zweimal gelesen, und dann hat sie den Hof hinausgeschickt. Das hat sie noch nie getan.
+aren: Was stand darin?
+lyra: Dass die Verfemten keine Sage sind. Und dass ihr einen besiegt habt. Ein Glasmädchen, ein Brückenwächter und …
+aren: Ein Bote.
+lyra: … und ein Mann ohne Ton. Verzeihung. Hüterinnen hören so etwas. Bei jedem Menschen klingt etwas. Bei dir ist es, als stünde man im Schnee.
+borin: Sie meint das nett. Glaube ich.
+lyra: Im Westen, in Rosenweiler, schlafen die Leute ein und wachen nicht mehr auf. Über Nacht ist dort eine Dornenhecke gewachsen. Meine Vorhut meldet sich nicht. Ich breche im Morgengrauen auf.
+lyra: Heute ist Laternenfest. Schlaft hier. Der Gasthof steht oben links am Platz. Und falls ihr mitkommen wollt: Seid pünktlich. Ich warte auf niemanden.
+@flag lind1`;
+S.fest = `
+@schwarz
+@mus fest
+@karte Laternenfest|Lindmark, kurz vor Mitternacht
+@hell
+@auf mira 1.2 0
+@schau aren mira
+: Tausend Lichter treiben über den Dächern. Auf jedem steht ein Wunsch.
+mira: Du musst deinen aufschreiben, dann falten, dann loslassen. Nicht mir zeigen! Sonst gilt es nicht.
+aren: Was hast du geschrieben?
+mira: *Aren.* Was habe ich GERADE gesagt?
+aren: Du hast „Aren“ geschrieben?
+mira(traurig): … Nein! Ich meinte doch … Ach, halt den Mund.
+: Ein paar Schritte weiter lässt eine Mutter ihr Kind in den Schlaf wippen. Sie summt nichts. Sie sieht aus, als hätte sie etwas verlegt.
+aren: Es fehlt überall. Merkst du es auch?
+mira: Ich merke, dass du müde aussiehst. Seit der Gruft redest du nachts. Du singst, Aren. Du. Im Schlaf. Lieder, die du nicht kennen kannst.
+mira: Falls das zu viel wird … dann gib mir etwas ab, ja? Ich trage auch deine Post, wenn du krank bist.
+@wahl herz: „Du bist mein Zuhause, Mira.“ | „Ich bin froh, dass du da bist.“
+[herz=1] mira: … Das kannst du nicht einfach so sagen. Neben Zuckermandeln.
+[herz=1] : Sie lehnt den Kopf an deine Schulter. Ihre Laterne ist die einzige, die nicht nach oben will.
+[herz=2] mira: Klar bin ich da. Wo soll ich sonst sein? Einer muss ja klopfen.
+[herz=2] : Sie lächelt. Ihre Laterne ist die einzige, die nicht nach oben will.
+mira: Wenn das alles vorbei ist, blase ich eine Glaskugel, so groß wie ein Haus. Und da kommt alles rein, was wir nicht vergessen dürfen. Versprochen?
+aren: Versprochen.
+@schwarz
+@wait 1
+@flag fest
+@hell
+@mus lindmark`;
+S.rosen1 = `
+@mus gefahr
+@auf lyra 0 -3
+@schau aren lyra
+lyra: Ihr seid zu spät.
+borin: Es ist noch dunkel!
+lyra: Ihr seid weniger zu spät, als ich dachte. Gut.
+: Vor den Häusern sitzen Menschen auf Bänken und Treppen. Alle schlafen. Alle lächeln.
+mira: Sie sehen … glücklich aus.
+lyra: Das ist das Schlimmste daran. Ich habe versucht, meine Leute zu wecken. Einer hat im Schlaf gesagt: „Noch nicht. Sie ist gerade zurückgekommen.“ Seine Frau ist seit zehn Jahren tot.
+aren: Sehnsucht. Isra hat es gesagt: der Zorn, die Sehnsucht …
+lyra: Wer ist Isra?
+borin: Fragt nicht. Die kennt nur er.
+lyra: … Der Rosenhain liegt im Nordwesten. Ich komme mit euch. Nicht andersherum, damit das klar ist.
+@join lyra 9
+: Lyra schließt sich euch an!
+@flag rosen_auf`;
+S.boss_treant = `
+@schau aren P
+lyra: Das ist der Urhirte. Er hat diesen Wald gepflanzt. Meine Großmutter hat ihm als Kind die Moosnester aus dem Bart gezupft.
+mira: Und jetzt will er uns als Dünger.
+lyra: Er weint Harz. Seht ihr das? Er will nicht. Er kann nur nicht loslassen.
+@mus boss
+@kampf b_treant
+@mus ruine
+: Der Urhirte setzt sich langsam hin, wie ein sehr alter Mann nach einem sehr langen Tag. Zwischen seinen Wurzeln glimmt etwas.
+lyra: Eine Glutknospe. Er schenkt sie uns. Damit wir durch die Dornen kommen … zu ihr.
+@flag b_treant`;
+S.boss_seraphine = `
+@mus isra
+@schau aren P
+@auf !seraphine P
+@weit
+!seraphine: Leise, bitte. Sie träumen gerade so schön.
+lyra: Lass sie gehen, Königin.
+!seraphine: Gehen? Ja. Das tun sie alle so gern, nicht wahr? „Nur bis zum Frühling, Seraphine.“ Ich habe ihm das Fenster offen gelassen. Hundert Winter lang. Der Schnee lag auf unserem Bett.
+!seraphine: Er kam nicht zurück. Und weißt du, was das Grausame ist? Er hatte mich nicht verlassen. Er hatte mich *vergessen*.
+!seraphine: Hier drin vergisst niemand. Hier geht niemand fort. Komm herein, kleiner Bote. Wen vermisst du?
+: Es riecht plötzlich nach Seife und Brot. Eine Frau steht in der Blüte, den Rücken zu dir, und pfeift ein Lied mit einem schiefen Ton.
+aren: … Mama?
+mira(zeigen): AREN! Nicht umdrehen! Ich meine: Dreh dich um! Zu mir!
+aren(traurig): Sie hat sich nie verabschiedet.
+mira: Ich weiß. Aber ich bin die, die noch da ist.
+!seraphine: Dann bleib eben *so* hier.
+@mus boss
+@kampf seraphine
+@mus abschied
+!seraphine: Ich habe das Fenster … jetzt zugemacht.
+!seraphine: Es ist gar nicht … so kalt …
+@blitz #ff8ab0
+@ab !seraphine
+: Wieder holt etwas Atem in dir. Tausend leere Stühle an tausend Tischen. Du spürst jeden einzelnen.
+lyra: Die Dornen welken. Sie wachen auf. Wir haben es geschafft!
+mira: …
+aren: Mira?
+mira: Ich habe an meine Eltern gedacht. An das Boot. Ich mache das immer, wenn etwas vorbei ist. Und dann tut es weh, und dann ist es wieder gut.
+mira(traurig): Es tut nicht mehr weh, Aren. Ich weiß, dass sie tot sind. Ich vermisse sie nur nicht mehr. Warum vermisse ich sie nicht mehr?
+lyra: … Ich auch nicht. Meinen Bruder. Da ist nur eine glatte Stelle.
+borin: Erst die Schlaflieder. Jetzt das. Junge, sag mir, dass das Zufall ist.
+aren: Ich vermisse sie. Alle. Auch die, die ich nie gekannt habe.
+@schwarz
+@wait 1
+@flag seraphine
+@flag b_seraphine
+@karte Drittes Kapitel|Was in den Büchern fehlt
+@hell`;
+S.lind2 = `
+@auf lyra 0 -3
+@schau aren lyra
+lyra: Ich war bei der Regentin. In den Straßen feiern sie uns. Niemand hat gemerkt, dass etwas fehlt. Wie auch? Man vermisst nicht, dass man nichts vermisst.
+aren: Isra hat gesagt, sie waren ein Teil des Liedes. Was, wenn wir es gar nicht retten? Was, wenn wir es kürzer machen?
+lyra: Dann brauchen wir jemanden, der den ganzen Text kennt. Unter dem Spiegelsee im Osten liegt die Versunkene Bibliothek. Alles, was je geschrieben wurde. Die Seestraße ist offen, ich habe die Sperre aufheben lassen.
+borin: Eine Bibliothek unter Wasser. Wer baut denn so etwas?
+lyra: Leute, die nicht wollten, dass man sie findet.
+@flag lind2`;
+S.biblio1 = `
+@auf silas 0 -4
+@pose silas traurig
+@schau aren silas
+silas: „… und somit, werte Regale, folgt zwingend: Der Zwieback ist seit gestern alle.“
+mira: Hallo?
+silas(zeigen): Menschen! Echte! Moment. Beweist es. Was ist die Wurzel aus Zwieback?
+borin: Hunger.
+silas: Das ist … bestechend. Silas! Tüftler, Doktor der angewandten Sphärik, seit drei Wochen hier eingesperrt. Der Archivar hält mich für ein verspätetes Buch.
+lyra: Silas aus Lindmark? Der den Glockenturm in die Luft gesprengt hat?
+silas: *Gehoben!* Ich habe ihn gehoben. Dass er wieder herunterkam, war nicht Teil des Entwurfs.
+aren: Wir müssen wissen, was die vier Stimmen wirklich sind.
+silas: Oh. OH. Ihr seid das. Dann habt ihr das Problem schon bemerkt? In den Büchern hier fehlen Wörter. Nicht herausgerissen, nicht verblasst. Sie sind einfach … nie da gewesen. Seit drei Wochen: alle Wiegenlieder. Seit ein paar Tagen: das Wort „Heimweh“.
+silas: Der Archivar weiß mehr. Er sitzt ganz hinten. Ich komme mit. Ich habe einen Stab, drei Theorien und keinen Zwieback.
+@join silas 14
+: Silas schließt sich euch an!
+@flag biblio1`;
+S.boss_mimik = `
+@schau aren P
+silas: Vorsicht. Diese Truhe hat gestern „Guten Abend“ gesagt.
+mira: Truhen sagen nicht Guten Abend.
+silas: Eben!
+@mus boss
+@kampf b_mimik
+@mus isra
+silas: Sie hat meinen Zugpfosten-Haken gefressen! Ich wusste es! … Den könnt ihr behalten. Ich fasse da nicht rein.
+@flag b_mimik`;
+S.boss_archivar = `
+@schau aren P
+@auf @archivar P
+@archivar: Das Ausleihen ist seit neunhundert Jahren eingestellt.
+lyra: Wir wollen nichts ausleihen. Wir wollen die Wahrheit.
+@archivar: Die ist vergriffen.
+@archivar: Ihr riecht nach Rosen und nach Grubenstaub. Ihr habt zwei Verse getötet. Ich bewahre, was war. Ihr löscht es. Es ist nichts Persönliches. Ich muss euch zuklappen.
+@mus boss
+@kampf b_hueter
+@mus isra
+@archivar: Genug. Setzt euch. Wer mich besiegt, hat ein Recht auf die letzte Seite.
+@archivar: Als die Welt gesungen wurde, brauchte sie fünf Stimmen. Den Zorn, der sagt: So nicht. Die Sehnsucht, die sagt: Komm zurück. Die Trauer, die sagt: Es war wertvoll. Die Hoffnung, die sagt: Morgen.
+silas: Das sind vier.
+@archivar: Die fünfte hält sie zusammen: das Gedächtnis. Ohne sie wäre jeder Ton allein.
+@archivar: Aber es gibt noch einen im Raum. Die Stille. *Nihl.* Er war zuerst da. Und er ist nicht böse. Er kann nur nicht mehr mit anhören, wie ihr leidet. Also nimmt er euch weg, was wehtut. Stimme für Stimme.
+borin: Und wir … haben ihm geholfen.
+@archivar: Er macht sie wahnsinnig, und dann müssen Menschen sie töten. Stirbt eine Stimme, fällt ihr Vers aus der Welt. Bis nur noch Frieden übrig ist. Vollkommen. Leer.
+aren: Aber ich weiß die Lieder noch. Ich vermisse noch.
+@archivar: … Komm näher, Junge. Kein Ton. Kein einziger. Natürlich. In ein volles Glas kann man nichts gießen.
+@archivar: Du bist ein Gefäß. Was aus der Welt fällt, fällt in dich. Deine Mutter wusste es. Sie hat dich versteckt und dir ein Lied mit einem falschen Ton gegeben, damit die Stille dich nicht findet. Ein perfektes Lied hätte er gehört.
+mira: Kann man es zurückgeben? Alles?
+@archivar: Vielleicht. Am Ende, dort, wo es begann. Im Turm der Stille. Aber der Turm öffnet sich erst, wenn alle vier schweigen. Und Aren? Ein Gefäß, das man füllt … läuft irgendwann über. Es nimmt sich zuerst, was am nächsten steht.
+aren: Was heißt das?
+@archivar: Dass du aufpassen solltest, wen du lieb hast.
+@flag biblio
+@flag b_hueter
+@karte Viertes Kapitel|Der Winter, der nicht weinen darf`;
+S.lager_mira = `
+@schwarz
+@mus abschied
+@karte |Am Rand des Weißen Nordens. Nacht.
+@hell
+@auf mira 1.3 0
+@schau aren mira
+mira: Kannst du auch nicht schlafen?
+aren: Es ist laut in meinem Kopf. Wie ein Hafen, in den alle Schiffe gleichzeitig einlaufen.
+mira: Erzähl mir was Schönes. Was von früher.
+aren: Du bist ins Hafenbecken gefallen, weil du einem Fisch Guten Tag sagen wolltest. Du warst sieben. Ich bin hinterher, und dann ist uns eingefallen, dass ich nicht schwimmen kann.
+mira(cheer): Haha! Das klingt nach mir.
+aren: … Es klingt nach dir?
+mira: Ja, ich … Ich kann mich gerade nicht daran erinnern. Bin wohl müde. War das im Sommer?
+: Der Wind nimmt ihr die Worte weg. Sie reibt sich die Stirn, als hätte sie dort etwas abgelegt und fände es nicht wieder.
+mira: Aren? Versprich mir, dass du morgen noch einmal klopfst. Falls ich mal nicht wach werde.
+aren: Versprochen.
+@schwarz
+@wait 1
+@flag lager_mira
+@hell`;
+S.frost1 = `
+@schwarz
+@mus isra
+@karte |Hohenfrost, am nächsten Morgen
+@hell
+@auf mira 1.6 -1
+@auf @tilda 3 -2
+@schau aren mira
+aren: Klopf, klopf. Mit Gefühl. Guten Morgen, Mira.
+mira: Oh! Guten Morgen!
+mira: …
+mira: Entschuldigung. Kennen wir uns?
+@wait 1.5
+@mus abschied
+borin: Mädchen, das ist nicht lustig.
+mira: Was denn? Borin, wer ist das? Warum guckt ihr alle so?
+lyra: Mira. Das ist Aren.
+mira: Freut mich! Mira. Glasbläserin. Ich … Seltsam. Ich weiß noch, dass ich aus Hafenau weg bin. Ich weiß nur nicht mehr, weswegen.
+: Du siehst es in ihren Augen. Da ist kein Riss, kein Schatten. Da, wo du warst, ist die Wand frisch gestrichen.
+silas(traurig): „Es nimmt sich zuerst, was am nächsten steht.“
+aren: … Ihr seid mit einer Karawane gekommen. Die fährt heute zurück. Euer Ofen wartet. Und die Leute dort brauchen Euch.
+mira: Da habt Ihr recht. Hier friert mir sowieso alles ab. Danke, äh … Aren, ja? Schöner Name.
+@geh mira 5 4
+mira: Ach, und Aren? Ihr habt vorhin so gepfiffen, draußen. Da war ein Ton schief.
+aren(traurig): Der … gehört so.
+mira(cheer): Habe ich mir gedacht. Klingt nach jemandem.
+@ab mira
+@leave mira
+@wait 1.5
+borin: Junge. Lauf ihr nach. Sag es ihr.
+aren: Und dann? Bleibt sie, und morgen vergisst sie, wie man Glas bläst? Oder wie sie heißt? Sie ist sicherer, je weiter sie von mir weg ist.
+: Niemand sagt etwas. Lyra legt dir die Hand auf den Rücken und nimmt sie nicht weg.
+@auf fenn -3 -2
+@schau aren fenn
+fenn: Störe ich? Ja, ich störe. Ihr wollt auf die Frostzinne. Das wollen nur Leute, die nichts mehr zu verlieren haben. Fenn. Ich führe euch hin.
+lyra: Und was habt Ihr verloren?
+fenn: Meine Schwester steht dort oben. Seit elf Jahren. Im Eis. Kryos sammelt die, um die jemand weint.
+@join fenn 17
+: Fenn schließt sich euch an!
+@flag frost_auf`;
+S.boss_troll = `
+@schau aren P
+fenn: Hrungar. Herr des Passes. Verlangt Wegzoll.
+borin: Wie viel?
+fenn: Einen Arm.
+borin: In Münzen oder am Stück?
+@mus boss
+@kampf b_troll
+@mus frost
+borin: Das Wechselgeld darf er behalten.
+@flag b_troll`;
+S.boss_kryos = `
+@mus frost
+@schau aren P
+@auf @kryos P
+@weit
+: In den Wänden stehen Menschen. Hunderte. Sie sehen aus, als hätte jemand die Zeit gebeten, kurz zu warten.
+fenn: Enna.
+@kryos: Leise, Kind. Sie friert nicht. Hier friert niemand. Kälte ist nur Wärme, die stehen geblieben ist.
+@kryos: Ich war König. Als die Seuche meine Tochter nahm, befahl ich dem Winter, zu bleiben. Solange kein Frühling kommt, ist sie nicht *gestorben*. Dann ist sie nur … noch nicht wach.
+fenn: Du hast allen anderen den Frühling auch genommen.
+@kryos: Ich habe ihnen erspart, was danach kommt. Wisst ihr, was das Schlimmste ist? Nicht der Tag, an dem man weint. Der erste Tag, an dem man es *vergisst*.
+aren: Ich weiß, was du meinst. Ich habe heute Morgen jemanden verloren, der noch lebt.
+@kryos: Dann komm zu mir ins Eis, Gefäß. Du bist so müde.
+lyra(zeigen): Er ist nicht allein, alter König. Das ist der Unterschied.
+@mus boss
+@kampf kryos
+@mus abschied
+@kryos: Es tropft. Hört ihr? Es … taut.
+@kryos: Ich hätte sie … so gern … noch einmal schimpfen gehört …
+@blitz #a8e8ff
+@ab @kryos
+: Du trägst jetzt jeden Namen, der je auf einen Grabstein geschrieben wurde. Draußen, auf allen Friedhöfen der Welt, sind die Steine glatt.
+fenn: Das Eis bricht. Sie ist frei. Sie … liegt da ganz ruhig. Ich sollte ihren Namen sagen. Man sagt doch den Namen.
+fenn(traurig): Ich … Ich habe ihn elf Jahre lang jeden Tag gesagt. Wie heißt sie? Wie heißt meine Schwester?
+aren: Enna. Sie hieß Enna.
+aren: Sie hat dich „Federkopf“ genannt, weil du einmal in ein Gänsenest gefallen bist. Sie mochte Birnen lieber als Äpfel. Und sie hatte keine Angst, am Schluss. Sie wusste, dass du kommst.
+@wait 1
+fenn: … Trag sie für mich. Bis ich sie wiederhaben darf.
+aren: Ich trage sie.
+@schwarz
+@wait 1
+@flag kryos
+@flag b_kryos
+@karte Fünftes Kapitel|Die Sonne, die nie wieder aufgehen will
+@hell`;
+S.asch1 = `
+@auf @rasim 0 -3
+@schau aren @rasim
+@rasim: Reisende! Mit Eis an den Stiefeln! Haltet sie bitte in den Brunnen, das ist hier Folklore.
+silas: Der Kern des ewigen Eises von Kryos. Ohne ihn wären wir unterwegs verdampft. Ich habe es ausgerechnet. Zweimal, das erste Blatt ist verbrannt.
+@rasim: Dann seid ihr die, die zum Glutschlund wollen. Zu Pyrax. Früher haben wir ihm Lieder gesungen. Er hat jeden Morgen die Sonne gerufen. So sagt man.
+@rasim: Jetzt ruft er sie jede *Stunde*. Er hat Angst, dass sie nicht mehr kommt. Und jedes Mal wird es heißer.
+lyra: Hoffnung, die nicht mehr aufhören kann.
+@rasim: Der Berg liegt im Nordosten. Ich habe dort zwei Söhne. Gehabt. Ich wollte ihre Namen in den Stein hauen, letzte Woche. Aber ich stand nur da, mit dem Meißel.
+aren: Tarik und Sami.
+@rasim: … Was?
+aren: Sie hießen Tarik und Sami. Sami hat gestottert, wenn er sich gefreut hat.
+@rasim(traurig): … Ja. Ja, das hat er.
+: Der alte Mann nimmt deine Hand und lässt sie lange nicht los.
+@flag glut_auf`;
+S.boss_skorpion = `
+@schau aren P
+silas: Statistisch gesehen haben Königinnen selten gute Laune.
+@mus boss
+@kampf b_skorpion
+@mus glut
+silas: Ich nehme alles zurück. *Nie*. Sie haben nie gute Laune.
+@flag b_skorpion`;
+S.boss_pyrax = `
+@mus glut
+@schau aren P
+@auf !pyrax P
+@weit
+!pyrax: IST ES SCHON MORGEN?
+lyra: Es ist Mittag, Großer.
+!pyrax: ABER KOMMT SIE WIEDER? SAGT MIR, DASS SIE WIEDERKOMMT. ICH HABE ES IHNEN DOCH VERSPROCHEN. JEDEN TAG HABE ICH ES VERSPROCHEN.
+silas: Er zittert. Ein Berg von einem Drachen, und er zittert.
+!pyrax: DIE STILLE SAGT, EINES TAGES GEHT SIE NICHT MEHR AUF. DIE STILLE LÜGT NIE. ALSO DARF SIE NICHT UNTERGEHEN. NIE MEHR. ICH HALTE SIE FEST!
+aren: Pyrax. Niemand kann dir versprechen, dass sie aufgeht.
+!pyrax: DANN IST ES EINE LÜGE!
+aren: Nein. Dann ist es *Hoffnung*.
+@beben
+@mus boss
+@kampf pyrax
+@mus abschied
+!pyrax: Oh. Sie geht unter. Wie … schön das ist. Ich hatte vergessen, … wie schön das ist.
+!pyrax: Kleiner Bote. Sag ihr … dass ich gewartet habe.
+@blitz #ffb050
+@ab !pyrax
+: Es ist, als hättest du alle Morgen der Welt verschluckt. In deiner Brust ist es hell und viel zu eng.
+borin: Und jetzt?
+silas: Jetzt? Jetzt setzen wir uns hin.
+lyra: Der Turm. Wir müssen zum Turm.
+silas: Wozu?
+silas(traurig): Ich wollte ein Schiff bauen. Eins, das fliegt. Ich habe Pläne, hier, siebenundvierzig Seiten. Ich sehe sie an und verstehe jede Zahl. Ich weiß nur nicht mehr, warum man etwas *anfangen* sollte.
+: Es gibt kein Wort mehr für den Tag nach heute.
+aren: Seite eins. Darf ich? „Der Sphärensegler. Für meine Mutter, die nie das Meer gesehen hat, und für das Gesicht, das sie machen wird.“
+silas: … Das habe ich geschrieben?
+aren: Mit einem Tintenklecks. Du hast dabei gegrinst.
+silas: Das Gesicht, das sie machen wird. *Wird.* Was für ein merkwürdiges kleines Wort. … Hat jemand die Glut da liegen lassen? Die ist noch warm. Damit bekäme man glatt einen Kessel zum … Moment. MOMENT.
+silas(zeigen): Nach Lindmark! In meine Werkstatt, oben rechts am Schlossplatz! Ich weiß nicht warum, aber *schnell*!
+@flag pyrax
+@flag b_pyrax`;
+S.werft = `
+@auf silas 1 -1
+@mus flug
+silas: Pyrax’ Glut in den Kessel. Kryos’ Eis in den Kühler. Ein Segel aus Rosenseide, Ballast aus Gruftstein. Merkt ihr was? Die vier haben mitgebaut.
+borin: Und du bist sicher, dass es hält?
+silas: Nein!
+borin: Ich meine es ernst.
+silas: Ich auch! Kommt, kommt, kommt!
+@schwarz
+@sfx airship
+@karte Der Sphärensegler|Die Welt steht dir offen
+@hell
+silas: Sie fliegt. Sie FLIEGT! Mama, sie fliegt!
+lyra: Über den Wolken im Nordosten hat man früher eine Stadt gesehen. Wolkenheim. Wenn jemand weiß, wie man in den Turm kommt, dann die Leute, die von oben zuschauen.
+: Der Sphärensegler wartet draußen. Auf der Weltkarte steigst du mit der Werkzeugtaste ein und landest mit der Aktionstaste.
+@flag schiff
+@karte Sechstes Kapitel|Über den Wolken`;
+S.wolke1 = `
+@auf @sel 0 -3
+@schau aren @sel
+@sel: Besuch. Der letzte war vor zweihundert Jahren. Er war sehr höflich, aber er hatte einen Fallschirm vergessen.
+fenn: Hier oben kann man bis nach Hause sehen.
+@sel: Wir sind die, die man vergessen hat, Junge. Als die Städte fielen, dachte unten jeder, wir wären mitgefallen. Das ist nicht so schlimm, wie es klingt. Man gewöhnt sich an die Ruhe. *Zu* sehr.
+aren: Wir müssen in den Turm der Stille.
+@sel: Ein Schloss, das aus Schweigen gemacht ist, öffnet man nur mit einem Ton. Die alte Stimmgabel der Welt. Sie liegt im Himmelswrack, westlich von hier. Und drumherum liegt der, der von ihr träumt.
+borin: Lasst mich raten. Groß?
+@sel: Oh ja.
+@flag wolken_auf`;
+S.boss_wolke = `
+@schau aren P
+lyra: Er schläft. Müssen wir ihn wirklich wecken?
+silas: Die Stimmgabel steckt in seinem … Ist das ein Bauch?
+fenn: Er ist wach.
+@mus boss
+@kampf b_wolke
+@mus isra
+: Die Stimmgabel ist kalt und klein und klingt nach gar nichts. Dann merkst du: Sie klingt nach dir.
+@blitz #ffffff
+@auf isra 0 -4
+@schau aren isra
+isra: Nun habt ihr alles, um es zu beenden. Ich habe gehofft, ihr braucht länger.
+aren: Du bist die fünfte Stimme. Das Gedächtnis.
+isra: Und Nihl ist mein Bruder. Wir waren zusammen, bevor es irgendetwas gab. Er hielt die Pausen, ich hielt die Töne. Dann fingt ihr an zu leiden, und er fragte mich: Warum erinnerst du sie auch noch daran?
+isra: Ich hatte keine Antwort.
+lyra: Was passiert mit Aren, wenn er alles zurückgibt?
+isra(traurig): Ein Gefäß gießt man aus. Alles, was darin ist. Auch das, was ihm selbst gehört.
+borin: Rede Klartext, Mädchen.
+isra: Die Welt bekommt ihre Lieder zurück, ihre Namen, ihren Morgen. Und niemand, der lebt, wird wissen, dass es ihn je gegeben hat.
+@wait 1.5
+aren: … Aber es wird alles wieder da sein? Neles Schlaflied? Enna?
+isra: Alles. Außer dir.
+aren: Das ist ein guter Brief. Den stelle ich zu.
+@ab isra
+@flag wolke
+@flag b_wolke
+@karte Siebtes Kapitel|Das Lied der Vergessenen`;
+S.deck = `
+@schwarz
+@mus abschied
+@karte |An Deck des Sphärenseglers. Die letzte Nacht.
+@hell
+@auf lyra 1.3 0
+@schau aren lyra
+lyra: Du solltest schlafen.
+aren: Du auch, Kommandantin.
+lyra: Lyra. Hier oben reicht Lyra.
+: Unter euch zieht die Welt vorbei, klein und dunkel, mit ein paar Lichtern, die nicht wissen, dass man sie zählt.
+lyra: Am ersten Tag habe ich gesagt, bei dir sei es, als stünde man im Schnee. Das war gemein. Ich wollte sagen: Es war das erste Mal, dass es in meinem Kopf still war. Und es hat sich angefühlt wie … ankommen.
+@wahl lyraherz: Ihre Hand nehmen | „Du warst mir der beste Freund.“
+[lyraherz=1] : Ihre Finger sind kalt. Sie hält fest, wie man einen Speer hält: als hinge das Leben daran.
+[lyraherz=2] lyra: Freund. Ja. Das ist ein gutes Wort. Es hält viel aus.
+lyra: Ich werde dich vergessen. In ein paar Tagen vielleicht. Ich habe überlegt, es mir auf den Arm zu schreiben, aber dann würde ich nur denken, ich hätte eine schöne Schrift.
+aren: Es ist in Ordnung.
+lyra(traurig): Nein. Ist es nicht. Sag nicht, dass es in Ordnung ist. Sag, dass es ungerecht ist!
+aren: … Es ist ungerecht.
+lyra: Gut. Danke.
+@gear r_versprechen
+lyra: Hier. Der Ring meines Bruders. Dann vergesse ich dich eben. Und dann lerne ich dich noch einmal kennen. Ich bin sehr stur, das wissen sogar Leute, die mich nicht mögen.
+@schwarz
+@wait 1
+@flag deck
+@hell`;
+S.turm1 = `
+@mus stille
+: Kein Wind. Kein Schritt. Nicht einmal dein eigener Herzschlag.
+borin: Ich habe gerade etwas sehr Lustiges gesagt. Habt ihr es gehört?
+fenn: Nein.
+borin: Schade. Es war wirklich gut.
+silas: Der Turm schluckt den Schall. Redet einfach weiter. Er kann nicht alles schlucken, wenn wir genug Unsinn reden. Das ist Physik.
+aren: Vier Säle. Für jede Stimme einer. Danach er.
+@flag turm1`;
+S.turm_zorn = `
+: Auf der Wand steht, tief in den Stein geschlagen: SO NICHT.
+borin: Vorgal. Hallo, alter Mann. Nele schläft wieder, weißt du? Der Junge singt es ihr durch mich.
+borin: Wer nie zornig wird, dem ist alles egal. Das wollte ich dir noch sagen.
+@flag turm_zorn`;
+S.turm_sehnsucht = `
+: Ein Fenster. Mitten im Raum, ohne Haus. Es steht offen.
+lyra: Lassen wir es offen. Nicht, weil jemand kommen *muss*. Sondern weil jemand kommen *darf*.
+@flag turm_sehnsucht`;
+S.turm_trauer = `
+: Schnee fällt von einer Decke, die es nicht gibt. Auf jeder Flocke steht ein Name.
+fenn: Ich kann sie nicht lesen. Aber ich weiß, dass eine davon ihre ist. Das reicht heute.
+@flag turm_trauer`;
+S.turm_hoffnung = `
+: An der Wand lehnen Kalender. Alle zeigen denselben Tag. Heute. Heute. Heute.
+silas(zeigen): Seite achtundvierzig. Ich habe gestern Nacht weitergeschrieben! „Entwurf: ein Morgenmacher.“ Keine Ahnung, was das heißt. Aber ich fange an.
+@flag turm_hoffnung`;
+S.mira2 = `
+@mus isra
+: Schritte. Hinter euch, auf der Treppe. In einem Turm, in dem es keine Geräusche gibt.
+lyra: Wer da?
+@auf mira 0 4
+@schau aren mira
+mira: Hu… Huh. Moment. Das sind sehr viele … Treppen.
+borin: MÄDCHEN!
+mira: Ich weiß, ich weiß, das ist verrückt. Ich kenne euch, und dich kenne ich nicht. Aber hör zu. Ich stehe in meinem Laden. Ich blase Glas. Und ich pfeife. Immer dieselbe Melodie, seit Wochen.
+mira: Und immer an derselben Stelle ist ein Ton falsch. Ich habe versucht, ihn richtig zu pfeifen. Es *geht* nicht. Es klingt tot, wenn er richtig ist.
+mira(traurig): Ich habe nie falsch gepfiffen. Also gehört der Ton jemandem. Und wer so einen Ton hat, den … den lässt man doch nicht allein in einen Turm gehen.
+@wait 1
+aren: Du bist auf einem Fischerboot hergekommen. Über das Binnenmeer. Du hast Angst vor Wasser.
+mira: Schreckliche! Woher weißt du das?
+aren: Du hast es mir erzählt.
+mira: Dann waren wir wohl Freunde.
+@wahl mira2: „Mehr als das.“ | „Die besten.“
+mira: … Gut. Dann stell dich hinter mich, Fremder. Oder neben mich. Neben mich ist besser.
+@join mira 33
+: Mira ist zurück!
+@flag mira2`;
+S.boss_nihl = `
+@mus stille
+@schau aren P
+@auf !nihl P
+@weit
+!nihl: Ihr seid müde.
+!nihl: Ich mache euch keinen Vorwurf. Ihr seid so viele, und jeder von euch tut sich weh. Ich habe jahrtausendelang zugehört. Wisst ihr, was eine Mutter für ein Geräusch macht, wenn sie … Nein. Das wisst ihr nicht mehr. Bitte sehr.
+lyra: Du hast uns bestohlen!
+!nihl: Ich habe euch *getröstet*. Seht euch um. Kein Krieg ohne Zorn. Kein leerer Stuhl ohne Sehnsucht. Kein Grab, an dem jemand kniet. Niemand wird mehr enttäuscht.
+!nihl: Nur einer trägt noch alles. Du, Kind. Es zerreißt dich. Leg es ab. Ich bin so gut im Tragen von nichts.
+aren: Neles Schlaflied handelt von einem Schaf, das nicht über den Zaun will.
+!nihl: … Was?
+aren: Seraphine hat ihrem Mann Pfefferminze in die Stiefel gelegt. Enna hat gelogen, sie hatte doch Angst. Sami hat gestottert. Pyrax hat zugesehen, wie die Sonne untergeht, und fand es *schön*.
+aren: Es tut weh. Ja. Alles davon. Und ich würde kein einziges Wort davon hergeben.
+!nihl: Dann muss ich dich aufhören lassen. Es tut mir leid. Es tut mir … nein. Mir tut nichts leid. Das ist ja das Schöne.
+@mus finale
+@kampf nihl
+@mus stille
+!nihl: Warum … steht ihr wieder auf?
+mira: Weil er neben mir steht.
+!nihl: Ich höre es. Nach all der Zeit. Ihr seid so … LAUT.
+@beben
+@blitz #ffffff
+@auf isra 0 -3
+isra: Nihl. Es reicht. Komm nach Hause.
+!nihl: Schwester. Ich kann nicht mehr. Es sind so viele. Es hört nie auf.
+@ab !nihl
+@beben
+: Was übrig bleibt, wenn alle schweigen, ist kein Frieden. Es ist ein Herz, das vergessen hat, wofür es schlägt.
+: Isra legt euch im Vorbeigehen die Hand auf die Schulter. Ihr erinnert euch wieder daran, wie sich Kraft anfühlt.
+@heilen
+@ab isra
+@mus finale
+@kampf herz
+@szene ende`;
+S.ende = `
+@mus abschied
+@flag nihl
+@flag b_nihl
+@auf isra 0 -3
+@schau aren isra
+isra: Es ist so weit. Der Turm hört zu. Er wird jeden Ton weitertragen, den du ihm gibst.
+borin: Junge.
+borin(traurig): Ich habe mir eine Rede überlegt. Sie war lustig. Ich … Verdammt. Nele hätte dich gemocht.
+silas: Ich habe dich in den Plan des Schiffs gezeichnet. Am Bug. Falls ich mich frage, wer das ist, denke ich mir einfach etwas Großartiges aus.
+fenn: Danke, dass du sie getragen hast. Federkopf vergisst dich nicht. Er weiß es dann nur nicht.
+lyra: Ich lerne dich wieder kennen. Das ist keine Bitte.
+mira: Ich habe dich ja schon einmal vergessen. Es war furchtbar, und ich wusste nicht einmal, warum. … Pfeif es noch mal? Damit ich weiß, wo der Ton hingehört.
+aren: Er ist schief.
+mira: Er gehört so.
+: Du legst die Hand auf den Boden des Turms. Du hast nie einen eigenen Ton gehabt. Du hast immer gedacht, das sei ein Loch. Es war Platz.
+@blitz #ffffff
+@schwarz
+@mus isra
+@tafel Zuerst gibst du die Wiegenlieder zurück. In tausend Häusern hebt jemand den Kopf und summt.
+@tafel Dann das Vermissen. Stühle werden wieder leer. Briefe werden zu Ende geschrieben.
+@tafel Dann die Namen. Sie steigen auf wie Schnee, der es sich anders überlegt hat, und legen sich auf jeden Stein.
+@tafel Dann den Morgen.
+@tafel Und ganz zuletzt, ganz unten, liegt noch etwas Kleines. Eine Glaspfeife. Ein Haken, der gegen eine Tür klopft. „Aren! Du bist wach!“
+@tafel Du hältst es einen Augenblick länger, als du müsstest. Dann lässt du los.
+@flag ende
+@szene epilog`;
+S.epilog = `
+@schwarz
+@wait 1.5
+@mus hafenau
+@karte Epilog|Hafenau. Ein Jahr später.
+@ort hafenau 14 17
+@solo
+@hell
+: Ein Bote kommt in die Stadt. Niemand kennt ihn. Das ist nicht schlimm, er ist es gewohnt.
+@auf @nele -3 -1
+@auf borin -4 -2
+@schau aren @nele
+@nele: Papa, noch mal! Das mit dem Schaf!
+borin: Aber dann ist Schluss. „Schaf, Schaf, über den Zaun“ … Guten Tag, der Herr! Verzeihung, ich singe nur vor Leuten, die sich nicht wehren können.
+aren: Es ist ein schönes Lied.
+borin: Nicht wahr? Hat mir einmal jemand beigebracht. Weiß der Himmel, wer.
+@ab borin
+@ab @nele
+@auf mira 1 -4
+@schau aren mira
+: Vor dem Glasladen steht eine Leiter. Auf der Leiter steht eine Frau und hängt eine Kugel auf, so groß wie ein Fass. Sie pfeift.
+: Eine alte Melodie. Mit einem Ton, der …
+aren: Der ist schief.
+mira: Der *gehört* so.
+@wait 1.5
+[!alle_er] mira: … Sagt mal. Kennen wir uns?
+[!alle_er] aren: Nein. Ich glaube nicht.
+[!alle_er] mira: Komisch. Ihr seht aus wie jemand, dem ich eine Tasse Kaffee schulde.
+[!alle_er] : Sie steigt von der Leiter. In der Glaskugel über ihr bricht sich das Licht, und für einen Moment sind darin sehr viele Farben.
+[!alle_er] mira: Mira. Glasbläserin. Und du?
+[!alle_er] aren: Aren.
+[!alle_er] mira: Freut mich, Aren. Kommst du rein? Es ist noch warm am Ofen.
+[!alle_er] @schwarz
+[!alle_er] @tafel Manche Geschichten hören auf. Und manche fangen einfach noch einmal an.
+[!alle_er] @tafel ENDE. (Irgendwo da draußen liegen zehn Erinnerungssplitter. Wer sie alle findet, muss nicht von vorn anfangen.)
+[alle_er] : Etwas klirrt in deiner Tasche. Zehn Splitter, aus zehn vergessenen Truhen. Sie werden warm.
+[alle_er] @sfx geloest
+[alle_er] @blitz #8af0ff
+[alle_er] mira: …
+[alle_er] mira: Ich bin ins Hafenbecken gefallen.
+[alle_er] mira: Ich war sieben. Ich wollte einem Fisch Guten Tag sagen. Und du bist hinterhergesprungen und konntest nicht … du konntest nicht …
+[alle_er] mira(traurig): *Aren.*
+[alle_er] aren: Klopf, klopf.
+[alle_er] mira: Du bist zu SPÄT! Du bist ein ganzes Jahr zu spät, du furchtbarer, furchtbarer Bote!
+[alle_er] : Sie rennt dich fast um. Hinter ihr geht eine Tür auf, und noch eine. Ein Hammer fällt zu Boden. Jemand ruft: „JUNGE!“
+[alle_er] @auf lyra 3 -2
+[alle_er] @auf borin -3 -2
+[alle_er] @auf silas -2 -3
+[alle_er] @auf fenn 4 0
+[alle_er] lyra: Ich habe gesagt, ich lerne dich noch einmal kennen. Und jetzt nimmst du mir sogar *das* weg.
+[alle_er] [lyraherz=1] : Sie weint und lacht, und sie nimmt deine Hand, und sie hält sie, wie man einen Speer hält.
+[alle_er] silas: SEITE ACHTUNDVIERZIG! Ich wusste, dass am Bug jemand steht!
+[alle_er] fenn: Willkommen zu Hause, Federkopf der Zweite.
+[alle_er] borin: Staub. Überall dieser Staub.
+[alle_er] : Du hast keinen Grundton. Hattest nie einen. Aber sechs Leute stehen um dich herum und reden alle durcheinander, und wenn man ganz leise ist, dann hört man es.
+[alle_er] @tafel Es klingt schief. Es gehört so.
+[alle_er] @tafel DAS WAHRE ENDE.
+@abspann`;
+// Erinnerungssplitter (Truhen „er“), in Fundreihenfolge
+export const ERINN = ['Ein Junge steht im Regen vor einer Glaswerkstatt. Ein Mädchen macht auf. „Du tropfst“, sagt sie. „Komm rein und tropf hier.“', 'Mira hat dem Bäcker erzählt, du hättest die Brötchen gegessen. Es waren ihre Krümel. Du hast nichts gesagt. Sie hat es nie vergessen.', 'Eine Frau pfeift am Fenster. Einmal pfeift sie den Ton richtig. Sie erschrickt, sieht zu deinem Bett und pfeift ihn schnell wieder falsch.', 'Borin schreibt an Nele: „Hier ist ein Junge, der redet wenig. Wenn du groß bist, such dir so einen als Freund.“', 'Lyra hat ihren Bericht viermal angefangen. Dreimal steht dein Name in der ersten Zeile. Dreimal hat sie das Blatt zerknüllt.', 'Mutter Oda weiß, dass du manchmal nachts an der Mole übst. Sie hat allen Fischern verboten, darüber zu lachen.', 'Silas’ Notizbuch, Rand von Seite zwölf: „A. fragt nie, ob es funktioniert. A. fragt, ob ich gegessen habe.“', 'Fenn steht an einer Wegkreuzung im Schnee. Er hätte allein gehen können. „Der mit der Pfeife“, denkt er. „Der sieht aus, als wüsste er, wie das ist.“', 'Isra hat in neunhundert Jahren mit keinem Menschen zweimal geredet. Sie steht hinter einem Baum in Hafenau und sieht zwei Kindern zu, die Post spielen.', 'Eine Laterne steigt über Lindmark. Auf ihr steht in krakeliger Schrift: „Dass er merkt, dass er genug ist.“'];
+/* Ziele: das erste offene gilt */
+export const ZIEL = [['morgen', 'Steh auf. Mira klopft schon.', 'hafenau'], ['auftrag', 'Sprich mit Mutter Oda in ihrem Haus unten rechts am Dorfplatz.', 'hafenau'], ['grotte', 'Finde in der Gezeitengrotte westlich von Hafenau heraus, warum der Tonstein schweigt.', 'grotte'], ['prolog', 'Kehre zu Mutter Oda nach Hafenau zurück.', 'hafenau'], ['vorgal', 'Steige in die Echogruft in der Ebene hinab und stelle dich dem Grollen.', 'gruft'], ['lind1', 'Bring den Brief nach Lindmark, die Stadt der tausend Laternen.', 'lindmark'], ['fest', 'Übernachte im Gasthof von Lindmark. Heute ist Laternenfest.', 'lindmark'], ['rosen_auf', 'Triff Lyra in Rosenweiler im Westen.', 'rosenweiler'], ['seraphine', 'Dringe in den Rosenhain vor und wecke die Schlafenden.', 'hain'], ['lind2', 'Berichte in Lindmark.', 'lindmark'], ['biblio', 'Suche die Wahrheit in der Versunkenen Bibliothek am Spiegelsee.', 'biblio'], ['frost_auf', 'Reise nach Norden, nach Hohenfrost.', 'hohenfrost'], ['kryos', 'Erklimme die Frostzinne.', 'frost'], ['glut_auf', 'Durchquere das Aschenland bis nach Aschgrund.', 'aschgrund'], ['pyrax', 'Steige in den Glutschlund hinab.', 'glut'], ['schiff', 'Geh mit Silas in seine Werkstatt in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['wolken_auf', 'Fliege mit dem Sphärensegler nach Wolkenheim im Nordosten.', 'wolkenheim'], ['wolke', 'Finde die Stimmgabel im Himmelswrack.', 'himmel'], ['deck', 'Ruht euch in einem Gasthof aus. Es ist die letzte Nacht.', 'lindmark'], ['ende', 'Betritt den Turm der Stille.', 'turm']];
+/* Auslöser beim Betreten: [Ort, wenn, nicht, Szene] */
+export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'kryos', 'glut_auf', 'asch1'], ['l_werft', 'pyrax', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2']];
+// Szenen, die beim Übernachten laufen
+export const NACHT = [['lind1', 'fest', 'fest', 'lindmark'], ['wolke', 'deck', 'deck', null]];
+/* Lagerfeuer: kurze Gespräche beim Rasten [wenn, nicht, Text] */
+export const RAST = [['prolog', 'vorgal', `mira: Glaubst du, die Frau in Weiß war echt?\naren: Du hast mit ihr geredet.\nmira: Das macht es nicht besser, Aren!`], ['gruft1', 'vorgal', `borin: Nele hat mir einen Kiesel mitgegeben. „Damit du schwer bist und nicht wegfliegst.“\nmira: Funktioniert es?\nborin: Bisher bin ich noch nie weggeflogen.`], ['vorgal', 'seraphine', `borin: Sing es noch mal, Junge. Langsam. Ich schreibe mit.\naren: „Schaf, Schaf, über den Zaun …“\nborin: Warum will das Schaf denn nicht?\naren: Es hat Angst, dass die Wiese drüben nicht nach zu Hause riecht.`], ['rosen_auf', 'seraphine', `lyra: Mein Bruder hieß Emil. Er war auch Bote.\naren: Was ist passiert?\nlyra: Er kam nicht zu spät. Er kam nur nicht an.`], ['seraphine', 'biblio', `lyra: Ich habe heute Emils Mantel gefunden und mich gefragt, warum ich einen Männermantel mitschleppe.\naren: Weil er noch nach Regen riecht.\nlyra: … Danke.`], ['biblio1', 'frost_auf', `silas: Theorie vier: Alles wird gut.\nborin: Und Theorie eins bis drei?\nsilas: Über die reden wir nicht.`], ['frost_auf', 'kryos', `borin: Du hast heute wieder für zwei Leute Tee gekocht, Junge.\naren: Ich weiß.\nborin: Ich trinke ihn. Ich mag Tee. Seit eben.`], ['frost_auf', 'kryos', `fenn: In meinem Volk sagt man den Toten jeden Abend, wie der Tag war.\naren: Und wie war er?\nfenn: Kalt. Aber ich hatte Gesellschaft.`], ['kryos', 'pyrax', `lyra: Wie viele sind es jetzt? In dir?\naren: Alle.\nlyra: Und wie viel Platz bleibt für dich?\naren: Frag mich etwas Leichteres.`], ['glut_auf', 'pyrax', `silas: Meine Mutter hat nie das Meer gesehen. Sie sagt, sie glaubt es erst, wenn sie nasse Füße hat.\nfenn: Kluge Frau.`], ['schiff', 'wolke', `borin: Nur damit das klar ist: Ich habe keine Höhenangst. Ich habe *Tiefenrespekt*.`], ['deck', 'ende', `mira: Erzähl mir von uns. Auch das Peinliche.\naren: Vor allem das Peinliche.\nmira: Oh nein.`], ['mira2', 'ende', `borin: Alle da. Weißt du was, Junge? Egal was morgen ist. Heute sind alle da.`], ['wolke', 'ende', `fenn: Wenn ich es vergesse, sag Enna … Nein. Ich sage es ihr dann selbst.`]];
+export const parse = t => t.trim().split('\n').map(l => { const c = []; l = l.trim(); let m; while ((m = /^\[([^\]]+)\]\s*/.exec(l))) { c.push(m[1]); l = l.slice(m[0].length); } if ((m = /^@(\w+)\s*(.*)$/.exec(l)) && !/^@\w+(\(\w+\))?:/.test(l)) return { c, b: m[1], a: m[2] }; if ((m = /^([@!]?\w*)(?:\((\w+)\))?:\s*(.*)$/.exec(l))) return { c, wer: m[1], pose: m[2], t: m[3] }; throw new Error('Zeile: ' + l); });
+export const gilt = (c, f) => c.every(k => k[0] === '!' ? !f[k.slice(1)] : k.includes('=') ? String(f[k.split('=')[0]]) === k.split('=')[1] : f[k]);
+export const ziel = f => ZIEL.find(z => !f[z[0]]);
+export const phase = f => f.ende ? 9 : f.wolke ? 8 : f.schiff ? 7 : f.pyrax ? 6 : f.kryos ? 5 : f.biblio ? 4 : f.seraphine ? 3 : f.vorgal ? 2 : f.prolog ? 1 : 0;
