@@ -3,10 +3,12 @@
 // sky, render) plus draw calls. Usage: node tests/e2e/perf.mjs [frames]
 import { startSeeded, G } from './helpers.mjs';
 
+// PROFILE=low|medium|high wählt die Grafikstufe
 const frames = Number(process.argv[2] || 240);
 const t = await startSeeded({ width: 412, height: 860, touch: true });
 const { page, errors } = t;
 try {
+  if (process.env.PROFILE) await G(page, async (p) => { const g = window.__taschi; g.settings.set('graphics', p); g.renderer.adaptive = false; await g.world.loadRegion(0, 'start'); }, process.env.PROFILE);
   await G(page, () => {
     const g = window.__taschi, P = (window.__perf = { sections: {}, frames: [] });
     const wrap = (obj, name, key) => {

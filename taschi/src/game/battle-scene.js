@@ -22,7 +22,7 @@ import { vegetationGeometry, rockGeometry, MATERIALS } from '../engine/vegetatio
 import { ballModel } from '../engine/buildings.js';
 import { particleTexture } from '../engine/textures.js';
 import { glowMaterial, groundMaterial, globalUniforms } from '../engine/materials.js';
-import { disposeTree } from '../engine/renderer.js';
+import { disposeTree, disposeActor } from '../engine/renderer.js';
 import { PANO_GLSL } from '../engine/sky.js';
 import { paletteFor } from '../world/region-map.js';
 import { h, hpBar, FocusNav } from '../ui/ui.js';
@@ -178,7 +178,7 @@ export class BattleScene {
     if (appear) this.tweenScale(entry, 0.01, s, 350, true);
     return entry;
   }
-  removeModel(uid) { const e = this.models.get(uid); if (!e) return; this.root.remove(e.c.root); e.c.dispose(); this.models.delete(uid); }
+  removeModel(uid) { const e = this.models.get(uid); if (!e) return; this.root.remove(e.c.root); e.c.dispose(); disposeActor(e.c.root); this.models.delete(uid); }
   tweenScale(e, a, b, ms, flash = false) {
     return new Promise(res => {
       const t0 = performance.now();
@@ -773,6 +773,7 @@ export class BattleScene {
     for (const [uid] of this.models) this.removeModel(uid);
     for (const f of this.fx) { this.root.remove(f.pts); f.pts.geometry.dispose(); f.pts.material.dispose(); }
     this.fx = [];
+    for (const t of this.trainers) { t.ch.root.parent?.remove(t.ch.root); t.ch.dispose?.(); disposeActor(t.ch.root); }
     if (this.root) { this.root.parent?.remove(this.root); disposeTree(this.root); this.root = null; }
     for (const o of this.hidden) o.visible = true;
     this.hidden = []; this.inWorld = false; this.mounted = false;

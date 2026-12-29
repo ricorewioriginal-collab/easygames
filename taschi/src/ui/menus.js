@@ -3,6 +3,7 @@
 import { regionMapPanel } from './regionmap.js';
 import { h, typeBadge, hpBar, FocusNav } from './ui.js';
 import { SPECIES, SPECIES_IDS, learnset } from '../data/species.js';
+import { seenVista, vistaCount } from '../logic/vista.js';
 import { MOVES, STATUS } from '../data/moves.js';
 import { TYPES } from '../data/types.js';
 import { ITEMS, ITEM_ORDER, HELD_IDS, CATEGORY_NAMES, sellPrice, shopStock } from '../data/items.js';
@@ -163,7 +164,7 @@ const TAB_RENDER = {
         'Sternmünzen', h('span'), h('b', {}, '★ ' + s.coins)),
         h('h3', {}, 'Licht-Siegel'), h('div.badgecase', {}, badges),
         h('h3', {}, '🔭 Gebietspass – ' + vistaCount(s) + ' / 16 Aussichtspunkte' + (vistaCount(s) === 16 ? ' · Weltenwanderer' : '')),
-        h('div.stamps', {}, REGIONS.map((r, i) => { const on = seenVista(s, i), c = (v) => '#' + v.toString(16).padStart(6, '0'); return h('div.stamp' + (on ? '.on' : ''), { title: on ? r.name : 'Noch nicht entdeckt', style: on ? { '--a': c(r.palette.sky[0]), '--b': c(r.palette.grass), '--c': c(r.palette.accent) } : {} }, h('i', {}, on ? TYPES[r.types[0]].icon : '?'), h('small', {}, on ? r.name : '???')); })),
+        h('div.stamps', {}, REGIONS.map((r, i) => { const on = seenVista(s, i), c = (v) => '#' + v.toString(16).padStart(6, '0'); const el = h('div.stamp' + (on ? '.on' : ''), { title: on ? r.name : 'Noch nicht entdeckt' }, h('i', {}, on ? TYPES[r.types[0]].icon : '?'), h('small', {}, on ? r.name : '???')); if (on) for (const [k, v] of [['--a', r.palette.sky[0]], ['--b', r.palette.grass], ['--c', r.palette.accent]]) el.style.setProperty(k, c(v)); return el; })),
         h('p.muted', {}, 'Fernrohre stehen an erhöhten Plätzen in jedem Gebiet und sind auf der Karte mit ◉ markiert. Alle vier Stempel gibt es eine Belohnung.')));
   },
   options(game, rerender) {

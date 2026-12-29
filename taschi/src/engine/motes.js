@@ -37,7 +37,7 @@ export class Motes {
   constructor(look, density = 1) {
     this.root = new THREE.Group(); this.layers = [];
     const k = KINDS[look.motes], u = (v) => ({ value: v });
-    if (k) this.add(points(Math.round(k.n * density), [34, 15, 34], { map: u(particleTexture(k.t || 'soft')), color: u(new THREE.Color(k.c)), glow: u(k.g), alpha: u(k.a ?? 0.9), size: u(k.s), fall: u(k.v), drift: u(k.d), blink: u(k.b) }, k.g > 1.3));
+    if (k) this.add(points(Math.round(k.n * (density < 0.5 ? 0.25 : density)), [34, 15, 34], { map: u(particleTexture(k.t || 'soft')), color: u(new THREE.Color(k.c)), glow: u(k.g), alpha: u(k.a ?? 0.9), size: u(k.s), fall: u(k.v), drift: u(k.d), blink: u(k.b) }, k.g > 1.3));
     // Bodennebel: wenige große, sehr zarte Schwaden
     if (look.mist && density > 0.5) { this.mist = this.add(points(Math.round(26 * look.mist + 8), [62, 4.5, 62], { map: u(particleTexture('soft')), color: globalUniforms.uSkyBottom, glow: u(1), alpha: u(0.12 + look.mist * 0.1), size: u(9), fall: u(0), drift: u(0.8), blink: u(0.3), low: u(0) }, false)); }
   }

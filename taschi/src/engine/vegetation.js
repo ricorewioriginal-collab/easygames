@@ -93,6 +93,7 @@ export class InstanceField {
 
 export const MATERIALS = {
   foliage: () => foliageMaterial({ sway: 1 }),
+  foliageLite: () => foliageMaterial({ sway: 1, detail: false }),
   foliageDepth: () => foliageDepthMaterial(1),
   decor: () => foliageMaterial({ sway: 0.4, detail: false }),
   stiff: () => foliageMaterial({ sway: 0.25 }),

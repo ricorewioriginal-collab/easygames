@@ -1,7 +1,7 @@
 // Shared materials. Environment uses Lambert (cheap, mobile friendly) with a
 // world-space detail texture; characters and creatures use toon shading.
 import { THREE } from './three.js';
-import { detailTexture, toonGradient, photoDetail, leafAtlas, rippleTexture } from './textures.js';
+import { detailTexture, toonGradient, photoDetail, leafAtlas, rippleTexture, groundPack } from './textures.js';
 
 export const globalUniforms = {
   uTime: { value: 0 }, uWind: { value: 1 },
@@ -18,7 +18,7 @@ function shared(key, make) { if (!cache.has(key)) { const m = make(); m.userData
 //  'terrain' – Fototexturen Gras / Erde / Pflaster, gewählt nach der Bodenfarbe
 //  'rock'    – Felstextur, von oben und von der Seite
 //  'foliage' – Rinde an braunen Stämmen, sonst Rauschen
-const PHOTO = { terrain: ['grass', 'ground', 'paving', 'rock'], rock: ['rock'], foliage: ['bark'] };
+const PHOTO = { terrain: ['grass', 'ground', 'paving'], rock: ['rock'], foliage: ['bark'] };
 const DETAIL_GLSL = {
   noise: 'float dtl = texture2D(tDetail, vWorldPosD.xz * uDetailScale).r * 0.6 + texture2D(tDetail, vWorldPosD.xz * uDetailScale * 0.23 + vWorldPosD.y * 0.05).r * 0.4;\ndiffuseColor.rgb *= mix(1.0, dtl * 1.28, uDetailStrength);',
   // Gebäude: Ziegelreihen auf schrägen Dächern, Putz mit Schmutzkante an Wänden
@@ -37,13 +37,13 @@ vec2 wq = vWorldPosD.xz;
 float ph = texture2D(tPhoto0, wq * 0.42).r * wG + texture2D(tPhoto1, wq * 0.3).r * wD + texture2D(tPhoto2, wq * 0.36).r * wP;
 float macro = texture2D(tDetail, wq * uDetailScale * 0.23).r;
 diffuseColor.rgb *= mix(1.0, ph * 2.0, uDetailStrength * mix(0.85, 1.3, wP)) * mix(1.0, macro * 1.28, 0.35);`,
+  ground2: '/*GROUND*/',
   rock: `float ra = texture2D(tPhoto0, vWorldPosD.xz * 0.35).r, rb = texture2D(tPhoto0, vec2(vWorldPosD.x + vWorldPosD.z, vWorldPosD.y) * 0.35).r;
 diffuseColor.rgb *= mix(1.0, (ra * 0.5 + rb * 0.5) * 2.0, uDetailStrength * 1.6);`,
   foliage: `vec3 fc = diffuseColor.rgb;
 float wB = smoothstep(1.08, 1.3, fc.r / max(fc.g, 0.02)) * smoothstep(1.1, 1.4, fc.r / max(fc.b, 0.02));
-float dtl = texture2D(tDetail, vWorldPosD.xz * uDetailScale).r * 0.6 + texture2D(tDetail, vWorldPosD.xz * uDetailScale * 0.23 + vWorldPosD.y * 0.05).r * 0.4;
 float bk = texture2D(tPhoto0, vec2((vWorldPosD.x + vWorldPosD.z) * 1.1, vWorldPosD.y * 0.5)).r;
-diffuseColor.rgb *= mix(mix(1.0, dtl * 1.28, uDetailStrength), mix(1.0, bk * 2.0, 0.75), wB);`
+diffuseColor.rgb *= mix(1.0, bk * 2.0, 0.75 * wB);`
 };
 function addDetail(shader, scale = 0.35, strength = 0.55, kind = 'noise') {
   shader.uniforms.tDetail = { value: detailTexture() };
@@ -98,37 +98,38 @@ const GROUND_STYLE = {
   heath: `float hs = smoothstep(0.52, 0.72, texture2D(tDetail, wq * 0.036).g); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.47, 0.6), hs * msk.r * 0.42);`,
   meadow: ''
 };
-export function terrainMaterial(paint, mask, style = 'meadow') {
+// lite (Stufe „Leistung“): ohne Hangfels, Wolkenschatten und Bodenstil-Rechnung
+export function terrainMaterial(paint, mask, style = 'meadow', lite = false) {
+  if (lite && !['lava', 'snow'].includes(style)) style = 'meadow';
   const m = new THREE.MeshLambertMaterial({ map: paint });
   const body = GROUND_STYLE[style] ?? '';
   m.onBeforeCompile = (s) => {
-    addDetail(s, 0.45, 0.62, 'terrain');
-    Object.assign(s.uniforms, { tMask: { value: mask }, uTime: globalUniforms.uTime, uClouds: globalUniforms.uClouds, uSkyBottom: globalUniforms.uSkyBottom });
+    addDetail(s, 0.45, 0.62, 'ground2');
+    Object.assign(s.uniforms, { tMask: { value: mask }, tPack: groundPack(), uTime: globalUniforms.uTime, uClouds: globalUniforms.uClouds, uSkyBottom: globalUniforms.uSkyBottom });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vNorD;').replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvNorD = normal;');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vNorD; uniform sampler2D tMask; uniform float uTime; uniform float uClouds; uniform vec3 uSkyBottom;
+        varying vec3 vNorD; uniform sampler2D tMask; uniform sampler2D tPack; uniform float uTime; uniform float uClouds; uniform vec3 uSkyBottom;
         vec2 ch(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
         float crack(vec2 p) { vec2 i = floor(p), f = fract(p); float a = 8.0, b = 8.0;
           for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)); vec2 r = g + ch(i + g) - f; float d = dot(r, r); if (d < a) { b = a; a = d; } else if (d < b) b = d; }
           return sqrt(b) - sqrt(a); }
         vec3 glow = vec3(0.0); float glint = 0.0;`)
-      .replace(DETAIL_GLSL.terrain, `vec2 wq = vWorldPosD.xz; vec4 msk = texture2D(tMask, wq / 260.0 + 0.5); float wdist = msk.a * 12.0 - 4.0;
+      .replace(DETAIL_GLSL.ground2, `vec2 wq = vWorldPosD.xz; vec4 msk = texture2D(tMask, wq / 260.0 + 0.5); float wdist = msk.a * 12.0 - 4.0;
         float slopeW = smoothstep(0.24, 0.5, 1.0 - normalize(vNorD).y);
         float macro = texture2D(tDetail, wq * 0.021).g, fine = texture2D(tDetail, wq * uDetailScale * 0.23).r;
-        float ph = texture2D(tPhoto0, wq * 0.42).r * msk.r + texture2D(tPhoto1, wq * 0.3).r * msk.g + texture2D(tPhoto2, wq * 0.36).r * msk.b;
-        vec3 bw = abs(normalize(vNorD)); bw /= bw.x + bw.y + bw.z;
-        float rk = texture2D(tPhoto3, vWorldPosD.zy * 0.16).r * bw.x + texture2D(tPhoto3, vWorldPosD.xy * 0.16).r * bw.z + texture2D(tPhoto3, wq * 0.16).r * bw.y;
-        ph = mix(ph, rk, slopeW * (1.0 - msk.b));
+        float ph = dot(texture2D(tPack, wq * 0.36).rgb, msk.rgb);
+        ${lite ? '' : `vec3 bw = abs(vNorD); float rk = texture2D(tPack, (bw.x > bw.z ? vWorldPosD.zy : vWorldPosD.xy) * 0.16).a;
+        ph = mix(ph, rk, slopeW * (1.0 - msk.b));`}
         diffuseColor.rgb *= mix(1.0, ph * 2.0, uDetailStrength * (0.85 + 0.45 * msk.b + 0.5 * slopeW)) * mix(1.0, fine * 1.28, 0.3) * (0.86 + macro * 0.28);
         ${body}`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += glow;')
-      .replace('#include <lightmap_fragment>', `#include <lightmap_fragment>
-        float cs = texture2D(tDetail, wq * 0.0031 + uTime * vec2(0.0016, 0.0009)).g * 0.65 + texture2D(tDetail, wq * 0.0067 - uTime * vec2(0.0011, 0.0004)).g * 0.35;
+      .replace('#include <lightmap_fragment>', lite ? '#include <lightmap_fragment>' : `#include <lightmap_fragment>
+        float cs = texture2D(tDetail, wq * 0.0031 + uTime * vec2(0.0016, 0.0009)).g ;
         reflectedLight.directDiffuse *= 1.0 - smoothstep(0.48, 0.66, cs) * uClouds;`)
       .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb += glint * max(vec3(0.15), reflectedLight.directDiffuse);\n#include <tonemapping_fragment>');
   };
-  m.customProgramCacheKey = () => 'terrain2' + style;
+  m.customProgramCacheKey = () => 'terrain4' + style + lite;
   return m;
 }
 
@@ -167,7 +168,7 @@ export function foliageMaterial({ sway = 1, detail = true } = {}) {
             vec2 dp = mod(gl_FragCoord.xy, 4.0); float th = fract(dot(floor(dp), vec2(0.25, 0.5625)) + 0.09); if (k * 0.88 > th) discard; }`);
       }
     };
-    m.customProgramCacheKey = () => 'foliage4' + sway + detail;
+    m.customProgramCacheKey = () => 'foliage5' + sway + detail;
     return m;
   });
 }

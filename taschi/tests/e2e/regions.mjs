@@ -10,7 +10,7 @@ let failed = 0;
 try {
   await page.evaluate((p) => { const g = window.__taschi; g.renderer.setProfile(p); g.renderer.adaptive = false; }, profile);
   for (const r of ids) {
-    await page.evaluate(async ([r, hour]) => { const g = window.__taschi; await g.world.loadRegion(r, {}); g.save.worldTime = hour * 60; g.sky?.setWeather?.('clear'); g.hud.show(false); }, [r, hour]);
+    await page.evaluate(async ([r, hour]) => { const g = window.__taschi; await g.world.loadRegion(r, 'start'); g.save.worldTime = hour * 60; g.sky?.setWeather?.('clear'); g.hud.show(false); }, [r, hour]);
     for (const v of viewArg.split(',')) {
       const ok = await page.evaluate(([v, hour]) => {
         const g = window.__taschi, L = g.world.current.layout, W = g.world;

@@ -277,3 +277,19 @@ export function photoDetail(name) {
   }
   return photo.get(name);
 }
+
+// Gras, Erde, Pflaster und Fels in einem Bild (R, G, B, A): der Gelände-Shader braucht so
+// nur einen Zugriff statt vier – das spart auf Handys spürbar Leistung.
+let packed = null;
+export function groundPack() {
+  if (packed) return packed;
+  packed = { value: Object.assign(new THREE.DataTexture(new Uint8Array([128, 128, 128, 128]), 1, 1, THREE.RGBAFormat), { needsUpdate: true }) };
+  const names = ['grass', 'ground', 'paving', 'rock'];
+  Promise.all(names.map(n => new Promise((res, rej) => new THREE.ImageLoader().load(new URL('../../assets/textures/' + n + '.jpg', import.meta.url).href, res, undefined, rej)))).then(imgs => {
+    const S = 512, out = new Uint8Array(S * S * 4), c = canvas(S, S), x = c.getContext('2d', { willReadFrequently: true });
+    imgs.forEach((im, k) => { x.drawImage(im, 0, 0, S, S); const d = x.getImageData(0, 0, S, S).data; for (let i = 0; i < S * S; i++) out[i * 4 + k] = d[i * 4]; });
+    const t = new THREE.DataTexture(out, S, S, THREE.RGBAFormat);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; t.userData = { shared: true }; packed.value = t;
+  }).catch(() => {});
+  return packed;
+}

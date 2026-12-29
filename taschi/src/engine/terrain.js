@@ -178,11 +178,11 @@ function paintMask(L, base, n, wdAt) {
   return t;
 }
 
-export function buildTerrain(L, pal, quality) {
+export function buildTerrain(L, pal, quality, lite = false) {
   const geo = buildTerrainGeometry(L);
   const tex = paintTerrain(L, pal, quality === 'high' ? 2048 : 1024);
   const mask = tex.userData.mask;
-  const mesh = new THREE.Mesh(geo, terrainMaterial(tex, mask, lookOf(L.region).ground));
+  const mesh = new THREE.Mesh(geo, terrainMaterial(tex, mask, lookOf(L.region).ground, lite));
   mesh.userData.mask = mask;
   mesh.receiveShadow = true;
   mesh.name = 'terrain';

@@ -45,7 +45,7 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
 
   onProgress(0.05, 'Gelände formen …');
   await frame();
-  const terrain = buildTerrain(L, pal, quality.terrainRes > 1024 ? 'high' : 'medium');
+  const terrain = buildTerrain(L, pal, quality.terrainRes > 1024 ? 'high' : 'medium', !quality.post);
   root.add(terrain);
   const mask = terrain.userData.mask;
   onProgress(0.25, 'Wasser und Wege …');
@@ -342,7 +342,7 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
   }
   types.add('tuft'); types.add('flower');
   // Kleinteile des Gebiets (Muscheln, Pilze, Heuballen, Laternen …), locker gestreut
-  for (const [kind, count] of look.decor) {
+  for (const [kind, count] of quality.post ? look.decor : look.decor.slice(0, 2)) {
     const n = Math.round(count * Math.max(0.3, quality.tufts)), solo = count < 80;   // große Teile stehen einzeln und abseits der Wege
     for (let i = 0, tries = 0; i < n && tries < n * 6; tries++) {
       const x = (rng.next() - 0.5) * 2 * (HALF - 14), z = (rng.next() - 0.5) * 2 * (HALF - 14);
@@ -359,7 +359,7 @@ export async function buildRegionMap(L, { quality, onProgress = () => {}, save }
     else if (t === 'tuft') geos[t] = { high: tuftGeometry(new THREE.Color(pal.grass2 || pal.grass).multiplyScalar(0.8).getHex(), look.tip), material: MATERIALS.grass(), far: 0.35 };
     else if (t === 'flower') geos[t] = { high: flowerGeometry(), material: foliageMaterial({ sway: 0.5, detail: false }), far: 0.4 };
     else if (t.startsWith('decor_')) geos[t] = { high: decorGeometry(t.slice(6), leafPal), material: MATERIALS.decor(), castShadow: quality.shadows > 1024, receiveShadow: true, far: 0.42 };
-    else { const g = vegetationGeometry(t, leafPal, r); geos[t] = { ...g, material: MATERIALS.foliage(), depth: MATERIALS.foliageDepth(), castShadow: quality.shadows > 0, receiveShadow: true, extent: t === 'giant' ? 12 : 0 }; }
+    else { const g = vegetationGeometry(t, leafPal, r); geos[t] = { ...g, material: quality.post ? MATERIALS.foliage() : MATERIALS.foliageLite(), depth: MATERIALS.foliageDepth(), castShadow: quality.shadows > 0, receiveShadow: true, extent: t === 'giant' ? 12 : 0 }; }
   }
   root.add(field.build(geos));
   // dichter Grasteppich in der Nähe der Kamera (nur auf grünem Boden; Farbe vom bemalten Boden)

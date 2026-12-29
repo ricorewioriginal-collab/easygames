@@ -15,7 +15,7 @@ import { createCharacter, lookForRole } from '../engine/characters.js';
 import { KKCharacter } from '../engine/kaykit.js';
 import { adventurersFor } from '../data/towns.js';
 import { createCreature, displayScale } from '../engine/creatures.js';
-import { disposeTree } from '../engine/renderer.js';
+import { disposeTree, disposeActor } from '../engine/renderer.js';
 import { regionPool, levelRange } from '../logic/encounters.js';
 import { lookOf } from '../engine/look.js';
 import { createRng } from '../core/rng.js';
@@ -82,7 +82,7 @@ export class World {
     const ridden = this.mount && (s.team.find(m => m.uid === this.mount.uid) || this.mount.m);
     const lead = ridden || pick || s.team.find(m => m.hp > 0) || s.team[0];
     if (this.follower?.id === lead?.id && this.follower?.shiny === !!lead?.shiny) { if (this.mount) this.measureSeat(); return; }
-    if (this.follower) { this.scene.remove(this.follower.c.root); this.follower.c.dispose(); this.follower = null; }
+    if (this.follower) { this.scene.remove(this.follower.c.root); this.follower.c.dispose(); disposeActor(this.follower.c.root); this.follower = null; }
     if (!lead) return;
     const c = createCreature(lead.id, { outline: this.game.quality.outlines, shiny: !!lead.shiny });
     c.root.scale.setScalar(displayScale(lead.id, 'world'));
@@ -176,8 +176,8 @@ export class World {
   // way back out of a building; anything else frees it.
   unload(park = false) {
     if (this.parked && (!park || this.current?.type === 'region')) this.dropParked();
-    for (const n of this.npcs) this.scene.remove(n.ch.root);
-    for (const w of this.wild) { this.scene.remove(w.c.root); w.c.dispose(); }
+    for (const n of this.npcs) { this.scene.remove(n.ch.root); n.ch.dispose?.(); disposeActor(n.ch.root); }
+    for (const w of this.wild) { this.scene.remove(w.c.root); w.c.dispose(); disposeActor(w.c.root); }
     for (const p of this.puzzles) { this.scene.remove(p.group); disposeTree(p.group); }
     for (const b of this.beacons || []) this.scene.remove(b);
     for (const e of this.extras || []) { this.scene.remove(e.root); e.dispose?.(); }
@@ -677,7 +677,7 @@ export class World {
     }
     return { x, z };
   }
-  removeWild(w) { const i = this.wild.indexOf(w); if (i >= 0) { this.wild.splice(i, 1); this.scene.remove(w.c.root); w.c.dispose(); } }
+  removeWild(w) { const i = this.wild.indexOf(w); if (i >= 0) { this.wild.splice(i, 1); this.scene.remove(w.c.root); w.c.dispose(); disposeActor(w.c.root); } }
   inGrass() {
     const c = this.current, p = this.player.root.position;
     if (c.type === 'interior') return c.interior.encounters ? { habitat: c.interior.encounters.habitat, rate: c.interior.encounters.rate } : null;

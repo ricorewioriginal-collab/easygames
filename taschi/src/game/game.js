@@ -1174,7 +1174,7 @@ export class Game {
     this.audio.sfx('puzzle');
     const cut = (at, o) => { const stop = this.cutscene(at, o), k = w.cine, d = k.dist, c = Math.cos(k.pitch) * d; w.camera.position.set(k.target.x + Math.sin(k.yaw) * c, Math.max(k.target.y + Math.sin(k.pitch) * d, w.current.height(k.target.x + Math.sin(k.yaw) * c, k.target.z + Math.cos(k.yaw) * c) + 1.5), k.target.z + Math.cos(k.yaw) * c); w.cam.target.copy(k.target); return stop; };
     const skip = { el: h('div'), quit: false, onInput: (i) => { if (i.pressed('confirm') || i.pressed('back')) skip.quit = true; i.nav(); return true; } };
-    const hold = async (ms) => { for (let t = 0; t < ms && !skip.quit; t += 60) await new Promise(k => setTimeout(k, 60)); };
+    const hold = async (ms) => { const t0 = performance.now(); while (performance.now() - t0 < ms && !skip.quit) await new Promise(k => setTimeout(k, 60)); };
     const scope = h('div.scope'); let stop = () => {};
     this.ui.push(skip);
     try {
