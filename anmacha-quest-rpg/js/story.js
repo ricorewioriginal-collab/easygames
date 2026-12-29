@@ -502,11 +502,124 @@ silas: Das Gesicht, das sie machen wird. *Wird.* Was für ein merkwürdiges klei
 silas(zeigen): Nach Lindmark! In meine Werkstatt, oben rechts am Schlossplatz! Ich weiß nicht warum, aber *schnell*!
 @flag pyrax
 @flag b_pyrax`;
+S.krone1 = `
+@auf @koenigin -1 -3
+@schau aren @koenigin
+@mus lindmark
+@koenigin: Näher, Bote. Ich beiße nicht. Das überlasse ich meinem Kanzler.
+borin: Majestät! Ich, äh. Borin. Schmied. Schmied im Ruhestand. Euer. Untertan.
+mira: Er übt das seit dem Stadttor.
+@koenigin: Man sagt, du hast den Zorn unter der Ebene schlafen gelegt. Mit einem Lied.
+aren: Mit dem Lied von jemand anderem, Majestät. Ich habe es nur getragen.
+@koenigin: „Nur getragen“. Weißt du, was ich den ganzen Tag tue?
+: Sie sieht zu dem Thron neben ihrem. Er ist etwas größer. Er ist leer. Jemand hat das Kissen glatt gestrichen.
+aren: Für wen ist der zweite Thron?
+@koenigin(traurig): Das ist die Frage, die an meinem Hof niemand stellt. Ich weiß es nicht. Der Kanzler weiß es nicht. Die Schneiderin sagt, ich lasse jeden Winter einen zweiten Mantel nähen. In einer Größe, die niemandem passt.
+@wait 1
+lyra: … So klingt es, wenn etwas herausgeschnitten wurde.
+@koenigin: Dann such, Bote. Such, was meinem Reich fehlt. Du reist im Auftrag der Krone. Und wenn du Zeit hast: Es gibt Arbeit, die ich nur Leuten gebe, die ehrlich fragen.
+@geld 400
+@gibt trank2 3
+@flag krone1
+: Königin Adelind hat Kronaufträge für dich. Auch andere Herrscher werden dich um Hilfe bitten.`;
+S.boot = `
+@auf silas 1 -1
+@mus lindmark
+silas: Da seid ihr! Nicht hinsehen! Doch, hinsehen! Nein, erst die Augen zu!
+fenn: Es riecht nach Fisch und Schießpulver.
+silas: Das ist der Geruch des FORTSCHRITTS. Die Königin hat mir die alte Werft überlassen. Der Schatzmeister hat geweint. Vor Glück, nehme ich an.
+borin: Das da ist ein Badezuber mit Schornstein.
+silas: Das ist die *Libelle*! Dampfkessel, Schaufelräder, eine Teemaschine, und wenn man diesen Hebel zieht … zieht bitte niemals diesen Hebel.
+lyra: Und sie schwimmt?
+silas: Theoretisch! Praktisch auch, seit gestern Nachmittag. Wollt ihr mal? Kommt, kommt, kommt!
+@schwarz
+@sfx splash
+@karte Die Libelle|Das Meer gehört jetzt euch
+@hell
+silas: Meine Mutter hätte sie „unverantwortlich“ genannt. Das ist das Netteste, was sie je über eine Maschine gesagt hat.
+: Die Libelle liegt am Binnenmeer. Steh auf der Weltkarte in der Nähe von Wasser und drücke die Werkzeugtaste, dann kommt sie zu dir. An jedem Ufer kannst du anlegen. Auf den Inseln warten Schreine.
+@flag boot`;
+S.uboot = `
+@auf silas 1 -1
+@mus lindmark
+silas: Problem! Großes, wunderschönes Problem! Ich weiß, wie wir fliegen.
+fenn: Und das Problem?
+silas: Uns fehlt etwas, das *aufsteigen will*. Kein Gas, keine Hitze. Ein Ton, der nach oben zieht. So etwas gab es genau einmal: das Glockenherz von Thalvara.
+borin: Nie gehört.
+silas: Eben! Niemand hat davon gehört! Aber in meinen Bauplänen steht der Name, in *meiner* Handschrift. „Schloss Thalvara, Sommerresidenz, Turmglocke schwebt.“ Und auf der Karte ist an der Stelle nur Wasser.
+lyra: Ein ganzes Schloss. Einfach vergessen.
+silas: Also habe ich die Libelle ein bisschen … abgedichtet.
+borin: Silas. Ein Schiff, das untergeht, ist kein Schiff.
+silas: Ein Schiff, das *absichtlich* untergeht, ist ein U-BOOT!
+@schwarz
+@sfx splash
+@beben 0.6
+@karte Libelle, die Zweite|Sie taucht. Meistens freiwillig.
+@hell
+aren: Wo ist die Teemaschine?
+silas: Man muss Opfer bringen. … Sie ist jetzt im Maschinenraum.
+: Fahre mit der Libelle zum leuchtenden Strudel im Norden des Binnenmeers und tauche dort hinab.
+@flag uboot
+@karte Zwischenspiel|Die Glocke unter dem Meer`;
+S.thal1 = `
+@mus tiefe
+: Es ist trocken. Eine Blase aus altem Klang hält das Wasser draußen. Hinter den Fenstern ziehen Fische vorbei wie Spaziergänger.
+silas: Theorie eins: Wir sind tot. Theorie zwei: Das ist das Schönste, was ich je gesehen habe.
+lyra: Hier wurde getanzt. Seht euch den Boden an.
+borin: Da hängt ein Mantel. Königsblau. Der passt … niemandem, den ich kenne.
+aren: Doch. Jemandem, für den man jeden Winter einen neuen nähen lässt.
+@flag thal1`;
+S.boss_krake = `
+@schau aren P
+@mus isra
+: Ein Thronsaal voller Muscheln. In der Mitte schläft etwas Großes. Es trägt eine Krone.
+@auf isra 3 -2
+@schau aren isra
+isra: Zwölf Jahre. Das Meer stieg in einer einzigen Nacht. Er schickte alle in die Boote und blieb bei der Glocke, damit die Boote im Nebel den Weg finden.
+aren: Der König.
+isra: Alaric. Er hat geläutet, bis das letzte Boot am Ufer war. Und dann noch ein bisschen länger, weil er nicht wissen konnte, dass es das letzte war.
+lyra(traurig): Und danach hat ihn einfach … niemand mehr gekannt?
+isra: Mein Bruder fand den Schmerz der Königin zu groß. Also nahm er ihn weg. Und mit ihm den Mann.
+@wait 1
+isra: Die Krone ist zu schwer für ein Tier. Es hat sie aufgesetzt, weil sie so traurig geklungen hat. Seid nicht grausam zu ihm.
+@ab isra
+@mus boss
+@beben 1
+@kampf b_krake
+@mus abschied
+: Die Krake lässt die Krone los, ganz vorsichtig, als hätte sie sie nur aufbewahrt. Dann schwimmt sie durch das zerbrochene Fenster davon.
+: Über euch schwebt eine kleine silberne Glocke. Sie zieht nach oben. Sie hat zwölf Jahre lang nach oben gezogen.
+silas: Das Glockenherz. … Sie läutet ja immer noch.
+aren: Dann war es nicht umsonst. Komm. Wir bringen ihn nach Hause.
+@flag tiefsee
+@flag b_krake`;
+S.krone2 = `
+@auf @koenigin -1 -3
+@schau aren @koenigin
+@mus abschied
+@koenigin: Bote. Du tropfst auf meinen Teppich.
+: Aren sagt nichts. Er hält ihr die Krone hin. Sie ist voller Kalk und Muscheln und etwas größer als ihre.
+@koenigin: Was ist das? Das ist nicht … Warum zittern meine Hände?
+aren: Er hat geläutet, bis das letzte Boot am Ufer war, Majestät.
+@wait 1.4
+@blitz #fff4d8
+@koenigin(traurig): … Er hat immer die Schuhe im Gang stehen lassen. Ich bin jeden Morgen darüber gestolpert. Und eines Morgens bin ich *nicht* gestolpert und wusste nicht, warum ich weine.
+@koenigin(traurig): Alaric. Er hieß Alaric.
+: Der Kanzler nimmt die Brille ab. Eine Wache nimmt den Helm ab. Dann noch eine.
+@koenigin: Du hast mir den größten Schmerz meines Lebens zurückgebracht, Bote.
+aren: Es tut mir leid.
+@koenigin: Wage es nicht. Er gehört mir. Er ist das Letzte, was ich von ihm habe, und ich gebe ihn nie wieder her.
+@wait 1
+@koenigin: Das war seine Klinge. Sie ist für jemanden, der Dinge trägt, die ihm nicht gehören. Knie nieder, Aren von Hafenau. … Nein, steh wieder auf. Er hat das Knien gehasst.
+@gear k_koenig
+@geld 5000
+@flag krone2
+@karte |Aren, Bote der Krone`;
 S.werft = `
 @auf silas 1 -1
 @mus flug
-silas: Pyrax’ Glut in den Kessel. Kryos’ Eis in den Kühler. Ein Segel aus Rosenseide, Ballast aus Gruftstein. Merkt ihr was? Die vier haben mitgebaut.
-borin: Und du bist sicher, dass es hält?
+silas: Libelle, die Dritte! Pyrax’ Glut in den Kessel. Kryos’ Eis in den Kühler. Ein Segel aus Rosenseide, Ballast aus Gruftstein. Und ganz oben, da wo andere eine Flagge haben, das Glockenherz. Merkt ihr was? Alle haben mitgebaut.
+borin: Vom Badezuber zum Luftschiff. Und du bist sicher, dass es hält?
 silas: Nein!
 borin: Ich meine es ernst.
 silas: Ich auch! Kommt, kommt, kommt!
@@ -754,14 +867,16 @@ mira: Der *gehört* so.
 // Erinnerungssplitter (Truhen „er“), in Fundreihenfolge
 export const ERINN = ['Ein Junge steht im Regen vor einer Glaswerkstatt. Ein Mädchen macht auf. „Du tropfst“, sagt sie. „Komm rein und tropf hier.“', 'Mira hat dem Bäcker erzählt, du hättest die Brötchen gegessen. Es waren ihre Krümel. Du hast nichts gesagt. Sie hat es nie vergessen.', 'Eine Frau pfeift am Fenster. Einmal pfeift sie den Ton richtig. Sie erschrickt, sieht zu deinem Bett und pfeift ihn schnell wieder falsch.', 'Borin schreibt an Nele: „Hier ist ein Junge, der redet wenig. Wenn du groß bist, such dir so einen als Freund.“', 'Lyra hat ihren Bericht viermal angefangen. Dreimal steht dein Name in der ersten Zeile. Dreimal hat sie das Blatt zerknüllt.', 'Mutter Oda weiß, dass du manchmal nachts an der Mole übst. Sie hat allen Fischern verboten, darüber zu lachen.', 'Silas’ Notizbuch, Rand von Seite zwölf: „A. fragt nie, ob es funktioniert. A. fragt, ob ich gegessen habe.“', 'Fenn steht an einer Wegkreuzung im Schnee. Er hätte allein gehen können. „Der mit der Pfeife“, denkt er. „Der sieht aus, als wüsste er, wie das ist.“', 'Isra hat in neunhundert Jahren mit keinem Menschen zweimal geredet. Sie steht hinter einem Baum in Hafenau und sieht zwei Kindern zu, die Post spielen.', 'Eine Laterne steigt über Lindmark. Auf ihr steht in krakeliger Schrift: „Dass er merkt, dass er genug ist.“'];
 /* Ziele: das erste offene gilt */
-export const ZIEL = [['morgen', 'Steh auf. Mira klopft schon.', 'hafenau'], ['auftrag', 'Sprich mit Mutter Oda in ihrem Haus unten rechts am Dorfplatz.', 'hafenau'], ['grotte', 'Finde in der Gezeitengrotte westlich von Hafenau heraus, warum der Tonstein schweigt.', 'grotte'], ['prolog', 'Kehre zu Mutter Oda nach Hafenau zurück.', 'hafenau'], ['vorgal', 'Steige in die Echogruft in der Ebene hinab und stelle dich dem Grollen.', 'gruft'], ['lind1', 'Bring den Brief nach Lindmark, die Stadt der tausend Laternen.', 'lindmark'], ['fest', 'Übernachte im Gasthof von Lindmark. Heute ist Laternenfest.', 'lindmark'], ['rosen_auf', 'Triff Lyra in Rosenweiler im Westen.', 'rosenweiler'], ['seraphine', 'Dringe in den Rosenhain vor und wecke die Schlafenden.', 'hain'], ['lind2', 'Berichte in Lindmark.', 'lindmark'], ['biblio', 'Suche die Wahrheit in der Versunkenen Bibliothek am Spiegelsee.', 'biblio'], ['frost_auf', 'Reise nach Norden, nach Hohenfrost.', 'hohenfrost'], ['kryos', 'Erklimme die Frostzinne.', 'frost'], ['glut_auf', 'Durchquere das Aschenland bis nach Aschgrund.', 'aschgrund'], ['pyrax', 'Steige in den Glutschlund hinab.', 'glut'], ['schiff', 'Geh mit Silas in seine Werkstatt in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['wolken_auf', 'Fliege mit dem Sphärensegler nach Wolkenheim im Nordosten.', 'wolkenheim'], ['wolke', 'Finde die Stimmgabel im Himmelswrack.', 'himmel'], ['deck', 'Ruht euch in einem Gasthof aus. Es ist die letzte Nacht.', 'lindmark'], ['ende', 'Betritt den Turm der Stille.', 'turm']];
+export const ZIEL = [['morgen', 'Steh auf. Mira klopft schon.', 'hafenau'], ['auftrag', 'Sprich mit Mutter Oda in ihrem Haus unten rechts am Dorfplatz.', 'hafenau'], ['grotte', 'Finde in der Gezeitengrotte westlich von Hafenau heraus, warum der Tonstein schweigt.', 'grotte'], ['prolog', 'Kehre zu Mutter Oda nach Hafenau zurück.', 'hafenau'], ['vorgal', 'Steige in die Echogruft in der Ebene hinab und stelle dich dem Grollen.', 'gruft'], ['lind1', 'Bring den Brief nach Lindmark, die Stadt der tausend Laternen.', 'lindmark'], ['krone1', 'Königin Adelind bittet dich ins Schloss, ganz oben am Schlossplatz von Lindmark.', 'lindmark'], ['fest', 'Übernachte im Gasthof von Lindmark. Heute ist Laternenfest.', 'lindmark'], ['rosen_auf', 'Triff Lyra in Rosenweiler im Westen.', 'rosenweiler'], ['seraphine', 'Dringe in den Rosenhain vor und wecke die Schlafenden.', 'hain'], ['lind2', 'Berichte in Lindmark.', 'lindmark'], ['biblio', 'Suche die Wahrheit in der Versunkenen Bibliothek am Spiegelsee.', 'biblio'], ['frost_auf', 'Reise nach Norden, nach Hohenfrost.', 'hohenfrost'], ['kryos', 'Erklimme die Frostzinne.', 'frost'], ['boot', 'Silas ruft euch in seine Werkstatt in Lindmark, oben rechts am Schlossplatz. Er hat etwas gebaut.', 'lindmark'], ['glut_auf', 'Durchquere das Aschenland bis nach Aschgrund.', 'aschgrund'], ['pyrax', 'Steige in den Glutschlund hinab.', 'glut'], ['uboot', 'Geh mit Silas in seine Werkstatt in Lindmark. Er hat ein Problem, sagt er. Ein wunderschönes.', 'lindmark'], ['tiefsee', 'Tauche mit der Libelle im Norden des Binnenmeers hinab nach Thalvara.', 'see'], ['krone2', 'Bring Königin Adelind in Lindmark, was ihr im versunkenen Schloss gefunden habt.', 'lindmark'], ['schiff', 'Geh mit Silas in seine Werkstatt in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['wolken_auf', 'Fliege mit dem Sphärensegler nach Wolkenheim im Nordosten.', 'wolkenheim'], ['wolke', 'Finde die Stimmgabel im Himmelswrack.', 'himmel'], ['deck', 'Ruht euch in einem Gasthof aus. Es ist die letzte Nacht.', 'lindmark'], ['ende', 'Betritt den Turm der Stille.', 'turm']];
 /* Auslöser beim Betreten: [Ort, wenn, nicht, Szene] */
-export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'kryos', 'glut_auf', 'asch1'], ['l_werft', 'pyrax', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2']];
+export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'kryos', 'glut_auf', 'asch1'], ['l_schloss', 'lind1', 'krone1', 'krone1'], ['l_werft', 'kryos', 'boot', 'boot'], ['l_werft', 'pyrax', 'uboot', 'uboot'], ['k1', 'uboot', 'thal1', 'thal1'], ['l_schloss', 'tiefsee', 'krone2', 'krone2'], ['l_werft', 'tiefsee', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2']];
 // Szenen, die beim Übernachten laufen
 export const NACHT = [['lind1', 'fest', 'fest', 'lindmark'], ['wolke', 'deck', 'deck', null]];
 /* Lagerfeuer: kurze Gespräche beim Rasten [wenn, nicht, Text] */
-export const RAST = [['prolog', 'vorgal', `mira: Glaubst du, die Frau in Weiß war echt?\naren: Du hast mit ihr geredet.\nmira: Das macht es nicht besser, Aren!`], ['gruft1', 'vorgal', `borin: Nele hat mir einen Kiesel mitgegeben. „Damit du schwer bist und nicht wegfliegst.“\nmira: Funktioniert es?\nborin: Bisher bin ich noch nie weggeflogen.`], ['vorgal', 'seraphine', `borin: Sing es noch mal, Junge. Langsam. Ich schreibe mit.\naren: „Schaf, Schaf, über den Zaun …“\nborin: Warum will das Schaf denn nicht?\naren: Es hat Angst, dass die Wiese drüben nicht nach zu Hause riecht.`], ['rosen_auf', 'seraphine', `lyra: Mein Bruder hieß Emil. Er war auch Bote.\naren: Was ist passiert?\nlyra: Er kam nicht zu spät. Er kam nur nicht an.`], ['seraphine', 'biblio', `lyra: Ich habe heute Emils Mantel gefunden und mich gefragt, warum ich einen Männermantel mitschleppe.\naren: Weil er noch nach Regen riecht.\nlyra: … Danke.`], ['biblio1', 'frost_auf', `silas: Theorie vier: Alles wird gut.\nborin: Und Theorie eins bis drei?\nsilas: Über die reden wir nicht.`], ['frost_auf', 'kryos', `borin: Du hast heute wieder für zwei Leute Tee gekocht, Junge.\naren: Ich weiß.\nborin: Ich trinke ihn. Ich mag Tee. Seit eben.`], ['frost_auf', 'kryos', `fenn: In meinem Volk sagt man den Toten jeden Abend, wie der Tag war.\naren: Und wie war er?\nfenn: Kalt. Aber ich hatte Gesellschaft.`], ['kryos', 'pyrax', `lyra: Wie viele sind es jetzt? In dir?\naren: Alle.\nlyra: Und wie viel Platz bleibt für dich?\naren: Frag mich etwas Leichteres.`], ['glut_auf', 'pyrax', `silas: Meine Mutter hat nie das Meer gesehen. Sie sagt, sie glaubt es erst, wenn sie nasse Füße hat.\nfenn: Kluge Frau.`], ['schiff', 'wolke', `borin: Nur damit das klar ist: Ich habe keine Höhenangst. Ich habe *Tiefenrespekt*.`], ['deck', 'ende', `mira: Erzähl mir von uns. Auch das Peinliche.\naren: Vor allem das Peinliche.\nmira: Oh nein.`], ['mira2', 'ende', `borin: Alle da. Weißt du was, Junge? Egal was morgen ist. Heute sind alle da.`], ['wolke', 'ende', `fenn: Wenn ich es vergesse, sag Enna … Nein. Ich sage es ihr dann selbst.`]];
+export const RAST = [['prolog', 'vorgal', `mira: Glaubst du, die Frau in Weiß war echt?\naren: Du hast mit ihr geredet.\nmira: Das macht es nicht besser, Aren!`], ['gruft1', 'vorgal', `borin: Nele hat mir einen Kiesel mitgegeben. „Damit du schwer bist und nicht wegfliegst.“\nmira: Funktioniert es?\nborin: Bisher bin ich noch nie weggeflogen.`], ['vorgal', 'seraphine', `borin: Sing es noch mal, Junge. Langsam. Ich schreibe mit.\naren: „Schaf, Schaf, über den Zaun …“\nborin: Warum will das Schaf denn nicht?\naren: Es hat Angst, dass die Wiese drüben nicht nach zu Hause riecht.`], ['rosen_auf', 'seraphine', `lyra: Mein Bruder hieß Emil. Er war auch Bote.\naren: Was ist passiert?\nlyra: Er kam nicht zu spät. Er kam nur nicht an.`], ['seraphine', 'biblio', `lyra: Ich habe heute Emils Mantel gefunden und mich gefragt, warum ich einen Männermantel mitschleppe.\naren: Weil er noch nach Regen riecht.\nlyra: … Danke.`], ['biblio1', 'frost_auf', `silas: Theorie vier: Alles wird gut.\nborin: Und Theorie eins bis drei?\nsilas: Über die reden wir nicht.`], ['frost_auf', 'kryos', `borin: Du hast heute wieder für zwei Leute Tee gekocht, Junge.\naren: Ich weiß.\nborin: Ich trinke ihn. Ich mag Tee. Seit eben.`], ['frost_auf', 'kryos', `fenn: In meinem Volk sagt man den Toten jeden Abend, wie der Tag war.\naren: Und wie war er?\nfenn: Kalt. Aber ich hatte Gesellschaft.`], ['kryos', 'pyrax', `lyra: Wie viele sind es jetzt? In dir?\naren: Alle.\nlyra: Und wie viel Platz bleibt für dich?\naren: Frag mich etwas Leichteres.`], ['glut_auf', 'pyrax', `silas: Meine Mutter hat nie das Meer gesehen. Sie sagt, sie glaubt es erst, wenn sie nasse Füße hat.\nfenn: Kluge Frau.`], ['boot', 'pyrax', `borin: Ein Hebel, an dem „niemals“ steht. Wer baut so was?\nsilas: Jemand, der wissen will, ob ihr lesen könnt.\nlyra: Fenn hat ihn gezogen.\nfenn: Es kam Tee heraus.`], ['tiefsee', 'wolke', `aren: Zwölf Jahre lang hat sie einen Mantel nähen lassen, ohne zu wissen, für wen.\nlyra: Vielleicht ist Liebe das, was übrig bleibt, wenn man den Namen wegnimmt.`], ['schiff', 'wolke', `borin: Nur damit das klar ist: Ich habe keine Höhenangst. Ich habe *Tiefenrespekt*.`], ['deck', 'ende', `mira: Erzähl mir von uns. Auch das Peinliche.\naren: Vor allem das Peinliche.\nmira: Oh nein.`], ['mira2', 'ende', `borin: Alle da. Weißt du was, Junge? Egal was morgen ist. Heute sind alle da.`], ['wolke', 'ende', `fenn: Wenn ich es vergesse, sag Enna … Nein. Ich sage es ihr dann selbst.`]];
 export const parse = t => t.trim().split('\n').map(l => { const c = []; l = l.trim(); let m; while ((m = /^\[([^\]]+)\]\s*/.exec(l))) { c.push(m[1]); l = l.slice(m[0].length); } if ((m = /^@(\w+)\s*(.*)$/.exec(l)) && !/^@\w+(\(\w+\))?:/.test(l)) return { c, b: m[1], a: m[2] }; if ((m = /^([@!]?\w*)(?:\((\w+)\))?:\s*(.*)$/.exec(l))) return { c, wer: m[1], pose: m[2], t: m[3] }; throw new Error('Zeile: ' + l); });
+/* Alte Spielstände: Wer weiter war, muss die neuen Kapitel nicht nachholen */
+export function nachtragen(f) { if (f.fest) f.krone1 = f.krone1 || 1; if (f.pyrax && f.glut_auf) f.boot = f.boot || 1; if (f.schiff && !f.tiefsee) { f.uboot = f.uboot || 1; f.tiefsee = 1; f.krone2 = 1; } if (f.nihl || f.ende) f.krone2 = f.krone2 || 1; }
 export const gilt = (c, f) => c.every(k => k[0] === '!' ? !f[k.slice(1)] : k.includes('=') ? String(f[k.split('=')[0]]) === k.split('=')[1] : f[k]);
 export const ziel = f => ZIEL.find(z => !f[z[0]]);
 export const phase = f => f.ende ? 9 : f.wolke ? 8 : f.schiff ? 7 : f.pyrax ? 6 : f.kryos ? 5 : f.biblio ? 4 : f.seraphine ? 3 : f.vorgal ? 2 : f.prolog ? 1 : 0;

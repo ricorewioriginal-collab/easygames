@@ -322,6 +322,43 @@ def jelly():
     for g in(1,-1): m.ball((g*.14,.8,.42),(.035,.055,.02),'#3a1040','body')
     m.build()
 
+@mon
+def angler():
+    m=Mon('angler','float',.03,.06,rough=.008); c,d='#2f4a6a','#16263c'; m.meta['fly']=.75
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.75,0)); m.bone('jaw','body',(0,.6,.12)); m.bone('tail1','body',(0,.78,-.45)); m.bone('tail2','tail1',(0,.78,-.78)); m.bone('t0','body',(0,1.15,.2))
+    m.ell((0,.8,0),(.4,.42,.5),c,'body',L='leather'); m.ell((0,.98,-.1),(.3,.3,.42),d,'body'); m.ell((0,.62,.42),(.33,.15,.24),'#0c1220','body',cut=True,k=-.03); m.ell((0,.48,.2),(.34,.13,.34),'#5a7a96','jaw')
+    m.cap((0,.8,-.4),(0,.8,-.82),.2,.07,c,'tail1'); m.ell((0,.92,-1.0),(.03,.3,.16),'#4a86a8','tail2',rot=(.4,0,0),m=-.12); m.ell((0,.66,-.98),(.03,.22,.13),'#4a86a8','tail2',rot=(-.4,0,0),m=-.12)
+    for i in range(9): x=(i-4)*.066; z=.52-abs(i-4)**2*.012; m.horn([(x,.54,z),(x*1.02,.68+(i%2)*.05,z+.02)],.02,'#f0ead0','jaw',.002,5); m.horn([(x,.8,z+.02),(x,.67,z+.03)],.018,'#f0ead0','body',.002,5)
+    for g in(1,-1): m.eye((g*.24,.94,.33),.075,'#e8f060','body',(g*.7,.1,1)); m.ell((g*.44,.7,-.05),(.2,.02,.13),'#4a86a8','body',rot=(0,g*.5,g*-.5),m=-.1)
+    m.horn([(0,1.16,.12),(0,1.52,.28),(0,1.56,.62),(0,1.36,.78)],.03,d,'t0',.012,7); m.ball((0,1.3,.8),.095,'#a8fff0','t0',m=-1); m.horn([(0,1.18,-.05),(0,1.5,-.25)],.03,'#4a86a8','body',.004,5); m.horn([(0,1.14,-.2),(0,1.4,-.42)],.026,'#4a86a8','body',.004,5)
+    m.build()
+
+@mon
+def seepferd():
+    m=Mon('seepferd','float',.026,.05,rough=.006); c,d='#d8923a','#a85a28'; m.meta['fly']=.55
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.85,0)); m.bone('head','body',(0,1.3,.08)); m.bone('tail1','body',(0,.55,-.04)); m.bone('tail2','tail1',(0,.22,.05)); m.bone('al1','body',(.16,1.0,-.05)); m.bone('ar1','body',(-.16,1.0,-.05))
+    m.ell((0,.92,.04),(.2,.34,.22),c,'body',L='scale'); m.cap((0,1.12,.02),(0,1.38,.1),.15,.13,c,'head',L='scale'); m.ell((0,1.44,.14),(.13,.14,.17),c,'head',L='scale'); m.cap((0,1.4,.26),(0,1.34,.56),.065,.045,c,'head'); m.cap((0,.62,0),(0,.32,.02),.14,.09,c,'tail1',L='scale'); m.cap((0,.32,.02),(0,.08,.14),.09,.06,c,'tail2',L='scale'); m.cap((0,.08,.14),(0,.12,.3),.06,.035,c,'tail2'); m.cap((0,.12,.3),(0,.24,.26),.035,.02,c,'tail2')
+    for i in range(6): y=1.6-i*.17; m.horn([(0,y,-.02-(.06 if i>1 else 0)),(0,y+.1,-.24)],.035,'#ffd070','head' if i<2 else 'body',.004,5,m=-.15)
+    for g,b in((1,'al1'),(-1,'ar1')): m.eye((g*.1,1.47,.2),.045,'#1a3a5a','head',(g,.1,.5)); m.ell((g*.28,1.0,-.1),(.15,.2,.025),'#7ae0d8',b,rot=(0,g*.4,0),m=-.3)
+    for i in range(5): m.ell((0,.72+i*.1,.2),(.12,.025,.05),'#ffe8b8','body')
+    m.build()
+
+@mon
+def krake():      # Königskrake: trägt die Krone des versunkenen Schlosses
+    m=Mon('krake','float',.045,.1,rough=.012); c,d='#7a2a4a','#4a1430'; m.meta['size']=2.4; m.meta['fly']=.25; r=np.random.default_rng(4)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,1.2,0)); m.bone('jaw','body',(0,.95,.4))
+    m.ell((0,2.1,-.18),(.78,.98,.78),c,'body',L='leather'); m.ell((0,1.35,.05),(.74,.5,.68),c,'body'); m.ell((0,1.0,.05),(.6,.34,.56),'#b85a78','body')
+    for g in(1,-1): m.ell((g*.4,1.52,.48),(.24,.2,.18),d,'body'); m.eye((g*.41,1.54,.62),.15,'#ffc83a','body',(g*.35,0,1))
+    m.horn([(0,1.0,.66),(0,.86,.86),(0,.72,.8)],.12,'#2a1a14','jaw',.01,8)
+    for i in range(16): a,h=r.random()*6.28,1.5+r.random()*1.3; q=.78*math.sqrt(max(.05,1-((h-2.1)/1.05)**2)); m.ell((S(a)*q,h,Co(a)*q-.18),(.07,.07,.05),'#e08aa0','body',m=-.2)
+    for i in range(8):
+        a=(i+.5)/8*2*PI; b='t%d'%i; q=.5; m.bone(b,'body',(S(a)*q,.95,Co(a)*q)); hoch=i in(0,7); P=[(S(a)*q,.98,Co(a)*q),(S(a)*1.05,.62 if not hoch else 1.0,Co(a)*1.05),(S(a)*1.6,.24 if not hoch else 1.5,Co(a)*1.5),(S(a+.3)*2.1,.12 if not hoch else 2.1,Co(a+.3)*1.9),(S(a+.5)*2.3,.4 if not hoch else 2.35,Co(a+.5)*2.0)]
+        m.horn(P,.23,c,b,.03,9,L='leather')
+        for k in range(1,4): x,y,z=P[k]; m.ball((x,y+(.04 if hoch else -.02),z+.12),.07,'#ffc0d0',b,m=-.15)
+    for i in range(9): a=i/9*2*PI; m.horn([(S(a)*.44,2.92,Co(a)*.44-.2),(S(a)*.52,3.32+(i%3==0)*.16,Co(a)*.52-.2)],.09,'#e8b83a','body',.01,6,m=.9); m.ball((S(a)*.47,2.95,Co(a)*.47-.2),.07,'#5ae0ff' if i%2 else '#ff5a7a','body',m=-.7)
+    m.raw(*(lambda t:(t[0],t[1]))((lambda n:([[S(i/n*2*PI)*rr,yy,Co(i/n*2*PI)*rr-.2] for yy,rr in((2.8,.5),(3.0,.47)) for i in range(n)],[[i,(i+1)%n,n+i] for i in range(n)]+[[(i+1)%n,n+(i+1)%n,n+i] for i in range(n)]))(24)),'#e8b83a','body',m=.9)
+    m.build()
+
 # ------------------------------------------------------------ Bosse
 @mon
 def vorgal():
