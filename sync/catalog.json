@@ -8,7 +8,7 @@
   {
    "id": "retro-suite",
    "title": "Retro Gamesuite – 16-Bit-Gefühl, neu gebaut",
-   "desc": "Einundzwanzig eigene Spiele im Stil der 16-Bit-Zeit in einem Regal, modern gebaut und richtig lang: Hüpfspiele mit bis zu 25 Leveln (Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke, Knopftheater), Tempo und Rennen (Schuppenblitz mit Loopings, Sturmkiel, Krümelrennen), Abenteuer und Rollenspiel (Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof), Action (Korallenstern, Blechsturm, Gassenhelden, Dachduell) sowie Brausebande, Perlenfall und Kleckergolf. Sieben Spiele auch zu zweit an einem Gerät. Mit eigener Musik, Röhrenbild auf Wunsch, Spielständen und 27 Erfolgen. Touch mit A, B, X und Y, Tastatur, TV-Fernbedienung und Controller, offline spielbar.",
+   "desc": "Zweiundzwanzig eigene Spiele im Stil der 16-Bit-Zeit in einem Regal, modern gebaut und richtig lang: Hüpfspiele mit bis zu 25 Leveln (Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke, Knopftheater), Tempo und Rennen (Schuppenblitz mit Loopings, Sturmkiel, Krümelrennen), Abenteuer und Rollenspiel (Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof und TASCHI – Die 16 Lichter als Retro-Fassung zum Sammeln), Action (Korallenstern, Blechsturm, Gassenhelden, Dachduell) sowie Brausebande, Perlenfall und Kleckergolf. Sieben Spiele auch zu zweit an einem Gerät. Mit eigener Musik, Röhrenbild auf Wunsch, Spielständen und 29 Erfolgen. Touch mit A, B, X und Y, Tastatur, TV-Fernbedienung und Controller, offline spielbar.",
    "icon": "🕹️",
    "img": "retro-suite/card.jpg",
    "bg": "linear-gradient(145deg,#10202b,#c8604e 60%,#ffcf5c)",
@@ -19,7 +19,7 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "Die Retro Gamesuite ist ein Regal mit einundzwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du ein Modul (oben kannst du nach Art filtern), danach öffnet sich das Titelmenü des Spiels. Zum Hüpfen: Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater. Tempo: Schuppenblitz, Sturmkiel und Krümelrennen. Abenteuer: Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde und Hollerhof. Action: Korallenstern, Blechsturm, Gassenhelden und Dachduell. Dazu Brausebande, Perlenfall und Kleckergolf. Fortschritt wird gespeichert. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
+    "anleitung": "Die Retro Gamesuite ist ein Regal mit zweiundzwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du ein Modul (oben kannst du nach Art filtern), danach öffnet sich das Titelmenü des Spiels. Zum Hüpfen: Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater. Tempo: Schuppenblitz, Sturmkiel und Krümelrennen. Abenteuer: Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof und TASCHI – Die 16 Lichter (Retro-Fassung). Action: Korallenstern, Blechsturm, Gassenhelden und Dachduell. Dazu Brausebande, Perlenfall und Kleckergolf. Fortschritt wird gespeichert. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
     "steuerung": [
      "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, I = Y, Q/E = L/R, Esc oder P = Pause.",
      "Touch: Steuerkreuz links, Knöpfe A, B, X und Y rechts, je nach Spiel L und R, Pause oben.",
@@ -32,8 +32,8 @@
      "Kellerlicht und Krümelrennen: Gib dein Gold im Titelmenü für dauerhafte Verbesserungen aus."
     ]
    },
-   "size": 12595856,
-   "files": 427,
+   "size": 13895400,
+   "files": 461,
    "offline": true,
    "cloud": {
     "game": "retro-suite",

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "1acecbf36a15",
- "generated": "2026-12-29T21:11:38+01:00",
- "commit": "fec600c8bd8527745d8c075739c1cd02fdf4a509",
+ "version": "013b3b607d83",
+ "generated": "2026-12-29T21:26:37+01:00",
+ "commit": "67e7c0f33d2638423777078774d183fb1c862b8f",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14773,8 +14773,8 @@
   },
   {
    "p": "games.js",
-   "s": 55377,
-   "h": "fcbf6090d918ffe16d31e95727328d82d6978981e23607c0df37d071da1df06d"
+   "s": 55438,
+   "h": "563310899df57d7215b95681cc174d270da49ed4c0a50b88d43301798dd67700"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14853,8 +14853,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173475,
-   "h": "142c009531e6abbabdc7ae718dc4ae3b2c1e669f0245e006f94c8d15bb05d107"
+   "s": 173519,
+   "h": "311606b1e36ec212f0e31863d4b86dc427a7ee149c46dd537ccbeae813aafdaa"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -15153,8 +15153,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 23344,
-   "h": "a04e4971e408d6019835e54912f99985e246ce07d25ce01a2d14cdabcdef8802"
+   "s": 25225,
+   "h": "02837b9e4c893c337f07e96c726addac9c8d3a6376c8469856164108d9fffe50"
   },
   {
    "p": "guides/rico-flap.json",
@@ -19148,8 +19148,8 @@
   },
   {
    "p": "retro-suite/gfx/figuren/index.json",
-   "s": 10044,
-   "h": "e568637fec1985b4bed78b01411ad23dbac026ebbce936db846a74d9b321cf21"
+   "s": 13904,
+   "h": "00767a50e156dc598e9127343ab55ae1ad6bb4cb9c0115ff87abce597b91b5f3"
   },
   {
    "p": "retro-suite/gfx/figuren/p0.webp",
@@ -19162,9 +19162,79 @@
    "h": "9f54a86e1d45ee013ed4d5d4bfec252ddd6048fc59f8aab4cd6440d6ace165bc"
   },
   {
+   "p": "retro-suite/gfx/figuren/p10.webp",
+   "s": 12400,
+   "h": "3f8061110b72936bd3f3d26d20ff9dcb445b97209215d692a6c72e149c5a1e11"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p11.webp",
+   "s": 12088,
+   "h": "7006accb7d508fdb84479ebcfed7ff9e0c54be64378967f628a40cd1bce27e93"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p12.webp",
+   "s": 10400,
+   "h": "7b354c54851f45115378d6a90eb1a347b905af495b2a55c144cb97ade316d37e"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p13.webp",
+   "s": 11548,
+   "h": "9fa3015ac77a2dff938b711de91e5ba60bb373a22e593d6dbd576d6854467539"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p14.webp",
+   "s": 9074,
+   "h": "8de68ac8211de1040b4289d3091578d14413839d90b84829c198f20f37563c9b"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p15.webp",
+   "s": 9638,
+   "h": "2fe188bdc4bdcb357e742d09fb99ab4a2adce474199ae721562df529df91e973"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p16.webp",
+   "s": 11774,
+   "h": "725a15df1fb5ddfa7fcc780bd8027c4da82270e7b1fdad7f375dc1a4b290f879"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p17.webp",
+   "s": 9832,
+   "h": "99fb09200caf91c306bbd45dc26cef863a7d441632ca6d21686c8599e8735ea7"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p18.webp",
+   "s": 12944,
+   "h": "f57f921c4b95a4de3168d71c29f2826d81f577e2d7f1c90f66f37307ce2b67f4"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p19.webp",
+   "s": 11432,
+   "h": "41ea46950d5f19d0f6aaa50da12cab95f5fbb65e75b290fb277ba976d47f242f"
+  },
+  {
    "p": "retro-suite/gfx/figuren/p2.webp",
    "s": 11788,
    "h": "9cc1bf7a93613937495774fe5742c21af718673e10dd78428d4dab1296a35fb7"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p20.webp",
+   "s": 9996,
+   "h": "fe301c08d988d636534533ee199561c4e001d0fa16f144f5a632bf8ef484736a"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p21.webp",
+   "s": 10066,
+   "h": "93f1abe5b0808b8aec80ba437a6af27092648d35278e1ef85c05d2eeee9ea6ab"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p22.webp",
+   "s": 11648,
+   "h": "6e5cee000dec2c1a962e469579c08f1c67f599525cfbd4f0df8da920075265e6"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p23.webp",
+   "s": 11600,
+   "h": "2ab0e35e5a25cde734e2062d6d4cd8fcd3c9149c425e49dbd4b3ab70071bb3a5"
   },
   {
    "p": "retro-suite/gfx/figuren/p3.webp",
@@ -20902,6 +20972,101 @@
    "h": "d054571c139e356add868218a4ea67e72249aca885a15c84390e565decd60b3c"
   },
   {
+   "p": "retro-suite/gfx/taschi/g0.webp",
+   "s": 21890,
+   "h": "9e2f11cdc0568158aacb791f6a2d630e79083f1e639b74a2db16c4e53d95b9e0"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g1.webp",
+   "s": 19952,
+   "h": "a9dcbbbe5c8157a52449269e1a0953058933ed997970597af2966be6c3ddbb04"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g10.webp",
+   "s": 24206,
+   "h": "593cd21a98e5708568d6de17a19cc22b4566e08fd75e9f9f59e5d6198b669fd0"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g11.webp",
+   "s": 19248,
+   "h": "a4ec0c18d4189c124be069318f1280237a16958c30e38da1c7a60298f2f61065"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g12.webp",
+   "s": 23718,
+   "h": "b184cd757900318b7315df602050d49cb7120b1c4a89fef86876afb2cffccdd8"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g13.webp",
+   "s": 20092,
+   "h": "3a4fb08600f213923adec483aff10e9c9dbff806097c6690f35caa634789ed5a"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g14.webp",
+   "s": 20878,
+   "h": "2a05aa65a3022cef8af059f2a7893a63e3f55f25aa12f626cf00f3a78b8f7a9b"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g15.webp",
+   "s": 19270,
+   "h": "5a4b0d4b767f5c3790d75260ceca850246709c17aba557b940831e0d5653ef59"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g2.webp",
+   "s": 19114,
+   "h": "5986bd9495200e46ff5da3a08f6ebb9b96700cb78104205df5af5b88c4581abf"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g3.webp",
+   "s": 19982,
+   "h": "d99071b1ba65ae0d17e07bc99056d15d26f65491e7b3a4e37594b6a9156d4c5b"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g4.webp",
+   "s": 21502,
+   "h": "afd8ecc4a79622acfc08c76250062eab909066968b8368e60c39d7de0e044aac"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g5.webp",
+   "s": 21140,
+   "h": "173d44a19a49491dc8ce9f5ddfc800dbbebb9989e04cb9acc8ce758024d8cd7a"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g6.webp",
+   "s": 21280,
+   "h": "af4730c88adebf869ee08fcbc67ee3acb673867f9f340d2100d63ee830290b9d"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g7.webp",
+   "s": 21482,
+   "h": "a7ecc44c2f60d9b7b107099606417e7bad830e60f945fa5689383c461ffdeb30"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g8.webp",
+   "s": 22110,
+   "h": "4a4cf91a2341a4cdaa1e85fa485e01b4ef21e5ebb3898bedf21d712566a9bd3c"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/g9.webp",
+   "s": 20424,
+   "h": "6c36348d14492a39289e24f393ee7ec7a10573ae94118588e88553cc24d9b9f7"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/index.json",
+   "s": 50843,
+   "h": "484c09c331b19ce68a7689af010e7dd2f1775e468028f94926c13497614fafac"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/kampf.webp",
+   "s": 603242,
+   "h": "485fa6a7466c8edc2ce6abbd1a5faa1fe51eb2a90ad01915b69ba7a2665985cc"
+  },
+  {
+   "p": "retro-suite/gfx/taschi/klein.webp",
+   "s": 87206,
+   "h": "35a1e2dbf45549ecc952cc289a4c217c8dc84b0e9bbbdab3b2906ed411f767c2"
+  },
+  {
    "p": "retro-suite/gfx/theater/aufziehfrosch.webp",
    "s": 6004,
    "h": "c7c0ecd669c10b78199e21f416adc5a959508f8b1482e3c301b218f52c270098"
@@ -21128,13 +21293,13 @@
   },
   {
    "p": "retro-suite/index.html",
-   "s": 10169,
-   "h": "35155233f6ea52fbe9b0ae872ea30eaeedd74ca9bf42cc270bbb51996a057058"
+   "s": 10212,
+   "h": "bd417a5185c4233a18a1c99f064fd14c0a4b4da7f05cc571ac8f8676c740586f"
   },
   {
    "p": "retro-suite/js/app.js",
-   "s": 24236,
-   "h": "0703d6f8e79408deaeab3e9419bc086bf57cb7b10ee702110e4f63b1054be491"
+   "s": 24642,
+   "h": "36c039c2093d03f89c14d56eee5726041fd4d1e89fe9aae0635d6e867499a464"
   },
   {
    "p": "retro-suite/js/core.js",
@@ -21242,6 +21407,11 @@
    "h": "fea4049367e8362e6dd317fbc16a70cb89f8b648f9e91f9f409c1b6b864bc167"
   },
   {
+   "p": "retro-suite/js/games/taschi.js",
+   "s": 62886,
+   "h": "9ae5580bae227c47ff39d33518d9caced05506fd7253d323cc47bc0b47ab80d9"
+  },
+  {
    "p": "retro-suite/js/games/theater.js",
    "s": 5435,
    "h": "5a784b5b885f35b63f3fcdef47e2612bf8721f2a13632b6fa9c48db522099961"
@@ -21253,8 +21423,8 @@
   },
   {
    "p": "retro-suite/js/sound.js",
-   "s": 10413,
-   "h": "b6f59cf86f95d090b5f9dfccea551b6b4023c9d54c2e3c86d1b08f4ac7242b26"
+   "s": 10743,
+   "h": "2a8f85b8fe2dcdc66d90eceb69070f32b6ac65093dfbde7057191a92b5aaf3f9"
   },
   {
    "p": "retro-suite/js/welt.js",
@@ -29693,8 +29863,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249390,
-   "h": "2f9b4b70271fdd5e474e29331e555c5cc06a044613bcc4d8a48623576e53834e"
+   "s": 249495,
+   "h": "009dba8d9711d509baacaab3996a19fb97f2b51119cc44286936b352e5e7033d"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
