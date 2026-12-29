@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "348a9ac0de9b",
- "generated": "2026-12-29T21:04:12+01:00",
- "commit": "cc1101faec42a7acc0cdfda9254bdac8d02be4ee",
+ "version": "d52e9fb14e1a",
+ "generated": "2026-12-29T21:05:26+01:00",
+ "commit": "fc8a1145bcd496eb906a685e460afa6d53e39318",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -21148,8 +21148,8 @@
   },
   {
    "p": "retro-suite/js/games/blitz.js",
-   "s": 19560,
-   "h": "2b452dbb4c61ff88e694fddb7355ca748cdcc3a5df8a33aaf70a2c1ba440824f"
+   "s": 19591,
+   "h": "9d9caa709eeb29273cb59fd39a9e659401808eaf78576e4f51fc672ab24d31bf"
   },
   {
    "p": "retro-suite/js/games/brausebande.js",
@@ -29694,7 +29694,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249390,
-   "h": "e1d5306b9e4355de2fc04a81a7839e02f3f6b66a473949ac599614bb959a8fe4"
+   "h": "43184f3015a0f7c91202533d18f69ff8a3dd5d1efaf5ac995f5490cab46c9740"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
