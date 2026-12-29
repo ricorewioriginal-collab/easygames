@@ -1,15 +1,17 @@
 // Vorgerendertes Kartenbild der Insel (für Minikarte und große Karte).
 import { MAP_SIZE } from '../../../shared/src/constants';
-import { POIS, ROADS } from '../../../shared/src/mapdef';
+import { POIS, ROADS, TOWN } from '../../../shared/src/mapdef';
 import type { ColorMap } from '../render/terrain';
 import type { Terrain } from '../../../shared/src/terrain';
 import type { World } from '../../../shared/src/world';
 import { Kind } from '../../../shared/src/pieces';
 
-export function renderMapImage(colors: ColorMap, terrain: Terrain, world: World | null, size = 1024): HTMLCanvasElement {
+export function renderMapImage(colors: ColorMap, terrain: Terrain, world: World | null, size = 1024, houses: readonly { x: number; z: number; w: number; d: number; rot: number }[] = []): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const g = c.getContext('2d')!;
+  // Ortsflächen als Wiese malen, Straßen und Häuser kommen danach darüber
+  const towns = POIS.filter((p) => TOWN[p.kind]);
   const img = g.createImageData(size, size);
   const tmp: [number, number, number] = [0, 0, 0];
   const nrm = { x: 0, y: 1, z: 0 };
@@ -18,6 +20,12 @@ export function renderMapImage(colors: ColorMap, terrain: Terrain, world: World 
       const wx = (x / size) * MAP_SIZE,
         wz = (y / size) * MAP_SIZE;
       colors.sample(wx, wz, tmp);
+      for (const t of towns)
+        if ((wx - t.x) ** 2 + (wz - t.z) ** 2 < (t.r + 14) ** 2 && Math.max(tmp[0], tmp[1], tmp[2]) - Math.min(tmp[0], tmp[1], tmp[2]) < 0.12) {
+          tmp[0] = 0.42;
+          tmp[1] = 0.66;
+          tmp[2] = 0.26;
+        }
       terrain.normal(wx, wz, nrm);
       // Schummerung (Licht von Nordwest)
       const shade = 0.82 + (-nrm.x * 0.5 - nrm.z * 0.5) * 0.9 + nrm.y * 0.2;
@@ -28,32 +36,59 @@ export function renderMapImage(colors: ColorMap, terrain: Terrain, world: World 
       img.data[o + 1] = Math.min(255, tmp[1] * 255 * (water ? 1 : shade));
       img.data[o + 2] = Math.min(255, tmp[2] * 255 * (water ? 1 : shade));
       if (water) {
-        const d = Math.min(1, (3 - h) / 10);
-        img.data[o] = 30 + (1 - d) * 40;
-        img.data[o + 1] = 120 + (1 - d) * 60;
-        img.data[o + 2] = 170 + (1 - d) * 40;
+        // Brandung, flaches Türkis, dann in Stufen tiefer (wie eine Seekarte)
+        const d = 3 - h;
+        const [r, gg, b] = d < 0.7 ? [226, 246, 240] : d < 3.5 ? [92, 210, 214] : d < 8 ? [46, 172, 208] : d < 16 ? [30, 138, 196] : [24, 116, 180];
+        img.data[o] = r!;
+        img.data[o + 1] = gg!;
+        img.data[o + 2] = b!;
       }
       img.data[o + 3] = 255;
     }
   g.putImageData(img, 0, 0);
   const k = size / MAP_SIZE;
-  // Straßen
-  g.strokeStyle = 'rgba(70,66,80,0.75)';
-  g.lineWidth = Math.max(1.5, 5 * k);
+  // Straßen: heller Rand, dunkler Belag – Landstraßen und Ortsstraßen
   g.lineCap = 'round';
   g.lineJoin = 'round';
-  for (const r of ROADS) {
-    g.beginPath();
-    r.forEach(([x, z], i) => (i ? g.lineTo(x * k, z * k) : g.moveTo(x * k, z * k)));
-    g.stroke();
+  const lines: { pts: [number, number][]; w: number }[] = ROADS.map((r) => ({ pts: r.map(([x, z]) => [x, z] as [number, number]), w: 7 }));
+  for (const t of towns) {
+    const d = TOWN[t.kind]!;
+    g.fillStyle = '#d9d4c6';
+    for (const [x0, z0, x1, z1] of d.plazas) g.fillRect((t.x + x0) * k, (t.z + z0) * k, (x1 - x0) * k, (z1 - z0) * k);
+    for (const st of d.streets) lines.push({ pts: st.pts.map(([x, z]) => [t.x + x!, t.z + z!] as [number, number]), w: st.hw * 2 });
   }
-  // Gebäude als Grundrisse
+  for (const pass of [0, 1])
+    for (const l of lines) {
+      g.strokeStyle = pass ? '#5d6070' : '#e9e4d6';
+      g.lineWidth = Math.max(pass ? 2 : 3.4, (l.w + (pass ? 0 : 3)) * k);
+      g.beginPath();
+      l.pts.forEach(([x, z], i) => (i ? g.lineTo(x * k, z * k) : g.moveTo(x * k, z * k)));
+      g.stroke();
+    }
+  // Häuser mit Schlagschatten und bunten Dächern
+  const roofs = ['#e2674a', '#f0a646', '#7f8ee0', '#c95f8d', '#efe6d2', '#5fa6a0'];
+  houses.forEach((b, i) => {
+    for (const s of [1, 0]) {
+      g.save();
+      g.translate(b.x * k + s * 1.6, b.z * k + s * 1.8);
+      g.rotate((-b.rot * Math.PI) / 2);
+      g.fillStyle = s ? 'rgba(20,16,50,0.45)' : roofs[(i * 7) % roofs.length]!;
+      g.fillRect((-b.w / 2) * k, (-b.d / 2) * k, b.w * k, b.d * k);
+      if (!s) {
+        g.fillStyle = 'rgba(0,0,0,0.14)';
+        g.fillRect((-b.w / 2) * k, 0, b.w * k, (b.d / 2) * k);
+      }
+      g.restore();
+    }
+  });
+  // übrige große Bauwerke (Türme, Hallen, Felsen)
   if (world) {
-    g.fillStyle = 'rgba(60,55,70,0.8)';
+    g.fillStyle = 'rgba(70,62,96,0.55)';
     for (const p of world.pieces) {
-      if (!p.alive || p.kind !== Kind.Block || p.destructible) continue;
-      if (p.hx < 2 || p.hz < 2) continue;
-      g.fillRect((p.x - p.hx) * k, (p.z - p.hz) * k, Math.max(1, p.hx * 2 * k), Math.max(1, p.hz * 2 * k));
+      if (!p.alive || p.kind !== Kind.Block || p.destructible || p.hx < 2.5 || p.hz < 2.5) continue;
+      if (houses.some((b) => Math.abs(b.x - p.x) < 9 && Math.abs(b.z - p.z) < 9)) continue;
+      if (towns.some((t) => Math.hypot(t.x - p.x, t.z - p.z) < t.r)) continue;
+      g.fillRect((p.x - p.hx) * k, (p.z - p.hz) * k, p.hx * 2 * k, p.hz * 2 * k);
     }
   }
   // Raster A–H / 1–8
@@ -72,16 +107,18 @@ export function renderMapImage(colors: ColorMap, terrain: Terrain, world: World 
 
 /** Ortsnamen auf eine Karte schreiben. */
 export function drawPoiLabels(g: CanvasRenderingContext2D, scale: number, ox = 0, oy = 0, font = 13): void {
-  g.font = `800 ${font}px system-ui, sans-serif`;
+  g.font = `italic 900 ${font}px 'Saira Condensed', system-ui, sans-serif`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   for (const p of POIS) {
-    const x = ox + p.x * scale,
+    const half = g.measureText(p.name).width / 2 + font * 0.3;
+    const x = Math.max(half, Math.min(g.canvas.width - half, ox + p.x * scale)),
       y = oy + p.z * scale;
-    g.lineWidth = 3;
-    g.strokeStyle = 'rgba(0,0,0,0.65)';
-    g.strokeText(p.name.toUpperCase(), x, y);
+    g.lineJoin = 'round';
+    g.lineWidth = font * 0.32;
+    g.strokeStyle = 'rgba(26,12,86,0.9)';
+    g.strokeText(p.name, x, y);
     g.fillStyle = '#fff';
-    g.fillText(p.name.toUpperCase(), x, y);
+    g.fillText(p.name, x, y);
   }
 }

@@ -1061,18 +1061,22 @@ export class App {
     const L = levelFromXp(profile.data.xp);
     const el = h(
       'div',
-      { class: 'screen dim scroll', style: 'background:rgba(8,10,28,.9)' },
+      { class: 'screen lob res', style: `background-image:linear-gradient(180deg,rgba(20,12,80,.25),rgba(14,9,52,.94) 46%),url(assets/modes/${session.config?.mode ?? 'br'}.webp)` },
       h(
         'div',
-        { class: 'content', style: 'flex-wrap:wrap;align-items:flex-start' },
+        { class: 'rhead' },
+        h('div', { class: `rplace ${won ? 'win' : ''}` }, won ? h('span', { class: 'cw', html: icon('crown') }) : '', won ? 'Rift-Sieg!' : `Platz ${me.place}`),
+        h('div', null, won ? 'Letztes Team in der Riftzone' : `von ${teams} ${session.config?.teamSize === 1 ? 'Riftern' : 'Teams'} · ${MODES[session.config?.mode ?? 'br'].name}`),
+      ),
+      h(
+        'div',
+        { class: 'rcols scroll' },
         h(
           'div',
-          { class: 'panel col', style: 'flex:1;min-width:280px' },
-          h('div', { class: `result-place ${won ? 'win' : ''}` }, won ? 'RIFT-SIEG!' : `#${me.place}`),
-          h('div', { class: 'muted' }, won ? 'Letztes Team in der Riftzone' : `von ${teams} ${session.config?.teamSize === 1 ? 'Spielern' : 'Teams'}`),
+          { class: 'sheet' },
           h(
             'div',
-            { class: 'statgrid', style: 'margin-top:12px' },
+            { class: 'statgrid' },
             [
               ['Ausschaltungen', me.kills],
               ['Schaden', me.damage],
@@ -1087,7 +1091,7 @@ export class App {
         ),
         h(
           'div',
-          { class: 'panel col', style: 'flex:1;min-width:280px' },
+          { class: 'sheet' },
           summary?.rank ? (() => {
             const a = rankOf(summary.rank.after);
             const d = summary.rank.after - summary.rank.before;
@@ -1095,7 +1099,7 @@ export class App {
           })() : '',
           h('h3', null, 'Erfahrung'),
           summary ? summary.lines.map((l, i) => h('div', { class: 'xpline', style: `animation-delay:${i * 0.12}s` }, h('span', null, l.label), h('b', null, `+${l.xp}`))) : h('p', { class: 'muted' }, 'Bereits gewertet.'),
-          summary ? h('div', { class: 'xpline' }, h('b', null, 'Gesamt'), h('b', { style: 'color:var(--amber)' }, `+${summary.total} EP`)) : '',
+          summary ? h('div', { class: 'xpline' }, h('b', null, 'Gesamt'), h('b', { style: 'color:#ffdf2e' }, `+${summary.total} EP`)) : '',
           summary && summary.levelAfter > summary.levelBefore ? h('div', { class: 'tag', style: 'font-size:1rem;padding:8px 12px' }, `Stufe ${summary.levelAfter} erreicht! Neue Kosmetik im Spind.`) : '',
           h('div', { class: 'row', style: 'margin-top:6px' }, h('div', { class: 'lvl' }, String(L.level)), h('div', { class: 'xpbar grow' }, h('i', { style: `width:${(L.into / L.need) * 100}%` }))),
           h('h3', { style: 'margin-top:10px' }, 'Bestenliste des Matches'),
@@ -1110,10 +1114,10 @@ export class App {
       ),
       h(
         'div',
-        { class: 'row', style: 'justify-content:flex-end;margin-top:12px' },
+        { class: 'rfoot' },
         this.live ? h('span', { class: 'muted grow' }, 'Die nächste Runde startet gleich von selbst.') : '',
-        !session.results ? h('button', { class: 'btn ghost', onclick: () => (this.screen?.remove(), (this.screen = null)) }, 'Weiter zuschauen') : '',
-        h('button', { class: 'btn', onclick: () => this.exitGame() }, 'Zur Lobby'),
+        !session.results ? h('button', { class: 'btn small', onclick: () => (this.screen?.remove(), (this.screen = null)) }, 'Weiter zuschauen') : '',
+        h('button', { class: 'btn small', onclick: () => this.exitGame() }, 'Zur Lobby'),
         h(
           'button',
           {
@@ -1477,9 +1481,9 @@ export class App {
     ];
     const el = h(
       'div',
-      { class: 'screen dim', style: this.game ? 'background:rgba(8,10,28,.92);z-index:50' : '' },
-      h('div', { class: 'topbar' }, h('button', { class: 'btn ghost', onclick: onClose }, '← Zurück'), h('h2', { style: 'margin:0' }, 'Einstellungen'), h('div', { class: 'grow' }), h('button', { class: 'btn small ghost', onclick: () => confirmReset() }, 'Alles zurücksetzen')),
-      h('div', { class: 'content' }, h('div', { class: 'panel col scroll', style: 'width:min(760px,100%)' }, h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showSettings(onClose, k) }, l))), body)),
+      { class: 'screen lob', style: this.game ? 'background:rgba(16,11,58,.94);z-index:50' : '' },
+      this.game ? h('div', { class: 'lhead' }, h('button', { class: 'btn small', onclick: onClose }, '← Zurück'), h('h2', { class: 'grow', style: 'margin:0' }, 'Optionen')) : this.head('set'),
+      h('div', { class: 'content' }, h('div', { class: 'sheet scroll', style: 'width:min(760px,100%);margin-inline:auto' }, h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showSettings(onClose, k) }, l))), body, h('button', { class: 'btn small', onclick: () => confirmReset() }, 'Alles zurücksetzen'))),
     );
     const confirmReset = (): void => {
       const d = confirmDialog('Alle Einstellungen auf Standard zurücksetzen?', 'Zurücksetzen', () => {

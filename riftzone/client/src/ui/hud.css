@@ -191,11 +191,17 @@ body.in-match > button[aria-label='Mit Google speichern'] { display: none !impor
 .t-emote { right: calc(var(--sr) - 4px + 120px * var(--s)); }
 .t-hero { right: calc(var(--sr) - 4px + 160px * var(--s)); }
 body.is-touch .coins { font-size: 0.85rem; padding: 2px 6px 2px 4px; border-radius: 7px; }
-body.is-touch .counts { flex-wrap: wrap; }
+body.is-touch .counts { gap: 3px; }
 body.is-touch .vbar.ov { height: 6px; }
 body.is-touch .board { left: calc(var(--sl) - 4px); top: calc(var(--st) + 104px * var(--hud-s, 1) + 62px); font-size: 0.78rem; }
 body.is-touch .board span { max-width: 112px; }
 body.is-touch .hud .team { top: calc(var(--st) + 104px * var(--hud-s, 1) + 64px); }
 @media (orientation: landscape) {
   body.is-touch .board, body.is-touch .hud .team { left: calc(var(--sl) + 104px * var(--hud-s, 1) + 6px); top: var(--st); }
+}
+
+.weap { padding-bottom: 8px; }
+@media (max-height: 560px) {
+  body:not(.is-touch) .hud .mini { width: 120px; }
+  body:not(.is-touch) .hud .feed { bottom: 26%; max-height: 92px; overflow: hidden; justify-content: flex-end; display: flex; flex-direction: column; }
 }

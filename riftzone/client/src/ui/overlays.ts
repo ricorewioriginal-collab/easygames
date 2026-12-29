@@ -49,7 +49,8 @@ export class MapView {
       W = this.canvas.width;
     const k = W / MAP_SIZE;
     g.drawImage(this.img, 0, 0, W, W);
-    drawPoiLabels(g, k, 0, 0, 15);
+    // Beschriftung bleibt auf jedem Bildschirm gleich gut lesbar
+    const px = W / Math.max(200, this.canvas.clientWidth || W);
     const z = d.zone;
     if (z && d.phase !== Phase.Bus) {
       g.fillStyle = 'rgba(182,75,255,0.35)';
@@ -91,22 +92,25 @@ export class MapView {
       g.strokeStyle = '#000';
       g.lineWidth = 2;
       g.beginPath();
-      g.arc(d.marker.x * k, d.marker.z * k, 9, 0, Math.PI * 2);
+      g.arc(d.marker.x * k, d.marker.z * k, 7 * px, 0, Math.PI * 2);
       g.fill();
       g.stroke();
     }
-    g.font = '700 14px system-ui';
+    drawPoiLabels(g, k, 0, 0, Math.min(34, 12.5 * px));
+    g.font = `800 ${12 * px}px 'Saira Condensed', system-ui`;
+    g.textAlign = 'center';
     for (const m of d.mates) {
       g.fillStyle = '#4fff8a';
       g.beginPath();
-      g.arc(m.x * k, m.z * k, 7, 0, Math.PI * 2);
+      g.arc(m.x * k, m.z * k, 5 * px, 0, Math.PI * 2);
       g.fill();
-      g.fillText(m.name, m.x * k, m.z * k - 14);
+      g.fillText(m.name, m.x * k, m.z * k - 11 * px);
     }
     g.save();
     g.translate(d.x * k, d.z * k);
     g.rotate(-d.yaw);
-    g.fillStyle = '#fff';
+    g.scale(px * 0.8, px * 0.8);
+    g.fillStyle = '#ffdf2e';
     g.strokeStyle = '#000';
     g.lineWidth = 2;
     g.beginPath();

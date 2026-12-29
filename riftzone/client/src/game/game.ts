@@ -259,7 +259,7 @@ export class Game {
     this.scene.add(this.vegetation.group);
     this.decor = new DecorView(s.content!.decor);
     this.scene.add(this.decor.group);
-    const mapImg = renderMapImage(this.opts.colors, getTerrain(), w, 1024);
+    const mapImg = renderMapImage(this.opts.colors, getTerrain(), w, 1024, this.session.content?.buildings ?? []);
     this.hud = new Hud(mapImg);
     this.hud.onSlotTap = (n) => this.pendingActs.push(packAct(Act.Slot, n));
     this.hud.onSpectate = (d) => this.cycleSpectate(d);
