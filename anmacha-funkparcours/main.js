@@ -10,6 +10,7 @@ import { makeNet, RAUM } from './netz.js';
 import { makeInputs } from './eingabe.js';
 import { SPIELE } from './burg.js';
 import { makeTips } from './tips.js';
+import { griff } from './griff.js';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 const THREE_URL = '../vendor/three-r128.min.js';   // lokal: lädt schnell und läuft auch offline
 const COLORS = [0xff6fb0, 0x00b8d9, 0xffd24a, 0x8b5cf6], CSS = ['#ff6fb0', '#00b8d9', '#ffd24a', '#8b5cf6'], LOGO = [5, 1, 8, 12], MAXT = 150, ABORT = { abort: 1 };
@@ -38,7 +39,8 @@ if (JOIN) {
 
   const S = { mode: 'show', n: 2, names: store.get('fpNames', []).slice(0, 4), chars: store.get('fpChars', [0, 1, 3, 2]).slice(0, 4), tc: 0, bots: store.get('fpBots', 3), skill: store.get('fpSkill', 1), burg: 'tour' };
   for (let i = 0; i < 4; i++) { if (!S.names[i]) S.names[i] = 'Läufer ' + (i + 1); if (!validChar(S.chars[i])) S.chars[i] = i; }
-  let G = null, token = 0, pending = null, curCourse = null, snd = store.get('fpSnd', true), keys = 0, touchM = 0, stickM = 0, paused = false; const phoneM = [0, 0, 0, 0], phoneV = [0, 0, 0, 0]; let stkX = 0, stkY = 0;
+  let G = null, token = 0, pending = null, curCourse = null, snd = store.get('fpSnd', true), keys = 0, touchM = 0, stickM = 0, paused = false; const phoneM = [0, 0, 0, 0], phoneV = [0, 0, 0, 0]; const phoneT = [0, 0, 0, 0]; let stkX = 0, stkY = 0, touchT = 0;   // …T = kurz angetippt: zählt mindestens einen Schritt, auch wenn der Finger vor dem nächsten Bild schon wieder weg ist
+  let autoG = store.get('fpAuto', true); const useAuto = i => autoG && (touch || pair.has(i));   // am Handy greift der Läufer von selbst
   Audio_.setOn(snd);
   const FAST = () => window.__fpFast || 1, sleep = ms => new Promise(r => setTimeout(r, ms / FAST()));
   const bests = () => store.get('fpBest3', {});
@@ -96,12 +98,12 @@ if (JOIN) {
   addEventListener('keyup', e => { const b = keyBit(e.code) | KEYMAP[e.code]; if (b) keys &= ~b; });
   addEventListener('blur', () => { keys = 0; touchM = 0; });
   // Touch: Stick links (Bits 1/2, nach unten 8), rechts Springen (Bit 4) und Ducken (Bit 8), dazu Pause und Ton
-  const stk = stick($('stick'), m => { stickM = m; }, (vx, vy) => { stkX = vx; stkY = vy; }), jumpUp = hold(document.querySelector('#pad [data-k="j"]'), () => { touchM |= 4; }, () => { touchM &= ~4; }), duckUp = hold(document.querySelector('#pad [data-k="d"]'), () => { touchM |= 8; }, () => { touchM &= ~8; }), grabBtn = document.querySelector('#pad [data-k="g"]'), grabUp = hold(grabBtn, () => { touchM |= 16; }, () => { touchM &= ~16; });
+  const stk = stick($('stick'), m => { stickM = m; }, (vx, vy) => { stkX = vx; stkY = vy; }), jumpUp = hold(document.querySelector('#pad [data-k="j"]'), () => { touchM |= 4; touchT |= 4; }, () => { touchM &= ~4; }), duckUp = hold(document.querySelector('#pad [data-k="d"]'), () => { touchM |= 8; touchT |= 8; }, () => { touchM &= ~8; }), grabBtn = document.querySelector('#pad [data-k="g"]'), grabUp = hold(grabBtn, () => { touchM |= 16; touchT |= 16; }, () => { touchM &= ~16; });
   const tips = makeTips($('tip'));
   // ------------------------------------------------------------ Kamera selbst steuern: Maus/Finger ziehen = drehen, Mausrad/zwei Finger = zoomen, Doppelklick/-tipp = zurück; Gamepad rechter Stick, R3 = zurück
   { const cv = $('cv'), pts = new Map(); let pinch = 0, lastTap = 0;
     const on = () => !!G && !paused && $('pause').hidden;
-    cv.addEventListener('pointerdown', e => { if (!on()) return; pts.set(e.pointerId, [e.clientX, e.clientY]); try { cv.setPointerCapture(e.pointerId); } catch (x) {} if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    cv.addEventListener('pointerdown', e => { if (!on()) return; if (touch && !$('pad').hidden && e.pointerType !== 'mouse' && e.clientX < innerWidth * 0.5 && e.clientY > innerHeight * 0.45) { stk.begin(e, true); return; } pts.set(e.pointerId, [e.clientX, e.clientY]); try { cv.setPointerCapture(e.pointerId); } catch (x) {} if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
       const n = performance.now(); if (n - lastTap < 320) arena.resetCam(); lastTap = n; });
     cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p || !on()) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY;
       if (pts.size === 1) arena.camMove(-dx * 0.006, dy * 0.005); else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch > 0) arena.camMove(0, 0, pinch / Math.max(20, d)); pinch = d; } });
@@ -110,14 +112,14 @@ if (JOIN) {
   }
   let r3 = false; const camPad = dt => { for (const gp of (navigator.getGamepads ? navigator.getGamepads() : [])) { if (!gp) continue; const ax = gp.axes[2] || 0, ay = gp.axes[3] || 0, b = !!(gp.buttons[11] && gp.buttons[11].pressed);
     if (Math.abs(ax) > 0.2 || Math.abs(ay) > 0.2) arena.camMove(-ax * dt * 2.4, ay * dt * 1.6); if (b && !r3) arena.resetCam(); r3 = b; } };
-  const padOn = v => { if (!v) tips.hide(); const bu = !!(G && G.mode === 'burg'), st = bu && modes.active && modes.active.id === 'sturm'; $('game').classList.toggle('burg', bu); $('pad').querySelector('.duck span:last-child').textContent = bu ? 'Hechten' : 'Ducken'; $('pad').querySelector('.main span:last-child').textContent = st ? 'Spritzen' : 'Springen'; $('pad').hidden = !v; $('game').classList.toggle('pl', v); if (!v) { stk.reset(); jumpUp(); duckUp(); grabUp(); grabBtn.classList.remove('ready'); touchM = stickM = 0; } };
-  let padM = 0; const readInput = () => { const m = keys | touchM | stickM | padM | (G ? phoneM[G.cur] : 0); return { l: m & 1, r: m & 2, j: m & 4, d: m & 8, g: m & 16 }; };
+  const padOn = v => { if (!v) tips.hide(); const bu = !!(G && G.mode === 'burg'), st = bu && modes.active && modes.active.id === 'sturm'; $('game').classList.toggle('burg', bu); $('pad').querySelector('.duck span:last-child').textContent = bu ? 'Hechten' : 'Ducken'; $('pad').querySelector('.main span:last-child').textContent = st ? 'Spritzen' : 'Springen'; $('pad').hidden = !v; $('game').classList.toggle('pl', v); if (!v) { stk.reset(); jumpUp(); duckUp(); grabUp(); grabBtn.classList.remove('ready'); touchM = stickM = touchT = 0; phoneT.fill(0); } const au = touch && autoG && !bu; $('game').classList.toggle('auto', au); grabBtn.hidden = au; tips.auto = !!G && useAuto(G.cur); };
+  let padM = 0; const readInput = () => { const m = keys | touchM | touchT | stickM | padM | (G ? phoneM[G.cur] | phoneT[G.cur] : 0); touchT = 0; if (G) phoneT[G.cur] = 0; return { l: m & 1, r: m & 2, j: m & 4, d: m & 8, g: m & 16 }; };
 
   // ------------------------------------------------------------ Pausemenü (Esc, ☰, Start am Gamepad): hält den Lauf an
   function pause(on) {
     if (on && (!G || paused || G.over)) return; if (!on && !paused) return;
-    paused = on; $('pause').hidden = !on; keys = touchM = stickM = 0;
-    if (on) { commentator.stop(); $('pzInfo').textContent = G.course.name + (G.mode === 'train' ? ' · Training' : G.par ? '' : ' · ' + G.players[G.cur].name); $('bRestart').hidden = G.mode !== 'train'; voiceUI(); SFX.click(); $('bResume').focus({ preventScroll: true }); }
+    paused = on; $('pause').hidden = !on; keys = touchM = stickM = touchT = 0; phoneT.fill(0);
+    if (on) { commentator.stop(); $('pzInfo').textContent = G.course.name + (G.mode === 'train' ? ' · Training' : G.par ? '' : ' · ' + G.players[G.cur].name); $('bRestart').hidden = G.mode !== 'train'; voiceUI(); autoUI(); SFX.click(); $('bResume').focus({ preventScroll: true }); }
   }
   document.querySelectorAll('.pz-it').forEach(b => b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') b.focus({ preventScroll: true }); }));
   $('bResume').onclick = () => { SFX.click(); pause(false); };
@@ -130,6 +132,8 @@ if (JOIN) {
   $('bPCam').onclick = () => { SFX.click(); arena.resetCam(); };
   let tipsOn = store.get('fpTips', true); const tipsUI = () => { $('bPTips').textContent = tipsOn ? '💡 Hinweise: an' : '💡 Hinweise: aus'; }; tipsUI();
   $('bPTips').onclick = () => { SFX.click(); tipsOn = !tipsOn; store.set('fpTips', tipsOn); tipsUI(); if (!tipsOn) tips.hide(); };
+  const autoUI = () => { $('bPAuto').textContent = autoG ? '✊ Greifen: von selbst' : '✊ Greifen: selbst drücken'; $('bPAuto').hidden = !touch && ![0, 1, 2, 3].some(i => pair.has(i)); };
+  $('bPAuto').onclick = () => { SFX.click(); autoG = !autoG; store.set('fpAuto', autoG); autoUI(); if (G && !$('pad').hidden) { const au = touch && autoG && G.mode !== 'burg'; $('game').classList.toggle('auto', au); grabBtn.hidden = au; } tips.auto = !!G && useAuto(G.cur); push(); };
   $('bPVoice').onclick = () => { SFX.click(); commentator.setOn(!commentator.on); voiceUI(); };
   $('bQuit').onclick = () => { SFX.click(); abort(); show('menu'); ui.menu.show('show'); };
 
@@ -139,20 +143,20 @@ if (JOIN) {
     names: () => S.names.slice(0, G ? G.players.length : S.n),
     freeSlot: () => { const n = G ? G.players.length : S.mode === 'train' ? 1 : S.n; for (let i = 0; i < n; i++) if (!pair.has(i)) return i; return -1; },
     onJoin: (slot, name) => { S.names[slot] = name; if (G && G.players[slot]) G.players[slot].name = name; store.set('fpNames', S.names); fillNames(); if (G) updateTop(); },
-    onMessage: (slot, m) => { if (m.t === 'in') { phoneV[slot] = m.v | 0; phoneM[slot] = (m.v | 0) & 31; } else if (m.t === 'ready' && G && G.cur === slot) fire('bReady'); },
+    onMessage: (slot, m) => { if (m.t === 'in') { phoneV[slot] = m.v | 0; phoneT[slot] |= (m.v | 0) & 28 & ~phoneM[slot]; phoneM[slot] = (m.v | 0) & 31; } else if (m.t === 'ready' && G && G.cur === slot) fire('bReady'); },
     onChange: () => { for (let i = 0; i < 4; i++) if (!pair.has(i)) phoneM[i] = phoneV[i] = 0; inputs.assign(); push(); },
     snapshot: () => snapshot()
   });
   const push = () => pair.push();
   function snapshot() {
     if (!G) return { view: 'menu' };
-    if (G.par && !G.over) return { view: 'game', par: 1, frei: G.frei ? 1 : 0, cur: G.cur, phase: G.phase === 'ready' ? 'done' : G.phase, cname: G.course.name, players: G.players.map((p, i) => ({ n: p.name, p: p.pts, c: i })), say: G.say || 'Gleich geht es los …' };
+    if (G.par && !G.over) return { view: 'game', auto: autoG ? 1 : 0, par: 1, frei: G.frei ? 1 : 0, cur: G.cur, phase: G.phase === 'ready' ? 'done' : G.phase, cname: G.course.name, players: G.players.map((p, i) => ({ n: p.name, p: p.pts, c: i })), say: G.say || 'Gleich geht es los …' };
     if (G.over) return { view: 'end', players: G.players.map((p, i) => ({ n: p.name, p: p.pts, c: i })), order: standings(G.players), say: G.say };
-    return { view: 'game', cur: G.cur, phase: G.phase, cname: G.course.name, players: G.players.map((p, i) => ({ n: p.name, p: p.pts, c: i })), say: G.say || '' };
+    return { view: 'game', auto: autoG ? 1 : 0, cur: G.cur, phase: G.phase, cname: G.course.name, players: G.players.map((p, i) => ({ n: p.name, p: p.pts, c: i })), say: G.say || '' };
   }
 
   // ------------------------------------------------------------ gleichzeitige Spielarten (Rennen, Burg) und Online-Raum
-  const inputs = makeInputs({ phone: i => phoneV[i], hasPhone: i => pair.has(i), touch, touchState: () => ({ m: touchM | stickM, x: stkX, y: stkY }) });
+  const inputs = makeInputs({ auto: i => useAuto(i), phone: i => { const v = phoneV[i] | phoneT[i]; phoneT[i] = 0; return v; }, hasPhone: i => pair.has(i), touch, touchState: () => { const m = touchM | touchT | stickM; touchT = 0; return { m, x: stkX, y: stkY }; } });
   let lob = null; const net = makeNet({ liste: () => lobby(true), msg: m => { if (m.t === 'start') startNet(m); else if (m.t === 'raus' || m.t !== 'raum') modes.message(m); }, weg: t => { const run = !!G; abort(); show('menu'); $('netz').hidden = true; if (run || t) toast(t); }, laeuft: () => !!G });
   const modes = createModes({ arena, ui, SFX, Music, film, big: (...a) => big(...a), redFlash: () => redFlash(), ask, fire, inp: inputs, net, S, store, touch, FAST, sleep, commentator, show, padOn: v => padOn(v), push: () => push(), pair, abort, start: (m, o) => start(m, o), lobby: () => { show('menu'); lobby(); }, loadScene, lookOf: (ci, css) => charLook(ci, css).ath || null,
     A: tok => async p => { const v = await p; if (tok !== token) throw ABORT; return v; }, setG: g => (G = g) });
@@ -277,12 +281,12 @@ if (JOIN) {
     G.phase = 'count'; push(); keys = touchM = 0;
     for (const n of [3, 2, 1]) { big(String(n), '', 700); SFX.count(); await A(sleep(800)); }
     big('LOS!', '', 800); SFX.go(); commentator.say('go',{priority:true}); arena.fire(1); G.phase = 'run'; push();
-    const sim = new Sim(course); G.sim = sim; D={sec:-1,tip:-1,half:false,hold:false,slide:false,bounce:0,wall:false,still:0,hitSince:false,sprint:false,wm:""}; padOn(true); const rec = []; let acc = 0, n = 0, prevG = true, wt = 0, hits = 0, grabs = 0, reach = '';
+    const sim = new Sim(course); G.sim = sim; D={sec:-1,tip:-1,half:false,hold:false,slide:false,bounce:0,wall:false,still:0,hitSince:false,sprint:false,wm:""}; padOn(true); const rec = [], hilfe = griff(); let acc = 0, n = 0, prevG = true, wt = 0, hits = 0, grabs = 0, reach = '';
     const res = await A(new Promise(done => {
       G.tick = dt => {
         acc += dt;
         while (acc >= DT && !sim.dead && !sim.finished) {
-          acc -= DT; const o = window.__fpInput; sim.step(o ? o(sim) : readInput()); director(sim); if (n++ % 3 === 0) rec.push(Math.round(sim.x * 100) / 100, Math.round(sim.y * 100) / 100);
+          acc -= DT; const o = window.__fpInput, c = o ? o(sim) : readInput(); sim.step(!o && useAuto(pi) ? hilfe(sim, c) : c); director(sim); if (n++ % 3 === 0) rec.push(Math.round(sim.x * 100) / 100, Math.round(sim.y * 100) / 100);
           if (prevG && !sim.onGround && sim.vy > 0) SFX.jump(); else if (!prevG && sim.onGround) { SFX.land(); ui.rumble(0.15, 0.35, 70); } prevG = sim.onGround;
           if (sim.hits !== hits) { hits = sim.hits; ui.rumble(0.8, 1, 220); SFX.hit(); arena.impact(sim.x, sim.y + 1.1); if (D) D.hitSince = true; commentator.say('hit', { cooldown: 4 }); }
           if (sim.grabs !== grabs) { grabs = sim.grabs; SFX.grab(); ui.rumble(0.3, 0.6, 90); arena.grab(sim.x, sim.y + PH); }
