@@ -6,6 +6,11 @@
   'use strict';
   var T = root.EASYGAMES_TIKTOK = {
     full: [
+      { id: 'anmacha-kart', title: 'Kart Rush', kind: 'Kartrennen', shots: ['kart-rush-quer', 'kart-rush-hoch'], alt: ['Rennen quer: Zuschauer fahren mit Name und Profilbild über dem Kart', 'Rennen hochkant mit Zuschauer-Karts und Geschenk-Einblendung'],
+        text: 'Dein Chat fährt mit: Zuschauer übernehmen die Gegner-Karts oder lenken sogar dich. Geschenke machen Karts riesig, schicken Raketen oder lösen Chaos aus, danach wählt der Chat die nächste Strecke.',
+        chat: ['!rein oder ein Fahrername = mitfahren', 'links, rechts, turbo, item = eigenes Kart steuern', '1, 2, 3 = nächste Strecke wählen'],
+        gifts: [['🌹', '+10 Münzen'], ['🦖', 'Riesen-Kart'], ['🎯', 'Rakete auf dich'], ['👑', 'Superfan']],
+        start: 'Im Hauptmenü auf „🎵 TikTok LIVE“ tippen und eine der drei Spielarten wählen.' },
       { id: 'zeitsprung', title: 'ZEITSPRUNG', kind: 'Quizshow', shots: ['zeitsprung-quer', 'zeitsprung-hoch'], alt: ['Quizrunde quer: Der Chat hat abgestimmt, die Lösung ist aufgedeckt', 'Quizrunde hochkant: Zuschauer decken die Chat-Stimmung auf'],
         text: 'Dein Chat tritt gegen dich an oder spielt allein. Jede richtige Antwort bringt Punkte, am Ende steht ein Siegertreppchen mit den Namen deiner Zuschauer.',
         chat: ['A, B, C oder D schreiben = Antwort geben', '„Punkte“ schreiben = eigenen Rang sehen'],

@@ -1,0 +1,108 @@
+<!doctype html><meta charset=utf-8><script type="importmap">{"imports":{"three":"/anmacha-kart/vendor/three.module.min.js","three/addons/":"/anmacha-kart/vendor/addons/"}}</script><body style="margin:0;background:#667"><script type=module>
+/* Kart Rush: Figuren aufbereiten – setzt jede Figur in Rennhaltung (Hände am Lenkrad), verschmilzt alle Netze zu einem Netz mit einer
+   Textur und neun Gelenken (Hüfte, Brust, Kopf, Schultern, Ellbogen, Hände). Aufruf über fahrer.cjs. */
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; window.THREE=T;
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+export const RIG={
+ bip:{hips:/^Bip01_Pelvis/,spine:/^Bip01_Spine(_\d+)?$/,chest:/^Bip01_Spine2/,neck:/^Bip01_Neck/,head:/^Bip01_Head(_\d+)?$/,sh:s=>new RegExp(`^Bip01_${s}_UpperArm`),el:s=>new RegExp(`^Bip01_${s}_Forearm`),ha:s=>new RegExp(`^Bip01_${s}_Hand`),th:s=>new RegExp(`^Bip01_${s}_Thigh`),kn:s=>new RegExp(`^Bip01_${s}_Calf`),an:s=>new RegExp(`^Bip01_${s}_Foot`),to:s=>new RegExp(`^Bip01_${s}_Toe0(_\\d+)?$`),fi:/Finger/},
+ mix:{hips:/^mixamorigHips/,spine:/^mixamorigSpine_/,chest:/^mixamorigSpine2/,neck:/^mixamorigNeck/,head:/^mixamorigHead_/,sh:s=>new RegExp(`^mixamorig${s}Arm`),el:s=>new RegExp(`^mixamorig${s}ForeArm`),ha:s=>new RegExp(`^mixamorig${s}Hand_`),th:s=>new RegExp(`^mixamorig${s}UpLeg`),kn:s=>new RegExp(`^mixamorig${s}Leg`),an:s=>new RegExp(`^mixamorig${s}Foot`),to:s=>new RegExp(`^mixamorig${s}ToeBase`),fi:/Hand(Thumb|Index|Middle|Ring|Pinky)/,LR:['Left','Right']},
+ vrm:{hips:/^Hips/,spine:/^Spine/,chest:/^Chest/,neck:/^Neck/,head:/^Head_/,sh:s=>new RegExp(`^${s}_arm`),el:s=>new RegExp(`^${s}_elbow`),ha:s=>new RegExp(`^${s}_wrist`),th:s=>new RegExp(`^${s}_leg`),kn:s=>new RegExp(`^${s}_knee`),an:s=>new RegExp(`^${s}_ankle`),to:s=>new RegExp(`^${s}_toe`),fi:/(Thumb|Finger)\d/,LR:['Left','Right']},
+ affe:{hips:/^b_Hip/,spine:/^b_Spine01/,chest:/^b_Spine03/,neck:/^b_Neck/,head:/^b_Head/,sh:s=>new RegExp(`^b_${s}_UpperArm`),el:s=>new RegExp(`^b_${s}_ForeArm`),ha:s=>new RegExp(`^b_${s}_Hand_`),th:s=>new RegExp(`^b_${s}_Leg01`),kn:s=>new RegExp(`^b_${s}_Leg02`),an:s=>new RegExp(`^b_${s}_Foot01`),to:s=>new RegExp(`^b_${s}_Foot02`),fi:/(?!)/,LR:['Left','Right']},
+ ue:{hips:/^pelvis/,spine:/^spine_01/,chest:/^spine_03/,neck:/^neck_01/,head:/^Head$/,sh:s=>new RegExp(`^upperarm_${s}`),el:s=>new RegExp(`^lowerarm_${s}`),ha:s=>new RegExp(`^hand_${s}`),th:s=>new RegExp(`^thigh_${s}`),kn:s=>new RegExp(`^calf_${s}`),an:s=>new RegExp(`^foot_${s}`),to:s=>new RegExp(`^ball_${s}`),fi:/^(thumb|index|middle|ring)_/,LR:['l','r']},
+ qua:{hips:/^Hips$/,spine:/^Abdomen/,chest:/^Torso/,neck:/^Neck/,head:/^Head$/,sh:s=>new RegExp(`^UpperArm${s}`),el:s=>new RegExp(`^LowerArm${s}$`),ha:s=>new RegExp(`^(Middle1${s})$`),th:s=>new RegExp(`^UpperLeg${s}`),kn:s=>new RegExp(`^LowerLeg${s}$`),an:s=>new RegExp(`^LowerLeg${s}_end`),to:s=>/(?!)/,fi:/(?!)/,foot:s=>new RegExp(`^Foot${s}$`)},
+ golem:{hips:/^ROOT_/,spine:/^Torso/,chest:/^Torso/,neck:/^Head/,head:/^Head/,sh:s=>s==='L'?/^Shoulderl/:/^Shoulderr/,el:s=>s==='L'?/^Frontarml/:/^Boulderr/,ha:s=>s==='L'?/^Fingermiddel/:/(?!)/,th:s=>s==='L'?/^Legupl/:/^Legupr/,kn:s=>s==='L'?/^Leglowl/:/^Leglowr/,an:s=>/(?!)/,to:s=>/(?!)/,fi:/(?!)/},
+ troll:{hips:/^cave_troll_Hub001/,spine:/^cave_troll_Spine1_027/,chest:/^cave_troll_Hub002/,neck:/^cave_troll_Hub003_/,head:/^cave_troll_Hub003_/,sh:s=>new RegExp(`^cave_troll_${s}Arm1_0\\d\\d$`),el:s=>new RegExp(`^cave_troll_${s}Arm22|^_033$|^cave_troll_${s}Arm21`),ha:s=>new RegExp(`^cave_troll_${s}ArmPalm`),th:s=>new RegExp(`^cave_troll_${s}Leg1_0\\d\\d?$`),kn:s=>new RegExp(`^cave_troll_${s}Leg2_0\\d\\d?$`),an:s=>new RegExp(`^cave_troll_${s}LegAnkle`),to:s=>new RegExp(`^cave_troll_${s}LegDigit21`),fi:/ArmDigit/},
+ wolf:{hips:/^spine_05/,spine:/^spine005/,chest:/^spine007/,neck:/^spine009/,head:/^spine012/,sh:s=>new RegExp(`^front_thigh${s}`),el:s=>new RegExp(`^front_shin${s}`),ha:s=>new RegExp(`^front_foot${s}`),th:s=>new RegExp(`^thigh${s}`),kn:s=>new RegExp(`^shin${s}`),an:s=>new RegExp(`^foot${s}`),to:s=>new RegExp(`^toe${s}`),fi:/(?!)/}
+};
+const gc=(a,i,k)=>k===0?a.getX(i):k===1?a.getY(i):k===2?a.getZ(i):a.getW(i);
+const wp=o=>o.getWorldPosition(new T.Vector3());
+function aim(b,from,to,dir){const cur=to.clone().sub(from).normalize(),q=new T.Quaternion().setFromUnitVectors(cur,dir.clone().normalize());rotW(b,q)}
+function rotW(b,q){const w=b.getWorldQuaternion(new T.Quaternion()).premultiply(q),p=b.parent.getWorldQuaternion(new T.Quaternion()).invert();b.quaternion.copy(p.multiply(w));b.updateMatrixWorld(true)}
+const aimB=(b,c,d)=>{if(b&&c)aim(b,wp(b),wp(c),d)};
+const WHEEL={x:.3,y:.62,z:.92};   // Lenkradgriff relativ zum Sitz (gilt für alle Karts)
+const CAN=['hips','chest','head','shL','elL','haL','shR','elR','haR'];
+window.bake=async o=>{
+ let root;const L=new GLTFLoader();
+ if(o.fox){await new Promise((r,j)=>{const s=document.createElement('script');s.src=o.fox;s.onload=r;s.onerror=j;document.head.append(s)});}
+ const g=o.fox?{scene:FOXRAW()}:await L.loadAsync(o.src);root=new T.Group();root.add(g.scene);if(g.scene.userData.jp)root.userData.jp=g.scene.userData.jp;
+ if(o.fox){root.scale.setScalar(o.scale||1);root.updateMatrixWorld(true);root.userData.jp=root.userData.jp.map(p=>p.map(v=>v*(o.scale||1)));return finish(o,root,null)}
+ if(o.node){root.updateMatrixWorld(true);const n=root.getObjectByName(o.node);root=new T.Group();n.position.set(0,0,0);root.add(n)}
+ if(o.ry)root.rotation.y=o.ry;
+ const drop=o.drop?new RegExp(o.drop):null;root.updateMatrixWorld(true);
+ const bones=[];root.traverse(n=>{bones.push(n)});const find=re=>bones.find(b=>re.test(b.name));
+ if(!o.rig){ // ohne Gelenke (Geist, Magier): nur aufrecht hinsetzen
+  const b=new T.Box3().setFromObject(root,true),z=b.getSize(V()),s=o.size/z.y;root.scale.multiplyScalar(s);root.updateMatrixWorld(true);const c=new T.Box3().setFromObject(root,true);root.position.set(-(c.min.x+c.max.x)/2,-c.min.y+(o.y||0),-(c.min.z+c.max.z)/2+(o.z||0));root.updateMatrixWorld(true);return finish(o,root,null,drop)}
+ const R=RIG[o.rig],[Ls,Rs]=R.LR||['L','R'],J={hips:find(R.hips),spine:find(R.spine),chest:find(R.chest),neck:find(R.neck),head:find(R.head)};
+ for(const [k,s] of [['L',Ls],['R',Rs]])for(const n of ['sh','el','ha','th','kn','an','to'])J[n+k]=find(R[n](s));
+ const miss=Object.keys(J).filter(k=>!J[k]);
+ // Größe: Hüfte bis Scheitel = o.size
+ const box=skinBox(root,drop),hy=wp(J.hips).y,s=o.size/(box.max.y-hy);root.scale.multiplyScalar(s);root.updateMatrixWorld(true);{const p=wp(J.hips);root.position.sub(p);root.updateMatrixWorld(true)}
+ const lean=o.lean==null?-.10:o.lean;
+ if(o.hipRot)rotW(J.hips,new T.Quaternion().setFromEuler(new T.Euler(...o.hipRot)));
+ aimB(J.spine,J.chest!==J.spine?J.chest:J.head,V(0,1,lean));aimB(J.chest,J.neck,V(0,1,lean*.4));if(J.neck!==J.head)aimB(J.neck,J.head,V(0,1,.1));
+ if(o.headRot)rotW(J.head,new T.Quaternion().setFromEuler(new T.Euler(...o.headRot)));
+ if(o.rig==='bip'&&!o.headScale)o.headScale=1.13;if(o.headScale){J.head.scale.multiplyScalar(o.headScale);J.head.updateMatrixWorld(true)}
+ for(const k of ['L','R']){const x=k==='L'?1:-1;
+  const lg=o.leg||{};aimB(J['th'+k],J['kn'+k]||J['an'+k],V(x*(lg.x||.2),lg.t==null?.16:lg.t,1));
+  if(J['kn'+k]&&J['an'+k]){aimB(J['kn'+k],J['an'+k],V(x*-.06,lg.k==null?-.5:lg.k,1))}else if(J['kn'+k]&&o.rig==='golem')rotW(J['kn'+k],new T.Quaternion().setFromEuler(new T.Euler(-.6,0,0)));
+  if(J['an'+k]&&J['to'+k])aimB(J['an'+k],J['to'+k],V(x*.12,.62,.8));
+  if(R.foot){const f=find(R.foot(k)),e=J['an'+k];if(f&&e){const p=wp(e);f.parent.worldToLocal(p);f.position.copy(p);f.updateMatrixWorld(true);rotW(f,new T.Quaternion().setFromEuler(new T.Euler(-.7,0,0)))}}
+  // Arme: Zwei-Gelenk-IK zum Lenkrad
+  const S=J['sh'+k],E=J['el'+k],H=J['ha'+k];if(!S||!E||!H)continue;
+  const sp=wp(S),a=wp(E).distanceTo(sp),b=wp(H).distanceTo(wp(E)),tg=V(x*WHEEL.x*(o.wide||1),WHEEL.y+(o.hy||0),WHEEL.z-.06-(o.z||0)),d3=tg.clone().sub(sp),D=Math.min(d3.length(),(a+b)*.985),n=d3.normalize();
+  const cA=(a*a+D*D-b*b)/(2*a*D),sA=Math.sqrt(Math.max(0,1-cA*cA)),pole=V(x*1.1,-1,-.2);pole.addScaledVector(n,-pole.dot(n)).normalize();
+  const el=sp.clone().addScaledVector(n,a*cA).addScaledVector(pole,a*sA),hp=sp.clone().addScaledVector(n,D);
+  aim(S,wp(S),wp(E),el.clone().sub(sp));aim(E,wp(E),wp(H),hp.clone().sub(wp(E)));
+  const fs=[];H.traverse(f=>{if(f!==H&&R.fi.test(f.name))fs.push(f)});
+  const f1=fs.find(f=>/2|Middle|middle/.test(f.name))||fs[0];if(f1)aim(H,wp(H),wp(f1),V(x*-.15,.25,1));
+  for(const f of fs){const c=f.children.find(q=>R.fi.test(q.name));if(!c)continue;let dep=0;for(let q=f.parent;q&&q!==H;q=q.parent)dep++;const th=/Thumb|Finger0|thumb/.test(f.name);aimB(f,c,th?V(x*-.6,.1,.8):[V(x*-.1,-.35,.9),V(x*-.15,-.95,.1),V(x*-.1,-.5,-.8)][Math.min(2,dep)])}
+ }
+ root.position.z+=o.z||0;root.position.y+=o.y||0;root.updateMatrixWorld(true);
+ if(o.senior){ // Oma/Opa: Dauerwelle mit Dutt bzw. Schiebermütze, Brille, Schnurrbart, Perlenkette (eigene Formen am Kopfgelenk)
+  root.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.update()});let hb=new T.Box3();{const v=V(),q=V(),t=new T.Matrix4();root.traverse(m=>{if(!m.isSkinnedMesh||(drop&&drop.test(m.name)))return;const g=m.geometry,p=g.attributes.position,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;for(let i=0;i<p.count;i+=3){let w=0,b=0;for(let k=0;k<4;k++){const x=gc(sw,i,k);if(x>w){w=x;b=gc(si,i,k)}}const B=m.skeleton.bones[b];if(!B)continue;let h=false;for(let a=B;a;a=a.parent)if(a===J.head){h=true;break}if(!h)continue;v.fromBufferAttribute(p,i).applyMatrix4(t.multiplyMatrices(B.matrixWorld,m.skeleton.boneInverses[b]).multiply(m.bindMatrix));hb.expandByPoint(v)}})}
+  const c0=hb.getCenter(V()),h=(hb.max.y-hb.min.y)*.86,P={y:hb.max.y-h*1.02},X=c0.x,Z=c0.z,M=(c,r=.8,me=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:me}),an=(g,m,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const n=new T.Mesh(g,m);n.position.set(X+x*h,P.y+y*h,Z+z*h);n.scale.set(sx*h,sy*h,sz*h);n.rotation.set(rx,ry,rz);n.updateMatrixWorld(true);J.head.attach(n)};
+  const haar=M(o.haar||'#c9c3d8',.95),gold=M('#caa24a',.3,.8),K=new T.SphereGeometry(1,10,8);
+  if(o.senior==='oma'){for(let i=0;i<150;i++){const y=1-1.75*(i+.5)/150,r=Math.sqrt(Math.max(0,1-y*y)),w=i*2.39996,x=Math.cos(w)*r,z=Math.sin(w)*r;if(z>.22&&y<(Math.abs(x)>.3?-.1:.2))continue;if(y<-.55)continue;an(K,haar,x*.4,.6+y*.43,-.06+z*.47,.12,.11,.12)}an(new T.SphereGeometry(1,16,12),haar,0,1.05,-.36,.23,.2,.23);an(new T.TorusGeometry(1,.16,8,20),M('#ff4a9a',.5),0,.97,-.3,.16,.16,.16,1.1);for(let i=0;i<15;i++){const w=(i/14-.5)*2.5;an(K,M('#fff6ea',.25),Math.sin(w)*.34,-.32-Math.cos(w)*.1,.02+Math.cos(w)*.33,.034,.034,.034)}}
+  else{an(new T.SphereGeometry(1,24,12,0,6.2832,0,1.6),M(o.muetze||'#6a5a48',.95),0,.66,-.03,.5,.34,.58,-.06);an(new T.CylinderGeometry(1,1,.12,24),M(o.muetze||'#6a5a48',.95),0,.67,.34,.4,.36,.34,.14);for(const s of[-1,1])for(let i=0;i<5;i++)an(K,haar,s*(.03+i*.04),.225-i*.014,.5-i*.02,.055,.05,.045);for(let i=0;i<16;i++){const w=2.0+i/15*2.3+1.57-1.57;an(K,haar,Math.cos(w-.58+1.57-1.57)*0+Math.sin((i/15-.5)*3.6)*.35,.46,-.07-Math.cos((i/15-.5)*3.6)*.4,.07,.13,.07)}}
+  for(const s of[-1,1]){an(new T.TorusGeometry(1,.1,8,24),gold,s*.155,.44,o.senior==='oma'?.53:.44,.105,.105,.105,0,s*.12);an(new T.CylinderGeometry(.08,.08,1,6),gold,s*.3,.45,.24,.12,.42,.12,1.5708,0,0)}an(new T.CylinderGeometry(.08,.08,1,6),gold,0,.46,o.senior==='oma'?.55:.47,.12,.1,.12,0,0,1.5708)
+ }
+ const r=await finish(o,root,J,drop);r.miss=miss;return r};
+function skinBox(root,drop){const b=new T.Box3(),v=V();root.traverse(m=>{if(!m.isMesh||(drop&&drop.test(m.name+' '+(m.material.name||''))))return;const p=m.geometry.attributes.position,st=Math.max(1,p.count/3000|0);for(let i=0;i<p.count;i+=st){m.isSkinnedMesh?(v.fromBufferAttribute(p,i),m.applyBoneTransform(i,v)):v.fromBufferAttribute(p,i);b.expandByPoint(v.applyMatrix4(m.matrixWorld))}});return b}
+async function finish(o,root,J,drop){
+ const pos=[],nor=[],uv=[],ji=[],jw=[],idx=[],mats=[],v=V(),n=V(),m4=new T.Matrix4(),tmp=new T.Matrix4(),n3=new T.Matrix3();
+ const canOf=new Map();const cOf=b=>{if(!J)return b.userData.can!=null?b.userData.can:b.parent?cOf(b.parent):1;if(canOf.has(b))return canOf.get(b);let r=0;for(let q=b;q;q=q.parent){const i=CAN.findIndex(c=>J[c]===q);if(i>=0){r=i;break}}canOf.set(b,r);return r};
+ const oldJ=[];
+ root.updateMatrixWorld(true);root.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.update()});
+ const vis=m=>{for(let q=m;q;q=q.parent)if(!q.visible)return false;return true};const list=[];root.traverse(m=>{if(m.isMesh&&vis(m)&&!(drop&&drop.test(m.name+' '+(m.material.name||''))))list.push(m)});
+ for(const m of list){const g=m.geometry,p=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,base=pos.length/3;let mi=mats.indexOf(m.material);if(mi<0){mi=mats.length;mats.push(m.material)}
+  if(!N)g.computeVertexNormals();const NN=g.attributes.normal;const sk=m.isSkinnedMesh?m.skeleton:null,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);n.fromBufferAttribute(NN,i);
+   if(sk){ // volle Verformung in Sitzhaltung
+    const e=m4.elements.fill(0),W={};let tw=0;for(let k=0;k<4;k++){const w=gc(sw,i,k);if(!w)continue;const b=gc(si,i,k);tmp.multiplyMatrices(sk.bones[b].matrixWorld,sk.boneInverses[b]);for(let q=0;q<16;q++)e[q]+=tmp.elements[q]*w;tw+=w;const c=cOf(sk.bones[b]);W[c]=(W[c]||0)+w}
+    if(tw>0)for(let q=0;q<16;q++)e[q]/=tw;m4.multiply(m.bindMatrix);v.applyMatrix4(m4);n3.setFromMatrix4(m4);const cs=Object.entries(W).sort((a,b)=>b[1]-a[1]).slice(0,4);while(cs.length<4)cs.push([0,0]);const S=cs.reduce((a,b)=>a+b[1],0)||1;for(const c of cs){ji.push(+c[0]);jw.push(c[1]/S)}
+   }else{v.applyMatrix4(m.matrixWorld);n3.setFromMatrix4(m.matrixWorld);ji.push(cOf(m),0,0,0);jw.push(1,0,0,0)}
+   if(!o.node&&!o.prop&&v.y<-.36){v.z-=v.z<.1?(-.36-v.y)*.12:0;v.y=-.36+(v.y+.36)*(v.z<.1?.04:1)}
+   const det=n3.determinant();n.applyMatrix3(n3.invert().transpose()).normalize();if(det<0&&0)n.negate();
+   pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);uv.push(U?U.getX(i):0,U?U.getY(i):0,mi)}
+  const flip=!sk&&m.matrixWorld.determinant()<0,I=g.index,c=I?I.count:p.count;for(let i=0;i<c;i+=3){const a=[0,1,2].map(k=>base+(I?I.getX(i+k):i+k));if(flip)a.reverse();idx.push(...a)}}
+ // Atlas
+ const imgs=mats.map(m=>{const im=m.map&&m.map.image;const w=im?im.width||im.videoWidth:0,h=im?im.height:0;return{m,im,w,h}});
+ const A=o.atlas||1024;let cells;const pack=sc=>{const it=imgs.map((q,i)=>({i,w:q.im?Math.max(16,Math.round(q.w*sc*((o.tex||{})[i]||1))):8,h:q.im?Math.max(16,Math.round(q.h*sc*((o.tex||{})[i]||1))):8})).sort((a,b)=>b.h-a.h);let x=0,y=0,rh=0;const out=[];for(const c of it){if(x+c.w>A){x=0;y+=rh;rh=0}if(c.w>A||y+c.h>A)return null;out[c.i]={x,y,w:c.w,h:c.h};x+=c.w;rh=Math.max(rh,c.h)}return out};
+ for(let sc=1;!cells;sc*=.93)cells=pack(sc);
+ const cv=document.createElement('canvas');cv.width=cv.height=A;const cx=cv.getContext('2d',{willReadFrequently:true});let hasA=false;
+ imgs.forEach((q,i)=>{const c=cells[i],m=q.m,col=m.color?m.color.clone().convertLinearToSRGB():new T.Color(1,1,1);if(q.im){cx.save();if(m.map.flipY){cx.translate(0,c.y*2+c.h);cx.scale(1,-1)}cx.drawImage(q.im,c.x,c.y,c.w,c.h);cx.restore();const id=cx.getImageData(c.x,c.y,c.w,c.h),d=id.data,al=m.transparent||m.alphaTest>0;for(let k=0;k<d.length;k+=4){d[k]*=col.r;d[k+1]*=col.g;d[k+2]*=col.b;if(!al)d[k+3]=255;else if(d[k+3]<250)hasA=true}cx.putImageData(id,c.x,c.y)}else{cx.fillStyle='#'+m.color.getHexString();cx.fillRect(c.x,c.y,c.w,c.h)}});
+ let ur=[9,-9];const UV=new Float32Array(pos.length/3*2);
+ for(let i=0;i<UV.length/2;i++){let a=uv[i*3],b=uv[i*3+1];ur[0]=Math.min(ur[0],a,b);ur[1]=Math.max(ur[1],a,b);if(a<0||a>1)a-=Math.floor(a);if(b<0||b>1)b-=Math.floor(b);const c=cells[uv[i*3+2]],e=.5;UV[i*2]=(c.x+e+a*(c.w-2*e))/A;UV[i*2+1]=(c.y+e+b*(c.h-2*e))/A}
+ if(o.tint)await o.tint;
+ const jp=CAN.map(c=>{const b=J&&J[c];if(b)return wp(b).toArray();return ({hips:[0,0,0],chest:[0,.35,0],head:[0,.85,0]})[c]||[0,.5,0]});if(!J&&root.userData.jp)Object.assign(jp,root.userData.jp);
+ const bx=new T.Box3().setFromArray(pos),mn=bx.min.toArray(),mx=bx.max.toArray(),sc=mn.map((a,i)=>Math.max(1e-6,mx[i]-a)/65535);
+ const nv=pos.length/3,P=new Uint16Array(nv*4),Nn=new Int8Array(nv*4),Uu=new Uint16Array(nv*2),Ji=new Uint8Array(nv*4),Jw=new Uint8Array(nv*4);
+ for(let i=0;i<nv;i++){for(let k=0;k<3;k++){P[i*4+k]=Math.round((pos[i*3+k]-mn[k])/sc[k]);Nn[i*4+k]=Math.round(nor[i*3+k]*127)}Uu[i*2]=UV[i*2]*65535;Uu[i*2+1]=UV[i*2+1]*65535;let r=255;for(let k=3;k>=0;k--){Ji[i*4+k]=ji[i*4+k];const w=k?Math.round(jw[i*4+k]*255):r;Jw[i*4+k]=w;r-=w}}
+ const Ix=nv<65536?new Uint16Array(idx):new Uint32Array(idx);
+ const img=await new Promise(r=>cv.toBlob(r,'image/webp',o.q||.82)).then(b=>b.arrayBuffer());
+ const parts=[P,Nn,Uu,Ji,Jw,Ix,new Uint8Array(img)],off=[];let at=0;for(const p of parts){off.push([at,p.byteLength]);at+=p.byteLength+3&~3}
+ const head=new TextEncoder().encode(JSON.stringify({nv,ni:idx.length,i32:nv>=65536,mn,sc,jp,off,alpha:hasA,arms:!!(J&&J.shL&&J.elL&&J.haL)||!!root.userData.jp,box:[mn,mx]}));
+ const hl=head.length+3&~3,buf=new Uint8Array(8+hl+at).fill(32,8,8+hl);new DataView(buf.buffer).setUint32(0,0x4b464831);new DataView(buf.buffer).setUint32(4,hl,true);buf.set(head,8);parts.forEach((p,i)=>buf.set(new Uint8Array(p.buffer,p.byteOffset,p.byteLength),8+hl+off[i][0]));
+ let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
+ return{b64:btoa(s),tri:idx.length/3,nv,mats:mats.length,ur,hasA,box:[mn.map(a=>+a.toFixed(2)),mx.map(a=>+a.toFixed(2))]}}
+window.ok=1</script>
