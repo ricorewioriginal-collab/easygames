@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "b31ec474ed2f",
- "generated": "2026-12-29T02:33:11+01:00",
- "commit": "8491081cdc706774834ffad1278cbcc8899034ea",
+ "version": "43655c67aafa",
+ "generated": "2026-12-29T02:51:08+01:00",
+ "commit": "21dc10ef3e633c0bfc8752c89618a8f1efe7da1c",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14703,8 +14703,8 @@
   },
   {
    "p": "guides/taschi.json",
-   "s": 46399,
-   "h": "34ad6952cbbfe0d8f7b45ddb4b78120131a254aaa89ed0f171f05bf39eefe794"
+   "s": 47205,
+   "h": "98494a36d0624e40ec698153da32b1ae33b7ee57123df6567f5d47665e5c0c4c"
   },
   {
    "p": "guides/tausend-banner.json",
@@ -26269,7 +26269,7 @@
   {
    "p": "sync/catalog.json",
    "s": 246590,
-   "h": "56f3a73df054b0a376b8da1daf83389fd9b61f8074b31f726bd49c7038f758f4"
+   "h": "ad44e376ee7fddc6c84715173abc5149e1f733224d1edf5cb4309cb80a028261"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -26693,8 +26693,8 @@
   },
   {
    "p": "taschi/card.svg",
-   "s": 4743,
-   "h": "d935c63d967268d8a692ac71328821b7538c8d1bfe11c2df656746e56ea5f51e"
+   "s": 5261,
+   "h": "71c6620dd6298f57a3082831f123eb87d52ea9109b56f775b148958d0eb3e4c8"
   },
   {
    "p": "taschi/classic.html",
@@ -26713,8 +26713,8 @@
   },
   {
    "p": "taschi/src/core/audio.js",
-   "s": 24056,
-   "h": "b655cd1a8401413282b93074f6ca0b9c8fea5540beb14bd626d34f4874abbdec"
+   "s": 32858,
+   "h": "5b427a3ac4bd22dadeab486f545960f9e582705fd2496f7db4be56a731f1e03d"
   },
   {
    "p": "taschi/src/core/cries.js",
@@ -26730,6 +26730,11 @@
    "p": "taschi/src/core/input.js",
    "s": 16334,
    "h": "5ca88cf78f05629e3513fd3fd3c72e5cac2df61d148f4211c2b5867a7bfaa095"
+  },
+  {
+   "p": "taschi/src/core/instruments.js",
+   "s": 13204,
+   "h": "09ca8ddb37182456e62572d959199eb45168b39c25aaea5b52b1556a6fa58782"
   },
   {
    "p": "taschi/src/core/net.js",
@@ -26755,6 +26760,11 @@
    "p": "taschi/src/core/settings.js",
    "s": 2789,
    "h": "6f4ed814983ab183fede2b87242d3a46e806d6d43b295c53fc98f45095707cab"
+  },
+  {
+   "p": "taschi/src/core/songs.js",
+   "s": 14761,
+   "h": "9db35c74005c4a42a98094c9c734917f7c5f99bb64863d982c50a549fa507675"
   },
   {
    "p": "taschi/src/core/voice.js",
@@ -26807,44 +26817,64 @@
    "h": "4e9df8c5309f96765644b2b883cab12e1345f795515e7d6955a75ef71d950bcd"
   },
   {
+   "p": "taschi/src/engine/backdrop.js",
+   "s": 20402,
+   "h": "8dbd8dd16e97d4223d512947e5d1358793cb7976902ad3626cd9af4ba6cf481e"
+  },
+  {
    "p": "taschi/src/engine/buildings.js",
-   "s": 42280,
-   "h": "aaf5fc48db7194613761a89ee7c5374739306e3352a03a38da4694de34073c3d"
+   "s": 42252,
+   "h": "0d9f659e5a741807aaf5982c0cb8684d0b7b8e62685ea097d96745b188d6c788"
   },
   {
    "p": "taschi/src/engine/characters.js",
-   "s": 44256,
-   "h": "05302ea3df2f527fb9f09e286de356920c81ff9981fd85a18ba25814f5ca15e7"
+   "s": 44210,
+   "h": "e4b6e90b6bb9bf28f23e881266d63ae74f7d70a782a351495ce3b0c6fc4b3b6e"
   },
   {
    "p": "taschi/src/engine/creatures.js",
-   "s": 39597,
-   "h": "ecfa961b66a81b7faa3e1a28f551f0d76456a5300062eef1e8c4b114494848d9"
+   "s": 40287,
+   "h": "c1e62bc99f5d01c6cb90b6b957b1f0a8ecbf2f34e6dfebaf1275e85684433e80"
+  },
+  {
+   "p": "taschi/src/engine/flora.js",
+   "s": 52334,
+   "h": "19b29606f3192441e8a25fb1255e88981c28a8222db441d486a0e6dbd37eda8a"
   },
   {
    "p": "taschi/src/engine/geometry.js",
-   "s": 8776,
-   "h": "52c0a10d83d632edac959f34a527a9762840cc627dc0feb0748e2ad2a1006a2f"
+   "s": 9216,
+   "h": "79b1d2660501c11ec43f39ff3b135bd4271c90dfbebe0b58381b5e0e7864958c"
   },
   {
    "p": "taschi/src/engine/kaykit.js",
-   "s": 16172,
-   "h": "19774e783aebb00be24dbe5eb741a132447b551f871d9ade00eba6a9bbaa5656"
+   "s": 16173,
+   "h": "7e910880dff97f4deacd6fb1ca541c9483dba4bea080ea00d70a95fb1eddfd0d"
+  },
+  {
+   "p": "taschi/src/engine/look.js",
+   "s": 7940,
+   "h": "9dd692132d9842ccb1b177d79da016726dbc2ed93cce126f7f17ad51ec32b472"
   },
   {
    "p": "taschi/src/engine/materials.js",
-   "s": 12319,
-   "h": "42fe21ebfc1c4a16e2979980afdda5dc5bc547612551ba6fa279648f09e8a13c"
+   "s": 28947,
+   "h": "4332c56edd8302313d0bdefd85062f40747745b73d0e555d9a16c0e480f76b8b"
   },
   {
    "p": "taschi/src/engine/models.js",
-   "s": 8533,
-   "h": "5fe1295631f6b91821d9eb15af2b95fb82f2b77feceea0850400045e6c411350"
+   "s": 8612,
+   "h": "3e5196c10c57eb9c6758c2ac4f1d2be041c13329a044d5dee0ecf492e728254d"
+  },
+  {
+   "p": "taschi/src/engine/motes.js",
+   "s": 5106,
+   "h": "d2ed41f8902c3b20d1114039b243de54fc90f389ac2219102954deb8b7caf3f6"
   },
   {
    "p": "taschi/src/engine/post.js",
-   "s": 6406,
-   "h": "2d8918655e69011a165c2a9aa13331d34142c02d28ad7a85027c2bdaea250fcb"
+   "s": 8955,
+   "h": "d69cfd602477af7405f8cb3ab2401718bf33cb50eebe8ad6921cfd05a05f385f"
   },
   {
    "p": "taschi/src/engine/preview.js",
@@ -26853,23 +26883,23 @@
   },
   {
    "p": "taschi/src/engine/renderer.js",
-   "s": 7470,
-   "h": "b06ae08087304eb3e33c6fcad67dbaf78363bd72ddd1ec9cf420e887f6e35915"
+   "s": 9111,
+   "h": "e356d268f5a9b3a4d738784ade3b0f3622d789179e561c5202e55e775f979375"
   },
   {
    "p": "taschi/src/engine/sky.js",
-   "s": 13238,
-   "h": "ebe0bf5a68b948e32f45088c2ecca9fe83bca4fc1cb576d8a4e13742657df1c5"
+   "s": 16752,
+   "h": "fa3319a549fc96796ee57c6fa70e8ef94dfcb132f316dfbd3e2cc7a16ece0d3c"
   },
   {
    "p": "taschi/src/engine/terrain.js",
-   "s": 8284,
-   "h": "fd9789d6bdbfc5d402be06dd6ad14999ad0f0aaccb3160ceb13851c7e89efce6"
+   "s": 10922,
+   "h": "1e2def3cb572f8e97224f21db4dd8ff9715a5401ff445e32518c407e8ec4b1a3"
   },
   {
    "p": "taschi/src/engine/textures.js",
-   "s": 9892,
-   "h": "1640dbaf0ae024a13cf0c3aea7c699b9a73443eada835198dd62bae39c93db08"
+   "s": 18469,
+   "h": "2e768560a37f7ff78b724aaa7fe3d009e3e167110f472bf09f265cf466e8170e"
   },
   {
    "p": "taschi/src/engine/three.js",
@@ -26878,13 +26908,13 @@
   },
   {
    "p": "taschi/src/engine/townstyle.js",
-   "s": 49634,
-   "h": "b4537e73295c20bdf366d602e378d50360e877e95d53b6862cc41f218282287d"
+   "s": 49853,
+   "h": "48156f5f1da2558687464baaca3a453c855061c8486b416097e894c84b1bf48d"
   },
   {
    "p": "taschi/src/engine/vegetation.js",
-   "s": 16085,
-   "h": "19b70fb858f5f87620869a50a8b848e2d30694bd25cb02d19a90c62172d882c8"
+   "s": 5336,
+   "h": "9936e0a7055ba8fde4fcebc4a873ae010e55c3ec0afc89450dbdb9c3548f6a7e"
   },
   {
    "p": "taschi/src/engine/zotik.js",
@@ -26892,9 +26922,14 @@
    "h": "058fbcb48e4ae3d47c8cab42964cb3092727ca17e1ef4d7e67a29eeb33e3b626"
   },
   {
+   "p": "taschi/src/game/battle-fx.js",
+   "s": 17939,
+   "h": "eed11525dd2e95ba8b4ba51360226125fd2c875ccd17c8de87c059d5ee5b8622"
+  },
+  {
    "p": "taschi/src/game/battle-scene.js",
-   "s": 56825,
-   "h": "880302d7108c30a0a7b908fdfc18c04e7f3352b7411aaab9927ac36337eaa96d"
+   "s": 57783,
+   "h": "0a7ef74d9df53c086ae4e6923e404f9cddfaf97ed2f507bcfb23aec92809c377"
   },
   {
    "p": "taschi/src/game/coop.js",
@@ -26903,13 +26938,13 @@
   },
   {
    "p": "taschi/src/game/game.js",
-   "s": 96881,
-   "h": "7f1971c49e7ad380ccc539b53f1b75ef01a25668f03963e0f9431ee6259bbab0"
+   "s": 99824,
+   "h": "a75c3b2943297bac1dc62868a79bfbb54e0535417f48a39202d27c56332ce1ff"
   },
   {
    "p": "taschi/src/game/world.js",
-   "s": 43849,
-   "h": "704d1ede7948f42d4b40cfdfdac80d81e5a39f6af1059759e103bae32d45ccd3"
+   "s": 46997,
+   "h": "6592745f84a60b00c45a71bdb3a14a6edb94a78505dfa4ff28e17b848c21acda"
   },
   {
    "p": "taschi/src/logic/ai.js",
@@ -26953,8 +26988,8 @@
   },
   {
    "p": "taschi/src/logic/layout.js",
-   "s": 34209,
-   "h": "fb90af7b4d23b178d1e5784f2591e4a6fc89435c246d8ff90cade2ed26f41c9e"
+   "s": 35548,
+   "h": "4dd36660fe0653c84af20d0eb1bb889e7aba0a15983edb417f3f9a017d9f8b64"
   },
   {
    "p": "taschi/src/logic/link.js",
@@ -26963,8 +26998,8 @@
   },
   {
    "p": "taschi/src/logic/marks.js",
-   "s": 1664,
-   "h": "fcacaa6089543f4370ebb5c29ae00b80bfbd1052286c12f96f63d0e250378330"
+   "s": 1912,
+   "h": "6e930dd9367014722588551aa7a22844526c4be0a017ac174be7dfdd33b6d44e"
   },
   {
    "p": "taschi/src/logic/monster.js",
@@ -27007,6 +27042,11 @@
    "h": "4c835d53dae2ed52fe97d92f60f997c782421730155c70bf148a63d0e189761a"
   },
   {
+   "p": "taschi/src/logic/vista.js",
+   "s": 2588,
+   "h": "bbf61cd6a9e4f9ac21e81d76c8d01d3c4b3736fa021fe711abe398802f4d97ac"
+  },
+  {
    "p": "taschi/src/logic/walkgrid.js",
    "s": 5475,
    "h": "d71ab58080ab3451d6c5b0db12402920e8bfe183a5136f9228d375876f566980"
@@ -27033,13 +27073,13 @@
   },
   {
    "p": "taschi/src/ui/hud.js",
-   "s": 11534,
-   "h": "0f4ffe334cc7aa9c189eb55f754f425de7bea1e929c82f1190b519067d087c5a"
+   "s": 12208,
+   "h": "18f8d3f195507569b9ee646ac8300d74a6a01d60d47a27ee910ed3dc93555dc6"
   },
   {
    "p": "taschi/src/ui/menus.js",
-   "s": 38020,
-   "h": "fd818a30a5ead28b4301ae13df6c4a08939948fac3b0e8ea37809b7636f83525"
+   "s": 38854,
+   "h": "0671357335442176aa4678450e87eca143996b7532e408f363c0fc6989415a62"
   },
   {
    "p": "taschi/src/ui/online.js",
@@ -27068,8 +27108,8 @@
   },
   {
    "p": "taschi/src/ui/style.css",
-   "s": 56046,
-   "h": "e6cfbb99449ea5c4a57743967c3b28bd4cc71dc70f5b359f0e20a3061e349082"
+   "s": 58586,
+   "h": "04b89b653c947db2c2fa82491396f2df348daa3a58cc2321c17ce1613260a7e0"
   },
   {
    "p": "taschi/src/ui/ui.js",
@@ -27083,8 +27123,8 @@
   },
   {
    "p": "taschi/src/world/interiors.js",
-   "s": 24135,
-   "h": "f868e5ce7441ea2424fc1d2eb08d7ef35e286b716612e833a722beac8bd48f68"
+   "s": 24252,
+   "h": "d6a735c5bc8e9f58848d6a5df07817f604929c634d2320c20fae9c0e30394165"
   },
   {
    "p": "taschi/src/world/puzzle-view.js",
@@ -27093,8 +27133,8 @@
   },
   {
    "p": "taschi/src/world/region-map.js",
-   "s": 29864,
-   "h": "77a38d35a20169129614fa798f0cd1f49b339c6163bc1a7b2f79494b2d059141"
+   "s": 33180,
+   "h": "f4b1f7c40ba53c9c755b2e43dc8bb8e65ef3fdfae5a1242e63d07d70179ab766"
   },
   {
    "p": "taschi/vite.config.mjs",
