@@ -6,6 +6,42 @@
  },
  "games": [
   {
+   "id": "retro-suite",
+   "title": "Retro Gamesuite – 16-Bit-Gefühl, neu gebaut",
+   "desc": "Sechs eigene Spiele im Stil der 16-Bit-Zeit in einer Sammlung, modern aufgelegt: Kupferkalle (Jump'n'Run mit Dampfstoß, 7 Gebiete), Sturmkiel (Segelgleiter-Rennen, 4 Strecken und Windpokal), Moorlicht (Action-Abenteuer mit drei Schreinen), Korallenstern (Tiefsee-Shooter, 4 Abschnitte), Dachduell (Kampfspiel, auch zu zweit) und Die letzte Stunde (Rollenspiel). Mit Spielregal, Ladebildschirm, eigener Musik, Röhrenbild auf Wunsch, Spielständen und 12 Erfolgen. Touch, Tastatur, TV-Fernbedienung und Controller, offline spielbar.",
+   "icon": "🕹️",
+   "img": "retro-suite/card.jpg",
+   "bg": "linear-gradient(145deg,#10202b,#c8604e 60%,#ffcf5c)",
+   "glow": "rgba(255,118,87,.55)",
+   "path": "retro-suite/",
+   "modes": {
+    "multi": true
+   },
+   "multiplayer": true,
+   "guide": {
+    "anleitung": "Die Retro Gamesuite ist ein Regal mit sechs eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du im Regal ein Modul, danach öffnet sich das Titelmenü des Spiels. Kupferkalle: Jump'n'Run mit Dampfstoß. Sturmkiel: Rennen mit Segelgleitern. Moorlicht: Abenteuer mit drei Schreinen. Korallenstern: Tiefsee-Shooter. Dachduell: Kampfspiel, auch zu zweit an einem Gerät. Die letzte Stunde: Rollenspiel. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
+    "steuerung": [
+     "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, Esc oder P = Pause.",
+     "Touch: Steuerkreuz links, Knöpfe A, B und X rechts, Pause oben.",
+     "Gamecontroller: Stick oder Steuerkreuz, A = Aktion, B oder X = Zweitaktion, Y oder RB = Spezial, Start = Pause.",
+     "Dachduell zu zweit: WASD mit F, G, H gegen Pfeiltasten mit J, K, L – oder zwei Controller."
+    ],
+    "tipps": [
+     "Kupferkalle: Spring nie einfach auf Gegner. Erst der Dampfstoß in der Luft bläst sie weg.",
+     "Moorlicht: Panzerkäfer liegen nach einem Glockenschlag kurz auf dem Rücken.",
+     "Die letzte Stunde: Drück A, wenn sich der Kreis schließt – dein Treffer wird um die Hälfte stärker."
+    ]
+   },
+   "size": 325912,
+   "files": 14,
+   "offline": true,
+   "cloud": {
+    "game": "retro-suite",
+    "prefix": "retroSuite.,anmacha-gameach.retro-suite"
+   },
+   "trailer": null
+  },
+  {
    "id": "tausend-banner",
    "title": "Tausend Banner – Krieger der Drei Höfe",
    "desc": "Einer gegen tausend: 3D-Schlachten-Action in einem erfundenen alten China mit Hunderten Soldaten auf dem Feld. Elf Helden mit acht Waffenarten, Ketten aus Schlag und Wucht, Drachenzorn, Block, Rolle und Schlachtross. Drei Feldzüge und elf Heldenwege mit zusammen 48 Schlachten auf 10 Karten: Lager erobern, Tore öffnen, Offiziere besiegen, Verbündete retten. Online zu zweit über zwei Geräte oder am geteilten Bildschirm. Dazu seltene Waffen mit Eigenschaften, Tagesaufträge, Schlacht des Tages, Prüfung mit 1.000 Gegnern, endlose Wellen und Schmiede. Handy, PC, TV und Controller.",

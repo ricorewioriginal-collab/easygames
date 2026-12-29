@@ -545,6 +545,20 @@ window.EASYGAMES_GUIDES = {
  },
 
 
+ "retro-suite": {
+  "anleitung": "Die Retro Gamesuite ist ein Regal mit sechs eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du im Regal ein Modul, danach öffnet sich das Titelmenü des Spiels. Kupferkalle: Jump'n'Run mit Dampfstoß. Sturmkiel: Rennen mit Segelgleitern. Moorlicht: Abenteuer mit drei Schreinen. Korallenstern: Tiefsee-Shooter. Dachduell: Kampfspiel, auch zu zweit an einem Gerät. Die letzte Stunde: Rollenspiel. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
+  "steuerung": [
+   "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, Esc oder P = Pause.",
+   "Touch: Steuerkreuz links, Knöpfe A, B und X rechts, Pause oben.",
+   "Gamecontroller: Stick oder Steuerkreuz, A = Aktion, B oder X = Zweitaktion, Y oder RB = Spezial, Start = Pause.",
+   "Dachduell zu zweit: WASD mit F, G, H gegen Pfeiltasten mit J, K, L – oder zwei Controller."
+  ],
+  "tipps": [
+   "Kupferkalle: Spring nie einfach auf Gegner. Erst der Dampfstoß in der Luft bläst sie weg.",
+   "Moorlicht: Panzerkäfer liegen nach einem Glockenschlag kurz auf dem Rücken.",
+   "Die letzte Stunde: Drück A, wenn sich der Kreis schließt – dein Treffer wird um die Hälfte stärker."
+  ]
+ },
  "wolkenhopser": {
   "anleitung": "Wolkenhopser ist ein Endlos-Springspiel: Hopsi springt von allein, sobald er von oben auf einer Plattform landet – du steuerst nur links und rechts. Wer am Rand rausläuft, kommt auf der anderen Seite wieder rein; wer unten aus dem Bild fällt, verliert. Plattformen: grün normal, blau beweglich, gestrichelt verschwindet nach einem Sprung, braun mit Riss bricht weg. Federn und Trampoline schießen dich hoch, 🧢 Propellermütze und 🚀 Raketenrucksack lassen dich fliegen, 🫧 Schutzblase rettet einmal. Monster besiegst du durch Draufspringen oder Abschießen; schwarze Löcher ziehen dich an. Mit Münzen schaltest du 8 Hopsis frei. Gebiete: Blumenwiese, Wolkenmeer, Abendhimmel, Sternennacht, Weltall. Modi: Spielen, 📅 Tagesrekord (eine Welt pro Tag für alle) und 🌐 Online-Rennen (alle springen gleichzeitig durch dieselbe Welt, jeder auf seinem Gerät; per QR-Code oder Link von überall).",
   "steuerung": [
