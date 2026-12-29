@@ -1015,7 +1015,7 @@ export class App {
       document.body.classList.add('in-match');
       const wait = setInterval(() => {
         if (this.game !== game) return clearInterval(wait);
-        if (game.session.latest) {
+        if (game.warmed && game.session.latest) {
           clearInterval(wait);
           this.screen?.remove();
           this.screen = null;

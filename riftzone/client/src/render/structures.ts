@@ -199,6 +199,8 @@ export class StructureView {
   private readonly geos: Record<string, THREE.BufferGeometry> = {};
   private readonly mats: Record<string, THREE.Material | THREE.Material[]> = {};
   /** echte Natur geladen */
+  /** Bäume und Autos sind geladen und eingesetzt */
+  readonly ready: Promise<unknown>;
   private real = false;
   private realCars = false;
   viewDistance = 600;
@@ -310,15 +312,16 @@ export class StructureView {
     this.mats.chest = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: 0x332200, emissiveIntensity: 0.6 });
     this.buildAll();
     this.buildTrims(trims);
-    loadNature(this.geos)
+    const nature = loadNature(this.geos)
       .then((m) => this.applyNature(m))
       .catch((e) => console.warn('Natur nicht geladen', e));
-    loadParkedCars()
+    const cars = loadParkedCars()
       .then((m) => {
         this.realCars = true;
         this.applyNature(m);
       })
       .catch((e) => console.warn('Autos nicht geladen', e));
+    this.ready = Promise.all([nature, cars]);
   }
 
   /** Bäume, Felsen, Büsche durch echte Modelle ersetzen (sobald geladen). */
