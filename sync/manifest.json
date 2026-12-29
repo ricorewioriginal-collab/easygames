@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "5793dd87abc8",
- "generated": "2026-12-29T17:16:01+01:00",
- "commit": "4d423971529713b25b864b88ffc1eda1df50a54c",
+ "version": "cdf07a3187ca",
+ "generated": "2026-12-29T20:38:40+01:00",
+ "commit": "3702401cd4bf9cfe079ac2820074a2e8b915fe36",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15153,8 +15153,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 22921,
-   "h": "9f9283e0777f9d4e6f33c9dc02b47607c507b4bf27686f598f119bb193d83c38"
+   "s": 23057,
+   "h": "b70abd75350480675f144911833fd2bda9db4329a733168f1e5cbe9e6358703c"
   },
   {
    "p": "guides/rico-flap.json",
@@ -19147,6 +19147,216 @@
    "h": "1ba7b660aafe31671a91aa21859597f9d3073dcc6df800e0908b92de2bc2630a"
   },
   {
+   "p": "retro-suite/gfx/schneider/boden_dornen.webp",
+   "s": 21242,
+   "h": "8a398421cd9945d9483d766daae457001f85f34ee22748e90bf6074fffe43797"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boden_holle.webp",
+   "s": 23360,
+   "h": "0fa82db552c3d5bf6f36ba30c252deccc6af2320a39ea9443c8bceeae103fed1"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boden_knusper.webp",
+   "s": 23524,
+   "h": "8ec87d48cb4523542e5588a54b3e44626c20c2037854ba53b796bb7c2c1b9778"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boden_raeuber.webp",
+   "s": 22520,
+   "h": "08e8b05a3a8bf72f8e2d7950b79d34ee0972d2b61a2e0ac525ceba2438f2b4fd"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boden_riesen.webp",
+   "s": 23346,
+   "h": "8294f78702772acf10d5fc32ad9c8c7b6b195f51e833a33b7d79ddb5f167050f"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boss0.webp",
+   "s": 34666,
+   "h": "929f173e5aa9e4c5d398379c405df77d1f63a5f499f367ba41904fed4d2ff5a7"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boss1.webp",
+   "s": 32094,
+   "h": "fd342ae75c173dfdfc56f56d66c1443cf37c1ab1b40a7e4eb6d94ecb4e155d6e"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boss2.webp",
+   "s": 48424,
+   "h": "90bb72dc45253e682b01dfa3f7bb9280759b6d1e5771543b6ebbddba3dc8d758"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boss3.webp",
+   "s": 38790,
+   "h": "dca6be8085ee98ca3c394fbd22e101614338b7dda549365ef794c3d2b1069349"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/boss4.webp",
+   "s": 39650,
+   "h": "41dcb19e420a3dd8e0f15a7c50854a975b30a196c1b281fc2757cd1a65dde24a"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/dornen1.webp",
+   "s": 46568,
+   "h": "aad08cde753e19f1eb7007e805b01ea6840e64f6c956d076087cedf721f498ce"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/dornen2.webp",
+   "s": 74028,
+   "h": "82b7af96686f4c81270f9f0c86e731f8bc7e2574c5cb73f431db83a4d3bbe8d5"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/dornen3.webp",
+   "s": 79578,
+   "h": "54ec0fae60847d348dd1c86c81eb4749651057d1f0f6cdec5f44d23e44368601"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/held.webp",
+   "s": 57190,
+   "h": "d911558d966710102857879150f15e94f7f91278036c8906b8f1959c247e4dca"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/himmel_dornen.webp",
+   "s": 7518,
+   "h": "b75d82195e2115405c3bad8f2c8e7021273ef57421f1755e2497036d84eb7101"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/himmel_holle.webp",
+   "s": 4558,
+   "h": "f7f7849bd636d5b6e85e791513e215d72df58ac8e9ea4e715e6b8d5d6c114f6a"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/himmel_knusper.webp",
+   "s": 8468,
+   "h": "cef2128a8509f89cebc822e839a858eedfd6bdc20937dd83e37b74786b575d36"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/himmel_raeuber.webp",
+   "s": 5060,
+   "h": "1236dd09133d385e99662670692f288d2ef5fd199ce6899b47af17f67a783f9e"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/himmel_riesen.webp",
+   "s": 4024,
+   "h": "729e6f57df49f14d062d44d6a6903554342e3b323759a8517cac921fd33c889d"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/holle1.webp",
+   "s": 64852,
+   "h": "a129f6d0975d3f29febd7a5f06d7ae72c29192c9258169d27cf763eb32b39e0e"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/holle2.webp",
+   "s": 80500,
+   "h": "4ed9fb482e868346de6146accaff401fc978a1a2de9418e2714e6eb7821a22d9"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/holle3.webp",
+   "s": 94396,
+   "h": "b953b82efe7d9daaf16b7d43f2b026ec990a060190ef4bace58d777d234a18d0"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/index.json",
+   "s": 1019,
+   "h": "fbde3b67565db6b9af23c5f8d5cc230e46ffd4364b6535ae268db784095d7d1b"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/kante_dornen.webp",
+   "s": 7324,
+   "h": "d98e494e3f2f8dcb60b05414af78d21b6cec4320b4bb48b978a20a24ab4a5b9d"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/kante_holle.webp",
+   "s": 4292,
+   "h": "a7f47f900bb411f8060a7c8d6e2fd4af08bdca44f8d9d76e1ce26c29c0027859"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/kante_knusper.webp",
+   "s": 4004,
+   "h": "c3c5223b816b5e9e21b45c2d5d56c17f48bacbe3bc9a653b759438b0446b4485"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/kante_raeuber.webp",
+   "s": 11226,
+   "h": "31de956e25a61f3553d9ed73b72688d609dc85d6272e653d9d1f7e7d1d26a27b"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/kante_riesen.webp",
+   "s": 5422,
+   "h": "907d3673e71c6f408fcd04016fca2e0fa9ffab6035b6a902a1574d8d05ef5f80"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/knusper1.webp",
+   "s": 52558,
+   "h": "5f5815ae6b3579ada9648d42de70ca69fa8a4b4664f3252b3f4f962170aaf8a3"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/knusper2.webp",
+   "s": 70168,
+   "h": "b3bc58a36a11b1f322b5005b9d035b828a3dd4ee66fa61663413ab1906ab74e6"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/knusper3.webp",
+   "s": 94614,
+   "h": "9c9d206788a33c039c8facfe6dc51127315ede6216be00b7996fac6792c2e522"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/lebkuchen.webp",
+   "s": 4202,
+   "h": "4c5aea982a215c33ad63339902ada36918634d3afbded5c68af0e548c4556e9d"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/raeuber.webp",
+   "s": 4132,
+   "h": "7000c8f7b447663d84342d5efed114847f0c692fbd83a37eb5f9d4ce4b2df67a"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/raeuber1.webp",
+   "s": 55100,
+   "h": "1a7a44decc2426b38275b24490d4b8cd314cfd31b16b5d4f3ce423cbe7bd87ce"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/raeuber2.webp",
+   "s": 96472,
+   "h": "9dfbdac87ceea53ef4c6ff1de2cbab8bfeb39caf6618c96bdc263709c64c879f"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/raeuber3.webp",
+   "s": 88218,
+   "h": "ecb8132ff39ca7f3c57113a8307c5a07f12ab928ac499f9bb4760271a53805e8"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/riesen1.webp",
+   "s": 76690,
+   "h": "419de204825b34580087170c32c8500013131b706f073c8b0bc7782b7ed4976c"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/riesen2.webp",
+   "s": 71966,
+   "h": "16f3fda134c8ef3400cbcab2d36e081c1aa5c737a2eec2b13b83da5d79d9f197"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/riesen3.webp",
+   "s": 73894,
+   "h": "0df3ca4dbfdd16e5cb6bb42c728f3cce6d2ddb95923e7d8eac5b64f40e754904"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/titel.webp",
+   "s": 40696,
+   "h": "0c9fa834a4ad4b4404b7a4aa041ad1802521cdb90c52515d5af5de18188ad889"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/wache.webp",
+   "s": 4406,
+   "h": "16dd05675eb64d2cec8a6e06761c8745c8053a829619755c5904499b1c44023a"
+  },
+  {
+   "p": "retro-suite/gfx/schneider/zwerg.webp",
+   "s": 5080,
+   "h": "4818eacbb3171073489423e14572913d079b42a0edacbd1e0e8549f8f3cfca0a"
+  },
+  {
    "p": "retro-suite/gfx/tapir/aschenmaus.webp",
    "s": 2530,
    "h": "00514a4d33316528ec9b56bb0c37311c4106d2064b59c45c1c145b5ccb77ee15"
@@ -19743,8 +19953,8 @@
   },
   {
    "p": "retro-suite/index.html",
-   "s": 10029,
-   "h": "a6a7dcf7759c961d0feffe5c1e7ca984f23a223a8e81f563881ed9356aff399e"
+   "s": 10075,
+   "h": "0075d4ff5c2b8f2120cb3b73d0952f499a2aeb851cd0187f8b19eb4b4665ff13"
   },
   {
    "p": "retro-suite/js/app.js",
@@ -19788,8 +19998,8 @@
   },
   {
    "p": "retro-suite/js/games/huepfwelten.js",
-   "s": 27890,
-   "h": "856ae14bd11bd71375fa938fb6607489bc2fe0b29de63554170c1ed7d42d18a5"
+   "s": 21164,
+   "h": "be27e063db57eabd158790ecc7df58e319758a47aae533f5244cb239ba591a9a"
   },
   {
    "p": "retro-suite/js/games/kellerlicht.js",
@@ -19827,6 +20037,11 @@
    "h": "3d99c728fcbeac40eba3e5b039b786ca02a9155cb5304671e27a30039b72ed05"
   },
   {
+   "p": "retro-suite/js/games/schneider.js",
+   "s": 6089,
+   "h": "4ea4c969a3b4c7d0fd96408a36b743492e05a56f43209945b87d1a80e87b0c33"
+  },
+  {
    "p": "retro-suite/js/games/stunde.js",
    "s": 43846,
    "h": "c8a12ae8006de19e178eb42d6dc49e599a012860a4e65497fcf30323c31f9400"
@@ -19858,8 +20073,8 @@
   },
   {
    "p": "retro-suite/js/welt.js",
-   "s": 55086,
-   "h": "72717588ea60c2eadef2adc47c5e3804558dc706d9d5e351e473706d42f9f330"
+   "s": 62101,
+   "h": "5534ee679b8d8979e7914157c626c6bd4575f4d42826ba2b730320d9cdafe6c6"
   },
   {
    "p": "retro-suite/manifest.webmanifest",
@@ -27544,7 +27759,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249261,
-   "h": "1243f0f2c48aaa5a422b638807fbabf78aa8b70661903798635ba0a3ab7bad29"
+   "h": "8a3a74f92283d73619f175a30447de1fb1cbecbc86f8222a03f8769c2231c0ec"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
