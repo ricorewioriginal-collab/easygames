@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "8de887c1b207",
- "generated": "2026-12-29T21:00:47+01:00",
- "commit": "8d1edfe3b17899602e23b6d7db53b67aee2c85ca",
+ "version": "348a9ac0de9b",
+ "generated": "2026-12-29T21:04:12+01:00",
+ "commit": "cc1101faec42a7acc0cdfda9254bdac8d02be4ee",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14773,8 +14773,8 @@
   },
   {
    "p": "games.js",
-   "s": 55333,
-   "h": "a0d4b66ea66c04df33b7cd1513cbf733a88d0872c626b66a8b70b666945d2e5d"
+   "s": 55377,
+   "h": "fcbf6090d918ffe16d31e95727328d82d6978981e23607c0df37d071da1df06d"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14853,8 +14853,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173455,
-   "h": "cc7a25a33f5e2715471aa6edc8221c4cf5aba87cb976b43aae9371f9ae6dc561"
+   "s": 173475,
+   "h": "142c009531e6abbabdc7ae718dc4ae3b2c1e669f0245e006f94c8d15bb05d107"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -15153,8 +15153,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 22787,
-   "h": "353ea0af82dfe33793d2bb5226c312195b64c7530dc00c2964713728087b0814"
+   "s": 23344,
+   "h": "a04e4971e408d6019835e54912f99985e246ce07d25ce01a2d14cdabcdef8802"
   },
   {
    "p": "guides/rico-flap.json",
@@ -20072,6 +20072,31 @@
    "h": "278b9f140587d3eb4bf20ece90bed7d51dae0cf3c9c4e02a07af3952227607aa"
   },
   {
+   "p": "retro-suite/gfx/pippa/funke.webp",
+   "s": 736,
+   "h": "dd40be44cb96ad852cb576bb07b4f52b140e5068719e2b0fbe5356bcc5f3cb61"
+  },
+  {
+   "p": "retro-suite/gfx/pippa/held.webp",
+   "s": 62954,
+   "h": "7db857e357881cd792eb34dda73ef46e66a972a43597dad1135f8c95fb4eef59"
+  },
+  {
+   "p": "retro-suite/gfx/pippa/index.json",
+   "s": 390,
+   "h": "5918b634632c4aa169539a319d6ef945a5643439c875940b84fad09d852d7ae3"
+  },
+  {
+   "p": "retro-suite/gfx/pippa/kugel.webp",
+   "s": 7704,
+   "h": "f046c18a0722651ed43a275c06797ad7d6c7cd6c2936fe16a23a8239046da24d"
+  },
+  {
+   "p": "retro-suite/gfx/pippa/schub.webp",
+   "s": 878,
+   "h": "025649ab52e96c87f7e6078c3c8c559195523f2788f169a34b0dc57605daf50c"
+  },
+  {
    "p": "retro-suite/gfx/schneider/boden_dornen.webp",
    "s": 21242,
    "h": "8a398421cd9945d9483d766daae457001f85f34ee22748e90bf6074fffe43797"
@@ -21103,13 +21128,13 @@
   },
   {
    "p": "retro-suite/index.html",
-   "s": 10121,
-   "h": "eaaeee8e3de2282fd7ff47c009fcf5b71292b38cc00093452ec0a818c9c10785"
+   "s": 10169,
+   "h": "35155233f6ea52fbe9b0ae872ea30eaeedd74ca9bf42cc270bbb51996a057058"
   },
   {
    "p": "retro-suite/js/app.js",
-   "s": 24142,
-   "h": "5ebc4b62687b6652ff57e94b5223870a5a47eae83aff1345a47be784860b22b8"
+   "s": 24236,
+   "h": "0703d6f8e79408deaeab3e9419bc086bf57cb7b10ee702110e4f63b1054be491"
   },
   {
    "p": "retro-suite/js/core.js",
@@ -21120,6 +21145,11 @@
    "p": "retro-suite/js/games/blechsturm.js",
    "s": 22287,
    "h": "e86cb533504fcf998dccee7f33975800549f1eeebfdedb003bae811469fc4e9c"
+  },
+  {
+   "p": "retro-suite/js/games/blitz.js",
+   "s": 19560,
+   "h": "2b452dbb4c61ff88e694fddb7355ca748cdcc3a5df8a33aaf70a2c1ba440824f"
   },
   {
    "p": "retro-suite/js/games/brausebande.js",
@@ -21228,8 +21258,8 @@
   },
   {
    "p": "retro-suite/js/welt.js",
-   "s": 62192,
-   "h": "6fb0160757f22e30414c858e6a1e9f1b9edb1cde262e2db62a3377585754f1b3"
+   "s": 62217,
+   "h": "b000185ddbc7313edf83a027cbd80f0f0cb7912bc712e29b2aef6b2fb45274b1"
   },
   {
    "p": "retro-suite/manifest.webmanifest",
@@ -29663,8 +29693,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249326,
-   "h": "1436e3eb30145450b2ffb70d386ef923e895665f16c157672feba8c2e4aea8a1"
+   "s": 249390,
+   "h": "e1d5306b9e4355de2fc04a81a7839e02f3f6b66a473949ac599614bb959a8fe4"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
