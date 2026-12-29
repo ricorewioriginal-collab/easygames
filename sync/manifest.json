@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "815e3b4302e1",
- "generated": "2026-12-29T20:40:39+01:00",
- "commit": "967a6dc4ef3e3e41bbe3718bfb08f201723d0258",
+ "version": "b33b69eddca2",
+ "generated": "2026-12-29T20:45:26+01:00",
+ "commit": "1cacc2bebec80c3b169fc4597e2fd0c519189597",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15153,8 +15153,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 23057,
-   "h": "b70abd75350480675f144911833fd2bda9db4329a733168f1e5cbe9e6358703c"
+   "s": 23103,
+   "h": "5ef4311d3802d8bca655a5d5db299a4d90651eeb46f413b2731babfc4bcb96b4"
   },
   {
    "p": "guides/rico-flap.json",
@@ -19147,6 +19147,221 @@
    "h": "1ba7b660aafe31671a91aa21859597f9d3073dcc6df800e0908b92de2bc2630a"
   },
   {
+   "p": "retro-suite/gfx/lampe/basar1.webp",
+   "s": 26174,
+   "h": "dfb810030293cfa225b81d8bba5f81773c5918ccdb5705a3ac20a5cc30af63ee"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/basar2.webp",
+   "s": 28282,
+   "h": "3481ab7d36da5a7c214349db4b098a98550655b9ef3a89989ba9a3111e80fba8"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/basar3.webp",
+   "s": 32344,
+   "h": "af75e8fd2b89e948686bffdcddf78f328d8a17287e69c1e71adf140995d8c1da"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boden_basar.webp",
+   "s": 21270,
+   "h": "6eb1277f02e5c91664d6561711701c62fed6d9adebf6b1bb8abb658034ae7a4b"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boden_oase.webp",
+   "s": 22594,
+   "h": "c26311d2dc4da9037c7bec24c1801f9fc98662606ed830b533e7a1d8f12c2e56"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boden_palast.webp",
+   "s": 21238,
+   "h": "140b569b2ff779e2354e17e1585a568f780df29f04a8645355067fd049433fa6"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boden_schatz.webp",
+   "s": 23336,
+   "h": "929e2b1d1b3e0cf81e56b36e298a6a5ed8e2c5bd95c210652de25774a9858f02"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boden_sturm.webp",
+   "s": 21904,
+   "h": "bfa6da9735d86bcee9a2c26d04309da7f0d137738bf92b1426570733050d2cf8"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boss0.webp",
+   "s": 38056,
+   "h": "93bc4b23a26b057beb9d1c3f99920b909abd24d91d03068217603dbf52118ee6"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boss1.webp",
+   "s": 155588,
+   "h": "61d8332bb23ee79bd0ffef4bee5ebd5895a6fd5a67d60a5cf674516d99d74154"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boss2.webp",
+   "s": 38834,
+   "h": "936697e276625be0e8882acc0080ebdd3707b8afd76a898532d09b4333e0c875"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boss3.webp",
+   "s": 38080,
+   "h": "d86b852cc1ff403fb0de81adb6de5a6a83b1798f0a6a4f744f883fa971ceb8fa"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/boss4.webp",
+   "s": 43338,
+   "h": "14cc95cddd8dc2ee8af2109403bef0c164ccee67db1191ce72afcc5b2e1a1cf3"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/dieb.webp",
+   "s": 4010,
+   "h": "ed6fa2aac70fa6ed8eb51bf427d5bd5f5f069c237a989b13a7910ab521c58747"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/held.webp",
+   "s": 52480,
+   "h": "46341ddf70670c5c5e430760445c8ca1cc1d16d88810c0362a65b4b5f3605cfc"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/himmel_basar.webp",
+   "s": 5242,
+   "h": "077475e5a3e2897e8248db8bf973d9afe7ad4710a5fdc31f2768d78a0a091d4c"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/himmel_oase.webp",
+   "s": 8530,
+   "h": "51bcbdf9e5364461cbdc30c3249e0b95e6741f86f890d3c49fe7efc4e7ff2184"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/himmel_palast.webp",
+   "s": 6946,
+   "h": "8542aac45760ecd127b1e0eb014ad89aa750e4bc0672c58975bd58d5cd8288e9"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/himmel_schatz.webp",
+   "s": 450,
+   "h": "c8300b218538d65cafa19b8781e9b83dbf273cade95974ccc3132625507461c1"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/himmel_sturm.webp",
+   "s": 5168,
+   "h": "124420dd19688b3fdbb82d2495862d8eaa76b06c0ef9a03deef7f730f41514c8"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/index.json",
+   "s": 1283,
+   "h": "5d0739986819ada87092d5f7819372d98272086e4fad402a7b2edf6fe8af329e"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/kante_basar.webp",
+   "s": 6720,
+   "h": "a8a7c49ebad5252807a72138cd0ecb85611131c98a9c00d6d79fb6384742c373"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/kante_oase.webp",
+   "s": 11228,
+   "h": "1d8fbd40e0cb98f996db7712306ac4105f6217e6f1a1bec89ac857cdb6484de1"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/kante_palast.webp",
+   "s": 5244,
+   "h": "b0d1825cf734e5b17aa94b60d3b86f65ee9a6b5cd604509877b74594bc0a89d1"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/kante_schatz.webp",
+   "s": 5420,
+   "h": "336f1ecd5fc89a7a1d2d33fa03bda1dbcb483bf59816a85ec76ac03234d124c8"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/kante_sturm.webp",
+   "s": 6042,
+   "h": "daa4f5b985572f06cf99516d70faff88a1e2a13a18798a0e419fdf1545e24d5e"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/mumie.webp",
+   "s": 3736,
+   "h": "d7eed7b6a776e78ec9a10b6b385dd698db253e80f28c46361f8adafe4a54286b"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/oase1.webp",
+   "s": 62664,
+   "h": "b809b22b67853a74f44e136e5b46f37cfa356cfceaaf4359194894c2c9eccab4"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/oase2.webp",
+   "s": 43420,
+   "h": "07296ccd41ce20fa63c68a69c7e34807d974675ffcbd463be2410fb271b9010f"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/oase3.webp",
+   "s": 62480,
+   "h": "6729ca8f40fd793f307bb452cc9ef3d4f285b4e37dd145fff7cc4f52ccf37352"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/palast1.webp",
+   "s": 31912,
+   "h": "e2963c4344003b6e95e48e29e8ba6f6375db852b7da9da83d1e35b369959f1fc"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/palast2.webp",
+   "s": 51906,
+   "h": "6091b10cff9e7182c49063ef9079a3908a3d9eb092b8eef7edfc0fc4c3243330"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/palast3.webp",
+   "s": 65316,
+   "h": "905d04c84149aa4e9ff40083066b3d77d7c82494f1930b7acdd3e1646b5cfcd0"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/palastwache.webp",
+   "s": 4890,
+   "h": "e360e5e1aa3e4d6d9937c10c9bc0bab0e0b05aa5303ca610bc3f3e685faa8717"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/sandschlange.webp",
+   "s": 4480,
+   "h": "3fa633238a0e04f642744d6190739e862f6f71bbe03bacc0cf12c82edf14c32c"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/schatz1.webp",
+   "s": 34030,
+   "h": "94c7aec01bb9113065762ded3537fb91c91b9b058ee9f84af4a52496932423ea"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/schatz2.webp",
+   "s": 53320,
+   "h": "e94e862429e1d8643bdd71942fa1288bfc7fd9e5f6c7609e8492035a1abdd680"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/schatz3.webp",
+   "s": 53438,
+   "h": "3a9a462acb6af06dfceca40cd55b02fbad9912af4d3e56ebc1b595bfb62ffb19"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/skorpion.webp",
+   "s": 4740,
+   "h": "ff79c1a269b68ef5397d71105f769e6c1facdbf362c5fcfa18300c2603cbe609"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/sturm1.webp",
+   "s": 69270,
+   "h": "d475d00197b102309d020ea48d3ac946185686d1b80bfad888a8db9ee90903ff"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/sturm2.webp",
+   "s": 50528,
+   "h": "ec17666e659a207e4a8588d650e2fd034b8e1e727aea4b4ab2e9ded1854f631e"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/sturm3.webp",
+   "s": 72906,
+   "h": "9f6501d2188f28c30a3453a84b80efc6fbc3e1027e2d1ad4f1ac31019909a1de"
+  },
+  {
+   "p": "retro-suite/gfx/lampe/titel.webp",
+   "s": 32906,
+   "h": "278b9f140587d3eb4bf20ece90bed7d51dae0cf3c9c4e02a07af3952227607aa"
+  },
+  {
    "p": "retro-suite/gfx/schneider/boden_dornen.webp",
    "s": 21242,
    "h": "8a398421cd9945d9483d766daae457001f85f34ee22748e90bf6074fffe43797"
@@ -19953,8 +20168,8 @@
   },
   {
    "p": "retro-suite/index.html",
-   "s": 10075,
-   "h": "0075d4ff5c2b8f2120cb3b73d0952f499a2aeb851cd0187f8b19eb4b4665ff13"
+   "s": 10117,
+   "h": "5572941d221c056f215133c2e45f6d14e326b3b303d1edfacfb8adffc9c4c637"
   },
   {
    "p": "retro-suite/js/app.js",
@@ -19998,8 +20213,8 @@
   },
   {
    "p": "retro-suite/js/games/huepfwelten.js",
-   "s": 21164,
-   "h": "be27e063db57eabd158790ecc7df58e319758a47aae533f5244cb239ba591a9a"
+   "s": 14525,
+   "h": "98620bbc5c0da58d5b4b8e581dc3d5a3c5af6896d221c7ad56cc275f245bdd6c"
   },
   {
    "p": "retro-suite/js/games/kellerlicht.js",
@@ -20025,6 +20240,11 @@
    "p": "retro-suite/js/games/kupferkalle.js",
    "s": 28851,
    "h": "e1f12c8ec150841d04c47408df83565289092495b397397575b8765dd5472598"
+  },
+  {
+   "p": "retro-suite/js/games/lampe.js",
+   "s": 5979,
+   "h": "8f6f742d6661f73e1d6ef93d487b2ec670a4f3c51dae7d532d466ef990b3abaf"
   },
   {
    "p": "retro-suite/js/games/moorlicht.js",
@@ -20073,8 +20293,8 @@
   },
   {
    "p": "retro-suite/js/welt.js",
-   "s": 62103,
-   "h": "8d734f8c95887c74bfb3e68febadc92627ffe2d5a0e71df0b67ae1e50bc22828"
+   "s": 62127,
+   "h": "cf41d47b4630a4658463385079f2ac5dadb74b867e8b9185193a427629ce2161"
   },
   {
    "p": "retro-suite/manifest.webmanifest",
@@ -28509,7 +28729,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249325,
-   "h": "bba920368f5823af841b3581fb0095f81cd9cb71a4fb16d4a8bf49f9450dc16b"
+   "h": "6f799c9df0b417c48e0fc93d054799edbe1f4737d801572df6869bf480bc1f5a"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
