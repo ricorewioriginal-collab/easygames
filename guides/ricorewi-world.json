@@ -383,7 +383,7 @@
   {
    "t": "Steuerung wie auf der Konsole",
    "p": [
-    "Auf dem Handy liegen rechts ruhige, durchsichtige Tasten: groß die Aktion, daneben Springen, darüber Befehle, Emotes und Chat. Handy und Menü sitzen oben rechts. Am Controller: A Aktion, B Zurück, X Springen, Y Emotes.",
+    "Auf dem Handy liegen unten rechts nur noch die Tasten, die du ständig brauchst: groß der Angriff, daneben Springen und darüber die Aktion, sobald etwas in der Nähe ist. Oben rechts sitzen Handy und „Mehr“ (drei Punkte): Tanzen, Durchblick, Waffe, Karte, Chat, Radio, Mitspieler, alle Befehle und Menü. Am Controller: A Aktion, B Zurück, X Springen, Y Emotes, rechter Stick gedrückt Durchblick.",
     "Im Kinosessel (RicoReWi Kino und ESC-Kino) schaust du automatisch auf die ganze Leinwand, egal in welcher Reihe du sitzt. „🎥 Kamera frei drehen“ schaltet zurück auf die normale Ansicht."
    ]
   },
@@ -889,6 +889,39 @@
    "p": [
     "Mateo Reyes triffst du am Strand, Valentina Cruz an der Werkstatt am Kiez. Beide haben eine eigene Geschichte in fünf Teilen. Am Ende steht Freundschaft oder, ab 18, Liebe. Als Paar findest du die beiden im Handy unter „Herzen“."
    ]
+  },
+  {
+   "t": "Durchblick: die Stadt hacken",
+   "p": [
+    "Halte dein Handy hoch und schalte die Stadt um. Einschalten mit Taste H, am Controller mit dem rechten Stick, auf dem Handy unter „Mehr“. Schau etwas an und wähle mit 1, 2, 3 oder tippe darauf."
+   ],
+   "list": [
+    "Ampeln: alles auf Rot oder die Kreuzung überlasten.",
+    "Kameras: hindurchschauen und Gegner markieren.",
+    "Poller: Straße für Verfolger sperren.",
+    "Gullys: Dampfstoß. Stell dich darauf und du fliegst hoch.",
+    "Trafos: Stromausfall, danach verliert die Polizei deine Spur.",
+    "Autos: Alarm, ferngesteuert losfahren, im Action-Modus auch überhitzen.",
+    "Leute: kurzer erfundener Steckbrief, Radio auf die Kopfhörer, Fehlalarm. Echte Mitspieler und das Team bleiben außen vor."
+   ]
+  },
+  {
+   "t": "Werkstatt „Lack & Weg“ und Garage",
+   "p": [
+    "Fahr mit einem Auto in die Werkstatt im Norden und drück Aktion. Du wählst Lack, Oberfläche, Streifen, Felgen, Neon, Scheiben, Spoiler, Dachaufbau, Hupe, Motor, Panzerung, Hydraulik und Auspuff-Flammen.",
+    "Bis zu sechs umgebaute Autos stehen in deiner Garage. Über Handy → Garage steht das Auto neben dir. Unter Handy → Leibwache rufst du Verstärkung."
+   ]
+  },
+  {
+   "t": "Chaos im Action-Modus",
+   "p": [
+    "Autos verbeulen dort, wo es kracht, Scheiben reißen, Teile fliegen. Rote Fässer explodieren, Hydranten sprühen Wasser. Wer Unfug an Unfug reiht, erhöht den Chaos-Zähler und bekommt am Ende Funken.",
+    "Waffen gehen überall in der offenen Stadt. Nur im Regenbogenviertel mit dem Kiez und im Märchengarten bleiben sie stecken, in Clubs und Räumen gilt Hausrecht."
+   ],
+   "list": [
+    "Entenwerfer, Schrumpfstrahl, Konfettikanone und das Schwarze Loch gibt es im Waffenladen.",
+    "Aus dem Sprint zuschlagen: Ansturm. In der Luft zuschlagen: Bodenschlag."
+   ]
   }
  ],
  "ratgeber": [
@@ -1070,6 +1103,14 @@
     "Werde zuerst Bürgermeister oder Bürgermeisterin und wähle „Faire Löhne“. Danach zahlen alle Berufe 40 Prozent mehr.",
     "Auf dem Schiff bekommst du Essen, Dusche, WC und Schlaf umsonst.",
     "Kleine Reviere im Tanzduell holen ist leichter als im Bandenkampf."
+   ]
+  },
+  {
+   "t": "Polizei abschütteln",
+   "list": [
+    "Poller hinter dir hochfahren, wenn ein Streifenwagen folgt.",
+    "Stromausfall am Trafo auslösen und in eine Nebenstraße abbiegen.",
+    "Der Durchblick-Akku lädt sich von selbst wieder auf."
    ]
   }
  ],
@@ -1264,6 +1305,12 @@
    "p": [
     "Ventile im Maschinenraum in der Reihenfolge Rot, Blau, Gelb, Grün schließen. Danach mit dem Aufzug zu Deck 4 und das Schiff 24 Sekunden in der grünen Mitte halten."
    ]
+  },
+  {
+   "t": "Die drei Server",
+   "p": [
+    "Die Server stehen in Neo City, am Südplatz und westlich der Innenstadt. Im Rätsel drehst du die Leitungen, bis der Strom von links oben nach rechts unten fließt. Fang am Blitz an und arbeite dich Feld für Feld vor."
+   ]
   }
  ],
  "faq": [
@@ -1378,6 +1425,10 @@
   {
    "q": "Sind die Parteien, der König und die Bundeswehr-Figuren echt?",
    "a": "Nein. Alle Personen, Parteien und das Königshaus sind frei erfunden."
+  },
+  {
+   "q": "Wie höre ich auf zu tanzen?",
+   "a": "Tippe auf „Aufhören“, wähle „Tanz beenden“ oder lauf einfach los."
   }
  ]
 }

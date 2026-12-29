@@ -84,7 +84,7 @@
   function blood(x, y, z, n, dx, dz) { if (gore()) { burst(x, y, z, n, '#a00814', 2.6, { dx, dz, size: .11 }); burst(x, y, z, n >> 1, '#5a0209', 1.6, { dx, dz, size: .17 }); } else burst(x, y, z, 6, '#ffffff', 1.6, { size: .1, life: .35 }); }
   function tracer(a, b, col) { const d = b.clone().sub(a), l = d.length(); if (l < .3) return; const m = new T.Mesh(new T.CylinderGeometry(.018, .018, l, 5, 1, true), new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(2.2), transparent: true, opacity: .75, depthWrite: false, toneMapped: false })); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); G.area.group.add(m); fx.push({ o: m, t: 0, life: .09 }); }
   function boom(x, y, z, r, mine) {
-    burst(x, y + .5, z, 70, '#ff8a2a', 9, { glow: 2.4, size: .9, life: .9, grav: 2 }); burst(x, y + .5, z, 40, '#ffe08a', 6, { glow: 2.8, size: .6, life: .5, grav: 0 }); burst(x, y + 1, z, 34, '#222428', 3.6, { size: 1.7, life: 2.2, grav: -1.4 }); noise(1.1, 900, .7);
+    burst(x, y + .5, z, 70, '#ff8a2a', 9, { glow: 2.4, size: .9, life: .9, grav: 2 }); burst(x, y + .5, z, 40, '#ffe08a', 6, { glow: 2.8, size: .6, life: .5, grav: 0 }); burst(x, y + 1, z, 34, '#222428', 3.6, { size: 1.7, life: 2.2, grav: -1.4 }); noise(1.1, 900, .7); RW.Randale.druck(x, z, r, mine);
     const p = G.player; if (!P.dead) { const d = Math.hypot(p.pos.x - x, p.y - y, p.pos.z - z); if (d < r) hurt((1 - d / r) * 95); }
     for (const n of G.area.npcs.slice()) { const d = Math.hypot(n.pos.x - x, (n.pos.y || 0) - y, n.pos.z - z); if (d < r && harmable(n)) hit(n, (1 - d / r) * 130 + 15, (n.pos.x - x) / (d || 1), (n.pos.z - z) / (d || 1), mine, 5); else if (d < 26) scare(n, x, z); }
     for (const c of G.area.cars) if (c !== G.drive) { const d = Math.hypot(c.pos.x - x, c.pos.y - y, c.pos.z - z); if (d > .5 && d < r) { carDmg(c, 60, mine); if (!c.rad && !c.panzer && !c.fly) { const q = c.m.rotation.y, ex = x - c.pos.x, ez = z - c.pos.z; RW.Wucht.beule(c, ex * Math.cos(q) - ez * Math.sin(q), ex * Math.sin(q) + ez * Math.cos(q), 1 - d / r * .7); } } }
@@ -107,6 +107,7 @@
   }
   function scareAll(x, z) { for (const n of G.area.npcs) scare(n, x, z); }
   function down(n, dx, dz, push, mine) {
+    if (mine) RW.Randale.plus(100, isPed(n) ? 'Passant umgehauen' : 'Gegner erledigt');
     n.home0 = n.home0 || { x: n.pos.x, z: n.pos.z, ry: n.ry }; n.down = { t: 0, vx: dx * push, vz: dz * push, vy: push > 3 ? 3.6 : 1.2, y: Math.max(0, n.pos.y || 0), a: 0, dir: Math.random() < .5 ? 1 : -1, puddle: false }; n.flee = 0; n.chat = null; n.talking = false; if (G.near && G.near.npc === n) G.near = null;
     n.fig.root.rotation.order = 'YXZ'; if (n.gun) n.gun.visible = false; if (n.kind === 'target') { boom(n.pos.x, n.pos.y || 0, n.pos.z, 0); n.fig.root.visible = false; }
     noise(.18, 420, .35);
@@ -253,7 +254,7 @@
   function fire() {
     const w = WEAPONS[P.drawn], p = G.player; if (!on() || P.dead || P.fireT > 0 || G.panel || G.busy || G.act || p.swimming) return;
     if (!outside()) { if (!P.noT || G.t > P.noT) { P.noT = G.t + 4; C.toast('🕊️ Drinnen gilt Hausrecht: keine Gewalt in Clubs und Gebäuden'); } return; }
-    if (G.zone && (G.zone.id === 'nexus' || G.zone.peace) && !W.stars && !(RW.Story && RW.Story.quiet())) { if (!P.noT || G.t > P.noT) { P.noT = G.t + 4; C.toast('🕊️ ' + G.zone.name + ' ist Friedenszone – Waffen bleiben stecken'); } return; }
+    if (G.zone && /^(pride|kiez|garten)$/.test(G.zone.id) && !W.stars && !(RW.Story && RW.Story.quiet())) { if (!P.noT || G.t > P.noT) { P.noT = G.t + 4; C.toast('🕊️ ' + G.zone.name + ' ist Friedenszone – Waffen bleiben stecken'); } return; }
     if (G.drive && w.melee) { RW.Tuning.hupe(G.drive); P.fireT = .5; return; }   // Hupe
     P.fireT = w.rate; const t = target(w);
     if (w.melee) { if (RW.Wucht.nahkampf(p)) { P.fireT = .7; return; } p.fig.play(p.fig.people ? 'push' : 'punch', { once: true, restart: true, fade: .08, speed: 1.6 }); p.emote = { id: 'hit', loop: false }; p.emoteT = .45; noise(.09, 700, .2); if (w.neo) zap(900, 240, .16, .07, 'triangle'); if (t) { p.ry = Math.atan2(t.pos.x - p.pos.x, t.pos.z - p.pos.z); hit(t, w.dmg, Math.sin(p.ry), Math.cos(p.ry), true, w.wucht || 1.2); } return; }
@@ -281,10 +282,10 @@
     const test = (x, y, z, r, h, v) => { const s = (x - o.x) * dx + (z - o.z) * dz; if (s < .1 || s > best) return; const px = o.x + dx * s - x, pz = o.z + dz * s - z; if (Math.hypot(px, pz) > r) return; const yy = o.y + dy * s; if (yy < y - .4 || yy > y + h) return; best = s; what = v; };
     for (const n of a.npcs) if (harmable(n)) test(n.pos.x, n.pos.y || 0, n.pos.z, n.rad || .5, n.tall || 2.1, n);
     for (const c of a.cars) if (c !== G.drive) test(c.pos.x, c.pos.y, c.pos.z, 1.5, 1.7, { car: c }); for (const c of W.cars) test(c.pos.x, 0, c.pos.z, 1.5, 1.7, { cop: c }); for (const c of a.traffic || []) test(c.m.position.x, 0, c.m.position.z, 1.5, 1.6, { tr: c });
-    if (W.heli && !W.heli.leave) { const h = W.heli.g.position; test(h.x, h.y - 1, h.z, 2, 3, { heli: 1 }); }
+    if (RW.Randale && a.id === 'city') RW.Randale.ziele(test); if (W.heli && !W.heli.leave) { const h = W.heli.g.position; test(h.x, h.y - 1, h.z, 2, 3, { heli: 1 }); }
     const e = new T.Vector3(o.x + dx * best, o.y + dy * best, o.z + dz * best); tracer(o, e, w.neo ? '#5affd8' : '#ffe2a0');
     if (!what) return; if (what === 'wall') { burst(e.x, e.y, e.z, 5, '#c9c4b8', 1.4, { size: .08, life: .35 }); return; }
-    if (what.fig) { if (w.stun && what.kind !== 'target') { what.stun = w.stun; what.flee = 0; burst(e.x, e.y, e.z, 12, '#7ad8ff', 2, { glow: 3, size: .1, life: .5 }); } hit(what, w.dmg, dx, dz, true, w.pellets ? 4 : 2); } else { burst(e.x, e.y, e.z, 7, '#ffcf7a', 2.4, { glow: 2.4, size: .09, life: .25 }); if (what.car) carDmg(what.car, w.dmg * .7, true); else if (what.cop) { what.cop.hp -= w.dmg; crime(8, 2); if (what.cop.hp <= 0) { const c = what.cop; W.cars.splice(W.cars.indexOf(c), 1); c.m.parent.remove(c.m); boom(c.pos.x, .4, c.pos.z, 7, true); } } else if (what.tr) { crime(3, 1); what.tr.cur = 0; } }
+    if (what.fig) { if (w.stun && what.kind !== 'target') { what.stun = w.stun; what.flee = 0; burst(e.x, e.y, e.z, 12, '#7ad8ff', 2, { glow: 3, size: .1, life: .5 }); } hit(what, w.dmg, dx, dz, true, w.pellets ? 4 : 2); } else { burst(e.x, e.y, e.z, 7, '#ffcf7a', 2.4, { glow: 2.4, size: .09, life: .25 }); if (what.car) carDmg(what.car, w.dmg * .7, true); else if (what.cop) { what.cop.hp -= w.dmg; crime(8, 2); if (what.cop.hp <= 0) { const c = what.cop; W.cars.splice(W.cars.indexOf(c), 1); c.m.parent.remove(c.m); boom(c.pos.x, .4, c.pos.z, 7, true); } } else if (what.fass || what.hyd) RW.Randale.treffer(what); else if (what.tr) { crime(3, 1); what.tr.cur = 0; } }
   }
 
   // ---------------------------------------------------------------- Autos: überfahren, Schaden, Explosion, klauen
@@ -299,8 +300,8 @@
     if (on() && v > 7 && !car.air) for (const n of G.area.npcs) if (isPed(n) && !n.flee && !n.down) { const dx = n.pos.x - car.pos.x, dz = n.pos.z - car.pos.z, f = (dx * sx + dz * cz) * Math.sign(car.v), s = Math.abs(dx * cz - dz * sx); if (f > 2 && f < 11 && s < 2 && Math.random() < .06) scare(n, car.pos.x, car.pos.z); }
   }
   function smear(car) { if (!splatT) tex(); if (car.smears > 5) return; car.smears = (car.smears || 0) + 1; const m = new T.Mesh(new T.PlaneGeometry(.7, .5), new T.MeshStandardMaterial({ map: splatT, transparent: true, depthWrite: false, roughness: .2, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 })); m.position.set(rnd(-.6, .6), rnd(.55, .75), car.v > 0 ? 2.2 : -2.2); m.rotation.y = car.v > 0 ? 0 : Math.PI; m.userData.smear = true; car.m.add(m); }
-  function crash(car, v) { noise(.3, 600, .4); if (!car.rad && !car.panzer && !car.fly) RW.Wucht.aufprall(car, car.v || v); if (!on()) return; carDmg(car, v * .7); if (v > 18) hurt(v * .35); }
-  function carDmg(car, d, mine) { if (!on()) return; car.hp = (car.hp == null ? 100 : car.hp) - d / (1 + .7 * (car.tu && car.tu.panzer | 0)); if (mine && car !== G.drive) crime(2, 1); if (car.hp <= 0 && !car.burn) { car.burn = 3.2; if (car === G.drive) C.toast('🔥 Raus da, der Wagen brennt!', 2600); } }
+  function crash(car, v) { noise(.3, 600, .4); if (!car.rad && !car.panzer && !car.fly) RW.Wucht.aufprall(car, car.v || v); if (v > 9) RW.Randale.plus(50, 'Blechschaden'); if (!on()) return; carDmg(car, v * .7); if (v > 18) hurt(v * .35); }
+  function carDmg(car, d, mine) { if (!on()) return; car.hp = (car.hp == null ? 100 : car.hp) - d / (1 + .7 * ((car.tu && car.tu.panzer) | 0)); if (mine && car !== G.drive) crime(2, 1); if (car.hp <= 0 && !car.burn) { car.burn = 3.2; if (mine) RW.Randale.plus(120, 'Auto zerlegt'); if (car === G.drive) C.toast('🔥 Raus da, der Wagen brennt!', 2600); } }
   function carsTick(dt) {
     for (const c of G.areas.city.cars) {
       // stehen gelassene Autos kommen an ihren Platz zurück (auf Dächern sofort, sonst nach anderthalb Minuten), sobald man weit weg ist

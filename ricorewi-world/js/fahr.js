@@ -9,7 +9,7 @@
   /** ein Schritt; bewegt car.pos und car.ry, hält car.v (Tempo nach vorn) aktuell */
   function fahre(car, dt, mx, mz, mag, boost) {
     if (st.car !== car) rein(car); if (Math.abs(car.v - st.v) > .4) { const s = car.v; st.vx = Math.sin(car.ry) * s; st.vz = Math.cos(car.ry) * s; }   // von außen verändert (Aufprall, Skript)
-    let fx = Math.sin(car.ry), fz = Math.cos(car.ry), vf = st.vx * fx + st.vz * fz, vl = st.vx * fz - st.vz * fx; const rad = !!car.rad, nass = RW.Regen ? RW.Regen.k : 0, max = (boost ? 22.5 : 15.5) * RW.Rad.tempo(car) * RW.Unter.tempo() * (1 + .11 * (car.tu && car.tu.motor | 0)); let gas = 0, lenk = 0;
+    let fx = Math.sin(car.ry), fz = Math.cos(car.ry), vf = st.vx * fx + st.vz * fz, vl = st.vx * fz - st.vz * fx; const rad = !!car.rad, nass = RW.Regen ? RW.Regen.k : 0, max = (boost ? 22.5 : 15.5) * RW.Rad.tempo(car) * RW.Unter.tempo() * (1 + .11 * ((car.tu && car.tu.motor) | 0)); let gas = 0, lenk = 0;
     if (mag > .08) { const y = G.cam.yaw, dx = Math.cos(y) * mx + Math.sin(y) * mz, dz = -Math.sin(y) * mx + Math.cos(y) * mz, d = ang(Math.atan2(dx, dz) - car.ry);
       if (Math.abs(d) > 2.2 && vf < 14) { gas = -1; lenk = cl(ang(d + Math.PI) * -1.2, -1, 1); if (vf > 1) lenk = cl(d, -1, 1) * .3; } else { gas = mag * (1 - Math.min(.45, Math.abs(d) / 4)); lenk = cl(d * 1.5, -1, 1); } }
     const hb = st.hb && !rad, a = gas > 0 ? 10.5 * gas * Math.max(0, 1 - vf / Math.max(1, max * Math.max(.35, mag))) + (vf < 5 ? 3 * gas : 0) : gas < 0 ? vf > .6 ? -21 : -6 * Math.max(0, 1 + vf / 6) : -vf * .5; vf += a * dt; if (hb) vf -= Math.sign(vf) * Math.min(Math.abs(vf), 9 * dt);
