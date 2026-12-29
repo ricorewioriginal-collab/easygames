@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "3d442a6652e0",
- "generated": "2026-12-29T20:47:37+01:00",
- "commit": "7a33f13a55f2665ec05d6f204b1ddc69335e480b",
+ "version": "2ff59b4a0f36",
+ "generated": "2026-12-29T20:51:52+01:00",
+ "commit": "1e2fec5edfc552c0e84ae1022730bd8a1ff78909",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15153,8 +15153,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 23188,
-   "h": "b41197e847f82a788216ad6a6cc229a2e3f2342ade0b7845ecacaf5d472a896a"
+   "s": 23286,
+   "h": "09d900d764f4c34536297daac4b3492067f42bdc046ffa30a7ec4233ed9d0c4c"
   },
   {
    "p": "guides/rico-flap.json",
@@ -20382,9 +20382,234 @@
    "h": "d054571c139e356add868218a4ea67e72249aca885a15c84390e565decd60b3c"
   },
   {
+   "p": "retro-suite/gfx/theater/aufziehfrosch.webp",
+   "s": 6004,
+   "h": "c7c0ecd669c10b78199e21f416adc5a959508f8b1482e3c301b218f52c270098"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boden_buehne.webp",
+   "s": 17256,
+   "h": "e0001e1e64abda97f35f764a6efe7c841a03f8c5b08710de4e8add6b360a6c08"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boden_gala.webp",
+   "s": 21282,
+   "h": "1d1cd023de0ab97df2b5a04292de2e399bc6e32acdc3dbabfee2967aaee9a6ad"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boden_lager.webp",
+   "s": 21274,
+   "h": "7bd961379d09b800de592c84cf978a1e00ada1a71ed8dec2ceb7d5ceaa87202f"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boden_meer.webp",
+   "s": 17278,
+   "h": "890584ade70075d9468cdec65283d792f6c2f5e6560a19423eba1edb336a8b41"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boden_schatten.webp",
+   "s": 23060,
+   "h": "11284e5354e7680b60e6fb96cfe8a95a7c2da1c08536786e87338c82b4c6e6cf"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boss0.webp",
+   "s": 47752,
+   "h": "387410048cfa97320b03552ec2e0368437308a6e90784b25916fc26366e2c7c6"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boss1.webp",
+   "s": 50662,
+   "h": "20d7b54fb7b0b0d42606f70649e1423e53880454b404bf5b2cde25e11b56a3b4"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boss2.webp",
+   "s": 35832,
+   "h": "8f1ba1db0cbadf27bfbe9cbcf76352ddcc2104714e9cdb82ff6c1ef54c2ee6bb"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boss3.webp",
+   "s": 31696,
+   "h": "42dd242c60385a546c146bf434ce7026d508ccdfd4db61be6d990b8051e4def0"
+  },
+  {
+   "p": "retro-suite/gfx/theater/boss4.webp",
+   "s": 36212,
+   "h": "fa4c1e959ae23930879f9b1f71f8e03303c7bc0459103140fbb64d2821a5d2d0"
+  },
+  {
+   "p": "retro-suite/gfx/theater/buehne1.webp",
+   "s": 11386,
+   "h": "6aa0a266006c5c81834b979030d25a7df97be1a3a5b5c58b8a43244cc94d5f2c"
+  },
+  {
+   "p": "retro-suite/gfx/theater/buehne2.webp",
+   "s": 36148,
+   "h": "7c59fa4475757d001717cd1148bf1b4362514699af200b812fef0c2395c7981c"
+  },
+  {
+   "p": "retro-suite/gfx/theater/buehne3.webp",
+   "s": 68492,
+   "h": "b7cd498e472498fb536a5b9bc95d300530e6969167d80a910cae5fc3ae4458ec"
+  },
+  {
+   "p": "retro-suite/gfx/theater/gala1.webp",
+   "s": 35688,
+   "h": "6d39bafdfc765239929ea1523a2038882c2eb6e7350f1b5ffdb1b057fd8351f1"
+  },
+  {
+   "p": "retro-suite/gfx/theater/gala2.webp",
+   "s": 60188,
+   "h": "1aa8e58b3ea9465969cae2b7c9f3dbdaf8b7beb2c8a4904ac11a34749aa59e59"
+  },
+  {
+   "p": "retro-suite/gfx/theater/gala3.webp",
+   "s": 56756,
+   "h": "4c9db48656f0d29464d3c4c8518e84b41b605cf5a28443b7891847d1c5059d39"
+  },
+  {
+   "p": "retro-suite/gfx/theater/held.webp",
+   "s": 51124,
+   "h": "2c6ccdd0cc61865236af6629fbc7f417181f4e0ac9a327462a208b951d10500b"
+  },
+  {
+   "p": "retro-suite/gfx/theater/himmel_buehne.webp",
+   "s": 8828,
+   "h": "6361b28fd1ab509a8effcb456f6c0480f307f24eafba0509fa4e217dc466f6de"
+  },
+  {
+   "p": "retro-suite/gfx/theater/himmel_gala.webp",
+   "s": 9284,
+   "h": "c49d3e6ffb987df064f6bcc9a24ea977f392128f269a75d8ca5b7835fcbfc784"
+  },
+  {
+   "p": "retro-suite/gfx/theater/himmel_lager.webp",
+   "s": 410,
+   "h": "94b2704767c8c0c3b7d00fa18d6e6d8904071d84b6810d4e33266d09334ebb16"
+  },
+  {
+   "p": "retro-suite/gfx/theater/himmel_meer.webp",
+   "s": 552,
+   "h": "8e2b71b61ae3e47c1bd3e72a843ab53ae8d1dba11fdeaa4a314991133515673c"
+  },
+  {
+   "p": "retro-suite/gfx/theater/himmel_schatten.webp",
+   "s": 8458,
+   "h": "a223e87fb378d7baaf15e01f83f0d6357d9140e2b011f081f6650e4b59387bd5"
+  },
+  {
+   "p": "retro-suite/gfx/theater/index.json",
+   "s": 1466,
+   "h": "e828b5e163d1e65a97ca467cbf3f3ce0e4848153ffc16d5895a2b6f6c6e831a4"
+  },
+  {
+   "p": "retro-suite/gfx/theater/kante_buehne.webp",
+   "s": 10636,
+   "h": "af549d0f6764bee928b736e9603b5be28adf989541eaf8aec69d0d2179aac1e5"
+  },
+  {
+   "p": "retro-suite/gfx/theater/kante_gala.webp",
+   "s": 7474,
+   "h": "893be307c0c3deaaac4f7854ebae2e9bfddfecfd3904e4a2733abf16bddd1bb6"
+  },
+  {
+   "p": "retro-suite/gfx/theater/kante_lager.webp",
+   "s": 7608,
+   "h": "62291e0dc1384fd41559ea04883d1329f6cf93be25e2a14f652eafd79cfcc9d7"
+  },
+  {
+   "p": "retro-suite/gfx/theater/kante_meer.webp",
+   "s": 10624,
+   "h": "5629ea011f39792938bc42634af0dffe5f111a8dc4d02cf79172d0cf3982045c"
+  },
+  {
+   "p": "retro-suite/gfx/theater/kante_schatten.webp",
+   "s": 5424,
+   "h": "c3e3ca85cd12b3e855728966d3c5e52e9cd0fb1abf820f0c427c3c24b6dd1e54"
+  },
+  {
+   "p": "retro-suite/gfx/theater/lager1.webp",
+   "s": 15582,
+   "h": "bcf9fc50fc4202662dff71fd5604e66bc3036eba5cd53aff1102bf5fac881364"
+  },
+  {
+   "p": "retro-suite/gfx/theater/lager2.webp",
+   "s": 35598,
+   "h": "e9d3eb0f56ca3817242882c261e814266e1e10c107123fdbb1b6931a9326753b"
+  },
+  {
+   "p": "retro-suite/gfx/theater/lager3.webp",
+   "s": 19210,
+   "h": "014d5137507a6577361303a50301045a0ef6247d725edef8991bb596d5ea9436"
+  },
+  {
+   "p": "retro-suite/gfx/theater/marionette.webp",
+   "s": 5150,
+   "h": "1615da7a7fc9258c6b8c4eec7d53f85bb21a52732a897c1595096fb55725d630"
+  },
+  {
+   "p": "retro-suite/gfx/theater/meer1.webp",
+   "s": 16206,
+   "h": "e8bfbe8e47b2460ab909fd2305c54eaf317e8d2938363d8d09c097907475203b"
+  },
+  {
+   "p": "retro-suite/gfx/theater/meer2.webp",
+   "s": 45152,
+   "h": "c06ffdef183e3c46a557b7ec04881c5be864b7b81b38219a42376e82b0cbf254"
+  },
+  {
+   "p": "retro-suite/gfx/theater/meer3.webp",
+   "s": 66672,
+   "h": "d944fa96238a3d2e5ab94c8587168dc62dcab8dccc68f026de0c6afe611f968c"
+  },
+  {
+   "p": "retro-suite/gfx/theater/motte.webp",
+   "s": 2992,
+   "h": "b6d6b08764d8810c22c221da15366bc351ccd4ec5130d0caed5f763da72379f3"
+  },
+  {
+   "p": "retro-suite/gfx/theater/nadelkissen.webp",
+   "s": 3710,
+   "h": "ae0acae8f5508f63c2de307d84f90bba7ed9cdeabc2134eb9a68118228adce6f"
+  },
+  {
+   "p": "retro-suite/gfx/theater/papierkrabbe.webp",
+   "s": 4616,
+   "h": "793feba2b0174e96d846a185203eb97455fad6051e0c67c8d105293d68f675d8"
+  },
+  {
+   "p": "retro-suite/gfx/theater/schatten1.webp",
+   "s": 34484,
+   "h": "06d348fcc5126b0577e3e240c691ec336afb5239109922d6bcd6995d3362f1e2"
+  },
+  {
+   "p": "retro-suite/gfx/theater/schatten2.webp",
+   "s": 65208,
+   "h": "c373741c4c0d72163eac29970bbe157ca71958a7ceee55ee805dddcf32f2b008"
+  },
+  {
+   "p": "retro-suite/gfx/theater/schatten3.webp",
+   "s": 48542,
+   "h": "b5b9f4a4c3efad18988a044de230d83dcedbcda4888f28c5ffe54eabdf112253"
+  },
+  {
+   "p": "retro-suite/gfx/theater/schauspieler.webp",
+   "s": 3868,
+   "h": "e7ea256c2f9150da69ef19972a2f09fdeb6b02aec78526faf3be183f7f60a066"
+  },
+  {
+   "p": "retro-suite/gfx/theater/titel.webp",
+   "s": 26508,
+   "h": "cab082c2e90f086267bceacda59590f859a64f736627baabfa7facdd453e173e"
+  },
+  {
+   "p": "retro-suite/gfx/theater/zinnsoldat.webp",
+   "s": 4444,
+   "h": "6633c975fe30334707643da93439e67b599d089fe554226a7b92b87c3a963f08"
+  },
+  {
    "p": "retro-suite/index.html",
-   "s": 10160,
-   "h": "baa43e788f407992c6860cab44261f4a63437e4b9c12fc5c05f418206645c984"
+   "s": 10121,
+   "h": "bfa0bca05391b1d025f78f412a342340c9fb6540d950df64e752d9510d8a752e"
   },
   {
    "p": "retro-suite/js/app.js",
@@ -20430,11 +20655,6 @@
    "p": "retro-suite/js/games/hollerhof.js",
    "s": 33092,
    "h": "c45048d132a9123eddaf072cb0b2314590b61bb110294080def3326369d05e00"
-  },
-  {
-   "p": "retro-suite/js/games/huepfwelten.js",
-   "s": 8197,
-   "h": "702f98ebd7783dffebd6afca4cd85b3932bd024924be38c3c8aa015642ff50dd"
   },
   {
    "p": "retro-suite/js/games/kellerlicht.js",
@@ -20497,9 +20717,9 @@
    "h": "fea4049367e8362e6dd317fbc16a70cb89f8b648f9e91f9f409c1b6b864bc167"
   },
   {
-   "p": "retro-suite/js/hops.js",
-   "s": 44180,
-   "h": "e6599880901f1d8f83774168d0a7641be6038ad187375d31e98c1b822cd16b86"
+   "p": "retro-suite/js/games/theater.js",
+   "s": 5435,
+   "h": "5a784b5b885f35b63f3fcdef47e2612bf8721f2a13632b6fa9c48db522099961"
   },
   {
    "p": "retro-suite/js/kit.js",
@@ -20513,8 +20733,8 @@
   },
   {
    "p": "retro-suite/js/welt.js",
-   "s": 62153,
-   "h": "4e9e167ae48dc77b5459adfb0695ee8d0b40192330b0770a0b1dde152adaa701"
+   "s": 62178,
+   "h": "8f76170c81de91fda73202289809cff1aa132c562e57fef8009e5abe0cce5018"
   },
   {
    "p": "retro-suite/manifest.webmanifest",
@@ -28949,7 +29169,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249325,
-   "h": "dce542e44871e5c4b801ffa6e69c29d5634afd6800bb4c1d5cb0810979a67bef"
+   "h": "06fa05ca4373cf7fb26b77043b24d439c230364d7b518203baa1e677e7766c3e"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
