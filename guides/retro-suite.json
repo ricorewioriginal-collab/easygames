@@ -103,6 +103,20 @@
    ]
   },
   {
+   "t": "TASCHI – Die 16 Lichter (Retro-Fassung)",
+   "p": [
+    "Unser großes 3D-Abenteuer als Super-16-Bit-Rollenspiel: Alle Taschis, Häuser und Landschaften sind aus dem modernen Spiel gerendert. Du ziehst durch 16 Gebiete, fängst Taschis im hohen Gras und weckst in jeder Arena ein Licht. Erst dann öffnet sich die Lichtschranke im Osten.",
+    "Das moderne TASCHI in 3D öffnest du direkt aus dem Titelmenü dieses Spiels."
+   ],
+   "list": [
+    "A: ansprechen, Truhe öffnen, Haus betreten, bestätigen",
+    "B: zurück, beim Laufen halten zum Rennen",
+    "X: Menü mit Team, Beutel, Pension, Taschibuch, Reisen und Speichern",
+    "Heilstube mit Herz: heilt kostenlos und merkt sich den Ort",
+    "Laden: Bälle, Tränke und Lichtfunken"
+   ]
+  },
+  {
    "t": "Brausebande",
    "p": [
     "In 40 Räumen und fünf Welten stellst du Brauseflaschen ab, die über Kreuz sprühen. Drei Kronkorken öffnen die Tür. Jeder achte Raum gehört dem Klebkönig. Dazu gibt es die Brauseschlacht mit vier Banden bis zu drei Siegen, auch zu zweit."
@@ -386,6 +400,31 @@
     "Zeigerspinne: Schildwache aktiv halten und mit Morgentau oder Heilsand heilen.",
     "Der Stillstand: Unruh und Zwölf Schläge mit gutem Moment nutzen, Heilung nie unter die Hälfte der Leben rutschen lassen.",
     "Nach dem Stillstand beginnt das zweite Kapitel mit zwölf weiteren Orten. Halte die Ausrüstung aktuell und nimm genug Morgentau mit, bevor du dich dem Niemals stellst."
+   ]
+  },
+  {
+   "t": "TASCHI Retro: Arenen der Reihe nach",
+   "p": [
+    "Die Zahl ist die Stufe der Leitung. Mit einem Team auf etwa derselben Stufe und vier bis sechs Taschis klappt es gut. Notwehr trifft jeden Gegner, auch wenn sonst keine Attacke wirkt."
+   ],
+   "list": [
+    "Moostal: Fels-Fiete, Stufe 8",
+    "Korallküste: Perla, Stufe 11",
+    "Funkenfeld: Käpt’n Watt, Stufe 14",
+    "Blütenhain: Blüte, Stufe 17",
+    "Käferwald: Forscher Nilo, Stufe 19",
+    "Sturmklippe: Jette vom Team Funke, Stufe 21",
+    "Glutland: Kapitän Rumo, Stufe 24",
+    "Sternenau: Meisterin Aurelia, Stufe 27",
+    "Nebelmoor: Kira vom Nebelpass, Stufe 30",
+    "Frosttal: Rokko vom Gletscher, Stufe 32",
+    "Wipfelreich: Taro vom Waldturm, Stufe 34",
+    "Donnersteppe: Mira vom Sturmfeld, Stufe 36",
+    "Kristallberg: Nona der Kristallhöhle, Stufe 38",
+    "Mondbucht: Lio der Mondbucht, Stufe 40",
+    "Sonnenhöhe: Sora vom Sonnenplateau, Stufe 42",
+    "Himmelskrone: Großmeisterin Aurelia, Stufe 45",
+    "Legenden: Sturmkron im Nebelmoor, Auraflamme in der Donnersteppe, Zotik in der Himmelskrone"
    ]
   },
   {
