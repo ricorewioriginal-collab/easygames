@@ -74,7 +74,8 @@
   {
    "t": "Ausrüstung",
    "p": [
-    "Jeder Held hat sechs Plätze: Waffe, Rüstung, Kopf, Schild & Arm, Ring, Sphärenstein. Insgesamt gibt es 162 Teile. Waffen und Rüstungen siehst du an der Figur, auf dem Feld, im Kampf und in den Szenen. Mit „Bestes anlegen“ im Menü geht es automatisch."
+    "Jeder Held hat acht Plätze: Waffe, Rüstung, Kopf, Schild & Arm, Schuhe, Halsband, Ring, Sphärenstein. Insgesamt gibt es 184 Teile. Jedes Teil siehst du an der Figur, auch Schuhe, Halsband, Ring und Sphärenstein. Im Menü zeigt die Vorschau genau die passende Stelle. Mit „Bestes anlegen“ im Menü geht es automatisch.",
+    "Jedes Teil bringt Werte oder einen Schutz und dazu eine eigene IP-Kunst. Manche halbieren ein Element, schützen vor einem Zustand oder bringen mehr Gold. Schuhe und Halsbänder kaufst du in den Läden der Städte."
    ]
   },
   {
