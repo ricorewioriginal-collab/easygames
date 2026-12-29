@@ -16,7 +16,7 @@ const shot = async (page, name) => { if (dir) await page.screenshot({ path: dir 
     await page.goto(t.base);
     await waitState(page, 'title');
     await pressStart(page);
-    await page.getByText('Neues Abenteuer').click();
+    await page.getByRole('button', { name: /Neues Abenteuer/ }).first().click();
     await page.waitForSelector('#creatorview canvas', { timeout: 30000 });
     await page.getByText('🦊 Zotik', { exact: true }).click();
     await page.waitForTimeout(900);

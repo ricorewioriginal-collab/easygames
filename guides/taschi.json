@@ -144,6 +144,14 @@
       ]
     },
     {
+      "t": "🔭 Aussichtspunkte und Gebietspass",
+      "p": [
+        "In jedem der 16 Gebiete steht an einem erhöhten Platz ein Fernrohr mit Wimpel. Auf Minikarte und Gebietskarte ist es mit ◉ markiert, solange du noch nicht dort warst.",
+        "Schau hindurch, und eine Kamerafahrt zeigt dir das Gebiet (Bestätigen oder Zurück überspringt sie). Beim ersten Mal gibt es Sternmünzen und einen Stempel in den Gebietspass unter Menü › Trainer.",
+        "Alle vier Stempel gibt es eine Belohnung: 2 Stufenhonig, 5 Sternkapseln, 4 Stufenhonig und für alle 16 eine Kronkapsel samt Titel „Weltenwanderer“."
+      ]
+    },
+    {
       "t": "Fotomodus, Fliegen, Raids und Koop",
       "p": [
         "📷 Fotomodus (Menü › Team): Die Zeit hält an, du drehst die Kamera frei (Ziehen, rechter Stick), zoomst (Mausrad, ZL/ZR) und verschiebst sie (Bewegen). Wähle Filter, Pose und Rahmen und drück „📸 Foto“. Fotos landen im Album und lassen sich speichern oder teilen.",
@@ -214,7 +222,8 @@
         "Der funkelnde Spalt in Höhlen ruft einmal pro Tag und Region ein besonders kräftiges Taschi (5 Level über normal).",
         "Leuchtkristalle in Höhlen geben Kristallsplitter, Eiskristall oder Sternsplitter – und lösen eine Begegnung aus.",
         "Sternsplitter verkaufst du für ★400, EP-Bonbons für ★300 – oder du benutzt das Bonbon für einen sofortigen Levelaufstieg samt Entwicklung.",
-        "Nach jedem Champion lohnt das Flugtaxi zurück, um offene Aufträge abzugeben."
+        "Nach jedem Champion lohnt das Flugtaxi zurück, um offene Aufträge abzugeben.",
+        "Besuche in jedem neuen Gebiet zuerst das Fernrohr (◉ auf der Karte): Die Sternmünzen helfen beim Einkauf, und nach vier Gebieten gibt es Stufenhonig."
       ]
     },
     {

@@ -8,10 +8,12 @@ export function loadPlaywright() {
 }
 export async function launch({ width = 1280, height = 720, touch = false, storage = null } = {}) {
   const { chromium } = loadPlaywright();
-  const port = 9100 + Math.floor(Math.random() * 600);
+  const port = 9100 + Math.floor(Math.random() * 20000);
   const server = await startServer(port);
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 });
+  // TASCHI_GFX=low: Spielablauf ohne teure Grafik prüfen (Rechner ohne Grafikkarte halten sonst die Zeitlimits nicht ein)
+  if (process.env.TASCHI_GFX) await context.addInitScript((g) => { const k = 'taschi.settings.v3', o = JSON.parse(localStorage.getItem(k) || '{}'); if (!o.graphics) { o.graphics = g; localStorage.setItem(k, JSON.stringify(o)); } }, process.env.TASCHI_GFX);
   if (storage) await context.addInitScript((s) => { if (!sessionStorage.getItem('__seeded')) { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.setItem('__seeded', '1'); } }, storage);
   const page = await context.newPage();
   const errors = [], logs = [];

@@ -795,6 +795,8 @@ export class BattleScene {
       if (f.t >= f.life) { this.root?.remove(f.pts); f.pts.geometry.dispose(); f.pts.material.dispose(); this.fx.splice(i, 1); }
     }
     const k = Math.min(1, dt * this.camTarget.speed), cam = this.camera;
+    // Hochformat (Handy): weiterer Blickwinkel, damit beide Taschis ganz im Bild sind
+    const fov = cam.aspect >= 1 ? 46 : 46 + Math.min(1, (1 - cam.aspect) * 1.9) * 28; if (Math.abs(cam.fov - fov) > 0.1) { cam.fov = fov; cam.updateProjectionMatrix(); }
     this.camLocal.lerp(this.camTarget.pos, k);
     this.lookCur.lerp(this.camTarget.look, k);
     cam.position.copy(this.camLocal);
