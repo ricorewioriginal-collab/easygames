@@ -13,7 +13,6 @@ const CARDS = {
   'anmacha-radio-match': ['ROYAL · 3D', ['RADIO', 'MATCH'], '👑', ['📻', '🎧']],
   'anmacha-flipper': ['ANMACHA · 3D', ['PINBALL'], '🎱', ['🚀', '⭐']],
   'anmacha-memory': ['ANMACHA', ['MEMORY'], '🧠', ['📻', '🃏']],
-  'anmacha-quest-rpg': ['CHRONIK DER SPHÄREN', ['AETHE-', 'RION'], '⚔️', ['🐉', '🏰']],
   'anmacha-snake': ['ANMACHA · 3D', ['SNAKE', '3D'], '🐍', ['🍎', '💎']],
   'anmacha-tower-defense': ['ANMACHA · 3D', ['TOWER', 'DEFENSE'], '🗼', ['🛡️', '👾']],
   'anmacha-markthalle': ['SUPERMARKT · 3D', ['MARKT', 'RAUSCH'], '🛒', ['🥫', '🍎']],
