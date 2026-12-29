@@ -58,7 +58,7 @@ export const MODES: Record<ModeId, ModeRules> = {
   blitz: { ...base, id: 'blitz', name: 'Blitz', tag: '5 Minuten', text: 'Start mit Waffen, der Sturm rast. 32 Rifter, eine schnelle Runde.', players: 32, maxPlayers: 32, zoneScale: 0.34, area: 300, gear: true, bosses: false },
   ranked: { ...base, id: 'ranked', name: 'Rangliste', tag: 'Bronze bis Riftlegende', text: 'Punkte für Platzierung und Ausschaltungen. Die Gegner wachsen mit deinem Rang.', players: 80, maxPlayers: 80 },
   live: { ...base, id: 'live', name: 'Live-Insel', tag: 'Alle live auf einer Insel', text: 'Ein Klick und du landest mitten bei allen, die gerade spielen. Du kehrst nach jedem Aus sofort zurück.', players: 24, maxPlayers: 24, sizes: [1], respawn: 'always', respawnDelay: 4, respawnUntil: 99, area: 230, gear: true, roundTime: 600, bosses: false },
-  meet: { ...base, id: 'meet', name: 'Live-Treffpunkt', tag: 'Friedlich zusammen', text: 'Alle live auf einer Insel, ohne Kampf: bauen, Buggy fahren, tanzen, reden.', players: 12, maxPlayers: 16, sizes: [1], respawn: 'always', respawnDelay: 2, respawnUntil: 99, area: 260, roundTime: 1800, peace: true, bosses: false },
+  meet: { ...base, id: 'meet', name: 'Live-Treffpunkt', tag: 'Friedlich zusammen', text: 'Alle live auf einer Insel, ohne Kampf: bauen, Buggy fahren, tanzen.', players: 12, maxPlayers: 16, sizes: [1], respawn: 'always', respawnDelay: 2, respawnUntil: 99, area: 260, roundTime: 1800, peace: true, bosses: false },
 };
 
 export const isLive = (id: ModeId): boolean => id === 'live' || id === 'meet';
