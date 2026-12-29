@@ -40,7 +40,7 @@ export function weaponGeometry(id: number, rarity: number): THREE.BufferGeometry
     wood = 0x6a4a32,
     lens = 0x3ff2ff;
   let parts: THREE.BufferGeometry[] = [];
-  const model: string = id === 100 ? 'pickaxe' : WEAPONS[id]?.model ?? (CONSUMABLES.some((c) => c.id === id) ? 'cons' : 'none');
+  const model: string = id === 100 ? 'pickaxe' : WEAPONS[id]?.model ?? (CONSUMABLES.some((c) => c.id === id) ? 'cons' : id >= 25 && id <= 28 ? 'gadget' : 'none');
   switch (model) {
     case 'pistol':
       parts = [
@@ -333,6 +333,11 @@ export function weaponGeometry(id: number, rarity: number): THREE.BufferGeometry
       else parts = [tint(new THREE.SphereGeometry(0.08, 8, 6).translate(0, 0.08, 0), 0xb64bff), tint(new THREE.CylinderGeometry(0.02, 0.03, 0.06, 6).translate(0, 0.17, 0), 0xffd23f)];
       break;
     }
+    case 'gadget':
+      if (id === 28) parts = [box(0.22, 0.17, 0.11, 0, 0.09, 0, 0xffb02e), box(0.04, 0.11, 0.12, 0, 0.09, 0, 0xffffff), box(0.11, 0.04, 0.12, 0, 0.09, 0, 0xffffff), box(0.1, 0.03, 0.03, 0, 0.19, 0, steel)];
+      else if (id === 27) parts = [tint(new THREE.CylinderGeometry(0.035, 0.085, 0.2, 14).translate(0, 0.1, 0), 0x3a1d6a), tint(new THREE.TorusGeometry(0.055, 0.012, 6, 18).translate(0, 0.09, 0.045), 0x3ff2ff), tint(new THREE.CylinderGeometry(0.028, 0.028, 0.05, 10).translate(0, 0.225, 0), 0xcfd8e6)];
+      else parts = [tint(new THREE.SphereGeometry(0.085, 16, 12).translate(0, 0.08, 0), id === 25 ? 0x2fbfff : 0x8d97a6), tint(new THREE.TorusGeometry(0.086, 0.012, 6, 20).rotateX(Math.PI / 2).translate(0, 0.08, 0), id === 25 ? 0xdff6ff : 0x4a5260), cyl(0.026, 0.05, 0, 0.175, 0, steel), box(0.025, 0.08, 0.02, 0.035, 0.14, 0, steel)];
+      break;
     default:
       parts = [box(0.1, 0.1, 0.1, 0, 0, 0, 0xffffff)];
   }

@@ -220,7 +220,7 @@ export interface SelfState {
   damage: number;
   alive: boolean;
   place: number;
-  interact: number; // 0 nichts, 1 Gegenstand, 2 Tür, 3 Kiste, 4 Munition, 5 Fahrzeug, 6 Aussteigen, 7 Wiederbeleben
+  interact: number; // 8 Automat, 9 Werkbank, 0 nichts, 1 Gegenstand, 2 Tür, 3 Kiste, 4 Munition, 5 Fahrzeug, 6 Aussteigen, 7 Wiederbeleben
   interactId: number;
   vstate: Vehicle | null;
   shots: number;
@@ -232,6 +232,15 @@ export interface SelfState {
   swapT: number;
   calm: number;
   abilSpeed: number;
+  over: number;
+  coins: number;
+  /** Sekunden bis zur Rückkehr (0 = keine) */
+  respawn: number;
+  seal: boolean;
+  score: number;
+  /** Preis der nächsten Aufwertung (−1 = keine) */
+  upCost: number;
+  selfT: number;
 }
 
 export interface NetPlayer {
@@ -340,6 +349,8 @@ const enum Ev {
   Card,
   Ability,
   Hero,
+  Ping,
+  Fx,
 }
 
 function writeBody(w: BinWriter, b: Body): void {
@@ -350,7 +361,8 @@ function writeBody(w: BinWriter, b: Body): void {
   w.f32(b.vy);
   w.f32(b.vz);
   w.u8(b.mode);
-  w.u8((b.crouch ? 1 : 0) | (b.canGlide ? 2 : 0));
+  w.u8((b.crouch ? 1 : 0) | (b.canGlide ? 2 : 0) | (b.tired ? 4 : 0) | (b.kicked ? 8 : 0));
+  w.f32(b.stam);
   w.u8(b.prevBtn);
   w.f32(b.airTime);
   w.f32(b.wallNx);
@@ -381,6 +393,9 @@ function readBody(r: BinReader): Body {
   const f = r.u8();
   b.crouch = (f & 1) !== 0;
   b.canGlide = (f & 2) !== 0;
+  b.tired = (f & 4) !== 0;
+  b.kicked = (f & 8) !== 0;
+  b.stam = r.f32();
   b.prevBtn = r.u8();
   b.airTime = r.f32();
   b.wallNx = r.f32();
@@ -425,7 +440,7 @@ function readVehicleFull(r: BinReader): Vehicle {
   return v;
 }
 
-const INTERACT_CODES: Record<string, number> = { item: 1, door: 2, chest: 3, ammo: 4, vehicle: 5, exit: 6, revive: 7 };
+const INTERACT_CODES: Record<string, number> = { item: 1, door: 2, chest: 3, ammo: 4, vehicle: 5, exit: 6, revive: 7, vending: 8, bench: 9 };
 
 function writePiece(w: BinWriter, p: Piece): void {
   w.u32(p.id);
@@ -495,6 +510,10 @@ function relevant(e: MatchEvent, viewer: Player | null, vx: number, vz: number):
       return near(e.x, e.z, 140) || (!!viewer && e.pid === viewer.id);
     case 'emote':
       return true;
+    case 'ping':
+      return !!viewer && e.team === viewer.team;
+    case 'fx':
+      return near(e.x, e.z, 300);
     case 'ability':
       return near(e.x, e.z, 200) || (!!viewer && e.pid === viewer.id);
     default:
@@ -571,6 +590,13 @@ export function encodeFrame(m: Match, o: FrameOpts): ArrayBuffer {
     w.u8(Math.round(p.swapT * 50));
     w.u8(Math.min(255, Math.floor(m.time - p.combatT)));
     w.u8(Math.round(abilitySpeed(p) * 50));
+    w.u8(Math.round(p.over));
+    w.u16(p.coins);
+    w.u8(p.respawnAt ? Math.min(255, Math.ceil(Math.max(0, p.respawnAt - m.time) * 5)) : 0);
+    w.u8(p.seal ? 1 : 0);
+    w.u16(Math.min(65535, m.score(p)));
+    w.i16(p.alive ? m.upgradeCost(p) : -1);
+    w.u8(Math.round(p.selfT * 50));
   } else w.u8(0);
   // Zone
   const z = m.zone;
@@ -765,6 +791,22 @@ function writeEvent(w: BinWriter, e: MatchEvent): void {
       w.u16(e.pid);
       w.u8(e.hero);
       break;
+    case 'ping':
+      w.u8(Ev.Ping);
+      w.u16(e.pid);
+      w.u8(e.k);
+      w.f32(e.x);
+      w.f32(e.y);
+      w.f32(e.z);
+      w.u8(e.item);
+      break;
+    case 'fx':
+      w.u8(Ev.Fx);
+      w.u8(e.k);
+      w.f32(e.x);
+      w.f32(e.y);
+      w.f32(e.z);
+      break;
     case 'card':
       w.u8(Ev.Card);
       w.u16(e.pid);
@@ -840,6 +882,10 @@ function readEvent(r: BinReader): MatchEvent | null {
       return { t: 'ability', pid: r.u16(), ab: r.u8(), x: r.f32(), y: r.f32(), z: r.f32() };
     case Ev.Hero:
       return { t: 'hero', pid: r.u16(), hero: r.u8() };
+    case Ev.Ping:
+      return { t: 'ping', pid: r.u16(), k: r.u8(), x: r.f32(), y: r.f32(), z: r.f32(), item: r.u8() };
+    case Ev.Fx:
+      return { t: 'fx', k: r.u8(), x: r.f32(), y: r.f32(), z: r.f32() };
     case Ev.Zone:
       return { t: 'zone' };
     case Ev.Phase:
@@ -895,6 +941,13 @@ export function decodeFrame(buf: ArrayBuffer): Frame | null {
       swapT = r.u8() / 50,
       calm = r.u8(),
       abilSpeed = r.u8() / 50;
+    const over = r.u8(),
+      coins = r.u16(),
+      respawn = r.u8() / 5,
+      seal = r.u8() === 1,
+      score = r.u16(),
+      upCost = r.i16(),
+      selfT = r.u8() / 50;
     self = {
       hero,
       abilCd,
@@ -903,6 +956,13 @@ export function decodeFrame(buf: ArrayBuffer): Frame | null {
       swapT,
       calm,
       abilSpeed,
+      over,
+      coins,
+      respawn,
+      seal,
+      score,
+      upCost,
+      selfT,
       body,
       hp,
       shield,

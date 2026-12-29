@@ -2,6 +2,7 @@
 // Gelände: Biom-Gewichte aus zwei Splat-Karten, Draufsicht-Projektion + Fels an steilen Hängen.
 // Gebäude/Bauteile: Dreiseiten-Projektion in Weltkoordinaten (keine UVs nötig), Ebene je Material.
 import * as THREE from 'three';
+import { shadeUniforms } from './shade';
 
 export const SURF = {
   grass: 0, forest: 1, sand: 2, rock: 3, snow: 4, mud: 5, asphalt: 6, desert: 7,
@@ -106,7 +107,7 @@ vec3 nrmSample(vec2 uv, float l) { return texture(uSurfNrm, vec3(uv, l)).xyz * 2
 export function patchTerrain(mat: THREE.MeshStandardMaterial, splatA: THREE.Texture, splatB: THREE.Texture, size: number): void {
   const u = { uSplatA: { value: splatA }, uSplatB: { value: splatB }, uMapSize: { value: size } };
   mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, surfUniforms, u);
+    Object.assign(sh.uniforms, surfUniforms, shadeUniforms, u);
     sh.vertexShader = 'varying vec3 vWPos; varying vec3 vWNrm;\n' + sh.vertexShader.replace(
       '#include <worldpos_vertex>',
       `#include <worldpos_vertex>
@@ -115,7 +116,7 @@ export function patchTerrain(mat: THREE.MeshStandardMaterial, splatA: THREE.Text
     );
     sh.fragmentShader =
       COMMON +
-      `uniform sampler2D uSplatA, uSplatB; uniform float uMapSize;
+      `uniform sampler2D uSplatA, uSplatB, uShade, uPaint; uniform float uMapSize, uNearShadow;
 float gW[8]; float gRough;
 vec3 gNrm;
 ` +
@@ -127,6 +128,10 @@ vec3 gNrm;
     vec2 st = (vWPos.xz / 4.0 + 0.5) / (uMapSize / 4.0 + 1.0);
     vec4 a = texture2D(uSplatA, st), b = texture2D(uSplatB, st);
     gW[0] = a.r; gW[1] = a.g; gW[2] = a.b; gW[3] = a.a; gW[4] = b.r; gW[5] = b.g; gW[6] = b.b; gW[7] = b.a;
+    // Straßen und Plätze kommen aus dem Bodenbild (scharfe Kanten): Straßenbiom → Schotterrand, Ortsbiom → Rasen
+    vec2 su = vWPos.xz / uMapSize;
+    vec4 pt = texture2D(uPaint, su);
+    gW[1] += gW[6]; gW[6] = 0.0; gW[0] += gW[7]; gW[7] = 0.0;
     // Hangneigung: steile Flächen werden Fels (seitlich projiziert)
     vec3 N = normalize(vWNrm);
     float steep = smoothstep(0.62, 0.42, N.y);
@@ -137,7 +142,7 @@ vec3 gNrm;
     vec2 dx = dFdx(uvT), dy = dFdy(uvT);
     const float L[8] = float[8](0.0, 1.0, 2.0, 3.0, 4.0, 7.0, 6.0, 15.0);
     const float R[8] = float[8](0.95, 0.95, 0.9, 0.85, 0.55, 0.9, 0.8, 0.85);
-    vec3 TINT[8] = vec3[8](vec3(0.1, 0.24, 0.045), vec3(0.06, 0.15, 0.035), vec3(0.74, 0.58, 0.34), vec3(0.27, 0.26, 0.23), vec3(0.85, 0.89, 0.94), vec3(0.62, 0.34, 0.13), vec3(0.075, 0.075, 0.08), vec3(0.36, 0.27, 0.16));
+    vec3 TINT[8] = vec3[8](vec3(0.12, 0.27, 0.045), vec3(0.11, 0.17, 0.04), vec3(0.6, 0.45, 0.26), vec3(0.3, 0.27, 0.24), vec3(0.8, 0.86, 0.95), vec3(0.6, 0.32, 0.13), vec3(0.075, 0.075, 0.08), vec3(0.36, 0.27, 0.16));
     vec3 col = vec3(0.0); vec3 nn = vec3(0.0); gRough = 0.0;
     for (int i = 0; i < 8; i++) {
       float w = gW[i] / max(sum, 1e-4);
@@ -145,7 +150,7 @@ vec3 gNrm;
       vec2 uv = i == 3 ? (abs(N.x) > abs(N.z) ? vWPos.zy : vWPos.xy) / 5.0 : uvT;
       vec2 ddx = i == 3 ? dFdx(uv) : dx, ddy = i == 3 ? dFdy(uv) : dy;
       if (i == 3 && steep < 0.5) { uv = vWPos.xz / 5.0; ddx = dx * 0.64; ddy = dy * 0.64; }
-      col += w * TINT[i] * detail(textureGrad(uSurfMap, vec3(uv, L[i]), ddx, ddy).rgb, int(L[i]), 0.7);
+      col += w * TINT[i] * detail(textureGrad(uSurfMap, vec3(uv, L[i]), ddx, ddy).rgb, int(L[i]), i < 2 ? 0.45 : 0.65);
       if (uNrmOn > 0.5) nn += w * (textureGrad(uSurfNrm, vec3(uv, L[i]), ddx, ddy).xyz * 2.0 - 1.0);
       gRough += w * R[i];
     }
@@ -155,14 +160,48 @@ vec3 gNrm;
     // Biomfarbe (Ackerstreifen, Krater, Schatten an Hängen) leicht einmischen
     vec3 vc = vColor.rgb / max(0.25, dot(vColor.rgb, vec3(0.333)));
     col *= mix(vec3(1.0), vc, 0.18) * mix(1.0, dot(vColor.rgb, vec3(0.333)) * 1.6, 0.25);
-    diffuseColor.rgb = mix(diffuseColor.rgb, col, uSurfOn);
+    {
+      float aa = max(fwidth(vWPos.x) + fwidth(vWPos.z), 0.02);
+      float far = clamp(1.2 - aa * 2.0, 0.0, 1.0);
+      float plaza = smoothstep(0.42, 0.62, pt.a) * (1.0 - steep);
+      if (plaza > 0.01) {
+        vec2 sl = vWPos.xz / 1.7; float row = floor(sl.y); sl.x += mod(row, 2.0) * 0.5;
+        vec2 fr = abs(fract(sl) - 0.5);
+        float joint = smoothstep(0.468, 0.488, max(fr.x, fr.y)) * far;
+        float vary = fract(sin(dot(floor(sl), vec2(12.99, 78.23))) * 437.5) * 0.14 * far;
+        vec3 pc = vec3(0.35, 0.33, 0.3) * (0.92 + vary) * detail(textureGrad(uSurfMap, vec3(uvT, 14.0), dx, dy).rgb, 14, 0.6);
+        pc *= mix(1.0, 0.55, joint);
+        col = mix(col, pc, plaza);
+      }
+      float road = smoothstep(0.33, 0.352, pt.g) * (1.0 - steep);
+      float curb = smoothstep(0.285, 0.3, pt.g) * (1.0 - road) * plaza;
+      col = mix(col, vec3(0.48, 0.47, 0.44), curb);
+      if (road > 0.01) {
+        float lat = (pt.r - 0.5) * 2.0 * 5.2;
+        vec3 rc = vec3(0.105, 0.108, 0.125) * detail(textureGrad(uSurfMap, vec3(uvT, 6.0), dx, dy).rgb, 6, 0.6);
+        // Fahrspuren leicht heller
+        rc *= 1.0 + 0.16 * (1.0 - smoothstep(0.2, 0.75, abs(abs(lat) - 1.6)));
+        float w = 0.075 + aa * 0.35;
+        float ed = 1.0 - smoothstep(w, w + aa * 0.6 + 0.03, abs(abs(lat) - 2.95));
+        float mid = (1.0 - smoothstep(w, w + aa * 0.6 + 0.03, abs(lat))) * smoothstep(0.42, 0.5, pt.b) * step(0.8, pt.g);
+        rc = mix(rc, vec3(0.6, 0.59, 0.55), ed * 0.8 * far);
+        rc = mix(rc, vec3(0.85, 0.6, 0.12), mid * 0.9 * far);
+        col = mix(col, rc, road);
+        gRough = mix(gRough, 0.82, road);
+      }
+      vec2 shd = texture2D(uShade, su).rg;
+      float vd = length(vWPos - cameraPosition);
+      float sunl = mix(1.0, shd.r, uNearShadow > 0.5 ? smoothstep(52.0, 66.0, vd) : 1.0);
+      col *= mix(vec3(0.36, 0.43, 0.62), vec3(1.0), sunl) * mix(0.55, 1.0, shd.g);
+    }
+    diffuseColor.rgb = col;
     gNrm = nn;
   }`,
         )
         .replace('#include <color_fragment>', '')
         .replace(
           '#include <roughnessmap_fragment>',
-          '#include <roughnessmap_fragment>\n  roughnessFactor = mix(roughnessFactor, gRough, uSurfOn);',
+          '#include <roughnessmap_fragment>\n  roughnessFactor = gRough;',
         )
         .replace(
           '#include <normal_fragment_maps>',
@@ -174,7 +213,7 @@ vec3 gNrm;
   }`,
         );
   };
-  mat.customProgramCacheKey = () => 'rz-terrain';
+  mat.customProgramCacheKey = () => 'rz-terrain2';
 }
 
 // ------------------------------------------------------------------ Gebäude, Bauteile (instanziert)
@@ -230,6 +269,8 @@ export function surfMaterial(layer: number, scale: number, opts: { roughness?: n
     if (vSize.x * vSize.y * vSize.z > 0.02 && ed < 3.0) {
       diffuseColor.rgb *= mix(1.32, 1.0, smoothstep(0.02, 0.07, ed)) * mix(0.8, 1.0, smoothstep(0.05, 0.7, ed));
     }
+    // Umgebungsverdunkelung: zum Boden hin und an Unterseiten
+    diffuseColor.rgb *= mix(1.0, 0.72, step(0.5, -N.y));
     gTN = vec3(0.0);
     if (uNrmOn > 0.5) {
       vec3 nx = nrmSample(p.zy, uLayer), ny = nrmSample(p.xz, uLayer), nz = nrmSample(p.xy, uLayer);

@@ -1,5 +1,7 @@
 // Einstieg: Insel laden (vorberechnete Höhenkarte oder Berechnung), Renderer prüfen, Startbildschirm zeigen.
 import './ui/styles.css';
+import './ui/hud.css';
+import './ui/lobby.css';
 import { Terrain, decodeHeights, setTerrain } from '../../shared/src/terrain';
 import { App } from './app';
 import { Renderer3D } from './render/renderer';

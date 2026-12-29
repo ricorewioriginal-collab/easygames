@@ -4,6 +4,8 @@ import { BACKS, EMOTES, GLIDERS, HATS, OUTFITS, PICKAXES, RARITY_LABEL, SKINS, V
 import { HEROES, heroOfOutfit } from '../../shared/src/heroes';
 import { POIS } from '../../shared/src/mapdef';
 import { MAX_LEVEL, levelFromXp } from '../../shared/src/progression';
+import { MODES, isLive, rankDelta, rankOf, rankSkill, RANK_COLORS, type ModeId } from '../../shared/src/modes';
+import { icon } from './ui/icons';
 import { defaultConfig, type Cosmetics, type MatchConfig, type PlacementResult, type TeamSize } from '../../shared/src/types';
 import { audio } from './audio/audio';
 import { clear, fmtTime, h, hex, isTouchDevice } from './core/dom';
@@ -13,7 +15,7 @@ import { load, save } from './core/storage';
 import { Game } from './game/game';
 import type { Session } from './game/session';
 import { LocalTransport } from './net/local';
-import { P2PHost, guestSocket, isCode, normCode } from './net/p2p';
+import { LIVE_CODES, P2PHost, peekLive, guestSocket, isCode, normCode } from './net/p2p';
 import { OnlineClient, serverHttpUrl, type LeaderEntry, type LobbyMsg, type PartyMember, type PrivateLobby } from './net/online';
 import { LobbyStage } from './render/preview';
 import { preloadHumans } from './render/humans';
@@ -26,6 +28,7 @@ import { confirmDialog, toast } from './ui/overlays';
 type Kind = 'offline' | 'public' | 'private';
 
 interface ModeChoice {
+  mode: ModeId;
   kind: Kind;
   teamSize: TeamSize;
   build: boolean;
@@ -36,9 +39,8 @@ interface ModeChoice {
   weather: 'random' | 'clear' | 'rain' | 'fog';
 }
 
-const DEFAULT_MODE: ModeChoice = { kind: 'offline', teamSize: 1, build: true, players: 60, botSkill: 1, zone: 'normal', time: 'random', weather: 'random' };
+const DEFAULT_MODE: ModeChoice = { mode: 'br', kind: 'offline', teamSize: 1, build: true, players: 60, botSkill: 1, zone: 'normal', time: 'random', weather: 'random' };
 const TEAM_LABEL: Record<number, string> = { 1: 'Solo', 2: 'Duo', 4: 'Squad' };
-const KIND_LABEL: Record<Kind, string> = { offline: 'Offline mit Bots', public: 'Online · öffentlich', private: 'Online · privat' };
 
 interface Friend {
   id: string;
@@ -62,7 +64,6 @@ export class App {
   mode: ModeChoice;
   private readonly online = new OnlineClient();
   private onlineState: 'off' | 'connecting' | 'open' | 'closed' = 'off';
-  private onlineCount = 0;
   private party: { code: string; members: PartyMember[] } | null = null;
   private priv: PrivateLobby | null = null;
   private queue: { count: number; needed: number; wait: number } | null = null;
@@ -84,9 +85,13 @@ export class App {
     this.stage = new LobbyStage(R);
     void loadSurfaces(R.profile.name === 'high' || R.profile.name === 'ultra', R.profile.name !== 'low');
     this.mode = { ...DEFAULT_MODE, ...load<Partial<ModeChoice>>('mode', {}), kind: 'offline' };   // Start immer offline mit Bots; online wählt man im Menü
+    if (!MODES[this.mode.mode]) this.mode.mode = 'br';
+    if (this.mode.mode === 'br' && !this.mode.build) this.mode.mode = 'zero';   // alte Einstellung „ohne Bauen“
+    this.watchLive();
     this.friends = load<Friend[]>('friends', []);
     this.online.onStatus = (s, reason) => {
       this.onlineState = s;
+      if (s === 'closed' && this.live) return this.liveClosed();
       if (s === 'closed' && reason && this.mode.kind !== 'offline') toast(`Server: ${reason}`);
       if (s === 'closed') {
         this.party = null;
@@ -103,6 +108,8 @@ export class App {
     const qs = new URLSearchParams(location.search);
     const room = normCode(qs.get('room') ?? '');
     if (isCode(room)) setTimeout(() => this.joinRoom(room), 0);
+    const liveQ = qs.get('live');
+    if (liveQ !== null) this.autoLive = liveQ === 'meet' ? 'meet' : 'live';
     setInterval(() => this.ensureRoomLobby(), 5000);   // nach einem Match die Raum-Lobby wieder anlegen bzw. beitreten
     const srv = qs.get('server');
     if (srv) settings.set('serverUrl', srv);
@@ -124,6 +131,7 @@ export class App {
     this.screen?.remove();
     this.screen = el;
     this.ui.appendChild(el);
+    document.body.classList.toggle('acc', !!el.querySelector('.lbot'));
     el.querySelectorAll('button').forEach((b) => {
       b.addEventListener('click', () => audio.play('click'));
       b.addEventListener('pointerenter', () => audio.play('hover'));
@@ -136,119 +144,222 @@ export class App {
 
   // ---------------- Start ----------------
 
+  private autoLive: 'live' | 'meet' | null = null;
+
   showTitle(): void {
-    this.stage.setCosmetics(profile.data.cos);
+    this.stage.setCosmetics(this.lookCos());
     this.stage.offsetX = 0;
+    this.stage.offsetY = -0.5;
     this.stage.start();
+    let gone = false;
     const go = (): void => {
+      if (gone) return;
+      gone = true;
       audio.unlock();
       audio.setMusic('menu');
       this.showLobby();
+      if (this.autoLive) void this.goLive(this.autoLive);
+      this.autoLive = null;
     };
     const el = h(
       'div',
-      { class: 'screen dim loading', onclick: go, onkeydown: go, tabindex: '0' },
-      h('div', { class: 'logo' }, 'RIFT', h('span', null, 'ZONE')),
-      h('p', { class: 'muted' }, 'Spring ab. Plündere. Baue. Überlebe den Riftsturm.'),
-      h('button', { class: 'btn primary' }, isTouchDevice() ? 'Tippen zum Starten' : 'Klicken zum Starten'),
-      h('p', { class: 'muted', style: 'font-size:.75rem' }, 'Ein eigenständiges Battle-Royale-Spiel von easygames · alle Grafiken und Klänge werden im Browser erzeugt'),
+      { class: 'screen title', onclick: go, onkeydown: go, tabindex: '0' },
+      h('div', { class: 'logo big' }, h('img', { src: 'assets/logo.webp', alt: 'RIFTZONE' })),
+      h('p', { class: 'claim' }, 'Abspringen. Plündern. Bauen. Überleben.'),
+      h('div', { class: 'grow' }),
+      h('button', { class: 'btn primary' }, isTouchDevice() ? 'Tippen zum Starten' : 'Starten'),
+      h('p', { class: 'fine' }, 'Ein eigenständiges Battle Royale von easygames'),
     );
     this.set(el);
     if (settings.data.serverUrl) this.connectOnline();
+  }
+
+  /** eigenes Aussehen; nach einem Sieg mit Siegerkrone */
+  private lookCos(): Cosmetics {
+    return profile.data.crown ? { ...profile.data.cos, hat: 5 } : profile.data.cos;
   }
 
   // ---------------- Lobby ----------------
 
   private chip(): HTMLElement {
     const L = profile.levelInfo;
-    const where = this.p2p ? `Raum ${this.p2p.code}` : 'Online';
-    const statusTxt = !this.hasOnline() ? 'Offline' : this.onlineState === 'open' ? `${where} · ${this.onlineCount} Spieler` : this.onlineState === 'connecting' ? 'Verbinde …' : this.p2p ? 'Raum getrennt' : 'Server getrennt';
+    return h(
+      'button',
+      { class: 'chip', onclick: () => this.showPass(), title: 'Riftpass' },
+      h('span', { class: 'lvl' }, String(L.level)),
+      h('span', { class: 'col' }, h('b', null, profile.data.name, profile.data.crown ? h('i', { class: 'cr', html: icon('crown') }) : ''), h('span', { class: 'xpbar' }, h('i', { style: `width:${L.level >= MAX_LEVEL ? 100 : (L.into / L.need) * 100}%` }))),
+    );
+  }
+
+  /** Kopfzeile aller Menüseiten: Logo, Reiter, Spielerkarte */
+  private head(active: 'play' | 'hero' | 'locker' | 'pass' | 'stats' | 'set'): HTMLElement {
+    const tab = (id: typeof active, ic: string, label: string, fn: () => void): HTMLElement => h('button', { class: `tab ${active === id ? 'on' : ''}`, onclick: fn, html: icon(ic) }, h('span', null, label));
     return h(
       'div',
-      { class: 'row' },
+      { class: 'lhead' },
+      h('button', { class: 'logo', onclick: () => (location.href = '../../'), title: 'Alle Spiele' }, h('img', { src: 'assets/logo.webp', alt: 'RIFTZONE' })),
       h(
         'div',
-        { class: 'panel player-chip' },
-        h('div', { class: 'lvl' }, String(L.level)),
-        h('div', { class: 'col', style: 'gap:4px' }, h('b', null, profile.data.name), h('div', { class: 'xpbar' }, h('i', { style: `width:${L.level >= MAX_LEVEL ? 100 : (L.into / L.need) * 100}%` })), h('small', { class: 'muted' }, L.level >= MAX_LEVEL ? 'Höchststufe' : `${L.into} / ${L.need} EP`)),
+        { class: 'ltabs' },
+        tab('play', 'build', 'Spielen', () => this.showLobby()),
+        tab('hero', 'hero', 'Helden', () => this.showLocker('hero')),
+        tab('locker', 'bag', 'Spind', () => this.showLocker()),
+        tab('pass', 'crown', 'Riftpass', () => this.showPass()),
+        tab('stats', 'people', 'Karriere', () => this.showStats()),
+        tab('set', 'gear', 'Optionen', () => this.showSettings(() => this.showLobby())),
       ),
-      h('span', { class: 'tag', style: this.onlineState === 'open' ? '' : 'background:rgba(255,255,255,.08);color:var(--dim)' }, statusTxt),
+      this.chip(),
     );
+  }
+
+  private subline(): string {
+    const m = this.mode;
+    if (this.p2p && !this.live) return `Raum ${this.p2p.code} · ${this.onlineState === 'open' ? `${this.priv?.members.length ?? 1} dabei` : 'verbinde …'}`;
+    if (m.kind === 'public') return 'Online · Matchmaking';
+    if (m.mode === 'ranked') return rankOf(profile.data.rank ?? 0).label;
+    return `${Math.min(m.players, MODES[m.mode].maxPlayers)} Rifter · Bots ${['leicht', 'normal', 'schwer'][m.botSkill]}`;
   }
 
   showLobby(): void {
     this.current = () => this.showLobby();
     this.ensureRoomLobby();
-    this.stage.setCosmetics(profile.data.cos);
-    this.stage.setMates(this.party ? this.party.members.filter((m) => m.id !== this.online.myId).map((m) => m.cos ?? { ...profile.data.cos, outfit: 1 }) : []);
-    this.stage.offsetX = -0.2;
+    this.stage.setCosmetics(this.lookCos());
+    const others = this.party ? this.party.members.filter((m) => m.id !== this.online.myId) : (this.priv?.members.filter((m) => m.id !== this.online.myId) ?? []);
+    this.stage.setMates(others.map((m, i) => m.cos ?? { ...profile.data.cos, hat: 0, outfit: [1, 5, 3][i % 3]! }));
+    this.stage.yaw = Math.PI + 0.35;
+    this.stage.offsetX = innerHeight < 520 ? 0.75 : 0;
+    this.stage.offsetY = 0.3;
     this.stage.holding = -1;
     this.stage.start();
     const m = this.mode;
+    const R = MODES[m.mode];
     const chals = profile.challenges();
+    const open = chals.filter((c) => !c.done);
+    const c = open[0] ?? chals[0]!;
+    const sizes = R.sizes;
     const el = h(
       'div',
-      { class: 'screen' },
+      { class: 'screen lob' },
+      this.head('play'),
+      h('div', { class: 'grow' }),
       h(
         'div',
-        { class: 'topbar' },
-        h('div', { class: 'logo' }, 'RIFT', h('span', null, 'ZONE')),
-        h('div', { class: 'grow' }),
-        this.chip(),
-        h('button', { class: 'btn ghost', onclick: () => this.showLocker('hero') }, 'Helden'),
-        h('button', { class: 'btn ghost', onclick: () => this.showLocker() }, 'Spind'),
-        h('button', { class: 'btn ghost', onclick: () => this.showStats() }, 'Statistik'),
-        h('button', { class: 'btn ghost', onclick: () => this.showSettings(() => this.showLobby()) }, 'Einstellungen'),
-        h('button', { class: 'btn ghost', onclick: () => (location.href = '../../') }, 'Spiele'),
-      ),
-      h(
-        'div',
-        { class: 'lobby' },
+        { class: 'lbot' },
         h(
-          'div',
-          { class: 'left' },
-          h(
-            'div',
-            { class: 'panel mode-card col' },
-            h('span', { class: 'tag' }, KIND_LABEL[m.kind]),
-            h('div', { class: 'big' }, `${TEAM_LABEL[m.teamSize]} · ${m.build ? 'Bauen' : 'Ohne Bauen'}`),
-            m.kind === 'offline' ? h('span', { class: 'muted' }, `${m.players} Teilnehmer · Bots ${['leicht', 'normal', 'schwer'][m.botSkill]} · Zone ${m.zone === 'fast' ? 'schnell' : 'normal'}`) : h('span', { class: 'muted' }, m.kind === 'public' ? 'Matchmaking mit Spielern, aufgefüllt mit Bots' : this.priv ? `Code ${this.priv.code}` : 'Eigenes Match per Code'),
-            h('button', { class: 'btn', onclick: () => this.showModes() }, 'Modus ändern'),
-          ),
-          this.partyPanel(),
+          'button',
+          { class: 'livebar', onclick: () => void this.goLive('live') },
+          h('span', { class: 'dot', html: icon('live') }),
+          h('span', { class: 'tx' }, h('b', null, 'Live-Insel'), h('small', null, '🌐 Online: jetzt mit allen spielen, die da sind')),
+          h('span', { class: 'go' }, 'Los'),
         ),
-        h('div', { class: 'preview-spacer' }),
         h(
-          'div',
-          { class: 'right' },
-          h(
-            'div',
-            { class: 'panel col', style: 'padding:14px;min-height:0' },
-            h('h3', null, 'Herausforderungen'),
-            h(
-              'div',
-              { class: 'col scroll', style: 'max-height:42vh' },
-              chals.map((c) =>
-                h(
-                  'div',
-                  { class: `chal ${c.done ? 'done' : ''}`, style: 'background:rgba(255,255,255,.04)' },
-                  h('div', { class: 'row' }, h('span', { class: 'tag' }, c.weekly ? 'Woche' : 'Heute'), h('b', { class: 'grow', style: 'font-size:.85rem' }, c.text)),
-                  h('div', { class: 'bar' }, h('i', { style: `width:${(c.progress / c.goal) * 100}%` })),
-                  h('small', { class: 'muted' }, c.done ? `Erledigt · +${c.xp} EP` : `${Math.floor(c.progress)} / ${c.goal} · +${c.xp} EP`),
-                ),
-              ),
-            ),
-          ),
+          'button',
+          { class: 'quest', onclick: () => this.showPass() },
+          h('span', { class: 'col grow' }, h('b', null, c.text), h('span', { class: 'bar' }, h('i', { style: `width:${(c.progress / c.goal) * 100}%` }))),
+          h('small', null, c.done ? 'Erledigt' : `${Math.floor(c.progress)}/${c.goal}`),
+          h('em', null, `${chals.length - open.length}/${chals.length}`),
         ),
         h(
           'div',
-          { class: 'bottom' },
-          h('button', { class: 'btn ghost', onclick: () => this.stage.playEmote(profile.data.emotes[1] ?? 1) }, 'Emote'),
+          { class: 'mrow' },
+          h(
+            'button',
+            { class: 'mcard', style: `background-image:url(assets/modes/${m.mode}.webp)`, onclick: () => this.showModes() },
+            h('span', { class: 'mt' }, h('small', null, R.tag), h('b', null, R.name), h('span', null, this.subline())),
+            h('span', { class: 'chg' }, 'Ändern'),
+          ),
+          h('button', { class: 'team', onclick: () => this.showParty(), title: 'Freunde', html: icon('people') }, h('span', null, this.p2p ? this.p2p.code : 'Freunde')),
+        ),
+        h(
+          'div',
+          { class: 'prow' },
+          sizes.length > 1 && m.kind !== 'private'
+            ? h('div', { class: 'seg' }, sizes.map((n) => h('button', { class: m.teamSize === n ? 'on' : '', onclick: () => ((this.mode = { ...this.mode, teamSize: n }), save('mode', this.mode), this.showLobby()) }, TEAM_LABEL[n]!)))
+            : h('div', { class: 'seg one' }, h('span', null, TEAM_LABEL[m.teamSize]!)),
           h('button', { class: 'btn primary', onclick: () => this.play() }, this.playLabel()),
         ),
       ),
     );
     this.set(el);
+  }
+
+  /** Freunde und Gruppe als Fenster über der Lobby */
+  showParty(): void {
+    this.current = () => this.showParty();
+    this.stage.offsetY = 0;
+    this.set(
+      h(
+        'div',
+        { class: 'screen lob' },
+        this.head('play'),
+        h('div', { class: 'content' }, h('div', { class: 'sheet scroll' }, h('div', { class: 'row nw' }, h('h2', { class: 'grow' }, 'Mit Freunden spielen'), h('button', { class: 'btn small', onclick: () => this.showLobby() }, 'Fertig')), h('p', { class: 'muted' }, '🌐 Online: Ein Gerät eröffnet den Raum, alle anderen treten per Code oder Link von überall bei.'), this.partyPanel())),
+      ),
+    );
+  }
+
+  // ---------------- Riftpass ----------------
+
+  showPass(): void {
+    this.current = () => this.showPass();
+    this.stage.offsetX = 0;
+    this.stage.offsetY = 0.3;
+    this.stage.setCosmetics(this.lookCos());
+    const L = profile.levelInfo;
+    const kinds = [
+      ['outfit', 'Outfit', OUTFITS.filter((o) => heroOfOutfit(o.id) === 0).map((o) => ({ id: o.id, name: o.name, level: o.level, color: o.colors[0], color2: o.colors[2] }))],
+      ['hat', 'Kopf', HATS],
+      ['back', 'Rücken', BACKS],
+      ['glider', 'Gleiter', GLIDERS],
+      ['pickaxe', 'Spitzhacke', PICKAXES],
+      ['emote', 'Emote', EMOTES.map((e) => ({ ...e, color: 0x3ff2ff }))],
+      ['victory', 'Siegerpose', VICTORY_POSES.map((e) => ({ ...e, color: 0xffb02e }))],
+    ] as const;
+    const all: { kind: string; label: string; id: number; name: string; level: number; color: number; color2?: number }[] = [];
+    for (const [kind, label, list] of kinds) for (const o of list as readonly { id: number; name: string; level: number; color: number; color2?: number }[]) if (o.level > 1) all.push({ kind, label, ...o });
+    all.sort((a, b) => a.level - b.level);
+    const track = h(
+      'div',
+      { class: 'track' },
+      all.map((o) => {
+        const got = o.level <= L.level;
+        const cosKind = o.kind !== 'emote';
+        return h(
+          'button',
+          {
+            class: `tier ${got ? 'got' : ''}`,
+            style: `--c:${hex(o.color)};--c2:${hex(o.color2 ?? o.color)}`,
+            onclick: () => {
+              if (o.kind === 'outfit') this.stage.setCosmetics({ ...profile.data.cos, outfit: o.id });
+              else if (o.kind === 'emote') this.stage.playEmote(o.id);
+              else if (cosKind) this.stage.setCosmetics({ ...this.lookCos(), [o.kind]: o.id });
+            },
+          },
+          h('span', { class: 'sw' }, h('img', { src: `assets/skins/${{ outfit: 'o', hat: 'h', back: 'b', glider: 'g', pickaxe: 'p', emote: 'e', victory: 'e' }[o.kind]}${o.kind === 'victory' ? EMOTES.findIndex((e) => e.anim === VICTORY_POSES[o.id]!.anim) : o.id}.webp`, alt: '', loading: 'lazy' })),
+          h('b', null, o.name),
+          h('small', null, o.label),
+          h('em', { html: got ? '' : icon('lock') }, got ? `Stufe ${o.level} ✓` : ` Stufe ${o.level}`),
+        );
+      }),
+    );
+    const el = h(
+      'div',
+      { class: 'screen lob' },
+      this.head('pass'),
+      h('div', { class: 'grow' }),
+      h(
+        'div',
+        { class: 'sheet' },
+        h('div', { class: 'row' }, h('span', { class: 'lvl' }, String(L.level)), h('span', { class: 'col grow' }, h('b', null, 'Riftpass'), h('span', { class: 'xpbar' }, h('i', { style: `width:${L.level >= MAX_LEVEL ? 100 : (L.into / L.need) * 100}%` }))), h('small', { class: 'muted' }, L.level >= MAX_LEVEL ? 'Höchststufe' : `${L.into} / ${L.need} EP`)),
+        track,
+        h('h3', null, 'Aufträge'),
+        h('div', { class: 'quests' }, profile.challenges().map((c) => h('div', { class: `quest ${c.done ? 'done' : ''}` }, h('em', null, c.weekly ? 'Woche' : 'Heute'), h('span', { class: 'col grow' }, h('b', null, c.text), h('span', { class: 'bar' }, h('i', { style: `width:${(c.progress / c.goal) * 100}%` }))), h('small', null, c.done ? '✓' : `+${c.xp} EP`)))),
+      ),
+    );
+    this.set(el);
+    requestAnimationFrame(() => {
+      const next = track.querySelector('.tier:not(.got)') as HTMLElement | null;
+      if (next) track.scrollLeft = Math.max(0, next.offsetLeft - 120);
+    });
   }
 
   private playLabel(): string {
@@ -271,7 +382,6 @@ export class App {
     if (!settings.data.serverUrl) {
       const inp = h('input', { type: 'text', placeholder: 'Raumcode', maxlength: '5', style: 'width:110px;text-transform:uppercase' }) as HTMLInputElement;
       box.append(
-        h('p', { class: 'muted', style: 'margin:0' }, 'Online ohne Server: Ein Gerät eröffnet einen Raum und rechnet das Match, Freunde treten mit dem Code bei.'),
         h('div', { class: 'row' }, h('button', { class: 'btn small rift', onclick: () => void this.openRoom() }, 'Raum eröffnen')),
         h('div', { class: 'row' }, inp, h('button', { class: 'btn small', onclick: () => this.joinRoom(normCode(inp.value)) }, 'Beitreten')),
         h('button', { class: 'btn small ghost', onclick: () => this.showSettings(() => this.showLobby(), 'online') }, 'Eigenen Server einrichten'),
@@ -318,10 +428,6 @@ export class App {
   }
 
   // ---------------- Raum ohne Server ----------------
-
-  private hasOnline(): boolean {
-    return !!this.p2p || !!settings.data.serverUrl;
-  }
 
   private roomPanel(box: HTMLElement): HTMLElement {
     const r = this.p2p!;
@@ -396,11 +502,11 @@ export class App {
   /** Im Raum gibt es genau eine private Lobby mit dem Raumcode: der Gastgeber legt sie (nach jedem Match neu) an, Gäste treten bei. */
   private ensureRoomLobby(): void {
     const r = this.p2p;
-    if (!r || this.onlineState !== 'open' || this.priv || this.game || Date.now() - this.p2pAsk < 4000) return;
+    if (!r || this.live || this.onlineState !== 'open' || this.priv || this.game || Date.now() - this.p2pAsk < 4000) return;
     this.p2pAsk = Date.now();
     if (r.role === 'host') {
       const c = this.matchConfig();
-      this.online.send({ t: 'private.create', code: r.code, cfg: { teamSize: c.teamSize, build: c.build, maxPlayers: c.maxPlayers, fillBots: true, botSkill: c.botSkill, zoneScale: c.zoneScale } });
+      this.online.send({ t: 'private.create', code: r.code, cfg: { mode: c.mode, teamSize: c.teamSize, build: c.build, maxPlayers: c.maxPlayers, fillBots: true, botSkill: c.botSkill, zoneScale: c.zoneScale } });
     } else this.online.send({ t: 'private.join', code: r.code });
   }
 
@@ -444,73 +550,65 @@ export class App {
 
   // ---------------- Modi ----------------
 
-  showModes(): void {
-    this.current = () => this.showModes();
-    this.stage.offsetX = 1.2;
+  showModes(more = false): void {
+    this.current = () => this.showModes(more);
+    this.stage.offsetX = 0;
     const m = this.mode;
-    const choose = <K extends keyof ModeChoice>(k: K, v: ModeChoice[K]): void => {
-      this.mode = { ...this.mode, [k]: v };
+    const put = (o: Partial<ModeChoice>): void => {
+      this.mode = { ...this.mode, ...o };
       save('mode', this.mode);
-      if (k === 'kind' && v !== 'offline') this.connectOnline();
-      this.showModes();
     };
+    const pick = (id: ModeId): void => {
+      if (isLive(id)) return void this.goLive(id as 'live' | 'meet');
+      const R = MODES[id];
+      put({ mode: id, build: R.build, players: R.players, teamSize: R.sizes.includes(this.mode.teamSize) ? this.mode.teamSize : R.sizes[0]!, ...(this.mode.kind === 'public' ? { kind: 'offline' as const } : {}) });
+      this.p2pAsk = 0;
+      this.showLobby();
+    };
+    const tile = (id: ModeId, wide = false): HTMLElement =>
+      h(
+        'button',
+        { class: `mtile ${wide ? 'wide' : ''} ${m.mode === id ? 'on' : ''} ${isLive(id) ? 'lv' : ''}`, style: `background-image:url(assets/modes/${id}.webp)`, onclick: () => pick(id) },
+        h('span', { class: 'mt' }, h('small', { html: isLive(id) ? icon('live') : '' }, isLive(id) ? ' Live · 🌐 Online' : MODES[id].tag), h('b', null, MODES[id].name), h('span', null, MODES[id].text)),
+      );
     const opt = <K extends keyof ModeChoice>(k: K, v: ModeChoice[K], label: string, disabled = false): HTMLElement =>
-      h('button', { class: `btn small ${m[k] === v ? 'sel' : ''}`, disabled, onclick: () => choose(k, v) }, label);
-    const onlineOk = this.hasOnline();
-    const codeIn = h('input', { type: 'text', placeholder: 'Lobby-Code', maxlength: '6', style: 'width:130px;text-transform:uppercase' }) as HTMLInputElement;
+      h('button', { class: `btn small ${m[k] === v ? 'sel' : ''}`, disabled, onclick: () => (put({ [k]: v } as Partial<ModeChoice>), k === 'kind' && v !== 'offline' ? this.connectOnline() : 0, this.showModes(true)) }, label);
+    const maxP = MODES[m.mode].maxPlayers;
     const el = h(
       'div',
-      { class: 'screen dim' },
-      h('div', { class: 'topbar' }, h('button', { class: 'btn ghost', onclick: () => this.showLobby() }, '← Zurück'), h('h2', { style: 'margin:0' }, 'Spielmodus')),
+      { class: 'screen lob dim' },
+      this.head('play'),
       h(
         'div',
-        { class: 'content' },
-        h(
-          'div',
-          { class: 'panel col scroll', style: 'max-width:640px;flex:1' },
-          h('h3', null, 'Spielweise'),
-          h('div', { class: 'row' }, opt('kind', 'offline', 'Offline mit Bots'), opt('kind', 'public', 'Online öffentlich', !onlineOk || !!this.p2p), opt('kind', 'private', 'Online privat', !onlineOk)),
-          !onlineOk ? h('small', { class: 'muted' }, 'Für Online: in der Lobby einen Raum eröffnen oder mit Code beitreten (ohne Server), oder einen eigenen Server eintragen (Einstellungen → Online).') : this.p2p ? h('small', { class: 'muted' }, `Raum ${this.p2p.code}: ${this.p2p.role === 'host' ? 'deine Einstellungen gelten für das nächste Match' : 'der Gastgeber legt Modus und Teilnehmer fest'}.`) : '',
-          h('h3', null, 'Teamgröße'),
-          h('div', { class: 'row' }, opt('teamSize', 1, 'Solo'), opt('teamSize', 2, 'Duo'), opt('teamSize', 4, 'Squad')),
-          h('h3', null, 'Bauen'),
-          h('div', { class: 'row' }, opt('build', true, 'Mit Bausystem'), opt('build', false, 'Ohne Bauen')),
-          m.kind !== 'public'
-            ? h(
-                'div',
-                { class: 'col' },
-                h('h3', null, `Teilnehmer: ${m.players}`),
-                (() => {
-                  const r = h('input', { type: 'range', min: '10', max: '100', step: '5', value: String(m.players) }) as HTMLInputElement;
-                  r.oninput = () => {
-                    this.mode.players = Number(r.value);
-                    (r.previousElementSibling as HTMLElement).textContent = `Teilnehmer: ${r.value}`;
-                  };
-                  r.onchange = () => save('mode', this.mode);
-                  return r;
-                })(),
-                h('small', { class: 'muted' }, 'Mehr Teilnehmer brauchen mehr Rechenleistung. Auf älteren Handys sind 30–50 empfehlenswert.'),
-                h('h3', null, 'Bot-Stärke'),
-                h('div', { class: 'row' }, opt('botSkill', 0, 'Leicht'), opt('botSkill', 1, 'Normal'), opt('botSkill', 2, 'Schwer')),
-                h('h3', null, 'Zonen-Tempo'),
-                h('div', { class: 'row' }, opt('zone', 'normal', 'Normal (≈ 9 min)'), opt('zone', 'fast', 'Schnell (≈ 5 min)')),
-                h('h3', null, 'Tageszeit & Wetter'),
-                h('div', { class: 'row' }, opt('time', 'random', 'Zufall'), opt('time', 'day', 'Tag'), opt('time', 'evening', 'Abend'), opt('time', 'night', 'Nacht')),
-                h('div', { class: 'row' }, opt('weather', 'random', 'Zufall'), opt('weather', 'clear', 'Klar'), opt('weather', 'rain', 'Regen'), opt('weather', 'fog', 'Nebel')),
-              )
-            : '',
-          m.kind === 'private' && onlineOk && !this.p2p
-            ? h(
-                'div',
-                { class: 'col' },
-                h('h3', null, 'Private Lobby'),
-                this.priv
-                  ? h('div', { class: 'col' }, h('div', null, 'Code: ', h('b', { style: 'font-size:1.4rem;letter-spacing:.15em' }, this.priv.code)), h('div', { class: 'muted' }, `${this.priv.members.length} Spieler: ${this.priv.members.map((x) => x.name).join(', ')}`), h('button', { class: 'btn small danger', onclick: () => this.online.send({ t: 'private.leave' }) }, 'Lobby verlassen'))
-                  : h('div', { class: 'row' }, h('button', { class: 'btn small rift', onclick: () => this.createPrivate() }, 'Lobby erstellen'), codeIn, h('button', { class: 'btn small', onclick: () => codeIn.value && this.online.send({ t: 'private.join', code: codeIn.value.trim().toUpperCase() }) }, 'Beitreten')),
-              )
-            : '',
-          h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn primary', onclick: () => this.showLobby() }, 'Übernehmen')),
-        ),
+        { class: 'scroll mlist' },
+        h('div', { class: 'mgrid' }, tile('live', true), tile('br', true), tile('zero'), tile('reload'), tile('blitz'), tile('ranked'), tile('meet', true)),
+        h('button', { class: 'btn small', onclick: () => this.showModes(!more) }, more ? 'Eigene Regeln schließen' : 'Eigene Regeln'),
+        more
+          ? h(
+              'div',
+              { class: 'sheet col' },
+              h('h3', null, `Rifter: ${Math.min(maxP, m.players)}`),
+              (() => {
+                const r = h('input', { type: 'range', min: '10', max: String(maxP), step: '1', value: String(Math.min(maxP, m.players)) }) as HTMLInputElement;
+                r.oninput = () => {
+                  this.mode.players = Number(r.value);
+                  (r.previousElementSibling as HTMLElement).textContent = `Rifter: ${r.value}`;
+                };
+                r.onchange = () => save('mode', this.mode);
+                return r;
+              })(),
+              h('small', { class: 'muted' }, 'Mehr Rifter brauchen mehr Rechenleistung. Für ältere Handys sind 30 bis 50 gut.'),
+              h('h3', null, 'Bot-Stärke'),
+              h('div', { class: 'row' }, opt('botSkill', 0, 'Leicht'), opt('botSkill', 1, 'Normal'), opt('botSkill', 2, 'Schwer')),
+              h('h3', null, 'Sturm-Tempo'),
+              h('div', { class: 'row' }, opt('zone', 'normal', 'Normal'), opt('zone', 'fast', 'Schnell')),
+              h('h3', null, 'Tageszeit & Wetter'),
+              h('div', { class: 'row' }, opt('time', 'random', 'Zufall'), opt('time', 'day', 'Tag'), opt('time', 'evening', 'Abend'), opt('time', 'night', 'Nacht')),
+              h('div', { class: 'row' }, opt('weather', 'random', 'Zufall'), opt('weather', 'clear', 'Klar'), opt('weather', 'rain', 'Regen'), opt('weather', 'fog', 'Nebel')),
+              settings.data.serverUrl && !this.p2p ? h('h3', null, 'Verbindung') : '',
+              settings.data.serverUrl && !this.p2p ? h('div', { class: 'row' }, opt('kind', 'offline', 'Mit Bots'), opt('kind', 'public', 'Online-Suche'), opt('kind', 'private', 'Private Lobby')) : '',
+            )
+          : '',
       ),
     );
     this.set(el);
@@ -521,27 +619,197 @@ export class App {
     const rnd = Math.random;
     const time = m.time === 'random' ? [9, 13, 16, 18.5, 21][Math.floor(rnd() * 5)]! : m.time === 'day' ? 12 : m.time === 'evening' ? 18.5 : 22;
     const weather = m.weather === 'random' ? (rnd() < 0.65 ? 0 : rnd() < 0.5 ? 1 : 2) : m.weather === 'clear' ? 0 : m.weather === 'rain' ? 1 : 2;
+    const R = MODES[m.mode];
     return defaultConfig({
-      teamSize: m.teamSize,
-      build: m.build,
-      maxPlayers: m.players,
-      botSkill: m.botSkill,
-      zoneScale: m.zone === 'fast' ? 0.55 : 1,
+      mode: m.mode,
+      teamSize: R.sizes.includes(m.teamSize) ? m.teamSize : R.sizes[0]!,
+      build: R.build,
+      maxPlayers: Math.min(R.maxPlayers, m.players),
+      botSkill: m.mode === 'ranked' ? rankSkill(profile.data.rank ?? 0) : m.botSkill,
+      zoneScale: R.zoneScale * (m.zone === 'fast' && R.zoneScale === 1 ? 0.55 : 1),
       timeOfDay: time,
       weather,
-      label: `${TEAM_LABEL[m.teamSize]} ${m.build ? '' : 'ohne Bauen'}`.trim(),
+      label: `${R.name}${R.sizes.length > 1 ? ` · ${TEAM_LABEL[m.teamSize]}` : ''}`,
     });
   }
 
   private createPrivate(): void {
     const c = this.matchConfig();
-    this.online.send({ t: 'private.create', cfg: { teamSize: c.teamSize, build: c.build, maxPlayers: c.maxPlayers, fillBots: true, botSkill: c.botSkill, zoneScale: c.zoneScale } });
+    this.online.send({ t: 'private.create', cfg: { mode: c.mode, teamSize: c.teamSize, build: c.build, maxPlayers: c.maxPlayers, fillBots: true, botSkill: c.botSkill, zoneScale: c.zoneScale } });
+  }
+
+  // ---------------- Live-Insel ----------------
+
+  /** Suche nach der Live-Insel: erst als Gast auf den festen Räumen anklopfen, sonst selbst Gastgeber werden */
+  private live: { mode: 'live' | 'meet'; i: number; step: 'guest' | 'host' | 'play'; codes: string[]; free: string[]; known: boolean; tries: number; timer: ReturnType<typeof setTimeout> | null } | null = null;
+
+  async goLive(mode: 'live' | 'meet'): Promise<void> {
+    if (this.live && this.live.step !== 'play') return;
+    if (this.p2p) this.leaveRoom(false);
+    this.live = { mode, i: -1, step: 'guest', codes: [], free: [], known: false, tries: 0, timer: null };
+    this.liveScreen('Suche die Live-Insel …');
+    if (settings.data.serverUrl && this.onlineState === 'open') {
+      this.online.send({ t: 'live.join', mode });
+      return;
+    }
+    this.online.disconnect();
+    this.onlineState = 'off';
+    await this.liveSearch();
+  }
+
+  private liveScreen(text: string): void {
+    const L = this.live;
+    if (!L || this.game) return;
+    this.stage.stop(); // verdeckt: Rechenzeit für den Verbindungsaufbau
+    this.current = () => undefined;
+    this.set(
+      h(
+        'div',
+        { class: 'screen loading modebg', style: `background-image:linear-gradient(180deg,rgba(10,8,40,.35),rgba(10,8,40,.9)),url(assets/modes/${L.mode}.webp)` },
+        h('div', { class: 'grow' }),
+        h('div', { class: 'pulse', html: icon('live') }),
+        h('h2', null, MODES[L.mode].name),
+        h('p', null, text),
+        h('button', { class: 'btn', onclick: () => this.stopLive() }, 'Abbrechen'),
+      ),
+    );
+  }
+
+  private stopLive(): void {
+    const L = this.live;
+    if (L?.timer) clearTimeout(L.timer);
+    this.live = null;
+    this.leaveRoom(true);
+    this.showLobby();
+  }
+
+  /** nachsehen, welche Inseln offen sind; dann der Reihe nach beitreten, sonst selbst eine eröffnen */
+  private async liveSearch(): Promise<void> {
+    const L = this.live;
+    if (!L) return;
+    const codes = LIVE_CODES[L.mode];
+    const p = await peekLive(codes).catch(() => null);
+    if (this.live !== L) return;
+    L.step = 'guest';
+    L.i = -1;
+    L.codes = (p ? p.open : [...codes]).filter((c) => c !== this.avoid);
+    this.avoid = '';
+    L.free = p ? p.free : [];
+    L.known = !!p;
+    this.liveNext();
+  }
+
+  /** nächster offener Raum; ist keiner mehr da, eröffnet dieses Gerät die Insel */
+  private liveNext(full = false): void {
+    const L = this.live;
+    if (!L || L.step !== 'guest') return;
+    if (L.timer) clearTimeout(L.timer);
+    if (this.p2p) {
+      if (!full && !L.known) L.free.push(this.p2p.code);
+      this.p2p = null;
+      this.online.disconnect();
+    }
+    if (++L.i >= L.codes.length) {
+      void this.liveHost();
+      return;
+    }
+    this.p2p = { role: 'guest', code: L.codes[L.i]!, host: null };
+    L.timer = setTimeout(() => this.liveNext(), 24000);
+    this.onlineState = 'off';
+    this.connectOnline();
+  }
+
+  private async liveHost(): Promise<void> {
+    const L = this.live;
+    if (!L) return;
+    L.step = 'host';
+    this.liveScreen('Gerade ist niemand da – du eröffnest die Insel. Wer jetzt auf „Live“ tippt, landet bei dir.');
+    const host = new P2PHost(this.heights);
+    let code = '';
+    let taken = false;
+    for (const c of L.free) {
+      try {
+        if (await host.listenAt(c)) code = c;
+        else taken = true;
+      } catch {
+        /* Vermittler nicht erreichbar */
+      }
+      break;
+    }
+    if (this.live !== L) return host.stop();
+    if (!code) {
+      host.stop();
+      if (taken && ++L.tries < 4) return this.liveSearch(); // jemand war schneller: dort mitspielen
+      this.liveAlone(L.mode);
+      return;
+    }
+    host.keepLive();
+    host.onError = (msg) => toast(msg, 4000);
+    this.p2p = { role: 'host', code, host };
+    this.onlineState = 'off';
+    this.connectOnline();
+  }
+
+  /** kein Netz: Insel trotzdem spielen, nur ohne andere */
+  private liveAlone(mode: 'live' | 'meet'): void {
+    this.live = null;
+    toast('Keine Verbindung zu anderen – du spielst die Insel mit Bots', 4500);
+    const R = MODES[mode];
+    this.launch(new LocalTransport(defaultConfig({ mode, teamSize: 1, build: R.build, maxPlayers: R.players, timeOfDay: 13 }), profile.data.name, this.lookCos(), this.heights), false, R.name, mode);
+  }
+
+  /** Raum, dessen Gastgeber gerade eingefroren ist */
+  private avoid = '';
+  private lastTick = -1;
+  private lastTickAt = 0;
+  private hiddenAt = 0;
+  /** Live-Wächter: friert das Gerät des Gastgebers ein (App im Hintergrund), zieht die Insel um */
+  private watchLive(): void {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.hiddenAt = Date.now();
+      else {
+        this.lastTickAt = Date.now();
+        // Gastgeber war länger weg: die anderen sind schon umgezogen, also dort wieder einsteigen
+        if (this.live?.step === 'play' && this.p2p?.role === 'host' && Date.now() - this.hiddenAt > 15000) this.liveClosed();
+      }
+    });
+    setInterval(() => {
+      const t = this.game?.session.latest?.tick ?? -1;
+      if (t !== this.lastTick || document.hidden || this.live?.step !== 'play' || this.p2p?.role !== 'guest' || !this.game?.session.latest) {
+        this.lastTick = t;
+        this.lastTickAt = Date.now();
+      } else if (Date.now() - this.lastTickAt > (this.game.session.results ? 24000 : 8000)) {
+        this.avoid = this.p2p.code;
+        this.liveClosed();
+      }
+    }, 1000);
+  }
+
+  /** Verbindung weg: beim Suchen weiter zum nächsten Raum, im Spiel zieht die Insel auf ein anderes Gerät um */
+  private liveClosed(): void {
+    const L = this.live!;
+    if (L.step === 'guest') {
+      setTimeout(() => this.live === L && L.step === 'guest' && this.liveNext(), 0);
+      return;
+    }
+    if (L.step !== 'play') return;
+    const mode = L.mode;
+    this.live = null;
+    this.p2p?.host?.stop();
+    this.p2p = null;
+    this.online.disconnect();
+    this.launchId++;
+    if (this.game) this.exitGame();
+    toast('Der Gastgeber ist gegangen – die Insel zieht um …', 4000);
+    // kleine Zufallspause, damit nicht alle gleichzeitig Gastgeber werden wollen
+    setTimeout(() => void this.goLive(mode), 300 + Math.random() * 2500);
   }
 
   // ---------------- Spielen ----------------
 
   private play(): void {
     const m = this.mode;
+    this.live = null;
     if (m.kind === 'offline') {
       this.startOffline();
       return;
@@ -575,14 +843,18 @@ export class App {
   private onLobbyMsg(m: LobbyMsg): void {
     switch (m.t) {
       case 'welcome':
-        this.onlineCount = m.online;
         this.p2pAsk = 0;
+        if (this.live) {
+          if (this.live.timer) clearTimeout(this.live.timer);
+          this.live.timer = setTimeout(() => this.live?.step === 'guest' && this.liveNext(), 9000);
+          this.online.send({ t: 'live.join', mode: this.live.mode });
+          return;
+        }
         this.ensureRoomLobby();
         if (this.friends.length) this.online.send({ t: 'friends', ids: this.friends.map((f) => f.id) });
         if (m.reconnect) toast('Verbinde dich wieder mit deinem Match …');
         break;
       case 'stats':
-        this.onlineCount = m.online;
         break;
       case 'queue':
         this.queue = { count: m.count, needed: m.needed, wait: m.wait };
@@ -605,7 +877,14 @@ export class App {
         break;
       case 'matchFound':
         this.queue = null;
-        this.startOnline(m.matchId);
+        if (this.live) {
+          if (this.live.timer) clearTimeout(this.live.timer);
+          this.live.step = 'play';
+        }
+        this.startOnline(m.mode ?? 'br');
+        return;
+      case 'liveFull':
+        if (this.live?.step === 'guest') this.liveNext(true);
         return;
       case 'error':
         if (this.p2p && m.msg.includes(this.p2p.code)) break; // Raum-Lobby gerade nicht da (Gastgeber noch im Match): leise später erneut
@@ -659,38 +938,57 @@ export class App {
     this.set(el);
   }
 
-  private loadingScreen(text: string): void {
+  private loadingScreen(text: string, mode: ModeId = 'br'): void {
     const tips = [
-      'Riftkisten leuchten golden – sie enthalten immer eine Waffe.',
-      'Halte die Feuertaste auf dem Handy gedrückt und wische, um gleichzeitig zu zielen.',
-      'Der Gleiter öffnet sich automatisch – mit Springen klappst du ihn früher auf.',
+      'Riftkisten leuchten golden – sie enthalten immer eine Waffe und Münzen.',
+      'Halte die Feuertaste gedrückt und wische, um gleichzeitig zu zielen.',
+      'Springe im Fall gegen eine Wand und tippe noch einmal: Du stößt dich ab.',
+      'Ducken im Sprint lässt dich rutschen, beim Landen halbiert es den Sturzschaden.',
+      'Im Sprint stößt du Türen einfach auf.',
+      'Mit 100 Münzen zieht der Riftautomat eine starke Waffe.',
+      'An der Werkbank hebst du die Seltenheit der Waffe in deiner Hand.',
+      'Der Riftwächter im Krater trägt eine mythische Waffe. Er teilt sie ungern.',
+      'Die Stoßwelle macht keinen Schaden, schleudert aber jeden vom Dach.',
+      'Rauch nimmt auch Bots die Sicht.',
+      'Markiere Gegner für dein Team: Taste T, auf dem Handy das Pin-Symbol.',
       'Wände aus Metall halten am meisten aus, brauchen aber Zeit, bis sie fest sind.',
-      'Niedergeschlagene Teamkameraden belebst du mit gehaltenem Interagieren wieder.',
       `Bekannte Orte: ${POIS.slice(0, 6).map((p) => p.name).join(', ')} …`,
-      'Sprungpads im Riftkrater schleudern dich hoch – danach kannst du gleiten.',
-      'Im Modus „Ohne Bauen“ zählen Deckung und Bewegung umso mehr.',
     ];
-    this.set(h('div', { class: 'screen solid loading' }, h('div', { class: 'spinner' }), h('h2', null, text), h('p', { class: 'muted', style: 'max-width:480px' }, tips[Math.floor(Math.random() * tips.length)]!)));
+    this.set(
+      h(
+        'div',
+        { class: 'screen loading modebg', style: `background-image:linear-gradient(180deg,rgba(10,8,40,.15) 40%,rgba(10,8,40,.92)),url(assets/modes/${mode}.webp)` },
+        h('div', { class: 'logo' }, h('img', { src: 'assets/logo.webp', alt: 'RIFTZONE' })),
+        h('div', { class: 'grow' }),
+        h('h2', null, MODES[mode].name),
+        h('p', { class: 'tip' }, tips[Math.floor(Math.random() * tips.length)]!),
+        h('div', { class: 'loadbar' }, h('i')),
+        h('small', { class: 'muted' }, text),
+      ),
+    );
   }
 
   private startOffline(): void {
     const cfg = this.matchConfig();
-    const transport = new LocalTransport(cfg, profile.data.name, profile.data.cos, this.heights);
-    this.launch(transport, false, `${TEAM_LABEL[cfg.teamSize]}${cfg.build ? '' : ' · Ohne Bauen'} · Offline`);
+    this.launch(new LocalTransport(cfg, profile.data.name, this.lookCos(), this.heights), false, cfg.label, cfg.mode);
   }
 
-  private startOnline(_matchId: string): void {
+  private startOnline(mode: ModeId): void {
+    this.dropGame(); // nächste Runde der Live-Insel
     const t = this.online.startMatch();
-    this.launch(t, true, `${TEAM_LABEL[this.mode.teamSize]}${this.mode.build ? '' : ' · Ohne Bauen'} · Online`);
+    this.launch(t, true, `${MODES[mode].name} · Online`, mode);
   }
 
-  private launch(transport: LocalTransport | ReturnType<OnlineClient['startMatch']>, online: boolean, label: string): void {
-    this.loadingScreen('Insel wird geladen …');
+  private launch(transport: LocalTransport | ReturnType<OnlineClient['startMatch']>, online: boolean, label: string, mode: ModeId = 'br'): void {
+    const id = ++this.launchId;
+    this.loadingScreen('Insel wird geladen …', mode);
     this.stage.stop();
     audio.setMusic('off');
-    // dem Ladebildschirm einen Frame Zeit geben
-    setTimeout(() => {
-      let game: Game;
+    // Ladebild zeigen und auf die Oberflächen warten (sonst wäre der Boden anfangs glatt)
+    void Promise.all([new Promise((r) => setTimeout(r, 60)), Promise.race([loadSurfaces(false, false), new Promise((r) => setTimeout(r, 6000))])]).then(() => {
+      // inzwischen abgebrochen oder umgezogen
+      if (id !== this.launchId) return void transport.leave();
+      let game: Game | null = null;
       try {
         game = new Game({
           renderer: this.R,
@@ -700,7 +998,7 @@ export class App {
           ui: this.ui,
           colors: this.colors,
           onEnd: (r, selfId, winner, session) => this.onMatchEnd(r, selfId, winner, session, online, label),
-          onExit: (reason) => this.exitGame(reason),
+          onExit: (reason) => void (this.game === game && this.exitGame(reason)),
           openSettings: (onClose) => this.showSettings(() => {
             this.screen?.remove();
             this.screen = null;
@@ -714,9 +1012,10 @@ export class App {
         return;
       }
       this.game = game;
+      document.body.classList.add('in-match');
       const wait = setInterval(() => {
-        if (!this.game) return clearInterval(wait);
-        if (this.game.session.latest) {
+        if (this.game !== game) return clearInterval(wait);
+        if (game.session.latest) {
           clearInterval(wait);
           this.screen?.remove();
           this.screen = null;
@@ -729,7 +1028,7 @@ export class App {
           this.exitGame();
         }
       }, 25000);
-    }, 50);
+    });
   }
 
   private recorded = new Set<Session>();
@@ -739,7 +1038,17 @@ export class App {
     let summary: MatchSummary | null = null;
     if (!this.recorded.has(session)) {
       this.recorded.add(session);
-      summary = profile.recordMatch(me, session.config?.maxPlayers ?? 100, session.config?.teamSize ?? 1, label, online);
+      const mode = session.config?.mode ?? 'br';
+      const ts = session.config?.teamSize ?? 1;
+      const all = session.config?.maxPlayers ?? 100;
+      summary = profile.recordMatch(me, all, ts, label, online, mode !== 'live' && mode !== 'meet');
+      if (mode === 'ranked') {
+        const before = profile.data.rank ?? 0;
+        const d = rankDelta(before, me.place, Math.ceil(all / ts), me.kills);
+        profile.data.rank = Math.max(0, before + d);
+        profile.save();
+        summary.rank = { before, after: profile.data.rank };
+      }
       if (summary.levelAfter > summary.levelBefore) audio.play('levelUp');
     }
     this.showResults(results, me, winnerTeam, summary, session);
@@ -752,18 +1061,22 @@ export class App {
     const L = levelFromXp(profile.data.xp);
     const el = h(
       'div',
-      { class: 'screen dim scroll', style: 'background:rgba(8,10,28,.9)' },
+      { class: 'screen lob res', style: `background-image:linear-gradient(180deg,rgba(20,12,80,.25),rgba(14,9,52,.94) 46%),url(assets/modes/${session.config?.mode ?? 'br'}.webp)` },
       h(
         'div',
-        { class: 'content', style: 'flex-wrap:wrap;align-items:flex-start' },
+        { class: 'rhead' },
+        h('div', { class: `rplace ${won ? 'win' : ''}` }, won ? h('span', { class: 'cw', html: icon('crown') }) : '', won ? 'Rift-Sieg!' : `Platz ${me.place}`),
+        h('div', null, won ? 'Letztes Team in der Riftzone' : `von ${teams} ${session.config?.teamSize === 1 ? 'Riftern' : 'Teams'} · ${MODES[session.config?.mode ?? 'br'].name}`),
+      ),
+      h(
+        'div',
+        { class: 'rcols scroll' },
         h(
           'div',
-          { class: 'panel col', style: 'flex:1;min-width:280px' },
-          h('div', { class: `result-place ${won ? 'win' : ''}` }, won ? 'SIEG!' : `#${me.place}`),
-          h('div', { class: 'muted' }, won ? 'Letztes Team in der Riftzone' : `von ${teams} ${session.config?.teamSize === 1 ? 'Spielern' : 'Teams'}`),
+          { class: 'sheet' },
           h(
             'div',
-            { class: 'statgrid', style: 'margin-top:12px' },
+            { class: 'statgrid' },
             [
               ['Ausschaltungen', me.kills],
               ['Schaden', me.damage],
@@ -778,37 +1091,49 @@ export class App {
         ),
         h(
           'div',
-          { class: 'panel col', style: 'flex:1;min-width:280px' },
+          { class: 'sheet' },
+          summary?.rank ? (() => {
+            const a = rankOf(summary.rank.after);
+            const d = summary.rank.after - summary.rank.before;
+            return h('div', { class: 'rankbox', style: `--c:${hex(RANK_COLORS[a.rank]!)}` }, h('b', null, a.label), h('span', { class: 'xpbar' }, h('i', { style: `width:${a.need ? (a.into / a.need) * 100 : 100}%` })), h('em', null, `${d >= 0 ? '+' : ''}${d} Punkte`));
+          })() : '',
           h('h3', null, 'Erfahrung'),
           summary ? summary.lines.map((l, i) => h('div', { class: 'xpline', style: `animation-delay:${i * 0.12}s` }, h('span', null, l.label), h('b', null, `+${l.xp}`))) : h('p', { class: 'muted' }, 'Bereits gewertet.'),
-          summary ? h('div', { class: 'xpline' }, h('b', null, 'Gesamt'), h('b', { style: 'color:var(--amber)' }, `+${summary.total} EP`)) : '',
+          summary ? h('div', { class: 'xpline' }, h('b', null, 'Gesamt'), h('b', { style: 'color:#ffdf2e' }, `+${summary.total} EP`)) : '',
           summary && summary.levelAfter > summary.levelBefore ? h('div', { class: 'tag', style: 'font-size:1rem;padding:8px 12px' }, `Stufe ${summary.levelAfter} erreicht! Neue Kosmetik im Spind.`) : '',
           h('div', { class: 'row', style: 'margin-top:6px' }, h('div', { class: 'lvl' }, String(L.level)), h('div', { class: 'xpbar grow' }, h('i', { style: `width:${(L.into / L.need) * 100}%` }))),
           h('h3', { style: 'margin-top:10px' }, 'Bestenliste des Matches'),
           h(
             'table',
             { class: 'stats' },
-            h('tr', null, h('th', null, '#'), h('th', null, 'Name'), h('th', null, 'Ausgeschaltet'), h('th', null, 'Schaden')),
-            top.map((r) => h('tr', { style: r.team === me.team ? 'color:var(--teal)' : '' }, h('td', null, String(r.place)), h('td', null, r.name + (r.bot ? ' (Bot)' : '')), h('td', null, String(r.kills)), h('td', null, String(r.damage)))),
+            h('tr', null, h('th', null, '#'), h('th', null, 'Name'), h('th', null, 'Ausgeschaltet'), h('th', null, top[0]?.score !== undefined ? 'Punkte' : 'Schaden')),
+            top.map((r) => h('tr', { style: r.team === me.team ? 'color:var(--teal)' : '' }, h('td', null, String(r.place)), h('td', null, r.name + (r.bot ? ' (Bot)' : '')), h('td', null, String(r.kills)), h('td', null, String(r.score ?? r.damage)))),
           ),
           winnerTeam >= 0 && !won ? h('p', { class: 'muted' }, 'Das Match läuft eventuell noch – du kannst weiter zuschauen.') : '',
         ),
       ),
       h(
         'div',
-        { class: 'row', style: 'justify-content:flex-end;margin-top:12px' },
-        !session.results ? h('button', { class: 'btn ghost', onclick: () => (this.screen?.remove(), (this.screen = null)) }, 'Weiter zuschauen') : '',
-        h('button', { class: 'btn', onclick: () => this.exitGame() }, 'Zur Lobby'),
+        { class: 'rfoot' },
+        this.live ? h('span', { class: 'muted grow' }, 'Die nächste Runde startet gleich von selbst.') : '',
+        !session.results ? h('button', { class: 'btn small', onclick: () => (this.screen?.remove(), (this.screen = null)) }, 'Weiter zuschauen') : '',
+        h('button', { class: 'btn small', onclick: () => this.exitGame() }, 'Zur Lobby'),
         h(
           'button',
           {
             class: 'btn primary',
             onclick: () => {
+              const lv = this.live?.mode;
+              if (lv) {
+                this.screen?.remove();
+                this.screen = null;
+                return;
+              }
               this.exitGame();
               this.play();
             },
           },
-          'Nochmal',
+          this.live ? 'Weiter' : 'Nochmal',
         ),
       ),
     );
@@ -816,12 +1141,31 @@ export class App {
     if (document.pointerLockElement) document.exitPointerLock();
   }
 
-  private exitGame(_reason?: string): void {
+  private launchId = 0;
+
+  private dropGame(): void {
+    this.launchId++;
     const g = this.game;
     this.game = null;
     if (g) {
       g.dispose();
       this.online.endMatch();
+    }
+  }
+
+  private exitGame(_reason?: string): void {
+    const g = this.game;
+    document.body.classList.remove('in-match');
+    // Live-Insel mitten in der Runde verlassen: bisher Geleistetes zählt trotzdem
+    if (g && this.live?.mode === 'live' && !this.recorded.has(g.session) && (g.session.self?.score ?? 0) > 0) {
+      const s = g.session.self!;
+      this.recorded.add(g.session);
+      profile.recordMatch({ id: 0, name: '', team: 0, bot: false, place: 24, kills: s.kills, damage: s.damage, assists: 0, revives: 0, survived: Math.min(600, Math.round(g.played)), built: 0, harvested: 0, headshots: 0, chests: 0, distance: 0, won: false }, 24, 1, 'Live-Insel', true, false);
+    }
+    this.dropGame();
+    if (this.live) {
+      this.live = null;
+      this.leaveRoom(true);
     }
     audio.setMusic('menu');
     this.stage.start();
@@ -832,8 +1176,10 @@ export class App {
 
   showLocker(tab: 'hero' | 'outfit' | 'hat' | 'back' | 'glider' | 'pickaxe' | 'skin' | 'emote' | 'victory' = 'outfit'): void {
     this.current = () => this.showLocker(tab);
-    this.stage.offsetX = -1.3;
+    this.stage.offsetX = -1.15;
     this.stage.setCosmetics(profile.data.cos);
+    this.stage.offsetY = 0.3;
+    this.stage.yaw = tab === 'back' ? 0.5 : Math.PI + 0.35;
     const tabs: [typeof tab, string][] = [
       ['hero', 'Helden'],
       ['outfit', 'Outfit'],
@@ -847,8 +1193,8 @@ export class App {
     ];
     const grid = h('div', { class: 'grid-items' });
     const cos = profile.data.cos;
-    const item = (name: string, color: number, sub: string, equipped: boolean, locked: boolean, onClick: () => void): HTMLElement =>
-      h('div', { class: `cos-item ${equipped ? 'equipped' : ''} ${locked ? 'locked' : ''}`, onclick: locked ? undefined : onClick }, h('div', { class: 'sw', style: `background:${color ? hex(color) : 'repeating-linear-gradient(45deg,#333 0 6px,#222 6px 12px)'}` }), h('div', { class: 'nm' }, name), h('small', { class: 'muted' }, sub));
+    const item = (name: string, color: number, sub: string, equipped: boolean, locked: boolean, onClick: () => void, img = ''): HTMLElement =>
+      h('button', { class: `cos-item ${equipped ? 'equipped' : ''} ${locked ? 'locked' : ''}`, onclick: locked ? undefined : onClick }, h('span', { class: 'sw', style: `--c:${color ? hex(color) : '#5a5f8a'}` }, img ? h('img', { src: `assets/skins/${img}.webp`, alt: '', loading: 'lazy' }) : ''), h('b', { class: 'nm' }, name), h('small', null, sub));
     const equip = (k: keyof Cosmetics, id: number): void => {
       profile.equip(k, id);
       this.stage.setCosmetics(profile.data.cos);
@@ -860,18 +1206,18 @@ export class App {
       // Crossover-Helden: Outfit mit eigener Fähigkeit, Riftläufer = eigenes Outfit mit Riftschild
       const curHero = heroOfOutfit(cos.outfit);
       for (const hd of HEROES) {
-        const el = item(`${hd.icon} ${hd.name}`, hd.color, `${hd.world} · ${hd.abilityName}`, curHero === hd.id, false, () => equip('outfit', hd.outfit >= 0 ? hd.outfit : profile.data.lastOutfit ?? 0));
+        const el = item(hd.name, hd.color, `${hd.world} · ${hd.abilityName}`, curHero === hd.id, false, () => equip('outfit', hd.outfit >= 0 ? hd.outfit : profile.data.lastOutfit ?? 0), `o${hd.outfit >= 0 ? hd.outfit : profile.data.lastOutfit ?? 0}`);
         el.title = `${hd.abilityName}: ${hd.text} (Abklingzeit ${hd.cd} s)`;
         grid.append(el);
       }
     }
-    if (tab === 'outfit') OUTFITS.filter((o) => heroOfOutfit(o.id) === 0).forEach((o) => grid.append(item(o.name, o.colors[0], lockTxt(o.level) || RARITY_LABEL[o.rarity]!, cos.outfit === o.id, !profile.unlocked('outfit', o.id), () => equip('outfit', o.id))));
-    if (tab === 'hat') HATS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.hat === o.id, !profile.unlocked('hat', o.id), () => equip('hat', o.id))));
-    if (tab === 'back') BACKS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.back === o.id, !profile.unlocked('back', o.id), () => equip('back', o.id))));
-    if (tab === 'glider') GLIDERS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.glider === o.id, !profile.unlocked('glider', o.id), () => equip('glider', o.id))));
-    if (tab === 'pickaxe') PICKAXES.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.pickaxe === o.id, !profile.unlocked('pickaxe', o.id), () => equip('pickaxe', o.id))));
+    if (tab === 'outfit') OUTFITS.filter((o) => heroOfOutfit(o.id) === 0).forEach((o) => grid.append(item(o.name, o.colors[0], lockTxt(o.level) || RARITY_LABEL[o.rarity]!, cos.outfit === o.id, !profile.unlocked('outfit', o.id), () => equip('outfit', o.id), `o${o.id}`)));
+    if (tab === 'hat') HATS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.hat === o.id, !profile.unlocked('hat', o.id), () => equip('hat', o.id), o.id ? `h${o.id}` : '')));
+    if (tab === 'back') BACKS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.back === o.id, !profile.unlocked('back', o.id), () => equip('back', o.id), o.id ? `b${o.id}` : '')));
+    if (tab === 'glider') GLIDERS.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.glider === o.id, !profile.unlocked('glider', o.id), () => equip('glider', o.id), `g${o.id}`)));
+    if (tab === 'pickaxe') PICKAXES.forEach((o) => grid.append(item(o.name, o.color, lockTxt(o.level), cos.pickaxe === o.id, !profile.unlocked('pickaxe', o.id), () => equip('pickaxe', o.id), `p${o.id}`)));
     if (tab === 'skin') SKINS.forEach((c, i) => grid.append(item(`Ton ${i + 1}`, c, '', cos.skin === i, false, () => equip('skin', i))));
-    if (tab === 'victory') VICTORY_POSES.forEach((o) => grid.append(item(o.name, 0xffb02e, lockTxt(o.level), cos.victory === o.id, !profile.unlocked('victory', o.id), () => equip('victory', o.id))));
+    if (tab === 'victory') VICTORY_POSES.forEach((o) => grid.append(item(o.name, 0xffb02e, lockTxt(o.level), cos.victory === o.id, !profile.unlocked('victory', o.id), () => (equip('victory', o.id), this.stage.playEmote(EMOTES.findIndex((e) => e.anim === o.anim))), `e${EMOTES.findIndex((e) => e.anim === o.anim)}`)));
     if (tab === 'emote') {
       EMOTES.forEach((e) => {
         const inWheel = profile.data.emotes.includes(e.id);
@@ -883,37 +1229,33 @@ export class App {
             profile.save();
             this.stage.playEmote(e.id);
             this.showLocker(tab);
-          }),
+          }, `e${e.id}`),
         );
       });
     }
     const nameIn = h('input', { type: 'text', value: profile.data.name, maxlength: '16', style: 'width:180px' }) as HTMLInputElement;
     const el = h(
       'div',
-      { class: 'screen dim' },
-      h('div', { class: 'topbar' }, h('button', { class: 'btn ghost', onclick: () => this.showLobby() }, '← Zurück'), h('h2', { style: 'margin:0' }, 'Spind'), h('div', { class: 'grow' }), this.chip()),
+      { class: 'screen lob' },
+      this.head(tab === 'hero' ? 'hero' : 'locker'),
       h(
         'div',
-        { class: 'content', style: 'justify-content:flex-end' },
+        { class: 'content lk' },
         h(
           'div',
-          { class: 'panel col scroll', style: 'width:min(560px,100%);' },
-          h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Name'), nameIn, h('button', { class: 'btn small', onclick: () => (profile.setName(nameIn.value), toast('Name gespeichert'), this.showLocker(tab)) }, 'Speichern')),
-          h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showLocker(k) }, l))),
+          { class: 'sheet scroll' },
+          h('div', { class: 'tabs' }, (tab === 'hero' ? [] : tabs.slice(1)).map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showLocker(k) }, l))),
+          tab === 'hat' ? h('small', { class: 'muted' }, 'Kopfteile passen auf alle Rifter-Outfits, die Kristallkrone auch auf Helden.') : '',
           tab === 'hero'
             ? h(
                 'div',
                 { class: 'hero-lore' },
                 h('b', null, `${HEROES[heroOfOutfit(cos.outfit)]!.icon} ${HEROES[heroOfOutfit(cos.outfit)]!.abilityName}: `),
                 HEROES[heroOfOutfit(cos.outfit)]!.text,
-                h(
-                  'p',
-                  { class: 'muted' },
-                  `Die Risse der Riftzone reißen Helden aus anderen Welten herein: aus Sagen, Romanen und Mythen. Jeder bringt eine Gabe aus seiner Welt mit. Fähigkeit: ${keyLabel(settings.data.keys.ability)}, am Controller LB + RB, am Handy der runde Heldenknopf. Im Match wechselst du per Riftecho (${keyLabel(settings.data.keys.hero)}, Inventar oder 🌀): im Luftschiff frei, danach außer Kampf mit 2 s Ritual und 60 s Abklingzeit.`,
-                ),
               )
             : '',
           grid,
+            h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Name'), nameIn, h('button', { class: 'btn small', onclick: () => (profile.setName(nameIn.value), toast('Name gespeichert'), this.showLocker(tab)) }, 'Speichern')),
           h('p', { class: 'muted', style: 'font-size:.8rem' }, 'Neue Gegenstände schaltest du mit steigender Stufe frei. Erfahrung gibt es für Platzierung, Ausschaltungen und Herausforderungen.'),
         ),
       ),
@@ -951,6 +1293,8 @@ export class App {
             ['Wiederbelebt', t.revives],
             ['Gelaufen', `${(t.distance / 1000).toFixed(1)} km`],
             ['Stufe', profile.level],
+            ['Rang', rankOf(profile.data.rank ?? 0).label],
+            ['Kronensiege', t.crowns ?? 0],
           ].map(([k, v]) => h('div', { class: 'stat' }, h('b', null, String(v)), h('span', null, String(k)))),
         ),
       );
@@ -985,8 +1329,8 @@ export class App {
     }
     const el = h(
       'div',
-      { class: 'screen dim' },
-      h('div', { class: 'topbar' }, h('button', { class: 'btn ghost', onclick: () => this.showLobby() }, '← Zurück'), h('h2', { style: 'margin:0' }, 'Statistik')),
+      { class: 'screen lob' },
+      this.head('stats'),
       h(
         'div',
         { class: 'content' },
@@ -1137,9 +1481,9 @@ export class App {
     ];
     const el = h(
       'div',
-      { class: 'screen dim', style: this.game ? 'background:rgba(8,10,28,.92);z-index:50' : '' },
-      h('div', { class: 'topbar' }, h('button', { class: 'btn ghost', onclick: onClose }, '← Zurück'), h('h2', { style: 'margin:0' }, 'Einstellungen'), h('div', { class: 'grow' }), h('button', { class: 'btn small ghost', onclick: () => confirmReset() }, 'Alles zurücksetzen')),
-      h('div', { class: 'content' }, h('div', { class: 'panel col scroll', style: 'width:min(760px,100%)' }, h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showSettings(onClose, k) }, l))), body)),
+      { class: 'screen lob', style: this.game ? 'background:rgba(16,11,58,.94);z-index:50' : '' },
+      this.game ? h('div', { class: 'lhead' }, h('button', { class: 'btn small', onclick: onClose }, '← Zurück'), h('h2', { class: 'grow', style: 'margin:0' }, 'Optionen')) : this.head('set'),
+      h('div', { class: 'content' }, h('div', { class: 'sheet scroll', style: 'width:min(760px,100%);margin-inline:auto' }, h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: `btn small ${k === tab ? 'sel' : ''}`, onclick: () => this.showSettings(onClose, k) }, l))), body, h('button', { class: 'btn small', onclick: () => confirmReset() }, 'Alles zurücksetzen'))),
     );
     const confirmReset = (): void => {
       const d = confirmDialog('Alle Einstellungen auf Standard zurücksetzen?', 'Zurücksetzen', () => {

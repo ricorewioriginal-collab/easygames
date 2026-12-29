@@ -21,6 +21,8 @@ type PeerCtor = (new (id?: string) => PeerLike) & { isFirePeer?: boolean };
 
 export const P2P_PREFIX = 'riftzone-';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+/** feste Räume der Live-Inseln: hier treffen sich alle, die auf „Live“ tippen */
+export const LIVE_CODES: Record<'live' | 'meet', readonly string[]> = { live: ['LVE22', 'LVE33', 'LVE44', 'LVE55'], meet: ['TREFF', 'TREF2', 'TREF3'] };
 export const normCode = (s: string): string => s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 export const isCode = (s: string): boolean => /^[A-HJ-NP-Z2-9]{5}$/.test(s);
 const newCode = (): string => Array.from({ length: 5 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
@@ -42,6 +44,35 @@ export function loadPeer(): Promise<PeerCtor> {
     document.head.appendChild(s);
   });
   return libP;
+}
+
+interface FireApi {
+  uid(): Promise<string>;
+  get(path: string): Promise<{ h?: string; t?: number } | null>;
+  write(path: string, data: Record<string, unknown>, pre?: Record<string, unknown>): Promise<unknown>;
+}
+const fire = (P: PeerCtor): FireApi | null => (P as unknown as { firebase?: FireApi }).firebase ?? null;
+
+/** Live-Inseln: Der Gastgeber meldet sich jede Minute; danach gilt der Raum als verlassen (übernehmbar erst nach 15 min). */
+const LIVE_BEAT = 60000;
+/** Welche festen Räume sind gerade offen, welche frei? null = Vermittler kann das nicht beantworten. */
+export async function peekLive(codes: readonly string[]): Promise<{ open: string[]; free: string[] } | null> {
+  const f = fire(await loadPeer());
+  if (!f) return null;
+  try {
+    const me = await f.uid();
+    const docs = await Promise.all(codes.map((c) => f.get('p2p/' + P2P_PREFIX + c)));
+    const open: string[] = [],
+      free: string[] = [];
+    docs.forEach((d, i) => {
+      const age = d ? Date.now() - (d.t ?? 0) : Infinity;
+      if (!d || d.h === me || age > 15 * 60000) free.push(codes[i]!);
+      else if (age < LIVE_BEAT * 2.5) open.push(codes[i]!);
+    });
+    return { open, free };
+  } catch {
+    return null;
+  }
 }
 
 /** Verbindung im Stil eines WebSockets */
@@ -105,9 +136,17 @@ export class P2PHost {
 
   /** Raum im Netz anmelden. Liefert den Code (bei belegtem Code ein neuer). */
   async listen(): Promise<string> {
-    const P = await loadPeer();
     for (let i = 0; i < 6 && !this.stopped; i++) {
       const code = newCode();
+      if (await this.listenAt(code)) return code;
+    }
+    throw new Error('Kein freier Raumcode');
+  }
+
+  /** Unter einem festen Code anmelden; false = schon belegt. */
+  async listenAt(code: string): Promise<boolean> {
+    const P = await loadPeer();
+    {
       const peer = await new Promise<PeerLike | null>((res, rej) => {
         const p = new P(P2P_PREFIX + code);
         let done = false;
@@ -129,18 +168,33 @@ export class P2PHost {
           fin(() => (errType(e) === 'unavailable-id' ? res(null) : rej(new Error('Vermittler nicht erreichbar'))));
         });
       });
-      if (!peer) continue;
+      if (!peer) return false;
       if (this.stopped) {
         peer.destroy();
-        break;
+        return false;
       }
       this.peer = peer;
       this.code = code;
       peer.on('connection', (c) => this.accept(c as PeerConn));
-      return code;
+      return true;
     }
-    throw new Error('Kein freier Raumcode');
   }
+
+  /** Live-Insel: jede Minute ein Lebenszeichen und durchgehend zügig nach neuen Mitspielern sehen */
+  keepLive(): void {
+    void loadPeer().then((P) => {
+      const f = fire(P);
+      const beat = async (): Promise<void> => {
+        const p = this.peer as unknown as { via?: string; _act?: number } | null;
+        if (this.stopped || !p) return clearInterval(this.beatT);
+        if (p.via !== 'firebase' || !f) return;
+        p._act = Date.now() - 130000;
+        await f.write('p2p/' + P2P_PREFIX + this.code, { h: await f.uid() }, { exists: true }).catch(() => undefined);
+      };
+      this.beatT = setInterval(() => void beat(), LIVE_BEAT);
+    });
+  }
+  private beatT: ReturnType<typeof setInterval> | undefined;
 
   private accept(c: PeerConn): void {
     const id = this.next++;

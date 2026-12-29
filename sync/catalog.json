@@ -734,11 +734,11 @@
   {
    "id": "riftzone",
    "title": "RIFTZONE",
-   "desc": "3D-Battle-Royale auf der Insel Aurelia: Absprung aus der Riftfähre, Gleiter, 14 Orte, Waffen, Bauen oder ohne Bauen, Rift-Buggys, schrumpfender Sturm. Solo, Duo, Squad – offline gegen bis zu 99 Bots oder online mit eigenem Server. Tastatur/Maus, Touch und Gamepad.",
+   "desc": "Battle Royale auf der Insel Aurelia: abspringen, plündern, bauen, überleben. 7 Modi, darunter Rangliste, Blitz, Neustart und die Live-Insel, auf der alle zusammen online spielen, die gerade da sind. Wächter mit mythischen Waffen, Helden mit eigenen Kräften, Riftpass. Solo, Duo, Squad – offline mit Bots oder online per Link.",
    "icon": "🌀",
    "img": "riftzone/card.png",
-   "bg": "linear-gradient(145deg,#0b0f24,#b64bff 55%,#3ff2ff)",
-   "glow": "rgba(182,75,255,.55)",
+   "bg": "linear-gradient(160deg,#6a4be0,#c98be8 60%,#ffd83a)",
+   "glow": "rgba(140,90,240,.55)",
    "path": "riftzone/",
    "modes": {
     "online": true
@@ -756,8 +756,8 @@
      "Grafikqualität „Automatisch“ passt sich der Bildrate an; auf älteren Handys hilft eine niedrigere Auflösung und eine Bildratenbegrenzung."
     ]
    },
-   "size": 97467988,
-   "files": 421,
+   "size": 99681618,
+   "files": 571,
    "offline": true,
    "cloud": {
     "game": "riftzone",

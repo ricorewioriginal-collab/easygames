@@ -3,29 +3,12 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { NatureModel } from './nature';
+import { leafMaterial } from './surfaces';
 
 function hash(x: number, y: number, z: number): number {
   const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
   return s - Math.floor(s);
 }
-function noise(x: number, y: number, z: number): number {
-  const ix = Math.floor(x),
-    iy = Math.floor(y),
-    iz = Math.floor(z);
-  const fx = x - ix,
-    fy = y - iy,
-    fz = z - iz;
-  const u = (t: number): number => t * t * (3 - 2 * t);
-  let v = 0;
-  for (let a = 0; a < 2; a++)
-    for (let b = 0; b < 2; b++)
-      for (let c = 0; c < 2; c++) {
-        const w = (a ? u(fx) : 1 - u(fx)) * (b ? u(fy) : 1 - u(fy)) * (c ? u(fz) : 1 - u(fz));
-        v += w * hash(ix + a, iy + b, iz + c);
-      }
-  return v;
-}
-
 const lin = (hex: number): THREE.Color => new THREE.Color(hex);
 
 function paint(g: THREE.BufferGeometry, f: (p: THREE.Vector3, n: THREE.Vector3) => THREE.Color): THREE.BufferGeometry {
@@ -49,42 +32,8 @@ function clean(g: THREE.BufferGeometry): THREE.BufferGeometry {
   return ng;
 }
 
-/** Buschiger Kronen-Klumpen: verbeulte Kugel mit weichen, nach außen zeigenden Normalen */
-function blob(cx: number, cy: number, cz: number, r: number, seed: number, dark: THREE.Color, light: THREE.Color, top: number): THREE.BufferGeometry {
-  const ico = new THREE.IcosahedronGeometry(r, 4);
-  ico.deleteAttribute('normal');
-  ico.deleteAttribute('uv');
-  const g = mergeVertices(ico); // gemeinsame Ecken → weiche Normalen
-  const p = g.attributes.position as THREE.BufferAttribute;
-  const v = new THREE.Vector3();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    const d = v.clone().normalize();
-    const k = 1 + (noise(d.x * 2.3 + seed, d.y * 2.3, d.z * 2.3) - 0.5) * 0.45 + (noise(d.x * 6 + seed, d.y * 6, d.z * 6) - 0.5) * 0.18;
-    v.copy(d).multiplyScalar(r * k);
-    v.y *= 0.82;
-    p.setXYZ(i, v.x + cx, v.y + cy, v.z + cz);
-  }
-  g.computeVertexNormals();
-  // Normalen weich zur Kugelform hin mischen (wirkt wie gemaltes Laub)
-  const n = g.attributes.normal as THREE.BufferAttribute;
-  for (let i = 0; i < n.count; i++) {
-    v.fromBufferAttribute(p, i).sub(new THREE.Vector3(cx, cy, cz)).normalize();
-    const nx = n.getX(i) * 0.4 + v.x * 0.6,
-      ny = n.getY(i) * 0.4 + v.y * 0.6,
-      nz = n.getZ(i) * 0.4 + v.z * 0.6;
-    const l = Math.hypot(nx, ny, nz) || 1;
-    n.setXYZ(i, nx / l, ny / l, nz / l);
-  }
-  return paint(g, (pp, nn) => {
-    const t = THREE.MathUtils.clamp((pp.y - (top - 5)) / 5, 0, 1) * 0.55 + Math.max(0, nn.y) * 0.45;
-    const c = dark.clone().lerp(light, t);
-    return c.multiplyScalar(0.9 + noise(pp.x * 1.3, pp.y * 1.3, pp.z * 1.3) * 0.25);
-  });
-}
-
-function trunk(h: number, r0: number, r1: number, col: THREE.Color, bend = 0): THREE.BufferGeometry {
-  const g = new THREE.CylinderGeometry(r1, r0, h, 10, 6, false).translate(0, h / 2, 0);
+function trunk(h: number, r0: number, r1: number, col: THREE.Color, bend = 0, lo = false): THREE.BufferGeometry {
+  const g = new THREE.CylinderGeometry(r1, r0, h, lo ? 5 : 9, lo ? 1 : 5, true).translate(0, h / 2, 0);
   const p = g.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) {
     const y = p.getY(i);
@@ -104,59 +53,183 @@ function branch(x0: number, y0: number, z0: number, x1: number, y1: number, z1: 
   return paint(g, () => col.clone().multiplyScalar(0.85));
 }
 
-function broadleaf(seed: number, dark: THREE.Color, light: THREE.Color, bark: THREE.Color): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [trunk(4.6, 0.46, 0.28, bark, 0.12)];
-  const crowns: [number, number, number, number][] = [
-    [0, 6.5, 0, 2.9],
-    [1.9, 5.6, 0.7, 2.1],
-    [-1.8, 5.8, -0.6, 2.2],
-    [0.4, 5.5, -1.9, 2.0],
-    [-0.6, 5.4, 1.8, 2.0],
-    [0.5, 8.0, 0.3, 2.0],
-    [-1.2, 7.4, 1.0, 1.6],
-  ];
-  for (const [x, , z] of crowns.slice(1, 5)) parts.push(branch(0, 3.8, 0, x * 0.75, 5.2, z * 0.75, 0.16, bark));
-  crowns.forEach(([x, y, z, r], i) => parts.push(blob(x, y, z, r, seed + i * 3.1, dark, light, 10)));
-  return mergeGeometries(parts.map(clean), false)!;
+/** Laubkarten: kleine Blattbüschel mit Kugelnormalen – ergibt volle, weiche Kronen bei wenigen Dreiecken */
+interface Cards {
+  pos: number[];
+  nor: number[];
+  uv: number[];
+  col: number[];
+}
+const newCards = (): Cards => ({ pos: [], nor: [], uv: [], col: [] });
+const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
+
+function card(c: Cards, at: THREE.Vector3, right: THREE.Vector3, up: THREE.Vector3, n: THREE.Vector3, c0: THREE.Color, c1: THREE.Color): void {
+  const q = [at.clone().sub(right).sub(up), at.clone().add(right).sub(up), at.clone().add(right).add(up), at.clone().sub(right).add(up)];
+  const uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  for (const i of [0, 1, 2, 0, 2, 3]) {
+    c.pos.push(q[i]!.x, q[i]!.y, q[i]!.z);
+    c.nor.push(n.x, n.y, n.z);
+    c.uv.push(uv[i]![0]!, uv[i]![1]!);
+    (i < 2 ? c0 : c1).toArray(c.col, c.col.length);
+  }
 }
 
-function pine(seed: number, dark: THREE.Color, light: THREE.Color, bark: THREE.Color, snow: boolean): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [trunk(3.2, 0.32, 0.2, bark)];
-  const tiers = 5;
+function finish(core: THREE.BufferGeometry[], c: Cards): THREE.BufferGeometry {
+  const a = mergeGeometries(core.map(clean), false)!;
+  a.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(a.attributes.position!.count * 2), 2));
+  const b = new THREE.BufferGeometry();
+  b.setAttribute('position', new THREE.Float32BufferAttribute(c.pos, 3));
+  b.setAttribute('normal', new THREE.Float32BufferAttribute(c.nor, 3));
+  b.setAttribute('color', new THREE.Float32BufferAttribute(c.col, 3));
+  b.setAttribute('uv', new THREE.Float32BufferAttribute(c.uv, 2));
+  return mergeGeometries([a, b], true)!;
+}
+
+function broadleaf(seed: number, dark: THREE.Color, light: THREE.Color, bark: THREE.Color, lo = false): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [trunk(5.4, 0.42, 0.2, bark, 0.16, lo)];
+  const crowns: [number, number, number, number][] = [
+    [0, 6.6, 0, 2.5],
+    [2, 5.7, 0.8, 1.75],
+    [-1.9, 5.9, -0.7, 1.85],
+    [0.4, 5.6, -2, 1.7],
+    [-0.7, 5.5, 1.9, 1.7],
+    [0.5, 8.3, 0.3, 1.75],
+    [-1.2, 7.6, 1, 1.4],
+  ];
+  // Wurzelanlauf und Äste
+  if (!lo) for (let k = 0; k < 4; k++) parts.push(branch(Math.cos(k * 1.7) * 0.75, -0.1, Math.sin(k * 1.7) * 0.75, 0, 1.1, 0, 0.16, bark));
+  if (!lo) for (const [x, , z] of crowns.slice(1, 5)) parts.push(branch(0, 3.3, 0, x * 0.8, 5.3, z * 0.8, 0.17, bark));
+  const c = newCards();
+  const mid = V(0, 6.4, 0);
+  crowns.forEach(([x, y, z, r], bi) => {
+    // dunkler Kern verhindert Durchsicht
+    const g = mergeVertices(new THREE.IcosahedronGeometry(r * (lo ? 0.95 : 0.78), lo ? 0 : 1).deleteAttribute('normal').deleteAttribute('uv')).scale(1, 0.85, 1).translate(x, y, z);
+    g.computeVertexNormals();
+    parts.push(paint(g, () => dark.clone().multiplyScalar(0.7)));
+    const n = Math.round((lo ? 4.5 : 15) * r);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n,
+        ph = Math.acos(1 - 2 * t),
+        th = i * 2.399963 + seed + bi;
+      const d = V(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
+      const j = hash(i, bi, seed);
+      const at = V(x + d.x * r * (0.86 + j * 0.2), y + d.y * r * 0.84, z + d.z * r * (0.86 + j * 0.2));
+      const nn = d.clone().multiplyScalar(0.6).add(at.clone().sub(mid).normalize().multiplyScalar(0.6)).normalize();
+      // Karte tangential, leicht verkippt
+      const face = d.clone().add(V(hash(i, 1, bi) - 0.5, hash(i, 2, bi) - 0.2, hash(i, 3, bi) - 0.5).multiplyScalar(1.1)).normalize();
+      const rt = V(0, 1, 0).cross(face);
+      if (rt.lengthSq() < 0.01) rt.set(1, 0, 0);
+      rt.normalize();
+      const up = face.clone().cross(rt).normalize();
+      const a = j * 6.28;
+      const s = (0.95 + hash(i, 4, bi) * 0.4) * (lo ? 1.7 : 1);
+      const r2 = rt.clone().multiplyScalar(Math.cos(a) * s).add(up.clone().multiplyScalar(Math.sin(a) * s));
+      const u2 = up.clone().multiplyScalar(Math.cos(a) * s).add(rt.clone().multiplyScalar(-Math.sin(a) * s));
+      const lit = THREE.MathUtils.clamp((at.y - 4) / 6, 0, 1) * 0.6 + Math.max(0, d.y) * 0.4;
+      const cc = dark.clone().lerp(light, lit).multiplyScalar(0.88 + j * 0.3);
+      card(c, at, r2, u2, nn, cc.clone().multiplyScalar(0.92), cc);
+    }
+  });
+  return finish(parts, c);
+}
+
+function pine(seed: number, dark: THREE.Color, light: THREE.Color, bark: THREE.Color, snow: boolean, lo = false): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [trunk(9.2, 0.32, 0.06, bark, 0, lo)];
+  const c = newCards();
+  const tiers = lo ? 5 : 8;
+  const white = new THREE.Color(0.86, 0.92, 1);
   for (let t = 0; t < tiers; t++) {
     const f = t / (tiers - 1);
-    const r = 2.7 - f * 1.9,
-      h = 2.6 - f * 0.9,
-      y = 2.0 + t * 1.5;
-    const g = new THREE.ConeGeometry(r, h, 14, 2, true).translate(0, y + h / 2, 0);
-    const p = g.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < p.count; i++) {
-      const py = p.getY(i) - y;
-      if (py < 0.05) {
-        // gezackter, leicht hängender Rand
-        const a = Math.atan2(p.getZ(i), p.getX(i));
-        const k = 1 + (Math.round(((a + Math.PI) / (Math.PI * 2)) * 14) % 2 ? 0.16 : -0.06) + (hash(a, t, seed) - 0.5) * 0.12;
-        p.setX(i, p.getX(i) * k);
-        p.setZ(i, p.getZ(i) * k);
-        p.setY(i, p.getY(i) - (k - 1) * 1.2);
-      }
+    const y = 1.9 + f * 7;
+    const L = 2.75 * (1 - f * 0.86);
+    // dunkler Kern je Etage
+    const core = new THREE.ConeGeometry(L * 0.62, 1.7 - f * 0.6, 9, 1, true).translate(0, y + 0.45, 0);
+    parts.push(paint(core, () => dark.clone().multiplyScalar(0.75)));
+    const n = Math.round((lo ? 7 : 11) - f * (lo ? 3 : 5));
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + t * 0.7 + hash(i, t, seed) * 0.3;
+      const out = V(Math.cos(a), 0, Math.sin(a));
+      const side = V(-Math.sin(a), 0, Math.cos(a));
+      const droop = 0.42 + hash(t, i, seed) * 0.22;
+      const dir = out.clone().setY(-droop).normalize();
+      const len = L * (0.92 + hash(i, t, 3) * 0.2);
+      const at = V(0, y + 0.55, 0).add(dir.clone().multiplyScalar(len * 0.55));
+      const nn = out.clone().multiplyScalar(0.55).add(V(0, 0.85, 0)).normalize();
+      const base = dark.clone().lerp(light, 0.25 + f * 0.4),
+        tip = light.clone().lerp(dark, 0.15 - f * 0.1);
+      if (snow) tip.lerp(white, 0.85), base.lerp(white, 0.35);
+      const w = len * (lo ? 0.6 : 0.42);
+      // zwei gekreuzte Lagen je Ast geben Volumen
+      card(c, at, side.clone().multiplyScalar(w), dir.clone().multiplyScalar(len * 0.55), nn, base, tip);
+      if (!lo && i % 2 === 0) card(c, at.clone().add(V(0, 0.1, 0)), side.clone().multiplyScalar(w * 0.45).add(V(0, w * 0.75, 0)), dir.clone().multiplyScalar(len * 0.5), nn, base, tip);
     }
-    g.computeVertexNormals();
-    const n = g.attributes.normal as THREE.BufferAttribute;
-    for (let i = 0; i < n.count; i++) n.setY(i, Math.max(n.getY(i), 0.45));
-    g.normalizeNormals();
-    paint(g, (pp, nn) => {
-      const k = THREE.MathUtils.clamp((pp.y - y) / h, 0, 1);
-      const c = dark.clone().lerp(light, k * 0.7 + f * 0.3);
-      if (snow && nn.y > 0.55 && k > 0.15) c.lerp(new THREE.Color(0.92, 0.95, 1), 0.75);
-      return c;
-    });
-    // Unterseite der Etage (dunkel) gegen Durchsicht
-    const under = new THREE.CircleGeometry(r * 0.95, 14).rotateX(Math.PI / 2).translate(0, y + 0.02, 0);
-    paint(under, () => dark.clone().multiplyScalar(0.55));
-    parts.push(g, under);
   }
-  return mergeGeometries(parts.map(clean), false)!;
+  return finish(parts, c);
+}
+
+/** Blattbüschel bzw. Nadelzweig auf eine Leinwand gemalt */
+function leafTexture(kind: 'leaf' | 'needle'): THREE.Texture {
+  const n = 128;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = n;
+  const g = cv.getContext('2d')!;
+  if (kind === 'leaf') {
+    for (let i = 0; i < 46; i++) {
+      const a = i * 2.399963,
+        r = Math.sqrt(i / 46) * 47;
+      const x = 64 + Math.cos(a) * r,
+        y = 64 + Math.sin(a) * r;
+      const v = Math.round(175 + hash(i, 1, 9) * 80 - (r < 26 ? 25 : 0));
+      g.save();
+      g.translate(x, y);
+      g.rotate(a + (hash(i, 2, 9) - 0.5) * 1.6);
+      g.fillStyle = `rgb(${v},${v},${v})`;
+      g.beginPath();
+      g.moveTo(-13, 0);
+      g.quadraticCurveTo(0, -11, 15, 0);
+      g.quadraticCurveTo(0, 11, -13, 0);
+      g.fill();
+      g.strokeStyle = `rgba(0,0,0,.16)`;
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(-11, 0);
+      g.lineTo(12, 0);
+      g.stroke();
+      g.restore();
+    }
+  } else {
+    // Zweig: unten Ansatz, oben Spitze; Seitentriebe mit dichten Nadeln
+    g.lineCap = 'round';
+    for (let k = 0; k < 13; k++) {
+      const y = 122 - k * 8.6;
+      const w = (k < 2 ? 34 + k * 12 : 58 * (1 - (k - 2) / 11.5)) * 1;
+      for (const s of [-1, 1])
+        for (let j = 0; j < 9; j++) {
+          const t = j / 8;
+          const v = Math.round(150 + t * 90 + hash(k, j, s) * 14);
+          g.strokeStyle = `rgb(${v},${v},${v})`;
+          g.lineWidth = 5.4 - t * 2;
+          g.beginPath();
+          const x0 = 64 + s * w * t * 0.85,
+            y0 = y - w * t * 0.42;
+          g.moveTo(x0, y0 + 3);
+          g.lineTo(x0 + s * 8, y0 - 7);
+          g.stroke();
+        }
+    }
+  }
+  // Farbe in die durchsichtigen Ränder ziehen (keine dunklen Säume)
+  const img = g.getImageData(0, 0, n, n);
+  for (let i = 0; i < img.data.length; i += 4) if (img.data[i + 3]! < 40) img.data[i] = img.data[i + 1] = img.data[i + 2] = 200;
+  const t = new THREE.DataTexture(new Uint8Array(img.data.buffer.slice(0)), n, n, THREE.RGBAFormat);
+  t.flipY = false;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  t.anisotropy = 2;
+  t.needsUpdate = true;
+  return t;
 }
 
 let cache: Record<string, NatureModel> | null = null;
@@ -164,21 +237,25 @@ let cache: Record<string, NatureModel> | null = null;
 /** Stilisierte Ersatzmodelle für tree0…tree3 (tree4 = Palme bleibt). */
 export function stylizedTrees(): Record<string, NatureModel> {
   if (cache) return cache;
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0 });
+  const leafM = (k: 'leaf' | 'needle'): THREE.MeshStandardMaterial => leafMaterial(new THREE.MeshStandardMaterial({ vertexColors: true, map: leafTexture(k), roughness: 0.9, alphaTest: 0.5 }));
+  const leaf = leafM('leaf'),
+    needle = leafM('needle');
   const bark = lin(0x5a3a22),
     birch = lin(0xb8ad98);
-  const make = (g: THREE.BufferGeometry): NatureModel => {
+  const make = (g: THREE.BufferGeometry, lm: THREE.Material): NatureModel => {
     g.computeBoundingBox();
     g.computeBoundingSphere();
-    g.clearGroups();
-    g.addGroup(0, g.attributes.position!.count, 0); // Material-Liste braucht eine Gruppe
-    return { geo: g, mats: [mat] };
+    return { geo: g, mats: [mat, lm] };
   };
-  cache = {
-    tree0: make(broadleaf(1, new THREE.Color(0.03, 0.13, 0.02), new THREE.Color(0.22, 0.5, 0.05), bark)),
-    tree1: make(pine(2, new THREE.Color(0.012, 0.07, 0.03), new THREE.Color(0.06, 0.26, 0.08), bark, false)),
-    tree2: make(broadleaf(5, new THREE.Color(0.08, 0.17, 0.02), new THREE.Color(0.42, 0.58, 0.06), birch)),
-    tree3: make(pine(4, new THREE.Color(0.012, 0.07, 0.04), new THREE.Color(0.05, 0.22, 0.09), bark, true)),
-  };
+  const C = (r: number, g: number, b: number): THREE.Color => new THREE.Color(r, g, b);
+  cache = {};
+  for (const lo of [false, true]) {
+    const k = lo ? 'f' : '';
+    cache[`tree0${k}`] = make(broadleaf(1, C(0.045, 0.17, 0.02), C(0.36, 0.66, 0.07), bark, lo), leaf);
+    cache[`tree1${k}`] = make(pine(2, C(0.018, 0.1, 0.05), C(0.1, 0.36, 0.12), bark, false, lo), needle);
+    cache[`tree2${k}`] = make(broadleaf(5, C(0.13, 0.2, 0.02), C(0.66, 0.66, 0.08), birch, lo), leaf);
+    cache[`tree3${k}`] = make(pine(4, C(0.02, 0.1, 0.07), C(0.08, 0.28, 0.14), bark, true, lo), needle);
+  }
   return cache;
 }

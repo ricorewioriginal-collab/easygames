@@ -24,6 +24,8 @@ export interface SessionHandlers {
   onWorldChanged?: (ids: number[]) => void;
   onItems?: () => void;
   onClose?: (reason: string) => void;
+  /** Mitspieler gekommen oder gegangen (Live-Insel) */
+  onRoster?: (joined: RosterEntry[]) => void;
 }
 
 export class Session {
@@ -84,7 +86,15 @@ export class Session {
       }
       if (msg.t === 'start') this.onStart(msg as unknown as StartInfo);
       else if (msg.t === 'sync') this.onSync(msg as unknown as SyncData);
-      else if (msg.t === 'results') {
+      else if (msg.t === 'roster') {
+        const joined: RosterEntry[] = [];
+        for (const r of msg.roster as RosterEntry[]) {
+          const old = this.roster.get(r.id);
+          if (!r.bot && (!old || old.bot || old.name !== r.name)) joined.push(r);
+          this.roster.set(r.id, r);
+        }
+        this.handlers.onRoster?.(joined);
+      } else if (msg.t === 'results') {
         this.results = msg.results as PlacementResult[];
         this.winnerTeam = msg.winnerTeam as number;
         this.handlers.onResults?.(this.results, this.winnerTeam);

@@ -12,6 +12,8 @@ void main() {
 }`;
 
 const skyFrag = /* glsl */ `
+precision highp float;
+#include <common>
 uniform vec3 top;
 uniform vec3 horizon;
 uniform vec3 bottom;
@@ -19,41 +21,120 @@ uniform vec3 sunDir;
 uniform vec3 sunColor;
 uniform float stars;
 uniform float time;
+uniform sampler2D uNoise;
 varying vec3 vDir;
-float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
-float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }
-float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * vnoise(p); p = p * 2.03 + 17.1; a *= 0.5; } return v; }
 uniform float cloudCover;
 uniform vec3 cloudColor;
+// Wolkendichte aus der Rauschtextur (R = große Formen, G = Ballen, B = Feines) – überall gleich fein, keine Zahlenfehler auf Handys
+float puff(vec2 q) {
+  vec4 a = texture2D(uNoise, q);
+  vec4 b = texture2D(uNoise, q * 2.0 + 0.37);
+  return a.r * 0.62 + b.g * 0.28 + texture2D(uNoise, q * 5.0).b * 0.1;
+}
+float hash(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 void main() {
   vec3 d = normalize(vDir);
   float h = d.y;
-  vec3 col = h > 0.0 ? mix(horizon, top, pow(clamp(h, 0.0, 1.0), 0.55)) : mix(horizon, bottom, clamp(-h * 3.0, 0.0, 1.0));
-  float s = max(0.0, dot(d, normalize(sunDir)));
-  col += sunColor * (pow(s, 900.0) * 6.0 + pow(s, 12.0) * 0.35);
-  // Riftschimmer: Bänder am Himmel
-  // Wolken: auf eine gedachte Wolkendecke projiziert
-  if (h > 0.0) {
-    // große, weiche Haufenwolken: Oberseite hell, Unterseite bläulich schattiert
-    vec2 cp = d.xz / (h + 0.1) * 0.85 + vec2(time * 0.01, time * 0.003);
-    float n = fbm(cp);
-    float c = smoothstep(1.0 - cloudCover, 1.0 - cloudCover + 0.14, n) * smoothstep(0.0, 0.12, h);
-    float n2 = fbm(cp + normalize(sunDir.xz + 0.001) * 0.09);
-    float lit = clamp(0.5 + (n - n2) * 5.0, 0.0, 1.0);
-    vec3 cc = mix(cloudColor * vec3(0.68, 0.76, 0.92), cloudColor * 1.06, lit) + sunColor * pow(s, 5.0) * 0.25;
-    col = mix(col, cc, c * 0.97);
+  vec3 col = h > 0.0 ? mix(horizon, top, pow(clamp(h, 0.0, 1.0), 0.5)) : mix(horizon, bottom, clamp(-h * 3.0, 0.0, 1.0));
+  vec3 sd = normalize(sunDir);
+  float s = max(0.0, dot(d, sd));
+  col += sunColor * (smoothstep(0.9988, 0.9994, s) * 5.0 + pow(s, 180.0) * 0.55 + pow(s, 10.0) * 0.22);
+  if (h > -0.02) {
+    float az = atan(d.x, d.z) / 6.2831853;
+    float saz = atan(sd.x, sd.z) / 6.2831853;
+    // Haufenwolken in zwei Reihen rund um den Horizont: flache Unterseite, runde Köpfe
+    for (int i = 0; i < 2; i++) {
+      float f = float(i);
+      vec2 q = vec2(az * (5.0 - f) + time * (0.0007 + f * 0.0005) + f * 0.31, h * (0.95 - f * 0.2) + f * 0.45);
+      // Höhe der Wolkenberge ändert sich weich rund um den Horizont
+      float form = texture2D(uNoise, vec2(az * (1.0 + f) + time * 0.0002, 0.13 + f * 0.4)).a;
+      float base = 0.035 + f * 0.17;
+      float topH = base + (0.06 + form * form * (0.5 + f * 0.2)) * (0.6 + cloudCover * 0.8);
+      float n = puff(q);
+      float body = smoothstep(-0.03 - f * 0.05, 0.03 + f * 0.05, h - base) * (1.0 - smoothstep(base, topH, h));
+      float th = 0.98 - cloudCover * 0.25;
+      float dens = body * 0.85 + (n - 0.5) * 1.5 * smoothstep(0.0, 0.25, body) + 0.05;
+      float c = smoothstep(th - 0.3, th - 0.2, dens);
+      vec2 toSun = vec2(clamp((fract(saz - az + 0.5) - 0.5) * 0.4, -0.02, 0.02), 0.03);
+      float n2 = puff(q + toSun);
+      float hh = clamp((h - base) / max(0.05, topH - base), 0.0, 1.0);
+      float lit = clamp(0.35 + (n - n2) * 2.4 + hh * 0.75, 0.0, 1.0);
+      vec3 cc = mix(cloudColor * vec3(0.6, 0.71, 0.92), cloudColor * 1.08, lit) + sunColor * pow(s, 6.0) * 0.3 * lit;
+      cc = mix(cc, horizon, (1.0 - f * 0.4) * 0.35 * (1.0 - smoothstep(0.0, 0.25, h)));
+      col = mix(col, cc, c * 0.96);
+    }
+    // hohe Federwolken
+    vec2 cp = d.xz / (h + 0.35);
+    float w = texture2D(uNoise, cp * vec2(0.22, 0.09) + time * 0.0004).r * 0.6 + texture2D(uNoise, cp * vec2(0.6, 0.2)).g * 0.4;
+    col = mix(col, cloudColor, smoothstep(0.56, 0.86, w) * smoothstep(0.25, 0.6, h) * 0.45);
   }
-  float band = sin(d.x * 6.0 + time * 0.05) * sin(d.z * 5.0 - time * 0.04);
-  col += vec3(0.45, 0.2, 0.8) * smoothstep(0.85, 1.0, band) * smoothstep(0.25, 0.7, h) * 0.07;
   if (stars > 0.0 && h > 0.0) {
-    vec3 q = floor(d * 220.0);
-    float st = step(0.9975, hash(q));
-    col += vec3(st) * stars * smoothstep(0.0, 0.3, h);
+    vec3 q = floor(d * 190.0);
+    col += vec3(step(0.9972, hash(q + 200.0))) * stars * smoothstep(0.0, 0.3, h);
   }
   gl_FragColor = vec4(col, 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
 }`;
+
+/** Kachelbare Rauschtextur für Wolken */
+function cloudNoise(): THREE.DataTexture {
+  const n = 256;
+  const d = new Uint8Array(n * n * 4);
+  const rnd = (x: number, y: number, s: number): number => {
+    let v = Math.imul(x ^ (s * 7919), 0x27d4eb2d) ^ Math.imul(y + s * 131, 0x165667b1);
+    v = Math.imul(v ^ (v >>> 15), 0x85ebca6b);
+    return ((v ^ (v >>> 13)) >>> 0) / 4294967296;
+  };
+  const val = (x: number, y: number, f: number, s: number): number => {
+    const px = (x / n) * f,
+      py = (y / n) * f;
+    const i = Math.floor(px),
+      j = Math.floor(py);
+    let u = px - i,
+      v = py - j;
+    u = u * u * (3 - 2 * u);
+    v = v * v * (3 - 2 * v);
+    const g = (a: number, b: number): number => rnd(a % f, b % f, s);
+    return (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v;
+  };
+  // runde Ballen: Abstand zum nächsten Punkt
+  const worley = (x: number, y: number, f: number, s: number): number => {
+    const px = (x / n) * f,
+      py = (y / n) * f;
+    let m = 9;
+    for (let b = -1; b <= 1; b++)
+      for (let a = -1; a <= 1; a++) {
+        const i = Math.floor(px) + a,
+          j = Math.floor(py) + b;
+        const wi = (i + f) % f,
+          wj = (j + f) % f;
+        m = Math.min(m, Math.hypot(i + rnd(wi, wj, s) - px, j + rnd(wi, wj, s + 1) - py));
+      }
+    return 1 - Math.min(1, m);
+  };
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const o = (y * n + x) * 4;
+      d[o] = 255 * (val(x, y, 6, 1) * 0.4 + val(x, y, 14, 2) * 0.2 + worley(x, y, 9, 3) * 0.4);
+      d[o + 1] = 255 * (worley(x, y, 14, 5) * 0.75 + val(x, y, 28, 6) * 0.25);
+      d[o + 2] = 255 * (worley(x, y, 26, 8) * 0.6 + val(x, y, 50, 9) * 0.4);
+      d[o + 3] = 255 * val(x, y, 7, 12);
+    }
+  const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
+}
+
+/** Richtung zur Sonne (nachts zum Mond) für eine Uhrzeit; nie flacher als etwa 17°, damit Schatten lesbar bleiben */
+export function sunDirection(hour: number, out = new THREE.Vector3()): THREE.Vector3 {
+  const h = ((hour % 24) + 24) % 24;
+  const day = (h - 6) / 14;
+  const ang = day >= 0 && day <= 1 ? day * Math.PI : (((h < 6 ? h + 24 : h) - 20) / 10) * Math.PI;
+  return out.set(Math.cos(ang), Math.max(0.3, Math.sin(ang)), 0.45).normalize();
+}
 
 interface SkyKey {
   t: number;
@@ -67,14 +148,14 @@ interface SkyKey {
 
 // Farbverlauf über den Tag (Stunden)
 const KEYS: SkyKey[] = [
-  { t: 0, top: 0x060a1c, horizon: 0x1a2148, sun: 0x8fa6ff, sunI: 0.45, amb: 0.4, ground: 0x10142a },
-  { t: 5.5, top: 0x1b2457, horizon: 0xff9a6b, sun: 0xffb27a, sunI: 1.0, amb: 0.55, ground: 0x2a2440 },
-  { t: 8, top: 0x2a74e6, horizon: 0xa8d8ff, sun: 0xfff1d6, sunI: 2.3, amb: 0.95, ground: 0x5a6a48 },
-  { t: 13, top: 0x1f6ae8, horizon: 0xa6d6ff, sun: 0xfff4dc, sunI: 2.9, amb: 1.1, ground: 0x5e6e4a },
-  { t: 17.5, top: 0x3a62d6, horizon: 0xffc89a, sun: 0xffe0b0, sunI: 2.2, amb: 0.9, ground: 0x544e3e },
-  { t: 19.5, top: 0x2a2a6a, horizon: 0xff7a5a, sun: 0xff8a5a, sunI: 1.2, amb: 0.6, ground: 0x2a2440 },
-  { t: 21.5, top: 0x0a1030, horizon: 0x2b2a60, sun: 0x8fa6ff, sunI: 0.5, amb: 0.42, ground: 0x10142a },
-  { t: 24, top: 0x060a1c, horizon: 0x1a2148, sun: 0x8fa6ff, sunI: 0.45, amb: 0.4, ground: 0x10142a },
+  { t: 0, top: 0x0a1236, horizon: 0x2a3a78, sun: 0x8fa6ff, sunI: 1.0, amb: 0.95, ground: 0x1c2444 },
+  { t: 5.5, top: 0x1b2457, horizon: 0xff9a6b, sun: 0xffb27a, sunI: 1.6, amb: 0.95, ground: 0x2a2440 },
+  { t: 8, top: 0x2470e4, horizon: 0xa8d8ff, sun: 0xffe9c4, sunI: 2.6, amb: 1.15, ground: 0x5a6a48 },
+  { t: 13, top: 0x1463e0, horizon: 0x9bd2ff, sun: 0xfff0d2, sunI: 3.0, amb: 1.25, ground: 0x5e6e4a },
+  { t: 17.5, top: 0x3a62d6, horizon: 0xffc89a, sun: 0xffd296, sunI: 2.6, amb: 1.1, ground: 0x544e3e },
+  { t: 19.5, top: 0x2a2a6a, horizon: 0xff7a5a, sun: 0xff9a62, sunI: 1.9, amb: 0.95, ground: 0x2a2440 },
+  { t: 21.5, top: 0x0e1642, horizon: 0x3a3f86, sun: 0x8fa6ff, sunI: 1.15, amb: 1.0, ground: 0x1c2444 },
+  { t: 24, top: 0x0a1236, horizon: 0x2a3a78, sun: 0x8fa6ff, sunI: 1.0, amb: 0.95, ground: 0x1c2444 },
 ];
 
 const cA = new THREE.Color(),
@@ -93,6 +174,8 @@ export class Sky {
   private readonly mat: THREE.ShaderMaterial;
   private readonly dome: THREE.Mesh;
   hour = 16;
+  /** Sonnenstand bleibt je Match fest (gebackene Schatten passen immer); nur Farben und Helligkeit laufen weiter */
+  sunHour = 16;
   weather = 0;
   private rain: THREE.LineSegments | null = null;
   private rainPos: Float32Array | null = null;
@@ -115,6 +198,7 @@ export class Sky {
         stars: { value: 0 },
         time: { value: 0 },
         cloudCover: { value: 0.5 },
+        uNoise: { value: cloudNoise() },
         cloudColor: { value: new THREE.Color(0xffffff) },
       },
       vertexShader: skyVert,
@@ -143,6 +227,10 @@ export class Sky {
     this.fog = new THREE.Fog(0xbfe9ff, 120, 650);
     scene.fog = this.fog;
     scene.add(this.group);
+  }
+
+  get sunDir(): THREE.Vector3 {
+    return this.mat.uniforms.sunDir!.value as THREE.Vector3;
   }
 
   setShadows(on: boolean, size: number): void {
@@ -202,10 +290,10 @@ export class Sky {
     const day = (h - 6) / 14;
     const isDay = day >= 0 && day <= 1;
     const ang = isDay ? day * Math.PI : ((h < 6 ? h + 24 : h) - 20) / 10 * Math.PI;
-    const sx = Math.cos(ang),
-      sy = Math.max(0.08, Math.sin(ang)),
-      sz = 0.35;
-    (u.sunDir!.value as THREE.Vector3).set(sx, Math.sin(ang), sz).normalize();
+    const dir = sunDirection(this.sunHour, u.sunDir!.value as THREE.Vector3);
+    const sx = dir.x,
+      sy = dir.y,
+      sz = dir.z;
     mixHex(a.sun, b.sun, t, u.sunColor!.value as THREE.Color);
     this.night = isDay ? clamp(1 - Math.sin(ang) * 4, 0, 1) * 0.6 : 1;
     u.stars!.value = this.night * (this.weather ? 0.2 : 1);
@@ -222,8 +310,8 @@ export class Sky {
     this.sun.target.updateMatrixWorld();
     this.hemi.intensity = amb;
     this.scene.environmentIntensity = 0.12 + 0.38 * (1 - this.night) * (1 - grey * 0.5);
-    u.cloudCover!.value = this.weather === 1 ? 0.85 : this.weather === 2 ? 0.7 : 0.5;
-    (u.cloudColor!.value as THREE.Color).copy(this.horC).lerp(cB.setHex(0xffffff), 0.75 * (1 - this.night)).multiplyScalar(0.35 + 0.65 * (1 - this.night));
+    u.cloudCover!.value = this.weather === 1 ? 0.95 : this.weather === 2 ? 0.8 : 0.55;
+    (u.cloudColor!.value as THREE.Color).copy(this.horC).lerp(cB.setHex(0xffffff), 0.75 * (1 - this.night)).multiplyScalar(0.28 + 0.72 * (1 - this.night));
     this.hemi.color.copy(this.topC).lerp(new THREE.Color(0xffffff), 0.5);
     mixHex(a.ground, b.ground, t, this.hemi.groundColor);
     this.fog.color.copy(this.horC);

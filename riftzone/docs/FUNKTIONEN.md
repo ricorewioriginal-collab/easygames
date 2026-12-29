@@ -1,6 +1,6 @@
 # Umgesetzte Funktionen – ehrliche Übersicht
 
-Stand: Oktober 2026. „Umgesetzt“ heißt: im Spiel vorhanden, mit dem Spielsystem verbunden und durch Tests oder
+Stand: Dezember 2026. „Umgesetzt“ heißt: im Spiel vorhanden, mit dem Spielsystem verbunden und durch Tests oder
 Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 
 ## Spielablauf
@@ -18,12 +18,26 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Wiedereinstieg im Team | ✅ Riftsplitter des Ausgeschiedenen 90 s lang aufheben → Rückkehr nach 5 s im freien Fall über dem Team (bis Sturmphase 5) |
 | Ergebnis, EP, Herausforderungen | ✅ |
 
+## Spielmodi
+
+| Modus | Stand |
+| --- | --- |
+| Battle Royale, Ohne Bauen (mit Überschild), Neustart (Rückkehr, solange das Team lebt), Blitz (bewaffneter Start, schneller Sturm) | ✅ Regeln an einer Stelle: `shared/src/modes.ts` |
+| Rangliste Bronze bis Riftlegende | ✅ Punkte je Gerät gespeichert, Bot-Stärke wächst mit dem Rang. Kein geräteübergreifender Vergleich |
+| Live-Insel und Live-Treffpunkt (🌐 Online) | ✅ alle landen ohne Code auf derselben offenen Insel (bis 12 Menschen, Rest Bots, Einstieg mitten in der Runde, Rückkehr nach 4 s, Punktewertung über 10 min). Das eröffnende Gerät rechnet; geht es oder friert es ein, zieht die Insel um und eine neue Runde beginnt |
+| Riftpass, Siegerkrone, Aufträge | ✅ |
+
 ## Bewegung & Kampf
 
 | Funktion | Stand |
 | --- | --- |
 | Sprinten, Springen, Ducken, Rutschen, Klettern (Kanten bis 2,4 m), Schwimmen | ✅ |
 | Fallschaden, Sprungpads | ✅ |
+| Ausdauer beim Sprinten, Wandtritt, Abrollen, Türen im Sprint aufstoßen | ✅ |
+| Riftgeräte: Stoßwelle, Rauchkapsel, Flaschenrift, Notfallset | ✅ |
+| Münzen, Riftautomaten, Werkbänke zum Aufwerten, mythische Seltenheit | ✅ |
+| Drei Wächter mit Wachen, mythischer Waffe und Riftsiegel | ✅ |
+| Markierungen für das ganze Team (Ort oder Gegner) | ✅ |
 | Gleiter im Fall erneut öffnen (ab 12 m Höhe Springen drücken) | ✅ |
 | Automatisch aufheben (Waffen/Heilung in freie Plätze, Munition, Material; fallen Gelassenes erst nach 4 s) | ✅ |
 | 17 Waffen + Granate (u. a. Pistole, Revolver, MP, Wespe-Maschinenpistole, Sturmgewehr, Salvengewehr, MG, Rotations-MG mit Anlauf, Schrotflinten, Doppelflinte, Präzisionskarabiner, Jagd- und Präzisionsgewehr, Armbrust mit Bolzen im Bogen, Granatwerfer, Raketenwerfer); HUD-Symbole aus den 3D-Modellen | ✅ |
@@ -55,6 +69,10 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 
 | Funktion | Stand |
 | --- | --- |
+| Vorab berechnete Sonnenschatten und Umgebungsverdeckung für den Boden, gemalte Straßen mit Markierung, Bordstein und Pflaster | ✅ `render/shade.ts`, auch auf „Niedrig“ |
+| Möblierte Häuser und Straßenrequisiten (32 Modelle) | ✅ `shared/src/props.ts`, `render/props.ts` |
+| Wasser mit Tiefe und Brandung, Wolkenhimmel, Rauch, Staub, Riftringe | ✅ |
+| Kopfteile, Rückenteile und Gleiter mit je eigener Form | ✅ `render/cosgear.ts` |
 | Handgestaltete Insel (1,5 × 1,5 km) mit 14 Orten, Fluss, Seen, Straßen, Brücken, Berg mit Schnee, Wüstenschlucht, Krater | ✅ |
 | ~80 Gebäude mit Stockwerken, Treppen, Fenstern, Türen, Dächern; Einzelgehöfte | ✅ |
 | Terrain in 128-m-Abschnitten mit 4 Detailstufen, Ränder gegen Lücken, bedarfsgerechtes Laden/Freigeben | ✅ |
@@ -75,7 +93,7 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Öffentliche Warteschlangen, private Lobbys mit Code, Gruppen, Einladungen, Freundesliste mit Anwesenheit | ✅ |
 | Autoritative Simulation, Vorhersage, Interpolation, Lag-Kompensation, Wiederverbindung | ✅ |
 | Server-Rangliste | ✅ einfache JSON-Datei, Identität ohne Passwort (siehe Grenzen) |
-| Markierungen für das Team teilen, Sprachchat, Textchat | ❌ Markierungen sind nur lokal sichtbar |
+| Sprachchat, Textchat | ❌ |
 
 ## Bedienung & Plattformen
 
@@ -101,11 +119,13 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 
 ## Tests
 
-- `npm test`: 24 Tests – Höhenkarte, Weltgenerierung, Raycasts, Bewegung (Gehen, Sprung, Stufen, Klettern, Rutschen,
+- `npm test`: 44 Tests – Höhenkarte, Weltgenerierung, Raycasts, Bewegung (Gehen, Sprung, Stufen, Klettern, Rutschen,
   Gleiten, Determinismus), komplette Bot-Matches (Solo/Duo), Protokoll, Raum/Netz, Kampf (Aufheben, Treffer,
   Ernten, Bauen, Wiederbeleben), Einsturz, Zone, Fortschritt, Server-Lobby (Anmeldung, Gruppe, Matchmaking,
   Wiederverbindung, private Lobby, Ratenbegrenzung).
 - `npm run test:e2e`: Browserlauf (Desktop und `--mobile`) mit Software-WebGL.
+- `node e2e/live.mjs`: drei Browser auf der Live-Insel, Umzug des Gastgebers, eingefrorenes Gerät (Mini-Vermittler `e2e/emu.mjs`).
+- `node e2e/p2p.mjs`: Freundesraum mit Code.
 - `node e2e/online.mjs`: echter Server und zwei Browser im selben Duo-Team.
 
 Leistungsmessung: Ein Match mit 100 Bots braucht im Node-Server im Mittel ~0,7 ms pro Simulationsschritt
