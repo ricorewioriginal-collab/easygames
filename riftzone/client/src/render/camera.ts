@@ -58,10 +58,12 @@ export class ThirdPersonCamera {
       wantH = 0.6;
     }
     const k = 1 - Math.exp(-dt * 10);
-    this.dist = lerp(this.dist, wantDist, k);
+    this.dist = lerp(this.dist, wantDist * (this.cam.aspect < 0.9 && !aiming ? 1.4 : 1), k);
     this.shoulder = lerp(this.shoulder, wantShoulder, k);
     this.height = lerp(this.height, wantH, k);
-    const fov = this.baseFov / (aiming ? this.zoom : 1);
+    // Hochformat: weiter weg und weiteres Blickfeld, damit die Figur nicht den halben Bildschirm füllt
+    const tall = this.cam.aspect < 0.9;
+    const fov = (tall ? Math.min(92, this.baseFov * 1.2) : this.baseFov) / (aiming ? this.zoom : 1);
     if (Math.abs(this.cam.fov - fov) > 0.05) {
       this.cam.fov = lerp(this.cam.fov, fov, 1 - Math.exp(-dt * 14));
       this.cam.updateProjectionMatrix();

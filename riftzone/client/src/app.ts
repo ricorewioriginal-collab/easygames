@@ -714,6 +714,7 @@ export class App {
         return;
       }
       this.game = game;
+      document.body.classList.add('in-match');
       const wait = setInterval(() => {
         if (!this.game) return clearInterval(wait);
         if (this.game.session.latest) {
@@ -819,6 +820,7 @@ export class App {
   private exitGame(_reason?: string): void {
     const g = this.game;
     this.game = null;
+    document.body.classList.remove('in-match');
     if (g) {
       g.dispose();
       this.online.endMatch();

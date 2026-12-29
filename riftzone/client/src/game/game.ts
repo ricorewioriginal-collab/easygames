@@ -981,6 +981,7 @@ export class Game {
         online: this.opts.online,
         matchTime: this.matchTime,
         touch: this.isTouch,
+        build: s.config?.build !== false,
         bleed: mode === Mode.Downed,
         spread,
         showCross: !!self && self.alive && mode !== Mode.Bus && mode !== Mode.Freefall && mode !== Mode.Glide && !(mode === Mode.Vehicle && self.seat === 0),
@@ -993,13 +994,13 @@ export class Game {
     // Namensschilder Teamkameraden + Markierung
     const tags: { x: number; y: number; text: string; cls: string }[] = [];
     for (const p of frame.players) {
-      if (!(p.flags & PF.Team) || p.mode === Mode.Dead) continue;
+      if (!(p.flags & PF.Team) || p.mode === Mode.Dead || p.mode === Mode.Bus) continue;
       const r = s.remote(p.id);
       if (!r) continue;
       const sc = this.project(r.x, r.y + r.h + 0.5, r.z);
       if (!sc) continue;
       const d = Math.round(Math.hypot(r.x - cx, r.z - cz));
-      tags.push({ x: sc[0], y: sc[1], text: `${s.name(p.id)}${d > 12 ? ` · ${d} m` : ''}${p.mode === Mode.Downed ? ' ✚' : ''}`, cls: `tagname ${p.mode === Mode.Downed ? 'downed' : ''}` });
+      tags.push({ x: sc[0], y: sc[1], text: `${s.name(p.id)}${d > 12 ? ` · ${d} m` : ''}${p.mode === Mode.Downed ? ' ✚' : ''}`, cls: `tagname mate-tag ${p.mode === Mode.Downed ? 'downed' : ''}` });
     }
     if (this.marker) {
       const y = getTerrain().height(this.marker.x, this.marker.z) + 3;
@@ -1048,7 +1049,7 @@ export class Game {
     if (this.isTouch && self) {
       this.touch.setContext({
         // Knopf nennt die Handlung (vorher stand beim Fahrzeug nur „Rift-Buggy“ da und sah nicht wie ein Knopf zum Einsteigen aus)
-        interact: interact ? (interact.startsWith('Einsteigen') ? '🚗 Einsteigen' : interact.startsWith('Aussteigen') ? '🚗 Aussteigen' : interact) : null,
+        interact: interact ? (interact.startsWith('Einsteigen') ? 'Einsteigen' : interact.replace('Aufheben: ', '')) : null,
         building: self.build,
         buildEnabled: !!s.config?.build,
         falling: mode === Mode.Freefall || mode === Mode.Glide,
@@ -1057,6 +1058,8 @@ export class Game {
         weapon: !!w && self.sel > 0,
         dead: !self.alive,
         bus: mode === Mode.Bus && canJump,
+        piece: self.buildPiece,
+        mat: self.buildMat,
       });
     }
     // Ausgeschieden → Zuschauerliste pflegen

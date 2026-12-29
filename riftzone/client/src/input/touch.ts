@@ -1,12 +1,14 @@
 // Touch-Steuerung für Handy und Tablet: schwebender Bewegungs-Stick, Blickfeld zum Wischen,
 // große, kontextabhängige Aktionstasten (Feuer mit Mitdrehen, Bauen, Interagieren, Gleiten …).
-import { h } from '../core/dom';
+import { escapeHtml, h } from '../core/dom';
 import { settings } from '../core/settings';
 import type { Input } from './input';
+import { icon } from '../ui/icons';
 
 interface BtnDef {
   id: string;
   label: string;
+  icon?: string;
   cls: string;
 }
 
@@ -20,6 +22,8 @@ export interface TouchContext {
   weapon: boolean;
   dead: boolean;
   bus: boolean;
+  piece: number;
+  mat: number;
 }
 
 export class TouchControls {
@@ -35,7 +39,7 @@ export class TouchControls {
   private readonly btns = new Map<string, HTMLElement>();
   private readonly held = new Map<number, string>();
   private fireLook = new Map<number, [number, number]>();
-  private ctx: TouchContext = { interact: null, building: false, buildEnabled: true, falling: false, vehicle: false, downed: false, weapon: false, dead: false, bus: false };
+  private ctx: TouchContext = { interact: null, building: false, buildEnabled: true, falling: false, vehicle: false, downed: false, weapon: false, dead: false, bus: false, piece: 0, mat: 0 };
   visible = false;
   private crouchLatched = false;
   /** Zusätzliche Tippziele (z. B. Schnellzugriffsleiste); true = verbraucht */
@@ -48,30 +52,30 @@ export class TouchControls {
     this.stick.appendChild(this.knob);
     this.root.appendChild(this.stick);
     const defs: BtnDef[] = [
-      { id: 'fire', label: '', cls: 't-fire' },
-      { id: 'fireL', label: '', cls: 't-fire t-fire-l' },
-      { id: 'aim', label: '◎', cls: 't-aim' },
-      { id: 'jump', label: '⤒', cls: 't-jump' },
-      { id: 'crouch', label: '⤓', cls: 't-crouch' },
-      { id: 'reload', label: '↻', cls: 't-reload' },
-      { id: 'build', label: '▦', cls: 't-build' },
-      { id: 'wall', label: 'Wand', cls: 't-piece t-p0' },
-      { id: 'floor', label: 'Boden', cls: 't-piece t-p1' },
-      { id: 'ramp', label: 'Rampe', cls: 't-piece t-p2' },
-      { id: 'roof', label: 'Dach', cls: 't-piece t-p4' },
-      { id: 'mat', label: 'Mat', cls: 't-piece t-p3' },
-      { id: 'edit', label: '✎ Bearbeiten', cls: 't-piece t-edit' },
+      { id: 'fire', label: '', icon: 'fire', cls: 't-fire' },
+      { id: 'fireL', label: '', icon: 'fire', cls: 't-fire t-fire-l' },
+      { id: 'aim', label: '', icon: 'aim', cls: 't-aim' },
+      { id: 'jump', label: '', icon: 'jump', cls: 't-jump' },
+      { id: 'crouch', label: '', icon: 'crouch', cls: 't-crouch' },
+      { id: 'reload', label: '', icon: 'reload', cls: 't-reload' },
+      { id: 'build', label: '', icon: 'build', cls: 't-build' },
+      { id: 'wall', label: '', icon: 'wall', cls: 't-piece t-p0' },
+      { id: 'floor', label: '', icon: 'floor', cls: 't-piece t-p1' },
+      { id: 'ramp', label: '', icon: 'ramp', cls: 't-piece t-p2' },
+      { id: 'roof', label: '', icon: 'roof', cls: 't-piece t-p4' },
+      { id: 'mat', label: '', icon: 'wood', cls: 't-piece t-p3' },
+      { id: 'edit', label: '', icon: 'edit', cls: 't-piece t-edit' },
       { id: 'interact', label: 'Aufheben', cls: 't-interact' },
-      { id: 'sprint', label: '»', cls: 't-sprint' },
-      { id: 'map', label: '◫', cls: 't-top t-map' },
-      { id: 'inv', label: '☰', cls: 't-top t-inv' },
-      { id: 'emote', label: '☺', cls: 't-top t-emote' },
-      { id: 'pause', label: 'II', cls: 't-top t-pause' },
-      { id: 'hero', label: '🌀', cls: 't-top t-hero' },
+      { id: 'sprint', label: '', icon: 'sprint', cls: 't-sprint' },
+      { id: 'map', label: '', icon: 'map', cls: 't-top t-map' },
+      { id: 'inv', label: '', icon: 'bag', cls: 't-top t-inv' },
+      { id: 'emote', label: '', icon: 'emote', cls: 't-top t-emote' },
+      { id: 'pause', label: '', icon: 'pause', cls: 't-top t-pause' },
+      { id: 'hero', label: '', icon: 'hero', cls: 't-top t-hero' },
       { id: 'ability', label: '🛡', cls: 't-ability' },
     ];
     for (const d of defs) {
-      const b = h('div', { class: 't-btn ' + d.cls, 'data-id': d.id }, d.label ? h('span', null, d.label) : null);
+      const b = h('div', { class: 't-btn ' + d.cls, 'data-id': d.id }, h('span', d.icon ? { html: icon(d.icon) } : null, d.label));
       this.btns.set(d.id, b);
       this.root.appendChild(b);
     }
@@ -110,16 +114,25 @@ export class TouchControls {
     vis('reload', play && c.weapon && !c.building && !c.falling);
     vis('build', play && c.buildEnabled && !c.falling && !c.vehicle && !c.downed);
     for (const id of ['wall', 'floor', 'ramp', 'roof', 'mat', 'edit']) vis(id, play && c.building);
-    vis('sprint', play && (c.vehicle || !c.falling) && !c.downed);
+    vis('sprint', play && (c.vehicle || (!c.falling && !settings.data.touchSprintAuto)) && !c.downed);
     vis('interact', !!c.interact);
     vis('ability', play && !c.downed && !c.vehicle);
-    if (c.interact !== prev.interact) this.btns.get('interact')!.firstElementChild!.textContent = c.interact ?? '';
-    const jumpLbl = c.bus ? 'Abspringen' : c.falling ? 'Gleiter' : '⤒';
+    if (c.interact !== prev.interact) this.btns.get('interact')!.firstElementChild!.innerHTML = c.interact ? icon('hand') + `<em>${escapeHtml(c.interact)}</em>` : '';
     const jb = this.btns.get('jump')!;
     jb.classList.toggle('hidden', !(play || c.bus));
-    if (jb.textContent !== jumpLbl) jb.firstElementChild!.textContent = jumpLbl;
-    this.btns.get('crouch')!.firstElementChild!.textContent = c.falling ? 'Sturzflug' : '⤓';
+    this.setLabel(jb, c.bus ? 'Abspringen' : c.falling ? 'Gleiter' : '', 'jump');
+    jb.classList.toggle('wide', c.bus);
+    this.setLabel(this.btns.get('crouch')!, c.falling ? 'Sturzflug' : '', c.falling ? 'dive' : 'crouch');
+    if (c.mat !== prev.mat) this.btns.get('mat')!.firstElementChild!.innerHTML = icon((['wood', 'stone', 'metal'] as const)[c.mat]!);
+    (['wall', 'floor', 'ramp', 'roof'] as const).forEach((id, i) => this.btns.get(id)!.classList.toggle('sel', c.piece === i));
     this.btns.get('fire')!.classList.toggle('building', c.building);
+  }
+
+  private setLabel(b: HTMLElement, text: string, ic: string): void {
+    const k = `${ic}|${text}`;
+    if (b.dataset.k === k) return;
+    b.dataset.k = k;
+    b.firstElementChild!.innerHTML = icon(ic) + (text ? `<small>${text}</small>` : '');
   }
 
   private hit(x: number, y: number): string | null {
@@ -145,7 +158,7 @@ export class TouchControls {
         continue;
       }
       if (this.extraTap?.(t.clientX, t.clientY)) continue;
-      if (t.clientX < window.innerWidth * 0.42 && this.stickId === null) {
+      if (t.clientX < window.innerWidth * 0.45 && t.clientY > window.innerHeight * 0.3 && this.stickId === null) {
         this.stickId = t.identifier;
         this.stickX = t.clientX;
         this.stickY = t.clientY;
