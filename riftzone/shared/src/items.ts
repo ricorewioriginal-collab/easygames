@@ -12,10 +12,10 @@ export const AMMO_NAMES = ['Leichte Munition', 'Mittlere Munition', 'Schwere Mun
 export const AMMO_MAX = [360, 300, 60, 60, 12] as const;
 export const AMMO_COLORS = [0xf0e6a0, 0x7fd0ff, 0x9fe870, 0xff8a5c, 0xff4a7a] as const;
 
-export const RARITY_NAMES = ['Grundform', 'Verstärkt', 'Präzise', 'Meisterwerk', 'Rift'] as const;
-export const RARITY_COLORS = [0xa8b3bf, 0x3ad6a8, 0x3f8cff, 0xd24bff, 0xffb02e] as const;
-const RARITY_DMG = [1, 1.06, 1.12, 1.18, 1.25];
-const RARITY_RELOAD = [1, 0.96, 0.92, 0.88, 0.82];
+export const RARITY_NAMES = ['Grundform', 'Verstärkt', 'Präzise', 'Meisterwerk', 'Rift', 'Mythisch'] as const;
+export const RARITY_COLORS = [0xa8b3bf, 0x3ad6a8, 0x3f8cff, 0xd24bff, 0xffb02e, 0xff4a4a] as const;
+const RARITY_DMG = [1, 1.06, 1.12, 1.18, 1.25, 1.36];
+const RARITY_RELOAD = [1, 0.96, 0.92, 0.88, 0.82, 0.7];
 
 export const enum ItemType {
   Weapon = 0,
@@ -595,17 +595,39 @@ export const CONSUMABLES: readonly ConsumableDef[] = [
   { id: 24, name: 'Riftnektar', time: 2.2, hp: 25, hpCap: 100, shield: 25, shieldCap: 100, stack: 2, rarity: 3 },
 ];
 
+/** Riftgeräte: werfen (Stoßwelle, Rauch) oder auslösen (Flaschenrift); das Notfallset wirkt von selbst, wenn man am Boden liegt */
+export const enum Gadget {
+  Impulse = 25,
+  Smoke = 26,
+  Rift = 27,
+  SelfRevive = 28,
+}
+export interface GadgetDef {
+  id: number;
+  name: string;
+  text: string;
+  stack: number;
+  rarity: number;
+}
+export const GADGETS: readonly GadgetDef[] = [
+  { id: Gadget.Impulse, name: 'Stoßwelle', text: 'Werfen: schleudert alles im Umkreis weg, auch dich, ohne Schaden.', stack: 6, rarity: 2 },
+  { id: Gadget.Smoke, name: 'Rauchkapsel', text: 'Werfen: 12 s dichte Rauchwand gegen Blicke.', stack: 5, rarity: 1 },
+  { id: Gadget.Rift, name: 'Flaschenrift', text: 'Öffnet einen Riss: hoch in die Luft und gleiten.', stack: 1, rarity: 4 },
+  { id: Gadget.SelfRevive, name: 'Notfallset', text: 'Am Boden Interagieren halten: du hilfst dir selbst auf.', stack: 1, rarity: 3 },
+];
+export const gadget = (id: number): GadgetDef | undefined => GADGETS.find((g) => g.id === id);
+
 export const consumable = (id: number): ConsumableDef | undefined => CONSUMABLES.find((c) => c.id === id);
 export const weapon = (id: number): WeaponDef | undefined => (id >= 0 && id < WEAPONS.length ? WEAPONS[id] : undefined);
 export const isWeaponId = (id: number): boolean => id >= 0 && id < WEAPONS.length && id !== GRENADE_ID;
 
 export function itemName(id: number): string {
-  return weapon(id)?.name ?? consumable(id)?.name ?? '';
+  return weapon(id)?.name ?? consumable(id)?.name ?? gadget(id)?.name ?? '';
 }
 
 export function stackSize(id: number): number {
   if (id === GRENADE_ID) return GRENADE_MAX;
-  return consumable(id)?.stack ?? 1;
+  return consumable(id)?.stack ?? gadget(id)?.stack ?? 1;
 }
 
 export function damageFor(w: WeaponDef, rarity: number): number {
@@ -626,6 +648,8 @@ export const enum DropKind {
   Material = 2,
   /** Riftsplitter eines ausgeschiedenen Teammitglieds (item = Spieler-Id) */
   Card = 3,
+  /** Riftmünzen (qty) */
+  Coin = 4,
 }
 
 export interface DropSpec {
@@ -658,6 +682,10 @@ export function rollWeapon(rng: Rng, tier: number): DropSpec {
 }
 
 export function rollConsumable(rng: Rng): DropSpec {
+  if (rng.chance(0.13)) {
+    const g = rng.weighted([...GADGETS], [9, 7, 2.5, 3]);
+    return { kind: DropKind.Item, id: g.id, rarity: g.rarity, qty: g.id === Gadget.Impulse ? 3 : g.id === Gadget.Smoke ? 2 : 1 };
+  }
   const c = rng.weighted([...CONSUMABLES, null], [30, 8, 26, 10, 3, 12]);
   if (!c) return { kind: DropKind.Item, id: GRENADE_ID, rarity: 1, qty: rng.int(1, 3) };
   return { kind: DropKind.Item, id: c.id, rarity: c.rarity, qty: c.id === 20 ? 5 : c.id === 22 ? 3 : 1 };
@@ -683,6 +711,7 @@ export function rollChest(rng: Rng, tier: number): DropSpec[] {
   const out: DropSpec[] = [w, rollConsumable(rng), { kind: DropKind.Ammo, id: def.ammo, rarity: 0, qty: ammoPack(def.ammo) * 2 }];
   out.push({ kind: DropKind.Material, id: rng.int(0, 2), rarity: 0, qty: 30 });
   if (rng.chance(0.3)) out.push(rollConsumable(rng));
+  out.push({ kind: DropKind.Coin, id: 0, rarity: 4, qty: rng.int(3, 6) * 10 });
   return out;
 }
 
@@ -696,6 +725,18 @@ export function rollAmmoBox(rng: Rng): DropSpec[] {
   if (rng.chance(0.4)) out.push({ kind: DropKind.Item, id: GRENADE_ID, rarity: 1, qty: 2 });
   return out;
 }
+
+/** Riftautomat: Preis und Angebot (Waffe hoher Seltenheit mit Munition und ein Schildtank). */
+export const VENDING_COST = 100;
+export function rollVending(rng: Rng): DropSpec[] {
+  const w = rollWeapon(rng, 5);
+  const def = WEAPONS[w.id]!;
+  w.rarity = def.rarities.includes(3) ? 3 : def.rarities[def.rarities.length - 1]!;
+  if (rng.chance(0.3) && def.rarities.includes(4)) w.rarity = 4;
+  return [w, { kind: DropKind.Ammo, id: def.ammo, rarity: 0, qty: ammoPack(def.ammo) * 2 }, { kind: DropKind.Item, id: 22, rarity: 1, qty: 3 }];
+}
+/** Werkbank: Preis je Aufwertung (Zielseltenheit) */
+export const UPGRADE_COST = [0, 40, 60, 90, 130] as const;
 
 /** Versorgungskiste aus der Luft: zwei starke Waffen (hohe Seltenheit), Heilung, viel Munition und Material. */
 export function rollSupply(rng: Rng): DropSpec[] {

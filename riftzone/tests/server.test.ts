@@ -83,7 +83,7 @@ test('Server: Gruppe bilden, bereit melden, gemeinsam ins Duo-Match', () => {
   tick(1);
   assert.equal(lobby.rooms.size, 1);
   const room = [...lobby.rooms][0]!;
-  assert.equal(room.match.players.length, 12);
+  assert.equal(room.match.players.filter((p) => !p.npc).length, 12);
   const pa = room.playerFor(id(10))!,
     pb = room.playerFor(id(11))!;
   assert.equal(pa.team, pb.team, 'Gruppe nicht im selben Team');
@@ -132,7 +132,7 @@ test('Server: private Lobby mit Code, Host startet', () => {
   assert.equal(lobby.rooms.size, 1);
   const room = [...lobby.rooms][0]!;
   assert.equal(room.match.cfg.teamSize, 4);
-  assert.equal(room.match.players.length, 8);
+  assert.equal(room.match.players.filter((p) => !p.npc).length, 8);
   assert.equal(room.match.cfg.botSkill, 2);
 });
 

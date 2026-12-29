@@ -29,7 +29,7 @@ export const KEY_ACTIONS = [
   ['inventory', 'Inventar'],
   ['emote', 'Emote-Rad'],
   ['drop', 'Gegenstand fallen lassen'],
-  ['marker', 'Markierung setzen'],
+  ['marker', 'Markieren (Ort, Gegner, Beute)'],
   ['ability', 'Heldenfähigkeit'],
   ['hero', 'Held wechseln (Riftecho)'],
 ] as const;
@@ -204,8 +204,8 @@ export function keyLabel(code: string): string {
 
 /** Farbsichtschwäche: Ersatzfarben für Seltenheiten/Zone. */
 export function rarityColor(r: number, cb: Settings['colorblind']): number {
-  const base = [0xa8b3bf, 0x3ad6a8, 0x3f8cff, 0xd24bff, 0xffb02e];
+  const base = [0xa8b3bf, 0x3ad6a8, 0x3f8cff, 0xd24bff, 0xffb02e, 0xff4a4a];
   if (cb === 'none') return base[r] ?? base[0]!;
-  const alt = [0xb0b0b0, 0x56b4e9, 0x0072b2, 0xcc79a7, 0xe69f00];
+  const alt = [0xb0b0b0, 0x56b4e9, 0x0072b2, 0xcc79a7, 0xe69f00, 0xd55e00];
   return alt[r] ?? alt[0]!;
 }

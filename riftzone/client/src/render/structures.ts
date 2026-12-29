@@ -4,7 +4,9 @@ import * as THREE from 'three';
 import { MAP_SIZE } from '../../../shared/src/constants';
 import { Kind, Mat, isBuilt, type Piece } from '../../../shared/src/pieces';
 import type { World } from '../../../shared/src/world';
-import { Style } from '../../../shared/src/worldgen';
+import { Shape, Style, type Trim } from '../../../shared/src/worldgen';
+import { isPropModel, Prop } from '../../../shared/src/props';
+import { BARREL_COLORS, propGeometry } from './props';
 import { SURF, surfMaterial } from './surfaces';
 import { loadNature, type NatureModel } from './nature';
 import { loadParkedCars } from './cars';
@@ -34,9 +36,12 @@ type Cat =
   | 'chest'
   | 'ammo'
   | 'built'
-  | 'builtRamp';
+  | 'builtRamp'
+  | `p${number}`;
 
-const SMALL: ReadonlySet<Cat> = new Set<Cat>(['bush', 'cactus', 'chest', 'ammo', 'pad']);
+const SMALL_SET: ReadonlySet<Cat> = new Set<Cat>(['bush', 'cactus', 'chest', 'ammo', 'pad']);
+/** Kleinteile: nur in der Nähe zeichnen */
+const SMALL = { has: (c: Cat): boolean => SMALL_SET.has(c) || (c[0] === 'p' && c !== 'pad') };
 
 /** Wandfarben je Stil */
 export const STYLE_COLORS: Record<number, number> = {
@@ -109,6 +114,17 @@ function surfOf(p: Piece, cat: Cat): Surf | null {
   }
 }
 
+/** Farbreihen je Wandstil: jedes Gebäude bekommt eine eigene Farbe */
+const HOUSE_TINTS: Record<number, number[]> = {
+  [Style.Plaster]: [0xf4e3c0, 0xf0c48a, 0xa9d3c4, 0xe89c86, 0xb7cfe8, 0xf6efe2, 0xe6cf7a],
+  [Style.Brick]: [0xb4644a, 0xa04a3a, 0xc88a5e, 0x8c5a54],
+  [Style.Timber]: [0xb98a5a, 0x9c6a42, 0xc79a62, 0x86909a, 0xa8503c],
+  [Style.Concrete]: [0xb8bcc4, 0xd2c6b2, 0x9aa8b8, 0xc4a894],
+  [Style.Adobe]: [0xe0b07c, 0xd6946a, 0xecc898],
+  [Style.Roof]: [0xb8553e, 0xa8432f, 0xc8703c, 0x9a4a56],
+  [Style.RoofDark]: [0x56607a, 0x4a5a5e, 0x5c5470, 0x44546a],
+};
+
 interface Bucket {
   cat: Cat;
   surf: Surf | null;
@@ -132,9 +148,10 @@ function catOf(p: Piece): Cat | null {
     case Kind.Block:
     case Kind.Fence:
     case Kind.Crate:
-    case Kind.Prop:
     case Kind.Door:
       return 'box';
+    case Kind.Prop:
+      return isPropModel(p.style) ? `p${p.style}` : 'box';
     case Kind.Glass:
       return 'glass';
     case Kind.Ramp:
@@ -188,7 +205,73 @@ export class StructureView {
   shadows = true;
   night = 0;
 
-  constructor(private readonly world: World) {
+  /** Zierteile: 128-m-Kacheln, je Form ein Instanzfeld; verschwinden mit ihrem Bauteil */
+  private readonly trimCells: { g: THREE.Group; x: number; z: number }[] = [];
+  private readonly trimOf = new Map<number, { m: THREE.InstancedMesh; i: number }[]>();
+
+  private buildTrims(trims: Trim[]): void {
+    const C = 128,
+      n = Math.ceil(MAP_SIZE / C);
+    const groups = new Map<string, Trim[]>();
+    for (const t of trims) {
+      const k = `${Math.floor(t.z / C) * n + Math.floor(t.x / C)}:${t.shape}`;
+      const a = groups.get(k);
+      if (a) a.push(t);
+      else groups.set(k, [t]);
+    }
+    const cyl = new THREE.CylinderGeometry(0.5, 0.5, 1, 14);
+    const leaf = new THREE.IcosahedronGeometry(0.62, 1).scale(1, 0.9, 1);
+    const plain = surfMaterial(SURF.plaster, 1.8, { gray: true, roughness: 0.8 });
+    const smooth = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.15 });
+    const soft = new THREE.MeshLambertMaterial();
+    const glow = new THREE.MeshBasicMaterial({ toneMapped: false });
+    this.mats.trimSmooth = smooth;
+    this.mats.trimSoft = soft;
+    this.mats.trimGlow = glow;
+    this.geos.trimCyl = cyl;
+    this.geos.trimLeaf = leaf;
+    const cells = new Map<number, THREE.Group>();
+    for (const [k, list] of groups) {
+      const [cs, sh] = k.split(':').map(Number) as [number, number];
+      let g = cells.get(cs);
+      if (!g) {
+        g = new THREE.Group();
+        cells.set(cs, g);
+        this.group.add(g);
+        this.trimCells.push({ g, x: (cs % n) * C + C / 2, z: Math.floor(cs / n) * C + C / 2 });
+      }
+      const geo = sh === Shape.Wedge ? this.geos.ramp! : sh === Shape.Cylinder ? cyl : sh === Shape.Leaf ? leaf : this.geos.box!;
+      const mat = sh === Shape.Cylinder ? smooth : sh === Shape.Leaf ? soft : sh === Shape.Glow ? glow : plain;
+      const m = new THREE.InstancedMesh(geo, mat, list.length);
+      m.castShadow = sh === Shape.Wedge || sh === Shape.Box;
+      m.receiveShadow = sh !== Shape.Glow;
+      list.forEach((t, i) => {
+        if (sh === Shape.Wedge) {
+          const even = (t.dir & 1) === 0;
+          q.setFromAxisAngle(yAxis, [0, -Math.PI / 2, Math.PI, Math.PI / 2][t.dir & 3]!);
+          m4.compose(p3.set(t.x, t.y, t.z), q, s3.set((even ? t.hx : t.hz) * 2, t.hy * 2, (even ? t.hz : t.hx) * 2));
+        } else if (sh === Shape.Cylinder && Math.min(t.hx, t.hz) < 0.06 && t.hy > 0.3 && t.hy < 0.8) {
+          // liegende Scheibe (Giebelfenster): Achse quer zur Wand
+          const alongX = t.hx < t.hz;
+          q.setFromAxisAngle(alongX ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0), Math.PI / 2);
+          m4.compose(p3.set(t.x, t.y, t.z), q, s3.set(t.hy * 2, Math.min(t.hx, t.hz) * 2, t.hy * 2));
+        } else m4.compose(p3.set(t.x, t.y, t.z), q.identity(), s3.set(t.hx * 2, t.hy * 2, t.hz * 2));
+        m.setMatrixAt(i, m4);
+        m.setColorAt(i, col.setHex(t.color));
+        if (t.host >= 0) {
+          const id = t.host;
+          const a = this.trimOf.get(id);
+          if (a) a.push({ m, i });
+          else this.trimOf.set(id, [{ m, i }]);
+          if (!this.world.pieces[id]?.alive) m.setMatrixAt(i, hideM);
+        }
+      });
+      m.computeBoundingSphere();
+      g.add(m);
+    }
+  }
+
+  constructor(private readonly world: World, trims: Trim[] = []) {
     for (let i = 0; i < NSEC * NSEC; i++) {
       const g = new THREE.Group();
       const d = new THREE.Group();
@@ -226,6 +309,7 @@ export class StructureView {
     this.mats.pad = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: 0x1a5f7a, emissiveIntensity: 0.7 });
     this.mats.chest = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: 0x332200, emissiveIntensity: 0.6 });
     this.buildAll();
+    this.buildTrims(trims);
     loadNature(this.geos)
       .then((m) => this.applyNature(m))
       .catch((e) => console.warn('Natur nicht geladen', e));
@@ -271,8 +355,12 @@ export class StructureView {
   }
 
   private makeBucket(cat: Cat, sec: number, cap: number, dynamic: boolean, surf: Surf | null = null): Bucket {
-    const mat = surf ? surfMaterial(surf[0], surf[1], { gray: !!surf[3], roughness: surf[0] === SURF.metal ? 0.55 : 0.88, metalness: surf[0] === SURF.metal ? 0.35 : 0 }) : this.mats[cat]!;
-    const mesh = new THREE.InstancedMesh(this.geos[cat]!, mat, Math.max(1, cap));
+    const mat = surf ? surfMaterial(surf[0], surf[1], { gray: !!surf[3], roughness: surf[0] === SURF.metal ? 0.55 : 0.88, metalness: surf[0] === SURF.metal ? 0.35 : 0 }) : null;
+    if (cat[0] === 'p' && !this.geos[cat]) {
+      this.geos[cat] = propGeometry(Number(cat.slice(1)));
+      this.mats[cat] = this.mats.ammo!;
+    }
+    const mesh = new THREE.InstancedMesh(this.geos[cat]!, mat ?? this.mats[cat]!, Math.max(1, cap));
     mesh.count = 0;
     mesh.castShadow = cat !== 'glass' && !SMALL.has(cat);
     mesh.receiveShadow = cat !== 'glass';
@@ -395,6 +483,11 @@ export class StructureView {
         break;
       }
       default: {
+        if (b.cat[0] === 'p') {
+          q.setFromAxisAngle(yAxis, (-p.dir * Math.PI) / 2);
+          m4.compose(p3.set(p.x, p.y - p.hy, p.z), q, s3.set(1, 1, 1));
+          break;
+        }
         if (p.kind === Kind.Door && p.state) {
           // geöffnete Tür: um 90° an der Angel gedreht (bleibt achsenparallel)
           if (p.hx > p.hz) m4.compose(p3.set(p.x - p.hx, p.y, p.z + p.hx), q.identity(), s3.set(p.hz * 2, p.hy * 2, p.hx * 2));
@@ -411,7 +504,9 @@ export class StructureView {
   private colorOf(p: Piece, h: number, out: THREE.Color, surf: Surf | null = null): THREE.Color {
     const v = 0.93 + h * 0.12;
     if (surf) {
-      out.setHex(surf[2]);
+      const row = p.group >= 0 && !isBuilt(p.kind) && p.kind !== Kind.Door ? HOUSE_TINTS[p.style] : undefined;
+      out.setHex(row ? row[Math.floor(hash(p.group * 31 + p.style) * row.length)]! : surf[2]);
+      if (p.style === Style.Floor && !this.shadows) out.multiplyScalar(0.72);
       const dmg = p.destructible && p.maxHp > 0 ? 0.6 + 0.4 * Math.min(1, p.hp / p.maxHp) : 1;
       return out.multiplyScalar((0.94 + h * 0.08) * dmg);
     }
@@ -449,6 +544,7 @@ export class StructureView {
       case Kind.Crate:
         return p.style === Style.Hay ? out.setHex(0xe8c95a).multiplyScalar(v) : out.setHex(0xb07a45).multiplyScalar(v);
       case Kind.Prop:
+        if (isPropModel(p.style)) return p.style === Prop.Barrel ? out.setHex(BARREL_COLORS[Math.floor(h * 4)]!) : out.setRGB(v, v, v);
         return out.setHex(STYLE_COLORS[p.style] ?? 0x888888).multiplyScalar(v);
       case Kind.Pad:
         return out.setHex(0xffffff);
@@ -471,6 +567,14 @@ export class StructureView {
       if (!p) continue;
       const l = this.loc.get(id);
       if (!p.alive) {
+        const tr = this.trimOf.get(id);
+        if (tr) {
+          for (const x of tr) {
+            x.m.setMatrixAt(x.i, hideM);
+            x.m.instanceMatrix.needsUpdate = true;
+          }
+          this.trimOf.delete(id);
+        }
         if (l) {
           l.b.mesh.setMatrixAt(l.i, hideM);
           touched.add(l.b);
@@ -511,7 +615,20 @@ export class StructureView {
         this.sections[i]!.visible = d < this.viewDistance + 40;
         this.detail[i]!.visible = d < Math.min(220, this.viewDistance * 0.5);
       }
+    const td = Math.min(this.viewDistance * 0.62, 330);
+    for (const c of this.trimCells) c.g.visible = Math.hypot(c.x - cam.x, c.z - cam.z) - 90 < td;
     for (const b of this.buckets.values()) {
+      // ferne Bäume: vereinfachte Modelle
+      if (this.real && b.cat.startsWith('tree') && b.cat !== 'tree4') {
+        const cx = (b.sec % NSEC) * SEC + SEC / 2,
+          cz = Math.floor(b.sec / NSEC) * SEC + SEC / 2;
+        const far = Math.max(Math.abs(cx - cam.x), Math.abs(cz - cam.z)) - SEC / 2 > (this.shadows ? 110 : 45);
+        const g = this.geos[far ? `${b.cat}f` : b.cat];
+        if (g && b.mesh.geometry !== g) {
+          b.mesh.geometry = g;
+          b.mesh.computeBoundingSphere();
+        }
+      }
       if (b.mesh.castShadow !== (this.shadows && b.cat !== 'glass' && !SMALL.has(b.cat))) b.mesh.castShadow = this.shadows && b.cat !== 'glass' && !SMALL.has(b.cat);
     }
   }

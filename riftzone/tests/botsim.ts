@@ -22,6 +22,7 @@ for (const seed of seeds) {
   const m = new Match(defaultConfig({ seed, teamSize: ts, maxPlayers: 40, zoneScale: 0.5, botSkill: skill }), w, c);
   for (let i = 0; i < 40; i++) m.addPlayer('B' + i, Math.floor(i / ts), true, defaultCosmetics());
   m.botThink = (mm, p) => {
+    if (p.npc) return botThink(mm, p);
     const a = performance.now();
     const r = botThink(mm, p);
     think += performance.now() - a;

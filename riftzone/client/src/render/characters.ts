@@ -1,10 +1,11 @@
 // Spielfiguren („Rifter“): eigenes stilisiertes Design aus Grundkörpern, prozedurale Animationen,
 // Detailstufen (volle Figur nah, Instanz-Silhouette fern), Gleiter und gehaltene Gegenstände.
 import * as THREE from 'three';
-import { BACKS, EMOTES, GLIDERS, HATS, OUTFITS, SKINS } from '../../../shared/src/cosmetics';
+import { BACKS, EMOTES, HATS, OUTFITS, SKINS } from '../../../shared/src/cosmetics';
 import { clamp, lerp } from '../../../shared/src/math';
 import { Mode, type Cosmetics } from '../../../shared/src/types';
 import { isHipWeapon, muzzleOffset, weaponGeometry, weaponMaterial } from './weapons';
+import { gliderModel } from './cosgear';
 import { addGear, humansFailed, makeHuman, preloadHumans, rotateBoneWorld, twoBoneIK, type Fig } from './humans';
 import { CROUCH_SPEED } from '../../../shared/src/constants';
 
@@ -232,29 +233,7 @@ export class CharacterRig {
       l.joint.add(b);
     }
     this.addBack(cos.back, mSec, mAcc);
-    // Gleiter: gewölbter Flügel aus Segmenten mit Streifen, Leinen zu den Händen
-    const gl = GLIDERS[cos.glider] ?? GLIDERS[0]!;
-    const segs = 7;
-    for (let i = 0; i < segs; i++) {
-      const a = ((i - (segs - 1) / 2) / segs) * 1.9;
-      const seg = new THREE.Mesh(G.wingSeg, mat(i % 2 ? gl.color : 0xf2f2f2));
-      seg.position.set(Math.sin(a) * 1.9, 2.15 + Math.cos(a) * 0.9, 0);
-      seg.rotation.z = -a;
-      this.glider.add(seg);
-    }
-    for (const sx of [-1, 1]) {
-      for (const k of [0.6, 1.5]) {
-        const line = new THREE.Mesh(G.bar, mat(0x222233));
-        const tx = sx * k,
-          ty = 2.4;
-        const hx = sx * 0.28,
-          hy = 1.62;
-        line.position.set((tx + hx) / 2, (ty + hy) / 2, 0);
-        line.scale.y = Math.hypot(tx - hx, ty - hy) / 1.4;
-        line.rotation.z = Math.atan2(hx - tx, ty - hy);
-        this.glider.add(line);
-      }
-    }
+    this.glider.add(gliderModel(cos.glider));
     this.glider.visible = false;
     this.root.add(this.glider);
     this.root.traverse((m) => {

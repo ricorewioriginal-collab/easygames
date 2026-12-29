@@ -1,4 +1,5 @@
 // Gemeinsame Typen für Simulation, Netzwerk und Darstellung.
+import type { ModeId } from './modes';
 
 export const enum Mode {
   Bus = 0,
@@ -43,6 +44,7 @@ export const enum Act {
   Edit = 13, // gebautes Teil im Fadenkreuz bearbeiten (Wand: Tür → Fenster → ganz, Boden: Loch ↔ ganz, Rampe: umdrehen)
   Ability = 14, // Spezialfähigkeit des Helden
   HeroSwap = 15, // Riftecho: a = Held (255 = abbrechen)
+  Ping = 16, // Markierung im Fadenkreuz fürs Team (Ort, Gegner, Beute)
 }
 
 export const packAct = (code: number, a = 0, b = 0): number => ((code & 255) << 24) | ((a & 255) << 16) | ((b & 255) << 8);
@@ -68,6 +70,8 @@ export const emptyInput = (): PlayerInput => ({ seq: 0, mx: 0, mz: 0, yaw: 0, pi
 export type TeamSize = 1 | 2 | 4;
 
 export interface MatchConfig {
+  /** Spielmodus (Regeln in modes.ts) */
+  mode: ModeId;
   /** Zufall dieses Matches (Beute, Zone, Fährenroute). */
   seed: number;
   teamSize: TeamSize;
@@ -86,6 +90,7 @@ export interface MatchConfig {
 }
 
 export const defaultConfig = (over: Partial<MatchConfig> = {}): MatchConfig => ({
+  mode: 'br',
   seed: (Math.random() * 0xffffffff) >>> 0,
   teamSize: 1,
   build: true,
@@ -118,6 +123,8 @@ export interface RosterEntry {
   team: number;
   bot: boolean;
   cos: Cosmetics;
+  /** Wächter der Insel (zählt nicht als Teilnehmer) */
+  npc?: boolean;
 }
 
 export interface PlacementResult {
@@ -137,6 +144,8 @@ export interface PlacementResult {
   chests: number;
   distance: number;
   won: boolean;
+  /** Punkte (Live-Insel) */
+  score?: number;
 }
 
 export const enum Phase {

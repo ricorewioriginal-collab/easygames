@@ -144,6 +144,41 @@ export const CRATER = { x: 768, z: 768, r: 72, rim: 102, floor: 9, rimH: 12 };
 /** Wüstenregion um die Rostschlucht. */
 export const DESERT = { x: 760, z: 1240, r: 300 };
 
+export interface Street {
+  pts: [number, number][];
+  hw: number;
+}
+/** Ortsstraßen und gepflasterte Flächen (Koordinaten relativ zum Ort; Darstellung und Straßenrequisiten) */
+export const TOWN: Record<string, { streets: Street[]; plazas: [number, number, number, number][] }> = {
+  city: {
+    streets: [
+      { pts: [[-98, -34], [98, -34]], hw: 3.6 },
+      { pts: [[-98, 35], [98, 35]], hw: 3.6 },
+      { pts: [[-40, -80], [-40, 80]], hw: 3.6 },
+      { pts: [[43, -80], [43, 80]], hw: 3.6 },
+      { pts: [[-98, 0], [-40, 0]], hw: 3 },
+    ],
+    plazas: [
+      [-35, -29, 38, 30],
+      [64, -22, 84, 22],
+    ],
+  },
+  harbor: {
+    streets: [
+      { pts: [[-78, 0], [80, 0]], hw: 3.6 },
+      { pts: [[-62, -36], [66, -36]], hw: 3.2 },
+      { pts: [[-62, -36], [-62, 60]], hw: 3.2 },
+      { pts: [[66, -36], [66, 50]], hw: 3.2 },
+    ],
+    plazas: [[-57, 14, 60, 74]],
+  },
+  motel: { streets: [{ pts: [[-30, 0], [34, 0]], hw: 3.4 }], plazas: [[-26, 3, 26, 24], [-24, -9, 12, -4]] },
+  farm: { streets: [], plazas: [[-14, -8, 14, 16]] },
+  mill: { streets: [], plazas: [[-7, -7, 7, 7]] },
+  mine: { streets: [], plazas: [[-38, -12, 24, 20]] },
+  dam: { streets: [], plazas: [] },
+};
+
 export const ISLAND_RADIUS = 690;
 
 export function poiAt(x: number, z: number): Poi | null {

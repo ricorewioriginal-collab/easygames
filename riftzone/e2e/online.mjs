@@ -12,7 +12,7 @@ import { startServer } from '../scripts/serve.mjs';
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 function pw() {
-  for (const p of ['playwright', '/opt/node-tools/node_modules/playwright']) {
+  for (const p of ['playwright', '/opt/node-tools/node_modules/playwright', '/opt/npm-tools/node_modules/playwright']) {
     try {
       return require(p);
     } catch {
@@ -34,17 +34,19 @@ game.stdout.on('data', (d) => process.stdout.write('  [server] ' + d));
 game.stderr.on('data', (d) => process.stdout.write('  [server!] ' + d));
 await new Promise((r) => setTimeout(r, 3500));
 const web = await startServer(gport);
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox', '--disable-features=WebRtcHideLocalIpsWithMdns', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
 async function open(name) {
   const ctx = await browser.newContext({ viewport: { width: 800, height: 450 } });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`${name}: ${e}`));
+  // Dateien außerhalb von app/ (Konto, Gamepad, Statistik) liefert nur die Homepage
+  page.on('response', (r) => r.status() >= 400 && !/cloud\/|gamepad\.js|egstat\.js|favicon/.test(r.url()) && errors.push(`${name}: 404 ${r.url()}`));
   page.on('console', (m) => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
   await page.goto(`http://localhost:${gport}/?server=localhost:${sport}`);
   await page.waitForSelector('text=Starten', { timeout: 60000 });
   await page.click('text=Starten');
-  await page.waitForSelector('button:has-text("Spielen")');
+  await page.waitForSelector('.prow .btn.primary');
   await page.evaluate((n) => {
     const app = window.riftzone;
     app.mode = { ...app.mode, kind: 'public', teamSize: 2 };
@@ -72,7 +74,7 @@ try {
   await a.waitForTimeout(500);
   await a.evaluate(() => window.riftzone.showLobby());
   await a.screenshot({ path: join(shots, 'online-1-party.png'), timeout: 60000 });
-  await a.click('button:has-text("Spielen")');
+  await a.click('.prow .btn.primary');
   console.log('• Suche gestartet');
   await a.waitForFunction(() => !!window.riftzone.game?.session.latest, null, { timeout: 60000 });
   await b.waitForFunction(() => !!window.riftzone.game?.session.latest, null, { timeout: 60000 });
@@ -98,7 +100,7 @@ try {
 await browser.close();
 web.close();
 game.kill();
-const relevant = errors.filter((e) => !/favicon|AudioContext/i.test(e));
+const relevant = errors.filter((e) => !/favicon|status of 404|AudioContext/i.test(e));
 if (relevant.length) {
   ok = false;
   console.error('Konsolenfehler:\n  ' + relevant.slice(0, 8).join('\n  '));

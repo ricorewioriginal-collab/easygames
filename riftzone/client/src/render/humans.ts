@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import "../../../../figuren/figuren.js";
 import { BACKS, HATS, OUTFITS, SKINS } from "../../../shared/src/cosmetics";
+import { backModel, hatModel } from "./cosgear";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { Cosmetics } from "../../../shared/src/types";
 
@@ -112,7 +113,7 @@ export function lookOf(cos: Cosmetics): Record<string, unknown> {
 export function makeHuman(cos: Cosmetics): Promise<Fig> | null {
   if (!kit || !humansReady) return null;
   const name = AVATARS[cos.outfit] ?? AVATARS[cos.outfit % AVATARS.length];
-  if (name) return makeReal(name).catch(() => kit!.make(lookOf(cos)));
+  if (name) return makeReal(name, cos.outfit).catch(() => kit!.make(lookOf(cos)));
   return kit.make(lookOf(cos));
 }
 
@@ -163,7 +164,55 @@ const loadGlb = (url: string): Promise<THREE.Group> =>
     new GLTFLoader().load(url, (g) => res(g.scene), undefined, rej),
   );
 
-async function makeReal(name: string): Promise<Fig> {
+/** Studio-Look: Outfit-Farben kräftig auf den Stoff (Haut, Falten und Aufnäher bleiben), leuchtender Randstreif, etwas mehr Sättigung */
+function stylize(mm: THREE.MeshStandardMaterial, outfit: number, h: number, up: number): void {
+  const o = OUTFITS[outfit] ?? OUTFITS[0]!;
+  const dye = name12(outfit);
+  const lin = (c: number): THREE.Color => new THREE.Color(c);
+  const u = {
+    uTop: { value: lin(o.colors[0]) },
+    uSec: { value: lin(o.colors[1]) },
+    uAcc: { value: lin(o.colors[2]) },
+    uLeg: { value: lin(o.colors[3]) },
+    uDye: { value: dye ? 1 : 0 },
+    uH: { value: h },
+    uUp: { value: up },
+  };
+  mm.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = "uniform float uH, uUp; varying float vBy; varying float vBx;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vBy = (uUp > 0.5 ? position.z : position.y) / uH; vBx = position.x / uH;");
+    sh.fragmentShader = "uniform vec3 uTop, uSec, uAcc, uLeg; uniform float uDye; varying float vBy; varying float vBx;\n" + sh.fragmentShader
+      .replace("#include <map_fragment>", `#include <map_fragment>
+  {
+    vec3 t = diffuseColor.rgb;
+    float l = dot(t, vec3(0.3, 0.59, 0.11));
+    if (uDye > 0.5) {
+      float rg = t.r / max(t.g, 0.002), gb = t.g / max(t.b, 0.002);
+      float skin = smoothstep(1.3, 1.6, rg) * smoothstep(1.0, 1.2, gb);
+      float sat = (max(t.r, max(t.g, t.b)) - min(t.r, min(t.g, t.b))) / max(0.02, max(t.r, max(t.g, t.b)));
+      float badge = smoothstep(0.62, 0.8, sat) * (1.0 - skin);
+      vec3 cloth = mix(uLeg, uTop, smoothstep(0.5, 0.53, vBy));
+      cloth = mix(cloth, uSec, smoothstep(0.62, 0.64, vBy) * (1.0 - smoothstep(0.7, 0.72, vBy)) * step(abs(vBx), 0.2) * 0.55);
+      cloth = mix(uSec, cloth, smoothstep(0.05, 0.07, vBy));
+      float k = 0.3 + pow(l, 0.55) * 1.75;
+      vec3 d = cloth * k;
+      d = mix(d, uAcc, smoothstep(0.42, 0.7, l) * 0.35);
+      diffuseColor.rgb = mix(d, t * 1.15, max(skin, badge));
+    } else {
+      diffuseColor.rgb = max(vec3(0.0), mix(vec3(l), t, 1.18)) * 1.08;
+    }
+  }`)
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+  {
+    float fr = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 3.2);
+    totalEmissiveRadiance += mix(vec3(0.55, 0.72, 1.0), uAcc, uDye * 0.6) * fr * 0.34;
+  }`);
+  };
+  mm.customProgramCacheKey = () => "rz-fig";
+}
+const name12 = (o: number): boolean => o < 12;
+
+async function makeReal(name: string, outfit: number): Promise<Fig> {
   let file = realFiles.get(name);
   if (!file) {
     file = loadGlb(`assets/figuren/${name}.glb`);
@@ -207,9 +256,16 @@ async function makeReal(name: string): Promise<Fig> {
     m.castShadow = true;
     const mm = (m.material as THREE.MeshStandardMaterial).clone();
     mm.envMapIntensity = 0.8;
+    m.geometry.computeBoundingBox();
+    const bb = m.geometry.boundingBox!;
+    const zUp = bb.max.z - bb.min.z > bb.max.y - bb.min.y;
+    stylize(mm, outfit, zUp ? bb.max.z : bb.max.y, zUp ? 1 : 0);
     m.material = mm;
     mats.push(mm);
   });
+  // etwas größerer Kopf: Gesichter und Helme sind auch aus der Ferne lesbar
+  const head = bones.Head ?? bones.head;
+  if (head) head.scale.setScalar(1.1);
   const root = new THREE.Group();
   root.add(scene);
   scene.updateMatrixWorld(true);
@@ -402,6 +458,9 @@ function rbox(
   return g;
 }
 
+/** Weite der Kopfteile: Outfits mit Helm oder breiter Mütze brauchen mehr Platz */
+const HEAD_FIT = [1.34, 1.3, 1.16, 1.4, 1.3, 1.3, 1.18, 1.34, 1.16, 1.3, 1.2, 1.4, 1.15, 1.2, 1.12, 1.2, 1.4, 1.05];
+
 /** Ausrüstung in der Ruhepose bauen und an die Knochen hängen (Figur blickt nach +z). Nur direkt nach dem Laden aufrufen. */
 export function addGear(f: Fig, cos: Cosmetics): void {
   const B = f.bones;
@@ -424,7 +483,7 @@ export function addGear(f: Fig, cos: Cosmetics): void {
     o.id === 1 || o.id === 4 || o.id === 6 || o.id === 8 || o.id === 11
       ? 0.9
       : 1;
-  const parts: { mesh: THREE.Mesh; bone: THREE.Object3D }[] = [];
+  const parts: { mesh: THREE.Object3D; bone: THREE.Object3D }[] = [];
   const add = (
     g: THREE.BufferGeometry,
     m: THREE.Material,
@@ -442,26 +501,19 @@ export function addGear(f: Fig, cos: Cosmetics): void {
   };
   if (f.real) {
     // realistische Figur trägt eigene Kleidung: nur Rückenteil ergänzen
-    if (cos.back > 0) {
-      const bc = BACKS[cos.back]?.color ?? 0x8a5a33;
-      const glow = cos.back === 2 || cos.back === 3 || cos.back === 5;
-      const vy = pv.y + (nk.y - pv.y) * 0.55;
-      add(
-        rbox(0.3, 0.38, 0.16, 0.05),
-        gearMat(bc, false, 0.8),
-        0,
-        vy,
-        ch.z - 0.2,
-        spine,
-      );
-      add(
-        rbox(0.26, 0.025, 0.012, 0.005),
-        gearMat(glow ? bc : acc, true),
-        0,
-        vy + 0.08,
-        ch.z - 0.285,
-        spine,
-      );
+    const group = (g: THREE.Group | null, x: number, y: number, z: number, bone: THREE.Object3D): void => {
+      if (!g) return;
+      g.position.set(x, y, z);
+      g.traverse((m) => (m.castShadow = true));
+      parts.push({ mesh: g, bone });
+    };
+    group(backModel(cos.back), 0, pv.y + (nk.y - pv.y) * 0.62, ch.z - 0.13, spine);
+    const head = B.head ?? B.Head;
+    if (head && cos.hat > 0) {
+      const hp = P(head);
+      // Helden und Fantasie-Figuren tragen eigenen Kopfschmuck: dort nur die schwebende Krone
+      if (cos.hat === 5) group(hatModel(5, Math.max(0.2, f.height - hp.y)), 0, hp.y, hp.z + 0.02, head);
+      else if (cos.outfit < 18) group(hatModel(cos.hat, f.height - hp.y, HEAD_FIT[cos.outfit] ?? 1.2), 0, hp.y, hp.z + 0.025, head);
     }
   } else {
     // Weste: Rumpf von der Brust bis knapp über die Hüfte, mit Taschen und Leuchtstreifen

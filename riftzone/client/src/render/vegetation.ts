@@ -3,24 +3,23 @@ import * as THREE from 'three';
 import { WATER_LEVEL } from '../../../shared/src/constants';
 import { Biome, type Terrain } from '../../../shared/src/terrain';
 import { Rng } from '../../../shared/src/math';
-import type { World } from '../../../shared/src/world';
+import type { GroundShade } from './shade';
 
 const TILE = 24;
-const RADIUS = 2; // Kacheln um die Kamera
 
-function grassGeometry(): THREE.BufferGeometry {
+function grassGeometry(blades: number): THREE.BufferGeometry {
   // dichtes Büschel aus 9 breiten, gebogenen Halmen (je 3 Dreiecke): dunkel am Boden, hell an der Spitze
   const pos: number[] = [];
   const col: number[] = [];
   const idx: number[] = [];
-  for (let k = 0; k < 9; k++) {
+  for (let k = 0; k < blades; k++) {
     const a = k * 2.399 + 0.3;
     const r = 0.06 + ((k * 37) % 10) * 0.018;
     const ox = Math.cos(a) * r,
       oz = Math.sin(a) * r;
     const fa = a + 1.3 + (k % 3) * 0.4; // Blattebene
-    const wx = Math.cos(fa) * 0.03,
-      wz = Math.sin(fa) * 0.03;
+    const wx = Math.cos(fa) * (blades < 9 ? 0.05 : 0.034),
+      wz = Math.sin(fa) * (blades < 9 ? 0.05 : 0.034);
     const h = 0.24 + ((k * 53) % 7) * 0.028;
     const lx = Math.cos(a) * (0.06 + (k % 4) * 0.03),
       lz = Math.sin(a) * (0.06 + (k % 4) * 0.03);
@@ -28,7 +27,7 @@ function grassGeometry(): THREE.BufferGeometry {
     pos.push(ox - wx, 0, oz - wz, ox + wx, 0, oz + wz);
     pos.push(ox - wx * 0.7 + lx * 0.35, h * 0.55, oz - wz * 0.7 + lz * 0.35, ox + wx * 0.7 + lx * 0.35, h * 0.55, oz + wz * 0.7 + lz * 0.35);
     pos.push(ox + lx, h, oz + lz);
-    col.push(0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 1.3, 1.3, 1.3);
+    col.push(0.62, 0.62, 0.62, 0.62, 0.62, 0.62, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 1.45, 1.45, 1.3);
     idx.push(base, base + 1, base + 3, base, base + 3, base + 2, base + 2, base + 3, base + 4);
   }
   const g = new THREE.BufferGeometry();
@@ -45,23 +44,27 @@ function grassGeometry(): THREE.BufferGeometry {
 export class Vegetation {
   readonly group = new THREE.Group();
   private readonly mat: THREE.MeshLambertMaterial;
-  private readonly geo = grassGeometry();
+  private readonly geoFull = grassGeometry(9);
+  private readonly geoLite = grassGeometry(5);
   private readonly tiles = new Map<string, THREE.InstancedMesh>();
   private readonly pool: THREE.InstancedMesh[] = [];
-  private readonly uniforms = { time: { value: 0 } };
+  private readonly uniforms = { time: { value: 0 }, reach: { value: 52 } };
   density = 0.8;
-  private readonly perTile = 2200;
+  /** echte Schatten vorhanden? sonst Gras im Schatten abdunkeln */
+  shadows = true;
+  private readonly perTile = 2800;
 
-  constructor(private readonly terrain: Terrain, private readonly world: World) {
+  constructor(private readonly terrain: Terrain, private readonly shade: GroundShade) {
     this.mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     this.mat.onBeforeCompile = (sh) => {
       sh.uniforms.time = this.uniforms.time;
-      sh.vertexShader = 'uniform float time;\n' + sh.vertexShader.replace(
+      sh.uniforms.reach = this.uniforms.reach;
+      sh.vertexShader = 'uniform float time, reach;\n' + sh.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
          vec4 wp = modelMatrix * instanceMatrix * vec4(0.0,0.0,0.0,1.0);
          // zur Ferne hin kleiner werden lassen (keine sichtbaren Kachelkanten)
-         float fade = 1.0 - smoothstep(34.0, 52.0, distance(wp.xz, cameraPosition.xz));
+         float fade = 1.0 - smoothstep(reach * 0.62, reach, distance(wp.xz, cameraPosition.xz));
          transformed *= fade;
          float gust = sin(time * 0.6 + wp.x * 0.05 + wp.z * 0.04) * 0.5 + 0.5;
          float sway = (sin(time * 2.1 + wp.x * 0.35 + wp.z * 0.27) * 0.08 + gust * 0.12) * position.y;
@@ -86,13 +89,11 @@ export class Vegetation {
     for (let i = 0; i < count; i++) {
       const x = tx * TILE + rng.next() * TILE,
         z = tz * TILE + rng.next() * TILE;
+      if (this.shade.blocked(x, z)) continue;
       const h = this.terrain.height(x, z);
       if (h < WATER_LEVEL + 0.3) continue;
       const b = this.terrain.biome(x, z, h, 0);
-      if (b !== Biome.Meadow && b !== Biome.Forest && b !== Biome.Farm) continue;
-      // nicht in Gebäuden
-      const g = this.world.groundAt(x, z, 0.1, h + 0.3);
-      if (g.piece >= 0) continue;
+      if (b !== Biome.Meadow && b !== Biome.Forest && b !== Biome.Farm && b !== Biome.Town) continue;
       const s = 0.75 + rng.next() * 0.7;
       q.setFromAxisAngle(yAxis, rng.next() * Math.PI);
       const flower = rng.chance(0.025);
@@ -100,8 +101,12 @@ export class Vegetation {
       m.compose(new THREE.Vector3(x, h - 0.05, z), q, new THREE.Vector3(flower ? s * 0.6 : s, sy, flower ? s * 0.6 : s));
       mesh.setMatrixAt(n, m);
       if (flower) c.setHex(rng.pick([0xff6b9a, 0xffe14a, 0xffffff, 0x9a7bff]));
-      else if (b === Biome.Farm) c.setRGB(0.4, 0.42, 0.1);
-      else c.setRGB(0.12 + rng.next() * 0.06, 0.34 + rng.next() * 0.1, 0.045);
+      else if (b === Biome.Farm) c.setRGB(0.46, 0.4, 0.09);
+      else c.setRGB(0.15 + rng.next() * 0.08, 0.37 + rng.next() * 0.1, 0.05);
+      if (!this.shadows) {
+        const l = 0.42 + 0.58 * this.shade.light(x, z);
+        c.setRGB(c.r * l, c.g * l, c.b * (l * 0.7 + 0.3));
+      }
       mesh.setColorAt(n, c);
       n++;
     }
@@ -117,8 +122,10 @@ export class Vegetation {
     if (this.density <= 0) return;
     const ctx = Math.floor(cam.x / TILE),
       ctz = Math.floor(cam.z / TILE);
+    const R = this.density < 0.4 ? 1 : 2;
+    this.uniforms.reach.value = R === 1 ? 30 : 54;
     const want = new Set<string>();
-    for (let dz = -RADIUS; dz <= RADIUS; dz++) for (let dx = -RADIUS; dx <= RADIUS; dx++) want.add(`${ctx + dx},${ctz + dz}`);
+    for (let dz = -R; dz <= R; dz++) for (let dx = -R; dx <= R; dx++) want.add(`${ctx + dx},${ctz + dz}`);
     for (const [k, m] of this.tiles) {
       if (!want.has(k)) {
         this.tiles.delete(k);
@@ -131,6 +138,7 @@ export class Vegetation {
       if (this.tiles.has(k) || built >= 2) continue;
       const [x, z] = k.split(',').map(Number) as [number, number];
       const m = this.pool.pop() ?? this.newMesh();
+      m.geometry = this.density < 0.4 ? this.geoLite : this.geoFull;
       this.fill(m, x, z);
       m.visible = true;
       this.tiles.set(k, m);
@@ -139,7 +147,7 @@ export class Vegetation {
   }
 
   private newMesh(): THREE.InstancedMesh {
-    const m = new THREE.InstancedMesh(this.geo, this.mat, this.perTile);
+    const m = new THREE.InstancedMesh(this.density < 0.4 ? this.geoLite : this.geoFull, this.mat, this.perTile);
     m.receiveShadow = true;
     this.group.add(m);
     return m;

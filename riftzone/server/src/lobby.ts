@@ -2,6 +2,7 @@
 // Anwesenheit von Freunden. Unabhängig vom WebSocket-Paket (Socket-Schnittstelle), damit sie testbar ist.
 import { PROTOCOL_VERSION, TICK_RATE } from '../../shared/src/constants';
 import { OUTFITS } from '../../shared/src/cosmetics';
+import { LIVE_HUMANS, MODES, isLive, type ModeId } from '../../shared/src/modes';
 import { MatchRoom, type Human, type RoomClient } from '../../shared/src/room';
 import { defaultConfig, defaultCosmetics, type Cosmetics, type MatchConfig, type PlacementResult, type TeamSize } from '../../shared/src/types';
 
@@ -41,7 +42,7 @@ interface Priv {
   code: string;
   host: Conn;
   members: Conn[];
-  cfg: { teamSize: TeamSize; build: boolean; maxPlayers: number; fillBots: boolean; botSkill: number; zoneScale: number };
+  cfg: { mode: ModeId; teamSize: TeamSize; build: boolean; maxPlayers: number; fillBots: boolean; botSkill: number; zoneScale: number };
 }
 
 interface QueueGroup {
@@ -94,6 +95,8 @@ export class Lobby {
   private readonly privs = new Map<string, Priv>();
   private readonly queues = new Map<string, QueueGroup[]>();
   readonly rooms = new Set<MatchRoom>();
+  /** laufende Live-Inseln je Modus */
+  private readonly live = new Map<ModeId, MatchRoom>();
   /** Spieler-ID → laufendes Match (für Wiederverbindung) */
   private readonly playerRoom = new Map<string, MatchRoom>();
   private nextRoom = 1;
@@ -140,7 +143,10 @@ export class Lobby {
     this.leaveQueue(c);
     this.leaveParty(c, false);
     this.leavePriv(c);
-    if (c.room && c.client) c.room.detach(c.client.playerId);
+    if (c.room && c.client) {
+      if (isLive(c.room.match.rules.id)) c.room.leaveRunning(c.id);
+      else c.room.detach(c.client.playerId);
+    }
     c.room = null;
     if (c.id && this.conns.get(c.id) === c) this.conns.delete(c.id);
     this.pushPresence(c.id);
@@ -167,6 +173,8 @@ export class Lobby {
     switch (m.t) {
       case 'queue':
         return this.queue(c, m.teamSize === 2 || m.teamSize === 4 ? m.teamSize : 1, m.build !== false);
+      case 'live.join':
+        return this.joinLive(c, m.mode === 'meet' ? 'meet' : 'live');
       case 'cancel':
         return this.cancelQueue(c);
       case 'party.create':
@@ -191,7 +199,10 @@ export class Lobby {
       case 'private.start':
         return this.startPriv(c);
       case 'leaveMatch':
-        if (c.room && c.client) {
+        if (c.room && c.client && isLive(c.room.match.rules.id)) {
+          c.room.leaveRunning(c.id);
+          this.playerRoom.delete(c.id);
+        } else if (c.room && c.client) {
           c.room.leave(c.client.playerId);
           this.playerRoom.delete(c.id);
         }
@@ -399,13 +410,21 @@ export class Lobby {
         }
         for (const g of groups) for (const m of g.conns) m.queue = null;
         this.createRoom(
-          defaultConfig({ seed: (Math.random() * 0xffffffff) >>> 0, teamSize: Number(ts) as TeamSize, build: b === '1', maxPlayers: this.cfg.publicSize, fillBots: true, botSkill: this.cfg.botSkill, timeOfDay: [10, 14, 17, 19.5, 21.5][Math.floor(Math.random() * 5)]!, weather: Math.random() < 0.7 ? 0 : Math.random() < 0.5 ? 1 : 2, label: 'Öffentlich' }),
+          defaultConfig({ seed: (Math.random() * 0xffffffff) >>> 0, mode: b === '1' ? 'br' : 'zero', teamSize: Number(ts) as TeamSize, build: b === '1', maxPlayers: this.cfg.publicSize, fillBots: true, botSkill: this.cfg.botSkill, timeOfDay: [10, 14, 17, 19.5, 21.5][Math.floor(Math.random() * 5)]!, weather: Math.random() < 0.7 ? 0 : Math.random() < 0.5 ? 1 : 2, label: 'Öffentlich' }),
           groups.map((g) => ({ conns: g.conns, party: g.party })),
         );
       } else this.pushQueue(key);
     }
     // Beendete Matches aufräumen
     for (const r of this.rooms) {
+      if (isLive(r.match.rules.id)) {
+        if (r.ended && r.match.time - r.endedAt > 14) this.nextLiveRound(r);
+        else if (!r.ended && r.humans === 0 && r.match.time > 20) {
+          this.closeRoom(r);
+          this.live.delete(r.match.rules.id);
+        }
+        continue;
+      }
       if (r.ended && r.match.time - r.endedAt > 45) this.closeRoom(r);
       else if (!r.ended && r.match.players.every((p) => p.bot || !p.connected) && r.match.time > 60) {
         // Niemand mehr verbunden → Match beenden, um Rechenzeit zu sparen
@@ -429,6 +448,7 @@ export class Lobby {
       host: c,
       members: [c],
       cfg: {
+        mode: typeof o.mode === 'string' && o.mode in MODES && !isLive(o.mode as ModeId) ? (o.mode as ModeId) : 'br',
         teamSize,
         build: o.build !== false,
         maxPlayers: Math.max(2, Math.min(100, Number(o.maxPlayers) || 50)),
@@ -482,10 +502,44 @@ export class Lobby {
     for (const m of members) m.priv = null;
     const max = Math.max(members.length, p.cfg.fillBots ? p.cfg.maxPlayers : members.length);
     this.createRoom(
-      defaultConfig({ seed: (Math.random() * 0xffffffff) >>> 0, teamSize: p.cfg.teamSize, build: p.cfg.build, maxPlayers: Math.min(100, max), fillBots: p.cfg.fillBots, botSkill: p.cfg.botSkill, zoneScale: p.cfg.zoneScale, label: `Privat ${p.code}` }),
+      defaultConfig({ seed: (Math.random() * 0xffffffff) >>> 0, mode: p.cfg.mode, teamSize: p.cfg.teamSize, build: p.cfg.build, maxPlayers: Math.min(100, max), fillBots: p.cfg.fillBots, botSkill: p.cfg.botSkill, zoneScale: p.cfg.zoneScale, label: `Privat ${p.code}` }),
       // Gruppen bleiben zusammen, sonst jeder für sich (in Teams der Reihe nach aufgefüllt)
       members.map((m) => ({ conns: [m], party: m.party?.code ?? `p${p.code}-${Math.floor(members.indexOf(m) / p.cfg.teamSize)}` })),
     );
+  }
+
+  // ---------- Live-Insel ----------
+
+  /** Ein Klick: auf die laufende Live-Insel oder eine neue eröffnen */
+  private joinLive(c: Conn, mode: 'live' | 'meet'): void {
+    this.leaveQueue(c);
+    this.leavePriv(c);
+    let room = this.live.get(mode);
+    if (!room || room.ended || !this.rooms.has(room)) room = this.newLive(mode, []);
+    if (!room) return c.send({ t: 'error', msg: 'Server ausgelastet – bitte gleich nochmal versuchen.' });
+    if (room.humans >= LIVE_HUMANS || !room.joinRunning({ key: c.id, name: c.name, cos: c.cos, party: c.id })) return c.send({ t: 'liveFull', mode });
+    this.playerRoom.set(c.id, room);
+    c.send({ t: 'matchFound', matchId: room.id, mode });
+    this.attach(c, room);
+    this.pushPresence(c.id);
+  }
+
+  private newLive(mode: 'live' | 'meet', conns: Conn[]): MatchRoom | undefined {
+    if (this.rooms.size >= this.cfg.maxMatches + 1) return undefined;
+    const r = MODES[mode];
+    const cfg = defaultConfig({ mode, seed: (Math.random() * 0xffffffff) >>> 0, teamSize: 1, build: r.build, maxPlayers: r.players, fillBots: true, botSkill: 1, timeOfDay: [9, 13, 16, 18.5][Math.floor(Math.random() * 4)]!, weather: 0, label: r.name });
+    const room = this.createRoom(cfg, conns.map((c) => ({ conns: [c], party: c.id })));
+    this.live.set(mode, room);
+    return room;
+  }
+
+  /** Runde vorbei: nach kurzer Siegerehrung geht es für alle auf derselben Insel weiter */
+  private nextLiveRound(old: MatchRoom): void {
+    const mode = old.match.rules.id as 'live' | 'meet';
+    const conns = [...this.conns.values()].filter((c) => c.room === old);
+    this.closeRoom(old);
+    if (conns.length) this.newLive(mode, conns);
+    else this.live.delete(mode);
   }
 
   // ---------- Matches ----------
@@ -509,7 +563,7 @@ export class Lobby {
     for (const g of groups)
       for (const c of g.conns) {
         this.playerRoom.set(c.id, room);
-        c.send({ t: 'matchFound', matchId: id });
+        c.send({ t: 'matchFound', matchId: id, mode: cfg.mode });
         this.attach(c, room);
         this.pushPresence(c.id);
       }

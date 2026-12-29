@@ -1,6 +1,6 @@
 // Zentrale Spielkonstanten. Änderungen hier wirken auf Client-Vorhersage UND Server gleichermaßen.
 
-export const PROTOCOL_VERSION = 3;
+export const PROTOCOL_VERSION = 4;
 
 export const TICK_RATE = 30;
 export const DT = 1 / TICK_RATE;
@@ -46,6 +46,15 @@ export const FREEFALL_HSPEED = 22;
 export const GLIDE_FALL_SPEED = 7;
 export const GLIDE_HSPEED = 17;
 export const GLIDER_AUTO_HEIGHT = 70;
+
+// Ausdauer (Sprint)
+export const STAMINA_MAX = 100;
+export const STAMINA_DRAIN = 11;
+export const STAMINA_REGEN = 24;
+/** Überschild in Modi ohne Bauen */
+export const OVERSHIELD = 50;
+export const OVERSHIELD_DELAY = 4;
+export const OVERSHIELD_RATE = 14;
 
 // Leben
 export const MAX_HP = 100;

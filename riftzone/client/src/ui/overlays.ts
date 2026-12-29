@@ -3,7 +3,8 @@ import { MAP_SIZE } from '../../../shared/src/constants';
 import { EMOTES } from '../../../shared/src/cosmetics';
 import { HEROES, SWAP_CALM, SWAP_TIME } from '../../../shared/src/heroes';
 import { Mode } from '../../../shared/src/types';
-import { AMMO_NAMES, CONSUMABLES, GRENADE_ID, RARITY_NAMES, WEAPONS, damageFor } from '../../../shared/src/items';
+import { GADGETS, AMMO_NAMES, CONSUMABLES, GRENADE_ID, RARITY_NAMES, WEAPONS, damageFor } from '../../../shared/src/items';
+import { itemIcon } from './icons';
 import { weaponIcon } from '../render/weaponicons';
 import type { NetZone, SelfState } from '../../../shared/src/protocol';
 import { Phase } from '../../../shared/src/types';
@@ -48,7 +49,8 @@ export class MapView {
       W = this.canvas.width;
     const k = W / MAP_SIZE;
     g.drawImage(this.img, 0, 0, W, W);
-    drawPoiLabels(g, k, 0, 0, 15);
+    // Beschriftung bleibt auf jedem Bildschirm gleich gut lesbar
+    const px = W / Math.max(200, this.canvas.clientWidth || W);
     const z = d.zone;
     if (z && d.phase !== Phase.Bus) {
       g.fillStyle = 'rgba(182,75,255,0.35)';
@@ -90,22 +92,25 @@ export class MapView {
       g.strokeStyle = '#000';
       g.lineWidth = 2;
       g.beginPath();
-      g.arc(d.marker.x * k, d.marker.z * k, 9, 0, Math.PI * 2);
+      g.arc(d.marker.x * k, d.marker.z * k, 7 * px, 0, Math.PI * 2);
       g.fill();
       g.stroke();
     }
-    g.font = '700 14px system-ui';
+    drawPoiLabels(g, k, 0, 0, Math.min(34, 12.5 * px));
+    g.font = `800 ${12 * px}px 'Saira Condensed', system-ui`;
+    g.textAlign = 'center';
     for (const m of d.mates) {
       g.fillStyle = '#4fff8a';
       g.beginPath();
-      g.arc(m.x * k, m.z * k, 7, 0, Math.PI * 2);
+      g.arc(m.x * k, m.z * k, 5 * px, 0, Math.PI * 2);
       g.fill();
-      g.fillText(m.name, m.x * k, m.z * k - 14);
+      g.fillText(m.name, m.x * k, m.z * k - 11 * px);
     }
     g.save();
     g.translate(d.x * k, d.z * k);
     g.rotate(-d.yaw);
-    g.fillStyle = '#fff';
+    g.scale(px * 0.8, px * 0.8);
+    g.fillStyle = '#ffdf2e';
     g.strokeStyle = '#000';
     g.lineWidth = 2;
     g.beginPath();
@@ -157,8 +162,9 @@ export class InventoryView {
       const idx = i + 1;
       const w = WEAPONS[sl.id];
       const c = CONSUMABLES.find((x) => x.id === sl.id);
-      const name = w ? w.name : c ? c.name : 'Leer';
-      const info = w && sl.id !== GRENADE_ID ? `${Math.round(damageFor(w, sl.rarity))} Schaden · ${sl.qty}/${w.mag}` : c ? `×${sl.qty} · ${c.hp ? `+${c.hp} Leben` : ''}${c.shield ? ` +${c.shield} Schild` : ''}` : sl.id === GRENADE_ID ? `×${sl.qty}` : '';
+      const gd = GADGETS.find((x) => x.id === sl.id);
+      const name = w ? w.name : c ? c.name : gd ? gd.name : 'Leer';
+      const info = w && sl.id !== GRENADE_ID ? `${Math.round(damageFor(w, sl.rarity))} Schaden · ${sl.qty}/${w.mag}` : c ? `×${sl.qty} · ${c.hp ? `+${c.hp} Leben` : ''}${c.shield ? ` +${c.shield} Schild` : ''}` : gd ? `×${sl.qty} · ${gd.text}` : sl.id === GRENADE_ID ? `×${sl.qty}` : '';
       return h(
         'div',
         {
@@ -178,7 +184,7 @@ export class InventoryView {
           },
         },
         h('span', { class: 'muted' }, `Platz ${idx}`),
-        w ? h('img', { class: 'wi', src: weaponIcon(sl.id, sl.rarity) || undefined, alt: '' }) : '',
+        w ? h('img', { class: 'wi', src: weaponIcon(sl.id, sl.rarity) || undefined, alt: '' }) : sl.id >= 0 ? h('span', { class: 'wi it', html: itemIcon(sl.id) }) : '',
         h('span', { class: 'nm' }, name),
         sl.id >= 0 ? h('span', { class: 'muted' }, RARITY_NAMES[sl.rarity] ?? '') : '',
         h('span', null, info),

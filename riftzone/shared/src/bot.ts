@@ -171,6 +171,19 @@ function brainFor(m: Match, p: Player): Brain {
 
 /** Absprungziel wählen – Team-Mitglieder nehmen das Ziel des Teamführers. */
 function chooseDrop(m: Match, p: Player, b: Brain): void {
+  // Rückkehr oder kleines Spielfeld: Gebäude in der Nähe bzw. im Spielfeld
+  const air = p.body.mode === Mode.Freefall;
+  if (m.rules.area > 0 || air) {
+    const cx = air ? p.body.x : m.zone.cx,
+      cz = air ? p.body.z : m.zone.cz,
+      R = air ? 110 : m.zone.r * 0.85;
+    const bl = m.content.buildings.filter((q) => Math.hypot(q.x - cx, q.z - cz) < R);
+    const a = b.rng.next() * Math.PI * 2;
+    const t = bl.length ? b.rng.pick(bl) : { x: cx + Math.cos(a) * R * 0.4, z: cz + Math.sin(a) * R * 0.4 };
+    b.dropX = t.x + b.rng.range(-7, 7);
+    b.dropZ = t.z + b.rng.range(-7, 7);
+    return;
+  }
   const lead = m.players.find((q) => q.team === p.team && q.bot && q.id < p.id);
   const lb = lead ? brainsOf(m).get(lead.id) : undefined;
   if (lb) {
@@ -294,6 +307,7 @@ function wants(p: Player, kind: DropKind, id: number, rarity: number): number {
 }
 
 function visibleEnemy(m: Match, p: Player, b: Brain): Player | null {
+  if (m.rules.peace) return null;
   const view = SKILL.view[b.skill]!;
   const ex = p.body.x,
     ey = p.body.y + EYE_HEIGHT,
@@ -312,7 +326,7 @@ function visibleEnemy(m: Match, p: Player, b: Brain): Player | null {
   cand.sort((a, c) => a[0] - c[0]);
   for (let i = 0; i < Math.min(3, cand.length); i++) {
     const q = cand[i]![1];
-    if (m.world.lineOfSight(ex, ey, ez, q.body.x, q.body.y + 1.3, q.body.z)) return q;
+    if (m.world.lineOfSight(ex, ey, ez, q.body.x, q.body.y + 1.3, q.body.z) && !m.smokeBetween(ex, ez, q.body.x, q.body.z)) return q;
   }
   return null;
 }
@@ -453,7 +467,7 @@ function moveRel(b: Brain, want: number, inp: PlayerInput, speed = 1): void {
 
 /** Sichtlinie zum Gegner prüfen (gestaffelt) und letzte bekannte Position merken. */
 function updateSight(m: Match, p: Player, b: Brain, e: Player): void {
-  if ((m.tick + p.id) % 3 === 0) b.los = m.world.lineOfSight(p.body.x, p.body.y + EYE_HEIGHT, p.body.z, e.body.x, e.body.y + 1.3, e.body.z);
+  if ((m.tick + p.id) % 3 === 0) b.los = m.world.lineOfSight(p.body.x, p.body.y + EYE_HEIGHT, p.body.z, e.body.x, e.body.y + 1.3, e.body.z) && !m.smokeBetween(p.body.x, p.body.z, e.body.x, e.body.z);
   if (b.los) {
     b.seenT = m.time;
     b.seenX = e.body.x;
@@ -550,8 +564,72 @@ function zoneDanger(m: Match, p: Player): { out: boolean; urgent: boolean; dNext
   return { out, urgent, dNext };
 }
 
+/** Wächter: bewachen ihren Platz, greifen an, wer nah kommt, und kehren danach zurück. */
+function guardThink(m: Match, p: Player): PlayerInput {
+  const b = brainFor(m, p);
+  const inp: PlayerInput = { seq: ++b.seq, mx: 0, mz: 0, yaw: b.yaw, pitch: b.pitch, buttons: 0, actions: [], viewTick: m.tick };
+  const body = p.body;
+  if (body.mode === Mode.Dead) return inp;
+  // niemand in der Nähe: nichts rechnen
+  if ((m.tick + p.id) % 6 === 0) {
+    let best: Player | null = null,
+      bd = 52 * 52;
+    for (const q of m.players) {
+      if (!q.alive || q.npc || q.body.mode === Mode.Bus || q.body.mode === Mode.Downed || q.body.mode === Mode.Freefall || q.body.mode === Mode.Glide) continue;
+      const d = dist2(q.body.x, q.body.z, body.x, body.z);
+      if (d < bd && dist2(q.body.x, q.body.z, p.homeX, p.homeZ) < 75 * 75) {
+        bd = d;
+        best = q;
+      }
+    }
+    const old = b.enemy;
+    b.enemy = best ? (best as Player).id : -1;
+    if (b.enemy >= 0 && b.enemy !== old) {
+      b.reaction = 0.7;
+      b.errYaw = b.rng.range(-0.14, 0.14);
+      b.errPitch = b.rng.range(-0.06, 0.06);
+    }
+  }
+  b.jumpCd -= DT;
+  const e = b.enemy >= 0 ? m.byId.get(b.enemy) : undefined;
+  if (e && e.alive) {
+    updateSight(m, p, b, e);
+    const d = Math.hypot(e.body.x - body.x, e.body.z - body.z);
+    const err = aimAt(p, b, e, DT * 0.75, false);
+    b.reaction -= DT;
+    b.strafeT -= DT;
+    if (b.strafeT <= 0) {
+      b.strafeT = b.rng.range(0.7, 1.6);
+      b.strafe = b.rng.chance(0.5) ? 1 : -1;
+    }
+    const want = Math.atan2(-(e.body.x - body.x), -(e.body.z - body.z));
+    const far = d > 22 || !b.los;
+    moveRel(b, steer(m, p, b, body.x - Math.sin(want + (far ? 0 : b.strafe * 1.4)) * 5, body.z - Math.cos(want + (far ? 0 : b.strafe * 1.4)) * 5, inp), inp, 0.75);
+    // Feuerstöße mit Pausen
+    if (b.los && b.reaction <= 0 && err < 0.12 && (m.time * 0.9 + p.id) % 2 < 1.15) inp.buttons |= Btn.Fire;
+    stuckCheck(p, b, inp, true);
+  } else {
+    const hd = Math.hypot(p.homeX - body.x, p.homeZ - body.z);
+    b.goalX = p.homeX;
+    b.goalZ = p.homeZ;
+    if (hd > 3) {
+      lookToward(b, steer(m, p, b, p.homeX, p.homeZ, inp), DT);
+      inp.mz = 0.8;
+      stuckCheck(p, b, inp, true);
+    } else lookToward(b, Math.sin(m.time * 0.3 + p.id) * 2.5, DT, 1.2);
+    // zwischen Kämpfen erholt sich der Boss langsam
+    if (p.npc === 1 && m.time - p.combatT > 20) p.over = Math.min(200, p.over + 6 * DT);
+  }
+  inp.yaw = b.yaw;
+  inp.pitch = b.pitch;
+  const w = weapon(p.slots[1]!.id);
+  if (w) p.ammo[w.ammo] = Math.max(p.ammo[w.ammo]!, 60);
+  return inp;
+}
+
 /** Erzeugt die Eingabe eines Bots für diesen Tick. */
 export function botThink(m: Match, p: Player): PlayerInput {
+  if (p.npc) return guardThink(m, p);
   const b = brainFor(m, p);
   const inp: PlayerInput = { seq: ++b.seq, mx: 0, mz: 0, yaw: b.yaw, pitch: b.pitch, buttons: 0, actions: [], viewTick: m.tick };
   const body = p.body;
@@ -566,6 +644,9 @@ export function botThink(m: Match, p: Player): PlayerInput {
   if (hpNow < b.lastHp - 0.5) b.hurtT = 2.5;
   b.lastHp = hpNow;
   b.hurtT -= DT;
+  // Treffpunkt: ab und zu tanzen
+  if (m.rules.peace && body.mode === Mode.Ground && (m.tick + p.id * 37) % 420 === 0) inp.actions.push(packAct(Act.Emote, b.rng.int(0, 9)));
+  if (m.rules.peace && p.emote >= 0) return inp;
 
   switch (body.mode) {
     case Mode.Bus: {

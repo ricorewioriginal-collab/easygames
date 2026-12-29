@@ -339,6 +339,9 @@ const matGeo = [
   tint(new THREE.BoxGeometry(0.4, 0.12, 0.3).translate(0, 0.06, 0), 0x7d8fa3),
 ];
 
+const coinGeo = merge([tint(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 20).rotateX(Math.PI / 2), 0xffc531), tint(new THREE.TorusGeometry(0.19, 0.025, 8, 24), 0xffe08a), tint(new THREE.OctahedronGeometry(0.1, 0).scale(1, 1.3, 0.5), 0xff8a1e)]);
+const coinMat = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.7, roughness: 0.25, emissive: 0x5a3000 });
+
 export class ItemViews {
   readonly group = new THREE.Group();
   private readonly views = new Map<number, THREE.Object3D>();
@@ -381,6 +384,10 @@ export class ItemViews {
         mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0).scale(0.7, 1.3, 0.7), new THREE.MeshStandardMaterial({ color: 0x8af0ff, emissive: 0x2a9ac8, roughness: 0.2, metalness: 0.4 }));
         mesh.position.y = 0.6;
         v.add(new THREE.Mesh(this.beamGeo, this.beamMat(0x5fe8ff)));
+      } else if (it.kind === DropKind.Coin) {
+        mesh = new THREE.Mesh(coinGeo, coinMat);
+        mesh.position.y = 0.4;
+        v.add(new THREE.Mesh(this.beamGeo, this.beamMat(0xffd23f)));
       } else if (it.kind === DropKind.Ammo) {
         mesh = new THREE.Mesh(ammoGeo, new THREE.MeshLambertMaterial({ vertexColors: true, color: AMMO_COLORS[it.item] ?? 0xffffff }));
       } else {
