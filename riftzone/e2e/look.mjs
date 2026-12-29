@@ -23,7 +23,7 @@ const mode = () => page.evaluate(() => window.riftzone.game?.session?.self?.body
 await page.goto(`http://localhost:${port}/?seed=1`);
 await page.waitForSelector('text=Starten', { timeout: 60000 });
 await page.click('text=Starten');
-await page.waitForSelector('button:has-text("Spielen")', { timeout: 20000 });
+await page.waitForSelector('.prow .btn.primary', { timeout: 20000 });
 await page.evaluate(() => { const a = window.riftzone; a.mode = { ...a.mode, kind: 'offline', players: 24, zone: 'fast', time: 'day', weather: 'clear' }; });
 await page.waitForTimeout(4000);
 await shot('1-lobby');
@@ -39,7 +39,7 @@ for (const o of (process.env.OUTFITS || '').split(',').filter(Boolean).map(Numbe
   await shot('1f-outfit' + o);
 }
 await page.evaluate(() => { const st = window.riftzone.stage; st.holding = -1; st.yaw = Math.PI + 0.35; });
-await page.click('button:has-text("Spielen")');
+await page.click('.prow .btn.primary');
 await page.waitForSelector('.hud', { timeout: 90000 });
 await page.waitForTimeout(2500);
 await shot('1e-airship');

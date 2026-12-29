@@ -205,3 +205,7 @@ body.is-touch .hud .team { top: calc(var(--st) + 104px * var(--hud-s, 1) + 64px)
   body:not(.is-touch) .hud .mini { width: 120px; }
   body:not(.is-touch) .hud .feed { bottom: 26%; max-height: 92px; overflow: hidden; justify-content: flex-end; display: flex; flex-direction: column; }
 }
+body.is-touch .spect { top: calc(var(--st) + 52px); bottom: auto; }
+@media (orientation: portrait) {
+  body.is-touch .spect { top: calc(var(--st) + 104px * var(--hud-s, 1) + 66px); }
+}

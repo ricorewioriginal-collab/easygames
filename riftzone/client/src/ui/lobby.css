@@ -966,7 +966,7 @@ img.boot-logo {
     overflow: visible;
   }
   .res .statgrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .res .stat {
     padding: 8px 7px;
@@ -979,6 +979,10 @@ img.boot-logo {
     flex-wrap: wrap;
   }
   .rfoot .btn.primary {
+    flex: 1 1 100%;
+    order: -1;
+  }
+  .rfoot .btn.small {
     flex: 1;
   }
   .rhead {
@@ -1027,4 +1031,8 @@ img.boot-logo {
 }
 .settings-row .val {
   white-space: nowrap;
+}
+
+body:has(.res) .toast {
+  display: none;
 }

@@ -53,6 +53,8 @@ page.on('response', (r) => {
   const m = /assets\/sfx\/([\w-]+)\.mp3$/.exec(r.url());
   if (m && r.status() === 200) sfxLoaded.add(m[1]);
 });
+// Dateien außerhalb von app/ (Konto, Gamepad, Statistik) liefert nur die Homepage
+page.on('response', (r) => r.status() >= 400 && !/cloud\/|gamepad\.js|egstat\.js|favicon/.test(r.url()) && errors.push(`404 ${r.url()}`));
 page.on('console', (m) => {
   if (m.type() === 'error') errors.push(m.text());
 });
@@ -67,7 +69,7 @@ try {
   await shot('1-title');
   await page.click('text=Starten');
   step('Lobby');
-  await page.waitForSelector('button:has-text("Spielen")', { timeout: 20000 });
+  await page.waitForSelector('.prow .btn.primary', { timeout: 20000 });
   // Kleines, schnelles Match für den Test
   await page.evaluate(() => {
     const app = window.riftzone;
@@ -75,7 +77,7 @@ try {
   });
   await page.waitForTimeout(800);
   await shot('2-lobby');
-  await page.click('button:has-text("Spielen")');
+  await page.click('.prow .btn.primary');
   step('Match lädt');
   await page.waitForFunction(() => !document.querySelector('.spinner'), null, { timeout: 90000 });
   await page.waitForSelector('.hud', { timeout: 30000 });
@@ -131,7 +133,7 @@ try {
 }
 await browser.close();
 server.close();
-const relevant = errors.filter((e) => !/favicon|AudioContext|net::ERR/i.test(e));
+const relevant = errors.filter((e) => !/favicon|status of 404|AudioContext|net::ERR/i.test(e));
 if (relevant.length) {
   console.error('Konsolenfehler:\n  ' + relevant.slice(0, 10).join('\n  '));
   ok = false;
