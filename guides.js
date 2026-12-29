@@ -147,7 +147,7 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "anmacha-quest-rpg": {
-  "anleitung": "Aetherion ist ein großes 3D-Rollenspiel. Du begleitest Aren, den einzigen Menschen ohne eigenen Ton, und seine Gefährten durch sechs Orte und acht Höhlen voller Rätsel. In Höhlen bewegen sich Gegner nur, wenn du dich bewegst. Kämpfe laufen in Runden, und wer im richtigen Moment drückt, trifft stärker. Ausrüstung bringt eigene Künste mit, sieben Kapselgeister helfen dir, und am Ende warten zwei verschiedene Schlüsse. Das Spiel speichert von selbst auf deinem Gerät.",
+  "anleitung": "Aetherion ist ein großes 3D-Rollenspiel. Du begleitest Aren, den einzigen Menschen ohne eigenen Ton, und seine Gefährten durch sechs Orte, drei Königreiche und neun mehrstöckige Höhlen voller Rätsel. In Höhlen bewegen sich Gegner nur, wenn du dich bewegst. Kämpfe laufen in Runden, und wer im richtigen Moment drückt, trifft stärker. Ausrüstung bringt eigene Künste mit, sieben Kapselgeister helfen dir, und am Ende warten zwei verschiedene Schlüsse. Das Spiel speichert von selbst auf deinem Gerät.",
   "steuerung": [
    "Handy: links ziehen zum Laufen, rechts ziehen für die Kamera, Knöpfe Aktion, Werkzeug und Menü",
    "PC: WASD oder Pfeile laufen, Leertaste oder Enter Aktion, F oder Umschalt Werkzeug, Q und E wechseln, M Menü, N Karte, Esc zurück",

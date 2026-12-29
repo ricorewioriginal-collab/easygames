@@ -11,7 +11,7 @@ export function heldLook(id, eq = {}, mode = 'feld') {
   if (mode === 'feld') L.back = L.weapon; L.weaponIn = mode === 'kampf' ? L.weapon : 'none'; if (mode === 'feld' || mode === 'nackt') { L.weapon = 'none'; if (mode === 'nackt') delete L.shield; } delete L.weaponIn; return L;
 }
 /* Umriss: Steht etwas Großes zwischen Kamera und Held, sieht man seine Gestalt als Schatten durch die Wand */
-const UMRISS = new T.MeshBasicMaterial({ color: '#27488f', fog: false, toneMapped: false, depthFunc: T.GreaterDepth, depthWrite: false }); UMRISS.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvec4 uq=projectionMatrix*vec4(mvPosition.xyz+vec3(0.0,0.0,1.7),1.0); gl_Position.z=uq.z/uq.w*gl_Position.w;'); };
+export const UMRISS = new T.MeshBasicMaterial({ color: '#27488f', fog: false, toneMapped: false, depthFunc: T.GreaterDepth, depthWrite: false }); UMRISS.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvec4 uq=projectionMatrix*vec4(mvPosition.xyz+vec3(0.0,0.0,1.7),1.0); gl_Position.z=uq.z/uq.w*gl_Position.w;'); };
 export function umriss(m) { const u = new T.SkinnedMesh(m.geometry, UMRISS); u.frustumCulled = false; u.renderOrder = 3; u.userData.umriss = 1; m.add(u); u.updateMatrixWorld(true); u.bind(m.skeleton, m.bindMatrix); m.renderOrder = 4; return u; }
 export class Figur {
   constructor(par, look, o = {}) {

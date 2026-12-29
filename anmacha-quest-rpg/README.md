@@ -8,10 +8,11 @@ Der Ordner heißt aus Gründen der Verträglichkeit weiter `anmacha-quest-rpg`.
 | Datei | Inhalt |
 | --- | --- |
 | `js/story.js`, `js/orte2.js` | Szenen, Ziele, Auslöser; Bewohner, Läden, Aufträge, Arena |
-| `js/raeume.js` | alle 76 Rätselräume als Zeichenkarten (Legende oben in der Datei) |
+| `js/raeume.js` | alle 93 Räume als Zeichenkarten (Legende oben in der Datei), Stockwerke (`ETAGE`), morscher Boden (`FALL`) |
 | `js/data.js`, `js/logic.js` | Helden, Ausrüstung, IP-Künste, Zauber, Gegner, Geister; Kampfregeln ohne Grafik |
 | `js/explore.js`, `js/battleview.js` | Erkundung mit Rätseln und Szenen; Kampf mit Takt, Kamera und Effekten |
 | `js/welt.js`, `js/weltdaten.js`, `js/orte.js`, `js/bau.js`, `js/level.js`, `js/kit.js` | Weltkarte, Städte, Häuser, Höhlen, Gelände und Pflanzen |
+| `js/casino.js` | Casino: Kasse, Klangwalzen, Siebzehn und vier, Geisterrennen (nur Spielgold) |
 | `js/tiefe.js` | Tiefe der Echos: 99 Ebenen aus einer Zufallszahl |
 | `js/figur.js`, `js/cast.js`, `js/gear.js`, `js/rig.js`, `js/anims.js`, `js/monster.js` | Figuren, sichtbare Ausrüstung, Bewegungen, Monster |
 | `js/ui.js`, `js/titel.js`, `js/nav.js`, `js/input.js` | Menüs, Titel und Laden, Auswahl, Eingabe für alle Geräte |
