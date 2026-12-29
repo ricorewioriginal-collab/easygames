@@ -548,10 +548,10 @@ window.EASYGAMES_GUIDES = {
  "retro-suite": {
   "anleitung": "Die Retro Gamesuite ist ein Regal mit sechs eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du im Regal ein Modul, danach öffnet sich das Titelmenü des Spiels. Kupferkalle: Jump'n'Run mit Dampfstoß. Sturmkiel: Rennen mit Segelgleitern. Moorlicht: Abenteuer mit drei Schreinen. Korallenstern: Tiefsee-Shooter. Dachduell: Kampfspiel, auch zu zweit an einem Gerät. Die letzte Stunde: Rollenspiel. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
   "steuerung": [
-   "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, Esc oder P = Pause.",
-   "Touch: Steuerkreuz links, Knöpfe A, B und X rechts, Pause oben.",
-   "Gamecontroller: Stick oder Steuerkreuz, A = Aktion, B oder X = Zweitaktion, Y oder RB = Spezial, Start = Pause.",
-   "Dachduell zu zweit: WASD mit F, G, H gegen Pfeiltasten mit J, K, L – oder zwei Controller."
+   "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, I = Y, Q/E = L/R, Esc oder P = Pause.",
+   "Touch: Steuerkreuz links, Knöpfe A, B, X und Y rechts, je nach Spiel L und R, Pause oben.",
+   "Gamecontroller: Stick oder Steuerkreuz, vier Aktionsknöpfe wie A, B, X und Y, Schultertasten L und R, Start = Pause.",
+   "Dachduell zu zweit: WASD mit F, G, H, T gegen Pfeiltasten mit J, K, L, I – oder zwei Controller."
   ],
   "tipps": [
    "Kupferkalle: Spring nie einfach auf Gegner. Erst der Dampfstoß in der Luft bläst sie weg.",

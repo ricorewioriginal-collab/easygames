@@ -48,8 +48,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   </div>
 </section>
 
+<p id="turn" hidden>Quer gehalten wird das Bild größer</p>
 <div id="touch" hidden><div id="dpad" aria-label="Steuerkreuz"><i></i><b></b></div>
-  <div id="btns"><button id="tX" data-t="x" tabindex="-1"><b>X</b><small></small></button><button id="tB" data-t="b" tabindex="-1"><b>B</b><small></small></button><button id="tA" data-t="a" tabindex="-1"><b>A</b><small></small></button></div></div>
+  <button class="sh" id="tL" data-t="l" tabindex="-1"><b>L</b><small></small></button><button class="sh" id="tR" data-t="r" tabindex="-1"><b>R</b><small></small></button>
+  <div id="btns"><button id="tY" data-t="y" tabindex="-1"><b>Y</b><small></small></button><button id="tX" data-t="x" tabindex="-1"><b>X</b><small></small></button><button id="tB" data-t="b" tabindex="-1"><b>B</b><small></small></button><button id="tA" data-t="a" tabindex="-1"><b>A</b><small></small></button></div></div>
 <button id="bPause" hidden aria-label="Pause" tabindex="-1">II</button>
 
 <div class="ov" id="ovPause" hidden><div class="card"><h2>Pause</h2><p id="pName"></p><div class="col">
@@ -73,7 +75,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <script src="js/games/stunde.js"></script>
 <script src="js/app.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="retro-suite" data-mount="#cloudbox" data-hint="Optional: Spielstände mit Google sichern und auf anderen Geräten weiterspielen." data-prefix="retroSuite.,anmacha-gameach.retro-suite" defer></script>
-<script src="../gamepad.js" data-pad="info dlg=off" data-pad-labels="a=Aktion / Springen; b=Zweitaktion / Zurück; x=Zweitaktion; y=Spezial; rb=Spezial; ls=Bewegen; dpad=Bewegen; start=Pause" defer></script>
+<script src="../gamepad.js" data-pad="info dlg=off" data-pad-labels="a=Aktion / Springen; b=Zweitaktion / Zurück; x=Y-Knopf; y=X-Knopf; lb=L; rb=R; ls=Bewegen; dpad=Bewegen; start=Pause" defer></script>
 <script src="../egstat.js" defer></script>
 </body>
 </html>

@@ -90,15 +90,16 @@
     const he = { x: 40, y: 15 * T, vx: 0, vy: 0, dir: 1, gr: true, coy: 0, buf: 0, air: 1, fuel: 60, hp: 4, inv: 0, dash: 0, dcd: 0, jet: 0, on: null };
     let cx = 0, cy = 40, t = 0, gears = 0, plan = false, falls = 0, cp = { x: 40, y: 15 * T }, done = 0, shake = 0, shots = [], total = M.ent.filter(e => e.k === 'gear').length, hits = 0;
     let boss = L.boss ? { x: 420, y: 15 * T, vy: 0, hp: 6, t: 0, st: 'walk', dir: -1, inv: 0 } : null; if (boss) { total = 0; he.hp = 5; }
-    const hurt = () => { if (he.inv > 0 || done) return; he.hp--; hits++; he.inv = 90; he.vy = -3.4; he.vx = -he.dir * 2.2; shake = 8; RS.S.fx('hurt'); parts.burst(he.x, he.y - 10, 12, ['#e08a4a', '#fff'], 2.4, 26, .1); if (he.hp <= 0) back(true); };
-    const back = full => { falls++; if (boss && full) { done = -1; return; } he.x = cp.x; he.y = cp.y; he.vx = he.vy = 0; he.inv = 80; if (full) he.hp = 4; shots = []; };
+    const hurt = () => { if (he.inv > 0 || done) return; he.hp--; hits++; he.inv = 90; he.pound = 0; he.vy = -3.4; he.vx = -he.dir * 2.2; shake = 8; RS.S.fx('hurt'); parts.burst(he.x, he.y - 10, 12, ['#e08a4a', '#fff'], 2.4, 26, .1); if (he.hp <= 0) back(true); };
+    const back = full => { falls++; if (boss && full) { done = -1; return; } he.pound = 0; he.x = cp.x; he.y = cp.y; he.vx = he.vy = 0; he.inv = 80; if (full) he.hp = 4; shots = []; };
     const kill = e => { e.dead = true; RS.S.fx('pop'); parts.burst(e.x, e.y - 8, 14, ['#b3522e', '#ffd24a', '#fff'], 2.6, 28, .08); for (let i = 0; i < 2; i++) M.ent.push({ k: 'gear', x: e.x - 6 + i * 12, y: e.y - 16, free: 1 }); total += 2; he.air = 1; };
     const step = I => {
       t++; parts.up(); if (shake > 0) shake--;
       if (done) { if (done > 0) { he.vx = 0; if (t % 8 === 0) parts.burst(M.goal.x, M.goal.y - 66, 10, ['#ffe27a', '#ff9a4a', '#fff'], 3, 40, .04); if (done++ > 110) fin(); } else if (done-- < -30) api.end({ win: false, title: 'Kessel leer!', lines: [['Rost-Treffer', 6 - boss.hp + ' / 6']] }); return; }
       const mv = (I.right ? 1 : 0) - (I.left ? 1 : 0), ice = L.th === 2 && he.gr ? .5 : 1;
       if (he.dash > 0) { he.dash--; he.vx = he.dir * 5; he.vy = 0; parts.add(he.x - he.dir * 10, he.y - 9 + Math.random() * 6 - 3, -he.dir * 1.5, Math.random() - .5, 18, '#eef6ff', 4); }
-      else { if (mv) { he.dir = mv; he.vx += mv * (he.gr ? .22 : .17) * ice; } else he.vx *= he.gr ? (ice < 1 ? .96 : .78) : .95; he.vx = RS.clamp(he.vx, -2.5, 2.5); if (Math.abs(he.vx) < .05) he.vx = 0; }
+      else { if (mv) { he.dir = mv; he.vx += mv * (he.gr ? .22 : .17) * ice; } else he.vx *= he.gr ? (ice < 1 ? .96 : .78) : .95; { const mx = I.y ? 3.15 : 2.5; he.vx = RS.clamp(he.vx, -mx, mx); } if (Math.abs(he.vx) < .05) he.vx = 0; }
+      if (I.xP && !he.gr && !he.pound) { he.pound = 1; he.vy = 6.5; he.vx *= .3; RS.S.fx('steam'); } if (he.pound) { he.jet = Math.max(he.jet, 2); he.vy = 6.5; }
       if (he.dcd > 0) he.dcd--; if (I.bP && !he.dcd) { he.dash = 13; he.dcd = 42; RS.S.fx('steam'); }
       he.coy = he.gr ? 7 : he.coy - 1; he.buf = I.aP ? 7 : he.buf - 1;
       if (he.buf > 0 && he.coy > 0) { he.vy = -5.7; he.gr = false; he.coy = he.buf = 0; he.on = null; RS.S.fx('jump'); }
@@ -133,7 +134,7 @@
           if (near) hurt();
         }
       }
-      if (he.gr) { he.air = 1; he.fuel = 60; he.jet = 0; }
+      if (he.gr) { if (he.pound) { he.pound = 0; shake = 7; RS.S.fx('heavy'); parts.burst(he.x, he.y, 14, ['#fff', '#cfe4f4'], 3, 20); for (const e of M.ent) if (!e.dead && /beetle|pipe/.test(e.k) && Math.abs(e.x - he.x) < 46 && Math.abs(e.y - he.y) < 24) kill(e); } he.air = 1; he.fuel = 60; he.jet = 0; }
       for (const dx of [-4, 4]) if (at(he.x + dx, he.y - 3) === 3) hurt();
       for (const s of shots) { s.x += s.vx; s.y += s.vy; s.l--; if (s.wave && at(s.x, s.y + 4) !== 1) s.l = 0; if (Math.abs(s.x - he.x) < 11 && Math.abs(s.y - he.y + (s.wave ? 4 : 9)) < 12 && he.dash <= 0) { hurt(); s.l = 0; } } shots = shots.filter(s => s.l > 0);
       if (he.y > ROWS * T + 30) { he.hp--; RS.S.fx('hurt'); if (he.hp <= 0) back(true); else back(); }
@@ -149,7 +150,7 @@
       else if (b.st === 'spit') { if (b.t % 16 === 0) { shots.push({ x: b.x, y: b.y - 78, vx: (he.x - b.x) / 90 + Math.random() - .5, vy: 1.1, l: 150 }); RS.S.fx('shot'); } if (b.t > 60 * mad) { b.t = 0; b.st = 'walk'; } }
       b.x = RS.clamp(b.x, 50, M.w - 50);
       const dx = Math.abs(he.x - b.x), top = b.y - 74;
-      if (!b.inv && dx < 40 && he.y > top - 40 && he.y < top + 30 && he.jet > 0) { b.hp--; b.inv = 70; he.vy = -5.6; he.air = 1; shake = 10; RS.S.fx('heavy'); parts.burst(he.x, top, 24, ['#fff', '#ffcf4a', '#c96c3a'], 3.6, 34, .1); if (b.hp <= 0) { done = 1; M.goal = { x: b.x, y: b.y }; b.dead = true; shake = 30; RS.S.play(null); RS.S.fx('boom'); RS.S.fx('win'); } }
+      if (!b.inv && dx < 40 && he.y > top - 40 && he.y < top + 30 && he.jet > 0) { b.hp--; b.inv = 70; he.vy = -5.6; he.pound = 0; he.air = 1; shake = 10; RS.S.fx('heavy'); parts.burst(he.x, top, 24, ['#fff', '#ffcf4a', '#c96c3a'], 3.6, 34, .1); if (b.hp <= 0) { done = 1; M.goal = { x: b.x, y: b.y }; b.dead = true; shake = 30; RS.S.play(null); RS.S.fx('boom'); RS.S.fx('win'); } }
       else if (dx < 32 && he.y > top + 14 && he.y - 18 < b.y && !b.inv) hurt();
     };
     const fin = () => {
@@ -190,7 +191,7 @@
   }
   RS.games.push({
     id: 'kalle', title: 'KUPFERKALLE', sub: 'Dampf im Kessel', genre: 'Jump\'n\'Run', col: ['#ff9a5a', '#5a2f63'], music: 'kupfer', levels: LV.length,
-    help: ['Lauf nach rechts und entzünde das Leuchtfeuer am Ende.', '{A} springt. Nochmal {A} in der Luft: Dampfstoß – er hebt dich höher und bläst Rostwesen unter dir weg.', '{A} halten: mit Restdampf langsam sinken.', '{B} macht einen Dampfspurt nach vorn, der Gegner wegschiebt.', 'Vorsicht: Einfach auf Gegner draufspringen tut Kalle weh!'],
+    help: ['Lauf nach rechts und entzünde das Leuchtfeuer am Ende.', '{A} springt. Nochmal {A} in der Luft: Dampfstoß – er hebt dich höher und bläst Rostwesen unter dir weg.', '{A} halten: mit Restdampf langsam sinken.', '{B} macht einen Dampfspurt nach vorn, der Gegner wegschiebt.', '{Y} halten: schneller rennen. {X} in der Luft: Stampfer mit Druckwelle.', 'Vorsicht: Einfach auf Gegner draufspringen tut Kalle weh!'],
     tips: ['Der Dampfstoß trifft alles direkt unter Kalle.', 'Ventile am Boden pusten dich weit nach oben.', 'In jedem Gebiet liegt ein blauer Bauplan auf einer hohen Bühne.'],
     items() { const b = RS.load('kk', {}); return LV.map((l, i) => ({ label: (i + 1) + '. ' + l.n, sub: b[i] ? 'Rekord ' + b[i].score : l.boss ? 'Endgegner' : ['Dächer', 'Gewächshaus', 'Eis'][l.th], stars: b[i] ? b[i].stars : 0, opts: { lv: i }, locked: i > 0 && !b[i - 1] })); },
     start, cover(g, t) { const a = art(); g.drawImage(a.th[0].sky, 0, 0); RS.glow(g, 350, 100, 90, '#ffc46b', .7); P.e(g, '#ffe6b0', 350, 100, 26); RS.layer(g, a.th[0].far, t * .3, 10); RS.layer(g, a.th[0].mid, t * .8, 20); for (let x = -((t * 1.6) % 16); x < W; x += 16) { g.drawImage(a.th[0].tiles[1], Math.round(x), 222); for (let y = 238; y < 270; y += 16) g.drawImage(a.th[0].tiles[0], Math.round(x), y); } g.save(); g.translate(150, 224); g.scale(3, 3); spr(g, a.run[(t / 6 | 0) % 4], 0, 2); g.restore(); for (let i = 0; i < 4; i++) { g.save(); g.translate(250 + i * 40, 180 - Math.sin(i / 3 * 3.14) * 26); g.scale(2, 2); spr(g, a.gear[((t / 8 | 0) + i) % 4], 0, 0); g.restore(); } for (let i = 0; i < 5; i++) P.e(g, '#f2f8ff', 100 - i * 18 - (t % 20) * .7, 176 - i * 6, 9 - i * 1.4); }

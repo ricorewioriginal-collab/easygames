@@ -24,7 +24,7 @@
    "list": [
     "A springt, ein zweites A in der Luft löst den Dampfstoß aus: höher springen und alles direkt darunter wegblasen.",
     "A danach halten: langsam sinken, solange Restdampf da ist.",
-    "B macht einen Dampfspurt nach vorn, der Gegner wegschiebt.",
+    "B macht einen Dampfspurt nach vorn, der Gegner wegschiebt. X in der Luft ist der Stampfer, Y halten lässt Kalle rennen.",
     "40 Zahnräder geben einen Druckpunkt zurück. In jedem Gebiet mit Leuchtfeuer liegt ein blauer Bauplan."
    ]
   },
@@ -36,7 +36,8 @@
    "list": [
     "Kristalle füllen bis zu drei Böen. A oder hoch zündet eine.",
     "B oder runter halten und lenken: driften. Gelbe Funken geben beim Loslassen kurzen, rosa Funken langen Schub.",
-    "Leuchtstreifen beschleunigen. Neben der Bahn wirst du etwa halb so schnell.",
+    "X ist ein Windstoß, der nahe Gegner bremst (kostet eine halbe Böe). Y bremst, L und R driften direkt.",
+     "Leuchtstreifen beschleunigen. Neben der Bahn wirst du etwa halb so schnell.",
     "Im Titelmenü wählst du unter sechs Piloten."
    ]
   },
@@ -47,7 +48,7 @@
    ],
    "list": [
     "A schlägt mit dem Glockenstab und spricht Leute an.",
-    "B oder langes A benutzt das Werkzeug, X wechselt es.",
+    "B oder langes A benutzt das Werkzeug, L und R wechseln es. X trinkt Moortee, Y ist eine Ausweichrolle.",
     "Glocke: Kristalle und Panzerkäfer. Laterne: Dornen und Feuerschalen. Windschuhe: Morast und Abgründe.",
     "Glühwürmchen tauschst du in Ried gegen Moortee und einen schärferen Stab."
    ]
@@ -59,7 +60,7 @@
    ],
    "list": [
     "A löst die Schallwelle aus: Sie löscht Geschosse und trifft alle Gegner.",
-    "B halten: langsamer und genauer fliegen.",
+    "B halten: langsamer und genauer fliegen. X wechselt gesammelte Waffen, Y ist ein Turbo-Ausweichen.",
     "Leuchtkugeln bringen Fächerkoralle, Lichtlanze, Suchlarven oder Begleiter.",
     "Schnelle Abschüsse hintereinander erhöhen die Punkte bis auf das Achtfache."
    ]
@@ -72,7 +73,7 @@
    "list": [
     "A Faust, B Tritt, runter + A Feger, runter + B Aufwärtshaken, in der Luft Sprungtritt.",
     "Zurück halten blockt. Tiefe Angriffe blockst du geduckt, Sprungtritte im Stehen.",
-    "X setzt ab halber Leiste das Spezial der Figur ein, bei voller Leiste geht auch vorwärts + A.",
+    "X setzt ab halber Leiste das Spezial der Figur ein, bei voller Leiste geht auch vorwärts + A. Y wirft aus nächster Nähe, auch durch die Deckung.",
     "Zu zweit spielt ihr an einer Tastatur oder mit zwei Controllern."
    ]
   },
@@ -91,9 +92,9 @@
   {
    "t": "Bedienung",
    "list": [
-    "Tastatur: Pfeile oder WASD, Leertaste oder Enter = A, J oder Umschalt = B, L oder E = X, Esc oder P = Pause.",
-    "Touch: Steuerkreuz links, Knöpfe rechts, Pause oben rechts.",
-    "Controller: Stick oder Steuerkreuz, A = A, B oder X = B, Y, RB oder RT = X, Start = Pause.",
+    "Tastatur: Pfeile oder WASD, Leertaste oder Enter = A, J oder Umschalt = B, L = X, I oder F = Y, Q = L, E = R, Esc oder P = Pause.",
+    "Touch: Steuerkreuz links, die vier Knöpfe A, B, X und Y rechts im Kreuz, je nach Spiel dazu L und R, Pause oben rechts.",
+    "Controller: Stick oder Steuerkreuz, unterer Knopf = A, rechter = B, linker = Y, oberer = X, Schultertasten = L und R, Start = Pause.",
     "TV: Pfeile, OK und Zurück reichen zum Spielen. Für das Kampfspiel und den Shooter ist ein Controller bequemer."
    ]
   },

@@ -101,19 +101,19 @@
 
   // ---------- Eingabe: Tastatur, Controller, Touch → dieselben Knöpfe ----------
   // up down left right a (Aktion) b (Zweitaktion) x (Spezial) start (Pause)
-  const NAMES = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'start'];
+  const NAMES = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'l', 'r', 'start'];
   const pad = () => { const o = {}; NAMES.forEach(n => { o[n] = false; o['_' + n] = false; o[n + 'P'] = false; }); return o; };
   const I = RS.inp = { p: [pad(), pad()], touch: {}, tap: {}, keys: {}, duo: false, lastPad: false };
-  const SOLO = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'a', Enter: 'a', NumpadEnter: 'a', KeyK: 'a', KeyJ: 'b', ShiftLeft: 'b', ShiftRight: 'b', KeyF: 'b', KeyL: 'x', KeyE: 'x', KeyQ: 'x', Escape: 'start', KeyP: 'start' };
-  const D1 = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', KeyF: 'a', KeyG: 'b', KeyH: 'x', Escape: 'start', KeyP: 'start' };
-  const D2 = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyJ: 'a', KeyK: 'b', KeyL: 'x', Numpad1: 'a', Numpad2: 'b', Numpad3: 'x' };
+  const SOLO = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'a', Enter: 'a', NumpadEnter: 'a', KeyK: 'a', KeyJ: 'b', ShiftLeft: 'b', ShiftRight: 'b', KeyL: 'x', KeyI: 'y', KeyF: 'y', KeyQ: 'l', KeyU: 'l', KeyE: 'r', KeyO: 'r', Escape: 'start', KeyP: 'start' };
+  const D1 = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', KeyF: 'a', KeyG: 'b', KeyH: 'x', KeyT: 'y', KeyQ: 'l', KeyE: 'r', Escape: 'start', KeyP: 'start' };
+  const D2 = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyJ: 'a', KeyK: 'b', KeyL: 'x', KeyI: 'y', KeyU: 'l', KeyO: 'r', Numpad5: 'y', Numpad4: 'l', Numpad6: 'r', Numpad1: 'a', Numpad2: 'b', Numpad3: 'x' };
   addEventListener('keydown', e => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (SOLO[e.code] || D2[e.code]) { if (!e.repeat) { I.keys[e.code] = true; (I.fresh = I.fresh || {})[e.code] = true; } if (!(e.target.type === 'range')) e.preventDefault(); } });
   addEventListener('keyup', e => { I.keys[e.code] = false; });
   const clear = () => { I.keys = {}; I.fresh = {}; I.touch = {}; I.tap = {}; };
   addEventListener('blur', clear); I.clear = () => { clear(); I.p.forEach(o => NAMES.forEach(n => { o[n] = o['_' + n] = true; o[n + 'P'] = false; })); };
   function padRead(gp) {
     const b = i => !!(gp.buttons[i] && gp.buttons[i].pressed), ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
-    return { up: b(12) || ay < -.5, down: b(13) || ay > .5, left: b(14) || ax < -.4, right: b(15) || ax > .4, a: b(0), b: b(1) || b(2), x: b(3) || b(5) || b(7), start: b(9) };
+    return { up: b(12) || ay < -.5, down: b(13) || ay > .5, left: b(14) || ax < -.4, right: b(15) || ax > .4, a: b(0), b: b(1), y: b(2), x: b(3), l: b(4) || b(6), r: b(5) || b(7), start: b(9) };
   }
   I.poll = () => {
     const raw = [{}, {}], K = I.keys, Q = I.fresh || {}, on = c => K[c] || Q[c];
@@ -124,6 +124,7 @@
     let gps = []; try { gps = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).filter(p => p && p.connected); } catch (e) { }
     gps.slice(0, 2).forEach((gp, i) => { const r = padRead(gp), t = raw[I.duo ? i : 0]; for (const n in r) if (r[n]) { t[n] = true; I.lastPad = true; } });
     if (I.bot) Object.assign(raw[0], I.bot);
+    if (I.alias) raw.forEach(r => { for (const n in I.alias) if (r[n]) r[I.alias[n]] = true; });
     I.p.forEach((o, i) => NAMES.forEach(n => { o['_' + n] = o[n]; o[n] = !!raw[i][n]; o[n + 'P'] = o[n] && !o['_' + n]; }));
   };
 })();

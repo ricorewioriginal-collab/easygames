@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "3f8599a4d1c3",
- "generated": "2026-12-29T03:27:57+01:00",
- "commit": "be0a983e5850d8b0cfda9538d392ec9da20c28de",
+ "version": "8dc72b1e5be7",
+ "generated": "2026-12-29T06:10:44+01:00",
+ "commit": "c3ee97437055a32bc785028adb6c4ba42e8bc1fe",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14343,8 +14343,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173696,
-   "h": "8bf5911a77d9a04a2f81df05191c107ffa73b579b1664de9aed1f1c8eadc2286"
+   "s": 173752,
+   "h": "9d700e7b447621cf8f0ca1a8471d3cc20140a4edd252bcab21bba6ff65fa3f12"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -14643,8 +14643,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 9395,
-   "h": "4d0e1b1510d64dec2a18f1446f7e6b4540af4e1ba73871de031abfad4764f334"
+   "s": 9853,
+   "h": "02d9112c43e9fc8b347518d88aba271495f884cc51c3708bbe9db55611f44b2d"
   },
   {
    "p": "guides/rico-flap.json",
@@ -18638,48 +18638,63 @@
   },
   {
    "p": "retro-suite/index.html",
-   "s": 9032,
-   "h": "447401d2d4e73816dbe97de1f14202a186c2d5462209ecd1079595455e6ef67c"
+   "s": 9333,
+   "h": "3194c76577f48f7149b7d3f2d04004565cbf90254aed558ceada652a976a2acb"
   },
   {
    "p": "retro-suite/js/app.js",
-   "s": 20658,
-   "h": "cc6ce52d7fb4b0f2a9f246bfcdf3055bca8c7a7438d30fe8b520af9ef99dfd35"
+   "s": 21074,
+   "h": "3d985ea0292d54175ab03a59e038ae3d6a46f76932cb97186c6d3b0d2041a80f"
   },
   {
    "p": "retro-suite/js/core.js",
-   "s": 14505,
-   "h": "dbaa0ef5129221140f7f36a215e70c6db29dde09f2087c23dfacab8ea97d6bc9"
+   "s": 14777,
+   "h": "8634f962f0eab8d0b388926be3a2cc3d14328bb772ecdc2d92bff09b430c8093"
+  },
+  {
+   "p": "retro-suite/js/games/brausebande.js",
+   "s": 23551,
+   "h": "a66c53042693631d27566a9431130b9140ef798aa5ff250c5ebfc3466ab75e92"
   },
   {
    "p": "retro-suite/js/games/dachduell.js",
-   "s": 29362,
-   "h": "5b206b670dadb185df2d14cf04f5965af84cee8b2f26193bef74a8ecda4d939c"
+   "s": 29876,
+   "h": "35d288c29639c1b38de88dc34073fa9971ac3900f0bf2154a58d8c2a0b9bd961"
   },
   {
    "p": "retro-suite/js/games/korallenstern.js",
-   "s": 23728,
-   "h": "d785602ab6c5f93aeeb645b26cad100a7dfe67e3a12cd24a445f0e6df83fd4ab"
+   "s": 24422,
+   "h": "e7dbfecc04428c4dd124ee4a618af27b6dd11b77378a188d7f4671c6bf22ca4c"
   },
   {
    "p": "retro-suite/js/games/kupferkalle.js",
-   "s": 27098,
-   "h": "3e7f3e49e9d8efb8b41640f5a8cb096ba3c92655137fffc84cde1be5f5c7b2d3"
+   "s": 27656,
+   "h": "2c512413ef97aa94e957549c7c7a7314df5ad844d46f05732d4eb97a3e8bf3aa"
   },
   {
    "p": "retro-suite/js/games/moorlicht.js",
-   "s": 49291,
-   "h": "0e93f9f6deb983459354906df73f010cc52c8ca1fe592c94e679210ee515446d"
+   "s": 50085,
+   "h": "4d99407bb99f31c2403128db3317c60fb457bd09ad6409cfc5a7f44d4744a69a"
+  },
+  {
+   "p": "retro-suite/js/games/perlenfall.js",
+   "s": 16818,
+   "h": "3d99c728fcbeac40eba3e5b039b786ca02a9155cb5304671e27a30039b72ed05"
   },
   {
    "p": "retro-suite/js/games/stunde.js",
-   "s": 37551,
-   "h": "3d0aa8b56bfdc58c392c228fc41c08375d7075645f25b2142e86cb938bfa7877"
+   "s": 37807,
+   "h": "afda925cab0fd252ea7500e80311836a735dff64acc5b26f01ad9d4543744589"
   },
   {
    "p": "retro-suite/js/games/sturmkiel.js",
-   "s": 23460,
-   "h": "cfa70513d5cf2f160aaaa5bc522b8e45a3962327473ef15e475f33a5c9c132ab"
+   "s": 23906,
+   "h": "e604ad2e9102c6cb5842f603ea9640ff644525fd5adbe600ff5783b929ef588b"
+  },
+  {
+   "p": "retro-suite/js/kit.js",
+   "s": 6523,
+   "h": "e639aa653d5f458e49ec631bb989a14a77e08a787477d3f40c0df3e3c02ddaac"
   },
   {
    "p": "retro-suite/js/sound.js",
@@ -18693,8 +18708,8 @@
   },
   {
    "p": "retro-suite/style.css",
-   "s": 9699,
-   "h": "2239983858055632598d75fb5e10597169a07dc33690565043ee2a20e65d071c"
+   "s": 10694,
+   "h": "c5f2000e645eefd559405945923024f17e9444db2a0858528ca20572f6b82c6c"
   },
   {
    "p": "retro-suite/sw.js",
@@ -26358,8 +26373,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 248950,
-   "h": "8e0f8d32775b9103456a41db418b7ae7975702088f6bf5aa5895c45303872d1f"
+   "s": 249006,
+   "h": "4295ece20e4603d9f42f2cb090de96aeba239ce08c89183e7bb3335232845308"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
