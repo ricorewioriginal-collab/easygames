@@ -106,13 +106,14 @@
    "t": "TASCHI – Die 16 Lichter (Retro-Fassung)",
    "p": [
     "Unser großes 3D-Abenteuer als Super-16-Bit-Rollenspiel: Alle Taschis, Häuser und Landschaften sind aus dem modernen Spiel gerendert. Du ziehst durch 16 Gebiete, fängst Taschis im hohen Gras und weckst in jeder Arena ein Licht. Erst dann öffnet sich die Lichtschranke im Osten.",
-    "Das moderne TASCHI in 3D öffnest du direkt aus dem Titelmenü dieses Spiels."
+    "Das moderne TASCHI in 3D öffnest du direkt aus dem Titelmenü dieses Spiels.",
+    "Alle Gebäude sind begehbar. In der Arena schlägst du dich durch einen Slalom, besiegst zwei Lehrlinge und öffnest so den Zaun zur Leitung. Im Labor wartet die Professorin oder der Professor, im Wohnhaus gibt es beim ersten Besuch ein Geschenk."
    ],
    "list": [
     "A: ansprechen, Truhe öffnen, Haus betreten, bestätigen",
     "B: zurück, beim Laufen halten zum Rennen",
     "X: Menü mit Team, Beutel, Pension, Taschibuch, Reisen und Speichern",
-    "Heilstube mit Herz: heilt kostenlos und merkt sich den Ort",
+    "Heilstube: Theke heilt kostenlos, dazu Taschi-Lager, Reisetagebuch zum Speichern und Flugtaxi zum Reisen",
     "Laden: Bälle, Tränke und Lichtfunken"
    ]
   },
