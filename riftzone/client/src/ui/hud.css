@@ -160,3 +160,42 @@ body.is-touch .swapbar { top: 40%; }
 }
 /* Konto-Knopf der Homepage nicht über dem Spielfeld */
 body.in-match > button[aria-label='Mit Google speichern'] { display: none !important; }
+/* ---------- Überschild, Ausdauer, Münzen, Siegel, Rückkehr, Live-Liste, Markierungen ---------- */
+.vitals { position: relative; }
+.vbar.ov { height: 9px; padding-left: 0; }
+.vbar.ov i { background: linear-gradient(180deg, #fff2b8, #ffc531); border-radius: 0; }
+.stam { height: 5px; border-radius: 3px; overflow: hidden; background: rgba(9, 14, 40, 0.55); transition: opacity 0.3s; }
+.stam i { display: block; height: 100%; background: linear-gradient(90deg, #ffe14a, #fff6c0); }
+.stam.low i { background: #ff5a4a; }
+.seal { position: absolute; right: -36px; bottom: 2px; width: 28px; height: 28px; display: grid; place-items: center; color: #ffe08a; background: radial-gradient(circle, #a324d8, #3a1070); border-radius: 50%; box-shadow: 0 0 12px rgba(200, 90, 255, 0.8); }
+.coins { display: flex; align-items: center; gap: 4px; padding: 3px 10px 3px 6px; border-radius: 9px; background: rgba(9, 14, 40, 0.66); font: 800 1.05rem/1.25 var(--disp); }
+.respawn { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); text-align: center; padding: 10px 26px; border-radius: 14px; background: linear-gradient(180deg, rgba(40, 24, 110, 0.85), rgba(14, 12, 48, 0.85)); box-shadow: 0 0 0 2px rgba(182, 75, 255, 0.7); }
+.respawn b { display: block; font: 900 1.7rem/1.1 var(--disp); text-transform: uppercase; }
+.respawn small { color: #c6d0ff; font-size: 0.95rem; }
+.board { position: absolute; left: var(--sl); top: var(--st); display: flex; flex-direction: column; gap: 3px; align-items: flex-start; font: 700 0.95rem/1.25 var(--disp); }
+.board:empty { display: none; }
+.board b { display: flex; gap: 5px; align-items: center; padding: 2px 10px; border-radius: 8px; background: linear-gradient(90deg, #ff2f5a, #ff6a2e); font-weight: 900; }
+.board span { padding: 1px 9px; border-radius: 7px; background: rgba(9, 14, 40, 0.58); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board .me { color: #ffe08a; }
+.board em { font-style: normal; margin-left: 8px; color: #fff; }
+.live-tag { color: #fff; background: linear-gradient(90deg, rgba(255, 47, 90, 0.85), rgba(255, 106, 46, 0.7)); }
+.tagname.boss { color: #ffd9d9; background: rgba(150, 12, 40, 0.8); }
+.marker.ping { color: #ffe08a; }
+.marker.k1 { color: #fff; background: rgba(214, 24, 60, 0.85); }
+.marker.k2 { color: #8af4ff; }
+.islot .wi.it .ico { width: 54px; height: 54px; }
+.t-ping { right: calc(var(--sr) - 4px + 200px * var(--s)); }
+.t-top { width: calc(37px * var(--s)); height: calc(37px * var(--s)); }
+.t-map { right: calc(var(--sr) - 4px + 40px * var(--s)); }
+.t-inv { right: calc(var(--sr) - 4px + 80px * var(--s)); }
+.t-emote { right: calc(var(--sr) - 4px + 120px * var(--s)); }
+.t-hero { right: calc(var(--sr) - 4px + 160px * var(--s)); }
+body.is-touch .coins { font-size: 0.85rem; padding: 2px 6px 2px 4px; border-radius: 7px; }
+body.is-touch .counts { flex-wrap: wrap; }
+body.is-touch .vbar.ov { height: 6px; }
+body.is-touch .board { left: calc(var(--sl) - 4px); top: calc(var(--st) + 104px * var(--hud-s, 1) + 62px); font-size: 0.78rem; }
+body.is-touch .board span { max-width: 112px; }
+body.is-touch .hud .team { top: calc(var(--st) + 104px * var(--hud-s, 1) + 64px); }
+@media (orientation: landscape) {
+  body.is-touch .board, body.is-touch .hud .team { left: calc(var(--sl) + 104px * var(--hud-s, 1) + 6px); top: var(--st); }
+}

@@ -9,6 +9,7 @@ import { generateWorld } from './worldgen';
 import { getTerrain } from './terrain';
 import { BinReader } from './protocol';
 import { OUTFITS } from './cosmetics';
+import { heroOfOutfit } from './heroes';
 
 export interface RoomClient {
   /** Sendet Binär- oder Textdaten an den Empfänger. */
@@ -96,6 +97,57 @@ export class MatchRoom {
       }
     }
     this.match.start();
+  }
+
+  /** Ins laufende Match einsteigen (Live-Insel): übernimmt einen Bot. false = Insel voll. */
+  joinRunning(h: Human): boolean {
+    if (this.keys.has(h.key)) return true;
+    const taken = new Set(this.keys.values());
+    const free = this.match.players.filter((p) => p.bot && !p.npc && !taken.has(p.id));
+    // am liebsten einen, der gerade ausgeschieden ist
+    const p = free.find((q) => !q.alive) ?? free[0];
+    if (!p) return false;
+    p.name = h.name;
+    p.cos = h.cos;
+    p.hero = heroOfOutfit(h.cos.outfit);
+    p.bot = false;
+    p.queue.length = 0;
+    p.lastSeq = 0;
+    p.stats = { kills: 0, damage: 0, assists: 0, revives: 0, built: 0, harvested: 0, headshots: 0, chests: 0, distance: 0, knocks: 0 };
+    p.coins = 0;
+    p.deaths = 0;
+    this.keys.set(h.key, p.id);
+    this.match.botBrains.delete(p.id);
+    p.alive = true;
+    p.respawnAt = 0;
+    this.match.dropIn(p);
+    this.sendRoster();
+    return true;
+  }
+
+  /** Mensch verlässt die Live-Insel: ein Bot übernimmt die Figur unter neuem Namen */
+  leaveRunning(key: string): void {
+    const id = this.keys.get(key);
+    if (id === undefined) return;
+    this.keys.delete(key);
+    this.detach(id);
+    const p = this.match.byId.get(id);
+    if (!p) return;
+    p.bot = true;
+    p.name = BOT_NAMES[(id * 7 + this.match.tick) % BOT_NAMES.length]!;
+    p.queue.length = 0;
+    p.lastSeq = 0;
+    this.match.botBrains.delete(id);
+    this.sendRoster();
+  }
+
+  get humans(): number {
+    return this.keys.size;
+  }
+
+  private sendRoster(): void {
+    const msg = JSON.stringify({ t: 'roster', roster: this.match.roster() });
+    for (const c of this.clients.values()) if (c.connected) c.send(msg);
   }
 
   playerFor(key: string): Player | undefined {

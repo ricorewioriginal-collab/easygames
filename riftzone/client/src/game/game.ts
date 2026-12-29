@@ -36,6 +36,10 @@ import { DecorView } from '../render/decor';
 import { Vegetation } from '../render/vegetation';
 import { GroundShade, shadeUniforms } from '../render/shade';
 import { BlobShadows } from '../render/blobs';
+import { RiftRings, SmokeFx } from '../render/smoke';
+import { SMOKE_TIME } from '../../../shared/src/match';
+import { VENDING_COST, gadget } from '../../../shared/src/items';
+import { isLive, rulesOf } from '../../../shared/src/modes';
 import { sunDirection } from '../render/sky';
 import { Hud, type MateInfo } from '../ui/hud';
 import { renderMapImage } from '../ui/mapimage';
@@ -84,6 +88,10 @@ const SFX_MAP: Partial<Record<number, SoundName>> = {
   [Sfx.Climb]: 'climb',
   [Sfx.BusJump]: 'busJump',
   [Sfx.Empty]: 'empty',
+  [Sfx.Coin]: 'pickup',
+  [Sfx.Buy]: 'chest',
+  [Sfx.Impulse]: 'pad',
+  [Sfx.Smoke]: 'glide',
 };
 
 const CAUSE_TEXT = ['', 'im Sturm', 'durch einen Sturz', 'durch eine Explosion', 'durch ein Fahrzeug', 'verblutet', 'hat das Match verlassen', 'mit der Spitzhacke'];
@@ -108,6 +116,12 @@ export class Game {
   private decor: DecorView | null = null;
   private shade: GroundShade | null = null;
   private readonly blobs = new BlobShadows();
+  private readonly smoke = new SmokeFx();
+  private readonly rings = new RiftRings();
+  /** Markierungen des Teams: läuft nach einigen Sekunden ab */
+  private pings: { x: number; y: number; z: number; k: number; text: string; t: number }[] = [];
+  private readonly seen = new Map<number, boolean>();
+  private lastGround = true;
   private readonly items = new ItemViews();
   private sky: Sky;
   private readonly storm = new StormWall();
@@ -184,6 +198,14 @@ export class Game {
         this.structures?.apply(ids);
         this.shade?.changed(ids);
       },
+      onRoster: (joined) => {
+        for (const r of joined) {
+          if (r.id === this.session.selfId) continue;
+          this.hud?.feed(`${r.name} ist jetzt live dabei`, true);
+          this.remotes.get(r.id)?.rig?.dispose();
+          this.remotes.delete(r.id);
+        }
+      },
       onItems: () => this.items.sync(this.session.items, (r) => rarityColor(r, settings.data.colorblind)),
       onClose: (reason) => this.fail(reason),
     };
@@ -228,7 +250,7 @@ export class Game {
     const w = s.world!;
     this.sky.sunHour = s.config!.timeOfDay;
     this.shade = new GroundShade(w, getTerrain(), s.content!, sunDirection(this.sky.sunHour), this.R.gl);
-    this.scene.add(this.blobs.mesh);
+    this.scene.add(this.blobs.mesh, this.smoke.mesh, this.rings.group);
     this.terrainView = new TerrainView(getTerrain(), this.opts.colors);
     this.scene.add(this.terrainView.group);
     this.structures = new StructureView(w, s.content!.trims);
@@ -348,7 +370,10 @@ export class Game {
         } else if (sh.a === 'map') this.toggleOverlay('map');
         else if (sh.a === 'inventory') this.toggleOverlay('inv');
         else if (sh.a === 'emote') this.toggleOverlay('emote');
-        else if (sh.a === 'marker') this.placeMarker();
+        else if (sh.a === 'marker') {
+          this.placeMarker();
+          this.pendingActs.push(packAct(Act.Ping));
+        }
         else if (sh.a === 'hero') this.toggleOverlay('hero');
         continue;
       }
@@ -469,6 +494,10 @@ export class Game {
       return;
     }
     if (consumable(sl.id)) return;
+    if (gadget(sl.id)) {
+      this.localFireCd = 0.8;
+      return;
+    }
     if (sl.qty <= 0) return;
     this.localFireCd = w.burst ? 1 / w.rate : fireInterval(w, this.localSpin);
     this.selfRig?.kick();
@@ -604,6 +633,19 @@ export class Game {
     this.updateVehicles(frame);
     this.updateProjectiles(frame);
     this.updateGhost();
+    this.smoke.update(dt, camPos, 1 - this.sky.night * 0.6);
+    this.rings.update(dt);
+    for (const p of this.pings) p.t -= dt;
+    if (this.pings.length && this.pings[0]!.t <= 0) this.pings.shift();
+    // Staub beim Sprinten, Rutschen und Landen
+    if (alive && s.predicting) {
+      const b = s.pred;
+      const g = b.mode === Mode.Ground || b.mode === Mode.Slide;
+      const sp = Math.hypot(b.vx, b.vz);
+      if (g && !this.lastGround) this.smoke.ring(cx, cy, cz, 7, 1.8, 0.35, 0xcfc4ae, 0.6);
+      if (b.mode === Mode.Slide || (g && sp > 7 && Math.random() < dt * 9)) this.smoke.puff(cx, cy + 0.15, cz, b.mode === Mode.Slide ? 0.5 : 0.3, 0xcfc4ae, 0.5, { vy: 0.4, grow: 1.5, a: 0.4 });
+      this.lastGround = g || b.mode === Mode.Climb || b.mode === Mode.Swim;
+    }
     this.particles.update(dt);
     this.particles.setScale(window.innerHeight * 0.9);
     this.tracers.update(dt);
@@ -988,6 +1030,9 @@ export class Game {
         bus: s.bus,
         marker: this.marker,
         matesPos: this.matePositions(frame),
+        mode: s.config?.mode ?? 'br',
+        respawnBy: this.killedBy,
+        board: isLive(s.config?.mode ?? 'br') ? this.liveBoard() : null,
       },
       dt,
     );
@@ -1006,6 +1051,25 @@ export class Game {
       const y = getTerrain().height(this.marker.x, this.marker.z) + 3;
       const sc = this.project(this.marker.x, y, this.marker.z);
       if (sc) tags.push({ x: sc[0], y: sc[1], text: `▼ ${Math.round(Math.hypot(this.marker.x - cx, this.marker.z - cz))} m`, cls: 'marker' });
+    }
+    for (const p of this.pings) {
+      const sc = this.project(p.x, p.y + 0.5, p.z);
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: `${p.k === 1 ? '⚠' : '▼'} ${p.text} ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: `marker ping k${p.k}` });
+    }
+    // Echte Mitspieler auf der Live-Insel und Wächter: Name über dem Kopf, wenn sichtbar
+    const live = isLive(s.config?.mode ?? 'br');
+    for (const p of frame.players) {
+      if (p.flags & PF.Team || p.mode === Mode.Dead) continue;
+      const ro = s.roster.get(p.id);
+      if (!ro || !(ro.npc || (live && !ro.bot))) continue;
+      const r = s.remote(p.id);
+      if (!r) continue;
+      const d = Math.hypot(r.x - cx, r.z - cz);
+      if (d > (ro.npc ? 45 : 70)) continue;
+      if ((this.session.latest!.tick + p.id) % 6 === 0 || !this.seen.has(p.id)) this.seen.set(p.id, s.world!.lineOfSight(this.camera.cam.position.x, this.camera.cam.position.y, this.camera.cam.position.z, r.x, r.y + 1.5, r.z));
+      if (!this.seen.get(p.id)) continue;
+      const sc = this.project(r.x, r.y + r.h + 0.45, r.z);
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: ro.npc ? `☠ ${ro.name}` : ro.name, cls: ro.npc ? 'tagname boss' : 'tagname live-tag' });
     }
     // Versorgungskisten: fallend und gelandet (noch zu)
     for (const p of frame.projectiles) {
@@ -1056,7 +1120,7 @@ export class Game {
         vehicle: mode === Mode.Vehicle,
         downed: mode === Mode.Downed,
         weapon: !!w && self.sel > 0,
-        dead: !self.alive,
+        dead: !self.alive || mode === Mode.Dead,
         bus: mode === Mode.Bus && canJump,
         piece: self.buildPiece,
         mat: self.buildMat,
@@ -1068,6 +1132,14 @@ export class Game {
       if (self.body.mode === Mode.Downed) hud.big('Niedergeschlagen', 'Kriech zu deinem Team!', 3);
       this.lastSelfMode = self.body.mode;
     }
+  }
+
+  /** Echte Mitspieler der Live-Insel (für die kleine Liste) */
+  private liveBoard(): { name: string; me: boolean }[] {
+    const s = this.session;
+    const out: { name: string; me: boolean }[] = [];
+    for (const r of s.roster.values()) if (!r.bot || r.id === s.selfId) out.push({ name: r.name, me: r.id === s.selfId });
+    return out.sort((a, b) => Number(b.me) - Number(a.me));
   }
 
   private interactText(code: number, id: number): string | null {
@@ -1091,6 +1163,14 @@ export class Game {
         return 'Aussteigen';
       case 7:
         return `Wiederbeleben (halten): ${this.session.name(id)}`;
+      case 8: {
+        const c = this.session.self?.coins ?? 0;
+        return c >= VENDING_COST ? `Riftautomat: Waffe ziehen (${VENDING_COST})` : `Riftautomat: ${c}/${VENDING_COST} Münzen`;
+      }
+      case 9: {
+        const c = this.session.self?.upCost ?? -1;
+        return c < 0 ? 'Werkbank: Waffe in die Hand nehmen' : `Waffe aufwerten (${c})`;
+      }
       default:
         return null;
     }
@@ -1156,14 +1236,16 @@ export class Game {
         case 'pieceKill': {
           const p = s.world?.pieces[e.id];
           const color = p ? ([0xc8955a, 0xa9a9b3, 0x7d8fa3][p.mat] ?? 0xaaaaaa) : 0xaaaaaa;
-          this.particles.emit(e.x, e.y, e.z, 14, color, 5, 0.9, 0.3, 12, 2);
+          this.particles.emit(e.x, e.y, e.z, 10, color, 5, 0.8, 0.22, 12, 2);
+          if (Math.hypot(e.x - frame.zone.cx, 0) >= 0) for (let i = 0; i < 4; i++) this.smoke.puff(e.x + (Math.random() - 0.5) * 2, e.y + (Math.random() - 0.5), e.z + (Math.random() - 0.5) * 2, 1.1, color, 0.7, { grow: 1.2, a: 0.5 });
           audio.play(p && p.mat === 2 ? 'harvestMetal' : p && p.mat === 1 ? 'harvestStone' : 'harvestWood', [e.x, e.y, e.z], 0.8);
           break;
         }
         case 'boom': {
-          this.flashes.flash(e.x, e.y, e.z, e.r * 0.7, 0xffa040, 0.45, 2.5);
+          this.flashes.flash(e.x, e.y, e.z, e.r * 0.55, 0xffd080, 0.16, 3);
+          this.smoke.blast(e.x, e.y, e.z, e.r);
+          this.rings.add(e.x, e.y + 0.3, e.z, e.r * 0.4, 0xffc070, 0.35, 5);
           this.particles.emit(e.x, e.y, e.z, 40, 0xff8a3a, 9, 0.9, 0.5, 6, 3);
-          this.particles.emit(e.x, e.y, e.z, 20, 0x553344, 4, 1.6, 0.9, -1, 2);
           audio.play('explosion', [e.x, e.y, e.z]);
           const c = this.camera.cam.position;
           const d = Math.hypot(c.x - e.x, c.y - e.y, c.z - e.z);
@@ -1185,13 +1267,39 @@ export class Game {
         case 'elim':
           if (e.pid === me) this.onEliminated(e.place, e.killer);
           break;
+        case 'ping': {
+          const own = e.pid === me;
+          const text = e.k === 1 ? 'Gegner!' : e.k === 2 ? itemName(e.item) : own ? '' : s.name(e.pid);
+          this.pings = this.pings.filter((p) => Math.hypot(p.x - e.x, p.z - e.z) > 3);
+          this.pings.push({ x: e.x, y: e.y, z: e.z, k: e.k, text, t: 9 });
+          audio.play(e.k === 1 ? 'zoneWarn' : 'click', null, e.k === 1 ? 0.5 : 1);
+          if (!own) this.hud?.feed(`${s.name(e.pid)}: ${e.k === 1 ? 'Gegner gesichtet' : e.k === 2 ? `hier liegt ${itemName(e.item)}` : 'dorthin'}`, false);
+          break;
+        }
+        case 'fx':
+          if (e.k === 0) {
+            this.rings.add(e.x, e.y + 0.4, e.z, 0.8, 0x4fd0ff, 0.45, 6);
+            this.rings.add(e.x, e.y + 1, e.z, 0.5, 0xdff6ff, 0.35, 7, false);
+            this.smoke.ring(e.x, e.y, e.z, 14, 9, 0.9, 0xbfe9ff, 0.6);
+            audio.play('pad', [e.x, e.y, e.z]);
+          } else if (e.k === 1) {
+            this.smoke.screen(e.x, e.y, e.z, SMOKE_TIME);
+            audio.play('glide', [e.x, e.y, e.z]);
+          } else if (e.k === 2) {
+            for (let i = 0; i < 4; i++) this.rings.add(e.x, e.y + 0.4 + i * 1.6, e.z, 1 + i * 0.25, i % 2 ? 0x3ff2ff : 0xb64bff, 0.8 + i * 0.15, 1.2);
+            this.particles.emit(e.x, e.y + 1, e.z, 40, 0xb64bff, 7, 0.9, 0.2, -3, 5);
+          } else {
+            this.particles.emit(e.x, e.y + 0.6, e.z, 26, 0xffd23f, 3.5, 0.8, 0.14, 3, 2);
+            this.rings.add(e.x, e.y + 0.2, e.z, 0.6, 0xffd23f, 0.5, 3);
+          }
+          break;
         case 'card':
           this.hud?.feed(`${s.name(e.by)} hat den Riftsplitter von ${s.name(e.pid)} geholt`, e.pid === me || e.by === me);
           if (e.pid === me) this.hud?.big('Splitter geborgen!', 'Du kehrst gleich zurück', 3);
           break;
         case 'revived':
-          this.hud?.feed(`${s.name(e.by)} hat ${s.name(e.pid)} wiederbelebt`, e.pid === me || e.by === me);
-          if (e.pid === me) this.hud?.big('Wiederbelebt!', '', 2);
+          if (e.by !== e.pid) this.hud?.feed(`${s.name(e.by)} hat ${s.name(e.pid)} zurückgeholt`, e.pid === me || e.by === me);
+          if (e.pid === me) this.hud?.big(e.by === e.pid ? 'Weiter geht’s!' : 'Du bist zurück!', '', 1.6);
           break;
         case 'zone': {
           const z = frame.zone;
@@ -1287,23 +1395,27 @@ export class Game {
     const killer = e.killer >= 0 ? s.name(e.killer) : '';
     const wn = e.w === 100 ? 'Spitzhacke' : e.w === 101 ? 'Rift-Buggy' : e.w === 103 ? HEROES[(e.killer === this.session.selfId ? this.session.self?.hero : this.session.remote(e.killer)?.hero) ?? 0]?.abilityName ?? 'Heldenkraft' : WEAPONS[e.w]?.short ?? '';
     let text: string;
+    if (e.killer === me && s.roster.get(e.victim)?.npc && !e.knock) this.hud?.big(`${victim} besiegt`, 'Mythische Beute und Riftsiegel: dein Schild lädt sich auf', 4);
     if (e.knock) text = killer ? `${killer} hat ${victim} niedergeschlagen (${wn})` : `${victim} wurde niedergeschlagen`;
     else if (e.killer >= 0 && e.killer !== e.victim) text = `${killer} hat ${victim} ausgeschaltet${wn ? ` (${wn}${e.head ? ', Kopftreffer' : ''})` : ''}`;
     else text = `${victim} ist ausgeschieden ${CAUSE_TEXT[e.cause] ?? ''}`.trim();
     const mine = e.killer === me || e.victim === me;
     this.hud?.feed(text, mine);
-    if (e.killer === me && e.victim !== me) {
+    if (e.victim === me && !e.knock && rulesOf(s.config ?? {}).respawn !== 'none' && killer) this.killedBy = killer;
+    if (e.killer === me && e.victim !== me && !s.roster.get(e.victim)?.npc) {
       this.hud?.big(e.knock ? `${victim} niedergeschlagen` : `${victim} ausgeschaltet`, '', 2);
       audio.play(e.knock ? 'knock' : 'elim');
     }
     // Im Team: Hinweis auf den Riftsplitter (Teamkameraden können ihn holen)
-    if (e.victim === me && !e.knock && (s.config?.teamSize ?? 1) > 1) {
+    if (e.victim === me && !e.knock && (s.config?.teamSize ?? 1) > 1 && rulesOf(s.config ?? {}).respawn === 'none') {
       setTimeout(() => {
         const card = [...s.items.values()].some((it) => it.kind === DropKind.Card && it.item === me);
         if (card && !this.eliminated) this.hud?.big('Ausgeschieden', 'Dein Team kann deinen 💠 Riftsplitter holen', 4);
       }, 300);
     }
   }
+
+  private killedBy = '';
 
   private onEliminated(place: number, killer: number): void {
     if (this.eliminated) return;

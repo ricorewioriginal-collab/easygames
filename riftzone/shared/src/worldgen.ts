@@ -683,6 +683,16 @@ function streetProps(ctx: GenCtx): void {
       set.forEach((s, i) => put(s, x + (i % 2 ? 2.6 : -1.2) + rng.range(-0.4, 0.4), z + (i > 1 ? 2.8 : -1.4) + rng.range(-0.4, 0.4), rng.int(0, 3)));
     }
   }
+  // Jeder größere Ort: eine Werkbank und ein Riftautomat (Suche spiralförmig um die Mitte)
+  for (const p of POIS) {
+    if (p.loot < 2 && p.kind !== 'motel') continue;
+    for (const s of p.loot === 3 ? [Prop.Bench2, Prop.Vending, Prop.Vending] : [Prop.Bench2, Prop.Vending])
+      for (let k = 0; k < 400; k++) {
+        const a = k * 2.4 + s,
+          r = 7 + Math.sqrt(k) * 3.4;
+        if (put(s, p.x + Math.cos(a) * r, p.z + Math.sin(a) * r, k % 4, 0.9)) break;
+      }
+  }
   // Überland: Holzstapel, Zelte, Straßenschilder, Leitplanken
   for (const road of ROADS)
     for (let i = 0; i < road.length - 1; i++) {

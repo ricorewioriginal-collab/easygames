@@ -70,6 +70,7 @@ export class TouchControls {
       { id: 'map', label: '', icon: 'map', cls: 't-top t-map' },
       { id: 'inv', label: '', icon: 'bag', cls: 't-top t-inv' },
       { id: 'emote', label: '', icon: 'emote', cls: 't-top t-emote' },
+      { id: 'ping', label: '', icon: 'ping', cls: 't-top t-ping' },
       { id: 'pause', label: '', icon: 'pause', cls: 't-top t-pause' },
       { id: 'hero', label: '', icon: 'hero', cls: 't-top t-hero' },
       { id: 'ability', label: '🛡', cls: 't-ability' },
@@ -296,6 +297,9 @@ export class TouchControls {
         break;
       case 'emote':
         if (down) S.push({ k: 'ui', a: 'emote' });
+        break;
+      case 'ping':
+        if (down) S.push({ k: 'ui', a: 'marker' });
         break;
       case 'pause':
         if (down) S.push({ k: 'ui', a: 'pause' });

@@ -22,6 +22,9 @@ import {
   SLIDE_MIN_SPEED,
   SLIDE_START_SPEED,
   SPRINT_SPEED,
+  STAMINA_DRAIN,
+  STAMINA_MAX,
+  STAMINA_REGEN,
   STEP_HEIGHT,
   SWIM_SPEED,
   WALK_SPEED,
@@ -56,6 +59,11 @@ export interface Body {
   /** Darf nach Sprungpad/Absprung gleiten */
   canGlide: boolean;
   airTime: number;
+  /** Ausdauer 0 … 100; leer → erst ab 30 wieder sprinten */
+  stam: number;
+  tired: boolean;
+  /** Wandsprung seit dem letzten Bodenkontakt schon benutzt */
+  kicked: boolean;
 }
 
 export const newBody = (x = 0, y = 0, z = 0): Body => ({
@@ -80,6 +88,9 @@ export const newBody = (x = 0, y = 0, z = 0): Body => ({
   wallTop: 0,
   canGlide: false,
   airTime: 0,
+  stam: STAMINA_MAX,
+  tired: false,
+  kicked: false,
 });
 
 export function copyBody(src: Body, dst: Body): Body {
@@ -104,6 +115,9 @@ export function copyBody(src: Body, dst: Body): Body {
   dst.wallTop = src.wallTop;
   dst.canGlide = src.canGlide;
   dst.airTime = src.airTime;
+  dst.stam = src.stam;
+  dst.tired = src.tired;
+  dst.kicked = src.kicked;
   return dst;
 }
 
@@ -376,7 +390,15 @@ export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, 
   const downed = b.mode === Mode.Downed;
   let grounded = b.mode === Mode.Ground || b.mode === Mode.Slide || (downed && b.airTime === 0);
   const wantCrouch = (btn & Btn.Crouch) !== 0;
-  const sprint = (btn & Btn.Sprint) !== 0 && opts.canSprint && !opts.aiming && input.mz > 0.3 && !downed;
+  const wantSprint = (btn & Btn.Sprint) !== 0 && opts.canSprint && !opts.aiming && input.mz > 0.3 && !downed;
+  const sprint = wantSprint && !b.tired;
+  if (sprint && grounded && moving) {
+    b.stam = Math.max(0, b.stam - STAMINA_DRAIN * dt);
+    if (b.stam <= 0) b.tired = true;
+  } else {
+    b.stam = Math.min(STAMINA_MAX, b.stam + STAMINA_REGEN * (moving ? 0.7 : 1.3) * dt);
+    if (b.tired && b.stam >= 30) b.tired = false;
+  }
 
   if (!downed) {
     if (b.mode === Mode.Slide) {
@@ -454,6 +476,18 @@ export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, 
     } else if (b.airTime > 0.05 && b.wallTop > 0 && b.wallNx * wx + b.wallNz * wz < -0.5 && tryClimb(b, world)) {
       res.ev |= MoveEv.Climb;
       return res;
+    } else if (!b.kicked && b.airTime > 0.12 && b.airTime < 1.6 && b.wallTop > b.y + 1.2) {
+      // Wandsprung: einmal je Sprung kräftig von der Wand abstoßen
+      const vn = Math.hypot(b.vx, b.vz);
+      const sp = Math.max(6.5, Math.min(9, vn + 2));
+      const dx = b.wallNx * 0.9 + wx * 0.7,
+        dz = b.wallNz * 0.9 + wz * 0.7;
+      const l = Math.hypot(dx, dz) || 1;
+      b.vx = (dx / l) * sp;
+      b.vz = (dz / l) * sp;
+      b.vy = JUMP_VELOCITY * 0.98;
+      b.kicked = true;
+      res.ev |= MoveEv.Jump;
     }
   }
 
@@ -465,7 +499,10 @@ export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, 
   horizontalMove(b, world, dt, h);
   const wasGrounded = grounded;
   grounded = verticalMove(b, world, dt, h, wasGrounded, res);
-  if (grounded) b.airTime = 0;
+  if (grounded) {
+    b.airTime = 0;
+    b.kicked = false;
+  }
 
   if (downed) {
     // bleibt Downed

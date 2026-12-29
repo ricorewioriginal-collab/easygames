@@ -1,13 +1,18 @@
 // Die autoritative Match-Simulation. Läuft im Browser-Worker (Offline-Modus) und auf dem Server.
-import { BUILD_COST, BUILD_RANGE, BUS_HEIGHT, BUS_SPEED, DT, DOWNED_BLEED, DOWNED_HP, EYE_HEIGHT, INTERACT_RANGE, MAP_CENTER, MAP_SIZE, MAX_HP, MAX_MATERIAL, MAX_REWIND, MAX_SHIELD, PLAYER_RADIUS, REVIVE_RANGE, REVIVE_TIME, TICK_RATE, WATER_LEVEL } from './constants';
+import { BUILD_COST, BUILD_RANGE, BUS_HEIGHT, BUS_SPEED, DT, DOWNED_BLEED, DOWNED_HP, EYE_HEIGHT, INTERACT_RANGE, MAP_CENTER, MAP_SIZE, MAX_HP, MAX_MATERIAL, MAX_REWIND, MAX_SHIELD, OVERSHIELD, OVERSHIELD_DELAY, OVERSHIELD_RATE, PLAYER_RADIUS, REVIVE_RANGE, REVIVE_TIME, TICK_RATE, WATER_LEVEL } from './constants';
 import { BUILD_KINDS, computePlacement, findUnsupported, makeBuilt, placementInRange, type BuildPiece } from './building';
 import {
   AMMO_MAX,
   CONSUMABLES,
   DropKind,
   GRENADE_ID,
+  Gadget,
+  UPGRADE_COST,
+  VENDING_COST,
   WEAPONS,
   consumable,
+  gadget,
+  rollVending,
   damageFor,
   fireInterval,
   reloadFor,
@@ -20,10 +25,13 @@ import {
   type DropSpec,
 } from './items';
 import { Rng, clamp, dist2 } from './math';
+import { rulesOf, type ModeRules } from './modes';
+import { POIS } from './mapdef';
+import { Prop } from './props';
 import { Body, bodyHeight, fallDamage, newBody, stepBody, wishDir, MoveEv } from './movement';
 import { Ability, HEROES, SWAP_CALM, SWAP_CD, SWAP_TIME, abilitySpeed, heroOfOutfit } from './heroes';
 import { Kind, Mat, harvestMat, isBuilt, makePiece, type Piece } from './pieces';
-import { Act, Btn, Mode, Phase, actA, actB, actCode, packAct, type Cosmetics, type MatchConfig, type PlacementResult, type PlayerInput, type RosterEntry } from './types';
+import { Act, Btn, Mode, Phase, actA, actB, actCode, emptyInput, packAct, type Cosmetics, type MatchConfig, type PlacementResult, type PlayerInput, type RosterEntry } from './types';
 import { VEHICLE_RADIUS, newVehicle, seatPos, stepVehicle, type Vehicle } from './vehicle';
 import type { World } from './world';
 import type { WorldContent } from './worldgen';
@@ -131,6 +139,19 @@ export interface Player {
   combatT: number;
   /** beim Sturmlauf schon gerammte Spieler */
   rammed: number[];
+  /** Überschild (Modi ohne Bauen), Riftmünzen, Rückkehr-Zeitpunkt, Tode */
+  over: number;
+  coins: number;
+  respawnAt: number;
+  deaths: number;
+  /** Wächter: Heimatpunkt; 1 = Boss, 2 = Gefolge (0 = normaler Teilnehmer) */
+  npc: number;
+  homeX: number;
+  homeZ: number;
+  /** Riftsiegel eines besiegten Wächters: Schild lädt sich langsam auf */
+  seal: boolean;
+  /** Notfallset: Fortschritt der Selbsthilfe */
+  selfT: number;
 }
 
 export interface GroundItem {
@@ -160,6 +181,10 @@ export const REBOOT_MAX_PHASE = 4;
 
 /** Waffen-Kennung im Abschussfeed für Heldenfähigkeiten */
 export const HERO_WEAPON = 103;
+/** Rauchwolken: Radius und Dauer */
+export const SMOKE_R = 6;
+export const SMOKE_TIME = 12;
+export const SELF_REVIVE_TIME = 4;
 
 /** Schützen-ID für Einschlag-Ereignisse ohne Schuss (Bolzen); passt in u16 des Protokolls */
 export const NO_SHOOTER = 0xffff;
@@ -201,7 +226,11 @@ export type MatchEvent =
   | { t: 'phase'; phase: Phase }
   | { t: 'end'; winnerTeam: number }
   | { t: 'ability'; pid: number; ab: number; x: number; y: number; z: number }
-  | { t: 'hero'; pid: number; hero: number };
+  | { t: 'hero'; pid: number; hero: number }
+  /** Markierung fürs Team: k 0 = Ort, 1 = Gegner, 2 = Beute (item = Gegenstand) */
+  | { t: 'ping'; pid: number; team?: number; k: number; x: number; y: number; z: number; item: number }
+  /** Geräte-Effekt: k 0 = Stoßwelle, 1 = Rauch, 2 = Flaschenrift, 3 = Automat/Werkbank */
+  | { t: 'fx'; k: number; x: number; y: number; z: number };
 
 /** Ursache für Ausscheiden / Schaden ohne Waffe */
 export const enum Cause {
@@ -236,6 +265,10 @@ export const enum Sfx {
   Climb = 16,
   BusJump = 17,
   Empty = 18,
+  Coin = 19,
+  Buy = 20,
+  Impulse = 21,
+  Smoke = 22,
 }
 
 export interface BusPath {
@@ -265,6 +298,11 @@ export class Match {
   busT = 0;
   busDuration = 1;
   events: MatchEvent[] = [];
+  readonly rules: ModeRules;
+  /** Mitte kleiner Spielfelder */
+  areaX = MAP_CENTER;
+  areaZ = MAP_CENTER;
+  readonly smokes: { x: number; y: number; z: number; until: number }[] = [];
   /** Bauteil-Schlüssel → ID (Raster-Belegung) */
   private readonly buildKeys = new Map<string, number>();
   /** Bearbeitete Bauteile: Rasterschlüssel → ursprüngliches Teil, aktuelle Teilstücke, Variante */
@@ -291,6 +329,15 @@ export class Match {
     this.world = world;
     this.content = content;
     this.rng = new Rng(cfg.seed);
+    this.rules = rulesOf(cfg);
+    if (this.rules.area > 0) {
+      // kleines Spielfeld rund um einen belebten Ort
+      const hot = POIS.filter((q) => q.loot >= 2 && q.kind !== 'peak' && q.kind !== 'forest');
+      const c = hot[cfg.seed % hot.length]!;
+      this.areaX = clamp(c.x, 350, MAP_SIZE - 350);
+      this.areaZ = clamp(c.z, 350, MAP_SIZE - 350);
+      this.zone = newZone(this.areaX, this.areaZ, this.rules.area);
+    }
   }
 
   // ---------------- Aufbau ----------------
@@ -334,7 +381,7 @@ export class Match {
       emoteT: 0,
       stats: { kills: 0, damage: 0, assists: 0, revives: 0, built: 0, harvested: 0, headshots: 0, chests: 0, distance: 0, knocks: 0 },
       queue: [],
-      last: { ...tmpIn, actions: [] },
+      last: emptyInput(),
       lastSeq: 0,
       lastAttacker: -1,
       lastAttackerT: 0,
@@ -364,6 +411,15 @@ export class Match {
       swapTo: 0,
       combatT: -99,
       rammed: [],
+      over: 0,
+      coins: 0,
+      respawnAt: 0,
+      deaths: 0,
+      npc: 0,
+      homeX: 0,
+      homeZ: 0,
+      seal: false,
+      selfT: 0,
     };
     p.slots[0] = { id: 100, rarity: 0, qty: 0 }; // Spitzhacke
     p.body.mode = Mode.Bus;
@@ -373,7 +429,7 @@ export class Match {
   }
 
   roster(): RosterEntry[] {
-    return this.players.map((p) => ({ id: p.id, name: p.name, team: p.team, bot: p.bot, cos: p.cos }));
+    return this.players.map((p) => ({ id: p.id, name: p.name, team: p.team, bot: p.bot, cos: p.cos, ...(p.npc ? { npc: true } : {}) }));
   }
 
   /** Startet das Match: Fährenroute, Beute, Fahrzeuge. */
@@ -381,18 +437,20 @@ export class Match {
     const rng = this.rng;
     // Route quer über die Insel
     const a = rng.next() * Math.PI * 2;
-    const off = rng.range(-220, 220);
+    const small = this.rules.area > 0;
+    const off = small ? rng.range(-60, 60) : rng.range(-220, 220);
     const nx = -Math.sin(a),
       nz = Math.cos(a);
-    const cx = MAP_CENTER + nx * off,
-      cz = MAP_CENTER + nz * off;
-    const L = 1000;
+    const cx = this.areaX + nx * off,
+      cz = this.areaZ + nz * off;
+    const L = small ? this.rules.area + 190 : 1000;
     this.bus = { x0: cx - Math.cos(a) * L, z0: cz - Math.sin(a) * L, x1: cx + Math.cos(a) * L, z1: cz + Math.sin(a) * L };
     this.busDuration = (2 * L) / BUS_SPEED;
     this.busT = 0;
     // Bodenbeute
     for (const spot of this.content.loot) {
       if (!rng.chance(0.78)) continue;
+      if (small && Math.hypot(spot.x - this.areaX, spot.z - this.areaZ) > this.rules.area + 60) continue;
       const drops = rollFloor(rng, spot.tier);
       drops.forEach((d, i) => this.spawnItem(d, spot.x + i * 0.6, spot.y, spot.z + (i ? 0.4 : 0), false));
     }
@@ -412,15 +470,79 @@ export class Match {
     for (const p of this.players) {
       p.body.mode = Mode.Bus;
       this.placeOnBus(p);
+      this.startGear(p);
     }
-    this.teamsAlive = new Set(this.players.map((p) => p.team)).size;
+    if (this.rules.bosses) this.addGuards();
+    this.teamsAlive = new Set(this.players.filter((p) => !p.npc).map((p) => p.team)).size;
     this.phase = Phase.Bus;
-    this.events.push({ t: 'phase', phase: Phase.Bus });
+    if (this.rules.respawn === 'always') {
+      // Live-Insel: kein Flug, alle springen verteilt über dem Spielfeld ab; der Sturm steht still
+      this.phase = Phase.Play;
+      Object.assign(this.zone, { phase: 0, timer: this.rules.roundTime, dps: 5 });
+      for (const p of this.players) this.dropIn(p);
+    }
+    this.events.push({ t: 'phase', phase: this.phase });
+  }
+
+  /** Zufälliger Absprung über dem Spielfeld (Live-Insel, Rückkehr) mit Startausrüstung */
+  dropIn(p: Player): void {
+    const a = this.rng.next() * Math.PI * 2,
+      r = Math.sqrt(this.rng.next()) * this.zone.r * 0.8;
+    this.airdrop(p, this.zone.cx + Math.cos(a) * r, this.zone.cz + Math.sin(a) * r);
+  }
+
+  /** Wächter: Boss mit zwei Gefolgsleuten an drei Orten. Zählen nicht als Teilnehmer. */
+  private addGuards(): void {
+    const defs = [
+      { poi: 5, name: 'Riftwächter', outfit: 8, w: 2 },
+      { poi: 3, name: 'Neonbaronin', outfit: 5, w: 12 },
+      { poi: 8, name: 'Kapitänin Kobalt', outfit: 6, w: 9 },
+    ];
+    defs.forEach((d, i) => {
+      const poi = POIS[d.poi]!;
+      if (this.rules.area > 0 && Math.hypot(poi.x - this.areaX, poi.z - this.areaZ) > this.rules.area * 0.7) return;
+      for (let k = 0; k < 3; k++) {
+        const boss = k === 0;
+        const p = this.addPlayer(boss ? d.name : 'Wache', 900 + i, true, { outfit: boss ? d.outfit : 16, hat: 0, back: boss ? 3 : 0, glider: 0, pickaxe: 0, skin: 2, wrap: 0, victory: 0 });
+        p.npc = boss ? 1 : 2;
+        const a = k * 2.1 + i;
+        p.homeX = poi.x + Math.cos(a) * (boss ? 13 : 17);
+        p.homeZ = poi.z + Math.sin(a) * (boss ? 13 : 17);
+        const b = p.body;
+        b.x = p.homeX;
+        b.z = p.homeZ;
+        b.y = this.world.groundAt(b.x, b.z, PLAYER_RADIUS, this.world.terrain.height(b.x, b.z) + 0.5).h;
+        b.mode = Mode.Ground;
+        p.hp = MAX_HP;
+        p.shield = boss ? 100 : 50;
+        p.over = boss ? 200 : 0;
+        const wd = WEAPONS[boss ? d.w : 1]!;
+        p.slots[1] = { id: wd.id, rarity: boss ? 5 : 1, qty: wd.mag };
+        p.ammo[wd.ammo] = boss ? 120 : 60;
+        p.sel = 1;
+      }
+    });
   }
 
   busPos(): [number, number, number] {
     const t = clamp(this.busT / this.busDuration, 0, 1);
     return [this.bus.x0 + (this.bus.x1 - this.bus.x0) * t, BUS_HEIGHT, this.bus.z0 + (this.bus.z1 - this.bus.z0) * t];
+  }
+
+  private startGear(p: Player): void {
+    if (this.rules.peace) p.mats = [500, 500, 500];
+    if (!this.rules.gear) return;
+    const set = [2, 1, 13, 12][this.rng.int(0, 3)]!;
+    const w = WEAPONS[set]!,
+      s = WEAPONS[9]!;
+    p.slots[1] = { id: w.id, rarity: 2, qty: w.mag };
+    p.slots[2] = { id: s.id, rarity: 1, qty: s.mag };
+    p.slots[3] = { id: 22, rarity: 1, qty: 3 };
+    p.ammo[w.ammo] = Math.min(AMMO_MAX[w.ammo]!, w.mag * 5);
+    p.ammo[s.ammo] = 24;
+    p.mats = [120, 60, 30];
+    p.shield = 50;
+    p.sel = 1;
   }
 
   private placeOnBus(p: Player): void {
@@ -482,6 +604,12 @@ export class Match {
       o.rebootAt = this.time + REBOOT_DELAY;
       o.rebootBy = p.id;
       this.events.push({ t: 'card', pid: o.id, by: p.id });
+      return true;
+    }
+    if (it.kind === DropKind.Coin) {
+      p.coins = Math.min(999, p.coins + it.qty);
+      this.removeItem(it);
+      this.sfx(Sfx.Coin, p);
       return true;
     }
     if (it.kind === DropKind.Ammo) {
@@ -637,8 +765,13 @@ export class Match {
     this.stepProjectiles();
     this.stepGrowing();
     this.stepReboot();
+    this.stepRespawn();
     if (this.phase === Phase.Play) {
-      if (stepZone(this.zone, DT, this.cfg.zoneScale, this.rng, this.world.terrain)) {
+      if (this.rules.respawn === 'always') {
+        this.zone.timer = Math.max(0, this.zone.timer - DT);
+        // auf der Live-Insel fallen laufend Kisten
+        if (!this.rules.peace && this.tick % (TICK_RATE * 75) === 0) this.dropSupply();
+      } else if (stepZone(this.zone, DT, this.cfg.zoneScale, this.rng, this.world.terrain)) {
         this.events.push({ t: 'zone' });
         // Beim Schrumpfen der Phasen 1–4 fällt eine Versorgungskiste in den nächsten sicheren Kreis
         if (this.zone.shrinking && this.zone.phase >= 0 && this.zone.phase <= 3) this.dropSupply();
@@ -737,8 +870,25 @@ export class Match {
     p.lastX = b.x;
     p.lastZ = b.z;
 
+    // Türen im Sprint aufstoßen
+    if (b.mode === Mode.Ground && this.tick % 2 === 0 && (inp.buttons & Btn.Sprint) !== 0 && inp.mz > 0.3) this.bashDoor(p);
+
     // Niedergeschlagen: verbluten
     if (b.mode === Mode.Downed) {
+      // Notfallset: Interagieren halten
+      const kit = p.slots.findIndex((s) => s.id === Gadget.SelfRevive);
+      if (kit > 0 && ((inp.buttons & Btn.Interact) !== 0 || p.bot)) {
+        p.selfT += DT;
+        if (p.selfT >= SELF_REVIVE_TIME) {
+          p.slots[kit] = emptySlot();
+          p.selfT = 0;
+          b.mode = Mode.Ground;
+          p.hp = 30;
+          p.bleed = 0;
+          this.events.push({ t: 'revived', pid: p.id, by: p.id });
+          return;
+        }
+      } else p.selfT = 0;
       p.bleed -= DOWNED_BLEED * DT;
       if (p.bleed <= 0) this.eliminate(p, p.lastAttacker, -1, false, Cause.Bleed);
       return;
@@ -763,12 +913,30 @@ export class Match {
     }
   }
 
+  private bashDoor(p: Player): void {
+    const b = p.body;
+    const fx = -Math.sin(p.yaw),
+      fz = -Math.cos(p.yaw);
+    let hit: Piece | null = null;
+    this.world.query(b.x - 1.4, b.z - 1.4, b.x + 1.4, b.z + 1.4, (pc) => {
+      if (pc.kind !== Kind.Door || !pc.alive || pc.state !== 0 || Math.abs(pc.y - (b.y + 1)) > 1.6) return;
+      const dx = clamp(b.x, pc.x - pc.hx, pc.x + pc.hx) - b.x,
+        dz = clamp(b.z, pc.z - pc.hz, pc.z + pc.hz) - b.z;
+      if (Math.hypot(dx, dz) < 0.95 && dx * fx + dz * fz > 0) hit = pc;
+    });
+    if (!hit) return;
+    this.world.setState((hit as Piece).id, 1);
+    this.events.push({ t: 'state', id: (hit as Piece).id, state: 1 });
+    this.sfx(Sfx.Door, p);
+  }
+
   private moveEvents(p: Player, ev: number, impact: number): void {
     const b = p.body;
     if (ev & MoveEv.Jump) this.sfx(Sfx.Jump, p);
     if (ev & MoveEv.Land) {
       this.sfx(Sfx.Land, p);
-      const dmg = fallDamage(impact);
+      // Abrollen: Ducken bei der Landung halbiert den Sturzschaden
+      const dmg = fallDamage(impact) * ((b.prevBtn & Btn.Crouch) !== 0 ? 0.5 : 1);
       if (dmg > 0) this.damage(p, dmg, p.lastAttackerT > this.time - 10 ? p.lastAttacker : -1, -1, false, Cause.Fall, b.x, b.z, true);
     }
     if (ev & MoveEv.Glide) this.sfx(Sfx.Glide, p);
@@ -816,6 +984,9 @@ export class Match {
         break;
       case Act.Ability:
         if (!downed) this.useAbility(p);
+        break;
+      case Act.Ping:
+        this.ping(p);
         break;
       case Act.HeroSwap:
         if (A === 255) p.swapT = 0;
@@ -876,7 +1047,7 @@ export class Match {
   // ---------------- Interaktion ----------------
 
   /** Was würde „Interagieren“ jetzt tun? (für Hinweise) */
-  interactTarget(p: Player): { type: 'item' | 'door' | 'chest' | 'ammo' | 'vehicle' | 'exit' | 'revive'; id: number } | null {
+  interactTarget(p: Player): { type: 'item' | 'door' | 'chest' | 'ammo' | 'vehicle' | 'exit' | 'revive' | 'vending' | 'bench'; id: number } | null {
     const b = p.body;
     if (b.mode === Mode.Vehicle) return { type: 'exit', id: p.vehicle };
     if (b.mode === Mode.Downed || b.mode === Mode.Dead || b.mode === Mode.Bus) return null;
@@ -893,14 +1064,16 @@ export class Match {
     // Blickrichtung
     const fx = -Math.sin(p.yaw),
       fz = -Math.cos(p.yaw);
-    let best: { type: 'item' | 'door' | 'chest' | 'ammo'; id: number } | null = null;
+    let best: { type: 'item' | 'door' | 'chest' | 'ammo' | 'vending' | 'bench'; id: number } | null = null;
     let bestScore = Infinity;
     this.world.query(b.x - INTERACT_RANGE, b.z - INTERACT_RANGE, b.x + INTERACT_RANGE, b.z + INTERACT_RANGE, (pc) => {
       if (!pc.alive) return;
       const isDoor = pc.kind === Kind.Door,
         isChest = pc.kind === Kind.Chest && pc.state === 0,
         isAmmo = pc.kind === Kind.AmmoBox && pc.state === 0;
-      if (!isDoor && !isChest && !isAmmo) return;
+      const isVend = pc.kind === Kind.Prop && pc.style === Prop.Vending && pc.state < 3,
+        isBench = pc.kind === Kind.Prop && pc.style === Prop.Bench2;
+      if (!isDoor && !isChest && !isAmmo && !isVend && !isBench) return;
       const cx = clamp(b.x, pc.x - pc.hx, pc.x + pc.hx),
         cz = clamp(b.z, pc.z - pc.hz, pc.z + pc.hz);
       const d = Math.hypot(cx - b.x, cz - b.z);
@@ -909,7 +1082,7 @@ export class Match {
       const score = d - facing * 0.8 + (isDoor ? 0.6 : 0);
       if (score < bestScore) {
         bestScore = score;
-        best = { type: isDoor ? 'door' : isChest ? 'chest' : 'ammo', id: pc.id };
+        best = { type: isDoor ? 'door' : isChest ? 'chest' : isAmmo ? 'ammo' : isVend ? 'vending' : 'bench', id: pc.id };
       }
     });
     for (const it of this.items) {
@@ -965,6 +1138,37 @@ export class Match {
         this.sfx(Sfx.Door, p);
         break;
       }
+      case 'vending': {
+        // Riftautomat: 100 Münzen, dreimal nutzbar
+        const pc = this.world.pieces[t.id]!;
+        if (p.coins < VENDING_COST) {
+          this.sfx(Sfx.Empty, p);
+          break;
+        }
+        p.coins -= VENDING_COST;
+        this.world.setState(pc.id, pc.state + 1);
+        this.events.push({ t: 'state', id: pc.id, state: pc.state }, { t: 'fx', k: 3, x: pc.x, y: pc.y, z: pc.z });
+        this.sfx(Sfx.Buy, p);
+        rollVending(this.rng).forEach((s, i) => {
+          const x = b.x + (i - 1) * 0.6,
+            z = b.z;
+          this.spawnItem(s, x, b.y + 0.05, z);
+        });
+        break;
+      }
+      case 'bench': {
+        const c = this.upgradeCost(p);
+        if (c < 0 || p.coins < c) {
+          this.sfx(Sfx.Empty, p);
+          break;
+        }
+        p.coins -= c;
+        p.slots[p.sel]!.rarity = this.nextRarity(p);
+        const pc = this.world.pieces[t.id]!;
+        this.events.push({ t: 'fx', k: 3, x: pc.x, y: pc.y, z: pc.z });
+        this.sfx(Sfx.Buy, p);
+        break;
+      }
       case 'chest':
       case 'ammo': {
         const pc = this.world.pieces[t.id]!;
@@ -997,6 +1201,34 @@ export class Match {
       default:
         break;
     }
+  }
+
+  private nextRarity(p: Player): number {
+    const s = p.slots[p.sel];
+    const w = s ? weapon(s.id) : undefined;
+    if (!s || !w || w.type !== 0 || s.rarity >= 4) return -1;
+    return w.rarities.find((r) => r > s.rarity) ?? -1;
+  }
+  /** Preis der nächsten Aufwertung der Waffe in der Hand (−1 = nicht möglich) */
+  upgradeCost(p: Player): number {
+    const r = this.nextRarity(p);
+    return r < 0 ? -1 : UPGRADE_COST[r] ?? -1;
+  }
+
+  /** Markierung setzen: Gegner, Beute oder Ort im Fadenkreuz */
+  private ping(p: Player): void {
+    const ray = this.aimRay(p);
+    const h = this.traceShot(p, ray.ox, ray.oy, ray.oz, ray.dx, ray.dy, ray.dz, 400, this.tick, ray.ex, ray.ey, ray.ez);
+    if (h.t >= 399 && !h.player) return;
+    const x = ray.ox + ray.dx * h.t,
+      y = ray.oy + ray.dy * h.t,
+      z = ray.oz + ray.dz * h.t;
+    if (h.player) {
+      this.events.push({ t: 'ping', pid: p.id, team: p.team, k: 1, x, y: h.player.body.y + 2, z, item: 0 });
+      return;
+    }
+    const it = this.items.find((i) => i.alive && i.kind === DropKind.Item && dist2(i.x, i.z, x, z) < 2.2 && Math.abs(i.y - y) < 1.5);
+    this.events.push({ t: 'ping', pid: p.id, team: p.team, k: it ? 2 : 0, x: it ? it.x : x, y: it ? it.y + 0.6 : y, z: it ? it.z : z, item: it ? it.item : 0 });
   }
 
   private exitVehicle(p: Player): void {
@@ -1123,6 +1355,22 @@ export class Match {
           p.useT = cons.time;
           p.useTotal = cons.time;
         } else p.fireCd = 0.4;
+      }
+      return;
+    }
+
+    // Riftgeräte
+    const gd = gadget(slot.id);
+    if (gd) {
+      if (firePressed && p.fireCd <= 0 && gd.id !== Gadget.SelfRevive) {
+        p.fireCd = 0.8;
+        if (gd.id === Gadget.Rift) this.openRift(p);
+        else this.throwGrenade(p, gd.id);
+        slot.qty--;
+        if (slot.qty <= 0) {
+          p.slots[p.sel] = emptySlot();
+          p.sel = 0;
+        }
       }
       return;
     }
@@ -1390,20 +1638,55 @@ export class Match {
     }
   }
 
-  private throwGrenade(p: Player): void {
+  /** Flaschenrift: Riss unter den Füßen schleudert hoch, danach Gleiter */
+  private openRift(p: Player): void {
+    const b = p.body;
+    this.events.push({ t: 'fx', k: 2, x: b.x, y: b.y, z: b.z });
+    b.y += 0.5;
+    b.vy = 40;
+    b.mode = Mode.Air;
+    b.canGlide = true;
+    b.crouch = false;
+    this.sfx(Sfx.Pad, p);
+  }
+
+  /** Stoßwelle: alles im Umkreis wegschleudern, ohne Schaden (auch kein Sturzschaden durch den Gleiter) */
+  private impulse(x: number, y: number, z: number): void {
+    const R = 6;
+    this.events.push({ t: 'fx', k: 0, x, y, z });
+    for (const q of this.players) {
+      if (!q.alive || q.body.mode === Mode.Dead || q.body.mode === Mode.Bus || q.body.mode === Mode.Downed) continue;
+      const dx = q.body.x - x,
+        dy = q.body.y + 0.9 - y,
+        dz = q.body.z - z;
+      const d = Math.hypot(dx, dy, dz);
+      if (d > R) continue;
+      if (q.body.mode === Mode.Vehicle) continue;
+      const k = 24 * (1 - (d / R) * 0.45);
+      const h = Math.hypot(dx, dz) || 1;
+      q.body.vx = (dx / h) * k * 0.9;
+      q.body.vz = (dz / h) * k * 0.9;
+      q.body.vy = 13;
+      q.body.mode = Mode.Air;
+      q.body.canGlide = true;
+    }
+    for (const v of this.vehicles) if (v.alive && Math.hypot(v.x - x, v.z - z) < R) v.vy = 9;
+  }
+
+  private throwGrenade(p: Player, wid = GRENADE_ID): void {
     const ray = this.aimRay(p);
     const sp = 22;
     this.projectiles.push({
       id: this.nextProjId++,
       owner: p.id,
-      weapon: GRENADE_ID,
+      weapon: wid,
       x: ray.ex,
       y: ray.ey + 0.2,
       z: ray.ez,
       vx: ray.dx * sp + p.body.vx * 0.5,
       vy: ray.dy * sp + 5,
       vz: ray.dz * sp + p.body.vz * 0.5,
-      fuse: 2.6,
+      fuse: wid === GRENADE_ID ? 2.6 : 1.4,
       alive: true,
       rarity: 1,
     });
@@ -1453,16 +1736,44 @@ export class Match {
     }
   }
 
-  /** Ausgeschiedenen Spieler über dem Teamkameraden absetzen: freier Fall, Gleiter, Spitzhacke und Pistole. */
+  /** Automatische Rückkehr (Modi Neustart und Live-Insel) */
+  private stepRespawn(): void {
+    for (const p of this.players) {
+      if (!p.respawnAt || p.alive || this.time < p.respawnAt || this.phase !== Phase.Play) continue;
+      if (this.rules.respawn === 'team') {
+        const mate = this.players.find((q) => q.team === p.team && q.alive && q.body.mode !== Mode.Downed);
+        if (!mate) continue; // Team ist komplett ausgeschieden oder liegt am Boden
+        p.respawnAt = 0;
+        this.reboot(p, mate);
+      } else {
+        p.respawnAt = 0;
+        this.dropIn(p);
+        this.events.push({ t: 'revived', pid: p.id, by: p.id });
+      }
+    }
+  }
+
+  /** Ausgeschiedenen Spieler über dem Teamkameraden absetzen. */
   reboot(p: Player, anchor: Player): void {
-    const b = p.body;
     const a = this.rng.next() * Math.PI * 2;
-    b.x = clamp(anchor.body.x + Math.cos(a) * 6, 20, MAP_SIZE - 20);
-    b.z = clamp(anchor.body.z + Math.sin(a) * 6, 20, MAP_SIZE - 20);
+    this.airdrop(p, anchor.body.x + Math.cos(a) * 6, anchor.body.z + Math.sin(a) * 6);
+    this.events.push({ t: 'revived', pid: p.id, by: anchor.id });
+  }
+
+  /** Neu in der Luft absetzen: freier Fall, Gleiter, Spitzhacke und Pistole (oder Startausrüstung). */
+  private airdrop(p: Player, x: number, z: number): void {
+    const b = p.body;
+    b.x = clamp(x, 20, MAP_SIZE - 20);
+    b.z = clamp(z, 20, MAP_SIZE - 20);
     b.y = Math.max(this.world.terrain.height(b.x, b.z), WATER_LEVEL) + 90;
     b.vx = b.vy = b.vz = 0;
     b.mode = Mode.Freefall;
     b.canGlide = true;
+    b.stam = 100;
+    b.tired = false;
+    p.place = 0;
+    p.over = this.rules.overshield ? OVERSHIELD : 0;
+    this.botBrains.delete(p.id);
     p.alive = true;
     p.hp = MAX_HP;
     p.shield = 0;
@@ -1475,8 +1786,9 @@ export class Match {
     p.ammo[WEAPONS[0]!.ammo] = 36;
     p.mats = [0, 0, 0];
     p.lastAttacker = -1;
+    p.assistBy.clear();
     p.queue.length = 0;
-    this.events.push({ t: 'revived', pid: p.id, by: anchor.id });
+    this.startGear(p);
   }
 
   /** Versorgungskiste über einem zufälligen Punkt im Zielkreis abwerfen. */
@@ -1502,7 +1814,20 @@ export class Match {
     this.events.push({ t: 'pieceAdd', p: piece });
   }
 
+  /** Verdeckt eine Rauchwolke die Sicht zwischen zwei Punkten? */
+  smokeBetween(ax: number, az: number, bx: number, bz: number): boolean {
+    for (const s of this.smokes) {
+      if (s.until < this.time) continue;
+      const dx = bx - ax,
+        dz = bz - az;
+      const t = clamp(((s.x - ax) * dx + (s.z - az) * dz) / (dx * dx + dz * dz || 1), 0, 1);
+      if (Math.hypot(ax + dx * t - s.x, az + dz * t - s.z) < SMOKE_R * 0.85) return true;
+    }
+    return false;
+  }
+
   private stepProjectiles(): void {
+    while (this.smokes.length && this.smokes[0]!.until < this.time) this.smokes.shift();
     for (const pr of this.projectiles) {
       if (!pr.alive) continue;
       if (pr.weapon === SUPPLY_DROP) {
@@ -1510,8 +1835,9 @@ export class Match {
         continue;
       }
       pr.fuse -= DT;
-      const grenade = pr.weapon === GRENADE_ID;
-      const pw = WEAPONS[pr.weapon]!;
+      const gad = pr.weapon === Gadget.Impulse || pr.weapon === Gadget.Smoke;
+      const grenade = pr.weapon === GRENADE_ID || gad;
+      const pw = WEAPONS[gad ? GRENADE_ID : pr.weapon]!;
       if (grenade) pr.vy -= 20 * DT;
       else if (pw.gravity) pr.vy -= pw.gravity * DT;
       const sp = Math.hypot(pr.vx, pr.vy, pr.vz);
@@ -1588,6 +1914,12 @@ export class Match {
 
   private explode(pr: Projectile): void {
     pr.alive = false;
+    if (pr.weapon === Gadget.Impulse) return this.impulse(pr.x, pr.y, pr.z);
+    if (pr.weapon === Gadget.Smoke) {
+      this.smokes.push({ x: pr.x, y: pr.y, z: pr.z, until: this.time + SMOKE_TIME });
+      this.events.push({ t: 'fx', k: 1, x: pr.x, y: pr.y, z: pr.z });
+      return;
+    }
     const w = WEAPONS[pr.weapon]!;
     const R = pr.weapon === GRENADE_ID ? 5 : w.blast || 4.2;
     const owner = this.byId.get(pr.owner);
@@ -1647,6 +1979,10 @@ export class Match {
   private heroTick(p: Player): void {
     if (p.abilCd > 0) p.abilCd = Math.max(0, p.abilCd - DT);
     if (p.swapCd > 0) p.swapCd = Math.max(0, p.swapCd - DT);
+    // Überschild und Riftsiegel laden in Kampfpausen auf
+    const calm = this.time - p.combatT;
+    if (this.rules.overshield && !p.npc && p.body.mode !== Mode.Downed && calm > OVERSHIELD_DELAY && p.over < OVERSHIELD) p.over = Math.min(OVERSHIELD, p.over + OVERSHIELD_RATE * DT);
+    if (p.seal && p.body.mode !== Mode.Downed && calm > 5 && p.shield < 50) p.shield = Math.min(50, p.shield + 4 * DT);
     if (p.abilT > 0) {
       p.abilT = Math.max(0, p.abilT - DT);
       if (p.abilT === 0) p.rammed.length = 0;
@@ -1771,6 +2107,8 @@ export class Match {
 
   damage(target: Player, amount: number, attackerId: number, wid: number, head: boolean, cause: Cause, fromX: number, fromZ: number, ignoreShield = false): void {
     if (!target.alive || target.body.mode === Mode.Dead || target.body.mode === Mode.Bus) return;
+    // Treffpunkt: kein Schaden, auch nicht durch Sturz oder Sturm
+    if (this.rules.peace) return;
     const attacker = attackerId >= 0 ? this.byId.get(attackerId) : undefined;
     if (attacker && attacker !== target && attacker.team === target.team) return;
     amount = Math.max(1, Math.round(amount));
@@ -1780,6 +2118,12 @@ export class Match {
       target.bleed -= amount;
     } else {
       let rest = amount;
+      if (!ignoreShield && target.over > 0) {
+        const s = Math.min(target.over, rest);
+        target.over -= s;
+        rest -= s;
+        shieldHit = true;
+      }
       if (!ignoreShield && target.shield > 0) {
         const s = Math.min(target.shield, rest);
         target.shield -= s;
@@ -1791,6 +2135,7 @@ export class Match {
     target.useT = 0;
     target.emote = -1;
     target.swapT = 0;
+    target.selfT = 0;
     if (attacker && attacker !== target) {
       // Kampfsperre fürs Riftecho nur durch Gegner, nicht durch Sturm oder Sturz
       target.combatT = this.time;
@@ -1802,7 +2147,7 @@ export class Match {
       target.lastAttacker = attacker.id;
       target.lastAttackerT = this.time;
       target.assistBy.set(attacker.id, this.time);
-      this.events.push({ t: 'dmg', to: attacker.id, target: target.id, amt: amount, head, shield: shieldHit && target.shield > 0, x: b.x, y: b.y + 1.9, z: b.z });
+      this.events.push({ t: 'dmg', to: attacker.id, target: target.id, amt: amount, head, shield: shieldHit && target.shield + target.over > 0, x: b.x, y: b.y + 1.9, z: b.z });
     }
     this.events.push({ t: 'hurt', to: target.id, fx: fromX, fz: fromZ, amt: amount });
 
@@ -1814,7 +2159,7 @@ export class Match {
       target.hp = 0;
       // Teamkameraden noch stehend? → niederschlagen
       const mates = this.players.some((q) => q !== target && q.team === target.team && q.alive && q.body.mode !== Mode.Downed && q.body.mode !== Mode.Dead);
-      if (mates && cause !== Cause.Zone && b.mode !== Mode.Swim) {
+      if (mates && !target.npc && cause !== Cause.Zone && b.mode !== Mode.Swim) {
         this.knock(target, attacker ? attacker.id : -1, wid, head, cause);
       } else {
         this.eliminate(target, attacker ? attacker.id : target.lastAttackerT > this.time - 10 ? target.lastAttacker : -1, wid, head, cause);
@@ -1846,7 +2191,16 @@ export class Match {
     p.body.mode = Mode.Dead;
     p.emote = -1;
     const k = killer >= 0 && killer !== p.id ? this.byId.get(killer) : undefined;
-    if (k) k.stats.kills++;
+    p.over = 0;
+    p.deaths++;
+    if (k && !p.npc) k.stats.kills++;
+    if (k) {
+      const reward = p.npc === 1 ? 150 : p.npc ? 30 : 40;
+      k.coins = Math.min(999, k.coins + reward);
+      if (p.npc === 1) k.seal = true;
+      // Live-Insel: Ausschaltung gibt Schild zurück, damit die Runde schnell bleibt
+      if (this.rules.respawn === 'always') k.shield = Math.min(MAX_SHIELD, k.shield + 35);
+    }
     for (const [aid, t] of p.assistBy) if (aid !== killer && t > this.time - 15) this.byId.get(aid)!.stats.assists++;
     this.events.push({ t: 'feed', killer: k ? k.id : -1, victim: p.id, w: wid, head, knock: false, cause });
     // Inventar fallen lassen
@@ -1861,10 +2215,17 @@ export class Match {
     p.mats.forEach((m, i) => {
       if (m > 0) drops.push({ kind: DropKind.Material, id: i, rarity: 0, qty: m });
     });
+    if (p.npc === 1) drops.push({ kind: DropKind.Item, id: 23, rarity: 2, qty: 2 }, { kind: DropKind.Item, id: Gadget.Rift, rarity: 4, qty: 1 });
+    if (p.coins > 0 && !this.rules.peace) drops.push({ kind: DropKind.Coin, id: 0, rarity: 4, qty: Math.min(200, p.coins) });
+    p.coins = 0;
+    p.seal = false;
     if (p.body.y > WATER_LEVEL - 1.5) this.dropAround(p, drops);
     // Riftsplitter für den Wiedereinstieg (nur im Team, solange der Sturm noch weit ist)
     p.rebootAt = 0;
-    if (this.cfg.teamSize > 1 && this.zone.phase <= REBOOT_MAX_PHASE && this.players.some((q) => q !== p && q.team === p.team && q.alive)) {
+    const R = this.rules;
+    if (R.respawn === 'always' && cause !== Cause.Leave) p.respawnAt = this.time + R.respawnDelay;
+    else if (R.respawn === 'team' && cause !== Cause.Leave && this.zone.phase < R.respawnUntil) p.respawnAt = this.time + R.respawnDelay + this.zone.phase * 4;
+    if (R.respawn === 'none' && !p.npc && this.cfg.teamSize > 1 && this.zone.phase <= REBOOT_MAX_PHASE && this.players.some((q) => q !== p && q.team === p.team && q.alive)) {
       const g = Math.max(this.world.groundAt(p.body.x, p.body.z, 0.3, p.body.y + 0.5).h, WATER_LEVEL);
       this.spawnItem({ kind: DropKind.Card, id: p.id, rarity: 4, qty: 1 }, p.body.x, g + 0.05, p.body.z).expires = this.time + CARD_TTL;
     }
@@ -1872,6 +2233,7 @@ export class Match {
     p.slots[0] = { id: 100, rarity: 0, qty: 0 };
     p.ammo = [0, 0, 0, 0, 0];
     p.mats = [0, 0, 0];
+    if (p.npc || R.respawn === 'always') return;
     // Team ausgeschieden?
     const teamAlive = this.players.some((q) => q.team === p.team && q.alive && q.body.mode !== Mode.Downed);
     if (!teamAlive) {
@@ -1886,6 +2248,7 @@ export class Match {
           this.events.push({ t: 'feed', killer: k ? k.id : -1, victim: q.id, w: wid, head: false, knock: false, cause: Cause.Bleed });
         }
         q.place = place;
+        q.respawnAt = 0;
         this.events.push({ t: 'elim', pid: q.id, place, killer: k ? k.id : -1 });
       }
       this.teamsAlive--;
@@ -2103,7 +2466,7 @@ export class Match {
   private zoneDamage(): void {
     const z = this.zone;
     for (const p of this.players) {
-      if (!p.alive || p.body.mode === Mode.Bus || p.body.mode === Mode.Dead) continue;
+      if (!p.alive || p.npc || p.body.mode === Mode.Bus || p.body.mode === Mode.Dead) continue;
       if (!outsideZone(z, p.body.x, p.body.z)) {
         p.zoneAcc = 0;
         continue;
@@ -2121,8 +2484,12 @@ export class Match {
 
   private checkEnd(): void {
     if (this.phase === Phase.Ended) return;
+    if (this.rules.respawn === 'always') {
+      if (this.zone.timer <= 0) this.endRound();
+      return;
+    }
     const teams = new Set<number>();
-    for (const p of this.players) if (p.alive) teams.add(p.team);
+    for (const p of this.players) if (p.alive && !p.npc) teams.add(p.team);
     if (teams.size <= 1) {
       this.phase = Phase.Ended;
       this.winnerTeam = teams.size === 1 ? [...teams][0]! : -1;
@@ -2135,9 +2502,24 @@ export class Match {
     }
   }
 
+  /** Punkte der Live-Insel: Ausschaltungen zählen am meisten, Tode kosten nichts */
+  score(p: Player): number {
+    return p.stats.kills * 100 + p.stats.assists * 30 + Math.round(p.stats.damage * 0.1) + p.stats.chests * 10;
+  }
+
+  /** Runde nach Zeit beenden (Live-Insel): Platz nach Punkten */
+  private endRound(): void {
+    const order = this.players.filter((p) => !p.npc).sort((a, b) => this.score(b) - this.score(a));
+    order.forEach((p, i) => (p.place = i + 1));
+    this.phase = Phase.Ended;
+    this.winnerTeam = order[0]?.team ?? -1;
+    this.buildResults();
+    this.events.push({ t: 'phase', phase: Phase.Ended }, { t: 'end', winnerTeam: this.winnerTeam });
+  }
+
   buildResults(): void {
     const endTick = this.tick;
-    this.results = this.players.map((p) => ({
+    this.results = this.players.filter((p) => !p.npc).map((p) => ({
       id: p.id,
       name: p.name,
       team: p.team,
@@ -2154,6 +2536,7 @@ export class Match {
       chests: p.stats.chests,
       distance: Math.round(p.stats.distance),
       won: p.team === this.winnerTeam,
+      ...(this.rules.respawn === 'always' ? { score: this.score(p) } : {}),
     }));
   }
 
@@ -2167,7 +2550,7 @@ export class Match {
   /** Liste der noch nicht ausgeschiedenen Spieler. */
   aliveCount(): number {
     let n = 0;
-    for (const p of this.players) if (p.alive) n++;
+    for (const p of this.players) if (p.alive && !p.npc) n++;
     return n;
   }
 

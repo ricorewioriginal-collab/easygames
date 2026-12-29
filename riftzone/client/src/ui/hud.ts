@@ -10,6 +10,8 @@ import { fmtTime, h, hex } from '../core/dom';
 import { keyLabel, rarityColor, settings } from '../core/settings';
 import { weaponIcon } from '../render/weaponicons';
 import { icon, itemIcon } from './icons';
+import { isLive, rulesOf, type ModeId } from '../../../shared/src/modes';
+import { gadget } from '../../../shared/src/items';
 
 export interface MateInfo {
   id: number;
@@ -45,6 +47,11 @@ export interface HudData {
   bus: { x0: number; z0: number; x1: number; z1: number } | null;
   marker: { x: number; z: number } | null;
   matesPos: { x: number; z: number; id: number }[];
+  mode: ModeId;
+  /** von wem zuletzt ausgeschaltet (Rückkehr-Anzeige) */
+  respawnBy: string;
+  /** echte Mitspieler auf der Live-Insel */
+  board: { name: string; me: boolean }[] | null;
 }
 
 export class Hud {
@@ -78,7 +85,13 @@ export class Hud {
     E.ring = h('div', { class: 'ring', html: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="4"/><circle class="fg" cx="20" cy="20" r="17" fill="none" stroke="#3ff2ff" stroke-width="4" stroke-dasharray="106.8" stroke-dashoffset="106.8"/></svg>' }, h('div', { class: 'lbl' }));
     E.hp = h('div', { class: 'vbar hp' }, h('u', { html: icon('cross') }), h('i'), h('span'));
     E.sh = h('div', { class: 'vbar sh' }, h('u', { html: icon('shield') }), h('i'), h('span'));
-    E.vitals = h('div', { class: 'vitals' }, E.sh, E.hp);
+    E.over = h('div', { class: 'vbar ov' }, h('u'), h('i'));
+    E.stam = h('div', { class: 'stam' }, h('i'));
+    E.seal = h('div', { class: 'seal', title: 'Riftsiegel: Schild lädt sich auf', html: icon('hero') });
+    E.vitals = h('div', { class: 'vitals' }, E.stam, E.over, E.sh, E.hp, E.seal);
+    E.coins = h('div', { class: 'coins', html: icon('coin') }, h('b', null, '0'));
+    E.respawn = h('div', { class: 'respawn' });
+    E.board = h('div', { class: 'board' });
     E.hotbar = h('div', { class: 'hotbar' });
     for (let i = 0; i < 6; i++) {
       const s = h('div', { class: 'slot tap', onclick: () => this.onSlotTap?.(i) });
@@ -103,7 +116,9 @@ export class Hud {
       { class: 'hud' },
       E.vig,
       E.tags,
-      h('div', { class: 'mini' }, this.mini, E.zone, h('div', { class: 'counts' }, E.alive, E.kills)),
+      h('div', { class: 'mini' }, this.mini, E.zone, h('div', { class: 'counts' }, E.alive, E.kills, E.coins)),
+      E.board,
+      E.respawn,
       E.compass,
       E.team,
       E.feed,
@@ -151,7 +166,8 @@ export class Hud {
     } else if (z) {
       const out = Math.hypot(d.x - z.cx, d.z - z.cz) > z.r;
       const dist = Math.max(0, Math.hypot(d.x - z.tx, d.z - z.tz) - z.tr);
-      const txt = z.phase >= 7 ? 'Letzte Zone' : z.shrinking ? `${d.touch ? '' : 'Sturm zieht zu '}${fmtTime(z.timer)}` : `${d.touch ? '' : 'Sturm in '}${fmtTime(z.timer)}`;
+      const live = isLive(d.mode);
+      const txt = live ? `${d.touch ? '' : 'Runde '}${fmtTime(z.timer)}` : z.phase >= 7 ? 'Letzte Zone' : z.shrinking ? `${d.touch ? '' : 'Sturm zieht zu '}${fmtTime(z.timer)}` : `${d.touch ? '' : 'Sturm in '}${fmtTime(z.timer)}`;
       zs.textContent = txt + (dist > 5 ? ` · ${Math.round(dist)} m` : '');
       E.zone.classList.toggle('shrinking', z.shrinking);
       zs.classList.toggle('storm-warn', out);
@@ -159,6 +175,25 @@ export class Hud {
     }
     (E.alive.lastElementChild as HTMLElement).textContent = String(d.alive);
     (E.kills.lastElementChild as HTMLElement).textContent = String(s?.kills ?? 0);
+    (E.coins.lastElementChild as HTMLElement).textContent = String(s?.coins ?? 0);
+    E.coins.style.display = d.mode === 'meet' ? 'none' : '';
+    // Live-Insel: wer ist da?
+    const bk = d.board ? d.board.map((b) => b.name).join('|') + (s?.score ?? 0) : '';
+    if (E.board.dataset.k !== bk) {
+      E.board.dataset.k = bk;
+      E.board.innerHTML = d.board ? `<b class="on">${icon('live')} LIVE ${d.board.length}</b>` : '';
+      if (d.board) for (const b of d.board.slice(0, 5)) E.board.append(h('span', { class: b.me ? 'me' : '' }, b.name, b.me && d.mode === 'live' ? h('em', null, String(s?.score ?? 0)) : ''));
+    }
+    // Rückkehr
+    const back = s && !s.alive && (s.respawn > 0 || (rulesOf({ mode: d.mode }).respawn === 'team' && !s.place));
+    E.respawn.style.display = back ? '' : 'none';
+    if (back) {
+      const t = s!.respawn > 0 ? `Zurück in ${Math.ceil(s!.respawn)}` : 'Warte auf dein Team …';
+      if (E.respawn.dataset.k !== t) {
+        E.respawn.dataset.k = t;
+        E.respawn.replaceChildren(h('b', null, t), d.respawnBy ? h('small', null, `Ausgeschaltet von ${d.respawnBy}`) : '');
+      }
+    }
     // Kompass
     const deg = ((((-d.yaw * 180) / Math.PI) % 360) + 360) % 360;
     (E.compass.firstElementChild as HTMLElement).style.left = `${(E.compass.clientWidth || 300) / 2 - deg * 3}px`;
@@ -193,6 +228,9 @@ export class Hud {
       } else if (s.reviveT > 0) {
         prog = s.reviveT / 5;
         lbl = 'Wiederbeleben';
+      } else if (s.selfT > 0) {
+        prog = s.selfT / 4;
+        lbl = 'Notfallset';
       }
     }
     E.ring.style.display = prog >= 0 ? '' : 'none';
@@ -213,6 +251,13 @@ export class Hud {
       (E.sh.children[1] as HTMLElement).style.width = `${s.shield}%`;
       (E.sh.lastElementChild as HTMLElement).textContent = `${Math.ceil(s.shield)}`;
       E.sh.style.display = downed ? 'none' : '';
+      const maxOv = 50;
+      E.over.style.display = !downed && (rulesOf({ mode: d.mode }).overshield || s.over > 0) ? '' : 'none';
+      (E.over.children[1] as HTMLElement).style.width = `${Math.min(100, (s.over / maxOv) * 100)}%`;
+      E.stam.style.opacity = s.body.stam < 99 && !downed ? '1' : '0';
+      E.stam.classList.toggle('low', s.body.tired);
+      (E.stam.firstElementChild as HTMLElement).style.width = `${s.body.stam}%`;
+      E.seal.style.display = s.seal ? '' : 'none';
       this.updateSlots(s, d);
     }
     // Team
@@ -232,7 +277,7 @@ export class Hud {
       );
     }
     // Zuschauen
-    if (d.spectating) {
+    if (d.spectating && !back) {
       E.spect.style.display = '';
       const k = 'sp:' + d.spectating;
       if (E.spect.dataset.k !== k) {
@@ -290,7 +335,7 @@ export class Hud {
       E.ammo.innerHTML = `${cur.qty}<small>${s.ammo[w.ammo]}</small>`;
       E.ammo.title = AMMO_NAMES[w.ammo]!;
     } else E.ammo.innerHTML = '';
-    const cn = !s.build && cur && cur.id >= 0 && s.sel > 0 ? (w?.name ?? consumable(cur.id)?.name ?? '') : '';
+    const cn = !s.build && cur && cur.id >= 0 && s.sel > 0 ? (w?.name ?? consumable(cur.id)?.name ?? gadget(cur.id)?.name ?? '') : '';
     E.weap.textContent = cn;
     E.weap.style.color = cn ? hex(rarityColor(cur!.rarity, settings.data.colorblind)) : '';
     // Bauleiste

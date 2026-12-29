@@ -42,14 +42,15 @@ export interface ZoneState {
   dps: number;
 }
 
-export function newZone(): ZoneState {
-  const r0 = ISLAND_RADIUS * 1.45;
-  return { phase: -1, shrinking: false, timer: 0, cx: MAP_CENTER, cz: MAP_CENTER, r: r0, fx: MAP_CENTER, fz: MAP_CENTER, fr: r0, tx: MAP_CENTER, tz: MAP_CENTER, tr: r0, dps: 1 };
+export function newZone(cx = MAP_CENTER, cz = MAP_CENTER, r0 = ISLAND_RADIUS * 1.45): ZoneState {
+  return { phase: -1, shrinking: false, timer: 0, cx, cz, r: r0, fx: cx, fz: cz, fr: r0, tx: cx, tz: cz, tr: r0, dps: 1 };
 }
 
 /** Nächsten Zielkreis innerhalb des aktuellen wählen – möglichst auf Land. */
 function pickTarget(z: ZoneState, def: ZonePhaseDef, rng: Rng, terrain: Terrain): void {
-  const maxOff = Math.max(0, z.r - def.radius);
+  // kleine Spielfelder: Zielkreis passt immer in den aktuellen
+  const radius = Math.min(def.radius, z.r * 0.65);
+  const maxOff = Math.max(0, z.r - radius);
   for (let tries = 0; tries < 30; tries++) {
     const a = rng.next() * Math.PI * 2;
     const d = Math.sqrt(rng.next()) * maxOff * (z.phase <= 0 ? 0.55 : 0.9);
@@ -61,7 +62,7 @@ function pickTarget(z: ZoneState, def: ZonePhaseDef, rng: Rng, terrain: Terrain)
       break;
     }
   }
-  z.tr = def.radius;
+  z.tr = radius;
 }
 
 /** Zone um dt weiterführen. scale < 1 beschleunigt alle Zeiten. */
