@@ -1,7 +1,7 @@
 // Schaubild: jedes Gebiet (Stadt, Route, Wahrzeichen) und optional ein Kampf dort, dazu eine Fehlerprüfung.
 // Run: node tests/e2e/regions.mjs <ordner> [0,1,2…] [profil] [breite] [höhe] [stunde] [views]
 import { startSeeded } from './helpers.mjs';
-const [dir, list = '', profile = 'high', w = 960, h = 540, hour = 11, viewArg = 'town,route,mark'] = process.argv.slice(2);
+const [dir = '/tmp/taschi-regions', list = '', profile = 'high', w = 960, h = 540, hour = 11, viewArg = 'town,route,mark'] = process.argv.slice(2);
 const ids = list ? list.split(',').map(Number) : [...Array(16).keys()];
 const t = await startSeeded({ width: +w, height: +h, touch: process.env.TOUCH === '1' }, (s) => { for (let r = 0; r < 17; r++) s.trainers['amb_' + r] = true; });
 const { page, errors, close } = t;
