@@ -29,7 +29,7 @@ if (JOIN) {
   // Figuren: Lader + gemeinsame easygames-Figuren + Figuren-Liste aller Spiele (fehlt etwas, läuft das Spiel trotzdem)
   await Promise.all(['../vendor/three-r128-gltfloader.js', '../easyclash/js/roster.js'].map(u => loadScript(u).catch(e => console.warn(e))));
   ui.boot.progress(38, 'Baue das Studio …'); await Promise.race([fontsP, new Promise(r => setTimeout(r, 4000))]); await frame();
-  const { Arena } = await import('./scene.js'), { makePickView, makeThumbs } = await import('./pickview.js'), { createModes } = await import('./modi.js'), { makeFilm } = await import('./film.js');
+  const { Arena } = await import('./scene.js'), { makePickView, makeThumbs } = await import('./pickview.js'), { createModes, checkpoint } = await import('./modi.js'), { makeFilm } = await import('./film.js');
   let booting = true; const texDone = new Promise(res => { const M = window.THREE.DefaultLoadingManager; M.onProgress = (u, n, total) => { if (booting) ui.boot.progress(60 + 38 * n / total, `Lade Läufer und Logos (${n}/${total}) …`); }; M.onLoad = () => res(); setTimeout(res, 8000); });
   const arena = new Arena($('cv'), Array.from({ length: 16 }, (_, i) => `logos/${String(i + 1).padStart(2, '0')}.png`));
   addEventListener('resize', () => arena.resize());
@@ -110,7 +110,7 @@ if (JOIN) {
   }
   let r3 = false; const camPad = dt => { for (const gp of (navigator.getGamepads ? navigator.getGamepads() : [])) { if (!gp) continue; const ax = gp.axes[2] || 0, ay = gp.axes[3] || 0, b = !!(gp.buttons[11] && gp.buttons[11].pressed);
     if (Math.abs(ax) > 0.2 || Math.abs(ay) > 0.2) arena.camMove(-ax * dt * 2.4, ay * dt * 1.6); if (b && !r3) arena.resetCam(); r3 = b; } };
-  const padOn = v => { if (!v) tips.hide(); $('pad').hidden = !v; $('game').classList.toggle('pl', v); if (!v) { stk.reset(); jumpUp(); duckUp(); grabUp(); grabBtn.classList.remove('ready'); touchM = stickM = 0; } };
+  const padOn = v => { if (!v) tips.hide(); const bu = !!(G && G.mode === 'burg'), st = bu && modes.active && modes.active.id === 'sturm'; $('game').classList.toggle('burg', bu); $('pad').querySelector('.duck span:last-child').textContent = bu ? 'Hechten' : 'Ducken'; $('pad').querySelector('.main span:last-child').textContent = st ? 'Spritzen' : 'Springen'; $('pad').hidden = !v; $('game').classList.toggle('pl', v); if (!v) { stk.reset(); jumpUp(); duckUp(); grabUp(); grabBtn.classList.remove('ready'); touchM = stickM = 0; } };
   let padM = 0; const readInput = () => { const m = keys | touchM | stickM | padM | (G ? phoneM[G.cur] : 0); return { l: m & 1, r: m & 2, j: m & 4, d: m & 8, g: m & 16 }; };
 
   // ------------------------------------------------------------ Pausemenü (Esc, ☰, Start am Gamepad): hält den Lauf an
@@ -264,7 +264,7 @@ if (JOIN) {
 
   async function turn(tok, ci, pi, runs, leader, crs) {
     const A = async p => { const v = await p; if (tok !== token) throw ABORT; return v; };
-    const course = crs || COURSES[ci]; commentator.stop(); D=null; G.course = course; G.cur = pi; G.phase = 'ready'; G.say = ''; phoneM[pi] = 0; updateTop(); show('game'); padOn(false); $('clock').textContent = fmtTime(0);
+    const course = crs || COURSES[ci]; commentator.stop(); D=null; G.course = course; G.cur = pi; G.phase = 'ready'; G.half = false; G.engel = null; G.say = ''; phoneM[pi] = 0; updateTop(); show('game'); padOn(false); $('clock').textContent = fmtTime(0);
     loadScene(course); look(pi); G.sim = null; let ghost = null; if (G.mode === 'train') { const b = bests()[ci]; ghost = b ? b.g : null; } else if (leader && leader.g) ghost = leader.g; G.ghost = ghost; arena.setGhost(ghost);
     push(); Music.play('mus-lauf'); Music.crowd(0.5); if (G.mode === 'show' && !G.opened) { G.opened = 1; await A(film.opening(course, SFX)); }
     const ph = hasPhone(pi);
@@ -289,6 +289,7 @@ if (JOIN) {
           if (sim.t >= MAXT && !sim.finished) sim.dead = 'time';
           if (sim.wallTries !== wt) { wt = sim.wallTries; ui.rumble(0.5, 0.6, 160); if (wt < 3) { big(`Versuch ${wt + 1} von 3 · mehr Anlauf!`, 'sm', 1300); commentator.say(Math.random() < 0.5 ? 'wall_slow' : wt === 1 ? 'wall_try2' : 'wall_try3', { priority: true }); } }
         }
+        if (sim.dead === 'water' && G.engel) { const q = checkpoint(course, sim.x), f = new Sim(course); G.engel = null; G.half = true; f.t = sim.t; f.x = f.px = q.x; f.y = f.py = q.y; f.collect(); arena.splash(sim.x); SFX.splash(0.7); Object.assign(sim, f); hits = grabs = wt = 0; prevG = true; acc = 0; big('SCHUTZENGEL!', 'sm', 1400); SFX.punkt(0.7); }
         const rc = sim.reachable(); if (rc !== reach) { reach = rc; grabBtn.classList.toggle('ready', !!rc); }
         G.alpha = acc / DT; $('clock').textContent = fmtTime(sim.t);
         if (sim.dead || sim.finished) { G.tick = null; done({ finished: sim.finished, time: sim.t, dist: sim.dist, dead: sim.dead }); }
@@ -301,7 +302,7 @@ if (JOIN) {
     if (G.mode === 'show' && res.finished) { await A(sleep(250)); await A(film.finish(sim.x, sim.y, fmtTime(res.time), leader && res.time < leader.t || !leader && runs.some(Boolean))); } else if (res.dead === 'water') { await A(film.fall(sim.x)); await A(sleep(500)); } else await A(sleep(1700)); return res;
   }
 
-  const bestUpdate = (ci, res, name) => { if (!res.finished) return false; const b = bests(); if (!b[ci] || res.time < b[ci].t) { b[ci] = { t: Math.round(res.time * 100) / 100, n: name, g: res.g }; store.set('fpBest3', b); return true; } return false; };
+  const bestUpdate = (ci, res, name) => { if (!res.finished || G.half) return false; const b = bests(); if (!b[ci] || res.time < b[ci].t) { b[ci] = { t: Math.round(res.time * 100) / 100, n: name, g: res.g }; store.set('fpBest3', b); return true; } return false; };
 
   async function coroutine(tok, mode) {
     const A = async p => { const v = await p; if (tok !== token) throw ABORT; return v; };
@@ -391,6 +392,8 @@ if (JOIN) {
   addEventListener('keydown', e => { if ((e.code === 'Escape' || e.code === 'KeyP') && !$('game').hidden && !pending && !paused) { e.preventDefault(); pause(true); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden && G && G.phase === 'run' && !net.on) pause(true); });
   $('bPMus').onclick = () => { SFX.click(); Music.setOn(!Music.on); musUI(); }; const musUI = () => { $('bPMus').textContent = Music.on ? '🎵 Musik: an' : '🎵 Musik: aus'; }; musUI();
-  window.__fp = { modes, net, film, inputs, Music, get paused() { return paused; }, lobby, get G() { return G; }, tips, input: () => readInput(), S, arena, COURSES, ui, vo: commentator, makeCourse, start, loadScene }; requestAnimationFrame(loop);
+  // TikTok-Aktionen (tiktok.js) greifen nur über diese Schnittstelle ein
+  const live = { get on() { return !!G && G.phase === 'run' && !paused; }, get burg() { const m = modes.active; return m && m.kind === 'burg' ? m : null; }, get sims() { const m = modes.active; return m ? (m.kind === 'race' ? m.sims() : []) : G && G.sim ? [G.sim] : []; }, get online() { return net.on; }, gast: modes.gaeste, big };
+  window.__fp = { live, SFX, checkpoint, modes, net, film, inputs, Music, get paused() { return paused; }, lobby, get G() { return G; }, tips, input: () => readInput(), S, arena, COURSES, ui, vo: commentator, makeCourse, start, loadScene }; requestAnimationFrame(loop);
   await texDone; booting = false; ui.boot.ready(() => { show('menu'); ui.menu.show('show'); if (RAUM) { lobby.auto = RAUM; lobby(); } });
 }

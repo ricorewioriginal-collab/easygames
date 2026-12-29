@@ -272,3 +272,6 @@ kbd.gp.x{background:#2a6bd8;border-color:#1b4a99}
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;padding:12px 20px;font-weight:700;animation:b3 .3s both}
 #setup .panel{max-height:94vh;overflow:auto}
 #netzBox .fld>input{flex:none;height:46px;width:100%}#netzBox .info{overflow-wrap:break-word;word-break:normal;background:none;border:0;text-align:center}
+@media (orientation:portrait) and (max-width:560px){#pad .acts{grid-template-columns:auto auto;grid-template-areas:"m s" "g j" "d j";gap:6px 10px}#pad .act{--s:clamp(54px,15vmin,66px)}#pad .act.main{--s:clamp(96px,30vmin,128px)}}
+.top .rinfo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}@media (max-width:480px){.top .rinfo{min-width:92px}.top{gap:5px}.top .rinfo b{font-size:15px}}
+#game.burg #pad .act.grab{display:none}#game.burg #pad .acts{grid-template-columns:auto auto;grid-template-areas:"m s" "d j"}

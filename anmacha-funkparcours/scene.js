@@ -214,7 +214,7 @@ export class Arena {
   follow(cc, x, y, vx, dt, asp, run) {
     const L = this.lens(asp), back = this.view === 'back', cam = this.cam, halfW = Math.tan(L.fov * Math.PI / 360) * L.dist * asp, lead = Math.min(2.8, halfW * 0.36);
     const sp = (p, v, t, w) => { const f = 1 + 2 * dt * w + 1.48 * w * w * dt * dt, nv = (v + dt * w * w * (t - p)) / f; return [p + nv * dt, nv]; };
-    [cc.cx, cc.cvx] = sp(cc.cx, cc.cvx, x + lead + vx * Math.min(0.15, halfW * 0.02), 5.5); [cc.cy, cc.cvy] = sp(cc.cy, cc.cvy, Math.max(y, 0.8) + 1.0, 4.2);
+    [cc.cx, cc.cvx] = sp(cc.cx, cc.cvx, x + lead + vx * (asp < 1 ? 0.36 : Math.min(0.15, halfW * 0.02)), 5.5); [cc.cy, cc.cvy] = sp(cc.cy, cc.cvy, Math.max(y, 0.8) + 1.0, 4.2);
     const sk = this.shake, sx = Math.sin(this.time * 37) * sk * 0.5 + Math.sin(this.time * 0.7) * 0.03, sy = Math.sin(this.time * 29 + 1.3) * sk * 0.5 + Math.sin(this.time * 0.9) * 0.02, tgt = this._t || (this._t = V3(0, 0, 0)), off = this._o || (this._o = V3(0, 0, 0));
     if (back) { cam.position.set(cc.cx - (L.port ? 7.0 : 5.4) - 2.9 + sx, cc.cy + (L.port ? 2.3 : 1.6) + sy, 1.0); tgt.set(cc.cx + 3.6, cc.cy - 0.35, -0.15); let lift = 0; const px = cam.position.x; for (const o of this.course ? this.course.o : []) if (o.k === 'plat' && px > o.x - 1.2 && px < o.x + o.w + 1.2) lift = Math.max(lift, o.y + 0.9 - cam.position.y); cc.lift = damp(cc.lift, lift, 6, dt); cam.position.y += Math.max(0, cc.lift); }
     else { cam.position.set(cc.cx - 2.5 + sx, cc.cy + 1.2 + sy, L.dist); tgt.set(cc.cx + 0.1, cc.cy - 0.12, -0.2); }
