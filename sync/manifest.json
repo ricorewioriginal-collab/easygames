@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "d568626eae1f",
- "generated": "2026-12-29T03:14:17+01:00",
- "commit": "63cabfbb06c522f3fab3454d08b740b47f8302c8",
+ "version": "3327f7011b0f",
+ "generated": "2026-12-29T14:35:23+01:00",
+ "commit": "4009756a811f37b8c1f071062798c24ea956828c",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -7852,869 +7852,1189 @@
    "h": "1ee209e94f768166d6eef56f6c5b67b8da1b0e8aded702116d7ed6c4dbe2f816"
   },
   {
-   "p": "anmacha-quest-rpg/anleitung.html",
-   "s": 17743,
-   "h": "efd43718a61552ff8240e4e7b4d9d23bbdc21db6248aad013132fabd4b4619cb"
+   "p": "anmacha-quest-rpg/assets/fonts/OFL-Cardo.txt",
+   "s": 4372,
+   "h": "8e28b778b6e1a7ff9ca72f4dee2d53120aa2856dc1bfd0be44307e365b0e45bb"
   },
   {
-   "p": "anmacha-quest-rpg/assets/cinzel-latin-700-normal-C-gK7hA8.woff",
-   "s": 17524,
-   "h": "83ea41e439a253b4d436cc895d07a0d47f714c4816a23e86df35c442eddffafb"
+   "p": "anmacha-quest-rpg/assets/fonts/OFL-FiraSans.txt",
+   "s": 4370,
+   "h": "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd"
   },
   {
-   "p": "anmacha-quest-rpg/assets/cinzel-latin-700-normal-Dkw14w9r.woff2",
-   "s": 15184,
-   "h": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+   "p": "anmacha-quest-rpg/assets/fonts/cardo-400.woff",
+   "s": 34832,
+   "h": "c3885f48f36d332035adeff50cbe11e0c4bfbcc8c11c7a67a123a5ed8ffc8f12"
   },
   {
-   "p": "anmacha-quest-rpg/assets/cinzel-latin-900-normal-BI3z7Tow.woff2",
-   "s": 14804,
-   "h": "87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7"
+   "p": "anmacha-quest-rpg/assets/fonts/cardo-700.woff",
+   "s": 24180,
+   "h": "002da12f2eaf9bb61f41315e5b5bb5e29e22c49d260e4f38a5e3918a62c375a7"
   },
   {
-   "p": "anmacha-quest-rpg/assets/cinzel-latin-900-normal-t_fSDEbn.woff",
-   "s": 17064,
-   "h": "d5d566551cd1e60b0572567c2ed5fd4c24a28d2ee9863cbb58d47bd03afe9d5f"
+   "p": "anmacha-quest-rpg/assets/fonts/fira-500.woff",
+   "s": 46280,
+   "h": "ba64c314ad154720f55ca975382395683871fd6825de0818d65df56d317f9a65"
   },
   {
-   "p": "anmacha-quest-rpg/assets/index-CitjQBdG.css",
-   "s": 417,
-   "h": "950fb90df6cb3745e31e3f7b566090d8e47ffd84f24f3e6b9a0a3d89ab1ea926"
+   "p": "anmacha-quest-rpg/assets/fonts/fira-600.woff",
+   "s": 48280,
+   "h": "b56dd68d83d4b60619a9569bbc446b243e546b0fa72c9fd8ad1fe1fa6121e4c7"
   },
   {
-   "p": "anmacha-quest-rpg/assets/index-D_Z213PD.js",
-   "s": 856044,
-   "h": "096093ed7956f1a61a4717b62edb1676a04d5efd8dda2dcced4f1de0a4c39e25"
+   "p": "anmacha-quest-rpg/assets/fonts/fira-800.woff",
+   "s": 48664,
+   "h": "b9b730cf1daab967d9e2dfb7494ba689933621396bbf0ba4c818071e50526712"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/bat.bin",
+   "s": 286940,
+   "h": "e4dd348dc3bc396b32ede89b6a228765d46d45b7029152c687acc250970daf32"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/beetle.bin",
+   "s": 356344,
+   "h": "7ad5e55727d1630dfe361b96b10803d41e4f6658e46a6aecba5d6db8bcafdbbe"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/boar.bin",
+   "s": 373716,
+   "h": "181a4e6052b6299d801e5d3b9d7f2ec880ddce2753c732eb01820f68f34ca66d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/crab.bin",
+   "s": 306960,
+   "h": "3373e86a33605b9f61b082441c2c68cb560eb801766f3231bc0096d9d0743bfc"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/dornthron.bin",
+   "s": 467196,
+   "h": "678a145ff0f572f6b7a5257eff07349cdbf8f232159c5fe078c00d515800c7ea"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/drake.bin",
+   "s": 676536,
+   "h": "b4cfab098c032bc07563dd221bab0419d5232921c2db360233ba1390b88ac194"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/eye.bin",
+   "s": 301412,
+   "h": "6172cdbe277c973e825479728f3f2373d1dbcac17174c22578502c7958ee516e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/frog.bin",
+   "s": 294412,
+   "h": "6f57d6903542f922dd12ca37ff880a77377fcd85cfcb13fadc17016e6ecac8f5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/frostling.bin",
+   "s": 167784,
+   "h": "a5d2265962f8657735f9afa2c1a16facd6a0f67dd153674be67e15832d1e5545"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/glut1.bin",
+   "s": 337840,
+   "h": "015239030e5da32df7100161f6c15b44e379ad4ca5710f777ed16e5ad560b822"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/glut2.bin",
+   "s": 415156,
+   "h": "270175a82b93f6c75bc9b9ff014b64b0995311ff17055dc4c937b4487f4e2233"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/glut3.bin",
+   "s": 400008,
+   "h": "3aecd2f0760901ff6caf4ea000b7d6ded1efb2281ffd8925d7fec77c06a6d077"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/golem.bin",
+   "s": 357652,
+   "h": "6173eaa66078229631339a5abce2c698ece2660b73422e7e375ededce746e367"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/harpy.bin",
+   "s": 310800,
+   "h": "a1659d4b02fa3a677eb7b614c9d981faba404f2a6434b7c9c2ab31c56c64d1c7"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/herz.bin",
+   "s": 208956,
+   "h": "0a2080a137fa58db620f64cba47356b0807effad7ff4f75ec6540a061fb885ae"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/imp.bin",
+   "s": 322108,
+   "h": "1c8f09faf943157c0d8490e0288be4d74e16d7ac257dfe761aee25c6f0292351"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/jelly.bin",
+   "s": 181344,
+   "h": "f98a65ab960a7bb900ccdd4788af5bf75756256d57466e57c6325ee485ddcbf5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/licht1.bin",
+   "s": 324236,
+   "h": "d2f28204983840f0b8010dab3a35118fb35a588989cf8862346ff5ab45e4f52e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/licht2.bin",
+   "s": 460448,
+   "h": "e4aeeeeb64276a4736e2e2f9e6b5bd8fd90482110262a4551107f1dfebe9e5a6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/licht3.bin",
+   "s": 446616,
+   "h": "af5699b20e0f4c373ce7f309982e2c060ce20139b64b8ec568232528ced792d0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/lizard.bin",
+   "s": 356708,
+   "h": "848166aa7ba6537973f01e440404f1cec54718a2ad86510752f169cbf5f1577f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/maw.bin",
+   "s": 340060,
+   "h": "4032c3181a1a5c6ae6343d6f8c736aa1d147d5642c7b3265c7d8cca599cb05b6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/mimic.bin",
+   "s": 339796,
+   "h": "042b25ff0b3babc9de0babf4a69cbdceeb616458fdfd352d10f186e5e7672063"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/moos1.bin",
+   "s": 344996,
+   "h": "3667bd6b7b5343e3ad70f4c323e7ecc84fa1dc6979498071e3716c2bb2f48f7e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/moos2.bin",
+   "s": 394628,
+   "h": "ac4d3fb19504c0a6515d65d318ee7e483c3bf353b8f421e74a82b9818150147d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/moos3.bin",
+   "s": 384388,
+   "h": "d602d6cee267bc2937ea223abaa7666514154befe488e122e6a1e28d8675d069"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/nihl.bin",
+   "s": 573080,
+   "h": "beed4193365931723422fcd6f712708da3cdbb5bea2f19d9c50bcc29f75fa9f8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/ogre.bin",
+   "s": 313036,
+   "h": "7818bdf4b4de65f1a30e160c5e94ec1365d1b7910b72be803d09a059245a94d3"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/pyrax.bin",
+   "s": 721208,
+   "h": "4b56564f87c61b8eec5b5327125a077ff4839c1ee962a2a0a65284fecbfbbf38"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/schatten1.bin",
+   "s": 339120,
+   "h": "2eb19533e071b178997cb78fc625441b7708484ac8dad543ebcab4cd1307e172"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/schatten2.bin",
+   "s": 424952,
+   "h": "48360f84a50f009e19f10799dd0ca6fb1f50cde83663a8db331f9deffa1a1e65"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/schatten3.bin",
+   "s": 409804,
+   "h": "0131ba04833bdc045219c1f18a7cf6fced19e2c829189e7e890dc799cb38efff"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/scorpion.bin",
+   "s": 346368,
+   "h": "aa9fdff517e9b85b8222f4b78d6931a89a0a9bcd5fa6ba024a88f9c920986f9e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/serpent.bin",
+   "s": 357264,
+   "h": "be8a4398a4797398a82c7cbdaf0c7fc3f671011b30a95f71d398e7447b0bc2d8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/shroom.bin",
+   "s": 359068,
+   "h": "908760e86355d9ba222c57520cc82943a50ed820875610dd02341869d082875b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/slime.bin",
+   "s": 290092,
+   "h": "ffcab262c12ef270ac4980dab35e6c26e66f5a984170ae4d5eaaaa7b4809874c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/spider.bin",
+   "s": 412052,
+   "h": "b1b23bc1e57f9f694a55535eab502e5baa4431fed987c7e4c5aef00dc0c288be"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/stein1.bin",
+   "s": 352964,
+   "h": "07d80c8c39f5fea8a3a15ec21ddab991487ce8041489d8b439345a9d16b5fd52"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/stein2.bin",
+   "s": 420980,
+   "h": "8d2df8e5266ff7032d720049d770e797d1cd62f4c0d1970a9de7133ae7c72207"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/stein3.bin",
+   "s": 416016,
+   "h": "970c8072f9cfd10ed43948f5bb5f167e93e8168c04143c08791201f83627f15d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/sturm1.bin",
+   "s": 339812,
+   "h": "04bc25c9bf13eca70b6f23c0fe73b33260e21622a29afa0a1775a8704fedf04e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/sturm2.bin",
+   "s": 457832,
+   "h": "3978b8fced4bd28d01fc65583cc16ae06b67025ae8274d3f447844e896c5b098"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/sturm3.bin",
+   "s": 440568,
+   "h": "cfbcee9f1abdae4ed8e3d73ce30a2237a51faedb3d9274356a8f84e8f36dab62"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/treant.bin",
+   "s": 455616,
+   "h": "8e55375296374170ba37740e881d0fe229866be5399dd7958b748e6955a165be"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/vorgal.bin",
+   "s": 579272,
+   "h": "ab2fc8800996a5294dec7940a58ef3280f375f2e344ceac98b0e285ffaeb3e9b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/welle1.bin",
+   "s": 389584,
+   "h": "f02926dd22693a806441a90f611d1b7683caeaa8a7de676f5408da9ea9847a80"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/welle2.bin",
+   "s": 427796,
+   "h": "510ec93c8136a9ee6df23dd5367b62facc318ac1b3acb3e8c59ee3cb4a6d8332"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/welle3.bin",
+   "s": 422280,
+   "h": "6155691db90be99014ca3a1526c76e1f0b6762232da221ddf2fce03a2feb35ea"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/wisp.bin",
+   "s": 173780,
+   "h": "bfba43f515d22619cdb642a4f26eb2397df761c4874982b791356d3196dd7d54"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/wolf.bin",
+   "s": 418580,
+   "h": "af21383497c1a41e9f85f27e3cdc7ff20d1dcfc098eb8aafbba8baee237ce1a5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/abschied.mp3",
+   "s": 1762925,
+   "h": "0940dbdeb5c469da750318f1016184ac1f1ebcfa189160a6168ff03983c9ab12"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/abspann.mp3",
+   "s": 3401776,
+   "h": "0e1c1ba4ac40c9b8f87e9171759b0a9db861fe0d09b635ac3bab292cbbe3ba2d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/beitritt.mp3",
+   "s": 221569,
+   "h": "06ab55b57b665ad5a75d58e5f90a58a335f5023ae9a0e953a3db488350802967"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/boss.mp3",
+   "s": 1461326,
+   "h": "2f78a2359fb68d72a4a5d6a4db3ed4ef17abb867861da45d654bd87fc00fc6a6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/ende.mp3",
+   "s": 532305,
+   "h": "54de935a05e0a915610a3a8d7e3fa3e9788ccfcad864d8e19fd5e2b596c1a878"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/fest.mp3",
+   "s": 1679905,
+   "h": "28d99c48451d311120c3877c8a1fd7cf54e08ee5260bb81147b11db2dc494c4c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/finale.mp3",
+   "s": 1900759,
+   "h": "4a7ce740d24469a9045ce6df0da119a8de609e8c49459361339811eaaa60261f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/flug.mp3",
+   "s": 1584961,
+   "h": "527652ff0437c75109381b59eac5b82883fc1083f438064c5c138f5b3d629cf9"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/frost.mp3",
+   "s": 1569802,
+   "h": "6b622a6c0d19eac01cc095f5ca55cf52a573789fa6f16a75a89cda12663f5699"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/fund.mp3",
+   "s": 118327,
+   "h": "2eb75faf2aa101ddd716d33cd554a064fd61ec259479ec85378a336acc8b0327"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/gefahr.mp3",
+   "s": 894251,
+   "h": "8b1dd5272958723e3afb5e175b31fad4f25b93f9223407f91fab2a4513dc4eaa"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/glut.mp3",
+   "s": 1700810,
+   "h": "9a7a9840106b2913427c6d28ad81d6a44b3d6fde39db3cb595bc7702e8bd5815"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/hafenau.mp3",
+   "s": 1263391,
+   "h": "028ba318cf05a90f45970372f84b6964c4465b8b723ccbefe8adb7cf247c1204"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/hoehle.mp3",
+   "s": 1634060,
+   "h": "ed773da567c7ad50383db950e8e5980b2c24378f86d76596ec39d0f73ccd42c3"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/isra.mp3",
+   "s": 1800669,
+   "h": "33da0f172bc5c50a9d4500a6b56e5ab71c21c29bab22acd67671c27c0e7032d4"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/kampf.mp3",
+   "s": 1545535,
+   "h": "f525a7d0d6335591090ac43244507502795991ef1bf3576b0212e74db5b95a62"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/kapsel.mp3",
+   "s": 155465,
+   "h": "7cc1499c21f4b7866f7b82240f11acbcd19b4c809a0919eacad3751ee833a427"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/laenge.json",
+   "s": 444,
+   "h": "c0879cfba0432d424bebbe88620fd3e145507eba0afe97ce11c45218c848be04"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/lindmark.mp3",
+   "s": 1434773,
+   "h": "95f73cebb999f339111a59e09d351cf30ce39f168a0726f38dc6e8369367f878"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/rast.mp3",
+   "s": 242237,
+   "h": "2fda563de3b9a3463934cd20dd996321ecda09f01bd48ffae3c88b44afb4e96b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/ruine.mp3",
+   "s": 1387244,
+   "h": "0972f5cfa6f785e6d4adbc67323ac54b651404eda93d5ebecbe6a15191011878"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/sieg.mp3",
+   "s": 283291,
+   "h": "3ffde45237ee70789510818eeb186e17928fb4f1e9ebc227326006aff58bbac0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/stille.mp3",
+   "s": 1731005,
+   "h": "c1d284aceb4c86e40b19cbd4a55198646f8a20d77882672eb8a76e2c809ea140"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/tiefe.mp3",
+   "s": 1619091,
+   "h": "c2458d0a9de527a1e4bbcd8f10592ca2593a9ef931a515c7a587c08acd81497e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/titel.mp3",
+   "s": 2608580,
+   "h": "74fb1ff963974a2408a7d9d340ac389f3741f8196c35345f45eee95e02e0864d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/music/welt.mp3",
+   "s": 1585051,
+   "h": "9af3b213b9c20bf78effc936cf0630e6dc74cc4c96c7549fe90c7ccba87e365a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/nature.glb",
+   "s": 2470200,
+   "h": "e80a87bfcac66310288d0e33b78ea340486078ed291ca8a4efcd622c24efa998"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/airship.mp3",
+   "s": 151345,
+   "h": "0342bf72fae30136a25400587c3bbf61457b161dc65990d4e37746ba12c59d05"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ambient.mp3",
+   "s": 384984,
+   "h": "8602dbdeb37a9b05448cdcaa37209524f056342bc39aa1db3f4c127ceb73dfe7"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/begegnung.mp3",
+   "s": 55587,
+   "h": "0f8fd7f82cdfeb618c58f67a4f30ed01960a5d9ad07fd570f01580825436770a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/block1.mp3",
+   "s": 3387,
+   "h": "f72ac4461c9c832530e9f07f95e68cd16ba542993463344cd292c2a4f5e613cf"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/block2.mp3",
+   "s": 3387,
+   "h": "c808d4fa78b8b1d8acc331bba05de5a1a869775e593f23386eb2009e5322ea85"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/bow.mp3",
+   "s": 3805,
+   "h": "037704166fc249fca65ca2bdf8d4b80a20b5826b8cead7545df7dffd3ff0bb04"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/bruch.mp3",
+   "s": 53513,
+   "h": "1bd5d34dbb5236e40e9b4515cbf738a7ffbaec621b4f8ae4ad829bb6eb303bf4"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/chest.mp3",
+   "s": 24809,
+   "h": "00b637c545470a6d934b70ec6a0f2199264ff2ad92c78351621c39cbec543bd6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/clash1.mp3",
+   "s": 4641,
+   "h": "5a7ea8514fadef8d42c9cf582bff645202a0b3f634f9e925e99f754a354d11b6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/clash2.mp3",
+   "s": 4641,
+   "h": "c65fd8a3fb14692fa65d16915719ff340e21d273de5a6cacef797261b7eaede6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/click.mp3",
+   "s": 1925,
+   "h": "74f27f869fc5d1c52f945d107fa2d745e33825011a53cdd205afd6db52f33dd5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/climb-1.mp3",
+   "s": 6627,
+   "h": "6bee472c6c9cfbaf5e02caa840f6f8920eaac38b8463769141c0fc893e2dd788"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/cry1.mp3",
+   "s": 3178,
+   "h": "0d1133f7a0b4dff2f7920d2dea3f740b4354db03e9ef2f7eb57da64ed52dd418"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/cry3.mp3",
+   "s": 4014,
+   "h": "f9d9fcb1a41540d90273c173827951552e30d78c94eac8536478bfa28b21aaa8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/cry5.mp3",
+   "s": 2551,
+   "h": "8cd7555f5d46a2eb3f6524bd26b905a79c2c1d1d057d035a3ccc085ed1a69472"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/door-1.mp3",
+   "s": 11956,
+   "h": "3fa72910c0c2bbcf6a32a1feb6016e27ec35080a0203463cda553cf664efa1d6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_fire.mp3",
+   "s": 7776,
+   "h": "578cd84f6f5d73ee98fcac8a74b1365991cb4685c9b84c90e31c72ab52aa493a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_ice.mp3",
+   "s": 7776,
+   "h": "5c740338b4edea4232791fe7ec5c92b69e1c464f5ed0a66bb39c8d565d7fc249"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_light.mp3",
+   "s": 7776,
+   "h": "d662853d0d300f0922f8e15d44bc31663f921599e78687c0a260a1d1f424fe09"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_none.mp3",
+   "s": 7776,
+   "h": "0fcb73b3defdd521cd0051ac282d4a458075e3c25fddb860ed1ccd8dfb0a443a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_thunder.mp3",
+   "s": 7776,
+   "h": "9805b38d11b130df42d3981f07e596ab21f577c27e8c502ec05a0ec415a896bb"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/elem_wind.mp3",
+   "s": 7776,
+   "h": "e02a73dec36b70e2b6553d3b2d5c0d8a994d816b1c2d43d91b9412a11004bdb1"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/explosion-1.mp3",
+   "s": 39228,
+   "h": "6e6fe160e16d2cdda57407919b37e322b6830444bf0274ae272bb77074ea7eca"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/falsch.mp3",
+   "s": 33602,
+   "h": "cd5e4513a99a31f6d051eacce632af2612821b1f5ecd32822cdbf9853343f32c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/flucht.mp3",
+   "s": 32432,
+   "h": "08dfdf76bcc8dfebeb58da0a408ad6b970ea26cfda2e58d8e338b1a352e82864"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/geloest.mp3",
+   "s": 60686,
+   "h": "f7630063a5144d5aff20d155dc777a20e23bbbfd8bde6be9cf2ea2b4a2ab0a8c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/gong.mp3",
+   "s": 36615,
+   "h": "b3fffe8a9aaee64454e3f3725c3c0c45e8ad34be6eec968a51851957031635e8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/gut.mp3",
+   "s": 27401,
+   "h": "9396c804c931a9b984d7549cd71bc7554df49d862db5a375ea7ad4fbe9eaf710"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/harvestStone-1.mp3",
+   "s": 4747,
+   "h": "2649c889a0b9d8e320642fe646b649efd8d0c645d71566a2b47c6cacf39cf393"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/harvestStone-2.mp3",
+   "s": 4433,
+   "h": "f72fbf4be0d615d494fee62d5c623afb468119518da1ac120997de895d07ac5a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/harvestWood-1.mp3",
+   "s": 6941,
+   "h": "070493741e1be22ea0f9ac0c78f9cd1f629a7992bc5a962b611166e1881a696c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/heal.mp3",
+   "s": 22301,
+   "h": "a8a673cb7bda619fbaf5805252c8afa15d760584c2c31993c2eac86e794c7c68"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/heavy1.mp3",
+   "s": 4641,
+   "h": "0780612fe6af32cbff1856e9305d96465126af26ec94d4603e0dffb9d1e9c5e3"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/heavy2.mp3",
+   "s": 4641,
+   "h": "b34664c49de99a3afc26397419199c14bcb832ee0102b09b55afbc6ba3972f87"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hit1.mp3",
+   "s": 2342,
+   "h": "2fffdfaf044c38ce29249abb4f15ed1f0c934c18f034a9eeeecf2ce6ede5cdea"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hit2.mp3",
+   "s": 2342,
+   "h": "3bafd68b5a1d7d9b9f3300590c2e4ac512f8dc33a3e3571a6f790fcadc90ce9b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hit3.mp3",
+   "s": 2342,
+   "h": "e0a0b8a027719a3e3aa4b49ad7f4e322d6a63b392b0cfcd62187d28c096109ef"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hover.mp3",
+   "s": 1612,
+   "h": "de28c4373e0d8699c6281a85bf089c793705cc769525c341a2f13f2eca9bb5a6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/hurt-1.mp3",
+   "s": 5060,
+   "h": "0c60ad929bf5f31377d7998359c7d3d3b73d60b1e3d308d4f7562336bb99676c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/item.mp3",
+   "s": 6104,
+   "h": "feb1721ac5e29ea8aa582f2719cf21c21687bcb3379701540b4c7018c3b03602"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/knock.mp3",
+   "s": 6627,
+   "h": "c5dd40f84a22ec7e7ec33cd4141b2518edeeca846c1c89d6fe9214b9dc4738ff"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/laden.mp3",
+   "s": 69750,
+   "h": "dc7c1d7fda70cbfdf4257f8b1bbb546556138f1481b82987aa3896d73054174e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/land.mp3",
+   "s": 7881,
+   "h": "3b2d41863d9184d5461810eaf2b0a00ef14555491f91ad4739f050c43af0269d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/musou.mp3",
+   "s": 13418,
+   "h": "895cdcc125fa5297cff6ebb4c0fe8efaabe861b465cd601a81e8b1ced295f764"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/perfekt.mp3",
+   "s": 33846,
+   "h": "281414bbde46f5ec959ba0e428cebf1ae6f7fe9b3855b60a6b3226d17ffa1183"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/phase.mp3",
+   "s": 78443,
+   "h": "7ad99cf7c442046f535306f13ae5d1adb39b199f1cf20f1b1568a7f5992ccacd"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/pickup-1.mp3",
+   "s": 4747,
+   "h": "51eccaac494b375954ced01d89beb7e7e7363ab99a0c93db3a0ef5cfcf1692b0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/pickup-2.mp3",
+   "s": 4120,
+   "h": "0f50beee731248404924a6eaffb8ed1e4c80d7ce31332adc23eba45a07883c93"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/rain.mp3",
+   "s": 321036,
+   "h": "0b92d40ea73fc33d44460c4ac8b328134d213bcb5d25610aae670772d99bfb26"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/schalter.mp3",
+   "s": 41182,
+   "h": "e4c16adbc57e21f165bab1bc8dfb4a01eef7d217e0a96e55acf302c92d978d1c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/schlaf.mp3",
+   "s": 72103,
+   "h": "8bc8dc649cf614b5c8b91535e592d308a14361f0658aa3b887f5ef21564e86ba"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/shieldBreak.mp3",
+   "s": 12270,
+   "h": "ea0374207f7bd7a57f216955c1da52cb6ecfb7cd88d7aaf6c23b4c3f9bb2c520"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/slam.mp3",
+   "s": 9448,
+   "h": "f2f20664f7c24e46576b6dad0c25050d91860f8e62a203f1665e3a6574eab4c2"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/slide-1.mp3",
+   "s": 15091,
+   "h": "bc91b78e040428534ebfa08f7f7178afdab33c42f2219fa5d1ba1834b73ff830"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/speichern.mp3",
+   "s": 65064,
+   "h": "a00450e26f4131bc8b912a67ceae601a124dd528dda67b69cbb5ea4b242bbf1b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/splash.mp3",
+   "s": 20107,
+   "h": "8fcfb6354af41b14033fdd9ddb95132609e0d0a7314031f9eeedeb1c8cced6a2"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/step-1.mp3",
+   "s": 6000,
+   "h": "7e1e42e815ceed77a3b551b50b339fe093a04262825c7ca41de1f5e7d1002cf8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/step-2.mp3",
+   "s": 5687,
+   "h": "301afbc3fb7fbd9da6602608b3c6c0028612fe3de6a56bc82d8248a97546dffe"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/step-3.mp3",
+   "s": 4747,
+   "h": "af8ccad416a3e4005614dabe299a588600c24518490717c52a6cde09285face5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/storm.mp3",
+   "s": 289271,
+   "h": "a3235ef303a21f1bc20cd144a5ea48f5a56d1eb50d02fe0209dca522c1b2d8e8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/stufe.mp3",
+   "s": 56465,
+   "h": "d58e94e00de7296f4cc0f4cd3223a07ea37c556daccfd7d612c9b3384152b66d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/swing-1.mp3",
+   "s": 7568,
+   "h": "84c69e3b5b8f025c1900fd6bbcf0b1d25952cd42649ed7640fc0d1336d79f00b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/swing-2.mp3",
+   "s": 6314,
+   "h": "4aa1cadfa59674fadff2df644da3c363aaad45f7e361274a63202ff7f7b7017b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/throw.mp3",
+   "s": 6941,
+   "h": "e1a9cad4bef51cfaf45d158028d8ec090a509ba88e18d9be8c3474e7e1b67d9f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ton0.mp3",
+   "s": 54140,
+   "h": "50d4a3f873facba1c40c187b998d458c47db364d2f463c996e78b36959c15824"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ton1.mp3",
+   "s": 48280,
+   "h": "155b5486f50d457aef97b540ab6205de2c701b1e9ced5da4263ea86cfe1ffcc6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ton2.mp3",
+   "s": 48960,
+   "h": "39cd3536d870716ace96a65202bfe39318f8b657903284d91207ad14800cd859"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/ton3.mp3",
+   "s": 44543,
+   "h": "5646f4dda7b1bc8aa5fdc5c99eb3c1464ac1909d4547ec3ad6a241719f81e118"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/truhe.mp3",
+   "s": 53382,
+   "h": "a8a42834d26caea09bd238a6c49f38f2340ed0c30e67670810097dce19c243fa"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/sfx/wind.mp3",
+   "s": 257088,
+   "h": "c0d0fe4140c19b5aa019812179fc8656239312a5d6df42dd7c1bf63b5c199efa"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/bark_d.webp",
+   "s": 243996,
+   "h": "9482103713a709bb4b2ea1dabd5f4f9d919f347b7bfb426e6e17cf9939b75b0f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/bark_n.webp",
+   "s": 103324,
+   "h": "4a5dcf42e652f2bff369b7e3169152fe6eb13f7442a14c6335c8846c3fc34947"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/brick_d.webp",
+   "s": 89112,
+   "h": "be91e85a6218113e919f330369eb4806ca217cb8446c5b3186bc1e8e417c759a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/brick_n.webp",
+   "s": 85372,
+   "h": "658bff1d849e1cfd742a0028a21bae53ef8ddbc8a653d7d75ef9307bcaf346d8"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/cobble_d.webp",
+   "s": 137290,
+   "h": "ceb31e194e75dc1f2f3f33ee5f2ff43b2fb504a4fe614e82ec685937489d9276"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/cobble_n.webp",
+   "s": 51122,
+   "h": "94a667eca6fdb7ca5d33774bd55bb9961c6bbe6cfa1b3b944539378abab95150"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/coral_d.webp",
+   "s": 125854,
+   "h": "dcc10d4543d007b8bc09a54c8125e29b794252d6cca73bbd6c8d25377c22bd06"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/coral_n.webp",
+   "s": 96034,
+   "h": "bb0dcc730fdde5faab474b9d50a7c28e754116d259851f8985f603e050e4b98c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/forest_d.webp",
+   "s": 318498,
+   "h": "dfdf1436c02516bd3a3ef1a63cbbc2dffdd2db302c9f368d055b7c60aa168c3b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/forest_n.webp",
+   "s": 107698,
+   "h": "de326f46cfa1469a7d9545f19ac41a38a16271359fef3c4ded329a7eeaa5ff61"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/grass_d.webp",
+   "s": 169878,
+   "h": "4b131bee43500f5c6f8f622b1cbad490f1c7d7b722950073495171ff10b87567"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/grass_n.webp",
+   "s": 117220,
+   "h": "d573acec80fb0a1ea56933a01731f086d3e1a1de64978d7aae21f0314943820f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/marble_d.webp",
+   "s": 49738,
+   "h": "b1ac475b0ffc3ae247d9aaf07c856e687edf88d3847ba89829abde46a5b5bbdd"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/marble_n.webp",
+   "s": 2182,
+   "h": "dad707e7bab042c1712db80c2f1b96c582bead575985fb35a8216e30f5c3b852"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/mud_d.webp",
+   "s": 166644,
+   "h": "162910f1681df68228d0d221b2d6065a51b4039eafc8402bc452293878b1a930"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/mud_n.webp",
+   "s": 102526,
+   "h": "00ef7fa623d83ad159a2b419836d478a7d717c4bfd621f63934bf8d76d9c68d7"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/plaster_d.webp",
+   "s": 114668,
+   "h": "cbd5d3eea51bc074cb8f75736ce8b65eaab0ff23071e71b028babb32eac2561b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/plaster_n.webp",
+   "s": 72836,
+   "h": "3797efca1e808e067498e214709aea87e86b38032528efc168d4b710aeb55e24"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/rock_d.webp",
+   "s": 290812,
+   "h": "92d87e00d38f666a767d8645d449bbb049b34162f76ae155aa855308fe143592"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/rock_n.webp",
+   "s": 62932,
+   "h": "6d6b721348ea2d3a031f9d0d46ddb5f91e44005960a6e36d41487e5d50904922"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/roof_d.webp",
+   "s": 193706,
+   "h": "673eeb09724e439ebd39077a06e3137243d7579200178847651aac2c78535929"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/roof_n.webp",
+   "s": 82120,
+   "h": "6321204fcf13afa7ec42f667d38da0ce8c8055a60919ff167c09d1977e9497da"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/sand_d.webp",
+   "s": 228350,
+   "h": "a147763bf3cd0e91908b81efe49cacef934f2a5a02eb4255ad7eb87a6d835ee2"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/sand_n.webp",
+   "s": 83770,
+   "h": "8c1b077df5be243b888c9ba5537c814c28b8f1595cd7e486259e18563ca5ffce"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/slate_d.webp",
+   "s": 218998,
+   "h": "f03adc8f2d879ecc5640ddeac18297b32055a442fb4dfd523c24e20e67774810"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/slate_n.webp",
+   "s": 36602,
+   "h": "07df18b14db397ccfea346abb0bb0158c21f5ca570d3cf23f615999d08d8b745"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/snow_d.webp",
+   "s": 68318,
+   "h": "595ea41c1aeb5a37f143442478529d0fa36f1504c4492f5bc8ce6a5b0265fbf6"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/snow_n.webp",
+   "s": 76440,
+   "h": "4ff8298961039c4c01573e986fbce400fb250cf9633528b9ce8ec9a44167a065"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/stone_d.webp",
+   "s": 176660,
+   "h": "5c6f7bf56f4becace000eea579993495a83e409ee4ca8b90c06f9d2fc538a1d5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/stone_n.webp",
+   "s": 98950,
+   "h": "b07f83f463ef91f8665cd1b74a7cc7b89af63224375f49ee3e624600ec645028"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/wood_d.webp",
+   "s": 89068,
+   "h": "976c1bc1c608fa1a51fbabd6f80f2f9b5b565505cb7454574f3ed3ebd97b01ad"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/tex/wood_n.webp",
+   "s": 13960,
+   "h": "0db29fe0a41d6e0a4841b551d2d7a6f2dd2bac74d7e968ba41e907edb51dd9c0"
   },
   {
    "p": "anmacha-quest-rpg/card.jpg",
-   "s": 39831,
-   "h": "99e73c5f696015290346cf682493abf73a1bbf14bd49bc0e60d64b99c8866358"
-  },
-  {
-   "p": "anmacha-quest-rpg/env/spruit_sunrise_1k.hdr",
-   "s": 1500948,
-   "h": "38199a31e945906f6778431e989256a92d9d78b0cfc0f902accad9f5244bf50f"
+   "s": 146808,
+   "h": "e566464fa637f51742fa15ea3966369f468fdf3d95630eb00dd23ff10c67aa89"
   },
   {
    "p": "anmacha-quest-rpg/index.html",
-   "s": 26355,
-   "h": "734e0cd00e5d3f87450821f379a151e9ea13e0052b79248e0b6c6b15116b2889"
+   "s": 6849,
+   "h": "deef51137672d76e249c083c5257910b29286d865cb9992e21ba14e35039db4a"
   },
   {
-   "p": "anmacha-quest-rpg/logo.png",
-   "s": 211550,
-   "h": "30cb03305840f2fa66db8eb71ec9f3403d9b552019467c1a3718f6cc17748373"
+   "p": "anmacha-quest-rpg/js/anims.js",
+   "s": 40080,
+   "h": "84930e220ffb06e2f2444d8f694570eb2f1d324787b6d8bbfdc124694928d061"
   },
   {
-   "p": "anmacha-quest-rpg/logo.svg",
-   "s": 2318,
-   "h": "b8d1ef4975a6e906a86a8bc540eeffb2db1a55a67eb7cba42669519b999f21f4"
+   "p": "anmacha-quest-rpg/js/audio.js",
+   "s": 5589,
+   "h": "ccb5bdef358d764ef7589f50ba42f8bc2b5f9bda51c8fe10d0834ab9244f94cd"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/battleview.js",
+   "s": 37271,
+   "h": "3dc8c9f1bf4717a1786d8c1e10ccff6ec5479382b56f1b36ae9eb06eb66b69f7"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/bau.js",
+   "s": 18634,
+   "h": "6a380ce24968869aad3010707bd2b3219035471e68b63471bbb777453c57ffdb"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/cast.js",
+   "s": 9522,
+   "h": "f934773103e1efccb3c6bf07d9a72e9987ca46fc618789a70c482188be87905a"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/data.js",
+   "s": 33232,
+   "h": "c68606a47b1abeee66103bc1207993cf8e4cb19f28a3251f7fcdb97901e0b342"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/erfolge.js",
+   "s": 2740,
+   "h": "f3499823d402dc8635b440d0361b2b9ca47cb3fbe58604534d8b7a98830956ef"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/explore.js",
+   "s": 88351,
+   "h": "5153f706d1487e27373b000d3bf67dafa20e55f60d1ea9da5331a3f66f114d74"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/figur.js",
+   "s": 5726,
+   "h": "62bd344b230a2239342e7696b27c3c42a63bba78c6d1b411bf743b793a506e97"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/fx.js",
+   "s": 17244,
+   "h": "401f75c8db23167d70be7698f007ede107151ae5cbd7888740fc104cbbfa58c0"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/gear.js",
+   "s": 47202,
+   "h": "a8734115c9ccacd38a8c609c0250106b1d759e307112a0866f0742588f19ce3c"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/input.js",
+   "s": 6429,
+   "h": "fba670f33bbc32cd02c971134dda2c38ffcf049a3d4ebb805cf4b9f1412cda14"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/kit.js",
+   "s": 25214,
+   "h": "14b24839865fae8b6ad8c4c5a71444e00986bf3ba5c04f8e3d22feb832606470"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/level.js",
+   "s": 42829,
+   "h": "da2eb47187af53df1821e8b83d30f0fc7731b2ed23fd078fb61f1e1de21ae294"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/logic.js",
+   "s": 24339,
+   "h": "8d5e500333144f4213d8191172581371cef7031f84e8c9b55dce69ca5a345ceb"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/main.js",
+   "s": 29491,
+   "h": "6af3f02472e64d57be3fc1b0364b1b7ff9455769c2706214f0a719b069aec4b6"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/monster.js",
+   "s": 12588,
+   "h": "20452828e0d4461c0dd43c563115870e8d473b57dd6ab33b46ba015c84744f2e"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/nav.js",
+   "s": 7793,
+   "h": "77f7dd3c581441f8dc8bcc6be70b6a622a6cec62970bf2182755b38a0b179ad4"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/orte.js",
+   "s": 14054,
+   "h": "c973ca26efed4536998c494aaa968b669e990cc96e1cf57fcbd33d9cb3c8a6b2"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/orte2.js",
+   "s": 17560,
+   "h": "50d581b6e2e09bd59640eeb4b99af215ff2fd0aeed789710bdde38ee0ebc8fda"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/raeume.js",
+   "s": 31038,
+   "h": "fe599f801ffd01b743f5a43bb664d10d6d2a5c6728773850363bd6698c536786"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/rausch.js",
+   "s": 582,
+   "h": "2c035ec182b47a660082fcdf020e79bf711fc04a7517af4449536dddea20dfbd"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/rausch2.js",
+   "s": 233,
+   "h": "07fdd070da1c8b1354634591d2aa03c7d5c4e1f51d79202a39ea9fca1777f06c"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/rig.js",
+   "s": 21076,
+   "h": "48b4ccb28cf17c5e320a55ccce4ab437f596ede0f2eb41c53df61278644609e8"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/save.js",
+   "s": 1491,
+   "h": "d027ce2b22f27a5e031141373ce757782ca31b3c1623660fcb5a1f6f35c7c1f9"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/story.js",
+   "s": 46814,
+   "h": "b993fea9cfc9f06a75a71fa52c7fd996e85dbfc73d64fdbaa0cb6ef46ed1a87d"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/tiefe.js",
+   "s": 4663,
+   "h": "dbb65a536c3719ed3af86851e2e73f1a9b9e563e4e256780431236214e4875c4"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/titel.js",
+   "s": 6255,
+   "h": "9777fab44e40376f695840875c5c8a3d042478613795bdf0236e87ea02de33fa"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/ui.js",
+   "s": 43941,
+   "h": "b01b5b6b3c31f4c4beabe924ec198d7d1e8063029670bf9050906b5471d4b490"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/welt.js",
+   "s": 17857,
+   "h": "249db8f8152ddae3cbbebc68b38e954b436a66b1033396b6e4650172f46b4a71"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/weltdaten.js",
+   "s": 8451,
+   "h": "a7c60f9793b79d98ce900d9bb262f53108497a041fdcf5e8e3384af87ab838c6"
   },
   {
    "p": "anmacha-quest-rpg/manifest.webmanifest",
-   "s": 798,
-   "h": "6870edadbca06a62fe3440e16209b29e4df9e1daac43743f61a0ccbc4a3e0b7f"
+   "s": 802,
+   "h": "7a81b472b2a1eeafb8d83725e13e6c379c2db57105ce7a99d0d1219a516b191f"
   },
   {
-   "p": "anmacha-quest-rpg/models/bestiary/Imp.glb",
-   "s": 1285352,
-   "h": "60df350ed13bd29d2cfe7f781a96819cadb839466a435aa0d44f20c4bc75323e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bestiary/Puglin.glb",
-   "s": 498136,
-   "h": "717878aef3ebc328baadf792c907f3213998371d92e8546b86758d5eac1dade3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_1Story_GableRoof_Mat.glb",
-   "s": 182636,
-   "h": "72efb0f6c8b03dca779757bc0bd0ebcf388680af53a55a7dac1dbe1ff65c2432"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_1Story_Mat.glb",
-   "s": 297680,
-   "h": "5eb8e1a47cfe9344b82ef6d3762e09bb15e7c6f1ef4b488f4a0b45de4e224982"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_1Story_Sign_Mat.glb",
-   "s": 257292,
-   "h": "2a0d1f5264761f694a3bac2a733f35f7f5851ad2ee3f027ed6cdedcb5c479117"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_2Story_GableRoof_Mat.glb",
-   "s": 339688,
-   "h": "2e8f81e1e91aa24f6c2c0099575ab3aa384dcbaa17f8d85fe0795b3bfa6e5fa0"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_2Story_Mat.glb",
-   "s": 387092,
-   "h": "0f86fcdd43a7fe6bbc9d1a511e27ac652b949d35d5f236143c8307515c6a6f91"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_2Story_Sign_Mat.glb",
-   "s": 343244,
-   "h": "e27e5ac585fcf5129efdec2fb75b9cf5baae4a1490f01374d19b3139c61aefa3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/bld_2Story_Slim_Mat.glb",
-   "s": 301592,
-   "h": "a719cf22437577809b3020e807abbe0ab90af693bd9a5e475c731dd6943a30c8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/Textures/colormap.png",
-   "s": 10838,
-   "h": "bc492d755caf9e64924447f065681be0d5438a33cd0acddc72f3d00fd75893be"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/barrel.glb",
-   "s": 14096,
-   "h": "ca735e8eb8f9170b3d9413ee9e30a51cb275e9597b87e0b70dd5c02f404cea4d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/chest.glb",
-   "s": 34048,
-   "h": "64cc6c44786a0833bbe53c694cbad9f10d4fdd9e99d4b5ec03fcb3b8b5dd71e0"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/column.glb",
-   "s": 11268,
-   "h": "6155d05cde0e7268b3c3db6d27a54bc2b06ff2cc09ee09e280414577b1e20717"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/gate.glb",
-   "s": 14152,
-   "h": "0e05755294d56ce1298f6b950e99d520f292efdc8c94de1ea40e2f7d5e4f88ba"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/key.glb",
-   "s": 16812,
-   "h": "b13f87b22e157761f48016f0c905adc17f54f9bbc445e536b4857e3bc118894f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/rocks.glb",
-   "s": 18452,
-   "h": "ee14136f047ef55fd0a2fc2a71739fd8ff1a8487a6c30cb249de5845a01d01ca"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/dungeon/wall.glb",
-   "s": 18148,
-   "h": "ed9fc37375fc85fa21dba37c688a140114ec3cb93ed4071c2abd145d375652e1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/forest/Textures/colormap.png",
-   "s": 10659,
-   "h": "319f1087d8ed50a8794f9a8179f64671d5595f2365fdf3e47ec2d4eb74dba20f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/forest/rocks-high.glb",
-   "s": 31952,
-   "h": "226728a03989a1ce52ea64b55e3d9e2ff89004f7eaca9f74c2fafda7c84bbe49"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/forest/tree.glb",
-   "s": 23476,
-   "h": "0075d5059c1ea855fecc1dba3c6262c3a01924c50b971ddde2eb8b0b5a62851a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/Textures/colormap.png",
-   "s": 10965,
-   "h": "a94b4dc4f77a4b8aec96bde94f63912a1ce12aa98eec2c1e9a37c89e20a5f091"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/crypt.glb",
-   "s": 25048,
-   "h": "61ff55e95648a28872cedba61c9c48fac723852adad49a3a2d92e26e0c0d2909"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/pine-fall-crooked.glb",
-   "s": 35960,
-   "h": "299d2ceb57f8ca20048b955e4e2aa509ea16b1403dd2f178db9396dec5221760"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/pine-fall.glb",
-   "s": 35936,
-   "h": "1370654dc1da3615f51e31880e71d78990d5dbe7a4a0480abdbfc840fb89a6ad"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/grave/pine.glb",
-   "s": 35920,
-   "h": "0bd5e72e2aa430e74625b3a11bd809c669c7cc58a300b028ff06814d45c2d213"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Cleric.glb",
-   "s": 1586504,
-   "h": "8ec8f6b8afe004a9dfdb3f11a91d1e0c64b6a50d4c33db2b703d261afa3f6deb"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Monk.glb",
-   "s": 1537732,
-   "h": "c8c7cdcc1c2a573d47a96b3f85dea6817df0d3024d4c7869079c8a6506ed10b8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Ranger.glb",
-   "s": 1386372,
-   "h": "36ac0872f5643e22558e336fa853e7ac855c1c55f88d51de4f40f70d9b7c4bd4"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Rogue.glb",
-   "s": 1151872,
-   "h": "b6e65bb945b1abd47aa8b071b0ff086630e99973a68dd0887f81bb159af29135"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Warrior.glb",
-   "s": 1484048,
-   "h": "a278e9da7dfa487b551d635a4d2f93c639a1f7ceeea6cd6226725415968ba2c5"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/hero_Wizard.glb",
-   "s": 1558004,
-   "h": "8a3a045a9b8fbd13777147a8326283a655771383e89feca485f2ac73013cf210"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Barbarian.glb",
-   "s": 386648,
-   "h": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Knight.glb",
-   "s": 341688,
-   "h": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Mage.glb",
-   "s": 352472,
-   "h": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Ranger.glb",
-   "s": 484712,
-   "h": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Rig_Medium_General.glb",
-   "s": 828240,
-   "h": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Rig_Medium_MovementBasic.glb",
-   "s": 689624,
-   "h": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Rogue.glb",
-   "s": 409188,
-   "h": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Rogue_Hooded.glb",
-   "s": 381432,
-   "h": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Axe.bin",
-   "s": 25348,
-   "h": "f994f9e1b3297961a2b27120adb81ccc61ef7a901586b584fa53fdba8b962cc7"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Axe.gltf",
-   "s": 3045,
-   "h": "44c8b65942cbb573c99dc14c2a188fad8c47e29ad9764d27b47e6f57bb7e4ebd"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Blade.bin",
-   "s": 20056,
-   "h": "ccf4f6642130d11650400fa649669ccdb784280eef235fac3a12a197cbc7debe"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Blade.gltf",
-   "s": 3047,
-   "h": "682a1df2eecb93dea35de628d6b93ca40d1b83586422356f3c1956741f2abf76"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Mage.glb",
-   "s": 265676,
-   "h": "aee903d0febd151dbc49a4784ad4135862b20c1b025bf433b98a08d52e5f7849"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Minion.glb",
-   "s": 318520,
-   "h": "1fadbf1bc66fd7ce008eecd0ffccc8f8089e1c2887813559ca553680a738fece"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Rogue.glb",
-   "s": 331180,
-   "h": "d5b8f074a78a9972af0966014905ea1df2e71d2c3495d37a211980e6343ee774"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Shield_Small_A.bin",
-   "s": 21688,
-   "h": "0a56f31d33ec36483163aa680279884b1b488cd634fe73541089d7032fac7962"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Shield_Small_A.gltf",
-   "s": 3069,
-   "h": "9d1d5acb0d945d36aebc57ffb9b64ad016967973e4353a632246e5c7e07346e2"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Staff.bin",
-   "s": 69244,
-   "h": "2b91a59316cea919b2a8b3d94ab85e3b5faa9fdb607a9ab633a6bb6d1e6bbf2f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Staff.gltf",
-   "s": 3057,
-   "h": "6bb554fef0889dc9e1a69a71ddae793a772fc18eea059ded61be4f8157fd2f04"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/Skeleton_Warrior.glb",
-   "s": 367484,
-   "h": "992d5cfd6beb5565c50f742587d492f2a2cfcdfb3ffe4435aa16461c6d0e54be"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/barbarian_texture.png",
-   "s": 14424,
-   "h": "f11434d3e5e4df929dacd2c69d15734effb82babf8176a80bb040d2007f5f882"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/knight_texture.png",
-   "s": 12914,
-   "h": "028db4d1cd8b3471e6ba21686515abd4e36ae582f8b314b71ad2ab1fb5453b12"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/shield_badge_color.bin",
-   "s": 10500,
-   "h": "54ed559b5b44b1d3fa0af1abb2d97bc72793788148bb9c2af40b5e037904adc1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/shield_badge_color.gltf",
-   "s": 3090,
-   "h": "b59019f054055c5c1356a8c75a93a064f334180183112ab374526000ea6c9f2a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/shield_round_barbarian.bin",
-   "s": 11752,
-   "h": "4e948103979c35a8b4cfae14bd875b484ae23da2dc2bfe98207ad8b69a640fef"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/shield_round_barbarian.gltf",
-   "s": 3114,
-   "h": "eebdae322d2611854c4fa6befb29d9a32e0367c495b817212f8431f02ab46a1e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kk/skeleton_texture.png",
-   "s": 17037,
-   "h": "15741a25c53e04fa9bf3beac3bc0de442359404b1ff9be863b892cb551ad3657"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternA_red.bin",
-   "s": 7700,
-   "h": "529ee144114cef8046da3226aa0aa1b12437c7654309dc038620b06c42444998"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternA_red.gltf",
-   "s": 3070,
-   "h": "42c2caad0d644ddccbc901db086ef439788275bef92e24e66e006fe06572b362"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternA_white.bin",
-   "s": 7700,
-   "h": "c30b62c098272ac1409d66eef4abfea55a369416672a63ec9a7d165a38f816ac"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternA_white.gltf",
-   "s": 3076,
-   "h": "4a20e810a0f6f059148eb8da64ed27b5e2ee1b322d1969d6c86d7fcaa474b9f6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternB_blue.bin",
-   "s": 6888,
-   "h": "ae13242b0776efc6ef696886baedab29161ea126e2ddc0ecde959ab2f96646ae"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternB_blue.gltf",
-   "s": 3073,
-   "h": "d3fa4e7a2af8cac1a0e35d780b5a0e671db54c95b21c76ed3fbe53b410c1ea4a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternC_white.bin",
-   "s": 6888,
-   "h": "4e388a478c692e61a4bbcf74fb636791758bcd749ab7974bc17147f3ef99c750"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_patternC_white.gltf",
-   "s": 3076,
-   "h": "b9765561eaf31aa873c6bf5c2a955b38b07fa7f3dd2e1dee58b592edd5a0587c"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_triple_red.bin",
-   "s": 17484,
-   "h": "a5fde381d491e8c9c26f90aeb4a96217609cbe16722542bf02f94353d49805ce"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/banner_triple_red.gltf",
-   "s": 3068,
-   "h": "6f7cd07ae8baa72a9dcb1cbd745f3593a6c57b3375c8fa8aa6d3ea330a4fac5a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/barrel_large.bin",
-   "s": 25768,
-   "h": "f6ed14f969f48ba104521223486e3be16e5b4efee6d369b61ff5fceb53bae4c7"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/barrel_large.gltf",
-   "s": 3057,
-   "h": "6a3b211d6ae6bfb028a0bbb836d5aec6d09c805c43dbd03c28543458243273cc"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/box_stacked.bin",
-   "s": 123440,
-   "h": "febbfa284448427eb92a54bc82d5406617b9dbb8edadc7b34acb80eda8db45bb"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/box_stacked.gltf",
-   "s": 3065,
-   "h": "2519548191f7b1c120a3516cab0845e9a5553d79be46fc98ac95a76b585b3559"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/candle_triple.bin",
-   "s": 9924,
-   "h": "483a4ad1141b982a58f77d292bd2dfc81c654e20bf9d47698b23b8e61779530f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/candle_triple.gltf",
-   "s": 3039,
-   "h": "aaedcfa4c76bd509e808509e2affabaacea71af8287006a157789d75fcd4fef8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/chest.bin",
-   "s": 40496,
-   "h": "2c41c61df12691a7bdae510433588ce82bbf0593622b986ae2e0981f67e48ae3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/chest.gltf",
-   "s": 5111,
-   "h": "25c1770655f555e266aadbc1936f5608ae2832a328f183277309c82c549afb5d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/chest_gold.bin",
-   "s": 80608,
-   "h": "b47929753acecb995bab5afa41233c0f87d78804c94878fc9977dc0390e9dbc4"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/chest_gold.gltf",
-   "s": 5143,
-   "h": "91d388b9bc142a37064d1ad0b3e096205b616ea4a84146873b20eb88deffbeef"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/crates_stacked.bin",
-   "s": 82068,
-   "h": "7ef3950564c1746f7f6dd0175903e6b76507351168dbb68e9516bb322ca6e48f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/crates_stacked.gltf",
-   "s": 3070,
-   "h": "ffd45fe1637f6ced570b489771958034ae41f077debca69eafd7c825318062ab"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/dungeon_texture.png",
-   "s": 17047,
-   "h": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_big_grate.bin",
-   "s": 19288,
-   "h": "4639f2612b0040f32f624894321540a3a3e4b7f5337706b91d5fc11403b42d77"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_big_grate.gltf",
-   "s": 2996,
-   "h": "696ba811077244d19bb1bcc37b419e84e5ca6c2d16e5ea75cd49cedbd7498442"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_large.bin",
-   "s": 9928,
-   "h": "d4649c85286ff59fbf4b3fc8e5b228dc63ee2bb6914dbe716ca88acc9937ab23"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_large.gltf",
-   "s": 2999,
-   "h": "c9c8807b44e18ecf1cb058b45f237008a23503e95e2d2282498730c87a734af1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_large_rocks.bin",
-   "s": 19564,
-   "h": "c1456a57bbdb36482526a0d92facefa255c106bea4cb00fd289e2acf994c53f6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/floor_tile_large_rocks.gltf",
-   "s": 3020,
-   "h": "ea1b2b948a6671d3eeeed692160e26a48e723d1aa179aac32cb1a13fa8e18640"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/keg.bin",
-   "s": 39660,
-   "h": "31dc451ca13dca4e9313fd590ad64ba43a9cadaccd750cde230990ab2ed07bfe"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/keg.gltf",
-   "s": 3038,
-   "h": "a7a442e4624edb6ef040482a74fdb50cc3d29dddf424cfc123b5d991bee23188"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/pillar.bin",
-   "s": 8528,
-   "h": "6fc17e077a7f071f44aa24ee6dce92a719d910363cabfc17ea0cf849983d048f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/pillar.gltf",
-   "s": 2985,
-   "h": "e82b97258de31743aa7874abebd27764e4a48b19d686f6e1493ce8209ac894b0"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/pillar_decorated.bin",
-   "s": 43960,
-   "h": "31146b0dbda9198f5cef7d94b2f02994c0aa2f7763b95a28198824b4ca4f1055"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/pillar_decorated.gltf",
-   "s": 3039,
-   "h": "e37f204f4dc911c8b5a0f13121aa7857026cd2b6d5e9a665dc67bcc247680342"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/torch_mounted.bin",
-   "s": 14180,
-   "h": "c627d80fa8b6256a887726d81880dbe88f0542eb740acada4cd6a9cbaa660ac8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/torch_mounted.gltf",
-   "s": 3060,
-   "h": "29f1cb66f59d63b8076ca412e83de474a01aa38f27ae974846ee993caf97e16d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/wall.bin",
-   "s": 35284,
-   "h": "cb081f98e2abd7f857d812534fe40c8b151b628a5b15f1c1c532fd93b46c29b2"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/wall.gltf",
-   "s": 2940,
-   "h": "e7262d242545816fde7ab138be802a50e5e4af0a5a392682a32c5657184d4de1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/wall_cracked.bin",
-   "s": 103260,
-   "h": "74e9ee48e0c44cd3ab53573ccc8008cf1eefac99ec5d6cf9c1a828b2223dd2b3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/kkd/wall_cracked.gltf",
-   "s": 2997,
-   "h": "4eb34d05e4bc5f38d7e1ba1adb9ce8cb6e73ddcf15daaec433a838c2f0bec38b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Alien.glb",
-   "s": 469420,
-   "h": "3c7b65e0c761d519dd04b3758ff5356e10fc9251ad3fac108f0cc61f34168143"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Alien_Tall.glb",
-   "s": 421948,
-   "h": "eb900c19bcefcb0b369f5c08462c06d50c3cf294beb7b5884c8a5b4dce13817b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Bat.glb",
-   "s": 393280,
-   "h": "c6e6c575df5d3a14b5388daa02fa89599924f0efd0c95e715c4c8e9821882bb6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Bee.glb",
-   "s": 404704,
-   "h": "0df2401461d79809ed3f3d1ef2c1c0e3da8933229a18df7fff3c1a99eff94cd6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Cactus.glb",
-   "s": 429204,
-   "h": "801634dc1b555ab40cd190a034567fd7f5886b43980e7201645066861424d12a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Chicken.glb",
-   "s": 293720,
-   "h": "eda90222133fea45b17c11dd48b657a336616314d8db2e45563c624b1aa7e0c0"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Crab.glb",
-   "s": 475492,
-   "h": "7204d7842b1d766c0c58a02a124b87b6950102d121f54747e40e4851a6703ede"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Cthulhu.glb",
-   "s": 435744,
-   "h": "0a6511b7f1ec5ebcea627b6b198b502c03eaccb5bd6b1791453472eed5aea8e9"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Cyclops.glb",
-   "s": 337084,
-   "h": "1e7a333fdd6c9e63ee2314c3a1307325827e7d3fd4e605297c91d02dafe1984f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Deer.glb",
-   "s": 359800,
-   "h": "26cb0a69c9355f9b6391d5f161981ea0af14ee87d5930ef74787867081a4267d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Demon.glb",
-   "s": 448004,
-   "h": "ccf2e87e3ed4e893008f687fe2baceb8c0012fce9078380aebe63ca70b97ee0e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Dragon.glb",
-   "s": 521400,
-   "h": "bdfb9e027fc179cf3de282329029c868054f2ddd2f6e59bef1f9dc3c259ce199"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Ghost.glb",
-   "s": 311900,
-   "h": "2c877aa8b542394df5c71dd5246e32253baafb7daa4ca8cc9b4f9e2a2f3295d8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_GreenDemon.glb",
-   "s": 388344,
-   "h": "a37dd902250c77795cee3fed655a8dce2edbbd6a4d0d5d241ff5e9d10dbfd365"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Mushroom.glb",
-   "s": 249752,
-   "h": "e6ce4cf7f55dc63df4302267c985b4074c94a85ec80c43e9395b70e95fc77430"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Panda.glb",
-   "s": 393504,
-   "h": "490fd46c7d48ceb1ae2d0d1437648f5eb251c50bba779d7cc43277f85b0fc831"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Penguin.glb",
-   "s": 266572,
-   "h": "264bf184316df0c9febb824167573588c9d8eabdfe9dd3b99bfc2c0692b22e03"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Pig.glb",
-   "s": 325256,
-   "h": "35c9fd0b792d740ac699dfc73517d72d556aa5dcdd426a5b820e2c06fe06fd65"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Skeleton.glb",
-   "s": 376192,
-   "h": "ce49bd4b8fbb02c151396e6ed7d98fcaa2f2fd2bcc586711988d764a47bd18b6"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Skull.glb",
-   "s": 245520,
-   "h": "f6c47767c6cf66c2b4107dd48758d0f114ae993672dd9ecdd2e7eb7aefc3eaca"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Slime.glb",
-   "s": 320028,
-   "h": "b556a2ede42fd1680b2aff51f798f6c25a757e06528a7f2fa424112b2a84694d"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Tree.glb",
-   "s": 409476,
-   "h": "7773ee693db4affb099ab3d94ccc5619e0f42ad15cb1f8d5bf98b7ec5a2b5864"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_YellowDragon.glb",
-   "s": 524280,
-   "h": "7c08f16b60d79a6537541b551b4af84b227e384662335491982c0a569990027c"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/mon_Yeti.glb",
-   "s": 381604,
-   "h": "f8b0d9f609bb572ab6cdd79eddbd40e1f489d809e7cbc4f0c94cb487e5b92987"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/Textures/colormap.png",
-   "s": 11143,
-   "h": "4aac939dc33195e35caf8c382ee3cb170054da763577f22d3c22692ec6afccdf"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/fountain-round.glb",
-   "s": 84848,
-   "h": "8d19741e2cca6cbdce114b950b4aa12af625979bbc17b2910ef2366834af5565"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/road.glb",
-   "s": 2788,
-   "h": "85630c89588bdc19285a7b5e894c1ddac69d7ce2b069966453800519e446f900"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/rock-large.glb",
-   "s": 18876,
-   "h": "425bea0dd3c8d9198a067a2faad1df8860c5b9eb53560ce5c67347a79852b9d1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/tree-crooked.glb",
-   "s": 19252,
-   "h": "da4349701dd3fc474f7bb03cfe8b230bec0919025d8d1ecac0d1061a23c5e910"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/tree-high-round.glb",
-   "s": 13176,
-   "h": "7f372e338cbf5514a41e8d2afda81acd67277a4c5ad4e6e35a9acfa4a6e3bc4b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/tree-high.glb",
-   "s": 20700,
-   "h": "2dbb718a81d9c3697c069495f58840f6c2002c8cdd13388be560c2199f6d03e7"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/tree.glb",
-   "s": 18188,
-   "h": "e8d81b97297de62699b92559cee7b247da84b1815df2515e42fd5a318a30b8d7"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/town/wall-block.glb",
-   "s": 8532,
-   "h": "daa35e5b32d7941f3dc61f64f6f9630b70441478d652989cd6c02a908b84af86"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/bow_A_withString.bin",
-   "s": 48272,
-   "h": "9b37ca7c90f9e621bef63b7fe0fc5bb9aebc2862248ccfb498b0c0faab1b8e48"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/bow_A_withString.gltf",
-   "s": 4312,
-   "h": "a01fc3f9412b414efa62aed49e3556bb270d6dce11011fafded55f6af75bb152"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/bow_B_withString.bin",
-   "s": 173472,
-   "h": "9fd233703aba359ef255037554af62b7c6920fd5565c7378ba753d5416052bcd"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/bow_B_withString.gltf",
-   "s": 4306,
-   "h": "7c6d4d8e5b568d022f3fe14dbe048fa4862f17d8055ef4bf1a28c83de4ba97c8"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_A.bin",
-   "s": 23240,
-   "h": "da08cee13731cc62eebb987c709ec7220a5d5ee95076ba89b5206d3d68a80cd1"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_A.gltf",
-   "s": 3042,
-   "h": "499544e3488326e5d51851c05a1fd77b515fe10e6c00ff54150e17feabd3b5ea"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_B.bin",
-   "s": 28976,
-   "h": "3c60075409aad2202fb33709bc872773f04af0d987eb8aca888186109c5def6b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_B.gltf",
-   "s": 3043,
-   "h": "90ed7353fefc6b63d8f3dac157f966205b7a5ffbeb1556a230dd6e69f04c8d82"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_C.bin",
-   "s": 32400,
-   "h": "f41f00fccda5d8aef905dc8828e2a5ccccc4971056fe1d92fe80e1325aff9fa3"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/hammer_C.gltf",
-   "s": 3045,
-   "h": "238cddce1fededc0833a7b4b7fd08e41013893728afd5df05ee8c4c9352cb439"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/staff_A.bin",
-   "s": 21016,
-   "h": "2c08abd861d4a57a85b058e1f0d5b96054bb43d1a993dd6669d3118ebbe1ac2b"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/staff_A.gltf",
-   "s": 3040,
-   "h": "f369dd0b26fb9cb922141e8ac2772b4bf99a18df04e2d8848e9679f8b35fbc80"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/staff_B.bin",
-   "s": 32560,
-   "h": "0d8db36107969448593704ea70b4ee59b4e9ce6ff4390eb3ffde2f6db1f7efd9"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/staff_B.gltf",
-   "s": 3041,
-   "h": "15f6015928ddb4aba4d523606571e1648942ad81c1e8ea239f1c87e3aac93833"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_A.bin",
-   "s": 13496,
-   "h": "5b3d293758c6a33d792d7c2a055c71d84848e77a1c9d0f203508cc9955db4aeb"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_A.gltf",
-   "s": 3035,
-   "h": "137cc318e9f36339a088524243071187da8adff3b5735f1d5330ed1577f54851"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_B.bin",
-   "s": 20232,
-   "h": "f076069f94986ec221cb46c71a16bc966be47ff35544db8c7f7b6623fdaf2c64"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_B.gltf",
-   "s": 3040,
-   "h": "265840768f36afc22fc75e7a5a8c98fd33d199b2b4a6b76653fd2bd37fb8093f"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_C.bin",
-   "s": 16976,
-   "h": "d47c90f6991c4d8bcd551afc3903d2f7404b93b0ebfd469076b6f696e3a8b6ca"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_C.gltf",
-   "s": 3038,
-   "h": "f18406c1792f90ba214bd836d88be06b498252f6e937a3bbd5e36a0617650573"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_D.bin",
-   "s": 25980,
-   "h": "41d025afce9fe509b1244e9e136a48af6a675ca3cb80a3450328af95c59155e4"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_D.gltf",
-   "s": 3038,
-   "h": "3a475e38d3f6a52da3829b4bc78cc8a67c3945408b188f7e9092ab5c53a740ea"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_E.bin",
-   "s": 29872,
-   "h": "01db950a538d33ae2a0bcc78ffe48a03236542b9c02c0de526eba3be1f8a590a"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/sword_E.gltf",
-   "s": 3036,
-   "h": "94fa216bac0984dac29cb7d0a4ebea4b1981c131624d0fc9ecec142b230ee998"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/wand_A.bin",
-   "s": 19644,
-   "h": "ec6c0221b6fc29a4ab6874d6a66051539ff2a8cf59f7adc334ea15e2a3ace45e"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/wand_A.gltf",
-   "s": 3036,
-   "h": "f914bb6a9a5d581e5f46da466a9e6cb925727997bbe0924e2fcc41e7db68f0d2"
-  },
-  {
-   "p": "anmacha-quest-rpg/models/weapons/weapons_bits_texture.png",
-   "s": 17508,
-   "h": "c153429a49928594b00b53c07c4ab3d6352087b7f5df6c272d4aedfdb99a40be"
+   "p": "anmacha-quest-rpg/style.css",
+   "s": 34842,
+   "h": "06d07afa224250b200ad868dfb10a742f7b50e769be092a08efad0d68cd3918e"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
-   "s": 2018,
-   "h": "6fc027f93eda54506852428c34bf286ef49e790d1fa17aeaacb176ec4d396ff5"
+   "s": 2022,
+   "h": "d96b460bdbfd1552359657cfc75a4d0fc45a7b7e9d9923b306d3749f93bb8407"
+  },
+  {
+   "p": "anmacha-quest-rpg/tiktok.js",
+   "s": 6785,
+   "h": "3d93557686634e5d00b1cc3820be1514069cf142fcd2ccdc5a541f0bff4dc7b3"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/loaders/GLTFLoader.js",
+   "s": 108522,
+   "h": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/EffectComposer.js",
+   "s": 4651,
+   "h": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/MaskPass.js",
+   "s": 2231,
+   "h": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/OutputPass.js",
+   "s": 2398,
+   "h": "13817fc7a87f662d29d2c5e00f44d3a4588c9afac4a372de0cacb0e44e368ffd"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/Pass.js",
+   "s": 1706,
+   "h": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/RenderPass.js",
+   "s": 1915,
+   "h": "1c90c085312871c4bcdccfcf519499c6276dd503363fcf7cb7f703add45cf4a2"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/ShaderPass.js",
+   "s": 1576,
+   "h": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/postprocessing/UnrealBloomPass.js",
+   "s": 12406,
+   "h": "8f09315c0cec117a0ca2494d3e3586035b3c4323d6dcb037537cc51b04c3cdba"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/shaders/CopyShader.js",
+   "s": 571,
+   "h": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/shaders/LuminosityHighPassShader.js",
+   "s": 1192,
+   "h": "3d841cc594a0c1767d1b0185720b32761a0133c5f1b70b56658e28f2fb9b7900"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/shaders/OutputShader.js",
+   "s": 1393,
+   "h": "53a52e430c27bc36ceaab8ae90a2b4af7b02672d7ee4b29d6ba3c28e09c92c2a"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/utils/BufferGeometryUtils.js",
+   "s": 31906,
+   "h": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/addons/utils/SkeletonUtils.js",
+   "s": 8007,
+   "h": "83748c5072a5ce96e9d68d8efda908a1f1a06c0b5fd2618edc3e54a361a8fd5b"
+  },
+  {
+   "p": "anmacha-quest-rpg/vendor/three.module.min.js",
+   "s": 670681,
+   "h": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
   },
   {
    "p": "anmacha-quiz/audio.js",
@@ -14263,8 +14583,8 @@
   },
   {
    "p": "games.js",
-   "s": 53934,
-   "h": "118364ab181158800e14efeec2fe9c32c4291c2780bd050b6b7ba510207977c7"
+   "s": 54245,
+   "h": "b5f0707744cfbcf14e6cacd14fa339ebfe87369fed4f53fbd34c4db68a6f6575"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14343,8 +14663,8 @@
   },
   {
    "p": "guides.js",
-   "s": 172421,
-   "h": "a66ac9dd756c366f80bcb113cf90a9470ecea0d8208cf22cf9cf15d1b279eea9"
+   "s": 171971,
+   "h": "c22c88813486ca5a7346a3b842b1c79b5f514cf4c3b6d85a60125c4f931a44e4"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -14428,8 +14748,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 21020,
-   "h": "4dcc1b74612dd61a8da20c80189e2287567de37988fe3ad3ca643512a100e30e"
+   "s": 26915,
+   "h": "d428bc2d5dc841e63ed870dddc5faff22835b6e14415b999e4801758b2a9b072"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -26283,8 +26603,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 246590,
-   "h": "a543f762f677691731aa548c7d130a7a3348bdef41d5ebf502cba4330a3c1b2b"
+   "s": 246451,
+   "h": "ccaa6ab62535375f1f941478d337c681a278d4445127f6034c59d3a4f7594f04"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -27878,8 +28198,8 @@
   },
   {
    "p": "thumbs/anmacha-quest-rpg.webp",
-   "s": 13710,
-   "h": "a85d83ba01b3db9d62b599e9f013890c57fc9db9a7b863380ca24b8595fd0cc1"
+   "s": 37468,
+   "h": "7eade6c43b04f647d7a30eca3d8a585ba36bf9ea42d45f705f0cba68e9c4e4c2"
   },
   {
    "p": "thumbs/anmacha-quiz.webp",
@@ -28109,7 +28429,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 1995,
-   "h": "b75dd92932231640a3b3c933ebdcdfcc1312dffe42b53fb17d006afc53f8b096"
+   "h": "c0482acc5413ba473eafe5aff3704a94bb52b94d8195db6fc3bb37e54e7066a9"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

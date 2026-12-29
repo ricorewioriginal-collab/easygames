@@ -1,289 +1,428 @@
 {
-  "id": "anmacha-quest-rpg",
-  "handbuch": [
-    {
-      "t": "Ziel des Spiels",
-      "p": [
-        "Aetherion – Chronik der Sphären ist ein Rollenspiel in modernem 3D für PC und Handy mit rundenbasierten Kämpfen. Die Spielzeit liegt bei etwa 1,5 bis 2,5 Stunden.",
-        "Im Land Aetherion durchquerst du vier Reiche der Verfemten – Echogruft, Rosenhain, Frostgrotte und Glutschlund –, besiegst deren Bosse und stellst dich am Ende im Turm der Stille Nihl. Unterwegs schließen sich dir neue Mitstreiter an. Ausgangspunkt ist die Stadt Hafenau."
-      ]
-    },
-    {
-      "t": "Steuerung",
-      "list": [
-        "Laufen (frei in jede Richtung) – PC: Pfeiltasten oder W A S D, auch schräg; Umschalt halten = gehen statt rennen. Controller: linker Stick, leicht neigen = gehen. Handy: Stick unten links, wenig schieben = gehen, ganz = rennen; Loslassen stoppt.",
-        "Kamera – PC: Q/E oder mit gedrückter Maus ziehen dreht den Blick, R/F oder Mausrad zoomt. Handy: auf freier Fläche wischen dreht, zwei Finger zoomen. Controller: rechter Stick oder LB/RB dreht, LT/RT zoomt. Die Laufrichtung richtet sich nach dem Blick.",
-        "Musik an/aus – im Menü unter „Musik“.",
-        "Bestätigen und Weiterlesen – PC: Leertaste, Enter oder Z (oder Mausklick auf das Textfeld). Handy: Textfeld antippen.",
-        "Zurück und Abbrechen – PC: Esc, X oder Backspace. Handy: Menüpunkt „Zurück“.",
-        "Menü öffnen – PC: Esc, M oder Tab. Handy: Taste MENÜ oben rechts.",
-        "Menüpunkte wählen – PC: Pfeiltasten und Bestätigen. Handy: antippen.",
-        "Ansprechen und Öffnen: vor eine Person, Truhe, ein Tor oder einen Boss stellen und die Aktionstaste drücken (PC: Enter, Controller: A, Handy: Taste A unten rechts). Dagegenlaufen geht auch.",
-        "Auf dem Handy am besten quer halten."
-      ]
-    },
-    {
-      "t": "Der Bildschirm",
-      "list": [
-        "Welt und Kämpfe werden in modernem Echtzeit-3D gezeigt (Licht, Schatten, Wasser, Wind im Gras); die Kamera folgt dir von schräg oben. Du läufst frei in jede Richtung; Kerkermauern vor der Kamera werden ausgeblendet.",
-        "Oben links: Name des Ortes und deine Münzen (M).",
-        "Weltkarte: Städte, Höhlen und der Turm sind beschriftet. Rot gefärbte Eingänge sind noch versiegelt.",
-        "Sichtbare Monster: Auf der Weltkarte und in den Dungeons laufen Gegner herum. Kommen sie nahe, jagen sie dich; bei Berührung beginnt ein Kampf. Selten gibt es auch Zufallskämpfe.",
-        "Im Kampf: oben die Gegner mit rotem Lebensbalken, davor deine Helden von hinten. Unten ein Fenster pro Held mit LP (Lebenspunkte, rot wenn kritisch), SP (Punkte für Fertigkeiten) und IP (Spezial-Leiste, gelb; blinkt orange, sobald der Spezialangriff bereit ist; der weiße Strich zeigt die nötige Menge)."
-      ]
-    },
-    {
-      "t": "Kampf im Detail",
-      "p": [
-        "Alle Helden wählen zuerst ihre Aktion, danach werden die Aktionen nach Tempo ausgeführt. Befehle wählst du im Kreuzmenü:"
-      ],
-      "list": [
-        "Schwert (Mitte) – Angriff: normaler Angriff auf einen Gegner.",
-        "Stab (oben) – Fertigkeit: Spezialfähigkeit des Helden, kostet SP.",
-        "Flamme (unten) – Spezial: mächtiger Angriff, kostet IP; nur möglich, wenn die IP-Leiste voll genug ist.",
-        "Beutel (links) – Item: Trank, Äthertropfen oder Lebensfeder einsetzen.",
-        "Schild (rechts) – Wache: Schaden in dieser Runde halbieren.",
-        "Stiefel (Ecke rechts unten) – Flucht: mit etwa 65 Prozent Chance entkommen; gegen Bosse unmöglich. Monster auf der Karte sind danach kurz betäubt.",
-        "IP-Leiste: Sie füllt sich, wenn ein Held Schaden nimmt (bei starken Treffern mehr). Zu Beginn jedes Kampfes ist sie leer.",
-        "Sieg: Erfahrung (EXP), Münzen und manchmal ein Trank. Sind deine Helden schwächer als das Gebiet, gibt es Bonus-EXP.",
-        "Niederlage: Ihr wacht in Hafenau auf, voll geheilt, aber mit halbierten Münzen."
-      ]
-    },
-    {
-      "t": "Die Helden",
-      "list": [
-        "Aren – Held, ausgewogen. Fertigkeiten: Wuchtschlag (4 SP), Rundumschlag (8 SP, trifft alle). Spezial: Sternenhieb (40 IP), riesiger Einzelschlag. Dabei ab Start.",
-        "Silas – Magier mit hohem Schaden. Fertigkeiten: Blitzfunke (4 SP), Ätherwelle (9 SP, alle). Spezial: Supernova (60 IP), Magie auf alle Gegner. Dabei ab Start.",
-        "Lyra – Heilerin. Fertigkeiten: Heillicht (4 SP, ein Held), Segenskreis (9 SP, alle). Spezial: Lebenshymne (50 IP), heilt alle voll und belebt Gefallene. Dabei nach dem Sieg in der Echogruft.",
-        "Fenn – Schütze, sehr schnell. Fertigkeiten: Doppelschuss (5 SP, 2 Treffer), Streufeuer (8 SP, alle). Spezial: Salvenfeuer (50 IP), alle Gegner. Dabei nach dem Sieg im Rosenhain.",
-        "Borin – Wächter mit hoher Abwehr. Fertigkeiten: Schildschlag (3 SP), Bollwerk (7 SP, das ganze Team nimmt halben Schaden). Spezial: Titanenschlag (40 IP), Einzelschlag. Dabei nach dem Sieg in der Frostgrotte.",
-        "Neue Mitstreiter warten in Hafenau (Ansage beim Betreten der Stadt) und steigen auf der Durchschnittsstufe der Gruppe ein."
-      ]
-    },
-    {
-      "t": "Hafenau",
-      "list": [
-        "Älteste Ysolde (Platzmitte): erklärt den Fortschritt und was als Nächstes zu tun ist.",
-        "Mara (vor dem Haus oben links der Mitte), Händlerin: Trank 20 M (heilt 70 LP), Äthertropfen 60 M (+20 SP), Lebensfeder 120 M (belebt einen Helden).",
-        "Ausrüstung bei Mara: erhöht Angriff, Abwehr und Magie aller Helden sowie die LP. Preis: 120 M × (Stufe + 1)², höchstens Stufe 6 – jede Stufe ist also deutlich teurer als die vorige.",
-        "Heilquelle (rechts der Mitte): füllt LP und SP aller Helden kostenlos komplett auf und speichert zugleich.",
-        "Pip und Wache Holm geben Tipps.",
-        "Ausgang: der südliche Weg führt auf die Weltkarte."
-      ]
-    },
-    {
-      "t": "Lindmark",
-      "p": [
-        "Die Handelsstadt im Osten der Weltkarte öffnet sich nach dem Sieg über Vorgal in der Echogruft."
-      ],
-      "list": [
-        "Gasthaus „Schlafender Greif“ (Wirtin Elsbeth): Übernachten heilt Helden und alle Kapselgeister voll und speichert. Der Preis steigt mit eurer Stufe.",
-        "Händler Quinn: Großtrank (250 LP), Ätherflasche (60 SP), Glutbombe (trifft alle Gegner), Sphärenfrucht und die Grundwaren.",
-        "Schmied Torvald: Ausrüstung bis Stufe 10 (Mara in Hafenau schafft nur bis Stufe 6).",
-        "Kapselgelehrte Mirela erklärt die Kapselgeister. In einer Truhe der Stadt liegt eine Sphärenfrucht."
-      ]
-    },
-    {
-      "t": "Kapselgeister",
-      "p": [
-        "In jedem Reich und im Turm der Stille liegt eine Sphärenkapsel in einer Truhe. Darin schläft ein Kapselgeist, ein Begleiter, der im Kampf selbst handelt: meist greift er den schwächsten Gegner an, manchmal setzt er eine Fähigkeit ein. Gegner können ihn treffen; ist er erschöpft, erholt er sich nach dem Kampf.",
-        "Im Menü unter „Kapselgeist“ wählst du, wer euch begleitet, und fütterst ihn mit Tränken und Ätherwaren (gibt EXP). Ab Stufe 8 und Stufe 16 verwandelt ihn eine Sphärenfrucht in eine stärkere Gestalt mit neuer Fähigkeit. Der Begleiter bekommt nach jedem Sieg volle EXP, die anderen die Hälfte."
-      ],
-      "list": [
-        "Flämmchen → Glutgeist → Sonnenphönix (Feuer, Echogruft)",
-        "Moosling → Moosgolem → Waldhüter (Erde, Rosenhain, kann heilen)",
-        "Frostling → Eisbär → Gletscherkönig (Wasser, Frostgrotte, kann schützen)",
-        "Summfix → Sturmhornisse → Himmelsfürst (Wind, Glutschlund, sehr schnell)",
-        "Drakling → Sternendrache → Äonenwyrm (Licht, Turm der Stille)"
-      ]
-    },
-    {
-      "t": "Menü und Speichern",
-      "list": [
-        "Items: Gegenstände außerhalb des Kampfes einsetzen.",
-        "Status: Stufe, LP, SP, Werte und EXP jedes Helden.",
-        "Speichern: von Hand speichern. Automatisch gespeichert wird beim Betreten von Hafenau, nach jedem Boss und an der Heilquelle.",
-        "Titel: zurück zum Titelbild (speichert vorher). Dort geht es mit „Fortsetzen“ weiter.",
-        "Es gibt nur einen Spielstand. Ohne Anmeldung liegt er nur lokal im Browser dieses Geräts; mit dem runden Knopf „Mit Google speichern“ wird er zusätzlich im Google-Konto gesichert und lässt sich über „Spielstand mit Google wiederherstellen“ zurückholen, auch auf anderen Geräten. „Neues Spiel“ überschreibt ihn."
-      ]
-    },
-    {
-      "t": "Dungeon-Rätsel und Werkzeuge",
-      "p": [
-        "Vor jeder Bosshalle liegt ein Lichtsiegel. Es bricht, wenn jede leuchtende Bodenplatte einen Steinblock trägt und jede Fackel brennt. Blöcke schiebst du, indem du dagegenläufst; steckt einer fest, verlasse das Reich und komm zurück. Die Inschrift am Siegel sagt, was noch fehlt."
-      ],
-      "list": [
-        "Kristallhammer (Truhe in der Echogruft): zerschlägt rissige Felsen.",
-        "Glutstab (Truhe im Rosenhain): entzündet Fackeln und verbrennt Dornenranken.",
-        "Glitzernde Felsen und Ranken verbergen Münzen, Tränke und Sphärenfrüchte."
-      ]
-    },
-    {
-      "t": "Angeln, Spielhalle, Tiefe der Echos, Arena",
-      "list": [
-        "Angeln bei Anglerin Wenke (Hafenau) oder Fischer Arno (Lindmark): bestätigen, wenn die Nadel im grünen Feld steht. Silberling heilt 120 LP, Goldforelle alle LP, Sternenkoi gibt Kapselgeistern viel EXP.",
-        "Spielhalle in Lindmark: 10 Jetons für 100 Münzen. Sphärenrad: jedes Bestätigen hält eine Walze an. Drei gleiche gewinnen (Stern x20, Krone x10, Kristall x6, Mond x4, Note x3), zwei gleiche nebeneinander geben den Einsatz zurück.",
-        "Tiefe der Echos (Schacht oben links in Hafenau, ab dem Sieg im Rosenhain): 30 Zufallsebenen mit Truhen; alle fünf Ebenen bewacht ein Echo die Treppe, auf Ebene 30 der Aschenfürst Vargh. Ab Ebene 13 tauchen Elite-Gegner auf: Knurrmops und Glutwicht (viel Leben, harte Schläge).",
-        "Arena der Erinnerung (Chronistin Vela in Lindmark, nach dem Ende): alle fünf Verfemten nacheinander."
-      ]
-    }
-  ],
-  "ratgeber": [
-    {
-      "t": "Tipps für Einsteiger",
-      "list": [
-        "Sprich zuerst mit der Ältesten Ysolde und kauf bei Mara ein paar Tränke.",
-        "Die ersten Gegner sind absichtlich schwach, damit Aren und Silas schnell Stufen sammeln. Bei niedrigen Stufen greifen höchstens zwei Gegner gleichzeitig an.",
-        "Monster sind langsamer als du und lassen sich umlaufen – du musst nicht jeden Kampf annehmen.",
-        "Wer in eine Sackgasse gerät, kommt jederzeit über den Ausgang (Wirbel links unten im Dungeon) zurück zur Weltkarte.",
-        "Vor jedem Boss: heilen (Brunnen oder Tränke), Ausrüstung prüfen, Lebensfeder einpacken.",
-        "Öffne jede Truhe: In jedem Reich wartet ein Kapselgeist. Er kämpft gratis mit und fängt Treffer ab."
-      ]
-    },
-    {
-      "t": "Kampfstrategie",
-      "list": [
-        "Bosse setzen alle 3 Runden einen Spezialangriff gegen die ganze Gruppe ein. Nutze in dieser Runde Wache, um den Schaden zu halbieren – oder Borins Bollwerk für das ganze Team.",
-        "Gegen Gruppen: Rundumschlag, Ätherwelle und Streufeuer treffen alle Gegner. Gegen einzelne starke Gegner: Wuchtschlag, Blitzfunke, Doppelschuss.",
-        "Lyra ist die Lebensversicherung: Segenskreis nach dem großen Boss-Angriff, Heillicht für einzelne Helden.",
-        "Die IP-Leiste füllt sich nur durch erlittenen Schaden. In langen Bosskämpfen kommen die Spezialangriffe deshalb meist in der zweiten Hälfte – plane sie als entscheidenden Schlag ein.",
-        "Fenn ist sehr schnell und handelt oft vor den Gegnern – ideal, um angeschlagene Feinde zu erledigen, bevor sie zuschlagen."
-      ]
-    },
-    {
-      "t": "Profi-Tricks",
-      "list": [
-        "Bonus-EXP: Sind deine Helden schwächer als das Gebiet, holen sie schnell auf. Es lohnt sich, im neuen Reich ein paar Kämpfe mehr zu machen.",
-        "Spare Münzen für die Ausrüstung. Sie wirkt auf alle Helden gleichzeitig und ist vor dem Endboss das Wichtigste.",
-        "Äthertropfen (+20 SP) halten Silas und Lyra im Bosskampf einsatzbereit.",
-        "Nach einer Niederlage sind die Münzen halbiert – speichere am Brunnen und gib Geld lieber vor einem riskanten Kampf aus.",
-        "Hebe im Endkampf die IP für Lyras Lebenshymne auf: Er heilt alle voll und belebt Gefallene."
-      ]
-    },
-    {
-      "t": "Häufige Fehler",
-      "list": [
-        "Den Boss ansprechen, bevor die Gruppe geheilt ist – geheilt wird am Brunnen in Hafenau oder mit Tränken.",
-        "Mit zu niedriger Stufe ins nächste Reich gehen. Faustregel: die empfohlene Stufe sollte erreicht sein.",
-        "Fliehen wollen gegen Bosse – das geht nicht.",
-        "Keinen Lebensfeder dabeihaben, wenn ein Held fällt."
-      ]
-    },
-    {
-      "t": "Rätsel ohne Frust",
-      "list": [
-        "Erst den Glutstab im Rosenhain holen: ab dem Rosenhain brauchen alle Siegel brennende Fackeln.",
-        "Nie einen Block gegen eine Wand oder in eine Ecke schieben. Passiert es doch: Reich verlassen und wieder betreten setzt die Blöcke zurück.",
-        "Zurück in die Echogruft, sobald du den Glutstab hast? Nicht nötig, dort gibt es nur Felsen für den Hammer."
-      ]
-    },
-    {
-      "t": "Minispiele und Bonusinhalte",
-      "list": [
-        "Beim Angeln lieber früh als spät drücken: Die Nadel wird am Rand langsamer, in der Mitte ist sie am schnellsten. Sternenkoi haben das schmalste Feld.",
-        "Im Sphärenrad lohnt der Einsatz 5 erst mit vielen Jetons. Die Sphärenfrucht für 40 Jetons ist der beste Preis.",
-        "In der Tiefe der Echos sind Tränke knapp: Truhen mitnehmen, auf Ebene 5, 10, 15, 20, 25 und 30 wartet ein Wächter. Mit Stufe 30 und mehr wird es ab Ebene 20 entspannter.",
-        "Für die Arena: volle Ätherflaschen und Lebensfedern mitnehmen, ein entwickelter Kapselgeist hilft sehr."
-      ]
-    }
-  ],
-  "loesung": [
-    {
-      "t": "Ablauf der Geschichte",
-      "steps": [
-        "Start in Hafenau mit Aren und Silas. Sprich mit der Ältesten Ysolde, kaufe Tränke bei Mara und verlass die Stadt über den südlichen Weg.",
-        "Weltkarte „Aetherion“: Hafenau liegt unten in der Mitte. Fünf weitere Eingänge werden nacheinander freigeschaltet.",
-        "Reich 1 – Echogruft, Höhle im Westen (links unten). Boss: Vorgal der Grollende. Danach wartet Lyra in Hafenau.",
-        "Reich 2 – Rosenhain, Höhle im Osten (rechts unten). Boss: Seraphine, die Dornenkönigin. Danach stößt Fenn dazu.",
-        "Reich 3 – Frostgrotte, Höhle links oben. Boss: Kryos, der Eisfürst. Danach stößt Borin dazu.",
-        "Reich 4 – Glutschlund, Höhle rechts oben. Boss: Pyrax.",
-        "Turm der Stille, oben in der Mitte (öffnet sich nach den vier Reichen). Endboss: Nihl.",
-        "Nach jedem Boss glüht ein Kristall auf, der nächste Eingang öffnet sich und das Spiel speichert."
-      ]
-    },
-    {
-      "t": "So ist jedes Reich aufgebaut",
-      "p": [
-        "Jedes Reich folgt demselben Muster: Eingang unten links, Bossraum oben rechts, davor ein verriegeltes Tor. Der Schlüssel liegt in einer Truhe. Dazu gibt es zwei weitere Truhen (Tränke und Münzen) und mehrere sichtbare Monster. Der Ausgang ist der Wirbel links neben dem Eingang. Das Tor sitzt am linken Rand des Bossraums, etwa auf Höhe der oberen Mitte."
-      ],
-      "steps": [
-        "Schlüssel-Truhe holen (gegen die Truhe laufen).",
-        "Zum Tor gehen und dagegenlaufen – es öffnet sich mit dem Schlüssel.",
-        "Heilen und Items prüfen.",
-        "Boss ansprechen."
-      ]
-    },
-    {
-      "t": "Komplettlösung der Reiche",
-      "list": [
-        "Echogruft · empfohlene Stufe 3 · Schlüssel-Truhe links oben (obere Hälfte, linkes Drittel) · Tränke Mitte oben · Münzen oben rechts von der Mitte · Gegner: Gruftknecht, Knochenschleicher, Höhlenyeti, Dornkaktus, Irrlicht, Gruftmagier.",
-        "Rosenhain · Stufe 8 · Schlüssel-Truhe ganz unten rechts · Tränke in der Mitte · Münzen oben links · Gegner: Rosenkrabbe, Honigschleim, Sporenpilz, Dornbiene, Blütenhirsch, Feenküken.",
-        "Frostgrotte · Stufe 13 · Schlüssel-Truhe links in der Mitte · Tränke rechts in der Mitte · Münzen oben links · Gegner: Frostgeist, Eiswurzler, Schneeyeti, Eisfledermaus, Frostrentier, Eiskobold.",
-        "Glutschlund · Stufe 18 · Schlüssel-Truhe rechts der Mitte · Tränke oben Mitte · Münzen unten rechts · Gegner: Glutdämon, Lavazyklop, Aschenkrieger, Rußfledermaus, Flammenschädel, Magmakraken.",
-        "Turm der Stille · Stufe 23 · Schlüssel-Truhe unten Mitte · Tränke in der Mitte · Münzen oben Mitte · Gegner: Leerwandler, Schattenseher, Stillschreier, Nichtsmotte, Stilleritter, Leerenzyklop."
-      ]
-    },
-    {
-      "t": "Alle Bosse und wie du sie besiegst",
-      "list": [
-        "Vorgal der Grollende (Echogruft): „Grollbeben“ trifft alle, jede 3. Runde. Du bist nur zu zweit – nimm Tränke mit und nutze in der Runde des Grollbebens „Wache“.",
-        "Seraphine, die Dornenkönigin (Rosenhain): „Dornenregen“ trifft alle. Lyras Segenskreis nach dem Angriff einsetzen, Silas’ Magie für Schaden.",
-        "Kryos, der Eisfürst (Frostgrotte): „Eiszeit“ trifft alle. Vorher Ausrüstung kaufen; Fenn ist schnell und eignet sich mit Doppelschuss.",
-        "Pyrax (Glutschlund): „Feuersturm“ trifft alle, sehr zäh. Borins Bollwerk vor dem Sturm einsetzen und IP-Spezialangriffe sammeln.",
-        "Nihl (Turm der Stille): „Totenstille“, der stärkste Gegner. Ausrüstung voll ausbauen (mindestens Stufe 4), Äthertropfen und Lebensfedern mitnehmen, IP für Lebenshymne aufheben."
-      ]
-    },
-    {
-      "t": "Endkampf-Checkliste",
-      "steps": [
-        "Alle fünf Helden auf mindestens Stufe 23 bringen.",
-        "Ausrüstung bei Mara auf mindestens Stufe 4 ausbauen (maximal 6).",
-        "Mehrere Tränke, Äthertropfen und Lebensfedern kaufen.",
-        "An der Heilquelle heilen und speichern.",
-        "Im Kampf: Borin setzt Bollwerk vor dem „Totenstille“, Lyra heilt mit Segenskreis, Aren, Silas und Fenn machen Schaden. Lebenshymne aufheben, falls Helden fallen."
-      ]
-    },
-    {
-      "t": "Lösung der Lichtsiegel",
-      "p": [
-        "In jedem Reich liegen die Blöcke unten links, die Platten jeweils zwei Felder rechts daneben. Stell dich links neben einen Block und lauf nach rechts, bis er auf der Platte leuchtet. Danach alle Fackeln mit dem Glutstab anzünden."
-      ],
-      "steps": [
-        "Echogruft: beide Blöcke zwei Felder nach rechts. Kristallhammer liegt in der Truhe östlich der Mitte.",
-        "Rosenhain: Glutstab in der Truhe im Westen holen, Block nach rechts, zwei Fackeln anzünden.",
-        "Frostgrotte: zwei Blöcke nach rechts, die Fackel rechts davon anzünden.",
-        "Glutschlund und Turm der Stille: zwei Blöcke nach rechts, zwei Fackeln anzünden."
-      ]
-    },
-    {
-      "t": "Bonusinhalte abschließen",
-      "steps": [
-        "Angelmeister: Silberling, Goldforelle und Sternenkoi je einmal fangen, dann gibt es Sphärenfrucht und 500 Münzen.",
-        "Tiefe der Echos: auf jeder Ebene zum Leuchten am weitesten vom Eingang laufen, Wächter besiegen, nach Ebene 30 aufsteigen (5000 Münzen, 2 Sphärenfrüchte, 3 Lebensfedern).",
-        "Arena der Erinnerung: nach dem Sieg über Nihl Chronistin Vela in Lindmark ansprechen und alle fünf Kämpfe gewinnen (3000 Münzen, Sphärenfrucht, 3 Ätherflaschen)."
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "q": "Mein Spielstand ist weg.",
-      "a": "Es gibt nur einen Spielstand. „Neues Spiel“ überschreibt ihn. Ohne Anmeldung liegt er nur im Browser dieses Geräts und ist nach dem Löschen der Browserdaten weg; mit „Mit Google speichern“ ist er zusätzlich im Google-Konto gesichert und über „Spielstand mit Google wiederherstellen“ auch auf einem anderen Gerät wieder da."
-    },
-    {
-      "q": "Wie spreche ich jemanden an oder öffne eine Truhe?",
-      "a": "Davorstellen und die Aktionstaste drücken (PC: Enter, Controller: A, Handy: A unten rechts) – oder einfach dagegenlaufen."
-    },
-    {
-      "q": "Ein Eingang auf der Weltkarte ist rot.",
-      "a": "Rote Eingänge sind noch versiegelt. Sie öffnen sich nacheinander, sobald du den Boss des vorigen Reichs besiegt hast. Die Älteste Ysolde in Hafenau sagt dir, was als Nächstes dran ist."
-    },
-    {
-      "q": "Ich verliere ständig. Was tun?",
-      "a": "Kämpfe ein paar Runden mehr gegen normale Monster (es gibt Bonus-EXP, wenn du unter der Gebietsstufe bist), kaufe Ausrüstung und nutze Wache in Boss-Spezialrunden."
-    },
-    {
-      "q": "Das Spiel lädt sehr lange.",
-      "a": "Beim ersten Start wird die komplette Spielwelt geladen („Lade Spielwelt …“). Das dauert je nach Verbindung etwas – einfach warten, bis der Ladebalken voll ist."
-    }
-  ]
+ "id": "anmacha-quest-rpg",
+ "handbuch": [
+  {
+   "t": "Worum es geht",
+   "p": [
+    "In der Welt Aetherion hat jeder Mensch einen eigenen Ton. Nur der Bote Aren nicht. Als die Welt anfängt zu verstummen und Menschen einander vergessen, bringt ihn genau das in Schwierigkeiten und auf den Weg. Mit seiner Freundin Mira, der Glasbläserin, bricht er aus der Hafenstadt Hafenau auf.",
+    "Welt, Figuren, Musik und Geschichte sind eigene Erfindungen."
+   ]
+  },
+  {
+   "t": "Hauptmenü",
+   "list": [
+    "Weiterspielen: lädt den neuesten Spielstand.",
+    "Neues Spiel: beginnt die Geschichte. Die Schwierigkeit (Geschichte, Abenteuer, Legende) stellst du jederzeit in den Einstellungen um.",
+    "Spielstand laden: drei eigene Plätze und die automatische Sicherung.",
+    "Neues Lied: erscheint nach dem Ende. Du beginnst noch einmal von vorn, mit Ausrüstung und Geistern aus dem ersten Durchgang und stärkeren Gegnern.",
+    "Einstellungen: Musik, Geräusche, Grafik, Schwierigkeit, Takt-Hilfe, Kampftempo, Textgeschwindigkeit und mehr."
+   ]
+  },
+  {
+   "t": "Bedienung: überall gleich",
+   "p": [
+    "Es gibt nur drei wichtige Tasten: Aktion, Werkzeug und Menü. Aktion macht immer das Naheliegende: reden, öffnen, schieben, zuschlagen."
+   ],
+   "list": [
+    "Handy und Tablet: links über den Bildschirm ziehen zum Laufen, rechts die Knöpfe Aktion und Werkzeug, oben das Menü. Mit den kleinen Pfeilen daneben wechselst du das Werkzeug. Ziehst du rechts, dreht sich die Kamera.",
+    "Tastatur: WASD oder Pfeile laufen, Leertaste oder Enter Aktion, F, K oder Umschalt Werkzeug, Q und E Werkzeug wechseln, M oder Tab Menü, N Karte, Esc zurück, Maus ziehen dreht die Kamera.",
+    "Controller: linker Stick oder Steuerkreuz laufen, A Aktion, X Werkzeug, LB und RB Werkzeug wechseln, Y Menü, B zurück.",
+    "Fernbedienung: Pfeile und OK reichen für das ganze Spiel, Zurück öffnet oder schließt Menüs."
+   ]
+  },
+  {
+   "t": "Höhlen",
+   "list": [
+    "Gegner siehst du auf dem Feld. Sie bewegen sich nur, wenn du dich bewegst. Wer von hinten berührt wird, verliert die erste Runde. Das gilt für beide Seiten.",
+    "Ein Pfeil lähmt Gegner für kurze Zeit. So kommst du vorbei oder in ihren Rücken.",
+    "Steine lassen sich schieben, aber nicht ziehen. Steckst du fest, setzt die Zeitglocke (ein Werkzeug, das du von Anfang an hast) den Raum zurück.",
+    "Werkzeuge: Bogen (Kristalle, Gegner), Knallkapsel (Risse), Glutpfeil (Fackeln, Dornen), Haken (goldene Pfosten).",
+    "Manche Truhen erreichst du erst mit einem Werkzeug, das du später findest. Wiederkommen lohnt sich."
+   ]
+  },
+  {
+   "t": "Kämpfen im Takt",
+   "p": [
+    "Die Leiste zeigt, wer als Nächstes dran ist. Kurz vor jedem Treffer zieht sich ein Ring zusammen: Drückst du im richtigen Moment, trifft dein Angriff stärker. Bei gegnerischen Angriffen verringert ein guter Moment den Schaden."
+   ],
+   "list": [
+    "Angriff: kostet nichts und füllt die IP-Leiste.",
+    "Künste: Jede Waffe, Rüstung und jeder Stein bringt eine eigene IP-Kunst mit. Sie kosten IP.",
+    "Zauber: kosten MP. Gelernt werden sie in den Magieläden oder mit neuen Stufen.",
+    "Schwächen: Ein Treffer mit dem richtigen Element zerbricht die Haltung. Ist sie zerbrochen, setzt der Gegner aus und nimmt mehr Schaden.",
+    "Verteidigen halbiert Schaden, Gegenstände brauchen einen Zug, Flucht klappt nicht bei Bossen.",
+    "Eine Niederlage kostet keinen Fortschritt: Du kannst den Kampf sofort mit voller Kraft wiederholen."
+   ]
+  },
+  {
+   "t": "Ausrüstung",
+   "p": [
+    "Jeder Held hat sechs Plätze: Waffe, Rüstung, Kopf, Schild & Arm, Ring, Sphärenstein. Insgesamt gibt es 132 Teile. Waffen und Rüstungen siehst du an der Figur, auf dem Feld, im Kampf und in den Szenen. Mit „Bestes anlegen“ im Menü geht es automatisch."
+   ]
+  },
+  {
+   "t": "Resonanz",
+   "p": [
+    "Klangsplitter aus Truhen, von Bossen und Aufträgen setzt du im Menü unter Resonanz ein. Jeder Held hat ein Brett mit 19 Feldern: mehr Kraft, Leben oder Tempo und vier Besonderheiten."
+   ],
+   "list": [
+    "Wachsam: Verteidigen heilt 8 % LP.",
+    "Resonanz: IP-Leiste füllt sich 25 % schneller.",
+    "Taktgefühl: Perfekter Takt trifft noch härter.",
+    "Zweiter Atem: Übersteht einmal pro Kampf einen tödlichen Treffer."
+   ]
+  },
+  {
+   "t": "Kapselgeister",
+   "p": [
+    "Sieben Geister warten in Schreinen auf der Weltkarte. Einer davon kämpft selbstständig mit. Du fütterst ihn mit Gegenständen und Ausrüstung, die du nicht mehr brauchst. Ist er reif, wechselt er mit einer Sphärenfrucht seine Gestalt, zweimal."
+   ],
+   "list": [
+    "Flämmchen → Glutfuchs → Sonnenlöwe (Feuer)",
+    "Tröpfel → Flutdrache → Meereswächter (Wasser)",
+    "Moosling → Hainhüter → Waldkoloss (Erde)",
+    "Hopsblitz → Donnerhase → Himmelsläufer (Sturm)",
+    "Schimmer → Lichtreh → Morgenschwinge (Licht)",
+    "Dunkelchen → Nachtluchs → Albtraumfürst (Schatten)",
+    "Kiesel → Felsbock → Bergahn (Neutral)"
+   ]
+  },
+  {
+   "t": "Städte und Weltkarte",
+   "list": [
+    "Sechs Orte: Hafenau, Lindmark, Rosenweiler, Hohenfrost, Aschgrund, Wolkenheim. Läden, Gasthöfe und Schmieden kannst du betreten.",
+    "Auf der Weltkarte zeigt der Kompass zum nächsten Ziel. Im Journal steht es in Worten.",
+    "Später fliegst du mit dem Sphärensegler überallhin.",
+    "Lindmark hat am Schlossplatz ein Auftragsbrett, die Arena und das Gasthaus Zum Sphärenrad mit einem Glücksrad, an dem es nur um Gold aus dem Spiel geht.",
+    "In Hafenau kannst du am Wasser angeln."
+   ]
+  },
+  {
+   "t": "Speichern",
+   "p": [
+    "Das Spiel sichert von selbst bei jedem Ortswechsel und nach Bossen. Zusätzlich gibt es drei eigene Plätze im Menü unter System. Alles liegt auf deinem Gerät. Mit einem easygames-Konto wandert der Stand auch auf andere Geräte. Spielstände der alten Fassung „Chronik der Sphären“ passen nicht zur neuen Geschichte und werden nicht übernommen."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Für den Anfang",
+   "list": [
+    "Nutze Schwächen. Das Zeichen über dem Gegner verrät sie, sobald du sie einmal getroffen hast.",
+    "Der Ring verzeiht viel. In den Einstellungen kannst du die Takt-Hilfe leichter stellen oder ganz ausschalten.",
+    "Schlage Büsche und Krüge kaputt, darin sind Gold und Tränke.",
+    "Kaufe in jeder neuen Stadt zuerst Waffen, dann Rüstungen.",
+    "Lerne in Lindmark früh Lindern für zwei Helden."
+   ]
+  },
+  {
+   "t": "Gegner auf dem Feld austricksen",
+   "list": [
+    "Bleib stehen, um in Ruhe zu überlegen. Dann stehen auch die Gegner.",
+    "Lähme mit dem Bogen, geh um den Gegner herum und berühre ihn von hinten: Deine Gruppe beginnt.",
+    "Kommt ein Gegner in deinen Rücken, dreh dich zu ihm um, bevor er dich erreicht."
+   ]
+  },
+  {
+   "t": "Kämpfe gegen Bosse",
+   "list": [
+    "Zerbrich die Haltung, wenn deine IP-Leisten voll sind, und setze dann alle Künste ein.",
+    "Hält ein Boss den Atem an, verteidige dich mit allen und drücke im Takt.",
+    "Halte einen Helden mit Phönixdaunen bereit, am besten den schnellsten.",
+    "Herzensmut (mehr Angriff) und Schutzwall (mehr Abwehr) lohnen sich in jedem langen Kampf."
+   ]
+  },
+  {
+   "t": "Die Gefährten",
+   "list": [
+    "Aren, Schwertkämpfer: ausgewogen, heilt am Anfang mit.",
+    "Mira, Glasbläserin: schnell, trifft zweimal, Feuer.",
+    "Borin, Wächter: hält am meisten aus und zerbricht Haltungen.",
+    "Lyra, Quellhüterin: beste Heilerin, dazu Wasser und Licht.",
+    "Silas, Tüftler & Magier: stärkste Zauber in vier Elementen, wenig Leben.",
+    "Fenn, Bogenschütze: trifft oft kritisch, Sturm und Schatten.",
+    "Bis zu vier Helden kämpfen. Tauschen kannst du im Menü unter Gruppe, die Übrigen lernen mit."
+   ]
+  },
+  {
+   "t": "Gold und Aufträge",
+   "list": [
+    "Das Brett in Lindmark zahlt besser als Kämpfe allein.",
+    "Die Arena gibt beim ersten Sieg jeder Runde einen großen Preis.",
+    "Verkaufe alte Ausrüstung nicht sofort: Manche alte IP-Kunst ist besser als die neue, und Geister fressen sie gern."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Einen Stein in die Ecke schieben. Läute die Zeitglocke, du verlierst nichts.",
+    "Den Glutschlund ohne Wasser angehen. Kaufe vorher Wasserzauber für Silas und Lyra.",
+    "Sphärentau für Notfälle aufheben und nie benutzen. Der letzte Kampf ist der Notfall."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "So liest du die Lösungen",
+   "p": [
+    "Spalten zählen von links, Reihen von oben, jeweils ab dem ersten begehbaren Feld neben der Wand. Der Raum ist 15 Spalten breit und 11 Reihen hoch. Oben ist Norden. Die Lösungen verraten Orte und Gegner, aber nicht die Geschichte."
+   ]
+  },
+  {
+   "t": "Prolog: Hafenau und Gezeitengrotte",
+   "p": [
+    "Steh auf, geh mit Mira zu Mutter Oda (großes Haus unten rechts), dann nach Westen zur Grotte."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhen: Kräutertrank ×2.",
+    "Raum 2: Stein (Spalte 8, Reihe 7): 3 Felder nach oben. Truhen: Vorsicht, eine Mimik.",
+    "Raum 3: freier Weg weiter.",
+    "Raum 4: Stein (Spalte 7, Reihe 9): 2 Felder nach unten, bis er im Graben liegt. Stein (Spalte 10, Reihe 5): 3 Felder nach unten. Stein (Spalte 10, Reihe 8): 6 Felder nach links, bis er im Graben liegt. Truhen: Kraftring, Kräutertrank ×2.",
+    "Raum 5: Kristall mit der Klinge schlagen (Spalte 9, Reihe 9, Blick nach links). Truhen: Erinnerungssplitter.",
+    "Raum 6: Kampf gegen Königskrabbe, Stufe 4, schwach gegen Sturm."
+   ]
+  },
+  {
+   "t": "Kapitel 1: Echogruft",
+   "p": [
+    "Über die Brücke im Osten von Hafenau. Borin schließt sich an."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhen: Kräutertrank ×2.",
+    "Raum 2: Tür braucht einen Schlüssel.",
+    "Raum 3: Stein (Spalte 5, Reihe 4): 1 Feld nach oben. Stein (Spalte 5, Reihe 3): 2 Felder nach links. Stein (Spalte 8, Reihe 7): 1 Feld nach unten. Stein (Spalte 8, Reihe 8): 5 Felder nach rechts. Truhen: Bogen.",
+    "Raum 4: Stein (Spalte 3, Reihe 10): 1 Feld nach oben. Stein (Spalte 3, Reihe 9): 1 Feld nach links. Truhen: Quellwasser ×2.",
+    "Raum 5: alle Gegner besiegen. Truhen: Schlüssel.",
+    "Raum 6: Bogen von Spalte 8, Reihe 11 nach oben auf den Kristall. Bogen von Spalte 4, Reihe 10 nach links auf den Kristall. Truhen: Eisenhelm, 2 Klangsplitter.",
+    "Raum 7: Kampf gegen Alte Weberin, Stufe 6, schwach gegen Feuer. Truhen: Knallkapsel.",
+    "Raum 8: Knallkapsel von Spalte 11, Reihe 2 nach rechts an den Riss legen. Knallkapsel von Spalte 11, Reihe 9 nach rechts an den Riss legen. Tür braucht den Großen Schlüssel. Truhen: Heiltrank ×2, 2 Klangsplitter.",
+    "Raum 9: Stein (Spalte 10, Reihe 9): 1 Feld nach links. Stein (Spalte 9, Reihe 9): 1 Feld nach oben. Stein (Spalte 9, Reihe 8): 1 Feld nach links. Knallkapsel von Spalte 6, Reihe 2 nach links an den Riss legen. Knallkapsel von Spalte 11, Reihe 3 nach rechts an den Riss legen. Stein (Spalte 2, Reihe 2): 5 Felder nach rechts. Stein (Spalte 7, Reihe 2): 1 Feld nach unten. Stein (Spalte 7, Reihe 3): 1 Feld nach rechts. Truhen: Großer Schlüssel, Erinnerungssplitter.",
+    "Raum 10: Kampf gegen Vorgal, Stufe 8, schwach gegen Wasser."
+   ]
+  },
+  {
+   "t": "Kapitel 2: Lindmark und Rosenhain",
+   "p": [
+    "Brief nach Lindmark bringen, im Gasthof übernachten, nach Rosenweiler reisen. Lyra kommt zur Gruppe."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhen: Klarkraut ×3.",
+    "Raum 2: Glutpfeil von Spalte 8, Reihe 11 nach oben.",
+    "Raum 3: Glutpfeil von Spalte 8, Reihe 11 nach oben. Glutpfeil von Spalte 8, Reihe 10 nach links. Glutpfeil von Spalte 8, Reihe 10 nach rechts. Glutpfeil von Spalte 14, Reihe 3 nach oben. Glutpfeil von Spalte 13, Reihe 1 nach links. Glutpfeil von Spalte 8, Reihe 11 nach oben. Truhen: Heiltrank ×2.",
+    "Raum 4: Kampf gegen Urhirte, Stufe 11, schwach gegen Feuer. Truhen: Glutpfeil.",
+    "Raum 5: Stein (Spalte 10, Reihe 2): 3 Felder nach links. Stein (Spalte 13, Reihe 4): 3 Felder nach unten. Stein (Spalte 13, Reihe 7): 4 Felder nach links, bis er im Graben liegt. Stein (Spalte 12, Reihe 8): 1 Feld nach oben. Stein (Spalte 12, Reihe 7): 9 Felder nach links. Stein (Spalte 3, Reihe 7): 5 Felder nach oben. Stein (Spalte 3, Reihe 2): 1 Feld nach links. Truhen: Moosachat, 2 Klangsplitter.",
+    "Raum 6: Tür braucht den Großen Schlüssel.",
+    "Raum 7: Fliesenweg: Start Spalte 11, Reihe 6, dann 1× oben, 2× links, 1× oben, 2× links, 3× unten, 1× rechts, 1× unten, 1× rechts. Truhen: Erinnerungssplitter, Eilring.",
+    "Raum 8: Bogen von Spalte 10, Reihe 2 nach links auf den Kristall. Truhen: Großer Schlüssel.",
+    "Raum 9: Kampf gegen Seraphine, Stufe 14, schwach gegen Feuer."
+   ]
+  },
+  {
+   "t": "Kapitel 3: Versunkene Bibliothek",
+   "p": [
+    "Erst in Lindmark berichten, dann Richtung Spiegelsee im Osten. Silas wartet am Eingang."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhen: Quellwasser ×3.",
+    "Raum 2: Tür braucht einen Schlüssel.",
+    "Raum 3: Spiegel so drehen: Spalte 10, Reihe 2 auf Gegenschrägstrich \\; Spalte 10, Reihe 9 auf Gegenschrägstrich \\. Truhen: Schlüssel.",
+    "Raum 4: Klangsteine nach dem Buch auf dem Pult: Erst grollt der Berg (braun), dann glüht die Sonne (rot), es folgt der See (blau), zuletzt flüstert der Wind (grün). Truhen: Phönixdaune ×2.",
+    "Raum 5: Kampf gegen Die höfliche Truhe, Stufe 16, schwach gegen Licht. Truhen: Haken.",
+    "Raum 6: Haken von Spalte 3, Reihe 11 nach oben. Tür braucht den Großen Schlüssel. Truhen: 3 Klangsplitter.",
+    "Raum 7: Spiegel so drehen: Spalte 5, Reihe 2 auf Schrägstrich /; Spalte 11, Reihe 2 auf Gegenschrägstrich \\; Spalte 5, Reihe 6 auf Schrägstrich /; Spalte 11, Reihe 9 auf Gegenschrägstrich \\. Truhen: Großer Schlüssel, Erinnerungssplitter.",
+    "Raum 8: Kampf gegen Der Archivar, Stufe 17, schwach gegen Schatten."
+   ]
+  },
+  {
+   "t": "Kapitel 4: Frostzinne",
+   "p": [
+    "Nach Hohenfrost im Norden. Fenn schließt sich an. Kaufe Feuer für mindestens einen Helden."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhen: Heiltrank ×2.",
+    "Raum 2: Tür braucht einen Schlüssel.",
+    "Raum 3: Kampf gegen Hrungar, Stufe 20, schwach gegen Feuer.",
+    "Raum 4: Stein (Spalte 2, Reihe 3): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 6, Reihe 10): nach oben aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 6, Reihe 5): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Truhen: Schlüssel, Lagerfeuer ×1.",
+    "Raum 5: Tür braucht einen Schlüssel.",
+    "Raum 6: Bogen von Spalte 15, Reihe 2 nach links auf den Kristall. Haken von Spalte 12, Reihe 1 nach links. Haken von Spalte 4, Reihe 3 nach unten. Truhen: Falkenring, Erinnerungssplitter.",
+    "Raum 7: Glutpfeil von Spalte 1, Reihe 6 nach oben. Glutpfeil von Spalte 1, Reihe 6 nach unten. Glutpfeil von Spalte 14, Reihe 6 nach oben. Glutpfeil von Spalte 14, Reihe 6 nach unten. Truhen: Schlüssel, 3 Klangsplitter.",
+    "Raum 8: Tür braucht den Großen Schlüssel. Truhen: Mondwasser ×1.",
+    "Raum 9: Stein (Spalte 3, Reihe 4): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Spiegel so drehen: Spalte 11, Reihe 1 auf Gegenschrägstrich \\; Spalte 11, Reihe 9 auf Gegenschrägstrich \\. Truhen: Großer Schlüssel.",
+    "Raum 10: Kampf gegen Kryos, Stufe 22, schwach gegen Feuer."
+   ]
+  },
+  {
+   "t": "Kapitel 5: Glutschlund",
+   "p": [
+    "Durch das Aschenland nach Aschgrund. Wasser ist hier Gold wert."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhen: Heiltrank ×3.",
+    "Raum 2: Tür braucht einen Schlüssel.",
+    "Raum 3: Fliesenweg: Start Spalte 8, Reihe 3, dann 3× rechts, 3× unten, 4× links, 3× oben, 2× links, 5× unten, 2× rechts.",
+    "Raum 4: Stein (Spalte 8, Reihe 3): 2 Felder nach links, bis er im Graben liegt. Truhen: Schlüssel, Herzrubin.",
+    "Raum 5: alle Gegner besiegen. Truhen: Schuppenschild, Erinnerungssplitter.",
+    "Raum 6: Kampf gegen Aschenkönigin, Stufe 26, schwach gegen Wasser.",
+    "Raum 7: Truhen: 4 Klangsplitter, Donnerring.",
+    "Raum 8: Tür braucht den Großen Schlüssel. Truhen: Lebenselixier ×1.",
+    "Raum 9: Haken von Spalte 12, Reihe 6 nach links. Spiegel so drehen: Spalte 14, Reihe 2 auf Gegenschrägstrich \\; Spalte 6, Reihe 9 auf Gegenschrägstrich \\; Spalte 14, Reihe 9 auf Schrägstrich /. Truhen: Großer Schlüssel.",
+    "Raum 10: Kampf gegen Pyrax, Stufe 28, schwach gegen Wasser."
+   ]
+  },
+  {
+   "t": "Kapitel 6: Himmelswrack",
+   "p": [
+    "In Lindmark mit Silas in die Werkstatt oben rechts, danach mit dem Sphärensegler nach Wolkenheim und zum Wrack."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhen: Mondwasser ×2.",
+    "Raum 2: beide Seitenflügel lösen, dann öffnet sich die Tür.",
+    "Raum 3: Spiegel so drehen: Spalte 3, Reihe 1 auf Schrägstrich /; Spalte 3, Reihe 7 auf Gegenschrägstrich \\; Spalte 8, Reihe 7 auf Gegenschrägstrich \\; Spalte 8, Reihe 10 auf Gegenschrägstrich \\. Truhen: Sturmtopas.",
+    "Raum 4: Fliesenweg: Start Spalte 11, Reihe 5, dann 2× unten, 2× links, 4× oben, 4× rechts, 6× unten, 4× links. Truhen: Erinnerungssplitter.",
+    "Raum 5: alle Gegner besiegen. Truhen: 4 Klangsplitter.",
+    "Raum 6: Kampf gegen Wolkenleviathan, Stufe 32, schwach gegen Erde."
+   ]
+  },
+  {
+   "t": "Kapitel 7: Turm der Stille",
+   "p": [
+    "Vorher in einem Gasthof übernachten. Empfohlen ist Stufe 34 oder höher."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhen: Lebenselixier ×2.",
+    "Raum 2: Stein (Spalte 6, Reihe 7): 2 Felder nach oben. Stein (Spalte 6, Reihe 5): 4 Felder nach links. Stein (Spalte 8, Reihe 9): 4 Felder nach oben. Stein (Spalte 8, Reihe 5): 5 Felder nach links. Stein (Spalte 2, Reihe 5): 1 Feld nach oben in den Graben. Stein (Spalte 3, Reihe 5): 1 Feld nach links. Stein (Spalte 2, Reihe 5): 3 Felder nach oben in den Graben. Truhen: Sphärentau ×1.",
+    "Raum 3: Glutpfeil von Spalte 8, Reihe 11 nach links. Glutpfeil von Spalte 8, Reihe 11 nach rechts. Glutpfeil von Spalte 11, Reihe 11 nach oben. Glutpfeil von Spalte 5, Reihe 9 nach oben. Glutpfeil von Spalte 10, Reihe 1 nach links. Glutpfeil von Spalte 10, Reihe 1 nach rechts. Glutpfeil von Spalte 8, Reihe 10 nach links. Glutpfeil von Spalte 8, Reihe 10 nach rechts.",
+    "Raum 4: Stein (Spalte 14, Reihe 5): 2 Felder nach oben. Stein (Spalte 14, Reihe 3): 1 Feld nach links. Stein (Spalte 13, Reihe 3): nach links aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 14, Reihe 7): 2 Felder nach unten. Stein (Spalte 14, Reihe 9): 1 Feld nach links. Stein (Spalte 13, Reihe 9): nach links aufs Eis stoßen, er rutscht von allein weiter. Truhen: 5 Klangsplitter.",
+    "Raum 5: Spiegel so drehen: Spalte 12, Reihe 1 auf Gegenschrägstrich \\; Spalte 12, Reihe 11 auf Schrägstrich /. Klangsteine nach dem Buch auf dem Pult: Der Wind (grün) weckt den Berg (braun), der See (blau) löscht die Sonne (rot). Truhen: Sternendiamant, Erinnerungssplitter.",
+    "Raum 6: Fliesenweg: Start Spalte 8, Reihe 5, dann 1× oben, 1× links, 1× oben, 2× links, 1× unten, 1× rechts, 2× unten, 3× rechts, 1× unten, 2× rechts, 2× oben.",
+    "Raum 7: freier Weg weiter.",
+    "Raum 8: Tür braucht den Großen Schlüssel. Truhen: Sphärentau ×1.",
+    "Raum 9: Glutpfeil von Spalte 13, Reihe 2 nach links. Knallkapsel von Spalte 3, Reihe 6 nach oben an den Riss legen. Knallkapsel von Spalte 3, Reihe 6 nach unten an den Riss legen. Bogen von Spalte 4, Reihe 2 nach rechts auf den Kristall. Stein (Spalte 13, Reihe 9): 2 Felder nach unten. Stein (Spalte 13, Reihe 11): 1 Feld nach rechts. Truhen: Großer Schlüssel.",
+    "Raum 10: Kampf gegen Nihl, Stufe 37, schwach gegen Licht.",
+    "Danach folgt noch ein Kampf: Herz der Stille, Stufe 38, schwach gegen Licht."
+   ]
+  },
+  {
+   "t": "Die sieben Schreine",
+   "list": [
+    "Schrein der Geduld (Neutral, Kiesel): Stein (Spalte 8, Reihe 9): 2 Felder nach oben. Stein (Spalte 4, Reihe 6): 1 Feld nach oben. Stein (Spalte 4, Reihe 5): 4 Felder nach rechts. Stein (Spalte 8, Reihe 7): 3 Felder nach unten. Stein (Spalte 12, Reihe 6): 1 Feld nach unten. Stein (Spalte 12, Reihe 7): 4 Felder nach links.",
+    "Schrein des Wachstums (Erde, Moosling): Fliesenweg: Start Spalte 8, Reihe 6, dann 2× unten, 2× links, 2× unten, 2× links, 4× oben, 2× rechts, 2× oben, 4× rechts, 2× unten, 2× rechts, 4× unten, 2× links, 2× oben, 1× links.",
+    "Schrein des Sprungs (Sturm, Hopsblitz): Bogen von Spalte 10, Reihe 11 nach oben auf den Kristall. Haken von Spalte 4, Reihe 11 nach oben.",
+    "Schrein der Glut (Feuer, Flämmchen): Glutpfeil von Spalte 10, Reihe 11 nach oben. Glutpfeil von Spalte 15, Reihe 11 nach oben. Glutpfeil von Spalte 6, Reihe 9 nach oben. Glutpfeil von Spalte 1, Reihe 9 nach oben. Glutpfeil von Spalte 15, Reihe 5 nach oben. Glutpfeil von Spalte 9, Reihe 1 nach links.",
+    "Schrein der Strömung (Wasser, Tröpfel): Stein (Spalte 3, Reihe 9): 2 Felder nach oben, bis er im Graben liegt. Stein (Spalte 6, Reihe 9): 1 Feld nach oben. Stein (Spalte 6, Reihe 8): 3 Felder nach links. Stein (Spalte 3, Reihe 8): 3 Felder nach oben, bis er im Graben liegt. Stein (Spalte 10, Reihe 9): 1 Feld nach oben. Stein (Spalte 10, Reihe 8): 7 Felder nach links. Stein (Spalte 3, Reihe 8): 5 Felder nach oben, bis er im Graben liegt.",
+    "Schrein der Klarheit (Licht, Schimmer): Spiegel so drehen: Spalte 4, Reihe 1 auf Schrägstrich /; Spalte 12, Reihe 1 auf Gegenschrägstrich \\; Spalte 12, Reihe 10 auf Schrägstrich /.",
+    "Schrein der Dunkelheit (Schatten, Dunkelchen): Klangsteine nach dem Buch: Der Berg (braun) schläft. Der Wind (grün) kommt. Der See (blau) erwacht. Die Sonne (rot) steigt."
+   ]
+  },
+  {
+   "t": "Alle zehn Erinnerungssplitter",
+   "p": [
+    "Wer vor dem letzten Kampf alle zehn hat, erlebt das wahre Ende."
+   ],
+   "list": [
+    "Gezeitengrotte, Raum 5",
+    "Echogruft, Raum 9",
+    "Rosenhain, Raum 7",
+    "Versunkene Bibliothek, Raum 7",
+    "Frostzinne, Raum 6",
+    "Glutschlund, Raum 5",
+    "Himmelswrack, Raum 4",
+    "Turm der Stille, Raum 5",
+    "Rosenweiler, Bauernhaus",
+    "Aschgrund, Haus der Bergleute"
+   ]
+  },
+  {
+   "t": "Aufträge am Brett in Lindmark",
+   "list": [
+    "Ein Brief nach Hafenau: Brief in Hafenau abgeben. Lohn: 250 Gold, Heiltrank ×2.",
+    "Graupelz-Plage: 6× Graupelz besiegen. Lohn: 300 Gold, Bergkristall.",
+    "Wegelagerer: 5× Wegelagerer besiegen. Lohn: 420 Gold, Phönixdaune ×2.",
+    "Drei Silberlinge: 3× Silberling bringen. Lohn: 500 Gold, Geistnuss ×1.",
+    "Ein Brief nach Rosenweiler: Brief in Rosenweiler abgeben. Lohn: 450 Gold, Kraftfrucht ×1.",
+    "Der Schlund im Rosental: 5× Rosenschlund besiegen. Lohn: 700 Gold, Lebensring.",
+    "Ein Brief nach Hohenfrost: Brief in Hohenfrost abgeben. Lohn: 900 Gold, Windsamen ×1.",
+    "Weiße Jagd: 6× Reißzahn besiegen. Lohn: 1200 Gold, Falkenring.",
+    "Goldene Brautgabe: 2× Goldforelle bringen. Lohn: 1600 Gold, Lebensbeere ×2.",
+    "Stiche im Sand: 6× Aschskorpion besiegen. Lohn: 2000 Gold, Herzrubin.",
+    "Ein Brief nach Aschgrund: Brief in Aschgrund abgeben. Lohn: 2500 Gold, Sphärentau ×1.",
+    "Himmelsjagd: 5× Wolkengreif besiegen. Lohn: 3500 Gold, Quellring.",
+    "Der Sternenkoi: 1× Sternenkoi bringen. Lohn: 5000 Gold, Sternendiamant.",
+    "Namenlose: 6× Namenloser besiegen. Lohn: 6000 Gold, Stein der Erinnerung."
+   ]
+  },
+  {
+   "t": "Arena",
+   "list": [
+    "Küstenrunde: Klippenkrabbe, Quakser, Gezeitenschleim. Preis beim ersten Sieg: 300 Gold, Heiltrank.",
+    "Gruftrunde: Gruftritter, Gruftweberin, Gruftritter. Preis beim ersten Sieg: 700 Gold, Quellwasser.",
+    "Dornenrunde: Rosenschlund, Wurzelhirte, Rosenschlund. Preis beim ersten Sieg: 1300 Gold, Kraftfrucht.",
+    "Tintenrunde: Archivwächter, Archivauge, Tintengeist. Preis beim ersten Sieg: 2000 Gold, Geistnuss.",
+    "Frostrunde: Frostgardist, Gletscherwächter, Reißzahn. Preis beim ersten Sieg: 3200 Gold, Lebensbeere.",
+    "Glutrunde: Junger Drake, Funkenteufel, Funkenteufel. Preis beim ersten Sieg: 4800 Gold, Windsamen.",
+    "Sturmrunde: Wolkenwächter, Wolkengreif, Wolkengreif. Preis beim ersten Sieg: 6500 Gold, Sphärenfrucht.",
+    "Runde der Stille: Leerdrake, Ritter der Stille, Ritter der Stille. Preis beim ersten Sieg: 9000 Gold, Sphärentau.",
+    "Königsrunde: Aschenkönigin, Hrungar. Preis beim ersten Sieg: 14000 Gold, Echostein."
+   ]
+  },
+  {
+   "t": "Tiefe der Echos",
+   "list": [
+    "Der Eingang ist in Lindmark: Sprich mit Torhüterin Ode an der Statue. Du beginnst bei Stufe 1 mit leeren Taschen. Danach bekommst du alles zurück.",
+    "Blaue Truhen: Ihr Inhalt bleibt dir auch nach dem Verlassen.",
+    "Alle anderen Funde gelten nur in der Tiefe.",
+    "Alle zehn Ebenen wartet ein Boss, auf Ebene 99 der Äonendrake (schwach gegen Schatten).",
+    "Erst zwei Helden gut ausrüsten statt vier halb."
+   ]
+  },
+  {
+   "t": "Alle Erfolge",
+   "list": [
+    "Bote ohne Ton: Beende den Prolog.",
+    "So nicht: Bring Vorgal zur Ruhe.",
+    "Das Fenster: Bring Seraphine zur Ruhe.",
+    "Tauwetter: Bring Kryos zur Ruhe.",
+    "Morgen: Bring Pyrax zur Ruhe.",
+    "Seite siebenundvierzig: Fliege den Sphärensegler.",
+    "Es gehört so: Bring das Lied zurück.",
+    "Klopf, klopf: Erlebe das wahre Ende.",
+    "Nichts vergessen: Finde alle zehn Erinnerungssplitter.",
+    "Sieben Kapseln: Befreie alle sieben Kapselgeister.",
+    "Ausgewachsen: Bring einen Kapselgeist in seine letzte Gestalt.",
+    "Im Takt: Triff 100-mal perfekt.",
+    "Metronom: Triff 1.000-mal perfekt.",
+    "Veteran: Gewinne 200 Kämpfe.",
+    "Zehn Ebenen tief: Erreiche Ebene 10 der Tiefe der Echos.",
+    "Halbe Strecke: Erreiche Ebene 50 der Tiefe der Echos.",
+    "Grund der Tiefe: Besiege den Äonendrake auf Ebene 99.",
+    "Königin und König: Gewinne alle Runden der Arena.",
+    "Alle zugestellt: Stelle alle vier Briefe zu.",
+    "Sternenkoi: Fange den Sternenkoi.",
+    "Zehntausend: Richte mit einer Aktion 10.000 Schaden an.",
+    "Noch einmal von vorn: Beginne ein Neues Lied."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie lange dauert das Spiel?",
+   "a": "Die Geschichte dauert je nach Spielweise mehrere Stunden. Schreine, Aufträge, Arena, Neues Lied und die 99 Ebenen der Tiefe kommen dazu."
+  },
+  {
+   "q": "Brauche ich Internet?",
+   "a": "Nur zum ersten Laden. Danach läuft alles auch offline, wenn das Spiel einmal vollständig geladen wurde."
+  },
+  {
+   "q": "Es ruckelt auf meinem Gerät. Was tun?",
+   "a": "Stelle in den Einstellungen die Grafik auf Sparsam. Das Spiel passt sich sonst von selbst an."
+  },
+  {
+   "q": "Ein Rätsel ist verbaut. Muss ich neu laden?",
+   "a": "Nein. Wähle die Zeitglocke als Werkzeug und benutze sie, dann steht alles wieder am Anfang."
+  },
+  {
+   "q": "Kann ich das bessere Ende verpassen?",
+   "a": "Du kannst die Splitter bis zum letzten Kampf jederzeit nachholen, alle Höhlen bleiben offen."
+  }
+ ]
 }

@@ -147,20 +147,20 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "anmacha-quest-rpg": {
-  "anleitung": "Ein Rollenspiel in modernem 3D mit Rundenkämpfen (ca. 1,5 bis 2,5 Stunden). Du durchquerst vier Reiche der Verfemten (Echogruft, Rosenhain, Frostgrotte, Glutschlund), besiegst deren Bosse und am Ende im Turm der Stille Nihl. Dabei gewinnst du neue Mitstreiter (Aren, Silas, Lyra, Fenn, Borin). In der Stadt Hafenau heilst du am Brunnen und kaufst bei Mara Items und Ausrüstung. Der Spielstand wird lokal im Browser gespeichert.",
+  "anleitung": "Aetherion ist ein großes 3D-Rollenspiel. Du begleitest Aren, den einzigen Menschen ohne eigenen Ton, und seine Gefährten durch sechs Orte und acht Höhlen voller Rätsel. In Höhlen bewegen sich Gegner nur, wenn du dich bewegst. Kämpfe laufen in Runden, und wer im richtigen Moment drückt, trifft stärker. Ausrüstung bringt eigene Künste mit, sieben Kapselgeister helfen dir, und am Ende warten zwei verschiedene Schlüsse. Das Spiel speichert von selbst auf deinem Gerät.",
   "steuerung": [
-   "PC: Pfeiltasten oder WASD = Laufen, Leertaste/Enter/Z = Bestätigen und Weiterlesen, Esc/X/Backspace = Zurück, Esc/M/Tab = Menü; gegen Personen, Truhen, Tore oder Bosse laufen löst die Aktion aus",
-   "Touch: Steuerkreuz unten links (Finger aufsetzen und in die Richtung schieben), Textfeld antippen = Weiterlesen, Taste MENÜ oben rechts, Menüpunkte antippen",
-   "Kamera: Q/E, Maus ziehen, Wischen, rechter Stick oder LB/RB drehen den Blick; R/F, Mausrad, zwei Finger oder LT/RT zoomen",
-   "Kampf: Kreuzmenü mit Angriff, Fertigkeit (kostet SP), Spezial (kostet IP), Item, Wache und Flucht"
+   "Handy: links ziehen zum Laufen, rechts ziehen für die Kamera, Knöpfe Aktion, Werkzeug und Menü",
+   "PC: WASD oder Pfeile laufen, Leertaste oder Enter Aktion, F oder Umschalt Werkzeug, Q und E wechseln, M Menü, N Karte, Esc zurück",
+   "Controller: linker Stick laufen, A Aktion, X Werkzeug, LB und RB wechseln, Y Menü, B zurück",
+   "Fernbedienung: Pfeile, OK und Zurück reichen für das ganze Spiel"
   ],
   "tipps": [
-   "In jedem Reich liegt ein Kapselgeist in einer Truhe: Er kämpft von selbst mit. Füttern und mit Sphärenfrucht entwickeln im Menü unter Kapselgeist.",
-   "Lindmark (ab Reich 2): Gasthaus heilt auch Kapselgeister, Schmied Torvald rüstet bis Stufe 10 auf.",
-   "Lichtsiegel vor jeder Bosshalle: Blöcke auf die leuchtenden Platten schieben, Fackeln mit dem Glutstab anzünden. Kristallhammer zerschlägt Felsen.",
-   "Extras: Angeln in Hafenau und Lindmark, Spielhalle mit Sphärenrad in Lindmark, Tiefe der Echos (30 Zufallsebenen, Schacht in Hafenau) und Arena der Erinnerung nach dem Ende.",
-   "Vor jedem Boss an der Heilquelle in Hafenau heilen und den Spielstand sichern.",
-   "Nutze Wache in der Runde, in der ein Boss seinen Spezialangriff ausführt."
+   "Nutze Schwächen: Nach mehreren Treffern mit dem richtigen Element bricht der Gegner zusammen.",
+   "Lähme Gegner mit dem Bogen und berühre sie von hinten, dann beginnt deine Gruppe.",
+   "Verrannt? Die Zeitglocke setzt den Raum zurück.",
+   "Die IP-Kunst steckt in der Ausrüstung. Neues Schwert, neue Kunst.",
+   "Füttere deinen Kapselgeist mit allem, was du nicht mehr brauchst.",
+   "Alle zehn Erinnerungssplitter führen zum wahren Ende."
   ]
  },
  "anmacha-snake": {
