@@ -1010,7 +1010,7 @@
   {
    "id": "anmacha-quest-rpg",
    "title": "Aetherion – Das Lied der Vergessenen",
-   "desc": "Großes 3D-Rollenspiel zum Mitfühlen: Der Bote Aren hat als Einziger keinen eigenen Ton und muss der Welt ihr Lied zurückbringen. Mit Gefährten durch acht Höhlen voller Rätselräume, Kämpfe im Takt mit Schwächen und IP-Künsten, sichtbare Ausrüstung, sieben wachsende Kapselgeister, Luftschiff, Aufträge, Arena, zwei Enden und die 99 Ebenen der Tiefe der Echos. Orchestermusik aus echten Instrumenten. Handy, PC, TV und Controller.",
+   "desc": "Großes 3D-Rollenspiel zum Mitfühlen: Der Bote Aren hat als Einziger keinen eigenen Ton und muss der Welt ihr Lied zurückbringen. Mit Gefährten durch neun mehrstöckige Höhlen voller Rätsel und geheimer Untergeschosse, Kämpfe im Takt mit Schwächen und IP-Künsten, einmalige Bossbeute, sieben wachsende Kapselgeister, drei Königreiche mit eigenen Aufgaben, ein Erfinder, dessen Boot erst taucht und dann fliegt, begehbares Casino, Arena, zwei Enden und die 99 Ebenen der Tiefe der Echos. Orchestermusik aus echten Instrumenten. Handy, PC, TV und Controller.",
    "icon": "🎼",
    "img": "anmacha-quest-rpg/card.jpg",
    "bg": "linear-gradient(145deg,#15224a,#d8708a 55%,#ffd8a8)",
@@ -1019,7 +1019,7 @@
    "modes": {},
    "multiplayer": false,
    "guide": {
-    "anleitung": "Aetherion ist ein großes 3D-Rollenspiel. Du begleitest Aren, den einzigen Menschen ohne eigenen Ton, und seine Gefährten durch sechs Orte und acht Höhlen voller Rätsel. In Höhlen bewegen sich Gegner nur, wenn du dich bewegst. Kämpfe laufen in Runden, und wer im richtigen Moment drückt, trifft stärker. Ausrüstung bringt eigene Künste mit, sieben Kapselgeister helfen dir, und am Ende warten zwei verschiedene Schlüsse. Das Spiel speichert von selbst auf deinem Gerät.",
+    "anleitung": "Aetherion ist ein großes 3D-Rollenspiel. Du begleitest Aren, den einzigen Menschen ohne eigenen Ton, und seine Gefährten durch sechs Orte, drei Königreiche und neun mehrstöckige Höhlen voller Rätsel. In Höhlen bewegen sich Gegner nur, wenn du dich bewegst. Kämpfe laufen in Runden, und wer im richtigen Moment drückt, trifft stärker. Ausrüstung bringt eigene Künste mit, sieben Kapselgeister helfen dir, und am Ende warten zwei verschiedene Schlüsse. Das Spiel speichert von selbst auf deinem Gerät.",
     "steuerung": [
      "Handy: links ziehen zum Laufen, rechts ziehen für die Kamera, Knöpfe Aktion, Werkzeug und Menü",
      "PC: WASD oder Pfeile laufen, Leertaste oder Enter Aktion, F oder Umschalt Werkzeug, Q und E wechseln, M Menü, N Karte, Esc zurück",
@@ -1035,8 +1035,8 @@
      "Alle zehn Erinnerungssplitter führen zum wahren Ende."
     ]
    },
-   "size": 64119377,
-   "files": 237,
+   "size": 66259685,
+   "files": 274,
    "offline": true,
    "cloud": {
     "game": "quest-rpg",

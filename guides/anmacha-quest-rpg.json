@@ -33,6 +33,9 @@
   {
    "t": "Höhlen",
    "list": [
+    "Jede Höhle hat mehrere Stockwerke, verbunden durch Treppen. Den Plan mit allen Stockwerken, Quellen und offenen Truhen findest du im Menü unter Karte.",
+    "Manche Bodenplatten sind morsch. Wer darauf tritt, fällt in ein geheimes Untergeschoss mit einer uralten Waffe. Eine Strickleiter führt zurück.",
+    "Jeder Boss hinterlässt beim ersten Sieg ein einmaliges Beutestück mit eigener Kunst.",
     "Gegner siehst du auf dem Feld. Sie bewegen sich nur, wenn du dich bewegst. Wer von hinten berührt wird, verliert die erste Runde. Das gilt für beide Seiten.",
     "Ein Pfeil lähmt Gegner für kurze Zeit. So kommst du vorbei oder in ihren Rücken.",
     "Steine lassen sich schieben, aber nicht ziehen. Steckst du fest, setzt die Zeitglocke (ein Werkzeug, das du von Anfang an hast) den Raum zurück.",
@@ -55,9 +58,23 @@
    ]
   },
   {
+   "t": "Stufen, Talente und Meisterstufen",
+   "p": [
+    "Die Stufe jedes Helden steht oben links am Bild, im Kampf neben dem Namen und im Menü. Der Balken darunter zeigt, wie viel bis zur nächsten Stufe fehlt. Über Gegnern steht ihre Stufe: grau ist leicht, weiß passend, gelb stark, rot gefährlich.",
+    "Jede neue Stufe bringt einen Talentpunkt. Verteile ihn unter Menü, Talente auf Kraft, Geist, Ausdauer, Tempo, Leben oder Quelle. Auf Stufe 10, 20, 30 und 40 wählst du dazu eine von zwei Meistergaben."
+   ],
+   "list": [
+    "Gegner wachsen mit: Je weiter die Geschichte, desto stärker werden sie. Bist du ihnen weit voraus, ziehen sie ein Stück nach.",
+    "Schwache Gegner bringen kaum noch Erfahrung, stärkere deutlich mehr. Wer in der Gruppe zurückliegt, holt schneller auf.",
+    "Elite-Gegner tragen einen goldenen Stern. Sie sind zäher und bringen viel mehr Erfahrung.",
+    "Am Eingang jeder Höhle siehst du die empfohlene Stufe.",
+    "Unsicher? „Automatisch verteilen“ setzt alle freien Punkte passend zum Helden."
+   ]
+  },
+  {
    "t": "Ausrüstung",
    "p": [
-    "Jeder Held hat sechs Plätze: Waffe, Rüstung, Kopf, Schild & Arm, Ring, Sphärenstein. Insgesamt gibt es 132 Teile. Waffen und Rüstungen siehst du an der Figur, auf dem Feld, im Kampf und in den Szenen. Mit „Bestes anlegen“ im Menü geht es automatisch."
+    "Jeder Held hat sechs Plätze: Waffe, Rüstung, Kopf, Schild & Arm, Ring, Sphärenstein. Insgesamt gibt es 162 Teile. Waffen und Rüstungen siehst du an der Figur, auf dem Feld, im Kampf und in den Szenen. Mit „Bestes anlegen“ im Menü geht es automatisch."
    ]
   },
   {
@@ -92,9 +109,23 @@
    "list": [
     "Sechs Orte: Hafenau, Lindmark, Rosenweiler, Hohenfrost, Aschgrund, Wolkenheim. Läden, Gasthöfe und Schmieden kannst du betreten.",
     "Auf der Weltkarte zeigt der Kompass zum nächsten Ziel. Im Journal steht es in Worten.",
-    "Später fliegst du mit dem Sphärensegler überallhin.",
-    "Lindmark hat am Schlossplatz ein Auftragsbrett, die Arena und das Gasthaus Zum Sphärenrad mit einem Glücksrad, an dem es nur um Gold aus dem Spiel geht.",
+    "Silas baut unterwegs ein Fahrzeug, das mitwächst: erst ein Dampfboot, dann ein U-Boot, am Ende ein Luftschiff. Auf der Weltkarte rufst du es mit der Werkzeugtaste, als Boot in der Nähe von Wasser. Aktion legt an, taucht oder landet.",
+    "Lindmark hat am Schlossplatz ein Auftragsbrett, die Arena und das Schloss der Königin.",
+    "Königin Adelind in Lindmark, Jarlin Sigrun in Hohenfrost und Emira Zahra in Aschgrund haben einen Thronsaal und eigene Aufgaben: Jagden, Botengänge und je ein Duell.",
     "In Hafenau kannst du am Wasser angeln."
+   ]
+  },
+  {
+   "t": "Casino Zum Sphärenrad",
+   "p": [
+    "In Lindmark, oben links am Schlossplatz. An der Kasse tauschst du Spielgold gegen Marken und Marken gegen Preise. Mit echtem Geld hat das nichts zu tun."
+   ],
+   "list": [
+    "Sphärenrad: Element wählen, Treffer zahlt fünffach.",
+    "Klangwalzen: drei gleiche Zeichen gewinnen, drei Splitter zahlen zweihundertfach.",
+    "Siebzehn und vier: näher an 21 als Dame Karo, ohne darüber zu kommen.",
+    "Geisterrennen: fünf Geister, je seltener der Sieg, desto höher der Gewinn.",
+    "Hauptpreis: Das fünfte Ass, eine Waffe für Mira."
    ]
   },
   {
@@ -174,12 +205,12 @@
     "Steh auf, geh mit Mira zu Mutter Oda (großes Haus unten rechts), dann nach Westen zur Grotte."
    ],
    "list": [
-    "Raum 1 (Eingang): Truhen: Kräutertrank ×2.",
-    "Raum 2: Stein (Spalte 8, Reihe 7): 3 Felder nach oben. Truhen: Vorsicht, eine Mimik.",
-    "Raum 3: freier Weg weiter.",
-    "Raum 4: Stein (Spalte 7, Reihe 9): 2 Felder nach unten, bis er im Graben liegt. Stein (Spalte 10, Reihe 5): 3 Felder nach unten. Stein (Spalte 10, Reihe 8): 6 Felder nach links, bis er im Graben liegt. Truhen: Kraftring, Kräutertrank ×2.",
-    "Raum 5: Kristall mit der Klinge schlagen (Spalte 9, Reihe 9, Blick nach links). Truhen: Erinnerungssplitter.",
-    "Raum 6: Kampf gegen Königskrabbe, Stufe 4, schwach gegen Sturm."
+    "Raum 1 (1. Untergeschoss, Eingang): Truhen: Kräutertrank ×2.",
+    "Raum 2 (1. Untergeschoss): Stein (Spalte 8, Reihe 7): 3 Felder nach oben. Truhen: Vorsicht, eine Mimik.",
+    "Raum 3 (2. Untergeschoss): morscher Boden bei Spalte 13, Reihe 10 und Spalte 12, Reihe 10 führt in ein geheimes Untergeschoss.",
+    "Raum 4 (2. Untergeschoss): Stein (Spalte 7, Reihe 9): 2 Felder nach unten, bis er im Graben liegt. Stein (Spalte 10, Reihe 5): 3 Felder nach unten. Stein (Spalte 10, Reihe 8): 6 Felder nach links, bis er im Graben liegt. Truhen: Kraftring, Kräutertrank ×2.",
+    "Raum 5 (2. Untergeschoss): Kristall mit der Klinge schlagen (Spalte 9, Reihe 9, Blick nach links). Truhen: Erinnerungssplitter.",
+    "Raum 6 (3. Untergeschoss): Kampf gegen Königskrabbe, Stufe 4, schwach gegen Sturm."
    ]
   },
   {
@@ -188,33 +219,33 @@
     "Über die Brücke im Osten von Hafenau. Borin schließt sich an."
    ],
    "list": [
-    "Raum 1 (Eingang): Truhen: Kräutertrank ×2.",
-    "Raum 2: Tür braucht einen Schlüssel.",
-    "Raum 3: Stein (Spalte 5, Reihe 4): 1 Feld nach oben. Stein (Spalte 5, Reihe 3): 2 Felder nach links. Stein (Spalte 8, Reihe 7): 1 Feld nach unten. Stein (Spalte 8, Reihe 8): 5 Felder nach rechts. Truhen: Bogen.",
-    "Raum 4: Stein (Spalte 3, Reihe 10): 1 Feld nach oben. Stein (Spalte 3, Reihe 9): 1 Feld nach links. Truhen: Quellwasser ×2.",
-    "Raum 5: alle Gegner besiegen. Truhen: Schlüssel.",
-    "Raum 6: Bogen von Spalte 8, Reihe 11 nach oben auf den Kristall. Bogen von Spalte 4, Reihe 10 nach links auf den Kristall. Truhen: Eisenhelm, 2 Klangsplitter.",
-    "Raum 7: Kampf gegen Alte Weberin, Stufe 6, schwach gegen Feuer. Truhen: Knallkapsel.",
-    "Raum 8: Knallkapsel von Spalte 11, Reihe 2 nach rechts an den Riss legen. Knallkapsel von Spalte 11, Reihe 9 nach rechts an den Riss legen. Tür braucht den Großen Schlüssel. Truhen: Heiltrank ×2, 2 Klangsplitter.",
-    "Raum 9: Stein (Spalte 10, Reihe 9): 1 Feld nach links. Stein (Spalte 9, Reihe 9): 1 Feld nach oben. Stein (Spalte 9, Reihe 8): 1 Feld nach links. Knallkapsel von Spalte 6, Reihe 2 nach links an den Riss legen. Knallkapsel von Spalte 11, Reihe 3 nach rechts an den Riss legen. Stein (Spalte 2, Reihe 2): 5 Felder nach rechts. Stein (Spalte 7, Reihe 2): 1 Feld nach unten. Stein (Spalte 7, Reihe 3): 1 Feld nach rechts. Truhen: Großer Schlüssel, Erinnerungssplitter.",
-    "Raum 10: Kampf gegen Vorgal, Stufe 8, schwach gegen Wasser."
+    "Raum 1 (1. Untergeschoss, Eingang): Truhen: Kräutertrank ×2.",
+    "Raum 2 (1. Untergeschoss): Tür braucht einen Schlüssel.",
+    "Raum 3 (1. Untergeschoss): Stein (Spalte 5, Reihe 4): 1 Feld nach oben. Stein (Spalte 5, Reihe 3): 2 Felder nach links. Stein (Spalte 8, Reihe 7): 1 Feld nach unten. Stein (Spalte 8, Reihe 8): 5 Felder nach rechts. Truhen: Bogen.",
+    "Raum 4 (1. Untergeschoss): Stein (Spalte 3, Reihe 10): 1 Feld nach oben. Stein (Spalte 3, Reihe 9): 1 Feld nach links. Truhen: Quellwasser ×2.",
+    "Raum 5 (1. Untergeschoss): alle Gegner besiegen. Truhen: Schlüssel.",
+    "Raum 6 (2. Untergeschoss): Bogen von Spalte 8, Reihe 11 nach oben auf den Kristall. Bogen von Spalte 4, Reihe 10 nach links auf den Kristall. Truhen: Eisenhelm, 2 Klangsplitter.",
+    "Raum 7 (2. Untergeschoss): Kampf gegen Alte Weberin, Stufe 6, schwach gegen Feuer. Truhen: Knallkapsel.",
+    "Raum 8 (2. Untergeschoss): Knallkapsel von Spalte 11, Reihe 2 nach rechts an den Riss legen. Knallkapsel von Spalte 11, Reihe 9 nach rechts an den Riss legen. Tür braucht den Großen Schlüssel. morscher Boden bei Spalte 2, Reihe 1 und Spalte 3, Reihe 1 und Spalte 2, Reihe 2 führt in ein geheimes Untergeschoss. Truhen: Heiltrank ×2, 2 Klangsplitter.",
+    "Raum 9 (2. Untergeschoss): Stein (Spalte 10, Reihe 9): 1 Feld nach links. Stein (Spalte 9, Reihe 9): 1 Feld nach oben. Stein (Spalte 9, Reihe 8): 1 Feld nach links. Knallkapsel von Spalte 6, Reihe 2 nach links an den Riss legen. Knallkapsel von Spalte 11, Reihe 3 nach rechts an den Riss legen. Stein (Spalte 2, Reihe 2): 5 Felder nach rechts. Stein (Spalte 7, Reihe 2): 1 Feld nach unten. Stein (Spalte 7, Reihe 3): 1 Feld nach rechts. Truhen: Großer Schlüssel, Erinnerungssplitter.",
+    "Raum 10 (3. Untergeschoss): Kampf gegen Vorgal, Stufe 8, schwach gegen Wasser."
    ]
   },
   {
    "t": "Kapitel 2: Lindmark und Rosenhain",
    "p": [
-    "Brief nach Lindmark bringen, im Gasthof übernachten, nach Rosenweiler reisen. Lyra kommt zur Gruppe."
+    "Brief nach Lindmark bringen, Königin Adelind im Schloss besuchen (Tor ganz oben hinter den Statuen), im Gasthof übernachten, nach Rosenweiler reisen. Lyra kommt zur Gruppe."
    ],
    "list": [
-    "Raum 1 (Eingang): Truhen: Klarkraut ×3.",
-    "Raum 2: Glutpfeil von Spalte 8, Reihe 11 nach oben.",
-    "Raum 3: Glutpfeil von Spalte 8, Reihe 11 nach oben. Glutpfeil von Spalte 8, Reihe 10 nach links. Glutpfeil von Spalte 8, Reihe 10 nach rechts. Glutpfeil von Spalte 14, Reihe 3 nach oben. Glutpfeil von Spalte 13, Reihe 1 nach links. Glutpfeil von Spalte 8, Reihe 11 nach oben. Truhen: Heiltrank ×2.",
-    "Raum 4: Kampf gegen Urhirte, Stufe 11, schwach gegen Feuer. Truhen: Glutpfeil.",
-    "Raum 5: Stein (Spalte 10, Reihe 2): 3 Felder nach links. Stein (Spalte 13, Reihe 4): 3 Felder nach unten. Stein (Spalte 13, Reihe 7): 4 Felder nach links, bis er im Graben liegt. Stein (Spalte 12, Reihe 8): 1 Feld nach oben. Stein (Spalte 12, Reihe 7): 9 Felder nach links. Stein (Spalte 3, Reihe 7): 5 Felder nach oben. Stein (Spalte 3, Reihe 2): 1 Feld nach links. Truhen: Moosachat, 2 Klangsplitter.",
-    "Raum 6: Tür braucht den Großen Schlüssel.",
-    "Raum 7: Fliesenweg: Start Spalte 11, Reihe 6, dann 1× oben, 2× links, 1× oben, 2× links, 3× unten, 1× rechts, 1× unten, 1× rechts. Truhen: Erinnerungssplitter, Eilring.",
-    "Raum 8: Bogen von Spalte 10, Reihe 2 nach links auf den Kristall. Truhen: Großer Schlüssel.",
-    "Raum 9: Kampf gegen Seraphine, Stufe 14, schwach gegen Feuer."
+    "Raum 1 (Erdgeschoss, Eingang): Truhen: Klarkraut ×3.",
+    "Raum 2 (Erdgeschoss): Glutpfeil von Spalte 8, Reihe 11 nach oben.",
+    "Raum 3 (1. Stockwerk): Glutpfeil von Spalte 8, Reihe 11 nach oben. Glutpfeil von Spalte 8, Reihe 10 nach links. Glutpfeil von Spalte 8, Reihe 10 nach rechts. Glutpfeil von Spalte 14, Reihe 3 nach oben. Glutpfeil von Spalte 13, Reihe 1 nach links. Glutpfeil von Spalte 8, Reihe 11 nach oben. morscher Boden bei Spalte 15, Reihe 3 und Spalte 15, Reihe 4 und Spalte 15, Reihe 5 führt in ein geheimes Untergeschoss. Truhen: Heiltrank ×2.",
+    "Raum 4 (Erdgeschoss): Kampf gegen Urhirte, Stufe 11, schwach gegen Feuer. Truhen: Glutpfeil.",
+    "Raum 5 (Erdgeschoss): Stein (Spalte 10, Reihe 2): 3 Felder nach links. Stein (Spalte 13, Reihe 4): 3 Felder nach unten. Stein (Spalte 13, Reihe 7): 4 Felder nach links, bis er im Graben liegt. Stein (Spalte 12, Reihe 8): 1 Feld nach oben. Stein (Spalte 12, Reihe 7): 9 Felder nach links. Stein (Spalte 3, Reihe 7): 5 Felder nach oben. Stein (Spalte 3, Reihe 2): 1 Feld nach links. Truhen: Moosachat, 2 Klangsplitter.",
+    "Raum 6 (2. Stockwerk): Tür braucht den Großen Schlüssel.",
+    "Raum 7 (1. Stockwerk): Fliesenweg: Start Spalte 11, Reihe 6, dann 1× oben, 2× links, 1× oben, 2× links, 3× unten, 1× rechts, 1× unten, 1× rechts. Truhen: Erinnerungssplitter, Eilring.",
+    "Raum 8 (2. Stockwerk): Bogen von Spalte 10, Reihe 2 nach links auf den Kristall. Truhen: Großer Schlüssel.",
+    "Raum 9 (Baumkrone): Kampf gegen Seraphine, Stufe 14, schwach gegen Feuer."
    ]
   },
   {
@@ -223,14 +254,14 @@
     "Erst in Lindmark berichten, dann Richtung Spiegelsee im Osten. Silas wartet am Eingang."
    ],
    "list": [
-    "Raum 1 (Eingang): Truhen: Quellwasser ×3.",
-    "Raum 2: Tür braucht einen Schlüssel.",
-    "Raum 3: Spiegel so drehen: Spalte 10, Reihe 2 auf Gegenschrägstrich \\; Spalte 10, Reihe 9 auf Gegenschrägstrich \\. Truhen: Schlüssel.",
-    "Raum 4: Klangsteine nach dem Buch auf dem Pult: Erst grollt der Berg (braun), dann glüht die Sonne (rot), es folgt der See (blau), zuletzt flüstert der Wind (grün). Truhen: Phönixdaune ×2.",
-    "Raum 5: Kampf gegen Die höfliche Truhe, Stufe 16, schwach gegen Licht. Truhen: Haken.",
-    "Raum 6: Haken von Spalte 3, Reihe 11 nach oben. Tür braucht den Großen Schlüssel. Truhen: 3 Klangsplitter.",
-    "Raum 7: Spiegel so drehen: Spalte 5, Reihe 2 auf Schrägstrich /; Spalte 11, Reihe 2 auf Gegenschrägstrich \\; Spalte 5, Reihe 6 auf Schrägstrich /; Spalte 11, Reihe 9 auf Gegenschrägstrich \\. Truhen: Großer Schlüssel, Erinnerungssplitter.",
-    "Raum 8: Kampf gegen Der Archivar, Stufe 17, schwach gegen Schatten."
+    "Raum 1 (Erdgeschoss, Eingang): Truhen: Quellwasser ×3.",
+    "Raum 2 (1. Untergeschoss): Tür braucht einen Schlüssel.",
+    "Raum 3 (1. Untergeschoss): Spiegel so drehen: Spalte 10, Reihe 2 auf Gegenschrägstrich \\; Spalte 10, Reihe 9 auf Gegenschrägstrich \\. Truhen: Schlüssel.",
+    "Raum 4 (1. Untergeschoss): Klangsteine nach dem Buch auf dem Pult: Erst grollt der Berg (braun), dann glüht die Sonne (rot), es folgt der See (blau), zuletzt flüstert der Wind (grün). Truhen: Phönixdaune ×2.",
+    "Raum 5 (1. Untergeschoss): Kampf gegen Die höfliche Truhe, Stufe 16, schwach gegen Licht. Truhen: Haken.",
+    "Raum 6 (2. Untergeschoss): Haken von Spalte 3, Reihe 11 nach oben. Tür braucht den Großen Schlüssel. morscher Boden bei Spalte 14, Reihe 10 und Spalte 15, Reihe 10 und Spalte 15, Reihe 9 führt in ein geheimes Untergeschoss. Truhen: 3 Klangsplitter.",
+    "Raum 7 (2. Untergeschoss): Spiegel so drehen: Spalte 5, Reihe 2 auf Schrägstrich /; Spalte 11, Reihe 2 auf Gegenschrägstrich \\; Spalte 5, Reihe 6 auf Schrägstrich /; Spalte 11, Reihe 9 auf Gegenschrägstrich \\. Truhen: Großer Schlüssel, Erinnerungssplitter.",
+    "Raum 8 (3. Untergeschoss): Kampf gegen Der Archivar, Stufe 17, schwach gegen Schatten."
    ]
   },
   {
@@ -239,48 +270,64 @@
     "Nach Hohenfrost im Norden. Fenn schließt sich an. Kaufe Feuer für mindestens einen Helden."
    ],
    "list": [
-    "Raum 1 (Eingang): Truhen: Heiltrank ×2.",
-    "Raum 2: Tür braucht einen Schlüssel.",
-    "Raum 3: Kampf gegen Hrungar, Stufe 20, schwach gegen Feuer.",
-    "Raum 4: Stein (Spalte 2, Reihe 3): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 6, Reihe 10): nach oben aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 6, Reihe 5): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Truhen: Schlüssel, Lagerfeuer ×1.",
-    "Raum 5: Tür braucht einen Schlüssel.",
-    "Raum 6: Bogen von Spalte 15, Reihe 2 nach links auf den Kristall. Haken von Spalte 12, Reihe 1 nach links. Haken von Spalte 4, Reihe 3 nach unten. Truhen: Falkenring, Erinnerungssplitter.",
-    "Raum 7: Glutpfeil von Spalte 1, Reihe 6 nach oben. Glutpfeil von Spalte 1, Reihe 6 nach unten. Glutpfeil von Spalte 14, Reihe 6 nach oben. Glutpfeil von Spalte 14, Reihe 6 nach unten. Truhen: Schlüssel, 3 Klangsplitter.",
-    "Raum 8: Tür braucht den Großen Schlüssel. Truhen: Mondwasser ×1.",
-    "Raum 9: Stein (Spalte 3, Reihe 4): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Spiegel so drehen: Spalte 11, Reihe 1 auf Gegenschrägstrich \\; Spalte 11, Reihe 9 auf Gegenschrägstrich \\. Truhen: Großer Schlüssel.",
-    "Raum 10: Kampf gegen Kryos, Stufe 22, schwach gegen Feuer."
+    "Raum 1 (Erdgeschoss, Eingang): Truhen: Heiltrank ×2.",
+    "Raum 2 (1. Stockwerk): Tür braucht einen Schlüssel.",
+    "Raum 3 (2. Stockwerk): Kampf gegen Hrungar, Stufe 20, schwach gegen Feuer.",
+    "Raum 4 (1. Stockwerk): Stein (Spalte 2, Reihe 3): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 6, Reihe 10): nach oben aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 6, Reihe 5): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Truhen: Schlüssel, Lagerfeuer ×1.",
+    "Raum 5 (3. Stockwerk): Tür braucht einen Schlüssel. morscher Boden bei Spalte 2, Reihe 9 und Spalte 3, Reihe 9 und Spalte 2, Reihe 8 führt in ein geheimes Untergeschoss.",
+    "Raum 6 (2. Stockwerk): Bogen von Spalte 15, Reihe 2 nach links auf den Kristall. Haken von Spalte 12, Reihe 1 nach links. Haken von Spalte 4, Reihe 3 nach unten. Truhen: Falkenring, Erinnerungssplitter.",
+    "Raum 7 (3. Stockwerk): Glutpfeil von Spalte 1, Reihe 6 nach oben. Glutpfeil von Spalte 1, Reihe 6 nach unten. Glutpfeil von Spalte 14, Reihe 6 nach oben. Glutpfeil von Spalte 14, Reihe 6 nach unten. Truhen: Schlüssel, 3 Klangsplitter.",
+    "Raum 8 (4. Stockwerk): Tür braucht den Großen Schlüssel. Truhen: Mondwasser ×1.",
+    "Raum 9 (4. Stockwerk): Stein (Spalte 3, Reihe 4): nach rechts aufs Eis stoßen, er rutscht von allein weiter. Spiegel so drehen: Spalte 11, Reihe 1 auf Gegenschrägstrich \\; Spalte 11, Reihe 9 auf Gegenschrägstrich \\. Truhen: Großer Schlüssel.",
+    "Raum 10 (Gipfel): Kampf gegen Kryos, Stufe 22, schwach gegen Feuer."
    ]
   },
   {
    "t": "Kapitel 5: Glutschlund",
    "p": [
-    "Durch das Aschenland nach Aschgrund. Wasser ist hier Gold wert."
+    "Vorher in Lindmark bei Silas vorbeischauen (Werkstatt oben rechts): Er hat ein Boot gebaut. Dann durch das Aschenland nach Aschgrund. Wasser ist hier Gold wert."
    ],
    "list": [
-    "Raum 1 (Eingang): Truhen: Heiltrank ×3.",
-    "Raum 2: Tür braucht einen Schlüssel.",
-    "Raum 3: Fliesenweg: Start Spalte 8, Reihe 3, dann 3× rechts, 3× unten, 4× links, 3× oben, 2× links, 5× unten, 2× rechts.",
-    "Raum 4: Stein (Spalte 8, Reihe 3): 2 Felder nach links, bis er im Graben liegt. Truhen: Schlüssel, Herzrubin.",
-    "Raum 5: alle Gegner besiegen. Truhen: Schuppenschild, Erinnerungssplitter.",
-    "Raum 6: Kampf gegen Aschenkönigin, Stufe 26, schwach gegen Wasser.",
-    "Raum 7: Truhen: 4 Klangsplitter, Donnerring.",
-    "Raum 8: Tür braucht den Großen Schlüssel. Truhen: Lebenselixier ×1.",
-    "Raum 9: Haken von Spalte 12, Reihe 6 nach links. Spiegel so drehen: Spalte 14, Reihe 2 auf Gegenschrägstrich \\; Spalte 6, Reihe 9 auf Gegenschrägstrich \\; Spalte 14, Reihe 9 auf Schrägstrich /. Truhen: Großer Schlüssel.",
-    "Raum 10: Kampf gegen Pyrax, Stufe 28, schwach gegen Wasser."
+    "Raum 1 (1. Untergeschoss, Eingang): Truhen: Heiltrank ×3.",
+    "Raum 2 (2. Untergeschoss): Tür braucht einen Schlüssel.",
+    "Raum 3 (3. Untergeschoss): Fliesenweg: Start Spalte 8, Reihe 3, dann 3× rechts, 3× unten, 4× links, 3× oben, 2× links, 5× unten, 2× rechts.",
+    "Raum 4 (2. Untergeschoss): Stein (Spalte 8, Reihe 3): 2 Felder nach links, bis er im Graben liegt. Truhen: Schlüssel, Herzrubin.",
+    "Raum 5 (2. Untergeschoss): alle Gegner besiegen. Truhen: Schuppenschild, Erinnerungssplitter.",
+    "Raum 6 (4. Untergeschoss): Kampf gegen Aschenkönigin, Stufe 26, schwach gegen Wasser.",
+    "Raum 7 (3. Untergeschoss): morscher Boden bei Spalte 1, Reihe 11 und Spalte 2, Reihe 11 und Spalte 1, Reihe 10 führt in ein geheimes Untergeschoss. Truhen: 4 Klangsplitter, Donnerring.",
+    "Raum 8 (5. Untergeschoss): Tür braucht den Großen Schlüssel. Truhen: Lebenselixier ×1.",
+    "Raum 9 (5. Untergeschoss): Haken von Spalte 12, Reihe 6 nach links. Spiegel so drehen: Spalte 14, Reihe 2 auf Gegenschrägstrich \\; Spalte 6, Reihe 9 auf Gegenschrägstrich \\; Spalte 14, Reihe 9 auf Schrägstrich /. Truhen: Großer Schlüssel.",
+    "Raum 10 (Glutkern): Kampf gegen Pyrax, Stufe 28, schwach gegen Wasser."
+   ]
+  },
+  {
+   "t": "Zwischenspiel: Thalvara, das versunkene Schloss",
+   "p": [
+    "In Silas’ Werkstatt wird aus dem Boot ein U-Boot. Fahre zum leuchtenden Strudel im Norden des Binnenmeers und tauche ab. Sturm ist hier die stärkste Waffe. Danach bringst du der Königin ihre Krone und bekommst Alarics Königsklinge."
+   ],
+   "list": [
+    "Raum 1 (Erdgeschoss, Eingang): Truhen: Lebenselixier ×2.",
+    "Raum 2 (1. Untergeschoss): Tür braucht einen Schlüssel.",
+    "Raum 3 (1. Untergeschoss): Stein (Spalte 10, Reihe 4): 4 Felder nach links, bis er im Graben liegt. Stein (Spalte 10, Reihe 6): 2 Felder nach oben. Stein (Spalte 10, Reihe 4): 5 Felder nach links, bis er im Graben liegt. Truhen: Sphärenfrucht ×1, 5 Klangsplitter.",
+    "Raum 4 (1. Untergeschoss): Bogen von Spalte 2, Reihe 6 nach oben auf den Kristall. Bogen von Spalte 7, Reihe 6 nach oben auf den Kristall. Truhen: Mondwasser ×2, Quellring.",
+    "Raum 5 (1. Untergeschoss): alle Gegner besiegen. Truhen: Schlüssel.",
+    "Raum 6 (2. Untergeschoss): Fliesenweg: Start Spalte 6, Reihe 4, dann 4× rechts, 1× unten, 4× links, 2× unten, 1× rechts, 1× oben, 1× rechts, 1× unten, 2× rechts, 1× oben, 1× links. morscher Boden bei Spalte 15, Reihe 10 und Spalte 15, Reihe 11 und Spalte 14, Reihe 11 führt in ein geheimes Untergeschoss.",
+    "Raum 7 (2. Untergeschoss): Glutpfeil von Spalte 13, Reihe 11 nach oben. Glutpfeil von Spalte 3, Reihe 9 nach oben. Klangsteine nach dem Buch auf dem Pult: Erst sinkt die Sonne (rot), dann legt sich der Wind (grün). Der See (blau) wird still, und der Berg (braun) hält Wache. Truhen: 4 Klangsplitter.",
+    "Raum 8 (Thronsaal in der Tiefe): Kampf gegen Königskrake, Stufe 30, schwach gegen Sturm."
    ]
   },
   {
    "t": "Kapitel 6: Himmelswrack",
    "p": [
-    "In Lindmark mit Silas in die Werkstatt oben rechts, danach mit dem Sphärensegler nach Wolkenheim und zum Wrack."
+    "In Lindmark noch einmal in Silas’ Werkstatt, danach mit dem Sphärensegler nach Wolkenheim und zum Wrack."
    ],
    "list": [
-    "Raum 1 (Eingang): Truhen: Mondwasser ×2.",
-    "Raum 2: beide Seitenflügel lösen, dann öffnet sich die Tür.",
-    "Raum 3: Spiegel so drehen: Spalte 3, Reihe 1 auf Schrägstrich /; Spalte 3, Reihe 7 auf Gegenschrägstrich \\; Spalte 8, Reihe 7 auf Gegenschrägstrich \\; Spalte 8, Reihe 10 auf Gegenschrägstrich \\. Truhen: Sturmtopas.",
-    "Raum 4: Fliesenweg: Start Spalte 11, Reihe 5, dann 2× unten, 2× links, 4× oben, 4× rechts, 6× unten, 4× links. Truhen: Erinnerungssplitter.",
-    "Raum 5: alle Gegner besiegen. Truhen: 4 Klangsplitter.",
-    "Raum 6: Kampf gegen Wolkenleviathan, Stufe 32, schwach gegen Erde."
+    "Raum 1 (Kiel, Eingang): Truhen: Mondwasser ×2.",
+    "Raum 2 (Frachtdeck): beide Seitenflügel lösen, dann öffnet sich die Tür.",
+    "Raum 3 (Frachtdeck): Spiegel so drehen: Spalte 3, Reihe 1 auf Schrägstrich /; Spalte 3, Reihe 7 auf Gegenschrägstrich \\; Spalte 8, Reihe 7 auf Gegenschrägstrich \\; Spalte 8, Reihe 10 auf Gegenschrägstrich \\. Truhen: Sturmtopas.",
+    "Raum 4 (Frachtdeck): Fliesenweg: Start Spalte 11, Reihe 5, dann 2× unten, 2× links, 4× oben, 4× rechts, 6× unten, 4× links. Truhen: Erinnerungssplitter.",
+    "Raum 5 (Oberdeck): alle Gegner besiegen. morscher Boden bei Spalte 14, Reihe 2 und Spalte 13, Reihe 2 und Spalte 15, Reihe 3 führt in ein geheimes Untergeschoss. Truhen: 4 Klangsplitter.",
+    "Raum 6 (Bug): Kampf gegen Wolkenleviathan, Stufe 32, schwach gegen Erde."
    ]
   },
   {
@@ -289,17 +336,54 @@
     "Vorher in einem Gasthof übernachten. Empfohlen ist Stufe 34 oder höher."
    ],
    "list": [
-    "Raum 1 (Eingang): Truhen: Lebenselixier ×2.",
-    "Raum 2: Stein (Spalte 6, Reihe 7): 2 Felder nach oben. Stein (Spalte 6, Reihe 5): 4 Felder nach links. Stein (Spalte 8, Reihe 9): 4 Felder nach oben. Stein (Spalte 8, Reihe 5): 5 Felder nach links. Stein (Spalte 2, Reihe 5): 1 Feld nach oben in den Graben. Stein (Spalte 3, Reihe 5): 1 Feld nach links. Stein (Spalte 2, Reihe 5): 3 Felder nach oben in den Graben. Truhen: Sphärentau ×1.",
-    "Raum 3: Glutpfeil von Spalte 8, Reihe 11 nach links. Glutpfeil von Spalte 8, Reihe 11 nach rechts. Glutpfeil von Spalte 11, Reihe 11 nach oben. Glutpfeil von Spalte 5, Reihe 9 nach oben. Glutpfeil von Spalte 10, Reihe 1 nach links. Glutpfeil von Spalte 10, Reihe 1 nach rechts. Glutpfeil von Spalte 8, Reihe 10 nach links. Glutpfeil von Spalte 8, Reihe 10 nach rechts.",
-    "Raum 4: Stein (Spalte 14, Reihe 5): 2 Felder nach oben. Stein (Spalte 14, Reihe 3): 1 Feld nach links. Stein (Spalte 13, Reihe 3): nach links aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 14, Reihe 7): 2 Felder nach unten. Stein (Spalte 14, Reihe 9): 1 Feld nach links. Stein (Spalte 13, Reihe 9): nach links aufs Eis stoßen, er rutscht von allein weiter. Truhen: 5 Klangsplitter.",
-    "Raum 5: Spiegel so drehen: Spalte 12, Reihe 1 auf Gegenschrägstrich \\; Spalte 12, Reihe 11 auf Schrägstrich /. Klangsteine nach dem Buch auf dem Pult: Der Wind (grün) weckt den Berg (braun), der See (blau) löscht die Sonne (rot). Truhen: Sternendiamant, Erinnerungssplitter.",
-    "Raum 6: Fliesenweg: Start Spalte 8, Reihe 5, dann 1× oben, 1× links, 1× oben, 2× links, 1× unten, 1× rechts, 2× unten, 3× rechts, 1× unten, 2× rechts, 2× oben.",
-    "Raum 7: freier Weg weiter.",
-    "Raum 8: Tür braucht den Großen Schlüssel. Truhen: Sphärentau ×1.",
-    "Raum 9: Glutpfeil von Spalte 13, Reihe 2 nach links. Knallkapsel von Spalte 3, Reihe 6 nach oben an den Riss legen. Knallkapsel von Spalte 3, Reihe 6 nach unten an den Riss legen. Bogen von Spalte 4, Reihe 2 nach rechts auf den Kristall. Stein (Spalte 13, Reihe 9): 2 Felder nach unten. Stein (Spalte 13, Reihe 11): 1 Feld nach rechts. Truhen: Großer Schlüssel.",
-    "Raum 10: Kampf gegen Nihl, Stufe 37, schwach gegen Licht.",
+    "Raum 1 (Erdgeschoss, Eingang): Truhen: Lebenselixier ×2.",
+    "Raum 2 (1. Stockwerk): Stein (Spalte 6, Reihe 7): 2 Felder nach oben. Stein (Spalte 6, Reihe 5): 4 Felder nach links. Stein (Spalte 8, Reihe 9): 4 Felder nach oben. Stein (Spalte 8, Reihe 5): 5 Felder nach links. Stein (Spalte 2, Reihe 5): 1 Feld nach oben in den Graben. Stein (Spalte 3, Reihe 5): 1 Feld nach links. Stein (Spalte 2, Reihe 5): 3 Felder nach oben in den Graben. Truhen: Sphärentau ×1.",
+    "Raum 3 (2. Stockwerk): Glutpfeil von Spalte 8, Reihe 11 nach links. Glutpfeil von Spalte 8, Reihe 11 nach rechts. Glutpfeil von Spalte 11, Reihe 11 nach oben. Glutpfeil von Spalte 5, Reihe 9 nach oben. Glutpfeil von Spalte 10, Reihe 1 nach links. Glutpfeil von Spalte 10, Reihe 1 nach rechts. Glutpfeil von Spalte 8, Reihe 10 nach links. Glutpfeil von Spalte 8, Reihe 10 nach rechts.",
+    "Raum 4 (3. Stockwerk): Stein (Spalte 14, Reihe 5): 2 Felder nach oben. Stein (Spalte 14, Reihe 3): 1 Feld nach links. Stein (Spalte 13, Reihe 3): nach links aufs Eis stoßen, er rutscht von allein weiter. Stein (Spalte 14, Reihe 7): 2 Felder nach unten. Stein (Spalte 14, Reihe 9): 1 Feld nach links. Stein (Spalte 13, Reihe 9): nach links aufs Eis stoßen, er rutscht von allein weiter. Truhen: 5 Klangsplitter.",
+    "Raum 5 (2. Stockwerk): Spiegel so drehen: Spalte 12, Reihe 1 auf Gegenschrägstrich \\; Spalte 12, Reihe 11 auf Schrägstrich /. Klangsteine nach dem Buch auf dem Pult: Der Wind (grün) weckt den Berg (braun), der See (blau) löscht die Sonne (rot). Truhen: Sternendiamant, Erinnerungssplitter.",
+    "Raum 6 (4. Stockwerk): Fliesenweg: Start Spalte 8, Reihe 5, dann 1× oben, 1× links, 1× oben, 2× links, 1× unten, 1× rechts, 2× unten, 3× rechts, 1× unten, 2× rechts, 2× oben.",
+    "Raum 7 (5. Stockwerk): morscher Boden bei Spalte 14, Reihe 10 und Spalte 13, Reihe 10 und Spalte 15, Reihe 9 führt in ein geheimes Untergeschoss.",
+    "Raum 8 (6. Stockwerk): Tür braucht den Großen Schlüssel. Truhen: Sphärentau ×1.",
+    "Raum 9 (5. Stockwerk): Glutpfeil von Spalte 13, Reihe 2 nach links. Knallkapsel von Spalte 3, Reihe 6 nach oben an den Riss legen. Knallkapsel von Spalte 3, Reihe 6 nach unten an den Riss legen. Bogen von Spalte 4, Reihe 2 nach rechts auf den Kristall. Stein (Spalte 13, Reihe 9): 2 Felder nach unten. Stein (Spalte 13, Reihe 11): 1 Feld nach rechts. Truhen: Großer Schlüssel.",
+    "Raum 10 (Turmspitze): Kampf gegen Nihl, Stufe 37, schwach gegen Licht.",
     "Danach folgt noch ein Kampf: Herz der Stille, Stufe 38, schwach gegen Licht."
+   ]
+  },
+  {
+   "t": "Geheime Untergeschosse",
+   "p": [
+    "Neun uralte Waffen. Den morschen Boden erkennst du an schiefen, gebrochenen Platten."
+   ],
+   "list": [
+    "Gezeitengrotte, unter Raum 3: alle Gegner besiegen. Fund: Gezeitenklinge.",
+    "Echogruft, unter Raum 8: Stein (Spalte 5, Reihe 6): 2 Felder nach oben. Stein (Spalte 11, Reihe 6): 2 Felder nach oben. Fund: Letzte Totenwache.",
+    "Rosenhain, unter Raum 3: Glutpfeil von Spalte 13, Reihe 10 nach oben. Glutpfeil von Spalte 3, Reihe 8 nach oben. Glutpfeil von Spalte 15, Reihe 10 nach oben. Glutpfeil von Spalte 1, Reihe 8 nach oben. Fund: Die erste Rose.",
+    "Versunkene Bibliothek, unter Raum 6: Klangsteine nach dem Pult: Verbotenes Kapitel. Lies es rückwärts: Berg, See, Sonne, Wind (braun, blau, rot, grün). Fund: Das verbotene Kapitel.",
+    "Frostzinne, unter Raum 5: alle Gegner besiegen. Fund: Nordlicht.",
+    "Glutschlund, unter Raum 7: Stein (Spalte 5, Reihe 6): 2 Felder nach oben, bis er im Graben liegt. Fund: Sonnenzunge.",
+    "Himmelswrack, unter Raum 5: Haken von Spalte 8, Reihe 7 nach oben. Fund: Kometenschweif.",
+    "Thalvara, das versunkene Schloss, unter Raum 6: Fliesenweg: Start Spalte 7, Reihe 6, dann 2× rechts, 2× unten, 2× links, 1× oben. Fund: Dreizack von Thalvara.",
+    "Turm der Stille, unter Raum 7: Stein (Spalte 5, Reihe 6): 2 Felder nach oben. Stein (Spalte 8, Reihe 6): 2 Felder nach oben. Stein (Spalte 11, Reihe 6): 2 Felder nach oben. Fund: Miras Meisterstück."
+   ]
+  },
+  {
+   "t": "Beute der Bosse",
+   "list": [
+    "Königskrabbe: Schere der Königskrabbe (Schwächender Schnitt)",
+    "Alte Weberin: Seide der alten Weberin (Lähmpfeil)",
+    "Vorgal: Vorgals Zorn (Erdspalter)",
+    "Urhirte: Herzwurzel des Urhirten (Atemzug)",
+    "Seraphine: Seraphines Dorn (Lebensraub)",
+    "Die höfliche Truhe: Zahn der höflichen Truhe (Glücksgriff)",
+    "Der Archivar: Feder des Archivars (Zeitbann)",
+    "Hrungar: Hrungars Winterfell (Eisenleib)",
+    "Kryos: Kryos’ Träne (Frostbiss)",
+    "Aschenkönigin: Stachel der Aschenkönigin (Natternkuss)",
+    "Pyrax: Pyrax’ Glutherz (Feuerkreis)",
+    "Königskrake: Tintenmantel der Königskrake (Nachtschneide)",
+    "Wolkenleviathan: Schwinge des Leviathans (Sturmwalze)",
+    "Nihl: Die letzte Pause (Sonnenlanze)",
+    "Äonendrake: Auge des Äonendrakes (Sternensturz)"
    ]
   },
   {
@@ -330,6 +414,20 @@
     "Turm der Stille, Raum 5",
     "Rosenweiler, Bauernhaus",
     "Aschgrund, Haus der Bergleute"
+   ]
+  },
+  {
+   "t": "Kronaufträge",
+   "list": [
+    "Lindmark, Die verschwundene Steuerkutsche: 4× Wegelagerer besiegen. Lohn: 700 Gold, Lebensbeere ×1.",
+    "Lindmark, Depesche an die Emira: Brief im anderen Thronsaal abgeben. Lohn: 1800 Gold, Sphärentau ×1.",
+    "Lindmark, Das Turnier der Tausend Laternen: Duell gegen Sir Valdemar, Stufe 14, schwach gegen Sturm. Lohn: 2000 Gold, Orden der Tausend Laternen.",
+    "Hohenfrost, Der Pass muss frei sein: 3× Schneetroll besiegen. Lohn: 1600 Gold, Kraftfrucht ×1.",
+    "Hohenfrost, Ein Fest für die Stillen: 4× Silberling bringen. Lohn: 1200 Gold, Mondwasser ×2.",
+    "Hohenfrost, Der Weiße Keiler: Duell gegen Der Weiße Keiler, Stufe 24, schwach gegen Feuer. Lohn: 3000 Gold, Hornhelm-Harnisch der Jarle.",
+    "Aschgrund, Funken im Getreide: 5× Funkenteufel besiegen. Lohn: 2200 Gold, Geistnuss ×1.",
+    "Aschgrund, Datteln für eine Königin: Brief im anderen Thronsaal abgeben. Lohn: 2400 Gold, Windsamen ×1.",
+    "Aschgrund, Der Dschinn der leeren Flasche: Duell gegen Dschinn der leeren Flasche, Stufe 29, schwach gegen Erde. Lohn: 4500 Gold, Mondsiegel des Emirs."
    ]
   },
   {
@@ -387,6 +485,12 @@
     "Es gehört so: Bring das Lied zurück.",
     "Klopf, klopf: Erlebe das wahre Ende.",
     "Nichts vergessen: Finde alle zehn Erinnerungssplitter.",
+    "Er hieß Alaric: Bring Königin Adelind die Krone zurück.",
+    "Drei Kronen: Erledige alle Aufgaben der drei Herrscherinnen.",
+    "Bitte nicht den Hebel: Stich mit der Libelle in See.",
+    "Unter den Dielen: Finde alle neun uralten Waffen in den geheimen Untergeschossen.",
+    "Trophäensammlung: Gewinne die Beute von zehn verschiedenen Bossen.",
+    "Das Haus verliert doch: Hole den Hauptpreis im Sphärenrad.",
     "Sieben Kapseln: Befreie alle sieben Kapselgeister.",
     "Ausgewachsen: Bring einen Kapselgeist in seine letzte Gestalt.",
     "Im Takt: Triff 100-mal perfekt.",

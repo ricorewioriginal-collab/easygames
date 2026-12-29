@@ -35,7 +35,7 @@ function cut(b, f, def, rim = 1) {
   }
   b._ni = b.ix.length;
 }
-const skirtW = (y0, y1) => (x, y) => { const k = sm(y0, y1, y) * 0.86, s = clamp(x / 0.16 * 0.5 + 0.5), low = sm(0.62, 0.3, y) * 0.5; return [B.pelvis, 1 - k, B.thigh_l, k * s * (1 - low * 0.4), B.thigh_r, k * (1 - s) * (1 - low * 0.4), s > 0.5 ? B.calf_l : B.calf_r, k * low * 0.4]; };
+const skirtW = (y0, y1) => (x, y) => { const k = sm(y0, y1, y) * 0.6, s = clamp(x / 0.16 * 0.5 + 0.5), low = sm(0.62, 0.3, y) * 0.5; return [B.pelvis, 1 - k, B.thigh_l, k * s * (1 - low * 0.4), B.thigh_r, k * (1 - s) * (1 - low * 0.4), s > 0.5 ? B.calf_l : B.calf_r, k * low * 0.4]; };
 
 // Strähne/Band: Schlauch entlang einer Kurve mit flachem Querschnitt
 function strand(b, pts, wd, M, weight, up, flat = 0.42, seg = 5) {
@@ -112,7 +112,7 @@ export function buildFigure(S, o = {}) {
     if (S.bracer !== 0) { const M = plateN >= 1 ? metal : leather; b.loft([[fx + 0.05, 0.05], [fx + 0.066, 0.058], [wrist - 0.03, 0.045], [wrist - 0.012, 0.05]].map(([x, r]) => ({ c: [x * s, shY - 0.004, e.z + 0.002], rx: r, rz: r })), seg(12), M, () => [B['lowerarm_' + L], 1], ax); if (d > 0.6) for (const x of [fx + 0.09, wrist - 0.05]) b.loft([[x - 0.006, 0.05], [x, 0.058], [x + 0.006, 0.05]].map(([q, r]) => ({ c: [q * s, shY - 0.004, e.z + 0.002], rx: r, rz: r })), seg(12), plateN ? gold : leather2, () => [B['lowerarm_' + L], 1], ax); }
     if (S.band === L || S.band === 2) b.loft([[shX + 0.09, 0.058], [shX + 0.1, 0.064], [shX + 0.12, 0.064], [shX + 0.13, 0.058]].map(([x, r]) => ({ c: [x * s, shY - 0.004, e.z], rx: r, rz: r })), seg(12), gold, () => [B['upperarm_' + L], 1], ax); }
   // ---- Rock, Mantelschöße, Gürtel
-  const w0 = slice(key, waist), hip = slice(key, 0.95), bx = w0.rx + 0.032, bz = w0.rz + 0.032, hx = Math.max(hip.rx, 0.17) + 0.045, hz = hip.rz + 0.045, len = S.len ?? { tunic: 0.66, coat: 0.44, robe: 0.13, dress: 0.36, plate: 0.6 }[top], flare = S.flare ?? 1;
+  const w0 = slice(key, waist), hip = slice(key, 0.95), bx = w0.rx + 0.032, bz = w0.rz + 0.032, hx = Math.max(hip.rx, 0.17) + 0.045, hz = hip.rz + 0.045, len = S.len ?? { tunic: 0.68, coat: 0.44, robe: 0.13, dress: 0.36, plate: 0.62 }[top], flare = (S.flare ?? 1) * 0.62;
   const ring = (y, f, k = 1) => ({ c: [0, y, w0.cz + (hip.cz - w0.cz) * sm(waist, 0.9, y)], rx: (bx + (hx - bx) * sm(waist, 0.92, y)) * k + f, rz: (bz + (hz - bz) * sm(waist, 0.92, y)) * k + f * 0.95 }), W = skirtW(0.96, 0.68), fold = (a, v) => 1 + (Math.sin(a * 9) * 0.035 + Math.sin(a * 5 + 1) * 0.022) * v;
   const open = { tunic: 0.1, coat: 0.55, robe: 0.12, dress: 0, plate: 0.4 }[top], ys = [waist + 0.02, 0.92, lerp(0.92, len, 0.4), lerp(0.92, len, 0.75), len], fl = [0, 0.012, 0.045 * flare, 0.075 * flare, 0.1 * flare], opt = { from: open, to: PI * 2 - open, shape: fold, flip: true };
   b.loft(ys.map((y, i) => ring(y, fl[i])), seg(38), S.skirt ? { ...cloth, color: S.skirt } : cloth, W, opt); b.loft([ring(len + 0.03, fl[4] - 0.004), ring(len + 0.026, fl[4] + 0.006), ring(len - 0.004, fl[4] + 0.01), ring(len - 0.006, fl[4] + 0.002)], seg(38), trimC, W, opt);
