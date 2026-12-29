@@ -148,7 +148,7 @@
   {
    "t": "Fünf Hüpfspiele: gemeinsam",
    "p": [
-    "Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater haben je fünf Welten mit fünf Leveln, zusammen 125. Das fünfte Level jeder Welt ist ein Endgegner. Dazwischen gibt es Flugstrecken und Klettertürme."
+    "Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater haben je fünf Welten mit fünf Leveln, zusammen 125. Das fünfte Level jeder Welt ist ein Endgegner. Dazwischen gibt es Flugstrecken und Klettertürme. Tapir & Tukan hat eigene Level mit wechselnden Aufgaben."
    ],
    "list": [
     "A springt, länger drücken springt höher. Y halten: rennen.",
@@ -181,11 +181,14 @@
   {
    "t": "Tapir & Tukan",
    "p": [
-    "Zwei Freunde im Dschungel, die du jederzeit mit L oder R tauschst. Bei einem Treffer wechseln sie von allein."
+    "Zwei Freunde im Dschungel, die du jederzeit mit L oder R tauschst. Bei einem Treffer wechseln sie von allein. Jedes der 25 Level hat eine eigene Idee: Lianen, Floß, Trompetenblüten, Wind, Pendelklingen, rollende Steinkugel, Tauchen, Dunkelheit, Lore, Geysire und steigende Lava."
    ],
    "list": [
     "Tapir: B rollt durch Gegner, X kracht aus der Luft auf den Boden.",
-    "Tukan: Doppelsprung, Gleiten und Nüsse mit B."
+    "Tukan: Doppelsprung, kurzes Gleiten, Nüsse mit B und Sturzflug mit X in der Luft.",
+    "Lianen greifst du im Sprung. Hoch und runter klettert, A springt ab.",
+    "In einer Trompetenblüte schießt dich A in die Richtung, in die sie zeigt.",
+    "Unter Wasser schwimmt A nach oben. In der Lore musst du nur springen."
    ]
   },
   {
@@ -429,6 +432,17 @@
    "list": [
     "Gebiete, Level, Strecken und Räume öffnen sich in fast allen Spielen der Reihe nach.",
     "Herr Knauf wird spielbar, sobald du das Hausturnier auf irgendeiner Stufe gewinnst."
+   ]
+  },
+  {
+   "t": "Tapir & Tukan: knifflige Stellen",
+   "list": [
+    "Lianen: Spring ab, wenn sie gerade nach vorn schwingt, dann fliegst du am weitesten.",
+    "Drehende Trompetenblüten: Drück A, wenn die Öffnung schräg nach vorn oben zeigt.",
+    "Die Kugel rollt: Halte Y zum Rennen und spring rechtzeitig über Stacheln und Lücken.",
+    "Flucht nach oben: Bröckelnde Bühnen tragen nur kurz, bleib in Bewegung.",
+    "Glutfähre: Unter den Klingen auf dem Floß nicht springen.",
+    "Laternenspinne: Nach dem Absturz läuft sie einmal quer durch den Raum und taumelt am Rand."
    ]
   }
  ],
