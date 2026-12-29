@@ -9,13 +9,27 @@ export function spawnWorker(): Worker {
 
 export class LocalTransport implements Transport {
   readonly online = false;
-  onMessage: ((data: ArrayBuffer | string) => void) | null = null;
+  /** Nachrichten, die ankommen, bevor das Spiel zuhört (Ladebild) */
+  private queue: (ArrayBuffer | string)[] = [];
+  private handler: ((data: ArrayBuffer | string) => void) | null = null;
+  get onMessage(): ((data: ArrayBuffer | string) => void) | null {
+    return this.handler;
+  }
+  set onMessage(f: ((data: ArrayBuffer | string) => void) | null) {
+    this.handler = f;
+    // erst nach dem Aufbau des Spiels zustellen, sonst fehlen dessen Rückmelder
+    if (f) setTimeout(() => this.queue.splice(0).forEach((d) => this.handler?.(d)), 0);
+  }
   onClose: ((reason: string) => void) | null = null;
   private worker: Worker;
 
   constructor(cfg: MatchConfig, name: string, cos: Cosmetics, heights: Uint16Array | null) {
     this.worker = spawnWorker();
-    this.worker.onmessage = (ev: MessageEvent) => this.onMessage?.(ev.data as ArrayBuffer | string);
+    this.worker.onmessage = (ev: MessageEvent) => {
+      const d = ev.data as ArrayBuffer | string;
+      if (this.handler && !this.queue.length) this.handler(d);
+      else this.queue.push(d);
+    };
     this.worker.onerror = (e) => {
       console.error('Worker-Fehler', e);
       this.onClose?.('Der Offline-Server ist abgestürzt: ' + (e.message || 'unbekannter Fehler'));

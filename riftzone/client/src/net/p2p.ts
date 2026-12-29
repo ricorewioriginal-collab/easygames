@@ -21,6 +21,8 @@ type PeerCtor = (new (id?: string) => PeerLike) & { isFirePeer?: boolean };
 
 export const P2P_PREFIX = 'riftzone-';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+/** feste Räume der Live-Inseln: hier treffen sich alle, die auf „Live“ tippen */
+export const LIVE_CODES: Record<'live' | 'meet', readonly string[]> = { live: ['LVE22', 'LVE33', 'LVE44', 'LVE55'], meet: ['TREFF', 'TREF2', 'TREF3'] };
 export const normCode = (s: string): string => s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 export const isCode = (s: string): boolean => /^[A-HJ-NP-Z2-9]{5}$/.test(s);
 const newCode = (): string => Array.from({ length: 5 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
@@ -105,9 +107,17 @@ export class P2PHost {
 
   /** Raum im Netz anmelden. Liefert den Code (bei belegtem Code ein neuer). */
   async listen(): Promise<string> {
-    const P = await loadPeer();
     for (let i = 0; i < 6 && !this.stopped; i++) {
       const code = newCode();
+      if (await this.listenAt(code)) return code;
+    }
+    throw new Error('Kein freier Raumcode');
+  }
+
+  /** Unter einem festen Code anmelden; false = schon belegt. */
+  async listenAt(code: string): Promise<boolean> {
+    const P = await loadPeer();
+    {
       const peer = await new Promise<PeerLike | null>((res, rej) => {
         const p = new P(P2P_PREFIX + code);
         let done = false;
@@ -129,17 +139,16 @@ export class P2PHost {
           fin(() => (errType(e) === 'unavailable-id' ? res(null) : rej(new Error('Vermittler nicht erreichbar'))));
         });
       });
-      if (!peer) continue;
+      if (!peer) return false;
       if (this.stopped) {
         peer.destroy();
-        break;
+        return false;
       }
       this.peer = peer;
       this.code = code;
       peer.on('connection', (c) => this.accept(c as PeerConn));
-      return code;
+      return true;
     }
-    throw new Error('Kein freier Raumcode');
   }
 
   private accept(c: PeerConn): void {

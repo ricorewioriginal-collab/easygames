@@ -1,5 +1,6 @@
 // Online-Verbindung zum eigenen RIFTZONE-Server: Lobby, Gruppen, Matchmaking, private Matches, Wiederverbindung.
 import { PROTOCOL_VERSION } from '../../../shared/src/constants';
+import type { ModeId } from '../../../shared/src/modes';
 import type { Cosmetics } from '../../../shared/src/types';
 import { load, remove, save } from '../core/storage';
 import type { Transport } from './transport';
@@ -35,7 +36,8 @@ export type LobbyMsg =
   | { t: 'party'; code: string; members: PartyMember[]; mode: string } | { t: 'partyLeft' }
   | { t: 'private'; lobby: PrivateLobby }
   | { t: 'privateLeft' }
-  | { t: 'matchFound'; matchId: string }
+  | { t: 'matchFound'; matchId: string; mode?: ModeId }
+  | { t: 'liveFull'; mode: string }
   | { t: 'error'; msg: string }
   | { t: 'presence'; list: { id: string; online: boolean; inMatch: boolean; name: string }[] }
   | { t: 'invited'; from: string; name: string; code: string }
@@ -137,7 +139,7 @@ export class OnlineClient {
         } catch {
           return;
         }
-        if (m.t === 'start' || m.t === 'sync' || m.t === 'results') {
+        if (m.t === 'start' || m.t === 'sync' || m.t === 'roster' || m.t === 'results') {
           if (m.t === 'start') save('reconnect', { matchId: (m as unknown as { matchId: string }).matchId, t: Date.now() });
           if (m.t === 'results') remove('reconnect');
           if (this.matchTransport) this.matchTransport.deliver(d);

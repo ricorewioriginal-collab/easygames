@@ -34,6 +34,7 @@ export interface Totals {
   distance: number;
   bestKills: number;
   bestPlace: number;
+  crowns?: number;
 }
 
 export interface ProfileData {
@@ -50,6 +51,10 @@ export interface ProfileData {
   seenLevel: number;
   /** zuletzt getragenes normales Outfit (für den Riftläufer nach einem Helden) */
   lastOutfit?: number;
+  /** Rangpunkte */
+  rank?: number;
+  /** Siegerkrone: nach einem Sieg bis zur nächsten Niederlage */
+  crown?: boolean;
 }
 
 const randomId = (): string => {
@@ -101,6 +106,7 @@ export interface MatchSummary {
   levelBefore: number;
   levelAfter: number;
   completed: Challenge[];
+  rank?: { before: number; after: number };
 }
 
 class Profile {
@@ -148,9 +154,16 @@ class Profile {
   }
 
   /** Match auswerten: EP, Herausforderungen, Statistik, Historie. */
-  recordMatch(r: PlacementResult, players: number, teamSize: number, mode: string, online: boolean): MatchSummary {
+  recordMatch(r: PlacementResult, players: number, teamSize: number, mode: string, online: boolean, crown = true): MatchSummary {
     const before = this.level;
     const lines = matchXp(r, players, teamSize);
+    if (crown) {
+      if (r.won && this.data.crown) {
+        lines.push({ label: 'Kronensieg!', xp: 500 });
+        this.data.totals.crowns = (this.data.totals.crowns ?? 0) + 1;
+      }
+      this.data.crown = r.won;
+    }
     const completed: Challenge[] = [];
     for (const c of this.challenges()) {
       if (c.done) continue;

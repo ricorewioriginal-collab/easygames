@@ -1184,6 +1184,11 @@ export class Game {
 
   // ---------------- Ereignisse ----------------
 
+  /** gespielte Sekunden */
+  get played(): number {
+    return this.matchTime;
+  }
+
   private onEvents(evs: MatchEvent[], frame: Frame): void {
     if (!this.worldReady) return;
     const s = this.session;

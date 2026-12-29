@@ -30,6 +30,7 @@ const P: Record<string, string> = {
   stone: '<path d="M3 16l3.500-8 6-3.500 6.500 3 2.500 8-4 5H7z" fill="#aab0ba"/><path d="M6.500 8l5 3.500 7.500-4M11.500 11.500L9 20.500" stroke="#7d848f" stroke-width="1.300" fill="none"/>',
   metal: '<path d="M2.500 15.500L6 8.500h12l3.500 7z" fill="#8fb0cc"/><path d="M2.500 15.500h19V19h-19z" fill="#5f7f9c"/><path d="M7.500 10.500h9" stroke="#d7ebfa" stroke-width="1.500"/>',
   coin: '<circle cx="12" cy="12" r="9.500" fill="#ffb02e"/><circle cx="12" cy="12" r="7" fill="#ffd661"/><path d="M12 6.500l4.200 5.500-4.200 5.500L7.800 12z" fill="#d97a12"/>',
+  gear: '<path d="M10.3 2h3.4l.6 2.7 1.8.8 2.400-1.500 2.400 2.400-1.500 2.400.8 1.800 2.700.6v3.400l-2.700.6-.8 1.800 1.500 2.400-2.400 2.400-2.400-1.500-1.800.8-.6 2.700h-3.400l-.6-2.700-1.800-.8-2.400 1.500-2.400-2.400 1.500-2.400-.8-1.800L1 13.700v-3.400l2.700-.6.8-1.800L3 5.500l2.400-2.400 2.400 1.500 1.800-.8zM12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z" fill-rule="evenodd"/>',
   crown: '<path d="M2.500 7l5 4 4.500-7 4.500 7 5-4-2 12h-15z" fill="#ffd23f"/><rect x="4.500" y="19.500" width="15" height="2.300" fill="#ffb02e"/>',
   lock: '<path d="M8 10V7.500a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.200"/><rect x="5" y="10" width="14" height="11" rx="2"/>',
   live: '<circle cx="12" cy="12" r="3.200"/><path d="M6.300 17.700a8 8 0 0 1 0-11.400M17.700 6.300a8 8 0 0 1 0 11.400M3.500 20.500a12 12 0 0 1 0-17M20.500 3.500a12 12 0 0 1 0 17" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>',
