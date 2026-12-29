@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "539c7ecf2bd4",
- "generated": "2026-12-29T06:20:55+01:00",
- "commit": "f05eb51f3f1bfbe48f8f3d275ff8629ce798935b",
+ "version": "bde2ebf704a8",
+ "generated": "2026-12-29T06:55:21+01:00",
+ "commit": "347297b8e328bb7f652dceaedb89262ce7ef20d8",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -18688,8 +18688,8 @@
   },
   {
    "p": "retro-suite/js/games/kellerlicht.js",
-   "s": 24112,
-   "h": "e60dce4bfccc2e8cd758218a5b0e1376ec72e4116ee6839bb694e3922619e63f"
+   "s": 24135,
+   "h": "eb0bcc78ca9634bbb66d4141e8c0706636cef799adfe8f8cc1dded08e21847c0"
   },
   {
    "p": "retro-suite/js/games/kleckergolf.js",
@@ -26419,7 +26419,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249240,
-   "h": "1f38765ed9db712e668ca5d5e7d13bd4579c89c766a42c5a4efb998b2bca7d04"
+   "h": "a9a4d4d44a06f5c3ae557228a45bd4bba322691beb8c82078792d87fde197baf"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
