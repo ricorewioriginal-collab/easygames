@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script><script type=module>
+import * as T from 'three'; import {preloadMon,Creature} from '../js/monster.js';
+const q=new URLSearchParams(location.search),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=T.ACESFilmicToneMapping;document.body.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color('#6b7d8e');const c=new T.PerspectiveCamera(24,innerWidth/innerHeight,.1,200);const d=new T.DirectionalLight('#fff0dc',3.4);d.position.set(2,3,3);s.add(d,new T.HemisphereLight('#dfe8ff','#6a5040',1.5));const e=new T.DirectionalLight('#8ab8ff',2);e.position.set(-3,2,-3);s.add(e);
+const pm=new T.PMREMGenerator(r),es=new T.Scene();es.background=new T.Color('#aab8c8');s.environment=pm.fromScene(es).texture;s.environmentIntensity=.5;
+const ids=q.get('ids').split(','),cols=+(q.get('cols')||6),gap=+(q.get('gap')||2.3);await preloadMon(ids);
+ids.forEach((id,i)=>{const m=new Creature(id);m.g.position.set((i%cols-(cols-1)/2)*gap,-Math.floor(i/cols)*gap*.95,0);m.g.rotation.y=+(q.get('ry')||.6);if(q.get('a')){m.play(q.get('a'));m.at=+q.get('u')*m.dur}m.want=m.mv=+(q.get('mv')||0);m.t=1;m.update(.001);s.add(m.g)});
+const rows=Math.ceil(ids.length/cols),y=-(rows-1)/2*gap*.95+gap*.33;c.position.set(0,y+1.5,+(q.get('z')||rows*gap*2.6+2));c.lookAt(0,y,0);r.render(s,c);r.render(s,c);window.READY=1;
+</script>
