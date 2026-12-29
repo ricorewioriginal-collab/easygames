@@ -148,13 +148,14 @@
   {
    "t": "Fünf Hüpfspiele: gemeinsam",
    "p": [
-    "Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater haben je fünf Welten mit fünf Leveln, zusammen 125. Das fünfte Level jeder Welt ist ein Endgegner. Dazwischen gibt es Flugstrecken und Klettertürme. Tapir & Tukan hat eigene Level mit wechselnden Aufgaben."
+    "Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater haben je fünf Welten mit fünf Leveln, zusammen 125. Das fünfte Level jeder Welt ist ein Endgegner. Dazwischen gibt es Türme, Tauchgänge, Fahrten, dunkle Gänge und mehr."
    ],
    "list": [
     "A springt, länger drücken springt höher. Y halten: rennen.",
     "Auf Köpfe springen klappt, nur nicht bei Stachelwesen.",
     "In jedem Level sind fünf Buchstaben versteckt.",
-    "50 Sammelstücke geben ein Herz zurück."
+    "50 Sammelstücke geben ein Herz zurück.",
+    "Endgegner triffst du, wenn sie taumeln: auf den Kopf springen."
    ]
   },
   {
@@ -206,7 +207,7 @@
   {
    "t": "Knopftheater",
    "p": [
-    "Bühnenarbeiter Otto Otter stolpert durch fünf Akte einer Vorstellung."
+    "Bühnenarbeiter Otto Otter stolpert durch fünf Akte einer Vorstellung, von der großen Bühne über das Papiermeer bis zum Galaabend."
    ],
    "list": [
     "A springt, in der Luft noch einmal. B schwingt den Hammer.",
