@@ -59,12 +59,15 @@ export const charName = k => own(k) ? (CHARS[+k] || CHARS[0]).n : star(k) ? star
 /** Herkunft einer Roster-Figur (Spielname) oder '' */
 export const charGame = k => own(k) ? '' : star(k) ? star(k).game : ((roster().find(c => c.id === k) || {}).gameN || '');
 /** Aussehen für die Arena: { look } für die realistische Figur oder { toon } (Roster-Eintrag) für Tiere/Wesen. color = Trikotfarbe des Läufers */
+/* Menschen aus anderen easygames laufen als echte Athleten (Kopf passend zu Hautton und Frisur, Hose und Name wie im Original) */
+const GAST = { rico: 'rico', 'pt-marco': 'marco', 'pt-andrew': 'andrew', 'sumo-bella': 'w17', 'sumo-mimi': 'w06', 'sumo-frieda': 'w10', 'sumo-nova': 'w19', 'hs-wanderin': 'w04', 'hs-star': 'm21', 'hs-fan': 'w02', 'kart-mia': 'w00', 'wf-rosa': 'w04', 'wf-lotte': 'w20', 'ul-tina': 'w10', 'ul-gisela': 'w08', 'pw-mira': 'w18', 'sw-zoe': 'w13', 'sw-suki': 'w15', 'sumo-toni': 'm03', 'sumo-kalle': 'm28', 'sumo-ole': 'm09', 'sumo-bruno': 'm22', 'wf-jaro': 'm12', 'ul-bernd': 'm05', 'ul-kalle': 'm27', 'ul-rocco': 'm07', 'ul-egon': 'm29', 'pw-brand': 'm40', 'pw-jorin': 'm11', 'pw-ottokar': 'm05', 'sw-rasmus': 'm28' };
 export function charLook(k, color, fromRoster) {
   const hex = c => '#' + ('00000' + (c >>> 0).toString(16)).slice(-6), col = typeof color === 'number' ? hex(color) : color;
   const A = (c, o) => ({ ath: Object.assign({ head: c.head, no: c.no || '7', top: col, bottom: c.bottom || '#14161f', trim: '#ffffff' }, o), name: c.n });
   if (own(k)) return A(CHARS[+k] || CHARS[0]);
   const sc = star(k); if (sc) return A(sc, sc.ath);
   const e = roster().find(c => c.id === k); if (!e) return charLook(0, color, fromRoster);
+  if (GAST[k]) return A({ n: e.n, head: GAST[k], no: String(1 + [...k].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) % 98 + 98).slice(-2), bottom: e.look.bottom });
   const look = fromRoster && fromRoster(e.look); if (look && look.hair) look.hair = Object.assign({}, look.hair, { style: HAIR[look.hair.style] || look.hair.style });
   return look ? { look, name: e.n } : { toon: e, name: e.n };
 }

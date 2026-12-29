@@ -2345,9 +2345,9 @@
   {
    "id": "anmacha-funkparcours",
    "title": "Titanparcours",
-   "desc": "Das Hindernis-Zeitspiel in 3D nach dem Vorbild der Ninja-Shows: springen, hangeln, ducken, Wand erklimmen – Zeiten werden verglichen. 3 Parcours, Geist der Bestzeit, bis zu 4 Läufer, Gamepad und Handys als Pads.",
+   "desc": "Die große Hindernis-Show im TV-Studio: springen, hangeln, Wand erklimmen. Dazu Duell-Rennen gegen Computer, Freunde oder online bis 8 Leute und die Chaos-Burg mit acht verrückten 3D-Spielen. Mit Handys als Pads und TikTok LIVE.",
    "icon": "🏃",
-   "img": "anmacha-funkparcours/card.png",
+   "img": "anmacha-funkparcours/card.jpg",
    "bg": "linear-gradient(145deg,#0b0c10,#ff6a1a 55%,#2e8bff)",
    "glow": "rgba(255,106,26,.55)",
    "path": "anmacha-funkparcours/",
@@ -2358,11 +2358,12 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "Titanparcours, das Hindernis-Zeitspiel nach dem Vorbild der Ninja-Shows: Jeder Läufer rennt allein über den Parcours, es zählt die Zeit; wer ins Wasser fällt, ist raus und wird nach der Strecke gewertet. Die Show hat Vorrunde, Halbfinale und Finale (3 Parcours, 1 bis 4 Läufer), Platz 1 bekommt die meisten Punkte. Im Training jagst du auf einem Parcours deine Bestzeit; ein Geist zeigt den bisher Schnellsten.",
+    "anleitung": "Titanparcours, das Hindernis-Zeitspiel nach dem Vorbild der Ninja-Shows: Jeder Läufer rennt allein über den Parcours, es zählt die Zeit; wer ins Wasser fällt, ist raus und wird nach der Strecke gewertet. Die Show hat Vorrunde, Halbfinale und Finale (3 Parcours, 1 bis 4 Läufer), Platz 1 bekommt die meisten Punkte. Im Training jagst du auf einem Parcours deine Bestzeit; ein Geist zeigt den bisher Schnellsten. Dazu: Duell-Rennen (alle gleichzeitig, auch gegen Computer), die Chaos-Burg mit acht freien 3D-Spielen und 🌐 Online-Räume für bis zu 8 Leute.",
     "steuerung": [
      "PC: Laufen mit A/D oder Pfeil links/rechts; Springen mit Leertaste, Pfeil hoch oder W (länger halten = höher); Ducken mit Pfeil runter, S oder Shift (mit Anlauf rutschen); Esc oder P = Pause; im Menü Pfeiltasten, Enter, Esc.",
      "Touch: Stick links zum Laufen (runterziehen = ducken), Knöpfe Springen und Ducken, Pause.",
      "Gamepad wie auf der Konsole: Stick oder Steuerkreuz laufen, A springen, B oder Stick runter ducken, Start = Pausemenü; im Menü A = OK, B = Zurück. Vibriert bei Treffern.",
+     "Chaos-Burg: Stick oder WASD frei laufen, Leertaste/A springen, Shift/E/B hechten.",
      "Handys koppeln: Jedes Handy wird das Steuer-Pad eines Läufers (bis zu 4) und meldet Bereit."
     ],
     "tipps": [
@@ -2371,8 +2372,8 @@
      "An der Steilwand zählt Tempo: voll anlaufen, kurz vor der Wand springen."
     ]
    },
-   "size": 5260637,
-   "files": 192,
+   "size": 17213580,
+   "files": 268,
    "offline": true,
    "cloud": {
     "game": "funkparcours",

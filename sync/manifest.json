@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "a890377a4dc7",
- "generated": "2026-12-29T01:22:16+01:00",
- "commit": "3f858e23c19745d7a308c86cf7a3cc8203db9662",
+ "version": "a38e22df56a5",
+ "generated": "2026-12-29T01:50:56+01:00",
+ "commit": "6402f170ffdaf8c79ad25417c2ae37609d53fdbb",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -967,6 +967,221 @@
    "h": "3dd1ad0d3ffc9b66af75744e90b96ad96cea5166051ad1a7b133132480cc8c0e"
   },
   {
+   "p": "anmacha-funkparcours/alt-figuren.js",
+   "s": 5966,
+   "h": "b92929358a16e4678f3c1e6ca823439fdb573463543cb9b9f679409467086518"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/body_f.glb",
+   "s": 242968,
+   "h": "34d248fa1fe0ff8965039640f4f8ead8cbcc0fcc621d4ba34b7dde01b2c9a81a"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/body_m.glb",
+   "s": 220188,
+   "h": "4ff76558807584e82a1d7920a350b4e9688c4498937927263945080b08414809"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_andrew.glb",
+   "s": 128800,
+   "h": "3a31241bbd2c6071bee6339c1dd673f7aae5322254e90e87cb02805e4672aa3f"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_andy.glb",
+   "s": 119108,
+   "h": "6e4822663d35fcc0d4a6e5ddebeb1de1926bc54029cffe26a922bac9973e3fc8"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m01.glb",
+   "s": 181328,
+   "h": "b45acc8222cfcbf964fc4f32c40dfee43bd87e3184988bca17747c003cc417cb"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m03.glb",
+   "s": 130424,
+   "h": "6bf5994a2487e30052e208e820a26c1f8d1444aa7acb6ed647c52f3f017df035"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m05.glb",
+   "s": 234456,
+   "h": "490e2cc22aae03541977ac27f52a611b8e557c5edf7d4fc630d5089eddd935c3"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m07.glb",
+   "s": 138904,
+   "h": "55293d84f10672d1bad35f7c99acee6b9a190ce4af5fb763781b10ab4bf98205"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m09.glb",
+   "s": 208628,
+   "h": "e4ecbce2b82f55fbddd166fd21b19687edf0c5abdbe41e24e70808d7cf34a4a5"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m11.glb",
+   "s": 202360,
+   "h": "2d5f91cf5c1e86d187b56f8dd54fcd1bdee09cbc2ce12de80f5b40dd353ba1ad"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m12.glb",
+   "s": 132876,
+   "h": "06179d99330dc4dec1ed3e8444e02fcac933024ad89b55e08edcc54aade3d1c6"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m21.glb",
+   "s": 152996,
+   "h": "4e2a9646e9862345f19f1c9fb2dc6ed2ca935b7c2734dc876442a83ebb427ff1"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m22.glb",
+   "s": 129036,
+   "h": "46ba5e95ff5d00d43cc8785fc9e8878193f6724f825487e0b92ec62303719d89"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m23.glb",
+   "s": 120480,
+   "h": "e2837594648336b4320859821d4a42636fbebf9afb6c5c3c5294accbd1ebff2e"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m27.glb",
+   "s": 206764,
+   "h": "bbd5c62e7c80f0963c3181331c571c4862a090cbe9f18119b87aabab8d69ccd6"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m28.glb",
+   "s": 126212,
+   "h": "a6d2c68b4c90e67e72196f66eaf484e4c793dda6b2832d2a267e05c33493d3dd"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m29.glb",
+   "s": 133588,
+   "h": "b1aae12fc5e5d3ebb2e671751d209e122c2d4463d228502d6bb98c37e279aa21"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_m40.glb",
+   "s": 140948,
+   "h": "0eabdebf7bd5ff1c2385cfcb5fce7947bfc9e9af5bc12c3a80e915ce691c13a1"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_marco.glb",
+   "s": 227696,
+   "h": "95a94dfbfb072ab88a6d9d86c6e0c5fcba9ec6f6227dfb51001e8518ba77f9cc"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_rico.glb",
+   "s": 138188,
+   "h": "455ac63a155bf9f00c007f4abe65380fc53c884bda5747aac0c43414f764d976"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_teresa.glb",
+   "s": 266932,
+   "h": "352fa37ccbe54ddf4590a43d93290388d51e0144f911e884b05bdf70f4d05d3d"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w00.glb",
+   "s": 211924,
+   "h": "96b6c3a0a30d27e8c31ede8256995bbc1e243f85e2dee203d6e4b3b007936fd4"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w02.glb",
+   "s": 201484,
+   "h": "aba65f8cabebf100c94e7fe716c9cabcd5c445d41f39cb793502658977a25d8f"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w04.glb",
+   "s": 267804,
+   "h": "3a0bd739e57f19c5a39c925f6331c7128338c182d11532eaafb0908ebc4394f8"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w06.glb",
+   "s": 319640,
+   "h": "2283ee97b8acdbfb897db59e1b1e58e0b5df4db57d2a1f1b26bc2a57e9930fc8"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w08.glb",
+   "s": 221228,
+   "h": "e616c23ce1a1999f7ac26e8a14b5a8cbb24a96bee3e771c1ff66072480fae2fe"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w10.glb",
+   "s": 214544,
+   "h": "86b924b9582307b4717c18a69a9cedeecb4843e3e65ce14d4dd7e590cd1c070d"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w13.glb",
+   "s": 182040,
+   "h": "dc8ace6fc4befddcfa3e4e5962a14bc02e24c5bdd69c28b722c77a9652fc199a"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w15.glb",
+   "s": 219104,
+   "h": "850c23ed2e7790b2a42310b40978e6261a64290ce91da9d6e3a28b397d57f7c0"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w16.glb",
+   "s": 281916,
+   "h": "6d89d47adc1172bbdbd31159b7caad99defe68868389010b59ddffc6db57cf08"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w17.glb",
+   "s": 217376,
+   "h": "2e74927484c5ad6b0c285c137d9d68d05fc2a80428c80041237b00a2a5e8ce4e"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w18.glb",
+   "s": 209644,
+   "h": "9dfbbe21fc95a49a221eea366e2596cefe3fdd8e936407ba926eb8aa0f4f6e09"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w19.glb",
+   "s": 198076,
+   "h": "06f76249aea3e985532291089fe0bffaeb6ada9edca71bac94e61765c676acff"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_w20.glb",
+   "s": 191072,
+   "h": "bd3a59dff9f76eb2c94980c2e4c3a068c6070dcf21e242ac06f820398b7f5f00"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/k_yukoo.glb",
+   "s": 136336,
+   "h": "d33249180b4923605e22d534416b4d23555ed26be834d080f0497519df572b01"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/moves.bin",
+   "s": 397488,
+   "h": "8b6d90f454aca610a2c90e25fac8bbffc6f252afedab3fba3c35884212ca8437"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/moves.json",
+   "s": 889,
+   "h": "cd109d2b3282716088be2d4c982a896fdaf4946a6d1b669ea014f6e1faf58864"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/v_andrew.glb",
+   "s": 278828,
+   "h": "981014a7cdfa80c22b424b7b6ee263d213e337053c5847763f8fc2e395c9e73e"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/v_andy.glb",
+   "s": 282612,
+   "h": "e02b0c030d0c62bffa4e5fb7da165d8715c0f500423be0b8f7e114088d7dead1"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/v_marco.glb",
+   "s": 371004,
+   "h": "448ff99e3e938784cdbc344f04e095b57621241bfa023f49d0d2f4ed35c7fc13"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/v_rico.glb",
+   "s": 384696,
+   "h": "f9fed64624a9bbd284016bdecfa804fd13b3ecb04959582bfab2fcf5d8884ae7"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/fig/v_teresa.glb",
+   "s": 499888,
+   "h": "c79db5cbc01d0d51faa5f86009fd0a87ffd79285ddca29290d825c503902845d"
+  },
+  {
    "p": "anmacha-funkparcours/assets/fonts/OFL.txt",
    "s": 4376,
    "h": "10b0e6bb43166a50fbe7cde2895bd7f703738a5da843acb5c97c95dc9ea26817"
@@ -992,14 +1207,129 @@
    "h": "7c0597b1b0c771139c958982210f05b275993037f0f3ba20d7a9300a0741dc80"
   },
   {
+   "p": "anmacha-funkparcours/assets/snd/atmo.mp3",
+   "s": 64618,
+   "h": "adf329baa160a81e20314db519c874dbd90c18a568f5c6aaf22e17b3839c225a"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/aufbau.mp3",
+   "s": 17599,
+   "h": "1dcaafb87a08086e2e6af1b9bffa3c5cbbad814f8bb04624b16fcd4e673b0f19"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/boing.mp3",
+   "s": 7881,
+   "h": "1859d5fcb3c6767ecd738bb8a02a0dea1a0675eebca39b5aeffdb23909ab395c"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/bumms.mp3",
+   "s": 6941,
+   "h": "87e7b3c0e88f460025d5491bcd1cd48c204f24defa793c054ed8bdb5ccd76e2d"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/buzzer.mp3",
+   "s": 32018,
+   "h": "66d37fd601da8d82edec7d1f8ea7ce60ef26c8fe20faac4c3eb87c067b5964c2"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/gong.mp3",
+   "s": 34526,
+   "h": "877162c23bf8dc669b4182744c1b7823f51db50840389dd0d76d78d3b94da2a3"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/griff.mp3",
+   "s": 6941,
+   "h": "9e0cb97f087db14658ce7f4ac5d8997f8a99f5822d3c02f54aad59ac3fc717d5"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/jubel.mp3",
+   "s": 46438,
+   "h": "f2931e8360f19f0e3f54b05893e70dd9d8ec51879ca904527e011e546d6ad08c"
+  },
+  {
    "p": "anmacha-funkparcours/assets/snd/jump.mp3",
    "s": 1924,
    "h": "ebf11010865a74ad7e8fae1f52b6d3636505b510eef615eec152e63ed78631c7"
   },
   {
+   "p": "anmacha-funkparcours/assets/snd/kanone.mp3",
+   "s": 15091,
+   "h": "3df1ae943579a2e2701cc7e7762369c75c58a0cd491b2ce4017ad31f9c4cc15c"
+  },
+  {
    "p": "anmacha-funkparcours/assets/snd/land.mp3",
    "s": 1088,
    "h": "379452b82b327051a1cbeb896ee01cca4fe74e1199323adcbf7f4a1ae7837732"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/mus-burg.mp3",
+   "s": 640775,
+   "h": "66a95321e970757609cf5cf1ac729cc731a678a84f2a8878dbb3e7f3e9ade895"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/mus-lauf.mp3",
+   "s": 768775,
+   "h": "7d073ef8da81b6fafd55e956f4bd2d13cfc37445dd5462fa5f8b3b3a17ccb0b8"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/mus-menu.mp3",
+   "s": 720867,
+   "h": "1cab8621bbc5d1e422be635f8d7e561c62e95d5c9e280c69efe768052b3d4794"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/mus-sieg.mp3",
+   "s": 191313,
+   "h": "e356dcba5da056bd79fc70b56f1e56fdcd972071e2ae0579d895f73f3c0bfe6b"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/pfiff.mp3",
+   "s": 11643,
+   "h": "8a0e7e4059d563e49eee7eaa49b385415bb298166581d9cdee503e009f79fc09"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/platsch.mp3",
+   "s": 24809,
+   "h": "fae30dff140875cfb7d339afdb4c331e54aeca58d5972c3ebeffd044a0427c3e"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/punkt.mp3",
+   "s": 11643,
+   "h": "e794ba87033716db2386d1f3b8f17bd00a29a0393ebf65777290a47e22796047"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/raunen.mp3",
+   "s": 27316,
+   "h": "494f923215d5715c12e38edec6634c1b0b306b86f48f45e5cb30564946a5528d"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/rollen.mp3",
+   "s": 32644,
+   "h": "99f595fd866021d8e00c1c670f080ebec9db8d66ed6a8774e7cd555578c10bf7"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/strahl.mp3",
+   "s": 7568,
+   "h": "eb91cd9ff87d5fc9576b892d50eecfc30099e4dcc336db3631eb73c236ccbd0c"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/treffer.mp3",
+   "s": 10389,
+   "h": "804b41523a9fef66ebba916046022211d242fb29195c25bea9b86d4f93905f4e"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/tuer.mp3",
+   "s": 11643,
+   "h": "09a0a86bc97b3db6c8aa35265e055bc082320b82916121728444eab3c012f454"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/snd/wusch.mp3",
+   "s": 6314,
+   "h": "8fd8abfbe8e50532206e5e19381da1ba75450a447cf5aa14acee4e2b7761b1f9"
+  },
+  {
+   "p": "anmacha-funkparcours/assets/tex/crowd.webp",
+   "s": 211138,
+   "h": "39879ffc18a72fcf2e6508203fc65d23008d925a34538a2059d1bf74d4a5ff08"
   },
   {
    "p": "anmacha-funkparcours/assets/tex/env_studio.jpg",
@@ -1742,9 +2072,14 @@
    "h": "7e2d147314467bc3e47db725b674cf6bc127bc7af1a6a4b26c4a29c2fe903e9e"
   },
   {
+   "p": "anmacha-funkparcours/athlet.js",
+   "s": 16809,
+   "h": "44c02f7f275f5dfcd45627ac8cb7f53577d3b86ba68df65364a0e7dca14e5b8b"
+  },
+  {
    "p": "anmacha-funkparcours/audio.js",
-   "s": 4820,
-   "h": "548cba7c19c7aea5c6f7e09b46161c0214d5545dddadeb2b833072f1b32db1f1"
+   "s": 8345,
+   "h": "b5318abea52148acc0a01452f512f005e36558504dae198cd90382ee4dae3cb5"
   },
   {
    "p": "anmacha-funkparcours/bot.js",
@@ -1752,14 +2087,24 @@
    "h": "89ab78371728934cc3d6a41501d1f6b66cb8b73b110a641fd4821dc18f3d4fda"
   },
   {
-   "p": "anmacha-funkparcours/card.png",
-   "s": 87417,
-   "h": "741249ef7a9d96f02e55a874e20df2ce2cf56fedce100f76265b9e6039398501"
+   "p": "anmacha-funkparcours/burg.js",
+   "s": 33165,
+   "h": "6ea7e6a3a576ccc5af8943acf95a41ec81d5eca57a68890407f774f2b7dcbb37"
+  },
+  {
+   "p": "anmacha-funkparcours/burgscene.js",
+   "s": 43302,
+   "h": "453e2664929db45dfe0b87e400177f7d723caad483e7a8ab85fc3f215c1c6436"
+  },
+  {
+   "p": "anmacha-funkparcours/card.jpg",
+   "s": 68736,
+   "h": "7270d94e5b0d1332ae06b67dbe8922e6c5cbb73cc9f369b94d7f56870ab95ea0"
   },
   {
    "p": "anmacha-funkparcours/chars.js",
-   "s": 10719,
-   "h": "cf378db19f47e42c40ca75ae7cab97bd12bbe5c94c2ab2c5c35a3fdaeb047eef"
+   "s": 10939,
+   "h": "867dfa75e3fbdbf2b66ac16e7cc6a12fd7e43526ed4e6bf0c426c289af48116a"
   },
   {
    "p": "anmacha-funkparcours/commentary.js",
@@ -1768,8 +2113,13 @@
   },
   {
    "p": "anmacha-funkparcours/controller.js",
-   "s": 5045,
-   "h": "4eef76ece0c214c14c2ef862e6dda3bcc6ee4e3065a9e5f7a26ea00ba5245886"
+   "s": 5227,
+   "h": "0d8eb045360c4023c1c512e4f90d995fb83748fb3c2a25c383c893a021961b81"
+  },
+  {
+   "p": "anmacha-funkparcours/eingabe.js",
+   "s": 4213,
+   "h": "a0b9a09003f0661f8032b7df8f39f7f1b10374a10a1162b8f527d359a506cac1"
   },
   {
    "p": "anmacha-funkparcours/engine.js",
@@ -1777,14 +2127,24 @@
    "h": "45a452d31be473ecb5347a4ec8892a6c2f660592fe05958bfe133c42e20754e9"
   },
   {
-   "p": "anmacha-funkparcours/host.js",
-   "s": 15949,
-   "h": "99d32612426fa36f10edce15c39768a3b2ff71019410114ea9551d84abe8936a"
+   "p": "anmacha-funkparcours/film.js",
+   "s": 11878,
+   "h": "b1224d9945eaee4064309a186b88e0e5ca6d48f698f4c7907e1ee40331798ead"
+  },
+  {
+   "p": "anmacha-funkparcours/gegner.js",
+   "s": 2953,
+   "h": "d279972f7d503d6fe492e4ba75c230e7536acd79e05441bb14f9f79b277a4572"
   },
   {
    "p": "anmacha-funkparcours/index.html",
-   "s": 16038,
-   "h": "6297a7936423c7b5363d7689178c2859a38cfbb56e722b7b62f5a1161397fdd5"
+   "s": 17802,
+   "h": "5977d99483b5e485d4527dc14a176fc8c32d7e4294bdcab1abf99164329cb2ab"
+  },
+  {
+   "p": "anmacha-funkparcours/kit.js",
+   "s": 26322,
+   "h": "c1474ea24437ae681e04d82a0f705f130fadb33aa09bd53194485a9fed406925"
   },
   {
    "p": "anmacha-funkparcours/logo.png",
@@ -1873,8 +2233,8 @@
   },
   {
    "p": "anmacha-funkparcours/main.js",
-   "s": 42932,
-   "h": "18c0bc80d18c17805c3a4df939f030a49435e8904b2f50f0ddd4e59ca038072c"
+   "s": 55001,
+   "h": "7f370e9ab4b2913748b41ea7f1052620a41fb69f7b1f4e38f844cb217cf7e0b2"
   },
   {
    "p": "anmacha-funkparcours/manifest.webmanifest",
@@ -1883,8 +2243,18 @@
   },
   {
    "p": "anmacha-funkparcours/menu.js",
-   "s": 12282,
-   "h": "1ff49c56538abe7ad3cba64d7779ee204a671e751d7e2a7ab7ea3f50daeae692"
+   "s": 12603,
+   "h": "1e70fc7e2152b57027ba3bfae9a5fec65656915f87cbc952ed81c152501796f1"
+  },
+  {
+   "p": "anmacha-funkparcours/modi.js",
+   "s": 29536,
+   "h": "c00505f1910c3288fc9429acc0a660304d015e409ec27fdf480790c9a46c5900"
+  },
+  {
+   "p": "anmacha-funkparcours/netz.js",
+   "s": 5782,
+   "h": "23dbaaef76b2599499e921eab406962809e9a85044bd2afa59ba60b42468f26e"
   },
   {
    "p": "anmacha-funkparcours/pair.js",
@@ -1893,28 +2263,38 @@
   },
   {
    "p": "anmacha-funkparcours/pickview.js",
-   "s": 10675,
-   "h": "19a11510ec85d5631ae408c37e800b9174feee2b1293b1b617e561924a3c143d"
+   "s": 8388,
+   "h": "ea7443f4694815554c0323cb610c5a9d7195d6ceaec832753c846c25fe8a955d"
   },
   {
    "p": "anmacha-funkparcours/scene.js",
-   "s": 81265,
-   "h": "00140f2750a5af92a8e61ef7fe0db2ce8c683ef57790abc0d785986b7d5f2f65"
+   "s": 71159,
+   "h": "24854eea73f42b1215a34d56d76c5d2cfbd19c1850736c3f60b3470ea3b992b8"
+  },
+  {
+   "p": "anmacha-funkparcours/snap.js",
+   "s": 3682,
+   "h": "924c70824ca01b521ffad7916228389ebf97d0d21ba8d585dece37d7d6135ba6"
   },
   {
    "p": "anmacha-funkparcours/stick.js",
-   "s": 2825,
-   "h": "0b5924bdf999bab7b2177209577628d1987025a2729280fdb8aa51c9bc9877e6"
+   "s": 2870,
+   "h": "e8c32d511d7605549360e867d312a67064ab7db3d6f8c5e20ef15b2ff21c005b"
   },
   {
    "p": "anmacha-funkparcours/style.css",
-   "s": 33906,
-   "h": "ae37d1e8738efed2954e7bdf2d3f52460a5e8c259a6f0feb5220ecfafd7dc7b9"
+   "s": 41378,
+   "h": "3ee108f40b52b0ce4c5794e6c983f8b45c2cb4d026908df593f6f13732bf374a"
   },
   {
    "p": "anmacha-funkparcours/sw.js",
    "s": 2003,
    "h": "a2a275d0785f6207433ecf3e647cf6252e72583636e3c4e4df48fea28eb1715f"
+  },
+  {
+   "p": "anmacha-funkparcours/tiktok.js",
+   "s": 11397,
+   "h": "284d6e6ca03ac431241adf5e89e9b7cba37939b032ce02b10f9e0473f4df3f46"
   },
   {
    "p": "anmacha-funkparcours/tips.js",
@@ -13878,8 +14258,8 @@
   },
   {
    "p": "games.js",
-   "s": 53919,
-   "h": "47bb291e59fb26c3a12c7716831f70b1c037209d3d5a7fc0a3c53d7e40b4566f"
+   "s": 53934,
+   "h": "118364ab181158800e14efeec2fe9c32c4291c2780bd050b6b7ba510207977c7"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -13958,8 +14338,8 @@
   },
   {
    "p": "guides.js",
-   "s": 172186,
-   "h": "abde408d6b31b38c9c2d5b4c43327801e5a106d1c57d5745f869ec1072fdafe6"
+   "s": 172421,
+   "h": "a66ac9dd756c366f80bcb113cf90a9470ecea0d8208cf22cf9cf15d1b279eea9"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -13988,8 +14368,8 @@
   },
   {
    "p": "guides/anmacha-funkparcours.json",
-   "s": 22182,
-   "h": "292266202ddd235564b00b03fc586cb33863fe690316a8dbf98a4e0502bb76bb"
+   "s": 26848,
+   "h": "4e9b09484e9f035e4d9754eedd4f1fa462515f80d905a267e72b6c4cefa065e0"
   },
   {
    "p": "guides/anmacha-gesucht.json",
@@ -24242,6 +24622,16 @@
    "h": "eb3785cdb0122fea66017df807ad37738cbebf235ca9a91380d0e77a7135ffba"
   },
   {
+   "p": "shots/tiktok/titanparcours-hoch.webp",
+   "s": 68782,
+   "h": "0d5376fe824962a0037be657b41e63c722a4a0f4a8c243bda5fe54bd40ad7ee6"
+  },
+  {
+   "p": "shots/tiktok/titanparcours-quer.webp",
+   "s": 113670,
+   "h": "bd70774032510a9dd030949b752dd8372e9768ba4547f4ef1e7013dcabc5a0cc"
+  },
+  {
    "p": "shots/tiktok/urwaldlager-hoch.webp",
    "s": 83454,
    "h": "94697352383054c4db6c17e52c9d2e0b4aa59016c2432a6a3673fcb4a9e392d3"
@@ -25828,8 +26218,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 246337,
-   "h": "5108ac5e927ffec6bd2850c603cd2de46306124bce81dd815fe91dd74c990305"
+   "s": 246590,
+   "h": "72b34451880a2f6c7b65ee93595df1bdb1e502c52c41729f4a1882d7af315fd5"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -27343,8 +27733,8 @@
   },
   {
    "p": "thumbs/anmacha-funkparcours.webp",
-   "s": 9700,
-   "h": "b98ce33ce5c78d406fe8c03fbc5a0bc11dfd7399806dfa67232a7b202f2f7119"
+   "s": 30452,
+   "h": "84def3672d76a1e637406e07958e856ff2b356e525aa367e7852344a362be4ae"
   },
   {
    "p": "thumbs/anmacha-gesucht.webp",
@@ -27614,7 +28004,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 1995,
-   "h": "2226e1e360f6552f55eabfac3232782d5dd88f515eb9f4c9524dcc2a4bd87d31"
+   "h": "b75dd92932231640a3b3c933ebdcdfcc1312dffe42b53fb17d006afc53f8b096"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -27653,8 +28043,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 16504,
-   "h": "425c15265630d1aead455a4727e5fdcfb93f342cb24a23c3dd8311a621e92968"
+   "s": 17470,
+   "h": "1db9324676022816ab929f14e3fb51837d3bf74d4383c60b5a7f9bfd0f4cb6f7"
   },
   {
    "p": "tortenschlacht/card.jpg",
