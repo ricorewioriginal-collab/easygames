@@ -1,7 +1,8 @@
 // Baut die feste Inselwelt: Gebäude der Orte, Brücken, Natur, Requisiten, Beute- und Fahrzeugpunkte.
 // Vollständig deterministisch – Server und alle Clients erzeugen identische Bauteil-IDs.
 import { MAP_SIZE, WATER_LEVEL } from './constants';
-import { LAKES, POIS, RIVER, ROADS, type Line, type Poi } from './mapdef';
+import { LAKES, POIS, RIVER, ROADS, TOWN, type Line, type Poi } from './mapdef';
+import { PROP_DEFS, Prop } from './props';
 import { Rng, distToPolyline } from './math';
 import { Kind, Mat, makePiece, type Piece } from './pieces';
 import { Biome, forestDensity, islandDist, type Terrain } from './terrain';
@@ -37,7 +38,30 @@ export interface WorldContent {
   vehicles: VehicleSpawn[];
   decor: Decor[];
   /** Absprungziele für Bots (Mitte von Gebäuden). */
-  buildings: { x: number; z: number; poi: number }[];
+  buildings: { x: number; z: number; poi: number; w: number; d: number; rot: number }[];
+  /** Zierteile (nur Darstellung): Rahmen, Gesimse, Balken, Markisen … – verschwinden mit ihrem Bauteil */
+  trims: Trim[];
+}
+
+export const enum Shape {
+  Box = 0,
+  Wedge = 1,
+  Cylinder = 2,
+  Leaf = 3,
+  Glow = 4,
+}
+export interface Trim {
+  /** Bauteil, an dem das Zierteil hängt (−1 = keins) */
+  host: number;
+  shape: Shape;
+  x: number;
+  y: number;
+  z: number;
+  hx: number;
+  hy: number;
+  hz: number;
+  dir: number;
+  color: number;
 }
 
 // Farbstile für Wände (Index in eine Palette des Clients)
@@ -116,6 +140,22 @@ class Builder {
     });
     this.out.push(p);
     return p;
+  }
+
+  /** Zierteil über Ecken (lokal), hängt am zuletzt gebauten oder am genannten Bauteil */
+  trim(list: Trim[], host: number, shape: Shape, color: number, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, dir = 0): void {
+    const [x, z] = this.tx((x0 + x1) / 2, (z0 + z1) / 2);
+    const odd = (this.rot & 1) === 1;
+    const hx = Math.abs(x1 - x0) / 2,
+      hz = Math.abs(z1 - z0) / 2;
+    list.push({ host, shape, x, y: this.oy + (y0 + y1) / 2, z, hx: odd ? hz : hx, hy: Math.abs(y1 - y0) / 2, hz: odd ? hx : hz, dir: (dir + this.rot) & 3, color });
+  }
+
+  /** Möbel oder Requisite (eigenes Modell, zerstörbar); Boden bei ly, Blickrichtung dir */
+  prop(style: Prop, lx: number, ly: number, lz: number, dir = 0): Piece {
+    const d = PROP_DEFS[style]!;
+    const odd = (dir & 1) === 1;
+    return this.box(Kind.Prop, lx, ly + d.hy, lz, odd ? d.hz : d.hx, d.hy, odd ? d.hx : d.hz, { mat: d.mat, style, dir });
   }
 
   /** Quader über Ecken (lokal). */
@@ -204,6 +244,7 @@ function house(b: Builder, o: HouseOpts, ctx: GenCtx): void {
   const fh = o.floorH ?? FLOOR_H;
   const hw = w / 2,
     hd = d / 2;
+  const first = ctx.out.length;
   // Fundament (unzerstörbar, deckt Hanglagen ab)
   b.span(Kind.Block, -hw, -2.2, -hd, hw, 0.2, hd, { mat: Mat.Stone, style: Style.Concrete, destructible: false });
   const stairW = 1.5;
@@ -292,7 +333,8 @@ function house(b: Builder, o: HouseOpts, ctx: GenCtx): void {
     b.span(Kind.Block, -hw + T, top - 0.2, -hd + T, hw - T, top, hd - T, { mat, style: Style.Floor });
   }
   const [cx, , cz] = b.world(0, 0, 0);
-  ctx.content.buildings.push({ x: cx, z: cz, poi: ctx.poi });
+  ctx.content.buildings.push({ x: cx, z: cz, poi: ctx.poi, w, d, rot: b.rot });
+  dress(b, o, ctx, first);
 }
 
 interface GenCtx {
@@ -309,6 +351,364 @@ function baseY(ctx: GenCtx, x: number, z: number, w: number, d: number): number 
   const t = ctx.terrain;
   const r = Math.max(w, d) / 2;
   return Math.max(t.height(x, z), (t.height(x - r, z - r) + t.height(x + r, z - r) + t.height(x - r, z + r) + t.height(x + r, z + r)) / 4);
+}
+
+const SHUTTER = [0x2f6f8f, 0x3f7a4a, 0x9a3f36, 0x5a4a86, 0xc98a2c, 0x32506e];
+const TRIMC = { white: 0xf4efe4, beam: 0x5a3b26, stone: 0x8d9096, dark: 0x3a3f4c, metal: 0xaab4c2 };
+
+/** Fassade und Einrichtung: Rahmen, Läden, Gesimse, Balken, Vordächer, Dachaufbauten, Möbel. */
+function dress(b: Builder, o: HouseOpts, ctx: GenCtx, first: number): void {
+  const { w, d, floors, style } = o;
+  const fh = o.floorH ?? FLOOR_H;
+  const hw = w / 2,
+    hd = d / 2;
+  const L = ctx.content.trims;
+  const id = ctx.content.buildings.length;
+  const rng = new Rng(7000 + id * 97);
+  const city = style === Style.Concrete || style === Style.Glass || style === Style.Neon;
+  const metal = style === Style.MetalBlue || style === Style.MetalRed;
+  const home = style === Style.Plaster || style === Style.Timber || style === Style.Brick;
+  const accent = style === Style.Neon ? [0xff2fd0, 0x3ff2ff, 0xffb02e][id % 3]! : SHUTTER[id % SHUTTER.length]!;
+  const frame = style === Style.Timber ? TRIMC.white : city || metal ? TRIMC.dark : style === Style.Adobe ? TRIMC.beam : TRIMC.white;
+  const base = 0.2;
+  const top = base + floors * fh;
+  // Wandseiten: Lage nach außen
+  const side = (s: number, a0: number, a1: number, y0: number, y1: number, out: number, col: number, host: number, shape = Shape.Box, dir = 0): void => {
+    if (s === 0) b.trim(L, host, shape, col, -hw + a0, y0, -hd - out, -hw + a1, y1, -hd + 0.04, dir);
+    else if (s === 1) b.trim(L, host, shape, col, -hw + a0, y0, hd - 0.04, -hw + a1, y1, hd + out, dir);
+    else if (s === 2) b.trim(L, host, shape, col, -hw - out, y0, -hd + a0, -hw + 0.04, y1, -hd + a1, dir);
+    else b.trim(L, host, shape, col, hw - 0.04, y0, -hd + a0, hw + out, y1, -hd + a1, dir);
+  };
+  // Öffnungen aus den gebauten Teilen lesen (Glas = Fenster, Tür = Tür)
+  const [ox, , oz] = b.world(0, 0, 0);
+  const inv = (x: number, z: number): [number, number] => {
+    const dx = x - ox,
+      dz = z - oz;
+    switch (b.rot & 3) {
+      case 0:
+        return [dx, dz];
+      case 1:
+        return [dz, -dx];
+      case 2:
+        return [-dx, -dz];
+      default:
+        return [-dz, dx];
+    }
+  };
+  const count = ctx.out.length;
+  let walls = first;
+  for (let i = first; i < count; i++) {
+    const p = ctx.out[i]!;
+    if (p.kind === Kind.Block && p.style === style) walls = i;
+    if (p.kind !== Kind.Glass && p.kind !== Kind.Door) continue;
+    const [lx, lz] = inv(p.x, p.z);
+    const alongX = Math.abs(Math.abs(lz) - (hd - T / 2)) < 0.05;
+    const s = alongX ? (lz < 0 ? 0 : 1) : lx < 0 ? 2 : 3;
+    const half = Math.max(p.hx, p.hz);
+    const at = alongX ? lx + hw : lz + hd;
+    const y0 = p.y - p.hy - b.oy,
+      y1 = p.y + p.hy - b.oy;
+    const a0 = at - half,
+      a1 = at + half;
+    if (p.kind === Kind.Glass) {
+      side(s, a0 - 0.14, a1 + 0.14, y1, y1 + 0.16, 0.12, frame, i);
+      side(s, a0 - 0.2, a1 + 0.2, y0 - 0.14, y0, 0.2, frame, i);
+      side(s, a0 - 0.12, a0, y0, y1, 0.09, frame, i);
+      side(s, a1, a1 + 0.12, y0, y1, 0.09, frame, i);
+      side(s, at - 0.03, at + 0.03, y0, y1, 0.0, frame, i);
+      if (home) {
+        side(s, a0 - 0.58, a0 - 0.14, y0 - 0.05, y1 + 0.05, 0.07, accent, i);
+        side(s, a1 + 0.14, a1 + 0.58, y0 - 0.05, y1 + 0.05, 0.07, accent, i);
+        if (rng.chance(0.4)) {
+          side(s, a0, a1, y0 - 0.42, y0 - 0.14, 0.34, TRIMC.beam, i);
+          side(s, a0 + 0.05, a1 - 0.05, y0 - 0.2, y0 + 0.16, 0.36, rng.pick([0x5fae3a, 0xe85a7a, 0xf0b83a]), i, Shape.Leaf);
+        }
+      }
+    } else {
+      side(s, a0 - 0.2, a0, base, y1 + 0.02, 0.12, frame, i);
+      side(s, a1, a1 + 0.2, base, y1 + 0.02, 0.12, frame, i);
+      side(s, a0 - 0.2, a1 + 0.2, y1 + 0.02, y1 + 0.24, 0.14, frame, i);
+      side(s, a0 - 0.35, a1 + 0.35, -0.3, base, 0.7, TRIMC.stone, -1);
+      // Vordach mit Streben, Lampe
+      if (home || style === Style.Adobe) {
+        side(s, a0 - 0.4, a1 + 0.4, y1 + 0.3, y1 + 0.75, 1.05, accent, i, Shape.Wedge, [1, 3, 0, 2][s]!);
+        side(s, a0 - 0.32, a0 - 0.22, y1 - 0.4, y1 + 0.34, 0.5, TRIMC.beam, i);
+        side(s, a1 + 0.22, a1 + 0.32, y1 - 0.4, y1 + 0.34, 0.5, TRIMC.beam, i);
+      } else side(s, a0 - 0.5, a1 + 0.5, y1 + 0.3, y1 + 0.45, 1.1, TRIMC.dark, i);
+      side(s, a1 + 0.42, a1 + 0.6, 2.05, 2.35, 0.2, 0xffd98a, i, Shape.Glow);
+    }
+  }
+  const sideLen = [w, w, d, d];
+  // Eckpfeiler, Sockel, Geschossbänder, Traufgesims
+  const corner = style === Style.Timber || style === Style.Plaster ? TRIMC.beam : style === Style.Brick || style === Style.Lighthouse ? TRIMC.white : style === Style.Barn ? TRIMC.white : metal ? TRIMC.metal : style === Style.Adobe ? 0xc08a58 : TRIMC.dark;
+  for (const [cx, cz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) b.trim(L, walls, Shape.Box, corner, cx * hw - 0.17, base, cz * hd - 0.17, cx * hw + 0.17, top, cz * hd + 0.17);
+  for (let s = 0; s < 4; s++) {
+    const len = sideLen[s]!;
+    if (s === 0) {
+      side(s, 0, len / 2 - 0.95, base, base + 0.42, 0.08, TRIMC.stone, walls);
+      side(s, len / 2 + 0.95, len, base, base + 0.42, 0.08, TRIMC.stone, walls);
+    } else if (s !== 1 || (o.doors ?? 1) < 2) side(s, 0, len, base, base + 0.42, 0.08, TRIMC.stone, walls);
+    for (let f = 1; f < floors; f++) side(s, 0, len, base + f * fh - 0.16, base + f * fh + 0.12, 0.1, corner, walls);
+    if (o.roof === 'flat') side(s, -0.12, len + 0.12, top - 0.5, top - 0.2, 0.22, corner, walls);
+    // Fachwerk, Lisenen, Blechsicken
+    const step = style === Style.Plaster || style === Style.Barn ? 2.2 : city ? 2.4 : metal ? 1.5 : 0;
+    if (step) {
+      const n = Math.floor(len / step);
+      for (let k = 1; k < n; k++) {
+        const a = (len / n) * k;
+        // Öffnungen freihalten
+        let hit = false;
+        for (let i = first; i < count && !hit; i++) {
+          const p = ctx.out[i]!;
+          if (p.kind !== Kind.Glass && p.kind !== Kind.Door) continue;
+          const [lx, lz] = inv(p.x, p.z);
+          const alongX = Math.abs(Math.abs(lz) - (hd - T / 2)) < 0.05;
+          const ps = alongX ? (lz < 0 ? 0 : 1) : lx < 0 ? 2 : 3;
+          if (ps === s && Math.abs((alongX ? lx + hw : lz + hd) - a) < Math.max(p.hx, p.hz) + 0.75) hit = true;
+        }
+        if (!hit) side(s, a - (metal ? 0.05 : 0.11), a + (metal ? 0.05 : 0.11), base + 0.42, top - 0.2, metal ? 0.07 : 0.06, corner, walls);
+      }
+    }
+    if (style === Style.Glass) for (let f = 0; f < floors; f++) side(s, 0, len, base + f * fh + 1.75, base + f * fh + 1.83, 0.05, TRIMC.metal, walls);
+    if (style === Style.Neon) {
+      side(s, 0, len, top - 0.16, top - 0.06, 0.26, accent, walls, Shape.Glow);
+      side(s, 0, len, base + fh - 0.06, base + fh + 0.04, 0.16, accent, walls, Shape.Glow);
+    }
+  }
+  const roofHost = count - 1;
+  if (o.roof === 'pitched') {
+    const rh = Math.min(3.2, w * 0.32);
+    b.trim(L, roofHost, Shape.Box, TRIMC.dark, -0.2, top + rh - 0.12, -hd - 0.45, 0.2, top + rh + 0.1, hd + 0.45);
+    b.trim(L, roofHost, Shape.Box, corner, -hw - 0.6, top - 0.2, -hd - 0.45, -hw - 0.4, top + 0.12, hd + 0.45);
+    b.trim(L, roofHost, Shape.Box, corner, hw + 0.4, top - 0.2, -hd - 0.45, hw + 0.6, top + 0.12, hd + 0.45);
+    // Schornstein
+    if (style !== Style.Barn) {
+      const c = hw * 0.45;
+      b.trim(L, roofHost, Shape.Box, 0x9a5a48, -c - 0.4, top + rh * 0.3, hd * 0.35, -c + 0.4, top + rh + 0.7, hd * 0.35 + 0.8);
+      b.trim(L, roofHost, Shape.Box, TRIMC.stone, -c - 0.5, top + rh + 0.7, hd * 0.35 - 0.1, -c + 0.5, top + rh + 0.88, hd * 0.35 + 0.9);
+    }
+    // Giebelfenster
+    b.trim(L, roofHost, Shape.Cylinder, TRIMC.white, -0.5, top + rh * 0.28, -hd - 0.1, 0.5, top + rh * 0.28 + 1, -hd - 0.02, 1);
+  } else {
+    // Dachaufbauten: Klimagerät, Lüfter, Wassertank, Antenne
+    const y = top + 0.15;
+    b.trim(L, roofHost, Shape.Box, TRIMC.metal, -hw * 0.6, y, -hd * 0.55, -hw * 0.6 + 1.7, y + 1, -hd * 0.55 + 1.2);
+    b.trim(L, roofHost, Shape.Cylinder, TRIMC.dark, -hw * 0.6 + 0.45, y + 1, -hd * 0.55 + 0.2, -hw * 0.6 + 1.25, y + 1.12, -hd * 0.55 + 1, 0);
+    b.trim(L, roofHost, Shape.Cylinder, TRIMC.metal, -hw * 0.15, y, hd * 0.4, -hw * 0.15 + 0.5, y + 0.9, hd * 0.4 + 0.5, 0);
+    if (city && floors > 3) {
+      b.trim(L, roofHost, Shape.Cylinder, 0x9a6a42, -hw * 0.5, y + 1.2, hd * 0.05, -hw * 0.5 + 2.4, y + 3.8, hd * 0.05 + 2.4, 0);
+      for (const [x, z] of [[0.3, 0.3], [2.1, 0.3], [0.3, 2.1], [2.1, 2.1]] as const) b.trim(L, roofHost, Shape.Box, TRIMC.dark, -hw * 0.5 + x - 0.08, y, hd * 0.05 + z - 0.08, -hw * 0.5 + x + 0.08, y + 1.2, hd * 0.05 + z + 0.08);
+      b.trim(L, roofHost, Shape.Cylinder, TRIMC.metal, hw * 0.2, y, -hd * 0.6, hw * 0.2 + 0.12, y + 5, -hd * 0.6 + 0.12, 0);
+    }
+  }
+  // Läden in der Stadt: Markise und Leuchtschild
+  if (floors === 1 && w >= 11 && (style === Style.Plaster || style === Style.Brick) && o.roof === 'flat') {
+    for (let k = 0; k < 8; k++) side(0, (w / 8) * k, (w / 8) * (k + 1), 2.75, 3.3, 1.5, k % 2 ? TRIMC.white : accent, walls, Shape.Wedge, 1);
+    side(0, w * 0.22, w * 0.78, 3.42, 4.02, 0.3, TRIMC.dark, walls);
+    side(0, w * 0.26, w * 0.74, 3.54, 3.9, 0.36, [0xffd23f, 0x3ff2ff, 0xff6b9a, 0x8aff7a][id % 4]!, walls, Shape.Glow);
+  }
+  furnish(b, o, rng);
+}
+
+/** Möbel entlang der Wände; Treppe (rechts), Türen und Beuteplätze in der Raummitte bleiben frei. */
+function furnish(b: Builder, o: HouseOpts, rng: Rng): void {
+  const { w, d, floors, style } = o;
+  const fh = o.floorH ?? FLOOR_H;
+  const hw = w / 2 - T,
+    hd = d / 2 - T;
+  const work = style === Style.MetalBlue || style === Style.MetalRed || style === Style.Barn;
+  const lab = style === Style.Concrete || style === Style.Glass || style === Style.Neon || style === Style.Snowwall;
+  for (let f = 0; f < floors; f++) {
+    const y = 0.2 + f * fh;
+    if (work) {
+      if (w >= 12) {
+        b.prop(Prop.Rack, -hw + 1.6, y, -hd + 0.55, 2);
+        b.prop(Prop.Barrel, -hw + 3.6, y, -hd + 0.5);
+        b.prop(Prop.Pallet, hw - 1.2, y, -hd + 1.1);
+      } else b.prop(Prop.Locker, -hw + 0.5, y, -hd + 1.2, 3);
+      if (d >= 9) b.prop(style === Style.Barn ? Prop.HayRound : Prop.Machine, -hw + 1.1, y, 0.4, 3);
+      continue;
+    }
+    const kind = lab ? (rng.chance(0.5) ? 'office' : 'lobby') : f === 0 ? 'living' : 'sleep';
+    // linke Wand (Fenster in der Mitte → niedrige Möbel), Vorder- und Rückwand links
+    if (kind === 'living') {
+      b.prop(Prop.Sofa, -hw + 0.55, y, 0, 3);
+      b.prop(Prop.Cupboard, -hw + 0.95, y, -hd + 0.35, 2);
+      if (w >= 9) b.prop(Prop.Table, 0.2, y, hd - 0.75);
+      if (d >= 8) b.prop(Prop.Fridge, -hw + 2.3, y, hd - 0.42, 0);
+    } else if (kind === 'sleep') {
+      b.prop(Prop.Bed, -hw + 1.15, y, -hd + 0.9, 3);
+      b.prop(Prop.Shelf, 0.4, y, hd - 0.28, 0);
+      if (d >= 8) b.prop(Prop.Cupboard, -hw + 2.6, y, hd - 0.35, 0);
+    } else if (kind === 'office') {
+      b.prop(Prop.Desk, -hw + 0.6, y, -hd + 1.6, 3);
+      b.prop(Prop.Desk, -hw + 0.6, y, hd - 2.4, 3);
+      b.prop(Prop.Shelf, -0.6, y, hd - 0.28, 0);
+    } else {
+      b.prop(Prop.Sofa, -hw + 0.55, y, 0, 3);
+      b.prop(Prop.Locker, -hw + 0.55, y, -hd + 0.4, 2);
+      b.prop(Prop.Desk, -1, y, hd - 0.6, 0);
+    }
+  }
+}
+
+/** Requisiten im Freien: Laternen, Bänke, Hecken, Mülltonnen, Bäume, Sperren, Lager – füllt Orte und Straßenränder. */
+function streetProps(ctx: GenCtx): void {
+  const rng = new Rng(2027);
+  const t = ctx.terrain;
+  // Raster belegter Flächen
+  const cell = 6;
+  const grid = new Map<number, Piece[]>();
+  const key = (i: number, j: number): number => j * 4096 + i;
+  const reg = (p: Piece): void => {
+    for (let j = Math.floor((p.z - p.hz) / cell); j <= Math.floor((p.z + p.hz) / cell); j++)
+      for (let i = Math.floor((p.x - p.hx) / cell); i <= Math.floor((p.x + p.hx) / cell); i++) {
+        const k = key(i, j);
+        const a = grid.get(k);
+        if (a) a.push(p);
+        else grid.set(k, [p]);
+      }
+  };
+  ctx.out.forEach(reg);
+  const free = (x: number, z: number, hx: number, hz: number, gap = 0.5): boolean => {
+    for (let j = Math.floor((z - hz - gap) / cell); j <= Math.floor((z + hz + gap) / cell); j++)
+      for (let i = Math.floor((x - hx - gap) / cell); i <= Math.floor((x + hx + gap) / cell); i++)
+        for (const p of grid.get(key(i, j)) ?? []) if (Math.abs(p.x - x) < p.hx + hx + gap && Math.abs(p.z - z) < p.hz + hz + gap) return false;
+    return true;
+  };
+  /** Haustüren samt Weg freihalten */
+  const doorway = (x: number, z: number, r: number): boolean => {
+    for (const h of ctx.content.buildings) {
+      const [fx, fz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][h.rot & 3]! as [number, number];
+      for (const sg of [1, -1]) {
+        const ex = h.x + fx * (h.d / 2 + 1.5) * sg,
+          ez = h.z + fz * (h.d / 2 + 1.5) * sg;
+        if (Math.abs(ex - x) < 1.6 + r && Math.abs(ez - z) < 1.6 + r) return true;
+      }
+    }
+    return false;
+  };
+  const onRoad = (x: number, z: number, r: number): boolean => {
+    for (const l of ROADS) if (distToPolyline(x, z, l) < 4 + r) return true;
+    for (const p of POIS) for (const s of TOWN[p.kind]?.streets ?? []) if (distToPolyline(x - p.x, z - p.z, s.pts) < s.hw + 0.4 + r) return true;
+    return false;
+  };
+  const put = (style: Prop, x: number, z: number, dir = 0, gap = 0.5): boolean => {
+    const d = PROP_DEFS[style]!;
+    const odd = (dir & 1) === 1;
+    const hx = odd ? d.hz : d.hx,
+      hz = odd ? d.hx : d.hz;
+    const y = t.height(x, z);
+    if (y < WATER_LEVEL + 0.6 || !free(x, z, hx, hz, gap) || onRoad(x, z, Math.max(hx, hz) * 0.8) || doorway(x, z, Math.max(hx, hz))) return false;
+    const n = ctx.out.length;
+    new Builder(ctx.out, x, y - 0.05, z, 0, ctx.group++).prop(style, 0, 0, 0, dir);
+    reg(ctx.out[n]!);
+    return true;
+  };
+  const putTree = (x: number, z: number, h: number, style: number): void => {
+    if (t.height(x, z) < WATER_LEVEL + 0.8 || !free(x, z, 1.4, 1.4, 1) || onRoad(x, z, 1) || doorway(x, z, 1)) return;
+    const n = ctx.out.length;
+    tree(ctx, x, z, h, style);
+    reg(ctx.out[n]!);
+  };
+  for (const p of POIS) {
+    const town = TOWN[p.kind];
+    // Straßenränder: Laternen, dazwischen wechselnde Requisiten
+    if (town)
+      for (const s of town.streets)
+        for (let i = 0; i < s.pts.length - 1; i++) {
+          const [ax, az] = s.pts[i]!,
+            [bx, bz] = s.pts[i + 1]!;
+          const L = Math.hypot(bx - ax, bz - az),
+            dx = (bx - ax) / L,
+            dz = (bz - az) / L;
+          const row = [Prop.Bench, Prop.TrashCan, Prop.Planter, Prop.Hydrant, Prop.Mailbox, Prop.Planter, Prop.Sign, Prop.Bench];
+          let k = i * 3;
+          for (let a = 5; a < L - 4; a += 6.5) {
+            for (const sg of [1, -1]) {
+              const off = (s.hw + 1.3) * sg;
+              const x = p.x + ax + dx * a - dz * off,
+                z = p.z + az + dz * a + dx * off;
+              const dir = Math.abs(dx) > 0.5 ? (sg > 0 ? 0 : 2) : sg > 0 ? 1 : 3;
+              k++;
+              if (Math.round(a / 6.5) % 3 === (sg > 0 ? 0 : 1)) put(Prop.Lamp, x, z, dir);
+              else if (rng.chance(0.6)) put(row[k % row.length]!, x, z, dir);
+              else if (p.kind === 'city' && rng.chance(0.5)) putTree(x - dz * sg * 0.6, z + dx * sg * 0.6, rng.range(6, 8), rng.chance(0.5) ? 0 : 2);
+            }
+          }
+        }
+    // Hausgärten und Höfe
+    for (const h of ctx.content.buildings) {
+      if (h.poi !== p.id) continue;
+      const odd = (h.rot & 1) === 1;
+      const hx = (odd ? h.d : h.w) / 2,
+        hz = (odd ? h.w : h.d) / 2;
+      const ring = 2.2;
+      for (let k = 0; k < 10; k++) {
+        const sd = k % 4;
+        const a = rng.range(-0.8, 0.8);
+        const x = h.x + (sd === 0 ? hx + ring : sd === 1 ? -hx - ring : a * hx),
+          z = h.z + (sd === 2 ? hz + ring : sd === 3 ? -hz - ring : a * hz);
+        const dir = sd < 2 ? 1 : 0;
+        const ind = p.kind === 'harbor' || p.kind === 'mine' || p.kind === 'dam' || p.kind === 'crater' || p.kind === 'peak';
+        const set = p.kind === 'city'
+          ? [Prop.Dumpster, Prop.Hedge, Prop.Vending, Prop.Planter, Prop.CafeTable, Prop.Hedge, Prop.TrashCan]
+          : ind
+            ? [Prop.Barrel, Prop.Pallet, Prop.Dumpster, Prop.Barrel, Prop.Barrier, Prop.Machine, Prop.Sandbags]
+            : p.kind === 'canyon'
+              ? [Prop.Barrel, Prop.Pallet, Prop.Sandbags, Prop.Cart, Prop.Campfire]
+              : [Prop.Hedge, Prop.Hedge, Prop.Barrel, Prop.Bench, Prop.TrashCan, Prop.Hedge, Prop.CafeTable, Prop.Mailbox];
+        put(set[(k + h.rot + Math.floor(h.x)) % set.length]!, x, z, dir);
+      }
+      if (p.kind !== 'city' && p.kind !== 'canyon' && p.kind !== 'peak' && p.kind !== 'crater')
+        for (let k = 0; k < 3; k++) putTree(h.x + rng.range(-1, 1) * (hx + 8), h.z + rng.range(-1, 1) * (hz + 8), rng.range(6, 9), p.kind === 'resort' ? 4 : rng.chance(0.5) ? 0 : 2);
+    }
+    // freie Flächen: Deckungsgruppen
+    const groups = Math.round(p.r / 9);
+    for (let g = 0; g < groups; g++) {
+      const a = rng.next() * Math.PI * 2,
+        r = Math.sqrt(rng.next()) * p.r * 0.8;
+      const x = p.x + Math.cos(a) * r,
+        z = p.z + Math.sin(a) * r;
+      const set: Prop[] =
+        p.kind === 'farm'
+          ? [Prop.HayRound, Prop.HayRound, Prop.Cart, Prop.HayRound]
+          : p.kind === 'forest' || p.kind === 'mill'
+            ? [Prop.Tent, Prop.Campfire, Prop.Logs, Prop.Logs]
+            : p.kind === 'resort'
+              ? [Prop.CafeTable, Prop.CafeTable, Prop.Boat, Prop.Barrel]
+              : p.kind === 'city'
+                ? [Prop.Barrier, Prop.Barrier, Prop.Sandbags, Prop.Planter]
+                : [Prop.Pallet, Prop.Barrel, Prop.Sandbags, Prop.Barrier];
+      set.forEach((s, i) => put(s, x + (i % 2 ? 2.6 : -1.2) + rng.range(-0.4, 0.4), z + (i > 1 ? 2.8 : -1.4) + rng.range(-0.4, 0.4), rng.int(0, 3)));
+    }
+  }
+  // Überland: Holzstapel, Zelte, Straßenschilder, Leitplanken
+  for (const road of ROADS)
+    for (let i = 0; i < road.length - 1; i++) {
+      const [ax, az] = road[i]!,
+        [bx, bz] = road[i + 1]!;
+      const L = Math.hypot(bx - ax, bz - az);
+      for (let a = 14; a < L - 10; a += rng.range(22, 40)) {
+        const sg = rng.chance(0.5) ? 1 : -1;
+        const x = ax + ((bx - ax) * a) / L - (((bz - az) / L) * 7) * sg,
+          z = az + ((bz - az) * a) / L + (((bx - ax) / L) * 7) * sg;
+        const alongX = Math.abs(bx - ax) > Math.abs(bz - az);
+        put(rng.pick([Prop.Sign, Prop.Lamp, Prop.Barrier, Prop.Logs, Prop.Barrel, Prop.Sandbags]), x, z, alongX ? 0 : 1);
+      }
+    }
+  for (let i = 0; i < 90; i++) {
+    const x = rng.range(200, MAP_SIZE - 200),
+      z = rng.range(200, MAP_SIZE - 200);
+    if (islandDist(x, z) > 0.78) continue;
+    const n = t.normal(x, z, { x: 0, y: 1, z: 0 });
+    if (n.y < 0.95) continue;
+    if (put(rng.pick([Prop.Tent, Prop.Logs, Prop.Sandbags, Prop.Cart]), x, z, rng.int(0, 3), 3)) {
+      put(Prop.Campfire, x + 3.2, z + 0.6);
+      put(Prop.Barrel, x - 2.8, z + 1.8);
+      ctx.content.loot.push({ x: x + 1.2, y: t.height(x + 1.2, z + 3) + 0.05, z: z + 3, tier: 0 });
+    }
+  }
 }
 
 function placeHouse(ctx: GenCtx, x: number, z: number, rot: number, o: HouseOpts): void {
@@ -964,7 +1364,7 @@ function groundLoot(ctx: GenCtx): void {
 
 /** Erzeugt alle Bauteile in die Welt und liefert Zusatzdaten. */
 export function generateWorld(world: World): WorldContent {
-  const content: WorldContent = { loot: [], vehicles: [], decor: [], buildings: [] };
+  const content: WorldContent = { loot: [], vehicles: [], decor: [], buildings: [], trims: [] };
   const ctx: GenCtx = { rng: new Rng(1234), out: [], content, terrain: world.terrain, group: 0, poi: -1 };
   const gens: Record<string, (c: GenCtx, p: Poi) => void> = {
     harbor: genHarbor,
@@ -989,6 +1389,7 @@ export function generateWorld(world: World): WorldContent {
   ctx.poi = -1;
   countryside(ctx);
   bridges(ctx);
+  streetProps(ctx);
   vehicles(ctx);
   nature(ctx);
   groundLoot(ctx);

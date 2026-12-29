@@ -180,6 +180,7 @@ export class TerrainView {
   readonly group = new THREE.Group();
   readonly material: THREE.MeshStandardMaterial;
   readonly water: THREE.Mesh;
+  readonly waterU: Record<string, THREE.IUniform> = {};
   private chunks: ChunkState[] = [];
   private readonly terrain: Terrain;
   readonly colors: ColorMap;
@@ -202,16 +203,7 @@ export class TerrainView {
     for (let cz = 0; cz < NCH; cz++) for (let cx = 0; cx < NCH; cx++) this.chunks.push({ cx, cz, mesh: null, lod: -1, geos: [null, null, null, null], lastUsed: 0 });
     // Wasser
     this.waterNormal = waterNormalTexture();
-    const wm = new THREE.MeshPhongMaterial({
-      color: 0x1aa6c9,
-      transparent: true,
-      opacity: 0.86,
-      shininess: 90,
-      specular: 0x9fe7ff,
-      normalMap: this.waterNormal,
-      normalScale: new THREE.Vector2(0.35, 0.35),
-      depthWrite: false,
-    });
+    const wm = this.waterMaterial(terrain);
     const wg = new THREE.PlaneGeometry(MAP_SIZE * 3, MAP_SIZE * 3, 1, 1);
     wg.rotateX(-Math.PI / 2);
     const uv = wg.attributes.uv as THREE.BufferAttribute;
@@ -224,6 +216,70 @@ export class TerrainView {
     const sb = new THREE.Mesh(new THREE.PlaneGeometry(MAP_SIZE * 6, MAP_SIZE * 6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x14506a }));
     sb.position.set(MAP_SIZE / 2, -11, MAP_SIZE / 2);
     this.group.add(sb);
+  }
+
+  /** Wasser: Tiefe aus der Höhenkarte (türkis im Flachen, dunkelblau draußen), Brandungsschaum, Himmelsspiegelung, Sonnenglitzern */
+  private waterMaterial(T: Terrain): THREE.ShaderMaterial {
+    const n = 768;
+    const d = new Uint8Array(n * n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) d[j * n + i] = Math.max(0, Math.min(255, 128 + (WATER_LEVEL - T.height(((i + 0.5) / n) * MAP_SIZE, ((j + 0.5) / n) * MAP_SIZE)) * 12));
+    const dt = new THREE.DataTexture(d, n, n, THREE.RedFormat);
+    dt.magFilter = dt.minFilter = THREE.LinearFilter;
+    dt.unpackAlignment = 1;
+    dt.needsUpdate = true;
+    const u = THREE.UniformsUtils.merge([
+      THREE.UniformsLib.fog,
+      { time: { value: 0 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(1, 1, 1) }, sky: { value: new THREE.Color(0xa6d6ff) }, light: { value: 1 }, size: { value: MAP_SIZE } },
+    ]) as Record<string, THREE.IUniform>;
+    u.depth = { value: dt };
+    u.nrm = { value: this.waterNormal };
+    Object.assign(this.waterU, u);
+    return new THREE.ShaderMaterial({
+      uniforms: u,
+      transparent: true,
+      depthWrite: false,
+      fog: true,
+      vertexShader: `varying vec3 vW;
+#include <fog_pars_vertex>
+void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;
+#include <fog_vertex>
+}`,
+      fragmentShader: `precision highp float;
+uniform float time, light, size; uniform vec3 sunDir, sunCol, sky; uniform sampler2D depth, nrm; varying vec3 vW;
+#include <common>
+#include <fog_pars_fragment>
+void main(){
+  vec2 st = vW.xz / size;
+  float o = max(max(-st.x, st.x - 1.0), max(-st.y, st.y - 1.0));
+  float dep = o > 0.0 ? 10.0 : (texture2D(depth, st).r * 255.0 - 128.0) / 12.0;
+  vec2 p = vW.xz;
+  vec3 a = texture2D(nrm, p / 11.0 + vec2(time * 0.018, time * 0.011)).xyz * 2.0 - 1.0;
+  vec3 b = texture2D(nrm, p / 29.0 - vec2(time * 0.009, -time * 0.007)).xyz * 2.0 - 1.0;
+  vec3 V = normalize(cameraPosition - vW);
+  float dist = length(cameraPosition - vW);
+  float cal = 1.0 / (1.0 + dist * 0.012);
+  vec3 N = normalize(vec3((a.x + b.x) * 0.55 * cal, 1.0, (a.y + b.y) * 0.55 * cal));
+  float t = clamp(dep / 9.0, 0.0, 1.0);
+  vec3 c = mix(vec3(0.16, 0.78, 0.72), vec3(0.03, 0.42, 0.62), smoothstep(0.0, 0.3, t));
+  c = mix(c, vec3(0.008, 0.13, 0.32), smoothstep(0.25, 1.0, t));
+  c *= light * (0.85 + (a.x + b.y) * 0.22 * cal);
+  float fr = pow(1.0 - max(0.0, dot(N, V)), 4.0);
+  c = mix(c, sky, clamp(0.06 + fr * 0.75, 0.0, 0.8));
+  float sp = pow(max(0.0, dot(N, normalize(V + sunDir))), 260.0);
+  c += sunCol * sp * 2.2;
+  // Schaum: Saum am Ufer und auslaufende Wellen
+  float n = a.x * 0.5 + b.y * 0.5;
+  float foam = 1.0 - smoothstep(0.02, 0.34 + n * 0.3, dep);
+  float wave = sin(dep * 5.5 + time * 1.1 + n * 2.0) * 0.5 + 0.5;
+  foam = max(foam, smoothstep(0.86, 0.97, wave) * (1.0 - smoothstep(0.3, 1.5, dep)) * 0.7);
+  c = mix(c, vec3(0.95, 0.99, 1.0) * light, foam * 0.85);
+  float al = mix(0.55, 0.95, smoothstep(0.0, 0.5, t));
+  gl_FragColor = vec4(c, max(al, foam * 0.9));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  #include <fog_fragment>
+}`,
+    });
   }
 
   private build(ch: ChunkState, lod: number): THREE.BufferGeometry {
@@ -317,8 +373,7 @@ export class TerrainView {
   /** Detailstufen je nach Abstand zur Kamera wählen; ferne/alte Geometrien freigeben. */
   update(cam: THREE.Vector3, dt: number): void {
     this.frame++;
-    (this.waterNormal.offset as THREE.Vector2).x += dt * 0.012;
-    (this.waterNormal.offset as THREE.Vector2).y += dt * 0.007;
+    this.waterU.time!.value += dt;
     let builds = 0;
     const far = this.viewDistance + CHUNK;
     for (const ch of this.chunks) {
@@ -361,6 +416,14 @@ export class TerrainView {
         }
       }
     }
+  }
+
+  setSky(sky: { hour: number; night: number; sun: THREE.DirectionalLight; fog: THREE.Fog; sunDir: THREE.Vector3 }): void {
+    const u = this.waterU;
+    (u.sunDir!.value as THREE.Vector3).copy(sky.sunDir);
+    (u.sunCol!.value as THREE.Color).copy(sky.sun.color).multiplyScalar(sky.sun.intensity * 0.4);
+    (u.sky!.value as THREE.Color).copy(sky.fog.color);
+    u.light!.value = 1 - sky.night * 0.65;
   }
 
   /** Alles laden, was nötig ist (beim Start, damit kein Ruckeln entsteht). */

@@ -34,6 +34,9 @@ import { tickSurfaces } from '../render/surfaces';
 import { ColorMap, TerrainView } from '../render/terrain';
 import { DecorView } from '../render/decor';
 import { Vegetation } from '../render/vegetation';
+import { GroundShade, shadeUniforms } from '../render/shade';
+import { BlobShadows } from '../render/blobs';
+import { sunDirection } from '../render/sky';
 import { Hud, type MateInfo } from '../ui/hud';
 import { renderMapImage } from '../ui/mapimage';
 import { EmoteWheel, HeroPicker, InventoryView, MapView, pauseMenu, toast } from '../ui/overlays';
@@ -103,6 +106,8 @@ export class Game {
   private structures: StructureView | null = null;
   private vegetation: Vegetation | null = null;
   private decor: DecorView | null = null;
+  private shade: GroundShade | null = null;
+  private readonly blobs = new BlobShadows();
   private readonly items = new ItemViews();
   private sky: Sky;
   private readonly storm = new StormWall();
@@ -175,7 +180,10 @@ export class Game {
       onStart: () => this.onWorldReady(),
       onEvents: (evs, f) => this.onEvents(evs, f),
       onResults: (r, w) => this.onResults(r, w),
-      onWorldChanged: (ids) => this.structures?.apply(ids),
+      onWorldChanged: (ids) => {
+        this.structures?.apply(ids);
+        this.shade?.changed(ids);
+      },
       onItems: () => this.items.sync(this.session.items, (r) => rarityColor(r, settings.data.colorblind)),
       onClose: (reason) => this.fail(reason),
     };
@@ -218,11 +226,14 @@ export class Game {
     if (this.worldReady) return;
     const s = this.session;
     const w = s.world!;
+    this.sky.sunHour = s.config!.timeOfDay;
+    this.shade = new GroundShade(w, getTerrain(), s.content!, sunDirection(this.sky.sunHour), this.R.gl);
+    this.scene.add(this.blobs.mesh);
     this.terrainView = new TerrainView(getTerrain(), this.opts.colors);
     this.scene.add(this.terrainView.group);
-    this.structures = new StructureView(w);
+    this.structures = new StructureView(w, s.content!.trims);
     this.scene.add(this.structures.group);
-    this.vegetation = new Vegetation(getTerrain(), w);
+    this.vegetation = new Vegetation(getTerrain(), this.shade);
     this.scene.add(this.vegetation.group);
     this.decor = new DecorView(s.content!.decor);
     this.scene.add(this.decor.group);
@@ -276,9 +287,12 @@ export class Game {
       this.structures.shadows = p.shadows && settings.data.shadows;
     }
     if (this.vegetation) {
+      this.vegetation.shadows = p.shadows && settings.data.shadows;
       this.vegetation.density = settings.data.grass ? p.grassDensity : 0;
       this.vegetation.reset();
     }
+    shadeUniforms.uNearShadow.value = p.shadows && settings.data.shadows ? 1 : 0;
+    this.blobs.mesh.visible = !(p.shadows && settings.data.shadows);
     this.particles.density = p.particles;
     this.camera.cam.far = vd + 600;
     this.camera.cam.updateProjectionMatrix();
@@ -562,6 +576,8 @@ export class Game {
     const camPos = this.camera.cam.position;
     // Welt
     this.terrainView!.update(camPos, dt);
+    this.terrainView!.setSky(this.sky);
+    this.shade!.update(dt, camPos);
     this.structures!.update(camPos);
     this.structures!.night = this.sky.night;
     this.vegetation!.update(dt, camPos);
@@ -582,7 +598,9 @@ export class Game {
       const prop = this.airship.getObjectByName('prop');
       if (prop) prop.rotation.z += dt * 20;
     }
+    this.blobs.begin();
     this.updateCharacters(dt, frame, cx, cy, cz);
+    this.blobs.end();
     this.updateVehicles(frame);
     this.updateProjectiles(frame);
     this.updateGhost();
@@ -672,6 +690,7 @@ export class Game {
         }
         v.rig.root.visible = true;
         v.rig.update(this.netToChar(p, v.speed), dt);
+        if (d < 60 && p.mode !== Mode.Vehicle) this.blobs.add(p.x, s.world!.groundAt(p.x, p.z, 0.2, p.y + 0.4).h, p.z, p.y);
         // Schritte
         if ((p.mode === Mode.Ground || p.mode === Mode.Downed) && v.speed > 2 && d < 45) {
           v.stepT -= dt * (v.speed / 3.2);
@@ -746,6 +765,7 @@ export class Game {
       if (hv > 0.5 || this.input.state.fire || this.input.state.jump) this.selfEmote = -1;
       // Figur durchsichtig, wenn die Kamera sehr nah ist (Zielen in engen Räumen)
       this.selfRig.update(st, dt);
+      if (st.mode !== Mode.Vehicle) this.blobs.add(st.x, s.world!.groundAt(st.x, st.z, 0.2, st.y + 0.4).h, st.z, st.y);
       // Schritte
       if ((body.mode === Mode.Ground || body.mode === Mode.Downed) && hv > 2) {
         this.stepT -= dt * (hv / 3.2);
@@ -1457,6 +1477,7 @@ export class Game {
     audio.onViz = null;
     this.uiRoot.remove();
     this.terrainView?.dispose();
+    this.shade?.dispose();
     this.structures?.dispose();
     for (const v of this.remotes.values()) v.rig?.dispose();
     this.scene.traverse((o) => {

@@ -33,7 +33,10 @@ export class LobbyStage {
       fragmentShader: `uniform vec3 top, mid, low, glow; varying vec3 vP;
 void main(){ float h = vP.y; vec3 c = h > 0.08 ? mix(mid, top, smoothstep(0.08, 0.7, h)) : mix(low, mid, smoothstep(-0.25, 0.08, h));
   float g = pow(max(0.0, dot(normalize(vP), normalize(vec3(0.0, 0.12, -1.0)))), 18.0);
-  c += glow * g * 1.4; gl_FragColor = vec4(c, 1.0); }`,
+  c += glow * g * 1.4; gl_FragColor = vec4(c, 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`,
     });
     const skyDome = new THREE.Mesh(new THREE.SphereGeometry(60, 32, 16), skyMat);
     this.scene.add(skyDome);
