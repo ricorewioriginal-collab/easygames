@@ -1,6 +1,7 @@
 /* Tausend Banner – Feldzüge. Offiziere: [Name, Hof, Heldenkennung oder Variante a–f, Waffe, Platz, Stufe, Zusatz]
    Ereignisse: { w: Auslöser, d: Folgen }  Auslöser: t (Sekunden), cap (Platz erobert), ko, dead (Name), near (Platz), hp [Name, Anteil], left (Offiziere übrig)
    Folgen: say [Name, Text], obj, spawn, open, order [Name, Platz], ambush [Platz, Zahl], moral, fire [Plätze], reinf */
+import { addWege } from './wege.js';
 const o = (...a) => a;
 export const STAGES = {
   k1: { house: 'kranich', n: 1, map: 'feld', foe: 'asche', title: 'Das Krähenbanner', cmd: 'Gu Yan', lord: 'Fürst Bai',
@@ -75,6 +76,7 @@ export const STAGES = {
 };
 const FINAL_EN = () => [o('Mo Jue', 'asche', 'mojue', 'glaive', 'l', 24, { boss: 1, hold: 1 }), o('Ye Ming', 'asche', 'd', 'twin', 'i', 20, { hold: 1 }), o('Rong Ba', 'asche', 'b', 'hammer', 'g', 18, { hold: 1 }), o('Xue Hua', 'asche', 'd', 'spear', 'h', 18, { hold: 1 }), o('Schwarze Garde Wei', 'asche', 'f', 'great', 'b', 17, { hold: 1 }), o('Schwarze Garde Lu', 'asche', 'a', 'glaive', 'c', 17, { hold: 1 }), o('Die Witwe Lan', 'asche', 'd', 'fan', 'k', 18)];
 const FINAL_EV = S => [{ w: { t: 3 }, d: { say: [S.lord, 'West- und Ostviertel zuerst! Das Haupttor hält jedem Rammbock stand.'], obj: 'Erobere West- oder Ostviertel' } }, { w: { cap: 'b' }, d: { open: 'e-g,a-d', moral: 0.06, say: [S.al[1][0], 'Das Westviertel ist frei, das Haupttor fällt!'], order: [S.al[1][0], 'd'], obj: 'Stürme die inneren Höfe' } }, { w: { cap: 'c' }, d: { open: 'f-h,a-d', moral: 0.06, say: [S.al[3][0], 'Der Osten gehört uns!'], order: [S.al[3][0], 'd'], obj: 'Stürme die inneren Höfe' } }, { w: { near: 'd' }, d: { ambush: ['d', 32], say: ['Schwarze Garde Wei', 'Der Markt wird euer Grab.'] } }, { w: { near: 'i' }, d: { say: ['Ye Ming', 'Die Drachentreppe hat hundert Stufen. Für dich keine.'], ambush: ['i', 26] } }, { w: { cap: 'i' }, d: { open: 'i-l', moral: 0.1, say: ['Mo Jue', 'Lasst sie herein. Ich möchte sehen, wer für einen toten Kaiser stirbt.'], obj: 'Besiege Mo Jue auf dem Aschenthron' } }, { w: { t: 200 }, d: { order: ['Die Witwe Lan', 'a'], say: ['Die Witwe Lan', 'Ihr Lager ist weich.'] } }, { w: { hp: ['Mo Jue', 0.66] }, d: { ambush: ['l', 30], say: ['Mo Jue', 'Asche zu Asche.'] } }, { w: { hp: ['Mo Jue', 0.33] }, d: { fire: ['l'], ambush: ['l', 26], say: ['Mo Jue', 'Dann brennt der Thron mit mir!'] } }];
+addWege(STAGES);
 for (const k in STAGES) { const s = STAGES[k]; s.id = k; if (s.final) { s.en = FINAL_EN(); s.ev = FINAL_EV(s); } }
 export const ORDER = { kranich: ['k1', 'k2', 'k3', 'k4', 'k5'], tiger: ['t1', 't2', 't3', 't4', 't5'], lotus: ['l1', 'l2', 'l3', 'l4', 'l5'] };
 export const ENDING = {

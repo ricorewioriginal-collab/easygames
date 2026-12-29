@@ -25,7 +25,12 @@
         text: 'Zuschauer kommen mit ihrem Namen als Kunden in deinen Laden. Geschenke bringen Geldregen, Kundenansturm oder eine Diebesbande.',
         chat: ['!kaufen = als Kunde kommen', '!regen, !sonne, !schnee = Wetter ändern', '!werbung = mehr Kundschaft'],
         gifts: [['🌹', 'Du kommst als Kunde'], ['🎊', 'Kundenansturm'], ['💸', 'Geldregen +250 €'], ['🌌', 'Diebesbande']],
-        start: 'Laden öffnen, dann geht es los. Kunden und Diebe kommen nur bei offenem Laden.' }
+        start: 'Laden öffnen, dann geht es los. Kunden und Diebe kommen nur bei offenem Laden.' },
+      { id: 'tausend-banner', title: 'Tausend Banner', kind: 'Schlachten-Action', shots: ['tausendbanner-quer', 'tausendbanner-hoch'], alt: ['Schlacht quer: Zuschauer schicken Leibgarde, Hinterhalt und einen Offizier mit eigenem Namen', 'Schlacht hochkant mit Zuschauer-Aktionen'],
+        text: 'Zuschauer greifen in deine Schlacht ein: mit Heilung und Leibgarde oder mit einem Hinterhalt. Mit dem passenden Geschenk stehen sie dir als feindlicher Offizier mit eigenem Namen gegenüber.',
+        chat: ['!heilung, !garde, !eile = dir helfen', '!hinterhalt = Gegner schicken'],
+        gifts: [['🌹', 'Heilung'], ['🫰', 'Leibgarde'], ['🎮', 'Hinterhalt'], ['🐕', 'Offizier mit deinem Namen']],
+        start: 'Eine Schlacht starten. Die Aktionen wirken nur im laufenden Kampf, bei zwei Geräten beim Gastgeber.' }
     ],
     // eigene Aktionen, aber ohne Chat-Modus und empfohlene Geschenke-Belegung
     extra: [

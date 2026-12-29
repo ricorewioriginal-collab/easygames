@@ -15,10 +15,20 @@ allgemeine Spielmechaniken des Genres. Läuft ohne Build (ES-Module, Three.js r1
 | `js/fighter.js` | Helden und Offiziere: Ketten, Drachenzorn, Block, Treffer, Reiten, Computergegner |
 | `js/battle.js` | Ablauf: Lager, Tore, Moral, Ereignisse, Gegenstände, Prüfungen, Kamera |
 | `js/maps.js`, `js/stages.js` | Karten (Plätze und Wege) und Feldzüge (Offiziere, Ereignisse, Texte) – nur Daten |
+| `js/wege.js` | Heldenwege (11 × 3 Kapitel) und Schlacht des Tages: aus kurzen Texten wird eine vollständige Schlacht gebaut |
+| `js/waffen.js`, `js/auftrag.js` | Waffen mit Seltenheit und Eigenschaften; Tagesaufträge und Erfolge (`anmacha-gameach.tausend-banner`) |
+| `js/netz.js` | Zu zweit über zwei Geräte: Leitung (`../cloud/fire-peer.js`) und Abgleich |
 | `js/world.js` | Gelände, Bauten, Bäume, Gras, Himmel, Wetter, Wasser aus den Kartendaten |
 | `js/fx.js`, `js/horse.js` | Effekte, Waffenspuren, Umhänge; Pferd |
 | `js/main.js`, `js/ui.js`, `js/input.js`, `js/audio.js`, `js/save.js` | Menüs und Schleife, Anzeige, Eingabe, Klang, Spielstand (`tausendbanner-…`) |
 | `tiktok.js` | Eigene TikTok-LIVE-Aktionen (Heilung, Leibgarde, Hinterhalt, Offizier mit Zuschauernamen …) |
+
+## Zu zweit über zwei Geräte
+
+Der Gastgeber rechnet Truppen, Offiziere, Lager und Gegenstände und schickt rund 18-mal je Sekunde den Stand (Figuren als JSON, Truppen binär, etwa
+20–40 kB/s). Jedes Gerät rechnet den eigenen Helden selbst, deshalb gibt es beim Kämpfen keine Verzögerung; Treffer werden dem anderen Gerät gemeldet.
+Figuren des anderen Geräts sind „Puppen“ (`f.pup`). Neue Wirkungen in `fx`, `snd`, `ui` oder `audio` zeichnet `Netz.wrap()` auf; ändert sich das
+Nachrichtenformat, `VERSION` in `js/netz.js` erhöhen (sonst verbinden sich alte und neue Fassungen).
 
 Neue Schlacht: Eintrag in `js/stages.js`, neue Karte: Eintrag in `js/maps.js`. Danach prüfen:
 
