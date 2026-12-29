@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "43655c67aafa",
- "generated": "2026-12-29T02:51:08+01:00",
- "commit": "21dc10ef3e633c0bfc8752c89618a8f1efe7da1c",
+ "version": "a134585a442c",
+ "generated": "2026-12-29T02:51:53+01:00",
+ "commit": "c503b829a98262bbaf3566d57babbbaaf16e53d5",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -26269,7 +26269,7 @@
   {
    "p": "sync/catalog.json",
    "s": 246590,
-   "h": "ad44e376ee7fddc6c84715173abc5149e1f733224d1edf5cb4309cb80a028261"
+   "h": "f2ef4e7f1437cfe864511031a09813136e4234d42c0d63c697abb9758de3228b"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -26693,8 +26693,8 @@
   },
   {
    "p": "taschi/card.svg",
-   "s": 5261,
-   "h": "71c6620dd6298f57a3082831f123eb87d52ea9109b56f775b148958d0eb3e4c8"
+   "s": 183997,
+   "h": "2ae97784fc0c39c6dbd5b7a9f5fe4804a5ac1cfe9504683ad2f392c6593014fc"
   },
   {
    "p": "taschi/classic.html",

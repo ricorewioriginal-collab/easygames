@@ -25,11 +25,11 @@ Die 3D-Lichtintensität und Kameradistanz sind für mobiles Spielen reduziert, u
 
 - **Ein Look je Gebiet** (`src/engine/look.js`): Licht, Farbabstimmung, Horizont, Baumarten, Gras, Felsen, Kleinteile, Bodenstil, Schwebeteilchen und Umgebungsklang stehen dort an einer Stelle. Neue Eigenheiten eines Gebiets gehören dorthin.
 - **Bildaufbau** (`post.js`, `renderer.js`): HDR-Zwischenbild, weicher Lichterauslauf (`SHOULDER_GLSL`, auch auf Stufe „Leistung“), Farbabstimmung je Gebiet, Kantenglättung auf Handys im letzten Schritt (FXAA).
-- **Pflanzen, Felsen, Kleinteile** (`flora.js`): Kronen aus Blattkarten (Blattatlas in `textures.js`), 27 Baum- und 16 Buscharten, 13 Grasstile, hohes Gras weicht der Figur aus. Laub zwischen Kamera und Figur löst sich auf.
+- **Pflanzen, Felsen, Kleinteile** (`flora.js`): Kronen aus Blattkarten (Blattatlas in `textures.js`), 28 Baum- und 15 Buscharten, 13 Grasstile, hohes Gras weicht der Figur aus. Laub zwischen Kamera und Figur löst sich auf.
 - **Gelände und Wasser** (`materials.js`, `terrain.js`): Maske für Gras/Erde/Pflaster/Ufer, Fels an Hängen, Wolkenschatten, Bodenstile (Schnee, Sand, Lava, Moor …), Wasser mit Himmelsspiegelung und Uferschaum, Eis und Lava mit eigenem Shader.
 - **Horizont und Himmel** (`backdrop.js`, `motes.js`, `sky.js`): 17 gemalte Panoramen, Vogelschwärme, Mond, Polarlicht, Glühwürmchen, Funken, Blüten, Nebel.
 - **Kampf** (`src/game/battle-fx.js`): elf Attackenarten mit eigener Inszenierung, starke Attacken größer; Gebietspanorama auch auf der Kampfbühne.
-- **Musik und Klang** (`songs.js`, `instruments.js`, `audio.js`): 26 komponierte Themen, dazu je Gebiet eine Reisefassung; berechnete Instrumente, Raumhall, Schritte nach Untergrund, Umgebungsklänge. Keine Audiodateien.
+- **Musik und Klang** (`songs.js`, `instruments.js`, `audio.js`): 32 komponierte Themen, dazu je Gebiet eine Reisefassung; berechnete Instrumente, Raumhall, Schritte nach Untergrund, Umgebungsklänge. Keine Audiodateien.
 - **🔭 Aussichtspunkte und Gebietspass** (`src/logic/vista.js`): gespeichert in `save.found` (`vista:<gebiet>`), alte Spielstände laufen weiter.
 - **Behoben:** Texturen von Figuren blieben bei jedem Gebietswechsel im Speicher (`disposeActor`), Meldungen überdeckten am Handy den Zielkasten, „TASCHI“ auf dem Cover war dunkel auf dunkel.
 - Prüfen: `npm test`, `node tests/e2e/regions.mjs <ordner>` (alle Gebiete), `battlefx.mjs`, `vista.mjs`, `sound.mjs` (Lautheit, Übersteuern). `TASCHI_GFX=low` lässt Ablauf-Tests auf Rechnern ohne Grafikkarte schnell genug laufen.
