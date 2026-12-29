@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "c407cc6ad6d9",
- "generated": "2026-12-29T06:46:16+01:00",
- "commit": "6a7473f0af0bb0d8589acf6d73d00c0bff2def81",
+ "version": "1ec4b272e735",
+ "generated": "2026-12-29T06:47:06+01:00",
+ "commit": "82a41fb4f3cea6e60859a399e6aefe32f2be7250",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14263,8 +14263,8 @@
   },
   {
    "p": "games.js",
-   "s": 54721,
-   "h": "f3aca133b0be4084ffcc68880e061450e9cd0486de44992fe33dd710a245a236"
+   "s": 54833,
+   "h": "5c56fc0fe92696f64062b59ecb201f9ca9337e1cc780efea59dd88a212af6c8a"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14343,8 +14343,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173752,
-   "h": "9d700e7b447621cf8f0ca1a8471d3cc20140a4edd252bcab21bba6ff65fa3f12"
+   "s": 173872,
+   "h": "f50c4cfd4391f9b9ec1ab2c4dcba4f8f4b8679d1a4e01229651c1cffaccc32d6"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -14643,8 +14643,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 9853,
-   "h": "02d9112c43e9fc8b347518d88aba271495f884cc51c3708bbe9db55611f44b2d"
+   "s": 21826,
+   "h": "7a040e2975ff818fa75e53112b8c4e9421e0526c99689ec21f0d5c648c4ef22d"
   },
   {
    "p": "guides/rico-flap.json",
@@ -18633,18 +18633,18 @@
   },
   {
    "p": "retro-suite/card.jpg",
-   "s": 68298,
-   "h": "60f77e29c4a6d3e461ba1d21bfdc7d46e5587da668780d96f3cf6c7b2d634343"
+   "s": 89579,
+   "h": "8f0788ed65179586590a1c99ae95c53af1d0fc364896c16ebb939f1ece586666"
   },
   {
    "p": "retro-suite/index.html",
-   "s": 9333,
-   "h": "3194c76577f48f7149b7d3f2d04004565cbf90254aed558ceada652a976a2acb"
+   "s": 9952,
+   "h": "f0197df2c9ca5f7444a6f2256673e1e01fa4001bf1e3e336a1603c3ae6e6677b"
   },
   {
    "p": "retro-suite/js/app.js",
-   "s": 21074,
-   "h": "3d985ea0292d54175ab03a59e038ae3d6a46f76932cb97186c6d3b0d2041a80f"
+   "s": 23773,
+   "h": "28a3f2f3824b10b31fbda3f7936360481e49fe734bea7ffe20002e6f06d5a63f"
   },
   {
    "p": "retro-suite/js/core.js",
@@ -18652,29 +18652,69 @@
    "h": "8634f962f0eab8d0b388926be3a2cc3d14328bb772ecdc2d92bff09b430c8093"
   },
   {
+   "p": "retro-suite/js/games/blechsturm.js",
+   "s": 21102,
+   "h": "00de6adb9ef2f12830d6a5a087999c4047da86fe283750728f263d226a7ceadf"
+  },
+  {
    "p": "retro-suite/js/games/brausebande.js",
-   "s": 23551,
-   "h": "a66c53042693631d27566a9431130b9140ef798aa5ff250c5ebfc3466ab75e92"
+   "s": 24361,
+   "h": "0edde74d8dda485e39444a81e84ebe3295ddeb1320b6e5b302bb12cd716c66cc"
   },
   {
    "p": "retro-suite/js/games/dachduell.js",
-   "s": 29876,
-   "h": "35d288c29639c1b38de88dc34073fa9971ac3900f0bf2154a58d8c2a0b9bd961"
+   "s": 30868,
+   "h": "604fa4833812eb2cdc77d5418bf2a10a76c321b0538b17a49642560ae5bfeaa5"
+  },
+  {
+   "p": "retro-suite/js/games/echotiefe.js",
+   "s": 28939,
+   "h": "8d18b64214b5ef64e66723d62b9fe06519a63115003ff77619427faf1b69bb79"
+  },
+  {
+   "p": "retro-suite/js/games/gassenhelden.js",
+   "s": 24187,
+   "h": "5deb286c6f6905f833be134b805eea723b920fb0cf1b4e4318bb37d35b7fec89"
+  },
+  {
+   "p": "retro-suite/js/games/hollerhof.js",
+   "s": 33092,
+   "h": "c45048d132a9123eddaf072cb0b2314590b61bb110294080def3326369d05e00"
+  },
+  {
+   "p": "retro-suite/js/games/huepfwelten.js",
+   "s": 35441,
+   "h": "ab4ab1cf22811405a0007d36395c8a07b43637b11cebdb8aef2aab250cc94f5a"
+  },
+  {
+   "p": "retro-suite/js/games/kellerlicht.js",
+   "s": 24135,
+   "h": "eb0bcc78ca9634bbb66d4141e8c0706636cef799adfe8f8cc1dded08e21847c0"
+  },
+  {
+   "p": "retro-suite/js/games/kleckergolf.js",
+   "s": 16616,
+   "h": "9d8bb5a9f14d1ecd3c4f96d6b600f9cff33d250027c5ed79e2aafa49a839c7ae"
   },
   {
    "p": "retro-suite/js/games/korallenstern.js",
-   "s": 24422,
-   "h": "e7dbfecc04428c4dd124ee4a618af27b6dd11b77378a188d7f4671c6bf22ca4c"
+   "s": 25490,
+   "h": "40e388bafa18b4d56cea31b53ae8a1167316160396cf5c925deaa98632f583e5"
+  },
+  {
+   "p": "retro-suite/js/games/kruemelrennen.js",
+   "s": 20144,
+   "h": "2d18e489ef808140d7676d06c9ac7d17cd6a11425da208a43cd3466fec3d592a"
   },
   {
    "p": "retro-suite/js/games/kupferkalle.js",
-   "s": 27656,
-   "h": "2c512413ef97aa94e957549c7c7a7314df5ad844d46f05732d4eb97a3e8bf3aa"
+   "s": 28851,
+   "h": "e1f12c8ec150841d04c47408df83565289092495b397397575b8765dd5472598"
   },
   {
    "p": "retro-suite/js/games/moorlicht.js",
-   "s": 50085,
-   "h": "4d99407bb99f31c2403128db3317c60fb457bd09ad6409cfc5a7f44d4744a69a"
+   "s": 55087,
+   "h": "94e2c03e5d3d24d8cb782d6f73ce83764b55ddcd458ef0e36c72d318d49a8fca"
   },
   {
    "p": "retro-suite/js/games/perlenfall.js",
@@ -18683,13 +18723,18 @@
   },
   {
    "p": "retro-suite/js/games/stunde.js",
-   "s": 37807,
-   "h": "afda925cab0fd252ea7500e80311836a735dff64acc5b26f01ad9d4543744589"
+   "s": 43846,
+   "h": "c8a12ae8006de19e178eb42d6dc49e599a012860a4e65497fcf30323c31f9400"
   },
   {
    "p": "retro-suite/js/games/sturmkiel.js",
-   "s": 23906,
-   "h": "e604ad2e9102c6cb5842f603ea9640ff644525fd5adbe600ff5783b929ef588b"
+   "s": 24957,
+   "h": "b76f91e0499a49402bf4fefce86fc088209452d472066b38ac0053ec24b0244a"
+  },
+  {
+   "p": "retro-suite/js/hops.js",
+   "s": 44180,
+   "h": "e6599880901f1d8f83774168d0a7641be6038ad187375d31e98c1b822cd16b86"
   },
   {
    "p": "retro-suite/js/kit.js",
@@ -18708,8 +18753,8 @@
   },
   {
    "p": "retro-suite/style.css",
-   "s": 10694,
-   "h": "c5f2000e645eefd559405945923024f17e9444db2a0858528ca20572f6b82c6c"
+   "s": 11313,
+   "h": "6c51ead844f971d8ecf59baeb8e04f3ffae559379eb7efdf588aa681e72c8cba"
   },
   {
    "p": "retro-suite/sw.js",
@@ -26373,8 +26418,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249006,
-   "h": "9235e9ce1669dd385704b5c7b2e34593621405f76f7a1ac19611c6b60dd139d9"
+   "s": 249240,
+   "h": "2c286a1db612e798d6a2b6167671b8067005ee234eb4e6a42bef205af0e457c5"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -29513,8 +29558,8 @@
   },
   {
    "p": "thumbs/retro-suite.webp",
-   "s": 22024,
-   "h": "6a15354cee50d0ae64a853c985b7b999ae53d31d03a0ba49ea2ec5c6bd7c12a3"
+   "s": 35216,
+   "h": "9ffb7edfedd10f7100d966e6fd30b48e293612fb2898beea9fa2214723bc7cb6"
   },
   {
    "p": "thumbs/ricopoly.webp",
@@ -29569,7 +29614,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2022,
-   "h": "82022e118e3d40b74930fa7fa9364eaecf2b982779a1bdd192dc95f9866ad569"
+   "h": "003b740394e32ed8a5f537230c0fa51abbe23b74f4fb535472bb189540efa4e1"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

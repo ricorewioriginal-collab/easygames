@@ -546,17 +546,17 @@ window.EASYGAMES_GUIDES = {
 
 
  "retro-suite": {
-  "anleitung": "Die Retro Gamesuite ist ein Regal mit sechs eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du im Regal ein Modul, danach öffnet sich das Titelmenü des Spiels. Kupferkalle: Jump'n'Run mit Dampfstoß. Sturmkiel: Rennen mit Segelgleitern. Moorlicht: Abenteuer mit drei Schreinen. Korallenstern: Tiefsee-Shooter. Dachduell: Kampfspiel, auch zu zweit an einem Gerät. Die letzte Stunde: Rollenspiel. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
+  "anleitung": "Die Retro Gamesuite ist ein Regal mit zwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du ein Modul (oben kannst du nach Art filtern), danach öffnet sich das Titelmenü des Spiels. Zum Hüpfen: Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater. Rennen: Sturmkiel und Krümelrennen. Abenteuer: Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde und Hollerhof. Action: Korallenstern, Blechsturm, Gassenhelden und Dachduell. Dazu Brausebande, Perlenfall und Kleckergolf. Fortschritt wird gespeichert. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
   "steuerung": [
    "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, I = Y, Q/E = L/R, Esc oder P = Pause.",
    "Touch: Steuerkreuz links, Knöpfe A, B, X und Y rechts, je nach Spiel L und R, Pause oben.",
    "Gamecontroller: Stick oder Steuerkreuz, vier Aktionsknöpfe wie A, B, X und Y, Schultertasten L und R, Start = Pause.",
-   "Dachduell zu zweit: WASD mit F, G, H, T gegen Pfeiltasten mit J, K, L, I – oder zwei Controller."
+   "Zu zweit an einer Tastatur: WASD mit F, G, H, T gegen Pfeiltasten mit J, K, L, I – oder zwei Controller."
   ],
   "tipps": [
-   "Kupferkalle: Spring nie einfach auf Gegner. Erst der Dampfstoß in der Luft bläst sie weg.",
-   "Moorlicht: Panzerkäfer liegen nach einem Glockenschlag kurz auf dem Rücken.",
-   "Die letzte Stunde: Drück A, wenn sich der Kreis schließt – dein Treffer wird um die Hälfte stärker."
+   "Was die Knöpfe im jeweiligen Spiel tun, steht vor dem Start und in der Pause unter Anleitung.",
+   "Hüpfspiele: Halte Y zum Rennen, dann springst du weiter.",
+   "Kellerlicht und Krümelrennen: Gib dein Gold im Titelmenü für dauerhafte Verbesserungen aus."
   ]
  },
  "wolkenhopser": {

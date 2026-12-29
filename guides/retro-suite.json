@@ -4,22 +4,23 @@
   {
    "t": "Worum es geht",
    "p": [
-    "Die Retro Gamesuite ist eine Sammlung aus sechs eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level, Geschichten und Musik sind neu erfunden. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen."
+    "Die Retro Gamesuite ist eine Sammlung aus zwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level und Musik sind neu erfunden, bei den Märchenspielen stehen alte, freie Märchen Pate. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen.",
+    "Die Spiele sind auf lange Spielzeit gebaut: viele Level, Pokale, Geschichten mit Spielstand und dauerhafte Verbesserungen."
    ]
   },
   {
    "t": "Start, Regal und Rückwege",
    "steps": [
     "Nach dem Laden drückst du Start und stehst vor dem Spielregal.",
-    "Wähle mit links und rechts ein Modul und bestätige. Es öffnet sich das Titelmenü des Spiels.",
-    "Wähle dort Gebiet, Strecke, Schwierigkeit oder Spielstand. Kurz wird das Modul eingesteckt, dann geht es los.",
+    "Wähle mit links und rechts ein Modul und bestätige. Mit den Filtern oben zeigst du nur eine Spielart. Danach öffnet sich das Titelmenü des Spiels.",
+    "Wähle dort Level, Strecke, Schwierigkeit oder Spielstand. Kurz wird das Modul eingesteckt, dann geht es los.",
     "In der Pause findest du Weiterspielen, Neu starten, Anleitung, Optionen, Titelmenü, Spielauswahl und Zurück zu easygames."
    ]
   },
   {
    "t": "Kupferkalle",
    "p": [
-    "Der kleine Kessel-Roboter Kalle entzündet sechs Leuchtfeuer und stellt sich dann dem Großen Rost. Er hat vier Druckpunkte (gegen den Endgegner fünf). Kontrolllampen merken sich deinen Fortschritt im Gebiet."
+    "Der kleine Kessel-Roboter Kalle entzündet in 21 Gebieten Leuchtfeuer. Gebiet 7 und Gebiet 21 sind Endgegner. Er hat vier Druckpunkte (gegen Endgegner fünf). Kontrolllampen merken sich deinen Fortschritt im Gebiet."
    ],
    "list": [
     "A springt, ein zweites A in der Luft löst den Dampfstoß aus: höher springen und alles direkt darunter wegblasen.",
@@ -31,20 +32,20 @@
   {
    "t": "Sturmkiel",
    "p": [
-    "Sechs Segelgleiter fahren fünf Runden. Du fährst von allein, lenkst und zündest Böen. Der Windpokal besteht aus vier Rennen mit 10, 7, 5, 3, 2 und 1 Punkt."
+    "Sechs Segelgleiter fahren fünf Runden auf zwölf Strecken. Du fährst von allein, lenkst und zündest Böen. Windpokal, Sturmpokal und Orkanpokal bestehen aus je vier Rennen mit 10, 7, 5, 3, 2 und 1 Punkt."
    ],
    "list": [
     "Kristalle füllen bis zu drei Böen. A oder hoch zündet eine.",
     "B oder runter halten und lenken: driften. Gelbe Funken geben beim Loslassen kurzen, rosa Funken langen Schub.",
     "X ist ein Windstoß, der nahe Gegner bremst (kostet eine halbe Böe). Y bremst, L und R driften direkt.",
-     "Leuchtstreifen beschleunigen. Neben der Bahn wirst du etwa halb so schnell.",
+    "Leuchtstreifen beschleunigen. Neben der Bahn wirst du etwa halb so schnell.",
     "Im Titelmenü wählst du unter sechs Piloten."
    ]
   },
   {
    "t": "Moorlicht",
    "p": [
-    "Runa soll drei erloschene Moorlichter wecken. Jeder Schrein endet mit einem Wächter. Der Spielstand wird bei jedem Raumwechsel gesichert."
+    "Runa soll fünf erloschene Moorlichter wecken. Jeder Schrein endet mit einem Wächter. Erst mit allen fünf Lichtern öffnet sich das Nebeltor. Der Spielstand wird bei jedem Raumwechsel gesichert."
    ],
    "list": [
     "A schlägt mit dem Glockenstab und spricht Leute an.",
@@ -56,7 +57,7 @@
   {
    "t": "Korallenstern",
    "p": [
-    "Dein Tauchschiff Seepferd feuert von allein. Getroffen wirst du nur am rosa Punkt in der Mitte. Vier Abschnitte haben je einen Endgegner."
+    "Dein Tauchschiff Seepferd feuert von allein. Getroffen wirst du nur am rosa Punkt in der Mitte. Acht Abschnitte haben je einen Endgegner."
    ],
    "list": [
     "A löst die Schallwelle aus: Sie löscht Geschosse und trifft alle Gegner.",
@@ -68,7 +69,7 @@
   {
    "t": "Dachduell",
    "p": [
-    "Zwei gewonnene Runden zu je 60 Sekunden entscheiden. Im Hausturnier wartet nach vier Nachbarn der Hausmeister Herr Knauf."
+    "Zwei gewonnene Runden zu je 60 Sekunden entscheiden. Im Hausturnier wartet nach vier Nachbarn der Hausmeister Herr Knauf. In der Endlosen Nachbarschaft hast du ein Leben und immer neue Gegner."
    ],
    "list": [
     "A Faust, B Tritt, runter + A Feger, runter + B Aufwärtshaken, in der Luft Sprungtritt.",
@@ -80,7 +81,7 @@
   {
    "t": "Die letzte Stunde",
    "p": [
-    "In Stundental steht die Zeit still. Mila, Oskar und später Fenn reisen über eine Karte mit zwölf Orten und holen die Federn der großen Uhr zurück."
+    "In Stundental steht die Zeit still. Mila, Oskar und später Fenn reisen in zwei Kapiteln über eine Karte mit 24 Orten und holen die Federn der großen Uhr zurück."
    ],
    "list": [
     "Ist der Balken einer Figur voll, wählst du Angriff, Künste, Beutel oder Abwarten.",
@@ -90,18 +91,183 @@
    ]
   },
   {
+   "t": "Brausebande",
+   "p": [
+    "In 40 Räumen und fünf Welten stellst du Brauseflaschen ab, die über Kreuz sprühen. Drei Kronkorken öffnen die Tür. Jeder achte Raum gehört dem Klebkönig. Dazu gibt es die Brauseschlacht mit vier Banden bis zu drei Siegen, auch zu zweit."
+   ],
+   "list": [
+    "A stellt eine Flasche ab, B zündet die älteste mit dem Fernzünder.",
+    "X schubst eine Flasche weg, Y stellt alle Flaschen in einer Reihe auf.",
+    "Verstärkungen nimmst du in den nächsten Raum mit."
+   ]
+  },
+  {
+   "t": "Perlenfall",
+   "p": [
+    "Perlenpaare sinken herab, vier gleiche Farben lösen sich auf. Die Reise hat 60 Buchten, dazu kommen zehn Duelle, die Endlose Tiefe und ein Duell zu zweit."
+   ],
+   "list": [
+    "A und B drehen, X lässt sofort fallen, Y merkt sich ein Paar.",
+    "Muscheln und Sand verschwinden, wenn direkt daneben Perlen platzen.",
+    "Ketten bringen mehr Punkte und schicken im Duell Sand hinüber."
+   ]
+  },
+  {
+   "t": "Gassenhelden",
+   "p": [
+    "Drei Marktleute holen in acht Vierteln ihre geklaute Festkasse zurück: Toni ist ausgewogen, Resi schnell, Ulf kräftig. Am Ende jedes Viertels wartet ein Boss. Erfahrung und Rang bleiben für immer. Auch zu zweit spielbar."
+   ],
+   "list": [
+    "A schlägt, B springt, X ist das Spezial aus der blauen Leiste.",
+    "Y greift, danach schlägt A und Y wirft.",
+    "L oder R halten: rennen, dazu A für einen Rammstoß."
+   ]
+  },
+  {
+   "t": "Echotiefe",
+   "p": [
+    "Höhlentaucherin Nox erforscht 60 zusammenhängende Kammern mit sechs Wächtern. Fünf Fähigkeiten öffnen neue Wege. Quellen heilen und sind dein Startpunkt nach einer Niederlage."
+   ],
+   "list": [
+    "A springt, B schießt, X ist der Schallstoß, Y der Sturmlauf.",
+    "L öffnet die Karte, R heilt.",
+    "Farbige Wände brauchen die Fähigkeit gleicher Farbe."
+   ]
+  },
+  {
+   "t": "Blechsturm",
+   "p": [
+    "Zwölf Einsätze gegen wild gewordene Haushaltsmaschinen, jeder mit Endgegner. Du läufst, springst und schießt in alle Richtungen. Einsatz 1 geht auch zu zweit."
+   ],
+   "list": [
+    "A springt, in der Luft ein zweites Mal. B halten feuert.",
+    "X wirft eine Bombe und löscht alle Geschosse, Y wechselt die Waffe.",
+    "R halten: stehen bleiben und frei zielen."
+   ]
+  },
+  {
+   "t": "Fünf Hüpfspiele: gemeinsam",
+   "p": [
+    "Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater haben je fünf Welten mit fünf Leveln, zusammen 125. Das fünfte Level jeder Welt ist ein Endgegner. Dazwischen gibt es Flugstrecken und Klettertürme."
+   ],
+   "list": [
+    "A springt, länger drücken springt höher. Y halten: rennen.",
+    "Auf Köpfe springen klappt, nur nicht bei Stachelwesen.",
+    "In jedem Level sind fünf Buchstaben versteckt.",
+    "50 Sammelstücke geben ein Herz zurück."
+   ]
+  },
+  {
+   "t": "Schneiderlein",
+   "p": [
+    "Ein Hüpfabenteuer nach den Brüdern Grimm, vom Knusperwald bis ins Riesengebirge."
+   ],
+   "list": [
+    "B wirft die Garnrolle, sie kommt zurück.",
+    "Nach sieben Gegnern: X für Sieben auf einen Streich."
+   ]
+  },
+  {
+   "t": "Wunderlampe",
+   "p": [
+    "Eine Reise nach dem Märchen aus 1001 Nacht, von den Basargassen bis in die Sturmwüste. Auf dem Teppich fliegst du in alle Richtungen."
+   ],
+   "list": [
+    "A in der Luft halten: gleiten.",
+    "B schlägt mit dem Tuch und wehrt Geschosse ab.",
+    "Nach sieben Gegnern ruft X den Lampengeist: sieben Sekunden unverwundbar."
+   ]
+  },
+  {
+   "t": "Tapir & Tukan",
+   "p": [
+    "Zwei Freunde im Dschungel, die du jederzeit mit L oder R tauschst. Bei einem Treffer wechseln sie von allein."
+   ],
+   "list": [
+    "Tapir: B rollt durch Gegner, X kracht aus der Luft auf den Boden.",
+    "Tukan: Doppelsprung, Gleiten und Nüsse mit B."
+   ]
+  },
+  {
+   "t": "Flocke",
+   "p": [
+    "Ein Schaf will ein Stern werden. Das sanfteste der Hüpfspiele, gut für den Anfang."
+   ],
+   "list": [
+    "A in der Luft halten: kurz nach oben schweben. Das füllt sich bei jeder Landung auf.",
+    "B wirft einen Wollball.",
+    "Nach sieben Gegnern gibt X Traumglanz: sieben Sekunden unverwundbar."
+   ]
+  },
+  {
+   "t": "Knopftheater",
+   "p": [
+    "Bühnenarbeiter Otto Otter stolpert durch fünf Akte einer Vorstellung."
+   ],
+   "list": [
+    "A springt, in der Luft noch einmal. B schwingt den Hammer.",
+    "X dreht die Kulisse: Rote und blaue Bühnen tauschen, welche fest ist."
+   ]
+  },
+  {
+   "t": "Kellerlicht",
+   "p": [
+    "Ein Verlies in Zügen: Gegner bewegen sich nur, wenn du etwas tust. 30 Stockwerke, bei jedem Versuch anders, mit einem Wächter auf Stockwerk 10, 20 und 30. Gold bleibt nach einer Niederlage und kauft dauerhafte Verbesserungen."
+   ],
+   "list": [
+    "In Gegner hineinlaufen greift an.",
+    "A nimmt die Treppe oder wartet, B halten läuft schneller.",
+    "X öffnet den Beutel, Y trinkt einen Heiltrank."
+   ]
+  },
+  {
+   "t": "Kleckergolf",
+   "p": [
+    "36 Bahnen auf vier Plätzen: Gartenverein, Strandbude, Spukschloss und Mondbasis. Im Turnier zählt die Summe aus neun Bahnen gegen vier Gegner. Zu zweit schlagt ihr abwechselnd."
+   ],
+   "list": [
+    "Zielen mit links und rechts, Y halten zielt fein, L und R drehen grob.",
+    "A startet die Kraftanzeige, noch einmal A schlägt, B bricht ab.",
+    "Sand bremst, Wasser kostet einen Strafschlag."
+   ]
+  },
+  {
+   "t": "Krümelrennen",
+   "p": [
+    "Spielzeugautos fahren zwölf Strecken im Haus, fünf Runden mit sechs Autos. Ein Platz unter den ersten drei öffnet die nächste Strecke. Preisgeld kauft Motor, Antrieb und Reifen mit je sechs Stufen. Zu zweit im geteilten Bild."
+   ],
+   "list": [
+    "Gas gibt dein Auto von allein. Y bremst.",
+    "A halten: Nachbrenner aus dem orangen Balken.",
+    "B oder X nutzt den Fund: Turbo, Klebefalle, Schild oder Rüttler."
+   ]
+  },
+  {
+   "t": "Hollerhof",
+   "p": [
+    "Du bringst einen alten Hof wieder in Schwung und erfüllst zwölf Wünsche vom Wunschbrett. Es gibt vier Jahreszeiten, Beete, Tiere, Angeln und Dorfleute. Zeitdruck gibt es keinen, ein Tag endet um Mitternacht."
+   ],
+   "list": [
+    "A spricht, erntet und benutzt das Werkzeug, L und R wechseln es.",
+    "Y wählt die nächste Saat, X zeigt den Rucksack.",
+    "Verkauft wird über die Kiste neben dem Haus, Gold kommt am nächsten Morgen.",
+    "Schlafen gehst du an der Haustür."
+   ]
+  },
+  {
    "t": "Bedienung",
    "list": [
     "Tastatur: Pfeile oder WASD, Leertaste oder Enter = A, J oder Umschalt = B, L = X, I oder F = Y, Q = L, E = R, Esc oder P = Pause.",
     "Touch: Steuerkreuz links, die vier Knöpfe A, B, X und Y rechts im Kreuz, je nach Spiel dazu L und R, Pause oben rechts.",
     "Controller: Stick oder Steuerkreuz, unterer Knopf = A, rechter = B, linker = Y, oberer = X, Schultertasten = L und R, Start = Pause.",
-    "TV: Pfeile, OK und Zurück reichen zum Spielen. Für das Kampfspiel und den Shooter ist ein Controller bequemer."
+    "TV: Pfeile, OK und Zurück reichen zum Spielen. Für das Kampfspiel und den Shooter ist ein Controller bequemer.",
+    "Zu zweit an einem Gerät: Dachduell, Brausebande, Perlenfall, Gassenhelden, Blechsturm, Kleckergolf und Krümelrennen."
    ]
   },
   {
    "t": "Speichern, Sterne und Erfolge",
    "p": [
-    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt zwölf Erfolge, die auch auf der Erfolge-Seite erscheinen."
+    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt 26 Erfolge, die auch auf der Erfolge-Seite erscheinen."
    ]
   }
  ],
@@ -109,7 +275,7 @@
   {
    "t": "Für den Einstieg",
    "p": [
-    "Beginne mit den Dachgassen in Kupferkalle oder einem Einzelrennen auf dem Salzspiegel. Beide erklären die Grundidee in wenigen Minuten. In Dachduell und Korallenstern ist Leicht ein guter Anfang."
+    "Zum Reinkommen eignen sich Flocke, die Dachgassen in Kupferkalle oder ein Einzelrennen auf dem Salzspiegel. Wer lange an einem Spiel bleiben will, nimmt Moorlicht, Echotiefe, Die letzte Stunde oder Hollerhof. In Dachduell und Korallenstern ist Leicht ein guter Anfang."
    ]
   },
   {
@@ -120,7 +286,17 @@
     "Moorlicht: Schlag zu, wenn der Käfer auf dem Rücken liegt, und geh danach wieder auf Abstand.",
     "Korallenstern: Halte B in dichtem Feuer und beobachte nur den rosa Punkt.",
     "Dachduell: Faust, Faust, Tritt und dann Spezial ist eine sichere Kette.",
-    "Die letzte Stunde: Kaufe zuerst Ausrüstung, dann Tee."
+    "Die letzte Stunde: Kaufe zuerst Ausrüstung, dann Tee.",
+    "Brausebande: Stell die Flasche ab und geh um eine Ecke, nicht nur weit weg.",
+    "Perlenfall: Halte die mittlere Spalte frei, dort kommen neue Perlen.",
+    "Gassenhelden: Wirf Gegner in die anderen hinein, das trifft die ganze Gruppe.",
+    "Echotiefe: Sieh nach jeder neuen Fähigkeit auf die Karte, welche farbige Sperre jetzt aufgeht.",
+    "Blechsturm: Schieß fliegende Kisten auf, darin stecken Waffen.",
+    "Hüpfspiele: Halte Y zum Rennen vor breiten Lücken.",
+    "Kellerlicht: Kämpfe in Gängen, dann kommt nur ein Gegner an dich heran.",
+    "Kleckergolf: Zu schnelle Bälle springen über das Loch.",
+    "Krümelrennen: Bessere Reifen helfen auf engen Strecken am meisten.",
+    "Hollerhof: Gieße jeden Tag, sonst wächst nichts."
    ]
   },
   {
@@ -129,7 +305,9 @@
     "Auf Gegner springen ohne Dampfstoß kostet Kalle einen Druckpunkt.",
     "Mehrere Böen gleichzeitig bringen nichts. Zünde sie nacheinander.",
     "Verklemmte Steinblöcke in Moorlicht: Raum verlassen und wieder betreten.",
-    "Tiefe Feger lassen sich im Stehen nicht blocken."
+    "Tiefe Feger lassen sich im Stehen nicht blocken.",
+    "In den Hüpfspielen auf Stachelwesen springen: Nimm dafür den B-Angriff.",
+    "Endgegner der Hüpfspiele angreifen, bevor Sterne um ihren Kopf kreisen."
    ]
   }
  ],
@@ -137,10 +315,11 @@
   {
    "t": "Kupferkalle: Gebiete und Endgegner",
    "list": [
-    "Reihenfolge: Dachgassen, Uhrturm, Glasgarten, Moosmaschine, Frostwerk, Eisschlot, Der Große Rost.",
+    "Reihenfolge: Dachgassen, Uhrturm, Glasgarten, Moosmaschine, Frostwerk, Eisschlot, Der Große Rost, Hafenkräne, Nebelspeicher, Orchideenrohr, Pilzkessel, Rutschwerk, Polarturbine, Schlackenfeld, Gießerei, Mondbahnhof, Tropendampf, Gletscherlok, Hochofen Neun, Kesselkrone, Weißglut.",
     "Baupläne liegen auf der oberen von zwei Bühnen. Spring auf die untere und von dort mit Dampfstoß weiter.",
     "Hohe Stufen direkt nach einem Ventil schaffst du nur mit dessen Luftstrom.",
-    "Der Große Rost verträgt sechs Treffer. Spring über ihn und löse den Dampfstoß auf dem Deckel aus. Nach seinem Sprung laufen Wellen am Boden: hüpfen."
+    "Der Große Rost verträgt sechs Treffer. Spring über ihn und löse den Dampfstoß auf dem Deckel aus. Nach seinem Sprung laufen Wellen am Boden: hüpfen.",
+    "Weißglut verträgt zehn Treffer und ist schneller. Der Weg zum Sieg ist derselbe: über ihn springen, Dampfstoß auf den Deckel."
    ]
   },
   {
@@ -154,16 +333,21 @@
     "Flutauge: mit Laternenfeuer treffen, dann zuschlagen.",
     "Vom Schilfgrund nach Norden zum Windkliff: Sturmschrein. Dort Kristalle und Feuerschalen zusammen aktivieren.",
     "Sturmkrähe: dem Sturzflug ausweichen, danach liegt sie am Boden.",
-    "Nebeltor nördlich vom Alten Steg: Der Nebelfürst braucht nacheinander Glocke, Laterne und Ausweichen."
+    "Östlich der Glühwiese liegt die Aschenheide: Glutschrein. Erst alle Feuerschalen entzünden, dann in der Kammer der Lasten drei Blöcke auf drei Platten schieben. Am Ende wartet der Glutbär.",
+    "Nördlich der Aschenheide, hinter Dornen auch vom Dornenhag aus, liegt die Flüsterklamm: Spiegelschrein. Läute vier Kristalle schnell hintereinander. Bei den Zwei Stimmen zuerst das Feuer, dann den Klang. Am Ende wartet die Spiegelmuhme.",
+    "Nebeltor nördlich vom Alten Steg, offen mit fünf Lichtern: Der Nebelfürst braucht nacheinander Glocke, Laterne und Ausweichen."
    ]
   },
   {
-   "t": "Moorlicht: die vier Kerzen",
+   "t": "Moorlicht: die sieben Kerzen",
    "list": [
     "Glühwiese: rechts oben, bei den Dornen.",
     "Wurzelkammer: rechts neben der Halle der Klänge.",
     "Überflutete Zelle: links neben dem Raum der Gewichte, hinter Dornen.",
-    "Krähennest: rechts im Sturmschrein, über zwei Abgründe."
+    "Krähennest: rechts im Sturmschrein, über zwei Abgründe.",
+    "Aschenheide: rechts unten, hinter Dornen.",
+    "Aschekammer: rechts neben der Kammer der Lasten, über zwei Moräste.",
+    "Stiller Winkel: links neben den Zwei Stimmen, hinter Dornen."
    ]
   },
   {
@@ -172,7 +356,9 @@
     "Laternenrochen: seine Fächer lassen Lücken, bleib in Bewegung und halte Abstand.",
     "Ankerkrake: bei Ringen aus Geschossen zwischen zwei Kugeln stehen bleiben.",
     "Magmaqualle: langsam mit der Spirale mitfliegen und auf Funken von unten achten.",
-    "Der Schlund: Beim Einsaugen nach links gegenhalten und die Schallwelle benutzen."
+    "Der Schlund: Beim Einsaugen nach links gegenhalten und die Schallwelle benutzen.",
+    "Mooskrake, Schwefelrochen und Frostqualle folgen in Abschnitt fünf bis sieben und sind schnellere Verwandte der ersten drei.",
+    "Der Urschlund im Herz des Sterns ist der letzte: Schallwellen für ihn aufheben."
    ]
   },
   {
@@ -181,13 +367,67 @@
     "Vor der Kuckuckswarte Stundental besuchen und Gute Ausrüstung kaufen. Danach kommt Fenn dazu.",
     "Am Rastplatz Feine, in der Letzten Herberge Meisterliche Ausrüstung kaufen.",
     "Zeigerspinne: Schildwache aktiv halten und mit Morgentau oder Heilsand heilen.",
-    "Der Stillstand: Unruh und Zwölf Schläge mit gutem Moment nutzen, Heilung nie unter die Hälfte der Leben rutschen lassen."
+    "Der Stillstand: Unruh und Zwölf Schläge mit gutem Moment nutzen, Heilung nie unter die Hälfte der Leben rutschen lassen.",
+    "Nach dem Stillstand beginnt das zweite Kapitel mit zwölf weiteren Orten. Halte die Ausrüstung aktuell und nimm genug Morgentau mit, bevor du dich dem Niemals stellst."
+   ]
+  },
+  {
+   "t": "Endgegner der Hüpfspiele",
+   "list": [
+    "Schneiderlein: Die Knusperhexe, Räuberhauptmann, Der Eisriese, Rumpelstilz, Der große Riese.",
+    "Wunderlampe: Hehler Hamud, Riesenskorpion, Der Goldgolem, Wesir Schattenbart, Der Sandsturm-Dschinn.",
+    "Tapir & Tukan: Kaiman Knirsch, Orchidea Schnapp, Der Steinwächter, Laternenspinne, Glutkrabbe Magmar.",
+    "Flocke: Brummbär Bauz, Gräfin Gugelhupf, Kraken Kunterbunt, Die Schlafmütze, Mondfürst Gähn.",
+    "Knopftheater: Der Pappdrache, Mottenkönig, Kapitän Kulisse, Das Phantom, Impresario Knopf.",
+    "Bei allen gilt: ausweichen, warten bis Sterne um den Kopf kreisen, dann treffen."
+   ]
+  },
+  {
+   "t": "Echotiefe: Fähigkeiten in Reihenfolge",
+   "steps": [
+    "Schallstoß: zerbricht Harzwände und wirft Gegner zurück.",
+    "Sturmlauf: rast durch Kristallwände und Gegner.",
+    "Glutperlen: Schüsse treffen doppelt und schmelzen Eiswände.",
+    "Federkern: zweiter Sprung in der Luft, öffnet Federtore.",
+    "Lichtkern: Schattenwände weichen, der Schuss durchdringt alles. Danach ist der sechste Wächter erreichbar."
+   ]
+  },
+  {
+   "t": "Gassenhelden: Viertel und Bosse",
+   "list": [
+    "Marktplatz: Langfinger-Lotte. Hafenkai: Bootsmann Brumm. Straßenbahn-Depot: Schaffner Schreck. Kanalgasse: Ratten-Rudi.",
+    "Rummelplatz: Karussell-Kurt. Dachböden: Die Zwillinge Zink. Alte Brauerei: Braumeister Bock. Villa Goldzahn: Boss Goldzahn.",
+    "Wird ein Viertel zu schwer, spiel ein früheres noch einmal: Der Rang steigt weiter."
+   ]
+  },
+  {
+   "t": "Hollerhof: die zwölf Wünsche",
+   "steps": [
+    "Suppe für alle: 5 Rübchen, 4 Kartoffeln.",
+    "Neuer Brunnen: 25 Steine, 15 Holz.",
+    "Marmeladentag: 6 Erdbeeren, 3 Wildblumen.",
+    "Fischpfanne: 5 Moorfische.",
+    "Sommertafel: 6 Tomaten, 3 Mais.",
+    "Kuchenwette: 6 Eier, 3 Milch.",
+    "Sonnenkranz: 5 Sonnenblumen.",
+    "Brückenbau: 50 Holz, 20 Steine.",
+    "Kürbisnacht: 4 Kürbisse, 4 Pilze.",
+    "Fang des Jahres: 2 Goldhechte.",
+    "Winterkisten: 5 Waldbeeren, 5 Kartoffeln.",
+    "Lichterfest: 3 Eisblumen, 4 Frostlauch, 30 Holz."
+   ]
+  },
+  {
+   "t": "Kellerlicht: der Weg nach unten",
+   "list": [
+    "Kaufe zuerst Zähigkeit und Handkraft, danach Dickes Fell und den Startbeutel.",
+    "Heb Bomben für Gruppen oder die Wächter auf Stockwerk 10, 20 und 30 auf."
    ]
   },
   {
    "t": "Freischaltungen",
    "list": [
-    "Gebiete in Kupferkalle und Übungsabschnitte in Korallenstern öffnen sich der Reihe nach.",
+    "Gebiete, Level, Strecken und Räume öffnen sich in fast allen Spielen der Reihe nach.",
     "Herr Knauf wird spielbar, sobald du das Hausturnier auf irgendeiner Stufe gewinnst."
    ]
   }
@@ -204,6 +444,14 @@
   {
    "q": "Wo stelle ich das Röhrenbild ein?",
    "a": "Im Regal oder in der Pause unter Optionen."
+  },
+  {
+   "q": "Welche Spiele gehen zu zweit?",
+   "a": "Dachduell, Brausebande, Perlenfall, Gassenhelden, Blechsturm, Kleckergolf und Krümelrennen, jeweils an einem Gerät."
+  },
+  {
+   "q": "Bleibt mein Fortschritt erhalten?",
+   "a": "Ja. Geschaffte Level, Spielstände, Gold und Rekorde werden auf dem Gerät gespeichert."
   }
  ]
 }
