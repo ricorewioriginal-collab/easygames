@@ -1,5 +1,5 @@
 /* Bereitet freie 3D-Modelle (CC0) für Kraterkommando auf → kraterkommando/models/
-   - Figuren: Quaternius „Ultimate Monsters“ (CC0, Quelle im Repo: taschi/assets/models), nur benötigte Bewegungen, ausgedünnt, quantisiert
+   - Figuren: Quaternius „Ultimate Monsters“ (CC0, Quelle im Repo: taschi/tools/modelle), nur benötigte Bewegungen, ausgedünnt, quantisiert
    - props.glb: Kenney-Modelle (CC0, Quelle im Repo: anmacha-quest-rpg/models), Farbtextur in Vertexfarben eingebrannt
      (keine Bilddatei, Farbe je Karte im Spiel tönbar), je Teil ein Knoten "p:<name>"
    Aufruf: GT=/pfad/node_modules node tools/make-kraterkommando-assets.mjs   (braucht @gltf-transform/core|extensions|functions@4 und pngjs) */
@@ -20,7 +20,7 @@ const io = new NodeIO().registerExtensions([KHRMeshQuantization, KHRTextureTrans
 const FIG = ['cat', 'ninja', 'chicken', 'pigeon', 'orc', 'alien', 'yeti', 'wizard'];
 const KEEP = { Idle: 'idle', Walk: 'walk', Jump: 'jump', Death: 'death', HitRecieve: 'hit', Dance: 'dance', Bite_Front: 'throw', Yes: 'yes', No: 'no' };
 for (const id of FIG) {
-  const doc = await io.read(path.join(ROOT, 'taschi/assets/models', id + '.glb'));
+  const doc = await io.read(path.join(ROOT, 'taschi/tools/modelle', id + '.glb'));
   for (const a of doc.getRoot().listAnimations()) {
     const k = KEEP[a.getName().split('|').pop()];
     if (k) a.setName(k); else a.dispose();

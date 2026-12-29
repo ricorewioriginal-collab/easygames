@@ -1,7 +1,7 @@
 /* Freie 3D-Modelle für AERU aus bereits im Repository liegenden CC0-Paketen → aeru/models/
    - scenery.glb: Bäume, Felsen und Gras aus Wizps „Lowpoly Stylized Fantasy Environment Pack“ (CC0), Auswahl aus zotik/models/wz/wz.glb,
      je Teil ein Knoten "p:<name>" im Ursprung, Textur-Atlas auf 512 px verkleinert.
-   - Gegner aus Quaternius' „Ultimate Monsters Bundle“ (CC0) aus taschi/assets/models/, Bewegungen unverändert (ohne Quantisierung: Skelett-Netze bleiben in r128 verlässlich).
+   - Gegner aus Quaternius' „Ultimate Monsters Bundle“ (CC0) aus taschi/tools/modelle/, Bewegungen unverändert (ohne Quantisierung: Skelett-Netze bleiben in r128 verlässlich).
    Aufruf: GT=/pfad/node_modules node tools/make-aeru-models.mjs   (braucht @gltf-transform/core, /extensions, /functions, meshoptimizer und sharp) */
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -29,7 +29,7 @@ const SCENERY = ['garden_tree_green', 'garden_tree_pink', 'garden_tree_yellow', 
 }
 const MONSTERS = { armabee: 'armabee', hywirl: 'hywirl', ghost: 'ghost', glub: 'glub', goleling: 'goleling' };
 for (const [out, src] of Object.entries(MONSTERS)) {
-  const doc = await io.read(path.join(ROOT, 'taschi/assets/models', src + '.glb'));
+  const doc = await io.read(path.join(ROOT, 'taschi/tools/modelle', src + '.glb'));
   await doc.transform(prune(), dedup());
   await io.write(path.join(OUT, out + '.glb'), doc);
 }

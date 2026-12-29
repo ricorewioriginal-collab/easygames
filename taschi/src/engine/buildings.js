@@ -2,7 +2,7 @@
 // vertex-coloured parts (few draw calls) and faces local +z (door side).
 import { THREE } from './three.js';
 import { Builder, matrix, roofGeometry, roofSolid, lumpy } from './geometry.js';
-import { envMaterial, glowMaterial, waterMaterial } from './materials.js';
+import { envMaterial, glowMaterial, waterMaterial, globalUniforms } from './materials.js';
 import { signTexture, emblemTexture } from './textures.js';
 import { leafMesh } from './flora.js';
 
@@ -13,6 +13,16 @@ const mix = (a, b, t) => C(a).lerp(C(b), t).getHex();
 // Window glass material: glows warmly at night (emissive driven by daylight).
 export const windowMaterial = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0xffc56b, emissiveIntensity: 0 });
 windowMaterial.userData.shared = true;
+// Fensterglas: dunkler Raum dahinter, Himmel spiegelt sich, Gardinen angedeutet
+windowMaterial.onBeforeCompile = (s) => {
+  s.uniforms.uSkyTop = globalUniforms.uSkyTop; s.uniforms.uSkyBottom = globalUniforms.uSkyBottom; s.uniforms.uNightW = globalUniforms.uNight;
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWG; varying vec3 vNG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWG = (modelMatrix * vec4(transformed, 1.0)).xyz; vNG = normalize(mat3(modelMatrix) * normal);');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWG; varying vec3 vNG; uniform vec3 uSkyTop, uSkyBottom; uniform float uNightW;')
+    .replace('#include <tonemapping_fragment>', `{ vec3 gc = diffuseColor.rgb; float isGlass = smoothstep(0.0, 0.08, gc.b - gc.r) * (1.0 - step(0.9, abs(vNG.y))); vec3 V = normalize(vWG - cameraPosition), R = reflect(V, normalize(vNG)); float fr = 0.16 + 0.84 * pow(1.0 - abs(dot(V, normalize(vNG))), 3.0);
+      float u = vWG.x * abs(vNG.z) + vWG.z * abs(vNG.x); float cur = smoothstep(0.5, 0.75, 0.5 + 0.5 * sin(u * 1.9)) * (0.75 + 0.25 * sin(u * 26.0)); vec3 room = mix(vec3(0.07, 0.085, 0.1), vec3(0.42, 0.39, 0.34), cur * 0.55); vec3 lit = vec3(1.0, 0.76, 0.42) * (0.62 + 0.5 * cur);
+      vec3 sky = mix(uSkyBottom, uSkyTop, clamp(R.y * 1.5 + 0.2, 0.0, 1.0)) * (0.85 + 0.15 * sin(vWG.y * 3.0 + u)); vec3 gl = mix(mix(room, lit, uNightW * 0.92), sky, fr * (1.0 - uNightW * 0.75)); gl_FragColor.rgb = mix(gl_FragColor.rgb, gl, isGlass); }
+    #include <tonemapping_fragment>`);
+};
 export function setNightGlow(f) { windowMaterial.emissiveIntensity = f * 0.9; }
 
 function finish(group, b, glass) {
@@ -32,7 +42,7 @@ function windowAt(b, glass, x, y, z, w, h, pal, { yaw = 0, shutters = true, box 
   put(new THREE.BoxGeometry(0.07, h, 0.06), frame, 0, 0, 0.13);
   put(new THREE.BoxGeometry(w, 0.07, 0.06), frame, 0, 0, 0.13);
   if (shutters) { put(new THREE.BoxGeometry(w * 0.45, h + 0.1, 0.06), pal.shutter || shade(pal.roof, 0.9), -w * 0.75, 0, 0.06); put(new THREE.BoxGeometry(w * 0.45, h + 0.1, 0.06), pal.shutter || shade(pal.roof, 0.9), w * 0.75, 0, 0.06); }
-  if (box) { put(new THREE.BoxGeometry(w + 0.2, 0.22, 0.32), 0x7a5a3c, 0, -h / 2 - 0.2, 0.2); for (let i = 0; i < 4; i++) put(new THREE.SphereGeometry(0.11, 5, 4), [0xf47a8a, 0xffd25a, 0xffffff, 0xc58af0][i], -w / 2 + 0.15 + i * (w - 0.3) / 3, -h / 2 - 0.02, 0.24); }
+  if (box) { put(new THREE.BoxGeometry(w + 0.2, 0.22, 0.32), 0x7a5a3c, 0, -h / 2 - 0.2, 0.2); for (let i = 0; i < 4; i++) put(new THREE.SphereGeometry(0.11, 5, 4), [0xc05a68, 0xd8b04a, 0xeee6da, 0x8f6aa8][i], -w / 2 + 0.15 + i * (w - 0.3) / 3, -h / 2 - 0.02, 0.24); }
 }
 
 function doorAt(b, x, z, pal, { w = 1.3, h = 2.2, color = 0x7a4f32, awning = true } = {}) {
@@ -132,7 +142,7 @@ export function house(pal, style = 'timber', variant = 0, w = 8, d = 7) {
 // Heilzentrum: rounded front, large glass entrance, leaf-heart emblem.
 export function healCenter(pal) {
   const g = new THREE.Group(), b = new Builder(), glass = new Builder();
-  const w = 12, d = 10, h = 4.6, red = 0xe0566e, cream = 0xfff4ea;
+  const w = 12, d = 10, h = 4.6, red = 0xb04a58, cream = 0xe9e0d2;
   b.box(w + 0.6, 1.4, d + 0.6, 0xc9c2b8, 0, -0.3, 0);
   b.box(w, h, d, cream, 0, 0.4 + h / 2, 0, 0, { shade: 0.1 });
   b.add(new THREE.CylinderGeometry(w / 2, w / 2, h, 24, 1, false, -Math.PI / 2, Math.PI), cream, matrix(0, 0.4 + h / 2, d / 2 - 0.01, 0, 0, 0, 1, 1, 0.35));
@@ -145,19 +155,19 @@ export function healCenter(pal) {
   b.box(3.9, 0.18, 0.2, 0xffffff, 0, 3.25, d / 2 + 2.1); b.box(0.12, 2.8, 0.15, 0xffffff, 0, 1.8, d / 2 + 2.12);
   for (const sx of [-3.6, 3.6]) { glass.box(1.6, 1.4, 0.1, 0xb8e4f4, sx, 2.4, d / 2 + 1.55); b.box(1.8, 0.15, 0.25, 0xffffff, sx, 1.65, d / 2 + 1.6); }
   b.box(5, 0.2, 2.2, 0xd8d0c4, 0, 0.1, d / 2 + 3);
-  for (const sx of [-2.6, 2.6]) { b.cyl(0.15, 0.15, 1, 0x8a8a8a, sx, 0.5, d / 2 + 3.4, 6); b.sphere(0.45, 0x4f9a5a, sx, 1.2, d / 2 + 3.4, 1, 1, 1, 7); }
+  for (const sx of [-2.6, 2.6]) { b.cyl(0.15, 0.15, 1, 0x8a8a8a, sx, 0.5, d / 2 + 3.4, 6); b.leaf({ r: 0.5, color: 0x476b38, top: 0x7f9a52, x: sx, y: 1.3, z: d / 2 + 3.4 }); }
   for (const sx of [-w / 2, w / 2]) windowAt(b, glass, sx, 2.6, 0, 1.4, 1.2, { ...pal, trim: 0xffffff }, { yaw: sx > 0 ? Math.PI / 2 : -Math.PI / 2, shutters: false, box: false });
   finish(g, b, glass);
-  const em = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshBasicMaterial({ map: emblemTexture('❤', '#ffffff', '#e0566e'), transparent: true }));
-  em.position.set(0, 0.4 + h + 1.3, d / 2 + 0.5); g.add(em);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), new THREE.MeshBasicMaterial({ map: signTexture('Heilzentrum', { bg: '#d84f68' }) }));
-  sign.position.set(0, 0.4 + h * 0.62 + 0.75, d / 2 + 2.08); g.add(sign);
+  const em = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshBasicMaterial({ map: emblemTexture('❤', '#ffffff', '#b04a58'), transparent: true }));
+  em.position.set(0, 0.4 + h + 1.62, d / 2 + 2.32); g.add(em);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), new THREE.MeshBasicMaterial({ map: signTexture('Heilzentrum', { bg: '#a8404f' }), transparent: true }));
+  sign.position.set(0, 0.4 + h * 0.62 + 0.75, d / 2 + 2.2); g.add(sign);
   return g;
 }
 
 export function shop(pal) {
   const g = new THREE.Group(), b = new Builder(), glass = new Builder();
-  const w = 10, d = 8, h = 3.6, blue = 0x3f7fc4;
+  const w = 10, d = 8, h = 3.6, blue = 0x3a6590;
   b.box(w + 0.4, 1.4, d + 0.4, 0xa49e94, 0, -0.3, 0);
   b.box(w, h, d, mix(pal.wall, 0xf1ead8, 0.5), 0, 0.4 + h / 2, 0, 0, { shade: 0.1 });
   b.add(roofSolid(d, w, 2.2), mix(pal.wall, 0xf1ead8, 0.5), matrix(0, 0.4 + h, 0, 0, Math.PI / 2, 0));
@@ -172,7 +182,7 @@ export function shop(pal) {
   b.cyl(0.4, 0.4, 0.9, 0x7a5232, 4.3, 0.45, d / 2 + 1.3, 10);
   for (let i = 0; i < 6; i++) b.sphere(0.13, [0xff5a4a, 0xffc04a, 0x7fd06a][i % 3], 4.2 + (i % 3) * 0.12 - 0.12, 0.98, d / 2 + 1.2 + Math.floor(i / 3) * 0.2, 1, 1, 1, 6);
   finish(g, b, glass);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(4, 1), new THREE.MeshBasicMaterial({ map: signTexture('Laden', { bg: '#3f7fc4', icon: '◉' }) }));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(4, 1), new THREE.MeshBasicMaterial({ map: signTexture('Laden', { bg: '#345d87', icon: '◉' }), transparent: true }));
   sign.position.set(0, 0.4 + h + 0.55, d / 2 + 0.25); g.add(sign);
   return g;
 }
@@ -189,7 +199,7 @@ export function lab(pal, { dome = false } = {}) {
   doorAt(b, -3.2 + 3.2, d / 2, { ...pal, trim: 0x5d7f99 }, { color: 0x6f8fa6, awning: false });
   b.box(w + 0.1, 0.3, 0.2, 0x5d7f99, 0, 3.6, d / 2 + 0.05);
   finish(g, b, glass);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.95), new THREE.MeshBasicMaterial({ map: signTexture('Labor', { bg: '#4f6f8a', icon: '✦' }) }));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.95), new THREE.MeshBasicMaterial({ map: signTexture('Labor', { bg: '#4f6f8a', icon: '✦' }), transparent: true }));
   sign.position.set(0, 3.9, d / 2 + 0.2); g.add(sign);
   void dome;
   return g;
@@ -302,7 +312,7 @@ export function leagueHall() {
   b.box(4, 5, 0.2, 0x3a2f5a, 0, 3.1, d / 2 + 0.06);
   for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI; glass.sphere(0.28, 0xffe9a8, Math.cos(a) * 3.2, 0.6 + h - 1.2 + Math.sin(a) * 0.5, d / 2 + 0.2, 1, 1, 1, 6); }
   finish(g, b, glass);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.3), new THREE.MeshBasicMaterial({ map: signTexture('Sternenliga', { bg: '#3a2f5a', icon: '★' }) }));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.3), new THREE.MeshBasicMaterial({ map: signTexture('Sternenliga', { bg: '#3a2f5a', icon: '★' }), transparent: true }));
   sign.position.set(0, 0.6 + h + 0.5, d / 2 + 3.25); g.add(sign);
   return g;
 }
@@ -318,7 +328,7 @@ export function gate(pal, label, open = true) {
   b.add(roofGeometry(1.8, 10.4, 1.2, 0.2), pal.roof, matrix(0, 7, 0, 0, Math.PI / 2, 0));
   if (!open) for (let i = -3; i <= 3; i++) b.box(0.18, 5.4, 0.18, 0x5a4636, i * 0.9, 2.7, 0);
   const m = new THREE.Mesh(b.build(), envMaterial()); m.castShadow = true; m.receiveShadow = true; g.add(m);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.1), new THREE.MeshBasicMaterial({ map: signTexture(label, { bg: '#2f4c66' }), side: THREE.DoubleSide }));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.1), new THREE.MeshBasicMaterial({ map: signTexture(label, { bg: '#2f4c66' }), transparent: true, side: THREE.DoubleSide }));
   sign.position.set(0, 5.5, 0.75); g.add(sign);
   g.userData.bars = !open;
   return g;
@@ -377,7 +387,7 @@ export function signpost(text) {
   b.cyl(0.08, 0.1, 1.9, 0x6e4e36, 0, 0.95, 0, 6);
   b.box(1.9, 0.6, 0.12, 0x8a6444, 0, 1.6, 0);
   const m = new THREE.Mesh(b.build(), envMaterial()); m.castShadow = true; g.add(m);
-  const t = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.5), new THREE.MeshBasicMaterial({ map: signTexture(text, { bg: '#6b4a30', font: 40 }), side: THREE.DoubleSide }));
+  const t = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.5), new THREE.MeshBasicMaterial({ map: signTexture(text, { bg: '#6b4a30', font: 40 }), transparent: true, side: THREE.DoubleSide }));
   t.position.set(0, 1.6, 0.07); g.add(t);
   return g;
 }

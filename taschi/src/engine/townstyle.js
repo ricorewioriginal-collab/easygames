@@ -579,6 +579,7 @@ export function townDecor(kind, i, b, glow, x, y, z, a) {
   }
 }
 
+const UP = new THREE.Vector3(0, 1, 0), ONE = new THREE.Vector3(1, 1, 1);
 // Wimpelkette zwischen zwei Punkten (durchhängend), dreieckige Fähnchen
 export function bunting(b, colors, x0, y0, z0, x1, y1, z1, sag = 0.8) {
   const len = Math.hypot(x1 - x0, z1 - z0), n = Math.max(3, Math.round(len / 0.7)), yaw = Math.atan2(x1 - x0, z1 - z0);
@@ -586,8 +587,8 @@ export function bunting(b, colors, x0, y0, z0, x1, y1, z1, sag = 0.8) {
   for (let k = 1; k <= n; k++) {
     const t = k / n, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t, y = y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * sag;
     const mx = (px + x) / 2, my = (py + y) / 2, mz = (pz + z) / 2, seg = Math.hypot(x - px, y - py, z - pz);
-    b.add(new THREE.CylinderGeometry(0.015, 0.015, seg, 3), 0x3a3228, matrix(mx, my, mz, Math.PI / 2 - Math.atan2(y - py, Math.hypot(x - px, z - pz)), yaw, 0));
-    if (k < n) b.add(new THREE.ConeGeometry(0.2, 0.42, 3), colors[k % colors.length], matrix(x, y - 0.24, z, Math.PI, yaw + Math.PI / 2, 0, 1, 1, 0.12));
+    b.add(new THREE.CylinderGeometry(0.015, 0.015, seg, 3), 0x3a3228, new THREE.Matrix4().compose(new THREE.Vector3(mx, my, mz), new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(x - px, y - py, z - pz).normalize()), ONE));   // Schnur genau von Punkt zu Punkt
+    if (k < n) b.add(new THREE.ConeGeometry(0.2, 0.42, 3), colors[k % colors.length], new THREE.Matrix4().compose(new THREE.Vector3(x, y - 0.24, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI, yaw - Math.PI / 2, 0, 'YXZ')), new THREE.Vector3(1, 1, 0.12)));
     px = x; py = y; pz = z;
   }
 }

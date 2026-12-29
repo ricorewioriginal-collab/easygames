@@ -3,7 +3,7 @@ import { h, FocusNav } from './ui.js';
 import { SPECIES } from '../data/species.js';
 import { REGIONS } from '../data/regions.js';
 import { INTRO_SLIDES } from '../data/story.js';
-import { PLAYER_PRESETS, GENDERS, BODY_FOR_GENDER, SKIN_TONES, HAIR_COLORS, OUTFIT_COLORS, HAIR_STYLES, TRAINER_MODELS, TRAINER_COLORS, KK_DEFAULT, KK_SKIN_SWATCH, KK_ACCENTS, KK_BAGS, playerTrainerLook } from '../engine/characters.js';
+import { PLAYER_PRESETS, GENDERS, BODY_FOR_GENDER, TRAINER_MODELS, TRAINER_COLORS, PANTS_COLORS, KK_DEFAULT, KK_BAGS, playerTrainerLook, humanLook } from '../engine/characters.js';
 import { fmtTime } from './menus.js';
 import { logo, sparks } from './brand.js';
 
@@ -82,17 +82,11 @@ export function slotScreen(game) {
 // mode 'new': gender, name and look for a new adventure.
 // mode 'upgrade': the same for an older save (name is pre-filled).
 // mode 'wardrobe': change clothes, hair and body later; resolves null on cancel.
-const CAP_COLORS = [0xd8483a, 0x3a7fd0, 0x2fa07a, 0xf0a030, 0x7d4fa3, 0xe86aa0, 0x2a2d36, 0xf2efe6];
-const PANT_COLORS = [0x34465f, 0x2f3e55, 0x4a3a2a, 0x5a5a62, 0x2a2d36, 0x6a4a3a, 0x3a5a3a, 0xc8b490];
-const GLOVE_COLORS = [null, 0x2fa07a, 0xd8483a, 0x3a7fd0, 0x2a2d36, 0xf2efe6, 0xf0a030];
-const BAG_COLORS = [0xf09a3a, 0xf2c94a, 0x3a7fd0, 0x2fa07a, 0xd8483a, 0x7d4fa3];
 export function creatorScreen(game, { mode = 'new', player = null } = {}) {
   return new Promise(resolve => {
     const start = player?.look && Object.keys(player.look).length ? player.look : null;
     let gender = player?.gender || 'm';
-    let look = start ? { ...start } : { ...playerTrainerLook(gender) };
-    // older saves have no gender yet: start from the new trainer look and keep skin and hair colour
-    if (start && !player?.gender) look = { ...PLAYER_PRESETS.m, skin: start.skin ?? PLAYER_PRESETS.m.skin, hairColor: start.hairColor ?? PLAYER_PRESETS.m.hairColor };
+    let look = start ? (start.zotik ? { ...start } : { ...humanLook(start) }) : { ...playerTrainerLook(gender) };
     let name = player?.name || PLAYER_PRESETS[gender].name;
     delete look.name; delete look.gender;
     const screen = { el: null };
@@ -105,26 +99,22 @@ export function creatorScreen(game, { mode = 'new', player = null } = {}) {
     }));
     const chips = (label, key, values, labels) => row(label, values.map((v, i) => h('button.chip.focusable' + (same(look[key] ?? null, v) ? '.sel' : ''), { onclick: () => { look[key] = v; rerender(); } }, labels[i])));
     // Figur: Mensch oder Zotik, der Fuchs-Abenteurer aus dem Spiel „Zotik“ (eigener Körper, kein Outfit)
-    // Figur: Trainer (eigener Stil aus den KayKit-Abenteurern), Klassisch oder Zotik
-    const figOf = () => look.zotik ? 'zotik' : look.kk ? 'kk' : 'classic';
+    const figOf = () => look.zotik ? 'zotik' : 'mensch';
     const kkModels = () => TRAINER_MODELS.filter(m => gender === 'd' || m[2] === gender);
     const pickFigure = (f) => {
       if (f === figOf()) return;
       const isPreset = !name.trim() || name === 'Zotik' || Object.values(PLAYER_PRESETS).some(p => p.name === name);
       if (f === 'zotik') { look = { zotik: true }; if (isPreset) name = 'Zotik'; }
       else {
-        look = f === 'kk' ? { ...playerTrainerLook(gender) } : { ...PLAYER_PRESETS[gender] }; delete look.name; delete look.gender;
+        look = { ...playerTrainerLook(gender) };
         if (isPreset) name = PLAYER_PRESETS[gender].name;
       }
       rerender();
     };
     const pickGender = (g) => {
       gender = g;
-      if (look.kk) {
-        if (!kkModels().some(m => m[0] === look.kk)) look.kk = KK_DEFAULT[g];
-        if (mode !== 'wardrobe' && !player?.name && (!name.trim() || Object.values(PLAYER_PRESETS).some(p => p.name === name))) name = PLAYER_PRESETS[g].name;
-      } else if (mode === 'wardrobe') look.body = BODY_FOR_GENDER[g];
-      else { look = { ...PLAYER_PRESETS[g] }; delete look.name; delete look.gender; if (!player?.name && (!name.trim() || Object.values(PLAYER_PRESETS).some(p => p.name === name))) name = PLAYER_PRESETS[g].name; }
+      if (!look.zotik && !kkModels().some(m => m[0] === look.mensch)) look = mode === 'wardrobe' ? { ...look, mensch: KK_DEFAULT[g] } : { ...playerTrainerLook(g) };
+      if (mode !== 'wardrobe' && !player?.name && (!name.trim() || Object.values(PLAYER_PRESETS).some(p => p.name === name))) name = PLAYER_PRESETS[g].name;
       rerender();
     };
     const finish = (ok) => {
@@ -140,37 +130,21 @@ export function creatorScreen(game, { mode = 'new', player = null } = {}) {
         h('div.creatorview', {}, h('div.viewport3d', { id: 'creatorview' })),
         h('div', {},
           mode === 'wardrobe' ? h('p.muted', {}, 'Zieh dich um, wie du willst. Deine Taschis erkennen dich trotzdem!') : h('p.muted', {}, look.zotik ? 'Wähle, wer du bist, und gib dir einen Namen.' : 'Wähle, wer du bist, und gib dir einen Namen. Danach kannst du dein Abenteuer-Outfit anpassen.'),
-          row('Figur', [['kk', '🎒 Trainer'], ['classic', 'Klassisch'], ['zotik', '🦊 Zotik']].map(([f, label]) => h('button.chip.focusable' + (figOf() === f ? '.sel' : ''), { onclick: () => pickFigure(f) }, label))),
+          row('Figur', [['mensch', '🎒 Trainer'], ['zotik', '🦊 Zotik']].map(([f, label]) => h('button.chip.focusable' + (figOf() === f ? '.sel' : ''), { onclick: () => pickFigure(f) }, label))),
           look.zotik ? null : row('Ich bin', GENDERS.map(([g, label]) => h('button.chip.focusable' + (gender === g ? '.sel' : ''), { onclick: () => pickGender(g), 'data-autofocus': gender === g ? '' : undefined }, label))),
           mode === 'wardrobe' ? null : row('Name', h('button.chip.focusable.namebtn', { onclick: async () => { const n = await game.ui.textEntry({ title: 'Dein Name', value: name, max: 12, placeholder: 'Dein Name' }); if (n !== null) { name = n || name; rerender(); } } }, '✎ ' + (name || 'Dein Name'))),
-          ...(look.kk ? [
-          h('h3', {}, 'Trainer-Typ'),
-          chips('Typ', 'kk', kkModels().map(m => m[0]), kkModels().map(m => m[1])),
-          sw('Haut', 'skin', KK_SKIN_SWATCH, true),
+          ...(look.zotik ? [h('p.muted', {}, 'Zotik, der Fuchs-Abenteurer: grüner Schal, Lederweste, Schwert auf dem Rücken. Er reist als Taschi-Abenteurer durch die 16 Regionen – und in Sonnenhain wartet etwas, das genauso aussieht wie er …')] : [
+          h('h3', {}, 'Wer bist du?'),
+          chips('Person', 'mensch', kkModels().map(m => m[0]), kkModels().map(m => m[1])),
           h('h3', {}, 'Outfit'),
-          sw('Kleidung', 'outfit', TRAINER_COLORS),
-          sw('Akzent', 'accent', KK_ACCENTS),
-          sw('Brille', 'cap', [...TRAINER_COLORS, null]),
-          sw('Rucksack', 'backpack', [...KK_BAGS, null])] : look.zotik ? [h('p.muted', {}, 'Zotik, der Fuchs-Abenteurer: grüner Schal, Lederweste, Schwert auf dem Rücken. Er reist als Taschi-Abenteurer durch die 16 Regionen – und in Sonnenhain wartet etwas, das genauso aussieht wie er …')] : [
-          h('h3', {}, 'Aussehen'),
-          sw('Haut', 'skin', SKIN_TONES, true),
-          chips('Frisur', 'hair', HAIR_STYLES, ['Kurz', 'Stachelig', 'Zopf', 'Lang', 'Dutt', 'Bob', 'Locken', 'Zöpfe']),
-          sw('Haarfarbe', 'hairColor', HAIR_COLORS, true),
-          chips('Augen', 'lashes', [false, true], ['Schlicht', 'Wimpern']),
-          h('h3', {}, 'Outfit'),
-          chips('Kopf', 'hat', ['trainercap', 'cap', 'beanie', 'beret', 'sunhat', null], ['Abenteuerbrille', 'Kappe', 'Mütze', 'Barett', 'Sonnenhut', 'Keine']),
-          look.hat ? sw(look.hat === 'trainercap' ? 'Stirnband' : 'Kappenfarbe', 'hatColor', CAP_COLORS) : null,
-          look.hat === 'trainercap' ? sw('Brillengläser', 'capFront', [0x8ff0ff, 0xffc86a, 0x9af0a0, 0xff9ac8, 0xc8b0ff, 0xf2efe6]) : null,
-          chips('Oberteil', 'top', ['trainer', 'jacket', 'hoodie', 'vest', 'tshirt', 'dress'], ['Abenteuerjacke', 'Jacke', 'Hoodie', 'Weste', 'Shirt', 'Kleid']),
-          sw('Farbe', 'topColor', OUTFIT_COLORS, true),
-          ['trainer', 'jacket', 'vest', 'uniform'].includes(look.top) ? sw(look.top === 'trainer' ? 'Schultern & Kragen' : 'Akzent', 'accent', CAP_COLORS) : null,
-          look.top === 'trainer' ? sw('Shirt', 'inner', CAP_COLORS) : null,
-          look.top === 'dress' ? null : chips('Unten', 'bottom', ['pants', 'shorts', 'skirt'], ['Hose', 'Shorts', 'Rock']),
-          look.top === 'dress' ? null : sw('Hosenfarbe', 'bottomColor', PANT_COLORS),
-          sw('Handschuhe', 'gloves', GLOVE_COLORS),
-          sw('Schuhe', 'shoes', [0x3a3330, 0xd8483a, 0x3a7fd0, 0xf2efe6, 0x2fa07a, 0xe86aa0]),
-          chips('Gürtel', 'belt', [0x5a4030, 0x2a2d36, 0x3a3048, null], ['Braun', 'Schwarz', 'Lila', 'Keiner']),
-          sw('Rucksack', 'backpack', [...BAG_COLORS, null])]),
+          sw('Oberteil', 'outfit', [null, ...TRAINER_COLORS]),
+          sw('Hose', 'pants', [null, ...PANTS_COLORS]),
+          sw('Schuhe', 'shoes', [null, 0x24262c, 0xe4dfd2, 0xb23a30, 0x5a4030]),
+          TRAINER_MODELS.find(m => m[0] === look.mensch)?.[3] ? null : sw('Cap', 'cap', [null, ...TRAINER_COLORS]),
+          look.cap != null ? sw('Cap vorne', 'capFront', [null, 0xe9e5da, ...TRAINER_COLORS.slice(0, 7)]) : null,
+          sw('Rucksack', 'backpack', [null, ...KK_BAGS]),
+          chips('Brille', 'glasses', [true, null], ['Mit', 'Ohne']),
+          chips('Kapselgürtel', 'belt', [true, false], ['Mit', 'Ohne'])]),
           h('div.optrow', { style: { marginTop: '14px' } },
             mode === 'wardrobe' ? h('button.bigbtn.focusable', { onclick: () => finish(false) }, 'Abbrechen') : null,
             h('button.bigbtn.primary.focusable', { onclick: () => finish(true) }, mode === 'wardrobe' ? '✓ Fertig' : '✓ So starte ich!'))))),

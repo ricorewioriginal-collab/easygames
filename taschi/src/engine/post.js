@@ -51,7 +51,8 @@ void main() {
   c += (texture2D(tBloom1, vUv).rgb * 0.6 + texture2D(tBloom2, vUv).rgb * 0.8) * uBloom;
   c = softShoulder(c * uGain + uLift);                        // warme Lichter, kühle Schatten, weicher Auslauf
   float l = dot(c, vec3(0.299, 0.587, 0.114));
-  c = mix(vec3(l), c, uSat);                                  // Sättigung
+  float vs = (max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))) / max(0.08, max(c.r, max(c.g, c.b))); float gy = smoothstep(0.02, 0.2, min(c.g - c.b, c.g - c.r * 0.72));
+  c = mix(vec3(l), c, uSat * (1.0 - smoothstep(0.42, 0.95, vs) * (0.12 + 0.24 * gy)));   // Sättigung: grelle Töne, vor allem Grün, werden natürlicher
   c = mix(c, c * c * (3.0 - 2.0 * c), (uContrast - 1.0) * 2.4); // Kontrast als S-Kurve: Schwarz und Weiß behalten Zeichnung
   vec2 d = vUv - 0.5; c *= 1.0 - dot(d, d) * uVignette;       // Vignette
   c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;   // gegen Farbstufen im Himmel

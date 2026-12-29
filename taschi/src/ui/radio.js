@@ -23,7 +23,7 @@ export function radioTicker(game) {
   return {
     update(visible) {
       const v = visible && game.radio.on;
-      if (v !== shown) { shown = v; el.classList.toggle('show', v); }
+      if (v !== shown) { shown = v; el.classList.toggle('show', v); if (v && innerWidth <= 1100) { let y = 0; for (const q of document.querySelectorAll('#hud .locbox, #hud .buddy')) { const r = q.getBoundingClientRect(); if (r.height && r.left < innerWidth * 0.5 && r.top < innerHeight * 0.5) y = Math.max(y, r.bottom); } if (y) el.style.top = Math.round(y + 8) + 'px'; } else if (v) el.style.top = ''; }
     }
   };
 }
