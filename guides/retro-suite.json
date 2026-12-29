@@ -4,7 +4,7 @@
   {
    "t": "Worum es geht",
    "p": [
-    "Die Retro Gamesuite ist eine Sammlung aus zwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level und Musik sind neu erfunden, bei den Märchenspielen stehen alte, freie Märchen Pate. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen.",
+    "Die Retro Gamesuite ist eine Sammlung aus einundzwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level und Musik sind neu erfunden, bei den Märchenspielen stehen alte, freie Märchen Pate. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen.",
     "Die Spiele sind auf lange Spielzeit gebaut: viele Level, Pokale, Geschichten mit Spielstand und dauerhafte Verbesserungen."
    ]
   },
@@ -20,13 +20,25 @@
   {
    "t": "Kupferkalle",
    "p": [
-    "Der kleine Kessel-Roboter Kalle entzündet in 21 Gebieten Leuchtfeuer. Gebiet 7 und Gebiet 21 sind Endgegner. Er hat vier Druckpunkte (gegen Endgegner fünf). Kontrolllampen merken sich deinen Fortschritt im Gebiet."
+    "Der kleine Kessel-Roboter Kalle bringt die kalten Feuer der Dampfstadt zurück: fünf Welten mit je fünf Leveln, von den Kupferdächern bis zur Kesselkrone. Das fünfte Level jeder Welt ist ein Endgegner."
    ],
    "list": [
-    "A springt, ein zweites A in der Luft löst den Dampfstoß aus: höher springen und alles direkt darunter wegblasen.",
-    "A danach halten: langsam sinken, solange Restdampf da ist.",
-    "B macht einen Dampfspurt nach vorn, der Gegner wegschiebt. X in der Luft ist der Stampfer, Y halten lässt Kalle rennen.",
-    "40 Zahnräder geben einen Druckpunkt zurück. In jedem Gebiet mit Leuchtfeuer liegt ein blauer Bauplan."
+    "A springt, ein zweites A löst den Dampfstoß aus. Halten: kurz schweben.",
+    "B rollt als Dampfspurt durch Gegner, X in der Luft stampft auf den Boden.",
+    "Y halten lässt Kalle rennen.",
+    "50 Zahnräder geben ein Herz zurück. In jedem Level sind die Buchstaben D-A-M-P-F versteckt."
+   ]
+  },
+  {
+   "t": "Schuppenblitz",
+   "p": [
+    "Pippa Pangolin hat es eilig. 15 Läufe in fünf Welten mit Loopings, Hügeln, Schubplatten und Federpilzen. Jede Welt hat einen freien Lauf, ein Rennen gegen den Käfer Flitz und eine Flucht vor der Staubwelle."
+   ],
+   "list": [
+    "A springt, als Schuppenkugel wirft Pippa Gegner um.",
+    "B halten und loslassen: Wirbelstart aus dem Stand. Beim Laufen rollt B sie zusammen.",
+    "X in der Luft: Luftschub nach vorn.",
+    "Funken schützen vor einem Treffer. 50 im Ziel geben einen Stern."
    ]
   },
   {
@@ -91,6 +103,20 @@
    ]
   },
   {
+   "t": "TASCHI – Die 16 Lichter (Retro-Fassung)",
+   "p": [
+    "Unser großes 3D-Abenteuer als Super-16-Bit-Rollenspiel: Alle Taschis, Häuser und Landschaften sind aus dem modernen Spiel gerendert. Du ziehst durch 16 Gebiete, fängst Taschis im hohen Gras und weckst in jeder Arena ein Licht. Erst dann öffnet sich die Lichtschranke im Osten.",
+    "Das moderne TASCHI in 3D öffnest du direkt aus dem Titelmenü dieses Spiels."
+   ],
+   "list": [
+    "A: ansprechen, Truhe öffnen, Haus betreten, bestätigen",
+    "B: zurück, beim Laufen halten zum Rennen",
+    "X: Menü mit Team, Beutel, Pension, Taschibuch, Reisen und Speichern",
+    "Heilstube mit Herz: heilt kostenlos und merkt sich den Ort",
+    "Laden: Bälle, Tränke und Lichtfunken"
+   ]
+  },
+  {
    "t": "Brausebande",
    "p": [
     "In 40 Räumen und fünf Welten stellst du Brauseflaschen ab, die über Kreuz sprühen. Drei Kronkorken öffnen die Tür. Jeder achte Raum gehört dem Klebkönig. Dazu gibt es die Brauseschlacht mit vier Banden bis zu drei Siegen, auch zu zweit."
@@ -148,34 +174,36 @@
   {
    "t": "Fünf Hüpfspiele: gemeinsam",
    "p": [
-    "Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater haben je fünf Welten mit fünf Leveln, zusammen 125. Das fünfte Level jeder Welt ist ein Endgegner. Dazwischen gibt es Flugstrecken und Klettertürme. Tapir & Tukan hat eigene Level mit wechselnden Aufgaben."
+    "Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater haben je fünf Welten mit fünf Leveln, zusammen 125. Das fünfte Level jeder Welt ist ein Endgegner. Dazwischen gibt es Türme, Tauchgänge, Fahrten, dunkle Gänge und mehr."
    ],
    "list": [
     "A springt, länger drücken springt höher. Y halten: rennen.",
     "Auf Köpfe springen klappt, nur nicht bei Stachelwesen.",
     "In jedem Level sind fünf Buchstaben versteckt.",
-    "50 Sammelstücke geben ein Herz zurück."
+    "50 Sammelstücke geben ein Herz zurück.",
+    "Endgegner triffst du, wenn sie taumeln: auf den Kopf springen."
    ]
   },
   {
    "t": "Schneiderlein",
    "p": [
-    "Ein Hüpfabenteuer nach den Brüdern Grimm, vom Knusperwald bis ins Riesengebirge."
+    "Ein Hüpfabenteuer nach den Brüdern Grimm, vom Knusperwald bis ins Riesengebirge. Mit Lianen, Türmen, Schneesturm, Karrenfahrt und einem Riesen, der kegelt."
    ],
    "list": [
-    "B wirft die Garnrolle, sie kommt zurück.",
-    "Nach sieben Gegnern: X für Sieben auf einen Streich."
+    "A springt, in der Luft noch einmal.",
+    "B wirft die Garnrolle, sie kommt am Faden zurück.",
+    "X in der Luft stampft auf den Boden und trifft alles ringsum."
    ]
   },
   {
    "t": "Wunderlampe",
    "p": [
-    "Eine Reise nach dem Märchen aus 1001 Nacht, von den Basargassen bis in die Sturmwüste. Auf dem Teppich fliegst du in alle Richtungen."
+    "Eine Reise nach dem Märchen aus 1001 Nacht, von den Basargassen bis in die Sturmwüste. Mit Minarett, versunkenem Brunnen, Floßfahrt, Goldlore und Palastgärten bei Nacht."
    ],
    "list": [
-    "A in der Luft halten: gleiten.",
+    "A springt, in der Luft noch einmal. Halten lässt dich kurz gleiten.",
     "B schlägt mit dem Tuch und wehrt Geschosse ab.",
-    "Nach sieben Gegnern ruft X den Lampengeist: sieben Sekunden unverwundbar."
+    "X in der Luft ist der Sturzflug auf Gegner."
    ]
   },
   {
@@ -194,18 +222,18 @@
   {
    "t": "Flocke",
    "p": [
-    "Ein Schaf will ein Stern werden. Das sanfteste der Hüpfspiele, gut für den Anfang."
+    "Ein Schaf will ein Stern werden. Das sanfteste der Hüpfspiele mit sechs Herzen, gut für den Anfang. Fünf Traumwelten von der Wattewiese bis zur Sternenbrücke."
    ],
    "list": [
-    "A in der Luft halten: kurz nach oben schweben. Das füllt sich bei jeder Landung auf.",
-    "B wirft einen Wollball.",
-    "Nach sieben Gegnern gibt X Traumglanz: sieben Sekunden unverwundbar."
+    "A springt, in der Luft noch einmal. Halten lässt Flocke kurz schweben.",
+    "B wirft einen Wollball, der über den Boden hüpft.",
+    "X in der Luft plumpst auf den Boden und trifft alles ringsum."
    ]
   },
   {
    "t": "Knopftheater",
    "p": [
-    "Bühnenarbeiter Otto Otter stolpert durch fünf Akte einer Vorstellung."
+    "Bühnenarbeiter Otto Otter stolpert durch fünf Akte einer Vorstellung, von der großen Bühne über das Papiermeer bis zum Galaabend."
    ],
    "list": [
     "A springt, in der Luft noch einmal. B schwingt den Hammer.",
@@ -270,7 +298,7 @@
   {
    "t": "Speichern, Sterne und Erfolge",
    "p": [
-    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt 26 Erfolge, die auch auf der Erfolge-Seite erscheinen."
+    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt 27 Erfolge, die auch auf der Erfolge-Seite erscheinen."
    ]
   }
  ],
@@ -310,19 +338,19 @@
     "Verklemmte Steinblöcke in Moorlicht: Raum verlassen und wieder betreten.",
     "Tiefe Feger lassen sich im Stehen nicht blocken.",
     "In den Hüpfspielen auf Stachelwesen springen: Nimm dafür den B-Angriff.",
-    "Endgegner der Hüpfspiele angreifen, bevor Sterne um ihren Kopf kreisen."
+    "Endgegner der Hüpfspiele angreifen, bevor sie taumeln."
    ]
   }
  ],
  "loesung": [
   {
-   "t": "Kupferkalle: Gebiete und Endgegner",
+   "t": "Kupferkalle: Welten und Endgegner",
    "list": [
-    "Reihenfolge: Dachgassen, Uhrturm, Glasgarten, Moosmaschine, Frostwerk, Eisschlot, Der Große Rost, Hafenkräne, Nebelspeicher, Orchideenrohr, Pilzkessel, Rutschwerk, Polarturbine, Schlackenfeld, Gießerei, Mondbahnhof, Tropendampf, Gletscherlok, Hochofen Neun, Kesselkrone, Weißglut.",
-    "Baupläne liegen auf der oberen von zwei Bühnen. Spring auf die untere und von dort mit Dampfstoß weiter.",
-    "Hohe Stufen direkt nach einem Ventil schaffst du nur mit dessen Luftstrom.",
-    "Der Große Rost verträgt sechs Treffer. Spring über ihn und löse den Dampfstoß auf dem Deckel aus. Nach seinem Sprung laufen Wellen am Boden: hüpfen.",
-    "Weißglut verträgt zehn Treffer und ist schneller. Der Weg zum Sieg ist derselbe: über ihn springen, Dampfstoß auf den Deckel."
+    "Welten: Kupferdächer, Glasgarten, Frostwerk, Hochofen, Kesselkrone.",
+    "Endgegner: Der Große Rost, Die Moosmaschine, Frostlok Nordwind, Schlackenschlot, Weißglut.",
+    "Der Große Rost taumelt, wenn er gegen die Wand rennt. Dann auf den Deckel springen.",
+    "Frostlok Nordwind springt dreimal und taumelt danach. Über die Wellen am Boden hüpfen.",
+    "Weißglut stürzt von oben herab, läuft einmal quer durch den Raum und taumelt am Rand."
    ]
   },
   {
@@ -375,6 +403,31 @@
    ]
   },
   {
+   "t": "TASCHI Retro: Arenen der Reihe nach",
+   "p": [
+    "Die Zahl ist die Stufe der Leitung. Mit einem Team auf etwa derselben Stufe und vier bis sechs Taschis klappt es gut. Notwehr trifft jeden Gegner, auch wenn sonst keine Attacke wirkt."
+   ],
+   "list": [
+    "Moostal: Fels-Fiete, Stufe 8",
+    "Korallküste: Perla, Stufe 11",
+    "Funkenfeld: Käpt’n Watt, Stufe 14",
+    "Blütenhain: Blüte, Stufe 17",
+    "Käferwald: Forscher Nilo, Stufe 19",
+    "Sturmklippe: Jette vom Team Funke, Stufe 21",
+    "Glutland: Kapitän Rumo, Stufe 24",
+    "Sternenau: Meisterin Aurelia, Stufe 27",
+    "Nebelmoor: Kira vom Nebelpass, Stufe 30",
+    "Frosttal: Rokko vom Gletscher, Stufe 32",
+    "Wipfelreich: Taro vom Waldturm, Stufe 34",
+    "Donnersteppe: Mira vom Sturmfeld, Stufe 36",
+    "Kristallberg: Nona der Kristallhöhle, Stufe 38",
+    "Mondbucht: Lio der Mondbucht, Stufe 40",
+    "Sonnenhöhe: Sora vom Sonnenplateau, Stufe 42",
+    "Himmelskrone: Großmeisterin Aurelia, Stufe 45",
+    "Legenden: Sturmkron im Nebelmoor, Auraflamme in der Donnersteppe, Zotik in der Himmelskrone"
+   ]
+  },
+  {
    "t": "Endgegner der Hüpfspiele",
    "list": [
     "Schneiderlein: Die Knusperhexe, Räuberhauptmann, Der Eisriese, Rumpelstilz, Der große Riese.",
@@ -382,7 +435,7 @@
     "Tapir & Tukan: Kaiman Knirsch, Orchidea Schnapp, Der Steinwächter, Laternenspinne, Glutkrabbe Magmar.",
     "Flocke: Brummbär Bauz, Gräfin Gugelhupf, Kraken Kunterbunt, Die Schlafmütze, Mondfürst Gähn.",
     "Knopftheater: Der Pappdrache, Mottenkönig, Kapitän Kulisse, Das Phantom, Impresario Knopf.",
-    "Bei allen gilt: ausweichen, warten bis Sterne um den Kopf kreisen, dann treffen."
+    "Bei allen gilt: ausweichen, warten bis sie taumeln, dann treffen."
    ]
   },
   {

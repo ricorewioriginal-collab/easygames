@@ -3,7 +3,7 @@
 import json, os, random, sys
 import numpy as np
 from PIL import Image, ImageFilter, ImageDraw
-E = '/tmp/env/'; I = json.load(open(E + 'index.json')); OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../retro-suite/gfx/tapir/')
+E = '/tmp/env/'; I = json.load(open(E + 'index.json')); OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../retro-suite/gfx/', os.environ.get('SPIEL', 'tapir'), '')
 C = {}; H = 330
 def col(h): return np.array([int(h[i:i+2], 16) for i in (1, 3, 5)], float)
 def spr(n, f=0):
@@ -298,5 +298,68 @@ def boeden():
     ground('dschungel', 'erde', 3, k_gras('#2a6a1a', '#a0e048', lambda L: [L.put('bluete', L.r.uniform(0, 512), 24, L.r.uniform(.4, .6), i) for i in range(9)])); ground('wipfel', 'rinde', 5, k_moos); ground('tempel', 'quader', 7, k_stein); ground('grotte', 'hoehle', 9, k_fels('#2a5468', '#8ae0e0', g_grotte)); ground('wasser', 'sand', 11, k_sand); ground('vulkan', 'basalt', 13, k_fels('#4a2a30', '#c88a78', g_vulkan))
     for n in ('steg', 'dorn'): im = Image.open(E + n + '.png').convert('RGBA'); quant(im).save(OUT + n + '.webp', lossless=True, method=6)
     q = I['ranke']; spr('ranke').save(OUT + 'ranke.webp', lossless=True, method=6)
+def szene(name, himmel, dunst, ebenen, boden=None, sonne=None, wolken=None, ton='#ffffff'):   # Kurzform: ebenen = 3 Listen aus (Baustein, Anzahl, Fuß y, Größe, Tönung, Drehung)
+    sky(name, himmel, sonne, clouds=wolken, seed=len(name) * 7); s0 = sum(map(ord, name))
+    for k, (w, d) in enumerate(((720, .58), (960, .30), (1200, .10))):
+        L = Layer(w, s0 + k, dunst, d, ton)
+        for q in ebenen[k]:
+            n, z, y, sc, t, rot = (list(q) + [None, 0])[:6] if len(q) < 6 else q
+            if n == 'laub': L.leaves(0, w, y - 40, y, z, sc, tint=t); continue
+            if n == 'boden': L.fill(y, t); continue
+            for i in range(z): L.put(n, (i + .5) * w / z + L.r.uniform(-.25, .25) * w / z, y + L.r.uniform(-5, 5), sc * L.r.uniform(.85, 1.15), i, rot or 0, i % 2, tint=t)
+        L.shade(1.05, .78); L.save(name + str(k + 1))
+def faerben(neu, alt, c, k=None, st=1.0):   # vorhandene Bodentextur und Kante umfärben
+    T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../retro-suite/gfx/tapir/')
+    for art, f in (('boden_', c), ('kante_', k or c)):
+        a = np.asarray(Image.open(T + art + alt + '.webp').convert('RGBA')).astype(float); g = a[..., :3].mean(2, keepdims=True) / 118; a[..., :3] = np.clip((a[..., :3] * (1 - st) + g * col(f) * st), 0, 255); Image.fromarray(a.astype('uint8')).save(OUT + art + neu + '.webp', lossless=True, method=6)
+def schneider():
+    szene('knusper', ['#5a3a7a', '#c87a8a', '#ffd0a0'], '#d8a0a0', [[('tanne', 14, 290, .8), ('boden', 0, 280, 1, '#5a6a4a')], [('haus', 3, 296, .9), ('tanne', 6, 306, 1.2), ('zucker', 8, 300, .9), ('boden', 0, 296, 1, '#4a5a34')], [('tanne', 5, 336, 1.7), ('zucker', 6, 326, 1.4), ('busch', 9, 332, .8)]], sonne=(360, 120, 180, '#ffe8c0', 20), wolken=('#ffb0a0', 90, 70))
+    szene('raeuber', ['#0c1430', '#20385a', '#4a6a70'], '#30506a', [[('stamm', 14, 336, .6)], [('stamm', 6, 340, 1), ('tanne', 7, 316, 1.1), ('haus', 1, 304, .9), ('laub', 60, 330, .9)], [('stamm', 4, 350, 1.6), ('fels', 5, 332, .9), ('farn', 12, 330, 1.1)]], sonne=(110, 70, 150, '#e0e8ff', 18), ton='#c8d4ff')
+    szene('holle', ['#7ab0e0', '#c8e0f8', '#fff0f0'], '#d8e8f8', [[('fels', 9, 290, 2, '#a8c0e0'), ('tanne', 12, 290, .7, '#b8d0e0')], [('haus', 2, 300, .8, '#c0c8e0'), ('tanne', 9, 310, 1.2, '#c8dcf0'), ('boden', 0, 300, 1, '#d8e4f4')], [('tanne', 5, 336, 1.8, '#c0d8f0'), ('fels', 5, 334, .9, '#b8cce4')]], wolken=('#ffffff', 90, 110))
+    szene('dornen', ['#3a2a5a', '#a05a7a', '#f0a090'], '#a07090', [[('burg', 5, 300, .7), ('laub', 60, 290, .6, '#6a5a6a')], [('burg', 4, 330, 1), ('fels', 6, 312, 1), ('laub', 70, 320, .8, '#5a6a4a')], [('burg', 2, 350, 1.5), ('duenn', 9, 336, 1, '#5a4a3a', 0), ('ranke', 14, 200, 1), ('busch', 8, 334, .9), ('bluete', 22, 322, 1)]], sonne=(350, 150, 200, '#ffd0a0', 22))
+    szene('riesen', ['#2a6ab0', '#90c8f0', '#f0f4e8'], '#b8d0e4', [[('fels', 9, 270, 2.6, '#8a98a8'), ('burg', 1, 200, .5)], [('fels', 7, 310, 1.9, '#9a9080'), ('tanne', 6, 300, .8)], [('fels', 6, 336, 1.7, '#8a7a64'), ('busch', 6, 332, .8), ('tanne', 3, 336, 1.4)]], wolken=('#ffffff', 80, 90))
+    faerben('knusper', 'grotte', '#a8662e', '#f4e4e0'); faerben('raeuber', 'dschungel', '#7a6048', '#5a8a4a', .5); faerben('holle', 'vulkan', '#90b4dc', '#f4faff'); faerben('dornen', 'tempel', '#8a7a90', '#a898a8', .7); faerben('riesen', 'vulkan', '#9a8468', '#8ab05a')
+def figur_faerben(neu, alt, c, st=.75, quelle='tapir'):   # Figurenstreifen umfärben (gleiche Bewegung, andere Art)
+    T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../retro-suite/gfx/'); a = np.asarray(Image.open(T + quelle + '/' + alt + '.webp').convert('RGBA')).astype(float); g = a[..., :3].mean(2, keepdims=True) / 105; a[..., :3] = np.clip(a[..., :3] * (1 - st) + g * col(c) * st, 0, 255); Image.fromarray(a.astype('uint8')).save(OUT + neu + '.webp', lossless=True, method=6); J = json.load(open(OUT + 'index.json')); J[neu] = json.load(open(T + quelle + '/index.json'))[alt]; json.dump(J, open(OUT + 'index.json', 'w'))
+def lampe():
+    szene('basar', ['#3a78c0', '#a8d8e8', '#fff0c8'], '#e8d4b0', [[('palast', 6, 290, .7)], [('palast', 2, 300, .9), ('zelt', 5, 300, .9), ('palmstamm', 4, 300, .6)], [('zelt', 5, 334, 1.5), ('busch', 5, 332, .5)]], sonne=(120, 60, 170, '#fff8d0', 18))
+    szene('oase', ['#e87a4a', '#ffb870', '#ffe8b0'], '#f0b890', [[('fels', 6, 262, 2.2, '#d8a878'), ('palast', 2, 260, .4)], [('laub', 60, 300, .8), ('zelt', 2, 296, .7), ('fels', 5, 300, .8, '#c89868')], [('laub', 40, 330, 1), ('farn', 12, 332, 1.1), ('fels', 4, 336, 1.2, '#b88858')]], sonne=(350, 130, 220, '#fff0b8', 30))
+    szene('schatz', ['#1a1024', '#3a2038', '#5a3420'], '#5a3428', [[('saeule', 7, 300, .9, '#8a6a5a'), ('schatz', 5, 290, .8)], [('saeule', 5, 326, 1.2, '#a88060'), ('schatz', 5, 312, 1.2)], [('saeule', 3, 340, 1.7, '#8a6a50'), ('schatz', 4, 332, 1.5)]])
+    szene('palast', ['#0a1040', '#2a3a80', '#6a6ab0'], '#4a5a98', [[('palast', 5, 290, .8)], [('palast', 3, 312, 1.2), ('laub', 40, 320, .7)], [('saeule', 6, 336, 1.4, '#a8b0d8'), ('busch', 6, 332, .8), ('bluete', 18, 318, 1)]], sonne=(330, 70, 180, '#f0f0ff', 22), ton='#d0d8ff')
+    szene('sturm', ['#6a3a28', '#b86a38', '#e8a860'], '#d89858', [[('tempel', 2, 280, .8, '#c89868'), ('fels', 7, 274, 2, '#c88858')], [('saeule', 5, 316, 1, '#d8a870'), ('kopfstatue', 2, 312, .9, '#c89860')], [('fels', 7, 336, 1.5, '#a87848'), ('saeule', 2, 340, 1.5, '#b88a58')]], wolken=('#f0b070', 110, 120))
+    faerben('basar', 'tempel', '#d8b07a', '#f0d8a8', .8); faerben('oase', 'dschungel', '#c89a5a', '#a8b848', .7); faerben('schatz', 'vulkan', '#8a5a48', '#f0b840'); faerben('palast', 'tempel', '#6a88c0', '#d8e0f8', .85); faerben('sturm', 'wasser', '#c88a4a', '#f0c880', .85)
+    figur_faerben('boss1', 'boss4', '#c87838', .6); figur_faerben('skorpion', 'krabbe', '#a87828', .7); figur_faerben('sandschlange', 'schlange', '#d8a858', .7)
+def flocke():
+    szene('wiese', ['#7ac0f0', '#c0e8ff', '#ffe8f0'], '#d0e8f0', [[('wolke', 7, 200, .8), ('sternbaum', 9, 290, .6), ('laub', 50, 288, .7, '#a0d8a0')], [('sternbaum', 6, 306, 1), ('busch', 8, 306, .8, '#a8e0a0')], [('sternbaum', 3, 336, 1.6), ('bluete', 40, 320, 1.3), ('busch', 7, 332, .7)]], sonne=(120, 60, 160, '#fffbe0', 20))
+    szene('zucker', ['#ff9ac0', '#ffc8d8', '#fff0e0'], '#ffd0dc', [[('muffin', 9, 290, .8), ('wolke', 5, 170, .7, '#ffd0e0')], [('muffin', 5, 306, 1.3), ('zucker', 9, 300, 1)], [('zucker', 6, 334, 1.7), ('muffin', 3, 336, 1.7)]])
+    szene('seifen', ['#60d0d8', '#a0e8e0', '#e0fff0'], '#b8f0f0', [[('wolke', 9, 270, 1.1, '#c0f0f8')], [('wolke', 6, 306, 1.3, '#e0ffff'), ('koralle', 9, 300, .9)], [('koralle', 9, 330, 1.4), ('wolke', 4, 336, 1.2)]], wolken=('#ffffff', 80, 90))
+    szene('schlummer', ['#141048', '#3a2a80', '#8a5aa8'], '#5a4a98', [[('sternbaum', 11, 294, .8)], [('sternbaum', 7, 316, 1.2), ('leuchtpilz', 9, 306, .8)], [('sternbaum', 4, 344, 1.9), ('leuchtpilz', 7, 328, 1.3), ('farn', 9, 330, 1, '#8a8ae0')]], sonne=(350, 70, 190, '#fff0c0', 24), ton='#d8ccff')
+    szene('sterne', ['#080828', '#1a1858', '#4a3a98'], '#3a3a88', [[('kristall', 9, 290, .8), ('wolke', 6, 300, 1, '#8a8ad8')], [('wolke', 6, 316, 1.3, '#b0a8f0'), ('kristall', 7, 300, 1.2)], [('wolke', 5, 340, 1.6, '#d8d0ff'), ('kristall', 5, 326, 1.5)]], wolken=('#6a4ab0', 120, 120))
+    faerben('wiese', 'dschungel', '#d8a8a0', '#90d870', .7); faerben('zucker', 'vulkan', '#b86a4a', '#ffc8dc'); faerben('seifen', 'grotte', '#58b8c8', '#f0ffff'); faerben('schlummer', 'dschungel', '#6a5aa0', '#7a8ae0', .85); faerben('sterne', 'vulkan', '#4a4aa8', '#ffe8a0')
+    figur_faerben('traumigel', 'igel', '#e88ac0', .7); figur_faerben('mondmotte', 'flederhund', '#a8a0f0', .7)
+def theater():
+    szene('buehne', ['#1a0a18', '#5a1a28', '#a84a30'], '#7a3030', [[('kulisse', 8, 290, .9)], [('kulisse', 5, 306, 1.2), ('vorhang', 4, 330, .95)], [('vorhang', 5, 334, 1.1), ('spot', 5, 332, .9)]], sonne=(240, 130, 220, '#ffd890', 0))
+    szene('lager', ['#141018', '#2a2430', '#4a3a3a'], '#4a3c40', [[('saeule', 5, 300, .8, '#6a5a58'), ('kulisse', 7, 296, .8, '#a89a90')], [('kulisse', 4, 312, 1.1), ('fels', 5, 312, .8, '#8a6a4a'), ('kopfstatue', 2, 312, .9)], [('kulisse', 3, 334, 1.5), ('spot', 4, 332, 1.2), ('zucker', 3, 332, 1.3)]])
+    szene('meer', ['#1a5a9a', '#5aa8d8', '#f0d8a8'], '#80b0d0', [[('kulisse', 6, 280, .8, '#80b0e0'), ('wolke', 5, 150, .8)], [('koralle', 9, 306, 1), ('vorhang', 3, 330, .95, '#5a80d0')], [('koralle', 7, 330, 1.5), ('vorhang', 3, 334, 1.1, '#4a70c0'), ('spot', 3, 332, .9)]])
+    szene('schatten', ['#08080e', '#1a1a2c', '#3a3a58'], '#2a2a44', [[('burg', 6, 300, .7, '#585878')], [('burg', 4, 330, 1, '#484868'), ('duenn', 9, 336, 1, '#3a3a50')], [('duenn', 7, 340, 1.4, '#2a2a3a'), ('ranke', 12, 200, 1, '#3a3a50'), ('spot', 4, 332, 1)]], sonne=(330, 90, 240, '#d8d8ff', 34))
+    szene('gala', ['#2a0a30', '#7a2a5a', '#ffb860'], '#a04a60', [[('palast', 5, 290, .8, '#c88a90'), ('vorhang', 5, 330, .8)], [('vorhang', 6, 330, 1, None), ('muffin', 4, 304, .9)], [('vorhang', 4, 334, 1.15), ('spot', 6, 330, 1)]], sonne=(240, 110, 260, '#ffe8a0', 0))
+    faerben('buehne', 'wipfel', '#a8683a', '#e8b050', .85); faerben('lager', 'tempel', '#6a5a5a', '#a89080', .8); faerben('meer', 'wipfel', '#5a88b8', '#a8e0f0', .85); faerben('schatten', 'vulkan', '#3a3a50', '#9090b0'); faerben('gala', 'tempel', '#a83a48', '#ffd070', .85)
+    figur_faerben('papierkrabbe', 'krabbe', '#e8b890', .8); figur_faerben('motte', 'flederhund', '#d8c8a0', .8); figur_faerben('nadelkissen', 'igel', '#e84a5a', .7); figur_faerben('aufziehfrosch', 'frosch', '#d8a040', .7)
+def kalle():
+    szene('daecher', ['#3a2a5a', '#c8607a', '#ffb878'], '#c08080', [[('schlot', 11, 330, .6), ('palast', 4, 300, .6, '#a87a80')], [('schlot', 6, 340, .9), ('zahnrad', 5, 300, .7), ('burg', 2, 330, .8, '#a88078')], [('schlot', 3, 350, 1.3), ('dampfkessel', 5, 332, .9)]], sonne=(340, 140, 210, '#ffe0a0', 24), wolken=('#e08a8a', 90, 90))
+    szene('glas', ['#4aa8a0', '#a8e0c0', '#f0ffd0'], '#b8e0c8', [[('laub', 90, 290, .7), ('schlot', 6, 330, .6, '#80a890')], [('palmstamm', 6, 320, .9), ('laub', 80, 300, .9), ('dampfkessel', 3, 306, .9)], [('zahnrad', 4, 330, .9), ('laub', 60, 330, 1.1), ('farn', 14, 330, 1.2), ('ranke', 14, 190, 1)]], sonne=(120, 60, 180, '#ffffe0', 18))
+    szene('frost', ['#1a3a6a', '#5a90c0', '#d8f0ff'], '#a0c8e0', [[('schlot', 8, 330, .6, '#a0b8d8'), ('tanne', 9, 296, .6, '#c0d8f0')], [('dampfkessel', 5, 306, 1, '#90a8c8'), ('zahnrad', 5, 300, .8, '#a0b8d8')], [('schlot', 3, 350, 1.3, '#90a8c8'), ('kristall', 7, 326, .9), ('tanne', 3, 336, 1.3, '#d0e8ff')]], wolken=('#e0f0ff', 80, 80))
+    szene('glut', ['#1a0a10', '#5a1a18', '#d85a20'], '#7a3020', [[('schlot', 9, 330, .7, '#6a4040'), ('dampfkessel', 5, 290, .7)], [('dampfkessel', 5, 312, 1.2), ('zahnrad', 6, 296, .9, '#8a5a40'), ('basalt', 5, 316, .8)], [('schlot', 3, 350, 1.4, '#5a3a38'), ('zahnrad', 4, 334, 1.2, '#6a4a40'), ('basalt', 4, 336, 1.1)]])
+    szene('krone', ['#141a3a', '#4a4a8a', '#e8a8a0'], '#7a70a0', [[('wolke', 8, 290, 1, '#c8a8c8'), ('schlot', 7, 340, .7, '#8a80a8')], [('zahnrad', 7, 310, 1.3), ('schlot', 4, 340, 1)], [('dampfkessel', 5, 334, 1.3), ('zahnrad', 4, 336, 1.4), ('wolke', 4, 340, 1.2, '#e8c8d0')]], sonne=(120, 90, 200, '#fff0d8', 24))
+    faerben('daecher', 'tempel', '#a85a48', '#d8906a', .85); faerben('glas', 'dschungel', '#8a7a50', '#70c060', .5); faerben('frost', 'vulkan', '#6a90b8', '#e8f8ff'); faerben('glut', 'vulkan', '#6a4848', '#c87850', .5); faerben('krone', 'tempel', '#8a7098', '#e8c070', .85)
+    figur_faerben('blechkaefer', 'kaefer', '#a8b0c0', .8); figur_faerben('rostkrabbe', 'krabbe', '#b86a3a', .7); figur_faerben('messingmotte', 'flederhund', '#d8a850', .75); figur_faerben('dornkugel', 'igel', '#9098a8', .8); figur_faerben('federfrosch', 'frosch', '#58b8a8', .7)
+def gassen():
+    A = [(['#4a3a7a', '#c86a7a', '#ffc88a'], None, '#b08a78', ('obststand',)), (['#1a3a5a', '#4a8aa8', '#c8e8d8'], '#8aa8b8', '#7a8a90', ('steg',)), (['#2a2030', '#5a3a3a', '#a8683a'], '#a07a60', '#7a6a60', ('dampfkessel',)), (['#0c1a24', '#1f3a3a', '#4a6a4a'], '#5a8070', '#50685a', ('fels',)), (['#1a0c3a', '#6a2a7a', '#ff8ab8'], '#d878b0', '#8a6a98', ('zelt', 'zucker')), (['#141a3a', '#3a4a7a', '#8a9ac8'], '#6a78a8', '#5a6488', ('spot',)), (['#2a1810', '#6a3a20', '#d8963a'], '#b8783a', '#8a6a48', ('dampfkessel', 'obststand')), (['#1a1030', '#4a2a5a', '#d8a85a'], '#c8a060', '#a88a68', ('saeule', 'busch'))]
+    for i, (h, t, bd, extra) in enumerate(A):
+        sky('gasse%d' % i, h, (350, 90, 170, h[2], 0), clouds=(h[2], 70, 70), seed=40 + i); L = Layer(720, 300 + i, h[1], .55); [L.put('stadthaus', k * 80 + 30, 190 + L.r.uniform(0, 20), .62, L.r.randrange(4), tint=t) for k in range(9)]; L.shade(1, .9); L.save('gasse%d1' % i)
+        L = Layer(960, 320 + i, h[1], .04); [L.put('stadthaus', k * 160 + 80, 176, .98, (k * 3 + i) % 4, tint=t if (k + i) % 2 else None) for k in range(6)]; [L.put(extra[k % len(extra)], k * 240 + 200, 184, .62, k) for k in range(4)]; [L.put('laterne', k * 320 + 6, 188, .95) for k in range(3)]
+        T = np.asarray(small(tex('quader', 60 + i), 480, 200)).astype(float); a = np.asarray(L.im.crop((0, 0, 960, 270))).copy()
+        for y in range(172, 270): v = int(((y - 172) / 98) ** .8 * 199); c = np.tile(T[v], (2, 1)); g = c.mean(1, keepdims=True) / 110; a[y, :, :3] = np.where((a[y, :, 3:] > 0) & (y < 186), a[y, :, :3], np.clip(g * col(bd) * (.72 + (y - 172) / 98 * .5), 0, 255)); a[y, :, 3] = 255
+        a[172:174] = np.where(a[172:174] > 0, a[172:174] * .6, 0).astype('uint8'); a[172:174, :, 3] = 255; quant(Image.fromarray(a)).save(OUT + 'gasse%d2.webp' % i, lossless=True, method=6)
 if __name__ == '__main__':
     for f in (sys.argv[1:] or ['dschungel', 'wipfel', 'tempel', 'halle', 'grotte', 'wasser', 'vulkan', 'fluss', 'urwald', 'krone', 'mine', 'schlund', 'vorn', 'boeden', 'packen']): globals()[f](); print(f)
