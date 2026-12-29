@@ -473,6 +473,7 @@ function initHost() {
     if (omaRun) cpool.sort((a, b) => (OMA.is(CHARS[a]) ? 1 : 0) - (OMA.is(CHARS[b]) ? 1 : 0));
     for (let b = 0; specs.length < total; b++) { const lg = pool[b % pool.length]; const ch = cpool.length ? cpool.pop() : Math.floor(Math.random() * CHARS.length); specs.push({ name: CHARS[ch].name, logo: lg, char: ch, kart: omaRun && OMA.is(CHARS[ch]) && rollK >= 0 ? rollK : Math.floor(Math.random() * KARTS.length), human: false, skill: save.skill }); }
     if (save.duo || coop) specs.forEach((sp, i) => { const gn = gun.find(g => g.ki === i); sp.co = gn && gn.p.char != null && gn.p.char !== sp.char ? gn.p.char : sp.human ? (i === 0 && !(players[0] && players[0].conn) ? coOf(sp.char) : (sp.char + 7) % CHARS.length) : (cpool.length ? cpool.pop() : (sp.char + 11) % CHARS.length); sp.sp = spOf(sp.char); sp.sp2 = spOf(sp.co); });
+    if (window.KRTT && !bt && !tt) KRTT.vor(specs, drivers.length);
     GP = { specs, tt, free, cc: tt || free ? 2 : (save.cc == null ? 2 : save.cc), race: 0, pts: specs.map(() => 0), gp: save.rmode === 'gp' && !tt, order: bt ? [TR[save.arena] && TR[save.arena].arena ? save.arena : TR.findIndex(t => t.arena)] : save.rmode === 'gp' && !tt ? Track.CUPS[save.cup].tracks.slice() : [save.track], multi, battle: bt ? (save.bmode || 'ball') : null, teams: bt && save.bteam, drivers, gun };
     startRace();
   }
@@ -488,7 +489,7 @@ function initHost() {
     nVp = Math.min(4, R.vis.length); $('tbar').classList.toggle('mid', nVp > 1); View.resize(innerWidth, innerHeight, nVp); View.setupRace(S, R.vis.slice(0, 4)); ghostLoad(); buildHud(); buildMap();
     humans.forEach(p => { if (p.conn && p.view) sendRace(p); }); R.gun.forEach(g => { g.p.input = { s: 0, g: 0, b: 0, d: 0, i: 0 }; g.p.itemPending = 0; if (g.p.conn && g.p.view) sendRace(g.p, g.ki); });
     document.body.classList.add('racing'); themeCol(R && R.tr && R.tr.def.sky ? R.tr.def.sky[0] : null); $('menu').hidden = true; $('res').hidden = true; $('hud').hidden = false; $('tbar').hidden = false; AUD.bed('race', GP.battle ? 'battle' : tr.def); RADIO.resume();
-    const raceLoad = $('raceLoad'); raceLoad.hidden = false; raceLoad.querySelector('.race-load-title').textContent = TR[tIdx].name; raceLoad.querySelector('.race-load-sub').textContent = GP.battle ? 'BATTLE · ' + BNAME[GP.battle].toUpperCase() : GP.free ? 'FREIES FAHREN' : GP.gp ? Track.CUPS[save.cup].name : 'ARCADE-RENNEN'; raceLoad.querySelector('.race-load-tip').textContent = GP.battle ? { ball: 'Jeder Treffer kostet einen Ballon. Mit Turbo rammen klaut einen!', cap: 'Schnapp dir den Funkpokal und halte ihn – Treffer lassen ihn fallen.', bomb: 'Bomben rollen aus und explodieren – die Druckwelle trifft alle in der Nähe.' }[GP.battle] : ['Drifte durch Kurven und löse einen Mini-Turbo aus.','Nutze Boostfelder und Windschatten zum Überholen.','Meide Hindernisse – wähle deine Ideallinie.'][tIdx % 3]; R.introLoading = true; const t0 = performance.now(); View.prepare(racers.map(r => r.char).concat(racers.filter(r => r.co != null).map(r => r.co)), 6000).then(() => { if (!R || R.S !== S) return; R.introTimer = setTimeout(() => { if (R && R.S === S) { R.introLoading = false; raceLoad.hidden = true; push('grid'); } }, Math.max(0, 1350 - (performance.now() - t0))); }); paused = false;
+    const raceLoad = $('raceLoad'); raceLoad.hidden = false; raceLoad.querySelector('.race-load-title').textContent = TR[tIdx].name; raceLoad.querySelector('.race-load-sub').textContent = GP.battle ? 'BATTLE · ' + BNAME[GP.battle].toUpperCase() : GP.free ? 'FREIES FAHREN' : GP.gp ? Track.CUPS[save.cup].name : 'ARCADE-RENNEN'; raceLoad.querySelector('.race-load-tip').textContent = GP.battle ? { ball: 'Jeder Treffer kostet einen Ballon. Mit Turbo rammen klaut einen!', cap: 'Schnapp dir den Funkpokal und halte ihn – Treffer lassen ihn fallen.', bomb: 'Bomben rollen aus und explodieren – die Druckwelle trifft alle in der Nähe.' }[GP.battle] : ['Drifte durch Kurven und löse einen Mini-Turbo aus.','Nutze Boostfelder und Windschatten zum Überholen.','Drücke im Sprung die Drift-Taste: Der Super-Trick gibt mehr Turbo.'][tIdx % 3]; R.introLoading = true; const t0 = performance.now(); View.prepare(racers.map(r => r.char).concat(racers.filter(r => r.co != null).map(r => r.co)), 6000).then(() => { if (!R || R.S !== S) return; R.introTimer = setTimeout(() => { if (R && R.S === S) { R.introLoading = false; raceLoad.hidden = true; push('grid'); } }, Math.max(0, 1350 - (performance.now() - t0))); }); paused = false;
   }
   function banner(t, sub, ms, cls) { const b = $('banner'); b.innerHTML = esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : ''); b.className = 'pop'; b.style.color = cls || '#fff'; b.hidden = false; void b.offsetWidth; clearTimeout(banner.k); if (ms) banner.k = setTimeout(() => { b.hidden = true; }, ms); }
   // HUD je Fahrer
@@ -546,7 +547,7 @@ function initHost() {
       case 'box': if (isHuman(e.k)) AUD.sfx.box(); break;
       case 'coin': if (isHuman(e.k)) AUD.sfx.coin(S.karts[e.k].coins); break;
       case 'jump': if (isHuman(e.k)) AUD.sfx.pad(); break;
-      case 'trick': if (isHuman(e.k)) { AUD.sfx.trick(); hmsg(e.k, 'TRICK!', 0.9); } break;
+      case 'trick': if (isHuman(e.k)) { AUD.sfx.trick(); hmsg(e.k, e.gross ? '🌟 SUPER-TRICK!' : 'TRICK!', 0.9); } break;
       case 'got': if (isHuman(e.k)) { AUD.sfx.got(); hmsg(e.k, OMA.item(chOf(e.k), e.item, ITEM_NAME[e.item]), 1.2); } break;
       case 'use': if (isHuman(e.k)) { const os = OMA.say(chOf(e.k), e.item === 'boost' ? 'boost' : 'use'); if (os && Math.random() < 0.5) hmsg(e.k, '💬 ' + os, 1.4); (({ boost: AUD.sfx.boost, shield: AUD.sfx.shield, rocket: AUD.sfx.rocket, mine: AUD.sfx.drop, banana: AUD.sfx.drop, rock: AUD.sfx.throw, bomb: AUD.sfx.throw, flash: () => {}, fog: AUD.sfx.fogs, giga: AUD.sfx.throw, comet: AUD.sfx.thunder, heart: AUD.sfx.shield, fire: AUD.sfx.boost })[e.item] || (() => {}))(); if (SP_NAME[e.item]) hmsg(e.k, ITEM_ICON[e.item] + ' ' + SP_NAME[e.item].toUpperCase() + '!', 1.3); } break;
       case 'swap': if (isHuman(e.k)) { AUD.sfx.swap(); const k = S.karts[e.k]; hmsg(e.k, '⇄ ' + (CHARS[k.sw ? k.co : k.char] || {}).name + ' fährt!', 1.1); } break;
@@ -577,7 +578,7 @@ function initHost() {
   // Eingabe der Menschen
   function readInputs() {
     const pads = Pads.list(), now = performance.now();
-    const out = R.humans.map((p, i) => {
+    const out = R.humans.map((p, i) => { if (window.KRTT && KRTT.an) { const e = KRTT.eingabe(i, R); if (e) return e; }
       if (p.conn) { const k = R.S.karts[i]; const stale = now - (p.inAt || 0) > 5000; if (!k.finished) k.auto = !!p.gone || stale; const use = (p.itemPending || 0) > 0 && !!k.item && k.itemT <= 0; if (use) p.itemPending--; return { ...p.input, g: stale ? 0 : p.input.g, b: stale ? 0 : p.input.b, s: stale ? 0 : p.input.s, i: use ? 1 : 0, itemPress: use }; }
       let r; if (p.pad != null) r = Pads.read(pads.find(x => x.index === p.pad));
       else { const pa = Pads.any(); let s = (kb.r - kb.l) + tc.s + (p.local ? pa.s : 0); if (TILT.on && !s) s = TILT.v; r = { s: clampN(s, -1, 1), aim: (p.local && pa.aim) || (kb.b || kb.lb || tc.lb ? -1 : 0) }; ['g', 'b', 'd', 'i', 'sw', 'lb', 'hn', 'cam', 'rn', 'rp', 'ro'].forEach(k => { r[k] = kb[k] || tc[k] || (p.local && pa[k]) ? 1 : 0; }); }
@@ -606,7 +607,7 @@ function initHost() {
     $('resList').innerHTML = rows.map((r, i) => { const hi = r.k.human, ci = hi ? r.k.k % 4 : -1; return `<div class="brow" style="--sc:${GP.teams ? TEAMC[r.team] : hi ? SLOTC[ci] : '#9fb4d6'}"><span>${GP.gp ? i + 1 : r.pos}. ${GP.teams ? (r.team ? '🔵 ' : '🔴 ') : ''}<img class="pt" alt="" src="${BILD('f', CHARS[r.k.char % CHARS.length].id)}"> ${esc(r.k.name)}${GP.battle ? '' : r.finished ? '' : ' (nicht im Ziel)'} <small style="color:var(--mut)">${r.best ? '⏱ ' + fmtT(r.best) : ''}</small></span><b>${GP.battle ? (GP.battle === 'ball' ? (r.finished ? '🎈 ' + r.score : '💥 raus') : GP.battle === 'cap' ? '📻 ' + r.score.toFixed(1) + ' s' : '💣 ' + r.score + ' P.') : GP.gp ? GP.pts[r.k.k] + ' P.' : fmtT(r.time)}</b></div>`; }).join('');
     $('bNext').textContent = GP.gp && !finalGp ? 'NÄCHSTE STRECKE' : 'NOCH EINMAL'; $('res').hidden = false; push('res');
     R.humans.map((p, i) => [p, i]).concat(R.gun.map(g => [g.p, g.ki])).forEach(([p, i]) => { if (p.conn) send(p.conn, { t: 'ev', e: 'res', pos: res.find(r => r.k.k === i).pos }); });
-    R.finalGp = finalGp;
+    R.finalGp = finalGp; if (window.KRTT) KRTT.nach(res);
   }
   $('bNext').onclick = () => { $('res').hidden = true; const wasGp = GP.gp, fin = R.finalGp; if (wasGp && !fin) startRace(); else { players = players.filter(p => !p.gone); if (R.humans.length === 1 && !R.humans[0].conn && !R.humans[0].kbp) { players[0] = R.humans[0]; } beginSeries(); } };
   $('bMenu').onclick = toMenu;
@@ -655,5 +656,5 @@ function initHost() {
   addEventListener('keyup', e => { const k = KEYS[(e.key || '').toLowerCase()]; if (k) kb[k] = 0; });
   addEventListener('blur', () => { Object.keys(kb).forEach(k => kb[k] = 0); });
   Nav.init({ padAus: () => lobbyOpen, racing: () => winzOpen || !!(R && !R.ended && !paused && $('pause').hidden) });
-  window.__ak = { onEvent, hmsg, banner, toMenu, startRace, get GP() { return GP; }, get lobby() { return lobbyOpen; }, get R() { return R; }, kb, tc, save, beginSeries, get players() { return players; }, set players(v) { players = v; } };
+  window.__ak = { TR, persist, fahre(t) { if (t != null) { save.track = t; save.rmode = 'race'; persist(); } $('res').hidden = true; if (!players.length || R && R.humans.length === 1 && !R.humans[0].conn) players = [{ name: (save.name || '').trim() || 'Streamer', logo: save.logo, char: save.char, kart: save.kart, conn: null, input: { s: 0, g: 0, b: 0, d: 0, i: 0 }, local: true }]; beginSeries(); }, onEvent, hmsg, banner, toMenu, startRace, get GP() { return GP; }, get lobby() { return lobbyOpen; }, get R() { return R; }, kb, tc, save, beginSeries, get players() { return players; }, set players(v) { players = v; } };
 }

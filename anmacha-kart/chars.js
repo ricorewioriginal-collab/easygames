@@ -21,6 +21,9 @@ const CHARS = [
   { id: 'amara', name: 'Käpt’n Amara', emoji: '⚓', kind: 'RicoReWi World', gr: 'real', acc: '#0a2a6a', body: '#ffd24a', sp: 'comet', text: 'Volle Kraft voraus!' },
   { id: 'flo', name: 'Feuer-Flo', emoji: '🚒', kind: 'RicoReWi World', gr: 'real', acc: '#d81e1e', body: '#ffe01e', sp: 'fire', text: 'Löscht Brände. Und Vorsprünge.' },
   { id: 'palme', name: 'Palme', emoji: '🌴', kind: 'RicoReWi World', gr: 'real', acc: '#12b0a0', body: '#ff6ab0', sp: 'giga', text: 'Niemand kennt sein Gesicht.' },
+  // Oma-Welt
+  { id: 'erna', name: 'Oma Erna', emoji: '👵', kind: 'Oma-Welt', gr: 'real', ac: 'oma', acc: '#ff8ac0', body: '#fff4e0', sp: 'giga', text: 'Kaffee um drei, Pokal um halb vier.' },
+  { id: 'kalle', name: 'Opa Kalle', emoji: '👴', kind: 'Oma-Welt', gr: 'real', ac: 'oma', acc: '#4a7a5a', body: '#e8d8b0', sp: 'fire', text: 'Früher war mehr Hubraum.' },
   // Fantasie
   { id: 'mira', name: 'Mira', emoji: '💧', kind: 'ZOTIK-Gefährtin', gr: 'fantasie', acc: '#2a7ae8', body: '#c8f0ff', sp: 'heart', text: 'Wasser findet immer die Ideallinie.' },
   { id: 'nia', name: 'Nia', emoji: '🏹', kind: 'ZOTIK-Gefährtin', gr: 'fantasie', acc: '#3a9a3a', body: '#e8ffd0', sp: 'comet', text: 'Zielt genau – auch mit Raketen.' },

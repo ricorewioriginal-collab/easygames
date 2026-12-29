@@ -4,7 +4,7 @@
    Zurück drückt den sichtbaren .nav-back-Knopf, L/R blättert durch Reiter ([data-tabs]). Dazu Tastensymbole je Controller-Art
    und Vibration (Gamepad-Rumble bzw. Handy-Vibration). Ohne Controller läuft keine Schleife. */
 const Nav = self.Nav = (() => {
-  const LAYERS = ['err', 'pause', 'res', 'top', 'joinBox', 'lobby', 'opts', 'menu'];
+  const LAYERS = ['err', 'pause', 'res', 'top', 'joinBox', 'lobby', 'opts', 'ttBox', 'menu'];
   // Schlüssel nach Position (Standard-Layout): a unten, b rechts, x links, y oben
   const GLYPH = {
     xbox: { a: 'A', b: 'B', x: 'X', y: 'Y', l: 'LB', r: 'RB', lt: 'LT', rt: 'RT', st: '☰', se: '⧉', name: 'Xbox' },

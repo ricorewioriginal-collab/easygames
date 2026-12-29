@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../pwa-icons/anmacha-kart-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kart Rush"><script src="../cloud/fire-peer.js"></script><script>(function(){var ua=navigator.userAgent,fr=false;try{fr=top!==self}catch(e){fr=true}
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../pwa-icons/anmacha-kart-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kart Rush: We…"><script>(function(){var ua=navigator.userAgent,fr=false;try{fr=top!==self}catch(e){fr=true}
 if(fr||/RicoReWiApp/.test(ua)||location.hostname==='appassets.local'||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
 var sa=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
 if('serviceWorker' in navigator)addEventListener('load',function(){var reloadAfterUpdate=false,offered=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){function offer(w){if(offered||!w)return;offered=true;var d=document.createElement('div'),b=document.createElement('button'),t=document.createElement('span');d.id='egUpdate';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:#102747;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);font:600 14px system-ui,sans-serif';t.textContent='✨ Ein Update ist bereit';b.type='button';b.textContent='Jetzt aktualisieren';b.style.cssText='border:0;border-radius:12px;padding:9px 12px;background:#ff9e28;color:#fff;font:700 14px system-ui,sans-serif;cursor:pointer';b.onclick=function(){reloadAfterUpdate=true;b.disabled=true;b.textContent='Lädt …';w.postMessage({type:'EG_SKIP_WAITING'})};d.append(t,b);document.body.appendChild(d)}function check(){if(r.waiting&&navigator.serviceWorker.controller)offer(r.waiting)}check();r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloadAfterUpdate)location.reload()});document.addEventListener('visibilitychange',function(){if(!document.hidden)try{r.update()}catch(e){}})}).catch(function(){})});
@@ -504,6 +504,7 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
       <button class="tile t-coop" id="bCoop" data-d="Zu zweit in einem Kart: einer fährt, der andere wirft Items und tauscht die Fahrer – mit Gamepad, Tastatur oder Handy."><i>🤝</i><b>Koop-Kart</b><small>Zu zweit in einem Kart</small></button>
       <button class="tile t-winz" id="bWinz" data-d="Winzflitzer: winzige Flitzer auf riesigen Tischen – Frühstückstisch, Badewanne, Sandkasten und mehr, mit Meisterschaft und Duellen."><i>🚗</i><b>Winzflitzer</b><small>Rennen auf dem Tisch</small></button>
       <button class="tile t-multi" id="bMulti" disabled data-d="Freunde treten per Link, QR-Code oder Code von überall bei – jedes Handy mit eigenem Rennbild, dazu Splitscreen mit Gamepads."><i>🌐</i><b>Online &amp; Handys</b><small>Bis zu 4 Fahrer</small></button>
+      <button class="tile t-tiktok" id="bTiktok" data-d="Zusatzmodus für deinen TikTok-LIVE: Zuschauer fahren mit, Geschenke lösen Items, Riesen-Karts und Chaos aus, der Chat stimmt über die nächste Strecke ab."><i>🎵</i><b>TikTok LIVE</b><small>Dein Chat fährt mit</small></button>
       <button class="tile t-garage" id="bGarage" data-d="Fahrer, Kart und Name auswählen – mit 3D-Vorschau."><i>🧰</i><b>Garage</b><small>Fahrer &amp; Kart</small></button>
       <button class="tile t-top" id="bTop" data-d="Deine besten Runden auf jeder Strecke."><i>📊</i><b>Bestzeiten</b><small>Rekorde</small></button>
       <button class="tile t-tv" id="bTv" data-d="Großes Bild auf dem Fernseher, Handys oder Gamepads als Controller."><i>📺</i><b>TV-Modus</b><small>Fernseher</small></button>
@@ -583,6 +584,15 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
   <div class="cfoot"><button class="ghost nav-back" id="bOptsClose">← Schließen</button></div>
 </div></div>
 
+<div id="ttBox" class="ov" hidden><div class="box">
+  <h2>🎵 TIKTOK LIVE</h2>
+  <p class="sub" id="ttStand"></p>
+  <div class="ttwahl" id="ttModi"></div>
+  <div class="opt-grid"><div class="opt"><h4>Nächste Strecke</h4><div class="row" id="ttVote"></div></div><div class="opt"><h4>Weiter nach dem Rennen</h4><div class="row" id="ttAuto"></div></div></div>
+  <details class="opt wide" style="width:100%"><summary>💬 Befehle und 🎁 Geschenke für deinen Chat</summary><div class="ctlhelp" id="ttHilfe"></div></details>
+  <div class="cfoot"><button class="ghost nav-back" id="ttZu">← Zurück</button><button class="ghost" id="ttDemo">🧪 Mit Test-Zuschauern</button><button class="big" id="ttLos" data-nav-start>LIVE-RENNEN ▶</button></div>
+</div></div>
+
 <div id="top" class="ov" hidden><div class="box"><h2>🏆 BESTZEITEN</h2><div id="topList" style="width:100%;max-width:460px;text-align:left"></div><div class="cfoot"><button class="ghost nav-back" id="bTopClose">← Schließen</button></div></div></div>
 
 <div id="res" class="ov" hidden><div class="box"><h2 id="resTitle">Ergebnis</h2><p class="sub" id="resSub"></p><div id="resList" style="width:100%;max-width:460px;text-align:left"></div><div class="cfoot"><button class="ghost" id="bMenu">🏠 Hauptmenü</button><button class="big" id="bNext" data-nav-start>WEITER →</button></div></div></div>
@@ -593,6 +603,7 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
 <div id="ctl"></div>
 <div id="err" hidden><div><h2>Oh nein</h2><p class="sub" id="errTxt"></p></div></div>
 
+<script src="../cloud/fire-peer.js"></script>
 <script src="audio.js?v=20261228-kr2"></script>
 <script src="chars.js?v=20261228-kr2"></script>
 <script src="track.js?v=20261228-kr2"></script>
@@ -601,6 +612,7 @@ body.winz #menu,body.winz #navHints,body.winz #egPwa{visibility:hidden}
 <script src="nav.js?v=20261228-kr2"></script>
 <script src="radio.js?v=20261228-kr2"></script>
 <script src="game.js?v=20261228-kr2"></script>
+<script src="tiktok.js?v=20261228-kr2"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="kart" data-prefix="akChar,akKart,akLogo,akMute,akName,akSave,akTts" defer></script>
 <script src="../gamepad.js" data-pad="info" data-pad-labels="a=Gas · Bestätigen; b=Bremsen · Zurück; rt=Gas; dpad=Lenken · Menü; ls=Lenken; lt=Bremsen; rb=Driften; x=Driften; y=Item; lb=Item · Seite; start=Pause · Los" defer></script>
 <script src="../egstat.js" defer></script>
