@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "bde2ebf704a8",
- "generated": "2026-12-29T06:55:21+01:00",
- "commit": "347297b8e328bb7f652dceaedb89262ce7ef20d8",
+ "version": "c332e7dbbce5",
+ "generated": "2026-12-29T06:57:52+01:00",
+ "commit": "868a8e956524f5cb1cd43cd4074c2d501fbdde35",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14643,8 +14643,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 21826,
-   "h": "7a040e2975ff818fa75e53112b8c4e9421e0526c99689ec21f0d5c648c4ef22d"
+   "s": 22921,
+   "h": "9f9283e0777f9d4e6f33c9dc02b47607c507b4bf27686f598f119bb193d83c38"
   },
   {
    "p": "guides/rico-flap.json",
@@ -18633,18 +18633,613 @@
   },
   {
    "p": "retro-suite/card.jpg",
-   "s": 89579,
-   "h": "8f0788ed65179586590a1c99ae95c53af1d0fc364896c16ebb939f1ece586666"
+   "s": 89940,
+   "h": "1ba7b660aafe31671a91aa21859597f9d3073dcc6df800e0908b92de2bc2630a"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/aschenmaus.webp",
+   "s": 2530,
+   "h": "00514a4d33316528ec9b56bb0c37311c4106d2064b59c45c1c145b5ccb77ee15"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/baumfrosch.webp",
+   "s": 4966,
+   "h": "89d8932fcd8d45764014147381561344e07216a0c5fe85693a3ff14f1c4f0595"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boden_dschungel.webp",
+   "s": 22478,
+   "h": "a904da0cf751715e9fe5c2624dd4518ff39ca0b425f13ee5b1fb741e4d734c8f"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boden_grotte.webp",
+   "s": 23576,
+   "h": "22e423417cd215ecd4fd305786c881715bdd2b51954ef359dccbf2291e6e7ebe"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boden_tempel.webp",
+   "s": 21256,
+   "h": "e3001152216b0cb98dc952a25e5806b8409611e7b2079742ab741f857b5fd7e2"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boden_vulkan.webp",
+   "s": 23468,
+   "h": "971a6719285f6cd24ab4b406c19b30bdac826417ea65462280befc2fdcc6c7f3"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boden_wasser.webp",
+   "s": 21922,
+   "h": "e6fc1be9465b94887b1b39bfcdd7c1f4be8aeac50b187db19b1bab1c9851f1f9"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boden_wipfel.webp",
+   "s": 17322,
+   "h": "38dcc38346bd94ca84c78279d5e192eed3f70dd9f53bd4bec3b8e6cb0767121a"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boss0.webp",
+   "s": 63952,
+   "h": "11f37cd4ab0a162371ce90d633329632f21159d691b30dbe589297dc7ee26884"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boss1.webp",
+   "s": 71668,
+   "h": "44eb9a39c5b5564e511465788d782b4f52f603fa84382a9d60f708ae56a22fd5"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boss2.webp",
+   "s": 73626,
+   "h": "064335981195de7b58cbed9fe28c141b2a9bf008107a4c58b54644374fe4a4dc"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boss3.webp",
+   "s": 69046,
+   "h": "81227a188bb1e664fa260dc5a5a7acfbc330f581d81577d09f0e84e1acbb14c2"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/boss4.webp",
+   "s": 62040,
+   "h": "9b4fd382df4421fea3844ee988e9d128db1285db8f9fa82efd622e7412c26dfa"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/brett.webp",
+   "s": 882,
+   "h": "9955fe64e460ca03ac65ff0613be4b97237cced2eadd5af03ba3c66310430082"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/dorn.webp",
+   "s": 1646,
+   "h": "df3f8cac66e115b4f1a2b6f5d27d181e88edada0313149c50008aa867b8f17fa"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/dschungel1.webp",
+   "s": 113634,
+   "h": "06ba9b130b86f0156a4aa5d552adbab4080062c38ff85cc65980602742584d12"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/dschungel2.webp",
+   "s": 129860,
+   "h": "dd4ce9b826cbbf0af601858828c0d767c8d895e6c7dac0f0f32f3fc91d9cbdcf"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/dschungel3.webp",
+   "s": 155704,
+   "h": "9f5ef7a0a6a6f992a4912b58083d60aa44eea13bd4bcc45a4fca05d146e0795e"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/feuerschnapper.webp",
+   "s": 5224,
+   "h": "aaa0561e3c47cc039f783d832cb4d50a074347f6c664bfc7607bbc0a8870c7a1"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/fisch.webp",
+   "s": 3718,
+   "h": "11fe9b2a78f4af7ab3c97de1769ff454e55d4419a58fe1bc1d854b069e064b16"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/flederhund.webp",
+   "s": 2562,
+   "h": "be7e5847305aa5fc691530edb0cd6057d74775b1258d316cbd5eadc3e3442872"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/floss.webp",
+   "s": 1116,
+   "h": "fa6ece33cf80d4161114551c1a986b4f468f442fc6dbf9254a9adbe92e8f1c9c"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/fluss1.webp",
+   "s": 79362,
+   "h": "b26a1a9edb8c536cd8605d4363d6cb5a2b1e5d116116b1231576d82629e0bd83"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/fluss2.webp",
+   "s": 49538,
+   "h": "d7288305764e31637d06bd91491e26d8d8b064732e0ec13e679237578ddd1396"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/fluss3.webp",
+   "s": 62072,
+   "h": "8cec4d2022ee34d8ebf861a6922fda96e55e264375105ccfee0a33a38d56f004"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/frosch.webp",
+   "s": 4974,
+   "h": "16ae62c1754173561b4416e266b741692561adde2fb2adf5b359358f5ceb51a4"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/funkenwespe.webp",
+   "s": 4778,
+   "h": "c8e037797c9ce05a6be4ca73b1fb060de8b88abb1176e746e600ad376b6a220c"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/glut.webp",
+   "s": 2010,
+   "h": "fd4d88fe4747041ecebfb974ec0352817dd2a3c1f9befc999e2a524e6bc73a9e"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/glutigel.webp",
+   "s": 2968,
+   "h": "ea47148568595f38ad4b69e8bc9418a8aa81cf0e0ac4f91845b96ec3e84f3877"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/glutkaefer.webp",
+   "s": 4278,
+   "h": "53b55cd3e10a9ecff8b1611bd0b9925b5d193bab8a50570c7a8a1081db80a546"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/goldkaefer.webp",
+   "s": 4252,
+   "h": "c9f9ec6b17692f3b1d8ea543e79b90885c047499451e35eb2c8fb960ec865121"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/grotte1.webp",
+   "s": 61852,
+   "h": "1532be7315d1c17a30c998b5cc56ab2da155e024b7b94b4df7aa77557e8f5594"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/grotte2.webp",
+   "s": 54168,
+   "h": "6064218c161399f757854995acd513c6b4f1ad7ddaead7624b1ed584e2cf5837"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/grotte3.webp",
+   "s": 47492,
+   "h": "01d1c7fa9e1939f8531e0bd56a1e9ff0fc3a919c6cb85681456ad1032daacd67"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/grottenmaus.webp",
+   "s": 2582,
+   "h": "3fe90fd6f5db77dbc2e0c3dd7788bd1c791e36635fc7b7274467ae8943e03dbd"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/halle1.webp",
+   "s": 14092,
+   "h": "e0c8c069acb6aacec0292d000a439468c8548b9de07d7a2b81de2c78580d0bfd"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/halle2.webp",
+   "s": 36546,
+   "h": "a46e717601027bf8a192a184bee89a0a408922a49d20c716bb69ee3534f25c4a"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/halle3.webp",
+   "s": 45964,
+   "h": "c20eb53d085c51c90cd61474365f5fb11390c2c4c09f6093a6c4572535ec6382"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/herz.webp",
+   "s": 1234,
+   "h": "405cea9c3203d2bd609f31d3a4834d55a152c647bf41740e05bc4428432dd79a"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_dschungel.webp",
+   "s": 5908,
+   "h": "4f4643cb5c67696b7b2c7eb43d842180b48151940563677a6c8c45f7a97ffeb2"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_fluss.webp",
+   "s": 8234,
+   "h": "b3f2821c54698c2653578c1cde452529f2379ecda0186962891a367f8df5df42"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_grotte.webp",
+   "s": 9908,
+   "h": "4b86acf276b646b245ac73a25552b7e796dc6bdc9d4adc52d4673f3b02d91025"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_halle.webp",
+   "s": 62536,
+   "h": "1d6346b2f08996cf0e1b5fe0bb029aa0b9b1c16a9b970db44c41f60031b11d3f"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_krone.webp",
+   "s": 9868,
+   "h": "3798867517e34f9c6a01987ba6292678024e9a35c7f0f5aaeb7433f802619a5d"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_mine.webp",
+   "s": 59080,
+   "h": "ed589921be54029a2bacebde509da63534401c014c6abc47a5bc6efe4b0584fb"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_schlund.webp",
+   "s": 41118,
+   "h": "0c4c88dfaf92b7286620fa6d644494274392d11c4024988946a1e872940a9dab"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_tempel.webp",
+   "s": 8212,
+   "h": "3120daae860a605e94f63232005c8e8dac1d4f577a8bea82f4d77c3257d6fc4f"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_urwald.webp",
+   "s": 7974,
+   "h": "1370c85c7e42d51f4c56e642c5adb2a5ad8319a00094c609a02d7137714a07f7"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_vulkan.webp",
+   "s": 5682,
+   "h": "78aaf062d02dd766f2f855da93795b037fcc8afb7f459c63918a155aaaa12472"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_wasser.webp",
+   "s": 7886,
+   "h": "fd9dde7a1c35d99d88628f06b142e83b6f33fef1eb0df66a1797d62b5171da0d"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/himmel_wipfel.webp",
+   "s": 10950,
+   "h": "7e69db42e0c6b82bc42227d763659579ee97b74c5b0eadd9f5b0b637d0fc3cd3"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/hoehlenfrosch.webp",
+   "s": 4996,
+   "h": "6fd21dd275b77f1e3a90c9c1d8f990794c4ff28cfb1124c9dffc86e6b752dba0"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/igel.webp",
+   "s": 3180,
+   "h": "12047a713da2e4c9ee3697c2d4110d9359675926092bf73a9ec9e7d3fb7fb090"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/index.json",
+   "s": 3562,
+   "h": "24e6faf13f132a9402172ecfa00fe2e58388775337e01257300bac3cb94c5c1f"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kaefer.webp",
+   "s": 4396,
+   "h": "236d93cfa7bb129ab98049cdf3b1d54f033daf516738e9a82f4840b6dc49b18c"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kante_dschungel.webp",
+   "s": 11056,
+   "h": "5556a57a8164188072b952d2310f88c0919f4f5d2bc1bd3540bb79815a701ae2"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kante_grotte.webp",
+   "s": 6344,
+   "h": "89a86d9a8aef9578d2414336ae40a836300a2c683a8e0c06e799dc1a07e28b81"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kante_tempel.webp",
+   "s": 7146,
+   "h": "cc724441b97ca2f1fd5102cc5e50e8341a2565a9e647b7832222970b51f3cf3f"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kante_vulkan.webp",
+   "s": 5054,
+   "h": "a97729c0b5d17504a4f236b543734605de3a195d5034b2e96a3570f0b947ddf9"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kante_wasser.webp",
+   "s": 6004,
+   "h": "6e929f899aea208b764c6ea8fde7317adb68aeaa5ef43847d9889d5aa834a5fa"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kante_wipfel.webp",
+   "s": 10668,
+   "h": "51800387f82576f47cc5c547bec198a485fb6d7c6c8b43c4588d2cd1e609db98"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/krabbe.webp",
+   "s": 4270,
+   "h": "9082c1c5f3516c825284669717ba0018e926839cfce2b3451e871a2a7f0cf219"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kristalligel.webp",
+   "s": 3136,
+   "h": "170e2ff81420d1fa1844ceba1acfae7763cd925f1a9bf2919fb274d89c0e286b"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/krone1.webp",
+   "s": 51690,
+   "h": "13317db081750875915683103e41b462fcce0c4ababd5ed2c596ecd2c317d224"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/krone2.webp",
+   "s": 97160,
+   "h": "7bbbe8995a2953e40ace08ecca2da03a7768233efcdddc8a3895cadfe5b6d1b7"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/krone3.webp",
+   "s": 97646,
+   "h": "16f6fbf782a904dd0c6520885e1ed78466e29e8fc27ebe371fb2f3db8e39ae44"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/kugelstein.webp",
+   "s": 52052,
+   "h": "9f285a122305cb0ff62681cb72bae04c9445584ac10fb96f9dec8fc3d532e85e"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/lavakrabbe.webp",
+   "s": 3940,
+   "h": "6aa7db2ba75537ad0aad9cbe6c9d376a76a6300feecf35e458aa714b39736860"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/leuchtschnecke.webp",
+   "s": 2904,
+   "h": "676e71806aff5e2e21e1825bf74fff906059e5a63ea774ee9bf5bfb6c2ff282b"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/libelle.webp",
+   "s": 4740,
+   "h": "888d3c74a75427b39830d750b3b67ace408b4ff05fb168b8371628626b81640e"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/lilaschnapper.webp",
+   "s": 5254,
+   "h": "3b65eff0c53fd8af7c11d64ac310a632941dc6e8e32727bc159686c218e6b9ed"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/lore.webp",
+   "s": 2398,
+   "h": "f6a9b77f6fabb7e3ad37e598cdffa241c1cbc1ff0ec5d61a656f98e42ef9a323"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/mango.webp",
+   "s": 2062,
+   "h": "859b44801589c68b7c57ac291115d7a5fc6666c63b3598ba57ca3c5be562f59b"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/mine1.webp",
+   "s": 21610,
+   "h": "e53ed7dc09c5ccd746e918771ffb0dfc83b28d64c349cc0c22f2f0b5b6b3f814"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/mine2.webp",
+   "s": 26934,
+   "h": "d27665d309b4bd119ca4d725bd1ce6c5b47e89b4772675f716604241bd5d521b"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/mine3.webp",
+   "s": 30352,
+   "h": "4128f7693aa6674b8e047aef8b008364ade52b5a2ba2594a81172d303c0b7c3e"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/nebelschlange.webp",
+   "s": 3858,
+   "h": "ef772c5f079838b02c3759707bcb0d4beda76089f9baa8be3cc25128c8cffca7"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/nuss.webp",
+   "s": 932,
+   "h": "8c967487a5342eff05320ec8e2c7e8cd6066c080090f523db7189a4e6060da98"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/pendel.webp",
+   "s": 1358,
+   "h": "dab13f2436a433ac89b934726e58cdd77b42ff349f3703651bef959d16470f20"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/pilz.webp",
+   "s": 2658,
+   "h": "859f50a8a71994776120ac47aca09af72793d6e650b8257b982e8f2ffe6e371d"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/ranke.webp",
+   "s": 2292,
+   "h": "4a9e08fe2a32fcc651a8830f94b4d773ce7853dfae3ce8812697cffed05b070a"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/rast.webp",
+   "s": 2466,
+   "h": "6c8eda0d8b5f902f3ab1bce4be517a196508ede95473cacedb6e22b331c6e5d4"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/schlange.webp",
+   "s": 3638,
+   "h": "902fe986ea0596dfcf1fd32c122f4bcc091ee80f771c9966918af275fb0f4ada"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/schlund1.webp",
+   "s": 52188,
+   "h": "ce2e284e9c368f28d24dbaf690bb3c5ea609ca53f4e4f55b7855603ad084826e"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/schlund2.webp",
+   "s": 111102,
+   "h": "ab7b4a5b1dc88167085dd40e4c8cede7ab86200443bff8dce952d70493c134a6"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/schlund3.webp",
+   "s": 182820,
+   "h": "bc12e8038397b782248a39f7567ee2633a4a8882ba7727bde2b420897dd0c74e"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/schnapper.webp",
+   "s": 5120,
+   "h": "392e186475f0cade23e92da5486a3f3360701e35e15a4a122d43d44e74d6945f"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/sprudel.webp",
+   "s": 714,
+   "h": "22fcc257223e84cb8e6d582e0e98c80954a2c012d39e422f2b078a1afe0de0c5"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/stachelkugel.webp",
+   "s": 3958,
+   "h": "5951fb735f8d3bb21e29b696a4f691c6650ac3ea5cc1337fac1c095078fc7ca9"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/steg.webp",
+   "s": 6058,
+   "h": "7094262e4b02832f1f11deb5903fe656a2aaebc4f85ca5f3699e044b588d554c"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/steinkopf.webp",
+   "s": 2038,
+   "h": "6ae0c204d59553ab2c5e9cd59b288836c0689a49c5f3e6db383a1e71683058a9"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/taler.webp",
+   "s": 2964,
+   "h": "4420ac8359db260f138d877764591ab6d6698a54c901fecf69057b1a24bfbd52"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/tapir.webp",
+   "s": 63002,
+   "h": "dca516d67f2f1d275db6a8463079576898e8f84c1d71da28e18dcc42e37290bd"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/tempel1.webp",
+   "s": 91144,
+   "h": "766a3e8a093a72b269a6a721635dbd5060b2e1124d8a12c4383733ae703b092a"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/tempel2.webp",
+   "s": 92450,
+   "h": "3314a8a04e1279aec31de623da9eeb10d8c8d33976f716fd344bea4e9c0be777"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/tempel3.webp",
+   "s": 131324,
+   "h": "835eb3b87b88b4c60dda2a05ea0d98162ad7c1f2723382879cf6a555e5c71e46"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/titel.webp",
+   "s": 63184,
+   "h": "7e244c67caf44d8d9368522831466438fae31244af28c9ea6f73dbe66202f2be"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/trompete.webp",
+   "s": 25396,
+   "h": "3b3677b7a9ff20fc50d97603711c5b1b4093b2634c9e5de3ccf903f1257c1394"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/tuerkisfisch.webp",
+   "s": 3652,
+   "h": "4dbbcf4ec129947b91d360407c11997e516e3b74a24ed529b1c5a874fdedb4b9"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/tukan.webp",
+   "s": 35844,
+   "h": "b25bd0dd3aaa5bc963055d11179a2cc5e5fad5977c5d04bd1e0ed4afcded9bd2"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/urwald1.webp",
+   "s": 84578,
+   "h": "95a0d867576292582fcd6491d78e28193bed99dbe93333f79f0f4a9863fb3824"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/urwald2.webp",
+   "s": 137154,
+   "h": "f5589d9c9c15cefae9c32004808ac4f555e36c5d4e529b5397a444d7d9800b2d"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/urwald3.webp",
+   "s": 124510,
+   "h": "f192733d4bd3dd664763049d00931db135ca7505951d563ee8166a081b5e7179"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/vorn_gruen.webp",
+   "s": 17170,
+   "h": "766347a042b3ee94b52c76370754218ffe13e781edda6022d5cbe90aae7abdd9"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/vorn_hoehle.webp",
+   "s": 21436,
+   "h": "234dcb255a44f8e2eab169797fd24e97a07b669c5f4a7ebdc0fdec8afa3660bc"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/vorn_vulkan.webp",
+   "s": 19214,
+   "h": "c8f5c695889483bb653b3ad96b120a9f366da87c73badddbc283e7cfc03e3c3b"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/vorn_wasser.webp",
+   "s": 12352,
+   "h": "e517fe7f7bacafdac40b1295386743e236b0915fa6e6a7982b6ed18427ee2097"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/vulkan1.webp",
+   "s": 47644,
+   "h": "3bac82fde0015fbbf81eb370a2e1dddc3cc0d52e9a8584bf34391491e114a60b"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/vulkan2.webp",
+   "s": 93492,
+   "h": "3cf325c2e31942b19a2f03f1134428ced813066a3005fdd8d98f5a1e8c670207"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/vulkan3.webp",
+   "s": 98042,
+   "h": "766e5dbf3880275504ac4217c2d77ee006a202cedce4cdfe61ba263f95167cef"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/wasser1.webp",
+   "s": 58920,
+   "h": "35e7cb195dd2832aedae139a20aa5895512d195e49fae672bbb657e988e0041a"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/wasser2.webp",
+   "s": 59464,
+   "h": "c0ac71bbd2c04a6e6712f049251da855f509c478d4660590c89a1c6cbdc5a819"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/wasser3.webp",
+   "s": 69460,
+   "h": "e270fa44e06017c20f8f9aca9da602fe1f36ada975fbb72a55eb75028b972775"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/wespe.webp",
+   "s": 4844,
+   "h": "c0f0777f18f743610ccffb63b731d553f4f02b424417d9ac6634e4b1f696ec21"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/wipfel1.webp",
+   "s": 129392,
+   "h": "d8b80715377cb8a31c86387ff72a62ae1e00ddd31a3d388ff9623df29159f757"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/wipfel2.webp",
+   "s": 134010,
+   "h": "47c1d01986da6a426b46ff3d10e25716c4aee0d2503d5c86e2ef099ee894d982"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/wipfel3.webp",
+   "s": 141236,
+   "h": "ff37afeebf6b8494eca488825c7696f6f469e32c81c143009b0f8f28e658e2ac"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/zapfen.webp",
+   "s": 740,
+   "h": "02acc311a4f09acd3bf93ceb67e27ce0d4a1bafddba04196154df8e574bcd0cc"
+  },
+  {
+   "p": "retro-suite/gfx/tapir/ziel.webp",
+   "s": 9378,
+   "h": "d054571c139e356add868218a4ea67e72249aca885a15c84390e565decd60b3c"
   },
   {
    "p": "retro-suite/index.html",
-   "s": 9952,
-   "h": "f0197df2c9ca5f7444a6f2256673e1e01fa4001bf1e3e336a1603c3ae6e6677b"
+   "s": 10029,
+   "h": "a6a7dcf7759c961d0feffe5c1e7ca984f23a223a8e81f563881ed9356aff399e"
   },
   {
    "p": "retro-suite/js/app.js",
-   "s": 23773,
-   "h": "28a3f2f3824b10b31fbda3f7936360481e49fe734bea7ffe20002e6f06d5a63f"
+   "s": 24037,
+   "h": "2412d10e2e3e6eb1085827dba27e6279ee31026fdf11bc149d9994e9f8fee92c"
   },
   {
    "p": "retro-suite/js/core.js",
@@ -18683,8 +19278,8 @@
   },
   {
    "p": "retro-suite/js/games/huepfwelten.js",
-   "s": 35441,
-   "h": "ab4ab1cf22811405a0007d36395c8a07b43637b11cebdb8aef2aab250cc94f5a"
+   "s": 27890,
+   "h": "856ae14bd11bd71375fa938fb6607489bc2fe0b29de63554170c1ed7d42d18a5"
   },
   {
    "p": "retro-suite/js/games/kellerlicht.js",
@@ -18732,6 +19327,11 @@
    "h": "b76f91e0499a49402bf4fefce86fc088209452d472066b38ac0053ec24b0244a"
   },
   {
+   "p": "retro-suite/js/games/tapir.js",
+   "s": 20715,
+   "h": "fea4049367e8362e6dd317fbc16a70cb89f8b648f9e91f9f409c1b6b864bc167"
+  },
+  {
    "p": "retro-suite/js/hops.js",
    "s": 44180,
    "h": "e6599880901f1d8f83774168d0a7641be6038ad187375d31e98c1b822cd16b86"
@@ -18745,6 +19345,11 @@
    "p": "retro-suite/js/sound.js",
    "s": 10413,
    "h": "b6f59cf86f95d090b5f9dfccea551b6b4023c9d54c2e3c86d1b08f4ac7242b26"
+  },
+  {
+   "p": "retro-suite/js/welt.js",
+   "s": 55086,
+   "h": "72717588ea60c2eadef2adc47c5e3804558dc706d9d5e351e473706d42f9f330"
   },
   {
    "p": "retro-suite/manifest.webmanifest",
@@ -26418,8 +27023,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249240,
-   "h": "a9a4d4d44a06f5c3ae557228a45bd4bba322691beb8c82078792d87fde197baf"
+   "s": 249242,
+   "h": "a191a287dafdefbfb66bc5261ef5be4dddf8a344836377e30cffa3917bd5e084"
   },
   {
    "p": "taschi/assets/kaykit/axe_A.bin",
@@ -28193,8 +28798,8 @@
   },
   {
    "p": "thumbs/retro-suite.webp",
-   "s": 35216,
-   "h": "9ffb7edfedd10f7100d966e6fd30b48e293612fb2898beea9fa2214723bc7cb6"
+   "s": 35558,
+   "h": "a889b4f62d1385e34385b81736903f13f0d82488e6126f675355a403e7af192f"
   },
   {
    "p": "thumbs/ricopoly.webp",
@@ -28249,7 +28854,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2022,
-   "h": "003b740394e32ed8a5f537230c0fa51abbe23b74f4fb535472bb189540efa4e1"
+   "h": "29e32f3c2f00ec6de34ab4c9a8e9103db3b887c262c7a40a97b604e9180642e9"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

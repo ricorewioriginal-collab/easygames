@@ -1,0 +1,15 @@
+# Vorgerenderte Grafik für die Retro Gamesuite
+
+Figuren und Landschaften entstehen als 3D-Modelle (Abstandsfunktionen in GLSL), werden beleuchtet gerendert und auf Spielgröße verkleinert.
+Alles ist selbst gebaut, es stecken keine fremden Modelle oder Bilder darin.
+
+```
+export NODE_PATH=$(npm root -g)                      # braucht playwright (Chromium)
+node tools/retro-gfx/render.cjs tools/retro-gfx/tapir-figuren.js      # Helden
+node tools/retro-gfx/render.cjs tools/retro-gfx/tapir-wesen.js        # Gegner, Endgegner, Gegenstände
+node tools/retro-gfx/render.cjs tools/retro-gfx/umwelt.js             # Bausteine der Landschaft → /tmp/env
+python3 tools/retro-gfx/landschaft.py                                 # Kulissen, Boden, Kanten; wandelt PNG in WebP (Pillow, numpy)
+```
+
+Einzelne Figuren: Namen hinten anhängen (`… tapir-wesen.js boss0 pilz`), danach `python3 tools/retro-gfx/landschaft.py packen`.
+Der Motor `retro-suite/js/welt.js` liest `retro-suite/gfx/<ordner>/index.json`; Level stehen als Text in `js/games/tapir.js`.
