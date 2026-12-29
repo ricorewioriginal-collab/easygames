@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "013b3b607d83",
- "generated": "2026-12-29T21:26:37+01:00",
- "commit": "67e7c0f33d2638423777078774d183fb1c862b8f",
+ "version": "9b60821a049a",
+ "generated": "2026-12-29T21:42:56+01:00",
+ "commit": "5eeab048908729b4f7b5c7ef2592f0bd6beef960",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14773,8 +14773,8 @@
   },
   {
    "p": "games.js",
-   "s": 55438,
-   "h": "563310899df57d7215b95681cc174d270da49ed4c0a50b88d43301798dd67700"
+   "s": 55462,
+   "h": "ab49a883b6e6302a697c367aa51a0ab25d20635d90f7128baaa24fa58ce71b82"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14853,8 +14853,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173519,
-   "h": "311606b1e36ec212f0e31863d4b86dc427a7ee149c46dd537ccbeae813aafdaa"
+   "s": 173516,
+   "h": "dfc993008387b6518962be7c7629d6af30e82e5745b7e313bb2d0175549e24ea"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -15153,8 +15153,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 25225,
-   "h": "02837b9e4c893c337f07e96c726addac9c8d3a6376c8469856164108d9fffe50"
+   "s": 26782,
+   "h": "27d085e78a9b0aee15d71a2cd49f837bbcd9c40c36b33357787d0ba5f20366aa"
   },
   {
    "p": "guides/rico-flap.json",
@@ -19148,8 +19148,8 @@
   },
   {
    "p": "retro-suite/gfx/figuren/index.json",
-   "s": 13904,
-   "h": "00767a50e156dc598e9127343ab55ae1ad6bb4cb9c0115ff87abce597b91b5f3"
+   "s": 15544,
+   "h": "955352699f876ef4911e0efa6f60642cc4ca9139e75b5a16a0bf1623d82d3701"
   },
   {
    "p": "retro-suite/gfx/figuren/p0.webp",
@@ -19235,6 +19235,36 @@
    "p": "retro-suite/gfx/figuren/p23.webp",
    "s": 11600,
    "h": "2ab0e35e5a25cde734e2062d6d4cd8fcd3c9149c425e49dbd4b3ab70071bb3a5"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p24.webp",
+   "s": 11088,
+   "h": "ad8bd8cca2c7527474b6d8ede295a4d72749546f3819303fdef673edf64488a6"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p25.webp",
+   "s": 11328,
+   "h": "2e2d7654ad599b823f60e5540d117d291db421dc208cdd69a2793b91bc22c322"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p26.webp",
+   "s": 9316,
+   "h": "dafe51b971396a531b3a5be30344867abd13f5970b3342df3d56e282fad65f2c"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p27.webp",
+   "s": 11194,
+   "h": "4f8471a218f3cf9b8c78240059d72ab284aca1ce2626b02717f22b19f02ef339"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p28.webp",
+   "s": 10242,
+   "h": "382945699855c2b6ebd9764ec407397239a46d4e991ad7ca63f6d499bee3c155"
+  },
+  {
+   "p": "retro-suite/gfx/figuren/p29.webp",
+   "s": 9996,
+   "h": "3f3fddb13dfc4c7dc9dedc40e10224790639b1f492b01a56e5fcf90ec1f113ec"
   },
   {
    "p": "retro-suite/gfx/figuren/p3.webp",
@@ -21292,14 +21322,94 @@
    "h": "6633c975fe30334707643da93439e67b599d089fe554226a7b92b87c3a963f08"
   },
   {
+   "p": "retro-suite/gfx/zotik/gross.webp",
+   "s": 297514,
+   "h": "4cca73e2b38608a69cf6c4d936c5f69084681c8fecf155f652af79c6e26a5639"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/held.webp",
+   "s": 23374,
+   "h": "475dd3704601e1046352ff3f5bab9f97d7d05b58aee3f9c34f3e7995e77bf6c8"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/index.json",
+   "s": 29854,
+   "h": "a4c0e31827403d53c308a348474ea7d81ca3f67ac68e93b337f78cd6172a23c8"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/klein.webp",
+   "s": 164650,
+   "h": "7ea6e754c6b35ed92f73941a9221bb49f9d10b50b12c9b6dd4b8f2bf5dba54f0"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/mittel.webp",
+   "s": 264784,
+   "h": "876241879407598f8b2161cf71afccbbc218f604a3c1c6e13ef11f1d3feb6f33"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w0.webp",
+   "s": 16034,
+   "h": "0a8a741a70376d4e36653f67478718c1ef3ba9a48b85cb98ab00da1583c32c1e"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w1.webp",
+   "s": 17712,
+   "h": "cd3f06d5b2b73d2001027e095cb6bb678144c8d4e3e26ac566530d8e5a18bad6"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w10.webp",
+   "s": 15888,
+   "h": "8a4adb462125770325f7a3535be72c5934ba3ec216e28453360ce10e7a57410f"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w2.webp",
+   "s": 16916,
+   "h": "8018191fbe0b4c76716f546d324b0d50607c339f0e90af5e962dce3e758a7099"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w3.webp",
+   "s": 15904,
+   "h": "a6fc8fb8e0d3adefc9e708ef4554fcbf648adf5f83d448f36f140bfad1295390"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w4.webp",
+   "s": 15856,
+   "h": "f2629ca354d6d657e4fdbf9181c9435d20f9d4625de5e8dc76e12dbd159ff335"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w5.webp",
+   "s": 16712,
+   "h": "cb3f249b8086220e50b3c1a3b15786f37abbe187443c4d386519974beb60a8fa"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w6.webp",
+   "s": 16116,
+   "h": "ca62ef3d79d5385c5a753635d6ee078dd800f6d1cda0b933539ff0a315f8f69d"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w7.webp",
+   "s": 15520,
+   "h": "2dad5a559b8e481c8d7255a75b246f7238430b7eaf02191088529e5419d5233e"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w8.webp",
+   "s": 17372,
+   "h": "bb4999f06ad707385ddd04df7635617e6f4daa9a8fba3d57d70231a292b1304c"
+  },
+  {
+   "p": "retro-suite/gfx/zotik/w9.webp",
+   "s": 16414,
+   "h": "1fc4f8546c281069055083c6150f68654a3034e0ae205bfd59397e7d602cbcc9"
+  },
+  {
    "p": "retro-suite/index.html",
-   "s": 10212,
-   "h": "bd417a5185c4233a18a1c99f064fd14c0a4b4da7f05cc571ac8f8676c740586f"
+   "s": 10254,
+   "h": "42d68be15f8bffa19c9e89329b1f7a88802c63265e5c8c54ddfb0911c975daa6"
   },
   {
    "p": "retro-suite/js/app.js",
-   "s": 24642,
-   "h": "36c039c2093d03f89c14d56eee5726041fd4d1e89fe9aae0635d6e867499a464"
+   "s": 25045,
+   "h": "a2cbbb1c42a9ceb6daef2c80e21c71970f476d88b5714f001ac18876cf9d7765"
   },
   {
    "p": "retro-suite/js/core.js",
@@ -21417,14 +21527,19 @@
    "h": "5a784b5b885f35b63f3fcdef47e2612bf8721f2a13632b6fa9c48db522099961"
   },
   {
+   "p": "retro-suite/js/games/zotik.js",
+   "s": 68541,
+   "h": "8ac765abcfb2639ab06c4dce5bf9066c42bd54ac26cd3a4ea620a4bbf63cc76b"
+  },
+  {
    "p": "retro-suite/js/kit.js",
    "s": 9842,
    "h": "b37bcb872b6354398394288e9344ef611638c910f94815a1619cc129ee45c642"
   },
   {
    "p": "retro-suite/js/sound.js",
-   "s": 10743,
-   "h": "2a8f85b8fe2dcdc66d90eceb69070f32b6ac65093dfbde7057191a92b5aaf3f9"
+   "s": 11072,
+   "h": "9fca9edad40757d1a324756c9d81481de30fc023592e3886a71ea82c621e97dd"
   },
   {
    "p": "retro-suite/js/welt.js",
@@ -29863,8 +29978,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249495,
-   "h": "009dba8d9711d509baacaab3996a19fb97f2b51119cc44286936b352e5e7033d"
+   "s": 249516,
+   "h": "d68e67abbaa08273d6cd63aab132ec262943f3f793b63bd5dab380e6160d9e73"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
