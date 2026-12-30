@@ -378,8 +378,60 @@ body.wtc #banner,body.wtc #zone{opacity:0!important}
 #load .bt-bar{width:min(300px,60vw);height:4px;margin-top:18px}
 #load .bt-tip{margin-top:14px;min-height:2.6em;max-width:min(480px,84vw);text-align:center;font-size:14px;line-height:1.35;letter-spacing:.03em;color:#9fb8e0;animation:btT 1s 1.1s both;transition:opacity .35s}
 #load .bt-tip b{color:#dbeeff;font-weight:600;letter-spacing:.12em;font-size:11px;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ===== Neuordnung HUD und Menü (Handy hoch/quer): mehr Platz, nichts abgeschnitten, nichts überlappt ===== */
+.bar{height:14px}.bar span{left:7px;top:0;font-size:10px;line-height:14px;font-weight:700}.bar.xp{height:5px}
+#party .bar.hp,#party .bar.mp{border:1px solid rgba(255,255,255,.14)}
+#menuBtn,#steerBtn{clip-path:none!important;border-radius:12px!important;border-width:2px!important}
+#mates{gap:8px;padding:0 0 0 2px}#mates i{width:40px;height:40px;font-size:20px;display:grid!important;place-items:center;overflow:visible}
+#mates .pm::after{left:auto;right:-3px;bottom:-6px;transform:none;font-size:8px;line-height:1.25;padding:0 3px;border:1px solid rgba(255,233,160,.4)}
+#mc,.mc-b{height:17px}.mc-b span{font-size:10.5px!important;line-height:17px!important}
+.eqi img,.eqit .eqi img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box}.eqbig img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+#mMore{display:none}
+@media (max-width:640px){
+ #mbox{padding:10px 12px 8px!important;gap:8px!important}
+ #mhead{padding-bottom:4px}
+ #tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;padding:0!important;overflow:visible!important}
+ #tabs button{flex-direction:column;justify-content:center!important;gap:1px!important;padding:5px 2px 4px!important;border-radius:12px!important;font-size:10.5px!important;line-height:1.1;text-align:center;min-width:0}
+ #tabs button em{width:24px!important;height:24px!important;font-size:15px!important}
+ #tabs button>span,#tabs button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #tabs button.on::before{display:none}
+ body.touch #mbox::after{display:none}
+ #mbox .mb{gap:6px!important}
+ #mbox .mb>#mResume,#mbox .mb>#saveBtn,#mbox .mb>#mMore{flex:1 1 0!important;white-space:nowrap}
+}
+@media (orientation:portrait) and (max-width:700px){
+ body.touch #banner{top:34%}
+ body.touch #lcol{width:min(272px,60vw)}
+ body.touch #skills{width:244px}
+ body.touch #bDodge{width:78px;height:78px;right:98px;bottom:2px}
+ body.touch .sb .bl{font-size:9px!important;letter-spacing:-.2px;padding:0 3px}
+}
+@media (max-height:480px){
+ #radioNow{max-width:min(300px,30vw)!important;font-size:11.5px}#radioNow span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.touch:has(#radioNow.on) #lcol,body.touch:has(#radioNow.on) #mapbox{top:max(12px,env(safe-area-inset-top))}
+ #mates{display:flex!important;gap:6px}#mates i{width:30px;height:30px;font-size:15px}
+ #lcol #party{grid-template-columns:48px 1fr}
+ .bar{height:13px}.bar span{line-height:13px;font-size:9.5px}
+ #mbox .mb{flex-wrap:nowrap!important}
+ body.touch .sb .bl{font-size:9px!important}
+}
+@media (max-width:640px),(max-height:480px){
+ #mMore{display:inline-block}
+ #mbox:not(.more) .mb>*:not(#mResume):not(#saveBtn):not(#mMore){display:none!important}
+ #mbox.more .mb>small,#mbox.more .mb>.anmacha-gbtn-h{display:none!important}
+ #mbox.more .mb{flex-wrap:wrap!important;overflow:auto!important;max-height:38vh;justify-content:center!important}
+ #mbox.more .mb button{flex:1 1 44%!important;white-space:nowrap}
+}
+@media (max-height:480px){
+ #mhead{padding:0 0 2px!important}.mh-w{padding:2px 14px 2px 4px}
+ #tabs{display:grid!important;grid-template-columns:1fr 1fr!important;align-content:start;gap:4px!important;padding:0 2px 2px 0!important}
+ #tabs button{padding:3px 6px 3px 4px!important;font-size:11px!important;gap:5px!important;min-width:0;overflow:hidden;white-space:nowrap}#tabs button em{width:20px!important;height:20px!important;font-size:12px!important}
+ .mc-b{height:14px!important}.mc-b span{font-size:9.5px!important;line-height:14px!important}
+ #mbox .mb>#mResume,#mbox .mb>#saveBtn,#mbox .mb>#mMore{flex:0 1 auto!important}
+}
 </style>
-  <script type="module" crossorigin src="./assets/index-D01ZJcFt.js"></script>
+  <script type="module" crossorigin src="./assets/index-DEFa5DZ7.js"></script>
 </head>
 <body>
 <canvas id="cv"></canvas><div id="vig"></div><div id="hurt"></div><div id="fx"></div>
@@ -405,7 +457,7 @@ body.wtc #banner,body.wtc #zone{opacity:0!important}
 <div id="toast"></div>
 <div id="puz" hidden><div class="glass"><h3 id="pT"></h3><div id="pD"></div><div id="pW"></div><div id="pH"></div><div class="pzm"><button id="pHint" class="pzb">💡 Hinweis</button><button id="pClose" class="pzb">Schließen</button></div></div></div>
 <div id="dlg" class="glass" hidden><div id="dPort"></div><div><div id="dName"></div><div id="dText"></div></div><div id="dOpts" hidden></div><div id="dNext">▶ weiter</div><button id="dSkip" type="button">⏭ Überspringen</button></div>
-<div id="menu" hidden><div id="mbox" class="glass"><div id="mhead"></div><div id="tabs"></div><div id="mcont"></div><div id="mchar"></div><div class="mb"><button id="mResume" class="p">Weiterspielen</button><button id="saveBtn">💾 Speichern</button><button id="mBunt">🏝️ Bunte Insel</button><button id="mGfx" type="button">🖼️ Grafik: Auto</button><button id="mCombat" type="button">⚔️ Kampf: Auto</button><button id="mSound">🔊 Ton an</button><button id="mRadio" type="button">📻 Abenteurer-Radio</button><button id="mSpeech" type="button" aria-pressed="false">🗣️ Sprachausgabe: aus</button></div></div></div>
+<div id="menu" hidden><div id="mbox" class="glass"><div id="mhead"></div><div id="tabs"></div><div id="mcont"></div><div id="mchar"></div><div class="mb"><button id="mResume" class="p">Weiterspielen</button><button id="saveBtn">💾 Speichern</button><button id="mMore" type="button" aria-expanded="false">⚙️ Optionen</button><button id="mBunt">🏝️ Bunte Insel</button><button id="mGfx" type="button">🖼️ Grafik: Auto</button><button id="mCombat" type="button">⚔️ Kampf: Auto</button><button id="mSound">🔊 Ton an</button><button id="mRadio" type="button">📻 Abenteurer-Radio</button><button id="mSpeech" type="button" aria-pressed="false">🗣️ Sprachausgabe: aus</button></div></div></div>
 <div id="title"><div id="tstat"><span id="tpad" hidden>🎮</span><span id="tclk"></span></div><div id="thero"><h1 id="logo">ZOTIK</h1><p id="sub">Die Splitter der Welten</p></div>
 <div id="tbot"><p id="press">Tippen oder Taste drücken</p><div id="ldw" hidden><div id="ldbar"><i id="ldi"></i></div><span id="ldt"></span></div><nav id="tmenu" hidden><button id="bLoad" class="tm" data-ic="▶️" hidden>Fortsetzen</button><button id="bNew" class="tm" data-ic="✨">Neues Spiel</button><button id="bJoin" class="tm" data-ic="🌐">Online mitspielen</button><button id="bMini" class="tm" data-ic="🎮">Mini-Spiele</button><button id="bBunt" class="tm" data-ic="🏝️">Bunte Insel</button><button id="bHelp" class="tm" data-ic="⚙️">Steuerung</button></nav><p id="tag">Ein Riss. <br>Viele Welten. <br>Ein Schicksal.</p></div>
 <div id="slots" class="ov" hidden><div class="glass"><h3 id="slT"></h3><div id="slL"></div><div id="cloudbox"></div><div class="mb"><button id="slBack">Zurück</button></div></div></div>
