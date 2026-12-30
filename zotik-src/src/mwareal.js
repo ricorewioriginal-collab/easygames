@@ -128,10 +128,10 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
     for (let j = 0; j < M.N; j += 1.4) for (let i = 0; i < M.N; i += 1.4) { const x = M.X0 + i * M.ST, z = M.Z0 + j * M.ST, e = M.E(x, z);
       if (e < 1.5 || e > 3 || Math.hypot(x, z - 12) < 16 || acc.some(q => Math.abs(q[0] - x) < 2.2 && Math.abs(q[1] - z) < 2.2 && Math.hypot(q[0] - x, q[1] - z) < 2.2)) continue;
       if ((A.bridges || []).some(q => segD(x, z, q[0], q[1], q[2], q[3])[0] < 4)) continue; acc.push([x, z]); }
-    const im = new T.InstancedMesh(G.box, hm, acc.length), o = new T.Object3D();
+    if (C.hecke) b.viele(C.hecke[0], acc.map(([x, z], k) => [x, z, .95 + (k * 7 % 5) * .05, Math.atan2(M.E(x - 1, z) - M.E(x + 1, z), M.E(x, z - 1) - M.E(x, z + 1))]), () => { }); else { const im = new T.InstancedMesh(G.box, hm, acc.length), o = new T.Object3D();
     acc.forEach(([x, z], k) => { const gx = M.E(x + 1, z) - M.E(x - 1, z), gz = M.E(x, z + 1) - M.E(x, z - 1), H = 2.4 + (k * 7 % 5) * .12;
       o.position.set(x, h(x, z) - .3 + H / 2, z); o.rotation.set(0, Math.atan2(-gx, -gz), 0); o.scale.set(3.4, H, 2.6); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
-    im.receiveShadow = true; g.add(im); }
+    im.receiveShadow = true; g.add(im); } }
   if (A.maze) { const [mx, mz, n, c] = A.maze, hs = n * c / 2, x0 = mx - hs, z0 = mz - hs, hd = A.hedge || 0x2a6a2a, seen = new Uint8Array(n * n), H = [], V = [];
     let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
     for (let j = 0; j <= n; j++) for (let i = 0; i < n; i++) H.push(1); for (let j = 0; j < n; j++) for (let i = 0; i <= n; i++) V.push(1);   // H[j*n+i]: Wand nördlich Zelle (i,j); V[j*(n+1)+i]: Wand westlich
@@ -140,9 +140,10 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
       if (!nb.length) { st.pop(); continue; } const [a, b2, da, db] = nb[rnd() * nb.length | 0]; seen[b2 * n + a] = 1; st.push([a, b2]);
       if (da) V[j * (n + 1) + Math.max(i, a)] = 0; else H[Math.max(j, b2) * n + i] = 0; }
     V[(n >> 1) * (n + 1)] = 0;   // Eingang West
-    const wall = (x, z, lx, lz) => b.box(x, h(x, z) - .3, z, lx, 2.9, lz, hd, { solid: 1, tex: 'grass', to: { s: .6 } });
+    const wall0 = (x, z, lx, lz) => b.box(x, h(x, z) - .3, z, lx, 2.9, lz, hd, { solid: 1, tex: 'grass', to: { s: .6 } }), HW = [], wall = C.hecke ? (x, z, lx, lz) => HW.push(lx > lz ? [x - lx / 2, z, x + lx / 2, z] : [x, z - lz / 2, x, z + lz / 2]) : wall0;
     for (let j = 0; j <= n; j++) for (let i = 0; i < n; i++) if (H[j * n + i]) wall(x0 + (i + .5) * c, z0 + j * c, c + 1, 1);
     for (let j = 0; j < n; j++) for (let i = 0; i <= n; i++) if (V[j * (n + 1) + i]) wall(x0 + i * c, z0 + (j + .5) * c, 1, c + 1);
+    if (HW.length) b.reihe(C.hecke[1], 2.8, HW, ([a, z0, e, z1]) => wall0((a + e) / 2, (z0 + z1) / 2, Math.max(1, e - a), Math.max(1, z1 - z0)));
     for (const [x, z] of [[x0 - .9, mz - c * .5 - .2], [x0 - .9, mz + c * .5 + .2]]) lampAt(b, x, z, h(x, z)); }
   // Plateaus: Felsen an der Kante, Treppe auf der Rampe, Laternen oben und unten
   const stone = C.TX.tri('stone', A.step || 0x8a847a, { s: .6, gain: 1.5 });
