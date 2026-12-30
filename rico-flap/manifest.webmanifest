@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Rico Flap 3D",
-  "short_name": "Rico Flap 3D",
+  "name": "Flattersturm",
+  "short_name": "Flattersturm",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#090412",
-  "theme_color": "#0d061b",
+  "background_color": "#030c12",
+  "theme_color": "#04121a",
   "categories": [
     "games"
   ],

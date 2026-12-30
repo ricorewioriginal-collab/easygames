@@ -1,161 +1,248 @@
 {
-  "id": "rico-flap",
-  "handbuch": [
-    {
-      "t": "Ziel des Spiels",
-      "p": [
-        "Rico Flap 3D ist der Flatter-Klassiker in 3D. Du steuerst Rico, einen kleinen gelben Vogel im RicoReWi-Hoodie mit Kopfhörern, durch die Lücken zwischen Funktürmen. Jeder Druck lässt Rico kurz nach oben flattern, ohne Eingabe sinkt er durch die Schwerkraft wieder ab.",
-        "Im Level-Modus fliegst du durch eine feste Zahl von Türmen bis zum Zielring und sammelst unterwegs Noten für Sterne. Im Endlos-Modus geht es so weit wie möglich – jeder Turm und jede Note zählt einen Punkt für deinen Rekord."
-      ]
-    },
-    {
-      "t": "Start und Hauptmenü",
-      "list": [
-        "Weiterspielen: Level X – startet das Level, bei dem du zuletzt warst (nach einem geschafften Level das nächste).",
-        "Level wählen – zeigt alle 10 Level mit Weltname, Anzahl der Türme und deinen Sternen. Gesperrte Level tragen ein 🔒.",
-        "Endlos-Modus – mit deinem bisherigen Rekord daneben (· Rekord …).",
-        "Ton: an/aus – schaltet die Geräusche ein oder aus.",
-        "Mit Google anmelden (Cloud-Bereich) – speichert Level, Sterne und Rekorde auf allen Geräten.",
-        "Steuerung – klappt eine kurze Tastenübersicht auf.",
-        "← Zur easygames-Spielesammlung – zurück zur Übersicht."
-      ]
-    },
-    {
-      "t": "Spielablauf",
-      "steps": [
-        "Nach dem Start schwebt Rico auf der Stelle und der Hinweis „Tippen, Klicken, Leertaste oder A zum Flattern“ erscheint. Die Uhr läuft erst, wenn du zum ersten Mal flatterst.",
-        "Ab jetzt fallen die Türme von rechts heran. Flattere so, dass Rico genau durch die Lücke zwischen oberem und unterem Turmteil passt.",
-        "In jeder zweiten Lücke (Level-Modus) bzw. in jeder dritten Lücke (Endlos-Modus) schwebt eine Note. Fliegst du mitten durch, sammelst du sie ein.",
-        "Berührst du einen Turm oder den Boden, stürzt Rico ab („Autsch!“). Oben kannst du nicht über die Türme hinwegfliegen – die Türme reichen bis über den Bildrand.",
-        "Im Level-Modus kommt nach dem letzten Turm der Zielring. Fliegst du hindurch, ist das Level geschafft."
-      ]
-    },
-    {
-      "t": "Die Modi",
-      "p": [
-        "Level-Modus: 10 Level in fünf Welten – Morgenrot-Stadt, Funkwald, Sonnenwüste, Eisgipfel und Neon-Nacht, je zwei Level pro Welt. Von Level zu Level gibt es mehr Türme, das Tempo steigt, die Lücken werden enger und der Abstand zwischen den Türmen kürzer. Ab Level 4 bewegen sich die Lücken zusätzlich auf und ab.",
-        "Endlos-Modus: Es kommen unendlich viele Türme. Mit jedem Punkt wird es schwerer: Die Lücke schrumpft langsam bis auf das Minimum, das Tempo steigt bis zur Höchstgeschwindigkeit und der Turmabstand wird kürzer. Ab 12 geschafften Türmen beginnen die Lücken zu wandern. Alle 15 Türme wechselt die Welt, nach der Neon-Nacht geht es wieder mit der Morgenrot-Stadt los."
-      ]
-    },
-    {
-      "t": "Bedienung",
-      "list": [
-        "Smartphone und Tablet: irgendwo auf den Bildschirm tippen zum Flattern. Der Pause-Knopf ❚❚ sitzt oben rechts.",
-        "PC: Leertaste, Pfeil hoch, W oder Mausklick zum Flattern. Gedrückt halten flattert nicht dauernd – jeder Flatterer braucht einen neuen Druck. P oder Esc pausiert und setzt fort, M schaltet den Ton um. Esc schließt auch die Levelauswahl.",
-        "Controller: A, B, X, Y oder der rechte Trigger (RT) zum Flattern, Start pausiert. In den Menüs wählst du mit Steuerkreuz oder linkem Stick, A bestätigt, B schließt die Levelauswahl bzw. setzt die Pause fort, Start setzt fort. Select schaltet den Ton um.",
-        "Wechselst du den Tab oder die App, pausiert das Spiel automatisch."
-      ]
-    },
-    {
-      "t": "Punkte, Sterne und Ende",
-      "list": [
-        "Level-Modus: Die große Zahl oben zeigt die geschafften Türme, darunter ein Fortschrittsbalken und der Notenzähler (♪ gesammelt/gesamt).",
-        "★ = Level geschafft, ★★ = mindestens die Hälfte der Noten (aufgerundet) gesammelt, ★★★ = alle Noten gesammelt. Gespeichert wird immer dein bestes Ergebnis.",
-        "Absturz im Level: Das Fenster zeigt „Turm X von Y geschafft“ und die Noten. Mit „Nochmal“ startest du das Level von vorn – es gibt keine Kontrollpunkte.",
-        "Endlos-Modus: Jeder Turm und jede Note gibt einen Punkt. Nach dem Absturz siehst du Punkte, Türme, Noten und deinen Rekord; bei einer Bestmarke steht „Neuer Rekord!“."
-      ]
-    },
-    {
-      "t": "Fortschritt und Speichern",
-      "p": [
-        "Jedes geschaffte Level schaltet das nächste frei. Freigeschaltete Level, Sterne, Endlos-Rekord und die Ton-Einstellung werden automatisch im Browser gespeichert. Mit der Google-Anmeldung im Hauptmenü wird der Spielstand zusätzlich auf allen Geräten abgeglichen.",
-        "Nach Level 10 heißt es „Alle Level geschafft! Weiter geht es im Endlos-Modus.“ und der Hauptknopf führt direkt in den Endlos-Modus."
-      ]
-    }
-  ],
-  "ratgeber": [
-    {
-      "t": "Tipps für Einsteiger",
-      "list": [
-        "Lieber oft und kurz flattern als selten. Ein Flatterer gibt immer den gleichen Schwung nach oben, egal wie schnell Rico gerade fällt.",
-        "Starte erst, wenn du bereit bist: Solange Rico schwebt, läuft nichts.",
-        "Schau nicht auf Rico, sondern auf die nächste Lücke. So hast du mehr Zeit, die Höhe anzupassen.",
-        "Die Noten liegen genau in der Mitte der Lücke. Wer sie trifft, fliegt automatisch auf dem sichersten Weg."
-      ]
-    },
-    {
-      "t": "Strategien für Fortgeschrittene",
-      "list": [
-        "Die Höhe der Lücken springt von Turm zu Turm um bis zu drei Einheiten nach oben oder unten. Nach dem Durchfliegen einer Lücke sofort zur Mitte der nächsten steuern, nicht erst kurz davor.",
-        "Bei beweglichen Lücken (ab Level 4) auf die Mitte der Bewegung zielen, nicht auf die gerade sichtbare Kante. Dann reicht ein kleiner Flatterer zur Korrektur.",
-        "Ab Level 7 sind die Lücken nur noch knapp über drei Einheiten hoch. Gleichmäßiger Rhythmus ist jetzt wichtiger als schnelle Reaktion.",
-        "Nach einem hohen Flatterer fällt Rico schnell. Kurz vor einer tief liegenden Lücke also früh aufhören zu flattern und Rico sinken lassen."
-      ]
-    },
-    {
-      "t": "Profi-Tricks",
-      "list": [
-        "Für drei Sterne brauchst du alle Noten. Da nur jede zweite Lücke eine Note hat, kannst du dich bei den Lücken ohne Note mit dem sichersten Weg begnügen und bei den Noten-Lücken genau in die Mitte zielen.",
-        "Im Endlos-Modus zählen Noten wie Türme. Jede dritte Lücke hat eine, also sind etwa ein Drittel Bonuspunkte drin.",
-        "Am PC ist die Leertaste am präzisesten: Ein Tastendruck ist genau ein Flatterer, Halten löst keine Wiederholung aus.",
-        "Wenn das Bild ruckelt, schaltet das Spiel die Grafik selbstständig herunter. Ein ruhiger Bildlauf hilft beim Timing."
-      ]
-    },
-    {
-      "t": "Häufige Fehler",
-      "list": [
-        "Zu viel flattern und oben gegen den Turm knallen – über die Türme hinweg geht es nicht.",
-        "Zu spät reagieren, wenn die nächste Lücke deutlich tiefer liegt.",
-        "Den Boden vergessen: Auch der Boden beendet den Flug.",
-        "Bei beweglichen Türmen die Kante anpeilen, die gleich weiterwandert."
-      ]
-    }
-  ],
-  "loesung": [
-    {
-      "t": "Alle Level im Überblick",
-      "p": [
-        "Die Zahl der Noten ist immer die Hälfte der Türme (abgerundet). Für ★★ brauchst du die Hälfte davon (aufgerundet), für ★★★ alle."
-      ],
-      "list": [
-        "Level 1 – Morgenrot-Stadt: 8 Türme, 4 Noten (★★ ab 2). Feste Lücken, gemütliches Tempo.",
-        "Level 2 – Morgenrot-Stadt: 10 Türme, 5 Noten (★★ ab 3). Etwas engere Lücken.",
-        "Level 3 – Funkwald: 12 Türme, 6 Noten (★★ ab 3). Letztes Level ohne Bewegung.",
-        "Level 4 – Funkwald: 14 Türme, 7 Noten (★★ ab 4). Die Lücken wandern zum ersten Mal leicht auf und ab.",
-        "Level 5 – Sonnenwüste: 15 Türme, 7 Noten (★★ ab 4). Stärkere Bewegung.",
-        "Level 6 – Sonnenwüste: 16 Türme, 8 Noten (★★ ab 4).",
-        "Level 7 – Eisgipfel: 18 Türme, 9 Noten (★★ ab 5).",
-        "Level 8 – Eisgipfel: 20 Türme, 10 Noten (★★ ab 5).",
-        "Level 9 – Neon-Nacht: 22 Türme, 11 Noten (★★ ab 6).",
-        "Level 10 – Neon-Nacht: 25 Türme, 12 Noten (★★ ab 6). Engste Lücken, höchstes Tempo und die stärkste Bewegung."
-      ]
-    },
-    {
-      "t": "Lösungsweg je Welt",
-      "list": [
-        "Morgenrot-Stadt (Level 1–2): Rhythmus finden. Ruhig flattern, Rico etwa in der Bildmitte halten und die Lücken in Ruhe ansteuern.",
-        "Funkwald (Level 3–4): In Level 4 bewegen sich die Lücken nur wenig. Zur Mitte zielen und kleine Korrekturen machen.",
-        "Sonnenwüste (Level 5–6): Die Bewegung wird deutlich. Beobachte beim Anflug, ob die Lücke gerade steigt oder fällt, und flattere entsprechend früher oder später.",
-        "Eisgipfel (Level 7–8): 18 und 20 Türme verlangen Ausdauer. Nach jeder Lücke gleich die Höhe der nächsten anpeilen.",
-        "Neon-Nacht (Level 9–10): Höchstes Tempo bis zum Zielring. Konzentration bis zum Schluss – ein Fehler am letzten Turm heißt alles von vorn."
-      ]
-    },
-    {
-      "t": "Freischaltungen",
-      "list": [
-        "Level 2 bis 10: je durch das vorherige Level (ein Stern reicht).",
-        "Der Endlos-Modus ist von Anfang an spielbar.",
-        "Nach Level 10 führt der Abschluss-Dialog direkt in den Endlos-Modus.",
-        "Volle Sammlung: 30 Sterne – drei in jedem der 10 Level."
-      ]
-    },
-    {
-      "t": "Endlos-Modus: so holst du Höchstpunkte",
-      "list": [
-        "Turm 0–11: feste Lücken, noch recht großzügig. Hier ohne Risiko Punkte und Noten sammeln.",
-        "Ab Turm 12: Die Lücken beginnen zu wandern, die Bewegung wird mit jedem Turm stärker.",
-        "Welt-Wechsel: alle 15 Türme (15 Morgenrot-Stadt → Funkwald, 30 Sonnenwüste, 45 Eisgipfel, 60 Neon-Nacht, 75 wieder Morgenrot-Stadt).",
-        "Mit steigender Punktzahl werden Lücke, Tempo und Abstand bis zu festen Grenzen schwerer; danach bleibt die Schwierigkeit gleich – wer den Rhythmus hält, kann beliebig weit kommen.",
-        "Jede dritte Lücke hat eine Note. Wer sie alle einsammelt, holt rund ein Drittel mehr Punkte."
-      ]
-    }
-  ],
-  "faq": [
-    { "q": "Warum flattert Rico nicht, wenn ich die Taste gedrückt halte?", "a": "Jeder Flatterer braucht einen neuen Druck. Halten löst keine Wiederholung aus – so bleibt die Steuerung genau." },
-    { "q": "Mein Spielstand ist weg – was tun?", "a": "Der Fortschritt liegt im Browser. Wurden Website-Daten gelöscht oder spielst du im privaten Fenster, ist er weg. Melde dich im Hauptmenü mit Google an, dann wird er auf allen Geräten gesichert." },
-    { "q": "Wie bekomme ich drei Sterne?", "a": "Du musst im Level alle Noten einsammeln. Sie hängen in jeder zweiten Lücke genau in der Mitte." },
-    { "q": "Kann ich ein Level ab einem Kontrollpunkt fortsetzen?", "a": "Nein, nach einem Absturz beginnt das Level von vorn. Dafür sind die Level kurz – zwischen 8 und 25 Türmen." },
-    { "q": "Wie schalte ich den Ton aus?", "a": "Im Hauptmenü auf „Ton: an“ tippen, am PC M drücken oder am Controller Select." },
-    { "q": "Das Spiel ruckelt auf meinem Handy.", "a": "Das Spiel senkt die Grafikqualität automatisch, wenn es zu langsam läuft. Schließe andere Apps oder Tabs, dann läuft es meist flüssiger." }
-  ]
+ "id": "rico-flap",
+ "handbuch": [
+  {
+   "t": "Ziel des Spiels",
+   "p": [
+    "Flattersturm ist der komplett neu gebaute Nachfolger von Rico Flap 3D. Du steuerst Rico, einen gelben Vogel mit Kopfhörern und RicoReWi-Hoodie, durch die Lücken zwischen Rohren. Jeder Druck ist ein Flügelschlag, ohne Druck sinkt Rico.",
+    "Es gibt vier Spielarten: Klassik, Reise, Vogeljagd und TikTok LIVE. Dein Spielstand aus Rico Flap 3D gilt weiter, also Sterne, freigeschaltete Etappen und Rekord."
+   ]
+  },
+  {
+   "t": "Start und Hauptmenü",
+   "list": [
+    "Klassik: sofort losfliegen, dein Rekord steht daneben.",
+    "Vogeljagd: fliegen und schießen, mit Leben, Power-ups und Bossen.",
+    "Reise: Übersicht der 10 Etappen mit Sternen.",
+    "TikTok LIVE: Spielart, Chat-Größe und Quellen wählen, dann den Flug starten.",
+    "Einstellungen: Geräusche, Musik, automatisches Schießen, Grafikstufe und Google-Anmeldung.",
+    "So geht’s: kurze Hilfe mit allen Tasten."
+   ]
+  },
+  {
+   "t": "Bedienung",
+   "list": [
+    "Handy und Tablet: irgendwo tippen zum Flattern. In der Vogeljagd hältst du zum Schießen den roten Knopf unten rechts.",
+    "PC: Leertaste, W, Pfeil hoch, Enter oder Linksklick flattern. F, J, X, Pfeil rechts oder Rechtsklick schießen. P oder Esc macht Pause, M schaltet den Ton.",
+    "TV-Fernbedienung: OK oder Pfeil hoch flattern, Pfeil rechts schießen, Zurück für Pause.",
+    "Controller: A, B oder Steuerkreuz hoch flattern. X, Y, RB oder RT schießen. Start macht Pause, Select schaltet den Ton. In den Menüs Steuerkreuz und A."
+   ]
+  },
+  {
+   "t": "Klassik",
+   "p": [
+    "Ein Leben, unendlich viele Rohre. Jedes Rohr und jede Note zählt einen Punkt, in jeder dritten Lücke hängt eine Note. Berührst du ein Rohr oder den Boden, ist der Flug vorbei.",
+    "Mit jedem Punkt werden die Lücken etwas enger und der Flug schneller, bis zu einer festen Grenze. Ab zwölf Punkten wandern die Lücken auf und ab. Alle 15 Rohre fliegst du in die nächste Welt."
+   ]
+  },
+  {
+   "t": "Reise",
+   "p": [
+    "10 Etappen in fünf Welten, zwei je Welt. Jede Etappe hat eine feste Zahl an Rohren und endet am Zielring. In jeder zweiten Lücke hängt eine Note.",
+    "Das Ziel zu erreichen bringt einen Stern und schaltet die nächste Etappe frei. Die Hälfte der Noten bringt den zweiten Stern, alle Noten den dritten."
+   ]
+  },
+  {
+   "t": "Vogeljagd",
+   "p": [
+    "Fremde Vögel haben den Himmel besetzt. Zwischen den Rohren ist mehr Platz als in der Klassik, dafür kommen Gegner in Wellen. Du startest mit drei Leben und kannst höchstens fünf haben. Nach einem Treffer bist du kurz unverwundbar.",
+    "Jede vierte Welle bringt einen Boss. Danach geht es in der nächsten Welt weiter.",
+    "Treffer in Folge erhöhen deinen Multiplikator: alle vier Treffer eine Stufe, höchstens mal fünf. Nach dreieinhalb Sekunden ohne Treffer fällt er zurück."
+   ],
+   "list": [
+    "Krähe: 10 Punkte, fliegt in ruhigen Wellen.",
+    "Sturzpieper: 15 Punkte, stürzt auf deine Höhe.",
+    "Blitzfalke: 20 Punkte, schnell und geradeaus.",
+    "Nachteule: 25 Punkte, hält zwei Treffer aus und schießt.",
+    "Panzergeier: 40 Punkte, hält mindestens vier Treffer aus.",
+    "Boss: 250 Punkte mal Multiplikator. Dazu 50 Punkte je geschaffter Welle, 5 je Note und 2 je Rohr."
+   ]
+  },
+  {
+   "t": "Power-ups",
+   "list": [
+    "Dreifachschuss: 10 Sekunden lang drei Geschosse auf einmal.",
+    "Schnellfeuer: 9 Sekunden lang schneller schießen.",
+    "Durchschuss: 9 Sekunden lang fliegen Geschosse durch mehrere Gegner.",
+    "Schutzschild: fängt den nächsten Treffer ab.",
+    "Extra-Leben: ein Leben mehr, höchstens fünf.",
+    "Magnet: zieht 12 Sekunden lang Noten und Power-ups an.",
+    "Bassbombe: trifft alle Gegner im Bild.",
+    "Zeitlupe: bremst 6 Sekunden lang alles außer dir."
+   ]
+  },
+  {
+   "t": "TikTok LIVE",
+   "p": [
+    "Hier drückst du nichts. Rico fliegt nur, solange aus deinem LIVE etwas kommt, und steuert dabei selbst. Zuschauer, die helfen, fliegen als kleine Vögel mit ihrem Namen neben ihm her."
+   ],
+   "list": [
+    "Autoflug: Kommentare, Geschenke, Likes und Follows füllen die Flugzeit. Ist sie leer, landet Rico und schläft, bis ihn jemand weckt.",
+    "Flügelschlag: Jede Interaktion ist genau ein Flügelschlag. Rico hat drei Leben, danach beginnt der nächste Versuch nach einer kurzen Pause von selbst.",
+    "Chat-Jagd: Rico fliegt selbst, der Chat schießt auf fremde Vögel, die Namen von Zuschauern tragen."
+   ]
+  },
+  {
+   "t": "TikTok verbinden",
+   "steps": [
+    "Windows-App easygames: „TikTok LIVE“ öffnen, deinen TikTok-Namen eintragen und verbinden, dann Flattersturm starten.",
+    "Browser am PC: auf der Seite TikTok LIVE im Spiel die Stream-Ansicht öffnen. Dafür muss die TikTok-Brücke auf dem PC laufen, die Anleitung steht unter Einbinden, Stream.",
+    "Dein LIVE muss laufen, sonst kommen keine Ereignisse an.",
+    "Ohne Verbindung schaltest du den Probelauf ein. Er erfindet Zuschauer und ist im Bild als Probelauf gekennzeichnet."
+   ]
+  },
+  {
+   "t": "Feste Geschenke",
+   "p": [
+    "Bei mittlerer Chat-Größe gilt für einen Kommentar 3 Sekunden, für 25 Likes 5 Sekunden, fürs Folgen 15 Sekunden, fürs Teilen 10 Sekunden und für ein Abo 2 Minuten. Bei kleinem Chat gibt es mehr Zeit, bei großem weniger. Jeder Zuschauer zählt höchstens alle zwei Sekunden mit einem Kommentar."
+   ],
+   "list": [
+    "Rose, TikTok und GG: 10 Sekunden.",
+    "Finger Heart: 30 Sekunden. Rosa: 30 Sekunden und Notenregen.",
+    "Perfume: 1 Minute. Doughnut: 1 Minute und Schutzblase.",
+    "Cap: 3 Minuten und Power-up. Paper Crane: 3 Minuten und Vogelschwarm. Confetti: 3 Minuten und Notenregen.",
+    "Money Gun: 10 Minuten und Notenregen. Galaxy: 10 Minuten und neue Welt.",
+    "Lion: eine Stunde und neue Welt.",
+    "Jedes andere Geschenk zählt nach seinem Münzwert, mindestens 10 Sekunden und höchstens eine Stunde.",
+    "Power-up und Vogelschwarm wirken nur in der Vogeljagd und in der Chat-Jagd, die Flugzeit gibt es immer."
+   ]
+  },
+  {
+   "t": "Fortschritt und Speichern",
+   "p": [
+    "Sterne, Etappen, Rekorde und Einstellungen liegen im Browser oder in der App. Mit der Google-Anmeldung in den Einstellungen hast du sie auf allen Geräten. Flattersturm ist ein Spiel für eine Person, im LIVE spielen deine Zuschauer mit."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Für den Anfang",
+   "list": [
+    "Lieber oft und kurz flattern als selten. Ein Flügelschlag gibt immer den gleichen Schwung, egal wie schnell Rico fällt.",
+    "Vor dem ersten Flügelschlag schwebt Rico, du kannst also in Ruhe schauen.",
+    "Achte auf die nächste Lücke und nicht auf Rico.",
+    "Noten hängen genau in der Mitte der Lücke und zeigen den sichersten Weg."
+   ]
+  },
+  {
+   "t": "Für Fortgeschrittene",
+   "list": [
+    "Steuere gleich nach einer Lücke auf die Höhe der nächsten zu.",
+    "Bei wandernden Lücken auf die Mitte der Bewegung zielen, nicht auf die gerade sichtbare Kante.",
+    "Vor einer tiefen Lücke früh aufhören zu flattern und Rico sinken lassen.",
+    "Liegt eine Note ungünstig, lass sie in der Klassik lieber aus. Ein sicheres Rohr zählt genauso viel."
+   ]
+  },
+  {
+   "t": "Besser in der Vogeljagd",
+   "list": [
+    "Halte die Schusstaste einfach gedrückt und kümmere dich ums Fliegen, oder schalte das automatische Schießen ein.",
+    "Rohre halten feindliche Schüsse auf. Bleib bei Nachteulen kurz hinter einem Rohr.",
+    "Halte die Serie am Leben: Eine schwache Krähe rechtzeitig getroffen rettet den Multiplikator für den Boss.",
+    "Spar dir das Schutzschild nicht auf, es hilft auch gegen einen Rohrkontakt.",
+    "Bei einem Boss die Höhe wechseln, sobald er schießt, und danach wieder auf seine Höhe gehen."
+   ]
+  },
+  {
+   "t": "Tipps für dein LIVE",
+   "list": [
+    "Beginne mit Autoflug und wähle die Chat-Größe nach deinen Zuschauern. Schläft Rico ständig, stell eine Stufe kleiner.",
+    "Flügelschlag braucht einen lebhaften Chat. Bei wenigen Zuschauern stürzt Rico oft ab, das kann aber auch lustig sein.",
+    "Ein festes Wort wie flieg hilft, wenn normale Gespräche nicht zählen sollen.",
+    "Mach vor dem LIVE einen Probelauf und prüfe, ob im Hochformat alles gut zu sehen ist."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Zu viel flattern und gegen das obere Rohr stoßen. Über die Rohre hinweg geht es nicht.",
+    "Den Boden vergessen, auch er beendet den Flug oder kostet ein Leben.",
+    "Im LIVE alle Quellen ausschalten: Dann kann Rico nicht fliegen."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Alle Etappen der Reise",
+   "p": [
+    "Die Zahl der Noten ist immer die Hälfte der Rohre, abgerundet. Für zwei Sterne brauchst du die Hälfte davon, aufgerundet, für drei Sterne alle."
+   ],
+   "list": [
+    "Etappe 1, Morgenküste: 8 Rohre, 4 Noten, zwei Sterne ab 2. Feste, breite Lücken und gemütliches Tempo.",
+    "Etappe 2, Morgenküste: 10 Rohre, 5 Noten, zwei Sterne ab 3. Etwas engere Lücken, weiter ohne Bewegung.",
+    "Etappe 3, Flüsterwald: 12 Rohre, 6 Noten, zwei Sterne ab 3. Letzte Etappe ohne Bewegung.",
+    "Etappe 4, Flüsterwald: 14 Rohre, 7 Noten, zwei Sterne ab 4. Die Lücken wandern zum ersten Mal leicht auf und ab.",
+    "Etappe 5, Glutwüste: 15 Rohre, 7 Noten, zwei Sterne ab 4. Stärkere Bewegung.",
+    "Etappe 6, Glutwüste: 16 Rohre, 8 Noten, zwei Sterne ab 4. Die Lücken wandern um etwa eine Vogelhöhe nach oben und unten.",
+    "Etappe 7, Frostgipfel: 18 Rohre, 9 Noten, zwei Sterne ab 5. Schneller und länger, jetzt zählt Ausdauer.",
+    "Etappe 8, Frostgipfel: 20 Rohre, 10 Noten, zwei Sterne ab 5. Lücken nur noch knapp über drei Vogelhöhen.",
+    "Etappe 9, Neonstadt: 22 Rohre, 11 Noten, zwei Sterne ab 6. Hohes Tempo bis zum Ziel.",
+    "Etappe 10, Neonstadt: 25 Rohre, 12 Noten, zwei Sterne ab 6. Engste Lücken, höchstes Tempo und stärkste Bewegung."
+   ]
+  },
+  {
+   "t": "Lösungsweg je Welt",
+   "list": [
+    "Morgenküste: Rhythmus finden und Rico in der Bildmitte halten.",
+    "Flüsterwald: In Etappe 4 zur Mitte der Bewegung zielen und nur klein korrigieren.",
+    "Glutwüste: Beim Anflug schauen, ob die Lücke steigt oder sinkt, und etwas früher oder später flattern.",
+    "Frostgipfel: Nach jeder Lücke sofort die nächste Höhe anpeilen.",
+    "Neonstadt: Konzentriert bleiben bis zum Zielring, ein Fehler am letzten Rohr heißt von vorn."
+   ]
+  },
+  {
+   "t": "Freischaltungen",
+   "list": [
+    "Etappe 2 bis 10 durch das Schaffen der vorherigen, ein Stern reicht.",
+    "Klassik, Vogeljagd und TikTok LIVE sind von Anfang an offen.",
+    "Volle Sammlung: 30 Sterne, drei in jeder Etappe."
+   ]
+  },
+  {
+   "t": "Die Bosse der Vogeljagd",
+   "list": [
+    "Welle 4, Morgenküste: Kapitän Krah.",
+    "Welle 8, Flüsterwald: Eulenkönig.",
+    "Welle 12, Glutwüste: Sandgeier Sirocco.",
+    "Welle 16, Frostgipfel: Frostfalke.",
+    "Welle 20, Neonstadt: Turbo-Krah X. Danach beginnt die Runde durch die Welten von vorn, und jeder Boss hält mehr aus als der davor.",
+    "Alle Bosse besiegst du mit derselben Grundregel: auf seiner Höhe schießen, bei einer Salve ausweichen, Power-ups sofort einsammeln. Ertönt die Warnung, zielt der Boss auf deine Höhe und rammt kurz danach: dann deutlich höher oder tiefer fliegen."
+   ]
+  },
+  {
+   "t": "Klassik: so kommst du weit",
+   "list": [
+    "Rohr 1 bis 12: feste, breite Lücken. Hier alle Noten mitnehmen.",
+    "Ab zwölf Punkten wandern die Lücken, jeden Punkt ein wenig stärker.",
+    "Weltwechsel alle 15 Rohre: Flüsterwald, Glutwüste, Frostgipfel, Neonstadt und wieder Morgenküste.",
+    "Lücke, Tempo und Abstand haben feste Grenzen. Wer den Rhythmus dort hält, kann beliebig weit kommen."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist mein Spielstand aus Rico Flap 3D weg?",
+   "a": "Nein. Sterne, Etappen und Rekord werden übernommen, auf demselben Gerät und mit Google-Anmeldung auch auf anderen."
+  },
+  {
+   "q": "Warum flattert Rico nicht, wenn ich gedrückt halte?",
+   "a": "Jeder Flügelschlag braucht einen neuen Druck. Nur das Schießen läuft beim Halten weiter."
+  },
+  {
+   "q": "Kann ich TikTok LIVE ohne LIVE testen?",
+   "a": "Ja, mit dem Probelauf auf der Seite TikTok LIVE im Spiel. Die Zuschauer darin sind erfunden und so gekennzeichnet."
+  },
+  {
+   "q": "Warum passiert bei meinem LIVE nichts?",
+   "a": "Prüfe, ob oben auf der Seite TikTok LIVE im Spiel „Mit TikTok verbunden“ steht und ob die Quelle eingeschaltet ist, zum Beispiel Kommentare. Dein LIVE muss laufen."
+  },
+  {
+   "q": "Kann ich die Geschenke ändern?",
+   "a": "Ja. In den TikTok-Einstellungen der App oder der Stream-Ansicht kannst du jedem Geschenk eine andere Aktion geben."
+  },
+  {
+   "q": "Das Spiel ruckelt.",
+   "a": "Das Spiel senkt die Grafik von selbst. Du kannst sie in den Einstellungen auch fest auf Mittel oder Sparsam stellen."
+  }
+ ]
 }
