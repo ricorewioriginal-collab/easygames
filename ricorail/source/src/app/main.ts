@@ -36,7 +36,7 @@ interface RunCfg {
   back: () => void;
 }
 
-const VERSION = '1.0.0';
+const VERSION = '2.0.0';
 const WEATHER: Record<WeatherKind, string> = { clear: 'Sonnig', cloudy: 'Bewölkt', rain: 'Regen', storm: 'Gewitter', snow: 'Schnee', fog: 'Nebel' };
 const SEASON: Record<Weather['season'], string> = { spring: 'Frühling', summer: 'Sommer', autumn: 'Herbst', winter: 'Winter' };
 const ASSIST: Record<Assist, string> = { easy: 'Leicht (Bremsassistent hält vor Halt)', standard: 'Normal (Geschwindigkeitsüberwachung)', expert: 'Experte (zusätzlich PZB-Spielmodell)' };
@@ -626,8 +626,9 @@ function overlayScreen(...kids: (HTMLElement | string | null | false)[]) {
 function manual() {
   const sec = (title: string, ...p: string[]) => h('div', { class: 'panel', style: 'max-width:none;margin-bottom:10px' }, h('h3', null, title), ...p.map((x) => h('p', null, x)));
   screen(header(t('manual')),
-    sec('Erste Fahrt', 'Wähle „Freies Fahren“ oder eine Fahrplanfahrt. Richtungswender nach vorn (R), Bremse lösen (Q), dann Fahrhebel nach vorn (W). Bremsen mit S (Hebel zurück) oder E (Führerbremsventil). Auf dem Handy ziehst du den Hebel am Bildschirmrand.',
-      'Halte an jedem Bahnsteig, gib die Türen auf der Bahnsteigseite frei (T) und schließe sie vor der Abfahrt (⇧T). Die Uhr und dein Fahrplan stehen oben rechts.'),
+    sec('Kindermodus', 'Zug aussuchen und den großen Knopf drücken: Türen auf, Türen zu, Los und Halt. Der Zug achtet selbst auf Tempo und Signale. Sterne gibt es für Türen, rechtzeitiges Halten und Hupen.'),
+    sec('Erste Fahrt', '„Jetzt fahren“ startet sofort. In der einfachen Bedienung reicht der Hebel: nach oben fahren, nach unten bremsen. Der Fahrassistent oben in der Mitte sagt dir den nächsten Schritt. AFB (D) hält das erlaubte Tempo.', 'Realistische Bedienung: Richtungswender nach vorn (R), Bremse lösen (Q), dann Fahrhebel nach vorn (W). Bremsen mit S (Hebel zurück) oder E (Führerbremsventil). Auf dem Handy ziehst du den Hebel am Bildschirmrand.',
+      'Halte an jedem Bahnsteig, gib die Türen auf der Bahnsteigseite frei (T) und schließe sie vor der Abfahrt (⇧T). Der nächste Halt steht oben in der Mitte, Antippen zeigt den Fahrplan.'),
     sec('Signale und Zugsicherung', 'Rot heißt Halt, Gelb kündigt Halt oder eine Langsamfahrt an, Grün heißt Fahrt. Die PZB-Nachbildung verlangt am Vorsignal eine Wachsam-Bestätigung (V); sonst bremst der Zug zwangsweise. Die Sifa will regelmäßig bestätigt werden.',
       'Bei einer Signalstörung kannst du im Stillstand vor dem Signal das Ersatzsignal anfordern (Z). Danach gilt bis zum nächsten Signal höchstens 40 km/h.',
       'Alle Sicherungssysteme sind vereinfachte Spielmodelle, nicht zertifiziert und nicht sicherheitsrelevant.'),
@@ -644,7 +645,7 @@ function credits() {
       h('p', null, h('b', null, BRAND_FULL), ` ${VERSION} – ein Easygames-Spiel.`),
       h('p', null, 'Alle Fahrzeuge, Führerstände, Landschaften, Geräusche und Ansagen sind eigene, prozedural erzeugte Inhalte. Es wurden keine Modelle, Logos, Ansagen, Geräusche oder Karten kommerzieller Simulatoren oder Bahnunternehmen übernommen.'),
       h('p', null, 'Die realen Strecken sind vereinfacht nachgebildet: Bahnhofsnamen und ungefähre Lage sind öffentlich bekannte geografische Fakten; Gleispläne, Signale, Höhen und Fahrpläne sind frei gestaltet.'),
-      h('p', null, 'Kinderbahn: Spielzeug-3D-Modelle (Train Kit, City Kit Suburban, Nature Kit) von Kenney – www.kenney.nl – Lizenz CC0 1.0. Nur im Kinder-Modus verwendet.'),
+      h('p', null, 'Spielzeugbahn: Spielzeug-3D-Modelle (Train Kit, City Kit Suburban, Nature Kit) von Kenney – www.kenney.nl – Lizenz CC0 1.0. Nur in der Spielzeugbahn verwendet.'),
       h('p', null, 'Verwendete Software: three.js (MIT-Lizenz, © three.js authors). Gebaut mit TypeScript und esbuild.'),
       h('p', { class: 'notice' }, 'Simulation, kein offizielles Produkt der Deutschen Bahn oder anderer Eisenbahnunternehmen. Fahrzeugnamen sind Fantasienamen.')));
 }

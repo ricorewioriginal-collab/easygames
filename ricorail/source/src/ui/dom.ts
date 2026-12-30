@@ -81,8 +81,6 @@ h3{font-size:calc(16px*var(--fs));margin:.6em 0 .3em;color:var(--acc)}
 .menu .btn{text-align:left;display:flex;gap:12px;align-items:center;font-size:1.05em}
 .menu .btn small{display:block;font-weight:400;color:var(--muted);font-size:.8em}
 .menu .btn.dis{opacity:.55}
-.hero{border-radius:18px;padding:16px 18px 10px;margin-bottom:14px;background:linear-gradient(90deg,rgba(10,20,36,.92) 0,rgba(10,20,36,.55) 60%,rgba(10,20,36,.35)),url(card.svg) center 25%/cover;border:1px solid var(--line)}
-.hero .logo{margin:0;font-size:calc(28px*var(--fs));line-height:1.1}.hero .logo b{display:block;font-size:.55em;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}.hero .sub{margin:4px 0 2px;color:var(--txt);font-size:1.05em}.hero .small{margin:0}
 .menu2{display:grid;gap:12px;max-width:760px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .btn.tile{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;min-height:64px;border-radius:14px}

@@ -11,17 +11,19 @@
   {
    "t": "Hauptmenü",
    "list": [
-    "▶ Weiterfahren: startet die letzte Fahrt neu.",
-    "🚆 Fahren: 🚆 Freies Fahren (Strecke, Zug, Startbahnhof, optional Ziel, Uhrzeit, Wetter, Jahreszeit, Verkehr und Schwierigkeit wählen; mit „Aufrüsten“ startet das Fahrzeug abgeschaltet), 🕒 Fahrplanfahrt (eine Linie nach Fahrplan fahren) und 📦 Güterverkehr & Rangieren.",
-    "🎫 Schaffner: Der Zug fährt selbst – du kontrollierst Fahrkarten.",
-    "🎓 Karriere: Ränge, Prüfungen und Fahrerlaubnisse.",
-    "📋 Aufgaben: alle 64 Szenarien in 6 Kategorien.",
-    "🚦 Stellwerk: Stellwerks-Szenarien oder freies Stellwerk an einem Bahnhof deiner Wahl.",
-    "🏢 Bahngesellschaft: Fahrzeuge kaufen, Linien betreiben.",
-    "🌍 Zuschauen (Freie Eisenbahnwelt): Alle Züge fahren nach Fahrplan, du beobachtest mit Kameras und Zeitraffer.",
-    "✏️ Editor: eigene Strecken bauen und testen.",
-    "🌐 Online: in Entwicklung, noch nicht verfügbar.",
-    "Außerdem: ⚙ Einstellungen, 📖 Handbuch, Profile und Mitwirkende."
+    "Auf der Startseite wählst du zuerst: Normalmodus (echter Fahrdienst) oder Kindermodus (ein großer Knopf, acht Züge, Sterne sammeln).",
+    "Jetzt fahren: startet sofort den Regionalexpress Köln – Koblenz.",
+    "Weiterfahren: startet die letzte Fahrt neu.",
+    "Im Normalmodus findest du: Fahren: Freies Fahren (Strecke, Zug, Startbahnhof, optional Ziel, Uhrzeit, Wetter, Jahreszeit, Verkehr und Schwierigkeit wählen; mit „Aufrüsten“ startet das Fahrzeug abgeschaltet), Fahrplanfahrt (eine Linie nach Fahrplan fahren) und Güterverkehr & Rangieren.",
+    "Schaffner: Der Zug fährt selbst – du kontrollierst Fahrkarten.",
+    "Karriere: Ränge, Prüfungen und Fahrerlaubnisse.",
+    "Aufgaben: alle 64 Szenarien in 6 Kategorien.",
+    "Stellwerk: Stellwerks-Szenarien oder freies Stellwerk an einem Bahnhof deiner Wahl.",
+    "Bahngesellschaft: Fahrzeuge kaufen, Linien betreiben.",
+    "Zuschauen (Freie Eisenbahnwelt): Alle Züge fahren nach Fahrplan, du beobachtest mit Kameras und Zeitraffer.",
+    "Editor: eigene Strecken bauen und testen.",
+    "Online: in Entwicklung, noch nicht verfügbar.",
+    "Außerdem: Einstellungen, Handbuch, Profile und Mitwirkende."
    ]
   },
   {
@@ -61,6 +63,17 @@
     "Signale und Geschwindigkeitstafeln beachten, vor dem Bahnsteig rechtzeitig bremsen (E = mehr bremsen).",
     "Am Bahnsteig anhalten und die Türen auf der Bahnsteigseite freigeben (T), danach schließen (Shift+T) und weiterfahren.",
     "Mit der Einstellung „Bedienung: Einfach (nur Hebel, Rest automatisch)“ übernimmt das Spiel Richtungswender, Türen und PZB für dich; „Realistisch“ lässt dich alles selbst bedienen."
+   ]
+  },
+  {
+   "t": "Anzeige, Fahrassistent und AFB",
+   "list": [
+    "Oben in der Mitte steht der nächste Halt mit Entfernung und Abfahrtszeit. Antippen zeigt den Fahrplan und deine Ziele.",
+    "Der Fahrassistent darunter sagt dir den nächsten Schritt, zum Beispiel wann du abfahren darfst oder bremsen solltest.",
+    "Unten zeigt der Tacho dein Tempo, das erlaubte Tempo (rotes Schild) und die nächste Geschwindigkeit. Daneben steht das nächste Signal mit Entfernung.",
+    "Kombihebel: nach oben fahren, Mitte rollen, nach unten bremsen.",
+    "AFB (Knopf am Hebel, Taste D, am Controller L3) hält das erlaubte Tempo und bremst für Signale und Langsamfahrten. Für den Bahnsteig bremst du selbst.",
+    "Schnellbremsung: roter Knopf Not-Halt oder Leertaste."
    ]
   },
   {
@@ -206,9 +219,27 @@
    ]
   },
   {
-   "t": "Kinderbahn (Modus für Kinder)",
+   "t": "Kindermodus",
    "p": [
-    "Im Hauptmenü unter 🧸 Kinderbahn suchen sich Kinder einen von fünf Spielzeugzügen aus: Dampfzug, Schnellzug, Straßenbahn, Güterzug oder Personenzug.",
+    "Im Kindermodus fahren Kinder die großen Züge des Spiels in der echten 3D-Welt. Man kann nichts falsch machen: Tempo, Signale und das genaue Halten am Bahnsteig übernimmt der Zug. Die Hinweise werden vorgelesen, wenn Haltestellenansagen eingeschaltet sind."
+   ],
+   "steps": [
+    "Zug aussuchen: Dampflok, Schnellzug, Doppelstockzug, S-Bahn, Bergbahn, Küstenzug, Straßenbahn oder Zukunftszug.",
+    "Den großen Knopf drücken: Türen auf. Alle steigen ein.",
+    "Türen zu, dann Los!",
+    "Unterwegs hupen, wenn der Hupen-Knopf leuchtet.",
+    "Kurz vor dem Bahnhof auf Halt! drücken, dann Türen auf. Nach drei bis vier Bahnhöfen gibt es das Ergebnis."
+   ],
+   "list": [
+    "Sterne gibt es für das Schließen der Türen, für das rechtzeitige Halt-Drücken und fürs Hupen.",
+    "Die besten Sterne stehen im Kindermodus am Bild des Zuges.",
+    "Tastatur: Enter oder Leertaste für den großen Knopf, H hupen, C Kamera, Esc Pause. Controller: A großer Knopf, X hupen, Y Kamera, Start Pause."
+   ]
+  },
+  {
+   "t": "Spielzeugbahn (im Kindermodus)",
+   "p": [
+    "Im Kindermodus gibt es ganz unten zusätzlich die Spielzeugbahn mit fünf Spielzeugzügen: Dampfzug, Schnellzug, Straßenbahn, Güterzug oder Personenzug.",
     "Bedienung ganz einfach: ▶ fährt los, ⏸ hält an, 📯 hupt, 🎥 wechselt die Kamera. Kurz vor einem Bahnhof sagt das Spiel Bescheid. Wer dann ⏸ drückt, rollt automatisch genau bis zum Bahnsteig.",
     "Am Bahnhof steigen die Tiere ein. Ihr Ring zeigt die Farbe ihres Zielbahnhofs (orange Bärenhausen, gelb Fuchsdorf, blau Hasenwiese). Kommt ein Tier an, gibt es einen Stern.",
     "Tastatur: Leertaste fahren/halten, H hupen, C Kamera, Esc Pause. Gamepad: A fahren/halten, RT los, LT halten, X hupen, Y Kamera, B Pause.",

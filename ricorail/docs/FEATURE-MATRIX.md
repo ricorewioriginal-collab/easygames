@@ -22,3 +22,6 @@
 | Speicher | 3 Profile, Autosave, Migration, Schreibprüfung, Export/Import, Cloud-Präfix `ricorail.` |
 | Weiterfahren | startet die letzte Fahrt neu – kein Zwischenstand mitten in der Fahrt |
 | Englisch | vorbereitet (Hauptmenü), Rest Deutsch |
+| Kindermodus | fertig (acht Fahrten mit einem Knopf, Sterne, Ansagen; dazu Spielzeugbahn) |
+| Fahrhilfen | Fahrassistent, AFB (Tempo-Automatik), Ks-Signalbild in der Anzeige |
+| Grafikstufen | Niedrig (ohne Schatten), Mittel, Hoch; Automatik wählt nach Gerät und regelt nach |
