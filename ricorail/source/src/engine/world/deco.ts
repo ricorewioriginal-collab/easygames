@@ -1,22 +1,22 @@
 // Ausstattung je Chunk: Empfangsgebäude, Ladestellen, Szenerie aus dem Netz und prozedurale Bäume/Häuser.
 import type { CargoType, SceneryDef } from '../../railway/schema';
-import { C, type CB } from './chunk';
+import { C, forestAt, type CB } from './chunk';
 import { CH } from './ctx';
-import { mix, rgb, type RGB } from './geo';
+import { mix, rgb, type RGB, type V3 } from './geo';
 import { hash2, rng } from './noise';
+import { SURF, WIN } from './surfaces';
+import { AD, board } from './decals';
+import { plant } from './veg';
+import type { Bld, Hall } from './ctx';
 
 type Style = 'village' | 'town' | 'city' | 'neon' | 'alpine' | 'harbour';
 const P = {
   walls: { village: [0xe6dcc6, 0xd9c7a5, 0xc98f6a, 0xf0e8d8], town: [0xd0c8bc, 0xb8a58a, 0xe2d6c2, 0xc4a68a], city: [0x9aa3ad, 0x7f8890, 0xc4c8cc, 0xa89f94],
     neon: [0x22242e, 0x2b2440, 0x1d2a33, 0x302a3a], alpine: [0xf0ece2, 0xe8e0d0, 0x8a5a34], harbour: [0x9a3a2e, 0x3d6f8f, 0xc9b98f, 0xb05a3a] } as Record<Style, number[]>,
-  roofs: { village: [0x9b3b2a, 0x5a4038, 0x8a3324], town: [0x7a3326, 0x555a60, 0x6a3a2a], city: [0x555a60, 0x44484c], neon: [0x18181f], alpine: [0x4b3a2e, 0x5a4636], harbour: [0x4a4f57, 0x6a3a2a] } as Record<Style, number[]>,
+  roofs: { village: [0x8a4a3a, 0x5a4840, 0x7d463a], town: [0x744438, 0x555a60, 0x6a3a2a], city: [0x555a60, 0x44484c], neon: [0x18181f], alpine: [0x4b3a2e, 0x5a4636], harbour: [0x4a4f57, 0x6a3a2a] } as Record<Style, number[]>,
 };
 const NEON = [rgb(0x19f0ff), rgb(0xff3df2), rgb(0xffe23d), rgb(0x7cff4f)];
-const WIN = rgb(0xffd890), WIN_CITY = rgb(0xbfe0ff);
 const T = {
-  trunk: rgb(0x5a4030), con: rgb(0x2f5a35), conW: rgb(0x3f6048), dec: { spring: [rgb(0x7cbf4a), rgb(0x8fcf5a)], summer: [rgb(0x3f7a2e), rgb(0x4d8a34)], autumn: [rgb(0xc8742a), rgb(0xd8a02c), rgb(0x9a3a1e), rgb(0x6f8a2e)], winter: [rgb(0x6d6259)] },
-  skin: [rgb(0xe8c4a0), rgb(0xb07a50), rgb(0x6a4630)], hair: [rgb(0x2a1e16), rgb(0x5a3a22), rgb(0xc8a060), rgb(0x8a8a8a), rgb(0x111111)],
-  pants: [rgb(0x222428), rgb(0x34507a), rgb(0x4a3a2c), rgb(0x55585e)], bag: [rgb(0x1e2a3a), rgb(0x6a1e22), rgb(0x2a2a2a), rgb(0x3a5a3a)], cloth: [rgb(0x2a4a8a), rgb(0x8a2a2a), rgb(0x2a6a3a), rgb(0x444444), rgb(0xc8a030), rgb(0x6a3a8a), rgb(0xdddddd)],
   steel: rgb(0xb8bcc0), cont: [rgb(0xc0392b), rgb(0x2e6fa8), rgb(0x2e8a4a), rgb(0xd88a1a), rgb(0x7a7a7a)], wood: rgb(0x8a6040), stone: rgb(0x9a9690), crane: rgb(0xe0b020),
 };
 const pick = <X>(a: X[], r: () => number) => a[Math.floor(r() * a.length) % a.length];
@@ -25,6 +25,7 @@ const pick = <X>(a: X[], r: () => number) => a[Math.floor(r() * a.length) % a.le
 export function* decorate(b: CB): Generator<void, void, void> {
   const ctx = b.ctx, key = b.chunk.key;
   for (const bl of ctx.blds.get(key) ?? []) stationBuilding(b, bl);
+  for (const hl of ctx.halls.values()) hall(b, hl);
   yield;
   for (const r of ctx.runs.get(key) ?? []) {
     const inds = ctx.inds.get(r.t); if (!inds) continue;
@@ -39,121 +40,163 @@ export function* decorate(b: CB): Generator<void, void, void> {
 // ------------------------------------------------------------------ Gebäude
 function style(b: CB): Style { return (b.ctx.net.def.theme.buildings ?? 'town') as Style; }
 
-/** Einzelfenster auf einer Fassade (selbstleuchtend), je Geschoss eine Reihe */
-function windows(b: CB, x: number, z: number, dx: number, dz: number, fx: number, fz: number, half: number, off: number, y0: number, H: number, floorH: number, col: RGB) {
-  const cx = x + fx * (off + 0.05), cz = z + fz * (off + 0.05);
-  const n = Math.max(1, Math.round((half * 2) / 2.6)), step = (half * 2) / n, w = Math.min(1.3, step * 0.55), wh = floorH * 0.42;
-  for (let y = y0 + floorH * 0.32; y + wh < y0 + H - 0.3; y += floorH) {
-    for (let i = 0; i < n; i++) {
-      const u = -half + step * (i + 0.5);
-      const a = u - w / 2, e = u + w / 2;
-      b.glow.quad([cx + dx * a, y, cz + dz * a], [cx + dx * e, y, cz + dz * e], [cx + dx * e, y + wh, cz + dz * e], [cx + dx * a, y + wh, cz + dz * a], col, fx, 0, fz);
-    }
-  }
-}
-
 /** Haus/Block mit Grundriss L×W (Längsrichtung dx,dz) */
 export function house(b: CB, x: number, z: number, dx: number, dz: number, st: Style, r: () => number, L?: number, W?: number, H?: number) {
   const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
-  const snow = b.winter;
-  let wall = rgb(pick(P.walls[st], r)), roof = rgb(pick(P.roofs[st], r));
-  if (snow && st !== 'city' && st !== 'neon') roof = mix(roof, C.snow, 0.75);
-  let rh = 0, flat = false, fh = 3;
+  const g = b.st;
+  let wall = rgb(pick(P.walls[st], r)); const roof = rgb(pick(P.roofs[st], r));
+  wall = mix(wall, C.white, r() * 0.25);
+  let rh = 0, flat = false, fh = 2.9, bay = 2.9, surf: number = SURF.plaster, win: number = WIN.old;
   switch (st) {
-    case 'village': L ??= 9 + r() * 4; W ??= 7 + r() * 2; H ??= 5 + r() * 1.5; rh = 4; break;
-    case 'alpine': L ??= 11 + r() * 4; W ??= 9 + r() * 2; H ??= 5.5 + r() * 2; rh = 2.6; break;
-    case 'town': L ??= 12 + r() * 8; W ??= 9 + r() * 3; H ??= 8 + r() * 5; rh = 3.5; break;
-    case 'harbour': L ??= 20 + r() * 20; W ??= 12 + r() * 6; H ??= 7 + r() * 4; rh = 2; break;
-    case 'city': L ??= 18 + r() * 14; W ??= 14 + r() * 8; H ??= 15 + r() * 35; flat = true; fh = 3.5; break;
-    case 'neon': L ??= 16 + r() * 14; W ??= 14 + r() * 10; H ??= 20 + r() * 70; flat = true; fh = 3.5; break;
+    case 'village': L ??= 10 + r() * 5; W ??= 8.5 + r() * 2; H ??= r() < 0.6 ? 5.8 : 3.2; rh = 4.4; if (r() < 0.4) surf = SURF.brick; if (r() < 0.4) win = WIN.modern; break;
+    case 'alpine': L ??= 12 + r() * 5; W ??= 10 + r() * 3; H ??= r() < 0.5 ? 5.8 : 8.7; rh = 2.8; break;
+    case 'town': L ??= 12 + r() * 10; W ??= 11 + r() * 2; H ??= 2.9 * (2 + Math.floor(r() * 3)) + 0.6; rh = 4.6; if (r() < 0.45) surf = SURF.brick; if (r() < 0.35) win = WIN.modern; break;
+    case 'harbour': L ??= 20 + r() * 20; W ??= 12 + r() * 6; H ??= 7 + r() * 4; rh = 3; surf = r() < 0.6 ? SURF.brick : SURF.wood; break;
+    case 'city': L ??= 18 + r() * 14; W ??= 14 + r() * 8; H ??= 15 + r() * 35; flat = true; fh = 3.4; bay = 3.2; win = r() < 0.5 ? WIN.band : r() < 0.6 ? WIN.modern : WIN.old; surf = r() < 0.6 ? SURF.concrete : SURF.plaster; break;
+    case 'neon': L ??= 16 + r() * 14; W ??= 14 + r() * 10; H ??= 20 + r() * 70; flat = true; fh = 3.5; bay = 3.5; win = r() < 0.7 ? WIN.band : WIN.hall; surf = SURF.metal; break;
   }
+  if (surf === SURF.brick) wall = rgb(pick([0x94604f, 0xa27560, 0x856052, 0xae8a70], r));
+  H = Math.max(fh, Math.round(H / fh) * fh);
   const rad = Math.hypot(L, W) / 2;
   if (!b.free(x, z, rad)) return;
   b.take(x, z, rad);
   const gy = Math.min(b.H(x - dx * L / 2, z - dz * L / 2), b.H(x + dx * L / 2, z + dz * L / 2), b.H(x, z)) - 1.5;
-  const top = b.H(x, z) + H;
-  b.st.box(x, gy, z, dx, dz, L, W, top - gy, wall, flat ? roof : wall);
-  const nx = -dz, nz = dx;
-  // Sockel (dunkler) und Haustür zur Längsseite
-  const base = b.H(x, z);
-  if (st !== 'neon') b.st.box(x, gy, z, dx, dz, L + 0.16, W + 0.16, base + 0.6 - gy, mix(wall, C.dark, 0.38));
-  if (st === 'village' || st === 'alpine' || st === 'town') {
-    const dcx = x + nx * (W / 2 + 0.06) + dx * L * 0.2, dcz = z + nz * (W / 2 + 0.06) + dz * L * 0.2;
-    const door = rgb(pick([0x5a3a24, 0x7a2a22, 0x2f4a6a, 0x3a3a3a], r));
-    b.st.quad([dcx - dx * 0.55, base, dcz - dz * 0.55], [dcx + dx * 0.55, base, dcz + dz * 0.55], [dcx + dx * 0.55, base + 2.2, dcz + dz * 0.55], [dcx - dx * 0.55, base + 2.2, dcz - dz * 0.55], door, nx, 0, nz);
+  const base = Math.max(b.H(x, z), gy + 1.5) + 0.35, top = base + H, nx = -dz, nz = dx;
+  const at = (u: number, v: number, h: number): V3 => [x + dx * u + nx * v, base + h, z + dz * u + nz * v];
+  // Sockel, dann Fassade mit Fensterraster; Erdgeschoss in der Stadt mit Läden
+  g.use(SURF.concrete).box(x, gy, z, dx, dz, L + 0.12, W + 0.12, base - gy, mix(wall, C.dark, 0.35));
+  const shop = (st === 'city' || (st === 'town' && r() < 0.45)) && H > fh * 1.5;
+  if (st === 'alpine') { // unten Putz, oben Holz
+    g.facade(x, base, z, dx, dz, L, W, fh, rgb(0xe9e2d2), SURF.plaster, win, bay, fh); g.facade(x, base + fh, z, dx, dz, L + 0.1, W + 0.1, H - fh, rgb(0x7a5232), SURF.wood, win, bay, fh);
+    g.use(SURF.wood); for (let f = 1; f * fh < H; f++) { g.box(x + nx * (W / 2 + 0.6), base + f * fh - 0.1, z + nz * (W / 2 + 0.6), dx, dz, L * 0.8, 1.2, 0.14, rgb(0x6a452a)); g.box(x + nx * (W / 2 + 1.15), base + f * fh, z + nz * (W / 2 + 1.15), dx, dz, L * 0.8, 0.07, 0.95, rgb(0x6a452a)); }
+  } else if (shop) { g.facade(x, base, z, dx, dz, L, W, fh, mix(wall, C.dark, 0.2), surf, WIN.shop, 4, fh); g.facade(x, base + fh, z, dx, dz, L, W, H - fh, wall, surf, win, bay, fh, flat ? roof : wall, flat ? SURF.concrete : surf); }
+  else g.facade(x, base, z, dx, dz, L, W, H, wall, surf, win, bay, fh, flat ? roof : wall, flat ? SURF.concrete : surf);
+  if (!shop && st !== 'neon') { // Haustür mit Vordach und Stufe
+    const u = (Math.floor(L / bay / 2) - Math.round(L / bay) / 2) * (L / Math.max(1, Math.round(L / bay))), p = at(u, W / 2, 0);
+    board(b.dec, AD.door, p[0], p[1], p[2], nx, nz, 1.15, 2.15, 0, 0.03); g.use(SURF.concrete).box(p[0] + nx * 0.6, p[1] - 0.5, p[2] + nz * 0.6, dx, dz, 1.8, 1.2, 0.5, C.platEdge); g.use(SURF.tiles).box(p[0] + nx * 0.6, p[1] + 2.4, p[2] + nz * 0.6, dx, dz, 1.9, 1.3, 0.12, roof);
   }
   if (!flat) {
-    const ov = st === 'alpine' ? 1.2 : 0.4;
-    b.st.roof(x, top, z, dx, dz, L + ov * 2, W + ov * 2, rh, roof, wall);
-    // Schornstein
-    if (st !== 'harbour' && r() < 0.8) {
-      const kx = x + dx * L * 0.22 + nx * W * 0.18, kz = z + dz * L * 0.22 + nz * W * 0.18;
-      b.st.box(kx, top, kz, dx, dz, 0.8, 0.8, rh * 0.75 + 1.1, rgb(0x8a4a3a), rgb(0x3a3a3a));
+    const ov = st === 'alpine' ? 1.3 : 0.45, RL = L / 2 + ov, RW = W / 2 + ov, dr = rh * ov / (W / 2), th = 0.18;
+    // Dachflächen mit Überstand und Dicke, Giebel in Wandfarbe
+    g.use(SURF.tiles);
+    for (const k of [1, -1]) {
+      g.quad(at(-RL, RW * k, H - dr), at(RL, RW * k, H - dr), at(RL, 0, H + rh), at(-RL, 0, H + rh), roof, nx * k, 1, nz * k);
+      g.use(0); g.quad(at(-RL, RW * k, H - dr - th), at(RL, RW * k, H - dr - th), at(RL, 0, H + rh - th), at(-RL, 0, H + rh - th), rgb(0x6d5a48), -nx * k, -1, -nz * k);
+      g.quad(at(-RL, RW * k, H - dr - th), at(RL, RW * k, H - dr - th), at(RL, RW * k, H - dr), at(-RL, RW * k, H - dr), C.steel, nx * k, 0, nz * k);
+      for (const e of [1, -1]) g.quad(at(RL * e, RW * k, H - dr - th), at(RL * e, 0, H + rh - th), at(RL * e, 0, H + rh), at(RL * e, RW * k, H - dr), rgb(0x6d5a48), dx * e, 0, dz * e);
+      g.use(st === 'alpine' ? SURF.wood : surf); g.tri3(at(L / 2 * k, -W / 2, H), at(L / 2 * k, W / 2, H), at(L / 2 * k, 0, H + rh), st === 'alpine' ? rgb(0x7a5232) : wall, dx * k, 0, dz * k); g.use(SURF.tiles);
     }
-  } else if (st === 'city') {
-    // Dachaufbau (Technik) und Attika
-    b.st.box(x + dx * L * 0.15, top, z + dz * L * 0.15, dx, dz, Math.min(6, L * 0.3), Math.min(5, W * 0.3), 2.4, mix(wall, C.dark, 0.25));
+    if (st !== 'harbour') {
+      const c = at(L * 0.22, W * 0.12, H + rh * 0.55); g.use(SURF.brick).box(c[0], c[1], c[2], dx, dz, 0.75, 0.75, rh * 0.45 + 0.9, rgb(0x8a4a3a), rgb(0x3a3a3a));
+      // Gauben, manche Dächer mit Solarmodulen
+      const m = r(), k = r() < 0.5 ? 1 : -1;
+      if (m < 0.35) for (const u of [-L * 0.24, L * 0.05]) { const p = at(u, W * 0.27 * k, H + rh * 0.2); g.facade(p[0], p[1], p[2], dx, dz, 1.7, W * 0.3, 1.55, mix(wall, C.white, 0.2), SURF.plaster, WIN.modern, 1.7, 1.55, roof, SURF.tiles); }
+      else if (m < 0.6) { const f0 = 0.22, f1 = 0.82, y0 = H + rh * f0 + 0.12, y1 = H + rh * f1 + 0.12; g.use(0, WIN.polish); g.quad(at(-L * 0.38, W / 2 * (1 - f0) * k, y0), at(L * 0.12, W / 2 * (1 - f0) * k, y0), at(L * 0.12, W / 2 * (1 - f1) * k, y1), at(-L * 0.38, W / 2 * (1 - f1) * k, y1), rgb(0x16233f), nx * k, 1, nz * k); }
+      g.use(SURF.metal); for (const e of [1, -1]) { const p = at(L / 2 * e - 0.1 * e, W / 2 + 0.06, 0); g.box(p[0], p[1], p[2], dx, dz, 0.09, 0.09, H - 0.2, C.steel); }
+    }
+  } else { // Attika und Technik
+    g.use(SURF.concrete); for (const k of [1, -1]) { g.box(x + nx * (W / 2 - 0.1) * k, top, z + nz * (W / 2 - 0.1) * k, dx, dz, L + 0.1, 0.3, 0.7, mix(wall, C.dark, 0.2)); g.box(x + dx * (L / 2 - 0.1) * k, top, z + dz * (L / 2 - 0.1) * k, nx, nz, W + 0.1, 0.3, 0.7, mix(wall, C.dark, 0.2)); }
+    g.use(SURF.metal).box(x + dx * L * 0.15, top, z + dz * L * 0.15, dx, dz, Math.min(6, L * 0.3), Math.min(5, W * 0.3), 2.4, C.mast);
   }
+  g.use(0);
   if (st === 'neon') {
-    // Leuchtbänder auf allen vier Seiten
     const c = pick(NEON, r), step = 6 + Math.floor(r() * 3) * 3;
-    const faces = [[nx, nz, L / 2, W / 2, dx, dz], [-nx, -nz, L / 2, W / 2, dx, dz], [dx, dz, W / 2, L / 2, nx, nz], [-dx, -dz, W / 2, L / 2, nx, nz]];
-    for (let y = gy + 6; y < top - 1; y += step) for (const [fx, fz, half, off, ax, az] of faces) {
-      const cx = x + fx * (off + 0.06), cz = z + fz * (off + 0.06);
-      b.glow.quad([cx - ax * half, y, cz - az * half], [cx + ax * half, y, cz + az * half], [cx + ax * half, y + 0.5, cz + az * half], [cx - ax * half, y + 0.5, cz - az * half], c, fx, 0, fz);
-    }
-    b.glow.box(x, top, z, dx, dz, Math.min(6, L * 0.3), Math.min(6, W * 0.3), 1.2, pick(NEON, r));
-    return;
-  }
-  const wc = st === 'city' ? WIN_CITY : WIN;
-  const half = L / 2 - 1.2;
-  if (half > 0.5) {
-    windows(b, x, z, dx, dz, nx, nz, half, W / 2, b.H(x, z), H, fh, wc);
-    windows(b, x, z, dx, dz, -nx, -nz, half, W / 2, b.H(x, z), H, fh, wc);
+    for (const k of [1, -1]) { const e = at((L / 2 + 0.05) * k, (W / 2 + 0.05) * (r() < 0.5 ? 1 : -1), 0); b.glow.box(e[0], e[1] + 3, e[2], dx, dz, 0.35, 0.35, H - 3, c); }
+    for (let y = base + 6; y < top - 1; y += step * 2) b.glow.box(x, y, z, dx, dz, L + 0.16, W + 0.16, 0.3, c);
+    if (r() < 0.45) { const p = at(0, W / 2, Math.min(H * 0.6, 20)); board(b.dec, AD.ad(Math.floor(r() * 6)), p[0], p[1], p[2], nx, nz, 8, 11, 1, 0.3); }
+    b.glow.box(x, top + 2.4, z, dx, dz, Math.min(6, L * 0.3), Math.min(6, W * 0.3), 0.8, pick(NEON, r));
   }
 }
 
-function stationBuilding(b: CB, bl: { st: { id: string; name: string }; x: number; y: number; z: number; dx: number; dz: number; fx: number; fz: number; big: boolean }) {
-  const st = style(b), r = rng(hash2(bl.x | 0, bl.z | 0, 5) * 4294967296);
-  const L = bl.big ? 32 : 16, W = bl.big ? 12 : 9, H = bl.big ? 9 : 6;
+/** Empfangsgebäude: Mittelbau mit Rundbogenfenstern, Seitenflügel, Uhr, Vordach, Vorplatz */
+function stationBuilding(b: CB, bl: Bld) {
+  const st = style(b), r = rng(hash2(bl.x | 0, bl.z | 0, 5) * 4294967296), g = b.st, pax = bl.st.pax ?? 300;
+  const { dx, dz, fx, fz } = bl, main = pax >= 1500, L = main ? 46 : bl.big ? 32 : 15, W = bl.big ? 12 : 8.5;
   b.take(bl.x, bl.z, Math.hypot(L, W) / 2 + 2);
-  const gy = Math.min(bl.y - 1.0, b.H(bl.x, bl.z)) - 0.5, floor = bl.y + 0.76;
-  const wall = rgb(st === 'neon' ? 0x2a2c3a : st === 'city' ? 0xb0b4b8 : 0xd8c8a8), roof = b.winter && st !== 'neon' ? C.snow : rgb(st === 'neon' ? 0x18181f : 0x7a3326);
-  b.st.box(bl.x, gy, bl.z, bl.dx, bl.dz, L, W, floor + H - gy, wall, roof);
-  if (st !== 'neon' && st !== 'city') b.st.roof(bl.x, floor + H, bl.z, bl.dx, bl.dz, L + 1, W + 1, bl.big ? 4 : 3, roof, wall);
-  else b.glow.box(bl.x, floor + H, bl.z, bl.dx, bl.dz, L * 0.9, 0.3, 0.4, NEON[0]);
-  windows(b, bl.x, bl.z, bl.dx, bl.dz, bl.fx, bl.fz, L / 2 - 1.5, W / 2, floor, H, 3.2, WIN);
-  windows(b, bl.x, bl.z, bl.dx, bl.dz, -bl.fx, -bl.fz, L / 2 - 1.5, W / 2, floor, H, 3.2, WIN);
-  // Vordach + Namensschild zur Gleisseite
-  const sw = Math.min(L * 0.7, 14), cx = bl.x + bl.fx * (W / 2 + 0.07), cz = bl.z + bl.fz * (W / 2 + 0.07), y0 = floor + H - 2.4;
-  const g = b.sign(bl.st.id, bl.st.name);
-  g.quad([cx - bl.dx * sw / 2, y0, cz - bl.dz * sw / 2], [cx + bl.dx * sw / 2, y0, cz + bl.dz * sw / 2], [cx + bl.dx * sw / 2, y0 + sw / 4 * 0.5, cz + bl.dz * sw / 2], [cx - bl.dx * sw / 2, y0 + sw / 4 * 0.5, cz - bl.dz * sw / 2], C.white, bl.fx, 0, bl.fz, isRight(bl) ? [1, 0, 0, 0, 0, 1, 1, 1] : [0, 0, 1, 0, 1, 1, 0, 1]);
-  b.st.box(bl.x + bl.fx * (W / 2 + 1.5), floor + 3.2, bl.z + bl.fz * (W / 2 + 1.5), bl.dx, bl.dz, L * 0.6, 3, 0.25, C.roof, b.winter ? C.snow : C.roof);
-}
-/** Schild-UV so wählen, dass der Text von vorn lesbar ist (Blick entgegen f) */
-function isRight(bl: { dx: number; dz: number; fx: number; fz: number }) {
-  // Betrachter schaut in Richtung −f, „rechts“ ist dann (fz, −fx)
-  return bl.dx * bl.fz - bl.dz * bl.fx < 0;
+  const gy = Math.min(bl.y - 1.0, b.H(bl.x, bl.z)) - 0.8, floor = bl.y + 0.76, modern = st === 'neon' || st === 'city';
+  const brick = r() < 0.5, wall = modern ? rgb(0xb4babd) : brick ? rgb(pick([0x96614f, 0xa07560], r)) : rgb(pick([0xdccbaa, 0xd6c6a6, 0xe4d8c0], r)), roof = rgb(modern ? 0x55595e : pick([0x764a3e, 0x5a5f66, 0x6a4436], r)), sf = modern ? SURF.metal : brick ? SURF.brick : SURF.plaster;
+  const at = (u: number, v: number, h: number): V3 => [bl.x + dx * u + fx * v, floor + h, bl.z + dz * u + fz * v];
+  g.use(SURF.wall).box(bl.x, gy, bl.z, dx, dz, L + 0.3, W + 0.3, floor - gy + 0.05, C.platDark);
+  const gable = (u: number, l: number, w: number, h: number, rh: number, along: boolean) => {
+    const o = 0.5; g.use(SURF.tiles);
+    if (along) for (const k of [1, -1]) { g.quad(at(u - l / 2 - o, (w / 2 + o) * k, h - 0.3), at(u + l / 2 + o, (w / 2 + o) * k, h - 0.3), at(u + l / 2 + o, 0, h + rh), at(u - l / 2 - o, 0, h + rh), roof, fx * k, 1, fz * k); g.use(sf); g.tri3(at(u + l / 2 * k, -w / 2, h), at(u + l / 2 * k, w / 2, h), at(u + l / 2 * k, 0, h + rh), wall, dx * k, 0, dz * k); g.use(SURF.tiles); }
+    else for (const k of [1, -1]) { g.quad(at(u + (l / 2 + o) * k, -w / 2 - o, h - 0.3), at(u + (l / 2 + o) * k, w / 2 + o, h - 0.3), at(u, w / 2 + o, h + rh), at(u, -w / 2 - o, h + rh), roof, dx * k, 1, dz * k); g.use(sf); g.tri3(at(u - l / 2, w / 2 * k, h), at(u + l / 2, w / 2 * k, h), at(u, w / 2 * k, h + rh), wall, fx * k, 0, fz * k); g.use(SURF.tiles); }
+  };
+  if (modern) {
+    g.facade(bl.x, floor, bl.z, dx, dz, L, W, 8, wall, SURF.metal, WIN.hall, 4, 4, C.roof, SURF.metal); g.use(SURF.metal).box(bl.x, floor + 8, bl.z, dx, dz, L + 5, W + 6, 0.5, C.roof);
+    if (st === 'neon') b.glow.box(bl.x + fx * (W / 2 + 2.9), floor + 8.1, bl.z + fz * (W / 2 + 2.9), dx, dz, L + 4, 0.15, 0.25, NEON[0]);
+  } else if (!bl.big) { // Landbahnhof: Hauptbau und Güterschuppen
+    const p = at(-1.5, 0, 0), q = at(L * 0.5 + 2, 0, 0); g.facade(p[0], p[1], p[2], dx, dz, 10, W, 6, wall, sf, WIN.old, 2.5, 3); gable(-1.5, 10, W, 6, 3.6, r() < 0.5);
+    g.facade(q[0], q[1], q[2], dx, dz, 8, W * 0.8, 3.2, rgb(0x8a6040), SURF.wood, 0, 4, 3.2); g.use(SURF.tiles); gable(L * 0.5 + 2, 8, W * 0.8, 3.2, 2.2, true);
+  } else {
+    const cw = main ? 16 : 12, ch = main ? 13 : 10, wh = main ? 9 : 6.4, m = at(0, 0, 0), wl = (L - cw) / 2;
+    g.facade(m[0], m[1], m[2], dx, dz, cw, W + 2.5, ch, wall, sf, WIN.arch, cw / 3, ch); gable(0, cw, W + 2.5, ch, main ? 5 : 4, false);
+    for (const k of [1, -1]) { const u = k * (cw + wl) / 2, q = at(u, 0, 0); g.facade(q[0], q[1], q[2], dx, dz, wl, W, wh, wall, sf, WIN.old, 3, 3.1); gable(u, wl, W, wh, 3.6, true);
+      if (main) { const t = at(k * (L / 2 - 2.5), 0, 0); g.facade(t[0], t[1], t[2], dx, dz, 6, W + 1.2, ch, wall, sf, WIN.old, 2.8, 3.2); g.use(SURF.metal).prism(t[0], t[1] + ch, t[2], 6.2, 0.5, 5, 4, rgb(0x4d7a6b), null, Math.atan2(dz, dx) + Math.PI / 4); } }
+    // Gesims, Uhr
+    g.use(SURF.concrete).box(m[0], floor + ch - 0.35, m[2], dx, dz, cw + 0.5, W + 3, 0.35, C.platEdge);
+    for (const k of [1, -1]) { const c = at(0, (W / 2 + 1.25) * k, ch + 0.5); board(b.dec, AD.clock, c[0], c[1], c[2], fx * k, fz * k, 2, 2, 1, 0.08); }
+  }
+  g.use(0);
+  // Vordach und Namenszug zur Gleisseite
+  const off = W / 2 + (bl.big && !modern ? 1.3 : 0.05), sw = bl.big ? 9 : 5, sy = bl.big ? 4.3 : 3.35, sgn = b.sign(bl.st.id, bl.st.name), rx = fz, rz = -fx;
+  for (const k of [1, -1]) { const c = at(bl.big ? 0 : -1.5, (off + 0.06) * k, sy), X = rx * k * sw / 2, Z = rz * k * sw / 2; sgn.quad([c[0] - X, c[1], c[2] - Z], [c[0] + X, c[1], c[2] + Z], [c[0] + X, c[1] + sw / 4, c[2] + Z], [c[0] - X, c[1] + sw / 4, c[2] - Z], C.white, fx * k, 0, fz * k, [0, 0, 1, 0, 1, 1, 0, 1]); }
+  const v = at(0, W / 2 + 1.7, 3.05); g.use(SURF.metal).box(v[0], v[1], v[2], dx, dz, L * 0.75, 3.2, 0.18, C.roof); for (let u = -L * 0.33; u <= L * 0.34; u += L * 0.165) { const p = at(u, W / 2 + 2.9, 0); g.box(p[0], p[1], p[2], dx, dz, 0.16, 0.16, 3.05, C.glassDk); }
+  for (let u = -L * 0.3; u <= L * 0.31; u += 4) { const p = at(u, W / 2 + 1.5, 2.98); b.glow.box(p[0], p[1], p[2], dx, dz, 1.4, 0.16, 0.06, C.lampGlow); const q = at(u, off, 0.05); board(b.dec, (u | 0) % 3 ? AD.door : AD.ad((u | 0) & 3), q[0], q[1], q[2], fx, fz, 1.6, 2.4, (u | 0) % 3 ? 0 : 0.4, 0.05); }
+  // Vorplatz mit Bäumen, Parkplatz und Autos
+  const F = -1; g.use(SURF.cobble);
+  const py = b.H(bl.x + fx * F * (W / 2 + 12), bl.z + fz * F * (W / 2 + 12)) + 0.12, sq = (u: number, w: number): V3 => { const p = at(u, F * (W / 2 + w), 0); return [p[0], Math.max(py, b.H(p[0], p[2]) + 0.1), p[2]]; };
+  for (let u = -L / 2 - 6; u < L / 2 + 6; u += 6) for (let w = 0; w < 24; w += 6) g.quad(sq(u, w), sq(u + 6, w), sq(u + 6, w + 6), sq(u, w + 6), rgb(0x9a948a), 0, 1, 0);
+  g.use(0);
+  for (let u = -L / 2; u <= L / 2; u += 6.5) { const p = sq(u, 19); car(b, p[0], p[1], p[2], fx, fz, r); if (r() < 0.6) { const q = sq(u + 3, 11); b.trees.push(q[0], q[1] - 0.1, q[2], 0.55 + r() * 0.2, 0, r()); } }
 }
 
-export function person(b: CB, x: number, y: number, z: number, dx: number, dz: number, r: () => number) {
-  const cl = pick(T.cloth, r), sk = pick(T.skin, r), hair = pick(T.hair, r), legs = pick(T.pants, r), s = 0.9 + r() * 0.2;
-  const nx = -dz, nz = dx;
-  // Beine, Oberkörper, Arme mit Händen, Kopf mit Haaren
-  for (const k of [-1, 1]) b.st.box(x + nx * 0.1 * k, y, z + nz * 0.1 * k, dx, dz, 0.2, 0.15, 0.86 * s, legs);
-  b.st.box(x, y + 0.84 * s, z, dx, dz, 0.26, 0.44, 0.6 * s, cl);
-  for (const k of [-1, 1]) {
-    const ax = x + nx * 0.28 * k, az = z + nz * 0.28 * k;
-    b.st.box(ax, y + 0.9 * s, az, dx, dz, 0.13, 0.11, 0.52 * s, cl);
-    b.st.box(ax, y + 0.8 * s, az, dx, dz, 0.1, 0.09, 0.11 * s, sk);
+const CARS = [0xc9ccd0, 0x1c1e22, 0x7b8086, 0x8a1c1c, 0x1f3f77, 0xe9ebec, 0x35523c, 0x46494e].map(rgb);
+/** Parkendes Auto (vereinfachte eigene Form) */
+export function car(b: CB, x: number, y: number, z: number, dx: number, dz: number, r: () => number) {
+  if (r() < 0.25 || b.q.level === 'low' && r() < 0.5) return;
+  const g = b.st, c = pick(CARS, r), nx = -dz, nz = dx, P = (u: number, v: number, h: number): V3 => [x + dx * u + nx * v, y + h, z + dz * u + nz * v];
+  const loop = (pr: [number, number][], w0: number, w1: number, col: RGB, win: number) => { for (let i = 0; i + 1 < pr.length; i++) { const [a, h] = pr[i], [e, k] = pr[i + 1]; g.use(0, i % 2 ? win : WIN.polish); g.quad(P(a, -w1, h), P(a, w1, h), P(e, w1, k), P(e, -w1, k), col, (k - h) * dx * -1 * Math.sign(e - a || 1) + dx * (e === a ? Math.sign(a) : 0), Math.abs(e - a), (k - h) * dz * -1 * Math.sign(e - a || 1) + dz * (e === a ? Math.sign(a) : 0)); } void w0; };
+  g.use(0, WIN.polish);
+  for (const k of [1, -1]) { g.quad(P(-2.1, 0.88 * k, 0.32), P(2.1, 0.88 * k, 0.32), P(2.05, 0.86 * k, 0.72), P(-2.1, 0.86 * k, 0.88), c, nx * k, 0, nz * k); g.quad(P(-1.75, 0.84 * k, 0.88), P(1.0, 0.84 * k, 0.8), P(0.35, 0.66 * k, 1.42), P(-1.2, 0.66 * k, 1.42), C.glassDk, nx * k, 0.2, nz * k); }
+  g.quad(P(2.1, -0.88, 0.32), P(2.1, 0.88, 0.32), P(2.05, 0.86, 0.72), P(2.05, -0.86, 0.72), c, dx, 0, dz); g.quad(P(-2.1, -0.88, 0.32), P(-2.1, 0.88, 0.32), P(-2.1, 0.86, 0.88), P(-2.1, -0.86, 0.88), c, -dx, 0, -dz);
+  g.quad(P(2.05, -0.86, 0.72), P(2.05, 0.86, 0.72), P(1.0, 0.84, 0.82), P(1.0, -0.84, 0.82), c, 0, 1, 0); g.quad(P(1.0, -0.84, 0.82), P(1.0, 0.84, 0.82), P(0.35, 0.66, 1.42), P(0.35, -0.66, 1.42), C.glassDk, dx, 1, dz); g.quad(P(0.35, -0.66, 1.42), P(0.35, 0.66, 1.42), P(-1.2, 0.66, 1.42), P(-1.2, -0.66, 1.42), c, 0, 1, 0); g.quad(P(-1.2, -0.66, 1.42), P(-1.2, 0.66, 1.42), P(-1.75, 0.84, 0.88), P(-1.75, -0.84, 0.88), C.glassDk, -dx, 1, -dz); g.quad(P(-1.75, -0.84, 0.88), P(-1.75, 0.84, 0.88), P(-2.1, 0.86, 0.88), P(-2.1, -0.86, 0.88), c, 0, 1, 0);
+  g.use(0); for (const u of [-1.3, 1.3]) for (const k of [1, -1]) { const p = P(u, 0.8 * k, 0); g.box(p[0], p[1], p[2], dx, dz, 0.62, 0.2, 0.6, C.dark); }
+  for (const k of [1, -1]) { const p = P(2.08, 0.62 * k, 0.56); g.box(p[0], p[1], p[2], dx, dz, 0.06, 0.34, 0.12, C.white); const q = P(-2.1, 0.66 * k, 0.62); g.box(q[0], q[1], q[2], dx, dz, 0.06, 0.28, 0.14, C.red); }
+  void loop;
+}
+
+/** Bahnhofshalle: genietete Stahlbögen, Glasdach mit Oberlicht, offene Stirnseiten mit Schürze */
+function hall(b: CB, H: Hall) {
+  if (Math.abs(H.x - b.ox - CH / 2) > CH + 100 || Math.abs(H.z - b.oz - CH / 2) > CH + 100) return;
+  const t = b.ctx.idx.tracks[H.ti], g = b.st, PT = b.P, bayL = 9, n = Math.round(H.len / bayL), c = (H.l0 + H.l1) / 2, R = (H.l1 - H.l0) / 2, base = 5.2, N = b.q.level === 'low' ? 10 : 16, steel = rgb(0x4c6a62);
+  const pr: [number, number][] = []; for (let k = 0; k <= N; k++) { const a = Math.PI * (1 - k / N); pr.push([c + Math.cos(a) * R, base + Math.pow(Math.sin(a), 0.85) * (H.h - base)]); }
+  const at = (s: number, l: number, h: number): V3 => { t.point(s, PT); return [PT.x - PT.dz * l, PT.y + h, PT.z + PT.dx * l]; };
+  for (let i = 0; i <= n; i++) {
+    const s = H.s - H.len / 2 + i * bayL; t.point(s, PT); if (!b.inside(PT.x, PT.z)) continue;
+    const dx = PT.dx, dz = PT.dz, e = s + bayL, last = i === n;
+    // Bogenbinder: Ober- und Untergurt mit Streben
+    g.use(0);
+    for (let k = 0; k < N; k++) {
+      const [l0, h0] = pr[k], [l1, h1] = pr[k + 1], q0 = 1 - 0.9 / R, i0: [number, number] = [c + (l0 - c) * q0, h0 - 0.75], i1: [number, number] = [c + (l1 - c) * q0, h1 - 0.75];
+      g.bar(at(s, l0, h0 - 0.05), at(s, l1, h1 - 0.05), 0.14, steel, 4); g.bar(at(s, i0[0], i0[1]), at(s, i1[0], i1[1]), 0.12, steel, 4);
+      if (b.q.level !== 'low') g.bar(at(s, l0, h0), at(s, i1[0], i1[1]), 0.05, steel, 3);
+      if (!last && k) g.bar(at(s, l0, h0 - 0.06), at(e, l0, h0 - 0.06), 0.06, steel, 3);
+    }
+    // Stützen auf Bahnsteighöhe
+    for (const l of [H.l0, H.l1]) { const p = at(s, l, -1); g.use(0).box(p[0], p[1], p[2], dx, dz, 0.45, 0.6, base + 1, steel); g.use(SURF.wall).box(p[0], p[1], p[2], dx, dz, 1, 1.1, 2.4, C.platEdge); }
+    if (i % 2 === 0) for (const l of [c - R * 0.45, c + R * 0.45]) { const p = at(s, l, H.h * 0.62); b.glow.box(p[0], p[1], p[2], dx, dz, 1.1, 1.1, 0.25, C.lampGlow); g.bar([p[0], p[1] + 0.2, p[2]], [p[0], p[1] + H.h * 0.24, p[2]], 0.02, C.mast, 3); }
+    if (!last) for (let k = 0; k < N; k++) {
+      const [l0, h0] = pr[k], [l1, h1] = pr[k + 1], f = (k + 0.5) / N, glass = f > 0.14 && f < 0.86 && !(f > 0.3 && f < 0.36) && !(f > 0.64 && f < 0.7);
+      const a = at(s, l0, h0), d = at(s, l1, h1), cc = at(e, l1, h1), bb = at(e, l0, h0); t.point(s, PT); const ml = (l0 + l1) / 2 - c, ox = -PT.dz * ml, oz = PT.dx * ml, oy = R * 0.8;
+      const uv = [0, 0, 1, 0, 1, 2, 0, 2];
+      if (glass) { g.use(0, WIN.sky); g.quad(a, bb, cc, d, rgb(0xa9bfc6), -ox, -oy, -oz, uv); g.use(SURF.metal, WIN.hall); g.quad(a, bb, cc, d, C.mast, ox, oy, oz, uv); }
+      else { g.use(SURF.metal); g.quad(a, bb, cc, d, C.roof, ox, oy, oz); g.use(SURF.wood); g.quad(a, bb, cc, d, rgb(0xc8b08a), -ox, -oy, -oz); }
+    }
+    // Seitenwände (oben offen) und Stirnschürze mit Sprossenglas
+    if (i === 0 || last) { const sg = i ? 1 : -1; for (let k = 0; k < N; k++) { const [l0, h0] = pr[k], [l1, h1] = pr[k + 1], y = Math.max(base + 2.8, H.h * 0.55), m0 = Math.max(h0, y), m1 = Math.max(h1, y); if (h0 <= y && h1 <= y) continue; for (const o of [1, -1]) { g.use(o === sg ? SURF.metal : 0, o === sg ? WIN.hall : WIN.sky); g.quad(at(s, l0, y), at(s, l1, y), at(s, l1, m1), at(s, l0, m0), o === sg ? C.mast : rgb(0xa9bfc6), dx * o, 0, dz * o, [l0 / 4, 0, l1 / 4, 0, l1 / 4, (m1 - y) / 4, l0 / 4, (m0 - y) / 4]); } } g.use(0).bar(at(s, H.l0, Math.max(base + 2.8, H.h * 0.55)), at(s, H.l1, Math.max(base + 2.8, H.h * 0.55)), 0.18, steel, 4); }
+    g.use(0);
   }
-  b.st.box(x, y + 1.44 * s, z, dx, dz, 0.1, 0.1, 0.06 * s, sk);
-  b.st.prism(x, y + 1.49 * s, z, 0.11 * s, 0.11 * s, 0.2 * s, 7, sk, null);
-  b.st.prism(x, y + 1.67 * s, z, 0.12 * s, 0.05 * s, 0.07 * s, 7, hair, hair);
-  // manche mit Koffer oder Rucksack
-  const g = r();
-  if (g < 0.18) b.st.box(x + nx * 0.48, y, z + nz * 0.48, dx, dz, 0.22, 0.42, 0.55, pick(T.bag, r));
-  else if (g < 0.3) b.st.box(x - dx * 0.2, y + 0.95 * s, z - dz * 0.2, dx, dz, 0.16, 0.32, 0.42 * s, pick(T.bag, r));
 }
 
 // ------------------------------------------------------------------ Ladestellen
@@ -164,7 +207,7 @@ function industry(b: CB, ti: number, s0: number, s1: number, cargo: CargoType[])
   const len = Math.min(80, Math.max(30, s1 - s0)), r = rng(hash2(ti, m | 0, 3) * 4294967296);
   b.take(Pt.x + nx * 15, Pt.z + nz * 15, len * 0.6);
   const at = (lat: number, along: number): [number, number] => [Pt.x + nx * lat + dx * along, Pt.z + nz * lat + dz * along];
-  const g = b.st;
+  const g = b.st.use(SURF.metal);
   cargo.slice(0, 2).forEach((c, k) => {
     const a0 = k === 0 ? -len * 0.25 : len * 0.3;
     switch (c) {
@@ -190,23 +233,23 @@ function industry(b: CB, ti: number, s0: number, s1: number, cargo: CargoType[])
       default: { const [x, z] = at(16, a0); g.box(x, b.H(x, z) - 1, z, dx, dz, 45, 18, 10, rgb(0xa8a090), rgb(0x5a5f66)); g.box(x - nx * 9.6, Pt.y - 0.8, z - nz * 9.6, dx, dz, 45, 1.2, 2, C.plat); }
     }
   });
+  g.use(0);
 }
 
 // ------------------------------------------------------------------ Szenerie aus dem Netz
 function scenery(b: CB, s: SceneryDef) {
   const r = rng(hash2(s.x | 0, s.z | 0, 11) * 4294967296), rot = s.rot ?? r() * Math.PI;
-  const dx = Math.cos(rot), dz = Math.sin(rot), g = b.st, gy = b.H(s.x, s.z), st = style(b);
-  if (s.kind === 'church' || s.kind === 'factory' || s.kind === 'castle' || s.kind === 'harbour') b.take(s.x, s.z, s.kind === 'castle' ? 40 : s.kind === 'harbour' ? 70 : 30);
+  const dx = Math.cos(rot), dz = Math.sin(rot), g = b.st.use(0), gy = b.H(s.x, s.z), st = style(b);
+  if (s.kind === 'church' || s.kind === 'factory' || s.kind === 'castle' || s.kind === 'harbour') b.take(s.x, s.z, s.kind === 'castle' ? 45 : s.kind === 'harbour' ? 70 : 30);
   switch (s.kind) {
     case 'house': house(b, s.x, s.z, dx, dz, st, r, undefined, undefined, s.h); break;
     case 'trees': for (let i = 0; i < (s.n ?? 12); i++) { const a = r() * 6.283, d = Math.sqrt(r()) * (s.r ?? 60); tree(b, s.x + Math.cos(a) * d, s.z + Math.sin(a) * d, r); } break;
     case 'factory': {
-      g.box(s.x, gy - 1, s.z, dx, dz, 45, 25, 13, rgb(0xa0968a), rgb(0x5a5f66));
-      g.prism(s.x + dx * 30, gy - 1, s.z + dz * 30, 1.8, 1.3, s.h ?? 35, 8, rgb(0x8a4a3a));
-      windows(b, s.x, s.z, dx, dz, -dz, dx, 20, 12.5, gy, 12, 4, WIN); break;
+      g.facade(s.x, gy - 1, s.z, dx, dz, 45, 25, 13, rgb(0x9a6a58), SURF.brick, WIN.hall, 5, 6.5, C.roof, SURF.metal);
+      g.use(SURF.brick).prism(s.x + dx * 30, gy - 1, s.z + dz * 30, 1.8, 1.3, s.h ?? 35, 12, rgb(0x8a4a3a)); break;
     }
     case 'tower': {
-      const h = s.h ?? 28, light = b.ctx.terrain.seaLevel !== null || st === 'harbour';
+      g.use(SURF.plaster); const h = s.h ?? 28, light = b.ctx.terrain.seaLevel !== null || st === 'harbour';
       g.prism(s.x, gy - 1, s.z, 3.2, 2.2, h, 10, light ? C.white : T.stone, null);
       if (light) g.prism(s.x, gy + h * 0.45, s.z, 3.0, 2.75, h * 0.15, 10, rgb(0xc0392b), null);
       b.glow.prism(s.x, gy + h - 1, s.z, 2.0, 2.0, 2.5, 8, rgb(0xfff0b0));
@@ -214,14 +257,15 @@ function scenery(b: CB, s: SceneryDef) {
     }
     case 'church': {
       const h = s.h ?? 40;
-      g.box(s.x, gy - 1, s.z, dx, dz, 26, 13, 12, rgb(0xd8ccb8)); g.roof(s.x, gy + 11, s.z, dx, dz, 27, 14, 7, rgb(0x6a6f76), rgb(0xd8ccb8));
-      const tx = s.x - dx * 15, tz = s.z - dz * 15;
-      g.box(tx, gy - 1, tz, dx, dz, 7, 7, h * 0.62, rgb(0xcfc2ac)); g.prism(tx, gy - 1 + h * 0.62, tz, 4.9, 0, h * 0.38, 4, rgb(0x4a6a5a), null, Math.PI / 4 + rot); break;
+      if (h > 100) { cathedral(b, s.x, s.z, dx, dz, h); break; }
+      const c = rgb(0xd8ccb8); g.facade(s.x, gy - 1, s.z, dx, dz, 26, 13, 12, c, SURF.wall, WIN.arch, 4.4, 12); g.use(SURF.tiles).roof(s.x, gy + 11, s.z, dx, dz, 27, 14, 8, rgb(0x6a4a40), c);
+      const tx = s.x - dx * 15, tz = s.z - dz * 15; g.facade(tx, gy - 1, tz, dx, dz, 7, 7, h * 0.62, c, SURF.wall, WIN.arch, 7, h * 0.155);
+      g.use(SURF.metal).prism(tx, gy - 1 + h * 0.62, tz, 4.9, 0, h * 0.38, 4, rgb(0x5f8f7c), null, Math.PI / 4 + rot); g.use(0); board(b.dec, AD.clock, tx, gy + h * 0.5, tz, -dx, -dz, 3, 3, 1, 3.6); break;
     }
     case 'farm': farm(b, s.x, s.z, dx, dz, r); break;
     case 'skyscraper': house(b, s.x, s.z, dx, dz, st === 'neon' ? 'neon' : 'city', r, 28, 28, s.h ?? 120); break;
     case 'castle': {
-      const h = s.h ?? 40, c = rgb(0xa89c88);
+      const h = s.h ?? 40, c = rgb(0xa89c88); g.use(SURF.wall);
       g.box(s.x, gy - 2, s.z, dx, dz, 18, 18, h * 0.6, c); g.prism(s.x, gy - 2 + h * 0.6, s.z, 12.7, 0, 8, 4, rgb(0x5a4a40), null, Math.PI / 4 + rot);
       for (const [a, bb] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
         const x = s.x + dx * a * 30 - dz * bb * 30, z = s.z + dz * a * 30 + dx * bb * 30;
@@ -238,11 +282,28 @@ function scenery(b: CB, s: SceneryDef) {
       g.box(qx, y - 6, qz, dx, dz, 140, 30, 6, rgb(0x8a8680));
       for (const k of [-40, 0, 40]) { const x = qx + dx * k - dz * 10, z = qz + dz * k + dx * 10; g.box(x, y, z, dx, dz, 2, 2, 22, T.crane); g.box(x + dz * 8, y + 21, z - dx * 8, -dz, dx, 30, 1.6, 1.6, T.crane); }
       for (let i = 0; i < 8; i++) { const x = qx + dx * (i * 13 - 50) + dz * 6, z = qz + dz * (i * 13 - 50) - dx * 6; g.box(x, y, z, dx, dz, 12, 2.45, 2.6 * (1 + (i % 2)), pick(T.cont, r)); }
-      house(b, qx + dz * 30, qz - dx * 30, dx, dz, 'harbour', r);
+      g.use(0); house(b, qx + dz * 30, qz - dx * 30, dx, dz, 'harbour', r);
       break;
     }
     default: break; // lake/hill: im Gelände
   }
+  g.use(0);
+}
+
+/** Gotische Kathedrale mit zwei Türmen (freie Nachbildung der Silhouette, stark vereinfacht) */
+function cathedral(b: CB, x: number, z: number, dx: number, dz: number, h: number) {
+  const g = b.st, nx = -dz, nz = dx, y = b.H(x, z) - 1, st = rgb(0x6e6a63), rf = rgb(0x5c6b66), rot = Math.atan2(dz, dx);
+  const at = (u: number, v: number): [number, number] => [x + dx * u + nx * v, z + dz * u + nz * v];
+  b.take(x, z, 75);
+  g.facade(x, y, z, dx, dz, 110, 26, 44, st, SURF.wall, WIN.arch, 7, 22); g.use(SURF.metal).roof(x, y + 44, z, dx, dz, 111, 26, 18, rf, st);
+  for (const k of [1, -1]) { const [ax, az] = at(0, 19 * k); g.facade(ax, y, az, dx, dz, 106, 13, 20, st, SURF.wall, WIN.arch, 7, 20, rf, SURF.metal); for (let u = -48; u <= 48; u += 8) { const [px, pz] = at(u, 27 * k), [qx, qz] = at(u, 13 * k); g.use(SURF.wall).box(px, y, pz, dx, dz, 1.6, 2.6, 27, st); g.prism(px, y + 27, pz, 1.2, 0, 7, 4, st); g.bar([px, y + 27, pz], [qx, y + 38, qz], 0.6, st, 4); } }
+  { const [ax, az] = at(12, 0); g.facade(ax, y, az, nx, nz, 78, 24, 43, st, SURF.wall, WIN.arch, 7, 21.5); g.use(SURF.metal).roof(ax, y + 43, az, nx, nz, 79, 24, 17, rf, st); g.prism(ax, y + 60, az, 3, 0, 46, 8, rf); }
+  for (const k of [1, -1]) {
+    const [ax, az] = at(-60, 15.5 * k); g.facade(ax, y, az, dx, dz, 21, 21, h * 0.36, st, SURF.wall, WIN.arch, 7, h * 0.18); g.facade(ax, y + h * 0.36, az, dx, dz, 17, 17, h * 0.24, st, SURF.wall, WIN.arch, 8.5, h * 0.24);
+    g.use(SURF.wall).prism(ax, y + h * 0.6, az, 8.4, 7.6, h * 0.08, 8, st, null, rot); g.prism(ax, y + h * 0.68, az, 7.4, 0.25, h * 0.32, 8, st, null, rot);
+    for (const [p, q, yy, hh] of [[9.5, 9.5, 0.36, 0.16], [7.6, 7.6, 0.6, 0.15]]) for (const [a, c] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const [px, pz] = at(-60 + a * p, 15.5 * k + c * q); g.prism(px, y + h * (yy - 0.02), pz, 1.7, 0, h * hh, 4, st, null, rot + 0.785); }
+  }
+  g.use(0);
 }
 
 function farm(b: CB, x: number, z: number, dx: number, dz: number, r: () => number) {
@@ -251,35 +312,17 @@ function farm(b: CB, x: number, z: number, dx: number, dz: number, r: () => numb
   house(b, x, z, dx, dz, style(b) === 'alpine' ? 'alpine' : 'village', r, 12, 9, 6);
   const bx = x - dz * 22, bz = z + dx * 22, gy = b.H(bx, bz);
   b.take(bx, bz, 14); b.take(x + dx * 16 - dz * 20, z + dz * 16 + dx * 20, 4);
-  b.st.box(bx, gy - 1, bz, dx, dz, 24, 12, 7, rgb(0x8a3a2a)); b.st.roof(bx, gy + 6, bz, dx, dz, 25, 13, 4, b.winter ? C.snow : rgb(0x5a4038), rgb(0x8a3a2a));
-  const sx = x + dx * 16 - dz * 20, sz = z + dz * 16 + dx * 20; b.st.prism(sx, b.H(sx, sz) - 1, sz, 2.6, 2.6, 12, 8, rgb(0xc8ccd0), null); b.st.prism(sx, b.H(sx, sz) + 11, sz, 2.6, 0, 2.2, 8, rgb(0x6a7078));
+  b.st.use(SURF.wood).box(bx, gy - 1, bz, dx, dz, 24, 12, 7, rgb(0x8a4a36)); b.st.use(SURF.tiles).roof(bx, gy + 6, bz, dx, dz, 25, 13, 4, rgb(0x6a4a3e), rgb(0x8a4a36)); b.st.use(SURF.metal);
+  const sx = x + dx * 16 - dz * 20, sz = z + dz * 16 + dx * 20; b.st.prism(sx, b.H(sx, sz) - 1, sz, 2.6, 2.6, 12, 8, rgb(0xc8ccd0), null); b.st.prism(sx, b.H(sx, sz) + 11, sz, 2.6, 0, 2.2, 8, rgb(0x6a7078)); b.st.use(0);
 }
 const NEAR = { seg: -1, d: 0, y: 0, t: 0 };
 
 // ------------------------------------------------------------------ Bäume
 function tree(b: CB, x: number, z: number, r: () => number, conifer?: boolean) {
-  const ctx = b.ctx, theme = ctx.net.def.theme, season = theme.season ?? 'summer';
-  if (!b.inside(x, z)) return;
-  if (ctx.idx.nearest(x, z, 16, null, NEAR)) return;
-  if (!b.free(x, z, 1.5)) return;
-  const y = b.H(x, z), sea = ctx.terrain.seaLevel;
-  if (sea !== null && y < sea + 1.2) return;
-  const con = conifer ?? (theme.buildings === 'alpine' || theme.terrain === 'mountain' || r() < 0.3);
-  const s = 0.7 + r() * 0.7;
-  b.st.prism(x, y - 0.3, z, 0.28 * s, 0.2 * s, 2.2 * s, 5, T.trunk, null);
-  if (con) {
-    // Nadelbaum: drei Etagen, nach oben heller
-    const c = season === 'winter' ? T.conW : T.con;
-    b.st.prism(x, y + 1.2 * s, z, 2.5 * s, 0, 4.6 * s, 7, mix(c, C.dark, 0.18), null, r());
-    b.st.prism(x, y + 3.2 * s, z, 1.9 * s, 0, 3.8 * s, 7, c, null, r());
-    b.st.prism(x, y + 5.0 * s, z, 1.2 * s, 0, 2.8 * s, 7, season === 'winter' ? C.snow : mix(c, rgb(0x9ad07a), 0.12), null, r());
-  } else {
-    // Laubbaum: runde Krone aus drei Ringen, Schattenseite unten dunkler
-    const c = pick(T.dec[season], r), k = season === 'winter' ? 0.55 : 1, rot = r();
-    b.st.prism(x, y + 1.8 * s, z, 1.0 * s * k, 2.5 * s * k, 1.3 * s, 8, mix(c, C.dark, 0.22), null, rot);
-    b.st.prism(x, y + 3.1 * s, z, 2.5 * s * k, 2.2 * s * k, 1.1 * s, 8, c, null, rot);
-    b.st.prism(x, y + 4.2 * s, z, 2.2 * s * k, 0, 1.9 * s, 8, mix(c, rgb(0xd8f0a0), 0.1), null, rot);
-  }
+  const ctx = b.ctx, theme = ctx.net.def.theme;
+  if (!b.inside(x, z) || ctx.idx.nearest(x, z, 13, null, NEAR) || !b.free(x, z, 1.5)) return;
+  const con = conifer ?? (theme.buildings === 'alpine' || theme.terrain === 'mountain' || r() < 0.2);
+  plant(b, x, z, 0.6 + r() * 0.5, con ? 2 : r() < 0.7 ? 0 : 1, r());
 }
 
 // ------------------------------------------------------------------ prozedural
@@ -309,7 +352,7 @@ function* procedural(b: CB): Generator<void, void, void> {
       const a = rr() * Math.PI * 2, rad = 40 + Math.pow(rr(), 0.9) * 360; // dichter um den Bahnhof: Ortskern
       const x = sp.x + Math.cos(a) * rad, z = sp.z + Math.sin(a) * rad;
       if (!b.inside(x, z)) continue;
-      if (ctx.idx.nearest(x, z, 24, null, NEAR)) continue;
+      if (ctx.idx.nearest(x, z, 26, null, NEAR)) continue;
       if (ctx.terrain.seaLevel !== null && b.H(x, z) < ctx.terrain.seaLevel + 1.5) continue;
       const ang = Math.floor(rr() * 4) * Math.PI / 2 + a;
       house(b, x, z, Math.cos(ang), Math.sin(ang), city ? (st === 'neon' ? 'neon' : 'city') : st === 'city' ? 'town' : st, rr);
@@ -320,14 +363,7 @@ function* procedural(b: CB): Generator<void, void, void> {
   if ((theme.terrain === 'plain' || theme.terrain === 'hills' || theme.terrain === 'river') && r() < (q.level === 'low' ? 0.12 : 0.28)) {
     farm(b, ox + 80 + r() * 340, oz + 80 + r() * 340, r() - 0.5, r() - 0.5, r);
   }
-  // Baumgruppen
-  const nt = Math.round(q.trees * (city ? 0.25 : theme.terrain === 'mountain' ? 1.2 : 1));
-  if (nt > 0) {
-    const nc = 2 + Math.floor(r() * 4), cl: [number, number][] = [];
-    for (let k = 0; k < nc; k++) cl.push([ox + r() * CH, oz + r() * CH]);
-    for (let i = 0; i < nt; i++) {
-      const c = cl[i % nc], rad = (r() + r() - 1) * 90, a = r() * Math.PI * 2;
-      tree(b, c[0] + Math.cos(a) * rad, c[1] + Math.sin(a) * rad, r);
-    }
-  }
+  // Einzelbäume in Orten
+  const nt = Math.round(q.trees * (city ? 0.5 : 1));
+  for (let i = 0; i < nt; i++) { const x = ox + r() * CH, z = oz + r() * CH; if (!city && forestAt(ctx, x, z) > 0) continue; if (ctx.stPts.some((p) => Math.hypot(p.x - x, p.z - z) < 420) || city) tree(b, x, z, r); }
 }

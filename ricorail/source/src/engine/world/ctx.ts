@@ -3,6 +3,7 @@ import type { Network } from '../../railway/network';
 import type { IndustryDef, PlatformDef, SceneryDef, StationDef } from '../../railway/schema';
 import { F_TUN, TrackIndex, Terrain, type Near } from './field';
 import { Materials } from './materials';
+import type { Veg } from './veg';
 import { strHash } from './noise';
 
 /** Chunkgröße (m) */
@@ -11,17 +12,21 @@ export const ckey = (cx: number, cz: number) => (cx + 32768) * 65536 + (cz + 327
 const keyOf = (x: number, z: number) => ckey(Math.floor(x / CH), Math.floor(z / CH));
 
 export interface Run { t: number; i0: number; i1: number }
-export interface SigInfo { id: string; kind: 0 | 1 | 2; x: number; y: number; z: number; fx: number; fz: number; sx: number; sz: number }
+export interface SigInfo { id: string; kind: 0 | 1 | 2; x: number; y: number; z: number; fx: number; fz: number; sx: number; sz: number; ti: number; s: number; dir: number; lat: number }
 export interface CrossGroup { ids: string[]; x: number; y: number; z: number; rdx: number; rdz: number; tdx: number; tdz: number; uMin: number; uMax: number }
 export interface Portal { x: number; y: number; z: number; dx: number; dz: number; nx: number; nz: number; L: number; R: number }
 export interface PlatInfo { p: PlatformDef; st: StationDef; w: number }
 export interface Bld { st: StationDef; x: number; y: number; z: number; dx: number; dz: number; fx: number; fz: number; big: boolean }
+/** Bahnhofshalle: Mitte auf Gleis ti bei s, Länge, seitliche Grenzen (Gleisnormale), Höhe */
+export interface Hall { ti: number; s: number; len: number; l0: number; l1: number; h: number; id: string; x: number; z: number }
 export interface StPoint { x: number; z: number; pax: number }
 
 export class WorldCtx {
   readonly idx: TrackIndex;
   readonly terrain: Terrain;
-  readonly mats = new Materials();
+  readonly mats: Materials;
+  /** Vegetation (von WorldView gesetzt) */
+  veg: Veg | null = null;
   readonly seed: number;
   /** Rechts-Normale je Stützpunkt */
   readonly nx: Float64Array[] = []; readonly nz: Float64Array[] = [];
@@ -36,9 +41,11 @@ export class WorldCtx {
   readonly blds = new Map<number, Bld[]>();
   readonly scen = new Map<number, SceneryDef[]>();
   readonly stPts: StPoint[] = [];
+  readonly halls = new Map<string, Hall>();
   private readonly near: Near = { seg: -1, d: 0, y: 0, t: 0 };
 
-  constructor(readonly net: Network) {
+  constructor(readonly net: Network, low = false) {
+    this.mats = new Materials(low, net.def.theme.season ?? 'summer');
     this.seed = strHash(net.def.id) & 0xffff;
     this.idx = new TrackIndex(net);
     this.terrain = new Terrain(net, this.idx, this.seed);
@@ -82,7 +89,7 @@ export class WorldCtx {
       const kind = s.def.kind === 'main' ? 0 : s.def.kind === 'block' ? 1 : 2;
       if (kind === 2) lat = 1.75;
       else { const gap = s.dir > 0 ? this.gapR[ti] : this.gapL[ti]; if (gap < 7) { sx = -sx; sz = -sz; } }
-      push(this.sigs, keyOf(p.x, p.z), { id: s.id, kind, x: p.x + sx * lat, y: p.y, z: p.z + sz * lat, fx: -tx, fz: -tz, sx, sz });
+      push(this.sigs, keyOf(p.x, p.z), { id: s.id, kind, x: p.x + sx * lat, y: p.y, z: p.z + sz * lat, fx: -tx, fz: -tz, sx, sz, ti, s: s.s, dir: s.dir, lat: lat * (sx === -tz ? s.dir : -s.dir) });
     }
   }
 
@@ -143,6 +150,13 @@ export class WorldCtx {
       }
       if (!infos.length) continue;
       this.stPts.push({ x: sx / infos.length, z: sz / infos.length, pax: st.pax ?? 300 });
+      // Große Halle über allen Gleisen (Hauptbahnhöfe)
+      if ((st.pax ?? 0) >= 2000 && infos.length >= 3) {
+        const ip = infos[0].p, ti = this.idx.tIndex.get(ip.track)!, t = this.idx.tracks[ti], s = (ip.s0 + ip.s1) / 2, m = t.point(s);
+        let l0 = 0, l1 = 0; const mx = m.x, mz = m.z, nx = -m.dz, nz = m.dx;
+        for (const i2 of infos) { const t2 = this.idx.tracks[this.idx.tIndex.get(i2.p.track)!], q = t2.point((i2.p.s0 + i2.p.s1) / 2), l = (q.x - mx) * nx + (q.z - mz) * nz, o = (i2.p.side === 'R' ? 1 : -1) * (q.dx * m.dx + q.dz * m.dz > 0 ? 1 : -1) * (1.65 + i2.w); l0 = Math.min(l0, l - 3.4, l + o); l1 = Math.max(l1, l + 3.4, l + o); }
+        this.halls.set(st.id, { ti, s, len: Math.min(190, (ip.s1 - ip.s0) * 0.62), l0: l0 - 0.8, l1: l1 + 0.8, h: Math.min(24, 9 + (l1 - l0) * 0.34), id: st.id, x: mx, z: mz });
+      }
       // Empfangsgebäude: erster Bahnsteig mit freiem Platz dahinter
       const big = st.kind === 'station' && (st.pax ?? 0) >= 500;
       const order = [...infos].sort((a, b) => (a.p.nr === '1' ? -1 : 0) - (b.p.nr === '1' ? -1 : 0));
