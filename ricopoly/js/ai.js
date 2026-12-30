@@ -74,7 +74,7 @@
       return sb - sa;
     });
     if (L === 'easy' && s.own[opts[0]].h >= 3) return null;
-    return { type: 'build', p: p, sq: opts[0] };
+    return { type: 'build', p: p, sq: opts[0], pay: payHow(s, p, B[opts[0]].hc, true) };
   }
 
   // ---------- Handel ----------
@@ -147,6 +147,17 @@
   }
   function countOf(s, g, p) { return G[g].filter(function (i) { return s.own[i].o === p; }).length; }
 
+  // Zahlungsart: Kombi für den nächsten Stern, sonst beim Kaufen bar (Rabatt), sonst Karte (Bonus). Leichte Bots zahlen einfach irgendwie.
+  function payHow(s, p, amt, buy) {
+    if (!s.cfg.wallet) return undefined;
+    var pl = s.players[p], cash = R.cashOf(pl), acc = pl.acc || 0, c = R.mixDefault(pl, amt), W = R.WALLET;
+    if (lvl(s, p) !== 'easy' && amt >= W.mixMin && c >= 0 && amt - c <= acc && Math.min(c, amt - c) >= amt * W.mixShare) return { m: 'mix', cash: c };
+    if (buy && cash >= amt) return { m: 'cash' };
+    if (acc >= amt) return { m: 'card' };
+    if (cash >= amt) return { m: 'cash' };
+    return { m: 'mix', cash: c };
+  }
+
   // ---------- Hauptentscheidung ----------
   function next(s, p) {
     if (s.phase === 'over' || s.players[p].out) return null;
@@ -160,7 +171,8 @@
     if (who !== p) return null;
     switch (s.phase) {
       case 'debt':
-        if (pl.money >= s.debts[0].amount) return { type: 'payDebt', p: p };
+        var dd = s.debts[0], jk = dd.why === 'rent' && pl.jok > 0 && (dd.amount >= 80 || pl.money < dd.amount), due = jk ? dd.amount - R.jokerHelp(dd.amount) : dd.amount;
+        if (pl.money >= due) return { type: 'payDebt', p: p, joker: jk, pay: payHow(s, p, due, false) };
         return raise(s, p) || { type: 'bankrupt', p: p };
       case 'auction': {
         var a = s.auction, sq = a.sq, cap = value(s, p, sq) * (L === 'easy' ? 0.7 : L === 'medium' ? 0.95 : 1.1);
@@ -176,9 +188,9 @@
       case 'buy': {
         var bsq = s.pending.sq, price = B[bsq].price, v = value(s, p, bsq);
         var keep = L === 'easy' ? 80 : reserve(s, p) * (v > price * 1.5 ? 0.4 : 1);
-        if (pl.money - price >= keep) return { type: 'buy', p: p };
+        if (pl.money - price >= keep) return { type: 'buy', p: p, pay: payHow(s, p, price, true) };
         if (L !== 'easy' && v > price * 1.8 && pl.money < price) { var m = raise(s, p); if (m && m.type === 'mortgage' && R.liquidity(s, p) - price > keep) return m; }
-        if (pl.money >= price && L === 'easy' && pl.money - price >= 0 && freeCount(s) > 18) return { type: 'buy', p: p };
+        if (pl.money >= price && L === 'easy' && pl.money - price >= 0 && freeCount(s) > 18) return { type: 'buy', p: p, pay: payHow(s, p, price, true) };
         return { type: 'decline', p: p };
       }
       case 'roll': {
@@ -188,7 +200,7 @@
           var late = freeCount(s) < 8 && others(s, p).some(function (q) { return ownedBy(s, q).some(function (i) { return s.own[i].h > 0; }); });
           if (L === 'hard' && late) return { type: 'roll', p: p };   // im Spätspiel sicher im Gefängnis warten
           if (pl.cards.length) return { type: 'useCard', p: p };
-          if (pl.money - s.cfg.jailFine > reserve(s, p)) return { type: 'payJail', p: p };
+          if (pl.money - s.cfg.jailFine > reserve(s, p)) return { type: 'payJail', p: p, pay: payHow(s, p, s.cfg.jailFine, false) };
         }
         return { type: 'roll', p: p };
       }
@@ -200,5 +212,5 @@
     return null;
   }
 
-  return { next: next, value: value, reserve: reserve, respond: respond, propose: propose, raise: raise, develop: develop, _memo: memo };
+  return { payHow: payHow, next: next, value: value, reserve: reserve, respond: respond, propose: propose, raise: raise, develop: develop, _memo: memo };
 });

@@ -7,8 +7,8 @@
 })(typeof self !== 'undefined' ? self : this, function (R, AI) {
   'use strict';
   var root = typeof self !== 'undefined' ? self : typeof globalThis !== 'undefined' ? globalThis : {};
-  var VERSION = 1, PREFIX = 'ricopoly-', PUB_SLOTS = 8;
-  var ALLOWED = { roll: 1, payJail: 1, useCard: 1, buy: 1, decline: 1, bid: 1, pass: 1, build: 1, sell: 1, mortgage: 1, unmortgage: 1, payDebt: 1, bankrupt: 1, resign: 1, endTurn: 1, propose: 1, accept: 1, reject: 1, cancel: 1, counter: 1 };
+  var VERSION = 2, PREFIX = 'ricopoly-', PUB_SLOTS = 8;
+  var ALLOWED = { roll: 1, payJail: 1, useCard: 1, buy: 1, decline: 1, bid: 1, pass: 1, build: 1, sell: 1, mortgage: 1, unmortgage: 1, payDebt: 1, bankrupt: 1, resign: 1, endTurn: 1, propose: 1, atm: 1, accept: 1, reject: 1, cancel: 1, counter: 1 };
 
   function code6() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = ''; for (var i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
   function clean(str, n) { return String(str == null ? '' : str).replace(/[<>\u0000-\u001f]/g, '').slice(0, n || 24); }
@@ -24,6 +24,8 @@
     if (a.amount != null) o.amount = Math.floor(+a.amount) || 0;
     if (a.id != null) o.id = a.id | 0;
     if (a.to != null) o.to = a.to | 0;
+    if (a.joker) o.joker = true;
+    if (a.pay && /^(cash|card|mix)$/.test(a.pay.m)) { o.pay = { m: a.pay.m }; if (a.pay.m === 'mix') o.pay.cash = Math.floor(+a.pay.cash) || 0; }
     if (a.give) o.give = sideClean(a.give);
     if (a.get) o.get = sideClean(a.get);
     return o;
@@ -35,7 +37,7 @@
     this.code = opt.code || code6(); this.isPublic = !!opt.isPublic; this.now = opt.now || function () { return Date.now(); };
     this.send = opt.send || function () {};          // send(clientId, msg)
     this.onChange = opt.onChange || function () {};  // Gastgeber-Oberfläche aktualisieren
-    this.settings = { world: 'metropolis', mode: 'classic', cfg: {}, bots: [], max: 6, afk: 45 };
+    this.settings = { world: 'ricorewi', mode: 'classic', cfg: {}, bots: [], max: 6, afk: 45 };
     this.seats = [];     // { cid, token, name, char, look, ready, online, host, lastSeen }
     this.state = null; this.rate = {}; this.started = false; this.offlineSince = {};
   }
@@ -384,7 +386,7 @@
   // Öffentliche Räume suchen: Firebase-Liste und PeerJS-Suchplätze zusammen
   function roomInfo(m) {   // fremde Angaben nur geprüft und normalisiert übernehmen (jeder kann einen Eintrag anlegen)
     if (!m || m.started || typeof m.code !== 'string' || !/^[A-Z0-9]{6}$/.test(m.code)) return null;
-    return { code: m.code, host: clean(m.host) || '?', world: /^(metropolis|fantasy|future)$/.test(m.world) ? m.world : 'metropolis',
+    return { code: m.code, host: clean(m.host) || '?', world: /^(ricorewi|metropolis|fantasy|future)$/.test(m.world) ? m.world : 'ricorewi',
       mode: /^(classic|quick|custom)$/.test(m.mode) ? m.mode : 'classic', n: Math.max(0, Math.min(6, m.n | 0)), max: Math.max(2, Math.min(6, m.max | 0)) };
   }
   function scan(cb) {

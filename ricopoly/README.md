@@ -1,8 +1,8 @@
-# RicoPoly 3D – Baue dein Imperium!
+# RicoPoly 3D – Deine Städte, dein Sender!
 
-**Würfeln. Kaufen. Handeln. Herrschen!**
+**Deine Städte. Deine Projekte. Dein Sender.**
 
-RicoPoly 3D ist ein Grundstücks-Brettspiel im Browser: 40 Felder, 28 Grundstücke, Häuser und Hotels, Versteigerungen, Handel, Hypotheken, Gefängnis und Bankrott. Alle Namen, Karten, Figuren und Grafiken sind eigene Inhalte.
+RicoPoly 3D ist ein Grundstücks-Brettspiel im Browser: 40 Felder, 28 Grundstücke, Häuser und Hotels, Versteigerungen, Handel, Hypotheken, Sendeausfall und Bankrott. Bezahlt wird mit Bargeld, EC-Karte oder als Kombi. Alle Namen, Karten, Figuren und Grafiken sind eigene Inhalte.
 
 Starten: `ricopoly/index.html` über einen Webserver öffnen (z. B. GitHub Pages oder `python3 -m http.server` im Repo-Stamm). Es gibt keinen Build-Schritt.
 
@@ -11,9 +11,10 @@ Starten: `ricopoly/index.html` über einen Webserver öffnen (z. B. GitHub Pages
 | Bereich | Umfang |
 |---|---|
 | Spielmodi | Klassisch (bis einer übrig ist), Schnell (20 Runden, 2 Startgrundstücke, 300 RC über Start), Eigene Regeln (Startgeld, Runden-/Zeitlimit, Zugzeit, Gebäudevorrat, Kaution, Versteigerung, Topf auf Frei Parken, doppeltes Startgeld) |
+| Bezahlen | Bargeld (5 % Rabatt beim Kaufen und Bauen), EC-Karte (25 RC je 500 RC Umsatz, 3 % Zinsen über Start), Kombi mit Regler (Sterne, drei ergeben einen Miet-Joker), Geldautomat; unter „Eigene Regeln“ abschaltbar |
 | Mitspieler | 1–5 Computergegner (leicht, mittel, schwer), 2–6 Personen an einem Gerät (mit Übergabe-Bildschirm), Online 2–6 per Raumcode oder Link, öffentliche Räume, Bots im Online-Raum |
-| Welten | Metropolis, Fantasy Kingdom, Future City – je eigene 40 Feldnamen (DE/EN), 20 Ereignis- und 20 Gemeinschaftskarten, Farben, Kulisse, Musik und Umgebungsgeräusche |
-| Figuren | 16 animierte 3D-Figuren mit 15 Animationen und 5 Emotes; Editor für Farben, Outfit, Accessoire, Siegerpose, Lieblings-Emote; 4 Figuren werden über Erfolge freigeschaltet |
+| Welten | RicoReWi Edition (Hauptbrett: Städte aus easygames, Projekte RicoReWi Radio, RicoReWi Universe, Pride by RicoReWi und Easygames), Metropolis, Fantasy Kingdom, Future City – je eigene 40 Feldnamen (DE/EN), 20 Ereignis- und 20 Gemeinschaftskarten, Farben, Kulisse, Musik und Umgebungsgeräusche |
+| Figuren | 14 Spielfiguren auf Sockel (Rico, Zotik, Taschi und easygames-Figuren; bunt, Silber oder Gold) und 16 animierte 3D-Charaktere mit 15 Animationen und 5 Emotes; Editor für Farben, Outfit, Accessoire, Siegerpose, Lieblings-Emote; 4 Figuren werden über Erfolge freigeschaltet |
 | 3D | Brett mit Gebäuden, Besitzmarkierungen, Würfelphysik, Kamera (drehen, zoomen, folgen, Übersicht), Partikel, Qualitätsstufen mit automatischer Absenkung, Energiesparmodus |
 | Bedienung | Touch (Wischen, Pinch), Maus, Tastatur, Gamecontroller über `../gamepad.js` |
 | Profil | Name, Avatar (Emoji oder eigenes Bild), Statistiken, Verlauf, 14 Erfolge, Freunde, weltweite und lokale Rangliste, Export und Löschen aller Daten |
@@ -32,6 +33,9 @@ ricopoly/
   js/net.js                  Online: Gastgeber-Logik, WebRTC über Firebase, PeerJS als Rückfall
   js/worlds.js               Welten, Feldnamen, Kartentexte
   js/characters.js           3D-Figuren und Animationen
+  js/figures.js              Spielfiguren auf Sockel (Rico, Zotik, easygames)
+  js/studio.js               Hauptbrett: Brett-Textur, Sendestudio, EC-Terminal, Geldflug
+  assets/                    Feldbilder, Figurenporträts, 3D-Modelle (Herkunft: CREDITS.md)
   js/board3d.js              3D-Szene, Brett, Würfel, Kamera
   js/audio.js                Musik und Klänge (Web Audio)
   js/profile.js              Profil, Erfolge, Spielstände
@@ -40,7 +44,9 @@ ricopoly/
   tests/                     Regel-, Online-, Text- und Browsertests
 ```
 
-Weitere Dokumente: [ARCHITECTURE.md](ARCHITECTURE.md), [GAME_RULES.md](GAME_RULES.md), [FIREBASE_SETUP.md](FIREBASE_SETUP.md), [DEPLOYMENT.md](DEPLOYMENT.md), [TESTING.md](TESTING.md), [CHANGELOG.md](CHANGELOG.md).
+Bilder neu erzeugen: `python3 tools/make-ricopoly-felder.py`, `node tools/make-ricopoly-figuren.cjs`, `node tools/make-ricopoly-karten.cjs`.
+
+Weitere Dokumente: [CREDITS.md](CREDITS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [GAME_RULES.md](GAME_RULES.md), [FIREBASE_SETUP.md](FIREBASE_SETUP.md), [DEPLOYMENT.md](DEPLOYMENT.md), [TESTING.md](TESTING.md), [CHANGELOG.md](CHANGELOG.md).
 
 ## Bekannte Grenzen
 

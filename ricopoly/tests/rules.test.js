@@ -6,8 +6,9 @@ const R = require('../js/rules.js');
 const AI = require('../js/ai.js');
 const { runGame } = require('./sim.js');
 
-const two = (cfg, extra) => R.newGame(Object.assign({ seed: 42, cfg, players: [{ name: 'Ana', human: true }, { name: 'Ben', human: true }] }, extra));
-const three = cfg => R.newGame({ seed: 7, cfg, players: [{ name: 'A', human: true }, { name: 'B', human: true }, { name: 'C', human: true }] });
+// Grundregeln ohne Bar/EC/Kombi-Wahl; die Zahlungsarten prüft wallet.test.js
+const two = (cfg, extra) => R.newGame(Object.assign({ seed: 42, cfg: Object.assign({ wallet: false }, cfg), players: [{ name: 'Ana', human: true }, { name: 'Ben', human: true }] }, extra));
+const three = cfg => R.newGame({ seed: 7, cfg: Object.assign({ wallet: false }, cfg), players: [{ name: 'A', human: true }, { name: 'B', human: true }, { name: 'C', human: true }] });
 function act(s, a, dice) { const r = R.apply(s, a, dice ? { dice } : undefined); assert.ok(r.ok, `${a.type} abgelehnt: ${r.err}`); return r.state; }
 function bad(s, a, err, dice) { const r = R.apply(s, a, dice ? { dice } : undefined); assert.equal(r.ok, false, `${a.type} hätte abgelehnt werden müssen`); if (err) assert.equal(r.err, err); assert.equal(r.state, s); return r; }
 const total = s => s.players.reduce((a, p) => a + p.money, 0);
@@ -298,7 +299,7 @@ test('Insolvenz an die Bank: Grundstücke werden wieder frei, Partie geht weiter
 });
 
 test('Siegbedingung im Schnellspiel: Rundenlimit, Sieger nach Vermögen', () => {
-  let s = R.newGame({ seed: 3, mode: 'quick', cfg: { maxRounds: 1, startProps: 0 }, players: [{ name: 'A', human: true }, { name: 'B', human: true }] });
+  let s = R.newGame({ seed: 3, mode: 'quick', cfg: { maxRounds: 1, startProps: 0, wallet: false }, players: [{ name: 'A', human: true }, { name: 'B', human: true }] });
   s.players[1].money = 5000;
   s = act(s, { type: 'roll', p: 0 }, [1, 3]); if (s.phase === 'debt') s.players[0].money += 1000, s = act(s, { type: 'payDebt', p: 0 });
   if (s.phase === 'buy') s = act(s, { type: 'decline', p: 0 }); while (s.phase === 'auction') s = act(s, { type: 'pass', p: R.actor(s) });
@@ -384,7 +385,7 @@ test('KI hält sich an die Regeln: jede Bot-Aktion ist gültig, kein Geld aus de
     const before = total(s);
     const r = R.apply(s, x);
     assert.ok(r.ok || x.type === 'accept', `${x.type}: ${r.err}`);
-    const gained = r.events.filter(e => e.e === 'pay' && e.from === -1).reduce((a, e) => a + e.amt, 0) + r.events.filter(e => e.e === 'bankrupt').reduce((a, e) => a + e.bsale, 0);
+    const gained = r.events.filter(e => e.e === 'pay' && e.from === -1).reduce((a, e) => a + e.amt, 0) + r.events.filter(e => e.e === 'bankrupt').reduce((a, e) => a + e.bsale, 0) + r.events.filter(e => e.e === 'perk' && e.k === 'cashback').reduce((a, e) => a + e.amt, 0);
     const toBank = r.events.filter(e => (e.e === 'pay' && e.to === -1) || e.e === 'buy' || e.e === 'build' || e.e === 'unmortgage').reduce((a, e) => a + e.amt, 0)
       + r.events.filter(e => e.e === 'sold').reduce((a, e) => a + e.amt, 0);
     const fromBank = r.events.filter(e => e.e === 'sell' || e.e === 'mortgage').reduce((a, e) => a + e.amt, 0);

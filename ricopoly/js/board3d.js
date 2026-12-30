@@ -2,13 +2,15 @@
  * Kennt keine Spielregeln: zeigt einen Spielstand an (sync) und spielt Ereignisse der Regel-Engine als Animation ab (play). */
 (function (root) {
   'use strict';
-  var T = root.THREE, R = root.RicoRules, W = root.RicoWorlds, C = root.RicoChars;
+  var T = root.THREE, R = root.RicoRules, W = root.RicoWorlds, C = root.RicoChars, ST = root.RicoStudio;
   var B = 13, CORNER = 1.7, SQW = (B - 2 * CORNER) / 9;
   var PCOL = ['#ff5a5a', '#3fa9ff', '#ffd23f', '#5ad46b', '#c77dff', '#ff9e28'];
 
   function smooth(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
   function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
   function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function col3(wd, c) { return new T.Color(c).convertSRGBToLinear(); }   // farbtreu statt ausgeblichen
 
   // ---------- Geometrie des Bretts ----------
   // Lokale Koordinaten einer Seite (Ecke rechts unten), dann um seite·90° gedreht. Liefert Mitte, Blickrichtung nach innen und Breite.
@@ -30,6 +32,7 @@
 
   // ---------- Texturen ----------
   function boardTexture(world, lang, size) {
+    if (W.get(world).id === 'ricorewi') return ST.boardTexture(lang, size, { B: B, CORNER: CORNER, SQW: SQW });
     var wd = W.get(world), cv = document.createElement('canvas'); cv.width = cv.height = size;
     var x = cv.getContext('2d'), S = size, px = S / B, c = CORNER * px, w = SQW * px, dark = !!wd.dark;
     var bg = '#' + new T.Color(wd.board).getHexString(), ink = dark ? '#e8f4ff' : '#1d1d2b', line = dark ? 'rgba(120,220,255,.55)' : 'rgba(40,30,20,.55)';
@@ -98,14 +101,13 @@
   }
   function diceTextures(world) {
     var wd = W.get(world), out = [], pips = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
-    var face = wd.dark ? '#141a36' : world === 'fantasy' ? '#f6ecd2' : '#ffffff', pip = wd.dark ? '#38e1ff' : world === 'fantasy' ? '#a3222f' : '#1b1b2a';
+    var rrw = wd.id === 'ricorewi', face = rrw ? '#fdfcff' : wd.dark ? '#141a36' : world === 'fantasy' ? '#f6ecd2' : '#ffffff', pip = rrw ? '#5a28b8' : wd.dark ? '#38e1ff' : world === 'fantasy' ? '#a3222f' : '#1b1b2a';
     [3, 4, 1, 6, 2, 5].forEach(function (v) {   // Reihenfolge der Würfelseiten: +x −x +y −y +z −z
       var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d');
       x.fillStyle = face; x.fillRect(0, 0, 128, 128);
-      x.strokeStyle = 'rgba(0,0,0,.12)'; x.lineWidth = 6; x.strokeRect(3, 3, 122, 122);
-      x.fillStyle = (v === 1 && !wd.dark) ? '#d6223b' : pip;
+            x.fillStyle = v === 1 && rrw ? '#ff4f9a' : v === 1 && !wd.dark ? '#d6223b' : pip;
       pips[v].forEach(function (p) { x.beginPath(); x.arc(64 + p[0] * 32, 64 + p[1] * 32, v === 1 ? 17 : 12, 0, Math.PI * 2); x.fill(); });
-      var t = new T.CanvasTexture(cv); out.push(new T.MeshStandardMaterial({ map: t, roughness: 0.35, metalness: 0.05 }));
+      var t = new T.CanvasTexture(cv); out.push(new T.MeshStandardMaterial({ map: t, roughness: 0.28, metalness: 0.02 }));
     });
     return out;
   }
@@ -140,6 +142,7 @@
     this.camera = new T.PerspectiveCamera(42, 1, 0.1, 200);
     this.scene = new T.Scene();
     this.dot = dotTexture();
+    try { this.envTex = ST.envMap(this.renderer); } catch (e) { this.envTex = null; }
     this.resize();
   };
   Stage.prototype.resolveQuality = function () {
@@ -188,6 +191,15 @@
     this.tokens = []; this.anims = []; this.houses = {}; this.flags = {}; this.dice = null; this.env = [];
   };
   Stage.prototype.lights = function (wd) {
+    this.scene.environment = this.envTex;   // Spiegelungen für die Metall-Spielfiguren
+    if (wd.id === 'ricorewi') {
+      this.scene.add(new T.HemisphereLight(0xe4dcff, 0x3a2a55, 0.3));
+      var key = new T.DirectionalLight(0xfff3e2, 0.82); key.position.set(6, 15, 9); key.castShadow = this.renderer.shadowMap.enabled;
+      var kc = key.shadow.camera; kc.left = -11; kc.right = 11; kc.top = 11; kc.bottom = -11; kc.near = 1; kc.far = 40; key.shadow.bias = -0.0008; key.shadow.mapSize.set(this.q === 'high' ? 2048 : 1024, this.q === 'high' ? 2048 : 1024);
+      this.scene.add(key); this.sun = key;
+      [[0x2fd3a6, -13, 8, 11], [0xff4f9a, 13, 8, -11]].forEach(function (d) { var l = new T.PointLight(d[0], 0.45, 30); l.position.set(d[1], d[2], d[3]); this.scene.add(l); }, this);
+      return;
+    }
     var hemi = new T.HemisphereLight(wd.sky[0], wd.ground, wd.dark ? 0.55 : 0.75); this.scene.add(hemi);
     var sun = new T.DirectionalLight(wd.dark ? 0xb8c8ff : 0xfff1dc, wd.dark ? 0.7 : 1.15);
     sun.position.set(8, 16, 10); sun.castShadow = this.renderer.shadowMap.enabled;
@@ -198,20 +210,20 @@
   };
   Stage.prototype.buildMenu = function (world) {
     this.clearScene();
-    var wd = W.get(world || 'metropolis'); this.world = wd.id; this.mode = 'menu';
-    this.scene.background = skyTexture(wd); this.scene.fog = new T.Fog(wd.sky[1], 18, 55);
+    var wd = W.get(world || 'ricorewi'); this.world = wd.id; this.mode = 'menu';
+    this.scene.background = skyTexture(wd); this.scene.fog = new T.Fog(col3(wd, wd.sky[1]), 18, 55);
     this.lights(wd);
-    var ped = new T.Mesh(new T.CylinderGeometry(1.25, 1.4, 0.3, 40), new T.MeshStandardMaterial({ color: wd.accent, roughness: 0.35, metalness: 0.3 })); ped.userData.own = true; ped.material.userData.own = true;
+    var ped = new T.Mesh(new T.CylinderGeometry(1.25, 1.4, 0.3, 40), new T.MeshStandardMaterial({ color: col3(wd, wd.id === 'ricorewi' ? 0x2a1a5e : wd.accent), roughness: 0.25, metalness: 0.4 })); ped.userData.own = true; ped.material.userData.own = true;
     ped.position.y = -0.15; ped.receiveShadow = true; this.scene.add(ped);
     var ring = new T.Mesh(new T.TorusGeometry(1.3, 0.04, 8, 60), new T.MeshBasicMaterial({ color: 0xffffff })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.01; ring.userData.own = true; ring.material.userData.own = true; this.scene.add(ring);
-    var ground = new T.Mesh(new T.CircleGeometry(30, 48), new T.MeshStandardMaterial({ color: wd.ground, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.3; ground.receiveShadow = true; ground.userData.own = true; ground.material.userData.own = true; this.scene.add(ground);
+    var ground = new T.Mesh(new T.CircleGeometry(44, 48), new T.MeshStandardMaterial({ color: col3(wd, wd.ground), roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.3; ground.receiveShadow = true; ground.userData.own = true; ground.material.userData.own = true; this.scene.add(ground);
     this.decorate(wd, 11.5, 24, 0.6);
     this.cam = { theta: 0.35, phi: 1.32, r: 5.6, tx: 0, tz: 0, ty: 1.15, goal: null, shake: 0, mode: 'menu', userUntil: 0 };
     this.particles();
   };
   Stage.prototype.showcase = function (id, look, anim) {
     if (this.preview) { this.preview.dispose(); this.preview = null; }
-    var ch = C.create(id, look); ch.group.scale.setScalar(1.6); ch.reduced = this.reduced;
+    var ch = C.create(id, look); ch.group.scale.setScalar(ch.def.kind === 'mini' ? 2.1 : 1.6); ch.reduced = this.reduced;
     ch.group.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
     this.scene.add(ch.group); this.preview = ch; ch.play(anim || 'idle', { restart: true });
     return ch;
@@ -219,36 +231,45 @@
   Stage.prototype.buildBoard = function (world, lang) {
     this.clearScene();
     var wd = W.get(world), self = this; this.world = wd.id; this.mode = 'board'; this.lang = lang || this.lang;
-    this.scene.background = skyTexture(wd); this.scene.fog = new T.Fog(wd.sky[1], 26, 70);
+    this.scene.background = skyTexture(wd); this.scene.fog = new T.Fog(col3(wd, wd.sky[1]), 26, 70);
     this.lights(wd);
     // Tisch / Boden
-    var ground = new T.Mesh(new T.PlaneGeometry(140, 140), new T.MeshStandardMaterial({ color: wd.ground, roughness: 1 }));
+    var ground = new T.Mesh(new T.PlaneGeometry(140, 140), new T.MeshStandardMaterial({ color: col3(wd, wd.ground), roughness: wd.id === 'ricorewi' ? 0.7 : 1, envMapIntensity: 0.5 }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = -0.62; ground.receiveShadow = true; ground.userData.own = true; ground.material.userData.own = true; this.scene.add(ground);
     // Brettkörper mit Kante
-    var base = new T.Mesh(new T.BoxGeometry(B + 0.5, 0.6, B + 0.5), new T.MeshStandardMaterial({ color: wd.dark ? 0x101430 : world === 'fantasy' ? 0x6b4325 : 0x2a2f45, roughness: 0.6, metalness: wd.dark ? 0.5 : 0.1 }));
+    var base = new T.Mesh(new T.BoxGeometry(B + 0.5, 0.6, B + 0.5), new T.MeshStandardMaterial({ color: wd.id === 'ricorewi' ? 0x0d0a22 : wd.dark ? 0x101430 : world === 'fantasy' ? 0x6b4325 : 0x2a2f45, roughness: 0.6, metalness: wd.dark ? 0.5 : 0.1 }));
     base.position.y = -0.31; base.receiveShadow = true; base.castShadow = true; base.userData.own = true; base.material.userData.own = true; this.scene.add(base);
-    var size = this.q === 'low' ? 1024 : 2048, tex = boardTexture(wd.id, this.lang, size); tex.userData = { own: true }; tex.encoding = T.sRGBEncoding;
+    var rrw = wd.id === 'ricorewi', size = rrw ? (this.q === 'low' ? 2048 : this.q === 'medium' ? 3072 : 4096) : this.q === 'low' ? 1024 : 2048, tex = boardTexture(wd.id, this.lang, size); tex.userData = { own: true }; tex.encoding = T.sRGBEncoding;
     tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy ? Math.min(8, this.renderer.capabilities.getMaxAnisotropy()) : 4;
-    var top = new T.Mesh(new T.PlaneGeometry(B, B), new T.MeshStandardMaterial({ map: tex, roughness: 0.75, metalness: 0.0 }));
+    var top = new T.Mesh(new T.PlaneGeometry(B, B), new T.MeshStandardMaterial({ map: tex, roughness: rrw ? 0.42 : 0.75, metalness: 0.0, envMapIntensity: rrw ? 0.35 : 0.3 }));
     top.rotation.x = -Math.PI / 2; top.position.y = 0.002; top.receiveShadow = true; top.userData.own = true; top.material.userData.own = true; this.scene.add(top); this.top = top;
-    if (wd.dark) { var edge = new T.Mesh(new T.TorusGeometry(B * 0.72, 0.03, 6, 4), new T.MeshBasicMaterial({ color: 0x38e1ff })); edge.rotation.x = Math.PI / 2; edge.rotation.z = Math.PI / 4; edge.position.y = 0.01; edge.userData.own = true; this.scene.add(edge); }
-    // Gefängnis-Gitter
+    if (rrw) this.rim();
+    else if (wd.dark) { var edge = new T.Mesh(new T.TorusGeometry(B * 0.72, 0.03, 6, 4), new T.MeshBasicMaterial({ color: 0x38e1ff })); edge.rotation.x = Math.PI / 2; edge.rotation.z = Math.PI / 4; edge.position.y = 0.01; edge.userData.own = true; this.scene.add(edge); }
+    // Gefängnis-Gitter bzw. Sendeausfall-Bildschirme
+    if (rrw) { var off = ST.offAir(this, this.lang); off.position.copy(sqPoint(10, CORNER * 0.18, CORNER * 0.18)); off.rotation.y = -Math.PI / 2; this.scene.add(off); this.jail = off; } else {
     var jail = new T.Group(), jc = sqPoint(10, CORNER * 0.18, CORNER * 0.18), barM = new T.MeshStandardMaterial({ color: 0x9aa3b2, metalness: 0.8, roughness: 0.3 }); barM.userData.own = true;
     for (var b = 0; b < 7; b++) { var bar = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.9, 6), barM); bar.position.set(-0.55 + b * 0.18, 0.45, -0.55); bar.castShadow = true; jail.add(bar); var bar2 = bar.clone(); bar2.position.set(-0.55, 0.45, -0.55 + b * 0.18); jail.add(bar2); }
     var cap = new T.Mesh(new T.BoxGeometry(1.15, 0.05, 1.15), barM); cap.position.set(0.02, 0.92, 0.02); jail.add(cap);
-    jail.position.copy(jc); jail.rotation.y = -Math.PI / 2 * 1 + Math.PI; this.scene.add(jail); this.jail = jail;
+    jail.position.copy(jc); jail.rotation.y = -Math.PI / 2 * 1 + Math.PI; this.scene.add(jail); this.jail = jail; }
     // Kartenstapel
     this.decks = {};
     [['chance', -1], ['chest', 1]].forEach(function (d) {
-      var g = new T.Group(), m = new T.MeshStandardMaterial({ color: d[0] === 'chance' ? wd.groups[2] : wd.groups[1], roughness: 0.5 }); m.userData.own = true;
+      var g = new T.Group(), m = new T.MeshStandardMaterial({ color: col3(wd, d[0] === 'chance' ? wd.groups[2] : wd.id === 'ricorewi' ? '#2fd3a6' : wd.groups[1]), roughness: 0.5 }); m.userData.own = true;
       for (var n = 0; n < 6; n++) { var card = new T.Mesh(new T.BoxGeometry(1.5, 0.02, 0.95), m); card.position.y = 0.012 + n * 0.022; card.rotation.y = (n % 2 ? 0.03 : -0.03); card.castShadow = true; g.add(card); }
       g.position.set(d[1] * B * 0.17, 0, d[1] * B * 0.17); g.rotation.y = Math.PI / 4; self.scene.add(g); self.decks[d[0]] = g;
     });
-    this.houses = {}; this.flags = {};
+    this.houses = {}; this.flags = {}; this.moneyTex = null;
     this.decorate(wd, B / 2 + 1.6, 24, 1);
     this.makeDice(wd.id);
     this.particles();
     this.cam = { theta: 0, phi: 0.92, r: this.camera.aspect < 0.8 ? 25 : 17.5, tx: 0, tz: 0.4, ty: 0, goal: null, shake: 0, mode: 'overview', userUntil: 0 };
+  };
+  // Neonrahmen um das Brett: Farbverlauf in den Markenfarben, läuft langsam um
+  Stage.prototype.rim = function () {
+    var self = this, h = B / 2 + 0.12, cols = [0x2fd3a6, 0x8645e0, 0xff4f9a, 0xffc53d], ms = [];
+    [[0, h, 0], [-h, 0, 1], [0, -h, 0], [h, 0, 1]].forEach(function (d, i) { var m = new T.MeshBasicMaterial({ color: new T.Color(cols[i]).convertSRGBToLinear(), toneMapped: false }), b = new T.Mesh(new T.BoxGeometry(d[2] ? 0.07 : h * 2 + 0.07, 0.05, d[2] ? h * 2 + 0.07 : 0.07), m); b.position.set(d[0], 0.012, d[1]); b.userData.own = true; m.userData.own = true; self.scene.add(b); ms.push(m); });
+    var a = new T.Color(), b2 = new T.Color();
+    this.env.push(function (t) { if (self.reduced) return; ms.forEach(function (m, i) { var k = t * 0.25 + i, n = Math.floor(k); m.color.copy(a.set(cols[n % 4]).convertSRGBToLinear()).lerp(b2.set(cols[(n + 1) % 4]).convertSRGBToLinear(), smooth(0.6, 1, k - n)); }); });
   };
   function skyTexture(wd) {
     var cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; var x = cv.getContext('2d');
@@ -274,7 +295,14 @@
       d.position.set(x, 0, z); d.rotation.set(0, Math.floor(rnd() * 4) * Math.PI / 2, 0);
     }
     var y0 = this.mode === 'menu' ? -0.3 : -0.62;
-    if (wd.id === 'metropolis') {
+    if (wd.id === 'ricorewi') {
+      ST.decorate(this, r0, y0);
+      var led = windowTexture('#120b30', '#ff9ad0'); led.userData = { own: true };
+      inst(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ map: led, emissiveMap: led, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.4, metalness: 0.4 }), Math.round(80 * many), function (d, i, col) {
+        square(d, r0 + 7.5, r1 + 5); var h = 2.5 + rnd() * (i % 5 === 0 ? 9 : 4.5); d.scale.set(1.3 + rnd() * 1.4, h, 1.3 + rnd() * 1.4); d.position.y = y0 + h / 2; col.setHSL([0.46, 0.74, 0.92][i % 3], 0.75, 0.62);
+      });
+      this.fireflies(wd, r0 + 1, y0 + 1, 0x8ffbe0);
+    } else if (wd.id === 'metropolis') {
       var winTex = windowTexture('#2a3550', '#ffe6a8'); winTex.userData = { own: true };
       inst(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ map: winTex, roughness: 0.55, emissive: 0xffd28a, emissiveMap: winTex, emissiveIntensity: 0.35 }), Math.round(70 * many), function (d, i, col) {
         square(d, r0 + 0.6, r1); var h = 1.2 + rnd() * (i % 6 === 0 ? 7 : 3.5); d.scale.set(1.2 + rnd() * 1.2, h, 1.2 + rnd() * 1.2); d.position.y = y0 + h / 2; col.setHSL(0.58 + rnd() * 0.1, 0.15, 0.55 + rnd() * 0.3);
@@ -354,7 +382,7 @@
 
   // ---------- Würfel ----------
   Stage.prototype.makeDice = function (world) {
-    var mats = diceTextures(world), g = new T.BoxGeometry(0.55, 0.55, 0.55); g.userData = {};
+    var mats = diceTextures(world), g = ST.roundBox(0.55, 0.09, 6); g.userData = {};
     this.dice = [0, 1].map(function (i) {
       var m = new T.Mesh(g, mats); m.castShadow = true; m.userData.own = true; mats.forEach(function (mm) { mm.userData.own = true; mm.map.userData = { own: true }; });
       m.position.set(-0.5 + i, 0.275, 1.2); return m;
@@ -402,15 +430,15 @@
     var self = this;
     this.tokens.forEach(function (t) { if (t) t.ch.dispose(); });
     this.tokens = players.map(function (p, i) {
-      var ch = C.create(p.char, p.look); ch.reduced = self.reduced; ch.group.scale.setScalar(1.05);
-      var ring = new T.Mesh(new T.RingGeometry(0.2, 0.26, 24), new T.MeshBasicMaterial({ color: PCOL[i % 6], transparent: true, opacity: 0.9 })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.012; ring.userData.own = true; ring.material.userData.own = true;
+      var ch = C.create(p.char, p.look); ch.reduced = self.reduced; ch.group.scale.setScalar(ch.def.kind === 'mini' ? 0.95 : 1.05);
+      var ring = new T.Mesh(new T.RingGeometry(0.21, 0.26, 24), new T.MeshBasicMaterial({ color: col3(W.get(self.world), PCOL[i % 6]), transparent: true, opacity: 0.9 })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.012; ring.userData.own = true; ring.material.userData.own = true;
       ch.group.add(ring);
       self.scene.add(ch.group);
       return { ch: ch, pos: 0, jail: false, out: false, ring: ring, moving: false, fade: 1 };
     });
   };
   Stage.prototype.slot = function (pi, sq, jail, count) {
-    var n = this.tokens.length, k = pi % 6, cols = 3, u = ((k % cols) - 1) * 0.3, v = (Math.floor(k / cols) - 0.5) * 0.36;
+    var n = this.tokens.length, k = pi % 6, cols = 3, u = ((k % cols) - 1) * 0.34, v = (Math.floor(k / cols) - 0.5) * 0.4 + (k % cols === 1 ? 0.07 : 0);
     if (sq === 10) {
       if (jail) return sqPoint(10, CORNER * 0.2 + u * 0.7, CORNER * 0.2 + v * 0.8);
       var a = (k / 6) * 1.0; return sqPoint(10, -CORNER * 0.36 + (k % 3) * 0.08, -CORNER * 0.36 + Math.floor(k / 3) * 0.3 + a * 0.2);
@@ -425,6 +453,7 @@
 
   // ---------- Gebäude, Besitzmarken, Hypotheken ----------
   function buildingMesh(world, hotel, color) {
+    if (world === 'ricorewi') return ST.building(hotel, color);
     var g = new T.Group(), roofC = new T.Color(color), m, r;
     if (world === 'fantasy') {
       m = new T.Mesh(new T.CylinderGeometry(hotel ? 0.17 : 0.1, hotel ? 0.19 : 0.11, hotel ? 0.45 : 0.18, 8), new T.MeshStandardMaterial({ color: 0xd9ccb0, roughness: 0.85 }));
@@ -464,7 +493,7 @@
     if (f && f.key === key) return;
     if (f) { this.scene.remove(f.g); f.g.traverse(function (o) { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); delete this.flags[sq]; }
     if (owner < 0) return;
-    var g = new T.Group(), col = new T.Color(PCOL[owner % 6]);
+    var g = new T.Group(), col = col3(W.get(this.world), PCOL[owner % 6]);
     var plate = new T.Mesh(new T.BoxGeometry(SQW * 0.86, 0.025, 0.18), new T.MeshStandardMaterial({ color: col, roughness: 0.4, emissive: col, emissiveIntensity: 0.25 }));
     plate.position.copy(sqPoint(sq, 0, -CORNER * 0.43)).setY(0.013); plate.rotation.y = faceAngle(sq);
     if (R.BOARD[sq].t !== 'prop' || sqInfo(sq).corner) plate.scale.x = 1;
@@ -511,7 +540,7 @@
       var ang = Math.atan2(to.x - from.x, to.z - from.z);
       self.anim(step, function (u) {
         t.ch.group.position.lerpVectors(from, to, u);
-        t.ch.group.position.y = Math.sin(u * Math.PI) * (t.ch.def.kind === 'dragon' ? 0.18 : 0.07);
+        t.ch.group.position.y = Math.sin(u * Math.PI) * (t.ch.def.kind === 'mini' ? 0.34 : t.ch.def.kind === 'dragon' ? 0.18 : 0.07);
         var d = ang - t.ch.group.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); t.ch.group.rotation.y += d * Math.min(1, u * 3);
       }, function () {
         t.pos = sq; i++;
@@ -555,7 +584,7 @@
       P.vel[i * 3] = Math.cos(a) * sp * Math.random(); P.vel[i * 3 + 1] = (kind === 'smoke' ? 0.8 : kind === 'dust' ? 0.6 : 2.5 + Math.random() * 2.5); P.vel[i * 3 + 2] = Math.sin(a) * sp * Math.random();
       P.grav[i] = kind === 'smoke' ? -0.3 : kind === 'confetti' ? 2.5 : 6;
       P.life[i] = kind === 'smoke' ? 1.6 : 1.1 + Math.random() * 0.5;
-      c.set(cols[k % cols.length]); P.col[i * 3] = c.r; P.col[i * 3 + 1] = c.g; P.col[i * 3 + 2] = c.b;
+      c.set(cols[k % cols.length]); c.convertSRGBToLinear(); P.col[i * 3] = c.r; P.col[i * 3 + 1] = c.g; P.col[i * 3 + 2] = c.b;
     }
   };
   Stage.prototype.coinsFlow = function (fromPi, toPi, amount) {
@@ -571,6 +600,14 @@
       P.col[i * 3] = 1; P.col[i * 3 + 1] = 0.82; P.col[i * 3 + 2] = 0.2;
     }
     if (amount >= 300) this.cam.shake = 0.25;
+  };
+
+  // Bezahlen sichtbar machen: Scheine (bar) und EC-Karte fliegen vom Zahler zum Empfänger
+  Stage.prototype.moneyFlow = function (fromPi, toPi, cash, card) {
+    if (this.reduced || !this.particlesOn) return;
+    var self = this, at = function (i) { return i >= 0 && self.tokens[i] ? self.tokens[i].ch.group.position : new T.Vector3(0, 0, 0); };
+    ST.moneyFlow(this, at(fromPi).clone(), at(toPi).clone(), cash || 0, card || 0);
+    if ((cash || 0) + (card || 0) >= 300) this.cam.shake = 0.25;
   };
 
   // ---------- Kamera ----------

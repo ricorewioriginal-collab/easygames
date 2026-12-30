@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "RicoPoly 3D – Baue dein Imperium!",
+  "name": "RicoPoly 3D – Deine Städte, dein Sender!",
   "short_name": "RicoPoly 3D",
   "lang": "de",
   "start_url": "./",
@@ -10,8 +10,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#040309",
-  "theme_color": "#06050d",
+  "background_color": "#03020a",
+  "theme_color": "#05030e",
   "categories": [
     "games"
   ],
