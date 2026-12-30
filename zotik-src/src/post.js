@@ -73,7 +73,7 @@ function createAO(renderer, scene, camera) {
       mAO.uniforms.px.value.set(1 / a, 1 / b); mBl.uniforms.px.value.set(1 / a, 1 / b); mAO.uniforms.asp.value = w / h; if (window.__apply) window.__apply.uniforms.px.value.set(1 / a, 1 / b); },
     tex: () => rtB.texture, depth: () => rtD.texture,
     render() {
-      if (n++ % 20 === 0) collect();
+      if (n++ % 20 === 0 || scene.userData.neu) { scene.userData.neu = 0; collect(); }   // neu: gerade nachgeladene Teile (weltkit.js)
       if (window.__apply) { const u = window.__apply.uniforms; u.nr.value = camera.near; u.fr.value = camera.far; u.ol.value = window.__noOutline ? 0 : 1 }
       const prev = renderer.getRenderTarget(), ca = renderer.getClearAlpha(), bg = scene.background, fg = scene.fog, ov = scene.overrideMaterial, sh = hide.map(o => o.visible), ae = renderer.shadowMap.autoUpdate;
       renderer.getClearColor(cc); const hex = cc.getHex();
