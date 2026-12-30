@@ -64,18 +64,22 @@ export function createMaerchen(C) {
   function solidBox(x, z, w, d, ry, t, f) { const L = Math.max(w, d), r = Math.min(w, d) / 2, n = Math.max(1, Math.ceil((L - r * 2) / (r * .6)) + 1), c = Math.cos(ry || 0), s = Math.sin(ry || 0);
     for (let i = 0; i < n; i++) { const u = n === 1 ? 0 : (i / (n - 1) - .5) * (L - r * 2), lx = w >= d ? u : 0, lz = w >= d ? 0 : u; C.addCol(x + lx * c + lz * s, z - lx * s + lz * c, r, t); }
     if (t != null && C.climb && Math.min(w, d) >= 1) C.climb({ x, z, c, s, hx: w / 2 + .2, hz: d / 2 + .2, y: t, f: f || null }); }
+  const bunt = c => { const r = c >> 16 & 255, q = c >> 8 & 255, b = c & 255, m = Math.max(r, q, b); return m && (m - Math.min(r, q, b)) / m > .45 && (q > r || r > 0x90); };   /* Laub und Blüten, kein Fels */
+  const hell = c => new T.Color(c).multiplyScalar(1.7).getHex();
   function B(g) {
     const mt = (col, op) => { const t = op.tex || (o.tmap && o.tmap[col]); return t ? C.TX.tri(t, col, op.to || {}) : M(col, op.mat || {}); };
     const o = {
-      g, h: (x, z) => cur.h(x, z), addCol: C.addCol, solid: solidBox, tmap: null, house: (x, z, w, d, h, wall, roof, ry, op) => { const q = LK().haus; return C.house(x, z, w, d, h, wall, roof, ry, q ? Object.assign({}, op, { hs: Object.assign({}, op && op.hs, q) }) : op); }, kit: null,
+      g, h: (x, z) => cur.h(x, z), addCol: C.addCol, solid: solidBox, tmap: null, house: (x, z, w, d, h, wall, roof, ry, op) => { const q = LK().haus; return C.house(x, z, w, d, h, wall, roof, ry, q ? Object.assign({}, op, { hs: Object.assign({ w: 'plaster', r: 'roof', f: 'gable' }, op && op.hs, q) }) : op); }, kit: null,
       /* Bauteil aus dem Bausatz der Welt; fn baut die einfache Ersatzform (mit Kollision), sie verschwindet, sobald der Bausatz geladen ist */
       teil(name, x, z, op, fn) { op = op || {}; const K = C.kit(cur.w.n), n0 = g.children.length; if (fn) fn(); if (!K) return; const e = g.children.splice(n0), q = new T.Group(), a = new T.Group(); for (const m of e) { m.parent = null; q.add(m); } a.position.set(x, op.abs ? op.y || 0 : cur.h(x, z) + (op.y || 0), z); q.add(a); C.scene.add(q); if (op.solid) C.addCol(x, z, op.solid); K.fit(a, name, { s: op.s || 1, ry: op.ry || 0, mat: op.mat && op.mat(K), hide: op.lass ? [] : e }); return a; }, enter: (k, x, z, r, q) => cur.doors.push({ k, x, z, r, q }),
+      /* einzelner Baum als echtes Modell mit Laubfarbe (Kollision am Stamm) */
+      baum: C.NAT ? (x, z, s, leaf) => { C.addCol(x, z, .35 * s); C.NAT.place(g, [{ k: ['laub2', 'laub1', 'laub4', 'laub5'][Math.abs(Math.round(x * 3 + z)) % 4], x, y: cur.h(x, z) - .08, z, ry: x, h: 5 * s, w: 5 * s, tint: hell(leaf), mix: .75 }], natOpt()); } : null,
       mat: (col, tex, to) => tex ? C.TX.tri(tex, col, to || {}) : M(col),
       box(x, y, z, w, h, d, col, op) { op = op || {}; const m = mk(G.box, mt(col, op), x, y + h / 2, z, w, h, d, op.cast !== false); if (op.ry) m.rotation.y = op.ry; if (op.rx) m.rotation.x = op.rx; if (op.rz) m.rotation.z = op.rz; g.add(m); if (op.solid) solidBox(x, z, w, d, op.ry, h >= .8 ? y + h : null); return m; },
       cyl(x, y, z, r, h, col, op) { op = op || {}; const m = mk(op.lo ? G.cyl0 : G.cyl, mt(col, op), x, y + h / 2, z, r, h, r, op.cast !== false); g.add(m); if (op.solid) { const big = r >= 1.2 && C.climb; C.addCol(x, z, r, big ? y + h : null); if (big) C.climb({ x, z, rd: 1, hx: r, hz: r, y: y + h }); } return m; },
       cone(x, y, z, r, h, col, op) { op = op || {}; const m = mk(op.lo ? G.cone0 : G.cone, mt(col, op), x, y + h / 2, z, r, h, op.rz2 || r, op.cast !== false); if (op.ry) m.rotation.y = op.ry; g.add(m); if (op.solid) C.addCol(x, z, r * .85); return m; },
       sph(x, y, z, sx, sy, sz, col, op) { op = op || {}; const m = mk(G.sph, mt(col, op), x, y, z, sx, sy, sz, op.cast !== false); g.add(m); if (op.solid) C.addCol(x, z, Math.min(sx, sz) * .95); return m; },
-      ico(x, y, z, sx, sy, sz, col, op) { op = op || {}; if (LK().klippe && (op.tex === 'rock' || (!op.tex && !(o.tmap && o.tmap[col])))) col = LK().klippe; const m = mk(PG.rock, op.tex || (o.tmap && o.tmap[col]) ? mt(col, op) : C.TX.tri('rock', col, { s: .5 }), x, y, z, sx, sy, sz); g.add(m); if (op.solid) C.addCol(x, z, Math.min(sx, sz) * .9); return m; },
+      ico(x, y, z, sx, sy, sz, col, op) { op = op || {}; if (LK().klippe && (op.tex === 'rock' || (!op.tex && !(o.tmap && o.tmap[col]) && !bunt(col)))) col = LK().klippe; const m = mk(PG.rock, op.tex || (o.tmap && o.tmap[col]) ? mt(col, op) : C.TX.tri('rock', col, { s: .5 }), x, y, z, sx, sy, sz); g.add(m); if (op.solid) C.addCol(x, z, Math.min(sx, sz) * .9); return m; },
       oct(x, y, z, sx, sy, sz, col, op) { op = op || {}; const m = mk(G.oct, M(col, op.mat || {}), x, y, z, sx, sy, sz, false); g.add(m); return m; },
       tor(x, y, z, s, col, op) { op = op || {}; const m = mk(G.tor, M(col, op.mat || {}), x, y, z, s, s, op.d || s, false); if (op.rx != null) m.rotation.x = op.rx; if (op.ry) m.rotation.y = op.ry; g.add(m); return m; },
       glow(col, sz, x, y, z, op) { const s = glow(col, sz, x, y, z, op); g.add(s); return s; }
@@ -104,7 +108,7 @@ export function createMaerchen(C) {
       climbTower(cx, cz, top, S, D) {   // Glockenturm als Plattform (Wand von unten, Boden von oben) und acht Vorsprünge spiralförmig nach oben
         b.box(cx, 0, cz, 5.2, top, 5.2, S, { mat: { r: .95 } }); C.PLAT.push({ x: cx, z: cz, hx: 2.6, hz: 2.6, top, th: top + 1 });
         // gotisch: Strebepfeiler, Spitzbogenfenster, offene Glockenstube mit Pfeilern, Wasserspeier, Fialen und hoher Spitzhelm
-        const CR = [[-1, -1], [1, -1], [-1, 1], [1, 1]], DK = 0x2a2a34, SL = 0x4a5a6a;
+        const CR = [[-1, -1], [1, -1], [-1, 1], [1, 1]], DK = 0x2a2a34, SL = 0x4a5a6a, slt = LK().spitze || {};
         for (const [sx, sz] of CR) { b.box(cx + sx * 2.75, 0, cz + sz * 2.75, 1, top * .55, 1, D); b.box(cx + sx * 2.7, top * .55, cz + sz * 2.7, .7, top * .4, .7, D); b.cone(cx + sx * 2.7, top * .95, cz + sz * 2.7, .45, 1, D, { lo: 1 }); }
         for (const [nx, nz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const [h, k] of [[top * .28, 1.5], [top * .62, 1.9]]) for (const o of [-.75, .75]) { const ry = nx ? Math.PI / 2 : 0, x = cx + nx * 2.62 + (nz ? o : 0), z = cz + nz * 2.62 + (nx ? o : 0);
           b.box(x, h, z, .55, k, .08, DK, { ry, cast: false }); const t = b.cone(x, h + k, z, .28, .55, DK, { cast: false, lo: 1, rz2: .04 }); t.rotation.y = ry; }
@@ -113,7 +117,7 @@ export function createMaerchen(C) {
         for (const [nx, nz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const ry = nx ? Math.PI / 2 : 0, x = cx + nx * 2.55, z = cz + nz * 2.55; const a = b.cone(x, top + 2.2, z, 2.2, 1.1, D, { cast: false, rz2: .15 }); a.rotation.y = ry;
           const gq = b.box(cx + nx * 3.1, top - .5, cz + nz * 3.1, .35, .35, 1.1, 0x7a7468, { ry }); gq.rotation.x = -.25; }
         b.box(cx, top + 3.2, cz, 6, .45, 6, D); for (let i = 0; i < 12; i++) { const t = i / 12 * 4 | 0, u = (i % 3 - 1) * 1.8, x = cx + [2.8, -2.8, u, u][t], z = cz + [u, u, 2.8, -2.8][t]; b.box(x, top + 3.65, z, .3, .6, .3, D); }
-        b.cone(cx, top + 3.65, cz, 2.3, 9, SL); for (const [sx, sz] of CR) b.cone(cx + sx * 2.65, top + 3.65, cz + sz * 2.65, .32, 2.4, D);
+        b.cone(cx, top + 3.65, cz, 2.3, 9, slt.f || SL, { tex: slt.tex, to: slt.to }); for (const [sx, sz] of CR) b.cone(cx + sx * 2.65, top + 3.65, cz + sz * 2.65, .32, 2.4, D);
         b.box(cx, top + 12.4, cz, .1, 1.2, .1, 0xd8b040, { cast: false }); b.box(cx, top + 12.9, cz, .6, .1, .1, 0xd8b040, { cast: false });
         for (let i = 0; i < 8; i++) { const a = i * .82, x = cx + Math.sin(a) * 4.5, z = cz + Math.cos(a) * 4.5, t = 1.15 * (i + 1); b.box(x, t - .5, z, 2.3, .5, 2.3, D, { ry: a }); b.box(x, 0, z, .5, t - .5, .5, S); C.PLAT.push({ x, z, hx: 1.1, hz: 1.1, top: t, th: .6 }); } }
     };
@@ -302,7 +306,7 @@ export function createMaerchen(C) {
       if ((Math.abs(x - PATHX(z)) < 4 && z < 16 && z > -88) || roadD(w, x, z) < 3.2) continue; if (busy.some(([bx, bz, br]) => Math.hypot(x - bx, z - bz) < br + 1.5)) continue; if ((w.rects || []).some(([x0, x1, z0, z1]) => x > x0 - 2 && x < x1 + 2 && z > z0 - 2 && z < z1 + 2)) continue;
       if (blk(x, z) || C.inHouse(x, z, 1.2) || (w.river && riverDist(w.river, x, z) < w.river.w * .5 + 1.5)) continue; if (list.some(q => DECOR[q[2]].col && Math.hypot(q[0] - x, q[1] - z) < 2.6)) continue;
       list.push([x, z, kind, .8 + R2() * .5, R2() * 6.3]); n2++; } }
-    if (AM) { const wl = []; C.natTint = LK().baum && LK().baum.laub; C.natOpt = natOpt(); C.fels = LK().fels; arealDress({ C, w, b, g, h, M: AM, R2, blk, busy, roadD: (x, z) => Math.min(roadD(w, x, z), z < 16 && z > -88 ? Math.abs(x - PATHX(z)) : 1e9), wallList: wl, TOUCH: C.TOUCH, mk, G, MAT: M }); scatter(g, wl, WD.ims, w.snow, 1); }
+    if (AM) { const wl = []; C.natTint = LK().baum && LK().baum.laub; C.natOpt = natOpt(); C.fels = LK().fels; C.stadt = C.kit(n) && LK().stadt ? { kit: C.kit(n), haus: LK().stadt, mauer: LK().mauer } : null; C.brocken = C.kit(n) && LK().brocken ? { kit: C.kit(n), k: LK().brocken } : null; arealDress({ C, w, b, g, h, M: AM, R2, blk, busy, roadD: (x, z) => Math.min(roadD(w, x, z), z < 16 && z > -88 ? Math.abs(x - PATHX(z)) : 1e9), wallList: wl, TOUCH: C.TOUCH, mk, G, MAT: M }); scatter(g, wl, WD.ims, w.snow, 1); }
     /* Weitblick: ferne Bergketten hinter dem Weltrand (nicht unter Wasser) */
     ausstatten(w, h, blk);
     if (C.vista && !w.under) { const v = C.vista(w.snow ? 0xdfe8f4 : (LK().vista || w.ridge || 0x5a6a5a), 50 + (w.id ? w.id.length * 7 + w.id.charCodeAt(0) : 0), !!w.snow, CX, CZ); if (C.kit(n)) v.scale.y = .62; g.add(v); }

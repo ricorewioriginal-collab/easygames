@@ -2,6 +2,7 @@
 //   w: überschreibt Angaben aus mwdata.js (Boden, Weg, Rand, atm)   boden: [Textur, Helligkeit]   weg: Belag der Wege [Textur, Farbe, Maße], hw halbe Breite
 //   platz: [[x, z, r]] gepflasterte Plätze   tor: [x, z, Drehung, Maß] Welttor am Ankunftsplatz   haus: { skin: Hausmodelle der Kapitelwelt (WSK), ton: Farbstich }
 //   ersatz: { Streuteil: [Bausatzteil, Maß] }   turm: Verlieseingang aus dem Bausatz   fluss: [Farbe, Leuchten]
+//   stadt: Häuser der Gassen, mauer: Gartenmauer dazwischen (Bausatzteile)
 //   teile: [[Name, x, z, { ry, s, solid }]] freistehende Bauteile   jp: Stein der Sprungplatten [Textur, Farbe, Helligkeit]
 export const LOOK = {
   spiegel: {   /* Nachtwald unter violettem Himmel: Silber, Schwarz, Apfelrot */
@@ -17,5 +18,9 @@ export const LOOK = {
   meer: {   /* Tiefes Ultramarin: Bernsteinlicht, blutrote Koralle, blasser Sand */
     w: { ground: [0x7c98b8, 0x5c7ca4], path: 0xc0c0b8, ridge: 0x24486c,
       atm: { top: [.02, .2, .5], mid: [.02, .13, .38], hor: [.03, .2, .44], aur: [.05, .3, .5], ms: [.15, .4, .6], gr: [.05, .12, .24], moon: 0x9ce0ff, mg: [0x0c3c6c, 0x0a2c54], fog: 0x0a3464, fd: .0125, hemi: [0x78b0ff, 0x24305c, 1.05], lite: [0xb0dcff, 1.35], stars: 0, expo: 1.12 } },
-    boden: ['sand', 2.1, 0xb4d0ff], ersatz: { kelp: ['kelp', 1.25], coral: ['koralle', 1], shell: ['muschel', 1] }, turm: 1, fels: ['mondfels', 0x5c80b8], klippe: 0x6c94cc, licht: 0xffa030, weg: ['cobble', 0xa8c4e8, { s: .3, gain: 1.7, r: .8 }], hw: 1.9, platz: [[0, 10, 6.5], [-30, -34, 5], [0, -70, 7], [-70, -60, 7.5]], tor: [0, 3.2, 0, 1], jp: ['coral', 0x7c9cd8, 1.9], fern: 1, fernY: 8 }
+    boden: ['sand', 2.1, 0xb4d0ff], ersatz: { kelp: ['kelp', 1.25], coral: ['koralle', 1], shell: ['muschel', 1] }, turm: 1, fels: ['mondfels', 0x5c80b8], klippe: 0x6c94cc, licht: 0xffa030, weg: ['cobble', 0xa8c4e8, { s: .3, gain: 1.7, r: .8 }], hw: 1.9, platz: [[0, 10, 6.5], [-30, -34, 5], [0, -70, 7], [-70, -60, 7.5]], tor: [0, 3.2, 0, 1], jp: ['coral', 0x7c9cd8, 1.9], fern: 1, fernY: 8 },
+  notredame: {   /* Paris zur goldenen Stunde: Honigstein, Schieferblau, Buntglas */
+    w: { ground: [0xb0a088, 0xc0b094], path: 0xd0b894, ridge: 0x7c5c6c,
+      atm: { top: [.08, .16, .42], mid: [.5, .36, .5], hor: [1, .58, .28], aur: [.2, .1, .3], ms: [.7, .4, .2], gr: [.2, .16, .16], moon: 0xffd8a0, mg: [0x5c4c64, 0x3c2c44], fog: 0xb88478, fd: .005, hemi: [0xe8c8d8, 0x54404c, 1], lite: [0xffc888, 1.75], stars: 0, expo: 1.02 } },
+    boden: ['cobble', 1.7, 0xe8d8c8], stadt: ['haus1', 'haus2', 'haus3'], mauer: 'mauer', ersatz: { house: ['haus2', 1.35], lamp: ['laterne', 1.15] }, haus: { skin: 3, teile: ['haus1', 'haus2', 'haus3'], mass: [7.2, 5.4] }, brocken: [['quader', .62], ['stapel', .62]], spitze: { f: 0x7090c8, tex: 'slate', to: { s: .5, gain: 1.9 } }, licht: 0xffa848, vista: 0x7c587c, klippe: 0xc8b094, fluss: [0x061420, 0x020a10], jp: ['stone', 0xe8c89c, 1.7], tor: [0, 3.2, 0, 1], fernY: 6 }
 };
