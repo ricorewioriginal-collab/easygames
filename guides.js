@@ -113,16 +113,16 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "funkrenner": {
-  "anleitung": "Dein Held rennt automatisch durch Dschungel, Radiostudio oder Fantasy-Welt. Wechsle die Spur, springe über niedrige und rutsche unter hohen Hindernissen durch. Sammle Münzen und Power-ups, erreiche das Ziel-Tor und hole dir drei Sterne pro Level. Dazu gibt es einen Endlos-Modus und den Beat-Modus mit 13 Sendern und über 100 Liedern.",
+  "anleitung": "Zwei Modi: Im Abenteuerlauf rennst du auf drei Spuren, springst, rutschst, biegst an Abzweigungen ab und entkommst dem Verfolger. Im Blitzlauf rast du durch Loopings, über Schienen und Rampen, hältst den Boost und besiegst am Ende jeder Welt einen Boss. Funken schalten sechs Helden und Verbesserungen frei. Dazu kommen Endloslauf, tägliche Strecke und Aufträge.",
   "steuerung": [
-   "PC und TV: Pfeiltasten oder A/D = Spur wechseln, W, Pfeil hoch oder Leertaste = Springen, S oder Pfeil runter = Rutschen, Esc oder P = Pause",
-   "Touch: Wischen links/rechts = Spur wechseln, nach oben wischen oder tippen = Springen, nach unten wischen = Rutschen; im Beat-Modus die vier Felder unten",
-   "Controller: Steuerkreuz oder Stick = Spur, springen, rutschen; A springt, B rutscht, Start = Pause; im Beat-Modus Steuerkreuz oder X, A, Y, B"
+   "PC und TV: Pfeiltasten oder W A S D = lenken, springen, rutschen; Leertaste = Springen (in der Luft: Zielsprung); X, Umschalt, Enter oder OK = Heldenkraft / Boost halten; P, Esc oder Zurück = Pause",
+   "Touch: Abenteuerlauf wischen in alle Richtungen, doppelt tippen = Heldenkraft; Blitzlauf links ziehen = lenken, rechts Knöpfe für Springen, Boost und Rollen",
+   "Controller: Stick oder Steuerkreuz = lenken, A = Springen, B = Rutschen und Rollen, X, RB oder RT = Heldenkraft und Boost, Start = Pause"
   ],
   "tipps": [
-   "Die Mittelspur ist die beste Grundposition.",
-   "Hohe Hindernisse unterrutschst du, niedrige überspringst du, Blöcke umgehst du.",
-   "Münzen kaufen Upgrades: Magnet und Doppelpunkte lohnen sich zuerst."
+   "Orange Balken: springen. Blaue Balken: rutschen. Blöcke: ausweichen.",
+   "In der Luft noch einmal springen: Im Blitzlauf zielt dein Held auf den nächsten Störbot.",
+   "Zwei geschaffte Strecken öffnen die nächste Welt, egal in welchem Modus."
   ]
  },
  "prismrush": {

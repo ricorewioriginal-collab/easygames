@@ -24,7 +24,7 @@ Spieleliste (GitHub Pages): https://ricorewioriginal-collab.github.io/easygames/
 | ZEITSPRUNG MOVIE – moderierte 3D-Filmshow mit 398 Fragen: 318 Quizfragen, 38 Filmmusik- und Serienintro-Hörfragen über Deezer/Spotify sowie 42 Bildrätsel; 12 eingebettete Trailer, A–D-Jahreswahl oder Zeitleiste, TV-Handys per WR-Code/PIN und Google-Speicherung | [`zeitsprung-movie/`](zeitsprung-movie/) |
 | ZEITSPRUNG RADIO – moderierte 3D-Musikshow für TV, Smartphone und PC: 790 Quizfragen zu Charts, Jahrescharts, Künstlern, Songtiteln, Biografien, gemeinfreien Songtexten, ESC, DSDS, Popstars und The Voice; Musikrunden mit A–D-Jahreswahl oder Zeitleiste und Deezer/Spotify-Playern, WebRTC-Handys per WR-Code/PIN, Google-Speicherung und installierbare App. | [`zeitsprung-radio/`](zeitsprung-radio/) |
 | ZOTIK – Die Splitter der Welten – 3D-Action-Rollenspiel mit 10 Kapiteln plus Endspiel und vielen Märchenwelten, wählbarem Kampfsystem (Echtzeit oder Rundenkampf), Begleitern mit eigener Stufe, Rätseln, Zwischensequenzen, drei Enden, Arena mit Superbossen, Fotomodus, Casino, Halle der 100, Neuem Spiel+ und verwandelbarer Nautilux mit Werkstatt (Three.js + Vite; Quelltext in [`zotik-src/`](zotik-src/), Build in `zotik/`) | [`zotik/`](zotik/) |
-| Funkrenner – 3D-Runner (Three.js, KayKit-Helden) mit Beat-Modus (13 Sender, Klavierlicht-Lieder) | [`funkrenner/`](funkrenner/) |
+| Funkrenner – zwei Laufspiele: Abenteuerlauf (Hindernisse, Abzweigungen) und Blitzlauf (Loopings, Boost, Bosse) in 6 Welten mit 6 Helden (Three.js) | [`funkrenner/`](funkrenner/) |
 | Royal Radio Match 3D – 3D-Match-3: 200 Level in 10 Radio-Welten, Spezialteile und Kombos, Funkhaus-Ausbau, Bonuslevel, Duell (lokal/KI) (Three.js, Sounds im Browser erzeugt) | [`anmacha-radio-match/`](anmacha-radio-match/) |
 | AnMaCha Pinball – 3D-Flipper mit 13 Tischen (Three.js) | [`anmacha-flipper/`](anmacha-flipper/) (Ordnername bleibt) |
 | SHOW ME YOUR VOICE – Castingshow-Spiel zur TikTok-Show von RicoReWi: Avatar, Casting mit Jury-Gespräch, Zugabe und Goldenem Ticket, Gruppen-Recall, Mottoshow, Battle, Halbfinale und Finale; eigene Jury mit offenen Kriterien, Community-Voting mit Zitterbank, Backstage-Ereignisse, Training, Winterglanz-Gala, Show-Archiv (YouTube). Noten live aus den laut.fm-Sendern der RicoReWi-Familie (Quelle wird angezeigt), sonst eigene Beats | [`show-me-your-voice/`](show-me-your-voice/) |
@@ -288,11 +288,14 @@ Ein Logo im **Spielordner** gilt als kompletter Titel (z. B. „AnMaCha Pinball�
 Tipp: Logos auf ca. 800 px Breite verkleinern (unter ca. 500 KB), dann lädt das Menü schnell.
 Auf dem dunklen Hintergrund passen helle oder farbige Logos am besten. Ohne Logo-Datei bleibt der Text-Titel.
 
-## Funkrenner: Runner und Beat-Modus
+## Funkrenner: Abenteuerlauf und Blitzlauf
 
-3D-Endlos-Läufer (Three.js r128, offline in `vendor/`) mit drei Welten (Dschungel, Radiostudio, Fantasy-Welt), je fünf Leveln und Endlos-Modus. Figuren und viele Modelle: KayKit (Kay Lousberg, CC0), Ordner `funkrenner/models/`. Spielkern `js/core.js` (rein rechnerisch, Test: `node funkrenner/tests/core.test.js`), Ansicht `js/view.js`, Welten `js/themes.js`, Oberfläche `js/app.js`.
+Zwei Laufspiele mit gemeinsamem Fortschritt (Three.js r180, offline in `funkrenner/vendor/`). Alle Figuren, Hindernisse, Bosse und Kulissen sind selbst modelliert (Formeln in `tools/funkrenner/*.py`, erzeugt `funkrenner/daten/*.bin`), Musik und Geräusche entstehen im Browser (`js/ton.js`).
 
-Der Beat-Modus (13 Sender, Klavierlicht-Lieder) steckt in `js/beat.js`; die Musik wird im Browser erzeugt. Sender-Logos: `funkrenner/logos/01.webp` … `13.webp`. Er löst die früheren Spiele Radio Surfer und Beat Surfer ab.
+- Regeln ohne Grafik: `js/kern-lauf.js`, `js/kern-blitz.js` (Bausteine der Akte: `js/blitz-bau.js`), Strecke `js/pfad.js`, Inhalte und Preise `js/inhalt.js`
+- Bild: `js/szene.js` (Welten), `js/buehne.js` (Lauf), `js/figur.js` (Bewegungen), `js/halle.js` (Menü), Ablauf und Menüs `js/app.js`, Spielstand `js/stand.js` (Schlüssel `funkrenner-neu-v1`)
+- Tests: `node tools/funkrenner/test-lauf.mjs` und `node tools/funkrenner/test-blitz.mjs` lassen einen Selbstläufer alle Strecken schaffen, `node tools/funkrenner/test-bedienung.cjs` prüft Tastatur, Touch und Controller im Browser
+- Karte neu erzeugen: `node tools/funkrenner/make-karte.cjs`
 
 ## AnMaCha Memory: Logo-Memory mit Mischer und Duell
 
