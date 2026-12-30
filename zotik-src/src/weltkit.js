@@ -1,6 +1,6 @@
 // Bausätze der Welten: Formen aus models/welt/<welt>.glb (tools/zotik-welten/<welt>.py), Oberflächen von hier. Jede Welt hat eigene Formen und Farben, gemeinsam ist nur das Laden.
 // Teilnamen: brunnen laterne tor stand banner bank kuebel wegweiser insel siegel deko pilz landmark zerbrich sprung. Fehlt ein Teil oder die Datei, bleibt die einfache Form stehen.
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './glb.js';
 export const WELTKITS = { 1: 'lunaris', 2: 'elaris', 3: 'valdoria', 4: 'solmera', 5: 'aqualis', 6: 'frosthain', 7: 'ignara', 8: 'noctaris', 9: 'astralis', 10: 'elyndra', 21: 'spiegel', 22: 'dschungel', 23: 'meer', 24: 'notredame', 25: 'camelot', 26: 'theben', 27: 'mauer', 28: 'nimmerland', 29: 'wunderland', 30: 'pinocchio', 31: 'aladdin', 32: 'kurbelhafen', 33: 'ricorewi', 34: 'robinhood', 35: 'gulliver', 36: 'sleepyhollow' };
 export function createWeltkit({ T, TX, M, hgt }, welt) {
   const std = (c, o = {}) => { const m = new T.MeshStandardMaterial(Object.assign({ color: c, vertexColors: true, roughness: .7 }, o)); m.userData.farbe = m.vertexColors && !m.transparent; return m; }, D = T.DoubleSide;

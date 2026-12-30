@@ -5,7 +5,7 @@
      list = [{ k, x, y, z, ry, h (Zielhöhe), w (größte Breite), box: [Breite, Höhe] (verzerrt einpassen, für Felsen), s (Faktor), tint, tintAll, mix }]
      o = { mix: 0..1 Blätter umfärben statt nur tönen (Fantasiewelten), glow: Eigenleuchten der Blätter (Nachtwelten), gain: Helligkeit }
    Bis die Datei geladen ist, bleibt die Gruppe leer – nichts hängt davon ab. */
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './glb.js';
 
 export function createNat({ T, TOUCH, hi }) {
   const RN = TOUCH ? 30 : 52, RS = TOUCH ? 26 : 44, RB = TOUCH ? 70 : 120, U = { value: 0 }, GR = new Set();

@@ -2,7 +2,7 @@
    Das Quaternius-Gerüst der Figur (kaykit.js qchar) bleibt unsichtbar und spielt weiter alle Bewegungen (Stehen, Laufen, Angriff, Treffer, Tod …).
    Jedes Bild wird die Drehung jedes Gerüstknochens gegenüber seiner Bindehaltung (beide Modelle stehen in T-Haltung) auf den passenden
    Knochen des Anime-Modells übertragen, die Hüfte auch in der Höhe. Waffen wandern in die Hände des neuen Modells. Kein Gameplay. */
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './glb.js';
 import { SkeletonUtils } from 'three/examples/jsm/utils/SkeletonUtils.js';
 
 export function createVFig({ T, G, TOUCH }) {
@@ -16,15 +16,15 @@ export function createVFig({ T, G, TOUCH }) {
   /* Dorfbewohner (vk_*.glb, tools/zotik-figuren/volk.py): graue Textur + Farbmaske, je Person eingefärbt. pal: { skin, hair, top, top2, pants, trim } */
   const PALK = ['skin', 'hair', 'top', 'top2', 'pants', 'trim'];
   function volk(s, pal) {
-    const m = new T.MeshStandardMaterial({ map: s.map, normalMap: TOUCH ? null : s.normalMap, roughness: .8, metalness: 0, skinning: true });
+    const m = new T.MeshStandardMaterial({ map: s.map, normalMap: TOUCH ? null : s.normalMap, roughness: .8, metalness: 0, skinning: true, side: pal.glut !== undefined ? T.DoubleSide : T.FrontSide });
     m.map.encoding = T.sRGBEncoding; m.map.anisotropy = TOUCH ? 2 : 4; m.name = s.name;
     const mk = s.emissiveMap; mk.encoding = T.LinearEncoding; const cols = [new T.Color(0xffffff), ...PALK.map(k => new T.Color(pal[k] ?? 0xcccccc).convertSRGBToLinear())];
-    m.onBeforeCompile = sh => { sh.uniforms.vkM = { value: mk }; sh.uniforms.vkC = { value: cols };
-      sh.fragmentShader = 'uniform sampler2D vkM; uniform vec3 vkC[7];\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+    m.onBeforeCompile = sh => { sh.uniforms.vkM = { value: mk }; sh.uniforms.vkC = { value: cols }; sh.uniforms.vkG = { value: pal.glut || 0 };
+      sh.fragmentShader = 'uniform sampler2D vkM; uniform vec3 vkC[7]; uniform float vkG;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
         float vkH;   // Hautanteil: leuchtet nachts etwas wärmer nach
         { vec3 k = smoothstep(vec3(.25), vec3(.75), texture2D(vkM, vUv).rgb), n = 1. - k;   // Würfelecken der Maske → Farben
           diffuseColor.rgb *= vkC[0] * (n.r * n.g * n.b + k.r * k.g * k.b) + vkC[1] * k.r * n.g * n.b + vkC[2] * n.r * k.g * n.b + vkC[3] * n.r * n.g * k.b + vkC[4] * k.r * k.g * n.b + vkC[5] * n.r * k.g * k.b + vkC[6] * k.r * n.g * k.b; vkH = k.r * n.g * n.b; }`)
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * (.24 + vkH * vec3(.2, .13, .08));'); };
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * (.24 + vkH * (vec3(.2, .13, .08) + vkG));'); };
     m.customProgramCacheKey = () => 'zotik-volk'; return m;
   }
   function toon(s, pal) {

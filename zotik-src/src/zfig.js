@@ -4,7 +4,7 @@
    - Sonderhaltungen werden vom Gerüst übertragen (Gelenkdrehung relativ zum Körper → gleiche Drehung am Knochen),
    - Schal, Schwert in der Hand und Schwert am Rücken wandern an die Knochen des Modells.
    Kein Gameplay: Kollision, Trefferzonen und Tempo hängen weiter am Gerüst. */
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './glb.js';
 import { SkeletonUtils } from 'three/examples/jsm/utils/SkeletonUtils.js';
 const skClone = o => SkeletonUtils.clone(o);
 

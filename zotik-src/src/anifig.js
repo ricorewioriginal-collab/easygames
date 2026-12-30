@@ -2,7 +2,7 @@
 // mit Cel-Shading, Kontur und Ausstattung nach den Master-Sheets (Mira, Lyra, Nia, Rovan, Professorium) – abgewandelt, aber erkennbar.
 // Haare, Kleidung und Iris sind in den Modellen hell-grau und werden je Figur eingefärbt. Bewegt wird prozedural (Stehen, Gehen, Laufen, Zuschlagen).
 // Bis ein Modell geladen ist (oder ohne Netz) bleibt die gebaute Figur sichtbar – nichts hängt davon ab.
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './glb.js';
 
 export function createAniFig({ T, G, TOUCH }) {
   const files = {}, load = k => files[k] || (files[k] = new Promise((res, rej) => new GLTFLoader().load('models/' + k + '.glb', res, null, rej)));
