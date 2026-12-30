@@ -8,15 +8,17 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { SkeletonUtils } from 'three/examples/jsm/utils/SkeletonUtils.js';
 const skClone = o => SkeletonUtils.clone(o);
 
+const NEW = !/[?&]zf1\b/.test(location.search);   // neues Eigenbau-Modell (tools/zotik-rig), ?zf1 = altes Sketchfab-Modell
+
 export function createZFig({ T }) {
   let file = null;
-  const load = () => file || (file = new Promise((res, rej) => new GLTFLoader().load('models/zf/zotik.glb', res, null, rej)));
+  const load = () => file || (file = new Promise((res, rej) => new GLTFLoader().load(NEW ? 'models/zf/zotik2.glb' : 'models/zf/zotik.glb', res, null, rej)));
   const _q = new T.Quaternion(), _q2 = new T.Quaternion(), _m = new T.Matrix4(), _inv = new T.Matrix4(), _s = new T.Vector3(), _p = new T.Vector3();
 
   /* Fellton aus dem Editor: nur kräftig orange Texel (Fell) werden umgefärbt, Weste, Augen und helles Fell bleiben */
   const FUR = { value: new T.Vector3(1, 1, 1) }, FUR0 = new T.Color(0xff8a22).convertSRGBToLinear(), _c = new T.Color();
   function furTint(o) {
-    const m = o.material = o.material.clone();
+    const m = o.material = o.material.clone(); if (NEW) { m.onBeforeCompile = sh => { sh.uniforms.uFur = FUR; sh.fragmentShader = 'uniform vec3 uFur;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  { vec3 c = diffuseColor.rgb; float k = smoothstep(.25, .5, c.r - c.b) * step(c.g, c.r * .6) * step(.35, c.r); diffuseColor.rgb = mix(c, min(c * uFur, vec3(1.)), k); }'); }; return; }
     m.onBeforeCompile = sh => { sh.uniforms.uFur = FUR; sh.fragmentShader = 'uniform vec3 uFur;\n' + sh.fragmentShader.replace('#include <map_fragment>',
       '#include <map_fragment>\n  { vec3 c = diffuseColor.rgb; float k = smoothstep(.25, .5, c.r - c.b) * step(c.g, c.r); diffuseColor.rgb = mix(c, min(c * uFur, vec3(1.)), k);'
       /* Master Sheet: Fell leuchtend orange (nicht rot), helle Partien (Brust, Schnauze, Schweifspitze) warmes Cremeweiß statt Blaugrau */
@@ -36,13 +38,13 @@ export function createZFig({ T }) {
       for (const c of g.animations) { const a = mixer.clipAction(c); a.play(); a.setEffectiveWeight(c.name === 'Idle' ? 1 : 0); act[c.name] = a; }
       mixer.update(.4); m.updateMatrixWorld(true);
       /* Größe: Fußsohle auf 0, Kopf auf die Gerüsthöhe */
-      let lo = 1e9, hi = -1e9; m.traverse(o => { if (o.isBone) { o.getWorldPosition(_p); lo = Math.min(lo, _p.y); hi = Math.max(hi, _p.y); } });
-      const k = height / ((hi - lo) * 1.12); zg.scale.setScalar(k); zg.position.y = -lo * k;
+      let lo = 1e9, hi = -1e9; m.traverse(o => { if (o.isBone && !/Ear|Scarf|Tail/.test(o.name)) { o.getWorldPosition(_p); lo = Math.min(lo, _p.y); hi = Math.max(hi, _p.y); } });
+      const k = height / ((hi - lo) * (NEW ? 1.85 : 1.12)); zg.scale.setScalar(k); zg.position.y = -lo * k;
       f.body.add(zg); zg.updateMatrixWorld(true);
       /* Hüfte mittig über das Gerüst (das Modell steht im Original etwas vor seinem Ursprung) */
       if (bones.Hips) { const hp = f.body.worldToLocal(bones.Hips.getWorldPosition(_p)); zg.position.x -= hp.x; zg.position.z -= hp.z - .02; zg.updateMatrixWorld(true); }
       /* altes Fuchs-Aussehen ausblenden (Gerüst bleibt), Schal/Schwerter behalten */
-      const keep = new Set([f.handSword, f.backSword, f.scarf]), hide = [];
+      const keep = new Set(NEW ? [f.handSword, f.backSword] : [f.handSword, f.backSword, f.scarf]), hide = [];
       f.body.traverse(o => { if (o === zg) return; for (let p = o; p; p = p.parent) if (keep.has(p) || p === zg) return; if (o.isMesh || o.isInstancedMesh || o.isPoints) hide.push(o); });
       /* Bezug: Lage jedes Knochens im Modellraum bei Ruhehaltung (Arme hängen, wie das Gerüst bei Drehung 0) */
       const MAP = [[f.arms[1], 'LeftArm'], [f.arms[0], 'RightArm'], [f.legs[1], 'LeftUpLeg'], [f.legs[0], 'RightUpLeg'], [f.head, 'Head']].filter(q => q[0] && bones[q[1]]);
@@ -52,12 +54,12 @@ export function createZFig({ T }) {
       const pin = (o, b, s) => { if (!o || !bones[b]) return; o.scale.multiplyScalar(s || 1); bones[b].attach(o); };
       f.body.updateMatrixWorld(true);
       /* Schalwulst am Hals (grün wie im Master Sheet), das Tuch hängt hinten */
-      if (bones.Neck && f.mats && f.mats.GR) { const n = f.body.worldToLocal(bones.Neck.getWorldPosition(_p)), ring = new T.Group();
+      if (!NEW && bones.Neck && f.mats && f.mats.GR) { const n = f.body.worldToLocal(bones.Neck.getWorldPosition(_p)), ring = new T.Group();
         const t = new T.Mesh(new T.TorusGeometry(.17, .07, 8, 20), f.mats.GR); t.rotation.x = Math.PI / 2 - .25; t.castShadow = true; ring.add(t);
         const kn = new T.Mesh(new T.SphereGeometry(.075, 10, 8), f.mats.GR); kn.position.set(.06, -.05, .14); kn.scale.set(1, .85, .8); ring.add(kn);
         ring.position.set(n.x, n.y - .07, n.z + .01); f.body.add(ring); f.body.updateMatrixWorld(true); bones.Neck.attach(ring);
       } pin(f.handSword, 'LeftHand'); pin(f.backSword, 'Spine2');
-      const Z = { fur: FUR, scOff: f.scarf && bones.Neck ? new T.Vector3(-.1, -.02, -.16) : null, zg, mixer, act, bones, MAP, ref, hide, w: 0, wl: 0, spd: 0, on: true };
+      const Z = { fur: FUR, scOff: !NEW && f.scarf && bones.Neck ? new T.Vector3(-.1, -.02, -.16) : null, zg, mixer, act, bones, MAP, ref, hide, w: 0, wl: 0, spd: 0, on: true };
       f.zf = Z; return Z;
     });
   }
