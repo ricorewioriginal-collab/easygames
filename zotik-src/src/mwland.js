@@ -187,43 +187,43 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       const K = kit(b), S = 0xece4d4;
       b.tmap = { 0xece4d4: 'marble', 0xd8d0c0: 'marble', 0xd8ccb4: 'stone', 0xc8bca4: 'stone', 0x6a5a44: 'bark', 0x3a3428: 'bark', 0x9a7a5a: 'rock' };
       // Agora: Säulenhalle (Stoa), Brunnen, Amphoren
-      b.box(-16, 0, -15, 22, 4.5, .8, 0xd8d0c0, { solid: 1 }); b.box(-16, 4.5, -13, 23, .5, 5, S); for (let i = 0; i < 9; i++) b.cyl(-26 + i * 2.5, 0, -11, .35, 4.5, S, { solid: 1 });
-      b.cyl(14, 0, -4, 1.8, .7, S, { solid: 1 }); b.cyl(14, .7, -4, .35, 1.6, S); K.water(14, -4, 1.55, 0x6ab8e8, .68);
-      for (const [x, z] of [[-12, -1], [20, -12], [-22, 1]]) for (let i = 0; i < 3; i++) { b.sph(x + i * .8, .55, z, .35, .55, .35, 0xc06a2a); b.cyl(x + i * .8, 1.05, z, .14, .3, 0x1a1410); } b.addCol(-11.2, -1, 1.4); b.addCol(20.8, -12, 1.4); b.addCol(-21.2, 1, 1.4);
+      b.teil('stoa', -16, -13, {}, () => { b.box(-16, 0, -15, 22, 4.5, .8, 0xd8d0c0, { solid: 1 }); b.box(-16, 4.5, -13, 23, .5, 5, S); for (let i = 0; i < 9; i++) b.cyl(-26 + i * 2.5, 0, -11, .35, 4.5, S, { solid: 1 }); });
+      b.teil('brunnen', 14, -4, { s: .95 }, () => { b.cyl(14, 0, -4, 1.8, .7, S, { solid: 1 }); b.cyl(14, .7, -4, .35, 1.6, S); K.water(14, -4, 1.55, 0x6ab8e8, .68); });
+      for (const [x, z] of [[-12, -1], [20, -12], [-22, 1]]) b.teil('amphoren', x + .8, z, {}, () => { for (let i = 0; i < 3; i++) { b.sph(x + i * .8, .55, z, .35, .55, .35, 0xc06a2a); b.cyl(x + i * .8, 1.05, z, .14, .3, 0x1a1410); } }); b.addCol(-11.2, -1, 1.4); b.addCol(20.8, -12, 1.4); b.addCol(-21.2, 1, 1.4);
       // Arena der Prüfungen: Rund mit Rängen, Tor im Süden
       const AX = 30, AZ = -46, AR = 12.5;
-      for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; if (Math.abs(Math.sin(a)) < .42 && Math.cos(a) > 0) continue; const x = AX + Math.sin(a) * AR, z = AZ + Math.cos(a) * AR;
+      b.teil('arena', AX, AZ, {}, () => { for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; if (Math.abs(Math.sin(a)) < .42 && Math.cos(a) > 0) continue; const x = AX + Math.sin(a) * AR, z = AZ + Math.cos(a) * AR;
         b.box(x, 0, z, 3.2, 3.4, 1.4, 0xd8ccb4, { ry: a, solid: 1 }); b.box(AX + Math.sin(a) * (AR + 1.6), 0, AZ + Math.cos(a) * (AR + 1.6), 3.4, 4.8, 1.6, 0xc8bca4, { ry: a }); }
       const fl = mk(new T.CircleGeometry(AR - .5, 32), M(0xe0cc98, { r: 1 }), AX, .04, AZ, 1, 1, 1, false); fl.rotation.x = -Math.PI / 2; b.g.add(fl);
-      for (const s of [-1, 1]) { b.cyl(AX + s * 4.4, 0, AZ + AR + .2, .6, 6, S, { solid: 1 }); b.cone(AX + s * 4.4, 6, AZ + AR + .2, .9, 1.4, 0xd8b040); } b.box(AX, 6, AZ + AR + .2, 10, .7, 1, S);
+      for (const s of [-1, 1]) { b.cyl(AX + s * 4.4, 0, AZ + AR + .2, .6, 6, S, { solid: 1 }); b.cone(AX + s * 4.4, 6, AZ + AR + .2, .9, 1.4, 0xd8b040); } b.box(AX, 6, AZ + AR + .2, 10, .7, 1, S); });
       // Garten der Hesperiden: goldener Apfelbaum, schlafender Drache Ladon, Heckenrund
-      K.tree(-32, -40, 1.4, 0x6a5a44, 0x5a8a3a, { fruit: 0xffc830, glowF: 1.2, n: 4 });
+      b.teil('goldbaum', -32, -40, {}, () => K.tree(-32, -40, 1.4, 0x6a5a44, 0x5a8a3a, { fruit: 0xffc830, glowF: 1.2, n: 4 })); b.glow(0xffc860, 5, -32, 5, -40, .35);
       const ld = A.creature('schlange', 0xb0a040, 1.9); ld.position.set(-29.5, b.h(-29.5, -40), -40); ld.rotation.y = 1.2; b.addCol(-29.5, -40, 1.4);
-      for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; if (Math.sin(a) > .75) continue; b.ico(-32 + Math.sin(a) * 11.5, .7, -40 + Math.cos(a) * 11.5, 1.1, .95, 1.1, 0x3a6a2a, { solid: 1 }); }
+      { const L = []; for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; if (Math.sin(a) <= .75) L.push([-32 + Math.sin(a) * 11.5, -40 + Math.cos(a) * 11.5, 1, a]); } b.viele('hecke', L, (x, z) => b.ico(x, .7, z, 1.1, .95, 1.1, 0x3a6a2a, { solid: 1 })); }
       // Höhle von Nemea
-      K.cliff([[46, -12, 3.6, 4.6], [45, -22, 3.4, 4.2], [50, -17, 3, 5]], 0x9a7a5a); b.box(43.2, 0, -17, .2, 2.8, 2.8, 0x14100c, { cast: false });
+      K.cliff([[46, -12, 3.6, 4.6], [45, -22, 3.4, 4.2], [50, -17, 3, 5]], 0x9a7a5a); b.teil('hoehle', 42.6, -17, { ry: -Math.PI / 2 }, () => b.box(43.2, 0, -17, .2, 2.8, 2.8, 0x14100c, { cast: false }));
       // Sumpf von Lerna: Schilf, abgestorbene Bäume
-      for (let i = 0; i < 24; i++) b.cyl(-22 + Math.sin(i * 2.3) * 10, 0, -74 + Math.cos(i * 1.7) * 8, .05, 1.4, 0x6a8a3a, { lo: 1, cast: false });
-      for (const [x, z] of [[-34, -66], [-10, -82], [-30, -84]]) { b.cyl(x, 0, z, .3, 3.4, 0x3a3428, { solid: 1 }); const br = b.cyl(x + .5, 2.6, z, .1, 1.6, 0x3a3428, { lo: 1 }); br.rotation.z = -.7; }
+      b.viele('schilf', Array.from({ length: 24 }, (_, i) => [-22 + Math.sin(i * 2.3) * 10, -74 + Math.cos(i * 1.7) * 8, 1.1, i]), (x, z) => b.cyl(x, 0, z, .05, 1.4, 0x6a8a3a, { lo: 1, cast: false }));
+      b.viele('totbaum', [[-34, -66, 1.2], [-10, -82, 1.1, 2], [-30, -84, 1.3, 4]], (x, z) => { b.cyl(x, 0, z, .3, 3.4, 0x3a3428, { solid: 1 }); const br = b.cyl(x + .5, 2.6, z, .1, 1.6, 0x3a3428, { lo: 1 }); br.rotation.z = -.7; });
       // Tempel des Zeus: Stufenbau, zwei Säulenreihen, Giebel, Statue
-      const TZ = -82; b.box(10, 0, TZ, 22, 1, 12, S, { solid: 1 }); b.box(10, 1, TZ, 20, .5, 10.4, S);
+      const TZ = -82; b.teil('tempel', 10, TZ, {}, () => { b.box(10, 0, TZ, 22, 1, 12, S, { solid: 1 }); b.box(10, 1, TZ, 20, .5, 10.4, S);
       for (let i = 0; i < 7; i++) for (const dz of [-4.2, 4.2]) b.cyl(1.4 + i * 2.85, 1.5, TZ + dz, .5, 6, S);
       b.box(10, 7.5, TZ, 21, .9, 11, S); const pd = b.cone(10, 8.4, TZ, 1, 2.6, S, { lo: 1 }); pd.rotation.y = Math.PI / 4; pd.scale.set(10.8, 2.6, 6.2);
-      b.box(10, 1.5, TZ - 2, 1.4, 4, 1.4, 0xe8dca0, { mat: { m: .6, r: .3 } }); b.sph(10, 6, TZ - 2, .7, .8, .7, 0xe8dca0, { mat: { m: .6, r: .3 } });
+      b.box(10, 1.5, TZ - 2, 1.4, 4, 1.4, 0xe8dca0, { mat: { m: .6, r: .3 } }); b.sph(10, 6, TZ - 2, .7, .8, .7, 0xe8dca0, { mat: { m: .6, r: .3 } }); });
       // Augiasstall: lange Stallgebäude, Mist, zwei Flussläufe mit Dämmen
-      for (const z of [-2, 8]) b.box(-80, 0, z, 18, 3.4, 5, 0x8a6a4a, { solid: 1, tex: 'wood' }); for (const z of [-2, 8]) b.box(-80, 3.4, z, 19, .4, 6, 0x6a4a2a, { tex: 'roof' });
+      for (const z of [-2, 8]) b.teil('stall', -80, z, {}, () => { b.box(-80, 0, z, 18, 3.4, 5, 0x8a6a4a, { solid: 1, tex: 'wood' }); b.box(-80, 3.4, z, 19, .4, 6, 0x6a4a2a, { tex: 'roof' }); });
       for (let i = 0; i < 12; i++) b.ico(-90 + i * 1.8, .1, 3 + (i % 3) - 1, .9, .4, .7, 0x5a4a2a, { cast: false });
       for (const [x, z] of [[-92, -12], [-64, -14]]) { b.box(x, 0, z, 6, 1.4, 1.4, 0x8a7a64, { tex: 'stone', solid: 1 }); }
       // Stymphalischer See: dunkles Ufer, tote Bäume, eherne Klappern auf einem Felsen
-      for (let i = 0; i < 9; i++) { const a = i * .7; b.cyl(70 + Math.cos(a) * 12, 0, -90 + Math.sin(a) * 9, .25, 4 + (i % 3), 0x3a2a1a, { lo: 1, solid: 1, tex: 'bark' }); }
+      b.viele('totbaum', Array.from({ length: 9 }, (_, i) => [70 + Math.cos(i * .7) * 12, -90 + Math.sin(i * .7) * 9, 1 + (i % 3) * .25, i * 2]), (x, z, i) => b.cyl(x, 0, z, .25, 4 + (i % 3), 0x3a2a1a, { lo: 1, solid: 1, tex: 'bark' }));
       b.ico(74, .5, -82, 2.6, 1.6, 2.2, 0x7a6a58, { solid: 1 }); for (const s of [-1, 1]) b.cyl(74 + s * .5, 2.1, -82, .35, .12, 0xc8902a, { mat: { m: .9, r: .2 }, cast: false });
       // Erymanthos: verschneiter Berghang mit Felsen und Kiefern
       K.cliff([[-80, -104, 5, 9], [-66, -110, 5, 10], [-56, -100, 4, 7]], 0xd8dce4); for (let i = 0; i < 8; i++) b.ico(-74 + Math.cos(i) * 8, .1, -96 + Math.sin(i) * 6, 1.4, .3, 1.4, 0xf4f8ff, { cast: false });
       // Heiliger Hain der Artemis: Rundtempel mit Säulen, goldener Altar
-      for (let i = 0; i < 8; i++) { const a = i * .785; b.cyl(78 + Math.cos(a) * 5, 0, -22 + Math.sin(a) * 5, .45, 5, 0xf0ece0, { solid: 1, tex: 'marble' }); }
-      b.cyl(78, 5, -22, 6, .6, 0xe8e4d8, { tex: 'marble' }); b.cone(78, 5.6, -22, 6.4, 2, 0xc8b070, { tex: 'roof' }); b.box(78, 0, -22, 1.6, 1, 1, 0xd8b040, { mat: { m: .9, r: .3 }, solid: 1 }); b.glow(0xffe8a0, 5, 78, 1.6, -22, .5);
+      b.teil('rundtempel', 78, -22, {}, () => { for (let i = 0; i < 8; i++) { const a = i * .785; b.cyl(78 + Math.cos(a) * 5, 0, -22 + Math.sin(a) * 5, .45, 5, 0xf0ece0, { solid: 1, tex: 'marble' }); }
+      b.cyl(78, 5, -22, 6, .6, 0xe8e4d8, { tex: 'marble' }); b.cone(78, 5.6, -22, 6.4, 2, 0xc8b070, { tex: 'roof' }); b.box(78, 0, -22, 1.6, 1, 1, 0xd8b040, { mat: { m: .9, r: .3 }, solid: 1 }); }); b.glow(0xffe8a0, 5, 78, 1.6, -22, .5);
       // Tainaron: Felsentor zur Unterwelt mit rotem Glühen
-      K.cliff([[-8, -126, 4, 8], [8, -126, 4, 8]], 0x4a3a3a); K.arch(0, -124, 6, 5.4, 0x3a2a2a, 0, 1.2); b.box(0, 0, -125, 5.4, 5.2, .2, 0x0a0404, { cast: false }); b.glow(0xff3a1a, 9, 0, 2.4, -123.6, .5);
+      K.cliff([[-8, -126, 4, 8], [8, -126, 4, 8]], 0x4a3a3a); b.teil('unterwelt', 0, -124, {}, () => K.arch(0, -124, 6, 5.4, 0x3a2a2a, 0, 1.2)); b.box(0, 0, -125, 5.4, 5.2, .2, 0x0a0404, { cast: false }); b.glow(0xff3a1a, 9, 0, 2.4, -123.6, .5);
     },
     meer(b, w, A) {
       const K = kit(b);
@@ -610,34 +610,34 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       const K = kit(b), S = 0xeae6de, B2 = 0x3a5aa8;
       b.tmap = { 0xeae6de: 'stone', 0xd8d0c0: 'plaster', 0x6a4a2a: 'wood', 0x5a3a22: 'wood', 0x8a8a8e: 'rock', 0x8a8a90: 'rock', 0x8a6a3a: 'wood' };
       // Burg Camelot: Ringmauer mit Torhaus, Ecktürme, Bergfried mit Bannern
-      const Z = -80; K.wall(-20, Z, -4.5, Z, 8, 2.4, S, { cren: 1 }); K.wall(4.5, Z, 20, Z, 8, 2.4, S, { cren: 1 });
+      const Z = -80; b.teil('burg', 0, Z, {}, () => { K.wall(-20, Z, -4.5, Z, 8, 2.4, S, { cren: 1 }); K.wall(4.5, Z, 20, Z, 8, 2.4, S, { cren: 1 });
       for (const x of [-4, 4]) K.tower(x, Z + .4, 2.3, 11, S, B2, 4.6, { crown: 1 }); for (const x of [-20, 20]) K.tower(x, Z, 3, 13, S, B2, 6);
       b.box(0, 0, Z + 1.25, 3.4, 5, .1, 0x3a2a1a, { cast: false }); b.box(0, 6, Z, 5.6, 1.4, 2.6, S);
       b.box(0, 0, -90, 12, 16, 8, S, { solid: 1 }); for (const x of [-6, 6]) K.tower(x, -90, 2, 20, S, B2, 5);
-      for (const x of [-6, 6]) { b.cyl(x, 25, -90, .06, 2.4, 0x5a4030, { lo: 1 }); const f = b.box(x + .5, 26.2, -90, 1, .6, .04, 0xd8b030, { cast: false }); A.sway(f, x); }
+      for (const x of [-6, 6]) { b.cyl(x, 25, -90, .06, 2.4, 0x5a4030, { lo: 1 }); const f = b.box(x + .5, 26.2, -90, 1, .6, .04, 0xd8b030, { cast: false }); A.sway(f, x); } });
       // Tafelrunde: offene Halle mit Säulen, runder Tisch, zwölf Stühle
-      for (let i = 0; i < 8; i++) { const a = i * .785; b.cyl(-14 + Math.cos(a) * 4.6, 0, -64 + Math.sin(a) * 4.6, .3, 3.6, S, { solid: 1 }); } b.cone(-14, 3.6, -64, 5.4, 2.6, B2, {});
-      b.cyl(-14, 0, -64, 2.4, .9, 0x6a4a2a, { solid: 1 }); for (let i = 0; i < 12; i++) { const a = i * .5236; b.box(-14 + Math.cos(a) * 3, 0, -64 + Math.sin(a) * 3, .5, 1.2, .5, 0x5a3a22, { ry: -a }); }
+      b.teil('halle', -14, -64, {}, () => { for (let i = 0; i < 8; i++) { const a = i * .785; b.cyl(-14 + Math.cos(a) * 4.6, 0, -64 + Math.sin(a) * 4.6, .3, 3.6, S, { solid: 1 }); } b.cone(-14, 3.6, -64, 5.4, 2.6, B2, {});
+      b.cyl(-14, 0, -64, 2.4, .9, 0x6a4a2a, { solid: 1 }); for (let i = 0; i < 12; i++) { const a = i * .5236; b.box(-14 + Math.cos(a) * 3, 0, -64 + Math.sin(a) * 3, .5, 1.2, .5, 0x5a3a22, { ry: -a }); } });
       // Kirchhof mit Kapelle und dem Schwert im Stein
-      b.box(19, 0, -51, 6, 5, 9, 0xd8d0c0, { solid: 1 }); const cr = b.cone(19, 5, -51, 1, 2.6, 0x4a4a5a, { lo: 1 }); cr.rotation.y = Math.PI / 4; cr.scale.set(4.4, 2.6, 6.6); b.box(19, 7.4, -47, 1, 2, 1, 0xd8d0c0);
-      for (let i = 0; i < 7; i++) b.box(4 + (i % 4) * 2.4, 0, -50 - (i > 3 ? 3 : 0), .7, 1 + (i % 2) * .3, .2, 0x8a8a8e);
-      b.ico(12, .6, -40, 1.6, 1.1, 1.4, 0x8a8a90, { solid: 1, mat: { r: 1 } }); b.box(12, 1.3, -40, .9, .5, .6, 0x4a4a52, { mat: { m: .7 } });
+      b.teil('kapelle', 19, -51, {}, () => { b.box(19, 0, -51, 6, 5, 9, 0xd8d0c0, { solid: 1 }); const cr = b.cone(19, 5, -51, 1, 2.6, 0x4a4a5a, { lo: 1 }); cr.rotation.y = Math.PI / 4; cr.scale.set(4.4, 2.6, 6.6); b.box(19, 7.4, -47, 1, 2, 1, 0xd8d0c0); });
+      for (let i = 0; i < 7; i++) { const x = 4 + (i % 4) * 2.4, z = -50 - (i > 3 ? 3 : 0); b.teil('grab', x, z, { ry: (i % 3 - 1) * .12 }, () => b.box(x, 0, z, .7, 1 + (i % 2) * .3, .2, 0x8a8a8e)); }
+      b.teil('schwertstein', 12, -40, {}, () => { b.ico(12, .6, -40, 1.6, 1.1, 1.4, 0x8a8a90, { solid: 1, mat: { r: 1 } }); b.box(12, 1.3, -40, .9, .5, .6, 0x4a4a52, { mat: { m: .7 } }); });
       const sw = b.box(12, 1.8, -40, .12, 1.6, .04, 0xd8e0ea, { mat: { m: .95, r: .15 } }); b.box(12, 2.6, -40, .7, .1, .1, 0xd8b030, { mat: { m: .9, r: .3 } }); b.box(12, 2.75, -40, .07, .4, .07, 0x4a2a1a); b.glow(0xd8e8ff, 3, 12, 2.2, -40, .5); A.sword = sw;
       // Turnierplatz: Schranke, Tribüne, Zelte mit Wimpeln
-      b.box(34, 0, -26, 12, 1.2, .3, 0x8a6a3a, { solid: 1 }); for (let i = 0; i < 3; i++) b.box(34, i * .9, -36.5 - i * 1.1, 16, .9, 1.2, i % 2 ? 0x2a4a8a : 0x8a2a2a, { solid: i === 0 });
+      b.teil('schranke', 34, -26, {}, () => b.box(34, 0, -26, 12, 1.2, .3, 0x8a6a3a, { solid: 1 })); b.teil('tribuene', 34, -36.5, {}, () => { for (let i = 0; i < 3; i++) b.box(34, i * .9, -36.5 - i * 1.1, 16, .9, 1.2, i % 2 ? 0x2a4a8a : 0x8a2a2a, { solid: i === 0 }); });
       for (const [x, z, c] of [[24, -18, 0xc83a2a], [44, -18, 0x2a5ac8], [46, -30, 0xd8b040]]) K.tent(x, z, 2.4, 2.8, c, { flag: c });
       // See von Avalon: Nebelinsel mit Apfelbäumen
       b.ico(-32, -.4, -52, 4, 1.6, 4, 0x4a7a3a); K.tree(-32, -52, .7, 0x5a4030, 0x5a8a3a, { fruit: 0xd84a2a, n: 2 }); A.mist(-32, -50, 9);
       // Merlins Steinkreis: Trilithen
-      for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, x = -30 + Math.sin(a) * 10, z = -10 + Math.cos(a) * 10; if (Math.cos(a) > .9) continue; b.box(x, 0, z, 1.4, 3.6, .9, 0x8a8a8e, { ry: a, solid: 1 }); if (i % 2 === 0) b.box(x + Math.cos(a) * 1.1, 3.6, z - Math.sin(a) * 1.1, 3.2, .7, 1, 0x8a8a8e, { ry: a }); }
+      for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, x = -30 + Math.sin(a) * 10, z = -10 + Math.cos(a) * 10; if (Math.cos(a) > .9) continue; b.teil(i % 2 ? 'menhir' : 'trilith', x, z, { ry: a }, () => { b.box(x, 0, z, 1.4, 3.6, .9, 0x8a8a8e, { ry: a, solid: 1 }); if (i % 2 === 0) b.box(x + Math.cos(a) * 1.1, 3.6, z - Math.sin(a) * 1.1, 3.2, .7, 1, 0x8a8a8e, { ry: a }); }); }
       // Michaelsberg: Felskuppe mit Riesenhöhle, Knochen und Feuerstelle
       K.cliff([[90, -20, 7, 9], [86, -4, 5, 6], [92, -10, 4, 11], [70, -26, 4, 5], [84, -30, 5, 7]], 0x7a746a);
       b.ico(88, 0, -12, 3.2, 3.6, 2, 0x1a1612, { cast: false }); for (let i = 0; i < 6; i++) b.box(72 + (i % 3) * 2.2, .1, -8 - (i > 2 ? 3 : 0), 1.4, .22, .22, 0xe8e0c8, { ry: i, cast: false });
       for (let i = 0; i < 6; i++) b.box(78 + Math.cos(i) * 1.1, 0, -16 + Math.sin(i) * 1.1, .4, .4, .4, 0x5a5a5e); b.glow(0xff8a30, 5, 78, 1, -16, .9); A.fire(78, -16, 1);
       // Berg Badon: Sachsenlager mit Palisade, dunklen Zelten und Bannern; gegenüber Artus' Banner
-      K.fence(-18, 60, 18, 60, 0x4a3420); K.fence(-18, 60, -18, 44, 0x4a3420); K.fence(18, 60, 18, 44, 0x4a3420);
+      b.reihe('palisade', 3, [[-18, 60, 18, 60], [-18, 60, -18, 44], [18, 60, 18, 44]], q => K.fence(...q, 0x4a3420));
       for (const [x, z, c] of [[-10, 56, 0x5a4a3a], [0, 58, 0x3a3a2e], [10, 56, 0x5a4a3a]]) K.tent(x, z, 2.6, 3, c, { flag: 0xd8d0b0 });
-      for (const x of [-12, 12]) { b.cyl(x, 0, 36, .07, 4.6, 0x5a4030, { lo: 1 }); const f = b.box(x + .55, 4, 36, 1.1, 1.4, .04, 0x3a5aa8, { cast: false }); A.sway(f, x); b.sph(x + .55, 4, 36.03, .3, .3, .02, 0xf0f0f0, { cast: false }); }
+      for (const x of [-12, 12]) b.teil('banner', x, 36, { mat: K => ({ plane: K.std(0x1030a8, { roughness: .9, side: T.DoubleSide }) }) }, () => { b.cyl(x, 0, 36, .07, 4.6, 0x5a4030, { lo: 1 }); const f = b.box(x + .55, 4, 36, 1.1, 1.4, .04, 0x3a5aa8, { cast: false }); A.sway(f, x); b.sph(x + .55, 4, 36.03, .3, .3, .02, 0xf0f0f0, { cast: false }); });
       // Brocéliande: alte Eichen, Merlins Weißdorn und der Felsen der Nimue
       for (let i = 0; i < 9; i++) { const a = i * .7, r = 7 + (i % 3) * 3; K.tree(-76 + Math.cos(a) * r, -84 + Math.sin(a) * r, 1.15 + (i % 2) * .3, 0x3a2a1a, 0x2a4a2a, { n: 4 }); }
       b.ico(-76, 1.4, -84, 2.6, 2.8, 2.2, 0x6a6a72, { solid: 1, tex: 'rock' }); K.tree(-73, -82, .7, 0x6a5a4a, 0xe8e0f0, { n: 3 }); b.glow(0xb8a0ff, 4, -76, 2.6, -84, .8); A.mist(-76, -84, 12);
@@ -645,8 +645,8 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       b.ico(-84, 0, -28, 7, 4.2, 6, 0x3a6a2a, { solid: 1, tex: 'grass' }); b.ico(-80, .6, -23.5, 1.8, 2, .6, 0x14180e, { cast: false });
       b.cyl(-76, 0, -22, .07, 2, 0x5a4030, { lo: 1 }); b.box(-75.8, 1.9, -22, .9, .6, .08, 0x2a6a3a, { mat: { m: .8, r: .3 } });
       // Gralskapelle: kleine Kapelle mit leuchtendem Kelch
-      b.box(72, 0, -96, 7, 5.4, 8, 0xc8c0b0, { solid: 1 }); K.tower(72, -100, 1.4, 9, 0xc8c0b0, 0x8a6a3a, 3.4);
-      for (let i = 0; i < 3; i++) b.box(70 + i * 2, 0, -91.9, 1.2, 3 + (i === 1) * .8, .1, 0x3a2a1a, { cast: false });
+      b.teil('gralskapelle', 72, -96, {}, () => { b.box(72, 0, -96, 7, 5.4, 8, 0xc8c0b0, { solid: 1 }); K.tower(72, -100, 1.4, 9, 0xc8c0b0, 0x8a6a3a, 3.4);
+      for (let i = 0; i < 3; i++) b.box(70 + i * 2, 0, -91.9, 1.2, 3 + (i === 1) * .8, .1, 0x3a2a1a, { cast: false }); });
       b.box(72, 0, -88, 1.6, 1, .9, 0xd8d0c0); b.cyl(72, 1, -88, .25, .5, 0xffd860, { mat: { m: .9, r: .2, e: 0xffb020, ei: 1.6 } }); b.glow(0xfff0b0, 3, 72, 2, -88, .7);
     }
   };

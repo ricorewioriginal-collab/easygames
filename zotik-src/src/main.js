@@ -3703,12 +3703,13 @@ function castleLook(n,c,x,y,z,ry,rad){const D=CDR[n];if(!D)return;const g=new T.
   top()}
 function castleSite(n){const c=CST[n];if(!c||!WLD||!WLD.mw||MP.on)return;const w=WLD.mw,R0=w.R||58,cz0=w.cz??-36,rad=c.k==='castle'?8.4:5.4,rr=mul32(n*97+5);
   const poi=[[0,12],...(w.npcs||[]).map(d=>[d.x,d.z]),...(w.chests||[]),w.key?[w.key[0],w.key[1]]:[0,-999]];for(const m of w.ms||[]){for(const q of m.pts||[])poi.push([q[0],q[1]]);if(m.at)poi.push(m.at)}
+  const frei=LOOKN[n]&&LOOKN[n].frei?(x,z)=>Math.abs(x)<rad+9&&z<16&&z>cz0-R0*.45:null;   /* Blickachse vom Welttor zum Wahrzeichen bleibt frei */
   /* zwei Durchgänge: streng, dann mit etwas mehr Hang und engerem Rand (große Areal-Welten fanden sonst keinen Platz) */
-  let best=null;for(let t=0;t<1600&&!best;t++){const lax=t>=500,a=rr()*6.283,d=R0*((lax?.25:.45)+rr()*(lax?.65:.42)),x=Math.sin(a)*d,z=cz0+Math.cos(a)*d;if(blocked(x,z))continue;const y0=hgt(x,z);let ok=true;
+  let best=null;for(let t=0;t<1600&&!best;t++){const lax=t>=500,a=rr()*6.283,d=R0*((lax?.25:.45)+rr()*(lax?.65:.42)),x=Math.sin(a)*d,z=cz0+Math.cos(a)*d;if(blocked(x,z)||frei&&frei(x,z))continue;const y0=hgt(x,z);let ok=true;
     for(let k=0;k<12&&ok;k++){const b=k/12*6.283;for(const r of [rad*.6,rad+(lax?1.6:2.5)]){const px=x+Math.cos(b)*r,pz=z+Math.sin(b)*r;if(blocked(px,pz)||Math.abs(hgt(px,pz)-y0)>(lax?2.2:1.4))ok=false}}
     if(ok&&poi.some(p=>Math.hypot(p[0]-x,p[1]-z)<rad+(lax?5:7)))ok=false;if(ok&&COL.some(q=>Math.hypot(q.x-x,q.z-z)<q.r+rad+1))ok=false;if(ok)best=[x,z,y0]}
   /* Rückfall: Raster absuchen und den flachsten freien Platz nehmen */
-  if(!best&&!c.at){let sc=3.6;for(let x=-R0;x<=R0;x+=4)for(let z=cz0-R0;z<=cz0+R0;z+=4){if(blocked(x,z)||Math.hypot(x,z)<14)continue;const y0=hgt(x,z);let mx=0,ok=true;
+  if(!best&&!c.at){let sc=3.6;for(let x=-R0;x<=R0;x+=4)for(let z=cz0-R0;z<=cz0+R0;z+=4){if(blocked(x,z)||Math.hypot(x,z)<14||frei&&frei(x,z))continue;const y0=hgt(x,z);let mx=0,ok=true;
       for(let k=0;k<12&&ok;k++){const b=k/12*6.283;for(const r of [rad*.6,rad+1.4]){const px=x+Math.cos(b)*r,pz=z+Math.sin(b)*r;if(blocked(px,pz))ok=false;else mx=Math.max(mx,Math.abs(hgt(px,pz)-y0))}}
       if(!ok||mx>=sc||poi.some(p=>Math.hypot(p[0]-x,p[1]-z)<rad+1.8)||COL.some(q=>q.r>1.2&&Math.hypot(q.x-x,q.z-z)<q.r+rad+.5))continue;{const r2=Math.atan2(-x,cz0-z)+Math.PI,ex=x+Math.sin(r2)*(rad+3),ez=z+Math.cos(r2)*(rad+3);if(blocked(ex,ez)||blocked(x+Math.sin(r2)*(rad+5.5),z+Math.cos(r2)*(rad+5.5))||Math.abs(hgt(ex,ez)-y0)>1.2)continue}sc=mx;best=[x,z,y0]}}
   if(c.at)best=[c.at[0],c.at[1]-rad-.6,0];if(!best)return;const [x,z,y]=best,ry=c.at?0:Math.atan2(-x,cz0-z)+Math.PI,fx=Math.sin(ry),fz=Math.cos(ry);   // Tor zeigt zur Weltmitte; Notre-Dame: Hauptportal der Kathedrale

@@ -182,6 +182,7 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
       nat.push(o); }
     for (const n in bl) BR.kit.viele(g, n, bl[n]);
     if (nat.length) C.NAT.place(g, nat, C.natOpt || { glow: .06 }); }
+  if (C.requis) { const RQ = C.requis, rl = {}; for (const l of [wz, kb, kk]) for (let i = l.length - 1; i >= 0; i--) { const q = l[i], e = RQ.k[q.k]; if (!e) continue; l.splice(i, 1); (rl[e[0]] = rl[e[0]] || []).push([q.x, q.y, q.z, q.h ? q.h / e[1] : q.s || 1, q.ry]); } for (const n in rl) RQ.kit.viele(g, n, rl[n]); }   /* Requisiten durch Bauteile der Welt */
   if (KK) { KK.place(g, wz, 'wz'); KK.place(g, kb, 'kb'); KK.place(g, kk); }
   return wz.length + kb.length + kk.length;
 }

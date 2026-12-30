@@ -3,6 +3,7 @@
 //   platz: [[x, z, r]] gepflasterte Plätze   tor: [x, z, Drehung, Maß] Welttor am Ankunftsplatz   haus: { skin: Hausmodelle der Kapitelwelt (WSK), ton: Farbstich }
 //   ersatz: { Streuteil: [Bausatzteil, Maß] }   turm: Verlieseingang aus dem Bausatz   fluss: [Farbe, Leuchten]
 //   stadt: Häuser der Gassen, mauer: Gartenmauer dazwischen (Bausatzteile)
+//   requis: { Requisit aus mwdata: [Bausatzteil, dessen Höhe] }   brocken: [[Teil, Maß]] statt Felsen   frei: Blickachse vom Tor zum Wahrzeichen bleibt frei
 //   teile: [[Name, x, z, { ry, s, solid }]] freistehende Bauteile   jp: Stein der Sprungplatten [Textur, Farbe, Helligkeit]
 export const LOOK = {
   spiegel: {   /* Nachtwald unter violettem Himmel: Silber, Schwarz, Apfelrot */
@@ -22,5 +23,15 @@ export const LOOK = {
   notredame: {   /* Paris zur goldenen Stunde: Honigstein, Schieferblau, Buntglas */
     w: { ground: [0xb0a088, 0xc0b094], path: 0xd0b894, ridge: 0x7c5c6c,
       atm: { top: [.08, .16, .42], mid: [.5, .36, .5], hor: [1, .58, .28], aur: [.2, .1, .3], ms: [.7, .4, .2], gr: [.2, .16, .16], moon: 0xffd8a0, mg: [0x5c4c64, 0x3c2c44], fog: 0xb88478, fd: .005, hemi: [0xe8c8d8, 0x54404c, 1], lite: [0xffc888, 1.75], stars: 0, expo: 1.02 } },
-    boden: ['cobble', 1.7, 0xe8d8c8], stadt: ['haus1', 'haus2', 'haus3'], mauer: 'mauer', ersatz: { house: ['haus2', 1.35], lamp: ['laterne', 1.15] }, haus: { skin: 3, teile: ['haus1', 'haus2', 'haus3'], mass: [7.2, 5.4] }, brocken: [['quader', .62], ['stapel', .62]], spitze: { f: 0x7090c8, tex: 'slate', to: { s: .5, gain: 1.9 } }, licht: 0xffa848, vista: 0x7c587c, klippe: 0xc8b094, fluss: [0x061420, 0x020a10], jp: ['stone', 0xe8c89c, 1.7], tor: [0, 3.2, 0, 1], fernY: 6 }
+    boden: ['cobble', 1.7, 0xe8d8c8], stadt: ['haus1', 'haus2', 'haus3'], mauer: 'mauer', ersatz: { house: ['haus2', 1.35], lamp: ['laterne', 1.15] }, haus: { skin: 3, teile: ['haus1', 'haus2', 'haus3'], mass: [7.2, 5.4] }, brocken: [['quader', .62], ['stapel', .62]], spitze: { f: 0x7090c8, tex: 'slate', to: { s: .5, gain: 1.9 } }, licht: 0xffa848, vista: 0x7c587c, klippe: 0xc8b094, fluss: [0x061420, 0x020a10], jp: ['stone', 0xe8c89c, 1.7], tor: [0, 3.2, 0, 1], fernY: 6 },
+  camelot: {   /* Klarer Maimorgen: Smaragdwiesen, Kreideburg, Königsblau und Gold */
+    w: { ground: [0x5c9c30, 0x78b040], path: 0xc0a478, ridge: 0x4c8448,
+      atm: { top: [.04, .24, .68], mid: [.26, .56, .9], hor: [.86, .93, .96], aur: [.1, .15, .2], ms: [.3, .35, .4], gr: [.2, .32, .16], moon: 0xffffff, mg: [0x5c8c64, 0x3c6c4c], fog: 0xa8c8dc, fd: .0036, hemi: [0xd0e4ff, 0x506038, .95], lite: [0xfff0d0, 1.7], stars: 0, expo: .98 } },
+    boden: ['grass', 4.2, 0xb8ff80], frei: 1, ersatz: { flower: ['maiblume', 1.3] }, baum: { laub: [0x3c8820, 0x58a024, 0x2c7828, 0x78a828], mix: .6, glow: .04, gain: 1.05 }, turm: 1, fels: ['fels1', 0xc8d0d8], vista: 0x5c9070, klippe: 0xb8c0c4, licht: 0xffb050, weg: ['cobble', 0xd8ccb8, { s: .33, gain: 1.8, r: .8 }], hw: 2, platz: [[0, 10, 6.5], [0, -70, 8], [12, -40, 4.6]], tor: [0, 3.2, 0, 1], haus: { skin: 3, ton: [1.2, 1.2, 1.3] }, jp: ['marble', 0xd8dcf0, 1.4], fernY: 10,
+    teile: [['banner', -4.2, -14, { solid: .4 }], ['banner', 4.2, -14, { solid: .4 }], ['banner', -4.6, -62, { solid: .4 }], ['banner', 4.6, -62, { solid: .4 }], ['puppe', 27, -21, { solid: .5, ry: .5 }], ['puppe', 41, -21, { solid: .5, ry: -.6 }]] },
+  theben: {   /* Mittag an der Ägäis: Marmor, Kobaltblau, Terrakotta, Oleander */
+    w: { ground: [0xd8b078, 0xb8b060], path: 0xe8dcc0, ridge: 0xb08860,
+      atm: { top: [.01, .16, .6], mid: [.1, .46, .86], hor: [.78, .92, .94], aur: [.1, .1, .2], ms: [.3, .3, .3], gr: [.3, .26, .14], moon: 0xffffff, mg: [0x5c90b8, 0x3c6c90], fog: 0xb4d4e0, fd: .0034, hemi: [0xd8ecff, 0x806040, .95], lite: [0xffecc4, 1.75], stars: 0, expo: .95 } },
+    boden: ['sand', 1.9, 0xf8dcb4], frei: 1, baum: { laub: [0x587c30, 0x708c3c, 0x48702c, 0x84984c], mix: .55, nadel: 0x3c6838, glow: .04, gain: 1.1 }, ersatz: { column: ['saeule', 1] }, requis: { column: ['saeule', 3], column_1: ['saeule', 3], pillar_decorated: ['saeule', 3], lamp: ['laterne', 2.5], barrel_small_stack: ['amphoren', 1.2] }, turm: 1, fels: ['fels1', 0xf0dcc0], vista: 0xa08c64, klippe: 0xdcc4a0, licht: 0xff9030, weg: ['marble', 0xd0d4e4, { s: .4, gain: 1.35, r: .7 }], hw: 2, platz: [[0, 10, 6.5], [0, -5, 8], [78, -22, 8]], tor: [0, 3.2, 0, 1], jp: ['marble', 0xe0e4f8, 1.5], fernY: 4,
+    teile: [['hecke', -6.6, 14, { solid: .9 }], ['hecke', 6.6, 14, { solid: .9 }], ['saeule', -3.2, -66, { solid: .6, s: 1.3 }], ['saeule', 23.2, -66, { solid: .6, s: 1.3 }]] }
 };
