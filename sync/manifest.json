@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "74c3758c2ae1",
- "generated": "2026-12-30T08:54:16+00:00",
- "commit": "f5070a296dce3c732bb5bfd1999c1dd14da47508",
+ "version": "65179c9d3b99",
+ "generated": "2026-12-30T08:55:00+00:00",
+ "commit": "809b18880b9070049795ab58b14bbc34041959f8",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -21628,8 +21628,8 @@
   },
   {
    "p": "pestwacht/js/models.js",
-   "s": 28989,
-   "h": "4cf10d10be4a69782e0b77c860d8f9c99481d8c8629f530e38799385a28bd9a7"
+   "s": 29326,
+   "h": "c3e80607314ea296fc170b2537e7e93c91ae4a33b50e69d038a01212db66762e"
   },
   {
    "p": "pestwacht/js/panels.js",
@@ -21638,8 +21638,8 @@
   },
   {
    "p": "pestwacht/js/render.js",
-   "s": 53359,
-   "h": "30d9971537f8708af914c4391ad0dfb0b6b2c78cf031adbe5f591b3bf92f283c"
+   "s": 53178,
+   "h": "f5c04331882512286f4bc7d64de4acd154d82fd2cc11cf82f8123d35f4db5b9a"
   },
   {
    "p": "pestwacht/js/save.js",
@@ -35699,7 +35699,7 @@
   {
    "p": "sync/catalog.json",
    "s": 242588,
-   "h": "ed0f55a86bc3ca602fdb0545cbc183cd067a5e2217768b78ddfbc4af86ecdb1e"
+   "h": "0db9b42fa3eb3981ac117f0f3d8acfc3fb458852e828a3cdb502e69c3d462928"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
