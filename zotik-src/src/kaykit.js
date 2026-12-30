@@ -266,7 +266,7 @@ export function createKayKit({ T, G, TOUCH }) {
     if (on) { if (P.want !== 'Death_A') { P.want = 'Death_A'; if (P.ready) once(P, 'Death_A', .08); } return; }
     if (P.want === 'Death_A') { P.want = 'Idle_A'; P.once = null; P.cur = ''; if (P.ready && P.act.Spawn_Ground) { play(P, 'Spawn_Ground', 0); P.once = 'Spawn_Ground'; } else play(P, 'Idle_A', .1); } }
   const _v = new T.Vector3();
-  function update(dt, cam) {
+  function update(dt, cam) { stufen(dt, cam);
     let n = 0;
     for (const P of LIVE) {
       if (!P.root.parent) { if (P.ready) LIVE.delete(P); continue; }
@@ -313,11 +313,23 @@ export function createKayKit({ T, G, TOUCH }) {
           const im = new T.InstancedMesh(c === k ? o.geometry : cellGeo(o.geometry), o.material, by[c].length); im.castShadow = !TOUCH; im.receiveShadow = true;
           by[c].forEach((q, i) => { (q._h || (q._h = [])).push([im, i]); ob.position.set(q.x, q.y || 0, q.z); ob.rotation.set(0, q.ry || 0, 0); ob.scale.setScalar(q.h ? q.h / PH[k] * (q.s || 1) : q.s || 1); ob.updateMatrix(); M4.multiplyMatrices(ob.matrix, loc); im.setMatrixAt(i, M4); });
           if (by[c].some(q => q.tint)) { const cc = new T.Color(); by[c].forEach((q, i) => im.setColorAt(i, cc.set(q.tint || 0xffffff))); im.instanceColor.needsUpdate = true; }
-          im.instanceMatrix.needsUpdate = true; im.frustumCulled = c !== k; if (c !== k) cellSphere(im); par.add(im); });
+          im.instanceMatrix.needsUpdate = true; im.frustumCulled = c !== k; if (c !== k) { cellSphere(im); const fi = fernIndex(o); if (fi) { ZELLEN.add({ im, nah: im.geometry.index, fern: fi }); im.geometry.setIndex(fi); } } par.add(im); });
       }
     }).catch(e => console.warn('KayKit-Requisiten', f, e && e.message));
   }
   function cellGeo(g0) { const g = new T.BufferGeometry(); g.index = g0.index; for (const n in g0.attributes) g.setAttribute(n, g0.attributes[n]); for (const q of g0.groups) g.addGroup(q.start, q.count, q.materialIndex); if (!g0.boundingSphere) g0.computeBoundingSphere(); g.userData.bs = g0.boundingSphere; return g; }
+  /* Fernstufe für Laubkarten (Tannenzweige): jede gewölbte Karte wird zum flachen Viereck aus ihren vier Ecken. Gleiche Punkte und Instanzen, nur ein kürzerer Index (1442 → 162 Dreiecke je Baum). */
+  const ZELLEN = new Set(), FI = new Map(); let zt = 0;
+  function fernIndex(o) { const g = o.geometry; if (FI.has(g)) return FI.get(g); let r = null; const ix = g.index && g.index.array, uv = g.attributes.uv, m = o.material;
+    if (ix && uv && m && !Array.isArray(m) && (m.alphaTest > 0 || m.transparent)) { const P = Array.from({ length: uv.count }, (_, i) => i), f = x => { while (P[x] !== x) x = P[x] = P[P[x]]; return x; };
+      for (let i = 0; i < ix.length; i += 3) { const a = f(ix[i]); P[f(ix[i + 1])] = a; P[f(ix[i + 2])] = a; }
+      const K = new Map(); for (let i = 0; i < ix.length; i++) { const a = f(ix[i]); let k = K.get(a); if (!k) K.set(a, k = new Set()); k.add(ix[i]); }
+      if (K.size > 40 && ix.length / 3 / K.size > 8) { const out = [], ext = (k, w) => { let b = -1, bv = -1e9; for (const i of k) { const v = w(uv.getX(i), uv.getY(i)); if (v > bv) { bv = v; b = i; } } return b; };
+        for (const k of K.values()) { const A = ext(k, (u, v) => -u - v), B = ext(k, (u, v) => u - v), C = ext(k, (u, v) => u + v), D = ext(k, (u, v) => v - u); out.push(A, B, C, A, C, D); }
+        r = new T.BufferAttribute(new Uint16Array(out), 1); } }
+    FI.set(g, r); return r; }
+  function stufen(dt, cam) { if (!cam || (zt += dt) < .25) return; zt = 0; for (const z of ZELLEN) { let p = z.im; while (p.parent) p = p.parent; if (!p.isScene) { if ((z.weg = (z.weg || 0) + 1) > 40) ZELLEN.delete(z); continue; } z.weg = 0;
+      const b = z.im.geometry.boundingSphere, d = b.center.distanceTo(cam) - b.radius, nah = d < (TOUCH ? 6 : 26) + (z.n ? 3 : 0); if (nah !== z.n) { z.n = nah; z.im.geometry.setIndex(nah ? z.nah : z.fern); } } }
   function cellSphere(im) { const g = im.geometry, b = new T.Box3(), s = new T.Sphere(), M4 = new T.Matrix4(); for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, M4); s.copy(g.userData.bs).applyMatrix4(M4); b.expandByPoint(s.center.clone().addScalar(s.radius)); b.expandByPoint(s.center.clone().addScalar(-s.radius)); } g.boundingSphere = b.getBoundingSphere(new T.Sphere()); }
   /* ein Teil aus place() ausblenden (zerschlagen) */
   const Z4 = new T.Matrix4().makeScale(0, 0, 0);
