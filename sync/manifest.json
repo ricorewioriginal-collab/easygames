@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "c1f816e55821",
- "generated": "2026-12-30T04:27:44+00:00",
- "commit": "8d5a5b99326456f7969a07ba324f3664110156a8",
+ "version": "dc22e3805876",
+ "generated": "2026-12-30T04:32:29+00:00",
+ "commit": "5260ff923ad6c988aa92f1f50e278183cc8d557c",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17243,8 +17243,8 @@
   },
   {
    "p": "mimori/js/world.js",
-   "s": 18890,
-   "h": "95c1ed21a4ff89832dde4d37853f93321b4abc93549e063f222abec1c8fc9940"
+   "s": 18962,
+   "h": "2009bbb14a6a68649c57ee3a267d0d6627206ae8ffa8c60e93db5d127ffd9b0c"
   },
   {
    "p": "mimori/manifest.webmanifest",
@@ -31519,7 +31519,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244753,
-   "h": "91a87d195be3ebf6cb109fff27ade392ac3e397dc7de7fe2a7d6cdeddf2bad76"
+   "h": "f7a34f6eec5a0fd4f14e8299e5a9ad5824d8b9ed1e220d3251ae89f46fd745e7"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
