@@ -68,7 +68,7 @@ export const HP = 26;
 export const stoerfunk = def({
   id: 'stoerfunk', name: 'Störfunk-Show', icon: '📡', type: 'boss', time: 60, music: 'finale', show: true,
   desc: 'Graf Störfunk stört die Sendung! Sammelt Noten und werft sie auf ihn. Springt über seine Schallwellen!',
-  how: { stick: 'Laufen, Noten durch Berühren aufheben', a: 'Mit Note: werfen – ohne: springen', b: 'Springen' },
+  how: { stick: 'Laufen, Noten durch Berühren aufheben', a: 'Werfen (mit Note), sonst springen', b: 'Springen' },
   init: () => ({ ...base(ring(4, 4.5).map((b) => ({ ...b, z: Math.abs(b.z) * 0.6 + 1.6 }))), hp: HP, has: [0, 0, 0, 0], next: 0.5, atk: 3, wave: [] as number[], bx: 0, bz: -3.2, hurt: 0, mode: 0, rage: 0, dead: 0, k: { hp: HP } }),
   step(s, inp, dt, c) {
     s.hurt = Math.max(0, s.hurt - dt);

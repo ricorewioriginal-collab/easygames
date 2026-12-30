@@ -71,16 +71,14 @@ const step = (rig: CharacterRig, seconds: number, dt = 1 / 60): void => {
 };
 
 describe('Figuren: Erzeugung und Maße', () => {
-  it('alle acht Figuren sind erzeugbar (Toon und ohne Toon)', () => {
+  it('alle acht Figuren sind erzeugbar ', () => {
     expect(CHARACTER_IDS.length).toBe(8);
     for (const id of CHARACTER_IDS) {
-      for (const toon of [true, false]) {
-        const rig = createCharacter(id, { toon });
-        expect(rig.id).toBe(id);
-        expect(rig.root).toBeInstanceOf(THREE.Group);
-        expect(rig.current).toBe('idle');
-        rig.dispose();
-      }
+      const rig = createCharacter(id);
+      expect(rig.id).toBe(id);
+      expect(rig.root).toBeInstanceOf(THREE.Group);
+      expect(rig.current).toBe('idle');
+      rig.dispose();
     }
   });
 

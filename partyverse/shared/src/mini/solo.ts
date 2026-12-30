@@ -184,7 +184,7 @@ export const GOAL = 13;
 export const hammer = def({
   id: 'hammer', name: 'Hammermeister', icon: '🔨', type: '1v3', time: 35, music: 'mini2',
   desc: `Ihr drei: Taucht auf und sammelt zusammen ${GOAL} Sterne – aber duckt euch vor dem Hammer!`,
-  how: { stick: 'Unter der Erde das Loch wechseln', a: 'Gedrückt halten: auftauchen und sammeln' },
+  how: { stick: 'Unter der Erde das Loch wechseln', a: 'Auftauchen (gedrückt halten) und sammeln' },
   solo: { desc: 'Du allein: Hau drauf, bevor sie genug Sterne haben!', stick: 'Loch wählen', a: 'Zuschlagen' },
   init: () => ({ ...base([body(0, -5.4), ...[0, 4, 8].map((h) => body(HOLES[h]![0], HOLES[h]![1], -1.8))]), k: { holes: HOLES, goal: GOAL }, hole: [4, 0, 7, 5], mv: [0, 0, 0, 0], up: [0, 0, 0, 0], sum: 0, hit: 0 }),
   step(s, inp, dt) {
