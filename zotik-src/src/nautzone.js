@@ -70,7 +70,7 @@ export function createNautZone(c) {
       const y = Math.max(top, 0) + R2(R, 24, 38), r = R2(R, 6, 9), g = new T.Group(); g.position.set(x, y, z);
       const cone = mk(G.cone0, rock, 0, -r * .75, 0, r, r * 1.6, r); cone.rotation.x = Math.PI; g.add(cone); g.add(mk(G.cyl, grass, 0, .25, 0, r * 1.03, .6, r * 1.03));
       for (let k = 0; k < 3; k++) { const a = R() * 6.28, d = R() * r * .6; g.add(mk(G.cyl0, M(0x4a3328), Math.cos(a) * d, 1.2, Math.sin(a) * d, .22, 1.6, .22)); g.add(mk(G.ico, M(tint.getHex(), { e: tint.getHex(), ei: .25 }), Math.cos(a) * d, 2.4, Math.sin(a) * d, 1.1, .9, 1.1)); }
-      g.add(mk(G.oct, M(0x8ad0ff, { e: 0x4aa8ff, ei: 1.6 }), 0, -r * 1.4, 0, .6, 1.4, .6, false)); scene.add(g);
+      g.add(mk(G.oct, M(0x8ad0ff, { e: 0x4aa8ff, ei: 1.6 }), 0, -r * 1.4, 0, .6, 1.4, .6, false)); scene.add(g); if (c.insel) c.insel(g, n, r);
       treasure(n + 'sky' + i, x + 2, z, y + .55, { shards: 70 + n * 25, potions: 1 }, () => c.nAir() && Math.abs(c.pl.y - y) < 9, 'Himmelsschatz');
       for (let k = 0; k < 2; k++) addFoe('sky', x + R2(R, -12, 12), y + R2(R, 2, 7), z + R2(R, -12, 12), tint.clone().offsetHSL(.05 * k, 0, -.1).getHex(), { x, y: y + 4, z, r: 14 });
     }
