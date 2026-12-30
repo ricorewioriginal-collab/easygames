@@ -37,8 +37,8 @@
     o = o || {};
     var k = color + '|' + (o.m || 0) + '|' + (o.r == null ? 0.6 : o.r) + '|' + (o.e || '') + '|' + (o.flat ? 1 : 0);
     if (MC[k]) return MC[k];
-    var m = new T.MeshStandardMaterial({ color: new T.Color(color), metalness: o.m || 0, roughness: o.r == null ? 0.6 : o.r, flatShading: !!o.flat });
-    if (o.e) { m.emissive = new T.Color(o.e); m.emissiveIntensity = o.ei || 1; }
+    var m = new T.MeshStandardMaterial({ color: new T.Color(color).convertSRGBToLinear(), metalness: o.m || 0, roughness: o.r == null ? 0.6 : o.r, flatShading: !!o.flat });
+    if (o.e) { m.emissive = new T.Color(o.e).convertSRGBToLinear(); m.emissiveIntensity = o.ei || 1; }
     return (MC[k] = m);
   }
   function sphere(r, seg) { return geo('s' + r + ':' + (seg || 16), function () { return new T.SphereGeometry(r, seg || 16, Math.max(8, (seg || 16) * 0.75 | 0)); }); }
@@ -134,7 +134,7 @@
       if (def.id === 'goblin' || def.id === 'elf') [-1, 1].forEach(function (s) { var ear = mesh(cone(0.045, def.id === 'goblin' ? 0.2 : 0.14, 8), skin, s * R * 1.05, R * 0.15, 0); ear.rotation.z = -s * 1.25; head.add(ear); });
       if (def.id === 'goblin') { var nose = mesh(cone(0.04, 0.1, 8), skin, 0, -0.01, R * 1.05); nose.rotation.x = Math.PI / 2; head.add(nose); }
       // Haare
-      var hairCap = mesh(sphere(R * 1.04, 18), hair, 0, R * 0.12, -R * 0.08); hairCap.scale.set(1, 0.82, 1); head.add(hairCap);
+      var hairCap = mesh(sphere(R * 1.08, 22), hair, 0, R * 0.2, -R * 0.2); hairCap.scale.set(1, 0.88, 1); head.add(hairCap);
       if (def.fem && def.id !== 'knight') {
         if (def.id === 'businesswoman') head.add(mesh(sphere(R * 0.45, 12), hair, 0, R * 0.55, -R * 0.75));
         else if (def.id === 'adventuress') { var pt = mesh(cone(R * 0.3, R * 1.4, 10), hair, 0, -R * 0.2, -R * 1.05); pt.rotation.x = -2.6; head.add(pt); }

@@ -5,7 +5,7 @@
   var R = window.RicoRules, AI = window.RicoAI, W = window.RicoWorlds, C = window.RicoChars, PF = window.RicoProfile, A = window.RicoAudio, I = window.RicoI18n, NET = window.RicoNet, BD = window.RicoBoard;
   var $ = function (id) { return document.getElementById(id); };
   var prof = PF.load(), S = prof.settings, stage = null, M = null, screenStack = [];
-  var t = function (k, v) { return I.t(S.lang, k, v); };
+  var t = function (k, v) { return I.t(S.lang, k, v, M && M.s ? M.s.world : prof.world); };
   var BOARD = R.BOARD;
   var SESSION = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);   // macht Aktions-IDs nach dem Fortsetzen eindeutig
 
@@ -13,11 +13,14 @@
   function h(tag, cls, html, attrs) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (attrs) for (var k in attrs) { if (k === 'on') for (var ev in attrs.on) e.addEventListener(ev, attrs.on[ev]); else e.setAttribute(k, attrs[k]); } return e; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fm(v) { return (Math.round(v) || 0).toLocaleString(S.lang === 'en' ? 'en-US' : 'de-DE') + ' RC'; }
+  function num(v) { return (Math.round(v) || 0).toLocaleString(S.lang === 'en' ? 'en-US' : 'de-DE'); }
   function btn(label, cls, fn, attrs) { var b = h('button', cls || 'btn', label, attrs); b.type = 'button'; b.addEventListener('click', function (e) { A.unlock(); A.sfx('click'); fn(e); }); return b; }
   function sqName(i, s) { return W.sqName((s || (M && M.s) || { world: prof.world }).world, i, S.lang); }
   function pcol(i) { return BD.PCOL[i % 6]; }
   function charName(id) { var c = C.BY[id]; return c ? c[S.lang] || c.de : esc(id); }
   function toast(msg, kind) { var el = h('div', 'toast ' + (kind || ''), esc(msg)); $('toasts').appendChild(el); setTimeout(function () { el.classList.add('out'); }, 2600); setTimeout(function () { el.remove(); }, 3200); }
+  function picOf(c) { var k = C.BY[c] ? C.LIST.indexOf(C.BY[c]) : -1; return k < 0 ? '' : '<i class="fig" style="background-position:' + (k % 6 * 20) + '% ' + (Math.floor(k / 6) * 25) + '%"></i>'; }   // Porträt aus assets/figuren.webp
+  function artOf(sq, s) { var w = W.get((s || (M && M.s) || { world: prof.world }).world), k = w.art && w.art[sq]; return k == null ? '' : '<i class="art" style="background-position:' + (k % 6 * 20) + '% ' + (Math.floor(k / 6) * 25) + '%"></i>'; }
   function saveProf() { PF.save(prof); }
   function applyLang() { document.documentElement.lang = S.lang; document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.getAttribute('data-t')); }); }
   function avatarHTML(p, size) { var a = p && p.avatar || '🙂'; return /^data:image\//.test(a) ? '<img class="ava" style="width:' + size + 'px;height:' + size + 'px" src="' + a + '" alt="">' : '<span class="ava" style="font-size:' + Math.round(size * 0.7) + 'px;width:' + size + 'px;height:' + size + 'px">' + esc(a) + '</span>'; }
@@ -103,9 +106,14 @@
 
   // ---------- Partie einrichten ----------
   var setup = null;
+  // Computergegner sind Figuren aus den easygames; jede Figur kommt nur einmal vor
+  var CAST = ['zotik', 'einhorn', 'robo', 'panda', 'toni', 'taschi', 'pingu', 'fuchs', 'gurke', 'rico'];
+  function freeChar(used) { return CAST.filter(function (c) { return C.BY[c] && used.indexOf(c) < 0; })[0] || 'robot'; }
+  function newBot(list) { var c = freeChar(list.map(function (p) { return p.char; })); return { name: C.BY[c][S.lang] || C.BY[c].de, char: c, human: false, bot: 'medium' }; }
   function newSetup(kind) {
     var me = { name: prof.name || t('player'), char: prof.char, look: prof.look, human: true };
-    var bots = kind === 'hotseat' ? [{ name: t('player') + ' 2', char: 'adventuress', human: true }] : [0, 1, 2].map(function (i) { return { name: ['Robo', 'Merlin', 'Luna', 'Kobo', 'Ritter Rudi'][i], char: ['robot', 'wizard', 'queen', 'goblin', 'knight'][i], human: false, bot: 'medium' }; });
+    var bots = kind === 'hotseat' ? [{ name: t('player') + ' 2', char: freeChar([prof.char]), human: true }] : [];
+    if (kind !== 'hotseat') for (var i = 0; i < 3; i++) bots.push(newBot([me].concat(bots)));
     return { kind: kind, mode: 'classic', world: prof.world, players: [me].concat(bots), cfg: R.config('classic'), timeLimit: 0 };
   }
   function openSetup(kind) {
@@ -128,8 +136,8 @@
         var name = h('input', 'input sm', null, { maxlength: 20, 'aria-label': t('profile.name') }); name.value = p.name; name.oninput = function () { p.name = name.value; };
         var ch = h('select', 'input sm', null, { 'aria-label': t('chars.title') });
         C.LIST.forEach(function (c) { var o = h('option', null, esc(c[S.lang]) + (i === 0 && !PF.isUnlocked(prof, c.id) ? ' 🔒' : '')); o.value = c.id; if (i === 0 && !PF.isUnlocked(prof, c.id)) o.disabled = true; if (c.id === p.char) o.selected = true; ch.appendChild(o); });
-        ch.onchange = function () { p.char = ch.value; if (i === 0) p.look = ch.value === prof.char ? prof.look : {}; };
-        row.appendChild(h('span', 'dot')); row.appendChild(name); row.appendChild(ch);
+        ch.onchange = function () { p.char = ch.value; fig.innerHTML = picOf(p.char); if (i === 0) p.look = ch.value === prof.char ? prof.look : {}; };
+        var fig = h('span', 'figbox', picOf(p.char)); row.appendChild(fig); row.appendChild(name); row.appendChild(ch);
         if (i > 0) {
           var kind = h('select', 'input sm', null, { 'aria-label': t('setup.kind') });
           [['human', t('setup.human')], ['easy', t('bot.easy')], ['medium', t('bot.medium')], ['hard', t('bot.hard')]].forEach(function (k) { var o = h('option', null, k[1]); o.value = k[0]; if ((p.human ? 'human' : p.bot) === k[0]) o.selected = true; kind.appendChild(o); });
@@ -142,14 +150,14 @@
       b.appendChild(list);
       if (setup.players.length < 6) {
         var add = h('div', 'row');
-        add.appendChild(btn('+ ' + t('setup.addBot'), 'btn sm', function () { var k = setup.players.length; setup.players.push({ name: ['Robo', 'Merlin', 'Luna', 'Kobo', 'Ritter Rudi', 'Nova'][k % 6], char: ['robot', 'wizard', 'queen', 'goblin', 'knight', 'android'][k % 6], human: false, bot: 'medium' }); renderSetup(); }));
-        add.appendChild(btn('+ ' + t('setup.addHuman'), 'btn sm', function () { var k = setup.players.length; setup.players.push({ name: t('player') + ' ' + (k + 1), char: ['adventuress', 'pirate', 'detective', 'elf', 'businesswoman', 'king'][k % 6], human: true }); renderSetup(); }));
+        add.appendChild(btn('+ ' + t('setup.addBot'), 'btn sm', function () { setup.players.push(newBot(setup.players)); renderSetup(); }));
+        add.appendChild(btn('+ ' + t('setup.addHuman'), 'btn sm', function () { var k = setup.players.length; setup.players.push({ name: t('player') + ' ' + (k + 1), char: freeChar(setup.players.map(function (p) { return p.char; })), human: true }); renderSetup(); }));
         b.appendChild(add);
       }
       // Welt
       b.appendChild(h('h3', null, t('setup.world')));
       var ws = h('div', 'worlds');
-      W.ORDER.forEach(function (id) { var wd = W.get(id); ws.appendChild(btn('<b>' + wd.icon + ' ' + esc(wd.title[S.lang]) + '</b><small>' + esc(wd.desc[S.lang]) + '</small>', 'wcard ' + id + (setup.world === id ? ' on' : ''), function () { setup.world = id; renderSetup(); })); });
+      W.ORDER.forEach(function (id) { var wd = W.get(id); ws.appendChild(btn((id === 'ricorewi' ? '<span class="new">2.0</span>' : '') + '<b>' + wd.icon + ' ' + esc(wd.title[S.lang]) + '</b><small>' + esc(wd.desc[S.lang]) + '</small>', 'wcard ' + id + (setup.world === id ? ' on' : ''), function () { setup.world = id; renderSetup(); })); });
       b.appendChild(ws);
       // Optionen
       if (setup.mode !== 'classic') {
@@ -158,7 +166,7 @@
         var num = function (key, step) { var w = h('label', 'opt', '<span>' + t('cfg.' + key) + '</span>'), inp = h('input', 'input sm', null, { type: 'number', min: R.LIMITS[key][0], max: R.LIMITS[key][1], step: step || 1 }); inp.value = setup.cfg[key]; inp.onchange = function () { setup.cfg = R.config('classic', Object.assign({}, setup.cfg, (function (o) { o[key] = +inp.value; return o; })({}))); inp.value = setup.cfg[key]; }; w.appendChild(inp); g.appendChild(w); };
         var chk = function (key) { var w = h('label', 'opt chk'), inp = h('input', null, null, { type: 'checkbox' }); inp.checked = !!setup.cfg[key]; inp.onchange = function () { setup.cfg[key] = inp.checked; }; w.appendChild(inp); w.appendChild(h('span', null, t('cfg.' + key))); g.appendChild(w); };
         ['startMoney', 'passGo', 'maxRounds', 'timeLimit', 'turnTimer', 'startProps', 'jailFine', 'houses', 'hotels'].forEach(function (k) { num(k, k === 'startMoney' || k === 'passGo' ? 50 : 1); });
-        ['auctions', 'goDouble', 'parkingPot'].forEach(chk);
+        ['wallet', 'auctions', 'goDouble', 'parkingPot'].forEach(chk);
         b.appendChild(g);
       }
       b.appendChild(btn('▶ ' + t('setup.start'), 'btn primary big', function () {
@@ -276,18 +284,26 @@
       case 'stay': floatText(who, t('log.stay', { n: e.tries })); stage.react(who, 'angry', 1); wait(600, done); return;
       case 'pay': {
         var big = e.amt >= 300;
-        if (e.from >= 0 && e.to >= 0) { stage.coinsFlow(e.from, e.to, e.amt); stage.react(e.from, big ? 'angry' : 'pay', 1.1); stage.react(e.to, 'cheer', 1.1); A.sfx(big ? 'bigpay' : 'pay'); }
-        else if (e.from < 0) { stage.burst(tokPos(e.to), 'coin', 16 + Math.min(30, e.amt / 20)); stage.react(e.to, 'cheer', 1); A.sfx(e.why === 'go' ? 'coin' : 'bonus'); if (e.why === 'go') tip('go'); }
-        else { stage.coinsFlow(e.from, -1, e.amt); stage.react(e.from, big ? 'angry' : 'pay', 1); A.sfx(big ? 'bigpay' : 'pay'); }
+        var wl = s.cfg.wallet, ec = e.card || 0, bar = e.amt - ec, payFx = function (f, to) { if (wl) { stage.moneyFlow(f, to, bar, ec); A.sfx(ec > bar ? 'ec' : 'cash'); } else { stage.coinsFlow(f, to, e.amt); A.sfx(big ? 'bigpay' : 'pay'); } };
+        if (e.why === 'loss') { stage.react(e.from, 'surprised', 1.2); A.sfx('groan'); }
+        if (e.from >= 0 && e.to >= 0) { payFx(e.from, e.to); stage.react(e.from, big ? 'angry' : 'pay', 1.1); stage.react(e.to, 'cheer', 1.1); }
+        else if (e.from < 0) { if (wl) stage.moneyFlow(-1, e.to, bar, ec); stage.burst(tokPos(e.to), 'coin', 16 + Math.min(30, e.amt / 20)); stage.react(e.to, 'cheer', 1); A.sfx(e.why === 'go' ? 'coin' : 'bonus'); if (e.why === 'go') tip('go'); }
+        else { payFx(e.from, -1); stage.react(e.from, big ? 'angry' : 'pay', 1); }
         if (e.to >= 0) floatText(e.to, '+' + fm(e.amt), 'plus');
         if (e.from >= 0) floatText(e.from, '−' + fm(e.amt), 'minus');
         wait(big ? 900 : 550, done); return;
       }
+      case 'perk':
+        floatText(e.p, (e.k === 'star' ? '★ ' : e.k === 'cashback' ? '💳 ' : '🃏 ') + t('perk.' + e.k, { n: e.stars, v: fm(e.amt) }), 'plus'); A.sfx('star');
+        if (e.k !== 'star') { stage.burst(tokPos(e.p), 'sparkle', 22); stage.react(e.p, 'cheer', 1); }
+        wait(e.k === 'star' ? 450 : 700, done); return;
+      case 'atm': stage.moneyFlow(e.amt > 0 ? -1 : e.p, e.amt > 0 ? e.p : -1, Math.abs(e.amt), 0); A.sfx('cash'); floatText(e.p, '🏧 ' + fm(Math.abs(e.amt))); wait(600, done); return;
       case 'rent': tip('rent'); if (R.BOARD[e.sq].t === 'prop' && R.groupOwned(s, R.BOARD[e.sq].g, e.to) && !s.own[e.sq].h) tip('group'); wait(150, done); return;
       case 'tax': stage.react(who, 'surprised', 1); wait(300, done); return;
       case 'offer': stage.focusOn(e.sq); stage.react(who, 'think', 2); wait(200, done); return;
       case 'buy': case 'sold':
         stage.setOwner(e.sq, e.p, false, true); stage.react(e.p, 'buy', 1.4); A.sfx(e.e === 'sold' ? 'gavel' : 'buy');
+        if (s.cfg.wallet && (e.cash || e.card)) { stage.moneyFlow(e.p, -1, e.cash, e.card); A.sfx(e.card > e.cash ? 'ec' : 'cash'); }
         if (isLocalHuman(e.p)) tip('buy');
         floatText(e.p, sqName(e.sq, s)); wait(800, done); return;
       case 'unsold': wait(300, done); return;
@@ -295,7 +311,7 @@
       case 'bid': A.sfx('bid'); stage.react(e.p, 'think', 0.8); floatText(e.p, fm(e.amt)); wait(250, done); return;
       case 'pass': floatText(e.p, t('pass')); wait(200, done); return;
       case 'decline': wait(150, done); return;
-      case 'build': stage.setBuildings(e.sq, e.h, true); stage.react(e.p, 'cheer', 1); if (isLocalHuman(e.p)) tip('build'); wait(600, done); return;
+      case 'build': if (s.cfg.wallet && (e.cash || e.card)) stage.moneyFlow(e.p, -1, e.cash, e.card); stage.setBuildings(e.sq, e.h, true); stage.react(e.p, 'cheer', 1); if (isLocalHuman(e.p)) tip('build'); wait(600, done); return;
       case 'sell': stage.setBuildings(e.sq, e.h, false); A.sfx('coin'); wait(300, done); return;
       case 'mortgage': stage.setOwner(e.sq, e.p, true, false); A.sfx('coin'); if (isLocalHuman(e.p)) tip('mortgage'); wait(350, done); return;
       case 'unmortgage': stage.setOwner(e.sq, e.p, false, true); wait(350, done); return;
@@ -422,8 +438,8 @@
       var card = h('button', 'pcard' + (i === s.cur ? ' cur' : '') + (p.out ? ' out' : '') + (i === who && i !== s.cur ? ' acting' : ''));
       card.style.setProperty('--pc', pcol(i));
       var off = M.netSeats && M.netSeats[i] && !M.netSeats[i].online && p.human;
-      card.innerHTML = '<span class="dot"></span><span class="nm">' + esc(p.name) + (p.human ? '' : ' <small>🤖</small>') + (off ? ' <small>📴</small>' : '') + '</span>' +
-        '<span class="mn">' + fm(p.money) + '</span><span class="wt">' + t('worth') + ' ' + fm(R.worth(s, i)) + '</span>' +
+      card.innerHTML = '<span class="figbox">' + picOf(p.char) + '</span><span class="nm">' + esc(p.name) + (p.human ? '' : ' <small>🤖</small>') + (off ? ' <small>📴</small>' : '') + '</span>' +
+        '<span class="mn">' + fm(p.money) + '</span>' + (s.cfg.wallet && !p.out ? '<span class="wl"><b>💵 ' + num(R.cashOf(p)) + '</b><b>💳 ' + num(p.acc) + '</b><b class="st">' + '★'.repeat(p.stars || 0) + '☆'.repeat(3 - (p.stars || 0)) + '</b>' + (p.jok ? '<b class="jk">🃏' + p.jok + '</b>' : '') + '</span>' : '') + '<span class="wt">' + t('worth') + ' ' + fm(R.worth(s, i)) + '</span>' +
         (p.jail ? '<span class="badge">' + t('inJail') + '</span>' : '') + (p.cards.length ? '<span class="badge">🎟×' + p.cards.length + '</span>' : '');
       card.onclick = function () { showPlayer(i); };
       pl.appendChild(card);
@@ -442,24 +458,31 @@
         if (p.jail) {
           status.innerHTML = t('jail.choose', { name: esc(nm), n: p.jailTurns + 1, max: live.cfg.maxJailTurns });
           dock.appendChild(btn('🎲 ' + t('jail.roll'), 'btn primary', function () { act({ type: 'roll', p: who }); }));
-          if (p.money >= live.cfg.jailFine) dock.appendChild(btn(t('jail.pay', { v: fm(live.cfg.jailFine) }), 'btn', function () { act({ type: 'payJail', p: who }); }));
+          if (p.money >= live.cfg.jailFine) dock.appendChild(btn(t('jail.pay', { v: fm(live.cfg.jailFine) }), 'btn', function () { if (live.cfg.wallet) openPay({ p: who, amt: live.cfg.jailFine, to: -1, why: 'jail', go: function (pay) { act({ type: 'payJail', p: who, pay: pay }); } }); else act({ type: 'payJail', p: who }); }));
           if (p.cards.length) dock.appendChild(btn('🎟 ' + t('jail.card'), 'btn', function () { act({ type: 'useCard', p: who }); }));
         } else dock.appendChild(btn('🎲 ' + t('roll'), 'btn primary big pulse', function () { act({ type: 'roll', p: who }); }, { id: 'btnRoll' }));
         break;
       case 'buy': {
         var sq = live.pending.sq, b = BOARD[sq];
         status.innerHTML = t('buy.q', { sq: esc(sqName(sq)), v: fm(b.price) });
-        dock.appendChild(btn('🏠 ' + t('buy.yes', { v: fm(b.price) }), 'btn primary', function () { act({ type: 'buy', p: who }); }, p.money < b.price ? { disabled: 'disabled' } : null));
+        dock.appendChild(btn('🏠 ' + t('buy.yes', { v: fm(b.price) }), 'btn primary', function () { if (live.cfg.wallet) openPay({ p: who, amt: b.price, buy: true, sq: sq, go: function (pay) { act({ type: 'buy', p: who, pay: pay }); } }); else act({ type: 'buy', p: who }); }, !canBuy(live, p, b.price) ? { disabled: 'disabled' } : null));
         dock.appendChild(btn(live.cfg.auctions ? '🔨 ' + t('buy.auction') : t('buy.no'), 'btn', function () { act({ type: 'decline', p: who }); }));
         dock.appendChild(btn('ℹ', 'btn icon', function () { showSquare(sq); }, { 'aria-label': t('info') }));
-        if (p.money < b.price) tipFirst('noMoney');
+        if (!canBuy(live, p, b.price)) tipFirst('noMoney'); else if (live.cfg.wallet) tipFirst('pay');
         break;
       }
       case 'auction': renderAuction(dock, live, who); break;
       case 'debt': {
         var d = live.debts[0], cred = d.to >= 0 ? live.players[d.to].name : t('bank');
-        status.innerHTML = t('debt.q', { v: fm(d.amount), to: esc(cred), have: fm(p.money) });
-        dock.appendChild(btn('💸 ' + t('debt.pay'), 'btn primary', function () { act({ type: 'payDebt', p: who }); }, p.money < d.amount ? { disabled: 'disabled' } : null));
+        var jk = live.cfg.wallet && d.why === 'rent' && p.jok > 0, can = p.money >= d.amount || (jk && p.money >= d.amount - R.jokerHelp(d.amount));
+        var pays = function () { openPay({ p: who, amt: d.amount, to: d.to, why: d.why, joker: jk, sq: d.why === 'rent' ? p.pos : null, go: function (pay, joker) { act({ type: 'payDebt', p: who, pay: pay, joker: joker || undefined }); } }); };
+        status.innerHTML = live.cfg.wallet && can ? t('pay.q', { v: fm(d.amount), to: d.to >= 0 ? esc(cred) : t('pay.bank') }) : t('debt.q', { v: fm(d.amount), to: esc(cred), have: fm(p.money) });
+        dock.appendChild(btn('💸 ' + t('debt.pay'), 'btn primary', function () { if (live.cfg.wallet) pays(); else act({ type: 'payDebt', p: who }); }, can ? null : { disabled: 'disabled' }));
+        if (live.cfg.wallet && can) {   // Genug Geld: nur noch die Zahlungsart wählen – Fenster öffnet sich einmal von selbst
+          dock.appendChild(btn('🏦 ' + t('manage'), 'btn', function () { showManage(who); }));
+          var dk = live.turnId + ':' + live.seq + ':' + d.amount; if (M.debtKey !== dk && $('modal').hidden && !M.covered) { M.debtKey = dk; pays(); }
+          return;
+        }
         dock.appendChild(btn('🏦 ' + t('manage'), 'btn', function () { showManage(who); }));
         dock.appendChild(btn('☠ ' + t('debt.bankrupt'), 'btn danger', function () { confirmBox(t('debt.confirm', { v: fm(R.liquidity(live, who)) }), function () { act({ type: 'bankrupt', p: who }); }); }));
         tipFirst('debt');
@@ -492,6 +515,61 @@
     dock.appendChild(btn('ℹ', 'btn icon', function () { showSquare(a.sq); }, { 'aria-label': t('info') }));
   }
 
+  // ---------- Bezahlen: Bargeld, EC-Karte oder Kombi ----------
+  function canBuy(s, p, amt) { return p.money >= amt || (s.cfg.wallet && !R.split(p, R.payDue(s, amt, { m: 'cash' }, true), { m: 'cash' }).err); }
+  function openPay(o) {
+    var s = M.s, p = s.players[o.p], st = { joker: false, sel: null, mix: null }, cash = R.cashOf(p), acc = p.acc || 0;
+    var due = function (m) { return R.payDue(s, o.amt, { m: m }, !!o.buy) - (st.joker ? R.jokerHelp(o.amt) : 0); };
+    var ok = function (m) { var a = due(m); return m === 'mix' ? cash + acc >= a && a > 1 && cash > 0 && acc > 0 : !R.split(p, a, { m: m }).err; };
+    if (o.joker && p.money < o.amt) st.joker = true;
+    var fire = function (m) { if (!ok(m)) { A.sfx('error'); return; } S.pay = m; saveProf(); var pay = { m: m }; if (m === 'mix') pay.cash = st.mix; closeModal(); o.go(pay, st.joker); };
+    var draw = function (b) {
+      b.innerHTML = ''; b.className = 'modal-body pay';
+      b.appendChild(btn('✕', 'icon close', closeModal, { 'aria-label': t('close') }));
+      var who = o.to >= 0 ? s.players[o.to].name : t('bank');
+      b.appendChild(h('div', 'payhead', (o.sq != null ? artOf(o.sq, s) || '<i class="paysum">💸</i>' : '<i class="paysum">💸</i>') + '<div><small>' + (o.buy ? esc(sqName(o.sq, s)) : t('why.' + (o.why || 'card')) + ' · ' + esc(who)) + '</small><b>' + fm(o.amt - (st.joker ? R.jokerHelp(o.amt) : 0)) + '</b><span>' + t('pay.title') + '</span></div>'));
+      var list = ['cash', 'card', 'mix'], best = ok(S.pay) ? S.pay : list.filter(ok)[0]; if (!st.sel || !ok(st.sel)) st.sel = best;
+      var tiles = h('div', 'paytiles');
+      list.forEach(function (m) {
+        var a = due(m), able = ok(m), left = R.WALLET.ecStep - (p.spent || 0);
+        var perk = m === 'cash' ? t(o.buy ? 'pay.cash.buy' : 'pay.cash.debt') : m === 'card' ? t('pay.card.perk', { v: fm(left) }) : a < R.WALLET.mixMin ? t('pay.mix.small') : t('pay.mix.perk', { n: (p.stars || 0) + 1 });
+        var have = m === 'cash' ? cash : m === 'card' ? acc : cash + acc;
+        var tl = btn('<span class="pi ' + m + '">' + (m === 'cash' ? '<i></i><i></i><i>RC</i>' : m === 'card' ? '<i>EC</i>' : '<i>RC</i><i>EC</i>') + '</span><b>' + t('pay.' + m) + '</b><strong>' + fm(a) + '</strong><em>' + perk + '</em><small>' + (able ? t('pay.have', { v: fm(have) }) : t('pay.short', { v: fm(Math.max(1, a - have)) })) + '</small>', 'paytile ' + m + (st.sel === m ? ' sel' : ''), function () { if (m === 'mix') { st.sel = 'mix'; draw(b); } else fire(m); }, able ? { 'data-m': m } : { disabled: 'disabled' });
+        tiles.appendChild(tl);
+      });
+      b.appendChild(tiles);
+      if (st.sel === 'mix') {
+        var amt = due('mix'), lo = Math.max(1, amt - acc), hi = Math.min(amt - 1, cash); if (st.mix == null || st.mix < lo || st.mix > hi) st.mix = Math.max(lo, Math.min(hi, R.mixDefault(p, amt)));
+        var box = h('div', 'mixbox'), rng = h('input', null, null, { type: 'range', min: lo, max: hi, step: 1, 'aria-label': t('pay.mix') }), lab = h('div', 'mixlab'), hint = h('small', 'muted'); rng.value = st.mix;
+        var upd = function () { st.mix = +rng.value; lab.innerHTML = '<b>💵 ' + fm(st.mix) + '</b><b>💳 ' + fm(amt - st.mix) + '</b>'; var star = amt >= R.WALLET.mixMin && Math.min(st.mix, amt - st.mix) >= amt * R.WALLET.mixShare; lab.classList.toggle('star', star); hint.textContent = amt < R.WALLET.mixMin ? t('pay.mix.small') : star ? '★ ' + t('pay.mix.perk', { n: (p.stars || 0) + 1 }) : t('pay.mix.hint'); };
+        rng.oninput = upd; upd(); box.appendChild(lab); box.appendChild(rng); box.appendChild(hint);
+        box.appendChild(btn(t('pay.mix.ok'), 'btn primary', function () { fire('mix'); }));
+        b.appendChild(box);
+      }
+      if (o.joker) { var jl = h('label', 'opt chk joker'), jc = h('input', null, null, { type: 'checkbox' }); jc.checked = st.joker; jc.disabled = p.money < o.amt; jc.onchange = function () { st.joker = jc.checked; st.mix = null; draw(b); }; jl.appendChild(jc); jl.appendChild(h('span', null, '🃏 ' + t('pay.joker', { v: fm(R.jokerHelp(o.amt)) }))); b.appendChild(jl); }
+    };
+    openModal(function (b) { draw(b); });
+    tipFirst('pay');
+  }
+  function payFor(i, amt) {   // gewählte Zahlungsart fürs Bauen; reicht sie nicht, bucht das Spiel automatisch passend
+    var s = M.s, p = s.players[i], m = S.pay || 'cash'; if (!s.cfg.wallet) return undefined;
+    var a = R.payDue(s, amt, { m: m }, true), pay = m === 'mix' ? { m: 'mix', cash: R.mixDefault(p, a) } : { m: m };
+    if (!R.split(p, a, pay).err) return pay;
+    return !R.split(p, amt, { m: 'card' }).err ? { m: 'card' } : { m: 'mix', cash: R.mixDefault(p, amt) };
+  }
+  function walletBox(i) {   // Geldautomat und Zahlungsart fürs Bauen
+    var s = M.s, p = s.players[i], box = h('div', 'wallet'), used = p.atm === s.turnId, now = s.cur === i && /^(roll|buy|end)$/.test(s.phase) && !used, cash = R.cashOf(p);
+    box.appendChild(h('div', 'wrow', '<span>💵 <b>' + fm(cash) + '</b><small>' + t('pay.cash') + '</small></span><span>💳 <b>' + fm(p.acc) + '</b><small>' + t('pay.card') + '</small></span><span>★ <b>' + (p.stars || 0) + '/3</b><small>' + t('pay.mix') + '</small></span><span>🃏 <b>' + (p.jok || 0) + '</b><small>Joker</small></span>'));
+    var again = function () { setTimeout(function () { if (M && !$('modal').hidden) showManage(i); }, 60); };
+    var seg = h('div', 'seg'); ['cash', 'card', 'mix'].forEach(function (m) { seg.appendChild(btn(t('pay.' + m), 'segbtn' + ((S.pay || 'cash') === m ? ' on' : ''), function () { S.pay = m; saveProf(); showManage(i); })); });
+    box.appendChild(h('small', null, t('pay.build'))); box.appendChild(seg);
+    box.appendChild(h('small', null, '🏧 <b>' + t('atm.title') + '</b> · ' + (used ? t('atm.used') : t('atm.help', { v: fm(R.WALLET.atmFee) }))));
+    var r = h('div', 'row atm'), mk = function (label, amt, okk) { r.appendChild(btn(label, 'btn xs', function () { act({ type: 'atm', p: i, amount: amt }); again(); }, now && okk ? null : { disabled: 'disabled' })); };
+    [100, 200].forEach(function (v) { mk(t('atm.out') + ' ' + v, v, p.acc >= v + R.WALLET.atmFee); });
+    mk(t('atm.in') + ' 100', -100, cash >= 100); mk(t('atm.in') + ': ' + t('atm.all'), -cash, cash > 0);
+    box.appendChild(r); return box;
+  }
+
   // ---------- Dialoge ----------
   function openModal(build, block) {
     var m = $('modal'), b = $('modalBody'); b.className = 'modal-body'; b.innerHTML = ''; m.hidden = false; m.classList.toggle('block', !!block);
@@ -511,7 +589,7 @@
   function showSquare(sq) {
     var s = M ? M.s : null, b = BOARD[sq], wd = W.get(s ? s.world : prof.world);
     openModal(function (bx) {
-      var head = h('div', 'deed-head', '<small>' + esc(t('type.' + b.t)) + '</small><b>' + esc(sqName(sq)) + '</b>');
+      var head = h('div', 'deed-head', artOf(sq, s) + '<small>' + esc(t('type.' + b.t)) + '</small><b>' + esc(sqName(sq)) + '</b>');
       if (b.t === 'prop') head.style.background = wd.groups[b.g];
       bx.appendChild(head);
       if (b.price) {
@@ -525,8 +603,8 @@
   function showPlayer(i) {
     var s = M.s, p = s.players[i];
     openModal(function (b) {
-      b.appendChild(h('h2', null, '<span class="dot" style="background:' + pcol(i) + '"></span> ' + esc(p.name)));
-      b.appendChild(h('p', null, charName(p.char) + ' · ' + fm(p.money) + ' · ' + t('worth') + ' ' + fm(R.worth(s, i))));
+      b.appendChild(h('h2', 'phead', '<span class="figbox" style="--pc:' + pcol(i) + '">' + picOf(p.char) + '</span> ' + esc(p.name)));
+      b.appendChild(h('p', null, charName(p.char) + ' · ' + fm(p.money) + (s.cfg.wallet ? ' (' + t('pay.wallet', { c: fm(R.cashOf(p)), a: fm(p.acc) }) + ')' : '') + ' · ' + t('worth') + ' ' + fm(R.worth(s, i))));
       b.appendChild(propList(s, i, false));
       if (!M.client || i === M.seat) {
         var r = h('div', 'row');
@@ -545,7 +623,7 @@
       row.appendChild(h('span', 'pname', esc(sqName(sq, s)) + ' <small>' + (o.h ? (o.h === 5 ? '🏨' : '🏠×' + o.h) : '') + (o.m ? ' ⛓' : '') + '</small>'));
       if (manage) {
         var ctl = h('span', 'ctl');
-        var mk = function (label, type, err, tipKey) { var bt = btn(label, 'btn xs', function () { act({ type: type, p: i, sq: sq }); setTimeout(function () { if (M && !$('modal').hidden) showManage(i); }, 60); }, err ? { disabled: 'disabled', title: t('err.' + err) } : { title: t(tipKey) }); ctl.appendChild(bt); };
+        var mk = function (label, type, err, tipKey) { var bt = btn(label, 'btn xs', function () { act({ type: type, p: i, sq: sq, pay: type === 'build' ? payFor(i, BOARD[sq].hc) : undefined }); setTimeout(function () { if (M && !$('modal').hidden) showManage(i); }, 60); }, err ? { disabled: 'disabled', title: t('err.' + err) } : { title: t(tipKey) }); ctl.appendChild(bt); };
         if (BOARD[sq].t === 'prop') { mk('+🏠', 'build', R.buildError(s, i, sq), 'build'); mk('−🏠', 'sell', o.h === 5 ? '' : R.sellError(s, i, sq), 'sell'); }
         if (!o.m) mk('⛓ ' + fm(BOARD[sq].price / 2), 'mortgage', R.mortgageError(s, i, sq), 'mortgage'); else mk('🔓 ' + fm(R.unmortgageCost(sq)), 'unmortgage', R.unmortgageError(s, i, sq), 'unmortgage');
         row.appendChild(ctl);
@@ -561,6 +639,7 @@
     openModal(function (b) {
       b.appendChild(h('h2', null, t('manage') + ' · ' + esc(s.players[i].name)));
       b.appendChild(h('p', 'muted small', t('manage.help', { cash: fm(s.players[i].money), liq: fm(R.liquidity(s, i)), h: s.bank.houses, ho: s.bank.hotels })));
+      if (s.cfg.wallet) b.appendChild(walletBox(i));
       if (!R.canManage(s, i)) b.appendChild(h('p', 'warn small', t('manage.notNow')));
       b.appendChild(propList(s, i, true));
     });
@@ -699,7 +778,10 @@
     switch (e.e) {
       case 'dice': return e.util ? t('log.utilDice', { d: e.d.join('+') }) : t('log.dice', { name: n(e.p), d: e.d.join(' + '), sum: e.d[0] + e.d[1] });
       case 'move': return t('log.move', { name: n(e.p), sq: esc(sqName(e.to, s)) });
-      case 'pay': return e.from < 0 ? t('log.get', { name: n(e.to), v: fm(e.amt), why: t('why.' + (e.why || 'card')) }) : t('log.pay', { a: n(e.from), b: n(e.to), v: fm(e.amt), why: t('why.' + (e.why || 'card')) });
+      case 'perk': return t('log.' + e.k, { name: n(e.p), n: e.stars, v: fm(e.amt) });
+      case 'atm': return t(e.amt > 0 ? 'log.atmOut' : 'log.atmIn', { name: n(e.p), v: fm(Math.abs(e.amt)) });
+      case 'pay': if (e.why === 'loss') return t('log.lost', { name: n(e.from), v: fm(e.amt) });
+        return e.from < 0 ? t('log.get', { name: n(e.to), v: fm(e.amt), why: t('why.' + (e.why || 'card')) }) : t('log.pay', { a: n(e.from), b: n(e.to), v: fm(e.amt), why: t('why.' + (e.why || 'card')) });
       case 'buy': return t('log.buy', { name: n(e.p), sq: esc(sqName(e.sq, s)), v: fm(e.amt) });
       case 'sold': return t('log.sold', { name: n(e.p), sq: esc(sqName(e.sq, s)), v: fm(e.amt) });
       case 'unsold': return t('log.unsold', { sq: esc(sqName(e.sq, s)) });
@@ -727,7 +809,7 @@
   function renderLog() {
     if (!M || $('logPanel').hidden) return;
     var s = M.s, ul = $('logList'); ul.innerHTML = '';
-    s.log.slice(-80).reverse().forEach(function (e) { var d = describe(e, s); if (d && e.e !== 'pay' || (e.e === 'pay' && (e.why === 'go' || e.why === 'card' || e.why === 'interest' || e.why === 'pot'))) { if (d) ul.appendChild(h('li', 'log-' + e.e, d)); } });
+    s.log.slice(-80).reverse().forEach(function (e) { var d = describe(e, s); if (d && e.e !== 'pay' || (e.e === 'pay' && (e.why === 'go' || e.why === 'card' || e.why === 'interest' || e.why === 'pot' || e.why === 'zins' || e.why === 'bonus' || e.why === 'loss'))) { if (d) ul.appendChild(h('li', 'log-' + e.e, d)); } });
   }
 
   // ---------- Tipps und Tutorial ----------
@@ -866,7 +948,7 @@
         var ws = h('div', 'seg'); W.ORDER.forEach(function (id) { ws.appendChild(btn(W.get(id).icon + ' ' + W.get(id).title[S.lang], 'segbtn' + (st.world === id ? ' on' : ''), function () { core.configure({ world: id }); renderLobby(); })); }); b.appendChild(ws);
         var ms = h('div', 'seg'); ['classic', 'quick'].forEach(function (m) { ms.appendChild(btn(t('mode.' + m), 'segbtn' + (st.mode === m ? ' on' : ''), function () { core.configure({ mode: m, cfg: R.config(m) }); renderLobby(); })); }); b.appendChild(ms);
         var br = h('div', 'row');
-        br.appendChild(btn('+ 🤖 ' + t('setup.addBot'), 'btn sm', function () { var bots = st.bots.slice(); if (core.seats.length + bots.length < 6) bots.push({ name: ['Robo', 'Merlin', 'Luna', 'Kobo', 'Nova'][bots.length % 5], level: 'medium', char: ['robot', 'wizard', 'queen', 'goblin', 'android'][bots.length % 5] }); core.configure({ bots: bots }); renderLobby(); }));
+        br.appendChild(btn('+ 🤖 ' + t('setup.addBot'), 'btn sm', function () { var bots = st.bots.slice(); if (core.seats.length + bots.length < 6) { var nb = newBot(core.seats.concat(bots)); bots.push({ name: nb.name, level: 'medium', char: nb.char }); } core.configure({ bots: bots }); renderLobby(); }));
         if (st.bots.length) br.appendChild(btn('− 🤖', 'btn sm', function () { core.configure({ bots: st.bots.slice(0, -1) }); renderLobby(); }));
         var tt = h('select', 'input sm', null, { 'aria-label': t('cfg.turnTimer') }); [0, 30, 60, 90, 120].forEach(function (v) { var o = h('option', null, v ? v + 's ' + t('cfg.turnTimer') : t('net.noTimer')); o.value = v; if ((st.cfg.turnTimer || 0) === v) o.selected = true; tt.appendChild(o); });
         tt.onchange = function () { core.configure({ cfg: Object.assign({}, st.cfg, { turnTimer: +tt.value }) }); };
@@ -908,7 +990,7 @@
         b.appendChild(row);
       });
       var add = h('div', 'row'), inp = h('input', 'input sm', null, { maxlength: 20, placeholder: t('friends.addName') });
-      add.appendChild(inp); add.appendChild(btn('+ ' + t('friends.add'), 'btn sm', function () { var n = inp.value.trim(); if (!n) return; prof.friends.unshift({ name: n, char: 'businessman', games: 0 }); saveProf(); openFriends(); }));
+      add.appendChild(inp); add.appendChild(btn('+ ' + t('friends.add'), 'btn sm', function () { var n = inp.value.trim(); if (!n) return; prof.friends.unshift({ name: n, char: 'rico', games: 0 }); saveProf(); openFriends(); }));
       b.appendChild(add);
       if (prof.lastRoom && Date.now() - prof.lastRoom.t < 864e5) b.appendChild(btn('↩ ' + t('net.rejoin', { code: prof.lastRoom.code }), 'btn', function () { joinRoom(prof.lastRoom.code); }));
     });
@@ -925,11 +1007,11 @@
   function renderChars(fromCreate) {
     panel(t('chars.title'), function (b) {
       var grid = h('div', 'chargrid');
-      [['human', t('chars.human')], ['fantasy', t('chars.fantasy')], ['scifi', t('chars.scifi')]].forEach(function (gr) {
+      [['rrw', t('chars.rrw')], ['human', t('chars.human')], ['fantasy', t('chars.fantasy')], ['scifi', t('chars.scifi')]].forEach(function (gr) {
         grid.appendChild(h('div', 'gh', gr[1]));
         C.LIST.filter(function (c) { return c.group === gr[0]; }).forEach(function (c) {
           var locked = !PF.isUnlocked(prof, c.id);
-          grid.appendChild(btn('<i style="background:' + c.c1 + '"></i>' + esc(c[S.lang]) + (locked ? ' 🔒' : ''), 'charbtn' + (edit.char === c.id ? ' on' : '') + (locked ? ' locked' : ''), function () {
+          grid.appendChild(btn('<span class="figbox">' + picOf(c.id) + '</span>' + esc(c[S.lang]) + (locked ? ' 🔒' : ''), 'charbtn' + (edit.char === c.id ? ' on' : '') + (locked ? ' locked' : ''), function () {
             if (locked) { toast(t('chars.locked', { a: t('ach.' + C.LOCKED[c.id]) }), 'warn'); }
             edit.char = c.id; edit.look = {}; stage.showcase(edit.char, edit.look, 'cheer'); renderChars(fromCreate);
           }));
@@ -938,10 +1020,11 @@
       b.appendChild(grid);
       var L = C.lookOf(edit.char, edit.look), def = C.BY[edit.char];
       var row = function (label, el) { var r = h('label', 'opt', '<span>' + label + '</span>'); r.appendChild(el); b.appendChild(r); };
-      ['c1', 'c2'].forEach(function (k) { var inp = h('input', 'color', null, { type: 'color' }); inp.value = L[k]; inp.oninput = function () { edit.look[k] = inp.value; stage.showcase(edit.char, edit.look, 'idle'); }; row(t('chars.' + k), inp); });
+      ['c1', 'c2'].forEach(function (k) { var inp = h('input', 'color', null, { type: 'color' }); inp.value = L[k]; inp.oninput = function () { edit.look[k] = inp.value; stage.showcase(edit.char, edit.look, 'idle'); }; row(t(def.kind === 'mini' ? (k === 'c1' ? 'chars.base1' : 'chars.base2') : 'chars.' + k), inp); });
       var seg = function (label, n, key, names) { var s = h('div', 'seg'); for (var i = 0; i < n; i++) (function (i) { s.appendChild(btn(names ? names[i] : String(i + 1), 'segbtn' + (L[key] === (names ? C[key === 'acc' ? 'ACCESSORIES' : 'EMOTES'][i] : i) ? ' on' : ''), function () { edit.look[key] = names ? C[key === 'acc' ? 'ACCESSORIES' : 'EMOTES'][i] : i; stage.showcase(edit.char, edit.look, key === 'pose' ? 'victory' : key === 'emote' ? edit.look.emote : 'idle'); renderChars(fromCreate); })); })(i); var r = h('div', 'opt'); r.appendChild(h('span', null, label)); r.appendChild(s); b.appendChild(r); };
-      seg(t('chars.outfit'), C.OUTFITS, 'outfit');
-      seg(t('chars.acc'), C.ACCESSORIES.length, 'acc', C.ACCESSORIES.map(function (a) { return t('acc.' + a); }));
+      if (def.kind === 'mini') { var fs = h('div', 'seg'); C.FINISH.forEach(function (f, i) { fs.appendChild(btn(t('finish.' + f), 'segbtn' + (L.outfit === i ? ' on' : ''), function () { edit.look.outfit = i; stage.showcase(edit.char, edit.look, 'cheer'); renderChars(fromCreate); })); }); var fr = h('div', 'opt'); fr.appendChild(h('span', null, t('chars.finish'))); fr.appendChild(fs); b.appendChild(fr); }
+      else seg(t('chars.outfit'), C.OUTFITS, 'outfit');
+      if (def.kind !== 'mini') seg(t('chars.acc'), C.ACCESSORIES.length, 'acc', C.ACCESSORIES.map(function (a) { return t('acc.' + a); }));
       seg(t('chars.pose'), C.POSES, 'pose');
       seg(t('chars.emote'), C.EMOTES.length, 'emote', C.EMOTES.map(function (a) { return t('emote.' + a); }));
       b.appendChild(h('h3', null, t('chars.try')));
@@ -963,7 +1046,7 @@
     panel(t('menu.worlds'), function (b) {
       W.ORDER.forEach(function (id) {
         var wd = W.get(id);
-        b.appendChild(btn('<b>' + wd.icon + ' ' + esc(wd.title[S.lang]) + '</b><small>' + esc(wd.desc[S.lang]) + '</small><small class="muted">' + t('worlds.sample', { a: esc(wd.sq[S.lang][39]), b: esc(wd.sq[S.lang][5]) }) + '</small>', 'wcard ' + id + (prof.world === id ? ' on' : ''), function () {
+        b.appendChild(btn((id === 'ricorewi' ? '<span class="new">2.0</span>' : '') + '<b>' + wd.icon + ' ' + esc(wd.title[S.lang]) + '</b><small>' + esc(wd.desc[S.lang]) + '</small><small class="muted">' + t('worlds.sample', { a: esc(wd.sq[S.lang][39]), b: esc(wd.sq[S.lang][5]) }) + '</small>', 'wcard ' + id + (prof.world === id ? ' on' : ''), function () {
           prof.world = id; saveProf(); stage.buildMenu(id); stage.showcase(prof.char, prof.look, 'cheer'); openWorlds(fromCreate);
         }));
       });
@@ -1058,8 +1141,9 @@
   // ---------- Regeln ----------
   function openRules(inGame) {
     panel(t('menu.rules'), function (b) {
-      if (!inGame) b.appendChild(btn('🎓 ' + t('tut.start'), 'btn primary', function () { startLocal({ players: [{ name: prof.name || t('player'), char: prof.char, look: prof.look, human: true }, { name: 'Robo', char: 'robot', human: false, bot: 'easy' }], mode: 'classic', cfg: R.config('classic'), world: prof.world }, true); }));
-      I.rules(S.lang).forEach(function (sec) { var d = h('details', 'rule'); d.appendChild(h('summary', null, sec[0])); d.appendChild(h('div', null, sec[1])); b.appendChild(d); });
+      if (!inGame) b.appendChild(btn('🎓 ' + t('tut.start'), 'btn primary', function () { startLocal({ players: [{ name: prof.name || t('player'), char: prof.char, look: prof.look, human: true }, { name: 'Robo', char: prof.char === 'robo' ? 'zotik' : 'robo', human: false, bot: 'easy' }], mode: 'classic', cfg: R.config('classic'), world: prof.world }, true); }));
+      I.rules(S.lang, M && M.s ? M.s.world : prof.world).forEach(function (sec) { var d = h('details', 'rule'); d.appendChild(h('summary', null, sec[0])); d.appendChild(h('div', null, sec[1])); b.appendChild(d); });
+      b.appendChild(h('p', 'small', 'Zotik: „KAI – The Little Fox Warrior“, Realidad Aumentada Empezando Desde Cero (Sketchfab), CC BY 4.0 · Rico: Microsoft Rocketbox (MIT) · Taschi: Quaternius (CC0)'));
       b.appendChild(h('p', 'muted small', t('rules.legal')));
     }, inGame ? { back: overlayBack } : null);
   }
@@ -1067,6 +1151,7 @@
   // ---------- Tastatur, Controller-Kamera ----------
   function onKey(e) {
     if (/INPUT|SELECT|TEXTAREA/.test((e.target || {}).tagName)) return;
+    if (cardDone && !$('card').hidden && /^(Space|Enter)$/.test(e.code)) { e.preventDefault(); if ($('card').querySelector('.btn')) cardDone(); return; }
     if (M && !$('hud').hidden && $('modal').hidden) {
       if (e.code === 'Space' || e.code === 'Enter') { var b = $('dock').querySelector('.btn.primary:not([disabled])'); if (b) { e.preventDefault(); b.click(); } }
       else if (e.code === 'Escape' || e.code === 'KeyP') pauseMenu();
@@ -1079,6 +1164,10 @@
       else if (e.code === 'KeyO') stage.overview();
       else if (e.code === 'KeyS') skipAnims();
       else if (e.code === 'KeyM') { S.mute = !S.mute; A.set({ mute: S.mute }); saveProf(); toast(S.mute ? '🔇' : '🔊'); }
+    } else if (M && !$('modal').hidden && /^(Space|Enter|ArrowLeft|ArrowRight)$/.test(e.code) && (e.target === document.body || !$('modalBody').contains(e.target))) {   // Dialoge ohne Maus: Enter/A wählt den Vorschlag, Pfeile wechseln die Zahlungsart
+      var tiles = [].slice.call($('modalBody').querySelectorAll('.paytile:not([disabled])')), k = tiles.findIndex(function (x) { return x.classList.contains('sel'); });
+      if (/Arrow/.test(e.code)) { if (tiles.length) { e.preventDefault(); if (k >= 0) tiles[k].classList.remove('sel'); tiles[(k + (e.code === 'ArrowRight' ? 1 : tiles.length - 1)) % tiles.length].classList.add('sel'); } }
+      else { var go = $('modalBody').querySelector('.mixbox .btn.primary'); if (!go || (k >= 0 && tiles[k].getAttribute('data-m') !== 'mix')) go = tiles[k] || $('modalBody').querySelector('.btn.primary'); if (go) { e.preventDefault(); go.click(); } }
     } else if (e.code === 'Escape' && !$('modal').hidden && !$('modal').classList.contains('block')) closeModal();
   }
   function bindPadCamera() {
@@ -1122,9 +1211,9 @@
   // Highlights für die TikTok-Steuerung im Stream (stream-tiktok.js): Aktion game:<id> – gilt für den Spieler am Zug
   function streamMoney(f, text) { if (!M || !M.s || M.client) return false; var i = M.s.cur, p = M.s.players[i]; if (!p || p.out) return false; f(p); floatText(i, text); toast(text + ' – ' + (p.name || ''), ''); renderHUD(); autosave(true); }
   window.EasyGamesStream = { actions: [
-    { id: 'pleite', icon: '💸', label: 'Pleite! Geld auf 0', run: function () { return streamMoney(function (p) { p.money = 0; }, '💸 Pleite!'); } },
-    { id: 'geldregen', icon: '💶', label: 'Geldregen +500', run: function () { return streamMoney(function (p) { p.money += 500; }, '💶 +500'); } },
-    { id: 'steuer', icon: '🧾', label: 'Steuer −200', run: function () { return streamMoney(function (p) { p.money -= 200; }, '🧾 −200'); } }
+    { id: 'pleite', icon: '💸', label: 'Pleite! Geld auf 0', run: function () { return streamMoney(function (p) { p.money = 0; p.acc = 0; }, '💸 Pleite!'); } },
+    { id: 'geldregen', icon: '💶', label: 'Geldregen +500', run: function () { return streamMoney(function (p) { p.money += 500; if (M.s.cfg.wallet) p.acc += 250; }, '💶 +500'); } },
+    { id: 'steuer', icon: '🧾', label: 'Steuer −200', run: function () { return streamMoney(function (p) { p.money -= 200; if (M.s.cfg.wallet) p.acc = Math.max(0, Math.min(p.acc, p.money)); }, '🧾 −200'); } }
   ] };
   window.RicoPolyDebug = { state: function () { return M && M.s; }, busy: function () { return !!(M && M.busy); }, act: function (a) { act(a); }, skip: skipAnims, profile: function () { return prof; }, stage: function () { return stage; },
     net: function () { return M && (M.host ? { role: 'host', fire: M.host.fire, conns: Object.keys(M.host.conns) } : M.client ? { role: 'guest', via: M.client.via, seat: M.seat } : null); } };

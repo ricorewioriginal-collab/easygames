@@ -15,16 +15,17 @@
     { id: 'streak3', icon: '🔥' }, { id: 'beat_hard', icon: '🧠' }, { id: 'tutorial_done', icon: '🎓' }, { id: 'all_worlds', icon: '🌍' },
     { id: 'online_game', icon: '🌐' }, { id: 'hotel', icon: '🏨' }
   ];
-  var DEFAULT_SETTINGS = { lang: (navigator.language || 'de').slice(0, 2) === 'en' ? 'en' : 'de', quality: 'auto', shadows: true, particles: true, reduced: false, saver: false, speed: 1, think: true, tips: true, autoCam: true, master: 0.8, music: 0.45, sfx: 0.8, mute: false };
+  var DEFAULT_SETTINGS = { lang: (navigator.language || 'de').slice(0, 2) === 'en' ? 'en' : 'de', quality: 'auto', shadows: true, particles: true, reduced: false, saver: false, speed: 1, think: true, tips: true, autoCam: true, pay: 'cash', master: 0.8, music: 0.45, sfx: 0.8, mute: false };
 
   function rid() { var a = new Uint8Array(9); (root.crypto || {}).getRandomValues ? root.crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; }); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
   function load() {
     var p = get('profile', null);
-    if (!p || !p.id) p = { id: rid(), name: '', avatar: '🙂', char: 'businessman', look: {}, created: Date.now() };
+    if (!p || !p.id) p = { id: rid(), name: '', avatar: '🙂', char: 'rico', look: {}, created: Date.now(), v2: 1 };
     p.stats = Object.assign({ games: 0, wins: 0, losses: 0, playMs: 0, highestMoney: 0, streak: 0, bestStreak: 0, byWorld: {}, byChar: {}, hardWins: 0, trades: 0 }, p.stats || {});
     p.achievements = p.achievements || {}; p.history = p.history || []; p.friends = p.friends || [];
     p.settings = Object.assign({}, DEFAULT_SETTINGS, p.settings || {});
-    p.world = p.world || 'metropolis';
+    if (!p.v2) { p.v2 = 1; p.world = 'ricorewi'; p.tips = {}; if (!p.char || p.char === 'businessman') { p.char = 'rico'; p.look = {}; } }   // einmalig: vorhandene Profile starten auf dem neuen Hauptbrett
+    p.world = p.world || 'ricorewi';
     return p;
   }
   function save(p) { p.updated = Date.now(); return set('profile', p); }
@@ -56,7 +57,7 @@
     if (won && s.players.some(function (x, i) { return i !== me && x.bot === 'hard'; })) { g('beat_hard'); st.hardWins++; }
     if (s.online) g('online_game');
     if (info.tutorial) g('tutorial_done');
-    if (['metropolis', 'fantasy', 'future'].every(function (w) { return st.byWorld[w]; })) g('all_worlds');
+    if (['ricorewi', 'metropolis', 'fantasy', 'future'].every(function (w) { return st.byWorld[w]; })) g('all_worlds');
     save(p);
     return gained;
   }

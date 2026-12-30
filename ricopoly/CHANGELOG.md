@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0 – 2026-12-30
+
+- Neues Hauptbrett „RicoReWi Edition“: Städte aus easygames, RicoReWi und RicoReWi Radio, vier Projekte statt Bahnhöfen, „Neues Ziel erreicht“ statt Los, Sendeausfall statt Gefängnis, 40 neue Karten rund um Sender, Musikwünsche und Alltag
+- Neue Mechanik: Bargeld, EC-Karte oder Kombi mit Rabatt, Cashback, Zinsen, Kombi-Sternen, Joker und Geldautomat; Computergegner nutzen sie auch; in den eigenen Regeln abschaltbar
+- 14 neue Spielfiguren auf Sockel (Rico, Zotik, Taschi, easygames-Figuren) in Farbe, Silber oder Gold
+- Neues Design: Sendestudio als Kulisse, Feldbilder, Geldflug, EC-Terminal, Menü, Bezahlfenster, Porträts
+- Farbtreue Darstellung in allen Welten
+- Alte Spielstände laufen nach den bisherigen Regeln weiter; Profile wechseln einmalig auf das neue Brett
+
 ## 1.1.0 – 2026-10-16
 
 - Weltweite Rangliste über Firebase (Spark-Tarif, anonyme Anmeldung, ein Eintrag je Gerät)

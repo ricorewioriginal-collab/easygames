@@ -43,20 +43,22 @@
     { t: 'move', to: 0 }, { t: 'move', to: 24 }, { t: 'move', to: 11 }, { t: 'rail' }, { t: 'rail' },
     { t: 'util' }, { t: 'money', v: 50 }, { t: 'goojf' }, { t: 'back', n: 3 }, { t: 'jail' },
     { t: 'repairs', h: 25, ho: 100 }, { t: 'money', v: -15 }, { t: 'move', to: 5 }, { t: 'move', to: 39 }, { t: 'payEach', v: 50 },
-    { t: 'money', v: 150 }, { t: 'money', v: 100 }, { t: 'money', v: -40 }, { t: 'move', to: 19 }, { t: 'fwd', n: 4 }
+    { t: 'money', v: 150 }, { t: 'money', v: 100 }, { t: 'money', v: -40 }, { t: 'move', to: 19 }, { t: 'fwd', n: 4 },
+    { t: 'cashloss', p: 10, w: 1 }, { t: 'accbonus', p: 10, w: 1 }, { t: 'star', w: 1 }, { t: 'joker', w: 1 }   // w: nur mit Bar/EC/Kombi-Regel
   ];
   var CHEST = [
     { t: 'move', to: 0 }, { t: 'money', v: 200 }, { t: 'money', v: -50 }, { t: 'money', v: 50 }, { t: 'goojf' },
     { t: 'jail' }, { t: 'collectEach', v: 50 }, { t: 'money', v: 100 }, { t: 'money', v: 20 }, { t: 'collectEach', v: 10 },
     { t: 'money', v: 100 }, { t: 'money', v: -100 }, { t: 'money', v: -50 }, { t: 'money', v: 25 }, { t: 'repairs', h: 40, ho: 115 },
-    { t: 'money', v: 10 }, { t: 'money', v: 100 }, { t: 'money', v: -30 }, { t: 'move', to: 1 }, { t: 'back', n: 2 }
+    { t: 'money', v: 10 }, { t: 'money', v: 100 }, { t: 'money', v: -30 }, { t: 'move', to: 1 }, { t: 'back', n: 2 },
+    { t: 'accbonus', p: 10, w: 1 }, { t: 'cashloss', p: 10, w: 1 }, { t: 'joker', w: 1 }, { t: 'star', w: 1 }
   ];
   var DECKS = { chance: CHANCE, chest: CHEST };
 
   // ---------- Voreinstellungen ----------
   var PRESETS = {
-    classic: { startMoney: 1500, passGo: 200, goDouble: false, auctions: true, parkingPot: false, maxRounds: 0, timeLimit: 0, turnTimer: 0, startProps: 0, houses: 32, hotels: 12, jailFine: 50, maxJailTurns: 3 },
-    quick: { startMoney: 1500, passGo: 300, goDouble: false, auctions: true, parkingPot: false, maxRounds: 20, timeLimit: 0, turnTimer: 0, startProps: 2, houses: 32, hotels: 12, jailFine: 50, maxJailTurns: 2 }
+    classic: { startMoney: 1500, passGo: 200, goDouble: false, auctions: true, parkingPot: false, maxRounds: 0, timeLimit: 0, turnTimer: 0, startProps: 0, houses: 32, hotels: 12, jailFine: 50, maxJailTurns: 3, wallet: true },
+    quick: { startMoney: 1500, passGo: 300, goDouble: false, auctions: true, parkingPot: false, maxRounds: 20, timeLimit: 0, turnTimer: 0, startProps: 2, houses: 32, hotels: 12, jailFine: 50, maxJailTurns: 2, wallet: true }
   };
   var LIMITS = { startMoney: [300, 10000], passGo: [0, 1000], maxRounds: [0, 200], timeLimit: [0, 240], turnTimer: [0, 300], startProps: [0, 4], houses: [8, 88], hotels: [1, 33], jailFine: [0, 500], maxJailTurns: [1, 5] };
 
@@ -71,6 +73,42 @@
     return c;
   }
 
+  // ---------- Bezahlen: Bargeld, EC-Karte oder Kombi (Regel cfg.wallet) ----------
+  // players[i].money = alles zusammen, players[i].acc = Anteil auf dem EC-Konto, Rest = Bargeld. Ohne die Regel ist acc immer 0.
+  // Bar: 5 % Rabatt beim Kaufen und Bauen · EC: je 500 RC Kartenumsatz 25 RC zurück, Zinsen beim Startfeld
+  // Kombi: ab 100 RC und mindestens 25 % je Teil gibt es einen Stern, 3 Sterne = Joker (die Bank zahlt die halbe Miete, höchstens 150 RC)
+  var WALLET = { discount: 5, ecStep: 500, ecBack: 25, mixMin: 100, mixShare: 0.25, stars: 3, interest: 3, interestMax: 30, atmFee: 10, jokerMax: 150 };
+  function cashOf(pl) { return pl.money - (pl.acc || 0); }
+  function payDue(s, amt, pay, buy) { return buy && s.cfg.wallet && pay && pay.m === 'cash' ? amt - Math.floor(amt * WALLET.discount / 100) : amt; }
+  // Teilt einen Betrag auf Bargeld und Konto auf. Ohne pay: Konto zuerst, dann Bargeld.
+  function split(pl, amt, pay) {
+    var acc = pl.acc || 0, cash = pl.money - acc, m = pay && pay.m;
+    if (pl.money < amt) return { err: 'noMoney' };
+    if (m === 'cash') return cash < amt ? { err: 'noCash' } : { cash: amt, card: 0 };
+    if (m === 'card') return acc < amt ? { err: 'noAcc' } : { cash: 0, card: amt };
+    if (m === 'mix') { var c = Math.floor(+pay.cash); return !(c >= 0) || c > amt || c > cash || amt - c > acc ? { err: 'badSplit' } : { cash: c, card: amt - c }; }
+    var k = Math.min(acc, amt); return { cash: amt - k, card: k };
+  }
+  function jokerHelp(amt) { return Math.min(WALLET.jokerMax, Math.floor(amt / 2)); }
+  function mixDefault(pl, amt) { var c = Math.ceil(amt / 2); return Math.max(amt - (pl.acc || 0), Math.min(cashOf(pl), c)); }
+  function deduct(pl, sp) { pl.money -= sp.cash + sp.card; if (sp.card) pl.acc -= sp.card; }
+  function credit(s, p, amt, onCard) { var pl = s.players[p]; pl.money += amt; if (onCard && s.cfg.wallet) pl.acc = (pl.acc || 0) + amt; }
+  function addStar(s, out, p) {
+    var pl = s.players[p]; pl.stars = (pl.stars || 0) + 1;
+    if (pl.stars >= WALLET.stars) { pl.stars = 0; pl.jok = (pl.jok || 0) + 1; ev(s, out, { e: 'perk', k: 'joker', p: p }); }
+    else ev(s, out, { e: 'perk', k: 'star', p: p, stars: pl.stars });
+  }
+  function perks(s, out, p, sp, pay) {   // Vorteile nur bei bewusst gewählter Zahlungsart
+    if (!s.cfg.wallet || !pay) return;
+    var pl = s.players[p], amt = sp.cash + sp.card;
+    if (sp.card) {
+      pl.spent = (pl.spent || 0) + sp.card;
+      var back = Math.floor(pl.spent / WALLET.ecStep) * WALLET.ecBack;
+      if (back) { pl.spent %= WALLET.ecStep; credit(s, p, back, true); track(s, p); ev(s, out, { e: 'perk', k: 'cashback', p: p, amt: back }); }
+    }
+    if (pay.m === 'mix' && amt >= WALLET.mixMin && Math.min(sp.cash, sp.card) >= amt * WALLET.mixShare) addStar(s, out, p);
+  }
+
   // ---------- Zufall (mulberry32, Zustand als Zahl im Spielstand) ----------
   function rnd(s) {
     var t = (s.rng = (s.rng + 0x6D2B79F5) >>> 0);
@@ -81,6 +119,8 @@
   function die(s) { return 1 + Math.floor(rnd(s) * 6); }
   function shuffle(s, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd(s) * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+
+  function deckIds(d, cfg) { return range(d.length).filter(function (i) { return !d[i].w || cfg.wallet; }); }
 
   // ---------- Neue Partie ----------
   // players: [{ name, char, human, bot: 'easy'|'medium'|'hard', look }]
@@ -95,7 +135,7 @@
       world: opt.world || 'metropolis', online: !!opt.online, cfg: cfg, rng: seed, created: opt.now || 0,
       players: players.map(function (p, i) {
         return { name: String(p.name || ('Spieler ' + (i + 1))).slice(0, 24), char: p.char || 'businessman', look: p.look || null, human: !!p.human, bot: p.human ? null : (p.bot || 'medium'),
-          uid: p.uid || null, money: cfg.startMoney, pos: 0, jail: false, jailTurns: 0, cards: [], out: false, doubles: 0 };
+          uid: p.uid || null, acc: cfg.wallet ? Math.floor(cfg.startMoney / 20) * 10 : 0, spent: 0, stars: 0, jok: 0, atm: 0, money: cfg.startMoney, pos: 0, jail: false, jailTurns: 0, cards: [], out: false, doubles: 0 };
       }),
       own: BOARD.map(function (b, i) { return ownable(i) ? { o: -1, h: 0, m: false } : null; }),
       bank: { houses: cfg.houses, hotels: cfg.hotels }, pot: 0,
@@ -104,8 +144,8 @@
       pending: null, auction: null, debts: [], cont: null, trades: [], tradeSeq: 1,
       seen: [], seq: 0, log: [], winner: -1, endReason: '', lastAction: null, stats: players.map(function () { return { rentPaid: 0, rentGot: 0, bought: 0, built: 0, trades: 0, auctionsWon: 0, maxMoney: cfg.startMoney, maxAuction: 0 }; })
     };
-    s.decks.chance.order = shuffle(s, range(CHANCE.length));
-    s.decks.chest.order = shuffle(s, range(CHEST.length));
+    s.decks.chance.order = shuffle(s, deckIds(CHANCE, cfg));
+    s.decks.chest.order = shuffle(s, deckIds(CHEST, cfg));
     if (cfg.startProps) {   // Schnellspiel: zufällig verteilte Startgrundstücke (bezahlt von der Bank, kein Geldabzug)
       var free = shuffle(s, BOARD.map(function (b, i) { return i; }).filter(ownable));
       for (var r = 0; r < cfg.startProps; r++) s.players.forEach(function (p, pi) { var sq = free.pop(); if (sq != null) s.own[sq].o = pi; });
@@ -168,29 +208,35 @@
   function charge(s, out, from, to, amount, why) { if (amount > 0) s.debts.push({ from: from, to: to, amount: amount, why: why || '' }); }
   function give(s, out, to, amount, why) {
     if (amount <= 0) return;
-    s.players[to].money += amount; track(s, to);
-    ev(s, out, { e: 'pay', from: -1, to: to, amt: amount, why: why || '' });
+    credit(s, to, amount, why === 'go' || why === 'zins' || why === 'bonus'); track(s, to);
+    ev(s, out, { e: 'pay', card: why === 'go' || why === 'zins' || why === 'bonus' ? amount : 0, from: -1, to: to, amt: amount, why: why || '' });
   }
   // Bezahlt Schulden der Reihe nach. true = alles erledigt, false = Spieler muss Geld beschaffen (Phase 'debt').
-  function settle(s, out) {
+  // Mit der Bar/EC/Kombi-Regel wählt der Spieler am Zug bei jeder eigenen Zahlung die Zahlungsart (Phase 'debt' mit genug Geld).
+  function choice(s, d) { return !!(s.cfg.wallet && d && d.from === s.cur && /^(rent|tax|card|jail)$/.test(d.why)); }
+  function settle(s, out, how) {
+    var auto = false;
     while (s.debts.length) {
       var d = s.debts[0], pl = s.players[d.from];
       if (pl.out) { s.debts.shift(); continue; }
       if (d.to >= 0 && s.players[d.to].out) d.to = -1;
-      if (pl.money < d.amount) { s.phase = 'debt'; return false; }
-      pl.money -= d.amount;
-      if (d.to >= 0) { s.players[d.to].money += d.amount; track(s, d.to); if (d.why === 'rent') { s.stats[d.from].rentPaid += d.amount; s.stats[d.to].rentGot += d.amount; } }
+      if (pl.money < d.amount || (choice(s, d) && !how && !auto)) { s.phase = 'debt'; return false; }
+      var sp = split(pl, d.amount, how), used = how; if (sp.err) sp = split(pl, d.amount);
+      how = null; if (d.why === 'card' && d.from === s.cur) auto = true;   // eine Karte mit mehreren Empfängern: einmal wählen genügt
+      deduct(pl, sp);
+      if (d.to >= 0) { s.players[d.to].money += d.amount; if (sp.card) s.players[d.to].acc += sp.card; track(s, d.to); if (d.why === 'rent') { s.stats[d.from].rentPaid += d.amount; s.stats[d.to].rentGot += d.amount; } }
       else if (s.cfg.parkingPot && (d.why === 'tax' || d.why === 'card' || d.why === 'jail')) s.pot += d.amount;
-      ev(s, out, { e: 'pay', from: d.from, to: d.to, amt: d.amount, why: d.why });
+      ev(s, out, { e: 'pay', from: d.from, to: d.to, amt: d.amount, why: d.why, cash: sp.cash, card: sp.card });
+      perks(s, out, d.from, sp, used);
       s.debts.shift();
     }
     return true;
   }
   // Schulden begleichen und dann mit cont weitermachen
-  function pay(s, out, cont) {
+  function pay(s, out, cont, how) {
     if (!s.cont) s.cont = cont;
     if (s.phase === 'debt' && s.debts.length && s.players[s.debts[0].from].money < s.debts[0].amount) return;
-    if (settle(s, out)) { var c = s.cont; s.cont = null; resume(s, out, c); }
+    if (settle(s, out, how)) { var c = s.cont; s.cont = null; resume(s, out, c); }
   }
   function resume(s, out, c) {
     c = c || { k: 'finish' };
@@ -217,7 +263,9 @@
   }
   function passGo(s, out, exact) {
     var amt = s.cfg.passGo * (exact && s.cfg.goDouble ? 2 : 1);
+    var acc = s.cfg.wallet ? s.players[s.cur].acc || 0 : 0;
     give(s, out, s.cur, amt, 'go');
+    give(s, out, s.cur, Math.min(WALLET.interestMax, Math.floor(acc * WALLET.interest / 100)), 'zins');
   }
   function moveTo(s, out, to, mod) {
     var p = s.players[s.cur], from = p.pos, steps = (to - from + 40) % 40, path = [];
@@ -282,6 +330,13 @@
       case 'money':
         if (c.v > 0) { give(s, out, p, c.v, 'card'); finish(s, out); } else { charge(s, out, p, -1, -c.v, 'card'); pay(s, out, { k: 'finish' }); }
         return;
+      case 'cashloss':
+        var loss = Math.floor(cashOf(pl) * c.p / 100);
+        if (loss) { pl.money -= loss; if (s.cfg.parkingPot) s.pot += loss; ev(s, out, { e: 'pay', from: p, to: -1, amt: loss, why: 'loss', cash: loss, card: 0 }); }
+        finish(s, out); return;
+      case 'accbonus': give(s, out, p, Math.max(20, Math.min(100, Math.floor((pl.acc || 0) * c.p / 100))), 'bonus'); finish(s, out); return;
+      case 'star': addStar(s, out, p); finish(s, out); return;
+      case 'joker': pl.jok = (pl.jok || 0) + 1; ev(s, out, { e: 'perk', k: 'joker', p: p }); finish(s, out); return;
       case 'move': moveTo(s, out, c.to, null); return;
       case 'rail': moveTo(s, out, nearest(pl.pos, RAILS), 'rail2'); return;
       case 'util': moveTo(s, out, nearest(pl.pos, UTILS), 'util10'); return;
@@ -338,7 +393,7 @@
     s.own.forEach(function (o, i) { if (o && o.o === p) props.push(i); });
     if (cred >= 0) {
       var c = s.players[cred];
-      c.money += pl.money; track(s, cred);
+      c.money += pl.money; if (pl.acc) c.acc = (c.acc || 0) + pl.acc; track(s, cred);
       props.forEach(function (i) {
         s.own[i].o = cred;
         if (s.own[i].m) s.debts.push({ from: cred, to: -1, amount: Math.ceil(BOARD[i].price / 2 * 0.1), why: 'interest' });
@@ -349,7 +404,7 @@
       pl.cards.forEach(function (d) { s.decks[d].order.push(DECKS[d].indexOf(DECKS[d].filter(function (x) { return x.t === 'goojf'; })[0])); });
     }
     ev(s, out, { e: 'bankrupt', p: p, to: cred, props: props, cash: pl.money, bsale: pl.money - before });
-    pl.money = 0; pl.cards = []; pl.out = true; pl.jail = false; pl.outAt = s.seq;
+    pl.money = 0; pl.acc = 0; pl.cards = []; pl.out = true; pl.jail = false; pl.outAt = s.seq;
     s.debts = s.debts.filter(function (d) { return d.from !== p; });
     s.debts.forEach(function (d) { if (d.to === p) d.to = -1; });
     s.trades = s.trades.filter(function (t) { return t.from !== p && t.to !== p; });
@@ -382,10 +437,10 @@
     if (!a.parts.length || (a.parts.length === 1 && a.bidder === a.parts[0])) {
       if (a.bidder >= 0 && !s.players[a.bidder].out) {
         var w = s.players[a.bidder];
-        w.money -= a.high; s.own[a.sq].o = a.bidder;
+        var wsp = split(w, a.high); deduct(w, wsp); s.own[a.sq].o = a.bidder;
         s.stats[a.bidder].auctionsWon++; s.stats[a.bidder].bought++;
         if (a.high > s.stats[a.bidder].maxAuction) s.stats[a.bidder].maxAuction = a.high;
-        ev(s, out, { e: 'sold', p: a.bidder, sq: a.sq, amt: a.high });
+        ev(s, out, { e: 'sold', p: a.bidder, sq: a.sq, amt: a.high, cash: wsp.cash, card: wsp.card });
       } else ev(s, out, { e: 'unsold', sq: a.sq });
       s.auction = null;
       finish(s, out);
@@ -477,7 +532,7 @@
     return sideError(s, t.from, t.give) || sideError(s, t.to, t.get);
   }
   function transferSide(s, out, from, to, side) {
-    if (side.money) { s.players[from].money -= side.money; s.players[to].money += side.money; track(s, to); }
+    if (side.money) { var sp = split(s.players[from], side.money); deduct(s.players[from], sp); s.players[to].money += side.money; if (sp.card) s.players[to].acc += sp.card; track(s, to); }
     side.props.forEach(function (sq) {
       s.own[sq].o = to;
       if (s.own[sq].m) s.debts.push({ from: to, to: -1, amount: Math.ceil(BOARD[sq].price / 2 * 0.1), why: 'interest' });
@@ -525,10 +580,11 @@
       case 'payJail': {
         var pj = s.players[p];
         if (!isCur || s.phase !== 'roll' || !pj.jail) return fail(state, 'notNow');
-        if (pj.money < s.cfg.jailFine) return fail(state, 'noMoney');
-        pj.money -= s.cfg.jailFine; if (s.cfg.parkingPot) s.pot += s.cfg.jailFine;
+        var jsp = split(pj, s.cfg.jailFine, action.pay); if (jsp.err) return fail(state, jsp.err);
+        deduct(pj, jsp); if (s.cfg.parkingPot) s.pot += s.cfg.jailFine;
         pj.jail = false; pj.jailTurns = 0;
-        ev(s, out, { e: 'pay', from: p, to: -1, amt: s.cfg.jailFine, why: 'jail' });
+        ev(s, out, { e: 'pay', from: p, to: -1, amt: s.cfg.jailFine, why: 'jail', cash: jsp.cash, card: jsp.card });
+        perks(s, out, p, jsp, action.pay);
         ev(s, out, { e: 'free', p: p, how: 'pay' });
         break;
       }
@@ -543,10 +599,11 @@
       }
       case 'buy': {
         if (!isCur || s.phase !== 'buy' || !s.pending) return fail(state, 'notNow');
-        var sq = s.pending.sq, price = BOARD[sq].price;
-        if (s.players[p].money < price) return fail(state, 'noMoney');
-        s.players[p].money -= price; s.own[sq].o = p; s.stats[p].bought++;
-        ev(s, out, { e: 'buy', p: p, sq: sq, amt: price });
+        var sq = s.pending.sq, price = payDue(s, BOARD[sq].price, action.pay, true), bsp = split(s.players[p], price, action.pay);
+        if (bsp.err) return fail(state, bsp.err);
+        deduct(s.players[p], bsp); s.own[sq].o = p; s.stats[p].bought++;
+        ev(s, out, { e: 'buy', p: p, sq: sq, amt: price, cash: bsp.cash, card: bsp.card });
+        perks(s, out, p, bsp, action.pay);
         finish(s, out);
         break;
       }
@@ -579,10 +636,12 @@
       case 'build': {
         if (!canManage(s, p) || s.phase === 'debt') return fail(state, 'notNow');
         err = buildError(s, p, action.sq); if (err) return fail(state, err);
-        var bo = s.own[action.sq], bb = BOARD[action.sq];
+        var bo = s.own[action.sq], bb = BOARD[action.sq], hc = payDue(s, bb.hc, action.pay, true), hsp = split(s.players[p], hc, action.pay);
+        if (hsp.err) return fail(state, hsp.err);
         if (bo.h === 4) { s.bank.hotels--; s.bank.houses += 4; } else s.bank.houses--;
-        bo.h++; s.players[p].money -= bb.hc; s.stats[p].built++;
-        ev(s, out, { e: 'build', p: p, sq: action.sq, h: bo.h, amt: bb.hc });
+        bo.h++; deduct(s.players[p], hsp); s.stats[p].built++;
+        ev(s, out, { e: 'build', p: p, sq: action.sq, h: bo.h, amt: hc, cash: hsp.cash, card: hsp.card });
+        perks(s, out, p, hsp, action.pay);
         break;
       }
       case 'sell': {
@@ -593,10 +652,10 @@
           var back = Math.min(4, s.bank.houses);   // Hotel abbauen: so viele Häuser zurück, wie die Bank hat (Rest wird mitverkauft)
           s.bank.hotels++; s.bank.houses -= back;
           var lv = 5 - back; so.h = back;
-          s.players[p].money += lv * sb.hc / 2;
+          credit(s, p, lv * sb.hc / 2, true);
           ev(s, out, { e: 'sell', p: p, sq: action.sq, h: so.h, amt: lv * sb.hc / 2 });
         } else {
-          so.h--; s.bank.houses++; s.players[p].money += sb.hc / 2;
+          so.h--; s.bank.houses++; credit(s, p, sb.hc / 2, true);
           ev(s, out, { e: 'sell', p: p, sq: action.sq, h: so.h, amt: sb.hc / 2 });
         }
         if (s.phase === 'debt') pay(s, out, null);
@@ -605,7 +664,7 @@
       case 'mortgage': {
         if (!canManage(s, p)) return fail(state, 'notNow');
         err = mortgageError(s, p, action.sq); if (err) return fail(state, err);
-        s.own[action.sq].m = true; s.players[p].money += BOARD[action.sq].price / 2;
+        s.own[action.sq].m = true; credit(s, p, BOARD[action.sq].price / 2, true);
         ev(s, out, { e: 'mortgage', p: p, sq: action.sq, amt: BOARD[action.sq].price / 2 });
         if (s.phase === 'debt') pay(s, out, null);
         break;
@@ -614,21 +673,38 @@
         if (!canManage(s, p) || s.phase === 'debt') return fail(state, 'notNow');
         err = unmortgageError(s, p, action.sq); if (err) return fail(state, err);
         var uc = unmortgageCost(action.sq);
-        s.own[action.sq].m = false; s.players[p].money -= uc;
+        s.own[action.sq].m = false; deduct(s.players[p], split(s.players[p], uc));
         ev(s, out, { e: 'unmortgage', p: p, sq: action.sq, amt: uc });
         break;
       }
       case 'payDebt': {
         if (s.phase !== 'debt' || !s.debts.length || s.debts[0].from !== p) return fail(state, 'notNow');
-        if (s.players[p].money < s.debts[0].amount) return fail(state, 'noMoney');
-        pay(s, out, null);
+        var hd = s.debts[0], half = jokerHelp(hd.amount);
+        if (action.joker) {   // Kombi-Joker: die Bank übernimmt die halbe Miete
+          if (hd.why !== 'rent' || !(s.players[p].jok > 0) || half < 1) return fail(state, 'noJoker');
+          s.players[p].jok--; hd.amount -= half;
+        }
+        var chk = split(s.players[p], hd.amount, action.pay); if (chk.err) return fail(state, chk.err);
+        if (action.joker) { ev(s, out, { e: 'perk', k: 'jokerUsed', p: p, amt: half }); if (hd.to >= 0) give(s, out, hd.to, half, 'bonus'); }
+        pay(s, out, null, action.pay || { m: 'auto' });
+        break;
+      }
+      case 'atm': {   // Geldautomat: amount > 0 abheben, < 0 einzahlen; einmal je Zug, Abheben kostet eine Gebühr
+        var am = Math.trunc(+action.amount) || 0, ap = s.players[p];
+        if (!s.cfg.wallet || !isCur || !/^(roll|buy|end)$/.test(s.phase)) return fail(state, 'notNow');
+        if (ap.atm === s.turnId) return fail(state, 'atmUsed');
+        if (!am) return fail(state, 'badAction');
+        if (am > 0 ? am + WALLET.atmFee > ap.acc : -am > cashOf(ap)) return fail(state, am > 0 ? 'noAcc' : 'noCash');
+        ap.acc -= am; ap.atm = s.turnId;
+        if (am > 0) { ap.acc -= WALLET.atmFee; ap.money -= WALLET.atmFee; }
+        ev(s, out, { e: 'atm', p: p, amt: am, fee: am > 0 ? WALLET.atmFee : 0 });
         break;
       }
       case 'bankrupt': {
         if (s.phase !== 'debt' || !s.debts.length || s.debts[0].from !== p) return fail(state, 'notNow');
         // Erst flüssig machen: Bankrott nur, wenn das Verkaufbare nicht reicht oder nichts mehr verkauft/beliehen werden kann
         var owe = s.debts.filter(function (d) { return d.from === p; }).reduce(function (a, d) { return a + d.amount; }, 0);
-        if (liquidity(s, p) >= owe && canRaise(s, p)) return fail(state, 'mustLiquidate');
+        if (s.players[p].money >= owe || (liquidity(s, p) >= owe && canRaise(s, p))) return fail(state, 'mustLiquidate');
         bankrupt(s, out, p);
         break;
       }
@@ -720,7 +796,7 @@
     if (p === s.cur && s.phase === 'buy') { if (pl.money >= BOARD[s.pending.sq].price) r.push('buy'); r.push('decline'); }
     if (p === s.cur && s.phase === 'end') r.push('endTurn');
     if (s.phase === 'auction' && actor(s) === p) r.push('bid', 'pass');
-    if (s.phase === 'debt' && actor(s) === p) { if (pl.money >= s.debts[0].amount) r.push('payDebt'); r.push('bankrupt'); }
+    if (s.phase === 'debt' && actor(s) === p) { if (pl.money >= s.debts[0].amount) r.push('payDebt'); else r.push('bankrupt'); }
     return r;
   }
   function validate(s) {   // Plausibilitätsprüfung eines geladenen Spielstands
@@ -735,12 +811,12 @@
       if (o) { if (o.o >= s.players.length || o.h < 0 || o.h > 5) return 'own'; if (o.h === 5) ho++; else h += o.h; }
     }
     if (h + s.bank.houses !== s.cfg.houses || ho + s.bank.hotels !== s.cfg.hotels) return 'buildings';
-    if (s.players.some(function (p) { return !(p.money >= 0) || p.pos < 0 || p.pos > 39; })) return 'players';
+    if (s.players.some(function (p) { return !(p.money >= 0) || !((p.acc || 0) >= 0) || (p.acc || 0) > p.money || p.pos < 0 || p.pos > 39; })) return 'players';
     return '';
   }
 
   return {
-    SCHEMA: SCHEMA, BOARD: BOARD, GROUPS: GROUPS, RAILS: RAILS, UTILS: UTILS, JAIL: JAIL, RAIL_RENT: RAIL_RENT, CHANCE: CHANCE, CHEST: CHEST, PRESETS: PRESETS, LIMITS: LIMITS,
+    SCHEMA: SCHEMA, BOARD: BOARD, GROUPS: GROUPS, RAILS: RAILS, UTILS: UTILS, JAIL: JAIL, RAIL_RENT: RAIL_RENT, CHANCE: CHANCE, CHEST: CHEST, PRESETS: PRESETS, LIMITS: LIMITS, WALLET: WALLET, cashOf: cashOf, split: split, payDue: payDue, mixDefault: mixDefault, jokerHelp: jokerHelp, choice: choice,
     newGame: newGame, apply: apply, config: config, rent: rent, worth: worth, liquidity: liquidity, ownable: ownable, groupOwned: groupOwned, countOwned: countOwned,
     buildError: buildError, sellError: sellError, mortgageError: mortgageError, unmortgageError: unmortgageError, unmortgageCost: unmortgageCost, canManage: canManage,
     tradeError: function (s, t) { return tradeError(s, { from: t.from, to: t.to, give: normSide(t.give), get: normSide(t.get) }); },

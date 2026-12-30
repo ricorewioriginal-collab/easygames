@@ -1,4 +1,4 @@
-/*! RicoPoly 3D – drei Spielwelten: Feldnamen, Farben, Kartentexte (DE/EN). Regeln und Werte sind in allen Welten gleich (rules.js).
+/*! RicoPoly 3D – vier Spielwelten: Feldnamen, Farben, Kartentexte (DE/EN). Regeln und Werte sind in allen Welten gleich (rules.js).
  * Platzhalter in Kartentexten: {v} Betrag, {h}/{ho} Kosten je Haus/Hotel, {n} Felder, {sq} Zielfeld, {go} Startfeld, {jail} Gefängnis. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -8,6 +8,30 @@
   function names(s) { return s.split('|'); }
 
   var W = {
+    ricorewi: {
+      id: 'ricorewi', icon: '📡',
+      title: { de: 'RicoReWi Edition', en: 'RicoReWi Edition' },
+      desc: { de: 'Das neue Hauptbrett: Städte aus easygames, vier große Projekte und Ereignisse aus dem Sendestudio von RicoReWi Radio.', en: 'The new main board: cities from easygames, four big projects and events straight from the RicoReWi Radio studio.' },
+      groups: ['#9a5b34', '#3cc3f2', '#ff4f9a', '#ff9330', '#ef3340', '#ffd21f', '#1fb06b', '#4a35c9'],
+      sky: [0x150b38, 0x4a1f74], ground: 0x1c1236, board: 0xfbfaf6, accent: 0x2fd3a6, dark: true, light: true, music: { root: 50, scale: [0, 2, 4, 7, 9, 11], tempo: 112, wave: 'triangle' },
+      ambience: 'neon',
+      // Bild je Feld: Kachel in assets/felder.webp (6 Spalten, siehe tools/make-ricopoly-felder.py)
+      art: { 1: 0, 3: 1, 6: 2, 8: 3, 9: 4, 11: 5, 13: 6, 14: 7, 16: 8, 18: 9, 19: 10, 21: 11, 23: 12, 24: 13, 26: 14, 27: 15, 29: 16, 31: 17, 32: 18, 34: 19, 37: 20, 39: 21, 5: 22, 15: 23, 25: 24, 35: 25 },
+      sq: {
+        de: names('Neues Ziel erreicht|Hüpfstraße|Community|Retro-Gassen|Sendelizenz|RicoReWi Radio|Bunte Insel|Ereignis|Wolkenhafen|Lumenau|Sendeausfall|Pride City|Sendemast|Partyverse|Konfetti-Platz|RicoReWi Universe|Sonnenhof|Community|Urwaldlager|Kart-Rush-Ring|Freie Frequenz|Darts-Arena|Ereignis|Groove-Arena|Easyclash-Ring|Pride by RicoReWi|Marktrausch|Quiz-Palast|Streaming-Server|Casino-Meile|Störsignal|Aetherion|Riftzone|Community|Zotik-Tal|Easygames|Ereignis|Funkhaus|Serverkosten|RicoReWi World'),
+        en: names('New goal reached|Hop Street|Community|Retro Lanes|Broadcast Licence|RicoReWi Radio|Rainbow Island|Event|Cloud Harbour|Lumenau|Signal Lost|Pride City|Radio Tower|Partyverse|Confetti Square|RicoReWi Universe|Sunny Farm|Community|Jungle Camp|Kart Rush Ring|Free Frequency|Darts Arena|Event|Groove Arena|Easyclash Ring|Pride by RicoReWi|Market Rush|Quiz Palace|Streaming Server|Casino Mile|Interference|Aetherion|Riftzone|Community|Zotik Valley|Easygames|Event|Broadcasting House|Server Costs|RicoReWi World')
+      },
+      deck: { chance: { de: 'Ereignis', en: 'Event' }, chest: { de: 'Community', en: 'Community' } },
+      chance: {
+        de: ['Dein Wunschsong läuft auf Platz 1! Rücke vor bis „{go}“.', 'RockRadio 24 überträgt live aus dem Ring: Gehe zum Feld {sq}.', 'Einladung zur Parade: Gehe nach {sq}.', 'Projektstart! Gehe zum nächsten Projekt. Gehört es jemandem, zahle die doppelte Miete.', 'Alle Sender schalten zusammen: Gehe zum nächsten Projekt. Gehört es jemandem, zahle die doppelte Miete.', 'Technikcheck: Gehe zum nächsten Werk. Gehört es jemandem, würfle und zahle das Zehnfache.', 'Dein Musikwunsch läuft bei ChartRadio 24 rauf und runter: +{v}.', 'Notstromaggregat! Damit kommst du sofort aus dem Feld „{jail}“. Karte behalten oder verkaufen.', 'Rückkopplung im Studio! Gehe {n} Felder zurück.', 'Jemand ist über das Sendekabel gestolpert! Ab ins Feld „{jail}“, ohne Zielbonus.', 'Neue Technik für alle Studios: Zahle {h} je Haus und {ho} je Hotel.', 'Zu laut aufgedreht – die Nachbarn klingeln: Zahle {v}.', 'Sendung im Hauptstudio: Gehe zum Feld {sq}.', 'Roter Teppich! Du bist eingeladen: Gehe zum Feld {sq}.', 'Du moderierst die Morgenshow und gibst Frühstück aus: Zahle jedem Mitspieler {v}.', 'Dein Podcast geht durch die Decke: +{v}.', 'ClubRadio 24 spielt deinen Remix die ganze Nacht: +{v}.', 'Neues Mikrofon bestellt: Zahle {v}.', 'Startplatz frei: Gehe zum Feld {sq}.', 'Dein Song wird schneller gespielt: Gehe {n} Felder vor.'],
+        en: ['Your song request hits number 1! Advance to "{go}".', 'RockRadio 24 is live from the ring: go to {sq}.', 'You are invited to the parade: go to {sq}.', 'Project launch! Go to the next project. If owned, pay double rent.', 'All stations go live together: go to the next project. If owned, pay double rent.', 'Tech check: go to the nearest utility. If owned, roll and pay ten times the dice.', 'Your song request is on heavy rotation at ChartRadio 24: +{v}.', 'Backup generator! It gets you out of "{jail}" at once. Keep or sell this card.', 'Feedback in the studio! Go back {n} spaces.', 'Someone tripped over the broadcast cable! Straight to "{jail}", no goal bonus.', 'New gear for every studio: pay {h} per house and {ho} per hotel.', 'Turned up too loud – the neighbours ring: pay {v}.', 'Show time in the main studio: go to {sq}.', 'Red carpet! You are invited: go to {sq}.', 'You host the morning show and buy breakfast: pay each player {v}.', 'Your podcast goes viral: +{v}.', 'ClubRadio 24 plays your remix all night: +{v}.', 'New microphone ordered: pay {v}.', 'A starting slot is free: go to {sq}.', 'Your song plays at double speed: move forward {n} spaces.']
+      },
+      chest: {
+        de: ['Die Community feuert dich an! Rücke vor bis „{go}“.', 'Die Bank hat sich zu deinen Gunsten verrechnet: +{v}.', 'Arztbesuch wegen Heiserkeit: Zahle {v}.', 'Flohmarkt mit alten Schallplatten: +{v}.', 'Die Technik-Crew hilft dir aus dem Feld „{jail}“. Karte behalten oder verkaufen.', 'Kaffee über das Mischpult gekippt! Ab ins Feld „{jail}“, ohne Zielbonus.', 'Du organisierst das Hörertreffen: Jeder Mitspieler zahlt dir {v}.', 'SchlagerPop 24 verlost einen Hauptpreis – du gewinnst: +{v}.', 'Steuerrückzahlung: +{v}.', 'Du hast Geburtstag und wirst live gegrüßt! Jeder Mitspieler schenkt dir {v}.', 'Highscore bei easygames geknackt: +{v}.', 'Autoreparatur: Zahle {v}.', 'Neue Kopfhörer: Zahle {v}.', 'KultRadio 24 spielt deinen Lieblingssong von früher: +{v}.', 'Stromrechnung für alle Gebäude: Zahle {h} je Haus und {ho} je Hotel.', 'Zweiter Platz beim Karaoke-Abend: +{v}.', 'Dein Sparvertrag wird fällig: +{v}.', 'Spende für das Straßenfest: Zahle {v}.', 'Ein Freund wartet auf dich: Gehe zum Feld {sq}.', 'Falsch abgebogen: Gehe {n} Felder zurück.'],
+        en: ['The community cheers you on! Advance to "{go}".', 'Bank error in your favour: +{v}.', 'Doctor visit for a sore throat: pay {v}.', 'Flea market with old records: +{v}.', 'The tech crew gets you out of "{jail}". Keep or sell this card.', 'Coffee spilled over the mixing desk! Straight to "{jail}", no goal bonus.', 'You organise the listeners\' meet-up: every player pays you {v}.', 'SchlagerPop 24 raffles a grand prize – you win: +{v}.', 'Tax refund: +{v}.', 'It is your birthday and you get a live shout-out! Every player gives you {v}.', 'New high score at easygames: +{v}.', 'Car repair: pay {v}.', 'New headphones: pay {v}.', 'KultRadio 24 plays your favourite oldie: +{v}.', 'Power bill for all buildings: pay {h} per house and {ho} per hotel.', 'Second place at karaoke night: +{v}.', 'Your savings plan pays out: +{v}.', 'Donation to the street party: pay {v}.', 'A friend is waiting: go to {sq}.', 'Wrong turn: go back {n} spaces.']
+      }
+    },
+
     metropolis: {
       id: 'metropolis', icon: '🏙️',
       title: { de: 'Metropolis', en: 'Metropolis' },
@@ -74,15 +98,26 @@
       }
     }
   };
-  var ORDER = ['metropolis', 'fantasy', 'future'];
+  var ORDER = ['ricorewi', 'metropolis', 'fantasy', 'future'];
+  // Karten 20–23 gehören zur Bezahl-Regel (Bar/EC/Kombi) und lauten in allen Welten gleich
+  var PAYCARDS = {
+    chance: {
+      de: ['Geldbeutel verloren! Du verlierst {p} % deines Bargelds.', 'Treuebonus deiner Bank: {p} % deines Kontostands, mindestens 20 und höchstens 100 RC.', 'Kombi-Aktion: Du bekommst einen Kombi-Stern.', 'Glückslos gezogen: Du bekommst einen Joker für die nächste hohe Miete.'],
+      en: ['You lost your wallet! You lose {p}% of your cash.', 'Loyalty bonus from your bank: {p}% of your account balance, at least 20 and at most 100 RC.', 'Combo deal: you get a combo star.', 'Lucky ticket: you get a joker for your next high rent.']
+    },
+    chest: {
+      de: ['Dein Konto wirft einen Bonus ab: {p} % deines Kontostands, mindestens 20 und höchstens 100 RC.', 'Loch in der Hosentasche! Du verlierst {p} % deines Bargelds.', 'Die Community hält zusammen: Du bekommst einen Joker für die nächste hohe Miete.', 'Bar und Karte klug gemischt: Du bekommst einen Kombi-Stern.'],
+      en: ['Your account pays a bonus: {p}% of your balance, at least 20 and at most 100 RC.', 'Hole in your pocket! You lose {p}% of your cash.', 'The community sticks together: you get a joker for your next high rent.', 'Cash and card cleverly mixed: you get a combo star.']
+    }
+  };
 
-  function get(id) { return W[id] || W.metropolis; }
+  function get(id) { return W[id] || W.ricorewi; }
   function sqName(world, i, lang) { var w = get(world); return (w.sq[lang] || w.sq.de)[i]; }
   function cardText(world, deck, id, lang, card) {
-    var w = get(world), list = (w[deck][lang] || w[deck].de), t = list[id] || '';
+    var w = get(world), src = id >= 20 ? PAYCARDS[deck] : w[deck], t = (src[lang] || src.de)[id >= 20 ? id - 20 : id] || '';
     var sqn = function (i) { return sqName(world, i, lang); };
     return t.replace(/\{v\}/g, money(card.v != null ? Math.abs(card.v) : 0)).replace(/\{h\}/g, money(card.h || 0)).replace(/\{ho\}/g, money(card.ho || 0))
-      .replace(/\{n\}/g, String(card.n || 0)).replace(/\{sq\}/g, card.to != null ? sqn(card.to) : '').replace(/\{go\}/g, sqn(0)).replace(/\{jail\}/g, sqn(10));
+      .replace(/\{n\}/g, String(card.n || 0)).replace(/\{p\}/g, String(card.p || 0)).replace(/\{sq\}/g, card.to != null ? sqn(card.to) : '').replace(/\{go\}/g, sqn(0)).replace(/\{jail\}/g, sqn(10));
   }
   function money(v) { return v + ' RC'; }
   return { W: W, ORDER: ORDER, get: get, sqName: sqName, cardText: cardText, money: money };

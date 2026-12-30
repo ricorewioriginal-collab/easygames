@@ -19,6 +19,7 @@ game.js (UI, Ablauf)  ──►  rules.js (Zustand + Regeln)  ◄──  ai.js (
 - Phasen: `roll`, `buy`, `auction`, `debt`, `end`, `over` (intern zusätzlich `resolve`). Schulden liegen in einer Warteschlange; nach dem Begleichen setzt eine gespeicherte Fortsetzung den Zug fort.
 - Doppelte Aktionen werden über eine Aktions-ID (`aid`) erkannt, veraltete Züge über die Zug-ID (`tid`).
 - Jede Änderung erzeugt Ereignisse (`dice`, `move`, `pay`, `buy`, `build`, `card`, `trade`, `bankrupt`, `win` …), die die Oberfläche nacheinander animiert. Das Protokoll ist auf 250 Einträge begrenzt; ein Spielstand ist etwa 20 KB groß.
+- Geldbeutel (`cfg.wallet`): `money` bleibt das gesamte Geld eines Spielers, `acc` ist der Teil auf dem Konto, Bargeld ist die Differenz. Aktionen tragen optional `pay: { m: 'cash'|'card'|'mix', cash }` und `joker`; ohne Angabe wird zuerst vom Konto gebucht. Zahlen stehen in `WALLET`. Ohne `cfg.wallet` (alte Spielstände) gelten die bisherigen Regeln.
 - `validate(state)` prüft geladene Spielstände (Schema, Geld, Besitz, Gebäudevorrat).
 
 ## Darstellung
