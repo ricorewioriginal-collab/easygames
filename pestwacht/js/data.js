@@ -6,7 +6,7 @@
 
   PW.TITLE = 'Pestwacht';
   PW.SUBTITLE = 'Die letzte Zuflucht';
-  PW.SCHEMA = 3;               // Version des Spielstands (Migrationen in save.js)
+  PW.SCHEMA = 4;               // Version des Spielstands (Migrationen in save.js)
   PW.TICK = 0.5;               // feste Simulationsschrittweite in Spielsekunden
   PW.DAY = 240;                // Länge eines Spieltags (Tag/Nacht)
 
@@ -230,9 +230,37 @@
     { id: 'edda', name: 'Edda Sturmhaupt', cls: 'taktiker', rar: 3, col: '#c94a4a', hp: 560, atk: 30, def: 13,
       story: 'Führte die letzte Reiterschwadron der Mark. Wo sie reitet, wankt die feindliche Linie.',
       passive: { name: 'Sturmreiterin', mods: { 'cav.atk': 0.15 }, desc: '+15 % Angriff der Reiter.' },
-      skill: { id: 'sturm', name: 'Sturmangriff', cd: 18, desc: 'Starker Ansturm auf die Fernkämpfer des Gegners.' }, pro: 'Reiterei', con: 'Braucht Reiter', unlock: 'gilde', guild: 4, price: { coin: 600, know: 240 } }
+      skill: { id: 'sturm', name: 'Sturmangriff', cd: 18, desc: 'Starker Ansturm auf die Fernkämpfer des Gegners.' }, pro: 'Reiterei', con: 'Braucht Reiter', unlock: 'gilde', guild: 4, price: { coin: 600, know: 240 } },
+    // Helden der Taverne: Fähigkeiten bauen auf vorhandenen Grundfähigkeiten auf (skill.id), Namen und Beiwerk sind eigen
+    { id: 'runa', name: 'Runa Glutherz', cls: 'taktiker', rar: 4, col: '#ff8a6a', hp: 560, atk: 34, def: 13,
+      story: 'Schmiedetochter aus dem Süden. Als das Grau ihre Esse löschte, trug sie die letzte Glut in bloßen Händen bis zur Linde.',
+      passive: { name: 'Lebendige Glut', mods: { 'troop.atk': 0.08 }, desc: '+8 % Angriff der Truppen.' }, skill: { id: 'sturm', name: 'Glutlauf', cd: 16, desc: 'Stürmt durch die hintere Reihe und trifft sie hart.' }, pro: 'Trifft die hintere Reihe', con: 'Braucht Heilung', unlock: 'taverne' },
+    { id: 'tamsin', name: 'Tamsin Irrlicht', cls: 'kundschafter', rar: 3, col: '#f0cc60', hp: 370, atk: 27, def: 8,
+      story: 'Botenmädchen mit zwei Laternen: eine zeigt den Weg, die andere führt Verfolger ins Moor.',
+      passive: { name: 'Kennt jeden Pfad', mods: { 'march.speed': 0.1 }, desc: '+10 % Marschtempo.' }, skill: { id: 'hinterhalt', name: 'Irrlichttanz', cd: 18, desc: 'Betäubt die nächsten Gegner und trifft sie.' }, pro: 'Betäubt', con: 'Zerbrechlich', unlock: 'taverne' },
+    { id: 'bo', name: 'Bo Mühlenstein', cls: 'schild', rar: 3, col: '#8fbc8a', hp: 940, atk: 17, def: 20,
+      story: 'Müller, zwei Köpfe größer als jede Tür. Er hat nie gelernt zu kämpfen, nur stehen zu bleiben.',
+      passive: { name: 'Volle Säcke', mods: { 'prod.food': 0.12 }, desc: '+12 % Nahrung.' }, skill: { id: 'bollwerk', name: 'Hier steh ich', cd: 20, desc: 'Zieht alle Angriffe auf sich und hält stand.' }, pro: 'Hält alles aus', con: 'Kaum Schaden', unlock: 'taverne' },
+    { id: 'elke', name: 'Elke Quellruf', cls: 'heiler', rar: 4, col: '#70d8d8', hp: 450, atk: 17, def: 11,
+      story: 'Brunnenmeisterin. Sie hört, wo reines Wasser fließt, und behauptet, es höre auch ihr zu.',
+      passive: { name: 'Reine Quelle', mods: { 'prod.water': 0.15 }, desc: '+15 % Wasser.' }, skill: { id: 'segen', name: 'Flutsegen', cd: 17, desc: 'Heilt alle Verbündeten kräftig.' }, pro: 'Stärkste Gruppenheilung', con: 'Wenig Schaden', unlock: 'taverne' },
+    { id: 'falk', name: 'Falk vom Hochmoor', cls: 'fern', rar: 4, col: '#7f90d0', hp: 430, atk: 40, def: 9,
+      story: 'Wirft Speere aus Moorholz, die nie faulen. Spricht nur bei Neumond, dann aber lange.',
+      passive: { name: 'Mooraugen', mods: { 'ranged.atk': 0.1 }, desc: '+10 % Angriff der Fernkämpfer.' }, skill: { id: 'durchschlag', name: 'Moorspeer', cd: 14, desc: 'Durchschlägt die Rüstung des stärksten Gegners.' }, pro: 'Höchster Einzelschaden', con: 'Zerbrechlich', unlock: 'taverne' },
+    { id: 'wilma', name: 'Wilma Nesselkraut', cls: 'alchemist', rar: 2, col: '#cfa8e0', hp: 400, atk: 21, def: 10,
+      story: 'Kräuterfrau, deren Suppe Tote weckt. Zumindest sind bisher alle schreiend davongelaufen.',
+      passive: { name: 'Nesselbeet', mods: { 'prod.herb': 0.15 }, desc: '+15 % Kräuter.' }, skill: { id: 'dunst', name: 'Nesselsud', cd: 14, desc: 'Verbündete regenerieren einige Sekunden lang.' }, pro: 'Dauerhafte Heilung', con: 'Wirkt langsam', unlock: 'taverne' },
+    { id: 'osric', name: 'Osric Glockenträger', cls: 'schild', rar: 4, col: '#f0c870', hp: 880, atk: 24, def: 21,
+      story: 'Rettete die Glocke von Kaltbrunn und trägt ihren Klöppel seitdem als Waffe.',
+      passive: { name: 'Glockenklang', mods: { 'troop.def': 0.08 }, desc: '+8 % Verteidigung der Truppen.' }, skill: { id: 'schildwall', name: 'Letzter Glockenschlag', cd: 18, desc: 'Alle Verbündeten erleiden 6 s lang halben Schaden.' }, pro: 'Schützt alle', con: 'Langsam', unlock: 'taverne' },
+    { id: 'nele', name: 'Nele Funkenflug', cls: 'fern', rar: 2, col: '#a8dc78', hp: 370, atk: 28, def: 8,
+      story: 'Baut Feuerwerk aus allem, was knallt. Seit sie auf der Mauer steht, schläft dort niemand mehr ein.',
+      passive: { name: 'Bastlerin', mods: { 'prod.wood': 0.08 }, desc: '+8 % Holz.' }, skill: { id: 'pfeilhagel', name: 'Funkenregen', cd: 15, desc: 'Funken gehen auf viele Gegner nieder.' }, pro: 'Flächenschaden', con: 'Zerbrechlich', unlock: 'taverne' }
   ];
-  PW.HERO = {}; PW.HEROES.forEach(h => { PW.HERO[h.id] = h; });
+  // Eide: Glut schlägt Dorn, Dorn schlägt Flut, Flut schlägt Glut (nur auf dem Aschepfad, im Turm und im Wettstreit)
+  PW.OATHS = { glut: { name: 'Glut', icon: '🔥', col: '#ff8a5c', beats: 'dorn' }, dorn: { name: 'Dorn', icon: '🌿', col: '#7fcf8a', beats: 'flut' }, flut: { name: 'Flut', icon: '💧', col: '#6fc4e8', beats: 'glut' } };
+  const OATH = { hildrun: 'flut', veit: 'dorn', mira: 'dorn', anselm: 'glut', jorin: 'flut', ysolde: 'dorn', brand: 'glut', ottokar: 'flut', lene: 'dorn', sera: 'glut', kasimir: 'flut', edda: 'glut', runa: 'glut', tamsin: 'glut', bo: 'dorn', elke: 'flut', falk: 'flut', wilma: 'dorn', osric: 'glut', nele: 'dorn' };
+  PW.HERO = {}; PW.HEROES.forEach(h => { h.oath = OATH[h.id]; PW.HERO[h.id] = h; });
   PW.TALENTS = { kraft: { name: 'Kraft', desc: '+6 % Angriff je Punkt', max: 5 }, zaeh: { name: 'Zähigkeit', desc: '+8 % Lebenspunkte je Punkt', max: 5 }, fuehrung: { name: 'Führung', desc: '+3 % Angriff der begleitenden Truppen je Punkt', max: 5 } };
   PW.HERO_MAXLV = 30;
   PW.xpFor = lv => Math.round(80 * Math.pow(lv, 1.5));
@@ -384,7 +412,7 @@
     { id: 'frieden', icon: '🕊️', title: 'Friedensstifter', desc: 'Schließe Frieden nach einem Krieg.', stat: 'peaces', n: 1 },
     { id: 'handel10', icon: '🐪', title: 'Karawanenmeister', desc: 'Liefere 10 Karawanen aus.', stat: 'trades', n: 10 },
     { id: 'helden6', icon: '⭐', title: 'Heldenrunde', desc: 'Versammle 6 Helden.', stat: 'heroes', n: 6 },
-    { id: 'helden12', icon: '🌟', title: 'Alle Zwölf', desc: 'Versammle alle 12 Helden.', stat: 'heroes', n: 12 },
+    { id: 'helden12', icon: '🌟', title: 'Volle Tafel', desc: 'Versammle 12 Helden.', stat: 'heroes', n: 12 },
     { id: 'forsch12', icon: '📜', title: 'Gelehrte Zuflucht', desc: 'Erforsche 12 Techniken.', stat: 'researched', n: 12 },
     { id: 'heilmittel', icon: '💡', title: 'Das Heilmittel', desc: 'Erforsche „Das Heilmittel“.', stat: 'cure', n: 1 },
     { id: 'pop100', icon: '👪', title: 'Lebendige Zuflucht', desc: 'Erreiche 100 Bewohner.', stat: 'maxPop', n: 100 },

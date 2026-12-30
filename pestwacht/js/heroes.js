@@ -4,6 +4,8 @@
   const PW = root.PW = root.PW || {};
   const H = PW.Heroes = {};
 
+  H.MAXSTAR = 5;
+  H.sealCost = h => (h.star < 2 ? 0 : [20, 40, 80][h.star - 2]);
   H.cap = h => 10 + 10 * (h.star || 0);
   H.make = () => ({ lv: 1, xp: 0, sp: 0, tal: { kraft: 0, zaeh: 0, fuehrung: 0 }, eq: { waffe: null, ruestung: null, talisman: null }, star: 0, inj: 0, where: 'stadt' });
   H.unlock = function (S, id, why) {
@@ -38,16 +40,17 @@
   H.promoteCost = h => ({ coin: 300 * (h.star + 1), know: 120 * (h.star + 1), med: 20 * (h.star + 1) });
   H.promote = function (S, id) {
     const h = S.heroes[id]; if (!h) return { ok: false, why: 'Unbekannt' };
-    if (h.star >= 2) return { ok: false, why: 'Höchste Aufwertung erreicht' };
+    if (h.star >= H.MAXSTAR) return { ok: false, why: 'Höchste Aufwertung erreicht' };
     if (h.lv < H.cap(h)) return { ok: false, why: 'Erst Stufe ' + H.cap(h) + ' erreichen' };
-    const g = PW.City.lv(S, 'heldengilde'); if (g < 2 + h.star * 2) return { ok: false, why: 'Heldengilde Stufe ' + (2 + h.star * 2) + ' nötig' };
+    const need = [2, 4, 5, 6, 7][h.star], g = PW.City.lv(S, 'heldengilde'), sc = H.sealCost(h), seals = S.meta ? S.meta.seals : null; if (g < need) return { ok: false, why: 'Heldengilde Stufe ' + need + ' nötig' };
+    if (sc && !(seals && (seals[id] || 0) >= sc)) return { ok: false, why: sc + ' Siegel von ' + PW.HERO[id].name.split(' ')[0] + ' nötig' };
     if (!PW.pay(S.res, H.promoteCost(h), S.spent)) return { ok: false, why: 'Zu wenig Rohstoffe' };
-    h.star++; PW.log(S, '🌟 ' + PW.HERO[id].name + ' wurde aufgewertet (' + '★'.repeat(h.star) + ')', 'held');
+    if (sc) seals[id] -= sc; h.star++; PW.log(S, '🌟 ' + PW.HERO[id].name + ' wurde aufgewertet (' + '★'.repeat(h.star) + ')', 'held');
     return { ok: true };
   };
   H.recruitWhy = function (S, id) {
     const d = PW.HERO[id]; if (!d || S.heroes[id]) return 'Bereits in der Zuflucht';
-    if (d.unlock !== 'gilde') return 'Wird in der Kampagne oder auf Expeditionen gefunden';
+    if (d.unlock === 'taverne') return 'Kommt durch Werbebriefe in die Taverne'; if (d.unlock !== 'gilde') return 'Wird in der Kampagne oder auf Expeditionen gefunden';
     const g = PW.City.lv(S, 'heldengilde'); if (g < d.guild) return 'Heldengilde Stufe ' + d.guild + ' nötig';
     if (!PW.canPay(S.res, d.price)) return 'Zu wenig Rohstoffe';
     return null;
