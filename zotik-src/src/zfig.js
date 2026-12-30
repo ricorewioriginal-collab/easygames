@@ -21,8 +21,8 @@ export function createZFig({ T }) {
       '#include <map_fragment>\n  { vec3 c = diffuseColor.rgb; float k = smoothstep(.25, .5, c.r - c.b) * step(c.g, c.r); diffuseColor.rgb = mix(c, min(c * uFur, vec3(1.)), k);'
       /* Master Sheet: Fell leuchtend orange (nicht rot), helle Partien (Brust, Schnauze, Schweifspitze) warmes Cremeweiß statt Blaugrau */
       + '\n  vec3 d = diffuseColor.rgb; float lu = dot(d, vec3(.299, .587, .114)), sa = max(d.r, max(d.g, d.b)) - min(d.r, min(d.g, d.b));'
-      + '\n  float kk = smoothstep(.2, .38, d.r - d.b) * step(d.g, d.r); d.g = mix(d.g, min(d.g * 1.28 + .03, d.r * .8), kk * .85);'
-      + '\n  float wh = smoothstep(.5, .72, lu) * (1. - smoothstep(.12, .3, sa)); d = mix(d, vec3(lu * 1.12 + .03) * vec3(1., .95, .86), wh);'
+      + '\n  float kk = smoothstep(.2, .38, d.r - d.b) * step(d.g, d.r); d.g = mix(d.g, min(d.g * 1.7 + .02, d.r * .5), kk * .9);'
+      + '\n  float wh = max(smoothstep(.2, .38, lu) * (1. - smoothstep(.12, .3, sa)), smoothstep(.0, .04, d.b - d.r) * smoothstep(.3, .45, lu)); d = mix(d, vec3(lu * 1.12 + .03) * vec3(1., .9, .72), wh);'
       + '\n  diffuseColor.rgb = min(d, vec3(1.)); }'); };
   }
   function setFur(col) { _c.copy(col).convertSRGBToLinear(); FUR.value.set(_c.r / FUR0.r, _c.g / FUR0.g, _c.b / FUR0.b); }

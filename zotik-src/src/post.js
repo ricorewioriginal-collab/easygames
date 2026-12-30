@@ -43,9 +43,17 @@ const BLUR_FRAG = 'uniform sampler2D tA;uniform sampler2D tD;uniform vec2 px;uni
   + 'float vz(vec2 uv){float d=unp(texture2D(tD,uv));return d>.99999?-9999.:nr*fr/((fr-nr)*d-fr);}'
   + 'void main(){float z0=vz(vUv);float s=0.,w=0.;for(int i=-2;i<2;i++)for(int j=-2;j<2;j++){vec2 uv=vUv+(vec2(float(i),float(j))+.5)*px;float wz=exp(-abs(vz(uv)-z0)*2.5);s+=texture2D(tA,uv).r*wz;w+=wz;}gl_FragColor=vec4(s/max(w,1e-4),0.,0.,1.);}';
 const APPLY = {
-  uniforms: { tDiffuse: { value: null }, tA: { value: null } },
+  uniforms: { tDiffuse: { value: null }, tA: { value: null }, tD: { value: null }, px: { value: new T.Vector2(1 / 960, 1 / 540) }, nr: { value: .2 }, fr: { value: 1800 }, ol: { value: 1 } },
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'uniform sampler2D tDiffuse,tA;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);float a=texture2D(tA,vUv).r;float l=dot(c.rgb,vec3(.299,.587,.114));gl_FragColor=vec4(c.rgb*mix(a,1.,smoothstep(.7,1.6,l)),c.a);}'
+  /* Verdeckung + Konturlinie: Tiefensprünge (Silhouetten) werden zu einer dünnen dunkelblauen Linie – vereinheitlicht Figuren, Gebäude und Natur aus allen Quellen */
+  fragmentShader: 'uniform sampler2D tDiffuse,tA,tD;uniform vec2 px;uniform float nr,fr,ol;varying vec2 vUv;' + PK
+    + 'float vz(vec2 uv){float d=unp(texture2D(tD,uv));return d>.99999?-fr:nr*fr/((fr-nr)*d-fr);}'
+    + 'void main(){vec4 c=texture2D(tDiffuse,vUv);float a=texture2D(tA,vUv).r;float l=dot(c.rgb,vec3(.299,.587,.114));vec3 o=c.rgb*mix(a,1.,smoothstep(.7,1.6,l));'
+    + 'float z0=-vz(vUv);if(ol>0.&&z0<90.){float e=0.;'
+    + 'float z1=-vz(vUv+vec2(px.x,0.)),z2=-vz(vUv-vec2(px.x,0.)),z3=-vz(vUv+vec2(0.,px.y)),z4=-vz(vUv-vec2(0.,px.y));'
+    + 'float th=.045*z0+.12;e=max(max(z1-z0,z2-z0),max(z3-z0,z4-z0));e=smoothstep(th,th*3.,e);'   /* nur der Vordergrund bekommt die Linie, nicht der Hintergrund */
+    + 'o=mix(o,vec3(.02,.035,.1),e*.7*ol*(1.-smoothstep(45.,90.,z0)));}'
+    + 'gl_FragColor=vec4(o,c.a);}'
 };
 function createAO(renderer, scene, camera) {
   const mk = (w, h, o) => new T.WebGLRenderTarget(w, h, o);
@@ -62,10 +70,11 @@ function createAO(renderer, scene, camera) {
   }
   return {
     size(w, h) { const a = Math.max(2, w >> 1), b = Math.max(2, h >> 1); rtD.setSize(a, b); rtA.setSize(a, b); rtB.setSize(a, b);
-      mAO.uniforms.px.value.set(1 / a, 1 / b); mBl.uniforms.px.value.set(1 / a, 1 / b); mAO.uniforms.asp.value = w / h; },
-    tex: () => rtB.texture,
+      mAO.uniforms.px.value.set(1 / a, 1 / b); mBl.uniforms.px.value.set(1 / a, 1 / b); mAO.uniforms.asp.value = w / h; if (window.__apply) window.__apply.uniforms.px.value.set(1 / a, 1 / b); },
+    tex: () => rtB.texture, depth: () => rtD.texture,
     render() {
       if (n++ % 20 === 0) collect();
+      if (window.__apply) { const u = window.__apply.uniforms; u.nr.value = camera.near; u.fr.value = camera.far; u.ol.value = window.__noOutline ? 0 : 1 }
       const prev = renderer.getRenderTarget(), ca = renderer.getClearAlpha(), bg = scene.background, fg = scene.fog, ov = scene.overrideMaterial, sh = hide.map(o => o.visible), ae = renderer.shadowMap.autoUpdate;
       renderer.getClearColor(cc); const hex = cc.getHex();
       for (const o of hide) o.visible = false;
@@ -100,7 +109,7 @@ export function createPost(renderer, scene, camera, opt) {
   const fxaa = new ShaderPass(FXAAShader);
   composer.addPass(fxaa);
   const ao = opt.touch ? null : createAO(renderer, scene, camera), aoPass = ao ? new ShaderPass(APPLY) : null;
-  if (aoPass) { aoPass.enabled = false; composer.insertPass(aoPass, 1); aoPass.uniforms.tA.value = ao.tex() }
+  if (aoPass) { aoPass.enabled = false; composer.insertPass(aoPass, 1); aoPass.uniforms.tA.value = ao.tex(); aoPass.uniforms.tD.value = ao.depth(); window.__apply = aoPass }
   const grade = new ShaderPass(GRADE);
   composer.addPass(grade);
   let level = 0, tm = 0;
