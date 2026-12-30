@@ -1,5 +1,5 @@
 /*! AnMaCha Fehlermeldungen – Bausteine für bug.html (Firestore-REST, reine Funktionen). Regeln: cloud/firestore.rules (Abschnitt „Fehlermeldungen“);
- *  Test: node tools/test-bug.cjs (Browser) und ricoville-src/firebase/bug.rules.test.mjs (Regeln). Aufbau: bugs/<id> {u,g,c,x,i,p,t}, bug_last/<uid> {t}. */
+ *  Test: node tools/test-bug.cjs (Browser) und lumenau-src/firebase/bug.rules.test.mjs (Regeln). Aufbau: bugs/<id> {u,g,c,x,i,p,t}, bug_last/<uid> {t}. */
 (function (root) {
   'use strict';
   var KINDS = [['absturz', '💥 Absturz / hängt'], ['anzeige', '🖼️ Anzeige / Grafik'], ['steuerung', '🎮 Steuerung'], ['ton', '🔊 Ton'], ['online', '🌐 Online / Mehrspieler'], ['speichern', '☁️ Speichern / Anmeldung'], ['sonstiges', '❓ Sonstiges']];

@@ -121,10 +121,10 @@ class Rig implements CharacterRig {
   private readonly tmpO = new THREE.Object3D();
   private disposed = false;
 
-  constructor(id: CharacterId, opts: { scale?: number; toon?: boolean }) {
+  constructor(id: CharacterId, opts: { scale?: number }) {
     this.id = id;
     const def = getCharacter(id);
-    this.env = makeEnv(def, opts.toon ?? true);
+    this.env = makeEnv(def);
     this.parts = BUILDERS[def.silhouette](this.env);
     this.root.name = `char-${id}`;
     this.rigG.name = 'pose';
@@ -136,7 +136,7 @@ class Rig implements CharacterRig {
     const sm = new THREE.MeshBasicMaterial({
       color: 0x000000,
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.2,
       depthWrite: false,
       alphaMap: softCircle(),
     });
@@ -153,6 +153,10 @@ class Rig implements CharacterRig {
     this.sparks.frustumCulled = false;
     this.sparks.visible = false;
     this.root.add(this.sparks);
+    this.parts.model.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh && !(m.material as THREE.Material).transparent) m.castShadow = true;
+    });
 
     samplePose(this.target, 'idle', 0, this.parts.style);
     copyPose(this.pose, this.target);
@@ -363,7 +367,7 @@ class Rig implements CharacterRig {
     const hgt = Math.max(0, p.y);
     const sc = (P.shadow * s) / (1 + hgt * 0.7);
     this.shadow.scale.set(Math.max(1e-4, sc), Math.max(1e-4, sc), 1);
-    (this.shadow.material as THREE.MeshBasicMaterial).opacity = 0.34 / (1 + hgt * 1.1);
+    (this.shadow.material as THREE.MeshBasicMaterial).opacity = 0.2 / (1 + hgt * 1.1);
     this.shadow.visible = p.s > 0.004;
   }
 
@@ -448,7 +452,7 @@ class Rig implements CharacterRig {
 /** Erzeugt eine der acht Figuren (prozedural, ohne Texturen oder Canvas – läuft auch in Node). */
 export function createCharacter(
   id: CharacterId,
-  opts: { scale?: number; toon?: boolean } = {},
+  opts: { scale?: number } = {},
 ): CharacterRig {
   return new Rig(id, opts);
 }

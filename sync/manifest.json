@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "448e1ec15559",
- "generated": "2026-12-30T02:33:24+00:00",
- "commit": "517abfa51805a365aec8ade751c3faa53085cf07",
+ "version": "44f487a1ab57",
+ "generated": "2026-12-30T04:49:49+00:00",
+ "commit": "3af445257046401c3532863a2b5b5b42702085b4",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12383,8 +12383,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3070,
-   "h": "afc3e1ef6c1407704a9d71c205d7a7e1d661b9e77fc6ff2f8572d436cb854eb0"
+   "s": 3068,
+   "h": "0102fd865f76bc97c6f5ed88951ba2772ac1e4e50811e9fff0b50f2b4b36c664"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -12458,23 +12458,23 @@
   },
   {
    "p": "cloud/anmacha-ach.js",
-   "s": 25255,
-   "h": "70b5ada8a94f8aead0ef8f86cb05c90209a862aec948d2f6d273bb50c7a0c195"
+   "s": 25253,
+   "h": "688034b6750efa263970655dc0e4c629927fbafeaf89ea0e08c7c71fd6c838b5"
   },
   {
    "p": "cloud/anmacha-board.js",
-   "s": 38049,
-   "h": "f659e78f968ca89c7e0582b75f728f03470eb5d6d0dfeba13744dea32083488a"
+   "s": 38043,
+   "h": "7624c70fd2440d35ac17b220d623271a72db070c5959139ac401ada8b8e8e092"
   },
   {
    "p": "cloud/anmacha-bug.js",
-   "s": 4823,
-   "h": "86bdbba065e307ea6373679e9af3ae8d743fcdd2008c5a977c8f709806f0d6b5"
+   "s": 4821,
+   "h": "0f92805876371dd1f99603f82559eac1fb7972c864a42848d762ee975962fc0c"
   },
   {
    "p": "cloud/anmacha-chat.js",
-   "s": 6019,
-   "h": "031a698c86036ac89ef4c5f2a19cbcd05391599d099e7540f0aa6e1634b3203b"
+   "s": 6017,
+   "h": "85a8f519bbd185ddcf64869b8916d68c8f7db8ee68c3ac984b315336147f0da7"
   },
   {
    "p": "cloud/anmacha-chatfilter.js",
@@ -12488,13 +12488,13 @@
   },
   {
    "p": "cloud/anmacha-engage.js",
-   "s": 8003,
-   "h": "221854507f54d8ebb381bf6e6917e55d571078d1b61fc7cd7728820c9d9cebb1"
+   "s": 8001,
+   "h": "349246e055b71ba7ab7f076728f1105d98e5c44c31482683634d4ddf1b1bbb4b"
   },
   {
    "p": "cloud/anmacha-gameach.js",
-   "s": 42980,
-   "h": "e828aaec11b441a33ad5463183bbcb499784e3126e14a6df2dad37f182801794"
+   "s": 43606,
+   "h": "e2929610beefabdb957f0c2306365c3f4c0f5d018d2186639253fbd431ee12bb"
   },
   {
    "p": "cloud/fire-peer.js",
@@ -15688,8 +15688,8 @@
   },
   {
    "p": "games.js",
-   "s": 55503,
-   "h": "0f4b53b010c9aa2f83f9b4e5ed398b86559efd1d81d9340d44e09433831af6d2"
+   "s": 55655,
+   "h": "ef358840596e57584b9f44821433fcac8c1727c4dd0cd575d3386ee6cf1ed7d9"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -15768,8 +15768,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173271,
-   "h": "eb3fe3eb3da68eb81416ffc754d8f4b74459ea1ba901a9d655051afbf3a34578"
+   "s": 167864,
+   "h": "fb278fe00afe036197bcebbdb28d8ae8dfbf9774c84360dc289a7cc68bc7eb63"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -16027,14 +16027,19 @@
    "h": "56d265b2a668fef17b7ee37d0f5250c10d8b29ac77880534e31460990366351e"
   },
   {
+   "p": "guides/lumenau.json",
+   "s": 45536,
+   "h": "aa39cfbe3c392e7b61b9d766a7d0c9e389127645ffdfc3fcb15aab735ef74343"
+  },
+  {
    "p": "guides/mimori.json",
-   "s": 15866,
-   "h": "cbce010221a31cc20f664f21edb53361d286a135e781a30b3aa31d2882884a0b"
+   "s": 16917,
+   "h": "d631d6685437e66369facb73a018db8025667386ebf6788db98bcc1a2dc2965e"
   },
   {
    "p": "guides/partyverse.json",
-   "s": 35151,
-   "h": "0e9f05bd0973dd35e197bdcaf16489c6cad7a4e7a33851323bd812295e73257d"
+   "s": 18508,
+   "h": "d6028c28b9dbba1dd133974924a2011fdda00d47b663485039e9042893c4e177"
   },
   {
    "p": "guides/pestwacht.json",
@@ -16090,11 +16095,6 @@
    "p": "guides/ricorewi-world.json",
    "s": 96400,
    "h": "738e56cfd3c75f89ef53461277e65e8acd15c72c8cf25e169e3c1e3cc01ead83"
-  },
-  {
-   "p": "guides/ricoville.json",
-   "s": 37289,
-   "h": "5f403a66c79d9ec26206119269ce37e13741bfe769882d412c9d2044c88f6e37"
   },
   {
    "p": "guides/riftzone.json",
@@ -16742,74 +16742,589 @@
    "h": "14c626be404d5188444f9137fa57bef6a22e7938eb3ab4fde71e8af00f2ef162"
   },
   {
+   "p": "lumenau/assets/fredoka-latin-wght-normal-DM6njrJ3.woff2",
+   "s": 29732,
+   "h": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+  },
+  {
+   "p": "lumenau/assets/index-CVkPiU7o.js",
+   "s": 464680,
+   "h": "b187f1e4ae0e951108bae5f36f8939cd01039f66b3e82a0b5a14530cb6d298d5"
+  },
+  {
+   "p": "lumenau/assets/index-vxXRC02f.css",
+   "s": 33297,
+   "h": "b059a60204b9ed4fdab80cdedb454768702d613d0aba6d3914b42cdc6a188468"
+  },
+  {
+   "p": "lumenau/assets/three-BVUtAA-s.js",
+   "s": 532614,
+   "h": "26ca7ea6d78356793d66adfbd447fc69f580485ed6ce8758c0ac1365c54c43a3"
+  },
+  {
+   "p": "lumenau/card.jpg",
+   "s": 150525,
+   "h": "276d0e67b17c058d55978e15532558fbb5fdda7970ebecf64e27f5c904b3873d"
+  },
+  {
+   "p": "lumenau/favicon.svg",
+   "s": 514,
+   "h": "1b116e6f6be09072d7322bec3c41ea9dc44fe7ac69ea0f9fcf1657ebabe7a23f"
+  },
+  {
+   "p": "lumenau/icons/apple-touch-icon.png",
+   "s": 41276,
+   "h": "23de85c619c342a02c6bb6f935c0baaf556bbfb498de14f1fa05a97d20418392"
+  },
+  {
+   "p": "lumenau/icons/icon-192.png",
+   "s": 53485,
+   "h": "edd0cd8fbb85188d5138daca00f1fa68f0ef2800b24d5fef632d0e42a65bfa6a"
+  },
+  {
+   "p": "lumenau/icons/icon-512.png",
+   "s": 298268,
+   "h": "e44545c10864371ca1a8affd5c7b4b58fdea8c0c30b4b0d1fd4739e5122bb8be"
+  },
+  {
+   "p": "lumenau/icons/maskable-512.png",
+   "s": 303304,
+   "h": "05f1268055be0dba94a0a24dd96896614ca9b44579d96efe2264590406390f09"
+  },
+  {
+   "p": "lumenau/index.html",
+   "s": 2334,
+   "h": "265949459438d81a0c42f56b16a0952305006ba0a0e87a77a58cfaedc4626ee9"
+  },
+  {
+   "p": "lumenau/manifest.webmanifest",
+   "s": 767,
+   "h": "61b9f6dabf886729ad7954d0a939c989ca2c6865e61efeebeb7e4cb4d2529ad5"
+  },
+  {
+   "p": "lumenau/sw.js",
+   "s": 2290,
+   "h": "850d613e220fb1e527c089693c1290e5b74988ac49329665801332ea872a873a"
+  },
+  {
    "p": "manifest.webmanifest",
    "s": 715,
    "h": "8d3c54ea2493b87a40bd61e7f59e677dec0a1aa91f5483a7a595be4e7f24bbc0"
   },
   {
-   "p": "mimori/arcade.css",
-   "s": 6163,
-   "h": "56b5ebeb90140000eb9d1208b8bcddc1c400b057e65965a571a0dc9bf01081da"
+   "p": "mimori/assets/audio/denk.mp3",
+   "s": 360848,
+   "h": "14a83ec80ac9331c8e79010e3a7ef1b2443557a830249d30e829233886c4f86e"
   },
   {
-   "p": "mimori/arcade.js",
-   "s": 18151,
-   "h": "648be7cbd665902773f3b907a88a721ccc44b66a18091911b0aa69d4c364e6c8"
+   "p": "mimori/assets/audio/flitz.mp3",
+   "s": 531427,
+   "h": "c89a04869c4dd2d4d3e1526de50c9dd27357c4b5aa8abf38de3904a402ef18b0"
+  },
+  {
+   "p": "mimori/assets/audio/home.mp3",
+   "s": 517895,
+   "h": "49a83b3751beffef593145d0d9c630d229de8f710cad78e9fe0a5b5f32b3b9dd"
+  },
+  {
+   "p": "mimori/assets/audio/labor.mp3",
+   "s": 251134,
+   "h": "4ae3f21a24de577a1c8aded0924c8ded3eebaaf1122dc4d296ee9c78023dda1d"
+  },
+  {
+   "p": "mimori/assets/audio/nacht.mp3",
+   "s": 349876,
+   "h": "e27a37b0b4ea20f295aa052cf7dcce90279fe691db0b4b7622e6735753f3c883"
+  },
+  {
+   "p": "mimori/assets/audio/party.mp3",
+   "s": 434513,
+   "h": "a2467d783f32db46e04d87b680c05f7b1e20e44ea695fab652b58cb75040718b"
+  },
+  {
+   "p": "mimori/assets/audio/sfx.bin",
+   "s": 460657,
+   "h": "f6f8b8f5e65d94328f6da024aa8191e4c7292b5a114f5cf8f72dc33710b0d992"
+  },
+  {
+   "p": "mimori/assets/audio/spass.mp3",
+   "s": 427564,
+   "h": "4fc41d01d894a8e0945302b5e0ce56c254a0e45900100d2b65a3c3f4b51cf251"
+  },
+  {
+   "p": "mimori/assets/audio/winter.mp3",
+   "s": 274957,
+   "h": "12df01fd1978d81a6416f9ae168b08892bbeb6854df5d4ce50f279585cbc08bd"
+  },
+  {
+   "p": "mimori/assets/detail.webp",
+   "s": 432666,
+   "h": "695b83ef55b04315dc75a1b5d4d59352242efb9556afe711e1c3ec516d252144"
+  },
+  {
+   "p": "mimori/assets/pets/drachi.bin",
+   "s": 500760,
+   "h": "4829a00ee2c20876ccda3f0720e696632ba49143ba29bccb142a0fd7364c9808"
+  },
+  {
+   "p": "mimori/assets/pets/fluffi.bin",
+   "s": 447012,
+   "h": "2871715c3e85e480bc989a870b714813edf5a4d8688eab3e5ce69af83fa8bd82"
+  },
+  {
+   "p": "mimori/assets/pets/foxi.bin",
+   "s": 486400,
+   "h": "5f38b19fcbfbc33daae18392f0dc87a6b5e4fc3c7ad9af924d6e9ba60308da62"
+  },
+  {
+   "p": "mimori/assets/pets/nubbi.bin",
+   "s": 456888,
+   "h": "ab201fdb60079485741d24df8ade3a4b0e86812daf6868ea35ca5cdcee65f382"
+  },
+  {
+   "p": "mimori/assets/props.bin",
+   "s": 4819612,
+   "h": "462e06751f58fb3230befbaa9f45b6f06a15a8cba0ca7c06e9310a170c027618"
+  },
+  {
+   "p": "mimori/assets/rooms/env0d.webp",
+   "s": 2856,
+   "h": "ee71b86367f2a91eaf4b855579c6bd4a188723876b3bc7ce7cd07f909d14382f"
+  },
+  {
+   "p": "mimori/assets/rooms/env0n.webp",
+   "s": 2736,
+   "h": "93105ff7753593534b35869fda05de3650e5f21c0fe0d3a1e5154b30c61b9ab3"
+  },
+  {
+   "p": "mimori/assets/rooms/env10d.webp",
+   "s": 2616,
+   "h": "b937b6eff0385f45cdf59ab18b27f5dc88678dc296b4c1262f5a2eac3c6ff856"
+  },
+  {
+   "p": "mimori/assets/rooms/env10n.webp",
+   "s": 2080,
+   "h": "341856be756796f421ef6662bb18cac8460860cfde3f401576bfbc6f786d292a"
+  },
+  {
+   "p": "mimori/assets/rooms/env11d.webp",
+   "s": 2442,
+   "h": "1cbd74fae552a8f966f3e69d89c69e95b723932e829e2795dd948e12069e82ea"
+  },
+  {
+   "p": "mimori/assets/rooms/env11n.webp",
+   "s": 2014,
+   "h": "80e9e7286cd82b41261c27c82cc84639bf3cf2ed8a8689616a7770e4d1fc4fcb"
+  },
+  {
+   "p": "mimori/assets/rooms/env1d.webp",
+   "s": 2836,
+   "h": "c3295d2ddfd0c78c874c294240047c5f145b2788a4f374322d34b3a77cad53bc"
+  },
+  {
+   "p": "mimori/assets/rooms/env1n.webp",
+   "s": 2754,
+   "h": "1ca4d6e4dc205d4c4c6fdfe10c42b5d5a6a1ec337756002368ede5e8a23e54e1"
+  },
+  {
+   "p": "mimori/assets/rooms/env2d.webp",
+   "s": 2564,
+   "h": "74d0b55c9fa8be2df246258a269713f5400e18b7f9c1723f8f6efdc28d34c3f3"
+  },
+  {
+   "p": "mimori/assets/rooms/env2n.webp",
+   "s": 3044,
+   "h": "bd6a9d474fe6fe0ebae8c47d692dc317590c511e7dea5fb13b5253257741f269"
+  },
+  {
+   "p": "mimori/assets/rooms/env3d.webp",
+   "s": 2968,
+   "h": "e5ffc641bceeac6f0779895c8bfbeca9b8ed52018327f34b1df44d2f88486640"
+  },
+  {
+   "p": "mimori/assets/rooms/env3n.webp",
+   "s": 3352,
+   "h": "32faf489566128aaea5c9499eb5a1aab0384c1a29e8db4751c3c84ae631138f4"
+  },
+  {
+   "p": "mimori/assets/rooms/env4d.webp",
+   "s": 1742,
+   "h": "3c2d69aa9fc1bd6a92925e5f0eaec4a81739695e684f618ba87f75202516fdbd"
+  },
+  {
+   "p": "mimori/assets/rooms/env4n.webp",
+   "s": 1838,
+   "h": "a3361a3264d0b97ecea6762a7aaed1ff88202b7e97daa84f72fa60259a455616"
+  },
+  {
+   "p": "mimori/assets/rooms/env5d.webp",
+   "s": 2648,
+   "h": "23b9a6a86be4ea6e6c4323190e7cae75fb538ff1dd66ec8bf4b48e4c19d167e7"
+  },
+  {
+   "p": "mimori/assets/rooms/env5n.webp",
+   "s": 2638,
+   "h": "d224aee0464578dcf52ada4cc2b7e47df5da21a64c7754cb8d5a53b7f457197d"
+  },
+  {
+   "p": "mimori/assets/rooms/env6d.webp",
+   "s": 2534,
+   "h": "e7a822ea9afce777a8b1b4f855c531d038266e99d344719b58aa378940e04bb3"
+  },
+  {
+   "p": "mimori/assets/rooms/env6n.webp",
+   "s": 2904,
+   "h": "fce3ff069a389ea5983864c2a0af64926001d408476462bf254e92a8ac00ce57"
+  },
+  {
+   "p": "mimori/assets/rooms/env7d.webp",
+   "s": 3050,
+   "h": "f98b3fab605deba082226d8204d9c7cda0590e17b4fedd3021ee0d0e8aa5f6f9"
+  },
+  {
+   "p": "mimori/assets/rooms/env7n.webp",
+   "s": 2518,
+   "h": "86cf575b538c8a0fe8752b85c9ce2f89cfb8c9c4a0326904dfd69c836da760f2"
+  },
+  {
+   "p": "mimori/assets/rooms/env8d.webp",
+   "s": 3082,
+   "h": "f15a6c34f1b26a2d4f1f1cef2ca2b629d27ce0c0632882172229959920cf2d71"
+  },
+  {
+   "p": "mimori/assets/rooms/env8n.webp",
+   "s": 2972,
+   "h": "812e2dacaf4111b884aa40a9fc927cb7e7c0ea34421d0927fcabc0f93c73044d"
+  },
+  {
+   "p": "mimori/assets/rooms/env9d.webp",
+   "s": 820,
+   "h": "2db163c796000e304ebe9eae0487e382e7d46ab1c60da71ca7a46611bb443439"
+  },
+  {
+   "p": "mimori/assets/rooms/env9n.webp",
+   "s": 2066,
+   "h": "c6a2d21742b127680320120b28d53a2d2e5bedf7b0864119bfe2de4670754966"
+  },
+  {
+   "p": "mimori/assets/rooms/room0.bin",
+   "s": 1409860,
+   "h": "648e60a94558bcc6c72af7da699114fadf4c6282a053a50c145c2c81b4ff34de"
+  },
+  {
+   "p": "mimori/assets/rooms/room0d.webp",
+   "s": 117726,
+   "h": "539f2b5a51d59b0de7e85bd1fa871fc7321ced54dbc6dba4baa22b981a5e5be2"
+  },
+  {
+   "p": "mimori/assets/rooms/room0n.webp",
+   "s": 82654,
+   "h": "ee04062b7a5c65313fbd4678de79cc57c3d860cb08a2918ecea7d346a44be61c"
+  },
+  {
+   "p": "mimori/assets/rooms/room1.bin",
+   "s": 786840,
+   "h": "3a7706650930f6c705e3e7a4cc0051eddb3c5234286048822583d8e9ef452686"
+  },
+  {
+   "p": "mimori/assets/rooms/room10.bin",
+   "s": 829152,
+   "h": "b54f4ce5fb806acc2616016becc2a9a2bb6a1bdd1dc1b6fbb4365efcc770270d"
+  },
+  {
+   "p": "mimori/assets/rooms/room10d.webp",
+   "s": 81038,
+   "h": "c840281e7d0ea863eff1a7a536d43a27a0993d467e1091ddf59329ac4fbf4a31"
+  },
+  {
+   "p": "mimori/assets/rooms/room10n.webp",
+   "s": 78838,
+   "h": "f11d53b2a38b184f89e3b0b5466d31d6d724255a3b0fb17096fb24c83bc9bfa5"
+  },
+  {
+   "p": "mimori/assets/rooms/room11.bin",
+   "s": 782604,
+   "h": "3f3c56126a52d23f8fb7ee4155053a84ed592f87a9a253ba2932d172e7a50181"
+  },
+  {
+   "p": "mimori/assets/rooms/room11d.webp",
+   "s": 85494,
+   "h": "ef9f701e73d5037029f139572d9b49aa4a056a14129a39897747844a1d424626"
+  },
+  {
+   "p": "mimori/assets/rooms/room11n.webp",
+   "s": 70002,
+   "h": "e31c51f3e4bacd0bf60dba6e96982aac1dd6464a9ecc0d9619647b869bceace7"
+  },
+  {
+   "p": "mimori/assets/rooms/room1d.webp",
+   "s": 85082,
+   "h": "93adb41ab3a39cb0b98fbd44235d5cfa82e266eb4a021fea29653d54dcee18d9"
+  },
+  {
+   "p": "mimori/assets/rooms/room1n.webp",
+   "s": 70968,
+   "h": "42534c4836897dd22282c0e7a920f3ed3d8cf7baefd149f9683d85469333dd32"
+  },
+  {
+   "p": "mimori/assets/rooms/room2.bin",
+   "s": 821652,
+   "h": "4a7d96b4449c5a0f25a0fb16288daf3d9ea51daf84b987131a8c212acbbf1be7"
+  },
+  {
+   "p": "mimori/assets/rooms/room2d.webp",
+   "s": 84332,
+   "h": "ef42470660b50d98d5e907e6cc7d50f24db00f1cf1c9173127c2109d9dd45364"
+  },
+  {
+   "p": "mimori/assets/rooms/room2n.webp",
+   "s": 79032,
+   "h": "c4ea732e7b4da0c5ade27be6e1a32d6a925144810804444b21937920bfea303d"
+  },
+  {
+   "p": "mimori/assets/rooms/room3.bin",
+   "s": 936980,
+   "h": "aa42e65124b6a604ec455f69158e512283379e9c3c4fa4684a450680e1f30779"
+  },
+  {
+   "p": "mimori/assets/rooms/room3d.webp",
+   "s": 97184,
+   "h": "016c80de8d2bdd4cccfa362f76b4bc44ce9f3c0041387f0a4bf620c7cc70c7e0"
+  },
+  {
+   "p": "mimori/assets/rooms/room3n.webp",
+   "s": 79356,
+   "h": "8d9f3d4be0a7a842376fb5e099d7ed68ca2a02507e410f032384603a6dd100ed"
+  },
+  {
+   "p": "mimori/assets/rooms/room4.bin",
+   "s": 1360608,
+   "h": "c4ad7cd3607ef31cc69e06c2349182a9de91704821fba57487b1fcf22482e03a"
+  },
+  {
+   "p": "mimori/assets/rooms/room4d.webp",
+   "s": 127852,
+   "h": "b84bab7e34ccf6c288513cfe816ffe072725d5db96453532834ea5e820082e55"
+  },
+  {
+   "p": "mimori/assets/rooms/room4n.webp",
+   "s": 95256,
+   "h": "d0104bdcba1f76a76967ae0e9638bf86e3ac69373d6cfb18bdfb0ca21baf9818"
+  },
+  {
+   "p": "mimori/assets/rooms/room5.bin",
+   "s": 904108,
+   "h": "dae370b10d77aa5bd244d212fe1391532bd284f97a8b36e085dc403ac0a1ae3c"
+  },
+  {
+   "p": "mimori/assets/rooms/room5d.webp",
+   "s": 73676,
+   "h": "c231f2d670cb4f5a92c4a54be56984d920eeea16bb5fcea89c89e935c87f6771"
+  },
+  {
+   "p": "mimori/assets/rooms/room5n.webp",
+   "s": 85812,
+   "h": "f6698efba9fa8da9c6af5a0cdfa7a988771a3ecb79ee4ea5526fa4d804b968c9"
+  },
+  {
+   "p": "mimori/assets/rooms/room6.bin",
+   "s": 829868,
+   "h": "fe200f0872353ea3f5c397b4162e3840da6800908cdb55fe85e39ba08f032d2a"
+  },
+  {
+   "p": "mimori/assets/rooms/room6d.webp",
+   "s": 68530,
+   "h": "823f71fb21f78874e1f4681a9dda7820ba7289bdacdf9da98fc13d65e3997755"
+  },
+  {
+   "p": "mimori/assets/rooms/room6n.webp",
+   "s": 92408,
+   "h": "6d7158caf2400a9d5ea7979411f3663950f9632456a6e2c269ed861722a8dc56"
+  },
+  {
+   "p": "mimori/assets/rooms/room7.bin",
+   "s": 648920,
+   "h": "e79863f0a2d530fca6819aa09d453fa2e91a7b2088e88180cd76b2e764c3c488"
+  },
+  {
+   "p": "mimori/assets/rooms/room7d.webp",
+   "s": 86370,
+   "h": "3affda52c60ada515b8e5f1a42197181636631752caebc7e7ac65000499cfaf1"
+  },
+  {
+   "p": "mimori/assets/rooms/room7n.webp",
+   "s": 76410,
+   "h": "3fc4b28fdd1b6079ad3dfe05fb05fa014c9a6ed1499bcd90d8699f5000fb8ac1"
+  },
+  {
+   "p": "mimori/assets/rooms/room8.bin",
+   "s": 1177664,
+   "h": "e05fd8aec6fb0f95b7df4cd56a9aed67ec7d534d442924487a90054485c4ab41"
+  },
+  {
+   "p": "mimori/assets/rooms/room8d.webp",
+   "s": 118718,
+   "h": "6558a71055b9a762cd7e553c0039a453cddb324d21de1195519650ca0d627bd9"
+  },
+  {
+   "p": "mimori/assets/rooms/room8n.webp",
+   "s": 98056,
+   "h": "a78e53d775b98d30fbef057ce5b928e68b7b56ea3d114b491fdfaffa4cdc2efd"
+  },
+  {
+   "p": "mimori/assets/rooms/room9.bin",
+   "s": 1022664,
+   "h": "8777dd32a698b86ec40972d6b03fcdac576a6e609d96655f69025d01cedafaaf"
+  },
+  {
+   "p": "mimori/assets/rooms/room9d.webp",
+   "s": 140396,
+   "h": "f3a942a2e98ba77ca5533c42f6492b8b683c8f583ff2d0c60f58fbfe007a3b6d"
+  },
+  {
+   "p": "mimori/assets/rooms/room9n.webp",
+   "s": 102676,
+   "h": "7cc111239e3232484606a606279f52124ca30c17e4f9d11f4fd52df5a39b6633"
+  },
+  {
+   "p": "mimori/assets/voice/drachi.bin",
+   "s": 815717,
+   "h": "b7a4638ffe8a23ab8ca5a76c9ac9a1890292db059ba05ab1b410fc7c7033eb1d"
+  },
+  {
+   "p": "mimori/assets/voice/fluffi.bin",
+   "s": 761989,
+   "h": "03a8fae2c8d231508a39f1e6a8227f0179237255ebccd05306121b362ebd1926"
+  },
+  {
+   "p": "mimori/assets/voice/foxi.bin",
+   "s": 733788,
+   "h": "19725dbb18e53f2fb92aa621f81314863549ebfc4f9928d8ba9abb3b18eec698"
+  },
+  {
+   "p": "mimori/assets/voice/nubbi.bin",
+   "s": 922740,
+   "h": "6bb4771f89d23ed2236009940a801a61d46c4f30ed23858d624438afb4a33cac"
   },
   {
    "p": "mimori/cover.png",
-   "s": 350945,
-   "h": "39c64bd35c19c73e399ed6ddd0df59cd11a463adcdc279d556df6838a7f7cad0"
+   "s": 986210,
+   "h": "2965ecef0299ea20d85eec8952e86db3b1319ff8d5c87e22c34fcf7b74aba99b"
   },
   {
    "p": "mimori/cover.svg",
-   "s": 7159,
-   "h": "c744e03051efb6d9dd65b0379c6c770234772db0ac99ead46027f1adc0670170"
+   "s": 260619,
+   "h": "2973166e581ada0de58a304b67ce7f2f3ed57eca5765260e14cf05ca3f2fb45d"
   },
   {
    "p": "mimori/fallback.js",
-   "s": 5195,
-   "h": "991612a997eb132fd6440135b17daa1fc54fafb3d1d5763700fb58d96a931d66"
-  },
-  {
-   "p": "mimori/game.js",
-   "s": 44933,
-   "h": "b5c987839e0f5dbebd5ab5d74bd1cd4235187576685500cc9533912f24ce961d"
-  },
-  {
-   "p": "mimori/home.css",
-   "s": 5087,
-   "h": "03d9ab20df11585f91fd2b857b4531e4abf75807af4af57e2523e62fd9af8d50"
+   "s": 7683,
+   "h": "b93e5726c9c874b0c01509500b80441015cd6946aaec627f7e2027b02e27ec7b"
   },
   {
    "p": "mimori/household.js",
-   "s": 7097,
-   "h": "2f581142617251159f605c6d02296592237581877c3c38eef815e4ef86bf7696"
+   "s": 8889,
+   "h": "45707f63442e70a0bb9656ecd7d33b404ff855a6648017fd569aa976fef3e88c"
+  },
+  {
+   "p": "mimori/icon-192.png",
+   "s": 70167,
+   "h": "da50a397fdec170dfbc77fd570d4f82065f00cb2193458bdb327f304ee99cbc8"
+  },
+  {
+   "p": "mimori/icon-512.png",
+   "s": 421022,
+   "h": "2c422519c6aea52c3fbdfcac72d3cddb0990365318f0e7ea65363d46b98e1f94"
   },
   {
    "p": "mimori/icon.svg",
-   "s": 1629,
-   "h": "65c61029901e6eb2e7cb214e9c58db5426feb51a6c82917b6a1e7063f118d8b6"
+   "s": 61647,
+   "h": "9e461646d945a4936ae32228af553b99585b048598fcb3774d336daaa79ec923"
   },
   {
    "p": "mimori/index.html",
-   "s": 35560,
-   "h": "f4d2cd3ac78e4ffd034dc3f2e8cee518c86262d77f36dd0ae3d6118942058a05"
+   "s": 4975,
+   "h": "8cd7679ee27c946169bc2dc7f236b14b30e493913e68adda7651bb105faa0d3a"
+  },
+  {
+   "p": "mimori/js/apps.js",
+   "s": 49149,
+   "h": "4364744b0afbbf9a6b8e433e8f510714bab0f9c180d0131e9b0a012b16ed9418"
+  },
+  {
+   "p": "mimori/js/audio.js",
+   "s": 8160,
+   "h": "b30196259e61dad4b6322ad3dc8141a6945e5d87c517f38381e7b03506269060"
+  },
+  {
+   "p": "mimori/js/engine.js",
+   "s": 9838,
+   "h": "2f56cb9119c6818162a47f363b63809b47fcbda7f6e4efb0700bbf8d0b99a99f"
+  },
+  {
+   "p": "mimori/js/fx.js",
+   "s": 8285,
+   "h": "469e01e247f08d2142be6c4f2a016634adc6fba6650e8afd8679f88965370eb0"
+  },
+  {
+   "p": "mimori/js/game.js",
+   "s": 56224,
+   "h": "52ee4a14808f00f1a189fc37f13834f3f649547295ae5939279d536adc6b562a"
+  },
+  {
+   "p": "mimori/js/live.js",
+   "s": 30404,
+   "h": "fcbf1366a43a0adf5705d37c748035ce6f06d248a9a0478eb057abd094bec0e6"
+  },
+  {
+   "p": "mimori/js/look.js",
+   "s": 1497,
+   "h": "d5d322bb5673dea6baeaf41602f22f1481dcd321b14a64d97ed20b1a518da734"
+  },
+  {
+   "p": "mimori/js/mini.js",
+   "s": 52174,
+   "h": "7b78e4ddd39c1ed5a1d23047ba755b89f408ac0f4fedefd9863d604452a8436c"
+  },
+  {
+   "p": "mimori/js/pet.js",
+   "s": 35672,
+   "h": "4e52e5d983766050d66b636c9acbfca91411a63791cf54a1006ff75f8bf9d928"
+  },
+  {
+   "p": "mimori/js/props.js",
+   "s": 2814,
+   "h": "3fda31fe45d283b31c49717d1dcca91221206ba4917cb1c5e88397b9e2ded0e3"
+  },
+  {
+   "p": "mimori/js/room.js",
+   "s": 12893,
+   "h": "77b9789f05c7897533f8790fbc2af15f75060d50455fbcb4f2d64520bcc954a3"
+  },
+  {
+   "p": "mimori/js/ui.js",
+   "s": 6685,
+   "h": "1749768862cb0833ce42954eb0c6d86e03e2e69d8f900bc441e36f4f5c8cb79a"
+  },
+  {
+   "p": "mimori/js/wear.js",
+   "s": 1947,
+   "h": "0fa73fb7aaac5a087af640d61d9645151fd6aa5807bfb01a17b306cc2127632a"
+  },
+  {
+   "p": "mimori/js/world.js",
+   "s": 18962,
+   "h": "2009bbb14a6a68649c57ee3a267d0d6627206ae8ffa8c60e93db5d127ffd9b0c"
   },
   {
    "p": "mimori/manifest.webmanifest",
-   "s": 677,
-   "h": "47c1dfd88064e64c779f1dbad29c33a2d470f8c0295a2b83d40ed83c80efeaae"
+   "s": 736,
+   "h": "2d9f046cfe38a686410abef14bf40bc1a459e92044eb579aaad0924546d7b357"
   },
   {
    "p": "mimori/model.js",
-   "s": 10886,
-   "h": "03f3934dccf597fdcba45a3bbc1062b1aff82b076761cf7e9e57e82233704182"
-  },
-  {
-   "p": "mimori/polish.css",
-   "s": 6664,
-   "h": "dc2f16296fac53c86aabdb8e6460671f5a83e185b48725ebbd7e4702764de92c"
+   "s": 26070,
+   "h": "6e4f5543182b01c76f2406d535b570dd2a277551b7a56361e6917be20168def2"
   },
   {
    "p": "mimori/radio.js",
@@ -16817,244 +17332,604 @@
    "h": "09310e11465c79889fff957b4281157c295d3db5f5838eb761d7fb087b73db8b"
   },
   {
-   "p": "mimori/rooms3d.js",
-   "s": 8922,
-   "h": "5a3a34e1dd770c2f94e1e6cfe657c5e1385d85585a3ba2ad9347ea332c477f2c"
-  },
-  {
-   "p": "mimori/scene-ui.css",
-   "s": 10474,
-   "h": "3a5bbf22e9a41b780b86e81632ef5fecf303790c1d91972991b7ec7248b43c75"
-  },
-  {
-   "p": "mimori/scene-ui.js",
-   "s": 7333,
-   "h": "46fbbcdbb64a7009114852f8f2f3f65385e8d75eba2bef7c702aa7765133383b"
-  },
-  {
-   "p": "mimori/sound.js",
-   "s": 4530,
-   "h": "186884330521aa284c1a30ed6a20e76a3b96f0a7099961a828a7339ad98a3989"
+   "p": "mimori/style.css",
+   "s": 29464,
+   "h": "9b9b24a08c47e0d6949da17eaa2bddd3b9369b74f60ebc07de098ac20fd16080"
   },
   {
    "p": "mimori/sw.js",
-   "s": 1811,
-   "h": "310074ec48175ad3ae7e04d8c61ba339e6c9d6075689fc5f9b2f10a60edf012c"
+   "s": 4738,
+   "h": "7bb61becff8d6f19295825e71d0ea4f3df64cb65bafa4666174a2ae3e1fcb178"
+  },
+  {
+   "p": "mimori/tiktok.js",
+   "s": 2960,
+   "h": "5bd89ea4a778b1ccbfa8fa08460b8fbd3623cb4d66e40f6e7d20fca25f2fcd64"
+  },
+  {
+   "p": "mimori/vendor/three.module.min.js",
+   "s": 670681,
+   "h": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
   },
   {
    "p": "modes.js",
-   "s": 3437,
-   "h": "84db81b73347e2dad5bb89bc382900ffef258a6085bd9a2385288d0c47e03316"
+   "s": 3468,
+   "h": "41559679b9bd3e40bba28b278a4668096edfee0518f28f7a87623e1b04ee18ed"
   },
   {
-   "p": "partyverse/app/assets/BufferGeometryUtils-DMBVqCOs.js",
-   "s": 3832,
-   "h": "a67afd3193b6024d53946ea1fdb1c8b1de99f5d9da2b2e64ba8c895657e3e2a9"
+   "p": "partyverse/app/assets/app-Bn702yge.js",
+   "s": 1038485,
+   "h": "947cb89dd78fd2c9f9a36032f5ed9871dae98f65149080b14edf7d5dc9d06445"
   },
   {
-   "p": "partyverse/app/assets/achievements-Bvz2Aoa4.js",
-   "s": 2054,
-   "h": "74642ef743430c1d64246f83af456372eec6716dfcf7c42ebfc83f9440c85fc0"
+   "p": "partyverse/app/assets/index-C-FeX8HW.css",
+   "s": 27621,
+   "h": "a8464a81c919adb0a240263c79599615d5911a5573df99fec80f372335946568"
   },
   {
-   "p": "partyverse/app/assets/achievements-C1x9Muqj.js",
-   "s": 4818,
-   "h": "bc101688e837d32c0b3cdb0ee1fd8871b98b63ccddcdb529fa8a7f3fcbfb9502"
+   "p": "partyverse/app/assets/index-CtrGI33V.js",
+   "s": 5612,
+   "h": "3337c9143648427baea9ce03e6e6b87e376ffaa48ca525e35121eb84844bb2ae"
   },
   {
-   "p": "partyverse/app/assets/app-UXOzyU4W.js",
-   "s": 38301,
-   "h": "3dfa39c00ea9087b7c5f1b594d7f177626e60633ec117993cadda946e3117875"
+   "p": "partyverse/app/bilder/carnival.webp",
+   "s": 26336,
+   "h": "12ac1b0e05ec9e11044ae8025d20d172d16e3d0a9a56f09ccb370884062b0f49"
   },
   {
-   "p": "partyverse/app/assets/characters-BHwkMDbz.js",
-   "s": 37185,
-   "h": "39b5eebe860ee1cedc0b7827602593f71eccf92052e93cd762b8629cff0726d0"
+   "p": "partyverse/app/bilder/funkinsel.webp",
+   "s": 24754,
+   "h": "ecc0aa624a332c78d4e5375223656021d0a5bbd26a01181be93126d3bf57e4fb"
   },
   {
-   "p": "partyverse/app/assets/characters-H_6OcGOn.js",
-   "s": 2875,
-   "h": "6c2d8d5036188266a134f4a1dfb56c98fa5d9f39db881e4c5b6c399219dac80b"
+   "p": "partyverse/app/bilder/nova.webp",
+   "s": 22852,
+   "h": "66cae1cc5b068206860873adbbd5ad46f44cbf3175d83534677586e7d5e6c541"
   },
   {
-   "p": "partyverse/app/assets/charlab-Cm3jYLl9.js",
-   "s": 3644,
-   "h": "dfc1f8e5515794bbe9f34381892f46668db731824544e1b288a9ae743de87a42"
+   "p": "partyverse/app/bilder/paradox.webp",
+   "s": 32488,
+   "h": "178a085379f2057eea2a43578199e2a5edfae5277887a4ef089e9805d2a3eb62"
   },
   {
-   "p": "partyverse/app/assets/common-6-fqYyVn.css",
-   "s": 2172,
-   "h": "77d4938900a25fd60eae2954ad68c8a7363ef3411a0f94071aa4951d75b3b01e"
+   "p": "partyverse/app/bilder/prismara.webp",
+   "s": 19328,
+   "h": "b77354a1ea22bf0bc8152c01fd5654c17f472cea550dcb3f7b7acf625faebbd4"
   },
   {
-   "p": "partyverse/app/assets/common-Bg2hAuBq.js",
-   "s": 492,
-   "h": "8450d8c8d62c921095fa9dbb1d19d9d778bf71de0b8986434692725d050a1d05"
+   "p": "partyverse/app/bilder/wurzelwild.webp",
+   "s": 20174,
+   "h": "2289cd18575be9974805aed7a29847046bc6105e5fcae48b16a8823082c37d4b"
   },
   {
-   "p": "partyverse/app/assets/common-DlQXFOaa.js",
-   "s": 8538,
-   "h": "04e9347bdec268ace9b27241d7549f94833b9e2e80dc4059b8fbc3b54705d0ce"
+   "p": "partyverse/app/figuren/alien_big.glb",
+   "s": 202496,
+   "h": "acbb2bbc3c575b5f1fc6ec5db90bce80a206edafd766a3985e1191a54e380172"
   },
   {
-   "p": "partyverse/app/assets/controls-BgUKctVP.js",
-   "s": 185729,
-   "h": "a3a47c9682bbaec292db75e0ee21f9f536eb70f86eef193c6c7ae19f1b289e3a"
+   "p": "partyverse/app/figuren/bee.glb",
+   "s": 61528,
+   "h": "dbe1f01490d2d0c2c8ad86dadbce5993f8eec97932197be70f263198286b8efa"
   },
   {
-   "p": "partyverse/app/assets/cosmetics-DD48OgHx.js",
-   "s": 3766,
-   "h": "704dfc4e61bbfa9e6d4937191ce1d84b4a352c6cd1190fbc74e10659831fd5e2"
+   "p": "partyverse/app/figuren/blob_yeti.glb",
+   "s": 49488,
+   "h": "e36852fed17342522e87adcd5f09f3800c10c3696d246e274051a15c608741e5"
   },
   {
-   "p": "partyverse/app/assets/credits-DY10Nhk1.js",
-   "s": 1674,
-   "h": "d8c4b2a5542d4898f6f6a5dda949adef0566486593f3486bb45df5d99092b173"
+   "p": "partyverse/app/figuren/crab.glb",
+   "s": 73760,
+   "h": "def8e4a3a0e35ba9923670c2b819067b2f8e69c09fdd28d48c858aa2953ffa46"
   },
   {
-   "p": "partyverse/app/assets/engine-b7p47MrQ.js",
-   "s": 536140,
-   "h": "786aec5b61f710fcd7fba6a3eab0d2664b815d814a7c0057edaa6459c3259088"
+   "p": "partyverse/app/figuren/demon_blue.glb",
+   "s": 194900,
+   "h": "41e6bc6b554420ec39dad64dacc01f9f02d5adba24826e1823cecf1865260e84"
   },
   {
-   "p": "partyverse/app/assets/gameScreen-BwnH-0G9.js",
-   "s": 41541,
-   "h": "955a7756b08a1d2218038d32c31606ccc00ff64625e229de011396b6af52d89d"
+   "p": "partyverse/app/figuren/dragon_whelp.glb",
+   "s": 96084,
+   "h": "fd7eaf15d621873ad1525a1d41de82b90f5c2e7a51d280a43310e4bda4399546"
   },
   {
-   "p": "partyverse/app/assets/index-8ng3Vig7.js",
-   "s": 49822,
-   "h": "f34602cdd04eaff9cecb2b5d3d31a854fe6932014f961421855a323066f3a08d"
+   "p": "partyverse/app/figuren/frog.glb",
+   "s": 169864,
+   "h": "20d156405a379ee38d2c2cd856ca2f50151d2f7193bf4d8640cd48cb0aa24fa1"
   },
   {
-   "p": "partyverse/app/assets/index-DcDDdez9.js",
-   "s": 3655,
-   "h": "18244efd41fc1cfe77c220c1aadfa363e471ca42a1c87c28d91874a269d02f6a"
+   "p": "partyverse/app/figuren/ghost.glb",
+   "s": 99616,
+   "h": "3157d7a85c476a6d1430d04be61c676c9b05ded02dd25c24949fdb51d815dfbe"
   },
   {
-   "p": "partyverse/app/assets/index-DyL7gILq.css",
-   "s": 15651,
-   "h": "6e7b545a60ebe30c05cb84e7140a537aa24b731911028f28e9473916f6f7eaa2"
+   "p": "partyverse/app/figuren/mushroom_king.glb",
+   "s": 198844,
+   "h": "50db1ced7b079e0606d85b9a62bfdf3423f23e91aac1c47744004f4eb03835da"
   },
   {
-   "p": "partyverse/app/assets/index-E4InUCHo.js",
-   "s": 68116,
-   "h": "51162cb2faa7575e37d70b004472589a4219a014ece4c840f9d664df50dd3fd7"
+   "p": "partyverse/app/figuren/robot_large.glb",
+   "s": 114984,
+   "h": "755ba37a418a010a91277484824e15343f1d6790b6054e3181cd316cfa9f1176"
   },
   {
-   "p": "partyverse/app/assets/items-CDMi3g47.js",
-   "s": 3258,
-   "h": "dd9070cd0799a9c240664a9b0ce775626efcff27a9aed59562bd33f0a89f3288"
+   "p": "partyverse/app/figuren/slime_pink.glb",
+   "s": 34820,
+   "h": "7de220e22cea257d946d1e3c0f8bbfca8680a1a19f4d34716a951ce9b51b96f9"
   },
   {
-   "p": "partyverse/app/assets/keymap-Cuh1DX2A.js",
-   "s": 1724,
-   "h": "bb0e6b52711f1251f366e7b6a9bb6a507623c332b4d7d799df7cbae8a872e7de"
-  },
-  {
-   "p": "partyverse/app/assets/lab-cwESUbHg.js",
-   "s": 1664,
-   "h": "521d89a47a66fc360d8b3c3925d315c0dec6b9dd053a9e148e5edb16fe3ebf13"
-  },
-  {
-   "p": "partyverse/app/assets/mainMenu-jnZ1QIez.js",
-   "s": 3290,
-   "h": "a32c478b23d40c483ae107eff254b4cdfb9947184192676b8876afe0171277ab"
-  },
-  {
-   "p": "partyverse/app/assets/materials-x1UgsG__.js",
-   "s": 2159,
-   "h": "f0e48803dd60ae995f9dc762be72ba3f4009db44f8cf6356c37d0f599f6f6e96"
-  },
-  {
-   "p": "partyverse/app/assets/options-Do2ek7tE.js",
-   "s": 6006,
-   "h": "6be0b51c7fcbc8bcc5f2e76152d844e04c872975cf2bcd2763704a4032c176d1"
-  },
-  {
-   "p": "partyverse/app/assets/p2p-BFcf5sXp.js",
-   "s": 44519,
-   "h": "4213f29d2573246fb2992e1b24c9abe5f084e605665fb8a2f7472fb6ddd03fd4"
-  },
-  {
-   "p": "partyverse/app/assets/pickers-Clpp2VBI.js",
-   "s": 3088,
-   "h": "f7b2247af3df7148e783538d92169493470165b583b465901b848366fc22c8d7"
-  },
-  {
-   "p": "partyverse/app/assets/protocol-D15s5kg9.js",
-   "s": 1232,
-   "h": "6a27edae15bb4898939d4d84817a1cff341d4486a43ebca47996b0bb0f83e159"
-  },
-  {
-   "p": "partyverse/app/assets/registry-D9ofiO8N.js",
-   "s": 102468,
-   "h": "32f4b9273594735869ea3100b784694a981cae643dae4193a0b7bd30742bb625"
-  },
-  {
-   "p": "partyverse/app/assets/rng-heOttI8c.js",
-   "s": 998,
-   "h": "c94f20b2ec5326364a26d2f9afb5d101125f6f4d6a2008300b73773fa65330fa"
-  },
-  {
-   "p": "partyverse/app/assets/rules-BUIUF63t.js",
-   "s": 7274,
-   "h": "614c56f54b1debf9b4fda08de553ab261202c735e60c1cabbb40a658393b9d79"
-  },
-  {
-   "p": "partyverse/app/assets/session-CHP_gbDY.js",
-   "s": 24970,
-   "h": "b06d0f432d5e28a0d607ba6bda06f477e522405db69d08d64be86b18f77b7a10"
-  },
-  {
-   "p": "partyverse/app/assets/setup-Dc5ZaqbI.js",
-   "s": 3547,
-   "h": "44154f41340131aa5eb5a8d88b60718850ee65fb905a87d2db5c3ba60835b3a8"
-  },
-  {
-   "p": "partyverse/app/assets/simulate-BMyE_JP8.js",
-   "s": 2244,
-   "h": "f86b5a7b8b8d8270205879b521860297a7b239f61751e45d9ced6b72f0121a93"
-  },
-  {
-   "p": "partyverse/app/assets/types-CQvaslrR.js",
-   "s": 181,
-   "h": "47b65203ef336d5f986b3ddfaa77205b2bb78ae935503ce1dcebfa374ccab0b4"
-  },
-  {
-   "p": "partyverse/app/assets/types-HBBz0Yqt.js",
-   "s": 78,
-   "h": "d501abbf527729894b7e368bbfcf112fc5b0df8ecc15de9d52cbcaaa8f7b168e"
-  },
-  {
-   "p": "partyverse/app/assets/worldlab-BOB6gtZm.js",
-   "s": 1238,
-   "h": "0d54930e72f03c92780a16622b15174d44f0202636547b4fc9f153387215a94a"
+   "p": "partyverse/app/figuren/yeti.glb",
+   "s": 189692,
+   "h": "b911f4640d063dd246f406b5e90648d4b2bf2b0e5d6d1be374a3e83b7d110d63"
   },
   {
    "p": "partyverse/app/index.html",
-   "s": 1178,
-   "h": "3cf3f1b6e5f4f43840708e3e1d9e24c4bd07df5c9c0ab4cd4b0a79703a221818"
+   "s": 1152,
+   "h": "1713fad34a7b007edd4e592a6dd2179be4d7f842e95c727ad155fe1e5e43d2c1"
+  },
+  {
+   "p": "partyverse/app/musik/carnival.mp3",
+   "s": 646732,
+   "h": "a7d018b5cdf2426f5db4241ea922b201547b6c0509e3cbdc275ea9e2ec1ba689"
+  },
+  {
+   "p": "partyverse/app/musik/finale.mp3",
+   "s": 507551,
+   "h": "9c7f264a2aeccf4a7dbb9aa21723d1239235bcab194ad6ac62319ceb9c6f4ff7"
+  },
+  {
+   "p": "partyverse/app/musik/funkinsel.mp3",
+   "s": 860205,
+   "h": "eb87af5152df2d0465f222d1e29b1366d28cd616706e7c2a269db02657bdba38"
+  },
+  {
+   "p": "partyverse/app/musik/j_krone.mp3",
+   "s": 84368,
+   "h": "5c78d11469f0d9cdc6774183430306adffc1a71b40f00bf3a2d73434ad70cacb"
+  },
+  {
+   "p": "partyverse/app/musik/j_minisieg.mp3",
+   "s": 58350,
+   "h": "bb5a841dc0f788a513d07e7b24e083c07a145773f356e9bb58e6a00c65a60303"
+  },
+  {
+   "p": "partyverse/app/musik/j_stoer.mp3",
+   "s": 87189,
+   "h": "2a2350524c7cc189c2c67824286251a0be8fd8bccbf676f1ae1144c82af39690"
+  },
+  {
+   "p": "partyverse/app/musik/menue.mp3",
+   "s": 738265,
+   "h": "e0256bcbed4b4e8bb28b7a92f9d55e1b9f78e05cb12ba0c39deedab7f7ddb95e"
+  },
+  {
+   "p": "partyverse/app/musik/mini1.mp3",
+   "s": 428244,
+   "h": "3d9cf195108068ae14bd40e7755e755ab16640ce74d0da72b301af89ad46dc44"
+  },
+  {
+   "p": "partyverse/app/musik/mini2.mp3",
+   "s": 564289,
+   "h": "ee5fbe3a77a876a14fd728c5e049ae4cc9965b35a5384b581c6c9c588d6f17ca"
+  },
+  {
+   "p": "partyverse/app/musik/mini3.mp3",
+   "s": 461471,
+   "h": "2019558da13cf31357b77009c1a2f46690df5a78f00cf262faf5b538a9f147d3"
+  },
+  {
+   "p": "partyverse/app/musik/nova.mp3",
+   "s": 774941,
+   "h": "b7b7ab53d05baa8c85087025fc7741fda201d980aa28370d56108c92ab817905"
+  },
+  {
+   "p": "partyverse/app/musik/paradox.mp3",
+   "s": 893119,
+   "h": "a38340d98e70fd38686691f582e80a1573f862dec8c8f9435df24f99b0738ca6"
+  },
+  {
+   "p": "partyverse/app/musik/prismara.mp3",
+   "s": 966784,
+   "h": "7b113a5937be1b1326d985b0217725442764afd35ec940bc462d4630802967a7"
+  },
+  {
+   "p": "partyverse/app/musik/wurzelwild.mp3",
+   "s": 829798,
+   "h": "1880b0bfce44c27c7fa6414bb2511ef9a4b7fee6ff718ba80fe1d6ed7436ab85"
+  },
+  {
+   "p": "partyverse/app/packs/carnival.pvm",
+   "s": 375992,
+   "h": "58c1586a612b5cad7cdeb582d3831a555acee8655c5a1ef91ae9c5c680bcd498"
+  },
+  {
+   "p": "partyverse/app/packs/common.pvm",
+   "s": 390444,
+   "h": "01c745cc400284c968764f33005b0f3987c31e0d01c93bc3dcbd23fb318cfda6"
+  },
+  {
+   "p": "partyverse/app/packs/funkinsel.pvm",
+   "s": 394168,
+   "h": "e1799093c276bb25e7be46fea9b79b48a8715bc72bfe933156a11b4b1cf0c829"
+  },
+  {
+   "p": "partyverse/app/packs/mini.pvm",
+   "s": 641012,
+   "h": "6e504e85234bfb73fbe1b75ee6c6295a926f50f4b5343f3b574bd5d7fa45a88a"
+  },
+  {
+   "p": "partyverse/app/packs/nova.pvm",
+   "s": 632648,
+   "h": "9ac796b0f54958e1117c7afbae4485d46e2c5707a70ea5153eb97dfa78e39db7"
+  },
+  {
+   "p": "partyverse/app/packs/paradox.pvm",
+   "s": 934784,
+   "h": "5c0bb187d49c151acc9e3e9b0d644a31ef79da8e2e39dc32d5bf7e014df09924"
+  },
+  {
+   "p": "partyverse/app/packs/prismara.pvm",
+   "s": 622252,
+   "h": "3a985ec6e2189ac3d65e8597f055a0f1e3695ef6013253b06d0115795e2b7484"
+  },
+  {
+   "p": "partyverse/app/packs/wurzelwild.pvm",
+   "s": 652700,
+   "h": "72b979633d0004e4f1b0f1190a77c8eb6991aadd24f5b21f578e996638e2d854"
+  },
+  {
+   "p": "partyverse/app/schrift/fredoka.woff2",
+   "s": 29732,
+   "h": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+  },
+  {
+   "p": "partyverse/app/sfx/boom.mp3",
+   "s": 39228,
+   "h": "a4b44985d6bd3738c3f87975204b963c34b3811c880e96d51ac7d316b976d7b0"
+  },
+  {
+   "p": "partyverse/app/sfx/boost.mp3",
+   "s": 22614,
+   "h": "5eab3cf77b24529b7014d5c1782db601a5f87c157fac013a6961f267f59a9013"
+  },
+  {
+   "p": "partyverse/app/sfx/box.mp3",
+   "s": 13210,
+   "h": "06f1ada46499808fb0fefaf166396a4bbb79baff71d2eaebcc5bef94478abb42"
+  },
+  {
+   "p": "partyverse/app/sfx/bump.mp3",
+   "s": 2866,
+   "h": "a093151f921d6aa0baefd6996ae876df598b20137bb3a6c3fb81c30aae5c18df"
+  },
+  {
+   "p": "partyverse/app/sfx/got.mp3",
+   "s": 15091,
+   "h": "3fe49d1032e6a24f52ba75b51ee290053da991ddbd967178c2ab6576e524b61e"
+  },
+  {
+   "p": "partyverse/app/sfx/hit.mp3",
+   "s": 11016,
+   "h": "f5314bade58be63e40239ec59719ea5f5b786309a6c8a00530125454fec11eea"
+  },
+  {
+   "p": "partyverse/app/sfx/jubel.mp3",
+   "s": 60858,
+   "h": "b9db5d5446eeec60df9e68f95f4fd2499792b4cb1f3fee29e97de712e249923b"
+  },
+  {
+   "p": "partyverse/app/sfx/lap.mp3",
+   "s": 18539,
+   "h": "42c23127f3ce92b187bdf486635a258d7551ed04c87879942df491481db5cc35"
+  },
+  {
+   "p": "partyverse/app/sfx/pad.mp3",
+   "s": 14151,
+   "h": "31c50287230bf8ff467f5db374a2074355d88d48ee39f5b56a87b69dc3c4768f"
+  },
+  {
+   "p": "partyverse/app/sfx/slip.mp3",
+   "s": 12270,
+   "h": "e1fb8f64a0fb8eac3b4874cc1dcdf3f073620bb3c2d92aa7946a200664578112"
+  },
+  {
+   "p": "partyverse/app/sfx/smash.mp3",
+   "s": 9135,
+   "h": "640af66174c95bf73092656b50a9266e5c63aca71bad3b00dc84efb5f25aa878"
+  },
+  {
+   "p": "partyverse/app/sfx/splat.mp3",
+   "s": 3806,
+   "h": "f70600898933e8c97b3f38f7befccaba427cd020ebbced9636e2b923b9ffffc0"
+  },
+  {
+   "p": "partyverse/app/sfx/throw.mp3",
+   "s": 5374,
+   "h": "67f3c20da1a48730db95244410db7c7563fd012aac56b8c8674fbf97d4352a3e"
   },
   {
    "p": "partyverse/card.jpg",
-   "s": 42810,
-   "h": "271bb753fdc0bbd84a11aa1465e44b3052913d5dd41d0593472b54129baf391d"
+   "s": 72660,
+   "h": "365117a6345ee005530a37fa9a90ad7070dd1c55e65dd22a9d742456515913b5"
   },
   {
    "p": "partyverse/client/index.html",
-   "s": 1081,
-   "h": "398d547d61f845f950ceef2b8de41fb646afc9081db7af42330c7fe0e19950f5"
+   "s": 1055,
+   "h": "a31bb7fbc1b1d9d8bb429cd0d0e9d93eaf003d207893f2ec3c255953cc62bbd9"
   },
   {
-   "p": "partyverse/client/src/style.css",
-   "s": 20425,
-   "h": "af112b1ccf08d6faadb8927ee6501830526dd611192061ca32cd45ab7939797e"
+   "p": "partyverse/client/public/bilder/carnival.webp",
+   "s": 26336,
+   "h": "12ac1b0e05ec9e11044ae8025d20d172d16e3d0a9a56f09ccb370884062b0f49"
   },
   {
-   "p": "partyverse/client/src/ui/screens/screens.css",
-   "s": 2957,
-   "h": "c112791fe6c47c27e509ca95cba41d3346c7364bcdaf3affd201cfdafa977d82"
+   "p": "partyverse/client/public/bilder/funkinsel.webp",
+   "s": 24754,
+   "h": "ecc0aa624a332c78d4e5375223656021d0a5bbd26a01181be93126d3bf57e4fb"
+  },
+  {
+   "p": "partyverse/client/public/bilder/nova.webp",
+   "s": 22852,
+   "h": "66cae1cc5b068206860873adbbd5ad46f44cbf3175d83534677586e7d5e6c541"
+  },
+  {
+   "p": "partyverse/client/public/bilder/paradox.webp",
+   "s": 32488,
+   "h": "178a085379f2057eea2a43578199e2a5edfae5277887a4ef089e9805d2a3eb62"
+  },
+  {
+   "p": "partyverse/client/public/bilder/prismara.webp",
+   "s": 19328,
+   "h": "b77354a1ea22bf0bc8152c01fd5654c17f472cea550dcb3f7b7acf625faebbd4"
+  },
+  {
+   "p": "partyverse/client/public/bilder/wurzelwild.webp",
+   "s": 20174,
+   "h": "2289cd18575be9974805aed7a29847046bc6105e5fcae48b16a8823082c37d4b"
+  },
+  {
+   "p": "partyverse/client/public/figuren/alien_big.glb",
+   "s": 202496,
+   "h": "acbb2bbc3c575b5f1fc6ec5db90bce80a206edafd766a3985e1191a54e380172"
+  },
+  {
+   "p": "partyverse/client/public/figuren/bee.glb",
+   "s": 61528,
+   "h": "dbe1f01490d2d0c2c8ad86dadbce5993f8eec97932197be70f263198286b8efa"
+  },
+  {
+   "p": "partyverse/client/public/figuren/blob_yeti.glb",
+   "s": 49488,
+   "h": "e36852fed17342522e87adcd5f09f3800c10c3696d246e274051a15c608741e5"
+  },
+  {
+   "p": "partyverse/client/public/figuren/crab.glb",
+   "s": 73760,
+   "h": "def8e4a3a0e35ba9923670c2b819067b2f8e69c09fdd28d48c858aa2953ffa46"
+  },
+  {
+   "p": "partyverse/client/public/figuren/demon_blue.glb",
+   "s": 194900,
+   "h": "41e6bc6b554420ec39dad64dacc01f9f02d5adba24826e1823cecf1865260e84"
+  },
+  {
+   "p": "partyverse/client/public/figuren/dragon_whelp.glb",
+   "s": 96084,
+   "h": "fd7eaf15d621873ad1525a1d41de82b90f5c2e7a51d280a43310e4bda4399546"
+  },
+  {
+   "p": "partyverse/client/public/figuren/frog.glb",
+   "s": 169864,
+   "h": "20d156405a379ee38d2c2cd856ca2f50151d2f7193bf4d8640cd48cb0aa24fa1"
+  },
+  {
+   "p": "partyverse/client/public/figuren/ghost.glb",
+   "s": 99616,
+   "h": "3157d7a85c476a6d1430d04be61c676c9b05ded02dd25c24949fdb51d815dfbe"
+  },
+  {
+   "p": "partyverse/client/public/figuren/mushroom_king.glb",
+   "s": 198844,
+   "h": "50db1ced7b079e0606d85b9a62bfdf3423f23e91aac1c47744004f4eb03835da"
+  },
+  {
+   "p": "partyverse/client/public/figuren/robot_large.glb",
+   "s": 114984,
+   "h": "755ba37a418a010a91277484824e15343f1d6790b6054e3181cd316cfa9f1176"
+  },
+  {
+   "p": "partyverse/client/public/figuren/slime_pink.glb",
+   "s": 34820,
+   "h": "7de220e22cea257d946d1e3c0f8bbfca8680a1a19f4d34716a951ce9b51b96f9"
+  },
+  {
+   "p": "partyverse/client/public/figuren/yeti.glb",
+   "s": 189692,
+   "h": "b911f4640d063dd246f406b5e90648d4b2bf2b0e5d6d1be374a3e83b7d110d63"
+  },
+  {
+   "p": "partyverse/client/public/musik/carnival.mp3",
+   "s": 646732,
+   "h": "a7d018b5cdf2426f5db4241ea922b201547b6c0509e3cbdc275ea9e2ec1ba689"
+  },
+  {
+   "p": "partyverse/client/public/musik/finale.mp3",
+   "s": 507551,
+   "h": "9c7f264a2aeccf4a7dbb9aa21723d1239235bcab194ad6ac62319ceb9c6f4ff7"
+  },
+  {
+   "p": "partyverse/client/public/musik/funkinsel.mp3",
+   "s": 860205,
+   "h": "eb87af5152df2d0465f222d1e29b1366d28cd616706e7c2a269db02657bdba38"
+  },
+  {
+   "p": "partyverse/client/public/musik/j_krone.mp3",
+   "s": 84368,
+   "h": "5c78d11469f0d9cdc6774183430306adffc1a71b40f00bf3a2d73434ad70cacb"
+  },
+  {
+   "p": "partyverse/client/public/musik/j_minisieg.mp3",
+   "s": 58350,
+   "h": "bb5a841dc0f788a513d07e7b24e083c07a145773f356e9bb58e6a00c65a60303"
+  },
+  {
+   "p": "partyverse/client/public/musik/j_stoer.mp3",
+   "s": 87189,
+   "h": "2a2350524c7cc189c2c67824286251a0be8fd8bccbf676f1ae1144c82af39690"
+  },
+  {
+   "p": "partyverse/client/public/musik/menue.mp3",
+   "s": 738265,
+   "h": "e0256bcbed4b4e8bb28b7a92f9d55e1b9f78e05cb12ba0c39deedab7f7ddb95e"
+  },
+  {
+   "p": "partyverse/client/public/musik/mini1.mp3",
+   "s": 428244,
+   "h": "3d9cf195108068ae14bd40e7755e755ab16640ce74d0da72b301af89ad46dc44"
+  },
+  {
+   "p": "partyverse/client/public/musik/mini2.mp3",
+   "s": 564289,
+   "h": "ee5fbe3a77a876a14fd728c5e049ae4cc9965b35a5384b581c6c9c588d6f17ca"
+  },
+  {
+   "p": "partyverse/client/public/musik/mini3.mp3",
+   "s": 461471,
+   "h": "2019558da13cf31357b77009c1a2f46690df5a78f00cf262faf5b538a9f147d3"
+  },
+  {
+   "p": "partyverse/client/public/musik/nova.mp3",
+   "s": 774941,
+   "h": "b7b7ab53d05baa8c85087025fc7741fda201d980aa28370d56108c92ab817905"
+  },
+  {
+   "p": "partyverse/client/public/musik/paradox.mp3",
+   "s": 893119,
+   "h": "a38340d98e70fd38686691f582e80a1573f862dec8c8f9435df24f99b0738ca6"
+  },
+  {
+   "p": "partyverse/client/public/musik/prismara.mp3",
+   "s": 966784,
+   "h": "7b113a5937be1b1326d985b0217725442764afd35ec940bc462d4630802967a7"
+  },
+  {
+   "p": "partyverse/client/public/musik/wurzelwild.mp3",
+   "s": 829798,
+   "h": "1880b0bfce44c27c7fa6414bb2511ef9a4b7fee6ff718ba80fe1d6ed7436ab85"
+  },
+  {
+   "p": "partyverse/client/public/packs/carnival.pvm",
+   "s": 375992,
+   "h": "58c1586a612b5cad7cdeb582d3831a555acee8655c5a1ef91ae9c5c680bcd498"
+  },
+  {
+   "p": "partyverse/client/public/packs/common.pvm",
+   "s": 390444,
+   "h": "01c745cc400284c968764f33005b0f3987c31e0d01c93bc3dcbd23fb318cfda6"
+  },
+  {
+   "p": "partyverse/client/public/packs/funkinsel.pvm",
+   "s": 394168,
+   "h": "e1799093c276bb25e7be46fea9b79b48a8715bc72bfe933156a11b4b1cf0c829"
+  },
+  {
+   "p": "partyverse/client/public/packs/mini.pvm",
+   "s": 641012,
+   "h": "6e504e85234bfb73fbe1b75ee6c6295a926f50f4b5343f3b574bd5d7fa45a88a"
+  },
+  {
+   "p": "partyverse/client/public/packs/nova.pvm",
+   "s": 632648,
+   "h": "9ac796b0f54958e1117c7afbae4485d46e2c5707a70ea5153eb97dfa78e39db7"
+  },
+  {
+   "p": "partyverse/client/public/packs/paradox.pvm",
+   "s": 934784,
+   "h": "5c0bb187d49c151acc9e3e9b0d644a31ef79da8e2e39dc32d5bf7e014df09924"
+  },
+  {
+   "p": "partyverse/client/public/packs/prismara.pvm",
+   "s": 622252,
+   "h": "3a985ec6e2189ac3d65e8597f055a0f1e3695ef6013253b06d0115795e2b7484"
+  },
+  {
+   "p": "partyverse/client/public/packs/wurzelwild.pvm",
+   "s": 652700,
+   "h": "72b979633d0004e4f1b0f1190a77c8eb6991aadd24f5b21f578e996638e2d854"
+  },
+  {
+   "p": "partyverse/client/public/schrift/fredoka.woff2",
+   "s": 29732,
+   "h": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+  },
+  {
+   "p": "partyverse/client/public/sfx/boom.mp3",
+   "s": 39228,
+   "h": "a4b44985d6bd3738c3f87975204b963c34b3811c880e96d51ac7d316b976d7b0"
+  },
+  {
+   "p": "partyverse/client/public/sfx/boost.mp3",
+   "s": 22614,
+   "h": "5eab3cf77b24529b7014d5c1782db601a5f87c157fac013a6961f267f59a9013"
+  },
+  {
+   "p": "partyverse/client/public/sfx/box.mp3",
+   "s": 13210,
+   "h": "06f1ada46499808fb0fefaf166396a4bbb79baff71d2eaebcc5bef94478abb42"
+  },
+  {
+   "p": "partyverse/client/public/sfx/bump.mp3",
+   "s": 2866,
+   "h": "a093151f921d6aa0baefd6996ae876df598b20137bb3a6c3fb81c30aae5c18df"
+  },
+  {
+   "p": "partyverse/client/public/sfx/got.mp3",
+   "s": 15091,
+   "h": "3fe49d1032e6a24f52ba75b51ee290053da991ddbd967178c2ab6576e524b61e"
+  },
+  {
+   "p": "partyverse/client/public/sfx/hit.mp3",
+   "s": 11016,
+   "h": "f5314bade58be63e40239ec59719ea5f5b786309a6c8a00530125454fec11eea"
+  },
+  {
+   "p": "partyverse/client/public/sfx/jubel.mp3",
+   "s": 60858,
+   "h": "b9db5d5446eeec60df9e68f95f4fd2499792b4cb1f3fee29e97de712e249923b"
+  },
+  {
+   "p": "partyverse/client/public/sfx/lap.mp3",
+   "s": 18539,
+   "h": "42c23127f3ce92b187bdf486635a258d7551ed04c87879942df491481db5cc35"
+  },
+  {
+   "p": "partyverse/client/public/sfx/pad.mp3",
+   "s": 14151,
+   "h": "31c50287230bf8ff467f5db374a2074355d88d48ee39f5b56a87b69dc3c4768f"
+  },
+  {
+   "p": "partyverse/client/public/sfx/slip.mp3",
+   "s": 12270,
+   "h": "e1fb8f64a0fb8eac3b4874cc1dcdf3f073620bb3c2d92aa7946a200664578112"
+  },
+  {
+   "p": "partyverse/client/public/sfx/smash.mp3",
+   "s": 9135,
+   "h": "640af66174c95bf73092656b50a9266e5c63aca71bad3b00dc84efb5f25aa878"
+  },
+  {
+   "p": "partyverse/client/public/sfx/splat.mp3",
+   "s": 3806,
+   "h": "f70600898933e8c97b3f38f7befccaba427cd020ebbced9636e2b923b9ffffc0"
+  },
+  {
+   "p": "partyverse/client/public/sfx/throw.mp3",
+   "s": 5374,
+   "h": "67f3c20da1a48730db95244410db7c7563fd012aac56b8c8674fbf97d4352a3e"
+  },
+  {
+   "p": "partyverse/client/src/ui/style.css",
+   "s": 28143,
+   "h": "c2d3e86f2f60ea6cdb0806c79ecc9a9d0e296956c84306d7dceed4560b77d60a"
   },
   {
    "p": "partyverse/index.html",
@@ -17078,8 +17953,8 @@
   },
   {
    "p": "partyverse/sw.js",
-   "s": 1976,
-   "h": "62e8a79516cd0b3a130e39ca5050d271381432e99b5236be2f66d8ee51aa9940"
+   "s": 1980,
+   "h": "d2f0afe0ab74f773850c4d9e5c87068205a06132c5993891a55a2acb059bb29d"
   },
   {
    "p": "pestwacht/card.jpg",
@@ -26382,66 +27257,6 @@
    "h": "2a0bd995e4abef2c28d4be8283cabeeceb452ef85dad13ce2d7fd7219dfaa2f7"
   },
   {
-   "p": "ricoville/assets/index-Ba31iYgM.js",
-   "s": 212100,
-   "h": "b293af607a01963f22fd79f9a442ff55b301e5dd01a61fcc42702b33851eb6f0"
-  },
-  {
-   "p": "ricoville/assets/index-DM7de2RE.css",
-   "s": 15059,
-   "h": "b2b553ebb4b92e02dfa95e84c6dae1b20246958bd9eb1f1615cdae13534e4669"
-  },
-  {
-   "p": "ricoville/assets/three-Cyi9Njma.js",
-   "s": 526541,
-   "h": "199e108e9ec9173fc9304fcc2735a001124ddcc33a03d1f4644b3761012161d2"
-  },
-  {
-   "p": "ricoville/card.svg",
-   "s": 11426,
-   "h": "1f7f1b7080652f793ef3366a2e2fcdad6b52221500582fc48d396692d51ee4a8"
-  },
-  {
-   "p": "ricoville/favicon.svg",
-   "s": 508,
-   "h": "42793c088b5a8cddaff5b7b5285a670fea272c9a8c6c6dcfe5014e1d9cafb32c"
-  },
-  {
-   "p": "ricoville/icons/apple-touch-icon.png",
-   "s": 4546,
-   "h": "9e4fa0d64cb8f3f4452dca7cea8c0e2bc3c8d3fc6344269a28d511fd2ff22173"
-  },
-  {
-   "p": "ricoville/icons/icon-192.png",
-   "s": 7761,
-   "h": "04fbfab4d56ce6ac065be19989d6c161925429f0b36b0fde6ac6b83ae5f0c93e"
-  },
-  {
-   "p": "ricoville/icons/icon-512.png",
-   "s": 3622,
-   "h": "faa3a8f96f5e1e8d2501cec113442e65f3d718e97a17df7296dee2e008303524"
-  },
-  {
-   "p": "ricoville/icons/maskable-512.png",
-   "s": 2696,
-   "h": "c18fbe55610e7dc21aced108e629b17a0c16da027acf79bfa162e2e4ea03b58f"
-  },
-  {
-   "p": "ricoville/index.html",
-   "s": 2189,
-   "h": "55891cf3b83daa4a475686f2e7a4e2efbacc4c63e74e12fca7fe0f07e41ae473"
-  },
-  {
-   "p": "ricoville/manifest.webmanifest",
-   "s": 767,
-   "h": "0d72ebafb5eccb7c97baf98d28edfdc92a4a32f76f96f1b609a632dd7bc87e6f"
-  },
-  {
-   "p": "ricoville/sw.js",
-   "s": 2296,
-   "h": "a6c48e784cd51799f82b6a928f4ced7c887211e164f8082919be2dce72fa3617"
-  },
-  {
    "p": "riftzone/app/assets/cars/hatchback.glb",
    "s": 232812,
    "h": "2f048d39451dfbb511e03bb09378bb7a021dd0274fff29d729a3ee0f8eb16ce2"
@@ -29462,6 +30277,16 @@
    "h": "fa1186dca3c7f2481c3bf9dcbb1efbc5c18cb6a339ad482a955a4d6a69dc797c"
   },
   {
+   "p": "shots/tiktok/plapperpfoten-hoch.webp",
+   "s": 85114,
+   "h": "95e6cf5d868e4a2a698fcf463c894268a7954b2c6981ac76598f932b7dcf0e16"
+  },
+  {
+   "p": "shots/tiktok/plapperpfoten-quer.webp",
+   "s": 110948,
+   "h": "7fff556ed5ee0d26785fa5dad7843a602318ec395b57ca7c9358d4f7ff0cdb96"
+  },
+  {
    "p": "shots/tiktok/tausendbanner-hoch.webp",
    "s": 62824,
    "h": "0d2896cb942037fa326e89d1bc98c4192ebb0916b1aa9d9d02d95805c3ee75fd"
@@ -31068,8 +31893,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249313,
-   "h": "661cf1f148594eea41e2033e77fda82a4a16954c2919565bc15b597bd505022c"
+   "s": 244016,
+   "h": "8973532c66ecb6930bba0e7d9fbd7747d7f2ef576fc566ae576b31909fa26864"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -34177,14 +35002,19 @@
    "h": "751b2431fef9333a5220c9420f8be8e1a5d932d827e35353d900864d2a4f6974"
   },
   {
+   "p": "thumbs/lumenau.webp",
+   "s": 42132,
+   "h": "4068760efd3e94a45075251cc2d8c497ae961c50d960606d5588d9592a805263"
+  },
+  {
    "p": "thumbs/mimori.webp",
-   "s": 24408,
-   "h": "07e1526e45a86c49b5d7f5ae70ea1a5dcb57b8dfbf4c1c3f282895170891cae9"
+   "s": 60674,
+   "h": "984d2338626b8f2c560b3da2618c2ce03018429639c7b1b702d2062b22598fd1"
   },
   {
    "p": "thumbs/partyverse.webp",
-   "s": 14740,
-   "h": "4731f6903a27ec543670c8bc74fe93afc3aea15c2ff7bce30f12bb365f416249"
+   "s": 31584,
+   "h": "35aaa2b3184484a34825d4f11b7e42402549801f677558584e6972b1c78ae2c0"
   },
   {
    "p": "thumbs/pestwacht.webp",
@@ -34263,8 +35093,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2022,
-   "h": "c0285557f0e8ec807bbac968da62273b21383af91ee4ac00256de350a13699a2"
+   "s": 2045,
+   "h": "032321eedabc03007b3047140d8248cf5e83bf7e50a3db1129eb81bf1aac1f28"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -34303,8 +35133,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 18206,
-   "h": "51c7b4db176be777da1c9c186c7ccd59138996d0e06f521c673582a1cdf47f2c"
+   "s": 19401,
+   "h": "afd58af0de07e50a8714257ac2244bd74114e69aa45701a9de0dce53d7f624cc"
   },
   {
    "p": "tortenschlacht/card.jpg",

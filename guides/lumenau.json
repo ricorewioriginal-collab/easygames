@@ -1,0 +1,639 @@
+{
+ "id": "lumenau",
+ "handbuch": [
+  {
+   "t": "Worum es geht",
+   "p": [
+    "Vor dreißig Jahren ist in Lumenau das Große Licht erloschen. Seitdem kommt kein Schiff mehr, und die Stadt schläft. Du erbst das Bürgermeisteramt von Ada und bringst Häuser, Felder, Läden und den Leuchtturm wieder zum Leben.",
+    "Die Geschichte läuft über 8 Kapitel mit 17 Filmszenen. Es gibt kein Verlieren und keinen Zeitdruck: Die Stadt verfällt nie, und alle Zeiten laufen weiter, wenn das Spiel geschlossen ist."
+   ]
+  },
+  {
+   "t": "Start, Menü und Spielweisen",
+   "list": [
+    "Meine Stadt: weiterspielen, wo du aufgehört hast.",
+    "Neue Stadt: Namen eingeben, Figur und Spielweise wählen. Eine bestehende Stadt wird ersetzt, eine Sicherung bleibt.",
+    "Nostalgisch: Aktionen kosten Energie (1 lädt sich alle 3 Minuten auf), überreife Felder welken nach vielen Stunden.",
+    "Entspannt: keine Energie, halbe Wartezeiten.",
+    "Kreativ-Sandkasten: frei bauen auf eigenem Speicherplatz, ohne Kosten, Aufgaben und Wertung.",
+    "🌐 Online mit Freunden, Ranglisten, Profil, Optionen, Hilfe und Vollbild.",
+    "Städte aus dem Vorgänger RicoVille werden beim ersten Start auf demselben Gerät übernommen."
+   ]
+  },
+  {
+   "t": "Der Kreislauf der Stadt",
+   "list": [
+    "Häuser brauchen eine Straße direkt daneben. Sie bringen Einwohner und regelmäßig Miete.",
+    "Gemeinschaftsgebäude wie Schule, Polizei und Feuerwache erhöhen die Einwohnergrenze.",
+    "Auf Äckern säst und erntest du. Hühnerhof, Weiden und Bienenhaus liefern Eier, Milch, Wolle und Honig.",
+    "Produktionsgebäude machen daraus Waren, zum Beispiel aus Weizen Mehl.",
+    "Geschäfte an der Straße verkaufen passende Waren. Danach kassierst du die Einnahmen.",
+    "Bahnhof, Hafen und Flughafen bringen Baumaterial und Importe oder kaufen deine Waren.",
+    "Großbauten: Fundament setzen, Material liefern, Bauzeit abwarten.",
+    "Das Lager fasst anfangs 50 Waren. Scheune, Silo und Lagerhaus schaffen Platz, Überschuss kauft der Wochenmarkt."
+   ]
+  },
+  {
+   "t": "Lichtrausch: einsammeln mit Schwung",
+   "p": [
+    "Beim Kassieren und Ernten springen Münzen, Sterne, Kisten und Fundstücke heraus. Fahre mit Finger, Maus oder Zielkreuz darüber. Je länger die Kette ohne Pause wird, desto größer ist der Bonus am Ende. Was liegen bleibt, sammelt sich nach kurzer Zeit selbst ein – es geht nie etwas verloren."
+   ]
+  },
+  {
+   "t": "Schwarzes Brett",
+   "p": [
+    "Am Schwarzen Brett hängen bis zu drei Kundenaufträge. Kunden zahlen deutlich mehr als der Wochenmarkt. Ablehnen kostet nichts, nur etwas Zeit bis zum nächsten Zettel."
+   ]
+  },
+  {
+   "t": "Sammelalbum und Meisterschaft",
+   "p": [
+    "Beim Einsammeln fallen Fundstücke ab. Es gibt 16 Sammlungen mit je fünf Stücken; komplette Sammlungen tauschst du gegen Belohnungen ein, manche schalten eine besondere Deko frei.",
+    "Jede Feldfrucht hat drei Meistersterne (nach 40, 160, 480 geernteten Stück). Jeder Stern bringt dauerhaft ein Stück mehr pro Ernte."
+   ]
+  },
+  {
+   "t": "Der Leuchtturm",
+   "p": [
+    "Der Leuchtturm ist das Herz der Geschichte. Leuchtet über ihm das Symbol, kannst du Material und Münzen für den nächsten der fünf Bauabschnitte bringen. Mit jedem Abschnitt verändert er sich sichtbar."
+   ]
+  },
+  {
+   "t": "Stadtmomente, Tagesbonus und Ziele",
+   "list": [
+    "Ein rotes Ausrufezeichen über einem Gebäude ist ein Stadtmoment: eine kleine Szene mit zwei Antworten. Beide sind gut, nur anders.",
+    "Der Tagesbonus steigt über sieben Tage: 150 Münzen, 6 Energie, 4 Bretter, 400 Münzen, 4 Ziegel, Fundstück, 1.000 Münzen + 10 Energie.",
+    "Dazu kommen drei Tagesziele, zwei Wochenziele, Saison-Aufgaben und Erfolge."
+   ]
+  },
+  {
+   "t": "Miete, Zufriedenheit und Ausbau",
+   "list": [
+    "Die Zufriedenheit (0 bis 100) setzt alle Mieten auf 85 bis 115 Prozent. Gemeinschaftsgebäude und Deko heben sie.",
+    "Deko gibt Häusern und Läden in der Nähe einen Bonus, höchstens 50 Prozent.",
+    "Häuser und Geschäfte lassen sich zweimal ausbauen, je Stufe plus 20 Prozent.",
+    "In Gemeinschaftsgebäuden kannst du bis zu drei Leute einstellen, auch Freunde.",
+    "Wahrzeichen wirken auf die ganze Stadt."
+   ]
+  },
+  {
+   "t": "🌐 Online mit Freunden in Echtzeit",
+   "p": [
+    "Öffne unter „Freunde“ deine Stadt. Freunde treten per Link oder sechsstelligem Code von überall bei, auf Handy, PC und TV. Bis zu sieben Gäste können gleichzeitig da sein. Ihr seht eure Figuren und jede Änderung der Stadt sofort."
+   ],
+   "list": [
+    "Aushelfen: pro Freund und Tag fünfmal – beide bekommen etwas.",
+    "Schenken: Waren aus deinem Lager, doppelte Fundstücke oder eine Deko, die du selbst aufstellst. Der Gastgeber stimmt zu.",
+    "Filiale: Eröffne dein Geschäft in der Stadt eines Freundes und kassiere jeden Tag Gewinn. Der Freund bekommt das Geschäft geschenkt.",
+    "Mitarbeiten: Tippe ein Gemeinschaftsgebäude an und übernimm dort eine Stelle.",
+    "Lichterjagd: 45 Sekunden lang fangt ihr zusammen Laternen, die Belohnung gibt es für alle.",
+    "Chat mit festen Sätzen, Emotes und gefiltertem Text. Der Gastgeber kann Gäste verabschieden.",
+    "Dafür braucht niemand ein Konto. Die Stadt ist nur offen, solange der Gastgeber spielt."
+   ]
+  },
+  {
+   "t": "Nachbarn, wenn niemand online ist",
+   "p": [
+    "Mit Google-Anmeldung besuchst du Städte auch dann, wenn der andere nicht spielt: fünfmal am Tag helfen und ein Geschenk schicken. Andere sehen nur Stadtname, Wappen, Motto, Level, Einwohnerzahl und Gebäude – nie deinen Google-Namen oder deine E-Mail."
+   ]
+  },
+  {
+   "t": "Filialen und Ruf",
+   "p": [
+    "Für Hilfe, Geschenke und Mitarbeit bekommst du Herzen. Sie heben deinen Ruf, und jede Stufe bringt 5 Prozent mehr Filialgewinn und einen besseren Tagesbonus. Je Freund ist eine Filiale möglich; mit dem Stadtlevel dürfen es mehr werden."
+   ]
+  },
+  {
+   "t": "Steuerung",
+   "list": [
+    "Handy und Tablet: ein Finger schiebt, zwei Finger zoomen, Tippen wählt. Beim Bauen erst den Platz antippen, dann bestätigen.",
+    "Maus: ziehen schiebt, Mausrad zoomt, Klick wählt.",
+    "Tastatur und TV-Fernbedienung: Pfeile bewegen das Zielkreuz, Enter oder OK wählt. Auf freiem Boden öffnet es das Befehlsmenü. Esc oder Zurück geht zurück.",
+    "Tasten: B Bauen, T Straße, L Aufgaben, O Aufträge, C alles einsammeln, M Befehlsmenü, Q und E drehen die Ansicht, R dreht das Gebäude, F Vollbild.",
+    "Controller: Stick bewegt, A wählt, B zurück, X sammelt alles ein, Y dreht, LB und RB zoomen, Start öffnet das Befehlsmenü.",
+    "Filmszenen: Tippen, Enter oder A geht weiter, „Überspringen“ beendet sie. Im Kino kannst du sie erneut ansehen."
+   ]
+  },
+  {
+   "t": "Optionen und Speichern",
+   "list": [
+    "Grafik Automatisch, Niedrig, Mittel oder Hoch. Automatisch passt sich an, bis es flüssig läuft.",
+    "Tag und Nacht, Wetter und echte Jahreszeiten, Sprechblasen, Animationen, vorgelesene Dialoge.",
+    "Gespeichert wird automatisch im Browser, mit Sicherung. Mit Google folgt dir die Stadt auf andere Geräte.",
+    "Nach dem ersten Laden läuft das Spiel auch ohne Internet; online brauchst du es nur für Freunde und Google."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Tipps für den Anfang",
+   "list": [
+    "Folge der Geschichte. Kapitel 1 zeigt dir Häuser, Miete, Weizen, Mehl und Bäckerei und zahlt gut.",
+    "Erdbeeren wachsen in 2 Minuten und sind ideal für kurze Runden.",
+    "Halte im Lager immer etwas Mehl oder Gemüse bereit, damit kein Laden leer steht.",
+    "Hol dir täglich den Bonus: Tag 7 lohnt sich am meisten.",
+    "Schau aufs Schwarze Brett, bevor du etwas auf dem Wochenmarkt verkaufst."
+   ]
+  },
+  {
+   "t": "Schneller wachsen",
+   "list": [
+    "Erst die Einwohnergrenze, dann Häuser: Schule, Polizei und Feuerwache lohnen früh.",
+    "Setze Deko mitten zwischen Häuser und Läden, dann wirkt sie doppelt.",
+    "Vor einer Pause lange Pflanzen säen und lange Aufträge starten.",
+    "Bleib bei einer Feldfrucht, bis der erste Meisterstern da ist.",
+    "Sammle erst, wenn viel fertig ist: Ein langer Lichtrausch gibt den größten Bonus."
+   ]
+  },
+  {
+   "t": "Zusammen spielen",
+   "list": [
+    "Verabredet euch und öffnet abwechselnd eure Städte – die fünf Hilfen gelten pro Freund.",
+    "Eröffne Filialen mit deinem umsatzstärksten Geschäft: Der Tagesgewinn hängt vom Erlös ab.",
+    "Doppelte Fundstücke sind das beste Geschenk. Euch fehlen selten dieselben.",
+    "Startet die Lichterjagd, wenn viele da sind, und teilt euch die Karte auf."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Viele Häuser ohne Gemeinschaftsgebäude: Die Einwohnergrenze ist erreicht.",
+    "Volles Lager: Ernte und Produktion lassen sich nicht abholen. Verkaufe Überschuss oder baue eine Scheune.",
+    "Material verschenken, das der Leuchtturm bald braucht.",
+    "Den Hafen im Land bauen wollen: Er muss direkt am Wasser stehen."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Kapitel 1: Die Ankunft",
+   "steps": [
+    "Ein Dach für Neuankömmlinge (Lotte Lindner): Auf dem Bahnsteig von Nebelstedt sitzt eine Familie auf ihren Koffern. Bau ihnen ein Häuschen, dann bleibt sie. – 100 Münzen, 10 EP.",
+    "Wege für alle (Kalle Klotz): Eine Tür ohne Straße davor ist nur ein Loch in der Wand. Leg drei Straßenstücke an. – 60 Münzen, 10 EP.",
+    "Die erste Miete (Lotte Lindner): Fertige Häuser bringen Miete. Tippe ein Haus mit Münze an. Ich schreibe es ins große Buch, zum ersten Mal seit Jahren. – 80 Münzen, 10 EP.",
+    "Grüner Daumen (Frieda Feld): Der Boden hier ist gut, er hat nur lange nichts zu tun gehabt. Säe Weizen auf einem Acker. – 60 Münzen, 10 EP, 3 Energie.",
+    "Erntezeit (Frieda Feld): Wenn die Ähren golden sind, ernte sie. Und lass zwei für die Lerchen stehen. – 80 Münzen, 12 EP.",
+    "Mehl für die Stadt (Emil Eckstein): Eine Windmühle macht aus Weizen Mehl. Stell eine auf und mahle eine Ladung, der Ofen ist schon warm. – 120 Münzen, 15 EP.",
+    "Frische Brötchen (Emil Eckstein): Bau eine Bäckerei an einer Straße und beliefere sie mit Mehl. Der Duft macht dann den Rest. – 150 Münzen, 15 EP.",
+    "Die Kasse klingelt (Emil Eckstein): Wenn alles verkauft ist, hol die Einnahmen ab. Ich will das Geräusch hören. – 200 Münzen, 20 EP."
+   ]
+  },
+  {
+   "t": "Kapitel 2: Kleine Lichter",
+   "steps": [
+    "Kleine Nachbarschaft (Lotte Lindner): Es spricht sich herum, dass bei uns wieder Fenster leuchten. Erreiche 30 Einwohner. – 250 Münzen, 25 EP.",
+    "Ordnung im Lager (Kalle Klotz): Die Ernte stapelt sich bis in mein Büro. Eine Scheune schafft Platz. – 150 Münzen, 20 EP.",
+    "Rote Felder (Frieda Feld): Ernte 10 Erdbeeren. Die Kinder zählen gern mit und essen dabei die Hälfte. – 180 Münzen, 25 EP.",
+    "Saft für alle (Emil Eckstein): Presse Saft und beliefere eine Saftbar. Auf der Karte steht „Lumenauer Morgenrot“. – 300 Münzen, 30 EP.",
+    "Eine Schule, die klingelt (Lotte Lindner): Mit einer Grundschule dürfen mehr Familien herziehen. Die alte Pausenglocke habe ich aufgehoben. – 350 Münzen, 35 EP.",
+    "Hundert Stufen (Juno Quist): Glimm und ich wollen in den Leuchtturm, aber die Treppe ist Brei. Bringst du Material zum Turm? – 300 Münzen, 40 EP."
+   ]
+  },
+  {
+   "t": "Kapitel 3: Neues Land",
+   "steps": [
+    "Neues Land (Kalle Klotz): Uns gehen die Wiesen aus. Erschließe ein neues Gebiet, ich bringe die Pflöcke mit. – 300 Münzen, 40 EP.",
+    "Ruhig schlafen (Lotte Lindner): Polizei und Feuerwehr geben allen ein gutes Gefühl. Mir besonders, seit Emil flambiert. – 500 Münzen, 50 EP.",
+    "Ladenzeile (Emil Eckstein): Eine Straße mit vier Geschäften ist keine Straße mehr. Das ist eine Einladung. – 500 Münzen, 50 EP.",
+    "Es wird laut (Lotte Lindner): Heute hat sich jemand über Lärm beschwert. Ich habe vor Glück geheult. Erreiche 120 Einwohner. – 600 Münzen, 60 EP.",
+    "Mauern gegen den Sturm (Kalle Klotz): Es zieht etwas Großes auf, und der Turm hat Risse so breit wie mein Daumen. Wir brauchen Ziegel. – 500 Münzen, 60 EP."
+   ]
+  },
+  {
+   "t": "Kapitel 4: Gleise nach Hause",
+   "steps": [
+    "Der Zug kommt (Kalle Klotz): Ein Bahnhof verbindet uns wieder mit der Welt. Bau ihn fertig. – 800 Münzen, 80 EP.",
+    "Holz auf Schienen (Kalle Klotz): Bestelle eine Zuglieferung und hol sie ab. – 400 Münzen, 50 EP.",
+    "Säge an! (Kalle Klotz): Im Sägewerk werden aus Stämmen Bretter. Stelle 6 her, die krummen nehme ich persönlich. – 450 Münzen, 60 EP.",
+    "Bücher für alle (Prof. Samir Nour): In einer Bibliothek findet man, was andere vergessen wollten. Bau sie auf, sie braucht Bretter. – 700 Münzen, 80 EP.",
+    "Volle Speicher (Frieda Feld): Mehr Menschen, mehr Hunger. Ernte insgesamt 80 Feldfrüchte. – 600 Münzen, 70 EP.",
+    "Das Herz der Maschine (Juno Quist): Ich habe das Drehwerk nachgebaut. Aus Büroklammern. Jetzt hätte ich es gern in Stahl. – 900 Münzen, 100 EP."
+   ]
+  },
+  {
+   "t": "Kapitel 5: Graue Post",
+   "steps": [
+    "Stadtgespräch (Lotte Lindner): Man redet über uns, und irgendjemand hört sehr genau zu. Erreiche Stadtlevel 12. – 900 Münzen.",
+    "Gesund bleiben (Frieda Feld): Das Krankenhaus ist ein Großbau: Fundament, Ziegel und Glas. Beeil dich, bei Familie Yilmaz ist es bald so weit. – 1.500 Münzen, 150 EP."
+   ]
+  },
+  {
+   "t": "Kapitel 6: Ahoi",
+   "steps": [
+    "Ahoi, Lumenau! (Mia Möwe): Bau den Hafen direkt am Wasser. Ich stehe schon mal da und schaue wichtig. – 1.500 Münzen, 150 EP.",
+    "Frachter in Sicht (Mia Möwe): Bei Tag trauen sich die Mutigen her. Schließe zwei Schiffsaufträge ab. – 1.000 Münzen, 120 EP.",
+    "Zu Tisch! (Emil Eckstein): Eröffne das Fischrestaurant und beliefere es. Hinnerk behauptet, er könne kochen. Beeil dich. – 1.200 Münzen, 120 EP.",
+    "Die große Linse (Juno Quist): Tausend Prismen, und keines darf wackeln. Bring Glas, viel Glas, und bitte nicht hüpfen. – 1.600 Münzen, 180 EP."
+   ]
+  },
+  {
+   "t": "Kapitel 7: Die fehlende Seite",
+   "steps": [
+    "Fünfhundert (Lotte Lindner): Fünfhundert Namen im großen Buch, dann kann Graustein seine Briefe behalten. – 2.000 Münzen, 200 EP.",
+    "Was der Keller weiß (Prof. Samir Nour): Ein Museum und ein Theater brauchen Keller, und in unserem liegen Kisten von 1996. Bau beide. – 3.000 Münzen, 300 EP.",
+    "Abheben (Paul Propeller): Ein Flughafen bringt die Welt nach Lumenau. Und mich endlich vom Acker. – 4.000 Münzen, 400 EP."
+   ]
+  },
+  {
+   "t": "Kapitel 8: Das Große Licht",
+   "steps": [
+    "Luftbrücke (Paul Propeller): Junos letzte Teile kommen per Luftfracht. Schließe drei Flugaufträge ab. – 3.000 Münzen, 300 EP.",
+    "Das Große Licht (Juno Quist): Alles ist bereit. Ich habe seit zwei Tagen nicht geschlafen, und Glimm summt. Heute Nacht? – 5.000 Münzen, 600 EP.",
+    "Die Stadt am Licht (Lotte Lindner): Erreiche 1500 Einwohner und 12 erschlossene Gebiete. Danach brauche ich ein größeres Buch. – 8.000 Münzen, 800 EP, Deko „Denkmal für Ada“."
+   ]
+  },
+  {
+   "t": "Der Leuchtturm: alle Bauabschnitte",
+   "steps": [
+    "Die Treppe zum Turm: 250 Münzen und 4 Bretter, 4 Holzstämme. Belohnung: 60 EP.",
+    "Mauern gegen den Sturm: 700 Münzen und 10 Ziegel, 6 Bretter. Belohnung: 120 EP.",
+    "Das Herz der Maschine: 1.600 Münzen und 10 Stahlträger, 4 Stoff. Belohnung: 220 EP.",
+    "Die große Linse: 3.200 Münzen und 16 Glasscheiben, 6 Stahlträger. Belohnung: 360 EP.",
+    "Das Licht entzünden: 6.000 Münzen und 10 Glasscheiben, 10 Stahlträger, 6 Elektronik. Belohnung: 700 EP."
+   ]
+  },
+  {
+   "t": "Nebenaufgaben nach Stadtlevel",
+   "list": [
+    "Level 2 – Salat-Saison: Ernte 9 Köpfe Salat. (120 Münzen, 15 EP)",
+    "Level 2 – Schöne Straßen: Pflanze fünf Bäume an deine Straßen. (150 Münzen, 20 EP)",
+    "Level 2 – Ecke mit Charme: Eröffne einen Mini-Markt. (120 Münzen, 15 EP)",
+    "Level 2 – Gackernde Nachbarn: Bau einen Hühnerhof und sammle 6 Eier. Gertrud ist die mit dem Blick. (180 Münzen, 25 EP)",
+    "Level 2 – Am Schwarzen Brett: Die Leute hängen Zettel ans Rathaus. Erfülle zwei Kundenaufträge. (200 Münzen, 25 EP)",
+    "Level 2 – Fundbüro: Beim Einsammeln fallen Fundstücke ab. Finde fünf und schau ins Sammelalbum. (200 Münzen, 30 EP)",
+    "Level 3 – Sitzplätze: Stelle drei Parkbänke auf. (100 Münzen, 15 EP)",
+    "Level 3 – Möhrenmeisterin: Ernte 16 Karotten. (200 Münzen, 25 EP)",
+    "Level 3 – Ganz schön was los: Achte auf Stadtmomente mit dem Ausrufezeichen. Erlebe drei davon. (250 Münzen, 35 EP, 5 Energie)",
+    "Level 3 – Freunde in der Ferne: Hilf fünfmal in einer anderen Stadt: Tippe auf „Freunde“ und besuche jemanden. (400 Münzen, 60 EP)",
+    "Level 3 – Lichterjagd: Spiele online mit Freunden eine Lichterjagd. (500 Münzen, 70 EP)",
+    "Level 4 – Gemüsekisten: Packe 6 Gemüsekisten in der Feinkostküche. (250 Münzen, 30 EP)",
+    "Level 4 – Ackerland: Besitze 8 Äcker. (200 Münzen, 25 EP)",
+    "Level 4 – Album komplett: Tausche eine vollständige Sammlung ein. (500 Münzen, 60 EP)",
+    "Level 4 – Leute mit Talent: Stelle drei Personen in deinen Gemeinschaftsgebäuden ein. Mehr Personal, mehr Platz für Einwohner. (600 Münzen, 60 EP)",
+    "Level 5 – Pasta und Pizza: Beliefere die Pizzeria zweimal. (350 Münzen, 35 EP)",
+    "Level 5 – Blühende Stadt: Setze 10 Blumenbeete. (300 Münzen, 30 EP)",
+    "Level 5 – Winterzauber: Stelle einen Schneemann und einen Festtagsbaum auf. (300 Münzen, 30 EP)",
+    "Level 5 – Frühstück ans Bett: Eröffne die Frühstücksstube und beliefere sie zweimal. (320 Münzen, 40 EP)",
+    "Level 5 – Frische Milch: Auf der Kuhweide gibt es Milch für Mais. Sammle 9 Flaschen. (380 Münzen, 45 EP)",
+    "Level 6 – Kino-Abend: Stelle 8 Tüten Popcorn her. (300 Münzen, 35 EP)",
+    "Level 6 – Kartoffelfest: Ernte 24 Kartoffeln. (350 Münzen, 40 EP)",
+    "Level 6 – Fleißige Vermieterin: Kassiere 25-mal Miete. (400 Münzen, 45 EP)",
+    "Level 6 – Herbststimmung: Dekoriere mit Kürbisstapel und Herbstahorn. (350 Münzen, 35 EP)",
+    "Level 6 – Bäckerei zum Mitnehmen: Eröffne eine Filiale in einer Freundesstadt. (800 Münzen, 90 EP)",
+    "Level 7 – Ladenbesitzer: Kassiere 20-mal in deinen Geschäften. (450 Münzen, 50 EP)",
+    "Level 7 – Sonnenfelder: Ernte 15 Sonnenblumen und binde 6 Sträuße. (450 Münzen, 50 EP)",
+    "Level 7 – Ausbauprofi: Baue drei Gebäude eine Stufe aus. (500 Münzen, 50 EP)",
+    "Level 8 – Spiel und Spaß: Bau einen Spielplatz und eine Schaukel. (400 Münzen, 45 EP)",
+    "Level 8 – Pflasterkunst: Lege 20 Straßenstücke. (300 Münzen, 35 EP)",
+    "Level 8 – Verlässlich: Erfülle 12 Kundenaufträge am Schwarzen Brett. (1.000 Münzen, 110 EP)",
+    "Level 9 – Kuscheltiere: Beliefere den Spielzeugladen dreimal. (600 Münzen, 60 EP)",
+    "Level 9 – Kürbiszeit: Ernte 12 Kürbisse. (500 Münzen, 55 EP)",
+    "Level 9 – Marktplatz-Leben: Bau den Marktplatz und zwei Marktstände. (700 Münzen, 70 EP)",
+    "Level 9 – Schäfchen zählen: Sammle 9 Wolle auf der Schafweide. (600 Münzen, 60 EP)",
+    "Level 9 – Käse mit Charakter: Reife 6 Laibe Käse. Die Löcher sind umsonst. (700 Münzen, 70 EP)",
+    "Level 10 – Süße Sache: Stelle 12 Zucker her. (600 Münzen, 60 EP)",
+    "Level 10 – Exportschlager: Liefere Weizen per Zug ins Umland. (700 Münzen, 70 EP)",
+    "Level 10 – Leseratten: Eröffne eine Buchhandlung. (600 Münzen, 60 EP)",
+    "Level 10 – Fleißige Bienen: Ernte 9 Gläser Honig und beliefere den Hofladen. (700 Münzen, 70 EP)",
+    "Level 11 – Baumwollpflückerin: Ernte 20 Baumwolle. (700 Münzen, 70 EP)",
+    "Level 12 – Mode aus Lumenau: Beliefere die Boutique zweimal. (900 Münzen, 80 EP)",
+    "Level 12 – Grüne Lunge: Setze 30 Dekorationen in deiner Stadt. (800 Münzen, 80 EP)",
+    "Level 12 – Feld an Feld: Besitze 16 Äcker. (1.200 Münzen, 100 EP)",
+    "Level 12 – Kuratorin: Tausche sechs Sammlungen ein. (2.500 Münzen, 250 EP)",
+    "Level 13 – Weitblick: Erschließe drei Gebiete. (1.200 Münzen, 100 EP)",
+    "Level 13 – Kaffeeklatsch: Beliefere das Café mit Röstkaffee oder Kuchen. (900 Münzen, 90 EP)",
+    "Level 13 – Weinlese: Ernte 24 Trauben. (1.000 Münzen, 100 EP)",
+    "Level 14 – Leuchtfeuer: Errichte den Leuchtturm am Ufer. (1.500 Münzen, 120 EP)",
+    "Level 15 – Ganz schön was los: Besitze 25 Wohngebäude. (1.500 Münzen, 130 EP)",
+    "Level 15 – Gut versorgt: Besitze 8 Gemeinschaftsgebäude. (2.500 Münzen, 200 EP)",
+    "Level 16 – Uhrwerk: Errichte den Uhrturm. (1.800 Münzen, 150 EP)",
+    "Level 16 – Barista: Röste 16 Tüten Kaffee. (1.400 Münzen, 120 EP)",
+    "Level 16 – Gewürzroute: Hol 3 Gewürzfrachter ab. (1.800 Münzen, 150 EP)",
+    "Level 18 – Konzertsommer: Bau die Konzertbühne. (2.000 Münzen, 160 EP)",
+    "Level 18 – Wohnen mit Aussicht: Bau einen Wohnturm. (2.000 Münzen, 160 EP)",
+    "Level 19 – Schokoladenseite: Stelle 12 Tafeln Schokolade her. (1.800 Münzen, 150 EP)",
+    "Level 19 – Rundblick: Bau das Riesenrad. (2.500 Münzen, 200 EP)",
+    "Level 19 – Kakaobäuerin: Ernte 30 Kakaofrüchte. (2.200 Münzen, 180 EP)",
+    "Level 20 – Unter Glas: Eröffne den Botanischen Garten. (3.000 Münzen, 220 EP)",
+    "Level 20 – Ladenkette: Besitze 12 Geschäfte. (3.000 Münzen, 240 EP)",
+    "Level 21 – Gemütlich eingerichtet: Fertige 6 Möbelstücke. (2.500 Münzen, 200 EP)",
+    "Level 23 – Tierisch gut: Eröffne den Tierpark. (4.000 Münzen, 280 EP)",
+    "Level 25 – Feiern wie die Großen: Bau die Große Festhalle. (4.500 Münzen, 320 EP)",
+    "Level 26 – Shopping-Paradies: Eröffne das Kaufhaus. (5.000 Münzen, 350 EP)",
+    "Level 28 – Anpfiff: Bau das Stadion. (7.000 Münzen, 450 EP)",
+    "Level 32 – Achterbahnfieber: Eröffne den Freizeitpark. (9.000 Münzen, 600 EP)",
+    "Level 40 – Hoch hinaus: Bau den Lumen-Tower. (15.000 Münzen, 1.000 EP)"
+   ]
+  },
+  {
+   "t": "Saison-Aufgaben",
+   "p": [
+    "Ab Level 3 gibt es in jeder echten Jahreszeit drei Aufgaben nacheinander. Die letzte schaltet eine besondere Deko frei. Jedes Jahr beginnt die Reihe neu."
+   ],
+   "list": [
+    "🌸 Frühlingsputz: Neues Grün: Der Winter ist vorbei! Säe zehnmal, damit die Felder wieder sprießen. (250 Münzen, 30 EP)",
+    "🌸 Frühlingsputz: Blütenpracht: Setze fünf Dekorationen und kassiere zehnmal Miete. (350 Münzen, 40 EP)",
+    "🌸 Frühlingsputz: Tanz in den Mai: Ernte 25 Feldfrüchte für das große Frühlingsfest. Als Dank gibt es einen Maibaum! (500 Münzen, 60 EP, Deko „Maibaum“)",
+    "☀️ Sommerfest: Eis und Limo: Bei der Hitze kaufen alle ein. Kassiere achtmal in deinen Geschäften. (300 Münzen, 35 EP)",
+    "☀️ Sommerfest: Volle Körbe: Ernte 30 Feldfrüchte für das Grillbuffet. (350 Münzen, 40 EP)",
+    "☀️ Sommerfest: Alle sind da: Kassiere 20-mal Miete – die ganze Stadt feiert mit. Belohnung: ein Karussell! (600 Münzen, 70 EP, Deko „Sommerkarussell“)",
+    "🍂 Herbstfest: Erntedank: Die Felder sind reif. Ernte 30 Feldfrüchte. (300 Münzen, 35 EP)",
+    "🍂 Herbstfest: Laternen basteln: Setze drei Dekorationen und kassiere zehnmal Miete. (350 Münzen, 40 EP)",
+    "🍂 Herbstfest: Großer Festmarkt: Beliefere fünf Geschäfte für den Festmarkt. Als Dank gibt es den Laternenbogen! (600 Münzen, 70 EP, Deko „Laternenbogen“)",
+    "❄️ Wintermarkt: Leckereien: Stelle zehn Waren für die Marktstände her. (300 Münzen, 35 EP)",
+    "❄️ Wintermarkt: Buden öffnen: Beliefere vier Geschäfte. (350 Münzen, 40 EP)",
+    "❄️ Wintermarkt: Warme Stuben: Kassiere 15-mal Miete. Belohnung: eine Eisbahn für alle! (600 Münzen, 70 EP, Deko „Eisbahn“)"
+   ]
+  },
+  {
+   "t": "Alle Sammlungen",
+   "list": [
+    "🌾 Feldschätze: Marienkäfer, Lerchenfeder, Vierklee, Schneckenhaus, Goldähre. Belohnung: 300 Münzen, 40 EP, 5 Energie.",
+    "🍓 Süße Früchtchen: Riesenbeere, Zahme Biene, Zitronenfalter, Omas Marmelade, Weidenkorb. Belohnung: 380 Münzen, 45 EP, 4 Saft.",
+    "🥕 Tief im Boden: Glitzerstein, Alter Knochen, Taler von 1791, Urmuschel, Rostiger Schlüssel. Belohnung: 520 Münzen, 55 EP, 5 Energie.",
+    "🫘 Ferne Ernte: Papageienfeder, Tropenblüte, Kokosschale, Kleine Trommel, Steingesicht. Belohnung: 1.200 Münzen, 120 EP, 3 Schokolade.",
+    "🏠 Trautes Heim: Einzelne Socke, Familienfoto, Teekanne, Einaugenbär, Kuckucksuhr. Belohnung: 450 Münzen, 60 EP, 6 Energie, Deko „Gartenzwerg Knurps“.",
+    "🏪 Kassenklingeln: Endloser Bon, Goldenes Preisschild, Tresenglocke, Glücksbörse, Funkelknopf. Belohnung: 700 Münzen, 70 EP.",
+    "🍳 Geheimrezepte: Perfektes Hörnchen, Knoblauchzopf, Silbergabel, Rezeptheft, Kochmütze. Belohnung: 800 Münzen, 85 EP, 3 Kürbiskuchen.",
+    "⚙️ Werkstattfund: Winzige Schraube, Zahnrad, Hufeisenmagnet, Lieblingsschlüssel, Geistesblitz. Belohnung: 600 Münzen, 75 EP, 4 Bretter.",
+    "🐮 Tierfreunde: Buntes Ei, Kuhglocke, Wollknäuel, Honigwabe, Zuchtmedaille. Belohnung: 750 Münzen, 80 EP, 5 Energie, Deko „Heuballen mit Hahn“.",
+    "🚂 Auf Schienen: Alte Fahrkarte, Vergessener Koffer, Signalflagge, Lokführerbrille, Pfeife. Belohnung: 900 Münzen, 100 EP, 8 Holzstämme.",
+    "🌊 Strandgut: Perlmuschel, Kompass, Flaschenpost, Miniaturanker, Freche Krabbe. Belohnung: 1.400 Münzen, 140 EP, 5 Glasscheiben, Deko „Bepflanztes Ruderboot“.",
+    "✈️ Über den Wolken: Fallschirm, Modellflieger, Reiseglobus, Luftpostbrief, Wolke im Glas. Belohnung: 2.200 Münzen, 220 EP, 5 Stahlträger.",
+    "🏛️ Bürgerstolz: Ehrennadel, Posthorn, Stadtschlüssel, Gründungsurkunde, Zylinder. Belohnung: 1.000 Münzen, 110 EP, 8 Energie.",
+    "🤝 Freundschaftsbande: Liebe Karte, Selbstgebackenes, Schleifenpaket, Schnappschuss, Armband. Belohnung: 900 Münzen, 120 EP, 10 Energie, Deko „Bank der Freundschaft“.",
+    "✨ Stadtgeschichten: Roter Ballon, Katzenhaar, Sternensplitter, Farbklecks, Straßenlied. Belohnung: 1.100 Münzen, 130 EP, 5 Energie.",
+    "🔆 Lichtsplitter: Roter Splitter, Oranger Splitter, Goldener Splitter, Grüner Splitter, Blauer Splitter. Belohnung: 2.500 Münzen, 250 EP, Deko „Lichtbaum“."
+   ]
+  },
+  {
+   "t": "Alle Stadtmomente",
+   "list": [
+    "🐈 Katze auf dem Dach: „Leiter holen“ bringt 60 Münzen, 8 EP; „Mit Fisch locken“ bringt 5 EP, 3 Energie.",
+    "🎈 Der rote Ballon: „Hochklettern“ bringt 14 EP; „Einen neuen kaufen“ bringt 40 Münzen, 2 Energie.",
+    "🎻 Straßenmusik: „Natürlich!“ bringt 90 Münzen, 6 EP; „Mitsingen“ bringt 6 EP, 4 Energie.",
+    "🦝 Diebische Pfoten: „Verjagen“ bringt 110 Münzen, 8 EP; „Adoptieren“ bringt 18 EP.",
+    "📷 Die Reisebloggerin: „Den Hafen zeigen“ bringt 120 Münzen, 6 EP; „Für das Foto posieren“ bringt 16 EP, 1 Energie.",
+    "🔧 Rohrbruch!: „Selbst reparieren“ bringt 20 EP; „Kalle rufen“ bringt 70 Münzen, 6 EP.",
+    "🐔 Huhn auf Abwegen: „Zurücktragen“ bringt 6 EP, 3 Weizen; „Nach dem Grund fragen“ bringt 15 EP.",
+    "🤖 Glimm ist entwischt: „Machen lassen“ bringt 8 EP, 2 Bretter; „Zu Juno bringen“ bringt 100 Münzen, 8 EP.",
+    "🌠 Sternschnuppe: „Etwas wünschen“ bringt 6 Energie; „Professor Nour holen“ bringt 25 EP.",
+    "🦉 Nachtgast: „Leise weitergehen“ bringt 14 EP; „Zuhören“ bringt 80 Münzen, 8 EP.",
+    "🐟 Ein großer Fang: „Fisch annehmen“ bringt 6 EP, 3 Fisch; „Eis organisieren“ bringt 160 Münzen, 10 EP.",
+    "💌 Brief ohne Absender: „Vorlesen lassen“ bringt 18 EP; „Aufbewahren“ bringt 6 EP, 4 Energie."
+   ]
+  },
+  {
+   "t": "Tages- und Wochenziele",
+   "list": [
+    "Tag: Kassiere N-mal Miete – 120 Münzen plus Level-Bonus, 15 EP",
+    "Tag: Kassiere N-mal in Geschäften – 150 Münzen plus Level-Bonus, 15 EP",
+    "Tag: Ernte N Feldfrüchte – 140 Münzen plus Level-Bonus, 15 EP",
+    "Tag: Säe N-mal – 100 Münzen plus Level-Bonus, 10 EP",
+    "Tag: Beliefere N Geschäfte – 150 Münzen plus Level-Bonus, 15 EP",
+    "Tag: Stelle N Waren her – 130 Münzen plus Level-Bonus, 15 EP",
+    "Tag: Setze N Dekorationen – 90 Münzen plus Level-Bonus, 10 EP",
+    "Woche: Kassiere diese Woche N-mal Miete – 900 Münzen plus Level-Bonus, 120 EP",
+    "Woche: Ernte diese Woche N Feldfrüchte – 900 Münzen plus Level-Bonus, 120 EP",
+    "Woche: Schließe diese Woche N Lieferaufträge ab – 1.200 Münzen plus Level-Bonus, 150 EP",
+    "Tag: Erfülle N Kundenaufträge – 160 Münzen plus Level-Bonus, 20 EP",
+    "Tag: Erlebe N Stadtmomente – 130 Münzen plus Level-Bonus, 20 EP",
+    "Woche: Erfülle diese Woche N Kundenaufträge – 1.100 Münzen plus Level-Bonus, 140 EP",
+    "Woche: Beliefere diese Woche N Geschäfte – 1.000 Münzen plus Level-Bonus, 130 EP"
+   ]
+  },
+  {
+   "t": "Alle 27 Erfolge",
+   "list": [
+    "🏠 Hausverwaltung: 10× Miete kassieren",
+    "👑 Mietkönig: 100× Miete kassieren",
+    "🏙️ Immobilienlegende: 1.000× Miete kassieren",
+    "🌾 Erntehelfer: 50 Feldfrüchte ernten",
+    "🚜 Großbauer: 500 Feldfrüchte ernten",
+    "🏆 Kornkammer: 5.000 Feldfrüchte ernten",
+    "🛍️ Kaufmann: 25× in Geschäften kassieren",
+    "💰 Handelsfürst: 250× in Geschäften kassieren",
+    "🏭 Fabrikant: 50 Waren herstellen",
+    "⚙️ Industriekapitän: 500 Waren herstellen",
+    "🚂 Logistiker: 10 Lieferaufträge abschließen",
+    "✈️ Weltspediteur: 100 Lieferaufträge abschließen",
+    "🛣️ Straßenbauer: 100 Straßenfelder bauen",
+    "🌷 Stadtgärtner: 50 Dekorationen setzen",
+    "🎨 Gestaltungsgenie: 300 Dekorationen setzen",
+    "🗺️ Landvermesser: 5 Gebiete erschließen",
+    "🔧 Modernisierer: 10× Gebäude ausbauen",
+    "📔 Sammelfieber: Eine Sammlung eintauschen",
+    "🏺 Museumsreif: 16 Sammlungen eintauschen",
+    "📌 Auf Zuruf: 25 Kundenaufträge erfüllen",
+    "✨ Mitten im Leben: 20 Stadtmomente erleben",
+    "🤝 Gute Seele: 25× Freunden helfen",
+    "🏢 Ladenkette: 3 Filialen eröffnen",
+    "🏮 Lichterjäger: 5 Lichterjagden mitmachen",
+    "🪜 Hundert Stufen: Den ersten Bauabschnitt am Leuchtturm fertigstellen",
+    "🔆 Das Große Licht: 5 Bauabschnitte am Leuchtturm fertigstellen",
+    "💎 Erste Million: 1.000.000 Münzen verdienen"
+   ]
+  },
+  {
+   "t": "Feldfrüchte",
+   "list": [
+    "🍓 Erdbeeren: Saatgut 10 Münzen, 2 Min., Ertrag 3, ab Level 1",
+    "🌾 Weizen: Saatgut 15 Münzen, 5 Min., Ertrag 4, ab Level 1",
+    "🥬 Salat: Saatgut 20 Münzen, 4 Min., Ertrag 3, ab Level 2",
+    "🥕 Karotten: Saatgut 25 Münzen, 8 Min., Ertrag 4, ab Level 3",
+    "🍅 Tomaten: Saatgut 30 Münzen, 12 Min., Ertrag 4, ab Level 4",
+    "🌽 Mais: Saatgut 35 Münzen, 15 Min., Ertrag 5, ab Level 5",
+    "🥔 Kartoffeln: Saatgut 40 Münzen, 20 Min., Ertrag 6, ab Level 6",
+    "🌻 Sonnenblumen: Saatgut 45 Münzen, 30 Min., Ertrag 5, ab Level 7",
+    "🎃 Kürbisse: Saatgut 60 Münzen, 45 Min., Ertrag 4, ab Level 9",
+    "🫜 Zuckerrüben: Saatgut 70 Münzen, 1,5 Std., Ertrag 6, ab Level 10",
+    "☁️ Baumwolle: Saatgut 80 Münzen, 1 Std., Ertrag 5, ab Level 11",
+    "🍇 Trauben: Saatgut 90 Münzen, 2 Std., Ertrag 6, ab Level 13",
+    "🫘 Kaffeesträucher: Saatgut 110 Münzen, 3 Std., Ertrag 6, ab Level 16",
+    "🍫 Kakao: Saatgut 130 Münzen, 4 Std., Ertrag 6, ab Level 19"
+   ]
+  },
+  {
+   "t": "Produktion und Tiere",
+   "list": [
+    "Windmühle Mahlwerk (ab Level 1): 3 Weizen → 3 Mehl in 3 Min.",
+    "Saftpresse (ab Level 3): 4 Erdbeeren → 3 Saft in 3 Min.",
+    "Saftpresse (ab Level 3): 3 Trauben → 5 Saft in 6 Min.",
+    "Feinkostküche (ab Level 4): 3 Tomaten → 3 Tomatensoße in 5 Min.",
+    "Feinkostküche (ab Level 4): 2 Karotten + 2 Salat → 3 Gemüsekiste in 4 Min.",
+    "Snackfabrik (ab Level 5): 3 Mais → 4 Popcorn in 5 Min.",
+    "Snackfabrik (ab Level 5): 3 Kartoffeln → 4 Pommes in 6 Min.",
+    "Gärtnerei Blütenwerk (ab Level 6): 3 Sonnenblumen → 3 Blumenstrauß in 5 Min.",
+    "Sägewerk Spanplatte (ab Level 7): 2 Holzstämme → 3 Bretter in 6 Min.",
+    "Zuckerfabrik (ab Level 10): 3 Zuckerrüben → 4 Zucker in 8 Min.",
+    "Weberei Spindel (ab Level 11): 3 Baumwolle → 3 Stoff in 10 Min.",
+    "Weberei Spindel (ab Level 11): 3 Wolle → 3 Stoff in 10 Min.",
+    "Konditorei-Backstube (ab Level 12): 2 Mehl + 1 Kürbisse + 1 Zucker → 3 Kürbiskuchen in 12 Min.",
+    "Kaffeerösterei (ab Level 16): 3 Kaffeesträucher → 4 Röstkaffee in 10 Min.",
+    "Süßwarenfabrik (ab Level 19): 2 Kakao + 1 Zucker → 3 Schokolade in 15 Min.",
+    "Hühnerhof Gertrud (ab Level 2): 2 Weizen → 3 Eier in 4 Min.",
+    "Kuhweide Glockenblume (ab Level 5): 2 Mais → 3 Milch in 8 Min.",
+    "Schafweide Wölkchen (ab Level 9): 2 Salat + 1 Karotten → 3 Wolle in 12 Min.",
+    "Bienenhaus Summsumm (ab Level 8): 2 Sonnenblumen → 3 Honig in 15 Min.",
+    "Käserei Lochrein (ab Level 9): 3 Milch → 2 Käse in 12 Min.",
+    "Möbelwerkstatt (ab Level 21): 3 Bretter + 1 Stoff → 2 Möbel in 20 Min."
+   ]
+  },
+  {
+   "t": "Geschäfte und ihre Waren",
+   "list": [
+    "Bäckerei Goldkruste (ab Level 1, 300 Münzen): 4 Stück Mehl oder Kürbiskuchen → 90 Münzen in 3 Min.",
+    "Mini-Markt Ecke (ab Level 1, 260 Münzen): 4 Stück Gemüsekiste oder Salat oder Karotten oder Erdbeeren oder Weizen → 70 Münzen in 2 Min.",
+    "Saftbar Frischkick (ab Level 3, 420 Münzen, ab 15 Einwohnern): 4 Stück Saft → 150 Münzen in 5 Min.",
+    "Blumenladen Blütezeit (ab Level 4, 520 Münzen, ab 25 Einwohnern): 3 Stück Blumenstrauß → 170 Münzen in 6 Min.",
+    "Pizzeria Bella Luce (ab Level 5, 700 Münzen, ab 35 Einwohnern): 5 Stück Tomatensoße oder Mehl → 260 Münzen in 10 Min.",
+    "Frühstücksstube Morgenrot (ab Level 5, 580 Münzen, ab 30 Einwohnern): 4 Stück Eier oder Milch oder Käse → 210 Münzen in 7 Min.",
+    "Hofladen Bienenfleiß (ab Level 10, 1.150 Münzen, ab 80 Einwohnern): 4 Stück Honig oder Käse oder Eier → 460 Münzen in 20 Min.",
+    "Popcorn-Kiosk (ab Level 6, 640 Münzen, ab 40 Einwohnern): 4 Stück Popcorn → 220 Münzen in 8 Min.",
+    "Pommesbude Knusper (ab Level 7, 760 Münzen, ab 50 Einwohnern): 5 Stück Pommes → 280 Münzen in 10 Min.",
+    "Spielzeugladen Kreisel (ab Level 8, 980 Münzen, ab 60 Einwohnern): 4 Stück Spielzeug → 420 Münzen in 20 Min.",
+    "Buchhandlung Seitenwind (ab Level 10, 1.100 Münzen, ab 80 Einwohnern): 4 Stück Bücher → 480 Münzen in 25 Min.",
+    "Eisdiele Kugelglück (ab Level 11, 1.250 Münzen, ab 90 Einwohnern): 5 Stück Zucker oder Erdbeeren oder Milch → 430 Münzen in 15 Min.",
+    "Boutique Faden & Form (ab Level 12, 1.500 Münzen, ab 110 Einwohnern): 4 Stück Stoff → 620 Münzen in 30 Min.",
+    "Café Bohnenglück (ab Level 13, 1.700 Münzen, ab 130 Einwohnern): 5 Stück Röstkaffee oder Kürbiskuchen → 680 Münzen in 30 Min.",
+    "Fischrestaurant Kombüse (ab Level 14, 2.200 Münzen, ab 160 Einwohnern): 6 Stück Fisch oder Gewürze → 980 Münzen in 45 Min.",
+    "Chocolaterie Zartbitter (ab Level 17, 2.600 Münzen, ab 200 Einwohnern): 4 Stück Schokolade → 1.050 Münzen in 40 Min.",
+    "Feinkost Gaumenfreude (ab Level 18, 3.000 Münzen, ab 240 Einwohnern): 6 Stück Gewürze oder Tomatensoße oder Gemüsekiste → 1.250 Münzen in 1 Std.",
+    "Elektronik Funkwerk (ab Level 20, 4.200 Münzen, ab 300 Einwohnern): 5 Stück Elektronik → 1.900 Münzen in 1,5 Std.",
+    "Möbelhaus Gemütlich (ab Level 22, 5.000 Münzen, ab 360 Einwohnern): 3 Stück Möbel → 2.400 Münzen in 2 Std.",
+    "Kaufhaus Lichtgalerie (ab Level 26, 9.000 Münzen, ab 500 Einwohnern): 8 Stück Spielzeug oder Bücher oder Elektronik oder Stoff oder Möbel oder Schokolade → 4.200 Münzen in 3 Std."
+   ]
+  },
+  {
+   "t": "Wohnhäuser",
+   "list": [
+    "Gartenhäuschen (2×2, ab Level 1, 120 Münzen): 3 Einwohner, 18 Miete alle 3 Min.",
+    "Häuschen Kirschrot (2×2, ab Level 1, 180 Münzen): 5 Einwohner, 25 Miete alle 5 Min.",
+    "Häuschen Seeblau (2×2, ab Level 1, 180 Münzen): 5 Einwohner, 25 Miete alle 5 Min.",
+    "Häuschen Sonnengelb (2×2, ab Level 2, 200 Münzen): 5 Einwohner, 28 Miete alle 5 Min.",
+    "Bungalow Wiesengrund (2×2, ab Level 2, 260 Münzen): 6 Einwohner, 34 Miete alle 8 Min.",
+    "Holzhaus Tannenduft (2×2, ab Level 3, 300 Münzen): 6 Einwohner, 38 Miete alle 10 Min.",
+    "Fachwerkhaus (2×2, ab Level 4, 380 Münzen): 8 Einwohner, 48 Miete alle 12 Min.",
+    "Reihenhaus Lindenreihe (2×2, ab Level 4, 420 Münzen): 9 Einwohner, 52 Miete alle 15 Min.",
+    "Doppelhaus Zwillinge (2×2, ab Level 5, 480 Münzen): 10 Einwohner, 60 Miete alle 15 Min.",
+    "Landhaus Kornblume (2×2, ab Level 6, 560 Münzen): 11 Einwohner, 70 Miete alle 20 Min.",
+    "Backsteinhaus (2×2, ab Level 7, 640 Münzen): 12 Einwohner, 80 Miete alle 25 Min.",
+    "Stadthaus am Markt (2×2, ab Level 8, 760 Münzen): 14 Einwohner, 95 Miete alle 30 Min.",
+    "Strandhaus Möwenblick (2×2, ab Level 9, 820 Münzen): 13 Einwohner, 105 Miete alle 30 Min.",
+    "Altbau Rosengasse (2×2, ab Level 10, 900 Münzen): 16 Einwohner, 115 Miete alle 40 Min.",
+    "Mehrfamilienhaus (2×2, ab Level 11, 1.100 Münzen): 20 Einwohner, 140 Miete alle 45 Min.",
+    "Ökohaus Grünes Dach (2×2, ab Level 12, 1.200 Münzen): 18 Einwohner, 150 Miete alle 45 Min.",
+    "Lofthaus Hafenkante (2×2, ab Level 13, 1.400 Münzen): 22 Einwohner, 175 Miete alle 1 Std.",
+    "Studentenwohnheim (2×2, ab Level 14, 1.600 Münzen): 28 Einwohner, 190 Miete alle 1 Std.",
+    "Apartmenthaus Sonnenhof (2×2, ab Level 15, 1.900 Münzen): 30 Einwohner, 230 Miete alle 1,3 Std.",
+    "Gründerzeitvilla (3×3, ab Level 16, 2.400 Münzen): 20 Einwohner, 300 Miete alle 1,5 Std.",
+    "Seniorenresidenz Abendrot (3×3, ab Level 17, 2.800 Münzen): 36 Einwohner, 320 Miete alle 1,5 Std.",
+    "Wohnturm Lichtblick (2×2, ab Level 18, 3.200 Münzen): 42 Einwohner, 360 Miete alle 2 Std.",
+    "Villa Seerose (3×3, ab Level 20, 3.800 Münzen): 24 Einwohner, 460 Miete alle 2 Std.",
+    "Terrassenhaus (3×3, ab Level 22, 4.300 Münzen): 48 Einwohner, 480 Miete alle 2,5 Std.",
+    "Hochhaus Stadtkrone (3×3, ab Level 24, 5.200 Münzen): 70 Einwohner, 620 Miete alle 3 Std.",
+    "Penthouse-Turm (2×2, ab Level 26, 6.000 Münzen): 50 Einwohner, 700 Miete alle 3 Std.",
+    "Landvilla Weinberg (3×3, ab Level 28, 6.500 Münzen): 30 Einwohner, 780 Miete alle 4 Std.",
+    "Glasturm Horizont (3×3, ab Level 30, 8.000 Münzen): 95 Einwohner, 900 Miete alle 4 Std.",
+    "Schlossvilla Rosenhain (4×4, ab Level 34, 12.000 Münzen): 60 Einwohner, 1400 Miete alle 6 Std.",
+    "Wolkenkratzer Lumen-Tower (4×4, ab Level 40, 18.000 Münzen): 160 Einwohner, 2000 Miete alle 8 Std."
+   ]
+  },
+  {
+   "t": "Gemeinschaftsgebäude",
+   "list": [
+    "Rathaus: +60 Einwohner, Zufriedenheit +5, steht von Anfang an",
+    "Grundschule Pusteblume: +80 Einwohner, Zufriedenheit +4, ab Level 3, 900 Münzen",
+    "Polizeiwache: +70 Einwohner, Zufriedenheit +3, ab Level 4, 1.100 Münzen",
+    "Feuerwache Florian: +70 Einwohner, Zufriedenheit +3, ab Level 5, 1.200 Münzen",
+    "Postamt Brieftaube: +50 Einwohner, Zufriedenheit +2, ab Level 6, 800 Münzen",
+    "Parkverwaltung: +40 Einwohner, Zufriedenheit +5, ab Level 7, 700 Münzen",
+    "Stadtbibliothek: +90 Einwohner, Zufriedenheit +4, ab Level 8, 1.600 Münzen, Material: 4 Bretter",
+    "Marktplatz: +70 Einwohner, Zufriedenheit +6, ab Level 9, 1.400 Münzen",
+    "Sporthalle Sprungfeder: +110 Einwohner, Zufriedenheit +4, ab Level 11, 2.200 Münzen, Material: 6 Bretter, 4 Ziegel",
+    "Krankenhaus Lindenblick: +180 Einwohner, Zufriedenheit +6, ab Level 13, 3.800 Münzen, Material: 10 Ziegel, 6 Glasscheiben",
+    "Stadtmuseum: +160 Einwohner, Zufriedenheit +7, ab Level 15, 4.200 Münzen, Material: 8 Ziegel, 6 Glasscheiben, 4 Stahlträger",
+    "Theater am Brunnen: +170 Einwohner, Zufriedenheit +8, ab Level 17, 5.000 Münzen, Material: 10 Bretter, 4 Stahlträger",
+    "Konzertbühne Sternklang: +120 Einwohner, Zufriedenheit +8, ab Level 18, 3.600 Münzen, Material: 8 Bretter, 4 Stahlträger",
+    "Botanischer Garten: +200 Einwohner, Zufriedenheit +10, ab Level 20, 5.600 Münzen, Material: 12 Glasscheiben, 6 Bretter",
+    "Tierpark Wildwiese: +240 Einwohner, Zufriedenheit +10, ab Level 23, 7.200 Münzen, Material: 12 Bretter, 6 Stahlträger",
+    "Große Festhalle: +230 Einwohner, Zufriedenheit +9, ab Level 25, 8.200 Münzen, Material: 14 Ziegel, 8 Glasscheiben, 8 Stahlträger",
+    "Stadion Lichtarena: +320 Einwohner, Zufriedenheit +10, ab Level 28, 12.000 Münzen, Material: 16 Stahlträger, 12 Ziegel, 6 Glasscheiben",
+    "Freizeitpark Wirbelwind: +300 Einwohner, Zufriedenheit +14, ab Level 32, 15.000 Münzen, Material: 18 Stahlträger, 12 Bretter",
+    "Quartierszentrum: +100 Einwohner, Zufriedenheit +6, ab Level 12, 2.600 Münzen, Material: 4 Bretter, 4 Ziegel"
+   ]
+  },
+  {
+   "t": "Lager, Transport und Wahrzeichen",
+   "list": [
+    "Filial-Zentrale (ab Level 6, 1.800 Münzen): Verwaltet deine Filialen in Freundesstädten: +5 % Erlös für alle Geschäfte. Filialen eröffnest du beim Besuch.",
+    "Kleiner Leuchtturm (ab Level 14, 3.500 Münzen, Material: 8 Ziegel, 4 Glasscheiben): Wahrzeichen am Wasser: +10 % auf alle Mieten.",
+    "Riesenrad Himmelsblick (ab Level 19, 6.000 Münzen, Material: 12 Stahlträger): Wahrzeichen: +10 % auf alle Geschäftserlöse.",
+    "Uhrturm am Ring (ab Level 16, 4.500 Münzen, Material: 10 Ziegel, 4 Stahlträger): Wahrzeichen: +10 % Erfahrung für alle Aktionen.",
+    "Scheune (ab Level 2, 300 Münzen): +40 Lagerplätze.",
+    "Getreidesilo (ab Level 8, 900 Münzen): +80 Lagerplätze.",
+    "Lagerhaus Kontor (ab Level 14, 2.600 Münzen): +180 Lagerplätze.",
+    "Bahnhof Lumenau-Mitte (ab Level 8, 2.500 Münzen, Material: 6 Bretter): Lieferaufträge per Zug: Holz, Ziegel, Spielzeug, Bücher, Stahl – oder Export.",
+    "Hafen Möwenkai (ab Level 15, 6.000 Münzen, Material: 10 Bretter, 4 Stahlträger): Frachter bringen Fisch, Gewürze, Glas und Holz. Muss am Wasser stehen.",
+    "Flughafen Wolkenfeld (ab Level 25, 15.000 Münzen, Material: 14 Stahlträger, 10 Glasscheiben): Luftfracht für Elektronik, Stahl und Spielzeug sowie lukrative Exporte."
+   ]
+  },
+  {
+   "t": "Lieferaufträge",
+   "list": [
+    "Bahnhof – Holz aus dem Bergland: 120 Münzen, bringt 10 Holzstämme, 5 Min.",
+    "Bahnhof – Ziegelwagen: 200 Münzen, bringt 8 Ziegel, 8 Min.",
+    "Bahnhof – Spielwaren-Express: 260 Münzen, bringt 8 Spielzeug, 12 Min.",
+    "Bahnhof – Bücherzug: 260 Münzen, bringt 8 Bücher, 12 Min., ab Level 10",
+    "Bahnhof – Stahlwerk-Lieferung: 380 Münzen, bringt 6 Stahlträger, 20 Min., ab Level 12",
+    "Bahnhof – Getreide ins Umland: liefert 12 Weizen für 420 Münzen, 10 Min.",
+    "Bahnhof – Mehl für die Großbäckerei: liefert 10 Mehl für 640 Münzen, 15 Min., ab Level 10",
+    "Hafen – Fischkutter: 220 Münzen, bringt 10 Fisch, 10 Min.",
+    "Hafen – Gewürzfrachter: 340 Münzen, bringt 8 Gewürze, 20 Min.",
+    "Hafen – Glas aus Übersee: 360 Münzen, bringt 8 Glasscheiben, 25 Min.",
+    "Hafen – Holzflöße: 200 Münzen, bringt 20 Holzstämme, 15 Min.",
+    "Hafen – Stoffballen für den Export: liefert 8 Stoff für 1.100 Münzen, 30 Min.",
+    "Hafen – Saftkisten nach Norden: liefert 10 Saft für 760 Münzen, 20 Min.",
+    "Flughafen – Elektronik-Luftfracht: 520 Münzen, bringt 10 Elektronik, 25 Min.",
+    "Flughafen – Eilfracht Stahl: 640 Münzen, bringt 10 Stahlträger, 15 Min.",
+    "Flughafen – Spielzeugmesse: 560 Münzen, bringt 16 Spielzeug, 20 Min.",
+    "Flughafen – Pralinen in die Hauptstadt: liefert 8 Schokolade für 1.600 Münzen, 30 Min.",
+    "Flughafen – Designermöbel-Export: liefert 4 Möbel für 1.800 Münzen, 40 Min."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wo ist meine Stadt aus RicoVille?",
+   "a": "Lumenau ist der Nachfolger. Beim ersten Start auf demselben Gerät wird deine Stadt übernommen. War sie nur in der Google-Cloud, öffne einmal die alte RicoVille-Adresse und melde dich dort an; danach geht es hier weiter."
+  },
+  {
+   "q": "Brauchen meine Freunde ein Konto?",
+   "a": "Nein. Für Besuche in Echtzeit reichen Link oder Code. Nur die Nachbarn für Besuche ohne Gegenüber brauchen die Google-Anmeldung."
+  },
+  {
+   "q": "Mein Freund kommt nicht in die Stadt.",
+   "a": "Die Stadt ist nur offen, solange der Gastgeber spielt und „Jetzt öffnen“ gedrückt hat. Prüft den sechsstelligen Code und die Internetverbindung."
+  },
+  {
+   "q": "Können Gäste etwas kaputt machen?",
+   "a": "Nein. Gäste können helfen und schenken, aber nichts abreißen oder verschieben. Aufstellen dürfen sie nur, wenn du zustimmst."
+  },
+  {
+   "q": "Warum zieht niemand in mein Haus?",
+   "a": "Häuser brauchen eine angrenzende Straße. Ist die Einwohnergrenze erreicht, hilft ein Gemeinschaftsgebäude."
+  },
+  {
+   "q": "Ich kann nicht ernten.",
+   "a": "Wahrscheinlich ist das Lager voll oder die Energie leer. Verkaufe Überschuss, baue eine Scheune oder wechsle in den Optionen auf Entspannt."
+  },
+  {
+   "q": "Das Spiel ruckelt.",
+   "a": "Stelle die Grafik auf „Automatisch“ oder „Niedrig“."
+  },
+  {
+   "q": "Meine Stadt ist weg.",
+   "a": "Sie liegt im Browser. Werden Browserdaten gelöscht, ist sie weg. Mit Google-Anmeldung wird sie in der Cloud gesichert."
+  }
+ ]
+}

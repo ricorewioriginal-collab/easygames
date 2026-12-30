@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1b34" />
+    <meta name="description" content="Lumenau – Stadt am Licht 3D-Städtebauspiel mit großer Geschichte: Bring das Licht zurück an die Küste, baue deine Stadt und besuche Freunde in Echtzeit." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lumenau" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Lumenau – Stadt am Licht</title>
+    <link rel="stylesheet" href="../vendor/fonts/fredoka.css" />
+    <script src="../cloud/fire-peer.js"></script>
+    <script src="../cloud/anmacha-chatfilter.js" defer></script>
+    <script src="../cloud/anmacha-cloud.js" data-game="lumenau" data-prefix="lumenau.save,lumenau.profile" data-mount="#cloudMount" defer></script>
+  </head>
+  <body>
+    <div id="boot">
+      <div>
+        <div class="logo">Lumenau</div>
+        <div class="bar"><i></i></div>
+        <small>Lumenau wird geladen …</small>
+      </div>
+    </div>
+    <div id="app">
+      <canvas id="scene" aria-label="Stadtansicht"></canvas>
+      <div id="ui" role="main"></div>
+      <div id="cloudMount" class="hidden"></div>
+      <noscript>Lumenau benötigt JavaScript.</noscript>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  <script src="../gamepad.js" data-pad="x=KeyC y=KeyR lb=Minus rb=Equal lt=KeyQ rt=KeyE start=KeyM" data-pad-labels="ls=Fadenkreuz bewegen; dpad=Fadenkreuz · Auswählen; a=Antippen · Befehlsmenü · OK; b=Zurück; x=Alles einsammeln; y=Gebäude drehen; lb=Herauszoomen; rb=Hineinzoomen; lt=Kamera links; rt=Kamera rechts; start=Befehlsmenü; rs=Zeiger" defer></script>
+    <script src="../egstat.js" defer></script>
+  </body>
+</html>

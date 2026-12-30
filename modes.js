@@ -24,6 +24,7 @@ window.EASYGAMES_MODES = {
   'turbokick': { online: true, multi: true },
   'fabelkick': { multi: true },
   'colorpop-universe': { multi: true },
+  'lumenau': { online: true },
   'ricopoly': { online: true, multi: true },
   'partyverse': { online: true, multi: true },
   'pride-city': { online: true },
