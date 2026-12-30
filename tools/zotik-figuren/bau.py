@@ -58,7 +58,13 @@ class Bau:
                 s.tex = [n.image for n in o.data.materials[0].node_tree.nodes if n.type == 'TEX_IMAGE' and 'ormal' not in n.image.name][0]; s.bN = N; s.bP = P; s.bF = F; s.bW = W; s.weld = mp
             if kind == 'braue': o_ = N * .001; P = P + o_
             s.raw = getattr(s, 'raw', {}); s.raw[kind] = (P, F, W / W.sum(1)[:, None], UV, N)
+        s.mundwinkel()
         h = s.bP[(s.bP[:, 2] > s.J['neck'][2] + .07) & (np.abs(s.bP[:, 0]) < .14)]; s.h0, s.h1 = h.min(0), h.max(0); s.hc = (s.h0 + s.h1) / 2; s.hr = (s.h1 - s.h0) / 2; s.H = s.bP[:, 2].max()
+    def mundwinkel(s):   # Grube am Mundwinkel und die Falte daneben auffüllen: Haut dort auf die glatte Wangenfläche ringsum heben
+        P, F, W, UV, N = s.raw['haut']; e = s.raw['auge'][0]; e = e[e[:, 0] > 0]; ec = (e.min(0) + e.max(0)) / 2; ax = np.abs(P[:, 0]); h = (P[:, 2] - ec[2]) / (1 if s.body == 'w' else 1.08)
+        q = np.hypot((ax - .0265) / .0125, (h + .0725) / .0165); aussen = (N[:, 1] < -.25) & (P[:, 1] < ec[1] + .035); ring = aussen & (q > 1) & (ax > .010) & (ax < .056) & (h > -.104) & (h < -.044) & ~((ax < .019) & (np.abs(h + .07) < .009))
+        B = lambda k: np.stack([np.ones(k.sum()), ax[k] * 30, h[k] * 30 + 2, (ax[k] * 30) ** 2, ax[k] * 30 * (h[k] * 30 + 2), (h[k] * 30 + 2) ** 2], 1); c = np.linalg.lstsq(B(ring), P[ring, 1], rcond=None)[0]
+        nah = (q < 1.5) & (P[:, 1] < ec[1] + .03) & (ax > .012); ziel = B(nah) @ c - .0012; w = ss(1.5, .75, q[nah]) * ss(.0135, .0215, ax[nah]); Q = P.copy(); Q[nah, 1] = np.minimum(P[nah, 1], P[nah, 1] + (ziel - P[nah, 1]) * w); s.raw['haut'] = (Q, F, W, UV, N); s.bP = Q
     def mat(s, color, kind='stoff', **k): s.M.append(dict(color=lin(color), kind=kind, **k)); return len(s.M) - 1
     def add(s, P, F, W, m, UV=None, SK=None, REF=None):
         P = np.asarray(P, float); F = np.asarray(F, int); s.P.append(P); s.REF.append(P.copy() if REF is None else REF); s.F.append(F + s.n); s.FM.append(np.broadcast_to(np.asarray(m), (len(F),)).copy()); s.W.append(W); s.UV.append(np.zeros((len(P), 2)) if UV is None else UV); s.SK.append(np.zeros((len(P), 2)) if SK is None else SK); s.n += len(P)
@@ -81,8 +87,8 @@ class Bau:
             Q[:, 2] += np.where(h > 0, 1, -.35) * auf * ss(.0, .003, np.abs(h)) * ss(.032, .011, d) * vorn * ss(.004, .014, ax)
             k = 1 if fr else .45; kopf = P[:, 2] > s.J['neck'][2] + .045; v = ss(.05, -.02, P[:, 1]) * kopf
             n = g(P[:, 0], .024) * g(h + .036, .024) * v; Q[:, 1] += np.maximum(0, -(.092 * u) - P[:, 1]) * .5 * k * n * 1.3; Q[:, 0] *= 1 - .22 * k * n   # Nase kleiner
-            w = v * k; Q[:, 0] += sg * w * (.003 * g(h + .052, .022) * g(ax - .05, .022) - .006 * g(h + .088, .02) * ss(.012, .04, ax)); Q[:, 1] -= w * .004 * g(h + .05, .018) * g(ax - .04, .018)   # Wangen und Kieferlinie voller
-            Q[:, 2] += v * laecheln * u * .0034 * g(ax - .026, .013) * g(h + .069, .014); Q[:, 0] *= 1 - .1 * k * g(h + .069, .012) * g(ax, .03) * v   # Mundwinkel
+            w = v * k; Q[:, 0] += sg * w * (.0035 * g(h + .056, .024) * g(ax - .046, .024) - .006 * g(h + .088, .02) * ss(.012, .04, ax)); Q[:, 1] -= w * .004 * g(h + .05, .018) * g(ax - .04, .018)   # Wangen und Kieferlinie voller
+            Q[:, 2] += v * laecheln * u * .0040 * g(ax - .027, .0135) * g(h + .069, .014); Q[:, 0] *= 1 - .1 * k * g(h + .069, .012) * g(ax, .03) * v   # Mundwinkel
             t = -h - .02; kurz = (.12 if fr else .05) * u * np.where(t < .083, np.maximum(0, t), .083 * ss(.083 + .05, .083, t)); Q[:, 2] += kurz * v
         return Q
     def koerper(s, haut, auge, braue, zone, glatt=14, **g):
@@ -91,7 +97,14 @@ class Bau:
         k = (m >= 0) & (off >= .008); fw = s.weld[F]; E = np.concatenate([fw[:, [0, 1]], fw[:, [1, 2]], fw[:, [2, 0]]]); E = np.concatenate([E, E[:, ::-1]]); cn = np.bincount(E[:, 0], minlength=len(P)).astype(float)
         for _ in range(glatt):
             A = np.stack([np.bincount(E[:, 0], Q[E[:, 1], i], len(P)) for i in range(3)], 1) / np.maximum(cn, 1)[:, None]; A = A + N * .0004; Q = np.where((k & (cn > 0))[:, None], A, Q)
-        Q = Q[s.weld]; s.add(s.gesichtsform(Q, True, **g), F, W, s.kid, None, UV, Q)
+        Q = Q[s.weld]; G = s.gesichtsform(Q, True, **g); a_ = s.raw['auge'][0]; ez = (a_[:, 2].min() + a_[:, 2].max()) / 2; x_, h_ = np.abs(Q[:, 0]), (Q[:, 2] - ez) / (1 if s.body == 'w' else 1.08)
+        from scipy.spatial import cKDTree; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+        pa = cKDTree(Q).query_pairs(3e-4, output_type='ndarray'); nk, lb = connected_components(coo_matrix((np.ones(len(pa)), (pa[:, 0], pa[:, 1])), (len(P), len(P))), directed=False); ew = np.unique(np.sort(lb[F][:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2), 1), axis=0); ew = np.r_[ew, ew[:, ::-1]]; cz = np.maximum(1, np.bincount(ew[:, 0], minlength=nk)); mt = lambda V: np.stack([np.bincount(lb, V[:, i], nk) for i in range(V.shape[1])], 1) / np.bincount(lb)[:, None]
+        wg = mt((.75 * ss(.0235, .031, x_) * ss(.078, .06, x_) * (ss(-.021, -.031, h_) if s.body == 'w' else ss(-.024, -.036, h_)) * ss(-.112, -.094, h_) * ss(.01, -.02, Q[:, 1]))[:, None]); Gk = mt(G)
+        for i_ in range(16): Gk += (np.stack([np.bincount(ew[:, 0], Gk[ew[:, 1], i], nk) for i in range(3)], 1) / cz[:, None] - Gk) * wg * (.9 if i_ % 2 == 0 else -.93)   # Taubin: glättet, ohne die Wange schrumpfen zu lassen
+        G = np.where(wg[lb] > 1e-4, Gk[lb], G)
+        voll = (.0055 * np.exp(-((x_ - .046) / .024) ** 2 - ((h_ + .066) / .026) ** 2) if s.body == 'w' else .0042 * np.exp(-((x_ - .044) / .022) ** 2 - ((h_ + .066) / .025) ** 2)) * ss(.03, -.02, Q[:, 1]); sx = np.where(Q[:, 0] < 0, -1, 1); G[:, 0] += sx * voll * .62; G[:, 1] -= voll * .78   # Wangen rund statt hohl
+        s.add(G, F, W, s.kid, None, UV, Q)
         P, F, W, UV, N = s.raw['auge']; s.add(s.gesichtsform(P, **g), F, W, auge, REF=P); P, F, W, UV, N = s.raw['braue']; Q2 = s.gesichtsform(P, braue=True, **g); k = s.braueteil[F].all(1); s.add(Q2, F[k], W, braue); s.wimpern(Q, **g)
     def wimpern(s, Q, **g):   # Wimpernkranz genau auf der Oberkante der sichtbaren Augenöffnung
         from mathutils.bvhtree import BVHTree
@@ -210,7 +223,7 @@ class Bau:
             else: wv = np.sin(Pq[:, 2] * 1500) * np.sin((Pq[:, 0] + Pq[:, 1]) * 1500); col = c * (.92 + .1 * a + .06 * e + .03 * wv)[:, None]; hh = e * .3 + b * .25
             if m.get('mal'): col, hh = m['mal'](col, hh, Pq, uq, vq, s)
             C[q] = col; Hh[q] = hh
-        k_ao = .62 + .38 * np.clip(AO, 0, 1) ** .9; haut_ = np.isin(ID, [k for k, m in enumerate(s.M) if m['kind'] in ('haut', 'glatt')]); k_ao = np.where(haut_, .55 + .45 * k_ao, k_ao); C = np.clip(C * np.where(haut_[..., None], k_ao[..., None] ** np.array([.55, 1.15, 1.35]), k_ao[..., None]), 0, 1)   # Schatten auf der Haut warm statt grau
+        k_ao = .62 + .38 * np.clip(AO, 0, 1) ** .9; haut_ = np.isin(ID, [k for k, m in enumerate(s.M) if m['kind'] in ('haut', 'glatt')]); k_ao = np.where(haut_, .55 + .45 * k_ao, k_ao); e_ = s.raw['auge'][0]; mz = (R[..., 2] - (e_[:, 2].min() + e_[:, 2].max()) / 2) / (1 if s.body == 'w' else 1.08); mu = np.exp(-(np.maximum(0, np.abs(np.abs(R[..., 0]) - .028) - .008) / .012) ** 2 - ((mz + .072) / .024) ** 2) * (R[..., 1] < -.02) * (ID == s.M[s.kid]['haut']); k_ao = k_ao + (1 - k_ao) * mu; C = np.clip(C * np.where(haut_[..., None], k_ao[..., None] ** np.array([.55, 1.15, 1.35]), k_ao[..., None]), 0, 1)   # Schatten auf der Haut warm statt grau
         # Normalmap aus der Höhe (nur Feinheiten)
         gx = np.roll(Hh, -1, 1) - np.roll(Hh, 1, 1); gy = np.roll(Hh, -1, 0) - np.roll(Hh, 1, 0); same = (np.roll(ID, 1, 1) == ID) & (np.roll(ID, -1, 1) == ID) & (np.roll(ID, 1, 0) == ID) & (np.roll(ID, -1, 0) == ID); gx, gy = gx * same, gy * same; nm = np.stack([-gx * .55, -gy * .55, np.ones_like(gx)], -1); nm /= np.linalg.norm(nm, axis=-1)[..., None]
         def img(name, A, cs):
@@ -265,4 +278,4 @@ if __name__ == '__main__':
     sys.path.insert(0, HERE); import leute
     if sys.argv[1].startswith('vk_'):
         import volk; b = getattr(volk, sys.argv[1])(sys.modules['__main__']); b.fertig(sys.argv[2], TS=1024, kopf=b.kopf, render=sys.argv[3] if len(sys.argv) > 3 else None, max_tri=12000, volk=b.farben); sys.exit()
-    b = getattr(leute, sys.argv[1])(sys.modules['__main__']); b.fertig(sys.argv[2], kopf=b.kopf, render=sys.argv[3] if len(sys.argv) > 3 else None)
+    import gaeste; b = getattr(gaeste, sys.argv[1])(sys.modules['__main__']); b.fertig(sys.argv[2], kopf=b.kopf, render=sys.argv[3] if len(sys.argv) > 3 else None)
