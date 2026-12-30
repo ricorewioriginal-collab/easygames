@@ -15,6 +15,10 @@ export function qualify(T, G, TOUCH) {
   const M = (col, o = {}) => toon(col, 'n');
   const mesh = (g, col, p, s, r) => { const m = new T.Mesh(g, M(col)); if (p) m.position.set(...p); if (s) m.scale.set(...s); if (r) m.rotation.set(...r); m.castShadow = !TOUCH; return m; };
   const geo = { box: new T.BoxBufferGeometry(1, 1, 1), sph: new T.SphereBufferGeometry(.5, 12, 8), cone: new T.ConeBufferGeometry(.5, 1, 12), cyl: new T.CylinderBufferGeometry(.5, .5, 1, 12), tor: new T.TorusBufferGeometry(.5, .08, 6, 16), wing: new T.CircleBufferGeometry(.5, 12) };
+  /* geschliffene Klinge: Querschnitt Raute, Umriss [[halbe Breite, Höhe] …], krumm = Säbel */
+  const klinge = (U, d, c, krumm = 0) => { const v = [], P = U.map(([w, y]) => { const x = krumm * (y * y) * 1.6; return [[x - w, y, 0], [x, y, w ? d : 0], [x + w, y, 0], [x, y, w ? -d : 0]]; });
+    for (let i = 0; i < P.length - 1; i++) for (let k = 0; k < 4; k++) { const n = (k + 1) % 4; v.push(...P[i][k], ...P[i][n], ...P[i + 1][k], ...P[i][n], ...P[i + 1][n], ...P[i + 1][k]); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: c, metalness: .55, roughness: .28, emissive: c, emissiveIntensity: .12 })); m.castShadow = !TOUCH; return m; };
   /* Zubehör in Kopf-/Rumpf-Koordinaten (Meter, Figur ~1,8 m, Blick nach +z); wird an Knochen gehängt, Skalierung gleicht attach() aus */
   const ACC = {
     krone: c => { const g = new T.Group(); g.add(mesh(geo.cyl, c, [0, 0, 0], [.2, .07, .2])); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283; g.add(mesh(geo.cone, c, [Math.sin(a) * .1, .07, Math.cos(a) * .1], [.045, .1, .045])); } return g; },
@@ -36,9 +40,11 @@ export function qualify(T, G, TOUCH) {
     guertel: (c, b) => { const g = new T.Group(); g.add(mesh(geo.cyl, c, [0, 0, 0], [.34, .06, .22])); g.add(mesh(geo.box, b || 0xe8c040, [0, 0, .115], [.07, .06, .02])); return g; },
     fluegel: (c, o = 1) => { const g = new T.Group(); for (const s of [-1, 1]) { const w = mesh(geo.wing, c, [s * .24, .08, 0], [.42 * o, .74 * o, 1], [0, 0, s * .5]); w.material = new T.MeshBasicMaterial({ color: c, transparent: true, opacity: .7, side: T.DoubleSide }); g.add(w); const w2 = mesh(geo.wing, c, [s * .2, -.14, 0], [.26 * o, .42 * o, 1], [0, 0, s * -.4]); w2.material = w.material; g.add(w2); } return g; },
     spitzohren: c => { const g = new T.Group(); for (const s of [-1, 1]) g.add(mesh(geo.cone, c, [s * .17, .0, 0], [.07, .22, .035], [0, 0, -s * 1.1])); return g; },
-    stab: (c, b) => { const g = new T.Group(); g.add(mesh(geo.cyl, c, [0, 0, 0], [.04, 1.5, .04])); g.add(mesh(geo.sph, b || 0x60e0ff, [0, .8, 0], [.16, .16, .16])); return g; },
-    schwert: (c, b) => { const g = new T.Group(); g.add(mesh(geo.box, c, [0, .35, 0], [.07, .7, .015])); g.add(mesh(geo.box, b || 0x8a6a30, [0, 0, 0], [.22, .04, .04])); g.add(mesh(geo.cyl, b || 0x8a6a30, [0, -.1, 0], [.04, .18, .04])); return g; },
-    saebel: c => { const g = new T.Group(); g.add(mesh(geo.box, c, [.02, .32, 0], [.05, .64, .012], [0, 0, -.12])); g.add(mesh(geo.box, 0x8a6a30, [0, 0, 0], [.16, .03, .03])); return g; },
+    stab: (c, b) => { const g = new T.Group(); g.add(mesh(geo.cyl, c, [0, 0, 0], [.034, 1.5, .034])); for (const y of [-.72, -.1, .1, .68]) g.add(mesh(geo.cyl, 0xc89a40, [0, y, 0], [.05, .035, .05])); const k = new T.Mesh(geo.sph, new T.MeshStandardMaterial({ color: b || 0x60e0ff, emissive: b || 0x60e0ff, emissiveIntensity: .7, roughness: .2 })); k.position.y = .84; k.scale.setScalar(.12); g.add(k);
+      for (let i = 0; i < 3; i++) { const a = i * 2.094; g.add(mesh(geo.cone, 0xc89a40, [Math.sin(a) * .06, .82, Math.cos(a) * .06], [.028, .26, .028], [Math.cos(a) * .18, 0, -Math.sin(a) * .18])); } return g; },
+    /* Klinge mit Grat und Spitze, Parierstange, umwickelter Griff und Knauf */
+    schwert: (c, b) => { const g = new T.Group(), gd = b || 0x8a6a30; g.add(klinge([[.033, .04], [.029, .56], [.024, .66], [0, .78]], .009, c)); g.add(mesh(geo.cyl, gd, [0, .02, 0], [.034, .22, .034], [0, 0, 1.571])); for (const s of [-1, 1]) g.add(mesh(geo.sph, gd, [s * .11, .02, 0], [.05, .05, .05])); g.add(mesh(geo.cyl, 0x3a2418, [0, -.08, 0], [.032, .17, .032])); g.add(mesh(geo.sph, gd, [0, -.18, 0], [.055, .05, .055])); return g; },
+    saebel: c => { const g = new T.Group(); g.add(klinge([[.026, .03], [.03, .3], [.032, .5], [0, .7]], .008, c, .1)); g.add(mesh(geo.tor, 0xc89a40, [.045, -.07, 0], [.16, .2, .3])); g.add(mesh(geo.cyl, 0x3a2418, [0, -.07, 0], [.032, .16, .032])); return g; },
     bogen: c => { const g = new T.Group(); const a = new T.Mesh(new T.TorusBufferGeometry(.42, .018, 6, 20, 2.6), M(c)); a.rotation.z = 1.57 - 1.3; g.add(a); return g; },
     schild: (c, b) => { const g = new T.Group(); g.add(mesh(geo.cyl, c, [0, 0, 0], [.46, .04, .46], [1.57, 0, 0])); g.add(mesh(geo.cyl, b || 0xe8c040, [0, 0, .03], [.14, .04, .14], [1.57, 0, 0])); return g; },
     sack: c => { const g = new T.Group(); g.add(mesh(geo.sph, c, [0, 0, 0], [.4, .46, .3])); g.add(mesh(geo.sph, 0xe8d8a0, [0, .24, 0], [.12, .08, .12])); return g; },

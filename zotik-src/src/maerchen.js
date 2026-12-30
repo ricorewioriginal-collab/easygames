@@ -265,8 +265,8 @@ export function createMaerchen(C) {
       g.add(mk(G.box, M(0x6a4a30, { r: .9 }), 0, -.15, 0, 3, .3, 3), mk(G.box, M(0x5a3a24, { r: .9 }), 0, 1, -.35, .22, 2.6, .22), mk(G.box, M(0x5a3a24, { r: .9 }), 0, 1.75, -.2, 1.6, .22, .2)); P.root.position.y = 0; }
     else if (look === 'shadow') { const P = C.folk('Schatten', { g: 'm', cloth: 0x0a0812, cloth2: 0x0a0812, hair: 0x0a0812, skin: 0x14101c, sc: .82, hs: 4 }, { pal: 1 }); g.add(P.root); g.add(glow(0x6a4aff, 3, 0, 1, 0, .5)); }
     else if (look === 'dormouse') { const P = FOE.make('ratte', 0xb08a6a, false); P.root.scale.setScalar(.45); g.add(P.root); }
-    else if (look === 'puppet') { const P = FOE.make('marionette', 0xd8a060, false); g.add(P.root); }
-    else if (look === 'magus') { const P = FOE.make('zauberer', 0x4a2a6a, false); g.add(P.root); for (let k = 0; k < 3; k++) g.add(mk(G.sph, M(0xd8a040, { m: .9, r: .3 }), .6 + k * .3, .2, .3, .2, .1, .14)); }
+    else if (look === 'puppet') { const P = C.sfMon('marionette', 0, 0xd8a060); g.add(P.root); }
+    else if (look === 'magus') { const P = C.sfMon('zauberer', 0, 0x4a2a6a); g.add(P.root); for (let k = 0; k < 3; k++) g.add(mk(G.sph, M(0xd8a040, { m: .9, r: .3 }), .6 + k * .3, .2, .3, .2, .1, .14)); }
     else if (look === 'catfox') { const F = FOE.make('rothund', 0xc86a2a, false), K = FOE.make('tiger', 0x5a5a62, false); F.root.scale.setScalar(.7); K.root.scale.setScalar(.5); F.root.position.x = -.8; K.root.position.x = .8; g.add(F.root, K.root); }
     else if (look === 'kaa') { const P = C.CR().makeKind('schlange', 0xb0a040, false); P.root.scale.setScalar(2.2); g.add(P.root); }
     else if (look === 'crone') { const P = C.folk('Alte', { g: 'f', cloth: 0x3a2a3a, cloth2: 0x2a2a2a, cape: 0x2a1a2a, hair: 0xd0d0d0, sc: .9 }, { pal: 1 }); g.add(P.root); g.add(mk(G.cyl, M(0x8a6a3a), .45, .75, .2, .3, .25, .3)); for (let i = 0; i < 4; i++) g.add(mk(G.sph, M(0xc8202a, { r: .3 }), .35 + (i % 2) * .2, .95, .1 + (i > 1 ? .2 : 0), .1, .1, .1)); }
@@ -320,7 +320,7 @@ export function createMaerchen(C) {
     cur.npcP = {}; for (const d of w.npcs) { const P = npcModel(d); cur.npcP[d.id] = P; const o = C.addNpc('mw_' + d.id, d.name, d.x, d.z, P, () => talk(d), d.face, () => mark(d.id)); o.mwId = d.id; o.noRoute = 1; }
     // Gegner-Arten dieser Welt
     for (const k of ['a', 'b', 'c', 'd', 'x', 'y']) { const f = w.foes[k]; if (!f) continue; const key = 'mw' + n + k, hov = FOE.HOVER.has(f[0]) || C.CR().HOV.has(f[0]), boss = k === 'x' || k === 'y', base = boss ? C.ED.boss : hov ? C.ED.rift : C.ED.wolf;
-      C.ED[key] = Object.assign({}, base, { name: f[1], col: f[2], make: () => (C.sfMon && C.sfMon(f[0])) || (FOE.has(f[0]) ? FOE.make(f[0], f[2], boss) : C.CR().makeKind(f[0], f[2], boss)), sc: boss ? (f[0] === 'hydra' || f[0] === 'loewe' || f[0] === 'tiger' ? 1.55 : 1.45) : f[0] === 'riese' ? 1.15 : 1, base: hov ? 'rift' : 'wolf' },
+      C.ED[key] = Object.assign({}, base, { name: f[1], col: f[2], make: () => (C.sfMon && C.sfMon(f[0], 0, f[2], boss)) || (FOE.has(f[0]) ? FOE.make(f[0], f[2], boss) : C.CR().makeKind(f[0], f[2], boss)), sc: boss ? (f[0] === 'hydra' || f[0] === 'loewe' || f[0] === 'tiger' ? 1.55 : 1.45) : f[0] === 'riese' ? 1.15 : 1, base: hov ? 'rift' : 'wolf' },
         boss ? { boss: true, sub: f[3], p2t: f[4], minion: 'mw' + n + 'a', aggro: 30 } : {}, boss && f[5] ? { kit: f[5], kitN: f[6] } : {}); WD.edKeys.push(key);
       /* Varianten jeder Art: Späher (klein, flink, springt an bzw. schießt schneller) und Anführer (groß, goldener Schimmer, zäh, schlägt öfter zu) */
       if (!boss) { const d0 = C.ED[key], mel = d0.base === 'wolf';

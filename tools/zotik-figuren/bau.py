@@ -276,6 +276,6 @@ class Bau:
 
 if __name__ == '__main__':
     sys.path.insert(0, HERE); import leute
-    if sys.argv[1].startswith('vk_'):
-        import volk; b = getattr(volk, sys.argv[1])(sys.modules['__main__']); b.fertig(sys.argv[2], TS=1024, kopf=b.kopf, render=sys.argv[3] if len(sys.argv) > 3 else None, max_tri=12000, volk=b.farben); sys.exit()
+    if sys.argv[1][:3] in ('vk_', 'vg_'):
+        import volk, gegner; b = getattr(gegner, sys.argv[1])(sys.modules['__main__']); b.fertig(sys.argv[2], TS=1024, kopf=b.kopf, render=sys.argv[3] if len(sys.argv) > 3 else None, max_tri=12000, volk=b.farben); sys.exit()
     import gaeste; b = getattr(gaeste, sys.argv[1])(sys.modules['__main__']); b.fertig(sys.argv[2], kopf=b.kopf, render=sys.argv[3] if len(sys.argv) > 3 else None)

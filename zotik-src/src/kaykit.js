@@ -2,7 +2,7 @@
    - char(id, o): Figur mit Skelett-Bewegungen (Idle, Gehen, Laufen, Treffer, Tod, Erscheinen, Werfen …), Waffen an den Handknochen
    - prop(name): Klon eines Requisits (Dungeon-Pack, Waffen), place(par, list): viele gleiche Requisiten als Instanzen (wenige Zeichenaufrufe)
    Bis die Dateien geladen sind, bleibt die Gruppe leer – nichts hängt davon ab. Gezeichnet mit Cel-Shading wie die übrigen Figuren. */
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './glb.js';
 import { SkeletonUtils } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { qualify, QCLIP } from './quat.js';
 import { createVFig } from './vfig.js';
@@ -79,7 +79,7 @@ export function createKayKit({ T, G, TOUCH }) {
   const lum = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11);
   const shade = (c, k) => { const r = Math.min(255, (c >> 16 & 255) * k) | 0, g = Math.min(255, (c >> 8 & 255) * k) | 0, b = Math.min(255, (c & 255) * k) | 0; return r << 16 | g << 8 | b; };
   /* KayKit-Requisitname → Zubehör (Quaternius-Look, eigene Formen) */
-  const WEAP = [[/staff/, 'stab'], [/sword|dagger|axe|hammer/, 'schwert'], [/shield/, 'schild'], [/bow/, 'bogen'], [/spellbook|book/, 'buch']];
+  const WEAP = [[/staff/, 'stab'], [/cutlass/, 'saebel'], [/sword|dagger|axe|hammer/, 'schwert'], [/shield/, 'schild'], [/bow/, 'bogen'], [/spellbook|book/, 'buch']];
   /* Märchenfiguren nach der gemeinfreien Buchvorlage: Name → Zubehör [Platz, Teil, Farbe, Farbe2, Größe] */
   const NAMED = [[/Haken|Hook|Kapitän/, [['head', 'dreispitz', 0x2a2a38, 0xe8c040, 1.55], ['head', 'bart', 0x1a1410, 0, 1.55], ['handR', 'saebel', 0xdde4ee, 0, 1]]],
     [/Peter Pan|Slightly|Nibs|Tootles|^John$|Michael/, [['head', 'muetze', 0x4a9a3a, 0, 1.55], ['head', 'feder', 0xe84a3a, 0, 1.55]]],
@@ -132,7 +132,7 @@ export function createKayKit({ T, G, TOUCH }) {
       if (v.beard && id !== 'ad_ba') wear('head', A.bart(shade(hair, .85)), 1.55);
       if (v.apron != null) wear('torso', A.schuerze(v.apron), 1);
       if (!o.name || !NAMED.some(n => n[0].test(o.name))) if (!female && !v.hood && !v.hat && !v.beard && id !== 'ad_kn' && id !== 'ad_ba') { const k = (hs >>> 6) % 5; if (k === 0) wear('head', A.muetze(shade(top2, 1.1)), 1.55); else if (k === 1) wear('head', A.bart(shade(hair, .85)), 1.55); else if (k === 2) wear('head', A.dreispitz(shade(top2, .6), acc), 1.55); else if (k === 3) wear('torso', A.kragen(shade(top, 1.3)), 1); }
-      for (const sl of ['r', 'l']) { const nm = o[sl]; if (!nm) continue; const m = WEAP.find(w => w[0].test(nm)); if (!m) continue; wear(sl === 'r' ? 'handR' : 'handL', A[m[1]](m[1] === 'stab' ? 0x7a5a30 : m[1] === 'schild' ? top : m[1] === 'bogen' ? 0x7a4a20 : 0xdde4ee, m[1] === 'schild' ? acc : m[1] === 'stab' ? 0x60e0ff : 0x8a6a30), 1, m[1] === 'schwert' || m[1] === 'schild' ? .9 : 0); }
+      for (const sl of ['r', 'l']) { const nm = o[sl]; if (!nm) continue; const m = WEAP.find(w => w[0].test(nm)); if (!m) continue; wear(sl === 'r' ? 'handR' : 'handL', A[m[1]](m[1] === 'stab' ? 0x7a5a30 : m[1] === 'schild' ? top : m[1] === 'bogen' ? 0x7a4a20 : 0xdde4ee, m[1] === 'schild' ? acc : m[1] === 'stab' ? 0x60e0ff : 0x8a6a30), 1, /schwert|saebel|schild/.test(m[1]) ? .9 : 0); }
       if (o.deco) { const a = new T.Group(); wear('head', a, .55); a.position.y += 0; P.bones.head = a; o.deco(P, c); }
       root.remove(root3); root.add(c);
       P.mixer = new T.AnimationMixer(c);
