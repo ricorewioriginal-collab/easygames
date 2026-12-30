@@ -69,6 +69,14 @@ test('120 Bot-Partien mit Zahlungsregel: Konto und Bargeld nie negativ, immer ei
     const { s } = runGame({ seed: 900 + i, world: 'ricorewi', mode: i % 2 ? 'quick' : 'classic', cfg: i % 2 ? {} : { maxRounds: 120 }, players: Array.from({ length: 2 + i % 5 }, (_, k) => ({ name: 'B' + k, bot: ['easy', 'medium', 'hard'][(i + k) % 3] })) },
       (st, act, r) => { st.players.forEach(p => assert.ok(p.acc >= 0 && p.acc <= p.money && Number.isInteger(p.money) && Number.isInteger(p.acc), JSON.stringify(act))); r.events.forEach(e => { if (e.e === 'perk') stars++; }); });
     assert.equal(R.validate(s), '');
+    if (s.phase === 'over') atEnd++;
+  }
+  assert.equal(atEnd, 120); assert.ok(stars > 100);   // jede Partie endet, die Bots nutzen die Boni
+});
+
+test('Alte Spielstände ohne Zahlungsregel laufen unverändert weiter', () => {
+  const s = JSON.parse(JSON.stringify(game({ wallet: false }))); s.players.forEach(p => { delete p.acc; delete p.stars; delete p.jok; delete p.spent; }); delete s.cfg.wallet;
+  assert.equal(R.validate(s), '');
   const n = ok(ok(s, { type: 'roll', p: 0 }, [2, 4]), { type: 'buy', p: 0, pay: { m: 'cash' } });   // voller Preis, kein Rabatt
   assert.equal(n.players[0].money, 1400); assert.ok(!n.players[0].acc);
 });
