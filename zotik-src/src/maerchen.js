@@ -373,7 +373,7 @@ export function createMaerchen(C) {
       if (z > -2 || blk(x, z) || !C.colFree(x, z, 2) || C.inHouse(x, z, 2) || cur.pads.some(p => Math.hypot(p.x - x, p.z - z) < 25)) continue; const y = cur.h(x, z);
       const pad = new T.Group(); pad.add(mk(G.cyl, M(w.col, { e: w.col, ei: .6 }), 0, .08, 0, 1.4, .16, 1.4)); const tr = mk(G.tor, M(0xffe08a, { e: 0xffd040, ei: .8 }), 0, .18, 0, 1.4, 1.4, .3, false); tr.rotation.x = Math.PI / 2; pad.add(tr);
       pad.add(glow(w.col, 2.6, 0, .4, 0, .5)); pad.position.set(x, y, z); C.scene.add(pad); cur.pads.push({ x, z, y, m: pad, cd: 0 });
-      for (let k = 0; k < 4; k++) { const key = 'r' + i + k; if (got[key]) continue; const r = mk(G.tor, M(0xffe07a, { e: 0xffd040, ei: 1 }), x, y + 4 + k * 1.6, z, .7, .7, .14, false); C.scene.add(r); cur.rings.push({ key, x, z, y: y + 4 + k * 1.6, m: r }); } i++; }
+      for (let k = 0; k < 4; k++) { const key = 'r' + i + k; if (got[key]) continue; const r = C.ringe(x, y + 4 + k * 1.6, z); C.scene.add(r); cur.rings.push({ key, x, z, y: y + 4 + k * 1.6, m: r }); } i++; }
   }
   /* ---------- Innenräume für Türme und Zelte: Tür am Bau, drinnen ein eigener Raum (hinter der Welt bei z≈330) ----------
      Turm: Wendeltreppe aus Steinstufen nach oben zu einer Galerie mit Truhe. Zelt: Teppiche, Kissen, Laterne, ein Krug. */
