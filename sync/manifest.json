@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "ffaaf7594fd4",
- "generated": "2026-12-30T01:47:40+00:00",
- "commit": "57bcac2e430219c8ef8bdf99170df4ae77c31f60",
+ "version": "96e3748cae0f",
+ "generated": "2026-12-30T01:57:39+00:00",
+ "commit": "10207323f04c0905548637c702988dc29b347c59",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -9898,8 +9898,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/data.js",
-   "s": 48573,
-   "h": "d8639b82ac7374f2b3e285b471f8e89ec9336654d4b01c702812c602a853d884"
+   "s": 49584,
+   "h": "fe8d33e975d4ed4b6e076d2126514a15bd950da14f0169056b4f2031902f616d"
   },
   {
    "p": "anmacha-quest-rpg/js/erfolge.js",
@@ -9908,8 +9908,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 104512,
-   "h": "21795bd9fca160e30cad48c9f9ccd3fa7a9bf5889218a109045a6ce0f466af81"
+   "s": 105818,
+   "h": "57d845b22f4b9f6416804d4a4a8a02de6808539af1f172fb61d0b6caffd274ac"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -9938,13 +9938,13 @@
   },
   {
    "p": "anmacha-quest-rpg/js/kunst.js",
-   "s": 42598,
-   "h": "5f2f594d90681fa72a56c04fb6d0e3f12650e7909c840a47536b212b7a889171"
+   "s": 42691,
+   "h": "0d9bdaaf4297a959b59e43818e803d14dce85678bb22187060d30babffd7c12d"
   },
   {
    "p": "anmacha-quest-rpg/js/level.js",
-   "s": 45208,
-   "h": "5fe425301a4b7baff7d6afd0b21f16ed40752ee1948089c281991766397f90dd"
+   "s": 45556,
+   "h": "c061fa4e13a5f2935280090fc3ec5b0b1096417a4cc7d46f537b6efa2f32ab60"
   },
   {
    "p": "anmacha-quest-rpg/js/logic.js",
@@ -9968,18 +9968,18 @@
   },
   {
    "p": "anmacha-quest-rpg/js/orte.js",
-   "s": 18598,
-   "h": "cd98e311299e6efbace4841a2e444c8fda2e22125a7da026b49914ad6cbb0e79"
+   "s": 19709,
+   "h": "b9fc62287351de850f4a8c34b308a90a48dd365ef646b91ade0cf384245e2d75"
   },
   {
    "p": "anmacha-quest-rpg/js/orte2.js",
-   "s": 24889,
-   "h": "62a0b489593a956ee90231c02497162a2bd77753dc828c001f56709d9cd541d4"
+   "s": 27097,
+   "h": "bc6e69cd56bd117337f12129f556d0491c13ecb7d2c4b8f2cb5a3b68d0fa6aa5"
   },
   {
    "p": "anmacha-quest-rpg/js/raeume.js",
-   "s": 42984,
-   "h": "5b8f3ecd69105d768c7cadc7498862cc6b076ea2163c1977508bc3526cd44a44"
+   "s": 46914,
+   "h": "7fdf10133be62133341f287c75763f42b738526218aa2a732d6991ecff2b7d69"
   },
   {
    "p": "anmacha-quest-rpg/js/rausch.js",
@@ -10008,8 +10008,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/story.js",
-   "s": 57072,
-   "h": "6ff93532cf0ff05c74d1d42c8566060a13b84b2dd10aa888982433fdd69a749d"
+   "s": 58652,
+   "h": "731d4f85c56952f2a345b6f11726064b58ca65081ce6bc7c4ff2791d83a2d412"
   },
   {
    "p": "anmacha-quest-rpg/js/tiefe.js",
@@ -10028,13 +10028,13 @@
   },
   {
    "p": "anmacha-quest-rpg/js/welt.js",
-   "s": 20828,
-   "h": "0e9fc0574bafd8fdd1a2cf962767834c8fec2d9a11bf2403bd8810f1209c53ec"
+   "s": 21065,
+   "h": "af51ab977098a11010adca7ea0e8a631a7fe970bba0b6706dd8bf7d33d578f60"
   },
   {
    "p": "anmacha-quest-rpg/js/weltdaten.js",
-   "s": 9590,
-   "h": "1539d5be5f3cf40c6d7e6f37008111decc1602642c7220e8c714de9a6c6c8f11"
+   "s": 9926,
+   "h": "1221a21a7702df49d2e37270400be70bbbb92a8722caf186b299047833c4c102"
   },
   {
    "p": "anmacha-quest-rpg/manifest.webmanifest",
@@ -15838,8 +15838,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 39951,
-   "h": "d2c6aaff5b40cfefa337aa5c098f39d5945a325f6be94c315735dedd9ab0d473"
+   "s": 42284,
+   "h": "51d7258372dc54da3ea0bcbcb79fb730ecbcc55a21c0d1c5d4ff9374becf7799"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -31054,7 +31054,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249313,
-   "h": "bbf55ade9c1d3c445483afc910e798101c3adaf41cd64787e859ea44bbde6d99"
+   "h": "e25ff4bafe602884fcbb65cd8d188eeab1675813094a4d42a28e1a3a63b226cc"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
