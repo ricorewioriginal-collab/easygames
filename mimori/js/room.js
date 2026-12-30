@@ -61,7 +61,7 @@ export const skyMaterial = () => new T.ShaderMaterial({ depthWrite: false, side:
   fragmentShader: `varying vec3 vD;varying vec2 vUv;uniform float uK,uTime,uDusk,uCloud,uMode,uHill;
   float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
   float fb(vec2 p){return n(p)*.5+n(p*2.1)*.27+n(p*4.3)*.15+n(p*8.7)*.08;}
-  void main(){vec3 d=normalize(vD);float y=clamp(d.y*1.6+.12,0.,1.);vec3 c=mix(vec3(.42,.68,.95),vec3(.06,.24,.72),y);if(uMode>1.5)c=mix(vec3(1.,.78,.86),vec3(.45,.55,1.),y);
+  void main(){vec3 d=normalize(vD);float y=clamp(d.y*1.6+.12,0.,1.);vec3 c=mix(vec3(.42,.68,.95),vec3(.06,.24,.72),y);if(uMode>1.5)c=mix(vec3(1.,.55,.72),vec3(.22,.30,.95),y);
    c=mix(c,mix(vec3(1.2,.50,.22),vec3(.30,.18,.50),y),uDusk);vec3 nt=mix(vec3(.05,.06,.20),vec3(.006,.010,.05),y);c=mix(c,nt,uK);
    vec2 q=d.xz/max(.18,d.y+.28)*.9;vec2 sg=(d.xy+d.z*.3)*60.,si=floor(sg),sf=fract(sg)-.5;float sh=h(si),s=step(.90,sh)*smoothstep(.02+.16*fract(sh*77.),.0,length(sf+vec2(fract(sh*13.)-.5,fract(sh*31.)-.5)*.6))*2.;c+=s*uK*(.6+.5*sin(uTime*3.+d.x*90.))*vec3(1.1,1.1,1.4)*smoothstep(.02,.2,d.y);
    vec3 sd=normalize(vec3(-.42,.42,-.8));float sm=dot(d,sd);c+=mix(vec3(1.3,1.05,.6)*(smoothstep(.9955,.9968,sm)*2.+pow(max(sm,0.),60.)*.5),vec3(.95,.97,1.15)*(smoothstep(.9962,.9968,sm)*1.5+pow(max(sm,0.),90.)*.25),uK)*(1.-uCloud*.6);

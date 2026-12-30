@@ -146,7 +146,7 @@ export class Pet {
       const e = new T.Group(); at(e, [F.eye[0] * s, F.eye[1], F.eye[2]]); e.rotation.y = s * .20; e.scale.setScalar(R); const ball = new T.Mesh(sg, em); ball.scale.set(1, 1.1, 1); e.add(ball);
       const up = new T.Mesh(lidG, this.lidMat), lo = new T.Mesh(lidG, this.lidMat); up.scale.set(1.07, 1.17, 1.07); lo.scale.set(1.06, 1.16, 1.06); e.add(up, lo);
       const lash = new T.Group(); for (let i = 0; i < 3; i++) { const l = new T.Mesh(new T.ConeGeometry(.075, .55, 6), std('#2a1a33', .6)); l.position.set(s * (.55 + i * .22), .12 - i * .02, 1.0 - i * .24); l.rotation.set(1.25, 0, -s * (.45 + i * .3)); lash.add(l); } up.add(lash); const rim = new T.Mesh(new T.TorusGeometry(1.0, .035, 6, 40), this.rimMat); rim.rotation.x = Math.PI / 2; up.add(rim);
-      const brow = new T.Mesh(new T.CapsuleGeometry(.09, .5, 4, 10), std('#444', .9)); brow.position.set(0, 1.62, .55); brow.rotation.z = Math.PI / 2; e.add(brow);
+      const brow = new T.Mesh(new T.CapsuleGeometry(.09, .5, 4, 10), std('#444', .9)); brow.position.set(-s * .12, 1.55, .36); brow.rotation.z = Math.PI / 2; e.add(brow);
       this.eyes.push({ g: e, up, lo, brow, lash, s });
     }
     if (F.nose) { this.nose = at(new T.Mesh(sg, new T.MeshPhysicalMaterial({ color: '#7a3347', roughness: .28, clearcoat: 1, clearcoatRoughness: .15 })), F.nose); this.nose.scale.set(...F.noseR); }
@@ -205,7 +205,7 @@ export class Pet {
     const c = this.cur, k = 1 - Math.exp(-dt * 16); for (const n in c) c[n] = lerp(c[n], F[n], k);
     const open = Math.max(c.open, this.mouthTalk), bl = Math.sin(clamp(this.blink) * Math.PI), M = this.mU; M.uOpen.value = clamp(open); M.uSmile.value = c.smile; M.uWide.value = clamp(c.wide - this.mouthTalk * .12); M.uTongue.value = c.tongue;
     const L = this.eyeU; L.uLook.value.set(clamp(this.look.x, -1, 1) * .34, clamp(this.look.y, -1, 1) * .26); L.uPupil.value = c.pupil; L.uShade.value = c.lid * .6; L.uStar.value = c.star; L.uLight.value = this.light; M.uLight.value = this.light;
-    const lid = Math.max(c.lid, bl); for (const e of this.eyes) { const w = F.wink && e.s < 0 ? 1 : lid; e.up.rotation.x = lerp(-1.32, .62, w); e.up.rotation.z = -e.s * c.browT * .35; e.lo.rotation.x = Math.PI + lerp(1.05, .62, Math.max(c.low, w)); e.lo.visible = c.low > .03 || w > .1; e.brow.position.y = 1.62 + c.brow * .35 - lid * .12; e.brow.rotation.z = Math.PI / 2 + e.s * c.browT * .5; }
+    const lid = Math.max(c.lid, bl); for (const e of this.eyes) { const w = F.wink && e.s < 0 ? 1 : lid; e.up.rotation.x = lerp(-1.32, .62, w); e.up.rotation.z = -e.s * c.browT * .35; e.lo.rotation.x = Math.PI + lerp(1.05, .62, Math.max(c.low, w)); e.lo.visible = c.low > .03 || w > .1; e.brow.position.y = 1.55 + c.brow * .35 - lid * .12; e.brow.rotation.z = Math.PI / 2 + e.s * c.browT * .5; }
   }
   bump(s = -.22) { this.sp.sq.v += s * 14; }
   // Weltposition eines Merkmals (für Partikel, Futter, Berührung)

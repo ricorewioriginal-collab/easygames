@@ -1,368 +1,46 @@
 <!doctype html><html lang="de"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mimori – Dein 3D-Haustier</title><meta name="description" content="Dein eigenes kleines 3D-Wesen: füttern, spielen, pflegen, schlafen und wachsen.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Plapperpfoten – Dein sprechendes 3D-Haustier</title><meta name="description" content="Dein sprechendes 3D-Haustier: füttern, kitzeln, baden, anrufen, nachplappern lassen. Zwölf Räume, zwölf Minispiele und ein TikTok-LIVE-Modus für deine Zuschauer.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EasyGames">
-<meta property="og:title" content="Mimori – Dein 3D-Haustier">
-<meta property="og:description" content="Vier niedliche 3D-Haustiere, echte Pflege, Gesundheit, Toilette, Lichtsteuerung und fünf Minigames. Kostenlos im Browser spielen!">
+<meta property="og:title" content="Plapperpfoten – Dein sprechendes 3D-Haustier">
+<meta property="og:description" content="Vier flauschige Mimoris, die alles nachplappern: pflegen, anziehen, anrufen, zwölf Minispiele. Mit TikTok-LIVE-Modus. Kostenlos im Browser!">
 <meta property="og:url" content="https://ricorewioriginal-collab.github.io/easygames/mimori/">
 <meta property="og:image" content="https://ricorewioriginal-collab.github.io/easygames/mimori/cover.png">
-<meta property="og:image:alt" content="Mimori – Vier niedliche bunte 3D-Haustiere mit Sternen und Minispielen">
+<meta property="og:image:alt" content="Plapperpfoten – vier flauschige 3D-Haustiere">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mimori – Dein 3D-Haustier">
+<meta name="twitter:title" content="Plapperpfoten – Dein sprechendes 3D-Haustier">
 <meta name="twitter:image" content="https://ricorewioriginal-collab.github.io/easygames/mimori/cover.png">
-<meta name="theme-color" content="#332b50"><meta name="color-scheme" content="dark">
-<link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./arcade.css"><link rel="stylesheet" href="./home.css"><link rel="stylesheet" href="./scene-ui.css">
-<style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fdf6f5;background:#19152a;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at top,#554465 0%,#27233d 54%,#191529);color:#fff8f4}
-button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #ffe19a;outline-offset:2px}
-button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
-#app{max-width:1200px;margin:auto;padding:20px 22px 32px}
-header{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border:2px solid #ffdfcd;border-radius:16px;background:#edbad2;display:grid;place-items:center;font-size:28px;box-shadow:0 5px #513951}
-.brand b{font-size:25px;letter-spacing:-1.4px}.brand small{display:block;color:#dfc9e9;font-size:11px;letter-spacing:1.2px;font-weight:800}
-.topright{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:end}
-.tag{font-size:12px;border:1px solid #c4adc96e;border-radius:30px;padding:8px 12px;background:#4e3c6280;color:#fff0d4}
-.iconbtn{background:#4a3b65;border:1px solid #bc9dcf;padding:9px 13px;border-radius:13px;color:#f9edff}
-.layout{display:grid;grid-template-columns:minmax(290px,1.25fr) minmax(290px,1fr);gap:18px}
-.panel{background:linear-gradient(165deg,#413553f5,#292843f5);border:1px solid #bd9bca82;border-radius:23px;box-shadow:0 12px 36px #13122480}
-.scene{min-height:520px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#edbfc9 0%,#b4b9d3 70%,#8995b5);border-radius:22px}
-#viewport{position:absolute;inset:0;touch-action:pan-y}#viewport canvas{width:100%;height:100%;display:block;touch-action:none}
-.scene:after{content:'';position:absolute;inset:auto 0 0;height:95px;pointer-events:none;background:linear-gradient(transparent,#38334d38)}
-.sceneTop{position:absolute;top:18px;left:18px;right:18px;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
-.nameBox{padding:11px 16px;background:#fffaf1ed;color:#5e3a61;border-radius:16px;box-shadow:0 5px #5b49784f}
-.nameBox h1{font-size:26px;margin:0;line-height:1.04}.nameBox small{display:block;font-size:11px;font-weight:700;color:#916a84;margin-top:5px}
-.stage{font-size:12px;font-weight:850;padding:11px;border-radius:13px;background:#46365cdd;border:1px solid #f7dfc9}
-#speech{position:absolute;z-index:2;bottom:22px;left:18px;right:18px;text-align:center;margin:auto;max-width:420px;padding:13px 18px;border-radius:17px;background:#fff8ecf2;color:#684962;font-weight:800;box-shadow:0 6px #5f47685c;pointer-events:none}
-#speech.pop{animation:pop .28s ease-out}@keyframes pop{from{transform:translateY(7px) scale(.96)}to{transform:translateY(0) scale(1)}}
-#fxLayer{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.fx-particle{position:absolute;display:block;opacity:0;filter:drop-shadow(0 3px 2px #51436188);will-change:transform,opacity;animation:fxFloat 1.55s cubic-bezier(.18,.75,.39,1) var(--delay,0s) both}
-@keyframes fxFloat{0%{opacity:0;transform:translate3d(0,22px,0) scale(.35) rotate(-20deg)}16%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx,40px),var(--dy,-100px),0) scale(1.2) rotate(35deg)}}
-.cloudSection{padding:16px 22px}.cloudSection details{border:1px solid #b59ccb80;background:#362d50;border-radius:13px;padding:10px 13px}
-.cloudSection summary{cursor:pointer;font-weight:850;color:#fff2ce}
-.cloudSection p{font-size:12px;color:#dec9e0;line-height:1.5}
-#cloudMount{min-height:8px}
-@media(prefers-reduced-motion:reduce){.fx-particle{animation:none!important;opacity:.8}}
-#webglError{position:absolute;inset:35% 20px auto;z-index:4;padding:18px;color:#4c375c;background:#fff1e9f0;border-radius:14px;text-align:center}
-.tip{position:absolute;bottom:88px;left:0;right:0;text-align:center;color:#54496f;opacity:.88;font-size:12px;pointer-events:none}
-.stack{display:flex;flex-direction:column;gap:16px}
-section.bodyPanel{padding:23px}
-h2{font-size:19px;margin:0 0 14px;letter-spacing:-.35px}.sub{font-size:12px;color:#dccadd}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.statTitle{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-bottom:7px;font-size:12px;font-weight:800}
-.statTitle span:last-child{color:#e9d1e6}.meter{height:11px;border-radius:30px;background:#211e38;overflow:hidden;border:1px solid #827092}
-.fill{width:70%;height:100%;background:linear-gradient(90deg,#9edaab,#def5bf);transition:width .5s;box-shadow:inset 0 -2px #6ea7ac}
-.fill.low{background:linear-gradient(90deg,#e78f9d,#ffcf9c)}
-.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.care{min-height:85px;background:linear-gradient(145deg,#715982,#4d456b);border:1px solid #d7bce1;border-radius:16px;color:#fff8e9;padding:12px 4px;box-shadow:0 4px #25203b}
-.care b{display:block;font-size:25px;margin-bottom:6px}.care span{font-size:12px;font-weight:800}
-.care:active{transform:translateY(3px);box-shadow:0 1px #25203b}
-.care:nth-child(1){background:linear-gradient(140deg,#be798f,#855474)}.care:nth-child(2){background:linear-gradient(140deg,#868fd0,#63558d)}
-.care:nth-child(3){background:linear-gradient(140deg,#72a7b4,#537388)}.care:nth-child(4){background:linear-gradient(140deg,#967fc1,#615487)}
-.care:nth-child(5){background:linear-gradient(140deg,#ce99a6,#8e648e)}.care:nth-child(6){background:linear-gradient(140deg,#cba76d,#987255)}
-.inventory{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:13px 0 0;color:#eed5ec;font-size:12px}
-.inventory span{padding:6px 9px;background:#2d2945;border-radius:9px}
-.settings{padding:16px 22px}.settings h2{font-size:16px}
-.settingsButtons{display:flex;gap:9px;flex-wrap:wrap}.secondary{border:1px solid #c5a6d2;color:#f9f1e9;background:#554467;padding:9px 12px;border-radius:11px;font-size:12px;font-weight:750}
-#pushInfo{color:#e5cae4;line-height:1.5;font-size:12px;margin:10px 0 12px}
-#pushToggle{background:#f3d4ac;color:#47364b;border:1px solid #fff7d5;font-weight:900}
-.footnote{font-size:11px;color:#d5c0d7;line-height:1.55;margin:13px 0 0}
-#help,#installInfo{background:#392e52;color:#f0dfed;border:1px solid #c19acb;border-radius:13px;padding:14px;font-size:13px;line-height:1.65;margin-top:12px}
-#helpClose{margin-top:7px}
-#miniOverlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#241c38d9;padding:15px}
-.miniCard{width:min(540px,100%);background:#f9ebdc;border:6px solid #d9aecc;border-radius:24px;padding:17px;text-align:center;color:#593b61}
-.miniCard h2{font-size:23px}.miniCard p{font-size:12px}
-#miniArea{position:relative;height:min(45vh,300px);margin:14px 0;border:2px solid #b9aed1;border-radius:16px;background:radial-gradient(#d8c9ed,#a3c4d0);overflow:hidden}
-.catchBall{position:absolute;width:52px;height:52px;border-radius:50%;font-size:27px;border:3px solid #fff6db;background:#f1c38b;box-shadow:0 5px #5e547b}
-@media(max-width:820px){.layout{grid-template-columns:1fr}.scene{min-height:430px}.stack{display:grid;grid-template-columns:1fr 1fr}.stack .panel:nth-child(2){grid-column:1/-1}}
-@media(max-width:570px){#app{padding:12px 10px 24px}.brand b{font-size:21px}.tag{font-size:10px;padding:7px}.logo{width:42px;height:42px}
-.layout,.stack{display:flex;flex-direction:column;gap:12px}.scene{min-height:390px;height:50dvh;max-height:560px}.panel{border-radius:17px}
-section.bodyPanel{padding:17px}.settings{padding:16px}#speech{font-size:13px}.care{min-height:80px}.nameBox h1{font-size:23px}}
-@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
-
-/* Mimori 2.0: mobile-first pet console, replacing the prior dashboard layout */
-:root{color-scheme:dark}
-html,body{min-height:100%;overscroll-behavior-y:contain}
-body{background:radial-gradient(ellipse at 40% 0%,#68577c 0,#2f2547 58%,#1b152b 100%)}
-body.drawerOpen{overflow:hidden}
-#app{max-width:650px;margin:0 auto;padding:10px max(12px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-header{height:50px;margin-bottom:10px;gap:7px}
-.brand{gap:8px}.logo{width:39px;height:39px;border-radius:13px;font-size:23px;box-shadow:0 3px #513951}
-.brand b{font-size:21px}.brand small{font-size:9px;letter-spacing:.3px}
-.topright{gap:6px;flex-wrap:nowrap}.topright .tag{font-size:10px;padding:7px 9px}
-.iconbtn{padding:8px 10px;font-size:12px;border-radius:12px;white-space:nowrap}
-.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "care" "stats";gap:11px}
-.stack{display:contents}
-.scene{grid-area:scene;height:clamp(365px,57dvh,660px);min-height:350px;border-radius:26px;touch-action:none}
-#viewport,#viewport canvas{touch-action:none;user-select:none;-webkit-user-select:none}
-.sceneTop{top:11px;left:11px;right:11px;align-items:flex-start;gap:9px;z-index:3}
-.sceneButtons{display:flex;align-items:flex-start;gap:7px;justify-content:end}
-.nameBox{padding:10px 12px;background:#fff9f0eb;box-shadow:0 5px #67527955}
-.nameBox h1{font-size:clamp(20px,5vw,25px);max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nameBox small{margin-top:3px;font-size:10px}
-.speciesName{font-weight:900;color:#a85d7f!important;letter-spacing:.4px}
-.stage{font-size:10px;padding:10px 9px;max-width:105px;text-align:center;line-height:1.2}
-.cornerBtn{width:43px;height:42px;border-radius:14px;border:1px solid #f3d6dc;color:#fff8ec;background:#4e3d66ed;font-size:23px;box-shadow:0 3px #312543;flex:none}
-.cornerBtn:active{transform:scale(.94)}
-.turnControls{position:absolute;left:10px;right:10px;bottom:90px;display:flex;justify-content:space-between;z-index:3;pointer-events:none}
-.turnControls button{pointer-events:auto;width:46px;height:46px;border-radius:15px;border:1px solid #fff4e7a0;background:#fff6e4ae;color:#4b4469;font-size:29px;font-weight:900;box-shadow:0 3px #614b6b66}
-.turnControls button:nth-child(2){width:32px;height:32px;align-self:flex-end;margin-bottom:6px;font-size:15px;opacity:.75}
-.turnControls button:active{transform:translateY(2px)}
-#speech{bottom:15px;left:12px;right:12px;max-width:470px;padding:10px 14px;font-size:13px}
-.tip{bottom:63px;color:#554c70;font-weight:700;font-size:11px;z-index:1;padding:0 40px}
-.carePanel{grid-area:care}
-.statusPanel{grid-area:stats}
-.panel{border-radius:19px}
-section.bodyPanel{padding:13px}
-.carePanel h2{font-size:17px;margin:0 2px 11px}
-.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.extras button{min-height:43px;border:1px solid #b9a7d3;border-radius:13px;background:#554367;color:#fff3df;font-size:12px;font-weight:850;padding:8px 4px}
-.extras button:active{transform:translateY(2px);background:#80668c}
-.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.care{min-height:80px;padding:10px 3px 8px;border-radius:15px;touch-action:manipulation;box-shadow:0 3px #25203b}
-.care b{font-size:27px;margin:0 0 2px}.care span{font-size:12px;letter-spacing:-.2px}
-.statusPanel h2{margin:1px 0 10px;font-size:16px}
-.stats{gap:11px 12px}.meter{height:9px}
-.statTitle{font-size:11px;margin-bottom:5px}
-.inventory{margin-top:10px}
-#settingsDrawer{position:fixed;inset:0;z-index:25;display:grid;justify-items:center;align-items:end}
-.drawerBackdrop{position:absolute;inset:0;background:#161324b8;backdrop-filter:blur(7px)}
-.drawerPanel{position:relative;z-index:1;width:min(650px,100%);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#403353,#252039);border:1px solid #c6a1c5;border-radius:24px 24px 0 0;box-shadow:0 -20px 45px #141126ad;padding:16px 14px calc(22px + env(safe-area-inset-bottom))}
-.drawerHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.drawerHead h2{font-size:22px;margin:0}.drawerHead .cornerBtn{width:39px;height:39px;font-size:19px}
-.drawerPanel .panel{box-shadow:none;margin:12px 0}
-.speciesSection h3{font-size:17px;margin:0}
-.speciesSection p{color:#e4d0e3;font-size:12px;margin:7px 0 11px}
-.speciesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.speciesChoice{display:flex;flex-direction:column;align-items:center;min-height:115px;justify-content:center;gap:3px;color:#ffeef6;border:2px solid #ad94c9;background:#645070;border-radius:15px;padding:8px}
-.speciesChoice b{font-size:31px;line-height:1.1}.speciesChoice strong{font-size:13px}.speciesChoice small{font-size:10px;color:#f0d9e7;line-height:1.25}
-.speciesChoice.selected{background:#82638d;border-color:#ffe5a2;box-shadow:0 0 0 2px #ffe5a233}
-.cloudSection{padding:0!important}
-.cloudSection details{margin:0}
-@media(max-width:420px){
- #app{padding:6px 9px calc(22px + env(safe-area-inset-bottom))}
- header{height:45px}.brand small{display:none}.brand b{font-size:19px}
- .topright .tag{display:none}.scene{height:clamp(355px,55dvh,550px);min-height:340px}
- .care{min-height:73px}.care b{font-size:25px}
- .sceneTop{top:9px;left:9px;right:9px}
-}
-@media(max-height:600px) and (orientation:landscape){
- .scene{height:80dvh;min-height:275px}.turnControls{bottom:60px}.tip{bottom:51px}
-}
-@media(prefers-reduced-motion:reduce){.fx-particle{animation:none!important}}
-
-
-/* Darker, matte 3D stage prevents blown-out white materials on mobile. */
-.scene{background:radial-gradient(ellipse at 49% 33%,#958da8 0%,#68617e 48%,#39364f 100%)}
-#viewport{background:linear-gradient(160deg,#8b829f,#4c496b 72%,#343855)}
-#viewport canvas{filter:none}
-.topright .tag{display:block!important;background:#4e3c68;border-color:#d0b48f;
- color:#ffe7a9;font-weight:900;min-width:60px;text-align:center}
-.arcadePromo{display:flex;align-items:center;gap:10px;padding:9px 10px 7px;
- margin-top:10px;border-radius:13px;border:1px solid #967ca8;background:linear-gradient(110deg,#53446f,#3c3b66)}
-.arcadePromo>span{font-size:31px}.arcadePromo div{display:flex;flex-direction:column;gap:2px;min-width:0}
-.arcadePromo b{font-size:13px;color:#ffe5b0}
-.arcadePromo small{font-size:11px;color:#e6d5eb;line-height:1.3}
-.shopHeadline{margin:17px 0 9px;font-size:14px;color:#eddac4}
-.shopGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.shopGrid button{border:1px solid #9f92bf;border-radius:13px;background:#53466c;
- color:#faf0e9;font-size:12px;font-weight:850;min-height:89px;padding:9px 5px;
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.shopGrid button b{font-size:29px}.shopGrid button small{font-size:10px;color:#ffe6b0}
-.shopGrid button.shopOwned{border-color:#a2d1be}
-.shopGrid button.shopActive{background:#655b78;border:2px solid #ffdda2}
-@media(max-width:420px){.topright .tag{font-size:12px!important;padding:7px 9px!important}}
-
-/* Classic Tamagotchi routines */
-.classicCare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:11px}
-.classicAction{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
- border-radius:13px;border:1px solid #bea5ca;background:linear-gradient(145deg,#554b78,#45365f);
- color:#fff5eb;min-height:91px;padding:9px 3px;box-shadow:0 3px #28223c}
-.classicAction>span{font-size:26px}.classicAction b{font-size:11px}
-.classicAction small{font-size:10px;color:#e1cfe9;line-height:1.2;text-align:center}
-.classicAction.needsCare{border-color:#ffb8a2;background:linear-gradient(135deg,#7f425f,#58334f);animation:carePulse 1.7s ease-in-out infinite}
-.classicAction:active{transform:translateY(2px);box-shadow:0 1px #28223c}
-.messScene{position:absolute;z-index:2;bottom:96px;left:20%;right:14%;display:flex;
- gap:11px;justify-content:space-evenly;pointer-events:none}
-.messScene span{font-size:32px;filter:drop-shadow(0 3px 2px #38243dbb);animation:messBounce 1.9s ease-in-out infinite}
-.messScene span:nth-child(even){animation-delay:.5s}
-.nightShade{position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0;
- background:linear-gradient(150deg,#121631c7,#0f1b3ca6 63%,#18152db4);
- transition:opacity .6s}
-.nightShade.active{opacity:1}
-.sleepStatus{position:absolute;z-index:4;left:15%;right:15%;top:40%;text-align:center;
- border:1px solid #a7a9d8;color:#eef2ff;font-size:14px;font-weight:900;
- background:#2c345bd9;border-radius:13px;padding:12px}
-.petAlert{position:absolute;z-index:7;top:110px;left:16px;right:16px;display:flex;align-items:center;
- gap:8px;background:#60304beb;color:#ffe5e7;border:1px solid #f4adbd;
- padding:9px 12px;border-radius:15px;font-size:12px;font-weight:900;box-shadow:0 4px #34253b99;
- animation:alertPulse 1.1s ease-in-out infinite}
-.alertBell{font-size:23px}
-@keyframes alertPulse{0%,100%{border-color:#f4adbd;filter:brightness(1)}50%{border-color:#ffe58e;filter:brightness(1.22)}}
-@keyframes carePulse{50%{box-shadow:0 0 0 2px #f7c1ad60}}
-@keyframes messBounce{50%{transform:translateY(-3px)}}
-@media(max-width:400px){.classicCare{gap:5px}.classicAction b{font-size:10px}.classicAction>span{font-size:23px}.classicAction{min-height:80px}}
-@media(prefers-reduced-motion:reduce){.petAlert,.messScene span,.classicAction.needsCare{animation:none!important}}
-</style><link rel="stylesheet" href="./polish.css"></head>
-<body><div id="app">
-<header><div class="brand"><div class="logo" aria-hidden="true">✿</div><div><b>MIMORI</b><small>DEIN KLEINES 3D-WESEN</small></div></div>
-<div class="topright"><span class="tag" id="coins">⭐ 0</span><button id="soundToggle" class="iconbtn" aria-label="Ton ein- oder ausschalten">🔊 Ton an</button><button id="infoBtn" class="iconbtn" aria-label="Spielhilfe öffnen">?</button></div></header>
-<div class="layout">
-<div class="panel scene"><div id="viewport" aria-label="Dreidimensionaler Raum mit Mimori"></div><div id="fxLayer" aria-hidden="true"></div>
-<div id="messScene" class="messScene" aria-live="polite"></div>
-<div id="nightShade" class="nightShade" aria-hidden="true"></div>
-<div id="sleepStatus" class="sleepStatus" hidden>💤 Licht aus – erholsamer Schlaf</div>
-<div id="petAlert" class="petAlert" hidden role="status" aria-live="polite"><span class="alertBell">🔔</span><span id="petAlertText">Mimori braucht dich!</span></div>
-<div class="sceneTop"><div class="nameBox"><h1 id="petname">Mimori</h1><small id="age">Baby · 0 Stunden</small><small id="speciesName" class="speciesName">Fluffi</small></div><div class="sceneButtons"><span class="stage" id="stageBadge">Wolkenbaby</span><button id="settingsShortcut" class="cornerBtn" title="Wesen und Einstellungen" aria-label="Einstellungen und Wesen auswählen">⚙</button></div></div>
-<div class="miniVitals" id="miniVitals" aria-label="Aktuelle Mimori-Bedürfnisse">
-<span data-mini="joy" title="Zufriedenheit">💗 <b id="miniJoy">82</b><i><em id="miniJoyFill"></em></i></span>
-<span data-mini="hunger" title="Sättigung">🍓 <b id="miniHunger">82</b><i><em id="miniHungerFill"></em></i></span>
-<span data-mini="energy" title="Energie">🌙 <b id="miniEnergy">82</b><i><em id="miniEnergyFill"></em></i></span>
-<span data-mini="clean" title="Hygiene">🫧 <b id="miniClean">88</b><i><em id="miniCleanFill"></em></i></span>
-<span data-mini="health" title="Gesundheit">💚 <b id="miniHealth">92</b><i><em id="miniHealthFill"></em></i></span>
+<meta name="theme-color" content="#2a1748"><meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
+</head><body>
+<div id="app">
+ <div id="stage"><canvas id="view" aria-label="Dein Mimori in seinem Zimmer"></canvas></div>
+ <div id="tags" aria-hidden="true"></div>
+ <div id="night" aria-hidden="true"></div>
+ <header id="top">
+  <button id="who" aria-label="Kleiderschrank öffnen"><span id="face"></span><span class="wt"><b id="petname">Mimori</b><small id="stageName">Baby</small><i class="xp"><em id="xpFill"></em></i></span><span id="lv">1</span></button>
+  <nav id="rooms" aria-label="Räume"><button id="roomPrev" aria-label="Voriger Raum">‹</button><button id="roomName" aria-label="Alle Räume zeigen">Wohnzimmer</button><button id="roomNext" aria-label="Nächster Raum">›</button></nav>
+  <div id="purse"><button id="coins" aria-label="Sterne, Laden öffnen"><span class="st">★</span><b id="coinN">0</b></button><button id="phoneBtn" aria-label="PfotenPhone öffnen"><span class="ph"></span><i id="phoneDot" hidden></i></button></div>
+ </header>
+ <div id="needs" role="group" aria-label="Bedürfnisse"></div>
+ <div id="live" hidden></div>
+ <div id="speech" role="status" aria-live="polite"></div>
+ <div id="dock" role="toolbar" aria-label="Aktionen in diesem Raum"></div>
+ <div id="mode" hidden></div>
+ <aside id="sheet" hidden role="dialog" aria-modal="false"><header><button id="sheetBack" aria-label="Zurück">‹</button><h2 id="sheetTitle"></h2><button id="sheetClose" aria-label="Schließen">✕</button></header><div id="sheetTabs"></div><div id="sheetBody"></div></aside>
+ <div id="phone" hidden role="dialog" aria-label="PfotenPhone"><div class="body"><div class="bar"><b id="pClock">12:00</b><span id="pDay"></span></div><div id="apps"></div><button id="phoneClose" aria-label="PfotenPhone schließen"></button></div></div>
+ <div id="mini" hidden></div>
+ <div id="egg" hidden></div>
+ <div id="toasts" aria-live="polite"></div>
+ <div id="cloudBox" hidden><div id="cloudMount"></div></div>
+ <div id="load"><div class="paw"><i></i><i></i><i></i><i></i><b></b></div><h1>Plapperpfoten</h1><p id="loadText">Die Pfötchen werden gewärmt …</p><i class="lb"><em id="loadFill"></em></i></div>
 </div>
-<nav id="familyRoomBar" aria-label="Zimmernavigation">
-<button id="prevRoom" aria-label="Vorheriger Raum">‹</button><span class="worldLabel" id="roomLabel">🛋️ Wohnzimmer</span>
-<button id="nextRoom" aria-label="Nächster Raum">›</button>
-<button id="worldOpen" aria-label="Wohnung, Familie und Einrichtung">🏠</button>
-<button id="radioLaunch" class="radioLaunch" aria-label="Wohnzimmer-Radio öffnen">📻</button></nav>
-<button id="radioHotspot" class="radioHotspot" title="3D-Wohnzimmer-Radio einschalten" aria-label="Radio im Wohnzimmer öffnen">📻 <span>Radio</span></button>
-<div id="partnerNameTags" class="partnerNameTags" hidden aria-label="Ehepartner im Raum"></div>
-<div class="turnControls" aria-label="Haustier drehen"><button id="turnLeft" title="Nach links drehen" aria-label="Mimori nach links drehen">↶</button><button id="resetView" title="Zur Vorderansicht" aria-label="Vorderansicht">●</button><button id="turnRight" title="Nach rechts drehen" aria-label="Mimori nach rechts drehen">↷</button></div>
-<p class="tip">↔ Mit dem Finger drehen · Tippen zum Kuscheln</p>
-<div id="webglError" hidden>3D konnte nicht gestartet werden. Prüfe, ob dein Browser WebGL unterstützt. Deine gespeicherten Werte und Pflegetasten funktionieren trotzdem.</div>
-<p id="speech" role="status" aria-live="polite">Hallo! Wie schön, dass du da bist!</p>
-</div>
-<div class="stack">
-<section class="panel bodyPanel statusPanel"><h2>Wie geht es Mimori? <span class="sub" id="mood">Zufrieden</span> <span class="sub" id="careLevel">Fürsorge 0</span></h2>
-<div class="stats">
-<div><div class="statTitle"><span>🍓 Satt</span><span id="hungerVal">82 %</span></div><div class="meter"><div id="hungerFill" class="fill"></div></div></div>
-<div><div class="statTitle"><span>💗 Freude</span><span id="joyVal">82 %</span></div><div class="meter"><div id="joyFill" class="fill"></div></div></div>
-<div><div class="statTitle"><span>🌙 Energie</span><span id="energyVal">82 %</span></div><div class="meter"><div id="energyFill" class="fill"></div></div></div>
-<div><div class="statTitle"><span>🫧 Sauber</span><span id="cleanVal">88 %</span></div><div class="meter"><div id="cleanFill" class="fill"></div></div></div>
-<div><div class="statTitle"><span>💚 Gesundheit</span><span id="healthVal">92 %</span></div><div class="meter"><div id="healthFill" class="fill"></div></div></div>
-</div><div class="inventory"><span>🍓 Beeren: <b id="foodCount">7</b></span><span>🧼 Seife: <b id="soapCount">5</b></span><span id="xp">0 XP</span></div></section>
-<section class="panel bodyPanel carePanel"><h2>Was machen wir heute?</h2>
-<div class="actions">
-<button class="care" data-care="feed"><b>🍓</b><span>Füttern</span></button>
-<button class="care" data-care="play"><b>🪀</b><span>Spielen</span></button>
-<button class="care" data-care="wash"><b>🫧</b><span>Baden</span></button>
-<button class="care" id="sleepBtn" data-care="sleep"><b>🌙</b><span>Schlafen</span></button>
-<button class="care" data-care="cuddle"><b>💞</b><span>Kuscheln</span></button>
-<button class="care" data-care="minigame"><b>🎮</b><span>Spielhalle</span></button>
-</div>
-<div class="classicCare">
-<button id="toiletBtn" data-care="toilet" class="classicAction"><span>🚽</span><b>Toilette</b><small id="toiletNeed">0%</small></button>
-<button id="cleanupBtn" data-care="cleanup" class="classicAction"><span>🧹</span><b>Aufräumen</b><small id="messLabel">Sauber</small></button>
-<button id="medicineBtn" data-care="medicine" class="classicAction"><span>💊</span><b>Medizin</b><small id="sickLabel">Gesund</small></button>
-<button id="lightBtn" data-care="light" class="classicAction"><span>💡</span><b>Licht aus</b><small id="lightLabel">An</small></button>
-</div>
-<div class="arcadePromo"><span>🏆</span><div><b>5 echte Minigames</b><small>Beerensturm · Memory · Beat-Party · Wolken-Sprint · Blasenlabor</small></div></div><div class="extras"><button id="danceBtn">🎵 Tanzen</button><button id="voiceBtn">🎶 Stimme</button><button id="surpriseBtn">🎁 Überraschung</button></div>
-</section>
-</div></div>
-<div id="settingsDrawer" hidden role="dialog" aria-modal="true" aria-label="Mimori-Einstellungen">
-<div id="settingsBackdrop" class="drawerBackdrop" aria-hidden="true"></div>
-<div class="drawerPanel"><div class="drawerHead"><h2>Dein Mimori</h2><button id="settingsClose" class="cornerBtn" aria-label="Einstellungen schließen">✕</button></div>
-<section class="speciesSection"><h3>Welches Wesen möchtest du?</h3><p>Vier unterschiedliche Figuren – jede lässt sich in vier Farben gestalten.</p><div class="speciesGrid">
-<button data-species="0" class="speciesChoice selected" aria-pressed="true"><b>🐰</b><strong>Fluffi</strong><small>Langohren &amp; Puschelschwanz</small></button>
-<button data-species="1" class="speciesChoice" aria-pressed="false"><b>🦦</b><strong>Nubbi</strong><small>Kugelbauch &amp; Panzer</small></button>
-<button data-species="2" class="speciesChoice" aria-pressed="false"><b>🦊</b><strong>Foxi</strong><small>Spitzohren &amp; Flauschschweif</small></button>
-<button data-species="3" class="speciesChoice" aria-pressed="false"><b>🐉</b><strong>Drachi</strong><small>Flügel &amp; Hörnchen</small></button>
-</div>
-<h3 style="margin:15px 0 8px">Fellfarbe</h3>
-<div class="colorPicker" role="group" aria-label="Fellfarbe auswählen">
-<button data-color="0" aria-label="Rosa" aria-pressed="false" style="--fur:#cf85b1"><span>✓</span></button>
-<button data-color="1" aria-label="Mintgrün" aria-pressed="false" style="--fur:#70c6b7"><span>✓</span></button>
-<button data-color="2" aria-label="Lavendel" aria-pressed="false" style="--fur:#b1a0e6"><span>✓</span></button>
-<button data-color="3" aria-label="Gold" aria-pressed="false" style="--fur:#e2bc84"><span>✓</span></button>
-</div>
-<h3 style="margin:15px 0 8px">Erscheinungsvariante</h3>
-<div class="settingsButtons" id="appearanceChoices">
-<button data-appearance="0" class="secondary">♂ Männlich</button>
-<button data-appearance="1" class="secondary">♀ Weiblich</button>
-<button data-appearance="2" class="secondary">⚧ Divers</button>
-</div><div class="settingsButtons" style="margin-top:14px">
-<button id="rename" class="secondary">✏️ Name ändern</button>
-<button id="changeColor" class="secondary">🎨 Nächste Farbe</button>
-</div></section>
-<section class="panel settings"><h2>⭐ Deine Schätze</h2>
-<p class="footnote" style="margin:0 0 11px">Verdiene Sterne in der Spielhalle! Erspiele schöne Extras – ohne Echtgeld.</p>
-<div class="settingsButtons"><button id="dailyBtn" class="secondary">🎁 Tagesgeschenk</button><button id="photoBtn" class="secondary">📸 Mimori-Foto</button></div>
-<h3 class="shopHeadline">Accessoires</h3><div class="shopGrid">
-<button data-shop="accessory:0"><b>🐾</b> Ohne <small>✓</small></button>
-<button data-shop="accessory:1"><b>🔔</b> Glöckchen <small>⭐ 60</small></button>
-<button data-shop="accessory:2"><b>🎀</b> Schleife <small>⭐ 110</small></button>
-<button data-shop="accessory:3"><b>👑</b> Sternkrone <small>⭐ 180</small></button>
-<button data-shop="accessory:4"><b>🕶️</b> Sonnenbrille <small>⭐</small></button>
-<button data-shop="accessory:5"><b>🎩</b> Zauberhut <small>⭐</small></button>
-<button data-shop="accessory:6"><b>🌺</b> Blütenkranz <small>⭐</small></button>
-<button data-shop="accessory:7"><b>🧣</b> Schal <small>⭐</small></button>
-<button data-shop="accessory:8"><b>🎧</b> Kopfhörer <small>⭐</small></button>
-<button data-shop="accessory:9"><b>👒</b> Strohhut <small>⭐</small></button>
-<button data-shop="accessory:10"><b>💎</b> Diamantenstirnband <small>⭐</small></button>
-<button data-shop="accessory:11"><b>🧢</b> Sportkappe <small>⭐</small></button>
-<button data-shop="accessory:12"><b>🌈</b> Regenbogenflügel <small>⭐</small></button>
-<button data-shop="accessory:13"><b>🦋</b> Schmetterlingsfühler <small>⭐</small></button>
-<button data-shop="accessory:14"><b>🪄</b> Zauberstab <small>⭐</small></button>
-<button data-shop="accessory:15"><b>🎭</b> Maskenball <small>⭐</small></button>
-<button data-shop="accessory:16"><b>🏵️</b> Orden <small>⭐</small></button>
-<button data-shop="accessory:17"><b>🎄</b> Wintermütze <small>⭐</small></button>
-<button data-shop="accessory:18"><b>⚡</b> Blitzsymbol <small>⭐</small></button>
-<button data-shop="accessory:19"><b>🪶</b> Federkrone <small>⭐</small></button>
-</div><h3 class="shopHeadline">Zimmerwelten</h3><div class="shopGrid">
-<button data-shop="theme:0"><b>🏡</b> Kuschelzimmer <small>✓</small></button>
-<button data-shop="theme:1"><b>🌿</b> Waldtraum <small>⭐ 80</small></button>
-<button data-shop="theme:2"><b>🌌</b> Sternennacht <small>⭐ 140</small></button>
-</div></section>
-<section class="panel settings"><h2>Dein Zuhause</h2>
-<div class="settingsButtons"><button id="installBtn" class="secondary">📱 App-Hinweis</button></div>
-<div id="installInfo" hidden>Auf Android und Desktop kannst du Mimori über das Browsermenü als App installieren. Auf iPhone und iPad: in Safari „Zum Home-Bildschirm“ wählen. Deine Pflegewerte werden lokal gespeichert und können optional mit Google synchronisiert werden.</div>
-<h2 style="margin-top:19px">🔔 Erinnerungen <span class="sub">freiwillig</span></h2>
-<div class="settingsButtons"><button id="alertSoundToggle" class="secondary" aria-pressed="false">🔕 Hilferuf-Ton aus</button></div>
-<p class="footnote">Mimori blinkt bei Bedarf mit einer Glocke. Die leisen Pieptöne kannst du zusätzlich selbst aktivieren.</p>
-<p id="pushInfo">Ausgeschaltet. Auf Wunsch erinnert dich Mimori, solange das Spiel geöffnet ist.</p>
-<div class="settingsButtons"><button id="pushToggle" class="secondary" aria-pressed="false">🔕 Erinnerungen aus</button><button id="pushTest" class="secondary" disabled>🔔 Test</button></div>
-<p class="footnote">Erinnerungen zu Hunger, Müdigkeit, Stimmung und Pflege. Ruhezeit von 22 bis 8 Uhr. Sie funktionieren während die Browserseite oder installierte PWA läuft; bei vollständig geschlossener Anwendung gibt es keine Hintergrundmeldungen.</p>
-<div id="help" hidden><b>So funktioniert's:</b> Dein Wesen braucht Futter, Aufmerksamkeit, Schlaf und Pflege. Auch wenn du nicht spielst, vergeht Zeit. Die Spielhalle bringt Sterne und Belohnungen. Toilette und Aufräumen verhindern Krankheiten; bei Krankheit kannst du Medizin geben. Mimori schläft nur bei ausgeschaltetem Licht richtig erholsam. Mit Erfahrung wächst Mimori zum Sternenwesen. Du kannst alles kostenlos und ohne Anmeldung spielen.<p><button id="helpClose" class="secondary">Schließen</button></p></div>
-</section>
-<section class="panel cloudSection"><details id="cloudDetails" open><summary>☁ Google-Speicher &amp; Spielstand</summary>
-<p>Dein Mimori bleibt immer lokal gespeichert. Optional mit Google anmelden und auf deinen Geräten synchronisieren – wie bei den anderen EasyGames-Spielen.</p>
-<div id="cloudMount"></div></details></section>
-</div></div></div>
-<div id="worldOverlay" hidden role="dialog" aria-modal="true" aria-label="Mimori-Wohnwelt und Familie">
-<div class="worldPanel">
-<div class="worldHead"><h2>🏡 Unser Mimori-Zuhause</h2><button id="worldClose" aria-label="Wohnwelt schließen">✕ Schließen</button></div>
-<section><h3>🗺️ 3D-Räume</h3><p>Die ersten fünf Räume sind kostenlos. Weitere Räume kannst du mit erspielten Sternen freischalten.</p>
-<div id="roomTiles" class="worldRoomGrid"></div></section>
-<section><h3>🪴 Einrichtung für dieses Zimmer</h3><p>Gekaufte Deko erscheint direkt als 3D-Möbelstück im ausgewählten Raum.</p>
-<div id="decorTiles" class="worldRoomGrid"></div></section>
-<section><h3>💞 Deine Mimori-Familie</h3><p>Jedes Wesen hat eigene Bedürfnisse, Fellfarbe und Erscheinungsvariante. Bis zu vier Bewohner – ein Mimori mit bis zu drei Partnern.</p>
-<div id="familyCards" class="worldFamilyCards"></div><div id="familyStatus"></div>
-<div class="familyQuick">
-<button class="worldBtn" data-family-care="feed">🍓 Alle füttern</button>
-<button class="worldBtn" data-family-care="wash">🫧 Alle baden</button>
-<button class="worldBtn" data-family-care="cleanup">🧹 Alle säubern</button>
-<button class="worldBtn" data-family-care="medicine">💊 Alle heilen</button>
-<button class="worldBtn" data-family-care="cuddle">💗 Alle kuscheln</button>
-<button class="worldBtn" data-family-care="toilet">🚽 Alle aufs Klo</button>
-</div></section>
-<section><h3>🐣 Neuen Partner kennenlernen</h3><div class="homeControlRow">
-<label>Name<input id="newPetName" maxlength="18" value="Mimi" autocomplete="off"></label>
-<label>Art<select id="newPetSpecies"><option value="0">Fluffi</option><option value="1">Nubbi</option><option value="2">Foxi</option><option value="3">Drachi</option></select></label>
-<label>Aussehen<select id="newPetAppearance"><option value="0">Männlich</option><option value="1">Weiblich</option><option value="2">Divers</option></select></label>
-</div><button id="addPet" class="worldBtn primary" style="margin-top:10px">➕ Mimori aufnehmen</button></section>
-<section><h3>💍 Liebe, Beziehung & Hochzeit</h3><p>Wähle bis zu drei Partner. Jede Kombination ist willkommen. Verabredungen stärken die Verbindung; ab 60 Herzen könnt ihr heiraten.</p>
-<div id="partnerChoices" class="partnerList"></div>
-<div class="homeControlRow"><button id="datePartners" class="worldBtn">💗 Verabreden</button>
-<button id="marryPartners" class="worldBtn primary">💍 Hochzeit feiern</button>
-<button id="familyParty" class="worldBtn">🎉 Familienfest</button></div>
-<p id="weddingResult" aria-live="polite"></p></section>
-<section id="radioSection"><h3>📻 Fest eingebautes Wohnzimmer-Radio</h3><div id="mimoriRadio"></div></section>
-</div></div>
-<script src="../vendor/three-r128.min.js"></script><script src="./model.js"></script><script src="./household.js"></script><script src="./rooms3d.js"></script><script src="./radio.js"></script><script src="./sound.js"></script><script src="./fallback.js"></script><script src="./game.js"></script><script src="./arcade.js"></script><script src="./scene-ui.js"></script>
-<script src="../cloud/anmacha-cloud.js" data-game="mimori" data-prefix="easygames.mimori.v1" data-mount="#cloudMount" data-hint="Mit Google anmelden und Mimori auf allen Geräten weiterpflegen." defer></script>
+<script src="./model.js"></script><script src="./household.js"></script><script src="./radio.js"></script><script src="./fallback.js"></script>
+<script type="module" src="./js/game.js"></script>
+<script src="./tiktok.js"></script>
+<script src="../cloud/anmacha-cloud.js" data-game="mimori" data-prefix="easygames.mimori.v1" data-mount="#cloudMount" data-hint="Mit Google anmelden und dein Mimori auf allen Geräten weiterpflegen." defer></script>
 <script>if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
-<script src="../gamepad.js" data-pad-labels="dpad=Auswählen; a=Bestätigen; b=Zurück" defer></script>
+<script src="../gamepad.js" data-pad-labels="dpad=Auswählen; a=Bestätigen; b=Zurück; x=Springen; lb=Voriger Raum; rb=Nächster Raum; start=PfotenPhone" defer></script>
 <script src="../egstat.js" defer></script>
 </body></html>
