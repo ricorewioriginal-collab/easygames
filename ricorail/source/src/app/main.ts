@@ -10,13 +10,16 @@ import { Network } from '../railway/network';
 import type { NetworkDef } from '../railway/schema';
 import type { Weather, WeatherKind, Assist } from '../operations/world';
 import { FORM, FORMATIONS } from '../trains/stock';
-import { Game } from './game';
+import { Game, qualityOf } from './game';
+import { loadSurfaces } from '../engine/world/surfaces';
 import { TrackEditor } from '../editor/editor';
 import { t, setLang } from '../i18n/strings';
 import * as Ty from '../modes/tycoon';
 import { startPadNav } from '../ui/padnav';
 import { startInputHints, HINT_CSS } from '../ui/inputhint';
 import { KidsGame, KIDS_TRAINS, KIDS_CSS, type KidsTrain } from '../modes/kids';
+import { KIDS_LINES, KIDS_DRIVE_CSS, type KidsLine } from '../modes/kidsdrive';
+import { icon } from '../ui/icons';
 import { BRAND, BRAND_SUB, BRAND_FULL, SLOGAN } from './brand';
 
 type Mode = 'drive' | 'box' | 'world';
@@ -27,11 +30,13 @@ interface RunCfg {
   conductor?: boolean;
   /** Zuschauen: Kinomodus (Kameras und Züge wechseln automatisch) */
   cinema?: boolean;
+  /** Kindermodus */
+  kids?: (stars: number) => void;
   /** Rückkehr nach der Fahrt */
   back: () => void;
 }
 
-const VERSION = '1.0.0';
+const VERSION = '2.0.0';
 const WEATHER: Record<WeatherKind, string> = { clear: 'Sonnig', cloudy: 'Bewölkt', rain: 'Regen', storm: 'Gewitter', snow: 'Schnee', fog: 'Nebel' };
 const SEASON: Record<Weather['season'], string> = { spring: 'Frühling', summer: 'Sommer', autumn: 'Herbst', winter: 'Winter' };
 const ASSIST: Record<Assist, string> = { easy: 'Leicht (Bremsassistent hält vor Halt)', standard: 'Normal (Geschwindigkeitsüberwachung)', expert: 'Experte (zusätzlich PZB-Spielmodell)' };
@@ -49,7 +54,7 @@ const S = (): Settings => store.active.settings;
 
 // ------------------------------------------------------------------ Start
 async function boot() {
-  const st = document.createElement('style'); st.textContent = CSS + KIDS_CSS + HINT_CSS; document.head.appendChild(st);
+  const st = document.createElement('style'); st.textContent = CSS + KIDS_CSS + KIDS_DRIVE_CSS + HINT_CSS; document.head.appendChild(st);
   canvas = document.getElementById('scene') as HTMLCanvasElement ?? document.body.appendChild(h('canvas', { id: 'scene' }));
   ui = document.getElementById('ui') ?? document.body.appendChild(h('div', { id: 'ui' }));
   const load = h('div', { class: 'loading' }, h('div', { class: 'logo', style: 'font-size:1.6em' }, BRAND, ' ', h('b', null, BRAND_SUB)), h('div', { class: 'muted' }, 'Lade …'));
@@ -64,6 +69,7 @@ async function boot() {
   if (store.notice) toast(store.notice, 'warn', 6000);
   if (store.lastError) toast(store.lastError, 'warn', 6000);
   startPadNav(); startInputHints();
+  if (location.search.includes('debug')) (window as unknown as { rrSettings?: Settings }).rrSettings = S(); // nur für Tests
   menu();
 }
 
@@ -108,56 +114,82 @@ const ROUTE_TAG = (id: string) => { const r = ROUTE.get(id)!; return h('span', {
 
 // ------------------------------------------------------------------ Hauptmenü
 /** Große Kachel mit Symbol, Titel und Unterzeile */
-const tile = (icon: string, label: string, sub: string, on: () => void, cls = '') =>
-  btn([h('span', { class: 'ti' }, icon), h('span', null, h('b', null, label), h('small', null, sub))] as unknown as HTMLElement, on, `btn tile ${cls}`);
+const tile = (ic: string, label: string, sub: string, on: () => void, cls = '') =>
+  btn([h('span', { class: 'ti' }, icon(ic, 26) as unknown as HTMLElement), h('span', null, h('b', null, label), h('small', null, sub))] as unknown as HTMLElement, on, `btn tile ${cls}`);
+/** Bildkarte: Titel und Unterzeile auf einem Bild aus dem Spiel */
+const pic = (img: string, label: string, sub: string, on: () => void, cls = '', extra: HTMLElement | null = null) =>
+  btn([h('img', { src: `./assets/ui/${img}.webp`, alt: '', loading: 'lazy' }), h('span', { class: 'pt' }, h('b', null, label), h('small', null, sub)), extra] as unknown as HTMLElement, on, `btn pic ${cls}`);
 /** Text ohne führendes Symbol („🚆 Freies Fahren“ → „Freies Fahren“) */
-const bare = (s: string) => s.replace(/^[^\p{L}]+/u, '');
+const bare = (s: string) => s.replace(/^[^A-Za-zÄÖÜäöü]+/, '');
+const small = (ic: string, label: string, on: () => void, cls = '') => btn([icon(ic, 19) as unknown as HTMLElement, label] as unknown as HTMLElement, on, `btn small ib ${cls}`);
 
+/** Startseite: Normalmodus oder Kindermodus, dazu Schnellstart */
 function menu() {
-  const p = P();
-  const rank = RANKS[p.career.rank]?.name ?? '';
-  const last = p.resume as RunStub | null;
+  const last = P().resume as RunStub | null;
   const quick = quickPick();
   screen(
-    h('div', { class: 'hero' },
-      h('div', { class: 'row' }, h('h1', { class: 'logo' }, BRAND, ' ', h('b', null, BRAND_SUB)), h('span', { class: 'spacer' }),
-        btn(`👤 ${p.name}`, profiles, 'btn small', { title: t('profile') })),
-      h('p', { class: 'sub' }, SLOGAN),
-      h('p', { class: 'small muted' }, `${rank} · ${p.career.xp} Erfahrung`)),
-    h('div', { class: 'menu2' },
-      quick ? btn([h('span', { class: 'ti' }, '▶'), h('span', null, h('b', null, 'Jetzt fahren'), h('small', null, `Sofort los: ${quick.title}`))] as unknown as HTMLElement, () => quickStart(quick), 'btn tile primary big') : null,
-      last ? tile('⟲', bare(t('continue')), last.title, () => resume(last), 'big') : null,
-      h('div', { class: 'tiles' },
-        tile('🚆', 'Fahren', 'Frei, nach Fahrplan, Güter', driveMenu),
-        quick ? tile('🎫', 'Schaffner', 'Zug fährt selbst – du kontrollierst Fahrkarten', () => quickStart(quick, true)) : null,
-        tile('🎓', bare(t('career')), t('careerSub'), career),
-        tile('📋', 'Aufgaben', t('scenariosSub'), () => scenarioList(null, t('scenarios'))),
-        tile('🚦', bare(t('box')), t('boxSub'), boxMenu),
-        tile('🏢', bare(t('tycoon')), t('tycoonSub'), tycoon),
-        tile('🌍', 'Zuschauen', 'Züge beobachten, Kameras, Zeitraffer', worldMenu),
-        tile('🧸', 'Kinderbahn', 'Spielzeugzüge für Kinder: Tiere zum Bahnhof fahren', kidsMenu),
-        tile('✏️', 'Editor', t('editorSub'), editor),
-        tile('🌐', 'Online', 'in Entwicklung', () => toast('Online-Modus ist in Entwicklung und noch nicht verfügbar.'), 'dis')),
-      h('div', { class: 'row foot' }, btn(t('settings'), () => settingsScreen(menu), 'btn small'), btn(t('manual'), manual, 'btn small'), btn(t('credits'), credits, 'btn small'), btn(t('back'), backToEasygames, 'btn small ghost'))),
+    h('div', { class: 'home' },
+      h('div', { class: 'row' }, h('h1', { class: 'logo' }, BRAND, h('b', null, BRAND_SUB)), h('span', { class: 'spacer' }), small('user', P().name, profiles)),
+      h('div', { class: 'modes' },
+        pic('mode-normal', 'Normalmodus', 'Echter Fahrdienst: Signale, Fahrplan, Karriere, Güter, Stellwerk', normalMenu, 'mode'),
+        pic('mode-kinder', 'Kindermodus', 'Ein großer Knopf: losfahren, anhalten, Sterne sammeln', kidsMenu, 'mode')),
+      h('div', { class: 'menu2' },
+        quick ? tile('play', 'Jetzt fahren', `Sofort los: ${quick.title}`, () => quickStart(quick), 'primary big') : null,
+        last ? tile('back', bare(t('continue')), last.title, () => resume(last), 'big') : null),
+      h('div', { class: 'row foot' }, small('gear', bare(t('settings')), () => settingsScreen(menu)), small('book', bare(t('manual')), manual), small('info', bare(t('credits')), credits), small('back', bare(t('back')), backToEasygames, 'ghost'))),
     h('p', { class: 'notice' }, `Version ${VERSION} · Simulation, kein offizielles Produkt der Deutschen Bahn. Reale Strecken sind vereinfacht nachgebildet. Sicherungssysteme sind Spielmodelle, nicht zertifiziert und nicht sicherheitsrelevant. Kostenlos, keine In-App-Käufe.`),
-  );
+  ).classList.add('homebg');
+}
+
+/** Normalmodus: alle Spielarten */
+function normalMenu() {
+  const p = P(), quick = quickPick();
+  screen(header('Normalmodus'),
+    h('p', { class: 'muted' }, `${RANKS[p.career.rank]?.name ?? ''} · ${p.career.xp} Erfahrung · ${SCENARIOS.filter((s) => p.scenarios[s.id]?.done).length} von ${SCENARIOS.length} Aufgaben geschafft`),
+    h('div', { class: 'tiles' },
+      tile('train', 'Fahren', 'Frei, nach Fahrplan, Güter', driveMenu),
+      tile('cap', bare(t('career')), t('careerSub'), career),
+      tile('list', 'Aufgaben', t('scenariosSub'), () => scenarioList(null, t('scenarios'), normalMenu)),
+      quick ? tile('ticket', 'Schaffner', 'Zug fährt selbst – du kontrollierst Fahrkarten', () => quickStart(quick, true)) : null,
+      tile('signal', bare(t('box')), t('boxSub'), boxMenu),
+      tile('company', bare(t('tycoon')), t('tycoonSub'), tycoon),
+      tile('camera', 'Zuschauen', 'Züge beobachten, Kameras, Zeitraffer', worldMenu),
+      tile('pencil', 'Editor', t('editorSub'), editor),
+      tile('globe', 'Online', 'in Entwicklung', () => toast('Online-Modus ist in Entwicklung und noch nicht verfügbar.'), 'dis')));
 }
 
 /** Untermenü „Fahren“ */
 function driveMenu() {
-  screen(header('Fahren'),
+  screen(header('Fahren', normalMenu),
     h('div', { class: 'tiles' },
-      tile('🚆', bare(t('free')), t('freeSub'), freeDrive),
-      tile('🕒', bare(t('timetable')), t('timetableSub'), timetableRun),
-      tile('📦', bare(t('freight')), t('freightSub'), () => scenarioList(['freight', 'shunt'], t('freight'))),
-      tile('🎲', 'Zufallsdienst', 'Überraschungsfahrt: Strecke, Linie, Uhrzeit und Wetter', () => dutyStart(dutyPick(Math.random), driveMenu)),
-      tile('📅', 'Tagesdienst', dailyLabel(), () => dutyStart(dutyPick(seeded(dayKey())), driveMenu))));
+      tile('train', bare(t('free')), t('freeSub'), freeDrive),
+      tile('clock', bare(t('timetable')), t('timetableSub'), timetableRun),
+      tile('box', bare(t('freight')), t('freightSub'), () => scenarioList(['freight', 'shunt'], t('freight'), driveMenu)),
+      tile('dice', 'Zufallsdienst', 'Überraschungsfahrt: Strecke, Linie, Uhrzeit und Wetter', () => dutyStart(dutyPick(Math.random), driveMenu)),
+      tile('cal', 'Tagesdienst', dailyLabel(), () => dutyStart(dutyPick(seeded(dayKey())), driveMenu))));
 }
 
-// ------------------------------------------------------------------ Kinderbahn (eigener Kinder-Spielmodus)
+// ------------------------------------------------------------------ Kindermodus: echte Züge mit einem Knopf, dazu die Spielzeugbahn
+const kidStars = () => { const p = P() as Profile & { kids?: Record<string, number> }; return p.kids && typeof p.kids === 'object' ? p.kids : (p.kids = {}); };
 function kidsMenu() {
-  screen(header('🧸 Kinderbahn'),
-    h('p', { class: 'muted' }, 'Such dir einen Zug aus! Fahre die Tiere zu ihrem Bahnhof und sammle Sterne. Ganz einfach: ▶ losfahren, ⏸ anhalten.'),
+  const best = kidStars();
+  screen(header('Kindermodus'),
+    h('p', { class: 'kidq' }, 'Welchen Zug möchtest du fahren?'),
+    h('div', { class: 'pics' }, ...KIDS_LINES.map((k) => pic(`zug-${k.id}`, k.name, k.sub, () => kidsStart(k), '', best[k.id] ? h('span', { class: 'pst', 'aria-label': `${best[k.id]} Sterne` }, icon('star', 18) as unknown as HTMLElement, String(best[k.id])) : null)),
+      pic('zug-toy', 'Spielzeugbahn', 'Tiere zum Bahnhof fahren', toyMenu)));
+}
+function kidsStart(k: KidsLine) {
+  try {
+    const L = LINES[k.route].find((l) => l.id === k.line)!;
+    const dep = nextDeparture(netOf(k.route), L, false, (k.hour ?? 10) * 3600).stops[0].dep ?? (k.hour ?? 10) * 3600;
+    void run({ title: `${k.name}: ${k.sub}`, routeId: k.route, time: Math.max(0, dep - 40), weather: { kind: k.weather ?? 'clear', season: k.season ?? 'summer', wind: 2 }, assist: 'easy', traffic: 0.5,
+      player: { kind: 'service', line: k.line, dep, form: k.form, from: k.from, to: k.to, wait: 40 }, mode: 'drive', allowFreeCam: false, back: kidsMenu,
+      kids: (n) => { const b = kidStars(); b[k.id] = Math.max(b[k.id] ?? 0, n); save(); } });
+  } catch (e) { console.error(e); toast('Diese Fahrt geht gerade nicht.', 'warn'); }
+}
+function toyMenu() {
+  screen(header('Spielzeugbahn', kidsMenu),
+    h('p', { class: 'muted' }, 'Such dir einen Zug aus! Fahre die Tiere zu ihrem Bahnhof und sammle Sterne.'),
     h('div', { class: 'ktiles' }, ...KIDS_TRAINS.map((k) => btn([h('span', null, k.icon), k.name] as unknown as HTMLElement, () => void kidsRun(k), 'btn'))),
     h('p', { class: 'notice' }, 'Spielzeug-3D-Modelle: Train Kit, City Kit (Suburban) und Nature Kit von Kenney (www.kenney.nl), Lizenz CC0 1.0.'));
 }
@@ -167,7 +199,7 @@ async function kidsRun(k: KidsTrain) {
   const bar = h('i');
   const load = h('div', { class: 'loading', role: 'progressbar', 'aria-label': 'Ladefortschritt' }, h('div', { class: 'logo', style: 'font-size:1.6em' }, `${k.icon} ${k.name}`), h('div', { class: 'bar' }, bar), h('div', { class: 'muted' }, 'Die Spielzeugbahn wird aufgebaut …'));
   ui.appendChild(load);
-  const g = new KidsGame(canvas, ui, audio, k, kidsMenu);
+  const g = new KidsGame(canvas, ui, audio, k, toyMenu);
   try {
     await g.load((f) => { bar.style.width = `${Math.round(f * 100)}%`; });
     load.remove();
@@ -175,7 +207,7 @@ async function kidsRun(k: KidsTrain) {
   } catch (e) {
     console.error(e); load.remove(); g.dispose();
     await dialog('Kinderbahn konnte nicht starten', 'Die Spielzeug-Modelle wurden nicht geladen. Bitte Internetverbindung prüfen und nochmal versuchen.', ['Zurück']);
-    kidsMenu();
+    toyMenu();
   }
 }
 
@@ -211,21 +243,21 @@ function dutyStart(d: Duty | null, back: () => void) {
     { title: d.title, kind: 'service', routeId: d.route, time: start, weather: d.weather, assist, traffic: 1, player });
 }
 
-/** Schnellstart: erste Nahverkehrslinie der ersten Strecke, nächste Abfahrt ab 8 Uhr */
+/** Schnellstart: Regionalexpress Köln – Koblenz, nächste Abfahrt ab 8 Uhr (viele Halte, große Halle) */
 function quickPick(): { route: string; line: string; dep: number; title: string } | null {
   try {
-    const route = ROUTES[0].id;
+    const route = ROUTE.has('d3') ? 'd3' : ROUTES[0].id;
     const lines = (LINES[route] ?? []).filter((l) => l.kind !== 'GZ');
-    const L = lines.find((l) => ['RB', 'RE', 'S'].includes(l.kind)) ?? lines[0];
+    const L = lines.find((l) => l.kind === 'RE') ?? lines.find((l) => ['RB', 'S'].includes(l.kind)) ?? lines[0];
     if (!L) return null;
     const dep = nextDeparture(netOf(route), L, false, 8 * 3600).stops[0].dep ?? 8 * 3600;
     return { route, line: L.id, dep, title: `${L.name} ab ${hhmm(dep)}` };
   } catch { return null; }
 }
 function quickStart(q: { route: string; line: string; dep: number; title: string }, conductor = false) {
-  const player: PlayerSpec = { kind: 'service', line: q.line, back: false, dep: q.dep };
+  const player: PlayerSpec = { kind: 'service', line: q.line, back: false, dep: q.dep, wait: 40 };
   const weather: Weather = { kind: 'clear', season: 'summer', wind: 3 };
-  const start = Math.max(0, q.dep - 45); // kurz vor der Abfahrt: Fahrstraße wird gleich gestellt
+  const start = Math.max(0, q.dep - 40); // kurz vor der Abfahrt: Fahrstraße wird gleich gestellt
   void run({ title: q.title, routeId: q.route, time: start, weather, assist: 'easy', traffic: 1, player, mode: 'drive', allowFreeCam: false, back: menu, scenario: serviceScenario(q.route, q.title), conductor },
     { title: q.title, kind: 'service', routeId: q.route, time: start, weather, assist: 'easy', traffic: 1, player });
 }
@@ -435,7 +467,7 @@ function career() {
   const prev = RANKS[c.rank].xp;
   const f = next ? Math.min(1, (c.xp - prev) / (next.xp - prev)) : 1;
   const avail = SCENARIOS.filter((s) => (s.rank ?? 0) <= c.rank && !s.exam && !p.scenarios[s.id]?.done).slice(0, 6);
-  screen(header(t('career')),
+  screen(header(t('career'), normalMenu),
     h('div', { class: 'panel', style: 'max-width:none' },
       h('h3', null, RANKS[c.rank].name), h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(f * 100)}%` })),
       h('p', { class: 'small muted' }, next ? `${c.xp} / ${next.xp} Erfahrung bis „${next.name}“${exam ? ` · Prüfung: ${examDone ? 'bestanden ✔' : examSc?.title ?? exam}` : ''}` : `${c.xp} Erfahrung – höchster Rang erreicht`),
@@ -474,7 +506,7 @@ function boxMenu() {
           { title, kind: 'box', routeId: route, time, weather, assist, traffic, player: { kind: 'box' }, boxArea: [st] });
       }, 'btn primary')));
   };
-  screen(header(t('box')), body);
+  screen(header(t('box'), normalMenu), body);
   draw();
 }
 
@@ -495,7 +527,7 @@ function worldMenu(preset?: string) {
           { title, kind: 'world', routeId: route, time, weather, assist, traffic, player: { kind: 'none' } });
       }, 'btn primary')));
   };
-  screen(header(t('world')), body);
+  screen(header(t('world'), normalMenu), body);
   draw();
 }
 
@@ -510,7 +542,7 @@ function tycoon() {
   const days = (n: number) => { let rev = 0, cost = 0; const notes: string[] = []; for (let i = 0; i < n; i++) { const l = Ty.simulateDay(co, info); rev += l.revenue; cost += l.cost; if (l.note) notes.push(l.note); } p.company = co; save(); toast(`${n} Tag(e): Einnahmen ${Ty.money(rev)}, Kosten ${Ty.money(cost)}${notes.length ? ' · ' + notes[notes.length - 1] : ''}`, rev >= cost ? 'info' : 'warn', 6000); tycoon(); };
   const lineOpts = (form: string): [string, string][] => [['', '— im Depot —'], ...co.routes.flatMap((r) => (LINES[r] ?? []).filter((l) => !Ty.canServe(FORM.get(form)!, r, l)).map((l) => [`${r}:${l.id}`, `${ROUTE.get(r)!.name.split(' – ')[0]}: ${l.name}`] as [string, string]))];
   const last = co.log[co.log.length - 1];
-  screen(header(t('tycoon')),
+  screen(header(t('tycoon'), normalMenu),
     h('div', { class: 'panel', style: 'max-width:none' },
       h('div', { class: 'row' }, h('b', null, co.name), h('span', { class: 'spacer' }), h('span', null, `Tag ${co.day}`), h('span', null, `Kasse ${Ty.money(co.money)}`), h('span', null, `Ruf ${Math.round(co.rep)} %`)),
       last ? h('p', { class: 'small muted' }, `Letzter Tag: Einnahmen ${Ty.money(last.revenue)}, Kosten ${Ty.money(last.cost)}, ${last.pax.toLocaleString('de-DE')} Fahrgäste, ${last.tons.toLocaleString('de-DE')} t Güter`) : h('p', { class: 'small muted' }, 'Kaufe einen Zug, weise ihm eine Linie zu und simuliere dann Betriebstage.'),
@@ -540,7 +572,7 @@ function editor(def?: NetworkDef) {
   editorInst?.dispose();
   editorInst = new TrackEditor(host, {
     store,
-    onClose: () => { editorInst?.dispose(); editorInst = null; menu(); },
+    onClose: () => { editorInst?.dispose(); editorInst = null; normalMenu(); },
     onTestDrive: (d) => {
       const copy: NetworkDef = JSON.parse(JSON.stringify(d));
       editorInst?.dispose(); editorInst = null;
@@ -594,8 +626,9 @@ function overlayScreen(...kids: (HTMLElement | string | null | false)[]) {
 function manual() {
   const sec = (title: string, ...p: string[]) => h('div', { class: 'panel', style: 'max-width:none;margin-bottom:10px' }, h('h3', null, title), ...p.map((x) => h('p', null, x)));
   screen(header(t('manual')),
-    sec('Erste Fahrt', 'Wähle „Freies Fahren“ oder eine Fahrplanfahrt. Richtungswender nach vorn (R), Bremse lösen (Q), dann Fahrhebel nach vorn (W). Bremsen mit S (Hebel zurück) oder E (Führerbremsventil). Auf dem Handy ziehst du den Hebel am Bildschirmrand.',
-      'Halte an jedem Bahnsteig, gib die Türen auf der Bahnsteigseite frei (T) und schließe sie vor der Abfahrt (⇧T). Die Uhr und dein Fahrplan stehen oben rechts.'),
+    sec('Kindermodus', 'Zug aussuchen und den großen Knopf drücken: Türen auf, Türen zu, Los und Halt. Der Zug achtet selbst auf Tempo und Signale. Sterne gibt es für Türen, rechtzeitiges Halten und Hupen.'),
+    sec('Erste Fahrt', '„Jetzt fahren“ startet sofort. In der einfachen Bedienung reicht der Hebel: nach oben fahren, nach unten bremsen. Der Fahrassistent oben in der Mitte sagt dir den nächsten Schritt. AFB (D) hält das erlaubte Tempo.', 'Realistische Bedienung: Richtungswender nach vorn (R), Bremse lösen (Q), dann Fahrhebel nach vorn (W). Bremsen mit S (Hebel zurück) oder E (Führerbremsventil). Auf dem Handy ziehst du den Hebel am Bildschirmrand.',
+      'Halte an jedem Bahnsteig, gib die Türen auf der Bahnsteigseite frei (T) und schließe sie vor der Abfahrt (⇧T). Der nächste Halt steht oben in der Mitte, Antippen zeigt den Fahrplan.'),
     sec('Signale und Zugsicherung', 'Rot heißt Halt, Gelb kündigt Halt oder eine Langsamfahrt an, Grün heißt Fahrt. Die PZB-Nachbildung verlangt am Vorsignal eine Wachsam-Bestätigung (V); sonst bremst der Zug zwangsweise. Die Sifa will regelmäßig bestätigt werden.',
       'Bei einer Signalstörung kannst du im Stillstand vor dem Signal das Ersatzsignal anfordern (Z). Danach gilt bis zum nächsten Signal höchstens 40 km/h.',
       'Alle Sicherungssysteme sind vereinfachte Spielmodelle, nicht zertifiziert und nicht sicherheitsrelevant.'),
@@ -612,19 +645,19 @@ function credits() {
       h('p', null, h('b', null, BRAND_FULL), ` ${VERSION} – ein Easygames-Spiel.`),
       h('p', null, 'Alle Fahrzeuge, Führerstände, Landschaften, Geräusche und Ansagen sind eigene, prozedural erzeugte Inhalte. Es wurden keine Modelle, Logos, Ansagen, Geräusche oder Karten kommerzieller Simulatoren oder Bahnunternehmen übernommen.'),
       h('p', null, 'Die realen Strecken sind vereinfacht nachgebildet: Bahnhofsnamen und ungefähre Lage sind öffentlich bekannte geografische Fakten; Gleispläne, Signale, Höhen und Fahrpläne sind frei gestaltet.'),
-      h('p', null, 'Kinderbahn: Spielzeug-3D-Modelle (Train Kit, City Kit Suburban, Nature Kit) von Kenney – www.kenney.nl – Lizenz CC0 1.0. Nur im Kinder-Modus verwendet.'),
+      h('p', null, 'Spielzeugbahn: Spielzeug-3D-Modelle (Train Kit, City Kit Suburban, Nature Kit) von Kenney – www.kenney.nl – Lizenz CC0 1.0. Nur in der Spielzeugbahn verwendet.'),
       h('p', null, 'Verwendete Software: three.js (MIT-Lizenz, © three.js authors). Gebaut mit TypeScript und esbuild.'),
       h('p', { class: 'notice' }, 'Simulation, kein offizielles Produkt der Deutschen Bahn oder anderer Eisenbahnunternehmen. Fahrzeugnamen sind Fantasienamen.')));
 }
 
 // ------------------------------------------------------------------ Fahrt starten
 async function run(cfg: RunCfg, stub?: RunStub) {
-  if (stub) { P().resume = stub; save(); }
+  if (stub && !cfg.kids) { P().resume = stub; save(); }
   clear(ui); canvas.style.visibility = 'visible';
   const bar = h('i');
   const label = h('div', { class: 'muted' }, 'Strecke wird aufgebaut …');
   const load = h('div', { class: 'loading', role: 'progressbar', 'aria-label': 'Ladefortschritt' }, h('div', { class: 'logo', style: 'font-size:1.3em' }, cfg.title), h('div', { class: 'bar' }, bar), label,
-    h('div', { class: 'small muted', style: 'max-width:80vw;text-align:center' }, tip()));
+    h('div', { class: 'small muted', style: 'max-width:80vw;text-align:center' }, cfg.kids ? 'Gleich geht es los!' : tip()));
   ui.appendChild(load);
   const prog = (f: number, txt?: string) => { bar.style.width = `${Math.round(f * 100)}%`; if (txt) label.textContent = txt; };
   const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
@@ -639,20 +672,21 @@ async function run(cfg: RunCfg, stub?: RunStub) {
       const p = s.spawnPlayer();
       if (!p) throw new Error('Der Zug konnte nicht aufgegleist werden (Gleis belegt oder Start ungültig). Bitte anderen Start oder andere Uhrzeit wählen.');
     }
-    prog(0.6, 'Landschaft wird erzeugt …');
+    prog(0.55, 'Landschaft wird erzeugt …');
+    await loadSurfaces(qualityOf(S()).tex, (f) => prog(0.55 + 0.05 * f));
     await frame();
     const g = new Game(canvas, ui, s, {
       settings: S(), audio,
       exit: (res, again) => finish(cfg, s, res, again),
       openSettings: (onClose) => settingsScreen(() => { document.querySelectorAll('.screen.clear').forEach((e) => e.remove()); onClose(); }, true),
-    }, { title: cfg.title, mode: cfg.mode, allowFreeCam: cfg.allowFreeCam, cinema: cfg.cinema });
+    }, { title: cfg.title, mode: cfg.mode, allowFreeCam: cfg.allowFreeCam, cinema: cfg.cinema, kids: cfg.kids });
     game = g;
     if (location.search.includes('debug')) (window as unknown as { rrGame?: Game }).rrGame = g; // nur für Tests
     for (let i = 0; i < 60; i++) { const pr = g.warmup(3); prog(0.6 + 0.4 * pr); await frame(); if (pr >= 0.999) break; }
     load.remove();
     g.start();
     if (cfg.conductor) g.setConductor(true);
-    if (cfg.mode === 'drive' && !matchMedia('(pointer: coarse)').matches) toast('F1 = Hilfe & Tasten · Esc = Pause', 'info', 5000);
+    if (cfg.mode === 'drive' && !cfg.kids && !matchMedia('(pointer: coarse)').matches) toast('F1 = Hilfe & Tasten · Esc = Pause', 'info', 5000);
   } catch (e) {
     console.error(e);
     load.remove(); game?.dispose(); game = null;

@@ -52,7 +52,9 @@ interface MO { color?: number; map?: THREE.Texture | null; rough?: number; metal
 function makeMat(q: Q, o: MO): THREE.Material {
   const base = { color: o.color ?? 0xffffff, map: o.map ?? null, transparent: !!o.transparent, opacity: o.opacity ?? 1, side: o.side ?? THREE.FrontSide, depthWrite: o.depthWrite ?? true };
   if (o.basic) return new THREE.MeshBasicMaterial(base);
-  const em = { emissive: o.emissive ?? 0, emissiveIntensity: o.ei ?? 1, emissiveMap: o.emap ? o.map ?? null : null };
+  // etwas Eigenlicht: ersetzt das Streulicht im Führerstand, damit Pult und Wände im Schatten nicht absaufen
+  const lift = o.emissive === undefined && !o.transparent && !o.map;
+  const em = { emissive: lift ? base.color : o.emissive ?? 0, emissiveIntensity: lift ? 0.055 : o.ei ?? 1, emissiveMap: o.emap ? o.map ?? null : null };
   return q === 'low' ? new THREE.MeshLambertMaterial({ ...base, ...em }) : new THREE.MeshStandardMaterial({ ...base, ...em, roughness: o.rough ?? 0.6, metalness: o.metal ?? 0.1 });
 }
 function mat(q: Q, key: string, o: MO): THREE.Material {
@@ -326,7 +328,16 @@ class Kit {
     const g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false, curveSegments: 1 });
     g.translate(0, 0, z0);
     this.add(this.M(c, 0.7, 0.15), g);
-    return this.pan(this.g, xr, yr + 0.002, (z0 + z1) / 2, Math.atan2(yf - yr, xf - xr));
+    const p = this.pan(this.g, xr, yr + 0.002, (z0 + z1) / 2, Math.atan2(yf - yr, xf - xr)), len = Math.hypot(xf - xr, yf - yr), w = z1 - z0;
+    if (w > 0.9) {
+      // Plattenfugen, helle Randleisten und Schrauben gliedern die Fläche
+      const seam = this.M(shade(c, 0.42), 0.9, 0), rim = this.M(shade(c, 1.5), 0.35, 0.35), n = Math.max(2, Math.round(w / 0.52));
+      for (let i = 1; i < n; i++) this.mesh(p, boxG(), seam, len / 2, -0.001, -w / 2 + (w * i) / n, len * 0.96, 0.003, 0.004);
+      for (const e of [-1, 1]) this.mesh(p, boxG(), rim, len / 2, 0.003, e * (w / 2 - 0.006), len, 0.014, 0.012);
+      this.mesh(p, boxG(), rim, len - 0.006, 0.004, 0, 0.012, 0.016, w);
+      if (this.q !== 'low') for (let i = 0; i <= n; i++) for (const x of [0.02, len - 0.03]) this.mesh(p, cylG(6), this.chrome, x, 0.001, -w / 2 + 0.022 + ((w - 0.044) * i) / n, 0.009, 0.004, 0.009);
+    }
+    return p;
   }
   tag(o: THREE.Object3D, id: CabControlId, kind: CabControl['kind'], label?: string) {
     o.traverse((c) => { c.userData.ctl = id; });
@@ -487,7 +498,7 @@ class Kit {
     const L = this.L, f = L.floor, hw = L.hw;
     const wall = mat(this.q, `wall|${L.wall}`, { color: L.wall, rough: 0.8, side: THREE.DoubleSide });
     const trim = this.M(L.trim, 0.5, 0.2);
-    const glass = mat(this.q, 'glass', { color: 0x9fc6d8, transparent: true, opacity: 0.12, rough: 0.05, metal: 0.4, side: THREE.DoubleSide, depthWrite: false });
+    const glass = mat(this.q, 'glass', { color: 0xcfe6ee, transparent: true, opacity: 0.045, rough: 0.05, metal: 0, side: THREE.DoubleSide, depthWrite: false });
     const gb = L.gb, gt = L.gt, xFront = Math.max(gb[0], gt[0]);
     this.box(this.M(L.floorC, 0.9), L.back, xFront, f - 0.05, f, -hw, hw);
     this.box(this.M(L.wall, 0.8), L.back, Math.min(gt[0], xFront) + 0.02, L.roof, L.roof + 0.04, -hw, hw);
@@ -620,7 +631,7 @@ function buildDosto(k: Kit, vmax: number) {
   k.shell({ seat: 0x3b4a5c });
   // flacher Pultteil + ansteigende Instrumententafel
   const p = k.desk(ex + 0.4, 2.62, -1.12, 2.63, -0.95, 0.95, L.desk);
-  const ip = k.desk(-1.12, 2.62, -0.55, 2.71, -0.95, 0.95, L.panel);
+  const ip = k.desk(-1.12, 2.62, -0.62, 2.82, -0.95, 0.95, L.panel);
   k.screen(ip, 0.3, -0.05, 0.4, 0.24, 0.35, drive('std'), sigDrive);
   k.screen(ip, 0.28, 0.5, 0.26, 0.17, 0.35, info('warm', false), sigInfo);
   pzbLamps(k, ip, 0.08, -0.85, 0.07);
@@ -759,7 +770,7 @@ function buildSteam(k: Kit, vmax: number) {
   const L = k.L, f = L.floor, xF = L.gb[0], q = k.q;
   k.shell({ steam: true, seat: undefined });
   const wallM = mat(q, `wall|${L.wall}`, { color: L.wall, rough: 0.8, side: THREE.DoubleSide });
-  const glass = mat(q, 'glass', { color: 0x9fc6d8, transparent: true, opacity: 0.12, rough: 0.05, metal: 0.4, side: THREE.DoubleSide, depthWrite: false });
+  const glass = mat(q, 'glass', { color: 0xcfe6ee, transparent: true, opacity: 0.045, rough: 0.05, metal: 0, side: THREE.DoubleSide, depthWrite: false });
   // Stirnwand mit zwei Fenstern seitlich des Kessels (in der yz-Ebene)
   const sh = new THREE.Shape(); sh.moveTo(-L.hw, f); sh.lineTo(L.hw, f); sh.lineTo(L.hw, L.roof); sh.lineTo(-L.hw, L.roof); sh.closePath();
   for (const s of [1, -1]) {

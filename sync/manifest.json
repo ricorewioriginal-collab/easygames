@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "8d6a1fe9e758",
- "generated": "2026-12-30T06:08:54+00:00",
- "commit": "333b8d8642806823f2b22af1d758d23cf6252734",
+ "version": "9c6b0b9185e4",
+ "generated": "2026-12-30T06:13:46+00:00",
+ "commit": "789373c15d9a74bfe52fc59653b298ac3d5e5206",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15693,8 +15693,8 @@
   },
   {
    "p": "games.js",
-   "s": 55699,
-   "h": "5ea8b05db19c2e8c807841e0df2a6bb4515eb4582f391582cbf5de0b4fef2494"
+   "s": 55856,
+   "h": "c3f994b983b7f30a9d8c50afdf46eadab29a14f8f50974fe5d10d81ff45bbaaa"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -15773,8 +15773,8 @@
   },
   {
    "p": "guides.js",
-   "s": 167929,
-   "h": "b55b3b2ff9e57f0566b0793aa73c51a992848d65145056334b94be89b3a212a4"
+   "s": 168223,
+   "h": "db1f186f216fbb5171b6c52c5f220d8eaae0a564e08de9a8a9d0751b0b258355"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -16093,8 +16093,8 @@
   },
   {
    "p": "guides/ricorail.json",
-   "s": 39727,
-   "h": "7f783c3b9af86f886086932de1c834936afdb106d09c0bf18fd670eedaf6ab2e"
+   "s": 41729,
+   "h": "f15f9733258de420e588d39d7d849f9915e72255017935e2d8c73e5607d94fc9"
   },
   {
    "p": "guides/ricorewi-world.json",
@@ -23772,9 +23772,174 @@
    "h": "2f64db140f523985f29714c6b4e5844b15a0c789b2d486963d7eba3f9b1ac194"
   },
   {
-   "p": "ricorail/assets/ricorail-09ce9c2648.js",
-   "s": 1169927,
-   "h": "09ce9c2648498f0942d814d647c2ea2316c9c1a6c7ac386503f58095f80ac3ae"
+   "p": "ricorail/assets/ricorail-d242d324d3.js",
+   "s": 1293791,
+   "h": "d242d324d392f6a46d65eb947f5fdea95e58d66958d8b967edc6a7d6b3595a26"
+  },
+  {
+   "p": "ricorail/assets/tex/asphalt.webp",
+   "s": 165678,
+   "h": "425c2f35c5377e987ba622d5af9f479f4a52bdda970a2c1bb714340fd1e3570b"
+  },
+  {
+   "p": "ricorail/assets/tex/ballast.webp",
+   "s": 112218,
+   "h": "f91da8d0556ddda1f625efa2a67bfef4171f1f4502bc7133bb1f1366650a5bdd"
+  },
+  {
+   "p": "ricorail/assets/tex/bark.webp",
+   "s": 207874,
+   "h": "39b83a6ae2b4c53b7ab4df4ca2ceddc6826621ea85f2651e8c69b07f66a2de3a"
+  },
+  {
+   "p": "ricorail/assets/tex/bed.webp",
+   "s": 86570,
+   "h": "fe80e826d278ea08609f50b49840cf1137e37fc2706c55aca8c42722ded704ef"
+  },
+  {
+   "p": "ricorail/assets/tex/brick.webp",
+   "s": 51008,
+   "h": "7a2bc24ae2808ac0e906c1a48c18eaf31dfaf4a0ea3665b2430971fab75a4e61"
+  },
+  {
+   "p": "ricorail/assets/tex/cobble.webp",
+   "s": 105482,
+   "h": "829f03f5306d8138c6d1d12cb9af05012fc495fa90cc9be410e40c1676a4577c"
+  },
+  {
+   "p": "ricorail/assets/tex/concrete.webp",
+   "s": 34442,
+   "h": "b6a3832a955f77d883141cbc787aa35ef1933fc3b465ff7799f2ab3dfcbc9fa3"
+  },
+  {
+   "p": "ricorail/assets/tex/crop.webp",
+   "s": 95574,
+   "h": "6aec0e2a267613c46a35dff8b4fcd8d86cbd13b2929875358e1ab58737b2235b"
+  },
+  {
+   "p": "ricorail/assets/tex/dirt.webp",
+   "s": 189340,
+   "h": "36ce37e184bb80c12cd2231d165ad36b8e99af12b357f240e38bfc6eaae0b439"
+  },
+  {
+   "p": "ricorail/assets/tex/forest.webp",
+   "s": 215140,
+   "h": "286d411eb14a1fb5c43e82661e1d9a5d797ea516379ffc8cc54169a4a9b4b69a"
+  },
+  {
+   "p": "ricorail/assets/tex/grass.webp",
+   "s": 225066,
+   "h": "11718f3452e5707c6df920d7d32f38518e5824e7a6fc8998e283bc3bce72b19b"
+  },
+  {
+   "p": "ricorail/assets/tex/metal.webp",
+   "s": 7618,
+   "h": "81783da5c361e49bcfcefcd3168e32164afbcc44b37d896792cdef75a5895f12"
+  },
+  {
+   "p": "ricorail/assets/tex/plaster.webp",
+   "s": 120736,
+   "h": "182d0713f68fcb5ae2b8c52fae2052b91bd083468dff0f06cb028b60c4fcdfe2"
+  },
+  {
+   "p": "ricorail/assets/tex/rock.webp",
+   "s": 163150,
+   "h": "e272e27a5ee4703aa26640681f07f207d3cac62943e590a2e0e24fa0f7737113"
+  },
+  {
+   "p": "ricorail/assets/tex/sand.webp",
+   "s": 169866,
+   "h": "8c02efdf84bf9e158b970dea5920024e92a1823f4455c424c99523eca007d12f"
+  },
+  {
+   "p": "ricorail/assets/tex/slabs.webp",
+   "s": 116752,
+   "h": "329b6c8b0b74df63d334bbb72fe121342b1303ddf255af62c60e559006e2478e"
+  },
+  {
+   "p": "ricorail/assets/tex/snow.webp",
+   "s": 82470,
+   "h": "89b2f019ba2230ad19f668423daeb8de1ca6b96cad89fbea954e2f6714755952"
+  },
+  {
+   "p": "ricorail/assets/tex/tiles.webp",
+   "s": 23202,
+   "h": "a8aa95308f5c6b6ae131bd3ea6019a2029531f7cd333d6df6c4462c90fdd2b96"
+  },
+  {
+   "p": "ricorail/assets/tex/wall.webp",
+   "s": 163866,
+   "h": "eee76d40569b08b5e45905a0660de6fd7071b08bfa942fefc1780c8b46a43a19"
+  },
+  {
+   "p": "ricorail/assets/tex/wood.webp",
+   "s": 37630,
+   "h": "56ce7ca7ac6aee136257138fe9ea8be0c32b6b862fc3ef16d55c04bf98a4c87f"
+  },
+  {
+   "p": "ricorail/assets/ui/home.webp",
+   "s": 172146,
+   "h": "78ab901f183e56ec2ada0ae9cfcfa7a614c6a094517f45e31b441a16dbce07be"
+  },
+  {
+   "p": "ricorail/assets/ui/mode-kinder.webp",
+   "s": 94618,
+   "h": "ec7555093babb4cbb2028fe2bec3b6f24a9d4473ba082e0fcdd4642cd6f977f3"
+  },
+  {
+   "p": "ricorail/assets/ui/mode-normal.webp",
+   "s": 103602,
+   "h": "7b6fc019fa88228ea952b047f900f5f3ffab3df2d2dd3070991a738f75150275"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-coast.webp",
+   "s": 26622,
+   "h": "b083595d8c3cc00b700992ead682a49a2fef1a76d6d600228dd7aa12b5f8df20"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-double.webp",
+   "s": 41272,
+   "h": "9fc288ec9a8d38b78a7a94e3c615335eb25b1676fa5526efc09600033386f467"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-fast.webp",
+   "s": 29678,
+   "h": "98272c3af3f4967fa8d8dd349d115e669706855d773ec29545a4f6cc49966632"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-neon.webp",
+   "s": 21396,
+   "h": "fcbdc95747123076963f31c936c9807f691deae6494c952233a59d723fc83a9a"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-rack.webp",
+   "s": 20878,
+   "h": "ca5175b7da1f048184f9d8079f036e28d9055aceb43589e44d23373bf52b40b4"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-sbahn.webp",
+   "s": 32410,
+   "h": "2716c33026169e56e06fb229e9e250dba0646905ced9245404e18fa1fd8d8f7c"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-steam.webp",
+   "s": 33794,
+   "h": "01226773e1b27b96de0794102bc14bf87ae93d9cf326959fcb83a06a179183b2"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-toy.webp",
+   "s": 9014,
+   "h": "d30234e66ee77124f2c91605ca711f03dbc25696eaf2cd3ca5bebe79392fb922"
+  },
+  {
+   "p": "ricorail/assets/ui/zug-tram.webp",
+   "s": 35570,
+   "h": "9d84c3c66653faa6ec175c63bfb6b17babcb72ff39d0ae2136ede1072816a962"
+  },
+  {
+   "p": "ricorail/card.jpg",
+   "s": 158325,
+   "h": "1911f6140c2b80321ddafbb04d4cbf6a3bd5c5f58bc610e42f8178615f9be929"
   },
   {
    "p": "ricorail/card.svg",
@@ -23814,7 +23979,7 @@
   {
    "p": "ricorail/index.html",
    "s": 3256,
-   "h": "f6a2cbcc239604c4da95aa4e953bede1bf361cb8af23d702a6bd391142e7e821"
+   "h": "696e5c0948c4edf9a349d04ea4d1ced9417bf788d39bb239dc82bcdfab4dfd28"
   },
   {
    "p": "ricorail/manifest.webmanifest",
@@ -23823,13 +23988,13 @@
   },
   {
    "p": "ricorail/sw.js",
-   "s": 1812,
-   "h": "45fa00234cdcb71a854f27c33a7f524ba4047e4bb01e38934219fd58e2f8ead7"
+   "s": 2714,
+   "h": "e897357045f2acb9be138a7f8860949a8d1135ed11eb0fbf605a7421950899a3"
   },
   {
    "p": "ricorail/version.json",
    "s": 74,
-   "h": "926bf773b541bdd26f2c95b619dd54426db9fa7dea3e5885f4984fbd7b98dfcc"
+   "h": "edb86b6319689862430e9095d33d0e2b1ea2c0c13ea155e814730af88d9fac1c"
   },
   {
    "p": "ricorewi-world/assets/cars/compact.glb",
@@ -31893,8 +32058,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244130,
-   "h": "8ef0448461cf308d4ec0c10fe5d39d120b8f6cf426a42ee2c375239031e4e117"
+   "s": 244586,
+   "h": "ca582e1f599aa33e8ed75d3501459b041f59a1773e8d0785b513821f13be1d56"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -35047,6 +35212,11 @@
    "h": "4e86b86e9a756bd391e9c7cbf8f556741bb1901f920025bc5b2a9235e4e4e4be"
   },
   {
+   "p": "thumbs/ricorail.webp",
+   "s": 47968,
+   "h": "de552248f35ab9284e128b38289deb58c8d770a31a911a815f5fb117b59db6f9"
+  },
+  {
    "p": "thumbs/ricorewi-world.webp",
    "s": 90422,
    "h": "efa34e3d444daeba0713046660c56dea3dba5d41dbed12c8415e66b594541826"
@@ -35098,8 +35268,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2071,
-   "h": "c8dfe02982aa88fff9860068386bb3d2e5b71c45c07c019b951071163bf031d0"
+   "s": 2095,
+   "h": "0f990b361b74a438c5a0ac718c3cdd945556c13133f78a0b9ce5be975a7d3075"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

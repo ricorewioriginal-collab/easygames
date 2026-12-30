@@ -5,9 +5,10 @@ import type { Session } from '../modes/session';
 import type { Settings } from '../save/store';
 import type { Action } from '../input/input';
 import { lookahead } from '../operations/lookahead';
-import { Map2D } from './map2d';
 import { h, btn, clear, hhmm, toast } from './dom';
 import { hint, inputMode, padName } from './inputhint';
+import { icon } from './icons';
+import { guide, fmtDist } from './guide';
 
 type Mode = 'drive' | 'box' | 'world';
 
@@ -18,8 +19,6 @@ export class Hud {
   private set: Settings;
   private mode: Mode;
   private acc = 0;
-  private mini: Map2D | null = null;
-  private miniAcc = 0;
   private parts: Record<string, HTMLElement> = {};
   private cache: Record<string, string> = {};
   private knob: HTMLElement | null = null;
@@ -28,7 +27,8 @@ export class Hud {
   private ctxBtns: HTMLElement | null = null;
   private visible = true;
   private replayOn = false;
-  private goalsOpen = true;
+  private open = false;
+  private legFrom = 0; private legKey = ''; private vShow = 0;
   /** Einfache Bedienung: nur Hebel, Horn und Schnellbremsung */
   private simple: boolean;
   /** Fahr-Bedienelemente und Schaffner-Bedienelemente (umschaltbar) */
@@ -38,75 +38,47 @@ export class Hud {
 
   constructor(root: HTMLElement, game: Game, s: Session, settings: Settings, mode: Mode) {
     this.g = game; this.s = s; this.set = settings; this.mode = mode;
-    const P = (k: string, el: HTMLElement) => (this.parts[k] = el);
-    const touch = matchMedia('(pointer: coarse)').matches;
-    const minimal = settings.hud === 'minimal';
+    const P = <T extends Element>(k: string, el: T): T => { this.parts[k] = el as unknown as HTMLElement; return el; };
     const drive = mode === 'drive' && !!s.player;
     const simple = this.simple = settings.controls === 'simple';
+    const minimal = settings.hud === 'minimal';
+    const T = (ic: string, label: string, a: Action | (() => void), hk: HTMLElement | null, cls = '') => btn([icon(ic) as unknown as HTMLElement, hk], () => (typeof a === 'string' ? this.act(a) : a()), `tbtn ${cls}`, { title: label, 'aria-label': label });
 
-    const tl = h('div', { class: 'tl' });
-    if (drive) {
-      tl.appendChild(h('div', { class: 'box' },
-        h('div', { class: 'row', style: 'gap:10px;align-items:center' },
-          P('speed', h('div', { class: 'speed', 'aria-live': 'off' }, '0')),
-          P('lim', h('div', { class: 'lim', title: 'Zulässige Geschwindigkeit' }, '–')),
-          P('nlim', h('div', { class: 'lim next', title: 'Nächste Geschwindigkeitsänderung' }, ''))),
-        P('nlimd', h('div', { class: 'small muted' }, '')),
-        h('div', { class: 'sig', style: 'margin-top:4px' }, P('lamp', h('span', { class: 'lamp' })), P('sigt', h('span', { class: 'small' }, ''))),
-        P('halt', h('div', { class: 'halt' }, '')),
-        P('info', h('div', { class: 'small muted inf', style: 'margin-top:4px' }, '')),
-        P('ctl', h('div', { class: 'small', style: 'margin-top:2px' }, ''))));
-      // „So fährst du“ passend zum Gerät
-      const m = inputMode(), rest = simple ? ' Türen und Technik macht das Spiel.' : '';
-      const how = m === 'pad' ? `🎮 ${padName(7)} = Fahrschalter auf (fahren), ${padName(6)} = ab (bremsen), ${padName(5)} = alle Funktionen.`
-        : m === 'touch' || touch ? '👆 Hebel am Rand nach oben ziehen = fahren, nach unten = bremsen, ☰ = alle Funktionen.'
-        : '⌨️ W = Fahrschalter auf (fahren), S = ab (bremsen), F3 = alle Funktionen, F1 = Hilfe.';
-      toast(how + rest, 'info', 7000);
-    } else {
-      tl.appendChild(h('div', { class: 'box' }, P('clock', h('div', { style: 'font-weight:700;font-size:1.3em' }, '')), P('info', h('div', { class: 'small muted' }, ''))));
-    }
-    if (!minimal || mode !== 'drive') tl.appendChild(P('msgs', h('div', { class: 'msgs', 'aria-live': 'polite' })));
+    // obere Leiste: Pause/Menü – Fahrplankarte – Ansicht
+    const l = h('div', { class: 'tg' }, T('pause', 'Pause', () => this.g.setPaused(true), hint('pause')), drive ? T('menu', 'Befehlsmenü', () => this.g.toggleCommandMenu(), hint('menu')) : T('help', 'Hilfe', () => this.g.showHelp(), hint('help')));
+    const r = h('div', { class: 'tg' },
+      mode === 'world' && !s.player ? T('next', 'Nächstem Zug folgen', () => this.g.watchNext(), hint(null, { kb: 'R', pad: 5 })) : null,
+      drive && game.canConduct() ? P('condBtn', T('ticket', 'Schaffner-Modus', 'conductor', hint('conductor'), 'opt')) : null,
+      T('camera', 'Kamera wechseln', 'camera', hint('camera')), T('map', 'Karte', 'map', hint('map')),
+      P('warpB', btn([icon('fast') as unknown as HTMLElement, P('warp', h('i', { class: 'wx' }, '')), hint('timewarp')], () => this.act('timewarp'), 'tbtn', { title: 'Zeitraffer', 'aria-label': 'Zeitraffer' })));
+    const card = drive
+      ? h('div', { class: 'route', role: 'button', tabindex: '0', title: 'Fahrplan und Ziele ein-/ausklappen', onclick: () => { this.open = !this.open; this.cache.more = ''; this.acc = 1; } },
+        h('div', { class: 'rl' }, P('rk', h('span', { class: 'rk' }, '')), P('rn', h('b', { class: 'rn' }, '')), P('rd', h('span', { class: 'rd' }, ''))),
+        h('div', { class: 'rbar' }, P('rbar', h('i'))),
+        h('div', { class: 'rs' }, P('clock', h('span', null, '')), P('delay', h('span', null, '')), P('pts', h('span', { class: 'pts' }, ''))),
+        P('more', h('div', { class: 'more' })))
+      : h('div', { class: 'route' }, h('div', { class: 'rl' }, P('clock', h('b', { class: 'rn' }, '')), P('info', h('span', { class: 'rd' }, ''))), P('more', h('div', { class: 'more' })));
+    const top = h('div', { class: 'top' }, l, card, r);
 
-    const tr = h('div', { class: 'tr' },
-      h('div', { class: 'row', style: 'gap:6px' },
-        btn(['⏸', hint('pause')], () => this.g.setPaused(true), 'tbtn', { title: 'Pause (Esc)', 'aria-label': 'Pause' }),
-        btn(['❓', hint('help')], () => this.g.showHelp(), 'tbtn', { title: 'Hilfe (F1)', 'aria-label': 'Hilfe' }),
-        btn(['🗺', hint('map')], () => this.act('map'), 'tbtn', { title: 'Karte (M)', 'aria-label': 'Karte' }),
-        btn(['🎥', hint('camera')], () => this.act('camera'), 'tbtn', { title: 'Kamera (C)', 'aria-label': 'Kamera wechseln' }),
-        drive ? btn(['☰', hint('menu')], () => this.g.toggleCommandMenu(), 'tbtn', { title: 'Befehlsmenü: alle Funktionen (F3 / RB)', 'aria-label': 'Befehlsmenü' }) : null,
-        P('warp', btn(['×1', hint('timewarp')], () => this.act('timewarp'), 'tbtn', { title: 'Zeitraffer (Tab)', 'aria-label': 'Zeitraffer' })),
-        mode === 'world' && !s.player ? btn(['⏭', hint(null, { kb: 'R', pad: 5 })], () => this.g.watchNext(), 'tbtn', { title: 'Nächstem Zug folgen (R / RB)', 'aria-label': 'Nächstem Zug folgen' }) : null,
-        drive && game.canConduct() ? P('condBtn', btn(['🎫', hint('conductor')], () => this.act('conductor'), 'tbtn', { title: 'Schaffner-Modus: Zug fährt selbst, du kontrollierst Fahrkarten (F4)', 'aria-label': 'Schaffner-Modus' })) : null));
-    if (drive) tr.appendChild(P('stop', h('div', { class: 'box small' }, '')));
-    const narrow = innerWidth < 700;
-    this.goalsOpen = !narrow;
-    if (s.goals.length) tr.appendChild(P('goals', h('div', { class: 'box goals', role: 'button', tabindex: '0', title: 'Ziele ein-/ausklappen', onclick: () => { this.goalsOpen = !this.goalsOpen; this.cache.goals = ''; this.acc = 1; } })));
-    if (drive && !minimal && !narrow) {
-      const cv = h('canvas', { class: 'minimap', 'aria-label': 'Minikarte' });
-      tr.appendChild(h('div', { class: 'box', style: 'padding:4px' }, cv));
-      try { this.mini = new Map2D(cv, s.world, { interactive: false, compact: true, follow: () => this.s.player?.id ?? null }); } catch { this.mini = null; }
-    }
-
+    const gd = P('guide', h('div', { class: 'guide', 'aria-live': 'polite' }));
+    const tl = h('div', { class: 'tl' }, gd, P('msgs', h('div', { class: 'msgs' + (minimal ? ' min' : ''), 'aria-live': 'polite' })));
     const warn = P('warn', h('div', { class: 'warnbig', role: 'alert' }, ''));
-    const repl = P('replay', h('div', { class: 'warnbig', style: 'background:rgba(30,90,160,.85);animation:none' }, '⏪ Wiederholung – F8 beendet'));
-
+    const repl = P('replay', h('div', { class: 'warnbig rep' }, 'Wiederholung · F8 beendet'));
     const praise = P('praise', h('div', { class: 'praise', 'aria-live': 'polite' }, ''));
-    const kids: HTMLElement[] = [tl, tr, warn, repl, praise];
+    const kids: HTMLElement[] = [top, tl, warn, repl, praise];
     if (drive) {
-      // Fahr-/Bremshebel: oben = Fahren, Mitte = 0, unten = Bremsen
-      const knob = h('div', { class: 'knob' });
       const left = settings.touchLayout === 'left';
-      const lever = h('div', { class: left ? 'lever l' : 'lever', role: 'slider', 'aria-label': 'Fahr- und Bremshebel', 'aria-valuemin': '-100', 'aria-valuemax': '100', tabindex: '0' },
-        h('div', { class: 'lbl', style: 'top:1px' }, 'Fahren'), h('div', { class: 'mid', style: 'top:50%' }), h('div', { class: 'lbl', style: 'bottom:1px' }, 'Bremsen'),
-        h('div', { class: 'lkeys', 'aria-hidden': 'true' }, '▲', hint('throttleUp'), ' ▼', hint('throttleDown')),
-        // Raststufen wie am echten Fahr-/Bremshebel: F1–F4 oben, B1–B4 unten
-        ...[-4, -3, -2, -1, 1, 2, 3, 4].map((k) => h('div', { class: `notch ${k > 0 ? 'f' : 'b'}`, style: `top:calc(20px + (100% - 40px) * ${(1 - (k / 4 + 1) / 2).toFixed(3)})` }, k > 0 ? `F${k}` : `B${-k}`)),
-        knob);
+      // Kombihebel: vorn/oben = Zugkraft, Mitte = 0, hinten/unten = Bremsen
+      const knob = h('div', { class: 'knob' }, P('knobT', h('b', null, '0')));
+      const lever = h('div', { class: 'lever', role: 'slider', 'aria-label': 'Fahr- und Bremshebel', 'aria-valuemin': '-100', 'aria-valuemax': '100', tabindex: '0' },
+        h('div', { class: 'slot' }, P('fill', h('i'))), ...[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => h('div', { class: `notch ${k > 0 ? 'f' : k < 0 ? 'b' : 'z'}`, style: `top:calc(30px + (100% - 60px) * ${(1 - (k / 4 + 1) / 2).toFixed(3)})` })),
+        h('span', { class: 'lt' }, 'FAHREN'), h('span', { class: 'lb' }, 'BREMSEN'), knob,
+        h('div', { class: 'lk u', 'aria-hidden': 'true' }, hint('throttleUp')), h('div', { class: 'lk d', 'aria-hidden': 'true' }, hint('throttleDown')));
       this.knob = knob; this.leverEl = lever;
       lever.addEventListener('pointerdown', this.lpd); lever.addEventListener('pointermove', this.lpm);
       lever.addEventListener('pointerup', this.lpu); lever.addEventListener('pointercancel', this.lpu);
-      const B = (label: string, a: Action, title: string, hold = false) => {
-        const b = h('button', { class: 'tbtn', type: 'button', title, 'aria-label': title }, label, hint(a));
+      const B = (ic: string, a: Action, title: string, short: string, cls = '', hold = false) => {
+        const b = h('button', { class: `tbtn lab ${cls}`, type: 'button', title, 'aria-label': title }, icon(ic) as unknown as HTMLElement, h('small', null, short), hint(a));
         if (hold) {
           b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.g.onAction(a, true); b.classList.add('on'); });
           const up = () => { if (b.classList.contains('on')) { this.g.onAction(a, false); b.classList.remove('on'); } };
@@ -114,38 +86,60 @@ export class Hud {
         } else b.addEventListener('click', (e) => { e.stopPropagation(); this.act(a); });
         return b;
       };
-      const btns = simple
-        ? h('div', { class: 'tbtns' }, B('📯', 'horn', 'Signalhorn (H)', true), B('🛑', 'emergency', 'Schnellbremsung (Leertaste)'))
-        : h('div', { class: 'tbtns' },
-          B('📯', 'horn', 'Signalhorn (H)', true), B('🛑', 'emergency', 'Schnellbremsung (Leertaste)'),
-          B('⚠', 'pzb', 'Wachsam / Sifa (V)'), B('🚪', 'doors', 'Türen freigeben (T)'),
-          B('⇅', 'reverser', 'Richtungswender vor (R)'), B('⇵', 'reverserBack', 'Richtungswender zurück (⇧R)'));
-      const side = h('div', { class: left ? 'bl' : 'br', style: 'display:flex;gap:8px;align-items:flex-end' + (left ? '' : ';flex-direction:row-reverse') }, lever, btns);
-      kids.push(side); this.driveEls.push(side);
-      if (!simple) { const ci = h('div', { class: left ? 'br' : 'bl' }, P('ctlinfo', h('div', { class: 'box small ctlinfo', style: 'min-width:130px' }, ''))); kids.push(ci); this.driveEls.push(ci); }
-      // Schaffner: gehen, umdrehen, Fahrkarte prüfen, zurück an den Hebel
-      const W = (label: string, d: number, title: string) => {
-        const b = h('button', { class: 'tbtn', type: 'button', title, 'aria-label': title }, label);
+      const horn = B('horn', 'horn', 'Signalhorn (halten)', 'Horn', '', true), stop = B('emergency', 'emergency', 'Schnellbremsung', 'Not-Halt', 'red'), afb = P('afb', B('gauge', 'afb', 'AFB: Tempo automatisch halten', 'AFB'));
+      const btns = simple ? h('div', { class: 'tbtns' }, afb, horn, stop)
+        : h('div', { class: 'tbtns real' }, P('dBtn', B('doors', 'doorsToggle', 'Türen freigeben oder schließen', 'Türen')), P('sBtn', B('hand', 'pzb', 'Wachsam und Sifa quittieren', 'Wachsam')), P('vBtn', B('rev', 'reverser', 'Richtungswender', 'Wender')), afb, horn, stop);
+      if (!simple) this.parts.vBtn.addEventListener('contextmenu', (e) => { e.preventDefault(); this.act('reverserBack'); });
+      const ctl = h('div', { class: `ctl ${left ? 'left' : ''}` }, btns, lever);
+      const dash = h('div', { class: `dash ${left ? 'left' : ''}` }, this.gauge(P), h('div', { class: 'sigc' },
+        P('sigb', h('div', { class: 'ks' }, P('zs', h('em', null, '')), h('span', { class: 'plate' }, h('u', { class: 'r' }), h('u', { class: 'g' }), h('u', { class: 'y' })))),
+        P('sigt', h('small', null, '')),
+        P('nl', h('div', { class: 'nl' }, P('nlim', h('span', { class: 'lim' }, '')), P('nlimd', h('small', null, ''))))),
+      P('ctlinfo', h('div', { class: 'air' }, '')));
+      kids.push(dash, ctl); this.driveEls.push(ctl);
+      const W = (ic: string, d: number, title: string) => {
+        const b = h('button', { class: 'tbtn', type: 'button', title, 'aria-label': title }, icon(ic) as unknown as HTMLElement);
         b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.g.setWalk(d); b.classList.add('on'); });
         const up = () => { if (b.classList.contains('on')) { this.g.setWalk(0); b.classList.remove('on'); } };
         b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
         return b;
       };
+      const down = W('down', -1, 'Zurück gehen (S)'); down.style.cssText = 'grid-row:2;grid-column:1';
       this.condEl = h('div', { class: `cond ${left ? 'bl' : 'br'}`, style: 'display:none' },
         P('condt', h('div', { class: 'box small' }, '')),
         h('div', { class: 'cbtns' },
-          W('▲', 1, 'Vorwärts gehen (W)'), btn('↻', () => this.g.turnAround(), 'tbtn', { title: 'Umdrehen', 'aria-label': 'Umdrehen' }),
-          (() => { const b = W('▼', -1, 'Zurück gehen (S)'); b.style.cssText = 'grid-row:2;grid-column:1'; return b; })(),
-          P('tick', btn('🎫 Fahrkarte prüfen', () => this.act('ticket'), 'btn primary', { title: 'Fahrkarte prüfen (Enter)' })),
-          btn('🚆 Selbst fahren', () => this.act('conductor'), 'btn small', { title: 'Zurück an den Fahrhebel (F4)', style: 'grid-row:2;grid-column:2/4' })));
+          W('up', 1, 'Vorwärts gehen (W)'), btn(icon('turn') as unknown as HTMLElement, () => this.g.turnAround(), 'tbtn', { title: 'Umdrehen', 'aria-label': 'Umdrehen' }), down,
+          P('tick', btn('Fahrkarte prüfen', () => this.act('ticket'), 'btn primary', { title: 'Fahrkarte prüfen (Enter)' })),
+          btn('Selbst fahren', () => this.act('conductor'), 'btn small', { title: 'Zurück an den Fahrhebel (F4)', style: 'grid-row:2;grid-column:2/4' })));
       kids.push(this.condEl);
-
+      const m = inputMode();
+      toast(m === 'pad' ? `${padName(7)} fahren, ${padName(6)} bremsen, ${padName(5)} alle Funktionen` : m === 'touch' ? 'Hebel nach oben schieben: fahren. Nach unten: bremsen.' : 'W oder Pfeil hoch: fahren. S oder Pfeil runter: bremsen. F1: Hilfe', 'info', 6000);
     }
     this.ctxBtns = h('div', { class: 'bc' });
     kids.push(this.ctxBtns);
-    this.el = h('div', { class: 'hud' }, ...kids);
+    this.el = h('div', { class: `hud${simple ? ' simple' : ''}` }, ...kids);
     root.appendChild(this.el);
     this.update(1);
+  }
+
+  // ---------------------------------------------------- Tacho
+  private vMax = 160;
+  private gauge(P: <T extends Element>(k: string, el: T) => T) {
+    const t = this.s.player!; const M = this.vMax = Math.max(80, Math.ceil((t.vmax + 10) / 20) * 20);
+    const step = M > 200 ? 40 : 20, pt = (v: number, r: number) => { const a = ((-220 + 260 * (v / M)) * Math.PI) / 180; return [100 + Math.cos(a) * r, 100 + Math.sin(a) * r]; };
+    let tk = '';
+    for (let v = 0; v <= M; v += step / 4) { const big = v % step === 0, [x1, y1] = pt(v, 84), [x2, y2] = pt(v, big ? 72 : 78); tk += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="${big ? 3 : 1.5}" stroke="${big ? '#fff' : '#8fa5bd'}"/>`; if (big) { const [x, y] = pt(v, 58); tk += `<text x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" font-size="13">${v}</text>`; } }
+    const box = h('div', { class: 'gauge' });
+    box.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gg" cx=".5" cy=".35"><stop offset="0" stop-color="#1b2c42"/><stop offset="1" stop-color="#070d16"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#gg)" stroke="#33475f" stroke-width="2.500"/><path class="over" fill="none" stroke="#e5484d" stroke-width="7"/><path class="run" fill="none" stroke="#35c98b" stroke-width="7"/><g text-anchor="middle" fill="#cfdceb" font-weight="600">${tk}</g><path class="tgt" fill="#ffd23c"/><g class="needle"><path d="M100 104L98.500 100 28 98.800 28 101.200z M100 96" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="2"/></g><circle cx="100" cy="100" r="31" fill="#0b1420" stroke="#33475f" stroke-width="2"/></svg>`;
+    const q = (c: string) => box.querySelector(c) as SVGElement;
+    P('over', q('.over')); P('run', q('.run')); P('tgt', q('.tgt')); P('needle', q('.needle'));
+    box.append(P('speed', h('div', { class: 'speed', 'aria-live': 'off' }, '0')), h('div', { class: 'kmh' }, 'km/h'), P('lim', h('div', { class: 'lim', title: 'Zulässige Geschwindigkeit' }, '')),
+      h('div', { class: 'lampsr' }, P('lD', h('s', { title: 'Türen offen' }, 'T')), P('lS', h('s', { class: 'w', title: 'Sifa' }, 'SIFA')), P('lP', h('s', { class: 'y', title: 'PZB 1000 Hz' }, '1000')), P('lB', h('s', { class: 'r', title: 'Zwangsbremsung' }, 'ZB'))));
+    return box;
+  }
+  private arc(v0: number, v1: number, r: number) {
+    const M = this.vMax, f = (v: number) => ((-220 + 260 * (Math.max(0, Math.min(M, v)) / M)) * Math.PI) / 180, a = f(v0), b = f(v1);
+    return b - a < 0.01 ? '' : `M${(100 + Math.cos(a) * r).toFixed(1)} ${(100 + Math.sin(a) * r).toFixed(1)}A${r} ${r} 0 ${b - a > Math.PI ? 1 : 0} 1 ${(100 + Math.cos(b) * r).toFixed(1)} ${(100 + Math.sin(b) * r).toFixed(1)}`;
   }
 
   private act(a: Action) { this.g.onAction(a, true); this.g.onAction(a, false); }
@@ -153,9 +147,9 @@ export class Hud {
   // ---------------------------------------------------- Hebel
   private leverFromY(e: PointerEvent) {
     const r = this.leverEl!.getBoundingClientRect();
-    const f = 1 - (e.clientY - r.top - 20) / Math.max(1, r.height - 40); // 0 unten .. 1 oben
-    // auf Raststufen einrasten (¼-Schritte), mit kurzem Rütteln auf dem Handy
-    const v = Math.round(Math.max(-1, Math.min(1, f * 2 - 1)) * 4) / 4;
+    const f = 1 - (e.clientY - r.top - 30) / Math.max(1, r.height - 60); // 0 unten .. 1 oben
+    // auf Raststufen einrasten (⅛-Schritte), mit kurzem Rütteln auf dem Handy
+    const v = Math.round(Math.max(-1, Math.min(1, f * 2 - 1)) * 8) / 8;
     if (v !== this.g.getLever()) { try { navigator.vibrate?.(12); } catch { /* egal */ } }
     this.g.setLever(v);
   }
@@ -167,6 +161,7 @@ export class Hud {
   setConductor(on: boolean) {
     this.condOn = on;
     for (const e of this.driveEls) e.style.display = on ? 'none' : '';
+    this.el.classList.toggle('cnd', on);
     if (this.condEl) this.condEl.style.display = on ? '' : 'none';
     this.parts.condBtn?.classList.toggle('on', on);
     this.cache.condt = ''; this.acc = 1;
@@ -181,112 +176,98 @@ export class Hud {
     const el = this.parts[k]; if (!el || this.cache[k] === key) return; this.cache[k] = key; clear(el); for (const c of build()) el.append(c);
   }
 
+  private attr(k: string, name: string, v: string) { const el = this.parts[k]; if (!el || this.cache[k + name] === v) return; this.cache[k + name] = v; el.setAttribute(name, v); }
+  private on(k: string, v: boolean, cls = 'on') { const el = this.parts[k], c = v ? '1' : ''; if (!el || this.cache[k + cls] === c) return; this.cache[k + cls] = c; el.classList.toggle(cls, v); }
+
   update(dt: number) {
     if (!this.visible) return;
-    // Hebelstellung jedes Bild (flüssig)
-    if (this.knob && this.leverEl) {
-      const L = this.g.getLever();
-      const H = this.leverEl.clientHeight || 200;
-      this.knob.style.top = `${(1 - (L + 1) / 2) * (H - 40)}px`;
+    const s = this.s, w = s.world, t = s.player;
+    // jedes Bild: Hebel und Nadel (flüssig)
+    if (this.knob && this.leverEl && t) {
+      const L = this.g.getLever(), H = this.leverEl.clientHeight || 220;
+      const y = (1 - (L + 1) / 2) * (H - 60);
+      this.knob.style.transform = `translateY(${y.toFixed(1)}px)`;
+      const f = this.parts.fill; f.style.top = `${Math.min(y, (H - 60) / 2) + 30 - 14}px`; f.style.height = `${Math.abs(y - (H - 60) / 2)}px`; f.className = L < 0 ? 'b' : '';
+      this.attr('knobT', 'data-v', ''); this.put('knobT', this.g.afbOn ? 'AFB' : L > 0.01 ? `${Math.round(L * 100)}` : L < -0.01 ? `${Math.round(-L * 100)}` : '0');
+      this.leverEl.classList.toggle('br', L < -0.01); this.leverEl.classList.toggle('go', L > 0.01);
       this.leverEl.setAttribute('aria-valuenow', String(Math.round(L * 100)));
+      const k = Math.abs(t.kmh); this.vShow += (k - this.vShow) * Math.min(1, dt * 8);
+      this.parts.needle?.setAttribute('transform', `rotate(${(-40 + 260 * Math.min(1, this.vShow / this.vMax)).toFixed(2)} 100 100)`);
     }
-    this.miniAcc += dt;
-    if (this.mini && this.miniAcc > 0.25) { this.miniAcc = 0; this.mini.draw(); }
     this.acc += dt;
     if (this.acc < 0.2) return;
     this.acc = 0;
-    const s = this.s, w = s.world, t = s.player;
-    this.put('warp', `×${this.g.warpFactor}`);
+    this.put('warp', this.g.warpFactor > 1 ? `×${this.g.warpFactor}` : ''); this.on('warpB', this.g.warpFactor > 1);
     this.put('clock', hhmm(w.time));
-    // Meldungen der letzten 12 s
-    const recent = s.messages.filter((m) => w.time - m.t < 12 * this.g.warpFactor).slice(-4);
+    const recent = s.messages.filter((m) => w.time - m.t < 7 * this.g.warpFactor).slice(-2);
     this.html('msgs', recent.map((m) => m.t + m.msg).join('|'), () => recent.map((m) => h('div', { class: m.sev }, m.msg)));
-    // Ziele
-    if (s.goals.length) this.html('goals', this.goalsOpen + s.goals.map((g) => `${g.text}${g.done}${g.failed}${g.value ?? ''}`).join('|'), () => [
-      h('div', { style: 'font-weight:700;margin-bottom:2px' }, `${this.goalsOpen ? '▾' : '▸'} Ziele ${s.goals.filter((g) => g.done).length}/${s.goals.length}${s.goals.some((g) => g.failed) ? ' ✖' : ''}`),
-      ...(!this.goalsOpen ? [] : s.goals).map((g) => h('div', { class: g.done ? 'ok' : g.failed ? 'bad' : '' }, `${g.done ? '✔' : g.failed ? '✖' : '○'} ${g.text}${g.value ? ` (${g.value})` : ''}`)),
-    ]);
+    const goals = () => s.goals.map((g) => h('div', { class: `goal ${g.done ? 'ok' : g.failed ? 'bad' : ''}` }, h('i', null, g.done ? '✓' : g.failed ? '✕' : ''), `${g.text}${g.value ? ` (${g.value})` : ''}`));
+    const goalKey = s.goals.map((g) => `${g.done}${g.failed}${g.value ?? ''}`).join('|');
     if (!t || this.mode !== 'drive') {
       const n = w.trains.size;
-      this.put('info', `${n} Züge · ${w.weather.kind === 'clear' ? 'klar' : w.weather.kind}${this.mode === 'box' ? ' · Stellwerk' : ''}`);
+      this.put('info', `${n} Züge${this.mode === 'box' ? ' · Stellwerk' : ''}`);
+      this.html('more', goalKey, goals); this.on('more', s.goals.length > 0);
       this.ctxButtons([]);
       return;
     }
     const la = lookahead(w.net, w.il, t.head, 3000, { pass: t.meta.zs1 as string | undefined });
-    const kmh = Math.abs(t.kmh);
-    const lim = w.limitUnder(t);
-    this.put('speed', String(Math.round(kmh)));
+    const kmh = Math.abs(t.kmh), lim = w.limitUnder(t), c = t.ctl;
+    this.put('speed', String(Math.round(kmh))); this.on('speed', kmh > lim + 3, 'bad');
     this.put('lim', String(Math.round(lim)));
-    this.parts.speed?.classList.toggle('bad', kmh > lim + 3);
-    const nl = la.targets.find((x) => x.kind === 'limit' && x.v * 3.6 < lim - 1);
-    const nlim = this.parts.nlim;
-    if (nlim) nlim.style.visibility = nl ? 'visible' : 'hidden';
-    this.put('nlim', nl ? String(Math.round(nl.v * 3.6)) : '');
-    this.put('nlimd', nl ? `in ${fmtDist(nl.d)}` : '');
+    const nl = la.targets.find((x) => x.kind === 'limit' && x.v * 3.6 < lim - 1 && x.d > 1);
+    const nv = nl ? nl.v * 3.6 : 0;
+    this.on('nl', !!nl); this.put('nlim', nl ? String(Math.round(nv)) : ''); this.put('nlimd', nl ? fmtDist(nl.d) : '');
+    this.attr('over', 'd', this.arc(lim, this.vMax, 91)); this.attr('run', 'd', this.arc(0, Math.min(kmh, lim), 91));
+    if (nl) { const a = ((-220 + 260 * Math.min(1, nv / this.vMax)) * Math.PI) / 180, p = (r: number, o: number) => `${(100 + Math.cos(a + o) * r).toFixed(1)} ${(100 + Math.sin(a + o) * r).toFixed(1)}`; this.attr('tgt', 'd', `M${p(82, 0)}L${p(96, 0.07)}L${p(96, -0.07)}z`); } else this.attr('tgt', 'd', '');
+    // Signal als Ks-Bild
     const sig = la.targets.find((x) => x.kind === 'signal');
-    const asp = sig?.sig?.aspect ?? 'none';
-    const lamp = this.parts.lamp;
-    if (lamp) lamp.className = `lamp ${asp === 'stop' ? 'stop' : asp === 'go' ? 'go' : asp === 'none' ? '' : 'caution'}`;
-    const aspTxt: Record<string, string> = { stop: 'Halt', go: 'Fahrt', caution: 'Halt erwarten', slow: 'Langsamfahrt', none: '' };
-    this.put('sigt', sig ? `Signal in ${fmtDist(sig.d)}: ${aspTxt[asp] ?? asp}${sig.sig?.speed ? ` ${sig.sig.speed} km/h` : ''}` : 'kein Signal voraus');
-    const grade = Math.round(w.net.gradeAt(t.head) * 1000);
-    this.put('info', `${hhmm(w.time)} · ${grade > 0 ? '↗' : grade < 0 ? '↘' : '→'} ${Math.abs(grade)} ‰ · ${w.weather.kind === 'clear' ? 'trocken' : w.rail === 'dry' ? 'Regen' : 'Schiene nass/glatt'}`);
-    const c = t.ctl;
-    const rv = c.reverser === 1 ? 'V' : c.reverser === -1 ? 'R' : '0';
-    const L = this.g.getLever();
-    const stufe = (x: number) => Math.max(1, Math.round(Math.abs(x) * 4));
-    const pl0 = w.plans.get(t.id);
-    if (this.simple && pl0?.state === 'dwell' && Math.abs(t.v) < 0.1) this.put('ctl', `⏱ Abfahrt ${hhmm(pl0.dwellUntil)} – bitte warten`);
-    else if (this.simple) this.put('ctl', L > 0.02 ? `▲ Fahrstufe F${stufe(L)} · ${Math.round(L * 100)} %` : L < -0.02 ? `▼ Bremsstufe B${stufe(L)} · ${Math.round(-L * 100)} %` : t.meta.assistBrake ? '▼ Bremsassistent' : Math.abs(t.v) < 0.1 ? '▲ Hebel hoch = losfahren' : '● Rollen');
-    else this.put('ctl', `Wender ${rv} · Hebel ${this.g.leverLabel()} · Fahren ${Math.round(c.throttle * 100)} % · Bremse ${Math.round(Math.max(c.brake, this.g.getBrake()) * 100)} %`);
-    const air = `HLL ${t.brake.pipe.toFixed(1)} bar · Bz ${(t.brake.cyl * 3.8).toFixed(1)} bar`;
-    const extra = t.traction === 'steam' ? `Kessel ${t.boiler.toFixed(1)} bar · Wasser ${Math.round(t.glass * 100)} % · Feuer ${Math.round(t.fire * 100)} %` : t.traction === 'electric' ? `Stromabn. ${c.panto ? 'oben' : 'unten'} · HS ${c.mainSwitch ? 'ein' : 'aus'}` : `Motor ${c.engine ? 'an' : 'aus'} · ${Math.round(t.engineRpm * 100)} %`;
-    this.html('ctlinfo', air + extra + t.ai, () => [h('div', null, air), h('div', { class: 'muted' }, extra), t.ai ? h('div', null, '🤖 Automatik fährt') : '']);
+    const st = sig?.sig, asp = st?.aspect ?? 'none', yel = asp === 'caution' || ((asp === 'go' || asp === 'slow') && !!st?.expectStop);
+    this.attr('sigb', 'class', `ks ${!sig ? 'none' : asp === 'stop' ? 'r' : yel ? 'y' : 'g'}`);
+    this.put('zs', sig && asp !== 'stop' && st?.speed && st.speed < 160 ? String(Math.floor(st.speed / 10)) : '');
+    this.put('sigt', sig ? fmtDist(sig.d) : 'frei');
+    this.attr('sigb', 'aria-label', !sig ? 'kein Signal voraus' : asp === 'stop' ? 'Signal: Halt' : yel ? 'Signal: Fahrt, Halt erwarten' : 'Signal: Fahrt');
+    // Leuchtmelder
+    this.on('lD', t.doorsOpen || c.releaseL || c.releaseR); this.on('lS', t.sifaWarn); this.on('lP', w.pzb.need > 0 || w.pzb.monitor > 0); this.on('lP', w.pzb.need > 0, 'bl'); this.on('lB', !!t.forcedBrake || c.emergency);
+    this.on('afb', this.g.afbOn); if (this.parts.sBtn) this.on('sBtn', w.pzb.need > 0 || t.sifaWarn, 'call'); if (this.parts.dBtn) this.on('dBtn', c.releaseL || c.releaseR);
+    if (this.parts.vBtn) this.put('ctlinfo', `${c.reverser === 1 ? 'V' : c.reverser === -1 ? 'R' : '0'} · HL ${t.brake.pipe.toFixed(1)} · C ${(t.brake.cyl * 3.8).toFixed(1)} bar${t.traction === 'steam' ? ` · Kessel ${t.boiler.toFixed(0)} bar · Wasser ${Math.round(t.glass * 100)} %` : ''}`);
+    else this.put('ctlinfo', '');
     // Warnungen
     const z = w.pzb;
-    const warn = t.forcedBrake ? (t.forcedBrake === '!PZB' ? 'PZB-Zwangsbremsung' : t.forcedBrake.includes('SPAD') ? 'Halt zeigendes Signal überfahren!' : t.forcedBrake.replace(/^!/, '')) : z.need > 0 ? 'PZB 1000 Hz – Wachsam (V)!' : t.sifaWarn ? 'Sifa – bitte quittieren (V)!' : kmh > lim + 5 ? `Zu schnell! ${Math.round(lim)} km/h` : '';
-    this.put('warn', warn);
-    this.parts.warn?.classList.toggle('on', !!warn && !this.replayOn);
-    // Nächster Halt + Fahrplan
-    const plan = w.plans.get(t.id);
-    // Haltepunkt: Entfernung und Balken auf den letzten 400 m
-    const sp = plan?.svc && plan.state === 'run' && w.stopTarget(t, plan)?.side ? w.stopPoint(t, plan) : null;
-    const nst = sp && plan!.svc!.stops[plan!.stopIdx];
-    const hd = sp && nst && sp.d < 3000 ? Math.round(sp.d) : null;
-    this.html('halt', hd === null ? '' : `${nst!.st}|${hd < 400 ? hd : Math.round(hd / 50)}`, () => hd === null ? [] : [
-      h('div', { class: 'small' }, `🚉 ${w.stations.get(nst!.st)?.name ?? ''}: ${hd >= -2 ? `noch ${fmtDist(Math.max(0, hd))}` : `${-hd} m zu weit`}`),
-      hd < 400 ? h('div', { class: 'hbar' }, h('i', { style: `width:${Math.max(0, Math.min(100, 100 - hd / 4))}%;background:${Math.abs(hd) <= 5 ? 'var(--green)' : hd < 0 ? 'var(--red)' : 'var(--acc)'}` })) : '',
-    ]);
+    const warn = t.forcedBrake ? (t.forcedBrake === '!PZB' ? 'PZB-Zwangsbremsung' : t.forcedBrake.includes('SPAD') ? 'Halt zeigendes Signal überfahren!' : t.forcedBrake.replace(/^!/, '')) : z.need > 0 ? 'PZB 1000 Hz: Wachsam!' : t.sifaWarn ? 'Sifa: bitte quittieren!' : '';
+    this.put('warn', warn); this.on('warn', !!warn && !this.replayOn);
+    // Fahrplankarte
+    const plan = w.plans.get(t.id), svc = plan?.svc;
+    const sp = svc && plan.state === 'run' && w.stopTarget(t, plan)?.side ? w.stopPoint(t, plan) : null;
+    if (svc) {
+      const cur = plan.stopIdx, here = plan.state === 'dwell' && cur > 0 ? cur - 1 : cur, delay = Math.round(plan.delay / 60);
+      const nx = svc.stops[here];
+      if (this.legKey !== `${cur}`) { this.legKey = `${cur}`; this.legFrom = t.odo; }
+      this.put('rk', plan.state === 'dwell' ? 'Halt' : 'Nächster Halt'); this.put('rn', nx ? w.stations.get(nx.st)?.name ?? nx.st : 'Endstation');
+      const d = sp ? sp.d : null; this.put('rd', d !== null ? fmtDist(Math.max(0, d)) : '');
+      const done = d !== null ? Math.max(0, Math.min(1, (t.odo - this.legFrom) / Math.max(1, t.odo - this.legFrom + d))) : 0;
+      this.parts.rbar.style.width = `${(done * 100).toFixed(1)}%`;
+      this.put('delay', nx?.arr !== undefined && plan.state !== 'dwell' ? `an ${hhmm(nx.arr)}${delay > 0 ? ` (+${delay})` : ''}` : nx?.dep !== undefined ? `ab ${hhmm(nx.dep)}` : ''); this.on('delay', delay > 2, 'late');
+      this.put('pts', s.stopCount ? `${s.stopPts} Pkt.` : '');
+      this.on('more', this.open);
+      if (this.open) this.html('more', `${cur}|${plan.state}|${goalKey}`, () => [
+        ...svc.stops.map((r, i) => ({ r, i })).filter((x) => !x.r.pass && x.i >= here - 1).slice(0, 8).map(({ r, i }) => h('div', { class: `ts ${i < here ? 'done' : i === here ? 'cur' : ''}` }, h('span', null, (r.dep ?? r.arr) !== undefined ? hhmm((r.dep ?? r.arr)!) : ''), w.stations.get(r.st)?.name ?? r.st)), ...goals()]);
+    } else {
+      this.put('rk', plan?.dest ? 'Ziel' : ''); this.put('rn', plan?.dest ? `Gleis ${plan.dest}` : 'Freie Fahrt'); this.put('rd', `${Math.round(w.net.gradeAt(t.head) * 1000)} ‰`);
+      this.on('more', this.open && s.goals.length > 0); this.html('more', goalKey, goals);
+    }
     const pr = s.praise && w.time - s.praise.t < 5 * this.g.warpFactor ? s.praise : null;
-    this.put('praise', pr ? `${pr.top ? '⭐ ' : ''}${pr.text}` : '');
-    this.parts.praise?.classList.toggle('on', !!pr && !this.replayOn);
-    if (plan?.svc) {
-      const svc = plan.svc;
-      const rows = svc.stops.map((st, i) => ({ i, name: w.stations.get(st.st)?.name ?? st.st, time: st.dep ?? st.arr, pass: !!st.pass }));
-      const cur = plan.stopIdx;
-      const delay = Math.round(plan.delay / 60);
-      const key = `${cur}|${delay}|${plan.state}|${s.stopPts}`;
-      this.html('stop', key, () => {
-        const here = plan.state === 'dwell' && cur > 0 ? cur - 1 : cur;
-        const nx = rows[here];
-        const list = rows.filter((r) => !r.pass && r.i >= cur - 1).slice(0, 6);
-        return [
-          h('div', { style: 'font-weight:700' }, nx ? `${plan.state === 'dwell' ? 'Halt' : 'Nächster Halt'}: ${nx.name}` : 'Endstation erreicht'),
-          s.stopCount ? h('div', { style: 'color:var(--acc);font-weight:700' }, `⭐ ${s.stopPts} Punkte`) : '',
-          h('div', { class: 'muted' }, delay > 0 ? `+${delay} min Verspätung` : delay < 0 ? `${-delay} min zu früh` : 'pünktlich'),
-          h('div', { class: 'tt' }, ...list.map((r) => h('div', { class: r.i < here ? 'done' : r.i === here ? 'cur' : '' }, `${r.time !== undefined ? hhmm(r.time) : '--:--'}  ${r.name}`))),
-        ];
-      });
-    } else if (plan?.dest) this.put('stop', `Ziel: Gleis ${plan.dest}`);
-    else this.put('stop', 'Freie Fahrt');
+    this.put('praise', pr ? pr.text : ''); this.on('praise', !!pr && !this.replayOn); this.on('praise', !!pr?.top, 'top');
+    // Fahrassistent
+    const G = this.condOn || this.replayOn ? null : guide(s, this.simple, la.targets, sp ? sp.d : null, this.g.afbOn ? 0.5 : this.g.getLever());
+    this.html('guide', G ? `${G.tone}${G.text}${(G.act ?? []).length}` : '', () => (G ? [h('div', { class: `gi ${G.tone}` }, icon(G.icon, 26) as unknown as HTMLElement, h('div', null, h('b', null, G.text), P0(this, 'gsub', h('small', null, '')))), ...(G.act ?? []).map(([lb, a, ic]) => btn([icon(ic, 20) as unknown as HTMLElement, lb, hint(a)], () => this.act(a), 'btn primary ga'))] : []));
+    this.put('gsub', G?.sub ?? '');
     if (this.condOn) {
       const ci = this.g.condInfo();
       if (ci) {
         const st = ci.stats;
-        this.put('ctl', '🤖 Der Zug fährt selbst – du bist Schaffner');
         this.html('condt', `${ci.carNo}|${ci.cars}|${ci.left}|${st.checked}|${st.right}|${st.pts}`, () => [
-          h('div', { style: 'font-weight:700' }, `🎫 Schaffner · Wagen ${ci.carNo} von ${ci.cars}${ci.first ? ' · 1. Klasse' : ''}`),
-          h('div', null, `Geprüft ${st.checked} · richtig ${st.right} · ⭐ ${st.pts} Punkte`),
+          h('div', { style: 'font-weight:700' }, `Schaffner · Wagen ${ci.carNo} von ${ci.cars}${ci.first ? ' · 1. Klasse' : ''}`),
+          h('div', null, `Geprüft ${st.checked} · richtig ${st.right} · ${st.pts} Punkte`),
           h('div', { class: 'muted' }, ci.left ? `${ci.left} Fahrgäste noch nicht kontrolliert · heute ${ci.today}` : 'Alle kontrolliert – neue Fahrgäste am nächsten Halt'),
         ]);
         const tk = this.parts.tick as HTMLButtonElement | undefined;
@@ -298,7 +279,6 @@ export class Hud {
     // Kontextknöpfe
     const ctx: [string, Action][] = [];
     const still = Math.abs(t.v) < 0.1;
-    if (sig && asp === 'stop' && sig.d < 250 && still && sig.ref && w.il.failedSignals.has(sig.ref)) ctx.push(['Ersatzsignal anfordern', 'zs1']);
     const p = s.opts.player;
     if (this.simple) {
       // Nur was man wirklich braucht: Rangieraufgaben und Wenden am Gleisende
@@ -307,20 +287,12 @@ export class Hud {
       if (still && shunt && t.consist.some((v) => v.type.payload)) ctx.push(['Beladen', 'load'], ['Entladen', 'unload']);
       const end = la.targets.find((x) => x.kind === 'buffer' || x.kind === 'end');
       if (still && t.consist[t.consist.length - 1].type.cab && end && end.d < 150) ctx.push(['Zug wenden', 'cabChange']);
-      if (c.emergency && still) ctx.push(['Schnellbremsung lösen', 'emergency']);
       this.ctxButtons(ctx);
       return;
     }
-    if (still && t.hasDoors && (c.releaseL || c.releaseR)) ctx.push(['Türen schließen', 'doorsClose']);
     if (still && p.kind === 'free') { ctx.push(['Kuppeln', 'couple']); if (t.consist.length > 1) ctx.push(['Entkuppeln', 'uncouple']); }
     if (still && t.consist.some((v) => v.type.payload)) ctx.push(['Beladen', 'load'], ['Entladen', 'unload']);
-    if (still && t.consist[t.consist.length - 1].type.cab && t.consist.length > 0) ctx.push(['Führerstand wechseln', 'cabChange']);
-    if (t.traction === 'electric' && !c.panto) ctx.push(['Stromabnehmer heben', 'panto']);
-    if (t.traction === 'electric' && c.panto && !c.mainSwitch) ctx.push(['Hauptschalter ein', 'mainSwitch']);
-    if (t.traction === 'diesel' && !c.engine) ctx.push(['Motor starten', 'mainSwitch']);
-    if (c.reverser === 0 && still) ctx.push(['Richtungswender vor', 'reverser']);
-    if (c.parking) ctx.push(['Feststellbremse lösen', 'parking']);
-    if (c.emergency && still) ctx.push(['Schnellbremsung lösen', 'emergency']);
+    if (still && p.kind === 'free' && t.consist[t.consist.length - 1].type.cab) ctx.push(['Führerstand wechseln', 'cabChange']);
     this.ctxButtons(ctx);
   }
 
@@ -332,9 +304,8 @@ export class Hud {
   }
 
   dispose() {
-    this.mini?.dispose(); this.mini = null;
     this.el.remove();
   }
 }
 
-function fmtDist(d: number) { return d >= 1000 ? `${(d / 1000).toFixed(1)} km` : `${Math.round(d / 10) * 10} m`; }
+function P0(hud: Hud, k: string, el: HTMLElement) { (hud as unknown as { parts: Record<string, HTMLElement>; cache: Record<string, string> }).parts[k] = el; (hud as unknown as { cache: Record<string, string> }).cache[k] = ''; return el; }

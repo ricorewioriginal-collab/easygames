@@ -73,6 +73,4 @@ export const HINT_CSS = `
 .pp{display:none}:root[data-padt=ps] .pp{display:inline}:root[data-padt=ps] .px{display:none}
 .tbtn{position:relative}.tbtn .ih{position:absolute;right:-5px;bottom:-6px}
 .btn .ih{margin-left:7px;vertical-align:middle}
-.lkeys{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);display:flex;gap:3px;align-items:center;font-size:11px;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}
-:root[data-in=touch] .lkeys{display:none}
 `;

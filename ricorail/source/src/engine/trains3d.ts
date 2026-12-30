@@ -5,6 +5,8 @@ import type { World } from '../operations/world';
 import type { Train } from '../trains/train';
 import type { TrackPos } from '../railway/schema';
 import { buildVehicle, wheelRadius, type Quality, type VehicleModel } from './models/vehicles';
+import type { DoorSpot } from './world/people';
+import { Smoke } from './smoke';
 
 /** Momentaufnahme eines Zuges (für Wiederholung) */
 export interface TrainPose { id: string; head: TrackPos; trail: { t: string; d: 1 | -1 }[]; odo: number; v: number; doorL: number; doorR: number; panto: number; lights: 0 | 1 | 2; types: string[]; flipped: boolean[]; loads: number[] }
@@ -24,9 +26,13 @@ export class TrainsView {
   /** Weltmatrix des führenden Fahrzeugs des Spielerzuges (für Führerstand/Kamera) */
   readonly leadMatrix = new THREE.Matrix4();
   leadGroup: THREE.Group | null = null;
+  /** offene Türen in Weltkoordinaten (für Reisende) */
+  readonly doors: DoorSpot[] = [];
+  readonly smoke: Smoke;
+  private dt = 0;
 
-  constructor(scene: THREE.Scene, net: Network, q: Quality) {
-    this.net = net; this.q = q;
+  constructor(scene: THREE.Scene, net: Network, q: Quality, private shadows = false) {
+    this.net = net; this.q = q; this.smoke = new Smoke(q === 'low' ? 70 : q === 'medium' ? 160 : 260); scene.add(this.smoke.mesh);
     this.group.name = 'trains';
     scene.add(this.group);
   }
@@ -40,8 +46,8 @@ export class TrainsView {
   }
 
   /** Synchronisiert alle Züge (live) – nur Züge im Umkreis werden gezeichnet */
-  sync(world: World, cam: THREE.Vector3, range: number, playerId: string | null, hideLeadBody = false) {
-    this.frame++;
+  sync(world: World, cam: THREE.Vector3, range: number, playerId: string | null, hideLeadBody = false, dt = 0) {
+    this.frame++; this.doors.length = 0; this.dt = dt;
     const net = this.net;
     for (const t of world.trains.values()) {
       const hp = net.pos(t.head);
@@ -53,8 +59,8 @@ export class TrainsView {
   }
 
   /** Zeichnet Momentaufnahmen (Wiederholung) */
-  syncPoses(poses: TrainPose[], playerId: string | null) {
-    this.frame++;
+  syncPoses(poses: TrainPose[], playerId: string | null, dt = 0) {
+    this.frame++; this.doors.length = 0; this.dt = dt;
     for (const p of poses) this.place(p.id, null, p, p.id === playerId, false);
     for (const id of [...this.trains.keys()]) if (this.trains.get(id)!.seen !== this.frame) this.drop(id);
   }
@@ -71,6 +77,7 @@ export class TrainsView {
       const cons = t ? t.consist : pose!.types.map((x) => ({ type: vehicleType(x) }));
       cons.forEach((c, i) => {
         const model = buildVehicle(c.type, this.q);
+        if (this.shadows) model.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.receiveShadow = true; o.castShadow = o.parent === model.group || this.q === 'high'; } });
         this.group.add(model.group);
         tr!.vehicles.push({ model, uid: uids[i], type: c.type.id });
       });
@@ -127,6 +134,20 @@ export class TrainsView {
         smoke: type.traction === 'steam' ? Math.min(1, 0.25 + (t ? t.ctl.throttle : 0.3)) : type.traction === 'diesel' ? (t ? t.ctl.throttle * 0.6 : 0) : 0,
         speed: vabs,
       });
+      const steam = type.traction === 'steam', stack = vr.model.stack, thr = t ? t.ctl.throttle : 0.3;
+      if (stack && this.dt > 0 && (steam || type.traction === 'diesel')) {
+        _b.set(stack[0], stack[1], stack[2]).applyQuaternion(g.quaternion).add(g.position);
+        const v = t ? t.v : pose!.v; _a.copy(_x).multiplyScalar(flipped ? -v : v);
+        this.smoke.emit(vr.uid, _b, _a, steam ? Math.min(1, 0.22 + thr * 0.9) : (t && !t.ctl.engine ? 0 : 0.12 + thr * 0.7), steam, this.dt);
+      }
+      if (vabs < 0.2 && (dl > 0.5 || dr > 0.5)) {
+        const loc = flipped ? { l: dr, r: dl } : { l: dl, r: dr };
+        vr.model.doorAt.forEach((d, k) => {
+          if ((d.side < 0 ? loc.l : loc.r) < 0.5) return;
+          _b.set(d.x, 1.0, d.z + d.side * 0.1).applyQuaternion(g.quaternion).add(g.position);
+          this.doors.push({ id: `${vr.uid}:${k}`, x: _b.x, y: _b.y, z: _b.z });
+        });
+      }
       if (isPlayer && first) { g.updateMatrixWorld(); this.leadMatrix.copy(g.matrixWorld); this.leadGroup = g; }
       off += type.len + 0.8;
     }
@@ -136,7 +157,7 @@ export class TrainsView {
   vehicleGroup(id: string, idx: number): THREE.Group | null { return this.trains.get(id)?.vehicles[idx]?.model.group ?? null; }
   vehicleCount(id: string): number { return this.trains.get(id)?.vehicles.length ?? 0; }
 
-  dispose() { for (const id of [...this.trains.keys()]) this.drop(id); this.group.removeFromParent(); }
+  dispose() { for (const id of [...this.trains.keys()]) this.drop(id); this.smoke.dispose(); this.group.removeFromParent(); }
 }
 
 import { vehicle } from '../trains/stock';
