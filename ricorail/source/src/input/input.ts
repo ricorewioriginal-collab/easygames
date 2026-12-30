@@ -4,7 +4,7 @@ export type Action =
   | 'panto' | 'mainSwitch' | 'lights' | 'sand' | 'pzb' | 'zs1' | 'isolate' | 'couple' | 'uncouple' | 'load' | 'unload' | 'cabChange'
   | 'camera' | 'cam1' | 'cam2' | 'cam3' | 'cam4' | 'cam5' | 'cam6' | 'cam7' | 'map' | 'pause' | 'help' | 'timewarp' | 'screenshot' | 'replay'
   | 'cutoffUp' | 'cutoffDown' | 'injector' | 'firing' | 'wipers' | 'cabLight' | 'parking' | 'shunt' | 'hud' | 'conductor' | 'ticket'
-  | 'menu' | 'doorsToggle';
+  | 'menu' | 'doorsToggle' | 'afb';
 
 export interface KeyDef { key: string; label: string; act: Action; shift?: boolean; hold?: boolean }
 
@@ -25,7 +25,7 @@ export const KEYS: KeyDef[] = [
   { key: 'Comma', label: ', / .', act: 'cutoffDown', hold: true }, { key: 'Period', label: '', act: 'cutoffUp', hold: true }, { key: 'KeyI', label: '⇧I', act: 'injector', shift: true },
   { key: 'KeyB', label: 'B', act: 'firing' }, { key: 'KeyO', label: 'O', act: 'wipers' }, { key: 'KeyL', label: '⇧L', act: 'cabLight', shift: true }, { key: 'KeyX', label: 'X', act: 'parking' },
   { key: 'KeyA', label: 'A', act: 'shunt' }, { key: 'F2', label: 'F2', act: 'hud' },
-  { key: 'F4', label: 'F4', act: 'conductor' }, { key: 'Enter', label: 'Enter', act: 'ticket' }, { key: 'F3', label: 'F3', act: 'menu' },
+  { key: 'F4', label: 'F4', act: 'conductor' }, { key: 'Enter', label: 'Enter', act: 'ticket' }, { key: 'F3', label: 'F3', act: 'menu' }, { key: 'KeyD', label: 'D', act: 'afb' },
 ];
 
 export const ACTION_LABELS: Partial<Record<Action, string>> = {
@@ -35,7 +35,7 @@ export const ACTION_LABELS: Partial<Record<Action, string>> = {
   zs1: 'Ersatzsignal anfordern', isolate: 'Gestörte Tür absperren', couple: 'Kuppeln vorbereiten', uncouple: 'Entkuppeln', load: 'Beladen', unload: 'Entladen', cabChange: 'Führerstand wechseln',
   camera: 'Kamera wechseln', map: 'Gleisplan / Karte', pause: 'Pause', help: 'Hilfe', timewarp: 'Zeitraffer', screenshot: 'Bildschirmfoto', replay: 'Wiederholung',
   cutoffDown: 'Dampf: Steuerung', injector: 'Dampf: Injektor', firing: 'Dampf: Feuern', wipers: 'Scheibenwischer', cabLight: 'Führerstandslicht', parking: 'Feststellbremse', shunt: 'Rangierfahrt an/aus', hud: 'Anzeige ein/aus',
-  conductor: 'Schaffner-Modus an/aus (Zug fährt selbst, W/S = gehen)', ticket: 'Schaffner: Fahrkarte prüfen', menu: 'Befehlsmenü (alle Funktionen)', doorsToggle: 'Türen freigeben/schließen',
+  conductor: 'Schaffner-Modus an/aus (Zug fährt selbst, W/S = gehen)', ticket: 'Schaffner: Fahrkarte prüfen', menu: 'Befehlsmenü (alle Funktionen)', doorsToggle: 'Türen freigeben/schließen', afb: 'AFB: Tempo automatisch halten',
 };
 
 /** Tastatur- und Gamepad-Zustand */
@@ -109,12 +109,12 @@ export class Input {
 /** Controller-Belegung (Standard-Layout): eine Liste für Spiel, Hilfe und Hinweise */
 export const PAD: [number, Action][] = [
   [0, 'pzb'], [1, 'doorsToggle'], [2, 'horn'], [3, 'camera'], [4, 'reverser'], [5, 'menu'],
-  [8, 'map'], [9, 'pause'], [10, 'sand'], [11, 'emergency'],
+  [8, 'map'], [9, 'pause'], [10, 'afb'], [11, 'emergency'],
   [12, 'throttleUp'], [13, 'throttleDown'], [14, 'brakeDown'], [15, 'brakeUp'],
 ];
 export const PAD_HELP: [string, string][] = [
   ['RT / LT', 'Fahrschalter auf / ab (je fester, desto schneller; rastet bei 0 ein)'], ['Linker Stick ↑↓', 'Fahrschalter wie RT/LT'], ['Steuerkreuz ↑↓', 'eine Fahr-/Bremsstufe'],
   ['Steuerkreuz ←→', 'Führerbremse lösen / anlegen'], ['Ⓐ', 'Sifa / Wachsam quittieren'], ['Ⓑ', 'Türen freigeben / schließen'], ['Ⓧ (halten)', 'Signalhorn'],
-  ['Ⓨ', 'Kamera'], ['LB', 'Richtungswender vor'], ['RB', 'Befehlsmenü: alle weiteren Funktionen'], ['L3 (halten)', 'Sanden'], ['R3', 'Schnellbremsung'],
+  ['Ⓨ', 'Kamera'], ['LB', 'Richtungswender vor'], ['RB', 'Befehlsmenü: alle weiteren Funktionen'], ['L3', 'AFB: Tempo automatisch halten'], ['R3', 'Schnellbremsung'],
   ['Rechter Stick', 'umsehen'], ['Ansicht/Select', 'Karte'], ['Start', 'Pause'],
 ];

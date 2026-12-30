@@ -13,7 +13,7 @@ const req = createRequire(import.meta.url);
 let pw;
 try { pw = req('playwright'); } catch { pw = req(join(execSync('npm root -g').toString().trim(), 'playwright')); }
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg' };
 const server = http.createServer(async (rq, rs) => {
   try {
     let p = decodeURIComponent(new URL(rq.url, 'http://x').pathname);
@@ -55,14 +55,17 @@ await session('desktop', { viewport: { width: 1280, height: 800 } }, async (page
   await page.goto(BASE);
   await page.waitForSelector('text=Jetzt fahren', { timeout: 30000 });
   ok('Desktop: Hauptmenü', true);
-  const menu = await page.locator('.menu2 .btn').allTextContents();
+  ok('Desktop: Auswahl Normalmodus und Kindermodus', await page.locator('.btn.pic.mode').count() === 2);
+  await page.click('.btn.pic.mode >> text=Normalmodus');
+  const menu = await page.locator('.tiles .btn').allTextContents();
   ok('Desktop: Online als „in Entwicklung“', menu.some((t) => /Online/.test(t) && /in Entwicklung/.test(t)));
   await shot(page, 'desktop-menu');
+  await page.click('button[aria-label="Zurück"]');
   // Software-Rendering im Test: niedrige Qualität
   await page.click('text=Einstellungen');
   await page.locator('label.f', { hasText: 'Qualität' }).locator('select').selectOption('low');
   await page.click('button[aria-label="Zurück"]');
-  await page.click('.tiles .btn >> nth=0'); await page.click('text=Freies Fahren');
+  await page.click('.btn.pic.mode >> text=Normalmodus'); await page.click('.tiles .btn >> nth=0'); await page.click('text=Freies Fahren');
   await page.click('text=Losfahren');
   await drive(page, 'Desktop');
   await page.waitForTimeout(1500);
@@ -71,7 +74,7 @@ await session('desktop', { viewport: { width: 1280, height: 800 } }, async (page
   await page.keyboard.press('KeyR');
   await page.keyboard.down('KeyQ'); await page.waitForTimeout(1500); await page.keyboard.up('KeyQ');
   await page.keyboard.down('KeyW');
-  for (let i = 0; i < 60 && !/(Fahren |F\d · )([5-9]\d|100) %/.test(await page.locator('.hud .tl').textContent()); i++) await page.waitForTimeout(500);
+  for (let i = 0; i < 60 && Number(await page.locator('.lever').getAttribute('aria-valuenow')) < 50; i++) await page.waitForTimeout(500);
   await page.keyboard.up('KeyW');
   let v = 0;
   for (let i = 0; i < 90 && v < 1; i++) { await page.waitForTimeout(1000); v = Number(await page.locator('.hud .speed').textContent()); }
@@ -94,7 +97,7 @@ await session('handy', { viewport: { width: 390, height: 844 }, isMobile: true, 
   await shot(page, 'handy-menu');
   const sw = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   ok('Handy: kein waagerechtes Scrollen im Menü', sw);
-  await page.tap('.tiles .btn >> nth=0'); await page.tap('text=Fahrplanfahrt');
+  await page.tap('.btn.pic.mode >> text=Normalmodus'); await page.tap('.tiles .btn >> nth=0'); await page.tap('text=Fahrplanfahrt');
   await page.tap('text=Dienst antreten');
   await drive(page, 'Handy');
   await page.waitForTimeout(1500);
@@ -103,6 +106,23 @@ await session('handy', { viewport: { width: 390, height: 844 }, isMobile: true, 
   await page.tap('.hud button[aria-label="Pause"]');
   await page.tap('text=Fahrt beenden');
   await page.waitForSelector('text=Dienst antreten', { timeout: 10000 });
+});
+
+await session('kinder', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }, async (page) => {
+  await page.goto(BASE);
+  await page.tap('.btn.pic.mode >> text=Kindermodus');
+  ok('Kinder: acht Züge und Spielzeugbahn', await page.locator('.pics .btn').count() === 9);
+  await page.tap('.pics .btn >> text=Straßenbahn');
+  await drive(page, 'Kinder');
+  const big = page.locator('.kbig'), press = async (label) => { await page.waitForSelector(`.kbig[aria-label="${label}"]`, { timeout: 60000 }); await big.tap(); };
+  await press('Türen auf'); await press('Türen zu');
+  ok('Kinder: Stern für die Türen', (await page.locator('.kst').textContent()) === '1');
+  await press('Los!');
+  ok('Kinder: Zug fährt los', await page.waitForFunction(() => parseFloat(document.querySelector('.krb i').style.width) > 1, null, { timeout: 100000 }).then(() => true));
+  await shot(page, 'kinder-fahrt');
+  await page.tap('.hud button[aria-label="Pause"]');
+  await page.tap('text=Fahrt beenden');
+  await page.waitForSelector('text=Welchen Zug', { timeout: 10000 });
 });
 
 await session('offline', { viewport: { width: 1024, height: 700 } }, async (page, ctx) => {

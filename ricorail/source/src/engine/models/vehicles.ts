@@ -32,6 +32,9 @@ export interface VehicleModel {
   bogies: THREE.Object3D[];
   update(a: VehicleAnim): void;
   dispose(): void;
+  /** Türen (lokal): Lage und Seite; Schornstein/Auspuff (lokal) */
+  doorAt: { x: number; z: number; side: 1 | -1 }[];
+  stack: [number, number, number] | null;
 }
 
 /**
@@ -64,8 +67,8 @@ const SEG: Record<Quality, number> = { low: 8, medium: 12, high: 18 };
 const SEGS: Record<Quality, number> = { low: 6, medium: 8, high: 12 };
 const CM: Record<Quality, number> = { low: 3, medium: 4, high: 6 };
 const NN: Record<Quality, number> = { low: 4, medium: 7, high: 11 };
-const TEXW: Record<Quality, number> = { low: 512, medium: 1024, high: 2048 };
-const FTW: Record<Quality, number> = { low: 128, medium: 256, high: 256 };
+const TEXW: Record<Quality, number> = { low: 1024, medium: 2048, high: 4096 };
+const FTW: Record<Quality, number> = { low: 256, medium: 512, high: 768 };
 const CAPW = 1.6;
 const GAUGE_Z = 0.7525;
 const GLASS = '#1c2833';
@@ -84,12 +87,12 @@ function canvasTex(key: string, w: number, h: number, draw: (g: CanvasRenderingC
   if (c) {
     draw(c.getContext('2d')!);
     t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   }
   TEXS.set(key, t);
   return t;
 }
-interface MO { color?: number; map?: THREE.Texture | null; rough?: number; metal?: number; emissive?: number; ei?: number; transparent?: boolean; opacity?: number; side?: THREE.Side; depthWrite?: boolean }
+interface MO { aux?: THREE.Texture | null; glow?: THREE.Texture | null; coat?: number; color?: number; map?: THREE.Texture | null; rough?: number; metal?: number; emissive?: number; ei?: number; transparent?: boolean; opacity?: number; side?: THREE.Side; depthWrite?: boolean }
 function mat(q: Quality, key: string, o: MO): THREE.Material {
   const k = (q === 'low' ? 'L|' : 'S|') + key;
   let m = MATS.get(k);
@@ -98,9 +101,38 @@ function mat(q: Quality, key: string, o: MO): THREE.Material {
     color: o.color ?? 0xffffff, map: o.map ?? null, emissive: o.emissive ?? 0, emissiveIntensity: o.ei ?? 1,
     transparent: !!o.transparent, opacity: o.opacity ?? 1, side: o.side ?? THREE.FrontSide, depthWrite: o.depthWrite ?? true,
   };
-  m = q === 'low' ? new THREE.MeshLambertMaterial(base) : new THREE.MeshStandardMaterial({ ...base, roughness: o.rough ?? 0.6, metalness: o.metal ?? 0.1 });
+  const pbr = { ...base, roughness: o.aux ? 1 : o.rough ?? 0.6, metalness: o.aux ? 1 : o.metal ?? 0.1, roughnessMap: o.aux ?? null, metalnessMap: o.aux ?? null };
+  if (o.glow) { pbr.emissive = 0xffffff; Object.assign(pbr, { emissiveMap: o.glow }); }
+  // Lack mit Klarlackschicht (hoch), sonst einfaches PBR-Material mit Umgebungsspiegelung
+  if (q === 'high' && o.coat) m = new THREE.MeshPhysicalMaterial({ ...pbr, clearcoat: o.coat, clearcoatRoughness: 0.12 });
+  else m = new THREE.MeshStandardMaterial(pbr);
+  if (o.glow) { m.userData.glow = true; (m as THREE.MeshStandardMaterial).emissiveIntensity = NIGHT; }
   MATS.set(k, m);
   return m;
+}
+let NIGHT = 0.12;
+/** Innenlicht der Züge (0 = Tag … 1 = Nacht/Tunnel) */
+export function setVehicleNight(n: number) { n = 0.1 + n * 1.25; if (Math.abs(n - NIGHT) < 0.01) return; NIGHT = n; for (const m of MATS.values()) if (m.userData.glow) (m as THREE.MeshStandardMaterial).emissiveIntensity = n; }
+/** Aus der Bemalung abgeleitet: Rauheit/Metall (Glas spiegelt) und Leuchtkarte (Innenlicht hinter Fenstern, LED-Anzeigen) */
+function auxMaps(key: string, src: THREE.Texture | null, inside: number, cab = 0): { aux: THREE.Texture | null; glow: THREE.Texture | null } {
+  if (!src) return { aux: null, glow: null };
+  if (TEXS.has(key + '|a')) return { aux: TEXS.get(key + '|a') ?? null, glow: TEXS.get(key + '|g') ?? null };
+  const c = src.image as HTMLCanvasElement, w = c.width >> 1, h = c.height >> 1, a = makeCanvas(w, h)!, b = makeCanvas(w, h)!, ga = a.getContext('2d', { willReadFrequently: true })!, gb = b.getContext('2d')!;
+  ga.drawImage(c, 0, 0, w, h); const A = ga.getImageData(0, 0, w, h), B = gb.createImageData(w, h), d = A.data, e = B.data;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, r = d[i], g = d[i + 1], bl = d[i + 2], glass = bl < 132 && bl - r >= 8 && bl > r * 1.24 && bl < r * 2.35 && g >= r, led = r > 200 && g > 90 && g < 190 && bl < 70 && r - g > 40;
+    if (glass) {
+      // Innenraum warm beleuchtet, je Abteil leicht verschieden; Führerstand (cab = Anteil am vorderen Ende) bleibt dunkel
+      const v = 0.88 + 0.12 * Math.sin(x / (h * 0.5)), k = x > w * (1 - cab) ? 0.04 : inside * v * 0.86;
+      e[i] = 255 * k; e[i + 1] = 222 * k; e[i + 2] = 168 * k;
+    }
+    if (led) { e[i] = 255; e[i + 1] = 150; e[i + 2] = 30; }
+    e[i + 3] = 255; const n = ((x * 374761 + y * 668265) >>> 5) % 9;
+    d[i] = 0; d[i + 1] = glass ? 14 : led ? 120 : 82 + n + (y / h > 0.72 ? (y / h - 0.72) * 330 : 0); d[i + 2] = glass ? 0 : 30; d[i + 3] = 255;
+  }
+  ga.putImageData(A, 0, 0); gb.putImageData(B, 0, 0);
+  const ta = new THREE.CanvasTexture(a), tg = new THREE.CanvasTexture(b); tg.colorSpace = THREE.SRGBColorSpace; ta.anisotropy = tg.anisotropy = 4;
+  TEXS.set(key + '|a', ta); TEXS.set(key + '|g', tg); return { aux: ta, glow: tg };
 }
 function paint(q: Quality, c: number, rough = 0.45, metal = 0.15): THREE.Material { return mat(q, `p|${c}|${rough}|${metal}`, { color: c, rough, metal }); }
 const css = (c: number) => '#' + (c & 0xffffff).toString(16).padStart(6, '0');
@@ -111,9 +143,9 @@ function shade(c: number, f: number): number {
 function lampMats(q: Quality) {
   return {
     off: mat(q, 'lamp|off', { color: 0x2a2c30, rough: 0.2, metal: 0.3 }),
-    head: mat(q, 'lamp|head', { color: 0xffffff, emissive: 0xfff2d8, ei: 1.6, rough: 0.2 }),
-    high: mat(q, 'lamp|high', { color: 0xffffff, emissive: 0xffffff, ei: 4, rough: 0.2 }),
-    tail: mat(q, 'lamp|tail', { color: 0xff3020, emissive: 0xff1a0a, ei: 2.2, rough: 0.2 }),
+    head: mat(q, 'lamp|head', { color: 0xffffff, emissive: 0xfff2d8, ei: 6, rough: 0.2 }),
+    high: mat(q, 'lamp|high', { color: 0xffffff, emissive: 0xffffff, ei: 14, rough: 0.2 }),
+    tail: mat(q, 'lamp|tail', { color: 0xff3020, emissive: 0xff1a0a, ei: 5, rough: 0.2 }),
   };
 }
 function unitPlane(): THREE.BufferGeometry {
@@ -335,6 +367,12 @@ class Pt {
     this.rr(xa, xb, ya, yb, r, '#000');
     this.g.fillStyle = gr; this.g.fill();
   }
+  /** LED-Zugziel: Punktmatrix-Schrift auf Schwarz; spiegelrichtig je Fahrzeugseite */
+  led(xa: number, xb: number, ya: number, yb: number, txt: string) {
+    this.rr(xa, xb, ya, yb, 0.03, '#08090a'); const g = this.g, a = Math.min(this.X(xa), this.X(xb)), w = Math.abs(this.X(xb) - this.X(xa)), t = this.Y(yb), h = this.Y(ya) - t;
+    g.save(); g.fillStyle = '#ff9a1e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `bold ${Math.max(5, h * 0.82)}px "DejaVu Sans Mono",Consolas,monospace`; g.fillText(txt, a + w / 2, t + h * 0.54, w * 0.94); g.restore();
+  }
+  text(x: number, y: number, h: number, txt: string, c: string, w = '700') { const g = this.g, ky = this.H / (this.y1 - this.y0); g.save(); g.translate(this.X(x), this.Y(y)); g.scale(this.k / ky, 1); g.fillStyle = c; g.textBaseline = 'middle'; g.font = `${w} ${Math.max(5, h * ky)}px "Helvetica Neue",Arial,sans-serif`; g.fillText(txt, 0, 0); g.restore(); }
   circle(x: number, y: number, r: number, c: string) { this.g.fillStyle = c; this.g.beginPath(); this.g.arc(this.X(x), this.Y(y), Math.max(1, r * this.k), 0, Math.PI * 2); this.g.fill(); }
   slats(xa: number, xb: number, ya: number, yb: number, step: number, c: string, bg = '#2c3036') {
     this.rect(xa, xb, ya, yb, bg);
@@ -465,8 +503,8 @@ class Ctx {
     this.uv = { x0: -this.L, x1: this.L, y0: 0.2, y1: 4.8 };
   }
   P(c: number, r = 0.45, m = 0.15) { return paint(this.q, c, r, m); }
-  get body() { return this.P(this.t.color, 0.4, 0.2); }
-  get acc() { return this.P(this.t.accent, 0.4, 0.2); }
+  get body() { return this.P(this.t.color, 0.35, 0.12); }
+  get acc() { return this.P(this.t.accent, 0.35, 0.12); }
   get dark() { return this.P(0x2a2d31, 0.75, 0.25); }
   get black() { return this.P(0x141516, 0.6, 0.3); }
   get metal() { return this.P(0x7c8187, 0.35, 0.7); }
@@ -475,7 +513,7 @@ class Ctx {
   shell(fn: (p: Pt) => void, key = 'side', fallback = this.t.color): THREE.Material {
     const W = TEXW[this.q], H = W / 8, uv = this.uv, k = `${key}|${this.t.id}|${this.q}`;
     const tex = canvasTex(k, W, H, (g) => { const p = new Pt(g, W, H, uv.x0, uv.x1, uv.y0, uv.y1); fn(p); if (key === 'side') this.weather(p); });
-    return mat(this.q, 'tx|' + k, { color: tex ? 0xffffff : fallback, map: tex, rough: 0.4, metal: 0.2 });
+    return mat(this.q, 'tx|' + k, { color: tex ? 0xffffff : fallback, map: tex, rough: 0.4, metal: 0.2, coat: 0.7, ...auxMaps(k, tex, this.t.seats ? 0.85 : 0, this.t.cab ? 4.4 / this.t.len : 0) });
   }
   /** Gebrauchsspuren: Blechstöße, Glanzlinie, Bremsstaub unten, Ruß am Dach, Fahrzeugnummer */
   weather(p: Pt) {
@@ -512,7 +550,7 @@ class Ctx {
   front(fn: (p: Pt) => void, key = 'front', fallback = this.t.color): THREE.Material {
     const W = FTW[this.q], uv = this.uv, k = `${key}|${this.t.id}|${this.q}`;
     const tex = canvasTex(k, W, W, (g) => fn(new Pt(g, W, W, CAPW, -CAPW, uv.y0, uv.y1)));
-    return mat(this.q, 'tx|' + k, { color: tex ? 0xffffff : fallback, map: tex, rough: 0.4, metal: 0.2 });
+    return mat(this.q, 'tx|' + k, { color: tex ? 0xffffff : fallback, map: tex, rough: 0.4, metal: 0.2, coat: 0.7, ...auxMaps(k, tex, 0.05) });
   }
   loft(sts: St[], side: THREE.Material, capF: THREE.Material | null, capR: THREE.Material | null) {
     this.b.add(side, loftGeo(sts, this.m, this.uv));
@@ -590,7 +628,7 @@ class Ctx {
         g.fillStyle = css(shade(color, 0.5)); g.fillRect(W / 2 - 2, 74, 4, 18);
       }
     });
-    return mat(this.q, 'tx|' + key, { color: tex ? 0xffffff : color, map: tex, rough: 0.4, metal: 0.2 });
+    return mat(this.q, 'tx|' + key, { color: tex ? 0xffffff : color, map: tex, rough: 0.4, metal: 0.2, ...(style === 'pax' ? auxMaps(key, tex, 0.7) : {}) });
   }
   panto(x: number, y: number, dir: 1 | -1 = 1) {
     const b = this.b;
@@ -610,6 +648,18 @@ class Ctx {
     this.lampsR(heads.map(([x, y, z]) => [-x, y, z] as V3), tails.map(([x, y, z]) => [-x, y, z] as V3));
   }
   /** Unterflurkästen zwischen x0..x1 */
+  /** Dachaufbauten: Klimageräte mit Lüftern, Kabelkanäle, Antennen */
+  roofUnits(xs: number[], y: number, w = 0.95, len = 2.6) {
+    const b = this.b, m = this.roof;
+    for (const x of xs) { b.box(m, x - len / 2, x + len / 2, y - 0.12, y + 0.24, -w, w); if (this.q !== 'low') for (const dx of [-0.55, 0.55]) { b.cyl(this.black, 'y', x + dx, y + 0.25, 0, 0.38, 0.03, this.seg); b.cyl(this.metal, 'y', x + dx, y + 0.27, 0, 0.1, 0.03, this.segS); } if (this.q === 'high') for (const s of [1, -1]) for (let k = -4; k <= 4; k++) b.box(this.black, x + k * 0.26 - 0.05, x + k * 0.26 + 0.05, y - 0.02, y + 0.16, s * w, s * (w + 0.012)); }
+    if (this.q !== 'low') { b.box(this.dark, -this.L + 1, this.L - 2.4, y - 0.03, y + 0.05, 0.42, 0.56); b.boxc(this.black, this.L - 3, y + 0.12, 0, 0.34, 0.2, 0.05); }
+  }
+  /** Führerstandsfront: Scheibenwischer, Griffstangen, Tritte, Schienenräumer */
+  cabFront(sts: St[], yw: number, zw: number, plough = true) {
+    if (this.q === 'low') return; const b = this.b, x = (y: number, z: number) => surfX(sts, y, z) + 0.03;
+    for (const s of [1, -1]) { const x0 = x(yw, 0.15 * s), x1 = x(yw + 0.55, zw * s); b.boxc(this.black, (x0 + x1) / 2, yw + 0.27, s * (0.15 + zw) / 2, 0.03, Math.hypot(0.55, zw - 0.15), 0.03, 0, 0, s * Math.atan2(zw - 0.15, 0.55)); }
+    if (plough) { const xp = x(1.3, 0) - 0.15; for (const s of [1, -1]) b.boxc(this.dark, xp, 0.42, s * 0.66, 0.1, 0.42, 1.25, 0, s * -0.28); }
+  }
   uf(x0: number, x1: number, y0 = 0.6, y1 = 1.1, m: THREE.Material = this.dark) {
     const n = Math.max(1, Math.round((x1 - x0) / 3.2));
     const step = (x1 - x0) / n;
@@ -701,7 +751,8 @@ function defHst(C: Ctx, end: boolean) {
     p.rect(wb0, wb1, 2.18, 3.02, GLASS);
     p.rect(wb0, wb1, 2.86, 3.02, '#2c3c48');
     for (let x = wb0 + 1.0; x < wb1; x += 2.05) p.rect(x, x + 0.07, 2.18, 3.02, '#8d969e');
-    for (const x of doorX) { p.rr(x - 0.5, x + 0.5, 1.1, 3.28, 0.06, '#15191d'); }
+    for (const x of doorX) { p.rr(x - 0.5, x + 0.5, 1.1, 3.28, 0.06, '#15191d'); p.led(x + 0.65, x + 1.95, 3.1, 3.36, 'FV 1'); p.text(x + 0.75, 1.95, 0.32, t.name.includes('1. Klasse') ? '1' : '2', '#3b4046'); }
+    p.text(-3.6, 1.98, 0.2, 'RR AERO 300', '#5b636b');
     if (end) {
       for (let x = xs; x <= xf; x += 0.03) {
         const v = nose((x - xs) / NL);
@@ -719,6 +770,7 @@ function defHst(C: Ctx, end: boolean) {
   } else { C.gangway(xf, 1); C.coupler(xf, 1); }
   C.doorsAt(doorX, 1, 0.95, 1.12, 2.12, P, C.doorMat(t.color, 'pax'));
   C.panto(end ? -6.5 : 0, P.yt - 0.02);
+  C.roofUnits(end ? [-10.5, -2.4] : [-8, 7.5], P.yt - 0.05, 0.8);
   C.uf(-7.4, 7.4, 0.62, 1.05);
   C.kinds = ['pax', 'pax'];
 }
@@ -742,13 +794,16 @@ function defDosto(C: Ctx, cab: boolean) {
     for (const x of [-12.2, -10.4]) p.win(x, x + 1.3, 2.15, 3.05, 0.1);
     if (!cab) for (const x of [9.1, 10.9]) p.win(x, x + 1.3, 2.15, 3.05, 0.1);
     else { p.win(9.0, 10.3, 2.15, 3.05, 0.1); p.rect(11.55, xf, 2.62, 4.05, '#141c24'); p.rect(10.5, 11.2, 2.3, 3.4, '#1a2028'); }
-    for (const x of doorX) { p.rr(x - 0.68, x + 0.68, 0.62, 2.62, 0.06, '#15191d'); p.hl(x - 0.75, x + 0.75, 2.72, 0.06, red); }
+    for (const x of doorX) { p.rr(x - 0.68, x + 0.68, 0.62, 2.62, 0.06, '#15191d'); p.hl(x - 0.75, x + 0.75, 2.72, 0.06, red); p.led(x - 0.62, x + 0.62, 2.84, 3.06, 'RE 5'); }
+    for (let x = -8; x < 8; x += 0.9) p.vl(x, 2.42, 2.6, 0.02, 'rgba(0,0,0,.25)');
+    p.text(-10.9, 1.75, 0.3, 'RegioStern', red); p.text(cab ? 9.0 : 9.2, 1.75, 0.34, '2', red);
   });
   const frontM = cab ? C.front((p) => {
     p.fill(css(t.color));
     p.rect(1.6, -1.6, 0, 1.75, red);
     p.rect(1.3, -1.3, 2.62, 3.3, '#141c24'); p.rect(0.04, -0.04, 2.62, 3.3, '#3a3f45');
     for (const s of [1, -1]) p.rr(s * 0.95, s * 0.45, 1.45, 1.85, 0.08, '#202326');
+    p.led(0.85, -0.85, 3.32, 3.56, 'RE 5 Koblenz'); p.hl(1.6, -1.6, 2.2, 0.08, red);
   }) : C.body;
   C.loft(sts, shell, frontM, C.body);
   C.buffers(xr, -1); C.gangway(xr - 0.0, -1, 1.25, 3.9, 0.6);
@@ -761,6 +816,7 @@ function defDosto(C: Ctx, cab: boolean) {
     C.lampsBoth([], [[xf + 0.02, 1.6, 1.0], [xf + 0.02, 1.6, -1.0]]);
   }
   C.doorsAt(doorX, 2, 0.68, 0.62, 2.0, P, C.doorMat(t.color, 'pax'));
+  C.roofUnits([-6, 0, 6], P.yt - 0.05, 0.85); if (cab) C.cabFront(sts, 2.62, 0.85);
   C.uf(-6.2, 6.2, 0.3, 0.6);
   C.kinds = ['pax', 'pax'];
 }
@@ -784,6 +840,7 @@ function defSb(C: Ctx, end: boolean) {
       for (let k = 0; k < n; k++) p.win(a + k * w + 0.12, a + (k + 1) * w - 0.12, 2.0, 3.25, 0.1);
     }
     for (const x of doorX) p.rr(x - 0.68, x + 0.68, 1.06, 3.2, 0.06, '#14181c');
+    for (const x of doorX) p.led(x - 0.55, x + 0.55, 3.28, 3.46, 'S3'); p.text(-6.6, 1.72, 0.34, 'S', '#ffffff');
     if (end) p.rect(xf - 1.6, xf, 2.35, 3.85, '#141c24');
   });
   const frontM = end ? C.front((p) => {
@@ -791,7 +848,7 @@ function defSb(C: Ctx, end: boolean) {
     p.rect(1.6, -1.6, 0, 1.4, red);
     p.rr(1.15, -1.15, 2.35, 3.5, 0.15, '#141c24');
     for (const s of [1, -1]) p.rr(s * 0.95, s * 0.45, 1.42, 1.72, 0.1, '#1b1d20');
-    p.hl(0.4, -0.4, 2.0, 0.12, red);
+    p.hl(0.4, -0.4, 2.0, 0.12, red); p.led(0.85, -0.85, 3.2, 3.44, 'S3 Innenstadt');
   }) : C.body;
   C.loft(sts, shell, frontM, C.body);
   C.gangway(xr, -1); C.coupler(xr, -1);
@@ -802,6 +859,7 @@ function defSb(C: Ctx, end: boolean) {
   } else { C.gangway(xf, 1); C.coupler(xf, 1); }
   C.doorsAt(doorX, 2, 0.68, 1.07, 2.12, P, C.doorMat(t.accent, 'pax'));
   C.panto(end ? -5.5 : 0, P.yt - 0.02);
+  C.roofUnits(end ? [-9.2, 1.5, 5] : [-6.5, 6.5], P.yt - 0.05); if (end) C.cabFront(sts, 2.4, 0.8);
   C.uf(-6.0, 6.0, 0.6, 1.05);
   C.kinds = ['pax', 'pax'];
 }
@@ -821,13 +879,14 @@ function defDmu(C: Ctx) {
     for (let x = xr + 0.6; x < 10.4; x += 1.6) { if (doorX.some((d) => Math.abs(x + 0.65 - d) < 1.2)) continue; p.win(x, x + 1.3, 2.1, 3.15, 0.08); }
     for (const x of doorX) p.rr(x - 0.68, x + 0.68, 1.12, 3.25, 0.05, '#14181c');
     p.rect(xf - 1.35, xf, 2.35, 3.95, '#141c24');
-    p.win(10.5, 10.95, 2.4, 3.2, 0.05);
+    p.win(10.5, 10.95, 2.4, 3.2, 0.05); p.led(-5.6, -4.4, 3.22, 3.4, 'RB 38'); p.text(-3.2, 1.8, 0.3, 'heideflitzer', '#ffffff');
   });
   const frontM = C.front((p) => {
     p.fill(css(t.color));
     p.rect(1.6, -1.6, 0, 1.62, gr);
     p.rect(1.3, -1.3, 2.35, 3.2, '#141c24'); p.rect(0.05, -0.05, 2.35, 3.2, '#3a3f45');
     for (const s of [1, -1]) p.rr(s * 1.0, s * 0.5, 1.7, 2.05, 0.08, '#1b1d20');
+    p.led(0.85, -0.85, 3.2, 3.44, 'RB 38 Heide');
   });
   C.loft(sts, shell, frontM, C.body);
   C.buffers(xr, -1); C.gangway(xr, -1);
@@ -842,6 +901,7 @@ function defDmu(C: Ctx) {
     for (const dx of [0.75, 2.25]) b.cyl(C.black, 'y', x0 + dx, P.yt + 0.34, 0, 0.5, 0.06, C.seg);
     b.cyl(C.metal, 'y', x0 - 0.3, P.yt + 0.25, 0.45, 0.08, 0.7, C.segS);
   }
+  C.cabFront(sts, 2.4, 0.85);
   C.uf(-6.8, 6.8, 0.55, 1.1);
   b.box(C.P(0x3a3f45), -2.2, 2.2, 0.45, 0.85, -0.6, 0.6);
   C.kinds = ['pax', 'pax'];
@@ -866,6 +926,8 @@ function defEloco(C: Ctx) {
       p.win(s * 6.25, s * 6.7, 2.75, 3.35, 0.04);
     }
     for (const x of [-5.4, -1.75, 1.95]) p.slats(x, x + 3.4, 2.45, 3.45, 0.12, '#55595e');
+    p.text(-2.6, 2.06, 0.36, 'E200', '#ffffff'); p.text(1.6, 2.06, 0.2, 'Sturmvogel', '#ffffff', '500');
+    for (let y = 1.86; y < 2.4; y += 0.13) p.hl(-5.6, -3.2, y, 0.02, 'rgba(0,0,0,.28)');
   });
   const frontM = C.front((p) => {
     p.fill(css(t.color));
@@ -873,12 +935,15 @@ function defEloco(C: Ctx) {
     p.hl(1.6, -1.6, 1.68, 0.18, ac);
     p.rect(1.6, -1.6, 2.5, 3.0, '#141c24');
     for (const s of [1, -1]) p.rr(s * 1.22, s * 0.5, 1.95, 2.3, 0.1, '#1b1d20');
+    p.text(0.32, 2.12, 0.18, 'E 200', '#ffffff');
   });
   C.loft(sts, shell, frontM, frontM);
   C.buffers(xe, 1, C.dark); C.buffers(-xe, -1, C.dark);
   const hl: V3[] = [[xe + 0.02, 2.12, 0.85], [xe + 0.02, 2.12, -0.85], [surfX(sts, 3.93, 0) + 0.02, 3.93, 0]];
   C.lampsBoth(hl, [[xe + 0.02, 2.12, 1.1], [xe + 0.02, 2.12, -1.1]]);
+  C.cabFront(front, 2.55, 0.9); C.cabFront(front, 2.55, 0.9);
   const b = C.b, y = P.yt;
+  if (C.q !== 'low') for (const s of [1, -1]) for (const z of [1, -1]) for (const dx of [6.02, 6.93]) b.boxc(C.metal, s * dx, 2.2, z * 1.55, 0.035, 1.6, 0.035);
   b.box(C.metal, -1.4, 1.4, y - 0.05, y + 0.25, -0.5, 0.5);
   for (const x of [-2.6, 2.6]) b.box(C.dark, x - 1.0, x + 1.0, y - 0.08, y + 0.22, -0.9, 0.9);
   b.box(C.P(0xb08d3c, 0.4, 0.6), -4.0, 4.0, y + 0.38, y + 0.44, -0.04, 0.04);
@@ -1484,7 +1549,7 @@ export function buildVehicle(type: VehicleType, q: Quality): VehicleModel {
     return { m, c };
   });
 
-  let steam: { drivers: THREE.Object3D[]; rods: THREE.Mesh[]; puffs: THREE.Mesh[]; s: SteamT } | null = null;
+  let steam: { drivers: THREE.Object3D[]; rods: THREE.Mesh[]; s: SteamT } | null = null;
   if (tpl.steam) {
     const s = tpl.steam, drivers: THREE.Object3D[] = [], rods: THREE.Mesh[] = [];
     for (const x of s.drivers) {
@@ -1497,12 +1562,7 @@ export function buildVehicle(type: VehicleType, q: Quality): VehicleModel {
       m.scale.set(1, i % 3 === 0 ? 0.12 : 0.1, 0.05);
       group.add(m); rods.push(m);
     }
-    const puffs: THREE.Mesh[] = [];
-    let pg = GEOS.get('puff|' + q);
-    if (!pg) { pg = new THREE.IcosahedronGeometry(1, q === 'high' ? 1 : 0); GEOS.set('puff|' + q, pg); }
-    const pm = mat(q, 'puff', { color: 0xd8d8d8, transparent: true, opacity: 0.55, rough: 1, depthWrite: false });
-    for (let i = 0; i < (q === 'low' ? 2 : 3); i++) { const m = new THREE.Mesh(pg, pm); m.visible = false; group.add(m); puffs.push(m); }
-    steam = { drivers, rods, puffs, s };
+    steam = { drivers, rods, s };
   }
 
   const A = 1.75;
@@ -1559,16 +1619,6 @@ export function buildVehicle(type: VehicleType, q: Quality): VehicleModel {
         setArm(co, px, py, hx, s.cylY, side * 1.0);
         setArm(pi, hx, s.cylY, s.cylX + 0.3, s.cylY, side * 1.02);
       }
-      const sm = Math.min(1, Math.max(0, a.smoke));
-      for (let i = 0; i < steam.puffs.length; i++) {
-        const m = steam.puffs[i];
-        m.visible = sm > 0.03;
-        if (!m.visible) continue;
-        let f = (wa / Math.PI) * 0.5 + i / 3; f -= Math.floor(f);
-        const sc = (0.25 + f * 0.9) * (0.4 + 0.6 * sm);
-        m.position.set(s.chimney[0] - f * Math.min(3, Math.abs(a.speed) * 0.15), s.chimney[1] + f * 1.8, 0);
-        m.scale.set(sc, sc * 0.8, sc);
-      }
     }
   }
   update({ wheelAngle: 0, panto: 0, doorL: 0, doorR: 0, frontLights: 0, rearLights: 0, cabLight: false, load: 0, cargo: null, smoke: 0, speed: 0 });
@@ -1578,5 +1628,8 @@ export function buildVehicle(type: VehicleType, q: Quality): VehicleModel {
     group.removeFromParent();
     group.clear();
   }
-  return { group, bogies, update, dispose };
+  const seen = new Set<string>(), doorAt: VehicleModel['doorAt'] = [];
+  for (const d of tpl.doors) { const x = Math.round(d.x / 1.5) * 1.5, k = `${x}|${d.side}`; if (!seen.has(k)) { seen.add(k); doorAt.push({ x: d.x, z: d.z, side: d.side }); } }
+  const stack = tpl.steam ? ([...tpl.steam.chimney] as [number, number, number]) : type.traction === 'diesel' && type.power ? ([type.body === 'shunter' ? type.len * 0.2 : 0, 4.1, 0.3] as [number, number, number]) : null;
+  return { group, bogies, update, dispose, doorAt, stack };
 }

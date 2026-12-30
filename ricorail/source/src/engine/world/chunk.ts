@@ -6,7 +6,12 @@ import { F_BR, F_TUN } from './field';
 import { GeoBuf, mix, rgb, rgbStr, scale, type RGB, type V3 } from './geo';
 import { hasDom, signTexture } from './materials';
 import { fbm, hash2, rng } from './noise';
-import { decorate, person } from './deco';
+import { decorate } from './deco';
+import { SURF, WIN } from './surfaces';
+import { AD, decal } from './decals';
+import { vegetation, type VegSet } from './veg';
+import { catenary, lineside, buildSignals, type DigitSet } from './lineside';
+import { platform } from './platform';
 
 /** Qualitätsparameter für den Aufbau */
 export interface QP {
@@ -14,9 +19,11 @@ export interface QP {
   /** Gitterzellen je Chunk (nah) und für entfernte Chunks; Grenze der Nah-Auflösung (m) */
   n: number; cell: number; nFar: number; lodDist: number;
   trees: number; houses: number; people: number;
-  sleepers3d: boolean; shadows: boolean; maxTex: number; wires: boolean;
+  shadows: boolean; maxTex: number; wires: boolean;
 }
 
+/** Standplatz eines Reisenden: x, y, z, Blickrichtung, Zufallswert, Gleisindex, s */
+export interface PersonSpot { x: number; y: number; z: number; a: number; r: number; ti: number; s: number; side: number }
 export interface LampSet { mesh: THREE.InstancedMesh; ids: string[]; kind: Uint8Array; first: Int32Array; cache: Uint8Array }
 export interface XingObj { ids: string[]; arms: THREE.Object3D[]; lights: THREE.Mesh[] }
 
@@ -24,7 +31,9 @@ export class Chunk {
   readonly group = new THREE.Group();
   lamps: LampSet | null = null;
   xings: XingObj[] = [];
-  sleepers: THREE.InstancedMesh | null = null;
+  digits: DigitSet | null = null;
+  veg: VegSet | null = null;
+  people: PersonSpot[] = [];
   readonly own: { dispose(): void }[] = [];
   tris = 0;
   constructor(readonly key: number, readonly cx: number, readonly cz: number, readonly n: number, readonly cell: number, readonly h: Float64Array) {}
@@ -36,7 +45,8 @@ export class Chunk {
       if (m.isMesh && m.userData.ownGeo) m.geometry.dispose();
     });
     for (const d of this.own) d.dispose();
-    this.own.length = 0; this.xings.length = 0; this.lamps = null; this.sleepers = null;
+    this.own.length = 0; this.xings.length = 0; this.lamps = null; this.digits = null; this.people.length = 0;
+    this.veg?.dispose(); this.veg = null;
   }
 }
 
@@ -49,18 +59,17 @@ export function gridSample(h: ArrayLike<number>, n: number, fx: number, fz: numb
   return h11 + (h01 - h11) * (1 - u) + (h10 - h11) * (1 - w);
 }
 
-// Farbpalette (linear)
+// Farbpalette (linear). Texturen sind auf Mittelgrau normiert, die Farbe bestimmt also den Grundton.
 export const C = {
-  ballast: rgb(0x9a948a), yard: rgb(0x6a655f), tunBed: rgb(0x5a5650),
-  railTop: rgb(0xbdb8b0), railSide: rgb(0x5d4a3e), mast: rgb(0x6d7378), wire: rgb(0x2a2a2a),
-  plat: rgb(0x9d988f), platEdge: rgb(0xcfcabc), platLine: rgb(0xf2f2f2), platSnow: rgb(0xdfe4e8),
-  tunnel: rgb(0x3e3b38), portal: rgb(0x8a847a), deck: rgb(0x8f8c86), pillar: rgb(0x9a968e),
-  sigHead: rgb(0x1c1c1c), sigMast: rgb(0x8a8e92), road: rgb(0x4e5054), post: rgb(0xe8e8e8),
-  lampGlow: rgb(0xffe2a0), roof: rgb(0x55595e), white: rgb(0xf0f0f0), dark: rgb(0x222222),
-  grassSp: rgb(0x6fa84a), grassSu: rgb(0x5c8f3c), grassAu: rgb(0x8c8a3f), snow: rgb(0xe9eef2),
-  rock: rgb(0x7d7a74), dirt: rgb(0x8a7350), sand: rgb(0xd8c58e), seabed: rgb(0x6e7a5a),
-  wheat: rgb(0xc8b25a), field: rgb(0x7fae4a), plough: rgb(0x7a5a3a), rape: rgb(0xd8cf3a),
-  city: rgb(0x7c7f83), asphalt: rgb(0x4a4c50), neonGround: rgb(0x2a2c38),
+  ballast: rgb(0x8f877c), yard: rgb(0x746c62), tunBed: rgb(0x5a5650),
+  railTop: rgb(0xd8d6d2), railSide: rgb(0x6b4a36), mast: rgb(0x9aa1a5), wire: rgb(0x3a2f28), insul: rgb(0x5a2a1c),
+  plat: rgb(0xa19d95), platEdge: rgb(0xb9b5ab), platLine: rgb(0xf0f0ec), platDark: rgb(0x6c6963),
+  tunnel: rgb(0x6a655e), portal: rgb(0x9a9184), deck: rgb(0x9a968e), pillar: rgb(0xa6a196), girder: rgb(0x3f6a5c),
+  sigHead: rgb(0x0c0d0e), sigMast: rgb(0xa4a9ad), road: rgb(0x55575a), post: rgb(0xe8e8e8),
+  lampGlow: rgb(0xffe2a8), roof: rgb(0x6d7276), white: rgb(0xf0f0f0), dark: rgb(0x1c1d1f), red: rgb(0xc41f1b), yellow: rgb(0xf0b800),
+  grassSp: rgb(0x6f864c), grassSu: rgb(0x6d8048), grassAu: rgb(0x807c4c), grassWi: rgb(0x7a7a4c),
+  rock: rgb(0x7d7a74), dirt: rgb(0x85755c), sand: rgb(0xd8c58e), seabed: rgb(0x5d6650),
+  city: rgb(0x86888a), asphalt: rgb(0x55575a), neonGround: rgb(0x3a3d48), steel: rgb(0xb4babd), glassDk: rgb(0x1c2a33),
 };
 const LAMP_OFF = rgb(0x111111);
 
@@ -69,10 +78,15 @@ const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpE = new THRE
 /** Sammelt alle Geometrien eines Chunks */
 export class CB {
   readonly ox: number; readonly oz: number;
-  readonly st = new GeoBuf(); readonly bed = new GeoBuf(true); readonly glow = new GeoBuf(); readonly water = new GeoBuf();
+  readonly st = new GeoBuf(true); readonly glow = new GeoBuf(true); readonly ter = new GeoBuf(); readonly water = new GeoBuf(); readonly dec = new GeoBuf(true);
+  /** Gewichte je Geländepunkt: Feld, Fels, Sand/Boden, Wald */
+  readonly splat: number[] = [];
+  /** Bäume und Büsche: x, y, z, Größe, Art, Zufall */
+  readonly trees: number[] = [];
+  /** Ziffern (Zs 3) */
+  readonly digPos: number[] = []; readonly digIds: string[] = [];
   readonly signs = new Map<string, { g: GeoBuf; name: string }>();
   readonly lampPos: number[] = []; readonly lampIds: string[] = []; readonly lampKind: number[] = []; readonly lampFirst: number[] = [];
-  readonly sleepM: number[] = [];
   readonly rnd: () => number;
   readonly winter: boolean;
   readonly P: PointInfo = { x: 0, y: 0, z: 0, dx: 1, dy: 0, dz: 0 };
@@ -81,7 +95,7 @@ export class CB {
   constructor(readonly ctx: WorldCtx, readonly q: QP, readonly cx: number, readonly cz: number, n: number) {
     this.n = n; this.cell = CH / n;
     this.ox = cx * CH; this.oz = cz * CH;
-    for (const g of [this.st, this.bed, this.glow, this.water]) { g.ox = this.ox; g.oz = this.oz; }
+    for (const g of [this.st, this.glow, this.ter, this.water, this.dec]) { g.ox = this.ox; g.oz = this.oz; }
     this.rnd = rng((hash2(cx, cz, ctx.seed) * 4294967296) >>> 0);
     this.winter = (ctx.net.def.theme.season ?? 'summer') === 'winter';
     this.chunk = new Chunk(ckey(cx, cz), cx, cz, n, CH / n, new Float64Array((n + 1) * (n + 1)));
@@ -113,10 +127,11 @@ export function* chunkSteps(ctx: WorldCtx, q: QP, cx: number, cz: number, n: num
   yield* buildTerrain(b); yield;
   const runs = ctx.runs.get(b.chunk.key);
   if (runs) for (let k = 0; k < runs.length; k++) { buildRun(b, runs[k].t, runs[k].i0, runs[k].i1); if (k % 3 === 2) yield; }
-  buildSignals(b);
+  buildSignals(b); lineside(b);
   buildCrossings(b);
   buildPortals(b); yield;
   yield* decorate(b); yield;
+  yield* vegetation(b); yield;
   return yield* finish(b);
 }
 
@@ -155,35 +170,33 @@ function* buildTerrain(b: CB): Generator<void, void, void> {
   const h = b.chunk.h;
   for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) h[j * (n + 1) + i] = hb[(j + 1) * W + i + 1];
 
-  // Farben
-  const grass = theme.ground ? rgbStr(theme.ground, C.grassSu) : season === 'spring' ? C.grassSp : season === 'autumn' ? C.grassAu : season === 'winter' ? C.snow : C.grassSu;
+  // Farben und Gewichte
+  const grass = theme.ground ? rgbStr(theme.ground, C.grassSu) : season === 'spring' ? C.grassSp : season === 'autumn' ? C.grassAu : season === 'winter' ? C.grassWi : C.grassSu;
   const city = theme.terrain === 'city', neon = theme.buildings === 'neon';
-  const fields = (theme.terrain === 'plain' || theme.terrain === 'hills' || theme.terrain === 'river') && season !== 'winter';
-  const sea = T.seaLevel, snowLine = season === 'winter' ? -1e9 : theme.terrain === 'mountain' ? 1650 : 1e9;
-  const g = b.st, base = g.verts, cols: RGB[] = [];
+  const fields = theme.terrain === 'plain' || theme.terrain === 'hills' || theme.terrain === 'river';
+  const sea = T.seaLevel, tl = theme.terrain === 'mountain' ? 1500 : 1e9;
+  const g = b.ter, base = g.verts, cols: RGB[] = [], sp = b.splat;
   let minH = Infinity;
   for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
     const k = (j + 1) * W + i + 1, y = hb[k];
     minH = Math.min(minH, y);
     const gx = (hb[k + 1] - hb[k - 1]) / (2 * cell), gz = (hb[k + W] - hb[k - W]) / (2 * cell);
     const l = Math.hypot(gx, 1, gz), nx = -gx / l, ny = 1 / l, nz = -gz / l;
-    const x = ox + i * cell, z = oz + j * cell, slope = 1 - ny;
-    let c: RGB = grass;
-    const nv = fbm(x / 170, z / 170, ctx.seed + 3, 2);
-    c = scale(c, 1 + nv * 0.12);
+    const x = ox + i * cell, z = oz + j * cell, slope = 1 - ny, d = dN[k];
+    let c: RGB = grass, wF = 0, wR = 0, wS = 0, wW = 0;
+    c = scale(c, 1 + fbm(x / 170, z / 170, ctx.seed + 3, 2) * 0.12);
     if (city) {
-      c = neon ? C.neonGround : C.city;
-      const mx = ((x % 120) + 120) % 120, mz = ((z % 120) + 120) % 120;
-      if (mx < 14 || mz < 14) c = C.asphalt;
-    } else if (fields && dN[k] > T.flat + 25 && slope < 0.08) {
-      const fx = Math.floor(x / 170), fz = Math.floor(z / 115), r = hash2(fx, fz, ctx.seed + 77);
-      if (r < 0.5) { const pick = r < 0.15 ? C.wheat : r < 0.27 ? C.field : r < 0.38 ? C.plough : season === 'spring' ? C.rape : C.wheat; c = mix(c, pick, 0.85); }
+      c = neon ? C.neonGround : C.city; wS = 1;
+    } else {
+      const forest = forestAt(ctx, x, z);
+      if (d > T.flat - 2) wW = Math.min(1, Math.max(0, forest * 3));
+      if (fields && d > T.flat + 14 && slope < 0.05 && stationDist(ctx, x, z) > 520) wF = Math.min(1, Math.max(0, (d - T.flat - 14) / 12)) * (1 - Math.min(1, wW * 2));
+      wR = Math.min(1, Math.max(0, (slope - 0.2) / 0.16)); if (y > tl) wR = Math.max(wR, Math.min(0.75, (y - tl) / 500));
+      // Randweg und Schotterreste am Gleis
+      if (d < 7 && !(fN[k] & F_TUN)) { wS = 0.75; c = mix(c, C.dirt, 0.8); }
+      if (sea !== null && y < sea + 1.4) { c = y < sea - 0.5 ? C.seabed : C.sand; wS = 1; wW = 0; wF = 0; wR *= 0.4; }
     }
-    if (slope > 0.25) c = mix(c, season === 'winter' && slope < 0.45 ? C.snow : C.rock, Math.min(1, (slope - 0.25) / 0.2));
-    if (y > snowLine) c = mix(c, C.snow, Math.min(1, (y - snowLine) / 120) * (slope > 0.5 ? 0.4 : 1));
-    if (dN[k] < T.flat + 4 && !(fN[k] & F_TUN)) c = mix(c, season === 'winter' ? C.snow : C.dirt, 0.35);
-    if (sea !== null && y < sea + 1.5) c = y < sea - 0.5 ? C.seabed : C.sand;
-    g.v(x, y, z, nx, ny, nz, c); cols.push(c);
+    g.v(x, y, z, nx, ny, nz, c); cols.push(c); sp.push(wF * 255, wR * 255, wS * 255, wW * 255);
   }
   // Schürzen an den Rändern (keine Risse zwischen Chunks unterschiedlicher Auflösung)
   const hv0 = (i: number, j: number) => h[j * (n + 1) + i];
@@ -191,6 +204,7 @@ function* buildTerrain(b: CB): Generator<void, void, void> {
     for (const [i0, j0, i1, j1, ox2, oz2] of [[k, 0, k + 1, 0, 0, -1], [k, n, k + 1, n, 0, 1], [0, k, 0, k + 1, -1, 0], [n, k, n, k + 1, 1, 0]]) {
       const x0 = ox + i0 * cell, z0 = oz + j0 * cell, x1 = ox + i1 * cell, z1 = oz + j1 * cell, y0 = hv0(i0, j0), y1 = hv0(i1, j1);
       g.quad([x0, y0, z0], [x1, y1, z1], [x1, y1 - 6, z1], [x0, y0 - 6, z0], cols[j0 * (n + 1) + i0], ox2, 0, oz2);
+      for (let m = 0; m < 16; m++) sp.push(0);
     }
   }
   // Dreiecke; an Tunnelportalen werden störende Dreiecke ausgelassen
@@ -229,61 +243,61 @@ function portalCut(ps: WorldCtx['portals'], x: number, z: number, hs: number[], 
   return false;
 }
 
+/** Waldanteil 0..1 (gleiche Funktion für Bodenfarbe und Bäume) */
+export function forestAt(ctx: WorldCtx, x: number, z: number): number {
+  const th = ctx.net.def.theme.terrain; if (th === 'city') return 0;
+  const th0 = th === 'mountain' ? 0.02 : th === 'hills' ? 0.12 : th === 'coast' ? 0.3 : 0.2;
+  return Math.max(0, Math.min(1, (fbm(x / 420, z / 420, ctx.seed + 41, 3) - th0) * 4));
+}
+export function stationDist(ctx: WorldCtx, x: number, z: number): number {
+  let d = 1e9; for (const p of ctx.stPts) d = Math.min(d, Math.hypot(p.x - x, p.z - z) - Math.min(350, p.pax * 0.12)); return d;
+}
+
 // ------------------------------------------------------------------ Gleis
 function buildRun(b: CB, ti: number, i0: number, i1: number) {
-  const { ctx, q } = b, t = ctx.idx.tracks[ti], NX = ctx.nx[ti], NZ = ctx.nz[ti];
-  const px = t.px, py = t.py, pz = t.pz, cs = t.cs;
+  const { ctx, q } = b, t = ctx.idx.tracks[ti], NX = ctx.nx[ti], NZ = ctx.nz[ti], g = b.st;
+  const px = t.px, py = t.py, pz = t.pz, cs = t.cs, lo = q.level === 'low';
   const FB = ctx.idx.base[ti], FL = ctx.idx.flag, yard = !!t.def.yard;
   const fAt = (s: number) => FL[FB + t.seg(s)];
   const O = (i: number, l: number, dh: number): V3 => [px[i] + NX[i] * l, py[i] + dh, pz[i] + NZ[i] * l];
-  const v0 = cs[i0] - (cs[i0] % 0.6);
+  const v0 = cs[i0] - (cs[i0] % 1.8);
   const gl = ctx.gapL[ti], gr = ctx.gapR[ti];
   for (let i = i0; i <= i1; i++) {
     const tun = (FL[FB + i] & F_TUN) !== 0, bridge = (FL[FB + i] & F_BR) !== 0;
     const bedCol = tun ? C.tunBed : yard ? C.yard : C.ballast;
-    const va = (cs[i] - v0) / 0.6, vb = (cs[i + 1] - v0) / 0.6;
+    const va = (cs[i] - v0) / 1.8, vb = (cs[i + 1] - v0) / 1.8;
     const nx = (NX[i] + NX[i + 1]) / 2, nz = (NZ[i] + NZ[i + 1]) / 2;
-    // Schotterbett
-    b.bed.quad(O(i, -1.5, -0.2), O(i, 1.5, -0.2), O(i + 1, 1.5, -0.2), O(i + 1, -1.5, -0.2), bedCol, 0, 1, 0, [0, va, 1, va, 1, vb, 0, vb]);
-    b.bed.quad(O(i, -2.5, -0.85), O(i, -1.5, -0.2), O(i + 1, -1.5, -0.2), O(i + 1, -2.5, -0.85), bedCol, -nx, 1, -nz, [0.02, va, 0.02, va, 0.02, vb, 0.02, vb]);
-    b.bed.quad(O(i, 1.5, -0.2), O(i, 2.5, -0.85), O(i + 1, 2.5, -0.85), O(i + 1, 1.5, -0.2), bedCol, nx, 1, nz, [0.98, va, 0.98, va, 0.98, vb, 0.98, vb]);
-    // Schienen
-    for (const r of [-0.7175, 0.7175]) {
-      b.st.quad(O(i, r - 0.036, 0), O(i, r + 0.036, 0), O(i + 1, r + 0.036, 0), O(i + 1, r - 0.036, 0), C.railTop, 0, 1, 0);
-      b.st.quad(O(i, r - 0.036, -0.17), O(i, r - 0.036, 0), O(i + 1, r - 0.036, 0), O(i + 1, r - 0.036, -0.17), C.railSide, -nx, 0, -nz);
-      b.st.quad(O(i, r + 0.036, 0), O(i, r + 0.036, -0.17), O(i + 1, r + 0.036, -0.17), O(i + 1, r + 0.036, 0), C.railSide, nx, 0, nz);
-    }
-    if (t.def.rack) {
-      b.st.quad(O(i, -0.06, -0.04), O(i, 0.06, -0.04), O(i + 1, 0.06, -0.04), O(i + 1, -0.06, -0.04), C.railSide, 0, 1, 0);
-      b.st.quad(O(i, -0.06, -0.2), O(i, -0.06, -0.04), O(i + 1, -0.06, -0.04), O(i + 1, -0.06, -0.2), C.dark, -nx, 0, -nz);
-      b.st.quad(O(i, 0.06, -0.04), O(i, 0.06, -0.2), O(i + 1, 0.06, -0.2), O(i + 1, 0.06, -0.04), C.dark, nx, 0, nz);
-    }
-    // Fahrdraht (+ Tragseil)
-    if (t.def.elec) {
-      for (const hh of q.wires ? [5.5, 6.7] : [5.5]) {
-        b.st.quad(O(i, -0.025, hh), O(i, 0.025, hh), O(i + 1, 0.025, hh), O(i + 1, -0.025, hh), C.wire, 0, -1, 0);
-        b.st.quad(O(i, -0.025, hh), O(i, -0.025, hh + 0.05), O(i + 1, -0.025, hh + 0.05), O(i + 1, -0.025, hh), C.wire, -nx, 0, -nz);
-        b.st.quad(O(i, 0.025, hh + 0.05), O(i, 0.025, hh), O(i + 1, 0.025, hh), O(i + 1, 0.025, hh + 0.05), C.wire, nx, 0, nz);
+    // Gleisrost (Schwellen im Schotter) und Bettungsflanken
+    g.use(SURF.bed);
+    g.quad(O(i, -1.5, -0.17), O(i, 1.5, -0.17), O(i + 1, 1.5, -0.17), O(i + 1, -1.5, -0.17), bedCol, 0, 1, 0, [0, va, 1, va, 1, vb, 0, vb]);
+    g.use(SURF.ballast);
+    // zwischen Nachbargleisen durchgehende Bettung
+    const eL = gl < 7 ? gl / 2 + 0.6 : 2.0, eR = gr < 7 ? gr / 2 + 0.6 : 2.0;
+    g.quad(O(i, -eL, -0.2), O(i, -1.5, -0.17), O(i + 1, -1.5, -0.17), O(i + 1, -eL, -0.2), bedCol, 0, 1, 0);
+    g.quad(O(i, 1.5, -0.17), O(i, eR, -0.2), O(i + 1, eR, -0.2), O(i + 1, 1.5, -0.17), bedCol, 0, 1, 0);
+    if (gl >= 7) g.quad(O(i, -3.1, -0.9), O(i, -2.0, -0.2), O(i + 1, -2.0, -0.2), O(i + 1, -3.1, -0.9), bedCol, -nx, 1.3, -nz);
+    if (gr >= 7) g.quad(O(i, 2.0, -0.2), O(i, 3.1, -0.9), O(i + 1, 3.1, -0.9), O(i + 1, 2.0, -0.2), bedCol, nx, 1.3, nz);
+    // Schienen: blanke Lauffläche, rostiger Steg und Fuß
+    for (const r of [-0.7535, 0.7535]) {
+      g.use(SURF.flat, WIN.polish); g.quad(O(i, r - 0.036, 0), O(i, r + 0.036, 0), O(i + 1, r + 0.036, 0), O(i + 1, r - 0.036, 0), C.railTop, 0, 1, 0);
+      g.use(SURF.dirt);
+      for (const sg of [-1, 1]) {
+        g.quad(O(i, r + 0.036 * sg, 0), O(i, r + 0.036 * sg, lo ? -0.17 : -0.04), O(i + 1, r + 0.036 * sg, lo ? -0.17 : -0.04), O(i + 1, r + 0.036 * sg, 0), C.railSide, nx * sg, 0, nz * sg);
+        if (!lo) g.quad(O(i, r + 0.036 * sg, -0.04), O(i, r + 0.075 * sg, -0.17), O(i + 1, r + 0.075 * sg, -0.17), O(i + 1, r + 0.036 * sg, -0.04), C.railSide, nx * sg, 0.4, nz * sg);
       }
     }
-    if (tun && gl >= 7) tubeSeg(b, O, i, nx, nz, gr < 7 ? gr + 4.4 : 4.4);
-    if (bridge) deckSeg(b, O, i, nx, nz, gl < 7 ? gl / 2 : 2.9, gr < 7 ? gr / 2 : 2.9, gl < 7, gr < 7);
-  }
-  const sA = cs[i0], sB = cs[i1 + 1], P = b.P;
-  // Masten
-  if (t.def.elec) {
-    const ms = gr < 7 && gl >= 7 ? -1 : 1;
-    // Mittlere Gleise (beidseits Nachbarn < 7 m): keine Masten im Gleiszwischenraum
-    if (gr >= 7 || gl >= 7) for (let s = Math.ceil(sA / 60) * 60; s < sB; s += 60) {
-      if (fAt(s) & F_TUN) continue;
-      t.point(s, P); const nx = -P.dz, nz = P.dx;
-      const mx = P.x + nx * ms * 3.3, mz = P.z + nz * ms * 3.3;
-      const gy = Math.min(P.y - 0.9, b.H(mx, mz));
-      b.st.box(mx, gy, mz, P.dx, P.dz, 0.3, 0.3, P.y + 7.3 - gy, C.mast);
-      b.st.box(P.x + nx * ms * 1.6, P.y + 6.6, P.z + nz * ms * 1.6, nx, nz, 3.8, 0.12, 0.14, C.mast);
-      b.st.box(P.x + nx * ms * 1.4, P.y + 5.62, P.z + nz * ms * 1.4, nx, nz, 3.6, 0.08, 0.08, C.mast);
+    if (t.def.rack) {
+      g.quad(O(i, -0.06, -0.04), O(i, 0.06, -0.04), O(i + 1, 0.06, -0.04), O(i + 1, -0.06, -0.04), C.steel, 0, 1, 0);
+      g.quad(O(i, -0.06, -0.2), O(i, -0.06, -0.04), O(i + 1, -0.06, -0.04), O(i + 1, -0.06, -0.2), C.dark, -nx, 0, -nz);
+      g.quad(O(i, 0.06, -0.04), O(i, 0.06, -0.2), O(i + 1, 0.06, -0.2), O(i + 1, 0.06, -0.04), C.dark, nx, 0, nz);
     }
+    g.use(SURF.concrete);
+    if (tun && gl >= 7) tubeSeg(b, O, i, nx, nz, gr < 7 ? gr + 4.4 : 4.4);
+    if (bridge) deckSeg(b, O, i, nx, nz, gl < 7 ? gl / 2 : 3.4, gr < 7 ? gr / 2 : 3.4, gl < 7, gr < 7);
   }
+  g.use(0);
+  const sA = cs[i0], sB = cs[i1 + 1], P = b.P;
+  if (t.def.elec) catenary(b, ti, sA, sB, fAt);
   // Tunnelbeleuchtung
   if (gl >= 7) for (let s = Math.ceil(sA / 40) * 40; s < sB; s += 40) {
     if (!(fAt(s) & F_TUN)) continue;
@@ -292,23 +306,12 @@ function buildRun(b: CB, ti: number, i0: number, i1: number) {
   // Brückenpfeiler
   if (gl >= 7) for (let s = Math.ceil(sA / 30) * 30; s < sB; s += 30) {
     if (!(fAt(s) & F_BR)) continue;
-    t.point(s, P); const nx = -P.dz, nz = P.dx, wr = gr < 7 ? gr + 2.9 : 2.9;
-    const c = (wr - 2.9) / 2, x = P.x + nx * c, z = P.z + nz * c;
+    t.point(s, P); const nx = -P.dz, nz = P.dx, wr = gr < 7 ? gr + 3.4 : 3.4;
+    const c = (wr - 3.4) / 2, x = P.x + nx * c, z = P.z + nz * c;
     const gy = ctx.terrain.height(x, z, null) - 1.5;
-    if (P.y - 2.3 - gy > 1) b.st.box(x, gy, z, nx, nz, wr + 2.9 - 0.6, 2.2, P.y - 2.3 - gy, C.pillar);
+    if (P.y - 2.3 - gy > 1) { g.use(SURF.wall); g.box(x, gy, z, nx, nz, wr + 2.8, 2.0, P.y - 2.9 - gy, C.pillar); g.use(SURF.concrete); g.box(x, P.y - 2.9, z, nx, nz, wr + 3.6, 2.6, 0.6, C.deck); g.use(0); }
   }
-  // 3D-Schwellen (hohe Qualität): Matrix direkt schreiben (Drehung um y, lokale x-Achse = Gleisnormale)
-  if (q.sleepers3d && b.n === q.n) {
-    const M = b.sleepM;
-    for (let i = i0; i <= i1; i++) {
-      const l = cs[i + 1] - cs[i], dx = (px[i + 1] - px[i]) / l, dz = (pz[i + 1] - pz[i]) / l, dy = (py[i + 1] - py[i]) / l;
-      for (let s = Math.ceil(cs[i] / 0.6) * 0.6; s < cs[i + 1]; s += 0.6) {
-        const f = s - cs[i];
-        M.push(-dz, 0, dx, 0, 0, 1, 0, 0, -dx, 0, -dz, 0, px[i] + dx * f - b.ox, py[i] + dy * f - 0.25, pz[i] + dz * f - b.oz, 1);
-      }
-    }
-  }
-  // Bahnsteige, Ladestellen
+  // Bahnsteige
   const pl = ctx.plats.get(ti);
   if (pl) for (const inf of pl) {
     const a = Math.max(inf.p.s0, sA), e = Math.min(inf.p.s1, sB);
@@ -344,93 +347,6 @@ function deckSeg(b: CB, O: OFn, i: number, nx: number, nz: number, dl: number, d
   }
 }
 
-// ------------------------------------------------------------------ Bahnsteig
-function platform(b: CB, ti: number, inf: { p: { s0: number; s1: number; side: 'L' | 'R'; nr: string; height?: number; track: string }; st: { id: string; name: string; pax?: number }; w: number }, a: number, e: number) {
-  const t = b.ctx.idx.tracks[ti], sg = inf.p.side === 'R' ? 1 : -1, W = inf.w;
-  const ph = inf.p.height && inf.p.height > 0.2 && inf.p.height < 1.5 ? inf.p.height : 0.76;
-  const top = b.winter ? C.platSnow : C.plat;
-  const pts = Math.max(1, Math.ceil((e - a) / 8));
-  const P = b.P;
-  const at = (s: number, l: number, dh: number): V3 => { t.point(s, P); return [P.x - P.dz * sg * l, P.y + dh, P.z + P.dx * sg * l]; };
-  const lat = [1.65, 1.95, 2.1, 1.65 + W];
-  for (let k = 0; k < pts; k++) {
-    const s0 = a + ((e - a) * k) / pts, s1 = a + ((e - a) * (k + 1)) / pts;
-    t.point(s0, P); const nx = -P.dz * sg, nz = P.dx * sg;
-    const cols = [C.platEdge, C.platLine, top];
-    for (let m = 0; m < 3; m++) b.st.quad(at(s0, lat[m], ph), at(s0, lat[m + 1], ph), at(s1, lat[m + 1], ph), at(s1, lat[m], ph), cols[m], 0, 1, 0);
-    b.st.quad(at(s0, 1.65, -0.6), at(s0, 1.65, ph), at(s1, 1.65, ph), at(s1, 1.65, -0.6), C.platEdge, -nx, 0, -nz);
-    b.st.quad(at(s0, 1.65 + W, ph), at(s0, 1.65 + W, -1.6), at(s1, 1.65 + W, -1.6), at(s1, 1.65 + W, ph), C.platEdge, nx, 0, nz);
-  }
-  for (const [s, d] of [[inf.p.s0, -1], [inf.p.s1, 1]] as [number, number][]) {
-    if (s < a - 0.01 || s > e + 0.01) continue;
-    t.point(s, P);
-    b.st.quad(at(s, 1.65, ph), at(s, 1.65 + W, ph), at(s, 1.65 + W, -1.6), at(s, 1.65, -1.6), C.platEdge, P.dx * d, 0, P.dz * d);
-  }
-  const len = inf.p.s1 - inf.p.s0, mid = (inf.p.s0 + inf.p.s1) / 2, cl = 1.65 + W / 2;
-  // Lampen
-  for (let s = Math.ceil(a / 25) * 25; s < e; s += 25) {
-    const [x, y, z] = at(s, W > 2 ? 1.65 + W - 0.4 : cl, ph);
-    b.st.box(x, y, z, P.dx, P.dz, 0.12, 0.12, 4.3, C.mast);
-    b.glow.box(x - P.dz * sg * -0.2, y + 4.15, z + P.dx * sg * -0.2, -P.dz, P.dx, 0.6, 0.22, 0.12, C.lampGlow);
-  }
-  // Dach
-  // Bahnsteigdach über der Bahnsteigmitte (dort hält die Zugspitze), in 8-m-Stücken, folgt Kurven
-  const Ls = Math.min(160, len * (inf.st.pax && inf.st.pax > 1500 ? 0.7 : 0.45)), r0 = Math.max(a, mid - Ls / 2), r1 = Math.min(e, mid + Ls / 2);
-  if (r1 - r0 > 1) {
-    const n = Math.max(1, Math.ceil((r1 - r0) / 8)), rw = Math.max(1.4, W * 0.85);
-    for (let k = 0; k < n; k++) {
-      const s0 = r0 + ((r1 - r0) * k) / n, s1 = r0 + ((r1 - r0) * (k + 1)) / n, sm = (s0 + s1) / 2;
-      const [x, y, z] = at(sm, cl, ph);
-      b.st.box(x, y + 3.4, z, P.dx, P.dz, s1 - s0 + 0.05, rw, 0.25, C.roof, b.winter ? C.snow : C.roof);
-      if (Math.floor(s0 / 16) !== Math.floor(s1 / 16) || k === 0) b.st.box(x, y, z, P.dx, P.dz, 0.22, 0.22, 3.4, C.mast);
-    }
-  }
-  // Stationsschilder
-  for (const f of [0.18, 0.82]) {
-    const s = inf.p.s0 + len * f; if (s < a || s >= e) continue;
-    const [x, y, z] = at(s, cl, ph), dx = P.dx, dz = P.dz;
-    b.st.box(x - dx * 1.7, y, z - dz * 1.7, dx, dz, 0.1, 0.1, 2.9, C.mast);
-    b.st.box(x + dx * 1.7, y, z + dz * 1.7, dx, dz, 0.1, 0.1, 2.9, C.mast);
-    const g = b.sign(inf.st.id, inf.st.name), nx = -dz, nz = dx;
-    const A: V3 = [x - dx * 1.6, y + 2.2, z - dz * 1.6], B: V3 = [x + dx * 1.6, y + 2.2, z + dz * 1.6];
-    const A2: V3 = [A[0], y + 3.0, A[2]], B2: V3 = [B[0], y + 3.0, B[2]];
-    const off = (p: V3, k: number): V3 => [p[0] + nx * k, p[1], p[2] + nz * k];
-    g.quad(off(A, 0.03), off(B, 0.03), off(B2, 0.03), off(A2, 0.03), C.white, nx, 0, nz, [0, 0, 1, 0, 1, 1, 0, 1]);
-    g.quad(off(B, -0.03), off(A, -0.03), off(A2, -0.03), off(B2, -0.03), C.white, -nx, 0, -nz, [0, 0, 1, 0, 1, 1, 0, 1]);
-  }
-  // Reisende
-  const dens = b.q.people * Math.min(2, 0.5 + (inf.st.pax ?? 300) / 1000);
-  const cnt = Math.round((e - a) * dens);
-  const r = rng((hash2(ti, Math.floor(a), b.ctx.seed) * 4294967296) >>> 0);
-  for (let k = 0; k < cnt; k++) {
-    const s = a + r() * (e - a), l = 1.65 + 0.8 + r() * Math.max(0.1, W - 1.3);
-    const [x, y, z] = at(s, l, ph), ang = r() * Math.PI * 2;
-    person(b, x, y, z, Math.cos(ang), Math.sin(ang), r);
-  }
-}
-
-// ------------------------------------------------------------------ Signale
-function buildSignals(b: CB) {
-  const list = b.ctx.sigs.get(b.chunk.key); if (!list) return;
-  for (const s of list) {
-    const { x, y, z, fx, fz, sx, sz } = s;
-    const gy = Math.min(y - 0.8, b.H(x, z));
-    let lamps: [number, number, number][]; // [seitlich, Höhe, vor]
-    if (s.kind === 2) {
-      b.st.box(x, gy, z, fx, fz, 0.35, 0.6, y + 0.55 - gy, C.sigHead);
-      lamps = [[-0.15, 0.32, 0.19], [0.15, 0.32, 0.19]];
-    } else {
-      const top = s.kind === 0 ? 4.8 : 4.6;
-      b.st.box(x, gy, z, fx, fz, 0.16, 0.16, y + top - gy, C.sigMast);
-      const h0 = s.kind === 0 ? 3.2 : 3.6;
-      b.st.box(x + fx * 0.16, y + h0, z + fz * 0.16, fx, fz, 0.24, 0.55, top + 0.1 - h0, C.sigHead);
-      lamps = s.kind === 0 ? [[0, 4.45, 0.3], [0, 4.0, 0.3], [0, 3.55, 0.3]] : [[0, 4.3, 0.3], [0, 3.85, 0.3]];
-    }
-    b.lampIds.push(s.id); b.lampKind.push(s.kind); b.lampFirst.push(b.lampPos.length / 4);
-    for (const [l, hh, f] of lamps) b.lampPos.push(x + sx * l + fx * f, y + hh, z + sz * l + fz * f, Math.atan2(fx, fz));
-  }
-}
-
 // ------------------------------------------------------------------ Bahnübergänge
 function buildCrossings(b: CB) {
   const list = b.ctx.xings.get(b.chunk.key); if (!list) return;
@@ -439,7 +355,8 @@ function buildCrossings(b: CB) {
     const { x, y, z, rdx, rdz, tdx, tdz } = g;
     const u0 = g.uMin - 3.5, u1 = g.uMax + 3.5;
     const pt = (u: number, v: number, yy: number): V3 => [x + rdx * u + tdx * v, yy, z + rdz * u + tdz * v];
-    b.st.quad(pt(u0, -3, y - 0.02), pt(u1, -3, y - 0.02), pt(u1, 3, y - 0.02), pt(u0, 3, y - 0.02), C.road, 0, 1, 0);
+    b.st.use(SURF.concrete); b.st.quad(pt(u0, -3, y - 0.02), pt(u1, -3, y - 0.02), pt(u1, 3, y - 0.02), pt(u0, 3, y - 0.02), C.platDark, 0, 1, 0);
+    b.st.use(SURF.asphalt);
     // Rampen und Zufahrten (dem Gelände folgend)
     for (const sgn of [-1, 1]) {
       let uPrev = sgn < 0 ? u0 : u1, yPrev = y - 0.02;
@@ -448,20 +365,27 @@ function buildCrossings(b: CB) {
         const yy = b.H(x + rdx * u, z + rdz * u) + 0.2;
         const ya = sgn < 0 ? yy : yPrev, yb = sgn < 0 ? yPrev : yy, ua = sgn < 0 ? u : uPrev, ub = sgn < 0 ? uPrev : u;
         b.st.quad(pt(ua, -3, ya), pt(ub, -3, yb), pt(ub, 3, yb), pt(ua, 3, ya), C.road, 0, 1, 0);
+        if (k > 1) for (const v of [-2.75, 0, 2.75]) if (v || k % 2) decal(b.dec, AD.white, pt(ua, v - 0.07, ya + 0.03), pt(ua, v + 0.07, ya + 0.03), pt(ub, v + 0.07, yb + 0.03), pt(ub, v - 0.07, yb + 0.03), 0, 1, 0);
         uPrev = u; yPrev = yy;
       }
     }
+    b.st.use(0);
     const obj: XingObj = { ids: g.ids, arms: [], lights: [] };
     for (const [u, v, dir] of [[u0 - 1.2, 3.6, -1], [u1 + 1.2, -3.6, 1]] as [number, number, number][]) {
       const [px, , pz] = pt(u, v, 0);
-      b.st.box(px, y - 0.9, pz, tdx, tdz, 0.3, 0.3, 3.0, C.post);
+      b.st.box(px, y - 0.9, pz, tdx, tdz, 0.3, 0.3, 1.9, C.post); b.st.box(px, y + 1, pz, tdx, tdz, 0.12, 0.12, 2.6, C.post);
+      // Andreaskreuz (Straßenseite) und Lichtzeichen
+      { const sg = u < 0 ? -1 : 1, ux = px + rdx * sg * 0.1, uz = pz + rdz * sg * 0.1, hy = y + 3.15;
+        for (const k of [-1, 1]) { const e0: V3 = [ux - tdx * 0.62, hy - 0.42 * k, uz - tdz * 0.62], e1: V3 = [ux + tdx * 0.62, hy + 0.42 * k, uz + tdz * 0.62];
+          const w = 0.1; b.dec.use(0); decal(b.dec, AD.cross, [e0[0], e0[1] - w, e0[2]], [e1[0], e1[1] - w, e1[2]], [e1[0], e1[1] + w, e1[2]], [e0[0], e0[1] + w, e0[2]], rdx * sg, 0, rdz * sg); }
+        b.st.box(px, y + 2.0, pz, rdx, rdz, 0.14, 0.42, 0.62, C.sigHead); }
       const piv = new THREE.Group();
       piv.position.set(px - b.ox, y + 1.0, pz - b.oz);
       piv.rotation.set(0, Math.atan2(-tdz * dir, tdx * dir), 0);
       const arm = new THREE.Mesh(M.armGeo, M.barrier); arm.position.set(0.2, 0, 0);
       piv.add(arm); b.chunk.group.add(piv); obj.arms.push(piv);
-      const light = new THREE.Mesh(M.xLightGeo, M.xOff);
-      light.position.set(px - b.ox, y + 2.25, pz - b.oz);
+      const light = new THREE.Mesh(M.xLightGeo, M.xOff), sg = u < 0 ? -1 : 1;
+      light.position.set(px - b.ox + rdx * sg * 0.09, y + 2.42, pz - b.oz + rdz * sg * 0.09); light.rotation.y = Math.atan2(rdx * sg, rdz * sg);
       b.chunk.group.add(light); obj.lights.push(light);
     }
     b.chunk.xings.push(obj);
@@ -474,6 +398,7 @@ function buildPortals(b: CB) {
     if (!b.inside(p.x, p.z)) continue;
     const L = p.L + 3, R = p.R + 3, c = (R - L) / 2, w = L + R;
     const x = p.x + p.nx * c, z = p.z + p.nz * c, y0 = p.y - 3;
+    b.st.use(SURF.wall);
     // Pfeiler links/rechts und Sturz
     const side = (l: number, wd: number) => b.st.box(p.x + p.nx * l, y0, p.z + p.nz * l, p.nx, p.nz, wd, 1.6, 16, C.portal);
     side(-p.L - 1.5, 3); side(p.R + 1.5, 3);
@@ -486,6 +411,7 @@ function buildPortals(b: CB) {
       if (h0 >= 7.39 && h1 >= 7.39) continue;
       for (const sg of [1, -1]) b.st.quad(Q(l0, h0), Q(l1, h1), Q(l1, 7.45), Q(l0, 7.45), C.portal, p.dx * sg, 0, p.dz * sg);
     }
+    b.st.use(SURF.concrete); b.st.box(x, p.y + 13, z, p.nx, p.nz, w + 0.8, 2.2, 0.5, C.deck); b.st.use(0);
   }
 }
 
@@ -500,17 +426,24 @@ function* finish(b: CB): Generator<void, Chunk, void> {
     m.matrixAutoUpdate = false; m.updateMatrix();
     grp.add(m); ch.tris += g.tris; return m;
   };
+  const gt = b.ter.toGeometry();
+  if (gt) {
+    gt.setAttribute('splat', new THREE.BufferAttribute(Uint8Array.from(b.splat), 4, true)); gt.deleteAttribute('surf');
+    const m = new THREE.Mesh(gt, M.terrain); m.name = 'terrain'; m.userData.ownGeo = true; m.receiveShadow = q.shadows; m.matrixAutoUpdate = false; m.updateMatrix();
+    grp.add(m); ch.tris += b.ter.tris;
+  }
   b.st.appendGlow(b.glow);
   add(b.st, M.stat, 'static', true);
-  add(b.bed, M.bed, 'bed', false);
   add(b.water, M.water, 'water', false);
+  add(b.dec, M.decal, 'decals', false);
   if (b.signs.size) yield; // Schildtexturen (Canvas) im nächsten Bild
   for (const [, s] of b.signs) {
     const tex = hasDom() ? signTexture(s.name, q.maxTex) : null;
-    const mat = tex ? new THREE.MeshBasicMaterial({ map: tex }) : M.signPlain;
+    const mat = tex ? new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.12, roughness: 0.4 }) : M.signPlain;
     if (tex) { ch.own.push(tex, mat); }
     add(s.g, mat, 'sign', false);
   }
+  if (b.trees.length && b.ctx.veg) { ch.veg = b.ctx.veg.chunk(b); if (ch.veg) { grp.add(ch.veg.mesh); ch.tris += ch.veg.n * 2; } }
   // Signallampen (Farbe je Bild über instanceColor)
   const nl = b.lampPos.length / 4;
   if (nl) {
@@ -523,16 +456,10 @@ function* finish(b: CB): Generator<void, Chunk, void> {
     }
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
     im.computeBoundingSphere();
-    grp.add(im); ch.tris += nl * 8;
+    grp.add(im); ch.tris += nl * 14;
     ch.lamps = { mesh: im, ids: b.lampIds, kind: Uint8Array.from(b.lampKind), first: Int32Array.from(b.lampFirst), cache: new Uint8Array(b.lampIds.length).fill(255) };
   }
-  const ns = b.sleepM.length / 16;
-  if (ns) {
-    const im = new THREE.InstancedMesh(M.sleeperGeo, M.sleeper, ns); im.name = 'sleepers';
-    (im.instanceMatrix.array as Float32Array).set(b.sleepM); im.instanceMatrix.needsUpdate = true;
-    im.computeBoundingSphere(); im.receiveShadow = q.shadows;
-    grp.add(im); ch.sleepers = im; ch.tris += ns * 12;
-  }
+  ch.digits = M.digitMesh(b); if (ch.digits) grp.add(ch.digits.mesh);
   return ch;
 }
 const LAMP_COLOR_OFF = new THREE.Color().setRGB(LAMP_OFF[0], LAMP_OFF[1], LAMP_OFF[2]);

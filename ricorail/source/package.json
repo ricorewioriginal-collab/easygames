@@ -1,6 +1,6 @@
 {
   "name": "ricorail-simulator-3d",
-  "version": "0.9.0",
+  "version": "2.0.0",
   "private": true,
   "description": "RicoRail Simulator 3D – Eisenbahnsimulator für easygames (TypeScript, Three.js).",
   "type": "module",
