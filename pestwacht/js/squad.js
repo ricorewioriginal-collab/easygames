@@ -20,11 +20,11 @@
   Q.STAGES = Q.REGIONS.length * Q.PER;
   // Gegner: rolle v = Nahkampf, f = Fernkampf; Werte im Verhältnis zur Etappenstärke
   Q.FOES = {
-    ratte: { name: 'Aschratte', foe: 'ratte', size: 1.35, hp: 0.62, atk: 0.75, def: 5, r: 'v', cd: 0.9, spd: 3.4, oath: 'dorn' }, gaenger: { name: 'Graugänger', look: 'gaenger', size: 1.15, hp: 1.05, atk: 0.9, def: 8, r: 'v', cd: 1.4, spd: 1.8, oath: 'flut' },
-    kraehe: { name: 'Nebelkrähe', foe: 'kraehe', size: 1.7, hp: 0.6, atk: 1.0, def: 4, r: 'f', cd: 1.2, spd: 3, oath: 'glut' }, bandit: { name: 'Plünderer', look: 'raeuber', size: 1.2, hp: 1.15, atk: 1.05, def: 12, r: 'v', cd: 1.3, spd: 2.4, oath: 'glut' },
+    ratte: { name: 'Aschkriecher', foe: 'ratte', size: 1.35, hp: 0.62, atk: 0.75, def: 5, r: 'v', cd: 0.9, spd: 3.4, oath: 'dorn' }, gaenger: { name: 'Graugänger', look: 'gaenger', size: 1.15, hp: 1.05, atk: 0.9, def: 8, r: 'v', cd: 1.4, spd: 1.8, oath: 'flut' },
+    kraehe: { name: 'Nebelschwinge', foe: 'kraehe', size: 1.7, hp: 0.6, atk: 1.0, def: 4, r: 'f', cd: 1.2, spd: 3, oath: 'glut' }, bandit: { name: 'Plünderer', look: 'raeuber', size: 1.2, hp: 1.15, atk: 1.05, def: 12, r: 'v', cd: 1.3, spd: 2.4, oath: 'glut' },
     schleicher: { name: 'Schleicher', look: 'schleicher', size: 1.1, hp: 0.75, atk: 1.35, def: 6, r: 'v', cd: 1.0, spd: 3.6, dive: 1, oath: 'dorn' }, nebelwirker: { name: 'Nebelwirker', look: 'nebelwirker', size: 1.15, hp: 0.8, atk: 1.15, def: 6, r: 'f', cd: 1.7, spd: 1.8, heals: 1, oath: 'flut' },
     aschling: { name: 'Aschling', look: 'aschling', size: 1.25, hp: 1.35, atk: 1.0, def: 16, r: 'v', cd: 1.5, spd: 2, oath: 'glut' }, bestie: { name: 'Hornbestie', foe: 'bestie', size: 1.15, hp: 2.1, atk: 1.4, def: 14, r: 'v', cd: 1.9, spd: 1.9, oath: 'dorn' },
-    schwarmfuerst: { name: 'Schwarmfürst', foe: 'schwarmfuerst', size: 0.95, hp: 6, atk: 1.8, def: 14, r: 'v', cd: 1.7, spd: 1.2, boss: 1, oath: 'dorn' }, faeulnismutter: { name: 'Fäulnismutter', foe: 'faeulnismutter', size: 0.95, hp: 6.5, atk: 1.6, def: 12, r: 'f', cd: 1.9, spd: 1, boss: 1, oath: 'flut' },
+    schwarmfuerst: { name: 'Nebelkoloss', foe: 'schwarmfuerst', size: 0.95, hp: 6, atk: 1.8, def: 14, r: 'v', cd: 1.7, spd: 1.2, boss: 1, oath: 'dorn' }, faeulnismutter: { name: 'Moormutter', foe: 'faeulnismutter', size: 0.95, hp: 6.5, atk: 1.6, def: 12, r: 'f', cd: 1.9, spd: 1, boss: 1, oath: 'flut' },
     hauptmann: { name: 'Eidbrecher', foe: 'hauptmann', size: 0.95, hp: 6, atk: 2, def: 17, r: 'v', cd: 1.8, spd: 1.6, boss: 1, oath: 'glut' }
   };
   Q.ARTS = {

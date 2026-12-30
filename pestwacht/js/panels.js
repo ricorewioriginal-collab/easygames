@@ -259,7 +259,7 @@
     if (s && PW.SITES[s.type].prod) rows.push(['Ertrag', PW.costText(PW.SITES[s.type].prod) + '/min (wenn besetzt: 60 %)']);
     const bp = PW.BIOMES[t.b].prod; if (own === 'P') rows.push(['Regionsertrag', PW.costText(Object.fromEntries(Object.entries(bp).map(([k, v]) => [k, v * 0.5]))) + '/min']);
     const d = i === S.world.caps[0] ? null : M.defenders(S, i), pw = estPower(S, d);
-    if (d && pw > 0) rows.push(['Verteidiger', '≈ ' + fmt(pw) + ' Stärke' + (d.boss ? ' · 💀 ' + esc(PW.BOSSES[d.boss].name) : '') + (d.mon ? ' (Seuchenwesen)' : '')]);
+    if (d && pw > 0) rows.push(['Verteidiger', '≈ ' + fmt(pw) + ' Stärke' + (d.boss ? ' · 💀 ' + esc(PW.BOSSES[d.boss].name) : '') + (d.mon ? ' (Nebelwesen)' : '')]);
     const foreign = S.marches.filter(a => a.owner !== 'P' && M.curTile(a) === i);
     if (foreign.length) rows.push(['Unterwegs', foreign.map(a => esc(M.ownerName(S, a.owner)) + ' ' + M.MISSIONS[a.mission].icon).join(', ')]);
     let body = kv(rows);
@@ -457,7 +457,7 @@
     if (silent) return;
     const won = r.won, s0 = r.r.sides[0], s1 = r.r.sides[1], lost = o => PW.UNIT_IDS.filter(k => (o.lost[k] || 0) + (o.wounded[k] || 0) > 0).map(k => ((o.lost[k] || 0) + (o.wounded[k] || 0)) + ' ' + PW.UNITS[k].icon).join(' ') || '—';
     U.sfx(won ? 'sieg' : 'niederlage');
-    U.modal('bres', won ? '🏆 Sieg!' : r.r.fled === 0 ? '🏳️ Rückzug' : '💀 Niederlage', () => '<p>' + esc(r.rep ? r.rep.extra || '' : '') + '</p>' + kv([['Dauer', r.r.t + ' s'], ['Eigene Verluste', lost(s0)], ['Gegnerische Verluste', lost(s1) + (Object.keys(s1.mon || {}).length ? ' (Seuchenwesen)' : '')], ['Erfahrung', '+' + s0.xp]]) + '<p class="small muted">Überlebende kehren mit Verwundeten heim.</p>', { size: 'narrow' });
+    U.modal('bres', won ? '🏆 Sieg!' : r.r.fled === 0 ? '🏳️ Rückzug' : '💀 Niederlage', () => '<p>' + esc(r.rep ? r.rep.extra || '' : '') + '</p>' + kv([['Dauer', r.r.t + ' s'], ['Eigene Verluste', lost(s0)], ['Gegnerische Verluste', lost(s1) + (Object.keys(s1.mon || {}).length ? ' (Nebelwesen)' : '')], ['Erfahrung', '+' + s0.xp]]) + '<p class="small muted">Überlebende kehren mit Verwundeten heim.</p>', { size: 'narrow' });
   };
   // Seitenfenster im Schlachtmodus
   const side0 = U.side;

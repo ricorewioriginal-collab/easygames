@@ -38,7 +38,8 @@
     MAT.ok = new T.MeshBasicMaterial({ color: 0x7ff0b0, transparent: true, opacity: 0.35, depthWrite: false });
     MAT.bad = new T.MeshBasicMaterial({ color: 0xff6a55, transparent: true, opacity: 0.4, depthWrite: false });
     MAT.fog = std({ roughness: 1, transparent: true, opacity: 0.94 }); MAT.fogc = std({ roughness: 1, transparent: true, opacity: 0.94 });
-    MAT.shadow = new T.MeshBasicMaterial({ map: radial('rgba(18,20,38,.75)', 'rgba(18,20,38,.4)', 'rgba(18,20,38,0)'), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    MAT.shadow = new T.MeshBasicMaterial({ map: radial('rgba(0,0,0,.7)', 'rgba(0,0,0,.35)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    ['v', 'i', 'ic', 'flat'].forEach(k => { MAT[k].onBeforeCompile = () => {}; }); R.rau = () => { ['v', 'i', 'ic', 'flat'].forEach(k => { PW.Stoff.patch(MAT[k], { rau: true }); MAT[k].needsUpdate = true; }); PW.Stoff.patch(MAT.fogc, {}); MAT.fogc.color.set('#0b0f11'); MAT.fogc.needsUpdate = true; };
     MAT.halo = new T.SpriteMaterial({ map: radial('rgba(255,222,150,.9)', 'rgba(255,180,90,.32)', 'rgba(255,150,60,0)'), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.4 });
     MAT.pool = new T.MeshBasicMaterial({ map: radial('rgba(255,205,120,.85)', 'rgba(255,170,80,.35)', 'rgba(255,150,60,0)'), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.3 });
   }
@@ -52,7 +53,7 @@
   const flush = im => { im.count = im.n; im.visible = im.n > 0; im.n = 0; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; };
   // Modell (Körper + Leuchtteile) als Objekt bzw. Instanzpaar
   function obj(md, mat, sh) { const g = new T.Group(), b = new T.Mesh(md.g, mat || MAT.v); b.castShadow = sh !== false; b.receiveShadow = true; g.add(b); g.userData.body = b; if (md.glow) { const l = new T.Mesh(md.glow, MAT.glow); g.add(l); g.userData.lit = l; } return g; }
-  function minst(md, max, parent, sh) { const a = inst(md.g, max), b = md.glow ? inst(md.glow, max, MAT.glowI) : null; a.castShadow = !!sh; a.receiveShadow = true; parent.add(a); if (b) parent.add(b); return { put(m) { put(a, m); if (b) put(b, m); }, flush() { flush(a); if (b) flush(b); } }; }
+  function minst(md, max, parent, sh) { const a = inst(md.g, max, md.mat), b = md.glow ? inst(md.glow, max, MAT.glowI) : null; a.castShadow = !!sh; a.receiveShadow = true; parent.add(a); if (b) parent.add(b); return { put(m) { put(a, m); if (b) put(b, m); }, flush() { flush(a); if (b) flush(b); } }; }
   function blobs(parent, max) { const g = new T.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); const m = inst(g, max, MAT.shadow); m.renderOrder = 1; parent.add(m); return m; }
   function kit(f) { const K = PW.Mesh.make(); f(K); const g = new T.Group(), a = K.done(), l = K.doneGlow(); const b = new T.Mesh(a, MAT.v); b.castShadow = b.receiveShadow = true; g.add(b); if (l) g.add(new T.Mesh(l, MAT.glow)); return g; }
   function drop(o) { if (o && o.parent) o.parent.remove(o); }
@@ -81,7 +82,7 @@
     if (tier > 0) { sun.castShadow = true; const n = tier > 1 ? 2048 : 1024; sun.shadow.mapSize.set(n, n); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3; }
     lampL = new T.PointLight(0xffb060, 0, 16, 1.6); scene.add(lampL);
     mats(); ['city', 'world', 'battle', 'ward', 'stage'].forEach(k => { groups[k] = new T.Group(); groups[k].visible = k === 'city'; scene.add(groups[k]); });
-    R.weltLaden = o => PW.Welt.init(renderer, Object.assign({ klein: tier < 2 }, o)); initParticles(); R.low = tier === 0; R.ok = true; R.resize(); return true;
+    R.weltLaden = o => PW.Welt.init(renderer, Object.assign({ klein: tier < 2 }, o)).then(() => { R.rau(); scene.environment = PW.Welt.scene.environment; }); initParticles(); R.low = tier === 0; R.ok = true; R.resize(); return true;
   };
   R.canvas = () => renderer && renderer.domElement;
   R.resize = function () { if (!renderer) return; const el = renderer.domElement.parentNode; W = Math.max(1, el.clientWidth); H = Math.max(1, el.clientHeight); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); post.size(); };
@@ -284,7 +285,7 @@
     while (rs.length < want) { const p = spot(); rs.push({ x: p[0], z: p[1], tx: p[0], tz: p[1], w: Math.random() * 2, a: 0 }); } rs.length = Math.min(rs.length, want);
     rs.forEach(r => { if (r.w > 0) r.w -= dt; else { const dx = r.tx - r.x, dz = r.tz - r.z, d = Math.hypot(dx, dz); if (d < 0.15) { r.w = 0.3 + Math.random() * 2.5; [r.tx, r.tz] = spot(); } else { const s = Math.min(d, 2.6 * dt); r.x += dx / d * s; r.z += dz / d * s; r.a = Math.atan2(dx, dz); } } city.en.ratte.put(mx(r.x, 0.03, r.z, r.a, 0.55)); });
   }
-  const lastPos = new Map(), FOEFIG = { gaenger: 'gaenger', bandit: 'raeuber' };
+  const lastPos = new Map(), FOEFIG = { gaenger: 'gaenger', bandit: 'raeuber', hauptmann: 'veit' };
   const corpses = [];
   function syncWave(S, dt) {
     const a = S.waves.active; Object.keys(city.boss).forEach(k => { city.boss[k].visible = false; }); const warn = !a && S.waves.warned;
@@ -327,7 +328,7 @@
   function buildWorld(S) {
     const g = groups.world, M = MD(); while (g.children.length) g.remove(g.children[0]); world.sites = []; world.caps.clear(); world.marches.clear(); const n = S.world.tiles.length;
     world.hex = new T.InstancedMesh(R._hex || (R._hex = hexGeo()), MAT.ic, n); world.hex.receiveShadow = true; const w0 = new T.Color(1, 1, 1); for (let i = 0; i < n; i++) world.hex.setColorAt(i, w0); g.add(world.hex);
-    const sea = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshStandardMaterial({ color: color('#7f9aa8'), roughness: 1 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.05; g.add(sea);
+    const sea = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshStandardMaterial({ color: color('#141b1d'), roughness: 1 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.05; g.add(sea);
     const mm = PW.World.pos(S.world, n - 1, 1); R._wb = [mm[0] + 1, mm[1] + 1];
     const sh = tier > 1; world.tree = minst(M.pine(0), n * 3, g, sh); world.oak = minst(M.oak(0), n, g, sh); world.peak = minst(M.peak(), n, g, sh); world.ruin = minst(M.ruin(0), n * 2, g, sh); world.dead = minst(M.dead(0), n, g);
     const wk = PW.Mesh.make(); wk.cyl(0, 0, 0, 0.72, 0.03, 6, '#5fc0c8'); wk.cyl(0.1, 0.02, 0.1, 0.34, 0.02, 6, '#a8e2e0'); world.water = inst(wk.done(), n); g.add(world.water);
@@ -337,7 +338,7 @@
     S.world.caps.forEach(ci => { const gr = new T.Group(), p = PW.World.pos(S.world, ci, 1); const lab = new T.Sprite(new T.SpriteMaterial({ depthWrite: false, depthTest: false, toneMapped: false })); lab.position.set(0, 2.3, 0); lab.scale.set(4.2, 0.79, 1); lab.renderOrder = 9; gr.add(lab); gr.userData.lab = lab; gr.position.set(p[0], HEXH.ebene, p[1]); g.add(gr); world.caps.set(ci, gr); });
     const ring = (c, a, b) => { const m = new T.Mesh(new T.RingGeometry(a, b, 6, 1, Math.PI / 2), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide, transparent: true, opacity: 0.9, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.visible = false; g.add(m); return m; }; world.selR = ring(0xffe08a, 0.84, 1.02); world.markR = ring(0xff8a5a, 0.66, 1.02);
     world.dots = inst(new T.CylinderGeometry(0.1, 0.1, 0.05, 8), 400, new T.MeshBasicMaterial({ color: 0xffffff }), true); g.add(world.dots);
-    world.crowd = Fig().crowd(g, MAT.fig, 60, false); world.sh = blobs(g, 200); world.cart = minst(M.simple('cart', K => { K.box(0, 0.14, 0, 0.34, 0.2, 0.5, '#8a6152'); K.cyl(0, 0.3, -0.24, 0.18, 0.48, 9, '#f7ecd2', 0, Math.PI / 2); [-1, 1].forEach(s => K.cyl(s * 0.2 + (s < 0 ? 0.03 : 0), 0.1, 0, 0.12, 0.04, 9, '#5f4348', 0, 0, Math.PI / 2)); }), 40, g); world.flags = new Map(); world.built = S.world; world.key = '';
+    world.crowd = Fig().crowd(g, MAT.fig, 60, false); world.sh = blobs(g, 200); world.cart = minst(M.simple('cart', K => { K.box(0, 0.14, 0, 0.34, 0.2, 0.5, '#8a6152'); K.cyl(0, 0.3, -0.24, 0.18, 0.48, 9, '#f7ecd2', 0, Math.PI / 2); [-1, 1].forEach(s => K.cyl(s * 0.2 + (s < 0 ? 0.03 : 0), 0.1, 0, 0.12, 0.04, 9, '#5f4348', 0, 0, Math.PI / 2)); }), 40, g); world.flags = new Map(); world.licht = S.world.caps.map(ci => { const p = PW.World.pos(S.world, ci, 1); return { x: p[0], y: 1.3, z: p[1], r: 4.2, c: '#ffb060', k: 1.1 }; }); world.built = S.world; world.key = '';
   }
   const ownerCol = (S, o) => { if (o === 'P') return '#ffc861'; const f = PW.FAC[o]; return f ? f.col : '#8a8f98'; };
   function syncTiles(S) {
@@ -384,18 +385,12 @@
   R.focusTile = function (S, i, dist) { const p = PW.World.pos(S.world, i, 1), prev = R.mode; R.mode = 'world'; R.focus(p[0], p[1], dist); R.mode = prev; };
 
   // ---------- Schlachtfeld ----------
-  const bat = { built: false, b: null }, TERR = { ebene: ['#8fae74', '#b3b577'], wald: ['#5f9070', '#7fa870'], sumpf: ['#6d8a80', '#7f957a'], gebirge: ['#9a929c', '#b0a8a4'], ruinen: ['#a89484', '#b9a48c'], asche: ['#8b8494', '#a39a9c'], frost: ['#b9cfd6', '#d8e4e4'], glut: ['#a0706a', '#c08a6c'] };
-  function field(parent, terr, clear, seed) {
-    const g = new T.Group(), M = MD(), rnd = PW.makeRng('feld-' + terr + (seed || '')), t = TERR[terr] || TERR.ebene; parent.add(g);
-    g.add(ground(140, 110, R.low ? 50 : 90, R.low ? 40 : 70, (x, z, c) => { const n = vnoise(x * 0.2 + 50, z * 0.2 + 50), f = vnoise(x + 90, z + 90); mixc(c, t[0], t[1], n * 0.8 + f * 0.3); if (Math.abs(z) < clear[1] && vnoise(x * 0.5 + 9, z * 0.5 + 9) > 0.6) c.lerp(color('#a68a78'), 0.45); }, (x, z) => { const d = Math.max(Math.abs(x) - clear[0], Math.abs(z) - clear[1], 0); return Math.min(1, d / 12) * vnoise(x * 0.1 + 20, z * 0.1 + 20) * 4 - 0.02; }));
-    const hy = (x, z) => { const d = Math.max(Math.abs(x) - clear[0], Math.abs(z) - clear[1], 0); return Math.min(1, d / 12) * vnoise(x * 0.1 + 20, z * 0.1 + 20) * 4 - 0.08; };
-    const set = { ebene: [M.oak(0), M.oak(1), M.rock(0), M.pine(0)], wald: [M.pine(0), M.pine(1), M.oak(0), M.rock(1)], sumpf: [M.dead(0), M.dead(1), M.oak(0), M.rock(1)], gebirge: [M.rock(0), M.rock(1), M.pine(2), M.rock(2)], ruinen: [M.ruin(0), M.ruin(1), M.dead(0), M.oak(1)], asche: [M.dead(0), M.dead(1), M.rock(1), M.ruin(0)], frost: [M.pine(2), M.rock(2), M.pine(0), M.rock(0)], glut: [M.rock(1), M.dead(1), M.oak(2), M.ruin(1)] }[terr] || [M.oak(0), M.rock(0)];
-    const im = set.map(m => minst(m, 90, g, tier > 0)), gr = minst(M.grass(), 260, g); for (let k = 0; k < (R.low ? 130 : 240); k++) { const x = -60 + rnd() * 120, z = -46 + rnd() * 84; if (Math.abs(x) < clear[0] && Math.abs(z) < clear[1] || (clear[2] && z > clear[1])) continue; im[k % im.length].put(mx(x, hy(x, z), z, rnd() * 6, 0.9 + rnd() * 0.9)); } for (let k = 0; k < 260; k++) { const x = -26 + rnd() * 52, z = -18 + rnd() * 36; gr.put(mx(x, hy(x, z), z, rnd() * 6, 0.8 + rnd() * 0.9)); }
-    im.forEach(i => i.flush()); gr.flush(); return g;
-  }
+  const bat = { built: false, b: null };
+  function field(parent, terr, clear, seed) { const g = PW.Buehne.feld(terr, clear, seed || '', tier < 2); parent.add(g); return g; }
+  const NEB = { ratte: ['kriecher', 0.9], kraehe: ['fluegler', 0.95], bestie: ['hetzer', 0.56], schwarmfuerst: ['koloss', 0.6], faeulnismutter: ['koloss', 0.55], hauptmann: ['hetzer', 0.9] };
   function buildBattle() {
-    const g = groups.battle, M = MD(); bat.crowd = Fig().crowd(g, MAT.fig, 140, tier > 1); bat.sh = blobs(g, 400); bat.m = {}; ['ratte', 'kraehe', 'bestie'].forEach(k => { bat.m[k] = minst(M.foe(k), 200, g, tier > 1); }); Object.keys(PW.BOSSES).forEach(k => { bat.m[k] = minst(M.foe(k), 4, g, true); });
-    bat.ram = minst(M.ram(), 40, g, true); bat.mount = minst(M.mount(), 120, g, tier > 1); bat.wall = minst(M.simple('bwall', K => { K.box(0, 0, 0, 0.9, 1.5, 5, '#a9a3a4'); K.box(0, 0, 0, 1.15, 0.35, 5, '#77737c'); K.box(0, 1.5, 0, 1.1, 0.12, 5, '#77737c'); for (let k = 0; k < 5; k++) K.box(-0.35, 1.6, -2 + k, 0.25, 0.35, 0.5, '#a9a3a4'); }), 12, g, true); bat.tower = minst(M.bld('turm_pfeil', 5), 4, g, true);
+    const g = groups.battle, M = MD(); bat.crowd = Fig().crowd(g, MAT.fig, 140, tier > 1); bat.sh = blobs(g, 400); bat.neb = PW.Nebel.neu(g, tier < 2, 90);
+    bat.ram = minst(M.ram(), 40, g, true); bat.mount = minst(PW.Buehne.pferd(), 120, g, tier > 1); bat.wall = minst(M.simple('bwall', K => { K.box(0, 0, 0, 0.9, 1.5, 5, '#a9a3a4'); K.box(0, 0, 0, 1.15, 0.35, 5, '#77737c'); K.box(0, 1.5, 0, 1.1, 0.12, 5, '#77737c'); for (let k = 0; k < 5; k++) K.box(-0.35, 1.6, -2 + k, 0.25, 0.35, 0.5, '#a9a3a4'); }), 12, g, true); bat.tower = minst(M.bld('turm_pfeil', 5), 4, g, true);
     bat.ring = new T.Mesh(new T.RingGeometry(1.5, 1.75, 32).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xff7a5c, transparent: true, opacity: 0.9, depthWrite: false })); g.add(bat.ring); bat.dead = []; bat.built = true;
   }
   function syncBattle(S, ui, dt) {
@@ -413,12 +408,13 @@
       for (let k = 0; k < show; k++) {
         const r = Math.floor(k / cols), c = k % cols, x = q.x + (r - (rows - 1) / 2) * gap * (q.s === 0 ? -1 : 1), z = q.y + (c - (cols - 1) / 2) * gap + (r % 2 ? gap * 0.3 : 0), ph = now * (walk ? 1.25 : 1.05) + k * 0.23 + i * 0.37, y = fly ? 1.7 + Math.sin(ph * 5) * 0.25 : 0.02;
         if (isF) { const clip = walk ? (key === 'rider' ? 'idle' : 'walk') : key === 'medic' || key === 'bow' ? 'cast' : 'hit'; if (key === 'rider') { bat.mount.put(mx(x, walk ? Math.abs(Math.sin(ph * 6)) * 0.12 : 0, z, face, 1.25)); bat.crowd.add(figK, clip, clip === 'idle' ? ph : ph % 1, mx(x, 0.62 + (walk ? Math.abs(Math.sin(ph * 6)) * 0.12 : 0), z, face, 1.05)); put(bat.sh, mx(x, 0.07, z, 0, 1.5)); } else fig(figK, clip, clip === 'walk' ? ph : ph % 1, x, y, z, face, s); }
-        else { (key === 'ram' ? bat.ram : bat.m[q.type] || bat.m.ratte).put(mx(x, walk && !fly ? Math.abs(Math.sin(ph * 5)) * 0.08 : y, z, face + (walk ? 0 : Math.sin(ph * 3) * 0.12), s, fly ? s * (0.7 + 0.6 * Math.abs(Math.sin(ph * 7))) : s * (1 + 0.03 * Math.sin(ph * 4)))); put(bat.sh, mx(x, 0.07, z, 0, s * 1.3)); }
+        else if (key !== 'ram') { const nm = NEB[q.type] || NEB.ratte; bat.neb.put(nm[0], mx(x, fly ? 1.7 + Math.sin(ph * 5) * 0.25 : 0, z, face, s), nm[1], ph * 9, walk ? 1 : 0.1, walk ? 0 : Math.max(0, Math.sin(ph * 6)), 0); put(bat.sh, mx(x, 0.07, z, 0, s * 1.3)); }
+        else { bat.ram.put(mx(x, walk && !fly ? Math.abs(Math.sin(ph * 5)) * 0.08 : y, z, face + (walk ? 0 : Math.sin(ph * 3) * 0.12), s, fly ? s * (0.7 + 0.6 * Math.abs(Math.sin(ph * 7))) : s * (1 + 0.03 * Math.sin(ph * 4)))); put(bat.sh, mx(x, 0.07, z, 0, s * 1.3)); }
       }
     });
     bat.dead = bat.dead.filter(d => now - d[4] < 6 && d[0]); if (bat.dead.length > 40) bat.dead.splice(0, bat.dead.length - 40); bat.dead.forEach(d => bat.crowd.add(d[0], 'die', (now - d[4]) / 0.9, mx(d[1], Math.min(0, (4 - (now - d[4])) * 0.25) + 0.02, d[2], d[3], 1.2)));
     if (b.wallMax > 0 && b.wall > 0) { const f = Math.max(0.2, b.wall / b.wallMax); for (let k = 0; k < 9; k++) bat.wall.put(mx(11, 0, -20 + k * 5, 0, 1, f, 1)); } if (b.towers > 0) [-12, 12].forEach(z => bat.tower.put(mx(14, 0, z, 0, 1.2)));
-    bat.crowd.end(); flush(bat.sh); Object.keys(bat.m).forEach(k => bat.m[k].flush()); bat.ram.flush(); bat.mount.flush(); bat.wall.flush(); bat.tower.flush(); curCrowd = curSh = null;
+    bat.crowd.end(); flush(bat.sh); bat.neb.flush(); bat.ram.flush(); bat.mount.flush(); bat.wall.flush(); bat.tower.flush(); curCrowd = curSh = null;
     b.fx.forEach(f => { const A = f.a >= 0 ? b.sq[f.a] : null, B = f.b >= 0 ? b.sq[f.b] : null; if (f.k === 'heal' && B) emit(B.x, 1.2, B.y, '#9af0c0', 2, 0.8, 0.9, 0.8); else if (f.k === 'ranged' && B && Math.random() < 0.6) emit(B.x, 1, B.y, '#ffe9c0', 2, 0.8, 0.5, 0.4); else if (f.k === 'melee' && B && Math.random() < 0.4) emit(B.x, 0.9, B.y, '#ffd0a0', 2, 0.9, 0.8, 0.35); else if (f.k === 'wall') emit(11, 1.2, A ? A.y : 0, '#d8c8c0', 2, 1, 0.8, 0.6); else if (f.k === 'tower' && B) emit(B.x, 1, B.y, '#ffc070', 3, 0.6, 0.8, 0.5); });
   }
   R.pickSquad = function (cx, cy) { const b = bat.b; if (!b) return -1; const g = R.ground(cx, cy); if (!g) return -1; let best = -1, bd = 6; b.sq.forEach((q, i) => { if (q.n > 0) { const d = Math.hypot(q.x - g.x, q.y - g.z); if (d < bd) { bd = d; best = i; } } }); return best; };
@@ -427,20 +423,9 @@
   const ward = { built: false }; const BEDS = []; for (let i = 0; i < 12; i++) BEDS.push([-3.75 + (i % 6) * 1.5, i < 6 ? -1.5 : 1.35]); R.BEDS = BEDS;
   function buildWard() {
     const g = groups.ward;
-    ward.room = kit(K => {
-      for (let i = 0; i < 22; i++) K.box(-5.15 + i * 0.49, -0.1, 0.3, 0.47, 0.1, 7.2, i % 3 ? '#9a7466' : '#8b685c'); K.box(0, -0.4, 0.3, 11.4, 0.32, 7.8, '#5a4650');
-      K.box(0, 0, -3.4, 11.2, 2.6, 0.3, '#e6d6ba'); K.box(5.55, 0, 0.2, 0.3, 2.6, 7.2, '#dccaae'); [-5.4, -2.7, 0, 2.7, 5.4].forEach(x => K.box(x, 0, -3.22, 0.2, 2.7, 0.14, '#4b3646')); K.box(0, 2.5, -3.24, 11.2, 0.2, 0.2, '#4b3646'); K.box(0, 0, -3.22, 11, 0.3, 0.12, '#6c4d52');
-      [-4.05, -1.35, 1.35, 4.05].forEach((x, i) => { K.box(x, 0.95, -3.2, 1.0, 1.25, 0.1, '#4b3646'); K.box(x, 1.02, -3.14, 0.84, 1.1, 0.06, i % 2 ? '#ffe2a0' : '#ffd48a', 1); K.box(x, 1.02, -3.1, 0.05, 1.1, 0.04, '#4b3646'); K.box(x, 1.5, -3.1, 0.84, 0.05, 0.04, '#4b3646'); });
-      // Regale, Kräuter, Kessel, Laternen
-      K.box(-5.2, 0, -1.9, 0.36, 1.7, 1.5, '#7b5a50'); [0.5, 0.95, 1.4].forEach((y, r) => { for (let i = 0; i < 5; i++) K.cyl(-5.0, y, -2.45 + i * 0.27, 0.075, 0.2, 7, ['#8fd8b8', '#e6a0a8', '#f0d27a', '#b59ad0', '#8fc8e0'][(i + r) % 5], (i + r) % 4 === 0); });
-      for (let i = 0; i < 9; i++) { const x = -4.4 + i * 1.1; K.box(x, 2.12, -2.95, 0.02, 0.35, 0.02, '#4b3646'); K.blob(x, 2.0, -2.95, 0.15, ['#6fae78', '#8cc28a', '#b59ad0'][i % 3], 1.4, i); }
-      K.cyl(4.8, 0, 0.1, 0.42, 0.18, 9, '#77737c'); K.cyl(4.8, 0.2, 0.1, 0.3, 0.42, 9, '#4c5763', 0, 0, 0, 1.2); K.cyl(4.8, 0.6, 0.1, 0.33, 0.03, 9, '#8fe0b8', 1); [0, 1, 2].forEach(i => K.cone(4.65 + i * 0.15, 0.08, 0.35, 0.08, 0.24, 5, '#ffa850', 1));
-      K.box(0, 0.0, -0.05, 8.6, 0.03, 0.9, '#3f8f86'); K.box(0, 0.01, -0.05, 8.6, 0.03, 0.62, '#58a896'); K.box(-0.2, 0, 3.0, 1.2, 0.62, 0.5, '#8a6152'); K.box(-0.2, 0.62, 3.0, 1.3, 0.06, 0.6, '#a87a62'); K.cyl(0.1, 0.68, 3.0, 0.08, 0.2, 7, '#8fd8b8', 1); K.box(-0.5, 0.68, 3.0, 0.3, 0.05, 0.24, '#f7ecd2');
-      K.at(-4.6, 0, 3.0, 0, 1, () => PW.Models.linde(K, 0.42, 5)); K.cyl(-4.6, -0.02, 3.0, 0.4, 0.24, 9, '#a9a3a4');
-    }); g.add(ward.room); ward.wall = kit(K => K.box(-5.55, 0, 0.2, 0.3, 2.6, 7.2, '#dccaae')); g.add(ward.wall);
-    ward.beds = BEDS.map(p => { const o = kit(K => { K.box(0, 0.12, 0, 0.92, 0.14, 1.75, '#7b5a50'); [-1, 1].forEach(s => { K.box(s * 0.4, 0, 0.8, 0.09, 0.4, 0.09, '#5f4348'); K.box(s * 0.4, 0, -0.8, 0.09, 0.75, 0.09, '#5f4348'); }); K.box(0, 0.3, -0.82, 0.8, 0.42, 0.07, '#8a6152'); K.box(0, 0.26, 0, 0.84, 0.15, 1.62, '#f7ecd2'); K.box(0, 0.4, -0.58, 0.6, 0.12, 0.34, '#fffaf0'); }); o.position.set(p[0], 0, p[1]); g.add(o); return o; });
+    const B = PW.Buehne.ward(BEDS); ward.room = B.g; ward.wall = B.wand; ward.beds = B.betten; g.add(B.g, B.wand); B.betten.forEach(o => g.add(o));
     ward.blanket = {}; [['wartet', '#c9a08a'], ['untersucht', '#e2a84c'], ['behandlung', '#5fae9a'], ['gesund', '#8fd08a']].forEach(([k, c]) => { ward.blanket[k] = minst(PW.Models.simple('bl' + k, K => { K.blob(0, 0.42, 0.3, 0.44, c, 0.42, 2); K.box(0, 0.36, 0.32, 0.88, 0.14, 1.06, c); K.box(0, 0.46, -0.16, 0.88, 0.06, 0.16, '#fff4dc'); }), 12, g, true); });
-    ward.crowd = Fig().crowd(g, MAT.fig, 14, tier > 0); ward.sh = blobs(g, 30); ward.ring = new T.Mesh(new T.RingGeometry(1.0, 1.1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.9, depthWrite: false })); g.add(ward.ring); ward.light = new T.PointLight(0xffc070, 0.9, 12, 1.4); ward.light.position.set(0, 2.4, 0.5); g.add(ward.light); ward.h = [[0, 0, 0], [2.5, 0.2, 1]]; ward.built = true;
+    ward.crowd = Fig().crowd(g, MAT.fig, 14, tier > 0); ward.sh = blobs(g, 30); ward.ring = new T.Mesh(new T.RingGeometry(1.0, 1.1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.9, depthWrite: false })); g.add(ward.ring); ward.light = new T.PointLight(0xffc070, 0.9, 12, 1.4); ward.light.position.set(0, 2.4, 0.5); ward.h = [[0, 0, 0], [2.5, 0.2, 1]]; ward.built = true;
   }
   function syncWard(S, ui, dt) {
     if (!ward.built) buildWard(); curCrowd = ward.crowd; curSh = ward.sh; const cap = PW.Ward.cap(S), L = PW.Ward.state(S).list; ward.beds.forEach((b, i) => { b.visible = i < Math.max(2, cap, L.length); });
@@ -454,17 +439,17 @@
   const stg = { built: false };
   function syncStage(S, ui, dt) {
     const s = ui.stage; if (!s) return; const M = MD(), g = groups.stage;
-    if (!stg.built) { stg.crowd = Fig().crowd(g, MAT.fig, 8, tier > 0); stg.sh = blobs(g, 40); stg.foe = {}; stg.shot = inst(new T.IcosahedronGeometry(0.13, 1), 60, new T.MeshBasicMaterial({ color: 0xffffff }), true); g.add(stg.shot); stg.lamp = kit(K => { K.cyl(0, 0, 0, 0.42, 0.25, 9, '#a9a3a4'); K.cyl(0, 0.2, 0, 0.09, 1.5, 7, '#4b3646'); K.box(0, 1.65, 0, 0.42, 0.55, 0.42, '#ffd98a', 1); K.spire(0, 2.2, 0, 0.36, 0.5, '#2e6a76', 6); [0, 1, 2, 3].forEach(i => K.at(0, 1.65, 0, i * Math.PI / 2, 1, () => K.box(0.22, 0, 0.22, 0.05, 0.56, 0.05, '#e8b45c'))); }); g.add(stg.lamp); stg.lh = halo(g, 0, 1.9, 0, 5); stg.pl = new T.PointLight(0xffb868, 1.2, 9, 1.4); g.add(stg.pl); stg.rings = inst(new T.RingGeometry(0.5, 0.6, 28).rotateX(-Math.PI / 2), 20, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false }), true); g.add(stg.rings); stg.built = true; }
+    if (!stg.built) { stg.crowd = Fig().crowd(g, MAT.fig, 8, tier > 0); stg.sh = blobs(g, 40); stg.neb = PW.Nebel.neu(g, true, 12); stg.shot = inst(new T.IcosahedronGeometry(0.13, 1), 60, new T.MeshBasicMaterial({ color: 0xffffff }), true); g.add(stg.shot); stg.lamp = new T.Group(); { const B = PW.Bau.neu('wachlaterne'); B.dreh(0, 0, 0, [[.9, 0], [.85, .3], [.5, .35], [.45, .6], [.02, .62]], 12, 'mauer', '#b8b8bc', .08); B.at(0, .5, 0, 0, () => B.laterne(0, 0, 3)); const q = PW.Stadt.mesh(B); q.scale.setScalar(0.62); stg.lamp.add(q); } g.add(stg.lamp); stg.lh = halo(g, 0, 1.9, 0, 5); stg.pl = new T.PointLight(0xffb868, 1.2, 9, 1.4); g.add(stg.pl); stg.rings = inst(new T.RingGeometry(0.5, 0.6, 28).rotateX(-Math.PI / 2), 20, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false }), true); g.add(stg.rings); stg.built = true; }
     const key = s.terr + s.seed; if (stg.key !== key) { stg.key = key; drop(stg.field); stg.field = field(g, s.terr, [8.5, 4.2, 1], s.seed); }
     const lx = s.lampX == null ? -5.6 : s.lampX; stg.lamp.position.set(lx, 0, 0); stg.lh[0].position.set(lx, 1.95, 0); stg.lh[1].position.set(lx, 0.09, 0); stg.pl.position.set(lx + 0.6, 2, 0.8); stg.pl.intensity = 1 + 0.25 * Math.sin(now * 7) + (s.flash || 0) * 3; curCrowd = stg.crowd; curSh = stg.sh;
     s.u.forEach((u, i) => {
       const face = (u.s ? -Math.PI / 2 : Math.PI / 2) + (u.s ? 0.25 : -0.25), hit = u.hurt > 0 ? Math.sin(now * 50) * 0.04 : 0, dead = u.hp <= 0; if (dead && u.dt > 2.2) return; const sink = dead ? -Math.max(0, u.dt - 1.3) * 0.6 : 0;
-      if (u.foe) { const im = stg.foe[u.foe] || (stg.foe[u.foe] = minst(M.foe(u.foe), 12, g, true)); const at = u.act === 'hit' ? Math.sin(Math.min(1, u.at) * Math.PI) * 0.5 : 0, k = u.size, y = dead ? sink : u.foe === 'kraehe' ? 0.9 + Math.sin(now * 5 + i) * 0.15 : u.act === 'walk' ? Math.abs(Math.sin(now * 9 + i)) * 0.09 : 0; im.put(mx(u.x + (u.s ? -at : at) + hit, y, u.z, face, k, dead ? k * Math.max(0.15, 1 - u.dt * 2) : u.foe === 'kraehe' ? k * (0.7 + 0.6 * Math.abs(Math.sin(now * 12 + i))) : k * (1 + 0.03 * Math.sin(now * 3 + i)))); put(stg.sh, mx(u.x, 0.07, u.z, 0, k * 1.2)); }
+      if (u.foe) { const nm = NEB[u.foe] || NEB.ratte; const at = u.act === 'hit' ? Math.sin(Math.min(1, u.at) * Math.PI) * 0.5 : 0, k = u.size, y = dead ? sink : u.foe === 'kraehe' ? 0.9 + Math.sin(now * 5 + i) * 0.15 : u.act === 'walk' ? Math.abs(Math.sin(now * 9 + i)) * 0.09 : 0; stg.neb.put(nm[0], mx(u.x + (u.s ? -at : at) + hit, dead ? sink : u.foe === 'kraehe' ? y : 0, u.z, face, k), nm[1], now * (u.act === 'walk' ? 12 : 3) + i * 2, u.act === 'walk' ? 1 : 0.12, at * 2, dead ? Math.min(1, u.dt * 1.6) : 0, u.hurt > 0); put(stg.sh, mx(u.x, 0.07, u.z, 0, k * 1.2)); }
       else { const c = dead ? 'die' : u.act; stg.crowd.add(u.look, c, dead ? u.dt / 0.9 : c === 'idle' || c === 'walk' || c === 'run' ? now * (c === 'idle' ? 0.6 : 1.2) + i * 0.2 : Math.min(0.99, u.at), mx(u.x + hit, sink + 0.02, u.z, face, u.size)); if (!dead) { put(stg.sh, mx(u.x, 0.07, u.z, 0, u.size)); put(stg.rings, mx(u.x, 0.06, u.z, 0, u.size * (u.en >= 100 ? 1.05 + 0.08 * Math.sin(now * 8) : 0.95)), color(u.en >= 100 ? '#ffe08a' : u.s ? '#ff8a70' : '#8fe0d0')); } }
     });
     s.shots.forEach(p => { const f = p.t / p.T, x = p.x0 + (p.x1 - p.x0) * f, z = p.z0 + (p.z1 - p.z0) * f, y = 0.9 + Math.sin(f * Math.PI) * (p.arc || 0.4); put(stg.shot, mx(x, y, z, 0, p.big ? 2 : 1), color(p.col)); if (Math.random() < 0.6) emit(x, y, z, p.col, 1, 0.12, 0.1, 0.4); });
     (s.fx || []).splice(0).forEach(f => { if (f.k === 'hit') emit(f.x, 0.8, f.z, f.c || '#ffe9c0', f.n || 4, 0.7, 1, 0.45); else if (f.k === 'burst') { emit(f.x, 0.5, f.z, f.c || '#ffc060', 40, 2.6, 2.4, 0.9); R.shake = Math.max(R.shake, 0.22); } else if (f.k === 'heal') emit(f.x, 0.6, f.z, '#a8f0c0', 8, 0.8, 1.2, 0.9); else if (f.k === 'die') emit(f.x, 0.5, f.z, '#a8c4d0', 14, 0.9, 1.2, 1); if (R.onSfx && f.sfx) R.onSfx(f.sfx); });
-    stg.crowd.end(); flush(stg.sh); flush(stg.shot); flush(stg.rings); Object.keys(stg.foe).forEach(k => stg.foe[k].flush()); curCrowd = curSh = null;
+    stg.crowd.end(); flush(stg.sh); flush(stg.shot); flush(stg.rings); stg.neb.flush(); curCrowd = curSh = null;
   }
 
   // ---------- Bildnisse der Helden und Gebäude für die Oberfläche ----------
@@ -481,25 +466,25 @@
   R.bldShot = t => 'bilder/b-' + t + '.webp'; R.foeShot = t => PW.Fig.bild(FOTO[t] || t);
 
   // ---------- Bild ----------
-  let dayF = 1;
-  const MOOD = { world: ['#7d9aa6', 34, 86], battle: ['#8fb0b4', 38, 92], ward: ['#2a2536', 60, 120], stage: ['#6f929c', 20, 52] };
+
+  /* Licht je Ansicht: kühler Himmel, warme Lampen aus dem Bild selbst */
+  const STI = { world: ['#33454d', 1.15, 1.5, '#ffd9ae', 1.75], battle: ['#17242a', .8, 1.05, '#c8d4e8', 1.7], ward: ['#0b1013', .75, .9, '#b8c8e0', 1.6], stage: ['#142028', .75, .95, '#c0d0ea', 1.75] };
+  function stimmung() {
+    const q = STI[R.mode] || STI.stage, bg = scene.background, U = PW.Stoff.U, z = rigs[R.mode].dist * FOVK; bg.copy(color(q[0])); scene.fog.near = 900; scene.fog.far = 999; scene.fog.color.copy(bg); hemi.color.copy(color('#9fc0d4')); hemi.groundColor.copy(color('#3a3028')); hemi.intensity = q[1]; sun.color.copy(color(q[3])); sun.intensity = q[2]; lampL.intensity = 0; R.belichtung = q[4]; MAT.glow.color.setScalar(1.2);
+    U.uMeter.value = R.mode === 'world' ? 2.4 : 1 / 0.56; U.uHeld.value.w = 0; U.uZeit.value = now; U.uNeb.value.copy(bg); U.uNebK.value.set(R.mode === 'ward' ? 0.001 : 0.002, R.mode === 'ward' ? 0.002 : R.mode === 'world' ? 0.012 : 0.03, Math.max(0.6, z / 20), 1.6);
+    const L = R.mode === 'ward' ? ward.room.licht : R.mode === 'battle' ? (bat.field && bat.field.licht) || [] : R.mode === 'stage' ? [{ x: stg.lamp.position.x, y: 1.7, z: 0.5, r: 6.5, c: '#ffb060', k: 0.95 + 2 * ((PW.UI.stage && PW.UI.stage.flash) || 0) }].concat((stg.field && stg.field.licht) || []) : world.licht || []; PW.Stoff.lampen(L, now); R.night = false; if (Math.random() < 0.5) (R.mode === 'battle' ? bat.field : R.mode === 'stage' ? stg.field : {}).flammen && (R.mode === 'battle' ? bat.field : stg.field).flammen.forEach(f => emit(f[0], f[1], f[2], '#ff8a30', 1, 0.12, 0.5, 0.5));
+  }
   R.frame = function (S, ui, dt) {
     if (!R.ok) return; now += dt; R.now = now;
     if (R.mode === 'city' && PW.Welt && PW.Welt.ok) { if (!S) return; PW.Welt.frame(S, ui, dt, cam); R.night = PW.Welt.nacht; renderer.info.reset(); renderer.setRenderTarget(null); renderer.toneMappingExposure = 1.75; renderer.render(PW.Welt.scene, cam); renderer.toneMappingExposure = 1; adapt(dt); return; }
     if (cam.fov !== 32) { cam.fov = 32; cam.updateProjectionMatrix(); }
     if (S) {
       if (R.mode === 'city') syncCity(S, ui, dt); else if (R.mode === 'world') syncWorld(S, ui, dt); else if (R.mode === 'battle') syncBattle(S, ui, dt); else if (R.mode === 'ward') syncWard(S, ui, dt); else if (R.mode === 'stage') syncStage(S, ui, dt);
-      const f = (S.time % PW.DAY) / PW.DAY, sh = -Math.sin(f * Math.PI * 2 - Math.PI / 2) * -1, day = R.dayForce != null ? R.dayForce : R.mode === 'city' ? PW.clamp(0.5 + sh * 0.85, 0, 1) : 1; dayF += (day - dayF) * Math.min(1, R.snap ? 1 : dt * 2);
-      const d = dayF, dusk = Math.max(0, 1 - Math.abs(d - 0.45) * 2.6), bg = scene.background, md = MOOD[R.mode];
-      if (R.mode === 'city') { bg.copy(color('#1b2f4a')).lerp(color('#8cb9bc'), d).lerp(color('#d89a86'), dusk * 0.4); scene.fog.near = 34; scene.fog.far = 96; hemi.color.copy(color('#4f78b8')).lerp(color('#cfe8ea'), d); hemi.groundColor.copy(color('#3a3050')).lerp(color('#a57f78'), d); hemi.intensity = 0.5 + 0.35 * d; sun.color.copy(color('#7fa8ff')).lerp(color('#ffe0b0'), d).lerp(color('#ff9a60'), dusk * 0.7); sun.intensity = 0.55 + 1.5 * d; }
-      else { bg.copy(color(md[0])); scene.fog.near = md[1]; scene.fog.far = md[2]; hemi.color.copy(color('#d3eaec')); hemi.groundColor.copy(color('#a57f78')); hemi.intensity = R.mode === 'ward' ? 0.55 : 0.85; sun.color.copy(color('#ffe0b0')); sun.intensity = R.mode === 'ward' ? 1.35 : 1.95; }
-      if (R.mode === 'stage' && cam.aspect < 0.8) { scene.fog.near += 8; scene.fog.far += 14; } if (R.mode === 'world' || R.mode === 'battle') { const z = rigs[R.mode].dist * FOVK; scene.fog.near += z; scene.fog.far += z; } else if (R.mode === 'city') { const z = Math.max(0, rigs.city.dist - 20) * FOVK; scene.fog.near += z; scene.fog.far += z * 1.4; }
-      scene.fog.color.copy(bg); const nt = 1 - d; MAT.glow.color.setScalar(R.mode === 'city' ? 0.75 + 1.5 * nt : 1.3); MAT.halo.opacity = R.mode === 'city' ? 0.05 + 0.6 * nt : 0.5; MAT.pool.opacity = R.mode === 'city' ? 0.42 * nt : 0.3; lampL.intensity = R.mode === 'city' ? 2.4 * nt : 0; R.night = d < 0.4;
+      stimmung(dt);
     }
     stepParticles(dt); placeCam(); pts.material.size = R.mode === 'stage' || R.mode === 'ward' ? 0.28 : 0.42;
     if (R.shake > 0) { R.shake -= dt; cam.position.x += (Math.random() - 0.5) * R.shake; cam.position.y += (Math.random() - 0.5) * R.shake; }
-    renderer.info.reset(); post.on = tier > 1 || quality === 'hoch'; if (post.on) post.make();
-    if (post.on && post.rt) post.draw(); else { renderer.setRenderTarget(null); renderer.render(scene, cam); } adapt(dt);
+    renderer.info.reset(); renderer.setRenderTarget(null); renderer.toneMappingExposure = R.belichtung || 1.6; renderer.render(scene, cam); renderer.toneMappingExposure = 1; adapt(dt);
   };
   // Bildrate beobachten: erst Leuchten abschalten, dann Auflösung senken
   function adapt(dt) {

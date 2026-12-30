@@ -48,8 +48,8 @@
       "t": "Seuchenwellen",
       "list": [
         "Die erste Welle kommt nach 7 Minuten Spielzeit, danach alle 7 Minuten. Kundschafter warnen 60 Sekunden vorher, jede Stufe des Kundschafterpostens bringt 15 Sekunden mehr. Die roten Pfade zeigen die Laufwege.",
-        "Jede 5. Welle bringt einen Boss: Welle 5 Die Fäulnismutter, Welle 10 Der Eiserne Hauptmann, Welle 15 Der Schwarmfürst, danach von vorn und stärker.",
-        "Ab Welle 2 kommen Plünderer, ab Welle 3 Aaskrähen, ab Welle 4 Seuchenbestien dazu. Mit jeder Welle wächst die Stärke um 40 % des Anfangswerts und es öffnen sich mehr Laufwege (bis 4).",
+        "Jede 5. Welle bringt einen Boss: Welle 5 Die Moormutter, Welle 10 Der Eiserne Hauptmann, Welle 15 Der Nebelkoloss, danach von vorn und stärker.",
+        "Ab Welle 2 kommen Plünderer, ab Welle 3 Nebelschwingen, ab Welle 4 Nebelhetzer dazu. Mit jeder Welle wächst die Stärke um 40 % des Anfangswerts und es öffnen sich mehr Laufwege (bis 4).",
         "Türme: Wachturm trifft den vordersten Feind, Balliste den stärksten, Feuerbecken die dichteste Gruppe, der Räucherturm verlangsamt alle. Am Tor kämpfen Truppen und Helden; Heldenfähigkeiten wirken per Knopf (F) oder automatisch.",
         "Fällt das Tor, ziehen Feinde zum Ratshaus. Eine verlorene Welle kostet ein Viertel aller Vorräte (außer Wissen) und beschädigt Gebäude – das Spiel geht weiter.",
         "Gewonnene Wellen bringen Münzen, Wissen, Heilkräuter und Eisen, Bosse zusätzlich Münzen und Arznei. Wer eine Welle früher ruft, bekommt 25 % mehr Beute."
@@ -59,7 +59,7 @@
       "t": "Weltkarte, Expeditionen und Diplomatie",
       "list": [
         "Die Karte (M) zeigt erkundete Felder mit Kriegsnebel, Orte und die Gebiete aller Fraktionen. Landschaften: Karge Ebene, Wald, Verseuchter Sumpf, Gebirge, Verfallene Stadt.",
-        "Orte: Holzfällerlager, Steinbruch, Erzader, Kräuterhain, Gehöft (laufende Rohstoffe), Ruine (Beute), Verlassene Siedlung (Kranke retten), Seuchennest, Handelsplatz, Hort einer Seuchenbestie und Hauptstädte.",
+        "Orte: Holzfällerlager, Steinbruch, Erzader, Kräuterhain, Gehöft (laufende Rohstoffe), Ruine (Beute), Verlassene Siedlung (Kranke retten), Seuchennest, Handelsplatz, Hort einer Nebelhetzer und Hauptstädte.",
         "Expeditionen: Erkunden, Sammeln, Kranke retten, Region heilen, Besetzen, Angreifen, Verteidigen oder Handeln. Du stellst Truppen, bis zu 2 Helden und eine Formation zusammen und siehst Weg, Dauer und Stärkevergleich. Der Kommandoposten erlaubt 1 + Stufe gleichzeitige Expeditionen.",
         "Kämpfe kannst du ansehen und selbst Ziele und Heldenfähigkeiten wählen oder sofort auswerten lassen (Einstellung). Rückkehrer bringen Beute, Patienten und Verwundete mit.",
         "Diplomatie: Jede Fraktion hat eine Persönlichkeit und erinnert sich an deine Taten. Du kannst Handel, Nichtangriffspakt, Verteidigungspakt, Bündnis, Frieden, Geschenke, Hilfe oder gemeinsame Angriffe vorschlagen; die Einschätzung zeigt vorher Gründe dafür und dagegen. Pakte und Bündnisse brauchen eine Diplomatiehalle."
@@ -111,10 +111,10 @@
       "list": [
         "Das Ratshaus ist der Engpass: Es begrenzt alle Stufen. Baue es regelmäßig aus, sobald Holz und Stein reichen.",
         "Forschungs-Reihenfolge für eine gesunde Zuflucht: Kräuterkunde → Seife & Hygiene (Räucherturm) → Quarantäneordnung → Lazarettwesen (Pestlazarett). In der Wirtschaft lohnt Bessere Werkzeuge → Baumeisterei früh (dritter Bautrupp).",
-        "Heldenfähigkeiten bewusst einsetzen: Kalkbombe (Bruder Anselm) macht dreifachen Schaden gegen Seuchenwesen, Segen der Linde heilt alle Verbündeten, Schildwall halbiert den Schaden.",
-        "Gegen die Fäulnismutter Ballisten und Heldenfähigkeiten auf sie konzentrieren – ihr Atem heilt andere Seuchenwesen.",
+        "Heldenfähigkeiten bewusst einsetzen: Kalkbombe (Bruder Anselm) macht dreifachen Schaden gegen Nebelwesen, Segen der Linde heilt alle Verbündeten, Schildwall halbiert den Schaden.",
+        "Gegen die Moormutter Ballisten und Heldenfähigkeiten auf sie konzentrieren – ihr Atem heilt andere Nebelwesen.",
         "Gegen den Eisernen Hauptmann helfen Pfeile wenig (halber Schaden). Ballisten, Feuerbecken und Nahkämpfer sind besser.",
-        "Gegen den Schwarmfürsten brauchst du Flächenschaden (Feuerbecken, Pfeilhagel, Kalkbombe), weil er ständig neue Rattenschwärme ruft.",
+        "Gegen den Nebelkoloss brauchst du Flächenschaden (Feuerbecken, Pfeilhagel, Kalkbombe), weil er ständig neue Kriecherschwärme ruft.",
         "Gefährliche Fraktionen mit Geschenken, Handels- und Nichtangriffsverträgen beruhigen. Verärgere nicht alle Nachbarn gleichzeitig."
       ]
     },
@@ -125,7 +125,7 @@
         "Erkunde zuerst die nähere Umgebung: Ruinen bringen Beute und manchmal Helden, Siedlungen bringen Bewohner (und Patienten, die Betten brauchen).",
         "Kräuterbeete mit Bergminze liefern auch Arznei – praktisch, wenn das Alchemielabor nicht nachkommt.",
         "Ein Rammbock hilft gegen Hauptstädte und Festungen mit Mauern; Meister Brand gibt +30 % Schaden gegen Mauern.",
-        "Pestjäger (Forschung Pestjägerorden) machen doppelten Schaden gegen Seuchenwesen und sind ideal für Seuchennester.",
+        "Pestjäger (Forschung Pestjägerorden) machen doppelten Schaden gegen Nebelwesen und sind ideal für Seuchennester.",
         "Mit „Gemächlichere Wellen“ werden Feinde 20 % langsamer – eine gute Hilfe, wenn die Verteidigung noch wackelt."
       ]
     },
@@ -153,7 +153,7 @@
       "steps": [
         "Mission 1a „Die ersten Mauern“ (Versorgung stabilisieren): Baue einen Kräutergarten; Baue einen zweiten Brunnen. Belohnung: 150 Holz, 100 Stein. Keine Angriffe.",
         "Mission 1b „Fieber in der Zuflucht“ (Patienten retten): Baue eine Heilstube; Heile 5 Patienten. Belohnung: 30 Arznei, 40 Heilkräuter. Keine Angriffe.",
-        "Mission 1c „Rattenflut“ (Wellenangriff überstehen): Baue einen weiteren Wachturm; Wehre die erste Welle ab. Belohnung: 150 Münzen, 60 Eisen. Neuer Held: Mira Falkenaug.",
+        "Mission 1c „Kriecherflut“ (Wellenangriff überstehen): Baue einen weiteren Wachturm; Wehre die erste Welle ab. Belohnung: 150 Münzen, 60 Eisen. Neuer Held: Mira Falkenaug.",
         "Mission 1d „Die Ruine im Osten“ (Außenposten sichern): Bilde 10 Spießträger aus; Erobere die markierte Ruine. Belohnung: 200 Münzen, 80 Wissen."
       ]
     },
@@ -163,7 +163,7 @@
         "Mission 2a „Wissen gegen Fieber“ (Heilmittel erforschen): Erforsche Kräuterkunde; Erforsche Seife & Hygiene. Belohnung: 100 Wissen, 60 Heilkräuter.",
         "Mission 2b „Stimmen im Nebel“ (Patienten retten): Rette 6 Überlebende aus Siedlungen. Belohnung: 40 Arznei, 40 Stoff.",
         "Mission 2c „Volle Speicher“ (Versorgung stabilisieren): Nahrung und Wasser 3 Minuten im Plus; Erreiche 30 Bewohner. Belohnung: 200 Nahrung, 200 Wasser, 100 Münzen.",
-        "Mission 2d „Die Fäulnismutter“ (Bosskampf): Besiege die Fäulnismutter. Belohnung: 300 Münzen, 50 Arznei, 120 Wissen."
+        "Mission 2d „Die Moormutter“ (Bosskampf): Besiege die Moormutter. Belohnung: 300 Münzen, 50 Arznei, 120 Wissen."
       ]
     },
     {
@@ -184,29 +184,29 @@
       ]
     },
     {
-      "t": "Kapitel 5: Der Schwarmfürst (Verfallene Stadt)",
+      "t": "Kapitel 5: Der Nebelkoloss (Verfallene Stadt)",
       "steps": [
         "Mission 5a „Das Heilmittel“ (Heilmittel erforschen): Erforsche „Das Heilmittel“. Belohnung: 100 Arznei, 100 Wissen.",
         "Mission 5b „Saubere Gassen“ (Seuche eindämmen): Kranke unter 10 %; Mindestens 40 Bewohner. Belohnung: 200 Münzen.",
         "Mission 5c „Nester ausräuchern“ (Seuchennester zerstören): Zerstöre 3 Seuchennester (auch frühere zählen). Belohnung: 80 Arznei, 300 Münzen.",
-        "Mission 5d „Die Seuchenquelle“ (Finale): Besiege den Schwarmfürsten an der Seuchenquelle. Belohnung: 1000 Münzen, 500 Wissen."
+        "Mission 5d „Die Seuchenquelle“ (Finale): Besiege den Nebelkoloss an der Seuchenquelle. Belohnung: 1000 Münzen, 500 Wissen."
       ]
     },
     {
       "t": "Lösungen für die Kampagnen-Hürden",
       "list": [
-        "1c Rattenflut: Die Welle kommt 2 Minuten nach Missionsbeginn. Drei Wachtürme dicht am Tor reichen.",
+        "1c Kriecherflut: Die Welle kommt 2 Minuten nach Missionsbeginn. Drei Wachtürme dicht am Tor reichen.",
         "1d Ruine im Osten: Erst 10 neue Spießträger in der Kaserne ausbilden (die Start-Truppen zählen nicht), dann auf der Karte die markierte Ruine von Ostwacht angreifen.",
         "2b Stimmen im Nebel: Rettungsexpedition zur Flüstermoor-Siedlung (dort warten mindestens 8 Kranke). Vorher Betten schaffen.",
         "2c Volle Speicher: Bauernhöfe und Brunnen ausbauen, bis beide Werte drei Minuten am Stück im Plus sind; dazu 30 Bewohner (Wohnhäuser, Zufriedenheit über 55).",
-        "2d Fäulnismutter: Sie kommt 2½ Minuten nach Missionsbeginn. Ballistenturm (Ratshaus 3) und Heldenfähigkeiten auf sie richten.",
+        "2d Moormutter: Sie kommt 2½ Minuten nach Missionsbeginn. Ballistenturm (Ratshaus 3) und Heldenfähigkeiten auf sie richten.",
         "3a: Diplomatie öffnen und einer Fraktion einen Handelsvertrag anbieten – zum Beispiel dem Bund der Salzhändler, dessen Händler-Persönlichkeit Handel besonders schätzt.",
         "3c Lindenhof: Er wird von 14 Spießträgern und 10 Armbrustschützen bewacht. Schicke eine klar überlegene Armee.",
         "3d: Diplomatiehalle auf Stufe 2 und das Vertrauen deines Partners aufbauen (Handel, Geschenke), dann Bündnis vorschlagen.",
         "4c Eisenfeste: Verteidigt von 50 Spießträgern, 35 Armbrustschützen und dem Eisernen Hauptmann. Belagerungskunst erforschen, Rammböcke (Schießplatz 3) und viele Schützen mitnehmen, Meister Brand als Held.",
         "5a: „Das Heilmittel“ kostet 700 Wissen, 120 Arznei und 150 Heilkräuter und braucht den Pestjägerorden. Akademie früh ausbauen.",
         "5c: Auch früher zerstörte Seuchennester zählen. Pestjäger und Bruder Anselm sind ideal.",
-        "5d Seuchenquelle: 60 Pestratten, 25 Faule Wanderer, 4 Seuchenbestien und der Schwarmfürst. Viel Flächenschaden, Heiler und Pestjäger mitnehmen."
+        "5d Seuchenquelle: 60 Nebelkriecher, 25 Fahle Wanderer, 4 Nebelhetzer und der Nebelkoloss. Viel Flächenschaden, Heiler und Pestjäger mitnehmen."
       ]
     },
     {
@@ -255,7 +255,7 @@
         "🗼 Wachturm (bis Stufe 10): Schneller Armbrustturm gegen einzelne Ziele. Kosten Stufe 1: 70 Holz, 40 Stein.",
         "🏹 Ballistenturm (bis Stufe 10): Schwere Bolzen durchschlagen jede Panzerung. Kosten Stufe 1: 120 Holz, 80 Stein, 30 Eisen. Voraussetzung: Ratshaus Stufe 3.",
         "🔥 Feuerbecken (bis Stufe 10): Wirft brennendes Pech: Flächenschaden und Brand. Kosten Stufe 1: 90 Holz, 90 Stein, 20 Eisen. Voraussetzung: Forschung „Griechisches Feuer“.",
-        "💨 Räucherturm (bis Stufe 10): Kräuterrauch verlangsamt alle Feinde und schadet Seuchenwesen. Kosten Stufe 1: 80 Holz, 50 Stein, 30 Heilkräuter. Voraussetzung: Forschung „Seife & Hygiene“.",
+        "💨 Räucherturm (bis Stufe 10): Kräuterrauch verlangsamt alle Feinde und schadet Nebelwesen. Kosten Stufe 1: 80 Holz, 50 Stein, 30 Heilkräuter. Voraussetzung: Forschung „Seife & Hygiene“.",
         "🧱 Stadtmauer & Tor (bis Stufe 10): Umschließt die Zuflucht. Feinde müssen das Tor brechen. Höhere Stufen: mehr Torstärke. Kosten Stufe 1: 150 Stein, 60 Holz.",
         "🟫 Pflasterweg (bis Stufe 1): Gebäude, die einen Weg berühren, arbeiten 10 % besser. Kosten Stufe 1: 5 Stein.",
         "🏮 Laterne (bis Stufe 1): Warmes Licht in der Nacht (+Zufriedenheit, Sicherheit). Kosten Stufe 1: 10 Holz, 2 Eisen.",
@@ -272,7 +272,7 @@
         "Stufe 2 · Destillierkunst: +25 % Arznei. Kosten: 120 Wissen, 40 Heilkräuter; benötigt Kräuterkunde.",
         "Stufe 3 · Lazarettwesen: +30 % Betten. Schaltet das Pestlazarett frei. Kosten: 200 Wissen, 30 Stoff; benötigt Quarantäneordnung.",
         "Stufe 3 · Feldscherschule: Feldscher ausbilden; +20 % Verwundete überleben. Kosten: 220 Wissen, 30 Arznei; benötigt Destillierkunst.",
-        "Stufe 4 · Pestjägerorden: Schaltet Pestjäger frei (doppelter Schaden gegen Seuchenwesen). Kosten: 350 Wissen, 50 Arznei, 40 Eisen; benötigt Lazarettwesen und Feldscherschule.",
+        "Stufe 4 · Pestjägerorden: Schaltet Pestjäger frei (doppelter Schaden gegen Nebelwesen). Kosten: 350 Wissen, 50 Arznei, 40 Eisen; benötigt Lazarettwesen und Feldscherschule.",
         "Stufe 4 · Das Heilmittel: Durchbruch gegen die Graupest: +40 % Heilung, −40 % Ansteckung. Kosten: 700 Wissen, 120 Arznei, 150 Heilkräuter; benötigt Pestjägerorden."
       ]
     },
@@ -312,7 +312,7 @@
         "🟣 Graubeulen („dunkle Schwellungen am Hals“) → 🫙 Beulensalbe: 3 Heilkräuter, 1 Arznei, 30 s Grundzeit.",
         "💨 Rasselhusten („ringt nach Luft“) → ♨️ Kräuterdampf: 5 Heilkräuter, 3 Holz, 24 s Grundzeit.",
         "🥀 Auszehrung („zu schwach zum Stehen“) → 🥣 Kraftbrei: 8 Nahrung, 1 Heilkräuter, 18 s Grundzeit.",
-        "🩸 Faulende Wunde („Biss einer Pestratte“) → 🩹 Leinenverband: 2 Stoff, 1 Arznei, 22 s Grundzeit.",
+        "🩸 Faulende Wunde („Biss eines Nebelkriechers“) → 🩹 Leinenverband: 2 Stoff, 1 Arznei, 22 s Grundzeit.",
         "Hoher Besuch (🎩, ab Tag 2, mindestens mittelschwer) zahlt zusätzlich: Ratsherr: 150 Münzen, 30 Wissen; Händlerin aus dem Süden: 220 Münzen; Hauptmann der Torwache: 80 Münzen, 40 Eisen; Gelehrte vom Kloster: 90 Wissen; Älteste der Bauern: 160 Nahrung, 40 Heilkräuter."
       ]
     },
@@ -324,21 +324,21 @@
         "🐎 Reiter: Schnell, stark gegen Schützen. Beschleunigt Märsche. Leben 85, Angriff 12, Verteidigung 5. Kosten: 30 Nahrung, 10 Eisen, 6 Stoff, 10 Münzen. Bonus ×1.6 gegen Fernkampf, ×1.4 gegen Unterstützung. Benötigt Stall und Forschung „Reiterei“.",
         "⚕️ Feldscher: Heilt Verbündete im Kampf, mehr Verwundete überleben. Leben 35, Angriff 2, Verteidigung 3. Kosten: 10 Nahrung, 10 Heilkräuter, 4 Arznei, 4 Stoff. Benötigt Heilstube Stufe 2 und Forschung „Feldscherschule“.",
         "🪵 Rammbock: Bricht Mauern und Tore, schwach gegen Truppen. Leben 160, Angriff 4, Verteidigung 8. Kosten: 60 Holz, 18 Eisen, 8 Münzen. Benötigt Schießplatz Stufe 3 und Forschung „Belagerungskunst“.",
-        "🗡️ Pestjäger: Spezialisten mit Räucherklingen: doppelter Schaden gegen Seuchenwesen. Leben 70, Angriff 11, Verteidigung 6. Kosten: 15 Nahrung, 6 Arznei, 8 Eisen, 14 Münzen. Benötigt Kaserne Stufe 4 und Forschung „Pestjägerorden“."
+        "🗡️ Pestjäger: Spezialisten mit Räucherklingen: doppelter Schaden gegen Nebelwesen. Leben 70, Angriff 11, Verteidigung 6. Kosten: 15 Nahrung, 6 Arznei, 8 Eisen, 14 Münzen. Benötigt Kaserne Stufe 4 und Forschung „Pestjägerorden“."
       ]
     },
     {
       "t": "Feinde und Bosse",
       "list": [
-        "Pestratten: Leben 18, Panzerung 0, Schaden 2, Seuchenwesen.",
-        "Fauler Wanderer: Leben 75, Panzerung 2, Schaden 6, Seuchenwesen.",
+        "Nebelkriecher: Leben 18, Panzerung 0, Schaden 2, Nebelwesen.",
+        "Fahler Wanderer: Leben 75, Panzerung 2, Schaden 6, Nebelwesen.",
         "Plünderer: Leben 60, Panzerung 4, Schaden 8.",
-        "Seuchenbestie: Leben 280, Panzerung 9, Schaden 22, Seuchenwesen.",
-        "Aaskrähen: Leben 26, Panzerung 0, Schaden 5, fliegt, Seuchenwesen.",
-        "Welle 5: Die Fäulnismutter – Eine aufgedunsene Moorgestalt, deren Atem andere Seuchenwesen heilt. Leben 2000, Panzerung 4, Belohnung 160 Münzen.",
+        "Nebelhetzer: Leben 280, Panzerung 9, Schaden 22, Nebelwesen.",
+        "Nebelschwingen: Leben 26, Panzerung 0, Schaden 5, fliegt, Nebelwesen.",
+        "Welle 5: Die Moormutter – Eine Moorgestalt aus Schlick und Wurzeln, deren Atem andere Nebelwesen heilt. Leben 2000, Panzerung 4, Belohnung 160 Münzen.",
         "Welle 10: Der Eiserne Hauptmann – Anführer der Plündererbanden in voller Platte. Pfeile prallen an ihm ab. Leben 2400, Panzerung 14, Belohnung 180 Münzen.",
-        "Welle 15: Der Schwarmfürst – Ein riesiger, verfilzter Rattenkönig auf einer Sänfte aus Unrat. Ruft unablässig neue Schwärme. Leben 2600, Panzerung 6, Belohnung 200 Münzen.",
-        "Die Fäulnismutter heilt Seuchenwesen in ihrer Nähe, der Eiserne Hauptmann nimmt von Pfeilen nur halben Schaden, der Schwarmfürst ruft alle 5 Sekunden 4 neue Pestratten."
+        "Welle 15: Der Nebelkoloss – Ein Berg aus Wurzeln, Rinde und Knochen, vom Grau zusammengehalten. Ruft unablässig neue Nebelkriecher. Leben 2600, Panzerung 6, Belohnung 200 Münzen.",
+        "Die Moormutter heilt Nebelwesen in ihrer Nähe, der Eiserne Hauptmann nimmt von Pfeilen nur halben Schaden, der Nebelkoloss ruft alle 5 Sekunden 4 neue Nebelkriecher."
       ]
     },
     {
@@ -347,7 +347,7 @@
         "Hildrun von Aschental (Heiler, Episch) – Passiv „Klostermedizin“: +15 % Heilung in der Stadt. Fähigkeit „Segen der Linde“ (alle 18 s): Heilt alle Verbündeten um 25 % ihrer Lebenspunkte. Erhältlich: von Anfang an.",
         "Veit Eisenhand (Schildwächter, Selten) – Passiv „Eiserne Reihen“: +10 % Verteidigung der Truppen. Fähigkeit „Schildwall“ (alle 20 s): Verbündete erleiden 6 s lang 50 % weniger Schaden. Erhältlich: von Anfang an.",
         "Mira Falkenaug (Fernkämpfer, Episch) – Passiv „Adlerblick“: +15 % Angriff der Fernkämpfer. Fähigkeit „Pfeilhagel“ (alle 16 s): Großer Flächenschaden auf die dichteste Feindgruppe. Erhältlich: Kampagne oder Expeditionen (Ruinen).",
-        "Bruder Anselm (Alchemist, Selten) – Passiv „Destillat“: +20 % Arznei. Fähigkeit „Kalkbombe“ (alle 15 s): Flächenschaden, dreifach gegen Seuchenwesen. Erhältlich: Kampagne oder Expeditionen (Ruinen).",
+        "Bruder Anselm (Alchemist, Selten) – Passiv „Destillat“: +20 % Arznei. Fähigkeit „Kalkbombe“ (alle 15 s): Flächenschaden, dreifach gegen Nebelwesen. Erhältlich: Kampagne oder Expeditionen (Ruinen).",
         "Jorin Nebelpfad (Kundschafter, Selten) – Passiv „Pfadfinder“: +20 % Marschtempo, +1 Sicht. Fähigkeit „Hinterhalt“ (alle 22 s): Betäubt die nächste Feindgruppe 3 s lang. Erhältlich: Kampagne oder Expeditionen (Ruinen).",
         "Gräfin Ysolde Rabenstein (Taktiker, Legendär) – Passiv „Feldherrin“: +10 % Angriff aller Truppen. Fähigkeit „Flankenbefehl“ (alle 20 s): Reiter und Nahkämpfer verursachen 8 s lang doppelten Schaden. Erhältlich: Kampagne oder Expeditionen (Ruinen).",
         "Meister Brand (Belagerungsspezialist, Episch) – Passiv „Zimmermannsauge“: +30 % Schaden gegen Mauern. Fähigkeit „Rammstoß“ (alle 20 s): Schwerer Treffer gegen Tor oder Mauer (sonst gegen das stärkste Ziel). Erhältlich: Kampagne oder Expeditionen (Ruinen).",
@@ -373,7 +373,7 @@
         "🛡️ Das Tor hält: Wehre deine erste Welle ab.",
         "🏰 Unbezwingbar: Wehre 20 Wellen ab.",
         "💀 Bestienbezwinger: Besiege einen Boss.",
-        "👑 Fall des Schwarmfürsten: Besiege den Schwarmfürsten.",
+        "👑 Fall des Nebelkolosses: Besiege den Nebelkoloss.",
         "⚔️ Erste Schlacht: Gewinne eine Schlacht auf der Weltkarte.",
         "🎖️ Feldherr: Gewinne 25 Schlachten.",
         "🗺️ Landesherr: Besitze 10 Regionen gleichzeitig.",

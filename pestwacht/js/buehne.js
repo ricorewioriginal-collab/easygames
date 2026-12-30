@@ -25,6 +25,13 @@
     // Fackeln am Rand
     const F = PW.Bau.neu('fackeln' + seed), li = [-1, 1].map(s => [s * cx * .72, -cz * .92]); li.forEach(q => { F.balken([q[0], 0, q[1]], [q[0], 1.5, q[1]], .12, .12, '#5a4636'); F.fackel(q[0], 1.6, q[1], 0, true); }); G.add(PW.Stadt.mesh(F)); G.licht = li.map(q => ({ x: q[0] * D.M, y: 2 * D.M, z: q[1] * D.M, r: 15 * D.M, c: A.c, k: 1.2 })); G.flammen = li.map(q => [q[0] * D.M, 1.98 * D.M, q[1] * D.M]); G.scale.setScalar(D.M); G.art = A; return G;
   };
+  /* Reitpferd (Blick +z, Sattel bei 0,62 Einheiten) */
+  D.pferd = function () {
+    if (D._pf) return D._pf; const B = PW.Bau.neu('pferd'), F = '#6a4e3a', S = '#2a211c', f = .5, r = (p, n, c) => B.rohr(p.map(q => q.map(v => v * f)), n, 'leinen', c || F);
+    r([[0, 1.95, -1.55, .12], [0, 2.0, -1.3, .52], [0, 1.9, -.6, .6], [0, 1.85, .2, .6], [0, 2.0, .85, .56], [0, 2.3, 1.2, .3]], 10); r([[0, 2.0, .9, .46], [0, 2.7, 1.35, .32], [0, 3.25, 1.7, .22], [0, 3.35, 1.85, .2]], 9); r([[0, 3.42, 1.7, .16], [0, 3.36, 1.95, .23], [0, 3.05, 2.35, .16], [0, 2.85, 2.55, .13], [0, 2.8, 2.62, .03]], 8);
+    for (const s of [-1, 1]) { r([[s * .09, 3.5, 1.72, .06], [s * .13, 3.78, 1.7, .01]], 5); r([[s * .28, 1.75, .8, .27], [s * .3, 1.15, .85, .13], [s * .3, .62, .78, .1], [s * .3, .2, .8, .08], [s * .3, 0, .86, .14]], 7); r([[s * .28, 1.9, -1.2, .36], [s * .32, 1.25, -1.15, .18], [s * .32, .75, -1.4, .1], [s * .32, .2, -1.28, .08], [s * .32, 0, -1.2, .14]], 7); }
+    r([[0, 2.1, -1.72, .1], [0, 1.7, -2.0, .16], [0, .9, -2.05, .03]], 6, S); for (let i = 0; i < 7; i++) r([[0, 3.55 - i * .2, 1.62 - i * .13, .09], [.16, 3.3 - i * .2, 1.5 - i * .13, .02]], 4, S); r([[0, 2.36, -.55, .5], [0, 2.42, -.1, .5], [0, 2.4, .3, .45]], 9, '#4a2f20'); const m = mat(); return (D._pf = { g: B.fertig(), mat: m });
+  };
   /* Siechenhaus: Raum mit Betten an den vorgegebenen Plätzen */
   D.ward = function (BEDS) {
     T = root.THREE; const k = 1 / D.M, W = PW.Bau.neu('siechenhaus'), G = new T.Group(), x0 = -5.6 * k, x1 = 5.6 * k, z0 = -3.4 * k, z1 = 3.9 * k, bx = x1 - x0, tz = z1 - z0;

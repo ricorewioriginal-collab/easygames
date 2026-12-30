@@ -39,7 +39,7 @@
         K.at(x, y, z, ry || 0, 1, () => {
           for (const s of [-1, 1]) for (let i = 0; i < rows; i++) {
             const t0 = i / rows, t1 = (i + 1.25) / rows, f = t => [d / 2 * (1 - t) * (1 + 0.18 * (1 - t)), h * (0.72 * t + 0.28 * t * t)], a = f(t0), b = f(Math.min(1, t1)), len = Math.hypot(a[0] - b[0], b[1] - a[1]), ang = Math.atan2(b[1] - a[1], a[0] - b[0]);
-            push(g('q', () => 0), mat(0, a[1] - 0.02, s * a[0], s > 0 ? 0 : Math.PI, -Math.PI / 2 + ang, 0, w * (1 + 0.04 * (1 - t0)), len, 0.06), i % 2 ? c : c2);
+            push(g('q', () => new T.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)), mat(0, a[1] - 0.02, s * a[0], s > 0 ? 0 : Math.PI, -Math.PI / 2 + ang, 0, w * (1 + 0.04 * (1 - t0)), len, 0.06), i % 2 ? c : c2);
           }
           const v = []; for (const s of [-1, 1]) { const X = s * w * 0.46; const tri = [[X, 0, -d / 2], [X, 0, d / 2], [X, h * 0.95, 0]]; if (s > 0) tri.reverse(); tri.forEach(p => v.push(...p)); }
           const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.Float32BufferAttribute(v, 3)); tg.computeVertexNormals(); push(tg, new T.Matrix4(), '#efe0c2');

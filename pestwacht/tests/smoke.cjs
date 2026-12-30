@@ -13,20 +13,22 @@ const SKIP = new Set(['exit', 'totitle', 'simport', 'sexport', 'sdel', 'keyreset
   p.on('pageerror', e => errs.push('pageerror: ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon|net::ERR|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text()); });
   await p.goto(URL);
-  await p.waitForSelector('#titleNav button', { timeout: 60000 }); await p.evaluate(() => { PW.R.setQuality('niedrig'); PW.R.keep = 1; const f = PW.R.frame; let t = 0, d = 0; PW.R.frame = (S, u, dt) => { d += dt; if (performance.now() - t < 700) return; f(S, u, Math.min(0.1, d)); d = 0; t = performance.now(); }; });   // Software-3D ist langsam: selten zeichnen, Bedienung bleibt flüssig
-  let clicks = 0;
+  await p.waitForSelector('#titleNav button', { timeout: 60000 }); await p.evaluate(() => { PW.R.setQuality('niedrig'); PW.R.keep = 1; const f = PW.R.frame; let t = 0, d = 0; PW.R.frame = (S, u, dt) => { d += dt; if (performance.now() - t < 4000) return; f(S, u, Math.min(0.1, d)); d = 0; t = performance.now(); }; });   // Software-3D ist langsam: selten zeichnen, Bedienung bleibt flüssig
+  let clicks = 0; const verdeckt = [];
   const click = async (sel, wait) => {
     const el = p.locator(sel).first();
     if (!(await el.waitFor({ state: 'visible', timeout: wait || 3000 }).then(() => true, () => false))) { if (process.env.DEBUG) console.log('nicht sichtbar:', sel); return false; }
-    await el.click({ timeout: 3000 }).catch(e => console.log('Klick fehlgeschlagen:', sel, e.message.split('\n')[0]));
+    // Software-3D braucht fast eine Sekunde je Bild: direkt auslösen, vorher aber prüfen, ob der Knopf wirklich frei liegt
+    const frei = await el.evaluate(e => { e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2), o = !!t && (e.contains(t) || t.contains(e)); e.click(); return o ? '' : (t ? t.outerHTML.slice(0, 120) : 'außerhalb'); }).catch(e => 'weg: ' + e.message.split('\n')[0]);
+    if (frei) { console.log('Knopf verdeckt:', sel, frei); verdeckt.push(sel); }
     clicks++; await p.waitForTimeout(120); return true;
   };
   const closeAll = async () => { for (let i = 0; i < 6; i++) { const n = await p.$$eval('#modals .modal', l => l.length); if (!n) break; await p.keyboard.press('Escape'); await p.waitForTimeout(150); if (await p.$$eval('#modals .modal', l => l.length) === n) await click('#modals .modal:last-child header [data-act=close]', 500); } };
   // Kampagne starten
-  await click('[data-act=newcamp]');
+  await click('[data-act=newcamp]', 30000);
   await p.waitForTimeout(800);
   await click('[data-act=cfok]', 800);
-  await p.waitForSelector('#nav button', { timeout: 10000 });
+  await p.waitForSelector('#nav button', { timeout: 40000 });
   await p.waitForTimeout(1500);
   // Alle Fenster der Navigation öffnen und ihre Knöpfe (einmal je Aktion/Daten) anklicken
   const per = {};
@@ -46,7 +48,7 @@ const SKIP = new Set(['exit', 'totitle', 'simport', 'sexport', 'sdel', 'keyreset
       per[id] = (per[id] || 0) + 1;
       seen.add(nx.k);
       const els = await p.$$('#modals .modal:last-child [data-act]:not([disabled]), #side [data-act]:not([disabled])');
-      if (els[nx.i]) { await els[nx.i].click({ timeout: 2000 }).catch(() => {}); clicks++; await p.waitForTimeout(40); }
+      if (els[nx.i]) { await els[nx.i].evaluate(e => e.click()).catch(() => {}); clicks++; await p.waitForTimeout(40); }
       if (!(await p.$('#modals .modal'))) { if (id !== 'bauen') await open(id); }
     }
   }
