@@ -58,7 +58,7 @@ n3: { d: 'wrack', ex: { O: 'n2' }, tipp: 'Die Toten fürchten das Licht. Entzün
   ~#...........#~
   ~#t1........t#~
   ~~~~~~~~~~~~~~~`) },
-n4: { d: 'wrack', ex: { W: 'n2' }, mon: 4, tipp: 'Besiege alle Gegner.', truhe: { 1: G('r_wacht'), 2: SPL(3) }, kiste: 'K', r: R(`
+n4: { d: 'wrack', ex: { W: 'n2' }, mon: 4, tipp: 'Besiege alle Gegner.', truhe: { 1: G('r_wacht'), 2: T('drachenei') }, kiste: 'K', r: R(`
   ~~~~~~~~~~~~~~~
   ~#...........#~
   ~#..f.....f..#~
@@ -119,7 +119,7 @@ m3: { d: 'koralle', ex: { O: 'm2' }, tipp: 'Zwei Steine, zwei Platten. Erst wenn
   ~.............~
   ~.1...........~
   ~~~~~~~~~~~~~~~`) },
-m4: { d: 'koralle', ex: { W: 'm2' }, mon: 4, tipp: 'Besiege alle Gegner.', truhe: { 1: G('r_quell'), 2: SPL(2) }, kiste: 'K', r: R(`
+m4: { d: 'koralle', ex: { W: 'm2' }, mon: 4, tipp: 'Besiege alle Gegner.', truhe: { 1: G('r_quell'), 2: T('drachenei') }, kiste: 'K', r: R(`
   ~~~~~~~~~~~~~~~
   ~.............~
   ~..p.......p..~
