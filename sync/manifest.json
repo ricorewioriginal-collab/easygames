@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "44369a5590f8",
- "generated": "2026-12-30T04:13:23+00:00",
- "commit": "919d4ca7947e1bd693f4423003cd5ad84d3b5471",
+ "version": "c1f816e55821",
+ "generated": "2026-12-30T04:27:44+00:00",
+ "commit": "8d5a5b99326456f7969a07ba324f3664110156a8",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17138,13 +17138,13 @@
   },
   {
    "p": "mimori/cover.png",
-   "s": 1091560,
-   "h": "982b6909a034f0539f82c940d632a38004b38f0cfc61bd0c0e70978a593626e8"
+   "s": 1160283,
+   "h": "6a81bb66fc8e95cb638ba15671e1f78dde9e849fb591435319848a9317bc14cb"
   },
   {
    "p": "mimori/cover.svg",
-   "s": 230143,
-   "h": "16dacb729a0ce0938f911fcce3abe55f050e13cbd57410a2e8ddde824bda040f"
+   "s": 260619,
+   "h": "2973166e581ada0de58a304b67ce7f2f3ed57eca5765260e14cf05ca3f2fb45d"
   },
   {
    "p": "mimori/fallback.js",
@@ -31519,7 +31519,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244753,
-   "h": "0199bd7e35f89eee6dadfc0c98073278cc78a8211af2dc11bfeedc0a437cbfa1"
+   "h": "91a87d195be3ebf6cb109fff27ade392ac3e397dc7de7fe2a7d6cdeddf2bad76"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -34628,8 +34628,8 @@
   },
   {
    "p": "thumbs/mimori.webp",
-   "s": 53678,
-   "h": "045e439b15c23c5c9dac41c6702f676750f03f85c581f23f370b6ebac82eaed7"
+   "s": 61288,
+   "h": "d0dff11f337883a956fb657fed54717cab0c1734dc04b6a7d868bb1a2ecfae06"
   },
   {
    "p": "thumbs/partyverse.webp",
@@ -34714,7 +34714,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2022,
-   "h": "3cf59b1d250d47386b7b30fec444ef6ed48d39999ffbb6ff2f502aa1403b357d"
+   "h": "43053e1793c6fd5dfad2f36f436245c2fcb56f3c53c0dc2ea738ff2efd5c9d74"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
