@@ -13,7 +13,21 @@ export function createVFig({ T, G, TOUCH }) {
   for (const [s, w] of [['l', 'left'], ['r', 'right']]) Object.assign(MAP, { ['shoulder' + s]: w + 'shoulder', ['upperarm' + s]: w + 'arm', ['lowerarm' + s]: w + 'elbow', ['fist' + s]: w + 'wrist',
     ['upperleg' + s]: w + 'leg', ['lowerleg' + s]: w + 'knee', ['foot' + s]: w + 'ankle' });
   const mats = new Map();
-  function toon(s) {
+  /* Dorfbewohner (vk_*.glb, tools/zotik-figuren/volk.py): graue Textur + Farbmaske, je Person eingefärbt. pal: { skin, hair, top, top2, pants, trim } */
+  const PALK = ['skin', 'hair', 'top', 'top2', 'pants', 'trim'];
+  function volk(s, pal) {
+    const m = new T.MeshStandardMaterial({ map: s.map, normalMap: TOUCH ? null : s.normalMap, roughness: .8, metalness: 0, skinning: true });
+    m.map.encoding = T.sRGBEncoding; m.map.anisotropy = TOUCH ? 2 : 4; m.name = s.name;
+    const mk = s.emissiveMap; mk.encoding = T.LinearEncoding; const cols = [new T.Color(0xffffff), ...PALK.map(k => new T.Color(pal[k] ?? 0xcccccc).convertSRGBToLinear())];
+    m.onBeforeCompile = sh => { sh.uniforms.vkM = { value: mk }; sh.uniforms.vkC = { value: cols };
+      sh.fragmentShader = 'uniform sampler2D vkM; uniform vec3 vkC[7];\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        { vec3 k = smoothstep(vec3(.25), vec3(.75), texture2D(vkM, vUv).rgb), n = 1. - k;   // Würfelecken der Maske → Farben
+          diffuseColor.rgb *= vkC[0] * (n.r * n.g * n.b + k.r * k.g * k.b) + vkC[1] * k.r * n.g * n.b + vkC[2] * n.r * k.g * n.b + vkC[3] * n.r * n.g * k.b + vkC[4] * k.r * k.g * n.b + vkC[5] * n.r * k.g * k.b + vkC[6] * k.r * n.g * k.b; }`)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * .24;'); };
+    m.customProgramCacheKey = () => 'zotik-volk'; return m;
+  }
+  function toon(s, pal) {
+    if (s.emissiveMap) return volk(s, pal || {});
     if (mats.has(s)) return mats.get(s);
     if (s.normalMap) {   // eigene Figuren: gemalte Textur mit Normalmap, gleiches Material wie Zotik (zfig.js)
       const m = new T.MeshStandardMaterial({ map: s.map, normalMap: TOUCH ? null : s.normalMap, roughness: .78, metalness: 0, skinning: true, emissive: 0xffffff, emissiveMap: s.map, emissiveIntensity: .24 });
@@ -42,7 +56,7 @@ export function createVFig({ T, G, TOUCH }) {
     const sb = {}; sk.bones.forEach((b, i) => { sb[norm(b.name)] = i; });
     /* neues Modell */
     const m = SkeletonUtils.clone(g.scene); m.name = 'vfig';
-    m.traverse(x => { if (!x.isMesh) return; x.material = toon(x.material); x.castShadow = !TOUCH; x.receiveShadow = false; x.frustumCulled = false; });
+    m.traverse(x => { if (!x.isMesh) return; x.material = toon(x.material, o.pal); x.castShadow = !TOUCH; x.receiveShadow = false; x.frustumCulled = false; });
     const db = {}; m.traverse(b => { if (b.isBone) db[norm(b.name)] = b; });
     root.add(m); root.updateMatrixWorld(true);
     let lo = 1e9, hi = -1e9; m.traverse(b => { if (b.isBone) { b.getWorldPosition(_p); root.worldToLocal(_p); lo = Math.min(lo, _p.y); hi = Math.max(hi, _p.y); } });

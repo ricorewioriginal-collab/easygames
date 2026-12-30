@@ -142,7 +142,7 @@ class Bau:
         q = s.bP[(np.abs(s.bP[:, 2] - z) < .025) & (np.abs(s.bP[:, 0]) < .23)]; y0, y1 = q[:, 1].min(), q[:, 1].max(); return (y0 + y1) / 2, np.abs(q[:, 0]).max(), (y1 - y0) / 2
     def rumpfring(s, z, f=.02): y, rx, ry = s.schnitt(z); return ((0, y, z), rx + f, ry + f)
 
-    def fertig(s, out, TS=1536, kopf=1.0, render=None, max_tri=25000):
+    def fertig(s, out, TS=1536, kopf=1.0, render=None, max_tri=25000, volk=False):
         P = np.concatenate(s.P); F = np.concatenate(s.F); FM = np.concatenate(s.FM); W = np.concatenate(s.W); UV = np.concatenate(s.UV); SK = np.concatenate(s.SK); REF = np.concatenate(s.REF)
         FM_v = np.zeros(len(P), int); FM_v[F.ravel()] = np.repeat(FM, 3)
         # Kopf etwas größer (Zeichentrick-Verhältnis wie im Master Sheet)
@@ -195,9 +195,12 @@ class Bau:
         gx = np.roll(Hh, -1, 1) - np.roll(Hh, 1, 1); gy = np.roll(Hh, -1, 0) - np.roll(Hh, 1, 0); same = (np.roll(ID, 1, 1) == ID) & (np.roll(ID, -1, 1) == ID) & (np.roll(ID, 1, 0) == ID) & (np.roll(ID, -1, 0) == ID); gx, gy = gx * same, gy * same; nm = np.stack([-gx * .55, -gy * .55, np.ones_like(gx)], -1); nm /= np.linalg.norm(nm, axis=-1)[..., None]
         def img(name, A, cs):
             im = bpy.data.images.new(name, TS, TS); im.colorspace_settings.name = cs; im.pixels.foreach_set(np.concatenate([A, np.ones((TS, TS, 1))], -1).astype(np.float32).ravel()); im.update(); im.pack(); return im
+        if volk:   # Farbmaske für die Tönung im Spiel (vfig.js): Würfelecken 1 Haut, 2 Haar, 3 Oberteil, 4 Unterkleid, 5 Hose/Rock, 6 Borte, 0 feste Farbe
+            EC = np.array([(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (0, 1, 1), (1, 0, 1)], float); pl = np.array([m.get('pal', 0) for m in s.M] + [0] * 64); MK = EC[pl[np.clip(ID, 0, 63)]]
         ic, inn = img('farbe', C, 'sRGB'), img('normal', nm * .5 + .5, 'Non-Color')
         ND.clear(); ou = ND.new('ShaderNodeOutputMaterial'); pb = ND.new('ShaderNodeBsdfPrincipled'); LK(pb.outputs[0], ou.inputs[0]); pb.inputs['Roughness'].default_value = .72
         a_ = ND.new('ShaderNodeTexImage'); a_.image = ic; LK(a_.outputs[0], pb.inputs['Base Color']); b_ = ND.new('ShaderNodeTexImage'); b_.image = inn; nn = ND.new('ShaderNodeNormalMap'); LK(b_.outputs[0], nn.inputs['Color']); LK(nn.outputs[0], pb.inputs['Normal'])
+        if volk: im_ = img('maske', MK, 'Non-Color'); [(i.scale(512, 512), i.pack()) for i in (im_, inn)]; c_ = ND.new('ShaderNodeTexImage'); c_.image = im_; LK(c_.outputs[0], pb.inputs['Emission Color']); pb.inputs['Emission Strength'].default_value = 1
         me.uv_layers.remove(me.uv_layers['sk'])
         for n in ('dat', 'ruhe'): me.color_attributes.remove(me.color_attributes[n])
         # Skelett
@@ -221,7 +224,10 @@ class Bau:
         for o in bpy.data.objects: o.select_set(True)
         bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_animations=False, export_vertex_color='NONE', export_image_format='JPEG', export_jpeg_quality=88, export_skins=True)
         print(os.path.basename(out), len(F), 'Dreiecke', os.path.getsize(out) // 1024, 'KB')
-        if render: s.foto(ar, render)
+        if render:
+            if volk:   # Vorschau mit Beispielfarben
+                q = np.array([[1, 1, 1]] + [lin(h) for h in volk]); im_ = img('vorschau', np.clip(C * q[pl[np.clip(ID, 0, 63)]], 0, 1), 'sRGB'); a_.image = im_; pb.inputs['Emission Strength'].default_value = 0
+            s.foto(ar, render)
     def foto(s, ar, f):
         from PIL import Image
         bpy.context.view_layer.objects.active = ar; bpy.ops.object.mode_set(mode='POSE'); 
@@ -236,4 +242,6 @@ class Bau:
 
 if __name__ == '__main__':
     sys.path.insert(0, HERE); import leute
+    if sys.argv[1].startswith('vk_'):
+        import volk; b = getattr(volk, sys.argv[1])(sys.modules['__main__']); b.fertig(sys.argv[2], TS=1024, kopf=b.kopf, render=sys.argv[3] if len(sys.argv) > 3 else None, max_tri=12000, volk=b.farben); sys.exit()
     b = getattr(leute, sys.argv[1])(sys.modules['__main__']); b.fertig(sys.argv[2], kopf=b.kopf, render=sys.argv[3] if len(sys.argv) > 3 else None)
