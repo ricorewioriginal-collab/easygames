@@ -84,6 +84,7 @@
     mats(); ['city', 'world', 'battle', 'ward', 'stage'].forEach(k => { groups[k] = new T.Group(); groups[k].visible = k === 'city'; scene.add(groups[k]); });
     R.weltLaden = o => PW.Welt.init(renderer, Object.assign({ klein: tier < 2 }, o)).then(() => { R.rau(); scene.environment = PW.Welt.scene.environment; }); initParticles(); R.low = tier === 0; R.ok = true; R.resize(); return true;
   };
+  R.gl = () => renderer;
   R.canvas = () => renderer && renderer.domElement;
   R.resize = function () { if (!renderer) return; const el = renderer.domElement.parentNode; W = Math.max(1, el.clientWidth); H = Math.max(1, el.clientHeight); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
   R.setQuality = function (q) { quality = q; if (!renderer) return; tier = q === 'niedrig' ? 0 : q === 'hoch' ? 2 : tier || 1; pr = Math.min(root.devicePixelRatio || 1, tier === 0 ? 1 : 2); R.low = tier === 0; const sh = tier > 0; if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; sun.castShadow = sh; if (PW.Welt) PW.Welt.schatten(sh); Object.keys(MAT).forEach(k => { MAT[k].needsUpdate = true; }); } renderer.setPixelRatio(pr); R.resize(); };

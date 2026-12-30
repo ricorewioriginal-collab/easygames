@@ -54,6 +54,13 @@
     U.title();
     last = performance.now();
     root.requestAnimationFrame(loop);
+    vorrat();
+  }
+  /* Als App installiert: alle Figuren und Bilder nach und nach holen, damit später auch ohne Internet nichts fehlt */
+  function vorrat() {
+    const nav = root.navigator, app = root.matchMedia && (root.matchMedia('(display-mode: fullscreen)').matches || root.matchMedia('(display-mode: standalone)').matches); if (!app || !/^https?:$/.test(root.location.protocol) || !nav.serviceWorker || (nav.connection && nav.connection.saveData)) return;
+    const l = []; ['hueter'].concat(PW.HEROES.map(h => h.id), ['arnhild', 'tilla', 'wendel', 'korbin', 'dorle', 'fahler', 'raeuber', 'schuetze', 'jaeger']).forEach(n => l.push('figuren/' + n + '.glb', 'bilder/' + n + '.webp')); Object.keys(PW.BLD).forEach(n => { if (n !== 'weg') l.push('bilder/b-' + n + '.webp'); });
+    const eins = () => { const u = l.shift(); if (u) root.fetch(u).then(r => r.blob()).catch(() => {}).then(() => setTimeout(eins, 400)); }; setTimeout(eins, 15000);
   }
 
   // Nach langer Abwesenheit (Tab im Hintergrund) die Zeit wie offline verrechnen

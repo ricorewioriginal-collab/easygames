@@ -422,9 +422,11 @@
 
   PW.CREDITS = [
     'Spielidee, Gestaltung, Programmierung: RicoReWi × AnMaCha mit Claude',
-    'Grafik: vollständig im Browser erzeugt (Three.js r128, MIT-Lizenz)',
+    'Darstellung: Three.js r128 (MIT-Lizenz)',
+    'Figuren: eigene Gestaltung auf Grundlage der freien MakeHuman-Körperdaten (CC0; Data Collection AB, Joel Palmius, Jonas Hauquier)',
+    'Oberflächen: Poly Haven und ambientCG (CC0) · Schriften: Almendra und Nunito (SIL Open Font License)',
     'Klänge und Musik: im Browser per WebAudio erzeugt',
-    'Alle Figuren, Fraktionen, Orte und Texte sind eigene Erfindungen.',
+    'Alle Figuren, Wesen, Gebäude, Orte und Texte sind eigene Erfindungen.',
     'Inspiriert vom Genre der Pest-Überlebensstrategie – kein Bezug zu bestehenden Spielen.'
   ];
 
