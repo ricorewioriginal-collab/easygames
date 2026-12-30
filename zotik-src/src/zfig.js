@@ -70,26 +70,66 @@ export function createZFig({ T }) {
   }
 
   /** pro Bild: mv = Laufanteil 0..1 (über 1 = Rennen), pose = Sonderhaltung der Arme (Angriff, Sprung, Klettern …), legs = auch Beine vom Gerüst */
-  function tick(f, dt, mv, pose, legs) {
+  /* Ganzkörper-Bewegung der neuen Figur: Wirbelsäule, Ellenbogen, Knie und Schweif arbeiten mit (das Gerüst kennt nur Schultern und Hüften).
+     st = { atk, cm, act, air, vy, dash, land, lean, stand } aus main.js. Winkel im Bogenmaß, Achsen im Modellraum (x = links, y = oben, z = vorn). Nur Optik. */
+  const X_ = new T.Vector3(1, 0, 0), Y_ = new T.Vector3(0, 1, 0), Z_ = new T.Vector3(0, 0, 1), _ax = new T.Vector3(), _tw = new T.Quaternion(), _dq = new T.Quaternion(), _ax2 = new T.Vector3();
+  const io = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }, mix = (a, b, k) => a + (b - a) * k;
+  function turn(Z, name, ax, ang) { const b = Z.bones[name]; if (!b || Math.abs(ang) < .002) return;
+    _m.multiplyMatrices(_inv, b.parent.matrixWorld); _m.decompose(_p, _q2, _s); _ax.copy(ax).applyQuaternion(_q2.invert()); b.quaternion.premultiply(_dq.setFromAxisAngle(_ax, ang)); b.updateMatrixWorld(true); }
+  /* Ziele je Bild: [Oberkörper vor, Drehung, Neigung, Ellenbogen Schwert, Ellenbogen frei, Knie links, Knie rechts, Hüfte tiefer, Schweif seitlich, Schweif hoch] */
+  const HIEB = [ /* Ausholen, Treffer, Nachschwung je Hieb */
+    [[-.12, .75, .10, 1.5, 1.0, .35, .25, .05, -.5, .1], [.34, -.85, -.10, .12, 1.3, .95, .2, .13, .8, .2], [.10, -.25, 0, .6, .8, .35, .2, .04, .2, 0]],
+    [[-.05, -.95, -.10, 1.3, .9, .3, .35, .05, .6, .1], [.24, .95, .12, .1, 1.2, .9, .25, .12, -.8, .2], [.08, .3, 0, .6, .8, .3, .2, .04, -.2, 0]],
+    [[-.10, .5, 0, 1.2, 1.2, .7, .7, .12, -.6, .3], [.16, -.3, 0, .1, 1.0, .5, .9, .04, .9, .5], [.10, 0, 0, .6, .8, .4, .3, .06, .2, .1]],
+    [[-.38, 0, 0, 1.7, 1.5, .5, .9, .08, 0, .7], [.62, 0, 0, .08, 1.4, 1.2, .5, .24, 0, -.3], [.25, 0, 0, .5, .8, .6, .3, .10, 0, 0]]];
+  const cur = new Float32Array(10), ziel = new Float32Array(10);
+  function soll(st, mv) {
+    ziel.fill(0); let k = 9;
+    if (st.atk >= 0) { const H = HIEB[st.cm] || HIEB[0], p = st.atk, a = .3, b = .5; k = 34; for (let i = 0; i < 10; i++) ziel[i] = p < a ? mix(H[2][i] * .4, H[0][i], io(p / a)) : p < b ? mix(H[0][i], H[1][i], io((p - a) / (b - a))) : mix(H[1][i], H[2][i], io((p - b) / (1 - b))); }
+    else if (st.dash > 0) { k = 26; const c = Math.sin(Math.min(1, st.dash) * Math.PI); ziel.set([.95 * c, 0, 0, 1.9, 1.9, 1.9 * c, 1.9 * c, .12 * c, 0, -.6]); }   // Ausweichrolle: eingerollt, Knie an die Brust
+    else if (st.air) { k = 15; const u = Math.max(0, st.vy), d = Math.max(0, -st.vy); const t = u < .9 ? 1 : .6, h = 1 - Math.min(1, u + d); ziel.set([.16 * u + .12 * h + .16 * d, 0, 0, .6 + .5 * h, .7 + .5 * h, 1.7 * u * t + 1.3 * h + .35 * d, .7 * u * t + .9 * h + .65 * d, 0, 0, -.4 * u + .6 * d]) }
+    else { const l = st.land || 0, run = Math.min(1, Math.max(0, (mv - .5) / .4)), s = st.stand ? 1 - Math.min(1, mv * 3) : 0; k = l > 0 ? 26 : 11;
+      ziel.set([.10 * run + .30 * l + .10 * s, .22 * s, st.lean * .55, .7 * s, .8 * s, .95 * l + .32 * s, .95 * l + .32 * s, .17 * l + .035 * s, -st.lean * 1.4, .25 * run + .3 * l]); }
+    return k;
+  }
+
+  function tick(f, dt, mv, pose, legs, st) {
     const Z = f.zf; if (!Z || !Z.on) return;
     for (const o of Z.hide) o.visible = false;
     if (f.mats && f.mats.O) setFur(f.mats.O.color);
     const run = Math.min(1, Math.max(0, (mv - .55) / .35)), walk = Math.min(1, mv / .25) * (1 - run), idle = 1 - Math.min(1, mv / .25);
     const A = Z.act; if (A.Idle) A.Idle.setEffectiveWeight(idle); if (A.Walk) A.Walk.setEffectiveWeight(walk); if (A.Run) A.Run.setEffectiveWeight(run);
     if (A.Walk) A.Walk.setEffectiveTimeScale(.75 + mv * .5); if (A.Run) A.Run.setEffectiveTimeScale(.8 + Math.max(0, mv - 1) * .4);
-    Z.mixer.update(dt);
-    Z.w += ((pose ? 1 : 0) - Z.w) * Math.min(1, dt * 18); Z.wl += ((legs ? 1 : 0) - Z.wl) * Math.min(1, dt * 14);
+    /* Der Mixer schreibt nur geänderte Werte: Zusatzdrehungen vom letzten Bild vorher zurücknehmen */
+    if (!Z.base) Z.base = Object.values(Z.bones).map(b => [b, b.quaternion.clone()]); else for (const [b, q] of Z.base) b.quaternion.copy(q);
+    Z.mixer.update(dt); for (const [b, q] of Z.base) q.copy(b.quaternion);
+    if (st && st.dash > 0) { pose = legs = true; }
+    Z.w += ((pose ? 1 : 0) - Z.w) * (1 - Math.exp(-(pose ? 24 : 9) * dt)); Z.wl += ((legs ? 1 : 0) - Z.wl) * (1 - Math.exp(-(legs ? 20 : 9) * dt));   // schnell in den Hieb, weich zurück in den Lauf
+    const G = NEW && st && Z.bones.Spine1; if (G) { const kk = 1 - Math.exp(-soll(st, mv) * dt); for (let i = 0; i < 10; i++) cur[i] += (ziel[i] - cur[i]) * kk; }
     Z.zg.updateMatrixWorld(true); _inv.copy(Z.zg.matrixWorld).invert();
+    _tw.identity();
+    if (G) {   // erst Hüfte und Rücken, dann folgen Arme und Kopf
+      turn(Z, 'Hips', Z_, -cur[2] * .5);
+      for (const [n, w] of [['Spine', .3], ['Spine1', .35], ['Spine2', .35]]) { turn(Z, n, Y_, cur[1] * w); turn(Z, n, X_, cur[0] * w); turn(Z, n, Z_, -cur[2] * .5 * w); }
+      _tw.setFromAxisAngle(Y_, cur[1]).multiply(_dq.setFromAxisAngle(X_, cur[0] * .8));
+    }
     for (const [j, b] of Z.MAP) {
       const head = b === 'Head', leg = /Leg/.test(b), w = head ? 1 : leg ? Z.wl : Z.w; if (w < .01) continue;
       const bone = Z.bones[b];
       /* gewünscht im Modellraum: Gelenkdrehung des Gerüsts (relativ zum Körper) · Ruhelage des Knochens */
-      _q.copy(j.quaternion).multiply(Z.ref.get(b));
+      _q.copy(j.quaternion).multiply(Z.ref.get(b)); if (G && !head && !leg) _q.premultiply(_tw);
       _m.multiplyMatrices(_inv, bone.parent.matrixWorld); _m.decompose(_p, _q2, _s);
       _q.premultiply(_q2.invert());
       if (head) _q.copy(bone.quaternion).slerp(_q, .6); else bone.quaternion.slerp(_q, w);
       if (head) bone.quaternion.copy(_q);
       bone.updateMatrixWorld(true);
+    }
+    if (G) {
+      for (const [n, j, a, w, sg] of [['LeftForeArm', f.arms[1], cur[3], Z.w, -1], ['RightForeArm', f.arms[0], cur[4], Z.w, -1], ['LeftLeg', f.legs[1], cur[5], Z.wl, 1], ['RightLeg', f.legs[0], cur[6], Z.wl, 1]]) {
+        if (!j) continue; _q.copy(j.quaternion); if (sg < 0) _q.premultiply(_tw); const ax = _ax2.copy(X_).applyQuaternion(_q), lg = sg > 0 ? Math.max(w, 1 - Math.min(1, mv * 3)) : Math.max(w, st.stand ? 1 : 0);
+        if (sg > 0) turn(Z, n === 'LeftLeg' ? 'LeftUpLeg' : 'RightUpLeg', ax, -a * .5 * lg); turn(Z, n, ax, sg * a * lg); }
+      for (const [n, w] of [['Tail1', .5], ['Tail2', .35], ['Tail3', .25], ['Tail4', .2]]) { turn(Z, n, Y_, cur[8] * w); turn(Z, n, X_, cur[9] * w); }
+      Z.zg.position.y = (Z.gy ??= Z.zg.position.y) - cur[7] * (st.dash > 0 ? 0 : 1);
     }
     /* Schaltuch bleibt im Körperraum (das Spiel dreht es selbst), folgt aber dem Hals des Modells */
     if (Z.scOff) { f.body.updateMatrixWorld(true); f.scarf.position.copy(f.body.worldToLocal(Z.bones.Neck.getWorldPosition(_p))).add(Z.scOff); }

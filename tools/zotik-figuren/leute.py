@@ -18,9 +18,9 @@ def gemeinsam(b, haut, augen, haar, detail=.14):
     mix = lambda col, k, f: col * (1 - k[:, None]) + np.array(f) * k[:, None]
     def gesicht(col, h, P, u, v, s):   # Wangenrot, Nasenspitze, Lippen, zarte Lidfalte
         x = np.abs(P[:, 0]); t = (P[:, 2] - ec[2]) / u0; vorn = P[:, 1] < -.03; g = lambda q, b: np.exp(-(q / b) ** 2)
-        col = mix(col, g(x - .044, .017) * g(t + .037, .013) * vorn * (.3 if fr else .16), (1., .5, .45)); col = mix(col, g(x, .012) * g(t + .038, .009) * vorn * .16, (1., .55, .48)); z0 = -.0685 + .0015 * ss(.006, .02, x)
-        ob = .0062 * np.sqrt(np.maximum(0, 1 - (x / .0225) ** 2)) * (1 - .22 * g(x, .004)); un = .0085 * np.sqrt(np.maximum(0, 1 - (x / .0215) ** 2)); l = np.where(t > z0, ss(ob + .0012, ob - .0008, t - z0), ss(un + .0014, un - .001, z0 - t)) * (x < .0225) * vorn
-        col = mix(col, l * (.5 if fr else .2), (.88, .4, .4)); return mix(col, g(t - z0, .0013) * ss(.024, .019, x) * vorn * (.7 if fr else .45), (.45, .16, .16)), h
+        col = mix(col, g(x - .044, .017) * g(t + .040, .017) * vorn * (.26 if fr else .16), (1., .5, .45)); col = mix(col, g(x, .012) * g(t + .038, .009) * vorn * .16, (1., .55, .48)); z0 = -.0688 + .0024 * ss(.005, .024, x)
+        ob = .0064 * np.maximum(0, 1 - (x / .0235) ** 2) ** .95 * (1 - .22 * g(x, .004)); un = .0085 * np.maximum(0, 1 - (x / .0215) ** 2) ** .9; l = np.where(t > z0, ss(ob + .0012, ob - .0008, t - z0), ss(un + .0014, un - .001, z0 - t)) * ss(.0225, .017, x) * vorn
+        col = mix(col, l * (.5 if fr else .2), (.88, .4, .4)); return mix(col, g(t - z0, .0013) * ss(.0235, .011, x) * vorn * (.6 if fr else .4), (.45, .16, .16)), h
     b.M[H]['mal'] = gesicht; R = .0136 if fr else .0118
     def auge(col, h, P, u, v, s):   # große Iris mit Verlauf, zwei Glanzlichter, Lidschatten auf dem Augapfel
         dx, dz = np.abs(P[:, 0]) - ec[0] + .001, P[:, 2] - ec[2]; d = np.hypot(dx, dz * .95) + (P[:, 1] > yf + .017) * 1.; c = np.array([.99, .985, .98]) * np.ones_like(P); g = np.clip((R * .8 - dz) / (R * 1.7), 0, 1); q = ss(R, R - .0011, d); c = mix(c, q, (0, 0, 0)) + q[:, None] * ir * (.42 + 1.0 * g)[:, None]; c = mix(c, ss(R - .0026, R - .0008, d) * q * .75, ir * .22); c = mix(c, ss(R * .5, R * .5 - .0011, d), (.03, .03, .05))

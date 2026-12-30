@@ -1,4 +1,4 @@
-// Sketchfab-Figuren (CC-BY): Magier-Gegner in vier Farben, Gäste/Märchenrollen aus models/sf. node tools/test-zotik/sketchfab.cjs [bild]
+// Sketchfab-Figuren (CC-BY): Magier-Gegner in vier Farben, Gäste und Nebenrollen aus dem Figuren-Baukasten (models/vf). node tools/test-zotik/sketchfab.cjs [bild]
 const { chromium, ARGS, open, intro } = require('./lib.cjs');
 const BILD = process.argv[2] === 'bild', fs = require('fs');
 (async () => { const b = await chromium.launch({ args: ARGS }); const p = await open(b, { render: BILD, ctx: { viewport: { width: 960, height: 540 } } }); const res = [];
@@ -13,9 +13,11 @@ const BILD = process.argv[2] === 'bild', fs = require('fs');
   await p.evaluate(() => { const Z = __zotik, e = __L[0]; e.hp = 1; Z.hurtE ? Z.hurtE(e, 50, 0, 0) : (e.dead = true); Z.step(1 / 30, 12); });
   ok('Sterben', await p.evaluate(() => __L[0].dead && __L[0].m.kk.dead > 0));
   await p.evaluate(() => { const Z = __zotik; window.__N = ['kael', 'toren', 'mirael', 'eryn', 'aera', 'garrik', 'stella'].map((id, i) => { const c = Z.kkCast(id); c.root.position.set(Z.pl.x - 3.3 + i * 1.1, Z.pl.y || 0, Z.pl.z - 2.6); c.root.rotation.y = 0; Z.scene.add(c.root); return c; }); });
-  await p.waitForFunction(() => __N.every(c => c.kk.ready), null, { timeout: 90000 }).catch(() => { });
-  console.log(await p.evaluate(() => __N.map(c => c.kk.id + ':' + c.kk.model.scale.x.toFixed(3) + ':' + c.kk.model.position.y.toFixed(2)).join(' ')));
-  ok('Gäste und Märchenrollen geladen', await p.evaluate(() => __N.every(c => c.kk.ready)), await p.evaluate(() => __N.map(c => c.kk.id).join(',')));
+  for (let i = 0; i < 240 && !(await p.evaluate(() => __N.every(c => c.kk.vfV))); i++) { await p.evaluate(() => __zotik.KK.update(1 / 30, null)); await p.waitForTimeout(250); }
+  ok('Gäste und Nebenrollen im neuen Look', await p.evaluate(() => __N.every(c => c.kk.ready && c.kk.vfV)), await p.evaluate(() => __N.map(c => c.kk.vfName).join(',')));
+  await p.evaluate(() => { __N.forEach(c => __zotik.scene.remove(c.root)); __zotik.switchWorld(2); });
+  const adv = await p.evaluate(() => __zotik.NPC ? __zotik.NPC.filter(q => /^adv/.test(q.id)).map(q => q.name + ":" + (q.P || q.m).kk.vfName) : null);
+  if (adv) ok('Abenteurer im neuen Look', adv.length === 3 && adv.every(a => /vk_/.test(a)), adv.join(','));
   await p.evaluate(() => __zotik.step(1 / 30, 10)); await shot('npcs');
   ok('keine Fehler', !p.errs.length, [...new Set(p.errs)].join(' | ')); console.log(`${res.filter(Boolean).length}/${res.length} bestanden`); await b.close(); process.exit(res.every(Boolean) ? 0 : 1);
 })();

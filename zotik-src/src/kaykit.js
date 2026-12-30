@@ -164,7 +164,7 @@ export function createKayKit({ T, G, TOUCH }) {
     }).catch(() => { });
     LIVE.add(P); return P;
   }
-  /** Sketchfab-Figur (CC-BY, models/sf/: anime, rogue, ritter, magier): bewegt als ganzer Körper (Wippen, Neigen, Schlag, Fallen), eingefärbt je Figur.
+  /** Sketchfab-Figur (CC-BY, models/sf/: magier, m_*): bewegt als ganzer Körper (Wippen, Neigen, Schlag, Fallen), eingefärbt je Figur.
       o.h Zielhöhe, o.tint Grundfarbe, o.hue Farbton-Drehung (Bogenmaß), o.parts [[RegExp auf Materialname, Farbe]], o.ry Blickkorrektur */
   const sff = {}, sload = k => sff[k] || (sff[k] = new Promise((res, rej) => new GLTFLoader().load('models/sf/' + k + '.glb', res, null, rej)));
   function sfig(id, o = {}) {
