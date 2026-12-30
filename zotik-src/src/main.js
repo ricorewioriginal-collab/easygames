@@ -3893,14 +3893,23 @@ const ADVT={2:'Im Wald kreisen die Wölfe – lass sie zu dir kommen, dann triff
 function folkNpc(name,v={},w={}){const FEM=new Set(['Elwen','Sari','Sela','Lotte','Amani','Perla','Ysa','Brisa','Zinna','Vael','Nyx','Sora','Eryn','Mina','Greta','Lina','Mara','Tilda','Lumi','Samira','Maris','Hilde','Nella','Sille','Iris','Marla','Wenke','Glimma','Nerea','Brenna','Veyra','Stella','Nuri']);if(CAST_KK[name.toLowerCase()]||SF_CAST[name.toLowerCase()])return kkCast(name.toLowerCase());const FOLK={f:[['ad_ma',/Hat|Cape/],['ad_ro',/Cape/],['ad_rh',/Mask|Cape/],['ad_ma',/Hat/]],m:[['ad_kn',/Helmet|Visor|Cape/],['ad_ba',/BearHat/],['ad_ra',/Quiver|Cape/],['ad_ba',/^$/],['ad_ra',/Quiver/]]};const f=v.g==='f'||(v.g!=='m'&&(FEM.has(name)||/in$/.test(name)||(!v.beard&&!v.bald&&[1,2,3].includes(v.hs)))),L=!f&&v.beard?FOLK.m.filter(q=>q[0]==='ad_ba'):FOLK[f?'f':'m'],h=[...name].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0,q=L[h%L.length],kid=(v.sc||1)<.75;
   const o={h:kid?1.1:1.62*(v.sc||1)*(f?.96:1),hide:w.hideX?new RegExp(q[1].source+'|'+w.hideX):q[1],r:w.r,l:w.l,v,name};
   if(w.pal)o.pal={hair:v.hair||0x5a3a22,top:v.cloth||0x8a7a6a,top2:v.cape||v.cloth2||0x5a4a3a,pants:v.cloth2||0x4a3a2a,...(v.skin?{skin:v.skin}:{})};else{o.tint=v.cloth||0xffffff;o.tk=.22}
-  if(!w.hideX&&!w.r&&!w.l&&!w.alt&&!(v.skin&&v.skin<0x303030)&&!/[?&]novf/.test(location.search)){const vk=volkTyp(name,v,f,h);if(vk){o.vf=vk;o.vfPal=volkFarben(v,h,o.pal)}}
+  if(!(v.skin&&v.skin<0x303030)&&!/[?&]novf/.test(location.search)){const vk=volkTyp(name,v,f,h,w);if(vk){o.vf=vk;o.vfPal=volkFarben(v,h,vk);o.vfHand=1;o.vfWide=v.wide}}
   const P=KK.char(q[0],o);return{root:P.root,kk:P}}
-/* Dorfbewohner aus dem Figuren-Baukasten (models/vf/vk_*.glb, tools/zotik-figuren/volk.py), eingefärbt nach ihrer Kleidung. Benannte Märchenfiguren behalten vorerst ihr eigenes Aussehen (KK.named). */
-function volkTyp(name,v,f,h){if(KK.named(name))return null;
+/* Dorfbewohner und Märchenfiguren aus dem Figuren-Baukasten (models/vf/vk_*.glb, tools/zotik-figuren/volk.py), eingefärbt nach ihrer Kleidung.
+   Reihenfolge: Flosse, Name (Rolle in der Vorlage), Welt (Theben, Große Mauer, Morgenland), Kleidung. */
+function VKN(){return volkTyp.n||(volkTyp.n=[[/Königssohn|Artus|Reldresal|Alan-a-Dale|Will Scarlet|^Prinz/,'m3'],[/Schneewittchen|Königin|Prinzessin|Herzogin|Katrina|^Dame$/,'f6'],[/Fee|Glöckchen|Tochter der Luft/,'f7'],[/Alice|Wendy|Glumdalclitch|Kleine Greet/,'f8'],[/Priesterin/,'f9'],
+  [/Mutter Hua|Ältere Schwester|Mulan/,'f10'],[/Esmeralda|Messua|Aladdins Mutter/,'f5'],[/Tigerlilie/,'f4'],[/Eurystheus|Augias|Atlas|Amphitryon|Iolaos|Herakles/,'m13'],[/Sultan|Aladdin|Idris|Großwesir/,'m7'],[/König|Kaiser/,'m8'],
+  [/Kapitän|Haken|Hook|Admiral|Moorfischer|Gulliver|Seemann|Matrose/,'m9'],[/Hutmacher|^John$|Clopin|Hofzwerg/,'m10'],[/Peter Pan|Nibs|Tootles|Slightly|Michael|Docht|^Pip$|Robin Hood|^Kind$|Mowgli/,'m12'],
+  [/Vater Hua|Kleiner Bruder|Hofbeamter|Pferdehändler|Feldherr|Kampfgefährte/,'m14'],[/Erzbart|Kieselzahn|Funkelstein|Moosbart|Hammerfaust|Brummelbart/,'m15'],[/Merlin|Sternkundige/,'m5'],[/^Sir |Lancelot|Phoebus|General|Torwächter/,'m6'],[/Jäger|Quasimodo|Gringoire|Küster|Bruder Tuck|Little John/,'m4']])}
+function volkTyp(name,v,f,h,w={}){if(/Leg/.test(w.hideX||''))return f?'vk_f11':null;
+  const n=VKN().find(q=>q[0].test(name)&&(q[1][0]==='f')===f);if(n)return 'vk_'+n[1];
+  const t={theben:['f9','m13'],mauer:['f10','m14'],aladdin:['f5','m7']}[w.vw];if(t)return 'vk_'+t[f?0:1];
   if(f)return 'vk_f'+(v.hood?4:v.apron!=null||v.hat?1:[1,2,3,4,2][h%5]);
   if(v.hood)return 'vk_m4';if(v.apron!=null||v.bald)return 'vk_m2';if(v.hat&&v.beard)return 'vk_m5';if(v.beard)return h%3?'vk_m2':'vk_m5';if(v.cape)return 'vk_m3';return 'vk_m'+[1,3,1,4][h%4]}
-function volkFarben(v,h,pal){const VHAUT=[0xfadcc4,0xf4cdac,0xecbb92,0xd9a27a,0xb07c58],VBORTE=[0xe8c868,0xd8a050,0xc8d0e0,0xe0b080],C=(c,k)=>new T.Color(c).multiplyScalar(k).getHex(),top=v.cloth||0x8a7a6a,un=v.cloth2||0x5a4a3a;
-  return{skin:v.skin||VHAUT[(h>>>3)%5],hair:v.hair||(v.beard&&h%2?0xe0dcd4:[0x5a3a22,0x2a1c16,0x8a4a2a,0xd9b060,0x6a4128][(h>>>6)%5]),top,top2:(h>>>9)%2?0xe9dfcb:v.cape||0xd8c8a8,pants:C(un,1.25),trim:VBORTE[(h>>>11)%4]}}
+function volkFarben(v,h,vk){const VHAUT=[0xfcd5b5,0xf6c8a0,0xecbb92,0xd9a27a,0xb07c58],VBORTE=[0xe8c868,0xd8a050,0xc8d0e0,0xe0b080],C=(c,k)=>{const q=new T.Color(c),m=Math.max(q.r,q.g,q.b);return q.multiplyScalar(Math.min(k,1/Math.max(m,.01))).getHex()},top=v.cloth||0x8a7a6a,un=v.cloth2||0x5a4a3a,t=vk.slice(3);
+  const skin=new T.Color(v.skin||VHAUT[(h>>>3)%5]);if(skin.r-skin.b<.22)skin.lerp(new T.Color(0xf8cdaa),.65);   // blasse Haut bekommt Wärme
+  return{skin:skin.getHex(),hair:v.hair||(v.beard&&h%2?0xe0dcd4:[0x5a3a22,0x2a1c16,0x8a4a2a,0xd9b060,0x6a4128][(h>>>6)%5]),top,top2:/f7|f8|f9|f11|m13/.test(t)?(un===top?C(top,1.5):un):t==='m8'?0xe8d8b0:(h>>>9)%2?0xe9dfcb:v.cape||0xd8c8a8,
+    pants:/f6|f8|f11/.test(t)?top:t==='m8'?v.cape||un:C(un,1.25),trim:/f6|m8|m13|f9/.test(t)?0xe8c050:VBORTE[(h>>>11)%4]}}
 function advCamp(n){const p=(()=>{for(let t=0;t<60;t++){const z=-14-t*1.7,x=(WLD.path?WLD.path(z):0)+(t%2?11:-11)+(Math.random()-.5)*4;if(!blocked(x,z)&&colFree(x,z,4)&&!blocked(x+3,z)&&!blocked(x-3,z)&&natFree(x,z,3))return[x,z]}return null})();if(!p)return;
   const [cx,cz]=p,y=hgt(cx,cz),f=new T.Group();f.position.set(cx,y,cz);
   for(let i=0;i<4;i++){const l=mk(G.cyl0,M(0x5a3a22,{r:.9}),0,.1,0,.09,.8,.09);l.rotation.set(Math.PI/2,i*.8,0);l.position.y=.1;f.add(l)}
