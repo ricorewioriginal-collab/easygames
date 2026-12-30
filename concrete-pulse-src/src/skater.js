@@ -44,7 +44,7 @@ export class Skater {
     this.charge = 0; this.air = null; this.grind = null; this.manual = null; this.bail = null;
     this.grace = 0; this.revertT = 0; this.airTime = 0; this.lastGrindT = 1; this.wall = null; this.lastWallT = 1; this.pushPhase = 0; this.pushing = 0;
     this.crouch = 0; this.tuck = 0; this.leanS = 0; this.boardPitch = 0; this.landSquash = 0;
-    this.combo.reset(); this.fakie = false; this.camYaw = yaw; this.takeoff = null;
+    this.combo.reset(); this.fakie = false; this.switchSt = false; this.rig.root.rotation.y = -Math.PI / 2; this.camYaw = yaw; this.takeoff = null;
     this.vis = { yaw, q: Quaternion.Identity() };
     this.apply(0);
   }
@@ -68,6 +68,9 @@ export class Skater {
     for (let i = 0; i < n; i++) { this.step(h); if (i === 0) for (const k in this.edges) this.edges[k] = false; }
     this.flipBuf = Math.max(0, (this.flipBuf || 0) - dt); this.grabBuf = Math.max(0, (this.grabBuf || 0) - dt);
     this.grindBuf = Math.max(0, (this.grindBuf || 0) - dt); this.manualBuf = Math.max(0, (this.manualBuf || 0) - dt); this.revertBuf = Math.max(0, (this.revertBuf || 0) - dt); this.ollieBuf = Math.max(0, (this.ollieBuf || 0) - dt); this.ollieRelBuf = Math.max(0, (this.ollieRelBuf || 0) - dt);
+    // Switch: Körper dreht sich auf dem Brett zur anderen Seite (anderer Fuß vorne)
+    const ry = this.rig.root.rotation, tgt = this.switchSt ? Math.PI / 2 : -Math.PI / 2;
+    if (Math.abs(ry.y - tgt) > 1e-3) ry.y += (tgt - ry.y) * Math.min(1, dt * 12);
     this.apply(dt);
   }
 
@@ -136,6 +139,10 @@ export class Skater {
     if (this.revertT > 0) {
       this.revertT -= dt;
       if (this.revertBuf > 0) { this.revertBuf = 0; this.revertT = 0; this.yaw = wrap(this.yaw + Math.PI); this.fakie = !this.fakie; const e = this.combo.add('Revert', 100); this.game.onTrick(e); this.grace = 0.5; this.game.sfx('revert'); }
+    } else if (this.revertBuf > 0 && !this.manual && n.y > 0.85 && this.charge === 0) {
+      // Revert auf flachem Boden: Fußstellung wechseln (Switch)
+      this.revertBuf = 0; this.switchSt = !this.switchSt; this.game.sfx('revert', 0.5);
+      if (this.game.ui && this.game.ui.flash) this.game.ui.flash(this.switchSt ? 'Switch' : 'Normal');
     }
     // Combo-Ende nach kurzer Gnadenfrist
     if (this.combo.active && !this.manual) { this.grace -= dt; if (this.grace <= 0) this.bank(); }
@@ -199,18 +206,19 @@ export class Skater {
   ollie(c, n) {
     this.ollieRelBuf = 0; this.ollieBuf = 0;
     const bone = this.inp.boneless && this.inp.boneless() && !this.manual && n.y > 0.85;
+    const nollie = this.inp.y < -0.5 && !this.manual && n.y > 0.85;
     const st = this.st, jv = 5.5 + c * 1.9 + st.ollie * 0.1 + (bone ? 1.7 : 0);
     const up = n.y > 0.7 ? UP : n.add(UP).normalize();
     this.vel.addInPlace(up.scale(jv));
     if (this.manual) this.endManual(true);
-    this.toAir(true);
+    this.toAir(true); this.air.nollie = nollie;
     if (bone) { const e = this.combo.add('Boneless', 150); this.air.tricks.push(e); this.game.onTrick(e); this.inp.useBoneless(); }
     this.game.sfx('pop', 0.6 + c * 0.4);
   }
 
   toAir(ollied) {
     this.mode = 'air';
-    this.air = { t: 0, ollied, tricks: [], spin: 0, spinV: 0, flip: null, grab: null, vert: false, startY: this.pos.y, snapTarget: null, startYaw: this.yaw, maxY: this.pos.y, special: null };
+    this.air = { t: 0, ollied, tricks: [], spin: 0, spinV: 0, flip: null, grab: null, vert: false, startY: this.pos.y, snapTarget: null, startYaw: this.yaw, maxY: this.pos.y, special: null, stance: this.fakie ? 'Fakie' : this.switchSt ? 'Switch' : '' };
     this.takeoff = { x: this.pos.x, z: this.pos.z, el: this.surf.el, grind: this.grindLast || null };
     this.grindLast = null;
     if (this.manual) this.endManual(true);
@@ -430,6 +438,12 @@ export class Skater {
       const nm = a.vert ? 'Air' : 'Ollie';
       const e = this.combo.add(spinDeg >= 180 ? spinDeg + ' ' + nm : nm, (a.vert ? 80 : 40) + spinDeg / 180 * 110, nm + spinDeg);
       a.tricks.push(e); this.game.onTrick(e);
+    }
+    // Stand und Absprung: Fakie, Switch, Nollie geben Bonus
+    if (a.tricks.length && (a.stance || a.nollie)) {
+      const f = a.tricks[0], nm = a.nollie ? (f.name === 'Ollie' ? 'Nollie' : 'Nollie ' + f.name) : f.name;
+      this.combo.rename(f, (a.stance ? a.stance + ' ' : '') + nm);
+      this.combo.bonus(f, (a.stance === 'Switch' ? 90 : a.stance ? 40 : 0) + (a.nollie ? 60 : 0));
     }
     const big = a.maxY - Math.max(a.startY, this.pos.y);
     if (a.tricks.length && a.t > 1.25) { const e = a.tricks[a.tricks.length - 1]; this.combo.bonus(e, 60 + big * 30); }
