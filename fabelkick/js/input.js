@@ -27,6 +27,7 @@
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     setType('kb');
     keys.add(e.code);
+    if (e.code === 'Enter' || e.code === 'Space') e.preventDefault();
     const nav = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', Enter: 'ok', Space: 'ok', Escape: 'back', Backspace: 'back' }[e.code];
     if (nav && !e.repeat) menuQ.push(nav);
     else if (nav && e.repeat && /up|down|left|right/.test(nav)) menuQ.push(nav);
@@ -73,7 +74,7 @@
       b.addEventListener('mousedown', on); b.addEventListener('mouseup', off); b.addEventListener('mouseleave', off);
     });
   };
-  addEventListener('touchstart', () => setType('touch'), { passive: true });
+  addEventListener('touchstart', e => { if (e.isTrusted) setType('touch'); }, { passive: true });
   addEventListener('mousedown', () => { if (I.lastType === 'pad') setType('kb'); }, { passive: true });
 
   // ---------- Gamecontroller ----------

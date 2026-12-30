@@ -347,18 +347,18 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "fabelkick": {
-  "anleitung": "FABELKICK 3D ist Fußball wie bei den großen Konsolenspielen, nur mit Fabelwesen. Acht Teams treten 11 gegen 11 an: Urwald-Affen, Silberrücken, Ork-Brecher, Elfenhain, Zwergenhammer, Trollbrücke, Drachenbrut und Frostpranken. Jedes Team hat eigene Werte für Tempo, Schuss, Pass, Abwehr und Torwart und eine Spezialkraft (z. B. Lianen-Sprint, Donnerschuss, Zauberschuss, Steinwall, Eiszeit). Der Kraftbalken füllt sich mit der Zeit, bei Balleroberungen, gewonnenen Zweikämpfen und Schüssen; ist er voll, löst du die Kraft aus. Es gibt Einwürfe, Ecken, Abstöße, Freistöße mit Mauer, Fouls und Elfmeter, Kopfbälle und Paraden. Modi: Anstoß (schnelles Spiel, auch zu zweit gegeneinander oder zusammen), Fabel-Pokal mit Viertelfinale, Halbfinale und Finale, Elfmeterschießen und Training gegen den Torwart. Drei Arenen, vier Schwierigkeitsstufen, Halbzeitlänge 2 bis 6 Minuten. Siege, Tore und Pokale werden lokal gespeichert, optional mit Google auf allen Geräten.",
+  "anleitung": "FABELKICK 3D ist Fantasy-Fußball wie auf der Konsole. Acht Teams treten 11 gegen 11 im Stadion oder 4 gegen 4 im Straßenkäfig an: Urwald-Affen, Silberrücken, Ork-Brecher, Elfenhain, Zwergenhammer, Trollbrücke, Drachenbrut und Frostpranken. Pässe, Zweikämpfe und Tricks füllen die Fabelkraft. Ist sie voll, löst sie in Tornähe den Fabelschuss deines Teams aus. Spielarten: Anstoß, Straße, Pokal, Liga, Elfmeter und Training.",
   "steuerung": [
-   "Controller (Xbox, PlayStation 2 bis 5, Switch, Symbole passen sich an): linker Stick laufen, RT sprinten, LT abschirmen. A Pass, Y Steilpass, X Flanke (halten = stärker), B Schuss (halten = Kraft), LT + B Schlenzer, L3 Haken. Abwehr: A Tackling, B Grätsche, X Druck, LB oder Y wechseln. RB Fabel-Kraft, rechter Stick Kamera drehen/zoomen, R3 Kamera zurück, Steuerkreuz links/rechts Ansicht, hoch/runter Taktik, Select Radar, Start Pause.",
-   "PC: WASD oder Pfeile laufen, Shift sprinten, F abschirmen, Leertaste oder K Pass, L Steilpass, I Flanke, J Schuss, F + J Schlenzer, G Haken. Abwehr: K Tackling, I Pressing, J Grätsche, Q oder L wechseln. E Fabel-Kraft, Z/C Kamera drehen, Mausrad Zoom, V Ansicht, T Taktik, M Radar, Esc oder P Pause.",
-   "Smartphone und Tablet (hoch und quer): Daumen-Stick links (ganz an den Rand = Sprint), rechts vier Tasten: A Pass, B Schuss, X Flanke, Y Steil (halten = stärker); in der Abwehr A Tackling, B Grätsche, X Druck, Y Wechsel. ★ Fabel-Kraft, 🎥 Kamera. Im Hochformat schaut die Kamera längs übers Feld.",
-   "Zu zweit: In der Teamauswahl jedes Gerät (Tastatur/Touch, Controller 1, 2 …) auf HEIM oder GAST stellen. Beide auf einer Seite = zusammen gegen den Computer."
+   "Touch: linker Daumen läuft, ganz nach außen sprintet. A Pass, B Schuss (halten), X Flanke, Y Steilpass, dazu Trick und Fabelkraft. Ohne Ball: A Zweikampf, B Grätsche, X Druck, Y Spieler wechseln.",
+   "PC: WASD oder Pfeile laufen, Umschalt sprintet. K oder Leertaste Pass, J Schuss, I Flanke, L Steilpass, G Trick, E Fabelkraft, F abschirmen, Q wechseln, V Kamera, T Taktik, M Radar, Esc Pause.",
+   "Controller: linker Stick laufen, RT sprinten, LT abschirmen (mit Schuss Schlenzer), A Pass, B Schuss, X Flanke, Y Steilpass, L3 Trick, RB Fabelkraft, LB wechseln, rechter Stick Kamera, Steuerkreuz Ansicht und Taktik, Start Pause.",
+   "Bis zu vier Personen: In der Teamauswahl für jedes Gerät das Team festlegen."
   ],
   "tipps": [
-   "Kurz drücken für flache Schüsse, länger halten für mehr Wucht. Zu lange gehalten fliegt der Ball über die Latte. Mit LT wird daraus ein genauer Schlenzer.",
-   "Steilpässe in den Lauf sind gegen langsame Teams wie Zwerge und Trolle besonders stark.",
-   "Grätsche nie von hinten: Das gibt Freistoß und im Strafraum Elfmeter.",
-   "Beim Elfmeter als Torwart den Stick erst kurz vor dem Schuss in eine Ecke drücken."
+   "Kurz drücken für flache Schüsse, länger halten für mehr Wucht. Ein roter Balken fliegt oft über das Tor.",
+   "Schuss drücken, solange die Flanke in der Luft ist: Kopfball, Volley oder Fallrückzieher.",
+   "Grätsche nie von hinten, das gibt Karten und im Strafraum Elfmeter.",
+   "Beim Elfmeter als Torwart den Stick in die Ecke halten, in die du springen willst."
   ]
  },
  "turbokick": {

@@ -1,105 +1,54 @@
-/* FABELKICK 3D – Klänge, im Browser erzeugt (keine Dateien) */
+/* FABELKICK – Klang: Aufnahmen (Publikum, Pfiff, Treffer), berechnete Zusatztöne, Fangesang, Musik und Reporter */
 'use strict';
 (function () {
-  let ctx = null, master = null, sfx = null, crowdGain = null, musicGain = null, noiseBuf = null, crowdLevel = 0.05, musicTimer = 0, musicStep = 0;
-  const A = FK.Audio = {};
-
-  function ensure() {
-    if (ctx) return ctx;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    try { ctx = new AC(); } catch (e) { return null; }
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
-    sfx = ctx.createGain(); sfx.gain.value = 0.8; sfx.connect(master);
-    musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
-    // Rauschen für Publikum, Schüsse, Wind
-    const len = ctx.sampleRate * 2; noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const d = noiseBuf.getChannelData(0); let b = 0;
-    for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; b = 0.97 * b + 0.03 * w; d[i] = b * 3 + w * 0.15; }
-    // Publikum: zwei gefilterte Rauschschleifen
-    crowdGain = ctx.createGain(); crowdGain.gain.value = 0; crowdGain.connect(master);
-    [380, 900].forEach((f, i) => {
-      const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; s.loopStart = i * 0.7;
-      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 0.7;
-      s.connect(bp); bp.connect(crowdGain); s.start(0, i * 0.5);
-    });
-    return ctx;
+  const A = FK.Audio = {}, DIR = 'assets/ton/', N = ['menge', 'jubel', 'jubel2', 'applaus', 'aah', 'oh', 'raunen', 'pfiff', 'stoss1', 'stoss2', 'bumms', 'wusch', 'kanone', 'gong', 'hupe', 'trommel', 'feuer', 'regen', 'wind'];
+  let ctx = null, master, sfx, halle, menge, musik, noise, buf = {}, stufe = 0.25, ziel = 0.25, schleifen = {}, mus = null, musName = '', gesangT = 0;
+  function start() {
+    if (ctx) return ctx; const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C(); } catch (e) { return null; }
+    master = ctx.createDynamicsCompressor(); master.threshold.value = -14; master.ratio.value = 5; const g = A.g = ctx.createGain(); master.connect(g); g.connect(ctx.destination); sfx = ctx.createGain(); sfx.gain.value = 0.9; sfx.connect(master); menge = ctx.createGain(); menge.gain.value = 0; menge.connect(master); musik = ctx.createGain(); musik.gain.value = 0; musik.connect(master);
+    const n = ctx.sampleRate * 2; noise = ctx.createBuffer(1, n, n / 2); const d = noise.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; // Stadionhall
+    const h = ctx.createBuffer(2, ctx.sampleRate * 1.9, ctx.sampleRate); for (let c = 0; c < 2; c++) { const q = h.getChannelData(c); for (let i = 0; i < q.length; i++) q[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / q.length, 3.2); } halle = ctx.createConvolver(); halle.buffer = h; const hg = ctx.createGain(); hg.gain.value = 0.22; halle.connect(hg); hg.connect(master);
+    N.forEach(k => fetch(DIR + k + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ctx.decodeAudioData(b)).then(b => { buf[k] = b; if (k === 'menge' || k === 'regen') A.apply(); }).catch(() => {})); A.apply(); return ctx;
   }
-  A.unlock = () => { const c = ensure(); if (c && c.state === 'suspended') c.resume().catch(() => {}); A.apply(); };
-  A.apply = () => {
-    if (!ctx) return;
-    master.gain.setTargetAtTime(FK.settings.sound ? 0.9 : 0, ctx.currentTime, 0.05);
-  };
-  const ok = () => ctx && FK.settings.sound && ctx.state === 'running';
-
-  function tone(freq, dur, type, vol, slideTo, delay) {
-    if (!ok()) return;
-    const t = ctx.currentTime + (delay || 0), o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
-    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(sfx); o.start(t); o.stop(t + dur + 0.02);
-  }
-  function noise(dur, freq, vol, type, delay) {
-    if (!ok()) return;
-    const t = ctx.currentTime + (delay || 0), s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = noiseBuf; f.type = type || 'lowpass'; f.frequency.value = freq;
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(sfx); s.start(t, Math.random()); s.stop(t + dur + 0.02);
-  }
-
-  A.kick = p => { p = p == null ? 0.5 : p; tone(140, 0.12, 'sine', 0.35 + p * 0.3, 45); noise(0.07, 1800 + p * 2000, 0.25 + p * 0.3); };
-  A.post = () => { tone(980, 0.5, 'triangle', 0.25); tone(1470, 0.35, 'sine', 0.12); };
-  A.tackle = () => { noise(0.18, 600, 0.35); tone(90, 0.15, 'sine', 0.25, 50); };
-  A.whistle = (n, long) => {
-    for (let i = 0; i < (n || 1); i++) {
-      const d = (long && i === n - 1) ? 0.75 : 0.22, dl = i * 0.32;
-      if (!ok()) return;
-      const t = ctx.currentTime + dl, o = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = 2650; lfo.frequency.value = 38; lg.gain.value = 140;
-      lfo.connect(lg); lg.connect(o.frequency);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.02); g.gain.setValueAtTime(0.16, t + d - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      o.connect(g); g.connect(sfx); o.start(t); lfo.start(t); o.stop(t + d + 0.05); lfo.stop(t + d + 0.05);
-    }
-  };
-  A.ui = () => tone(660, 0.07, 'triangle', 0.12, 880);
-  A.move = () => tone(520, 0.04, 'sine', 0.06);
-  A.back = () => tone(500, 0.08, 'triangle', 0.1, 330);
-  A.special = () => { tone(220, 0.6, 'sawtooth', 0.12, 880); noise(0.6, 3000, 0.2, 'highpass'); tone(880, 0.4, 'sine', 0.15, 1760, 0.15); };
-  A.save = () => { noise(0.2, 900, 0.3); tone(200, 0.15, 'sine', 0.2, 80); };
-  A.goal = () => {
-    A.crowdBurst(1, 4.5);
-    [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.45, 'square', 0.06, null, i * 0.11));
-  };
-  A.miss = () => A.crowdBurst(0.45, 1.4);
-  // Publikum
-  A.crowd = lvl => { crowdLevel = lvl; if (ctx) crowdGain.gain.setTargetAtTime(FK.settings.sound ? lvl : 0, ctx.currentTime, 0.4); };
-  A.crowdBurst = (amt, dur) => {
-    if (!ctx) return; const t = ctx.currentTime, g = crowdGain.gain;
-    g.cancelScheduledValues(t); g.setTargetAtTime(FK.settings.sound ? 0.16 + amt * 0.3 : 0, t, 0.08);
-    g.setTargetAtTime(FK.settings.sound ? crowdLevel : 0, t + dur, 0.8);
-  };
-
-  // Menümusik: ruhiger Synth-Loop, sehr sparsam
-  const CH = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
-  const mf = n => 440 * Math.pow(2, (n - 69) / 12);
-  function musicTick() {
-    if (!ctx || !FK.settings.music || !FK.settings.sound) return;
-    const t = ctx.currentTime + 0.05, step = musicStep++, bar = Math.floor(step / 8) % 4, ch = CH[bar], beat = 0.3;
-    if (step % 8 === 0) ch.forEach(n => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = mf(n); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + beat * 8); o.connect(g); g.connect(musicGain); o.start(t); o.stop(t + beat * 8 + 0.05); });
-    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
-    o.frequency.value = mf(ch[(step * 2) % 3] + 12 + (step % 4 === 3 ? 12 : 0));
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
-    o.connect(g); g.connect(musicGain); o.start(t); o.stop(t + 0.3);
-    if (step % 2 === 0) { const k = ctx.createOscillator(), kg = ctx.createGain(); k.frequency.setValueAtTime(110, t); k.frequency.exponentialRampToValueAtTime(40, t + 0.15); kg.gain.setValueAtTime(0.08, t); kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); k.connect(kg); kg.connect(musicGain); k.start(t); k.stop(t + 0.2); }
-  }
-  A.music = on => {
-    if (!ctx) return;
-    musicGain.gain.setTargetAtTime(on && FK.settings.music ? 1 : 0, ctx.currentTime, 0.4);
-    clearInterval(musicTimer); musicTimer = 0;
-    if (on && FK.settings.music) musicTimer = setInterval(musicTick, 300);
-  };
-  // Pausieren, wenn der Tab verdeckt ist (spart Akku)
-  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().catch(() => {}); });
+  const an = () => ctx && FK.settings.sound && ctx.state === 'running';
+  A.unlock = () => { const c = start(); if (c && c.state !== 'running' && !document.hidden) c.resume().catch(() => {}); };
+  A.apply = () => { if (!ctx) return; A.g.gain.setTargetAtTime(FK.settings.sound ? 1 : 0, ctx.currentTime, 0.05); schleife('menge', A.imSpiel, menge, 1, 0.8); schleife('regen', A.imSpiel && A.regen, sfx, 0.5, 1); if (mus) musik.gain.setTargetAtTime(FK.settings.music ? 0.5 : 0, ctx.currentTime, 0.3); };
+  function schleife(k, an2, zu, v) { let s = schleifen[k]; if (an2 && buf[k] && !s) { s = schleifen[k] = ctx.createBufferSource(); s.buffer = buf[k]; s.loop = true; s.loopStart = 0.1; s.loopEnd = buf[k].duration - 0.1; s.gg = ctx.createGain(); s.gg.gain.value = v; s.connect(s.gg); s.gg.connect(zu); s.start(0, Math.random() * 5); } else if (!an2 && s) { try { s.stop(); } catch (e) { } delete schleifen[k]; } }
+  function spiel(k, v = 1, rate = 1, o = {}) { if (!an() || !buf[k]) return null; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[k]; s.playbackRate.value = rate; g.gain.value = v; s.connect(g); let z = g; if (o.pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, o.pan)); g.connect(p); z = p; } z.connect(o.zu || sfx); if (o.hall) z.connect(halle); s.start(ctx.currentTime + (o.nach || 0)); return s; }
+  function ton(f, d, typ, v, f2, nach = 0, zu) { if (!an()) return; const t = ctx.currentTime + nach, o = ctx.createOscillator(), g = ctx.createGain(); o.type = typ; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(zu || sfx); o.start(t); o.stop(t + d + 0.02); }
+  function rausch(d, f, v, typ = 'lowpass', nach = 0, f2) { if (!an()) return; const t = ctx.currentTime + nach, s = ctx.createBufferSource(), q = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; q.type = typ; q.frequency.setValueAtTime(f, t); if (f2) q.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(q); q.connect(g); g.connect(sfx); s.start(t, Math.random()); s.stop(t + d + 0.02); }
+  const z = (a, b) => a + Math.random() * (b - a);
+  // Ball und Körper
+  A.tritt = (kraft, pan) => { ton(150 + kraft * 40, 0.10, 'sine', 0.32 + kraft * 0.5, 48); rausch(0.05, 1500 + kraft * 2600, 0.16 + kraft * 0.34); if (kraft > 0.6) spiel('stoss1', 0.5 * kraft, z(0.8, 0.95), { pan, hall: 1 }); };
+  A.beruehr = () => { ton(170, 0.05, 'sine', 0.09, 80); rausch(0.03, 1200, 0.045); };
+  A.auf = v => { ton(130, 0.07, 'sine', Math.min(0.25, v * 0.02), 70); rausch(0.05, 700, Math.min(0.12, v * 0.01)); };
+  A.netz = v => { rausch(0.32, 5200, Math.min(0.4, v * 0.02), 'highpass', 0, 2600); rausch(0.25, 900, 0.2); };
+  A.pfosten = v => { const k = Math.min(1, v / 18); [612, 1240, 1985, 2870].forEach((f, i) => ton(f, 0.9 - i * 0.16, 'sine', 0.24 * k / (i + 1), f * 0.995)); rausch(0.04, 3000, 0.4 * k); ton(110, 0.12, 'sine', 0.4, 60); };
+  A.bande = v => { spiel('bumms', Math.min(0.7, v * 0.05), z(1.1, 1.35)); if (v > 6) for (let i = 0; i < 5; i++) ton(z(1700, 3100), 0.12, 'square', 0.012, null, i * 0.03); };
+  A.zweikampf = h => { spiel(Math.random() < 0.5 ? 'stoss1' : 'stoss2', h ? 0.7 : 0.35, z(0.85, 1.1)); rausch(0.12, 800, 0.2); };
+  A.graetsche = () => { rausch(0.5, 2600, 0.24, 'bandpass', 0, 700); };
+  A.sturz = () => { spiel('stoss2', 0.5, 0.75); ton(70, 0.18, 'sine', 0.4, 38); };
+  A.parade = v => { ton(210, 0.08, 'sine', 0.4, 90); rausch(0.09, 2200, 0.4); spiel('stoss2', 0.5, 1.3); void v; };
+  A.stimme = art => { const g = { gorillas: 0.45, orks: 0.55, trolle: 0.42, yetis: 0.5, drachen: 0.6, zwerge: 0.85, affen: 1.5, elfen: 1.1 }[art] || 1, f = 150 * g, t = 'sawtooth'; ton(f * 1.3, 0.35, t, 0.05, f * 0.7); ton(f * 1.9, 0.3, t, 0.025, f); rausch(0.3, 500 * g + 200, 0.07, 'bandpass'); };
+  // Pfeife
+  A.pfiff = (n = 1) => { if (!an()) return; if (buf.pfiff) for (let i = 0; i < n; i++) spiel('pfiff', 0.55, i === n - 1 && n > 1 ? 0.92 : 1.05, { nach: i * 0.42, hall: 1 }); else for (let i = 0; i < n; i++) ton(2700, 0.3, 'sine', 0.2, 2600, i * 0.35); };
+  // Publikum: Grundstimmung und Ausbrüche
+  A.stimmung = v => { ziel = v; };
+  A.ausbruch = (art, v = 1) => { if (!an()) return; const o = { zu: menge, hall: 1 }; if (art === 'tor') { spiel('jubel', 1.5 * v, 0.94, o); spiel('jubel', 1.2 * v, 1.06, { ...o, nach: 0.35 }); spiel('jubel2', 1.2 * v, 0.9, { ...o, nach: 0.1 }); spiel('applaus', 0.9 * v, 1, { ...o, nach: 1.4 }); spiel('hupe', 0.35 * v, 0.7, { ...o, nach: 0.5 }); stufe = 1; } else if (art === 'aah') { spiel('aah', 0.95 * v, z(0.92, 1.05), o); stufe = Math.max(stufe, 0.7); } else if (art === 'oh') { spiel('oh', 0.8 * v, z(0.85, 1), o); spiel('raunen', 0.7 * v, 1, o); } else if (art === 'klatsch') { spiel('applaus', 0.8 * v, z(0.95, 1.1), o); } else if (art === 'pfui') { for (let i = 0; i < 6; i++) ton(z(150, 260), 1.2, 'sawtooth', 0.018, z(110, 150), i * 0.05, menge); spiel('raunen', 0.9, 0.8, o); } else if (art === 'ruf') { spiel('jubel2', 0.8 * v, z(0.95, 1.1), o); } };
+  // Fangesang: „oh-oh-oh“-Chor mit Trommel
+  function gesang() { if (!an() || !A.imSpiel || A.leise) return; const M = [[0, 2, 4, 4, 5, 4, 2], [4, 4, 2, 4, 7, 4, 2, 0], [7, 5, 4, 2, 4, 2, 0]][Math.floor(Math.random() * 3)], g = 174 * Math.pow(2, Math.floor(Math.random() * 3) / 12), V = 0.42; M.forEach((n, i) => { const f = g * Math.pow(2, [0, 2, 4, 5, 7, 9, 11, 12][n] / 12), t = ctx.currentTime + i * V; for (let k = 0; k < 5; k++) { const o = ctx.createOscillator(), b = ctx.createBiquadFilter(), q = ctx.createGain(); o.type = 'sawtooth'; o.frequency.value = f * (k > 2 ? 0.5 : 1) * z(0.985, 1.015); b.type = 'bandpass'; b.frequency.value = 520; b.Q.value = 1.6; const l = t + z(0, 0.05); q.gain.setValueAtTime(0.0001, l); q.gain.linearRampToValueAtTime(0.035, l + 0.09); q.gain.linearRampToValueAtTime(0.0001, l + V * 1.05); o.connect(b); b.connect(q); q.connect(menge); q.connect(halle); o.start(l); o.stop(l + V * 1.1); } if (i % 2 === 0) spiel('trommel', 0.3, 0.8, { nach: i * V, zu: menge }); }); }
+  A.takt = dt => { if (!ctx) return; stufe += (ziel - stufe) * Math.min(1, dt * 0.55); menge.gain.setTargetAtTime(A.imSpiel ? 0.2 + stufe * 0.85 : 0, ctx.currentTime, 0.12); if (A.imSpiel) { gesangT -= dt; if (gesangT <= 0) { gesangT = z(13, 26); gesang(); } } };
+  A.spielAn = (an3, regen) => { A.imSpiel = an3; A.regen = regen; gesangT = 6; A.apply(); };
+  // Fabelkraft
+  A.aufladen = () => { ton(90, 1.5, 'sawtooth', 0.12, 620); ton(135, 1.5, 'square', 0.05, 930); rausch(1.5, 300, 0.25, 'bandpass', 0, 5200); spiel('trommel', 0.8, 0.7); spiel('trommel', 0.8, 0.7, { nach: 0.45 }); spiel('trommel', 1, 0.6, { nach: 0.9 }); };
+  A.fabel = art => { spiel('kanone', 1.1, 0.85, { hall: 1 }); if (art === 'feuer' || art === 'hammer') spiel('feuer', 1, 0.8); rausch(1.1, 5000, 0.45, 'bandpass', 0, 400); ton(60, 0.8, 'sine', 0.8, 28); if (art === 'blitz') { rausch(0.4, 7000, 0.7, 'highpass'); } if (art === 'eis' || art === 'magie') [1320, 1760, 2217, 2960].forEach((f, i) => ton(f, 0.8, 'sine', 0.06, null, i * 0.07)); };
+  A.kraft = () => { ton(196, 0.9, 'sawtooth', 0.1, 784); spiel('gong', 0.6, 0.8, { hall: 1 }); }; A.gong = () => spiel('gong', 0.7, 1);
+  A.wusch = () => spiel('wusch', 0.45, z(0.9, 1.1)); A.trick = () => { spiel('wusch', 0.3, 1.5); [784, 988, 1175].forEach((f, i) => ton(f, 0.12, 'triangle', 0.07, null, i * 0.05)); };
+  // Menü
+  A.ui = () => { ton(740, 0.07, 'triangle', 0.13, 990); ton(1480, 0.05, 'sine', 0.05); }; A.move = () => ton(560, 0.035, 'sine', 0.06); A.back = () => ton(500, 0.08, 'triangle', 0.1, 330);
+  A.music = name => { if (name === true) name = 'mus-menu'; if (!ctx || (name || '') === musName) return; musName = name || ''; if (mus) { const m = mus; mus = null; const iv = setInterval(() => { m.volume = Math.max(0, m.volume - 0.1); if (m.volume <= 0) { clearInterval(iv); m.pause(); m.src = ''; } }, 60); } if (!name) return; const m = new Audio(DIR + name + '.mp3'); m.loop = name !== 'mus-sieg'; m.volume = FK.settings.music && FK.settings.sound ? 0.34 : 0; mus = m; m.play().catch(() => { musName = ''; mus = null; }); };
+  A.musikLaut = () => { if (mus) mus.volume = FK.settings.music && FK.settings.sound ? 0.34 : 0; };
+  // Reporter
+  let letzte = 0, prio0 = 0; A.sage = (text, prio = 1) => { const s = window.speechSynthesis; if (FK.settings.komm !== 2 || !FK.settings.sound || !s || !window.SpeechSynthesisUtterance) return; const n = performance.now(); if (n - letzte < (prio > prio0 ? 700 : 3800) || (s.speaking && prio <= prio0)) return; if (s.speaking) s.cancel(); letzte = n; prio0 = prio; const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = prio > 2 ? 1.18 : 1.08; u.pitch = prio > 2 ? 1.05 : 0.98; u.volume = 0.95; u.onend = () => { prio0 = 0; }; try { s.speak(u); } catch (e) { } }; A.still = () => { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { } prio0 = 0; };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (ctx) ctx.suspend().catch(() => {}); if (mus) mus.pause(); A.still(); } else { if (ctx) ctx.resume().catch(() => {}); if (mus) mus.play().catch(() => {}); } });
 })();

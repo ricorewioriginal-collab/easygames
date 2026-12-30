@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "a5b56e717e8f",
- "generated": "2026-12-30T07:09:36+00:00",
- "commit": "77949ee576215568bd3a98de4603c945a40a9f70",
+ "version": "7581a1644189",
+ "generated": "2026-12-30T07:22:02+00:00",
+ "commit": "c52e13a9ce57b3747adaac3f8c5afe1e19bd1b0e",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -16927,64 +16927,409 @@
    "h": "5373145ea2ef9cfe38f0733ad6dd1a69f5ebc6df84f783c983762e20fcc7f9ed"
   },
   {
+   "p": "fabelkick/assets/fig/affe.glb",
+   "s": 1489568,
+   "h": "f145671a00f4a97d62f813bc4ffdc6563b8c6e29f9884c2d94313534fa3a4c39"
+  },
+  {
+   "p": "fabelkick/assets/fig/anim.bin",
+   "s": 562016,
+   "h": "11e277f1c31f7af2545d20dc46dc1b3d61ff01762f6c6247bc4ce9f882db3a64"
+  },
+  {
+   "p": "fabelkick/assets/fig/anim.json",
+   "s": 4106,
+   "h": "b3c1bec3b2282eeae4561737dd6d868ccc0cdfe021b7a511453114971c99dc59"
+  },
+  {
+   "p": "fabelkick/assets/fig/drache.glb",
+   "s": 1479080,
+   "h": "64434c928fd5bcfa5a6357680605c9ab21a080df654195218b90755a0ec2f278"
+  },
+  {
+   "p": "fabelkick/assets/fig/elf1.glb",
+   "s": 952852,
+   "h": "31fdfd1eebc4a780ed17a2b86d6971b5f45d8ba8f1ba91dd1d7a726603e1d1fa"
+  },
+  {
+   "p": "fabelkick/assets/fig/elf2.glb",
+   "s": 1922768,
+   "h": "64e6fd242cdade97c7a1026082c918817e89e5a01498701e71572a50285ed2df"
+  },
+  {
+   "p": "fabelkick/assets/fig/elf3.glb",
+   "s": 1482500,
+   "h": "c68277051cf3c0ae9b8760cd1864b0cb66d86a2d825e3c3515187cda66df5a18"
+  },
+  {
+   "p": "fabelkick/assets/fig/elf4.glb",
+   "s": 1319684,
+   "h": "25b79e409caabce1739636af914eba8ce8746cd8edeae8c5372f827ca8d7a581"
+  },
+  {
+   "p": "fabelkick/assets/fig/gorilla.glb",
+   "s": 1355652,
+   "h": "74707ba2a6bc65feb036d732c0fb66f1c6fef16aea1c076699d7c2a2f4f03c7d"
+  },
+  {
+   "p": "fabelkick/assets/fig/ork.glb",
+   "s": 1133932,
+   "h": "c60e859e5fa53c0524fc4a27f16d7596849e0dad597d45d53b46d7fbd6a61e67"
+  },
+  {
+   "p": "fabelkick/assets/fig/schiri.glb",
+   "s": 861304,
+   "h": "bb04ddfa9d5a5674b2dd8a81662037d58f4abdf3eb051ce8ea30890c1b3ea823"
+  },
+  {
+   "p": "fabelkick/assets/fig/troll.glb",
+   "s": 1550588,
+   "h": "d5e9e565ede6879f17393ee80eb1a3f99d9f4a7bba50222d57dd0410efd71c4c"
+  },
+  {
+   "p": "fabelkick/assets/fig/yeti.glb",
+   "s": 1624476,
+   "h": "4483a6bef732d3039dd87adf3163aa1acf89aff5edb9b8e0cb5808198e00bd56"
+  },
+  {
+   "p": "fabelkick/assets/fig/zwerg1.glb",
+   "s": 1366984,
+   "h": "0984e9625075f5d8009efa58aa14b09f0771b19221fc91a9e308daac1556b6cb"
+  },
+  {
+   "p": "fabelkick/assets/fig/zwerg2.glb",
+   "s": 1299744,
+   "h": "e2eea501d16fcc2ac8515646e8d8f0b1ee6e53a332706a49657fe517adb3a4e7"
+  },
+  {
+   "p": "fabelkick/assets/fig/zwerg3.glb",
+   "s": 1237692,
+   "h": "9e4889ce8e6aa38bdffe5a9997aa87d85cbc7b8266f8a6751b3b2a04472fa868"
+  },
+  {
+   "p": "fabelkick/assets/schrift/titan-cond.woff2",
+   "s": 21352,
+   "h": "0b281bf2f4179c06ba68f0a427f2341287c41eacc2ce9d534c6f5c513ac633fb"
+  },
+  {
+   "p": "fabelkick/assets/schrift/titan-display.woff2",
+   "s": 22816,
+   "h": "32f1f20a0581659cb453205948c8826a28819723130d3466729597ab06ba1037"
+  },
+  {
+   "p": "fabelkick/assets/schrift/titan-text-bold.woff2",
+   "s": 21724,
+   "h": "65a47caa5183b035bf78d0f93adbe5cea500333410259c54abf2de356740df7e"
+  },
+  {
+   "p": "fabelkick/assets/schrift/titan-text.woff2",
+   "s": 20960,
+   "h": "7c0597b1b0c771139c958982210f05b275993037f0f3ba20d7a9300a0741dc80"
+  },
+  {
+   "p": "fabelkick/assets/ton/aah.mp3",
+   "s": 31491,
+   "h": "8f557caf386f7e66a15228d2765d78e6a6eef496c7330a7eee63281f99b07b82"
+  },
+  {
+   "p": "fabelkick/assets/ton/applaus.mp3",
+   "s": 50560,
+   "h": "59304800f4a8cac5db26977c629b27c0a58740f87c0d6852e71e77d5b2e92d85"
+  },
+  {
+   "p": "fabelkick/assets/ton/bumms.mp3",
+   "s": 5792,
+   "h": "b188ca6ddc03fcccde4fdb8a3c48459441eb11eb7bb8004acc745bc39508b363"
+  },
+  {
+   "p": "fabelkick/assets/ton/feuer.mp3",
+   "s": 9710,
+   "h": "280395266e7f7b7a1716a439636d665829f0c63f174cd2955a93f101d3f303b9"
+  },
+  {
+   "p": "fabelkick/assets/ton/gong.mp3",
+   "s": 28780,
+   "h": "e025f5880a3c41b585df6e8b16c7444ad43e243aadf40b2de4f263bd8a358809"
+  },
+  {
+   "p": "fabelkick/assets/ton/hupe.mp3",
+   "s": 5369,
+   "h": "47e27d05fd08e4572f8d067676f9c72db1ea7f1c13357dbb549c44ecd2f3b149"
+  },
+  {
+   "p": "fabelkick/assets/ton/jubel.mp3",
+   "s": 38706,
+   "h": "6d24a3b090d3606fa7be8aedd9c9754ee0f5572df9a5915bc441f9de2e40ebbd"
+  },
+  {
+   "p": "fabelkick/assets/ton/jubel2.mp3",
+   "s": 17907,
+   "h": "15b44bf08f134bffa3d2aca3c6c8f97a86e67f50ba99e9c671236621f082171c"
+  },
+  {
+   "p": "fabelkick/assets/ton/kanone.mp3",
+   "s": 12584,
+   "h": "201e0b45b794ddb3385716b279fdfb9c0b63fc17d08dc0a69b07508f8fba30a0"
+  },
+  {
+   "p": "fabelkick/assets/ton/menge.mp3",
+   "s": 231692,
+   "h": "352276387be08467616e406a113c07e48040f9afa56e478e218384797ec1057e"
+  },
+  {
+   "p": "fabelkick/assets/ton/mus-lauf.mp3",
+   "s": 768775,
+   "h": "7d073ef8da81b6fafd55e956f4bd2d13cfc37445dd5462fa5f8b3b3a17ccb0b8"
+  },
+  {
+   "p": "fabelkick/assets/ton/mus-menu.mp3",
+   "s": 720867,
+   "h": "1cab8621bbc5d1e422be635f8d7e561c62e95d5c9e280c69efe768052b3d4794"
+  },
+  {
+   "p": "fabelkick/assets/ton/mus-sieg.mp3",
+   "s": 191313,
+   "h": "e356dcba5da056bd79fc70b56f1e56fdcd972071e2ae0579d895f73f3c0bfe6b"
+  },
+  {
+   "p": "fabelkick/assets/ton/oh.mp3",
+   "s": 15818,
+   "h": "f8810505db20abdbd1e4ff1d70eaf4a5ca0aaffc884079fdfbfff22c10e8ba57"
+  },
+  {
+   "p": "fabelkick/assets/ton/pfiff.mp3",
+   "s": 9710,
+   "h": "f5eec17ecb8af40bb5b20072d5e7201aa2d04fc84f510f7555395765d3585ddb"
+  },
+  {
+   "p": "fabelkick/assets/ton/raunen.mp3",
+   "s": 22772,
+   "h": "9daa9e088b32c6eb7f792efb6509fa011026031d9179f5f4cbafaf2784f3664a"
+  },
+  {
+   "p": "fabelkick/assets/ton/regen.mp3",
+   "s": 200763,
+   "h": "3623294b7f7af203800af91d5cf335e2751fe7d75888be46b3cab6cb54159b1e"
+  },
+  {
+   "p": "fabelkick/assets/ton/stoss1.mp3",
+   "s": 3540,
+   "h": "a7918ce892fe5bb2db77552b6bd173e77b35dd3de60e9d69130d9da4cdfe4116"
+  },
+  {
+   "p": "fabelkick/assets/ton/stoss2.mp3",
+   "s": 4846,
+   "h": "3259075c36248a731954e4f42564661f949894cfd3ccf9b827a23555c369234a"
+  },
+  {
+   "p": "fabelkick/assets/ton/trommel.mp3",
+   "s": 11800,
+   "h": "793a16177679d23bf686ce3249a5f2584b515b39cd3a51fa9ca33e94eeafd879"
+  },
+  {
+   "p": "fabelkick/assets/ton/wind.mp3",
+   "s": 168789,
+   "h": "e49eb1849a1b11472db7a7d131436895fc82c2efee9c9726965fb0fd4d975da5"
+  },
+  {
+   "p": "fabelkick/assets/ton/wusch.mp3",
+   "s": 5270,
+   "h": "136c901885ae6d3ccd4cd83e3f44fdf5905650ccae576b0e1c7f283f1e3d52ce"
+  },
+  {
+   "p": "fabelkick/assets/welt/abend.hdr",
+   "s": 1173154,
+   "h": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34"
+  },
+  {
+   "p": "fabelkick/assets/welt/asphalt.webp",
+   "s": 398310,
+   "h": "5bd09e23b913b6a9d9bcdcb4da5891d451ad620ab9777921c7a00b88725c0d5d"
+  },
+  {
+   "p": "fabelkick/assets/welt/asphalt_n.webp",
+   "s": 56080,
+   "h": "5e974154ae6e518747a02e6b52f1e4cfe15e20d249a0a6ffc364efee80a30f5a"
+  },
+  {
+   "p": "fabelkick/assets/welt/beton.webp",
+   "s": 19260,
+   "h": "88bc95677b405f9f1bac05114a35deb60c4f0365bea567fcb4eb21a8910b9563"
+  },
+  {
+   "p": "fabelkick/assets/welt/fels.webp",
+   "s": 300500,
+   "h": "c23796090b41a1668ac1776ba445f12e9ce8c79089089b6447445142f24dfe0b"
+  },
+  {
+   "p": "fabelkick/assets/welt/fels_n.webp",
+   "s": 44578,
+   "h": "ba0a7b8aba26747076885b61bfc51a731f54880e4023f8a0124c12c351e0bb13"
+  },
+  {
+   "p": "fabelkick/assets/welt/haus1.webp",
+   "s": 149880,
+   "h": "e1c34281f129c702d5765a2931d9ef82673711a6c391ef0f276c892c4cae2411"
+  },
+  {
+   "p": "fabelkick/assets/welt/haus1_e.webp",
+   "s": 4384,
+   "h": "d1a83747f34187d42721604d300a31dc273dc604769cff958982532357035961"
+  },
+  {
+   "p": "fabelkick/assets/welt/haus2.webp",
+   "s": 166420,
+   "h": "be610993ea472063513bb8b822a2031f72e65b0498283efe3495d69eda4f852f"
+  },
+  {
+   "p": "fabelkick/assets/welt/haus2_e.webp",
+   "s": 4590,
+   "h": "29681190f9a0becc8cad8743167bec44d34ebab61c90c3c63189ef0a9146e634"
+  },
+  {
+   "p": "fabelkick/assets/welt/nacht.hdr",
+   "s": 1393622,
+   "h": "2b94f1046750f91616b1442236edd233142608c8452f76b4c427a4c2901b352b"
+  },
+  {
+   "p": "fabelkick/assets/welt/rasen.webp",
+   "s": 205562,
+   "h": "7bd61dc608da3c3e5069a59559fef6d53a68540bca01550c438af40f34a0f745"
+  },
+  {
+   "p": "fabelkick/assets/welt/rasen_n.webp",
+   "s": 89908,
+   "h": "9e0a99b66cc4e11177623373d40b83137f59faf588d24b38fb2c413583be8fbc"
+  },
+  {
+   "p": "fabelkick/assets/welt/rinde.webp",
+   "s": 9078,
+   "h": "04bb885d36dae9479e1e51fb7fa47d5bb6a16a744c634253ef40e6a0c13a961f"
+  },
+  {
+   "p": "fabelkick/assets/welt/tag.hdr",
+   "s": 1435119,
+   "h": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+  },
+  {
+   "p": "fabelkick/assets/welt/wedel.webp",
+   "s": 24628,
+   "h": "1843c9c040fdbf08bc5e0431be0d639a1e416565a12fdd5184d0093db1a44060"
+  },
+  {
+   "p": "fabelkick/assets/welt/ziegel.webp",
+   "s": 88280,
+   "h": "fbeeece04a68acae7dec2b490631df05e577ef910a5a983e3cf5149ee858dd14"
+  },
+  {
+   "p": "fabelkick/assets/welt/ziegel_n.webp",
+   "s": 64270,
+   "h": "33156e547665595dbc2c986aa49c4b5aba9684619d214cb029341dbf7bc7fd4d"
+  },
+  {
    "p": "fabelkick/card.jpg",
-   "s": 42235,
-   "h": "0fe3d9476b065c622ac1c8af1a084c5501eb2b01ceadc82615b27e9e43227f6b"
+   "s": 144022,
+   "h": "cc4531d7372a0773cf00f257b2bfa55261de345d54ffe4c007fca9fedb969695"
   },
   {
    "p": "fabelkick/index.html",
-   "s": 15465,
-   "h": "3e4b628b0143369a3fb566368e013fd30ad0d82acbeaa3f5386310addee3628e"
+   "s": 11575,
+   "h": "65b01d8d4aaea53262b5521bedae907b5a418e9e6a6f5975d5513a6d4ad2e973"
   },
   {
    "p": "fabelkick/js/audio.js",
-   "s": 6837,
-   "h": "47f3924393270ccc08727d4b0ff562b1fa3ded0f7ee7bd22d986ea062b7bcec8"
+   "s": 11332,
+   "h": "b0a32bdfbc4d80b8c4ab5bdbf38e21e99f5e8baf6d596b016790803f6a3e1e21"
+  },
+  {
+   "p": "fabelkick/js/bewegung.js",
+   "s": 7223,
+   "h": "e1f8c6156319d70019d624c2e293e3c60aad5d429205cc95115faa65eb539e03"
   },
   {
    "p": "fabelkick/js/data.js",
-   "s": 8632,
-   "h": "0fd02f1c58d640a4c0940e103f9ac6994c449a818f784e846849ad8fbcf89b82"
+   "s": 11130,
+   "h": "b32030e20e1fee86f0a3266cdfd3095e66f1257931e0a2fd4c18c2a258616828"
+  },
+  {
+   "p": "fabelkick/js/figur.js",
+   "s": 11458,
+   "h": "e59ba98ce3bf7c2317aa3d795455b5d9e598c3f2470d139456dfed11fbffbbed"
   },
   {
    "p": "fabelkick/js/input.js",
-   "s": 9907,
-   "h": "845a4ba68593c8e41ba82d535cec80a8f05697af6c0563ff6e60404959ad57b6"
+   "s": 9998,
+   "h": "ddd7e6a8adea5fdaefae86ca51c2a4106945d78f5feac33f44f9e0676a242174"
   },
   {
-   "p": "fabelkick/js/match.js",
-   "s": 78916,
-   "h": "dd531cfccbcfb5835cbe9622f9382758453a6e81425a17fd18c6da0411b8cd00"
+   "p": "fabelkick/js/main.js",
+   "s": 43013,
+   "h": "0a8ea9162c20d2435e169529f540e2d244cd72e3063a9aab09bfd2faf3b092dc"
   },
   {
-   "p": "fabelkick/js/ui.js",
-   "s": 33978,
-   "h": "2dafd707304c3283125545df9f07f6baac5b251259aa786f8658b5562baeaf2e"
+   "p": "fabelkick/js/regie.js",
+   "s": 49566,
+   "h": "47f0e26661001150073d04f41a8e5cbcfd46622b3ab7ac229847942095661004"
   },
   {
-   "p": "fabelkick/js/world.js",
-   "s": 40505,
-   "h": "8803a63127fa067fc49a3f34cd5ae874317c8c709cb47c9f479b64fa66cf210b"
+   "p": "fabelkick/js/spiel.js",
+   "s": 87896,
+   "h": "8804ce4fe5f5a37ed4eee4d6af2c009041c7697548a3ea21cc256792e71d4db8"
+  },
+  {
+   "p": "fabelkick/js/welt.js",
+   "s": 60493,
+   "h": "f6ee6bfa09f52155d4ae2d0626b70d3c277e7dc9afd647d695b8146da4553f89"
   },
   {
    "p": "fabelkick/logo.svg",
    "s": 1709,
-   "h": "567bd13954d555df034b3a627baaf98473440bf652b600df93fff560d6b29fef"
+   "h": "34758f96aa5f903c35591569ecdbd25d4c07042256245edc670c0536c6996092"
   },
   {
    "p": "fabelkick/manifest.webmanifest",
    "s": 776,
-   "h": "8793b84e6abd08955481f8b7301d0af38d2322db2fd53a74b27485dff300bc9b"
+   "h": "0b64bc208b3f2a29477eaabcc7103ad94694cbf84f6f27113307dad1692e342a"
   },
   {
    "p": "fabelkick/style.css",
-   "s": 22792,
-   "h": "f339dc1977a51816ef9e63783dd6896429da992467baaa378537f320e2174893"
+   "s": 21073,
+   "h": "2ce2c4161b4c59ee0f0738e94ae77e61c7e5f65bda8c7dc9283364bbe2ab9138"
   },
   {
    "p": "fabelkick/sw.js",
    "s": 2001,
    "h": "49454e3965a67ab1a8aa4e0503b3071b557068ccef705151a7860b8c32a5b4b1"
+  },
+  {
+   "p": "fabelkick/vendor/BufferGeometryUtils.js",
+   "s": 35539,
+   "h": "fda7e946b8e0b5ab39b779206589e7a1079a22eb24efb89d7223e03fdfb1f751"
+  },
+  {
+   "p": "fabelkick/vendor/GLTFLoader.js",
+   "s": 114732,
+   "h": "adbbafe8ce40416525b6be0ee5cac0d3782482bcf0122c8ca8ec1ffa77d3440b"
+  },
+  {
+   "p": "fabelkick/vendor/HDRLoader.js",
+   "s": 12456,
+   "h": "d7053cfc4019f520335ae07e0fe82b4ef5a66b6766e8b253d066616184995e89"
+  },
+  {
+   "p": "fabelkick/vendor/RGBELoader.js",
+   "s": 268,
+   "h": "6c08f9c441040a61a188ad7711078da4df48f8c5ac3b3725dd6f10ac9ff81162"
+  },
+  {
+   "p": "fabelkick/vendor/three.core.min.js",
+   "s": 381124,
+   "h": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de"
+  },
+  {
+   "p": "fabelkick/vendor/three.module.min.js",
+   "s": 338908,
+   "h": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
   },
   {
    "p": "fall-akte/card.jpg",
@@ -18108,8 +18453,8 @@
   },
   {
    "p": "games.js",
-   "s": 55746,
-   "h": "3520920cab830e03c1e8c57822f866d589c10928b23f8eb0d7c3ab885dbaee3a"
+   "s": 55739,
+   "h": "1df6d7bb91681c8b756b1c2d6fa685ffdc377d90e98cad926c80759484aaa05b"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18188,8 +18533,8 @@
   },
   {
    "p": "guides.js",
-   "s": 167560,
-   "h": "7cfc2de7eeb3585b16dfc463d61fbe42c74d0f7491af96666cd7dbf6c825569a"
+   "s": 166459,
+   "h": "9e6aa478bb17c1c6c24191377bacd7797ce4553df4f0ec081894b83faabc6c2c"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18363,8 +18708,8 @@
   },
   {
    "p": "guides/fabelkick.json",
-   "s": 17054,
-   "h": "74741491ab044e47ded7df76492b95ad8a764ad63e0f376ee4318ca44b4fdd25"
+   "s": 7898,
+   "h": "5638b1823badeb4e15578667d8aec7159e7851f77a19b2f4170c4a6af8180123"
   },
   {
    "p": "guides/fall-akte.json",
@@ -34473,8 +34818,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 243818,
-   "h": "3810f40f1cdd41729548bd6b3568d915f37fa248c83500ef2ff685e1e94adfbe"
+   "s": 242712,
+   "h": "e558dac4a21f70f89a19779d742c33828bcd07e8950745c7a7a1d96104174c5c"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -37518,8 +37863,8 @@
   },
   {
    "p": "thumbs/fabelkick.webp",
-   "s": 14812,
-   "h": "c79fa70a2467b5c658bbbe1fdcd1951dbaa4bbbfa8044c44b0d450b7a430e31e"
+   "s": 59166,
+   "h": "5dfda44dbd8cbc39f71c35ccf959e982580032bac4db230ae6fd99a134ca2363"
   },
   {
    "p": "thumbs/fall-akte.webp",
@@ -37684,7 +38029,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2095,
-   "h": "6ec42446f95588f6bb7dc9acd5976c119911dd28b714cc43e4c86f8334ad0329"
+   "h": "453ce3c1d71c73144600298c309ce7ab18be0100048d4b1bd03e23deeec84edb"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
