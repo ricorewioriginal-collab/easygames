@@ -120,3 +120,7 @@ kbd.t-ok:before{content:'Enter'}kbd.t-tool:before{content:'F'}kbd.t-lr:before{co
 .beute>.knopf.start{position:sticky;bottom:0;z-index:1;margin-top:.4em;box-shadow:0 6px 0 10px var(--platte)}
 @media (orientation: landscape) and (max-height:560px){.beute:not(.tot){top:calc(8px + var(--st));transform:none;width:min(900px,74vw);max-height:calc(100vh - 16px - var(--st) - var(--sb));padding:.9em 1.3em 1em;font-size:.86em;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:start}.beute:not(.tot)>:not(.auf){grid-column:1/-1}.beute h2{font-size:2.1em}.beute .auf{align-items:flex-start}.beute .auf small{font-size:.76em}.beute>.knopf.start{justify-self:center}}
 .hoch .beute{bottom:auto;top:calc(10vh + var(--st));max-height:min(64vh,calc(100vh - 34vh))}
+#kampf .autoaus{position:absolute;left:50%;top:calc(10px + var(--st));transform:translateX(-50%);display:none;pointer-events:auto;padding:.45em 1.3em;border-radius:2em;border:2px solid var(--koralle);background:rgba(13,20,48,.9);color:var(--mond);font:700 .95em/1.2 Fira,sans-serif;z-index:3;box-shadow:0 0 14px rgba(255,143,124,.45)}
+#kampf .autoaus.an{display:block}
+@media (orientation: landscape){#kampf:has(.gf.boss) .autoaus{top:auto;bottom:calc(16px + var(--sb))}}
+.hoch #kampf .autoaus{top:calc(54px + var(--st))}
