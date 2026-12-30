@@ -27,7 +27,7 @@
   /* =====================================================================  DSCHUNGEL  */
   const JUNGLE = {
     id: 'jungle', seed: 11,
-    models: ['tree_single_A', 'tree_single_B', 'tree_single_A_cut', 'trees_A_large', 'trees_A_medium', 'trees_B_large', 'rock_single_A', 'rock_single_B', 'rock_single_C', 'rock_single_D', 'rock_single_E', 'mountain_A_grass_trees', 'mountain_B_grass_trees', 'hills_A_trees', 'cloud_big', 'waterlily_A', 'waterplant_A', 'waterplant_B', 'column', 'pillar', 'pillar_decorated', 'wall_half', 'barrier_column', 'torch_lit', 'coin', 'skull_candle'],
+    models: ['tree_single_A', 'tree_single_B', 'tree_single_A_cut', 'trees_A_large', 'trees_A_medium', 'trees_B_large', 'rock_single_A', 'rock_single_B', 'rock_single_C', 'rock_single_D', 'rock_single_E', 'mountain_A_grass_trees', 'mountain_B_grass_trees', 'hills_A_trees', 'cloud_big', 'waterlily_A', 'waterplant_A', 'waterplant_B', 'column', 'pillar', 'pillar_decorated', 'wall_half', 'barrier_column', 'torch_lit', 'coin', 'candle_triple'],
     looks: [
       { sky: [0x3aa6e8, 0xb8ecd0, 0xe8f5c8], fog: [0x9ccfa0, 26, 120], hemi: [0xe8ffe8, 0x2a4a2a, .75], sun: [0xfff2c0, .95, [-30, 50, 20]], disc: [0xfff2b0, 110, [-80, 95, -260], .95] },
       { sky: [0x2c3a8a, 0xff9a5a, 0xffd28a], fog: [0xd89a70, 26, 110], hemi: [0xffd8b0, 0x4a3a2a, .7], sun: [0xffa860, 1.0, [-40, 22, 30]], disc: [0xffa050, 140, [-100, 40, -260], 1] },
@@ -107,7 +107,7 @@
       } else if (kind === 'long') {
         W.bx(1.95, 2.3, 9, 0x7a7a68, { r: 1, flat: true }, 0, 0, 0, g); W.bx(2.05, .3, 9.2, 0x4a8a34, { r: 1 }, 0, 2.3, 0, g);
         for (let i = 0; i < 5; i++) { W.bx(.5 + r() * .5, 2.4, .5, 0x4a8a34, { r: 1 }, (r() - .5) * 1.4, 0, -4 + i * 2, g); }
-        W.put('skull_candle', g, { x: 0, y: 2.55, z: 4.1, h: .7 });
+        W.put('candle_triple', g, { x: 0, y: 2.55, z: 4.1, h: .7 });
       } else {                                      // rollender Felsen
         const b = W.put('rock_single_B', g, { h: 1.35, w: 1.4 }); b.userData.spin = true; o._spin = b;
       }
