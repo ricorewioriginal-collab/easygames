@@ -271,12 +271,13 @@
     U.put(el.querySelector('h3'), title); if (U.put(b, body)) b.scrollTop = st;
   };
   U.A['side-close'] = () => { U.sel = null; U.land = null; U.wardSel = null; U.tile = -1; U.side(); };
-  U.select = function (uid) { U.setMode('city'); U.sel = uid; const b = PW.City.get(U.S, uid); if (b && b.w) PW.R.focus(b.x + b.w / 2, b.y + b.h / 2 + 4); U.side(); };
+  U.select = function (uid) { U.setMode('city'); U.sel = uid; const b = PW.City.get(U.S, uid); if (b && b.w) { PW.R.focus(b.x + b.w / 2, b.y + b.h / 2 + 4); if (PW.Welt.sicht === 'fuss') PW.Welt.reise(U.S, b); } U.side(); };
 
   // ---------- Platzieren ----------
   U.startPlace = function (type, moveUid) {
     const S = U.S, b = moveUid ? PW.City.get(S, moveUid) : null;
-    U.closeModal(); U.setMode('city'); U.sel = null;
+    if (PW.Welt.wild) { U.toast('Kehre erst in die Zuflucht zurück', 'warn'); return; }
+    U.closeModal(); U.setMode('city'); U.sel = null; if (PW.Welt.sicht === 'fuss') { U.A.fsicht(); U._planAlt = 1; }
     U.place = { type, rot: b ? b.rot : 0, moveUid: moveUid || null, x: null, y: null };
     // Vorschlag: erster freier Platz nahe der Bildmitte
     const r = PW.R.rigs.city, [w, h] = PW.City.dims(type, U.place.rot);
@@ -295,7 +296,8 @@
     U.ctx();
   };
   U.A.prot = () => { const p = U.place; if (!p) return; p.rot = p.rot ? 0 : 1; if (p.x != null) U.placeAt(p.x + PW.City.dims(p.type, p.rot)[1] / 2, p.y + PW.City.dims(p.type, p.rot)[0] / 2); U.ctx(); };
-  U.A.pcancel = () => { U.place = null; U.ctx(); };
+  const zurueck = () => { if (U._planAlt && !U.place) { U._planAlt = 0; if (PW.Welt.sicht === 'plan') U.A.fsicht(); } };
+  U.A.pcancel = () => { U.place = null; U.ctx(); zurueck(); };
   U.A.pok = () => {
     const S = U.S, p = U.place; if (!p || p.x == null) return;
     const r = p.moveUid ? PW.City.move(S, p.moveUid, p.x, p.y, p.rot) : PW.City.place(S, p.type, p.x, p.y, p.rot);
@@ -304,14 +306,14 @@
     const keep = !p.moveUid && PW.BLD[p.type].cat === 'deko' && !PW.City.canBuild(S, p.type);   // Wege/Deko: weiter setzen
     if (keep) { U.place = { type: p.type, rot: p.rot, x: p.x, y: p.y }; }
     else { U.sel = p.moveUid || (r.b && r.b.id); U.place = null; }
-    PW.Game.refresh(S); U.ctx(); U.side(); U.hud(true);
+    PW.Game.refresh(S); U.ctx(); U.side(); U.hud(true); zurueck();
   };
 
   // ---------- Tippen in die 3D-Ansicht ----------
   U.tap = function (cx, cy) {
     const S = U.S; if (!S) return;
     if (U.mode === 'city') {
-      const g = PW.R.ground(cx, cy); if (!g) return;
+      const g = PW.R.ground(cx, cy); if (!g || PW.Welt.wild) return;
       if (U.place) { U.placeAt(g.x, g.z); return; }
       let b = PW.City.at(S, Math.floor(g.x), Math.floor(g.z));
       U.land = null;
@@ -346,6 +348,7 @@
   U.key = function (code, e) {
     const k = U.opt.keys, S = U.S;
     if (U.fight && U.P.fightKey && !U.open.length) return U.P.fightKey(code);
+    if (S && PW.Fuss.an() && !U.open.length) { if (/^Arrow/.test(code)) return true; if (!$('#hud').hidden && !(doc.activeElement && doc.activeElement.matches('#hud button') && code === 'Enter') && PW.Fuss.key(code)) return true; }
     if (/^Arrow|^Enter$/.test(code) && U.focusMove(code)) return true;
     if (code === 'Escape') {
       if (U.open.length) { const t = U.top(); if (!t.o.noClose) U.closeModal(t.id); return true; }

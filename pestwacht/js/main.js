@@ -29,13 +29,15 @@
     let ok = false;
     try { ok = PW.R.init(stage, U.opt.quality); } catch (e) { console.error(e); ok = false; }
     if (!ok) { fail('Dein Browser kann kein WebGL (3D) anzeigen. Bitte Hardwarebeschleunigung aktivieren oder einen aktuellen Browser verwenden.'); return; }
+    try { await PW.R.weltLaden(); } catch (e) { console.error(e); fail('Die neue Spielwelt braucht WebGL 2. Bitte einen aktuellen Browser oder die App verwenden.'); return; }
+    PW.Fuss.init();
     U.applyOpt();
     PW.R.onSfx = n => U.sfx(n);
     try { U.demo = backdrop(); } catch (e) { console.error(e); }
     PW.Input.init(PW.R.canvas() || stage.querySelector('canvas'), {
       tap: (x, y, dbl, type) => { if (U.S) U.tap(x, y, dbl, type); },
       hover: (x, y) => { if (U.S) U.hover(x, y); },
-      drag: () => false,
+      drag: () => false, fuss: () => PW.Fuss.an(), knauf: PW.Fuss.knauf,
       key: (code, e) => U.key(code, e),
       blocked: () => !U.S || U.open.length > 0 || !!U.fight || !!(doc.activeElement && doc.activeElement.closest && doc.activeElement.closest('#hud button')),
       sens: () => U.opt.camSens || 1,
@@ -47,7 +49,7 @@
     ['pointerup', 'pointercancel'].forEach(n => doc.addEventListener(n, () => { setTimeout(() => { pressed = U.pressed = false; }, 0); }, true));
     doc.addEventListener('visibilitychange', onVisibility);
     root.addEventListener('pagehide', () => { if (U.S) U.save(true); });
-    if (root.EasyGamesKit) root.EasyGamesKit.back(() => { if (U.fight && !U.open.length) U.A.fpause(); else if (U.open.length) U.closeModal(); else if (U.S && (U.mode === 'ward' || U.mode === 'world')) U.setMode('city'); else if (U.S) U.menu(); else U.A.exit(); });
+    if (root.EasyGamesKit) root.EasyGamesKit.back(() => { if (U.fight && !U.open.length) U.A.fpause(); else if (U.open.length) U.closeModal(); else if (U.S && PW.Welt.sicht === 'plan' && U.mode === 'city' && !U.sel && !U.land) U.A.fsicht(); else if (U.S && (U.mode === 'ward' || U.mode === 'world')) U.setMode('city'); else if (U.S) U.menu(); else U.A.exit(); });
     progress(1, 'Bereit');
     $('#scrLoad').hidden = true;
     U.title();
@@ -79,7 +81,7 @@
         }
       }
       PW.Input.update(dt);
-      if (!S) PW.R.rigs.city.yaw += dt * 0.02; PW.R.frame(S || U.demo, U, dt);
+      if (!S) PW.R.rigs.city.yaw += dt * 0.02; PW.R.frame(S || U.demo, U, dt); PW.Fuss.bild(dt);
     } catch (e) {
       console.error(e);
       if (!loop._err) { loop._err = 1; U.toast('⚠️ Interner Fehler: ' + e.message + ' – das Spiel läuft weiter, bitte speichern.', 'warn', null, 8000); }

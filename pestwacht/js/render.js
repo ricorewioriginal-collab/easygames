@@ -81,11 +81,11 @@
     if (tier > 0) { sun.castShadow = true; const n = tier > 1 ? 2048 : 1024; sun.shadow.mapSize.set(n, n); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3; }
     lampL = new T.PointLight(0xffb060, 0, 16, 1.6); scene.add(lampL);
     mats(); ['city', 'world', 'battle', 'ward', 'stage'].forEach(k => { groups[k] = new T.Group(); groups[k].visible = k === 'city'; scene.add(groups[k]); });
-    initParticles(); R.low = tier === 0; R.ok = true; R.resize(); return true;
+    R.weltLaden = o => PW.Welt.init(renderer, Object.assign({ klein: tier < 2 }, o)); initParticles(); R.low = tier === 0; R.ok = true; R.resize(); return true;
   };
   R.canvas = () => renderer && renderer.domElement;
   R.resize = function () { if (!renderer) return; const el = renderer.domElement.parentNode; W = Math.max(1, el.clientWidth); H = Math.max(1, el.clientHeight); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); post.size(); };
-  R.setQuality = function (q) { quality = q; if (!renderer) return; tier = q === 'niedrig' ? 0 : q === 'hoch' ? 2 : tier || 1; pr = Math.min(root.devicePixelRatio || 1, tier === 0 ? 1 : 2); R.low = tier === 0; const sh = tier > 0; if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; sun.castShadow = sh; Object.keys(MAT).forEach(k => { MAT[k].needsUpdate = true; }); } renderer.setPixelRatio(pr); R.resize(); };
+  R.setQuality = function (q) { quality = q; if (!renderer) return; tier = q === 'niedrig' ? 0 : q === 'hoch' ? 2 : tier || 1; pr = Math.min(root.devicePixelRatio || 1, tier === 0 ? 1 : 2); R.low = tier === 0; const sh = tier > 0; if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; sun.castShadow = sh; if (PW.Welt) PW.Welt.schatten(sh); Object.keys(MAT).forEach(k => { MAT[k].needsUpdate = true; }); } renderer.setPixelRatio(pr); R.resize(); };
   R.setMode = function (m) { R.mode = m; Object.keys(groups).forEach(k => { groups[k].visible = k === m; }); parts.forEach(p => { p.life = 0; }); };
 
   // ---------- Kamera ----------
@@ -102,17 +102,18 @@
   }
   R.sunDir = [-0.52, 0.72, 0.46];
   R.pan = function (dx, dy) { if (R.mode === 'ward' || R.mode === 'stage') return; R.userCam = performance.now(); const r = rigs[R.mode], k = r.dist / 600, cx = Math.cos(r.yaw), sx = Math.sin(r.yaw); r.tx -= (dx * cx + dy * sx) * k; r.tz -= (-dx * sx + dy * cx) * k; clampTarget(); };
-  R.rotate = function (da, dp) { if (R.mode === 'ward' || R.mode === 'stage') return; const r = rigs[R.mode]; r.yaw += da; if (dp) r.pitch += dp; };
-  R.zoom = function (f) { const r = rigs[R.mode]; r.dist = PW.clamp(r.dist * f, r.min, r.max); };
+  R.rotate = function (da, dp) { if (R.mode === 'city' && PW.Welt && PW.Welt.sicht === 'fuss' && PW.UI.S) { PW.Welt.yaw += da; return; } if (R.mode === 'ward' || R.mode === 'stage') return; const r = rigs[R.mode]; r.yaw += da; if (dp) r.pitch += dp; };
+  R.zoom = function (f) { if (R.mode === 'city' && PW.Welt && PW.Welt.sicht === 'fuss' && PW.UI.S) { PW.Welt.zoom = PW.clamp(PW.Welt.zoom * f, .5, 1.7); return; } const r = rigs[R.mode]; r.dist = PW.clamp(r.dist * f, r.min, r.max); };
   R.focus = function (x, z, dist) { const r = rigs[R.mode]; r.tx = x; r.tz = z; if (dist) r.dist = dist; clampTarget(); };
   function clampTarget() { const r = rigs[R.mode]; if (R.mode === 'city') { r.tx = PW.clamp(r.tx, -8, 38); r.tz = PW.clamp(r.tz, -6, 42); } else if (R.mode === 'world' && R._wb) { r.tx = PW.clamp(r.tx, -2, R._wb[0] + 2); r.tz = PW.clamp(r.tz, -2, R._wb[1] + 2); } else if (R.mode === 'battle') { r.tx = PW.clamp(r.tx, -30, 30); r.tz = PW.clamp(r.tz, -25, 25); } }
   const ray = () => R._ray || (R._ray = new T.Raycaster());
   function ndc(cx, cy) { const rc = renderer.domElement.getBoundingClientRect(); return new T.Vector2((cx - rc.left) / rc.width * 2 - 1, -((cy - rc.top) / rc.height) * 2 + 1); }
-  R.ground = function (cx, cy, y) { const rc = ray(); rc.setFromCamera(ndc(cx, cy), cam); const o = new T.Vector3(); return rc.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -(y || 0)), o) ? { x: o.x, z: o.z } : null; };
+  R.ground = function (cx, cy, y) { const rc = ray(); rc.setFromCamera(ndc(cx, cy), cam); const o = new T.Vector3(); if (!rc.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -(y || 0)), o)) return null; return R.mode === 'city' ? { x: o.x / 4 + 15, z: o.z / 4 + 15 } : { x: o.x, z: o.z }; };
   R.pickTile = function (cx, cy) { if (!world.hex) return -1; const rc = ray(); rc.setFromCamera(ndc(cx, cy), cam); const h = rc.intersectObject(world.hex, false)[0]; return h && h.instanceId != null ? h.instanceId : -1; };
   // Gebäude direkt am Körper treffen (hohe Dächer verdecken Felder dahinter)
-  R.pickBld = function (cx, cy) { const rc = ray(); rc.setFromCamera(ndc(cx, cy), cam); let best = null, bd = 1e9; const v = new T.Box3(), o = new T.Vector3(); for (const [id, e] of city.meshes) { const b = e.b; v.min.set(b.x + 0.1, 0, b.y + 0.1); v.max.set(b.x + b.w - 0.1, e.h * 0.85, b.y + b.h - 0.1); if (rc.ray.intersectBox(v, o)) { const d = o.distanceTo(rc.ray.origin); if (d < bd) { bd = d; best = id; } } } return best; };
-  R.project = function (x, y, z) { const v = new T.Vector3(x, y, z).project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, vis: v.z < 1 }; };
+  R.pickBld = function (cx, cy) { const rc = ray(); rc.setFromCamera(ndc(cx, cy), cam); let best = null, bd = 1e9; const v = new T.Box3(), o = new T.Vector3(); for (const [id, e] of (R.mode === 'city' ? new Map(((PW.UI && PW.UI.S) || { city: { b: [] } }).city.b.filter(b => b.w && b.t !== 'weg').map(b => [b.id, { b, h: 1 }])) : city.meshes)) { const b = e.b; v.min.set(b.x + 0.1, 0, b.y + 0.1); v.max.set(b.x + b.w - 0.1, e.h * 0.85, b.y + b.h - 0.1); if (R.mode === 'city') { v.min.set((v.min.x - 15) * 4, 0, (v.min.z - 15) * 4); v.max.set((v.max.x - 15) * 4, 4.6, (v.max.z - 15) * 4); } if (rc.ray.intersectBox(v, o)) { const d = o.distanceTo(rc.ray.origin); if (d < bd) { bd = d; best = id; } } } return best; };
+  R.projM = function (x, y, z) { const v = (R._pv = R._pv || new T.Vector3()).set(x, y, z).project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, vis: v.z < 1 }; };
+  R.project = function (x, y, z) { if (R.mode === 'city') return R.projM((x - 15) * 4, y * 4, (z - 15) * 4); const v = new T.Vector3(x, y, z).project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, vis: v.z < 1 }; };
 
   // ---------- Partikel ----------
   const PN = 640; let pts, pPos, pCol, parts = [], pNext = 0;
@@ -485,6 +486,7 @@
   const MOOD = { world: ['#7d9aa6', 34, 86], battle: ['#8fb0b4', 38, 92], ward: ['#2a2536', 60, 120], stage: ['#6f929c', 20, 52] };
   R.frame = function (S, ui, dt) {
     if (!R.ok) return; now += dt; R.now = now;
+    if (R.mode === 'city' && PW.Welt && PW.Welt.ok) { if (!S) return; PW.Welt.frame(S, ui, dt, cam); R.night = PW.Welt.nacht; renderer.info.reset(); renderer.setRenderTarget(null); renderer.toneMappingExposure = 1.75; renderer.render(PW.Welt.scene, cam); renderer.toneMappingExposure = 1; adapt(dt); return; }
     if (S) {
       if (R.mode === 'city') syncCity(S, ui, dt); else if (R.mode === 'world') syncWorld(S, ui, dt); else if (R.mode === 'battle') syncBattle(S, ui, dt); else if (R.mode === 'ward') syncWard(S, ui, dt); else if (R.mode === 'stage') syncStage(S, ui, dt);
       const f = (S.time % PW.DAY) / PW.DAY, sh = -Math.sin(f * Math.PI * 2 - Math.PI / 2) * -1, day = R.dayForce != null ? R.dayForce : R.mode === 'city' ? PW.clamp(0.5 + sh * 0.85, 0, 1) : 1; dayF += (day - dayF) * Math.min(1, R.snap ? 1 : dt * 2);
@@ -503,7 +505,7 @@
   function adapt(dt) {
     if (quality !== 'auto' || R.keep || dt <= 0 || dt > 0.5) return; fpsAcc += dt; fpsN++; if (fpsAcc < 1) return; const ms = fpsAcc / fpsN * 1000; fpsAcc = 0; fpsN = 0;
     if (ms > 30) { slowFor++; fastFor = 0; } else if (ms < 18) { fastFor++; slowFor = 0; } else slowFor = fastFor = 0;
-    const max = Math.min(root.devicePixelRatio || 1, 2); if (slowFor >= 3) { slowFor = 0; if (tier > 1) tier = 1; else if (pr > 0.75) { pr = Math.max(0.75, pr - 0.25); renderer.setPixelRatio(pr); R.resize(); } else if (sun.castShadow) { sun.castShadow = false; tier = 0; R.low = true; } } else if (fastFor >= 8 && pr < max && sun.castShadow) { pr = Math.min(max, pr + 0.25); renderer.setPixelRatio(pr); R.resize(); fastFor = 0; }
+    const max = Math.min(root.devicePixelRatio || 1, 2); if (slowFor >= 3) { slowFor = 0; if (tier > 1) tier = 1; else if (pr > 0.75) { pr = Math.max(0.75, pr - 0.25); renderer.setPixelRatio(pr); R.resize(); } else if (sun.castShadow) { sun.castShadow = false; if (PW.Welt) PW.Welt.schatten(false); tier = 0; R.low = true; } } else if (fastFor >= 8 && pr < max && sun.castShadow) { pr = Math.min(max, pr + 0.25); renderer.setPixelRatio(pr); R.resize(); fastFor = 0; }
   }
   R.stats = () => ({ pr, tier, calls: renderer ? renderer.info.render.calls : 0, tris: renderer ? renderer.info.render.triangles : 0 });
 

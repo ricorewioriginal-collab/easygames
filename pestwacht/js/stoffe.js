@@ -30,7 +30,8 @@ float pwH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float
     o = o || {}; mat.onBeforeCompile = s => {
       Object.assign(s.uniforms, U, mat.userData.u || {});
       let v = s.vertexShader, f = s.fragmentShader;
-      v = v.replace('#include <common>', '#include <common>\nvarying vec3 vWp;' + (o.welt ? 'attribute float lay; attribute vec2 uvw; varying vec2 vUw; flat varying float vLay;' : '') + (o.schar ? SCHAR_K : ''));
+      v = v.replace('#include <common>', '#include <common>\nvarying vec3 vWp;' + (o.welt ? 'attribute float lay; attribute vec2 uvw; varying vec2 vUw; flat varying float vLay;' : '') + (o.schar ? SCHAR_K : '') + (o.wesen ? WESEN_K : ''));
+      if (o.wesen) v = v.replace('#include <begin_vertex>', 'vec3 transformed=pwWesen(position);');
       if (o.schar) v = v.replace('#include <beginnormal_vertex>', 'mat4 pwB=pwBone(); vec3 objectNormal=mat3(pwB)*normal;').replace('#include <begin_vertex>', 'vec3 transformed=(pwB*vec4(position,1.)).xyz;').replace('#include <skinbase_vertex>', '').replace('#include <skinnormal_vertex>', '').replace('#include <skinning_vertex>', '');
       v = v.replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 w=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nw=instanceMatrix*w;\n#endif\nvWp=(modelMatrix*w).xyz; }' + (o.welt ? 'vUw=uvw; vLay=lay;' : ''));
       f = f.replace('#include <common>', '#include <common>\n' + LICHT_K + (o.welt ? 'precision highp sampler2DArray; uniform sampler2DArray uFarbe; uniform sampler2DArray uRelief; uniform float uNass; varying vec2 vUw; flat varying float vLay; vec3 pwR;' : ''));
@@ -44,15 +45,17 @@ float pwH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float
       f = f.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>' + LICHT).replace('#include <tonemapping_fragment>', NEBEL + '\n#include <tonemapping_fragment>');
       s.vertexShader = v; s.fragmentShader = f;
     };
-    mat.customProgramCacheKey = () => 'pw' + (o.welt ? 'w' : '') + (o.schar ? 's' : '') + (o.boden ? 'b' : ''); return mat;
+    mat.customProgramCacheKey = () => 'pw' + (o.welt ? 'w' : '') + (o.schar ? 's' : '') + (o.boden ? 'b' : '') + (o.wesen ? 'k' : ''); return mat;
   }
   St.patch = patch;
-  St.welt = function (o) { return patch(new T.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1, envMapIntensity: .5, side: o && o.beide ? T.DoubleSide : T.FrontSide }), { welt: true, boden: !!(o && o.boden) }); };
+  St.welt = function (o) { return patch(new T.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1, envMapIntensity: .5, side: o && o.beide ? T.DoubleSide : T.FrontSide }), { welt: true, boden: !!(o && o.boden), wesen: !!(o && o.wesen) }); };
 
   // ---------- Menschenmengen ----------
   const SCHAR_K = `attribute vec4 skIdx; attribute vec4 skWgt; attribute vec3 aAn; uniform highp sampler2D uBon;
 mat4 pwRow(float r){ int y=int(r); mat4 M=mat4(0.); for(int k=0;k<4;k++){ float w=skWgt[k]; if(w>0.){ int x=int(skIdx[k])*3; vec4 a=texelFetch(uBon,ivec2(x,y),0),b=texelFetch(uBon,ivec2(x+1,y),0),c=texelFetch(uBon,ivec2(x+2,y),0); M+=w*mat4(a.x,b.x,c.x,0.,a.y,b.y,c.y,0.,a.z,b.z,c.z,0.,a.w,b.w,c.w,1.); } } return M; }
 mat4 pwBone(){ mat4 A=pwRow(aAn.x); return aAn.z>0.?A*(1.-aAn.z)+pwRow(aAn.y)*aAn.z:A; }`;
+  /* Nebelwesen: aLa = Phase, Gehstärke, Biss, Zerfall; Beine schwingen gegenläufig, der Leib atmet */
+  const WESEN_K = St.WESEN_K = `attribute vec4 aLa; vec3 pwWesen(vec3 p){ float b=1.-smoothstep(.0,.62,p.y); float s=sin(aLa.x+(p.x>0.?0.:3.14)+p.z*2.6); p.z+=b*s*.34*aLa.y; p.y+=b*max(0.,cos(aLa.x+(p.x>0.?0.:3.14)+p.z*2.6))*.16*aLa.y; p.x+=sin(p.z*1.7+aLa.x*.5)*.05*(1.+aLa.y); p.y+=(1.-b)*sin(aLa.x*.7+p.z)*.03; p.z+=(1.-b)*smoothstep(.1,.9,p.z)*aLa.z*.7; p.y+=(1.-b)*smoothstep(.1,.9,p.z)*aLa.z*.25; p.y*=1.-aLa.w*.85; p.xz*=1.+aLa.w*.4; return p; }`;
   const FPS = 20;
   St.CLIPS = ['steh', 'wacht', 'gehen', 'laufen', 'gehenW', 'laufenW', 'tragen', 'schleppen', 'hieb', 'stoss', 'schuss', 'zauber', 'haemmern', 'pflegen', 'beugen', 'treffer', 'fallen', 'husten', 'reden', 'liegen', 'sitzen'];
   function Schar(g, parent, max, o) {

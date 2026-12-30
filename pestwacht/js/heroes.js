@@ -20,6 +20,7 @@
     const m = PW.RARITY[d.rar].m * (1 + 0.06 * (h.lv - 1)) * (1 + 0.15 * h.star);
     let hp = d.hp * m * (1 + 0.08 * h.tal.zaeh), atk = d.atk * m * (1 + 0.06 * h.tal.kraft), def = d.def * m;
     Object.keys(h.eq).forEach(slot => { const it = h.eq[slot] && S.items.find(x => x.uid === h.eq[slot]); const D = it && PW.ITEM[it.id]; if (D) { hp += D.hp || 0; atk += D.atk || 0; def += D.def || 0; } });
+    if (PW.Herz) { const k = PW.Herz.held(S, id); hp *= k; atk *= k; }
     const lead = 0.03 * h.tal.fuehrung + (d.cls === 'taktiker' ? 0.05 : 0);
     return { id, name: d.name, cls: d.cls, hp: Math.round(hp), atk: Math.round(atk), def: Math.round(def), lead, skill: d.skill.id, cd: d.skill.cd, ranged: d.cls === 'fern' || d.cls === 'alchemist' };
   };
