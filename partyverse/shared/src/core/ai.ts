@@ -1,188 +1,89 @@
-import { Rng } from '../rng';
-import { edgeActive } from '../levels/graph';
-import type { Layout } from '../levels/types';
+import type { Rng } from '../rng';
+import { distance } from '../board/build';
+import type { Board } from '../board/types';
 import { ITEMS } from './items';
-import type { GameCore } from './core';
-import { ALTAR_COST, Action, Difficulty, ItemId, PlayerState } from './types';
+import { crownPrice, isOpen, kindAt, ranking } from './core';
+import type { Answer, Ask, GameState, ItemId } from './types';
 
-/** Kürzeste Schrittzahl von jedem Feld zum Ziel in der aktuellen Faltungsphase (Rückwärtssuche). */
-export function distancesTo(layout: Layout, target: number, phase: number): number[] {
-  const rev: number[][] = layout.nodes.map(() => []);
-  for (const e of layout.edges) if (edgeActive(e, phase)) rev[e.to]?.push(e.from);
-  const d = layout.nodes.map(() => Infinity);
-  d[target] = 0;
-  const q = [target];
-  for (let i = 0; i < q.length; i++) {
-    const n = q[i] as number;
-    for (const f of rev[n] ?? [])
-      if (d[f] === Infinity) {
-        d[f] = (d[n] as number) + 1;
-        q.push(f);
-      }
-  }
-  return d;
+const VAL: Record<string, number> = { blue: 3, red: -3, item: 5, event: 3, lucky: 7, unlucky: -7, vs: 1, villain: -9, bank: 5, chaos: 1, start: 3 };
+
+/** Entfernung zur Krone (oder zum nächsten ungeöffneten Zelt) */
+export function crownDist(s: GameState, b: Board, from: number): number {
+  const goals = s.crown !== null ? [s.crown] : s.tents.filter((t) => !t.empty).map((t) => t.node);
+  return Math.min(999, ...goals.map((g) => distance(b, from, g, (x, y) => isOpen(s, b, x, y))));
 }
-
-/**
- * Entscheidungslogik der Bots. Nutzt NUR öffentliche Informationen (Positionen, Münzen, Gegenstände,
- * Altar-Ort, Brettdaten) – dieselben, die ein Mensch am Bildschirm sieht. Kein Zugriff auf den Würfelzufall,
- * keine Bonusmünzen für höhere Schwierigkeit: Die Stufen unterscheiden sich nur in der Qualität der Entscheidungen.
- */
-export function decide(core: GameCore, id: string, rng: Rng): Action | null {
-  const s = core.state;
-  const me = core.player(id);
-  const level: Difficulty = me.difficulty;
-  const layout = core.layout;
-  const phase = core.effectivePhase();
-  const toAltar = distancesTo(layout, s.altar, phase);
-  const foes = core.players.filter((p) => p.id !== id);
-
-  const landing = (node: number): number => {
-    const n = layout.nodes[node] as Layout['nodes'][number];
-    switch (n.kind) {
-      case 'glimmer':
-        return 3;
-      case 'thorn':
-        return me.mantle ? 0 : -3;
-      case 'item':
-        return me.items.length < 3 ? 2 : 0.5;
-      case 'event':
-        return 0.5;
-      case 'shop':
-        return me.coins >= 6 ? 1.5 : 0;
-      case 'chaos':
-        return leading() ? -1.5 : 1;
-      case 'gate':
-        return -1;
-      default:
-        return 0;
+/** Computergegner: Entscheidung für eine Frage. „easy“ entscheidet oft aus dem Bauch heraus. */
+export function answer(s: GameState, b: Board, ask: Ask, rng: Rng): Answer {
+  const p = s.players[ask.p]!;
+  const dumb = rng.chance(p.difficulty === 'easy' ? 0.5 : p.difficulty === 'normal' ? 0.15 : 0);
+  const rank = ranking(s).filter((x) => x !== p.id);
+  const pick = (i: number): Answer => ({ k: 'pick', i });
+  switch (ask.k) {
+    case 'turn': {
+      const d = crownDist(s, b, p.pos), rich = p.coins >= crownPrice(s, p);
+      const has = (i: ItemId): number => p.items.indexOf(i);
+      const use = (i: ItemId): Answer => ({ k: 'item', i: has(i) });
+      if (p.items.length && !dumb) {
+        if (rich && has('portal') >= 0 && d > 4) return use('portal');
+        if (rich && d <= 10 && d > 5 && has('wunsch') >= 0) return use('wunsch');
+        if (rich && d > 6 && has('dreifach') >= 0) return use('dreifach');
+        if (rich && d > 4 && has('doppel') >= 0) return use('doppel');
+        if (rich && d > 5 && has('brause') >= 0) return use('brause');
+        if (has('schild') >= 0 && !p.shield && p.coins > 14) return use('schild');
+        if (has('glocke') >= 0) return use('glocke');
+        if (has('handschuh') >= 0 && p.coins >= 5 && s.order.some((o) => o !== p.id && s.players[o]!.coins >= 8)) return use('handschuh');
+        if (has('magnet') >= 0 && !rich && d > 12) return use('magnet');
+        if (has('kleber') >= 0) return use('kleber');
+        if (has('falle') >= 0 && !s.traps.some((t) => t.node === p.pos)) return use('falle');
+        if (has('tausch') >= 0 && d > 18) return use('tausch');
+        if (p.items.length >= 3 && has('brause') >= 0) return use('brause');
+        if (p.items.length >= 3 && has('doppel') >= 0) return use('doppel');
+      }
+      // eigener Würfel, wenn die Krone damit eher zu erreichen ist
+      const avgHit = (f: number[]): number => f.filter((x) => x >= d).length / f.length;
+      return { k: 'roll', own: rich && d <= 10 ? avgHit(ask.die) > (11 - d) / 10 : rng.chance(0.3) };
     }
-  };
-  const leading = (): boolean =>
-    foes.every((f) => me.shards > f.shards || (me.shards === f.shards && me.coins >= f.coins));
-  const pass = (node: number): number => (node === s.altar && me.coins >= ALTAR_COST ? 14 : 0);
-  const memo = new Map<number, number>();
-  const best = (node: number, k: number): number => {
-    const key = node * 64 + k;
-    const hit = memo.get(key);
-    if (hit !== undefined) return hit;
-    let v: number;
-    if (k === 0) v = landing(node) + pass(node);
-    else {
-      v = -Infinity;
-      for (const e of layout.edges)
-        if (e.from === node && edgeActive(e, phase))
-          v = Math.max(v, (k > 1 ? pass(e.to) : 0) + best(e.to, k - 1));
-      if (v === -Infinity) v = landing(node);
+    case 'path': {
+      if (dumb) return pick(rng.int(ask.options.length));
+      const want = p.coins + 6 >= crownPrice(s, p);
+      const score = ask.options.map((n, i) => {
+        let v = -ask.cost[i]! * 0.6 - (want ? 1.2 : 0.35) * crownDist(s, b, n);
+        // erwarteter Wert des Zielfelds
+        let c = n, left = ask.left - 1;
+        while (left > 0) { c = b.nodes[c]!.next[0]!; left--; }
+        v += (VAL[kindAt(s, b, c)] ?? 0) * 0.5;
+        return v;
+      });
+      return pick(score.indexOf(Math.max(...score)));
     }
-    memo.set(key, v);
-    return v;
-  };
-
-  const pd = s.pending;
-  if (s.phase === 'decision' && pd && pd.player === id) {
-    switch (pd.kind) {
-      case 'branch': {
-        if (level === 'easy' && rng.chance(0.45)) return { type: 'chooseBranch', node: rng.pick(pd.options) };
-        const depth = Math.min(pd.remaining - 1, level === 'hard' ? 10 : level === 'normal' ? 6 : 2);
-        const wantAltar = me.coins >= ALTAR_COST - (level === 'hard' ? 4 : 0);
-        let bestNode = pd.options[0] as number;
-        let bestScore = -Infinity;
-        for (const o of pd.options) {
-          let v = (pd.remaining > 1 ? pass(o) : 0) + best(o, depth);
-          if (wantAltar) v -= (level === 'easy' ? 0.1 : 0.55) * (toAltar[o] as number);
-          else if (level === 'hard') v += 0.1 * rng.next();
-          v += rng.next() * (level === 'easy' ? 3 : 0.2);
-          if (v > bestScore) {
-            bestScore = v;
-            bestNode = o;
-          }
-        }
-        return { type: 'chooseBranch', node: bestNode };
-      }
-      case 'gate': {
-        if (pd.hasKey) return { type: 'gate', choice: 'key' };
-        if (pd.canPay && (me.coins >= 8 || level === 'easy' || rng.chance(0.4)))
-          return { type: 'gate', choice: 'pay' };
-        return { type: 'gate', choice: 'back' };
-      }
-      case 'altar':
-        return { type: 'altar', buy: true };
-      case 'shop': {
-        const offers = pd.offers
-          .map((it, i) => ({ it, i }))
-          .filter((o) => ITEMS[o.it].cost <= me.coins && me.items.length < 3);
-        if (!offers.length) return { type: 'shopLeave' };
-        const surplus = (c: number): boolean =>
-          me.coins - c >= ALTAR_COST ||
-          (me.coins < ALTAR_COST && me.coins - c >= 0 && rng.chance(level === 'hard' ? 0.5 : 0.35));
-        const prio: ItemId[] = [
-          'zwillingswuerfel',
-          'schutzschild',
-          'praezisionswuerfel',
-          'taschenspiegel',
-          'frostuhr',
-          'phasenmantel',
-          'schluesselfragment',
-          'tauschkristall',
-        ];
-        if (level === 'easy' && rng.chance(0.6)) return { type: 'shopLeave' };
-        const pick = offers
-          .filter((o) => surplus(ITEMS[o.it].cost))
-          .sort((a, b) => prio.indexOf(a.it) - prio.indexOf(b.it))[0];
-        return pick ? { type: 'shopBuy', index: pick.i } : { type: 'shopLeave' };
-      }
+    case 'crown': return pick(1);
+    case 'shop': {
+      const spare = p.coins - (crownDist(s, b, p.pos) < 9 ? crownPrice(s, p) : 0);
+      const ok = ask.offers.map((o, i) => ({ ...o, i })).filter((o) => o.price <= spare);
+      if (!ok.length) return pick(-1);
+      return pick((dumb ? rng.pick(ok) : ok.reduce((x, y) => (ITEMS[y.item].price > ITEMS[x.item].price ? y : x))).i);
+    }
+    case 'ghost': {
+      const T = ask.targets.map((t) => s.players[t]!);
+      const c = T.filter((t) => t.crowns > 0);
+      if (p.coins >= ask.crownCost && c.length && !dumb) return { k: 'ghost', crown: true, target: rank.find((x) => c.some((t) => t.id === x))! };
+      const m = T.filter((t) => t.coins > 0);
+      if (!m.length) return null;
+      return { k: 'ghost', crown: false, target: (dumb ? rng.pick(m) : m.reduce((x, y) => (y.coins > x.coins ? y : x))).id };
+    }
+    case 'target': {
+      if (dumb) return pick(rng.int(ask.targets.length));
+      return pick(ask.targets.indexOf(rank.find((x) => ask.targets.includes(x))!));
+    }
+    case 'number': {
+      const d = crownDist(s, b, p.pos);
+      return pick(d >= 1 && d <= 10 ? d : 10);
+    }
+    case 'station': {
+      const here = crownDist(s, b, p.pos);
+      const ds = ask.to.map((n) => crownDist(s, b, n));
+      const m = Math.min(...ds);
+      return pick(p.coins >= crownPrice(s, p) + 5 && m + 3 < here ? ds.indexOf(m) : -1);
     }
   }
-
-  if (s.phase === 'turn' && s.current === id && !s.rolled) {
-    const item = pickItem(core, me, foes, toAltar, rng, level);
-    if (item) return item;
-    return { type: 'roll' };
-  }
-  return null;
-}
-
-function pickItem(
-  core: GameCore,
-  me: PlayerState,
-  foes: PlayerState[],
-  toAltar: number[],
-  rng: Rng,
-  level: Difficulty,
-): Action | null {
-  if (me.items.length === 0) return null;
-  if (level === 'easy' && !rng.chance(0.35)) return null;
-  const has = (i: ItemId): boolean => me.items.includes(i);
-  const myDist = toAltar[me.position] as number;
-  const richest = foes.filter((f) => f.coins >= 5).sort((a, b) => b.coins - a.coins)[0];
-  const closest = foes
-    .slice()
-    .sort((a, b) => (toAltar[a.position] as number) - (toAltar[b.position] as number))[0];
-  if (has('taschenspiegel') && richest)
-    return { type: 'useItem', item: 'taschenspiegel', target: richest.id };
-  if (
-    has('tauschkristall') &&
-    closest &&
-    me.coins >= ALTAR_COST &&
-    (toAltar[closest.position] as number) + 5 < myDist
-  )
-    return { type: 'useItem', item: 'tauschkristall', target: closest.id };
-  if (has('frostuhr')) {
-    const threat = foes.slice().sort((a, b) => b.shards * 10 + b.coins - (a.shards * 10 + a.coins))[0];
-    if (threat && (threat.coins >= 15 || threat.shards > me.shards))
-      return { type: 'useItem', item: 'frostuhr', target: threat.id };
-  }
-  if (me.diceMode === 'one') {
-    const goal = me.coins >= ALTAR_COST;
-    if (has('zwillingswuerfel') && ((goal && myDist >= 6 && myDist <= 12) || (!goal && rng.chance(0.25))))
-      return { type: 'useItem', item: 'zwillingswuerfel' };
-    if (has('praezisionswuerfel') && ((goal && myDist >= 3 && myDist <= 6) || (!goal && rng.chance(0.3))))
-      return { type: 'useItem', item: 'praezisionswuerfel' };
-  }
-  if (has('schutzschild') && !me.shield && me.coins >= 10) return { type: 'useItem', item: 'schutzschild' };
-  if (has('phasenmantel') && !me.mantle && me.coins >= 12 && rng.chance(0.5))
-    return { type: 'useItem', item: 'phasenmantel' };
-  void core;
-  return null;
 }

@@ -1,13 +1,12 @@
 import type { CharacterId } from '@shared/characters';
 import { isCharacterId } from '@shared/characters';
 
-/** Lokale Speicherung: versioniert, validiert, beschädigungssicher. Es gibt KEINE Konten und keine Cloud – alles bleibt im Browser. */
+/** Lokale Speicherung: versioniert, validiert, beschädigungssicher. Alles bleibt im Browser; die gemeinsame Cloud (anmacha-cloud.js) sichert den Eintrag nur mit Anmeldung. */
 export const SAVE_VERSION = 2;
 const KEY = 'partyverse.save';
 const BACKUP = 'partyverse.save.backup';
 
 export type QualityChoice = 'auto' | 'low' | 'medium' | 'high';
-export type ColorMode = 'standard' | 'protanopia' | 'deuteranopia' | 'tritanopia';
 
 export interface Settings {
   master: number;
@@ -16,12 +15,10 @@ export interface Settings {
   muted: boolean;
   quality: QualityChoice;
   reducedMotion: boolean;
-  highContrast: boolean;
   largeText: boolean;
-  colorMode: ColorMode;
   cameraShake: boolean;
-  touchControls: 'auto' | 'on' | 'off';
-  language: string;
+  /** Tempo der Animationen auf dem Brett */
+  speed: 'normal' | 'fast';
 }
 
 export interface Cosmetics {
@@ -51,19 +48,19 @@ export interface SaveData {
   achievements: Record<string, number>;
   stats: Stats;
   /** Zuletzt gewählte Spieleinstellungen */
-  lastSetup: { layoutId: string; rounds: number; bots: number; difficulty: 'easy' | 'normal' | 'hard' };
+  lastSetup: { board: string; rounds: number; bonus: boolean; humans: number; difficulty: 'easy' | 'normal' | 'hard' };
   seenTutorial: boolean;
 }
 
 export function defaultSave(): SaveData {
   return {
     version: SAVE_VERSION,
-    settings: { master: 0.8, music: 0.6, sfx: 0.9, muted: false, quality: 'auto', reducedMotion: false, highContrast: false, largeText: false, colorMode: 'standard', cameraShake: true, touchControls: 'auto', language: 'de' },
+    settings: { master: 0.8, music: 0.6, sfx: 0.9, muted: false, quality: 'auto', reducedMotion: false, largeText: false, cameraShake: true, speed: 'normal' },
     profile: { name: 'Spieler', character: 'pip' },
     cosmetics: { hat: null, trail: null, dice: 'klassisch' },
     achievements: {},
     stats: { games: 0, wins: 0, minigamesPlayed: 0, minigamesWon: 0, coinsEarned: 0, steps: 0, onlineGames: 0, playSeconds: 0, perWorld: {} },
-    lastSetup: { layoutId: 'prismara-01', rounds: 10, bots: 3, difficulty: 'normal' },
+    lastSetup: { board: 'wurzelwild', rounds: 10, bonus: true, humans: 1, difficulty: 'normal' },
     seenTutorial: false,
   };
 }
@@ -86,12 +83,9 @@ export function sanitize(raw: unknown): SaveData {
     muted: bool(s.muted, false),
     quality: oneOf(s.quality, ['auto', 'low', 'medium', 'high'], 'auto'),
     reducedMotion: bool(s.reducedMotion, false),
-    highContrast: bool(s.highContrast, false),
     largeText: bool(s.largeText, false),
-    colorMode: oneOf(s.colorMode, ['standard', 'protanopia', 'deuteranopia', 'tritanopia'], 'standard'),
     cameraShake: bool(s.cameraShake, true),
-    touchControls: oneOf(s.touchControls, ['auto', 'on', 'off'], 'auto'),
-    language: str(s.language, 'de', 8),
+    speed: oneOf(s.speed, ['normal', 'fast'], 'normal'),
   };
   const p = isObj(raw.profile) ? raw.profile : {};
   // eslint-disable-next-line no-control-regex
@@ -110,9 +104,10 @@ export function sanitize(raw: unknown): SaveData {
   };
   const ls = isObj(raw.lastSetup) ? raw.lastSetup : {};
   const lastSetup = {
-    layoutId: /^[a-z-]+-\d{2}$/.test(str(ls.layoutId, '')) ? str(ls.layoutId, '') : d.lastSetup.layoutId,
-    rounds: Math.round(num(ls.rounds, 10, 1, 30)),
-    bots: Math.round(num(ls.bots, 3, 0, 3)),
+    board: /^[a-z]{3,20}$/.test(str(ls.board, '')) ? str(ls.board, '') : d.lastSetup.board,
+    rounds: Math.round(num(ls.rounds, 10, 5, 30)),
+    bonus: bool(ls.bonus, true),
+    humans: Math.round(num(ls.humans, 1, 1, 4)),
     difficulty: oneOf(ls.difficulty, ['easy', 'normal', 'hard'], 'normal'),
   };
   return { version: SAVE_VERSION, settings, profile, cosmetics, achievements, stats, lastSetup, seenTutorial: bool(raw.seenTutorial, false) };

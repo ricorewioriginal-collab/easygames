@@ -96,7 +96,7 @@ export function createKayKit({ T, G, TOUCH }) {
   const HF = ['long', 'zopf', 'dutt', 'zoepfe', 'bob', 'orig', 'long'], HM = ['orig', 'orig', 'zopf', 'orig', 'orig', 'long'];
   function qchar(id, o = {}) {
     const root = new T.Group(), P = { root, id, q: true, ready: false, mixer: null, act: {}, cur: '', want: 'Idle_A', once: null, swing: 0, bones: {}, speed: 1 };
-    if (o.vf) VF.dress(P, o.vf, { h: o.h || 1.7, deco: o.vfDeco && ((wear, V, cape) => o.vfDeco(wear, QS.ACC, cape, V)) });
+    if (o.vf) VF.dress(P, o.vf, { h: o.h || 1.7, pal: o.vfPal, deco: o.vfDeco && ((wear, V, cape) => o.vfDeco(wear, QS.ACC, cape, V)) });
     qrload().then(g => {
       const c = skClone(g.scene), tint = o.tint, pl = o.pal || {};
       if (!qH) { g.scene.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g.scene); qH = Math.max(.5, b.max.y - b.min.y); }
@@ -324,5 +324,5 @@ export function createKayKit({ T, G, TOUCH }) {
   function hideQ(q) { for (const [im, i] of q._h || []) { im.setMatrixAt(i, Z4); im.instanceMatrix.needsUpdate = true; } }
   const warm = () => { load('anim'); props(); };
   const heightOf = k => PH[k];
-  return { setSwap: fn => { swap = fn; }, setMat: fn => { matHook = fn; }, char, beast, sfig, heightOf, play, once, loop, drive, walk, ko, update, prop, place, hideQ, warm, load, get live() { return LIVE.size; } };
+  return { named: n => NAMED.some(q => q[0].test(n)), setSwap: fn => { swap = fn; }, setMat: fn => { matHook = fn; }, char, beast, sfig, heightOf, play, once, loop, drive, walk, ko, update, prop, place, hideQ, warm, load, get live() { return LIVE.size; } };
 }

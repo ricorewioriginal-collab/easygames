@@ -159,36 +159,40 @@
    "trailer": null
   },
   {
-   "id": "ricoville",
-   "title": "RicoVille – Deine Stadt lebt!",
-   "desc": "Gemütliches 3D-Städtebauspiel in Iso-Ansicht: Straßen ziehen, Häuser bauen, Einwohner anlocken, Felder bestellen, Waren herstellen, Läden beliefern und Miete kassieren. Fabriken, Bahnhof, Hafen und Flughafen, Rathaus-Ausbau, neue Gebiete, über 80 Aufgaben mit Stadtgeschichte, Tages- und Wochenziele. Jahreszeiten, Wetter, Tag und Nacht mit leuchtenden Fenstern. Modi Nostalgisch, Entspannt und Kreativ; Handy und PC, offline spielbar, optionaler Google-Spielstand.",
-   "icon": "🏡",
-   "img": "ricoville/card.svg",
-   "bg": "linear-gradient(145deg,#2f7fd1,#55b86a 55%,#ffd36b)",
-   "glow": "rgba(255,211,107,.5)",
-   "path": "ricoville/",
-   "modes": {},
-   "multiplayer": false,
+   "id": "lumenau",
+   "title": "Lumenau – Stadt am Licht",
+   "desc": "Bring das Licht zurück an die Küste: großes 3D-Städtebauspiel mit Geschichte in 8 Kapiteln, 17 Filmszenen und einem Leuchtturm, der auf dich wartet. Baue über 150 Gebäude, bestelle Felder, halte Tiere, beliefere Läden, erfülle Kundenaufträge und vervollständige 16 Sammlungen. 🌐 Online in Echtzeit: Freunde per Link oder Code besuchen, aushelfen, beschenken, Filialen eröffnen und zusammen Laternen jagen. Jahreszeiten, Wetter, Tag und Nacht. Handy, PC, TV und Controller, offline spielbar.",
+   "icon": "🗼",
+   "img": "lumenau/card.jpg",
+   "bg": "linear-gradient(145deg,#24386f,#e0715c 58%,#ffd97a)",
+   "glow": "rgba(255,196,92,.5)",
+   "path": "lumenau/",
+   "modes": {
+    "online": true
+   },
+   "multiplayer": true,
    "guide": {
-    "anleitung": "RicoVille ist ein gemütliches Städtebauspiel in 3D. Du startest mit einem kleinen Rathaus, ein paar Straßen und zwei Äckern. Baue Häuser an Straßen, damit Einwohner einziehen, und kassiere ihre Miete. Wie viele Menschen in der Stadt leben dürfen, bestimmen Gemeinschaftsgebäude wie Rathaus, Schule oder Feuerwache. Auf Äckern säst und erntest du Feldfrüchte, Produktionsgebäude wie Mühle oder Molkerei machen daraus Waren, und Läden verkaufen diese Waren an deine Einwohner. Baustellen größerer Gebäude brauchen Baumaterial wie Bretter, Ziegel, Stahl oder Glas. Mit Erfahrung steigst du auf und schaltest neue Gebäude frei, mit Münzen und Einwohnern erschließt du neue Gebiete. Die Bürgermeisterin und weitere Bewohner führen dich mit über 80 Aufgaben durch die Stadtgeschichte, dazu gibt es Tages- und Wochenziele. Nostalgisch spielt mit Energie wie früher, Entspannt ohne Energie und mit halben Zeiten, im Kreativ-Sandkasten baust du frei auf einem eigenen Speicherplatz. Die Stadt wird lokal gespeichert, optional mit Google auf allen Geräten. NEU: Die Stadt folgt den echten Jahreszeiten (Frühlingsblüten, Herbstlaub, Schnee im Winter), zeitweise regnet oder schneit es, und nachts leuchten Fenster und Laternen. Das Baumenü zeigt jedes Gebäude als kleines 3D-Bild, dazu gibt es moderne Deko wie Windrad, Solarfeld, E-Ladesäule und E-Roller-Station.",
+    "anleitung": "In Lumenau ist vor dreißig Jahren das Große Licht erloschen. Du erbst das Bürgermeisteramt und bringst Stadt und Leuchtturm wieder zum Leben. Baue Häuser an Straßen, kassiere Miete, säe und ernte, stelle Waren her und beliefere Geschäfte. Beim Einsammeln springen Münzen, Sterne und Fundstücke heraus: Fahre schnell darüber, dann wächst der Lichtrausch-Bonus. Die Geschichte läuft über 8 Kapitel mit 17 Filmszenen, dazu kommen Nebenaufgaben, Kundenaufträge, 16 Sammlungen, Stadtmomente, Tages- und Wochenziele. 🌐 Online: Öffne unter „Freunde“ deine Stadt und schick Link oder Code weiter. Freunde kommen in Echtzeit vorbei, helfen aus, schenken Waren, eröffnen Filialen und jagen mit dir Laternen, ganz ohne Konto. Nostalgisch spielt mit Energie, Entspannt ohne, im Kreativ-Sandkasten baust du frei. Städte aus dem Vorgänger RicoVille werden übernommen.",
     "steuerung": [
-     "Smartphone und Tablet: Ziehen verschiebt die Karte, zwei Finger zoomen. Gebäude antippen kassiert, beliefert oder öffnet das Fenster. Beim Bauen erst den Platz antippen, dann mit ✓ bestätigen.",
-     "PC: Maus ziehen verschiebt, Mausrad zoomt, Klick baut oder öffnet. WASD/Pfeile verschieben, Q/E drehen die Ansicht, R dreht das Gebäude, B Baumenü, T Straßenmodus, Esc bricht ab."
+     "Smartphone und Tablet: Ein Finger schiebt, zwei Finger zoomen, Tippen wählt. Beim Bauen den Platz antippen und bestätigen.",
+     "PC: Maus ziehen schiebt, Mausrad zoomt, Klick wählt. B Bauen, T Straße, L Aufgaben, O Aufträge, C alles einsammeln, M Befehlsmenü, Q/E drehen, R Gebäude drehen, F Vollbild, Esc zurück.",
+     "TV-Fernbedienung und Tastatur: Pfeile bewegen das Zielkreuz, OK/Enter wählt, auf freiem Boden öffnet es das Befehlsmenü.",
+     "Controller: Stick bewegt, A wählt, B zurück, X sammelt alles ein, Y dreht, LB/RB zoomen, Start öffnet das Befehlsmenü."
     ],
     "tipps": [
-     "Häuser brauchen eine Straße direkt daneben, sonst zieht niemand ein.",
-     "Bäume, Parks und Brunnen in der Nähe erhöhen die Miete.",
-     "Läden verkaufen nur, wenn sie beliefert sind: halte im Lager immer etwas Ware bereit.",
-     "Wird der Platz knapp, bau ein Lagerhaus oder erschließe ein neues Gebiet.",
-     "Wetter und Jahreszeiten sind nur Optik und lassen sich in den Einstellungen abschalten; auf Grafik „Niedrig“ fallen Regen und Schnee weg, das schont den Akku."
+     "Folge der Geschichte: Kapitel 1 führt dich durch alle Grundlagen und zahlt gut.",
+     "Erhöhe zuerst die Einwohnergrenze mit Schule, Polizei und Feuerwache.",
+     "Sammle erst, wenn viel fertig ist – ein langer Lichtrausch gibt den größten Bonus.",
+     "Kunden am Schwarzen Brett zahlen mehr als der Wochenmarkt.",
+     "Hebe Bretter, Ziegel, Stahl und Glas für den Leuchtturm auf."
     ]
    },
-   "size": 789511,
-   "files": 12,
+   "size": 1913086,
+   "files": 13,
    "offline": true,
    "cloud": {
-    "game": "ricoville",
-    "prefix": "ricoville.save,ricoville.profile"
+    "game": "lumenau",
+    "prefix": "lumenau.save,lumenau.profile"
    },
    "trailer": null
   },
@@ -569,7 +573,7 @@
      "Zum Nachplappern braucht das Spiel das Mikrofon. Die Aufnahme bleibt auf deinem Gerät."
     ]
    },
-   "size": 30764781,
+   "size": 30590708,
    "files": 108,
    "offline": true,
    "cloud": {
@@ -686,8 +690,8 @@
      "Heiltränke gibt es im Laden gegen Rissplitter."
     ]
    },
-   "size": 119568260,
-   "files": 918,
+   "size": 137892326,
+   "files": 930,
    "offline": true,
    "cloud": {
     "game": "zotik2",
@@ -1024,8 +1028,8 @@
      "Alle zehn Erinnerungssplitter führen zum wahren Ende."
     ]
    },
-   "size": 66346644,
-   "files": 275,
+   "size": 66394952,
+   "files": 277,
    "offline": true,
    "cloud": {
     "game": "quest-rpg",
@@ -1734,8 +1738,8 @@
   },
   {
    "id": "easyclash",
-   "title": "EASYCLASH – Das Turnier aller Helden",
-   "desc": "Modernes 3D-Prügelspiel mit 69 Helden aus 18 easygames – von Rico, Marco und Andrew, Zotik, Jannis, den Sumo-Stars und Hopsis über KIKO, Krawallvögel, Kart- und Urwaldlager-Stars bis zu Ulk-Kämpfern wie Kampf-Würstchen und Klopapier-Ninja. Vier Knöpfe für Fäuste und Füße, Richtung + Knopf, Ketten, Seitschritt, Würfe, Aushebler mit Luft-Kombos, Spezialangriff je Figur und das Finale. Arcade, Versus zu zweit, Gegen CPU, Training und 🌐 Online & Handys als Controller.",
+   "title": "EASYCLASH – Kampf der Welten",
+   "desc": "3D-Kampfspiel mit 122 Figuren aus allen easygames und 21 Welten. Fliegen, Energiestrahlen, Verwandlungen, zerstörbare Hindernisse und eine Kamera, die du rundherum drehst. Dazu Wrestling mit Schiedsrichter, Pin und Klappstuhl unter dem Ring sowie eine Fantasy-Reise durch sieben magische Welten. Arcade, Versus zu zweit, Gegen CPU, Training und 🌐 Online & Handys als Controller.",
    "icon": "🥊",
    "img": "easyclash/card.jpg",
    "bg": "linear-gradient(145deg,#ff3d6e,#3a0f2a 55%,#ffc83d)",
@@ -1749,21 +1753,22 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "EASYCLASH ist ein 3D-Prügelspiel mit den Helden aus den easygames. Zwei Kämpfer stehen in einer runden Arena mit Wand; wer zuerst die Lebensleiste des anderen leert, gewinnt die Runde, wer zuerst 2 Runden holt, den Kampf. Vier Knöpfe wie bei den großen 3D-Prüglern: 1 linke Faust, 2 rechte Faust, 3 linkes Bein, 4 rechtes Bein – mit einer Richtung wird daraus ein anderer Angriff (alle in der Befehlsliste im Pausenmenü). Ketten: 1,2 · 1,2,4 · 1,2,1 · 2,2 · 3,4. Unten-vor + 2 ist der Aufwärtshaken für Luft-Kombos, vor + 2 an der Wand lässt den Gegner kleben, unten + 4 ist ein Feger. Ducken lässt hohe Angriffe drübergehen. Blocken mit zurück oder dem Block-Knopf: stehend hoch und mittel, geduckt tief. Mit dem Stick läufst du frei in alle Richtungen: vor/zurück zum Gegner, hoch/runter seitwärts im Kreis um ihn herum; kurz antippen ist ein schneller Seitschritt, gegen den gerade Angriffe danebengehen. Ducken mit unten-zurück oder unten-vor. Würfe gehen durch jeden Block und lassen sich mit Wurf befreien. Jede Figur hat einen eigenen Spezialangriff (Energiestoß, Sturmangriff, Wirbel, Sturzflug, Himmelsfaust oder Bodenbeben). Unter 25 % Leben glühst du vor Wut und hast einmal pro Runde das Finale. Modi: 🏆 Arcade (8 Gegner, Punkte für die Rangliste), ⚔️ Versus zu zweit, 🤖 Gegen CPU (3 Stärken), 🥊 Training und 🌐 Online & Handys (der große Bildschirm zeigt den Kampf, zwei Handys sind die Controller).",
+    "anleitung": "EASYCLASH ist ein 3D-Kampfspiel mit 122 Figuren aus den easygames. Du kämpfst frei in alle Richtungen, am Boden und in der Luft, in 21 Welten mit zerstörbaren Hindernissen. Leicht und Schwer schlagen, Spezial und Ultimate brauchen Energie, und mit voller lila Leiste verwandelst du dich. Modi: 🏆 Arcade (8 Gegner und ein Endgegner), 🤼 Wrestling (Ring, Schiedsrichter, Pin und Gegenstände unter dem Ring), 🐉 Fantasy-Reise (7 magische Welten mit Runen und Wächtern), ⚔️ Versus zu zweit, 🤖 Gegen CPU (5 Stärken), 🥊 Training und 🌐 Online & Handys: Mitspieler kommen per Link oder Code von überall dazu, auf dem eigenen Bildschirm oder mit dem Handy als Controller.",
     "steuerung": [
-     "Tastatur Spieler 1: WASD bewegen, U = 1, I = 2, J = 3, K = 4, O Wurf, L Spezial, Leertaste Finale, H Block, Esc/P Pause.",
-     "Tastatur Spieler 2 (Versus): Pfeile bewegen, Ziffernblock 7 = 1, 8 = 2, 4 = 3, 5 = 4, 9 Wurf, 6 Spezial, 0 Finale, Ziffernblock-Komma Block. Ohne Ziffernblock: Komma = 1, Punkt = 2, M = 3, N = 4, „/“ Spezial, Enter Finale, Shift rechts Block.",
-     "Gamecontroller: Stick/Steuerkreuz bewegen, X = 1, Y = 2, A = 3, B = 4, LB Wurf, RB Spezial, RT Finale, LT Block, Start Pause – zwei Controller für zwei Spieler.",
-     "Touch: linker Daumen auf den Stick, rechts die Knöpfe; online ist das Handy der Controller."
+     "Tastatur Spieler 1: WASD bewegen, J Leicht, K Schwer, Leertaste Sprung (zweimal: fliegen), Umschalt Dash, L Energie, U Spezial oder Griff, I Ultimate, H Block, Esc Pause.",
+     "Tastatur Spieler 2: Pfeiltasten, Komma Leicht, Punkt Schwer, M Sprung, N Dash, Minus Energie, 8 Spezial, 9 Ultimate, rechte Umschalttaste Block; oder der Ziffernblock.",
+     "Controller: linker Stick bewegen, X Leicht, Y Schwer, A Sprung, B Dash, RB Energie, LB Spezial oder Griff, RT Ultimate, LT Block, rechter Stick Kamera, Start Pause.",
+     "Touch: links bewegen, rechts die Knöpfe, in der Mitte ziehen dreht die Kamera. Maus: ziehen dreht, Mausrad zoomt."
     ],
     "tipps": [
-     "Gegen Kombos: zurück halten blockt – aber gegen Feger musst du ducken.",
-     "Nach einem geblockten Aushebler ist der Gegner offen: sofort zurückschlagen!",
-     "Spar dir das Finale für den Moment auf, in dem der Gegner einen Fehler macht."
+     "Vor und Schwer hebelt den Gegner aus, Dash jagt hinterher.",
+     "Block im Moment des Treffers wehrt ab. Block, während du getroffen wirst, tauscht dich hinter den Gegner.",
+     "Halte Energie gedrückt, wenn der Gegner am Boden liegt: Aufladen und Verwandeln.",
+     "Im Wrestling erst werfen, dann pinnen. Unter dem Ring liegen Stühle, Tische und mehr."
     ]
    },
-   "size": 213203,
-   "files": 11,
+   "size": 90324264,
+   "files": 492,
    "offline": true,
    "cloud": {
     "game": "easyclash",
@@ -2249,7 +2254,7 @@
      "Die Ziellinie zeigt nur den geölten Teil – wo der Hook greift, musst du selbst einschätzen (oder in den Optionen die lange Ziellinie einschalten)."
     ]
    },
-   "size": 138936,
+   "size": 138921,
    "files": 9,
    "offline": true,
    "cloud": {
@@ -2397,7 +2402,7 @@
      "An der Steilwand zählt Tempo: voll anlaufen, kurz vor der Wand springen."
     ]
    },
-   "size": 17221178,
+   "size": 17221163,
    "files": 269,
    "offline": true,
    "cloud": {
@@ -2574,7 +2579,7 @@
   {
    "id": "partyverse",
    "title": "PARTYVERSE",
-   "desc": "3D-Brett-Partyspiel: 5 Welten, 50 Bretter, 22 Minispiele, 8 Figuren. Gegen Bots, lokal zu viert oder online mit Freunden per Raumcode. Handy und PC.",
+   "desc": "Die große Brettspiel-Party in 3D: 6 Welten mit eigenen Regeln, 27 Minispiele, 8 Figuren mit eigenem Würfel, Gefährten, Läden, Bosskampf und Bonuskronen. Allein gegen Computergegner, bis zu viert an einem Gerät oder online mit Handys und TV per Link und Raumcode.",
    "icon": "🎲",
    "img": "partyverse/card.jpg",
    "bg": "linear-gradient(145deg,#2a1a8a,#ff3e9d 55%,#2de2e6)",
@@ -2586,21 +2591,23 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "3D-Brett-Partyspiel: Jede Runde würfelt jeder, zieht Feld für Feld und wählt an Weggabelungen den Weg. Glimmer sind die Währung; am Chrono-Altar kostet ein Siegpunkt-Splitter 20 Glimmer. Nach jeder Runde spielen alle ein Minispiel (22 Stück), die Besten bekommen Glimmer. Wer nach der letzten Runde (inkl. Bonus-Splitter) die meisten Splitter hat, gewinnt. Modi: gegen Bots, lokal auf einem Gerät (2 bis 4), online per QR-Code/Text-Code.",
+    "anleitung": "Brettspiel-Party in 3D: Alle würfeln reihum, laufen über eine von sechs Welten und sammeln Glimmer. Für 20 Glimmer gibt es eine Krone. Nach jeder Runde treten alle in einem von 27 Minispielen an. Wer am Ende mit Bonuskronen die meisten Kronen hat, gewinnt. Allein gegen Computergegner, bis zu viert an einem Gerät oder online per Link, Code und QR-Code, auch mit TV und Handys.",
     "steuerung": [
-     "PC: Würfeln mit Leertaste oder Enter (Würfel mit „Stopp!“ anhalten); Weg per Knopf oder Feld anklicken; Kamera ziehen = drehen, Mausrad oder Q/E = Zoom; Esc = Pausemenü bzw. zurück. Spieltasten frei belegbar unter Optionen → ⌨️ Tastatur.",
-     "Gamecontroller: Steuerkreuz/linker Stick wählen und laufen, A bestätigen/würfeln, B zurück, X Aktion B, LB/RB Zoom, rechter Stick Zeiger, Start Pausemenü; Symbole (Xbox, PlayStation, Switch) und Belegung unter Optionen → 🎮 Controller.",
-     "Touch: Knöpfe und Felder antippen; Wischen = Kamera drehen, Zwei-Finger = Zoom; Minispiele mit virtuellem Stick und Knöpfen A/B bzw. Antippen.",
-     "Minispiele: WASD/Pfeile, Leertaste/Enter = A, Umschalt/X = B, Zielspiele auch mit Maus oder rechtem Stick; die Anleitung erscheint vor jedem Minispiel.",
-     "Online: im Menü „🌐 Online mit Freunden“ einen Raum eröffnen und Code, Link oder QR-Code teilen; Freunde treten von jedem Gerät bei."
+     "Überall gleich: Stick zum Laufen und Wählen, A und B für Aktionen.",
+     "PC: WASD oder Pfeile, Leertaste oder Enter = A, Umschalt oder E = B, Esc = Pause.",
+     "Touch: Knöpfe antippen; in Minispielen erscheinen Stick, A und B.",
+     "Gamecontroller: linker Stick oder Steuerkreuz, A, B, Start = Pause.",
+     "Zu zweit an einer Tastatur: WASD mit Leertaste und Pfeile mit Enter.",
+     "Online: „🌐 Online & Handys“ öffnen, Raum eröffnen und Code, Link oder QR-Code teilen."
     ],
     "tipps": [
-     "Bei Mautbrücken zahlst du 3 Glimmer oder ein Schlüsselfragment.",
-     "Auf manchen Brettern erscheinen und verschwinden Wege je Runde (gestrichelt): vorausplanen."
+     "Behalte 20 Glimmer, wenn die Krone in der Nähe ist.",
+     "Jede Figur hat einen eigenen Würfel: Brumm würfelt sicher, Zapp riskant.",
+     "Jede Welt hat ihre eigene Regel. Schau vor dem Zug auf die Karte."
     ]
    },
-   "size": 1428252,
-   "files": 47,
+   "size": 30184998,
+   "files": 120,
    "offline": true,
    "cloud": {
     "game": "partyverse",
@@ -2994,7 +3001,7 @@
      "Gekämpft wird nur in der Kampfarena und auf der Wald-Insel (das Waldtor im alten Verbotenen Wald bringt dich hin)."
     ]
    },
-   "size": 10249390,
+   "size": 10249385,
    "files": 166,
    "offline": true,
    "cloud": {

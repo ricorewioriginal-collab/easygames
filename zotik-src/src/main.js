@@ -786,19 +786,11 @@ const CAST_KK={mira:['ad_ma',/Hat/,{r:'staff'},{hair:0x4a86f0,top:0xc8d8ff,top2:
 /* Sketchfab-Figuren (CC-BY, models/sf/) für Gäste und Märchen-Rollen: Modell, Höhe, Farbton-Drehung */
 const SF_CAST={kael:['rogue',1.78,0],toren:['ritter',1.86,0],mirael:['anime',1.62,.9],eryn:['anime',1.6,-1.6],aera:['anime',1.58,2.4],
   garrik:['ritter',1.9,.5],little:['ritter',2,-.4],stella:['anime',1.6,-.5],dame:['anime',1.62,1.7],schatzmeister:['rogue',1.72,1.3]};
-/* Gefährten als Anime-Modelle nach Master Sheet (models/vf, vfig.js); Wert: Zubehör am neuen Modell */
-const vfMat=c=>new T.MeshToonMaterial({color:c,gradientMap:TOONG});
-const VF_CAST={mira:(w,A,cape)=>w('chest',cape(0x22336e,0x4a86f0,.95,.34),[0,.1,-.11]),   // blauer Umhang mit Mondstreifen
-  lyra:(w,A,cape)=>w('chest',cape(0xece6f4,0x6a2aa8,1.05,.36),[0,.1,-.11]),   // langer weißer Mantel mit Lila
-  nia:()=>{},rovan:(w,A,cape)=>w('chest',cape(0x2a3a5a,0x7a4a2a,.85,.38),[0,.12,-.12]),
-  prof:w=>{const g=new T.Group(),bm=vfMat(0xf2f2f2),gm=vfMat(0x8a5a2a),lm=new T.MeshBasicMaterial({color:0x6ad8ff});   // weißer Bart, Schutzbrille auf der Stirn
-    const b=new T.Mesh(new T.SphereGeometry(.075,12,10),bm);b.scale.set(1,1.1,.6);b.position.set(0,.0,.07);g.add(b);
-    const mu=new T.Mesh(new T.SphereGeometry(.04,10,8),bm);mu.scale.set(1.6,.5,.6);mu.position.set(0,.045,.1);g.add(mu);
-    for(const x of[-.045,.045]){const r=new T.Mesh(new T.TorusGeometry(.03,.012,8,16),gm);r.position.set(x,.165,.1);g.add(r);const l=new T.Mesh(new T.CircleGeometry(.026,14),lm);l.position.set(x,.165,.104);g.add(l)}
-    const band=new T.Mesh(new T.TorusGeometry(.115,.01,6,24),gm);band.rotation.x=Math.PI/2;band.position.set(0,.165,.0);band.scale.set(1,1.05,1);g.add(band);w('head',g,[0,0,0])}};
+/* Gefährten nach Master Sheet (models/vf, vfig.js, tools/zotik-figuren); Kleidung, Umhang und Ausrüstung stecken im Modell */
+const VF_CAST={mira:1,lyra:1,nia:1,rovan:1,prof:1};
 const sfCast=id=>{const c=SF_CAST[id];if(!c)return null;const P=KK.sfig(c[0],{h:c[1],hue:c[2]});return{root:P.root,kk:P}};
 function kkCast(id){if(SF_CAST[id])return sfCast(id);const c=CAST_KK[id]||CAST_KK.rovan,g=c[3]?null:GLOOK[id],pal=c[3]||{hair:g.hair,top:g.cloth,top2:g.cape||g.cloth2,pants:g.cloth2,eye:g.eye};
-  const P=KK.char(c[0],{h:c[4]||1.66*(g&&g.sc||1),hide:c[1],pal,...c[2],...(VF_CAST[id]&&!/[?&]novf/.test(location.search)?{vf:id,vfDeco:VF_CAST[id]}:{})});return{root:P.root,kk:P}}
+  const P=KK.char(c[0],{h:c[4]||1.66*(g&&g.sc||1),hide:c[1],pal,...c[2],...(VF_CAST[id]&&!/[?&]novf/.test(location.search)?{vf:id,vfDeco:null}:{})});return{root:P.root,kk:P}}
 function makeVillager(o){
   // Stilisierte Figuren passend zu Zotik: großer Kopf mit Augen, Brauen, Mund und Wangen, Frisuren, Gürtel, Stiefel
   const root=new T.Group(),body=new T.Group();root.add(body);
@@ -3901,7 +3893,14 @@ const ADVT={2:'Im Wald kreisen die Wölfe – lass sie zu dir kommen, dann triff
 function folkNpc(name,v={},w={}){const FEM=new Set(['Elwen','Sari','Sela','Lotte','Amani','Perla','Ysa','Brisa','Zinna','Vael','Nyx','Sora','Eryn','Mina','Greta','Lina','Mara','Tilda','Lumi','Samira','Maris','Hilde','Nella','Sille','Iris','Marla','Wenke','Glimma','Nerea','Brenna','Veyra','Stella','Nuri']);if(CAST_KK[name.toLowerCase()]||SF_CAST[name.toLowerCase()])return kkCast(name.toLowerCase());const FOLK={f:[['ad_ma',/Hat|Cape/],['ad_ro',/Cape/],['ad_rh',/Mask|Cape/],['ad_ma',/Hat/]],m:[['ad_kn',/Helmet|Visor|Cape/],['ad_ba',/BearHat/],['ad_ra',/Quiver|Cape/],['ad_ba',/^$/],['ad_ra',/Quiver/]]};const f=v.g==='f'||(v.g!=='m'&&(FEM.has(name)||/in$/.test(name)||(!v.beard&&!v.bald&&[1,2,3].includes(v.hs)))),L=!f&&v.beard?FOLK.m.filter(q=>q[0]==='ad_ba'):FOLK[f?'f':'m'],h=[...name].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0,q=L[h%L.length],kid=(v.sc||1)<.75;
   const o={h:kid?1.1:1.62*(v.sc||1)*(f?.96:1),hide:w.hideX?new RegExp(q[1].source+'|'+w.hideX):q[1],r:w.r,l:w.l,v,name};
   if(w.pal)o.pal={hair:v.hair||0x5a3a22,top:v.cloth||0x8a7a6a,top2:v.cape||v.cloth2||0x5a4a3a,pants:v.cloth2||0x4a3a2a,...(v.skin?{skin:v.skin}:{})};else{o.tint=v.cloth||0xffffff;o.tk=.22}
+  if(!w.hideX&&!w.r&&!w.l&&!w.alt&&!(v.skin&&v.skin<0x303030)&&!/[?&]novf/.test(location.search)){const vk=volkTyp(name,v,f,h);if(vk){o.vf=vk;o.vfPal=volkFarben(v,h,o.pal)}}
   const P=KK.char(q[0],o);return{root:P.root,kk:P}}
+/* Dorfbewohner aus dem Figuren-Baukasten (models/vf/vk_*.glb, tools/zotik-figuren/volk.py), eingefärbt nach ihrer Kleidung. Benannte Märchenfiguren behalten vorerst ihr eigenes Aussehen (KK.named). */
+function volkTyp(name,v,f,h){if(KK.named(name))return null;
+  if(f)return 'vk_f'+(v.hood?4:v.apron!=null||v.hat?1:[1,2,3,4,2][h%5]);
+  if(v.hood)return 'vk_m4';if(v.apron!=null||v.bald)return 'vk_m2';if(v.hat&&v.beard)return 'vk_m5';if(v.beard)return h%3?'vk_m2':'vk_m5';if(v.cape)return 'vk_m3';return 'vk_m'+[1,3,1,4][h%4]}
+function volkFarben(v,h,pal){const VHAUT=[0xfadcc4,0xf4cdac,0xecbb92,0xd9a27a,0xb07c58],VBORTE=[0xe8c868,0xd8a050,0xc8d0e0,0xe0b080],C=(c,k)=>new T.Color(c).multiplyScalar(k).getHex(),top=v.cloth||0x8a7a6a,un=v.cloth2||0x5a4a3a;
+  return{skin:v.skin||VHAUT[(h>>>3)%5],hair:v.hair||(v.beard&&h%2?0xe0dcd4:[0x5a3a22,0x2a1c16,0x8a4a2a,0xd9b060,0x6a4128][(h>>>6)%5]),top,top2:(h>>>9)%2?0xe9dfcb:v.cape||0xd8c8a8,pants:C(un,1.25),trim:VBORTE[(h>>>11)%4]}}
 function advCamp(n){const p=(()=>{for(let t=0;t<60;t++){const z=-14-t*1.7,x=(WLD.path?WLD.path(z):0)+(t%2?11:-11)+(Math.random()-.5)*4;if(!blocked(x,z)&&colFree(x,z,4)&&!blocked(x+3,z)&&!blocked(x-3,z)&&natFree(x,z,3))return[x,z]}return null})();if(!p)return;
   const [cx,cz]=p,y=hgt(cx,cz),f=new T.Group();f.position.set(cx,y,cz);
   for(let i=0;i<4;i++){const l=mk(G.cyl0,M(0x5a3a22,{r:.9}),0,.1,0,.09,.8,.09);l.rotation.set(Math.PI/2,i*.8,0);l.position.y=.1;f.add(l)}

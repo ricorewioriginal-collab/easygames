@@ -1,350 +1,374 @@
 {
-  "id": "partyverse",
-  "handbuch": [
-    {
-      "t": "Ziel des Spiels",
-      "p": [
-        "PARTYVERSE ist ein 3D-Brett-Partyspiel für 2 bis 4 Spieler. Ihr würfelt, zieht über eines von 50 Brettern in 5 Welten, sammelt Glimmer (✦) und kauft dafür am Chrono-Altar Siegpunkt-Splitter (◈). Nach jeder Runde spielen alle ein Minispiel um Glimmer.",
-        "Wer nach der letzten Runde – inklusive der Bonus-Splitter – die meisten Splitter hat, gewinnt. Bei Gleichstand entscheiden die Glimmer, dann die gewonnenen Minispiele, dann die Zugreihenfolge."
-      ]
-    },
-    {
-      "t": "Hauptmenü und Spiel einrichten",
-      "list": [
-        "Gegen Bots spielen, Lokal zu zweit bis viert (ein Gerät, Hot-Seat) und 🌐 Online mit Freunden.",
-        "Dazu Kosmetik, Erfolge, Anleitung, Optionen und Credits.",
-        "Einrichtung: Spieler hinzufügen oder entfernen, je Platz Mensch oder Bot (leicht, mittel, schwer), Name und Figur. Mindestens ein Mensch muss mitspielen, die Namen müssen unterschiedlich sein.",
-        "Brett: eines der 50 Bretter. Beim Wählen wird die empfohlene Rundenzahl eingestellt; du kannst sie zwischen 5 und 30 ändern.",
-        "8 Figuren: Pip (Hüpfknäuel), Brumm (Moosgolem), Lumi (Laternenqualle), Zapp (Blitzfuchs), Mokka, Quirl, Flora und Vex. Die Figuren unterscheiden sich nur im Aussehen."
-      ]
-    },
-    {
-      "t": "Ablauf einer Runde",
-      "steps": [
-        "Zu Beginn der Partie wird die Zugreihenfolge ausgewürfelt. Jeder startet mit 10 Glimmer.",
-        "Wer dran ist, kann vor dem Würfeln einen Gegenstand einsetzen (höchstens 3 im Gepäck).",
-        "Würfeln: Der Würfel dreht sich, bis du „✋ Stopp!“ drückst. Du ziehst 1 bis 6 Felder weit und wählst an Abzweigungen den Weg.",
-        "Überholen: Ziehst du an einem Gegner vorbei, schnappst du dir 1 Glimmer. Rempler: Landest du auf seinem Feld, bekommst du 2 Glimmer.",
-        "Chrono-Altar: Betrittst du ihn – auch im Vorbeilaufen – und hast mindestens 20 Glimmer, kannst du einen Splitter kaufen. Danach springt der Altar an einen neuen Ort. Oben zeigt die Anzeige, wie weit der Altar entfernt ist.",
-        "Das Feld, auf dem du stehen bleibst, wirkt.",
-        "Haben alle gezogen, spielen alle ein Minispiel. Dann beginnt die nächste Runde."
-      ]
-    },
-    {
-      "t": "Die Felder",
-      "list": [
-        "Start: kein Effekt.",
-        "Glimmer-Feld: +3 Glimmer (im Endspurt +6).",
-        "Dornenfeld: −3 Glimmer (im Endspurt −6); der Phasenmantel schützt.",
-        "Ereignisfeld: ein zufälliges Ereignis.",
-        "Gegenstandsfeld: ein zufälliger Gegenstand (bei vollem Gepäck stattdessen 4 Glimmer).",
-        "Laden: Hier musst du anhalten; drei zufällige Gegenstände stehen zum Kauf.",
-        "Portal: teleportiert dich zum Partner-Portal.",
-        "Mautbrücke (Dornentor): 3 Glimmer zahlen, ein Schlüsselfragment nutzen oder umkehren. Ohne beides bleibt sie zu.",
-        "Chaos-Feld: Platztausch mit einem zufälligen Mitspieler; Phasenmantel und Schutzschild verhindern das.",
-        "Gestrichelte Wege (4D-Faltung): Auf manchen Brettern gehört jede Runde zu einer Faltungsphase; nur Wege dieser Phase sind begehbar. Die Phase wechselt mit jeder Runde."
-      ]
-    },
-    {
-      "t": "Gegenstände",
-      "list": [
-        "🎲 Zwillingswürfel (6 Glimmer): zwei Würfel, die Summe zählt.",
-        "🎯 Präzisionswürfel (5): zweimal würfeln, der höhere Wurf zählt.",
-        "🗝️ Schlüsselfragment (5): öffnet eine Mautbrücke kostenlos.",
-        "🧥 Phasenmantel (7): bis zum Zugende wirken negative Felder und Ereignisse nicht auf dich. Achtung: Solange du ihn trägst, schnappst du dir beim Überholen und Rempeln selbst keine Glimmer.",
-        "🔮 Tauschkristall (9): Platztausch mit einem Mitspieler deiner Wahl.",
-        "🪞 Taschenspiegel (8): spiegelt bis zu 6 Glimmer eines Mitspielers in deine Tasche.",
-        "🛡️ Schutzschild (6): hält den nächsten Diebstahl, Platztausch oder Rempler ab.",
-        "⏳ Frostuhr (7): Der nächste Wurf eines Mitspielers wird halbiert."
-      ]
-    },
-    {
-      "t": "Ereignisse",
-      "list": [
-        "✨ Glitzerregen: +6 Glimmer.",
-        "🌪️ Dornenwind: −4 Glimmer.",
-        "🎁 Schatzkiste: ein Gegenstand.",
-        "🦝 Taschendieb: 5 Glimmer wandern zu einem Mitspieler.",
-        "💝 Großzügige Spende: alle +2, du +4.",
-        "⚖️ Umverteilung: Der Reichste gibt dem Ärmsten 3 Glimmer.",
-        "🌀 Raumfaltung: Die Faltungsphase springt sofort weiter.",
-        "💨 Rückenwind: nächster Wurf +3. 🍃 Gegenwind: nächster Wurf −2.",
-        "🌠 Sternschnuppe: +5 Glimmer für das Schlusslicht.",
-        "⚡ Portalblitz: schleudert dich zu einem Portal (ohne Portal +3 Glimmer).",
-        "🔔 Ruf des Altars: Der Chrono-Altar wandert.",
-        "🦇 Splitterräuber: Für 15 Glimmer holt dir eine Fledermaus einen Splitter vom Führenden; reicht dein Glimmer nicht, stibitzt sie 5 Glimmer."
-      ]
-    },
-    {
-      "t": "Minispiele, Endspurt und Bonus-Splitter",
-      "list": [
-        "Nach jeder Runde spielen alle eines von 22 Minispielen (die letzten sechs werden nicht wiederholt). Vor dem Spiel steht die Anleitung, dann folgt ein Countdown.",
-        "Im Minispiel spielst du mit deiner eigenen Figur. Die Mitspieler laufen live und halb durchsichtig mit, und oben rechts steht ihr aktueller Punktestand.",
-        "Belohnung zu zweit: 8 und 3 Glimmer; zu dritt: 10, 5 und 2; zu viert: 10, 6, 3 und 1. Gleichstand teilt sich die Plätze.",
-        "Zu viert gibt es manchmal Teamrunden (2 gegen 2): Siegerteam je 8, Gleichstand je 5, Verlierer je 2 Glimmer.",
-        "Endspurt: In Partien ab 6 Runden zählen Glimmer- und Dornenfelder in den letzten 3 Runden doppelt, und der Letzte bekommt zu Beginn 10 Glimmer Aufholhilfe.",
-        "Bonus-Splitter am Ende: je einer für die meisten gewonnenen Minispiele, die meisten Glimmer und die meisten erlebten Ereignisse. Bei Gleichstand bekommen alle Gleichauf-Liegenden den Splitter."
-      ]
-    },
-    {
-      "t": "Steuerung",
-      "list": [
-        "PC: Würfeln mit Leertaste oder Enter (der Würfel dreht sich, bis du „Stopp!“ drückst); an Weggabelungen Knopf oder Feld anklicken; Kamera ziehen = drehen, Mausrad oder Q/E = Zoom; Esc öffnet das Pausemenü und führt in Menüs zurück.",
-        "Gamecontroller (Xbox, PlayStation, Switch und andere): Steuerkreuz oder linker Stick wählt in Menüs und läuft in Minispielen, A bestätigt und würfelt, B geht zurück bzw. schließt Fenster, X ist Aktion B, LB/RB zoomen die Kamera, der rechte Stick bewegt den Zeiger (Zielen), Start öffnet das Pausemenü. Die Knopf-Symbole (✕ ○ □ △ bei PlayStation) und der Bestätigen-Knopf (Switch: A rechts) stellen sich automatisch ein.",
-        "Optionen → 🎮 Controller: Symbole und Bestätigen-Knopf wählen, „Knöpfe belegen“ und „Belegung zeigen“. Optionen → ⌨️ Tastatur: jede Spieltaste frei belegen (wird gespeichert; Pfeiltasten, Enter und Esc bleiben immer gleich).",
-        "Touch: Knöpfe und Felder antippen; Wischen dreht die Kamera, zwei Finger zoomen. Minispiele am Handy: links ein Stick, rechts die Knöpfe A und B, wo sie gebraucht werden. In den Optionen lässt sich die Touch-Steuerung erzwingen oder abschalten.",
-        "Minispiele: Pfeiltasten oder W A S D bewegen, Leertaste oder Enter = Aktion A, Umschalt oder X = Aktion B; Zielspiele gehen mit Maus, Finger, rechtem Stick oder Pfeiltasten. Die genaue Belegung steht vor jedem Minispiel. Oben rechts läuft der Punktestand der Mitspieler live mit.",
-        "Hot-Seat: Die Spieler reichen das Gerät weiter; vor Minispielen bestätigt jeder, dass er bereit ist."
-      ]
-    },
-    {
-      "t": "Online mit Freunden",
-      "steps": [
-        "Im Menü „🌐 Online mit Freunden“ → „Neuen Raum eröffnen“. Es erscheinen ein 5-stelliger Raumcode, ein QR-Code, „Einladung teilen“ und „Link kopieren“.",
-        "Freunde scannen den QR-Code, öffnen den Link oder geben den Code unter „Raum beitreten“ ein – von überall, im Browser, in der easygames-App oder auf dem Handy. Bis zu 3 Mitspieler.",
-        "In der Lobby wählt jeder seine Figur und drückt „Ich bin bereit“. Der Gastgeber wählt Brett und Runden und kann freie Plätze mit Bots füllen.",
-        "Das Spiel startet, sobald alle bereit sind. Der Gastgeber führt das Spiel aus; verlässt er es, endet die Partie."
-      ]
-    },
-    {
-      "t": "Speichern, Optionen und Kosmetik",
-      "list": [
-        "Gespeichert werden im Browser: Statistiken, Erfolge, freigeschaltete Kosmetik, Optionen und die letzte Einrichtung. Eine laufende Partie wird nicht gespeichert – wer sie verlässt, verliert sie.",
-        "Optionen: Sprache, Lautstärke (Gesamt, Musik, Effekte, Stumm), Grafikqualität (Automatisch, Niedrig, Mittel, Hoch), Barrierefreiheit (Weniger Bewegung, Hoher Kontrast, Große Schrift, Kamera-Wackeln, Farbmodus) und Touch-Steuerung.",
-        "Kosmetik: Hüte, Spuren und Würfel-Skins. Frei verfügbar sind Propellerkappe, Blumenkranz, die Spuren Rosa, Türkis, Gelb und Grün sowie die Würfel Klassisch und Holz; der Rest wird über Erfolge freigeschaltet."
-      ]
-    }
-  ],
-  "ratgeber": [
-    {
-      "t": "Tipps für Einsteiger",
-      "list": [
-        "Glimmer sind nur Mittel zum Zweck: Ab 20 Glimmer lohnt sich jeder Weg, der am Altar vorbeiführt – auch im Vorbeilaufen.",
-        "Achte auf die Anzeige „Altar … entfernt“ und wähle an Abzweigungen den Weg dorthin.",
-        "Glimmer-Felder und Gegenstandsfelder ansteuern, Dornen- und Chaos-Felder meiden.",
-        "Minispiele lohnen sich immer: Selbst der Letzte bekommt meist noch etwas, und die meisten Minispiel-Siege bringen am Ende einen Bonus-Splitter.",
-        "Lies vor jedem Minispiel die Anleitung – die Punkteregeln unterscheiden sich stark."
-      ]
-    },
-    {
-      "t": "Strategien für Fortgeschrittene",
-      "list": [
-        "Präzisions- und Zwillingswürfel einsetzen, wenn der Altar knapp außer Reichweite ist: Mit zwei Würfeln erreichst du bis zu 12 Felder.",
-        "Ein Schlüsselfragment öffnet eine Mautbrücke ohne die 3 Glimmer Maut – praktisch, wenn du knapp bei Kasse bist oder die Glimmer für den Altar brauchst.",
-        "Hinter dem Führenden herlaufen lohnt: Überholen bringt 1, Landen auf seinem Feld 2 Glimmer.",
-        "Die Frostuhr gegen den Führenden einsetzen, wenn er kurz vor dem Altar steht.",
-        "Plane die Faltung: Ein Weg, der jetzt offen ist, kann nächste Runde fehlen. Oben steht „Faltung x/y“.",
-        "Im Endspurt (letzte 3 Runden ab 6 Runden) zählen Glimmer- und Dornenfelder doppelt – jetzt sind Phasenmantel und gute Wegwahl doppelt wertvoll."
-      ]
-    },
-    {
-      "t": "Profi-Tricks",
-      "list": [
-        "Bonus-Splitter im Blick behalten: Die meisten Ereignisse zählen auch – wer bei den Splittern hinten liegt, kann gezielt Ereignisfelder ansteuern.",
-        "Mit dem Splitterräuber-Ereignis kannst du dem Führenden für 15 Glimmer einen Splitter abnehmen – halte dafür Glimmer bereit.",
-        "Den Tauschkristall nutzen, um mit einem Spieler direkt vor dem Altar die Plätze zu tauschen.",
-        "Das Schutzschild hilft vor allem, wenn du viele Glimmer trägst und andere in deiner Nähe stehen.",
-        "Online rechnet der Gastgeber die Minispiel-Ergebnisse aus deinen Eingaben nach – Mogeln bringt nichts, saubere Eingaben schon."
-      ]
-    },
-    {
-      "t": "Häufige Fehler",
-      "list": [
-        "Glimmer horten statt Splitter kaufen: Gewonnen wird mit Splittern, Glimmer zählen nur beim Gleichstand und für einen Bonus-Splitter.",
-        "In den Laden laufen ohne genug Glimmer: Dort musst du anhalten.",
-        "Vor der Mautbrücke ohne 3 Glimmer und ohne Schlüssel – dann geht es nicht weiter.",
-        "Mehr als 3 Gegenstände sammeln wollen: Ein weiterer Fund wird zu 4 Glimmer.",
-        "Eine Online-Partie als Gastgeber verlassen: Dann endet sie für alle."
-      ]
-    }
-  ],
-  "loesung": [
-    {
-      "t": "Wertungstabelle",
-      "list": [
-        "Start: 10 Glimmer. Splitter am Altar: 20 Glimmer.",
-        "Glimmer-Feld +3 (Endspurt +6), Dornenfeld −3 (Endspurt −6), Überholen +1, Rempler +2, Mautbrücke −3.",
-        "Minispiel zu zweit 8/3, zu dritt 10/5/2, zu viert 10/6/3/1; Team 8/5/2.",
-        "Aufholhilfe im Endspurt: +10 für den Letzten.",
-        "Bonus-Splitter am Ende: meiste Minispiel-Siege, meiste Glimmer, meiste Ereignisse."
-      ]
-    },
-    {
-      "t": "Beste Strategie je Phase der Partie",
-      "list": [
-        "Erste Runden: Gegenstände sammeln (Gegenstandsfelder, günstige Läden) und Glimmer aufbauen, bis 20 erreicht sind.",
-        "Mittelteil: Jede Gelegenheit am Altar nutzen. Würfel-Gegenstände gezielt einsetzen, um den Altar zu erreichen, bevor er umzieht.",
-        "Endspurt: Glimmer-Felder bringen jetzt 6, Dornen kosten 6. Vor der letzten Runde prüfen, welcher Bonus-Splitter noch erreichbar ist.",
-        "Letzte Runde: Hast du mehr als 20 Glimmer, alles auf den Altar setzen; ein Splitter ist mehr wert als der Glimmer-Bonus, wenn ein anderer ohnehin reicher ist."
-      ]
-    },
-    {
-      "t": "Welt PRISMARA: alle 10 Bretter",
-      "p": [
-        "Schwebende Kristallinseln, Lichtbrücken und Regenbogenwege; viele Portale."
-      ],
-      "list": [
-        "Prismen-Archipel: 26 Felder, Schwierigkeit 1, empfohlen 10 Runden · 1 Portal-Paar, 2 Läden",
-        "Regenbogen-Reigen: 34 Felder, Schwierigkeit 1, empfohlen 12 Runden · 2 Portal-Paare, 3 Läden",
-        "Kristall-Blüte: 40 Felder, Schwierigkeit 2, empfohlen 14 Runden · 2 Portal-Paare, 3 Läden, 1 Chaos-Feld",
-        "Lichtband: 28 Felder, Schwierigkeit 2, empfohlen 13 Runden · 2 Portal-Paare, 3 Läden, 1 Mautbrücke",
-        "Zwillingsspiegel: 33 Felder, Schwierigkeit 2, empfohlen 14 Runden · 3 Portal-Paare, 3 Läden, 1 Mautbrücke",
-        "Schimmerspirale: 30 Felder, Schwierigkeit 1, empfohlen 13 Runden · 2 Portal-Paare, 3 Läden",
-        "Prisma-Kreuzung: 42 Felder, Schwierigkeit 3, empfohlen 16 Runden · 3 Portal-Paare, 4 Läden, 1 Mautbrücke, 1 Chaos-Feld",
-        "Kaleidoskop-Knoten: 42 Felder, Schwierigkeit 3, empfohlen 17 Runden · 3 Portal-Paare, 4 Läden, 2 Mautbrücken",
-        "Zinnen des Lichts: 48 Felder, Schwierigkeit 2, empfohlen 15 Runden · 2 Portal-Paare, 4 Läden",
-        "Kristallpyramide: 48 Felder, Schwierigkeit 3, empfohlen 18 Runden · 4 Portal-Paare, 5 Läden, 2 Mautbrücken, 1 Chaos-Feld"
-      ]
-    },
-    {
-      "t": "Welt NOVA NEXUS: alle 10 Bretter",
-      "p": [
-        "Kosmische Plattformen und Planetensysteme, Raumportale, Strahlenwege und Chaos-Felder."
-      ],
-      "list": [
-        "Erste Umlaufbahn: 26 Felder, Schwierigkeit 1, empfohlen 10 Runden · 1 Portal-Paar, 2 Läden, 1 Chaos-Feld",
-        "Doppelstern-Pfad: 30 Felder, Schwierigkeit 1, empfohlen 11 Runden · 1 Portal-Paar, 2 Läden, 2 Chaos-Felder",
-        "Asteroidengürtel: 38 Felder, Schwierigkeit 2, empfohlen 13 Runden · 2 Portal-Paare, 3 Läden, 3 Chaos-Felder",
-        "Planetenkette: 36 Felder, Schwierigkeit 2, empfohlen 14 Runden · 2 Portal-Paare, 3 Läden, 1 Mautbrücke, 2 Chaos-Felder",
-        "Raumportal-Archipel: 32 Felder, Schwierigkeit 3, empfohlen 16 Runden · 3 Portal-Paare, 4 Läden, 1 Mautbrücke, 2 Chaos-Felder",
-        "Orbitalaufzug: 40 Felder, Schwierigkeit 2, empfohlen 15 Runden · 2 Portal-Paare, 4 Läden, 2 Chaos-Felder",
-        "Kometenbahn: 42 Felder, Schwierigkeit 3, empfohlen 16 Runden · 2 Portal-Paare, 3 Läden, 2 Mautbrücken, 3 Chaos-Felder",
-        "Mondleiter: 24 Felder, Schwierigkeit 1, empfohlen 10 Runden · 1 Portal-Paar, 2 Läden, 1 Chaos-Feld",
-        "Gravitationsbrücken: 40 Felder, Schwierigkeit 2, empfohlen 14 Runden · 2 Portal-Paare, 4 Läden, 2 Chaos-Felder",
-        "Nexus-Zentrum: 49 Felder, Schwierigkeit 3, empfohlen 19 Runden · 4 Portal-Paare, 6 Läden, 2 Mautbrücken, 4 Chaos-Felder"
-      ]
-    },
-    {
-      "t": "Welt WURZELWILD: alle 10 Bretter",
-      "p": [
-        "Naturwelt mit Rankenbrücken, wachsenden Wegen (Faltung), Dornentoren und vielen Läden und Gegenstandsfeldern."
-      ],
-      "list": [
-        "Moosweg: 28 Felder, Schwierigkeit 1, empfohlen 10 Runden · 3 Läden, 1 Mautbrücke",
-        "Pilzkreis-Archipel: 28 Felder, Schwierigkeit 1, empfohlen 12 Runden · 3 Läden, 1 Mautbrücke",
-        "Wurzelgeflecht: 30 Felder, Schwierigkeit 2, empfohlen 13 Runden · 3 Läden, 1 Mautbrücke, Faltung: 4 (2 Phasen)",
-        "Der große Stamm: 40 Felder, Schwierigkeit 2, empfohlen 15 Runden · 4 Läden, 2 Mautbrücken, Faltung: 3 (2 Phasen)",
-        "Rankenzickzack: 32 Felder, Schwierigkeit 2, empfohlen 14 Runden · 4 Läden, 1 Mautbrücke, Faltung: 3 (2 Phasen)",
-        "Blattkamm: 34 Felder, Schwierigkeit 1, empfohlen 13 Runden · 4 Läden, 1 Mautbrücke",
-        "Dornenspirale: 49 Felder, Schwierigkeit 3, empfohlen 16 Runden · 4 Läden, 3 Mautbrücken, Faltung: 4 (2 Phasen)",
-        "Lianenband: 30 Felder, Schwierigkeit 3, empfohlen 15 Runden · 4 Läden, 2 Mautbrücken, Faltung: 5 (3 Phasen)",
-        "Hexenhain: 35 Felder, Schwierigkeit 2, empfohlen 16 Runden · 4 Läden, 2 Mautbrücken, Faltung: 3 (2 Phasen)",
-        "Urwald-Kleeblatt: 51 Felder, Schwierigkeit 3, empfohlen 19 Runden · 6 Läden, 3 Mautbrücken, Faltung: 6 (3 Phasen)"
-      ]
-    },
-    {
-      "t": "Welt PARADOX CITY: alle 10 Bretter",
-      "p": [
-        "Unmögliche Architektur: Treppen, Raumfaltungen mit vielen faltbaren Wegen (2–3 Phasen), Schleifen und drehende Plattformen."
-      ],
-      "list": [
-        "Treppenhaus ohne Ende: 32 Felder, Schwierigkeit 1, empfohlen 12 Runden · 1 Portal-Paar, 3 Läden, Faltung: 6 (2 Phasen)",
-        "Flurschleife: 26 Felder, Schwierigkeit 1, empfohlen 12 Runden · 1 Portal-Paar, 3 Läden, Faltung: 6 (2 Phasen)",
-        "Möbius-Boulevard: 30 Felder, Schwierigkeit 2, empfohlen 14 Runden · 2 Portal-Paare, 3 Läden, 1 Chaos-Feld, Faltung: 8 (3 Phasen)",
-        "Wendelwahn: 37 Felder, Schwierigkeit 2, empfohlen 14 Runden · 2 Portal-Paare, 3 Läden, Faltung: 7 (2 Phasen)",
-        "Stadtraster Null: 36 Felder, Schwierigkeit 3, empfohlen 16 Runden · 2 Portal-Paare, 3 Läden, 1 Mautbrücke, 2 Chaos-Felder, Faltung: 10 (3 Phasen)",
-        "Überführungs-Irrsinn: 49 Felder, Schwierigkeit 2, empfohlen 15 Runden · 2 Portal-Paare, 4 Läden, Faltung: 8 (2 Phasen)",
-        "Zickzack-Paradox: 48 Felder, Schwierigkeit 3, empfohlen 18 Runden · 3 Portal-Paare, 5 Läden, 2 Mautbrücken, 2 Chaos-Felder, Faltung: 12 (3 Phasen)",
-        "Kleeblatt-Knoten: 44 Felder, Schwierigkeit 3, empfohlen 17 Runden · 3 Portal-Paare, 4 Läden, 2 Mautbrücken, 1 Chaos-Feld, Faltung: 12 (3 Phasen)",
-        "Uhrwerk-Bahnen: 48 Felder, Schwierigkeit 2, empfohlen 16 Runden · 2 Portal-Paare, 5 Läden, 1 Chaos-Feld, Faltung: 10 (2 Phasen)",
-        "Das unmögliche Haus: 39 Felder, Schwierigkeit 3, empfohlen 19 Runden · 3 Portal-Paare, 4 Läden, 2 Mautbrücken, 2 Chaos-Felder, Faltung: 14 (3 Phasen)"
-      ]
-    },
-    {
-      "t": "Welt INFINITY CARNIVAL: alle 10 Bretter",
-      "p": [
-        "Kosmischer Jahrmarkt mit Schienen und allen Mechaniken gemischt; die Bretter 7 bis 10 sind die Finale-Bretter."
-      ],
-      "list": [
-        "Zirkuszelt-Zickzack: 28 Felder, Schwierigkeit 1, empfohlen 11 Runden · 1 Portal-Paar, 3 Läden, 1 Mautbrücke, 1 Chaos-Feld",
-        "Karussell-Blüte: 29 Felder, Schwierigkeit 1, empfohlen 12 Runden · 1 Portal-Paar, 3 Läden, 1 Chaos-Feld",
-        "Doppelrad: 30 Felder, Schwierigkeit 2, empfohlen 14 Runden · 2 Portal-Paare, 3 Läden, 1 Mautbrücke, 2 Chaos-Felder, Faltung: 3 (2 Phasen)",
-        "Jahrmarkt-Kamm: 36 Felder, Schwierigkeit 1, empfohlen 14 Runden · 1 Portal-Paar, 4 Läden, 1 Chaos-Feld",
-        "Achterbahn-Leiter: 30 Felder, Schwierigkeit 2, empfohlen 14 Runden · 2 Portal-Paare, 3 Läden, 1 Mautbrücke, 2 Chaos-Felder, Faltung: 2 (2 Phasen)",
-        "Spiegelkabinett-Stadt: 30 Felder, Schwierigkeit 2, empfohlen 15 Runden · 2 Portal-Paare, 4 Läden, 1 Mautbrücke, 2 Chaos-Felder, Faltung: 4 (2 Phasen)",
-        "Feuerwerks-Flechte: 44 Felder, Schwierigkeit 3, empfohlen 18 Runden · 3 Portal-Paare, 6 Läden, 2 Mautbrücken, 3 Chaos-Felder, Faltung: 8 (3 Phasen)",
-        "Kosmischer Knoten: 52 Felder, Schwierigkeit 3, empfohlen 19 Runden · 4 Portal-Paare, 6 Läden, 2 Mautbrücken, 3 Chaos-Felder, Faltung: 9 (3 Phasen)",
-        "Sternen-Karussell: 54 Felder, Schwierigkeit 3, empfohlen 20 Runden · 4 Portal-Paare, 6 Läden, 2 Mautbrücken, 3 Chaos-Felder, Faltung: 8 (2 Phasen)",
-        "Das große Finale: 52 Felder, Schwierigkeit 3, empfohlen 20 Runden · 4 Portal-Paare, 7 Läden, 3 Mautbrücken, 4 Chaos-Felder, Faltung: 12 (3 Phasen)"
-      ]
-    },
-    {
-      "t": "Alle 22 Minispiele mit Regeln und Tipps",
-      "list": [
-        "Ausweich-Orbit: Kreise um die Sonne – und weich allem aus, was sie schleudert! Lauf auf dem Ring um die Sonne. Blinkende Warnmarken zeigen, wo es gleich knallt. Kometen, Balken, Druckwellen (durch die Lücke!) und Eruptionen: Raus aus dem glühenden Sektor! Münzen in Serie werden mehr wert (25 bis 50) – ein Treffer beendet die Serie. 10 Punkte pro Sekunde. Nach drei Treffern ist Schluss, und es wird immer wilder. Steuerung – PC/Controller: Pfeiltasten/WASD: um den Ring laufen, nach innen und außen; Handy: Stick bewegen.",
-        "Balancier-Brett: Balancier auf der Kugel – trotz Wind, Löchern und bröckelndem Rand! Neige das Brett: Deine Kugel rollt mit echter Trägheit. Fahr über das leuchtende Ziel (100 Punkte). Schnell zum Ziel = Tempo-Bonus. Mit jedem Ziel kommen neue Löcher dazu. Windböen: Der Pfeil warnt – dagegenhalten! Später bröckelt auch der Brettrand. Absturz kostet 40 Punkte und Zeit. Steuerung – PC/Controller: Pfeiltasten/WASD: Brett neigen; Handy: Stick: Brett neigen.",
-        "Blitzfunke: Grün heißt A, Blau heißt B – und Gelb ist eine Finte! Warte, bis die Funkbake GRÜN (A) oder BLAU (B) aufleuchtet – dann blitzschnell die passende Taste drücken. Gelbe Blitze sind Finten! Wer zu früh oder die falsche Taste drückt, verliert Punkte. Treffer in Folge geben Bonus, die letzten zwei Runden zählen doppelt. Steuerung – PC/Controller: Leertaste/Enter = A (grün), Shift/X = B (blau); Handy: Knopf A bei Grün, Knopf B bei Blau.",
-        "Brückenbauer: Halten, loslassen, rüber – so viele Türme wie möglich! Halte A: Ein Brückenstab wächst aus dem Turm. Loslassen – er kippt um und muss auf dem nächsten Turm landen. Roter Punkt in der Mitte = Perfekt-Bonus, in Serie immer mehr. Goldene Türme bringen 25 statt 10 Punkte. Der Stab wächst mit jedem Turm schneller, ab Turm 6 wandern Türme. Absturz: −5 Punkte und Zeitverlust. Steuerung – PC/Controller: Leertaste oder Maustaste gedrückt halten; Handy: Knopf A gedrückt halten.",
-        "Echo-Muster: Merk dir die Folge – manchmal rückwärts! Die Kristalle leuchten nacheinander auf. Spiele die Folge danach nach. Jede Runde kommt ein Ton dazu, es wird schneller, später gibt es sechs Kristalle. Steht RÜCKWÄRTS da: Folge von hinten nach vorn spielen (×1,5 Punkte). Fehler kosten ein Herz, die Runde kommt dann nochmal. Schnelles Nachspielen gibt Bonus. Steuerung – PC/Controller: Pfeiltasten/WASD (oben, links, rechts, unten), Shift = Säule 5, Leertaste = Säule 6, oder Mausklick auf die Säule; Handy: Säulen direkt antippen.",
-        "Eisrutsche: Rutsch, sammle Sterne und tauche nicht ab! Glattes Eis: Steuern beschleunigt dich, aber du rutschst weiter. A hält dich fest (bremsen). Sammle Sterne – goldene zählen dreifach, Sterne in Serie bringen Bonus. Wo das Eis rot knackt, bricht gleich ein neues Wasserloch auf! Wer hineinrutscht, muss zurück zum Start. Steuerung – PC/Controller: WASD oder Pfeile = beschleunigen, Leertaste = bremsen; Handy: Stick = beschleunigen, Knopf A = bremsen.",
-        "Falt-Labyrinth: Wände klappen im Takt – und der Takt wird immer schneller! Lauf zum goldenen Ziel: 100 Punkte pro Labyrinth, schnelle Zeiten geben Bonus. Blaue Wände gibt es nur in Phase A, orange nur in Phase B. Blinken = gleich wird gefaltet. Wer beim Falten in einer Wand steht, wird eingeklemmt und steckt kurz fest! Kristalle (+10) und der Checkpunkt (+15) lohnen den Umweg – wenn die Zeit reicht. Steuerung – PC/Controller: WASD oder Pfeile = laufen; Handy: Stick = laufen.",
-        "Farbwechsel-Arena: Richtige Farbe – sonst geht’s abwärts! Achtung, Farbwechsel! Renn auf eine Fliese in der Zielfarbe – alle anderen brechen gleich weg. Achtung: Ab Runde 3 kann die Zielfarbe plötzlich WECHSELN! A = Sprung-Dash: in der Luft fällst du nicht. Du hast 2 Leben. Pro Runde 100 Punkte, Münzen auf fremden Fliesen +25 – aber rechtzeitig zurück! Steuerung – PC/Controller: Pfeiltasten/WASD laufen, Leertaste = Sprung-Dash; Handy: Stick laufen, A = Sprung-Dash.",
-        "Gravitationsfänger: Flieg dein Ufo durch die Schwerkraft und schnapp dir die Orbs! Stick/Pfeile geben die Flugrichtung vor, A zündet den Turbo. Die Planeten ziehen dich an – nicht abstürzen! Orbs schnell hintereinander geben eine Kette mit Bonus. Goldene Orbs kreisen um Planeten: riskant, aber 250 Punkte. Ab 10 s fliegen Kometen durchs Bild, ab 20 s Supernova: stärkere Schwerkraft, alle Orbs doppelt! Steuerung – PC/Controller: Pfeile/WASD = Flugrichtung, Leertaste = Turbo; Handy: Stick = Flugrichtung, A = Turbo.",
-        "Hindernis-Dash: Spur wechseln, springen, rutschen – und nie bremsen! Du rennst immer schneller über drei Spuren. Links/rechts = Spur, A/hoch = Sprung über Hürden, B/runter = unter Balken rutschen. Mauern umlaufen! Später sperren Reihen alle drei Spuren – dann nur Springen oder Rutschen. Pfeilfelder geben Turbo. Anstoßen betäubt und kostet Tempo. Strecke und Münzen zählen. Steuerung – PC/Controller: Pfeile/WASD: Spur, springen, rutschen (Leertaste = Sprung, Shift = Rutschen); Handy: Stick: Spur/hoch/runter, A = Sprung, B = Rutschen.",
-        "Kristallsammler: Kristalle in Serie sammeln – und den Rollbomben ausweichen! Sammle Kristalle: Blau 1, Grün 3, Gold 5 Punkte. Schnell hintereinander gibt es Kombo-Bonus. Stachelbomben betäuben dich und kosten Punkte – später rollen sie sogar umher. A = Sprint (Ausdauer beachten). In den letzten 7 Sekunden ist Goldrausch: alles zählt doppelt! Steuerung – PC/Controller: WASD oder Pfeile = laufen, Leertaste = Sprint; Handy: Stick = laufen, Knopf A = Sprint.",
-        "Münzregen: Fang den goldenen Regen – in Serie! Lauf mit dem Korb nach links und rechts: Münzen 1, Sterne 5, Riesenmünzen 10 Punkte. Fänge in Folge steigern den Multiplikator bis ×3 – Steine und Bomben setzen ihn zurück. Bomben explodieren auch am Boden! A = Magnet-Stoß: zieht nahe Münzen heran (6 s Aufladen). Ab 8 s weht Wind, ab 16 s Goldrausch – alles wird schneller. Steuerung – PC/Controller: A/D oder Pfeile links/rechts = bewegen, Leertaste = Magnet; Handy: Stick links/rechts = bewegen, Knopf A = Magnet.",
-        "Pendel-Punkt: Lass im richtigen Moment los – mitten ins Ziel! Deine Figur schwingt am Pendel. Drücke A, um loszulassen – sie fällt senkrecht nach unten. Je näher an der Mitte der Zielzone, desto mehr Punkte (bis 1000). Ab 800 Punkten in Folge gibt es Serienbonus. Die Zone schrumpft, wandert ab Runde 3, ab Runde 6 schwingt das Pendel ungleichmäßig. Die letzte Runde zählt doppelt! Steuerung – PC/Controller: Leertaste, Enter oder Mausklick; Handy: Knopf A antippen.",
-        "Raketenflug: Schub, Schwerkraft und glühende Ringe! Halte A (oder den Finger/die Maus) gedrückt, um zu steigen – loslassen heißt fallen. Fliege durch die Ringe: Tore in Serie geben immer mehr Punkte, kleine Goldringe zählen doppelt. Die Höhle wird enger und schneller, Felsen schweben auf und ab. Ein Aufprall kostet ein Leben (3). Steuerung – PC/Controller: Leertaste oder Maustaste gedrückt halten = Schub; Handy: Knopf A gedrückt halten.",
-        "Schleuderflug: Schleuder dich auf die Inseln – so oft du kannst! Ziehen und loslassen: Finger/Maus von der Schleuder wegziehen. Tasten/Stick: hoch/runter = Winkel, links/rechts = Stärke, A schießt. 30 Sekunden: Jede getroffene Insel taucht woanders neu auf. Ferne Inseln und die Mitte bringen mehr. Treffer in Serie geben Bonus, goldene Inseln zählen doppelt. Achte auf den Wind – er dreht alle 6 Sekunden und wird stärker. Steuerung – PC/Controller: Maus ziehen + loslassen, oder Pfeile (Winkel/Stärke) + Leertaste; Handy: Finger von der Schleuder wegziehen und loslassen.",
-        "Seilsprung: Spring im Takt – und lass dich nicht austricksen! Drücke A, wenn das Seil unten durchkommt. Schau aufs Seil, nicht auf den Takt! Bleibt das Seil oben stehen, ist das eine Täuschung – warte, bis es wirklich kommt. Leuchtet es golden, schwingt es zweimal: A gedrückt HALTEN für einen hohen Sprung. Serien bringen bis ×5 Punkte. Nach drei Stolperern bist du raus. Steuerung – PC/Controller: Leertaste/Enter = springen, gedrückt halten = hoher Sprung; Handy: Knopf A antippen = springen, halten = hoher Sprung.",
-        "Spürnase: Finde den Ausreißer – bevor die Tafel blinzelt! Alle Symbole sind gleich – bis auf eines (Form, Farbe oder Drehung). Tippe es an! Schnell sein lohnt sich: Tempo-Bonus und Kombo für Funde ohne Fehler. Ab dem 5. Fund blinzelt die Tafel – danach sitzt der Ausreißer woanders! Falsch getippt = −1,5 s und Kombo weg. Goldtafeln zählen doppelt. Steuerung – PC/Controller: Mausklick auf das Symbol – oder Pfeiltasten/WASD bewegen den Cursor, Leertaste wählt; Handy: Das abweichende Symbol antippen.",
-        "Stapelturm: Bau den Turm bis in die Wolken! Der Kran fährt hin und her – A (oder Tippen) lässt den Block fallen. Überstand wird abgeschnitten. Perfekt = volle Breite und Bonus, 3 Perfekte in Folge = wieder breiter. Jedes 5. Stockwerk ist Gold: perfekt treffen gibt +100. Später macht Wind den Kran unberechenbar. Daneben kostet einen von zwei Ersatzblöcken – danach ist Schluss. Steuerung – PC/Controller: Leertaste, Enter oder Mausklick: Block fallen lassen; Handy: Knopf A oder irgendwo tippen: Block fallen lassen.",
-        "Takt-Treffer: Triff jede Note – halten, ausweichen, Fever! Drücke die passende Spur, wenn die Note die Linie berührt. Perfekt zählt doppelt. Lange Noten: Spur gedrückt HALTEN bis zum Ende. Dunkle Stachel-Noten sind Bomben – NICHT drücken! Kombo erhöht den Multiplikator bis ×4 (FEVER). Das Tempo steigt. Steuerung – PC/Controller: Links/Rechts (A/D) = äußere Spuren, Leertaste oder Hoch/Runter = Mitte – oder Spur anklicken; Handy: Die drei Spuren antippen bzw. gedrückt halten.",
-        "Tippkraft: Tippen, Schwung holen, Böen trotzen! Tippe abwechselnd A und B – schnell und sauber im Wechsel gibt Schwung (bis Stufe 3). Zweimal dieselbe Taste: Stolperer, Kraft und Schwung weg. BÖE-Warnung: eine Taste HALTEN, bis der Wind vorbei ist. Bergauf wird es zäh, im Endspurt zählt jeder Meter doppelt! Steuerung – PC/Controller: Abwechselnd Leertaste (A) und Shift (B) tippen – oder links/rechts klicken. Böe: Taste halten; Handy: Abwechselnd A und B tippen (oder links/rechts auf den Bildschirm). Böe: Knopf halten.",
-        "Wolkenhüpfer: Kurz tippen oder lange halten – jeder Sprung zählt! Du rennst von allein und immer schneller über die Wolken. A tippen = kleiner Hüpfer, halten = hoher Sprung. Stachelballons über Lücken stoßen dich hinab – dort nur kurz tippen! Federwolken schleudern dich hoch, blaue und lila Wolken wandern. Strecke und Sterne zählen. Drei Leben – ein Absturz kostet Zeit. Steuerung – PC/Controller: Leertaste/Enter: tippen = flach, halten = hoch; Handy: Knopf A (oder Bildschirm) tippen oder halten.",
-        "Zielschuss: Treffer in Serie – aber Finger weg von den Bomben! Zielen und schießen: Maus/Finger tippt direkt aufs Ziel, oder Pfeile/Stick bewegen das Fadenkreuz und A schießt. Treffer in Folge steigern den Multiplikator bis ×3 – ein Fehlschuss oder eine Bombe setzt ihn zurück. Goldene Sterne bringen am meisten. In den letzten 6 Sekunden zählt alles doppelt! Sechs Schuss pro Magazin; B lädt früher nach. Steuerung – PC/Controller: Maus zielen + Klick, oder Pfeile/WASD + Leertaste; B/Shift lädt nach; Handy: Ziel antippen schießt."
-      ]
-    },
-    {
-      "t": "Erfolge und Freischaltungen",
-      "list": [
-        "Erster Schritt: erste Partie beenden.",
-        "Stammgast: 10 Partien beenden – schaltet die Spur Violett frei.",
-        "Veteran: 50 Partien – Würfel Neon.",
-        "Erster Triumph: eine Partie gewinnen.",
-        "Serienmeister: 10 Partien gewinnen – Hut Krone.",
-        "Unbesiegbar: 25 Partien gewinnen – Spur Gold.",
-        "Minispieler: 10 Minispiele spielen.",
-        "Minispiel-Profi: 25 Minispiele gewinnen – Hut Zylinder.",
-        "Minispiel-Legende: 100 Minispiele spielen.",
-        "Glimmersammler: insgesamt 100 Glimmer sammeln.",
-        "Glimmerhort: insgesamt 1000 Glimmer – Würfel Kristall.",
-        "Wanderer: 500 Felder laufen.",
-        "Weltenbummler: 5000 Felder – Spur Orange.",
-        "Online-Debüt: eine Online-Partie beenden – Spur Weiß.",
-        "Weltenreisende: auf allen 5 Welten spielen – Hut Sternenband.",
-        "Ausdauer: insgesamt eine Stunde spielen.",
-        "Allein gegen alle: eine Partie mit vier Spielern gewinnen.",
-        "Minispiel-Dominator: in einer Partie mindestens 3 Minispiele gewinnen.",
-        "Lange Reise: eine Partie mit mindestens 15 Runden beenden.",
-        "Splittersammler: am Ende einer Partie mindestens 3 Splitter haben."
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "q": "Kann ich eine Partie speichern und später weiterspielen?",
-      "a": "Nein. Eine laufende Partie wird nicht gespeichert. Gespeichert werden nur Statistiken, Erfolge, Kosmetik und Optionen."
-    },
-    {
-      "q": "Der Raumcode funktioniert nicht.",
-      "a": "Der Code hat 5 Zeichen (Buchstaben und Ziffern). Der Gastgeber muss den Raum offen haben. Kommt „Dein Browser unterstützt diese Verbindung nicht“, fehlt WebRTC – nimm einen aktuellen Browser."
-    },
-    {
-      "q": "Die Verbindung zum Gastgeber ist beendet – was nun?",
-      "a": "Der Gastgeber führt das Spiel aus. Hat er die Seite geschlossen oder das Internet verloren, endet die Partie. Eröffnet einen neuen Raum."
-    },
-    {
-      "q": "Wie spielen wir zu viert an einem Gerät?",
-      "a": "„Lokal zu zweit bis viert“ wählen. Ihr reicht das Gerät weiter; vor jedem Minispiel bestätigt jeder, dass er bereit ist."
-    },
-    {
-      "q": "Das Spiel ruckelt.",
-      "a": "Stelle in den Optionen die Grafikqualität auf Niedrig oder lass „Automatisch“ – dann senkt das Spiel die Qualität selbst. „Weniger Bewegung“ hilft zusätzlich."
-    },
-    {
-      "q": "Sind die Bots im Vorteil?",
-      "a": "Nein. Bots nutzen dieselben Regeln und Informationen wie Menschen, ohne versteckte Boni. Sie spielen nur unterschiedlich gut (leicht, mittel, schwer)."
-    }
-  ]
+ "id": "partyverse",
+ "handbuch": [
+  {
+   "t": "Ziel des Spiels",
+   "p": [
+    "PARTYVERSE ist ein Brettspiel-Partyspiel in 3D für 1 bis 4 Menschen; freie Plätze übernehmen Computergegner. Ihr würfelt, lauft über eine von sechs Welten, sammelt Glimmer und kauft dafür Kronen.",
+    "Wer nach der letzten Runde und den Bonuskronen die meisten Kronen hat, gewinnt. Bei Gleichstand zählen die Glimmer."
+   ]
+  },
+  {
+   "t": "Hauptmenü",
+   "list": [
+    "Party: das große Brettspiel. Welt, Rundenzahl (5, 10, 15, 20 oder 30), Bonuskronen und Stärke der Computergegner wählen, dann die Figuren.",
+    "Minispiel-Arena: Minispiele frei wählen und ohne Brett als Turnier spielen.",
+    "🌐 Online & Handys: Raum eröffnen oder mit Code, Link oder QR-Code beitreten.",
+    "Weiterspielen: erscheint, wenn eine angefangene Party gespeichert ist.",
+    "Aussehen (Figur, Hut, Glitzerspur), Erfolge, Regeln und Optionen."
+   ]
+  },
+  {
+   "t": "Ablauf einer Runde",
+   "steps": [
+    "Zu Beginn wird ausgewürfelt, wer anfängt. Jeder startet mit 10 Glimmern.",
+    "Wer dran ist, kann einen Gegenstand benutzen (höchstens drei im Gepäck), auf die Karte schauen und dann würfeln: mit dem Zehnerwürfel (1 bis 10) oder mit dem eigenen Würfel der Figur.",
+    "Die Figur läuft Feld für Feld. An Abzweigungen wählst du den Weg.",
+    "Läden, Geist Flacker, Haltestellen und Tore wirken im Vorbeigehen und zählen nicht als Schritt.",
+    "Kommst du an der Krone vorbei und hast genug Glimmer (normal 20), kannst du sie kaufen. Danach zieht sie um.",
+    "Das Feld, auf dem du stehen bleibst, wirkt.",
+    "Haben alle gezogen, folgt ein Minispiel. Platz 1 bekommt 10, Platz 2 bekommt 6 und Platz 3 bekommt 3 Glimmer."
+   ]
+  },
+  {
+   "t": "Die Felder",
+   "list": [
+    "Start: Hier beginnt die Reise. 3 Glimmer.",
+    "Blaues Feld: 3 Glimmer für dich.",
+    "Rotes Feld: Du verlierst 3 Glimmer.",
+    "Gegenstandsfeld: Du bekommst einen Gegenstand.",
+    "Ereignisfeld: Hier passiert, was nur diese Welt kann.",
+    "Glücksfeld: Ein Rad voller Gewinne.",
+    "Pechfeld: Ein Rad voller Ärger.",
+    "Alle gegen alle: Minispiel um einen Topf, in den alle einzahlen.",
+    "Störfunk-Feld: Graf Störfunk dreht an deinem Glück.",
+    "Bank: Vorbeigehen kostet 3 Glimmer, landen leert die ganze Bank.",
+    "Chaosfeld: Wer gibt wem was? Drei Räder entscheiden.",
+    "Laden: Kauf im Vorbeigehen Gegenstände.",
+    "Geist Flacker: Stiehlt für dich Glimmer (umsonst) oder eine Krone (50).",
+    "Haltestelle: Für 5 Glimmer zu einer anderen Station fahren.",
+    "Tor: 5 Glimmer oder ein Generalschlüssel öffnen den Weg."
+   ]
+  },
+  {
+   "t": "Gegenstände",
+   "list": [
+    "🥤 Turbo-Brause (3 Glimmer): +5 auf deinen nächsten Wurf.",
+    "🎲 Doppelwürfel (5 Glimmer): Zwei Würfel. Pasch bringt 10 Glimmer extra.",
+    "🎰 Dreifachwürfel (10 Glimmer): Drei Würfel auf einmal. Pasch 20, Drilling 30 Glimmer extra.",
+    "🎯 Wunschwürfel (12 Glimmer): Du bestimmst die Zahl von 1 bis 10.",
+    "🍯 Klebewürfel (3 Glimmer): Ein Gegner würfelt beim nächsten Mal nur 1 bis 3.",
+    "🌀 Kronenportal (25 Glimmer): Bringt dich direkt zur Krone.",
+    "🔀 Tauschbox (7 Glimmer): Tauscht deinen Platz mit einem zufälligen Mitspieler.",
+    "🪤 Glimmerfalle (4 Glimmer): Leg sie auf dein Feld: Wer darauf landet, zahlt dir 10 Glimmer.",
+    "🥊 Duellhandschuh (7 Glimmer): Fordere jemanden zum Duell um bis zu 15 Glimmer.",
+    "🔔 Geisterglocke (15 Glimmer): Ruft Geist Flacker, der für dich stiehlt.",
+    "🗝️ Generalschlüssel (3 Glimmer): Öffnet ein Tor, ohne zu bezahlen.",
+    "🧲 Kronenmagnet (6 Glimmer): Schickt die Krone an einen anderen Ort.",
+    "🛡️ Schutzschirm (6 Glimmer): Wehrt den nächsten Diebstahl ab."
+   ]
+  },
+  {
+   "t": "Gefährten",
+   "p": [
+    "Ab Runde 3 taucht auf dem Brett ein Gefährte auf. Wer ihn erreicht, startet einen Wettstreit, bei dem alle mitmachen. Der Sieger bekommt den Gefährten für drei Runden."
+   ],
+   "list": [
+    "🐝 Summi: Trägt dich ein Stück: 1 bis 4 Felder extra bei jedem Wurf.",
+    "❄️ Frosti: Handelt eiskalt: Kronen kosten die Hälfte.",
+    "🐉 Funki: Stibitzt jedem, den du überholst, 4 Glimmer.",
+    "🍄 Morchel: Schenkt dir vor jedem Zug einen Gegenstand.",
+    "🤖 Blechi: Druckt dir vor jedem Zug 5 Glimmer."
+   ]
+  },
+  {
+   "t": "Minispiele und Teams",
+   "p": [
+    "Es gibt 27 Minispiele: 16 für jeder gegen jeden, 4 mit einem gegen drei, 4 mit zwei gegen zwei, 2 Duelle und einen Bosskampf. Vor jedem Minispiel siehst du Ziel und Knöpfe.",
+    "Die Farbe des Felds, auf dem du stehst, entscheidet über die Teams: gleiche Farbe, gleiches Team. Bei zwei gegen zwei bekommt jeder Sieger 10 Glimmer, bei einem gegen drei der Einzelne 15."
+   ]
+  },
+  {
+   "t": "Bosskampf und Endspurt",
+   "p": [
+    "In Partien ab 10 Runden stört Graf Störfunk kurz vor dem Ende die Sendung. Im Bosskampf arbeiten alle zusammen, trotzdem zählen die eigenen Treffer: 15, 10, 6 und 3 Glimmer.",
+    "Der Endspurt umfasst die letzten 2, 3 oder 5 Runden (bei 5, 10 oder ab 15 Runden). Blaue und rote Felder zählen dann doppelt, und wer auf dem Feld eines anderen landet, fordert ihn zum Duell.",
+    "Zum Start des Endspurts dreht der Letzte am Rad: Minispiele zahlen doppelt, Störfunk überall, Kronen 10 Glimmer billiger oder 20 Glimmer für den Letzten."
+   ]
+  },
+  {
+   "t": "Bonuskronen",
+   "p": [
+    "Am Ende gibt es zwei Bonuskronen, ab 15 Runden drei. Welche es sind, wird aus sieben ausgelost."
+   ],
+   "list": [
+    "Minispiel-Krone: die meisten Minispiele gewonnen.",
+    "Wanderkrone: am weitesten gelaufen.",
+    "Abenteuerkrone: auf den meisten Ereignisfeldern.",
+    "Trickkrone: die meisten Gegenstände benutzt.",
+    "Shoppingkrone: am meisten ausgegeben.",
+    "Pechkrone: am häufigsten auf Pechfeldern.",
+    "Schatzkrone: die meisten Glimmer auf einmal besessen."
+   ]
+  },
+  {
+   "t": "Steuerung",
+   "p": [
+    "Überall gilt dasselbe: Stick zum Laufen und Wählen, A und B für Aktionen."
+   ],
+   "list": [
+    "Tastatur: WASD oder Pfeile, Leertaste oder Enter ist A, Umschalt oder E ist B, Esc öffnet die Pause.",
+    "Handy und Tablet: Stick und Knöpfe erscheinen im Minispiel von selbst, auf dem Brett tippst du die Knöpfe an.",
+    "Controller: linker Stick oder Steuerkreuz, A und B, Start für die Pause.",
+    "Zu zweit an einer Tastatur: links WASD mit Leertaste, rechts Pfeile mit Enter. Am Handy teilt sich der Bildschirm. Mit Controllern spielen bis zu vier Menschen an einem Gerät.",
+    "Tippen und halten (oder A halten) spult die Züge der Computergegner vor."
+   ]
+  },
+  {
+   "t": "Online und TV",
+   "p": [
+    "Unter „🌐 Online & Handys“ eröffnest du einen Raum und teilst Link, Code oder QR-Code. Bis zu vier Spieler treten von überall bei, jeder am eigenen Gerät. Der Gastgeber wählt Welt und Regeln.",
+    "„📺 Auf dem TV“ zeigt nur das Brett, gespielt wird auf den Handys.",
+    "Fällt jemand aus der Verbindung, übernimmt der Computer. Mit demselben Namen und Code kommt man zurück in die laufende Partie."
+   ]
+  },
+  {
+   "t": "Speichern und Optionen",
+   "list": [
+    "Jede Party an einem Gerät wird zu Beginn jeder Runde gespeichert und über „Weiterspielen“ fortgesetzt.",
+    "Erfolge, Hüte und Glitzerspuren bleiben auf dem Gerät. Mit der Google-Anmeldung im Hauptmenü sind sie auf allen Geräten dabei.",
+    "Optionen: Lautstärke, Musik, Effekte, Grafik, Tempo auf dem Brett, Kamerawackeln, große Schrift, weniger Bewegung, Vollbild."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Tipps für Einsteiger",
+   "list": [
+    "Fang mit Wurzelwild und 5 Runden an. Das Brett ist übersichtlich.",
+    "Behalte 20 Glimmer in der Tasche, wenn die Krone in deiner Nähe ist.",
+    "Schau vor dem Würfeln auf die Karte. Sie zeigt, wo die Krone steht.",
+    "Benutze Gegenstände früh. Mehr als drei passen nicht ins Gepäck."
+   ]
+  },
+  {
+   "t": "Strategien für Fortgeschrittene",
+   "list": [
+    "Eigener Würfel oder Zehnerwürfel? Nimm den eigenen, wenn du eine bestimmte Entfernung brauchst. Brumm würfelt fast immer 4 bis 6, Zapp entweder 1 oder 9 bis 10.",
+    "Doppelwürfel und Turbo-Brause lohnen sich, wenn die Krone 8 bis 15 Felder entfernt ist.",
+    "Lauf beim Gefährten vorbei, auch wenn es ein Umweg ist. Blechi bringt in drei Runden 15 Glimmer, Frosti halbiert den Kronenpreis.",
+    "Die Bank füllt sich mit jedem, der vorbeigeht. Je später du auf ihr landest, desto mehr liegt darin.",
+    "Ein Schutzschirm lohnt sich, sobald du 50 Glimmer oder eine Krone Vorsprung hast."
+   ]
+  },
+  {
+   "t": "Profi-Tricks",
+   "list": [
+    "Heb dir den Kronenmagneten auf, bis ein Gegner direkt vor der Krone steht.",
+    "Geist Flacker stiehlt für 50 Glimmer eine Krone. Das dreht das Spiel um zwei Kronen.",
+    "Vor dem Endspurt Glimmer sammeln: Mit dem Kronenportal (25) und dem Kronenpreis (20) kaufst du mit 45 Glimmern eine sichere Krone.",
+    "Leg die Glimmerfalle auf Felder kurz vor der Krone, dort bleiben viele stehen.",
+    "Bonuskronen mitnehmen: Benutze jeden Gegenstand, statt ihn wegzulegen. Das zählt für die Trickkrone."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Alle Glimmer im Laden ausgeben und dann ohne Geld an der Krone vorbeilaufen.",
+    "Im Endspurt auf rote Felder ziehen. Sie kosten dann 6 Glimmer.",
+    "Bei einem gegen drei als Gruppe auf einem Haufen stehen. Verteilt euch.",
+    "Am letzten Tag auf einen Laden sparen. Glimmer zählen nur bei Gleichstand."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Beste Strategie je Phase",
+   "list": [
+    "Erstes Drittel: Glimmer sammeln, in den ersten Laden für Doppelwürfel oder Generalschlüssel gehen, jede erreichbare Krone kaufen.",
+    "Mitte: Gefährten holen, Geist Flacker nutzen, die Besonderheit der Welt einplanen.",
+    "Vor dem Bosskampf: Gegenstände für den Endspurt aufheben (Kronenportal, Wunschwürfel, Kronenmagnet).",
+    "Endspurt: Nur noch Kronen zählen. Gib alle Glimmer dafür aus."
+   ]
+  },
+  {
+   "t": "Welt Wurzelwild (1 Stern)",
+   "p": [
+    "Der singende Wald."
+   ],
+   "list": [
+    "Nur eine der beiden Wurzelbrücken durch die Mitte ist offen, jede Runde die andere. Steht die Krone gegenüber, warte auf „deine“ Brücke, statt außen herum zu laufen.",
+    "Bienenfelder tragen dich zu einer zufälligen Blüte. Gut, wenn du weit von der Krone weg bist.",
+    "Auf Knorr-Feldern niest Opa Knorr: Es regnet Glimmer oder Kastanien."
+   ]
+  },
+  {
+   "t": "Welt Funkinsel (2 Sterne)",
+   "p": [
+    "Sender, Strand und Vulkan."
+   ],
+   "list": [
+    "Alle 4 Runden bricht der Vulkan aus. Oben rechts siehst du, wann es so weit ist. Sei dann nicht auf dem Gipfelweg, sonst landest du am Strand.",
+    "Nach dem Ausbruch sind Lavafelder zwei Runden lang rot. Weich auf den Strandweg aus.",
+    "Das Funkboot bringt dich zum Steg auf der anderen Seite. Das spart eine halbe Runde.",
+    "Der Funkturm spielt einen von vier Hits, der auf alle wirkt."
+   ]
+  },
+  {
+   "t": "Welt Prismara (3 Sterne)",
+   "p": [
+    "Der gläserne Gipfel."
+   ],
+   "list": [
+    "Die Krone auf dem Gipfel bringt 10 Glimmer extra. Der direkte Aufstieg führt durch ein Tor: 5 Glimmer oder Generalschlüssel.",
+    "Glockenfelder lösen eine Lawine aus. Stehen Gegner auf dem Steilhang, ist das Feld Gold wert.",
+    "Rutschfelder bringen dich mit dem Schlitten schnell ins Tal und geben Glimmer."
+   ]
+  },
+  {
+   "t": "Welt Nova Nexus (4 Sterne)",
+   "p": [
+    "Station am Rand der Galaxis."
+   ],
+   "list": [
+    "Vier Plattformen, Sprungtore mit wechselndem Ziel: Schau vor dem Zug auf die Karte, wohin das Tor diese Runde führt.",
+    "Jede zweite Runde ist Meteoralarm. Wer am Ende der Runde auf der markierten Plattform steht, verliert 10 Glimmer und landet am Start.",
+    "Mit einem Konsolenfeld lenkst du den Meteor auf die Plattform des Führenden."
+   ]
+  },
+  {
+   "t": "Welt Paradox City (4 Sterne)",
+   "p": [
+    "Die Stadt, die nie schläft."
+   ],
+   "list": [
+    "An der Kronenbörse kostet die Krone 10, 20 oder 30 Glimmer. Die Tafel zeigt auch den Kurs von morgen: Bei 30 lieber eine Runde warten, wenn morgen 10 dransteht.",
+    "Die U-Bahn kostet 5 Glimmer und bringt dich quer durch die Stadt, oft direkt zur Krone.",
+    "Am Glimmerautomaten sind Gewinne etwas häufiger als Verluste."
+   ]
+  },
+  {
+   "t": "Welt Infinity Carnival (5 Sterne)",
+   "p": [
+    "Der Rummel ohne Ende."
+   ],
+   "list": [
+    "Drei Zelte, eine Krone. Ein leeres Zelt kostet 5 Glimmer Eintritt. Merk dir, welche schon leer waren: Beim dritten weißt du es sicher.",
+    "Nach jedem Kronenkauf wird neu gemischt.",
+    "Das Riesenrad hebt dich auf die andere Seite.",
+    "Die Achterbahn nimmt jedem auf der Strecke 5 Glimmer ab und gibt sie dem, der sie gerufen hat."
+   ]
+  },
+  {
+   "t": "Minispiele: Jeder gegen jeden",
+   "list": [
+    "🧊 Rempelring: Bleib in der Mitte, die Scholle schmilzt von außen. Rempeln, wenn der Gegner am Rand steht.",
+    "💰 Glimmerregen: Achte auf die Schatten am Boden und lauf vor Bomben weg.",
+    "🍯 Bodenlos: Lauf Kurven statt gerader Linien und spring über Lücken.",
+    "🌀 Walzenlauf: Unterer Balken: springen. Oberer Balken: ducken. Bleib nahe der Mitte, dort hast du mehr Zeit.",
+    "🎨 Farbklecks: Hol Rollen und Farbbomben und übermale den Führenden.",
+    "🐲 Schlaf, Drache!: Stopp lieber zu früh. Der Hechtsprung lohnt sich direkt nach dem Umdrehen.",
+    "🏎️ Kartflitzer: Turbo auf den Geraden, über die Pfeile fahren lädt nach.",
+    "🍔 Burgerbude: Über deinem Kopf steht die nächste Zutat. Springen fängt früher.",
+    "☃️ Schneeballschlacht: Nach jedem Wurf hinter eine Mauer.",
+    "📻 Heiße Frequenz: Halte Abstand, bis das Radio schnell piept, dann hilft der Sprint.",
+    "🎣 Angelteich: Kleine Zupfer ignorieren. Weit auswerfen bringt dicke Fische.",
+    "🔢 Zählmeister: Zähl nur die gesuchte Sorte, am besten in Zweiergruppen.",
+    "🏗️ Stapelturm: Lass den Block kurz vor der Mitte los.",
+    "🥤 Limo-Alarm: Schau zwei Plattformen voraus.",
+    "🕺 Tanzfläche: Drück erst, wenn der Pfeil im Ring liegt. Serien bringen mehr.",
+    "🏝️ Farbinsel: Steh in der Mitte, von dort ist jede Farbe nah."
+   ]
+  },
+  {
+   "t": "Minispiele: Einer gegen drei",
+   "list": [
+    "💣 Kanonier: Als Gruppe verteilen; als Kanonier vor die laufenden Ziele schießen.",
+    "🔦 Scheinwerfer: Als Gruppe auseinanderlaufen; das Licht schafft nur einen auf einmal.",
+    "🎳 Riesenkugel: Im letzten Moment zur Seite hechten, die Kugel lenkt träge.",
+    "🔨 Hammermeister: Kurz auftauchen, Stern holen, abtauchen. Der Hammer wechselt von Loch zu Loch."
+   ]
+  },
+  {
+   "t": "Minispiele: Zwei gegen zwei",
+   "list": [
+    "⚽ Strandkick: Einer bleibt hinten. Ohne Ball ist A eine Grätsche.",
+    "🪢 Tauziehen: Lieber genau im grünen Bereich als schnell drücken.",
+    "🎃 Erntehelfer: Kürbisse zählen 4, machen aber langsam. Schubsen lässt Gegner fallen lassen.",
+    "🛶 Kanurennen: Abwechselnd paddeln. Paddelt nur einer, dreht sich das Kanu."
+   ]
+  },
+  {
+   "t": "Minispiele: Duell und Boss",
+   "list": [
+    "⚡ Schnellzieher: Auf das Ausrufezeichen warten. Zu früh kostet die Runde.",
+    "🎈 Ballonpoker: Bis zu dreimal pumpen, dann B. Wird der Ballon rot, nur noch einmal.",
+    "📡 Störfunk-Show: Noten aufheben, werfen, über die Schallwellen springen."
+   ]
+  },
+  {
+   "t": "Die eigenen Würfel der Figuren",
+   "list": [
+    "Pip, Hüpfwürfel: 3, 4, 5, 6, 6, 7",
+    "Brumm, Steinwürfel: 4, 5, 5, 5, 6, 6",
+    "Lumi, Lichtwürfel: 2, 3, 5, 6, 8, 8",
+    "Zapp, Blitzwürfel: 1, 1, 1, 9, 10, 10",
+    "Mokka, Tüftelwürfel: 1, 3, 5, 7, 9, 9",
+    "Quirl, Zauberwürfel: 2, 2, 4, 4, 10, 10",
+    "Flora, Blütenwürfel: 3, 3, 5, 5, 7, 8",
+    "Vex, Geisterwürfel: 0, 0, 6, 6, 10, 12"
+   ]
+  },
+  {
+   "t": "Erfolge und Freischaltungen",
+   "list": [
+    "Erster Schritt: Beende deine erste Partie.",
+    "Stammgast: Beende 10 Partien. Belohnung: Glitzerspur Violett.",
+    "Veteran: Beende 50 Partien. Belohnung: Hut Sternenband.",
+    "Erster Triumph: Gewinne eine Partie.",
+    "Serienmeister: Gewinne 10 Partien. Belohnung: Hut Krone.",
+    "Unbesiegbar: Gewinne 25 Partien. Belohnung: Glitzerspur Gold.",
+    "Minispieler: Spiele 10 Minispiele.",
+    "Minispiel-Profi: Gewinne 25 Minispiele. Belohnung: Hut Zylinder.",
+    "Minispiel-Legende: Spiele 100 Minispiele.",
+    "Glimmersammler: Sammle insgesamt 100 Glimmer.",
+    "Glimmerhort: Sammle insgesamt 1000 Glimmer. Belohnung: Glitzerspur Grün.",
+    "Wanderer: Laufe insgesamt 500 Felder.",
+    "Weltenbummler: Laufe insgesamt 5000 Felder. Belohnung: Glitzerspur Orange.",
+    "Online-Debüt: Beende eine Online-Partie. Belohnung: Glitzerspur Weiß.",
+    "Weltenreisende: Spiele auf allen 6 Welten. Belohnung: Hut Propellerkappe.",
+    "Ausdauer: Spiele insgesamt eine Stunde.",
+    "Allein gegen alle: Gewinne eine Partie mit vier Spielern.",
+    "Minispiel-Dominator: Gewinne in einer Partie mindestens 3 Minispiele.",
+    "Lange Reise: Beende eine Partie mit mindestens 15 Runden.",
+    "Kronensammler: Habe am Ende einer Partie mindestens 3 Kronen."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kann ich eine Party später weiterspielen?",
+   "a": "Ja. Partys an einem Gerät werden zu Beginn jeder Runde gespeichert. Im Hauptmenü erscheint „Weiterspielen“. Online-Partien laufen nur, solange der Gastgeber da ist."
+  },
+  {
+   "q": "Der Raumcode funktioniert nicht. Was nun?",
+   "a": "Prüf, ob der Gastgeber das Spiel noch offen hat und beide Geräte online sind. Der Code hat 5 Zeichen. Am einfachsten geht der Link oder der QR-Code."
+  },
+  {
+   "q": "Können wir ohne Internet spielen?",
+   "a": "Ja, Party und Arena an einem Gerät brauchen kein Netz. In der easygames-App ist das Spiel dabei, im Browser reicht es, wenn es einmal geladen wurde."
+  },
+  {
+   "q": "Wie spielen wir zu viert an einem Gerät?",
+   "a": "Mit zwei angeschlossenen Controllern plus Tastatur für zwei, oder mit mehr Controllern. Ohne Controller gehen zwei Spieler. Alternativ tritt jeder mit dem eigenen Handy bei."
+  },
+  {
+   "q": "Das Spiel ruckelt. Was hilft?",
+   "a": "Unter Optionen die Grafik auf Niedrig stellen. Automatisch passt sich die Schärfe an die Bildrate an."
+  },
+  {
+   "q": "Wie lange dauert eine Partie?",
+   "a": "Rechne mit ungefähr drei Minuten je Runde. „Tempo auf dem Brett: Schnell“ und Vorspulen verkürzen das."
+  }
+ ]
 }

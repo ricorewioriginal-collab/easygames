@@ -8,7 +8,7 @@ const mime = { html: 'text/html', js: 'text/javascript', json: 'application/json
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   let f = path.join(root, u === '/' ? 'index.html' : u);
-  if (u !== '/' && u.endsWith('/')) f = path.join(f, 'index.html');   // Spielordner wie ricoville/ liefern ihre index.html
+  if (u !== '/' && u.endsWith('/')) f = path.join(f, 'index.html');   // Spielordner wie lumenau/ liefern ihre index.html
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': mime[f.split('.').pop()] || 'application/octet-stream' }); res.end(fs.readFileSync(f));
 });

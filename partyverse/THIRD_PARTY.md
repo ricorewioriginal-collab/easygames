@@ -1,16 +1,16 @@
-# Drittanbieter-Software
+# Fremde Inhalte und Bibliotheken
 
-PARTYVERSE verwendet **keine fremden Assets**: Figuren, Welten, Musik und Klänge sind eigene Arbeiten (3D-Modelle aus Code, Musik und Effekte prozedural erzeugt).
+Figuren (die acht Spielfiguren), Welten, Regeln, Minispiele, Texte und Musik sind eigene Arbeiten.
 
-Folgende Open-Source-Bibliotheken werden eingesetzt (Version und Lizenz aus `package.json` bzw. `node_modules/*/package.json` geprüft):
-
-| Paket | Version | Lizenz | Verwendung |
+| Inhalt | Quelle | Lizenz | Verwendung |
 | --- | --- | --- | --- |
-| three | 0.170.0 | MIT | 3D-Darstellung |
-| qrcode-generator | 1.4.4 | MIT | QR-Codes für Einladungslinks zeichnen |
-| jsqr | 1.4.0 | Apache-2.0 | QR-Codes prüfen (nur in den Tests) |
-| vite | 5.4.21 | MIT | Entwicklung und Build |
-| typescript | 5.6.3 | Apache-2.0 | Programmiersprache und Typprüfung |
-| vitest | 2.1.9 | MIT | Tests |
+| 3D-Modelle (Bäume, Häuser, Möbel, Speisen …) | KayKit (Kay Lousberg), Kenney – über npm `@nice2dev/assets-3d-games` 1.1.0 | CC0 1.0 | `packs/*.pvm`, zu Eckpunktfarben gebacken und umgefärbt |
+| Weltraum-Modelle | Kenney Space Kit – über npm `@anabis/kenney-space-kit-mirror` 2.0.0 | CC0 1.0 | `packs/*.pvm` |
+| Animierte Nebenfiguren (Gefährten, Graf Störfunk, Drache …) | Quaternius – über npm `@netforge/asset-library-files` 0.2.0 | CC0 1.0 | `figuren/` |
+| Schrift Fredoka | The Fredoka Project Authors | SIL OFL 1.1 | `schrift/` |
+| Soundeffekte | aus dem easygames-Spiel `anmacha-kart` übernommen | eigene Klangsynthese mit CC0-Aufnahmen, Nachweise in `anmacha-kart/LIZENZ.md` | `sfx/` |
+| three 0.170.0 | npm | MIT | 3D-Darstellung |
+| qrcode-generator 1.4.4 | npm | MIT | QR-Codes |
+| vite, vitest, typescript, eslint | npm | MIT, Apache-2.0 | nur Entwicklung |
 
-PARTYVERSE ist ein unabhängiges Spiel mit eigener Marke. Es enthält kein Nintendo-Material und steht in keiner Verbindung zu Nintendo.
+PARTYVERSE ist ein eigenständiges Spiel und steht in keiner Verbindung zu Nintendo.

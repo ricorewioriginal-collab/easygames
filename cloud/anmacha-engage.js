@@ -1,5 +1,5 @@
 /*! AnMaCha Bindung & Verwaltung – Firestore-REST-Bausteine für Nutzungsstatistik, Tagesherausforderung, Profil/Freunde/Einladungen und die Betreiber-Auswertung (reine Funktionen ohne DOM).
- *  Regeln: cloud/firestore.rules (Abschnitte „Nutzungsstatistik“, „Tagesherausforderung“, „Profil, Freunde, Einladungen“); Tests: node tools/test-engage.mjs, ricoville-src/firebase/engage.rules.test.mjs. */
+ *  Regeln: cloud/firestore.rules (Abschnitte „Nutzungsstatistik“, „Tagesherausforderung“, „Profil, Freunde, Einladungen“); Tests: node tools/test-engage.mjs, lumenau-src/firebase/engage.rules.test.mjs. */
 (function (root) {
   'use strict';
   var ADMIN_EMAIL = 'ricorewioriginal@gmail.com';

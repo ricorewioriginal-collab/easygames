@@ -1,4 +1,4 @@
-/* Gefährten als Anime-Modelle (models/vf/<name>.glb, Sketchfab CC BY, nach dem Master Sheet umgefärbt, tools/make-zotik-vroid.mjs).
+/* Gefährten nach dem Master Sheet (models/vf/<name>.glb): Figurenbasis von Aetherion/Tausend Banner, Kleidung und Haare aus tools/zotik-figuren (bau.py, leute.py).
    Das Quaternius-Gerüst der Figur (kaykit.js qchar) bleibt unsichtbar und spielt weiter alle Bewegungen (Stehen, Laufen, Angriff, Treffer, Tod …).
    Jedes Bild wird die Drehung jedes Gerüstknochens gegenüber seiner Bindehaltung (beide Modelle stehen in T-Haltung) auf den passenden
    Knochen des Anime-Modells übertragen, die Hüfte auch in der Höhe. Waffen wandern in die Hände des neuen Modells. Kein Gameplay. */
@@ -13,8 +13,26 @@ export function createVFig({ T, G, TOUCH }) {
   for (const [s, w] of [['l', 'left'], ['r', 'right']]) Object.assign(MAP, { ['shoulder' + s]: w + 'shoulder', ['upperarm' + s]: w + 'arm', ['lowerarm' + s]: w + 'elbow', ['fist' + s]: w + 'wrist',
     ['upperleg' + s]: w + 'leg', ['lowerleg' + s]: w + 'knee', ['foot' + s]: w + 'ankle' });
   const mats = new Map();
-  function toon(s) {
+  /* Dorfbewohner (vk_*.glb, tools/zotik-figuren/volk.py): graue Textur + Farbmaske, je Person eingefärbt. pal: { skin, hair, top, top2, pants, trim } */
+  const PALK = ['skin', 'hair', 'top', 'top2', 'pants', 'trim'];
+  function volk(s, pal) {
+    const m = new T.MeshStandardMaterial({ map: s.map, normalMap: TOUCH ? null : s.normalMap, roughness: .8, metalness: 0, skinning: true });
+    m.map.encoding = T.sRGBEncoding; m.map.anisotropy = TOUCH ? 2 : 4; m.name = s.name;
+    const mk = s.emissiveMap; mk.encoding = T.LinearEncoding; const cols = [new T.Color(0xffffff), ...PALK.map(k => new T.Color(pal[k] ?? 0xcccccc).convertSRGBToLinear())];
+    m.onBeforeCompile = sh => { sh.uniforms.vkM = { value: mk }; sh.uniforms.vkC = { value: cols };
+      sh.fragmentShader = 'uniform sampler2D vkM; uniform vec3 vkC[7];\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        { vec3 k = smoothstep(vec3(.25), vec3(.75), texture2D(vkM, vUv).rgb), n = 1. - k;   // Würfelecken der Maske → Farben
+          diffuseColor.rgb *= vkC[0] * (n.r * n.g * n.b + k.r * k.g * k.b) + vkC[1] * k.r * n.g * n.b + vkC[2] * n.r * k.g * n.b + vkC[3] * n.r * n.g * k.b + vkC[4] * k.r * k.g * n.b + vkC[5] * n.r * k.g * k.b + vkC[6] * k.r * n.g * k.b; }`)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * .24;'); };
+    m.customProgramCacheKey = () => 'zotik-volk'; return m;
+  }
+  function toon(s, pal) {
+    if (s.emissiveMap) return volk(s, pal || {});
     if (mats.has(s)) return mats.get(s);
+    if (s.normalMap) {   // eigene Figuren: gemalte Textur mit Normalmap, gleiches Material wie Zotik (zfig.js)
+      const m = new T.MeshStandardMaterial({ map: s.map, normalMap: TOUCH ? null : s.normalMap, roughness: .78, metalness: 0, skinning: true, emissive: 0xffffff, emissiveMap: s.map, emissiveIntensity: .24 });
+      m.map.encoding = T.sRGBEncoding; m.map.anisotropy = TOUCH ? 2 : 8; m.name = s.name; mats.set(s, m); return m;
+    }
     const blend = s.transparent, m = new T.MeshToonMaterial({ map: s.map, color: 0xffffff, gradientMap: G, skinning: true, alphaTest: s.alphaTest || (blend ? 0 : 0), transparent: blend, depthWrite: !blend, side: s.side });
     if (m.map) { m.map.encoding = T.sRGBEncoding; m.map.anisotropy = TOUCH ? 2 : 4; } m.name = s.name; mats.set(s, m); return m;
   }
@@ -38,7 +56,7 @@ export function createVFig({ T, G, TOUCH }) {
     const sb = {}; sk.bones.forEach((b, i) => { sb[norm(b.name)] = i; });
     /* neues Modell */
     const m = SkeletonUtils.clone(g.scene); m.name = 'vfig';
-    m.traverse(x => { if (!x.isMesh) return; x.material = toon(x.material); x.castShadow = !TOUCH; x.receiveShadow = false; x.frustumCulled = false; });
+    m.traverse(x => { if (!x.isMesh) return; x.material = toon(x.material, o.pal); x.castShadow = !TOUCH; x.receiveShadow = false; x.frustumCulled = false; });
     const db = {}; m.traverse(b => { if (b.isBone) db[norm(b.name)] = b; });
     root.add(m); root.updateMatrixWorld(true);
     let lo = 1e9, hi = -1e9; m.traverse(b => { if (b.isBone) { b.getWorldPosition(_p); root.worldToLocal(_p); lo = Math.min(lo, _p.y); hi = Math.max(hi, _p.y); } });
@@ -60,6 +78,8 @@ export function createVFig({ T, G, TOUCH }) {
     for (const h of hands) for (const c of h.children) if (!c.isBone) keep.push(c);
     src.traverse(x => { if ((x.isMesh || x.isPoints) && !keep.some(k => { for (let p = x; p; p = p.parent) if (p === k) return true; return false; })) hide.push(x); });
     const V = { m, sk, mesh, R, hp0, hpi, qh, qhb, k, hide, keep, src, first: true, db, deco: o.deco }; P.vfV = V;
+    m.traverse(x => { if (x.isMesh && x.material.normalMap !== undefined && x.material.isMeshStandardMaterial) V.um0 = true; });   // eigene Figur: Waffe steckt im Modell
+    if (db.umhang1) V.um = { t: Math.random() * 6, i: new Map([1, 2, 3].map(n => [db['umhang' + n], n - 1])), s: [0, 1, 2].map(() => ({ a: 0, v: 0 })) };
     step(P, V);
     return V;
   }
@@ -78,14 +98,21 @@ export function createVFig({ T, G, TOUCH }) {
   function swing(P, V, dt) {
     P.root.getWorldPosition(_w); const sp = V.lp && dt > 0 ? Math.min(8, _w.distanceTo(V.lp) / dt) : 0; V.lp = (V.lp || new T.Vector3()).copy(_w);
     V.sp = (V.sp || 0) + (sp - (V.sp || 0)) * Math.min(1, dt * 6);
-    for (const C of V.cloth) { C.t += dt * (2.5 + V.sp);
+    for (const C of V.cloth || []) { C.t += dt * (2.5 + V.sp);
       C.seg.forEach((s, i) => { const tg = (i ? .12 : .1 + Math.min(.9, V.sp * .22)) + Math.sin(C.t * 2.2 - i * .9) * (.03 + .025 * V.sp);
         s.v += ((tg - s.a) * 60 - s.v * 9) * dt; s.a += s.v * dt; s.g.rotation.x = s.a; }); }
   }
 
+  /* Umhang-Knochen (umhang1–3) der eigenen Figuren: wehen beim Laufen nach hinten und schwingen nach */
+  const _x = new T.Vector3(1, 0, 0);
+  function swingBones(V, dt) {
+    V.um.t += dt * (2.2 + V.sp); dt = Math.min(dt, 1 / 30);
+    V.um.s.forEach((s, i) => { const tg = Math.min(.62, V.sp * (i ? .1 : .13)) + Math.sin(V.um.t * 2 - i * .9) * (.018 + .02 * V.sp); s.v += ((tg - s.a) * 55 - s.v * 9) * dt; s.a += s.v * dt; });
+  }
+
   function step(P, V, dt = 1 / 60) {
     for (const x of V.hide) x.visible = false;
-    if (V.cloth) swing(P, V, dt);
+    if (V.cloth || V.um) swing(P, V, dt); if (V.um) swingBones(V, dt);
     const root = P.root, R = V.R; V.src.updateMatrixWorld(true); root.updateMatrixWorld(false);
     _ri.copy(root.matrixWorld).invert();
     /* Gerüst-Netz im Figurenraum (Drehung) */
@@ -94,7 +121,7 @@ export function createVFig({ T, G, TOUCH }) {
     const pq = new Map(); pq.set(V.R.list[0].parent, R.parentQ);
     for (const b of R.list) {
       const r = R.rest.get(b), par = pq.get(b.parent) || R.parentQ, i = R.map.get(b);
-      if (i == null) { _q.copy(par).multiply(r.l0); pq.set(b, _q.clone()); b.quaternion.copy(r.l0); continue; }
+      if (i == null) { _q.copy(par).multiply(r.l0); const u = V.um && V.um.i.get(b); if (u != null) { _q.premultiply(_q2.setFromAxisAngle(_x, V.um.s[u].a)); pq.set(b, _q.clone()); b.quaternion.copy(par).invert().multiply(_q); continue; } pq.set(b, _q.clone()); b.quaternion.copy(r.l0); continue; }
       /* Hautmatrix des Gerüstknochens: Drehung gegenüber der Bindehaltung im Netzraum → in den Figurenraum */
       _m2.multiplyMatrices(sk.bones[i].matrixWorld, sk.boneInverses[i]); _m2.premultiply(mesh.bindMatrixInverse); _m2.multiply(mesh.bindMatrix);
       _m2.decompose(_p, _q, _s); _q.premultiply(mq).multiply(mqi);
@@ -107,7 +134,7 @@ export function createVFig({ T, G, TOUCH }) {
     _p.copy(V.hp0).add(_v).applyMatrix4(V.hpi); V.db.hips.position.copy(_p);
     if (V.first) { V.first = false; V.m.updateMatrixWorld(true);
       const hs = [V.db.rightwrist, V.db.leftwrist], qb = [sk.bones.find(b => norm(b.name) === 'fistr'), sk.bones.find(b => norm(b.name) === 'fistl')];
-      for (const c of V.keep) { const j = qb.indexOf(c.parent); if (j >= 0 && hs[j]) hs[j].attach(c); }
+      for (const c of V.keep) { if (V.um0) { c.visible = false; continue; } const j = qb.indexOf(c.parent); if (j >= 0 && hs[j]) hs[j].attach(c); }
       if (V.deco) V.deco((bn, obj, off) => { const b = V.db[bn]; if (!b || !obj) return; b.getWorldPosition(_p); root.add(obj); obj.position.copy(root.worldToLocal(_p)); if (off) obj.position.add(_v.fromArray(off)); root.updateMatrixWorld(true); b.attach(obj); }, V, (c1, c2, len, wid) => cape(V, c1, c2, len, wid));
     }
   }

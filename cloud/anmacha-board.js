@@ -43,9 +43,9 @@
       { id: 'main', title: 'Wiederhergestellte Inseln', key: 'spinweltenSave', path: 'islandsDone', order: 'desc', unit: 'Inseln' },
       { id: 'mg', title: 'Minispiel-Siege', key: 'spinweltenSave', path: 'stats.mg_wins', order: 'desc', unit: 'Siege' }
     ],
-    'ricoville': [
-      { id: 'main', title: 'Höchstes Level', key: 'ricoville.profile.best', path: 'level', order: 'desc', unit: 'Level' },
-      { id: 'pop', title: 'Meiste Einwohner', key: 'ricoville.profile.best', path: 'pop', order: 'desc', unit: 'Einwohner' }
+    'lumenau': [
+      { id: 'main', title: 'Höchstes Level', key: 'lumenau.profile.best', path: 'level', order: 'desc', unit: 'Level' },
+      { id: 'pop', title: 'Meiste Einwohner', key: 'lumenau.profile.best', path: 'pop', order: 'desc', unit: 'Einwohner' }
     ],
     'ricopoly': [
       { id: 'main', title: 'Höchster Kontostand', key: 'ricopoly.v1.profile', path: 'stats.highestMoney', order: 'desc', unit: '€' }
