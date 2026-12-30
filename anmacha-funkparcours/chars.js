@@ -1,6 +1,6 @@
 /* Titanparcours – die wählbaren Läufer (reine Daten, ohne DOM/Three.js). Erfundene Figuren, keine echten Personen.
    Eigene Läufer: Kopf, Nummer und Hosenfarbe für die Athleten (athlet.js); dazu kommen alle Figuren aus anderen easygames
-   (easyclash/js/roster.js, window.EC_ROSTER): Menschen als realistische Figur, Tiere/Wesen im Look ihres Spiels.
+   (figuren/roster.js, window.EC_ROSTER): Menschen als realistische Figur, Tiere/Wesen im Look ihres Spiels.
    Schlüssel einer Figur: Zahl = eigener Läufer (Index in CHARS), Text = id aus dem Roster. */
 export const CHARS = [
   { n: 'Kira', head: 'w20', no: '24', bottom: '#14161f', role: 'Sprinterin', from: 'Hamburg', motto: 'Erst rennen, dann denken.', st: [5, 4, 3, 3] },

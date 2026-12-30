@@ -39,9 +39,9 @@ BI.GAESTE = [
     lines: ['ich bin Küchentisch-Meisterin im Winzflitzer-Rennen! 🏎️', 'Mit winzigen Autos über riesige Tische – das ist mein Ding!', 'Wer fährt mit mir um die Wette?'] },
   { id: 'g_lotte', name: 'Lotte', icon: '🏁', game: 'Winzflitzer 3D', o: { shirt: 0xff3b6b, pants: 0x2c3554, hair: 0xe8c25a, skin: 0xf5d0b5, style: 'bob', glassT: 1, glassC: 0x333333, shoe: 0xff3b6b },
     lines: ['ich fahre immer die Ideallinie. 🏁', 'Der Billardtisch ist meine Lieblingsstrecke.', 'Schön ordentlich lenken – dann klappt es!'] },
-  { id: 'g_suki', name: 'Suki', icon: '✨', game: 'Spinwelten 3D', o: { shirt: 0x7c4dff, pants: 0x311b92, hair: 0xb388ff, skin: 0xf5d0b5, style: 'long', shoe: 0xffd23f, earring: 1, eyeS: 1 },
-    lines: ['ich funkle wie Sternenstaub! ✨', 'In den Spinwelten baue ich schwebende Inseln wieder auf.', 'Dreh die Runenmaschine – vielleicht gewinnst du was!'] },
-  { id: 'g_zoe', name: 'Tüftlerin Zoe', icon: '⚙️', game: 'Spinwelten 3D', o: { shirt: 0xff8f00, pants: 0x37474f, hair: 0x3b2314, skin: 0xe0a47a, style: 'bun', glassT: 1, glassC: 0xffb300, overall: true, shoe: 0x212121 },
+  { id: 'g_suki', name: 'Suki', icon: '✨', game: 'Wolkenpiraten', o: { shirt: 0x7c4dff, pants: 0x311b92, hair: 0xb388ff, skin: 0xf5d0b5, style: 'long', shoe: 0xffd23f, earring: 1, eyeS: 1 },
+    lines: ['ich funkle wie Sternenstaub! ✨', 'Als Wolkenpiratin baue ich schwebende Inseln auf.', 'Dreh die Schatzwalze – vielleicht gewinnst du was!'] },
+  { id: 'g_zoe', name: 'Tüftlerin Zoe', icon: '⚙️', game: 'Wolkenpiraten', o: { shirt: 0xff8f00, pants: 0x37474f, hair: 0x3b2314, skin: 0xe0a47a, style: 'bun', glassT: 1, glassC: 0xffb300, overall: true, shoe: 0x212121 },
     lines: ['ich tüftle an allem, was sich dreht! ⚙️', 'Zahnräder, Schrauben, Federn – ich liebe Werkzeug.', 'Im Bauland gibt es tolle Sachen zum Bauen!'] },
   { id: 'g_gisela', name: 'Gisela Glanz', icon: '🎤', game: 'Urwaldlager', o: { shirt: 0xf4a300, pants: 0x7a4a10, hair: 0xe9e9e9, skin: 0xf2cfb3, style: 'bun', dress: true, necklace: 0xffffff, earring: 1, wrink: 1, lip: 0xd0403a, shoe: 0xf4a300 },
     lines: ['ich bin Schlagersängerin! Lalaaa! 🎤', 'Im Urwaldlager habe ich am Lagerfeuer gesungen.', 'Applaus, Applaus – du bist mein Lieblingspublikum!'] }

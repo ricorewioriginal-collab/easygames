@@ -66,7 +66,7 @@ Startsignal antippen, dann Zielsignal. Fahrstraße wird nur eingestellt, wenn We
 M Gleisplan · Tab Zeitraffer · F8 Wiederholung der letzten Minute · F9 Bildschirmfoto · F2 Anzeige ein/aus · L Licht · ⇧L Führerstandslicht · O Wischer · X Feststellbremse · F Führerstand wechseln · Esc Pause · F1 Hilfe.
 
 ## Gamepad
-Rechter Trigger fahren, linker Trigger bremsen, A Türen, B Schnellbremsung, X Horn, Y Kamera, LB Wachsam, RB Richtungswender, Start Pause, Steuerkreuz Fahr-/Bremsstufen, rechter Stick umsehen.
+Rechter Trigger fahren, linker Trigger bremsen, B Türen, A Wachsam/Sifa, X Horn, Y Kamera, LB Richtungswender, RB Befehlsmenü, L3 AFB, R3 Schnellbremsung, Start Pause, Steuerkreuz Fahr-/Bremsstufen, rechter Stick umsehen.
 
 ## Karriere
 Ränge: Lokführer-Anwärter → Triebfahrzeugführer Rangier/Nebenbahn → Regionalverkehr → Güterverkehr → Fernverkehr → Hochgeschwindigkeits-Lokführer → Meister-Lokführer. Für einen Aufstieg braucht es Erfahrung und die zugehörige Prüfungsfahrt. Ränge sind Spielelemente, keine echte Qualifikation.
@@ -81,3 +81,11 @@ Drei Profile, automatische Speicherung mit Prüfung und Sicherungskopie, Export/
 Qualität (Automatisch/Niedrig/Mittel/Hoch), Bildrate 30/60/unbegrenzt, fünf Lautstärken, Ansagen, Schwierigkeit, Touch-Hebel links/rechts, reduzierte Anzeige, Umsehen umkehren, Textgröße, Untertitel, Farbenblind-Modus, weniger Bewegung, Sprache (Englisch teilweise).
 
 *Simulation, kein offizielles Produkt der Deutschen Bahn.*
+
+## Kindermodus
+
+Zug aussuchen, dann nur den großen Knopf drücken: Türen auf, Türen zu, Los, Halt. Tempo, Signale und das genaue Halten übernimmt die Fahrautomatik. Sterne gibt es für Türen, rechtzeitiges Halten und Hupen. Tasten: Enter oder Leertaste, H, C, Esc; Controller: A, X, Y, Start.
+
+## AFB und Fahrassistent
+
+Die AFB (Taste D, L3 oder Knopf am Hebel) hält das erlaubte Tempo und bremst für Signale und Langsamfahrten. Am Bahnsteig bremst der Mensch. Der Fahrassistent zeigt den nächsten Schritt.

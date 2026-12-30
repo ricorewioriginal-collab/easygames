@@ -1,6 +1,6 @@
-/* Spinwelten 3D – Sturmangriff (freundschaftlich) auf eine Bot-Insel und Zurückschlagen.
+/* Wolkenpiraten – Sturmangriff (freundschaftlich) auf eine Bot-Insel und Zurückschlagen.
  * Ablauf: 3× Sturmkern -> pending {kind:'attack'} -> Ziel wählen -> Bauwerk wählen -> bestätigen -> attack().
- * Schutzorb des Ziels blockt genau einen Angriff. Treffer: Bauwerk beschädigt, bei erneutem Treffer eine Stufe zurück.
+ * Schutzschild des Ziels blockt genau einen Angriff. Treffer: Bauwerk beschädigt, bei erneutem Treffer eine Stufe zurück.
  * Abbrechen ist möglich (pending bleibt erhalten, bis ein Ziel bestätigt wurde). */
 (function (SW) {
   'use strict';

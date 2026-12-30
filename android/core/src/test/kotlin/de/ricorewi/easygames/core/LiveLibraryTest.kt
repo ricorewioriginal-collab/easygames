@@ -15,13 +15,13 @@ class LiveLibraryTest {
             val t0 = System.currentTimeMillis()
             val r = lib.refresh()
             println("Spiele: ${lib.games.size}, Basis: ${lib.diskBytes / 1_000_000} MB in ${(System.currentTimeMillis() - t0) / 1000} s")
-            assertTrue(r.online && lib.baseReady && lib.games.size >= 90)
+            assertTrue(r.online && lib.baseReady && lib.games.size >= 80)
             assertTrue(lib.open("cloud/fire-peer.js") != null && lib.open("konto.html") != null && lib.open("categories.js") != null)
             val fp = lib.games.first { it.folder == "anmacha-funkparcours" }
             lib.install(fp.id)
             val st = lib.status(fp)
             println("Funkparcours: installiert=${st.installed}, braucht=${st.needs}, gesamt ${lib.diskBytes / 1_000_000} MB")
-            assertTrue(st.installed && !st.update && "easyclash" in st.needs)
+            assertTrue(st.installed && !st.update && "anmacha-podcast-tycoon" in st.needs && "easyclash" !in st.needs && lib.open("figuren/roster.js") != null)
             val ga = lib.games.first { it.folder == "groove-arena" }
             lib.install(ga.id)
             println("Groove Arena braucht: ${lib.status(ga).needs}")

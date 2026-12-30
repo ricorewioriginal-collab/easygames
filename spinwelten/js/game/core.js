@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Spielkern: Zustand + Ereignisse + gemeinsame Hilfen. Die Spielregeln liegen in den Nachbardateien
+/* Wolkenpiraten – Spielkern: Zustand + Ereignisse + gemeinsame Hilfen. Die Spielregeln liegen in den Nachbardateien
  * (spin.js, village.js, combat.js, bots.js, collectibles.js, companions.js, campaigns.js) und erweitern Game.prototype.
  * Alles hier ist ohne DOM lauffähig (Node-Tests, Simulationen). Münzen ändern sich NUR über addCoins/spend (atomar, nie negativ). */
 (function (SW) {

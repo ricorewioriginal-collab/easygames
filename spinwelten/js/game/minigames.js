@@ -1,4 +1,4 @@
-/* Spinwelten 3D – 8 Minispiele
+/* Wolkenpiraten – 8 Minispiele
  * Schnittstelle: const ctrl = SW.Minigames.start(id, host, opts); … ctrl.stop();
  * opts = { lang, difficulty 1..6, seed, input:{on(fn)}, onEnd(result), sfx(name), reducedMotion }
  * Reine, DOM-freie Logik liegt unter SW.Minigames._logic (in Node testbar).

@@ -1,5 +1,5 @@
 /* Bowling-Bahn 3D – Halle mit Neon, glänzende Holzbahn mit Pfeilen, Rinnen, Nachbarbahnen, Kegel (gedrechselt), Kugel mit Fingerlöchern,
- * Bowler: Menschen als realistische easygames-Figur (../figuren), Tiere und Wesen im EASYCLASH-Look (../easyclash/js/model.js), mit Anlauf und Abwurf, Kamera hinter dem Bowler, folgt der Kugel und zeigt die Kegel.
+ * Bowler: Menschen als realistische easygames-Figur (../figuren), Tiere und Wesen im EASYCLASH-Look (../figuren/model.js), mit Anlauf und Abwurf, Kamera hinter dem Bowler, folgt der Kugel und zeigt die Kegel.
  * Welt: x_welt = −x (Kern-x zeigt aus Sicht des Bowlers nach rechts), z die Bahn hinunter. */
 (function () {
   'use strict';

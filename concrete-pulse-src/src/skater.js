@@ -9,6 +9,10 @@ const STEP = 1 / 120;
 const STEP_UP = 0.13;      // Kanten bis zu dieser Höhe rollt man hoch
 const BODY_R = 0.28;       // Körperradius für Wände
 const UP = new Vector3(0, 1, 0);
+// Flatland-Varianten im Manual
+const FLAT = { casper: { name: 'Casper', pts: 220, pps: 190, pitch: 0.42, roll: Math.PI }, onefoot: { name: 'One Foot Manual', pts: 200, pps: 180 }, pogo: { name: 'Pogo', pts: 240, pps: 200, pitch: 1.15 } };
+const damp01 = (m, dt) => (m.rk = Math.min(1, (m.rk || 0) + dt * 6));
+const p0x = sk => sk.pos.x, p0z = sk => sk.pos.z;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
 const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
@@ -40,7 +44,7 @@ export class Skater {
     this.charge = 0; this.air = null; this.grind = null; this.manual = null; this.bail = null;
     this.grace = 0; this.revertT = 0; this.airTime = 0; this.lastGrindT = 1; this.wall = null; this.lastWallT = 1; this.pushPhase = 0; this.pushing = 0;
     this.crouch = 0; this.tuck = 0; this.leanS = 0; this.boardPitch = 0; this.landSquash = 0;
-    this.combo.reset(); this.fakie = false; this.camYaw = yaw; this.takeoff = null;
+    this.combo.reset(); this.fakie = false; this.switchSt = false; this.rig.root.rotation.y = -Math.PI / 2; this.camYaw = yaw; this.takeoff = null;
     this.vis = { yaw, q: Quaternion.Identity() };
     this.apply(0);
   }
@@ -64,6 +68,9 @@ export class Skater {
     for (let i = 0; i < n; i++) { this.step(h); if (i === 0) for (const k in this.edges) this.edges[k] = false; }
     this.flipBuf = Math.max(0, (this.flipBuf || 0) - dt); this.grabBuf = Math.max(0, (this.grabBuf || 0) - dt);
     this.grindBuf = Math.max(0, (this.grindBuf || 0) - dt); this.manualBuf = Math.max(0, (this.manualBuf || 0) - dt); this.revertBuf = Math.max(0, (this.revertBuf || 0) - dt); this.ollieBuf = Math.max(0, (this.ollieBuf || 0) - dt); this.ollieRelBuf = Math.max(0, (this.ollieRelBuf || 0) - dt);
+    // Switch: Körper dreht sich auf dem Brett zur anderen Seite (anderer Fuß vorne)
+    const ry = this.rig.root.rotation, tgt = this.switchSt ? Math.PI / 2 : -Math.PI / 2;
+    if (Math.abs(ry.y - tgt) > 1e-3) ry.y += (tgt - ry.y) * Math.min(1, dt * 12);
     this.apply(dt);
   }
 
@@ -132,6 +139,10 @@ export class Skater {
     if (this.revertT > 0) {
       this.revertT -= dt;
       if (this.revertBuf > 0) { this.revertBuf = 0; this.revertT = 0; this.yaw = wrap(this.yaw + Math.PI); this.fakie = !this.fakie; const e = this.combo.add('Revert', 100); this.game.onTrick(e); this.grace = 0.5; this.game.sfx('revert'); }
+    } else if (this.revertBuf > 0 && !this.manual && n.y > 0.85 && this.charge === 0) {
+      // Revert auf flachem Boden: Fußstellung wechseln (Switch)
+      this.revertBuf = 0; this.switchSt = !this.switchSt; this.game.sfx('revert', 0.5);
+      if (this.game.ui && this.game.ui.flash) this.game.ui.flash(this.switchSt ? 'Switch' : 'Normal');
     }
     // Combo-Ende nach kurzer Gnadenfrist
     if (this.combo.active && !this.manual) { this.grace -= dt; if (this.grace <= 0) this.bank(); }
@@ -194,17 +205,20 @@ export class Skater {
 
   ollie(c, n) {
     this.ollieRelBuf = 0; this.ollieBuf = 0;
-    const st = this.st, jv = 5.5 + c * 1.9 + st.ollie * 0.1;
+    const bone = this.inp.boneless && this.inp.boneless() && !this.manual && n.y > 0.85;
+    const nollie = this.inp.y < -0.5 && !this.manual && n.y > 0.85;
+    const st = this.st, jv = 5.5 + c * 1.9 + st.ollie * 0.1 + (bone ? 1.7 : 0);
     const up = n.y > 0.7 ? UP : n.add(UP).normalize();
     this.vel.addInPlace(up.scale(jv));
     if (this.manual) this.endManual(true);
-    this.toAir(true);
+    this.toAir(true); this.air.nollie = nollie;
+    if (bone) { const e = this.combo.add('Boneless', 150); this.air.tricks.push(e); this.game.onTrick(e); this.inp.useBoneless(); }
     this.game.sfx('pop', 0.6 + c * 0.4);
   }
 
   toAir(ollied) {
     this.mode = 'air';
-    this.air = { t: 0, ollied, tricks: [], spin: 0, spinV: 0, flip: null, grab: null, vert: false, startY: this.pos.y, snapTarget: null, startYaw: this.yaw, maxY: this.pos.y, special: null };
+    this.air = { t: 0, ollied, tricks: [], spin: 0, spinV: 0, flip: null, grab: null, vert: false, startY: this.pos.y, snapTarget: null, startYaw: this.yaw, maxY: this.pos.y, special: null, stance: this.fakie ? 'Fakie' : this.switchSt ? 'Switch' : '' };
     this.takeoff = { x: this.pos.x, z: this.pos.z, el: this.surf.el, grind: this.grindLast || null };
     this.grindLast = null;
     if (this.manual) this.endManual(true);
@@ -242,7 +256,12 @@ export class Skater {
     m.bv += by * 3.4 * dt * (m.dir === 'u' ? 1 : -1) * -1;
     m.bv *= 1 - 1.2 * dt;
     m.bal += m.bv * dt;
-    this.combo.live(m.e, M.pps * dt);
+    // Flatland im Manual: Flip = Casper, Grab = One Foot, Grind = Pogo (wechselbar, jede Variante zählt extra)
+    if (m.t > 0.15 && (this.flipBuf > 0 || this.grabBuf > 0 || this.grindBuf > 0)) {
+      const v = this.flipBuf > 0 ? 'casper' : this.grabBuf > 0 ? 'onefoot' : 'pogo'; this.flipBuf = this.grabBuf = this.grindBuf = 0;
+      if (v !== m.var) { const F = FLAT[v]; m.var = v; m.rk = 0; m.e = this.combo.add(F.name, F.pts); this.game.onTrick(m.e); this.game.sfx('manual'); m.bv *= 0.5; }
+    }
+    this.combo.live(m.e, (m.var ? FLAT[m.var].pps : M.pps) * dt);
     if (Math.abs(m.bal) > 1) return this.doBail(m.bal > 0 ? 'Über die Nase!' : 'Über das Tail!');
   }
   endManual(keep) { if (!this.manual) return; this.manual = null; this.grace = keep ? 0 : 0.25; }
@@ -270,6 +289,13 @@ export class Skater {
         const c = this.charge / 0.32; this.charge = 0; this.vel.y = Math.max(this.vel.y, 0); return this.ollie(c, UP);
       }
     } else if (!a.ollied && this.charge > 0) this.charge = 0;
+    // Spine Transfer: in der Senkrechten Revert → über die Kante auf die andere Seite
+    if (a.vert && !a.transfer && this.revertBuf > 0 && a.vertDir && a.t < 0.9) {
+      this.revertBuf = 0; a.transfer = { x: p0x(this), z: p0z(this) };
+      this.vel.x += a.vertDir[0] * 3.4; this.vel.z += a.vertDir[1] * 3.4; this.vel.y = Math.max(this.vel.y, 2.5);
+      this.game.sfx('revert');
+    }
+    if (!a.vert && this.revertBuf > 0) { a.acid = true; this.revertBuf = 0; }
     // Tricks
     this.airTricks(dt);
 
@@ -288,6 +314,7 @@ export class Skater {
     }
     const sb = this.blockedAir(nx, nz, ny);
     if (sb && (inp.down('grind') || this.grindBuf > 0) && a.t > 0.08 && this.lastWallT > 0.4 && this.startWall(sb, ny)) return;
+    if (sb && (this.ollieBuf > 0 || this.edges.ollieDown) && a.t > 0.1 && this.lastWallT > 0.4 && this.wallplant(sb, ny)) return;
     if (sb) { this.bounce(nx, nz, sb); nx = p.x + v.x * dt; nz = p.z + v.z * dt; if (this.blockedAir(nx, nz, ny)) { nx = p.x; nz = p.z; } }
     const py = p.y;
     p.set(nx, ny, nz);
@@ -412,8 +439,20 @@ export class Skater {
       const e = this.combo.add(spinDeg >= 180 ? spinDeg + ' ' + nm : nm, (a.vert ? 80 : 40) + spinDeg / 180 * 110, nm + spinDeg);
       a.tricks.push(e); this.game.onTrick(e);
     }
+    // Stand und Absprung: Fakie, Switch, Nollie geben Bonus
+    if (a.tricks.length && (a.stance || a.nollie)) {
+      const f = a.tricks[0], nm = a.nollie ? (f.name === 'Ollie' ? 'Nollie' : 'Nollie ' + f.name) : f.name;
+      this.combo.rename(f, (a.stance ? a.stance + ' ' : '') + nm);
+      this.combo.bonus(f, (a.stance === 'Switch' ? 90 : a.stance ? 40 : 0) + (a.nollie ? 60 : 0));
+    }
     const big = a.maxY - Math.max(a.startY, this.pos.y);
     if (a.tricks.length && a.t > 1.25) { const e = a.tricks[a.tricks.length - 1]; this.combo.bonus(e, 60 + big * 30); }
+    // Spine Transfer gelandet, Acid Drop (Revert in der Luft, Landung bergab in eine Rampe)
+    if (a.transfer && a.vertDir && (this.pos.x - a.transfer.x) * a.vertDir[0] + (this.pos.z - a.transfer.z) * a.vertDir[1] > 0.7) {
+      const e = this.combo.add('Spine Transfer', 260); a.tricks.push(e); this.game.onTrick(e);
+    } else if (a.acid && n.y < 0.97 && s.el && /qp|bowl|ramp/.test(s.el.t) && (this.vel.x * s.gx + this.vel.z * s.gz) < -0.5) {
+      const e = this.combo.add('Acid Drop', 180); a.tricks.push(e); this.game.onTrick(e);
+    }
     // Lücken
     if (this.takeoff) this.game.checkGaps(this.takeoff, this.pos, a);
     if (a.grab) a.grab = null;
@@ -423,6 +462,25 @@ export class Skater {
     if (this.game.settings.easy && this.combo.active && n.y > 0.85 && this.inp.y < -0.3) this.startManual();
   }
 
+
+  // Wallplant: in der Luft gegen eine Wand und Ollie → abdrücken, Combo läuft weiter
+  wallplant(hit, y) {
+    const L = this.level, p = this.pos, v = this.vel, a = this.air;
+    if (L.solidTop(hit[0], hit[1]) < y + 0.6) return false;
+    if (a.flip && a.flip.t < a.flip.dur * 0.8) return false;
+    const [wx, wz] = L.wallNormal(hit[0], hit[1], p.x, p.z);
+    const vn = v.x * wx + v.z * wz; if (vn > -0.5) return false;
+    const tx = v.x - wx * vn, tz = v.z - wz * vn;
+    v.x = tx * 0.45 - wx * vn * 0.7 + wx * 1.2; v.z = tz * 0.45 - wz * vn * 0.7 + wz * 1.2;
+    v.y = Math.max(v.y * 0.3, 0) + 5.4 + this.st.ollie * 0.08;
+    p.x += wx * 0.06; p.z += wz * 0.06;
+    this.ollieBuf = 0; this.lastWallT = 0;
+    const e = this.combo.add('Wallplant', 200); a.tricks.push(e); this.game.onTrick(e);
+    this.yaw = wrap(Math.atan2(v.x, v.z)); this.fakie = false;
+    a.startYaw = this.yaw; a.spin = 0; a.spinV = 0; a.snapTarget = null; a.vert = false; a.t = Math.min(a.t, 0.2);
+    this.game.sfx('pop', 0.9); if (this.game.shake) this.game.shake(0.25);
+    return true;
+  }
 
   // ------------------------------------------------------------ Wallride
   startWall(hit, y) {
@@ -700,7 +758,7 @@ export class Skater {
       boardY = Math.sin(t * Math.PI) * 0.25;
     }
     if (a && a.grab) { const tw = a.grab.def.tweak, w = clamp(a.grab.t * 5, 0, 1) * (a.grab.done ? 1 - clamp((a.grabRel || 0) * 8, 0, 1) : 1); bq = Quaternion.RotationYawPitchRoll(tw[1] * w, tw[2] * w, tw[0] * w); }
-    if (this.manual) boardPitch = MANUALS[this.manual.dir].pitch + this.manual.bal * 0.08;
+    if (this.manual) { const fv = this.manual.var && FLAT[this.manual.var]; boardPitch = (fv && fv.pitch != null ? fv.pitch * (this.manual.dir === 'u' ? -1 : 1) : MANUALS[this.manual.dir].pitch) + this.manual.bal * 0.08; if (fv && fv.roll) bq = Quaternion.RotationYawPitchRoll(0, 0, fv.roll * damp01(this.manual, dt)); }
     if (g) boardPitch = g.def.pitch;
     if (holdOllie) boardPitch = -0.05;
     if (a && a.t < 0.18 && a.ollied && !a.flip) boardPitch = 0.38 * (1 - a.t / 0.18);
@@ -788,7 +846,7 @@ export class Skater {
       P.handL = [lerp(P.handL[0], 0.58, k), 1.0 + g.bal * 0.22, 0.16]; P.handR = [lerp(P.handR[0], -0.6, k), 0.98 - g.bal * 0.22, 0.02];
       P.side = -g.bal * 0.3; P.pelvis[0] += g.bal * 0.05; P.pelvis[1] -= 0.04; P.lean += 0.08;
     }
-    if (this.manual) { const m = this.manual; P.handL = [0.52, 1.08 + m.bal * 0.18, 0.22]; P.handR = [-0.52, 1.02 - m.bal * 0.18, -0.06]; P.side = -m.bal * 0.22; P.lean += m.dir === 'u' ? 0.18 : -0.05; }
+    if (this.manual) { const m = this.manual; P.handL = [0.52, 1.08 + m.bal * 0.18, 0.22]; P.handR = [-0.52, 1.02 - m.bal * 0.18, -0.06]; P.side = -m.bal * 0.22; P.lean += m.dir === 'u' ? 0.18 : -0.05; if (m.var === 'onefoot') { P.footL[1] += 0.2; P.footL[2] += 0.16; P.footL[0] += 0.05; } }
     // Kopf: in Fahrtrichtung, in der Luft zur Landung
     const ahead = this.fakie ? -1 : 1;
     P.look = [ahead * 4, a ? 0.4 : 1.1, 1.2];

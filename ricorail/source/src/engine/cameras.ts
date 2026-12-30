@@ -3,10 +3,10 @@ import * as THREE from 'three';
 import type { Network } from '../railway/network';
 import type { Train } from '../trains/train';
 
-export type CamMode = 'cab' | 'chase' | 'front' | 'rear' | 'passenger' | 'trackside' | 'free' | 'walk';
-export const CAM_NAMES: Record<CamMode, string> = { cab: 'Führerstand', chase: 'Verfolger', front: 'Front', rear: 'Heck', passenger: 'Fahrgast', trackside: 'Streckenrand', free: 'Freie Kamera', walk: 'Schaffner' };
+export type CamMode = 'cab' | 'chase' | 'front' | 'rear' | 'passenger' | 'trackside' | 'free' | 'walk' | 'hero';
+export const CAM_NAMES: Record<CamMode, string> = { cab: 'Führerstand', chase: 'Verfolger', front: 'Front', rear: 'Heck', passenger: 'Fahrgast', trackside: 'Streckenrand', free: 'Freie Kamera', walk: 'Schaffner', hero: 'Begleiter' };
 
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ');
+const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ'), _q2 = new THREE.Vector3(), _q3 = new THREE.Vector3();
 
 export class CameraRig {
   readonly cam: THREE.PerspectiveCamera;
@@ -147,6 +147,20 @@ export class CameraRig {
         this.smooth.lerp(want, 1 - Math.exp(-dt * 6));
         c.position.copy(this.smooth);
         c.lookAt(target);
+        break;
+      }
+      case 'hero': {
+        // fährt schräg vor dem Zug her und schaut auf die Lok (Kindermodus); ziehen dreht die Kamera um die Lok
+        const half = t.consist[0].type.len / 2, rx = -fwd.z * dirSign, rz = fwd.x * dirSign, fx = fwd.x * dirSign, fz = fwd.z * dirSign, k = Math.min(1, Math.abs(t.v) / 14);
+        const nose = _q2.set(pos.x + fx * half, pos.y + 2.1, pos.z + fz * half), R = (12 + k * 3) * (this.dist / 45), a = 0.42 + k * 0.1 + this.yaw;
+        const at = (q: number) => { const want = _q3.set(nose.x + (fx * Math.cos(q) - rx * Math.sin(q)) * R, pos.y + 2.1 + k * 0.7 - (this.pitch + 0.05) * R, nose.z + (fz * Math.cos(q) - rz * Math.sin(q)) * R); return want; };
+        let want = at(a); const g = groundAt(want.x, want.z);
+        if (g > pos.y + 4.5) want = at(0.14); else want.y = Math.max(want.y, g + 1.3); // Tunnel und Einschnitt: dicht am Gleis bleiben
+        // im Bezug zur Lok glätten, damit die Kamera bei hohem Tempo nicht zurückfällt
+        const rel = want.sub(nose);
+        if (!this.hasSmooth) { this.smooth.copy(rel); this.hasSmooth = true; }
+        this.smooth.lerp(rel, 1 - Math.exp(-dt * 2.5));
+        c.position.copy(nose).add(this.smooth); c.lookAt(nose.x - fx * 5, nose.y + 0.5, nose.z - fz * 5);
         break;
       }
       case 'trackside': {

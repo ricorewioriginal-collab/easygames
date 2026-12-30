@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Begleiter: Freischalten, Aktiv/Helfer, Training, Pflege, Boni. */
+/* Wolkenpiraten – Begleiter: Freischalten, Aktiv/Helfer, Training, Pflege, Boni. */
 (function (SW) {
   'use strict';
   const P = SW.Game.prototype;

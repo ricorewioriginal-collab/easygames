@@ -4,17 +4,20 @@ import type { Session, Result } from '../modes/session';
 import type { Settings } from '../save/store';
 import type { AudioEngine, AudioState } from '../audio/audio';
 import { WorldView, type WorldQuality } from '../engine/world';
+import { Post } from '../engine/post';
 import { TrainsView, poseOf, type TrainPose } from '../engine/trains3d';
 import { CameraRig, CAM_NAMES, type CamMode } from '../engine/cameras';
 import { Input, ACTION_LABELS, PAD_HELP, type Action } from '../input/input';
 import { Hud } from '../ui/hud';
+import { KidsDrive } from '../modes/kidsdrive';
+import { icon } from '../ui/icons';
 import { Map2D } from '../ui/map2d';
 import { h, btn, toast, dialog, hhmm } from '../ui/dom';
 import { hint, padName } from '../ui/inputhint';
 import { lookahead } from '../operations/lookahead';
 import type { Train } from '../trains/train';
 import { buildCab, type CabModel, type CabState } from '../engine/models/cab';
-import type { Quality } from '../engine/models/vehicles';
+import { setVehicleNight, type Quality } from '../engine/models/vehicles';
 import { helpContent } from '../ui/help';
 import { StopSign } from '../engine/stopsign';
 import { Interior } from '../engine/interior';
@@ -35,22 +38,27 @@ export interface GameOpts {
   allowFreeCam: boolean;
   /** Zuschauen: Kameras und beobachteter Zug wechseln automatisch */
   cinema?: boolean;
+  /** Kindermodus: vereinfachte Bedienung, meldet am Ende die Sterne */
+  kids?: (stars: number) => void;
 }
 
 const _off = new THREE.Matrix4();
 const CAMS: CamMode[] = ['cab', 'chase', 'front', 'rear', 'passenger', 'trackside', 'free'];
 
-export function qualityOf(s: Settings): { world: WorldQuality; model: Quality; pixel: number } {
+export interface Qual { world: WorldQuality; model: Quality; pixel: number; post: boolean; tex: 256 | 512; auto: boolean }
+export function qualityOf(s: Settings): Qual {
   let q = s.quality;
+  const auto = q === 'auto';
   if (q === 'auto') {
     const mobile = matchMedia('(pointer: coarse)').matches;
-    const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
-    // Automatisch lieber flüssig als detailreich: Handys niedrig, Rechner mittel
-    q = mobile ? (mem >= 8 ? 'mid' : 'low') : 'mid';
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const mem = nav.deviceMemory, cores = nav.hardwareConcurrency || 4;
+    // Handy: mittel ab 8 GB (oder iPhone/iPad, die keinen Wert melden); PC: hoch bei kräftigem Prozessor. Ruckelt es, regelt adaptRes nach.
+    q = mobile ? (mem === undefined ? 'mid' : mem >= 8 ? 'mid' : 'low') : cores >= 8 && (mem ?? 8) >= 8 ? 'high' : 'mid';
   }
-  if (q === 'low') return { world: { level: 'low', viewDist: 1400, shadows: false }, model: 'low', pixel: 1 };
-  if (q === 'mid') return { world: { level: 'mid', viewDist: 2400, shadows: false }, model: 'medium', pixel: 1.25 };
-  return { world: { level: 'high', viewDist: 3800, shadows: true }, model: 'high', pixel: 1.75 };
+  if (q === 'low') return { world: { level: 'low', viewDist: 1500, shadows: false }, model: 'low', pixel: 1.25, post: false, tex: 256, auto };
+  if (q === 'mid') return { world: { level: 'mid', viewDist: 2400, shadows: true }, model: 'medium', pixel: 1.5, post: true, tex: 512, auto };
+  return { world: { level: 'high', viewDist: 3800, shadows: true }, model: 'high', pixel: 2, post: true, tex: 512, auto };
 }
 
 export class Game {
@@ -62,11 +70,15 @@ export class Game {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private view: WorldView;
+  private post: Post | null = null;
+  private head: THREE.SpotLight | null = null;
+  private tint = new THREE.Color();
   private trains: TrainsView;
   private stopSign: StopSign;
   private rig: CameraRig;
   private input = new Input();
-  private hud: Hud;
+  private hud: Hud | KidsDrive;
+  private kids: KidsDrive | null = null;
   private map: Map2D | null = null;
   private mapHost: HTMLElement | null = null;
   private cab: CabModel | null = null;
@@ -104,16 +116,27 @@ export class Game {
     this.canvas = canvas; this.root = root; this.s = s; this.ctx = ctx; this.o = o;
     this.qual = qualityOf(ctx.settings);
     this.s.autoDoors = ctx.settings.controls === 'simple';
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: this.qual.world.level !== 'low', powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !this.qual.post, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.qual.pixel));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1;
     this.renderer.shadowMap.enabled = this.qual.world.shadows;
     this.rig = new CameraRig(innerWidth / innerHeight);
     this.view = new WorldView(this.renderer, this.scene, s.world.net, this.qual.world);
-    this.trains = new TrainsView(this.scene, s.world.net, this.qual.model);
+    if (this.qual.post) { this.post = new Post(this.renderer, 4, this.qual.world.level === 'high' ? 5 : 4); this.view.direct = false; }
+    this.trains = new TrainsView(this.scene, s.world.net, this.qual.model, this.qual.world.shadows);
     this.stopSign = new StopSign(this.scene);
-    this.hud = new Hud(root, this, s, ctx.settings, o.mode);
+    if (o.kids) {
+      this.s.autoDoors = true;
+      this.kids = new KidsDrive(root, {
+        s, warp: (n) => { this.warp = n; }, horn: (d) => this.blow(d), pause: () => this.setPaused(true),
+        camera: () => { const l: CamMode[] = ['hero', 'cab', 'chase', 'trackside', 'passenger']; this.rig.set(l[(l.indexOf(this.rig.mode) + 1) % l.length]); },
+        say: (m) => { if (ctx.settings.announcements) ctx.audio.announce(m); }, sound: (k) => ctx.audio.play(k),
+        side: () => (s.player ? this.platformSide(s.player) : null), done: (n, max) => this.kidsResult(n, max),
+      });
+      this.rig.set('hero');
+    }
+    this.hud = this.kids ?? new Hud(root, this, s, ctx.settings, o.mode);
     if (o.mode === 'box') { this.openMap(true); }
     if (o.mode === 'world' || !s.player) this.rig.set(s.player || o.mode === 'world' ? 'chase' : 'free');
     this.input.on(this.onAction);
@@ -141,7 +164,7 @@ export class Game {
     removeEventListener('resize', this.resize);
     document.removeEventListener('visibilitychange', this.vis);
     this.unbindPointer();
-    this.cab?.dispose(); this.interior?.dispose(); this.stopSign.dispose(); this.trains.dispose(); this.view.dispose();
+    this.cab?.dispose(); this.interior?.dispose(); this.stopSign.dispose(); this.trains.dispose(); this.view.dispose(); this.post?.dispose(); this.head?.dispose();
     this.renderer.dispose();
     this.ctx.audio.update(0.1, silentAudio());
   }
@@ -149,6 +172,7 @@ export class Game {
   private resize = () => {
     const w = innerWidth, hh = innerHeight;
     this.renderer.setSize(w, hh, false);
+    if (this.post) { const b = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.post.setSize(Math.max(2, b.x), Math.max(2, b.y)); }
     this.rig.cam.aspect = w / hh; this.rig.applyFov();
   };
   private vis = () => { if (document.hidden && !this.paused) this.setPaused(true); };
@@ -166,7 +190,7 @@ export class Game {
     this.input.pollGamepad();
     if (this.input.firstUse) {
       this.input.firstUse = false;
-      if (this.o.mode === 'drive') toast(`🎮 Controller erkannt: ${padName(7)} fahren · ${padName(6)} bremsen · ${padName(0)} Sifa · ${padName(1)} Türen · ${padName(5)} Befehlsmenü · ${padName(9)} Pause`, 'info', 7000);
+      if (this.o.mode === 'drive' && !this.kids) toast(`Controller erkannt: ${padName(7)} fahren · ${padName(6)} bremsen · ${padName(0)} Sifa · ${padName(1)} Türen · ${padName(5)} Befehlsmenü · ${padName(9)} Pause`, 'info', 7000);
     }
     { const pt = this.s.player; const warn = !!pt && (pt.sifaWarn || !!pt.forcedBrake); if (warn && !this.warnPrev) this.input.rumble(pt!.forcedBrake ? 500 : 220, pt!.forcedBrake ? 1 : 0.5); this.warnPrev = warn; }
     const s = this.s, w = s.world;
@@ -176,7 +200,7 @@ export class Game {
       w.speedMul = this.warp;
       s.update(dt);
       this.record(dt);
-      if (s.finished && !this.resultShown) this.showResult(s.finished);
+      if (s.finished && !this.resultShown && !this.kids) this.showResult(s.finished);
     }
     if (this.replay) this.stepReplay(dt);
     const t = s.player;
@@ -184,29 +208,56 @@ export class Game {
     const ct = t ?? this.watched(dt);
     this.updateCamera(dt, ct);
     const cabOn = this.rig.mode === 'cab' && !!t;
-    if (this.replay) this.trains.syncPoses(this.replay.poses[this.replay.i] ?? [], t?.id ?? null);
-    else this.trains.sync(w, this.rig.cam.position, this.qual.world.viewDist, ct?.id ?? null, cabOn && !!t?.consist[0]?.type.cab);
+    if (this.replay) this.trains.syncPoses(this.replay.poses[this.replay.i] ?? [], t?.id ?? null, dt);
+    else this.trains.sync(w, this.rig.cam.position, this.qual.world.viewDist, ct?.id ?? null, cabOn && !!t?.consist[0]?.type.cab, this.paused ? 0 : dt * Math.min(2, this.warp));
     this.syncCab(cabOn, t, dt);
     this.syncInterior(t);
     // Innenansichten nach dem Platzieren der Fahrzeuge setzen, sonst hinkt die Kamera einen Takt hinterher (Wackeln)
-    if (ct && (this.rig.mode === 'cab' || this.rig.mode === 'passenger' || this.rig.mode === 'walk')) this.placeCam(0, ct);
+    if (ct && (this.rig.mode === 'cab' || this.rig.mode === 'passenger' || this.rig.mode === 'walk' || this.rig.mode === 'hero')) this.placeCam(0, ct);
     const plan = t ? w.plans.get(t.id) : undefined;
-    this.stopSign.update(w.net, t && plan?.svc && plan.state === 'run' ? w.stopTarget(t, plan) : null);
+    this.stopSign.update(w.net, t && !this.kids && plan?.svc && plan.state === 'run' ? w.stopTarget(t, plan) : null);
     this.view.update(this.rig.cam, this.env(), dt);
-    this.renderer.render(this.scene, this.rig.cam);
+    if (!this.paused) this.trains.smoke.update(dt, this.view.smokeLight(this.tint), w.weather.wind);
+    this.light(ct);
+    this.draw();
     this.hud.update(dt);
     if (this.map) this.map.draw();
     this.audio(dt, t);
   };
 
+  private draw() { if (this.post) this.post.render(this.scene, this.rig.cam); else this.renderer.render(this.scene, this.rig.cam); }
+
+  /** Nacht und Tunnel: Fenster, Anzeigen, Scheinwerferkegel des eigenen Zuges */
+  private light(t: Train | null) {
+    const p = this.rig.cam.position, tun = this.view.inTunnel(p.x, p.y, p.z), n = Math.max(this.view.night, tun ? 0.85 : 0);
+    setVehicleNight(n);
+    if (n > 0.25 && !this.head) {
+      const l = this.head = new THREE.SpotLight(0xfff0d2, 0, 260, 0.3, 0.75, 1.1);
+      this.scene.add(l, l.target);
+    }
+    const l = this.head; if (!l) return;
+    const on = n > 0.12 && !!t && t.ctl.lights > 0 && !!this.trains.leadGroup;
+    l.intensity = on ? (t!.ctl.lights === 2 ? 190 : 95) * n : 0;
+    if (!on) return;
+    const m = this.trains.leadMatrix, half = t!.consist[0].type.len / 2 + 0.6;
+    const fl = t!.consist[0].flipped ? -1 : 1;
+    l.position.set(fl * half, 1.9, 0).applyMatrix4(m); l.target.position.set(fl * (half + 60), 0.2, 0).applyMatrix4(m);
+  }
+
   /** Dynamische Auflösung: bei Ruckeln Pixeldichte senken, bei Reserve langsam zurück (gegen Ruckeln auf Handys) */
-  private resScale = 1; private resGood = 0;
+  private resScale = 1; private resGood = 0; private slow = 0;
   private adaptRes(cap: number) {
     const target = Math.min(cap || 60, 60);
     const base = Math.min(window.devicePixelRatio || 1, this.qual.pixel);
     let k = this.resScale;
     if (this.fps < target * 0.8) { k = Math.max(0.55, k - 0.12); this.resGood = 0; }
     else if (this.fps >= target * 0.95 && k < 1 && ++this.resGood >= 4) { k = Math.min(1, k + 0.08); this.resGood = 0; }
+    // Automatik: hilft weniger Auflösung nicht, Schatten und Nachbearbeitung abschalten
+    if (this.qual.auto && k <= 0.6 && this.fps < target * 0.6 && ++this.slow === 3) {
+      if (this.post) { this.post.dispose(); this.post = null; this.view.direct = true; }
+      this.qual = { ...this.qual, world: { ...this.qual.world, shadows: false, viewDist: Math.min(1800, this.qual.world.viewDist) } };
+      this.view.setQuality(this.qual.world); k = 0.8;
+    }
     if (k !== this.resScale) { this.resScale = k; this.renderer.setPixelRatio(Math.max(0.5, base * k)); this.resize(); }
   }
 
@@ -217,6 +268,8 @@ export class Game {
       weather: w.weather.kind, season: w.weather.season,
       signalAspect: (id: string) => w.il.signalState.get(id)?.aspect ?? 'stop',
       crossingClosed: (id: string) => w.crossings.get(id)?.closed ?? 0,
+      signalInfo: (id: string) => w.il.signalState.get(id),
+      doors: this.trains.doors,
       lightning: w.weather.kind === 'storm' && Math.random() < 0.002,
     };
   }
@@ -299,8 +352,22 @@ export class Game {
   }
 
   // ------------------------------------------------------------ Fahren
+  /** AFB: hält das erlaubte Tempo und bremst für Signale und Langsamfahrten; Bahnhofshalte bremst der Mensch */
+  afbOn = false; private afbCap = 0;
+  setAfb(on: boolean, msg = true) {
+    const t = this.s.player; if (!t || on === this.afbOn) return;
+    if (on) {
+      if (t.ctl.reverser !== 1 && Math.abs(t.v) > 0.5) { toast('AFB geht nur bei Vorwärtsfahrt.', 'warn'); return; }
+      const plan = this.s.world.plans.get(t.id);
+      if (Math.abs(t.v) < 0.1 && (t.doorsOpen || plan?.state === 'dwell')) { toast('AFB erst nach der Abfahrt einschalten.', 'warn'); return; }
+      this.afbCap = 999; this.manBrake = 0;
+      if (msg) toast('AFB ein: hält das erlaubte Tempo. Für den Bahnhof bremst du selbst.', 'info', 4000);
+    } else { const c = t.ctl; this.lever = c.brake > 0.05 ? 0 : Math.round(c.throttle * 8) / 8; if (msg) toast('AFB aus'); }
+    this.afbOn = on;
+  }
   private drive(dt: number) {
     const t = this.s.player; if (!t || t.ai) return;
+    if (this.kids) { this.kids.drive(dt, this.warp, this.input.axis.active ? this.input.axis.lever : 0); t.ctl.horn = this.hornOn; return; }
     const c = t.ctl, held = this.input.held;
     const expert = this.s.world.assist === 'expert';
     void expert;
@@ -310,6 +377,10 @@ export class Game {
     const dir = held.has('throttleUp') ? 1 : held.has('throttleDown') ? -1 : 0;
     if (dir !== this.stepDir) { this.stepDir = dir; this.stepT = 0; if (dir) this.stepLever(dir); }
     else if (dir) { this.stepT += dt; if (this.stepT > 0.35) { this.stepT -= 0.2; this.stepLever(dir); } }
+    if (this.afbOn) {
+      if (dir || Math.abs(this.input.axis.active ? this.input.axis.lever : 0) > 0.2 || held.has('brakeUp') || c.emergency || t.forcedBrake) this.setAfb(false);
+      else { this.s.world.autopilot(t, dt * this.warp, this.afbCap, false); c.horn = this.hornOn; this.lever = c.brake > 0.02 ? -c.brake : c.throttle; this.announceStop(t); return; }
+    }
     if (this.detentT > 0) this.detentT -= dt;
     const r = this.input.axis.active ? this.input.axis.lever : 0;
     // Experte (getrennte Bremse): LT bei Hebel 0 legt die Führerbremse an, RT löst sie zuerst
@@ -335,6 +406,10 @@ export class Game {
     if (held.has('cutoffUp')) c.cutoff = Math.min(0.8, c.cutoff + dt * 0.3);
     if (held.has('cutoffDown')) c.cutoff = Math.max(-0.8, c.cutoff - dt * 0.3);
     if (t.traction === 'steam' && this.s.world.assist === 'easy') c.cutoff = c.reverser * Math.max(0.25, 0.75 - Math.abs(t.kmh) / 150);
+    this.announceStop(t);
+  }
+
+  private announceStop(t: Train) {
     // Haltestellenansage
     const plan = this.s.world.plans.get(t.id);
     if (plan?.svc && plan.state === 'run' && plan.stopIdx !== this.lastStopIdx) {
@@ -391,7 +466,7 @@ export class Game {
   }
   /** Stufenanzeige des Hebels: F1–F8, B1–B8, 0 */
   leverLabel() { const k = Math.round(this.lever * 8); return k > 0 ? `F${k}` : k < 0 ? `B${-k}` : '0'; }
-  setLever(v: number) { this.lever = Math.max(this.s.world.assist === 'expert' && this.ctx.settings.controls !== 'simple' ? 0 : -1, Math.min(1, v)); }
+  setLever(v: number) { if (this.afbOn) this.setAfb(false); this.lever = Math.max(this.s.world.assist === 'expert' && this.ctx.settings.controls !== 'simple' ? 0 : -1, Math.min(1, v)); }
   getLever() { return this.lever; }
   setBrake(v: number) { this.manBrake = Math.max(0, Math.min(1, v)); }
   getBrake() { return this.manBrake; }
@@ -399,9 +474,16 @@ export class Game {
   get camMode() { return this.rig.mode; }
   get isPaused() { return this.paused; }
 
+  private blow(down: boolean) {
+    const t = this.s.player, st = t?.traction === 'steam'; if (down === this.hornOn) return;
+    this.hornOn = down; if (t) this.ctx.audio.play(down ? (st ? 'whistle_start' : 'horn_start') : (st ? 'whistle_stop' : 'horn_stop'));
+  }
+
   onAction = (a: Action, down: boolean) => {
     const s = this.s, t = s.player, w = s.world, au = this.ctx.audio;
-    if (a === 'horn') { this.hornOn = down; if (t) au.play(down ? (t.traction === 'steam' ? 'whistle_start' : 'horn_start') : (t.traction === 'steam' ? 'whistle_stop' : 'horn_stop')); return; }
+    if (this.kids && !this.paused && this.kids.action(a, down)) return;
+    if (a === 'horn') { this.blow(down); return; }
+    if (a === 'camera' && this.kids && down) { this.kids.camera(); return; }
     if (!down) return;
     const say = (m: string, sev: 'info' | 'warn' | 'error' = 'info') => { if (m) toast(m, sev); };
     switch (a) {
@@ -446,6 +528,7 @@ export class Game {
       }
       case 'doorsToggle': this.onAction(c.openL || c.openR || c.releaseL || c.releaseR ? 'doorsClose' : 'doors', true); break;
       case 'doorsClose': c.openL = c.openR = false; c.releaseL = c.releaseR = false; au.play('door_beep'); say('Türen schließen'); break;
+      case 'afb': this.setAfb(!this.afbOn); break;
       case 'panto': c.panto = !c.panto; au.play('panto_up'); say(c.panto ? 'Stromabnehmer heben' : 'Stromabnehmer senken'); break;
       case 'mainSwitch':
         if (t.traction === 'diesel') { c.engine = !c.engine; au.play(c.engine ? 'engine_start' : 'engine_stop'); say(c.engine ? 'Motor starten' : 'Motor aus'); }
@@ -483,9 +566,9 @@ export class Game {
     const drive = !!t && !t.ai;
     const L = (a: Action) => ACTION_LABELS[a] ?? a;
     const groups: [string, (Action | false)[]][] = [
-      ['🚆 Fahrzeug', drive ? ['reverser', 'reverserBack', tr === 'electric' && 'panto', 'mainSwitch', 'lights', 'cabLight', 'wipers', 'parking', 'sand', 'cabChange', 'emergency', tr === 'steam' && 'injector', tr === 'steam' && 'firing'] : []],
-      ['🚉 Betrieb', drive ? ['doorsToggle', 'pzb', 'isolate', 'zs1', 'shunt', 'couple', 'uncouple', 'load', 'unload', this.canConduct() && 'conductor', this.condOn && 'ticket'] : []],
-      ['🎥 Ansicht', ['camera', 'cam1', 'cam2', 'cam3', 'cam4', 'cam5', 'cam6', 'map', 'timewarp', 'hud', 'replay', 'screenshot', 'help']],
+      ['Fahrzeug', drive ? ['afb', 'reverser', 'reverserBack', tr === 'electric' && 'panto', 'mainSwitch', 'lights', 'cabLight', 'wipers', 'parking', 'sand', 'cabChange', 'emergency', tr === 'steam' && 'injector', tr === 'steam' && 'firing'] : []],
+      ['Betrieb', drive ? ['doorsToggle', 'pzb', 'isolate', 'zs1', 'shunt', 'couple', 'uncouple', 'load', 'unload', this.canConduct() && 'conductor', this.condOn && 'ticket'] : []],
+      ['Ansicht', ['camera', 'cam1', 'cam2', 'cam3', 'cam4', 'cam5', 'cam6', 'map', 'timewarp', 'hud', 'replay', 'screenshot', 'help']],
     ];
     const CAMN: Partial<Record<Action, string>> = { cam1: 'Führerstand', cam2: 'Verfolger', cam3: 'Front', cam4: 'Heck', cam5: 'Fahrgast', cam6: 'Streckenrand' };
     const run = (a: Action) => {
@@ -494,7 +577,7 @@ export class Game {
       setTimeout(() => this.onAction(a, false), a === 'horn' || a === 'sand' ? 700 : 30);
     };
     const el = h('div', { class: 'overlay cmdmenu' }, h('div', { class: 'panel', style: 'max-width:min(760px,94vw)' },
-      h('h2', null, '☰ Befehlsmenü'),
+      h('h2', null, 'Befehlsmenü'),
       h('p', { class: 'small muted' }, `Alle Funktionen des Zuges. Controller: Steuerkreuz wählt, ${padName(0)} führt aus, ${padName(1)} oder ${padName(5)} schließt.`),
       ...groups.filter(([, l]) => l.some(Boolean)).map(([title, list]) => h('div', null,
         h('h3', null, title),
@@ -734,11 +817,11 @@ export class Game {
       this.pauseEl = h('div', { class: 'overlay' }, h('div', { class: 'panel' },
         h('h2', null, 'Pause'), h('p', { class: 'muted' }, this.o.title),
         h('div', { class: 'menu' },
-          btn('▶ Weiterfahren', () => this.setPaused(false), 'btn primary'),
-          btn('❓ Hilfe & Tasten', () => this.showHelp()),
-          btn('⚙ Einstellungen', () => this.ctx.openSettings(() => { this.qual = qualityOf(this.ctx.settings); })),
-          btn('↻ Neu starten', () => { this.dispose(); this.ctx.exit(null, true); }),
-          btn('✕ Fahrt beenden', () => { this.dispose(); this.ctx.exit(null); })),
+          btn('Weiterfahren', () => this.setPaused(false), 'btn primary'),
+          this.kids ? null : btn('Hilfe & Tasten', () => this.showHelp()),
+          btn('Einstellungen', () => this.ctx.openSettings(() => { this.qual = qualityOf(this.ctx.settings); })),
+          btn('Neu starten', () => { this.dispose(); this.ctx.exit(null, true); }),
+          btn('Fahrt beenden', () => { this.dispose(); this.ctx.exit(null); })),
         h('p', { class: 'notice' }, 'Simulation, kein offizielles Produkt der Deutschen Bahn. Alle Sicherungssysteme sind vereinfachte Spielmodelle.')));
       this.root.appendChild(this.pauseEl);
     } else { this.ctx.audio.resume(); this.last = performance.now(); }
@@ -760,6 +843,20 @@ export class Game {
         btn('Nochmal', () => { this.dispose(); this.ctx.exit(r, true); }),
         btn('Zum Menü', () => { this.dispose(); this.ctx.exit(r); }, 'btn primary'))));
     this.root.appendChild(el);
+  }
+
+  /** Kindermodus: Sterne zählen, nie „nicht bestanden“ */
+  private kidsResult(n: number, max: number) {
+    this.resultShown = true; this.hud.setVisible(false);
+    this.o.kids?.(n);
+    this.ctx.audio.play('ui_ok'); if (this.ctx.settings.announcements) this.ctx.audio.announce(`Geschafft! Du hast ${n} Sterne gesammelt.`);
+    const tot = Math.max(max, n);
+    this.root.appendChild(h('div', { class: 'overlay' }, h('div', { class: 'panel krend' },
+      h('h2', null, 'Super gefahren!'), h('p', null, `Du hast ${n} von ${tot} Sternen gesammelt.`),
+      h('div', { class: 'kss', 'aria-hidden': 'true' }, ...Array.from({ length: tot }, (_, i) => { const x = icon('star', 38); if (i >= n) x.classList.add('off'); return x as unknown as HTMLElement; })),
+      h('div', { class: 'row end', style: 'justify-content:center' },
+        btn('Nochmal', () => { this.dispose(); this.ctx.exit(null, true); }),
+        btn('Anderer Zug', () => { this.dispose(); this.ctx.exit(null); }, 'btn primary')))));
   }
 
   // ------------------------------------------------------------ Wiederholung & Foto
@@ -786,7 +883,7 @@ export class Game {
     if (r.t >= 0.5) { r.t = 0; r.i++; if (r.i >= r.poses.length) { r.i = Math.max(0, r.poses.length - 120); } }
   }
   private screenshot() {
-    this.renderer.render(this.scene, this.rig.cam);
+    this.draw();
     this.canvas.toBlob((b) => {
       if (!b) { toast('Bildschirmfoto nicht möglich', 'warn'); return; }
       const a = h('a', { href: URL.createObjectURL(b), download: `ricorail-${Date.now()}.png` });

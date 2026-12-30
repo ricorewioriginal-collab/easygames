@@ -29,7 +29,7 @@ function zoneOf(bone, look) {
   return ZONE.skin;
 }
 // Wie weit Kleidung absteht (Meter, entlang der Normalen in Ruhepose) – sonst wirkt der Grundkörper wie ein Anzug
-const PUFF = { tee: 0.012, tank: 0.008, long: 0.012, hoodie: 0.024, vest: 0.016, pants: 0.016, shorts: 0.018, cargo: 0.026 };
+const PUFF = { tee: 0.024, tank: 0.01, long: 0.024, hoodie: 0.034, vest: 0.016, pants: 0.02, shorts: 0.02, cargo: 0.027 };
 
 export async function makeSkater(scene, look, shadow) {
   const cont = await loadBody(scene, look.body);
@@ -66,6 +66,7 @@ export async function makeSkater(scene, look, shadow) {
       if (boneOf[i] === 'Head') { hc[0] += pos[i * 3]; hc[1] += pos[i * 3 + 1]; hc[2] += pos[i * 3 + 2]; hn++; }
     }
     if (hn) hc = hc.map(v => v / hn);
+    const zs = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
       const bn = boneOf[i];
       let z = zoneOf(bn, look);
@@ -73,19 +74,28 @@ export async function makeSkater(scene, look, shadow) {
       if (z === ZONE.top && look.print && /^spine_0[23]/.test(bn) && nz > 0.45 && y > 0.4 && y < 0.6 && Math.abs(x) < 0.1) z = ZONE.print;
       if (z === ZONE.top && look.topStyle === 'vest' && /^spine/.test(bn) && nz > 0.25 && Math.abs(x) < 0.075) z = ZONE.belly;
       if (fox && z === ZONE.skin && /^(lowerarm|upperarm)/.test(bn) && nz > 0.3) z = ZONE.skin;
-      colors.set([cols[z].r, cols[z].g, cols[z].b, 1], i * 4);
+      colors.set([cols[z].r, cols[z].g, cols[z].b, 1], i * 4); zs[i] = z;
       if (!nor) continue;
       let off = 0;
       if (z === ZONE.top || z === ZONE.print || (z === ZONE.belly && look.topStyle !== 'vest')) off = PUFF[look.topStyle] || 0.012;
-      else if (z === ZONE.bottom) off = PUFF[look.bottomStyle] || 0.016;
-      else if (z === ZONE.shoe) off = look.boots ? 0.02 : 0.01;
+      else if (z === ZONE.bottom) {
+        // Skater-Hosen: weit geschnitten, unten ausgestellt und über dem Schuh gestaucht
+        off = PUFF[look.bottomStyle] || 0.026;
+        if (/^calf/.test(bn) && look.bottomStyle !== 'shorts') { off += 0.004 + Math.max(0, 0.42 - y) * 0.022; }
+        const fold = 0.9 + 0.1 * Math.sin(y * 95 + x * 13) * (y < 0.6 ? 1 : 0.4);
+        colors[i * 4] *= fold; colors[i * 4 + 1] *= fold; colors[i * 4 + 2] *= fold;
+      }
+      else if (z === ZONE.shoe) off = -0.014;   // Fuß sitzt im modellierten Schuh
       if (z === ZONE.belly) off = 0.006;
+      if (z === ZONE.top) { const fold = 0.93 + 0.07 * Math.sin(y * 70 + x * 25); colors[i * 4] *= fold; colors[i * 4 + 1] *= fold; colors[i * 4 + 2] *= fold; }
       if (!/^(Head|neck|hand|index|middle|pinky|ring|thumb)/.test(bn)) off += bulk * 0.12;
       if (/^(hand|index|middle|pinky|ring|thumb)/.test(bn)) off = 0;
       if (off) for (let k = 0; k < 3; k++) pos[i * 3 + k] += nor[i * 3 + k] * off;
       if (fox && bn === 'Head') for (let k = 0; k < 3; k++) pos[i * 3 + k] = hc[k] + (pos[i * 3 + k] - hc[k]) * 0.82;
     }
+    if (nor) smoothCloth(pos, nor, zs, look.topStyle === 'tank' ? 0.5 : 1);
     m.setVerticesData(VertexBuffer.PositionKind, pos, false);
+    if (nor) m.setVerticesData(VertexBuffer.NormalKind, nor, false);
     m.setVerticesData(VertexBuffer.ColorKind, colors, false, 4);
     m.refreshBoundingInfo();
     const mat = new PBRMaterial('skin_' + look.id, scene);
@@ -105,6 +115,34 @@ export async function makeSkater(scene, look, shadow) {
   const rig = new Rig(root, fig, nodes, scene);
   rig.tail = kit.tail || null;
   return rig;
+}
+
+// Stoff statt Haut: Oberteil glätten, damit Brust- und Bauchmuskeln des Grundmodells nicht durchscheinen
+function smoothCloth(pos, nor, zs, amt) {
+  const T = [], C = 0.05, key = (x, y, z) => ((x / C) | 0) * 73856093 ^ ((y / C) | 0) * 19349663 ^ ((z / C) | 0) * 83492791;
+  for (let i = 0; i < zs.length; i++) if (zs[i] === ZONE.top || zs[i] === ZONE.print || zs[i] === ZONE.belly) T.push(i);
+  if (!T.length) return;
+  for (let it = 0; it < 5; it++) {
+    const grid = new Map();
+    for (let i = 0; i < zs.length; i++) { const k = key(pos[i * 3] + 50, pos[i * 3 + 1] + 50, pos[i * 3 + 2] + 50); let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(i); }
+    const np = new Float32Array(T.length * 3), nn = new Float32Array(T.length * 3);
+    T.forEach((i, t) => {
+      const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; let sx = 0, sy = 0, sz = 0, c = 0, ax = 0, ay = 0, az = 0;
+      const cx = ((x + 50) / C) | 0, cy = ((y + 50) / C) | 0, cz = ((z + 50) / C) | 0;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+        const a = grid.get((cx + dx) * 73856093 ^ (cy + dy) * 19349663 ^ (cz + dz) * 83492791); if (!a) continue;
+        for (const j of a) {
+          const ex = pos[j * 3] - x, ey = pos[j * 3 + 1] - y, ez = pos[j * 3 + 2] - z; if (ex * ex + ey * ey + ez * ez > C * C) continue;
+          if (nor[i * 3] * nor[j * 3] + nor[i * 3 + 1] * nor[j * 3 + 1] + nor[i * 3 + 2] * nor[j * 3 + 2] < 0) continue;   // andere Körperseite (Arm am Rumpf)
+          sx += pos[j * 3]; sy += pos[j * 3 + 1]; sz += pos[j * 3 + 2]; ax += nor[j * 3]; ay += nor[j * 3 + 1]; az += nor[j * 3 + 2]; c++;
+        }
+      }
+      const w = 0.7 * amt;
+      np[t * 3] = x + (sx / c - x) * w; np[t * 3 + 1] = y + (sy / c - y) * w * 0.5; np[t * 3 + 2] = z + (sz / c - z) * w;
+      const l = Math.hypot(ax, ay, az) || 1; nn[t * 3] = ax / l; nn[t * 3 + 1] = ay / l; nn[t * 3 + 2] = az / l;
+    });
+    T.forEach((i, t) => { for (let k = 0; k < 3; k++) { pos[i * 3 + k] = np[t * 3 + k]; nor[i * 3 + k] = nn[t * 3 + k]; } });
+  }
 }
 
 // Baukasten für angehängte Teile: Halter am Knochen, Achsen wie Figurraum (Y hoch, Z vorne, X links)
@@ -246,7 +284,40 @@ function buildHead(K, look, H) {
   }
 }
 
+// Skate-Schuh: Vulkansohle, Obermaterial, Zehenkappe, Schnürung, Kragen, Seitenstreifen
+function buildShoe(K, look, foot, ball) {
+  if (!foot || !ball) return;
+  const h = K.holder(foot); h.computeWorldMatrix(true); ball.computeWorldMatrix(true);
+  const b = Vector3.TransformCoordinates(ball.getAbsolutePosition(), Matrix.Invert(h.getWorldMatrix()));
+  const fwd = Math.max(0.08, b.z), gy = b.y - 0.045, heel = -0.075, toe = fwd + 0.085, len = toe - heel, mid = (toe + heel) / 2;
+  const col = look.shoes || '#f2f2f2', sole = look.sole || '#f4f1ea', lace = look.lace || (col === '#f2f2f2' || col === '#ffffff' ? '#222222' : '#f2f2f2');
+  const add = (m, c, r) => { K.add(m, h, c, r ?? 0.7); return m; };
+  const so = add(MeshBuilder.CreateCapsule('shoeSole', { radius: 0.056, height: len + 0.01, tessellation: 14, capSubdivisions: 4 }, K.scene), sole, 0.85);
+  so.rotation.x = Math.PI / 2; so.scaling.set(1, 1, 0.34); so.position.set(0, gy + 0.017, mid);
+  const fox = add(MeshBuilder.CreateCapsule('shoeFox', { radius: 0.057, height: len + 0.012, tessellation: 14, capSubdivisions: 4 }, K.scene), look.soleStripe || '#2b2b2b', 0.6);
+  fox.rotation.x = Math.PI / 2; fox.scaling.set(1, 1, 0.07); fox.position.set(0, gy + 0.03, mid);
+  const up = add(MeshBuilder.CreateCapsule('shoeUp', { radius: 0.052, height: len - 0.01, tessellation: 14, capSubdivisions: 4 }, K.scene), col, 0.8);
+  up.rotation.x = Math.PI / 2; up.scaling.set(0.97, 1, 0.92); up.position.set(0, gy + 0.072, mid - 0.004);
+  const tc = add(MeshBuilder.CreateSphere('shoeToe', { diameter: 0.105, segments: 12, slice: 0.5 }, K.scene), sole, 0.85);
+  tc.rotation.x = Math.PI / 2; tc.scaling.set(0.98, 0.62, 0.62); tc.position.set(0, gy + 0.05, toe - 0.05);
+  const ankle = add(MeshBuilder.CreateCylinder('shoeCollar', { diameterTop: 0.1, diameterBottom: 0.108, height: 0.07, tessellation: 14 }, K.scene), col, 0.8);
+  ankle.position.set(0, gy + 0.1, heel + 0.045);
+  const pad = add(MeshBuilder.CreateTorus('shoePad', { diameter: 0.088, thickness: 0.024, tessellation: 16 }, K.scene), look.shoePad || col, 0.9);
+  pad.position.set(0, gy + 0.138, heel + 0.05); pad.rotation.x = 0.35;
+  const tongue = add(MeshBuilder.CreateBox('shoeTongue', { width: 0.05, height: 0.012, depth: 0.12 }, K.scene), col, 0.85);
+  tongue.position.set(0, gy + 0.122, fwd - 0.03); tongue.rotation.x = 0.42;
+  for (let k = 0; k < 4; k++) {
+    const l = add(MeshBuilder.CreateBox('lace', { width: 0.056, height: 0.006, depth: 0.008 }, K.scene), lace, 0.9);
+    l.position.set(0, gy + 0.104 + k * 0.012, fwd - 0.005 - k * 0.026); l.rotation.x = 0.42;
+  }
+  for (const sx of [1, -1]) {      // Seitenstreifen (eigenes Muster)
+    const st = add(MeshBuilder.CreateBox('shoeStripe', { width: 0.004, height: 0.016, depth: len * 0.48 }, K.scene), look.shoeStripe || sole, 0.7);
+    st.position.set(sx * 0.051, gy + 0.062, mid + 0.01); st.rotation.x = -0.28;
+  }
+}
+
 function buildBody(K, look, N) {
+  for (const s of ['l', 'r']) buildShoe(K, look, N['foot_' + s], N['ball_' + s]);
   if (look.scarf) {
     const nk = K.holder(N.neck_01);
     K.ring(nk, look.scarf, 0.16, 0.05, [0, 0.045, 0.005], [0.15, 0, 0], { sc: [1, 1, 1.05], rough: 0.95 });

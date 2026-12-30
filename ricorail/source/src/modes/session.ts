@@ -33,7 +33,7 @@ export type Fault =
   | { t: 'adhesion' };
 
 export type PlayerSpec =
-  | { kind: 'service'; line: string; back?: boolean; dep: number; from?: string; to?: string; form?: string }
+  | { kind: 'service'; line: string; back?: boolean; dep: number; from?: string; to?: string; form?: string; /** Wartezeit bis zur ersten Abfahrt (s) */ wait?: number }
   | { kind: 'free'; form?: string; vehicles?: string[]; loads?: number[]; at: { st?: string; plat?: number; industry?: string; track?: string; s?: number; d?: 1 | -1; out?: boolean }; dest?: { st?: string; industry?: string }; cold?: boolean; shunt?: boolean; cut?: { vehicles: string[]; loads?: number[]; industry?: string; gap?: number } }
   | { kind: 'box' }
   | { kind: 'none' };
@@ -161,8 +161,8 @@ export class Session {
       for (const [id, pl] of [...w.plans]) if (pl.svc && !pl.svc.player && same(pl.svc)) w.removeTrain(id);
       const svc: Service = { ...full, stops, form: p.form ?? full.form, player: true };
       svc.spawn = w.time; svc.id = 'player';
-      // erste Abfahrt nicht vor Spielbeginn + 60 s
-      const shift = Math.max(0, w.time + 90 - (svc.stops[0].dep ?? w.time));
+      // erste Abfahrt nicht vor Spielbeginn + Wartezeit
+      const shift = Math.max(0, w.time + (p.wait ?? 90) - (svc.stops[0].dep ?? w.time));
       for (const st of svc.stops) { if (st.arr !== undefined) st.arr += shift; if (st.dep !== undefined) st.dep += shift; }
       // Belegung am Startbahnsteig freimachen (KI-Züge dort entfernen)
       const t = this.spawnService(svc);

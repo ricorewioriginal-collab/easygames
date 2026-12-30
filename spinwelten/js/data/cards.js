@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Sammelkarten: 240 Karten, 8 je Insel (Album = Insel); r: 0 gewöhnlich, 1 selten, 2 episch, 3 mythisch */
+/* Wolkenpiraten – Sammelkarten: 240 Karten, 8 je Insel (Album = Insel); r: 0 gewöhnlich, 1 selten, 2 episch, 3 mythisch */
 (function (SW) {
   'use strict';
   SW.CARDS = [
@@ -262,14 +262,14 @@
     { id: 'w29c5', w: 29, name: { de: 'Wolkenkartografin Vela', en: 'Cloud Cartographer Vela' }, r: 1, motif: 'compass', flavor: { de: 'Sie hat jede Insel vermessen.', en: 'She has mapped every island.' } },
     { id: 'w29c6', w: 29, name: { de: 'Treppenstein', en: 'Stair Stone' }, r: 1, motif: 'mountain', flavor: { de: 'Eine Stufe aus festem Wolkenstein.', en: 'A step of solid cloudstone.' } },
     { id: 'w29c7', w: 29, name: { de: 'Der Himmelsadler', en: 'The Sky Eagle' }, r: 2, motif: 'bird', flavor: { de: 'Er sieht alle Inseln zugleich.', en: 'He sees every island at once.' } },
-    { id: 'w29c8', w: 29, name: { de: 'Das Licht hinter dem Horizont', en: 'The Light Beyond the Horizon' }, r: 3, motif: 'sun', flavor: { de: 'Es wartet auf mutige Weltenhüter.', en: 'It awaits brave World Keepers.' } },
+    { id: 'w29c8', w: 29, name: { de: 'Das Licht hinter dem Horizont', en: 'The Light Beyond the Horizon' }, r: 3, motif: 'sun', flavor: { de: 'Es wartet auf mutige Wolkenkapitän.', en: 'It awaits brave Sky Captains.' } },
     // Insel 30
     { id: 'w30c1', w: 30, name: { de: 'Kivis Sternenfreund', en: 'Kivi\'s Star Buddy' }, r: 0, motif: 'star', flavor: { de: 'Er funkelt immer neben Kivi.', en: 'He always twinkles beside Kivi.' } },
     { id: 'w30c2', w: 30, name: { de: 'Herzsplitter', en: 'Heart Shard' }, r: 0, motif: 'crystal', flavor: { de: 'Warm und leise summend.', en: 'Warm and softly humming.' } },
     { id: 'w30c3', w: 30, name: { de: 'Bündnisband', en: 'Alliance Ribbon' }, r: 0, motif: 'ring', flavor: { de: 'Geknüpft von allen Inselvölkern.', en: 'Tied by all island folk.' } },
     { id: 'w30c4', w: 30, name: { de: 'Lichtbaumblatt', en: 'Light Tree Leaf' }, r: 0, motif: 'leaf', flavor: { de: 'Ein winziger Stern an einem Stiel.', en: 'A tiny star on a stem.' } },
     { id: 'w30c5', w: 30, name: { de: 'Sternenweberin Aurelia', en: 'Star Weaver Aurelia' }, r: 1, motif: 'moon', flavor: { de: 'Sie webt Sternenlicht zu Inseln.', en: 'She weaves starlight into islands.' } },
-    { id: 'w30c6', w: 30, name: { de: 'Weltenhüter-Medaille', en: 'World Keeper Medal' }, r: 1, motif: 'crown', flavor: { de: 'Für alle, die nie aufgeben.', en: 'For everyone who never gives up.' } },
+    { id: 'w30c6', w: 30, name: { de: 'Wolkenkapitän-Medaille', en: 'Sky Captain Medal' }, r: 1, motif: 'crown', flavor: { de: 'Für alle, die nie aufgeben.', en: 'For everyone who never gives up.' } },
     { id: 'w30c7', w: 30, name: { de: 'Der Sternenstaubdrache', en: 'The Stardust Dragon' }, r: 2, motif: 'dragon', flavor: { de: 'Er schläft im Herz des Archipels.', en: 'He sleeps in the heart of the archipelago.' } },
     { id: 'w30c8', w: 30, name: { de: 'Das Vereinte Sternenherz', en: 'The United Star Heart' }, r: 3, motif: 'heart', flavor: { de: 'Es schlägt für alle dreißig Welten.', en: 'It beats for all thirty worlds.' } }
   ];

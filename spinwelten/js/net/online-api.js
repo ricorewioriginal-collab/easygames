@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Client für das optionale Server-Backend (spinwelten-backend)
+/* Wolkenpiraten – Client für das optionale Server-Backend (spinwelten-backend)
  * Serverautoritativ: Der Browser schickt nur Wünsche (Spin, Bauen, Angriff …), der Server würfelt, bucht und antwortet.
  * Ohne eingetragene Server-Adresse meldet configured() false und status() { state: 'off' } – das Spiel läuft dann offline weiter.
  * Adresse: localStorage 'spinweltenSettings'.apiBase (Einstellungen) oder window.SPINWELTEN_API_BASE (index.html).
