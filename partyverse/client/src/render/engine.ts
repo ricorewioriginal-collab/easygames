@@ -1,173 +1,147 @@
 import * as THREE from 'three';
-import { QUALITY_PRESETS, QualitySettings } from './quality';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
-/** Ein „Bildschirm“ im 3D-Raum (Brett, Minispiel, Finale …): hat Szene, Kamera und eine Update-Funktion. */
-export interface Screen {
+export type QualityName = 'low' | 'medium' | 'high';
+export interface View {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   update(dt: number): void;
-  /** Wird nach Größenänderungen aufgerufen (Kamera-Seitenverhältnis setzt der Engine selbst) */
-  onResize?(width: number, height: number): void;
 }
+const TIER: Record<QualityName, { pr: number; shadow: number; bloom: boolean }> = {
+  low: { pr: 1, shadow: 0, bloom: false },
+  medium: { pr: 1.5, shadow: 1024, bloom: false },
+  high: { pr: 2, shadow: 2048, bloom: true },
+};
+const ORDER: QualityName[] = ['low', 'medium', 'high'];
 
-/**
- * Besitzt den WebGL-Renderer und die Render-Schleife. Behandelt Größenänderungen, Tab-Wechsel,
- * Kontextverlust und senkt die Qualität automatisch ab, wenn das Gerät zu langsam ist.
- */
+/** Besitzt Renderer und Bildschleife; senkt die Qualität von selbst, wenn das Gerät zu langsam ist. */
 export class Engine {
-  readonly canvas: HTMLCanvasElement;
-  renderer!: THREE.WebGLRenderer;
-  quality: QualitySettings;
-  screen: Screen | null = null;
-  onContextLost: (() => void) | null = null;
-  onQualityAdapted: ((q: QualitySettings) => void) | null = null;
-  autoQuality = true;
-  private raf = 0;
+  readonly renderer: THREE.WebGLRenderer;
+  view: View | null = null;
+  quality: QualityName;
+  /** Wird in jedem Bild aufgerufen, auch ohne Ansicht (Eingabe, Netz …) */
+  onFrame: Array<(dt: number) => void> = [];
+  auto = true;
+  private composer: EffectComposer | null = null;
+  private pass: RenderPass | null = null;
+  private bloom: UnrealBloomPass | null = null;
+  private w = 2;
+  private h = 2;
   private last = 0;
-  private running = false;
-  private ro: ResizeObserver;
-  private fpsAcc = 0;
-  private fpsFrames = 0;
-  private slowSeconds = 0;
-  private w = 1;
-  private h = 1;
+  private acc = 0;
+  private frames = 0;
+  private slow = 0;
 
-  constructor(
-    private readonly container: HTMLElement,
-    quality: QualitySettings = QUALITY_PRESETS.medium,
-  ) {
-    this.quality = { ...quality };
-    this.canvas = document.createElement('canvas');
-    this.canvas.className = 'pv-canvas';
-    this.canvas.style.touchAction = 'none';
-    container.appendChild(this.canvas);
-    this.createRenderer();
-    this.canvas.addEventListener('webglcontextlost', (e) => {
-      e.preventDefault();
-      this.onContextLost?.();
-    });
-    this.canvas.addEventListener('webglcontextrestored', () => {
-      this.createRenderer();
-      this.resize();
-    });
-    this.ro = new ResizeObserver(() => this.resize());
-    this.ro.observe(container);
-    document.addEventListener('visibilitychange', this.onVisibility);
+  constructor(private readonly host: HTMLElement, q: QualityName | 'auto') {
+    this.auto = q === 'auto';
+    this.quality = q === 'auto' ? Engine.guess() : q;
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const r = this.renderer;
+    r.outputColorSpace = THREE.SRGBColorSpace;
+    r.toneMapping = THREE.NeutralToneMapping;
+    r.toneMappingExposure = 1.0;
+    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.domElement.className = 'gl';
+    r.domElement.addEventListener('webglcontextlost', (e) => e.preventDefault());
+    host.prepend(r.domElement);
+    this.apply();
+    new ResizeObserver(() => this.resize()).observe(host);
     this.resize();
+    requestAnimationFrame(this.loop);
   }
-
-  private createRenderer(): void {
-    this.renderer?.dispose();
-    this.renderer = new THREE.WebGLRenderer({
-      canvas: this.canvas,
-      antialias: this.quality.antialias,
-      powerPreference: 'high-performance',
-      alpha: false,
-    });
-    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.applyQuality();
+  static guess(): QualityName {
+    const m = matchMedia('(pointer: coarse)').matches;
+    const mem = (navigator as { deviceMemory?: number }).deviceMemory ?? 8, cores = navigator.hardwareConcurrency || 4;
+    return mem <= 3 || cores <= 3 ? 'low' : m ? 'medium' : 'high';
   }
-
-  private applyQuality(): void {
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.quality.pixelRatio));
-    this.renderer.shadowMap.enabled = this.quality.shadows;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.setSize(this.w, this.h, false);
-  }
-
-  setQuality(q: QualitySettings): void {
-    const aaChanged = q.antialias !== this.quality.antialias;
-    this.quality = { ...q };
-    if (aaChanged) this.createRenderer();
-    else this.applyQuality();
-    this.screen?.scene.traverse((o) => {
-      const m = (o as THREE.Mesh).material;
-      if (m) (Array.isArray(m) ? m : [m]).forEach((x) => (x.needsUpdate = true));
-    });
-  }
-
-  setScreen(s: Screen | null): void {
-    this.screen = s;
-    if (s) {
-      s.camera.aspect = this.w / this.h;
-      s.camera.updateProjectionMatrix();
-      s.onResize?.(this.w, this.h);
-    }
-  }
-
-  resize(): void {
-    const r = this.container.getBoundingClientRect();
-    this.w = Math.max(2, Math.floor(r.width));
-    this.h = Math.max(2, Math.floor(r.height));
-    this.renderer.setSize(this.w, this.h, false);
-    if (this.screen) {
-      this.screen.camera.aspect = this.w / this.h;
-      this.screen.camera.updateProjectionMatrix();
-      this.screen.onResize?.(this.w, this.h);
-    }
-  }
-
   get aspect(): number {
     return this.w / this.h;
   }
-
-  private onVisibility = (): void => {
-    this.last = performance.now(); // nach Tab-Wechsel keinen riesigen dt-Sprung
-  };
-
-  start(): void {
-    if (this.running) return;
-    this.running = true;
-    this.last = performance.now();
-    const loop = (now: number): void => {
-      if (!this.running) return;
-      this.raf = requestAnimationFrame(loop);
-      if (document.hidden) {
-        this.last = now;
-        return;
-      }
-      const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000));
-      this.last = now;
-      this.adapt(dt, now);
-      if (!this.screen) return;
-      this.screen.update(dt);
-      this.renderer.render(this.screen.scene, this.screen.camera);
-    };
-    this.raf = requestAnimationFrame(loop);
+  get size(): [number, number] {
+    return [this.w, this.h];
   }
-
-  stop(): void {
-    this.running = false;
-    cancelAnimationFrame(this.raf);
+  setQuality(q: QualityName | 'auto'): void {
+    this.auto = q === 'auto';
+    this.quality = q === 'auto' ? Engine.guess() : q;
+    this.apply();
   }
-
-  /** Misst die Bildrate; bei dauerhaft < 24 FPS wird die Qualität stufenweise gesenkt. */
-  private adapt(dt: number, _now: number): void {
-    if (!this.autoQuality) return;
-    this.fpsAcc += dt;
-    this.fpsFrames++;
-    if (this.fpsAcc < 1) return;
-    const fps = this.fpsFrames / this.fpsAcc;
-    this.fpsAcc = 0;
-    this.fpsFrames = 0;
-    this.slowSeconds = fps < 24 ? this.slowSeconds + 1 : Math.max(0, this.slowSeconds - 1);
-    if (this.slowSeconds >= 3) {
-      this.slowSeconds = 0;
-      const q = { ...this.quality };
-      if (q.pixelRatio > 1) q.pixelRatio = Math.max(1, q.pixelRatio - 0.5);
-      else if (q.shadows) q.shadows = false;
-      else if (q.particles > 0.3) q.particles = 0.3;
-      else return;
-      this.setQuality(q);
-      this.onQualityAdapted?.(q);
+  private apply(): void {
+    const t = TIER[this.quality], r = this.renderer;
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, t.pr));
+    const on = t.shadow > 0;
+    if (r.shadowMap.enabled !== on) {
+      r.shadowMap.enabled = on;
+      this.view?.scene.traverse((o) => { const m = (o as THREE.Mesh).material; if (m) for (const x of Array.isArray(m) ? m : [m]) x.needsUpdate = true; });
     }
+    this.composer?.dispose();
+    this.composer = null;
+    if (t.bloom) {
+      const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+      this.composer = new EffectComposer(r, rt);
+      this.pass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 0.92);
+      this.composer.addPass(this.pass);
+      this.composer.addPass(this.bloom);
+      this.composer.addPass(new OutputPass());
+    }
+    this.resize();
   }
-
-  dispose(): void {
-    this.stop();
-    this.ro.disconnect();
-    document.removeEventListener('visibilitychange', this.onVisibility);
-    this.renderer.dispose();
-    this.canvas.remove();
+  shadowSize(): number {
+    return TIER[this.quality].shadow || 512;
+  }
+  setView(v: View | null): void {
+    this.view = v;
+    if (v) this.fit();
+  }
+  private fit(): void {
+    const c = this.view?.camera;
+    if (!c) return;
+    c.aspect = this.aspect;
+    c.updateProjectionMatrix();
+  }
+  resize(): void {
+    this.w = Math.max(2, this.host.clientWidth);
+    this.h = Math.max(2, this.host.clientHeight);
+    this.renderer.setSize(this.w, this.h, false);
+    if (this.composer) {
+      this.composer.setPixelRatio(this.renderer.getPixelRatio());
+      this.composer.setSize(this.w, this.h);
+      this.bloom?.setSize(this.w / 2, this.h / 2);
+    }
+    this.fit();
+  }
+  private loop = (now: number): void => {
+    requestAnimationFrame(this.loop);
+    const dt = Math.min(0.1, Math.max(0.0001, (now - this.last) / 1000));
+    this.last = now;
+    if (document.hidden) return;
+    for (const f of this.onFrame) f(dt);
+    const v = this.view;
+    if (!v) return;
+    v.update(Math.min(dt, 0.05));
+    if (this.composer && this.pass) {
+      this.pass.scene = v.scene;
+      this.pass.camera = v.camera;
+      this.composer.render();
+    } else this.renderer.render(v.scene, v.camera);
+    this.adapt(dt);
+  };
+  private adapt(dt: number): void {
+    if (!this.auto) return;
+    this.acc += dt;
+    this.frames++;
+    if (this.acc < 1.5) return;
+    const fps = this.frames / this.acc;
+    this.acc = this.frames = 0;
+    this.slow = fps < 33 ? this.slow + 1 : Math.max(0, this.slow - 1);
+    const i = ORDER.indexOf(this.quality);
+    if (this.slow >= 3 && i > 0) {
+      this.slow = 0;
+      this.quality = ORDER[i - 1]!;
+      this.apply();
+    }
   }
 }

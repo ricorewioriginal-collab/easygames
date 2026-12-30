@@ -77,5 +77,21 @@ function start({target,getPet,getHouse,onCuddle,onError}){
  render(0);
  return {canvas,turn:rad=>{orbit+=rad},redraw:()=>{},dispose:()=>{closed=true;cancelAnimationFrame(frame);canvas.remove()}};
 }
-return {start};
+// Vollständige Pflege ohne 3D: gleicher Spielstand, große Knöpfe, mit Tasten und Controller bedienbar
+function page(){
+ const M=window.MimoriModel,H=window.MimoriHome,KEY='easygames.mimori.v1',app=document.getElementById('app');let raw={};try{raw=JSON.parse(localStorage.getItem(KEY))||{}}catch(_){}
+ let pet=M.load(raw);const house=H.restore(raw,pet,M),id=()=>house.members[house.active].memberId;pet={...M.load(house.members[house.active]),memberId:id(),hatched:true};
+ const save=()=>{try{if(!window.__egNoSave)localStorage.setItem(KEY,JSON.stringify(H.persist(house,pet)))}catch(_){}};
+ const A=[['feed','🍓','Füttern'],['play','⚽','Spielen'],['wash','🛁','Baden'],['sleep','🌙','Schlafen'],['light','💡','Licht'],['toilet','🚽','Klo'],['cleanup','🧹','Aufwischen'],['medicine','💊','Medizin'],['cuddle','💗','Kuscheln']];
+ app.replaceChildren();app.className='flat';const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;app.appendChild(e);return e};
+ const head=el('header','flatTop'),stage=el('div','flatStage'),msg=el('p','flatMsg','Dein Gerät zeigt gerade kein 3D. Dein Mimori ist trotzdem da.'),bars=el('div','flatBars'),bar=el('div','flatDock');
+ const draw=t=>{if(t)msg.textContent=t;head.textContent=pet.name+' · ★ '+pet.coins+' · '+M.stages[M.evolve(pet)];bars.replaceChildren(...[['Satt','hunger'],['Laune','joy'],['Energie','energy'],['Sauber','clean'],['Gesund','health']].map(([n,k])=>{const d=document.createElement('div');d.textContent=n;const i=document.createElement('i');i.style.width=Math.round(pet[k])+'%';d.appendChild(i);return d}));save()};
+ const act=k=>{const r=M.act(pet,k);r.pet.memberId=id();r.pet.hatched=true;pet=r.pet;M.levelUp(pet);draw(r.ok?(pet.lastAction||'Das hat gutgetan!'):r.reason)};
+ for(const [k,i,n] of A){const b=document.createElement('button');b.textContent=i+' '+n;b.dataset.act=k;b.onclick=()=>act(k);bar.appendChild(b)}
+ const gift=M.claimDaily(pet);if(gift.ok){gift.pet.memberId=id();pet=gift.pet}
+ const view=start({target:stage,getPet:()=>pet,getHouse:()=>house,onCuddle:()=>act('cuddle')});draw();
+ addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3}[e.key];if(!d)return;const L=[...bar.children],i=L.indexOf(document.activeElement);L[clamp(i<0?0:i+d,0,L.length-1)].focus();e.preventDefault()});
+ setInterval(()=>{pet={...M.advance(pet),memberId:id()};draw()},20000);window.ready=1;return {view,get pet(){return pet}};
+}
+return {start,page};
 });
