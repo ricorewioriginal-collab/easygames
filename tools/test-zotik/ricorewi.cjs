@@ -1,4 +1,4 @@
-// RicoReWi-Welt (33): RiCARDO als KayKit-Figur mit Frisur/Bart/Schmuck, Sendemasten schalten das Abenteurer-Radio um,
+// RicoReWi-Welt (33): RiCARDO als Figur aus dem Baukasten, Sendemasten schalten das Abenteurer-Radio um,
 // Automaten/Lesepulte/Portal öffnen echte easygames-Spiele (mit Rückfrage), nach dem Versiegeln gehört RiCARDO zum Team.
 //   node tools/test-zotik/ricorewi.cjs [bild]  – mit „bild“ Fotos nach /tmp/zotik-test/rrw-*.jpg
 const { chromium, ARGS, open, skip, flood, talk } = require('./lib.cjs');
@@ -12,8 +12,8 @@ const BILD = process.argv[2] === 'bild', fs = require('fs');
   for (let k = 0; k < 30; k++) { await skip(p); await p.waitForTimeout(400); if (await p.evaluate(() => { const Z = __zotik; return Z.CMP.some(c => c.guest) && document.getElementById('dlg').hidden; })) break; }
   ok('Welt RicoReWi geladen', await p.evaluate(() => __zotik.WLD && __zotik.WLD.mw && __zotik.WLD.mw.id === 'ricorewi'));
   await p.waitForFunction(() => { const g = __zotik.CMP.find(c => c.guest); return g && g.P.kk && g.P.kk.ready; }, null, { timeout: 90000 }).catch(() => { });
-  const rico = await p.evaluate(() => { const g = __zotik.CMP.find(c => c.guest); return g ? { id: g.id, kk: g.P.kk && g.P.kk.id, deco: !!(g.P.kk && g.P.kk.deco && g.P.kk.deco.children.length > 20) } : null; });
-  ok('RiCARDO kämpft mit, als KayKit-Figur mit Haaren, Bart, Septum, Ohrring, Kopfhörer', rico && rico.id === 'g_rico' && rico.kk === 'ad_ra' && rico.deco, JSON.stringify(rico));
+  const rico = await p.evaluate(() => { const g = __zotik.CMP.find(c => c.guest); return g ? { id: g.id, kk: g.P.kk && g.P.kk.id, vf: !!(g.P.kk && g.P.kk.vfV) } : null; });
+  ok('RiCARDO kämpft mit, als Figur aus dem Baukasten (models/vf/rico.glb)', rico && rico.id === 'g_rico' && rico.vf, JSON.stringify(rico));
   await flood(p);
   // Masten erst nach dem Frequenz-Auftrag, dann schalten sie den Sender um
   const before = await p.evaluate(() => __zotik.INT.filter(q => q.pr === 'Sender einschalten' && (!q.vis || q.vis())).length);

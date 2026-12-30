@@ -1,4 +1,4 @@
-"""Gäste der Kapitelwelten (CHARACTERS_MASTER.md): Kael, Toren, Mirael, Eryn, Aera. Gleicher Baukasten und gleicher Stil wie die Gefährten in leute.py, feste Farben."""
+"""Gäste der Kapitelwelten (CHARACTERS_MASTER.md): Kael, Toren, Mirael, Eryn, Aera, dazu RiCARDO (Welt 33). Gleicher Baukasten und gleicher Stil wie die Gefährten in leute.py, feste Farben."""
 from volk import *
 def neu(B, sex, kopf, haut, augen, braue, haar, detail=.14, leder='#6b4028', dunkel='#33241d', gold='#cf9742', stein='#58b8ff'):
     b = B.Bau(sex); b.kopf = kopf; HB = gemeinsam(b, haut, augen, braue, detail); b.haar = b.mat(haar, 'haar'); b.leder = b.mat(leder, 'leder'); b.dunkel = b.mat(dunkel, 'leder'); b.gold = b.mat(gold, 'metall'); b.stein = b.mat(stein, 'leucht'); b.sohle = b.mat('#241a16', 'leder'); return b, HB
@@ -81,4 +81,26 @@ def aera(B):   # Navigatorin: Fliegerjacke, Schulterumhang, blonder Bob mit Zopf
     q, T = hand(b, 'right', .16, .05); T((-.7, 0), (0, .003), (.72, 0), r=.0125, m=navy2, n=10, seg=9); [T((u - .014, 0), (u + .014, 0), r=.02, m=b.gold, n=4, seg=9) for u in (-.7, -.1, .1, .56, .7)]
     T((.72, 0), (.86, 0), (1.1, 0), r=lambda v: .046 * min(v / .3, (1 - v) / .7) + .001, m=b.stein, n=12, seg=4, flach=.4)
     for s in (1, -1): T((.72, 0), (.76, s * .06), (.80, s * .13), r=lambda v: .022 * (1 - v) + .001, m=b.gold, n=9, seg=5, flach=.5); T((.7, 0), (.65, s * .045), (.6, s * .075), r=lambda v: .015 * (1 - v) + .001, m=b.gold, n=8, seg=5, flach=.5)
+    return b
+def rico(B):   # RiCARDO, Radiomacher im RicoReWi-Sendegebiet: hochgestyltes Haar, Vollbart, Septum, Kreuz-Ohrring links, lila Shirt, Kopfhörer um den Hals, Mikrofon
+    b, HB = neu(B, 'm', 1.2, '#f0c4a0', '#7a4a2a', '#2e1a10', '#4a2c18', .22, '#4a3024', '#1f1c26', '#c4ccd6', '#b070ff'); J = b.J
+    lila = b.mat('#7a3cc8'); jacke = b.mat('#262a3c', mal=saum(.05, .95, np.array([.16, .72, .66]))); futter = b.mat('#1f8f86'); hose = b.mat('#33405c'); schwarz = b.mat('#17161c', 'leder'); tk = b.mat('#2fd0b8', 'leucht')
+    b.koerper(*HB, zone_m(b, lila, hose, b.dunkel, arm=HB[0], aermellos=.40), glatt=12); aermel(b, lila, .076, .072, -.30, .0); oberteil(b, jacke, futter, .25); mantel(b, jacke, futter, .80, .27, .35, 1.07, 9, .02, .04, 5)
+    guertel(b, 1.05, b.leder, b.gold, b.gold, .042, .022); armschiene(b, b.leder, b.gold, .09, -.01, (.058, .05)); stiefel(b, b.dunkel, (b.leder, b.gold), b.sohle, .36, .074); y, rx, ry = b.schnitt(.95); tasche(b, rx + .06, y - .04, .92, b.leder, b.dunkel, b.gold, (.045, .028, .05))
+    # Kopfhörer um den Hals: Bügel hinten, Muscheln vorn auf den Schlüsselbeinen
+    w = {'neck': .3, 'chest': .7}; b.rohr([(.105, -.085, 1.485), (.135, .0, 1.53), (.095, .1, 1.555), (0, .135, 1.56), (-.095, .1, 1.555), (-.135, .0, 1.53), (-.105, -.085, 1.485)], .014, schwarz, w, 8, 30, 1.5, (0, 0, 1))
+    for s in (1, -1): b.kugel((s * .098, -.108, 1.47), (.047, .024, .05), schwarz, w, 16, 9); b.kugel((s * .098, -.126, 1.47), (.036, .014, .039), lila, w, 14, 8); b.ring((s * .098, -.131, 1.47), .026, .0045, tk, w)
+    # Haare: Seiten kurz, oben nach vorn oben gestylt
+    haarkappe(b, b.haar, .55, -.05, -.75, .012); el = lambda a: .55 * ((1 + math.cos(a)) / 2) ** 2 - .5 * ((1 - math.cos(a)) / 2) ** 1.2 + .22 * math.sin(a) ** 2; lagen(b, b.haar, np.linspace(1.0, 2 * pi - 1.0, 22), el, .013, .021, 4, .0, tief=.004)   # Seiten und Nacken kurz
+    c, r = b.hc, b.hr; rg = np.random.default_rng(6)
+    for y, n, l, br in ((-.66, 9, .07, .021), (-.42, 9, .064, .022), (-.14, 9, .054, .022), (.14, 8, .044, .021), (.42, 7, .034, .02)):   # Tolle: Reihen von vorn nach hinten, vorn am längsten
+        for x in np.linspace(-.56, .56, n):
+            x_ = x + rg.uniform(-.04, .04); d = np.array([x_, y, math.sqrt(max(.05, 1 - x_ * x_ - y * y))]); s0 = c + d * (r + .006); k = l * rg.uniform(.85, 1.18) * (1 - .35 * abs(x)); q = np.array([x_ * .35 + rg.uniform(-.1, .1), -.42 if y < -.4 else -.18, 1.]); q /= np.linalg.norm(q)
+            b.rohr([s0 - d * .012, s0 + q * k * .4 + d * .004, s0 + q * k * .8 + np.array([.004, .006, 0]), s0 + q * k + np.array([.008, .02, .004])], lambda v, br=br: br * (1 - v) ** .55 + .001, b.haar, 'head', 7, 9, .9, (0, -1, .4))
+    vollbart(b, b.haar, .02, .45)
+    # Septum und Kreuz-Ohrring: Lage aus der Haut gemessen
+    P = b.raw['haut'][0]; e = b.raw['auge'][0]; ez = (e[:, 2].min() + e[:, 2].max()) / 2; n = P[(np.abs(P[:, 0]) < .012) & (P[:, 2] < ez) & (P[:, 2] > ez - .055)]; n = n[np.argmin(n[:, 1])]; b.ring((0, n[1] + .006, n[2] - .010), 0.0062, .0016, b.gold, 'head')
+    o = P[(P[:, 2] > ez - .05) & (P[:, 2] < ez + .03)]; o = o[np.argmax(o[:, 0])]; ox, oy, oz = o[0] - .002, o[1], ez - .042; b.ring((ox, oy, oz), .008, .002, b.gold, 'head'); b.kasten((ox, oy, oz - .03), (.0035, .0035, .02), schwarz, 'head'); b.kasten((ox, oy, oz - .023), (.0035, .012, .0035), schwarz, 'head')
+    # Mikrofon
+    q, T = hand(b, 'right', 1.75); T((-.09, 0), (.11, 0), r=lambda v: .015 + .007 * v, m=schwarz, n=8, seg=10); T((.105, 0), (.122, 0), r=.03, m=tk, n=4, seg=12); T((.12, 0), (.15, 0), (.19, 0), r=lambda v: .034 * math.sin(pi * min(1, .3 + .68 * v)) ** .6 + .001, m=b.gold, n=10, seg=12)
     return b

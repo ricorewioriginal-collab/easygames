@@ -798,11 +798,11 @@ const CAST_KK={mira:['ad_ma',/Hat/,{r:'staff'},{hair:0x4a86f0,top:0xc8d8ff,top2:
 const VK_CAST={garrik:['m2',1.88,1.14,{r:'hammer_B'},[0xd99a70,0x8a3a1c,0xa03a2a,0xd8c0a0,0x3a2a2a,0xd8a050]],little:['m2',2,1.18,{r:'staff'},[0xe0a880,0x5a3a22,0x4a6a3a,0xd8c8a0,0x4a3a2a,0xb09050]],
   stella:['f3',1.62,1,{},[0xf6d0b0,0xe8b050,0xc83a7a,0xfff0f4,0x7a2a6a,0xf0c850]],dame:['f6',1.66,1,{},[0xf6d8c2,0xa8c8e8,0x3a8ac0,0xeaf6ff,0x3a8ac0,0xd8e8f8]],schatzmeister:['m3',1.72,1,{},[0xecbb92,0x9a9288,0x3a5a4a,0xf0eadc,0x2a2a34,0xe8c050]]};
 /* Gefährten nach Master Sheet (models/vf, vfig.js, tools/zotik-figuren); Kleidung, Umhang und Ausrüstung stecken im Modell */
-const VF_CAST={mira:1,lyra:1,nia:1,rovan:1,prof:1,kael:1,toren:1,mirael:1,eryn:1,aera:1};
+const VF_CAST={mira:1,lyra:1,nia:1,rovan:1,prof:1,kael:1,toren:1,mirael:1,eryn:1,aera:1,rico:1};
 const VKP=c=>Object.fromEntries(['skin','hair','top','top2','pants','trim'].map((k,i)=>[k,c[i]])),VKB=t=>t[0]==='f'?['ad_ma',/Hat|Cape/]:['ad_ba',/^$/],NOVF=/[?&]novf/.test(location.search);
 function vkChar(t,h,wide,hold,col){const q=VKB(t),P=KK.char(q[0],{h,hide:q[1],tint:col[2],tk:.22,...hold,...(NOVF?{}:{vf:'vk_'+t,vfPal:VKP(col),vfHand:1,vfWide:wide})});return{root:P.root,kk:P}}
 function kkCast(id){if(VK_CAST[id])return vkChar(...VK_CAST[id]);const c=CAST_KK[id]||CAST_KK.rovan,g=c[3]?null:GLOOK[id],pal=c[3]||{hair:g.hair,top:g.cloth,top2:g.cape||g.cloth2,pants:g.cloth2,eye:g.eye};
-  const P=KK.char(c[0],{h:c[4]||1.66*(g&&g.sc||1),hide:c[1],pal,...c[2],...(VF_CAST[id]&&!NOVF?{vf:id,vfDeco:null}:{})});return{root:P.root,kk:P}}
+  const P=KK.char(c[0],{h:c[4]||1.66*(g&&g.sc||1),hide:c[1],pal,...c[2],...(VF_CAST[id]&&!NOVF?{vf:id,vfDeco:null,deco:null}:{})});return{root:P.root,kk:P}}
 function makeVillager(o){
   // Stilisierte Figuren passend zu Zotik: großer Kopf mit Augen, Brauen, Mund und Wangen, Frisuren, Gürtel, Stiefel
   const root=new T.Group(),body=new T.Group();root.add(body);
