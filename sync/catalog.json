@@ -441,45 +441,12 @@
      "Zu schwer? In den Einstellungen die Hilfe einschalten."
     ]
    },
-   "size": 17280683,
+   "size": 17280564,
    "files": 21,
    "offline": true,
    "cloud": {
     "game": "funkelfall",
     "prefix": "funkelfall-v1"
-   },
-   "trailer": null
-  },
-  {
-   "id": "kiko-sterneninseln",
-   "title": "KIKO – Das Geheimnis der Sterneninseln",
-   "desc": "3D-Abenteuer mit 20 unterschiedlichen Leveln in vier Welten und vier wählbaren Figuren: Sternenpuls, Rätsel, Wind, Federpilze, bröckelnde Inseln, Uhrtore und Endgegner. PC, Touch und Gamepad; lokale Spielstände und optionaler Google-Speicher.",
-   "icon": "✨",
-   "img": "kiko-sterneninseln/card.svg",
-   "bg": "linear-gradient(145deg,#18345b,#49bbcb 55%,#ffdc82)",
-   "glow": "rgba(117,231,227,.52)",
-   "path": "kiko-sterneninseln/",
-   "modes": {},
-   "multiplayer": false,
-   "guide": {
-    "anleitung": "KIKO – Das Geheimnis der Sterneninseln ist ein 3D-Hüpfabenteuer: Der Himmelskristall ist zerbrochen, und du hilfst Kiko, seine Splitter zu sammeln und die Sterneninseln wieder zu verbinden. In 20 Leveln in vier Welten (Sonnenwiesen, Glitzerwald, Frosthöhen, Sternenhimmel) sammelst du auf jeder Insel fünf blaue Kristalle, löst das Inselrätsel – Schalter, Sternenplatten, Lichtsteine in der richtigen Reihenfolge, Leuchtfeuer oder Uhrschalter – und gehst durch das grüne Portal. Ein Kompass zeigt immer das nächste Ziel. Du hast drei Herzen; goldene Bonussterne heilen ein Herz, der Checkpoint füllt alle auf. Der Sternenpuls betäubt Schattenwesen, auf Hüpfer kannst du auch von oben springen. Vier Figuren mit eigenen Stärken stehen zur Wahl: Kiko, Mira, Boro und Lumi. Im letzten Level wartet das Sternenherz mit drei Angriffsphasen. Fortschritt, Sterne, Medaillen und Bestzeiten werden lokal gespeichert, optional mit Google auf allen Geräten.",
-    "steuerung": [
-     "Touch: links der Joystick zum Laufen, rechts SPRUNG und AKTION; rechts auf dem Bild wischen dreht die Kamera.",
-     "PC: WASD oder Pfeiltasten laufen, Leertaste springen, E Aktion (Schalter, Sternenpuls), Maus ziehen dreht die Kamera, Esc Pause. Tasten in den Einstellungen änderbar.",
-     "Controller: linker Stick laufen, rechter Stick Kamera, A springen, X Aktion, Start Pause."
-    ],
-    "tipps": [
-     "Folge dem Kompass-Pfeil – er führt dich Insel für Insel zum nächsten Kristall oder Schalter.",
-     "Erst den goldenen Checkpoint erreichen, dann Risiken eingehen: Er füllt alle Herzen auf.",
-     "Auf Hüpfer von oben springen spart den Sternenpuls für Leuchtfeuer und fliegende Schatten."
-    ]
-   },
-   "size": 778143,
-   "files": 23,
-   "offline": true,
-   "cloud": {
-    "game": "kiko-sterneninseln",
-    "prefix": "kiko-sterneninseln-v1"
    },
    "trailer": null
   },

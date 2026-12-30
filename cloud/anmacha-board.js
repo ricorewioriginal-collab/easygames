@@ -77,9 +77,6 @@
     'funkelfall': [
       { id: 'main', title: 'Gesamtpunkte (42 Level)', key: 'funkelfall-v1', path: 'lv.*.p', agg: 'sum', order: 'desc', unit: 'Punkte' }
     ],
-    'kiko-sterneninseln': [
-      { id: 'main', title: 'Gesamtpunkte (20 Level)', key: 'kiko-sterneninseln-v1', path: 'best.*', agg: 'sum', order: 'desc', unit: 'Punkte' }
-    ],
     'radio-maze': [
       { id: 'main', title: 'Highscore', key: 'easygames.radio-maze.v1', path: 'best', order: 'desc', unit: 'Punkte' }
     ],

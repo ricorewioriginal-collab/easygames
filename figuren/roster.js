@@ -43,9 +43,9 @@
     { id: 'hs-fuchs', n: 'Flinker Fuchs', sp: 'rush', d: 'Schlau, schnell, orange.', stats: { walk: 2.9, speed: 1.1 }, look: { kind: 'beast', skin: '#ff7a1a', top: '#ff7a1a', bottom: '#3e2723', shoes: '#3e2723', belly: '#ffffff', snout: '#ffffff', ears: 'fox', tail: '#ff7a1a', fx: '#ffab40' } },
     { id: 'hs-panda', n: 'Panda', sp: 'stomp', d: 'Gemütlich – bis es knallt.', stats: { weight: 1.25, power: 1.08, walk: 2.0 }, look: { kind: 'beast', skin: '#fafafa', top: '#1b1b1b', bottom: '#1b1b1b', shoes: '#1b1b1b', ears: 'bear', earColor: '#1b1b1b', snout: '#ffffff', bulk: 1.2, fx: '#9be37a' } }
   ]);
-  // KIKO – Das Geheimnis der Sterneninseln
-  const kiko = (id, n, body, belly, feet, acc, sp, extra) => ({ id: 'kiko-' + id, n, sp, d: 'Sternen-Held aus KIKO.', stats: { walk: 2.7, speed: 1.05, weight: .9 }, look: Object.assign({ kind: 'blob', skin: body, top: body, bottom: feet, shoes: feet, belly, eyes: '#1b1b1b', fx: acc, size: .95 }, extra) });
-  add('kiko-sterneninseln', 'KIKO', [
+  // FUNKELFALL (früher KIKO)
+  const kiko = (id, n, body, belly, feet, acc, sp, extra) => ({ id: 'kiko-' + id, n, sp, d: 'Sternen-Held aus FUNKELFALL.', stats: { walk: 2.7, speed: 1.05, weight: .9 }, look: Object.assign({ kind: 'blob', skin: body, top: body, bottom: feet, shoes: feet, belly, eyes: '#1b1b1b', fx: acc, size: .95 }, extra) });
+  add('funkelfall', 'FUNKELFALL', [
     kiko('kiko', 'Kiko', '#29c4c2', '#9cead8', '#287e9f', '#ffd16d', 'shot', { antenna: '#ffd16d' }),
     kiko('mira', 'Mira', '#a58be2', '#e5d8ff', '#7763b0', '#8de8e2', 'spin', { ears: 'cat', earColor: '#a58be2' }),
     kiko('boro', 'Boro', '#e0a34c', '#ffe1a2', '#946547', '#9edbd0', 'stomp', { horn: '#9edbd0', bulk: 1.15 }),
