@@ -563,9 +563,11 @@ S.boot = `
 @mus lindmark
 silas: Da seid ihr! Nicht hinsehen! Doch, hinsehen! Nein, erst die Augen zu!
 fenn: Es riecht nach Fisch und Schießpulver.
-silas: Das ist der Geruch des FORTSCHRITTS. Die Königin hat mir die alte Werft überlassen. Der Schatzmeister hat geweint. Vor Glück, nehme ich an.
+silas: Das ist der Geruch des FORTSCHRITTS. Die Königin hat mir die alte Werft überlassen. Der Schatzmeister hat geweint. Vor Glück, nehme ich an. Willkommen in meinem Labor!
 borin: Das da ist ein Badezuber mit Schornstein.
 silas: Das ist die *Libelle*! Dampfkessel, Schaufelräder, eine Teemaschine, und wenn man diesen Hebel zieht … zieht bitte niemals diesen Hebel.
+silas: Pim! Die letzten Nieten!
+@umbau 1
 lyra: Und sie schwimmt?
 silas: Theoretisch! Praktisch auch, seit gestern Nachmittag. Wollt ihr mal? Kommt, kommt, kommt!
 @schwarz
@@ -586,7 +588,8 @@ silas: Eben! Niemand hat davon gehört! Aber in meinen Bauplänen steht der Name
 lyra: Ein ganzes Schloss. Einfach vergessen.
 silas: Also habe ich die Libelle ein bisschen … abgedichtet.
 borin: Silas. Ein Schiff, das untergeht, ist kein Schiff.
-silas: Ein Schiff, das *absichtlich* untergeht, ist ein U-BOOT!
+silas: Ein Schiff, das *absichtlich* untergeht, ist ein U-BOOT! Pim, die Taucherglocke!
+@umbau 2
 @schwarz
 @sfx splash
 @beben 0.6
@@ -655,6 +658,7 @@ S.werft = `
 @auf silas 1 -1
 @mus flug
 silas: Libelle, die Dritte! Pyrax’ Glut in den Kessel. Kryos’ Eis in den Kühler. Ein Segel aus Rosenseide, Ballast aus Gruftstein. Und ganz oben, da wo andere eine Flagge haben, das Glockenherz. Merkt ihr was? Alle haben mitgebaut.
+@umbau 3
 borin: Vom Badezuber zum Luftschiff. Und du bist sicher, dass es hält?
 silas: Nein!
 borin: Ich meine es ernst.
