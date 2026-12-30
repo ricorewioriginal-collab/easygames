@@ -321,19 +321,30 @@
 
   // ---------- Weltkarte ----------
   const world = { hex: null, key: '', sites: [], caps: new Map(), marches: new Map() };
-  const HEXH = { ebene: 0.35, wald: 0.45, sumpf: 0.22, gebirge: 0.85, ruinen: 0.4 }, HCOL = { ebene: '#93b886', wald: '#5f9a78', sumpf: '#6f8f86', gebirge: '#a39aa6', ruinen: '#b59a88' };
+  const HEXH = { ebene: 0.35, wald: 0.45, sumpf: 0.22, gebirge: 0.85, ruinen: 0.4 }, HCOL = { ebene: '#93b886', wald: '#5f9a78', sumpf: '#6f8f86', gebirge: '#8f8b84', ruinen: '#9a8a78' };
   R.explored = (S, i) => PW.World.explored(S, i); R.hexTop = (S, i) => (R.explored(S, i) ? HEXH[S.world.tiles[i].b] : 0.15); R.tilePos = (S, i) => { const p = PW.World.pos(S.world, i, 1); return [p[0], p[1]]; };
   function textTex(txt, c) { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; const x = cv.getContext('2d'); x.font = '700 40px "Trebuchet MS",system-ui,sans-serif'; const w = Math.min(490, x.measureText(txt).width + 70); x.fillStyle = 'rgba(22,34,46,.86)'; x.beginPath(); const l = 256 - w / 2, r = 30; x.moveTo(l + r, 14); x.arcTo(l + w, 14, l + w, 82, r); x.arcTo(l + w, 82, l, 82, r); x.arcTo(l, 82, l, 14, r); x.arcTo(l, 14, l + w, 14, r); x.fill(); x.fillStyle = c || '#fff'; x.beginPath(); x.arc(l + 30, 48, 10, 0, 7); x.fill(); x.fillStyle = '#fff6e2'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 266, 50, w - 60); const t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; return t; }
+  /* Bergstock aus schroffen Felsnadeln mit Schnee */
+  const berg = () => { if (R._berg) return R._berg; const r = PW.makeRng('berg'); [[0, 0, .52, 1.25], [.38, .22, .34, .8], [-.36, .26, .36, .72], [.1, -.4, .36, .9], [-.42, -.18, .26, .55]].forEach(([x, z, w, h]) => { const n = 7, P = [], a0 = r() * 6, L = [[1, 0], [.72, .3], [.46, .62], [.2, .86], [0, 1]].map(q => { const o = []; for (let i = 0; i < n; i++) { const a = a0 + i / n * 6.283, k = q[0] * w * (.72 + r() * .56); o.push([x + Math.cos(a) * k + q[1] * w * .12, q[1] * h * (1 + (r() - .5) * .12 * q[0]), z + Math.sin(a) * k]); } return o; }); const g = []; const c = []; const f = (a, b, d, s) => { g.push(...a, ...b, ...d); const q = new T.Color(s > 2 ? '#dfe6ea' : s > 1 && r() < .5 ? '#c4ccd0' : ['#77736c', '#6a675f', '#837d73'][Math.floor(r() * 3)]).convertSRGBToLinear(); for (let i = 0; i < 3; i++) c.push(q.r, q.g, q.b); }; for (let j = 0; j < 4; j++) for (let i = 0; i < n; i++) { const e = (i + 1) % n; f(L[j][i], L[j + 1][i], L[j][e], j); if (j < 3) f(L[j][e], L[j + 1][i], L[j + 1][e], j); } P.g = g; P.c = c; berg.t = (berg.t || []).concat([P]); }); const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute([].concat(...berg.t.map(q => q.g)), 3)); G.setAttribute('color', new T.Float32BufferAttribute([].concat(...berg.t.map(q => q.c)), 3)); G.computeVertexNormals(); return (R._berg = { g: G }); };
   function hexGeo() { const K = PW.Mesh.make(); K.cyl(0, 0, 0, 0.99, 0.86, 6, '#ffffff', 0, 0, 0, 0.99); K.cyl(0, 0.86, 0, 0.99, 0.14, 6, '#ffffff', 0, 0, 0, 0.9); const g = K.done(), c = g.attributes.color, p = g.attributes.position, n = g.attributes.normal; g.rotateY(Math.PI / 6 * 0); for (let i = 0; i < c.count; i++) { const k = n.getY(i) > 0.9 ? 1 : p.getY(i) > 0.8 ? 0.86 : 0.55; c.setXYZ(i, k, k, k); } return g; }
+  /* Das Grau über unerforschtem Land: drei treibende Schleier, deren Loch der Erkundung folgt */
+  function grau(g) {
+    const RAND = 34, cv = document.createElement('canvas'), W0 = R._wb[0] + RAND * 2, H0 = R._wb[1] + RAND * 2, f = 1024 / Math.max(W0, H0); cv.width = Math.round(W0 * f); cv.height = Math.round(H0 * f); const x = cv.getContext('2d'), tx = new T.CanvasTexture(cv); tx.flipY = false; const zeit = { value: 0 }, l = [];
+    for (let i = 0; i < 3; i++) { const m = new T.Mesh(new T.PlaneGeometry(W0, H0).rotateX(-Math.PI / 2), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uM: { value: tx }, uT: zeit, uI: { value: i }, uG: { value: new T.Vector2(W0, H0) } },
+      vertexShader: 'varying vec2 p; uniform vec2 uG; void main(){ p = position.xz + uG * .5; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `varying vec2 p; uniform sampler2D uM; uniform float uT, uI; uniform vec2 uG; float h(vec2 a){ return fract(sin(dot(a, vec2(127.1, 311.7))) * 43758.5453); } float n(vec2 a){ vec2 i = floor(a), f = fract(a); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); } float w(vec2 a){ float s = 0., k = .5; for (int i = 0; i < 4; i++) { s += n(a) * k; a = mat2(1.6, 1.2, -1.2, 1.6) * a + 7.; k *= .5; } return s; }
+        void main(){ vec2 q = p * .16 + uI * 9.; float t = uT * .03; vec2 v = vec2(w(q + t), w(q + 5.2 - t)); float a = w(q + v * 1.7 + t * .6); float o = texture2D(uM, (p + (v - .47) * 2.2) / uG).r; float d = smoothstep(.75, .1, o); float k = d * smoothstep(.12 + uI * .13, .55 + uI * .1, a + d * .22); vec3 c = mix(vec3(.075, .105, .12), vec3(.36, .44, .47), smoothstep(.25, .75, a) * (.55 + .25 * uI)); gl_FragColor = vec4(pow(c, vec3(1. / 1.6)), k * (uI < .5 ? .97 : .6)); }` })); m.position.set(R._wb[0] / 2, .5 + i * .45, R._wb[1] / 2); m.renderOrder = 4 + i; g.add(m); l.push(m); }
+    return { zeit: t => { zeit.value = t; }, maske(S) { x.filter = 'none'; x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#fff'; x.filter = 'blur(' + Math.round(f * .35) + 'px)'; S.world.tiles.forEach((t, i) => { if (!PW.World.explored(S, i)) return; const p = PW.World.pos(S.world, i, 1); x.beginPath(); x.arc((p[0] - R._wb[0] / 2 + W0 / 2) * f, (p[1] - R._wb[1] / 2 + H0 / 2) * f, 1.12 * f, 0, 7); x.fill(); }); tx.needsUpdate = true; } };
+  }
   function buildWorld(S) {
     const g = groups.world, M = MD(); while (g.children.length) g.remove(g.children[0]); world.sites = []; world.caps.clear(); world.marches.clear(); const n = S.world.tiles.length;
     world.hex = new T.InstancedMesh(R._hex || (R._hex = hexGeo()), MAT.ic, n); world.hex.receiveShadow = true; const w0 = new T.Color(1, 1, 1); for (let i = 0; i < n; i++) world.hex.setColorAt(i, w0); g.add(world.hex);
     const sea = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshStandardMaterial({ color: color('#141b1d'), roughness: 1 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.05; g.add(sea);
     const mm = PW.World.pos(S.world, n - 1, 1); R._wb = [mm[0] + 1, mm[1] + 1];
-    const sh = tier > 1; world.tree = minst(M.pine(0), n * 3, g, sh); world.oak = minst(M.oak(0), n, g, sh); world.peak = minst(M.peak(), n, g, sh); world.ruin = minst(M.ruin(0), n * 2, g, sh); world.dead = minst(M.dead(0), n, g);
+    const sh = tier > 1; world.tree = minst(M.pine(0), n * 3, g, sh); world.oak = minst(M.oak(0), n, g, sh); world.peak = minst(berg(), n, g, sh); world.ruin = minst(M.ruin(0), n * 2, g, sh); world.dead = minst(M.dead(0), n, g);
     const wk = PW.Mesh.make(); wk.cyl(0, 0, 0, 0.72, 0.03, 6, '#5fc0c8'); wk.cyl(0.1, 0.02, 0.1, 0.34, 0.02, 6, '#a8e2e0'); world.water = inst(wk.done(), n); g.add(world.water);
     world.ownR = inst(new T.RingGeometry(0.8, 0.95, 6, 1, Math.PI / 2).rotateX(-Math.PI / 2), n, new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, transparent: true, opacity: 0.85 }), true); g.add(world.ownR);
-    world.fog = inst(cloudGeo(), n + 120, MAT.fogc, true); g.add(world.fog); world.fogL = [];
+    world.grau = grau(g);
     S.world.sites.forEach((s, k) => { if (s.type === 'capital') return; const o = obj(M.site(s.type)); o.children.forEach(c => { if (c === o.userData.lit) c.material = MAT.glow2; }); const p = PW.World.pos(S.world, s.tile, 1); o.position.set(p[0], HEXH[S.world.tiles[s.tile].b], p[1]); const st = new T.Sprite(MAT.halo.clone()); st.material.opacity = 0.7; st.position.y = 0.9; st.scale.set(2, 2, 1); st.visible = false; o.add(st); o.userData.star = st; g.add(o); world.sites[k] = o; });
     S.world.caps.forEach(ci => { const gr = new T.Group(), p = PW.World.pos(S.world, ci, 1); const lab = new T.Sprite(new T.SpriteMaterial({ depthWrite: false, depthTest: false, toneMapped: false })); lab.position.set(0, 2.3, 0); lab.scale.set(4.2, 0.79, 1); lab.renderOrder = 9; gr.add(lab); gr.userData.lab = lab; gr.position.set(p[0], HEXH.ebene, p[1]); g.add(gr); world.caps.set(ci, gr); });
     const ring = (c, a, b) => { const m = new T.Mesh(new T.RingGeometry(a, b, 6, 1, Math.PI / 2), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide, transparent: true, opacity: 0.9, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.visible = false; g.add(m); return m; }; world.selR = ring(0xffe08a, 0.84, 1.02); world.markR = ring(0xff8a5a, 0.66, 1.02);
@@ -342,10 +353,10 @@
   }
   const ownerCol = (S, o) => { if (o === 'P') return '#ffc861'; const f = PW.FAC[o]; return f ? f.col : '#8a8f98'; };
   function syncTiles(S) {
-    const n = S.world.tiles.length, c = new T.Color(), rnd = PW.makeRng('deko:' + S.seed); world.fogL.length = 0;
+    const n = S.world.tiles.length, c = new T.Color(), rnd = PW.makeRng('deko:' + S.seed); world.grau.maske(S);
     for (let i = 0; i < n; i++) {
       const t = S.world.tiles[i], ex = PW.World.explored(S, i), p = PW.World.pos(S.world, i, 1), h = ex ? HEXH[t.b] : 0.12, r1 = rnd(), r2 = rnd(), r3 = rnd(); world.hex.setMatrixAt(i, mx(p[0], 0, p[1], 0, 1, h, 1));
-      if (!ex) { c.copy(color('#8fa3b0')); world.hex.setColorAt(i, c); world.fogL.push([p[0], 0.35 + r1 * 0.25, p[1], 0.92 + r2 * 0.25, r3 * 6, 0.86 + r1 * 0.2]); continue; }
+      if (!ex) { c.copy(color('#2c3a40')); world.hex.setColorAt(i, c); continue; }
       c.copy(color(HCOL[t.b])).multiplyScalar(0.88 + r1 * 0.24); if (t.pl > 0.12) c.lerp(color('#8a7fa8'), Math.min(0.55, t.pl * 0.8)); if (t.road) c.lerp(color('#cbb394'), 0.55); if (t.own) c.lerp(color(ownerCol(S, t.own)), 0.16); world.hex.setColorAt(i, c);
       if (t.site < 0) {
         if (t.b === 'wald') for (let k = 0; k < 4; k++) { const a = r1 * 6 + k * 1.6, d = 0.3 + 0.32 * ((k * 0.37 + r2) % 1), s = 0.3 + 0.13 * ((r3 + k * 0.41) % 1); (k === 3 ? world.oak : world.tree).put(mx(p[0] + Math.cos(a) * d, h, p[1] + Math.sin(a) * d, a, s)); }
@@ -353,7 +364,6 @@
       }
       if (t.riv) put(world.water, mx(p[0], h, p[1])); if (t.own) put(world.ownR, mx(p[0], h + 0.02, p[1]), color(ownerCol(S, t.own)));
     }
-    for (let k = 0; k < 120; k++) { const a = k / 120 * 6.283, cx = R._wb[0] / 2, cz = R._wb[1] / 2; world.fogL.push([cx + Math.cos(a) * (cx + 4 + rnd() * 5), 0.4, cz + Math.sin(a) * (cz + 4 + rnd() * 5), 2 + rnd() * 1.6, rnd() * 6, 1]); }
     world.hex.instanceMatrix.needsUpdate = true; world.hex.instanceColor.needsUpdate = true; [world.tree, world.oak, world.peak, world.ruin, world.dead].forEach(m => m.flush()); flush(world.water); flush(world.ownR);
     S.world.sites.forEach((s, k) => { const o = world.sites[k]; if (!o) return; o.visible = PW.World.explored(S, s.tile); o.userData.star.visible = !!s.story; const done = s.cleared && s.type !== 'village' && s.type !== 'trade'; o.scale.setScalar(done ? 0.8 : 1); if (o.userData.lit) o.userData.lit.visible = !done; });
     world.caps.forEach((gr, ci) => { const t = S.world.tiles[ci]; gr.visible = PW.World.explored(S, ci); if (!gr.visible) return; const o = t.own, name = o === 'P' ? (S.cfg.playerName || 'Deine Zuflucht') : o ? (PW.FAC[o] ? PW.FAC[o].name : o) : 'Verlassene Stadt', key = name + o; if (gr.userData.key !== key) { gr.userData.lab.material.map = textTex(name, ownerCol(S, o)); gr.userData.lab.material.needsUpdate = true; drop(gr.userData.m); gr.userData.m = obj(MD().capital(o === 'P')); gr.userData.m.userData.lit.material = MAT.glow2; gr.add(gr.userData.m, kitFlag(o ? ownerCol(S, o) : '#777777')); gr.userData.key = key; } });
@@ -363,7 +373,7 @@
   R.marchPos = marchPos;
   function syncWorld(S, ui, dt) {
     if (world.built !== S.world) buildWorld(S); const key = S.fog.length + ':' + S.fog.split('1').length + ':' + R._ownKey(S); if (key !== world.key) { world.key = key; syncTiles(S); }
-    world.fogL.forEach((f, i) => put(world.fog, mx(f[0] + Math.sin(now * 0.3 + i) * 0.1, f[1] + Math.sin(now * 0.5 + i * 1.3) * 0.05, f[2], f[4], f[3]), tmp.c = (tmp.c || new T.Color()).setScalar(f[5]))); flush(world.fog);
+    world.grau.zeit(now);
     curCrowd = world.crowd; curSh = world.sh; const seen = new Set(), H0 = i => HEXH[S.world.tiles[i].b];
     S.marches.forEach(a => {
       const p = marchPos(S, a); if (!p || (a.owner !== 'P' && !PW.World.explored(S, p[3]))) return; seen.add(a.id); const y = H0(p[3]) + (H0(p[4]) - H0(p[3])) * p[5], mine = a.owner === 'P', go = !(a.work > 0), s = 0.42, sn = Math.sin(p[2]), cs = Math.cos(p[2]);
@@ -468,7 +478,7 @@
   // ---------- Bild ----------
 
   /* Licht je Ansicht: kühler Himmel, warme Lampen aus dem Bild selbst */
-  const STI = { world: ['#33454d', 1.15, 1.5, '#ffd9ae', 1.75], battle: ['#17242a', .8, 1.05, '#c8d4e8', 1.7], ward: ['#0b1013', .75, .9, '#b8c8e0', 1.6], stage: ['#142028', .75, .95, '#c0d0ea', 1.75] };
+  const STI = { world: ['#1c282d', .8, 1.35, '#ffcf9a', 1.6], battle: ['#17242a', .8, 1.05, '#c8d4e8', 1.7], ward: ['#0b1013', .75, .9, '#b8c8e0', 1.6], stage: ['#142028', .75, .95, '#c0d0ea', 1.75] };
   function stimmung() {
     const q = STI[R.mode] || STI.stage, bg = scene.background, U = PW.Stoff.U, z = rigs[R.mode].dist * FOVK; bg.copy(color(q[0])); scene.fog.near = 900; scene.fog.far = 999; scene.fog.color.copy(bg); hemi.color.copy(color('#9fc0d4')); hemi.groundColor.copy(color('#3a3028')); hemi.intensity = q[1]; sun.color.copy(color(q[3])); sun.intensity = q[2]; lampL.intensity = 0; R.belichtung = q[4]; MAT.glow.color.setScalar(1.2);
     U.uMeter.value = R.mode === 'world' ? 2.4 : 1 / 0.56; U.uHeld.value.w = 0; U.uZeit.value = now; U.uNeb.value.copy(bg); U.uNebK.value.set(R.mode === 'ward' ? 0.001 : 0.002, R.mode === 'ward' ? 0.002 : R.mode === 'world' ? 0.012 : 0.03, Math.max(0.6, z / 20), 1.6);

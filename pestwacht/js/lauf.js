@@ -17,10 +17,13 @@
     // Unterwegs: hin und her auf Gassen
     const wege = L.wege || []; for (let i = 0; i < wege.length; i++) { const w = wege[i], n = w.n || 3; for (let k = 0; k < n; k++) add(w.art || los(ein), [0, 0, 0], w.clip || (rnd() < .28 ? 'tragen' : 'gehen'), Object.assign({ weg: w.p, u: rnd() * 99, tempo: w.v || (w.clip === 'schleppen' ? .7 : 1.25) }, wer())); }
   };
-  L.volkFrame = function (dt, Sch) {
+  /* Bei Alarm eilen die Bewohner nach und nach in die Häuser; Wachen, Kranke und Pflegende bleiben */
+  L.volkFrame = function (dt, Sch, lage) {
+    const al = lage === 'alarm';
     for (const v of L.volk) {
-      v.t += dt; if (v.weg) { const P = v.weg; let ges = 0; if (!P.l) { P.l = [0]; for (let i = 1; i < P.length; i++) P.l.push(P.l[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); } ges = P.l[P.l.length - 1]; v.u += v.tempo * dt; let u = v.u % (ges * 2), r = 1; if (u > ges) { u = ges * 2 - u; r = -1; } let i = 1; while (i < P.l.length - 1 && P.l[i] < u) i++; const f = (u - P.l[i - 1]) / Math.max(.01, P.l[i] - P.l[i - 1]), a = P[i - 1], b = P[i], dx = (b[0] - a[0]) * r, dz = (b[1] - a[1]) * r, l = Math.hypot(dx, dz) || 1, sp = .55; v.x = a[0] + (b[0] - a[0]) * f - dz / l * sp; v.z = a[1] + (b[1] - a[1]) * f + dx / l * sp; const y = Math.atan2(dx, dz); let d = y - v.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); v.yaw += d * Math.min(1, dt * 6); }
-      Sch[v.art].put(v.x, v.y, v.z, v.yaw, v.s, v.clip, v.t, v.tint);
+      const wach = v.art === 'wache', bleibt = wach || v.liegt || v.clip === 'pflegen' && v.art === 'heilerin'; v.al = PW.clamp((v.al || 0) + (al ? dt : -dt), 0, 6); if (!bleibt && v.al > 1 + v.s * 97 % 4) continue; const eilt = al && !bleibt && !!v.weg;
+      v.t += dt; if (v.weg) { const P = v.weg; let ges = 0; if (!P.l) { P.l = [0]; for (let i = 1; i < P.length; i++) P.l.push(P.l[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); } ges = P.l[P.l.length - 1]; v.u += v.tempo * dt * (eilt ? 3 : 1); let u = v.u % (ges * 2), r = 1; if (u > ges) { u = ges * 2 - u; r = -1; } let i = 1; while (i < P.l.length - 1 && P.l[i] < u) i++; const f = (u - P.l[i - 1]) / Math.max(.01, P.l[i] - P.l[i - 1]), a = P[i - 1], b = P[i], dx = (b[0] - a[0]) * r, dz = (b[1] - a[1]) * r, l = Math.hypot(dx, dz) || 1, sp = .55; v.x = a[0] + (b[0] - a[0]) * f - dz / l * sp; v.z = a[1] + (b[1] - a[1]) * f + dx / l * sp; const y = Math.atan2(dx, dz); let d = y - v.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); v.yaw += d * Math.min(1, dt * 6); }
+      Sch[v.art].put(v.x, v.y, v.z, v.yaw, v.s, eilt ? 'laufen' : wach && al ? 'wacht' : v.clip, v.t, v.tint);
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

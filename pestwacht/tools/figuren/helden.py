@@ -7,7 +7,9 @@ TD = D + 'textures/'
 def kopf(K, skin, eyes='grey', brow='eyebrow001', haut='#e0b49a', hair=None, haircol='#5a5048', gloves=False, hands=True, area=.30, narbe=None, bart=None, bartcol='#6a6058', schmutz=.5):
     """Gesicht, Hals, Hände, Augen, Brauen, Haar"""
     out = []; hm = W[:, [BI['head'], BI['neck']]].sum(1); top = K.J['neck'][1] - .9
-    im = img(TD + 'skin_' + skin + '.jpg', 2048); mask = (hm > .02) & (K.P[:, 1] > top); jaw = K.J['head']
+    im = img(TD + 'skin_' + skin + '.jpg', 2048)
+    if 'african' in skin: g_ = im[..., :3].mean(2, keepdims=True); im = im.copy(); im[..., :3] = np.clip(g_ * np.array([1.30, .96, .74]) * .55 + im[..., :3] * np.array([.92, 1.0, 1.0]) * .45, 0, 1) * 1.12
+    mask = (hm > .02) & (K.P[:, 1] > top); jaw = K.J['head']
     mund = (K.P[BM['joints']['oris01____tail']].mean(0) + K.P[BM['joints']['oris05____tail']].mean(0)) / 2
     lz = K.P[(abs(K.P[:, 0]) < .15) & (hm > .5) & (abs(K.P[:, 1] - mund[1]) < .25)][:, 2].max()
     def bf(P):
@@ -32,13 +34,13 @@ def kopf(K, skin, eyes='grey', brow='eyebrow001', haut='#e0b49a', hair=None, hai
     def card(f, tx, area, alpha, dye=None, rough=.6, **o):
         V, fv, fu, uv, Wt, m = proxy(f, K.P); key, inv = np.unique(np.stack([fv.ravel(), fu.ravel()], 1), axis=0, return_inverse=True); q = inv.reshape(-1, 4); v = V[key[:, 0]]; u = uv[key[:, 1]]; T = tris(q); T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; Nn = vnormals(V, tris(fv))[key[:, 0]]
         im_ = img(TD + tx, 1024, 'RGBA'); 
-        if dye: g = im_[..., :3].mean(2); g = g / max(g[im_[..., 3] > .5].mean(), .05); im_ = im_.copy(); im_[..., :3] = np.clip(hexc(dye) * g[..., None], 0, 1)
+        if dye: g = im_[..., :3].mean(2); g = g / max(g[im_[..., 3] > .5].mean(), .05); im_ = im_.copy(); im_[..., :3] = np.clip(hexc(dye) * np.clip(g, .3, 3)[..., None] ** .45, 0, 1)
         if not alpha: im_ = im_[..., :3]
         lo, hi = u.min(0), u.max(0); v = v + Nn * o.pop('hoch', 0); return Part(v, T, (u - lo) / np.maximum(hi - lo, 1e-6), Wt[key[:, 0]], 'img', area, Nn, im=im_, box=(lo, hi), rough=rough, alpha=alpha, asp=(hi - lo)[0] / (hi - lo)[1], **o)
     e = card('eyes_low-poly', 'eyes_' + eyes + '.png', .012, False, rough=.12, sauber=True); out.append(e)
     if brow: out.append(card('eyebrows_' + brow, 'eyebrows_' + brow + '.png', .012, True, haircol, hoch=.03))
     if hair:
-        t = [x for x in CAT['hair'] if x['id'] == hair][0]['material']; h = card('hair_' + hair, t['diffuse'], .13, True, haircol, .55); out.append(h)
+        t = [x for x in CAT['hair'] if x['id'] == hair][0]['material']; h = card('hair_' + hair, t['diffuse'], .13, True, haircol, .92); out.append(h)
     return out
 CAT = json.load(open(D + 'catalog.json'))
 
@@ -246,7 +248,7 @@ def leute(art, A=None):
         frau=dict(g='female', age=.3, skin='middleage_caucasian_female', hair='braid01', haircol='#4a3324', rock='#5c3f3a', kn=-.95, schuerze='#9a8d76', guertel=1, muscle=.45),
         magd=dict(g='female', age=.15, skin='young_caucasian_female', hair='rehmanpolanski_hair_bun_brown', haircol='#6b4a2c', rock='#48525a', kn=-.95, schuerze='#8a7f6c', guertel=1, muscle=.45),
         krank=dict(g='male', age=.6, skin='middleage_caucasian_male', haut='#c3c2a4', hair='short02', haircol='#2f2822', bart=.35, bartcol='#2c251f', rock='#8b8570', hose='#6b6455', kn=.1, decke='#6d5d47', muscle=.25, weight=.35),
-        heilerin=dict(g='female', age=.3, skin='middleage_caucasian_female', hair='elvs_reverse_french_braid_bun', haircol='#3b2a20', rock='#3f5e45', kn=-1.0, schuerze='#b5aa90', guertel=1, umhang='#2f4a38', kurz=1, trim='#a08a4e', tasche=1, muscle=.5),
+        heilerin=dict(g='female', age=.3, skin='middleage_caucasian_female', hair='ponytail01', haircol='#3b2a20', rock='#3f5e45', kn=-1.0, schuerze='#b5aa90', guertel=1, umhang='#2f4a38', kurz=1, trim='#a08a4e', tasche=1, muscle=.5),
         wache=dict(g='male', age=.35, muscle=.8, skin='young_caucasian_male', hair=None, haircol='#3a2c22', rock='#2c4a4c', muster=1, hose='#35312c', kn=.35, guertel=1, helm=1, kette=1, brust=1, speer=1, bart=.4, bartcol='#3a2c22'))[art]
     K = Koerper(g=A['g'], age=A['age'], muscle=A.get('muscle', .6), weight=A.get('weight', .5), height=A.get('height', .55 if A['g'] == 'male' else .5), ideal=.7, race=A.get('race', 'caucasian'), extra=A.get('extra')); 
     if A.get('speer') or A.get('r'): faust(K, '.R')
