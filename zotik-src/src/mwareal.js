@@ -75,7 +75,7 @@ export function arealCutDepth(w, x, z) { let m = 0; for (const [ax, az, bx, bz, 
 
 /* Ausstattung: Waldwand, Felsen an Klippen, Treppen, Brücken, Requisiten je Ort */
 /* Felsen der Kapitelwelten: Modell und Tönung, passend zum Boden */
-const FELS = { 4: ['wuestenfels', 0xffffff], 5: ['mondfels', 0x9ad0e0], 6: ['mondfels', 0xb8d4ff], 7: ['fels', 0x8a6a6a], 8: ['mondfels', 0x9a88d8], 9: ['mondfels', 0xffffff], 10: ['mondfels', 0xffecd0] };
+const FELS = { 4: ['wuestenfels', 0xffffff], 5: ['mondfels', 0x9ad0e0], 6: ['mondfels', 0xb8d4ff], 7: ['fels', 0xe8b8ac], 8: ['mondfels', 0x9a88d8], 9: ['mondfels', 0xffffff], 10: ['mondfels', 0xffecd0] };
 export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, TOUCH, mk, G, MAT }) {
   const A = w.areal, KK = C.KK, wz = [], kk = [], kb = [];
   // Waldwand: dichte Bäume auf dem Rücken, vorderste Reihe aus Wizp-Bäumen (begrenzte Zahl fürs Handy)
