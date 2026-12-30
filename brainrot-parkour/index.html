@@ -20,7 +20,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3a1a8a">
 <title>Brainrot Parkour – Obby Assurdo</title>
-<meta name="description" content="Brainrot Parkour: 3D-Obby mit 18 eigenen Brainrot-Figuren wie Pinguino Spaghettino, Llama Jetpacko, Hippo Ballerina, Espressino Gallinone oder Lavatrice Bulldoggo – mit italienischer Brainrot-Sprachausgabe. Drei verrückte Welten, Rennen gegen Computer-Figuren, Pavimento Lava, Torre Infinita, das Ratespiel „Chi lo dice?“ und Online-Rennen mit Freunden. Für alle Altersklassen: Bambini, Normale, Esperto. PC, Handy, Fernseher und Gamepad.">
+<meta name="description" content="Brainrot Parkour: 3D-Obby mit 30 eigenen Brainrot-Figuren und italienischer Quatsch-Sprachausgabe. Jage Re Polpettone durch acht Welten und 32 Stationen, renne, klettere, flieh und halte dich auf dem verrückten Karussell. Dazu die Himmelstreppe Scala Paradiso allein oder als TikTok-LIVE-Spiel und Online-Rennen mit Freunden. Für Bambini, Normale und Esperto, auf PC, Handy, Fernseher und mit Controller.">
 <link rel="stylesheet" href="../vendor/fonts/fredoka.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,14 +39,18 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <header class="mHead"><h1 class="logo small">BRAINROT<span>PARKOUR</span></h1><div class="mStat" id="menuStat"></div></header>
     <div class="mBody">
       <div class="mList" id="mList">
-        <button class="mi nav hero" data-go="obby" data-i="Das Hauptspiel: drei verrückte Welten mit je 10 Abschnitten – Lücken, Soße, Drehbalken, Schiebe-Plattformen, Sprungpolster. Checkpoints retten dich!"><i>🏃</i><b>Obby</b></button>
-        <button class="mi nav" data-go="race" data-i="Wettrennen gegen drei Computer-Figuren über eine kurze Obby-Strecke. Wer ist zuerst im Ziel?"><i>🏁</i><b>Brainrot-Rennen</b></button>
-        <button class="mi nav" data-go="lava" data-i="Pavimento Lava: Die Fliesen bröckeln weg, sobald jemand draufsteht. Wer bleibt am längsten stehen?"><i>🔥</i><b>Pavimento Lava</b></button>
-        <button class="mi nav" data-go="tower" data-i="Torre Infinita: Spring immer höher – unten steigt die Tomatensoße! Wie hoch schaffst du es?"><i>🗼</i><b>Torre Infinita</b></button>
-        <button class="mi nav" data-go="quiz" data-i="Chi lo dice? Hör den Brainrot-Spruch und tippe die richtige Figur. Super für Kinder!"><i>🎤</i><b>Chi lo dice?</b></button>
-        <button class="mi nav online" data-go="online" data-i="Online-Rennen mit Freunden: Alle laufen dieselbe Strecke auf ihrem eigenen Gerät – von überall per Code, Link oder QR-Code."><i>🌐</i><b>Online-Rennen</b></button>
-        <button class="mi nav" data-go="chars" data-i="Wähle deine Brainrot-Figur – jede hat ihre eigenen Sprüche."><i>🧑‍🎤</i><b>Figuren</b></button>
-        <button class="mi nav" data-go="opts" data-i="Ton, Musik, Sprachausgabe, Untertitel, Kamera und dein Name."><i>⚙️</i><b>Einstellungen</b></button>
+        <button class="mi nav hero" data-go="viaggio" data-i="Il Grande Viaggio: Jage Re Polpettone durch acht Welten und hol dir die goldenen Gehirne zurück. 32 Stationen, jede Welt endet mit einer Verfolgungsjagd."><i>🗺️</i><b>Il Grande Viaggio<small id="mTrip"></small></b></button>
+        <button class="mi nav scala" data-go="scala" data-i="Scala Paradiso: die endlose Himmelstreppe. Allein gegen die Zeit oder als TikTok-LIVE-Spiel, bei dem deine Zuschauer dich mit Geschenken hoch und runter schicken."><i>😇</i><b>Scala Paradiso<small>Allein oder TikTok LIVE</small></b></button>
+        <button class="mi nav" data-go="obby" data-i="Freies Obby: acht Welten mit je drei Strecken, dazu jeden Tag eine neue und eine endlose. Checkpoints retten dich!"><i>🏃</i><b>Obby</b></button>
+        <button class="mi nav" data-go="race" data-i="Wettrennen gegen drei, fünf oder sieben Computer-Figuren. Jede Strecke ist neu."><i>🏁</i><b>Rennen</b></button>
+        <button class="mi nav" data-go="fuga" data-i="Fuga: Der riesige Re Polpettone rollt hinter dir her. Fünf Herzen, kein Blick zurück!"><i>👹</i><b>Fuga</b></button>
+        <button class="mi nav" data-go="lava" data-i="Pavimento Lava: Die Fliesen bröckeln weg, sobald jemand draufsteht. Fünf Formen, Sprung- und Goldfliesen. Wer bleibt übrig?"><i>🔥</i><b>Pavimento Lava</b></button>
+        <button class="mi nav" data-go="tower" data-i="Torre Infinita: Spring immer höher, unten steigt die Flut. Alle 30 Meter wird es verrückter."><i>🗼</i><b>Torre Infinita</b></button>
+        <button class="mi nav" data-go="giostra" data-i="Giostra Pazza: Spring über den unteren Balken, bleib unter dem oberen. Das Karussell wird schneller und der Rand bricht weg."><i>🎠</i><b>Giostra Pazza</b></button>
+        <button class="mi nav" data-go="quiz" data-i="Chi lo dice? Hör den Brainrot-Spruch oder rate den Schatten. Super für Kinder!"><i>🎤</i><b>Chi lo dice?</b></button>
+        <button class="mi nav online" data-go="online" data-i="Online-Rennen mit Freunden: Alle laufen dieselbe Strecke auf ihrem eigenen Gerät, von überall per Code, Link oder QR-Code."><i>🌐</i><b>Online-Rennen</b></button>
+        <button class="mi nav" data-go="chars" data-i="30 Brainrot-Figuren mit eigenen Sprüchen, zwölf davon zum Freischalten. Dazu leuchtende Spuren für deine Münzen."><i>🧑‍🎤</i><b>Figuren &amp; Spuren</b></button>
+        <button class="mi nav" data-go="opts" data-i="Ton, Musik, Sprachausgabe, Grafik, Kamera und dein Name."><i>⚙️</i><b>Einstellungen</b></button>
         <button class="mi nav" data-go="help" data-i="Steuerung und Spielregeln."><i>❓</i><b>Anleitung</b></button>
       </div>
       <div class="mInfo"><p id="mInfo"></p><div class="mChar" id="mChar"></div></div>
@@ -55,10 +59,19 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   </div>
 </section>
 
+<section class="scr" id="sMap">
+  <div class="panel wide mapPanel">
+    <div class="mapHead"><h2>🗺️ Il Grande Viaggio</h2><div class="mStat" id="mapStat"></div><button class="btn small nav" id="mapBack">← Zurück</button></div>
+    <div class="mapBox" id="mapBox"></div>
+  </div>
+</section>
+
 <section class="scr" id="sChars">
   <div class="panel wide charPanel">
-    <h2>🧑‍🎤 Wähle deine Figur</h2>
+    <div class="mapHead"><h2>🧑‍🎤 Figuren &amp; Spuren</h2><div class="mStat"><span id="chPurse"></span></div></div>
     <div class="charGrid" id="charGrid"></div>
+    <p class="hint" id="chInfo"></p>
+    <p class="lbl">Spur hinter der Figur</p><div class="seg" id="trails"></div>
     <div class="row"><button class="btn nav" id="chBack">← Zurück</button><button class="btn nav" id="chSay">🔊 Spruch</button><button class="btn pri big nav" id="chOk">✔ Auswählen</button></div>
   </div>
 </section>
@@ -67,19 +80,43 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <div class="panel wide">
     <h2 id="wdT">🏃 Obby</h2>
     <div class="worlds" id="worlds"></div>
+    <div id="wdOptBox"><p class="lbl" id="wdOptT">Strecke</p><div class="seg" id="wdOpt"></div></div>
     <p class="lbl">Schwierigkeit</p><div class="seg" id="diffSeg"></div>
     <p class="hint" id="diffHint"></p>
     <div class="row"><button class="btn nav" id="wdBack">← Zurück</button><button class="btn pri big nav" id="wdGo">▶ Los!</button></div>
   </div>
 </section>
 
+<section class="scr" id="sScala">
+  <div class="panel wide scPanel">
+    <div class="mapHead"><h2>😇 Scala Paradiso</h2><span class="chip" id="scLink"></span></div>
+    <div class="scCols">
+      <div class="scCard"><h3>☁️ Allein gegen die Zeit</h3><p>Lauf die Himmelstreppe hoch, spring über Löcher und weich Tomaten, Boxhandschuhen und Riesen-Polpette aus. Jedes goldene Tor schenkt dir 40 Sekunden.</p><p class="hint" id="scBest"></p><button class="btn pri big nav" id="scSolo">▶ Losklettern</button></div>
+      <div class="scCard live"><h3>🎵 TikTok LIVE</h3><p>Deine Zuschauer spielen mit: Rosen, Herzen und Kommentare tragen dich nach oben, andere Geschenke werfen dich zurück. Halte dich am Tor, bis der Countdown abläuft, dann zählt der Sieg.</p>
+        <div class="scSet"><label>Tor alle … Stufen</label><div class="seg" id="scGate"></div><label>Am Tor halten</label><div class="seg" id="scHold"></div><label>Wirkung der Geschenke</label><div class="seg" id="scPow"></div><label>Figur</label><div class="seg" id="scAuto"></div><label>Würfe</label><div class="seg" id="scDodge"></div></div>
+        <div class="row"><button class="btn nav" id="scDemo">🧪 Probelauf</button><button class="btn pri big nav" id="scLive">🔴 LIVE starten</button></div>
+        <p class="hint">Der Probelauf spielt erfundene Zuschauer vor, ganz ohne LIVE. Mit TikTok verbindest du das Spiel über die Windows-App oder das <a href="../einbinden.html#stream">Stream-Overlay</a>.</p></div>
+    </div>
+    <details class="scList"><summary class="nav" tabindex="0">🎁 Alle Aktionen der Zuschauer</summary><div class="scGifts" id="scGifts"></div></details>
+    <div class="row"><button class="btn nav" id="scBack">← Zurück</button></div>
+  </div>
+</section>
+
 <section class="scr game" id="sGame">
   <div class="hud">
-    <div class="hTop"><span class="chip" id="hStage"></span><span class="chip" id="hTime">0:00</span><span class="chip" id="hCoins">🪙 0</span><span class="chip" id="hDeaths">💀 0</span></div>
-    <div class="hProg"><i id="hProgBar"></i></div>
+    <div class="hTop"><span class="chip" id="hStage"></span><span class="chip" id="hTime">0:00</span><span class="chip" id="hCoins">🪙 0</span><span class="chip" id="hBrain" hidden></span><span class="chip" id="hLife" hidden></span><span class="chip" id="hDeaths">💀 0</span></div>
+    <div class="hProg" id="hProg"><i id="hProgBar"></i><em id="hBoss" hidden>👹</em></div>
+    <div class="hFx" id="hFx"></div>
     <div class="hRank" id="hRank"></div>
     <button class="pbtn nav" id="bPause" aria-label="Pause">⏸</button>
+    <div class="scHud" id="scHud" hidden>
+      <div class="scMain"><span class="scStep"><small>STUFE</small><b id="scStep">0</b></span><span class="scWins" id="scWins">🏆 0</span></div>
+      <div class="scBar"><i id="scBar"></i><span id="scNext"></span></div>
+      <div id="scLiveBox"><div class="scTeam"><i id="scTeam"></i><span>👼 Helfer</span><span>Bremser 😈</span></div><div class="scTops"><div id="scUp"></div><div id="scDown"></div></div><span class="scState" id="scState"></span></div>
+    </div>
   </div>
+  <div class="ttFx" id="ttFx"></div>
+  <div class="ttAlerts" id="ttAlerts"></div>
   <div class="hSub" id="hSub" hidden></div>
   <div id="big" hidden></div>
   <div class="tc" id="tpad" hidden></div>
@@ -107,11 +144,13 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <div class="panel wide">
     <h2>❓ So wird gespielt</h2>
     <div class="help">
-      <p><b>Obby:</b> Lauf und spring von Plattform zu Plattform bis ins Ziel. Fällst du in die Soße oder in die Tiefe, geht es am letzten 🚩 Checkpoint weiter. Sammle 🪙 Brainrot-Münzen und schlag deine Bestzeit. <b>Bambini</b>: Doppelsprung, mehr Checkpoints, Drehbalken schubsen nur. <b>Normale</b> und <b>Esperto</b>: echte Obby-Herausforderung.</p>
-      <p><b>Hindernisse:</b> rote Soße = zurück zum Checkpoint · rot-weiße Drehbalken: drüberspringen · gelbe Polster schleudern dich hoch · braune Platten fallen kurz nach dem Betreten · Eis rutscht · Förderbänder schieben zurück · blaue Plattformen fahren hin und her.</p>
-      <p><b>Minigames:</b> 🏁 Rennen gegen Computer-Figuren · 🔥 Pavimento Lava – die Fliesen bröckeln, bleib am längsten stehen · 🗼 Torre Infinita – immer höher, die Soße steigt · 🎤 Chi lo dice? – welche Figur sagt das? · 🌐 Online-Rennen mit Freunden.</p>
-      <p><b>Steuerung:</b> <kbd>WASD</kbd>/Pfeile laufen, <kbd>Leertaste</kbd> springen, Maus ziehen oder <kbd>Q</kbd>/<kbd>E</kbd> drehen die Kamera, <kbd>Esc</kbd> Pause. <b>Handy:</b> links Joystick, rechts SPRUNG, rechts wischen dreht die Kamera. <b>Gamepad:</b> linker Stick laufen, <kbd>A</kbd> springen, rechter Stick Kamera, <kbd>Start</kbd> Pause.</p>
-      <p><b>Brainrot-Sprache:</b> Die Figuren rufen ihre italienischen Quatsch-Sprüche – mit Sprachausgabe und Untertiteln (beides abschaltbar).</p>
+      <p><b>🗺️ Il Grande Viaggio:</b> Re Polpettone hat die goldenen Gehirne geklaut. Verfolge ihn durch acht Welten mit je vier Stationen: zwei Parcours, eine Sonderaufgabe und die Flucht vor ihm. 🧠 Gehirne liegen auf goldenen Nebenplattformen und schalten neue Figuren frei.</p>
+      <p><b>🏃 Obby:</b> Spring von Plattform zu Plattform bis ins Ziel. Fällst du, geht es am letzten 🚩 Checkpoint weiter. <b>Bambini</b>: Doppelsprung, mehr Checkpoints, Fallen schubsen nur. <b>Normale</b> und <b>Esperto</b>: echte Herausforderung.</p>
+      <p><b>Fallen:</b> Pendelkugeln, Pressen (roter Boden warnt), Laser im Takt, rollende Kugeln, Drehbalken, bröckelnde Platten, blinkende Plattformen, Eis und Förderbänder. <b>Helfer:</b> gelbe Polster und Trampoline, Turbo-Bänder, Kanonen, grüne Röhren.</p>
+      <p><b>Extras:</b> 🛡️ Schild fängt einen Fehler ab · 🪽 Flügel geben Doppelsprung · 🧲 Magnet zieht Münzen an. 🪙 Münzen kaufen Spuren.</p>
+      <p><b>Mehr Modi:</b> 🏁 Rennen · 👹 Fuga · 🔥 Pavimento Lava · 🗼 Torre Infinita · 🎠 Giostra Pazza · 😇 Scala Paradiso · 🎤 Chi lo dice? · 🌐 Online-Rennen mit Freunden.</p>
+      <p><b>Steuerung:</b> <kbd>WASD</kbd>/Pfeile laufen, <kbd>Leertaste</kbd> springen, <kbd>Umschalt</kbd> oder <kbd>J</kbd> Turbo, Maus ziehen oder <kbd>Q</kbd>/<kbd>E</kbd> Kamera, <kbd>Esc</kbd> Pause. <b>Handy:</b> links Joystick, rechts SPRUNG und TURBO, rechts wischen dreht die Kamera. <b>Controller:</b> linker Stick laufen, <kbd>A</kbd> springen, <kbd>X</kbd>/<kbd>RT</kbd> Turbo, rechter Stick Kamera, <kbd>Start</kbd> Pause.</p>
+      <p><b>🎵 TikTok LIVE:</b> In der Scala Paradiso schieben dich Zuschauer mit Geschenken, Likes und Kommentaren hoch und runter. In den anderen Modi helfen oder ärgern sie dich, wenn du es in den Einstellungen erlaubst.</p>
     </div>
     <div class="row"><button class="btn pri nav" id="helpBack">← Zurück</button></div>
   </div>
@@ -124,7 +163,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div id="lbHost">
       <div class="hostBox"><div class="qr" id="qr">…</div><div class="hostTxt"><div class="code" id="code">····</div><p class="url" id="url"></p><div class="row tight"><button class="btn small nav" id="lbCopy">🔗 Link kopieren</button></div><p class="hint" id="lobbyMsg">Die Runde wird vorbereitet …</p></div></div>
       <div class="lobbyList" id="lobbyList"></div>
-      <p class="lbl">Welt &amp; Schwierigkeit</p><div class="seg" id="lbWorld"></div> <div class="seg" id="lbDiff"></div>
+      <p class="lbl">Welt &amp; Schwierigkeit</p><div class="seg" id="lbWorld"></div> <div class="seg" id="lbDiff"></div> <div class="seg" id="lbLen"></div>
       <div class="row"><button class="btn nav" id="lbBack">← Zurück</button><button class="btn pri big nav" id="lbGo" disabled>▶ Rennen starten</button></div>
     </div>
     <div id="lbJoin" hidden>
@@ -138,6 +177,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 </section>
 
 <div class="ov" id="ovOnline" hidden><div class="panel"><h2>🌐 Online-Rennen</h2><div class="col"><button class="btn pri nav" id="onHost">🏠 Rennen erstellen</button><button class="btn nav" id="onJoin">🔑 Mit Code beitreten</button><button class="btn nav" id="onX">← Zurück</button></div></div></div>
+<div class="ov" id="ovLevel" hidden><div class="panel"><h2 id="lvT"></h2><p class="hint" id="lvStory"></p><p id="lvGoal"></p><p class="lbl">Schwierigkeit</p><div class="seg" id="lvDiff"></div><div class="row"><button class="btn nav" id="lvX">← Zurück</button><button class="btn pri big nav" id="lvGo">▶ Los!</button></div></div></div>
 <div class="ov" id="ovPause" hidden><div class="panel"><h2>⏸ Pause</h2><div class="col"><button class="btn pri nav" id="paGo">▶ Weiter</button><button class="btn nav" id="paCp">🚩 Zum Checkpoint</button><button class="btn nav" id="paOpt">⚙️ Einstellungen</button><button class="btn nav" id="paQuit">✕ Beenden</button></div></div></div>
 <div class="ov" id="ovOpts" hidden>
   <div class="panel">
@@ -150,6 +190,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
       <label class="chk"><input type="checkbox" id="oSubs"> Untertitel</label>
       <label class="chk"><input type="checkbox" id="oAuto"> Kamera dreht sich automatisch mit</label>
       <label class="chk"><input type="checkbox" id="oVib"> Vibration</label>
+      <label class="chk"><input type="checkbox" id="oTT"> TikTok-Zuschauer dürfen in allen Modi mitspielen</label>
+      <p class="lbl">Grafik</p><div class="seg" id="oGfx"></div>
       <input class="field nav" id="oName" maxlength="14" placeholder="Dein Name" autocomplete="nickname">
     </div>
     <div class="row"><button class="btn pri nav" id="optX">Fertig</button></div>
@@ -163,14 +205,20 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <script src="../cloud/fire-peer.js"></script>
 <script src="js/env.js"></script>
 <script src="js/chars.js"></script>
+<script src="js/chars2.js"></script>
 <script src="js/core.js"></script>
+<script src="js/scala.js"></script>
+<script src="js/fx.js"></script>
 <script src="js/view.js"></script>
+<script src="js/scalaview.js"></script>
 <script src="js/voice.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/touch.js"></script>
+<script src="js/live.js"></script>
 <script src="js/app.js"></script>
+<script src="tiktok.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="brainrot-parkour" data-prefix="brainrot-parkour-" defer></script>
-<script src="../gamepad.js" data-pad="info dlg=off" data-pad-labels="ls=Laufen; rs=Kamera; dpad=Laufen · Menü wählen; a=Springen · Bestätigen; b=Zurück; start=Pause" defer></script>
+<script src="../gamepad.js" data-pad="info dlg=off" data-pad-labels="ls=Laufen; rs=Kamera; dpad=Laufen · Menü wählen; a=Springen · Bestätigen; x=Turbo; rt=Turbo; lb=Kamera links; rb=Kamera rechts; b=Zurück; start=Pause" defer></script>
 <script src="../egstat.js" defer></script>
 </body>
 </html>

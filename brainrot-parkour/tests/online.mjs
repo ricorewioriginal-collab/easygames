@@ -34,7 +34,7 @@ if (out) await host.screenshot({ path: out + '/br-30-lobby.jpg', type: 'jpeg', q
 await host.click('#lbWorld .sg[data-v="2"]'); await host.click('#lbGo');
 await guest.waitForFunction(() => BRApp.G && BRApp.G.mode === 'online', null, { timeout: 5000 }); ok(true, 'Rennen startet auch beim Gast');
 ok(await host.evaluate(() => BRApp.G.ghosts.size === 1) && await guest.evaluate(() => BRApp.G.ghosts.size === 1), 'Je ein Mitspieler sichtbar');
-ok(await host.evaluate(() => JSON.stringify(BRApp.G.W.route.slice(0, 5))) === await guest.evaluate(() => JSON.stringify(BRApp.G.W.route.slice(0, 5))), 'Gleiche Strecke');
+ok(await host.evaluate(() => JSON.stringify(BRApp.G.W.route.map(w => [w.x, w.y, w.z]))) === await guest.evaluate(() => JSON.stringify(BRApp.G.W.route.map(w => [w.x, w.y, w.z]))), 'Gleiche Strecke');
 await guest.evaluate(() => { BRApp.sim(3.4); const G = BRApp.G; G.me.x += 2; G.me.z += 6; BRApp.sim(.3); }); await host.waitForTimeout(800);
 const gpos = await host.evaluate(() => { const g = Array.from(BRApp.G.ghosts.values())[0]; return [g.tx, g.tz]; }); ok(gpos[1] > 3, 'Position des Gasts kommt beim Gastgeber an (z=' + gpos[1].toFixed(1) + ')');
 if (out) { await host.evaluate(() => BRApp.sim(3.4)); await host.waitForTimeout(500); await host.screenshot({ path: out + '/br-31-online.jpg', type: 'jpeg', quality: 80 }); }

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "d776c42b4979",
- "generated": "2026-12-30T11:27:07+00:00",
- "commit": "a44488f2d5f6e66693c0d090fab8e4d123ff7dc3",
+ "version": "db0b5c44fc04",
+ "generated": "2026-12-30T11:49:23+00:00",
+ "commit": "59bd24607284b7ae9fff4290641dbec1f9add67a",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -11468,28 +11468,33 @@
   },
   {
    "p": "brainrot-parkour/card.jpg",
-   "s": 35759,
-   "h": "f81de67d9e2edd9ffe7257d182fe58edb488bbceaefdc6ec151643acd8a5e0e4"
+   "s": 59251,
+   "h": "abb09f861d03da496a129ffa51895f845df3845bacefb9973eefd14da1049518"
   },
   {
    "p": "brainrot-parkour/index.html",
-   "s": 15110,
-   "h": "4ffaa90416862c00a01d508a012a83b536fb24ff89036998e27ea3bca89d014f"
+   "s": 20445,
+   "h": "e6bc2183aecc64d307a8f1e09f99d67e2b150944cce7086217915f175c36ab62"
   },
   {
    "p": "brainrot-parkour/js/app.js",
-   "s": 46153,
-   "h": "12381ac2ad0251cce5413848040716d938497b7b40c830822fd658550835dba0"
+   "s": 74064,
+   "h": "1f0dc6104fc811aacf27ce94f33a3e223ad5ca54330a5c4f5ab07fea143f80a3"
   },
   {
    "p": "brainrot-parkour/js/chars.js",
-   "s": 75654,
-   "h": "5fd1c91a2a1f6466732e827024c86cd71f918d97ae1d1d0d489f8fc1e5b3ca85"
+   "s": 75904,
+   "h": "943ec8fa515a544f2e6ae1c7e78a7dcd18c2365aa8432f7d1fa536a29c34d0fc"
+  },
+  {
+   "p": "brainrot-parkour/js/chars2.js",
+   "s": 27418,
+   "h": "ed073dac174d4c8ea907df8d912388cb2fa5e9ed763008b0a5651e9b24d60bb9"
   },
   {
    "p": "brainrot-parkour/js/core.js",
-   "s": 25104,
-   "h": "3c178853673e428f9d445977d7feaf1b3f401f46b32badb7569385c766dad61a"
+   "s": 45990,
+   "h": "126f779b17be04a0c46c4ddd9cb08315c48190f7934cad7e30cde40d9bfd80e8"
   },
   {
    "p": "brainrot-parkour/js/env.js",
@@ -11497,9 +11502,29 @@
    "h": "dd163c7645b8a7dd13f32f269f0fe389d3a081463e0e4c77fd8354ab1e3c9f0d"
   },
   {
+   "p": "brainrot-parkour/js/fx.js",
+   "s": 9038,
+   "h": "98a014f67c496399734f3ddfd8cb2a800911ce78821323fa76db76912849c151"
+  },
+  {
+   "p": "brainrot-parkour/js/live.js",
+   "s": 3775,
+   "h": "2c8e580290b07085e21075c05b23891701eeef8886151f4a1d0cb5f0b585dbe3"
+  },
+  {
+   "p": "brainrot-parkour/js/scala.js",
+   "s": 12416,
+   "h": "1e3a6f620ee84a9106072cfd83553149fc63fc719f0aa9fa4c933eb50efdc9b0"
+  },
+  {
+   "p": "brainrot-parkour/js/scalaview.js",
+   "s": 17823,
+   "h": "248d715bdeb801167a9900e2b8de8eebc11b984e225b72e9860737eb4a8955d3"
+  },
+  {
    "p": "brainrot-parkour/js/sound.js",
-   "s": 3980,
-   "h": "f21a3efc6b4d9aeeaf42c55a54ec5e1893af39833b10ca453d353a28e1abe825"
+   "s": 5526,
+   "h": "f0ef754aa4278cd95daceca09e907c3a8dccd3cec4ef63076f33544cb7049efa"
   },
   {
    "p": "brainrot-parkour/js/touch.js",
@@ -11508,13 +11533,13 @@
   },
   {
    "p": "brainrot-parkour/js/view.js",
-   "s": 33336,
-   "h": "cd4f0a38caf0e0a9b3b1d8804b6d136e8fd3cdec9fbba54d6207cff3776e4bcf"
+   "s": 62002,
+   "h": "cfe0a675e3a98ff67b4a600e66408d37f51d3e00403ad9812c2165e64c934c6b"
   },
   {
    "p": "brainrot-parkour/js/voice.js",
-   "s": 5902,
-   "h": "8ccc4480230074701a5979bb563d1898c8f69bc258a74b7e98a1d147edec830a"
+   "s": 6740,
+   "h": "d09ce027e611bdee28ef94d2cc56274ec68a2df25e05d8a93919673274e22bb1"
   },
   {
    "p": "brainrot-parkour/manifest.webmanifest",
@@ -11523,13 +11548,18 @@
   },
   {
    "p": "brainrot-parkour/style.css",
-   "s": 17748,
-   "h": "d0e84895709aa1020c8820f469e3579df61278e1b467e37d91cdc10960a4479c"
+   "s": 29148,
+   "h": "f837afb5ce288b208d6bb66e21a13811a655b8070f774453c7f2d8f2918a6051"
   },
   {
    "p": "brainrot-parkour/sw.js",
    "s": 2015,
    "h": "cc62ffa7d10b9cc788aacf5c860171579d8fe32a3ee8019c1a39cbb657a2ac6a"
+  },
+  {
+   "p": "brainrot-parkour/tiktok.js",
+   "s": 2981,
+   "h": "561a35518128cc97ee5268522771930cc0751a5d2d6ab362b73688cd3b058023"
   },
   {
    "p": "branding/easygames-apple-touch-icon.png",
@@ -18453,8 +18483,8 @@
   },
   {
    "p": "games.js",
-   "s": 55716,
-   "h": "e00001971685ac60cad627ce23e03ec7101b478e423d88308932e51512d55ddb"
+   "s": 55726,
+   "h": "54c24fe5df7dc9985c8c33718eb28c7c41079e9a3871f39ceba720c99c3edf9e"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18533,8 +18563,8 @@
   },
   {
    "p": "guides.js",
-   "s": 165865,
-   "h": "9ba797e791ca027d3316cc5712c8901c55b16d56148fd2b72f329cc8229c1376"
+   "s": 165359,
+   "h": "c58e6f8cfc2b26875b94dd1310be4455a71d47cfc8dd39f81d62e2521a5d4651"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18668,8 +18698,8 @@
   },
   {
    "p": "guides/brainrot-parkour.json",
-   "s": 13366,
-   "h": "3fbfbb38a3c077116dc1f9578c058676f6ce68c18f029850c4e83c83e6a76f1a"
+   "s": 13134,
+   "h": "dff512a644fd1f70da1809ec000c0937caa60343d4aff193ef16fd6960490554"
   },
   {
    "p": "guides/bunte-insel.json",
@@ -34027,6 +34057,16 @@
    "h": "4941565ed2aa995c3fc032d6cb12ca3853bf9de6ceb9adeb72461f30ceddd2be"
   },
   {
+   "p": "shots/tiktok/brainrot-parkour-hoch.webp",
+   "s": 27760,
+   "h": "4630a63e40fc85ee45c9ee87402b3ad99753e8e512b3cedf55041ff89fe85d69"
+  },
+  {
+   "p": "shots/tiktok/brainrot-parkour-quer.webp",
+   "s": 32880,
+   "h": "bdc19023f2c7c66f8776a39c87f041a7920650feba1dfacfc921deb7fbb5a1ce"
+  },
+  {
    "p": "shots/tiktok/einstellungen.webp",
    "s": 67394,
    "h": "25265b6840f96248953a2c9daffe8128f78db5543d884d758715e0fea26250a3"
@@ -35673,8 +35713,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242125,
-   "h": "90c4466166fcf000b2abbd4aade6f195fb2da291c6f2200912a7793ea9a06e71"
+   "s": 241631,
+   "h": "2adc3952438c915f20537a5970d167701215ed31158336043e0686a9d73a560e"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -38683,8 +38723,8 @@
   },
   {
    "p": "thumbs/brainrot-parkour.webp",
-   "s": 14710,
-   "h": "9a7b1c83b90f966373eff690f5b14e3b286a5bb274a9344872f043818a2a3676"
+   "s": 28686,
+   "h": "d5105322ef309f294d65f05e23947e8e7a53b587d9a121c8e42774de87d2f856"
   },
   {
    "p": "thumbs/bunte-insel.webp",
@@ -38889,7 +38929,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2124,
-   "h": "77e40cdd5f41666a7a2c4361611f4abae2a687424930977ea22ef19d797b3f55"
+   "h": "5373b2bfb3560d9f8e31f440a19a6392878c54803f403015b98ed18942b6a543"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -38928,8 +38968,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 19401,
-   "h": "afd58af0de07e50a8714257ac2244bd74114e69aa45701a9de0dce53d7f624cc"
+   "s": 20571,
+   "h": "4576d42470d37c8270813a19b43f2188301da0187e712e7ef6cd10166a7dd2da"
   },
   {
    "p": "tortenschlacht/card.jpg",

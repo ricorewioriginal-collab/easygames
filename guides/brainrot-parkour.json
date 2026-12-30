@@ -1,211 +1,278 @@
 {
-  "id": "brainrot-parkour",
-  "handbuch": [
-    {
-      "t": "Ziel des Spiels",
-      "p": [
-        "Brainrot Parkour – Obby Assurdo ist ein verrückter 3D-Obby (Hindernis-Parcours). Mit einer von 18 Brainrot-Figuren läufst und springst du über Plattformen, Balken und Fallen bis ins Ziel – möglichst schnell, mit wenigen Stürzen und vielen 🪙 Münzen.",
-        "Dazu gibt es vier Minigames (Brainrot-Rennen, Pavimento Lava, Torre Infinita, Chi lo dice?) und ein Online-Rennen mit Freunden."
-      ]
-    },
-    {
-      "t": "Start und Hauptmenü",
-      "p": [
-        "Nach dem Ladebildschirm tippst du auf „▶ Tippe zum Start“ (am Controller: A oder Start). Im Hauptmenü siehst du oben deine Gesamtwerte: 🪙 gesammelte Münzen, 🏆 Siege und 🗼 Turm-Rekord, rechts deine gewählte Figur."
-      ],
-      "list": [
-        "🏃 Obby: das Hauptspiel – drei Welten mit je 10 Abschnitten.",
-        "🏁 Brainrot-Rennen: Wettrennen gegen drei Computer-Figuren über eine kurze Strecke.",
-        "🔥 Pavimento Lava: Die Fliesen bröckeln – wer bleibt am längsten stehen?",
-        "🗼 Torre Infinita: immer höher springen, unten steigt die Tomatensoße.",
-        "🎤 Chi lo dice?: Spruch hören, Figur erraten.",
-        "🌐 Online-Rennen: mit Freunden auf eigenen Geräten.",
-        "🧑‍🎤 Figuren, ⚙️ Einstellungen und ❓ Anleitung."
-      ]
-    },
-    {
-      "t": "Welten und Schwierigkeit",
-      "list": [
-        "🍝 Cucina Cosmica – tödlich ist die Tomatensoße.",
-        "🏖️ Spiaggia Assurda – tödlich ist das Brausewasser; hier gibt es auch Eis.",
-        "🍨 Galassia Gelato – tödlich ist die Schoko-Lava; die schwerste Welt.",
-        "🧸 Bambini: Doppelsprung, kürzere Lücken, langsamere Balken und Plattformen, breitere Wege, Drehbalken schubsen nur – ideal für Kinder.",
-        "🙂 Normale: der echte Obby-Spaß – ein Fehler bringt dich zum Checkpoint, auch ein Treffer vom Drehbalken.",
-        "🔥 Esperto: lange Lücken, schnelle Balken, schmale Wege und nur nach jedem zweiten Abschnitt ein Checkpoint."
-      ],
-      "p": [
-        "Im Obby ist zu Beginn nur Cucina Cosmica offen. Jede geschaffte Welt schaltet die nächste frei – egal auf welcher Stufe. Die Strecke einer Welt ist pro Schwierigkeit immer gleich, so kannst du sie lernen. Beim Rennen ist jede Strecke neu ausgewürfelt und alle Welten sind wählbar."
-      ]
-    },
-    {
-      "t": "Hindernisse",
-      "list": [
-        "Rote Soße (bzw. Brausewasser, Schoko-Lava) und Abgründe: zurück zum letzten 🚩 Checkpoint, der Sturz zählt bei 💀.",
-        "Rot-weiße Drehbalken: drüberspringen. Auf Bambini schubsen sie dich nur weg.",
-        "Gelbe Polster: schleudern dich hoch auf eine höhere Plattform.",
-        "Braune Platten: fallen kurz nach dem Betreten herunter und tauchen nach ein paar Sekunden wieder auf.",
-        "Eis: rutschig, du bremst und beschleunigst nur langsam.",
-        "Förderbänder: schieben dich zurück.",
-        "Blaue Plattformen: fahren hin und her und nehmen dich mit.",
-        "Schmale Balken, Treppen, Säulen und Zickzack-Pfade über der Soße."
-      ]
-    },
-    {
-      "t": "Bedienung",
-      "list": [
-        "Tastatur und Maus: WASD oder Pfeiltasten laufen, Leertaste (oder K) springen. Maus ziehen dreht und neigt die Kamera, Q/E drehen sie, das Mausrad zoomt. Esc öffnet die Pause. In Menüs: Pfeiltasten und Enter wählen, Esc zurück; im Ratespiel wählen 1–4 die Antwort.",
-        "Touch: links der Joystick zum Laufen, rechts die Tasten SPRUNG und KAMERA (dreht die Kamera hinter die Figur). Rechts auf dem Bildschirm wischen dreht die Kamera.",
-        "Gamecontroller: linker Stick oder Steuerkreuz laufen, A springen, rechter Stick oder LB/RB Kamera, Start Pause. In Menüs Stick/Steuerkreuz wählen, A bestätigen, B zurück.",
-        "Sprunghöhe: kurz tippen = kleiner Sprung, länger halten = großer Sprung. Kurz nach dem Verlassen einer Kante kannst du noch abspringen, und ein knapp zu früh gedrückter Sprung wird nach der Landung ausgeführt."
-      ]
-    },
-    {
-      "t": "Wertung, Sterne und Speichern",
-      "list": [
-        "Oben im Spiel: 🚩 Checkpoint-Stand, ⏱ Zeit, 🪙 Münzen, 💀 Stürze und ein Fortschrittsbalken.",
-        "Sterne im Obby (pro Welt und Stufe): 1 Stern fürs Ziel, +1 für höchstens 3 Stürze, +1 für mindestens 60 % der Münzen.",
-        "Bestzeit pro Welt und Stufe wird gespeichert („🆕 Bestzeit!“), ebenso die besten Sterne.",
-        "Gespeichert werden außerdem alle gesammelten Münzen, Siege (Rennen und Lava), Turm-Rekord, Lava-Rekord, Quiz-Rekord, freigeschaltete Welten, Figur und Einstellungen. Mit dem Google-Knopf unten links kannst du den Stand in deinem Google-Konto sichern.",
-        "Pause: ▶ Weiter, 🚩 Zum Checkpoint (im Obby und Rennen – praktisch, wenn du feststeckst), ⚙️ Einstellungen, ✕ Beenden."
-      ]
-    },
-    {
-      "t": "Figuren und Einstellungen",
-      "p": [
-        "Alle 18 Figuren sind von Anfang an frei: Pinguino Spaghettino, Toastini Volantini, Lampadino Giraffino, Scarpone Lumacone, Pizzarana Saltarella, Fenicottero Ombrellone, Gelatone Tartarugone, Pinguino Turbo, Llama Jetpacko, Raccoonini, Polpo Cappuccino, Hippo Ballerina, Scheletro Cowboy, Espressino Gallinone, Cactopudel Skatini, Lasagnone Aviatore, Formaggino Topolone und Lavatrice Bulldoggo. Mit 🔊 Spruch hörst du ihre Sprüche, mit ✔ Auswählen spielst du mit ihr. Die Figur ändert nur das Aussehen und die Sprüche, nicht das Springen."
-      ],
-      "list": [
-        "Geräusche, Musik und Brainrot-Sprachausgabe einzeln an/aus.",
-        "Brainrot-Stimme: 🧔 Männlich (tief), 👩 Weiblich oder 🎭 Je Figur.",
-        "Untertitel, „Kamera dreht sich automatisch mit“, Vibration und dein Name (für Rennen und Online)."
-      ]
-    },
-    {
-      "t": "Online-Rennen",
-      "steps": [
-        "🌐 Online-Rennen wählen, dann 🏠 Rennen erstellen oder 🔑 Mit Code beitreten.",
-        "Der Gastgeber sieht einen QR-Code, einen 4-stelligen Code und einen Link (🔗 Link kopieren). Freunde können von überall beitreten.",
-        "Beim Beitreten Namen und Code eingeben und Beitreten tippen.",
-        "Der Gastgeber wählt Welt und Schwierigkeit und startet mit ▶ Rennen starten, sobald mindestens 2 Spieler da sind. Bis zu 8 Spieler passen in ein Rennen.",
-        "Alle laufen dieselbe Strecke auf ihrem eigenen Gerät und sehen sich gegenseitig. Wer im Ziel ist, wird gemeldet („🏁 … ist im Ziel!“)."
-      ]
-    }
-  ],
-  "ratgeber": [
-    {
-      "t": "Tipps für Einsteiger",
-      "list": [
-        "Fang mit 🧸 Bambini an: Der Doppelsprung rettet viele verpatzte Sprünge.",
-        "Lass „Kamera dreht sich automatisch mit“ an, dann schaut die Kamera meist in Laufrichtung.",
-        "Schau vor großen Lücken kurz nach vorn (Kamera drehen), bevor du springst.",
-        "Steckst du fest oder bist falsch abgebogen, nimm in der Pause 🚩 Zum Checkpoint."
-      ]
-    },
-    {
-      "t": "Springen wie ein Profi",
-      "list": [
-        "Für weite Sprünge: mit vollem Tempo anlaufen und die Sprungtaste lange halten. Wer früh loslässt, springt nur kurz – gut für kleine Hüpfer auf Treppen und Zickzack-Wege.",
-        "Spring an der Kante ab: Ein winziger Moment nach dem Verlassen der Plattform zählt noch als Boden.",
-        "Auf Eis rechtzeitig loslassen und gegensteuern, du rutschst weit nach.",
-        "Auf Förderbändern kräftig nach vorn laufen und am Ende gleich abspringen.",
-        "Gelbe Polster nicht hektisch anspringen – einfach drauflaufen, sie werfen dich hoch.",
-        "Braune Platten: nicht stehen bleiben, sofort weiterspringen."
-      ]
-    },
-    {
-      "t": "Drehbalken und bewegte Plattformen",
-      "list": [
-        "Über Drehbalken springst du am besten kurz bevor der Balken bei dir ist.",
-        "Blaue Schiebe-Plattformen fahren gegenläufig und kommen sich regelmäßig nah – warte auf diesen Moment und spring dann hinüber.",
-        "Auf einer fahrenden Plattform fährst du mit, du musst nicht dagegen anlaufen."
-      ]
-    },
-    {
-      "t": "Minigames meistern",
-      "list": [
-        "Pavimento Lava: Immer in Bewegung bleiben – jede Fliese, auf der du stehst, bröckelt nach kurzer Zeit weg. Zusätzlich bröckeln zufällig Fliesen. Wenn du durchfällst, landest du auf der nächsten Etage; erst unter der dritten Etage wartet die Soße.",
-        "Torre Infinita: Die Soße steigt immer schneller. Nicht zögern, aber sauber springen: Ein Sturz in die Tiefe beendet den Lauf sofort. Weiter oben kommen fallende und fahrende Plattformen dazu.",
-        "Brainrot-Rennen: Die Computer werden mit der Stufe stärker (Bambini leicht, Esperto schwer). Ein Sturz kostet viel Zeit – lieber sicher als riskant.",
-        "Chi lo dice?: Hör genau hin und antworte, bevor du den Text einblendest – das gibt Bonuspunkte."
-      ]
-    },
-    {
-      "t": "Häufige Fehler",
-      "list": [
-        "Zu früh loslassen bei großen Lücken – der Sprung wird dann kurz.",
-        "Auf Normale und Esperto den Drehbalken unterschätzen: Ein Treffer schickt dich zum Checkpoint.",
-        "Auf Esperto ohne Plan rennen: Checkpoints gibt es nur nach jedem zweiten Abschnitt, ein Sturz kostet viel Weg.",
-        "Bei Pavimento Lava auf einer Fliese stehen bleiben."
-      ]
-    }
-  ],
-  "loesung": [
-    {
-      "t": "Obby-Komplettlösung: so schaffst du alle Welten",
-      "steps": [
-        "Cucina Cosmica auf Bambini oder Normale spielen. Nach dem Ziel ist Spiaggia Assurda freigeschaltet („🔓 … ist freigeschaltet!“).",
-        "Spiaggia Assurda schaffen – damit öffnet sich Galassia Gelato.",
-        "Galassia Gelato schaffen. Am Ende heißt es „Alle Welten geschafft – Campionissimo!“.",
-        "Danach jede Welt auf jeder Stufe für 3 Sterne wiederholen: höchstens 3 Stürze und mindestens 60 % der Münzen."
-      ],
-      "p": [
-        "Jede Welt hat 10 Abschnitte, ab der Hälfte mit drei statt zwei Hindernissen. Die Strecke wird mit jedem Abschnitt schwerer, und jede Welt ist von Grund auf etwas schwerer als die vorige. Die Abfolge ist für jede Welt und Stufe fest – übe schwierige Stellen also gezielt."
-      ]
-    },
-    {
-      "t": "3 Sterne holen",
-      "list": [
-        "Stern 1: Ziel erreichen.",
-        "Stern 2: höchstens 3 Stürze (💀). Spiel lieber langsam und sicher, die Zeit zählt für die Sterne nicht.",
-        "Stern 3: mindestens 60 % der Münzen. Münzen liegen auf Balken, Polster-Zielen und Treppen – sammle sie bei jedem Durchgang mit.",
-        "Bestzeit und Sterne zählen getrennt: Für Sterne langsam spielen, für die Bestzeit einen eigenen Lauf machen."
-      ]
-    },
-    {
-      "t": "Chi lo dice? – Punktetabelle",
-      "list": [
-        "10 Fragen, je 4 Figuren zur Auswahl.",
-        "Richtige Antwort: 10 Punkte.",
-        "+5 Punkte, wenn du antwortest, bevor der Text gezeigt wird (nur mit Sprachausgabe).",
-        "Serienbonus: +2 Punkte pro richtiger Antwort in Folge, höchstens +10.",
-        "Höchstpunktzahl: 220 Punkte. Ab 120 Punkten gibt es den Titel „🏆 Brainrot-Experte!“.",
-        "🔊 Nochmal hören spielt den Spruch erneut, 📝 Text zeigen blendet ihn ein (dann ohne die +5)."
-      ]
-    },
-    {
-      "t": "Rekorde in den Minigames",
-      "list": [
-        "Pavimento Lava: Du spielst gegen drei Computer-Figuren. Wer zuletzt übrig ist, gewinnt („🏆 Du bleibst stehen!“) und bekommt einen Sieg. Gespeichert wird deine längste Überlebenszeit. Auf Bambini halten die Fliesen länger (1,5 s), auf Esperto kürzer (0,9 s).",
-        "Torre Infinita: Rekord in Metern. Die Soße steigt auf Bambini langsam, auf Esperto am schnellsten und wird mit der Zeit immer schneller.",
-        "Brainrot-Rennen: Platz 1 bringt einen Sieg.",
-        "Gesamtwertung für die Rangliste: alle Münzen + 2 Punkte pro Turm-Meter + 50 Punkte pro Sieg."
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "q": "Warum ist eine Welt gesperrt?",
-      "a": "Im Obby schaltet jede geschaffte Welt die nächste frei. Spiel zuerst Cucina Cosmica bis ins Ziel. Im Rennen sind alle Welten offen."
-    },
-    {
-      "q": "Online-Rennen klappt nicht.",
-      "a": "Alle brauchen Internet. Prüfe den 4-stelligen Code oder nutze den Link bzw. QR-Code. Der Gastgeber kann erst ab 2 Spielern starten; läuft ein Rennen schon, musst du auf das nächste warten. Maximal 8 Spieler."
-    },
-    {
-      "q": "Ich höre keine Sprüche.",
-      "a": "Schalte in den Einstellungen Brainrot-Sprachausgabe ein und prüfe die Lautstärke. Manche Geräte haben keine Sprachausgabe – dann helfen die Untertitel."
-    },
-    {
-      "q": "Das 3D ruckelt oder startet nicht.",
-      "a": "Das Spiel braucht WebGL. Schließe andere Apps und Tabs. Meldet das Spiel „3D wird von diesem Gerät nicht unterstützt“, klappt es auf diesem Gerät leider nicht."
-    },
-    {
-      "q": "Sind meine Münzen und Rekorde weg?",
-      "a": "Sie liegen im Browser. Gelöschte Website-Daten oder ein privates Fenster löschen sie. Sichere sie mit dem Google-Knopf unten links."
-    },
-    {
-      "q": "Ist das Spiel für Kinder geeignet?",
-      "a": "Ja – die Stufe 🧸 Bambini ist für Kinder gemacht, und Chi lo dice? ist ein einfaches Hörspiel."
-    }
-  ]
+ "id": "brainrot-parkour",
+ "handbuch": [
+  {
+   "t": "Ziel des Spiels",
+   "p": [
+    "Brainrot Parkour – Obby Assurdo ist ein verrückter 3D-Hindernislauf. Re Polpettone hat die goldenen Gehirne geklaut und rollt davon. Du jagst ihn mit einer von 30 eigenen Brainrot-Figuren durch acht Welten.",
+    "Du läufst, springst und turbost über Plattformen, weichst Fallen aus, sammelst 🪙 Münzen und 🧠 goldene Gehirne und schaltest damit Figuren und Spuren frei."
+   ]
+  },
+  {
+   "t": "Start und Hauptmenü",
+   "p": [
+    "Nach dem Ladebildschirm tippst du auf „▶ Tippe zum Start“ (am Controller: A oder Start). Oben siehst du deine Münzen, Gehirne, Sterne und Siege."
+   ],
+   "list": [
+    "🗺️ Il Grande Viaggio: die Reise über die Weltkarte mit 32 Stationen.",
+    "😇 Scala Paradiso: die Himmelstreppe, allein oder mit TikTok LIVE.",
+    "🏃 Obby: jede Welt frei spielen, dazu Tagesstrecke und Endlos.",
+    "🏁 Rennen gegen fünf Computer-Figuren.",
+    "👹 Fuga: Flucht vor Re Polpettone.",
+    "🔥 Pavimento Lava, 🗼 Torre Infinita, 🎠 Giostra Pazza und 🎤 Chi lo dice?.",
+    "🌐 Online-Rennen mit Freunden.",
+    "🧑‍🎤 Figuren & Spuren, ⚙️ Einstellungen und ❓ Anleitung."
+   ]
+  },
+  {
+   "t": "Il Grande Viaggio: die Weltkarte",
+   "p": [
+    "Jede der acht Welten hat vier Stationen: Antipasto (kurzer Parcours), Primo Piatto (längerer Parcours), eine Sonderaufgabe und das Finale, die Flucht vor Re Polpettone. Eine geschaffte Station öffnet die nächste und bringt bis zu 3 Sterne und Münzen."
+   ],
+   "list": [
+    "🍝 Cucina Cosmica",
+    "🏖️ Spiaggia Assurda",
+    "🍨 Galassia Gelato",
+    "🍌 Giungla Banana",
+    "🪩 Neon Discoteca",
+    "🧊 Ghiaccio Granita",
+    "🌋 Vulcano Piccante",
+    "☁️ Cielo Paradiso"
+   ]
+  },
+  {
+   "t": "Obby: Strecken und Schwierigkeit",
+   "list": [
+    "🥗 Antipasto hat 6 Abschnitte, 🍝 Primo Piatto 8 und 🏅 Maratona 12.",
+    "📅 Heute: eine Tagesstrecke, die jeden Tag neu ist.",
+    "♾️ Endlos: mit drei Leben so viele Checkpoints wie möglich.",
+    "🧸 Bambini: Doppelsprung, mehr Checkpoints, kürzere Lücken, Fallen schubsen nur.",
+    "🙂 Normale: Ein Fehler bringt dich zum letzten Checkpoint.",
+    "🔥 Esperto: lange Lücken, schnelle Fallen, weniger Checkpoints.",
+    "Auf jeder festen Strecke liegen drei 🧠 goldene Gehirne auf goldenen Nebenplattformen."
+   ]
+  },
+  {
+   "t": "Hindernisse, Helfer und Extras",
+   "list": [
+    "Pendelkugeln, Drehbalken und rollende Kugeln schlagen dich von der Strecke.",
+    "Pressen: Der rote Boden warnt dich, bevor sie herunterkommen.",
+    "Laser gehen im festen Takt an und aus.",
+    "Bröckelnde Platten fallen kurz nach dem Betreten, blinkende Plattformen verschwinden im Takt.",
+    "Eis rutscht, Förderbänder schieben dich.",
+    "Gelbe Polster und Trampoline werfen dich hoch, Turbo-Bänder beschleunigen, Kanonen schießen dich weiter, grüne Röhren bringen dich an eine andere Stelle.",
+    "🛡️ Schild fängt einen Fehler ab, 🪽 Flügel geben einen Doppelsprung, 🧲 der Magnet zieht Münzen an."
+   ]
+  },
+  {
+   "t": "Bedienung",
+   "list": [
+    "Tastatur und Maus: WASD oder Pfeiltasten laufen, Leertaste springen, Umschalt oder J Turbo. Maus ziehen oder Q/E dreht die Kamera, Esc öffnet die Pause.",
+    "Touch: links der Joystick, rechts SPRUNG, TURBO und KAMERA. Rechts wischen dreht die Kamera.",
+    "Gamecontroller und TV: linker Stick laufen, A springen, X oder RT Turbo, rechter Stick Kamera, Start Pause. In Menüs wählst du mit Stick oder Steuerkreuz, A bestätigt, B geht zurück.",
+    "Kurz tippen ergibt einen kleinen Sprung, länger halten einen großen."
+   ]
+  },
+  {
+   "t": "Weitere Modi",
+   "list": [
+    "🏁 Rennen: sechs Figuren, eine Strecke, der Schnellste gewinnt.",
+    "👹 Fuga: Re Polpettone rollt hinter dir her. Du hast fünf Leben.",
+    "🔥 Pavimento Lava: Die Fliesen bröckeln auf drei Etagen weg. Die Form des Feldes kannst du wählen.",
+    "🗼 Torre Infinita: immer höher springen, unten steigt die Soße.",
+    "🎠 Giostra Pazza: Auf dem Karussell drehen sich Balken über den Boden, und Fliesen fallen weg. Wer zuletzt steht, gewinnt.",
+    "🎤 Chi lo dice?: Spruch hören oder Schatten erkennen und die Figur erraten."
+   ]
+  },
+  {
+   "t": "Scala Paradiso und TikTok LIVE",
+   "p": [
+    "Allein läufst du die Himmelstreppe gegen die Zeit hoch. Du startest mit 75 Sekunden, jedes goldene Tor schenkt dir 40 Sekunden dazu.",
+    "Mit TikTok LIVE bringen dich deine Zuschauer hoch oder werfen dich zurück. Am Tor hältst du dich, bis der Countdown abläuft, dann zählt der Sieg."
+   ],
+   "list": [
+    "Einstellbar sind der Abstand der Tore (50 bis 1.000 Stufen), die Haltezeit am Tor (0 bis 20 Sekunden) und die Wirkung der Geschenke.",
+    "🧪 Probelauf zeigt alles mit erfundenen Zuschauern, ganz ohne LIVE.",
+    "Verbunden wird TikTok über die Windows-App oder das Stream-Overlay im Browser und in OBS.",
+    "Kommentare: „hoch“, „runter“ und „eis“. Alle 20 Likes gibt es eine Stufe.",
+    "In den anderen Modi dürfen Zuschauer mitspielen, wenn du es in den Einstellungen erlaubst."
+   ]
+  },
+  {
+   "t": "Figuren, Spuren und Speichern",
+   "p": [
+    "18 Figuren sind von Anfang an frei. Fünf weitere bekommst du für goldene Gehirne, sieben für das Finale einer Welt. Figuren ändern Aussehen und Sprüche, nicht das Springen. Mit Münzen kaufst du Spuren, die hinter dir herleuchten."
+   ],
+   "list": [
+    "Gespeichert werden Reise, Sterne, Gehirne, Münzen, Bestzeiten, Rekorde, Figur und Einstellungen.",
+    "Münzen, Siege, Rekorde und offene Welten aus der alten Fassung bleiben erhalten. Bestzeiten beginnen neu, weil die Strecken neu sind.",
+    "Mit dem Google-Knopf sicherst du deinen Stand in deinem Konto."
+   ]
+  },
+  {
+   "t": "Online-Rennen",
+   "steps": [
+    "🌐 Online-Rennen wählen, dann 🏠 Rennen erstellen oder 🔑 Mit Code beitreten.",
+    "Der Gastgeber teilt den QR-Code, den 4-stelligen Code oder den Link. Freunde können von überall beitreten.",
+    "Der Gastgeber wählt Welt, Schwierigkeit und Länge (Kurz, Mittel, Lang).",
+    "Ab zwei Spielern startet ▶ Rennen starten, bis zu acht passen in ein Rennen.",
+    "Alle laufen dieselbe Strecke auf ihrem eigenen Gerät und sehen sich gegenseitig."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Tipps für Einsteiger",
+   "list": [
+    "Fang mit 🧸 Bambini an, der Doppelsprung rettet viele Sprünge.",
+    "Lass „Kamera dreht sich automatisch mit“ an.",
+    "Steckst du fest, nimm in der Pause 🚩 Zum Checkpoint.",
+    "Spiel zuerst die Reise, dort lernst du die Hindernisse nach und nach kennen."
+   ]
+  },
+  {
+   "t": "Springen und Turbo",
+   "list": [
+    "Für weite Sprünge mit vollem Tempo anlaufen und die Sprungtaste lange halten.",
+    "Kurz nach der Kante kannst du noch abspringen.",
+    "Der Turbo hilft über weite Lücken und bringt in Fuga Abstand.",
+    "Auf Eis früh gegensteuern, auf Förderbändern kräftig dagegenlaufen."
+   ]
+  },
+  {
+   "t": "Fallen lesen",
+   "list": [
+    "Warte einen Takt ab, bevor du durch Laser oder unter Pressen läufst. Alle Fallen haben einen festen Rhythmus.",
+    "Über Drehbalken springst du kurz bevor der Balken bei dir ist.",
+    "Heb dir den 🛡️ Schild für schwere Stellen auf und lauf nicht absichtlich in Fallen."
+   ]
+  },
+  {
+   "t": "Modi meistern",
+   "list": [
+    "Pavimento Lava: immer in Bewegung bleiben. Fällst du durch, landest du auf der nächsten Etage.",
+    "Giostra Pazza: Bleib in Bewegung, behalte die Balken im Blick und meide wackelnde Fliesen.",
+    "Torre Infinita: Die Soße steigt immer schneller. Sauber springen ist wichtiger als hetzen.",
+    "Fuga: Ein Sturz kostet Vorsprung. Lieber sicher landen und auf geraden Stücken den Turbo nehmen.",
+    "Rennen: Die Computer werden mit der Schwierigkeit stärker."
+   ]
+  },
+  {
+   "t": "Tipps für deinen LIVE-Stream",
+   "list": [
+    "Mach vorher den Probelauf, dann siehst du alle Einblendungen.",
+    "Kleiner Stream: Tore alle 50 oder 100 Stufen. Großer Stream: 500 oder 1.000.",
+    "Eine Haltezeit am Tor macht es spannend, weil Bremser noch eingreifen können.",
+    "Sag deinen Zuschauern, dass eine Rose eine Stufe nach oben bringt."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Sonderaufgaben der Reise",
+   "list": [
+    "Cucina Cosmica: im Rennen mindestens Zweiter von sechs werden.",
+    "Spiaggia Assurda: 25 m hoch klettern.",
+    "Galassia Gelato: 40 Sekunden auf den Fliesen bleiben oder als Letzter übrig sein.",
+    "Giungla Banana: 40 Sekunden auf dem Karussell bleiben oder als Letzter übrig sein.",
+    "Neon Discoteca: im Rennen mindestens Zweiter werden.",
+    "Ghiaccio Granita: 40 m hoch klettern.",
+    "Vulcano Piccante: 40 Sekunden auf den Fliesen bleiben oder als Letzter übrig sein.",
+    "Cielo Paradiso: zwei Himmelstore erreichen, bevor die Zeit abläuft."
+   ]
+  },
+  {
+   "t": "3 Sterne holen",
+   "list": [
+    "Parcours: 1 Stern fürs Ziel, 1 für höchstens 3 Stürze und 1 für mindestens 60 % der Münzen.",
+    "Die Zeit zählt für die Sterne im Parcours nicht. Spiel ruhig langsam und mach für die Bestzeit einen eigenen Lauf.",
+    "Lava und Karussell: 40 Sekunden bringen 1 Stern, 60 Sekunden 2 Sterne und der Sieg 3 Sterne.",
+    "Turm: Je schneller du oben bist, desto mehr Sterne gibt es.",
+    "Fuga: höchstens 1 Sturz bringt 3 Sterne, höchstens 3 Stürze 2 Sterne."
+   ]
+  },
+  {
+   "t": "Alle Figuren freischalten",
+   "list": [
+    "Axolotl Bubbletea: 3 goldene Gehirne.",
+    "Gatto Sushino: 6 goldene Gehirne.",
+    "Riccio Ananasso: 10 goldene Gehirne.",
+    "Ape Microfonina: 15 goldene Gehirne.",
+    "Re Polpettone: 30 goldene Gehirne.",
+    "Granchio Boombox: Finale in Spiaggia Assurda.",
+    "Bradipo Cuscinone: Finale in Galassia Gelato.",
+    "Bananino Gorillone: Finale in Giungla Banana.",
+    "Camaleonte Discoballo: Finale in Neon Discoteca.",
+    "Yeti Ghiacciolino: Finale in Ghiaccio Granita.",
+    "Drago Peperoncino: Finale in Vulcano Piccante.",
+    "Pecora Nuvoletta: Finale in Cielo Paradiso."
+   ]
+  },
+  {
+   "t": "Spuren und ihre Preise",
+   "list": [
+    "✨ Funken: 50 Münzen",
+    "💖 Herzen: 120 Münzen",
+    "🌈 Regenbogen: 200 Münzen",
+    "🍝 Spaghetti: 300 Münzen",
+    "🌟 Sterne: 400 Münzen",
+    "🪩 Neon: 600 Münzen"
+   ]
+  },
+  {
+   "t": "Alle TikTok-Aktionen der Himmelstreppe",
+   "p": [
+    "In Klammern steht die voreingestellte Auslösung. Du kannst die Geschenke in der TikTok-Steuerung selbst ändern."
+   ],
+   "list": [
+    "Hoch: +1 Stufe (Rose), +3 Herzhüpfer (Heart Me), +10 Luftballons (Finger Heart), +25 Engelsflügel (Rosa), +50 Wolkentaxi (Doughnut), +100 Pizza-UFO (Hand Heart).",
+    "Hilfe: Heiligenschein mit 20 Sekunden Schutz (Little Crown), Espresso (Coffee), Schutzengel (Paper Crane), Himmelstor mit +1 Sieg (Money Gun oder Galaxy).",
+    "Runter: −1 Stufe (GG), −5 Tomatenbombe (Ice Cream Cone), −10 Rutsch-Eis (Kommentar „eis“), −15 Boxhandschuh (Rocket), −25 Riesen-Polpetta (Gold Boxing Gloves), −30 Rutsche (Mishka Bear), −50 Spaghetti-Tornado (Hat and Mustache), −100 Falltür (Confetti).",
+    "Streiche: Mozzarella-Käfig (Cap), Schwindel (Perfume), zurück zum letzten Tor (Corgi), Teufelchen mit −1 Sieg (Boxing Gloves)."
+   ]
+  },
+  {
+   "t": "Chi lo dice? – Punkte",
+   "list": [
+    "10 Fragen mit je 4 Figuren, jede dritte ist ein Schattenbild.",
+    "Richtige Antwort: 10 Punkte, +5 ohne eingeblendeten Text.",
+    "Serienbonus: +2 pro richtiger Antwort in Folge, höchstens +10.",
+    "Ab 120 Punkten bist du „🏆 Brainrot-Experte!“."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Warum ist eine Welt gesperrt?",
+   "a": "Schaffe in der Reise das Finale der Welt davor oder im freien Obby eine Strecke der Welt davor."
+  },
+  {
+   "q": "Brauche ich TikTok zum Spielen?",
+   "a": "Nein. TikTok ist freiwillig, alle Modi laufen auch ohne. Die Himmelstreppe kannst du allein gegen die Zeit spielen."
+  },
+  {
+   "q": "Wie verbinde ich TikTok LIVE?",
+   "a": "In der Windows-App über „TikTok LIVE“ oder im Browser und in OBS über das Stream-Overlay. Im Spiel wählst du Scala Paradiso und dann „🔴 LIVE starten“."
+  },
+  {
+   "q": "Online-Rennen klappt nicht.",
+   "a": "Alle brauchen Internet. Prüfe den 4-stelligen Code oder nutze Link oder QR-Code. Läuft ein Rennen schon, warte auf das nächste. Maximal 8 Spieler."
+  },
+  {
+   "q": "Ich höre keine Sprüche.",
+   "a": "Schalte in den Einstellungen die Brainrot-Sprachausgabe ein und prüfe die Lautstärke. Manche Geräte haben keine Sprachausgabe, dann helfen die Untertitel."
+  },
+  {
+   "q": "Das Spiel ruckelt.",
+   "a": "Stell in den Einstellungen die Grafik niedriger und schließe andere Apps und Tabs. Das Spiel braucht WebGL."
+  },
+  {
+   "q": "Sind meine alten Münzen noch da?",
+   "a": "Ja, solange du dasselbe Gerät und denselben Browser nutzt. Gelöschte Website-Daten löschen auch den Spielstand."
+  },
+  {
+   "q": "Ist das Spiel für Kinder geeignet?",
+   "a": "Ja. Die Stufe 🧸 Bambini ist für Kinder gemacht."
+  }
+ ]
 }

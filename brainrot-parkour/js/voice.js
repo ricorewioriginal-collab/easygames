@@ -17,6 +17,14 @@
     quiz: ['Chi lo dice?', 'Ascolta bene!', 'Indovina, indovinello!'],
     right: ['Giusto giustissimo!', 'Esatto, bravissimo!', 'Sì sì sì!', 'Cervello acceso!', 'Che orecchio fino!'],
     wrong: ['Sbagliato, sbagliatino!', 'No no no!', 'Peccato!', 'Ma che dici?', 'Cervello in pappa!'],
+    fuga: ['Scappa, scappa, arriva il polpettone!', 'Corri corri, che ti schiaccia!', 'Polpetta gigante in avvicinamento!'],
+    giostra: ['Gira gira la giostra pazza!', 'Salta il bastone, cervellone!', 'Giro giro tondo, casca il mondo!'],
+    scala: ['Su per la scala, verso il paradiso!', 'Gradino gradone, che salitone!', 'Il cielo ti aspetta, cervellino!'],
+    scup: ['Vola vola, angioletto!', 'Grazie mille, che regalone!', 'Su su su, fino alle nuvole!'],
+    scdown: ['Noooo, che scivolone!', 'Mamma mia, che cattiveria!', 'Giù giù, come una polpetta!'],
+    item: ['Che potere!', 'Super super brainrot!', 'Magia croccante!'],
+    brain: ['Un cervello d’oro!', 'Cervellino trovato, bravissimo!', 'Mente brillante, cervello gigante!'],
+    sil: ['Chi si nasconde nell’ombra?', 'Ombra ombretta, chi è che aspetta?'],
     // zufällige Brainrot-Rufe zwischendurch
     shout: ['Brainrot brainrot, cervello nel forno!', 'Pazzesco, pazzeschissimo!', 'Zigo zago, chi salta è un mago!', 'Bombastico!', 'Spaghetti in orbita, mamma mia!', 'Piripì, piripò, saltare sì, cadere no!', 'Che assurdità, che felicità!', 'Zuppa, zuppa, cervello in tazza!', 'Ding dong, il parkour è bon!', 'Ciao ciao gravità!', 'Salto quantico al pomodoro!', 'Ehi ehi, che brainrot oggi!', 'Polpettone volante, salto gigante!', 'Patatina, patatona, la fortuna è buona!', 'Mozzarella spaziale, salto fenomenale!'],
     idle: ['Ehi! Ci sei? Il parkour aspetta!', 'Muoviti, muoviti, cervellino!', 'Che fai, dormi nel risotto?', 'Il tempo corre, tu no!'],
@@ -25,7 +33,8 @@
   function load() { try { voices = speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
   if (TTS) { load(); try { speechSynthesis.onvoiceschanged = load; } catch (e) { } }
   const IT = v => /^it(-|_|$)/i.test(v.lang);
-  const MALE = /luca|diego|cosimo|giorgio|paolo|roberto|marco|andrea|riccardo|benigno|giuseppe|\bmale\b|uomo|maschi|x-it[cd]\b|smtm\d/i  // Android: Google „x-itc/x-itd“, Samsung „SMTm…“ = Männerstimmen, FEM = /alice|federica|elsa|isabella|paola|carla|chiara|female|donna|google italiano/i;
+  const MALE = /luca|diego|cosimo|giorgio|paolo|roberto|marco|andrea|riccardo|benigno|giuseppe|\bmale\b|uomo|maschi|x-it[cd]\b|smtm\d/i;   // Android: Google „x-itc/x-itd“, Samsung „SMTm…“ = Männerstimmen
+  const FEM = /alice|federica|elsa|isabella|paola|carla|chiara|female|donna|google italiano/i;
   function voice() {
     const it = voices.filter(IT); if (!it.length) return null;
     if (mode === 'w') return it.find(v => FEM.test(v.name)) || it[0];
