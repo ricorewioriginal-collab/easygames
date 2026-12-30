@@ -193,6 +193,7 @@
     regions(S, dt);
     PW.Econ.population(S, dt);
     if (PW.Ward) PW.Ward.tick(S, dt);
+    if (PW.Hueter) PW.Hueter.tick(S, dt); if (PW.Herz) PW.Herz.tick(S, dt);
     C().progress(S, dt);
     PW.Econ.researchTick(S, dt);
     PW.Econ.recruitTick(S, dt);

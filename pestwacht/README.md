@@ -1,6 +1,8 @@
 # Pestwacht – Die letzte Zuflucht
 
-Überlebens-, Aufbau- und 4X-Strategiespiel in 3D für Browser, Handy und die easygames-App. Alle Inhalte, Namen, Texte, Modelle und Klänge sind eigene Arbeiten. Die Modelle werden aus einfachen Formen erzeugt, die Klänge per WebAudio. Es gibt keine Fremdgrafiken und keine Audiodateien.
+Überleben, Aufbau, Abenteuer und 4X-Strategie in 3D für Browser, Handy, TV und die easygames-App. Der Hüter läuft frei durch die Zuflucht und durch acht Gebiete im Nebel. Alle Namen, Wesen, Gebäude, Texte und Klänge sind eigene Arbeiten.
+
+**Quellen:** Körperform und Hautbilder aus MakeHuman (CC0; Data Collection AB, Joel Palmius, Jonas Hauquier), Kleidung, Waffen, Skelett und Bewegungen selbst gebaut (`tools/figuren/`), Oberflächen aus Poly Haven und ambientCG (CC0), Schriften Almendra und Nunito (OFL, `fonts/`), Three.js r128 (MIT). Die Dreiecke der Figuren verringert meshoptimizer (MIT, nur beim Bauen). Klänge und Musik entstehen per WebAudio.
 
 Den Spielnamen ändert man an einer Stelle: `PW.TITLE` / `PW.SUBTITLE` in `js/data.js`. Dazu kommen der Eintrag in `games.js` und `<title>` in `index.html`.
 
@@ -10,6 +12,14 @@ Den Spielnamen ändert man an einer Stelle: `PW.TITLE` / `PW.SUBTITLE` in `js/da
 - Lokal: im Repo-Hauptordner `python3 -m http.server 8765` starten und `http://localhost:8765/pestwacht/` öffnen. Ein Build-Schritt ist nicht nötig, Three.js r128 liegt in `vendor/`.
 
 ## Umfang
+
+- **Zu Fuß (`hueter.js`, `welt.js`, `fuss.js`):**
+  - Laufen mit Steuerknüppel, Tastatur oder Controller, Kamera hinter der Figur, Hindernisse, Übersicht zum Planen.
+  - Arbeiten, mitbauen, pflegen, Laternen füllen, Bitten erfüllen, tragen und abliefern. Ausrüstung bis Stufe 10, fünf Arten Helfer.
+  - Acht Gebiete (`wildnis.js`) mit Rohstoffen, Kisten, Verirrten, Nestern und Boss. Gesundheit, Wärme und Öl.
+- **Licht und Schatten (`herz.js`):**
+  - Taten, Erlasse, Urteile und Geschichte verschieben das Wesen (−100 bis 100). Ab Kapitel sechs sichtbar als Lichtkranz oder schwarze Aura, in beide Richtungen änderbar.
+  - Zehn Kapitel, vier Enden. Helden folgen ihrer Überzeugung.
 
 - **Stadt:**
   - 34 Gebäudearten mit Stufen, Bautrupps und Arbeitskräften.
@@ -28,7 +38,7 @@ Den Spielnamen ändert man an einer Stelle: `PW.TITLE` / `PW.SUBTITLE` in `js/da
   - 3 Forschungsbäume (Heilkunst, Wirtschaft, Krieg) mit je 8 Stufen.
 - **Militär:**
   - 6 Truppenarten mit Stärken und Schwächen.
-  - 12 Helden mit Stufen, Talenten, Ausrüstung, Schmiede und Beförderung. In Schlachten lädt ihre Energie durch Treffer.
+  - 20 Helden mit Stufen, Talenten, Ausrüstung, Schmiede und Beförderung. In Schlachten lädt ihre Energie durch Treffer.
   - Formationen.
   - Beobachtbare Schlachten: Tempo 1/2/4, Ziel wählen, Heldenfähigkeiten, Rückzug, Sofort-Auswertung.
 - **Wellen:**
@@ -112,3 +122,16 @@ node pestwacht/tests/smoke.cjs             # Browser-Klicktest mit Playwright: a
 - Die Figuren sind Low-Poly aus Grundformen und nicht animiert. Gehen ist nur als Wippen und Schwanken angedeutet.
 - In der Stadt werden Truppen nur als Stellvertreter angezeigt, nicht jeder Soldat einzeln.
 - Die Balance ist mit automatischen Langläufen grob geprüft, aber nicht mit vielen Spielenden ausgiebig getestet.
+
+## Dateien der Darstellung
+
+| Datei | Aufgabe |
+|---|---|
+| `js/stoffe.js` | Werkstoffe (16 Schichten), Laternenlicht, Nebel, Figurenmengen mit Skelett auf der Grafikkarte (WebGL 2) |
+| `js/bau.js`, `js/stadt.js` | Bauteile und Gebäude, Abgleich mit dem Spielstand |
+| `js/welt.js`, `js/lauf.js`, `js/wildnis.js` | Zuflucht und Gebiete zu Fuß, Bewohner, Hindernisse |
+| `js/wesen.js`, `js/bewegung.js`, `js/figures.js` | Nebelwesen, Bewegungen, Zuordnung Held → `figuren/*.glb` |
+| `js/buehne.js`, `js/render.js` | Kämpfe, Siechenhaus, Weltkarte |
+
+Neu erzeugen (Server auf Port 8765): `node pestwacht/tools/bilder.cjs` (Bildnisse in `bilder/`), `node pestwacht/tools/karte.cjs` (Spielkarte).
+Tests: `node --test pestwacht/tests/*.test.js`, `node pestwacht/tests/fuss.cjs`, `node pestwacht/tests/smoke.cjs`.

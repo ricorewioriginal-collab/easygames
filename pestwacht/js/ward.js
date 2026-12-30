@@ -15,7 +15,7 @@
     beulen: { name: 'Graubeulen', icon: '🟣', cure: 'salbe', hint: 'dunkle Schwellungen am Hals' },
     husten: { name: 'Rasselhusten', icon: '💨', cure: 'dampf', hint: 'ringt nach Luft' },
     auszehrung: { name: 'Auszehrung', icon: '🥀', cure: 'brei', hint: 'zu schwach zum Stehen' },
-    wunde: { name: 'Faulende Wunde', icon: '🩸', cure: 'verband', hint: 'Biss einer Pestratte' }
+    wunde: { name: 'Faulende Wunde', icon: '🩸', cure: 'verband', hint: 'Biss eines Nebelkriechers' }
   };
   WD.CURES = {
     tee: { name: 'Weidenrindentee', icon: '🍵', cost: { herb: 4, water: 4 }, time: 20 },

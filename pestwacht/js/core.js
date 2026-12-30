@@ -83,6 +83,8 @@
     const m = {};
     Object.keys(S.research.done).forEach(id => { if (PW.TECH[id]) PW.addMods(m, PW.TECH[id].mods); });
     Object.keys(S.heroes).forEach(id => { const h = PW.HERO[id]; if (h && h.passive) PW.addMods(m, h.passive.mods); });
+    if (S.meta && PW.Meta) PW.addMods(m, PW.Meta.mods(S));
+    if (PW.Herz) PW.addMods(m, PW.Herz.mods(S));
     (S.events.active || []).forEach(e => {
       if (e.id === 'ader') PW.addMods(m, { 'prod.iron': 0.6 });
       if (e.id === 'winter') PW.addMods(m, { eat: 0.4 });

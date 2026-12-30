@@ -6,7 +6,7 @@
 
   PW.TITLE = 'Pestwacht';
   PW.SUBTITLE = 'Die letzte Zuflucht';
-  PW.SCHEMA = 3;               // Version des Spielstands (Migrationen in save.js)
+  PW.SCHEMA = 4;               // Version des Spielstands (Migrationen in save.js)
   PW.TICK = 0.5;               // feste Simulationsschrittweite in Spielsekunden
   PW.DAY = 240;                // Länge eines Spieltags (Tag/Nacht)
 
@@ -88,7 +88,7 @@
     { id: 'turm_feuer', name: 'Feuerbecken', cat: 'verteidigung', icon: '🔥', w: 1, h: 1, max: 10, cost: { wood: 90, stone: 90, iron: 20 }, time: 26, req: { tech: 'w7' }, hp: 450,
       tower: { range: 9, dmg: 10, rate: 1.6, speed: 18, kind: 'feuer', splash: 3, burn: 6 }, desc: 'Wirft brennendes Pech: Flächenschaden und Brand.' },
     { id: 'turm_rauch', name: 'Räucherturm', cat: 'verteidigung', icon: '💨', w: 1, h: 1, max: 10, cost: { wood: 80, stone: 50, herb: 30 }, time: 22, req: { tech: 'h2' }, hp: 380,
-      tower: { range: 10, dmg: 5, rate: 1, kind: 'rauch', aura: 1, slow: 0.4 }, desc: 'Kräuterrauch verlangsamt alle Feinde und schadet Seuchenwesen.' },
+      tower: { range: 10, dmg: 5, rate: 1, kind: 'rauch', aura: 1, slow: 0.4 }, desc: 'Kräuterrauch verlangsamt alle Feinde und schadet Nebelwesen.' },
     { id: 'mauer', name: 'Stadtmauer & Tor', cat: 'verteidigung', icon: '🧱', w: 0, h: 0, max: 10, unique: 1, cost: { stone: 150, wood: 60 }, time: 30, gate: 700, hp: 700, ring: 1,
       desc: 'Umschließt die Zuflucht. Feinde müssen das Tor brechen. Höhere Stufen: mehr Torstärke.' },
     { id: 'kundschafter', name: 'Kundschafterposten', cat: 'verwaltung', icon: '🔭', w: 2, h: 2, max: 6, unique: 1, cost: { wood: 90, stone: 30 }, time: 20, scout: 1, hp: 250,
@@ -137,7 +137,7 @@
     { id: 'h4', tree: 'heil', tier: 2, name: 'Destillierkunst', cost: { know: 120, herb: 40 }, time: 70, req: ['h1'], mods: { 'prod.med': 0.25 }, desc: '+25 % Arznei.' },
     { id: 'h5', tree: 'heil', tier: 3, name: 'Lazarettwesen', cost: { know: 200, cloth: 30 }, time: 90, req: ['h3'], mods: { beds: 0.3 }, desc: '+30 % Betten. Schaltet das Pestlazarett frei.' },
     { id: 'h6', tree: 'heil', tier: 3, name: 'Feldscherschule', cost: { know: 220, med: 30 }, time: 90, req: ['h4'], mods: { wounded: 0.2 }, desc: 'Feldscher ausbilden; +20 % Verwundete überleben.' },
-    { id: 'h7', tree: 'heil', tier: 4, name: 'Pestjägerorden', cost: { know: 350, med: 50, iron: 40 }, time: 120, req: ['h5', 'h6'], mods: {}, desc: 'Schaltet Pestjäger frei (doppelter Schaden gegen Seuchenwesen).' },
+    { id: 'h7', tree: 'heil', tier: 4, name: 'Pestjägerorden', cost: { know: 350, med: 50, iron: 40 }, time: 120, req: ['h5', 'h6'], mods: {}, desc: 'Schaltet Pestjäger frei (doppelter Schaden gegen Nebelwesen).' },
     { id: 'h8', tree: 'heil', tier: 4, name: 'Das Heilmittel', cost: { know: 700, med: 120, herb: 150 }, time: 200, req: ['h7'], mods: { cure: 0.4, spread: -0.4 }, desc: 'Durchbruch gegen die Graupest: +40 % Heilung, −40 % Ansteckung.' },
     // Wirtschaft
     { id: 'e1', tree: 'wirt', tier: 1, name: 'Fruchtfolge', cost: { know: 40 }, time: 40, mods: { 'prod.food': 0.2 }, desc: '+20 % Nahrung.' },
@@ -162,7 +162,7 @@
   PW.TREES = [{ id: 'heil', name: 'Heilkunst', icon: '🌿' }, { id: 'wirt', name: 'Wirtschaft & Verwaltung', icon: '⚖️' }, { id: 'krieg', name: 'Krieg & Verteidigung', icon: '⚔️' }];
 
   // ---------- Truppen ----------
-  // vs: Schadensfaktor gegen Klassen; plague: Faktor gegen Seuchenwesen
+  // vs: Schadensfaktor gegen Klassen; plague: Faktor gegen Nebelwesen
   PW.UNITS = {
     spear: { name: 'Spießträger', icon: '🔱', cls: 'melee', hp: 60, atk: 8, def: 6, range: 1.2, spd: 3, cost: { food: 20, wood: 10, iron: 4, coin: 4 }, time: 5,
       vs: { cav: 1.6 }, req: { bld: 'kaserne' }, desc: 'Solide Fußtruppe, stark gegen Reiter.' },
@@ -175,7 +175,7 @@
     ram: { name: 'Rammbock', icon: '🪵', cls: 'siege', hp: 160, atk: 4, def: 8, range: 1.5, spd: 1.6, wall: 32, cost: { wood: 60, iron: 18, coin: 8 }, time: 12,
       vs: {}, req: { bld: 'schiessplatz', lv: 3, tech: 'w6' }, desc: 'Bricht Mauern und Tore, schwach gegen Truppen.' },
     hunter: { name: 'Pestjäger', icon: '🗡️', cls: 'special', hp: 70, atk: 11, def: 6, range: 1.4, spd: 3.5, cost: { food: 15, med: 6, iron: 8, coin: 14 }, time: 9,
-      vs: {}, plague: 2.2, req: { bld: 'kaserne', lv: 4, tech: 'h7' }, desc: 'Spezialisten mit Räucherklingen: doppelter Schaden gegen Seuchenwesen.' }
+      vs: {}, plague: 2.2, req: { bld: 'kaserne', lv: 4, tech: 'h7' }, desc: 'Spezialisten mit Räucherklingen: doppelter Schaden gegen Nebelwesen.' }
   };
   PW.UNIT_IDS = Object.keys(PW.UNITS);
 
@@ -192,13 +192,13 @@
       passive: { name: 'Eiserne Reihen', mods: { 'troop.def': 0.1 }, desc: '+10 % Verteidigung der Truppen.' },
       skill: { id: 'schildwall', name: 'Schildwall', cd: 20, desc: 'Verbündete erleiden 6 s lang 50 % weniger Schaden.' }, pro: 'Sehr zäh', con: 'Langsam', start: 1 },
     { id: 'mira', name: 'Mira Falkenaug', cls: 'fern', rar: 3, col: '#7fb36a', hp: 380, atk: 34, def: 8,
-      story: 'Wilderin aus dem Grauwald, die mit drei Pfeilen eine Rattenplage aus einer Mühle vertrieb.',
+      story: 'Wilderin aus dem Grauwald, die mit drei Pfeilen ein Nest Nebelkriecher aus einer Mühle vertrieb.',
       passive: { name: 'Adlerblick', mods: { 'ranged.atk': 0.15 }, desc: '+15 % Angriff der Fernkämpfer.' },
       skill: { id: 'pfeilhagel', name: 'Pfeilhagel', cd: 16, desc: 'Großer Flächenschaden auf die dichteste Feindgruppe.' }, pro: 'Fernschaden', con: 'Zerbrechlich', unlock: 'kampagne' },
     { id: 'anselm', name: 'Bruder Anselm', cls: 'alchemist', rar: 2, col: '#c9a35a', hp: 400, atk: 22, def: 9,
-      story: 'Ein Mönch mit versengten Augenbrauen. Seine Kalkmischungen töten Seuchenbrut – und gelegentlich seine Werkbank.',
+      story: 'Ein Mönch mit versengten Augenbrauen. Seine Kalkmischungen töten Nebelbrut – und gelegentlich seine Werkbank.',
       passive: { name: 'Destillat', mods: { 'prod.med': 0.2 }, desc: '+20 % Arznei.' },
-      skill: { id: 'kalkbombe', name: 'Kalkbombe', cd: 15, desc: 'Flächenschaden, dreifach gegen Seuchenwesen.' }, pro: 'Gegen Seuche', con: 'Kurze Reichweite', unlock: 'kampagne' },
+      skill: { id: 'kalkbombe', name: 'Kalkbombe', cd: 15, desc: 'Flächenschaden, dreifach gegen Nebelwesen.' }, pro: 'Gegen Seuche', con: 'Kurze Reichweite', unlock: 'kampagne' },
     { id: 'jorin', name: 'Jorin Nebelpfad', cls: 'kundschafter', rar: 2, col: '#8ab3c9', hp: 360, atk: 20, def: 8,
       story: 'Kennt jeden Pfad durch Moor und Nebel. Spricht wenig und sieht alles.',
       passive: { name: 'Pfadfinder', mods: { 'march.speed': 0.2, scout: 1 }, desc: '+20 % Marschtempo, +1 Sicht.' },
@@ -212,7 +212,7 @@
       passive: { name: 'Zimmermannsauge', mods: { 'siege.dmg': 0.3 }, desc: '+30 % Schaden gegen Mauern.' },
       skill: { id: 'rammstoss', name: 'Rammstoß', cd: 20, desc: 'Schwerer Treffer gegen Tor oder Mauer (sonst gegen das stärkste Ziel).' }, pro: 'Belagerung', con: 'Langsam', unlock: 'kampagne' },
     { id: 'ottokar', name: 'Ottokar der Graue', cls: 'schild', rar: 4, col: '#8a8a8a', hp: 900, atk: 20, def: 26,
-      story: 'Der älteste Wächter der Pestwacht. Er hat drei Seuchenzüge überlebt und kennt den Schwarmfürsten aus alten Liedern.',
+      story: 'Der älteste Wächter der Pestwacht. Er hat drei Seuchenzüge überlebt und kennt den Nebelkoloss aus alten Liedern.',
       passive: { name: 'Bollwerk', mods: { 'gate.hp': 0.2 }, desc: '+20 % Torstärke.' },
       skill: { id: 'bollwerk', name: 'Letztes Bollwerk', cd: 25, desc: 'Zieht 6 s lang alle Angriffe auf sich und erleidet nur ein Drittel Schaden.' }, pro: 'Verteidigung', con: 'Kaum Angriff', unlock: 'kampagne' },
     { id: 'lene', name: 'Lene Wacholder', cls: 'heiler', rar: 2, col: '#6ab38a', hp: 380, atk: 12, def: 9,
@@ -230,9 +230,37 @@
     { id: 'edda', name: 'Edda Sturmhaupt', cls: 'taktiker', rar: 3, col: '#c94a4a', hp: 560, atk: 30, def: 13,
       story: 'Führte die letzte Reiterschwadron der Mark. Wo sie reitet, wankt die feindliche Linie.',
       passive: { name: 'Sturmreiterin', mods: { 'cav.atk': 0.15 }, desc: '+15 % Angriff der Reiter.' },
-      skill: { id: 'sturm', name: 'Sturmangriff', cd: 18, desc: 'Starker Ansturm auf die Fernkämpfer des Gegners.' }, pro: 'Reiterei', con: 'Braucht Reiter', unlock: 'gilde', guild: 4, price: { coin: 600, know: 240 } }
+      skill: { id: 'sturm', name: 'Sturmangriff', cd: 18, desc: 'Starker Ansturm auf die Fernkämpfer des Gegners.' }, pro: 'Reiterei', con: 'Braucht Reiter', unlock: 'gilde', guild: 4, price: { coin: 600, know: 240 } },
+    // Helden der Taverne: Fähigkeiten bauen auf vorhandenen Grundfähigkeiten auf (skill.id), Namen und Beiwerk sind eigen
+    { id: 'runa', name: 'Runa Glutherz', cls: 'taktiker', rar: 4, col: '#ff8a6a', hp: 560, atk: 34, def: 13,
+      story: 'Schmiedetochter aus dem Süden. Als das Grau ihre Esse löschte, trug sie die letzte Glut in bloßen Händen bis zur Linde.',
+      passive: { name: 'Lebendige Glut', mods: { 'troop.atk': 0.08 }, desc: '+8 % Angriff der Truppen.' }, skill: { id: 'sturm', name: 'Glutlauf', cd: 16, desc: 'Stürmt durch die hintere Reihe und trifft sie hart.' }, pro: 'Trifft die hintere Reihe', con: 'Braucht Heilung', unlock: 'taverne' },
+    { id: 'tamsin', name: 'Tamsin Irrlicht', cls: 'kundschafter', rar: 3, col: '#f0cc60', hp: 370, atk: 27, def: 8,
+      story: 'Botenmädchen mit zwei Laternen: eine zeigt den Weg, die andere führt Verfolger ins Moor.',
+      passive: { name: 'Kennt jeden Pfad', mods: { 'march.speed': 0.1 }, desc: '+10 % Marschtempo.' }, skill: { id: 'hinterhalt', name: 'Irrlichttanz', cd: 18, desc: 'Betäubt die nächsten Gegner und trifft sie.' }, pro: 'Betäubt', con: 'Zerbrechlich', unlock: 'taverne' },
+    { id: 'bo', name: 'Bo Mühlenstein', cls: 'schild', rar: 3, col: '#8fbc8a', hp: 940, atk: 17, def: 20,
+      story: 'Müller, zwei Köpfe größer als jede Tür. Er hat nie gelernt zu kämpfen, nur stehen zu bleiben.',
+      passive: { name: 'Volle Säcke', mods: { 'prod.food': 0.12 }, desc: '+12 % Nahrung.' }, skill: { id: 'bollwerk', name: 'Hier steh ich', cd: 20, desc: 'Zieht alle Angriffe auf sich und hält stand.' }, pro: 'Hält alles aus', con: 'Kaum Schaden', unlock: 'taverne' },
+    { id: 'elke', name: 'Elke Quellruf', cls: 'heiler', rar: 4, col: '#70d8d8', hp: 450, atk: 17, def: 11,
+      story: 'Brunnenmeisterin. Sie hört, wo reines Wasser fließt, und behauptet, es höre auch ihr zu.',
+      passive: { name: 'Reine Quelle', mods: { 'prod.water': 0.15 }, desc: '+15 % Wasser.' }, skill: { id: 'segen', name: 'Flutsegen', cd: 17, desc: 'Heilt alle Verbündeten kräftig.' }, pro: 'Stärkste Gruppenheilung', con: 'Wenig Schaden', unlock: 'taverne' },
+    { id: 'falk', name: 'Falk vom Hochmoor', cls: 'fern', rar: 4, col: '#7f90d0', hp: 430, atk: 40, def: 9,
+      story: 'Wirft Speere aus Moorholz, die nie faulen. Spricht nur bei Neumond, dann aber lange.',
+      passive: { name: 'Mooraugen', mods: { 'ranged.atk': 0.1 }, desc: '+10 % Angriff der Fernkämpfer.' }, skill: { id: 'durchschlag', name: 'Moorspeer', cd: 14, desc: 'Durchschlägt die Rüstung des stärksten Gegners.' }, pro: 'Höchster Einzelschaden', con: 'Zerbrechlich', unlock: 'taverne' },
+    { id: 'wilma', name: 'Wilma Nesselkraut', cls: 'alchemist', rar: 2, col: '#cfa8e0', hp: 400, atk: 21, def: 10,
+      story: 'Kräuterfrau, deren Suppe Tote weckt. Zumindest sind bisher alle schreiend davongelaufen.',
+      passive: { name: 'Nesselbeet', mods: { 'prod.herb': 0.15 }, desc: '+15 % Kräuter.' }, skill: { id: 'dunst', name: 'Nesselsud', cd: 14, desc: 'Verbündete regenerieren einige Sekunden lang.' }, pro: 'Dauerhafte Heilung', con: 'Wirkt langsam', unlock: 'taverne' },
+    { id: 'osric', name: 'Osric Glockenträger', cls: 'schild', rar: 4, col: '#f0c870', hp: 880, atk: 24, def: 21,
+      story: 'Rettete die Glocke von Kaltbrunn und trägt ihren Klöppel seitdem als Waffe.',
+      passive: { name: 'Glockenklang', mods: { 'troop.def': 0.08 }, desc: '+8 % Verteidigung der Truppen.' }, skill: { id: 'schildwall', name: 'Letzter Glockenschlag', cd: 18, desc: 'Alle Verbündeten erleiden 6 s lang halben Schaden.' }, pro: 'Schützt alle', con: 'Langsam', unlock: 'taverne' },
+    { id: 'nele', name: 'Nele Funkenflug', cls: 'fern', rar: 2, col: '#a8dc78', hp: 370, atk: 28, def: 8,
+      story: 'Baut Feuerwerk aus allem, was knallt. Seit sie auf der Mauer steht, schläft dort niemand mehr ein.',
+      passive: { name: 'Bastlerin', mods: { 'prod.wood': 0.08 }, desc: '+8 % Holz.' }, skill: { id: 'pfeilhagel', name: 'Funkenregen', cd: 15, desc: 'Funken gehen auf viele Gegner nieder.' }, pro: 'Flächenschaden', con: 'Zerbrechlich', unlock: 'taverne' }
   ];
-  PW.HERO = {}; PW.HEROES.forEach(h => { PW.HERO[h.id] = h; });
+  // Eide: Glut schlägt Dorn, Dorn schlägt Flut, Flut schlägt Glut (nur auf dem Aschepfad, im Turm und im Wettstreit)
+  PW.OATHS = { glut: { name: 'Glut', icon: '🔥', col: '#ff8a5c', beats: 'dorn' }, dorn: { name: 'Dorn', icon: '🌿', col: '#7fcf8a', beats: 'flut' }, flut: { name: 'Flut', icon: '💧', col: '#6fc4e8', beats: 'glut' } };
+  const OATH = { hildrun: 'flut', veit: 'dorn', mira: 'dorn', anselm: 'glut', jorin: 'flut', ysolde: 'dorn', brand: 'glut', ottokar: 'flut', lene: 'dorn', sera: 'glut', kasimir: 'flut', edda: 'glut', runa: 'glut', tamsin: 'glut', bo: 'dorn', elke: 'flut', falk: 'flut', wilma: 'dorn', osric: 'glut', nele: 'dorn' };
+  PW.HERO = {}; PW.HEROES.forEach(h => { h.oath = OATH[h.id]; PW.HERO[h.id] = h; });
   PW.TALENTS = { kraft: { name: 'Kraft', desc: '+6 % Angriff je Punkt', max: 5 }, zaeh: { name: 'Zähigkeit', desc: '+8 % Lebenspunkte je Punkt', max: 5 }, fuehrung: { name: 'Führung', desc: '+3 % Angriff der begleitenden Truppen je Punkt', max: 5 } };
   PW.HERO_MAXLV = 30;
   PW.xpFor = lv => Math.round(80 * Math.pow(lv, 1.5));
@@ -251,17 +279,17 @@
 
   // ---------- Feinde (Wellen) ----------
   PW.ENEMIES = {
-    ratte: { name: 'Pestratten', hp: 18, spd: 3.4, armor: 0, dmg: 2, plague: 1, size: 0.35, reward: 1, col: '#5a4a3a' },
-    gaenger: { name: 'Fauler Wanderer', hp: 75, spd: 1.5, armor: 2, dmg: 6, plague: 1, size: 0.7, reward: 3, col: '#6a7a5a' },
+    ratte: { name: 'Nebelkriecher', hp: 18, spd: 3.4, armor: 0, dmg: 2, plague: 1, size: 0.35, reward: 1, col: '#5a4a3a' },
+    gaenger: { name: 'Fahler Wanderer', hp: 75, spd: 1.5, armor: 2, dmg: 6, plague: 1, size: 0.7, reward: 3, col: '#6a7a5a' },
     bandit: { name: 'Plünderer', hp: 60, spd: 2.1, armor: 4, dmg: 8, plague: 0, size: 0.7, reward: 4, col: '#7a4a3a' },
-    bestie: { name: 'Seuchenbestie', hp: 280, spd: 1.15, armor: 9, dmg: 22, plague: 1, size: 1.3, reward: 12, col: '#4a5a3a' },
-    kraehe: { name: 'Aaskrähen', hp: 26, spd: 3.8, armor: 0, dmg: 5, plague: 1, fly: 1, size: 0.45, reward: 2, col: '#2a2a33' }
+    bestie: { name: 'Nebelhetzer', hp: 280, spd: 1.15, armor: 9, dmg: 22, plague: 1, size: 1.3, reward: 12, col: '#4a5a3a' },
+    kraehe: { name: 'Nebelschwingen', hp: 26, spd: 3.8, armor: 0, dmg: 5, plague: 1, fly: 1, size: 0.45, reward: 2, col: '#2a2a33' }
   };
   PW.BOSSES = {
-    schwarmfuerst: { name: 'Der Schwarmfürst', hp: 2600, spd: 0.9, armor: 6, dmg: 40, plague: 1, size: 2.6, reward: 200, col: '#3a2f28', spawn: { type: 'ratte', every: 5, n: 4 },
-      desc: 'Ein riesiger, verfilzter Rattenkönig auf einer Sänfte aus Unrat. Ruft unablässig neue Schwärme.' },
-    faeulnismutter: { name: 'Die Fäulnismutter', hp: 2000, spd: 1.0, armor: 4, dmg: 30, plague: 1, size: 2.2, reward: 160, col: '#4f6a3a', healAura: 14,
-      desc: 'Eine aufgedunsene Moorgestalt, deren Atem andere Seuchenwesen heilt.' },
+    schwarmfuerst: { name: 'Der Nebelkoloss', hp: 2600, spd: 0.9, armor: 6, dmg: 40, plague: 1, size: 2.6, reward: 200, col: '#3a2f28', spawn: { type: 'ratte', every: 5, n: 4 },
+      desc: 'Ein Berg aus Wurzeln, Rinde und Knochen, vom Grau zusammengehalten. Ruft unablässig neue Nebelkriecher.' },
+    faeulnismutter: { name: 'Die Moormutter', hp: 2000, spd: 1.0, armor: 4, dmg: 30, plague: 1, size: 2.2, reward: 160, col: '#4f6a3a', healAura: 14,
+      desc: 'Eine Moorgestalt aus Schlick und Wurzeln, deren Atem andere Nebelwesen heilt.' },
     hauptmann: { name: 'Der Eiserne Hauptmann', hp: 2400, spd: 1.1, armor: 14, dmg: 80, plague: 0, size: 2.0, reward: 180, col: '#555a66', arrowResist: 0.5,
       desc: 'Anführer der Plündererbanden in voller Platte. Pfeile prallen an ihm ab.' }
   };
@@ -286,7 +314,7 @@
     village: { name: 'Verlassene Siedlung', icon: '🛖', gar: 0, patients: 1 },
     lair: { name: 'Seuchennest', icon: '☣️', gar: 25, monsters: 1, plagueSrc: 1 },
     trade: { name: 'Handelsplatz', icon: '⚖️', gar: 0, trade: 1 },
-    boss: { name: 'Hort einer Seuchenbestie', icon: '💀', gar: 60, monsters: 1, worldBoss: 1 },
+    boss: { name: 'Hort der Nebelhetzer', icon: '💀', gar: 60, monsters: 1, worldBoss: 1 },
     key: { name: 'Schlüsselort', icon: '✴️', gar: 0 },
     capital: { name: 'Hauptstadt', icon: '🏰' }
   };
@@ -376,7 +404,7 @@
     { id: 'welle1', icon: '🛡️', title: 'Das Tor hält', desc: 'Wehre deine erste Welle ab.', stat: 'waves', n: 1 },
     { id: 'welle20', icon: '🏰', title: 'Unbezwingbar', desc: 'Wehre 20 Wellen ab.', stat: 'waves', n: 20 },
     { id: 'boss1', icon: '💀', title: 'Bestienbezwinger', desc: 'Besiege einen Boss.', stat: 'bosses', n: 1 },
-    { id: 'schwarm', icon: '👑', title: 'Fall des Schwarmfürsten', desc: 'Besiege den Schwarmfürsten.', stat: 'swarmlord', n: 1 },
+    { id: 'schwarm', icon: '👑', title: 'Fall des Nebelkolosses', desc: 'Besiege den Nebelkoloss.', stat: 'swarmlord', n: 1 },
     { id: 'sieg1', icon: '⚔️', title: 'Erste Schlacht', desc: 'Gewinne eine Schlacht auf der Weltkarte.', stat: 'battlesWon', n: 1 },
     { id: 'sieg25', icon: '🎖️', title: 'Feldherr', desc: 'Gewinne 25 Schlachten.', stat: 'battlesWon', n: 25 },
     { id: 'gebiet10', icon: '🗺️', title: 'Landesherr', desc: 'Besitze 10 Regionen gleichzeitig.', stat: 'maxTiles', n: 10 },
@@ -384,7 +412,7 @@
     { id: 'frieden', icon: '🕊️', title: 'Friedensstifter', desc: 'Schließe Frieden nach einem Krieg.', stat: 'peaces', n: 1 },
     { id: 'handel10', icon: '🐪', title: 'Karawanenmeister', desc: 'Liefere 10 Karawanen aus.', stat: 'trades', n: 10 },
     { id: 'helden6', icon: '⭐', title: 'Heldenrunde', desc: 'Versammle 6 Helden.', stat: 'heroes', n: 6 },
-    { id: 'helden12', icon: '🌟', title: 'Alle Zwölf', desc: 'Versammle alle 12 Helden.', stat: 'heroes', n: 12 },
+    { id: 'helden12', icon: '🌟', title: 'Volle Tafel', desc: 'Versammle 12 Helden.', stat: 'heroes', n: 12 },
     { id: 'forsch12', icon: '📜', title: 'Gelehrte Zuflucht', desc: 'Erforsche 12 Techniken.', stat: 'researched', n: 12 },
     { id: 'heilmittel', icon: '💡', title: 'Das Heilmittel', desc: 'Erforsche „Das Heilmittel“.', stat: 'cure', n: 1 },
     { id: 'pop100', icon: '👪', title: 'Lebendige Zuflucht', desc: 'Erreiche 100 Bewohner.', stat: 'maxPop', n: 100 },
@@ -394,9 +422,11 @@
 
   PW.CREDITS = [
     'Spielidee, Gestaltung, Programmierung: RicoReWi × AnMaCha mit Claude',
-    'Grafik: vollständig im Browser erzeugt (Three.js r128, MIT-Lizenz)',
+    'Darstellung: Three.js r128 (MIT-Lizenz)',
+    'Figuren: eigene Gestaltung auf Grundlage der freien MakeHuman-Körperdaten (CC0; Data Collection AB, Joel Palmius, Jonas Hauquier)',
+    'Oberflächen: Poly Haven und ambientCG (CC0) · Schriften: Almendra und Nunito (SIL Open Font License)',
     'Klänge und Musik: im Browser per WebAudio erzeugt',
-    'Alle Figuren, Fraktionen, Orte und Texte sind eigene Erfindungen.',
+    'Alle Figuren, Wesen, Gebäude, Orte und Texte sind eigene Erfindungen.',
     'Inspiriert vom Genre der Pest-Überlebensstrategie – kein Bezug zu bestehenden Spielen.'
   ];
 

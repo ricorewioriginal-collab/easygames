@@ -11,7 +11,7 @@
     heal: { name: 'Region heilen', icon: '🌿' }, trade: { name: 'Handelskarawane', icon: '🐪' }, occupy: { name: 'Besetzen', icon: '🚩' },
     attack: { name: 'Angreifen', icon: '⚔️' }, defend: { name: 'Verteidigen', icon: '🛡️' }, aid: { name: 'Bündnishilfe', icon: '🤝' }, home: { name: 'Rückkehr', icon: '🏠' }
   };
-  M.ownerName = (S, o) => (o === 'P' ? (S.cfg.playerName || 'Deine Zuflucht') : o === 'mon' ? 'Seuchenwesen' : o === 'bandit' ? 'Plünderer' : (PW.FAC[o] ? PW.FAC[o].name : o));
+  M.ownerName = (S, o) => (o === 'P' ? (S.cfg.playerName || 'Deine Zuflucht') : o === 'mon' ? 'Nebelwesen' : o === 'bandit' ? 'Plünderer' : (PW.FAC[o] ? PW.FAC[o].name : o));
   M.capOf = (S, o) => (o === 'P' ? S.world.caps[0] : (S.factions.find(f => f.id === o) || {}).cap);
   M.unitsN = u => PW.UNIT_IDS.reduce((n, k) => n + (u[k] || 0), 0);
   M.maxMarches = S => 1 + PW.City.lv(S, 'kommando') + (PW.City.lv(S, 'handel') ? 0 : 0);
@@ -234,7 +234,7 @@
       return { owner: own, name: f.name, units: Object.assign({}, (t.gar && t.gar.units) || {}), heroes: [], mods: PW.AI.mods(f) };
     }
     if (s && s.gar && !s.cleared) {
-      if (s.gar.mon) return { owner: 'mon', name: 'Seuchenwesen', mon: Object.assign({}, s.gar.mon), boss: s.gar.boss || null };
+      if (s.gar.mon) return { owner: 'mon', name: 'Nebelwesen', mon: Object.assign({}, s.gar.mon), boss: s.gar.boss || null };
       return { owner: 'bandit', name: s.gar.boss ? PW.BOSSES[s.gar.boss].name : 'Plünderer', units: Object.assign({}, s.gar.units), boss: s.gar.boss || null };
     }
     return null;
@@ -284,7 +284,7 @@
     if (won) extra = PW.Conquest.capture(S, a, tile, d) || '';
     else if (d.capital && d.owner === 'P') extra = 'Die Zuflucht hat standgehalten';
     if (d.owner !== 'mon' && d.owner !== 'bandit') PW.Diplo.event(S, a.owner, d.owner, 'angriff');
-    const rep = report(S, { kind: d.capital ? 'Belagerung' : d.owner === 'mon' ? 'Kampf gegen Seuchenwesen' : 'Gefecht', tile, att: a.owner, def: d.owner, r, extra });
+    const rep = report(S, { kind: d.capital ? 'Belagerung' : d.owner === 'mon' ? 'Kampf gegen Nebelwesen' : 'Gefecht', tile, att: a.owner, def: d.owner, r, extra });
     if (S.marches.indexOf(a) >= 0 && a.state !== 'back') { if (won && (a.mission === 'occupy' || a.mission === 'attack') && a.owner !== 'P') PW.AI.afterCapture(S, a); else if (S.marches.indexOf(a) >= 0) goHome(S, a); }
     return { won, r, rep };
   };

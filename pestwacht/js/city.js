@@ -59,6 +59,7 @@
     const [w, h] = C.dims(type, rot);
     if (x < C.MIN || y < C.MIN || x + w - 1 > C.MAX || y + h - 1 > C.MAX) return { ok: false, why: 'Außerhalb der Mauer' };
     for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) {
+      if (S.land) for (const k in S.land) { const L = S.land[k]; if (!L.open && i >= L.x && i < L.x + L.w && j >= L.y && j < L.y + L.h) return { ok: false, why: 'Überwuchertes Viertel: erst freilegen' }; }
       if (C.reserved(i, j)) return { ok: false, why: 'Die Torstraße muss frei bleiben' };
       const o = C.at(S, i, j); if (o && o.id !== ignoreUid) return { ok: false, why: 'Belegt von ' + PW.BLD[o.t].name };
     }
