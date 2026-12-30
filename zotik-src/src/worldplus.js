@@ -77,7 +77,7 @@ export function createWorldPlus(C) {
       const p = spot(R, path, h, -45 - i * 35, -60 - i * 35, [4, 8]); if (!p) continue; const [x, z] = p, y = h(x, z);
       const pad = new T.Group(); pad.add(mk(G.cyl, M(th.fest[0], { e: th.fest[0], ei: .6 }), 0, .08, 0, 1.4, .16, 1.4)); pad.add(mk(G.tor, M(th.fest[1], { e: th.fest[1], ei: .8 }), 0, .18, 0, 1.4, 1.4, .3, false)); pad.children[1].rotation.x = Math.PI / 2;
       pad.add(glow(th.fest[0], 2.6, 0, .4, 0, .3)); C.teil(pad, 'sprung'); pad.position.set(x, y, z); scene.add(pad); w.pads.push({ x, z, y, m: pad, cd: 0 });
-      for (let k = 0; k < 4; k++) { const key = n + 'r' + i + k; if (st[key]) continue; const r = mk(G.tor, M(0xffe07a, { e: 0xffd040, ei: 1 }), x, y + 4 + k * 1.6, z, .7, .7, .14, false); scene.add(r); w.rings.push({ key, x, z, y: y + 4 + k * 1.6, m: r }) }
+      for (let k = 0; k < 4; k++) { const key = n + 'r' + i + k; if (st[key]) continue; const r = C.ringe(x, y + 4 + k * 1.6, z); scene.add(r); w.rings.push({ key, x, z, y: y + 4 + k * 1.6, m: r }) }
     }
     /* 4) Zwei Bewohner mit Auftrag; der Gegenstand liegt in der Wildnis */
     (ASK[n] || []).forEach((a, i) => {

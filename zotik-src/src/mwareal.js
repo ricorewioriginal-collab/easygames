@@ -74,6 +74,8 @@ export function arealHeight(w, M) {
 export function arealCutDepth(w, x, z) { let m = 0; for (const [ax, az, bx, bz, wd] of (w.areal.cuts || [])) { const [d, t] = segD(x, z, ax, az, bx, bz); if (d < wd * .5 - .6 && t > .1 && t < .9) m = 1; } return m; }
 
 /* Ausstattung: Waldwand, Felsen an Klippen, Treppen, Brücken, Requisiten je Ort */
+/* Felsen der Kapitelwelten: Modell und Tönung, passend zum Boden */
+const FELS = { 4: ['wuestenfels', 0xffffff], 5: ['mondfels', 0x9ad0e0], 6: ['mondfels', 0xb8d4ff], 7: ['fels', 0xe8b8ac], 8: ['mondfels', 0x9a88d8], 9: ['mondfels', 0xffffff], 10: ['mondfels', 0xffecd0] };
 export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, TOUCH, mk, G, MAT }) {
   const A = w.areal, KK = C.KK, wz = [], kk = [], kb = [];
   // Waldwand: dichte Bäume auf dem Rücken, vorderste Reihe aus Wizp-Bäumen (begrenzte Zahl fürs Handy)
@@ -97,10 +99,10 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
       if (C.climb) { const fl = A.city.flat, rh = D * .44; C.climb({ x, z, c: Math.cos(ry), s: Math.sin(ry), hx: W / 2 + .1, hz: D / 2 + .1, y: y + H, f: fl ? null : (lx, lz) => Math.max(0, rh * (1 - Math.abs(lz) / (D / 2 + .1))) }); }   // Dach begehbar
       const zg = w.n === 3 && k % 4;   // Valdoria: Backsteinhäuser mit Sandsteinband, jedes vierte verputzt
       if (zg) { const st = tx('stone', 0xc8bca8, { s: .5, gain: 1.6 }); for (const [y0, hh, dd] of [[.35, .7, .16], [H * .55, .18, .12], [H - .12, .24, .2]]) hg.add(mk(G.box, st, 0, y0, 0, W + dd, hh, D + dd, false)); }
-      hg.add(mk(G.box, zg ? tx('brick', [0xff78c8, 0xc86cc0, 0xffa8c0][zg - 1], { s: .5, gain: 11, n: .8, e: 0x140a08, ei: 1 }) : A.city.flat ? tx('plaster', wc, { s: .4, gain: 2.5, n: 1, e: 0x6a4a2a, ei: .6 }) : tx('plaster', wc, { s: .45, gain: 1.7, n: .6, e: 0x3a3026, ei: 1 }), 0, H / 2, 0, W, H, D));
+      hg.add(mk(G.box, zg ? tx('brick', [0xff78c8, 0xc86cc0, 0xffa8c0][zg - 1], { s: .5, gain: 11, n: .8, e: 0x140a08, ei: 1 }) : w.n === 5 ? tx('coral', [0xff8a80, 0xffd0a0, 0xfff0f0, 0xc88cff, 0x90ffe0][k * 3 % 5], { s: .35, gain: 2.1, n: .6, e: 0x141c24, ei: 1 }) : A.city.flat ? tx('plaster', wc, { s: .4, gain: 2.5, n: 1, e: 0x6a4a2a, ei: .6 }) : tx('plaster', wc, { s: .45, gain: 1.7, n: .6, e: 0x3a3026, ei: 1 }), 0, H / 2, 0, W, H, D));
       if (A.city.beam) for (const bx of [-W / 2 + .15, 0, W / 2 - .15]) hg.add(mk(G.box, tx('wood', A.city.beam), bx, H / 2, D / 2 + .03, .24, H, .08, false));
       if (A.city.flat) {   // Lehmhaus: Flachdach mit Brüstung, manche mit Kuppel
-        const pm = tx('plaster', wc, { s: .4, gain: 2.5, n: 1, e: 0x6a4a2a, ei: .6 }); for (const [px, pz, lx, lz] of [[0, D / 2, W + .3, .3], [0, -D / 2, W + .3, .3], [W / 2, 0, .3, D], [-W / 2, 0, .3, D]]) hg.add(mk(G.box, pm, px, H + .3, pz, lx, .6, lz, false));
+        const pm = w.n === 5 ? tx('marble', 0xffe4ec, { s: .5, gain: 1.5, e: 0x101820, ei: 1 }) : tx('plaster', wc, { s: .4, gain: 2.5, n: 1, e: 0x6a4a2a, ei: .6 }); for (const [px, pz, lx, lz] of [[0, D / 2, W + .3, .3], [0, -D / 2, W + .3, .3], [W / 2, 0, .3, D], [-W / 2, 0, .3, D]]) hg.add(mk(G.box, pm, px, H + .3, pz, lx, .6, lz, false));
         if (k % 3 === 0) { hg.add(mk(G.cyl, pm, 0, H + .35, 0, 1.9, .7, 1.9, false)); hg.add(mk(G.sph, MAT(rc, { m: .5, r: .35 }), 0, H + .7, 0, 1.9, 1.7, 1.9, false)); }
         else if (k % 3 === 1) for (const sx of [-1.6, 1.6]) hg.add(mk(G.box, MAT(rc, { r: .9 }), sx, H + 1.1, 0, 1.4, .06, 1.6, false));   // Sonnentuch
       } else {
@@ -173,7 +175,7 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
       palm2: ['palme1', 'palme1'], coconut1: ['palme1', 'palme1'], coconut2: ['palme1', 'palme1'], cactus1: ['kaktus1', 'kaktus2'], cactus2: ['kaktus2', 'kaktus1'],
       creepy_tree1: ['kahl1', 'kahl2'], creepy_tree2: ['kahl2', 'kahl1'], birch1: ['laub5', 'laub4'], rock_big_1: ['fels1', 'fels2'], rock_big_2: ['fels2', 'moosfels1'], rock_big_3: ['fels1', 'moosfels1'], rock_big_B_gray_1: ['fels2', 'fels1'] }, nat = [], lt = C.natTint;
     for (let i = wz.length - 1; i >= 0; i--) { const q = wz[i], m = TR[q.k]; if (!m) continue; wz.splice(i, 1); const rock = /^rock/.test(q.k), o = { k: m[i % 2], x: q.x, y: q.y, z: q.z, ry: q.ry };
-      if (rock) { o.box = [q.h * 1.4, q.h]; o.mix = 0; } else { o.h = q.h; o.w = q.h * 1.05; if (m[2]) { o.tint = m[2]; o.mix = .9; } else if (/^kahl|^palme|^kaktus/.test(o.k)) o.mix = 0; else if (lt) o.tint = lt[i % lt.length]; }
+      if (rock) { o.box = [q.h * 1.4, q.h]; o.mix = 0; const f = FELS[w.n]; if (f && !w.mw) { o.k = f[0] + (1 + i % 2); o.tint = f[1]; o.tintAll = 1; } } else { o.h = q.h; o.w = q.h * 1.05; if (m[2]) { o.tint = m[2]; o.mix = .9; } else if (/^kahl|^palme|^kaktus/.test(o.k)) o.mix = 0; else if (lt) o.tint = lt[i % lt.length]; }
       nat.push(o); }
     if (nat.length) C.NAT.place(g, nat, C.natOpt || { glow: .06 }); }
   if (KK) { KK.place(g, wz, 'wz'); KK.place(g, kb, 'kb'); KK.place(g, kk); }

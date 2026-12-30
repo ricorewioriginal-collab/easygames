@@ -379,30 +379,33 @@
   },
   {
    "id": "rico-flap",
-   "title": "Rico Flap 3D",
-   "desc": "Der Flatter-Klassiker in moderner 3D-Optik: Rico im RicoReWi-Hoodie flattert durch die Lücken der Funktürme. 10 Level in 5 Welten (Stadt, Wald, Wüste, Eis, Neon-Nacht), bewegliche Türme, Noten für bis zu drei Sterne und ein Endlos-Modus mit Rekord. Touch, Tastatur, Maus und Gamecontroller; lokaler Spielstand und optionaler Google-Speicher.",
+   "title": "Flattersturm",
+   "desc": "Der Flatter-Klassiker komplett neu gebaut: Rico fliegt durch fünf 3D-Welten von der Morgenküste bis zur Neonstadt. Klassik mit einem Leben und Rekord, Reise mit 10 Etappen und 30 Sternen, Vogeljagd mit Schießen zwischen den Rohren, 5 fremden Vogelarten, 8 Power-ups, Leben und 5 Bossen. Dazu drei TikTok-LIVE-Spielarten, in denen Rico nur fliegt, solange Geschenke, Kommentare oder Likes kommen. Handy, PC, TV und Controller; optionaler Google-Spielstand.",
    "icon": "🐦",
-   "img": "rico-flap/card.svg",
-   "bg": "linear-gradient(145deg,#2a1356,#7b4bd1 55%,#ff9e6e)",
-   "glow": "rgba(200,245,90,.5)",
+   "img": "rico-flap/card.jpg",
+   "bg": "linear-gradient(145deg,#0f3a52,#1f6fa8 50%,#ffc53d)",
+   "glow": "rgba(255,197,61,.5)",
    "path": "rico-flap/",
    "modes": {},
    "multiplayer": false,
    "guide": {
-    "anleitung": "Rico Flap 3D ist der Flatter-Klassiker in 3D: Rico, ein kleiner Vogel im RicoReWi-Hoodie mit Kopfhörern, fliegt durch die Lücken zwischen Funktürmen. Jeder Druck lässt ihn kurz nach oben flattern, sonst sinkt er. Wer einen Turm oder den Boden berührt, muss das Level neu starten. Jedes Level hat eine feste Zahl an Türmen und endet mit dem Zielring; in den Lücken schweben Noten. Ein geschafftes Level gibt einen Stern, die Hälfte der Noten einen zweiten und alle Noten den dritten. 10 Level in fünf Welten werden schneller, die Lücken enger, und ab Level 4 bewegen sich die Türme auf und ab. Im Endlos-Modus zählt jeder Turm und jede Note einen Punkt, alle 15 Türme wechselt die Welt. Level, Sterne und Rekord werden lokal gespeichert, optional mit Google auf allen Geräten.",
+    "anleitung": "In Flattersturm fliegt Rico, der gelbe Vogel mit Kopfhörern und RicoReWi-Hoodie, durch die Lücken zwischen den Rohren. Jeder Druck ist ein Flügelschlag, sonst sinkt er. Klassik: ein Leben, jedes Rohr und jede Note zählt einen Punkt, alle 15 Rohre wechselt die Welt. Reise: 10 Etappen in fünf Welten mit bis zu drei Sternen. Vogeljagd: Du schießt zwischen den Rohren auf fremde Vögel, hast drei Leben, sammelst Power-ups und triffst in jeder vierten Welle auf einen Boss. TikTok LIVE: Rico fliegt nur, solange Kommentare, Geschenke, Likes oder Follows kommen; er steuert selbst, nur die Flugzeit kommt von den Zuschauern. Fortschritt und Rekorde werden lokal gespeichert, optional mit Google auf allen Geräten.",
     "steuerung": [
-     "Smartphone und Tablet: irgendwo auf den Bildschirm tippen.",
-     "PC: Leertaste, Pfeil hoch, W oder Mausklick; P oder Esc Pause, M Ton.",
-     "Controller: A, B, X, Y oder rechter Trigger zum Flattern, Start für Pause, Select Ton an/aus, Steuerkreuz und A in den Menüs."
+     "Smartphone und Tablet: tippen zum Flattern, in der Vogeljagd den roten Knopf unten rechts zum Schießen halten.",
+     "PC: Leertaste, W, Pfeil hoch oder Linksklick flattern; F, J, X, Pfeil rechts oder Rechtsklick schießen; P oder Esc Pause, M Ton.",
+     "TV-Fernbedienung: OK oder Pfeil hoch flattern, Pfeil rechts schießen, Zurück für Pause.",
+     "Controller: A, B oder Steuerkreuz hoch flattern; X, Y, RB oder RT schießen; Start Pause, Select Ton."
     ],
     "tipps": [
-     "Lieber oft und kurz flattern als selten und kräftig.",
-     "Bei beweglichen Türmen auf die Mitte der Lücke zielen, nicht auf die Kante.",
-     "Die Noten liegen genau in der Mitte der Lücke, sie zeigen dir also den sichersten Weg."
+     "Lieber oft und kurz flattern als selten.",
+     "Schau auf die nächste Lücke, nicht auf Rico.",
+     "In der Vogeljagd halten Rohre auch feindliche Schüsse auf.",
+     "Vier Treffer in Folge verdoppeln deine Punkte.",
+     "Wer nur flattern möchte, schaltet in den Einstellungen das automatische Schießen ein."
     ]
    },
-   "size": 87367,
-   "files": 8,
+   "size": 2254604,
+   "files": 42,
    "offline": true,
    "cloud": {
     "game": "rico-flap",
@@ -692,8 +695,8 @@
      "Heiltränke gibt es im Laden gegen Rissplitter."
     ]
    },
-   "size": 147783549,
-   "files": 948,
+   "size": 152176717,
+   "files": 951,
    "offline": true,
    "cloud": {
     "game": "zotik2",
