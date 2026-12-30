@@ -3710,8 +3710,9 @@ function castleSite(n){const c=CST[n];if(!c||!WLD||!WLD.mw||MP.on)return;const w
       for(let k=0;k<12&&ok;k++){const b=k/12*6.283;for(const r of [rad*.6,rad+1.4]){const px=x+Math.cos(b)*r,pz=z+Math.sin(b)*r;if(blocked(px,pz))ok=false;else mx=Math.max(mx,Math.abs(hgt(px,pz)-y0))}}
       if(!ok||mx>=sc||poi.some(p=>Math.hypot(p[0]-x,p[1]-z)<rad+1.8)||COL.some(q=>q.r>1.2&&Math.hypot(q.x-x,q.z-z)<q.r+rad+.5))continue;{const r2=Math.atan2(-x,cz0-z)+Math.PI,ex=x+Math.sin(r2)*(rad+3),ez=z+Math.cos(r2)*(rad+3);if(blocked(ex,ez)||blocked(x+Math.sin(r2)*(rad+5.5),z+Math.cos(r2)*(rad+5.5))||Math.abs(hgt(ex,ez)-y0)>1.2)continue}sc=mx;best=[x,z,y0]}}
   if(c.at)best=[c.at[0],c.at[1]-rad-.6,0];if(!best)return;const [x,z,y]=best,ry=c.at?0:Math.atan2(-x,cz0-z)+Math.PI,fx=Math.sin(ry),fz=Math.cos(ry);   // Tor zeigt zur Weltmitte; Notre-Dame: Hauptportal der Kathedrale
-  if(!c.at){KK.place(scene,[{k:c.k,x,y:y-.3,z,ry,s:c.s,tint:(CDR[n]||{}).tint}],'kb');addCol(x,z,rad);castleLook(n,c,x,y,z,ry,rad)}
-  const gx=x+fx*(rad+.6),gz=z+fz*(rad+.6),gy=hgt(gx,gz);if(!c.at)KK.place(scene,[{k:'wall_doorway',x:gx,y:gy-.05,z:gz,ry,s:.9},{k:'torch_mounted',x:gx+Math.cos(ry)*2.3+fx*.4,y:gy+2.4,z:gz-Math.sin(ry)*2.3+fz*.4,ry},{k:'torch_mounted',x:gx-Math.cos(ry)*2.3+fx*.4,y:gy+2.4,z:gz+Math.sin(ry)*2.3+fz*.4,ry}],'kb');
+  const KT=!c.at&&LOOKN[n]&&LOOKN[n].turm&&kitOf(n);   /* Turm aus dem Bausatz der Welt, Eingang schon dabei */
+  if(!c.at){if(KT){const a=new T.Group();a.position.set(x,y-.3,z);scene.add(a);KT.fit(a,'turm',{ry})}else{KK.place(scene,[{k:c.k,x,y:y-.3,z,ry,s:c.s,tint:(CDR[n]||{}).tint}],'kb');castleLook(n,c,x,y,z,ry,rad)}addCol(x,z,rad)}
+  const gx=x+fx*(rad+.6),gz=z+fz*(rad+.6),gy=hgt(gx,gz);if(!c.at&&!KT)KK.place(scene,[{k:'wall_doorway',x:gx,y:gy-.05,z:gz,ry,s:.9},{k:'torch_mounted',x:gx+Math.cos(ry)*2.3+fx*.4,y:gy+2.4,z:gz-Math.sin(ry)*2.3+fz*.4,ry},{k:'torch_mounted',x:gx-Math.cos(ry)*2.3+fx*.4,y:gy+2.4,z:gz+Math.sin(ry)*2.3+fz*.4,ry}],'kb');
   const pt=mk(G.box,M(c.col,{e:c.col,ei:1.3,t:1}),gx,gy+1.5,gz,2.4,3,.08,false);pt.rotation.y=ry;pt.material.transparent=true;pt.material.opacity=.55;scene.add(pt);scene.add(glow(c.col,5,gx+fx*.6,gy+1.4,gz+fz*.6,.5));
   if(!c.at)for(const s of [-1,1])addCol(gx+Math.cos(ry)*s*2.2,gz-Math.sin(ry)*s*2.2,.6);
   const ix=gx+fx*1.4,iz=gz+fz*1.4,done=()=>!!S.fl['cs'+n];

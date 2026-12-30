@@ -124,4 +124,4 @@ def klein(pfad):
 def schreiben(pfad):
     os.makedirs(os.path.dirname(pfad) or '.', exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=pfad, export_format='GLB', export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_active_vertex_color_when_no_material=True, export_texcoords=False, export_animations=False)
-    klein(pfad); print(pfad, os.path.getsize(pfad) // 1024, 'KB')
+    from packen import packen; klein(pfad); packen(pfad); print(pfad, os.path.getsize(pfad) // 1024, 'KB')

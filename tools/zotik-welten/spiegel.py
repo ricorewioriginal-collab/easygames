@@ -1,50 +1,6 @@
 """Bausatz für den Spiegelwald (Schneewittchen): schwarze Dornäste, Silberspiegel, rubinrote Äpfel, Nachtschloss mit Schieferhelmen.
    python3 tools/zotik-welten/spiegel.py [ziel.glb]   (pip install bpy)   Materialien: siehe weltkit.js, Tabelle spiegel."""
-from bausatz import *
-klein_ab(.4); rr = random.Random(21); RX = Matrix.Rotation(pi / 2, 4, 'X'); T3 = lambda x, y, z: Matrix.Translation((x, y, z)); RZ = lambda a: Matrix.Rotation(a, 4, 'Z'); KX = lambda a: Matrix.Rotation(a, 4, 'X'); KY = lambda a: Matrix.Rotation(a, 4, 'Y'); I4 = Matrix(); PO = lambda a, r, z: (cos(a) * r, sin(a) * r, z)
-def dornast(t, P, r0, r1, n=6, dornen=.5, M=I4, m='dorn'):
-    """Gewundener Ast mit Dornen"""
-    Q = [M @ Vector(p) for p in P]; k = len(Q); t.rohr([tuple(q) for q in Q], [r0 + (r1 - r0) * (i / (k - 1)) for i in range(k)], m, n)
-    for i in range(1, k - 1):
-        if rr.random() > dornen: continue
-        d = (Q[i + 1] - Q[i - 1]).normalized(); s = Vector((rr.uniform(-1, 1), rr.uniform(-1, 1), rr.uniform(-.2, 1))); s = (s - d * s.dot(d)).normalized(); r = r0 + (r1 - r0) * i / (k - 1); t.rohr([tuple(Q[i] + s * r * .6), tuple(Q[i] + s * (r + .1 + r * .9) + d * r * .5)], [r * .45 + .012, .002], m, 4)
-def ovalrahmen(t, M, w, h, b=.16, d=.18, n=28, glas='spiegel', ring='silber', zier=True):
-    """Ovaler Spiegel in der xz-Ebene, Mitte im Ursprung, Halbachsen w, h"""
-    v = []; f = []; PR = ((0, -.5), (.35, -1), (.8, -.7), (1, 0), (.8, .7), (.35, 1), (0, .5)); m = len(PR)
-    for i in range(n):
-        a = 2 * pi * i / n; k = 1 + (.12 if i % 2 else 0)
-        for q, y in PR: v.append((cos(a) * (w + b * q * k), y * d / 2, sin(a) * (h + b * q * k)))
-    for i in range(n):
-        j = (i + 1) % n
-        for q in range(m - 1): f.append((i * m + q, i * m + q + 1, j * m + q + 1, j * m + q))
-    t.add(v, f, ring, True, M); t.add([(cos(2 * pi * i / n) * w * 1.01, 0, sin(2 * pi * i / n) * h * 1.01) for i in range(n)], [tuple(range(n))], glas, False, M)
-    if zier:
-        krone(t, M @ T3(0, 0, h + b * .8), w * .34, ring)
-        for a in (.0, pi, -pi / 2): t.kugel(*(M @ Vector((cos(a) * (w + b * .8), -d * .3, sin(a) * (h + b * .8)))), b * .55, b * .4, b * .55, 'rubin', 8, 5)
-def krone(t, M, r, m='gold'):
-    t.dreh([(r * .8, 0), (r * .92, r * .12), (r * .84, r * .3)], m, 10, M, False)
-    for k in range(5): a = k * 2 * pi / 5 - pi / 2; t.dreh([(r * .17, 0), (r * .09, r * .5), (.001, r * (1.0 if k == 0 else .8))], m, 4, M @ T3(*PO(a, r * .84, r * .22))); t.kugel(*(M @ Vector(PO(a, r * .86, r * (1.25 if k == 0 else 1.05)))), r * .1, r * .1, r * .1, 'rubin', 5, 4)
-def rose(t, M, s, m='rubin'):
-    for k, (r, z, n) in enumerate(((1, 0, 5), (.68, .22, 4), (.36, .4, 3))):
-        for i in range(n): a = 2 * pi * i / n + k * .7; N = M @ RZ(a); t.add([(0, 0, z * s), (r * s * .55, -r * s * .5, (z + .3) * s), (r * s, 0, (z + .42) * s), (r * s * .55, r * s * .5, (z + .3) * s), (r * s * .5, 0, (z + .12) * s)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], m, True, N, 1 - .12 * k)
-def blatt(t, M, l, m='blatt'): t.add([(0, 0, 0), (l * .5, -l * .26, l * .1), (l, 0, 0), (l * .5, l * .26, l * .1), (l * .5, 0, -.02)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], m, False, M)
-def apfel(t, x, y, z, r, m='rubin'):
-    t.dreh([(.001, -.78 * r), (.4 * r, -.92 * r), (.85 * r, -.5 * r), (1.0 * r, .1 * r), (.8 * r, .68 * r), (.38 * r, .86 * r), (.001, .62 * r)], m, 10, T3(x, y, z)); t.rohr([(x, y, z + .6 * r), (x + .1 * r, y, z + 1.2 * r)], .07 * r, 'dorn', 4); blatt(t, T3(x + .06 * r, y, z + .95 * r) @ KY(-.3), .75 * r)
-def helm(t, x, y, z, r, h, n=8, M=I4):
-    """Schieferhelm mit geschwungenem Fuß, Silberspitze"""
-    N = M @ T3(x, y, z); t.dreh([(r * 1.28, -.12 * r), (r * 1.3, 0), (r * .98, h * .12), (r * .62, h * .36), (r * .3, h * .68), (.03 * r, h)], 'schiefer', n, N, False); t.dreh([(r * 1.14, -.3 * r), (r * 1.3, -.12 * r)], 'silber', n, N, False); t.rohr([tuple(N @ Vector((0, 0, h * .97))), tuple(N @ Vector((0, 0, h * 1.12)))], [.05 * r + .01, .004], 'silber', 5); t.kugel(*(N @ Vector((0, 0, h * 1.0))), .11 * r, .11 * r, .14 * r, 'silber', 6, 4)
-def spitz(w, z0, zs, n=4):
-    R = 2 * w; L = [(-w, z0), (-w, zs)] + [(w - R * cos(a), zs + R * sin(a)) for a in [pi / 3 * k / n for k in range(1, n + 1)]]; return L + [(-x, z) for x, z in L[-2::-1]]
-def fenster(t, M, w, z0, zs, m='glasv', b=.1, d=.14, n=4):
-    """Leuchtendes Spitzbogenfenster mit Rahmen, vor der Wand"""
-    A = spitz(w, z0, zs, n); B = spitz(w + b, z0 - b * .5, zs, n); k = len(A); v = [(x, y, z) for y in (0, -d) for x, z in A + B]
-    t.add(v, [q for i in range(k - 1) for q in ((2 * k + i, 3 * k + i, 3 * k + i + 1, 2 * k + i + 1), (k + i, k + i + 1, 3 * k + i + 1, 3 * k + i), (i, 2 * k + i, 2 * k + i + 1, i + 1))], 'silber', False, M); t.add([(x, -.03, z) for x, z in A], [tuple(range(k))], m, False, M); t.kasten(0, -d * .35, z0, w * .1, d * .4, (zs - z0) + w * 1.3, 'dunkel', .001, M)
-def turm(t, x, y, r, h, hh, n=10, fen=2):
-    """Schlanker Rundturm mit Gesims, Kragsteinen, Fenstern, Helm"""
-    N = T3(x, y, 0); t.dreh([(r * 1.16, -.5), (r * 1.14, .6), (r, 1.0), (r * .97, h - r * 1.3), (r * 1.16, h - r * .7), (r * 1.18, h)], 'nachtstein', n, N, False); [t.dreh([(r * .98, z), (r * 1.06, z + .1), (r * 1.06, z + .3), (r * .98, z + .4)], 'silberstein', n, N, False) for z in [h * .33, h * .66]]; helm(t, x, y, h + .2, r, hh, n)
-    for k in range(fen):
-        for a in (-pi / 2, -pi / 2 + 1.25 * (-1 if x < 0 else 1)): fenster(t, N @ RZ(a + pi / 2) @ T3(0, -r * .985, h * (.42 + .3 * k)), r * .17, 0, r * .55)
-
+from formen import *
 # ---------- Schloss der Königin (Mitte x 0, y 0; Fassade nach -y, Türme bei ±9/-7 und ±5/+6) ----------
 t = Teil('burg'); t.kasten(0, 0, -.5, 14.6, 10.6, 1.2, 'silberstein', .15); t.kasten(0, 0, .6, 14, 10, 11.0, 'nachtstein', .1); t.kasten(0, 0, 11.5, 14.8, 10.8, .5, 'silberstein', .12)
 for s in (-1, 1):
