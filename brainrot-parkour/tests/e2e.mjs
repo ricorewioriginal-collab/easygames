@@ -1,60 +1,52 @@
-// Brainrot Parkour – Browser-Test: Titel → Menü → Figurenwahl → Obby (laufen, springen, Checkpoint, Ziel) → Ergebnis;
-// Rennen, Pavimento Lava, Torre Infinita, Chi lo dice?, Handy mit Touch.
-// Start: Server im Repo-Ordner, dann node brainrot-parkour/tests/e2e.mjs [Screenshot-Ordner] [Basis-URL]
+// Brainrot Parkour – Browser-Test in drei Teilen (laufen nebeneinander): Weg durch Menü/Karte/Obby bis zur Freischaltung · alle freien
+// Modi und TikTok-Aktionen · Handy mit Touch. Start: Server im Repo-Ordner, dann
+// node brainrot-parkour/tests/e2e.mjs [Screenshot-Ordner] [Basis-URL]
 import { chromium } from 'playwright';
 const OUT = process.argv[2] || '', BASE = process.argv[3] || 'http://localhost:8766/';
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
-const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
-const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
-const ok = (c, m) => { if (!c) { errs.push('FAIL ' + m); console.log('FAIL', m); } else console.log('ok', m); };
-const shot = async (n, pg) => { if (OUT) await (pg || p).screenshot({ path: OUT + '/br-' + n + '.jpg', quality: 80 }); };
-await p.goto(BASE + 'brainrot-parkour/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload();
-await p.waitForSelector('#sTitle.on', { timeout: 20000 }); await p.waitForTimeout(1200); await shot('title');
-await p.keyboard.press('Enter'); await p.waitForSelector('#sMenu.on'); await p.waitForTimeout(800); await shot('menu'); ok(true, 'Menü');
-await p.click('[data-go="chars"]'); await p.waitForSelector('#sChars.on'); await p.waitForTimeout(2500);
-ok(await p.locator('.ccard').count() >= 12, 'Figuren: ' + await p.locator('.ccard').count());
-await p.click('.ccard[data-c="hippo"]'); await p.waitForTimeout(600); await shot('chars'); await p.click('#chOk'); ok(await p.evaluate(() => BRApp.SET.char) === 'hippo', 'Figur gewählt');
-await p.click('[data-go="obby"]'); await p.waitForSelector('#sWorld.on'); await shot('world');
-ok(await p.isDisabled('.wcard[data-w="1"]'), 'Welt 2 anfangs gesperrt');
-await p.click('#diffSeg .sg[data-v="bambini"]'); await p.click('#wdGo'); await p.waitForSelector('#sGame.on');
-await p.evaluate(() => BRApp.sim(3.4));
-const z0 = await p.evaluate(() => BRApp.G.me.z);
-await p.keyboard.down('KeyW'); await p.evaluate(() => BRApp.sim(.6)); await p.keyboard.down('Space'); await p.evaluate(() => BRApp.sim(.4)); await p.keyboard.up('Space'); await p.keyboard.up('KeyW');
-const z1 = await p.evaluate(() => BRApp.G.me.z); ok(z1 > z0 + 2, 'Tastatur läuft vorwärts (' + z0.toFixed(1) + ' → ' + z1.toFixed(1) + ')');
-await p.waitForTimeout(500); await shot('game');
-// Computer steuert die eigene Figur bis ins Ziel (prüft Checkpoints, Münzen, Ziel)
-await p.evaluate(() => { const G = BRApp.G, C = BRApp.C, r = C.rng(3); G.auto = setInterval(() => {}, 1000); const st = G.me; const orig = C.step; BRApp._step = orig; C.step = function (W, P, inp, dt, D) { if (P === st) inp = C.botInput(W, P, 2, r); return orig(W, P, inp, dt, D); }; });
-for (let i = 0; i < 30 && !(await p.evaluate(() => BRApp.G.me.cp >= 1)); i++) await p.evaluate(() => BRApp.sim(2)); ok(await p.evaluate(() => BRApp.G.me.cp >= 1), 'Checkpoint erreicht'); await p.waitForTimeout(400); await shot('checkpoint');
-await p.evaluate(() => { const G = BRApp.G; G.me.cp = G.W.cps[G.W.cps.length - 1].n; BRApp.C.respawn(G.W, G.me); G.me.wi = undefined; });
-for (let i = 0; i < 40 && !(await p.evaluate(() => !BRApp.G || BRApp.G.over)); i++) await p.evaluate(() => BRApp.sim(2));
-await p.waitForSelector('#sResult.on', { timeout: 10000 }); await p.waitForTimeout(500); await shot('result');
-ok(await p.evaluate(() => BRApp.ST.unlocked) === 2, 'Welt 2 freigeschaltet');
-ok(await p.evaluate(() => localStorage.getItem('brainrot-parkour-highscore') !== null), 'Highscore gespeichert');
-await p.evaluate(() => { BRApp.C.step = BRApp._step; });
-// Rennen
-await p.evaluate(() => BRApp.startRace(1, 'normale')); await p.evaluate(() => BRApp.sim(7)); await p.waitForTimeout(300);
-ok(await p.evaluate(() => BRApp.G.bots.length === 3 && BRApp.G.bots.some(b => b.P.z > 3 || Math.abs(b.P.x) > 3)), 'Rennen: Computer laufen'); ok(await p.locator('#hRank div').count() === 4, 'Rangliste'); await shot('race');
-// Pavimento Lava
-await p.evaluate(() => BRApp.startLava()); await p.evaluate(() => BRApp.sim(8)); await p.waitForTimeout(300);
-ok(await p.evaluate(() => BRApp.G.W.objs.some(o => o.kind === 'tile' && o.state > 0)), 'Lava: Fliesen bröckeln'); await shot('lava');
-await p.evaluate(() => { BRApp.G.me.y = -40; BRApp.sim(.2); }); ok(await p.evaluate(() => BRApp.G.me.out === true), 'Lava: Sturz = raus');
-// Torre Infinita
-await p.evaluate(() => BRApp.startTower()); await p.evaluate(() => BRApp.sim(3.4));
-await p.evaluate(() => { const G = BRApp.G, C = BRApp.C, r = C.rng(2), st = G.me, orig = BRApp._step; C.step = function (W, P, inp, dt, D) { if (P === st) inp = C.botInput(W, P, 2, r); return orig(W, P, inp, dt, D); }; });
-await p.evaluate(() => BRApp.sim(8)); await p.waitForTimeout(300); const h = await p.evaluate(() => BRApp.G ? BRApp.G.top : -1); ok(h > 3, 'Turm: klettert (' + (h || 0).toFixed(1) + ' m)'); await shot('tower');
-await p.evaluate(() => { BRApp.C.step = BRApp._step; if (BRApp.G) BRApp.G.sauce = BRApp.G.me.y + 2; BRApp.sim(.5); }); await p.waitForSelector('#sResult.on', { timeout: 10000 }); ok(true, 'Turm: Soße holt dich → Ergebnis');
-// Quiz
-await p.evaluate(() => BRApp.quizStart()); await p.waitForSelector('#sQuiz.on'); await p.waitForTimeout(800);
-const right = await p.evaluate(() => BRApp.Q.cur.right); await p.click(`.qo[data-c="${right}"]`); await p.waitForTimeout(300); ok(await p.evaluate(() => BRApp.Q.score) >= 10, 'Quiz: richtige Antwort zählt'); await shot('quiz');
-await p.click('#qBack'); await p.waitForSelector('#sMenu.on');
-// Handy
-const c2 = await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }); const m = await c2.newPage(); m.on('pageerror', e => errs.push('MOBIL ' + e.message));
-await m.goto(BASE + 'brainrot-parkour/index.html'); await m.waitForSelector('#sTitle.on', { timeout: 20000 }); await m.tap('#bPress', { force: true }); await m.waitForSelector('#sMenu.on'); await m.waitForTimeout(600); await shot('m-menu', m);
-await m.evaluate(() => { BRApp.startObby(0, 'bambini'); BRApp.sim(3.4); });
-ok(await m.isVisible('#tpad .tb-a'), 'Touch: SPRUNG sichtbar');
-const jb = await m.locator('#tpad .jb').boundingBox(), jx = jb.x + jb.width / 2, jy = jb.y + jb.height / 2; const mz0 = await m.evaluate(() => BRApp.G.me.z);
-await m.dispatchEvent('#tpad', 'pointerdown', { pointerId: 5, clientX: jx, clientY: jy, bubbles: true }); await m.dispatchEvent('#tpad', 'pointermove', { pointerId: 5, clientX: jx, clientY: jy - 60, bubbles: true }); await m.evaluate(() => BRApp.sim(.7));
-const ab = await m.locator('#tpad .tb-a').boundingBox(); await m.dispatchEvent('#tpad', 'pointerdown', { pointerId: 6, clientX: ab.x + ab.width / 2, clientY: ab.y + ab.height / 2, bubbles: true }); await m.evaluate(() => BRApp.sim(.15));
-ok(await m.evaluate(() => BRApp.G.me.y > .3 || !BRApp.G.me.ground), 'Touch: SPRUNG springt'); await m.dispatchEvent('#tpad', 'pointerup', { pointerId: 6, bubbles: true }); await m.dispatchEvent('#tpad', 'pointerup', { pointerId: 5, bubbles: true });
-ok(await m.evaluate(() => BRApp.G.me.z) > mz0 + 1.5, 'Touch: Joystick läuft'); await m.waitForTimeout(300); await shot('m-game', m);
-console.log(errs.join('\n') || 'no errors'); await b.close(); if (errs.length) process.exitCode = 1;
+const errs = [], ok = (c, m) => { console.log(c ? 'ok' : 'FAIL', m); if (!c) errs.push('FAIL ' + m); };
+async function page(opt) { const c = await b.newContext(Object.assign({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block' }, opt)), p = await c.newPage(); p.setDefaultTimeout(40000); p.on('pageerror', e => errs.push('PAGEERR ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 300)); }); p.shot = async n => { if (OUT) await p.screenshot({ path: OUT + '/br-' + n + '.jpg', type: 'jpeg', quality: 82 }); }; return p; }
+const URL_ = BASE + 'brainrot-parkour/index.html?lowfx';
+// Der Computer-Läufer steuert die eigene Figur
+const BOT = `(() => { const A = BRApp, C = A.C, r = C.rng(3), orig = C.step; A._step = orig; C.step = function (W, P, inp, dt, D) { if (A.G && P === A.G.me && A.G.W === W) { const m = A.G.mode; inp = m === 'lava' ? C.lavaBot(W, P, r) : m === 'giostra' ? C.giostraBot(W, P, 2, r) : C.botInput(W, P, 2, r); } return orig(W, P, inp, dt, D); }; })()`;
+const until = async (p, cond, n, sec) => { for (let i = 0; i < n; i++) { if (await p.evaluate(cond)) return true; await p.evaluate(s => BRApp.sim(s), sec || 3); } return p.evaluate(cond); };
+
+async function weg() {
+  const p = await page(); await p.goto(URL_); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('brainrot-parkour-stats', JSON.stringify({ coins: 70, unlocked: 2, wins: 3, best: { '0normale': 50 }, stars: { '0normale': 2 } })); }); await p.reload();
+  await p.waitForSelector('#sTitle.on'); await p.keyboard.press('Enter'); await p.waitForSelector('#sMenu.on'); await p.shot('menu');
+  ok(await p.evaluate(() => BRApp.ST.lv === 4 && BRApp.ST.coins === 70 && BRApp.ST.wins === 3), 'Alter Spielstand übernommen (Welt 2 offen, Münzen, Siege)');
+  await p.click('[data-go="chars"]'); await p.waitForSelector('#sChars.on'); ok(await p.locator('.ccard').count() === 30, '30 Figuren');
+  await p.click('.ccard[data-c="axolotl"]'); ok(await p.isDisabled('#chOk'), 'Gesperrte Figur nicht wählbar'); await p.click('#trails [data-t="funken"]'); ok(await p.evaluate(() => BRApp.SET.trail === 'funken' && BRApp.ST.spent === 50), 'Spur gekauft');
+  await p.click('#trails [data-t="sterne"]'); ok(await p.evaluate(() => BRApp.SET.trail === 'funken'), 'Zu wenig Münzen = kein Kauf');
+  await p.click('.ccard[data-c="hippo"]'); await p.click('#chOk'); ok(await p.evaluate(() => BRApp.SET.char) === 'hippo', 'Figur gewählt');
+  await p.click('[data-go="obby"]'); await p.waitForSelector('#sWorld.on'); ok(await p.isEnabled('.wcard[data-w="1"]') && await p.isDisabled('.wcard[data-w="2"]'), 'Welt 3 noch gesperrt'); await p.click('#wdBack');
+  await p.click('[data-go="viaggio"]'); await p.waitForSelector('#sMap.on'); ok(await p.locator('.node').count() === 32, 'Karte mit 32 Stationen'); await p.click('.node[data-l="0"]'); await p.click('#lvDiff .sg[data-v="bambini"]'); await p.click('#lvGo'); await p.waitForSelector('#sGame.on'); await p.evaluate(() => BRApp.sim(3.4));
+  const z0 = await p.evaluate(() => BRApp.G.me.z); await p.keyboard.down('KeyW'); await p.evaluate(() => BRApp.sim(.4)); await p.keyboard.down('Shift'); await p.evaluate(() => BRApp.sim(.15)); ok(await p.evaluate(() => BRApp.G.me.dcd > 0), 'Turbo per Umschalttaste'); await p.keyboard.up('Shift'); await p.keyboard.down('Space'); await p.evaluate(() => BRApp.sim(.3)); await p.keyboard.up('Space'); await p.keyboard.up('KeyW');
+  ok(await p.evaluate(() => BRApp.G.me.z) > z0 + 2, 'Tastatur läuft vorwärts'); await p.evaluate(() => { const G = BRApp.G, i = G.W.objs.find(o => o.type === 'brain'); G.me.x = i.x; G.me.z = i.z; G.me.y = i.y - .5; BRApp.sim(.05); }); ok(await p.evaluate(() => BRApp.G.me.brains === 1 && BRApp.ST.br['0-0'] === 1), 'Goldenes Gehirn gespeichert');
+  await p.evaluate(() => { BRApp.C.respawn(BRApp.G.W, BRApp.G.me); }); await p.evaluate(BOT); ok(await until(p, () => !BRApp.G || BRApp.G.over, 60), 'Parcours geschafft'); await p.waitForSelector('#sResult.on'); await p.shot('result');
+  ok(await p.evaluate(() => BRApp.ST.ls[0] >= 1), 'Sterne für die Station'); await p.click('#rsNext'); await p.waitForSelector('#ovLevel:not([hidden])'); ok(/Primo/.test(await p.textContent('#lvT')), 'Weiter zur nächsten Station'); await p.keyboard.press('Escape'); ok(await p.isVisible('#sMap'), 'Zurück zur Karte');
+  await p.evaluate(() => { BRApp.ST.lv = 7; BRApp.SET.diff = 'bambini'; BRApp.startLevel(7); BRApp.sim(3.3); }); ok(await p.evaluate(() => BRApp.G.mode === 'fuga' && BRApp.G.lives === 5), 'Finale: Fuga mit fünf Herzen'); await p.shot('fuga'); await p.evaluate(() => { BRApp.G.ch.s = -400; }); await until(p, () => !BRApp.G || BRApp.G.over, 50); await p.waitForSelector('#sResult.on');
+  ok(await p.evaluate(() => BRApp.ST.ls[7] >= 1 && BRApp.ST.lv === 8) && /Granchio/.test(await p.textContent('#rsBody')), 'Finale schaltet Welt 3 und Granchio Boombox frei'); ok(await p.evaluate(() => localStorage.getItem('brainrot-parkour-highscore') !== null), 'Highscore gespeichert');
+}
+async function modi() {
+  const p = await page(); await p.goto(URL_); await p.waitForSelector('#sTitle.on'); await p.keyboard.press('Enter'); await p.waitForSelector('#sMenu.on'); await p.evaluate(BOT); const ev = f => p.evaluate(f);
+  await ev(() => { BRApp.startRace(4, 'normale', null, { bots: 7 }); BRApp.sim(8); }); ok(await ev(() => BRApp.G.bots.length === 7 && BRApp.G.bots.some(b => Math.hypot(b.P.x, b.P.z) > 5)), 'Rennen: sieben Computer laufen'); ok(await p.locator('#hRank div').count() === 8, 'Rangliste'); ok(await until(p, () => !BRApp.G || BRApp.G.over, 60), 'Rennen endet'); await p.waitForSelector('#sResult.on'); ok(await p.locator('.podium .pd').count() === 4, 'Siegertreppchen');
+  for (const [m, f] of [['lava', 'startLava'], ['giostra', 'startGiostra']]) { await p.evaluate(f => { BRApp[f](6); BRApp.sim(9); }, f); ok(await ev(() => BRApp.G.bots.length === 5), m + ': fünf Gegner'); await ev(() => { BRApp.G.me.y = -40; BRApp.sim(.2); }); ok(await ev(() => BRApp.G.me.out === true), m + ': Sturz = raus'); ok(await until(p, () => !BRApp.G || BRApp.G.over, 20, 1), m + ' endet'); await p.waitForSelector('#sResult.on'); }
+  await ev(() => { BRApp.startTower(5); BRApp.sim(16); }); const h = await ev(() => BRApp.G ? BRApp.G.top : 99); ok(h > 3, 'Turm: klettert (' + h.toFixed(1) + ' m)'); await ev(() => { if (BRApp.G) { BRApp.G.me.shield = 0; BRApp.G.sauce = BRApp.G.me.y + 2; BRApp.sim(.3); } }); await p.waitForSelector('#sResult.on'); ok(true, 'Turm: Flut holt dich');
+  await ev(() => { BRApp.startObby(2, 'normale', { course: 9 }); BRApp.sim(4); BRApp.G.me.deaths = 3; BRApp.sim(.1); }); ok(await ev(() => BRApp.G.over), 'Endlos: drei Leben'); await p.waitForSelector('#sResult.on'); await ev(() => { BRApp.startObby(0, 'normale', { course: 7 }); BRApp.sim(3.5); }); ok(await ev(() => BRApp.G.daily > 20260000), 'Tagesstrecke');
+  // TikTok-Aktionen im Parcours und in der Scala
+  ok(await ev(() => { const A = EasyGamesStream.actions, run = id => A.find(a => a.id === id).run('Lina', { pic: '', handle: 'lina' }); EasyGamesStream.onEvent({ type: 'gift' }); return run('schild') && BRApp.G.me.shield === 1 && run('eis') && BRApp.G.me.shield === 0; }), 'Zuschauer: Schild wehrt einen Streich ab'); ok(await p.locator('.ta').count() >= 1, 'Einblendung mit Namen');
+  await ev(() => { BRApp.SET.sc.auto = false; BRApp.startScala({ live: true }); BRApp.sim(1.5); const A = EasyGamesStream.actions, hoch = A.find(a => a.id === 'hoch'); EasyGamesStream.onEvent({ type: 'gift', gift: 'Rose', count: 50 }); for (let i = 0; i < 5; i++) hoch.run('Lina', { pic: '' }); BRApp.sim(4); }); ok(await ev(() => Math.round(BRApp.G.sc.s)) === 50, 'Rose ×50 = genau 50 Stufen'); await ev(() => { BRApp.tt('ufo', 'Tim', 1); BRApp.sim(5); }); ok(await ev(() => BRApp.G.sc.wins === 0), 'Am Tor erst halten'); await ev(() => BRApp.sim(5)); ok(await ev(() => BRApp.G.sc.wins === 1), 'Sieg nach dem Halten'); await p.shot('live');
+  await ev(() => { BRApp.toMenu(); BRApp.startScala({ live: true, demo: true }); BRApp.sim(20); }); ok(await ev(() => BRApp.G.sc.fans.size > 3), 'Probelauf: Zuschauer schicken Geschenke'); await ev(() => { BRApp.toMenu(); BRApp.startScala({}); BRApp.sim(90); }); await p.waitForSelector('#sResult.on'); ok(/Stufe/.test(await p.textContent('#rsBody')), 'Scala allein: Zeit läuft ab');
+  await ev(() => BRApp.quizStart()); for (let i = 0; i < 3; i++) { await p.waitForFunction(n => BRApp.Q && BRApp.Q.n === n && !BRApp.Q.cur.done, i + 1); if (i === 2) { ok(await p.locator('.sil').count() === 1, 'Quiz: Schattenfrage'); await p.shot('quiz'); } await p.click(`.qo[data-c="${await ev(() => BRApp.Q.cur.right)}"]`); } ok(await ev(() => BRApp.Q.score) >= 30, 'Quiz: richtige Antworten zählen'); await p.click('#qBack'); await p.waitForSelector('#sMenu.on');
+}
+async function handy() {
+  const m = await page({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await m.goto(URL_); await m.waitForSelector('#sTitle.on'); await m.tap('#bPress', { force: true }); await m.waitForSelector('#sMenu.on'); await m.shot('m-menu');
+  for (const go of ['viaggio', 'scala', 'chars', 'race', 'help']) { await m.evaluate(g => document.querySelector(`[data-go="${g}"]`).click(), go); await m.waitForTimeout(150); ok(await m.evaluate(() => { const s = document.querySelector('.scr.on'); return s.scrollWidth <= innerWidth + 1; }), 'Hochkant passt: ' + go); await m.evaluate(() => BRApp.toMenu()); }
+  await m.evaluate(() => { BRApp.startObby(0, 'bambini', { course: 0 }); BRApp.sim(3.4); }); ok(await m.isVisible('#tpad .tb-a') && await m.isVisible('#tpad .tb-d'), 'Touch: SPRUNG und TURBO sichtbar');
+  const mid = async s => { const r = await m.locator(s).boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; }, ptr = (t, id, [x, y]) => m.dispatchEvent('#tpad', t, { pointerId: id, clientX: x, clientY: y, bubbles: true }), j = await mid('#tpad .jb'), z0 = await m.evaluate(() => BRApp.G.me.z);
+  await ptr('pointerdown', 5, j); await ptr('pointermove', 5, [j[0], j[1] - 60]); await m.evaluate(() => BRApp.sim(.6)); await ptr('pointerdown', 6, await mid('#tpad .tb-a')); await m.evaluate(() => BRApp.sim(.15)); ok(await m.evaluate(() => !BRApp.G.me.ground), 'Touch: SPRUNG springt'); ok(await m.evaluate(() => !BRApp.TS.d), 'SPRUNG löst keinen Turbo aus'); await ptr('pointerup', 6, j);
+  await ptr('pointerdown', 7, await mid('#tpad .tb-d')); await m.evaluate(() => BRApp.sim(.05)); ok(await m.evaluate(() => BRApp.G.me.dcd > 0), 'Touch: TURBO'); await ptr('pointerup', 7, j); await ptr('pointerup', 5, j); ok(await m.evaluate(() => BRApp.G.me.z) > z0 + 1.5, 'Touch: Joystick läuft'); await m.shot('m-game');
+}
+await Promise.all([weg, modi, handy].map(f => f().catch(e => { errs.push(f.name + ': ' + e.message.slice(0, 600)); })));
+const uniq = [...new Set(errs)]; console.log(uniq.slice(0, 20).join('\n') || 'no errors'); await b.close(); if (errs.length) process.exitCode = 1;

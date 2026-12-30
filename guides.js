@@ -658,16 +658,17 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "brainrot-parkour": {
-  "anleitung": "Brainrot Parkour ist ein verrückter 3D-Obby. Wähle eine von 18 eigenen Brainrot-Figuren – zum Beispiel Pinguino Spaghettino, Toastini Volantini, Llama Jetpacko, Hippo Ballerina, Polpo Cappuccino, Scheletro Cowboy, Espressino Gallinone, Cactopudel Skatini, Lasagnone Aviatore, Formaggino Topolone oder Lavatrice Bulldoggo. Jede ruft ihre italienischen Quatsch-Sprüche, dazu brüllt der Ansager Brainrot-Rufe (tiefe Männerstimme, Frauenstimme oder je Figur; Sprachausgabe und Untertitel abschaltbar). Im Obby läufst und springst du über Plattformen bis ins Ziel: Rote Soße und Abgründe schicken dich zum letzten 🚩 Checkpoint zurück, rot-weiße Drehbalken musst du überspringen, gelbe Polster schleudern dich hoch, braune Platten fallen kurz nach dem Betreten, Eis rutscht, Förderbänder schieben zurück und blaue Plattformen fahren hin und her. Sammle 🪙 Münzen, schaffe Bestzeiten und bis zu 3 Sterne – jede geschaffte Welt schaltet die nächste frei (Cucina Cosmica, Spiaggia Assurda, Galassia Gelato). Schwierigkeit: 🧸 Bambini (Doppelsprung, kürzere Lücken, Drehbalken schubsen nur – ideal für Kinder), 🙂 Normale und 🔥 Esperto. Minigames: 🏁 Brainrot-Rennen gegen drei Computer-Figuren, 🔥 Pavimento Lava (drei Fliesen-Etagen bröckeln weg – wer bleibt am längsten?), 🗼 Torre Infinita (immer höher, die Soße steigt), 🎤 Chi lo dice? (Spruch hören, Figur erraten) und 🌐 Online-Rennen: Alle laufen dieselbe Strecke auf ihrem eigenen Gerät und sehen sich gegenseitig – Beitritt per Code, Link oder QR-Code von überall.",
+  "anleitung": "Brainrot Parkour ist ein verrückter 3D-Obby. Re Polpettone hat die goldenen Gehirne geklaut, und du jagst ihn mit einer von 30 eigenen Brainrot-Figuren durch acht Welten. 🗺️ Il Grande Viaggio führt dich über eine Weltkarte mit 32 Stationen: Parcours, Sonderaufgaben und die Flucht vor dem Boss. Pendelkugeln, Pressen, Laser, Drehbalken, bröckelnde Platten und Eis stehen im Weg, Trampoline, Turbo-Bänder, Kanonen und Röhren helfen. Fällst du, geht es am letzten 🚩 Checkpoint weiter. 🧠 Goldene Gehirne schalten Figuren frei, 🪙 Münzen kaufen Spuren. Frei wählbar sind 🏃 Obby (mit Tagesstrecke und Endlos), 🏁 Rennen, 👹 Fuga, 🔥 Pavimento Lava, 🗼 Torre Infinita, 🎠 Giostra Pazza, 🎤 Chi lo dice? und 🌐 Online-Rennen per Code, Link oder QR-Code. In der 😇 Scala Paradiso kletterst du die Himmelstreppe allein gegen die Zeit hoch, oder deine TikTok-Zuschauer schieben dich mit Geschenken, Likes und Kommentaren hoch und runter. Schwierigkeit: 🧸 Bambini, 🙂 Normale und 🔥 Esperto.",
   "steuerung": [
-   "Tastatur & Maus: WASD/Pfeile laufen, Leertaste oder K springen, Maus ziehen oder Q/E dreht die Kamera, Mausrad zoomt, Esc Pause.",
-   "Touch: links der Joystick zum Laufen, rechts SPRUNG, KAMERA dreht hinter die Figur, rechts wischen dreht die Kamera.",
-   "Gamecontroller: linker Stick laufen, A springen, rechter Stick oder LB/RB Kamera, Start Pause."
+   "Tastatur & Maus: WASD/Pfeile laufen, Leertaste springen, Umschalt oder J Turbo, Maus ziehen oder Q/E dreht die Kamera, Esc Pause.",
+   "Touch: links der Joystick, rechts SPRUNG, TURBO und KAMERA, rechts wischen dreht die Kamera.",
+   "Gamecontroller: linker Stick laufen, A springen, X oder RT Turbo, rechter Stick Kamera, Start Pause."
   ],
   "tipps": [
    "Kurz tippen = kleiner Sprung, länger halten = großer Sprung.",
-   "Über Drehbalken springst du am besten, kurz bevor der Balken bei dir ist.",
-   "Bei Pavimento Lava immer in Bewegung bleiben – stehen bleiben lässt die Fliese bröckeln."
+   "Alle Fallen haben einen festen Takt: kurz zuschauen, dann loslaufen.",
+   "Der Turbo hilft über weite Lücken und bringt in Fuga Abstand.",
+   "Der 🧪 Probelauf zeigt die Himmelstreppe mit erfundenen Zuschauern, ganz ohne LIVE."
   ]
  },
  "groove-arena": {

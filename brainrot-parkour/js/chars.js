@@ -528,5 +528,7 @@
     if (rig.glow) rig.glow.material.opacity = .18 + Math.sin(t * 9) * .05;
     if (rig.steam) rig.steam.forEach((s, i) => { const k = (t * .6 + i / 3) % 1, b = rig.steamAt || [.42, 1.62, 0]; s.position.set(b[0] + Math.sin(k * 6 + i) * .08, b[1] + k * .5, b[2] + Math.cos(k * 5 + i) * .06); s.scale.setScalar(.6 + k * 1.4); s.material.opacity = .45 * (1 - k); });
   }
-  window.BRChars = { LIST, build, animate, byId: id => LIST.find(c => c.id === id) || LIST[0] };
+  // Baukasten für weitere Figuren (chars2.js)
+  const kit = { T, V, PI, M, B, LIST, tex, bump, noiseB, speck, mesh, at, lathe, sph, cyl, roundRect, extrude, taperTube, curve, eye, eyes, mouth, sneaker, leg, setSeed: v => { seed = v; }, rnd };
+  window.BRChars = { kit, LIST, build, animate, byId: id => LIST.find(c => c.id === id) || LIST[0] };
 })();
