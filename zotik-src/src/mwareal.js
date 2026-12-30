@@ -86,7 +86,7 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
     if (e < 4.6 && A.wz && nwz < maxWz && R2() < .75) { const [k, hh] = A.wz[R2() * A.wz.length | 0]; wz.push({ k, x, y: h(x, z) - .1, z, ry: R2() * 6.28, h: hh * (.8 + R2() * .4) }); nwz++; continue; }
     const kind = A.wall[R2() * A.wall.length | 0]; wallList.push([x, z, kind, 1 + R2() * .7, R2() * 6.3, 1]); }
   // Stadt: statt Waldwand geschlossene Häuserzeilen, Giebel zur Gasse, dahinter Dächer als Silhouette
-  if (A.city) { const T = C.T, acc = [], tx = (t, c, o) => C.TX.tri(t, c, o || { s: .5, gain: 1.5 }), win = MAT(0xffd890, { e: 0xffb050, ei: 1.3 });
+  if (A.city) { const T = C.T, KB = C.stadt, HL = {}, acc = [], tx = (t, c, o) => C.TX.tri(t, c, o || { s: .5, gain: 1.5 }), win = MAT(0xffd890, { e: 0xffb050, ei: 1.3 });
     for (let j = 0; j < M.N; j += 1.6) for (let i = 0; i < M.N; i += 1.6) { let x = M.X0 + i * M.ST, z = M.Z0 + j * M.ST; const e = M.E(x, z);
       if (!((e > 3 && e < 4.6) || (e > 9.5 && e < 11.5)) || Math.hypot(x, z - 12) < 16 || acc.some(q => Math.hypot(q[0] - x, q[1] - z) < 6.3)) continue;
       if (e < 4.6) { const ax = M.E(x + 1, z) - M.E(x - 1, z), az = M.E(x, z + 1) - M.E(x, z - 1), L = Math.hypot(ax, az); if (L > .2) { const t = (3.95 - e) / Math.max(.3, L / 2); x += ax / L * t; z += az / L * t; } }   // Hausfront genau an die Gassenkante (keine Lücke vor der Sperre)
@@ -97,6 +97,7 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
         b.house(x, z, W, D, 4, A.city.walls[k % A.city.walls.length], A.city.roofs[(k >> 1) % A.city.roofs.length], ry, { ar: 1, sty: A.city.sty || (A.city.flat ? 4 : A.city.slate ? 3 : 1), chest: k % 6 === 1 ? { id: 'ah' + (w.n || 0) + '_' + k, reward: { shards: 20 + (w.n || 1) * 2, potions: 1 } } : null }); continue; }
       const wc = A.city.walls[k % A.city.walls.length], rc = A.city.roofs[(k >> 1) % A.city.roofs.length], hg = new T.Group(); hg.position.set(x, y, z); hg.rotation.y = ry; g.add(hg);
       if (C.climb) { const fl = A.city.flat, rh = D * .44; C.climb({ x, z, c: Math.cos(ry), s: Math.sin(ry), hx: W / 2 + .1, hz: D / 2 + .1, y: y + H, f: fl ? null : (lx, lz) => Math.max(0, rh * (1 - Math.abs(lz) / (D / 2 + .1))) }); }   // Dach begehbar
+      if (KB) { const n = KB.haus[k * 5 % KB.haus.length]; (HL[n] = HL[n] || []).push([x, y, z, 1, ry]); continue; }   /* Märchenstadt: Häuser aus dem Bausatz */
       const n8 = q => tx('stone', [0xb8a4d4, 0x9a8ccc, 0xc8a4bc][q % 3], { s: .4, gain: 1.9, n: .8, e: 0x181030, ei: 1 });   // Noctaris: Bruchstein in Flieder und Altrosa
       const zg = w.n === 3 && k % 4;   // Valdoria: Backsteinhäuser mit Sandsteinband, jedes vierte verputzt
       if (zg) { const st = tx('stone', 0xc8bca8, { s: .5, gain: 1.6 }); for (const [y0, hh, dd] of [[.35, .7, .16], [H * .55, .18, .12], [H - .12, .24, .2]]) hg.add(mk(G.box, st, 0, y0, 0, W + dd, hh, D + dd, false)); }
@@ -115,11 +116,12 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
     const gw = []; for (let j = 0; j < M.N; j += .8) for (let i = 0; i < M.N; i += .8) { const x = M.X0 + i * M.ST, z = M.Z0 + j * M.ST, e = M.E(x, z);
       if (e < 1.25 || e > 1.85 || acc.some(q => Math.hypot(q[0] - x, q[1] - z) < 4.9) || gw.some(q => Math.hypot(q[0] - x, q[1] - z) < 2.1)) continue;
       if ((A.bridges || []).some(q => segD(x, z, q[0], q[1], q[2], q[3])[0] < 4)) continue; gw.push([x, z]); }
+    if (KB) for (const n in HL) KB.kit.viele(g, n, HL[n]); const ML = KB && KB.mauer ? [] : null;
     if (gw.length) { const im = new T.InstancedMesh(G.box, tx('stone', A.city.walls[0], { s: .5, gain: 1.6, n: .6 }), gw.length), o = new T.Object3D();
       gw.forEach(([x, z], k) => { const gx = M.E(x + 1, z) - M.E(x - 1, z), gz = M.E(x, z + 1) - M.E(x, z - 1), H = 1.7 + (k * 5 % 3) * .15;
-        const ry = Math.atan2(-gx, -gz); o.position.set(x, h(x, z) - .3 + H / 2, z); o.rotation.set(0, ry, 0); o.scale.set(2.7, H, .8); o.updateMatrix(); im.setMatrixAt(k, o.matrix);
+        const ry = Math.atan2(-gx, -gz); o.position.set(x, h(x, z) - .3 + H / 2, z); o.rotation.set(0, ry, 0); o.scale.set(2.7, H, .8); o.updateMatrix(); im.setMatrixAt(k, o.matrix); if (ML) ML.push([x, h(x, z), z, 1, ry]);
         if (C.climb) C.climb({ x, z, c: Math.cos(ry), s: Math.sin(ry), hx: 1.35, hz: .45, y: h(x, z) - .3 + H }); });
-      im.castShadow = im.receiveShadow = true; g.add(im); }
+      im.castShadow = im.receiveShadow = true; if (ML) KB.kit.viele(g, KB.mauer, ML); else g.add(im); }
   }
   // Hecken: geschnittene Heckenwand an jeder Gasse (Instanzen), Irrgarten mit festen Heckenwänden
   if (A.hedge) { const T = C.T, acc = [], hm = C.TX.tri('grass', A.hedge, { s: .6, gain: 2 });
@@ -174,10 +176,11 @@ export function arealDress({ C, w, b, g, h, M, R2, blk, busy, roadD, wallList, T
   /* Bäume und Felsen der Waldwand als echte Modelle (models/ph) statt Zeichentrick-Bäumen */
   if (C.NAT) { const TR = { ancient_tree_1: ['laub1', 'laub2'], garden_tree_green: ['laub4', 'laub5'], garden_tree_pink: ['laub2', 'laub5', 0xf0a0c0], ancient_tree_pink_1: ['laub1', 'laub2', 0xf0a0c0], garden_tree_yellow: ['laub5', 'laub2', 0xecb42e], ancient_tree_yellow_1: ['laub1', 'laub4', 0xecb42e],
       palm2: ['palme1', 'palme1'], coconut1: ['palme1', 'palme1'], coconut2: ['palme1', 'palme1'], cactus1: ['kaktus1', 'kaktus2'], cactus2: ['kaktus2', 'kaktus1'],
-      creepy_tree1: ['kahl1', 'kahl2'], creepy_tree2: ['kahl2', 'kahl1'], birch1: ['laub5', 'laub4'], rock_big_1: ['fels1', 'fels2'], rock_big_2: ['fels2', 'moosfels1'], rock_big_3: ['fels1', 'moosfels1'], rock_big_B_gray_1: ['fels2', 'fels1'] }, nat = [], lt = C.natTint;
-    for (let i = wz.length - 1; i >= 0; i--) { const q = wz[i], m = TR[q.k]; if (!m) continue; wz.splice(i, 1); const rock = /^rock/.test(q.k), o = { k: m[i % 2], x: q.x, y: q.y, z: q.z, ry: q.ry };
+      creepy_tree1: ['kahl1', 'kahl2'], creepy_tree2: ['kahl2', 'kahl1'], birch1: ['laub5', 'laub4'], rock_big_1: ['fels1', 'fels2'], rock_big_2: ['fels2', 'moosfels1'], rock_big_3: ['fels1', 'moosfels1'], rock_big_B_gray_1: ['fels2', 'fels1'] }, nat = [], lt = C.natTint, BR = C.brocken, bl = {};
+    for (let i = wz.length - 1; i >= 0; i--) { const q = wz[i], m = TR[q.k]; if (!m) continue; wz.splice(i, 1); const rock = /^rock/.test(q.k); if (rock && BR) { const e = BR.k[i % BR.k.length]; (bl[e[0]] = bl[e[0]] || []).push([q.x, q.y, q.z, q.h * e[1], q.ry]); continue; } const o = { k: m[i % 2], x: q.x, y: q.y, z: q.z, ry: q.ry };
       if (rock) { o.box = [q.h * 1.4, q.h]; o.mix = 0; const f = C.fels || FELS[w.n]; if (f && !w.mw) { o.k = f[0] + (1 + i % 2); o.tint = f[1]; o.tintAll = 1; } } else { o.h = q.h; o.w = q.h * 1.05; if (m[2]) { o.tint = m[2]; o.mix = .9; } else if (/^kahl|^palme|^kaktus/.test(o.k)) o.mix = 0; else if (lt) o.tint = lt[i % lt.length]; }
       nat.push(o); }
+    for (const n in bl) BR.kit.viele(g, n, bl[n]);
     if (nat.length) C.NAT.place(g, nat, C.natOpt || { glow: .06 }); }
   if (KK) { KK.place(g, wz, 'wz'); KK.place(g, kb, 'kb'); KK.place(g, kk); }
   return wz.length + kb.length + kk.length;
