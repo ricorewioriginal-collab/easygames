@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "a1a74bdcb1b7",
- "generated": "2026-12-30T06:01:53+00:00",
- "commit": "908bec574a3ca7a6394797fe109b69f579f9eedc",
+ "version": "8d6a1fe9e758",
+ "generated": "2026-12-30T06:08:54+00:00",
+ "commit": "333b8d8642806823f2b22af1d758d23cf6252734",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -11573,8 +11573,8 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 112060,
-   "h": "e6893775c4f5342be747cb974c0cb7b57edf18c0b1bdd8c462f0760e4497ded8"
+   "s": 112015,
+   "h": "13f0954ec2826c20ff354ab7d4a4e38e444ce682b5dc2a2b1987c3e939e070b1"
   },
   {
    "p": "bunte-insel/js/accessoires.js",
@@ -11658,8 +11658,8 @@
   },
   {
    "p": "bunte-insel/js/bunte-insel.min.js",
-   "s": 1999431,
-   "h": "8d5af8399fa909f12ca251e750e5700d5683ee7cc73caf9e5eb5f4d58197376b"
+   "s": 1999422,
+   "h": "7469feb6e7c9f3a643051fa7a4a7b7b4018672debc649fd175d1a719cf37bbd2"
   },
   {
    "p": "bunte-insel/js/camp.js",
@@ -11763,8 +11763,8 @@
   },
   {
    "p": "bunte-insel/js/gaeste.js",
-   "s": 18100,
-   "h": "0035975cfe68ff5d3d7c3d191ba913e67575f6f840e2531db847964927b4876b"
+   "s": 18091,
+   "h": "24217282e114487e997bb7353f5f882dac5e8da2e2757779a5d69d46d026ac5b"
   },
   {
    "p": "bunte-insel/js/gamepad.js",
@@ -12388,8 +12388,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3068,
-   "h": "0102fd865f76bc97c6f5ed88951ba2772ac1e4e50811e9fff0b50f2b4b36c664"
+   "s": 3072,
+   "h": "ece25672555db10f134a115e0cc7b6f4c35914ff60721a0733da40df34c3559a"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -14474,7 +14474,7 @@
   {
    "p": "easyclash/js/roster.js",
    "s": 20034,
-   "h": "9e4739b5a19e7da5769ccc6d66b69c140264ad9c253474a0960edbba7f985a32"
+   "h": "cf42049bfc88c9d5ab8d6ebf265248dc7abab4677dd8c957aa7e3f5653bbe8a2"
   },
   {
    "p": "easyclash/js/scene.js",
@@ -15693,8 +15693,8 @@
   },
   {
    "p": "games.js",
-   "s": 55655,
-   "h": "ef358840596e57584b9f44821433fcac8c1727c4dd0cd575d3386ee6cf1ed7d9"
+   "s": 55699,
+   "h": "5ea8b05db19c2e8c807841e0df2a6bb4515eb4582f391582cbf5de0b4fef2494"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -15773,8 +15773,8 @@
   },
   {
    "p": "guides.js",
-   "s": 167864,
-   "h": "fb278fe00afe036197bcebbdb28d8ae8dfbf9774c84360dc289a7cc68bc7eb63"
+   "s": 167929,
+   "h": "b55b3b2ff9e57f0566b0793aa73c51a992848d65145056334b94be89b3a212a4"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -15944,7 +15944,7 @@
   {
    "p": "guides/easyclash.json",
    "s": 18397,
-   "h": "390b97464a0f8994626a518a3805282f29b197c7cf338bc04872400d80e36fdb"
+   "h": "78d272d6804fee18a1626f33d464de86c38d0124747ad7552c572681d2eebf6e"
   },
   {
    "p": "guides/fabelkick.json",
@@ -16138,8 +16138,8 @@
   },
   {
    "p": "guides/spinwelten.json",
-   "s": 34782,
-   "h": "664fbd67fe34a3ce5de76b60cbe87601928695efceb08fd368cd4efb94fefd23"
+   "s": 35889,
+   "h": "24af232c22139b9b8f02d7e216340b0dfabc5a1f81e3d6f6b31ecc09b63d3c21"
   },
   {
    "p": "guides/taschi.json",
@@ -31642,14 +31642,14 @@
    "h": "639e8258d5b2c5fc74d7f54eba0eb9a5ed6ebbe6a17d2375d05f697557a01331"
   },
   {
-   "p": "spinwelten/card.svg",
-   "s": 3970,
-   "h": "b14feadf1fbda03dd3a9f961078d5fdfb44cac0204b431d7b3c25ea97d2c3f5d"
+   "p": "spinwelten/card.jpg",
+   "s": 56492,
+   "h": "7e28d860d032933a4f29501beaf099b3ecb16d99dd1e0aa18e767db4f0620716"
   },
   {
    "p": "spinwelten/css/app.css",
-   "s": 29683,
-   "h": "d93c650318cdce4559a227ce5bef0d2ce0ab14c9442cd02583c70e123d92eb2f"
+   "s": 41770,
+   "h": "6069f03728b464c8772af97b9bcb76f87040a24e5c36c6d31cd6d2a59510fe71"
   },
   {
    "p": "spinwelten/css/minigames.css",
@@ -31658,238 +31658,233 @@
   },
   {
    "p": "spinwelten/index.html",
-   "s": 6466,
-   "h": "071df66cf9b9332d698d52359b6576bfb63cbf0dd8abf8995c08203c895b0a43"
+   "s": 6080,
+   "h": "a054f83339dc5e71bcf5efade2d2f230df80689b693ec94573a6a725bc07298c"
+  },
+  {
+   "p": "spinwelten/js/art/buildings.js",
+   "s": 29898,
+   "h": "ca34f3b93cc43fd0f2f86fb4e53c25b9501b8fa104ed7f658e174d03e7d00bc7"
+  },
+  {
+   "p": "spinwelten/js/art/machine.js",
+   "s": 7043,
+   "h": "7f72da2538b8b00ad851409636db872198e9f4c81cd01de303f82cf55088d4e6"
+  },
+  {
+   "p": "spinwelten/js/art/paint.js",
+   "s": 5578,
+   "h": "99046e89224ebfe5f88728e64454921ff472f4d74dcc78503a7287bfad4aed3f"
+  },
+  {
+   "p": "spinwelten/js/art/pets.js",
+   "s": 12906,
+   "h": "b5c255d78df33d8e4845391d31235d509365cab06593f9889214ec0ad9085ebb"
+  },
+  {
+   "p": "spinwelten/js/art/scene.js",
+   "s": 37985,
+   "h": "bcbf4f4ac70d9e75e84f83d1fff8268d2c50f3ca0b6543f74d836782656707e9"
+  },
+  {
+   "p": "spinwelten/js/art/symbols.js",
+   "s": 27115,
+   "h": "d8b334f5a4cbe00f184144b721edbdbe2c3f213d1b4e3346a299696698e65027"
   },
   {
    "p": "spinwelten/js/audio.js",
    "s": 6404,
-   "h": "15ee34524c9fdfbc6125a6a54855b7ff2774f8da98acc23fe79712b852559c97"
+   "h": "39384389cb61817cbbe6c7a85754f8ddf5a43d944f1c65b67c74965b32d4a8b8"
   },
   {
    "p": "spinwelten/js/boot.js",
-   "s": 4331,
-   "h": "3f6cfb2c286a269a9e29e1f4b331f559f6718da96fffb9910253216fb643170e"
+   "s": 3694,
+   "h": "197751466866c837bcd6caf6e8fef0f3ee3f95623e02fec55f2b4864d257414e"
   },
   {
    "p": "spinwelten/js/core/clock.js",
    "s": 2313,
-   "h": "c20cff279981da8a76a4d4324e83a608f5617ae756e1d5d96bf2c9b953356fb9"
+   "h": "20ca2c8a90bfdf8983c495983a86c7f8a70ef3f9fbfbcaf81d788faa56ee39fd"
   },
   {
    "p": "spinwelten/js/core/economy.js",
    "s": 7751,
-   "h": "6e34e6ecb776ded200b7b97507ccc843f5061013c023c0d643cf000d4a3ec325"
+   "h": "5a23e57c624db954bd3776ecbbc18557e7e953c596753ef18352a88ae6f399de"
   },
   {
    "p": "spinwelten/js/core/rng.js",
    "s": 2661,
-   "h": "c12ff0920d1c7eed57429e55a32f601cc9ef47fad8b7d4030320852ee9a45144"
+   "h": "7be6694a110c53904109f5530bafb38f4774e524427aa2c925cc81dc6d595ec2"
   },
   {
    "p": "spinwelten/js/core/save.js",
    "s": 7992,
-   "h": "56006791b60f5d6612663078066b33efe5eaa9d9267096a2fb678d49736197d7"
+   "h": "8ddab6fbee4407796cb89a3441cba0a8dd177b7eea1fbccf135f5f41584cfdc0"
   },
   {
    "p": "spinwelten/js/data/achievements.js",
    "s": 13508,
-   "h": "2450c4009c94e7bc1a4688e487baca2b39f4ec7599e7db64992603be258c2a5c"
+   "h": "b99cb587877dfe0e9f436ec5d4e8d30372b6fd9977dbb662c2d2b53ebf18e708"
   },
   {
    "p": "spinwelten/js/data/bots.js",
-   "s": 5744,
-   "h": "fdb331dcb63cc6f9a34babff32a4098dfa0a8307bf615cb707532e1e94b68096"
+   "s": 5743,
+   "h": "a1a751fcddbc504dbc2b970c2b7dce3234ef7dd0c956d45eb47a1c31adc121ac"
   },
   {
    "p": "spinwelten/js/data/cards.js",
-   "s": 47475,
-   "h": "a0e19c2d603f38f9fc7e2686930335d74089e4834dc32b9aa36d4507de62e9e7"
+   "s": 47477,
+   "h": "6e113e8eda1454e9b0108c7bd7e8661c31765b6375ddd9551cbc64a9c08eacc7"
   },
   {
    "p": "spinwelten/js/data/companions.js",
-   "s": 3733,
-   "h": "0f523f65c7a1e924a932d63181471963c37f96a707281de1a876e23b10c77986"
+   "s": 3736,
+   "h": "fba4404e5efe23cd6cb209944cea2cae9f26d3918971ac5f3854ac2d4551946c"
   },
   {
    "p": "spinwelten/js/data/events.js",
    "s": 6763,
-   "h": "774d50e586518d393589b9684b7f0a1646c7ce0afb4135e3570cd16b939c9641"
+   "h": "ea6407842d0fbe0fe6f2b96c8dfc8f8bff28c4d3845292dbe6c6899e2d8b4fca"
   },
   {
    "p": "spinwelten/js/data/quests.js",
-   "s": 22060,
-   "h": "9c7168602bf759fa0e62cde3d92486782014a61833dc0dc3d8947bd77338955d"
+   "s": 22063,
+   "h": "e0fa3a56739d1ac89f02f866e48535a5630164580b02f6494ee85f529e65f3df"
   },
   {
    "p": "spinwelten/js/data/reels.js",
-   "s": 4159,
-   "h": "263a4c19247291e3ef4b7629b4a1700bfb4b8f1e9b06b9cbe56ac68e0f601c45"
+   "s": 4155,
+   "h": "0a70e60ac56372d6fa13d35568505a8ef0caa16dae64451905b40efb9ce6b65d"
   },
   {
    "p": "spinwelten/js/data/story.js",
-   "s": 3820,
-   "h": "91dad2f95d9c92bf6f2be437dbe23e085b95d04385a4e245f14858cb1bc91d1c"
+   "s": 3822,
+   "h": "6f538a2446576d0e945201b2e267c06c336213461d58e11d4d20357080f0d8ea"
   },
   {
    "p": "spinwelten/js/data/worlds.js",
-   "s": 80025,
-   "h": "1f1996bdd744832bf6838b6e1ca58555b851a7854a19b8084d273c28d02f0b14"
+   "s": 80028,
+   "h": "a98260a4bdb1201a7aad73c9f9908f70be4b830f6382ca4403bc610e24372daf"
   },
   {
    "p": "spinwelten/js/game/attacks.js",
-   "s": 2674,
-   "h": "52154a022dc4791d11ce4dce1141f599f096dab9684fefa3833e0ba108b5857d"
+   "s": 2677,
+   "h": "39f1391c070f877bdbbea36496dc5d5653dbf238f7a78827c89d86c1a5e74fb8"
   },
   {
    "p": "spinwelten/js/game/bots.js",
    "s": 7178,
-   "h": "1a5064c32c5d88fe1580fcb23e3fd97cf2d9eb334b3ae93a5538062f868cb129"
+   "h": "22fcdc11035e60aeb51460757c8546804a2241f7254fe46d32dc522647325898"
   },
   {
    "p": "spinwelten/js/game/campaigns.js",
-   "s": 7520,
-   "h": "c943092d154f3cea61dd037c9b7d7b9f76c9353ee706c274af3fa334bba8e72c"
+   "s": 7522,
+   "h": "8355db37781c89ae9f7609f70cc6e938064de6427cefa61b8b51255afad24662"
   },
   {
    "p": "spinwelten/js/game/collectibles.js",
    "s": 5726,
-   "h": "23732f8080932e4e91130f24682c6ea4cdccdbc9a6ef32e0a7f8d1b4324c9f85"
+   "h": "0dbf3eab38c5351b82197e3b7527566a5abcf5badc7c0e10f052a44f2bccd651"
   },
   {
    "p": "spinwelten/js/game/companions.js",
    "s": 3481,
-   "h": "03a9bf3ed7774a6cc089d99e86d6109f2b98a3748f8e369c417a3eddb3b4991a"
+   "h": "b515bac19863694d068ab467b613f8dda4a3f5f7c6d28628979d8e757f4b479b"
   },
   {
    "p": "spinwelten/js/game/core.js",
    "s": 4401,
-   "h": "f6419280df310843937effc3ddb10e4e3ebbc3346384ca7fba6250ea45975ca5"
+   "h": "ef837c4bbd8f4539bd264b458d6319bb6fff3731ccaec05cb2c763d208a72caa"
+  },
+  {
+   "p": "spinwelten/js/game/extras.js",
+   "s": 2232,
+   "h": "8f4f6e87fdc3a524c66eb593d8dcd4e92683d7ae6d2ecf034d76fd64e9c9548a"
   },
   {
    "p": "spinwelten/js/game/minigames.js",
    "s": 83347,
-   "h": "1ecacc64c2170ce66c0c06bb49d9214dce2cdec2aa4f396694f7eaf09e570bc4"
+   "h": "44e9d4c406f194d9f17b9bb873e421c0d89162ee548115ec83a6070dfd7c99ac"
   },
   {
    "p": "spinwelten/js/game/raid.js",
    "s": 3448,
-   "h": "4b66bb8c1164a1108f3e4780f47bcac86836e97961b1a007b4bef29fae9ba47e"
+   "h": "74d8e6c7dd897c70b9803003ae942a86534c8468f1a92a5171899564752ce406"
   },
   {
    "p": "spinwelten/js/game/spin.js",
-   "s": 3488,
-   "h": "076e97c9187b730f5531292f8025e0df0fc13b1c73f5ab2d12ad039a26bc3d29"
+   "s": 3486,
+   "h": "c839451a6f36ef4d34a46c36937ccf0779c9b467fbf501a3ed4b5d4d853f30a3"
   },
   {
    "p": "spinwelten/js/game/village.js",
    "s": 4147,
-   "h": "73de67961484201d1bda1291ce94210ed961e611511ad33066818ec209a7305e"
+   "h": "e26657e51a50f6179416880d6862dfd6275a16ba27909ce529f3f8fb73372d75"
   },
   {
    "p": "spinwelten/js/i18n.js",
    "s": 1665,
-   "h": "9ba2b266cc6be18dc08b0dbf5ad36c0bae032fbcfe6b48811c1e7a695ee72f20"
+   "h": "87fb8bd9b1c266900eb51173bf3fd9eeedd8c8e4d0991f76928e5379fe552041"
   },
   {
    "p": "spinwelten/js/input.js",
    "s": 8319,
-   "h": "ba8254af45c4f4a3b73a8e8aa6f6b2d5d97c84e0a91605355cafbf77d3764b82"
+   "h": "cf4e5900108dcd991db9ffe22cb534d57a82f7e7af586a80d269a64086265d73"
   },
   {
    "p": "spinwelten/js/main.js",
-   "s": 44297,
-   "h": "50e542e386c3f611e5188b8c0c8d1efb1a13ff519ebaafdbd27ced3cc27d3f6f"
+   "s": 46584,
+   "h": "639a0cf5c8f5fc8256cdf545b041fd0f0c75e7a6f33a111e6873b97a6a3e54fd"
   },
   {
    "p": "spinwelten/js/net/lobby.js",
-   "s": 23591,
-   "h": "2d2318c164b6a9ef64924ed60e243796bce74291c47df1af2da9253344e96c24"
+   "s": 23608,
+   "h": "ea11d030d2b72f2ed660fe2a1725dda058cc27534336f88cbac2ac95c372924f"
   },
   {
    "p": "spinwelten/js/net/online-api.js",
    "s": 6626,
-   "h": "dd1e046f49c8c3d28949d272f7cd2eb7762093bd3d7e83105252d2c9cc284dd9"
+   "h": "aebdd2d33643e0c78b2bbec2930aacc99f2c85aff8abc340a7af6261fde3b82f"
   },
   {
    "p": "spinwelten/js/net/protocol.js",
    "s": 10548,
-   "h": "815abdba7fc40a0f8f59475e68a2663d7b5808634deb09363c1ee78df002ef43"
+   "h": "b8a667c1c478c5bdd5f462b66d03af0073a8def5354e6e89df434f81c08f6a19"
   },
   {
-   "p": "spinwelten/js/render/atlas.js",
-   "s": 8395,
-   "h": "3bf2eeea9f10d1d194f4037cad373c84583ce0485d9972fbbc651e932f41cb65"
-  },
-  {
-   "p": "spinwelten/js/render/characters.js",
-   "s": 11770,
-   "h": "329ab4149fc4599d6f557e8cc0d45a6335b6ee6466780adb3d00ef64e8d347f9"
-  },
-  {
-   "p": "spinwelten/js/render/details.js",
-   "s": 15781,
-   "h": "fa14e7bf94c0d96ab1cd97e2a72a567f3a7c9a420394b9f4247ebac3197a02aa"
-  },
-  {
-   "p": "spinwelten/js/render/machine.js",
-   "s": 17277,
-   "h": "d2b0b10d97f23ad781542fc5196971e442585e9f10151a95ddbacf7fee3804ff"
-  },
-  {
-   "p": "spinwelten/js/render/models.js",
-   "s": 33783,
-   "h": "ef64f9ce8a170bfca8c0cd9312da62ddac6a3db59271082beca6418f20513410"
-  },
-  {
-   "p": "spinwelten/js/render/renderer.js",
-   "s": 5352,
-   "h": "70c3db2b448b8a27e9c49b28ce2b36c6393656fcb6e817dd2678dbf09b306cce"
-  },
-  {
-   "p": "spinwelten/js/render/symbols.js",
-   "s": 19483,
-   "h": "cb82ed438e08de86b4f7d01c834e553e2ad29443bd6a8eee38be5254560fd43c"
-  },
-  {
-   "p": "spinwelten/js/render/vfx.js",
-   "s": 11126,
-   "h": "64e41677f8493961a0f51adcb8f8fd2a7152ce1efa122cba60a6620069b69681"
-  },
-  {
-   "p": "spinwelten/js/render/world.js",
-   "s": 32754,
-   "h": "3a19322a10d57b2af60f1d2d2459f520235d9ee23f2c43767beda2ecd9f66e06"
+   "p": "spinwelten/js/ui/atlas.js",
+   "s": 2955,
+   "h": "954d8e4e88ebb6ff92845a185e9a01630c9d651d2938cd876a38c59c6e003c1f"
   },
   {
    "p": "spinwelten/js/ui/flows.js",
-   "s": 23577,
-   "h": "d9420bb6983b14b1feb8904c6bc3de6f46e2767d77da4c5e52fd40f6335dda63"
+   "s": 30843,
+   "h": "352a66f42a16b7ef247b90575a68acde4477cd61d84656f9315aecd6fefbb1c8"
   },
   {
    "p": "spinwelten/js/ui/panels.js",
-   "s": 40727,
-   "h": "4cba17a2be14f60017f5d542d8e3f0de0fb26a8080740a9a98846cd23806c42b"
+   "s": 40618,
+   "h": "0939425fe5ea63f16efbf5cf1a95ed0f6f907c430d52b4cac710bd0702fdea7b"
   },
   {
    "p": "spinwelten/js/ui/tutorial.js",
-   "s": 6400,
-   "h": "05ceb567295d15ae217982ac0fc2e1a453eb8e031c9267d560dfe3822319fc8e"
+   "s": 6419,
+   "h": "b3f8c7becaaa0c4f8c2c55c7643990472e39bc670dd18c7512396cd488e345e1"
   },
   {
    "p": "spinwelten/js/ui/ui.js",
    "s": 9375,
-   "h": "cb84f2e1224815e1885d0aebf0e312bc9882428bb51a1081bbd334b9f8662844"
+   "h": "feed5963bc5592ffa6f285d7987c24dc08983ced7e9fab7f540486ca36d169ea"
   },
   {
    "p": "spinwelten/manifest.webmanifest",
-   "s": 760,
-   "h": "8b9f675b3f59b78c796a568c54dd1404ef5747756c128b785f128f5c958378f5"
+   "s": 790,
+   "h": "837e7742d4e29ffdf9bd4f0284e0f07dc67fd04855202581e086f71dba45e01a"
   },
   {
    "p": "spinwelten/sw.js",
-   "s": 1983,
-   "h": "8dad0a6dca23aca404d58d1c96b7918c08d881ecdba7e92d79e459a5c72d60f3"
+   "s": 2013,
+   "h": "d9d2ef299471d325eda79e724f006b9d8b68e7bf77375499ffa09b20fbb3897c"
   },
   {
    "p": "stream.html",
@@ -31898,8 +31893,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244016,
-   "h": "ce7827d61982143f04eec724b9d0d825be7ff6a634b391b73e58301c8014250c"
+   "s": 244130,
+   "h": "8ef0448461cf308d4ec0c10fe5d39d120b8f6cf426a42ee2c375239031e4e117"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -35092,14 +35087,19 @@
    "h": "a6c265e22b0ed103c600b2c2d4cb475a713ef28ca82c59a9b85d1d087845e2b6"
   },
   {
+   "p": "thumbs/spinwelten.webp",
+   "s": 27962,
+   "h": "9acd5083d619a9e9cdeee4734fc0d6e043db19235a7f35a8db836449e03fae70"
+  },
+  {
    "p": "thumbs/tausend-banner.webp",
    "s": 40306,
    "h": "660c821cb7bc8703392b00b27d817bfd35aa62c523d45821e0aa9e367b0d953f"
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2045,
-   "h": "f6edff4e498626ae3c81b259f957c124eeedc7c889c219cde7c184d6037b7a0c"
+   "s": 2071,
+   "h": "c8dfe02982aa88fff9860068386bb3d2e5b71c45c07c019b951071163bf031d0"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

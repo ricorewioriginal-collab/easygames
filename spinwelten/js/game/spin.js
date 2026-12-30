@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Runenmaschine: ein Spin wird vollständig ausgewertet und gebucht, BEVOR die Animation startet.
+/* Wolkenpiraten – Schatzwalze: ein Spin wird vollständig ausgewertet und gebucht, BEVOR die Animation startet.
  * Doppelte Auslösung ist ausgeschlossen: Während eine Aktion (Angriff/Raub) offen ist, gibt es keinen neuen Spin;
  * die UI sperrt zusätzlich bis zum Ende der Animation. Im Tutorial sind einzelne Ergebnisse vorbereitet (im Verlauf markiert). */
 (function (SW) {

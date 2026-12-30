@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Fenster: Sammlung, Begleiter, Aufgabenbuch, Erfolge, Verlauf, Minispiele, Einstellungen, Anleitung, Profil. */
+/* Wolkenpiraten – Fenster: Sammlung, Begleiter, Aufgabenbuch, Erfolge, Verlauf, Minispiele, Einstellungen, Anleitung, Profil. */
 (function (SW) {
   'use strict';
   const L = (de, en) => SW.L(de, en), tx = o => SW.tx(o), F = n => SW.fmt(n);
@@ -64,7 +64,7 @@
     body.appendChild(h('p', { cls: 'note' }, L(`Tausche Relikte (🔷 ${F(s.relics)}) gegen Truhen und Hilfen. Relikte gibt es nur im Spiel – es gibt keine Käufe mit echtem Geld.`, `Trade relics (🔷 ${F(s.relics)}) for chests and helpers. Relics only come from playing – there are no real-money purchases.`)));
     const list = h('div', { cls: 'list' });
     for (const it of SW.SHOP) {
-      const name = it.kind === 'chest' ? tx(SW.CHESTS[it.arg].name) : it.kind === 'snack' ? L('3 Leckerli', '3 treats') : L('Schutzorb (1 pro Tag)', 'Shield orb (1 per day)');
+      const name = it.kind === 'chest' ? tx(SW.CHESTS[it.arg].name) : it.kind === 'snack' ? L('3 Leckerli', '3 treats') : L('Schutzschild (1 pro Tag)', 'Shield (1 per day)');
       list.appendChild(item(it.kind === 'chest' ? '🎁' : it.kind === 'snack' ? '🍪' : '🛡️', name, '🔷 ' + it.price, btn(L('Tauschen', 'Trade'), () => { const r = g.buy(it.id); if (done(r, L('Getauscht!', 'Traded!')) && it.kind === 'chest') A().openChest(it.arg); }, 'small', { disabled: s.relics < it.price })));
     }
     body.appendChild(list);
@@ -75,7 +75,7 @@
   }
   function trade(body) {
     const g = G();
-    body.appendChild(h('p', { cls: 'note' }, L('Händler (Computer-Spieler, als 🤖 markiert) bieten dir Tausch gegen deine doppelten Karten an. Online-Tausch mit echten Spielern geht nur mit Spinwelten-Server.', 'Traders (computer players, marked 🤖) offer swaps for your duplicate cards. Online trading with real players requires a Spinwelten server.')));
+    body.appendChild(h('p', { cls: 'note' }, L('Händler (Computer-Spieler, als 🤖 markiert) bieten dir Tausch gegen deine doppelten Karten an. Online-Tausch mit echten Spielern geht nur mit Wolkenpiraten-Server.', 'Traders (computer players, marked 🤖) offer swaps for your duplicate cards. Online trading with real players requires a Wolkenpiraten server.')));
     const offers = g.botTrades(), list = h('div', { cls: 'list' });
     if (!offers.length) list.appendChild(h('p', { cls: 'note' }, L('Gerade keine Angebote. Sammle doppelte Karten – morgen gibt es neue Händler.', 'No offers right now. Collect duplicates – new traders arrive tomorrow.')));
     offers.forEach(o => {
@@ -103,7 +103,7 @@
     const g = G(), s = g.s, sel = ctx.sel || s.active;
     const top = h('div', { cls: 'row', style: 'justify-content:center' });
     const d = SW.COMPANIONS.find(c => c.id === sel), c = s.comps[sel];
-    A().showStage('comp', d, c ? c.lvl : 1);
+    top.appendChild(h('img', { cls: 'petbig' + (c ? '' : ' lock'), src: SW.Pets.url(d, 240), alt: tx(d.name) }));
     const info = h('div', { cls: 'list' });
     if (c) {
       const need = g.xpNeed(sel), cost = g.trainCost(sel), today = SW.Clock.dayKey(g.now());
@@ -121,7 +121,7 @@
     body.appendChild(h('div', { cls: 'sec' }, L('Alle Begleiter', 'All companions')));
     const grid = h('div', { cls: 'grid', style: 'grid-template-columns:repeat(auto-fill,minmax(120px,1fr))' });
     SW.COMPANIONS.forEach(cd => {
-      const cc = s.comps[cd.id], b = h('button', { cls: 'alb' + (cc ? '' : ' lock') + (cd.id === sel ? ' done' : ''), type: 'button' }, [h('b', null, tx(cd.name) + (s.active === cd.id ? ' ★' : s.helper === cd.id ? ' ☆' : '')), h('small', { cls: 'note' }, cc ? L('Stufe ', 'Level ') + cc.lvl : unlockText(cd))]);
+      const cc = s.comps[cd.id], b = h('button', { cls: 'alb pet' + (cc ? '' : ' lock') + (cd.id === sel ? ' done' : ''), type: 'button' }, [h('img', { src: SW.Pets.url(cd, 96), alt: '' }), h('b', null, tx(cd.name) + (s.active === cd.id ? ' ★' : s.helper === cd.id ? ' ☆' : '')), h('small', { cls: 'note' }, cc ? L('Stufe ', 'Level ') + cc.lvl : unlockText(cd))]);
       b.addEventListener('click', () => { ctx.sel = cd.id; compPanel(clear(body), ctx); }); grid.appendChild(b);
     });
     body.appendChild(grid);
@@ -214,7 +214,7 @@
   }
   function rankTab(body) {
     const g = G(), list = h('div', { cls: 'list' });
-    body.appendChild(h('p', { cls: 'note' }, L('Computer-Spieler sind mit 🤖 markiert. Weltweite Ranglisten gibt es mit Spinwelten-Server (🌐 Online).', 'Computer players are marked 🤖. Worldwide leaderboards are available with a Spinwelten server (🌐 Online).')));
+    body.appendChild(h('p', { cls: 'note' }, L('Computer-Spieler sind mit 🤖 markiert. Weltweite Ranglisten gibt es mit Wolkenpiraten-Server (🌐 Online).', 'Computer players are marked 🤖. Worldwide leaderboards are available with a Wolkenpiraten server (🌐 Online).')));
     g.botRanking().forEach((x, i) => list.appendChild(item(x.me ? '⭐' : SW.Symbols.avatar(x.look, 64), (i + 1) + '. ' + (x.me ? L('Du', 'You') : x.name + ' 🤖'), L('Insel ', 'Island ') + x.island + ' · ' + L('fertig: ', 'done: ') + x.done, null, x.me ? '' : '')));
     body.appendChild(list);
   }
@@ -226,7 +226,7 @@
   // ---------- Minispiele ----------
   P.minigames = () => UI().sheet(L('Minispiele', 'Minigames'), [{ id: 'm', label: '', render: body => {
     const g = G(), left = g.mgPlaysLeft();
-    body.appendChild(h('p', { cls: 'note' }, L(`Heute frei: ${Math.max(0, 3 - (g.s.daily.mg || 0))} · Tickets: ${g.s.tickets}. Tickets gibt es aus Portalrunen. Jede Insel stellt ein Minispiel vor.`, `Free today: ${Math.max(0, 3 - (g.s.daily.mg || 0))} · Tickets: ${g.s.tickets}. Tickets come from portal runes. Each island features one minigame.`)));
+    body.appendChild(h('p', { cls: 'note' }, L(`Heute frei: ${Math.max(0, 3 - (g.s.daily.mg || 0))} · Tickets: ${g.s.tickets}. Tickets gibt es aus Festtickets. Jede Insel stellt ein Minispiel vor.`, `Free today: ${Math.max(0, 3 - (g.s.daily.mg || 0))} · Tickets: ${g.s.tickets}. Tickets come from festival tickets. Each island features one minigame.`)));
     const list = h('div', { cls: 'list' });
     SW.MINIGAMES.forEach(m => {
       const star = g.s.stats['mg_' + m.id] || 0;
@@ -256,10 +256,9 @@
   }
   function setGraphics(body) {
     const a = A(), st = a.set, r = a.r;
-    body.appendChild(setRow(L('Grafikqualität', 'Graphics quality'), L('Aktuell: ', 'Current: ') + ({ low: L('Niedrig', 'Low'), medium: L('Mittel', 'Medium'), high: L('Hoch', 'High') })[r.level] + ' · ' + L('Auflösung ', 'resolution ') + Math.round(r.scale * 100) + ' %',
+    body.appendChild(setRow(L('Grafikqualität', 'Graphics quality'), L('Aktuell: ', 'Current: ') + ({ low: L('Niedrig', 'Low'), medium: L('Mittel', 'Medium'), high: L('Hoch', 'High') })[r.level] + '',
       sel(st.quality, [['auto', 'Auto'], ['low', L('Niedrig', 'Low')], ['medium', L('Mittel', 'Medium')], ['high', L('Hoch', 'High')]], v => { a.setSetting('quality', v); a.applyQuality(); UI().rerender(); })));
     body.appendChild(h('p', { cls: 'note' }, L('Auto wählt nach Gerät und senkt die Qualität, wenn es ruckelt. Die Auflösung passt sich automatisch an, damit das Spiel flüssig bleibt. Im Hintergrund pausiert die Grafik.', 'Auto picks by device and lowers quality if it stutters. Resolution adapts automatically to keep the game smooth. Graphics pause in the background.')));
-    const i = r.info(); body.appendChild(h('p', { cls: 'note' }, `Draw calls ${i.calls} · ${L('Dreiecke', 'triangles')} ${F(i.tris)} · ${L('Texturen', 'textures')} ${i.tex}`));
   }
   function setControls(body, ctx) {
     const I = SW.Input, a = A();
@@ -280,7 +279,7 @@
   function setGame(body, ctx) {
     const a = A(), g = G(), s = g.s;
     body.appendChild(setRow(L('Spielstil', 'Play style'), L('Entspannt: mehr Energie, günstiger. Herausfordernd: knapper.', 'Relaxed: more energy, cheaper. Challenge: tighter.'), sel(s.profile, [['relaxed', L('Entspannt', 'Relaxed')], ['classic', L('Klassisch', 'Classic')], ['challenge', L('Herausfordernd', 'Challenge')]], v => { s.profile = v; a.after(); })));
-    body.appendChild(setRow(L('Friedlicher Modus', 'Peaceful mode'), L('Niemand greift dich an; Sturmrunen geben stattdessen Münzen.', 'Nobody attacks you; storm runes give coins instead.'), chk(s.peaceful, v => { s.peaceful = v; a.after(); })));
+    body.appendChild(setRow(L('Friedlicher Modus', 'Peaceful mode'), L('Niemand greift dich an; Sturmwolken geben stattdessen Münzen.', 'Nobody attacks you; storm clouds give coins instead.'), chk(s.peaceful, v => { s.peaceful = v; a.after(); })));
     body.appendChild(setRow(L('Stärke der Computer-Spieler', 'Computer player strength'), null, sel(s.botLevel, [['easy', L('Leicht', 'Easy')], ['normal', L('Normal', 'Normal')], ['hard', L('Stark', 'Strong')]], v => { s.botLevel = v; a.after(); })));
     body.appendChild(setRow(L('Tutorial', 'Tutorial'), null, btn(L('Neu starten', 'Restart'), () => { UI().closeSheet(true); a.restartTutorial(); }, 'small')));
     void ctx;
@@ -304,7 +303,7 @@
   }
   function setServer(body, ctx) {
     const a = A(), api = SW.OnlineAPI;
-    body.appendChild(h('p', { cls: 'note' }, L('Private Räume (Code/QR) funktionieren ohne eigenen Server. Für öffentliche Räume, weltweite Ranglisten und Angriffe auf echte Spieler braucht es einen Spinwelten-Server (siehe README). Nur https-Adressen.', 'Private rooms (code/QR) work without your own server. Public rooms, worldwide leaderboards and attacks on real players need a Spinwelten server (see README). https only.')));
+    body.appendChild(h('p', { cls: 'note' }, L('Private Räume (Code/QR) funktionieren ohne eigenen Server. Für öffentliche Räume, weltweite Ranglisten und Angriffe auf echte Spieler braucht es einen Wolkenpiraten-Server (siehe README). Nur https-Adressen.', 'Private rooms (code/QR) work without your own server. Public rooms, worldwide leaderboards and attacks on real players need a Wolkenpiraten server (see README). https only.')));
     const inp = h('input', { type: 'url', placeholder: 'https://…', value: a.set.apiBase || '' });
     body.appendChild(setRow(L('Server-Adresse', 'Server address'), null, inp));
     const out = h('p', { cls: 'note' });
@@ -323,11 +322,11 @@
   P.guide = () => UI().sheet(L('Anleitung', 'How to play'), [{ id: 'h', label: '', render: body => {
     const sec = (t, ps) => { body.appendChild(h('div', { cls: 'sec' }, t)); ps.forEach(p => body.appendChild(h('p', null, p))); };
     sec(L('Ziel', 'Goal'), [L('Baue die 30 Wunderinseln des Himmelsarchipels wieder auf. Jede Insel hat fünf Bauwerke mit fünf Stufen. Ist alles gebaut und nichts beschädigt, reist du zur nächsten Insel.', 'Rebuild the 30 wonder isles of the sky archipelago. Each island has five buildings with five stages. Once everything is built and nothing is damaged, you travel to the next island.')]);
-    sec(L('Runenmaschine', 'Rune Machine'), [L('Ein Spin kostet Energie (⚡) mal Einsatz (Multiplikator). Energie lädt sich mit der Zeit auf. „Drehen“ gedrückt halten startet das Auto-Drehen, erneutes Tippen stoppt es. Das Ergebnis steht fest, bevor die Walzen drehen.', 'A spin costs energy (⚡) times the bet (multiplier). Energy recharges over time. Hold “Spin” to start auto-spin, tap again to stop. The result is fixed before the reels turn.'),
+    sec(L('Schatzwalze', 'Treasure Reels'), [L('Ein Spin kostet Energie (⚡) mal Einsatz (Multiplikator). Energie lädt sich mit der Zeit auf. „Drehen“ gedrückt halten startet das Auto-Drehen, erneutes Tippen stoppt es. Das Ergebnis steht fest, bevor die Walzen drehen.', 'A spin costs energy (⚡) times the bet (multiplier). Energy recharges over time. Hold “Spin” to start auto-spin, tap again to stop. The result is fixed before the reels turn.'),
       SW.REELS.SYMBOLS.map(s => s.glyph + ' ' + tx(s.name)).join(' · '),
-      L('3× Sonne/Stern/Wunder = Münzen · 3× Sturm = Sturmangriff · 3× Kompass = Schatzexpedition · 3× Schutzorb = Schild · 3× Schleife = Spins · Relikt = Truhe · Portal = Eventpunkte und Minispiel-Tickets.', '3× sun/star/wonder = coins · 3× storm = storm attack · 3× compass = treasure expedition · 3× shield orb = shield · 3× loop = spins · relic = chest · portal = event points and minigame tickets.'),
+      L('3× Sonne/Stern/Wunder = Münzen · 3× Sturm = Sturmangriff · 3× Kompass = Schatzexpedition · 3× Schutzschild = Schild · 3× Schleife = Spins · Relikt = Truhe · Portal = Eventpunkte und Minispiel-Tickets.', '3× sun/star/wonder = coins · 3× storm = storm attack · 3× compass = treasure expedition · 3× shield = shield · 3× loop = spins · relic = chest · portal = event points and minigame tickets.'),
       L('Es gibt keine Einsätze mit echtem Geld, nichts zum Auszahlen und keine Käufe. Alle Chancen stehen im Spiel (Truhen) und im README.', 'There are no real-money stakes, nothing to cash out and no purchases. All odds are shown in the game (chests) and in the README.')]);
-    sec(L('Sturmangriff und Schatzexpedition', 'Storm attack and treasure expedition'), [L('Beim Sturm wählst du eine Insel eines Computer-Spielers und ein Bauwerk. Ein Schutzorb wehrt einen Sturm ab. Bei der Expedition gräbst du an drei von sechs Stellen.', 'For a storm, choose a computer player’s island and a building. A shield orb blocks one storm. On an expedition you dig three of six spots.'),
+    sec(L('Sturmangriff und Schatzexpedition', 'Storm attack and treasure expedition'), [L('Beim Sturm wählst du eine Insel eines Computer-Spielers und ein Bauwerk. Ein Schutzschild wehrt einen Sturm ab. Bei der Expedition gräbst du an drei von sechs Stellen.', 'For a storm, choose a computer player’s island and a building. A shield blocks one storm. On an expedition you dig three of six spots.'),
       L('Computer-Spieler greifen dich auch an – höchstens dreimal in acht Stunden und nie in den ersten 20 Minuten. Im friedlichen Modus gar nicht.', 'Computer players attack you too – at most three times in eight hours and never in the first 20 minutes. Not at all in peaceful mode.')]);
     sec(L('Sammeln', 'Collecting'), [L('240 Karten in 30 Alben, 12 Begleiter mit Fähigkeiten, 66 Erfolge, 60 Story-Aufgaben, 8 Minispiele und ein Event alle drei Tage.', '240 cards in 30 albums, 12 companions with skills, 66 achievements, 60 story quests, 8 minigames and an event every three days.')]);
     sec(L('Steuerung', 'Controls'), [L('Touch: Knöpfe tippen, wischen dreht die Insel. PC: Leertaste/Enter drehen und bestätigen, WASD/Pfeile Kamera, E interagieren, Tab Ansichten, M Atlas, I Sammlung, Q Aufgaben, P/Esc Pause, F Vollbild, +/− Multiplikator. Controller: A drehen/bestätigen, B zurück, X Auto-Drehen, Y Ansicht, LB/RB Reiter, LT/RT Multiplikator, Start Pause.', 'Touch: tap buttons, swipe rotates the island. PC: Space/Enter spin and confirm, WASD/arrows camera, E interact, Tab views, M atlas, I collection, Q quests, P/Esc pause, F fullscreen, +/− multiplier. Controller: A spin/confirm, B back, X auto-spin, Y view, LB/RB tabs, LT/RT multiplier, Start pause.')]);

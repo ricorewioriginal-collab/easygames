@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Fortschritt: Story-Aufgaben, Erfolge, Events, Tages-/Wochenziele, Minispiel- und Online-Belohnungen.
+/* Wolkenpiraten – Fortschritt: Story-Aufgaben, Erfolge, Events, Tages-/Wochenziele, Minispiel- und Online-Belohnungen.
  * Aufgaben: immer bis zu drei offene Aufgaben (in Story-Reihenfolge, nur aus erreichten Kapiteln). Fortschritt zählt ab
  * dem Moment, in dem eine Aufgabe sichtbar wird (Startwert gespeichert); Ziele wie "Inseln" zählen absolut. */
 (function (SW) {
@@ -14,7 +14,7 @@
     if (q.type === 'visit' && q.arg) return 'visit_' + q.arg;
     return QSTAT[q.type] || q.type;
   };
-  // Reparieren zählt auch abgewehrte Stürme mit – wer immer Schutzorbs hat, bleibt sonst bei dieser Aufgabe hängen
+  // Reparieren zählt auch abgewehrte Stürme mit – wer immer Schutzschilde hat, bleibt sonst bei dieser Aufgabe hängen
   P.qRaw = function (q) { const st = this.s.stats; return q.type === 'repair' ? (st.repairs || 0) + (st.blocks || 0) : (st[this.qStat(q)] || 0); };
   P.qValue = function (q) {
     const st = this.s.stats, k = this.qStat(q);
@@ -104,7 +104,7 @@
     const box = weekly ? this.s.weekly : this.s.daily; box.claimed = box.claimed || {}; box.claimed[i] = 1;
     return { ok: true, rw: this.giveReward(weekly ? { spins: 40, chest: 'gold' } : { spins: 10, relics: 8 }) };
   };
-  // Minispiel-Ergebnis. Gratis: 3 Runden pro Tag, danach Tickets (aus Portalfunken).
+  // Minispiel-Ergebnis. Gratis: 3 Runden pro Tag, danach Tickets (aus Festtickets).
   P.mgPlaysLeft = function () { const d = this.s.daily; return Math.max(0, 3 - (d.mg || 0)) + this.s.tickets; };
   P.mgBegin = function () {
     const d = this.s.daily;

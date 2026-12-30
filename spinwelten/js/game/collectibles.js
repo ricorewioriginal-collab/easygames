@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Sammelkarten, Truhen, Relikt-Laden, Duplikat-Tausch und faire Bot-Händler.
+/* Wolkenpiraten – Sammelkarten, Truhen, Relikt-Laden, Duplikat-Tausch und faire Bot-Händler.
  * Karten kommen nur aus Alben bereits erreichter Inseln (in Neues Spiel+ aus allen). Ziehung: erst Seltenheit nach den
  * veröffentlichten Truhen-Wahrscheinlichkeiten (SW.CHESTS.odds), dann gleichverteilt eine Karte dieser Seltenheit. */
 (function (SW) {

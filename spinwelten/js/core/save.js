@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Spielstand: Anfangszustand, Prüfung/Reparatur, Migration, Speichern in Slots, Import/Export.
+/* Wolkenpiraten – Spielstand: Anfangszustand, Prüfung/Reparatur, Migration, Speichern in Slots, Import/Export.
  * localStorage-Schlüssel (alle mit Präfix "spinwelten", damit ../cloud/anmacha-cloud.js sie mitsichern kann):
  *   spinweltenSave        aktiver Spielstand (Autosave)
  *   spinweltenSave.bak    vorheriger Autosave (Sicherung bei Fehlern)

@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Runenmaschine: Symbole, Walzengewichte und Gewinnplan (datengetrieben, öffentlich dokumentiert).
+/* Wolkenpiraten – Schatzwalze: Symbole, Walzengewichte und Gewinnplan (datengetrieben, öffentlich dokumentiert).
  * Zufallsmodell (Ergebnistabelle, wie bei Walzenspielen üblich, aber offen gelegt):
  *   Ein Spin zieht genau EINE Zeile aus OUTCOMES mit Wahrscheinlichkeit w/1000.
  *   - three:<symbol>  -> drei gleiche Symbole
@@ -11,16 +11,16 @@
   'use strict';
   // id, Zeichen (nur Fallback), Farben fürs selbst gezeichnete Symbol
   const SYMBOLS = [
-    { id: 'sun',     glyph: '☼', name: { de: 'Sonnenrune', en: 'Sun rune' }, col: '#ffc94a', col2: '#ff8a3d' },
-    { id: 'star',    glyph: '✦', name: { de: 'Sternkristall', en: 'Star crystal' }, col: '#7fe8ff', col2: '#4b7bff' },
-    { id: 'gear',    glyph: '⚙', name: { de: 'Zahnrad', en: 'Gear' }, col: '#e3b46a', col2: '#9a6a2a' },
-    { id: 'storm',   glyph: '☄', name: { de: 'Sturmrune', en: 'Storm rune' }, col: '#c58bff', col2: '#5a3df0' },
+    { id: 'sun',     glyph: '☼', name: { de: 'Goldmünze', en: 'Gold coin' }, col: '#ffc94a', col2: '#ff8a3d' },
+    { id: 'star',    glyph: '✦', name: { de: 'Goldsack', en: 'Gold sack' }, col: '#7fe8ff', col2: '#4b7bff' },
+    { id: 'gear',    glyph: '⚙', name: { de: 'Werkzeug', en: 'Tools' }, col: '#e3b46a', col2: '#9a6a2a' },
+    { id: 'storm',   glyph: '☄', name: { de: 'Sturmwolke', en: 'Storm cloud' }, col: '#c58bff', col2: '#5a3df0' },
     { id: 'compass', glyph: '◈', name: { de: 'Kompass', en: 'Compass' }, col: '#ffd98a', col2: '#2ec4a6' },
-    { id: 'orb',     glyph: '◉', name: { de: 'Schutzorb', en: 'Shield orb' }, col: '#7dffcf', col2: '#1f9e8a' },
-    { id: 'loop',    glyph: '↻', name: { de: 'Energieschleife', en: 'Energy loop' }, col: '#9fd0ff', col2: '#3a6fd8' },
+    { id: 'orb',     glyph: '◉', name: { de: 'Schutzschild', en: 'Shield' }, col: '#7dffcf', col2: '#1f9e8a' },
+    { id: 'loop',    glyph: '↻', name: { de: 'Energietrank', en: 'Energy potion' }, col: '#9fd0ff', col2: '#3a6fd8' },
     { id: 'relic',   glyph: '❖', name: { de: 'Relikt', en: 'Relic' }, col: '#ff9e8a', col2: '#d0465e' },
-    { id: 'portal',  glyph: '✧', name: { de: 'Portalfunke', en: 'Portal spark' }, col: '#ff8ae0', col2: '#7a3df0' },
-    { id: 'wonder',  glyph: '✪', name: { de: 'Wunderrune', en: 'Wonder rune' }, col: '#fff1a8', col2: '#ffb000' }
+    { id: 'portal',  glyph: '✧', name: { de: 'Festticket', en: 'Festival ticket' }, col: '#ff8ae0', col2: '#7a3df0' },
+    { id: 'wonder',  glyph: '✪', name: { de: 'Wolkenkrone', en: 'Cloud crown' }, col: '#fff1a8', col2: '#ffb000' }
   ];
   // Gewinnplan. coins = Vielfaches der Basis; weitere Felder = Aktion/Gegenstände
   const PAY = {
