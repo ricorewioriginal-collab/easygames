@@ -8,7 +8,7 @@
   {
    "id": "retro-suite",
    "title": "Retro Gamesuite – 16-Bit-Gefühl, neu gebaut",
-   "desc": "Dreiundzwanzig eigene Spiele im Stil der 16-Bit-Zeit in einem Regal, modern gebaut und richtig lang: Hüpfspiele mit bis zu 25 Leveln (Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke, Knopftheater), Tempo und Rennen (Schuppenblitz mit Loopings, Sturmkiel, Krümelrennen), Abenteuer und Rollenspiel (Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof und TASCHI – Die 16 Lichter und ZOTIK – Splitter der Welten als Retro-Fassungen), Action (Korallenstern, Blechsturm, Gassenhelden, Dachduell) sowie Brausebande, Perlenfall und Kleckergolf. Sieben Spiele auch zu zweit an einem Gerät. Mit eigener Musik, Röhrenbild auf Wunsch, Spielständen und 31 Erfolgen. Touch mit A, B, X und Y, Tastatur, TV-Fernbedienung und Controller, offline spielbar.",
+   "desc": "Dreißig eigene Spiele im Stil der 16-Bit-Zeit in einem Regal, modern gebaut und richtig lang: Hüpfspiele mit bis zu 25 Leveln (Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke, Knopftheater), Tempo und Rennen (Schuppenblitz mit Loopings, Sturmkiel, Krümelrennen), Abenteuer und Rollenspiel (Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof und TASCHI – Die 16 Lichter und ZOTIK – Splitter der Welten als Retro-Fassungen), Action (Korallenstern, Blechsturm, Gassenhelden, Dachduell und der Papierflieger-Shooter Kranichflug), Sport (Boxen in Fell & Fäuste, Hinterhofkörbe, Kleckergolf), Köpfchen (Teppichtaktik, Drei im Turm, Fliesenzauber, Perlenfall) sowie Brausebande und 24 Blitzspiele in Zackzack!. Neun Spiele auch zu zweit an einem Gerät. Mit eigener Musik, Röhrenbild auf Wunsch, Spielständen und 38 Erfolgen. Touch mit A, B, X und Y, Tastatur, TV-Fernbedienung und Controller, offline spielbar.",
    "icon": "🕹️",
    "img": "retro-suite/card.jpg",
    "bg": "linear-gradient(145deg,#10202b,#c8604e 60%,#ffcf5c)",
@@ -19,7 +19,7 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "Die Retro Gamesuite ist ein Regal mit dreiundzwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du ein Modul (oben kannst du nach Art filtern), danach öffnet sich das Titelmenü des Spiels. Zum Hüpfen: Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater. Tempo: Schuppenblitz, Sturmkiel und Krümelrennen. Abenteuer: Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof sowie TASCHI und ZOTIK als Retro-Fassungen. Action: Korallenstern, Blechsturm, Gassenhelden und Dachduell. Dazu Brausebande, Perlenfall und Kleckergolf. Fortschritt wird gespeichert. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
+    "anleitung": "Die Retro Gamesuite ist ein Regal mit dreißig eigenen Spielen im Stil der 16-Bit-Zeit. Nach dem Ladebildschirm wählst du ein Modul (oben kannst du nach Art filtern), danach öffnet sich das Titelmenü des Spiels. Zum Hüpfen: Kupferkalle, Schneiderlein, Wunderlampe, Tapir & Tukan, Flocke und Knopftheater. Tempo: Schuppenblitz, Sturmkiel und Krümelrennen. Abenteuer: Moorlicht, Echotiefe, Kellerlicht, Die letzte Stunde, Hollerhof sowie TASCHI und ZOTIK als Retro-Fassungen. Action: Korallenstern, Blechsturm, Gassenhelden, Dachduell und Kranichflug. Sport: Fell & Fäuste, Hinterhofkörbe und Kleckergolf. Köpfchen: Teppichtaktik, Drei im Turm, Fliesenzauber und Perlenfall. Dazu Brausebande und die Blitzspiele von Zackzack!. Fortschritt wird gespeichert. Über die Pause kommst du jederzeit zum Titelmenü, zur Spielauswahl oder zurück zu easygames.",
     "steuerung": [
      "Tastatur: Pfeile oder WASD bewegen, Leertaste/Enter = A, J = B, L = X, I = Y, Q/E = L/R, Esc oder P = Pause.",
      "Touch: Steuerkreuz links, Knöpfe A, B, X und Y rechts, je nach Spiel L und R, Pause oben.",
@@ -32,8 +32,8 @@
      "Kellerlicht und Krümelrennen: Gib dein Gold im Titelmenü für dauerhafte Verbesserungen aus."
     ]
    },
-   "size": 16066120,
-   "files": 519,
+   "size": 17955143,
+   "files": 633,
    "offline": true,
    "cloud": {
     "game": "retro-suite",

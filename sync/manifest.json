@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "a1c849382187",
- "generated": "2026-12-30T12:07:53Z",
- "commit": "6027bdacbc44f834c594e9c4a4dc1f63bd541fec",
+ "version": "07b78e2b584f",
+ "generated": "2026-12-30T12:09:17+00:00",
+ "commit": "cb9fc67b1e1f453772578d9fd7bacd2f19e6a61f",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -18083,8 +18083,8 @@
   },
   {
    "p": "games.js",
-   "s": 55968,
-   "h": "6e380c12649c062a95b4fb6527d0e8a3459eaf118cc29c79919beb8b1512abad"
+   "s": 56137,
+   "h": "abb78e28049f8bb3a82b1b1aede5ddacdc09401af2424bb698836b8ca91a6623"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18163,8 +18163,8 @@
   },
   {
    "p": "guides.js",
-   "s": 165896,
-   "h": "2a1547c0d4f4891e42c5b14e6d20024a6cdeac8484fdd9054b4019d8f154dd50"
+   "s": 166035,
+   "h": "39c2b80ac931609cb0d893f21c79c4a46c6283c1dba9f46234151a41bd60def6"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18468,8 +18468,8 @@
   },
   {
    "p": "guides/retro-suite.json",
-   "s": 27082,
-   "h": "d98d1c467132d3e48d844e2237f425a8561d27a4e18a34ba4720d13dfc84a6ac"
+   "s": 40581,
+   "h": "9e33e60b6c1d8609bca01bad081a795af6091dbdd40248dc78415dc77ef4094c"
   },
   {
    "p": "guides/rico-flap.json",
@@ -24183,8 +24183,98 @@
   },
   {
    "p": "retro-suite/card.jpg",
-   "s": 89940,
-   "h": "1ba7b660aafe31671a91aa21859597f9d3073dcc6df800e0908b92de2bc2630a"
+   "s": 96789,
+   "h": "a859bdfd2b19cc690570bbbb9ffd57429baee67f08ae6d5d0cd690745480c4a1"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/b0.webp",
+   "s": 101032,
+   "h": "cda3b0b994b79109b8c98368df7258550bd6cef75fd84be83cfeb40bbcb7bacf"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/b1.webp",
+   "s": 102782,
+   "h": "900dba3681b716f53c90011709a4a1e34cb9616a3898362d54c4ed25b522d2c7"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/b2.webp",
+   "s": 105660,
+   "h": "b9abf2c5519e9aed6760a039d43b1fe55fbc34a4829f5d3ee15cfbfddcd5d915"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/b3.webp",
+   "s": 118638,
+   "h": "04be742f89ec7f9b08025cf3e602964d25cd5f361a6bbe305cef4ebc4c8e9bc9"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/b4.webp",
+   "s": 108022,
+   "h": "ac021bcf87bd75aee8ad779beb67b0444e4644e8d1a33f9a24180f11a210ea2d"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/b5.webp",
+   "s": 102946,
+   "h": "43eee0cc1de0e75650ef71886ff87f54cc540769da9f05ecfbb7e50a5c837c15"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/b6.webp",
+   "s": 105482,
+   "h": "d81c5c0ac1585584f96feecf7448a87f4673ff67bc8079af7c4cc572cb972597"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/b7.webp",
+   "s": 137060,
+   "h": "3c6f50a4b0fc0543c44821136bd8ce21b287341a180a695931e42aa0f4b0abe8"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/index.json",
+   "s": 2173,
+   "h": "7a8de914fed8ae02b6311b638d828a0bb216bd71a0a6d8fccb6e49cdbb197a8d"
+  },
+  {
+   "p": "retro-suite/gfx/boxen/ivo.webp",
+   "s": 50496,
+   "h": "78a9e23368639caf660206fa8902af610bccd063f858337f88877822d77718db"
+  },
+  {
+   "p": "retro-suite/gfx/drei/balduin.webp",
+   "s": 10930,
+   "h": "5e0cd1b8bb7f6213ab4d0e9f74962baa41998bca1e983c0c3beacbd531b3295c"
+  },
+  {
+   "p": "retro-suite/gfx/drei/hebel.webp",
+   "s": 542,
+   "h": "bb9f1848ea6f7fda00685928511b36f4e2375619f35a516a782db2a6574006be"
+  },
+  {
+   "p": "retro-suite/gfx/drei/index.json",
+   "s": 635,
+   "h": "ffa7ccea04b727e918a411b8513203a25afd0efeec524ccb27e6e973422f2130"
+  },
+  {
+   "p": "retro-suite/gfx/drei/juna.webp",
+   "s": 7732,
+   "h": "1ae4c3a47a11e2beb64dde59f2ba4f195ab0da210169bb8eea41bea3476b57b2"
+  },
+  {
+   "p": "retro-suite/gfx/drei/kiste.webp",
+   "s": 592,
+   "h": "fae6347baaef85bbbb2565ecbbf1b8d9c1d17b7b686d8ac01cae16dfa0edeb4f"
+  },
+  {
+   "p": "retro-suite/gfx/drei/kristall.webp",
+   "s": 1508,
+   "h": "aaf644d55c6c8a0caf46f8aac8153632cdaf38f289bc987bbd389ce87e115c85"
+  },
+  {
+   "p": "retro-suite/gfx/drei/pips.webp",
+   "s": 5092,
+   "h": "9dc5ec1f3f5019f8e9033c256c16db66703f7078ae9b4f67a949b59bc5e2635b"
+  },
+  {
+   "p": "retro-suite/gfx/drei/ziel.webp",
+   "s": 7810,
+   "h": "676182246c2ea2462d123a7ea319caf67329081387d26c85f32da3657a93a1a8"
   },
   {
    "p": "retro-suite/gfx/figuren/index.json",
@@ -24435,6 +24525,51 @@
    "p": "retro-suite/gfx/figuren/s9.webp",
    "s": 25762,
    "h": "a341e7a0b32cbee755ab32f1eb52c925aeed4e94ed246252c84fe02b3c36fe01"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/index.json",
+   "s": 495,
+   "h": "d6e18e190bf74e53cb80e28575211bcb0c9c6d1f52db3f8d4d3bbcfcae4ad30a"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/kater.webp",
+   "s": 6770,
+   "h": "f314680db18e71203314ea202261726cf1f8f77fcea6b01711babdbfb913032f"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/l12.webp",
+   "s": 128,
+   "h": "cfe9c4c408e38a4a2f509ccb99b058d87a17930550d09d46e444a3c504bba355"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/l17.webp",
+   "s": 150,
+   "h": "63315006fead99e8b9f709a8a26b29072fc046bcc082f07c384cd17d8f92433e"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/l26.webp",
+   "s": 218,
+   "h": "f86e27550e1bcab9f90703720b4169b2b68f04e45fee5c5e593a97fda1e8b341"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/mina.webp",
+   "s": 26200,
+   "h": "75f7aa464caa660cbc2888de4175d32d8af2ac262057a56a1d0e13633750c010"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/s12.webp",
+   "s": 222,
+   "h": "952de1d1a22ac1c22f714fdf03eab142a7f591cbd8d089c7d489b39ed93ffbad"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/s17.webp",
+   "s": 342,
+   "h": "99d957d46558dda902bb11ba8b8390db82c7017c86567a66c3a6c05c82328379"
+  },
+  {
+   "p": "retro-suite/gfx/fliesen/s26.webp",
+   "s": 548,
+   "h": "cbfe6e6a5e2dfdf839f519b9ea10a3a8f7d25d3b27c61aaea6bb9d06e44f8d93"
   },
   {
    "p": "retro-suite/gfx/flocke/boden_schlummer.webp",
@@ -24995,6 +25130,91 @@
    "p": "retro-suite/gfx/kalle/titel.webp",
    "s": 38280,
    "h": "55eb86d9e6361f4c14974dde247fd15d9280b9e2f56d26fef849e468bc492195"
+  },
+  {
+   "p": "retro-suite/gfx/korb/index.json",
+   "s": 2977,
+   "h": "cd968c1c3bd3c25f1d501f0425502aaa2a85e3b925c238e27cdef26ef7612334"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k0a.webp",
+   "s": 26870,
+   "h": "68bb5e484f0e2ccb644164cad2cd82cde804a2938c6a8f2ad44a812a7f7edee6"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k0b.webp",
+   "s": 28762,
+   "h": "a519b52116a0a7bc89e6b0969607da8a4b02a8dbf239624a7181e48edd54d8e0"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k1a.webp",
+   "s": 30734,
+   "h": "9faf712d2b22cc42e9029c02c12d722794b43c188576f54cfaa9f206c6ef8b58"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k1b.webp",
+   "s": 24834,
+   "h": "8655cfdb562a6e4dfa162792b34d8ced5c6a1f3ec66dcb69eb0822870618aeda"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k2a.webp",
+   "s": 31028,
+   "h": "e57bea9e53f9f35e50957f4d661b2aaab4baa9089ba37605bbfd7a2ddd5dfd03"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k2b.webp",
+   "s": 31748,
+   "h": "a7215b002bca02c3615b1e5378465931898e08ee72331e34b205f8130675da1b"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k3a.webp",
+   "s": 25758,
+   "h": "5292d188beed597e371cbe456cc23823418448d814b97e586723281e6bc6a7e2"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k3b.webp",
+   "s": 30278,
+   "h": "3828eb6a6f6cdd7ecbfb2061437a18b3c313109bd18e38415c264613cbbdade7"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k4a.webp",
+   "s": 27836,
+   "h": "169d89c3ce6a761731c794d5cd6b1c243e6d6751adaea8b3cce43e5885212736"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k4b.webp",
+   "s": 27494,
+   "h": "bd555bccb8b27a6b32fda3750915ef38c348f8dddcf949d5aa597d8f9916016b"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k5a.webp",
+   "s": 30538,
+   "h": "4181e1b77bb0cd6f86d36d67ca1f946362dbd4aaa8da18741dbb219ab1558d5e"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k5b.webp",
+   "s": 32406,
+   "h": "257816f508409f12efee01d47d4c82a4153c0847a90bd13d2a01ff368f9570d7"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k6a.webp",
+   "s": 27786,
+   "h": "5312e27338f5bd59a590a08011cbd727bc92eca63fdb8dad716033ff4312aef0"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k6b.webp",
+   "s": 25826,
+   "h": "03300d2c480a529ff1a7d17c8d3721a95c0937f00972608daa292953363444f3"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k7a.webp",
+   "s": 25478,
+   "h": "8187f1997afcd829c11df933ba095dc08e8c2e4d383cb0d3866450e9d6beadec"
+  },
+  {
+   "p": "retro-suite/gfx/korb/k7b.webp",
+   "s": 28960,
+   "h": "08f3f90052b5d430a630836341836d32393b5caf482f34bf5b9ffa4015ecac9f"
   },
   {
    "p": "retro-suite/gfx/lampe/basar1.webp",
@@ -26312,6 +26532,126 @@
    "h": "35a1e2dbf45549ecc952cc289a4c217c8dc84b0e9bbbdab3b2906ed411f767c2"
   },
   {
+   "p": "retro-suite/gfx/teppich/buch.webp",
+   "s": 894,
+   "h": "e73bff0624817751a346a3f3ac99887cbc067c79c0b43854ef829f8878629c3c"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/burgb.webp",
+   "s": 1638,
+   "h": "f3df6c33e21c5a05ccd73d701b02028beccbd505f88feafb8559ae5fbe552d90"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/burgn.webp",
+   "s": 1410,
+   "h": "89dbd4ce35348b0fc296a9ba6a75e722e0d9af67a6fa129e09af194cb29ce0a0"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/burgr.webp",
+   "s": 1588,
+   "h": "fb70df2729e5959523df6847539ea9e4d820f6bb642ac01869f40d63bea3c22e"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/doseb.webp",
+   "s": 1122,
+   "h": "3166bfff61b5d65f54ebb9c34b30ae71e7e276bfeb0cfb7caf78c6b7ec38490e"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/dosen.webp",
+   "s": 1042,
+   "h": "fb9594aa1c8922a3a3d8528e5b42cc5f43521ce1f0b9d0b2c5d2f25142ebd419"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/doser.webp",
+   "s": 1088,
+   "h": "6f3ad1e21c833e42d137a3021a61819c696c4955703f64b456511eac84dea991"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/fliegerb.webp",
+   "s": 1708,
+   "h": "35627e0f8087a8d69e853e1784e96ba491eb4a277a8495c83e4cab6538744a4f"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/fliegerr.webp",
+   "s": 1604,
+   "h": "ea33b8381a9459b06c16330982866f9acea878bd34632418f95af545673ad257"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/flitzerb.webp",
+   "s": 1494,
+   "h": "11723b85f439c12459765b4934078e101b3d1f99aeb27d0642a2a2f050cb7319"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/flitzerr.webp",
+   "s": 1432,
+   "h": "cafdb828f13db02dd3d993795b184ea553f824ab4ec4da5eab3ace26b1874c48"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/index.json",
+   "s": 1297,
+   "h": "01bb80906f3526951c368a47eda7863cb62d1d8e186422755019a735a7771605"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/kanoneb.webp",
+   "s": 800,
+   "h": "a16d6979795cb46a50d9370d0cc49e19faf9270c0030cfb6ab0f60f6a7107b45"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/kanoner.webp",
+   "s": 776,
+   "h": "a90ccd9b5fad762cdfeb9a9c1d85c1d665cab5745275f3e5faac3291ed5b2c83"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/kastenb.webp",
+   "s": 1178,
+   "h": "f5c96e5e633ac3410b868d419fae4245aa67c95e8473f8ae46de3cd7eaba33c2"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/kastenn.webp",
+   "s": 1116,
+   "h": "a65d5bcdb3d1a523b0756970ab885b69f05e74d512c7d10b6d642d0c67ba720c"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/kastenr.webp",
+   "s": 1140,
+   "h": "5c593d742ea0e51c29ca770b5203a7763d012cea97d0081e35a93e98d55af96d"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/klotz.webp",
+   "s": 686,
+   "h": "344edaa02f421b15776b30b875abd5cccb086996db5a8c865b6d3ba08b6f735a"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/panzerb.webp",
+   "s": 1676,
+   "h": "8318fb3049dcb3defa2785b5f493cf224c8e76ecc79b514946738f70b86743da"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/panzerr.webp",
+   "s": 1610,
+   "h": "dec96fa6ec9dd293c25f71efb5f479edf9b6dbb366e85d93414b5c2cba92ac2f"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/soldatb.webp",
+   "s": 1268,
+   "h": "f858e3295d30a016974d245f469fdf5848ec116250f4b5309b72e6dc170ee458"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/soldatr.webp",
+   "s": 1242,
+   "h": "50a0d59b4dd0067d18865edaeb556685ca6f101a60e36527272563dd09234370"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/stiftb.webp",
+   "s": 904,
+   "h": "e3ae1247e0c1dae1e508fafb448e7cd6298afb1cf8d8afa6da476bec6540144c"
+  },
+  {
+   "p": "retro-suite/gfx/teppich/stiftr.webp",
+   "s": 878,
+   "h": "86d36e7966ebb1f3719d375d8fd0c00d8cfc34a11d86d493b677c93ccd1f6cd5"
+  },
+  {
    "p": "retro-suite/gfx/theater/aufziehfrosch.webp",
    "s": 6004,
    "h": "c7c0ecd669c10b78199e21f416adc5a959508f8b1482e3c301b218f52c270098"
@@ -26537,6 +26877,201 @@
    "h": "6633c975fe30334707643da93439e67b599d089fe554226a7b92b87c3a963f08"
   },
   {
+   "p": "retro-suite/gfx/zack/ball.webp",
+   "s": 724,
+   "h": "1f5e1e0f40c1779ad8b92cc3077aaf0733c2ab367146298d0cc310a0b4ccc796"
+  },
+  {
+   "p": "retro-suite/gfx/zack/ballon.webp",
+   "s": 5696,
+   "h": "ddbc980aaea06da27d409e83487aa226e846340da821a81f924e818d87038ac1"
+  },
+  {
+   "p": "retro-suite/gfx/zack/becher.webp",
+   "s": 2408,
+   "h": "2098d0db65120379abb21ad96c79d4bb91abfc627ac4eb6fc1e4ded3f52a4ba2"
+  },
+  {
+   "p": "retro-suite/gfx/zack/deckel.webp",
+   "s": 1906,
+   "h": "1b2fe4cc294a4166685c1a240651ac91ee6d002ecc390acf213fdcf9a93801a1"
+  },
+  {
+   "p": "retro-suite/gfx/zack/dose.webp",
+   "s": 1356,
+   "h": "e1cee677aa205a3acba52eb4e0bc2e5f4bfa6461a9410b67653c1e6584cc8734"
+  },
+  {
+   "p": "retro-suite/gfx/zack/ei.webp",
+   "s": 672,
+   "h": "ed8d094f4f53439444df48a3b2f927a0c30d4e22dc84418428b5257cb6d13d25"
+  },
+  {
+   "p": "retro-suite/gfx/zack/eichhorn.webp",
+   "s": 9016,
+   "h": "3096e9efc40c661088172b6dc4834c18513da33bd265ea862c013bd8a64ab479"
+  },
+  {
+   "p": "retro-suite/gfx/zack/fisch.webp",
+   "s": 15244,
+   "h": "28454d5cbba0e47b04b64627816d214421c736b22fadbe4c5ae48c484fcb6514"
+  },
+  {
+   "p": "retro-suite/gfx/zack/henne.webp",
+   "s": 6032,
+   "h": "25362d55659b8bbd930fc16e17543d2fdc1b829e65f15f0c0a58f0a21ca182a2"
+  },
+  {
+   "p": "retro-suite/gfx/zack/index.json",
+   "s": 2346,
+   "h": "61252f471963395d94343a406f35b5be81707abcf55f14d3fc3b773effd915ef"
+  },
+  {
+   "p": "retro-suite/gfx/zack/kaese.webp",
+   "s": 668,
+   "h": "4a7d739967bc2f5c5ac5eea9723ded6c71531eb630a4f0a0f640d8652381a3f9"
+  },
+  {
+   "p": "retro-suite/gfx/zack/kerze.webp",
+   "s": 1920,
+   "h": "62ea51e519d847551b69950ff24b0692218ba2575a307618fc9dfdd2015d90d9"
+  },
+  {
+   "p": "retro-suite/gfx/zack/knopf.webp",
+   "s": 11948,
+   "h": "14e4da35a4503fcb6514825251a53e5dad55016aad2c3dea50569aa23c1ad034"
+  },
+  {
+   "p": "retro-suite/gfx/zack/kuchen.webp",
+   "s": 6020,
+   "h": "af15311013e33ec7fb6415f39db377ca79789f78a0b3bc4c9da952e3938ce834"
+  },
+  {
+   "p": "retro-suite/gfx/zack/kuh.webp",
+   "s": 2760,
+   "h": "24e39c20d013520a1011c3655a0c0432aeb8fc5ace97b9f90285fdb9e19280f0"
+  },
+  {
+   "p": "retro-suite/gfx/zack/lander.webp",
+   "s": 1612,
+   "h": "b59e6e4509358012c3f14e8144ffcdeed905d51ff5ef3acfa5e2c2271c886b84"
+  },
+  {
+   "p": "retro-suite/gfx/zack/nuss.webp",
+   "s": 634,
+   "h": "c0b908895b08b9caf40d6a4644786ace1ea36300e6f60809584b395a22cc7b7b"
+  },
+  {
+   "p": "retro-suite/gfx/zack/oben.webp",
+   "s": 4192,
+   "h": "d0d825f6b42c44bc3570d9be62f09c9e5332f4720d42102770a83d6895968673"
+  },
+  {
+   "p": "retro-suite/gfx/zack/patty.webp",
+   "s": 2956,
+   "h": "d1e7887e295c4173b7b935fbec7cb73f0182eb22be1fd0e6ca1578357098412f"
+  },
+  {
+   "p": "retro-suite/gfx/zack/pfanne.webp",
+   "s": 1306,
+   "h": "a1694e52ace9fe39fa45653b282ac313646be6e724d22f14c8e618a8e65743e0"
+  },
+  {
+   "p": "retro-suite/gfx/zack/pose.webp",
+   "s": 774,
+   "h": "467416c02d86b76682b0895499f277ef893cf977c1eee0c98d898208864608ac"
+  },
+  {
+   "p": "retro-suite/gfx/zack/pumpe.webp",
+   "s": 2352,
+   "h": "590dceef1bf224de7f9841c45d687ce14b367764b14740f1ae56ca439e3456c3"
+  },
+  {
+   "p": "retro-suite/gfx/zack/rad.webp",
+   "s": 4402,
+   "h": "d71f5ef59ff85541af2447b04c323c2725883b1e5a56cd7331b6ea4587ff0fec"
+  },
+  {
+   "p": "retro-suite/gfx/zack/salat.webp",
+   "s": 2510,
+   "h": "322ac26e8a42e0049dafca156925a846c1895516f4b2c3746e722bc28cabe129"
+  },
+  {
+   "p": "retro-suite/gfx/zack/salz.webp",
+   "s": 3046,
+   "h": "2e0f1474ce71f2a9280623aa0710fe24b68d079fc1aab35c3e282bca8d40b75e"
+  },
+  {
+   "p": "retro-suite/gfx/zack/schaf.webp",
+   "s": 10008,
+   "h": "aef1802f66c4f5fef70543488d33d045f497ef6511768c990d9b171ab8308e33"
+  },
+  {
+   "p": "retro-suite/gfx/zack/schluessel.webp",
+   "s": 684,
+   "h": "1afbdc3a4824d20e07b2bab297c8291e019b52dcd6893d5496b3b45218a49629"
+  },
+  {
+   "p": "retro-suite/gfx/zack/schnee.webp",
+   "s": 964,
+   "h": "f876a4e5956c93dac4854c50e6dac19a5dccc71cbe6a4ff3ba12e689ded8a355"
+  },
+  {
+   "p": "retro-suite/gfx/zack/spiegelei.webp",
+   "s": 978,
+   "h": "fbcd2ef9cad90ab42c74d0c5aede42da8e245f1a388722c170f223b1596a3567"
+  },
+  {
+   "p": "retro-suite/gfx/zack/stein.webp",
+   "s": 15070,
+   "h": "1a02d4c04f5bd8923f7167a4383f3b2af523ea342db6ea2be1ab9459b4356505"
+  },
+  {
+   "p": "retro-suite/gfx/zack/teller.webp",
+   "s": 998,
+   "h": "6cdb8419fc71ed8b72cc32053ee55ae35a2ed8ce90b633535036f52a3361c98b"
+  },
+  {
+   "p": "retro-suite/gfx/zack/toast.webp",
+   "s": 1830,
+   "h": "e6349ad5f5d806bbfad19dbdd732005a62026eee66afebfa93a07c324df14fff"
+  },
+  {
+   "p": "retro-suite/gfx/zack/toaster.webp",
+   "s": 2586,
+   "h": "1a59063bb30a30082883914c42cda64ddcafdd3a3b4c612b52e3773c9c01972b"
+  },
+  {
+   "p": "retro-suite/gfx/zack/tomate.webp",
+   "s": 892,
+   "h": "59dce94dcb9a68f642318fa38e959da615ea74cf4904b7fd89d323642a7d1d7c"
+  },
+  {
+   "p": "retro-suite/gfx/zack/topf.webp",
+   "s": 7226,
+   "h": "46b7f7200bfee1aa5027e4b3a799536b8f152272f2e65ad221ce5bb10f4b5344"
+  },
+  {
+   "p": "retro-suite/gfx/zack/ufo.webp",
+   "s": 2562,
+   "h": "498855025f71337cf3a3ac88a23dfc0489253a667ae327fd79306a10afe9f406"
+  },
+  {
+   "p": "retro-suite/gfx/zack/unten.webp",
+   "s": 704,
+   "h": "166e8076f56cfc13550994da71de7ceda79914ae6de15d6cde1581b19e8d3857"
+  },
+  {
+   "p": "retro-suite/gfx/zack/vogel.webp",
+   "s": 3612,
+   "h": "2821a3cd2e107fef461324c594a154f325c9b0d87d029d3cc5cefafd48268bae"
+  },
+  {
+   "p": "retro-suite/gfx/zack/zack.webp",
+   "s": 33300,
+   "h": "e532d4ab3f7432842d14b1304e7c1edac116346c690d609ec77d4f5159edb7b2"
+  },
+  {
    "p": "retro-suite/gfx/zotik/gross.webp",
    "s": 297514,
    "h": "4cca73e2b38608a69cf6c4d936c5f69084681c8fecf155f652af79c6e26a5639"
@@ -26618,13 +27153,13 @@
   },
   {
    "p": "retro-suite/index.html",
-   "s": 10254,
-   "h": "42d68be15f8bffa19c9e89329b1f7a88802c63265e5c8c54ddfb0911c975daa6"
+   "s": 10592,
+   "h": "a0b5e2b69d5346de3906548217f1a3534cd755edcad31a658bf0f65c982f4cf0"
   },
   {
    "p": "retro-suite/js/app.js",
-   "s": 25045,
-   "h": "a2cbbb1c42a9ceb6daef2c80e21c71970f476d88b5714f001ac18876cf9d7765"
+   "s": 25903,
+   "h": "828760494ad2c2c5f875e635394b24ce1dd1466035e250a0b0c90050c3a66e16"
   },
   {
    "p": "retro-suite/js/core.js",
@@ -26642,6 +27177,11 @@
    "h": "9d9caa709eeb29273cb59fd39a9e659401808eaf78576e4f51fc672ab24d31bf"
   },
   {
+   "p": "retro-suite/js/games/boxen.js",
+   "s": 22140,
+   "h": "ee58f185319644bf1ef59d62b5e5ea63754d3491030ed6793d269533c2dcc0b1"
+  },
+  {
    "p": "retro-suite/js/games/brausebande.js",
    "s": 24361,
    "h": "0edde74d8dda485e39444a81e84ebe3295ddeb1320b6e5b302bb12cd716c66cc"
@@ -26652,9 +27192,19 @@
    "h": "dabe47a2be26d921dbb84ed7ab6c55a379f5479e2f24fd781bf120e9bf91609a"
   },
   {
+   "p": "retro-suite/js/games/drei.js",
+   "s": 25190,
+   "h": "389db1ff9b2da3eec500eedd5c4a3e6e97b48e8e74c3ed618b0c3bbcbfb00299"
+  },
+  {
    "p": "retro-suite/js/games/echotiefe.js",
    "s": 29956,
    "h": "8a453f53677581aaa9eb05cddbf4b31f3789019ebf27768a92d021be4bf2f766"
+  },
+  {
+   "p": "retro-suite/js/games/fliesen.js",
+   "s": 22407,
+   "h": "1114ccb5bb06fced743148794adf344f61e977c14eb94cb82f497eeb66e68c9c"
   },
   {
    "p": "retro-suite/js/games/flocke.js",
@@ -26685,6 +27235,16 @@
    "p": "retro-suite/js/games/korallenstern.js",
    "s": 26274,
    "h": "c81bf3d66d5b25462a705813cebaf980ccd134cce16256043de4a903c1dfb2be"
+  },
+  {
+   "p": "retro-suite/js/games/korb.js",
+   "s": 27460,
+   "h": "c223d6fda23f5124386a166758888d19605309fda67325defd3fa590ed7fb7fa"
+  },
+  {
+   "p": "retro-suite/js/games/kranich.js",
+   "s": 34888,
+   "h": "150d5cc6879f790fee5804cc1d3a5080a596d9ecca305732e2335cb763aa0751"
   },
   {
    "p": "retro-suite/js/games/kruemelrennen.js",
@@ -26737,9 +27297,19 @@
    "h": "863a02fa258e8051fc11b4eec2426e6985d4927eff67274c13c09b138ae3a73e"
   },
   {
+   "p": "retro-suite/js/games/teppich.js",
+   "s": 33599,
+   "h": "1477b48ff12b2b1a23cff98ebab0b69d04738c627c93f0f79c840f12002eca79"
+  },
+  {
    "p": "retro-suite/js/games/theater.js",
    "s": 5435,
    "h": "5a784b5b885f35b63f3fcdef47e2612bf8721f2a13632b6fa9c48db522099961"
+  },
+  {
+   "p": "retro-suite/js/games/zack.js",
+   "s": 46262,
+   "h": "f1589499da2bb1dd54f87392d116e6e5499e41a821cbd6573ab8fc064b81d984"
   },
   {
    "p": "retro-suite/js/games/zotik.js",
@@ -26753,8 +27323,8 @@
   },
   {
    "p": "retro-suite/js/sound.js",
-   "s": 11072,
-   "h": "9fca9edad40757d1a324756c9d81481de30fc023592e3886a71ea82c621e97dd"
+   "s": 13081,
+   "h": "6288d1a39c103eeb76ac862dc707f5231d9240fd587a7d1f208d86fc2b44ea7d"
   },
   {
    "p": "retro-suite/js/welt.js",
@@ -35348,8 +35918,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242414,
-   "h": "28e054a724718952fb9a876689640431e87a4c55bae26d635ad659ef793963bc"
+   "s": 242722,
+   "h": "5627b73bf8c77368fca307060527f4c2d06180fafe30be8d9426f37761402c14"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -38498,8 +39068,8 @@
   },
   {
    "p": "thumbs/retro-suite.webp",
-   "s": 35558,
-   "h": "a889b4f62d1385e34385b81736903f13f0d82488e6126f675355a403e7af192f"
+   "s": 42024,
+   "h": "fe9310b2415cb0039627ebf529a11bbad54b98ed3ddf6d73005c3648a9fcb4e5"
   },
   {
    "p": "thumbs/ricopoly.webp",
@@ -38564,7 +39134,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2124,
-   "h": "c533f3be098689f3a33c9d0cf94f0e5e3f0978b69d57fb6e3c780dd99d7bc028"
+   "h": "da426479cb8c68727e8c025b8d10a978631626da90ca8f8667039fbc7b2137db"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
