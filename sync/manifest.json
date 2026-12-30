@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "6c686f9007c6",
- "generated": "2026-12-30T02:18:27+00:00",
- "commit": "c0d76b266a69b565acaecf2329e7364888bd67cf",
+ "version": "500105306f8b",
+ "generated": "2026-12-30T02:33:24+00:00",
+ "commit": "517abfa51805a365aec8ade751c3faa53085cf07",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12378,8 +12378,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3070,
-   "h": "afc3e1ef6c1407704a9d71c205d7a7e1d661b9e77fc6ff2f8572d436cb854eb0"
+   "s": 3068,
+   "h": "0102fd865f76bc97c6f5ed88951ba2772ac1e4e50811e9fff0b50f2b4b36c664"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -12453,23 +12453,23 @@
   },
   {
    "p": "cloud/anmacha-ach.js",
-   "s": 25255,
-   "h": "70b5ada8a94f8aead0ef8f86cb05c90209a862aec948d2f6d273bb50c7a0c195"
+   "s": 25253,
+   "h": "688034b6750efa263970655dc0e4c629927fbafeaf89ea0e08c7c71fd6c838b5"
   },
   {
    "p": "cloud/anmacha-board.js",
-   "s": 38049,
-   "h": "f659e78f968ca89c7e0582b75f728f03470eb5d6d0dfeba13744dea32083488a"
+   "s": 38043,
+   "h": "7624c70fd2440d35ac17b220d623271a72db070c5959139ac401ada8b8e8e092"
   },
   {
    "p": "cloud/anmacha-bug.js",
-   "s": 4823,
-   "h": "86bdbba065e307ea6373679e9af3ae8d743fcdd2008c5a977c8f709806f0d6b5"
+   "s": 4821,
+   "h": "0f92805876371dd1f99603f82559eac1fb7972c864a42848d762ee975962fc0c"
   },
   {
    "p": "cloud/anmacha-chat.js",
-   "s": 6019,
-   "h": "031a698c86036ac89ef4c5f2a19cbcd05391599d099e7540f0aa6e1634b3203b"
+   "s": 6017,
+   "h": "85a8f519bbd185ddcf64869b8916d68c8f7db8ee68c3ac984b315336147f0da7"
   },
   {
    "p": "cloud/anmacha-chatfilter.js",
@@ -12483,13 +12483,13 @@
   },
   {
    "p": "cloud/anmacha-engage.js",
-   "s": 8003,
-   "h": "221854507f54d8ebb381bf6e6917e55d571078d1b61fc7cd7728820c9d9cebb1"
+   "s": 8001,
+   "h": "349246e055b71ba7ab7f076728f1105d98e5c44c31482683634d4ddf1b1bbb4b"
   },
   {
    "p": "cloud/anmacha-gameach.js",
-   "s": 42980,
-   "h": "e828aaec11b441a33ad5463183bbcb499784e3126e14a6df2dad37f182801794"
+   "s": 43628,
+   "h": "64b3c5ebc6d4c9382b39a5cc8fc6de83fd911336d787e0086a62ea57dc727d2d"
   },
   {
    "p": "cloud/fire-peer.js",
@@ -15683,8 +15683,8 @@
   },
   {
    "p": "games.js",
-   "s": 55503,
-   "h": "0f4b53b010c9aa2f83f9b4e5ed398b86559efd1d81d9340d44e09433831af6d2"
+   "s": 55524,
+   "h": "cd62ffa2595b1d4ec4fbc6b642330edd1d8ff800092632ba2c0d025a09f1e5ed"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -15763,8 +15763,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173271,
-   "h": "eb3fe3eb3da68eb81416ffc754d8f4b74459ea1ba901a9d655051afbf3a34578"
+   "s": 172858,
+   "h": "ce2e19eb07d020a575eececbb16f6f5189d01df1b770dcfc71dd506c3f8c3447"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -16022,6 +16022,11 @@
    "h": "56d265b2a668fef17b7ee37d0f5250c10d8b29ac77880534e31460990366351e"
   },
   {
+   "p": "guides/lumenau.json",
+   "s": 45536,
+   "h": "aa39cfbe3c392e7b61b9d766a7d0c9e389127645ffdfc3fcb15aab735ef74343"
+  },
+  {
    "p": "guides/mimori.json",
    "s": 15866,
    "h": "cbce010221a31cc20f664f21edb53361d286a135e781a30b3aa31d2882884a0b"
@@ -16085,11 +16090,6 @@
    "p": "guides/ricorewi-world.json",
    "s": 96400,
    "h": "738e56cfd3c75f89ef53461277e65e8acd15c72c8cf25e169e3c1e3cc01ead83"
-  },
-  {
-   "p": "guides/ricoville.json",
-   "s": 37289,
-   "h": "5f403a66c79d9ec26206119269ce37e13741bfe769882d412c9d2044c88f6e37"
   },
   {
    "p": "guides/riftzone.json",
@@ -16737,6 +16737,71 @@
    "h": "14c626be404d5188444f9137fa57bef6a22e7938eb3ab4fde71e8af00f2ef162"
   },
   {
+   "p": "lumenau/assets/fredoka-latin-wght-normal-DM6njrJ3.woff2",
+   "s": 29732,
+   "h": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+  },
+  {
+   "p": "lumenau/assets/index-CVkPiU7o.js",
+   "s": 464680,
+   "h": "b187f1e4ae0e951108bae5f36f8939cd01039f66b3e82a0b5a14530cb6d298d5"
+  },
+  {
+   "p": "lumenau/assets/index-vxXRC02f.css",
+   "s": 33297,
+   "h": "b059a60204b9ed4fdab80cdedb454768702d613d0aba6d3914b42cdc6a188468"
+  },
+  {
+   "p": "lumenau/assets/three-BVUtAA-s.js",
+   "s": 532614,
+   "h": "26ca7ea6d78356793d66adfbd447fc69f580485ed6ce8758c0ac1365c54c43a3"
+  },
+  {
+   "p": "lumenau/card.jpg",
+   "s": 150525,
+   "h": "276d0e67b17c058d55978e15532558fbb5fdda7970ebecf64e27f5c904b3873d"
+  },
+  {
+   "p": "lumenau/favicon.svg",
+   "s": 514,
+   "h": "1b116e6f6be09072d7322bec3c41ea9dc44fe7ac69ea0f9fcf1657ebabe7a23f"
+  },
+  {
+   "p": "lumenau/icons/apple-touch-icon.png",
+   "s": 41276,
+   "h": "23de85c619c342a02c6bb6f935c0baaf556bbfb498de14f1fa05a97d20418392"
+  },
+  {
+   "p": "lumenau/icons/icon-192.png",
+   "s": 53485,
+   "h": "edd0cd8fbb85188d5138daca00f1fa68f0ef2800b24d5fef632d0e42a65bfa6a"
+  },
+  {
+   "p": "lumenau/icons/icon-512.png",
+   "s": 298268,
+   "h": "e44545c10864371ca1a8affd5c7b4b58fdea8c0c30b4b0d1fd4739e5122bb8be"
+  },
+  {
+   "p": "lumenau/icons/maskable-512.png",
+   "s": 303304,
+   "h": "05f1268055be0dba94a0a24dd96896614ca9b44579d96efe2264590406390f09"
+  },
+  {
+   "p": "lumenau/index.html",
+   "s": 2334,
+   "h": "265949459438d81a0c42f56b16a0952305006ba0a0e87a77a58cfaedc4626ee9"
+  },
+  {
+   "p": "lumenau/manifest.webmanifest",
+   "s": 767,
+   "h": "61b9f6dabf886729ad7954d0a939c989ca2c6865e61efeebeb7e4cb4d2529ad5"
+  },
+  {
+   "p": "lumenau/sw.js",
+   "s": 2290,
+   "h": "850d613e220fb1e527c089693c1290e5b74988ac49329665801332ea872a873a"
+  },
+  {
    "p": "manifest.webmanifest",
    "s": 715,
    "h": "8d3c54ea2493b87a40bd61e7f59e677dec0a1aa91f5483a7a595be4e7f24bbc0"
@@ -16838,8 +16903,8 @@
   },
   {
    "p": "modes.js",
-   "s": 3437,
-   "h": "84db81b73347e2dad5bb89bc382900ffef258a6085bd9a2385288d0c47e03316"
+   "s": 3468,
+   "h": "41559679b9bd3e40bba28b278a4668096edfee0518f28f7a87623e1b04ee18ed"
   },
   {
    "p": "partyverse/app/assets/BufferGeometryUtils-DMBVqCOs.js",
@@ -26377,66 +26442,6 @@
    "h": "2a0bd995e4abef2c28d4be8283cabeeceb452ef85dad13ce2d7fd7219dfaa2f7"
   },
   {
-   "p": "ricoville/assets/index-Ba31iYgM.js",
-   "s": 212100,
-   "h": "b293af607a01963f22fd79f9a442ff55b301e5dd01a61fcc42702b33851eb6f0"
-  },
-  {
-   "p": "ricoville/assets/index-DM7de2RE.css",
-   "s": 15059,
-   "h": "b2b553ebb4b92e02dfa95e84c6dae1b20246958bd9eb1f1615cdae13534e4669"
-  },
-  {
-   "p": "ricoville/assets/three-Cyi9Njma.js",
-   "s": 526541,
-   "h": "199e108e9ec9173fc9304fcc2735a001124ddcc33a03d1f4644b3761012161d2"
-  },
-  {
-   "p": "ricoville/card.svg",
-   "s": 11426,
-   "h": "1f7f1b7080652f793ef3366a2e2fcdad6b52221500582fc48d396692d51ee4a8"
-  },
-  {
-   "p": "ricoville/favicon.svg",
-   "s": 508,
-   "h": "42793c088b5a8cddaff5b7b5285a670fea272c9a8c6c6dcfe5014e1d9cafb32c"
-  },
-  {
-   "p": "ricoville/icons/apple-touch-icon.png",
-   "s": 4546,
-   "h": "9e4fa0d64cb8f3f4452dca7cea8c0e2bc3c8d3fc6344269a28d511fd2ff22173"
-  },
-  {
-   "p": "ricoville/icons/icon-192.png",
-   "s": 7761,
-   "h": "04fbfab4d56ce6ac065be19989d6c161925429f0b36b0fde6ac6b83ae5f0c93e"
-  },
-  {
-   "p": "ricoville/icons/icon-512.png",
-   "s": 3622,
-   "h": "faa3a8f96f5e1e8d2501cec113442e65f3d718e97a17df7296dee2e008303524"
-  },
-  {
-   "p": "ricoville/icons/maskable-512.png",
-   "s": 2696,
-   "h": "c18fbe55610e7dc21aced108e629b17a0c16da027acf79bfa162e2e4ea03b58f"
-  },
-  {
-   "p": "ricoville/index.html",
-   "s": 2189,
-   "h": "55891cf3b83daa4a475686f2e7a4e2efbacc4c63e74e12fca7fe0f07e41ae473"
-  },
-  {
-   "p": "ricoville/manifest.webmanifest",
-   "s": 767,
-   "h": "0d72ebafb5eccb7c97baf98d28edfdc92a4a32f76f96f1b609a632dd7bc87e6f"
-  },
-  {
-   "p": "ricoville/sw.js",
-   "s": 2296,
-   "h": "a6c48e784cd51799f82b6a928f4ced7c887211e164f8082919be2dce72fa3617"
-  },
-  {
    "p": "riftzone/app/assets/cars/hatchback.glb",
    "s": 232812,
    "h": "2f048d39451dfbb511e03bb09378bb7a021dd0274fff29d729a3ee0f8eb16ce2"
@@ -31063,8 +31068,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249313,
-   "h": "4d38970a3c7bb9075e7618d132be9327211aa2c090c19045a6ed71ad380c60ab"
+   "s": 248950,
+   "h": "fdcf39d6ee7f61b8df4b970c149c6cc501300ba98e6d0f5f7f7e2b6a053c6ed0"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -34172,6 +34177,11 @@
    "h": "751b2431fef9333a5220c9420f8be8e1a5d932d827e35353d900864d2a4f6974"
   },
   {
+   "p": "thumbs/lumenau.webp",
+   "s": 42132,
+   "h": "4068760efd3e94a45075251cc2d8c497ae961c50d960606d5588d9592a805263"
+  },
+  {
    "p": "thumbs/mimori.webp",
    "s": 24408,
    "h": "07e1526e45a86c49b5d7f5ae70ea1a5dcb57b8dfbf4c1c3f282895170891cae9"
@@ -34258,8 +34268,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2022,
-   "h": "c0285557f0e8ec807bbac968da62273b21383af91ee4ac00256de350a13699a2"
+   "s": 2045,
+   "h": "1c14fa32694094a9b7cae0f854d11af678d7bc9c84795a1e6fee67b2149ab2aa"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

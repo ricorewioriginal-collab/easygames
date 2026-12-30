@@ -90,29 +90,38 @@
       {id:"hotel",icon:"🏨",title:"Hotelier",desc:"Baue dein erstes Hotel."}
       ]
     },
-    // Echtes Erfolgssystem (Panel Aufgaben > Erfolge, 18 Meilensteine aus Lebenszeit-Statistik). Speicherformat: JSON {sum:Prüfsumme,city:"<JSON-String des Stadtstands>"}, Erfolge in city.achievements = Array von IDs (ohne Zeit, daher Wert 1). Die Beschreibungen zei
-    "ricoville": {
-      title: "RicoVille", keys: ["ricoville.save.main"],
+    // Echtes Erfolgssystem (Panel Aufgaben > Erfolge, 27 Meilensteine aus Lebenszeit-Statistik). Speicherformat: JSON {sum:Prüfsumme,city:"<JSON-String des Stadtstands>"}, Erfolge in city.achievements = Array von IDs (ohne Zeit, daher Wert 1). Die Beschreibungen zei
+    "lumenau": {
+      title: "Lumenau", keys: ["lumenau.save.main"],
       read: function (raw) { try{if(typeof raw!=='string'||!raw)return {};var w=JSON.parse(raw);var c=w&&w.city;var s=typeof c==='string'?JSON.parse(c):(w&&typeof w==='object'?w:null);var a=s&&s.achievements;if(!Array.isArray(a))return {};var r={};a.forEach(function(k){if(typeof k==='string')r[k]=1;});return r;}catch(e){return {};} },
       defs: [
-      {id:"a_rent10",icon:"🏠",title:"Hausverwaltung",desc:"Kassiere insgesamt 10-mal Miete."},
-      {id:"a_rent100",icon:"👑",title:"Mietkönig",desc:"Kassiere insgesamt 100-mal Miete."},
-      {id:"a_rent1000",icon:"🏙️",title:"Immobilienlegende",desc:"Kassiere insgesamt 1000-mal Miete."},
-      {id:"a_harv50",icon:"🌾",title:"Erntehelfer",desc:"Ernte insgesamt 50 Feldfrüchte."},
-      {id:"a_harv500",icon:"🚜",title:"Großbauer",desc:"Ernte insgesamt 500 Feldfrüchte."},
-      {id:"a_harv5000",icon:"🏆",title:"Kornkammer",desc:"Ernte insgesamt 5000 Feldfrüchte."},
-      {id:"a_shop25",icon:"🛍️",title:"Kaufmann",desc:"Kassiere insgesamt 25-mal in deinen Geschäften."},
-      {id:"a_shop250",icon:"💰",title:"Handelsfürst",desc:"Kassiere insgesamt 250-mal in deinen Geschäften."},
-      {id:"a_prod50",icon:"🏭",title:"Fabrikant",desc:"Stelle insgesamt 50 Waren her."},
-      {id:"a_prod500",icon:"⚙️",title:"Industriekapitän",desc:"Stelle insgesamt 500 Waren her."},
-      {id:"a_order10",icon:"🚂",title:"Logistiker",desc:"Schließe insgesamt 10 Lieferaufträge ab."},
-      {id:"a_order100",icon:"✈️",title:"Weltspediteur",desc:"Schließe insgesamt 100 Lieferaufträge ab."},
-      {id:"a_road100",icon:"🛣️",title:"Straßenbauer",desc:"Lege insgesamt 100 Straßenstücke an."},
-      {id:"a_deco50",icon:"🌷",title:"Stadtgärtner",desc:"Setze insgesamt 50 Dekorationen."},
-      {id:"a_deco300",icon:"🎨",title:"Gestaltungsgenie",desc:"Setze insgesamt 300 Dekorationen."},
-      {id:"a_expand5",icon:"🗺️",title:"Landvermesser",desc:"Erschließe insgesamt 5 Gebiete."},
-      {id:"a_up10",icon:"🔧",title:"Modernisierer",desc:"Baue Gebäude insgesamt 10-mal aus."},
-      {id:"a_coins",icon:"💎",title:"Erste Million",desc:"Verdiene insgesamt 1.000.000 Münzen."}
+      {id:"a_rent10",icon:"🏠",title:"Hausverwaltung",desc:"10× Miete kassieren."},
+      {id:"a_rent100",icon:"👑",title:"Mietkönig",desc:"100× Miete kassieren."},
+      {id:"a_rent1000",icon:"🏙️",title:"Immobilienlegende",desc:"1.000× Miete kassieren."},
+      {id:"a_harv50",icon:"🌾",title:"Erntehelfer",desc:"50 Feldfrüchte ernten."},
+      {id:"a_harv500",icon:"🚜",title:"Großbauer",desc:"500 Feldfrüchte ernten."},
+      {id:"a_harv5000",icon:"🏆",title:"Kornkammer",desc:"5.000 Feldfrüchte ernten."},
+      {id:"a_shop25",icon:"🛍️",title:"Kaufmann",desc:"25× in Geschäften kassieren."},
+      {id:"a_shop250",icon:"💰",title:"Handelsfürst",desc:"250× in Geschäften kassieren."},
+      {id:"a_prod50",icon:"🏭",title:"Fabrikant",desc:"50 Waren herstellen."},
+      {id:"a_prod500",icon:"⚙️",title:"Industriekapitän",desc:"500 Waren herstellen."},
+      {id:"a_order10",icon:"🚂",title:"Logistiker",desc:"10 Lieferaufträge abschließen."},
+      {id:"a_order100",icon:"✈️",title:"Weltspediteur",desc:"100 Lieferaufträge abschließen."},
+      {id:"a_road100",icon:"🛣️",title:"Straßenbauer",desc:"100 Straßenfelder bauen."},
+      {id:"a_deco50",icon:"🌷",title:"Stadtgärtner",desc:"50 Dekorationen setzen."},
+      {id:"a_deco300",icon:"🎨",title:"Gestaltungsgenie",desc:"300 Dekorationen setzen."},
+      {id:"a_expand5",icon:"🗺️",title:"Landvermesser",desc:"5 Gebiete erschließen."},
+      {id:"a_up10",icon:"🔧",title:"Modernisierer",desc:"10× Gebäude ausbauen."},
+      {id:"a_set1",icon:"📔",title:"Sammelfieber",desc:"Eine Sammlung eintauschen."},
+      {id:"a_set16",icon:"🏺",title:"Museumsreif",desc:"16 Sammlungen eintauschen."},
+      {id:"a_board25",icon:"📌",title:"Auf Zuruf",desc:"25 Kundenaufträge erfüllen."},
+      {id:"a_moment20",icon:"✨",title:"Mitten im Leben",desc:"20 Stadtmomente erleben."},
+      {id:"a_help25",icon:"🤝",title:"Gute Seele",desc:"25× Freunden helfen."},
+      {id:"a_franchise3",icon:"🏢",title:"Ladenkette",desc:"3 Filialen eröffnen."},
+      {id:"a_hunt5",icon:"🏮",title:"Lichterjäger",desc:"5 Lichterjagden mitmachen."},
+      {id:"a_light1",icon:"🪜",title:"Hundert Stufen",desc:"Den ersten Bauabschnitt am Leuchtturm fertigstellen."},
+      {id:"a_light5",icon:"🔆",title:"Das Große Licht",desc:"5 Bauabschnitte am Leuchtturm fertigstellen."},
+      {id:"a_coins",icon:"💎",title:"Erste Million",desc:"1.000.000 Münzen verdienen."}
       ]
     },
     // JSON-Objekt {achievements:{id:Zeitstempel ms}, stats, ...}; im Spiel 🏆 bei freigeschaltet, 🔒 sonst (kein eigenes Icon je Erfolg, daher 🏆). Einige Erfolge schalten Kosmetik frei (Hut/Spur/Würfel). Backup-Schlüssel partyverse.save.backup wird ignoriert.

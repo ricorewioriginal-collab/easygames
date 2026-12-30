@@ -159,36 +159,40 @@
    "trailer": null
   },
   {
-   "id": "ricoville",
-   "title": "RicoVille – Deine Stadt lebt!",
-   "desc": "Gemütliches 3D-Städtebauspiel in Iso-Ansicht: Straßen ziehen, Häuser bauen, Einwohner anlocken, Felder bestellen, Waren herstellen, Läden beliefern und Miete kassieren. Fabriken, Bahnhof, Hafen und Flughafen, Rathaus-Ausbau, neue Gebiete, über 80 Aufgaben mit Stadtgeschichte, Tages- und Wochenziele. Jahreszeiten, Wetter, Tag und Nacht mit leuchtenden Fenstern. Modi Nostalgisch, Entspannt und Kreativ; Handy und PC, offline spielbar, optionaler Google-Spielstand.",
-   "icon": "🏡",
-   "img": "ricoville/card.svg",
-   "bg": "linear-gradient(145deg,#2f7fd1,#55b86a 55%,#ffd36b)",
-   "glow": "rgba(255,211,107,.5)",
-   "path": "ricoville/",
-   "modes": {},
-   "multiplayer": false,
+   "id": "lumenau",
+   "title": "Lumenau – Stadt am Licht",
+   "desc": "Bring das Licht zurück an die Küste: großes 3D-Städtebauspiel mit Geschichte in 8 Kapiteln, 17 Filmszenen und einem Leuchtturm, der auf dich wartet. Baue über 150 Gebäude, bestelle Felder, halte Tiere, beliefere Läden, erfülle Kundenaufträge und vervollständige 16 Sammlungen. 🌐 Online in Echtzeit: Freunde per Link oder Code besuchen, aushelfen, beschenken, Filialen eröffnen und zusammen Laternen jagen. Jahreszeiten, Wetter, Tag und Nacht. Handy, PC, TV und Controller, offline spielbar.",
+   "icon": "🗼",
+   "img": "lumenau/card.jpg",
+   "bg": "linear-gradient(145deg,#24386f,#e0715c 58%,#ffd97a)",
+   "glow": "rgba(255,196,92,.5)",
+   "path": "lumenau/",
+   "modes": {
+    "online": true
+   },
+   "multiplayer": true,
    "guide": {
-    "anleitung": "RicoVille ist ein gemütliches Städtebauspiel in 3D. Du startest mit einem kleinen Rathaus, ein paar Straßen und zwei Äckern. Baue Häuser an Straßen, damit Einwohner einziehen, und kassiere ihre Miete. Wie viele Menschen in der Stadt leben dürfen, bestimmen Gemeinschaftsgebäude wie Rathaus, Schule oder Feuerwache. Auf Äckern säst und erntest du Feldfrüchte, Produktionsgebäude wie Mühle oder Molkerei machen daraus Waren, und Läden verkaufen diese Waren an deine Einwohner. Baustellen größerer Gebäude brauchen Baumaterial wie Bretter, Ziegel, Stahl oder Glas. Mit Erfahrung steigst du auf und schaltest neue Gebäude frei, mit Münzen und Einwohnern erschließt du neue Gebiete. Die Bürgermeisterin und weitere Bewohner führen dich mit über 80 Aufgaben durch die Stadtgeschichte, dazu gibt es Tages- und Wochenziele. Nostalgisch spielt mit Energie wie früher, Entspannt ohne Energie und mit halben Zeiten, im Kreativ-Sandkasten baust du frei auf einem eigenen Speicherplatz. Die Stadt wird lokal gespeichert, optional mit Google auf allen Geräten. NEU: Die Stadt folgt den echten Jahreszeiten (Frühlingsblüten, Herbstlaub, Schnee im Winter), zeitweise regnet oder schneit es, und nachts leuchten Fenster und Laternen. Das Baumenü zeigt jedes Gebäude als kleines 3D-Bild, dazu gibt es moderne Deko wie Windrad, Solarfeld, E-Ladesäule und E-Roller-Station.",
+    "anleitung": "In Lumenau ist vor dreißig Jahren das Große Licht erloschen. Du erbst das Bürgermeisteramt und bringst Stadt und Leuchtturm wieder zum Leben. Baue Häuser an Straßen, kassiere Miete, säe und ernte, stelle Waren her und beliefere Geschäfte. Beim Einsammeln springen Münzen, Sterne und Fundstücke heraus: Fahre schnell darüber, dann wächst der Lichtrausch-Bonus. Die Geschichte läuft über 8 Kapitel mit 17 Filmszenen, dazu kommen Nebenaufgaben, Kundenaufträge, 16 Sammlungen, Stadtmomente, Tages- und Wochenziele. 🌐 Online: Öffne unter „Freunde“ deine Stadt und schick Link oder Code weiter. Freunde kommen in Echtzeit vorbei, helfen aus, schenken Waren, eröffnen Filialen und jagen mit dir Laternen, ganz ohne Konto. Nostalgisch spielt mit Energie, Entspannt ohne, im Kreativ-Sandkasten baust du frei. Städte aus dem Vorgänger RicoVille werden übernommen.",
     "steuerung": [
-     "Smartphone und Tablet: Ziehen verschiebt die Karte, zwei Finger zoomen. Gebäude antippen kassiert, beliefert oder öffnet das Fenster. Beim Bauen erst den Platz antippen, dann mit ✓ bestätigen.",
-     "PC: Maus ziehen verschiebt, Mausrad zoomt, Klick baut oder öffnet. WASD/Pfeile verschieben, Q/E drehen die Ansicht, R dreht das Gebäude, B Baumenü, T Straßenmodus, Esc bricht ab."
+     "Smartphone und Tablet: Ein Finger schiebt, zwei Finger zoomen, Tippen wählt. Beim Bauen den Platz antippen und bestätigen.",
+     "PC: Maus ziehen schiebt, Mausrad zoomt, Klick wählt. B Bauen, T Straße, L Aufgaben, O Aufträge, C alles einsammeln, M Befehlsmenü, Q/E drehen, R Gebäude drehen, F Vollbild, Esc zurück.",
+     "TV-Fernbedienung und Tastatur: Pfeile bewegen das Zielkreuz, OK/Enter wählt, auf freiem Boden öffnet es das Befehlsmenü.",
+     "Controller: Stick bewegt, A wählt, B zurück, X sammelt alles ein, Y dreht, LB/RB zoomen, Start öffnet das Befehlsmenü."
     ],
     "tipps": [
-     "Häuser brauchen eine Straße direkt daneben, sonst zieht niemand ein.",
-     "Bäume, Parks und Brunnen in der Nähe erhöhen die Miete.",
-     "Läden verkaufen nur, wenn sie beliefert sind: halte im Lager immer etwas Ware bereit.",
-     "Wird der Platz knapp, bau ein Lagerhaus oder erschließe ein neues Gebiet.",
-     "Wetter und Jahreszeiten sind nur Optik und lassen sich in den Einstellungen abschalten; auf Grafik „Niedrig“ fallen Regen und Schnee weg, das schont den Akku."
+     "Folge der Geschichte: Kapitel 1 führt dich durch alle Grundlagen und zahlt gut.",
+     "Erhöhe zuerst die Einwohnergrenze mit Schule, Polizei und Feuerwache.",
+     "Sammle erst, wenn viel fertig ist – ein langer Lichtrausch gibt den größten Bonus.",
+     "Kunden am Schwarzen Brett zahlen mehr als der Wochenmarkt.",
+     "Hebe Bretter, Ziegel, Stahl und Glas für den Leuchtturm auf."
     ]
    },
-   "size": 789511,
-   "files": 12,
+   "size": 1913086,
+   "files": 13,
    "offline": true,
    "cloud": {
-    "game": "ricoville",
-    "prefix": "ricoville.save,ricoville.profile"
+    "game": "lumenau",
+    "prefix": "lumenau.save,lumenau.profile"
    },
    "trailer": null
   },
