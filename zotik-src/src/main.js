@@ -149,7 +149,7 @@ const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'hi
 const TX=createTex({T,renderer,hi:!TOUCH});
 let _dg=null;const DG=()=>_dg||(_dg=createDungeon({T,TX,M,mk,G,glow,scene}));
 /* Bodentextur je Kapitelwelt (CC0, public/tex) */
-const WGTEX={2:'forest',3:'cobble',4:'sand',5:'sand',6:'snow',7:'mud',8:'cobble',9:'snow',10:'marble',11:'rock'};
+const WGTEX={2:'forest',3:'cobble',4:'sand',5:'sand',6:'snow',7:'mud',8:'cobble',9:'snow',10:'snow',11:'rock'};
 const PR0=Math.min(devicePixelRatio||1,TOUCH?1.75:2);renderer.setPixelRatio(PR0);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=TOUCH?T.PCFShadowMap:T.PCFSoftShadowMap;
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -399,7 +399,7 @@ let _rgeo=null;function sammelring(x,y,z){if(!_rgeo){const L=[new T.TorusGeometr
   _rgeo=new T.BufferGeometry();_rgeo.setAttribute('position',new T.BufferAttribute(p,3));_rgeo.setAttribute('normal',new T.BufferAttribute(n,3));_rgeo.setIndex(new T.BufferAttribute(ix,1))}
   const r=mk(_rgeo,M(0xffc850,{m:.75,r:.25,e:0x8a5208,ei:.7}),x,y,z,1,1,1,false);r.add(mk(G.oct,M(0xfff0b0,{e:0xffc040,ei:1.4}),0,0,0,.13,.2,.13,false));return r}
 /* Farbe und Gestein der Sprungplatten je Kapitelwelt */
-const PLM={1:['rock',0xb4b2dc,2.2],2:['forest',0xa8cc78,1.9],3:['stone',0xc8a8b8,1.8],4:['stone',0xffd8a4,1.9],5:['coral',0xc8b8f0,2.1],6:['snow',0xc8dcff,1.25],7:['rock',0xa08078,1.7],8:['slate',0xb898e8,1.9],9:['marble',0xc4ccff,1.5],10:['marble',0xffe8c8,1.4]},plMat=n=>{const q=PLM[n];return q&&TX.tri(q[0],q[1],{s:1.4,gain:q[2],r:.9,obj:1,n:1})};
+const PLM={1:['rock',0xb4b2dc,2.2],2:['forest',0xa8cc78,1.9],3:['stone',0xc8a8b8,1.8],4:['stone',0xffd8a4,1.9],5:['coral',0xc8b8f0,2.1],6:['snow',0xc8dcff,1.25],7:['rock',0xa08078,1.7],8:['slate',0xb898e8,1.9],9:['marble',0xc4ccff,1.5],10:['marble',0xb8c4f4,1.5]},plMat=n=>{const q=PLM[n];return q&&TX.tri(q[0],q[1],{s:1.4,gain:q[2],r:.9,obj:1,n:1})};
 function platSkin(m,r,n){if(/[?&]noskin/.test(location.search))return;try{HSK('pl').then(M=>{const src=M.k1;if(!src)return;const c=src.clone(true),sz=src.userData.size||[1,.77,1],s=2*r*1.08,sy=s*.55,pm=plMat(n);if(pm)c.traverse(o=>{if(o.isMesh)o.material=pm});
   c.scale.set(s,sy,s);c.position.y=-sz[1]*sy;c.rotation.y=(m.position.x*3.7+m.position.z*1.3)%6.28;m.add(c);m.children[0].visible=false;renderer.shadowMap.needsUpdate=true}).catch(()=>{})}catch(e){}}
 function jumpPath(n,o){o=o||{};const col=o.col??(n===1?0x7ab0ff:CHP[n].glowc[0]),NS=o.steps||4;let q=null,dir=0;
@@ -484,7 +484,7 @@ function houseSkin(H0,g,w,d,h,rh,kind,wn=1){const W=WSK[wn],k=W.pick&&W.pick[kin
   /* Eingang vorn mittig (wie die Kollision): dunkle Türöffnung mit Holzrahmen vor der Fassade */
   const fz=(d+.5)/2+.02,dark=M(0x0c0806,{r:1}),fr=M(0x4a2e1c,{r:.8});sk.add(mk(G.box,dark,0,1.2,fz,1.5,2.4,.06,false));
   for(const sd of [-1,1])sk.add(mk(G.box,fr,sd*.8,1.25,fz+.03,.16,2.55,.12,false));sk.add(mk(G.box,fr,0,2.52,fz+.03,1.76,.16,.12,false));
-  HSK(W.f).then(m=>{const src=m[k];if(!src||!H0.sk)return;if(wn===8)src.traverse(o=>{if(o.isMesh&&!o.material.userData.ig){o.material.userData.ig=1;o.material.color.setRGB(2.6,2.2,3.2);o.material.emissive.setHex(0x0c0818)}});if(wn===7)src.traverse(o=>{if(!o.isMesh||o.material.userData.ig)return;o.material.userData.ig=1;if(o.material.name!=='Crystal'){o.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 q=diffuseColor.rgb;float d=smoothstep(.02,.22,max(q.g-q.r,(q.b-q.r)*.6)/(max(q.g,q.b)+.004)),l=dot(q,vec3(.35,.5,.35));diffuseColor.rgb=mix(q,l*(q.b>q.g?vec3(2.4,.62,.42):vec3(1.25,.82,.68)),d);}')};o.material.customProgramCacheKey=()=>'ignara';o.material.needsUpdate=true;return}{o.material.map=o.material.emissiveMap=null;o.material.color.setHex(0xff7a30);o.material.emissive.setHex(0xff4a10);o.material.emissiveIntensity=.8;o.material.needsUpdate=true}});const c=src.clone(true),sz=src.userData.size||[1,1,1];
+  HSK(W.f).then(m=>{const src=m[k];if(!src||!H0.sk)return;if(wn===10)src.traverse(o=>{if(!o.isMesh||o.material.userData.ig)return;const m=o.material=o.material.clone();m.userData.ig=1;m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 q=diffuseColor.rgb;float l=dot(q,vec3(.33));diffuseColor.rgb=mix(vec3(pow(l,.5)),pow(q,vec3(.5)),.3)*vec3(1.75,1.8,1.95);}')};m.customProgramCacheKey=()=>'elyndra'});if(wn===8)src.traverse(o=>{if(o.isMesh&&!o.material.userData.ig){o.material.userData.ig=1;o.material.color.setRGB(2.6,2.2,3.2);o.material.emissive.setHex(0x0c0818)}});if(wn===7)src.traverse(o=>{if(!o.isMesh||o.material.userData.ig)return;o.material.userData.ig=1;if(o.material.name!=='Crystal'){o.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 q=diffuseColor.rgb;float d=smoothstep(.02,.22,max(q.g-q.r,(q.b-q.r)*.6)/(max(q.g,q.b)+.004)),l=dot(q,vec3(.35,.5,.35));diffuseColor.rgb=mix(q,l*(q.b>q.g?vec3(2.4,.62,.42):vec3(1.25,.82,.68)),d);}')};o.material.customProgramCacheKey=()=>'ignara';o.material.needsUpdate=true;return}{o.material.map=o.material.emissiveMap=null;o.material.color.setHex(0xff7a30);o.material.emissive.setHex(0xff4a10);o.material.emissiveIntensity=.8;o.material.needsUpdate=true}});const c=src.clone(true),sz=src.userData.size||[1,1,1];
     const sx=(w+.5)/(sz[0]*bf),sz2=(d+.5)/(sz[2]*bf),sy0=(h+rh+.8)/sz[1],sy=k==='hs4'||sz[1]>1.2?(sx+sz2)/2*.9:Math.max(sy0*.85,Math.min(sy0*1.3,(sx+sz2)/2));
     c.position.set(0,.15,0);c.scale.set(sx,sy,sz2);sk.add(c);renderer.shadowMap.needsUpdate=true}).catch(()=>{H0.wm.visible=true;H0.roof.visible=H0.ceil.visible=true;for(const m of H0.wins)m.visible=true;g.remove(sk);H0.sk=null})}
 function house(x,z,w,d,h,wall,roof,ry,opt){
@@ -1911,9 +1911,9 @@ const CHP={
    after:['Die Wolken tragen uns überall hin.','Die Sterne verraten mir viele Geheimnisse.'],
    folk:[['Sora',V(0xe0c0ff,0x7a4a9a,0x4a2a6a,{sc:.9}),['Meine Sternenkarten sind die besten.','Die Sterne verraten mir viele Geheimnisse.']],['Ilvo',V(0x6ab0e0,0x2a5a8a,0xf0d080,{pack:1,sc:.95}),['Die Wolken tragen uns überall hin.','Pass auf, dass dich kein Windstoß erwischt!']],['Pim',V(0xff9ac0,0x8a4a6a,0x8a4a2a,{sc:.62}),['Ich fliege später mal ein eigenes Luftschiff!','Hast du Felli mitgebracht? Er ist so süß!']]]}},
 10:{name:'Elyndra',sub:'Der Weltenkern',at:'in Elyndra',hubN:'Elyndra',wildN:'Realitätsebenen',depthN:'Weltenkern',
-  sky:[[.03,.03,.1],[.25,.25,.5],[.95,.88,.7],[1,.9,.6],[1,.95,.8]],moon:0xffffff,fog:[0x4a4468,.0036],hemi:[0xfff0d8,0x403858,.9],lite:[0xfff4e0,1.25],stars:1,expo:1.1,
-  pal:{g1:0xd8c898,g2:0xb8a878,path:0xf0e0b0,arena:0x8a7a50,rock:0xa09070},hub:[0xf0e8d0,0xe0d4b0,0xc8a050,0x8a8ac8],
-  trees:['crystal','spire','broad'],leaf:[0xfff0c0,0xe8d8ff,0xc8e8ff],trunk:0xc8b890,emis:0x504830,grass:[0xe8d8a0,0xf0e8c0],glowc:[0xfff0a0,0xc8e0ff],flow:[0xffffff,0xffe27a],rift:0xffe890,land:'core',
+  sky:[[.01,.07,.13],[.05,.29,.36],[.86,.66,.36],[.6,.48,.26],[.5,.85,.8]],moon:0xfff4d8,fog:[0x4c7c80,.0034],hemi:[0xc8ecec,0x5c5870,.85],lite:[0xffe4b8,1.25],stars:1,expo:1.02,
+  pal:{g1:0x1c5c64,g2:0x34487c,path:0xc09850,arena:0x3c4478,rock:0x3c5c74},hub:[0xf0e8d0,0xe0d4b0,0xc8a050,0x8a8ac8],
+  trees:['crystal','spire','broad'],leaf:[0xf0b850,0xf098b8,0x58c8b8],trunk:0xc8a060,emis:0x403020,grass:[0xe0a848,0x48b0a0],glowc:[0xfff0a0,0xc8e0ff],flow:[0xffffff,0xffe27a],rift:0xffe890,land:'core',
   elder:['Veyra',V(0xe0e0f0,0x8a8ab0,0xffffff,{sc:1,wide:1.05})],bk:'Spiegel',bkp:'Spiegel wecken',ord:1,
   A:['Spiegelspinne',140,28,0xe8f0ff],B:['Echokrieger',185,29,0xffd8a0],M:['Weltenwächter',520,33,0xc8c8f0,'Wächter des Wächtertors'],X:['Elyon',1450,32,0xfff0b0,'Wächter des Weltenkerns'],
   d:{intro:[['Veyra','Zotik. Wir haben gewartet. Elyndra ist der Weltenkern, der Punkt, an dem alle Welten zusammenlaufen.'],['Zotik','Und der Weltenspalt?'],['Veyra','Wecke die Spiegel in der richtigen Reihenfolge, dann öffnet sich das Wächtertor. Dahinter wartet Elyon im Weltenkern.']],
@@ -2529,7 +2529,7 @@ const CAR={
 };
 /* Echte Baumarten und Felsen je Kapitelwelt (models/ph) */
 const NATW={2:{broad:['laub4','laub2','laub1','laub5']},3:{broad:['laub5','laub2'],dead:['kahl1','kahl2']},7:{dead:['kahl1','kahl2','totbaum3']},8:{dead:['kahl2','kahl1']},9:{broad:['laub4','laub5']},10:{broad:['laub4','laub2']}};
-const NATR={2:['moosfels1','moosfels2','moosfels3','moosfels4'],4:['wuestenfels1','wuestenfels2','fels4'],5:['fels1','fels4','fels2'],6:['mondfels1','moosfels4','mondfels2'],7:['mondfels1','mondfels2','fels3'],9:['mondfels1','mondfels2'],11:['mondfels1','mondfels2']};
+const NATR={2:['moosfels1','moosfels2','moosfels3','moosfels4'],4:['wuestenfels1','wuestenfels2','fels4'],5:['fels1','fels4','fels2'],6:['mondfels1','moosfels4','mondfels2'],7:['mondfels1','mondfels2','fels3'],9:['mondfels1','mondfels2'],10:['mondfels1','mondfels2'],11:['mondfels1','mondfels2']};
 function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
   const C=CHP[n],R=mul32(7000+n*131),rr=(a,b)=>a+R()*(b-a),rp=a=>a[R()*a.length|0],ph=n*1.7,amp=C.amp||1,P=C.pal,cs=()=>chCs(n);
   const mir=n%2===0?1:-1;
@@ -2604,7 +2604,7 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
       const pd=Math.abs(x-pathx(z));if(z<80&&z>-158){c.lerp(cp,(1-sm(1.6,4.2,pd))*.9)}if((Math.abs(x)>104||z>52||z<-206)&&hh<1.4)c.lerp(SAND,sm(1.4,-.2,hh)*.85);
       c.lerp(ca,(1-sm(26,36,da))*.9);if(hh>5)c.lerp(cr,sm(5,12,hh));col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
     g.setAttribute('color',new T.BufferAttribute(col,3));g.computeVertexNormals()}
-  const terr=new T.Mesh(g,TX.tri(WGTEX[n]||'grass',0xffffff,{vc:1,s:.22,gain:2.1,n:.8,r:.95}));terr.receiveShadow=true;scene.add(terr);WLD.terr=terr;seaRing(n,SEA);
+  const terr=new T.Mesh(g,TX.tri(WGTEX[n]||'grass',0xffffff,{vc:1,s:.22,gain:2.1,n:.8,r:n===10?.5:.95}));terr.receiveShadow=true;scene.add(terr);WLD.terr=terr;seaRing(n,SEA);
   {const NX=135,NZ=160,gx=TW/NX,gz=TD/NZ,x0=TCX-TW/2,z0=TCZ-TD/2,HG=new Float32Array((NX+1)*(NZ+1));for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++)HG[j*(NX+1)+i]=h(x0+i*gx,z0+j*gz);
     WLD.hm=(x,z)=>{const fx=(x-x0)/gx,fz=(z-z0)/gz;if(fx<0||fz<0||fx>=NX||fz>=NZ)return h(x,z);const i=fx|0,j=fz|0,u=fx-i,v=fz-j,a=HG[j*(NX+1)+i],b=HG[j*(NX+1)+i+1],c=HG[(j+1)*(NX+1)+i],d=HG[(j+1)*(NX+1)+i+1];
       return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v)}}
@@ -2615,7 +2615,7 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
     iPi=mkI(PINE,new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,roughness:.75,emissive:emi,emissiveIntensity:.5}),1300,true),iGr=mkI(PG.grass,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,color:0xffffff,roughness:1}),3600,false),
     iRo=mkI(PG.rock,TX.tri('rock',0xffffff,{s:.6,gain:2}),260,true),iSh=mkI(PG.cap,new T.MeshBasicMaterial({color:0xffffff}),300,false),
     iSt=mkI(PG.stem,new T.MeshStandardMaterial({color:0xcfd8ee,roughness:.9}),300,false),iCr=mkI(PG.crystal,new T.MeshStandardMaterial({color:0xffffff,emissive:C.glowc[0],emissiveIntensity:1.5,roughness:.25}),420,false),
-    iFl=mkI(PG.flower,new T.MeshBasicMaterial({color:0xffffff}),700,false),iPa=mkI(PG.pave,TX.tri('cobble',0xffffff,{s:.5,gain:1.8,r:1}),220,false);
+    iFl=mkI(PG.flower,new T.MeshBasicMaterial({color:0xffffff}),700,false),iPa=mkI(PG.pave,n>8?TX.tri('marble',0xd0d8ff,{s:.5,gain:1.7,r:.5}):TX.tri('cobble',0xffffff,{s:.5,gain:1.8,r:1}),220,false);
   const free=(x,z,d)=>!(AM&&AM.E(x,z)>-6)&&!(LAKE&&Math.hypot(x-LAKE.x,z-LAKE.z)<LAKE.r*1.35+6)&&Math.hypot(x,z)>=(z>-10?30:36)&&bflat(x,z,BPADS)<.5&&Math.hypot(x,z+182)>=d&&!np(x,z,6.5)&&h(x,z)<6.5&&Math.abs(x)<122&&z>-228&&z<66;
   let TNC=0;const tc=(...a)=>{if(!TNC)addCol(...a)};
   let nI=0;const NLW=[],PALMS=[],NK=Object.assign({broad:['laub2','laub1','laub4','laub5'],pine:['tanne1','tanne2'],dead:['kahl1','kahl2','totbaum3'],cactus:['kaktus1','kaktus2','kaktus1','koecher1']},NATW[n]||{}),NMIX={2:.25,3:.15,4:0,6:.6,7:.5,8:.75,9:.85,10:.8,11:.8}[n]??.4;
@@ -3990,7 +3990,7 @@ function seaRing(n,y){const sh=new T.Shape([new T.Vector2(-900,-900),new T.Vecto
   const gx=0,gz=72,gy=hgt(gx,gz),gt=new T.Group();gt.position.set(gx,gy,gz);
   for(const sx of [-1,1]){gt.add(mk(G.cyl,M(0xd8d0c0,{r:.7}),sx*2.4,1.9,0,.35,3.8,.35));gt.add(mk(G.sph0,M(0x8ad0ff,{e:0x6ac0ff,ei:2}),sx*2.4,4,0,.32,.32,.32,false))}
   const arc=new T.Mesh(new T.TorusGeometry(2.4,.12,8,24,Math.PI),M(0x8ad0ff,{e:0x6ac0ff,ei:1.8}));arc.position.y=3.8;gt.add(arc);gt.add(glow(0x8ad0ff,4,0,3,0,.6));scene.add(gt);addCol(gx-2.4,gz,.4);addCol(gx+2.4,gz,.4)}
-const KPL={9:['marble',0xb4c0ff,{vc:1,s:.3,gain:1.4,r:.4}],8:['cobble',0xb8a8d8,{vc:1,s:.34,gain:1.9,r:.7}],7:['slate',0xd8b0a8,{vc:1,s:.35,gain:1.6,r:.75}],6:['slate',0xb8c8e8,{vc:1,s:.35,gain:1.7,r:.8}],5:['marble',0x9adcd8,{vc:1,s:.35,gain:1.3,r:.45}],4:['stone',0xffd8a0,{vc:1,s:.5,gain:1.7,r:.8}],3:['brick',0xf098d8,{vc:1,s:.42,gain:11,r:.85}],2:['stone',0xb9b48c,{vc:1,s:.4,gain:1.8,r:.9}]};   /* Belag des Dorfplatzes je Welt */
+const KPL={10:['marble',0xb4bcf4,{vc:1,s:.3,gain:1.5,r:.3}],9:['marble',0xb4c0ff,{vc:1,s:.3,gain:1.4,r:.4}],8:['cobble',0xb8a8d8,{vc:1,s:.34,gain:1.9,r:.7}],7:['slate',0xd8b0a8,{vc:1,s:.35,gain:1.6,r:.75}],6:['slate',0xb8c8e8,{vc:1,s:.35,gain:1.7,r:.8}],5:['marble',0x9adcd8,{vc:1,s:.35,gain:1.3,r:.45}],4:['stone',0xffd8a0,{vc:1,s:.5,gain:1.7,r:.8}],3:['brick',0xf098d8,{vc:1,s:.42,gain:11,r:.85}],2:['stone',0xb9b48c,{vc:1,s:.4,gain:1.8,r:.9}]};   /* Belag des Dorfplatzes je Welt */
 const KWT={3:['brick',{s:.45,gain:11,r:.9}]};   /* Mauern der Stadtviertel: Oberfläche statt glatter Farbe */
 /* Marktplatz-Teile aus dem Bausatz der Welt auf freie Plätze rund um den Brunnen, Wege, Türen und Tor bleiben frei */
 function kitDeko(K,np){for(const [n,a,r,cr] of [['stand',.55,9.6,1.6],['stand',3.75,9.8,1.6],['banner',1.05,12.6,.3],['banner',2.1,12.6,.3],['banner',4.45,12.4,.3],['banner',4.98,12.4,.3],['bank',2.6,8.6,.7],['bank',5.7,8.8,.7],['kuebel',.05,7.4,.5],['kuebel',3.1,7.4,.5],['kuebel',1.25,8,.5],['kuebel',4.2,7.6,.5],['kuebel',5.25,7.6,.5]])for(let t=0;t<14;t++){

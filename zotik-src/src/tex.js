@@ -18,9 +18,9 @@ export function createTex({ T, renderer, hi }) {
       sh.vertexShader = 'varying vec3 vTriP; varying vec3 vTriN;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
   { vec4 tp = vec4(transformed, 1.0); vec3 tn = objectNormal;
   #ifdef USE_INSTANCING
-    tp = instanceMatrix * tp; tn = mat3(instanceMatrix) * tn;
+    mat3 im = mat3(instanceMatrix); tp = instanceMatrix * tp; tn = im * (tn / vec3(dot(im[0], im[0]), dot(im[1], im[1]), dot(im[2], im[2])));   /* ungleich gestreckte Instanzen: Normale richtig mitnehmen, sonst verschmiert die Projektion */
   #endif
-    vTriP = ${o.obj ? 'tp.xyz' : '(modelMatrix * tp).xyz'}; vTriN = normalize(${o.obj ? 'tn' : 'mat3(modelMatrix) * tn'}); }`);
+    vTriP = ${o.obj ? 'tp.xyz' : '(modelMatrix * tp).xyz'}; vTriN = normalize(${o.obj ? 'tn' : 'mat3(modelMatrix) * (tn / vec3(dot(modelMatrix[0].xyz, modelMatrix[0].xyz), dot(modelMatrix[1].xyz, modelMatrix[1].xyz), dot(modelMatrix[2].xyz, modelMatrix[2].xyz)))'}); }`);
       sh.fragmentShader = 'uniform sampler2D triD; uniform sampler2D triN; uniform float triS; uniform float triG; uniform float triNS; varying vec3 vTriP; varying vec3 vTriN;\n' + sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
   vec3 triW = pow(abs(vTriN), vec3(4.0)); triW /= (triW.x + triW.y + triW.z + 1e-4);
