@@ -4,6 +4,7 @@ import type { Session, Result } from '../modes/session';
 import type { Settings } from '../save/store';
 import type { AudioEngine, AudioState } from '../audio/audio';
 import { WorldView, type WorldQuality } from '../engine/world';
+import { Post } from '../engine/post';
 import { TrainsView, poseOf, type TrainPose } from '../engine/trains3d';
 import { CameraRig, CAM_NAMES, type CamMode } from '../engine/cameras';
 import { Input, ACTION_LABELS, PAD_HELP, type Action } from '../input/input';
@@ -14,7 +15,7 @@ import { hint, padName } from '../ui/inputhint';
 import { lookahead } from '../operations/lookahead';
 import type { Train } from '../trains/train';
 import { buildCab, type CabModel, type CabState } from '../engine/models/cab';
-import type { Quality } from '../engine/models/vehicles';
+import { setVehicleNight, type Quality } from '../engine/models/vehicles';
 import { helpContent } from '../ui/help';
 import { StopSign } from '../engine/stopsign';
 import { Interior } from '../engine/interior';
@@ -40,17 +41,20 @@ export interface GameOpts {
 const _off = new THREE.Matrix4();
 const CAMS: CamMode[] = ['cab', 'chase', 'front', 'rear', 'passenger', 'trackside', 'free'];
 
-export function qualityOf(s: Settings): { world: WorldQuality; model: Quality; pixel: number } {
+export interface Qual { world: WorldQuality; model: Quality; pixel: number; post: boolean; tex: 256 | 512; auto: boolean }
+export function qualityOf(s: Settings): Qual {
   let q = s.quality;
+  const auto = q === 'auto';
   if (q === 'auto') {
     const mobile = matchMedia('(pointer: coarse)').matches;
-    const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
-    // Automatisch lieber flüssig als detailreich: Handys niedrig, Rechner mittel
-    q = mobile ? (mem >= 8 ? 'mid' : 'low') : 'mid';
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const mem = nav.deviceMemory, cores = nav.hardwareConcurrency || 4;
+    // Handy: mittel ab 8 GB (oder iPhone/iPad, die keinen Wert melden); PC: hoch bei kräftigem Prozessor. Ruckelt es, regelt adaptRes nach.
+    q = mobile ? (mem === undefined ? 'mid' : mem >= 8 ? 'mid' : 'low') : cores >= 8 && (mem ?? 8) >= 8 ? 'high' : 'mid';
   }
-  if (q === 'low') return { world: { level: 'low', viewDist: 1400, shadows: false }, model: 'low', pixel: 1 };
-  if (q === 'mid') return { world: { level: 'mid', viewDist: 2400, shadows: false }, model: 'medium', pixel: 1.25 };
-  return { world: { level: 'high', viewDist: 3800, shadows: true }, model: 'high', pixel: 1.75 };
+  if (q === 'low') return { world: { level: 'low', viewDist: 1500, shadows: false }, model: 'low', pixel: 1.25, post: false, tex: 256, auto };
+  if (q === 'mid') return { world: { level: 'mid', viewDist: 2400, shadows: true }, model: 'medium', pixel: 1.5, post: true, tex: 512, auto };
+  return { world: { level: 'high', viewDist: 3800, shadows: true }, model: 'high', pixel: 2, post: true, tex: 512, auto };
 }
 
 export class Game {
@@ -62,6 +66,9 @@ export class Game {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private view: WorldView;
+  private post: Post | null = null;
+  private head: THREE.SpotLight | null = null;
+  private tint = new THREE.Color();
   private trains: TrainsView;
   private stopSign: StopSign;
   private rig: CameraRig;
@@ -104,14 +111,15 @@ export class Game {
     this.canvas = canvas; this.root = root; this.s = s; this.ctx = ctx; this.o = o;
     this.qual = qualityOf(ctx.settings);
     this.s.autoDoors = ctx.settings.controls === 'simple';
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: this.qual.world.level !== 'low', powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !this.qual.post, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.qual.pixel));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1;
     this.renderer.shadowMap.enabled = this.qual.world.shadows;
     this.rig = new CameraRig(innerWidth / innerHeight);
     this.view = new WorldView(this.renderer, this.scene, s.world.net, this.qual.world);
-    this.trains = new TrainsView(this.scene, s.world.net, this.qual.model);
+    if (this.qual.post) { this.post = new Post(this.renderer, 4, this.qual.world.level === 'high' ? 5 : 4); this.view.direct = false; }
+    this.trains = new TrainsView(this.scene, s.world.net, this.qual.model, this.qual.world.shadows);
     this.stopSign = new StopSign(this.scene);
     this.hud = new Hud(root, this, s, ctx.settings, o.mode);
     if (o.mode === 'box') { this.openMap(true); }
@@ -141,7 +149,7 @@ export class Game {
     removeEventListener('resize', this.resize);
     document.removeEventListener('visibilitychange', this.vis);
     this.unbindPointer();
-    this.cab?.dispose(); this.interior?.dispose(); this.stopSign.dispose(); this.trains.dispose(); this.view.dispose();
+    this.cab?.dispose(); this.interior?.dispose(); this.stopSign.dispose(); this.trains.dispose(); this.view.dispose(); this.post?.dispose(); this.head?.dispose();
     this.renderer.dispose();
     this.ctx.audio.update(0.1, silentAudio());
   }
@@ -149,6 +157,7 @@ export class Game {
   private resize = () => {
     const w = innerWidth, hh = innerHeight;
     this.renderer.setSize(w, hh, false);
+    if (this.post) { const b = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.post.setSize(Math.max(2, b.x), Math.max(2, b.y)); }
     this.rig.cam.aspect = w / hh; this.rig.applyFov();
   };
   private vis = () => { if (document.hidden && !this.paused) this.setPaused(true); };
@@ -184,8 +193,8 @@ export class Game {
     const ct = t ?? this.watched(dt);
     this.updateCamera(dt, ct);
     const cabOn = this.rig.mode === 'cab' && !!t;
-    if (this.replay) this.trains.syncPoses(this.replay.poses[this.replay.i] ?? [], t?.id ?? null);
-    else this.trains.sync(w, this.rig.cam.position, this.qual.world.viewDist, ct?.id ?? null, cabOn && !!t?.consist[0]?.type.cab);
+    if (this.replay) this.trains.syncPoses(this.replay.poses[this.replay.i] ?? [], t?.id ?? null, dt);
+    else this.trains.sync(w, this.rig.cam.position, this.qual.world.viewDist, ct?.id ?? null, cabOn && !!t?.consist[0]?.type.cab, this.paused ? 0 : dt * Math.min(2, this.warp));
     this.syncCab(cabOn, t, dt);
     this.syncInterior(t);
     // Innenansichten nach dem Platzieren der Fahrzeuge setzen, sonst hinkt die Kamera einen Takt hinterher (Wackeln)
@@ -193,20 +202,47 @@ export class Game {
     const plan = t ? w.plans.get(t.id) : undefined;
     this.stopSign.update(w.net, t && plan?.svc && plan.state === 'run' ? w.stopTarget(t, plan) : null);
     this.view.update(this.rig.cam, this.env(), dt);
-    this.renderer.render(this.scene, this.rig.cam);
+    if (!this.paused) this.trains.smoke.update(dt, this.view.smokeLight(this.tint), w.weather.wind);
+    this.light(ct);
+    this.draw();
     this.hud.update(dt);
     if (this.map) this.map.draw();
     this.audio(dt, t);
   };
 
+  private draw() { if (this.post) this.post.render(this.scene, this.rig.cam); else this.renderer.render(this.scene, this.rig.cam); }
+
+  /** Nacht und Tunnel: Fenster, Anzeigen, Scheinwerferkegel des eigenen Zuges */
+  private light(t: Train | null) {
+    const p = this.rig.cam.position, tun = this.view.inTunnel(p.x, p.y, p.z), n = Math.max(this.view.night, tun ? 0.85 : 0);
+    setVehicleNight(n);
+    if (n > 0.25 && !this.head) {
+      const l = this.head = new THREE.SpotLight(0xfff0d2, 0, 260, 0.3, 0.75, 1.1);
+      this.scene.add(l, l.target);
+    }
+    const l = this.head; if (!l) return;
+    const on = n > 0.12 && !!t && t.ctl.lights > 0 && !!this.trains.leadGroup;
+    l.intensity = on ? (t!.ctl.lights === 2 ? 190 : 95) * n : 0;
+    if (!on) return;
+    const m = this.trains.leadMatrix, half = t!.consist[0].type.len / 2 + 0.6;
+    const fl = t!.consist[0].flipped ? -1 : 1;
+    l.position.set(fl * half, 1.9, 0).applyMatrix4(m); l.target.position.set(fl * (half + 60), 0.2, 0).applyMatrix4(m);
+  }
+
   /** Dynamische Auflösung: bei Ruckeln Pixeldichte senken, bei Reserve langsam zurück (gegen Ruckeln auf Handys) */
-  private resScale = 1; private resGood = 0;
+  private resScale = 1; private resGood = 0; private slow = 0;
   private adaptRes(cap: number) {
     const target = Math.min(cap || 60, 60);
     const base = Math.min(window.devicePixelRatio || 1, this.qual.pixel);
     let k = this.resScale;
     if (this.fps < target * 0.8) { k = Math.max(0.55, k - 0.12); this.resGood = 0; }
     else if (this.fps >= target * 0.95 && k < 1 && ++this.resGood >= 4) { k = Math.min(1, k + 0.08); this.resGood = 0; }
+    // Automatik: hilft weniger Auflösung nicht, Schatten und Nachbearbeitung abschalten
+    if (this.qual.auto && k <= 0.6 && this.fps < target * 0.6 && ++this.slow === 3) {
+      if (this.post) { this.post.dispose(); this.post = null; this.view.direct = true; }
+      this.qual = { ...this.qual, world: { ...this.qual.world, shadows: false, viewDist: Math.min(1800, this.qual.world.viewDist) } };
+      this.view.setQuality(this.qual.world); k = 0.8;
+    }
     if (k !== this.resScale) { this.resScale = k; this.renderer.setPixelRatio(Math.max(0.5, base * k)); this.resize(); }
   }
 
@@ -217,6 +253,8 @@ export class Game {
       weather: w.weather.kind, season: w.weather.season,
       signalAspect: (id: string) => w.il.signalState.get(id)?.aspect ?? 'stop',
       crossingClosed: (id: string) => w.crossings.get(id)?.closed ?? 0,
+      signalInfo: (id: string) => w.il.signalState.get(id),
+      doors: this.trains.doors,
       lightning: w.weather.kind === 'storm' && Math.random() < 0.002,
     };
   }
@@ -786,7 +824,7 @@ export class Game {
     if (r.t >= 0.5) { r.t = 0; r.i++; if (r.i >= r.poses.length) { r.i = Math.max(0, r.poses.length - 120); } }
   }
   private screenshot() {
-    this.renderer.render(this.scene, this.rig.cam);
+    this.draw();
     this.canvas.toBlob((b) => {
       if (!b) { toast('Bildschirmfoto nicht möglich', 'warn'); return; }
       const a = h('a', { href: URL.createObjectURL(b), download: `ricorail-${Date.now()}.png` });

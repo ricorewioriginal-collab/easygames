@@ -80,6 +80,8 @@ export class WorldView {
   /** Nachbearbeitung aktiv: Szene wird linear in einen Puffer gerendert */
   set direct(v: boolean) { this.sky.direct = v; }
   get night() { return this.sky.night; }
+  /** Lichtfarbe für Rauch und Dampf */
+  smokeLight(out: THREE.Color) { return out.copy(this.sky.ambient.color).multiplyScalar(this.sky.ambient.intensity * 0.32).add(new THREE.Color().copy(this.sky.sun.color).multiplyScalar(this.sky.sun.intensity * 0.16)); }
 
   private makeQ(q: WorldQuality): QP {
     const L = LEVELS[q.level];

@@ -1,8 +1,8 @@
-/* RicoRail Simulator 3D – Service Worker (erzeugt von source/scripts/build.mjs, nicht von Hand ändern).
+/* Easygames Train Simulator 3D – Service Worker (erzeugt von source/scripts/build.mjs, nicht von Hand ändern).
    Nach dem ersten Laden offline spielbar. Seite: Netz zuerst, offline aus dem Cache. Bundle (Name mit Prüfsumme): Cache zuerst.
    Eine neue Fassung wartet, bis die Seite EG_SKIP_WAITING schickt (Knopf „Jetzt aktualisieren“). Nur eigene Dateien unter ricorail/. */
-const CACHE = 'eg-ricorail-09ce9c2648';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './assets/ricorail-09ce9c2648.js'];
+const CACHE = 'eg-ricorail-960e706335';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './assets/ricorail-960e706335.js', './assets/tex/asphalt.webp', './assets/tex/ballast.webp', './assets/tex/bark.webp', './assets/tex/bed.webp', './assets/tex/brick.webp', './assets/tex/cobble.webp', './assets/tex/concrete.webp', './assets/tex/crop.webp', './assets/tex/dirt.webp', './assets/tex/forest.webp', './assets/tex/grass.webp', './assets/tex/metal.webp', './assets/tex/plaster.webp', './assets/tex/rock.webp', './assets/tex/sand.webp', './assets/tex/slabs.webp', './assets/tex/snow.webp', './assets/tex/tiles.webp', './assets/tex/wall.webp', './assets/tex/wood.webp'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); });
 self.addEventListener('message', (e) => { if (e.data && e.data.type === 'EG_SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('activate', (e) => {

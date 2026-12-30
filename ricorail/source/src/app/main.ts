@@ -10,7 +10,8 @@ import { Network } from '../railway/network';
 import type { NetworkDef } from '../railway/schema';
 import type { Weather, WeatherKind, Assist } from '../operations/world';
 import { FORM, FORMATIONS } from '../trains/stock';
-import { Game } from './game';
+import { Game, qualityOf } from './game';
+import { loadSurfaces } from '../engine/world/surfaces';
 import { TrackEditor } from '../editor/editor';
 import { t, setLang } from '../i18n/strings';
 import * as Ty from '../modes/tycoon';
@@ -64,6 +65,7 @@ async function boot() {
   if (store.notice) toast(store.notice, 'warn', 6000);
   if (store.lastError) toast(store.lastError, 'warn', 6000);
   startPadNav(); startInputHints();
+  if (location.search.includes('debug')) (window as unknown as { rrSettings?: Settings }).rrSettings = S(); // nur für Tests
   menu();
 }
 
@@ -639,7 +641,8 @@ async function run(cfg: RunCfg, stub?: RunStub) {
       const p = s.spawnPlayer();
       if (!p) throw new Error('Der Zug konnte nicht aufgegleist werden (Gleis belegt oder Start ungültig). Bitte anderen Start oder andere Uhrzeit wählen.');
     }
-    prog(0.6, 'Landschaft wird erzeugt …');
+    prog(0.55, 'Landschaft wird erzeugt …');
+    await loadSurfaces(qualityOf(S()).tex, (f) => prog(0.55 + 0.05 * f));
     await frame();
     const g = new Game(canvas, ui, s, {
       settings: S(), audio,

@@ -26,7 +26,8 @@ writeFileSync(join(OUT, 'assets', name), code);
 
 const html = readFileSync(join(SRC, 'index.template.html'), 'utf8').replace('%BUNDLE%', `./assets/${name}`).replace(/%VERSION%/g, pkg.version);
 writeFileSync(join(OUT, 'index.html'), html);
-const sw = readFileSync(join(SRC, 'sw.template.js'), 'utf8').replace('%CACHE%', `eg-ricorail-${hash}`).replace('%BUNDLE%', `./assets/${name}`);
+const sw = readFileSync(join(SRC, 'sw.template.js'), 'utf8').replace('%CACHE%', `eg-ricorail-${hash}`).replace('%BUNDLE%', `./assets/${name}`)
+  .replace('%TEX%', readdirSync(join(OUT, 'assets/tex')).filter((f) => f.endsWith('.webp')).sort().map((f) => `'./assets/tex/${f}'`).join(', '));
 writeFileSync(join(OUT, 'sw.js'), sw);
 writeFileSync(join(OUT, 'version.json'), JSON.stringify({ version: pkg.version, build: hash, date: new Date().toISOString().slice(0, 10) }, null, 2) + '\n');
 for (const f of ['manifest.webmanifest', 'favicon.svg', 'card.svg']) if (!existsSync(join(OUT, f))) console.warn(`Hinweis: ${f} fehlt in ricorail/`);
