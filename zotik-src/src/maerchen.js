@@ -7,7 +7,6 @@ import { arealMask, arealHeight, arealCutDepth, arealDress } from './mwareal.js'
 import { WORLDS } from './mwdata.js';
 import { makeLand } from './mwland.js';
 import { createMwFoes } from './mwfoes.js';
-import { createTierfig } from './tierfig.js';
 import { LOOK } from './mwlook.js';
 for (const w of WORLDS) { const q = LOOK[w.id]; if (q) { const a = w.atm; Object.assign(w, q.w); w.atm = Object.assign({}, a, q.w.atm); } }
 export const MW_FIRST = 21, MW_LAST = 36, MW = WORLDS;
@@ -19,7 +18,7 @@ const hex = n => '#' + n.toString(16).padStart(6, '0');
 export function createMaerchen(C) {
   const { T, G, PG, M, mk, glow } = C;
   const FOE0 = createMwFoes({ T, mk, G, M, glow, mergeStatic: C.mergeStatic, SK: C.TX && C.TX.skin }), alt = (k, c, b) => FOE0.has(k) ? FOE0.make(k, c, b) : C.CR().makeKind(k, c, b);
-  const TF = createTierfig({ T, TOUCH: C.TOUCH, glow, ersatz: alt }), FOE = { HOVER: new Set([...FOE0.HOVER, ...TF.FLUG]), has: k => TF.has(k) || FOE0.has(k), alt, make: (k, c, b, p) => TF.make(k, c, b, p) || alt(k, c, b) };   // Tiere als richtige Figuren, der Rest aus Grundformen
+  const TF = C.TF(), FOE = { HOVER: new Set([...FOE0.HOVER, ...TF.FLUG]), has: k => TF.has(k) || FOE0.has(k), alt, make: (k, c, b, p) => TF.make(k, c, b, p, () => alt(k, c, b)) || alt(k, c, b) };   // Tiere als richtige Figuren, der Rest aus Grundformen
   const { LAND } = makeLand({ T, G, M, mk, glow });
   const W = n => WORLDS.find(w => w.n === n);
   const st = id => { const S = C.S(); S.mw = S.mw || {}; let s = S.mw[id]; const w = WORLDS.find(q => q.id === id);
