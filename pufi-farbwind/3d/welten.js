@@ -1,4 +1,4 @@
-/* Pufi & der Farbwind 3D – Weltdaten (6 Level auf 3 Inseln) und Erreichbarkeitsprüfung.
+/* Pufi & der Farbwind 3D – Weltdaten (24 Level auf 6 Inseln, Höhlen, Hindernisse, sechs Bosse) und Erreichbarkeitsprüfung.
  * Koordinaten: y nach oben, die Strecke führt grob Richtung −z. Alle Höhen y = Oberkante (zum Draufstellen).
  * Läuft im Browser (window.PufiWelten) und in Node (require) für die Tests. */
 (function (root) {
@@ -10,7 +10,7 @@
   const lift = (x, y, z, w, d, ax, per = 4, mat = 'lift') => ({ k: 'lift', x, y, z, w, d, h: 0.6, ax, per, mat });
   const brk = (x, y, z, w = 2.5, d = 2.5) => ({ k: 'broeckel', x, y, z, w, d, h: 0.6 });
   const pilz = (x, y, z) => ({ k: 'pilz', x, y, z });
-  const eiblock = (x, y, z) => ({ k: 'eiblock', x, y, z });
+  const eiblock = (x, y, z, el) => ({ k: 'eiblock', x, y, z, el });
   const wolke = (x, y, z, gibt, extra) => ({ k: 'wolke', x, y, z, gibt, extra: extra || [] });
   const wind = (x, z, r, y0, hh) => ({ k: 'wind', x, z, r, y: y0, h: hh });
   const schalter = (x, y, z) => ({ k: 'schalter', x, y, z });
@@ -29,7 +29,18 @@
   const baum = (x, y, z, s = 1) => ({ k: 'baum', x, y, z, s });
   const busch = (x, y, z, s = 1) => ({ k: 'busch', x, y, z, s });
   const fels = (x, y, z, s = 1) => ({ k: 'fels', x, y, z, s });
-  const boss = (x, y, z, hp = 3, name = 'Brummnebel', col) => ({ k: 'boss', x, y, z, hp, name, col });
+  const boss = (x, y, z, hp = 3, name = 'Brummnebel', col, art = 'nebel') => ({ k: 'boss', x, y, z, hp, name, col, art });
+  // Release-Fassung: Greifblüten, Hindernisse, Zauberziele, Höhlen
+  const greif = (x, y, z) => ({ k: 'greif', x, y, z });
+  const kiste = (x, y, z) => ({ k: 'kiste', x, y, z });
+  const funki = (x, y, z, r = 2.5) => ({ k: 'funki', x, y, z, r });
+  const pendel = (x, y, z, len, ax = [1, 0, 0], per = 3.2) => ({ k: 'pendel', x, y, z, len, ax, per });
+  const balken = (x, y, z, r, sp = 1.3) => ({ k: 'balken', x, y, z, r, sp });
+  const stachel = (x, y, z, w = 2, d = 2, per = 3, ph = 0) => ({ k: 'stachel', x, y, z, w, d, per, ph });
+  const zapfen = (x, y, z) => ({ k: 'zapfen', x, y, z });
+  const zauber = (el, x, y, z, extra) => ({ k: 'zauber', el, x, y, z, extra: extra || [] });
+  const tuer = (typ, x, y, z, yaw, to, toYaw, zu) => ({ k: 'tuer', typ, x, y, z, yaw, to, toYaw, zu });
+  const kreisel = (x, y, z, w, R, per, ph) => ({ k: 'lift', x, y, z, w, d: w, h: 0.6, ax: [R, 0, R], per, mat: 'lift', kreis: R, ph });
   // neue Gegner, Hilfen und Deko
   const hupfer = (x, y, z, r = 3) => ({ k: 'hupfer', x, y, z, r });
   const spucker = (x, y, z) => ({ k: 'spucker', x, y, z });
@@ -125,7 +136,7 @@
     // ---------------- Insel 3: Glutgarten & Nebelburg ----------------
     {
       id: '3-1', name: 'Glutgarten', welt: 2, theme: 'glut', start: [0, 0, 4], startYaw: Math.PI,
-      tipp: 'Schnappblüten und Igelkugeln frisst man nicht – triff sie mit Eiern (B halten, zielen, loslassen).',
+      tipp: 'Schnappblüten und Igelkugeln fängt man nicht mit der Ranke – triff sie mit Eiern (B halten, zielen, loslassen).',
       items: [
         insel(0, 0, 8, 0), fels(-4, 0, 2, 1.2), muffel(3, 0, -3), muffel(-2, 0, -5, 2), eiblock(0, 3, -2), rot(5, 1.1, 2),
         plat(-3, 0.5, -11, 2.5, 2.5, 'stein'), plat(2, 1, -15, 2.5, 2.5, 'stein'), plat(-2, 1.5, -19, 2.5, 2.5, 'stein'), plat(2, 2, -23, 2.5, 2.5, 'stein'),
@@ -145,7 +156,7 @@
     },
     {
       id: '3-4', name: 'Nebelburg', welt: 2, theme: 'burg', start: [0, 0, 4], startYaw: Math.PI, boss: true,
-      tipp: 'Brummnebel! Triff den leuchtenden Bauch mit Eiern oder stampfe auf ihn, wenn er benommen ist. Eierblöcke stehen am Rand.',
+      tipp: 'Brummnebel! Triff den leuchtenden Bauch mit Eiern oder stampfe auf ihn, wenn er benommen ist. Nestkörbe hängen am Rand.',
       items: [
         insel(0, 0, 7, 0), muffel(2, 0, -3), muffel(-2, 0, -4, 2), blu(-4.5, 1.2, 2.5), rot(4.5, 1.1, 2.5), eiblock(0, 3, -1),
         retro(0, 1, -11, 3, 3, 1, 1.5), retro(0, 2, -15, 3, 3, 1, 1.5), retro(0, 3, -19, 3, 3, 1, 1.5), rot(0, 4.5, -15), m(0, 2, -11), m(0, 4, -19),
@@ -158,12 +169,8 @@
     }
   ];
   const WELTEN = [
-    { name: 'Blütenbucht', farbe: '#7fd27a' },
-    { name: 'Honig & Wolken', farbe: '#ffc65c' },
-    { name: 'Glut & Nebel', farbe: '#ff7a6a' },
-    { name: 'Frostgipfel', farbe: '#9fe0ff' },
-    { name: 'Pilzdschungel', farbe: '#6fd36a' },
-    { name: 'Kristall & Sternennacht', farbe: '#b89aff' }
+    { name: 'Blütenbucht', farbe: '#7fd27a' }, { name: 'Honig & Wolken', farbe: '#ffc65c' }, { name: 'Glut & Nebel', farbe: '#ff7a6a' },
+    { name: 'Frostgipfel', farbe: '#9fe0ff' }, { name: 'Pilzdschungel', farbe: '#6fd36a' }, { name: 'Kristall & Sternennacht', farbe: '#b89aff' }
   ];
 
   // ---------- Erreichbarkeit (für Tests und als Bausicherung) ----------
@@ -175,10 +182,11 @@
     const scan = list => list.forEach(o => {
       if (o.k === 'insel') add(o, { cx: o.x, cz: o.z, r: o.r }, o.y);
       else if (o.k === 'plat' || o.k === 'broeckel' || o.k === 'farbblock') add(o, box(o.x, o.z, o.w, o.d), o.y);
+      else if (o.k === 'lift' && o.kreis) for (let i = 0; i < 8; i++) add(o, box(o.x + Math.cos(i * Math.PI / 4) * o.kreis, o.z + Math.sin(i * Math.PI / 4) * o.kreis, o.w, o.d), o.y, { lift: 1 });
       else if (o.k === 'lift') {
         const a = o.ax, A = add(o, box(o.x - a[0], o.z - a[2], o.w, o.d), o.y - a[1], { lift: 1 }), B = add(o, box(o.x + a[0], o.z + a[2], o.w, o.d), o.y + a[1], { lift: 2 });
         void A; void B;
-      } else if (o.k === 'wolke' && o.gibt === 'bruecke') scan(o.extra);
+      } else if ((o.k === 'wolke' && o.gibt === 'bruecke') || o.k === 'zauber') scan(o.extra);
     });
     scan(L.items);
     return S;
@@ -207,21 +215,23 @@
   }
   function validate(L) {
     const S = surfaces(L), items = L.items;
-    const pilze = items.filter(o => o.k === 'pilz'), winde = items.filter(o => o.k === 'wind');
+    const pilze = items.filter(o => o.k === 'pilz'), winde = items.filter(o => o.k === 'wind'), greifs = items.filter(o => o.k === 'greif'), tueren = items.filter(o => o.k === 'tuer');
     const springy = s => pilze.some(p => pointGap(s, p.x, p.z) < 0.5 && Math.abs(p.y - s.top) < 0.3);
     const st = L.start, start = S.findIndex(s => pointGap(s, st[0], st[2]) === 0 && Math.abs(s.top - st[1]) < 0.3);
     if (start < 0) return { ok: false, reason: 'Start steht auf keiner Fläche' };
-    const seen = new Set([start]), q = [start], windOk = new Set();
+    const seen = new Set([start]), q = [start], windOk = new Set(), via = {};
     while (q.length) {
       const i = q.shift(), a = S[i], sp = springy(a);
-      const go = j => { if (!seen.has(j)) { seen.add(j); q.push(j); } };
-      S.forEach((b, j) => { if (j !== i && canJump(a, b, sp)) go(j); });
-      if (a.lift) S.forEach((b, j) => { if (b.o === a.o && j !== i) go(j); });   // auf dem Lift mitfahren
+      const go = (j, how) => { if (!seen.has(j)) { seen.add(j); q.push(j); via[j] = { from: i, how }; } };
+      S.forEach((b, j) => { if (j !== i && canJump(a, b, sp)) go(j, sp && !canJump(a, b, false) ? 'pilz' : 'sprung'); });
+      greifs.forEach(g => { if (pointGap(a, g.x, g.z) <= 5.2 && g.y - a.top >= 1 && g.y - a.top <= 4.5) S.forEach((b, j) => { if (pointGap(b, g.x, g.z) <= 5 && b.top <= g.y + 0.5) go(j, 'greif'); }); });
+      tueren.forEach(t => { if (pointGap(a, t.x, t.z) === 0 && Math.abs(t.y - a.top) < 0.5) S.forEach((b, j) => { if (pointGap(b, t.to[0], t.to[2]) === 0 && Math.abs(b.top - t.to[1]) < 0.5) go(j, 'tuer'); }); });
+      if (a.lift) S.forEach((b, j) => { if (b.o === a.o && j !== i) go(j, 'lift'); });   // auf dem Lift mitfahren
       winde.forEach((w, wi) => {
         const wc = { rect: { cx: w.x, cz: w.z, r: w.r }, top: a.top };
         if (gap(a, wc) <= 3.5 && a.top >= w.y - 1 && a.top <= w.y + w.h) {
           windOk.add(wi);
-          S.forEach((b, j) => { if (b.top <= w.y + w.h + 1.5 && gap(wc, b) <= 4) go(j); });
+          S.forEach((b, j) => { if (b.top <= w.y + w.h + 1.5 && gap(wc, b) <= 4) go(j, 'wind'); });
         }
       });
     }
@@ -237,7 +247,9 @@
       const inZone = s => { const r = s.rect; const cx = r.r !== undefined ? r.cx : (r.x0 + r.x1) / 2, cz = r.r !== undefined ? r.cz : (r.z0 + r.z1) / 2; const dx = z.bx - z.ax, dz = z.bz - z.az, l2 = dx * dx + dz * dz, f = ((cx - z.ax) * dx + (cz - z.az) * dz) / l2; return f > 0.02 && f < 0.98; };
       if (!reach.some(inZone)) return { ok: false, reason: 'Retro-Zone nicht erreichbar' };
     }
-    return { ok: true, reach: reach.length, total: S.length };
+    // Hauptweg Start → Ziel (für den Sprungtest mit echter Spielphysik)
+    let gi = S.findIndex((s, i) => seen.has(i) && pointGap(s, goal.x, goal.z) === 0 && Math.abs(s.top - goal.y) < 0.5); const weg = []; while (gi >= 0 && via[gi]) { weg.unshift({ a: S[via[gi].from], b: S[gi], how: via[gi].how }); gi = via[gi].from; }
+    return { ok: true, reach: reach.length, total: S.length, weg };
   }
   function totals(L) {
     const c = k => L.items.filter(o => o.k === k).length;
@@ -258,6 +270,7 @@
     eis: { mat: 'eis', deko: ['tanne', 'schneemann', 'fels', 'tanne'], tile: 12 },
     dschungel: { mat: 'moos', deko: ['palme', 'riesenpilz', 'busch', 'blumen'], tile: 0 },
     kristall: { mat: 'kristall', deko: ['kristall', 'saeule', 'fels', 'kristall'], tile: 4 },
+    hoehle: { mat: 'stein', deko: ['kristall', 'leuchtpilz', 'fels', 'leuchtpilz'], tile: 4 },
     nacht: { mat: 'stein', deko: ['laterne', 'palme', 'blumen', 'kristall'], tile: 9 }
   };
   const HINWEIS = {
@@ -265,15 +278,24 @@
     wind: 'Farbwind! Spring hinein, er trägt dich nach oben.',
     geysir: 'Der Glutgeysir pustet nur ab und zu – warte auf den Strahl!',
     schalter: 'Stampfe auf den Farbschalter: Die Blöcke sind 12 Sekunden lang fest.',
-    wolke: 'Triff die ?-Wolke mit einem Ei (B halten, zielen, loslassen) – dann erscheint eine Brücke.',
+    wolke: 'Triff die Nebelknospe mit einem Ei (B halten, zielen, loslassen) – dann erscheint eine Brücke.',
     retro: 'Hinter dem Pixeltor geht es seitlich weiter – wie früher!',
     eis: 'Eisplatten sind rutschig. Lauf vorsichtig und bremse früh!',
     lift: 'Warte auf den Lift und fahr mit.',
-    broeckel: 'Bröckelsteine fallen, wenn du stehen bleibst. Weiter, weiter!'
+    broeckel: 'Bröckelsteine fallen, wenn du stehen bleibst. Weiter, weiter!',
+    ranken: 'Greifblüte! Spring und wirf die Blattranke (X) – sie schleudert dich hinüber.',
+    hoehle: 'Ein Höhleneingang! Geh hinein. Pufis Laterne leuchtet dir den Weg.',
+    dornen: 'Dornen versperren die Höhle. Hol ein Glutei aus dem roten Nest und wirf es darauf!',
+    frost: 'Die Eisblume braucht ein Frostei aus dem blauen Nest. Dann wächst eine Brücke.',
+    windrad: 'Wirf ein Windei aus dem grünen Nest auf das Windrad – es weckt den Farbwind.',
+    pendel: 'Dornenpendel! Warte, bis es vorbeischwingt.',
+    balken: 'Spring über den Drehbalken – oder roll (Y) knapp daran vorbei.',
+    karussell: 'Das Karussell dreht sich. Steig auf und spring im richtigen Moment ab.',
+    stachel: 'Diese Stacheln fahren im Takt aus. Schau erst zu, dann lauf.'
   };
   function build(spec, seed) {
-    const R = rng(seed), rr = (a, b) => a + R() * (b - a), pick = a => a[Math.floor(R() * a.length)], st = STIL[spec.theme] || STIL.wiese;
-    const items = [], spots = [], k = spec.k || 0, pool = spec.gegner, P = o => (items.push(o), o);
+    const R = rng(seed), rr = (a, b) => a + R() * (b - a), pick = a => a[Math.floor(R() * a.length)]; let st = STIL[spec.theme] || STIL.wiese;
+    const items = [], spots = [], k = spec.k || 0, pool = spec.gegner, P = o => (items.push(o), o); let caves = 0;
     const box = (x, z, w, d) => ({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2 });
     const surfIsl = o => ({ rect: { cx: o.x, cz: o.z, r: o.r }, top: o.y }), surfBox = o => ({ rect: box(o.x, o.z, o.w, o.d), top: o.y });
     let cur = null, ringDone = false, hints = new Set(), helpDone = 0;
@@ -296,6 +318,7 @@
       if (!cur.isl || r < 3.5) return null;
       const amp = Math.max(1.5, Math.min(3.5, r - 1.5));
       if (kind === 'muffel') return P(muffel(x, y, z, Math.min(2.5, r - 2)));
+      if (kind === 'funki') return P(funki(x, y, z, Math.min(2.5, r - 2)));
       if (kind === 'hupfer') return P(hupfer(x, y, z, Math.min(3, r - 1.5)));
       if (kind === 'igel') return P(igel(cur.x, y, z, [amp, 0, 0], rr(2.6, 3.4)));
       if (kind === 'wirbel') return P(wirbel(cur.x, y, z, R() < 0.5 ? [amp, 0, 0] : [amp * 0.7, 0, amp * 0.7], rr(2.2, 3)));
@@ -318,6 +341,35 @@
     };
     const helpOn = () => { if (helpDone >= 2 || !cur.isl) return; helpDone++; P(hilfe(pick(spec.hilfen || ['herz', 'feder', 'magnet', 'regen']), cur.x + rr(-0.4, 0.4) * cur.ext, cur.y + 1.2, cur.z - cur.ext * 0.3)); };
     const SEG = {
+      // --- Release-Fassung ---
+      ranken: () => {
+        hint('ranken', cur.x + 2.2, cur.z - cur.ext + 1.5); const n = k > 0.5 ? 2 : 1;
+        for (let i = 0; i < n; i++) { const e = edge(), x = cur.x, y = cur.y; P(greif(x, y + 3, e - 4.4)); items.push(...bogen(x, y + 2, e - 1.5, 0, -6.5, 4, 1.6)); const o = plat(x + rr(-0.8, 0.8), Math.round((y + rr(-0.4, 0.4)) * 10) / 10, e - 8.6 - 2, 4, 4, st.mat); P(o); cur = { x: o.x, y: o.y, z: o.z, ext: 2, s: surfBox(o), o }; spot('path'); }
+      },
+      pendel: () => { hint('pendel', cur.x + 2.2, cur.z - cur.ext + 1.5); const o = pl(3.4, 11, rr(-0.2, 0.3), rr(-1, 1), 1.8); [-2.8, 1.8].forEach((d, i) => P(pendel(o.x, o.y + 6.6, o.z - d, 4.9, [1, 0, 0], 2.9 + i * 0.5))); items.push(...reihe([o.x, o.y + 1, o.z + 4], [o.x, o.y + 1, o.z - 4], 5)); spot('path', o.x, o.z - 4.6); },
+      balken: () => { isl(rr(6, 7), rr(-0.3, 0.4), rr(-2, 2), rr(2, 2.8)); hint('balken', cur.x + 3, cur.z + cur.ext - 1.2); P(balken(cur.x, cur.y, cur.z, cur.ext - 1.4, (R() < 0.5 ? -1 : 1) * (1.1 + k * 0.5))); items.push(...kreis(cur.x, cur.y + 1.3, cur.z, 3.4, 8)); spot('path', cur.x + 2.6, cur.z - 2.2); spot('path', cur.x - 2.6, cur.z - 1.6); },
+      stachel: () => { hint('stachel', cur.x + 2.2, cur.z - cur.ext + 1.5); for (let i = 0; i < 3; i++) { pl(3.2, 4, rr(-0.2, 0.5), rr(-1.4, 1.4), rr(1.6, 2.2)); P(stachel(cur.x, cur.y, cur.z - 0.4, 2.6, 1.9, 3, i * 0.8)); items.push(m(cur.x, cur.y + 1.6, cur.z - 0.4)); } spot('path', cur.x, cur.z - 1.6); },
+      karussell: () => { hint('karussell', cur.x + 2.2, cur.z - cur.ext + 1.5); const RR = 3.4, zc = edge() - 1.7 - 1.3 - RR, y = cur.y, x = cur.x; for (let i = 0; i < 3; i++) P(kreisel(x, y, zc, 2.6, RR, 7.5 - k * 1.5, i / 3)); items.push(m(x, y + 1.4, zc)); spots.push({ t: 'high', x, y: y + 1, z: zc }); P(plat(x, y + 0.6, zc, 1.7, 1.7, st.mat)); cur = { x, y, z: zc - RR, ext: 1.3, s: { rect: box(x, zc - RR, 2.6, 2.6), top: y } }; isl(rr(3.6, 4.6), rr(-0.3, 0.3), rr(-1, 1), 1.8); spot('path'); },
+      frostsee: () => {
+        const b = isl(rr(4.8, 5.6), rr(-0.3, 0.3), rr(-1.5, 1.5), rr(2, 2.6)); hint('frost', b.x + 2.8, b.z + 1.4); P(eiblock(b.x - 2, b.y + 3, b.z + 0.4, 'frost')); const ex = []; let z = edge() - 1.9 - 1.3; for (let i = 0; i < 3; i++) { ex.push(plat(b.x + (i % 2 ? 1 : -0.6), b.y + 0.1 + i * 0.2, z, 2.8, 2.6, 'eis')); z -= 4.4; }
+        P(zauber('frost', b.x, b.y + 2.6, b.z - b.r - 5)); items[items.length - 1].extra = ex; const l = ex[2]; cur = { x: l.x, y: l.y, z: l.z, ext: 1.3, s: surfBox(l) }; isl(rr(4, 5), rr(-0.2, 0.4), 0, 2); spot('path'); foe();
+      },
+      windrad: () => {
+        const b = isl(rr(4.8, 5.6), rr(-0.3, 0.3), rr(-1.5, 1.5), rr(2, 2.6)); hint('windrad', b.x + 2.8, b.z + 1.4); P(eiblock(b.x - 2, b.y + 3, b.z + 0.4, 'wind')); const rise = rr(5, 6), wz = edge() - 2.4, w = wind(b.x, wz, 1.9, b.y - 2, rise + 3.5); w.aus = true; P(w); const t = zauber('wind', b.x + 2.4, b.y + 2.4, wz - 2.6); t.weckt = true; P(t);
+        const r = rr(4.4, 5.2), o = insel(b.x, wz - 1.9 - 2 - r, r, Math.round((b.y + rise) * 10) / 10, 5); P(o); items.push(...reihe([b.x, b.y + 2, wz], [b.x, b.y + rise, wz], 4)); cur = { x: o.x, y: o.y, z: o.z, ext: r, s: surfIsl(o), o, isl: true }; spot('path'); foe(); dekoOn(2);
+      },
+      hoehle: () => {   // eigene Unterwelt neben der Strecke; Pflichtweg führt hindurch
+        const b = isl(rr(5, 6), rr(-0.3, 0.3), rr(-1.5, 1.5), rr(2, 2.6)), glut = spec.dornen; hint(glut ? 'dornen' : 'hoehle', b.x + 2.8, b.z + 1.6); if (glut) P(eiblock(b.x - 2.4, b.y + 3, b.z + 0.8, 'glut')); dekoOn(2);
+        const back = { x: b.x, y: b.y, z: b.z - b.r - 9 }, X = b.x + 260 + caves * 90, Y = Math.max(1.5, b.y), T0 = tuer('ein', b.x, b.y, b.z - b.r + 1.5, 0, [X, Y, b.z + 1.5], Math.PI, glut); caves++; P(T0);
+        const zS = b.z; const e0 = insel(X, zS, 4.6, Y, 3); P(e0); cur = { x: X, y: Y, z: zS, ext: 4.6, s: surfIsl(e0), o: e0, isl: true }; const cs = st; st = STIL.hoehle;
+        const hang = (x, z) => P(zapfen(x, cur.y + 7.5, z)); spot('path'); const fo = pool; void fo;
+        for (let i = 0; i < 3; i++) { const a = cur; pl(rr(2.6, 3.2), rr(2.8, 3.6), rr(-0.2, 0.6), Math.max(-3, Math.min(3, X - cur.x + rr(-2, 2))), rr(1.6, 2.3)); items.push(m(cur.x, cur.y + 1.1, cur.z)); if (i !== 1) hang(cur.x, cur.z); void a; }
+        spot('path'); isl(rr(4.6, 5.4), rr(-0.3, 0.3), X - cur.x, 2.2); foe(); foe(); dekoOn(4); hang(cur.x + 1.6, cur.z); hang(cur.x - 1.6, cur.z - 1); P(kiste(cur.x + 3, cur.y, cur.z + 0.6)); spot('path'); side();
+        if (R() < 0.6 && k > 0.12) { const e = edge(), y = cur.y; P(greif(X, y + 3, e - 4.4)); const o = plat(X, y, e - 10.6, 4, 4, 'stein'); P(o); cur = { x: X, y, z: o.z, ext: 2, s: surfBox(o), o }; }
+        else { pl(3, 3, 0.4, 0.8, 2); hang(cur.x, cur.z); pl(3, 3, 0.4, -0.8, 2); }
+        isl(5, 0.2, X - cur.x, 2.2); spot('high', cur.x - 3, cur.z); P(tuer('aus', cur.x, cur.y, cur.z - cur.ext + 1.5, 0, [back.x, back.y, back.z + 0.5], Math.PI)); const zE = cur.z - cur.ext; P({ k: 'hoehle', x: X, y: Y + 3.5, z: (zS + 4.6 + zE) / 2, r: 12.5, len: zS + 4.6 - zE + 8 });
+        st = cs; const r = 4.6, o = insel(back.x, back.z - 1.5, r, back.y, 5); P(o); P(deko('fels', o.x + 2.6, o.y, o.z + 2, 1)); cur = { x: o.x, y: o.y, z: o.z, ext: r, s: surfIsl(o), o, isl: true }; spot('path', cur.x - 2.4, cur.z);
+      },
       stufen: () => { const n = 3 + (R() < 0.5 ? 1 : 0) + (k > 0.5 ? 1 : 0); for (let i = 0; i < n; i++) { const a = cur; pl(rr(2.4, 3.2), rr(2.4, 3.2), rr(-0.3, 0.9), rr(-2.2, 2.2), rr(1.6, 2.4 + k)); items.push(m(cur.x, cur.y + 1.1, cur.z)); if (i === 1) spot('path'); if (i === 2 && R() < 0.6) high(); void a; }
         if (pool.includes('flatter') && R() < 0.7) P(flatter(cur.x, cur.y + 2.4, cur.z + 3, [3, 0, 0], 4)); },
       eis: () => { hint('eis', cur.x + 2, cur.z - cur.ext + 1.5); for (let i = 0; i < 4; i++) { pl(rr(3, 4), rr(3, 4), rr(-0.2, 0.6), rr(-2, 2), rr(1.6, 2.4), 'eis'); items.push(m(cur.x, cur.y + 1.1, cur.z)); if (i === 2) spot('path'); } },
@@ -397,14 +449,15 @@
     segs.forEach((name, i) => {
       if (name === 'boss') return;
       SEG[name]();
-      if (i === mid - 1 && !ringDone && spec.ringAt !== 'arena') { isl(rr(4.5, 5.5), rr(-0.3, 0.5), rr(-2, 2), rr(2, 2.8)); P(ring(cur.x, cur.y + 2.6, cur.z)); ringDone = true; dekoOn(2); helpOn(); spot('path'); }
+      if (i === mid - 1 && !ringDone && spec.ringAt !== 'arena') { isl(rr(4.5, 5.5), rr(-0.3, 0.5), rr(-2, 2), rr(2, 2.8)); P(ring(cur.x, cur.y + 1.55, cur.z)); ringDone = true; dekoOn(2); helpOn(); spot('path'); }
+      else if (ringDone && segs.length > 6 && i === segs.length - 2) { isl(4.4, rr(-0.2, 0.3), rr(-1, 1), rr(2, 2.6)); P(ring(cur.x, cur.y + 1.55, cur.z)); if (spec.boss) helpOn(); }
     });
-    if (!ringDone) { isl(5, 0.3, 0, 2.4); P(ring(cur.x, cur.y + 2.6, cur.z)); ringDone = true; }
+    if (!ringDone) { isl(5, 0.3, 0, 2.4); P(ring(cur.x, cur.y + 1.55, cur.z)); ringDone = true; }
     if (spec.boss) {
       const a = cur; const R2 = 13, o = insel(cur.x, edge() - 2.6 - R2, R2, Math.round((cur.y + 0.5) * 10) / 10, 7); P(o); cur = { x: o.x, y: o.y, z: o.z, ext: R2, s: surfIsl(o), o, isl: true }; coinsTo(a, 3);
       [[-11, 6], [11, 6], [-11, -6], [11, -6]].forEach(([dx, dz]) => P(retro(o.x + dx, o.y + 6, o.z + dz, 2, 2, st.tile, 6)));
       P(eiblock(o.x - 8, o.y + 3.1, o.z + 1)); P(eiblock(o.x + 8, o.y + 3.1, o.z + 1)); P(eiblock(o.x, o.y + 3.1, o.z - 9));
-      P(boss(o.x, o.y, o.z - 2, spec.boss.hp, spec.boss.name, spec.boss.col)); P(ziel(o.x, o.y, o.z)); P(stern(o.x - 2, o.y + 1.1, o.z + 9)); P(stern(o.x + 2, o.y + 1.1, o.z + 9));
+      P(boss(o.x, o.y, o.z - 2, spec.boss.hp, spec.boss.name, spec.boss.col, spec.boss.art)); if (spec.boss.nest) [-8, 8].forEach(dx => items.filter(q => q.k === 'eiblock' && Math.abs(q.x - o.x - dx) < 0.1 && Math.abs(q.z - o.z - 1) < 0.1).forEach(q => { q.el = spec.boss.nest; })); P(ziel(o.x, o.y, o.z)); P(stern(o.x - 2, o.y + 1.1, o.z + 9)); P(stern(o.x + 2, o.y + 1.1, o.z + 9));
       [[-9, 4], [9, 4], [0, 10], [-6, -8], [6, -8], [-10, -2], [10, -2], [0, -11]].forEach(([dx, dz]) => spots.push({ t: 'path', x: o.x + dx, y: o.y, z: o.z + dz }));
     } else {
       const a = cur; isl(rr(6.5, 7.5), rr(-0.3, 0.8), rr(-2, 2), rr(2.2, 3)); coinsTo(a, 3); P(ziel(cur.x, cur.y, cur.z - cur.ext + 2.2)); P(stern(cur.x - 1.5, cur.y + 1.1, cur.z + 2)); P(stern(cur.x + 1.5, cur.y + 1.1, cur.z + 2)); dekoOn(4); foe(); spot('path', cur.x + 3, cur.z); spot('side', cur.x - 3.5, cur.z - 1);
@@ -412,44 +465,66 @@
     // Sammelsachen verteilen: Blüten bevorzugt an versteckten Stellen, rote Münzen überall
     const sh = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const pref = sh(spots.filter(p => p.t !== 'path')), rest = sh(spots.filter(p => p.t === 'path'));
-    const fl = pref.splice(0, 5); while (fl.length < 5 && rest.length) fl.push(rest.shift());
+    const fl = pref.splice(0, 3); while (fl.length < 3 && rest.length) fl.push(rest.shift());
     const rd = sh(pref.concat(rest)).slice(0, 8);
-    if (fl.length < 5 || rd.length < 8) return null;
+    if (fl.length < 3 || rd.length < 8) return null;
     fl.forEach(p => P(blu(p.x, p.y + 1.25, p.z))); rd.forEach(p => P(rot(p.x + 0.2, p.y + 1.1, p.z + 0.2)));
     for (let i = 0; i < 3; i++) { const p = spots[Math.floor(R() * spots.length)]; P(stern(p.x - 0.8, p.y + 1.1, p.z - 0.8)); }
     return { id: spec.id, name: spec.name, welt: spec.welt, theme: spec.theme, start: [0, 0, 4], startYaw: Math.PI, tipp: spec.tipp, boss: !!spec.boss, items };
   }
   function generate(spec) {
-    for (let a = 0; a < 60; a++) {
+    for (let a = 0; a < 120; a++) {
       const L = build(spec, spec.seed + a * 7919); if (!L) continue;
       const v = validate(L), t = totals(L);
-      if (v.ok && t.flowers === 5 && t.red === 8 && L.items.filter(o => o.k === 'ring').length >= 1) { L.seed = spec.seed + a * 7919; return L; }
+      if (v.ok && t.flowers === 3 && t.red === 8 && L.items.filter(o => o.k === 'ring').length >= 1) { L.seed = spec.seed + a * 7919; return L; }
     }
     throw new Error('Level ' + spec.id + ' ließ sich nicht bauen');
   }
   const PLAN = [
-    { id: '1-3', name: 'Muffelwiese', welt: 0, theme: 'wiese', seed: 103, segs: ['arena', 'inseln', 'stufen', 'pilz', 'arena', 'broeckel'], gegner: ['muffel', 'hupfer', 'flatter'], tipp: 'Hupfer springen dir entgegen – fang sie mit der Zunge (X) oder spring ihnen auf den Kopf!' },
-    { id: '1-4', name: 'Laternenpfad', welt: 0, theme: 'abend', seed: 104, segs: ['stufen', 'lift', 'arena', 'wind', 'inseln', 'aufzug', 'arena'], gegner: ['muffel', 'hupfer', 'nebli', 'flatter'], tipp: 'Nebli schweben dir nach. Ein Ei oder die Zunge hilft!' },
-    { id: '2-3', name: 'Bienenstock-Bucht', welt: 1, theme: 'klippe', seed: 203, segs: ['broeckel', 'arena', 'retro', 'pilz', 'stufen', 'arena'], gegner: ['igel', 'hupfer', 'spucker', 'muffel'], tipp: 'Kernspucker schießen – weich aus und triff sie mit Eiern.' },
-    { id: '2-4', name: 'Regenbogenbrücke', welt: 1, theme: 'wolken', seed: 204, segs: ['wolke', 'inseln', 'schalter', 'arena', 'wind', 'stufen'], gegner: ['flatter', 'nebli', 'spucker', 'muffel'], tipp: 'Wolken mit ? verstecken Brücken. Triff sie mit einem Ei!' },
-    { id: '3-2', name: 'Lavagrotten', welt: 2, theme: 'glut', seed: 302, segs: ['wind', 'stufen', 'arena', 'lift', 'broeckel', 'arena'], gegner: ['schnapp', 'igel', 'spucker', 'wirbel', 'muffel'], tipp: 'Wirbelkreisel tun weh – aber springst du von oben drauf, katapultieren sie dich hoch!' },
-    { id: '3-3', name: 'Spukgemäuer', welt: 2, theme: 'burg', seed: 303, segs: ['retro', 'arena', 'aufzug', 'schalter', 'stufen', 'arena'], gegner: ['nebli', 'muffel', 'wirbel', 'spucker'], tipp: 'Im Spukgemäuer schweben Nebli. Bleib in Bewegung!' },
-    { id: '4-1', name: 'Frostpfad', welt: 3, theme: 'eis', seed: 401, segs: ['eis', 'arena', 'inseln', 'pilz', 'arena'], gegner: ['rutscher', 'muffel', 'hupfer'], tipp: 'Willkommen auf den Frostgipfeln! Rutscher sausen über das Eis.' },
-    { id: '4-2', name: 'Gletscherspalten', welt: 3, theme: 'eis', seed: 402, segs: ['broeckel', 'lift', 'arena', 'eis', 'wind', 'arena'], gegner: ['rutscher', 'nebli', 'spucker', 'flatter'], tipp: 'Über den Spalten fahren Lifte – Geduld zahlt sich aus.' },
-    { id: '4-3', name: 'Schneesturmgipfel', welt: 3, theme: 'eis', seed: 403, segs: ['aufzug', 'arena', 'retro', 'inseln', 'stufen', 'arena'], gegner: ['rutscher', 'wirbel', 'hupfer', 'flatter'], tipp: 'Hoch hinaus! Der Gipfel liegt über den Wolken.' },
-    { id: '4-4', name: 'Eispalast', welt: 3, theme: 'eis', seed: 404, segs: ['schalter', 'arena', 'lift', 'eis', 'pilz', 'arena', 'wolke'], gegner: ['rutscher', 'spucker', 'wirbel', 'nebli', 'muffel'], tipp: 'Im Eispalast helfen Farbschalter und Federpilze.' },
-    { id: '5-1', name: 'Pilzdschungel', welt: 4, theme: 'dschungel', seed: 501, segs: ['pilz', 'arena', 'inseln', 'pilz', 'stufen'], gegner: ['hupfer', 'schnapp', 'spucker', 'muffel'], tipp: 'Im Dschungel federn dich Riesenpilze in die Höhe.' },
-    { id: '5-2', name: 'Lianenhain', welt: 4, theme: 'dschungel', seed: 502, segs: ['inseln', 'wind', 'arena', 'broeckel', 'inseln', 'arena'], gegner: ['hupfer', 'flatter', 'nebli', 'schnapp'], tipp: 'Zwischen den Bäumen trägt dich der Farbwind.' },
-    { id: '5-3', name: 'Sporensumpf', welt: 4, theme: 'dschungel', seed: 503, segs: ['stufen', 'lift', 'arena', 'retro', 'inseln', 'arena'], gegner: ['spucker', 'hupfer', 'wirbel', 'muffel'], tipp: 'Kernspucker lauern im Sumpf – Eier bereithalten!' },
-    { id: '5-4', name: 'Dschungeltempel', welt: 4, theme: 'dschungel', seed: 504, segs: ['aufzug', 'schalter', 'arena', 'wolke', 'stufen', 'arena'], gegner: ['schnapp', 'wirbel', 'spucker', 'hupfer', 'nebli'], tipp: 'Der Tempel ist voller Rätsel: Schalter, Wolken und Lifte.' },
-    { id: '6-1', name: 'Kristallgrotte', welt: 5, theme: 'kristall', seed: 601, segs: ['stufen', 'arena', 'lift', 'pilz', 'arena', 'broeckel'], gegner: ['nebli', 'wirbel', 'spucker', 'muffel'], tipp: 'Die Kristalle leuchten dir den Weg.' },
-    { id: '6-2', name: 'Sternenstrand', welt: 5, theme: 'nacht', seed: 602, segs: ['inseln', 'arena', 'wind', 'broeckel', 'retro', 'arena'], gegner: ['hupfer', 'rutscher', 'nebli', 'flatter', 'spucker'], tipp: 'Unter dem Sternenhimmel ist es ruhig – fast.' },
-    { id: '6-3', name: 'Sternenleiter', welt: 5, theme: 'nacht', seed: 603, segs: ['aufzug', 'wolke', 'arena', 'stufen', 'schalter', 'aufzug', 'arena'], gegner: ['wirbel', 'nebli', 'spucker', 'schnapp', 'flatter'], tipp: 'Die Leiter zu den Sternen ist lang. Nutze die Farbringe!' },
-    { id: '6-4', name: 'Sturmnebel-Turm', welt: 5, theme: 'kristall', seed: 604, segs: ['stufen', 'arena', 'aufzug', 'inseln', 'boss'], gegner: ['nebli', 'wirbel', 'spucker', 'muffel'], boss: { hp: 5, name: 'Sturmnebel', col: '#5a8ad8' },
-      tipp: 'Sturmnebel! Er ist stärker als Brummnebel: fünf Treffer mit Eiern oder Stampfen.' }
+    { id: '1-3', name: 'Muffelwiese', welt: 0, theme: 'wiese', seed: 103, segs: ['arena', 'ranken', 'stufen', 'pilz', 'hoehle', 'inseln', 'arena'], gegner: ['muffel', 'hupfer', 'flatter'], tipp: 'Wirf die Blattranke (X) auf Greifblüten und schwing dich über weite Lücken!' },
+    { id: '1-4', name: 'Rumbolds Trommelberg', welt: 0, theme: 'abend', seed: 104, segs: ['stufen', 'lift', 'arena', 'wind', 'ranken', 'balken', 'boss'], gegner: ['muffel', 'hupfer', 'nebli', 'flatter'], boss: { art: 'pauke', hp: 3, name: 'Rumbold Paukenpanzer', col: '#e0607a' }, tipp: 'Hörst du die Pauke? Rumbold stürmt geradeaus. Lock ihn an den Rand der Arena!' },
+    { id: '2-3', name: 'Bienenstock-Bucht', welt: 1, theme: 'klippe', seed: 203, segs: ['broeckel', 'arena', 'windrad', 'retro', 'pilz', 'hoehle', 'arena'], gegner: ['igel', 'hupfer', 'spucker', 'muffel'], tipp: 'Windeier wecken Windräder. Das grüne Nest gibt dir so viele, wie du brauchst.' },
+    { id: '2-4', name: 'Kleboras Honighof', welt: 1, theme: 'wolken', seed: 204, segs: ['wolke', 'karussell', 'schalter', 'arena', 'windrad', 'pendel', 'boss'], gegner: ['flatter', 'nebli', 'spucker', 'muffel'], boss: { art: 'honig', hp: 4, name: 'Königin Klebora', col: '#ffb52e' }, tipp: 'Klebora hüpft dreimal, dann ist sie außer Puste. Das ist deine Gelegenheit!' },
+    { id: '3-2', name: 'Lavagrotten', welt: 2, theme: 'glut', seed: 302, dornen: true, segs: ['wind', 'stufen', 'hoehle', 'stachel', 'arena', 'lift', 'broeckel', 'arena'], gegner: ['schnapp', 'igel', 'funki', 'wirbel', 'funki'], tipp: 'Fang Funkis mit der Ranke: Sie werden zu Gluteiern, die Dornen verbrennen.' },
+    { id: '3-3', name: 'Spukgemäuer', welt: 2, theme: 'burg', seed: 303, segs: ['retro', 'arena', 'aufzug', 'pendel', 'schalter', 'hoehle', 'stufen', 'arena'], gegner: ['nebli', 'muffel', 'wirbel', 'spucker'], tipp: 'Im Spukgemäuer schwingen Dornenpendel. Zähl den Takt mit!' },
+    { id: '4-1', name: 'Frostpfad', welt: 3, theme: 'eis', seed: 401, segs: ['eis', 'arena', 'frostsee', 'inseln', 'pilz', 'ranken', 'arena'], gegner: ['rutscher', 'muffel', 'hupfer'], tipp: 'Frosteier lassen Eisblumen zu Brücken wachsen – und frieren das Wasser zu Schollen!' },
+    { id: '4-2', name: 'Gletscherspalten', welt: 3, theme: 'eis', seed: 402, segs: ['broeckel', 'lift', 'hoehle', 'arena', 'eis', 'karussell', 'wind', 'arena'], gegner: ['rutscher', 'nebli', 'spucker', 'flatter'], tipp: 'Unter dem Gletscher liegt eine Kristallhöhle. Achte auf fallende Zapfen!' },
+    { id: '4-3', name: 'Schneesturmgipfel', welt: 3, theme: 'eis', seed: 403, segs: ['aufzug', 'balken', 'retro', 'ranken', 'frostsee', 'stufen', 'arena'], gegner: ['rutscher', 'wirbel', 'hupfer', 'flatter'], tipp: 'Hoch hinaus! Der Gipfel liegt über den Wolken.' },
+    { id: '4-4', name: 'Klirrs Eispalast', welt: 3, theme: 'eis', seed: 404, segs: ['schalter', 'arena', 'lift', 'eis', 'stachel', 'pilz', 'boss'], gegner: ['rutscher', 'spucker', 'wirbel', 'nebli', 'muffel'], boss: { art: 'eis', hp: 4, name: 'Eiskoloss Klirr', col: '#7ab8e8', nest: 'glut' }, tipp: 'Klirrs Panzer ist aus Eis. Was schmilzt Eis? Die roten Nester helfen dir.' },
+    { id: '5-1', name: 'Pilzdschungel', welt: 4, theme: 'dschungel', seed: 501, segs: ['pilz', 'arena', 'ranken', 'karussell', 'pilz', 'hoehle', 'stufen'], gegner: ['hupfer', 'schnapp', 'spucker', 'muffel'], tipp: 'Im Dschungel federn dich Riesenpilze in die Höhe.' },
+    { id: '5-2', name: 'Lianenhain', welt: 4, theme: 'dschungel', seed: 502, segs: ['ranken', 'wind', 'arena', 'pendel', 'broeckel', 'ranken', 'inseln', 'arena'], gegner: ['hupfer', 'flatter', 'nebli', 'schnapp'], tipp: 'Greifblüte an Greifblüte: Wirf die Ranke gleich wieder aus!' },
+    { id: '5-3', name: 'Sporensumpf', welt: 4, theme: 'dschungel', seed: 503, dornen: true, segs: ['stufen', 'lift', 'balken', 'hoehle', 'retro', 'windrad', 'arena'], gegner: ['spucker', 'hupfer', 'wirbel', 'muffel'], tipp: 'Kernspucker lauern im Sumpf – Eier bereithalten!' },
+    { id: '5-4', name: 'Sporax’ Tempel', welt: 4, theme: 'dschungel', seed: 504, segs: ['aufzug', 'schalter', 'arena', 'stachel', 'wolke', 'karussell', 'boss'], gegner: ['schnapp', 'wirbel', 'spucker', 'hupfer', 'nebli'], boss: { art: 'spore', hp: 4, name: 'Sporax der Wühler', col: '#e0554a' }, tipp: 'Sporax gräbt sich unter dir durch. Reiß ihm mit der Ranke (X) die Kappe vom Kopf!' },
+    { id: '6-1', name: 'Kristallgrotte', welt: 5, theme: 'kristall', seed: 601, dornen: true, segs: ['stufen', 'hoehle', 'arena', 'pendel', 'lift', 'pilz', 'frostsee', 'arena'], gegner: ['nebli', 'wirbel', 'spucker', 'funki'], tipp: 'Glut, Frost, Wind: Hier brauchst du alle Eier.' },
+    { id: '6-2', name: 'Sternenstrand', welt: 5, theme: 'nacht', seed: 602, segs: ['inseln', 'balken', 'wind', 'broeckel', 'retro', 'ranken', 'stachel', 'arena'], gegner: ['hupfer', 'rutscher', 'nebli', 'flatter', 'spucker'], tipp: 'Unter dem Sternenhimmel ist es ruhig – fast.' },
+    { id: '6-3', name: 'Sternenleiter', welt: 5, theme: 'nacht', seed: 603, segs: ['aufzug', 'windrad', 'karussell', 'wolke', 'hoehle', 'stufen', 'schalter', 'aufzug', 'arena'], gegner: ['wirbel', 'nebli', 'spucker', 'schnapp', 'flatter'], tipp: 'Die Leiter zu den Sternen ist lang. Die Farbbrunnen merken sich deinen Weg.' },
+    { id: '6-4', name: 'Malvas Nebelturm', welt: 5, theme: 'kristall', seed: 604, segs: ['stufen', 'pendel', 'arena', 'aufzug', 'ranken', 'balken', 'boss'], gegner: ['nebli', 'wirbel', 'spucker', 'muffel'], boss: { art: 'final', hp: 9, name: 'Malva Mottenhut', col: '#6f7690' }, tipp: 'Das Finale! Hinter dem letzten Brunnen wartet Malva mit ihrem Nebelkessel.' }
   ];
   const ORDER = ['1-1', '1-2', '1-3', '1-4', '2-1', '2-2', '2-3', '2-4', '3-1', '3-2', '3-3', '3-4', '4-1', '4-2', '4-3', '4-4', '5-1', '5-2', '5-3', '5-4', '6-1', '6-2', '6-3', '6-4'];
   const LEVELS = ORDER.map(id => HAND.find(l => l.id === id) || generate(Object.assign({ k: ORDER.indexOf(id) / (ORDER.length - 1) }, PLAN.find(p => p.id === id))));
-  const API = { LEVELS, WELTEN, PLAN, COUNT: LEVELS.length, validate, totals, surfaces };
+  // Handgebaute Level: Zusätze der Release-Fassung und einheitlich drei Farbblüten (überzählige werden zu Münzkränzen)
+  const PLUS = {
+    '1-1': [tafel(2.6, 0, 2.6, 'Mit X wirfst du die Blattranke: Fang einen Muffel und drück Y – fertig ist ein Farbei!'), kiste(-4.5, 0, -7), tafel(-3.4, 1, -23.4, 'Y am Boden = Kullerrolle. Damit zerlegst du Kisten und fegst Muffel weg.'), kiste(3.5, 1, -26.5), kiste(4.8, 1, -26.5), greif(-6, 7.4, -43)],
+    '1-2': [tafel(-2.6, 0, 1.5, 'Halte A in der Luft: Tamo pustet sich zum Ballon auf und ihr gleitet zusammen.'), kiste(-3.5, 6, -23)],
+    '2-1': [pendel(0, 9.6, -28, 5.4, [1, 0, 0], 3.4), eiblock(3.5, 5.9, -30.5, 'wind'), kiste(4.5, 3, -82)],
+    '2-2': [balken(0, 4, -50, 4, 1.1), kiste(3.5, 0, -3)],
+    '3-1': [funki(-3, 2.5, -33.5, 1.5), stachel(-27, 2.5, -32, 1.6, 2, 3, 0), eiblock(-49, 7, -35, 'glut'), kiste(5, 0, -2)],
+    '3-4': [kiste(-3.5, 0, 1.5), eiblock(-3.2, 6.6, -26, 'frost')]
+  };
+  LEVELS.forEach(L => {
+    if (PLUS[L.id]) L.items.push(...PLUS[L.id]);
+    const b = L.items.filter(o => o.k === 'bluete'), w = L.items.filter(o => o.k === 'wolke' && o.gibt === 'bluete').length, soll = 3 - w; while (b.length > soll) { const o = b.splice(b.length >> 1, 1)[0]; L.items.splice(L.items.indexOf(o), 1, ...kreis(o.x, o.y - 0.1, o.z, 0.7, 4)); }
+    L.items.forEach(o => { if (o.k === 'ring' && o.y - (L.items.reduce((h, s) => (s.k === 'insel' && Math.hypot(o.x - s.x, o.z - s.z) <= s.r && s.y <= o.y ? Math.max(h, s.y) : h), -99)) > 1.2) o.y = L.items.reduce((h, s) => (s.k === 'insel' && Math.hypot(o.x - s.x, o.z - s.z) <= s.r && s.y <= o.y ? Math.max(h, s.y) : h), -99) + 1.55; });
+    if (L.boss) { const bo = L.items.find(o => o.k === 'boss'); L.bossName = bo.name; }
+  });
+  const MINIS = [
+    { id: 'm1', art: 'kacheln', name: 'Kesselboden', welt: 0, theme: 'abend', ziel: [15, 28, 45], einheit: 's', text: 'Jede Kachel, die du berührst, wird grau und fällt. Bleib so lange wie möglich oben!' },
+    { id: 'm2', art: 'folge', name: 'Farbfolge', welt: 1, theme: 'wolken', ziel: [3, 5, 8], einheit: ' Runden', text: 'Malva zaubert eine Farbfolge vor. Lauf die Felder in derselben Reihenfolge ab!' },
+    { id: 'm3', art: 'blasen', name: 'Blasenzauber', welt: 2, theme: 'burg', ziel: [6, 11, 17], einheit: ' Blasen', text: 'Unendlich viele Eier, 45 Sekunden: Triff so viele Zauberblasen wie du kannst!' },
+    { id: 'm4', art: 'regen', name: 'Zutatenregen', welt: 3, theme: 'eis', ziel: [10, 18, 28], einheit: ' Zutaten', text: 'Fang die leuchtenden Sterne für den Kessel. Dunkle Tropfen kosten dich zwei Zutaten!' },
+    { id: 'm5', art: 'kessel', name: 'Kesseltausch', welt: 4, theme: 'dschungel', ziel: [2, 4, 6], einheit: ' Treffer', text: 'In welchem Kessel steckt der Stern? Lass ihn nicht aus den Augen und berühre den richtigen!' },
+    { id: 'm6', art: 'besen', name: 'Besenritt', welt: 5, theme: 'nacht', ziel: [12, 19, 26], einheit: ' Ringe', text: 'Malva leiht dir ihren Besen! Lenke durch die Ringe und weich den Nebelwolken aus.' }
+  ];
+  const API = { LEVELS, WELTEN, MINIS, pointGap, PLAN, COUNT: LEVELS.length, validate, totals, surfaces };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.PufiWelten = API;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "17dc6fb4d748",
- "generated": "2026-12-30T08:24:22+00:00",
- "commit": "023c5f0f4a0d5b5c4913a1e851430de53d0caa42",
+ "version": "a3ebd4d9f1f4",
+ "generated": "2026-12-30T10:10:28+00:00",
+ "commit": "715c952ed1c93cddd1fe1bb093bc29c65e696609",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -18453,8 +18453,8 @@
   },
   {
    "p": "games.js",
-   "s": 55837,
-   "h": "aea7266ec4f4abf72a2df93d623ebe0be38c632d1e08f1998ee41864e99b1c62"
+   "s": 55716,
+   "h": "e00001971685ac60cad627ce23e03ec7101b478e423d88308932e51512d55ddb"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18533,8 +18533,8 @@
   },
   {
    "p": "guides.js",
-   "s": 166216,
-   "h": "c851bf9b569a00b4b8f74a4d5b229789e02cb106f0693fd0b5d63f1e67c1441b"
+   "s": 165865,
+   "h": "9ba797e791ca027d3316cc5712c8901c55b16d56148fd2b72f329cc8229c1376"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18823,8 +18823,8 @@
   },
   {
    "p": "guides/pufi-farbwind.json",
-   "s": 58325,
-   "h": "9f0181b8ab3de0dd521613f4c51ac9388bc76d401e35cb44deb5c5138c053192"
+   "s": 52304,
+   "h": "d7c9e20268a65afbe22c0d432f487e2534a136223bde87711ca3ca91c1c79a0f"
   },
   {
    "p": "guides/radio-bingo.json",
@@ -24332,29 +24332,59 @@
    "h": "43171da5b421d853149f55533f85dcd51b7fa7cd8ea880dd75bfbb2b8b322bc0"
   },
   {
+   "p": "pufi-farbwind/3d/bosse.js",
+   "s": 17568,
+   "h": "00fc14db54fb19a0e926e0959855c695a349e1ba2c6c3b9649143b30c132ba7a"
+  },
+  {
+   "p": "pufi-farbwind/3d/effekte.js",
+   "s": 5493,
+   "h": "26fa8c399ef9400ff87bb84e51fabd1d58849d2c105243c4a0474c5f8e91b566"
+  },
+  {
+   "p": "pufi-farbwind/3d/figuren.js",
+   "s": 24928,
+   "h": "077260d777b60c96598e058e0a10ffba9255d0386b4226de5d6748c27b1f6b41"
+  },
+  {
    "p": "pufi-farbwind/3d/grafik.js",
-   "s": 59410,
-   "h": "94fb36690c7124d13e4bc7121a2044d8df17174667c341ad1294e71358c87ecf"
+   "s": 60811,
+   "h": "570b34e910c041599c385f04a9f867365dd548247a23abf92864400468b3e2af"
+  },
+  {
+   "p": "pufi-farbwind/3d/hexe.js",
+   "s": 15053,
+   "h": "3ef9e5bb964a7824210e44c45232830f5131aabd8425fff52a9a84d21a0082ef"
+  },
+  {
+   "p": "pufi-farbwind/3d/hindernisse.js",
+   "s": 11356,
+   "h": "4ef4830559189f5968b6fdcbd6fb081f9a3b4e2767a19c351d5399e157175260"
   },
   {
    "p": "pufi-farbwind/3d/klang.js",
-   "s": 20907,
-   "h": "04906a5de99ae1e05e594425454bd00da5371aefe1b2f2085bbfc5473a114d56"
+   "s": 25921,
+   "h": "2335c41e2c34de0f828f5d8ab8eccb1bdb113bb246c7e7b2691ed4cabc110246"
   },
   {
    "p": "pufi-farbwind/3d/spiel.js",
-   "s": 93418,
-   "h": "8c3717b05281dc7839e3b5dd1c1ba7f4376ad00fb1178bbdaaa88e376cca5067"
+   "s": 114589,
+   "h": "0fb78de25c9021e44104de1298034c886513a6ce8f98f0f2c662fdc14dcfdab6"
   },
   {
    "p": "pufi-farbwind/3d/stil.css",
-   "s": 16073,
-   "h": "7c7d038032ec8f497c2332311f907c00a0abdd0d93303a8e672d29b908dabdda"
+   "s": 24348,
+   "h": "15c680ea26c792e3c6fd3b5d7c4d88fcf0ee9da5a69dc5f83a69283c4709108e"
+  },
+  {
+   "p": "pufi-farbwind/3d/szenen.js",
+   "s": 12979,
+   "h": "39edb26d773c32b5c0ad4bd28f67b9b219ae1d132e611a97c7cfe7b9eb74b419"
   },
   {
    "p": "pufi-farbwind/3d/welten.js",
-   "s": 39863,
-   "h": "a2158e6dee8ef98ed890a8dbed3bc94d40b2111e7bc5b885b675aeb788aaef4b"
+   "s": 52614,
+   "h": "08b3a30c224f998445ced479f696d8312d691ec25a9058ee8bcae3ba2dba86f4"
   },
   {
    "p": "pufi-farbwind/assets/retro-bloecke.png",
@@ -24362,74 +24392,9 @@
    "h": "2ceef2ad6bb440f57511fa5d006ea3877250fce44355d697dc7e53019c05330b"
   },
   {
-   "p": "pufi-farbwind/assets/sfx/button.mp3",
-   "s": 2061,
-   "h": "fffed1fba48f2627bbdedecd1739822b0c25411ba63667d912419581c2eb5642"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/gift.mp3",
-   "s": 2061,
-   "h": "120cdebec3abb59ed9478ed2ffb5a8b327b3bfade888255b8d4a9cec30a4748d"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/hit.mp3",
-   "s": 2061,
-   "h": "406e3599e13d194cac9526e1f13a06660f614353ef9fa2e7689fd7e47aa40c84"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/hurt.mp3",
-   "s": 1809,
-   "h": "e69a7874474b6d6dc394f27e8f506f70c1027a88d571d06d7aaf938098acbbcf"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/jump.mp3",
-   "s": 2313,
-   "h": "293a4fef2c251d8b9c8b4bdce7dfae8a53d8afe343534b8ad360f2a0de49b3a8"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/kid-jump.mp3",
-   "s": 1557,
-   "h": "6ac54426f4bcf78859d34ec4b9370f0bff976c6935f46ae8fac8fc7446db9899"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/kid.mp3",
-   "s": 4329,
-   "h": "a3c0bf66c052162a0e5620d62e3a76685e6e114dd88c8f925c67104028c89f5e"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/leaf.mp3",
-   "s": 1557,
-   "h": "68d75684ee3d606aa2eccab326525fadc8622ba0f43531a86d7e06cb6859fd58"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/life.mp3",
-   "s": 1557,
-   "h": "3b51d1cdca627353fa36e04f361b085dbc5f4a44baa181f6858d5a6e5f239df4"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/on-ground.mp3",
-   "s": 1053,
-   "h": "6cf34c5afb864f09364a528132dc38d01c8b11b44222cbe01178c5de56456bd4"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/shoot-normal.mp3",
-   "s": 1053,
-   "h": "ddaa4c6e214da8671513a88c80f5ea87ee90d203b2e2ffb6091803ca3da8d784"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/super-jump.mp3",
-   "s": 6093,
-   "h": "6fc317e596d11fda227385e9fa3b299e192c8f93afc2447cf77f4e3a95da5800"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/ultra-jump.mp3",
-   "s": 12141,
-   "h": "d24522efa56ebf2e22d5a3158de5a4e20f20dfc52d9c5665069c0673f0d1b794"
-  },
-  {
-   "p": "pufi-farbwind/card.svg",
-   "s": 2632,
-   "h": "b3432523e5c0523d136976adb03ae398984c1a2f34de1582c085b82a447444a8"
+   "p": "pufi-farbwind/card.jpg",
+   "s": 174048,
+   "h": "992ed77a26b9d9209a97ea4604bfa8c7db54b639923617532e9f092484bb1a6f"
   },
   {
    "p": "pufi-farbwind/game.js",
@@ -24437,14 +24402,24 @@
    "h": "954a2161d9b7582b5607f1fcb848e4282bc528fdb3ca866f34f91da02d88b359"
   },
   {
+   "p": "pufi-farbwind/icon-192.png",
+   "s": 58698,
+   "h": "31d5f30c2f66abaa85330832f49f1272682177124ce6d2e7fbd299a3de73b7cb"
+  },
+  {
+   "p": "pufi-farbwind/icon-512.png",
+   "s": 303715,
+   "h": "7552c49cef6f3cb186bb5a0ce637d346926c2753e09ec08996d9120ca52cfbf2"
+  },
+  {
    "p": "pufi-farbwind/index.html",
-   "s": 4323,
-   "h": "8637f4676b9f3b70f6454064b02fc69ed9a6d5db078c4df83b84ebd75ca06247"
+   "s": 4871,
+   "h": "73a86d22d3dc66fdd5059aeb634a45efd664339595ef248136f76f10e3adef13"
   },
   {
    "p": "pufi-farbwind/klassik.html",
    "s": 13933,
-   "h": "019b5a505b802b8ad9be2957f0dcdd354baa71d531da3974723e7e4d09c7dfea"
+   "h": "391066baf2d07dbdb8cd26d1946ac66c7bedc6c9eb7bb1dc3612158860abb3e1"
   },
   {
    "p": "pufi-farbwind/levels.js",
@@ -24453,13 +24428,13 @@
   },
   {
    "p": "pufi-farbwind/manifest.webmanifest",
-   "s": 527,
-   "h": "89550daed4562be6b3c992e46f85a6cd2699872951b0f82d341bb2f8daca555e"
+   "s": 624,
+   "h": "5c46473944a221bcda043749ddccafbbbb79e242f7738ab3df08c820442b9446"
   },
   {
    "p": "pufi-farbwind/sw.js",
-   "s": 1038,
-   "h": "9bcec6fff39b019dfc217e6c04b9285c988882cdd088043e90bbbe1e62db1879"
+   "s": 1186,
+   "h": "bde527605b5531c77540e1ab689a165badb4dbcaca3fff888984ea771a015d86"
   },
   {
    "p": "pufi-farbwind/wolkenpfad/audio.js",
@@ -24474,7 +24449,7 @@
   {
    "p": "pufi-farbwind/wolkenpfad/index.html",
    "s": 5193,
-   "h": "f6103781a7c08699507012f98532b0556ee9bcc01e35d041ab1afd2f9636712c"
+   "h": "cfa6dd65016d6bac371ca2aaa3dc289da8d8e78514a5df4112dac32e3fdb322c"
   },
   {
    "p": "radio-bingo/assets/fredoka-latin-wght-normal-DM6njrJ3.woff2",
@@ -35698,8 +35673,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242588,
-   "h": "57b81af9cfca6b14cc57846c2743a3815eb83bd25b537ed743645c4fd9e6a484"
+   "s": 242125,
+   "h": "17199be69e4082a9117a7d1c2c93b14385673c6c70a6b366f8918a316ccdce33"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -38837,6 +38812,11 @@
    "h": "97e92c480bb6c6ec59806af033b01e42473b8fccb734256110beb0940bd6026a"
   },
   {
+   "p": "thumbs/pufi-farbwind.webp",
+   "s": 53556,
+   "h": "9604f9678afb99478f2b1dffb45b8b22f29b5962d99b8ee6e865dfe54d9050f3"
+  },
+  {
    "p": "thumbs/radio-bingo.webp",
    "s": 24142,
    "h": "f0a623c25f451d87ddc3542bf18f6266edeceed9c9a124b5385af3eedea9aa9d"
@@ -38908,8 +38888,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2095,
-   "h": "36e6746ec11fb553a21425af18681f1123075f0092bbde8b5f35d23935011581"
+   "s": 2124,
+   "h": "77e40cdd5f41666a7a2c4361611f4abae2a687424930977ea22ef19d797b3f55"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

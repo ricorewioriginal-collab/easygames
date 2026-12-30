@@ -1,744 +1,822 @@
 {
-  "id": "pufi-farbwind",
-  "handbuch": [
-    {
-      "t": "Ziel des Spiels (3D-Neuauflage)",
-      "p": [
-        "„Pufi & der Farbwind 3D“ ist die Neuauflage des Insel-Abenteuers in echtem 3D: Du läufst frei über schwebende Inseln, die Kamera folgt dir und lässt sich drehen. Pufi trägt den kleinen Wolkentapir Tamo auf dem Rücken über sechs Inseln mit je vier Leveln – Blütenbucht, Honig & Wolken, Glut & Nebel, Frostgipfel, Pilzdschungel sowie Kristall & Sternennacht. In 3-4 wartet Brummnebel, im letzten Level der Sturmnebel.",
-        "Bring Tamo durchs Farbtor am Ende jedes Levels. Unterwegs sammelst du Sterne, 8 rote Münzen und 5 Farbblüten für einen Bestwert bis 100 Punkte. Das Original mit 24 Leveln in 2D findest du im Hauptmenü unter „Klassik 2D“. Dazu gibt es das Minispiel „Lumo – Wolkenpfad“."
-      ]
-    },
-    {
-      "t": "Start und Hauptmenü",
-      "p": [
-        "Der Startbildschirm zeigt die Insel in 3D. Drück eine Taste, tippe oder drück A am Controller. Das Hauptmenü bedienst du mit Pfeiltasten und Enter, mit der Maus, per Touch oder mit Steuerkreuz und A (B geht zurück)."
-      ],
-      "list": [
-        "Abenteuer starten bzw. Weiterspielen: startet das höchste freigeschaltete Level.",
-        "Inselkarte: alle 24 Level mit Bestwert, Blüten und roten Münzen. Gesperrte Level zeigen ein Schloss.",
-        "Minispiel: Lumo Wolkenpfad: öffnet das Jump-and-Run mit Pufis Freund Lumo (20 Level in 4 Welten plus Münzgärten).",
-        "Klassik 2D: öffnet das Original-Abenteuer mit 24 Leveln.",
-        "Optionen: Musik- und Effekt-Lautstärke, Ton an/aus, Grafikstufe (Automatisch, Hoch, Mittel, Niedrig), Kamera-Tempo, Kamera umkehren, automatische Kamera, Vibration, Controller-Belegung.",
-        "Steuerung: Übersicht für PC, Controller und Touch, dazu die Mitwirkenden.",
-        "Google-Speicher: Fortschritt, Bestwerte und Einstellungen geräteübergreifend sichern."
-      ]
-    },
-    {
-      "t": "Steuerung",
-      "list": [
-        "PC: W A S D oder Pfeiltasten laufen, Leertaste springen (halten = flattern), X oder J Zunge, C oder K Ei zielen und werfen, V, L oder Shift stampfen bzw. Ei legen, Maus ziehen oder Q/E dreht die Kamera, Mausrad zoomt, R setzt die Kamera hinter Pufi, Esc oder P Pause, M Musik, F Vollbild.",
-        "Controller: linker Stick laufen, rechter Stick Kamera, A springen und flattern, X Zunge, B, RB oder RT Ei zielen (halten) und werfen (loslassen), Y oder LB stampfen bzw. Ei legen, LT oder L3 Kamera hinter Pufi, Start Pause, Select Musik. Select und Start zusammen öffnen die Controller-Belegung.",
-        "Touch: linke Bildschirmhälfte Daumen-Stick, auf freier Fläche rechts wischen dreht die Kamera, A springen, B Ei (antippen zielt, nochmal tippen wirft), X Zunge, Y stampfen bzw. Ei legen, 🎥 Kamera hinter Pufi, Ⅱ Pause."
-      ]
-    },
-    {
-      "t": "Mechaniken",
-      "list": [
-        "Flattern: Halte Sprung nach dem höchsten Punkt – Pufi strampelt kurz nach oben und kommt weiter.",
-        "Zunge: fängt Muffel, Flattermotten, Hupfer, Nebli und Rutscher. Eine Zielhilfe richtet sie auf den nächsten Gegner vor Pufi aus. Mit vollem Mund legst du per Stampfen-Taste ein Ei oder spuckst den Gegner mit der Zunge-Taste wieder aus.",
-        "Eier: bis zu 6 folgen dir. Zielen zeigt eine Flugbahn; eine Zielhilfe richtet den Wurf auf Gegner, ?-Wolken und den Boss aus. Eier prallen zweimal ab und sammeln Münzen ein.",
-        "Eierblöcke: von unten anstoßen, anstampfen oder abwerfen – jedes Mal gibt es ein Ei.",
-        "Stampfen: in der Luft drücken – Pufi dreht sich und saust nach unten, besiegt Gegner im Umkreis und federt auf Pilzen besonders hoch.",
-        "?-Wolken: mit einem Ei treffen. Sie geben Sterne, eine Farbblüte oder lassen eine Wolkenbrücke erscheinen.",
-        "Farbwind: bunte Windsäulen tragen dich nach oben.",
-        "Pilze: federn dich hoch hinauf.",
-        "Honigstufen bröckeln kurz nach dem Betreten und kommen nach einigen Sekunden zurück.",
-        "Farbschalter: drauf springen oder stampfen – für 12 Sekunden werden die rosa Farbblöcke begehbar; am Ende blinken sie.",
-        "Retro-Zonen: Hinter einem Pixeltor wird die Welt zur pixeligen Seitenansicht mit Retro-Musik. Dort läufst du nur nach links und rechts – wie früher.",
-        "Eis: Eisplatten sind rutschig – Pufi bremst und beschleunigt langsamer.",
-        "Glutgeysire: pusten nur zeitweise wie eine Windsäule – warte auf den Strahl.",
-        "Hinweistafeln (!): stell dich davor, dann erscheint ein Tipp zur nächsten Herausforderung.",
-        "Kleine Stufen läuft Pufi einfach hoch; die Kamera weicht Wänden und Inseln aus."
-      ]
-    },
-    {
-      "t": "Treffer, Sterne und Leben",
-      "p": [
-        "Wirst du getroffen, schwebt Tamo in einer Blase davon und der Sterne-Zähler läuft herunter. Berühre die Blase, bevor er 0 erreicht, sonst holen die Nebelgreifer Tamo und ein Leben ist weg. Sterne sammelst du einzeln; ein Farbring gibt +10 Sterne (höchstens 30) und ist zugleich Rücksetzpunkt. Fällst du ins Wasser, in Lava, ins Wolkenmeer oder in den Nebel, verlierst du ebenfalls ein Leben. Alle 100 Münzen gibt es ein Extraleben. Bei 0 Leben startest du das Level mit 5 Leben neu."
-      ]
-    },
-    {
-      "t": "Wertung und Speichern",
-      "p": [
-        "Am Farbtor zählen Sterne (bis 30), rote Münzen (8 Münzen = 20 Punkte) und Farbblüten (je 10 Punkte) zusammen bis 100 Punkte. Der Bestwert je Level, die gefundenen Blüten und roten Münzen sowie die freigeschalteten Level werden auf dem Gerät gespeichert, mit Google-Anmeldung auch in der Cloud."
-      ]
-    },
-    {
-      "t": "Gegner",
-      "list": [
-        "Muffel: flauschige Nebelbälle, die dir nachlaufen. Fangbar mit der Zunge, besiegbar durch Draufspringen.",
-        "Flattermotten: fliegen hin und her, fangbar und zum Draufspringen.",
-        "Igelkugeln: rollen hin und her, nicht fangbar – nur Eier oder ausweichen.",
-        "Schnappblüten: beißen, wenn du nah kommst. Nur mit Eiern zu besiegen.",
-        "Hupfer: springen in Bögen auf dich zu. Fangbar und zum Draufspringen.",
-        "Kernspucker: Topfpflanzen, die Kerne auf dich schießen. Mit Eiern, Stampfen oder Draufspringen besiegen.",
-        "Wirbelkreisel: flitzen auf einer Bahn. Seitlich tun sie weh, von oben katapultieren sie dich hoch. Eier besiegen sie.",
-        "Nebli: kleine Nebelgeister, die dir nachschweben. Fangbar, zum Draufspringen oder mit Eiern.",
-        "Rutscher: Schneeball-Wesen, die übers Eis sausen. Fangbar und zum Draufspringen.",
-        "Brummnebel (Boss, 3-4): schwebt durch die Arena, ruft Muffel herbei und stürzt sich mit einer Schockwelle auf den Boden. Spring über die Welle!",
-        "Sturmnebel (Endboss, 6-4): schneller als Brummnebel und hält fünf Treffer aus."
-      ]
-    },
-    {
-      "t": "Hilfen",
-      "list": [
-        "♥ Herzfrucht: +1 Leben.",
-        "🪶 Flatterfeder: 15 Sekunden lang länger und höher flattern.",
-        "🧲 Münzmagnet: 15 Sekunden lang fliegen Münzen und Sterne in der Nähe zu dir.",
-        "🌈 Regenbogenstern: 9 Sekunden unbesiegbar – Gegner verpuffen bei Berührung.",
-        "Die restliche Zeit zeigt die Leiste oben in der Mitte."
-      ]
-    },
-    {
-      "t": "Grafik und Geräte",
-      "p": [
-        "Das Spiel läuft im Browser, in der App, am PC, am Fernseher mit Controller und am Handy. Die Grafikstufe „Automatisch“ wählt am Handy „Mittel“ und senkt bei Ruckeln die Auflösung. „Niedrig“ schaltet Schatten und Gras ab und hilft auf schwachen Geräten."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Ziel des Spiels",
-      "p": [
-        "In „Pufi & der Farbwind“ trägt Pufi den kleinen Wolkentapir Tamo auf dem Rücken über sechs Inseln: Blütenbucht, Honigklippen, Pilzlichtwald, Federwolken, Kreidegrotten und die Farbwind-Festung. Jede Insel hat vier Level, das vierte ist immer eine Burg mit Boss. Insgesamt sind es 24 Level.",
-        "Bring Tamo sicher ins Ziel und sammle unterwegs Sterne, rote Münzen und Farbblüten für einen Bestwert bis 100 Punkte. Nach dem Endboss in Level 6-4 heißt es: „DER FARBWIND IST FREI!“"
-      ]
-    },
-    {
-      "t": "Klassik 2D – Start und Hauptmenü",
-      "p": [
-        "Nach dem Ladebildschirm tippst du zum Starten (am PC Start oder Enter). Im Hauptmenü siehst du ein eventuelles Bonus-Guthaben (♥ Leben, ● Münzen) für die nächste Runde."
-      ],
-      "list": [
-        "SPIEL STARTEN bzw. WEITERSPIELEN: startet das höchste freigeschaltete Level.",
-        "INSELKARTE: alle 24 Level (Burgen mit ♜). Freigeschaltete Level kannst du jederzeit spielen; darunter steht dein Bestwert, 100 Punkte werden besonders markiert.",
-        "BONUSSPIELE: Ballonjagd, Glückskarten und Farbrad direkt spielen.",
-        "OPTIONEN: 🎮 CONTROLLER (Symbole, Bestätigen-Knopf, Knöpfe belegen, Belegung zeigen), ⌨️ TASTATUR (Spieltasten frei belegen, nicht auf Handys ohne Tastatur), Touch links Stick oder Steuerkreuz, Touch-Tasten automatisch/immer/aus, 3D-Tiefe (voll/sanft/aus), Musik, Effekte, Vollbild.",
-        "STEUERUNG: Übersicht für PC, Controller und Touch – mit deiner aktuellen Tasten- und Knopfbelegung.",
-        "GOOGLE-SPEICHER: Inseln, Bestwerte und Einstellungen geräteübergreifend sichern."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Tamo, Sterne und Leben",
-      "list": [
-        "Solange Tamo auf deinem Rücken sitzt, füllt sich der Sternezähler langsam auf 10 auf. Mit gesammelten Sternen kannst du bis zu 30 haben.",
-        "Wird Pufi getroffen, schwebt Tamo in einer Blase davon und der Zähler läuft herunter – etwa alle 0,75 Sekunden ein Stern. Berühre die Blase, bevor der Zähler 0 erreicht.",
-        "Bei 0 holen die Nebelgreifer Tamo: ein Leben ist weg.",
-        "Ein Leben kostet auch der Farbsumpf und der Sturz in die Tiefe. Dornen verletzen dich nur und werfen dich hoch.",
-        "Wirst du getroffen, während Tamo schon in der Blase ist, wirst du nur zurückgestoßen.",
-        "Du startest mit 5 Leben (plus Bonus-Guthaben). Alle 100 Münzen gibt es +1 Leben. Nach einem verlorenen Leben geht es am letzten Farbring weiter; Gesammeltes bleibt erhalten.",
-        "Sind alle Leben weg, heißt es „SPIEL VORBEI“ – mit NOCHMAL startest du das Level mit fünf Leben neu."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Zunge, Eier, Stampfen",
-      "list": [
-        "Zunge: Fang Gegner (Wuschel, Hüpfer, Flatterlinge) mit der Zunge. Mit ↑ schießt sie schräg nach oben. Stachelkugeln und Schnappblüten kann man nicht fressen.",
-        "Im Mund: Drückst du ↓, legst du ein Ei. Drückst du Zunge oder Werfen, spuckst du den Gegner als Geschoss aus.",
-        "Eier: Bis zu sechs Eier folgen dir. Sind es schon sechs, gibt ein weiteres gelegtes Ei einen Stern.",
-        "Eierblöcke (Q) von unten anstoßen gibt ein Ei, bei vollem Vorrat eine Münze.",
-        "Werfen: einmal drücken startet den Zielpfeil, nochmal drücken wirft. Halten und loslassen geht auch, mit dem rechten Stick zielst du direkt. Eier prallen von Wänden ab und treffen Gegner, Flügelwolken, Münzen und Bosse.",
-        "Flattern: Sprungtaste in der Luft halten. Loslassen und erneut halten startet das Flattern neu, jedes Mal etwas schwächer.",
-        "Stampfen: In der Luft ↓ drücken. Pufi stürzt herab und erledigt Gegner direkt beim Aufprall. Auf Gegner springen geht auch – außer auf Stachelkugeln und Schnappblüten.",
-        "Goldeier: Glitzernde Wuschel (blinken golden) geben beim Fressen und Ei-Legen ein Goldei. Goldeier wirfst du zuerst; beim Aufprall zerplatzen sie in drei Münzen. Ist dein Eiervorrat voll, gibt ein Glitzer-Wuschel 3 Sterne."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Sammelobjekte und Level-Elemente",
-      "list": [
-        "★ Sterne: +1 Stern, bis 30.",
-        "Münzen: zählen für Extraleben.",
-        "Rote Münzen: sehen fast wie normale aus (roter Kern). In fast jedem Level 20, in einigen Burgen weniger.",
-        "✿ Farbblüten: genau 5 pro Level, teils offen, teils in Flügelwolken.",
-        "Flügelwolken: mit einem Ei oder durch Anspringen von unten öffnen – sie geben 5 Sterne oder eine Farbblüte.",
-        "Farbring in der Levelmitte: Rücksetzpunkt und +10 Sterne („FARBRING! +10 ★“).",
-        "Sprungpilze, Bröckelstege, Schwebeplattformen, Stege, Dornen und Farbsumpf prägen die Inseln.",
-        "Regenbogenstern (bunter Stern mit Gesicht): 9 Sekunden lang ist Pufi unverwundbar, läuft schneller und besiegt jeden Gegner durch Berührung – auch Stachelkugeln. Oben rechts läuft die Zeit (✦), kurz vor dem Ende blinkt der Schein. Abgründe und Farbsumpf bleiben gefährlich.",
-        "Stampfpfähle: Holzpfosten mit Eisenring. Jedes Stampfen von oben rammt sie eine Kachel tiefer; ganz versenkt springen drei Münzen heraus.",
-        "Schalter (!) und Punkteblöcke: Drauftreten, Stampfen oder ein Ei aktiviert den Schalter. 10 Sekunden lang werden die gestrichelten Punkteblöcke zu festen Stufen (Zeit oben rechts ▣); kurz vor Ablauf blinken sie. Sie führen zu Bonus-Sternen."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Wertung am Ziel",
-      "list": [
-        "Sterne beim Erreichen des Ziels: bis 30 Punkte.",
-        "Rote Münzen: bis 20 Punkte (Anteil der gefundenen roten Münzen).",
-        "Farbblüten: bis 50 Punkte (10 pro Blüte).",
-        "Zusammen höchstens 100 Punkte („✦ PERFEKT“). Gespeichert wird der beste Wert jedes Levels."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Blüten-Roulette und Bonusspiele",
-      "list": [
-        "Am Ziel dreht sich das Blüten-Roulette mit 10 Feldern. Jede gefundene Farbblüte färbt zwei Felder. Landet der Zeiger auf einer Blüte, startet ein zufälliges Bonusspiel.",
-        "Mit allen fünf Farbblüten ist das Bonusspiel sicher, ohne Blüte gibt es keins.",
-        "Ballonjagd: links und rechts laufen und mit A oder B Farbeier nach oben werfen. Geplatzte Ballons geben 1 oder 5 Münzen oder ein Leben. 25 Sekunden.",
-        "Glückskarten: 12 verdeckte Karten – 2 × Leben, 4 × 10 Münzen, 2 × 20 Münzen, 2 × „x2“ (verdoppelt alle folgenden Preise) und 2 Nebelgreifer. Der zweite Nebelgreifer beendet die Runde.",
-        "Farbrad: drei Walzen (Blüte, Stern, Herz, Münze, Ei) nacheinander anhalten. Drei Herzen: +3 Leben (Hauptgewinn), drei gleiche: +2 Leben und 20 Münzen, zwei gleiche: +1 Leben, sonst 5 Münzen Trostpreis.",
-        "Im Level gewonnene Preise gibt es sofort. Im Hauptmenü unter BONUSSPIELE gespielt, landen sie als Guthaben für die nächste Runde (höchstens 9 Leben und 99 Münzen). Ballonjagd ist sofort offen, Glückskarten nach Insel 1, Farbrad nach Insel 2."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Bedienung",
-      "list": [
-        "PC: ← → oder A D laufen, Leertaste springen (halten = flattern), X Zunge (mit ↑ schräg nach oben), C Ei zielen und werfen, ↓ oder S Ei legen bzw. in der Luft stampfen, Esc oder P Pause, F Vollbild, M Musik an/aus. Alle Buchstaben-Tasten belegst du unter OPTIONEN → ⌨️ TASTATUR um (Pfeiltasten und Esc bleiben immer); die Belegung bleibt auf dem Gerät gespeichert. Menüs: Pfeiltasten wählen, Enter bestätigt, Esc geht zurück.",
-        "Controller (PlayStation, Switch, Xbox – USB oder Bluetooth): linker Stick oder Steuerkreuz laufen, A/✕ springen (halten = flattern), X/□ (oder LB/LT) Zunge, B/○ (oder RB/RT) Ei zielen und werfen, Y/△ Ei legen bzw. stampfen, rechter Stick zum Umsehen (beim Zielen zielt er direkt), Start Pausemenü, Select Musik an/aus. Hauptmenü, Pausemenü und alle Fenster gehen komplett mit dem Controller: Steuerkreuz wählt (leuchtender Rahmen), A bestätigt, B geht zurück bzw. schließt. Die Knopf-Symbole passen sich dem Controller an; unter OPTIONEN → 🎮 CONTROLLER stellst du Symbole und Bestätigen-Knopf (unten oder rechts wie bei Switch) ein, belegst Knöpfe um und lässt dir die Belegung zeigen (auch mit Select + Start).",
-        "Touch: links Daumen-Stick (oder Steuerkreuz in den Optionen), rechts A Sprung, B Werfen, X Zunge, Y Ei/Stampfen. Ⅱ pausiert, ⛶ schaltet Vollbild. Im Querformat siehst du am meisten. Sobald du einen Controller benutzt, verschwinden die Touch-Knöpfe; beim nächsten Antippen sind sie wieder da.",
-        "Pause: WEITER, LEVEL NEU STARTEN, OPTIONEN, INSELKARTE.",
-        "3D-Tiefe: Die Inseln sind in 2.5D gezeichnet – Kacheln mit Ober- und Seitenflächen, Schatten unter allen Figuren, Dunst zwischen den Hintergrund-Ebenen, Lichtstrahlen und unscharfe Büsche im Vordergrund. Auf langsamen Geräten stellst du unter OPTIONEN → 3D-TIEFE auf SANFT oder AUS."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Ziel des Spiels",
-      "p": [
-        "Lumo – Wolkenpfad ist das Minispiel von „Pufi & der Farbwind“: ein Jump-and-Run mit Pufis Freund Lumo, einem kleinen Wolkenwesen mit Schal. Du öffnest es im Hauptmenü unter „Minispiel: Lumo Wolkenpfad“ oder ganz unten auf der Inselkarte. Du läufst von links nach rechts, springst über Gruben und Stacheln, besiegst Gegner durch Draufspringen, sammelst Münzen und erreichst am Ende jedes Levels die Fahnenstange.",
-        "Das Minispiel hat 20 Level in vier Welten. Nach jeder Welt folgt ein Münzgarten als Bonusrunde. Hast du das letzte Level geschafft, erscheint der Abspann „Lumo hat den Wolkenpfad gemeistert!“. Die Grafik ist weich gezeichnet und scharf auf jedem Bildschirm, im Querformat siehst du mehr vom Level (Breitbild)."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Titelbildschirm und Menü",
-      "list": [
-        "NEUES SPIEL: startet ab Welt 1-1 mit 3 Leben, 0 Punkten und 0 Münzen.",
-        "WEITER (z. B. 2-3): erscheint, sobald du über das erste Level hinausgekommen bist, und setzt beim zuletzt erreichten Level fort – wieder mit 3 Leben und 0 Punkten.",
-        "← ZURÜCK ZU PUFI: führt zurück ins Pufi-Abenteuer. Esc oder Controller-B im Titel tun dasselbe.",
-        "Mit Pfeil hoch/runter (oder W/S) wechselst du den Menüpunkt, mit Enter, Leertaste oder Controller-A bestätigst du. Du kannst die Menüpunkte auch direkt antippen oder anklicken.",
-        "Unter dem Menü steht dein BESTWERT.",
-        "Oben rechts gibt es runde Knöpfe für ♫ Ton an/aus, Ⅱ Pause, ⛶ Vollbild und „← Pufi“ (zurück zu Pufi).",
-        "Oben links öffnest du „☁ Google-Speicher & Spielstand“."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Spielablauf und Anzeige",
-      "p": [
-        "Vor jedem Level zeigt eine Tafel kurz den Levelnamen (z. B. WELT 1-1), den Namen der Welt und deine Leben. Danach läuft die Zeit."
-      ],
-      "list": [
-        "Oben links: ♥ = deine Leben, ● = gesammelte Münzen, daneben deine Punkte und während der Sternzeit ★ mit den restlichen Sekunden.",
-        "Oben Mitte: Levelname und Welt, z. B. „1-1 · Wolkenwiese“.",
-        "Unten Mitte: die Zeit (⏱) – sie läuft rückwärts und wird unter 60 rot.",
-        "Läuft die Zeit ab, verlierst du ein Leben („Zeit abgelaufen“). Fällst du in eine Grube, heißt es „Abgestürzt“, bei einem Treffer „Erwischt“.",
-        "Nach einem verlorenen Leben beginnt das Level von vorn. Sind alle Leben weg, kommt Game Over mit Punkten und Bestwert; Enter bringt dich zum Titel (oder nach kurzer Zeit automatisch).",
-        "Erreichst du die Fahnenstange, heißt es „Geschafft!“ und es gibt einen Zeitbonus von 50 Punkten pro übriger Sekunde."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Welten und Level",
-      "list": [
-        "Welt 1 – Wolkenwiese: Level 1-1 bis 1-5, danach Bonus 1-B.",
-        "Welt 2 – Bernsteinhöhlen: Level 2-1 bis 2-5, danach Bonus 2-B.",
-        "Welt 3 – Frostgipfel: Level 3-1 bis 3-5, danach Bonus 3-B.",
-        "Welt 4 – Sternenschloss (Nachthimmel mit Sternen): Level 4-1 bis 4-5, danach Bonus 4-B und der Abspann.",
-        "Das erste Level jeder Welt ist von Hand gebaut, die übrigen vier werden nach festen Regeln erzeugt – sie sehen bei jedem Spiel gleich aus.",
-        "Die Zeit pro Level sinkt langsam: 1-1 hat 300 Sekunden, 2-1 und 3-1 je 280, 4-1 und 4-5 nur 260."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Blöcke, Gegenstände und Gefahren",
-      "list": [
-        "Gelber ?-Block: von unten anstoßen = 1 Münze (200 Punkte), danach ist er leer (braun).",
-        "Blauer +-Block: gibt einen Schutzpilz, der losläuft. Einsammeln macht Lumo groß (1000 Punkte).",
-        "Lila ★-Block: gibt einen Stern (1000 Punkte) – etwa 8 Sekunden unbesiegbar, jeder berührte Gegner fliegt weg (200 Punkte).",
-        "Ziegel: Als großer Lumo zerschlägst du sie von unten (50 Punkte), klein prallst du nur ab.",
-        "Grüne Säulen sind feste Hindernisse, auf die du springen kannst.",
-        "Bewegliche Wolkenplattformen pendeln hin und her und nehmen dich mit.",
-        "Herz: ein Extraleben (1UP). Auch je 100 Münzen gibt es ein Extraleben.",
-        "Stachelspitzen am Boden: Berührung ist ein Treffer.",
-        "Gruben: hineinfallen kostet sofort ein Leben, auch wenn du groß bist."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Gegner",
-      "list": [
-        "Krabbler: läuft hin und her und dreht an Kanten und Wänden um. Draufspringen besiegt ihn (100 Punkte).",
-        "Hüpfer: oranger Pilz mit Beinen, springt von allein in die Luft. Ebenfalls durch Draufspringen besiegbar.",
-        "Fledermaus: fliegt in Wellen hin und her in der Luft. Von oben treffen besiegt sie.",
-        "Stachelkäfer: rot mit grauen Stacheln – kann nicht getreten werden. Nur ausweichen oder mit einem Stern umrennen.",
-        "Seitliche Berührung mit einem Gegner ist ein Treffer: Bist du groß, wirst du klein und bist 2 Sekunden lang unverwundbar (Lumo blinkt), bist du klein, verlierst du ein Leben."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Bedienung",
-      "list": [
-        "Touch: unten links ◀ und ▶ laufen, unten rechts der rosa A-Knopf springt. Die Knöpfe erscheinen nur während des Spiels.",
-        "Tastatur: Pfeil links/rechts oder A/D laufen; Leertaste, Z, Pfeil hoch oder W springen; P oder Esc Pause, P oder Enter weiter. Im Titel Pfeil hoch/runter zum Wählen, Enter zum Starten, Esc zurück zu Pufi.",
-        "Gamecontroller: Steuerkreuz oder linker Stick laufen (hoch springt ebenfalls), A springen, X oder Start bestätigen, B oder Select Pause; im Titel bringt B dich zurück zu Pufi.",
-        "Je länger du Springen gedrückt hältst, desto höher springst du. Lässt du früh los, bleibt der Sprung kurz.",
-        "Wechselst du das Fenster oder die App, pausiert das Spiel von selbst."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Punkte, Leben und Speichern",
-      "list": [
-        "Münze 200, Gegner treten 100, Gegner mit Stern 200, Ziegel 50, Schutzpilz 1000, Stern 1000, Zeitbonus 50 je Sekunde.",
-        "Start mit 3 Leben; Extraleben durch Herzen und alle 100 Münzen.",
-        "Gespeichert werden automatisch auf dem Gerät: Bestwert, das zuletzt erreichte Level (für WEITER) und deine Bestzeit je Level. Ein Spielstand aus dem früheren Einzelspiel wird beim ersten Start übernommen.",
-        "Mit „☁ Google-Speicher & Spielstand“ meldest du dich bei Google an – der Wolkenpfad nutzt denselben Speicher wie Pufi.",
-        "Die Einstellung Ton an/aus merkt sich das Minispiel ebenfalls."
-      ]
-    }
-  ],
-  "ratgeber": [
-    {
-      "t": "Tipps für den Einstieg",
-      "list": [
-        "Benutze den Schattenfleck unter Pufi, um Sprünge zu treffen – er zeigt genau, wo du landest.",
-        "Flattern rettet zu kurze Sprünge: Sprungtaste nach dem Höhepunkt gedrückt halten.",
-        "Fang am Levelanfang zwei, drei Muffel und leg Eier – damit öffnest du ?-Wolken und besiegst Igelkugeln.",
-        "Dreh die Kamera vor schwierigen Sprüngen hinter Pufi (R, LT/L3 oder 🎥)."
-      ]
-    },
-    {
-      "t": "Für Fortgeschrittene",
-      "list": [
-        "Die Zielhilfe richtet Eier auf Ziele im Blickfeld aus – zeig die Kamera grob in die Richtung und wirf.",
-        "Stampfen auf einem Pilz katapultiert dich noch höher als ein normaler Sprung.",
-        "Draufspringen auf Muffel federt dich hoch; mit gehaltener Sprungtaste noch höher.",
-        "Rote Münzen und Blüten liegen oft abseits: hinter Bäumen, auf kleinen Inseln unter Brücken, in Windsäulen und auf hohen Plattformen."
-      ]
-    },
-    {
-      "t": "Häufige Fehler",
-      "list": [
-        "Zu lange auf Honigstufen stehen – sie bröckeln nach knapp einer Sekunde.",
-        "Den Farbschalter zu früh drücken – erst hinlaufen, dann stampfen, die Blöcke halten 12 Sekunden.",
-        "In der Retro-Zone nach vorn drücken – dort zählt nur links und rechts."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Tipps für Einsteiger",
-      "list": [
-        "Halte immer zwei, drei Eier im Vorrat – sie lösen fast jedes Problem: Gegner, Flügelwolken, Bosse.",
-        "Wird Tamo weggestoßen, sofort umdrehen und die Blase einsammeln. Die Blase treibt langsam durchs Bild und bleibt sichtbar.",
-        "Gehen dir die Eier aus, stoß Eierblöcke von unten an.",
-        "Nutze das Flattern bei jedem weiten Sprung: Sprung drücken, in der Luft halten."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Insel für Insel",
-      "list": [
-        "Blütenbucht: Wiesen, Hügel und kleine Gruben – ideal zum Üben. Die Burg 1-4 bewacht das Riesenwuschel.",
-        "Honigklippen: bröckelnde Honigstufen – nicht stehen bleiben. Erste Stachelkugeln. In der Burg 2-4 wartet der Nebelfürst.",
-        "Pilzlichtwald: Sprungpilze schleudern dich hoch, Schnappblüten lauern am Weg und viele Hüpfer. Burg 3-4: Riesenwuschel.",
-        "Federwolken: Wolkenpfade, Bröckelstege und viele Flatterlinge. Hier hilft das Flattern am meisten. Burg 4-4: Nebelfürst.",
-        "Kreidegrotten: niedrige Höhlen mit Tropfsteindecke, Lavabecken (Farbsumpf) mit Schwebeplatten und viele Stachelkugeln. Burg 5-4: Riesenwuschel.",
-        "Farbwind-Festung: Burg-Lava, Kletterpassagen und Türme mit gemischten Gegnern. Der Endboss in 6-4 ist der Nebelfürst mit 7 Treffern."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Profi-Tricks",
-      "list": [
-        "Stampfen erledigt Gegner direkt beim Aufprall – auch mehrere, die nah beieinander stehen.",
-        "Wirfst du Eier schräg gegen Wände oder die Decke, prallen sie ab. So triffst du Flügelwolken und Münzen hinter Ecken.",
-        "Ein gefangener Gegner im Mund ist ein Geschoss: Spuck ihn mit Werfen aus, wenn du gerade kein Ei hast.",
-        "Erreiche das Ziel mit vollen 30 Sternen: Sammle Sterne, öffne Sterne-Wolken und lass Tamo nie lange in der Blase. Der Farbring gibt +10.",
-        "Hast du schon sechs Eier, gibt jedes weitere gelegte Ei einen Stern."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Häufige Fehler",
-      "list": [
-        "Auf Stachelkugeln oder Schnappblüten springen – das verletzt dich. Ein Ei hilft.",
-        "Auf Bröckelstegen stehen bleiben.",
-        "Den Farbring überspringen: Er ist dein Rücksetzpunkt und bringt +10 Sterne.",
-        "Mit 0 Eiern in die Burg laufen. Im Bosskampf fallen zwar Wuschel als Nachschub herein, aber nur, wenn du weniger als zwei Eier hast."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Tipps für Einsteiger",
-      "list": [
-        "Nimm dir Zeit: 260 bis 300 Sekunden reichen locker. Lieber einmal stehen bleiben und die Gegnerbewegung beobachten.",
-        "Stoße jeden +-Block an. Als großer Lumo hast du einen Treffer frei.",
-        "Springe Gegnern von oben auf den Kopf – seitlich berühren kostet immer.",
-        "Bei Gruben früh abspringen: Das Spiel verzeiht einen kurzen Moment nach der Kante, und ein knapp vor der Landung gedrückter Sprung wird gemerkt.",
-        "Stachelkäfer erkennst du an den grauen Stacheln. Einfach drüberspringen."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Strategien für Fortgeschrittene",
-      "list": [
-        "Halte beim Treten die Sprungtaste gedrückt: Dann federst du deutlich höher vom Gegner ab und erreichst damit hohe Plattformen oder Münzreihen.",
-        "Kurze Sprünge (Taste nur antippen) sind unter niedrigen Decken und zwischen Stacheln sicherer als volle Sprünge.",
-        "Fledermäuse fliegen in Wellen – warte, bis sie oben sind, und laufe dann darunter durch, oder triff sie von oben, wenn sie unten sind.",
-        "Hüpfer lieber angehen, wenn sie gerade gelandet sind; in der Luft treffen sie dich leicht von unten.",
-        "Auf beweglichen Plattformen nicht hektisch laufen – sie tragen dich mit.",
-        "Ab etwa der Mitte des Spiels werden Gruben bis zu drei Felder breit und es gibt mehr Stachelkäfer und Hüpfer. Volle Sprünge mit Anlauf einplanen."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Profi-Tricks für den Bestwert",
-      "list": [
-        "Der Zeitbonus ist der größte Punkteblock: 200 übrige Sekunden bringen 10.000 Punkte. Schnelle Durchläufe lohnen sich mehr als jede Münze.",
-        "Münzen sind trotzdem doppelt wertvoll: 200 Punkte und alle 100 Stück ein Leben.",
-        "Mit einem Stern einfach durchrennen – jeder Gegner bringt 200 statt 100 Punkte und die Stacheln stören nicht.",
-        "Als großer Lumo Ziegel zerschlagen bringt kleine Extrapunkte und öffnet manchmal einen Weg nach oben.",
-        "Im Münzgarten zählt jede Sekunde – laufe ohne Pause und sammle zuerst die langen Münzreihen."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Häufige Fehler",
-      "list": [
-        "Groß sein schützt nicht vor Gruben – ein Absturz kostet immer ein Leben.",
-        "Stachelkäfer treten wollen: Das ist immer ein Treffer.",
-        "Nach einem Treffer sofort weiterrennen: Die 2 Sekunden Unverwundbarkeit sind kurz, danach trifft dich derselbe Gegner erneut.",
-        "WEITER startet mit 0 Punkten. Für einen hohen Bestwert lohnt sich ein kompletter Lauf mit NEUES SPIEL."
-      ]
-    }
-  ],
-  "loesung": [
-    {
-      "t": "1-1 Blütenbucht",
-      "list": [
-        "Blüte 1: links hinter dem Busch auf der Startinsel. Rote Münze: rechts am Inselrand.",
-        "Blüte 2: auf der kleinen Insel links unter der Holzbrücke – runter springen, zurück geht es mit einem normalen Sprung. Dort liegt auch eine rote Münze.",
-        "Blüte 3 und eine rote Münze: mit dem Pilz auf der zweiten Insel auf die Steinplattform rechts.",
-        "?-Wolke links: mit einem Ei treffen, sie gibt Sterne; darunter eine rote Münze.",
-        "Blüte 4: auf der Steinplattform rechts auf der großen dritten Insel. Zwei rote Münzen liegen am Rand dieser Insel.",
-        "Rote Münze über dem Lift, Blüte 5 und eine rote Münze bei der Zielinsel – die Blüte hinter dem Farbtor."
-      ]
-    },
-    {
-      "t": "1-2 Farbwind-Höhen",
-      "list": [
-        "Spring in die erste Windsäule: Sie trägt dich zur hohen Insel. Unterwegs eine rote Münze und ganz oben Blüte 1.",
-        "Blüte 2: ganz rechts unten auf der kleinen Pilzinsel – hinunter springen, mit dem Pilz zurück.",
-        "Die ?-Wolke über der dritten kleinen Insel lässt eine Wolkenbrücke nach links erscheinen: dort Blüte 3 und eine rote Münze.",
-        "Mit dem senkrechten Lift auf die große Insel (Blüte 4), dann in die zweite Windsäule zur Zielinsel (Blüte 5 hinter dem Tor)."
-      ]
-    },
-    {
-      "t": "1-3 Muffelwiese",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann eine große Arena-Insel mit mehreren Gegnern, dann eine Kette kleiner Inseln, dann Plattform-Stufen über dem Wasser, dann ein Federpilz hinauf zu einer hohen Steinplattform – danach geht es hinab, dann eine große Arena-Insel mit mehreren Gegnern, dann Bröckelsteine (nicht stehen bleiben), am Ende das Farbtor.",
-        "Gegner: Muffel, Hupfer, Flattermotten.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Herzfrucht."
-      ]
-    },
-    {
-      "t": "1-4 Laternenpfad",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann Plattform-Stufen über dem Wasser, dann ein Lift über die Lücke, dann eine große Arena-Insel mit mehreren Gegnern, dann eine Farbwind-Säule nach oben, dann eine Kette kleiner Inseln, dann ein Aufzug nach oben, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Muffel, Hupfer, Nebli, Flattermotten.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Herzfrucht."
-      ]
-    },
-    {
-      "t": "2-1 Honigklippen",
-      "list": [
-        "Blüte 1 auf der Startinsel links vorn.",
-        "Über die bröckelnden Honigstufen zügig rüber.",
-        "Blüte 2: links neben der zweiten Insel unten auf einer Mini-Insel, zurück mit dem Pilz.",
-        "Retro-Zone: Eierblock am Anfang, Igelkugel im zweiten Abschnitt mit einem Ei oder einem Sprung umgehen. Auf den schwebenden Blöcken Blüte 3, die ?-Wolke gibt Sterne.",
-        "Blüte 4: mit dem Pilz auf der großen Insel auf die Honigplattform. Blüte 5 bei der Zielinsel."
-      ]
-    },
-    {
-      "t": "2-2 Wolkenpfad",
-      "list": [
-        "Blüte 1 rechts auf der Startinsel.",
-        "Auf der zweiten Insel auf den Farbschalter stampfen und sofort über die rosa Blöcke zur nächsten Insel laufen.",
-        "?-Wolke auf der dritten Insel: Wolkenbrücke nach links zu Blüte 2 und zwei roten Münzen.",
-        "Blüte 3 auf der kleinen Wolke rechts, Blüte 4 über dem fahrenden Lift, Blüte 5 hinter dem Farbtor."
-      ]
-    },
-    {
-      "t": "2-3 Bienenstock-Bucht",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann Bröckelsteine (nicht stehen bleiben), dann eine große Arena-Insel mit mehreren Gegnern, dann eine Retro-Zone in Pixel-Seitenansicht, dann ein Federpilz hinauf zu einer hohen Steinplattform – danach geht es hinab, dann Plattform-Stufen über dem Wasser, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Igelkugeln, Hupfer, Kernspucker, Muffel.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Münzmagnet, Herzfrucht."
-      ]
-    },
-    {
-      "t": "2-4 Regenbogenbrücke",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann eine ?-Wolke, die per Ei-Treffer eine Brücke baut, dann eine Kette kleiner Inseln, dann ein Farbschalter mit Farbblöcken (12 Sekunden), dann eine große Arena-Insel mit mehreren Gegnern, dann eine Farbwind-Säule nach oben, dann Plattform-Stufen über dem Wasser, am Ende das Farbtor.",
-        "Gegner: Flattermotten, Nebli, Kernspucker, Muffel.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Münzmagnet, Münzmagnet."
-      ]
-    },
-    {
-      "t": "3-1 Glutgarten",
-      "list": [
-        "Blüte 1 auf der Steinplatte links über der Lava.",
-        "Retro-Zone nach links: Lift abwarten, die Igelkugel überspringen, die ?-Wolke über den Stufen gibt eine Blüte. Blüte 3 schwebt über dem letzten Abschnitt.",
-        "Blüte 4 auf der großen Insel vorn, Lift nach oben zur Zielinsel, Blüte 5 hinter dem Tor. Schnappblüten nur mit Eiern angreifen."
-      ]
-    },
-    {
-      "t": "3-2 Lavagrotten",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann ein Glutgeysir (warte auf den Strahl), dann Plattform-Stufen über dem Wasser, dann eine große Arena-Insel mit mehreren Gegnern, dann ein Lift über die Lücke, dann Bröckelsteine (nicht stehen bleiben), dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Schnappblüten, Igelkugeln, Kernspucker, Wirbelkreisel, Muffel.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Herzfrucht."
-      ]
-    },
-    {
-      "t": "3-3 Spukgemäuer",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann eine Retro-Zone in Pixel-Seitenansicht, dann eine große Arena-Insel mit mehreren Gegnern, dann ein Aufzug nach oben, dann ein Farbschalter mit Farbblöcken (12 Sekunden), dann Plattform-Stufen über dem Wasser, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Nebli, Muffel, Wirbelkreisel, Kernspucker.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Herzfrucht, Flatterfeder."
-      ]
-    },
-    {
-      "t": "3-4 Nebelburg (Boss)",
-      "list": [
-        "Auf dem Weg zur Arena liegen Blüte 1 und Blüte 2 (rechte Retro-Säule); Eierblöcke stehen am Anfang und in der Arena.",
-        "Brummnebel: Sobald er auf den Boden stürzt, spring über die Schockwelle. Danach ist er benommen – wirf Eier auf seinen leuchtenden Bauch oder stampfe auf seinen Kopf.",
-        "Drei Treffer besiegen ihn. Das Farbtor erscheint in der Mitte der Arena. Die Blüten 3 bis 5 liegen am Rand der Arena."
-      ]
-    },
-    {
-      "t": "4-1 Frostpfad",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann rutschige Eisplatten, dann eine große Arena-Insel mit mehreren Gegnern, dann eine Kette kleiner Inseln, dann ein Federpilz hinauf zu einer hohen Steinplattform – danach geht es hinab, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Rutscher, Muffel, Hupfer.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Herzfrucht, Münzmagnet."
-      ]
-    },
-    {
-      "t": "4-2 Gletscherspalten",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann Bröckelsteine (nicht stehen bleiben), dann ein Lift über die Lücke, dann eine große Arena-Insel mit mehreren Gegnern, dann rutschige Eisplatten, dann eine Farbwind-Säule nach oben, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Rutscher, Nebli, Kernspucker, Flattermotten.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Herzfrucht."
-      ]
-    },
-    {
-      "t": "4-3 Schneesturmgipfel",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann ein Aufzug nach oben, dann eine große Arena-Insel mit mehreren Gegnern, dann eine Retro-Zone in Pixel-Seitenansicht, dann eine Kette kleiner Inseln, dann Plattform-Stufen über dem Wasser, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Rutscher, Wirbelkreisel, Hupfer, Flattermotten.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Herzfrucht, Regenbogenstern."
-      ]
-    },
-    {
-      "t": "4-4 Eispalast",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann ein Farbschalter mit Farbblöcken (12 Sekunden), dann eine große Arena-Insel mit mehreren Gegnern, dann ein Lift über die Lücke, dann rutschige Eisplatten, dann ein Federpilz hinauf zu einer hohen Steinplattform – danach geht es hinab, dann eine große Arena-Insel mit mehreren Gegnern, dann eine ?-Wolke, die per Ei-Treffer eine Brücke baut, am Ende das Farbtor.",
-        "Gegner: Rutscher, Kernspucker, Wirbelkreisel, Nebli, Muffel.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Herzfrucht."
-      ]
-    },
-    {
-      "t": "5-1 Pilzdschungel",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann ein Federpilz hinauf zu einer hohen Steinplattform – danach geht es hinab, dann eine große Arena-Insel mit mehreren Gegnern, dann eine Kette kleiner Inseln, dann ein Federpilz hinauf zu einer hohen Steinplattform – danach geht es hinab, dann Plattform-Stufen über dem Wasser, am Ende das Farbtor.",
-        "Gegner: Hupfer, Schnappblüten, Kernspucker, Muffel.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Münzmagnet, Regenbogenstern."
-      ]
-    },
-    {
-      "t": "5-2 Lianenhain",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann eine Kette kleiner Inseln, dann eine Farbwind-Säule nach oben, dann eine große Arena-Insel mit mehreren Gegnern, dann Bröckelsteine (nicht stehen bleiben), dann eine Kette kleiner Inseln, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Hupfer, Flattermotten, Nebli, Schnappblüten.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Herzfrucht, Regenbogenstern."
-      ]
-    },
-    {
-      "t": "5-3 Sporensumpf",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann Plattform-Stufen über dem Wasser, dann ein Lift über die Lücke, dann eine große Arena-Insel mit mehreren Gegnern, dann eine Retro-Zone in Pixel-Seitenansicht, dann eine Kette kleiner Inseln, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Kernspucker, Hupfer, Wirbelkreisel, Muffel.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Flatterfeder."
-      ]
-    },
-    {
-      "t": "5-4 Dschungeltempel",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann ein Aufzug nach oben, dann ein Farbschalter mit Farbblöcken (12 Sekunden), dann eine große Arena-Insel mit mehreren Gegnern, dann eine ?-Wolke, die per Ei-Treffer eine Brücke baut, dann Plattform-Stufen über dem Wasser, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Schnappblüten, Wirbelkreisel, Kernspucker, Hupfer, Nebli.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Münzmagnet."
-      ]
-    },
-    {
-      "t": "6-1 Kristallgrotte",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann Plattform-Stufen über dem Wasser, dann eine große Arena-Insel mit mehreren Gegnern, dann ein Lift über die Lücke, dann ein Federpilz hinauf zu einer hohen Steinplattform – danach geht es hinab, dann eine große Arena-Insel mit mehreren Gegnern, dann Bröckelsteine (nicht stehen bleiben), am Ende das Farbtor.",
-        "Gegner: Nebli, Wirbelkreisel, Kernspucker, Muffel.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Münzmagnet."
-      ]
-    },
-    {
-      "t": "6-2 Sternenstrand",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann eine Kette kleiner Inseln, dann eine große Arena-Insel mit mehreren Gegnern, dann eine Farbwind-Säule nach oben, dann Bröckelsteine (nicht stehen bleiben), dann eine Retro-Zone in Pixel-Seitenansicht, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Hupfer, Rutscher, Nebli, Flattermotten, Kernspucker.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Flatterfeder."
-      ]
-    },
-    {
-      "t": "6-3 Sternenleiter",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann ein Aufzug nach oben, dann eine ?-Wolke, die per Ei-Treffer eine Brücke baut, dann eine große Arena-Insel mit mehreren Gegnern, dann Plattform-Stufen über dem Wasser, dann ein Farbschalter mit Farbblöcken (12 Sekunden), dann ein Aufzug nach oben, dann eine große Arena-Insel mit mehreren Gegnern, am Ende das Farbtor.",
-        "Gegner: Wirbelkreisel, Nebli, Kernspucker, Schnappblüten, Flattermotten.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Münzmagnet, Münzmagnet."
-      ]
-    },
-    {
-      "t": "6-4 Sturmnebel-Turm (Boss)",
-      "list": [
-        "Ablauf: Startinsel mit Hinweistafel und Eierblock, dann Plattform-Stufen über dem Wasser, dann eine große Arena-Insel mit mehreren Gegnern, dann ein Aufzug nach oben, dann eine Kette kleiner Inseln, dann die Bossarena.",
-        "Gegner: Nebli, Wirbelkreisel, Kernspucker, Muffel.",
-        "Farbblüten liegen bevorzugt abseits: auf kleinen Nebeninseln, auf hohen Kanten (mit Flattern erreichbar) und auf der Plattform über dem Federpilz. Rote Münzen verteilen sich über Weg und Verstecke.",
-        "Der Farbring liegt etwa in der Mitte; Hilfen im Level: Regenbogenstern, Münzmagnet.",
-        "Sturmnebel (Boss): wie Brummnebel, aber schneller und mit fünf Treffern. Über die Schockwelle springen, dann Eier auf den leuchtenden Bauch oder stampfen. Eierblöcke stehen am Arenarand."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Die 24 Level im Überblick",
-      "list": [
-        "Insel 1 Blütenbucht: 1-1 bis 1-3 Wiesen, Hügel, Gruben, Eierblöcke; ab 1-3 Hüpfer und Sprungpilz-Stege. 1-4 Burg mit Riesenwuschel (3 Treffer).",
-        "Insel 2 Honigklippen: Honigstufen, Säulen, Bröckelstege, Wolken und Dornen. 2-4 Burg mit Nebelfürst (3 Treffer).",
-        "Insel 3 Pilzlichtwald: Schnappblüten, Pilz-Sprungfedern, Hüpfer und Flatterling-Lücken; 3-3 mit Dornenhöhle. 3-4 Burg mit Riesenwuschel (4 Treffer).",
-        "Insel 4 Federwolken: Wolkenhüpfer, Bröckelstege, Sprungpilze und ein Turm in 4-3. 4-4 Burg mit Nebelfürst (4 Treffer).",
-        "Insel 5 Kreidegrotten: Schnappblüten, niedrige Höhlen, Lavabecken, Türme und Dornen. 5-4 Burg mit Riesenwuschel (5 Treffer).",
-        "Insel 6 Farbwind-Festung: Burg-Lava mit Schwebeplatten, Lavabecken, Klettern und Säulen. 6-4 Endburg mit Nebelfürst (7 Treffer)."
-      ],
-      "p": [
-        "Jedes Level hat einen Farbring in der Mitte und genau 5 Farbblüten. Die Level sind fest gebaut – wer eine Blüte einmal gefunden hat, findet sie beim nächsten Mal an derselben Stelle. Jedes geschaffte Level schaltet das nächste frei."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Bosse besiegen",
-      "steps": [
-        "Beim Betreten der Arena schließt sie sich. Am Rand stehen Eierblöcke – stoß sie an und füll deinen Vorrat auf.",
-        "Riesenwuschel (Blütenbucht, Pilzlichtwald, Kreidegrotten): hüpft auf dich zu, beim Aufprall bebt der Boden. Halte Abstand und triff ihn mit Eiern oder ausgespuckten Gegnern. Draufspringen schadet ihm nicht, du prallst nur ab.",
-        "Nebelfürst (Honigklippen, Federwolken, Farbwind-Festung): schwebt hin und her und wirft Stachelkugeln ab. Ziel schräg nach oben und wirf, wenn er über dir ist. Weiche den Kugeln aus.",
-        "Ab der Hälfte seiner Treffer wird jeder Boss wütend und schneller.",
-        "Treffer pro Boss: 1-4 und 2-4 je 3, 3-4 und 4-4 je 4, 5-4 5 Treffer, Endboss 6-4 7 Treffer. Ein besiegter Boss bringt +10 Sterne, dann ist das Ziel offen."
-      ]
-    },
-    {
-      "t": "Klassik 2D – 100 Punkte in jedem Level",
-      "steps": [
-        "Alle 5 Farbblüten finden (50 Punkte). Schau in jede Flügelwolke – manche enthalten eine Blüte statt Sternen.",
-        "Alle roten Münzen einsammeln (20 Punkte). Achte auf den roten Kern; sie liegen über das ganze Level verteilt zwischen normalen Münzen.",
-        "Mit 30 Sternen ins Ziel kommen (30 Punkte). Lass dich kurz vor dem Ziel nicht mehr treffen.",
-        "Hast du etwas verpasst, spiel das Level über die Inselkarte erneut – nur der beste Wert zählt."
-      ]
-    },
-    {
-      "t": "Klassik 2D – Bonusspiele optimal spielen",
-      "list": [
-        "Ballonjagd: Lauf unter die aufsteigenden Ballons und wirf ständig – die Eier fliegen senkrecht nach oben. Ballons mit Leben sind am wertvollsten.",
-        "Glückskarten: Erst nach einem „x2“ werden Preise doppelt. Mit einem Nebelgreifer schon aufgedeckt ist jede weitere Karte ein Risiko – trotzdem lohnt es sich meist, da 10 von 12 Karten Preise oder x2 sind.",
-        "Farbrad: Die Walzen halten nacheinander an, die dritte dreht am schnellsten. Drei Herzen bringen den Hauptgewinn +3 Leben.",
-        "Vor einem schweren Level im Hauptmenü Bonusspiele spielen: Das Guthaben (bis 9 Leben) kommt in die nächste Runde."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Komplettlösung Welt 1 – Wolkenwiese",
-      "list": [
-        "1-1 (300 Sekunden, handgebaut): Gleich am Anfang hängen ?-Blöcke mit Münzen in der Luft. Etwa in der Mitte des Levels wartet eine Reihe mit Ziegeln und einem +-Block (Schutzpilz) sowie dahinter ein lila ★-Block. Im ersten Drittel schwebt ein Herz (Extraleben) in der Luft, in der Levelmitte fliegt eine Fledermaus. Am Boden laufen Krabbler und ein Hüpfer, im hinteren Teil wartet ein Stachelkäfer vor der grünen Säule. Eine doppelte Stachelspitze liegt in der Mitte, eine einzelne kurz vor dem Ziel – drüberspringen. Die Gruben sind 2 bis 3 Felder breit. Die Fahne steht am Ende.",
-        "1-2 bis 1-5 (298 bis 292 Sekunden): erzeugte Level mit Gruben von 1 bis 2 Feldern, Plattformen mit Münzen darüber, ?-Reihen (manchmal mit +-Block), Münzreihen knapp über dem Boden, einzelnen Stacheln oder Säulen und einem Stern am Boden etwa in der Levelmitte. Überwiegend Krabbler.",
-        "1-B Münzgarten: 20 Sekunden, keine Gegner, keine Gruben. Sechs Stufen mit je vier Münzen und eine lange Münzreihe oben. Das Level endet mit der Zeit, nicht an einer Fahne."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Komplettlösung Welt 2 und 3",
-      "list": [
-        "2-1 Bernsteinhöhlen (280 Sekunden, handgebaut): Am Start ?-Blöcke, darüber in der Mitte ein +-Block zwischen zwei ?-Blöcken. Links davon liegen bewegliche Plattformen. Rechts davon hängt ein ★-Block, gleich dahinter schwebt ein Stern frei in der Luft. Eine Fledermaus kreist früh im Level. Am Boden: Krabbler, ein Hüpfer und ein Stachelkäfer; eine Stachelspitze sitzt neben einer Plattform. Die Gruben sind hier bis zu 4 Felder breit – mit Anlauf springen.",
-        "2-2 bis 2-5 (289 bis 281 Sekunden): mehr Hüpfer und Fledermäuse, ab 2-4 werden Gruben bis zu 3 Felder breit und in ?-Reihen kann ein ★-Block stecken.",
-        "3-1 Frostgipfel (280 Sekunden, handgebaut): Ein +-Block und kurz dahinter ein ★-Block hängen im Mittelteil, rechts davon schwebt ein Herz, weiter hinten fliegt eine Fledermaus. Bewegliche Plattformen kommen erst kurz vor dem Ziel. Am Boden viele Krabbler, ein Hüpfer, ein Stachelkäfer und zwei Stachelspitzen. Die Gruben sind 3 bis 5 Felder breit – die größten des Spiels, also vollen Anlauf nehmen.",
-        "3-2 bis 3-5 (277 bis 271 Sekunden): Stachelkäfer und Hüpfer häufen sich, Stacheln ersetzen immer öfter die Säulen.",
-        "2-B und 3-B: Münzgärten wie 1-B, nur in den Farben der Welt."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Komplettlösung Welt 4 – Sternenschloss",
-      "list": [
-        "4-1 (260 Sekunden, handgebaut): Ein Herz hängt weit hinten in der Luft, ein ?-Ziegel-+-Block-Paket liegt im hinteren Drittel. Bewegliche Plattformen und viele kleine Plattformen bilden einen Weg in der Höhe; ein frei schwebender Stern wartet im hinteren Teil. Säulen, ein Stachelkäfer, Krabbler, ein Hüpfer und zwei Stachelspitzen bewachen den Boden; eine Fledermaus fliegt im hinteren Teil.",
-        "4-2 bis 4-5 (266 bis 260 Sekunden): die schwersten Level. Viele Stachelkäfer, Hüpfer und Fledermäuse, Gruben bis 3 Felder. Nimm jeden Schutzpilz mit und nutze den Stern in der Levelmitte zum Durchrennen.",
-        "4-B: letzter Münzgarten. Danach erscheint ENDE mit deinen Punkten; Enter bringt dich zurück zum Titel."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Freischaltungen und Geheimnisse",
-      "list": [
-        "Es gibt keine Figuren oder Gegenstände zum Freischalten. Freigeschaltet wird nur der Menüpunkt WEITER mit dem zuletzt erreichten Level.",
-        "Jedes Level hat genau einen Stern am Boden in der Levelmitte; in späteren Leveln kann zusätzlich ein ★-Block in einer ?-Reihe stecken.",
-        "Die erzeugten Level sind fest: Wer sich eine schwere Stelle merkt, findet sie beim nächsten Versuch genau so wieder.",
-        "Der Stern hält ungefähr 8 Sekunden; die Restzeit siehst du oben links neben dem ★."
-      ]
-    },
-    {
-      "t": "Minispiel Lumo – Wertungstabelle",
-      "list": [
-        "Münze (auch aus ?-Blöcken): 200 Punkte",
-        "Gegner treten: 100 Punkte",
-        "Gegner mit Stern umrennen: 200 Punkte",
-        "Ziegel zerschlagen (nur groß): 50 Punkte",
-        "Schutzpilz oder Stern einsammeln: je 1000 Punkte",
-        "Zeitbonus im Ziel: 50 Punkte pro übriger Sekunde",
-        "Herz und je 100 Münzen: 1 Extraleben"
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "q": "Wo finde ich das alte 2D-Spiel?",
-      "a": "Im Hauptmenü unter „Klassik 2D“. Dort führt „◀ 3D-NEUAUFLAGE“ wieder zurück."
-    },
-    {
-      "q": "Das Spiel ruckelt auf meinem Handy.",
-      "a": "Stell in den Optionen die Grafik auf „Mittel“ oder „Niedrig“ und starte das Spiel neu. „Automatisch“ senkt die Auflösung selbst, wenn es ruckelt."
-    },
-    {
-      "q": "Die Kamera dreht sich von allein.",
-      "a": "In den Optionen „Kamera folgt automatisch“ ausschalten. Kamera-Tempo und Umkehren lassen sich dort ebenfalls einstellen."
-    },
-    {
-      "q": "Wo finde ich meine Fortschritte?",
-      "a": "Auf der INSELKARTE stehen alle freigeschalteten Level mit Bestwert. Gespeichert wird auf dem Gerät; mit GOOGLE-SPEICHER auch geräteübergreifend."
-    },
-    {
-      "q": "Warum gab es kein Bonusspiel am Ziel?",
-      "a": "Das Roulette trifft nur mit einer Chance, die von deinen Farbblüten abhängt (je Blüte 20 %). Ohne Blüte gibt es keins, mit allen fünf ist es sicher."
-    },
-    {
-      "q": "Die Touch-Tasten fehlen oder stören.",
-      "a": "In OPTIONEN stellst du TOUCH-TASTEN auf automatisch, immer oder aus und wählst links Stick oder Steuerkreuz."
-    },
-    {
-      "q": "Kein Ton?",
-      "a": "Tippe einmal ins Spiel, damit der Browser den Ton freigibt. Musik schaltest du mit M oder in OPTIONEN, Effekte ebenfalls in OPTIONEN."
-    },
-    {
-      "q": "Läuft das Spiel offline?",
-      "a": "Ja, das Spiel läuft offline. Nur der Google-Speicher braucht Internet."
-    },
-    {
-      "q": "Kann man zu zweit spielen?",
-      "a": "Nein, Pufi & der Farbwind ist ein Einzelspieler-Abenteuer."
-    },
-    {
-      "q": "Wie spiele ich mit dem Controller?",
-      "a": "Einfach anschließen (USB oder Bluetooth) und einen Knopf drücken. Alles – auch Menüs und Fenster – geht mit Steuerkreuz, A (bestätigen) und B (zurück). Unter OPTIONEN → 🎮 CONTROLLER stellst du Symbole und Bestätigen-Knopf ein oder belegst Knöpfe um."
-    },
-    {
-      "q": "Kann ich die Tasten am PC ändern?",
-      "a": "Ja: OPTIONEN → ⌨️ TASTATUR, Aktion wählen und die neue Taste drücken. STANDARD-TASTEN setzt alles zurück."
-    },
-    {
-      "q": "Wo finde ich das Minispiel Lumo – Wolkenpfad?",
-      "a": "Im Hauptmenü unter „Minispiel: Lumo Wolkenpfad“ oder ganz unten auf der Inselkarte. Mit „← Pufi“ oder Esc im Titel kommst du zurück."
-    }
-  ]
+ "id": "pufi-farbwind",
+ "handbuch": [
+  {
+   "t": "Ziel des Spiels",
+   "p": [
+    "Malva Mottenhut hat den Farbwind in ihren Nebelkessel gesperrt, und die sechs Inseln verlieren ihre Farben. Lauf mit Pufi und dem kleinen Wolkentapir Tamo durch 24 Level bis zum Farbtor und hol die Farben zurück.",
+    "Jede Insel hat vier Level. Im vierten wartet ein Wächter. Zwischensequenzen erzählen die Geschichte; du kannst sie überspringen und später im Kino noch einmal ansehen."
+   ]
+  },
+  {
+   "t": "Start und Hauptmenü",
+   "p": [
+    "Drück nach dem Laden eine Taste, tippe oder drück A am Controller. Das Menü bedienst du mit Pfeiltasten und Enter, Maus, Touch oder Steuerkreuz und A (B geht zurück)."
+   ],
+   "list": [
+    "Abenteuer starten bzw. Weiterspielen: startet das höchste freigeschaltete Level.",
+    "Inselkarte: blättert durch die sechs Inseln, zeigt Siegel, Bestzeit und das Minispiel der Insel.",
+    "Malvas Zauberzelt: sechs Hexen-Minispiele. Jedes öffnet nach dem zweiten Level seiner Insel.",
+    "Extras: Fellfarben für Farbblüten, Kino, Lumo Wolkenpfad und Klassik 2D.",
+    "Optionen: Lautstärke, Grafik, Kamera, Entdecker-Modus, Kamerawackeln, Vibration und Controller-Belegung.",
+    "☁️ Google-Speicher: Fortschritt auf mehreren Geräten nutzen."
+   ]
+  },
+  {
+   "t": "Steuerung",
+   "list": [
+    "PC: W A S D/Pfeile laufen, Leertaste springen (halten = flattern), X/J Blattranke, C/K Ei zielen und werfen, V/L/Shift stampfen (Luft), Kullerrolle oder Ei machen, Maus ziehen oder Q/E Kamera, R Kamera hinter Pufi, Esc Pause, M Musik, F Vollbild.",
+    "Controller: linker Stick laufen, rechter Stick Kamera, A springen/flattern, X Blattranke, B/RB/RT Ei zielen (halten) und werfen, Y/LB stampfen, rollen oder Ei machen, LT/L3 Kamera hinter Pufi, Start Pause. Menüs mit Steuerkreuz und A/B.",
+    "Touch: links Daumen-Stick, rechts wischen dreht die Kamera, A Sprung, B Ei, X Ranke, Y Stampfen/Rolle, 🎥 Kamera hinter Pufi."
+   ]
+  },
+  {
+   "t": "Bewegung",
+   "list": [
+    "Flattern: Sprung nach dem höchsten Punkt halten. Danach bläst sich Tamo auf und lässt dich kurz gleiten.",
+    "Stampfen: in der Luft Y drücken. Besiegt Gegner im Umkreis, zerbricht Kisten, drückt Schalter und federt auf Pilzen besonders hoch.",
+    "Kullerrolle: am Boden Y drücken. Aus der Rolle heraus springst du weiter; sie zerbricht Kisten.",
+    "Blattranke (X): fängt Gegner vor dir. In der Nähe einer Greifblüte zieht sie dich hinauf und schleudert dich weiter."
+   ]
+  },
+  {
+   "t": "Eier und Elemente",
+   "list": [
+    "Gefangene Gegner werden mit Y zu einem Ei, mit X wirfst du sie weg. Bis zu sechs Eier folgen dir.",
+    "Farbei: prallt zweimal ab, trifft Gegner, Nebelknospen und Bosse.",
+    "Glutei (von Funki oder aus roten Nestern): verbrennt Dornen und schmilzt Eispanzer.",
+    "Frostei (von Nebli, Rutscher oder aus blauen Nestern): weckt Eisblumen, friert Gegner ein und macht im Wasser eine Eisscholle.",
+    "Windei (von Flattermotten oder aus grünen Nestern): dreht Windräder und lässt am Boden eine Windsäule entstehen.",
+    "Zielen: B halten und loslassen. Beim Zielen wechselt X die Sorte.",
+    "Nestkörbe geben beim Anstoßen von unten ein Ei."
+   ]
+  },
+  {
+   "t": "Farbkraft und Leben",
+   "p": [
+    "Pufi hat vier Farbkräfte. Ein Treffer kostet eine, dabei springen drei Farbfunken heraus: Sammelst du alle ein, kommt sie zurück. Acht Sterne geben ebenfalls eine zurück. Ein Sturz kostet eine Farbkraft und setzt dich auf den letzten sicheren Boden.",
+    "Ist die letzte Farbkraft weg, verlierst du ein Leben und startest am letzten Farbbrunnen. Farbbrunnen füllen die Farbkraft auf. Je 100 Münzen gibt es ein Extraleben. Im Entdecker-Modus hast du sechs Farbkräfte und unendlich Leben."
+   ]
+  },
+  {
+   "t": "Hindernisse und Orte",
+   "list": [
+    "Höhlen: Lauf in den Eingang. Dornen davor verbrennt ein Glutei. Drinnen fallen Zapfen; ein roter Kreis warnt.",
+    "Dornenpendel, Drehbalken und Stachelfelder bewegen sich im festen Takt.",
+    "Bröckelstufen fallen, wenn du stehen bleibst.",
+    "Farbschalter: macht die Farbblöcke zwölf Sekunden lang fest.",
+    "Karussells und Lifte: im richtigen Moment abspringen.",
+    "Farbwind und Glutgeysire tragen dich nach oben.",
+    "Nebelknospen: mit einem Ei treffen, sie geben Sterne, eine Farbblüte oder eine Brücke.",
+    "Retro-Zonen: Hinter dem Pixeltor läufst du in Seitenansicht.",
+    "Eisplatten sind rutschig."
+   ]
+  },
+  {
+   "t": "Gegner",
+   "list": [
+    "Mit der Ranke fangbar: Muffel, Flattermotte, Hupfer, Nebli, Rutscher und Funki.",
+    "Nicht fangbar: Igelkugel, Dornglocke, Kernspucker und Wirbelkreisel. Eier helfen; Wirbelkreisel schleudern dich hoch, wenn du von oben draufspringst."
+   ]
+  },
+  {
+   "t": "Wächter",
+   "list": [
+    "Rumbold Paukenpanzer (1-4): Er stürmt geradeaus. Stell dich an den Rand der Arena und weich aus: Prallt er an, ist er benommen.",
+    "Königin Klebora (2-4): Spring über ihre Honigwellen. Nach drei Hüpfern ist sie erschöpft.",
+    "Brummnebel (3-4): Weich dem roten Warnkreis aus und spring über die Welle. Der leuchtende Bauch ist auch im Flug verwundbar.",
+    "Eiskoloss Klirr (4-4): Sein Eispanzer schmilzt nur mit Gluteiern aus den roten Nestern. Danach ist er benommen.",
+    "Sporax der Wühler (5-4): Lauf vor dem Erdhügel weg. Taucht er auf, zieh ihm mit der Blattranke die Kappe ab.",
+    "Malva Mottenhut (6-4): Phase 1 – Eier auf den fliegenden Kessel. Phase 2 – der Kesselnebel kämpft wie Brummnebel. Phase 3 – der Graue Sturm: Nach drei Landungen ist er benommen."
+   ]
+  },
+  {
+   "t": "Hexen-Minispiele",
+   "p": [
+    "Für Bronze, Silber und Gold gibt es Hilfen in den Zauberbeutel. Im Pausemenü eines Levels benutzt du sie."
+   ],
+   "list": [
+    "Kesselboden (Insel 1): Jede Kachel, die du berührst, wird grau und fällt. Bleib so lange wie möglich oben! Bronze ab 15, Silber ab 28, Gold ab 45s.",
+    "Farbfolge (Insel 2): Malva zaubert eine Farbfolge vor. Lauf die Felder in derselben Reihenfolge ab! Bronze ab 3, Silber ab 5, Gold ab 8 Runden.",
+    "Blasenzauber (Insel 3): Unendlich viele Eier, 45 Sekunden: Triff so viele Zauberblasen wie du kannst! Bronze ab 6, Silber ab 11, Gold ab 17 Blasen.",
+    "Zutatenregen (Insel 4): Fang die leuchtenden Sterne für den Kessel. Dunkle Tropfen kosten dich zwei Zutaten! Bronze ab 10, Silber ab 18, Gold ab 28 Zutaten.",
+    "Kesseltausch (Insel 5): In welchem Kessel steckt der Stern? Lass ihn nicht aus den Augen und berühre den richtigen! Bronze ab 2, Silber ab 4, Gold ab 6 Treffer.",
+    "Besenritt (Insel 6): Malva leiht dir ihren Besen! Lenke durch die Ringe und weich den Nebelwolken aus. Bronze ab 12, Silber ab 19, Gold ab 26 Ringe."
+   ]
+  },
+  {
+   "t": "Hilfen",
+   "list": [
+    "♥ Herzfrucht: ein Leben und volle Farbkraft.",
+    "🪶 Flatterfeder: 15 Sekunden länger und höher flattern.",
+    "🧲 Münzmagnet: 15 Sekunden fliegen Münzen und Sterne zu dir.",
+    "🌈 Regenbogenstern: 9 Sekunden unbesiegbar."
+   ]
+  },
+  {
+   "t": "Siegel, Fellfarben und Speichern",
+   "p": [
+    "Jedes Level hat drei Siegel: ✿ alle drei Farbblüten, ◎ alle acht Farbperlen, ✦ Ohne Kratzer (kein Treffer). Dazu zählt die Bestzeit. Blüten und Perlen bleiben gefunden, auch wenn du abbrichst.",
+    "Farbblüten schalten Fellfarben frei: ab 6, 14, 24, 36, 50 und 66 Blüten. Gespeichert wird auf dem Gerät, mit Google-Anmeldung auch in der Cloud."
+   ]
+  },
+  {
+   "t": "Grafik und Geräte",
+   "p": [
+    "Das Spiel läuft im Browser, in der App, am PC, am Fernseher mit Controller und am Handy. „Automatisch“ wählt am Handy „Mittel“ und senkt bei Ruckeln die Auflösung. „Niedrig“ hilft auf schwachen Geräten."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Ziel des Spiels",
+   "p": [
+    "In „Pufi & der Farbwind“ trägt Pufi den kleinen Wolkentapir Tamo auf dem Rücken über sechs Inseln: Blütenbucht, Honigklippen, Pilzlichtwald, Federwolken, Kreidegrotten und die Farbwind-Festung. Jede Insel hat vier Level, das vierte ist immer eine Burg mit Boss. Insgesamt sind es 24 Level.",
+    "Bring Tamo sicher ins Ziel und sammle unterwegs Sterne, rote Münzen und Farbblüten für einen Bestwert bis 100 Punkte. Nach dem Endboss in Level 6-4 heißt es: „DER FARBWIND IST FREI!“"
+   ]
+  },
+  {
+   "t": "Klassik 2D – Start und Hauptmenü",
+   "p": [
+    "Nach dem Ladebildschirm tippst du zum Starten (am PC Start oder Enter). Im Hauptmenü siehst du ein eventuelles Bonus-Guthaben (♥ Leben, ● Münzen) für die nächste Runde."
+   ],
+   "list": [
+    "SPIEL STARTEN bzw. WEITERSPIELEN: startet das höchste freigeschaltete Level.",
+    "INSELKARTE: alle 24 Level (Burgen mit ♜). Freigeschaltete Level kannst du jederzeit spielen; darunter steht dein Bestwert, 100 Punkte werden besonders markiert.",
+    "BONUSSPIELE: Ballonjagd, Glückskarten und Farbrad direkt spielen.",
+    "OPTIONEN: 🎮 CONTROLLER (Symbole, Bestätigen-Knopf, Knöpfe belegen, Belegung zeigen), ⌨️ TASTATUR (Spieltasten frei belegen, nicht auf Handys ohne Tastatur), Touch links Stick oder Steuerkreuz, Touch-Tasten automatisch/immer/aus, 3D-Tiefe (voll/sanft/aus), Musik, Effekte, Vollbild.",
+    "STEUERUNG: Übersicht für PC, Controller und Touch – mit deiner aktuellen Tasten- und Knopfbelegung.",
+    "GOOGLE-SPEICHER: Inseln, Bestwerte und Einstellungen geräteübergreifend sichern."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Tamo, Sterne und Leben",
+   "list": [
+    "Solange Tamo auf deinem Rücken sitzt, füllt sich der Sternezähler langsam auf 10 auf. Mit gesammelten Sternen kannst du bis zu 30 haben.",
+    "Wird Pufi getroffen, schwebt Tamo in einer Blase davon und der Zähler läuft herunter – etwa alle 0,75 Sekunden ein Stern. Berühre die Blase, bevor der Zähler 0 erreicht.",
+    "Bei 0 holen die Nebelgreifer Tamo: ein Leben ist weg.",
+    "Ein Leben kostet auch der Farbsumpf und der Sturz in die Tiefe. Dornen verletzen dich nur und werfen dich hoch.",
+    "Wirst du getroffen, während Tamo schon in der Blase ist, wirst du nur zurückgestoßen.",
+    "Du startest mit 5 Leben (plus Bonus-Guthaben). Alle 100 Münzen gibt es +1 Leben. Nach einem verlorenen Leben geht es am letzten Farbring weiter; Gesammeltes bleibt erhalten.",
+    "Sind alle Leben weg, heißt es „SPIEL VORBEI“ – mit NOCHMAL startest du das Level mit fünf Leben neu."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Zunge, Eier, Stampfen",
+   "list": [
+    "Zunge: Fang Gegner (Wuschel, Hüpfer, Flatterlinge) mit der Zunge. Mit ↑ schießt sie schräg nach oben. Stachelkugeln und Schnappblüten kann man nicht fressen.",
+    "Im Mund: Drückst du ↓, legst du ein Ei. Drückst du Zunge oder Werfen, spuckst du den Gegner als Geschoss aus.",
+    "Eier: Bis zu sechs Eier folgen dir. Sind es schon sechs, gibt ein weiteres gelegtes Ei einen Stern.",
+    "Eierblöcke (Q) von unten anstoßen gibt ein Ei, bei vollem Vorrat eine Münze.",
+    "Werfen: einmal drücken startet den Zielpfeil, nochmal drücken wirft. Halten und loslassen geht auch, mit dem rechten Stick zielst du direkt. Eier prallen von Wänden ab und treffen Gegner, Flügelwolken, Münzen und Bosse.",
+    "Flattern: Sprungtaste in der Luft halten. Loslassen und erneut halten startet das Flattern neu, jedes Mal etwas schwächer.",
+    "Stampfen: In der Luft ↓ drücken. Pufi stürzt herab und erledigt Gegner direkt beim Aufprall. Auf Gegner springen geht auch – außer auf Stachelkugeln und Schnappblüten.",
+    "Goldeier: Glitzernde Wuschel (blinken golden) geben beim Fressen und Ei-Legen ein Goldei. Goldeier wirfst du zuerst; beim Aufprall zerplatzen sie in drei Münzen. Ist dein Eiervorrat voll, gibt ein Glitzer-Wuschel 3 Sterne."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Sammelobjekte und Level-Elemente",
+   "list": [
+    "★ Sterne: +1 Stern, bis 30.",
+    "Münzen: zählen für Extraleben.",
+    "Rote Münzen: sehen fast wie normale aus (roter Kern). In fast jedem Level 20, in einigen Burgen weniger.",
+    "✿ Farbblüten: genau 5 pro Level, teils offen, teils in Flügelwolken.",
+    "Flügelwolken: mit einem Ei oder durch Anspringen von unten öffnen – sie geben 5 Sterne oder eine Farbblüte.",
+    "Farbring in der Levelmitte: Rücksetzpunkt und +10 Sterne („FARBRING! +10 ★“).",
+    "Sprungpilze, Bröckelstege, Schwebeplattformen, Stege, Dornen und Farbsumpf prägen die Inseln.",
+    "Regenbogenstern (bunter Stern mit Gesicht): 9 Sekunden lang ist Pufi unverwundbar, läuft schneller und besiegt jeden Gegner durch Berührung – auch Stachelkugeln. Oben rechts läuft die Zeit (✦), kurz vor dem Ende blinkt der Schein. Abgründe und Farbsumpf bleiben gefährlich.",
+    "Stampfpfähle: Holzpfosten mit Eisenring. Jedes Stampfen von oben rammt sie eine Kachel tiefer; ganz versenkt springen drei Münzen heraus.",
+    "Schalter (!) und Punkteblöcke: Drauftreten, Stampfen oder ein Ei aktiviert den Schalter. 10 Sekunden lang werden die gestrichelten Punkteblöcke zu festen Stufen (Zeit oben rechts ▣); kurz vor Ablauf blinken sie. Sie führen zu Bonus-Sternen."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Wertung am Ziel",
+   "list": [
+    "Sterne beim Erreichen des Ziels: bis 30 Punkte.",
+    "Rote Münzen: bis 20 Punkte (Anteil der gefundenen roten Münzen).",
+    "Farbblüten: bis 50 Punkte (10 pro Blüte).",
+    "Zusammen höchstens 100 Punkte („✦ PERFEKT“). Gespeichert wird der beste Wert jedes Levels."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Blüten-Roulette und Bonusspiele",
+   "list": [
+    "Am Ziel dreht sich das Blüten-Roulette mit 10 Feldern. Jede gefundene Farbblüte färbt zwei Felder. Landet der Zeiger auf einer Blüte, startet ein zufälliges Bonusspiel.",
+    "Mit allen fünf Farbblüten ist das Bonusspiel sicher, ohne Blüte gibt es keins.",
+    "Ballonjagd: links und rechts laufen und mit A oder B Farbeier nach oben werfen. Geplatzte Ballons geben 1 oder 5 Münzen oder ein Leben. 25 Sekunden.",
+    "Glückskarten: 12 verdeckte Karten – 2 × Leben, 4 × 10 Münzen, 2 × 20 Münzen, 2 × „x2“ (verdoppelt alle folgenden Preise) und 2 Nebelgreifer. Der zweite Nebelgreifer beendet die Runde.",
+    "Farbrad: drei Walzen (Blüte, Stern, Herz, Münze, Ei) nacheinander anhalten. Drei Herzen: +3 Leben (Hauptgewinn), drei gleiche: +2 Leben und 20 Münzen, zwei gleiche: +1 Leben, sonst 5 Münzen Trostpreis.",
+    "Im Level gewonnene Preise gibt es sofort. Im Hauptmenü unter BONUSSPIELE gespielt, landen sie als Guthaben für die nächste Runde (höchstens 9 Leben und 99 Münzen). Ballonjagd ist sofort offen, Glückskarten nach Insel 1, Farbrad nach Insel 2."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Bedienung",
+   "list": [
+    "PC: ← → oder A D laufen, Leertaste springen (halten = flattern), X Zunge (mit ↑ schräg nach oben), C Ei zielen und werfen, ↓ oder S Ei legen bzw. in der Luft stampfen, Esc oder P Pause, F Vollbild, M Musik an/aus. Alle Buchstaben-Tasten belegst du unter OPTIONEN → ⌨️ TASTATUR um (Pfeiltasten und Esc bleiben immer); die Belegung bleibt auf dem Gerät gespeichert. Menüs: Pfeiltasten wählen, Enter bestätigt, Esc geht zurück.",
+    "Controller (PlayStation, Switch, Xbox – USB oder Bluetooth): linker Stick oder Steuerkreuz laufen, A/✕ springen (halten = flattern), X/□ (oder LB/LT) Zunge, B/○ (oder RB/RT) Ei zielen und werfen, Y/△ Ei legen bzw. stampfen, rechter Stick zum Umsehen (beim Zielen zielt er direkt), Start Pausemenü, Select Musik an/aus. Hauptmenü, Pausemenü und alle Fenster gehen komplett mit dem Controller: Steuerkreuz wählt (leuchtender Rahmen), A bestätigt, B geht zurück bzw. schließt. Die Knopf-Symbole passen sich dem Controller an; unter OPTIONEN → 🎮 CONTROLLER stellst du Symbole und Bestätigen-Knopf (unten oder rechts wie bei Switch) ein, belegst Knöpfe um und lässt dir die Belegung zeigen (auch mit Select + Start).",
+    "Touch: links Daumen-Stick (oder Steuerkreuz in den Optionen), rechts A Sprung, B Werfen, X Zunge, Y Ei/Stampfen. Ⅱ pausiert, ⛶ schaltet Vollbild. Im Querformat siehst du am meisten. Sobald du einen Controller benutzt, verschwinden die Touch-Knöpfe; beim nächsten Antippen sind sie wieder da.",
+    "Pause: WEITER, LEVEL NEU STARTEN, OPTIONEN, INSELKARTE.",
+    "3D-Tiefe: Die Inseln sind in 2.5D gezeichnet – Kacheln mit Ober- und Seitenflächen, Schatten unter allen Figuren, Dunst zwischen den Hintergrund-Ebenen, Lichtstrahlen und unscharfe Büsche im Vordergrund. Auf langsamen Geräten stellst du unter OPTIONEN → 3D-TIEFE auf SANFT oder AUS."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Ziel des Spiels",
+   "p": [
+    "Lumo – Wolkenpfad ist das Minispiel von „Pufi & der Farbwind“: ein Jump-and-Run mit Pufis Freund Lumo, einem kleinen Wolkenwesen mit Schal. Du öffnest es im Hauptmenü unter „Minispiel: Lumo Wolkenpfad“ oder ganz unten auf der Inselkarte. Du läufst von links nach rechts, springst über Gruben und Stacheln, besiegst Gegner durch Draufspringen, sammelst Münzen und erreichst am Ende jedes Levels die Fahnenstange.",
+    "Das Minispiel hat 20 Level in vier Welten. Nach jeder Welt folgt ein Münzgarten als Bonusrunde. Hast du das letzte Level geschafft, erscheint der Abspann „Lumo hat den Wolkenpfad gemeistert!“. Die Grafik ist weich gezeichnet und scharf auf jedem Bildschirm, im Querformat siehst du mehr vom Level (Breitbild)."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Titelbildschirm und Menü",
+   "list": [
+    "NEUES SPIEL: startet ab Welt 1-1 mit 3 Leben, 0 Punkten und 0 Münzen.",
+    "WEITER (z. B. 2-3): erscheint, sobald du über das erste Level hinausgekommen bist, und setzt beim zuletzt erreichten Level fort – wieder mit 3 Leben und 0 Punkten.",
+    "← ZURÜCK ZU PUFI: führt zurück ins Pufi-Abenteuer. Esc oder Controller-B im Titel tun dasselbe.",
+    "Mit Pfeil hoch/runter (oder W/S) wechselst du den Menüpunkt, mit Enter, Leertaste oder Controller-A bestätigst du. Du kannst die Menüpunkte auch direkt antippen oder anklicken.",
+    "Unter dem Menü steht dein BESTWERT.",
+    "Oben rechts gibt es runde Knöpfe für ♫ Ton an/aus, Ⅱ Pause, ⛶ Vollbild und „← Pufi“ (zurück zu Pufi).",
+    "Oben links öffnest du „☁ Google-Speicher & Spielstand“."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Spielablauf und Anzeige",
+   "p": [
+    "Vor jedem Level zeigt eine Tafel kurz den Levelnamen (z. B. WELT 1-1), den Namen der Welt und deine Leben. Danach läuft die Zeit."
+   ],
+   "list": [
+    "Oben links: ♥ = deine Leben, ● = gesammelte Münzen, daneben deine Punkte und während der Sternzeit ★ mit den restlichen Sekunden.",
+    "Oben Mitte: Levelname und Welt, z. B. „1-1 · Wolkenwiese“.",
+    "Unten Mitte: die Zeit (⏱) – sie läuft rückwärts und wird unter 60 rot.",
+    "Läuft die Zeit ab, verlierst du ein Leben („Zeit abgelaufen“). Fällst du in eine Grube, heißt es „Abgestürzt“, bei einem Treffer „Erwischt“.",
+    "Nach einem verlorenen Leben beginnt das Level von vorn. Sind alle Leben weg, kommt Game Over mit Punkten und Bestwert; Enter bringt dich zum Titel (oder nach kurzer Zeit automatisch).",
+    "Erreichst du die Fahnenstange, heißt es „Geschafft!“ und es gibt einen Zeitbonus von 50 Punkten pro übriger Sekunde."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Welten und Level",
+   "list": [
+    "Welt 1 – Wolkenwiese: Level 1-1 bis 1-5, danach Bonus 1-B.",
+    "Welt 2 – Bernsteinhöhlen: Level 2-1 bis 2-5, danach Bonus 2-B.",
+    "Welt 3 – Frostgipfel: Level 3-1 bis 3-5, danach Bonus 3-B.",
+    "Welt 4 – Sternenschloss (Nachthimmel mit Sternen): Level 4-1 bis 4-5, danach Bonus 4-B und der Abspann.",
+    "Das erste Level jeder Welt ist von Hand gebaut, die übrigen vier werden nach festen Regeln erzeugt – sie sehen bei jedem Spiel gleich aus.",
+    "Die Zeit pro Level sinkt langsam: 1-1 hat 300 Sekunden, 2-1 und 3-1 je 280, 4-1 und 4-5 nur 260."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Blöcke, Gegenstände und Gefahren",
+   "list": [
+    "Gelber ?-Block: von unten anstoßen = 1 Münze (200 Punkte), danach ist er leer (braun).",
+    "Blauer +-Block: gibt einen Schutzpilz, der losläuft. Einsammeln macht Lumo groß (1000 Punkte).",
+    "Lila ★-Block: gibt einen Stern (1000 Punkte) – etwa 8 Sekunden unbesiegbar, jeder berührte Gegner fliegt weg (200 Punkte).",
+    "Ziegel: Als großer Lumo zerschlägst du sie von unten (50 Punkte), klein prallst du nur ab.",
+    "Grüne Säulen sind feste Hindernisse, auf die du springen kannst.",
+    "Bewegliche Wolkenplattformen pendeln hin und her und nehmen dich mit.",
+    "Herz: ein Extraleben (1UP). Auch je 100 Münzen gibt es ein Extraleben.",
+    "Stachelspitzen am Boden: Berührung ist ein Treffer.",
+    "Gruben: hineinfallen kostet sofort ein Leben, auch wenn du groß bist."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Gegner",
+   "list": [
+    "Krabbler: läuft hin und her und dreht an Kanten und Wänden um. Draufspringen besiegt ihn (100 Punkte).",
+    "Hüpfer: oranger Pilz mit Beinen, springt von allein in die Luft. Ebenfalls durch Draufspringen besiegbar.",
+    "Fledermaus: fliegt in Wellen hin und her in der Luft. Von oben treffen besiegt sie.",
+    "Stachelkäfer: rot mit grauen Stacheln – kann nicht getreten werden. Nur ausweichen oder mit einem Stern umrennen.",
+    "Seitliche Berührung mit einem Gegner ist ein Treffer: Bist du groß, wirst du klein und bist 2 Sekunden lang unverwundbar (Lumo blinkt), bist du klein, verlierst du ein Leben."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Bedienung",
+   "list": [
+    "Touch: unten links ◀ und ▶ laufen, unten rechts der rosa A-Knopf springt. Die Knöpfe erscheinen nur während des Spiels.",
+    "Tastatur: Pfeil links/rechts oder A/D laufen; Leertaste, Z, Pfeil hoch oder W springen; P oder Esc Pause, P oder Enter weiter. Im Titel Pfeil hoch/runter zum Wählen, Enter zum Starten, Esc zurück zu Pufi.",
+    "Gamecontroller: Steuerkreuz oder linker Stick laufen (hoch springt ebenfalls), A springen, X oder Start bestätigen, B oder Select Pause; im Titel bringt B dich zurück zu Pufi.",
+    "Je länger du Springen gedrückt hältst, desto höher springst du. Lässt du früh los, bleibt der Sprung kurz.",
+    "Wechselst du das Fenster oder die App, pausiert das Spiel von selbst."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Punkte, Leben und Speichern",
+   "list": [
+    "Münze 200, Gegner treten 100, Gegner mit Stern 200, Ziegel 50, Schutzpilz 1000, Stern 1000, Zeitbonus 50 je Sekunde.",
+    "Start mit 3 Leben; Extraleben durch Herzen und alle 100 Münzen.",
+    "Gespeichert werden automatisch auf dem Gerät: Bestwert, das zuletzt erreichte Level (für WEITER) und deine Bestzeit je Level. Ein Spielstand aus dem früheren Einzelspiel wird beim ersten Start übernommen.",
+    "Mit „☁ Google-Speicher & Spielstand“ meldest du dich bei Google an – der Wolkenpfad nutzt denselben Speicher wie Pufi.",
+    "Die Einstellung Ton an/aus merkt sich das Minispiel ebenfalls."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Tipps für den Einstieg",
+   "list": [
+    "Der Schattenfleck unter Pufi zeigt, wo du landest.",
+    "Halte immer zwei, drei Eier im Vorrat.",
+    "Nach einem Treffer zuerst die Farbfunken holen.",
+    "Stell die Kamera vor schweren Sprüngen hinter Pufi (R, LT/L3 oder 🎥).",
+    "Mit dem Entdecker-Modus kannst du die Inseln in Ruhe erkunden."
+   ]
+  },
+  {
+   "t": "Für Fortgeschrittene",
+   "list": [
+    "Rolle, Sprung, Flattern: So kommst du am weitesten.",
+    "Der Schwung einer Greifblüte lässt dich noch einmal voll flattern.",
+    "Ein eigenes Windei am Boden bringt dich auf hohe Plattformen.",
+    "Tamos rosa Funkenspur zeigt zur nächsten Farbblüte.",
+    "Hol die Siegel getrennt: erst sammeln, dann ein Lauf ohne Treffer."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Das besondere Ei am falschen Ziel verworfen: Hol dir im Nest daneben ein neues.",
+    "Den Farbschalter zu früh gedrückt: Die Blöcke halten nur zwölf Sekunden.",
+    "Bosse dauernd bewerfen: Außer Brummnebel und Malva sind sie nur benommen verwundbar."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Tipps für Einsteiger",
+   "list": [
+    "Halte immer zwei, drei Eier im Vorrat – sie lösen fast jedes Problem: Gegner, Flügelwolken, Bosse.",
+    "Wird Tamo weggestoßen, sofort umdrehen und die Blase einsammeln. Die Blase treibt langsam durchs Bild und bleibt sichtbar.",
+    "Gehen dir die Eier aus, stoß Eierblöcke von unten an.",
+    "Nutze das Flattern bei jedem weiten Sprung: Sprung drücken, in der Luft halten."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Insel für Insel",
+   "list": [
+    "Blütenbucht: Wiesen, Hügel und kleine Gruben – ideal zum Üben. Die Burg 1-4 bewacht das Riesenwuschel.",
+    "Honigklippen: bröckelnde Honigstufen – nicht stehen bleiben. Erste Stachelkugeln. In der Burg 2-4 wartet der Nebelfürst.",
+    "Pilzlichtwald: Sprungpilze schleudern dich hoch, Schnappblüten lauern am Weg und viele Hüpfer. Burg 3-4: Riesenwuschel.",
+    "Federwolken: Wolkenpfade, Bröckelstege und viele Flatterlinge. Hier hilft das Flattern am meisten. Burg 4-4: Nebelfürst.",
+    "Kreidegrotten: niedrige Höhlen mit Tropfsteindecke, Lavabecken (Farbsumpf) mit Schwebeplatten und viele Stachelkugeln. Burg 5-4: Riesenwuschel.",
+    "Farbwind-Festung: Burg-Lava, Kletterpassagen und Türme mit gemischten Gegnern. Der Endboss in 6-4 ist der Nebelfürst mit 7 Treffern."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Profi-Tricks",
+   "list": [
+    "Stampfen erledigt Gegner direkt beim Aufprall – auch mehrere, die nah beieinander stehen.",
+    "Wirfst du Eier schräg gegen Wände oder die Decke, prallen sie ab. So triffst du Flügelwolken und Münzen hinter Ecken.",
+    "Ein gefangener Gegner im Mund ist ein Geschoss: Spuck ihn mit Werfen aus, wenn du gerade kein Ei hast.",
+    "Erreiche das Ziel mit vollen 30 Sternen: Sammle Sterne, öffne Sterne-Wolken und lass Tamo nie lange in der Blase. Der Farbring gibt +10.",
+    "Hast du schon sechs Eier, gibt jedes weitere gelegte Ei einen Stern."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Häufige Fehler",
+   "list": [
+    "Auf Stachelkugeln oder Schnappblüten springen – das verletzt dich. Ein Ei hilft.",
+    "Auf Bröckelstegen stehen bleiben.",
+    "Den Farbring überspringen: Er ist dein Rücksetzpunkt und bringt +10 Sterne.",
+    "Mit 0 Eiern in die Burg laufen. Im Bosskampf fallen zwar Wuschel als Nachschub herein, aber nur, wenn du weniger als zwei Eier hast."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Tipps für Einsteiger",
+   "list": [
+    "Nimm dir Zeit: 260 bis 300 Sekunden reichen locker. Lieber einmal stehen bleiben und die Gegnerbewegung beobachten.",
+    "Stoße jeden +-Block an. Als großer Lumo hast du einen Treffer frei.",
+    "Springe Gegnern von oben auf den Kopf – seitlich berühren kostet immer.",
+    "Bei Gruben früh abspringen: Das Spiel verzeiht einen kurzen Moment nach der Kante, und ein knapp vor der Landung gedrückter Sprung wird gemerkt.",
+    "Stachelkäfer erkennst du an den grauen Stacheln. Einfach drüberspringen."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Strategien für Fortgeschrittene",
+   "list": [
+    "Halte beim Treten die Sprungtaste gedrückt: Dann federst du deutlich höher vom Gegner ab und erreichst damit hohe Plattformen oder Münzreihen.",
+    "Kurze Sprünge (Taste nur antippen) sind unter niedrigen Decken und zwischen Stacheln sicherer als volle Sprünge.",
+    "Fledermäuse fliegen in Wellen – warte, bis sie oben sind, und laufe dann darunter durch, oder triff sie von oben, wenn sie unten sind.",
+    "Hüpfer lieber angehen, wenn sie gerade gelandet sind; in der Luft treffen sie dich leicht von unten.",
+    "Auf beweglichen Plattformen nicht hektisch laufen – sie tragen dich mit.",
+    "Ab etwa der Mitte des Spiels werden Gruben bis zu drei Felder breit und es gibt mehr Stachelkäfer und Hüpfer. Volle Sprünge mit Anlauf einplanen."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Profi-Tricks für den Bestwert",
+   "list": [
+    "Der Zeitbonus ist der größte Punkteblock: 200 übrige Sekunden bringen 10.000 Punkte. Schnelle Durchläufe lohnen sich mehr als jede Münze.",
+    "Münzen sind trotzdem doppelt wertvoll: 200 Punkte und alle 100 Stück ein Leben.",
+    "Mit einem Stern einfach durchrennen – jeder Gegner bringt 200 statt 100 Punkte und die Stacheln stören nicht.",
+    "Als großer Lumo Ziegel zerschlagen bringt kleine Extrapunkte und öffnet manchmal einen Weg nach oben.",
+    "Im Münzgarten zählt jede Sekunde – laufe ohne Pause und sammle zuerst die langen Münzreihen."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Häufige Fehler",
+   "list": [
+    "Groß sein schützt nicht vor Gruben – ein Absturz kostet immer ein Leben.",
+    "Stachelkäfer treten wollen: Das ist immer ein Treffer.",
+    "Nach einem Treffer sofort weiterrennen: Die 2 Sekunden Unverwundbarkeit sind kurz, danach trifft dich derselbe Gegner erneut.",
+    "WEITER startet mit 0 Punkten. Für einen hohen Bestwert lohnt sich ein kompletter Lauf mit NEUES SPIEL."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "1-1 Blütenbucht",
+   "list": [
+    "Ablauf: Farbbrunnen → Federpilz → Greifblüte → Lift → Farbtor.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa 20 Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf der großen Insel, links.",
+    "Farbperlen: 2 im ersten Drittel, 4 im mittleren Drittel, 2 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "1-2 Farbwind-Höhen",
+   "list": [
+    "Ablauf: Windsäule → Farbbrunnen → Federpilz → Lift → Windsäule → Farbtor.",
+    "Farbblüte 1: nach etwa 20 Prozent des Wegs, in der Luft über der Strecke.",
+    "Farbblüte 2: nach etwa 40 Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf der großen Insel, links.",
+    "Farbperlen: 2 im ersten Drittel, 3 im mittleren Drittel, 3 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "1-3 Muffelwiese",
+   "list": [
+    "Ablauf: Greifblüte → Farbbrunnen → Federpilz → Höhle → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: am Start, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf der großen Insel, links.",
+    "Farbperlen: 4 im letzten Drittel, 2 im ersten Drittel, 1 im mittleren Drittel, 1 in der Höhle."
+   ]
+  },
+  {
+   "t": "1-4 Rumbolds Trommelberg (Wächter)",
+   "list": [
+    "Ablauf: Lift → Farbbrunnen → Windsäule → Greifblüte → Drehbalken → Farbbrunnen → Farbtor → Wächter.",
+    "Farbblüte 1: nach etwa 20 Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 2: nach etwa 30 Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbblüte 3: nach etwa 30 Prozent des Wegs, auf einer hohen Plattform, rechts.",
+    "Farbperlen: 1 im mittleren Drittel, 4 im letzten Drittel, 3 im ersten Drittel.",
+    "Wächter: Er stürmt geradeaus. Stell dich an den Rand der Arena und weich aus: Prallt er an, ist er benommen."
+   ]
+  },
+  {
+   "t": "2-1 Honigklippen",
+   "list": [
+    "Ablauf: Bröckelstufen → Farbbrunnen → Federpilz → Retro-Zone → Dornenpendel → Federpilz → Bröckelstufen → Lift → Farbtor.",
+    "Farbblüte 1: nach etwa NaN Prozent des Wegs, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa NaN Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: nach etwa NaN Prozent des Wegs, auf der großen Insel, rechts.",
+    "Farbperlen: 8 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "2-2 Wolkenpfad",
+   "list": [
+    "Ablauf: Farbbrunnen → Farbschalter mit Farbblöcken → Drehbalken → Lift → Farbtor.",
+    "Farbblüte 1: am Start, auf der großen Insel, rechts.",
+    "Farbblüte 2: nach etwa 80 Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf der Insel, links.",
+    "Farbperlen: 1 im ersten Drittel, 2 im mittleren Drittel, 5 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "2-3 Bienenstock-Bucht",
+   "list": [
+    "Ablauf: Bröckelstufen → Windsäule → Windrad (Windei) → Farbbrunnen → Retro-Zone → Federpilz → Höhle → Greifblüte → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: nach etwa NaN Prozent des Wegs, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa NaN Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 3: in der Höhle, auf einer kleinen Nebeninsel, rechts.",
+    "Farbperlen: 4 im letzten Drittel, 4 in der Höhle."
+   ]
+  },
+  {
+   "t": "2-4 Kleboras Honighof (Wächter)",
+   "list": [
+    "Ablauf: Lift → Farbschalter mit Farbblöcken → Farbbrunnen → Windsäule → Windrad (Windei) → Dornenpendel → Farbbrunnen → Farbtor → Wächter.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa 20 Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 3: nach etwa 60 Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbperlen: 3 im mittleren Drittel, 2 im ersten Drittel, 3 im letzten Drittel.",
+    "Wächter: Spring über ihre Honigwellen. Nach drei Hüpfern ist sie erschöpft."
+   ]
+  },
+  {
+   "t": "3-1 Glutgarten",
+   "list": [
+    "Ablauf: Farbbrunnen → Retro-Zone → Lift → Stachelfelder → Lift → Farbtor.",
+    "Farbblüte 1: nach etwa NaN Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 2: nach etwa NaN Prozent des Wegs, auf der Insel, links.",
+    "Farbblüte 3: in einer Nebelknospe nach etwa NaN Prozent des Wegs, auf einer Plattform, rechts. Triff sie mit einem Ei.",
+    "Farbperlen: 8 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "3-2 Lavagrotten",
+   "list": [
+    "Ablauf: Windsäule → Höhle hinter Dornen (Glutei) → Greifblüte → Stachelfelder → Farbbrunnen → Lift → Bröckelstufen → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: in der Höhle, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: nach etwa 60 Prozent des Wegs, auf einer hohen Plattform, links.",
+    "Farbperlen: 5 im mittleren Drittel, 1 im ersten Drittel, 2 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "3-3 Spukgemäuer",
+   "list": [
+    "Ablauf: Retro-Zone → Lift → Dornenpendel → Farbbrunnen → Farbschalter mit Farbblöcken → Höhle → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: nach etwa NaN Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 2: nach etwa NaN Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbblüte 3: in der Höhle, auf einer kleinen Nebeninsel, rechts.",
+    "Farbperlen: 7 im letzten Drittel, 1 in der Höhle."
+   ]
+  },
+  {
+   "t": "3-4 Nebelburg (Wächter)",
+   "list": [
+    "Ablauf: Farbbrunnen → Farbtor → Wächter.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa 30 Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf der großen Insel.",
+    "Farbperlen: 3 im ersten Drittel, 3 im mittleren Drittel, 2 im letzten Drittel.",
+    "Wächter: Weich dem roten Warnkreis aus und spring über die Welle. Der leuchtende Bauch ist auch im Flug verwundbar."
+   ]
+  },
+  {
+   "t": "4-1 Frostpfad",
+   "list": [
+    "Ablauf: Eisblume (Frostei) → Farbbrunnen → Federpilz → Greifblüte → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: nach etwa 20 Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 2: nach etwa 50 Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf einer kleinen Nebeninsel, rechts.",
+    "Farbperlen: 2 im mittleren Drittel, 2 im ersten Drittel, 4 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "4-2 Gletscherspalten",
+   "list": [
+    "Ablauf: Bröckelstufen → Lift → Höhle → Farbbrunnen → Lift → Windsäule → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa 40 Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf einer kleinen Nebeninsel, rechts.",
+    "Farbperlen: 4 im mittleren Drittel, 1 in der Höhle, 1 im ersten Drittel, 2 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "4-3 Schneesturmgipfel",
+   "list": [
+    "Ablauf: Lift → Drehbalken → Retro-Zone → Farbbrunnen → Greifblüte → Eisblume (Frostei) → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: nach etwa NaN Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 2: nach etwa NaN Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbblüte 3: nach etwa NaN Prozent des Wegs, auf einer hohen Plattform, links.",
+    "Farbperlen: 8 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "4-4 Klirrs Eispalast (Wächter)",
+   "list": [
+    "Ablauf: Farbschalter mit Farbblöcken → Lift → Farbbrunnen → Stachelfelder → Federpilz → Farbbrunnen → Farbtor → Wächter.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa 30 Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: nach etwa 70 Prozent des Wegs, auf einer hohen Plattform.",
+    "Farbperlen: 4 im letzten Drittel, 3 im ersten Drittel, 1 im mittleren Drittel.",
+    "Wächter: Sein Eispanzer schmilzt nur mit Gluteiern aus den roten Nestern. Danach ist er benommen."
+   ]
+  },
+  {
+   "t": "5-1 Pilzdschungel",
+   "list": [
+    "Ablauf: Federpilz → Greifblüte → Farbbrunnen → Lift → Federpilz → Höhle → Greifblüte → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa 50 Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf der großen Insel, links.",
+    "Farbperlen: 2 im letzten Drittel, 2 im mittleren Drittel, 2 im ersten Drittel, 2 in der Höhle."
+   ]
+  },
+  {
+   "t": "5-2 Lianenhain",
+   "list": [
+    "Ablauf: Greifblüte → Windsäule → Dornenpendel → Farbbrunnen → Bröckelstufen → Greifblüte → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: nach etwa 30 Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 2: nach etwa 70 Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf einer kleinen Nebeninsel, links.",
+    "Farbperlen: 3 im mittleren Drittel, 3 im ersten Drittel, 2 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "5-3 Sporensumpf",
+   "list": [
+    "Ablauf: Lift → Drehbalken → Farbbrunnen → Höhle hinter Dornen (Glutei) → Greifblüte → Retro-Zone → Windsäule → Windrad (Windei) → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: nach etwa NaN Prozent des Wegs, auf einer Plattform.",
+    "Farbblüte 2: nach etwa NaN Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: nach etwa NaN Prozent des Wegs, auf der großen Insel, links.",
+    "Farbperlen: 5 im letzten Drittel, 3 in der Höhle."
+   ]
+  },
+  {
+   "t": "5-4 Sporax’ Tempel (Wächter)",
+   "list": [
+    "Ablauf: Lift → Farbschalter mit Farbblöcken → Farbbrunnen → Stachelfelder → Lift → Farbbrunnen → Farbtor → Wächter.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa 30 Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbblüte 3: nach etwa 30 Prozent des Wegs, auf einer hohen Plattform, rechts.",
+    "Farbperlen: 4 im letzten Drittel, 2 im mittleren Drittel, 2 im ersten Drittel.",
+    "Wächter: Lauf vor dem Erdhügel weg. Taucht er auf, zieh ihm mit der Blattranke die Kappe ab."
+   ]
+  },
+  {
+   "t": "6-1 Kristallgrotte",
+   "list": [
+    "Ablauf: Höhle hinter Dornen (Glutei) → Dornenpendel → Farbbrunnen → Lift → Federpilz → Eisblume (Frostei) → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: nach etwa 30 Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbblüte 2: nach etwa 60 Prozent des Wegs, auf einer hohen Plattform, rechts.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf der großen Insel, links.",
+    "Farbperlen: 3 im ersten Drittel, 2 im letzten Drittel, 2 in der Höhle, 1 im mittleren Drittel."
+   ]
+  },
+  {
+   "t": "6-2 Sternenstrand",
+   "list": [
+    "Ablauf: Drehbalken → Windsäule → Bröckelstufen → Farbbrunnen → Retro-Zone → Greifblüte → Stachelfelder → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: nach etwa NaN Prozent des Wegs, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa NaN Prozent des Wegs, auf einer kleinen Nebeninsel, links.",
+    "Farbblüte 3: nach etwa NaN Prozent des Wegs, auf einer Plattform.",
+    "Farbperlen: 8 im letzten Drittel."
+   ]
+  },
+  {
+   "t": "6-3 Sternenleiter",
+   "list": [
+    "Ablauf: Lift → Windsäule → Windrad (Windei) → Lift → Farbbrunnen → Höhle → Greifblüte → Farbschalter mit Farbblöcken → Lift → Farbbrunnen → Farbtor.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: in der Höhle, auf der Insel, links.",
+    "Farbblüte 3: kurz vor dem Farbtor, auf einer kleinen Nebeninsel, rechts.",
+    "Farbperlen: 4 in der Höhle, 3 im letzten Drittel, 1 im mittleren Drittel."
+   ]
+  },
+  {
+   "t": "6-4 Malvas Nebelturm (Wächter)",
+   "list": [
+    "Ablauf: Dornenpendel → Farbbrunnen → Lift → Greifblüte → Drehbalken → Farbbrunnen → Farbtor → Wächter.",
+    "Farbblüte 1: am Start, auf der großen Insel, links.",
+    "Farbblüte 2: nach etwa 40 Prozent des Wegs, auf einer kleinen Nebeninsel, rechts.",
+    "Farbblüte 3: nach etwa 40 Prozent des Wegs, auf einer hohen Plattform, rechts.",
+    "Farbperlen: 2 im mittleren Drittel, 5 im letzten Drittel, 1 im ersten Drittel.",
+    "Wächter: Phase 1 – Eier auf den fliegenden Kessel. Phase 2 – der Kesselnebel kämpft wie Brummnebel. Phase 3 – der Graue Sturm: Nach drei Landungen ist er benommen."
+   ]
+  },
+  {
+   "t": "Freischaltungen",
+   "list": [
+    "Zauberzelt: Das Minispiel jeder Insel öffnet nach ihrem zweiten Level.",
+    "Kino: Jede Szene ist nach dem ersten Ansehen dort zu finden.",
+    "Fellfarben: ab 6, 14, 24, 36, 50 und 66 Farbblüten.",
+    "Alles geschafft: 72 Siegel, 72 Farbblüten und sechsmal Gold im Zauberzelt."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Die 24 Level im Überblick",
+   "list": [
+    "Insel 1 Blütenbucht: 1-1 bis 1-3 Wiesen, Hügel, Gruben, Eierblöcke; ab 1-3 Hüpfer und Sprungpilz-Stege. 1-4 Burg mit Riesenwuschel (3 Treffer).",
+    "Insel 2 Honigklippen: Honigstufen, Säulen, Bröckelstege, Wolken und Dornen. 2-4 Burg mit Nebelfürst (3 Treffer).",
+    "Insel 3 Pilzlichtwald: Schnappblüten, Pilz-Sprungfedern, Hüpfer und Flatterling-Lücken; 3-3 mit Dornenhöhle. 3-4 Burg mit Riesenwuschel (4 Treffer).",
+    "Insel 4 Federwolken: Wolkenhüpfer, Bröckelstege, Sprungpilze und ein Turm in 4-3. 4-4 Burg mit Nebelfürst (4 Treffer).",
+    "Insel 5 Kreidegrotten: Schnappblüten, niedrige Höhlen, Lavabecken, Türme und Dornen. 5-4 Burg mit Riesenwuschel (5 Treffer).",
+    "Insel 6 Farbwind-Festung: Burg-Lava mit Schwebeplatten, Lavabecken, Klettern und Säulen. 6-4 Endburg mit Nebelfürst (7 Treffer)."
+   ],
+   "p": [
+    "Jedes Level hat einen Farbring in der Mitte und genau 5 Farbblüten. Die Level sind fest gebaut – wer eine Blüte einmal gefunden hat, findet sie beim nächsten Mal an derselben Stelle. Jedes geschaffte Level schaltet das nächste frei."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Bosse besiegen",
+   "steps": [
+    "Beim Betreten der Arena schließt sie sich. Am Rand stehen Eierblöcke – stoß sie an und füll deinen Vorrat auf.",
+    "Riesenwuschel (Blütenbucht, Pilzlichtwald, Kreidegrotten): hüpft auf dich zu, beim Aufprall bebt der Boden. Halte Abstand und triff ihn mit Eiern oder ausgespuckten Gegnern. Draufspringen schadet ihm nicht, du prallst nur ab.",
+    "Nebelfürst (Honigklippen, Federwolken, Farbwind-Festung): schwebt hin und her und wirft Stachelkugeln ab. Ziel schräg nach oben und wirf, wenn er über dir ist. Weiche den Kugeln aus.",
+    "Ab der Hälfte seiner Treffer wird jeder Boss wütend und schneller.",
+    "Treffer pro Boss: 1-4 und 2-4 je 3, 3-4 und 4-4 je 4, 5-4 5 Treffer, Endboss 6-4 7 Treffer. Ein besiegter Boss bringt +10 Sterne, dann ist das Ziel offen."
+   ]
+  },
+  {
+   "t": "Klassik 2D – 100 Punkte in jedem Level",
+   "steps": [
+    "Alle 5 Farbblüten finden (50 Punkte). Schau in jede Flügelwolke – manche enthalten eine Blüte statt Sternen.",
+    "Alle roten Münzen einsammeln (20 Punkte). Achte auf den roten Kern; sie liegen über das ganze Level verteilt zwischen normalen Münzen.",
+    "Mit 30 Sternen ins Ziel kommen (30 Punkte). Lass dich kurz vor dem Ziel nicht mehr treffen.",
+    "Hast du etwas verpasst, spiel das Level über die Inselkarte erneut – nur der beste Wert zählt."
+   ]
+  },
+  {
+   "t": "Klassik 2D – Bonusspiele optimal spielen",
+   "list": [
+    "Ballonjagd: Lauf unter die aufsteigenden Ballons und wirf ständig – die Eier fliegen senkrecht nach oben. Ballons mit Leben sind am wertvollsten.",
+    "Glückskarten: Erst nach einem „x2“ werden Preise doppelt. Mit einem Nebelgreifer schon aufgedeckt ist jede weitere Karte ein Risiko – trotzdem lohnt es sich meist, da 10 von 12 Karten Preise oder x2 sind.",
+    "Farbrad: Die Walzen halten nacheinander an, die dritte dreht am schnellsten. Drei Herzen bringen den Hauptgewinn +3 Leben.",
+    "Vor einem schweren Level im Hauptmenü Bonusspiele spielen: Das Guthaben (bis 9 Leben) kommt in die nächste Runde."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Komplettlösung Welt 1 – Wolkenwiese",
+   "list": [
+    "1-1 (300 Sekunden, handgebaut): Gleich am Anfang hängen ?-Blöcke mit Münzen in der Luft. Etwa in der Mitte des Levels wartet eine Reihe mit Ziegeln und einem +-Block (Schutzpilz) sowie dahinter ein lila ★-Block. Im ersten Drittel schwebt ein Herz (Extraleben) in der Luft, in der Levelmitte fliegt eine Fledermaus. Am Boden laufen Krabbler und ein Hüpfer, im hinteren Teil wartet ein Stachelkäfer vor der grünen Säule. Eine doppelte Stachelspitze liegt in der Mitte, eine einzelne kurz vor dem Ziel – drüberspringen. Die Gruben sind 2 bis 3 Felder breit. Die Fahne steht am Ende.",
+    "1-2 bis 1-5 (298 bis 292 Sekunden): erzeugte Level mit Gruben von 1 bis 2 Feldern, Plattformen mit Münzen darüber, ?-Reihen (manchmal mit +-Block), Münzreihen knapp über dem Boden, einzelnen Stacheln oder Säulen und einem Stern am Boden etwa in der Levelmitte. Überwiegend Krabbler.",
+    "1-B Münzgarten: 20 Sekunden, keine Gegner, keine Gruben. Sechs Stufen mit je vier Münzen und eine lange Münzreihe oben. Das Level endet mit der Zeit, nicht an einer Fahne."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Komplettlösung Welt 2 und 3",
+   "list": [
+    "2-1 Bernsteinhöhlen (280 Sekunden, handgebaut): Am Start ?-Blöcke, darüber in der Mitte ein +-Block zwischen zwei ?-Blöcken. Links davon liegen bewegliche Plattformen. Rechts davon hängt ein ★-Block, gleich dahinter schwebt ein Stern frei in der Luft. Eine Fledermaus kreist früh im Level. Am Boden: Krabbler, ein Hüpfer und ein Stachelkäfer; eine Stachelspitze sitzt neben einer Plattform. Die Gruben sind hier bis zu 4 Felder breit – mit Anlauf springen.",
+    "2-2 bis 2-5 (289 bis 281 Sekunden): mehr Hüpfer und Fledermäuse, ab 2-4 werden Gruben bis zu 3 Felder breit und in ?-Reihen kann ein ★-Block stecken.",
+    "3-1 Frostgipfel (280 Sekunden, handgebaut): Ein +-Block und kurz dahinter ein ★-Block hängen im Mittelteil, rechts davon schwebt ein Herz, weiter hinten fliegt eine Fledermaus. Bewegliche Plattformen kommen erst kurz vor dem Ziel. Am Boden viele Krabbler, ein Hüpfer, ein Stachelkäfer und zwei Stachelspitzen. Die Gruben sind 3 bis 5 Felder breit – die größten des Spiels, also vollen Anlauf nehmen.",
+    "3-2 bis 3-5 (277 bis 271 Sekunden): Stachelkäfer und Hüpfer häufen sich, Stacheln ersetzen immer öfter die Säulen.",
+    "2-B und 3-B: Münzgärten wie 1-B, nur in den Farben der Welt."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Komplettlösung Welt 4 – Sternenschloss",
+   "list": [
+    "4-1 (260 Sekunden, handgebaut): Ein Herz hängt weit hinten in der Luft, ein ?-Ziegel-+-Block-Paket liegt im hinteren Drittel. Bewegliche Plattformen und viele kleine Plattformen bilden einen Weg in der Höhe; ein frei schwebender Stern wartet im hinteren Teil. Säulen, ein Stachelkäfer, Krabbler, ein Hüpfer und zwei Stachelspitzen bewachen den Boden; eine Fledermaus fliegt im hinteren Teil.",
+    "4-2 bis 4-5 (266 bis 260 Sekunden): die schwersten Level. Viele Stachelkäfer, Hüpfer und Fledermäuse, Gruben bis 3 Felder. Nimm jeden Schutzpilz mit und nutze den Stern in der Levelmitte zum Durchrennen.",
+    "4-B: letzter Münzgarten. Danach erscheint ENDE mit deinen Punkten; Enter bringt dich zurück zum Titel."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Freischaltungen und Geheimnisse",
+   "list": [
+    "Es gibt keine Figuren oder Gegenstände zum Freischalten. Freigeschaltet wird nur der Menüpunkt WEITER mit dem zuletzt erreichten Level.",
+    "Jedes Level hat genau einen Stern am Boden in der Levelmitte; in späteren Leveln kann zusätzlich ein ★-Block in einer ?-Reihe stecken.",
+    "Die erzeugten Level sind fest: Wer sich eine schwere Stelle merkt, findet sie beim nächsten Versuch genau so wieder.",
+    "Der Stern hält ungefähr 8 Sekunden; die Restzeit siehst du oben links neben dem ★."
+   ]
+  },
+  {
+   "t": "Minispiel Lumo – Wertungstabelle",
+   "list": [
+    "Münze (auch aus ?-Blöcken): 200 Punkte",
+    "Gegner treten: 100 Punkte",
+    "Gegner mit Stern umrennen: 200 Punkte",
+    "Ziegel zerschlagen (nur groß): 50 Punkte",
+    "Schutzpilz oder Stern einsammeln: je 1000 Punkte",
+    "Zeitbonus im Ziel: 50 Punkte pro übriger Sekunde",
+    "Herz und je 100 Münzen: 1 Extraleben"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Das Spiel ist mir zu schwer.",
+   "a": "Schalte in den Optionen den Entdecker-Modus ein: mehr Farbkraft und unendlich Leben."
+  },
+  {
+   "q": "Zählt mein alter Fortschritt?",
+   "a": "Freigeschaltete Level bleiben offen. Die drei Siegel sind neu und werden neu gesammelt."
+  },
+  {
+   "q": "Wo finde ich das alte 2D-Spiel?",
+   "a": "Im Hauptmenü unter „Extras“, dort „Klassik 2D“."
+  },
+  {
+   "q": "Das Spiel ruckelt auf meinem Handy.",
+   "a": "Stell in den Optionen die Grafik auf „Mittel“ oder „Niedrig“ und starte das Spiel neu. „Automatisch“ senkt die Auflösung selbst, wenn es ruckelt."
+  },
+  {
+   "q": "Die Kamera dreht sich von allein.",
+   "a": "In den Optionen „Kamera folgt automatisch“ ausschalten. Kamera-Tempo und Umkehren lassen sich dort ebenfalls einstellen."
+  },
+  {
+   "q": "Wo finde ich meine Fortschritte?",
+   "a": "Auf der Inselkarte stehen alle Level mit Siegeln und Bestzeit. Gespeichert wird auf dem Gerät, mit Google-Speicher auch geräteübergreifend."
+  },
+  {
+   "q": "Klassik 2D: Warum gab es kein Bonusspiel am Ziel?",
+   "a": "Das Roulette trifft nur mit einer Chance, die von deinen Farbblüten abhängt (je Blüte 20 %). Ohne Blüte gibt es keins, mit allen fünf ist es sicher."
+  },
+  {
+   "q": "Klassik 2D: Die Touch-Tasten fehlen oder stören.",
+   "a": "In OPTIONEN stellst du TOUCH-TASTEN auf automatisch, immer oder aus und wählst links Stick oder Steuerkreuz."
+  },
+  {
+   "q": "Kein Ton?",
+   "a": "Tippe einmal ins Spiel, damit der Browser den Ton freigibt. Musik schaltest du mit M oder in OPTIONEN, Effekte ebenfalls in OPTIONEN."
+  },
+  {
+   "q": "Läuft das Spiel offline?",
+   "a": "Ja, das Spiel läuft offline. Nur der Google-Speicher braucht Internet."
+  },
+  {
+   "q": "Kann man zu zweit spielen?",
+   "a": "Nein, Pufi & der Farbwind ist ein Einzelspieler-Abenteuer."
+  },
+  {
+   "q": "Wie spiele ich mit dem Controller?",
+   "a": "Einfach anschließen (USB oder Bluetooth) und einen Knopf drücken. Menüs gehen mit Steuerkreuz, A und B. Select und Start zusammen öffnen die Belegung."
+  },
+  {
+   "q": "Klassik 2D: Kann ich die Tasten am PC ändern?",
+   "a": "Ja: OPTIONEN → ⌨️ TASTATUR, Aktion wählen und die neue Taste drücken. STANDARD-TASTEN setzt alles zurück."
+  },
+  {
+   "q": "Wo finde ich das Minispiel Lumo – Wolkenpfad?",
+   "a": "Im Hauptmenü unter „Extras“, dort „Lumo Wolkenpfad“. Mit „← Pufi“ oder Esc im Titel kommst du zurück."
+  }
+ ]
 }
