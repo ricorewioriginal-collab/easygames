@@ -134,6 +134,18 @@ aren: Du machst sie aus. Warum?
 : Er hebt eine Laterne vom Boden auf und haucht hinein. Ein winziges Licht geht an. Auf dem Glas steht sein eigener Name.
 : Der Lampenwärter: „Weiter unten brennt die Flamme, die alle anderen nährt. Sie ist müde. Sei freundlich zu ihr.“
 @flag b_docht`;
+S.boss_riff = `
+@schau aren P
+: Zwischen rosa Korallen windet sich eine riesige Seeschlange. Sie summt. Mit jedem Ton wird eine Koralle grau.
+: Die Riffmutter: „Schlaft, meine Kleinen. Wer schläft, vermisst nicht.“
+aren: Sie sind nicht müde. Sie verblassen.
+: Die Riffmutter: „Das ist dasselbe, Bote. Nur langsamer.“
+@mus boss
+@kampf b_riff
+@mus abschied
+: Die Riffmutter rollt sich zusammen. Die Korallen um sie herum leuchten wieder, eine nach der anderen.
+: Die Riffmutter: „Sie singen … falsch. Und laut. Ich hatte vergessen, wie schön falsch klingt.“
+@flag b_riff`;
 S.boss_lampe = `
 @schau aren P
 @mus gefahr

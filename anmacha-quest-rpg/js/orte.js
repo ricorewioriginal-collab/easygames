@@ -55,6 +55,23 @@ export const ORT = {
 #T.F.F.F.F.F..LpppL..F.F.F.F.F..#
 ###############.pp.##############`.replace('###############.pp.##############','###############.pp.##############')),
     haus: [[8, 10, 6, 3, 2, 'l_gasthof', 'inn'], [24, 10, 6, 3, 1, 'l_waffen', 'waffe'], [8, 21, 6, 3, 1, 'l_item', 'item'], [24, 21, 6, 3, 2, 'l_magie', 'magie'], [6, 5, 5, 3, 1, 'l_spiel', 'bier'], [26, 5, 5, 3, 2, 'l_werft'], [16, 2, 0, 0, 0, 'l_schloss']], deko: [['stand', 11.4, 14, 0], ['stand', 21.6, 14, 1], ['burg', 16, 0.4]], ziel: 'welt' },
+  muschelruh: { n: 'Muschelruh', th: 'hafen', mus: 'hafenau', sub: 'Das Dorf am Rand der Karte', start: [13, 12], see: 'N', r: R(`
+~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~=~~~~~~~~~~~~~=~~~~~
+~~~~~=~~~~~~~~~~~~~=~~~~~
+#~.ko=ppppppLpppppp=ok.~#
+#..ppppppppppppppppppp..#
+#T.....................T#
+#.......................#
+#..ppppppppppWppppppppp.#
+#T.p..h......pp...h...pT#
+#..p.........pp.......p.#
+#..p.........pp.......p1#
+#T.p.........pp.......pT#
+#..ppppppppppppppppppppp#
+#T...L......pp.....L...T#
+############.pp.#########`),
+    haus: [[5, 7, 5, 2, 1, 'm_gasthof', 'inn'], [11, 7, 5, 2, 1, 'm_laden', 'item'], [18, 7, 5, 2, 1, 'm_waffen', 'waffe'], [6, 12, 4, 2, 1, 'm_haus1']], deko: [['boot', 8.5, 1.6, 0.5, '#5a7a8a', '#e8d8b0']], ziel: 'welt' },
   rosenweiler: { n: 'Rosenweiler', th: 'rosen', mus: 'hafenau', sub: 'Dorf unter den Dornen', start: [13, 18], r: R(`
 ###########################
 #T...T......TT.......T...T#
@@ -208,6 +225,7 @@ const I = (v, th, x = {}) => ({ v, th, ...x });
 export const INNEN = {
   h_mira: I('laden', 'innen', { n: 'Miras Glasladen', ort: 'hafenau' }), h_gasthof: I('gasthof', 'innen', { n: 'Zum schlafenden Anker', ort: 'hafenau' }), h_waffen: I('waffen', 'innen', { n: 'Holms Schmiede', ort: 'hafenau' }), h_aren: I('haus', 'innen', { n: 'Arens Haus', ort: 'hafenau', truhe: { 1: { i: 'trank', n: 3 } }, tr: [[8, 6]] }), h_rat: I('haus', 'innen', { n: 'Haus der Ältesten', ort: 'hafenau' }),
   l_gasthof: I('gasthof', 'innen', { n: 'Gasthof Tausendlicht', ort: 'lindmark' }), l_waffen: I('waffen', 'innen', { n: 'Zunfthaus der Klingen', ort: 'lindmark' }), l_item: I('laden', 'innen', { n: 'Kräuter und Kram', ort: 'lindmark' }), l_magie: I('laden', 'wolkeinnen', { n: 'Akademie der Töne', ort: 'lindmark' }), l_spiel: I('casino', 'innen', { n: 'Zum Sphärenrad', ort: 'lindmark' }), l_schloss: I('thron', 'wolkeinnen', { n: 'Schloss Lindmark', ort: 'lindmark' }), l_werft: I('labor', 'innen', { n: 'Silas’ Labor', ort: 'lindmark', truhe: { 1: { i: 'wein2', n: 1 } }, tr: [[3, 8]], fz: [12, 4.2] }),
+  m_gasthof: I('gasthof', 'innen', { n: 'Zur Muschel', ort: 'muschelruh' }), m_laden: I('laden', 'innen', { n: 'Strandgut', ort: 'muschelruh' }), m_waffen: I('waffen', 'innen', { n: 'Harpunenmacherin', ort: 'muschelruh' }), m_haus1: I('haus', 'innen', { n: 'Haus des Leuchtturmwärters', ort: 'muschelruh', truhe: { 1: { i: 'sfrucht', n: 2 } }, tr: [[8, 6]] }),
   r_gasthof: I('gasthof', 'innen', { n: 'Zur letzten Rose', ort: 'rosenweiler' }), r_laden: I('laden', 'innen', { n: 'Blütenladen', ort: 'rosenweiler' }), r_waffen: I('waffen', 'innen', { n: 'Bogenmacher', ort: 'rosenweiler' }), r_haus1: I('haus', 'innen', { n: 'Bauernhaus', ort: 'rosenweiler', truhe: { 1: { er: 1 } }, tr: [[8, 6]] }), r_haus2: I('haus', 'innen', { n: 'Haus der Weberin', ort: 'rosenweiler' }),
   f_gasthof: I('gasthof', 'schneeinnen', { n: 'Die warme Stube', ort: 'hohenfrost' }), f_waffen: I('waffen', 'schneeinnen', { n: 'Eisenherz', ort: 'hohenfrost' }), f_laden: I('laden', 'schneeinnen', { n: 'Pelze und Proviant', ort: 'hohenfrost' }), f_haus1: I('haus', 'schneeinnen', { n: 'Jägerhütte', ort: 'hohenfrost', truhe: { 1: { i: 'zelt', n: 2 } }, tr: [[8, 6]] }), f_halle: I('thron', 'schneeinnen', { n: 'Halle der Jarle', ort: 'hohenfrost' }), f_haus2: I('haus', 'schneeinnen', { n: 'Haus der Wartenden', ort: 'hohenfrost' }),
   g_gasthof: I('gasthof', 'ascheinnen', { n: 'Oase', ort: 'aschgrund' }), g_waffen: I('waffen', 'ascheinnen', { n: 'Glutschmiede', ort: 'aschgrund' }), g_laden: I('laden', 'ascheinnen', { n: 'Karawanserei', ort: 'aschgrund' }), g_haus1: I('haus', 'ascheinnen', { n: 'Haus der Bergleute', ort: 'aschgrund', truhe: { 1: { er: 1 } }, tr: [[8, 6]] }), g_palast: I('thron', 'ascheinnen', { n: 'Palast der Emira', ort: 'aschgrund' }), g_magie: I('laden', 'ascheinnen', { n: 'Feuerlesen', ort: 'aschgrund' }),

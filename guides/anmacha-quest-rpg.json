@@ -142,6 +142,13 @@
     "Silas’ Labor liegt oben rechts am Schlossplatz von Lindmark. Dort steht sein Gefährt im Dock. In den Umbau-Szenen wird es vor deinen Augen zur Libelle, zum Tauchboot und zum Sphärensegler. Gehilfin Pim verrät dir, wohin es als Nächstes geht.",
     "Auf offener See greifen Meereswesen das Boot an: Riffzwicker, Gischtqualle, Brandungsnatter und Sturmangler. Gekämpft wird auf einem Deck mitten im Wasser. Alle sind wasserkundig und gegen Sturm schwach."
    ]
+  },
+  {
+   "t": "Inseln: Muschelruh und Korallenschlund",
+   "p": [
+    "Mit der Libelle erreichst du das Inseldorf Muschelruh auf der Westinsel. Dort gibt es einen Gasthof, einen Laden mit Strandgut, eine Harpunenschmiede und eine Truhe mit Sphärentau.",
+    "Ganz im Nordosten der Karte liegt der Korallenschlund, eine freiwillige Inselhöhle ab Stufe 25 mit der Riffmutter als Boss."
+   ]
   }
  ],
  "ratgeber": [
@@ -539,6 +546,19 @@
     "Sternenkoi: Fange den Sternenkoi.",
     "Zehntausend: Richte mit einer Aktion 10.000 Schaden an.",
     "Noch einmal von vorn: Beginne ein Neues Lied."
+   ]
+  },
+  {
+   "t": "Freiwillig: Korallenschlund",
+   "p": [
+    "Insel ganz im Nordosten, nur mit dem Boot erreichbar. Empfohlen ab Stufe 25. Alle Gegner sind wasserkundig und schwach gegen Sturm."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhe: Lebenselixier ×2.",
+    "Raum 2: Quelle in der Mitte. Die Tür nach Norden braucht einen Schlüssel.",
+    "Raum 3 (Westen): Schiebe den linken Stein nach oben links und den rechten nach oben rechts auf die Platten. Truhe: Schlüssel.",
+    "Raum 4 (Osten): Besiege alle Gegner. Truhen: Quellring und 2 Klangsplitter.",
+    "Raum 5 (2. Untergeschoss): Boss Die Riffmutter (Wasser, schwach gegen Sturm, heilt sich). Beute: Perlmuttharpune, danach Truhe mit Sphärentau ×2."
    ]
   }
  ],
