@@ -37,9 +37,9 @@
     MAT.glow = new T.MeshBasicMaterial({ vertexColors: true }); MAT.glow2 = new T.MeshBasicMaterial({ vertexColors: true }); MAT.glowI = new T.MeshBasicMaterial({ vertexColors: true });
     MAT.ok = new T.MeshBasicMaterial({ color: 0x7ff0b0, transparent: true, opacity: 0.35, depthWrite: false });
     MAT.bad = new T.MeshBasicMaterial({ color: 0xff6a55, transparent: true, opacity: 0.4, depthWrite: false });
-    MAT.fog = std({ roughness: 1, transparent: true, opacity: 0.94 }); MAT.fogc = std({ roughness: 1, transparent: true, opacity: 0.94 });
+    
     MAT.shadow = new T.MeshBasicMaterial({ map: radial('rgba(0,0,0,.7)', 'rgba(0,0,0,.35)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    ['v', 'i', 'ic', 'flat'].forEach(k => { MAT[k].onBeforeCompile = () => {}; }); R.rau = () => { ['v', 'i', 'ic', 'flat'].forEach(k => { PW.Stoff.patch(MAT[k], { rau: true }); MAT[k].needsUpdate = true; }); PW.Stoff.patch(MAT.fogc, {}); MAT.fogc.color.set('#0b0f11'); MAT.fogc.needsUpdate = true; };
+    ['v', 'i', 'ic', 'flat'].forEach(k => { MAT[k].onBeforeCompile = () => {}; }); R.rau = () => { ['v', 'i', 'ic', 'flat'].forEach(k => { PW.Stoff.patch(MAT[k], { rau: true }); MAT[k].needsUpdate = true; }); };
     MAT.halo = new T.SpriteMaterial({ map: radial('rgba(255,222,150,.9)', 'rgba(255,180,90,.32)', 'rgba(255,150,60,0)'), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.4 });
     MAT.pool = new T.MeshBasicMaterial({ map: radial('rgba(255,205,120,.85)', 'rgba(255,170,80,.35)', 'rgba(255,150,60,0)'), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.3 });
   }
@@ -85,7 +85,7 @@
     R.weltLaden = o => PW.Welt.init(renderer, Object.assign({ klein: tier < 2 }, o)).then(() => { R.rau(); scene.environment = PW.Welt.scene.environment; }); initParticles(); R.low = tier === 0; R.ok = true; R.resize(); return true;
   };
   R.canvas = () => renderer && renderer.domElement;
-  R.resize = function () { if (!renderer) return; const el = renderer.domElement.parentNode; W = Math.max(1, el.clientWidth); H = Math.max(1, el.clientHeight); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); post.size(); };
+  R.resize = function () { if (!renderer) return; const el = renderer.domElement.parentNode; W = Math.max(1, el.clientWidth); H = Math.max(1, el.clientHeight); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
   R.setQuality = function (q) { quality = q; if (!renderer) return; tier = q === 'niedrig' ? 0 : q === 'hoch' ? 2 : tier || 1; pr = Math.min(root.devicePixelRatio || 1, tier === 0 ? 1 : 2); R.low = tier === 0; const sh = tier > 0; if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; sun.castShadow = sh; if (PW.Welt) PW.Welt.schatten(sh); Object.keys(MAT).forEach(k => { MAT[k].needsUpdate = true; }); } renderer.setPixelRatio(pr); R.resize(); };
   R.setMode = function (m) { R.mode = m; Object.keys(groups).forEach(k => { groups[k].visible = k === m; }); parts.forEach(p => { p.life = 0; }); };
 
@@ -134,190 +134,11 @@
     pts.geometry.attributes.position.needsUpdate = true; pts.geometry.attributes.color.needsUpdate = true;
   }
 
-  // ---------- Leuchten und Farbstimmung (eigener kleiner Nachbearbeitungsgang) ----------
-  const post = { on: false, size() { if (!this.rt) return; const w = Math.floor(W * pr), h = Math.floor(H * pr); this.rt.setSize(w, h); this.a.setSize(w >> 2, h >> 2); this.b.setSize(w >> 2, h >> 2); },
-    make() {
-      if (this.rt || this.bad) return; if (!renderer.capabilities.isWebGL2 || !renderer.extensions.get('EXT_color_buffer_float')) { this.bad = true; return; }
-      const o = { type: T.HalfFloatType, format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter };
-      this.rt = new T.WebGLMultisampleRenderTarget(4, 4, o); this.rt.samples = 4; this.a = new T.WebGLRenderTarget(4, 4, o); this.b = new T.WebGLRenderTarget(4, 4, o);
-      const vs = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', sm = (fs, u) => new T.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, uniforms: u, depthTest: false, depthWrite: false, toneMapped: false });
-      this.pick = sm('varying vec2 v;uniform sampler2D t;void main(){vec3 c=texture2D(t,v).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(min(c,vec3(4.))*smoothstep(.85,1.5,l),1.);}', { t: { value: null } });
-      this.blur = sm('varying vec2 v;uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,v).rgb*.227;c+=(texture2D(t,v+d*1.38).rgb+texture2D(t,v-d*1.38).rgb)*.316;c+=(texture2D(t,v+d*3.23).rgb+texture2D(t,v-d*3.23).rgb)*.0702;gl_FragColor=vec4(c,1.);}', { t: { value: null }, d: { value: new T.Vector2() } });
-      this.mix = sm('varying vec2 v;uniform sampler2D t,g;uniform float k;uniform vec3 lo;vec3 aces(vec3 x){x*=.62;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}void main(){vec3 c=texture2D(t,v).rgb+texture2D(g,v).rgb*k;c=aces(c);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.0);c=mix(c+lo*(1.-l)*.05,c,.4);c=pow(c,vec3(1./2.2));vec2 q=v-.5;c*=1.-dot(q,q)*.42;gl_FragColor=vec4(c,1.);}', { t: { value: null }, g: { value: null }, k: { value: 0.55 }, lo: { value: new T.Color(0.1, 0.3, 0.5) } });
-      this.sc = new T.Scene(); this.q = new T.Mesh(new T.PlaneGeometry(2, 2), this.pick); this.q.frustumCulled = false; this.sc.add(this.q); this.c = new T.Camera(); this.size();
-    },
-    draw() {
-      const r = renderer, w = this.a.width, h = this.a.height, tm = r.toneMapping, sh = r.shadowMap.autoUpdate; r.toneMapping = T.NoToneMapping; r.setRenderTarget(this.rt); r.clear(); r.render(scene, cam);
-      const pass = (m, src, dst) => { this.q.material = m; m.uniforms.t.value = src; r.setRenderTarget(dst); r.render(this.sc, this.c); };
-      r.shadowMap.autoUpdate = false; pass(this.pick, this.rt.texture, this.a);
-      for (let i = 1; i < 4; i++) { this.blur.uniforms.d.value.set(i / w, 0); pass(this.blur, this.a.texture, this.b); this.blur.uniforms.d.value.set(0, i / h); pass(this.blur, this.b.texture, this.a); }
-      this.mix.uniforms.g.value = this.a.texture; pass(this.mix, this.rt.texture, null); r.toneMapping = tm; r.shadowMap.autoUpdate = sh;
-    }
-  };
-
-  // ---------- Zuflucht ----------
-  const city = { meshes: new Map(), built: false };
-  R.city = city;
-  function nearLane(x, z, d) { return PW.Waves.LANES.some(l => l.pts.some((p, k) => { if (!k) return false; const a = l.pts[k - 1], dx = p[0] - a[0], dz = p[1] - a[1], L = dx * dx + dz * dz, t = PW.clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (L || 1), 0, 1); return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz) < d; })); }
-  function buildCity() {
-    const g = groups.city, rnd = PW.makeRng('umland'), M = MD();
-    const seg = R.low ? 60 : 110;
-    const out = ground(150, 150, seg, seg, (x, z, c) => { const X = x + 15, Z = z + 15, n = vnoise(X * 0.16, Z * 0.16), m = vnoise(X * 0.05 + 7, Z * 0.05 + 3), f = vnoise(X * 0.9, Z * 0.9); mixc(c, '#5f9474', '#8fb37a', n * 0.8 + f * 0.25); if (m > 0.6) c.lerp(color('#b9b06e'), (m - 0.6) * 1.6); if (nearLane(X, Z, 1.5)) c.lerp(color('#a68a78'), 0.72); }, (x, z) => { const X = x + 15, Z = z + 15, d = Math.max(Math.abs(x) - 17, Math.abs(z) - 18, 0); return nearLane(X, Z, 3) ? -0.03 : -0.03 + Math.min(1, d / 9) * (vnoise(X * 0.13 + 5, Z * 0.13) * 2.4 - 0.5); });
-    out.position.set(15, 0, 15); g.add(out);
-    const inn = ground(26, 26, 78, 78, (x, z, c) => { const X = x + 15, Z = z + 15, n = vnoise(X * 1.1, Z * 1.1), p = vnoise(X * 0.28 + 9, Z * 0.28), e = Math.max(Math.abs(x), Math.abs(z)) / 13; mixc(c, '#b39c84', '#9b8576', n); if (p > 0.55) c.lerp(color('#7fa470'), Math.min(0.85, (p - 0.55) * 4)); c.multiplyScalar(1 - 0.22 * e * e * e); });
-    inn.position.set(15, 0, 15); g.add(inn);
-    // Torstraße aus Platten
-    const K = PW.Mesh.make(); for (let i = 0; i < 26; i++) for (let j = 0; j < 4; j++) { const h = hash2(i, j); K.box(14.0 + j * 0.54 + (i % 2) * 0.14 + 0.1, -0.03, 15.2 + i * 0.49, 0.5, 0.07 + h * 0.02, 0.45, h < 0.33 ? '#b8a99f' : h < 0.66 ? '#a69790' : '#968985', 0, (h - 0.5) * 0.1); }
-    [[13.5, 18], [16.6, 20.5], [13.5, 23], [16.6, 25.6]].forEach(p => K.lamp(p[0], p[1], 1.25));
-    const st = new T.Mesh(K.done(), MAT.v); st.receiveShadow = true; g.add(st); g.add(new T.Mesh(K.doneGlow(), MAT.glow));
-    city.lamps = []; [[13.5, 18], [16.6, 20.5], [13.5, 23], [16.6, 25.6]].forEach(p => halo(g, p[0], 1.35, p[1], 2.2)); [[13.1, 28], [16.9, 28], [2, 2], [28, 2], [2, 28], [28, 28]].forEach(p => halo(g, p[0], 2.9, p[1], 4));
-    // Wald, Felsen, Ruinen, Gras
-    const kinds = [M.pine(0), M.pine(1), M.oak(0), M.oak(1), M.rock(0), M.rock(1), M.dead(0), M.ruin(0)].map(m => minst(m, 260, g, tier > 1)), gr = minst(M.grass(), 420, g);
-    const hgt = (x, z) => { const d = Math.max(Math.abs(x - 15) - 17, Math.abs(z - 15) - 18, 0); return -0.05 + Math.min(1, d / 9) * (vnoise(x * 0.13 + 5, z * 0.13) * 2.4 - 0.5); };
-    for (let k = 0; k < (R.low ? 260 : 620); k++) { const x = -32 + rnd() * 94, z = -32 + rnd() * 94, q = rnd(), s = 0.75 + rnd() * 0.7; if (x > -0.5 && x < 30.5 && z > -0.5 && z < 31.5 || nearLane(x, z, 2.4)) continue; const cl = vnoise(x * 0.12, z * 0.12); const i = cl > 0.38 ? (q < 0.4 ? 0 : q < 0.7 ? 1 : q < 0.93 ? 2 : 4) : q < 0.3 ? 2 : q < 0.45 ? 3 : q < 0.7 ? 4 : q < 0.85 ? 5 : q < 0.95 ? 6 : 7; kinds[i].put(mx(x, hgt(x, z), z, rnd() * 6, s * (i < 2 ? 1.25 : 1))); }
-    for (let k = 0; k < 420; k++) { const x = -12 + rnd() * 54, z = -10 + rnd() * 54; if (nearLane(x, z, 1.4) || (x > 1 && x < 29 && z > 1 && z < 29)) continue; gr.put(mx(x, hgt(x, z), z, rnd() * 6, 1 + rnd())); }
-    kinds.forEach(k => k.flush()); gr.flush();
-    // Das Grau: Nebelwolken als Ring um die Zuflucht
-    city.fog = inst(cloudGeo(), 66, MAT.fog); g.add(city.fog); city.clouds = []; for (let k = 0; k < 66; k++) { const a = k / 66 * 6.283 * 3 + rnd() * 0.2, r = 34 + (k % 3) * 9 + rnd() * 5; city.clouds.push([15 + Math.cos(a) * r, 0.4 + rnd() * 1.4, 15 + Math.sin(a) * r, 3.2 + rnd() * 3.2, rnd() * 6]); }
-    city.wall = null; city.wallLv = -1;
-    const dK = PW.Mesh.make(); dK.box(0, 0, 0, 1.3, 1.65, 0.16, '#7a5148'); [0.3, 1.2].forEach(y => dK.box(0, y, 0.09, 1.3, 0.14, 0.05, '#4c5763')); [-0.4, 0, 0.4].forEach(x => dK.box(x, 0, 0.09, 0.05, 1.62, 0.03, '#5f4348')); dK.ball(0.45, 0.85, 0.14, 0.08, '#e8b45c');
-    const dg = dK.done(); city.doorL = new T.Mesh(dg, MAT.v); city.doorR = new T.Mesh(dg, MAT.v); g.add(city.doorL, city.doorR);
-    // Figuren
-    city.crowd = Fig().crowd(g, MAT.fig, 48, tier > 1); city.sh = blobs(g, 420); city.walkers = []; city.rats = [];
-    city.en = {}; ['ratte', 'kraehe', 'bestie'].forEach(k => { city.en[k] = minst(M.foe(k), 260, g); });
-    city.boss = {}; Object.keys(PW.BOSSES).forEach(k => { const o = obj(M.foe(k)); o.visible = false; g.add(o); city.boss[k] = o; });
-    city.mount = minst(M.mount(), 24, g);
-    city.proj = inst(new T.BoxGeometry(0.07, 0.07, 0.6), 300, new T.MeshBasicMaterial({ color: 0xffffff }), true); g.add(city.proj);
-    city.lanes = PW.Waves.LANES.map(l => { const P = PW.Mesh.make(); for (let k = 0; k < l.pts.length - 1; k++) { const a = l.pts[k], b = l.pts[k + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L / 1.1); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; P.box(a[0] + (b[0] - a[0]) * t, 0.05, a[1] + (b[1] - a[1]) * t, 0.4, 0.03, 0.5, '#ff7a5c', 1, Math.atan2(b[0] - a[0], b[1] - a[1])); } } const m = new T.Mesh(P.doneGlow(), new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.7, depthWrite: false })); m.visible = false; g.add(m); return m; });
-    // Bauraster, Auswahlring, Geistbild
-    city.grid = new T.GridHelper(24, 24, 0xffffff, 0xffffff); city.grid.position.set(15, 0.06, 15); city.grid.material.transparent = true; city.grid.material.opacity = 0.22; city.grid.visible = false; g.add(city.grid);
-    const sk = PW.Mesh.make(); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { sk.box(a * 0.42, 0.04, b * 0.5, 0.18, 0.05, 0.04, '#ffe08a', 1); sk.box(a * 0.5, 0.04, b * 0.42, 0.04, 0.05, 0.18, '#ffe08a', 1); });
-    city.sel = new T.Mesh(sk.doneGlow(), MAT.glow2); city.sel.visible = false; g.add(city.sel);
-    city.range = new T.Mesh(new T.RingGeometry(0.975, 1, 64), new T.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.8, side: T.DoubleSide, depthWrite: false })); city.range.rotation.x = -Math.PI / 2; city.range.visible = false; g.add(city.range);
-    city.ghostBox = new T.Mesh(new T.BoxGeometry(1, 1, 1), MAT.ok); city.ghostBox.visible = false; g.add(city.ghostBox); city.ghost = new T.Mesh(dg, MAT.ghost); city.ghost.visible = false; g.add(city.ghost);
-    city.roads = inst(M.bld('weg', 1).g, 300); city.roads.receiveShadow = true; g.add(city.roads); city.land = new Map(); city.built = true;
-  }
-  // Gras, Blumen, Fässer, Kisten und Steine auf freien Feldern
-  function clutter(S) {
-    const occ = new Set(); S.city.b.forEach(b => { for (let x = b.x; x < b.x + (b.w || 0); x++) for (let y = b.y; y < b.y + (b.h || 0); y++) occ.add(x + ',' + y); }); if (S.land) Object.values(S.land).forEach(L => { if (!L.open) for (let x = L.x; x < L.x + L.w; x++) for (let y = L.y; y < L.y + L.h; y++) occ.add(x + ',' + y); });
-    drop(city.clut); city.clut = kit(K => {
-      for (let x = 3; x <= 26; x++) for (let y = 3; y <= 26; y++) {
-        if (occ.has(x + ',' + y) || (x >= 13 && x <= 16 && y >= 15)) continue; const h = hash2(x * 3.1, y * 1.7), k = hash2(x + 0.5, y + 9.5), cx = x + 0.25 + hash2(x, y + 3) * 0.5, cz = y + 0.25 + hash2(x + 7, y) * 0.5, green = vnoise(x * 0.28 + 9, y * 0.28) > 0.52;
-        if (green ? h < 0.75 : h < 0.3) for (let j = 0; j < (green ? 4 : 2); j++) { const a = cx + (hash2(x, j + y * 3) - 0.5) * 0.9, b = cz + (hash2(j + x * 2, y) - 0.5) * 0.9; [0, 1, 2].forEach(i => K.cone(a + (i - 1) * 0.05, 0, b + (i % 2) * 0.05, 0.03, 0.14 + 0.07 * hash2(i, j + x), 3, (i + j) % 2 ? '#7fae7c' : '#9bbf80')); if (green && hash2(a, b) < 0.3) K.ball(a + 0.08, 0.15, b, 0.045, ['#fff0c8', '#f0a0a8', '#f0cf6a', '#b8a0dc'][(x + j) % 4]); }
-        else if (h > 0.93) { if (k < 0.3) { K.cyl(cx, 0, cz, 0.15, 0.38, 9, '#8a6152', 0, 0, 0, 0.88); K.cyl(cx, 0.1, cz, 0.155, 0.04, 9, '#4c5763'); K.cyl(cx + 0.3, 0, cz + 0.1, 0.13, 0.32, 9, '#7b5548', 0, 0, 0, 0.88); } else if (k < 0.6) { K.box(cx, 0, cz, 0.34, 0.3, 0.34, '#9a7058', 0, k * 9); K.box(cx + 0.04, 0.3, cz, 0.25, 0.22, 0.25, '#b08468', 0, k * 7); } else if (k < 0.8) { K.blob(cx, 0.08, cz, 0.2, '#a29ca2', 0.7, 1); K.blob(cx + 0.2, 0.05, cz + 0.1, 0.12, '#8b8590', 0.7, 2); } else { K.ball(cx, 0.13, cz, 0.17, '#dcc8a0', 0.9); K.ball(cx + 0.22, 0.11, cz + 0.06, 0.15, '#cdb890', 0.9); } }
-        else if (h > 0.8) K.box(cx, -0.02, cz, 0.3 + k * 0.2, 0.05, 0.26, '#b0a094', 0, k * 6);
-      }
-    }); city.clut.children[0].castShadow = false; groups.city.add(city.clut);
-  }
+  // ---------- Gemeinsames ----------
   function halo(g, x, y, z, s) { const h = new T.Sprite(MAT.halo); h.position.set(x, y, z); h.scale.set(s, s, 1); g.add(h); const p = new T.Mesh(R._pg || (R._pg = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), MAT.pool); p.position.set(x, 0.08, z); p.scale.set(s * 1.7, 1, s * 1.7); p.renderOrder = 2; g.add(p); return [h, p]; }
-  function cloudGeo() { return R._cloud || (R._cloud = (K => { [[0, 0, 0, 0.8, '#b3c3cd'], [0.72, -0.1, 0.18, 0.56, '#a4b5c4'], [-0.68, -0.08, -0.1, 0.6, '#bccad2'], [0.15, 0.26, -0.3, 0.52, '#c9d5da'], [-0.25, 0.12, 0.48, 0.46, '#aebfcb'], [0.45, 0.1, -0.5, 0.42, '#c3d0d6']].forEach(b => K.ball(b[0], b[1], b[2], b[3], b[4], 0.62)); const g = K.done(), c = g.attributes.color, p = g.attributes.position; for (let i = 0; i < c.count; i++) { const k = 0.85 + 0.3 * Math.min(1, Math.max(0, p.getY(i) + 0.3)); c.setXYZ(i, Math.min(1, c.getX(i) * k * 1.4), Math.min(1, c.getY(i) * k * 1.4), Math.min(1, c.getZ(i) * k * 1.4)); } return g; })(PW.Mesh.make())); }
-  function makeBld(b) {
-    const g = obj(MD().bld(b.t, Math.max(1, Math.min(10, b.lv)))); if (b.rot) { g.children.forEach(c => { c.rotation.y = Math.PI / 2; }); }
-    const bb = g.userData.body.geometry; if (!bb.boundingBox) bb.computeBoundingBox(); g.userData.h = bb.boundingBox.max.y;
-    if (b.st === 'bau' || b.st === 'upg') {
-      const w = b.w * 0.94, d = b.h * 0.94, h = b.st === 'upg' ? Math.min(2.4, g.userData.h * 0.8) : 1.3; if (g.userData.lit) g.userData.lit.visible = b.st !== 'bau';
-      const s = kit(K => { const n = Math.max(1, Math.round(w / 1)), m = Math.max(1, Math.round(d / 1)); for (let i = 0; i <= n; i++) [-1, 1].forEach(k => K.box(-w / 2 + w * i / n, 0, k * d / 2, 0.07, h, 0.07, '#c39a6c')); for (let i = 1; i < m; i++) [-1, 1].forEach(k => K.box(k * w / 2, 0, -d / 2 + d * i / m, 0.07, h, 0.07, '#c39a6c')); [0.45, 0.95].forEach(f => { [-1, 1].forEach(k => { K.box(0, h * f, k * d / 2, w + 0.2, 0.06, 0.2, '#d9b483'); K.box(k * w / 2, h * f, 0, 0.2, 0.06, d + 0.2, '#d9b483'); }); }); K.box(w / 2 - 0.2, 0, d / 2 + 0.28, 0.34, 0.14, 0.22, '#d9b483'); }); g.add(s);
-    }
-    g.position.set(b.x + b.w / 2, 0, b.y + b.h / 2); return g;
-  }
-  const bkey = b => b.t + ':' + b.lv + ':' + b.x + ':' + b.y + ':' + b.rot + ':' + (b.st === 'bau' ? 'b' : b.st === 'upg' ? 'u' : '');
-  function syncCity(S, ui, dt) {
-    if (!city.built) buildCity(); if (city.S !== S) { city.S = S; city.meshes.forEach(e => drop(e.obj)); city.meshes.clear(); city.walkers = []; city.fresh = 2; }
-    if (city.fresh > 0) city.fresh -= dt + 0.1;
-    const wl = Math.max(1, PW.City.lv(S, 'mauer')); if (wl !== city.wallLv) { drop(city.wall); city.wall = obj(MD().wall(wl)); groups.city.add(city.wall); city.wallLv = wl; }
-    const seen = new Set();
-    for (const b of S.city.b) {
-      if (!b.w) continue; if (b.t === 'weg') { put(city.roads, mx(b.x + 0.5, 0.02, b.y + 0.5)); continue; }
-      seen.add(b.id); const key = bkey(b); let e = city.meshes.get(b.id);
-      if (!e || e.key !== key) { const up = e && city.fresh <= 0 && b.lv > e.lv; drop(e && e.obj); e = { key, lv: b.lv, obj: makeBld(b), b, pop: city.fresh > 0 ? 0 : 1 }; e.h = e.obj.userData.h; city.meshes.set(b.id, e); groups.city.add(e.obj); if (up) { emit(b.x + b.w / 2, 0.6, b.y + b.h / 2, '#ffe08a', 26, b.w * 1.3, 2.2, 1.3); if (R.onSfx) R.onSfx('fertig'); } }
-      e.b = b; const body = e.obj.userData.body;
-      if (b.st === 'bau') body.scale.y = 0.12 + 0.88 * (b.tot ? 1 - b.rem / b.tot : 1); else body.scale.y = 1;
-      if (e.pop > 0) { e.pop = Math.max(0, e.pop - dt * 1.8); const t = 1 - e.pop, k = 1 + Math.sin(t * 9) * 0.12 * e.pop; e.obj.scale.set(2 - k, k, 2 - k); }
-      const cx = b.x + b.w / 2, cz = b.y + b.h / 2;
-      if (b.st === 'bau' || b.st === 'upg') { const n = b.w > 1 ? 2 : 1; for (let i = 0; i < n; i++) { const sx = i ? b.x - 0.25 : b.x + b.w * 0.6, sz = i ? cz : b.y + b.h + 0.3; fig('arbeiter', 'work', now / 1.2 + i * 0.4, sx, 0, sz, i ? Math.PI / 2 : Math.PI, 0.82); } if (Math.random() < dt * 3) emit(cx, 0.3, b.y + b.h, '#d8c8b0', 1, b.w, 0.6, 0.8); }
-      if (b.lv > 0 && Math.random() < dt * 2) {
-        const hp = b.hp / PW.City.maxHp(b);
-        if (hp < 0.5) emit(cx, 1, cz, hp < 0.25 ? '#ff7a2a' : '#6a6a78', 2, 0.6, 1.2, 2);
-        else if ((b.t === 'schmiede' || b.t === 'apotheke' || b.t === 'haus') && Math.random() < 0.55) emit(cx + (b.t === 'schmiede' ? 0.62 : 0.3), e.h, cz - 0.3, b.t === 'apotheke' ? '#cfa8e0' : '#dfe4e4', 1, 0.12, 0.7, 2.4);
-        else if (b.t === 'turm_feuer') emit(cx, e.h - 0.2, cz, '#ffae5a', 2, 0.3, 1.5, 0.8);
-        else if (b.t === 'turm_rauch') emit(cx, e.h - 0.1, cz, '#a8f0c8', 1, 0.5, 0.6, 2.5);
-      }
-    }
-    for (const [id, e] of city.meshes) if (!seen.has(id)) { drop(e.obj); city.meshes.delete(id); }
-    flush(city.roads);
-    city._ck = (city._ck || 0) - dt; if (city._ck <= 0) { city._ck = 0.7; const k = S.city.b.map(b => b.x + ',' + b.y + ',' + b.w).join('|') + (S.land ? Object.keys(S.land).map(k => S.land[k].open ? 1 : 0).join('') : ''); if (k !== city.ckey) { city.ckey = k; clutter(S); } }
-    // Überwucherte Viertel
-    if (S.land) for (const [k, L] of Object.entries(S.land)) { let o = city.land.get(k); if (!L.open && !o) { o = kit(K => { const r = PW.makeRng('land' + k); for (let i = 0; i < 15; i++) { const x = L.x + 0.5 + r() * (L.w - 1), z = L.y + 0.5 + r() * (L.h - 1), q = r(); if (q < 0.4) K.tree(x, z, 1.0 + r() * 0.5, ['#6d8f86', '#7f9a86', '#5f8280'][i % 3], i); else if (q < 0.65) K.blob(x, 0.1, z, 0.4 + r() * 0.3, '#7f7a88', 0.7, i); else if (q < 0.8) K.box(x, 0, z, 0.9, 0.5 + r() * 0.7, 0.2, '#968e98', 0, r() * 3); else K.blob(x, 0.15, z, 0.5, '#6d8f7a', 0.6, i); } }); groups.city.add(o); city.land.set(k, o); } else if (L.open && o) { drop(o); city.land.delete(k); emit(L.x + L.w / 2, 0.5, L.y + L.h / 2, '#ffe08a', 40, 6, 2, 1.6); } }
-    else if (city.land.size) { city.land.forEach(drop); city.land.clear(); }
-    // Tor
-    const gm = PW.City.gateMax(S), gf = gm ? S.city.gate / gm : 0, open = S.waves.active ? 0 : 1.15; city.go = city.go == null ? open : city.go + (open - city.go) * Math.min(1, dt * 4); const o = city.go;
-    city.doorL.visible = city.doorR.visible = gf > 0; city.doorL.rotation.y = o; city.doorR.rotation.y = Math.PI - o; city.doorR.scale.z = city.doorL.scale.z = 1; city.doorL.position.set(13.72 + 0.65 * Math.cos(o), 0, 28.05 - 0.65 * Math.sin(o)); city.doorR.position.set(16.28 - 0.65 * Math.cos(o), 0, 28.05 - 0.65 * Math.sin(o));
-    const tot = PW.Econ.popTotal(S.pop), sick = tot ? (S.pop.i + S.pop.t) / tot : 0;
-    if (sick > 0.06 && Math.random() < dt * sick * 14) emit(5 + Math.random() * 20, 0.4, 5 + Math.random() * 20, '#a9bfa0', 1, 2, 0.35, 3.4);
-    if (R.night ? Math.random() < dt * 14 : Math.random() < dt * 2) emit(6 + Math.random() * 18, 0.6 + Math.random() * 2, 6 + Math.random() * 18, '#ffe08a', 1, 1, 0.25, 3);
-    // Wolken: weichen zurück, je höher die Wachlinde
-    const hq = S.city.b.find(b => b.t === 'hq'), push = hq ? hq.lv * 1.1 : 0; city.clouds.forEach((c, i) => { const dx = c[0] - 15, dz = c[2] - 15, L = Math.hypot(dx, dz); put(city.fog, mx(c[0] + dx / L * push + Math.sin(now * 0.12 + i) * 1.2, c[1], c[2] + dz / L * push + Math.cos(now * 0.1 + i) * 1.2, c[4], c[3], c[3] * 0.8)); }); flush(city.fog);
-    if (hq) { lampL.position.set(hq.x + 1.5, 3.2, hq.y + 2.6); }
-    syncFolk(S, dt, sick); syncRats(S, dt, sick); syncWave(S, dt); syncCityUi(S, ui); city.crowd.end(); flush(city.sh); city.mount.flush();
-  }
   let curCrowd = null, curSh = null;
-  function fig(look, clip, ph, x, y, z, yaw, s, noSh) { (curCrowd || city.crowd).add(look, clip, ph, mx(x, y, z, yaw, s)); if (!noSh) put(curSh || city.sh, mx(x, 0.07, z, 0, 0.95 * s)); }
-  const CIV = ['buergerA', 'buergerB', 'buergerC'];
-  function syncFolk(S, dt, sick) {
-    const a = S.waves.active, bs = S.city.b.filter(b => b.lv > 0 && b.w > 1), want = a || !bs.length ? 0 : Math.min(tier === 0 ? 10 : tier === 1 ? 18 : 30, Math.ceil(PW.Econ.workforce(S.pop) / 3)), ws = city.walkers;
-    const door = b => [b.x + b.w / 2 + (Math.random() - 0.5) * 0.8, b.y + b.h + 0.28];
-    const okSpot = (x, z) => !S.city.b.some(b => b.w && b.t !== 'weg' && x > b.x - 0.05 && x < b.x + b.w + 0.05 && z > b.y - 0.05 && z < b.y + b.h + 0.05);
-    while (ws.length < want) { const b = bs[Math.floor(Math.random() * bs.length)], d = door(b); ws.push({ x: d[0], z: d[1], q: [], w: Math.random() * 2, sick: Math.random() < sick, a: 0, k: CIV[ws.length % 3], i: Math.random() }); } ws.length = Math.min(ws.length, want);
-    ws.forEach(w => {
-      if (!w.q.length) { w.w -= dt; if (w.w <= 0) { const b = bs[Math.floor(Math.random() * bs.length)], d = door(b), mid = [w.x, d[1]]; w.q = okSpot(mid[0], mid[1]) ? [mid, d] : [[d[0], w.z], d]; w.w = 1.5 + Math.random() * 4; } }
-      let clip = w.job ? 'work' : 'idle'; if (w.q.length) { const t = w.q[0], dx = t[0] - w.x, dz = t[1] - w.z, d = Math.hypot(dx, dz), sp = (w.sick ? 0.55 : 1.0) * dt; if (d < 0.12) { w.q.shift(); if (!w.q.length) { w.job = Math.random() < 0.35; w.a = Math.PI; } } else { w.x += dx / d * Math.min(sp, d); w.z += dz / d * Math.min(sp, d); const ta = Math.atan2(dx, dz); let da = ta - w.a; da = Math.atan2(Math.sin(da), Math.cos(da)); w.a += da * Math.min(1, dt * 8); clip = 'walk'; } }
-      fig(w.sick ? 'krank' : w.k, clip, now * (clip === 'walk' ? (w.sick ? 0.7 : 1.15) : 0.6) + w.i, w.x, 0.03, w.z, w.a, 0.8);
-    });
-    const gar = PW.Waves.garrison(S), n = Math.min(tier ? 20 : 10, Math.ceil(PW.UNIT_IDS.reduce((s, k) => s + (gar[k] || 0), 0) / 3));
-    for (let i = 0; i < n; i++) { const L = i % 2, r = i >> 1; fig(i % 4 > 1 ? 'u_bow' : 'u_spear', 'idle', now * 0.6 + i * 0.13, a ? 12.6 + i % 10 * 0.52 : (L ? 13.05 : 16.95), 0.03, a ? 25.6 - Math.floor(i / 10) * 0.7 : 26.4 - r * 0.75, a ? 0 : L ? Math.PI / 2 : -Math.PI / 2, 0.85); }
-    PW.Heroes.list(S).filter(h => PW.Heroes.available(S, h)).slice(0, 8).forEach((h, i) => fig('h_' + h, 'idle', now * 0.55 + i * 0.21, a ? 12.6 + i * 0.68 : 13 + i * 0.62 - (i > 3 ? 2.48 : 0), 0.03, a ? 26.5 : 16.3 + (i > 3 ? 0.75 : 0), 0, 1));
-    // Warteschlange vor der Heilstube
-    const hs = S.city.b.find(b => b.t === 'heilstube' && b.lv > 0 && b.w), Wd = S.ward;
-    if (hs && Wd && Wd.list.length && !a) { Wd.list.filter(c => c.st === 'wartet' || c.st === 'untersucht').slice(0, 5).forEach((c, i) => fig('krank', 'idle', now * 0.5 + i * 0.3, hs.x + 0.3 + i * 0.42, 0.03, hs.y + hs.h + 0.42, Math.PI, 0.78)); fig('u_medic', 'cast', (now * 0.4) % 1, hs.x + hs.w - 0.1, 0.03, hs.y + hs.h + 0.6, -Math.PI / 2, 0.88); }
-  }
-  function syncRats(S, dt, sick) {
-    const pl = PW.clamp(sick * 2.5 + (S._regionPlague || 0) * 0.6, 0, 1), want = S.waves.active ? 0 : Math.round((R.low ? 0.5 : 1) * (1 + 18 * pl) * (R.night ? 1.4 : 1)), rs = city.rats, spot = () => Math.random() < 0.5 ? [2.8 + Math.random() * 24, Math.random() < 0.5 ? 2.8 : 27] : [Math.random() < 0.5 ? 2.8 : 27, 2.8 + Math.random() * 24];
-    while (rs.length < want) { const p = spot(); rs.push({ x: p[0], z: p[1], tx: p[0], tz: p[1], w: Math.random() * 2, a: 0 }); } rs.length = Math.min(rs.length, want);
-    rs.forEach(r => { if (r.w > 0) r.w -= dt; else { const dx = r.tx - r.x, dz = r.tz - r.z, d = Math.hypot(dx, dz); if (d < 0.15) { r.w = 0.3 + Math.random() * 2.5; [r.tx, r.tz] = spot(); } else { const s = Math.min(d, 2.6 * dt); r.x += dx / d * s; r.z += dz / d * s; r.a = Math.atan2(dx, dz); } } city.en.ratte.put(mx(r.x, 0.03, r.z, r.a, 0.55)); });
-  }
-  const lastPos = new Map(), FOEFIG = { gaenger: 'gaenger', bandit: 'raeuber', hauptmann: 'veit' };
-  const corpses = [];
-  function syncWave(S, dt) {
-    const a = S.waves.active; Object.keys(city.boss).forEach(k => { city.boss[k].visible = false; }); const warn = !a && S.waves.warned;
-    city.lanes.forEach((m, k) => { m.visible = !!(a ? a.lanes.indexOf(k) >= 0 && a.t < 12 : warn); if (m.visible) m.material.opacity = 0.45 + 0.3 * Math.sin(now * 4); });
-    if (a) {
-      for (const e of a.en) {
-        if (e.hp <= 0) continue; let lp = lastPos.get(e.id); if (!lp) { lp = [e.x, e.y, Math.atan2(15 - e.x, 28 - e.y), 0]; lastPos.set(e.id, lp); }
-        const mv = Math.hypot(e.x - lp[0], e.y - lp[1]); if (mv > 0.02) { lp[2] = Math.atan2(e.x - lp[0], e.y - lp[1]); lp[0] = e.x; lp[1] = e.y; lp[3] = now; } const walk = now - lp[3] < 0.35, y = lp[2];
-        if (e.boss) { const m = city.boss[e.type]; if (!m) continue; m.visible = true; const s = PW.BOSSES[e.type].size / 2.1; m.scale.set(s, s * (1 + Math.sin(now * 3) * 0.03), s); m.position.set(e.x, walk ? Math.abs(Math.sin(now * 4)) * 0.12 : 0, e.y); m.rotation.set(0, y, walk ? Math.sin(now * 4) * 0.05 : 0); continue; }
-        const s = PW.ENEMIES[e.type].size * 1.2;
-        if (FOEFIG[e.type]) fig(FOEFIG[e.type], walk ? 'walk' : 'hit', walk ? now * 1.1 + e.id * 0.17 : (now * 1.1 + e.id * 0.17) % 1, e.x, 0.02, e.y, y, 0.95);
-        else { const im = city.en[e.type]; if (!im) continue; im.put(mx(e.x, e.fly ? 2.6 + Math.sin(now * 5 + e.id) * 0.3 : Math.abs(Math.sin(now * 9 + e.id)) * 0.08, e.y, y, s, e.fly ? s * (0.8 + 0.6 * Math.abs(Math.sin(now * 11 + e.id))) : s)); put(city.sh, mx(e.x, 0.07, e.y, 0, s * 0.9)); }
-      }
-      for (const p of a.proj) { const e = a.en.find(x => x.id === p.eid), tx = e ? e.x : p.x, tz = e ? e.y : p.y, k = p.kind, s = k === 'pfeil' ? 1 : k === 'feuer' ? 3.4 : 2; put(city.proj, mx(p.x, 1.1 + Math.min(1.7, Math.hypot(tx - p.x, tz - p.y) * 0.18), p.y, Math.atan2(tx - p.x, tz - p.y), s, s, k === 'feuer' ? 0.6 : 1), color(k === 'feuer' ? '#ffb040' : k === 'bolzen' ? '#dfe6ea' : '#ffe2a8')); if (k === 'feuer' && Math.random() < 0.5) emit(p.x, 1.5, p.y, '#ff9a4a', 1, 0.2, 0.3, 0.5); }
-      a.fx.forEach(f => {
-        if (f._r) return; f._r = 1;
-        if (f.k === 'tod') { emit(f.x, 0.5, f.y, f.boss ? '#ffe08a' : '#a8c4d0', f.boss ? 60 : 8, f.boss ? 2 : 0.8, 1.4, 1); if (R.onSfx) R.onSfx(f.boss ? 'sieg' : 'tod'); if (f.boss) R.shake = 0.5; }
-        else if (f.k === 'treffer') { emit(f.x, 0.7, f.y, f.kind === 'feuer' ? '#ff9a4a' : '#ffe9c0', f.kind === 'feuer' ? 10 : 2, 0.6, 1, 0.5); if (R.onSfx) R.onSfx(f.kind === 'feuer' ? 'feuer' : 'treffer'); }
-        else if (f.k === 'tor') { emit(f.x, 1, f.y + 0.5, '#d8b898', 4, 0.8, 1, 0.6); R.shake = 0.25; if (R.onSfx) R.onSfx('tor'); }
-        else if (f.k === 'hq' || f.k === 'biss') emit(f.x, 1, f.y, '#ff7a6a', 3, 0.6, 1, 0.6);
-        else if (f.k === 'skill') { emit(f.x, 0.5, f.y, '#ffe08a', 46, 3.4, 2.4, 1.1); R.shake = 0.2; }
-      }); a.fx.length = 0;
-    } else if (lastPos.size) lastPos.clear();
-    Object.keys(city.en).forEach(k => city.en[k].flush()); flush(city.proj);
-  }
-  function syncCityUi(S, ui) {
-    city.grid.visible = !!ui.place; const b = ui.sel && PW.City.get(S, ui.sel), pu = 1 + Math.sin(now * 5) * 0.02;
-    city.sel.visible = !!b; if (b && b.w) { city.sel.position.set(b.x + b.w / 2, 0.04, b.y + b.h / 2); city.sel.scale.set((b.w + 0.25) * pu, 1, (b.h + 0.25) * pu); } else if (b) { city.sel.visible = b.t === 'mauer'; city.sel.position.set(15, 0.1, 28); city.sel.scale.set(5 * pu, 1, 2 * pu); }
-    const tw = b && PW.BLD[b.t].tower; city.range.visible = false; const rg = (x, z, r) => { city.range.visible = true; city.range.position.set(x, 0.09, z); city.range.scale.set(r, r, 1); }; if (tw && b.lv > 0) rg(b.x + 0.5, b.y + 0.5, PW.Waves.towerStats(S, b).range);
-    const p = ui.place; city.ghost.visible = city.ghostBox.visible = !!(p && p.x != null);
-    if (p && p.x != null) { const D = PW.BLD[p.type], [w, h] = PW.City.dims(p.type, p.rot), ok = PW.City.canPlace(S, p.type, p.x, p.y, p.rot, p.moveUid).ok && (p.moveUid || !PW.City.canBuild(S, p.type)); city.ghostBox.material = ok ? MAT.ok : MAT.bad; city.ghostBox.position.set(p.x + w / 2, 0.08, p.y + h / 2); city.ghostBox.scale.set(w, 0.08, h); city.ghost.geometry = MD().bld(p.type, 1).g; city.ghost.rotation.y = p.rot ? Math.PI / 2 : 0; city.ghost.position.set(p.x + w / 2, 0.06 + Math.abs(Math.sin(now * 3)) * 0.08, p.y + h / 2); if (D.tower) rg(p.x + 0.5, p.y + 0.5, PW.Waves.towerStats(S, { t: p.type, lv: 1 }).range); }
-  }
+  function fig(look, clip, ph, x, y, z, yaw, s, noSh) { curCrowd.add(look, clip, ph, mx(x, y, z, yaw, s)); if (!noSh) put(curSh, mx(x, 0.07, z, 0, 0.95 * s)); }
+  const FOEFIG = { gaenger: 'gaenger', bandit: 'raeuber', hauptmann: 'veit' };
 
   // ---------- Weltkarte ----------
   const world = { hex: null, key: '', sites: [], caps: new Map(), marches: new Map() };
@@ -489,7 +310,7 @@
     if (R.mode === 'city' && PW.Welt && PW.Welt.ok) { if (!S) return; PW.Welt.frame(S, ui, dt, cam); R.night = PW.Welt.nacht; renderer.info.reset(); renderer.setRenderTarget(null); renderer.toneMappingExposure = 1.75; renderer.render(PW.Welt.scene, cam); renderer.toneMappingExposure = 1; adapt(dt); return; }
     if (cam.fov !== 32) { cam.fov = 32; cam.updateProjectionMatrix(); }
     if (S) {
-      if (R.mode === 'city') syncCity(S, ui, dt); else if (R.mode === 'world') syncWorld(S, ui, dt); else if (R.mode === 'battle') syncBattle(S, ui, dt); else if (R.mode === 'ward') syncWard(S, ui, dt); else if (R.mode === 'stage') syncStage(S, ui, dt);
+      if (R.mode === 'world') syncWorld(S, ui, dt); else if (R.mode === 'battle') syncBattle(S, ui, dt); else if (R.mode === 'ward') syncWard(S, ui, dt); else if (R.mode === 'stage') syncStage(S, ui, dt);
       stimmung(dt);
     }
     stepParticles(dt); placeCam(); pts.material.size = R.mode === 'stage' || R.mode === 'ward' ? 0.28 : 0.42;
