@@ -1,4 +1,4 @@
-/* Spinwelten 3D – faire Uhr: Energie-Nachladen, Tageswechsel, Event-Kalender, Erkennung zurückgestellter Uhren.
+/* Wolkenpiraten – faire Uhr: Energie-Nachladen, Tageswechsel, Event-Kalender, Erkennung zurückgestellter Uhren.
  * Regeln: Geht die Gerätezeit rückwärts, wird nichts gutgeschrieben (Zeitstempel wird neu gesetzt, Hinweis clockWarn).
  * Offline-Zeit zählt höchstens 48 h (Bots) bzw. bis die Energie voll ist. */
 (function (SW) {

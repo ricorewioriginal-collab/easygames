@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Bauen, Ausbau, Schaden, Reparatur, Inselabschluss, Neues Spiel+.
+/* Wolkenpiraten – Bauen, Ausbau, Schaden, Reparatur, Inselabschluss, Neues Spiel+.
  * Jede Insel: 5 Bauwerke × 5 Stufen = 25 Ausbauschritte. Beschädigte Bauwerke müssen repariert werden,
  * bevor sie weiter ausgebaut werden; die Insel gilt erst als fertig, wenn alles auf Stufe 5 und heil ist. */
 (function (SW) {

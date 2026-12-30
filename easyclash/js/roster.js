@@ -98,8 +98,8 @@
     { id: 'pw-jorin', n: 'Jorin Nebelpfad', sp: 'spin', d: 'Kundschafter aus dem Nebel.', stats: { walk: 2.8, speed: 1.1 }, look: { skin: '#e3b08a', top: '#455a64', bottom: '#263238', shoes: '#1b1b1b', hair: { style: 'long', color: '#2b1b12' }, scarf: '#607d8b', fx: '#b0bec5' } },
     { id: 'pw-ottokar', n: 'Ottokar der Graue', sp: 'shot', d: 'Alter Gelehrter der Zuflucht.', stats: { walk: 2.0, power: 1.05 }, look: { skin: '#e8c4a4', top: '#757575', bottom: '#424242', shoes: '#212121', hair: { style: 'short', color: '#d0d0d0' }, beard: '#d0d0d0', cape: '#5a5a5a', fx: '#e0e0e0' } }
   ]);
-  // Spinwelten 3D
-  add('spinwelten', 'Spinwelten 3D', [
+  // Wolkenpiraten
+  add('spinwelten', 'Wolkenpiraten', [
     { id: 'sw-zoe', n: 'Zoe Zahnrad', sp: 'spin', d: 'Tüftlerin mit Drehmoment.', stats: { speed: 1.05 }, look: { skin: '#e0a47a', top: '#ff8f00', bottom: '#37474f', shoes: '#212121', hair: { style: 'bun', color: '#3b2314' }, glasses: '#ffb300', fx: '#ffb300' } },
     { id: 'sw-suki', n: 'Suki Sternenstaub', sp: 'upper', d: 'Funkelt bei jedem Treffer.', stats: { walk: 2.7 }, look: { skin: '#f5d0b5', top: '#7c4dff', bottom: '#311b92', shoes: '#ffd23f', hair: { style: 'long', color: '#b388ff' }, fx: '#e040fb' } },
     { id: 'sw-rasmus', n: 'Rasmus Rätsel', sp: 'shot', d: 'Löst jeden Kampf wie ein Rätsel.', stats: {}, look: { skin: '#f2c6a4', top: '#00897b', bottom: '#263238', shoes: '#212121', hair: { style: 'curly', color: '#c0392b' }, hat: { type: 'tophat', color: '#212121' }, fx: '#4db6ac' } }

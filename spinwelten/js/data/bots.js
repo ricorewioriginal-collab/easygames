@@ -1,4 +1,4 @@
-/* Spinwelten 3D – 16 Computer-Rivalen (klar als Computer markiert, keine echten Personen).
+/* Wolkenpiraten – 16 Computer-Rivalen (klar als Computer markiert, keine echten Personen).
  * Gewichte (0–1) steuern, was ein Bot in seinen Zügen bevorzugt: build, attack, raid, collect, protect, save.
  * mistakes = Wahrscheinlichkeit für eine bewusst ungünstige Entscheidung (kein Hellsehen).
  * look: Farbe, Form und Hut für das selbst gezeichnete Avatar-Bild. */
@@ -14,7 +14,7 @@
     { id: 'pip',   name: 'Pip Pionier',      fav: 21, w: { build: 0.7, attack: 0.3, raid: 0.8, collect: 0.5, protect: 0.3, save: 0.3 }, mistakes: 0.12,
       look: { col: '#2ec4a6', hat: 'explorer', face: 'round' }, bio: { de: 'Erkundet jede Insel zuerst.', en: 'Explores every island first.' } },
     { id: 'momo',  name: 'Momo Mechanikus',  fav: 18, w: { build: 0.7, attack: 0.25, raid: 0.3, collect: 0.3, protect: 0.95, save: 0.5 }, mistakes: 0.06,
-      look: { col: '#8fa6b8', hat: 'gear', face: 'square' }, bio: { de: 'Hat immer einen Schutzorb in Reserve.', en: 'Always keeps a shield orb in reserve.' } },
+      look: { col: '#8fa6b8', hat: 'gear', face: 'square' }, bio: { de: 'Hat immer einen Schutzschild in Reserve.', en: 'Always keeps a shield in reserve.' } },
     { id: 'lio',   name: 'Lio Lichtschmied', fav: 12, w: { build: 0.6, attack: 0.4, raid: 0.4, collect: 0.4, protect: 0.4, save: 0.95 }, mistakes: 0.07,
       look: { col: '#ffd98a', hat: 'crown', face: 'oval' }, bio: { de: 'Spart Ressourcen für den großen Moment.', en: 'Saves resources for the big moment.' } },
     { id: 'yara',  name: 'Yara Windsegel',   fav: 6,  w: { build: 0.8, attack: 0.4, raid: 0.5, collect: 0.3, protect: 0.4, save: 0.3 }, mistakes: 0.1,

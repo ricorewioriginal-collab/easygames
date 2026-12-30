@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Sprache (Deutsch Standard, Englisch vollständig) und Zahlenformat ohne Exponent. */
+/* Wolkenpiraten – Sprache (Deutsch Standard, Englisch vollständig) und Zahlenformat ohne Exponent. */
 (function (SW) {
   'use strict';
   SW.lang = 'de';

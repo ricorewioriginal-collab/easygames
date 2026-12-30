@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Story: Prolog, Inselgratulationen, Epilog und Neues Spiel+ */
+/* Wolkenpiraten – Story: Prolog, Inselgratulationen, Epilog und Neues Spiel+ */
 (function (SW) {
   'use strict';
   SW.STORY = {
@@ -6,7 +6,7 @@
       { who: 'kivi', de: 'Hallo! Ich bin Kivi – ein Kompass, der fliegen kann. Und du bist endlich da!', en: 'Hello! I\'m Kivi – a compass that can fly. And you\'re finally here!' },
       { who: 'kivi', de: 'Vor langer Zeit leuchtete hier ein Himmelsarchipel aus dreißig Wunderinseln, alle verbunden durch das Sternenherz.', en: 'Long ago a sky archipelago of thirty wonder islands shone here, all linked by the Star Heart.' },
       { who: 'kivi', de: 'Dann kam der große Sternensturm. Er zerbrach das Herz und verwirbelte die Inseln in alle Himmelsrichtungen.', en: 'Then came the great star storm. It shattered the Heart and swirled the islands to every corner of the sky.' },
-      { who: 'Hafenmeisterin Lunara', de: 'Eine Weltenhüterin! Die alte Runenmaschine im Hafen funktioniert noch – mit ihren Münzen können wir alles wieder aufbauen.', en: 'A World Keeper! The old Rune Machine in the harbour still works – with its coins we can rebuild everything.' },
+      { who: 'Hafenmeisterin Lunara', de: 'Eine Wolkenkapitänin! Die alte Schatzwalze im Hafen funktioniert noch – mit ihren Münzen können wir alles wieder aufbauen.', en: 'A Sky Captain! The old Treasure Reels in the harbour still works – with its coins we can rebuild everything.' },
       { who: 'kivi', de: 'Also los: Zieh am Hebel, bau die Sternenbucht auf, und ich zeige dir den Weg zur nächsten Insel!', en: 'So let\'s go: pull the lever, rebuild Starlight Bay, and I\'ll show you the way to the next island!' }
     ],
     islandDone: [
@@ -14,7 +14,7 @@
       { de: 'Geschafft! {island} ist vollständig wiederhergestellt.', en: 'Done! {island} is fully restored.' },
       { de: 'Kivi wirbelt im Kreis: {island} leuchtet heller als je zuvor!', en: 'Kivi spins in circles: {island} glows brighter than ever!' },
       { de: 'Ein neuer Stern am Himmel – {island} ist zurück im Archipel.', en: 'A new star in the sky – {island} is back in the archipelago.' },
-      { de: 'Bravo, Weltenhüter! {island} dankt dir mit einem Lichterfest.', en: 'Bravo, World Keeper! {island} thanks you with a festival of lights.' },
+      { de: 'Bravo, Wolkenkapitän! {island} dankt dir mit einem Lichterfest.', en: 'Bravo, Sky Captain! {island} thanks you with a festival of lights.' },
       { de: 'Die Runen singen: {island} ist geheilt. Weiter zur nächsten Insel!', en: 'The runes are singing: {island} is healed. On to the next island!' }
     ],
     ending: [

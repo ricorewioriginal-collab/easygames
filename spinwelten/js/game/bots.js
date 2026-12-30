@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Computer-Rivalen mit eigenem, gespeichertem Fortschritt.
+/* Wolkenpiraten – Computer-Rivalen mit eigenem, gespeichertem Fortschritt.
  * Bots "spielen" in Echtzeit weiter (max. 48 h Nachholzeit): drehen (Münzen nach dem echten Erwartungswert der Maschine),
  * bauen nach den echten Baukosten, schützen sich, sammeln Karten – und greifen den Spieler gelegentlich an
  * (begrenzt: Anfängerschutz, Abklingzeiten, Tageslimit, nie im Modus "Friedlicher Entdecker").

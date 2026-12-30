@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Schatzexpedition. Sechs Fundstellen, drei Grabungen.
+/* Wolkenpiraten – Schatzexpedition. Sechs Fundstellen, drei Grabungen.
  * Die Anordnung wird beim Start mit dem Zufall gezogen und im Spielstand gespeichert (Neuladen würfelt nichts neu).
  * Beute = Fundwert × Basis × Multiplikator, gedeckelt auf 20 % des Vorrats des Ziels; das Ziel verliert genau diesen Betrag. */
 (function (SW) {
