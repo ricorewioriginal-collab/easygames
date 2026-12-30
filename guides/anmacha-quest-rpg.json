@@ -134,6 +134,14 @@
    "p": [
     "Das Spiel sichert von selbst bei jedem Ortswechsel und nach Bossen. Zusätzlich gibt es drei eigene Plätze im Menü unter System. Alles liegt auf deinem Gerät. Mit einem easygames-Konto wandert der Stand auch auf andere Geräte. Spielstände der alten Fassung „Chronik der Sphären“ passen nicht zur neuen Geschichte und werden nicht übernommen."
    ]
+  },
+  {
+   "t": "Reisen, Seefahrt und Silas’ Labor",
+   "p": [
+    "Schnellreise: Öffne das Menü, Reiter Karte. Unter der Weltkarte reist du mit „Schnellreise“ sofort zu jedem Ort, Dungeon oder Schrein, den du schon betreten hast. Aus Dungeons heraus geht das nicht, dafür gibt es den Heimruf-Zauber.",
+    "Silas’ Labor liegt oben rechts am Schlossplatz von Lindmark. Dort steht sein Gefährt im Dock. In den Umbau-Szenen wird es vor deinen Augen zur Libelle, zum Tauchboot und zum Sphärensegler. Gehilfin Pim verrät dir, wohin es als Nächstes geht.",
+    "Auf offener See greifen Meereswesen das Boot an: Riffzwicker, Gischtqualle, Brandungsnatter und Sturmangler. Gekämpft wird auf einem Deck mitten im Wasser. Alle sind wasserkundig und gegen Sturm schwach."
+   ]
   }
  ],
  "ratgeber": [
@@ -190,6 +198,14 @@
     "Einen Stein in die Ecke schieben. Läute die Zeitglocke, du verlierst nichts.",
     "Den Glutschlund ohne Wasser angehen. Kaufe vorher Wasserzauber für Silas und Lyra.",
     "Sphärentau für Notfälle aufheben und nie benutzen. Der letzte Kampf ist der Notfall."
+   ]
+  },
+  {
+   "t": "Auf See",
+   "list": [
+    "Seegegner sind schneller als Landgegner. Weich ihnen aus, indem du den Kurs wechselst, oder stelle dich dem Kampf für Erfahrung.",
+    "Sturmzauber und Blitzpfeile treffen alle Seegegner hart.",
+    "Nahe am Hafen von Lindmark ist das Wasser ruhig, dort tauchen keine Seegegner auf."
    ]
   }
  ],
