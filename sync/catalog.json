@@ -199,12 +199,12 @@
   },
   {
    "id": "ricopoly",
-   "title": "RicoPoly 3D – Baue dein Imperium!",
-   "desc": "Würfeln. Kaufen. Handeln. Herrschen! Das Grundstücks-Brettspiel in 3D mit allen klassischen Regeln: Kaufen, Versteigern, Miete, Häuser und Hotels, Hypotheken, Handel, Gefängnis und Bankrott. Drei Welten (Metropolis, Fantasy Kingdom, Future City) mit eigenen Straßen, Karten und Musik, 16 animierte Figuren mit Editor, Computergegner in drei Stufen, Spiel an einem Gerät für 2–6 und Online-Räume per Code oder Link. Klassisch, Schnell oder eigene Regeln; Deutsch und Englisch; optionaler Google-Speicher.",
-   "icon": "🎩",
+   "title": "RicoPoly 3D – Deine Städte, dein Sender!",
+   "desc": "Deine Städte. Deine Projekte. Dein Sender. Das Grundstücks-Brettspiel in 3D mit eigener Bezahl-Mechanik: Bargeld bringt Rabatt, die EC-Karte Geld zurück und Zinsen, Kombi sammelt Sterne für einen Joker. Kaufe Städte aus der easygames-Welt und die Projekte RicoReWi Radio, RicoReWi Universe, Pride by RicoReWi und Easygames, baue Häuser und Hotels, handle, ersteigere und übersteh den Sendeausfall. 14 neue Spielfiguren mit Rico, Zotik und easygames-Helden in Farbe, Silber oder Gold, dazu 16 Charaktere und drei weitere Welten. Computergegner in drei Stufen, 2–6 an einem Gerät oder online per Code oder Link; Deutsch und Englisch; optionaler Google-Speicher.",
+   "icon": "🎲",
    "img": "ricopoly/card.jpg",
-   "bg": "linear-gradient(145deg,#14102b,#6f5cff 55%,#ffc53d)",
-   "glow": "rgba(255,197,61,.5)",
+   "bg": "linear-gradient(145deg,#120a2e,#5a28b8 55%,#2fd3a6)",
+   "glow": "rgba(47,211,166,.5)",
    "path": "ricopoly/",
    "modes": {
     "online": true,
@@ -212,20 +212,21 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "RicoPoly 3D ist ein Grundstücks-Brettspiel für 2 bis 6 Spieler. Reihum würfelst du und ziehst über 40 Felder. Freie Grundstücke darfst du kaufen; lehnst du ab, werden sie versteigert. Wer auf einem fremden Grundstück landet, zahlt Miete. Mit einer ganzen Farbgruppe verdoppelt sich die Miete und du darfst gleichmäßig Häuser und Hotels bauen; die Bank hat nur 32 Häuser und 12 Hotels. Geldnot löst du mit Hypotheken, Hausverkäufen und Handel. Ereignis- und Gemeinschaftskarten, Steuern und das Gefängnis sorgen für Überraschungen. Wer nicht mehr zahlen kann, ist bankrott. Klassisch gewinnt der Letzte, im Schnellmodus (20 Runden) das größte Vermögen. Gespielt wird gegen Computergegner (leicht, mittel, schwer), zu mehreren an einem Gerät oder online: Der Ersteller eines Raums ist Gastgeber, die anderen treten per Code oder Link bei. Profil, Erfolge und Spielstände werden lokal gespeichert, optional mit Google auf allen Geräten.",
+    "anleitung": "RicoPoly 3D ist ein Grundstücks-Brettspiel für 2 bis 6 Spieler. Reihum würfelst du und ziehst über 40 Felder. Freie Städte und Projekte darfst du kaufen; lehnst du ab, werden sie versteigert. Bezahlt wird bar, mit EC-Karte oder als Kombi: Bargeld gibt 5 % Rabatt beim Kaufen und Bauen, die Karte bringt je 500 RC Umsatz 25 RC zurück und Zinsen, Kombi sammelt Sterne, drei Sterne ergeben einen Miet-Joker. Wer auf fremdem Besitz landet, zahlt Miete. Mit einer ganzen Farbgruppe verdoppelt sich die Miete und du darfst gleichmäßig Häuser und Hotels bauen; die Bank hat nur 32 Häuser und 12 Hotels. Geldnot löst du mit Hypotheken, Hausverkäufen und Handel. Ereignis- und Community-Karten, Abgaben und der Sendeausfall sorgen für Überraschungen. „Neues Ziel erreicht“ bringt 200 RC. Wer nicht mehr zahlen kann, ist bankrott. Klassisch gewinnt der Letzte, im Schnellmodus (20 Runden) das größte Vermögen. Gespielt wird gegen Computergegner (leicht, mittel, schwer), zu mehreren an einem Gerät oder online: Der Ersteller eines Raums ist Gastgeber, die anderen treten per Code oder Link bei. Profil, Erfolge und Spielstände werden lokal gespeichert, optional mit Google auf allen Geräten.",
     "steuerung": [
      "Smartphone und Tablet: Knöpfe unten antippen, mit einem Finger die Kamera drehen, mit zwei Fingern zoomen, ein Feld antippen für die Besitzurkunde.",
      "PC: Leertaste oder Enter für die Hauptaktion (Würfeln, Kaufen, Zug beenden), Q/E oder Pfeiltasten drehen, +/− zoomen, O Übersicht, S Animation überspringen, M Ton, Esc oder P Pause.",
      "Controller: A Hauptaktion, LB/RB drehen, Trigger zoomen, X überspringen, Y Übersicht, Start Pause, Select Ton an/aus; rechter Stick als Zeiger für alle anderen Knöpfe."
     ],
     "tipps": [
-     "Die beiden Farbgruppen direkt hinter dem Gefängnis werden besonders oft betreten.",
+     "Zahle Käufe bar (5 % Rabatt) und große Beträge ab 100 RC auch mal als Kombi: Drei Sterne ergeben einen Joker, der die Hälfte einer Miete übernimmt.",
+     "Die beiden Farbgruppen direkt hinter dem Sendeausfall werden besonders oft betreten.",
      "Drei Häuser pro Straße bringen im Verhältnis am meisten Miete.",
      "Ein fairer Tausch, der beiden eine Farbgruppe bringt, lohnt sich fast immer."
     ]
    },
-   "size": 582858,
-   "files": 17,
+   "size": 3271392,
+   "files": 24,
    "offline": true,
    "cloud": {
     "game": "ricopoly",

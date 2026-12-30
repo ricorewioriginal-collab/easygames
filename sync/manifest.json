@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "0527ec5d14f0",
- "generated": "2026-12-30T11:52:42+00:00",
- "commit": "ff675d51412536296e7e5607309987c899cb4cd9",
+ "version": "a1c849382187",
+ "generated": "2026-12-30T12:07:53Z",
+ "commit": "6027bdacbc44f834c594e9c4a4dc1f63bd541fec",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -18083,8 +18083,8 @@
   },
   {
    "p": "games.js",
-   "s": 55804,
-   "h": "d9ab3127e274233def689da2028d84dc4f00c9b3eb7dc7fc4e9a640042448119"
+   "s": 55968,
+   "h": "6e380c12649c062a95b4fb6527d0e8a3459eaf118cc29c79919beb8b1512abad"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18163,8 +18163,8 @@
   },
   {
    "p": "guides.js",
-   "s": 165487,
-   "h": "e4c3e6d1be87f313e17d68ff5708e0ffcf70ba44f991696f9aaab8daae4e0d48"
+   "s": 165896,
+   "h": "2a1547c0d4f4891e42c5b14e6d20024a6cdeac8484fdd9054b4019d8f154dd50"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18478,8 +18478,8 @@
   },
   {
    "p": "guides/ricopoly.json",
-   "s": 16547,
-   "h": "c24a94510b04503a67c71e01dcc4eea4d9b751131967a34bde942f6613b61dea"
+   "s": 19944,
+   "h": "4728c4a304484f9530aa85b2f3bd663b6aaa745693f122645f259422611e59b6"
   },
   {
    "p": "guides/ricorail.json",
@@ -26817,39 +26817,69 @@
    "h": "13ff08bb013337d1b3f62a730374c4e5817ba8ef9b1ac1fd88ef8619370de78a"
   },
   {
+   "p": "ricopoly/assets/felder.webp",
+   "s": 330822,
+   "h": "9defac0e1a4f4ed861deea4124f7c7301b3dca258e6ee4c666c7ff0159fd4481"
+  },
+  {
+   "p": "ricopoly/assets/figuren.webp",
+   "s": 92062,
+   "h": "38048aaf3b74bb652361f7805e3cc9dcf5b8d9874d58af1e3e5c61851e3fc767"
+  },
+  {
+   "p": "ricopoly/assets/rico.glb",
+   "s": 411908,
+   "h": "cf1343e2ab78be5a3cdcc5b4194585010d8e1044bb1243eb1322a2e4720a21c2"
+  },
+  {
+   "p": "ricopoly/assets/taschi.glb",
+   "s": 337900,
+   "h": "6c8dc227b7aba7c474c4725230c334ba112e11c508a2e10d659e79e60028df5c"
+  },
+  {
+   "p": "ricopoly/assets/zotik.glb",
+   "s": 1125588,
+   "h": "6d9e9dbfaf386038ba54762b32af8a806446026fbf357a3f28762ae5187a0b6c"
+  },
+  {
    "p": "ricopoly/card.jpg",
-   "s": 107716,
-   "h": "bfd67047d33387c074dd4e476fc4c9b708da743ae26ac6382c83c8fb630a624c"
+   "s": 155590,
+   "h": "5c15ecea4e3a6cc3c783e076a7a80efcdcff93b4ade4ef18a7c500c07a07dbfe"
   },
   {
    "p": "ricopoly/card.png",
-   "s": 81162,
-   "h": "7d383dc20057c9775a361ca188d6694d3856a40cb1db258e10b27618b178e9de"
+   "s": 326640,
+   "h": "1abec0585ec3e97addab0bdd9d73413c86a678ae5ba7d42156d6df1360ce719b"
   },
   {
    "p": "ricopoly/index.html",
-   "s": 9504,
-   "h": "b94eb05923e93935abaf8f2088a60343ccc4548429551449b02c922aa624d6fb"
+   "s": 10158,
+   "h": "311c3748dd86fc30509ee4ba1eb1f3f4065db24e48ec1fc17ff089b6a227cae4"
   },
   {
    "p": "ricopoly/js/ai.js",
-   "s": 12219,
-   "h": "bf3a708d643fb082079c3a6dc250d19907af543ebed307a647005888b0af6620"
+   "s": 13232,
+   "h": "8ecf14f5e07fea9f833b2ff01f26845bc54f5d95f2f28bff6a2bca4c4b1861d3"
   },
   {
    "p": "ricopoly/js/audio.js",
-   "s": 8127,
-   "h": "e77ff4237b100ae28d76658c86fca9c17ad8784883f331acafa175455ab4922a"
+   "s": 8638,
+   "h": "7ad0e124a02abb93b985146adc2c7b8bdbc9cfae213b76390622b41744f0691a"
   },
   {
    "p": "ricopoly/js/board3d.js",
-   "s": 54419,
-   "h": "ea71e3069a62980e25042690f3667825d3ce80168bb215db82368dc580bd749b"
+   "s": 58538,
+   "h": "f9b99eb801f45d077ee2dd5163ffa918de17146368cbd701609eece91b3a0394"
   },
   {
    "p": "ricopoly/js/characters.js",
-   "s": 43043,
-   "h": "57c403ffd523f1599a4f2001022145ee4d165978623516f4fcecdffbf0f81444"
+   "s": 43085,
+   "h": "d46df6fd47116132c74a1c7fed87a048d29e42ed955523091c4a7c4a24e5cf05"
+  },
+  {
+   "p": "ricopoly/js/figures.js",
+   "s": 16397,
+   "h": "4ac3ce0f117757e1172cfb4d073f569987cb539e9eea8323c89c7119b6e6b9e1"
   },
   {
    "p": "ricopoly/js/fire.js",
@@ -26858,48 +26888,53 @@
   },
   {
    "p": "ricopoly/js/game.js",
-   "s": 86186,
-   "h": "4dbcee19d92741952500c9966cd10a913162934a84276c159d6e8b9bc5c4aa72"
+   "s": 98590,
+   "h": "484bd4c25a1fefb9a920bc89de45e0cc12ec5361f4e518ceab13e3b4cccffcc2"
   },
   {
    "p": "ricopoly/js/i18n.js",
-   "s": 51476,
-   "h": "e4abc752dc8a610045d386a6f3d3d415a8f711fd2859f27ab9c4143de875a304"
+   "s": 61469,
+   "h": "9722335367409015a9454130717fcf1eee4a865798108c1c36609bbf557f9f47"
   },
   {
    "p": "ricopoly/js/net.js",
-   "s": 28747,
-   "h": "8355a01cb15812a7773869c98ac25ced42880ac5ed1f76dcdd81ce843d886c0f"
+   "s": 28939,
+   "h": "af28ad6980d38d66380cc7672162f72dd52b3bb18a96a5413af558096c5d3997"
   },
   {
    "p": "ricopoly/js/profile.js",
-   "s": 6874,
-   "h": "a358ac5e4b973abc1292f1c6b0cab8c1d2afbcf16a7beb9fea3cb3da1fd794fc"
+   "s": 7103,
+   "h": "3f128e1e998fb5fbea856e97e03ce3b98ecc85c776411f0e77114c5a1a1f3bd6"
   },
   {
    "p": "ricopoly/js/rules.js",
-   "s": 40551,
-   "h": "6e5aebe3b88aa2a1338a8992401d8152c534f581c27324c1ff76aa41b4faf607"
+   "s": 47455,
+   "h": "962069489111ced8f6588bcbff35cd9d92a0d4eaec20a5456ccddd8c8ffafb75"
+  },
+  {
+   "p": "ricopoly/js/studio.js",
+   "s": 29979,
+   "h": "5c8ce29ff9bb4a81bcf629dde79e9ac6d650c80a127be9f489ffb331bd4da562"
   },
   {
    "p": "ricopoly/js/worlds.js",
-   "s": 19221,
-   "h": "e28bf37a55d38e59e888f356d39961e6cc4da6dc88eec36f665e839a8527a434"
+   "s": 27441,
+   "h": "8b792347924b1711925beeeb669890d198b5a436a8b7e0014ce2da5c49e50a95"
   },
   {
    "p": "ricopoly/manifest.webmanifest",
-   "s": 774,
-   "h": "ac3790825eb3f839b9b6cf92232b82bb2dc645c75029e7701e8403313e25fd9b"
+   "s": 782,
+   "h": "65190601f9fa38aa917c6ad0b283650686708490c7278857f5e696eb7739b786"
   },
   {
    "p": "ricopoly/style.css",
-   "s": 23961,
-   "h": "8c08051318081b4b16f2a5b372daf86821f8c7c8765983a38a438f446e381350"
+   "s": 30190,
+   "h": "e7931c067bdaed74c6b9b653925f18e96dfe7d5e0c971d87852e96dbdf5463b1"
   },
   {
    "p": "ricopoly/sw.js",
-   "s": 2001,
-   "h": "b1a597ac448c28ef7efd2d49a802d593755bdf72d6babe32d25fe795cc920985"
+   "s": 2009,
+   "h": "7b1e4b41d2994ab33628716ca53cae258452a3d24d61875c14d7be4cec3d30d4"
   },
   {
    "p": "ricorail/assets/kids/city/Textures/colormap.png",
@@ -35313,8 +35348,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 241835,
-   "h": "858de16f46e93c02e5b575d7f83c78935d5d4863681de33003ab926e8b54e385"
+   "s": 242414,
+   "h": "28e054a724718952fb9a876689640431e87a4c55bae26d635ad659ef793963bc"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -38468,8 +38503,8 @@
   },
   {
    "p": "thumbs/ricopoly.webp",
-   "s": 60732,
-   "h": "4e86b86e9a756bd391e9c7cbf8f556741bb1901f920025bc5b2a9235e4e4e4be"
+   "s": 63198,
+   "h": "41685d7e114b491cdebed1e92c2b151ab8c8c3a875f5c4cbf9c07d3758b3a254"
   },
   {
    "p": "thumbs/ricorail.webp",
@@ -38529,7 +38564,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2124,
-   "h": "244e511f5e691e916c2c45456694cbd2f1cad420762895c1025cf7884227b111"
+   "h": "c533f3be098689f3a33c9d0cf94f0e5e3f0978b69d57fb6e3c780dd99d7bc028"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
