@@ -2,10 +2,10 @@
    python3 tools/zotik-welten/solmera.py [ziel.glb]   (pip install bpy)   Materialien: siehe weltkit.js, Tabelle solmera."""
 from bausatz import *
 klein_ab(.31); rr = random.Random(41); RX = Matrix.Rotation(pi / 2, 4, 'X'); T3 = lambda x, y, z: Matrix.Translation((x, y, z)); RZ = lambda a: Matrix.Rotation(a, 4, 'Z')
-def sonne(t, M, r, n=16, m='gold', kern='kachel', d=.06):
+def sonne(t, M, r, n=16, m='gold', kern='kachel', d=.06, nur=False):
     """Sonnenscheibe mit Strahlen in der xz-Ebene, beide Seiten"""
-    t.dreh([(.001, -d * 1.6), (r * .3, -d * 1.3), (r * .34, -d)], kern, 20, M @ RX); t.dreh([(.001, d * 1.6), (r * .3, d * 1.3), (r * .34, d)], kern, 20, M @ RX)
-    t.dreh([(r * .34, -d * 1.5), (r * .6, -d), (r * .64, 0), (r * .6, d), (r * .34, d * 1.5)], m, 24, M @ RX)
+    t.dreh([(.001, -d * 1.6), (r * .3, -d * 1.3), (r * .34, -d)], kern, 20, M @ RX); nur or t.dreh([(.001, d * 1.6), (r * .3, d * 1.3), (r * .34, d)], kern, 20, M @ RX)
+    t.dreh([(r * .34, -d * 1.5), (r * .6, -d), (r * .64, 0)] + ([] if nur else [(r * .6, d), (r * .34, d * 1.5)]), m, 16 if nur else 24, M @ RX)
     for i in range(n):
         l = r * (1 if i % 2 == 0 else .82); w = r * (.1 if i % 2 == 0 else .07); N = M @ Matrix.Rotation(2 * pi * i / n, 4, 'Y'); t.add([(-w, 0, r * .6), (0, -d * .8, r * .62), (w, 0, r * .6), (0, d * .8, r * .62), (0, 0, l)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], m, False, N)
 def kachelring(t, r, z, h, n, a='kachel', b='lapis', M=None):
@@ -41,12 +41,12 @@ def obelisk(t, x, y, z, w, h, M=None, gold=True):
 def zinne(t, x, y, z, s, M=None, m='sand'): [t.kasten(x, y, z + k * s * .3, s * (1 - .32 * k), s * .5, s * .3, m, .01, M) for k in range(3)]
 def fuchs(t, M, s=1.0):
     """Sitzende Fuchsstatue der Alten, blickt nach -y, 5,6 hoch"""
-    M = M @ Matrix.Scale(s, 4); K = lambda x, y, z, a, b, c, m='sand', n=12, k=8: t.add(*kug(x, y, z, a, b, c, n, k), m, True, M)
+    M = M @ Matrix.Scale(s, 4); K = lambda x, y, z, a, b, c, m='sand', n=12, k=8: t.add(*kug(x, y, z, a, b, c, n if s > .6 else 7, k if s > .6 else 5), m, True, M)
     K(0, .45, 1.15, 1.05, 1.25, 1.25); K(0, -.1, 2.3, .82, .78, 1.35); K(0, -.25, 4.1, .72, .68, .62); K(0, -.95, 3.92, .3, .55, .26); K(0, -1.47, 3.98, .1, .09, .08, 'lapis', 8, 6)
     for sx in (-1, 1):
         K(sx * .95, -.1, .7, .5, .95, .75); K(sx * .85, -.95, .2, .32, .5, .22); t.rohr([tuple(M @ Vector(q)) for q in ((sx * .45, -.55, 2.5), (sx * .45, -.95, 1.3), (sx * .43, -1.0, .3))], [.34 * s, .27 * s, .26 * s], 'sand', 9); K(sx * .43, -1.2, .17, .28, .42, .18)
         t.add([(sx * .15, -.35, 4.5), (sx * .72, -.2, 4.35), (sx * .45, .08, 4.4), (sx * .62, -.15, 5.65)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)], 'sand', False, M); t.add([(sx * .26, -.38, 4.62), (sx * .64, -.28, 4.52), (sx * .58, -.24, 5.35)], [(0, 1, 2)], 'lapis', False, M); K(sx * .33, -.85, 4.2, .13, .06, .07, 'kachel', 8, 6)
-    t.dreh([(.62, 3.3), (.9, 3.05), (1.0, 2.85), (.8, 2.95)], 'gold', 18, M @ T3(0, -.12, 0)); t.dreh([(.93, 3.02), (1.02, 2.9), (.98, 2.86)], 'kachel', 18, M @ T3(0, -.12, 0)); sonne(t, M @ T3(0, -1.08, 2.75), .3, 12)
+    t.dreh([(.62, 3.3), (.9, 3.05), (1.0, 2.85), (.8, 2.95)], 'gold', 18, M @ T3(0, -.12, 0)); t.dreh([(.93, 3.02), (1.02, 2.9), (.98, 2.86)], 'kachel', 18, M @ T3(0, -.12, 0)); s > .6 and sonne(t, M @ T3(0, -1.08, 2.75), .3, 12)
     P = bogen((.7, 1.2, .6), (1.9, 1.5, .4), (1.9, -.3, .3), (1.35, -1.1, .35), 10); t.rohr([tuple(M @ Vector(q)) for q in P], [s * (.2 + .26 * sin(pi * i / 10)) for i in range(11)], 'sand', 8)
 def kug(x, y, z, a, b, c, n, k):
     v = [(x + a * sin(pi * i / k) * cos(2 * pi * j / n), y + b * sin(pi * i / k) * sin(2 * pi * j / n), z + c * cos(pi * i / k)) for i in range(k + 1) for j in range(n)]; return v, [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(k) for j in range(n)]
@@ -136,7 +136,7 @@ for sg in (-1, 1):
     x = sg * 6.8; t.kasten(x, 0, -.5, 3.4, 3.4, 1.1, 'sand', .08); t.kasten(x, 0, .6, 2.7, 2.7, .7, 'sand', .06); [kachelband(t, -1.2, 1.2, -1.38, .78, .36, 6, T3(x, 0, 0) @ RZ(k * pi / 2)) for k in range(4)]
     for z0, z1, dx, ro in ((1.3, 4.2, 0, 0), (4.75, 7.0, .12, .12), (7.5, 9.2, -.1, -.1)):
         w = lambda z: 1.0 - .045 * z; N = T3(x + sg * dx, 0, 0) @ RZ(ro); t.dreh([(w(z0) * 1.41, z0), (w(z1) * 1.41, z1)], 'sand', 4, N, False, pi / 4); [t.add([(-w(z) * s, -w(z) * s, z) for s in (1,)] + [(w(z) * s, -w(z) * s, z) for s in (1,)] + [(0, 0, z + dz)] + [(w(z), w(z), z), (-w(z), w(z), z)], [(0, 1, 2), (1, 3, 2), (3, 4, 2), (4, 0, 2)], 'sand', False, N) for z, dz in ((z0, -.12), (z1, .12))]
-        for k in range(4): Q = N @ RZ(k * pi / 2); ym = -w((z0 + z1) / 2) - .05; t.kasten(0, ym, z0 + .3, w(z1) * 1.1, .06, .14, 'gold', .01, Q); t.kasten(0, ym + .03, z1 - .45, w(z1) * 1.1, .06, .14, 'gold', .01, Q); sonne(t, Q @ T3(0, ym, (z0 + z1) / 2), .5 if z0 < 7 else .35, 12, d=.03)
+        for k in range(4): Q = N @ RZ(k * pi / 2); ym = -w((z0 + z1) / 2) - .05; t.kasten(0, ym, z0 + .3, w(z1) * 1.1, .06, .14, 'gold', .01, Q); t.kasten(0, ym + .03, z1 - .45, w(z1) * 1.1, .06, .14, 'gold', .01, Q); sonne(t, Q @ T3(0, ym, (z0 + z1) / 2), .5 if z0 < 7 else .35, 12, d=.03, nur=True)
     t.dreh([(.86, 9.55), (.001, 11.3)], 'gold', 4, T3(x, 0, 0), False, pi / 4); [t.kristall(x, 0, z, .45, .5, 'kristall', 6) for z in (4.22, 7.02, 9.15)]
     fuchs(t, T3(x - sg * 1.0, -2.3, 0), .42); fuchs(t, T3(x + sg * 1.0, -2.3, 0), .42)
 sonne(t, T3(0, 0, 9.6), 1.6, 32, d=.14)   # geflügelte Sonne über dem Weg
