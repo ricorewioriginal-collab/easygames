@@ -1,0 +1,2 @@
+import { LEVELS, level } from '../src/data/levels.js';
+for (const d of LEVELS) { const l = level(d.i); const e = []; if (l.gems.length !== 5) e.push('gems ' + l.gems.length); if (l.stars.length !== 3) e.push('stars ' + l.stars.length); if (!l.cps.length) e.push('cp'); const n = { bridge: 1, key: 1, dual: 2, plates: 3, beacons: 3, sequence: 3, timed: 1 }[l.puzzle] || 0; if (l.sw.length < n) e.push('sw ' + l.sw.length); if (l.cannons.some(c => c.to < 0)) e.push('cannon'); console.log(d.i, d.id, l.solids.length, 'route', l.route.length, 'coins', l.coins.length, e.join(' ')); }

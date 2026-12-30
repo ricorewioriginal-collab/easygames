@@ -414,6 +414,43 @@
    "trailer": null
   },
   {
+   "id": "funkelfall",
+   "title": "FUNKELFALL – 3D-Inselabenteuer",
+   "desc": "3D-Inselabenteuer in Vollversion: 42 Level in sechs Welten, sechs Bosse, Sternprüfungen und jeden Tag eine neue Tagesinsel. Vier Figuren mit eigenen Fähigkeiten, allein oder bis zu viert an einem Gerät. PC, Handy, TV und Controller; Spielstände aus KIKO werden übernommen.",
+   "icon": "🌟",
+   "img": "funkelfall/card.jpg",
+   "bg": "linear-gradient(145deg,#3a8dff,#7fe0ff 50%,#ffd23f)",
+   "glow": "rgba(255,210,63,.5)",
+   "path": "funkelfall/",
+   "modes": {
+    "multi": true
+   },
+   "multiplayer": true,
+   "guide": {
+    "anleitung": "FUNKELFALL ist ein 3D-Hüpfabenteuer auf schwebenden Inseln und der Nachfolger von KIKO. In jedem Level sammelst du fünf Kristalle, löst das Inselrätsel und gehst durch das Portal. Drei goldene Sterne pro Level sind freiwillig, sie öffnen aber die Sternprüfungen. 42 Level verteilen sich auf sechs Welten: Sonnenwiesen, Glitzerwald, Korallenbucht, Frosthöhen, Glutgipfel und Sternenhimmel. Am Ende jeder Welt wartet ein Boss. Du hast drei Herzen, Fahnen speichern deinen Fortschritt im Level. Kiko, Mira, Boro und Lumi haben eigene Stärken, und bis zu vier Spieler können an einem Gerät zusammen spielen. Dazu kommt jeden Tag eine neue Tagesinsel. Ein Spielstand aus KIKO wird beim ersten Start übernommen.",
+    "steuerung": [
+     "Handy: links ziehen zum Laufen, rechts SPRUNG, AKTION und SPRINT; freie Fläche rechts dreht die Kamera.",
+     "PC links: WASD laufen, Leertaste springen, E Aktion, Shift Sprint; Esc oder P pausiert.",
+     "PC rechts: Pfeiltasten laufen, Enter springen, Punkt Aktion, Minus Sprint.",
+     "Controller: linker Stick laufen, A springen, X Aktion, B Sprint, rechter Stick Kamera, Start Pause.",
+     "TV: Menüs mit Pfeiltasten und OK, zum Spielen am besten ein Controller."
+    ],
+    "tipps": [
+     "Halte SPRUNG gedrückt für weite Sprünge, der zweite Sprung in der Luft ist deine Reserve.",
+     "Dornige Gegner zuerst mit AKTION betäuben, dann berühren.",
+     "Zu schwer? In den Einstellungen die Hilfe einschalten."
+    ]
+   },
+   "size": 17280683,
+   "files": 21,
+   "offline": true,
+   "cloud": {
+    "game": "funkelfall",
+    "prefix": "funkelfall-v1"
+   },
+   "trailer": null
+  },
+  {
    "id": "kiko-sterneninseln",
    "title": "KIKO – Das Geheimnis der Sterneninseln",
    "desc": "3D-Abenteuer mit 20 unterschiedlichen Leveln in vier Welten und vier wählbaren Figuren: Sternenpuls, Rätsel, Wind, Federpilze, bröckelnde Inseln, Uhrtore und Endgegner. PC, Touch und Gamepad; lokale Spielstände und optionaler Google-Speicher.",

@@ -74,6 +74,9 @@
       { id: 'main', title: 'Klassik-Rekord', key: 'easygames.rico-flap.v1', path: 'endless', order: 'desc', unit: 'Punkte' },
       { id: 'jagd', title: 'Vogeljagd-Rekord', key: 'easygames.rico-flap.v1', path: 'jagd.best', order: 'desc', unit: 'Punkte' }
     ],
+    'funkelfall': [
+      { id: 'main', title: 'Gesamtpunkte (42 Level)', key: 'funkelfall-v1', path: 'lv.*.p', agg: 'sum', order: 'desc', unit: 'Punkte' }
+    ],
     'kiko-sterneninseln': [
       { id: 'main', title: 'Gesamtpunkte (20 Level)', key: 'kiko-sterneninseln-v1', path: 'best.*', agg: 'sum', order: 'desc', unit: 'Punkte' }
     ],

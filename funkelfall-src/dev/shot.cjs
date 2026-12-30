@@ -1,0 +1,3 @@
+// node dev/shot.cjs <url> <out.png> [w] [h] [wartezeit]
+const { chromium } = require('/opt/node-tools/node_modules/playwright');
+(async () => { const [, , url, out, w = 1280, h = 720, t = 1500] = process.argv; const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: +w, height: +h } }); p.on('console', m => ['error', 'warning'].includes(m.type()) && console.log(m.text().slice(0, 1500))); p.on('pageerror', e => console.log('ERR', e.stack.slice(0, 900))); await p.goto(url); await p.waitForTimeout(+t); await p.screenshot({ path: out }); await b.close(); })();
