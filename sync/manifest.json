@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "cb2fdd1a875d",
- "generated": "2026-12-30T00:29:14+00:00",
- "commit": "df783f7fcacc8f557380533c024933a8f04287c6",
+ "version": "6b5ef8f42a00",
+ "generated": "2026-12-30T00:47:36+00:00",
+ "commit": "c8f89d2acfcdeefacec983b57a96cb2424084e3b",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -9008,8 +9008,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 100300,
-   "h": "f8a887ad90c2498582d638b37a7dfc756ba36da0535767c57fffc02d9204b433"
+   "s": 101661,
+   "h": "0ab97ddb5de501142880cdf8a84b2d065e37176d0c1c3573a27b65221cfd0e03"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -9053,8 +9053,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 32193,
-   "h": "957b9c07e802d94f94a75e655d182d0d1659a230e0970b57c7b30a91eaf39868"
+   "s": 33287,
+   "h": "35200b5f59583916acae6679bd51e5ffd6df0f8cb57e1bd03e2620e8a5bdf37f"
   },
   {
    "p": "anmacha-quest-rpg/js/monster.js",
@@ -9143,8 +9143,8 @@
   },
   {
    "p": "anmacha-quest-rpg/style.css",
-   "s": 42531,
-   "h": "d969cf270e8e987fa34cde946b9a5bfc8ba6263bad1dd9d0bca52ee7bdeb218c"
+   "s": 43487,
+   "h": "d2b908003e3785e239262ff8911c05614f57d25c43f448427471ec1225e2d845"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
@@ -30154,7 +30154,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249516,
-   "h": "d115d1841cf475a6a933ec346d2c975f987ae86763fc04a68f052fb8e4418ed2"
+   "h": "dd4453f3519c130814be769b5296024b595aa926e7935e7ed4bf6165cffb9dda"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

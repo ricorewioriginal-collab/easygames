@@ -28,6 +28,7 @@ import android.webkit.WebView
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
@@ -72,8 +73,10 @@ class GameActivity : Activity(), ContentWebViewClient.Callbacks, WebBridge.Host 
         window.addFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED)
         if (isGame) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
+            window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
         }
+        // Spiele bis in die Kamera-Aussparung zeichnen (sonst bleibt dort ein schwarzer Streifen); die Seiten halten per env(safe-area-inset-*) Abstand
+        if (isGame) WindowCompat.setDecorFitsSystemWindows(window, false)
         root = FrameLayout(this)
         root.setBackgroundColor(getColor(R.color.bg))
         setContentView(root)
