@@ -23,7 +23,6 @@
     doc.title = PW.TITLE + ' – ' + PW.SUBTITLE;
     progress(0.05, 'Zünde die Laternen an …');
     U.init();
-    try { await PW.Fig.load(f => progress(0.08 + f * 0.72, 'Rufe die Helden zusammen …')); } catch (e) { console.error(e); fail('Die 3D-Figuren konnten nicht geladen werden. Bitte die Seite neu laden (die Datei muss über einen Webserver oder die App geöffnet werden).'); return; }
     progress(0.85, 'Baue die Zuflucht auf …'); await new Promise(r => setTimeout(r, 20));
     const stage = $('#stage');
     let ok = false;

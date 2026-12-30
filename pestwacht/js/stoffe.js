@@ -10,7 +10,7 @@
   St.init = function (klein) {
     T = root.THREE; St.klein = !!klein; const n = St.LAMPEN;
     U.uLamp = { value: Array.from({ length: n }, () => new T.Vector4(0, -99, 0, .01)) }; U.uLampC = { value: Array.from({ length: n }, () => new T.Color(0, 0, 0)) };
-    U.uNeb = { value: new T.Color('#0e1a20') }; U.uNebK = { value: new T.Vector4(.004, .022, 1.15, .9) }; U.uZeit = { value: 0 }; U.uMitte = { value: new T.Vector3() }; U.uFarbe = { value: null }; U.uRelief = { value: null }; U.uNass = { value: 1 }; U.uMeter = { value: 1 };
+    U.uNeb = { value: new T.Color('#0e1a20') }; U.uNebK = { value: new T.Vector4(.004, .022, 1.15, .9) }; U.uZeit = { value: 0 }; U.uMitte = { value: new T.Vector3() }; U.uFarbe = { value: null }; U.uRelief = { value: null }; U.uNass = { value: 1 }; U.uMeter = { value: 1 }; U.uHeld = { value: new T.Vector4(0, 0, 0, 0) };
   };
   function streifen(url) {
     return new Promise((ok, no) => { const i = new Image(); i.onload = () => { const s = i.width, d = i.height / s, c = document.createElement('canvas'); c.width = s; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); const D = x.getImageData(0, 0, s, i.height).data, t = new T.DataTexture2DArray(new Uint8Array(D.buffer), s, s, d); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = St.klein ? 1 : 4; t.needsUpdate = true; ok(t); }; i.onerror = no; i.src = url; });
@@ -34,7 +34,11 @@ float pwH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float
       if (o.wesen) v = v.replace('#include <begin_vertex>', 'vec3 transformed=pwWesen(position);');
       if (o.schar) v = v.replace('#include <beginnormal_vertex>', 'mat4 pwB=pwBone(); vec3 objectNormal=mat3(pwB)*normal;').replace('#include <begin_vertex>', 'vec3 transformed=(pwB*vec4(position,1.)).xyz;').replace('#include <skinbase_vertex>', '').replace('#include <skinnormal_vertex>', '').replace('#include <skinning_vertex>', '');
       v = v.replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 w=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nw=instanceMatrix*w;\n#endif\nvWp=(modelMatrix*w).xyz; }' + (o.welt ? 'vUw=uvw; vLay=lay;' : ''));
-      f = f.replace('#include <common>', '#include <common>\n' + LICHT_K + (o.welt ? 'precision highp sampler2DArray; uniform sampler2DArray uFarbe; uniform sampler2DArray uRelief; uniform float uNass; varying vec2 vUw; flat varying float vLay; vec3 pwR;' : ''));
+      f = f.replace('#include <common>', '#include <common>\n' + LICHT_K + (o.rau ? 'precision highp sampler2DArray; uniform sampler2DArray uFarbe; uniform float uMeter;' : '') + (o.welt ? 'precision highp sampler2DArray; uniform sampler2DArray uFarbe; uniform sampler2DArray uRelief; uniform float uNass; varying vec2 vUw; flat varying float vLay; vec3 pwR;' : ''));
+      if (o.rau) f = f.replace('#include <color_fragment>', `#include <color_fragment>
+{ vec3 n=abs(normalize(cross(dFdx(vWp),dFdy(vWp)))); vec2 q=(n.y>.55?vWp.xz:n.x>n.z?vWp.zy:vWp.xy)*uMeter*.5; vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),sa=(hi-min(c.r,min(c.g,c.b)))/max(hi,.001),ly=c.g>=c.r&&c.g>c.b&&sa>.12?8.:(c.r>c.b&&sa>.38?3.:0.); vec3 t=texture(uFarbe,vec3(q,ly)).rgb; float l=dot(t,vec3(.333)); float m=pwN(vWp.xz*uMeter*.6+vWp.y)*.6+pwN(vWp.xz*uMeter*.16)*.6; c=mix(vec3(dot(c,vec3(.3,.55,.15))),c,.62); diffuseColor.rgb=c*(.12+1.9*l*l+.35*l)*(.55+.6*m); }`);
+      if (o.welt && !o.boden && !o.wesen) f = f.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+if(uHeld.w>0.){ vec3 ab=uHeld.xyz-cameraPosition; float tt=dot(vWp-cameraPosition,ab)/dot(ab,ab); if(tt>0.&&tt<.95){ float dd=length(vWp-cameraPosition-ab*tt)/uHeld.w; vec2 z=mod(floor(gl_FragCoord.xy),4.); float bay=fract(dot(z,vec2(.0625*9.,.0625*5.))+.03); if(dd<1.&&(1.-dd)*1.6>bay) discard; } }`).replace('varying vec2 vUw;', 'varying vec2 vUw; uniform vec4 uHeld;');
       if (o.welt) {
         if (o.boden) f = f.replace('#include <map_fragment>', `vec2 g0=vWp.xz*uMeter; vec3 w=vColor; float bn=pwN(g0*.9)*.5+pwN(g0*.23+5.)*.5; vec3 a7=texture(uFarbe,vec3(g0/4.2,7.)).rgb,a6=texture(uFarbe,vec3(g0/6.3,6.)).rgb,a8=texture(uFarbe,vec3(g0/5.,8.)).rgb; float hs=max(a7.r,a7.g)*.9; w.g=smoothstep(.0,.5,w.g*1.5-.35+(hs-.35)*1.1+(bn-.5)*.5); w.b=smoothstep(.25,.75,w.b+(bn-.5)*.9);
  vec3 pwT=mix(a6,a7,w.g); pwT=mix(pwT,a8,w.b); pwR=mix(texture(uRelief,vec3(g0/6.3,6.)).rgb,texture(uRelief,vec3(g0/4.2,7.)).rgb,w.g); pwR=mix(pwR,texture(uRelief,vec3(g0/5.,8.)).rgb,w.b); pwT=pow(pwT,vec3(2.2)); diffuseColor.rgb=pwT*(.55+.75*pwN(g0*.16+3.))*1.25;`).replace('#include <color_fragment>', '').replace('varying vec2 vUw;', 'varying vec2 vUw; uniform float uMeter;');
@@ -45,7 +49,7 @@ float pwH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float
       f = f.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>' + LICHT).replace('#include <tonemapping_fragment>', NEBEL + '\n#include <tonemapping_fragment>');
       s.vertexShader = v; s.fragmentShader = f;
     };
-    mat.customProgramCacheKey = () => 'pw' + (o.welt ? 'w' : '') + (o.schar ? 's' : '') + (o.boden ? 'b' : '') + (o.wesen ? 'k' : ''); return mat;
+    mat.customProgramCacheKey = () => 'pw' + (o.welt ? 'w' : '') + (o.schar ? 's' : '') + (o.boden ? 'b' : '') + (o.wesen ? 'k' : '') + (o.rau ? 'r' : ''); return mat;
   }
   St.patch = patch;
   St.welt = function (o) { return patch(new T.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1, envMapIntensity: .5, side: o && o.beide ? T.DoubleSide : T.FrontSide }), { welt: true, boden: !!(o && o.boden), wesen: !!(o && o.wesen) }); };
@@ -58,14 +62,17 @@ mat4 pwBone(){ mat4 A=pwRow(aAn.x); return aAn.z>0.?A*(1.-aAn.z)+pwRow(aAn.y)*aA
   const WESEN_K = St.WESEN_K = `attribute vec4 aLa; vec3 pwWesen(vec3 p){ float b=1.-smoothstep(.0,.62,p.y); float s=sin(aLa.x+(p.x>0.?0.:3.14)+p.z*2.6); p.z+=b*s*.34*aLa.y; p.y+=b*max(0.,cos(aLa.x+(p.x>0.?0.:3.14)+p.z*2.6))*.16*aLa.y; p.x+=sin(p.z*1.7+aLa.x*.5)*.05*(1.+aLa.y); p.y+=(1.-b)*sin(aLa.x*.7+p.z)*.03; p.z+=(1.-b)*smoothstep(.1,.9,p.z)*aLa.z*.7; p.y+=(1.-b)*smoothstep(.1,.9,p.z)*aLa.z*.25; p.y*=1.-aLa.w*.85; p.xz*=1.+aLa.w*.4; return p; }`;
   const FPS = 20;
   St.CLIPS = ['steh', 'wacht', 'gehen', 'laufen', 'gehenW', 'laufenW', 'tragen', 'schleppen', 'hieb', 'stoss', 'schuss', 'zauber', 'haemmern', 'pflegen', 'beugen', 'treffer', 'fallen', 'husten', 'reden', 'liegen', 'sitzen'];
-  function Schar(g, parent, max, o) {
-    const sk = []; let mesh = null; g.scene.traverse(m => { if (m.isSkinnedMesh) mesh = m; }); const S = mesh.skeleton, rig = PW.Bew.rig(g.scene, g.asset.extras || {}), names = (o && o.clips) || St.CLIPS; const rows = {}; let n = 0;
+  function Vorlage(g) {
+    const o = null; let mesh = null; g.scene.traverse(m => { if (m.isSkinnedMesh) mesh = m; }); const S = mesh.skeleton, rig = PW.Bew.rig(g.scene, g.asset.extras || {}), names = (o && o.clips) || St.CLIPS; const rows = {}; let n = 0;
     names.forEach(c => { const d = PW.Bew.dauer(c), k = Math.max(2, Math.round(d * FPS)); rows[c] = [n, k, d, !!PW.Bew.CLIPS[c].once]; n += k; });
     const w = S.bones.length * 3, D = new Float32Array(w * n * 4), m = new T.Matrix4(); g.scene.updateMatrixWorld(true);
     names.forEach(c => { const [r0, k, d, once] = rows[c]; for (let i = 0; i < k; i++) { PW.Bew.pose(rig, c, d * i / (once ? k - 1 : k)); g.scene.updateMatrixWorld(true); S.bones.forEach((b, j) => { m.multiplyMatrices(b.matrixWorld, S.boneInverses[j]); const e = m.elements, q = ((r0 + i) * w + j * 3) * 4; for (let a = 0; a < 3; a++) for (let z = 0; z < 4; z++) D[q + a * 4 + z] = e[z * 4 + a]; }); } });
     const tx = new T.DataTexture(D, w, n, T.RGBAFormat, T.FloatType); tx.minFilter = tx.magFilter = T.NearestFilter; tx.generateMipmaps = false; tx.needsUpdate = true;
-    const src = mesh.geometry, geo = new T.BufferGeometry(); ['position', 'normal', 'uv'].forEach(k => { if (src.attributes[k]) geo.setAttribute(k, src.attributes[k]); }); geo.setIndex(src.index); if (geo.attributes.uv) geo.setAttribute('uv2', geo.attributes.uv); geo.setAttribute('skIdx', src.attributes.skinIndex); geo.setAttribute('skWgt', src.attributes.skinWeight);
-    const an = new T.InstancedBufferAttribute(new Float32Array(max * 3), 3); an.setUsage(T.DynamicDrawUsage); geo.setAttribute('aAn', an); const mat = mesh.material; mat.envMapIntensity = .55; mat.userData.u = { uBon: { value: tx } }; if (mat.alphaTest || mat.transparent) { mat.transparent = false; mat.alphaTest = .42; } patch(mat, { schar: true });
+    const mat = mesh.material; mat.envMapIntensity = .55; mat.userData.u = { uBon: { value: tx } }; if (mat.alphaTest || mat.transparent) { mat.transparent = false; mat.alphaTest = .42; } patch(mat, { schar: true }); return { src: mesh.geometry, mat, tx, rows, rig };
+  }
+  function Schar(V, parent, max, o) {
+    const src = V.src, mat = V.mat, rows = V.rows, rig = V.rig, geo = new T.BufferGeometry(); ['position', 'normal', 'uv'].forEach(k => { if (src.attributes[k]) geo.setAttribute(k, src.attributes[k]); }); geo.setIndex(src.index); if (geo.attributes.uv) geo.setAttribute('uv2', geo.attributes.uv); geo.setAttribute('skIdx', src.attributes.skinIndex); geo.setAttribute('skWgt', src.attributes.skinWeight);
+    const an = new T.InstancedBufferAttribute(new Float32Array(max * 3), 3); an.setUsage(T.DynamicDrawUsage); geo.setAttribute('aAn', an);
     const I = new T.InstancedMesh(geo, mat, max); I.instanceMatrix.setUsage(T.DynamicDrawUsage); I.frustumCulled = false; I.count = 0; I.castShadow = !(o && o.ohneSchatten); I.receiveShadow = true;
     const dep = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: mat.alphaTest ? mat.map : null, alphaTest: mat.alphaTest || 0 }); dep.onBeforeCompile = s => { s.uniforms.uBon = mat.userData.u.uBon; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + SCHAR_K).replace('#include <begin_vertex>', 'vec3 transformed=(pwBone()*vec4(position,1.)).xyz;'); }; I.customDepthMaterial = dep; I.instanceColor = new T.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3);
     parent.add(I); this.I = I; this.an = an; this.rows = rows; this.max = max; this.n = 0; this.tris = geo.index.count / 3; this.boden = rig.boden; this.rig = rig; this._m = new T.Matrix4(); this._q = new T.Quaternion(); this._p = new T.Vector3(); this._s = new T.Vector3(); this._y = new T.Vector3(0, 1, 0); this._c = new T.Color();
@@ -79,6 +86,13 @@ mat4 pwBone(){ mat4 A=pwRow(aAn.x); return aAn.z>0.?A*(1.-aAn.z)+pwRow(aAn.y)*aA
     if (alt && k < 1) { this.zeile(alt, altT, _z2); this.an.setXYZ(i, _z2[0], _z[0], k); } else this.an.setXYZ(i, _z[0], _z[1], _z[2]);
     this.I.setColorAt(i, tint ? this._c.set(tint) : this._c.setRGB(1, 1, 1));
   };
+  /* wie put, aber mit fertiger Lage (Matrix) und Zusatzmaß; für Ansichten im kleinen Maßstab */
+  Schar.prototype.putM = function (m4, clip, t, tint, k) { if (this.n >= this.max) return; const i = this.n++, e = this._m.copy(m4).elements; for (let a = 0; a < 12; a++) e[a] *= k; e[13] -= this.boden * k * Math.hypot(m4.elements[4], m4.elements[5], m4.elements[6]); this.I.setMatrixAt(i, this._m); this.zeile(clip, t, _z); this.an.setXYZ(i, _z[0], _z[1], _z[2]); this.I.setColorAt(i, tint ? this._c.set(tint) : this._c.setRGB(1, 1, 1)); };
+  Schar.prototype.dauer = function (c) { return (this.rows[c] || this.rows.steh)[2]; };
+  Schar.prototype.weg = function () { if (this.I.parent) this.I.parent.remove(this.I); this.I.dispose(); };
   Schar.prototype.flush = function () { this.I.count = this.n; this.I.visible = this.n > 0; this.I.instanceMatrix.needsUpdate = true; this.an.needsUpdate = true; if (this.I.instanceColor) this.I.instanceColor.needsUpdate = true; this.n = 0; };
-  St.schar = function (url, parent, max, o) { return new Promise((ok, no) => new T.GLTFLoader().load(url, g => ok(new Schar(g, parent, max, o)), undefined, no)); };
+  const vor = new Map(); St.vorlage = url => { if (!vor.has(url)) vor.set(url, new Promise((ok, no) => new T.GLTFLoader().load(url, g => ok(Vorlage(g)), undefined, e => { vor.delete(url); no(e); }))); return vor.get(url); };
+  St.schar = (url, parent, max, o) => St.vorlage(url).then(v => new Schar(v, parent, max, o));
+  /* Laternen einer Bühne setzen (Rest aus): [{x,y,z,r,c,k}] */
+  St.lampen = function (L, t) { for (let i = 0; i < St.LAMPEN; i++) { const l = L[i], u = U.uLamp.value[i], c = U.uLampC.value[i]; if (!l) { u.set(0, -99, 0, .01); c.setRGB(0, 0, 0); continue; } const s = l.x * 3.1 + l.z, f = 1 + .13 * Math.sin(t * 9 + s) + .09 * Math.sin(t * 17.3 + s * 2); u.set(l.x, l.y, l.z, l.r); c.set(l.c).convertSRGBToLinear().multiplyScalar(l.k * 4 * f); } };
 })(typeof window !== 'undefined' ? window : globalThis);

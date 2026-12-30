@@ -476,10 +476,9 @@
     const rt = new T.WebGLRenderTarget(w * 2, h * 2, { format: T.RGBAFormat }); rt.texture.encoding = T.sRGBEncoding; const cc = renderer.getClearColor(new T.Color()), ca = renderer.getClearAlpha(), sh = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(pS, pC); const buf = new Uint8Array(w * h * 16); renderer.readRenderTargetPixels(rt, 0, 0, w * 2, h * 2, buf); renderer.setRenderTarget(null); renderer.setClearColor(cc, ca); renderer.shadowMap.autoUpdate = sh; rt.dispose(); pS.remove(o);
     const a = document.createElement('canvas'); a.width = w * 2; a.height = h * 2; const x = a.getContext('2d'), im = x.createImageData(w * 2, h * 2); for (let y = 0; y < h * 2; y++) im.data.set(buf.subarray((h * 2 - 1 - y) * w * 8, (h * 2 - y) * w * 8), y * w * 8); x.putImageData(im, 0, 0); const b = document.createElement('canvas'); b.width = w; b.height = h; const z = b.getContext('2d'); z.imageSmoothingQuality = 'high'; z.drawImage(a, 0, 0, w, h); return (shots[key] = b.toDataURL('image/webp', 0.9));
   }
-  R.portrait = (look, full) => snap('p:' + look + (full ? 'f' : ''), full ? 300 : 144, full ? 380 : 144, c => { const B = Fig().bake(look, 'idle'); if (!B) return null; const m = new T.Mesh(B[2], MAT.v); m.rotation.y = full ? 0.35 : 0.42; const s = (Fig().looks[look] || Fig().LOOKS[look] || {}).size || 1; if (full) { c.position.set(0, 0.62 * s, 3.3); c.lookAt(0, 0.52 * s, 0); } else { c.position.set(0, 0.86 * s, 1.95); c.lookAt(0, 0.8 * s, 0); } return m; });
-  const boxShot = (key, md, w) => snap(key, w || 120, w || 120, c => { const g = new T.Group(); g.add(new T.Mesh(md.g, MAT.v)); if (md.glow) g.add(new T.Mesh(md.glow, MAT.glow2)); const s = md.g.boundingSphere, r = s.radius; c.position.set(s.center.x + r * 1.7, s.center.y + r * 2.1, s.center.z + r * 3.6); c.lookAt(s.center.x, s.center.y - r * 0.05, s.center.z); return g; });
-  R.bldShot = (t, lv) => { lv = PW.clamp(lv || 1, 1, 10); return t === 'mauer' ? boxShot('b:mauer', MD().simple('mauerT', K => { K.box(0, 0, 0, 2.4, 1.2, 0.5, '#a9a3a4'); K.box(0, 1.2, 0, 2.5, 0.1, 0.7, '#77737c'); [-0.9, -0.3, 0.3, 0.9].forEach(x => K.box(x, 1.3, 0.2, 0.35, 0.28, 0.2, '#a9a3a4')); K.cyl(1.4, 0, 0, 0.5, 1.7, 9, '#a9a3a4'); K.spire(1.4, 1.7, 0, 0.58, 0.9, '#2e6a76'); })) : MD().has(t) ? boxShot('b:' + t + lv, MD().bld(t, lv)) : ''; };
-  R.foeShot = t => FOEFIG[t] ? R.portrait(FOEFIG[t]) : MD().foe(t) ? boxShot('f:' + t, MD().foe(t)) : '';
+  R.portrait = (look, full) => PW.Fig.bild(look, full);
+  const FOTO = { ratte: 'kriecher', kraehe: 'fluegler', bestie: 'hetzer', schwarmfuerst: 'koloss', faeulnismutter: 'koloss', hauptmann: 'veit', gaenger: 'fahler', bandit: 'raeuber' };
+  R.bldShot = t => 'bilder/b-' + t + '.webp'; R.foeShot = t => PW.Fig.bild(FOTO[t] || t);
 
   // ---------- Bild ----------
   let dayF = 1;
@@ -487,6 +486,7 @@
   R.frame = function (S, ui, dt) {
     if (!R.ok) return; now += dt; R.now = now;
     if (R.mode === 'city' && PW.Welt && PW.Welt.ok) { if (!S) return; PW.Welt.frame(S, ui, dt, cam); R.night = PW.Welt.nacht; renderer.info.reset(); renderer.setRenderTarget(null); renderer.toneMappingExposure = 1.75; renderer.render(PW.Welt.scene, cam); renderer.toneMappingExposure = 1; adapt(dt); return; }
+    if (cam.fov !== 32) { cam.fov = 32; cam.updateProjectionMatrix(); }
     if (S) {
       if (R.mode === 'city') syncCity(S, ui, dt); else if (R.mode === 'world') syncWorld(S, ui, dt); else if (R.mode === 'battle') syncBattle(S, ui, dt); else if (R.mode === 'ward') syncWard(S, ui, dt); else if (R.mode === 'stage') syncStage(S, ui, dt);
       const f = (S.time % PW.DAY) / PW.DAY, sh = -Math.sin(f * Math.PI * 2 - Math.PI / 2) * -1, day = R.dayForce != null ? R.dayForce : R.mode === 'city' ? PW.clamp(0.5 + sh * 0.85, 0, 1) : 1; dayF += (day - dayF) * Math.min(1, R.snap ? 1 : dt * 2);
