@@ -176,6 +176,30 @@
    "p": [
     "Zwölf Glanzschätze sind in der Welt versteckt, acht an Land und vier auf offener See. Kommst du nah heran, funkelt es. Mit der Aktionstaste hebst du den Schatz, auf See vom Boot aus. Die Weltkarte im Menü zeigt, wie viele du schon hast. Wer alle zwölf findet, bekommt von einem Sammler 20 000 Gold."
    ]
+  },
+  {
+   "t": "Berge: Leitern, Kanten und Klangplatten",
+   "p": [
+    "Auf dem Kranichgrat hat der Boden Höhenstufen. Unter dir liegt das Wolkenmeer, abstürzen kannst du aber nicht."
+   ],
+   "list": [
+    "Leitern: Lauf dagegen oder drücke Aktion, dann klettert die Gruppe hoch oder runter.",
+    "Kanten: Lauf kurz gegen eine Kante oder drücke Aktion, um auf die tiefere Stufe zu springen.",
+    "Klangplatten: Stell dich auf eine angelegte Platte und warte. Sie fährt von allein los, auch senkrecht als Aufzug. Goldene Lichter zeigen die Strecke.",
+    "Truhen und Gegner erreichst du nur auf deiner eigenen Stufe. Auf der Minikarte sind höhere Stufen heller und Leitern rot gestreift."
+   ]
+  },
+  {
+   "t": "Kamera: von oben oder frei 360°",
+   "p": [
+    "Unter Einstellungen, Kamera wählst du zwischen „Von oben“ und „Frei 360°“. Frei drehst und neigst du die Kamera mit Wischen auf der rechten Bildhälfte, mit gezogener Maus, dem rechten Stick oder den Tasten C und V. Am Fernseher ohne Zeiger bleibt die Sicht von oben am bequemsten."
+   ]
+  },
+  {
+   "t": "Unsinn mit Belohnung",
+   "p": [
+    "In der Welt verstecken sich Dinge, die niemand braucht und die sich trotzdem lohnen: eine Ziege an unmöglichen Orten, ein sprechender Kiesel, ein roter Knopf, ein Fisch mit Ehrgeiz, ein Echo mit eigener Meinung und ein Schild, auf dem nichts steht."
+   ]
   }
  ],
  "ratgeber": [
@@ -356,6 +380,21 @@
     "Raum 8 (Westen): Drehe die beiden Spiegel, bis das Licht den Kelch füllt. Truhe: Großer Schlüssel.",
     "Raum 9 (Osten): Schiebe zuerst den unteren Stein auf seine Platte, dann den oberen. Truhen: Talisman der Ruhe und 3 Klangsplitter.",
     "Raum 10 (3. Untergeschoss): Boss Die Ewige Flamme (Feuer, schwach gegen Wasser, heilt sich). Beute: Letzter Funke, danach Truhe mit Sphärentau."
+   ]
+  },
+  {
+   "t": "Kapitel 4½: Kranichgrat",
+   "p": [
+    "Nach dem Bau der Libelle versperrt ein Aschesturm den Weg nach Aschgrund. Der Kranichgrat liegt auf der Weltkarte östlich von Lindmark, kurz vor Aschgrund."
+   ],
+   "list": [
+    "Am Fuß des Grats: rechts die erste Leiter hoch, dann in der Mitte die zweite. Ganz rechts oben führt eine Leiter hinunter zu einer versteckten Truhe.",
+    "Plattenschlucht: Die linke Platte bringt dich schräg zur mittleren Stufe. Von dort fährt der Aufzug nach oben. Eine dritte Platte links führt zur Truhe mit dem Quellring, rechts geht es zum Ziegenpfad.",
+    "Ziegenpfad: Leitern abwechselnd oben, unten, oben nehmen. Ganz oben liegt eine Truhe, rechts dahinter führt eine Leiter zur zweiten mit dem Sonnenring.",
+    "Windwiese: Heilquelle, Einsiedler und die Kieselfamilie. Links geht es zu den Platten im Nichts mit zwei Truhen.",
+    "Platten im Nichts: erst nach links zum Felsen, dann hinauf zur ersten Truhe, dann mit dem Aufzug hinunter zur zweiten. Zurück geht es auf demselben Weg.",
+    "Steilwand: rechts hoch, mit der Platte nach links, dort die Leiter hoch, dann rechts die letzte Leiter zum Ausgang.",
+    "Gipfel: Frau von Kranich ist schwach gegen Erde. Danach läutest du die Regenglocke, und der Weg nach Aschgrund ist frei."
    ]
   },
   {
@@ -627,6 +666,24 @@
    "list": [
     "An Land: Tonküste nordwestlich von Hafenau, Grollende Ebene östlich der Echogruft, Küste westlich von Lindmark, Rosental südlich vom Rosenhain, Weißer Norden östlich der Frostzinne, Aschenland nordöstlich von Aschgrund, Ufer des Spiegelsees südöstlich von Lindmark, Südostinsel nahe dem Schrein der Dunkelheit.",
     "Auf See: im Binnenmeer nördlich vom Hafen, im Süden vor der Küste, im Südosten zwischen den Inseln, ganz im Nordosten nahe Wolkenheim."
+   ]
+  },
+  {
+   "t": "Alle Easter Eggs",
+   "list": [
+    "Ziege Gerlinde (7 Orte): Hafenau unten links, Rosenweiler rechts, Schloss von Lindmark rechts unten im Saal, Ziegenpfad auf dem Kranichgrat ganz oben, Aschgrund unten rechts, Jubelhafen unten links, Wolkenheim links. Jeder Fund gibt etwas, alle sieben bringen Gerlindes Glöckchen und den Dickkopf-Modus.",
+    "Kiesel Konrad: liegt in Hafenau links oben an der Mole. Nimm ihn mit, er kommentiert deine Reise. Setz ihn auf der Windwiese bei der Kieselfamilie ab.",
+    "Roter Knopf in Silas’ Labor: zehnmal drücken.",
+    "Karpfen Kuno in Jubelhafen: zwölf Sekunden lang nichts drücken und nichts berühren.",
+    "Echo an der Steilwand: alle drei Rufe ausprobieren.",
+    "Schild im Raum „Platten im Nichts“: fünfmal lesen."
+   ]
+  },
+  {
+   "t": "Neue Truhen in stillen Ecken",
+   "list": [
+    "In 30 Räumen der alten Höhlen, Türme und Schiffe steht je eine weitere Truhe, meist in einer Ecke fern der Türen. Ungeöffnete Truhen zeigt die Minikarte in Gold, der Höhlenplan im Menü zählt sie je Raum.",
+    "Auf dem Kranichgrat liegen 13 weitere Truhen."
    ]
   }
  ],

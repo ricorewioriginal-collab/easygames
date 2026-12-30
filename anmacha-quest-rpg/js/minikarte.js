@@ -10,7 +10,7 @@ let cv = null, cx = null, ti = 0, grund = null, grundL = null;
 
 function grundriss(L) {
   const K = L.K, s = 6, c = document.createElement('canvas'); c.width = K.w * s; c.height = K.h * s; const x = c.getContext('2d');
-  for (let j = 0; j < K.h; j++) for (let i = 0; i < K.w; i++) { const q = L.at(i, j); if (q == null || q === '#') continue; x.fillStyle = q === '~' ? '#3c6f8e' : q === '=' ? '#8a6a48' : '#d9cfb4'; x.fillRect(i * s, j * s, s, s); }
+  for (let j = 0; j < K.h; j++) for (let i = 0; i < K.w; i++) { const q = L.at(i, j); if (q == null || q === '#') continue; const z = +(K.z?.[j]?.[i] || 0); x.fillStyle = q === '~' ? (K.offen ? '#7fa8c8' : '#3c6f8e') : q === '=' ? '#8a6a48' : K.z ? ['#7f8a5c', '#a3a874', '#c8c594', '#e8e2bd', '#fffbe6'][Math.min(4, z)] : '#d9cfb4'; if (q === 'Y') { x.fillRect(i * s, j * s, s, s); x.fillStyle = '#e8553a'; x.fillRect(i * s + 1, j * s + 1, s - 2, 1); x.fillRect(i * s + 1, j * s + 3, s - 2, 1); x.fillRect(i * s + 1, j * s + 5, s - 2, 1); continue; } x.fillRect(i * s, j * s, s, s); }
   x.fillStyle = '#7fe0ff'; for (const k in K.door || {}) { const [i, j] = K.door[k]; x.fillRect(i * s - 1, j * s - 1, s + 2, s + 2); }
   return { c, s };
 }
@@ -37,6 +37,7 @@ export function minikarte(G, dt) {
     const u = 4.4, s = grund.s, px = X.p.x / C, py = X.p.z / C, P = (wx, wz) => [(wx / C - px) * u, (wz / C - py) * u];
     cx.imageSmoothingEnabled = false; cx.drawImage(grund.c, (-0.5 - px) * u, (-0.5 - py) * u, grund.c.width / s * u, grund.c.height / s * u);
     for (const k in X.L.obj.chest || {}) { const q = X.L.obj.chest[k]; if (q.open) continue; const [a, b] = P(q.x * C, q.y * C); punkt(a, b, 2.6, '#ffcf4a', '#5a2a00'); }
+    for (const b of X.L.bahn) { const [a, e] = P(b.g.position.x, b.g.position.z); punkt(a, e, 3, '#ffd27a', '#5a4a3a'); }
     for (const n of X.npc || []) { const [a, b] = P(n.X, n.Z); punkt(a, b, 2.4, '#ffffff', '#20304a'); }
     for (const m of X.mon || []) { const [a, b] = P(m.X, m.Z); punkt(a, b, 2.4, '#ff5a4a', '#3a0a08'); }
   }

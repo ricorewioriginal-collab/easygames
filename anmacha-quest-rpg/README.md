@@ -8,7 +8,8 @@ Der Ordner heißt aus Gründen der Verträglichkeit weiter `anmacha-quest-rpg`.
 | Datei | Inhalt |
 | --- | --- |
 | `js/story.js`, `js/orte2.js` | Szenen, Ziele, Auslöser; Bewohner, Läden, Aufträge, Arena |
-| `js/raeume.js` | alle 113 Räume als Zeichenkarten (Legende oben in der Datei), Stockwerke (`ETAGE`), morscher Boden (`FALL`) |
+| `js/unsinn.js` | Easter Eggs (Ziege, Kiesel, Knopf, Wettstarren, Echo, Schild) samt Modellen, Aufruf über `spass`/`modell` in `LEUTE` |
+| `js/raeume.js` | alle 120 Räume als Zeichenkarten (Legende oben in der Datei); Berge mit Höhenziffern `z`, Leitern `Y`, fahrenden Platten `bahn` und offenem Rand `offen`, Stockwerke (`ETAGE`), morscher Boden (`FALL`) |
 | `js/data.js`, `js/logic.js` | Helden, Ausrüstung, IP-Künste, Zauber, Gegner, Geister; Kampfregeln ohne Grafik |
 | `js/explore.js`, `js/battleview.js` | Erkundung mit Rätseln und Szenen; Kampf mit Takt, Kamera und Effekten |
 | `js/welt.js`, `js/weltdaten.js`, `js/orte.js`, `js/bau.js`, `js/level.js`, `js/kit.js` | Weltkarte, Städte, Häuser, Höhlen, Gelände und Pflanzen |
