@@ -47,6 +47,25 @@ function noiseCanvas(size, seed, draw) {
   const g = t.getContext('2d'); let s = seed >>> 0 || 1; const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   draw(g, rnd, size); return t;
 }
+// Normalmap aus der Helligkeit einer Textur (Sobel), damit Beton, Holz und Ziegel Relief bekommen
+export function normalFrom(scene, cv, strength = 2.2, name = 'nrm') {
+  const S = cv.width, H = cv.height, src = cv.getContext('2d').getImageData(0, 0, S, H).data;
+  const h = new Float32Array(S * H);
+  for (let i = 0; i < S * H; i++) h[i] = (src[i * 4] * 0.3 + src[i * 4 + 1] * 0.59 + src[i * 4 + 2] * 0.11) / 255;
+  const out = document.createElement('canvas'); out.width = S; out.height = H;
+  const og = out.getContext('2d'), img = og.createImageData(S, H), d = img.data;
+  const at = (x, y) => h[((y + H) % H) * S + ((x + S) % S)];
+  for (let y = 0; y < H; y++) for (let x = 0; x < S; x++) {
+    const dx = (at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1)) * strength;
+    const dy = (at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1)) * strength;
+    const l = Math.hypot(dx, dy, 1), i = (y * S + x) * 4;
+    d[i] = (-dx / l * 0.5 + 0.5) * 255; d[i + 1] = (-dy / l * 0.5 + 0.5) * 255; d[i + 2] = (1 / l * 0.5 + 0.5) * 255; d[i + 3] = 255;
+  }
+  og.putImageData(img, 0, 0);
+  const t = new DynamicTexture(name, out, scene, true); t.update(); t.anisotropicFilteringLevel = 8; return t;
+}
+// Textur + passende Normalmap (wird von pbr() automatisch verwendet)
+function withNormal(scene, t, cv, strength) { t._nrm = () => { const n = normalFrom(scene, cv, strength, t.name + 'N'); n.uScale = t.uScale; n.vScale = t.vScale; return n; }; return t; }
 export function texConcrete(scene, base = '#9a9a96', seed = 7, scale = 6) {
   const cv = noiseCanvas(512, seed, (g, r, S) => {
     g.fillStyle = base; g.fillRect(0, 0, S, S);
@@ -58,7 +77,11 @@ export function texConcrete(scene, base = '#9a9a96', seed = 7, scale = 6) {
     g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 2; g.strokeRect(1, 1, S - 2, S - 2);   // Fugen
     g.strokeStyle = 'rgba(0,0,0,.07)'; g.lineWidth = 1; for (let i = 0; i < 6; i++) { g.beginPath(); let x = r() * S, y = r() * S; g.moveTo(x, y); for (let k = 0; k < 8; k++) { x += r() * 30 - 15; y += r() * 30 - 15; g.lineTo(x, y); } g.stroke(); }
   });
-  const t = new DynamicTexture('conc' + seed, cv, scene, true); t.update(); t.uScale = t.vScale = scale; t.anisotropicFilteringLevel = 8; return t;
+  { const g = cv.getContext('2d'), S = 512; let k = seed * 9301 + 49297; const r = () => ((k = (k * 1664525 + 1013904223) >>> 0) / 4294967296);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '255,255,255'},${0.08 + r() * 0.12})`; g.beginPath(); g.arc(r() * S, r() * S, 0.6 + r() * 1.6, 0, 7); g.fill(); }   // Poren und Kiesel
+    g.strokeStyle = 'rgba(0,0,0,.32)'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, S - 3, S - 3);                                               // Dehnungsfugen
+    g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 1; g.strokeRect(4.5, 4.5, S - 9, S - 9); }
+  const t = new DynamicTexture('conc' + seed, cv, scene, true); t.update(); t.uScale = t.vScale = scale; t.anisotropicFilteringLevel = 8; return withNormal(scene, t, cv, 2.4);
 }
 export function texWood(scene, seed = 3) {
   const cv = noiseCanvas(512, seed, (g, r, S) => {
@@ -67,11 +90,24 @@ export function texWood(scene, seed = 3) {
     for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(70,40,15,${0.05 + r() * 0.1})`; g.lineWidth = 1 + r() * 2; g.beginPath(); const y = r() * S; g.moveTo(0, y); for (let x = 0; x <= S; x += 32) g.lineTo(x, y + Math.sin(x / 50 + i) * 3); g.stroke(); }
     for (let i = 0; i < 30; i++) { g.fillStyle = 'rgba(30,30,30,.5)'; g.beginPath(); g.arc((r() * 8 | 0) * 64 + 8, (r() * 8 | 0) * 64 + 10, 2, 0, 7); g.fill(); }
   });
-  const t = new DynamicTexture('wood' + seed, cv, scene, true); t.update(); t.uScale = t.vScale = 2; t.anisotropicFilteringLevel = 8; return t;
+  const t = new DynamicTexture('wood' + seed, cv, scene, true); t.update(); t.uScale = t.vScale = 2; t.anisotropicFilteringLevel = 8; return withNormal(scene, t, cv, 1.6);
 }
 export function texStripes(scene, c1, c2) {
   const cv = noiseCanvas(128, 1, (g, r, S) => { g.fillStyle = c1; g.fillRect(0, 0, S, S); g.fillStyle = c2; for (let i = -S; i < S * 2; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 16, 0); g.lineTo(i + 16 - S, S); g.lineTo(i - S, S); g.fill(); } });
   const t = new DynamicTexture('stripe' + c1, cv, scene, true); t.update(); return t;
+}
+export function texBrick(scene, base = '#9a4a36', seed = 5) {
+  const cv = noiseCanvas(512, seed, (g, r, S) => {
+    g.fillStyle = '#8f8a80'; g.fillRect(0, 0, S, S);                       // Mörtel
+    const bw = 64, bh = 32;
+    for (let row = 0; row < S / bh; row++) for (let col = -1; col < S / bw + 1; col++) {
+      const x = col * bw + (row % 2 ? bw / 2 : 0), y = row * bh, v = (r() * 40 - 20) | 0;
+      const c = Color3.FromHexString(base); g.fillStyle = `rgb(${c.r * 255 + v | 0},${c.g * 255 + v * 0.6 | 0},${c.b * 255 + v * 0.4 | 0})`;
+      g.fillRect(x + 2, y + 2, bw - 4, bh - 4);
+      for (let i = 0; i < 18; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.12})`; g.fillRect(x + 2 + r() * (bw - 6), y + 2 + r() * (bh - 6), 2, 2); }
+    }
+  });
+  const t = new DynamicTexture('brick' + seed, cv, scene, true); t.update(); t.anisotropicFilteringLevel = 8; return withNormal(scene, t, cv, 3);
 }
 export function texGraffiti(scene, seed, palette) {
   const cv = noiseCanvas(512, seed, (g, r, S) => {
@@ -156,7 +192,7 @@ export function addPipeline(scene, camera, Q, park) {
 export function pbr(scene, name, o = {}) {
   const m = new PBRMaterial(name, scene);
   m.albedoColor = o.color ? lin(o.color) : Color3.White();
-  if (o.tex) m.albedoTexture = o.tex;
+  if (o.tex) { m.albedoTexture = o.tex; if (o.tex._nrm && o.bump !== 0) { m.bumpTexture = o.tex._nrm(); m.bumpTexture.level = o.bump ?? 0.6; m.invertNormalMapY = true; } }
   m.metallic = o.metal ?? 0; m.roughness = o.rough ?? 0.8;
   if (o.emissive) { m.emissiveColor = lin(o.emissive); m.emissiveIntensity = o.emI ?? 1; }
   if (o.clear) { m.clearCoat.isEnabled = true; m.clearCoat.intensity = o.clear; }

@@ -87,11 +87,15 @@ export class Input {
     if (z !== q.zone) {
       if (q.zone !== 0) { q.last = q.zone; q.lastEnd = now; q.lastLen = now - q.since; }
       if (z !== 0 && q.last === -z && now - q.lastEnd < 0.25 && q.lastLen < 0.32) { this.manualPulse = true; this.manualDir = z < 0 ? 'd' : 'u'; q.last = 0; }
+      if (z === 1) { q.ups = (q.upAt && now - q.upAt < 0.4) ? (q.ups || 0) + 1 : 1; q.upAt = now; }
       q.zone = z; q.since = now;
     }
     c.manual = this.manualPulse;
     this.cur = c;
   }
+  // Boneless: zweimal kurz Hoch, dann Ollie
+  boneless() { const q = this.seq, now = performance.now() / 1000; return q.ups >= 2 && now - q.upAt < 0.45; }
+  useBoneless() { this.seq.ups = 0; }
   down(a) { return !!this.cur[a]; }
   pressed(a) { return !!this.cur[a] && !this.prev[a]; }
   released(a) { return !this.cur[a] && !!this.prev[a]; }

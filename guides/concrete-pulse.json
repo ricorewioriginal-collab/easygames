@@ -32,6 +32,9 @@
     "Drehungen: in der Luft links oder rechts lenken oder die Schultertasten halten (Q/E, LB/RB, Touch L/R). Ab 180 Grad zählt die Drehung als eigener Trick (180, 360, 540, 720, 900, 1080).",
     "Gegen Wände prallst du ab; nur ein sehr harter Frontalaufprall führt zum Sturz.",
     "Wallride: in der Luft seitlich an eine Wand springen und Grind halten. Der Skater fährt ein Stück an der Wand entlang; Ollie während des Wallrides ergibt einen Wallie.",
+    "Wallplant: Fliegst du im Sprung auf eine Wand zu, drück kurz vorher oder beim Kontakt Ollie. Der Skater stößt sich ab, springt zurück und die Combo läuft weiter.",
+    "Boneless: zweimal kurz Hoch und dann Ollie – ein extra hoher Sprung vom Boden, gut für hohe Kanten und Gaps.",
+    "Spine Transfer: In der Senkrechten aus einer Rampe Revert drücken. Der Skater fliegt über die Kante auf die andere Seite. Acid Drop: Im Sprung Revert drücken und bergab in eine Rampe landen.",
     "Lip-Trick: senkrecht an einer Quarterpipe, Halfpipe oder einem Pool hochfahren und an der Kante Grind drücken. Mit Hoch/Runter die Balance halten, Grind loslassen oder Ollie fällt zurück in die Rampe."
    ]
   },
@@ -42,6 +45,7 @@
     "Grabs (Grab-Taste halten, in der Luft): Indy, Nosegrab, Tailgrab, Melon, Mute, Method, Crail, Stalefish, Roastbeef. Je länger du hältst, desto mehr Punkte.",
     "Grinds (Grind-Taste nahe an Rail, Ledge oder Rampenkante): 50-50, Nosegrind, 5-0, Boardslide, Lipslide, Crooked, Overcrook, Smith, Feeble. Am Rail mit links/rechts die Balance halten. Fährst du nah und parallel an einer Kante entlang, reicht auch am Boden ein Druck auf Grind: Der Skater springt von selbst auf.",
     "Manuals: schnell Hoch, dann Runter für einen Manual, Runter, dann Hoch für einen Nose Manual – am Boden oder kurz vor der Landung. Die Balance hältst du mit Hoch/Runter.",
+    "Flatland im Manual: Während des Manuals Flip (Casper), Grind (Pogo) oder Grab (One Foot Manual) drücken. Jeder Wechsel zählt als neuer Trick und verlängert die Combo.",
     "Spezialtricks: Jeder Skater hat drei eigene. Die Spezialleiste füllt sich mit gelandeten Combos. Ist sie voll: in der Luft Flip und Grab zusammen (Spezial-Flip), Grab mit Grind (Spezial-Grab) oder beim Grinden Hoch, dann Runter (Spezial-Grind).",
     "Revert: Landest du in einer Rampe oder im Pool, drehst du mit der Revert-Taste (R/Shift, LT/RT, Touch REVERT) um 180 Grad und die Combo läuft weiter. Direkt danach Hoch, Runter für einen Manual.",
     "Lip-Tricks (Richtung plus Grind an der Kante): Rock to Fakie, Nose Stall, Tail Stall, Axle Stall, Blunt Stall, Nose Pick, Disaster, Handplant und Eggplant."
