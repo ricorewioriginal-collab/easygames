@@ -77,7 +77,6 @@ Aufbereitet mit `tools/make-zotik-houses.mjs` (verkleinert, Tür nach vorn gedre
 - hs3: „House (WIP)“ von Michael Stöter – https://sketchfab.com/3d-models/house-wip-1f640845afe94c5096ff052d952d7fd1 – CC BY 4.0
 - hs4: „Church“ von Rakshaan – https://sketchfab.com/3d-models/church-529528833b694171aca96cd83251c7dc – CC BY 4.0
 
-
 ## hs/hs2–hs9.glb – Häuser der übrigen Welten nach WORLDS_MASTER (Sketchfab, CC BY 4.0)
 Aufbereitet mit `tools/make-zotik-houses.mjs`.
 - hs2 e1 (Elaris): „RTS Elf House Lv2 - Proto Series“ von BitGem – https://sketchfab.com/3d-models/rts-elf-house-lv2-proto-series-1fa30c7a2b8043a18b1cf53c79d4b9cd – CC BY 4.0
@@ -102,10 +101,6 @@ Aufbereitet mit `tools/make-zotik-houses.mjs`.
 ## Zotik, neue Figur (`zf/zotik2.glb`)
 
 - Eigene Figur nach dem Master Sheet: Grundform aus dem eigenen Bild mit TRELLIS.2 Turbo (MIT-Lizenz) erzeugt; vereinfacht, Textur neu gebacken, Skelett, Gewichte und Animationen selbst in Blender gebaut (`tools/zotik-rig/1_grundform.py`, `2_rig.py`).
-
-## Zotik als animierte Figur (`zf/zotik.glb`, nur noch mit `?zf1`)
-Aufbereitet mit `tools/make-zotik-fox.mjs` und `tools/zotik-fox-recolor.py` (nach dem Zotik-Master-Sheet umgefärbt: grüne Augen, braune Lederweste, dunkle Hose; verkleinert).
-- „KAI – The Little Fox Warrior (Animated)“ von Realidad Aumentada Empezando Desde Cero – https://sketchfab.com/3d-models/kai-the-little-fox-warrior-animated-aa56e447b578470b8d6b1b9587fd29ac – CC BY 4.0
 
 ## Gefährten (`vf/*.glb`)
 Mira, Lyra, Nia, Rovan und Professorium: eigene Figuren nach dem Zotik-Master-Sheet, Kael, Toren, Mirael, Eryn und Aera im gleichen Stil, gebaut mit `tools/zotik-figuren/` (`bau.py`, `leute.py`, `gaeste.py`).
