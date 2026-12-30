@@ -23,6 +23,7 @@
     let v = o.v || 1;
     if (v < 2) { o.stationed = o.stationed || []; o.offers = o.offers || []; v = 2; }
     if (v < 3) { o.storyFlags = o.storyFlags || {}; o.blocs = o.blocs || []; o.items = o.items || []; v = 3; }
+    if (v < 4) { o.meta = o.meta || null; v = 4; }   // Fortschritt der Helden (Aschepfad, Taverne …) legt PW.Meta.state an
     if (v > PW.SCHEMA) throw new Error('Spielstand stammt aus einer neueren Version');
     o.v = PW.SCHEMA;
     // fehlende Felder ergänzen, Werte absichern

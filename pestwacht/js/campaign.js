@@ -11,7 +11,7 @@
     hildrun: { name: 'Äbtissin Hildrun', col: '#e8d9a8' }, veit: { name: 'Hauptmann Veit', col: '#9aa7b8' }, mira: { name: 'Mira Falkenaug', col: '#7fb36a' },
     anselm: { name: 'Bruder Anselm', col: '#c9a35a' }, jorin: { name: 'Jorin Nebelpfad', col: '#8ab3c9' }, ysolde: { name: 'Gräfin Ysolde', col: '#b36ab3' },
     brand: { name: 'Meister Brand', col: '#c96a3a' }, ottokar: { name: 'Ottokar der Graue', col: '#8a8a8a' }, erz: { name: 'Erzählerin', col: '#d8c7a0' },
-    talea: { name: 'Meisterin Talea Grau', col: '#d6a637' }, hauptmann: { name: 'Der Eiserne Hauptmann', col: '#555a66' }, fuerst: { name: 'Der Schwarmfürst', col: '#6a4a3a' }
+    talea: { name: 'Meisterin Talea Grau', col: '#d6a637' }, hauptmann: { name: 'Der Eiserne Hauptmann', col: '#555a66' }, fuerst: { name: 'Der Nebelkoloss', col: '#6a4a3a' }
   };
   const st = (S, k) => S.stats[k] || 0;
   const since = (S, base, k) => st(S, k) - (base[k] || 0);
@@ -31,8 +31,8 @@
         intro: [['hildrun', 'Die ersten Kranken liegen auf dem Stroh. Eine Heilstube mit Betten und Arznei – dann haben sie eine Chance.'], ['hildrun', 'Im Gesundheitsbericht siehst du freie Betten, Arzneivorrat und wie schnell wir heilen.']],
         goals: [{ t: 'Baue eine Heilstube', g: S => [has(S, 'heilstube') ? 1 : 0, 1], hint: 'build:heilstube' }, { t: 'Heile 5 Patienten', g: (S, b) => [Math.min(5, since(S, b, 'cured')), 5], hint: 'panel:gesundheit' }],
         reward: { med: 30, herb: 40 }, onEnd: S => { S.pop.i += 3; } },
-      { id: '1c', name: 'Rattenflut', type: 'Wellenangriff überstehen',
-        intro: [['veit', 'Kundschafter melden einen Schwarm aus dem Westen! Pestratten, Hunderte. Unsere Wachtürme müssen halten.'], ['veit', 'Baue einen weiteren Wachturm nahe dem Tor. Feinde kommen nur über die markierten Pfade – das Tor ist ihr Ziel.']],
+      { id: '1c', name: 'Kriecherflut', type: 'Wellenangriff überstehen',
+        intro: [['veit', 'Kundschafter melden einen Schwarm aus dem Westen! Nebelkriecher, Hunderte. Unsere Wachtürme müssen halten.'], ['veit', 'Baue einen weiteren Wachturm nahe dem Tor. Feinde kommen nur über die markierten Pfade – das Tor ist ihr Ziel.']],
         onStart: S => { S.waves.next = S.time + 120; S.waves.warned = false; },
         goals: [{ t: 'Baue einen weiteren Wachturm', g: S => [Math.min(3, S.city.b.filter(b => b.t === 'turm_pfeil').length), 3], hint: 'build:turm_pfeil' }, { t: 'Wehre die erste Welle ab', g: (S, b) => [Math.min(1, since(S, b, 'waves')), 1] }],
         reward: { coin: 150, iron: 60 }, unlockHero: 'mira' },
@@ -57,10 +57,10 @@
         intro: [['hildrun', 'Mit den Neuen reichen Brot und Wasser nicht. Sorge dafür, dass Nahrung und Wasser drei Minuten lang mehr werden als verbraucht.']],
         goals: [{ t: 'Nahrung und Wasser 3 Minuten im Plus', g: S => [Math.min(180, Math.floor(S.campaign.stable || 0)), 180], hint: 'panel:wirtschaft' }, { t: 'Erreiche 30 Bewohner', g: S => [Math.min(30, PW.Econ.popTotal(S.pop)), 30] }],
         reward: { food: 200, water: 200, coin: 100 } },
-      { id: '2d', name: 'Die Fäulnismutter', type: 'Bosskampf',
-        intro: [['jorin', 'Etwas Großes kriecht aus dem Moor. Die Ratten fliehen vor ihm – zu uns.'], ['anselm', 'Die Fäulnismutter! Ihr Atem heilt andere Seuchenwesen. Tötet sie zuerst – Ballisten und Heldenfähigkeiten!']],
+      { id: '2d', name: 'Die Moormutter', type: 'Bosskampf',
+        intro: [['jorin', 'Etwas Großes kriecht aus dem Moor. Die Kriecher fliehen vor ihm – zu uns.'], ['anselm', 'Die Moormutter! Ihr Atem heilt andere Nebelwesen. Tötet sie zuerst – Ballisten und Heldenfähigkeiten!']],
         onStart: S => { S.waves.next = S.time + 150; S.waves.warned = false; S.campaign.forceBoss = 'faeulnismutter'; },
-        goals: [{ t: 'Besiege die Fäulnismutter', g: S => [st(S, 'boss_faeulnismutter') ? 1 : 0, 1] }],
+        goals: [{ t: 'Besiege die Moormutter', g: S => [st(S, 'boss_faeulnismutter') ? 1 : 0, 1] }],
         reward: { coin: 300, med: 50, know: 120 } }
     ] },
     { id: 3, name: 'Zwischen Bannern', env: 'Wälder', missions: [
@@ -100,7 +100,7 @@
         goals: [{ t: 'Nimm die Eisenfeste ein', g: S => [flag(S, 'ch4_feste') ? 1 : 0, 1], hint: 'tab:welt' }],
         reward: { coin: 500, iron: 200, know: 200 } }
     ] },
-    { id: 5, name: 'Der Schwarmfürst', env: 'Verfallene Stadt', missions: [
+    { id: 5, name: 'Der Nebelkoloss', env: 'Verfallene Stadt', missions: [
       { id: '5a', name: 'Das Heilmittel', type: 'Heilmittel erforschen',
         intro: [['anselm', 'Die Graupest hat eine Quelle: ein Nest unter der verfallenen Stadt. Aber zuerst brauchen wir das Heilmittel – sonst sterben wir an seinem Atem.']],
         goals: [{ t: 'Erforsche „Das Heilmittel“', g: S => [S.research.done.h8 ? 1 : 0, 1], hint: 'tab:forschung' }],
@@ -116,7 +116,7 @@
       { id: '5d', name: 'Die Seuchenquelle', type: 'Finale',
         intro: [['fuerst', 'Ihr kleinen Feuer in der Nacht … Ich bin der Schwarm. Ich bin jedes Fieber.'], ['hildrun', 'Dann löschen wir dich aus. Für Aschental. Für alle, die wir nicht retten konnten.']],
         onStart: S => K.source(S),
-        goals: [{ t: 'Besiege den Schwarmfürsten an der Seuchenquelle', g: S => [flag(S, 'ch5_quelle') ? 1 : 0, 1], hint: 'tab:welt' }],
+        goals: [{ t: 'Besiege den Nebelkoloss an der Seuchenquelle', g: S => [flag(S, 'ch5_quelle') ? 1 : 0, 1], hint: 'tab:welt' }],
         reward: { coin: 1000, know: 500 } }
     ] }
   ];

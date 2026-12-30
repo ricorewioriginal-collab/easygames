@@ -20,10 +20,12 @@
     el.setPointerCapture && el.setPointerCapture(e.pointerId);
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button, t: e.pointerType });
     if (h.wake) h.wake();
+    if (h.fuss && h.fuss() && e.pointerType !== 'mouse' && !I.kn && e.clientX < root.innerWidth * .62) { I.kn = { id: e.pointerId, x: e.clientX, y: e.clientY }; ptrs.delete(e.pointerId); I.knT = performance.now(); I.knM = false; return; }
     if (ptrs.size === 1) { start = { x: e.clientX, y: e.clientY, t: performance.now(), b: e.button }; moved = false; }
     if (ptrs.size === 2) { const [a, b] = Array.from(ptrs.values()); pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; moved = true; }
   }
   function move(e) {
+    if (I.kn && I.kn.id === e.pointerId) { if (Math.hypot(e.clientX - I.kn.x, e.clientY - I.kn.y) > 7) I.knM = true; if (I.knM) h.knauf(I.kn.x, I.kn.y, e.clientX, e.clientY); return; }
     const p = ptrs.get(e.pointerId);
     if (!p) { if (e.pointerType === 'mouse' && h.hover) h.hover(e.clientX, e.clientY); return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
@@ -32,6 +34,7 @@
       if (!moved) return;
       if (start.b === 2 || start.b === 1) PW.R.rotate(-dx * 0.006 * sens(), dy * 0.004 * sens());
       else if (h.drag && h.drag(e.clientX, e.clientY)) { /* Geistbild ziehen */ }
+      else if (h.fuss && h.fuss()) PW.R.rotate(-dx * 0.006 * sens(), 0);
       else PW.R.pan(dx * sens(), dy * sens());
       if (p.t === 'mouse' && h.hover) h.hover(e.clientX, e.clientY);
     } else if (ptrs.size === 2 && pinch) {
@@ -44,6 +47,7 @@
     }
   }
   function up(e) {
+    if (I.kn && I.kn.id === e.pointerId) { I.kn = null; h.knauf(null); if (!I.knM && h.tap) h.tap(e.clientX, e.clientY, false, e.pointerType); return; }
     const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
     if (ptrs.size < 2) pinch = null;
     if (!p) return;
@@ -61,11 +65,13 @@
   }
   // Dauernd gehaltene Tasten: Kamera
   I.update = function (dt) {
+    if (h && h.fuss && !I.kn) { const w = PW.Welt.stick; w.x = w.y = 0; }
     if (!h || (h.blocked && h.blocked())) return;
     const k = I.keys || {}, H = I.held, s = 520 * dt * sens();
     let px = 0, py = 0;
     if (H[k.up] || H.ArrowUp) py += s; if (H[k.down] || H.ArrowDown) py -= s;
     if (H[k.left] || H.ArrowLeft) px += s; if (H[k.right] || H.ArrowRight) px -= s;
+    if (h.fuss && h.fuss()) { if (!I.kn) { const w = PW.Welt.stick, l = Math.hypot(px, py) || 1; w.x = -px / l; w.y = -py / l; } if (H.Comma) PW.R.rotate(1.6 * dt, 0); if (H.Period) PW.R.rotate(-1.6 * dt, 0); if (H.Minus) PW.R.zoom(1 + 1.2 * dt); if (H.Equal) PW.R.zoom(1 - 1.2 * dt); return; }
     if (px || py) PW.R.pan(px, py);
     if (H[k.rotL]) PW.R.rotate(1.6 * dt, 0); if (H[k.rotR]) PW.R.rotate(-1.6 * dt, 0);
     if (H.Minus || H.NumpadSubtract) PW.R.zoom(1 + 1.2 * dt); if (H.Equal || H.NumpadAdd || H.BracketRight) PW.R.zoom(1 - 1.2 * dt);

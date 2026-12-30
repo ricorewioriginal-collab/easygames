@@ -1,0 +1,16 @@
+// Spielkarte aus der echten Spielgrafik: node tools/fabelkick/make-karte.cjs <Adresse des Repos, z. B. http://localhost:8080> [ausgabe.jpg]
+const { chromium } = require('playwright'); const [, , basis = 'http://localhost:8080', aus = 'fabelkick/card.jpg'] = process.argv;
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 512, height: 512 }, deviceScaleFactor: 2 }); p.on('pageerror', e => console.log(e.stack));
+  await p.goto(basis + '/fabelkick/index.html'); await p.waitForFunction(() => window.fabelkick, { timeout: 90000 });
+  await p.evaluate(async () => {
+    const f = fabelkick, w = f.welt; f.halt = true; FK.settings.gfx = 'hoch'; w.setGuete('hoch'); w.auto.f = 1; w.groesse(); f.sel.home = 'drachen'; f.sel.away = 'orks'; await w.bauen(FK.arenaById('vulkan'), 'stadion', [FK.teamById('orks'), FK.teamById('drachen')], () => {});
+    const B = f.buehne; await B.neu(); const h = B.f.home, a = B.f.away; a.F.root.position.set(0.3, 0, 0.35); a.F.root.rotation.y = -0.3; h.F.root.position.set(-1.12, 0, -0.35); h.F.root.rotation.y = 0.5; a.b.spiel('volley', { fade: 0 }); h.b.spiel('protest', { fade: 0 }); for (let i = 0; i < 12; i++) a.b.schrittweise(0.03, 0, null); for (let i = 0; i < 6; i++) h.b.schrittweise(0.05, 0, null);
+    const c = w.cam; c.position.set(0.1, 0.6, 4.75); c.lookAt(-0.2, 1.08, 0); c.fov = 35; c.updateProjectionMatrix(); w.fokus(0, 0); w.jubel.value.set(1, 1);
+    a.F.root.updateMatrixWorld(true); const z = a.F.bones.reduce((m, q) => { const e = q.matrixWorld.elements; return e[14] > m[2] ? [e[12], e[13], e[14]] : m; }, [0, 0, -9]);
+    const F = ['#ff3a00', '#ff8a10', '#ffd040']; const o = [z[0] - 0.35, z[1] - 0.05, z[2] + 0.35]; for (let i = 0; i < 150; i++) { const t = Math.random(); w.funke(o[0] + t * 1.0 + (Math.random() - 0.5) * 0.25, o[1] - t * 0.35 + (Math.random() - 0.5) * 0.25, o[2] - t * 0.9, 0, 0.3, 0, F[i % 3], 0.24 * (1 - t * 0.6), 3, 0, 0); } for (let i = 0; i < 60; i++) w.funke((Math.random() - 0.5) * 4, Math.random() * 3, Math.random() * 1.5 - 1, 0, 0, 0, F[i % 3], 0.03 + Math.random() * 0.05, 3, 0, 0);
+    const { ballBau } = await import('./js/welt.js'); const k = ballBau(); const m = k.isObject3D ? k : k.mesh; m.position.set(...o); m.scale.setScalar(1.25); w.szene.add(m); w.schritt(0.03);
+    document.querySelectorAll('.screen,#schleier,#wisch').forEach(e => { e.style.display = 'none'; }); const d = document.createElement('div'); d.innerHTML = '<div style="position:fixed;inset:0;background:linear-gradient(0deg,rgba(11,16,32,.92) 4%,rgba(11,16,32,.55) 24%,transparent 42%)"></div><div style="position:fixed;left:0;right:0;bottom:22px;text-align:center;font:800 italic 112px/.84 \'FK Display\';text-transform:uppercase;letter-spacing:-.01em;color:#f3f1ea;text-shadow:0 5px 0 #0b1020">Fabel<span style="color:#ff7a1a">kick</span></div>'; document.body.append(d); w.zeichnen(); await new Promise(r => requestAnimationFrame(r)); w.zeichnen();
+  });
+  await p.screenshot({ path: '/tmp/karte.png' }); await b.close(); require('child_process').execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', '/tmp/karte.png', '-vf', 'scale=512:512:flags=lanczos', '-q:v', '3', aus]);
+})();

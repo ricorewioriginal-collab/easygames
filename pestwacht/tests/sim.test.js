@@ -40,8 +40,8 @@ test('Rekrutierung: Kaserne bildet Spießträger aus', () => {
   assert.equal(S.troops.spear, n0 + 5);
 });
 
-test('Helden: 12 Helden, Erfahrung bringt Stufen und Talentpunkte', () => {
-  assert.equal(PW.HEROES.length, 12);
+test('Helden: 20 Helden, Erfahrung bringt Stufen und Talentpunkte', () => {
+  assert.equal(PW.HEROES.length, 20);
   const S = game('helden'), id = Object.keys(S.heroes)[0];
   assert.ok(id, 'zu Beginn ist mindestens ein Held da');
   const h = S.heroes[id], lv = h.lv, sp = h.sp;

@@ -6,20 +6,23 @@ export function createFX({ T, scene, emit, audio, sndOn }) {
   const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; };
 
   /* ---------- Schwertspur: Band aus den letzten Positionen von Klingenwurzel und -spitze ---------- */
-  const TN = 16, tPos = new Float32Array(TN * 2 * 3), tAl = new Float32Array(TN * 2);
+  const TN = 48, HN = 13, tPos = new Float32Array(TN * 2 * 3), tAl = new Float32Array(TN * 2);
   const tGeo = new T.BufferGeometry(); tGeo.setAttribute('position', new T.BufferAttribute(tPos, 3)); tGeo.setAttribute('al', new T.BufferAttribute(tAl, 1));
   { const idx = []; for (let i = 0; i < TN - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } tGeo.setIndex(idx); }
   const tMat = new T.ShaderMaterial({ uniforms: { col: { value: new T.Color(0xbfe4ff) }, op: { value: 0 } }, ...ADD,
     vertexShader: 'attribute float al;varying float va;void main(){va=al;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'uniform vec3 col;uniform float op;varying float va;void main(){gl_FragColor=vec4(col*(.85+va*.7),va*va*op*.62);}' });
+    fragmentShader: 'uniform vec3 col;uniform float op;varying float va;void main(){gl_FragColor=vec4(col*(.85+va*.7),va*va*op*.8);}' });
   const trailM = new T.Mesh(tGeo, tMat); trailM.frustumCulled = false; trailM.renderOrder = 4; trailM.visible = false; add(trailM);
   const hist = []; let tOn = false, tFade = 0; const vA = new T.Vector3(), vB = new T.Vector3();
   function trail(sword, active, col, dt) {
     if (active && sword && sword.visible) { sword.updateWorldMatrix(true, false); vA.set(0, .28, 0); vB.set(0, 1.02, 0); sword.localToWorld(vA); sword.localToWorld(vB);
-      hist.unshift([vA.x, vA.y, vA.z, vB.x, vB.y, vB.z]); if (hist.length > TN) hist.length = TN; if (!tOn) { tOn = true; tMat.uniforms.col.value.setHex(col || 0xbfe4ff); } tFade = 1; }
+      hist.unshift([vA.x, vA.y, vA.z, vB.x, vB.y, vB.z]); if (hist.length > HN) hist.length = HN; if (!tOn) { tOn = true; tMat.uniforms.col.value.setHex(col || 0xbfe4ff); } tFade = 1; }
     else if (tOn) { tFade -= dt * 7; if (hist.length > 1) hist.pop(); if (tFade <= 0 || hist.length < 2) { tOn = false; hist.length = 0; } }
     trailM.visible = tOn && hist.length > 1; if (!trailM.visible) return;
-    for (let i = 0; i < TN; i++) { const h = hist[Math.min(i, hist.length - 1)], o = i * 6; tPos.set(h, o); const a = Math.max(0, 1 - i / (hist.length - 1 || 1)); tAl[i * 2] = a * .35; tAl[i * 2 + 1] = a; }
+    const L = hist.length - 1;   // weiche Kurve (Catmull-Rom) durch die Stützstellen: kein eckiger Fächer bei schnellen Hieben
+    for (let i = 0; i < TN; i++) { const u = i / (TN - 1) * L, k = Math.min(L - 1, u | 0), t = u - k, a0 = hist[Math.max(0, k - 1)], a1 = hist[k], a2 = hist[k + 1], a3 = hist[Math.min(L, k + 2)], o = i * 6;
+      for (let c = 0; c < 6; c++) tPos[o + c] = .5 * (2 * a1[c] + (a2[c] - a0[c]) * t + (2 * a0[c] - 5 * a1[c] + 4 * a2[c] - a3[c]) * t * t + (3 * a1[c] - a0[c] - 3 * a2[c] + a3[c]) * t * t * t);
+      const a = 1 - i / (TN - 1); tAl[i * 2] = 0; tAl[i * 2 + 1] = a; }
     tGeo.attributes.position.needsUpdate = true; tGeo.attributes.al.needsUpdate = true; tMat.uniforms.op.value = Math.max(0, tFade) * .95; tGeo.computeBoundingSphere();
   }
 
@@ -28,7 +31,7 @@ export function createFX({ T, scene, emit, audio, sndOn }) {
     x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 4; i++) { x.save(); x.translate(64, 64); x.rotate(i * Math.PI / 4); x.beginPath(); x.moveTo(-64, 0); x.lineTo(0, -3.5 + (i % 2)); x.lineTo(64, 0); x.lineTo(0, 3.5 - (i % 2)); x.fill(); x.restore(); } });
   const flashes = []; for (let i = 0; i < 10; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: starTex, color: 0xffffff, ...ADD })); s.visible = false; s.renderOrder = 6; add(s); flashes.push({ s, t: 0, d: 0, sz: 1 }); }
   let fi = 0;
-  function impact(x, y, z, col, big) { const f = flashes[fi++ % flashes.length]; f.s.material.color.setHex(col || 0xfff0c0); f.s.position.set(x, y, z); f.s.material.rotation = Math.random() * 3; f.t = 0; f.d = big ? .26 : .16; f.sz = big ? 3.4 : 2; f.s.visible = true;
+  function impact(x, y, z, col, big) { const f = flashes[fi++ % flashes.length]; f.s.material.color.setHex(col || 0xfff0c0); f.s.position.set(x, y, z); f.s.material.rotation = Math.random() * 3; f.t = 0; f.d = big ? .26 : .16; f.sz = big ? 2.5 : 1.5; f.s.visible = true;
     emit(x, y, z, col || 0xffe0a0, big ? 22 : 12, big ? 9 : 6, .35, big ? .5 : .35, 9); }
 
   /* ---------- Zauberkreis am Boden ---------- */
@@ -52,7 +55,7 @@ export function createFX({ T, scene, emit, audio, sndOn }) {
   function soul(x, y, z, col) { const o = souls[si++ % souls.length]; o.s.material.color.setHex(col || 0xbfd8ff); o.s.position.set(x, y, z); o.t = 0; o.s.visible = true; impact(x, y, z, col, true); }
 
   function update(dt, camera) {
-    for (const f of flashes) if (f.s.visible) { f.t += dt; const k = f.t / f.d; if (k >= 1) { f.s.visible = false; continue; } const s = f.sz * (.5 + k * .9); f.s.scale.set(s, s, 1); f.s.material.opacity = 1 - k * k; }
+    for (const f of flashes) if (f.s.visible) { f.t += dt; const k = f.t / f.d; if (k >= 1) { f.s.visible = false; continue; } const s = f.sz * (.5 + k * .9); f.s.scale.set(s, s, 1); f.s.material.opacity = (1 - k * k) * .6; }
     for (const c of circs) if (c.m.visible) { c.t += dt; const k = c.t / c.d; if (k >= 1) { c.m.visible = false; continue; } const s = c.r * 2 * (k < .2 ? k / .2 : 1) * (1 + k * .08); c.m.scale.set(s, s, 1); c.m.rotation.z += dt * 1.6; c.m.material.opacity = (k < .2 ? k / .2 : 1 - (k - .2) / .8) * .95; }
     for (const b of beams) if (b.m.visible) { b.t += dt; const k = b.t / b.d; if (k >= 1) { b.m.visible = false; continue; } if (b.f) b.m.position.set(b.f.x, b.y0 + b.h / 2, b.f.z); const w = b.r * (k < .15 ? k / .15 : 1 - (k - .15) * .7); b.m.scale.set(w, b.h * (k < .15 ? k / .15 : 1), w); b.m.rotation.y += dt * 2; b.m.material.opacity = (k < .15 ? 1 : 1 - (k - .15) / .85) * .38; }
     for (const o of souls) if (o.s.visible) { o.t += dt; if (o.t > 1.2) { o.s.visible = false; continue; } o.s.position.y += dt * 2.6; o.s.position.x += Math.sin(o.t * 9) * dt * .6; const s = .9 - o.t * .5; o.s.scale.set(s, s, 1); o.s.material.opacity = 1 - o.t / 1.2; }

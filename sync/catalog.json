@@ -306,32 +306,33 @@
   {
    "id": "pestwacht",
    "title": "Pestwacht – Die letzte Zuflucht",
-   "desc": "Überleben, Aufbau und Eroberung in 3D: Führe die letzte Zuflucht durch das Jahr der Graupest. Baue eine ummauerte Stadt mit 34 Gebäudearten, pflege Kranke gesund, halte 10 Rohstoffe im Gleichgewicht und erforsche drei Wissensbäume. Verteidige dich gegen Seuchenwellen mit 5 Feindarten und 3 Bossen, führe 12 Helden und 6 Truppenarten in beobachtbare Schlachten. Auf der Weltkarte mit Kriegsnebel schickst du Expeditionen los, während 8 Computer-Fraktionen wirtschaften, Bündnisse schließen und Kriege führen. Kampagne in 5 Kapiteln und Freies Spiel, Ereignisse, Tages- und Wochenaufgaben, Erfolge, 3 Speicherplätze mit Export. Touch, Maus, Tastatur und Gamecontroller; Offline-PWA und Google-Spielstand.",
-   "icon": "🏰",
+   "desc": "Überleben, Aufbau und Abenteuer in 3D: Du bist die neue Hüterin oder der neue Hüter der Wachlinde und läufst frei durch die letzte Zuflucht. Baue 34 Gebäudearten, pflege Kranke, fülle Laternen, hilf Bewohnern und schleppe Vorräte. Draußen warten acht Gebiete im Grau mit Rohstoffen, Nestern, Verirrten und Bossen. Deine Taten zählen: Wer Gutes tut, trägt ab der Mitte einen Lichtkranz, wer hart herrscht, zieht eine schwarze Aura hinter sich her. Eine Geschichte in zehn Kapiteln mit vier Enden, dazu eine Kampagne mit 19 Missionen und das Freie Spiel. 20 Helden, Angriffswellen, Heldenkämpfe, Weltkarte mit 8 Computer-Fraktionen, Forschung, Erlasse, Urteile und Erfolge. Touch mit Steuerknüppel, Maus, Tastatur und Gamecontroller; spielbar ohne Internet, Spielstand mit Export und Google-Sicherung.",
+   "icon": "🌳",
    "img": "pestwacht/card.jpg",
-   "bg": "linear-gradient(145deg,#1f1a14,#3c4a30 55%,#e0aa45)",
-   "glow": "rgba(224,170,69,.5)",
+   "bg": "linear-gradient(145deg,#0e1f26,#24483f 55%,#e0a045)",
+   "glow": "rgba(255,176,84,.5)",
    "path": "pestwacht/",
    "modes": {},
    "multiplayer": false,
    "guide": {
-    "anleitung": "Pestwacht – Die letzte Zuflucht ist ein Überlebens-, Aufbau- und Strategiespiel in 3D. Im Jahr der Graupest führst du die letzte ummauerte Zuflucht: Baue Häuser, Brunnen, Felder, Werkstätten, Heilstuben und Türme (34 Gebäudearten, jede mit Stufen), halte 10 Rohstoffe im Gleichgewicht und sorge dafür, dass Kranke gesund werden, bevor sich die Seuche ausbreitet. Im Lazarett untersuchst und behandelst du einzelne Patienten mit dem passenden Mittel, stellst Personal ein und erntest eigene Kräuterbeete. Drei Wissensbäume (Heilkunst, Wirtschaft, Krieg) schalten Verbesserungen frei. In regelmäßigen Abständen greifen Seuchenwellen mit Ratten, Wanderern, Plünderern, Bestien und Krähen an, später auch drei Bosse – Mauer, Tor, Türme, Truppen und Heldenfähigkeiten halten sie auf. 12 Helden steigen auf, lernen Talente und tragen Ausrüstung. Auf der Weltkarte mit Kriegsnebel schickst du Expeditionen zum Erkunden, Sammeln, Kranke retten, Heilen, Handeln und Erobern; Kämpfe kannst du live verfolgen und lenken. Computer-Fraktionen (im Freien Spiel 2 bis 8, Standard 6, in der Kampagne 5) bauen nach denselben Regeln wie du, verhandeln, schließen Bündnisse und führen Kriege untereinander. Die Kampagne erzählt 5 Kapitel, im Freien Spiel stellst du Karte, Fraktionen und Schwierigkeit selbst ein. Dazu kommen Ereignisse, Tages- und Wochenaufgaben und Erfolge. Gespeichert wird automatisch (dazu 3 eigene Plätze, Export und Import als Datei); beim Zurückkehren wird die Zeit dazwischen als Produktion verrechnet, ohne Angriffe.",
+    "anleitung": "Pestwacht – Die letzte Zuflucht verbindet Überleben, Aufbau, Abenteuer und Strategie in 3D. Du bist der neue Hüter der Wachlinde und läufst selbst durch die letzte Zuflucht: arbeiten, mitbauen, Kranke pflegen, Laternen füllen, Bitten erfüllen und Vorräte schleppen. Vor dem Tor liegen acht Gebiete im grauen Nebel mit Rohstoffen, Kisten, Verirrten, Nestern und Bossen. Deine Taten verändern dich: Wer Gutes tut, trägt ab der Mitte der Geschichte einen Lichtkranz, wer hart herrscht, eine schwarze Aura, und beides lässt sich wieder ändern. Zehn Kapitel mit vier Enden erzählen, woher das Grau kommt. In der Übersicht baust du 34 Gebäudearten, hältst 10 Rohstoffe im Gleichgewicht und erforschst drei Wissensbäume. Angriffswellen mit drei Bossen prüfen Mauer, Türme, Truppen und dich selbst. 20 Helden ziehen über den Aschepfad, die Weltkarte teilst du dir mit Computerfraktionen, die nach denselben Regeln spielen. Kampagne mit 19 Missionen oder Freies Spiel. Gespeichert wird automatisch, dazu 3 eigene Plätze mit Export und Import.",
     "steuerung": [
-     "Touch: mit einem Finger die Ansicht verschieben, mit zwei Fingern zoomen und drehen, Gebäude oder Felder antippen. Unten: Bauen, Karte, Zuflucht, Lazarett, Militär, Helden, Forschung, Diplomatie, Aufgaben und Menü.",
-     "Maus: Linksklick wählt, Ziehen verschiebt, rechte Maustaste gedrückt halten dreht, Mausrad zoomt.",
-     "Tastatur (frei belegbar): W A S D oder Pfeile bewegen die Kamera, Q/E drehen, + und − zoomen, Leertaste oder P Pause, 1–3 Tempo, B Bauen, M Weltkarte, R dreht beim Platzieren, Enter bestätigt, U verbessert, Entf reißt ab, F Heldenfähigkeit in der Welle, H Hilfe, Esc zurück oder Menü.",
-     "Gamecontroller: linker Stick bewegt die Kamera, LB/RB drehen, LT/RT zoomen, A bestätigt, B zurück, Y Bauen, Select Weltkarte, Start Pause; das Steuerkreuz springt zwischen den Knöpfen, der rechte Stick ist ein Zeiger."
+     "Touch: Daumen auf die linke Hälfte setzen und ziehen, dort erscheint der Steuerknüppel. Rechts wischen dreht die Kamera, zwei Finger zoomen. Knöpfe rechts: ✔ handeln, Schwerter angreifen (halten zum Wiederholen), » ausweichen, Laterne für den Lichtstoß, 👁 Übersicht.",
+     "Tastatur: W A S D oder Pfeile laufen, E oder Enter handeln, F oder J angreifen, Leertaste oder Umschalt ausweichen, Q oder L Lichtstoß, V Übersicht, C Wesen und Geschichte, P Pause, 1–3 Tempo, B Bauen, M Weltkarte, H Hilfe, Esc zurück oder Menü. Beim Platzieren dreht R, Enter bestätigt.",
+     "Maus: Ziehen dreht die Kamera, das Rad zoomt. In der Übersicht verschiebt Ziehen die Ansicht, die rechte Taste dreht, ein Klick wählt aus.",
+     "Gamecontroller: linker Stick läuft, A handelt, X weicht aus, RB greift an, LB löst den Lichtstoß aus, Y wechselt in die Übersicht, B zurück, Select Weltkarte, Start Pause. Das Steuerkreuz springt zwischen den Knöpfen."
     ],
     "tipps": [
-     "Am Anfang zuerst Wasser, Nahrung und Unterkünfte sichern – erst dann ausbauen.",
-     "Kranke in Heilstuben pflegen und Hygiene hochhalten, sonst steckt die Seuche weitere Bewohner an.",
-     "Schau oft ins Lazarett (🩺): Schwere Fälle (🔥🔥🔥) zuerst untersuchen und behandeln, Gäste mit 🎩 zahlen besonders gut.",
-     "Vor jeder Welle die Mauer und das Tor reparieren und Türme an die Laufwege stellen.",
-     "Gefährliche Fraktionen lassen sich mit Geschenken, Handels- und Nichtangriffsverträgen beruhigen."
+     "Sprich zuerst mit Arnhild und Tilla unter der Linde, dann beginnt die Geschichte.",
+     "Trag am Anfang selbst Holz, Stein und Nahrung zusammen. Das bringt früh mehr als die ersten Werkstätten.",
+     "Nimm in den Flüsterhain volles Öl mit und spare zwei Lichtstöße für den Nebelkoloss auf.",
+     "Zuerst Wasser, Nahrung und Unterkünfte sichern: Brunnen, Bauernhof, Wohnhaus. Halte Nahrung und Wasser immer im Plus – Hunger macht krank.",
+     "Früh einen Kräutergarten, ein Alchemielabor und eine Heilstube bauen. Ohne Arznei gibt es keine Heilung.",
+     "Schau oft ins Lazarett: Schwere Fälle (🔥🔥🔥) zuerst untersuchen und behandeln, Gäste mit 🎩 zahlen besonders gut."
     ]
    },
-   "size": 541539,
-   "files": 28,
+   "size": 19359648,
+   "files": 204,
    "offline": true,
    "cloud": {
     "game": "pestwacht",
@@ -690,8 +691,8 @@
      "Heiltränke gibt es im Laden gegen Rissplitter."
     ]
    },
-   "size": 146216615,
-   "files": 943,
+   "size": 150435613,
+   "files": 945,
    "offline": true,
    "cloud": {
     "game": "zotik2",
@@ -2506,33 +2507,33 @@
   {
    "id": "fabelkick",
    "title": "FABELKICK 3D – Fantasy-Fußball",
-   "desc": "Fußball wie bei den großen Konsolenspielen, aber mit Fabelwesen: Affen, Gorillas, Orks, Elfen, Zwerge, Trolle, Drachenbrut und Yetis spielen 11 gegen 11. Pässe, Steilpässe, Flanken, Kopfbälle, Grätschen, Freistöße, Ecken und Elfmeter, dazu eine Spezialkraft pro Team. Fabel-Pokal, Elfmeterschießen, Training, drei Arenen. Touch, Tastatur und Gamecontroller, auch zu zweit an einem Gerät.",
+   "desc": "Fantasy-Fußball wie auf der Konsole: Affen, Gorillas, Orks, Elfen, Zwerge, Trolle, Drachen und Yetis mit echten Bewegungen. 11 gegen 11 im Stadion oder 4 gegen 4 im Straßenkäfig, Fabelschüsse, Tricks, Fallrückzieher, Fouls, Wiederholungen und Reporter. Fabel-Pokal, Fabel-Liga, Elfmeterschießen und Training. Touch, Tastatur und bis zu vier Controller, miteinander oder gegeneinander.",
    "icon": "⚽",
    "img": "fabelkick/card.jpg",
-   "bg": "linear-gradient(145deg,#1b0f3d,#7c3aed 55%,#ffb21c)",
-   "glow": "rgba(255,190,40,.5)",
+   "bg": "linear-gradient(145deg,#0b1020,#23407a 55%,#ff7a1a)",
+   "glow": "rgba(255,122,26,.5)",
    "path": "fabelkick/",
    "modes": {
     "multi": true
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "FABELKICK 3D ist Fußball wie bei den großen Konsolenspielen, nur mit Fabelwesen. Acht Teams treten 11 gegen 11 an: Urwald-Affen, Silberrücken, Ork-Brecher, Elfenhain, Zwergenhammer, Trollbrücke, Drachenbrut und Frostpranken. Jedes Team hat eigene Werte für Tempo, Schuss, Pass, Abwehr und Torwart und eine Spezialkraft (z. B. Lianen-Sprint, Donnerschuss, Zauberschuss, Steinwall, Eiszeit). Der Kraftbalken füllt sich mit der Zeit, bei Balleroberungen, gewonnenen Zweikämpfen und Schüssen; ist er voll, löst du die Kraft aus. Es gibt Einwürfe, Ecken, Abstöße, Freistöße mit Mauer, Fouls und Elfmeter, Kopfbälle und Paraden. Modi: Anstoß (schnelles Spiel, auch zu zweit gegeneinander oder zusammen), Fabel-Pokal mit Viertelfinale, Halbfinale und Finale, Elfmeterschießen und Training gegen den Torwart. Drei Arenen, vier Schwierigkeitsstufen, Halbzeitlänge 2 bis 6 Minuten. Siege, Tore und Pokale werden lokal gespeichert, optional mit Google auf allen Geräten.",
+    "anleitung": "FABELKICK 3D ist Fantasy-Fußball wie auf der Konsole. Acht Teams treten 11 gegen 11 im Stadion oder 4 gegen 4 im Straßenkäfig an: Urwald-Affen, Silberrücken, Ork-Brecher, Elfenhain, Zwergenhammer, Trollbrücke, Drachenbrut und Frostpranken. Pässe, Zweikämpfe und Tricks füllen die Fabelkraft. Ist sie voll, löst sie in Tornähe den Fabelschuss deines Teams aus. Spielarten: Anstoß, Straße, Pokal, Liga, Elfmeter und Training.",
     "steuerung": [
-     "Controller (Xbox, PlayStation 2 bis 5, Switch, Symbole passen sich an): linker Stick laufen, RT sprinten, LT abschirmen. A Pass, Y Steilpass, X Flanke (halten = stärker), B Schuss (halten = Kraft), LT + B Schlenzer, L3 Haken. Abwehr: A Tackling, B Grätsche, X Druck, LB oder Y wechseln. RB Fabel-Kraft, rechter Stick Kamera drehen/zoomen, R3 Kamera zurück, Steuerkreuz links/rechts Ansicht, hoch/runter Taktik, Select Radar, Start Pause.",
-     "PC: WASD oder Pfeile laufen, Shift sprinten, F abschirmen, Leertaste oder K Pass, L Steilpass, I Flanke, J Schuss, F + J Schlenzer, G Haken. Abwehr: K Tackling, I Pressing, J Grätsche, Q oder L wechseln. E Fabel-Kraft, Z/C Kamera drehen, Mausrad Zoom, V Ansicht, T Taktik, M Radar, Esc oder P Pause.",
-     "Smartphone und Tablet (hoch und quer): Daumen-Stick links (ganz an den Rand = Sprint), rechts vier Tasten: A Pass, B Schuss, X Flanke, Y Steil (halten = stärker); in der Abwehr A Tackling, B Grätsche, X Druck, Y Wechsel. ★ Fabel-Kraft, 🎥 Kamera. Im Hochformat schaut die Kamera längs übers Feld.",
-     "Zu zweit: In der Teamauswahl jedes Gerät (Tastatur/Touch, Controller 1, 2 …) auf HEIM oder GAST stellen. Beide auf einer Seite = zusammen gegen den Computer."
+     "Touch: linker Daumen läuft, ganz nach außen sprintet. A Pass, B Schuss (halten), X Flanke, Y Steilpass, dazu Trick und Fabelkraft. Ohne Ball: A Zweikampf, B Grätsche, X Druck, Y Spieler wechseln.",
+     "PC: WASD oder Pfeile laufen, Umschalt sprintet. K oder Leertaste Pass, J Schuss, I Flanke, L Steilpass, G Trick, E Fabelkraft, F abschirmen, Q wechseln, V Kamera, T Taktik, M Radar, Esc Pause.",
+     "Controller: linker Stick laufen, RT sprinten, LT abschirmen (mit Schuss Schlenzer), A Pass, B Schuss, X Flanke, Y Steilpass, L3 Trick, RB Fabelkraft, LB wechseln, rechter Stick Kamera, Steuerkreuz Ansicht und Taktik, Start Pause.",
+     "Bis zu vier Personen: In der Teamauswahl für jedes Gerät das Team festlegen."
     ],
     "tipps": [
-     "Kurz drücken für flache Schüsse, länger halten für mehr Wucht. Zu lange gehalten fliegt der Ball über die Latte. Mit LT wird daraus ein genauer Schlenzer.",
-     "Steilpässe in den Lauf sind gegen langsame Teams wie Zwerge und Trolle besonders stark.",
-     "Grätsche nie von hinten: Das gibt Freistoß und im Strafraum Elfmeter.",
-     "Beim Elfmeter als Torwart den Stick erst kurz vor dem Schuss in eine Ecke drücken."
+     "Kurz drücken für flache Schüsse, länger halten für mehr Wucht. Ein roter Balken fliegt oft über das Tor.",
+     "Schuss drücken, solange die Flanke in der Luft ist: Kopfball, Volley oder Fallrückzieher.",
+     "Grätsche nie von hinten, das gibt Karten und im Strafraum Elfmeter.",
+     "Beim Elfmeter als Torwart den Stick in die Ecke halten, in die du springen willst."
     ]
    },
-   "size": 263753,
-   "files": 12,
+   "size": 29270567,
+   "files": 81,
    "offline": true,
    "cloud": {
     "game": "fabelkick",

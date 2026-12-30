@@ -32,9 +32,6 @@ Quelle: https://kaylousberg.itch.io/kaykit-medieval-builder-pack · Lizenz: Crea
 ## Sketchfab-Figuren (Ordner `sf/`)
 
 Alle CC-BY 4.0, mit verkleinerten Texturen und vereinfachten Netzen (gltf-transform):
-- `anime.glb` – „Stylized Anime Female Character“ von DevPoly3D
-- `rogue.glb` – „Animated Stylized Character – Rogue Warrior“ von Karthik Naidu
-- `ritter.glb` – „Fantasy Warrior | Free Low-Poly 3D Model“ von Stan
 - `magier.glb` – „Stylized Battle Wizard“ von Aartee
 
 Monster (`sf/m_*.glb`, alle CC-BY 4.0, verkleinert):
@@ -111,7 +108,7 @@ Aufbereitet mit `tools/make-zotik-fox.mjs` und `tools/zotik-fox-recolor.py` (nac
 - „KAI – The Little Fox Warrior (Animated)“ von Realidad Aumentada Empezando Desde Cero – https://sketchfab.com/3d-models/kai-the-little-fox-warrior-animated-aa56e447b578470b8d6b1b9587fd29ac – CC BY 4.0
 
 ## Gefährten (`vf/*.glb`)
-Mira, Lyra, Nia, Rovan und Professorium: eigene Figuren nach dem Zotik-Master-Sheet, gebaut mit `tools/zotik-figuren/` (`bau.py`, `leute.py`).
+Mira, Lyra, Nia, Rovan und Professorium: eigene Figuren nach dem Zotik-Master-Sheet, Kael, Toren, Mirael, Eryn und Aera im gleichen Stil, gebaut mit `tools/zotik-figuren/` (`bau.py`, `leute.py`, `gaeste.py`).
 Dorfbewohner und Gäste (`vk_*.glb`): gleicher Baukasten (`volk.py`), im Spiel je Person eingefärbt.
 Grundkörper und Skelett: Quaternius „Universal Base Characters“ (CC0, `figuren/mann.glb`, `figuren/frau.glb`); Kleidung, Haare, Waffen und Texturen selbst gebaut.
 

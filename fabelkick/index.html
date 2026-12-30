@@ -19,197 +19,62 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>FABELKICK 3D – Fantasy-Fußball</title>
-<meta name="description" content="FABELKICK 3D – Fantasy-Fußball in 3D: Affen, Gorillas, Orks, Elfen, Zwerge, Trolle, Drachenbrut und Yetis spielen 11 gegen 11. Pokal, Elfmeterschießen, Training, Spezialkräfte. Touch, Tastatur und Gamecontroller, auch zu zweit.">
-<meta name="theme-color" content="#070b18">
-<link rel="stylesheet" href="./style.css?v=2">
+<meta name="description" content="FABELKICK 3D – Fantasy-Fußball mit echten Bewegungen: Affen, Gorillas, Orks, Elfen, Zwerge, Trolle, Drachen und Yetis spielen 11 gegen 11 im Stadion oder 4 gegen 4 im Straßenkäfig. Pokal, Liga, Elfmeterschießen, Training, Fabelschüsse und Wiederholungen. Touch, Tastatur und Gamecontroller, auch mit bis zu vier Spielern.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="./style.css?v=3">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body data-screen="boot">
 <canvas id="gl" aria-hidden="true"></canvas>
-<div id="fade"></div>
+<div id="schleier"></div><div id="wisch"><i></i><i></i><i></i></div>
 
-<!-- Ladescreen -->
-<section id="boot" class="screen on">
-  <div class="boot-bg"></div>
-  <div class="boot-center">
-    <div class="logo"><span class="logo-a">FABEL</span><span class="logo-b">KICK</span><em>3D</em></div>
-    <div class="logo-sub">Fantasy-Fußball</div>
-    <div class="load"><i id="loadBar"></i></div>
-    <div id="loadText" class="load-text">Stadion wird aufgebaut …</div>
-  </div>
-  <div class="boot-tip"><b>TIPP</b><span id="bootTip"></span></div>
-</section>
+<section id="boot" class="screen on"><div class="marke gross"><b>Fabel</b><b>kick</b></div><p id="bootText" role="status">Die Mannschaften ziehen sich um</p><div class="balken"><i id="bootBar"></i></div><button id="bootWeiter" class="haupt nav" data-act="start" hidden>Tippen zum Start</button></section>
 
-<!-- Startbildschirm -->
-<section id="press" class="screen">
-  <div class="press-center">
-    <div class="logo big"><span class="logo-a">FABEL</span><span class="logo-b">KICK</span><em>3D</em></div>
-    <div class="logo-sub">Affen · Orks · Elfen · Zwerge · Trolle · Drachen · Yetis</div>
-    <button class="press-btn nav" data-act="start"><span class="pulse">Taste drücken oder tippen</span></button>
-  </div>
-  <div class="legal">Eigenständiges Fantasy-Fußballspiel · easygames</div>
-</section>
+<section id="menu" class="screen"><header class="kopf"><button id="logo" class="marke" aria-label="Fabelkick"><b>Fabel</b><b>kick</b></button><div id="bilanz"></div><button class="rund" id="vollbild" aria-label="Vollbild">⛶</button></header>
+  <nav class="liste">
+    <button class="nav eintrag gross" data-act="quick"><b>Anstoß</b><small>11 gegen 11 im Stadion</small></button>
+    <button class="nav eintrag gross" data-act="street"><b>Straße</b><small>4 gegen 4 im Käfig, mit Bande und Tricks</small></button>
+    <button class="nav eintrag" data-act="cup"><b>Pokal</b><small id="cupInfo"></small></button>
+    <button class="nav eintrag" data-act="liga"><b>Liga</b><small id="ligaInfo"></small></button>
+    <button class="nav eintrag" data-act="pens"><b>Elfmeter</b><small>Schießen und halten</small></button>
+    <button class="nav eintrag" data-act="training"><b>Training</b><small>Allein gegen den Torwart</small></button>
+  </nav>
+  <footer class="fuss"><button class="nav klein" data-act="teams">Teams</button><button class="nav klein" data-act="settings">Einstellungen</button><button class="nav klein" data-act="controls">Steuerung</button><span data-hints></span></footer></section>
 
-<!-- Hauptmenü -->
-<section id="menu" class="screen">
-  <header class="topbar">
-    <div class="logo small"><span class="logo-a">FABEL</span><span class="logo-b">KICK</span><em>3D</em></div>
-    <div class="chips" id="profileChips"></div>
-    <button class="icon" id="fsBtn" aria-label="Vollbild">⛶</button>
-  </header>
-  <div class="tiles">
-    <button class="tile hero nav" data-act="quick" style="--c1:#7c3aed;--c2:#f59e0b">
-      <span class="t-kick">SCHNELLES SPIEL</span><b>ANSTOSS</b><small>11 gegen 11 – wähle dein Fabel-Team, eine Arena und los geht's. Allein, zu zweit oder gegeneinander.</small><span class="t-art">⚽</span>
-    </button>
-    <button class="tile nav" data-act="cup" style="--c1:#b45309;--c2:#fde047"><span class="t-kick">TURNIER</span><b>FABEL-POKAL</b><small id="cupInfo">8 Teams, K.-o.-Runden</small><span class="t-art">🏆</span></button>
-    <button class="tile nav" data-act="pens" style="--c1:#be123c;--c2:#fb7185"><span class="t-kick">NERVENSACHE</span><b>ELFMETER</b><small>Schießen und halten</small><span class="t-art">🥅</span></button>
-    <button class="tile nav" data-act="training" style="--c1:#047857;--c2:#6ee7b7"><span class="t-kick">ÜBEN</span><b>TRAINING</b><small>Gegen den Torwart</small><span class="t-art">🎯</span></button>
-    <button class="tile nav" data-act="teams" style="--c1:#1d4ed8;--c2:#67e8f9"><span class="t-kick">KADER</span><b>TEAMS</b><small>Alle 8 Fabel-Teams</small><span class="t-art">🐒</span></button>
-    <button class="tile nav" data-act="settings" style="--c1:#334155;--c2:#94a3b8"><span class="t-kick">OPTIONEN</span><b>EINSTELLUNGEN</b><small>Spielzeit, Grafik, Ton</small><span class="t-art">⚙️</span></button>
-    <button class="tile nav" data-act="controls" style="--c1:#4c1d95;--c2:#c4b5fd"><span class="t-kick">HILFE</span><b>STEUERUNG</b><small>Touch, PC, Controller</small><span class="t-art">🎮</span></button>
-  </div>
-  <footer class="hints" data-hints></footer>
-</section>
+<section id="select" class="screen"><header class="kopf"><button class="rund nav" data-act="back" aria-label="Zurück">‹</button><h2 id="selTitle"></h2></header>
+  <div class="duell"><div class="nav lr team" data-lr="home" id="cardHome" role="button" tabindex="-1"></div><div class="nav lr team rechts" data-lr="away" id="cardAway" role="button" tabindex="-1"></div></div>
+  <div class="unten"><div id="selOpts" class="optionen"></div><button class="haupt nav" data-act="go" id="goBtn">Anpfiff</button></div></section>
 
-<!-- Team-Auswahl -->
-<section id="select" class="screen">
-  <header class="screen-head"><button class="back nav" data-act="back" aria-label="Zurück">‹</button><h2 id="selTitle">ANSTOSS</h2></header>
-  <div class="sel-wrap">
-    <div class="sel-teams">
-      <div class="team-card nav lr" data-lr="home" id="cardHome"></div>
-      <div class="vs">VS</div>
-      <div class="team-card nav lr" data-lr="away" id="cardAway"></div>
-    </div>
-    <div class="sel-opts" id="selOpts"></div>
-    <button class="go nav" data-act="go" id="goBtn">ANPFIFF</button>
-  </div>
-  <footer class="hints" data-hints></footer>
-</section>
+<section id="cup" class="screen voll"><header class="kopf"><button class="rund nav" data-act="back" aria-label="Zurück">‹</button><h2>Fabel-Pokal</h2></header><div id="bracket" class="baum"></div><div class="reihe"><button class="haupt nav" id="cupPlay" data-act="cupPlay"></button><button class="neben nav" id="cupQuit" data-act="cupQuit">Pokal abbrechen</button></div></section>
+<section id="liga" class="screen voll"><header class="kopf"><button class="rund nav" data-act="back" aria-label="Zurück">‹</button><h2>Fabel-Liga</h2></header><div class="ligawrap"><div id="tabelle"></div><div id="spieltag"></div></div><div class="reihe"><button class="haupt nav" id="ligaPlay" data-act="ligaPlay"></button><button class="neben nav" id="ligaQuit" data-act="ligaQuit">Liga abbrechen</button></div></section>
+<section id="teams" class="screen voll"><header class="kopf"><button class="rund nav" data-act="back" aria-label="Zurück">‹</button><h2>Die acht Teams</h2></header><div id="teamGrid" class="teamliste"></div></section>
+<section id="settings" class="screen voll"><header class="kopf"><button class="rund nav" data-act="back" aria-label="Zurück">‹</button><h2>Einstellungen</h2></header><div class="rolle"><div id="setList" class="optionen spalten"></div><div id="cloudMount"></div></div></section>
+<section id="controls" class="screen voll"><header class="kopf"><button class="rund nav" data-act="back" aria-label="Zurück">‹</button><h2>Steuerung</h2></header><div class="rolle" id="hilfe"></div></section>
+<section id="laden" class="screen"><div class="ladeduell" id="ladeDuell"></div><p id="ladeTipp"></p><div class="balken"><i id="ladeBar"></i></div></section>
 
-<!-- Pokal -->
-<section id="cup" class="screen">
-  <header class="screen-head"><button class="back nav" data-act="back" aria-label="Zurück">‹</button><h2>FABEL-POKAL</h2></header>
-  <div class="bracket" id="bracket"></div>
-  <div class="cup-actions">
-    <button class="go nav" data-act="cupPlay" id="cupPlay">SPIELEN</button>
-    <button class="ghost nav" data-act="cupQuit" id="cupQuit">Pokal beenden</button>
-  </div>
-  <footer class="hints" data-hints></footer>
-</section>
-
-<!-- Teams -->
-<section id="teams" class="screen">
-  <header class="screen-head"><button class="back nav" data-act="back" aria-label="Zurück">‹</button><h2>DIE FABEL-TEAMS</h2></header>
-  <div class="team-grid" id="teamGrid"></div>
-  <footer class="hints" data-hints></footer>
-</section>
-
-<!-- Einstellungen -->
-<section id="settings" class="screen">
-  <header class="screen-head"><button class="back nav" data-act="back" aria-label="Zurück">‹</button><h2>EINSTELLUNGEN</h2></header>
-  <div class="panel-list" id="setList"></div>
-  <div id="cloudMount" class="cloud"></div>
-  <footer class="hints" data-hints></footer>
-</section>
-
-<!-- Steuerung -->
-<section id="controls" class="screen">
-  <header class="screen-head"><button class="back nav" data-act="back" aria-label="Zurück">‹</button><h2>STEUERUNG</h2></header>
-  <div class="ctrl-grid">
-    <div class="ctrl"><h3>🎮 Controller</h3>
-      <p class="sub">Xbox · PlayStation 2–5 (✕ ○ □ △) · Switch (B A Y X) · alle USB- und Bluetooth-Pads</p>
-      <p><b>Linker Stick</b> laufen · <b>RT/R2/ZR</b> sprinten · <b>LT/L2/ZL</b> Ball abschirmen</p>
-      <p><b>A/✕</b> Pass · <b>Y/△</b> Steilpass · <b>X/□</b> Flanke/Lupfer (halten = stärker)</p>
-      <p><b>B/○</b> Schuss (halten = Kraft) · mit <b>LT</b> = Schlenzer · <b>L3</b> Haken</p>
-      <p>Abwehr: <b>A/✕</b> Tackling (halten = Pressing) · <b>B/○</b> Grätsche · <b>X/□</b> Druck · <b>Y/△</b>, <b>LB/L1</b> wechseln</p>
-      <p><b>RB/R1</b> Fabel-Kraft · <b>Rechter Stick</b> Kamera drehen/zoomen · <b>R3</b> Kamera zurück</p>
-      <p><b>✚ ←/→</b> Kamera-Ansicht · <b>✚ ↑/↓</b> Taktik · <b>Select</b> Radar · <b>Start</b> Pause</p></div>
-    <div class="ctrl"><h3>⌨️ Tastatur</h3>
-      <p><b>WASD</b> oder <b>Pfeile</b> laufen · <b>Shift</b> sprinten · <b>F</b> abschirmen</p>
-      <p><b>Leertaste/K</b> Pass · <b>L</b> Steilpass · <b>I</b> Flanke (halten = stärker)</p>
-      <p><b>J</b> Schuss (halten = Kraft) · <b>F + J</b> Schlenzer · <b>G</b> Haken</p>
-      <p>Abwehr: <b>K</b> Tackling · <b>J</b> Grätsche · <b>Q</b> wechseln</p>
-      <p><b>E</b> Fabel-Kraft · <b>Z/C</b> Kamera drehen · <b>Mausrad</b> Zoom · <b>R</b> Kamera zurück</p>
-      <p><b>V</b> Kamera-Ansicht · <b>T</b> Taktik · <b>M</b> Radar · <b>Esc/P</b> Pause</p></div>
-    <div class="ctrl"><h3>📱 Touch (hoch und quer)</h3>
-      <p><b>Linke Seite</b>: Daumen-Stick erscheint, wo du tippst</p>
-      <p><b>Stick ganz an den Rand</b> = Sprint</p>
-      <p>Rechts 4 Tasten: <b>A</b> Pass · <b>B</b> Schuss · <b>X</b> Flanke · <b>Y</b> Steil (halten = stärker)</p>
-      <p>Abwehr: <b>A</b> Tackling · <b>B</b> Grätsche · <b>X</b> Druck · <b>Y</b> Wechsel</p>
-      <p><b>★</b> erscheint, sobald die Fabel-Kraft voll ist · <b>🎥</b> Kamera wechseln</p>
-      <p>Hochformat: Kamera schaut automatisch längs übers Feld</p></div>
-    <div class="ctrl"><h3>✨ Fabel-Kräfte</h3>
-      <p>Jedes Team hat eine eigene Spezialkraft. Der Balken füllt sich mit der Zeit, mit Pässen, Zweikämpfen und Schüssen.</p>
-      <p>Elfmeter: Stick zielt, Schuss halten bestimmt die Kraft. Als Torwart: Stick in die Ecke, in die du springen willst.</p></div>
-  </div>
-  <footer class="hints" data-hints></footer>
-</section>
-
-<!-- Spiel-HUD -->
 <section id="hud" class="screen">
-  <div class="score">
-    <div class="sb-team"><i id="crest0" class="mini-crest"></i><span id="sbName0">AFF</span></div>
-    <div class="sb-score"><span id="sbS0">0</span><span class="sep">:</span><span id="sbS1">0</span></div>
-    <div class="sb-team r"><span id="sbName1">ORK</span><i id="crest1" class="mini-crest"></i></div>
-    <div class="sb-clock"><span id="sbClock">00:00</span><span id="sbHalf">1. HZ</span></div>
-  </div>
-  <div class="power">
-    <div class="pw" id="pw0"><i></i><span></span></div>
-    <div class="pw r" id="pw1"><i></i><span></span></div>
-  </div>
-  <div id="pensRow" class="pens-row"></div>
-  <button id="pauseBtn" class="icon pause-btn" aria-label="Pause">❚❚</button>
-  <button id="camTBtn" class="icon cam-btn" aria-label="Kamera wechseln">🎥</button>
-  <div id="playerCards" class="player-cards"></div>
-  <div id="shotBar" class="shot-bar"><i></i></div>
-  <canvas id="radar" width="200" height="128"></canvas>
-  <div id="hint" class="hint"></div>
-  <div id="banner" class="banner"><b></b><span></span></div>
-  <div id="touch" class="touch">
-    <div id="stickZone"></div>
-    <div id="stickBase"><i id="stickKnob"></i></div>
-    <div class="tbtns">
-      <button data-btn="y" class="tb ty"><b>Y</b><span id="tbY">STEIL</span></button>
-      <button data-btn="x" class="tb tx"><b>X</b><span id="tbX">FLANKE</span></button>
-      <button data-btn="b" class="tb tbb"><b>B</b><span id="tbB">SCHUSS</span></button>
-      <button data-btn="a" class="tb ta"><b>A</b><span id="tbA">PASS</span></button>
-    </div>
-    <button data-btn="rb" class="tb star" id="tbRB">★</button>
-  </div>
+  <div id="tafel"><i id="fa0"></i><b id="n0"></b><strong id="s0">0</strong><strong id="s1">0</strong><b id="n1"></b><i id="fa1"></i><span id="uhr">00:00</span></div>
+  <div id="elfer" class="elfer"></div>
+  <button id="pauseBtn" class="rund" aria-label="Pause">❚❚</button>
+  <div id="karten"></div><canvas id="radar" width="240" height="154" aria-hidden="true"></canvas>
+  <div id="banner"><b></b><span></span></div><div id="trick"><b></b><span></span></div><div id="untertitel" aria-live="polite"></div>
+  <div id="karteBox"><i></i><div><b></b><span></span></div></div>
+  <div id="torBox"><div class="t1"></div><div class="t2"><b></b><span></span></div></div>
+  <div id="fabel"><canvas id="linien"></canvas><div><span></span><b></b></div></div>
+  <div id="vorstellung"></div><div id="wdhZeichen"><i></i>Wiederholung</div><button id="weiterBtn">Überspringen</button><div id="tippBox"></div>
+  <div id="touch"><div id="stickZone"></div><div id="stickBase"><i id="stickKnob"></i></div>
+    <div class="knoepfe"><button data-btn="y" class="tb ty"><b>Y</b><span id="tbY">Steil</span></button><button data-btn="x" class="tb tx"><b>X</b><span id="tbX">Flanke</span></button><button data-btn="b" class="tb tb2"><b>B</b><span id="tbB">Schuss</span></button><button data-btn="a" class="tb ta"><b>A</b><span id="tbA">Pass</span></button></div>
+    <button data-btn="l3" class="tb trk" id="tbL3">Trick</button><button data-btn="rb" class="tb stern" id="tbRB">Fabel&shy;kraft</button></div>
 </section>
+<section id="pause" class="screen decke"><div class="fenster"><h2>Pause</h2><p id="pauseStand"></p><button class="breit nav" data-act="resume">Weiterspielen</button><button class="breit nav lr" data-lr="cam" id="camBtn"></button><button class="breit nav lr" data-lr="taktik" id="taktikBtn"></button><button class="breit nav" data-act="pauseControls">Steuerung</button><button class="breit nav" data-act="restart">Neu starten</button><button class="breit nav" data-act="quit">Zum Hauptmenü</button></div></section>
+<section id="result" class="screen decke"><div class="fenster weit"><div id="resKopf"></div><div id="resStats"></div><div class="reihe" id="resActions"></div></div></section>
 
-<!-- Pause -->
-<section id="pause" class="screen overlay">
-  <div class="modal">
-    <h2>PAUSE</h2>
-    <div id="pauseScore" class="pause-score"></div>
-    <button class="mbtn nav" data-act="resume">Weiterspielen</button>
-    <button class="mbtn nav lr" data-lr="cam" id="camBtn">Kamera: TV</button>
-    <button class="mbtn nav" data-act="pauseControls">Steuerung</button>
-    <button class="mbtn nav" data-act="restart">Neu starten</button>
-    <button class="mbtn nav danger" data-act="quit">Zum Hauptmenü</button>
-  </div>
-</section>
-
-<!-- Ergebnis -->
-<section id="result" class="screen overlay">
-  <div class="modal wide">
-    <div id="resHead" class="res-head"></div>
-    <div id="resScore" class="res-score"></div>
-    <div id="resScorers" class="res-scorers"></div>
-    <div id="resStats" class="res-stats"></div>
-    <div class="res-actions" id="resActions"></div>
-  </div>
-</section>
-
-<script src="../vendor/three-r128.min.js"></script>
-<script src="js/data.js?v=2"></script>
-<script src="js/audio.js?v=2"></script>
-<script src="js/input.js?v=2"></script>
-<script src="js/world.js?v=2"></script>
-<script src="js/match.js?v=2"></script>
-<script src="js/ui.js?v=2"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/audio.js?v=3"></script>
+<script src="js/input.js?v=3"></script>
+<script type="module" src="js/main.js?v=3"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="fabelkick" data-prefix="easygames.fabelkick.v1" data-mount="#cloudMount" data-hint="Mit Google anmelden und Siege, Tore und Pokale auf allen Geräten speichern." defer></script>
-<script src="../gamepad.js" data-pad="info dlg=off hud=off" data-pad-labels="ls=Laufen; rs=Kamera drehen und zoomen; dpad=←/→ Kamera-Ansicht, ↑/↓ Taktik; a=Pass (halten = stärker) / Tackling; b=Schuss (halten = Kraft) / Grätsche; x=Flanke / Druck; y=Steilpass / Spieler wechseln; lb=Spieler wechseln; rb=Fabel-Kraft; lt=Ball abschirmen, mit Schuss = Schlenzer; rt=Sprinten; l3=Haken; r3=Kamera zurücksetzen; select=Radar an/aus; start=Pause" defer></script>
+<script src="../gamepad.js" data-pad="info dlg=off hud=off" data-pad-labels="ls=Laufen; rs=Kamera drehen und zoomen; dpad=←/→ Kamera-Ansicht, ↑/↓ Taktik; a=Pass (halten = weiter) / Zweikampf; b=Schuss (halten = Kraft) / Grätsche; x=Flanke / Druck machen; y=Steilpass / Spieler wechseln; lb=Spieler wechseln; rb=Fabelkraft und Fabelschuss; lt=Ball abschirmen, mit Schuss = Schlenzer; rt=Sprinten; l3=Trick; r3=Kamera zurücksetzen; select=Radar an/aus; start=Pause" defer></script>
 <script src="../egstat.js" defer></script>
 </body>
 </html>
