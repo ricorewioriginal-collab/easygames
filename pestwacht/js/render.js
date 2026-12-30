@@ -172,11 +172,11 @@
     // Wald, Felsen, Ruinen, Gras
     const kinds = [M.pine(0), M.pine(1), M.oak(0), M.oak(1), M.rock(0), M.rock(1), M.dead(0), M.ruin(0)].map(m => minst(m, 260, g, tier > 1)), gr = minst(M.grass(), 420, g);
     const hgt = (x, z) => { const d = Math.max(Math.abs(x - 15) - 17, Math.abs(z - 15) - 18, 0); return -0.05 + Math.min(1, d / 9) * (vnoise(x * 0.13 + 5, z * 0.13) * 2.4 - 0.5); };
-    for (let k = 0; k < (R.low ? 300 : 900); k++) { const x = -32 + rnd() * 94, z = -32 + rnd() * 94, q = rnd(), s = 0.75 + rnd() * 0.7; if (x > -0.5 && x < 30.5 && z > -0.5 && z < 31.5 || nearLane(x, z, 2.4)) continue; const cl = vnoise(x * 0.12, z * 0.12); const i = cl > 0.38 ? (q < 0.4 ? 0 : q < 0.7 ? 1 : q < 0.93 ? 2 : 4) : q < 0.3 ? 2 : q < 0.45 ? 3 : q < 0.7 ? 4 : q < 0.85 ? 5 : q < 0.95 ? 6 : 7; kinds[i].put(mx(x, hgt(x, z), z, rnd() * 6, s * (i < 2 ? 1.25 : 1))); }
+    for (let k = 0; k < (R.low ? 260 : 620); k++) { const x = -32 + rnd() * 94, z = -32 + rnd() * 94, q = rnd(), s = 0.75 + rnd() * 0.7; if (x > -0.5 && x < 30.5 && z > -0.5 && z < 31.5 || nearLane(x, z, 2.4)) continue; const cl = vnoise(x * 0.12, z * 0.12); const i = cl > 0.38 ? (q < 0.4 ? 0 : q < 0.7 ? 1 : q < 0.93 ? 2 : 4) : q < 0.3 ? 2 : q < 0.45 ? 3 : q < 0.7 ? 4 : q < 0.85 ? 5 : q < 0.95 ? 6 : 7; kinds[i].put(mx(x, hgt(x, z), z, rnd() * 6, s * (i < 2 ? 1.25 : 1))); }
     for (let k = 0; k < 420; k++) { const x = -12 + rnd() * 54, z = -10 + rnd() * 54; if (nearLane(x, z, 1.4) || (x > 1 && x < 29 && z > 1 && z < 29)) continue; gr.put(mx(x, hgt(x, z), z, rnd() * 6, 1 + rnd())); }
     kinds.forEach(k => k.flush()); gr.flush();
     // Das Grau: Nebelwolken als Ring um die Zuflucht
-    city.fog = inst(cloudGeo(), 90, MAT.fog); g.add(city.fog); city.clouds = []; for (let k = 0; k < 90; k++) { const a = k / 90 * 6.283 * 3 + rnd() * 0.2, r = 34 + (k % 3) * 9 + rnd() * 5; city.clouds.push([15 + Math.cos(a) * r, 0.4 + rnd() * 1.4, 15 + Math.sin(a) * r, 3.2 + rnd() * 3.2, rnd() * 6]); }
+    city.fog = inst(cloudGeo(), 66, MAT.fog); g.add(city.fog); city.clouds = []; for (let k = 0; k < 66; k++) { const a = k / 66 * 6.283 * 3 + rnd() * 0.2, r = 34 + (k % 3) * 9 + rnd() * 5; city.clouds.push([15 + Math.cos(a) * r, 0.4 + rnd() * 1.4, 15 + Math.sin(a) * r, 3.2 + rnd() * 3.2, rnd() * 6]); }
     city.wall = null; city.wallLv = -1;
     const dK = PW.Mesh.make(); dK.box(0, 0, 0, 1.3, 1.65, 0.16, '#7a5148'); [0.3, 1.2].forEach(y => dK.box(0, y, 0.09, 1.3, 0.14, 0.05, '#4c5763')); [-0.4, 0, 0.4].forEach(x => dK.box(x, 0, 0.09, 0.05, 1.62, 0.03, '#5f4348')); dK.ball(0.45, 0.85, 0.14, 0.08, '#e8b45c');
     const dg = dK.done(); city.doorL = new T.Mesh(dg, MAT.v); city.doorR = new T.Mesh(dg, MAT.v); g.add(city.doorL, city.doorR);

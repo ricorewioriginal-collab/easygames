@@ -13,7 +13,7 @@ const SKIP = new Set(['exit', 'totitle', 'simport', 'sexport', 'sdel', 'keyreset
   p.on('pageerror', e => errs.push('pageerror: ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon|net::ERR|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text()); });
   await p.goto(URL);
-  await p.waitForSelector('#titleNav button', { timeout: 60000 }); await p.evaluate(() => { PW.R.keep = 1; });
+  await p.waitForSelector('#titleNav button', { timeout: 60000 }); await p.evaluate(() => { PW.R.setQuality('niedrig'); PW.R.keep = 1; const f = PW.R.frame; let t = 0, d = 0; PW.R.frame = (S, u, dt) => { d += dt; if (performance.now() - t < 700) return; f(S, u, Math.min(0.1, d)); d = 0; t = performance.now(); }; });   // Software-3D ist langsam: selten zeichnen, Bedienung bleibt flüssig
   let clicks = 0;
   const click = async (sel, wait) => {
     const el = p.locator(sel).first();
