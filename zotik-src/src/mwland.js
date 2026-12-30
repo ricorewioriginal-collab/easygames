@@ -293,7 +293,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       const roof = (x, z, w, d, y, col) => { const r = b.cone(x, y, z, 1, 1.8, col || 0x2a2a30, { lo: 1 }); r.rotation.y = Math.PI / 4; r.scale.set(w * .82, 1.8, d * .82); for (const s of [-1, 1]) { const tip = b.cone(x + s * w * .55, y + .1, z + d * .4, .15, .6, col || 0x2a2a30); tip.rotation.z = -s; } };
       // Gelber Fluss: Lagerfeuer, Zelte am Ufer, Bogenbrücke aus Stein
       A.fire(-40, 12, 1); b.viele('heerzelt', [[-46, 6, .85, .9], [-34, 4, .85, -.6]], (x, z) => { b.box(x, 0, z, 3, 1.4, 2.6, 0xd8ccb0, { solid: 1 }); roof(x, z, 3.4, 3, 1.4, 0xc8bca0); });
-      for (const [x, z, r] of [[-50, 20, .4], [-46, 22, 2.2], [-30, 18, -1]]) { const h = A.creature('reiter', [0x8a5a3a, 0xe8e0d0, 0x3a2a1a][Math.abs(x) % 3], .75); h.children[0] && h.traverse(c => { if (c.isMesh && c.position.y > 1.5) c.visible = false; }); h.position.set(x, b.h(x, z), z); h.rotation.y = r; b.addCol(x, z, .9); }
+      for (const [x, z, r] of [[-50, 20, .4], [-46, 22, 2.2], [-30, 18, -1]]) { const h = A.creature('pferd', [0x8a5a3a, 0xe8e0d0, 0x3a2a1a][Math.abs(x) % 3], .75); h.position.set(x, b.h(x, z), z); h.rotation.y = r; b.addCol(x, z, .9); }
       // Turm der Nachtwache: hoher Wachturm mit Dach, Gong-Gestell
       b.teil('nachtwache', 78, -44, {}, () => { b.box(78, 0, -44, 6, 12, 6, 0x9a948a, { solid: 1, tex: 'stone' }); b.box(78, 12, -44, 7, .6, 7, 0x7a746a); for (const [dx, dz] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) b.box(78 + dx, 12.6, -44 + dz, .4, 2.4, .4, R); roof(78, -44, 7.6, 7.6, 15, 0x2a2a30);
       for (let i = 0; i < 4; i++) b.box(78 + (i % 2 ? 2.2 : -2.2), 13.4, -44, .5, .5, .5, 0xe84a2a, { mat: { e: 0xc02a10, ei: 1.4 }, cast: false }); });
@@ -332,7 +332,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       for (let i = 0; i < 9; i++) { const f = b.sph(-72 + Math.cos(i * 2.1) * 3.5, 1.4 + (i % 3) * .6, -66 + Math.sin(i * 2.1) * 3.5, .09, .09, .09, 0xfff0a0, { mat: { e: 0xffe060, ei: 3 }, cast: false }); A.bob(f, .35, 1.2 + i * .1); }
       b.glow(0xffe8a0, 6, -72, 1.6, -66, .8); b.teil('feenlaterne', -70, -60, {}, () => { b.cyl(-70, 0, -60, .06, 1.6, 0x3a2a1a, { lo: 1 }); b.sph(-70, 1.7, -60, .16, .2, .16, 0xfff0a0, { mat: { e: 0xffe060, ei: 2.6 }, cast: false }); });
       // Nest des Nimmervogels: schwimmendes Nest mit Vogel
-      b.teil('nest', 74, -58, {}, () => { b.tor(74, .45, -58, 2.4, 0x8a6a3a, { rx: Math.PI / 2, d: 1.4 }); b.cyl(74, 0, -58, 2.2, .3, 0x6a4a2a, { solid: 1 }); }); A.creature('vogel', 0xe8d8b0, 1.5).position.set(74, .8, -58);
+      b.teil('nest', 74, -58, {}, () => { b.tor(74, .45, -58, 2.4, 0x8a6a3a, { rx: Math.PI / 2, d: 1.4 }); b.cyl(74, 0, -58, 2.2, .3, 0x6a4a2a, { solid: 1 }); }); A.creature('taube', 0xe8d8b0, 1.4).position.set(74, 1.1, -58);
       // Krokodilsumpf: Schilf und ein alter Wecker im Schlamm
       b.viele('schilf', Array.from({ length: 26 }, (_, i) => [-60 + Math.cos(i * 2.4) * (6 + (i % 4)), 16 + Math.sin(i * 2.4) * (6 + (i % 4)), .9 + (i % 3) * .15, i]), (x, z, i) => b.cyl(x, 0, z, .04, 1.4 + (i % 3) * .4, 0x5a7a3a, { lo: 1, cast: false }));
       b.teil('wecker', -54, 22, { ry: .4, s: 1.3 }, () => b.cyl(-54, .1, 22, .4, .14, 0xd8b040, { mat: { m: .9, r: .3 } })); b.glow(0xffd060, 2, -54, .4, 22, .5);
@@ -574,7 +574,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       H(60, -14, 11, 8, 4.2, 0x8a2a1a, DK, 52, -22, { hs: { teile: ['scheune'] }, kind: 'home', chest: { id: 'sh_ripper', reward: { shards: 30, potions: 1 } } });
       hay(44, -30, 1.1); hay(46, -32, .8); hay(66, -26, 1);
       b.teil('pflug', 44, -14, {}, () => { b.box(44, .5, -14, 2.6, .3, 1.1, 0x5a4030, { tex: 'wood' }); b.box(45.2, .8, -14, .1, .1, 2.2, 0x4a3220); b.cyl(43, .45, -13, .45, .12, 0x3a2a1e, { lo: 1 }); });
-      { const g = A.creature('reiter', 0x6a5a4a, .9); g.position.set(46, b.h(46, -18), -18); g.rotation.y = 1.9; g.children[0].children.forEach((c, k) => { if (k >= 8) c.visible = false; }); b.addCol(46, -18, 1.1); }
+      { const g = A.creature('pferd', 0x6a5a4a, .9); g.position.set(46, b.h(46, -18), -18); g.rotation.y = 1.9; b.addCol(46, -18, 1.1); }
       // Hof Van Tassel: Festhalle, Scheune, Mostpresse, Kürbisacker und Maisfeld (hier versteckt sich der Schulmeister)
       H(-62, -86, 13, 8.5, 4.2, 0xb0623a, SHI, -56, -76, { kind: 'tavern', hs: { teile: ['wohn2'] }, chimney: 1, chest: { id: 'sh_tassel', reward: { shards: 40, potions: 2 } } });
       H(-44, -86, 10, 8, 4.2, 0x8a3a22, DK, -56, -76, { hs: { teile: ['scheune'] }, kind: 'home' });

@@ -7,6 +7,7 @@ import { arealMask, arealHeight, arealCutDepth, arealDress } from './mwareal.js'
 import { WORLDS } from './mwdata.js';
 import { makeLand } from './mwland.js';
 import { createMwFoes } from './mwfoes.js';
+import { createTierfig } from './tierfig.js';
 import { LOOK } from './mwlook.js';
 for (const w of WORLDS) { const q = LOOK[w.id]; if (q) { const a = w.atm; Object.assign(w, q.w); w.atm = Object.assign({}, a, q.w.atm); } }
 export const MW_FIRST = 21, MW_LAST = 36, MW = WORLDS;
@@ -17,7 +18,8 @@ const hex = n => '#' + n.toString(16).padStart(6, '0');
 
 export function createMaerchen(C) {
   const { T, G, PG, M, mk, glow } = C;
-  const FOE = createMwFoes({ T, mk, G, M, glow, mergeStatic: C.mergeStatic, SK: C.TX && C.TX.skin });
+  const FOE0 = createMwFoes({ T, mk, G, M, glow, mergeStatic: C.mergeStatic, SK: C.TX && C.TX.skin }), alt = (k, c, b) => FOE0.has(k) ? FOE0.make(k, c, b) : C.CR().makeKind(k, c, b);
+  const TF = createTierfig({ T, TOUCH: C.TOUCH, glow, ersatz: alt }), FOE = { HOVER: new Set([...FOE0.HOVER, ...TF.FLUG]), has: k => TF.has(k) || FOE0.has(k), alt, make: (k, c, b, p) => TF.make(k, c, b, p) || alt(k, c, b) };   // Tiere als richtige Figuren, der Rest aus Grundformen
   const { LAND } = makeLand({ T, G, M, mk, glow });
   const W = n => WORLDS.find(w => w.n === n);
   const st = id => { const S = C.S(); S.mw = S.mw || {}; let s = S.mw[id]; const w = WORLDS.find(q => q.id === id);
@@ -104,7 +106,7 @@ export function createMaerchen(C) {
       smoke(x, y, z) { let k = 0; C.animObjs.push({ fn(t, dt) { k += dt || .016; if (k > .35) { k = 0; C.emit(x, y, z, 0x9a9aa4, 1, .4, 2.6, .5, -1.2); } } }); },
       fire(x, z, s, up) { const y = cur.h(x, z) + (up ? 1 : 0), fl = mk(G.cone, M(0xff8a2a, { e: 0xff6a10, ei: 2.6 }), x, y + .35 * s, z, .35 * s, .9 * s, .35 * s, false); b.g.add(fl); A.move(fl);
         b.g.add(glow(0xffa040, 3 * s, x, y + .6 * s, z, .7)); let k = 0; C.animObjs.push({ fn(t, dt) { fl.scale.y = .9 * s * (1 + Math.sin(t * 13 + x) * .18); k += dt || .016; if (k > .2) { k = 0; C.emit(x, y + .7 * s, z, 0xffb040, 1, .5, .7, .18, -2.5); } } }); },
-      creature(kind, col, s) { const P = FOE.has(kind) ? FOE.make(kind, col, false) : C.CR().makeKind(kind, col, false); P.root.scale.setScalar(s || 1); b.g.add(P.root); A.move(P.root); return P.root; },
+      creature(kind, col, s) { const P = (kind === 'marionette' && C.sfMon(kind, 0, col)) || FOE.make(kind, col, false, true); P.root.scale.setScalar(s || 1); b.g.add(P.root); A.move(P.root); return P.root; },
       vortex(x, z, r) { const m = mk(new T.RingGeometry(.6, r, 48, 1), new T.MeshBasicMaterial({ color: 0xbfefff, transparent: true, opacity: .22, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending }), x, cur.h(x, z) + .4, z, 1, 1, 1, false);
         m.rotation.x = -Math.PI / 2; b.g.add(m); A.move(m); (cur.vort = cur.vort || []).push(m); C.animObjs.push({ fn(t, dt) { m.rotation.z -= (dt || .016) * 2.6; if (Math.random() < .3 && m.visible) C.emit(x + (Math.random() - .5) * r, cur.h(x, z) + .3, z + (Math.random() - .5) * r, 0xd8f8ff, 1, .6, 1.2, .14, -1); } }); },
       vent(x, z) { b.tor(x, cur.h(x, z) + .15, z, .9, 0xd8c8a8, { rx: Math.PI / 2, d: .25 }); let k = 0; C.animObjs.push({ fn(t, dt) { k += dt || .016; if (k > .12) { k = 0; C.emit(x + (Math.random() - .5) * .6, cur.h(x, z) + .3, z + (Math.random() - .5) * .6, 0xd8f8ff, 1, .3, 1.6, .16, -4); } } }); },
@@ -203,7 +205,7 @@ export function createMaerchen(C) {
   }
   function npcModel(d) {
     if (d.kk && C.kkCast) return C.kkCast(d.kk);   // Hauptfigur als KayKit-Figur (z. B. RiCARDO)
-    if (d.ani) { const [kind, col, sc] = d.ani, P = FOE.has(kind) ? FOE.make(kind, col, false) : C.CR().makeKind(kind, col, false); P.root.scale.setScalar(sc); P.arms = [new T.Group()]; if (!P.legs || P.legs.length < 2) P.legs = [new T.Group(), new T.Group()]; if (!P.head) P.head = new T.Group(); return P; }
+    if (d.ani) { const [kind, col, sc] = d.ani, pu = kind === 'marionette' && C.sfMon(kind, 0, col); if (pu) { pu.root.scale.setScalar(sc * .85); return pu; } const P = FOE.make(kind, col, false, true); P.root.scale.setScalar(sc); P.arms = [new T.Group()]; if (!P.legs || P.legs.length < 2) P.legs = [new T.Group(), new T.Group()]; if (!P.head) P.head = new T.Group(); return P; }
     const W = { bow: { l: 'bow_withString' }, sword: { r: 'sword_1handed' }, staff: { r: 'staff' }, club: { r: 'hammer_B' }, pick: { r: 'hammer_A' } }[d.extra] || {};
     const P = C.folk(d.name, d.v, { pal: 1, ...W, vw: cur && cur.w && cur.w.id, hideX: d.extra === 'tail' ? 'Leg|Cape' : '' }); if (d.extra && !W.r && !W.l) { if (d.extra === 'tail') P.tailCol = d.v.cloth; else extra(P, d.extra, 1); } return P;
   }
@@ -224,7 +226,7 @@ export function createMaerchen(C) {
       case 'tomb': g.add(mk(G.box, M(0x8a8a90, { r: .9 }), 0, .32, 0, .42, .6, .12)); g.add(mk(G.sph0, M(0x8a8a90, { r: .9 }), 0, .62, 0, .22, .12, .06)); g.add(mk(G.box, M(0x30303a), 0, .36, .07, .24, .03, .02, false)); g.add(glow(0xa0c8ff, 2, 0, .5, 0, .7)); break;
       case 'ember': g.add(mk(G.sph, M(0xff6a20, { e: 0xff4010, ei: 2.6 }), 0, .3, 0, .22, .2, .22)); g.add(glow(0xff8a30, 2.4, 0, .4, 0, .9)); break;
       case 'mask': g.add(mk(G.sph, M([0xf0e8d8, 0xd8b040, 0xc8402a, 0x4a6ac8, 0xe8e8f0][i % 5], { r: .4 }), 0, .55, 0, .3, .36, .1)); g.add(mk(G.box, M(0x1a1410), 0, .62, .06, .25, .06, .04, false)); g.add(glow(0xffe08a, 2, 0, .55, 0, .7)); break;
-      case 'market': { if (i % 4 === 0) { const P = FOE.make('reiter', 0x8a5a3a, false); P.root.scale.setScalar(.75); P.body.children.forEach((c, k) => { if (k > 10) c.visible = false; }); g.add(P.root); }
+      case 'market': { if (i % 4 === 0) { const P = FOE.make('pferd', 0x8a5a3a, false); P.root.scale.setScalar(.75); g.add(P.root); }
         else g.add(mk(i % 4 === 1 ? G.box : G.tor, M([0, 0x6a3a1a, 0x4a3a2a, 0x3a2a1a][i % 4], { r: .6 }), 0, .5, 0, .5, .3, .4)); g.add(glow(0xffe08a, 2.2, 0, .9, 0, .6)); break; }
       case 'shield': { const c = [0x2a6a3a, 0xe8e8f0, 0xc83a2a, 0xd8b040, 0x3a5aa8, 0x6a3a8a][i % 6], sh = mk(G.cyl, M(c, { r: .45, m: .3 }), 0, .7, 0, .42, .07, .42); sh.rotation.x = 1.5708; g.add(sh);
         g.add(mk(G.box, M(0xf0e0b0, { m: .6, r: .3 }), 0, .7, .05, .08, .56, .03, false)); g.add(mk(G.box, M(0xf0e0b0, { m: .6, r: .3 }), 0, .78, .05, .44, .08, .03, false)); g.add(glow(0xffe8a0, 2.2, 0, .8, 0, .7)); break; }
@@ -260,15 +262,15 @@ export function createMaerchen(C) {
   function findModel(look) {
     const g = new T.Group();
     if (look === 'hune') { const P = C.folk('Little John', { g: 'm', cloth: 0x3a6a2a, cloth2: 0x5a4030, hair: 0x6a3a1a, skin: 0xe0b090, beard: 1, wide: 1.3, sc: 1.18 }, { pal: 1, r: 'staff' }); g.add(P.root); }
-    else if (look === 'goat') { const P = FOE.make('rothund', 0xf0ece0, false); P.root.scale.setScalar(.6); g.add(P.root); for (const sx of [-1, 1]) { const hn = mk(G.cone, M(0x8a7a5a), sx * .1, .85, .62, .04, .22, .04); hn.rotation.x = -.5; g.add(hn); } for (const lx of [-.14, .14]) for (const lz of [-.25, .3]) g.add(mk(G.sph0, M(0xe8c040, { m: .8 }), lx, .04, lz, .06, .06, .06, false)); }
+    else if (look === 'goat') { const P = FOE.make('ziege', 0xf0ece0, false); g.add(P.root); }
     else if (look === 'pranger') { const P = C.folk('Quasimodo', { g: 'm', cloth: 0x6a5232, cloth2: 0x4a3a28, hair: 0xb04a22, skin: 0xe0b090, wide: 1.35, sc: .92, hood: 1 }, { pal: 1 }); g.add(P.root);   // Pranger: Holzbühne, Pfosten, Querbalken
       g.add(mk(G.box, M(0x6a4a30, { r: .9 }), 0, -.15, 0, 3, .3, 3), mk(G.box, M(0x5a3a24, { r: .9 }), 0, 1, -.35, .22, 2.6, .22), mk(G.box, M(0x5a3a24, { r: .9 }), 0, 1.75, -.2, 1.6, .22, .2)); P.root.position.y = 0; }
     else if (look === 'shadow') { const P = C.folk('Schatten', { g: 'm', cloth: 0x0a0812, cloth2: 0x0a0812, hair: 0x0a0812, skin: 0x14101c, sc: .82, hs: 4 }, { pal: 1 }); g.add(P.root); g.add(glow(0x6a4aff, 3, 0, 1, 0, .5)); }
-    else if (look === 'dormouse') { const P = FOE.make('ratte', 0xb08a6a, false); P.root.scale.setScalar(.45); g.add(P.root); }
+    else if (look === 'dormouse') { const P = FOE.make('siebenschlaefer', 0xb08a6a, false); P.root.scale.setScalar(1.1); g.add(P.root); }
     else if (look === 'puppet') { const P = C.sfMon('marionette', 0, 0xd8a060); g.add(P.root); }
     else if (look === 'magus') { const P = C.sfMon('zauberer', 0, 0x4a2a6a); g.add(P.root); for (let k = 0; k < 3; k++) g.add(mk(G.sph, M(0xd8a040, { m: .9, r: .3 }), .6 + k * .3, .2, .3, .2, .1, .14)); }
-    else if (look === 'catfox') { const F = FOE.make('rothund', 0xc86a2a, false), K = FOE.make('tiger', 0x5a5a62, false); F.root.scale.setScalar(.7); K.root.scale.setScalar(.5); F.root.position.x = -.8; K.root.position.x = .8; g.add(F.root, K.root); }
-    else if (look === 'kaa') { const P = C.CR().makeKind('schlange', 0xb0a040, false); P.root.scale.setScalar(2.2); g.add(P.root); }
+    else if (look === 'catfox') { const F = FOE.make('fuchs', 0xd8702a, false), K = FOE.make('katze', 0x6a6a74, false); K.root.scale.setScalar(.75); F.root.position.x = -.8; K.root.position.x = .8; g.add(F.root, K.root); }
+    else if (look === 'kaa') { const P = FOE.make('schlange', 0xb0a040, false); P.root.scale.setScalar(2.2); g.add(P.root); }
     else if (look === 'crone') { const P = C.folk('Alte', { g: 'f', cloth: 0x3a2a3a, cloth2: 0x2a2a2a, cape: 0x2a1a2a, hair: 0xd0d0d0, sc: .9 }, { pal: 1 }); g.add(P.root); g.add(mk(G.cyl, M(0x8a6a3a), .45, .75, .2, .3, .25, .3)); for (let i = 0; i < 4; i++) g.add(mk(G.sph, M(0xc8202a, { r: .3 }), .35 + (i % 2) * .2, .95, .1 + (i > 1 ? .2 : 0), .1, .1, .1)); }
     else if (look === 'wicht') { const P = C.folk('Schatzmeister', { g: 'm', cloth: 0x3a6aa8, cloth2: 0xe8e0d0, hair: 0x2a2a2a, skin: 0xf0d4b8, hat: 1, sc: .34 }, { pal: 1 }); g.add(P.root); }
     else if (look === 'ichabod') { const P = C.folk('Ichabod Crane', { g: 'm', cloth: 0x2a2a30, cloth2: 0x3a3a22, hair: 0x2a2018, skin: 0xe8c8a8, wide: .75, sc: 1.12, hat: 1 }, { pal: 1 }); g.add(P.root); g.add(mk(G.cyl, M(0xd8b050, { r: 1 }), .7, .5, .1, .45, 1, .45)); }
