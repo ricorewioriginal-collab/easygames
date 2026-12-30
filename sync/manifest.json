@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "9c4c45628722",
- "generated": "2026-12-30T04:30:59+00:00",
- "commit": "1478c253d5bd1605d7e7bf377d7a540a4b0d936c",
+ "version": "c023ea0990c3",
+ "generated": "2026-12-30T04:47:00+00:00",
+ "commit": "418ba681df69bc382213ac34d225f650d37fe8e6",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15683,8 +15683,8 @@
   },
   {
    "p": "games.js",
-   "s": 55622,
-   "h": "e810902ea581896f409abcce097ea5255fd9f964c9c4107d9770ffaaf30c8839"
+   "s": 55634,
+   "h": "0bc8d6a93ea1bdd853f9669022531c2822f7ea8e2052f16218eafc9e018259b2"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -15763,8 +15763,8 @@
   },
   {
    "p": "guides.js",
-   "s": 172773,
-   "h": "aa644e1dfc1637b4d0c646c1a51e1cd93b2d516cb0abbbac885bd60bc4e7d92c"
+   "s": 168277,
+   "h": "6022fe6e7ef3900fd6b270c2e8f739eac9febcf63aac6ba33d5c32c0b3014b25"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -16023,8 +16023,8 @@
   },
   {
    "p": "guides/mimori.json",
-   "s": 15866,
-   "h": "cbce010221a31cc20f664f21edb53361d286a135e781a30b3aa31d2882884a0b"
+   "s": 16917,
+   "h": "d631d6685437e66369facb73a018db8025667386ebf6788db98bcc1a2dc2965e"
   },
   {
    "p": "guides/partyverse.json",
@@ -16742,69 +16742,519 @@
    "h": "8d3c54ea2493b87a40bd61e7f59e677dec0a1aa91f5483a7a595be4e7f24bbc0"
   },
   {
-   "p": "mimori/arcade.css",
-   "s": 6163,
-   "h": "56b5ebeb90140000eb9d1208b8bcddc1c400b057e65965a571a0dc9bf01081da"
+   "p": "mimori/assets/audio/denk.mp3",
+   "s": 360848,
+   "h": "14a83ec80ac9331c8e79010e3a7ef1b2443557a830249d30e829233886c4f86e"
   },
   {
-   "p": "mimori/arcade.js",
-   "s": 18151,
-   "h": "648be7cbd665902773f3b907a88a721ccc44b66a18091911b0aa69d4c364e6c8"
+   "p": "mimori/assets/audio/flitz.mp3",
+   "s": 531427,
+   "h": "c89a04869c4dd2d4d3e1526de50c9dd27357c4b5aa8abf38de3904a402ef18b0"
+  },
+  {
+   "p": "mimori/assets/audio/home.mp3",
+   "s": 517895,
+   "h": "49a83b3751beffef593145d0d9c630d229de8f710cad78e9fe0a5b5f32b3b9dd"
+  },
+  {
+   "p": "mimori/assets/audio/labor.mp3",
+   "s": 251134,
+   "h": "4ae3f21a24de577a1c8aded0924c8ded3eebaaf1122dc4d296ee9c78023dda1d"
+  },
+  {
+   "p": "mimori/assets/audio/nacht.mp3",
+   "s": 349876,
+   "h": "e27a37b0b4ea20f295aa052cf7dcce90279fe691db0b4b7622e6735753f3c883"
+  },
+  {
+   "p": "mimori/assets/audio/party.mp3",
+   "s": 434513,
+   "h": "a2467d783f32db46e04d87b680c05f7b1e20e44ea695fab652b58cb75040718b"
+  },
+  {
+   "p": "mimori/assets/audio/sfx.bin",
+   "s": 460657,
+   "h": "f6f8b8f5e65d94328f6da024aa8191e4c7292b5a114f5cf8f72dc33710b0d992"
+  },
+  {
+   "p": "mimori/assets/audio/spass.mp3",
+   "s": 427564,
+   "h": "4fc41d01d894a8e0945302b5e0ce56c254a0e45900100d2b65a3c3f4b51cf251"
+  },
+  {
+   "p": "mimori/assets/audio/winter.mp3",
+   "s": 274957,
+   "h": "12df01fd1978d81a6416f9ae168b08892bbeb6854df5d4ce50f279585cbc08bd"
+  },
+  {
+   "p": "mimori/assets/detail.webp",
+   "s": 432666,
+   "h": "695b83ef55b04315dc75a1b5d4d59352242efb9556afe711e1c3ec516d252144"
+  },
+  {
+   "p": "mimori/assets/pets/drachi.bin",
+   "s": 500760,
+   "h": "4829a00ee2c20876ccda3f0720e696632ba49143ba29bccb142a0fd7364c9808"
+  },
+  {
+   "p": "mimori/assets/pets/fluffi.bin",
+   "s": 447012,
+   "h": "2871715c3e85e480bc989a870b714813edf5a4d8688eab3e5ce69af83fa8bd82"
+  },
+  {
+   "p": "mimori/assets/pets/foxi.bin",
+   "s": 486400,
+   "h": "5f38b19fcbfbc33daae18392f0dc87a6b5e4fc3c7ad9af924d6e9ba60308da62"
+  },
+  {
+   "p": "mimori/assets/pets/nubbi.bin",
+   "s": 456888,
+   "h": "ab201fdb60079485741d24df8ade3a4b0e86812daf6868ea35ca5cdcee65f382"
+  },
+  {
+   "p": "mimori/assets/props.bin",
+   "s": 4819612,
+   "h": "462e06751f58fb3230befbaa9f45b6f06a15a8cba0ca7c06e9310a170c027618"
+  },
+  {
+   "p": "mimori/assets/rooms/env0d.webp",
+   "s": 2856,
+   "h": "ee71b86367f2a91eaf4b855579c6bd4a188723876b3bc7ce7cd07f909d14382f"
+  },
+  {
+   "p": "mimori/assets/rooms/env0n.webp",
+   "s": 2736,
+   "h": "93105ff7753593534b35869fda05de3650e5f21c0fe0d3a1e5154b30c61b9ab3"
+  },
+  {
+   "p": "mimori/assets/rooms/env10d.webp",
+   "s": 2616,
+   "h": "b937b6eff0385f45cdf59ab18b27f5dc88678dc296b4c1262f5a2eac3c6ff856"
+  },
+  {
+   "p": "mimori/assets/rooms/env10n.webp",
+   "s": 2080,
+   "h": "341856be756796f421ef6662bb18cac8460860cfde3f401576bfbc6f786d292a"
+  },
+  {
+   "p": "mimori/assets/rooms/env11d.webp",
+   "s": 2442,
+   "h": "1cbd74fae552a8f966f3e69d89c69e95b723932e829e2795dd948e12069e82ea"
+  },
+  {
+   "p": "mimori/assets/rooms/env11n.webp",
+   "s": 2014,
+   "h": "80e9e7286cd82b41261c27c82cc84639bf3cf2ed8a8689616a7770e4d1fc4fcb"
+  },
+  {
+   "p": "mimori/assets/rooms/env1d.webp",
+   "s": 2836,
+   "h": "c3295d2ddfd0c78c874c294240047c5f145b2788a4f374322d34b3a77cad53bc"
+  },
+  {
+   "p": "mimori/assets/rooms/env1n.webp",
+   "s": 2754,
+   "h": "1ca4d6e4dc205d4c4c6fdfe10c42b5d5a6a1ec337756002368ede5e8a23e54e1"
+  },
+  {
+   "p": "mimori/assets/rooms/env2d.webp",
+   "s": 2564,
+   "h": "74d0b55c9fa8be2df246258a269713f5400e18b7f9c1723f8f6efdc28d34c3f3"
+  },
+  {
+   "p": "mimori/assets/rooms/env2n.webp",
+   "s": 3044,
+   "h": "bd6a9d474fe6fe0ebae8c47d692dc317590c511e7dea5fb13b5253257741f269"
+  },
+  {
+   "p": "mimori/assets/rooms/env3d.webp",
+   "s": 2968,
+   "h": "e5ffc641bceeac6f0779895c8bfbeca9b8ed52018327f34b1df44d2f88486640"
+  },
+  {
+   "p": "mimori/assets/rooms/env3n.webp",
+   "s": 3352,
+   "h": "32faf489566128aaea5c9499eb5a1aab0384c1a29e8db4751c3c84ae631138f4"
+  },
+  {
+   "p": "mimori/assets/rooms/env4d.webp",
+   "s": 1742,
+   "h": "3c2d69aa9fc1bd6a92925e5f0eaec4a81739695e684f618ba87f75202516fdbd"
+  },
+  {
+   "p": "mimori/assets/rooms/env4n.webp",
+   "s": 1838,
+   "h": "a3361a3264d0b97ecea6762a7aaed1ff88202b7e97daa84f72fa60259a455616"
+  },
+  {
+   "p": "mimori/assets/rooms/env5d.webp",
+   "s": 2648,
+   "h": "23b9a6a86be4ea6e6c4323190e7cae75fb538ff1dd66ec8bf4b48e4c19d167e7"
+  },
+  {
+   "p": "mimori/assets/rooms/env5n.webp",
+   "s": 2638,
+   "h": "d224aee0464578dcf52ada4cc2b7e47df5da21a64c7754cb8d5a53b7f457197d"
+  },
+  {
+   "p": "mimori/assets/rooms/env6d.webp",
+   "s": 2534,
+   "h": "e7a822ea9afce777a8b1b4f855c531d038266e99d344719b58aa378940e04bb3"
+  },
+  {
+   "p": "mimori/assets/rooms/env6n.webp",
+   "s": 2904,
+   "h": "fce3ff069a389ea5983864c2a0af64926001d408476462bf254e92a8ac00ce57"
+  },
+  {
+   "p": "mimori/assets/rooms/env7d.webp",
+   "s": 3050,
+   "h": "f98b3fab605deba082226d8204d9c7cda0590e17b4fedd3021ee0d0e8aa5f6f9"
+  },
+  {
+   "p": "mimori/assets/rooms/env7n.webp",
+   "s": 2518,
+   "h": "86cf575b538c8a0fe8752b85c9ce2f89cfb8c9c4a0326904dfd69c836da760f2"
+  },
+  {
+   "p": "mimori/assets/rooms/env8d.webp",
+   "s": 3082,
+   "h": "f15a6c34f1b26a2d4f1f1cef2ca2b629d27ce0c0632882172229959920cf2d71"
+  },
+  {
+   "p": "mimori/assets/rooms/env8n.webp",
+   "s": 2972,
+   "h": "812e2dacaf4111b884aa40a9fc927cb7e7c0ea34421d0927fcabc0f93c73044d"
+  },
+  {
+   "p": "mimori/assets/rooms/env9d.webp",
+   "s": 820,
+   "h": "2db163c796000e304ebe9eae0487e382e7d46ab1c60da71ca7a46611bb443439"
+  },
+  {
+   "p": "mimori/assets/rooms/env9n.webp",
+   "s": 2066,
+   "h": "c6a2d21742b127680320120b28d53a2d2e5bedf7b0864119bfe2de4670754966"
+  },
+  {
+   "p": "mimori/assets/rooms/room0.bin",
+   "s": 1409860,
+   "h": "648e60a94558bcc6c72af7da699114fadf4c6282a053a50c145c2c81b4ff34de"
+  },
+  {
+   "p": "mimori/assets/rooms/room0d.webp",
+   "s": 117726,
+   "h": "539f2b5a51d59b0de7e85bd1fa871fc7321ced54dbc6dba4baa22b981a5e5be2"
+  },
+  {
+   "p": "mimori/assets/rooms/room0n.webp",
+   "s": 82654,
+   "h": "ee04062b7a5c65313fbd4678de79cc57c3d860cb08a2918ecea7d346a44be61c"
+  },
+  {
+   "p": "mimori/assets/rooms/room1.bin",
+   "s": 786840,
+   "h": "3a7706650930f6c705e3e7a4cc0051eddb3c5234286048822583d8e9ef452686"
+  },
+  {
+   "p": "mimori/assets/rooms/room10.bin",
+   "s": 829152,
+   "h": "b54f4ce5fb806acc2616016becc2a9a2bb6a1bdd1dc1b6fbb4365efcc770270d"
+  },
+  {
+   "p": "mimori/assets/rooms/room10d.webp",
+   "s": 81038,
+   "h": "c840281e7d0ea863eff1a7a536d43a27a0993d467e1091ddf59329ac4fbf4a31"
+  },
+  {
+   "p": "mimori/assets/rooms/room10n.webp",
+   "s": 78838,
+   "h": "f11d53b2a38b184f89e3b0b5466d31d6d724255a3b0fb17096fb24c83bc9bfa5"
+  },
+  {
+   "p": "mimori/assets/rooms/room11.bin",
+   "s": 782604,
+   "h": "3f3c56126a52d23f8fb7ee4155053a84ed592f87a9a253ba2932d172e7a50181"
+  },
+  {
+   "p": "mimori/assets/rooms/room11d.webp",
+   "s": 85494,
+   "h": "ef9f701e73d5037029f139572d9b49aa4a056a14129a39897747844a1d424626"
+  },
+  {
+   "p": "mimori/assets/rooms/room11n.webp",
+   "s": 70002,
+   "h": "e31c51f3e4bacd0bf60dba6e96982aac1dd6464a9ecc0d9619647b869bceace7"
+  },
+  {
+   "p": "mimori/assets/rooms/room1d.webp",
+   "s": 85082,
+   "h": "93adb41ab3a39cb0b98fbd44235d5cfa82e266eb4a021fea29653d54dcee18d9"
+  },
+  {
+   "p": "mimori/assets/rooms/room1n.webp",
+   "s": 70968,
+   "h": "42534c4836897dd22282c0e7a920f3ed3d8cf7baefd149f9683d85469333dd32"
+  },
+  {
+   "p": "mimori/assets/rooms/room2.bin",
+   "s": 821652,
+   "h": "4a7d96b4449c5a0f25a0fb16288daf3d9ea51daf84b987131a8c212acbbf1be7"
+  },
+  {
+   "p": "mimori/assets/rooms/room2d.webp",
+   "s": 84332,
+   "h": "ef42470660b50d98d5e907e6cc7d50f24db00f1cf1c9173127c2109d9dd45364"
+  },
+  {
+   "p": "mimori/assets/rooms/room2n.webp",
+   "s": 79032,
+   "h": "c4ea732e7b4da0c5ade27be6e1a32d6a925144810804444b21937920bfea303d"
+  },
+  {
+   "p": "mimori/assets/rooms/room3.bin",
+   "s": 936980,
+   "h": "aa42e65124b6a604ec455f69158e512283379e9c3c4fa4684a450680e1f30779"
+  },
+  {
+   "p": "mimori/assets/rooms/room3d.webp",
+   "s": 97184,
+   "h": "016c80de8d2bdd4cccfa362f76b4bc44ce9f3c0041387f0a4bf620c7cc70c7e0"
+  },
+  {
+   "p": "mimori/assets/rooms/room3n.webp",
+   "s": 79356,
+   "h": "8d9f3d4be0a7a842376fb5e099d7ed68ca2a02507e410f032384603a6dd100ed"
+  },
+  {
+   "p": "mimori/assets/rooms/room4.bin",
+   "s": 1360608,
+   "h": "c4ad7cd3607ef31cc69e06c2349182a9de91704821fba57487b1fcf22482e03a"
+  },
+  {
+   "p": "mimori/assets/rooms/room4d.webp",
+   "s": 127852,
+   "h": "b84bab7e34ccf6c288513cfe816ffe072725d5db96453532834ea5e820082e55"
+  },
+  {
+   "p": "mimori/assets/rooms/room4n.webp",
+   "s": 95256,
+   "h": "d0104bdcba1f76a76967ae0e9638bf86e3ac69373d6cfb18bdfb0ca21baf9818"
+  },
+  {
+   "p": "mimori/assets/rooms/room5.bin",
+   "s": 904108,
+   "h": "dae370b10d77aa5bd244d212fe1391532bd284f97a8b36e085dc403ac0a1ae3c"
+  },
+  {
+   "p": "mimori/assets/rooms/room5d.webp",
+   "s": 73676,
+   "h": "c231f2d670cb4f5a92c4a54be56984d920eeea16bb5fcea89c89e935c87f6771"
+  },
+  {
+   "p": "mimori/assets/rooms/room5n.webp",
+   "s": 85812,
+   "h": "f6698efba9fa8da9c6af5a0cdfa7a988771a3ecb79ee4ea5526fa4d804b968c9"
+  },
+  {
+   "p": "mimori/assets/rooms/room6.bin",
+   "s": 829868,
+   "h": "fe200f0872353ea3f5c397b4162e3840da6800908cdb55fe85e39ba08f032d2a"
+  },
+  {
+   "p": "mimori/assets/rooms/room6d.webp",
+   "s": 68530,
+   "h": "823f71fb21f78874e1f4681a9dda7820ba7289bdacdf9da98fc13d65e3997755"
+  },
+  {
+   "p": "mimori/assets/rooms/room6n.webp",
+   "s": 92408,
+   "h": "6d7158caf2400a9d5ea7979411f3663950f9632456a6e2c269ed861722a8dc56"
+  },
+  {
+   "p": "mimori/assets/rooms/room7.bin",
+   "s": 648920,
+   "h": "e79863f0a2d530fca6819aa09d453fa2e91a7b2088e88180cd76b2e764c3c488"
+  },
+  {
+   "p": "mimori/assets/rooms/room7d.webp",
+   "s": 86370,
+   "h": "3affda52c60ada515b8e5f1a42197181636631752caebc7e7ac65000499cfaf1"
+  },
+  {
+   "p": "mimori/assets/rooms/room7n.webp",
+   "s": 76410,
+   "h": "3fc4b28fdd1b6079ad3dfe05fb05fa014c9a6ed1499bcd90d8699f5000fb8ac1"
+  },
+  {
+   "p": "mimori/assets/rooms/room8.bin",
+   "s": 1177664,
+   "h": "e05fd8aec6fb0f95b7df4cd56a9aed67ec7d534d442924487a90054485c4ab41"
+  },
+  {
+   "p": "mimori/assets/rooms/room8d.webp",
+   "s": 118718,
+   "h": "6558a71055b9a762cd7e553c0039a453cddb324d21de1195519650ca0d627bd9"
+  },
+  {
+   "p": "mimori/assets/rooms/room8n.webp",
+   "s": 98056,
+   "h": "a78e53d775b98d30fbef057ce5b928e68b7b56ea3d114b491fdfaffa4cdc2efd"
+  },
+  {
+   "p": "mimori/assets/rooms/room9.bin",
+   "s": 1022664,
+   "h": "8777dd32a698b86ec40972d6b03fcdac576a6e609d96655f69025d01cedafaaf"
+  },
+  {
+   "p": "mimori/assets/rooms/room9d.webp",
+   "s": 140396,
+   "h": "f3a942a2e98ba77ca5533c42f6492b8b683c8f583ff2d0c60f58fbfe007a3b6d"
+  },
+  {
+   "p": "mimori/assets/rooms/room9n.webp",
+   "s": 102676,
+   "h": "7cc111239e3232484606a606279f52124ca30c17e4f9d11f4fd52df5a39b6633"
+  },
+  {
+   "p": "mimori/assets/voice/drachi.bin",
+   "s": 815717,
+   "h": "b7a4638ffe8a23ab8ca5a76c9ac9a1890292db059ba05ab1b410fc7c7033eb1d"
+  },
+  {
+   "p": "mimori/assets/voice/fluffi.bin",
+   "s": 761989,
+   "h": "03a8fae2c8d231508a39f1e6a8227f0179237255ebccd05306121b362ebd1926"
+  },
+  {
+   "p": "mimori/assets/voice/foxi.bin",
+   "s": 733788,
+   "h": "19725dbb18e53f2fb92aa621f81314863549ebfc4f9928d8ba9abb3b18eec698"
+  },
+  {
+   "p": "mimori/assets/voice/nubbi.bin",
+   "s": 922740,
+   "h": "6bb4771f89d23ed2236009940a801a61d46c4f30ed23858d624438afb4a33cac"
   },
   {
    "p": "mimori/cover.png",
-   "s": 350945,
-   "h": "39c64bd35c19c73e399ed6ddd0df59cd11a463adcdc279d556df6838a7f7cad0"
+   "s": 986210,
+   "h": "2965ecef0299ea20d85eec8952e86db3b1319ff8d5c87e22c34fcf7b74aba99b"
   },
   {
    "p": "mimori/cover.svg",
-   "s": 7159,
-   "h": "c744e03051efb6d9dd65b0379c6c770234772db0ac99ead46027f1adc0670170"
+   "s": 260619,
+   "h": "2973166e581ada0de58a304b67ce7f2f3ed57eca5765260e14cf05ca3f2fb45d"
   },
   {
    "p": "mimori/fallback.js",
-   "s": 5195,
-   "h": "991612a997eb132fd6440135b17daa1fc54fafb3d1d5763700fb58d96a931d66"
-  },
-  {
-   "p": "mimori/game.js",
-   "s": 44933,
-   "h": "b5c987839e0f5dbebd5ab5d74bd1cd4235187576685500cc9533912f24ce961d"
-  },
-  {
-   "p": "mimori/home.css",
-   "s": 5087,
-   "h": "03d9ab20df11585f91fd2b857b4531e4abf75807af4af57e2523e62fd9af8d50"
+   "s": 7683,
+   "h": "b93e5726c9c874b0c01509500b80441015cd6946aaec627f7e2027b02e27ec7b"
   },
   {
    "p": "mimori/household.js",
-   "s": 7097,
-   "h": "2f581142617251159f605c6d02296592237581877c3c38eef815e4ef86bf7696"
+   "s": 8889,
+   "h": "45707f63442e70a0bb9656ecd7d33b404ff855a6648017fd569aa976fef3e88c"
+  },
+  {
+   "p": "mimori/icon-192.png",
+   "s": 70167,
+   "h": "da50a397fdec170dfbc77fd570d4f82065f00cb2193458bdb327f304ee99cbc8"
+  },
+  {
+   "p": "mimori/icon-512.png",
+   "s": 421022,
+   "h": "2c422519c6aea52c3fbdfcac72d3cddb0990365318f0e7ea65363d46b98e1f94"
   },
   {
    "p": "mimori/icon.svg",
-   "s": 1629,
-   "h": "65c61029901e6eb2e7cb214e9c58db5426feb51a6c82917b6a1e7063f118d8b6"
+   "s": 61647,
+   "h": "9e461646d945a4936ae32228af553b99585b048598fcb3774d336daaa79ec923"
   },
   {
    "p": "mimori/index.html",
-   "s": 35560,
-   "h": "f4d2cd3ac78e4ffd034dc3f2e8cee518c86262d77f36dd0ae3d6118942058a05"
+   "s": 4975,
+   "h": "8cd7679ee27c946169bc2dc7f236b14b30e493913e68adda7651bb105faa0d3a"
+  },
+  {
+   "p": "mimori/js/apps.js",
+   "s": 49149,
+   "h": "4364744b0afbbf9a6b8e433e8f510714bab0f9c180d0131e9b0a012b16ed9418"
+  },
+  {
+   "p": "mimori/js/audio.js",
+   "s": 8160,
+   "h": "b30196259e61dad4b6322ad3dc8141a6945e5d87c517f38381e7b03506269060"
+  },
+  {
+   "p": "mimori/js/engine.js",
+   "s": 9838,
+   "h": "2f56cb9119c6818162a47f363b63809b47fcbda7f6e4efb0700bbf8d0b99a99f"
+  },
+  {
+   "p": "mimori/js/fx.js",
+   "s": 8285,
+   "h": "469e01e247f08d2142be6c4f2a016634adc6fba6650e8afd8679f88965370eb0"
+  },
+  {
+   "p": "mimori/js/game.js",
+   "s": 56224,
+   "h": "52ee4a14808f00f1a189fc37f13834f3f649547295ae5939279d536adc6b562a"
+  },
+  {
+   "p": "mimori/js/live.js",
+   "s": 30404,
+   "h": "fcbf1366a43a0adf5705d37c748035ce6f06d248a9a0478eb057abd094bec0e6"
+  },
+  {
+   "p": "mimori/js/look.js",
+   "s": 1497,
+   "h": "d5d322bb5673dea6baeaf41602f22f1481dcd321b14a64d97ed20b1a518da734"
+  },
+  {
+   "p": "mimori/js/mini.js",
+   "s": 52174,
+   "h": "7b78e4ddd39c1ed5a1d23047ba755b89f408ac0f4fedefd9863d604452a8436c"
+  },
+  {
+   "p": "mimori/js/pet.js",
+   "s": 35672,
+   "h": "4e52e5d983766050d66b636c9acbfca91411a63791cf54a1006ff75f8bf9d928"
+  },
+  {
+   "p": "mimori/js/props.js",
+   "s": 2814,
+   "h": "3fda31fe45d283b31c49717d1dcca91221206ba4917cb1c5e88397b9e2ded0e3"
+  },
+  {
+   "p": "mimori/js/room.js",
+   "s": 12893,
+   "h": "77b9789f05c7897533f8790fbc2af15f75060d50455fbcb4f2d64520bcc954a3"
+  },
+  {
+   "p": "mimori/js/ui.js",
+   "s": 6685,
+   "h": "1749768862cb0833ce42954eb0c6d86e03e2e69d8f900bc441e36f4f5c8cb79a"
+  },
+  {
+   "p": "mimori/js/wear.js",
+   "s": 1947,
+   "h": "0fa73fb7aaac5a087af640d61d9645151fd6aa5807bfb01a17b306cc2127632a"
+  },
+  {
+   "p": "mimori/js/world.js",
+   "s": 18962,
+   "h": "2009bbb14a6a68649c57ee3a267d0d6627206ae8ffa8c60e93db5d127ffd9b0c"
   },
   {
    "p": "mimori/manifest.webmanifest",
-   "s": 677,
-   "h": "47c1dfd88064e64c779f1dbad29c33a2d470f8c0295a2b83d40ed83c80efeaae"
+   "s": 736,
+   "h": "2d9f046cfe38a686410abef14bf40bc1a459e92044eb579aaad0924546d7b357"
   },
   {
    "p": "mimori/model.js",
-   "s": 10886,
-   "h": "03f3934dccf597fdcba45a3bbc1062b1aff82b076761cf7e9e57e82233704182"
-  },
-  {
-   "p": "mimori/polish.css",
-   "s": 6664,
-   "h": "dc2f16296fac53c86aabdb8e6460671f5a83e185b48725ebbd7e4702764de92c"
+   "s": 26070,
+   "h": "6e4f5543182b01c76f2406d535b570dd2a277551b7a56361e6917be20168def2"
   },
   {
    "p": "mimori/radio.js",
@@ -16812,29 +17262,24 @@
    "h": "09310e11465c79889fff957b4281157c295d3db5f5838eb761d7fb087b73db8b"
   },
   {
-   "p": "mimori/rooms3d.js",
-   "s": 8922,
-   "h": "5a3a34e1dd770c2f94e1e6cfe657c5e1385d85585a3ba2ad9347ea332c477f2c"
-  },
-  {
-   "p": "mimori/scene-ui.css",
-   "s": 10474,
-   "h": "3a5bbf22e9a41b780b86e81632ef5fecf303790c1d91972991b7ec7248b43c75"
-  },
-  {
-   "p": "mimori/scene-ui.js",
-   "s": 7333,
-   "h": "46fbbcdbb64a7009114852f8f2f3f65385e8d75eba2bef7c702aa7765133383b"
-  },
-  {
-   "p": "mimori/sound.js",
-   "s": 4530,
-   "h": "186884330521aa284c1a30ed6a20e76a3b96f0a7099961a828a7339ad98a3989"
+   "p": "mimori/style.css",
+   "s": 29464,
+   "h": "9b9b24a08c47e0d6949da17eaa2bddd3b9369b74f60ebc07de098ac20fd16080"
   },
   {
    "p": "mimori/sw.js",
-   "s": 1811,
-   "h": "310074ec48175ad3ae7e04d8c61ba339e6c9d6075689fc5f9b2f10a60edf012c"
+   "s": 4738,
+   "h": "7bb61becff8d6f19295825e71d0ea4f3df64cb65bafa4666174a2ae3e1fcb178"
+  },
+  {
+   "p": "mimori/tiktok.js",
+   "s": 2960,
+   "h": "5bd89ea4a778b1ccbfa8fa08460b8fbd3623cb4d66e40f6e7d20fca25f2fcd64"
+  },
+  {
+   "p": "mimori/vendor/three.module.min.js",
+   "s": 670681,
+   "h": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
   },
   {
    "p": "modes.js",
@@ -29822,6 +30267,16 @@
    "h": "fa1186dca3c7f2481c3bf9dcbb1efbc5c18cb6a339ad482a955a4d6a69dc797c"
   },
   {
+   "p": "shots/tiktok/plapperpfoten-hoch.webp",
+   "s": 85114,
+   "h": "95e6cf5d868e4a2a698fcf463c894268a7954b2c6981ac76598f932b7dcf0e16"
+  },
+  {
+   "p": "shots/tiktok/plapperpfoten-quer.webp",
+   "s": 110948,
+   "h": "7fff556ed5ee0d26785fa5dad7843a602318ec395b57ca7c9358d4f7ff0cdb96"
+  },
+  {
    "p": "shots/tiktok/tausendbanner-hoch.webp",
    "s": 62824,
    "h": "0d2896cb942037fa326e89d1bc98c4192ebb0916b1aa9d9d02d95805c3ee75fd"
@@ -31428,8 +31883,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 248939,
-   "h": "2835f6647797c1da4f8531e25c1cb032a3cc2b55ba7fe7aa0f7deba2f8174b0e"
+   "s": 244379,
+   "h": "a32c434d32cb9e073c9b0ddcd02798b2dd3d273d8dc1a33d216dfbd295171676"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -34538,8 +34993,8 @@
   },
   {
    "p": "thumbs/mimori.webp",
-   "s": 24408,
-   "h": "07e1526e45a86c49b5d7f5ae70ea1a5dcb57b8dfbf4c1c3f282895170891cae9"
+   "s": 60674,
+   "h": "984d2338626b8f2c560b3da2618c2ce03018429639c7b1b702d2062b22598fd1"
   },
   {
    "p": "thumbs/partyverse.webp",
@@ -34624,7 +35079,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2022,
-   "h": "25771daaf0e74d38294572d6707e517de665e2a80ac4bf9f039d45022b1ff5bb"
+   "h": "16a1f980eb045ea266db6004cd4fded04765a913ce313dfdfa91aabec855b4ef"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -34663,8 +35118,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 18206,
-   "h": "51c7b4db176be777da1c9c186c7ccd59138996d0e06f521c673582a1cdf47f2c"
+   "s": 19401,
+   "h": "afd58af0de07e50a8714257ac2244bd74114e69aa45701a9de0dce53d7f624cc"
   },
   {
    "p": "tortenschlacht/card.jpg",

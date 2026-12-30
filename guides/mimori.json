@@ -1,240 +1,377 @@
 {
-  "id": "mimori",
-  "handbuch": [
-    {
-      "t": "Ziel des Spiels",
-      "p": [
-        "Mimori ist ein 3D-Haustier mit klassischer Pflege wie bei einem Tamagotchi. Du kümmerst dich um dein Wesen: füttern, spielen, baden, schlafen legen, aufs Klo bringen, aufräumen und bei Krankheit Medizin geben. Gut gepflegt wächst es über vier Stufen bis zum Sternenwesen.",
-        "In der Spielhalle verdienst du mit fünf Minigames Sterne. Damit kaufst du Accessoires, Zimmerwelten, neue 3D-Räume und Möbel. Bis zu vier Mimoris können zusammen in einem Haushalt leben, Dates haben und heiraten. Es gibt kein Echtgeld, keine Werbung und kein Game Over."
-      ]
-    },
-    {
-      "t": "Die vier Mimori-Arten",
-      "list": [
-        "Fluffi, Nubbi, Foxi und Drachi – jede Art ist eigenständig geformt und hat eine eigene Stimme.",
-        "Vier Fellfarben: Rosa, Mint, Lavendel und Gold („🎨 Nächste Farbe“).",
-        "Drei Erscheinungsvarianten für jede Art: ♂ Männlich, ♀ Weiblich, ⚧ Divers. Sie verändern sichtbare 3D-Details wie Stirn, Augenakzente, Blumen oder einen asymmetrischen Schopf.",
-        "Den Namen änderst du mit „✏️ Name ändern“ (bis 18 Zeichen).",
-        "Fehlt im Android-WebView WebGL, zeigt Mimori eine drehbare, streichelbare 2D-Ersatzfigur – die Pflege funktioniert trotzdem."
-      ]
-    },
-    {
-      "t": "Die Pflegewerte",
-      "p": [
-        "Unter dem Namen stehen fünf Kurzwerte: Freude, Hunger (Sättigung), Energie, Hygiene und Gesundheit. Tippe darauf für Details. Alle Werte laufen auch weiter, wenn die App geschlossen ist (bis zu 14 Tage werden nachgerechnet)."
-      ],
-      "list": [
-        "Sättigung sinkt um 8 pro Stunde, Freude um 4,5, Energie um 5,5 (solange Mimori wach ist).",
-        "Hygiene sinkt um 5 pro Stunde – mit Hinterlassenschaften im Zimmer deutlich schneller.",
-        "Toilettendrang steigt um 24 pro Stunde. Ab etwa 1,5 bis knapp 4 Stunden passiert in unregelmäßigen Abständen ein Unfall: Dann liegt etwas im Zimmer, Hygiene und Freude sinken.",
-        "Gesundheit steigt langsam (+0,3 pro Stunde), solange kein Wert unter 20 liegt. Jeder Wert unter 20 kostet Gesundheit, Dreck im Zimmer ebenfalls. Ab dem 6. Lebenstag wird Mimori langsam empfindlicher. Gesundheit fällt aber nie unter 10.",
-        "Krank wird Mimori, wenn die Gesundheit unter 42 fällt oder der Dreck 3 Stunden liegen bleibt. Kranke Mimoris verlieren schneller Freude."
-      ]
-    },
-    {
-      "t": "Pflege-Aktionen",
-      "list": [
-        "🍓 Füttern: kostet 1 Beere – Sättigung +30, Freude +5, Hygiene −5.",
-        "🪀 Spielen: Freude +25, Energie −15, Sättigung −7. Geht nicht, wenn Mimori zu müde ist (Energie unter 9).",
-        "🫧 Baden: kostet 1 Seife – Hygiene +38, Freude +4.",
-        "🌙 Schlafen: Mimori schläft, bis du es mit demselben Knopf wieder aufweckst.",
-        "💡 Licht aus/an: Nur schlafend und im Dunkeln erholt sich Mimori richtig (+27 Energie pro Stunde, mit Licht nur +1).",
-        "💞 Kuscheln: Freude +14, Gesundheit +3 – mit Schnurren.",
-        "🚽 Toilette: ab 30 % Drang möglich. Setzt den Drang zurück und verschiebt den nächsten Unfall, Freude +4.",
-        "🧹 Aufräumen: entfernt alle Hinterlassenschaften, Hygiene +30, Freude +4. Kostet nichts.",
-        "💊 Medizin: bei Krankheit oder Gesundheit unter 70 – Gesundheit +48, Freude +6, heilt die Krankheit. Kostet nichts. Liegt noch Dreck herum, musst du zusätzlich aufräumen.",
-        "Dazu gibt es 🎵 Tanzen, 🎶 Stimme und 🎁 Überraschung – kleine Animationen ohne Wertveränderung – und Drehknöpfe für die Ansicht."
-      ]
-    },
-    {
-      "t": "Wachstum",
-      "p": [
-        "Jede Pflege-Aktion bringt Erfahrung: Füttern 8, Spielen 10, Baden 7, Kuscheln 4, Toilette 4, Aufräumen 8, Medizin 5, Schlafen legen 3. Minigames bringen bis zu 35 Erfahrung pro Runde."
-      ],
-      "list": [
-        "Wolkenbaby (Baby): zu Beginn.",
-        "Kleines Wesen (Jungtier): ab 35 Erfahrung.",
-        "Mutiger Freund: ab 145 Erfahrung und mindestens einem halben Tag Alter.",
-        "Sternenwesen: ab 390 Erfahrung und mindestens 2 Tagen Alter."
-      ]
-    },
-    {
-      "t": "Oberfläche und Steuerung",
-      "list": [
-        "Alles spielt sich in einem großen 3D-Fenster ab. Ganz oben die Raumleiste mit ‹ und › zum Raumwechsel, darunter die fünf Kurzwerte.",
-        "Unten eine sechsfach geteilte Leiste: Pflege, Werte, Räume, Familie, Radio, Spiele. Antippen öffnet den Bereich im selben Fenster; dasselbe Symbol erneut oder ✕ schließt ihn.",
-        "Die Styling-Leiste führt zu Figur (Art, Fellfarbe, Variante), Kleidung (Accessoires) und Optionen.",
-        "Touch: Mimori mit dem Finger drehen, Knöpfe antippen. PC: mit der Maus drehen und klicken.",
-        "Die blinkende 🔔 Glocke zeigt Hilferufe (Hunger, Dreck, Toilette, Krankheit, Licht an beim Schlafen …). Antippen klappt den Text auf. Einen Piepton dafür schaltest du im ⚙-Menü ein; mit erlaubten Browser-Benachrichtigungen erinnert Mimori dich, solange die Seite läuft."
-      ]
-    },
-    {
-      "t": "Spielhalle",
-      "p": [
-        "Unter „Spiele“ starten die fünf Minigames im selben Fenster. Jede Runde gibt Sterne (Punkte geteilt durch 25, bei Sieg +14, höchstens 65) und Erfahrung (Punkte geteilt durch 40, bei Sieg +12, höchstens 35). Ein Sieg bringt Freude +15, sonst +5, jede Runde kostet 6 Energie. Bestwerte werden gespeichert. Esc führt zurück zur Spielauswahl."
-      ],
-      "list": [
-        "🍓 Beerensturm (34 Sekunden): Korb per Touch oder Pfeil links/rechts bewegen, Früchte fangen, Bomben meiden. 3 Leben. Frucht 15 Punkte, Bonusfrucht 🌟 35, plus Combo-Bonus bis 10. Bombe: −1 Leben, −15 Punkte. Sieg ab 160 Punkten.",
-        "🃏 Zauber-Memory (50 Sekunden): 6 Paare in einem 3×4-Raster finden. Jedes Paar 100 Punkte plus Bonus für wenige Versuche. Sieg, wenn alle Paare gefunden sind.",
-        "🎵 Beat-Party (32 Sekunden): 64 Noten auf 4 Spuren. Auf die vier Touch-Flächen tippen oder D, F, J, K drücken. Genau getroffen 45 Punkte, sonst 25. Sieg ab 27 Treffern.",
-        "☁️ Wolken-Sprint (34 Sekunden): automatischer Lauf. Springen per Touch, Sprung-Knopf, Leertaste oder Pfeil hoch. Sterne +55, Hindernisse kosten ein Leben (3 Leben). Sieg ab 150 Punkten.",
-        "🫧 Blasenlabor (30 Sekunden): helle Seifenblasen antippen (20 Punkte plus Combo-Bonus), roten Schleim meiden (−1 Leben). Sieg mit mindestens 20 Blasen und übrigen Leben."
-      ]
-    },
-    {
-      "t": "Räume, Möbel und Radio",
-      "list": [
-        "12 echte 3D-Räume: Wohnzimmer, Schlafzimmer, Badezimmer, Küche und Garten sind frei, sieben weitere kosten Sterne.",
-        "24 3D-Möbel und Dekorationen kannst du pro Zimmer kaufen und aufstellen.",
-        "Jeder Mimori merkt sich seinen zuletzt gewählten Raum.",
-        "📻 Radio: Im Wohnzimmer steht ein großes 3D-Radio. Antippen (oder unten „Radio“) öffnet 13 Sender mit Fantasienamen, echtem Sendernamen und der Quelle laut.fm. Mit ⏹ schaltest du ab. Radio braucht Internet, alles andere funktioniert offline."
-      ]
-    },
-    {
-      "t": "Familie, Dates und Hochzeit",
-      "list": [
-        "Unter 🏠 Familie legst du bis zu vier Mimoris an (Name, Art, Aussehen). Jeder hat eigene Pflegewerte, Gesundheit, Fellfarbe und Inventar. Die Familienkarten wechseln den aktiven Mimori.",
-        "Schnellpflege für alle: 🍓 Alle füttern, 🫧 Alle baden, 🧹 Alle säubern, 💊 Alle heilen, 💗 Alle kuscheln, 🚽 Alle aufs Klo. Es werden nur die versorgt, bei denen die Aktion gerade möglich ist.",
-        "Date: Partner auswählen und „💗 Verabreden“ drücken – jede Beziehung wächst um 35 Herzen (höchstens 100).",
-        "Hochzeit: ab 60 Herzen pro gewähltem Partner mit 1 bis 3 anderen Mimoris, ohne Einschränkung bei Geschlecht oder Variante. Danach stehen die Partner als kleinere 3D-Wesen mit Namensschild im Raum.",
-        "Nach einer Hochzeit gibt es „🎉 Familienfest“: Alle Mimoris werden gekuschelt."
-      ]
-    },
-    {
-      "t": "Speichern",
-      "p": [
-        "Pflege, Sterne, Bestwerte, Räume, Möbel und Familie werden lokal im Browser gespeichert. Optional synchronisierst du alles über Google auf andere Geräte. Auf Android und Desktop lässt sich Mimori über das Browsermenü als App installieren, auf iPhone und iPad über „Zum Home-Bildschirm“ in Safari."
-      ]
-    }
-  ],
-  "ratgeber": [
-    {
-      "t": "Tipps für Einsteiger",
-      "list": [
-        "Schau regelmäßig nach: Toiletten-Unfälle passieren auch, wenn die App geschlossen war.",
-        "Bring Mimori aufs Klo, sobald der Toilettenwert über 30 % liegt – das verschiebt den nächsten Unfall.",
-        "Abends: Schlafen drücken und Licht aus. Morgens mit demselben Knopf wecken.",
-        "Hol jeden Tag das 🎁 Tagesgeschenk: 25 Sterne, 3 Beeren und 2 Seifen. Beeren und Seife gibt es sonst nirgends neu – geh sparsam damit um.",
-        "Kuscheln kostet nichts und bringt Freude und etwas Gesundheit."
-      ]
-    },
-    {
-      "t": "Strategien für Fortgeschrittene",
-      "list": [
-        "Krankheit vermeiden: Dreck sofort aufräumen. Nach 3 Stunden im Dreck wird Mimori krank.",
-        "Krank? Erst aufräumen, dann Medizin. Medizin allein reicht nicht, wenn der Boden schmutzig ist.",
-        "Halte alle Werte über 20 – jeder Wert darunter kostet pro Stunde Gesundheit.",
-        "Spielen und Minigames kosten Energie. Plane danach eine Schlafpause im Dunkeln ein.",
-        "Bei mehreren Mimoris spart die Schnellpflege viel Zeit."
-      ]
-    },
-    {
-      "t": "Profi-Tricks für Sterne",
-      "list": [
-        "Ein Sieg bringt 14 Sterne extra – spiele die Minigames, die du sicher gewinnst.",
-        "Memory: Im Idealfall (jedes Paar beim ersten Versuch) bringt gut 800 Punkte – mit Siegbonus 46 Sterne.",
-        "Beat-Party: 64 Noten, perfekt getroffen je 45 Punkte. Schon 30 genaue Treffer bringen über 1.300 Punkte.",
-        "Mehr als 65 Sterne pro Runde gibt es nicht. Ab etwa 1.275 Punkten (plus Sieg) bist du am Limit."
-      ]
-    },
-    {
-      "t": "Häufige Fehler",
-      "list": [
-        "Schlafen ohne Licht aus: Mimori erholt sich dann kaum („Licht aus!“).",
-        "Vergessen, Mimori zu wecken – im Schlaf sinken Hunger und Freude weiter.",
-        "Beeren für Füttern verschwenden, wenn die Sättigung noch hoch ist.",
-        "Radio offline starten wollen – die Sender brauchen Internet."
-      ]
-    }
-  ],
-  "loesung": [
-    {
-      "t": "Alle Accessoires und Preise",
-      "list": [
-        "🔔 Glöckchen: 60 Sterne",
-        "🎀 Schleife: 110 Sterne",
-        "👑 Sternkrone: 180 Sterne",
-        "🕶️ Sonnenbrille: 90 Sterne",
-        "🎩 Zauberhut: 95 Sterne",
-        "🌺 Blütenkranz: 120 Sterne",
-        "🧣 Schal: 145 Sterne",
-        "🎧 Kopfhörer: 170 Sterne",
-        "👒 Strohhut: 190 Sterne",
-        "💎 Diamantenstirnband: 210 Sterne",
-        "🧢 Sportkappe: 230 Sterne",
-        "🌈 Regenbogenflügel: 255 Sterne",
-        "🦋 Schmetterlingsfühler: 280 Sterne",
-        "🪄 Zauberstab: 315 Sterne",
-        "🎭 Maskenball: 350 Sterne",
-        "🏵️ Orden: 380 Sterne",
-        "🎄 Wintermütze: 410 Sterne",
-        "⚡ Blitzsymbol: 445 Sterne",
-        "🪶 Federkrone: 480 Sterne",
-        "Zimmerwelten: 🏡 Kuschelzimmer (frei), 🌿 Waldtraum 80 Sterne, 🌌 Sternennacht 140 Sterne.",
-        "Einmal gekaufte Sachen gehören dir und lassen sich jederzeit wieder auswählen."
-      ]
-    },
-    {
-      "t": "Alle Räume und Preise",
-      "list": [
-        "Kostenlos: 🛋️ Wohnzimmer, 🛏️ Schlafzimmer, 🛁 Badezimmer, 🍲 Küche, 🌳 Garten.",
-        "🎉 Partyraum: 70 Sterne",
-        "🎹 Musikstudio: 90 Sterne",
-        "🔭 Sternwarte: 110 Sterne",
-        "❄️ Winterhütte: 125 Sterne",
-        "☁️ Wolkeninsel: 145 Sterne",
-        "🧪 Zauberlabor: 165 Sterne",
-        "🎮 Spielzimmer: 185 Sterne"
-      ]
-    },
-    {
-      "t": "Alle Möbel und Dekorationen",
-      "p": [
-        "Möbel gelten für den Raum, in dem du sie kaufst. Jedes Stück lässt sich pro Raum einmal aufstellen."
-      ],
-      "list": [
-        "🌼 Pflanzen & Blumen 25 · 🖼️ Wandbilder 35 · ✨ Lichterkette 45 · 🧶 Teppich 55 · 🛋️ Bodenkissen 65",
-        "🐠 Aquarium 70 · 📌 Pinnwand 70 · 🕯️ Leselampe 75 · 🪴 Blumentopf-Set 80 · 🔥 Kamin 85",
-        "📚 Bücherregal 95 · 🌟 Sternenmobile 100 · 🧸 Spielzeugkiste 105 · 🌐 Globus 110 · 🪑 Sitzgruppe 115",
-        "🪑 Hängesessel 120 · 🐈 Katzenkratzbaum 125 · 🎼 Musikbox 135 · 🛏️ Kuschelbett 145 · 🌥️ Wolkenlampe 155",
-        "💿 Plattenspieler 180 · 📺 Fernsehkonsole 185 · 🏆 Pokalvitrine 195 · 🪩 Discokugel 220"
-      ]
-    },
-    {
-      "t": "Beste Strategie je Minigame",
-      "list": [
-        "Beerensturm: Bleib unter der Mitte und bewege den Korb nur kurz. Combos (bis +10 je Frucht) lohnen sich mehr als riskante Sprints zu weit entfernten Früchten. Eine Bombe kostet ein Leben, 15 Punkte und die Combo.",
-        "Zauber-Memory: Decke systematisch Reihe für Reihe auf und merke dir die Positionen. Je weniger Versuche, desto größer der Bonus pro Paar (bis zu 44 Punkte extra).",
-        "Beat-Party: Die Noten kommen in festem Abstand (etwa alle 0,45 Sekunden) – finde den Takt. Unter 0,1 Sekunden Abweichung zählt als genau (45 Punkte).",
-        "Wolken-Sprint: Punkte gibt es auch fürs Durchhalten (5 pro Sekunde). Spring früh, nach einem Treffer bist du kurz unverwundbar.",
-        "Blasenlabor: Etwa jede fünfte Blase ist roter Schleim. Tippe gezielt auf helle Blasen; die Combo bringt bis zu +24 Punkte pro Blase."
-      ]
-    },
-    {
-      "t": "So bekommst du ein Sternenwesen",
-      "steps": [
-        "Pflege Mimori jeden Tag mit allen Aktionen, die gerade nötig sind – jede bringt Erfahrung.",
-        "Spiele regelmäßig Minigames: Ein Sieg bringt bis zu 35 Erfahrung.",
-        "Ab 35 Erfahrung wird Mimori zum Kleinen Wesen, ab 145 Erfahrung und einem halben Tag Alter zum Mutigen Freund.",
-        "Mit 390 Erfahrung und mindestens 2 Tagen Alter entwickelt es sich zum Sternenwesen („Wow! Ich bin größer geworden! ✨“)."
-      ]
-    },
-    {
-      "t": "Der Weg zur Hochzeit",
-      "steps": [
-        "Unter 🏠 Familie einen zweiten Mimori anlegen.",
-        "Partner auswählen und zweimal „💗 Verabreden“ drücken – das ergibt 70 Herzen.",
-        "„💍 Hochzeit feiern“ drücken: Ab 60 Herzen pro Partner wird gefeiert. Mit bis zu drei Partnern gleichzeitig geht es auch.",
-        "Danach das Familienfest starten."
-      ]
-    }
-  ],
-  "faq": [
-    { "q": "Warum hatte Mimori einen Unfall, obwohl die App zu war?", "a": "Die Zeit läuft weiter. Beim nächsten Öffnen rechnet Mimori nach, was in der Zwischenzeit passiert ist – auch Toiletten-Unfälle. Einfach aufräumen." },
-    { "q": "Wo bekomme ich neue Beeren und Seife?", "a": "Mit dem 🎁 Tagesgeschenk: jeden Tag 3 Beeren, 2 Seifen und 25 Sterne." },
-    { "q": "Das Radio spielt nicht.", "a": "Die 13 laut.fm-Sender brauchen eine Internetverbindung. Pflege und Minigames gehen auch offline." },
-    { "q": "Ich sehe nur eine 2D-Figur.", "a": "Dein Gerät oder WebView stellt kein WebGL bereit. Mimori zeigt dann eine drehbare 2D-Ersatzfigur – alle Funktionen bleiben nutzbar." },
-    { "q": "Bekomme ich Benachrichtigungen, wenn die App zu ist?", "a": "Nein. Erinnerungen und Pieptöne funktionieren nur, solange die Seite läuft. Sie sind freiwillig und im ⚙-Menü einstellbar." },
-    { "q": "Kann ich auf mehreren Geräten spielen?", "a": "Ja, mit der optionalen Google-Speicherung werden Pflege, Sterne, Räume und Familie synchronisiert." }
-  ]
+ "id": "mimori",
+ "handbuch": [
+  {
+   "t": "Ziel des Spiels",
+   "p": [
+    "Plapperpfoten, früher Mimori, ist ein sprechendes 3D-Haustier. Du kümmerst dich um dein Mimori, bringst es zum Lachen, plauderst mit ihm und machst ihm sein Zuhause schön. Gut gepflegt wächst es vom Baby über Jungtier und Freund bis zum Sternenwesen.",
+    "Es gibt kein Echtgeld, keine Werbung und kein Game Over. Spielstände aus dem alten Mimori werden übernommen, samt Sternen, Kleidung, Möbeln und Familie."
+   ]
+  },
+  {
+   "t": "So geht es los",
+   "steps": [
+    "Such dir eines der vier Eier aus. Daraus schlüpft Fluffi, Nubbi, Foxi oder Drachi.",
+    "Klopf fünfmal auf das Ei.",
+    "Gib deinem Mimori einen Namen.",
+    "Tippe dein Mimori an, streichle es und wische zur Seite, um die Räume zu sehen."
+   ]
+  },
+  {
+   "t": "Steuerung",
+   "list": [
+    "Handy und Tablet: tippen, streicheln, wischen. Speisen kannst du antippen oder zum Maul ziehen.",
+    "PC: Maus wie Finger, dazu Pfeiltasten zum Auswählen, Enter zum Bestätigen, Esc zum Zurückgehen, Q und E für den Raumwechsel, P für das PfotenPhone, Leertaste zum Springen.",
+    "Controller und Fernbedienung: Steuerkreuz wählt, A bestätigt, B geht zurück, LB und RB wechseln den Raum, Start öffnet das PfotenPhone."
+   ]
+  },
+  {
+   "t": "Die Bedürfnisse",
+   "p": [
+    "Links stehen sechs Ringe: Hunger, Sauberkeit, Energie, Laune, Gesundheit und Klo. Je voller der Ring, desto besser. Ein Tipp auf einen Ring bringt dich in den passenden Raum. Die Zeit läuft auch weiter, wenn das Spiel zu ist, höchstens 14 Tage werden nachgerechnet."
+   ],
+   "list": [
+    "Sättigung sinkt um 8 pro Stunde, Laune um 4,5, Energie um 5,5 und Sauberkeit um 5.",
+    "Der Klodrang steigt um 24 pro Stunde. Wer zu lange wartet, findet ein Häufchen auf dem Boden.",
+    "Wer im Dunkeln schläft, verbraucht nur knapp die Hälfte, macht nichts auf den Boden und lädt 27 Energie pro Stunde.",
+    "Krank wird dein Mimori, wenn die Gesundheit unter 42 fällt oder Dreck acht Stunden liegen bleibt. Medizin im passenden Moment macht es wieder gesund."
+   ]
+  },
+  {
+   "t": "Anfassen und Quatsch machen",
+   "list": [
+    "Bauch: kitzeln. Kopf streicheln: schnurren. Nase: Hupe und Nieser. Ohren, Schwanz, Arme und Füße reagieren jeweils anders.",
+    "Wer zu oft hintereinander stupst, macht dein Mimori erst sauer und haut es dann um.",
+    "Bälle werfen, Kissenschlacht, tanzen, singen, Seifenblasen, Schneebälle, Stromstoß: Jeder Raum hat eigene Aktionen unten in der Leiste."
+   ]
+  },
+  {
+   "t": "Plappern, Anrufen und Kamera",
+   "list": [
+    "Plappern: Dein Mimori hört zu und spricht mit lustiger Stimme nach. Dafür braucht das Spiel die Mikrofon-Erlaubnis. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert.",
+    "Anrufen: Stell eine Frage mit dem Mikrofon, tippe eine Frage an oder lass dir eine würfeln. Dein Mimori antwortet mit Ja, Nein, Vielleicht, Haha oder Bäh.",
+    "Kamera: Pose und Filter aussuchen, abdrücken, Bild speichern oder teilen."
+   ]
+  },
+  {
+   "t": "Die zwölf Räume",
+   "list": [
+    "Wohnzimmer (von Anfang an)",
+    "Schlafzimmer (von Anfang an)",
+    "Badezimmer (von Anfang an)",
+    "Küche (von Anfang an)",
+    "Garten (von Anfang an)",
+    "Partyraum (70 Sterne)",
+    "Musikstudio (90 Sterne)",
+    "Sternwarte (110 Sterne)",
+    "Winterhütte (125 Sterne)",
+    "Wolkeninsel (145 Sterne)",
+    "Zauberlabor (165 Sterne)",
+    "Spielzimmer (185 Sterne)"
+   ]
+  },
+  {
+   "t": "Das PfotenPhone",
+   "p": [
+    "Oben rechts öffnest du das PfotenPhone. Ein roter Punkt zeigt, dass Tagesgeschenk, Glücksrad oder eine fertige Aufgabe wartet."
+   ],
+   "list": [
+    "Anrufen, Kamera, Spiele, Aufgaben, Sticker, Glücksrad",
+    "Laden, Anziehen, Zuhause, Familie, Garten, Radio",
+    "Retro-Ei: dein Mimori als Pixeltier mit drei Knöpfen, wie früher",
+    "TikTok LIVE und Einstellungen"
+   ]
+  },
+  {
+   "t": "Laden, Kleiderschrank und Zuhause",
+   "list": [
+    "25 Speisen und Getränke, dazu Seife.",
+    "31 Accessoires. Kopf, Gesicht, Hals und Rücken lassen sich kombinieren.",
+    "12 Fellfarben, 6 Muster und 6 Augenarten.",
+    "24 Möbel und Dekorationen, die du selbst verschieben kannst.",
+    "Drei Raumstimmungen."
+   ]
+  },
+  {
+   "t": "Familie und Hochzeit",
+   "list": [
+    "Bis zu vier Mimoris wohnen zusammen und teilen sich Sterne und Vorräte. Pflegewerte, Aussehen und Entwicklung hat jedes für sich.",
+    "Verabredungen bringen 35 Herzen. Ab 60 Herzen könnt ihr heiraten, mit einem bis drei Partnern, jede Kombination ist erlaubt.",
+    "Mit den Knöpfen unter „Alle versorgen“ kümmerst du dich um alle gleichzeitig."
+   ]
+  },
+  {
+   "t": "Die zwölf Minispiele",
+   "list": [
+    "Beerensturm: Fang Leckereien, weich den Bomben aus. Finger ziehen oder ← →.",
+    "Wolken-Sprint: Renn über die Regenbogenstraße, sammle Sterne. Wischen oder Pfeiltasten: ← → wechseln, ↑ springen, ↓ rutschen.",
+    "Himmelshüpfer: Hüpf von Wolke zu Wolke, so hoch du kannst. Finger ziehen oder ← →.",
+    "Elfmeter: Zehn Schüsse gegen den frechsten Torwart der Welt. Tipp aufs Tor oder zielen mit Pfeilen und Bestätigen.",
+    "Turmstapel: Stapel die Torte, so hoch es geht. Genau treffen lohnt sich. Tippen oder Bestätigen lässt die Schicht fallen.",
+    "Plappi-Alarm: Freche Plappis gucken aus den Löchern. Tipp sie weg, aber lass die Bomben in Ruhe. Tippen oder zielen mit Pfeilen und Bestätigen.",
+    "Hütchenspiel: Behalte den Becher mit der Beere im Auge. Becher antippen oder ← → und Bestätigen.",
+    "Blasenlabor: Lass Blasen platzen, aber meide den roten Schleim. Tippen oder zielen mit Pfeilen und Bestätigen.",
+    "Zauber-Memory: Finde alle Paare, bevor die Zeit abläuft. Karten antippen oder auswählen.",
+    "Leckerreihe: Tausche Leckereien und bring drei gleiche in eine Reihe. Wischen oder zwei Felder nacheinander wählen.",
+    "Plapper-Echo: Dein Mimori macht Geräusche vor. Mach sie in der gleichen Reihenfolge nach. Felder antippen oder Pfeiltasten.",
+    "Beat-Party: Triff die Noten, wenn sie im Ring sind. Spuren antippen oder Pfeiltasten."
+   ]
+  },
+  {
+   "t": "TikTok LIVE",
+   "p": [
+    "Im PfotenPhone unter „TikTok LIVE“ startest du den LIVE-Modus. Verbinden kannst du dich in der Windows-App unter „TikTok LIVE“ oder über das Stream-Overlay. Mit „Probelauf“ probierst du alles mit Test-Zuschauern aus.",
+    "Zuschauer ziehen als kleine Plappis mit Namen und Profilbild ein. Bis zu neun sind gleichzeitig im Bild, im Hochformat sechs. Wer am meisten mitmacht, trägt die Krone."
+   ],
+   "list": [
+    "!rein: als Plappi einziehen",
+    "!hüpf, !roll, !kuss: den eigenen Plappi bewegen",
+    "!farbe blau: eigene Farbe wählen",
+    "!frage und dann eine Frage: das Mimori antwortet laut",
+    "!sag und dann ein Text: Sprechblase, geprüft vom Wortfilter",
+    "!pizza, !melone und alle anderen Speisen: füttern",
+    "1, 2 oder 3: abstimmen, was als Nächstes passiert",
+    "Likes füllen gemeinsam das Like-Ziel und bringen Herzregen und 30 Sterne"
+   ]
+  },
+  {
+   "t": "Geschenke im LIVE",
+   "p": [
+    "Das ist die empfohlene Belegung. In den TikTok-Einstellungen kannst du jedes Geschenk frei zuweisen."
+   ],
+   "list": [
+    "Rose: Füttern (Überraschung)",
+    "TikTok: Alle tanzen",
+    "GG: Ball reinwerfen",
+    "Heart Me: Streicheln",
+    "Ice Cream Cone: Schneeballschlacht",
+    "Coffee: Wecken oder erschrecken",
+    "Chili: Scharfe Chili",
+    "Cake Slice: Torte ins Gesicht",
+    "Finger Heart: Herzregen",
+    "Rosa: Geschenk mit Sternen",
+    "Perfume: Pupsen",
+    "Doughnut: Mini-Mimori",
+    "Hat and Mustache: Riesenkopf",
+    "Paper Crane: Schwerelos",
+    "Confetti: Disco",
+    "Sunglasses: Riesen-Mimori",
+    "Boxing Gloves: Umschubsen",
+    "Corgi: Drei Klone",
+    "Money Gun: Sternenregen (+100)",
+    "Galaxy: Galaxie-Fell",
+    "Lion: Mega-Show",
+    "TikTok Universe: Mega-Show"
+   ]
+  },
+  {
+   "t": "Speichern und Technik",
+   "list": [
+    "Der Spielstand liegt auf deinem Gerät. Mit der freiwilligen Google-Anmeldung in den Einstellungen pflegst du dein Mimori auf allen Geräten weiter.",
+    "Nach dem ersten vollständigen Laden läuft das Spiel offline. Das Radio braucht Internet.",
+    "Grafik: Automatisch, Sparsam, Mittel oder Konsole. Ohne 3D-Unterstützung erscheint eine einfache Ansicht mit allen Pflegeaktionen."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Für den Anfang",
+   "list": [
+    "Beeren sind gratis und kommen über Tagesgeschenk, Minispiele und Garten nach.",
+    "Hol dir jeden Tag Geschenk, Glücksrad und die drei Aufgaben ab. An aufeinanderfolgenden Tagen steigt das Geschenk von 25 auf bis zu 55 Sterne.",
+    "Geh rechtzeitig aufs Klo, das bringt Laune und Erfahrung statt Dreck.",
+    "Vor einer langen Pause: füttern, aufs Klo, schlafen legen, Licht aus."
+   ]
+  },
+  {
+   "t": "Sterne verdienen",
+   "list": [
+    "Ein Minispiel bringt einen Stern je 25 Punkte und 14 Sterne extra für den Sieg, höchstens 65.",
+    "Jeder neue Sticker bringt 15 Sterne, jeder neu entdeckte Trank 10.",
+    "Jeder Stufenaufstieg wird belohnt. Erfahrung bekommst du für jede Pflege.",
+    "Ausgeben lohnt sich zuerst für Partyraum und Musikstudio, danach Sternwarte für Sternschnuppen."
+   ]
+  },
+  {
+   "t": "Garten",
+   "p": [
+    "Drei Beete im Garten. Gegossene Pflanzen wachsen um die Hälfte schneller."
+   ],
+   "list": [
+    "Beeren: 4 Minuten, Saat gratis, Ernte 3 Stück",
+    "Karotte: 10 Minuten, Saat 3 Sterne, Ernte 3 Stück",
+    "Brokkoli: 25 Minuten, Saat 4 Sterne, Ernte 4 Stück",
+    "Chili: 40 Minuten, Saat 4 Sterne, Ernte 4 Stück",
+    "Melone: 1.5 Stunden, Saat 8 Sterne, Ernte 3 Stück",
+    "Kiwi: 3 Stunden, Saat 8 Sterne, Ernte 5 Stück"
+   ]
+  },
+  {
+   "t": "Guter Stream mit TikTok LIVE",
+   "list": [
+    "Mach vorher den Probelauf und schau, ob Ton und Bild passen.",
+    "Lies die Fragen laut mit vor, die Antworten sind der beste Lacher.",
+    "Schalte „Dauer-Show“ ein, wenn du kurz weg bist. Dann versorgt sich dein Mimori selbst.",
+    "Wird es im Chat zu wild, stell die Abstimmungen auf 90 Sekunden oder schalte „!sag“ aus.",
+    "Startest du ein Minispiel, geben Aktionen der Zuschauer dir Extrapunkte."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Licht an beim Schlafen: Dann lädt die Energie kaum.",
+    "Scharfes Essen macht Quatsch, aber wenig satt und treibt aufs Klo.",
+    "Mit weniger als 6 Energie startet kein Minispiel."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Leibspeisen und was gar nicht geht",
+   "list": [
+    "Fluffi liebt Karotte, Eis, Lolli und mag nicht: Fisch, Chili.",
+    "Nubbi liebt Fisch, Kuchen, Keks und mag nicht: Brokkoli, Kiwi.",
+    "Foxi liebt Burger, Spiegelei, Sushi und mag nicht: Karotte, Brokkoli.",
+    "Drachi liebt Chili, Currywurst, Käse und mag nicht: Eis, Brokkoli."
+   ]
+  },
+  {
+   "t": "Alle 15 Zaubertränke",
+   "list": [
+    "Riesentrank: Glutrot und Glutrot",
+    "Discotrank: Glutrot und Sonnengelb",
+    "Dickkopftrank: Glutrot und Meerblau",
+    "Pupskanone: Glutrot und Giftgrün",
+    "Liebestrank: Glutrot und Bonbonrosa",
+    "Turbotrank: Sonnengelb und Sonnengelb",
+    "Regenbogentrank: Sonnengelb und Meerblau",
+    "Schrumpftrank: Sonnengelb und Giftgrün",
+    "Heliumtrank: Sonnengelb und Bonbonrosa",
+    "Schwebetrank: Meerblau und Meerblau",
+    "Brummbärtrank: Meerblau und Giftgrün",
+    "Galaxietrank: Meerblau und Bonbonrosa",
+    "Kugelbauchtrank: Giftgrün und Giftgrün",
+    "Doppelgängertrank: Giftgrün und Bonbonrosa",
+    "Kopfstandtrank: Bonbonrosa und Bonbonrosa"
+   ]
+  },
+  {
+   "t": "So gewinnst du die Minispiele",
+   "list": [
+    "Beerensturm: 160 Punkte und noch ein Herz übrig. Bleib in der Mitte und lauf erst los, wenn klar ist, was fällt. Sterne zählen 25, alles Essbare 10.",
+    "Wolken-Sprint: 150 Punkte mit mindestens einem Herz. Springe über Hürden und Kegel, rutsche unter Bögen, Kisten kannst du nur ausweichen. Die Sterne zeigen meist die freie Bahn.",
+    "Himmelshüpfer: 250 Punkte. Links raus heißt rechts wieder rein. Federn schleudern dich weit hoch, rosa Wolken tragen nur einmal.",
+    "Elfmeter: Sechs Tore aus zehn Schüssen. Ecken und knapp unter der Latte bringen 40 statt 30 Punkte und sind schwerer zu halten.",
+    "Turmstapel: Zwölf Schichten. Drei genaue Treffer in Folge machen die Torte wieder breiter.",
+    "Plappi-Alarm: 200 Punkte und noch ein Herz. Lieber einen Plappi verpassen als eine Bombe antippen.",
+    "Hütchenspiel: Sechs Runden richtig. Schau nur auf den richtigen Becher, dein Mimori schaut übrigens auch hin.",
+    "Blasenlabor: 20 Blasen und noch ein Herz. Kleine Blasen bringen mehr Punkte, Sternblasen 30.",
+    "Zauber-Memory: Alle acht Paare in 60 Sekunden. Paare hintereinander geben mehr Punkte, Restzeit zählt doppelt.",
+    "Leckerreihe: 600 Punkte in 60 Sekunden. Suche Züge weit unten, dann rutscht oben oft von selbst eine Reihe zusammen.",
+    "Plapper-Echo: Sieben Runden. Sprich die Farben leise mit, das hilft beim Merken.",
+    "Beat-Party: 27 Treffer. Tippe, wenn die Note genau im Ring sitzt."
+   ]
+  },
+  {
+   "t": "Alle Tagesaufgaben",
+   "list": [
+    "Füttere dein Mimori 3-mal (20 Sterne)",
+    "Bade dein Mimori gründlich (20 Sterne)",
+    "Kitzle dein Mimori 10-mal (20 Sterne)",
+    "Spiele 3 Minispiele (30 Sterne)",
+    "Gewinne ein Minispiel (25 Sterne)",
+    "Mach ein Foto (20 Sterne)",
+    "Rufe dein Mimori an (20 Sterne)",
+    "Ernte etwas im Garten (25 Sterne)",
+    "Braue einen Trank (25 Sterne)",
+    "Bring dein Mimori rechtzeitig aufs Klo (20 Sterne)",
+    "Lass dein Mimori 5 Sätze nachplappern (25 Sterne)",
+    "Tanze mit deinem Mimori (20 Sterne)",
+    "Besuche 6 Räume (20 Sterne)",
+    "Koste 3 verschiedene Speisen (25 Sterne)",
+    "Kuschle 5-mal (20 Sterne)",
+    "Schieße 5 Tore im Garten (25 Sterne)"
+   ]
+  },
+  {
+   "t": "Alle 36 Sticker",
+   "list": [
+    "Geschlüpft: Dein Mimori ist da",
+    "Vielfraß: 50-mal gefüttert",
+    "Feinschmecker: 15 verschiedene Speisen gekostet",
+    "Feuerzunge: 10-mal Scharfes gegessen",
+    "Saubertier: 20-mal gebadet",
+    "Klokönig: 25-mal rechtzeitig aufs Klo",
+    "Pupskanone: 30 Pupse gezählt",
+    "Kitzelmonster: 100-mal gekitzelt",
+    "Kuschelprofi: 100-mal gekuschelt",
+    "Schwindelig: 10-mal umgekippt",
+    "Plappermaul: 50 Sätze nachgeplappert",
+    "Dauerquassler: 25 Anrufe",
+    "Paparazzi: 20 Fotos",
+    "Zocker: 50 Minispiele gespielt",
+    "Seriensieger: 40 Minispiele gewonnen",
+    "Alleskönner: Alle zwölf Minispiele gewonnen",
+    "Grüner Daumen: 30-mal geerntet",
+    "Alchemist: Alle 15 Tränke entdeckt",
+    "Tanzbein: 40-mal getanzt",
+    "Hausbesitzer: Alle zwölf Räume freigeschaltet",
+    "Innenarchitekt: 12 Möbel aufgestellt",
+    "Modezar: 12 Accessoires gesammelt",
+    "Farbenfroh: 6 Fellfarben gesammelt",
+    "Großfamilie: Vier Mimoris im Haushalt",
+    "Ja, ich will: Hochzeit gefeiert",
+    "Treue Pfote: 7 Tage in Folge da gewesen",
+    "Unzertrennlich: 30 Tage in Folge da gewesen",
+    "Sternensammler: 1000 Sterne verdient",
+    "Doktor Pfote: 10-mal geheilt",
+    "Putzteufel: 25-mal aufgewischt",
+    "Torjäger: 50 Tore im Garten",
+    "Radiohörer: Alle 13 Sender gehört",
+    "Wunscherfüller: 10 Sternschnuppen gefangen",
+    "Schneeballschlacht: 30 Schneebälle geworfen",
+    "Livestar: Erste TikTok-LIVE-Show",
+    "Sternenwesen: Letzte Entwicklungsstufe erreicht"
+   ]
+  },
+  {
+   "t": "Entwicklung",
+   "list": [
+    "Baby: am Anfang",
+    "Jungtier: ab 35 Erfahrung",
+    "Freund: ab 145 Erfahrung und einem halben Tag Alter",
+    "Sternenwesen: ab 390 Erfahrung und zwei Tagen Alter"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist mein altes Mimori noch da?",
+   "a": "Ja. Der alte Spielstand wird beim ersten Start übernommen. Sterne aller Familienmitglieder liegen jetzt in einer gemeinsamen Kasse."
+  },
+  {
+   "q": "Kann mein Mimori sterben?",
+   "a": "Nein. Die Gesundheit fällt nie unter 10, und mit Medizin, Putzen und Pflege wird es immer wieder gesund."
+  },
+  {
+   "q": "Warum plappert es nicht nach?",
+   "a": "Erlaube dem Browser oder der App das Mikrofon und sprich etwas lauter. Im Stummmodus oder mit ausgeschaltetem Ton hörst du nichts."
+  },
+  {
+   "q": "Es ruckelt. Was hilft?",
+   "a": "Stell in den Einstellungen die Grafik auf Sparsam. „Automatisch“ passt sich nach einigen Sekunden selbst an."
+  },
+  {
+   "q": "Kostet etwas echtes Geld?",
+   "a": "Nein. Alles im Spiel kaufst du mit Sternen, die du dir erspielst. TikTok-Geschenke im LIVE sind freiwillige Geschenke deiner Zuschauer bei TikTok."
+  },
+  {
+   "q": "Funktioniert es ohne Internet?",
+   "a": "Ja, sobald alles einmal geladen wurde. Nur das Radio, die Google-Speicherung und TikTok LIVE brauchen Internet."
+  },
+  {
+   "q": "Brauchen Zuschauer eine App?",
+   "a": "Nein. Sie schreiben einfach im TikTok-LIVE-Chat oder schicken Geschenke."
+  }
+ ]
 }
