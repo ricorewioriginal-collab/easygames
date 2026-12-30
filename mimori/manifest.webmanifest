@@ -1,12 +1,12 @@
 {
-  "name": "Mimori – Dein 3D-Haustier",
-  "short_name": "Mimori",
+  "name": "Plapperpfoten – Dein sprechendes 3D-Haustier",
+  "short_name": "Plapperpfoten",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#29233c",
-  "theme_color": "#332b50",
-  "description": "Interaktives 3D-Haustier: Füttern, Hygiene, Toilette, Medizin, Schlaf und Licht, vier Wesen und fünf Minigames. Offline spielbar.",
+  "background_color": "#2a1748",
+  "theme_color": "#2a1748",
+  "description": "Sprechendes 3D-Haustier: füttern, kitzeln, baden, anrufen und nachplappern lassen. Zwölf Räume, zwölf Minispiele, TikTok-LIVE-Modus. Offline spielbar.",
   "icons": [
     {
       "src": "./icon.svg",
@@ -21,7 +21,7 @@
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Mimori – Das 3D-Haustierspiel"
+      "label": "Plapperpfoten – sprechende 3D-Haustiere"
     }
   ]
 }

@@ -6,6 +6,11 @@
   'use strict';
   var T = root.EASYGAMES_TIKTOK = {
     full: [
+      { id: 'mimori', title: 'Plapperpfoten', kind: 'Sprechendes 3D-Haustier', shots: ['plapperpfoten-quer', 'plapperpfoten-hoch'], alt: ['Wohnzimmer quer: Zuschauer sitzen als bunte Plappis mit Namen neben dem Haustier und stimmen ab', 'Hochkant mit Frage aus dem Chat, Antwort des Haustiers und Abstimmung'],
+        text: 'Deine Zuschauer ziehen als kleine Plappis mit Name und Profilbild ins Zimmer ein. Sie füttern, kitzeln und ärgern dein Mimori, stellen ihm Fragen, die es laut beantwortet, und stimmen ab, was als Nächstes passiert.',
+        chat: ['!rein = als Plappi einziehen, dann !hüpf, !roll oder !kuss', '!frage Bin ich schön? = das Haustier antwortet laut', '!pizza, !kitzeln, !tanz, !pups = füttern und Quatsch machen', '1, 2, 3 = abstimmen, was als Nächstes passiert'],
+        gifts: [['🌹', 'Rose: Leckerbissen'], ['🍰', 'Cake Slice: Torte ins Gesicht'], ['🫰', 'Finger Heart: Herzregen'], ['🕶️', 'Sunglasses: Riesen-Mimori'], ['🐶', 'Corgi: drei Klone'], ['🌌', 'Galaxy: Galaxie-Fell'], ['🦁', 'Lion: Mega-Show']],
+        start: 'Im Spiel im PfotenPhone auf „TikTok LIVE“ tippen. Mit „Probelauf“ kannst du alles ohne LIVE ausprobieren.' },
       { id: 'anmacha-kart', title: 'Kart Rush', kind: 'Kartrennen', shots: ['kart-rush-quer', 'kart-rush-hoch'], alt: ['Rennen quer: Zuschauer fahren mit Name und Profilbild über dem Kart', 'Rennen hochkant mit Zuschauer-Karts und Geschenk-Einblendung'],
         text: 'Dein Chat fährt mit: Zuschauer übernehmen die Gegner-Karts oder lenken sogar dich. Geschenke machen Karts riesig, schicken Raketen oder lösen Chaos aus, danach wählt der Chat die nächste Strecke.',
         chat: ['!rein oder ein Fahrername = mitfahren', 'links, rechts, turbo, item = eigenes Kart steuern', '1, 2, 3 = nächste Strecke wählen'],
