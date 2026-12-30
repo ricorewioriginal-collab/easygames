@@ -1,0 +1,695 @@
+{
+ "id": "funkelfall",
+ "handbuch": [
+  {
+   "t": "Worum es geht",
+   "p": [
+    "Der Himmelskristall ist zerbrochen, und Nox, ein dunkler Stern, hält sein Herz gefangen. Mit Kiko, Mira, Boro oder Lumi hüpfst du durch sechs Welten, sammelst die Splitter und holst das Funkeln zurück.",
+    "Jedes Level läuft gleich ab: fünf Kristalle sammeln, das Inselrätsel lösen, durch das Portal gehen. Drei goldene Sterne pro Level sind freiwillig."
+   ]
+  },
+  {
+   "t": "Start und Menü",
+   "list": [
+    "Spielen startet dein erstes Level, danach heißt der Knopf Weiter. Die Weltkarte erscheint, sobald du ein Level geschafft hast.",
+    "Zusammen spielen: bis zu vier Spieler an einem Gerät.",
+    "Tagesinsel: jeden Tag eine neue Strecke, für alle dieselbe.",
+    "Figuren: Figur wählen und Anzüge für Funken kaufen.",
+    "Einstellungen: Musik, Geräusche, Grafik, Hilfe, Kamera, Wackeln, Knopfseite, Tasten und Sprache.",
+    "Erfolge und Extras: Geschichte, Steuerung, Statistik, Google-Speicher und das alte KIKO."
+   ]
+  },
+  {
+   "t": "Steuerung auf dem Handy",
+   "list": [
+    "Laufen: links auf den Bildschirm legen und ziehen.",
+    "SPRUNG: antippen für kleine, halten für große Sprünge. In der Luft geht ein zweiter Sprung.",
+    "AKTION: Schalter betätigen oder Sternenpuls. In der Luft wird daraus der Stampfer.",
+    "SPRINT: ein schneller Satz nach vorn, auch in der Luft über breite Lücken.",
+    "Kamera: rechts auf freier Fläche ziehen. Sie folgt dir sonst von selbst.",
+    "Hochformat und Querformat gehen beide. In den Einstellungen tauschst du die Knopfseite."
+   ]
+  },
+  {
+   "t": "Steuerung mit Tastatur, Controller und Fernseher",
+   "list": [
+    "Tastatur links: WASD, Leertaste, E für AKTION, Shift für SPRINT.",
+    "Tastatur rechts: Pfeiltasten, Enter, Punkt für AKTION, Minus für SPRINT.",
+    "Controller: linker Stick, A springen, X AKTION, B SPRINT, rechter Stick Kamera, LB Kamera zurücksetzen, Start Pause.",
+    "Pause: Esc oder P.",
+    "Fernseher: Menüs mit Pfeiltasten und OK, Zurück öffnet die Pause. Zum Spielen ist ein Controller am bequemsten.",
+    "Die Tasten der linken Hälfte änderst du unter Steuerung, Tasten ändern."
+   ]
+  },
+  {
+   "t": "Herzen, Fahnen und Funken",
+   "list": [
+    "Du hast drei Herzen. Treffer und Stürze kosten je eins, danach bist du kurz geschützt.",
+    "Ein Stern füllt ein Herz auf, eine Fahne füllt alle auf. Je 50 Funken im Level gibt es ebenfalls ein Herz.",
+    "Sind alle Herzen weg, geht es an der letzten Fahne weiter. Kristalle und Sterne behältst du.",
+    "Funken gibst du bei Figuren für Anzüge aus.",
+    "Kisten enthalten Funken: draufspringen, stampfen oder Sternenpuls."
+   ]
+  },
+  {
+   "t": "Die Inselrätsel",
+   "list": [
+    "Brückenschalter: hingehen, AKTION drücken, die Regenbogenbrücke erscheint.",
+    "Schlüssel: AKTION zum Aufheben.",
+    "Zwei Schalter: beide mit AKTION einschalten, die Reihenfolge ist egal.",
+    "Sternenplatten: stehen bleiben, bis die Platte leuchtet.",
+    "Leuchtfeuer: in der Nähe den Sternenpuls auslösen.",
+    "Lichtsteine: Die Punkte über den Steinen zeigen die Reihenfolge. Ein falscher Stein setzt alles zurück.",
+    "Wecker: AKTION startet die Zeit, solange ist der Weg zum Portal offen."
+   ]
+  },
+  {
+   "t": "Die vier Figuren",
+   "list": [
+    "Kiko: Sein Sternenpuls reicht am weitesten.",
+    "Mira: Sie springt etwas höher und gleitet, wenn du SPRUNG hältst.",
+    "Boro: Sein Schild fängt den ersten Treffer ab, sein Stampfer bebt weiter.",
+    "Lumi: Sie läuft am schnellsten und kann in der Luft zweimal sprinten.",
+    "Jede Figur kann jedes Level schaffen."
+   ]
+  },
+  {
+   "t": "Zusammen spielen",
+   "p": [
+    "Bis zu vier Spieler teilen sich ein Gerät. Jeder drückt SPRINGEN auf seinem Controller oder seiner Tastaturhälfte und ist dabei. Links und rechts wechselt die Figur, noch einmal SPRINGEN startet.",
+    "Alle sehen dasselbe Bild. Wer keine Herzen mehr hat, kommt nach vier Sekunden bei den anderen zurück. Erst wenn alle gleichzeitig raus sind, geht es zur letzten Fahne.",
+    "Online über mehrere Geräte geht FUNKELFALL nicht."
+   ]
+  },
+  {
+   "t": "Wertung und Medaillen",
+   "list": [
+    "Bronze: Level geschafft.",
+    "Silber: mindestens zwei Sterne in einem Durchgang.",
+    "Gold: alle drei Sterne, kein Treffer und kein Sturz.",
+    "Bei deiner Bestzeit läuft beim nächsten Mal ein durchsichtiger Geist mit.",
+    "Mit eingeschalteter Hilfe verlierst du keine Herzen. Dann gibt es höchstens Silber und keine Bestzeiten."
+   ]
+  },
+  {
+   "t": "Speichern",
+   "p": [
+    "Das Spiel speichert von selbst auf deinem Gerät. Unter Extras kannst du den Spielstand mit deinem Google-Konto auf andere Geräte mitnehmen.",
+    "Hast du früher KIKO gespielt, übernimmt FUNKELFALL beim ersten Start deine Level, Sterne und Medaillen. Der alte Spielstand bleibt dabei unverändert."
+   ]
+  },
+  {
+   "t": "TikTok LIVE",
+   "p": [
+    "Beim Streamen können Zuschauer mitmischen: Sie kommen mit ihrem Namen als Gegner ins Level, schenken Herzen oder knipsen das Licht aus. Eingerichtet wird das in den TikTok-Einstellungen von easygames, im Spiel selbst musst du nichts umstellen."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Für den Einstieg",
+   "list": [
+    "Halte SPRUNG gedrückt. Die meisten Lücken schaffst du mit einem langen Sprung, der zweite ist deine Reserve.",
+    "Der Ring unter deiner Figur zeigt, wo du landest.",
+    "Folge den Funken, sie zeigen den sicheren Weg.",
+    "Ist ein Level zu schwer, schalte in den Einstellungen die Hilfe ein. Die nächsten Level öffnen sich trotzdem."
+   ]
+  },
+  {
+   "t": "Weiter und höher",
+   "list": [
+    "Reihenfolge für große Lücken: springen, zweiter Sprung am höchsten Punkt, dann SPRINT.",
+    "Wer nach dem SPRINT am Boden sofort springt, kommt deutlich weiter.",
+    "Federpilze und Blasen füllen den zweiten Sprung wieder auf.",
+    "Der Stampfer trifft auch Gegner neben dir."
+   ]
+  },
+  {
+   "t": "Gegner richtig nehmen",
+   "list": [
+    "Hopsa, Flatter, Rollo, Spucker und Zwick: von oben draufspringen.",
+    "Dornling, Glutling und Frosti haben oben Stacheln, Feuer oder Eis. Erst mit dem Sternenpuls betäuben, dann berühren.",
+    "Rollo hebt kurz den Kopf, bevor er losrollt. Geh dann einen Schritt zur Seite.",
+    "Der Sternenpuls wehrt auch Geschosse ab."
+   ]
+  },
+  {
+   "t": "Gold holen",
+   "list": [
+    "Lerne das Level erst ohne Druck und merke dir die drei Sterne.",
+    "Für Gold müssen Sterne und fehlerfreier Lauf im selben Durchgang gelingen.",
+    "Boros Schild ist für schwierige Goldläufe Gold wert. Ein abgefangener Treffer zählt nicht.",
+    "Für Bestzeiten nimm Lumi: Sie ist schnell und sprintet in der Luft doppelt."
+   ]
+  },
+  {
+   "t": "Häufige Fehler",
+   "list": [
+    "Auf Eis zu spät bremsen. Lass den Stick früh los oder ändere mit SPRINT die Richtung.",
+    "Auf bröckelnden Platten stehen bleiben.",
+    "Beim Boss zu gierig werden. Schlag nur zu, wenn oben „Jetzt drauf!“ steht.",
+    "Den Wecker stellen, bevor alle Kristalle gesammelt sind."
+   ]
+  },
+  {
+   "t": "Wenn es ruckelt",
+   "list": [
+    "Grafik auf Automatisch lassen: Das Spiel passt sich deinem Gerät an.",
+    "Hilft das nicht, stelle Grafik auf Niedrig. Am Spiel ändert sich dadurch nichts."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "So liest du das Lösungsbuch",
+   "p": [
+    "Gezählt werden nur die großen Inseln, die Startinsel ist Insel 1. Kleine Plattformen, Brücken und Stufen dazwischen zählen nicht mit. Links und rechts gelten in Laufrichtung.",
+    "Der Pfeil oben im Bild zeigt immer zum nächsten Pflichtziel. Die Sterne zeigt er nicht, dafür ist dieses Buch da."
+   ]
+  },
+  {
+   "t": "Sonnenwiesen 1: Das erste Sternenlicht",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Nebenweg links ab Insel 4, 2 Sprünge.",
+    "Stern 2: Insel 6, links.",
+    "Stern 3: Nebenweg rechts ab Insel 8, ein Sprung.",
+    "Fahne: Insel 5, rechts."
+   ]
+  },
+  {
+   "t": "Sonnenwiesen 2: Die vergessene Brücke",
+   "list": [
+    "Rätsel: Brückenschalter. Fundort: Nebenweg links ab Insel 4, 4 Sprünge nach oben.",
+    "Stern 1: Nebenweg rechts ab Insel 3, 2 Sprünge.",
+    "Stern 2: Nebenweg links ab Insel 4, 4 Sprünge nach oben.",
+    "Stern 3: Insel 7, rechts.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Sonnenwiesen 3: Der Windmühlenpfad",
+   "list": [
+    "Rätsel: Sternenplatten. 1: Insel 2, in der Mitte; 2: Insel 4, rechts; 3: Insel 6, in der Mitte.",
+    "Stern 1: Nebenweg links ab Insel 4, 2 Sprünge.",
+    "Stern 2: Insel 5, rechts.",
+    "Stern 3: Nebenweg rechts ab Insel 6, 4 Sprünge.",
+    "Fahne: Insel 4, links."
+   ]
+  },
+  {
+   "t": "Sonnenwiesen 4: Die Wasserfall-Kaskaden",
+   "list": [
+    "Rätsel: Schlüssel. Fundort: Insel 5, rechts.",
+    "Stern 1: Nebenweg rechts ab Insel 4, ein Sprung.",
+    "Stern 2: Insel 5, links.",
+    "Stern 3: Nebenweg links ab Insel 7, ein Sprung nach oben.",
+    "Fahne: Insel 3, rechts."
+   ]
+  },
+  {
+   "t": "Sonnenwiesen 5: Die Glocken der Sonne",
+   "list": [
+    "Rätsel: Leuchtfeuer (mit dem Sternenpuls auslösen). 1: Insel 2, in der Mitte; 2: Insel 5, links; 3: Insel 7, in der Mitte.",
+    "Stern 1: Nebenweg links ab Insel 4, ein Sprung.",
+    "Stern 2: Nebenweg rechts ab Insel 5, 4 Sprünge.",
+    "Stern 3: Insel 7, links.",
+    "Fahne: Insel 5, rechts."
+   ]
+  },
+  {
+   "t": "Sonnenwiesen 6: König Brummbarts Hüpfburg",
+   "list": [
+    "Vor der Arena: Sammle die fünf Kristalle auf dem Weg, sonst wacht der Boss nicht auf.",
+    "Stern 1: Insel 2, rechts.",
+    "Stern 2: Nebenweg links ab Insel 3, ein Sprung.",
+    "Stern 3: Insel 4, links.",
+    "Fahne: Insel 3, rechts."
+   ],
+   "p": [
+    "König Brummbart springt mehrmals hintereinander auf dich zu. Ein roter Kreis zeigt, wo er landet. Lauf aus dem Kreis und spring über die Druckwelle. Nach dem letzten Sprung ist er benommen: Spring ihm auf den Kopf oder nutze AKTION neben ihm. Mit jedem Treffer springt er einmal öfter und schneller."
+   ]
+  },
+  {
+   "t": "Sonnenwiesen ★: Sternprüfung: Windsprint",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Insel 2, links.",
+    "Stern 2: Insel 4, vorn.",
+    "Stern 3: Plattform zwischen Insel 4 und 5.",
+    "Fahne: Insel 3, in der Mitte.",
+    "Sollzeit: 0:55. Sie bricht nichts ab, sie zählt nur für den Erfolg „Unter Soll“."
+   ]
+  },
+  {
+   "t": "Glitzerwald 1: Der tanzende Wald",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Nebenweg links ab Insel 3, 3 Sprünge.",
+    "Stern 2: Plattform zwischen Insel 3 und 4.",
+    "Stern 3: Nebenweg rechts ab Insel 5, 4 Sprünge.",
+    "Fahne: Insel 3, rechts."
+   ]
+  },
+  {
+   "t": "Glitzerwald 2: Das Rätsel der Lichtsteine",
+   "list": [
+    "Rätsel: Lichtsteine, genau in dieser Reihenfolge. 1: Insel 3, vorn; 2: Insel 3, links; 3: Insel 3, rechts.",
+    "Stern 1: Nebenweg links ab Insel 3, 2 Sprünge.",
+    "Stern 2: Nebenweg rechts ab Insel 3, 4 Sprünge.",
+    "Stern 3: Plattform zwischen Insel 5 und 6.",
+    "Fahne: Insel 3, am Anfang."
+   ]
+  },
+  {
+   "t": "Glitzerwald 3: Das Laternenlabyrinth",
+   "list": [
+    "Rätsel: Sternenplatten. 1: Nebenweg links ab Insel 2, 3 Sprünge; 2: Nebenweg rechts ab Insel 2, 4 Sprünge; 3: Insel 4, in der Mitte.",
+    "Stern 1: Nebenweg links ab Insel 2, 3 Sprünge.",
+    "Stern 2: Nebenweg links ab Insel 4, 2 Sprünge.",
+    "Stern 3: Plattform zwischen Insel 4 und 5, in der Luft.",
+    "Fahne: Insel 2, in der Mitte."
+   ]
+  },
+  {
+   "t": "Glitzerwald 4: Die fliegende Pilzpost",
+   "list": [
+    "Rätsel: Zwei Schalter. 1: Insel 2, in der Mitte; 2: Insel 5, in der Mitte.",
+    "Stern 1: Nebenweg rechts ab Insel 2, ein Sprung.",
+    "Stern 2: Insel 5, rechts.",
+    "Stern 3: Plattform zwischen Insel 6 und 7, in der Luft.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Glitzerwald 5: Die Nachtwache",
+   "list": [
+    "Rätsel: Wecker. Fundort: Insel 5, in der Mitte.",
+    "AKTION am Wecker lässt den Weg zum Portal erscheinen. Oben läuft die Zeit. Läufst du zu spät los, stellst du ihn einfach noch einmal.",
+    "Stern 1: Nebenweg rechts ab Insel 3, 2 Sprünge.",
+    "Stern 2: Insel 4, links.",
+    "Stern 3: Plattform zwischen Insel 5 und 6, in der Luft.",
+    "Fahne: Insel 5, rechts."
+   ]
+  },
+  {
+   "t": "Glitzerwald 6: Madame Sporas Ballsaal",
+   "list": [
+    "Vor der Arena: Sammle die fünf Kristalle auf dem Weg, sonst wacht der Boss nicht auf.",
+    "Stern 1: Nebenweg links ab Insel 2, ein Sprung.",
+    "Stern 2: Plattform zwischen Insel 3 und 4, in der Luft.",
+    "Stern 3: Insel 4, rechts.",
+    "Fahne: Insel 3, in der Mitte."
+   ],
+   "p": [
+    "Madame Spora verschießt Sporen und dreht dann einen Lichtstrahl. Der Strahl blinkt kurz, bevor er gefährlich wird. Spring darüber, wenn er bei dir ankommt. Ab dem ersten Treffer sind es zwei Strahlen, danach kommen Druckwellen dazu. Ihre Schwachphase dauert mit 5 Sekunden lange."
+   ]
+  },
+  {
+   "t": "Glitzerwald ★: Sternprüfung: Tanz im Dunkeln",
+   "list": [
+    "Rätsel: Leuchtfeuer (mit dem Sternenpuls auslösen). 1: Insel 2, in der Mitte; 2: Insel 4, in der Mitte; 3: Insel 5, in der Mitte.",
+    "Stern 1: Plattform zwischen Insel 2 und 3, in der Luft.",
+    "Stern 2: Insel 4, links.",
+    "Stern 3: Nebenweg links ab Insel 5, ein Sprung.",
+    "Fahne: Insel 3, am Anfang.",
+    "Sollzeit: 1:20. Sie bricht nichts ab, sie zählt nur für den Erfolg „Unter Soll“.",
+    "Es ist dunkel. Dein Stern leuchtet nur die nahe Umgebung aus, folge den Funken."
+   ]
+  },
+  {
+   "t": "Korallenbucht 1: Blubber voraus!",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Nebenweg links ab Insel 4, 2 Sprünge.",
+    "Stern 2: Insel 5, links.",
+    "Stern 3: Nebenweg rechts ab Insel 6, ein Sprung.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Korallenbucht 2: Das Muscheltor",
+   "list": [
+    "Rätsel: Zwei Schalter. 1: Insel 4, links; 2: Insel 6, vorn.",
+    "Stern 1: Nebenweg links ab Insel 3, 2 Sprünge nach oben.",
+    "Stern 2: Insel 6, rechts.",
+    "Stern 3: Plattform zwischen Insel 7 und 8, in der Luft.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Korallenbucht 3: Der singende Korallengarten",
+   "list": [
+    "Rätsel: Lichtsteine, genau in dieser Reihenfolge. 1: Insel 3, rechts; 2: Insel 3, links; 3: Insel 3, rechts; 4: Insel 3, links.",
+    "Stern 1: Nebenweg rechts ab Insel 3, 2 Sprünge.",
+    "Stern 2: Plattform zwischen Insel 4 und 5.",
+    "Stern 3: Nebenweg links ab Insel 5, ein Sprung.",
+    "Fahne: Insel 3, am Anfang."
+   ]
+  },
+  {
+   "t": "Korallenbucht 4: Die Gezeitenuhr",
+   "list": [
+    "Rätsel: Wecker. Fundort: Insel 4, in der Mitte.",
+    "AKTION am Wecker lässt den Weg zum Portal erscheinen. Oben läuft die Zeit. Läufst du zu spät los, stellst du ihn einfach noch einmal.",
+    "Stern 1: Nebenweg rechts ab Insel 3, 2 Sprünge nach oben.",
+    "Stern 2: Plattform zwischen Insel 4 und 5, in der Luft.",
+    "Stern 3: Nebenweg links ab Insel 5, ein Sprung.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Korallenbucht 5: Die versunkene Treppe",
+   "list": [
+    "Rätsel: Sternenplatten. 1: Insel 2, in der Mitte; 2: Insel 4, in der Mitte; 3: Insel 5, in der Mitte.",
+    "Stern 1: Insel 3, links.",
+    "Stern 2: Nebenweg links ab der Plattform zwischen Insel 4 und 5, 4 Sprünge.",
+    "Stern 3: Insel 5, rechts.",
+    "Fahne: Insel 3, rechts."
+   ]
+  },
+  {
+   "t": "Korallenbucht 6: Käpt’n Zwicks Lagune",
+   "list": [
+    "Vor der Arena: Sammle die fünf Kristalle auf dem Weg, sonst wacht der Boss nicht auf.",
+    "Stern 1: Insel 3, rechts.",
+    "Stern 2: Nebenweg links ab Insel 3, 2 Sprünge.",
+    "Stern 3: Insel 4, links.",
+    "Fahne: Insel 3, in der Mitte."
+   ],
+   "p": [
+    "Käpt’n Zwick pustet Blasen und stürmt dann geradeaus auf dich zu. Bleib stehen, bis er losrennt, und weiche zur Seite aus. Am Rand der Arena bleibt er benommen liegen. Nach dem ersten Treffer stürmt er zweimal, danach folgt noch eine Druckwelle."
+   ]
+  },
+  {
+   "t": "Korallenbucht ★: Sternprüfung: Springflut",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Plattform zwischen Insel 1 und 2, in der Luft.",
+    "Stern 2: Plattform zwischen Insel 2 und 3.",
+    "Stern 3: Plattform zwischen Insel 3 und 4.",
+    "Fahne: Insel 2, in der Mitte.",
+    "Sollzeit: 1:05. Sie bricht nichts ab, sie zählt nur für den Erfolg „Unter Soll“."
+   ]
+  },
+  {
+   "t": "Frosthöhen 1: Der eisige Aufstieg",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Nebenweg rechts ab Insel 3, ein Sprung.",
+    "Stern 2: Insel 5, rechts.",
+    "Stern 3: Nebenweg links ab Insel 6, 4 Sprünge.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Frosthöhen 2: Die Kristallhöhle",
+   "list": [
+    "Rätsel: Schlüssel. Fundort: Nebenweg rechts ab Insel 4, 5 Sprünge nach oben.",
+    "Stern 1: Nebenweg links ab Insel 4, 4 Sprünge nach oben.",
+    "Stern 2: Nebenweg rechts ab Insel 4, 5 Sprünge nach oben.",
+    "Stern 3: Plattform zwischen Insel 5 und 6, in der Luft.",
+    "Fahne: Insel 4, am Anfang."
+   ]
+  },
+  {
+   "t": "Frosthöhen 3: Das Frostpendel",
+   "list": [
+    "Rätsel: Zwei Schalter. 1: Insel 2, links; 2: Insel 5, vorn.",
+    "Stern 1: Nebenweg rechts ab Insel 3, 2 Sprünge.",
+    "Stern 2: Insel 5, rechts.",
+    "Stern 3: Plattform zwischen Insel 6 und 7, in der Luft.",
+    "Fahne: Insel 3, links."
+   ]
+  },
+  {
+   "t": "Frosthöhen 4: Die Eisschollenflucht",
+   "list": [
+    "Rätsel: Sternenplatten. 1: Insel 2, in der Mitte; 2: Insel 4, links; 3: Insel 5, in der Mitte.",
+    "Stern 1: Nebenweg rechts ab Insel 3, 3 Sprünge.",
+    "Stern 2: Insel 4, links.",
+    "Stern 3: Nebenweg links ab Insel 5, ein Sprung.",
+    "Fahne: Insel 3, rechts."
+   ]
+  },
+  {
+   "t": "Frosthöhen 5: Der Auroraturm",
+   "list": [
+    "Rätsel: Leuchtfeuer (mit dem Sternenpuls auslösen). 1: Insel 1, links; 2: Insel 3, in der Mitte; 3: Insel 5, in der Mitte.",
+    "Stern 1: Insel 2, rechts.",
+    "Stern 2: Nebenweg links ab Insel 4, ein Sprung.",
+    "Stern 3: Insel 6, in der Mitte, in der Luft.",
+    "Fahne: Insel 3, rechts."
+   ]
+  },
+  {
+   "t": "Frosthöhen 6: Frorrs Thronsaal",
+   "list": [
+    "Vor der Arena: Sammle die fünf Kristalle auf dem Weg, sonst wacht der Boss nicht auf.",
+    "Stern 1: Insel 3, links.",
+    "Stern 2: Nebenweg links ab Insel 3, ein Sprung.",
+    "Stern 3: Insel 4, rechts.",
+    "Fahne: Insel 3, in der Mitte."
+   ],
+   "p": [
+    "Frorr hat keine normale Schwachphase. Er rollt einen großen Schneeball auf dich zu. Drücke AKTION, wenn der Ball dicht vor dir ist, dann fliegt er zurück und trifft ihn. Später kommen Druckwellen und Eiszapfen dazu, deren Kreise am Boden dich warnen."
+   ]
+  },
+  {
+   "t": "Frosthöhen ★: Sternprüfung: Rutschpartie",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Insel 2, links.",
+    "Stern 2: Plattform zwischen Insel 3 und 4, in der Luft.",
+    "Stern 3: Plattform zwischen Insel 4 und 5.",
+    "Fahne: Insel 3, in der Mitte.",
+    "Sollzeit: 1:05. Sie bricht nichts ab, sie zählt nur für den Erfolg „Unter Soll“."
+   ]
+  },
+  {
+   "t": "Glutgipfel 1: Der Pfad der Glut",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Nebenweg links ab Insel 3, 4 Sprünge.",
+    "Stern 2: Insel 5, links.",
+    "Stern 3: Nebenweg rechts ab Insel 6, ein Sprung.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Glutgipfel 2: Die Zahnradschmiede",
+   "list": [
+    "Rätsel: Sternenplatten. 1: Insel 2, in der Mitte; 2: Insel 4, links; 3: Insel 5, in der Mitte.",
+    "Stern 1: Plattform zwischen Insel 1 und 2, in der Luft.",
+    "Stern 2: Nebenweg rechts ab Insel 4, 2 Sprünge.",
+    "Stern 3: Insel 5, rechts.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Glutgipfel 3: Flucht vor der Lava",
+   "list": [
+    "Rätsel: Schlüssel. Fundort: Insel 4, vorn.",
+    "Stern 1: Insel 4, rechts.",
+    "Stern 2: Nebenweg links ab Insel 4, 4 Sprünge.",
+    "Stern 3: Plattform zwischen Insel 6 und 7, in der Luft.",
+    "Fahne: Insel 4, am Anfang."
+   ]
+  },
+  {
+   "t": "Glutgipfel 4: Rauchzeichen",
+   "list": [
+    "Rätsel: Leuchtfeuer (mit dem Sternenpuls auslösen). 1: Insel 2, in der Mitte; 2: Insel 4, in der Mitte; 3: Insel 5, in der Mitte.",
+    "Stern 1: Insel 3, in der Mitte, in der Luft.",
+    "Stern 2: Nebenweg links ab der Plattform zwischen Insel 3 und 4, ein Sprung.",
+    "Stern 3: Insel 5, links.",
+    "Fahne: Insel 3, am Anfang."
+   ]
+  },
+  {
+   "t": "Glutgipfel 5: Das Herz des Vulkans",
+   "list": [
+    "Rätsel: Wecker. Fundort: Insel 4, in der Mitte.",
+    "AKTION am Wecker lässt den Weg zum Portal erscheinen. Oben läuft die Zeit. Läufst du zu spät los, stellst du ihn einfach noch einmal.",
+    "Stern 1: Nebenweg rechts ab Insel 3, 2 Sprünge nach oben.",
+    "Stern 2: Plattform zwischen Insel 4 und 5, in der Luft.",
+    "Stern 3: Nebenweg links ab Insel 5, ein Sprung.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Glutgipfel 6: Magmauls Krater",
+   "list": [
+    "Vor der Arena: Sammle die fünf Kristalle auf dem Weg, sonst wacht der Boss nicht auf.",
+    "Stern 1: Insel 2, rechts.",
+    "Stern 2: Nebenweg links ab Insel 3, 4 Sprünge.",
+    "Stern 3: Insel 4, links.",
+    "Fahne: Insel 3, in der Mitte."
+   ],
+   "p": [
+    "Magmaul taucht rund um die Insel in die Lava ab und wirft Lavabrocken. Achte auf die Kreise am Boden. Danach schnappt er nach dir und bleibt auf der Insel liegen: Das ist deine Chance. Bleib in Bewegung und steh nicht am Rand."
+   ]
+  },
+  {
+   "t": "Glutgipfel ★: Sternprüfung: Feuertaufe",
+   "list": [
+    "Rätsel: Sternenplatten. 1: Insel 2, in der Mitte; 2: Insel 4, in der Mitte; 3: Insel 5, in der Mitte.",
+    "Stern 1: Plattform zwischen Insel 2 und 3, in der Luft.",
+    "Stern 2: Plattform zwischen Insel 4 und 5.",
+    "Stern 3: Nebenweg links ab Insel 5, 3 Sprünge.",
+    "Fahne: Insel 4, am Anfang.",
+    "Sollzeit: 1:25. Sie bricht nichts ab, sie zählt nur für den Erfolg „Unter Soll“."
+   ]
+  },
+  {
+   "t": "Sternenhimmel 1: Die zerbrochene Himmelsstraße",
+   "list": [
+    "Rätsel: Zwei Schalter. 1: Insel 2, rechts; 2: Nebenweg links ab Insel 3, 3 Sprünge.",
+    "Stern 1: Nebenweg links ab Insel 3, 3 Sprünge.",
+    "Stern 2: Nebenweg rechts ab Insel 3, 2 Sprünge nach oben.",
+    "Stern 3: Plattform zwischen Insel 4 und 5, in der Luft.",
+    "Fahne: Insel 3, rechts."
+   ]
+  },
+  {
+   "t": "Sternenhimmel 2: Der Orbitgarten",
+   "list": [
+    "Rätsel: Sternenplatten. 1: Insel 2, in der Mitte; 2: Plattform zwischen Insel 3 und 4; 3: Insel 4, in der Mitte.",
+    "Stern 1: Insel 2, links.",
+    "Stern 2: Nebenweg links ab der Plattform zwischen Insel 3 und 4, 2 Sprünge.",
+    "Stern 3: Plattform zwischen Insel 4 und 5, in der Luft.",
+    "Fahne: Insel 3, rechts."
+   ]
+  },
+  {
+   "t": "Sternenhimmel 3: Kometenflug",
+   "list": [
+    "Rätsel: Lichtsteine, genau in dieser Reihenfolge. 1: Insel 3, in der Mitte; 2: Insel 6, in der Mitte; 3: Insel 7, in der Mitte.",
+    "Stern 1: Nebenweg links ab Insel 5, ein Sprung.",
+    "Stern 2: Insel 6, links.",
+    "Stern 3: Insel 9, rechts.",
+    "Fahne: Insel 5, in der Mitte."
+   ]
+  },
+  {
+   "t": "Sternenhimmel 4: Die Sekunden der Zeit",
+   "list": [
+    "Rätsel: Wecker. Fundort: Insel 4, in der Mitte.",
+    "AKTION am Wecker lässt den Weg zum Portal erscheinen. Oben läuft die Zeit. Läufst du zu spät los, stellst du ihn einfach noch einmal.",
+    "Stern 1: Nebenweg links ab Insel 3, 4 Sprünge.",
+    "Stern 2: Insel 4, rechts.",
+    "Stern 3: Plattform zwischen Insel 4 und 5, in der Luft.",
+    "Fahne: Insel 4, rechts."
+   ]
+  },
+  {
+   "t": "Sternenhimmel 5: Der letzte Funke",
+   "list": [
+    "Rätsel: Leuchtfeuer (mit dem Sternenpuls auslösen). 1: Insel 2, in der Mitte; 2: Insel 5, links; 3: Insel 7, in der Mitte.",
+    "Stern 1: Insel 3, links.",
+    "Stern 2: Nebenweg rechts ab Insel 5, 4 Sprünge.",
+    "Stern 3: Insel 7, rechts.",
+    "Fahne: Insel 5, in der Mitte."
+   ]
+  },
+  {
+   "t": "Sternenhimmel 6: Das Herz der Sterne",
+   "list": [
+    "Vor der Arena: Sammle die fünf Kristalle auf dem Weg, sonst wacht der Boss nicht auf.",
+    "Stern 1: Insel 3, rechts.",
+    "Stern 2: Nebenweg rechts ab Insel 4, ein Sprung.",
+    "Stern 3: Insel 5, links.",
+    "Fahne: Insel 4, in der Mitte."
+   ],
+   "p": [
+    "Nox hat sechs Lebenspunkte und mischt alles, was du kennst: Druckwellen, Lichtstrahlen, dunkle Brocken und zuletzt zwei Hopser als Helfer. Nach jeder Angriffsfolge ist er etwa vier Sekunden verwundbar. Wer Treffer vermeiden will, wartet lieber eine Runde ab, statt im letzten Moment noch hinzulaufen."
+   ]
+  },
+  {
+   "t": "Sternenhimmel ★: Sternprüfung: Milchstraße",
+   "list": [
+    "Kein Rätsel: Fünf Kristalle genügen.",
+    "Stern 1: Insel 2, in der Mitte, in der Luft.",
+    "Stern 2: Plattform zwischen Insel 3 und 4.",
+    "Stern 3: Plattform zwischen Insel 4 und 5.",
+    "Fahne: Insel 3, in der Mitte.",
+    "Sollzeit: 1:40. Sie bricht nichts ab, sie zählt nur für den Erfolg „Unter Soll“."
+   ]
+  },
+  {
+   "t": "Freischaltungen",
+   "list": [
+    "Das nächste Level öffnet sich, sobald das davor geschafft ist. Nach dem Boss geht es in die nächste Welt.",
+    "Sternprüfung Sonnenwiesen: ab 10 Sternen.",
+    "Sternprüfung Glitzerwald: ab 20 Sternen.",
+    "Sternprüfung Korallenbucht: ab 32 Sternen.",
+    "Sternprüfung Frosthöhen: ab 45 Sternen.",
+    "Sternprüfung Glutgipfel: ab 60 Sternen.",
+    "Sternprüfung Sternenhimmel: ab 80 Sternen.",
+    "Anzug Morgenrot: 300 Funken, je Figur einzeln.",
+    "Anzug Waldgeist: 600 Funken, je Figur einzeln.",
+    "Anzug Mitternacht: 1000 Funken, je Figur einzeln.",
+    "Anzug Zuckerwatte: 1500 Funken, je Figur einzeln.",
+    "Anzug Goldstern: 2500 Funken, je Figur einzeln."
+   ]
+  },
+  {
+   "t": "Alle 27 Erfolge",
+   "list": [
+    "Erster Funke: Schaffe dein erstes Level.",
+    "Sonnenwiesen befreit: Besiege den Boss dieser Welt.",
+    "Glitzerwald befreit: Besiege den Boss dieser Welt.",
+    "Korallenbucht befreit: Besiege den Boss dieser Welt.",
+    "Frosthöhen befreit: Besiege den Boss dieser Welt.",
+    "Glutgipfel befreit: Besiege den Boss dieser Welt.",
+    "Sternenhimmel befreit: Besiege den Boss dieser Welt.",
+    "Sternenheld: Schaffe alle 36 Hauptlevel.",
+    "Sternensucher: Sammle 25 Sterne.",
+    "Sternenfänger: Sammle 75 Sterne.",
+    "Der ganze Himmel: Sammle alle 126 Sterne.",
+    "Makellos: Hole eine Goldmedaille: alle 3 Sterne, kein Treffer, kein Sturz.",
+    "Goldregen: Hole 12 Goldmedaillen.",
+    "Geprüft: Bestehe eine Sternprüfung.",
+    "Meisterprüfung: Bestehe alle sechs Sternprüfungen.",
+    "Funkensammler: Sammle insgesamt 1.000 Funken.",
+    "Funkenschatz: Sammle insgesamt 10.000 Funken.",
+    "Hopserschreck: Besiege 50 Gegner.",
+    "Freie Bahn: Besiege 300 Gegner.",
+    "Sternstampfer: Stampfe 50 Mal.",
+    "Neuer Anzug: Kaufe einen Anzug.",
+    "Alle für einen: Schaffe mit jeder der vier Figuren ein Level.",
+    "Zusammen stark: Schaffe ein Level zu mehreren.",
+    "Tagesinsel: Schaffe eine Tagesinsel.",
+    "Stammgast: Schaffe an 7 Tagen in Folge die Tagesinsel.",
+    "Schneller Blitz: Schaffe ein Hauptlevel in unter 60 Sekunden.",
+    "Unter Soll: Schaffe eine Sternprüfung unter der Sollzeit."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist aus KIKO geworden?",
+   "a": "FUNKELFALL ist die komplett neu gebaute und erweiterte Fassung. Das alte KIKO findest du weiter in der Spieleliste und unter Extras."
+  },
+  {
+   "q": "Ich finde einen Stern nicht. Verpasse ich etwas?",
+   "a": "Nur für die Sternprüfungen brauchst du eine bestimmte Anzahl. Die Geschichte kannst du ganz ohne Sterne beenden. Alle Fundorte stehen im Lösungsbuch."
+  },
+  {
+   "q": "Warum öffnet sich das Portal nicht?",
+   "a": "Es fehlt ein Kristall, das Rätsel ist offen oder der Boss steht noch. Der Pfeil oben zeigt dir, was als Nächstes dran ist."
+  },
+  {
+   "q": "Kann ich ohne Internet spielen?",
+   "a": "Ja, sobald das Spiel einmal vollständig geladen ist. Nur der Google-Speicher braucht Internet."
+  },
+  {
+   "q": "Wann wechselt die Tagesinsel?",
+   "a": "Um Mitternacht nach der Uhr deines Geräts. Der erste Abschluss des Tages bringt 100 Funken extra."
+  },
+  {
+   "q": "Gibt es das Spiel auf Englisch?",
+   "a": "Ja. Es richtet sich nach deinem Gerät, umstellen kannst du es in den Einstellungen."
+  }
+ ]
+}

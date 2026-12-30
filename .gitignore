@@ -5,3 +5,5 @@ tools/package*.json
 concrete-pulse-src/node_modules/
 tools/riftzone-figuren/tmp/
 bunte-insel-src/.sf-cache/
+funkelfall-src/node_modules/
+funkelfall-src/tools/cache/

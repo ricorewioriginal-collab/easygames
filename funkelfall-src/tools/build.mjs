@@ -1,0 +1,3 @@
+// node tools/build.mjs [--dev] -> ../funkelfall/funkelfall.js
+import { build } from 'esbuild'; import { statSync } from 'fs'; const d = new URL('..', import.meta.url).pathname, dev = process.argv.includes('--dev'); const o = d + '../funkelfall/funkelfall.js';
+await build({ absWorkingDir: d, entryPoints: ['src/main.js'], bundle: true, format: 'iife', target: ['es2022', 'chrome100', 'safari15'], outfile: o, minify: !dev, legalComments: 'none', banner: { js: '/*! FUNKELFALL – Quellen: funkelfall-src/ · enthaelt three.js (MIT) */' } }); console.log(o, Math.round(statSync(o).size / 1024) + ' KB');
