@@ -3,6 +3,7 @@
    . , Boden  ~ Abgrund/Wasser/Lava  # Wand  p Säule  O Block  x Platte  ! Schaltkristall  a/b Schranken (rot zu / blau zu)
    t Fackel (aus)  f Fackel (an)  v Dornen  c Riss (Bombe)  h Hakenpfosten  i Eis  * Lichtfliese  B Busch  u Krug  = Steg
    m n Spiegel (/ \)  e Lichtquelle  k Lichtkelch  K L M N Klangsteine  j morscher Boden  H Strickleiter  S Quelle  1–9 Truhen  P Besonderer Ort  < > Treppen
+   Y Leiterfuß (führt zum höheren Nachbarfeld)  z: Höhenziffern je Feld  offen: Rand ist Abgrund  bahn: fahrende Platten [x1,y1,z1, x2,y2,z2]
    ex: Ausgang → Raum; zu: R = Rätsel lösen, S = Schlüssel, G = Großer Schlüssel, K = alle Gegner besiegen, * = nur mit Flagge */
 const R = s => s.trim().split('\n').map(l => l.trim());
 export const DUNG = {
@@ -15,12 +16,164 @@ export const DUNG = {
   himmel: { n: 'Himmelswrack', th: 'himmel', mus: 'flug', lv: 30, pool: ['qualle', 'greif', 'sturmauge', 'kristall', 'windwolf'], start: 'w1', aus: 'S' },
   see: { n: 'Thalvara, das versunkene Schloss', th: 'see', mus: 'tiefe', lv: 28, pool: ['angler', 'seepferd', 'krabbe3', 'qualle2', 'tiefritter'], start: 'k1', aus: 'S' },
   laterne: { n: 'Laternenkrypta', th: 'gruft', mus: 'hoehle', lv: 24, pool: ['dochtgeist', 'russfleder', 'kerzenspinne', 'wachsgolem', 'laternritter'], start: 'c1', aus: 'S' },
+  grat: { n: 'Kranichgrat', th: 'berg', mus: 'flug', lv: 22, pool: ['gratfalke', 'gratwolf', 'geroell', 'sonnenechse'], start: 'q1', aus: 'S' },
   wrack: { n: 'Geisterschiff Ohneklang', th: 'geist', mus: 'hoehle', lv: 27, pool: ['russfleder', 'dochtgeist', 'tiefritter', 'gischtangler'], start: 'n1', aus: 'S' },
   koralle: { n: 'Korallenschlund', th: 'grotte', mus: 'hoehle', lv: 25, pool: ['riffkrabbe', 'wellenqualle', 'brandungsnatter', 'gischtangler'], start: 'm1', aus: 'S' },
   turm: { n: 'Turm der Stille', th: 'stille', mus: 'stille', lv: 34, pool: ['stillritter', 'schemen', 'nachtauge', 'nachtweber', 'leertreant', 'nachtdrake'], start: 't1', aus: 'S' }
 };
 const T = (i, n = 1) => ({ i, n }), G = g => ({ g }), M = m => ({ m }), KEY = { key: 1 }, BIG = { big: 1 }, SPL = n => ({ s: n }), TOOL = t => ({ tool: t }), ER = { er: 1 };
 export const RAUM = {
+/* ------------------------------------------------ Kranichgrat: Berg mit Höhenstufen (z), Leitern (Y) und fahrenden Platten (bahn) */
+q1: { d: 'grat', ex: { N: 'q2' }, offen: 1, mon: 2, tipp: 'Leitern: Lauf dagegen oder drücke Aktion. Von einer Kante kannst du nach unten springen.', truhe: { 1: T('trank2', 2), 2: T('honig') }, r: R(`
+  ~~~~.......~~~~
+  ~~~..p...p..~2~
+  ~~...........Y~
+  ~~p..,........~
+  ~~...Y..,..p.~~
+  ~~....B......~~
+  ~.........Y..~~
+  ~1...,.......~~
+  ~..p.....p...~~
+  ~~.........~~~~
+  ~~~........~~~~`), z: R(`
+  000022222220000
+  000222222222010
+  002222222222210
+  002222222222210
+  001111111111100
+  001111111111100
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000`) },
+q2: { d: 'grat', ex: { S: 'q1', N: 'q4', O: 'q3' }, offen: 1, mon: 2, tipp: 'Klangplatten: Stell dich auf eine angelegte Platte und bleib stehen. Sie fährt von allein los und wieder zurück.', truhe: { 1: T('trank2', 2), 2: G('r_quell') }, bahn: [[3, 8, 0, 10, 6, 1], [6, 3, 1, 6, 3, 3], [4, 4, 1, 2, 4, 2]], r: R(`
+  ~~~.........~~~
+  ~~~.p.,...p.~~~
+  ~~~.........~~~
+  ~2~~~~~~~~~~~~~
+  ~.~~~.....,..1.
+  ~~~~~..p.......
+  ~~~~~~~~~~~~~~~
+  ~~~~~~~~~~~~~~~
+  ~~~~~~~~~~~~~~~
+  ~~...........~~
+  ~~~..B...B..~~~`), z: R(`
+  000333333333000
+  000333333333000
+  000333333333000
+  020000000000000
+  020001111111111
+  000001111111111
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000`) },
+q3: { d: 'grat', ex: { W: 'q2' }, offen: 1, mon: 2, truhe: { 1: T('trank3'), 2: T('elixier'), 3: G('r_sonne') }, r: R(`
+  ~~~~~~~~~~~~~~~
+  ~....,.......~~
+  ~..Y.....Y...~~
+  ~............~~
+  ~.....,......~~
+  .............~~
+  ~..p.........~~
+  ~.......p....Y~
+  ~....1Y....2.3~
+  ~............~~
+  ~~~~~~~~~~~~~~~`), z: R(`
+  000000000000000
+  000011122233300
+  000011122233300
+  000011122233300
+  000011122233300
+  000011122233300
+  000011122233300
+  000011122233310
+  000011122233310
+  000011122233300
+  000000000000000`) },
+q4: { d: 'grat', ex: { S: 'q2', W: 'q5', N: 'q6' }, offen: 1, truhe: { 1: T('wein2', 2) }, r: R(`
+  ~~~~.......~~~~
+  ~~~.........~~~
+  ~~~p...,...p~~~
+  ~~...........~~
+  ~......Y..S...~
+  .......,......~
+  ~..p........1.~
+  ~.............~
+  ~~...,....p..~~
+  ~~~.........~~~
+  ~~~~.......~~~~`), z: R(`
+  000011111110000
+  000111111111000
+  000111111111000
+  001111111111100
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000`) },
+q5: { d: 'grat', ex: { O: 'q4' }, offen: 1, mon: 1, tipp: 'Drei Platten, drei Richtungen: Die goldenen Lichter zeigen, wohin jede Platte fährt.', truhe: { 1: T('sfrucht', 2), 2: T('elixier', 2) }, bahn: [[11, 5, 0, 8, 5, 1], [6, 5, 1, 3, 2, 3], [1, 4, 3, 1, 8, 0]], r: R(`
+  ~~~~~~~~~~~~~~~
+  ~1.~~~~~~~~~~~~
+  ~..~~~~~~~~~~~~
+  ~..~~~~~~~~~...
+  ~~~~~~~~~~~~...
+  ~~~~~~~.~~~~...
+  ~~~~~~~~~~~~...
+  ~~~~~~~~~~~~...
+  ~~~~~~~~~~~~~~~
+  ~......,~~~~~~~
+  ~......2~~~~~~~`), z: R(`
+  000000000000000
+  033000000000000
+  033000000000000
+  033000000000000
+  000000000000000
+  000000010000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000`) },
+q6: { d: 'grat', ex: { S: 'q4', N: 'q7' }, offen: 1, mon: 3, tipp: 'Die Steilwand: vier Stufen hoch. Schau ruhig einmal nach unten.', truhe: { 1: T('trank3', 2), 2: G('r_kraft') }, bahn: [[9, 6, 2, 5, 6, 2]], r: R(`
+  ~~~.........~~~
+  ~~~..p...p..~~~
+  ~~~....,....~~~
+  ~.........Y...~
+  ~2............~
+  ~..Y.~~~~~.,..~
+  ~....~~~~~...1~
+  ~..........Y..~
+  ~.....,.......~
+  ~..Y.......,.p~
+  ~~~.........~~~`), z: R(`
+  000444444444000
+  000444444444000
+  000444444444000
+  033333333333330
+  033333333333330
+  022220000022220
+  022220000022220
+  011111111111110
+  011111111111110
+  000000000000000
+  000000000000000`) },
+q7: { d: 'grat', ex: { S: 'q6' }, glocke: [7, 0], offen: 1, boss: 'b_kranich', szene: 'boss_kranich', truhe: { 1: T('elixier', 2) }, kiste: 'B', r: R(`
+  ~~~~~.....~~~~~
+  ~~~....P....~~~
+  ~~...........~~
+  ~..,.........~~
+  ~.............~
+  ~.............~
+  ~.........,...~
+  ~~............~
+  ~~..1........~~
+  ~~~.........~~~
+  ~~~~~.....~~~~~`) },
 /* ------------------------------------------------ Geisterschiff Ohneklang (freiwillig, treibt im Nordwesten, nur mit dem Boot) */
 n1: { d: 'wrack', ex: { N: 'n2' }, mon: 2, truhe: { 1: T('wein2', 2) }, r: R(`
   ~~~#.......#~~~
@@ -1404,10 +1557,15 @@ t11: GEH('turm', 't7', 'u_glas', `
 /* Morscher Boden: Raum → [Felder, darunter]. Wer darauf tritt, fällt ins Stockwerk darunter. */
 export const FALL = { a3: [[[13, 10], [12, 10]], 'a7'], g8: [[[2, 1], [3, 1], [2, 2]], 'g11'], r3: [[[15, 3], [15, 4], [15, 5]], 'r10'], l6: [[[14, 10], [15, 10], [15, 9]], 'l9'], f5: [[[2, 9], [3, 9], [2, 8]], 'f11'], v7: [[[1, 11], [2, 11], [1, 10]], 'v11'], w5: [[[14, 2], [13, 2], [15, 3]], 'w7'], k6: [[[15, 10], [15, 11], [14, 11]], 'k9'], t7: [[[14, 10], [13, 10], [15, 9]], 't11'] };
 /* Stockwerke: 0 = Eingang. Türen zwischen Stockwerken sind Treppen. */
-export const ETAGE = { a: { a1: -1, a2: -1, a3: -2, a4: -2, a5: -2, a6: -3, a7: -3 }, g: { g1: -1, g2: -1, g3: -1, g4: -1, g5: -1, g6: -2, g7: -2, g8: -2, g9: -2, g10: -3, g11: -3 }, r: { r1: 0, r2: 0, r4: 0, r5: 0, r3: 1, r7: 1, r6: 2, r8: 2, r9: 3, r10: 0 }, l: { l1: 0, l2: -1, l3: -1, l4: -1, l5: -1, l6: -2, l7: -2, l8: -3, l9: -3 }, f: { f1: 0, f2: 1, f4: 1, f3: 2, f6: 2, f5: 3, f7: 3, f8: 4, f9: 4, f10: 5, f11: 2 }, v: { v1: -1, v2: -2, v4: -2, v5: -2, v3: -3, v7: -3, v6: -4, v8: -5, v9: -5, v10: -6, v11: -4 }, w: { w1: 0, w2: 1, w3: 1, w4: 1, w5: 2, w6: 3, w7: 1 }, k: { k1: 0, k2: -1, k3: -1, k4: -1, k5: -1, k6: -2, k7: -2, k8: -3, k9: -3 }, n: { n1: 0, n2: 0, n3: 0, n4: 0, n5: 1 }, m: { m1: -1, m2: -1, m3: -1, m4: -1, m5: -2 }, c: { c1: -1, c2: -1, c3: -1, c4: -1, c5: -1, c6: -2, c7: -2, c8: -2, c9: -2, c10: -3 }, t: { t1: 0, t2: 1, t3: 2, t5: 2, t4: 3, t6: 4, t7: 5, t9: 5, t8: 6, t10: 7, t11: 4 } };
+export const ETAGE = { a: { a1: -1, a2: -1, a3: -2, a4: -2, a5: -2, a6: -3, a7: -3 }, g: { g1: -1, g2: -1, g3: -1, g4: -1, g5: -1, g6: -2, g7: -2, g8: -2, g9: -2, g10: -3, g11: -3 }, r: { r1: 0, r2: 0, r4: 0, r5: 0, r3: 1, r7: 1, r6: 2, r8: 2, r9: 3, r10: 0 }, l: { l1: 0, l2: -1, l3: -1, l4: -1, l5: -1, l6: -2, l7: -2, l8: -3, l9: -3 }, f: { f1: 0, f2: 1, f4: 1, f3: 2, f6: 2, f5: 3, f7: 3, f8: 4, f9: 4, f10: 5, f11: 2 }, v: { v1: -1, v2: -2, v4: -2, v5: -2, v3: -3, v7: -3, v6: -4, v8: -5, v9: -5, v10: -6, v11: -4 }, w: { w1: 0, w2: 1, w3: 1, w4: 1, w5: 2, w6: 3, w7: 1 }, k: { k1: 0, k2: -1, k3: -1, k4: -1, k5: -1, k6: -2, k7: -2, k8: -3, k9: -3 }, n: { n1: 0, n2: 0, n3: 0, n4: 0, n5: 1 }, q: { q1: 0, q2: 1, q3: 1, q4: 2, q5: 2, q6: 3, q7: 4 }, m: { m1: -1, m2: -1, m3: -1, m4: -1, m5: -2 }, c: { c1: -1, c2: -1, c3: -1, c4: -1, c5: -1, c6: -2, c7: -2, c8: -2, c9: -2, c10: -3 }, t: { t1: 0, t2: 1, t3: 2, t5: 2, t4: 3, t6: 4, t7: 5, t9: 5, t8: 6, t10: 7, t11: 4 } };
 export const etage = id => ETAGE[id[0]]?.[id] ?? 0;
-const SPITZE = { r9: 'Baumkrone', f10: 'Gipfel', v10: 'Glutkern', w1: 'Kiel', w2: 'Frachtdeck', w3: 'Frachtdeck', w4: 'Frachtdeck', w5: 'Oberdeck', w6: 'Bug', w7: 'Zwischendeck', t10: 'Turmspitze', k8: 'Thronsaal in der Tiefe' };
+const SPITZE = { q1: 'Am Fuß des Grats', q2: 'Plattenschlucht', q3: 'Ziegenpfad', q4: 'Windwiese', q5: 'Platten im Nichts', q6: 'Steilwand', q7: 'Gipfel', r9: 'Baumkrone', f10: 'Gipfel', v10: 'Glutkern', w1: 'Kiel', w2: 'Frachtdeck', w3: 'Frachtdeck', w4: 'Frachtdeck', w5: 'Oberdeck', w6: 'Bug', w7: 'Zwischendeck', t10: 'Turmspitze', k8: 'Thronsaal in der Tiefe' };
 export const etageName = id => SPITZE[id] || (e => e === 0 ? 'Erdgeschoss' : e < 0 ? `${-e}. Untergeschoss` : `${e}. Stockwerk`)(etage(id));
-export function karte(id) { const D = RAUM[id], r = D.r, iw = r[0].length, ih = r.length, w = iw + 2, h = ih + 2, c = [Array(w).fill('#'), ...r.map(l => ['#', ...l, '#']), Array(w).fill('#')], cx = (w - 1) / 2, cy = (h - 1) / 2, door = { N: [cx, 0], S: [cx, h - 1], W: [0, cy], O: [w - 1, cy] }, my = {}; const main = DUNG[D.d]; for (const k in D.ex) my[k] = door[k]; if (main.start === id) my[main.aus] = door[main.aus]; for (const k in my) c[my[k][1]][my[k][0]] = 'D'; for (const [x, y] of FALL[id]?.[0] || []) if (c[y][x] === '.' || c[y][x] === ',') c[y][x] = 'j'; const treppe = {}; for (const k in D.ex) { const e = etage(D.ex[k]) - etage(id); if (e) treppe[k] = Math.sign(e); } return { w, h, c, door: my, treppe, at: D.at ? [...D.at] : null, em: (D.em || []).map(([x, y, d]) => [x + 1, y + 1, d]) }; }
+/* Zusätzliche Truhen in stillen Ecken: Raum: [x, y (Innenmaß), Inhalt]; tests/raeume.mjs prüft, dass nichts verstellt wird */
+const MEHR = { n2: [11, 1, T('elixier')], m1: [11, 1, T('trank3')], g2: [2, 0, T('trank2')], r8: [6, 2, T('wein2')], c7: [12, 9, T('trank3')], l1: [1, 3, T('wein2')], w1: [11, 1, T('elixier')], t3: [0, 1, T('sfrucht')], t7: [14, 7, T('elixier')], k2: [12, 9, T('elixier')], m2: [11, 1, T('trank3')], a1: [11, 1, T('wein')], a5: [9, 3, T('kraut', 3)], r1: [2, 0, T('honig')], l2: [11, 1, T('wein2')], l6: [8, 6, T('honig')], v8: [14, 2, T('wein2', 2)], w2: [5, 6, T('elixier')], r2: [2, 0, T('wein2')], r6: [12, 9, T('honig')], c1: [0, 1, T('trank3')], v1: [11, 1, T('wein2', 2)], t1: [3, 2, T('elixier')], n1: [3, 2, T('trank3', 2)], a3: [8, 1, T('trank2')], g1: [0, 1, T('wein')], c2: [11, 1, T('trank3')], f8: [14, 2, T('trank3')], v2: [11, 1, T('wein2', 2)], k1: [2, 0, T('trank3', 2)] };
+for (const k in MEHR) { const [x, y, t] = MEHR[k], D = RAUM[k]; D.r[y] = D.r[y].slice(0, x) + '8' + D.r[y].slice(x + 1); D.truhe = { ...D.truhe, 8: t }; }
+export function karte(id) { const D = RAUM[id], r = D.r, iw = r[0].length, ih = r.length, w = iw + 2, h = ih + 2, c = [Array(w).fill('#'), ...r.map(l => ['#', ...l, '#']), Array(w).fill('#')], cx = (w - 1) / 2, cy = (h - 1) / 2, door = { N: [cx, 0], S: [cx, h - 1], W: [0, cy], O: [w - 1, cy] }, my = {}; const main = DUNG[D.d]; for (const k in D.ex) my[k] = door[k]; if (main.start === id) my[main.aus] = door[main.aus]; for (const k in my) c[my[k][1]][my[k][0]] = 'D'; for (const [x, y] of FALL[id]?.[0] || []) if (c[y][x] === '.' || c[y][x] === ',') c[y][x] = 'j'; const treppe = {}; for (const k in D.ex) { const e = etage(D.ex[k]) - etage(id); if (e) treppe[k] = Math.sign(e); } // Berg: Höhenziffern (gleiche Maße wie r), offener Rand, fahrende Platten [x1,y1,z1, x2,y2,z2] in Kartenfeldern ohne Rand
+  let z = null; if (D.z) { z = [Array(w).fill('0'), ...D.z.map(l => ['0', ...l, '0']), Array(w).fill('0')]; for (const k in my) { const [x, y] = my[k], d = { N: [0, 1], S: [0, -1], W: [1, 0], O: [-1, 0] }[k]; z[y][x] = z[y + d[1]][x + d[0]]; } } if (D.offen) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (c[y][x] === '#' && (!x || y === h - 1 || x === w - 1 || !y)) c[y][x] = '~';
+  return { w, h, c, z, offen: !!D.offen, bahn: (D.bahn || []).map(([a, b, e, x, y, f]) => [a + 1, b + 1, e, x + 1, y + 1, f]), door: my, treppe, at: D.at ? [...D.at] : null, em: (D.em || []).map(([x, y, d]) => [x + 1, y + 1, d]) }; }
 /* Lichtstrahl verfolgen: mir(x,y) → 'm'|'n'|null, solid(x,y) → bool; liefert Weg und getroffene Kelche */
 export function strahl(em, w, h, mir, solid, kelch) { const seg = [], hit = new Set(); for (const [ex, ey, d0] of em) { let [dx, dy] = DIRS[d0], x = ex, y = ey, px = x, py = y; for (let n = 0; n < 200; n++) { x += dx; y += dy; if (x < 0 || y < 0 || x >= w || y >= h) break; if (kelch(x, y)) { hit.add(x + ',' + y); continue; } const q = mir(x, y); if (q) { seg.push([px, py, x, y]); px = x; py = y; const t = q === 'm' ? [-dy, -dx] : [dy, dx]; dx = t[0]; dy = t[1]; continue; } if (solid(x, y)) break; } seg.push([px, py, x - dx * 0.5, y - dy * 0.5]); } return { seg, hit }; }
