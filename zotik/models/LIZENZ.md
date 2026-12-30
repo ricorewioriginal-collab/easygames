@@ -112,5 +112,6 @@ Aufbereitet mit `tools/make-zotik-fox.mjs` und `tools/zotik-fox-recolor.py` (nac
 
 ## Gefährten (`vf/*.glb`)
 Mira, Lyra, Nia, Rovan und Professorium: eigene Figuren nach dem Zotik-Master-Sheet, gebaut mit `tools/zotik-figuren/` (`bau.py`, `leute.py`).
+Dorfbewohner und Gäste (`vk_*.glb`): gleicher Baukasten (`volk.py`), im Spiel je Person eingefärbt.
 Grundkörper und Skelett: Quaternius „Universal Base Characters“ (CC0, `figuren/mann.glb`, `figuren/frau.glb`); Kleidung, Haare, Waffen und Texturen selbst gebaut.
 
