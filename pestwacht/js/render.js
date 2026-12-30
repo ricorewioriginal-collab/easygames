@@ -90,7 +90,9 @@
 
   // ---------- Kamera ----------
   function placeCam() {
-    const r = rigs[R.mode], tall = cam.aspect < 0.8 ? (R.mode === 'ward' || R.mode === 'stage' ? 1 / Math.max(0.42, cam.aspect * 0.86) : 1.3) : 1;
+    const r = rigs[R.mode], up = cam.aspect < 0.8, tall = up ? (R.mode === 'ward' ? Math.max(1, 0.62 / cam.aspect) : R.mode === 'stage' ? 1.62 : 1.3) : 1;
+    if (R.mode === 'stage') { r.yaw = up ? -1.12 : -0.12; r.pitch = up ? 0.66 : 0.5; r.tx = up ? -0.9 : 0; r.tz = up ? -0.55 : 0.5; }   // hochkant: Trupp unten, Gegner oben
+    if (R.mode === 'ward') { r.yaw = up ? -Math.PI / 2 : 0; r.pitch = up ? 1.02 : 0.86; r.tx = up ? -1.1 : 0; r.tz = up ? -0.1 : 0.4; if (ward.wall) ward.wall.visible = !up; }
     r.dist = PW.clamp(r.dist, r.min, r.max); r.pitch = PW.clamp(r.pitch, 0.42, 1.45);
     const k = r.sm = r.sm || { x: r.tx, z: r.tz, d: r.dist, y: r.yaw, p: r.pitch }, f = R.snap ? 1 : 0.28; k.x += (r.tx - k.x) * f; k.z += (r.tz - k.z) * f; k.d += (r.dist - k.d) * f; k.y += (r.yaw - k.y) * f; k.p += (r.pitch - k.p) * f;
     const cp = Math.cos(k.p), sp = Math.sin(k.p), d = k.d * FOVK * tall;
@@ -426,7 +428,7 @@
     const g = groups.ward;
     ward.room = kit(K => {
       for (let i = 0; i < 22; i++) K.box(-5.15 + i * 0.49, -0.1, 0.3, 0.47, 0.1, 7.2, i % 3 ? '#9a7466' : '#8b685c'); K.box(0, -0.4, 0.3, 11.4, 0.32, 7.8, '#5a4650');
-      K.box(0, 0, -3.4, 11.2, 2.6, 0.3, '#e6d6ba'); K.box(-5.55, 0, 0.2, 0.3, 2.6, 7.2, '#dccaae'); K.box(5.55, 0, 0.2, 0.3, 2.6, 7.2, '#dccaae'); [-5.4, -2.7, 0, 2.7, 5.4].forEach(x => K.box(x, 0, -3.22, 0.2, 2.7, 0.14, '#4b3646')); K.box(0, 2.5, -3.24, 11.2, 0.2, 0.2, '#4b3646'); K.box(0, 0, -3.22, 11, 0.3, 0.12, '#6c4d52');
+      K.box(0, 0, -3.4, 11.2, 2.6, 0.3, '#e6d6ba'); K.box(5.55, 0, 0.2, 0.3, 2.6, 7.2, '#dccaae'); [-5.4, -2.7, 0, 2.7, 5.4].forEach(x => K.box(x, 0, -3.22, 0.2, 2.7, 0.14, '#4b3646')); K.box(0, 2.5, -3.24, 11.2, 0.2, 0.2, '#4b3646'); K.box(0, 0, -3.22, 11, 0.3, 0.12, '#6c4d52');
       [-4.05, -1.35, 1.35, 4.05].forEach((x, i) => { K.box(x, 0.95, -3.2, 1.0, 1.25, 0.1, '#4b3646'); K.box(x, 1.02, -3.14, 0.84, 1.1, 0.06, i % 2 ? '#ffe2a0' : '#ffd48a', 1); K.box(x, 1.02, -3.1, 0.05, 1.1, 0.04, '#4b3646'); K.box(x, 1.5, -3.1, 0.84, 0.05, 0.04, '#4b3646'); });
       // Regale, Kräuter, Kessel, Laternen
       K.box(-5.2, 0, -1.9, 0.36, 1.7, 1.5, '#7b5a50'); [0.5, 0.95, 1.4].forEach((y, r) => { for (let i = 0; i < 5; i++) K.cyl(-5.0, y, -2.45 + i * 0.27, 0.075, 0.2, 7, ['#8fd8b8', '#e6a0a8', '#f0d27a', '#b59ad0', '#8fc8e0'][(i + r) % 5], (i + r) % 4 === 0); });
@@ -434,7 +436,7 @@
       K.cyl(4.8, 0, 0.1, 0.42, 0.18, 9, '#77737c'); K.cyl(4.8, 0.2, 0.1, 0.3, 0.42, 9, '#4c5763', 0, 0, 0, 1.2); K.cyl(4.8, 0.6, 0.1, 0.33, 0.03, 9, '#8fe0b8', 1); [0, 1, 2].forEach(i => K.cone(4.65 + i * 0.15, 0.08, 0.35, 0.08, 0.24, 5, '#ffa850', 1));
       K.box(0, 0.0, -0.05, 8.6, 0.03, 0.9, '#3f8f86'); K.box(0, 0.01, -0.05, 8.6, 0.03, 0.62, '#58a896'); K.box(-0.2, 0, 3.0, 1.2, 0.62, 0.5, '#8a6152'); K.box(-0.2, 0.62, 3.0, 1.3, 0.06, 0.6, '#a87a62'); K.cyl(0.1, 0.68, 3.0, 0.08, 0.2, 7, '#8fd8b8', 1); K.box(-0.5, 0.68, 3.0, 0.3, 0.05, 0.24, '#f7ecd2');
       K.at(-4.6, 0, 3.0, 0, 1, () => PW.Models.linde(K, 0.42, 5)); K.cyl(-4.6, -0.02, 3.0, 0.4, 0.24, 9, '#a9a3a4');
-    }); g.add(ward.room);
+    }); g.add(ward.room); ward.wall = kit(K => K.box(-5.55, 0, 0.2, 0.3, 2.6, 7.2, '#dccaae')); g.add(ward.wall);
     ward.beds = BEDS.map(p => { const o = kit(K => { K.box(0, 0.12, 0, 0.92, 0.14, 1.75, '#7b5a50'); [-1, 1].forEach(s => { K.box(s * 0.4, 0, 0.8, 0.09, 0.4, 0.09, '#5f4348'); K.box(s * 0.4, 0, -0.8, 0.09, 0.75, 0.09, '#5f4348'); }); K.box(0, 0.3, -0.82, 0.8, 0.42, 0.07, '#8a6152'); K.box(0, 0.26, 0, 0.84, 0.15, 1.62, '#f7ecd2'); K.box(0, 0.4, -0.58, 0.6, 0.12, 0.34, '#fffaf0'); }); o.position.set(p[0], 0, p[1]); g.add(o); return o; });
     ward.blanket = {}; [['wartet', '#c9a08a'], ['untersucht', '#e2a84c'], ['behandlung', '#5fae9a'], ['gesund', '#8fd08a']].forEach(([k, c]) => { ward.blanket[k] = minst(PW.Models.simple('bl' + k, K => { K.blob(0, 0.42, 0.3, 0.44, c, 0.42, 2); K.box(0, 0.36, 0.32, 0.88, 0.14, 1.06, c); K.box(0, 0.46, -0.16, 0.88, 0.06, 0.16, '#fff4dc'); }), 12, g, true); });
     ward.crowd = Fig().crowd(g, MAT.fig, 14, tier > 0); ward.sh = blobs(g, 30); ward.ring = new T.Mesh(new T.RingGeometry(1.0, 1.1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.9, depthWrite: false })); g.add(ward.ring); ward.light = new T.PointLight(0xffc070, 0.9, 12, 1.4); ward.light.position.set(0, 2.4, 0.5); g.add(ward.light); ward.h = [[0, 0, 0], [2.5, 0.2, 1]]; ward.built = true;
@@ -489,7 +491,7 @@
       const d = dayF, dusk = Math.max(0, 1 - Math.abs(d - 0.45) * 2.6), bg = scene.background, md = MOOD[R.mode];
       if (R.mode === 'city') { bg.copy(color('#1b2f4a')).lerp(color('#8cb9bc'), d).lerp(color('#d89a86'), dusk * 0.4); scene.fog.near = 34; scene.fog.far = 96; hemi.color.copy(color('#4f78b8')).lerp(color('#cfe8ea'), d); hemi.groundColor.copy(color('#3a3050')).lerp(color('#a57f78'), d); hemi.intensity = 0.5 + 0.35 * d; sun.color.copy(color('#7fa8ff')).lerp(color('#ffe0b0'), d).lerp(color('#ff9a60'), dusk * 0.7); sun.intensity = 0.55 + 1.5 * d; }
       else { bg.copy(color(md[0])); scene.fog.near = md[1]; scene.fog.far = md[2]; hemi.color.copy(color('#d3eaec')); hemi.groundColor.copy(color('#a57f78')); hemi.intensity = R.mode === 'ward' ? 0.55 : 0.85; sun.color.copy(color('#ffe0b0')); sun.intensity = R.mode === 'ward' ? 1.35 : 1.95; }
-      if (R.mode === 'world' || R.mode === 'battle') { const z = rigs[R.mode].dist * FOVK; scene.fog.near += z; scene.fog.far += z; } else if (R.mode === 'city') { const z = Math.max(0, rigs.city.dist - 20) * FOVK; scene.fog.near += z; scene.fog.far += z * 1.4; }
+      if (R.mode === 'stage' && cam.aspect < 0.8) { scene.fog.near += 8; scene.fog.far += 14; } if (R.mode === 'world' || R.mode === 'battle') { const z = rigs[R.mode].dist * FOVK; scene.fog.near += z; scene.fog.far += z; } else if (R.mode === 'city') { const z = Math.max(0, rigs.city.dist - 20) * FOVK; scene.fog.near += z; scene.fog.far += z * 1.4; }
       scene.fog.color.copy(bg); const nt = 1 - d; MAT.glow.color.setScalar(R.mode === 'city' ? 0.75 + 1.5 * nt : 1.3); MAT.halo.opacity = R.mode === 'city' ? 0.05 + 0.6 * nt : 0.5; MAT.pool.opacity = R.mode === 'city' ? 0.42 * nt : 0.3; lampL.intensity = R.mode === 'city' ? 2.4 * nt : 0; R.night = d < 0.4;
     }
     stepParticles(dt); placeCam(); pts.material.size = R.mode === 'stage' || R.mode === 'ward' ? 0.28 : 0.42;

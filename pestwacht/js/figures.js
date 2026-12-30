@@ -24,10 +24,10 @@
   });
   // Helden: Grundfigur, Farbwelt, Haar und Ausrüstung
   const hero = (id, m, tint, mix, gear, hair, size, hide) => { K['h_' + id] = { m, tint, mix, gear, hair, size: size || 1, hide }; };
-  hero('hildrun', 'ad_ma', '#f0dfae', 0.62, [['r', 'stab']], '#e8d6b0', 1, /Hat/); hero('veit', 'ad_kn', '#8fb0d0', 0.45, [['r', 'schwert'], ['l', 'schild']], '', 1.08); hero('mira', 'ad_ra', '#6fb573', 0.5, [['r', 'armbrust']], '#a84f36', 1);
-  hero('anselm', 'ad_ma', '#c98f4a', 0.6, [['r', 'laterne']], '#6b4a3a', 1, /Hat/); hero('jorin', 'ad_ro', '#7fc0d8', 0.55, [['r', 'dolch'], ['l', 'dolch']], '#4a4a60', 0.98); hero('ysolde', 'ad_ma', '#b36ad0', 0.6, [['r', 'stab']], '#3a2a48', 1.03);
+  hero('hildrun', 'ad_ma', '#f0dfae', 0.62, [['r', 'stab']], '#e8d6b0', 1, /Hat/); hero('veit', 'ad_kn', '#8fb0d0', 0.45, [['r', 'schwert'], ['l', 'schild']], '', 1.08); hero('mira', 'ad_ro', '#6fb573', 0.55, [['r', 'armbrust']], '#a84f36', 1);
+  hero('anselm', 'ad_ma', '#c98f4a', 0.6, [['r', 'laterne']], '#6b4a3a', 1, /Hat/); hero('jorin', 'ad_ra', '#7fc0d8', 0.55, [['r', 'dolch'], ['l', 'dolch']], '#4a4a60', 0.98); hero('ysolde', 'ad_ma', '#b36ad0', 0.6, [['r', 'stab']], '#3a2a48', 1.03);
   hero('brand', 'ad_ba', '#e07a42', 0.5, [['r', 'hammer']], '#c8562e', 1.12, /BearHat/); hero('ottokar', 'ad_kn', '#9a94a8', 0.62, [['r', 'speer'], ['l', 'schild']], '#c8c4cc', 1.12); hero('lene', 'ad_rh', '#6fd0a0', 0.6, [['r', 'laterne']], '#d9a85a', 0.95, /Mask/);
-  hero('sera', 'ad_ra', '#e0a060', 0.55, [['r', 'armbrust']], '#5a3a34', 1, /Cape/); hero('kasimir', 'ad_ma', '#5a86d8', 0.6, [['r', 'stab']], '#d8dce8', 1.02); hero('edda', 'ad_ba', '#d8484a', 0.5, [['r', 'axt'], ['l', 'axt']], '#e0c070', 1.05);
+  hero('sera', 'ad_ro', '#e0a060', 0.6, [['r', 'armbrust']], '#5a3a34', 1, /Cape/); hero('kasimir', 'ad_ma', '#5a86d8', 0.6, [['r', 'stab']], '#d8dce8', 1.02); hero('edda', 'ad_ba', '#d8484a', 0.5, [['r', 'axt'], ['l', 'axt']], '#e0c070', 1.05);
   hero('runa', 'ad_rh', '#e8765a', 0.55, [['r', 'schwert']], '#f0e0c8', 1, /Mask/); hero('tamsin', 'ad_ro', '#e6c050', 0.55, [['r', 'dolch'], ['l', 'laterne']], '#a03a4a', 0.94, /Cape/); hero('bo', 'ad_ba', '#7fa87a', 0.55, [['r', 'hammer'], ['l', 'schild']], '#6a4a38', 1.2);
   hero('elke', 'ad_ma', '#58c8c8', 0.62, [['r', 'stab']], '#3a5a68', 0.98); hero('falk', 'ad_ra', '#5a6a9a', 0.6, [['r', 'speer']], '#2a2a38', 1.04); hero('wilma', 'ad_rh', '#c8a0d8', 0.58, [['r', 'stab']], '#d8d0d8', 0.96, /Mask/);
   hero('osric', 'ad_kn', '#e8c060', 0.55, [['r', 'hammer'], ['l', 'schild']], '#8a5a3a', 1.1, /Visor/); hero('nele', 'ad_ro', '#8fd060', 0.55, [['r', 'armbrust']], '#e08a50', 0.92);

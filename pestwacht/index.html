@@ -19,10 +19,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Pestwacht – Die letzte Zuflucht</title>
-<meta name="description" content="Pestwacht – Die letzte Zuflucht: 3D-Überlebensstrategie im Jahr der Graupest. Baue deine Zuflucht, heile Kranke, wehre Seuchenschwärme ab, erkunde die Weltkarte und behaupte dich gegen acht Computerfraktionen mit eigener Diplomatie. Kampagne und freies Spiel, offline spielbar.">
-<meta name="theme-color" content="#120f0b">
+<meta name="description" content="Pestwacht – Die letzte Zuflucht: 3D-Aufbaustrategie und Heldenspiel. Baue unter der leuchtenden Wachlinde deine Zuflucht, heile Kranke, sammle 20 Helden, erobere den Aschepfad mit 96 Etappen zurück, wehre Seuchenwellen ab und behaupte dich auf der Weltkarte. Kampagne und freies Spiel, offline spielbar.">
+<meta name="theme-color" content="#0e272d">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -30,32 +30,38 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
   <div id="hud" hidden>
     <div id="topbar">
-      <div id="resbar" aria-label="Rohstoffe"></div>
+      <button id="me" data-act="nav" data-id="zuflucht" aria-label="Zuflucht"></button>
+      <div id="poprow"></div>
       <div id="clock"></div>
+      <div id="resbar" aria-label="Rohstoffe"></div>
     </div>
-    <div id="poprow"></div>
     <div id="mission" hidden></div>
+    <div id="rail"></div>
     <div id="banner"></div>
     <div id="feed" aria-live="polite"></div>
     <div id="ctx"></div>
-    <div id="side" hidden><header><h3></h3><button class="btn small ghost" data-act="side-close" aria-label="Schließen">✕</button></header><div class="body"></div></div>
+    <div id="wardbar" hidden></div>
+    <div id="side" hidden><header><h3></h3><button class="btn small round" data-act="side-close" aria-label="Schließen">✕</button></header><div class="body"></div></div>
     <div id="dialog" hidden></div>
     <nav id="nav" aria-label="Hauptmenü"></nav>
+    <div id="stg" hidden></div>
   </div>
 
   <div id="scrTitle" class="screen" hidden>
     <div class="title-wrap">
-      <div class="logo"><img src="icon.svg" alt=""><b id="tTitle">Pestwacht</b><small id="tSub">Die letzte Zuflucht</small></div>
-      <p class="muted" style="text-align:center;margin:4px 0 0">Das Jahr der Graupest. Halte die letzte Zuflucht am Leben.</p>
-      <nav id="titleNav"></nav>
-      <div id="cloudMount"></div>
-      <div class="title-foot" id="titleFoot"></div>
-      <div class="brand">Ein Spiel von easygames · Offline spielbar · Alle Inhalte frei erfunden</div>
+      <div class="logo"><b id="tTitle">Pestwacht</b><small id="tSub">Die letzte Zuflucht</small></div>
+      <div class="title-low">
+        <nav id="titleNav"></nav>
+        <details class="cloud"><summary>Spielstand in der Cloud sichern</summary><div id="cloudMount"></div></details>
+        <div class="title-foot" id="titleFoot"></div>
+        <div class="brand">Ein Spiel von easygames · Offline spielbar · Alle Inhalte frei erfunden</div>
+      </div>
     </div>
   </div>
 
-  <div id="scrLoad" class="screen center" style="background:var(--bg)">
+  <div id="scrLoad" class="screen center">
     <div class="load-box">
+      <img src="icon.svg" alt="">
       <div class="logo"><b>Pestwacht</b><small>Die letzte Zuflucht</small></div>
       <div class="bar"><i id="loadBar"></i></div>
       <div id="loadTxt" class="muted small">Lade …</div>
@@ -68,28 +74,37 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 </div>
 
 <script src="../vendor/three-r128.min.js"></script>
+<script src="../vendor/three-r128-gltfloader.js"></script>
 <script src="../gamekit.js"></script>
-<script src="js/data.js?v=2"></script>
-<script src="js/core.js?v=2"></script>
-<script src="js/world.js?v=2"></script>
-<script src="js/battle.js?v=2"></script>
-<script src="js/city.js?v=2"></script>
-<script src="js/heroes.js?v=2"></script>
-<script src="js/econ.js?v=2"></script>
-<script src="js/ward.js?v=2"></script>
-<script src="js/march.js?v=2"></script>
-<script src="js/ai.js?v=2"></script>
-<script src="js/diplo.js?v=2"></script>
-<script src="js/waves.js?v=2"></script>
-<script src="js/campaign.js?v=2"></script>
-<script src="js/game.js?v=2"></script>
-<script src="js/save.js?v=2"></script>
-<script src="js/audio.js?v=2"></script>
-<script src="js/render.js?v=2"></script>
-<script src="js/input.js?v=2"></script>
-<script src="js/ui.js?v=2"></script>
-<script src="js/panels.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/core.js?v=3"></script>
+<script src="js/world.js?v=3"></script>
+<script src="js/battle.js?v=3"></script>
+<script src="js/city.js?v=3"></script>
+<script src="js/heroes.js?v=3"></script>
+<script src="js/econ.js?v=3"></script>
+<script src="js/ward.js?v=3"></script>
+<script src="js/march.js?v=3"></script>
+<script src="js/ai.js?v=3"></script>
+<script src="js/diplo.js?v=3"></script>
+<script src="js/waves.js?v=3"></script>
+<script src="js/campaign.js?v=3"></script>
+<script src="js/game.js?v=3"></script>
+<script src="js/squad.js?v=3"></script>
+<script src="js/meta.js?v=3"></script>
+<script src="js/save.js?v=3"></script>
+<script src="js/audio.js?v=3"></script>
+<script src="js/icons.js?v=3"></script>
+<script src="js/mesh.js?v=3"></script>
+<script src="js/figures.js?v=3"></script>
+<script src="js/models.js?v=3"></script>
+<script src="js/render.js?v=3"></script>
+<script src="js/input.js?v=3"></script>
+<script src="js/ui.js?v=3"></script>
+<script src="js/panels.js?v=3"></script>
+<script src="js/screens.js?v=3"></script>
+<script src="js/fight.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 <script src="../gamepad.js" data-pad-labels="ls=Kamera; lb=Drehen; rb=Drehen; lt=Zoomen; rt=Zoomen; a=Bestätigen; b=Zurück; y=Bauen; select=Weltkarte; start=Pause" data-pad="ls=wasd lt=Minus rt=Equal y=KeyB" defer></script>
 <script src="../egstat.js" defer></script>
 <script src="../cloud/anmacha-cloud.js" data-game="pestwacht" data-prefix="easygames.pestwacht" data-mount="#cloudMount" data-hint="Optional: Spielstände mit Google sichern und auf anderen Geräten weiterspielen. Ohne Anmeldung wird nur auf diesem Gerät gespeichert." defer></script>

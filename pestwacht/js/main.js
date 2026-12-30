@@ -13,24 +13,31 @@
     const t = $('#loadTxt'); if (t) { t.classList.remove('muted'); t.classList.add('bad'); }
   }
 
-  function boot() {
+  // Kulisse des Titelbilds: eine kleine ausgebaute Zuflucht im Abendlicht
+  function backdrop() {
+    const S = PW.Game.newGame({ seed: 'titelbild', mode: 'free' }), C = PW.City;
+    [['kraeuter', 19, 17], ['akademie', 6, 12], ['markt', 19, 20], ['kaserne', 6, 22], ['turm_balliste', 11, 25], ['laterne', 13, 21], ['garten', 16, 18], ['haus', 3, 3], ['haus', 6, 3]].forEach(([t, x, y]) => { if (C.canPlace(S, t, x, y, 0).ok) C.create(S, t, x, y, 0, 3, 'ok'); });
+    S.time = 60; PW.Game.refresh(S); return S;
+  }
+  async function boot() {
     doc.title = PW.TITLE + ' – ' + PW.SUBTITLE;
-    progress(0.2, 'Starte Oberfläche …');
+    progress(0.05, 'Zünde die Laternen an …');
     U.init();
-    progress(0.4, 'Baue 3D-Welt …');
+    try { await PW.Fig.load(f => progress(0.08 + f * 0.72, 'Rufe die Helden zusammen …')); } catch (e) { console.error(e); fail('Die 3D-Figuren konnten nicht geladen werden. Bitte die Seite neu laden (die Datei muss über einen Webserver oder die App geöffnet werden).'); return; }
+    progress(0.85, 'Baue die Zuflucht auf …'); await new Promise(r => setTimeout(r, 20));
     const stage = $('#stage');
     let ok = false;
     try { ok = PW.R.init(stage, U.opt.quality); } catch (e) { console.error(e); ok = false; }
     if (!ok) { fail('Dein Browser kann kein WebGL (3D) anzeigen. Bitte Hardwarebeschleunigung aktivieren oder einen aktuellen Browser verwenden.'); return; }
     U.applyOpt();
     PW.R.onSfx = n => U.sfx(n);
-    progress(0.7, 'Verdrahte Steuerung …');
+    try { U.demo = backdrop(); } catch (e) { console.error(e); }
     PW.Input.init(PW.R.canvas() || stage.querySelector('canvas'), {
       tap: (x, y, dbl, type) => { if (U.S) U.tap(x, y, dbl, type); },
       hover: (x, y) => { if (U.S) U.hover(x, y); },
       drag: () => false,
       key: (code, e) => U.key(code, e),
-      blocked: () => !U.S || U.open.length > 0,
+      blocked: () => !U.S || U.open.length > 0 || !!U.fight || !!(doc.activeElement && doc.activeElement.closest && doc.activeElement.closest('#hud button')),
       sens: () => U.opt.camSens || 1,
       invertZoom: () => !!U.opt.invertZoom,
       wake: () => { if (PW.Audio) PW.Audio.unlock(); }
@@ -40,7 +47,7 @@
     ['pointerup', 'pointercancel'].forEach(n => doc.addEventListener(n, () => { setTimeout(() => { pressed = U.pressed = false; }, 0); }, true));
     doc.addEventListener('visibilitychange', onVisibility);
     root.addEventListener('pagehide', () => { if (U.S) U.save(true); });
-    if (root.EasyGamesKit) root.EasyGamesKit.back(() => { if (U.open.length) U.closeModal(); else if (U.S) U.menu(); else U.A.exit(); });
+    if (root.EasyGamesKit) root.EasyGamesKit.back(() => { if (U.fight && !U.open.length) U.A.fpause(); else if (U.open.length) U.closeModal(); else if (U.S && (U.mode === 'ward' || U.mode === 'world')) U.setMode('city'); else if (U.S) U.menu(); else U.A.exit(); });
     progress(1, 'Bereit');
     $('#scrLoad').hidden = true;
     U.title();
@@ -53,7 +60,7 @@
     if (doc.visibilityState === 'hidden') { hiddenAt = Date.now(); if (U.S) U.save(true); return; }
     const away = hiddenAt ? (Date.now() - hiddenAt) / 1000 : 0; hiddenAt = 0;
     last = performance.now();
-    const S = U.S; if (!S || away < 60 || U.battle || S.paused) return;
+    const S = U.S; if (!S || away < 60 || U.battle || U.fight || S.paused) return;
     const r = PW.Game.offline(S, away);
     if (r && Object.keys(r.gain).length) U.toast('🌙 ' + U.T(r.seconds) + ' verrechnet: ' + Object.keys(r.gain).map(k => PW.RES_INFO[k].icon + (r.gain[k] > 0 ? '+' : '') + U.fmt(r.gain[k])).join(' '), 'gut');
   }
@@ -63,14 +70,16 @@
     const S = U.S;
     try {
       if (S) {
+        if (U.fight) { U.P.fightStep(dt); U.hud(); } else {
         if (!U.battle) PW.Game.advance(S, dt);
         if (U.P.battleStep) U.P.battleStep(dt);
         if (!pressed) U.hud();
         if (!S.paused && !U.battle && (saveAcc += dt) >= AUTOSAVE) { saveAcc = 0; U.save(true); }
         if ((liveAcc += dt) >= 1 && !busy()) { liveAcc = 0; U.redraw(); U.side(); }
+        }
       }
       PW.Input.update(dt);
-      PW.R.frame(S, U, dt);
+      if (!S) PW.R.rigs.city.yaw += dt * 0.02; PW.R.frame(S || U.demo, U, dt);
     } catch (e) {
       console.error(e);
       if (!loop._err) { loop._err = 1; U.toast('⚠️ Interner Fehler: ' + e.message + ' – das Spiel läuft weiter, bitte speichern.', 'warn', null, 8000); }

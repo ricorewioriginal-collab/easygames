@@ -34,7 +34,7 @@
   CH.setup = (v, el) => { const c = U.setupCfg, k = el.dataset.k; c[k] = el.type === 'checkbox' ? el.checked : k === 'bots' ? +v : v; };
   A.seedrnd = () => { U.setupCfg.seed = String(Math.floor(Math.random() * 1e9)); U.redrawId('setup'); };
   A.freego = () => {
-    const go = () => { const c = Object.assign({}, U.setupCfg, { mode: 'free' }); c.playerName = (c.playerName || '').trim() || 'Deine Zuflucht'; c.seed = (String(c.seed).trim() || String(Date.now() % 1e9)); U.closeModal(); U.slot = 'auto'; U.start(PW.Game.newGame(c)); U.save(true); };
+    const go = () => { const c = Object.assign({}, U.setupCfg, { mode: 'free' }); c.playerName = (c.playerName || '').trim() || 'Deine Zuflucht'; c.seed = (String(c.seed).trim() || String(Date.now() % 1e9)); U.closeModal(); U.slot = 'auto'; const S = PW.Game.newGame(c); PW.Meta.state(S); PW.Meta.landInit(S); U.start(S); U.save(true); };
     if (PW.Save.index().auto) U.confirm('Neues Spiel', 'Der automatische Spielstand wird überschrieben. Sichere ihn vorher unter „Spielstände“, wenn du ihn behalten willst.', 'Neu beginnen', go); else go();
   };
 
@@ -47,9 +47,9 @@
       PW.BUILDINGS.filter(d => d.cat === cur).forEach(d => {
         const why = d.id === 'hq' || d.id === 'mauer' ? (C.count(S, d.id) ? 'Bereits vorhanden – antippen und verbessern' : null) : C.canBuild(S, d.id), n = C.count(S, d.id), lim = C.limit(d.id, hq);
         const prod = d.prod ? Object.keys(d.prod).map(k => PW.RES_INFO[k].icon + '+' + d.prod[k]).join(' ') + '/min' : '';
-        b += '<div class="card' + (why ? ' locked' : '') + (hl === d.id ? ' sel hint-pulse' : '') + '"><h3><span class="ico">' + d.icon + '</span>' + esc(d.name) + '</h3><div class="small muted">' + esc(d.desc) + '</div>' +
-          '<div class="row small">' + cost(PW.costOf(d.id, 1)) + '<span class="chip">⏱ ' + T(C.buildTime(S, d.id, 1)) + '</span>' + (d.w ? '<span class="chip">▦ ' + d.w + '×' + d.h + '</span>' : '') + (lim < 99 ? '<span class="chip">' + n + '/' + lim + '</span>' : '') + (prod ? '<span class="chip">' + prod + '</span>' : '') + (PW.workersOf(d.id, 1) ? '<span class="chip">👷 ' + PW.workersOf(d.id, 1) + '</span>' : '') + '</div>' +
-          U.why(why) + (d.w && !(d.id === 'hq') ? btn('bpick', 'Platzieren', { cls: 'small' + (why ? '' : ' primary'), dis: why, d: { t: d.id } }) : '') + '</div>';
+        b += '<div class="card' + (why ? ' locked' : '') + (hl === d.id ? ' sel hint-pulse' : '') + ' b"><img class="pic" src="' + PW.R.bldShot(d.id, 1) + '" alt=""><h3>' + esc(d.name) + '</h3><div class="small muted">' + esc(d.desc) + '</div>' +
+          '<div class="row small wide">' + cost(PW.costOf(d.id, 1)) + '<span class="chip">⏱ ' + T(C.buildTime(S, d.id, 1)) + '</span>' + (d.w ? '<span class="chip">▦ ' + d.w + '×' + d.h + '</span>' : '') + (lim < 99 ? '<span class="chip">' + n + '/' + lim + '</span>' : '') + (prod ? '<span class="chip">' + prod + '</span>' : '') + (PW.workersOf(d.id, 1) ? '<span class="chip">👷 ' + PW.workersOf(d.id, 1) + '</span>' : '') + '</div>' +
+          (why ? '<div class="wide">' + U.why(why) + '</div>' : '') + (d.w && !(d.id === 'hq') && !why ? btn('bpick', 'Platzieren', { cls: 'small wide' + (why ? '' : ' primary'), dis: why, d: { t: d.id } }) : '') + '</div>';
       });
       return b + '</div>';
     });
@@ -61,8 +61,8 @@
   P.bldSide = function (uid) {
     const S = S_(), b = C.get(S, uid); if (!b) return null;
     const d = PW.BLD[b.t], mx = C.maxHp(b), work = PW.workersOf(b.t, b.lv || 1);
-    const title = d.icon + ' ' + esc(d.name) + (b.lv ? ' <span class="chip">Stufe ' + b.lv + '/' + d.max + '</span>' : '');
-    let h = '<div class="small muted">' + esc(d.desc) + '</div>';
+    const title = esc(d.name) + (b.lv ? ' <span class="chip">Stufe ' + b.lv + '/' + d.max + '</span>' : '');
+    let h = '<div class="head"><img class="pic" src="' + PW.R.bldShot(b.t, b.lv || 1) + '" alt=""><div class="small muted grow">' + esc(d.desc) + '</div></div>';
     if (b.st !== 'ok') h += '<div>' + (b.st === 'bau' ? '🏗️ Im Bau' : b.st === 'upg' ? '⬆️ Wird verbessert auf Stufe ' + (b.lv + 1) : '🔧 Wird repariert') + ' · noch ' + T(b.rem) + '</div>' + bar(b.tot ? 1 - b.rem / b.tot : 0, 'good') + btn('bcancel', '✕ Abbrechen (volle Rückerstattung)', { cls: 'small', d: { uid } });
     const rows = [];
     if (b.lv > 0) {
@@ -95,7 +95,7 @@
     if (b.st === 'ok' && b.t !== 'hq' && b.t !== 'mauer') acts.push(btn('bdemo', '🗑 Abreißen', { cls: 'small danger', d: { uid } }));
     // Gebäudefunktionen
     const fn = { markt: ['market', '🏪 Markt öffnen'], akademie: ['research', '📜 Forschung'], kaserne: ['recruit', '🛡️ Ausbilden'], schiessplatz: ['recruit', '🎯 Ausbilden'], stall: ['recruit', '🐎 Ausbilden'], heldengilde: ['heroes', '⚔️ Helden'], schmiede: ['forge', '🔨 Schmieden'],
-      heilstube: ['health', '🩹 Gesundheit'], lazarett: ['health', '🏥 Gesundheit'], quarantaene: ['health', '🚧 Gesundheit'], diplomatie: ['diplo', '🕊️ Diplomatie'], handel: ['world', '🐪 Karawane (Weltkarte)'], kommando: ['world', '🚩 Weltkarte'], kundschafter: ['world', '🔭 Weltkarte'], hq: ['overview', '📊 Übersicht'], mauer: ['waves', '⚔️ Verteidigung'] }[b.t];
+      heilstube: ['ward', '🩺 Siechenhaus'], lazarett: ['ward', '🩺 Siechenhaus'], linde: ['lamp', '🏮 Wachlaterne'], laterne: ['lamp', '🏮 Wachlaterne'], turm_pfeil: ['waves', '⚔️ Verteidigung'], quarantaene: ['health', '🚧 Gesundheit'], diplomatie: ['diplo', '🕊️ Diplomatie'], handel: ['world', '🐪 Karawane (Weltkarte)'], kommando: ['world', '🚩 Weltkarte'], kundschafter: ['world', '🔭 Weltkarte'], hq: ['overview', '📊 Übersicht'], mauer: ['waves', '⚔️ Verteidigung'] }[b.t];
     if (fn && b.lv > 0) acts.unshift(btn('bfn', fn[1], { cls: 'small', d: { f: fn[0] } }));
     h += '<div class="row">' + acts.join('') + '</div>';
     return { title, body: h };
@@ -110,8 +110,8 @@
   A.bdemo = d => P.demolishAsk(+d.uid);
   A.bfn = d => {
     const f = d.f;
-    if (f === 'market') P.overview('markt'); else if (f === 'research') P.research(); else if (f === 'recruit') P.military('truppen'); else if (f === 'heroes') P.heroes(); else if (f === 'forge') P.heroes(null, 'schmiede');
-    else if (f === 'health') P.health(); else if (f === 'diplo') P.diplo(); else if (f === 'world') U.setMode('world'); else if (f === 'overview') P.overview(); else if (f === 'waves') P.military('wellen');
+    if (f === 'market') P.overview('markt'); else if (f === 'research') P.research(); else if (f === 'recruit') P.military('truppen'); else if (f === 'heroes') P.heroes(); else if (f === 'forge') P.forge();
+    else if (f === 'health') P.health(); else if (f === 'diplo') P.diplo(); else if (f === 'world') U.setMode('world'); else if (f === 'overview') P.overview(); else if (f === 'waves') P.military('wellen'); else if (f === 'ward') A.nav({ id: 'lazarett' }); else if (f === 'lamp') P.laterne();
   };
 
   // ================= Zuflucht: Übersicht, Wirtschaft, Arbeit, Markt =================
@@ -221,49 +221,6 @@
     });
   };
   A.ltab = setTab('log');
-
-  // ================= Helden =================
-  P.heroes = function (id, tab) {
-    U.modal('heroes', '⭐ Helden', ent => {
-      const S = S_(), t = ent.tab || tab || 'helden';
-      let b = tabs([['helden', 'Helden (' + Object.keys(S.heroes).length + '/12)'], ['schmiede', 'Schmiede & Ausrüstung']], t, 'htab2');
-      if (t === 'helden') {
-        const cur = ent.hid || id || Object.keys(S.heroes)[0];
-        b += '<div class="row" style="margin:8px 0">' + PW.HEROES.map(d => { const own = !!S.heroes[d.id]; return '<button class="btn small' + (cur === d.id ? ' on' : '') + '" data-act="hsel" data-id="' + d.id + '" style="border-color:' + PW.RARITY[d.rar].col + ';' + (own ? '' : 'opacity:.55') + '">' + esc(d.name.split(' ')[0]) + (own && S.heroes[d.id].sp ? ' •' : '') + '</button>'; }).join('') + '</div>';
-        const d = PW.HERO[cur]; if (!d) return b;
-        const h = S.heroes[cur], st = h ? H.stats(S, cur) : null, R = PW.RARITY[d.rar];
-        b += '<div class="card"><div class="fac"><div class="portrait" style="background:' + d.col + '">' + esc(d.name.charAt(0)) + '</div><div class="grow"><h3>' + esc(d.name) + '</h3><div class="small"><span style="color:' + R.col + '">' + R.name + '</span> · ' + PW.CLASSES[d.cls] + (h ? ' · Stufe ' + h.lv + '/' + H.cap(h) + ' ' + '★'.repeat(h.star) : '') + '</div></div></div>' +
-          '<div class="small muted">' + esc(d.story) + '</div><div class="small">👍 ' + esc(d.pro) + ' · 👎 ' + esc(d.con) + '</div>' +
-          '<div class="small"><b>Passiv – ' + esc(d.passive.name) + ':</b> ' + esc(d.passive.desc) + '</div><div class="small"><b>Fähigkeit – ' + esc(d.skill.name) + ':</b> ' + esc(d.skill.desc) + ' (Schlacht: lädt mit der Zeit und schneller durch Treffer, voll nach höchstens ' + Math.ceil(d.skill.cd / 0.6) + ' s)</div>';
-        if (!h) {
-          const why = H.recruitWhy(S, cur);
-          b += '<hr class="sep">' + (d.unlock === 'gilde' ? '<div class="small">Anwerben in der Heldengilde (Stufe ' + d.guild + '): ' + cost(d.price) + '</div>' + U.why(why) + btn('hrec', 'Anwerben', { cls: 'small primary', dis: why, d: { id: cur } }) : '<div class="small muted">🔒 ' + (S.mode === 'campaign' ? 'Schließt sich dir im Lauf der Kampagne an.' : 'Verschollen – vielleicht in einer Ruine auf der Weltkarte zu finden.') + '</div>');
-        } else {
-          b += '<hr class="sep">' + kv([['❤ Leben', st.hp], ['⚔ Angriff', st.atk], ['🛡 Verteidigung', st.def], ['Ort', h.where === 'stadt' ? (h.inj > 0 ? '🩸 verletzt (' + T(h.inj) + ')' : '🏰 in der Zuflucht') : '🗺️ auf Expedition']]) +
-            '<div class="small">Erfahrung ' + Math.floor(h.xp) + ' / ' + PW.xpFor(h.lv) + '</div>' + bar(h.xp / PW.xpFor(h.lv), 'good') +
-            '<div class="small" style="margin-top:6px"><b>Talente</b> (Punkte: ' + h.sp + ')</div>' + Object.keys(PW.TALENTS).map(k => '<div class="row small"><span class="grow">' + PW.TALENTS[k].name + ' ' + h.tal[k] + '/' + PW.TALENTS[k].max + ' <span class="muted">' + PW.TALENTS[k].desc + '</span></span>' + btn('htal', '+', { cls: 'small round', dis: h.sp < 1 || h.tal[k] >= PW.TALENTS[k].max ? 'Kein Punkt' : null, d: { id: cur, k } }) + '</div>').join('') +
-            '<div class="small" style="margin-top:6px"><b>Ausrüstung</b></div>' + ['waffe', 'ruestung', 'talisman'].map(slot => { const uid = h.eq[slot], it = uid && S.items.find(x => x.uid === uid), free = S.items.filter(x => PW.ITEM[x.id].slot === slot && !Object.keys(S.heroes).some(o => Object.values(S.heroes[o].eq).indexOf(x.uid) >= 0));
-              return '<div class="row small"><span style="width:80px">' + { waffe: '🗡 Waffe', ruestung: '🛡 Rüstung', talisman: '📿 Talisman' }[slot] + '</span><span class="grow">' + (it ? esc(PW.ITEM[it.id].name) : '—') + '</span>' + (it ? btn('hunq', 'Ablegen', { cls: 'small', d: { id: cur, s: slot } }) : '') + free.slice(0, 3).map(x => btn('hequ', esc(PW.ITEM[x.id].name), { cls: 'small', d: { id: cur, u: x.uid } })).join('') + '</div>'; }).join('');
-          const pw = h.star < 2 ? (h.lv < H.cap(h) ? 'Erst Stufe ' + H.cap(h) + ' erreichen' : C.lv(S, 'heldengilde') < 2 + h.star * 2 ? 'Heldengilde Stufe ' + (2 + h.star * 2) + ' nötig' : !PW.canPay(S.res, H.promoteCost(h)) ? 'Zu wenig Rohstoffe' : null) : 'Höchste Aufwertung';
-          b += '<div class="small" style="margin-top:6px"><b>Aufwerten</b> (höhere Stufengrenze, +15 % Werte): ' + (h.star < 2 ? cost(H.promoteCost(h)) : '★★') + '</div>' + btn('hpro', '🌟 Aufwerten', { cls: 'small', dis: pw, d: { id: cur } });
-        }
-        b += '</div>';
-      } else {
-        const sm = C.lv(S, 'schmiede');
-        b += '<p class="small muted" style="margin-top:8px">' + (sm ? 'Schmiede Stufe ' + sm + '. Geschmiedete Stücke legst du im Heldenfenster an.' : 'Baue eine <b>Schmiede</b> (Ratshaus Stufe 2), um Ausrüstung herzustellen.') + '</p><div class="grid">' + PW.ITEMS.map(it => { const why = H.craftWhy(S, it.id), have = S.items.filter(x => x.id === it.id).length;
-          return '<div class="card' + (sm < it.smith ? ' locked' : '') + '"><h3>' + { waffe: '🗡', ruestung: '🛡', talisman: '📿' }[it.slot] + ' ' + esc(it.name) + (have ? ' <span class="chip">×' + have + '</span>' : '') + '</h3><div class="small">' + [it.atk ? '⚔ +' + it.atk : '', it.def ? '🛡 +' + it.def : '', it.hp ? '❤ +' + it.hp : ''].filter(Boolean).join(' · ') + '</div><div class="small">' + cost(it.cost) + '</div>' + U.why(why) + btn('craft', 'Schmieden', { cls: 'small', dis: why, d: { id: it.id } }) + '</div>'; }).join('') + '</div>';
-      }
-      return b;
-    });
-  };
-  A.htab2 = setTab('heroes');
-  A.hsel = d => { const e = U.find('heroes'); e.hid = d.id; U.draw(e); };
-  A.hrec = d => { const r = H.recruit(S_(), d.id); if (!r.ok) U.toast(r.why, 'warn'); else U.sfx('erfolg'); PW.Game.refresh(S_()); U.redrawId('heroes'); };
-  A.htal = d => { H.talent(S_(), d.id, d.k); U.redrawId('heroes'); };
-  A.hequ = d => { H.equip(S_(), d.id, +d.u); U.redrawId('heroes'); };
-  A.hunq = d => { H.unequip(S_(), d.id, d.s); U.redrawId('heroes'); };
-  A.hpro = d => { const r = H.promote(S_(), d.id); if (!r.ok) U.toast(r.why, 'warn'); U.redrawId('heroes'); };
-  A.craft = d => { const r = H.craft(S_(), d.id); if (!r.ok) U.toast(r.why, 'warn'); else U.sfx('bau'); U.redrawId('heroes'); };
 
   // ================= Forschung =================
   P.research = function () {
@@ -459,7 +416,7 @@
     S.paused = true;
     U.ui.bview = bt; U.ui.battleMine = 0; U.ui.battleFocus = -1;
     U.closeModal(null, true);
-    U.mode = 'battle'; PW.R.setMode('battle'); PW.R.rigs.battle.tx = 4; PW.R.rigs.battle.tz = 0;
+    U.setMode('battle'); PW.R.rigs.battle.tx = 4; PW.R.rigs.battle.tz = 0;
     U.sfx('schwert');
     U.side._t = 0; P.battleSide();
   };
@@ -480,7 +437,7 @@
       '<div class="row">' + b.sq.map((q, i) => q.s === 0 && q.kind === 'hero' && q.skill ? btn('bskill', (q.skill.t > 0 ? '⚡' + Math.round(PW.Battle.energy(q) * 100) + '% ' : '✨ ') + esc(PW.HERO[q.heroId] ? PW.HERO[q.heroId].skill.name : 'Fähigkeit'), { cls: 'small', dis: PW.Battle.canSkill(b, i) ? null : 'Noch nicht bereit', d: { i } }) : '').join('') + '</div>' +
       '<div class="row"><label class="check small"><input type="checkbox" data-ch="bauto" ' + (b.auto[0] ? 'checked' : '') + '> Automatisch kämpfen</label></div>' +
       '<div class="row">' + btn('bretreat', '🏳️ Rückzug', { cls: 'small danger' }) + btn('bskip', '⏭ Sofort auswerten', { cls: 'small' }) + '</div>';
-    el.hidden = false; el.querySelector('h3').innerHTML = '⚔️ ' + esc(B.d.capital ? 'Belagerung' : 'Gefecht') + ' · ' + esc(Wd().regionName(S_(), B.a.target)); const body = el.querySelector('.body'); if (body._h !== h && !U.pressed) { body.innerHTML = h; body._h = h; }
+    el.hidden = false; U.put(el.querySelector('h3'), '⚔️ ' + esc(B.d.capital ? 'Belagerung' : 'Gefecht') + ' · ' + esc(Wd().regionName(S_(), B.a.target))); if (!U.pressed) U.put(el.querySelector('.body'), h);
   };
   A.bspd = d => { U.battle.speed = +d.s; };
   A.bfoc = d => { const b = U.battle.bt, i = +d.i; if (b.sq[i] && b.sq[i].s === 1) { b.focus[0] = b.focus[0] === i ? -1 : i; U.ui.battleFocus = b.focus[0]; } };
@@ -496,7 +453,7 @@
     B.a.work = 0;
     const r = M.resolveAssault(S, B.a, B.bt, B.d);
     U.battle = null; U.ui.bview = null; S.paused = B.wasPaused;
-    U.mode = B.prev === 'battle' ? 'world' : B.prev; PW.R.setMode(U.mode); U.side._t = 0; U.side();
+    U.setMode(B.prev === 'battle' ? 'world' : B.prev);
     if (silent) return;
     const won = r.won, s0 = r.r.sides[0], s1 = r.r.sides[1], lost = o => PW.UNIT_IDS.filter(k => (o.lost[k] || 0) + (o.wounded[k] || 0) > 0).map(k => ((o.lost[k] || 0) + (o.wounded[k] || 0)) + ' ' + PW.UNITS[k].icon).join(' ') || '—';
     U.sfx(won ? 'sieg' : 'niederlage');
@@ -506,56 +463,6 @@
   const side0 = U.side;
   U.side = function () { if (U.mode === 'battle') { U.side._t = performance.now(); P.battleSide(); return; } side0(); };
 
-  // ================= Lazarett =================
-  P.ward = function () {
-    U.modal('ward', '🩺 Lazarett', ent => {
-      const S = S_(), WD = PW.Ward, W = WD.state(S), t = ent.tab || 'patienten', cap = WD.cap(S);
-      let b = tabs([['patienten', 'Patienten (' + W.list.length + '/' + cap + ')'], ['garten', 'Kräuterbeete'], ['personal', 'Personal']], t, 'wtab');
-      if (!cap) return { body: b + '<p class="muted" style="margin-top:8px">Baue eine <b>Heilstube</b>, um Kranke einzeln zu pflegen. Je höher Heilstube und Lazarett, desto mehr Patienten passen hinein.</p>' + btn('nav', '🔨 Bauen', { d: { id: 'bauen' } }) };
-      if (t === 'patienten') {
-        if (!W.list.length) b += '<p class="muted" style="margin-top:8px">Gerade wartet niemand. Neue Kranke kommen, solange in der Zuflucht jemand krank ist (' + WD.sickN(S) + ').</p>';
-        b += '<div class="grid" style="margin-top:8px">' + W.list.map(c => {
-          const sy = WD.SYM[c.sym], cu = WD.cureOf(c), known = c.st !== 'wartet';
-          let act = '';
-          if (c.st === 'wartet') act = btn('wexam', '🔍 Untersuchen', { cls: 'primary', d: { id: c.id } });
-          else if (c.st === 'untersucht') { const why = WD.why(S, c, 'treat'); act = '<div class="small">' + cu.icon + ' ' + esc(cu.name) + ': ' + cost(cu.cost) + '</div>' + btn('wtreat', 'Behandeln', { cls: 'primary', dis: why, d: { id: c.id } }); }
-          else if (c.st === 'behandlung') act = '<div class="small">' + cu.icon + ' ' + esc(cu.name) + ' wirkt … ' + Math.ceil(c.t) + ' s</div>' + bar(1 - c.t / (c.tot || 1), 'good');
-          else act = btn('wout', '💚 Entlassen · ' + PW.costText(WD.reward(S, c)), { cls: 'primary', d: { id: c.id } });
-          return '<div class="card' + (c.vip != null ? ' sel' : '') + '"><h3><span class="ico">' + (c.vip != null ? '🎩' : known ? sy.icon : '❓') + '</span>' + esc(c.name) + '</h3>' +
-            '<div class="small muted">' + esc(c.job) + ' · ' + '🔥'.repeat(c.sev) + (known ? ' · ' + esc(sy.name) : ' · ' + esc(sy.hint)) + '</div>' +
-            '<div class="small">Lebenskraft</div>' + bar(c.hp / 100, c.hp < 35 ? 'hp' : 'good') + act + '</div>';
-        }).join('') + '</div><p class="small muted" style="margin-top:8px">Untersuchen zeigt die Krankheit und das passende Mittel. Wartende verlieren Lebenskraft – schwere Fälle (🔥🔥🔥) schneller. Gäste mit 🎩 zahlen besonders gut.</p>';
-      } else if (t === 'garten') {
-        const n = WD.bedCount(S);
-        if (!n) b += '<p class="muted" style="margin-top:8px">Baue einen <b>Kräutergarten</b>. Jede Stufe gibt ein weiteres Beet (höchstens 6).</p>';
-        else {
-          b += '<div class="grid" style="margin-top:8px">';
-          for (let i = 0; i < n; i++) {
-            const bd = W.beds[i] || { st: 'leer' };
-            if (bd.st === 'leer') b += '<div class="card"><h3><span class="ico">🟫</span>Beet ' + (i + 1) + '</h3>' + Object.keys(WD.SEEDS).map(k => { const sd = WD.SEEDS[k]; return btn('wplant', sd.icon + ' ' + sd.name + ' · ' + T(sd.time), { cls: 'small', dis: PW.canPay(S.res, sd.cost) ? null : 'Es fehlt: ' + PW.costText(PW.missing(S.res, sd.cost)), d: { i, k }, title: 'Kosten ' + PW.costText(sd.cost) + ' → Ernte ' + PW.costText(sd.yield) }); }).join('') + '</div>';
-            else if (bd.st === 'waechst') b += '<div class="card"><h3><span class="ico">🌱</span>' + esc(WD.SEEDS[bd.seed].name) + '</h3><div class="small">reif in ' + T(bd.t) + '</div>' + bar(1 - bd.t / bd.tot, 'good') + '</div>';
-            else b += '<div class="card sel"><h3><span class="ico">' + WD.SEEDS[bd.seed].icon + '</span>' + esc(WD.SEEDS[bd.seed].name) + ' ist reif</h3>' + btn('wharv', '🧺 Ernten · ' + PW.costText(WD.SEEDS[bd.seed].yield), { cls: 'primary', d: { i } }) + '</div>';
-          }
-          b += '</div>';
-        }
-      } else {
-        b += '<div class="grid" style="margin-top:8px">' + Object.keys(WD.STAFF).map(k => {
-          const st = WD.STAFF[k], mx = WD.staffMax(S, k), c = WD.hireCost(S, k), has = W.staff[k];
-          const dis = mx <= 0 ? 'Heilstube Stufe ' + st.lv + ' nötig' : has >= mx ? 'Mehr mit höherer Heilstube' : PW.canPay(S.res, c) ? null : 'Zu wenig Münzen';
-          return '<div class="card"><h3><span class="ico">' + st.icon + '</span>' + st.name + ' · ' + has + '/' + Math.max(0, mx) + '</h3><div class="small">' + esc(st.desc) + '</div>' + btn('whire', 'Einstellen · ' + PW.costText(c), { cls: 'small', dis, d: { k } }) + '</div>';
-        }).join('') + '</div>';
-      }
-      return { body: b };
-    }, { live: true });
-  };
-  A.wtab = setTab('ward');
-  const wdo = (ok, s) => { if (ok) { U.sfx(s || 'klick'); U.redrawId('ward'); U.hud(true); U.buildNav(); } else U.sfx('fehler'); };
-  A.wexam = d => wdo(PW.Ward.exam(S_(), +d.id));
-  A.wtreat = d => wdo(PW.Ward.treat(S_(), +d.id), 'bau');
-  A.wout = d => wdo(PW.Ward.discharge(S_(), +d.id), 'erfolg');
-  A.wplant = d => wdo(PW.Ward.plant(S_(), +d.i, d.k));
-  A.wharv = d => wdo(PW.Ward.harvest(S_(), +d.i), 'fertig');
-  A.whire = d => wdo(PW.Ward.hire(S_(), d.k), 'glocke');
   U.ui = U;   // Render-Zustand liegt direkt am UI-Objekt
 
   if (typeof module !== 'undefined' && module.exports) module.exports = PW;
