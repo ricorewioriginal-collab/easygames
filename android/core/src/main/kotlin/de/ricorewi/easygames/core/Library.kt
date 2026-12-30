@@ -220,7 +220,8 @@ class Library(
             val stale = synchronized(lock) { state.files.keys.filter { inUnit(it, unit) && m.fileFor(it) == null } }
             total.addAndGet(synchronized(lock) { files.filter { state.files[it.p]?.h != it.h }.sumOf { it.s } })
             progress(loaded.get(), total.get())
-            apply(files, stale, cancel) { n -> progress(loaded.addAndGet(n.toLong()), total.get()) }
+            // Dateien laden parallel: Zählen und Melden gehören zusammen, sonst kommt der Fortschritt in falscher Reihenfolge an
+            apply(files, stale, cancel) { n -> synchronized(loaded) { progress(loaded.addAndGet(n.toLong()), total.get()) } }
             val deps = if (unit.startsWith("vendor/")) emptyList() else scanDeps(unit, m)
             synchronized(lock) {
                 if (!unit.startsWith("vendor/")) state.deps[unit] = deps
