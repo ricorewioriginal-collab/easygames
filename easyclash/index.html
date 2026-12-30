@@ -18,217 +18,77 @@ b.onclick=function(){d.remove();dp.prompt();dp=null};x.onclick=function(){d.remo
 d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},15000)}})();</script><!--/pwa-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#120818">
-<title>EASYCLASH – Das Turnier aller Helden</title>
-<meta name="description" content="EASYCLASH: 3D-Prügelspiel mit den Figuren aus allen easygames – Schlag- und Tritt-Ketten, Seitschritt, Würfe, Luft-Kombos, Spezialangriffe und Finale. Arcade, Versus zu zweit, Training; Touch, Tastatur und Controller.">
+<meta name="theme-color" content="#0b0714">
+<title>EASYCLASH – Kampf der Welten</title>
+<meta name="description" content="EASYCLASH: 3D-Kampfspiel mit über 120 Figuren aus allen easygames. Fliegen, Energiestrahlen, Verwandlungen, zerstörbare Arenen, Wrestling mit Schiedsrichter und Fantasy-Reise. Allein, zu zweit, online und mit Handys als Controller.">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<div id="stage"></div>
-<div class="flash" id="flash"></div>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="bg" aria-hidden="true"><img id="bgA" alt=""><div class="bgF" id="bgF"></div></div>
 
-<!-- Ladebildschirm -->
-<section class="scr on" id="sLoad">
-  <div class="load">
-    <h1 class="title">EASY<span>CLASH</span></h1>
-    <div class="bar"><i id="loadBar"></i></div>
-    <p class="tip" id="loadTip">Kämpfer wärmen sich auf …</p>
+<section class="scr on" id="sLoad"><h1 class="logo big">EASY<span>CLASH</span></h1><div class="lbar"><i id="loadBar"></i></div><p id="loadTxt">Kämpfer wärmen sich auf …</p></section>
+
+<section class="scr m" id="sTitle"><p class="kick">Kampf der Welten</p><h1 class="logo big" id="logo">EASY<span>CLASH</span></h1><button class="btn pri big" id="bStart" data-pad-first>Start drücken</button><p class="foot"><a href="../" id="backLink">← Alle Spiele</a></p></section>
+
+<section class="scr m" id="sMenu"><header><h1 class="logo">EASY<span>CLASH</span></h1><p id="mStat"></p></header>
+  <div class="tiles" id="tiles">
+    <button class="tile w2" data-go="arcade" data-pad-first style="--c:#ffb01f"><i>🏆</i><b>Arcade</b><small>8 Gegner, ein Endgegner, deine Punkte</small></button>
+    <button class="tile w2" data-go="wrestle" style="--c:#e8344e"><i>🤼</i><b>Wrestling</b><small>Ring, Schiri und alles, was unter dem Ring liegt</small></button>
+    <button class="tile w2" data-go="fantasy" style="--c:#8a5cff"><i>🐉</i><b>Fantasy-Reise</b><small>7 magische Welten, Runen und Wächter</small></button>
+    <button class="tile" data-go="versus" style="--c:#ff6a2f"><i>⚔️</i><b>Versus</b><small>Zu zweit an einem Gerät</small></button>
+    <button class="tile" data-go="cpu" style="--c:#2f9bff"><i>🤖</i><b>Gegen CPU</b><small>Freier Kampf</small></button>
+    <button class="tile" data-go="online" style="--c:#18b88a"><i>🌐</i><b>Online &amp; Handys</b><small>Von überall per Link oder Code</small></button>
+    <button class="tile" data-go="training" style="--c:#5a6cff"><i>🥊</i><b>Training</b><small>Üben mit Befehlsliste</small></button>
+    <button class="tile s" data-go="roster"><i>👥</i><b>Kämpfer</b></button><button class="tile s" data-go="rec"><i>🏅</i><b>Rekorde</b></button><button class="tile s" data-go="opts"><i>⚙️</i><b>Optionen</b></button><button class="tile s" data-go="help"><i>📖</i><b>Anleitung</b></button><button class="tile s" data-go="watch"><i>🎬</i><b>Zuschauen</b></button>
   </div>
+  <p class="foot"><a href="../" id="backLink2">← Alle Spiele</a></p></section>
+
+<section class="scr m" id="sSelect"><header><button class="btn" data-back>←</button><h2 id="selT">Wähle deinen Kämpfer</h2><button class="btn" id="selRnd">🎲 Zufall</button></header>
+  <div class="selMain"><div class="selPrev" id="selP0"></div><div class="selMid"><div class="tabs" id="selTabs"></div><div class="grid" id="selGrid"></div></div><div class="selPrev r" id="selP1"></div></div>
 </section>
 
-<!-- Titel -->
-<section class="scr" id="sTitle">
-  <div class="titleBox">
-    <p class="kicker">Das Turnier aller Helden</p>
-    <h1 class="title big">EASY<span>CLASH</span></h1>
-    <button class="press nav" id="bPress"><span id="pressTxt">Drücke Start</span></button>
+<section class="scr m" id="sStage"><header><button class="btn" data-back>←</button><h2 id="stT">Wähle die Arena</h2><button class="btn pri" id="stGo" data-pad-first>Kampf!</button></header><div class="stBox"><div class="stBig"><img id="stImg" alt=""><div><b id="stN"></b><small id="stW"></small></div></div><div class="stGrid" id="stGrid"></div><div class="optRows" id="stOpts"></div></div></section>
+
+<section class="scr m" id="sWay"><header><button class="btn" data-back>←</button><h2 id="wayT"></h2><span></span></header><div class="way" id="way"></div><div class="wayTxt" id="wayTxt"></div><div class="row" id="wayBtn"></div></section>
+
+<section class="scr m" id="sLobby"><header><button class="btn" data-back>←</button><h2>🌐 Online &amp; Handys</h2><span></span></header><div class="lob"><div class="box"><p>Mitspieler treten <b>per Link oder Code von überall</b> bei. Sie spielen auf dem eigenen Bildschirm oder nehmen ihr Handy als Controller für dieses Bild.</p><div class="slots" id="slots"></div><div class="row"><button class="btn" id="lobMe"></button><button class="btn" id="lobPick">Mein Kämpfer</button></div><div class="optRows" id="lobOpts"></div><button class="btn pri big" id="lobGo" disabled>Warte auf Mitspieler …</button></div><div class="box qr"><div id="qr"></div><div class="code" id="code">····</div><p class="url" id="url"></p><div class="row"><button class="btn" id="lobCopy">Link kopieren</button><button class="btn" id="lobJoin">Code eingeben</button></div></div></div></section>
+
+<section class="scr m" id="sJoin"><header><button class="btn" data-back>←</button><h2>🌐 Beitreten</h2><span></span></header><div class="box nar"><label>Dein Name<input id="jName" maxlength="12" autocomplete="nickname"></label><label>Code<input id="jCode" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><button class="btn pri big" id="jOwn">Auf diesem Gerät mitkämpfen</button><button class="btn big" id="jPad">Nur Controller für den großen Bildschirm</button><p class="msg" id="jMsg" role="status"></p></div></section>
+
+<section class="scr m" id="sWait"><header><button class="btn" data-back>←</button><h2 id="wT">Verbunden</h2><span></span></header><div class="box nar wt"><img id="wImg" alt=""><b id="wN"></b><button class="btn" id="wPick">Kämpfer wechseln</button><p class="msg" id="wMsg" role="status"></p></div></section>
+
+<section class="scr" id="sPhone"><div class="phTop"><button class="btn" id="phPrev">◀</button><div><b id="phN"></b><small id="phS"></small></div><button class="btn" id="phNext">▶</button><button class="btn" id="phEnd" aria-label="Verbindung trennen">✕</button></div><p class="msg" id="phMsg" role="status"></p><img id="phI" alt=""></section>
+
+<section class="scr" id="sGame">
+  <div class="hud" id="hud">
+    <div class="side" id="h0"><img alt="" class="fc"><div class="bars"><div class="nm"><b></b><span class="wn"></span></div><div class="hp"><i class="lag"></i><i class="v"></i></div><div class="ki"><i></i></div><div class="aw"><i></i><span class="pip"></span></div><span class="tag"></span></div></div>
+    <div class="clock" id="clock">99</div>
+    <div class="side r" id="h1"><img alt="" class="fc"><div class="bars"><div class="nm"><b></b><span class="wn"></span></div><div class="hp"><i class="lag"></i><i class="v"></i></div><div class="ki"><i></i></div><div class="aw"><i></i><span class="pip"></span></div><span class="tag"></span></div></div>
   </div>
-  <p class="corner"><a href="../" id="backLink">← Alle Spiele</a></p>
+  <div class="cmb" id="c0"></div><div class="cmb r" id="c1"></div>
+  <div class="ann" id="ann" role="status"></div><div class="ban" id="ban"><img alt=""><div><small></small><b></b></div></div>
+  <div class="tug" id="tug"><b></b><div><i></i></div></div>
+  <div class="note" id="note"></div><div class="train" id="train"></div>
+  <button class="pz" id="bPause" aria-label="Pause">❚❚</button>
 </section>
+<div class="touch" id="touch" hidden><div class="stick" id="stick"><i></i></div><div class="tb" id="tb"></div></div>
 
-<!-- Hauptmenü -->
-<section class="scr" id="sMenu">
-  <div class="menuWrap">
-    <header class="mHead"><h1 class="title small">EASY<span>CLASH</span></h1><div class="mStat" id="menuStat"></div></header>
-    <div class="tiles" id="tiles">
-      <button class="tile nav hero" data-go="arcade"><i>🏆</i><b>Arcade</b><small>8 Gegner bis zum Titel</small></button>
-      <button class="tile nav" data-go="versus"><i>⚔️</i><b>Versus</b><small>Zu zweit an einem Gerät</small></button>
-      <button class="tile nav" data-go="cpu"><i>🤖</i><b>Gegen CPU</b><small>Freier Kampf</small></button>
-      <button class="tile nav online" data-go="online"><i>🌐</i><b>Online &amp; Handys</b><small>Handys als Controller</small></button>
-      <button class="tile nav" data-go="training"><i>🥊</i><b>Training</b><small>Kombos üben</small></button>
-      <button class="tile nav" data-go="roster"><i>🧑‍🤝‍🧑</i><b>Kämpfer</b><small id="rosterInfo">Alle Helden</small></button>
-      <button class="tile nav" data-go="rec"><i>🏅</i><b>Rekorde</b><small>Siege &amp; Titel</small></button>
-      <button class="tile nav" data-go="opts"><i>⚙️</i><b>Optionen</b><small>Ton, Stärke, Grafik</small></button>
-      <button class="tile nav" data-go="help"><i>📖</i><b>Anleitung</b><small>Steuerung &amp; Kombos</small></button>
-    </div>
-    <footer class="mFoot"><span class="hintKeys" id="menuKeys"></span><a href="../" class="nav" id="backLink2">← Alle Spiele</a></footer>
-  </div>
-</section>
+<div class="ov" id="ovVs"><div class="vs"><div class="vL"><img alt=""><b></b><q></q></div><div class="vM"><span>VS</span><div class="lbar"><i></i></div><small></small></div><div class="vR"><img alt=""><b></b><q></q></div></div></div>
+<div class="ov" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn pri" id="pGo" data-pad-first>Weiter</button><button class="btn" id="pMoves">Befehlsliste</button><button class="btn" id="pOpts">Optionen</button><button class="btn" id="pRe">Neu starten</button><button class="btn" id="pSel">Kämpfer wählen</button><button class="btn" id="pQuit">Zum Menü</button></div></div>
+<div class="ov" id="ovEnd"><div class="card wide"><p class="kick" id="eK"></p><h2 id="eT"></h2><div class="eBody"><img id="eI" alt=""><div class="stats" id="eS"></div></div><div class="row" id="eB"></div></div></div>
+<div class="ov" id="ovInfo"><div class="card wide scroll"><h2 id="iT"></h2><div id="iB"></div><button class="btn pri" data-close data-pad-first>Fertig</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="flashy" id="flashy"></div>
 
-<!-- Kämpferwahl -->
-<section class="scr" id="sSelect">
-  <div class="selWrap">
-    <div class="selHead"><button class="btn nav" id="selBack">←</button><h2 id="selTitle">Wähle deinen Kämpfer</h2><span class="selTag" id="selTag">Spieler 1</span></div>
-    <div class="selNames"><div class="selName p1"><b id="selN1">–</b><small id="selG1"></small></div><div class="selName p2"><b id="selN2">–</b><small id="selG2"></small></div></div>
-    <div class="selGrid" id="selGrid"></div>
-    <div class="selFoot"><span class="selSp" id="selSp"></span><button class="btn nav" id="selRand">🎲 Zufall</button><button class="btn pri nav" id="selGo" disabled>Weiter ▶</button></div>
-  </div>
-</section>
-
-<!-- Arena-Wahl -->
-<section class="scr" id="sStage">
-  <div class="pickWrap">
-    <h2 class="sTitle">Arena wählen</h2>
-    <div class="stageGrid" id="stageGrid"></div>
-    <div class="optRow" id="diffRow"><span>Stärke</span><div class="chips" id="diffChips"></div></div>
-    <div class="optRow"><span>Runden</span><div class="chips" id="roundChips"></div></div>
-    <div class="rowBtns"><button class="btn nav" id="stBack">← Zurück</button><button class="btn pri big nav" id="stGo">⚔ Kampf!</button></div>
-  </div>
-</section>
-
-<!-- Online-Lobby am Fernseher/PC -->
-<section class="scr" id="sLobby">
-  <div class="pickWrap lob">
-    <h2 class="sTitle">🌐 Online &amp; Handys</h2>
-    <div class="lobGrid">
-      <div>
-        <p class="hint">Zwei Mitspieler scannen den QR-Code oder öffnen den Link – <b>von überall</b>. Jedes Handy wird zum Controller, gekämpft wird hier auf dem großen Bildschirm. Ein Platz kann auch hier mit Tastatur/Controller gespielt werden.</p>
-        <div class="slots" id="lobSlots"></div>
-        <div class="rowBtns wrap"><button class="btn nav" id="lobMe">🎮 Hier spielen: aus</button></div>
-      </div>
-      <div class="qrBox"><div class="qr" id="qr">…</div><div class="code" id="code">····</div><p class="url" id="url"></p></div>
-    </div>
-    <div class="rowBtns"><button class="btn nav" id="lobBack">← Zurück</button><button class="btn pri nav" id="lobGo" disabled>Warte auf 2 Spieler …</button></div>
-  </div>
-</section>
-
-<!-- Handy als Controller -->
-<section class="scr" id="sPhone">
-  <div class="phoneJoin" id="pJoin">
-    <h1 class="title small">EASY<span>CLASH</span></h1>
-    <p class="hint">Dein Handy wird zum Controller – gekämpft wird auf dem großen Bildschirm.</p>
-    <input class="field" id="jName" maxlength="12" placeholder="Dein Name" autocomplete="nickname">
-    <input class="field" id="jCode" maxlength="4" placeholder="Code" autocapitalize="characters">
-    <button class="btn pri big" id="bJoin">Mitmachen</button>
-    <p class="err" id="jMsg"></p>
-  </div>
-  <div class="pad" id="pPad" hidden>
-    <div class="padTop"><b id="pName"></b><span class="pSlot" id="pSlot"></span></div>
-    <div class="padPick" id="pPick"><button class="btn" id="pPrev">◀</button><div><b id="pFighter">–</b><small id="pGame"></small></div><button class="btn" id="pNext">▶</button></div>
-    <p class="padMsg" id="pMsg">Warte auf den Start …</p>
-    <div class="padCtl"><div class="pZone" id="pZone"><div class="stick" id="pStick"><i></i></div></div>
-      <div class="tBtns pBtns"><button class="tb ts" data-b="s">✨<small>Spezial</small></button><button class="tb t1" data-b="b1">1<small>Faust L</small></button><button class="tb t2" data-b="b2">2<small>Faust R</small></button><button class="tb tg" data-b="g">🤝<small>Wurf</small></button><button class="tb t3" data-b="b3">3<small>Fuß L</small></button><button class="tb t4" data-b="b4">4<small>Fuß R</small></button><button class="tb tbl" data-b="block">🛡<small>Block</small></button><button class="tb tf" data-b="f">🔥<small>Finale</small></button></div></div>
-  </div>
-</section>
-
-<!-- Kampf -->
-<section class="scr game" id="sGame">
-  <div class="hud">
-    <div class="side p1"><img class="por" id="hP1" alt=""><div class="info"><div class="hpBar"><i class="lag" id="hL1"></i><i class="hp" id="hH1"></i></div><div class="nameRow"><b id="hN1"></b><span class="wins" id="hW1"></span><span class="rage" id="hR1">🔥 WUT</span></div></div></div>
-    <div class="timer" id="hTime">60</div>
-    <div class="side p2"><img class="por" id="hP2" alt=""><div class="info"><div class="hpBar"><i class="lag" id="hL2"></i><i class="hp" id="hH2"></i></div><div class="nameRow"><b id="hN2"></b><span class="wins" id="hW2"></span><span class="rage" id="hR2">🔥 WUT</span></div></div></div>
-  </div>
-  <button class="icon nav" id="bPause" aria-label="Pause"><i class="pz"></i></button>
-  <div class="combo p1" id="hC1"></div><div class="combo p2" id="hC2"></div>
-  <div class="announce" id="announce"></div>
-  <div class="trainInfo" id="trainInfo" hidden></div>
-  <div class="touch" id="touch" hidden>
-    <div class="tZone" id="tZone"><div class="stick" id="tStick"><i></i></div></div>
-    <div class="tBtns">
-      <button class="tb ts" data-b="s">✨<small>Spezial</small></button><button class="tb t1" data-b="b1">1<small>Faust L</small></button><button class="tb t2" data-b="b2">2<small>Faust R</small></button>
-      <button class="tb tg" data-b="g">🤝<small>Wurf</small></button><button class="tb t3" data-b="b3">3<small>Fuß L</small></button><button class="tb t4" data-b="b4">4<small>Fuß R</small></button>
-      <button class="tb tbl" data-b="block">🛡<small>Block</small></button><button class="tb tf" data-b="f" id="tFin" hidden>🔥<small>Finale</small></button>
-    </div>
-  </div>
-</section>
-
-<!-- Overlays -->
-<div class="ov" id="ovPause" hidden><div class="card">
-  <h2>Pause</h2>
-  <div class="menuBtns"><button class="btn big pri nav" id="pGo">▶ Weiter</button><button class="btn nav" id="pRestart">↻ Neu starten</button><button class="btn nav" id="pSel">🧑‍🤝‍🧑 Kämpferwahl</button><button class="btn nav" id="pMoves">📜 Befehlsliste</button><button class="btn nav" id="pHelp">📖 Steuerung</button><button class="btn nav" id="pOpts">⚙️ Optionen</button><button class="btn nav" id="pQuit">⏹ Zum Menü</button></div>
-</div></div>
-
-<div class="ov end" id="ovEnd" hidden><div class="card big">
-  <p class="kicker" id="eKick"></p>
-  <img class="endPor" id="ePor" alt="">
-  <h2 class="endTitle" id="eTitle"></h2>
-  <p class="hint" id="eSub"></p>
-  <div class="stats" id="eStats"></div>
-  <div class="rowBtns wrap"><button class="btn pri big nav" id="eNext">▶ Weiter</button><button class="btn nav" id="eAgain">↻ Revanche</button><button class="btn nav" id="eSel">🧑‍🤝‍🧑 Kämpferwahl</button><button class="btn nav" id="eMenu">☰ Menü</button></div>
-</div></div>
-
-<div class="ov" id="ovVs" hidden><div class="vs"><div class="vsSide l"><img id="vsP1" alt=""><b id="vsN1"></b><small id="vsG1"></small></div><div class="vsMid"><span>VS</span><small id="vsInfo"></small></div><div class="vsSide r"><img id="vsP2" alt=""><b id="vsN2"></b><small id="vsG2"></small></div></div></div>
-
-<div class="ov" id="ovMoves" hidden><div class="card scroll">
-  <h2>📜 Befehlsliste</h2>
-  <p class="hint">1 = linke Faust · 2 = rechte Faust · 3 = linkes Bein · 4 = rechtes Bein · f = vor · b = zurück · d = unten · df = unten-vor. Zurück halten = blocken.</p>
-  <div class="moves" id="moveList"></div>
-  <button class="btn pri nav" id="movX" data-close>Fertig</button>
-</div></div>
-
-<div class="ov" id="ovOpts" hidden><div class="card">
-  <h2>⚙️ Optionen</h2>
-  <label class="check"><input type="checkbox" id="sSound"> Soundeffekte</label>
-  <label class="check"><input type="checkbox" id="sMusic"> Musik</label>
-  <label class="check"><input type="checkbox" id="sVib"> Vibration</label>
-  <label class="check"><input type="checkbox" id="sTouch"> Touch-Knöpfe immer zeigen</label>
-  <label class="check"><input type="checkbox" id="sLow"> Sparmodus (weniger Details, nach Neustart)</label>
-  <button class="btn pri nav" id="optX" data-close>Fertig</button>
-</div></div>
-
-<div class="ov" id="ovRec" hidden><div class="card">
-  <h2>🏅 Rekorde</h2>
-  <div class="stats" id="recList"></div>
-  <p class="hint">Der Arcade-Highscore landet in der Rangliste und wird mit deinem Konto gespeichert.</p>
-  <button class="btn pri nav" id="recX" data-close>Fertig</button>
-</div></div>
-
-<div class="ov" id="ovRoster" hidden><div class="card wide">
-  <h2>🧑‍🤝‍🧑 Die Kämpfer</h2>
-  <div class="roster" id="roster"></div>
-  <button class="btn pri nav" id="rosX" data-close>Fertig</button>
-</div></div>
-
-<div class="ov" id="ovHelp" hidden><div class="card scroll">
-  <h2>📖 So geht's</h2>
-  <p>Zwei Kämpfer, eine runde Arena mit Wand. Wer zuerst die Lebensleiste des anderen leert, gewinnt die Runde – wer zuerst <b>2 Runden</b> holt (einstellbar), gewinnt den Kampf. Läuft die Zeit ab, gewinnt, wer mehr Leben hat.</p>
-  <ul>
-    <li><b>Vier Knöpfe</b> wie bei den großen 3D-Prüglern: <b>1</b> linke Faust, <b>2</b> rechte Faust, <b>3</b> linkes Bein, <b>4</b> rechtes Bein. Zusammen mit einer Richtung wird daraus ein anderer Angriff – alle stehen in der <b>📜 Befehlsliste</b> (Pause).</li>
-    <li><b>Ketten:</b> 1,2 · 1,2,4 · 1,2,1 · 2,2 · 3,4 – schnell hintereinander drücken.</li>
-    <li><b>df+2</b> (unten-vor + rechte Faust) = Aufwärtshaken: hebt den Gegner aus – danach in der Luft weiter treffen (<b>Luft-Kombo</b>). f+2 an der Wand lässt ihn kleben.</li>
-    <li><b>Tief:</b> d+1, d+3 und d+4 (Feger). Hohe Angriffe gehen über Duckende drüber.</li>
-    <li><b>Frei laufen:</b> mit dem Stick in alle Richtungen – vor/zurück zum Gegner, hoch/runter seitwärts im Kreis um ihn herum (die ganze Arena). Kurz antippen = schneller Seitschritt, gerade Angriffe gehen daneben. Doppelt vor = Sprint, doppelt zurück = Rückzug, oben-vor halten = Sprung.</li>
-    <li><b>Blocken:</b> zurück halten (stehend hoch/mittel) oder Block-Knopf. <b>Ducken:</b> unten-zurück bzw. unten-vor (oder unten + Block) – blockt tiefe Angriffe, hohe gehen drüber. Mittlere Angriffe treffen Duckende.</li>
-    <li><b>Wurf</b> (1+3 oder Wurf-Knopf) geht durch jeden Block. Befreien: direkt nach dem Greifen 1+3 oder Wurf.</li>
-    <li><b>✨ Spezial</b> (1+2): jede Figur hat ihren eigenen – Energiestoß, Sturmangriff, Wirbel, Sturzflug, Himmelsfaust oder Bodenbeben.</li>
-    <li><b>🔥 Wut:</b> unter 25 % Leben – dann einmal pro Runde das <b>Finale</b> (Finale-Knopf oder df+1+2).</li>
-    <li><b>Konter:</b> Wer in einen startenden Angriff hineintrifft, macht mehr Schaden.</li>
-  </ul>
-  <h3>Steuerung</h3>
-  <ul>
-    <li><b>Tastatur (Spieler 1):</b> WASD bzw. Pfeile bewegen, U = 1, I = 2, J = 3, K = 4, O Wurf, L Spezial, Leertaste Finale, H Block. Esc/P Pause.</li>
-    <li><b>Tastatur (Spieler 2 im Versus):</b> Pfeile bewegen, Ziffernblock 7 = 1, 8 = 2, 4 = 3, 5 = 4, 9 Wurf, 6 Spezial, 0 Finale, Komma Block (ohne Ziffernblock: , . M N).</li>
-    <li><b>Controller:</b> Stick/Steuerkreuz bewegen, X = 1, Y = 2, A = 3, B = 4, LB Wurf, RB Spezial, RT Finale, LT Block, Start Pause. Zwei Controller = zwei Spieler.</li>
-    <li><b>Touch:</b> linker Daumen = Stick, rechts die Knöpfe.</li>
-    <li><b>🌐 Online &amp; Handys:</b> Der große Bildschirm zeigt den Kampf, zwei Handys sind die Controller – per QR-Code oder Link von überall.</li>
-  </ul>
-  <button class="btn pri nav" id="helpX" data-close>Los geht's</button>
-</div></div>
-
-<div class="toast" id="toast" hidden></div>
-
-<script src="../vendor/three-r128.min.js"></script>
 <script src="../device.js"></script>
 <script src="../gamekit.js"></script>
 <script src="../cloud/fire-peer.js"></script>
-<script src="js/core.js"></script>
-<script src="js/roster.js"></script>
-<script src="js/model.js"></script>
-<script src="js/scene.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/app.js"></script>
+<script src="../figuren/roster.js"></script>
+<script type="module" src="js/app.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="easyclash" data-prefix="easyclash-" defer></script>
-<script src="../gamepad.js" data-pad="info" data-pad-labels="lb=Wurf; rb=Spezial; rt=Finale; lt=Block; start=Pause; a=Bestätigt; b=Zurück" defer></script>
+<script src="../gamepad.js" data-pad="info menu=.scr.m.on,.ov.on" data-pad-labels="x=Leicht; y=Schwer; a=Springen und Fliegen; b=Dash; rb=Energie; lb=Spezial; rt=Ultimate; lt=Block; ls=Laufen; rs=Kamera drehen; start=Pause" defer></script>
 <script src="../egstat.js" defer></script>
 </body>
 </html>

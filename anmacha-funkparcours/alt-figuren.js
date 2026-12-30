@@ -5,7 +5,7 @@ import { loadScript } from './pair.js';
 import { PH, PH_DUCK } from './engine.js';
 const T = window.THREE; let baseP = null, toonP = null, kit = null;
 const base = () => baseP || (baseP = Promise.all(['../figuren/figuren.js', '../anmacha-podcast-tycoon/src/people.js'].map(u => loadScript(u))).then(() => { kit = window.EasyFiguren.create({ THREE: T, base: '../figuren/', srgb: true }); }).catch(e => { baseP = null; throw e; }));
-const toon = () => toonP || (toonP = (window.ECModel ? Promise.resolve() : loadScript('../easyclash/js/model.js')).then(() => { window.ECModel.setup({ low: matchMedia('(pointer:coarse)').matches }); return window.ECModel; }).catch(e => { toonP = null; throw e; }));
+const toon = () => toonP || (toonP = (window.ECModel ? Promise.resolve() : loadScript('../figuren/model.js')).then(() => { window.ECModel.setup({ low: matchMedia('(pointer:coarse)').matches }); return window.ECModel; }).catch(e => { toonP = null; throw e; }));
 const fade = m => { m.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.38; o.material.depthWrite = false; o.castShadow = false; } }); };
 const MAP = { bars: 'hang', slant: 'hang', rope: 'hang', ring: 'hang', glide: 'hang', chim: 'ladder', hang: 'ledge' }, HANG = s => s === 'hang' || s === 'ledge' || s === 'ladder';
 

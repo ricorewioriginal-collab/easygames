@@ -96,7 +96,7 @@ export function createKayKit({ T, G, TOUCH }) {
   const HF = ['long', 'zopf', 'dutt', 'zoepfe', 'bob', 'orig', 'long'], HM = ['orig', 'orig', 'zopf', 'orig', 'orig', 'long'];
   function qchar(id, o = {}) {
     const root = new T.Group(), P = { root, id, q: true, ready: false, mixer: null, act: {}, cur: '', want: 'Idle_A', once: null, swing: 0, bones: {}, speed: 1 };
-    if (o.vf) VF.dress(P, o.vf, { h: o.h || 1.7, pal: o.vfPal, deco: o.vfDeco && ((wear, V, cape) => o.vfDeco(wear, QS.ACC, cape, V)) });
+    if (o.vf) VF.dress(P, o.vf, { h: o.h || 1.7, pal: o.vfPal, hand: o.vfHand, wide: o.vfWide, deco: o.vfDeco && ((wear, V, cape) => o.vfDeco(wear, QS.ACC, cape, V)) });
     qrload().then(g => {
       const c = skClone(g.scene), tint = o.tint, pl = o.pal || {};
       if (!qH) { g.scene.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g.scene); qH = Math.max(.5, b.max.y - b.min.y); }
@@ -125,7 +125,7 @@ export function createKayKit({ T, G, TOUCH }) {
       if (id === 'ad_kn') { if (!hide('Helmet')) wear('head', A.helm(0xb8c0d0, 0xc03030), 1.55); wear('torso', A.ruestung(0xb8c0d0, acc)); if (!hide('Cape')) wear('back', A.cape(top, acc)); }
       if (id === 'ad_ba') { wear('head', A.bart(shade(hair, .8)), 1.55); wear('hips', A.guertel(0x5a3a22, acc)); if (!hide('BearHat')) wear('head', A.muetze(shade(top2, .8)), 1.55); }
       if (id === 'ad_ra') { if (!hide('Cape')) { wear('head', A.kapuze(shade(top, .8)), 1.55); wear('back', A.cape(shade(top, .7), acc)); } wear('hips', A.guertel(0x5a3a22, acc)); if (lum(hair) > 200 && (o.h || 1.7) > 1.7) wear('head', A.bart(hair), 1.55); }
-      if (o.name) for (const [re, L] of NAMED) if (re.test(o.name)) { for (const [sl, kk, c1, c2, sc] of L) wear(sl, A[kk](c1, c2 || undefined), sc); break; }
+      if (o.name) for (const [re, L] of NAMED) if (re.test(o.name)) { for (const [sl, kk, c1, c2, sc] of L) if (!(sl === 'handR' && o.r) && !(sl === 'handL' && o.l)) wear(sl, A[kk](c1, c2 || undefined), sc); break; }
       const v = o.v || {};   // Hinweise aus folkNpc: hood, hat, beard, apron – Männer bekommen je Figur eine eigene Kopfbedeckung/Bart
       if (v.hood && id !== 'ad_rh') wear('head', A.kapuze(shade(v.cloth ?? top, .8)), 1.55);
       if (v.hat && id !== 'ad_ma') wear('head', A.muetze(shade(v.cloth2 ?? top2, 1.0)), 1.55);

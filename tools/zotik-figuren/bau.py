@@ -67,22 +67,42 @@ class Bau:
         for k, v in d.items(): W[:, IX[k]] += v
         return W / W.sum(1)[:, None]
     # ---- Körper: zone(P) -> (Material je Punkt oder -1 = Haut, Abstand nach außen)
-    def gesichtsform(s, P, haut=False, auf=.0045, gr=(1.22, 1.5), kinn=.12, brau=.1, braue=False):
-        """Zeichentrick-Gesicht: größere, offene Augen, schmaleres Kinn, freundlichere Brauen"""
-        e = s.raw['auge'][0]; e = e[e[:, 0] > 0]; ec = (e.min(0) + e.max(0)) / 2; Q = P.copy(); sg = np.where(P[:, 0] < 0, -1, 1); dx = np.abs(P[:, 0]) - ec[0]; dz = P[:, 2] - ec[2]; vorn = ss(ec[1] + .05, ec[1] + .02, P[:, 1]); d = np.hypot(dx / 1.25, dz); f = ss(.045, .016, d) * vorn * ss(.003, .016, np.abs(P[:, 0])) if haut else np.ones(len(P))
-        if braue: Q[:, 2] += .0085 + brau * (.036 - np.abs(P[:, 0])); return Q
-        Q[:, 0] += sg * dx * (gr[0] - 1) * f * (1 - .5 * (dx < 0)); Q[:, 2] += dz * (gr[1] - 1) * f
+    def gesichtsform(s, P, haut=False, auf=None, gr=None, kinn=None, brau=None, braue=False, laecheln=1.):
+        """Zeichentrick-Gesicht: große offene Augen, kleine Nase, weiche Wangen, kürzeres rundes Kinn, leichtes Lächeln (Maße relativ zur Augenmitte)"""
+        fr = s.body == 'w'; gr = gr or ((1.42, 1.72) if fr else (1.2, 1.36)); u = 1 if fr else 1.08; auf = (.0052 if fr else .002) if auf is None else auf; e = s.raw['auge'][0]; e = e[e[:, 0] > 0]; ec = (e.min(0) + e.max(0)) / 2; Q = P.copy(); sg = np.where(P[:, 0] < 0, -1, 1); ax = np.abs(P[:, 0]); dx = ax - ec[0]; h = (P[:, 2] - ec[2]) / u; g = lambda t, b: np.exp(-(t / b) ** 2)
+        if braue:   # Wimpernkranz wächst mit dem Auge, die Braue rückt höher, wird schmaler und weicher
+            from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+            F = s.raw['braue'][1]; pk = np.unique(np.round(P, 5), axis=0, return_inverse=True)[1].ravel(); fw = pk[F]; nk = pk.max() + 1; lb = connected_components(coo_matrix((np.ones(len(fw) * 2), (np.r_[fw[:, 0], fw[:, 1]], np.r_[fw[:, 1], fw[:, 2]])), (nk, nk)), directed=False)[1][pk]
+            o = (np.bincount(lb, h) / np.bincount(lb))[lb] > (.0145 if fr else .009); s.braueteil = o; l_ = ~o; bx = np.linspace(dx[l_].min(), dx[l_].max(), 9); lo = np.array([h[l_ & (np.abs(dx - q) < .0045)].min() for q in bx]); hu = np.interp(dx, bx, lo); m = np.median(h[o]); innen = ss(.036, .014, ax)
+            Q[:, 2] = np.where(o, ec[2] + u * ((.0335 if fr else .0265) + (h - m) * (.5 if fr else .62) + (.0035 if fr else .0045) * innen + .002 * g(dx, .016)), ec[2] + u * (hu * gr[1] + (h - hu) * (.8 if fr else .9)) + auf); Q[:, 0] = np.where(o, sg * (ec[0] + dx * (.98 if fr else 1.0)), sg * (ec[0] + dx * (gr[0] * .97))); Q[:, 1] -= np.where(o, .0015, .0012); return Q
+        vorn = ss(ec[1] + .05, ec[1] + .02, P[:, 1]); d = np.hypot(dx / 1.25, h * u); f = ss(.045, .016, d) * vorn * ss(.003, .016, ax) if haut else np.ones(len(P))
+        Q[:, 0] += sg * dx * (gr[0] - 1) * f * (1 - .5 * (dx < 0)); Q[:, 2] += h * u * (gr[1] - 1) * f
         if haut:
-            Q[:, 2] += np.where(dz > 0, 1, -.6) * auf * ss(.0, .004, np.abs(dz)) * ss(.03, .01, d) * vorn * ss(.004, .015, np.abs(P[:, 0])); k = ss(s.hc[2] - s.hr[2] * .3, s.hc[2] - s.hr[2] * .85, P[:, 2]) * (P[:, 2] > s.J['neck'][2] + .06) * ss(.05, .0, P[:, 1]); Q[:, 0] *= 1 - kinn * k
+            Q[:, 2] += np.where(h > 0, 1, -.35) * auf * ss(.0, .003, np.abs(h)) * ss(.032, .011, d) * vorn * ss(.004, .014, ax)
+            k = 1 if fr else .45; kopf = P[:, 2] > s.J['neck'][2] + .045; v = ss(.05, -.02, P[:, 1]) * kopf
+            n = g(P[:, 0], .024) * g(h + .036, .024) * v; Q[:, 1] += np.maximum(0, -(.092 * u) - P[:, 1]) * .5 * k * n * 1.3; Q[:, 0] *= 1 - .22 * k * n   # Nase kleiner
+            w = v * k; Q[:, 0] += sg * w * (.003 * g(h + .052, .022) * g(ax - .05, .022) - .006 * g(h + .088, .02) * ss(.012, .04, ax)); Q[:, 1] -= w * .004 * g(h + .05, .018) * g(ax - .04, .018)   # Wangen und Kieferlinie voller
+            Q[:, 2] += v * laecheln * u * .0034 * g(ax - .026, .013) * g(h + .069, .014); Q[:, 0] *= 1 - .1 * k * g(h + .069, .012) * g(ax, .03) * v   # Mundwinkel
+            t = -h - .02; kurz = (.12 if fr else .05) * u * np.where(t < .083, np.maximum(0, t), .083 * ss(.083 + .05, .083, t)); Q[:, 2] += kurz * v
         return Q
     def koerper(s, haut, auge, braue, zone, glatt=14, **g):
-        P, F, W, UV, N = s.raw['haut']; m, off = zone(P); m, off = m[s.weld], off[s.weld]; s.zone = zone; s.kid = s.mat('#ffffff', 'koerper', haut=haut); Q = P + N * off[:, None]
+        P, F, W, UV, N = s.raw['haut']; m, off = zone(P); m, off = m[s.weld], off[s.weld]; s.zone = zone; s.gform = g; s.kid = s.mat('#ffffff', 'koerper', haut=haut); Q = P + N * off[:, None]
         # bedeckte Stellen glätten: Stoff spannt über Muskeln hinweg
         k = (m >= 0) & (off >= .008); fw = s.weld[F]; E = np.concatenate([fw[:, [0, 1]], fw[:, [1, 2]], fw[:, [2, 0]]]); E = np.concatenate([E, E[:, ::-1]]); cn = np.bincount(E[:, 0], minlength=len(P)).astype(float)
         for _ in range(glatt):
             A = np.stack([np.bincount(E[:, 0], Q[E[:, 1], i], len(P)) for i in range(3)], 1) / np.maximum(cn, 1)[:, None]; A = A + N * .0004; Q = np.where((k & (cn > 0))[:, None], A, Q)
         Q = Q[s.weld]; s.add(s.gesichtsform(Q, True, **g), F, W, s.kid, None, UV, Q)
-        P, F, W, UV, N = s.raw['auge']; s.add(s.gesichtsform(P, **g), F, W, auge, REF=P); P, F, W, UV, N = s.raw['braue']; s.add(s.gesichtsform(P, braue=True, **g), F, W, braue)
+        P, F, W, UV, N = s.raw['auge']; s.add(s.gesichtsform(P, **g), F, W, auge, REF=P); P, F, W, UV, N = s.raw['braue']; Q2 = s.gesichtsform(P, braue=True, **g); k = s.braueteil[F].all(1); s.add(Q2, F[k], W, braue); s.wimpern(Q, **g)
+    def wimpern(s, Q, **g):   # Wimpernkranz genau auf der Oberkante der sichtbaren Augenöffnung
+        from mathutils.bvhtree import BVHTree
+        fr = s.body == 'w'; H = BVHTree.FromPolygons(s.gesichtsform(Q, True, **g).tolist(), s.raw['haut'][1].astype(int).tolist()); A = s.gesichtsform(s.raw['auge'][0], **g); bv = BVHTree.FromPolygons(A.tolist(), s.raw['auge'][1].astype(int).tolist()); e = A[A[:, 0] > 0]; lo, hi = e.min(0), e.max(0); d = Vector((0, 1, 0)); m = s.mat('#241512', 'glatt', tex=.5); pts = []
+        for x in np.linspace(lo[0], hi[0], 40):
+            for z in np.arange(hi[2], lo[2], -.0005):
+                o = Vector((x, -.3, z)); t, k = bv.ray_cast(o, d), H.ray_cast(o, d)
+                if t[0] is not None and (k[0] is None or t[3] < k[3]): pts.append((x, min(t[0].y, k[0].y if k[0] else 9), z)); break
+        p = np.array(pts); n = len(p); z = np.convolve(np.pad(p[:, 2], 3, 'edge'), np.ones(7) / 7, 'valid'); y = np.convolve(np.pad(p[:, 1], 3, 'edge'), np.ones(7) / 7, 'valid'); p = np.stack([p[:, 0], y - .0012, z + .0006], 1)[np.linspace(0, n - 1, 9).astype(int)]
+        if fr: p = np.vstack([p, p[-1] + [.0055, .004, .0035]])
+        for sg in (1, -1): s.rohr([(sg * a, b, c) for a, b, c in p], lambda v: (.0031 if fr else .0013) * math.sin(pi * min(1, .12 + v * .86)) ** .6 + .0003, m, 'head', 6, 14, .7, (0, -1, .3))
     def huelle(s, sel, off, m, wspec=None):   # Körperausschnitt nach außen versetzt (off: Zahl oder Funktion)
         P = s.bP; k = sel(P)[s.weld]; F = s.bF[k[s.bF].all(1)]; o = off(P) if callable(off) else np.full(len(P), off); used = np.unique(F); mp = -np.ones(len(P), int); mp[used] = np.arange(len(used))
         Q = P + s.bN * o[s.weld][:, None]; s.add(Q[used], mp[F], (s.w(Q[used], wspec) if wspec else s.bW[used] / s.bW[used].sum(1)[:, None]), m)
@@ -181,7 +201,7 @@ class Bau:
             q = ID == k
             if not q.any(): continue
             c = m['color'][None]; kd = m['kind']; a, b, e = n1[q], n2[q], n3[q]; Pq = R[q]; uq, vq = u[q], v[q]
-            if kd == 'haut': t = S_[q]; lum = t @ [.3, .59, .11]; ref = np.median(lum[lum > .3]) if (lum > .3).any() else .5; f = np.clip(lum / ref, .55, 1.25); col = c * (.45 + .55 * f)[:, None]; col = col * (1 - m.get('detail', .3)) + np.clip(t / t[lum > .3].mean(0) * c, 0, 1) * m.get('detail', .3); hh = f * .2
+            if kd == 'haut': t = S_[q]; lum = t @ [.3, .59, .11]; ref = np.median(lum[lum > .3]) if (lum > .3).any() else .5; f = np.clip(lum / ref, .55, 1.25); col = c * (.88 + .12 * f)[:, None]; hh = f * .06
             elif kd == 'haar': st_ = np.sin(uq * 2 * pi * 5) * .5 + .5; g = np.sin(uq * 90 + Pq[:, 2] * 8 + 0 * b) * .5 + .5; col = c * (.66 + .24 * st_ + .2 * g)[:, None]; hl = np.exp(-((vq - .3) / .12) ** 2) * m.get('glanz', .22); col = col + hl[:, None] * (c * .5 + .3); hh = st_ * .25 + g * .2
             elif kd == 'leder': col = c * (.78 + .34 * a + .2 * (e - .5))[:, None] + (ss(.66, .8, b) * .06)[:, None]; hh = e * .35 + b * .3
             elif kd == 'metall': col = c * (.72 + .5 * a + .12 * e)[:, None]; hh = b * .3
@@ -190,7 +210,7 @@ class Bau:
             else: wv = np.sin(Pq[:, 2] * 1500) * np.sin((Pq[:, 0] + Pq[:, 1]) * 1500); col = c * (.92 + .1 * a + .06 * e + .03 * wv)[:, None]; hh = e * .3 + b * .25
             if m.get('mal'): col, hh = m['mal'](col, hh, Pq, uq, vq, s)
             C[q] = col; Hh[q] = hh
-        k_ao = .62 + .38 * np.clip(AO, 0, 1) ** .9; C = np.clip(C * k_ao[..., None], 0, 1)
+        k_ao = .62 + .38 * np.clip(AO, 0, 1) ** .9; haut_ = np.isin(ID, [k for k, m in enumerate(s.M) if m['kind'] in ('haut', 'glatt')]); k_ao = np.where(haut_, .55 + .45 * k_ao, k_ao); C = np.clip(C * np.where(haut_[..., None], k_ao[..., None] ** np.array([.55, 1.15, 1.35]), k_ao[..., None]), 0, 1)   # Schatten auf der Haut warm statt grau
         # Normalmap aus der Höhe (nur Feinheiten)
         gx = np.roll(Hh, -1, 1) - np.roll(Hh, 1, 1); gy = np.roll(Hh, -1, 0) - np.roll(Hh, 1, 0); same = (np.roll(ID, 1, 1) == ID) & (np.roll(ID, -1, 1) == ID) & (np.roll(ID, 1, 0) == ID) & (np.roll(ID, -1, 0) == ID); gx, gy = gx * same, gy * same; nm = np.stack([-gx * .55, -gy * .55, np.ones_like(gx)], -1); nm /= np.linalg.norm(nm, axis=-1)[..., None]
         def img(name, A, cs):
@@ -223,6 +243,7 @@ class Bau:
         ob.parent = ar; ob.modifiers.new('a', 'ARMATURE').object = ar
         for o in bpy.data.objects: o.select_set(True)
         bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_animations=False, export_vertex_color='NONE', export_image_format='JPEG', export_jpeg_quality=88, export_skins=True)
+        from klein import klein; klein(out)
         print(os.path.basename(out), len(F), 'Dreiecke', os.path.getsize(out) // 1024, 'KB')
         if render:
             if volk:   # Vorschau mit Beispielfarben

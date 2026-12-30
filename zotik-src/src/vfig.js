@@ -21,9 +21,10 @@ export function createVFig({ T, G, TOUCH }) {
     const mk = s.emissiveMap; mk.encoding = T.LinearEncoding; const cols = [new T.Color(0xffffff), ...PALK.map(k => new T.Color(pal[k] ?? 0xcccccc).convertSRGBToLinear())];
     m.onBeforeCompile = sh => { sh.uniforms.vkM = { value: mk }; sh.uniforms.vkC = { value: cols };
       sh.fragmentShader = 'uniform sampler2D vkM; uniform vec3 vkC[7];\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        float vkH;   // Hautanteil: leuchtet nachts etwas wärmer nach
         { vec3 k = smoothstep(vec3(.25), vec3(.75), texture2D(vkM, vUv).rgb), n = 1. - k;   // Würfelecken der Maske → Farben
-          diffuseColor.rgb *= vkC[0] * (n.r * n.g * n.b + k.r * k.g * k.b) + vkC[1] * k.r * n.g * n.b + vkC[2] * n.r * k.g * n.b + vkC[3] * n.r * n.g * k.b + vkC[4] * k.r * k.g * n.b + vkC[5] * n.r * k.g * k.b + vkC[6] * k.r * n.g * k.b; }`)
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * .24;'); };
+          diffuseColor.rgb *= vkC[0] * (n.r * n.g * n.b + k.r * k.g * k.b) + vkC[1] * k.r * n.g * n.b + vkC[2] * n.r * k.g * n.b + vkC[3] * n.r * n.g * k.b + vkC[4] * k.r * k.g * n.b + vkC[5] * n.r * k.g * k.b + vkC[6] * k.r * n.g * k.b; vkH = k.r * n.g * n.b; }`)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * (.24 + vkH * vec3(.2, .13, .08));'); };
     m.customProgramCacheKey = () => 'zotik-volk'; return m;
   }
   function toon(s, pal) {
@@ -40,7 +41,7 @@ export function createVFig({ T, G, TOUCH }) {
 
   /** P: Quaternius-Figur aus kaykit.char; name: Modell; o.h Höhe, o.deco(wear, V) hängt Zubehör an (wear(knochen, objekt, [x,y,z]) im Figurenraum) */
   function dress(P, name, o = {}) {
-    let V = null, busy = false;
+    let V = null, busy = false; P.vfName = name;
     P.vf = dt => {
       if (V) return step(P, V, dt);
       if (busy || !P.ready || !P.mixer) return; busy = true;
@@ -60,7 +61,7 @@ export function createVFig({ T, G, TOUCH }) {
     const db = {}; m.traverse(b => { if (b.isBone) db[norm(b.name)] = b; });
     root.add(m); root.updateMatrixWorld(true);
     let lo = 1e9, hi = -1e9; m.traverse(b => { if (b.isBone) { b.getWorldPosition(_p); root.worldToLocal(_p); lo = Math.min(lo, _p.y); hi = Math.max(hi, _p.y); } });
-    const k = (o.h || 1.7) / ((hi - lo) * 1.07); m.scale.multiplyScalar(k); m.position.y = -lo * k; root.updateMatrixWorld(true);
+    const k = (o.h || 1.7) / ((hi - lo) * 1.07); m.scale.multiplyScalar(k); if (o.wide) { const b = Math.min(1.22, Math.max(.88, o.wide)); m.scale.x *= b; m.scale.z *= b; } m.position.y = -lo * k; root.updateMatrixWorld(true);
     /* Ruhelage der Zielknochen im Figurenraum, Reihenfolge Eltern vor Kindern */
     _ri.copy(root.matrixWorld).invert();
     const rootQ = b => { _m.multiplyMatrices(_ri, b.matrixWorld); _m.decompose(_p, _q, _s); return _q.clone(); };
@@ -78,7 +79,7 @@ export function createVFig({ T, G, TOUCH }) {
     for (const h of hands) for (const c of h.children) if (!c.isBone) keep.push(c);
     src.traverse(x => { if ((x.isMesh || x.isPoints) && !keep.some(k => { for (let p = x; p; p = p.parent) if (p === k) return true; return false; })) hide.push(x); });
     const V = { m, sk, mesh, R, hp0, hpi, qh, qhb, k, hide, keep, src, first: true, db, deco: o.deco }; P.vfV = V;
-    m.traverse(x => { if (x.isMesh && x.material.normalMap !== undefined && x.material.isMeshStandardMaterial) V.um0 = true; });   // eigene Figur: Waffe steckt im Modell
+    m.traverse(x => { if (x.isMesh && x.material.normalMap !== undefined && x.material.isMeshStandardMaterial && !o.hand) V.um0 = true; });   // eigene Figur: Waffe steckt im Modell
     if (db.umhang1) V.um = { t: Math.random() * 6, i: new Map([1, 2, 3].map(n => [db['umhang' + n], n - 1])), s: [0, 1, 2].map(() => ({ a: 0, v: 0 })) };
     step(P, V);
     return V;
