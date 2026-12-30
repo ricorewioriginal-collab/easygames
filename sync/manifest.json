@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "abda7b61c6d3",
- "generated": "2026-12-30T13:26:28+00:00",
- "commit": "457ac2996413b0e9363170bb103f2814faf9adc4",
+ "version": "a929f4f54080",
+ "generated": "2026-12-30T13:34:10+00:00",
+ "commit": "7a819f66d423866ab3eb2bc994024c2bcfcec4c6",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12418,8 +12418,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3099,
-   "h": "f53bd7bab7dd4d6bd5d1bb4502cc120479556aeb987079f626f6bc0a17b39eb8"
+   "s": 3064,
+   "h": "451a39b60c30afaee92d929f7ae7423cd553e4cd76d2621af1a5ffc59f4d0aa1"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -12493,13 +12493,13 @@
   },
   {
    "p": "cloud/anmacha-ach.js",
-   "s": 25267,
-   "h": "522e2493401a1b6124a9985f4470b3c6f64aed282df6cc1f827f902881639d44"
+   "s": 25245,
+   "h": "927971cca81853710a4e7cf9c462fd6fe89b9a02ec1d1ee0451d1dfa0fd9767f"
   },
   {
    "p": "cloud/anmacha-board.js",
-   "s": 38479,
-   "h": "4f9156bf3016a74ea447308dec3cf256d79037b00d85ec936c287a9493eea756"
+   "s": 38300,
+   "h": "90fdd77fc4c5078d5335ede1db3cc3c75beaf06dd322de7662a2c17b16e6cbfa"
   },
   {
    "p": "cloud/anmacha-bug.js",
@@ -17443,8 +17443,8 @@
   },
   {
    "p": "figuren/roster.js",
-   "s": 20034,
-   "h": "cf42049bfc88c9d5ab8d6ebf265248dc7abab4677dd8c957aa7e3f5653bbe8a2"
+   "s": 20023,
+   "h": "df89093a4b8011978b51ab7937e2e71dbd73e5165149cf1014acd0c1cf7c11b3"
   },
   {
    "p": "frequenzminen/card.jpg",
@@ -17723,8 +17723,8 @@
   },
   {
    "p": "funkelfall/funkelfall.js",
-   "s": 802854,
-   "h": "1808d12380f6dfb004d8b92d318f52333d44c748f0387f60cc821c7116886482"
+   "s": 802735,
+   "h": "875b32d43cc24d882fb81888330a2ecb6ba14dd9d5baa3e9ba30be8b65d5df4e"
   },
   {
    "p": "funkelfall/index.html",
@@ -18188,8 +18188,8 @@
   },
   {
    "p": "games.js",
-   "s": 56754,
-   "h": "2ea97441a3182719009ea1c3497830fdac6796aa8daef6871d37819336a5497b"
+   "s": 56247,
+   "h": "968bed69668eece23da50723bf5d8f25616239a08b292273423a07064aa0bb99"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18268,8 +18268,8 @@
   },
   {
    "p": "guides.js",
-   "s": 167648,
-   "h": "4e25f8a83e104a773a01dcc1daa534b84729319a067fa2ab25e31a30714cefad"
+   "s": 165958,
+   "h": "ae2860e0c0ed2c2001c87ef2b89e43795cb30c0636690252cb1924d2c36f1a87"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18473,8 +18473,8 @@
   },
   {
    "p": "guides/funkelfall.json",
-   "s": 28497,
-   "h": "7ba15eb27ddf3f32ebaa2fb31343a2dbd3b54ba2144b832b3d081464030ebc91"
+   "s": 28515,
+   "h": "3bd194b1b93b702c3e1978748c15501162c6f96137a4b05413f6d2cd7c6d0f0e"
   },
   {
    "p": "guides/funkgolf.json",
@@ -18500,11 +18500,6 @@
    "p": "guides/huepfstrasse.json",
    "s": 11439,
    "h": "d8671109ce7c587c8b6c2c629196d945980e2044435474190b2302cd206bc55f"
-  },
-  {
-   "p": "guides/kiko-sterneninseln.json",
-   "s": 13055,
-   "h": "3908a24d5979a200d39e371817f768343aa2c5dcb408b00bf5e4bb7112316f64"
   },
   {
    "p": "guides/klavierlicht.json",
@@ -18780,121 +18775,6 @@
    "p": "index.html",
    "s": 105759,
    "h": "3c4dff9e05a143e5ab8a834f91c48feaf393a9741f062f9865297c6f6c8786cb"
-  },
-  {
-   "p": "kiko-sterneninseln/card.svg",
-   "s": 2380,
-   "h": "a78a9b427c4f9c64ea7dd4e6cab45a6c07f0c61e6351dcd3b3d9a273f32ec8d8"
-  },
-  {
-   "p": "kiko-sterneninseln/index.html",
-   "s": 2164,
-   "h": "e913a47015ce7b35a4336fa9faa6996a0920f0d13385f49871d58e65aca94c24"
-  },
-  {
-   "p": "kiko-sterneninseln/src/audio.js",
-   "s": 1209,
-   "h": "6249eda8702f5c39213549ecf63681e4e619a450febd25716b540bef475e04c1"
-  },
-  {
-   "p": "kiko-sterneninseln/src/boss.js",
-   "s": 1781,
-   "h": "19a481074a280d2f510d9b5c7ea7e8b9daf667887ecaaf8875b5e9d02be4c646"
-  },
-  {
-   "p": "kiko-sterneninseln/src/characters.js",
-   "s": 2767,
-   "h": "604866865dec2a4a04edd0d3177cc64ea0de47f2ab76a6be8eef3ad856d29cb4"
-  },
-  {
-   "p": "kiko-sterneninseln/src/controls.js",
-   "s": 259,
-   "h": "6151c76842127a5ca08bbf882ad289c7889677a61121d05f50b8d04d710bebd1"
-  },
-  {
-   "p": "kiko-sterneninseln/src/data.js",
-   "s": 8915,
-   "h": "c81eab5f38630ee53e9cc728c51ac774f9ea4a5a6f3a966d3b751fcf8dc5a58c"
-  },
-  {
-   "p": "kiko-sterneninseln/src/game.js",
-   "s": 12644,
-   "h": "69112856c90b7542b1d956df7d0c81732a2049ab1b76c60bddbb420ceed5e2e4"
-  },
-  {
-   "p": "kiko-sterneninseln/src/guide.js",
-   "s": 7904,
-   "h": "19975cb3204965405eb43115347e498480420d6488324c925f34978c42f91239"
-  },
-  {
-   "p": "kiko-sterneninseln/src/i18n.js",
-   "s": 8477,
-   "h": "c0003d3bdc7662af03a8ef5528edbc8bf705ab9935a43bd4bef94e6be58583f6"
-  },
-  {
-   "p": "kiko-sterneninseln/src/input.js",
-   "s": 4204,
-   "h": "353e8dcc5bbf08f28b9d2d9bd9e81a40bbfcc549410480cf4547d3cff0bfa2ec"
-  },
-  {
-   "p": "kiko-sterneninseln/src/main.js",
-   "s": 303,
-   "h": "ad348a797b7462875e67bdbdae5bce8f4a8b8d3ce426ba3d2a192a9a05f7dfa6"
-  },
-  {
-   "p": "kiko-sterneninseln/src/mechanics.js",
-   "s": 2043,
-   "h": "4e2c16510fb9a59ae717fd5c1847f239003d1e274479dddadf751674955618b0"
-  },
-  {
-   "p": "kiko-sterneninseln/src/objectives.js",
-   "s": 4736,
-   "h": "488cceb202be2d0afdc110205dfc075549da069fafbde141a9e8cada55aea381"
-  },
-  {
-   "p": "kiko-sterneninseln/src/physics.js",
-   "s": 4570,
-   "h": "ff29091d97b1b06d32b0804db51ef2be3439b62707c7de1d04c57b3a256876b9"
-  },
-  {
-   "p": "kiko-sterneninseln/src/save.js",
-   "s": 3465,
-   "h": "df537fdd365b259b11493899cd8393905fe4481399ec2fc5a205205224863215"
-  },
-  {
-   "p": "kiko-sterneninseln/src/scene.js",
-   "s": 27226,
-   "h": "7d4b12993870489279143c4f9f19b543d2ab54912ebffe1c92b700594c076531"
-  },
-  {
-   "p": "kiko-sterneninseln/src/terrain.js",
-   "s": 834,
-   "h": "f0a9b1486b764b42ec0ae4514c1fd12b743da8183389b58733326d2b514938b3"
-  },
-  {
-   "p": "kiko-sterneninseln/src/ui.js",
-   "s": 13763,
-   "h": "de661dfa35e822cf59a9e1d14647bcfafdb735250b413d0d0700f6ec7a767d41"
-  },
-  {
-   "p": "kiko-sterneninseln/style.css",
-   "s": 8459,
-   "h": "64340349f8bf6c14a9a4c090f008f0e028c41a3d14155587b86c0cdecea60159"
-  },
-  {
-   "p": "kiko-sterneninseln/vendor/anmacha-cloud.js",
-   "s": 56381,
-   "h": "df34049f7539c7a6de613fbfe404c2a6467ba8a47f122a42cece24efc56fe648"
-  },
-  {
-   "p": "kiko-sterneninseln/vendor/three.min.js",
-   "s": 603445,
-   "h": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
-  },
-  {
-   "p": "kiko-sterneninseln/vite.config.js",
-   "s": 214,
-   "h": "455543146b29d9a6f7943ac05350b9e95f9dfdf2f100babff20a2f6a4802f316"
   },
   {
    "p": "klavierlicht/card.jpg",
@@ -36218,8 +36098,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 245307,
-   "h": "6bc4c61529d406d071111656ff498d56844e6f6684887671144fd639235948a0"
+   "s": 242803,
+   "h": "f5a49802eb0c364ac336c699568095fdeb153dcd70245931fd23f17186f89723"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
