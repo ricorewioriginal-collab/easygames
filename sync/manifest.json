@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "ac23511f2b84",
- "generated": "2026-12-30T00:01:58+00:00",
- "commit": "361563645aaac7484e4aedd80dd6524e4affdaf5",
+ "version": "ff186e713376",
+ "generated": "2026-12-30T00:05:01+00:00",
+ "commit": "ec2fb35934076b067f8d9878cefdc8e194313665",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -8998,8 +8998,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/data.js",
-   "s": 46719,
-   "h": "1bdc67366c58498465a744ab1028418eedd7835e286660b3f6cc6c64ea612b59"
+   "s": 48020,
+   "h": "dd8592bccb903fed5c0c9f20ad91a80d56486ffaa6a3b44425117b03afd10a5e"
   },
   {
    "p": "anmacha-quest-rpg/js/erfolge.js",
@@ -9078,8 +9078,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/raeume.js",
-   "s": 39109,
-   "h": "aa0b3a68b13757fe50e82d08bfa2d8dfa5c7788bb7930aea973a8016892c996d"
+   "s": 42984,
+   "h": "5b8f3ecd69105d768c7cadc7498862cc6b076ea2163c1977508bc3526cd44a44"
   },
   {
    "p": "anmacha-quest-rpg/js/rausch.js",
@@ -9108,8 +9108,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/story.js",
-   "s": 54770,
-   "h": "845cfd38683bf166e8a8b4b44952e97ee6e941eddb310ac266c6feac4d5907a9"
+   "s": 56961,
+   "h": "e21dcc28bf23cefd9209b5195f74369e2a9d376df14e6b1c989121135cab9476"
   },
   {
    "p": "anmacha-quest-rpg/js/tiefe.js",
@@ -9133,8 +9133,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/weltdaten.js",
-   "s": 9389,
-   "h": "3b4f4f1349197cc06b638475979f4013425ef25978faa59d814463cbbc873526"
+   "s": 9478,
+   "h": "64c9793e8b49a5a94f1d649a241cccbf4fa5f6898a071b03488a1913759d56df"
   },
   {
    "p": "anmacha-quest-rpg/manifest.webmanifest",
@@ -14938,8 +14938,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 37421,
-   "h": "d898fc8ed9ee44ea14f7a92b6ee4114fe231d1da8ccf93344a6124048d523671"
+   "s": 38831,
+   "h": "574445aaa0696c08f98176bc354031941fa66452d47508ddf626ebd935eacab4"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -30154,7 +30154,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249516,
-   "h": "0db02219db6950155ecd5e03560b616441b32bc90a3f157a49eb45d7411a4aff"
+   "h": "07d76e56da34dffc291283d6a5320f1e67f30c50201f1bf15ab81e3e4a1992b9"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

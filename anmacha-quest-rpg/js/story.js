@@ -114,6 +114,42 @@ borin: Mädchen, ich habe eine Tochter in deinem Alter. Nun ja. Sie ist sechs. A
 : Borin schließt sich euch an!
 borin: Schwere Steine kann man schieben. Und wenn ihr euch verrannt habt: Mit der Zeitglocke fängt der Raum von vorne an. Habe ich von einem Händler. Funktioniert leider nicht bei Ehen.
 @flag gruft1`;
+S.krypta1 = `
+@mus hoehle
+: Unter Lindmark ist es still. Hunderte erloschene Laternen hängen an rostigen Ketten, jede mit einem Namen auf dem Glas.
+: Manche Namen sind so verblasst, dass nur noch ein Buchstabe übrig ist.
+aren: Hier unten zünden sie die Lichter für die an, die keiner mehr kennt.
+: Aus der Tiefe kommt ein Geräusch. Ein Streichholz, das immer wieder angerissen wird und nie brennt.
+@flag krypta1`;
+S.boss_docht = `
+@schau aren P
+: Ein hagerer Mann in Rüstung steht zwischen den Ketten. Er zählt. Bei jeder Zahl erlischt eine Laterne.
+: Der Lampenwärter: „Dreitausendvierhundertzwölf. Dreitausendvierhundertdreizehn. Wer nicht gezählt wird, muss auch nicht vermisst werden.“
+aren: Du machst sie aus. Warum?
+: Der Lampenwärter: „Weil es weh tut, Bote. Jedes Licht ist jemand, der fehlt. Ich mache es leichter. Für alle da oben.“
+@mus boss
+@kampf b_docht
+@mus abschied
+: Der Lampenwärter: „Dreitausend … ich habe mich verzählt. Zum ersten Mal seit hundert Jahren.“
+: Er hebt eine Laterne vom Boden auf und haucht hinein. Ein winziges Licht geht an. Auf dem Glas steht sein eigener Name.
+: Der Lampenwärter: „Weiter unten brennt die Flamme, die alle anderen nährt. Sie ist müde. Sei freundlich zu ihr.“
+@flag b_docht`;
+S.boss_lampe = `
+@schau aren P
+@mus gefahr
+: In der tiefsten Kammer schwebt ein Auge aus Feuer. Es blinzelt nicht. Es hat Angst, dass es dann etwas übersieht.
+: Die Ewige Flamme: „Noch jemand, der vergessen werden will? Nein. Du riechst nach Regen und Briefpapier. Du bist der, den die Welt vergisst.“
+aren: Und du bist die, die sich an alle erinnert.
+: Die Ewige Flamme: „An jeden. Seit dem ersten Lied. Ich bin so voll, Bote, dass ich überlaufe.“
+@beben
+@mus boss
+@kampf b_lampe
+@mus abschied
+@blitz #ffc070
+: Die Flamme sinkt in sich zusammen, bis sie so klein ist wie eine Kerze. Sie sieht erleichtert aus.
+: Die Ewige Flamme: „Lass mir ein paar Namen da. Nur die schönen. Den Rest tragt ihr da oben. Das ist gerecht.“
+: Über dir, in ganz Lindmark, gehen in dieser Nacht dreitausend Laternen auf einmal an. Niemand weiß, warum. Alle schauen hinauf.
+@flag b_lampe`;
 S.boss_weberin = `
 @schau aren P
 borin: Da hinten! Das sind meine Leute! Eingewickelt wie Sonntagsbraten!
@@ -869,7 +905,7 @@ export const ERINN = ['Ein Junge steht im Regen vor einer Glaswerkstatt. Ein Mä
 /* Ziele: das erste offene gilt */
 export const ZIEL = [['morgen', 'Steh auf. Mira klopft schon.', 'hafenau'], ['auftrag', 'Sprich mit Mutter Oda in ihrem Haus unten rechts am Dorfplatz.', 'hafenau'], ['grotte', 'Finde in der Gezeitengrotte westlich von Hafenau heraus, warum der Tonstein schweigt.', 'grotte'], ['prolog', 'Kehre zu Mutter Oda nach Hafenau zurück.', 'hafenau'], ['vorgal', 'Steige in die Echogruft in der Ebene hinab und stelle dich dem Grollen.', 'gruft'], ['lind1', 'Bring den Brief nach Lindmark, die Stadt der tausend Laternen.', 'lindmark'], ['krone1', 'Königin Adelind bittet dich ins Schloss, ganz oben am Schlossplatz von Lindmark.', 'lindmark'], ['fest', 'Übernachte im Gasthof von Lindmark. Heute ist Laternenfest.', 'lindmark'], ['rosen_auf', 'Triff Lyra in Rosenweiler im Westen.', 'rosenweiler'], ['seraphine', 'Dringe in den Rosenhain vor und wecke die Schlafenden.', 'hain'], ['lind2', 'Berichte in Lindmark.', 'lindmark'], ['biblio', 'Suche die Wahrheit in der Versunkenen Bibliothek am Spiegelsee.', 'biblio'], ['frost_auf', 'Reise nach Norden, nach Hohenfrost.', 'hohenfrost'], ['kryos', 'Erklimme die Frostzinne.', 'frost'], ['boot', 'Silas ruft euch in seine Werkstatt in Lindmark, oben rechts am Schlossplatz. Er hat etwas gebaut.', 'lindmark'], ['glut_auf', 'Durchquere das Aschenland bis nach Aschgrund.', 'aschgrund'], ['pyrax', 'Steige in den Glutschlund hinab.', 'glut'], ['uboot', 'Geh mit Silas in seine Werkstatt in Lindmark. Er hat ein Problem, sagt er. Ein wunderschönes.', 'lindmark'], ['tiefsee', 'Tauche mit der Libelle im Norden des Binnenmeers hinab nach Thalvara.', 'see'], ['krone2', 'Bring Königin Adelind in Lindmark, was ihr im versunkenen Schloss gefunden habt.', 'lindmark'], ['schiff', 'Geh mit Silas in seine Werkstatt in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['wolken_auf', 'Fliege mit dem Sphärensegler nach Wolkenheim im Nordosten.', 'wolkenheim'], ['wolke', 'Finde die Stimmgabel im Himmelswrack.', 'himmel'], ['deck', 'Ruht euch in einem Gasthof aus. Es ist die letzte Nacht.', 'lindmark'], ['ende', 'Betritt den Turm der Stille.', 'turm']];
 /* Auslöser beim Betreten: [Ort, wenn, nicht, Szene] */
-export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'kryos', 'glut_auf', 'asch1'], ['l_schloss', 'lind1', 'krone1', 'krone1'], ['l_werft', 'kryos', 'boot', 'boot'], ['l_werft', 'pyrax', 'uboot', 'uboot'], ['k1', 'uboot', 'thal1', 'thal1'], ['l_schloss', 'tiefsee', 'krone2', 'krone2'], ['l_werft', 'tiefsee', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2']];
+export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'kryos', 'glut_auf', 'asch1'], ['l_schloss', 'lind1', 'krone1', 'krone1'], ['l_werft', 'kryos', 'boot', 'boot'], ['l_werft', 'pyrax', 'uboot', 'uboot'], ['k1', 'uboot', 'thal1', 'thal1'], ['l_schloss', 'tiefsee', 'krone2', 'krone2'], ['l_werft', 'tiefsee', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2'], ['c1', 'kryos', 'krypta1', 'krypta1']];
 // Szenen, die beim Übernachten laufen
 export const NACHT = [['lind1', 'fest', 'fest', 'lindmark'], ['wolke', 'deck', 'deck', null]];
 /* Lagerfeuer: kurze Gespräche beim Rasten [wenn, nicht, Text] */
