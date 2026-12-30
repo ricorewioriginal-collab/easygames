@@ -21,7 +21,7 @@ bool FilesOk(Store s, string d, string folder)
     }
     return true;
 }
-const string Bingo = "radio-bingo", Parcours = "anmacha-funkparcours", Groove = "groove-arena";
+const string Bingo = "radio-bingo", Parcours = "anmacha-funkparcours", Groove = "groove-arena", Tycoon = "anmacha-podcast-tycoon";
 try
 {
     var s = new Store(dir);
@@ -42,9 +42,10 @@ try
 
     await s.InstallAsync(Parcours);
     var fp = s.Status(s.Find(Parcours)!);
-    Check(fp.Installed && fp.Needs.Contains("easyclash") && s.Status(s.Find("easyclash")!).Installed, "Funkparcours installiert, braucht easyclash – automatisch mitgeladen");
-    var users = s.Uninstall("easyclash");
-    Check(users.Length > 0 && s.Status(s.Find("easyclash")!).Installed, "easyclash bleibt, solange Funkparcours es braucht (" + string.Join(", ", users) + ")");
+    Check(fp.Installed && fp.Needs.Contains(Tycoon) && s.Status(s.Find(Tycoon)!).Installed, "Funkparcours installiert, braucht Podcast Tycoon – automatisch mitgeladen");
+    Check(File.Exists(Path.Combine(s.Root, "figuren", "roster.js")) && !s.Status(s.Find("easyclash")!).Installed, "Gemeinsame Figuren liegen in der Basis, easyclash wird nicht mitgeladen");
+    var users = s.Uninstall(Tycoon);
+    Check(users.Length > 0 && s.Status(s.Find(Tycoon)!).Installed, "Podcast Tycoon bleibt, solange Funkparcours es braucht (" + string.Join(", ", users) + ")");
 
     await s.InstallAsync(Groove);
     Check(s.Status(s.Find(Groove)!).Needs.Contains("vendor/mediapipe-pose") && File.Exists(Path.Combine(s.Root, "vendor", "mediapipe-pose", "pose.js")), "Groove Arena lädt die große Bibliothek MediaPipe mit");
