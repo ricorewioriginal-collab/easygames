@@ -199,12 +199,12 @@
   },
   {
    "id": "ricopoly",
-   "title": "RicoPoly 3D – Deine Städte, dein Sender!",
-   "desc": "Deine Städte. Deine Projekte. Dein Sender. Das Grundstücks-Brettspiel in 3D mit eigener Bezahl-Mechanik: Bargeld bringt Rabatt, die EC-Karte Geld zurück und Zinsen, Kombi sammelt Sterne für einen Joker. Kaufe Städte aus der easygames-Welt und die Projekte RicoReWi Radio, RicoReWi Universe, Pride by RicoReWi und Easygames, baue Häuser und Hotels, handle, ersteigere und übersteh den Sendeausfall. 14 neue Spielfiguren mit Rico, Zotik und easygames-Helden in Farbe, Silber oder Gold, dazu 16 Charaktere und drei weitere Welten. Computergegner in drei Stufen, 2–6 an einem Gerät oder online per Code oder Link; Deutsch und Englisch; optionaler Google-Speicher.",
-   "icon": "🎲",
+   "title": "RicoPoly 3D – Baue dein Imperium!",
+   "desc": "Würfeln. Kaufen. Handeln. Herrschen! Das Grundstücks-Brettspiel in 3D mit allen klassischen Regeln: Kaufen, Versteigern, Miete, Häuser und Hotels, Hypotheken, Handel, Gefängnis und Bankrott. Drei Welten (Metropolis, Fantasy Kingdom, Future City) mit eigenen Straßen, Karten und Musik, 16 animierte Figuren mit Editor, Computergegner in drei Stufen, Spiel an einem Gerät für 2–6 und Online-Räume per Code oder Link. Klassisch, Schnell oder eigene Regeln; Deutsch und Englisch; optionaler Google-Speicher.",
+   "icon": "🎩",
    "img": "ricopoly/card.jpg",
-   "bg": "linear-gradient(145deg,#120a2e,#5a28b8 55%,#2fd3a6)",
-   "glow": "rgba(47,211,166,.5)",
+   "bg": "linear-gradient(145deg,#14102b,#6f5cff 55%,#ffc53d)",
+   "glow": "rgba(255,197,61,.5)",
    "path": "ricopoly/",
    "modes": {
     "online": true,
@@ -212,21 +212,20 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "RicoPoly 3D ist ein Grundstücks-Brettspiel für 2 bis 6 Spieler. Reihum würfelst du und ziehst über 40 Felder. Freie Städte und Projekte darfst du kaufen; lehnst du ab, werden sie versteigert. Bezahlt wird bar, mit EC-Karte oder als Kombi: Bargeld gibt 5 % Rabatt beim Kaufen und Bauen, die Karte bringt je 500 RC Umsatz 25 RC zurück und Zinsen, Kombi sammelt Sterne, drei Sterne ergeben einen Miet-Joker. Wer auf fremdem Besitz landet, zahlt Miete. Mit einer ganzen Farbgruppe verdoppelt sich die Miete und du darfst gleichmäßig Häuser und Hotels bauen; die Bank hat nur 32 Häuser und 12 Hotels. Geldnot löst du mit Hypotheken, Hausverkäufen und Handel. Ereignis- und Community-Karten, Abgaben und der Sendeausfall sorgen für Überraschungen. „Neues Ziel erreicht“ bringt 200 RC. Wer nicht mehr zahlen kann, ist bankrott. Klassisch gewinnt der Letzte, im Schnellmodus (20 Runden) das größte Vermögen. Gespielt wird gegen Computergegner (leicht, mittel, schwer), zu mehreren an einem Gerät oder online: Der Ersteller eines Raums ist Gastgeber, die anderen treten per Code oder Link bei. Profil, Erfolge und Spielstände werden lokal gespeichert, optional mit Google auf allen Geräten.",
+    "anleitung": "RicoPoly 3D ist ein Grundstücks-Brettspiel für 2 bis 6 Spieler. Reihum würfelst du und ziehst über 40 Felder. Freie Grundstücke darfst du kaufen; lehnst du ab, werden sie versteigert. Wer auf einem fremden Grundstück landet, zahlt Miete. Mit einer ganzen Farbgruppe verdoppelt sich die Miete und du darfst gleichmäßig Häuser und Hotels bauen; die Bank hat nur 32 Häuser und 12 Hotels. Geldnot löst du mit Hypotheken, Hausverkäufen und Handel. Ereignis- und Gemeinschaftskarten, Steuern und das Gefängnis sorgen für Überraschungen. Wer nicht mehr zahlen kann, ist bankrott. Klassisch gewinnt der Letzte, im Schnellmodus (20 Runden) das größte Vermögen. Gespielt wird gegen Computergegner (leicht, mittel, schwer), zu mehreren an einem Gerät oder online: Der Ersteller eines Raums ist Gastgeber, die anderen treten per Code oder Link bei. Profil, Erfolge und Spielstände werden lokal gespeichert, optional mit Google auf allen Geräten.",
     "steuerung": [
      "Smartphone und Tablet: Knöpfe unten antippen, mit einem Finger die Kamera drehen, mit zwei Fingern zoomen, ein Feld antippen für die Besitzurkunde.",
      "PC: Leertaste oder Enter für die Hauptaktion (Würfeln, Kaufen, Zug beenden), Q/E oder Pfeiltasten drehen, +/− zoomen, O Übersicht, S Animation überspringen, M Ton, Esc oder P Pause.",
      "Controller: A Hauptaktion, LB/RB drehen, Trigger zoomen, X überspringen, Y Übersicht, Start Pause, Select Ton an/aus; rechter Stick als Zeiger für alle anderen Knöpfe."
     ],
     "tipps": [
-     "Zahle Käufe bar (5 % Rabatt) und große Beträge ab 100 RC auch mal als Kombi: Drei Sterne ergeben einen Joker, der die Hälfte einer Miete übernimmt.",
-     "Die beiden Farbgruppen direkt hinter dem Sendeausfall werden besonders oft betreten.",
+     "Die beiden Farbgruppen direkt hinter dem Gefängnis werden besonders oft betreten.",
      "Drei Häuser pro Straße bringen im Verhältnis am meisten Miete.",
      "Ein fairer Tausch, der beiden eine Farbgruppe bringt, lohnt sich fast immer."
     ]
    },
-   "size": 3271392,
-   "files": 24,
+   "size": 582858,
+   "files": 17,
    "offline": true,
    "cloud": {
     "game": "ricopoly",
@@ -795,29 +794,29 @@
   {
    "id": "funkrenner",
    "title": "Funkrenner",
-   "desc": "3D-Runner à la Temple Run: 15 Level in Dschungel, Radiostudio und Fantasy-Welt, Endlos-Modus, 5 echte Helden, Upgrades – plus Beat-Modus mit 13 Sender-Songs und 🎹 über 100 Klavierlicht-Liedern.",
-   "icon": "🏃",
+   "desc": "Zwei Laufspiele in einem: Abenteuerlauf mit Abzweigungen, Abgründen und Verfolger, Blitzlauf mit Funkigel Zisch, Loopings, Boost und Bossen. 6 Welten vom Dschungel über Unterwasser und Wolken bis zum Vulkan, 24 Strecken, 12 Akte, 6 Bosse, 6 Helden, Tagesstrecke und Endloslauf.",
+   "icon": "🦔",
    "img": "funkrenner/card.jpg",
-   "bg": "linear-gradient(145deg,#19f0ff,#7a5cff 55%,#ff3dc8)",
-   "glow": "rgba(122,92,255,.55)",
+   "bg": "linear-gradient(145deg,#2f86d8,#4fae3a 55%,#ffb21e)",
+   "glow": "rgba(255,178,30,.5)",
    "path": "funkrenner/",
    "modes": {},
    "multiplayer": false,
    "guide": {
-    "anleitung": "Dein Held rennt automatisch durch Dschungel, Radiostudio oder Fantasy-Welt. Wechsle die Spur, springe über niedrige und rutsche unter hohen Hindernissen durch. Sammle Münzen und Power-ups, erreiche das Ziel-Tor und hole dir drei Sterne pro Level. Dazu gibt es einen Endlos-Modus und den Beat-Modus mit 13 Sendern und über 100 Liedern.",
+    "anleitung": "Zwei Modi: Im Abenteuerlauf rennst du auf drei Spuren, springst, rutschst, biegst an Abzweigungen ab und entkommst dem Verfolger. Im Blitzlauf rast du durch Loopings, über Schienen und Rampen, hältst den Boost und besiegst am Ende jeder Welt einen Boss. Funken schalten sechs Helden und Verbesserungen frei. Dazu kommen Endloslauf, tägliche Strecke und Aufträge.",
     "steuerung": [
-     "PC und TV: Pfeiltasten oder A/D = Spur wechseln, W, Pfeil hoch oder Leertaste = Springen, S oder Pfeil runter = Rutschen, Esc oder P = Pause",
-     "Touch: Wischen links/rechts = Spur wechseln, nach oben wischen oder tippen = Springen, nach unten wischen = Rutschen; im Beat-Modus die vier Felder unten",
-     "Controller: Steuerkreuz oder Stick = Spur, springen, rutschen; A springt, B rutscht, Start = Pause; im Beat-Modus Steuerkreuz oder X, A, Y, B"
+     "PC und TV: Pfeiltasten oder W A S D = lenken, springen, rutschen; Leertaste = Springen (in der Luft: Zielsprung); X, Umschalt, Enter oder OK = Heldenkraft / Boost halten; P, Esc oder Zurück = Pause",
+     "Touch: Abenteuerlauf wischen in alle Richtungen, doppelt tippen = Heldenkraft; Blitzlauf links ziehen = lenken, rechts Knöpfe für Springen, Boost und Rollen",
+     "Controller: Stick oder Steuerkreuz = lenken, A = Springen, B = Rutschen und Rollen, X, RB oder RT = Heldenkraft und Boost, Start = Pause"
     ],
     "tipps": [
-     "Die Mittelspur ist die beste Grundposition.",
-     "Hohe Hindernisse unterrutschst du, niedrige überspringst du, Blöcke umgehst du.",
-     "Münzen kaufen Upgrades: Magnet und Doppelpunkte lohnen sich zuerst."
+     "Orange Balken: springen. Blaue Balken: rutschen. Blöcke: ausweichen.",
+     "In der Luft noch einmal springen: Im Blitzlauf zielt dein Held auf den nächsten Störbot.",
+     "Zwei geschaffte Strecken öffnen die nächste Welt, egal in welchem Modus."
     ]
    },
-   "size": 12780093,
-   "files": 150,
+   "size": 9112641,
+   "files": 70,
    "offline": true,
    "cloud": {
     "game": "funkrenner",

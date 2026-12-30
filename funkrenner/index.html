@@ -18,174 +18,54 @@ b.onclick=function(){d.remove();dp.prompt();dp=null};x.onclick=function(){d.remo
 d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},15000)}})();</script><!--/pwa-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#070b18">
-<title>Funkrenner – Dschungel, Studio & Fantasy-Welt</title>
-<meta name="description" content="Funkrenner: Endlos-Runner in 3D mit echten KayKit-Helden. Renne durch Dschungel, Radiostudio und Fantasy-Welt, sammle Münzen, weiche aus – dazu der Beat-Modus mit 13 Sendern und Klavierlicht-Liedern.">
+<meta name="theme-color" content="#0a0d1c">
+<title>Funkrenner – Abenteuerlauf und Blitzlauf in sechs Welten</title>
+<meta name="description" content="Funkrenner: zwei Laufspiele in einem. Abenteuerlauf mit Abzweigungen, Abgründen und Verfolger, Blitzlauf mit Loopings, Boost und Bossen. Sechs Welten vom Dschungel bis zum Vulkan, sechs Helden.">
+<link rel="preload" href="daten/schrift/breit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="cv"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-funke" viewBox="0 0 24 24"><path fill="#ffb21e" d="M12 1.2 21.4 6.6v10.8L12 22.8 2.6 17.4V6.6z"/><path fill="#fff3c4" d="M13.6 4.6 7 13.2h4.2l-1.1 6.2 6.9-9h-4.4z"/></symbol>
+<symbol id="i-stern" viewBox="0 0 24 24"><path fill="currentColor" d="m12 1.8 3 6.6 7.2.8-5.4 4.8 1.6 7.1L12 17.4l-6.4 3.7 1.6-7.1L1.8 9.2 9 8.4z"/></symbol>
+<symbol id="i-herz" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.4C5.2 16.3 1.6 12.7 1.6 8.3a5.6 5.6 0 0 1 10.4-2.9 5.6 5.6 0 0 1 10.4 2.9c0 4.4-3.6 8-10.4 13.1z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></symbol>
+<symbol id="i-schloss" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V7.5a5 5 0 0 1 10 0V10h1.6v11.4H5.4V10zm2.6 0h4.8V7.5a2.4 2.4 0 0 0-4.8 0z"/></symbol>
+<symbol id="i-hoch" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 21 13h-5.4v8H8.4v-8H3z"/></symbol>
+<symbol id="i-kugel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M20 12a8 8 0 1 1-3-6.2M12 12a3 3 0 1 0 2.6 1.5M20.5 2.8v4.6h-4.6"/></symbol>
+<symbol id="i-boost" viewBox="0 0 24 24"><path fill="currentColor" d="M2 5h5.6l6 7-6 7H2l6-7zm8.4 0H16l6 7-6 7h-5.6l6-7z"/></symbol>
+</defs></svg>
+<canvas id="bild"></canvas>
+<div id="flaeche"></div>
 
-<!-- Laden -->
-<section class="scr on" id="sLoad">
-  <div class="load">
-    <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <h1 class="logo">FUNK<span>RENNER</span></h1>
-    <div class="bar"><i id="loadBar"></i></div>
-    <p class="tip" id="loadTip">Strecke wird aufgebaut …</p>
-  </div>
-</section>
-
-<!-- Hauptmenü -->
-<section class="scr" id="sMenu">
-  <div class="menuWrap">
-    <header class="mHead">
-      <h1 class="logo small">FUNK<span>RENNER</span></h1>
-      <div class="chips"><span class="chip" id="chStars">⭐ 0</span><span class="chip" id="chCoins">🪙 0</span></div>
-    </header>
-    <nav class="tiles" id="tiles">
-      <button class="tile nav hero" data-go="worlds"><i>🏃</i><b>Spielen</b><small id="playInfo">15 Level in 3 Welten</small></button>
-      <button class="tile nav" data-go="endless"><i>♾️</i><b>Endlos</b><small id="endInfo">Wie weit kommst du?</small></button>
-      <button class="tile nav" data-go="beat"><i>🎵</i><b>Beat-Modus</b><small>13 Sender · Lieder</small></button>
-      <button class="tile nav" data-go="heroes"><i id="heroIcon">🛡️</i><b>Held wählen</b><small id="heroInfo">Ritter</small></button>
-      <button class="tile nav" data-go="shop"><i>🛒</i><b>Upgrades</b><small>Münzen ausgeben</small></button>
-      <button class="tile nav" data-go="opts"><i>⚙️</i><b>Optionen</b><small>Ton, Grafik, Steuerung</small></button>
-      <button class="tile nav" data-go="help"><i>📖</i><b>Anleitung</b><small>Ziel &amp; Steuerung</small></button>
-    </nav>
-  </div>
-  <p class="corner"><a href="../" id="backLink">← Alle Spiele</a></p>
-</section>
-
-<!-- Welten und Level -->
-<section class="scr" id="sWorlds">
-  <div class="panel wide">
-    <h2 id="wTitle">Welt wählen</h2>
-    <div class="seg" id="wTabs"></div>
-    <p class="hint" id="wDesc"></p>
-    <div class="lvRow" id="lvRow"></div>
-    <p class="hint" id="lvInfo"></p>
-    <div class="rowBtns wrap">
-      <button class="btn pri big nav" id="wGo">▶ Level starten</button>
-      <button class="btn nav" id="wEndless">♾️ Endlos hier</button>
-      <button class="btn nav" data-back>← Zurück</button>
-    </div>
-  </div>
-</section>
-
-<!-- Held wählen -->
-<section class="scr" id="sHeroes">
-  <div class="heroPanel">
-    <div class="heroRow"><button class="btn arrow nav" id="hPrev" aria-label="Vorheriger Held">◀</button>
-      <div class="heroBox"><h2 id="hName">Ritter</h2><p class="perk" id="hPerk"></p><div class="chips" id="hStats"></div></div>
-      <button class="btn arrow nav" id="hNext" aria-label="Nächster Held">▶</button></div>
-    <div class="rowBtns"><button class="btn pri big nav" id="hPick">✔ Diesen Helden nehmen</button><button class="btn nav" data-back>← Zurück</button></div>
-    <p class="hint credit">Figuren: KayKit Adventurers von Kay Lousberg (CC0)</p>
-  </div>
-</section>
-
-<!-- Beat-Modus -->
-<section class="scr" id="sBeat">
-  <div class="panel wide beatP">
-    <h2>🎵 Beat-Modus</h2>
-    <div class="seg" id="bModes"><button class="nav" data-m="campaign">Kampagne</button><button class="nav" data-m="free">Freies Spiel</button><button class="nav" data-m="lieder">🎹 Lieder</button></div>
-    <div class="stGrid" id="stGrid"></div>
-    <div class="lieder" id="lieder" hidden>
-      <input id="lSearch" class="lsearch" type="search" placeholder="🔎 Lied oder Komponist suchen" aria-label="Lied suchen">
-      <div class="seg small" id="lCats"></div>
-      <div class="seg small" id="lLvl"><button class="nav" data-l="leicht">Leicht</button><button class="nav" data-l="normal">Normal</button><button class="nav" data-l="profi">Profi</button></div>
-      <div class="llist" id="lList"><p class="hint">Lieder werden geladen …</p></div>
-      <p class="hint" id="lLic"></p>
-    </div>
-    <p class="hint" id="bInfo"></p>
-    <div class="rowBtns wrap"><button class="btn pri big nav" id="bGo">▶ Los</button><button class="btn nav" data-back>← Zurück</button></div>
-  </div>
-</section>
-
-<!-- Upgrades -->
-<section class="scr" id="sShop">
-  <div class="panel wide"><h2>🛒 Upgrades</h2><p class="hint">Mit gesammelten Münzen dauerhaft verbessern.</p>
-    <div class="shop" id="shopList"></div>
-    <div class="rowBtns"><span class="chip" id="shopCoins">🪙 0</span><button class="btn nav" data-back>← Zurück</button></div></div>
-</section>
-
-<!-- Optionen -->
-<section class="scr" id="sOpts">
-  <div class="panel"><h2>⚙️ Optionen</h2>
-    <div class="optRow"><span>Ton</span><div class="seg small" id="oSound"><button class="nav" data-v="1">An</button><button class="nav" data-v="0">Aus</button></div></div>
-    <div class="optRow"><span>Grafik</span><div class="seg small" id="oQual"><button class="nav" data-v="auto">Auto</button><button class="nav" data-v="high">Hoch</button><button class="nav" data-v="low">Sparsam</button></div></div>
-    <div class="optRow"><span>Beat-Verzögerung</span><div class="seg small"><button class="nav" id="oOffM">−</button><span class="val" id="oOffV">0 ms</span><button class="nav" id="oOffP">+</button></div></div>
-    <div class="optRow"><span>Fortschritt</span><button class="btn nav" id="oReset">Zurücksetzen</button></div>
-    <p class="hint" id="oNote"></p>
-    <div class="rowBtns"><button class="btn nav" data-back>← Zurück</button></div></div>
-</section>
-
-<!-- Anleitung -->
-<section class="scr" id="sHelp">
-  <div class="panel wide help"><h2>📖 So geht's</h2>
-    <p><b>Ziel:</b> Renne durch die Level, weiche Hindernissen aus und sammle Münzen. Du hast drei Leben (♥). Am Ende wartet das Ziel-Tor – bis zu drei Sterne pro Level.</p>
-    <ul>
-      <li><b>Handy:</b> wischen ← → zum Spurwechsel, ↑ springen, ↓ rutschen.</li>
-      <li><b>PC / TV:</b> Pfeiltasten oder A/D, W/Leertaste springen, S rutschen, Esc Pause.</li>
-      <li><b>Controller:</b> Steuerkreuz/Stick Spur wechseln, A springen, B rutschen, Start Pause.</li>
-      <li><b>Hindernisse:</b> niedrig = drüberspringen, hoch = drunter durchrutschen, Block = Spur wechseln.</li>
-      <li><b>Power-ups:</b> 🧲 Magnet, 🛡️ Schild, 2× Doppelwert, 🚀 Turbo, ❤️ Leben.</li>
-      <li><b>Beat-Modus:</b> Noten im Takt treffen – Tasten D F J K oder ← ↓ ↑ →, auf dem Handy die vier Felder, am Controller Steuerkreuz oder X A Y B.</li>
-    </ul>
-    <div class="rowBtns"><button class="btn nav" data-back>← Zurück</button></div></div>
-</section>
-
-<!-- Laufen: Anzeige -->
 <div id="hud" hidden>
-  <div class="hudTop">
-    <div class="hearts" id="hHearts"></div>
-    <div class="hudMid"><b id="hScore">0</b><small id="hDist"></small></div>
-    <div class="hudR"><span class="chip" id="hCoins">🪙 0</span><button class="icon nav" id="bPause" aria-label="Pause">⏸</button></div>
+  <div class="oben">
+    <div class="links"><div id="hHerzen" class="herzen"></div><div id="hZeit" class="zeit"></div><div class="wert"><svg><use href="#i-funke"/></svg><b id="hFunken">0</b></div><div id="hStern" class="stlein"></div></div>
+    <div class="mitte"><div id="hPunkte" class="punkte">0</div><div id="hWeg" class="weg"><i></i><u></u></div><div id="hBoss" class="boss" hidden><span></span><div></div></div></div>
+    <button id="bPause" class="rund" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
   </div>
-  <div class="prog"><i id="hProg"></i></div>
-  <div class="pw" id="hPw"></div>
+  <div id="hWirkt" class="wirkt"></div>
+  <div id="hKette" class="kette"></div>
+  <div id="hHinweis" class="hinweis" role="status"></div>
+  <div id="hEcke" class="eckpfeil"></div>
+  <div id="hBoost" class="boostb"><i></i><span>Boost</span></div>
+  <button id="bKraft" class="kraft" data-akt="k" aria-label="Heldenkraft" tabindex="-1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle id="kRing" cx="50" cy="50" r="44"/></svg><b id="kIcon"></b><small id="kTaste"></small></button>
+  <div class="knoepfe"><button data-akt="k" class="kn boost" tabindex="-1" aria-label="Boost"><svg><use href="#i-boost"/></svg></button><button data-akt="u" class="kn rolle" tabindex="-1" aria-label="Rollen"><svg><use href="#i-kugel"/></svg></button><button data-akt="h" class="kn sprung" tabindex="-1" aria-label="Springen"><svg><use href="#i-hoch"/></svg></button></div>
 </div>
+<div id="titelkarte" class="titelkarte" hidden></div>
+<div id="zaehler" class="zaehler" hidden></div>
 
-<!-- Beat: Anzeige -->
-<div id="bhud" hidden>
-  <div class="hudTop">
-    <div class="hudL"><b id="bScore">0</b><small id="bBest"></small></div>
-    <div class="hudMid"><div class="hp"><i id="bHp"></i></div><small id="bAcc">100 %</small></div>
-    <div class="hudR"><button class="icon nav" id="bbPause" aria-label="Pause">⏸</button></div>
-  </div>
-  <div class="prog"><i id="bProg"></i></div>
-  <div class="combo" id="bCombo"><b id="bComboN"></b><small id="bComboM"></small></div>
-  <div class="judge" id="bJudge"></div>
-  <p class="tname" id="bName"></p>
-  <div class="pads" id="pads"><button data-l="0">D</button><button data-l="1">F</button><button data-l="2">J</button><button data-l="3">K</button></div>
-</div>
-<div class="count" id="count" hidden></div>
-<div class="flash" id="flash"></div>
+<main id="schirm" class="schirm"></main>
+<div id="fenster" class="fenster" role="dialog" aria-modal="true"></div>
+<div id="lade" class="lade an"><div class="logo gross"><b>Funk</b><b>renner</b></div><p id="ladeText" role="status">Die Strecke wird gebaut</p><div class="balken"><i id="ladeBalken"></i></div></div>
+<div id="lager" hidden><div id="wolke"></div></div>
+<div id="meldung" class="meldung" role="status"></div>
+<noscript>Funkrenner braucht JavaScript.</noscript>
 
-<!-- Fenster -->
-<div class="ov" id="ovPause" hidden><div class="card"><h2>Pause</h2>
-  <div class="col"><button class="btn pri nav" id="pResume">▶ Weiter</button><button class="btn nav" id="pRestart">↻ Neustart</button><button class="btn nav" id="pSound">🔊 Ton</button><button class="btn nav" id="pMenu">⌂ Menü</button></div></div></div>
-<div class="ov" id="ovRes" hidden><div class="card"><h2 id="rTitle">Geschafft!</h2><div class="stars" id="rStars"></div>
-  <div class="resGrid" id="rGrid"></div><p class="hint" id="rText"></p>
-  <div class="col"><button class="btn pri nav" id="rNext">Weiter</button><button class="btn nav" id="rAgain">↻ Nochmal</button><button class="btn nav" id="rMenu">⌂ Menü</button></div></div></div>
-<div class="ov" id="ovConfirm" hidden><div class="card"><h2>Fortschritt löschen?</h2><p class="hint">Level, Sterne, Münzen und Upgrades werden zurückgesetzt.</p>
-  <div class="col"><button class="btn nav" id="cNo">Abbrechen</button><button class="btn pri nav" id="cYes">Ja, löschen</button></div></div></div>
-<div class="toast" id="toast" hidden></div>
-
-<script src="../vendor/three-r128.min.js"></script>
-<script src="../vendor/three-r128-gltfloader.js"></script>
 <script src="../device.js"></script>
-<script src="../klavierlicht/js/core.js"></script>
-<script src="../klavierlicht/js/songs.js"></script>
-<script src="../klavierlicht/js/songlib.js"></script>
-<script src="js/core.js"></script>
-<script src="js/beat.js"></script>
-<script src="js/hero.js"></script>
-<script src="js/world.js"></script>
-<script src="js/themes.js"></script>
-<script src="js/view.js"></script>
-<script src="js/app.js"></script>
-<script src="../cloud/anmacha-cloud.js" data-game="funkrenner" data-prefix="funkrenner-" defer></script>
-<script src="../gamepad.js" data-pad="info menu=.scr.on,.ov:not([hidden])" data-pad-labels="dpad=Spur wechseln; ls=Spur wechseln; a=Springen; b=Rutschen; x=Beat: Spur 1; y=Beat: Spur 3; lb=Beat: Spur 1; rb=Beat: Spur 4; start=Pause" defer></script>
+<script type="module" src="js/app.js"></script>
+<script src="../cloud/anmacha-cloud.js" data-game="funkrenner" data-prefix="funkrenner-" data-mount="#wolke" data-hint="Mit Google sicherst du Funken, Helden und Rekorde und läufst auf jedem Gerät weiter." defer></script>
+<script src="../gamepad.js" data-pad="info menu=.schirm.an,.fenster.an" data-pad-labels="dpad=Spur wechseln / lenken; ls=Spur wechseln / lenken; a=Springen, in der Luft: Zielsprung; b=Rutschen / rollen; x=Heldenkraft / Boost; rt=Heldenkraft / Boost; start=Pause" defer></script>
 <script src="../egstat.js" defer></script>
 </body>
 </html>
