@@ -28,7 +28,7 @@ if (JOIN) {
   const fontsP = document.fonts ? Promise.all(['italic 800 40px "Titan Display"', '600 20px "Titan Cond"', '500 16px "Titan Text"'].map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
   try { await loadScript(THREE_URL); } catch (e) { $('errTxt').textContent = 'Die 3D-Bibliothek konnte nicht geladen werden (Internet?).'; $('err').hidden = false; throw e; }
   // Figuren: Lader + gemeinsame easygames-Figuren + Figuren-Liste aller Spiele (fehlt etwas, läuft das Spiel trotzdem)
-  await Promise.all(['../vendor/three-r128-gltfloader.js', '../easyclash/js/roster.js'].map(u => loadScript(u).catch(e => console.warn(e))));
+  await Promise.all(['../vendor/three-r128-gltfloader.js', '../figuren/roster.js'].map(u => loadScript(u).catch(e => console.warn(e))));
   ui.boot.progress(38, 'Baue das Studio …'); await Promise.race([fontsP, new Promise(r => setTimeout(r, 4000))]); await frame();
   const { Arena } = await import('./scene.js'), { makePickView, makeThumbs } = await import('./pickview.js'), { createModes, checkpoint } = await import('./modi.js'), { makeFilm } = await import('./film.js');
   let booting = true; const texDone = new Promise(res => { const M = window.THREE.DefaultLoadingManager; M.onProgress = (u, n, total) => { if (booting) ui.boot.progress(60 + 38 * n / total, `Lade Läufer und Logos (${n}/${total}) …`); }; M.onLoad = () => res(); setTimeout(res, 8000); });

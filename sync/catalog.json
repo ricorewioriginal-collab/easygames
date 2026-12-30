@@ -1739,8 +1739,8 @@
   },
   {
    "id": "easyclash",
-   "title": "EASYCLASH – Das Turnier aller Helden",
-   "desc": "Modernes 3D-Prügelspiel mit 69 Helden aus 18 easygames – von Rico, Marco und Andrew, Zotik, Jannis, den Sumo-Stars und Hopsis über KIKO, Krawallvögel, Kart- und Urwaldlager-Stars bis zu Ulk-Kämpfern wie Kampf-Würstchen und Klopapier-Ninja. Vier Knöpfe für Fäuste und Füße, Richtung + Knopf, Ketten, Seitschritt, Würfe, Aushebler mit Luft-Kombos, Spezialangriff je Figur und das Finale. Arcade, Versus zu zweit, Gegen CPU, Training und 🌐 Online & Handys als Controller.",
+   "title": "EASYCLASH – Kampf der Welten",
+   "desc": "3D-Kampfspiel mit 122 Figuren aus allen easygames und 21 Welten. Fliegen, Energiestrahlen, Verwandlungen, zerstörbare Hindernisse und eine Kamera, die du rundherum drehst. Dazu Wrestling mit Schiedsrichter, Pin und Klappstuhl unter dem Ring sowie eine Fantasy-Reise durch sieben magische Welten. Arcade, Versus zu zweit, Gegen CPU, Training und 🌐 Online & Handys als Controller.",
    "icon": "🥊",
    "img": "easyclash/card.jpg",
    "bg": "linear-gradient(145deg,#ff3d6e,#3a0f2a 55%,#ffc83d)",
@@ -1754,21 +1754,22 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "EASYCLASH ist ein 3D-Prügelspiel mit den Helden aus den easygames. Zwei Kämpfer stehen in einer runden Arena mit Wand; wer zuerst die Lebensleiste des anderen leert, gewinnt die Runde, wer zuerst 2 Runden holt, den Kampf. Vier Knöpfe wie bei den großen 3D-Prüglern: 1 linke Faust, 2 rechte Faust, 3 linkes Bein, 4 rechtes Bein – mit einer Richtung wird daraus ein anderer Angriff (alle in der Befehlsliste im Pausenmenü). Ketten: 1,2 · 1,2,4 · 1,2,1 · 2,2 · 3,4. Unten-vor + 2 ist der Aufwärtshaken für Luft-Kombos, vor + 2 an der Wand lässt den Gegner kleben, unten + 4 ist ein Feger. Ducken lässt hohe Angriffe drübergehen. Blocken mit zurück oder dem Block-Knopf: stehend hoch und mittel, geduckt tief. Mit dem Stick läufst du frei in alle Richtungen: vor/zurück zum Gegner, hoch/runter seitwärts im Kreis um ihn herum; kurz antippen ist ein schneller Seitschritt, gegen den gerade Angriffe danebengehen. Ducken mit unten-zurück oder unten-vor. Würfe gehen durch jeden Block und lassen sich mit Wurf befreien. Jede Figur hat einen eigenen Spezialangriff (Energiestoß, Sturmangriff, Wirbel, Sturzflug, Himmelsfaust oder Bodenbeben). Unter 25 % Leben glühst du vor Wut und hast einmal pro Runde das Finale. Modi: 🏆 Arcade (8 Gegner, Punkte für die Rangliste), ⚔️ Versus zu zweit, 🤖 Gegen CPU (3 Stärken), 🥊 Training und 🌐 Online & Handys (der große Bildschirm zeigt den Kampf, zwei Handys sind die Controller).",
+    "anleitung": "EASYCLASH ist ein 3D-Kampfspiel mit 122 Figuren aus den easygames. Du kämpfst frei in alle Richtungen, am Boden und in der Luft, in 21 Welten mit zerstörbaren Hindernissen. Leicht und Schwer schlagen, Spezial und Ultimate brauchen Energie, und mit voller lila Leiste verwandelst du dich. Modi: 🏆 Arcade (8 Gegner und ein Endgegner), 🤼 Wrestling (Ring, Schiedsrichter, Pin und Gegenstände unter dem Ring), 🐉 Fantasy-Reise (7 magische Welten mit Runen und Wächtern), ⚔️ Versus zu zweit, 🤖 Gegen CPU (5 Stärken), 🥊 Training und 🌐 Online & Handys: Mitspieler kommen per Link oder Code von überall dazu, auf dem eigenen Bildschirm oder mit dem Handy als Controller.",
     "steuerung": [
-     "Tastatur Spieler 1: WASD bewegen, U = 1, I = 2, J = 3, K = 4, O Wurf, L Spezial, Leertaste Finale, H Block, Esc/P Pause.",
-     "Tastatur Spieler 2 (Versus): Pfeile bewegen, Ziffernblock 7 = 1, 8 = 2, 4 = 3, 5 = 4, 9 Wurf, 6 Spezial, 0 Finale, Ziffernblock-Komma Block. Ohne Ziffernblock: Komma = 1, Punkt = 2, M = 3, N = 4, „/“ Spezial, Enter Finale, Shift rechts Block.",
-     "Gamecontroller: Stick/Steuerkreuz bewegen, X = 1, Y = 2, A = 3, B = 4, LB Wurf, RB Spezial, RT Finale, LT Block, Start Pause – zwei Controller für zwei Spieler.",
-     "Touch: linker Daumen auf den Stick, rechts die Knöpfe; online ist das Handy der Controller."
+     "Tastatur Spieler 1: WASD bewegen, J Leicht, K Schwer, Leertaste Sprung (zweimal: fliegen), Umschalt Dash, L Energie, U Spezial oder Griff, I Ultimate, H Block, Esc Pause.",
+     "Tastatur Spieler 2: Pfeiltasten, Komma Leicht, Punkt Schwer, M Sprung, N Dash, Minus Energie, 8 Spezial, 9 Ultimate, rechte Umschalttaste Block; oder der Ziffernblock.",
+     "Controller: linker Stick bewegen, X Leicht, Y Schwer, A Sprung, B Dash, RB Energie, LB Spezial oder Griff, RT Ultimate, LT Block, rechter Stick Kamera, Start Pause.",
+     "Touch: links bewegen, rechts die Knöpfe, in der Mitte ziehen dreht die Kamera. Maus: ziehen dreht, Mausrad zoomt."
     ],
     "tipps": [
-     "Gegen Kombos: zurück halten blockt – aber gegen Feger musst du ducken.",
-     "Nach einem geblockten Aushebler ist der Gegner offen: sofort zurückschlagen!",
-     "Spar dir das Finale für den Moment auf, in dem der Gegner einen Fehler macht."
+     "Vor und Schwer hebelt den Gegner aus, Dash jagt hinterher.",
+     "Block im Moment des Treffers wehrt ab. Block, während du getroffen wirst, tauscht dich hinter den Gegner.",
+     "Halte Energie gedrückt, wenn der Gegner am Boden liegt: Aufladen und Verwandeln.",
+     "Im Wrestling erst werfen, dann pinnen. Unter dem Ring liegen Stühle, Tische und mehr."
     ]
    },
-   "size": 213203,
-   "files": 11,
+   "size": 90324264,
+   "files": 492,
    "offline": true,
    "cloud": {
     "game": "easyclash",
@@ -2254,7 +2255,7 @@
      "Die Ziellinie zeigt nur den geölten Teil – wo der Hook greift, musst du selbst einschätzen (oder in den Optionen die lange Ziellinie einschalten)."
     ]
    },
-   "size": 138936,
+   "size": 138921,
    "files": 9,
    "offline": true,
    "cloud": {
@@ -2402,7 +2403,7 @@
      "An der Steilwand zählt Tempo: voll anlaufen, kurz vor der Wand springen."
     ]
    },
-   "size": 17221178,
+   "size": 17221163,
    "files": 269,
    "offline": true,
    "cloud": {

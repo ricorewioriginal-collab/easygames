@@ -9,7 +9,7 @@
      scene.add(fig.root); fig.play('jog'); … pro Bild: fig.update(dt);   fig.reach(1) = Arme nach oben (z. B. Hangeln);
      fig.aimArm('r', richtung, w) = einen Arm gezielt ausrichten (z. B. Wurf); fig.dispose();
    Bewegungen: idle walk jog sprint jumpStart jump land ninjaStart ninja ninjaLand climb swim knock dance yes arms crouch roll slide push punch down
-   Blickrichtung der Figur: +Z, Füße bei y = 0, Größe ca. 1,8 m. kit.fromRoster(look) übersetzt Steckbriefe aus easyclash/js/roster.js. */
+   Blickrichtung der Figur: +Z, Füße bei y = 0, Größe ca. 1,8 m. kit.fromRoster(look) übersetzt Steckbriefe aus figuren/roster.js. */
 (function (root) {
   'use strict';
   const STYLE = { none: 0, tank: 1, tee: 2, long: 3, shorts: 1, pants: 2 };
@@ -295,7 +295,7 @@
       return fig;
     }
 
-    // Steckbrief (easyclash/js/roster.js) → Figur; nur Menschen (kind fehlt oder 'human'), sonst null
+    // Steckbrief (figuren/roster.js) → Figur; nur Menschen (kind fehlt oder 'human'), sonst null
     function fromRoster(look) {
       const l = look || {}; if (l.kind && l.kind !== 'human') return null;
       const st = l.hair && l.hair.style, body = l.body || (st && LONG_HAIR.test(st) && (l.bulk || 1) < 1.2 ? 'w' : 'm');

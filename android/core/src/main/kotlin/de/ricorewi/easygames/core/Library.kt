@@ -33,7 +33,7 @@ data class RefreshResult(val online: Boolean, val changed: Boolean, val newGames
  *
  * Einheiten: die **Basis** (alles außerhalb der Spielordner: Konto-/Profil-/Ranglisten-Seiten, `cloud/fire-peer.js`, Bibliotheken,
  * Anleitungen, Vorschaubilder und das Kartenbild jedes Spiels), je **Spielordner** und große **Bibliotheken** (`vendor/<name>` ab 2 MB,
- * z. B. MediaPipe), die nur Spiele bekommen, die sie nutzen. Spiele, die Dateien eines anderen Spiels laden (`../easyclash/js/…`),
+ * z. B. MediaPipe), die nur Spiele bekommen, die sie nutzen. Spiele, die Dateien eines anderen Spiels laden (`../figuren/…`),
  * ziehen dieses automatisch mit.
  *
  * Dateien liegen unter ihrem Pfad in `root/files`, der Zustand in `root/state.json`. Ohne Netz bleibt der letzte Stand spielbar.
@@ -220,7 +220,8 @@ class Library(
             val stale = synchronized(lock) { state.files.keys.filter { inUnit(it, unit) && m.fileFor(it) == null } }
             total.addAndGet(synchronized(lock) { files.filter { state.files[it.p]?.h != it.h }.sumOf { it.s } })
             progress(loaded.get(), total.get())
-            apply(files, stale, cancel) { n -> progress(loaded.addAndGet(n.toLong()), total.get()) }
+            // Dateien laden parallel: Zählen und Melden gehören zusammen, sonst kommt der Fortschritt in falscher Reihenfolge an
+            apply(files, stale, cancel) { n -> synchronized(loaded) { progress(loaded.addAndGet(n.toLong()), total.get()) } }
             val deps = if (unit.startsWith("vendor/")) emptyList() else scanDeps(unit, m)
             synchronized(lock) {
                 if (!unit.startsWith("vendor/")) state.deps[unit] = deps
