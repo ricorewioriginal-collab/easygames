@@ -355,6 +355,29 @@ body.wtc #banner,body.wtc #zone{opacity:0!important}
 @media (orientation:landscape) and (max-height:520px){
  #radioNow{left:calc(max(10px,env(safe-area-inset-left)) + 250px);transform:translate(0,-14px);max-width:calc(100vw - 250px - 380px);font-size:11.5px;padding:3px 12px 3px 8px}#radioNow.on{transform:none}
 }
+
+/* ===== Neues Hauptmenü und Ladescreen (Konsolen-Stil) ===== */
+#tmenu{display:flex;flex-direction:column;align-items:stretch;gap:0;width:min(340px,88vw);padding:6px 0;border-top:1px solid rgba(160,210,255,.28);border-bottom:1px solid rgba(160,210,255,.28);background:linear-gradient(90deg,transparent,rgba(6,12,44,.62) 14%,rgba(6,12,44,.62) 86%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tmenu .tm{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;min-height:0;padding:10px 24px;border:0;border-radius:0;background:none;box-shadow:none;font-size:clamp(16px,4.2vw,21px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#b9cdf0;text-shadow:0 2px 6px #000;transform:none;transition:color .12s,letter-spacing .18s}
+#tmenu .tm:before{content:"";position:absolute;left:14%;width:9px;height:9px;background:#fff;transform:rotate(45deg) scale(0);box-shadow:0 0 12px #8fd0ff;transition:transform .16s;height:9px;filter:none}
+#tmenu .tm:after{display:none}
+#tmenu .tm.sel{color:#fff;font-weight:700;letter-spacing:.22em;transform:none;border:0;background:linear-gradient(90deg,transparent,rgba(70,150,255,.5) 20%,rgba(70,150,255,.5) 80%,transparent);box-shadow:none;text-shadow:0 0 14px #7cc4ff,0 2px 4px #000}
+#tmenu .tm.sel:before{transform:rotate(45deg) scale(1)}#tmenu .tm.sel:after{display:none}
+#tmenu #bLoad:not([hidden]){grid-column:auto;flex-direction:row;gap:0;min-height:0;font-size:clamp(18px,4.8vw,24px);font-weight:700}
+@media (max-height:480px){#tmenu .tm{padding:6px 24px;font-size:15px}#tmenu .tm:before{height:7px;width:7px}}
+#press{letter-spacing:.3em}
+#title{background:radial-gradient(ellipse at 50% 40%,rgba(20,40,110,.05),rgba(3,5,22,.5) 80%),linear-gradient(rgba(3,5,22,.7),transparent 30%,transparent 50%,rgba(3,5,22,.85))}
+#load{background:radial-gradient(ellipse at 50% 42%,#12266a 0%,#070b24 62%,#03050f 100%);overflow:hidden}
+#load:before{content:"";position:absolute;inset:-20%;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#bfe4ff,transparent),radial-gradient(2px 2px at 40% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 64%,#9fd4ff,transparent),radial-gradient(1px 1px at 26% 40%,#fff,transparent),radial-gradient(1px 1px at 64% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 52% 88%,#cfe8ff,transparent),radial-gradient(1px 1px at 8% 82%,#fff,transparent);animation:ldDrift 40s linear infinite;opacity:.85}
+@keyframes ldDrift{to{transform:translate3d(-6%,-4%,0) rotate(3deg)}}
+#load:after{content:"";position:absolute;left:50%;top:50%;width:min(70vmin,560px);height:min(70vmin,560px);transform:translate(-50%,-52%);background:radial-gradient(circle,rgba(70,150,255,.22),transparent 62%);animation:ldGlow 3s ease-in-out infinite alternate}
+@keyframes ldGlow{to{opacity:.55;transform:translate(-50%,-52%) scale(1.12)}}
+#load>*{position:relative;z-index:1}
+#load .bt-em{width:120px;height:120px}
+#load .bt-n{font-size:clamp(34px,8vw,56px)}
+#load .bt-bar{width:min(300px,60vw);height:4px;margin-top:18px}
+#load .bt-tip{margin-top:14px;min-height:2.6em;max-width:min(480px,84vw);text-align:center;font-size:14px;line-height:1.35;letter-spacing:.03em;color:#9fb8e0;animation:btT 1s 1.1s both;transition:opacity .35s}
+#load .bt-tip b{color:#dbeeff;font-weight:600;letter-spacing:.12em;font-size:11px;text-transform:uppercase;display:block;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -390,7 +413,7 @@ body.wtc #banner,body.wtc #zone{opacity:0!important}
 <div id="creator" hidden><div id="crp" class="glass"><h3>Mein Zotik</h3><div id="crl"></div><div class="mb"><button id="crBack">Zurück</button><button id="crGo" class="p">Abenteuer beginnen</button></div><small>Zotik ziehen zum Drehen</small></div></div>
 <div id="fade"></div>
 <div id="wload" hidden><div class="wl-sky"></div><div class="wl-art"><i></i><i></i><i></i><b id="wlE"></b></div><div class="wl-txt"><small id="wlK"></small><h2 id="wlN"></h2><p id="wlS"></p><div class="wl-bar"><i></i></div><p id="wlT"></p></div></div>
-<div id="load"><div class="bt-em"><i></i><i></i><i></i></div><b class="bt-n">ZOTIK</b><small class="bt-s">Die Splitter der Welten</small><div class="bt-bar"><i></i></div></div>
+<div id="load"><div class="bt-em"><i></i><i></i><i></i></div><b class="bt-n">ZOTIK</b><small class="bt-s">Die Splitter der Welten</small><div class="bt-bar"><i></i></div><p class="bt-tip" id="btTip"><b>Tipp</b><span></span></p></div><script>(function(){var T=["Mit Ausweichen im richtigen Moment gelingt ein perfektes Ausweichen und der Gegenangriff trifft härter.","Schwächen der Gegner brechen ihre Deckung: Auf Bruch folgt die Kombo.","Du kannst fast überall klettern und springen. Wer nach oben schaut, findet Truhen.","Gefährten kommen und gehen mit der Geschichte. Rüste sie aus, sie wachsen mit.","Jede Welt hat ihre eigene Regel. Sieh dich um, bevor du kämpfst.","Mit der Erinnerungslinse hältst du Orte und Momente fest.","Speichere in der Heilstube oder am Weltenstein, auch in der Cloud."],e=document.querySelector("#btTip span"),i=Math.floor(Math.random()*T.length);function n(){if(!e)return;e.parentNode.style.opacity=0;setTimeout(function(){e.textContent=T[i++%T.length];e.parentNode.style.opacity=1},350)}e&&(e.textContent=T[i++%T.length]);setInterval(n,3200)})()</script>
 <script type="module" src="/src/main.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-mount="#cloudbox" data-hint="Optional: Spielstände mit Google sichern und auf anderen Geräten weiterspielen. Ohne Anmeldung bleibt alles nur auf diesem Gerät." data-game="zotik2" data-prefix="zotik2_save_" data-save-btn="#saveBtn" defer></script>
 <script src="minigames.js?v=6"></script>
