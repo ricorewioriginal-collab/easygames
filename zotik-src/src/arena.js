@@ -141,7 +141,7 @@ export function createArena(c) {
     spot = { x: ax, z: az }; const { T, mk, G, M, glow } = c, g = new T.Group(), y = c.hgt(ax, az); g.position.set(ax, y, az);
     g.add(mk(G.cyl, M(0x6a5a4a, { r: .8 }), 0, .3, 0, 7, .6, 7)); const rg = mk(G.tor, M(0xff9a4a, { e: 0xff6a20, ei: 1.2 }), 0, .7, 0, 6.8, 6.8, .2, false); rg.rotation.x = Math.PI / 2; g.add(rg);
     for (let k = 0; k < 8; k++) { const a = k * .785; g.add(mk(G.cyl0, M(0x9a8a7a), Math.cos(a) * 6.2, 2.4, Math.sin(a) * 6.2, .55, 4.8, .55)); g.add(mk(G.oct, M(0xff9a4a, { e: 0xff7a20, ei: 1.6 }), Math.cos(a) * 6.2, 5.2, Math.sin(a) * 6.2, .4, .6, .4, false)) }
-    const fl = mk(G.oct, M(0xffd070, { e: 0xffa030, ei: 1.8 }), 0, 2.2, 0, .6, .9, .6, false); g.add(fl); g.add(glow(0xffa040, 2.6, 0, 2.2, 0, .45)); g.add(mk(G.cyl0, M(0x6a5a4a), 0, 1, 0, .7, 1.6, .7)); c.scene.add(g); c.addCol(ax, az, .8);
+    const alt = g.children.slice(); const fl = mk(G.oct, M(0xffd070, { e: 0xffa030, ei: 1.8 }), 0, 2.2, 0, .6, .9, .6, false); g.add(fl); g.add(glow(0xffa040, 2.6, 0, 2.2, 0, .45)); const so = mk(G.cyl0, M(0x6a5a4a), 0, 1, 0, .7, 1.6, .7); g.add(so); if (c.kit()) c.kit().fit(g, 'arena', { hide: [...alt, so] }); c.scene.add(g); c.addCol(ax, az, .8);
     c.anim((t, dt) => { fl.rotation.y = t; fl.position.y = 2.2 + Math.sin(t * 2) * .12; const r = run.cur; if (!r) return;
       if (!c.playing()) return; r.t += dt; if (Math.hypot(c.pl.x - ax, c.pl.z - az) > 50) { abort(); return c.toast('Du hast die Arena verlassen – Kampf abgebrochen.') }
       if (r.gap > 0) { r.gap -= dt; if (r.gap <= 0) nextRound() } });
