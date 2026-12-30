@@ -149,7 +149,7 @@ const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'hi
 const TX=createTex({T,renderer,hi:!TOUCH});
 let _dg=null;const DG=()=>_dg||(_dg=createDungeon({T,TX,M,mk,G,glow,scene}));
 /* Bodentextur je Kapitelwelt (CC0, public/tex) */
-const WGTEX={2:'forest',3:'cobble',4:'sand',5:'sand',6:'snow',7:'mud',8:'cobble',9:'grass',10:'marble',11:'rock'};
+const WGTEX={2:'forest',3:'cobble',4:'sand',5:'sand',6:'snow',7:'mud',8:'cobble',9:'snow',10:'marble',11:'rock'};
 const PR0=Math.min(devicePixelRatio||1,TOUCH?1.75:2);renderer.setPixelRatio(PR0);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=TOUCH?T.PCFShadowMap:T.PCFSoftShadowMap;
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -399,7 +399,7 @@ let _rgeo=null;function sammelring(x,y,z){if(!_rgeo){const L=[new T.TorusGeometr
   _rgeo=new T.BufferGeometry();_rgeo.setAttribute('position',new T.BufferAttribute(p,3));_rgeo.setAttribute('normal',new T.BufferAttribute(n,3));_rgeo.setIndex(new T.BufferAttribute(ix,1))}
   const r=mk(_rgeo,M(0xffc850,{m:.75,r:.25,e:0x8a5208,ei:.7}),x,y,z,1,1,1,false);r.add(mk(G.oct,M(0xfff0b0,{e:0xffc040,ei:1.4}),0,0,0,.13,.2,.13,false));return r}
 /* Farbe und Gestein der Sprungplatten je Kapitelwelt */
-const PLM={1:['rock',0xb4b2dc,2.2],2:['forest',0xa8cc78,1.9],3:['stone',0xc8a8b8,1.8],4:['stone',0xffd8a4,1.9],5:['coral',0xc8b8f0,2.1],6:['snow',0xc8dcff,1.25],7:['rock',0xa08078,1.7],8:['slate',0xb898e8,1.9],9:['marble',0xffffff,1.4],10:['marble',0xffe8c8,1.4]},plMat=n=>{const q=PLM[n];return q&&TX.tri(q[0],q[1],{s:1.4,gain:q[2],r:.9,obj:1,n:1})};
+const PLM={1:['rock',0xb4b2dc,2.2],2:['forest',0xa8cc78,1.9],3:['stone',0xc8a8b8,1.8],4:['stone',0xffd8a4,1.9],5:['coral',0xc8b8f0,2.1],6:['snow',0xc8dcff,1.25],7:['rock',0xa08078,1.7],8:['slate',0xb898e8,1.9],9:['marble',0xc4ccff,1.5],10:['marble',0xffe8c8,1.4]},plMat=n=>{const q=PLM[n];return q&&TX.tri(q[0],q[1],{s:1.4,gain:q[2],r:.9,obj:1,n:1})};
 function platSkin(m,r,n){if(/[?&]noskin/.test(location.search))return;try{HSK('pl').then(M=>{const src=M.k1;if(!src)return;const c=src.clone(true),sz=src.userData.size||[1,.77,1],s=2*r*1.08,sy=s*.55,pm=plMat(n);if(pm)c.traverse(o=>{if(o.isMesh)o.material=pm});
   c.scale.set(s,sy,s);c.position.y=-sz[1]*sy;c.rotation.y=(m.position.x*3.7+m.position.z*1.3)%6.28;m.add(c);m.children[0].visible=false;renderer.shadowMap.needsUpdate=true}).catch(()=>{})}catch(e){}}
 function jumpPath(n,o){o=o||{};const col=o.col??(n===1?0x7ab0ff:CHP[n].glowc[0]),NS=o.steps||4;let q=null,dir=0;
@@ -1900,8 +1900,8 @@ const CHP={
    after:['Die Schatten flüstern heute leise.','Ich erinnere mich an alles, außer an gestern.'],
    folk:[['Vael',V(0x3a3a8a,0x1a1a4a,0x8a8ae0,{sc:.95,apron:0x2a2a5a}),['Handel im Dunkeln hat seinen Reiz.','Meine Tränke wirken, ich verspreche es.']],['Ossian',V(0x5a5a6a,0x2a2a3a,0xe0e0e0,{beard:1,bald:1,sc:1}),['Ich erinnere mich an alles, außer an gestern.','Die Schatten flüstern heute leise.']],['Nyx',V(0x2a2a3a,0x6a3a9a,0x1a1a2a,{hood:1,sc:.88}),['Die Nacht ist mein Zuhause.','Wer die Gassen nachts betritt, kehrt nicht unverändert zurück.']]]}},
 9:{name:'Astralis',sub:'Wenn die Sterne wandern',at:'im Wolkenhafen',hubN:'Wolkenhafen',wildN:'Schwebeinseln',depthN:'Sternentempel',amp:1.3,
-  sky:[[0,.02,.14],[.12,.15,.5],[.75,.6,.95],[1,.9,.5],[.9,.8,1]],moon:0xfff0ff,fog:[0x2a2a6a,.0034],hemi:[0xc0c8ff,0x30306a,.8],lite:[0xf0e8ff,1.15],stars:1,expo:1.1,
-  pal:{g1:0x8a90d0,g2:0x6a70b0,path:0xc8c0e0,arena:0x4a4a90,rock:0x7a80b8},hub:[0xe8e8f8,0xd0d4ee,0x6a70d8,0xc08ad8],
+  sky:[[.10,.17,.52],[.36,.42,.86],[.92,.56,.62],[.55,.4,.45],[.9,.75,.9]],moon:0xfff0e0,fog:[0xa88cc8,.0034],hemi:[0xdcd8ff,0x8878b0,.95],lite:[0xffe0c8,1.4],stars:.8,expo:1.0,
+  pal:{g1:0x34847e,g2:0x4a78a4,path:0x9484bc,arena:0x605c98,rock:0x6c64a0},hub:[0xe8e8f8,0xd0d4ee,0x6a70d8,0xc08ad8],
   trees:['crystal','palm','broad'],leaf:[0xd8a0ff,0x9ab0ff,0xffc0e0],trunk:0x8a7aa0,emis:0x2a2a70,grass:[0xb0b8ff,0xd0b0ff,0x90a0f0],glowc:[0xffe27a,0xaad0ff],flow:[0xffe27a,0xffa0d8],rift:0xffe27a,land:'ring',
   elder:['Aera',V(0x7aa0e8,0x3a4a8a,0xfff0c0,{sc:.95})],bk:'Sternenscheiben',bkp:'Scheibe einstellen',ord:1,
   A:['Sternenwächter',165,27,0xffe27a],B:['Wolkenschwinge',125,26,0xaad0ff],M:['Tempelwächter',460,31,0x8a90e0,'Wächter des Sternentempels'],X:['Solyra',1250,30,0xffd0ff,'Astralgeist auf dem Sternengipfel'],
@@ -3990,7 +3990,7 @@ function seaRing(n,y){const sh=new T.Shape([new T.Vector2(-900,-900),new T.Vecto
   const gx=0,gz=72,gy=hgt(gx,gz),gt=new T.Group();gt.position.set(gx,gy,gz);
   for(const sx of [-1,1]){gt.add(mk(G.cyl,M(0xd8d0c0,{r:.7}),sx*2.4,1.9,0,.35,3.8,.35));gt.add(mk(G.sph0,M(0x8ad0ff,{e:0x6ac0ff,ei:2}),sx*2.4,4,0,.32,.32,.32,false))}
   const arc=new T.Mesh(new T.TorusGeometry(2.4,.12,8,24,Math.PI),M(0x8ad0ff,{e:0x6ac0ff,ei:1.8}));arc.position.y=3.8;gt.add(arc);gt.add(glow(0x8ad0ff,4,0,3,0,.6));scene.add(gt);addCol(gx-2.4,gz,.4);addCol(gx+2.4,gz,.4)}
-const KPL={8:['cobble',0xb8a8d8,{vc:1,s:.34,gain:1.9,r:.7}],7:['slate',0xd8b0a8,{vc:1,s:.35,gain:1.6,r:.75}],6:['slate',0xb8c8e8,{vc:1,s:.35,gain:1.7,r:.8}],5:['marble',0x9adcd8,{vc:1,s:.35,gain:1.3,r:.45}],4:['stone',0xffd8a0,{vc:1,s:.5,gain:1.7,r:.8}],3:['brick',0xf098d8,{vc:1,s:.42,gain:11,r:.85}],2:['stone',0xb9b48c,{vc:1,s:.4,gain:1.8,r:.9}]};   /* Belag des Dorfplatzes je Welt */
+const KPL={9:['marble',0xb4c0ff,{vc:1,s:.3,gain:1.4,r:.4}],8:['cobble',0xb8a8d8,{vc:1,s:.34,gain:1.9,r:.7}],7:['slate',0xd8b0a8,{vc:1,s:.35,gain:1.6,r:.75}],6:['slate',0xb8c8e8,{vc:1,s:.35,gain:1.7,r:.8}],5:['marble',0x9adcd8,{vc:1,s:.35,gain:1.3,r:.45}],4:['stone',0xffd8a0,{vc:1,s:.5,gain:1.7,r:.8}],3:['brick',0xf098d8,{vc:1,s:.42,gain:11,r:.85}],2:['stone',0xb9b48c,{vc:1,s:.4,gain:1.8,r:.9}]};   /* Belag des Dorfplatzes je Welt */
 const KWT={3:['brick',{s:.45,gain:11,r:.9}]};   /* Mauern der Stadtviertel: Oberfläche statt glatter Farbe */
 /* Marktplatz-Teile aus dem Bausatz der Welt auf freie Plätze rund um den Brunnen, Wege, Türen und Tor bleiben frei */
 function kitDeko(K,np){for(const [n,a,r,cr] of [['stand',.55,9.6,1.6],['stand',3.75,9.8,1.6],['banner',1.05,12.6,.3],['banner',2.1,12.6,.3],['banner',4.45,12.4,.3],['banner',4.98,12.4,.3],['bank',2.6,8.6,.7],['bank',5.7,8.8,.7],['kuebel',.05,7.4,.5],['kuebel',3.1,7.4,.5],['kuebel',1.25,8,.5],['kuebel',4.2,7.6,.5],['kuebel',5.25,7.6,.5]])for(let t=0;t<14;t++){
