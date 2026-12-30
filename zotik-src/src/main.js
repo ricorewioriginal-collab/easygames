@@ -3979,7 +3979,7 @@ function seaRing(n,y){const sh=new T.Shape([new T.Vector2(-900,-900),new T.Vecto
   const gx=0,gz=72,gy=hgt(gx,gz),gt=new T.Group();gt.position.set(gx,gy,gz);
   for(const sx of [-1,1]){gt.add(mk(G.cyl,M(0xd8d0c0,{r:.7}),sx*2.4,1.9,0,.35,3.8,.35));gt.add(mk(G.sph0,M(0x8ad0ff,{e:0x6ac0ff,ei:2}),sx*2.4,4,0,.32,.32,.32,false))}
   const arc=new T.Mesh(new T.TorusGeometry(2.4,.12,8,24,Math.PI),M(0x8ad0ff,{e:0x6ac0ff,ei:1.8}));arc.position.y=3.8;gt.add(arc);gt.add(glow(0x8ad0ff,4,0,3,0,.6));scene.add(gt);addCol(gx-2.4,gz,.4);addCol(gx+2.4,gz,.4)}
-const KPL={3:['brick',0xf098d8,{vc:1,s:.42,gain:11,r:.85}],2:['stone',0xb9b48c,{vc:1,s:.4,gain:1.8,r:.9}]};   /* Belag des Dorfplatzes je Welt */
+const KPL={4:['stone',0xffd8a0,{vc:1,s:.5,gain:1.7,r:.8}],3:['brick',0xf098d8,{vc:1,s:.42,gain:11,r:.85}],2:['stone',0xb9b48c,{vc:1,s:.4,gain:1.8,r:.9}]};   /* Belag des Dorfplatzes je Welt */
 const KWT={3:['brick',{s:.45,gain:11,r:.9}]};   /* Mauern der Stadtviertel: Oberfläche statt glatter Farbe */
 /* Marktplatz-Teile aus dem Bausatz der Welt auf freie Plätze rund um den Brunnen, Wege, Türen und Tor bleiben frei */
 function kitDeko(K,np){for(const [n,a,r,cr] of [['stand',.55,9.6,1.6],['stand',3.75,9.8,1.6],['banner',1.05,12.6,.3],['banner',2.1,12.6,.3],['banner',4.45,12.4,.3],['banner',4.98,12.4,.3],['bank',2.6,8.6,.7],['bank',5.7,8.8,.7],['kuebel',.05,7.4,.5],['kuebel',3.1,7.4,.5],['kuebel',1.25,8,.5],['kuebel',4.2,7.6,.5],['kuebel',5.25,7.6,.5]])for(let t=0;t<14;t++){

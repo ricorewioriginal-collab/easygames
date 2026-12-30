@@ -1,4 +1,4 @@
-/* Zotik als animiertes Modell (models/zf/zotik.glb, Sketchfab CC BY, nach dem Master Sheet umgefärbt).
+/* Zotik als animiertes Modell (models/zf/zotik2.glb, tools/zotik-rig).
    Das bisherige Fuchs-Gerüst (fox.js) bleibt unsichtbar bestehen und rechnet weiter alle Posen (Schwerthiebe, Sprung, Klettern, Schwimmen …):
    - Gehen/Rennen/Stehen kommen aus den Animationen des Modells,
    - Sonderhaltungen werden vom Gerüst übertragen (Gelenkdrehung relativ zum Körper → gleiche Drehung am Knochen),
@@ -8,11 +8,11 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { SkeletonUtils } from 'three/examples/jsm/utils/SkeletonUtils.js';
 const skClone = o => SkeletonUtils.clone(o);
 
-const NEW = !/[?&]zf1\b/.test(location.search);   // neue Figur nach Master Sheet (tools/zotik-rig: TRELLIS.2-Grundform, in Blender geriggt), ?zf1 = altes Sketchfab-Modell
+const NEW = true;   // neue Figur nach Master Sheet (tools/zotik-rig: TRELLIS.2-Grundform, in Blender geriggt)
 
 export function createZFig({ T }) {
   let file = null;
-  const load = () => file || (file = new Promise((res, rej) => new GLTFLoader().load(NEW ? 'models/zf/zotik2.glb' : 'models/zf/zotik.glb', res, null, rej)));
+  const load = () => file || (file = new Promise((res, rej) => new GLTFLoader().load('models/zf/zotik2.glb', res, null, rej)));
   const _q = new T.Quaternion(), _q2 = new T.Quaternion(), _m = new T.Matrix4(), _inv = new T.Matrix4(), _s = new T.Vector3(), _p = new T.Vector3();
 
   /* Fellton aus dem Editor: nur kräftig orange Texel (Fell) werden umgefärbt, Weste, Augen und helles Fell bleiben */
