@@ -9,7 +9,7 @@ import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTextur
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { PointLight } from '@babylonjs/core/Lights/pointLight';
 import { Level, buildMeshes, orient } from './level.js';
-import { pbr, texConcrete, texWood, texGraffiti, texStripes, lin } from './gfx.js';
+import { pbr, texConcrete, texWood, texGraffiti, texStripes, texBrick, lin } from './gfx.js';
 
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
@@ -68,7 +68,7 @@ export function buildWorld(game, park) {
   M.roofHigh = pbr(scene, 'roofHigh', { tex: texTiles(scene, '#8a8d94', '#6f7278'), rough: 0.85 });
   M.glass = pbr(scene, 'glass', { color: '#9fd4ff', metal: 0.1, rough: 0.05, alpha: 0.55 });
   M.tank = pbr(scene, 'tank', { tex: texWood(scene, 12), rough: 0.8 });
-  M.brick = pbr(scene, 'brick', { tex: texStripes(scene, '#9a4a36', '#8a3e2d'), rough: 0.9 });
+  M.brick = pbr(scene, 'brick', { tex: texBrick(scene, '#9a4a36', 5), rough: 0.9, bump: 0.9 });
   M.tilesHigh = pbr(scene, 'tilesHigh', { tex: texTiles(scene, '#4a4e66', '#ff3cf0'), rough: 0.6 });
   M.neonRail = pbr(scene, 'neonRail', { color: '#3cf0ff', emissive: '#3cf0ff', emI: 2.4, metal: 0.2, rough: 0.3 });
   for (const k in M) { const t = M[k].albedoTexture; if (t && t.uScale === 1) { t.uScale = t.vScale = 1; } }
@@ -186,7 +186,7 @@ export function buildLevel(game, def, M, park) {
   if (!M._ground) {
     const gTex = park.ground === 'tiles' ? texTiles(scene, park.groundC, '#2a2c3a') : park.ground === 'roof' ? texTiles(scene, park.groundC, '#6a6c72') : texConcrete(scene, park.groundC, 3, 1);
     M._ground = pbr(scene, 'groundM', { tex: gTex, rough: park.ground === 'tiles' ? 0.45 : 0.9, clear: night ? 0.35 : 0 }); gTex.uScale = gTex.vScale = 1;
-    M._outer = pbr(scene, 'outerM', { tex: texConcrete(scene, night ? '#22232c' : '#6f6e6a', 13, 1), rough: 0.95 }); M._outer.albedoTexture.uScale = M._outer.albedoTexture.vScale = 60;
+    M._outer = pbr(scene, 'outerM', { tex: texConcrete(scene, night ? '#22232c' : '#6f6e6a', 13, 1), rough: 0.95 }); M._outer.albedoTexture.uScale = M._outer.albedoTexture.vScale = 60; if (M._outer.bumpTexture) M._outer.bumpTexture.uScale = M._outer.bumpTexture.vScale = 60;
   }
   const ground = groundMesh(scene, level, park.bounds, park.ground === 'concrete' ? 4 : 2);
   ground.material = M._ground; ground.receiveShadows = true; ground.freezeWorldMatrix(); meshes.push(ground);

@@ -61,7 +61,7 @@ export function makeBoard(scene, design, shadow) {
   const wood = mat(scene, 'wood', () => { const m = new PBRMaterial('wood', scene); m.albedoColor = lin('#d9a86a'); m.roughness = 0.6; m.metallic = 0; return m; });
   const body = MeshBuilder.CreateRibbon('deckBody', { pathArray: deckPaths(0.012, 0.012), closePath: true, sideOrientation: Mesh.DOUBLESIDE }, scene);
   body.material = wood; body.parent = deck;
-  const grip = MeshBuilder.CreateRibbon('grip', { pathArray: deckPaths(0.0125, 0) }, scene);
+  const grip = MeshBuilder.CreateRibbon('grip', { pathArray: deckPaths(0.0145, 0), sideOrientation: Mesh.DOUBLESIDE }, scene);
   grip.material = mat(scene, 'grip', () => { const m = new PBRMaterial('grip', scene); m.albedoColor = lin('#1b1c20'); m.roughness = 0.95; m.metallic = 0; return m; });
   grip.parent = deck;
   // Grafik unten
