@@ -70,7 +70,7 @@ export const PARKS = [
       { t: 'crane', x: -52, z: 30 }, { t: 'crane', x: 50, z: 40 }, { t: 'ship', x: 0, z: 70 },
       { t: 'lamp', x: -30, z: -30 }, { t: 'lamp', x: 30, z: -30 }, { t: 'lamp', x: -30, z: 30 }, { t: 'lamp', x: 30, z: 30 }, { t: 'lamp', x: -30, z: 0 }, { t: 'lamp', x: 30, z: 4 },
       { t: 'tree', x: -33, z: -10 }, { t: 'tree', x: -33, z: 6 }, { t: 'tree', x: 33, z: 24 },
-      { t: 'city', seed: 4, r: 85, n: 26, hMin: 10, hMax: 40 }
+      { t: 'scenery', style: 'brick', seed: 4, n: 16, n2: 18, hMin: 9, hMax: 30, water: 210, skip: 'n' }
     ],
     letters: [[0, 2.6, 0], [-13, 1.6, -4], [-24, 2.6, 20], [23, 4.2, 17], [19, -1.4, -19]],
     tape: [28.5, 3.4, 15],
@@ -131,7 +131,7 @@ export const PARKS = [
       kicker(-9, -2, PI, 3, 3, 1.1)
     ],
     deco: [
-      { t: 'city', seed: 9, r: 70, n: 34, hMin: 6, hMax: 55, lit: true }, { t: 'antenna', x: 30, z: 36 }, { t: 'billboard', x: 0, z: 46 },
+      { t: 'scenery', style: 'glass', seed: 9, n: 18, n2: 24, hMin: 14, hMid: 30, hMax: 70, road: false }, { t: 'antenna', x: 30, z: 36 }, { t: 'billboard', x: 0, z: 46 },
       { t: 'lamp', x: -32, z: 0 }, { t: 'lamp', x: 32, z: 10 }, { t: 'lamp', x: -32, z: 30 }, { t: 'lamp', x: 32, z: -38 }
     ],
     letters: [[3, 5.0, 20.6], [-14, 3.6, -24], [14, 3.8, -20], [-28, 1.7, 10], [0, 1.3, -24]],
@@ -191,7 +191,7 @@ export const PARKS = [
       { t: 'cyl', x: -30, z: 30, r: 1.6, h: 0.7, mat: 'planter' }, { t: 'cyl', x: 2, z: 30, r: 1.4, h: 0.6, mat: 'planter' }
     ],
     deco: [
-      { t: 'city', seed: 17, r: 80, n: 30, hMin: 8, hMax: 46, lit: true, neon: true }, { t: 'palm', x: -36, z: -36 }, { t: 'palm', x: 36, z: -36 }, { t: 'palm', x: -36, z: 36 }, { t: 'palm', x: 36, z: 36 }, { t: 'palm', x: -36, z: 2 },
+      { t: 'scenery', style: 'neon', seed: 17, n: 18, n2: 22, hMin: 10, hMax: 46, signs: ['ARCADE', 'NUDELN', '24H', 'HOTEL', 'KARAOKE', 'RAMEN', 'BAR', 'DISCO', 'PACHI'], water: -215, skip: 's' }, { t: 'palm', x: -36, z: -36 }, { t: 'palm', x: 36, z: -36 }, { t: 'palm', x: -36, z: 36 }, { t: 'palm', x: 36, z: 36 }, { t: 'palm', x: -36, z: 2 },
       { t: 'neonLamp', x: -38, z: -20 }, { t: 'neonLamp', x: 38, z: 0 }, { t: 'neonLamp', x: 0, z: 38 }, { t: 'neonLamp', x: 0, z: -38 }, { t: 'billboard', x: 0, z: 50 }
     ],
     letters: [[8, -2.2, 8], [-20, -1.8, 18], [-33.6, 5.2, -10], [14, 3.2, 31], [5, 1.7, -30]],
@@ -251,7 +251,7 @@ export const PARKS = [
       { t: 'box', x: -6, z: 4, w: 6, d: 2.2, h: 0.22, grind: ['n', 's'], mat: 'ledge' }
     ],
     deco: [
-      { t: 'crane', x: -50, z: -40 }, { t: 'crane', x: 52, z: 30 }, { t: 'city', seed: 23, r: 80, n: 26, hMin: 8, hMax: 34, lit: true },
+      { t: 'crane', x: -50, z: -40 }, { t: 'crane', x: 52, z: 30 }, { t: 'scenery', style: 'metal', seed: 23, n: 14, n2: 16, hMin: 7, hMid: 12, hMax: 22, rails: [-58, -64], skip: 's' },
       { t: 'lamp', x: -34, z: 0 }, { t: 'lamp', x: 34, z: -26 }, { t: 'lamp', x: -34, z: 26 }, { t: 'lamp', x: 14, z: 26 }, { t: 'antenna', x: 44, z: -36 }
     ],
     letters: [[-6, 3.35, -14], [27, 4.8, 9.6], [-10, 2.1, 25], [10, 1.4, -2], [-25, 2.6, -25.5]],
@@ -308,7 +308,7 @@ export const PARKS = [
       { t: 'bowl', x: 0, z: 41, R: 7, depth: 2.8, rt: 3.0 }
     ],
     deco: [
-      { t: 'city', seed: 31, r: 90, n: 22, hMin: 6, hMax: 24 }, { t: 'palm', x: -27, z: 46 }, { t: 'palm', x: 27, z: 46 }, { t: 'palm', x: -27, z: -46 }, { t: 'palm', x: 27, z: -46 },
+      { t: 'scenery', style: 'stucco', seed: 31, n: 16, n2: 14, hMin: 4, hMid: 7, hMax: 12, mesas: true }, { t: 'palm', x: -27, z: 46 }, { t: 'palm', x: 27, z: 46 }, { t: 'palm', x: -27, z: -46 }, { t: 'palm', x: 27, z: -46 },
       { t: 'palm', x: 27, z: 20 }, { t: 'antenna', x: -40, z: 0 }, { t: 'billboard', x: 0, z: 70 }, { t: 'lamp', x: 12, z: 30 }, { t: 'lamp', x: -12, z: 30 }
     ],
     letters: [[0, 1.4, -30], [8.6, 4.6, -6], [18, 4.45, -15], [-8.6, 4.6, -26], [0, -1.9, 41]],
