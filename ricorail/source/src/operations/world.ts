@@ -417,7 +417,7 @@ export class World {
   /** Ziele für den KI-Fahrer: Signale, Grenzen, Fahrzeuge, Halteplatz, Planabweichung */
   private aiTargets(train: Train, plan: Plan | undefined, decel: number): Target[] {
     const la = lookahead(this.net, this.il, train.head, Math.max(1500, (train.v * train.v) / (2 * decel) + 500), { occupiedBy: (t) => this.occupiedOn.get(t) ?? [], self: train.id, pass: train.meta.zs1 as string | undefined });
-    const sp = plan ? this.stopPoint(train, plan) : null;
+    const sp = plan && !train.meta.noStation ? this.stopPoint(train, plan) : null;
     const targets: Target[] = la.targets.slice();
     // gestörte Bahnübergänge: höchstens 20 km/h ab 50 m davor
     if ([...this.crossings.values()].some((c) => c.failed)) {
@@ -449,6 +449,14 @@ export class World {
     return targets;
   }
 
+  /** Automatische Fahr- und Bremssteuerung für den Spielerzug: cap = Wunschtempo (km/h); ohne station bremst sie nicht für Bahnsteige */
+  autopilot(train: Train, dt: number, cap: number, station: boolean) {
+    const plan = this.plans.get(train.id);
+    train.meta.vcap = cap; train.meta.noStation = !station;
+    this.drive(train, plan && (station || plan.state === 'run') ? plan : undefined, dt);
+    train.meta.vcap = undefined; train.meta.noStation = false;
+  }
+
   private drive(train: Train, plan: Plan | undefined, dt: number) {
     const c = train.ctl;
     if (train.isCut) { c.throttle = 0; return; }
@@ -457,7 +465,7 @@ export class World {
       return;
     }
     const decel = this.planDecel(train);
-    let vLimit = this.limitUnder(train);
+    let vLimit = Math.min(this.limitUnder(train), train.meta.vcap as number | undefined ?? 999);
     // Vorausschau nur alle 0,2 s neu berechnen (Leistung); dazwischen um den gefahrenen Weg verschieben
     const cache = train.meta.la as { odo: number; n: number; targets: Target[] } | undefined;
     let base: Target[];

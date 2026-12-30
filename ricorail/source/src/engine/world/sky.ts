@@ -160,7 +160,7 @@ export class Sky {
     this.sun.position.copy(this.sun.target.position).addScaledVector(L, 500);
     this.sun.castShadow = shadows && I > 0.05;
     this.ambient.intensity = 0.62 + 1.75 * day * (1 - 0.1 * cloud) + fl * 3;
-    this.ambient.color.copy(hor).lerp(zen, 0.45).lerp(this.tc.setScalar(this.zen.g * 0.6 + this.hor.g * 0.4), 0.35).addScalar(0.03);
+    this.ambient.color.copy(hor).lerp(zen, 0.45).lerp(this.tc.setScalar(this.zen.g * 0.6 + this.hor.g * 0.4), 0.62).addScalar(0.03);
     this.ambient.groundColor.copy(K.hemiG).multiplyScalar(0.12 + 1.0 * day);
     this.night = 1 - day;
     this.light = 0.15 + 0.85 * day;

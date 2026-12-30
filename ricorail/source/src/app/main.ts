@@ -213,21 +213,21 @@ function dutyStart(d: Duty | null, back: () => void) {
     { title: d.title, kind: 'service', routeId: d.route, time: start, weather: d.weather, assist, traffic: 1, player });
 }
 
-/** Schnellstart: erste Nahverkehrslinie der ersten Strecke, nächste Abfahrt ab 8 Uhr */
+/** Schnellstart: Regionalexpress Köln – Koblenz, nächste Abfahrt ab 8 Uhr (viele Halte, große Halle) */
 function quickPick(): { route: string; line: string; dep: number; title: string } | null {
   try {
-    const route = ROUTES[0].id;
+    const route = ROUTE.has('d3') ? 'd3' : ROUTES[0].id;
     const lines = (LINES[route] ?? []).filter((l) => l.kind !== 'GZ');
-    const L = lines.find((l) => ['RB', 'RE', 'S'].includes(l.kind)) ?? lines[0];
+    const L = lines.find((l) => l.kind === 'RE') ?? lines.find((l) => ['RB', 'S'].includes(l.kind)) ?? lines[0];
     if (!L) return null;
     const dep = nextDeparture(netOf(route), L, false, 8 * 3600).stops[0].dep ?? 8 * 3600;
     return { route, line: L.id, dep, title: `${L.name} ab ${hhmm(dep)}` };
   } catch { return null; }
 }
 function quickStart(q: { route: string; line: string; dep: number; title: string }, conductor = false) {
-  const player: PlayerSpec = { kind: 'service', line: q.line, back: false, dep: q.dep };
+  const player: PlayerSpec = { kind: 'service', line: q.line, back: false, dep: q.dep, wait: 40 };
   const weather: Weather = { kind: 'clear', season: 'summer', wind: 3 };
-  const start = Math.max(0, q.dep - 45); // kurz vor der Abfahrt: Fahrstraße wird gleich gestellt
+  const start = Math.max(0, q.dep - 40); // kurz vor der Abfahrt: Fahrstraße wird gleich gestellt
   void run({ title: q.title, routeId: q.route, time: start, weather, assist: 'easy', traffic: 1, player, mode: 'drive', allowFreeCam: false, back: menu, scenario: serviceScenario(q.route, q.title), conductor },
     { title: q.title, kind: 'service', routeId: q.route, time: start, weather, assist: 'easy', traffic: 1, player });
 }

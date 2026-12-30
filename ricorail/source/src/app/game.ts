@@ -175,7 +175,7 @@ export class Game {
     this.input.pollGamepad();
     if (this.input.firstUse) {
       this.input.firstUse = false;
-      if (this.o.mode === 'drive') toast(`🎮 Controller erkannt: ${padName(7)} fahren · ${padName(6)} bremsen · ${padName(0)} Sifa · ${padName(1)} Türen · ${padName(5)} Befehlsmenü · ${padName(9)} Pause`, 'info', 7000);
+      if (this.o.mode === 'drive') toast(`Controller erkannt: ${padName(7)} fahren · ${padName(6)} bremsen · ${padName(0)} Sifa · ${padName(1)} Türen · ${padName(5)} Befehlsmenü · ${padName(9)} Pause`, 'info', 7000);
     }
     { const pt = this.s.player; const warn = !!pt && (pt.sifaWarn || !!pt.forcedBrake); if (warn && !this.warnPrev) this.input.rumble(pt!.forcedBrake ? 500 : 220, pt!.forcedBrake ? 1 : 0.5); this.warnPrev = warn; }
     const s = this.s, w = s.world;
@@ -337,6 +337,19 @@ export class Game {
   }
 
   // ------------------------------------------------------------ Fahren
+  /** AFB: hält das erlaubte Tempo und bremst für Signale und Langsamfahrten; Bahnhofshalte bremst der Mensch */
+  afbOn = false; private afbCap = 0;
+  setAfb(on: boolean, msg = true) {
+    const t = this.s.player; if (!t || on === this.afbOn) return;
+    if (on) {
+      if (t.ctl.reverser !== 1 && Math.abs(t.v) > 0.5) { toast('AFB geht nur bei Vorwärtsfahrt.', 'warn'); return; }
+      const plan = this.s.world.plans.get(t.id);
+      if (Math.abs(t.v) < 0.1 && (t.doorsOpen || plan?.state === 'dwell')) { toast('AFB erst nach der Abfahrt einschalten.', 'warn'); return; }
+      this.afbCap = 999; this.manBrake = 0;
+      if (msg) toast('AFB ein: hält das erlaubte Tempo. Für den Bahnhof bremst du selbst.', 'info', 4000);
+    } else { const c = t.ctl; this.lever = c.brake > 0.05 ? 0 : Math.round(c.throttle * 8) / 8; if (msg) toast('AFB aus'); }
+    this.afbOn = on;
+  }
   private drive(dt: number) {
     const t = this.s.player; if (!t || t.ai) return;
     const c = t.ctl, held = this.input.held;
@@ -348,6 +361,10 @@ export class Game {
     const dir = held.has('throttleUp') ? 1 : held.has('throttleDown') ? -1 : 0;
     if (dir !== this.stepDir) { this.stepDir = dir; this.stepT = 0; if (dir) this.stepLever(dir); }
     else if (dir) { this.stepT += dt; if (this.stepT > 0.35) { this.stepT -= 0.2; this.stepLever(dir); } }
+    if (this.afbOn) {
+      if (dir || Math.abs(this.input.axis.active ? this.input.axis.lever : 0) > 0.2 || held.has('brakeUp') || c.emergency || t.forcedBrake) this.setAfb(false);
+      else { this.s.world.autopilot(t, dt * this.warp, this.afbCap, false); c.horn = this.hornOn; this.lever = c.brake > 0.02 ? -c.brake : c.throttle; this.announceStop(t); return; }
+    }
     if (this.detentT > 0) this.detentT -= dt;
     const r = this.input.axis.active ? this.input.axis.lever : 0;
     // Experte (getrennte Bremse): LT bei Hebel 0 legt die Führerbremse an, RT löst sie zuerst
@@ -373,6 +390,10 @@ export class Game {
     if (held.has('cutoffUp')) c.cutoff = Math.min(0.8, c.cutoff + dt * 0.3);
     if (held.has('cutoffDown')) c.cutoff = Math.max(-0.8, c.cutoff - dt * 0.3);
     if (t.traction === 'steam' && this.s.world.assist === 'easy') c.cutoff = c.reverser * Math.max(0.25, 0.75 - Math.abs(t.kmh) / 150);
+    this.announceStop(t);
+  }
+
+  private announceStop(t: Train) {
     // Haltestellenansage
     const plan = this.s.world.plans.get(t.id);
     if (plan?.svc && plan.state === 'run' && plan.stopIdx !== this.lastStopIdx) {
@@ -429,7 +450,7 @@ export class Game {
   }
   /** Stufenanzeige des Hebels: F1–F8, B1–B8, 0 */
   leverLabel() { const k = Math.round(this.lever * 8); return k > 0 ? `F${k}` : k < 0 ? `B${-k}` : '0'; }
-  setLever(v: number) { this.lever = Math.max(this.s.world.assist === 'expert' && this.ctx.settings.controls !== 'simple' ? 0 : -1, Math.min(1, v)); }
+  setLever(v: number) { if (this.afbOn) this.setAfb(false); this.lever = Math.max(this.s.world.assist === 'expert' && this.ctx.settings.controls !== 'simple' ? 0 : -1, Math.min(1, v)); }
   getLever() { return this.lever; }
   setBrake(v: number) { this.manBrake = Math.max(0, Math.min(1, v)); }
   getBrake() { return this.manBrake; }
@@ -484,6 +505,7 @@ export class Game {
       }
       case 'doorsToggle': this.onAction(c.openL || c.openR || c.releaseL || c.releaseR ? 'doorsClose' : 'doors', true); break;
       case 'doorsClose': c.openL = c.openR = false; c.releaseL = c.releaseR = false; au.play('door_beep'); say('Türen schließen'); break;
+      case 'afb': this.setAfb(!this.afbOn); break;
       case 'panto': c.panto = !c.panto; au.play('panto_up'); say(c.panto ? 'Stromabnehmer heben' : 'Stromabnehmer senken'); break;
       case 'mainSwitch':
         if (t.traction === 'diesel') { c.engine = !c.engine; au.play(c.engine ? 'engine_start' : 'engine_stop'); say(c.engine ? 'Motor starten' : 'Motor aus'); }
@@ -521,9 +543,9 @@ export class Game {
     const drive = !!t && !t.ai;
     const L = (a: Action) => ACTION_LABELS[a] ?? a;
     const groups: [string, (Action | false)[]][] = [
-      ['🚆 Fahrzeug', drive ? ['reverser', 'reverserBack', tr === 'electric' && 'panto', 'mainSwitch', 'lights', 'cabLight', 'wipers', 'parking', 'sand', 'cabChange', 'emergency', tr === 'steam' && 'injector', tr === 'steam' && 'firing'] : []],
-      ['🚉 Betrieb', drive ? ['doorsToggle', 'pzb', 'isolate', 'zs1', 'shunt', 'couple', 'uncouple', 'load', 'unload', this.canConduct() && 'conductor', this.condOn && 'ticket'] : []],
-      ['🎥 Ansicht', ['camera', 'cam1', 'cam2', 'cam3', 'cam4', 'cam5', 'cam6', 'map', 'timewarp', 'hud', 'replay', 'screenshot', 'help']],
+      ['Fahrzeug', drive ? ['afb', 'reverser', 'reverserBack', tr === 'electric' && 'panto', 'mainSwitch', 'lights', 'cabLight', 'wipers', 'parking', 'sand', 'cabChange', 'emergency', tr === 'steam' && 'injector', tr === 'steam' && 'firing'] : []],
+      ['Betrieb', drive ? ['doorsToggle', 'pzb', 'isolate', 'zs1', 'shunt', 'couple', 'uncouple', 'load', 'unload', this.canConduct() && 'conductor', this.condOn && 'ticket'] : []],
+      ['Ansicht', ['camera', 'cam1', 'cam2', 'cam3', 'cam4', 'cam5', 'cam6', 'map', 'timewarp', 'hud', 'replay', 'screenshot', 'help']],
     ];
     const CAMN: Partial<Record<Action, string>> = { cam1: 'Führerstand', cam2: 'Verfolger', cam3: 'Front', cam4: 'Heck', cam5: 'Fahrgast', cam6: 'Streckenrand' };
     const run = (a: Action) => {
@@ -532,7 +554,7 @@ export class Game {
       setTimeout(() => this.onAction(a, false), a === 'horn' || a === 'sand' ? 700 : 30);
     };
     const el = h('div', { class: 'overlay cmdmenu' }, h('div', { class: 'panel', style: 'max-width:min(760px,94vw)' },
-      h('h2', null, '☰ Befehlsmenü'),
+      h('h2', null, 'Befehlsmenü'),
       h('p', { class: 'small muted' }, `Alle Funktionen des Zuges. Controller: Steuerkreuz wählt, ${padName(0)} führt aus, ${padName(1)} oder ${padName(5)} schließt.`),
       ...groups.filter(([, l]) => l.some(Boolean)).map(([title, list]) => h('div', null,
         h('h3', null, title),
@@ -772,11 +794,11 @@ export class Game {
       this.pauseEl = h('div', { class: 'overlay' }, h('div', { class: 'panel' },
         h('h2', null, 'Pause'), h('p', { class: 'muted' }, this.o.title),
         h('div', { class: 'menu' },
-          btn('▶ Weiterfahren', () => this.setPaused(false), 'btn primary'),
-          btn('❓ Hilfe & Tasten', () => this.showHelp()),
-          btn('⚙ Einstellungen', () => this.ctx.openSettings(() => { this.qual = qualityOf(this.ctx.settings); })),
-          btn('↻ Neu starten', () => { this.dispose(); this.ctx.exit(null, true); }),
-          btn('✕ Fahrt beenden', () => { this.dispose(); this.ctx.exit(null); })),
+          btn('Weiterfahren', () => this.setPaused(false), 'btn primary'),
+          btn('Hilfe & Tasten', () => this.showHelp()),
+          btn('Einstellungen', () => this.ctx.openSettings(() => { this.qual = qualityOf(this.ctx.settings); })),
+          btn('Neu starten', () => { this.dispose(); this.ctx.exit(null, true); }),
+          btn('Fahrt beenden', () => { this.dispose(); this.ctx.exit(null); })),
         h('p', { class: 'notice' }, 'Simulation, kein offizielles Produkt der Deutschen Bahn. Alle Sicherungssysteme sind vereinfachte Spielmodelle.')));
       this.root.appendChild(this.pauseEl);
     } else { this.ctx.audio.resume(); this.last = performance.now(); }
