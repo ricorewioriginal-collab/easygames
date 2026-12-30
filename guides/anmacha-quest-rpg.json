@@ -142,6 +142,33 @@
     "Silas’ Labor liegt oben rechts am Schlossplatz von Lindmark. Dort steht sein Gefährt im Dock. In den Umbau-Szenen wird es vor deinen Augen zur Libelle, zum Tauchboot und zum Sphärensegler. Gehilfin Pim verrät dir, wohin es als Nächstes geht.",
     "Auf offener See greifen Meereswesen das Boot an: Riffzwicker, Gischtqualle, Brandungsnatter und Sturmangler. Gekämpft wird auf einem Deck mitten im Wasser. Alle sind wasserkundig und gegen Sturm schwach."
    ]
+  },
+  {
+   "t": "Inseln: Muschelruh und Korallenschlund",
+   "p": [
+    "Mit der Libelle erreichst du das Inseldorf Muschelruh auf der Westinsel. Dort gibt es einen Gasthof, einen Laden mit Strandgut, eine Harpunenschmiede und eine Truhe mit Sphärentau.",
+    "Ganz im Nordosten der Karte liegt der Korallenschlund, eine freiwillige Inselhöhle ab Stufe 25 mit der Riffmutter als Boss."
+   ]
+  },
+  {
+   "t": "Geisterschiff und der Schlund",
+   "p": [
+    "Im Nordwesten des Meeres treibt das Geisterschiff Ohneklang mit grünem Licht an Deck. Fahre mit der Libelle daneben und entere es mit der Aktionstaste.",
+    "Im Süden des Meeres lauert der Schlund, ein riesiges Seeungeheuer. Er taucht nur einmal auf, wenn du mit dem Boot dorthin fährst. Komm mit Stufe 28 oder mehr und viel Sturmmagie."
+   ]
+  },
+  {
+   "t": "Dracheneier",
+   "p": [
+    "Acht Dracheneier sind in der Welt verteilt. Bring alle acht zur Drachenhüterin Sefa im Haus des Leuchtturmwärters in Muschelruh. Dann erwacht der Drache und erfüllt dir einen Wunsch: den Wunschring, 50 000 Gold oder fünf Sphärenfrüchte und fünf Sphärentau."
+   ]
+  },
+  {
+   "t": "Jubelhafen, die Vergnügungsinsel",
+   "p": [
+    "Auf der Südostinsel, neben dem Schrein der Dunkelheit, liegt Jubelhafen. In der Jubelhalle gibt es Spiele, die es nur hier gibt: Klangfolge (merk dir die Töne und spiel sie nach) und Hoch oder Tief (rate, ob die nächste Karte höher oder tiefer ist). Dazu kommen das Sphärenrad und die Klangwalzen.",
+    "An der Jubeltheke tauschst du Marken gegen besondere Preise, zum Beispiel die Jubelflöte und den Gauklermantel. Es gelten dieselben Marken wie in Lindmark."
+   ]
   }
  ],
  "ratgeber": [
@@ -206,6 +233,13 @@
     "Seegegner sind schneller als Landgegner. Weich ihnen aus, indem du den Kurs wechselst, oder stelle dich dem Kampf für Erfahrung.",
     "Sturmzauber und Blitzpfeile treffen alle Seegegner hart.",
     "Nahe am Hafen von Lindmark ist das Wasser ruhig, dort tauchen keine Seegegner auf."
+   ]
+  },
+  {
+   "t": "Jubelhalle",
+   "list": [
+    "Bei der Klangfolge lohnt sich Kassieren ab Runde fünf. Ab Runde sieben gibt es das Sechsfache.",
+    "Bei Hoch oder Tief ist eine Karte in der Mitte (6 bis 8) riskant. Kassiere lieber früh."
    ]
   }
  ],
@@ -539,6 +573,46 @@
     "Sternenkoi: Fange den Sternenkoi.",
     "Zehntausend: Richte mit einer Aktion 10.000 Schaden an.",
     "Noch einmal von vorn: Beginne ein Neues Lied."
+   ]
+  },
+  {
+   "t": "Freiwillig: Korallenschlund",
+   "p": [
+    "Insel ganz im Nordosten, nur mit dem Boot erreichbar. Empfohlen ab Stufe 25. Alle Gegner sind wasserkundig und schwach gegen Sturm."
+   ],
+   "list": [
+    "Raum 1 (Eingang): Truhe: Lebenselixier ×2.",
+    "Raum 2: Quelle in der Mitte. Die Tür nach Norden braucht einen Schlüssel.",
+    "Raum 3 (Westen): Schiebe den linken Stein nach oben links und den rechten nach oben rechts auf die Platten. Truhe: Schlüssel.",
+    "Raum 4 (Osten): Besiege alle Gegner. Truhen: Quellring und 2 Klangsplitter.",
+    "Raum 5 (2. Untergeschoss): Boss Die Riffmutter (Wasser, schwach gegen Sturm, heilt sich). Beute: Perlmuttharpune, danach Truhe mit Sphärentau ×2."
+   ]
+  },
+  {
+   "t": "Freiwillig: Geisterschiff Ohneklang",
+   "p": [
+    "Treibt im Nordwesten des Meeres, nur vom Boot aus zu entern. Empfohlen ab Stufe 27. Die Gegner sind meist Schatten und fürchten Licht."
+   ],
+   "list": [
+    "Raum 1 (Deck): Truhe: Mondwasser ×2.",
+    "Raum 2: Quelle in der Mitte. Die Tür nach Norden braucht einen Schlüssel.",
+    "Raum 3 (Westen): Entzünde alle vier Laternen in den Ecken mit der Glut. Truhe: Schlüssel.",
+    "Raum 4 (Osten): Besiege alle Gegner. Truhen: Wachtring und 3 Klangsplitter.",
+    "Raum 5 (Achterdeck): Boss Kapitän Ohneklang (Schatten, schwach gegen Licht). Beute: Kompass des Ohneklang, danach Truhe mit Sphärentau ×2.",
+    "Der Schlund (Süden des Meeres): Wasser, schwach gegen Sturm, keine Flucht. Beute: Schuppe des Schlunds."
+   ]
+  },
+  {
+   "t": "Fundorte der Dracheneier",
+   "list": [
+    "1: Truhe in Muschelruh, rechts am Dorfrand.",
+    "2: Gehilfin Pim in Silas’ Labor, sobald die Libelle fährt.",
+    "3: Korallenschlund, Raum 4 (Kampfraum), rechte Truhe.",
+    "4: Perlentaucherin Ina in Muschelruh, nachdem die Riffmutter besiegt ist.",
+    "5: Geisterschiff Ohneklang, Raum 4 (Kampfraum), rechte Truhe.",
+    "6: Leuchtturmwärter Ole in Muschelruh, nachdem Kapitän Ohneklang besiegt ist.",
+    "7: Im Strudel nach dem Sieg über den Schlund im Süden des Meeres.",
+    "8: Fischer Kai in Muschelruh, nachdem der Schlund besiegt ist."
    ]
   }
  ],

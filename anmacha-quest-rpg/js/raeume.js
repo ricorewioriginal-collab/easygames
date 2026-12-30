@@ -15,10 +15,134 @@ export const DUNG = {
   himmel: { n: 'Himmelswrack', th: 'himmel', mus: 'flug', lv: 30, pool: ['qualle', 'greif', 'sturmauge', 'kristall', 'windwolf'], start: 'w1', aus: 'S' },
   see: { n: 'Thalvara, das versunkene Schloss', th: 'see', mus: 'tiefe', lv: 28, pool: ['angler', 'seepferd', 'krabbe3', 'qualle2', 'tiefritter'], start: 'k1', aus: 'S' },
   laterne: { n: 'Laternenkrypta', th: 'gruft', mus: 'hoehle', lv: 24, pool: ['dochtgeist', 'russfleder', 'kerzenspinne', 'wachsgolem', 'laternritter'], start: 'c1', aus: 'S' },
+  wrack: { n: 'Geisterschiff Ohneklang', th: 'geist', mus: 'hoehle', lv: 27, pool: ['russfleder', 'dochtgeist', 'tiefritter', 'gischtangler'], start: 'n1', aus: 'S' },
+  koralle: { n: 'Korallenschlund', th: 'grotte', mus: 'hoehle', lv: 25, pool: ['riffkrabbe', 'wellenqualle', 'brandungsnatter', 'gischtangler'], start: 'm1', aus: 'S' },
   turm: { n: 'Turm der Stille', th: 'stille', mus: 'stille', lv: 34, pool: ['stillritter', 'schemen', 'nachtauge', 'nachtweber', 'leertreant', 'nachtdrake'], start: 't1', aus: 'S' }
 };
 const T = (i, n = 1) => ({ i, n }), G = g => ({ g }), M = m => ({ m }), KEY = { key: 1 }, BIG = { big: 1 }, SPL = n => ({ s: n }), TOOL = t => ({ tool: t }), ER = { er: 1 };
 export const RAUM = {
+/* ------------------------------------------------ Geisterschiff Ohneklang (freiwillig, treibt im Nordwesten, nur mit dem Boot) */
+n1: { d: 'wrack', ex: { N: 'n2' }, mon: 2, truhe: { 1: T('wein2', 2) }, r: R(`
+  ~~~#.......#~~~
+  ~~~#.......#~~~
+  ~~#..f...f..#~~
+  ~~#.........#~~
+  ~#...........#~
+  ~#.....,.....#~
+  ~#...........#~
+  ~~#.........#~~
+  ~~#..1......#~~
+  ~~~#.......#~~~
+  ~~~#.......#~~~`) },
+n2: { d: 'wrack', ex: { S: 'n1', W: 'n3', O: 'n4', N: 'n5' }, zu: { N: 'S' }, mon: 2, truhe: {}, r: R(`
+  ~~~#.......#~~~
+  ~~#.........#~~
+  ~#..f.....f..#~
+  ...............
+  .....ppppp.....
+  .....p.S.p.....
+  .....p...p.....
+  ...............
+  ~#..f.....f..#~
+  ~~#.........#~~
+  ~~~#.......#~~~`) },
+n3: { d: 'wrack', ex: { O: 'n2' }, tipp: 'Die Toten fürchten das Licht. Entzünde alle vier Laternen an Deck.', truhe: { 1: KEY }, kiste: 'R', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~#t.........t#~
+  ~#...........#~
+  ~#..p.....p..#~
+  ~#...........#~
+  ...............
+  ~#...........#~
+  ~#..p.....p..#~
+  ~#...........#~
+  ~#t1........t#~
+  ~~~~~~~~~~~~~~~`) },
+n4: { d: 'wrack', ex: { W: 'n2' }, mon: 4, tipp: 'Besiege alle Gegner.', truhe: { 1: G('r_wacht'), 2: T('drachenei') }, kiste: 'K', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~#...........#~
+  ~#..f.....f..#~
+  ~#.....,.....#~
+  ~#...........#~
+  ...............
+  ~#...,.......#~
+  ~#..f.....f..#~
+  ~#...........#~
+  ~#.1.......2.#~
+  ~~~~~~~~~~~~~~~`) },
+n5: { d: 'wrack', ex: { S: 'n2' }, boss: 'b_kapitaen', szene: 'boss_kapitaen', truhe: { 1: T('elixier', 2) }, kiste: 'B', r: R(`
+  ~~~~#.....#~~~~
+  ~~~#...P...#~~~
+  ~~#.........#~~
+  ~#..f.....f..#~
+  ~#...........#~
+  ~#...........#~
+  ~#...........#~
+  ~#..f.....f..#~
+  ~~#.........#~~
+  ~~~#1.......#~~
+  ~~~~#.....#~~~~`) },
+/* ------------------------------------------------ Korallenschlund (freiwillig, Insel im Nordosten, nur mit dem Boot) */
+m1: { d: 'koralle', ex: { N: 'm2' }, mon: 2, truhe: { 1: T('trank3', 2) }, r: R(`
+  ~~~~.......~~~~
+  ~~...........~~
+  ~..p.......p..~
+  .......,.......
+  ...............
+  ..,.........,..
+  ...............
+  ...............
+  ~..p.......p..~
+  ~~.1.........~~
+  ~~~~.......~~~~`) },
+m2: { d: 'koralle', ex: { S: 'm1', W: 'm3', O: 'm4', N: 'm5' }, zu: { N: 'S' }, mon: 2, truhe: {}, r: R(`
+  ~~~~.......~~~~
+  ~~...........~~
+  ~..p.......p..~
+  .......,.......
+  .....ppppp.....
+  .....p.S.p.....
+  .....p...p.....
+  ...............
+  ~..p.......p..~
+  ~~...........~~
+  ~~~~.......~~~~`) },
+m3: { d: 'koralle', ex: { O: 'm2' }, tipp: 'Zwei Steine, zwei Platten. Erst wenn beide beschwert sind, gibt die Koralle den Schlüssel frei.', truhe: { 1: KEY }, kiste: 'R', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~.............~
+  ~..x.......x..~
+  ~.............~
+  ~....O...O....~
+  ...............
+  ~.............~
+  ~..p.......p..~
+  ~.............~
+  ~.1...........~
+  ~~~~~~~~~~~~~~~`) },
+m4: { d: 'koralle', ex: { W: 'm2' }, mon: 4, tipp: 'Besiege alle Gegner.', truhe: { 1: G('r_quell'), 2: T('drachenei') }, kiste: 'K', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~.............~
+  ~..p.......p..~
+  ~......,......~
+  ~.............~
+  ...............
+  ~...,.........~
+  ~..p.......p..~
+  ~.............~
+  ~.1.........2.~
+  ~~~~~~~~~~~~~~~`) },
+m5: { d: 'koralle', ex: { S: 'm2' }, boss: 'b_riff', szene: 'boss_riff', truhe: { 1: T('elixier', 2) }, kiste: 'B', r: R(`
+  ~~~.........~~~
+  ~......P......~
+  ...............
+  ..p.........p..
+  ...............
+  ...............
+  ...............
+  ..p.........p..
+  ...............
+  ~..1..........~
+  ~~~.........~~~`) },
 /* ------------------------------------------------ Gezeitengrotte */
 a1: { d: 'grotte', ex: { N: 'a2' }, mon: 1, truhe: { 1: T('trank', 2) }, r: R(`
   ~~~........~~~~
@@ -1280,7 +1404,7 @@ t11: GEH('turm', 't7', 'u_glas', `
 /* Morscher Boden: Raum → [Felder, darunter]. Wer darauf tritt, fällt ins Stockwerk darunter. */
 export const FALL = { a3: [[[13, 10], [12, 10]], 'a7'], g8: [[[2, 1], [3, 1], [2, 2]], 'g11'], r3: [[[15, 3], [15, 4], [15, 5]], 'r10'], l6: [[[14, 10], [15, 10], [15, 9]], 'l9'], f5: [[[2, 9], [3, 9], [2, 8]], 'f11'], v7: [[[1, 11], [2, 11], [1, 10]], 'v11'], w5: [[[14, 2], [13, 2], [15, 3]], 'w7'], k6: [[[15, 10], [15, 11], [14, 11]], 'k9'], t7: [[[14, 10], [13, 10], [15, 9]], 't11'] };
 /* Stockwerke: 0 = Eingang. Türen zwischen Stockwerken sind Treppen. */
-export const ETAGE = { a: { a1: -1, a2: -1, a3: -2, a4: -2, a5: -2, a6: -3, a7: -3 }, g: { g1: -1, g2: -1, g3: -1, g4: -1, g5: -1, g6: -2, g7: -2, g8: -2, g9: -2, g10: -3, g11: -3 }, r: { r1: 0, r2: 0, r4: 0, r5: 0, r3: 1, r7: 1, r6: 2, r8: 2, r9: 3, r10: 0 }, l: { l1: 0, l2: -1, l3: -1, l4: -1, l5: -1, l6: -2, l7: -2, l8: -3, l9: -3 }, f: { f1: 0, f2: 1, f4: 1, f3: 2, f6: 2, f5: 3, f7: 3, f8: 4, f9: 4, f10: 5, f11: 2 }, v: { v1: -1, v2: -2, v4: -2, v5: -2, v3: -3, v7: -3, v6: -4, v8: -5, v9: -5, v10: -6, v11: -4 }, w: { w1: 0, w2: 1, w3: 1, w4: 1, w5: 2, w6: 3, w7: 1 }, k: { k1: 0, k2: -1, k3: -1, k4: -1, k5: -1, k6: -2, k7: -2, k8: -3, k9: -3 }, c: { c1: -1, c2: -1, c3: -1, c4: -1, c5: -1, c6: -2, c7: -2, c8: -2, c9: -2, c10: -3 }, t: { t1: 0, t2: 1, t3: 2, t5: 2, t4: 3, t6: 4, t7: 5, t9: 5, t8: 6, t10: 7, t11: 4 } };
+export const ETAGE = { a: { a1: -1, a2: -1, a3: -2, a4: -2, a5: -2, a6: -3, a7: -3 }, g: { g1: -1, g2: -1, g3: -1, g4: -1, g5: -1, g6: -2, g7: -2, g8: -2, g9: -2, g10: -3, g11: -3 }, r: { r1: 0, r2: 0, r4: 0, r5: 0, r3: 1, r7: 1, r6: 2, r8: 2, r9: 3, r10: 0 }, l: { l1: 0, l2: -1, l3: -1, l4: -1, l5: -1, l6: -2, l7: -2, l8: -3, l9: -3 }, f: { f1: 0, f2: 1, f4: 1, f3: 2, f6: 2, f5: 3, f7: 3, f8: 4, f9: 4, f10: 5, f11: 2 }, v: { v1: -1, v2: -2, v4: -2, v5: -2, v3: -3, v7: -3, v6: -4, v8: -5, v9: -5, v10: -6, v11: -4 }, w: { w1: 0, w2: 1, w3: 1, w4: 1, w5: 2, w6: 3, w7: 1 }, k: { k1: 0, k2: -1, k3: -1, k4: -1, k5: -1, k6: -2, k7: -2, k8: -3, k9: -3 }, n: { n1: 0, n2: 0, n3: 0, n4: 0, n5: 1 }, m: { m1: -1, m2: -1, m3: -1, m4: -1, m5: -2 }, c: { c1: -1, c2: -1, c3: -1, c4: -1, c5: -1, c6: -2, c7: -2, c8: -2, c9: -2, c10: -3 }, t: { t1: 0, t2: 1, t3: 2, t5: 2, t4: 3, t6: 4, t7: 5, t9: 5, t8: 6, t10: 7, t11: 4 } };
 export const etage = id => ETAGE[id[0]]?.[id] ?? 0;
 const SPITZE = { r9: 'Baumkrone', f10: 'Gipfel', v10: 'Glutkern', w1: 'Kiel', w2: 'Frachtdeck', w3: 'Frachtdeck', w4: 'Frachtdeck', w5: 'Oberdeck', w6: 'Bug', w7: 'Zwischendeck', t10: 'Turmspitze', k8: 'Thronsaal in der Tiefe' };
 export const etageName = id => SPITZE[id] || (e => e === 0 ? 'Erdgeschoss' : e < 0 ? `${-e}. Untergeschoss` : `${e}. Stockwerk`)(etage(id));
