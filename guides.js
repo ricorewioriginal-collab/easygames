@@ -387,19 +387,22 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "partyverse": {
-  "anleitung": "3D-Brett-Partyspiel: Jede Runde würfelt jeder, zieht Feld für Feld und wählt an Weggabelungen den Weg. Glimmer sind die Währung; am Chrono-Altar kostet ein Siegpunkt-Splitter 20 Glimmer. Nach jeder Runde spielen alle ein Minispiel (22 Stück), die Besten bekommen Glimmer. Wer nach der letzten Runde (inkl. Bonus-Splitter) die meisten Splitter hat, gewinnt. Modi: gegen Bots, lokal auf einem Gerät (2 bis 4), online per QR-Code/Text-Code.",
+  "anleitung": "Brettspiel-Party in 3D: Alle würfeln reihum, laufen über eine von sechs Welten und sammeln Glimmer. Für 20 Glimmer gibt es eine Krone. Nach jeder Runde treten alle in einem von 27 Minispielen an. Wer am Ende mit Bonuskronen die meisten Kronen hat, gewinnt. Allein gegen Computergegner, bis zu viert an einem Gerät oder online per Link, Code und QR-Code, auch mit TV und Handys.",
   "steuerung": [
-   "PC: Würfeln mit Leertaste oder Enter (Würfel mit „Stopp!“ anhalten); Weg per Knopf oder Feld anklicken; Kamera ziehen = drehen, Mausrad oder Q/E = Zoom; Esc = Pausemenü bzw. zurück. Spieltasten frei belegbar unter Optionen → ⌨️ Tastatur.",
-   "Gamecontroller: Steuerkreuz/linker Stick wählen und laufen, A bestätigen/würfeln, B zurück, X Aktion B, LB/RB Zoom, rechter Stick Zeiger, Start Pausemenü; Symbole (Xbox, PlayStation, Switch) und Belegung unter Optionen → 🎮 Controller.",
-   "Touch: Knöpfe und Felder antippen; Wischen = Kamera drehen, Zwei-Finger = Zoom; Minispiele mit virtuellem Stick und Knöpfen A/B bzw. Antippen.",
-   "Minispiele: WASD/Pfeile, Leertaste/Enter = A, Umschalt/X = B, Zielspiele auch mit Maus oder rechtem Stick; die Anleitung erscheint vor jedem Minispiel.",
-   "Online: im Menü „🌐 Online mit Freunden“ einen Raum eröffnen und Code, Link oder QR-Code teilen; Freunde treten von jedem Gerät bei."
+   "Überall gleich: Stick zum Laufen und Wählen, A und B für Aktionen.",
+   "PC: WASD oder Pfeile, Leertaste oder Enter = A, Umschalt oder E = B, Esc = Pause.",
+   "Touch: Knöpfe antippen; in Minispielen erscheinen Stick, A und B.",
+   "Gamecontroller: linker Stick oder Steuerkreuz, A, B, Start = Pause.",
+   "Zu zweit an einer Tastatur: WASD mit Leertaste und Pfeile mit Enter.",
+   "Online: „🌐 Online & Handys“ öffnen, Raum eröffnen und Code, Link oder QR-Code teilen."
   ],
   "tipps": [
-   "Bei Mautbrücken zahlst du 3 Glimmer oder ein Schlüsselfragment.",
-   "Auf manchen Brettern erscheinen und verschwinden Wege je Runde (gestrichelt): vorausplanen."
+   "Behalte 20 Glimmer, wenn die Krone in der Nähe ist.",
+   "Jede Figur hat einen eigenen Würfel: Brumm würfelt sicher, Zapp riskant.",
+   "Jede Welt hat ihre eigene Regel. Schau vor dem Zug auf die Karte."
   ]
  },
+
  "anmacha-gold-reels": {
   "anleitung": "AnMaCha Casino ist ein 3D-Casino nur mit Spielgeld (Startguthaben 100 €, täglich ein Bonus, bei leerem Konto kostenlos nachfüllen; Anzeige in Euro oder Dollar umschaltbar). Spiele öffnen sich im Vollbild (in der Lobby abschaltbar). In der Lobby wählst du einen von 18 Spielautomaten oder ein Tischspiel. Automaten: AnMaCha Gold Reels mit den Sender-Logos (3 Mikrofone starten den Studio-Bonus), Eye of Ra (Freispiele mit Symbol-Upgrade), Tempel des Anubis (Anubis-Wild dehnt sich über die Walze aus, Upgrade-Freispiele), Star Fruits (Früchte mit Stern-Scatter, Freispiele mit Walking Wilds), Lady Luna (15 Freispiele ×3), Pirate Treasure (Schatzkisten-Bonus), Fortune Wheel 7 (Bonusrad, Freispiele mit steigendem Multiplikator), Sticky Fire Fruits (klebende Wilds), Fruit Blaze, Triple Diamond 7, Book of Funk (Buch-Freispiele mit Sondersymbol), Golden Dragon (243 Wege), Gold Mine Hold & Win (Münzen, Respins, Jackpots), Nugget Rush (Nugget-Feature: Nuggets bleiben liegen, eine volle Mittelwalze öffnet ein zweites und drittes Feld, 5 Jackpots), Neon 40 Hot, Lucky Clover, Red Hot Respin und Joker Star. Jeder Automat hat zufällige, wechselnde Glücks-Features (Wild-Walze, Mystery-Symbole, Wild-Regen, Multiplikator, Geldregen, Goldhammer). Knapp daneben? Dann bietet der lila NACHDREH-Knopf an, eine Walze gegen Aufpreis nochmal zu drehen. Ein Teil jedes Einsatzes fließt in den gemeinsamen Mystery-Jackpot aller Automaten, der zufällig fällt. Nach einem Gewinn kannst du ihn mit RISIKO verdoppeln (Rot oder Schwarz) oder vervierfachen (richtiges Kartensymbol ♠♥♦♣). Mit LEITER geht es auf die Sonderspiel-Leiter: STOP entscheidet, ob du eine Sprosse hochsteigst oder alles verlierst; ganz oben warten 10 Sonderspiele ×2. Tische: Roulette (europäisch), Blackjack (3:2, Teilen, Verdoppeln), Video-Poker (Jacks or Better) und Glücksrad. Info zeigt in jedem Spiel die Gewinntabelle für deinen Einsatz.",
   "steuerung": [

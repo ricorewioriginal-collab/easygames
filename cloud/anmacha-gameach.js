@@ -115,7 +115,7 @@
       {id:"a_coins",icon:"💎",title:"Erste Million",desc:"Verdiene insgesamt 1.000.000 Münzen."}
       ]
     },
-    // JSON-Objekt {achievements:{id:Zeitstempel ms}, stats, ...}; im Spiel 🏆 bei freigeschaltet, 🔒 sonst (kein eigenes Icon je Erfolg, daher 🏆). Einige Erfolge schalten Kosmetik frei (Hut/Spur/Würfel). Backup-Schlüssel partyverse.save.backup wird ignoriert.
+    // JSON-Objekt {achievements:{id:Zeitstempel ms}, stats, ...}; im Spiel 🏆 bei freigeschaltet, 🔒 sonst (kein eigenes Icon je Erfolg, daher 🏆). Einige Erfolge schalten Kosmetik frei (Hut/Spur). Backup-Schlüssel partyverse.save.backup wird ignoriert.
     "partyverse": {
       title: "Partyverse", keys: ["partyverse.save"],
       read: function (raw) { try{if(typeof raw!=='string'||!raw)return {};var d=JSON.parse(raw);var a=d&&d.achievements;if(!a||typeof a!=='object'||Array.isArray(a))return {};var r={};Object.keys(a).forEach(function(k){var v=a[k];if(typeof v==='number'&&isFinite(v))r[k]=v;});return r;}catch(e){return {};} },
@@ -134,12 +134,12 @@
       {id:"wanderer",icon:"🏆",title:"Wanderer",desc:"Laufe insgesamt 500 Felder."},
       {id:"weltenbummler",icon:"🏆",title:"Weltenbummler",desc:"Laufe insgesamt 5000 Felder."},
       {id:"online-debuet",icon:"🏆",title:"Online-Debüt",desc:"Beende eine Online-Partie."},
-      {id:"weltenreisende",icon:"🏆",title:"Weltenreisende",desc:"Spiele auf allen 5 Welten."},
+      {id:"weltenreisende",icon:"🏆",title:"Weltenreisende",desc:"Spiele auf allen 6 Welten."},
       {id:"ausdauer",icon:"🏆",title:"Ausdauer",desc:"Spiele insgesamt eine Stunde."},
       {id:"allein-gegen-alle",icon:"🏆",title:"Allein gegen alle",desc:"Gewinne eine Partie mit vier Spielern."},
       {id:"minispiel-serie",icon:"🏆",title:"Minispiel-Dominator",desc:"Gewinne in einer Partie mindestens 3 Minispiele."},
       {id:"lange-reise",icon:"🏆",title:"Lange Reise",desc:"Beende eine Partie mit mindestens 15 Runden."},
-      {id:"splittersammler",icon:"🏆",title:"Splittersammler",desc:"Habe am Ende einer Partie mindestens 3 Siegpunkt-Splitter."}
+      {id:"splittersammler",icon:"🏆",title:"Kronensammler",desc:"Habe am Ende einer Partie mindestens 3 Kronen."}
       ]
     },
     // Schlüssel easygames.funkblasen.v1, JSON-Pfad ach.<id> = Freischalt-Zeitstempel (Date.now(), ms). Je Erfolg +25 Münzen im Spiel; 30 Erfolge (13 Statistik, 10 Welten, 7 sonstige). Spiel selbst zeigt den Fortschritt (z. B. 3/10) aus stats – für die Zentralseite n

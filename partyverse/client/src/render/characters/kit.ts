@@ -20,14 +20,14 @@ export function cachedGeo<T extends THREE.BufferGeometry>(key: string, make: () 
 }
 
 export const G = {
-  sph: (r: number, w = 18, h = 12) => cachedGeo(`s${r}|${w}|${h}`, () => new THREE.SphereGeometry(r, w, h)),
+  sph: (r: number, w = 28, h = 20) => cachedGeo(`s${r}|${w}|${h}`, () => new THREE.SphereGeometry(r, w, h)),
   box: (w: number, h: number, d: number) =>
     cachedGeo(`b${w}|${h}|${d}`, () => new THREE.BoxGeometry(w, h, d)),
   rbox: (w: number, h: number, d: number, r = 0.08, seg = 3) =>
     cachedGeo(`r${w}|${h}|${d}|${r}|${seg}`, () => new RoundedBoxGeometry(w, h, d, seg, r)),
-  cyl: (rt: number, rb: number, h: number, seg = 14) =>
+  cyl: (rt: number, rb: number, h: number, seg = 22) =>
     cachedGeo(`c${rt}|${rb}|${h}|${seg}`, () => new THREE.CylinderGeometry(rt, rb, h, seg)),
-  cone: (r: number, h: number, seg = 12) =>
+  cone: (r: number, h: number, seg = 20) =>
     cachedGeo(`n${r}|${h}|${seg}`, () => new THREE.ConeGeometry(r, h, seg)),
   tor: (r: number, t: number, rs = 8, ts = 24) =>
     cachedGeo(`t${r}|${t}|${rs}|${ts}`, () => new THREE.TorusGeometry(r, t, rs, ts)),
@@ -200,46 +200,13 @@ export interface Env {
   vertex(): THREE.Material;
 }
 
-const lambertCache = new Map<string, THREE.Material>();
-export function makeEnv(def: CharacterDef, useToon: boolean): Env {
-  const gradient = (toon('#ffffff') as THREE.MeshToonMaterial).gradientMap;
+export function makeEnv(def: CharacterDef): Env {
   return {
     def,
-    m: (c) => {
-      if (useToon) return toon(c as string | number);
-      const key = new THREE.Color(c).getHexString();
-      let m = lambertCache.get(key);
-      if (!m) {
-        m = new THREE.MeshLambertMaterial({ color: c });
-        m.userData.shared = true;
-        lambertCache.set(key, m);
-      }
-      return m;
-    },
+    m: (c) => toon(c as string | number),
     glow: (c, o = 1) => new THREE.MeshBasicMaterial({ color: c, transparent: o < 1, opacity: o }),
-    glass: (c, o, e, i = 0.7) =>
-      useToon
-        ? new THREE.MeshToonMaterial({
-            color: c,
-            gradientMap: gradient,
-            transparent: true,
-            opacity: o,
-            emissive: e,
-            emissiveIntensity: i,
-            depthWrite: false,
-          })
-        : new THREE.MeshLambertMaterial({
-            color: c,
-            transparent: true,
-            opacity: o,
-            emissive: e,
-            emissiveIntensity: i,
-            depthWrite: false,
-          }),
-    vertex: () =>
-      useToon
-        ? new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: gradient, vertexColors: true })
-        : new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true }),
+    glass: (c, o, e, i = 0.7) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.12, transparent: true, opacity: o, emissive: e, emissiveIntensity: i, depthWrite: false }),
+    vertex: () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, vertexColors: true }),
   };
 }
 
