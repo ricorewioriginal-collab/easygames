@@ -124,3 +124,14 @@ kbd.t-ok:before{content:'Enter'}kbd.t-tool:before{content:'F'}kbd.t-lr:before{co
 #kampf .autoaus.an{display:block}
 @media (orientation: landscape){#kampf:has(.gf.boss) .autoaus{top:auto;bottom:calc(16px + var(--sb))}}
 .hoch #kampf .autoaus{top:calc(54px + var(--st))}
+/* Rätselfortschritt */
+#raetsel{position:fixed;left:50%;top:calc(14px + var(--st));transform:translateX(-50%) translateY(-8px);display:flex;gap:.9em;align-items:center;padding:.4em 1.1em .5em;background:var(--platte);border-radius:2px 14px 2px 14px;font-size:.84em;color:var(--matt);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:1;overflow:hidden}
+#raetsel.an{opacity:1;transform:translateX(-50%)}
+.kino #raetsel,.kampf #raetsel,html:not(.spiel) #raetsel{opacity:0}
+#raetsel b{color:var(--mond);font-variant-numeric:tabular-nums}
+#raetsel i{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--v) * 100%);background:var(--aether);transition:width .4s}
+#raetsel.fertig i{background:var(--gruen)}
+#raetsel .ok{color:var(--gruen);font-weight:700}
+#raetsel.puls{animation:rpuls .5s}
+@keyframes rpuls{40%{box-shadow:0 0 0 2px var(--aether),0 0 18px var(--aether)}}
+.hoch #raetsel{top:auto;bottom:calc(150px + var(--sb))}
