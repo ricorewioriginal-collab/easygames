@@ -6,6 +6,11 @@
   'use strict';
   var T = root.EASYGAMES_TIKTOK = {
     full: [
+      { id: 'rico-flap', title: 'Flattersturm', kind: 'Flatter-Action', shots: ['flattersturm-quer', 'flattersturm-hoch'], alt: ['Chat-Jagd quer: Zuschauer fliegen als kleine Vögel mit Namen neben Rico, oben läuft die Flugzeit', 'Chat-Jagd hochkant: Eine Zuschauerin schenkt Rico eine Minute Flugzeit'],
+        text: 'Rico fliegt nur, solange dein LIVE etwas schickt. Kommentare, Geschenke, Likes und Follows füllen seine Flugzeit, gesteuert wird er automatisch. Kommt nichts mehr, landet er und schläft, bis ihn jemand weckt. Du kannst einfach zuschauen und moderieren.',
+        chat: ['irgendein Kommentar = +3 Sekunden Flugzeit', 'Spielart Flügelschlag: jede Interaktion ist ein Flügelschlag', 'Spielart Chat-Jagd: jeder Kommentar schießt auf fremde Vögel', 'auf Wunsch zählt nur ein festes Wort, zum Beispiel flieg'],
+        gifts: [['🌹', 'Rose: +10 Sekunden'], ['🫰', 'Finger Heart: +30 Sekunden'], ['🍩', 'Doughnut: +1 Minute, Schutzblase'], ['🎊', 'Confetti: +3 Minuten, Notenregen'], ['🌌', 'Galaxy: +10 Minuten, neue Welt'], ['🦁', 'Lion: eine Stunde']],
+        start: 'Im Hauptmenü auf „TikTok LIVE“ tippen, Spielart und Chat-Größe wählen, Flug starten. Der Probelauf zeigt alles ohne LIVE.' },
       { id: 'mimori', title: 'Plapperpfoten', kind: 'Sprechendes 3D-Haustier', shots: ['plapperpfoten-quer', 'plapperpfoten-hoch'], alt: ['Wohnzimmer quer: Zuschauer sitzen als bunte Plappis mit Namen neben dem Haustier und stimmen ab', 'Hochkant mit Frage aus dem Chat, Antwort des Haustiers und Abstimmung'],
         text: 'Deine Zuschauer ziehen als kleine Plappis mit Name und Profilbild ins Zimmer ein. Sie füttern, kitzeln und ärgern dein Mimori, stellen ihm Fragen, die es laut beantwortet, und stimmen ab, was als Nächstes passiert.',
         chat: ['!rein = als Plappi einziehen, dann !hüpf, !roll oder !kuss', '!frage Bin ich schön? = das Haustier antwortet laut', '!pizza, !kitzeln, !tanz, !pups = füttern und Quatsch machen', '1, 2, 3 = abstimmen, was als Nächstes passiert'],

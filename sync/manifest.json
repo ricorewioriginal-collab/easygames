@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "68afa91f39c8",
- "generated": "2026-12-30T12:09:17+00:00",
- "commit": "cb9fc67b1e1f453772578d9fd7bacd2f19e6a61f",
+ "version": "1478ea5dadfd",
+ "generated": "2026-12-30T12:21:09+00:00",
+ "commit": "6ff38cbcfe8d39cdc0c38e2cfa572e764ba382d9",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12498,8 +12498,8 @@
   },
   {
    "p": "cloud/anmacha-board.js",
-   "s": 38185,
-   "h": "d5048d16b7d5d0ceee1c7e44f0d036d84f61026ee9bd791429887e4cd3b401f2"
+   "s": 38316,
+   "h": "6a8a8266bbf482439d81c6d77c41f4eb478516ef71cb74ede4dcd5405ffe66c4"
   },
   {
    "p": "cloud/anmacha-bug.js",
@@ -18083,8 +18083,8 @@
   },
   {
    "p": "games.js",
-   "s": 55968,
-   "h": "6e380c12649c062a95b4fb6527d0e8a3459eaf118cc29c79919beb8b1512abad"
+   "s": 56080,
+   "h": "cf0a984fb56cef3f591e98d4f069636e3c5cfff2923c5485cdb3324cf7c496c7"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18163,8 +18163,8 @@
   },
   {
    "p": "guides.js",
-   "s": 165896,
-   "h": "2a1547c0d4f4891e42c5b14e6d20024a6cdeac8484fdd9054b4019d8f154dd50"
+   "s": 166071,
+   "h": "67b011813a8f467388c271b7583f1e8b729ea7fa5a3c64e053a745a9fcb1007a"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18473,8 +18473,8 @@
   },
   {
    "p": "guides/rico-flap.json",
-   "s": 11639,
-   "h": "7084aa96b11c3259a7d4250ecbfc4cd997927ebb92ab836d2b067effc0f39cfe"
+   "s": 12910,
+   "h": "e5773bdc277ee276dea45eb3d39ad91739e898882f9eae2347f054cdccd42e03"
   },
   {
    "p": "guides/ricopoly.json",
@@ -26777,14 +26777,159 @@
    "h": "10dfa7cd7076146af20d9354a2027ff01d48395490e029fb463bd00744e21070"
   },
   {
-   "p": "rico-flap/card.png",
-   "s": 16335,
-   "h": "0598f334975a0e4831111bbce9b52c023847d29bc16d9dacdd0a1a4ade9ba242"
+   "p": "rico-flap/assets/modelle/barrel_large.glb",
+   "s": 44292,
+   "h": "9fae6a79056241baf253fe9272dc7a7ddb174e1caf153eb5013c58a596722148"
   },
   {
-   "p": "rico-flap/card.svg",
-   "s": 4481,
-   "h": "9b994d624c40d541f987ee07c8903e6094dbada6a39cb22b6e8e133adbab3c62"
+   "p": "rico-flap/assets/modelle/building_castle_red.glb",
+   "s": 334916,
+   "h": "26dabf6c04aaaf211629a0aafd3e0093d5d50a37dfbbdc975e6f2fcc5862a9ba"
+  },
+  {
+   "p": "rico-flap/assets/modelle/building_church_red.glb",
+   "s": 106940,
+   "h": "9af82a1ed4439e65e10bbe038aa3be61100c264adec853d8e8d6bdcc6453d0fc"
+  },
+  {
+   "p": "rico-flap/assets/modelle/building_home_A_red.glb",
+   "s": 72552,
+   "h": "c665f47be4e82ad5b6d93db5fbd054e2445a969b9068d07ef4241cb6ed4aae98"
+  },
+  {
+   "p": "rico-flap/assets/modelle/building_home_B_blue.glb",
+   "s": 99324,
+   "h": "b0685c1a2a259708e2d52b45e00093ea51069ea7bdb5efe548cfb72f5d47a73c"
+  },
+  {
+   "p": "rico-flap/assets/modelle/building_tower_A_blue.glb",
+   "s": 130880,
+   "h": "2a170b85a7d553f23aa81f91d451c23307774ac73dbb97771ef5cc27bbce902d"
+  },
+  {
+   "p": "rico-flap/assets/modelle/building_windmill_yellow.glb",
+   "s": 160696,
+   "h": "b16942b09db89de4f912a7c4ceefec7f4045f7f0b2259870cca3b895ffe6cea0"
+  },
+  {
+   "p": "rico-flap/assets/modelle/cloud_big.glb",
+   "s": 32016,
+   "h": "80034328fb8c73364db35dc09ac02f7edc5cc683ed0e575a85852de2c2af75c9"
+  },
+  {
+   "p": "rico-flap/assets/modelle/cloud_small.glb",
+   "s": 25288,
+   "h": "b8391d4c383c1c51bd1ea9d2c4fcb153a1c3de653f00fddc75471a07047af8a1"
+  },
+  {
+   "p": "rico-flap/assets/modelle/rock_single_C.glb",
+   "s": 19364,
+   "h": "3e274af104879ada8569dda865a3831430c488a5b156ff5970e1dd8a4849d84b"
+  },
+  {
+   "p": "rico-flap/assets/modelle/rock_single_D.glb",
+   "s": 18520,
+   "h": "6294a29febc2c86b507324c2711d863af3823a5fec627e129f6460b9c1704ba6"
+  },
+  {
+   "p": "rico-flap/assets/modelle/rock_single_E.glb",
+   "s": 21480,
+   "h": "3e8638ffa860e5d087c424fdb27858db09d62eefd1014090bd17ffcb190a8a10"
+  },
+  {
+   "p": "rico-flap/assets/modelle/tent.glb",
+   "s": 23288,
+   "h": "3835a4207f428fb923f1302111395e5fef94a62e69abc08940eb3302ebd81ca3"
+  },
+  {
+   "p": "rico-flap/assets/modelle/tree_single_A.glb",
+   "s": 20516,
+   "h": "8453f1de1ea6a8534e369cd614d71321f7bbf7db5ae66425094a51eb6191a19a"
+  },
+  {
+   "p": "rico-flap/assets/modelle/tree_single_B.glb",
+   "s": 24544,
+   "h": "4c1a047cce128c2e25829eab9225f4d205f18e826678c121b7a2878b6cbce25c"
+  },
+  {
+   "p": "rico-flap/assets/modelle/trees_A_large.glb",
+   "s": 74212,
+   "h": "b2d84f7de42939c1819600449e58cce82270c87407c4e8d409572e50e4c39ad7"
+  },
+  {
+   "p": "rico-flap/assets/modelle/trees_A_medium.glb",
+   "s": 48868,
+   "h": "f2baf607e0b2ec9ba96e0fb86d9763e9f647be333267e5f0ffd1096629914678"
+  },
+  {
+   "p": "rico-flap/assets/modelle/trees_B_large.glb",
+   "s": 69148,
+   "h": "5b49ec3b99bd7ff64d19f46166e3a39cb0b0875ad58ace0859217c100b9f6745"
+  },
+  {
+   "p": "rico-flap/assets/schrift/dela.woff2",
+   "s": 13772,
+   "h": "298d4d6e96645a955a24d94a66c75494228fb6fe8cb2fe534dc320a54fc40cda"
+  },
+  {
+   "p": "rico-flap/assets/schrift/lexend.woff2",
+   "s": 41644,
+   "h": "303a46296ab690aff0c820e90207f92a13b0853ad075c8ac3e61c53599d4c1ac"
+  },
+  {
+   "p": "rico-flap/assets/tex/cobble_d.jpg",
+   "s": 53146,
+   "h": "0918a5d073f51384057ab60a1040bd5750a3799b44107c3f4b3dc8486057768b"
+  },
+  {
+   "p": "rico-flap/assets/tex/cobble_n.jpg",
+   "s": 49169,
+   "h": "029be7cde966e03a28ea4c9e2b0194e1a4edd1834b14192a6c9a701744d1452a"
+  },
+  {
+   "p": "rico-flap/assets/tex/grass_d.jpg",
+   "s": 47284,
+   "h": "747ba2c0fb91cc841c4251dbca7a90cc3cc2b6e4a2bbf7e8d19eb70a0be2d600"
+  },
+  {
+   "p": "rico-flap/assets/tex/grass_n.jpg",
+   "s": 81986,
+   "h": "97e4c8d23a9c39d92872e207dbffce8045042ec946e7e25f661079901317c441"
+  },
+  {
+   "p": "rico-flap/assets/tex/rock_d.jpg",
+   "s": 76991,
+   "h": "040900ebafc33e4bc0b2c2937a2af79a28f925ae1eb766c08016f368462cf781"
+  },
+  {
+   "p": "rico-flap/assets/tex/rock_n.jpg",
+   "s": 52424,
+   "h": "9c3b4ca04f6f7fef5f8af94a72f067dabe97cf05626849209cecde515027d4e1"
+  },
+  {
+   "p": "rico-flap/assets/tex/sand_d.jpg",
+   "s": 56600,
+   "h": "c7a1cfd56c161fa039687773ca4312a98fc09dad7a29bf6986b4208ab8273067"
+  },
+  {
+   "p": "rico-flap/assets/tex/sand_n.jpg",
+   "s": 60025,
+   "h": "ca68193851a58372ecc04483f27e7743e3b6fd56a28b8ce554ae51bc16ac87a0"
+  },
+  {
+   "p": "rico-flap/assets/tex/snow_d.jpg",
+   "s": 25549,
+   "h": "a69c45ff7b821c4a0f90f2a4bb252bb30ad51d554428e67a8bc4db806dab91b4"
+  },
+  {
+   "p": "rico-flap/assets/tex/snow_n.jpg",
+   "s": 54397,
+   "h": "80ad8efce1e903da2afe0c7eddd4d380f0aa9e424cbec73d701781891b23f7ab"
+  },
+  {
+   "p": "rico-flap/card.jpg",
+   "s": 111093,
+   "h": "52fc77038c3c77168cd0235a71cf12fd3dd7c36c7c43539f3d079502a875c678"
   },
   {
    "p": "rico-flap/emblem.jpg",
@@ -26792,29 +26937,54 @@
    "h": "02024fe8b3459c3d5d76b0d54c7eeb3512f502e80dda9095811340676a696b16"
   },
   {
-   "p": "rico-flap/game.js",
-   "s": 36771,
-   "h": "3086974f612a2469a1ba111a56e0203f652b9c016f94fe6fecc6f5b2370f85f3"
+   "p": "rico-flap/index.html",
+   "s": 14530,
+   "h": "ca76deaa2de5c7d53e9c03e92c96689ccd99706c8cfa81ded3f896ff56982fc2"
   },
   {
-   "p": "rico-flap/index.html",
-   "s": 7590,
-   "h": "4b5620fcc565e749b37bd571b8e8ab1b153abcc73452b1fe7ddc4e8bf0d7cf43"
+   "p": "rico-flap/js/figuren.js",
+   "s": 23250,
+   "h": "d47822c738d497c227f158a64eac49557a7b412ff85af3794d3eb271a4ec545e"
+  },
+  {
+   "p": "rico-flap/js/spiel.js",
+   "s": 36879,
+   "h": "11061c958fe23ac48d4dea4b4810de850d9bf5ac85961e3bbfa72954dda2a05a"
+  },
+  {
+   "p": "rico-flap/js/ton.js",
+   "s": 7873,
+   "h": "51fde23187cc51b27da7d43214a8dd294c7fe67ee3255552c62a8ace0a8f33c7"
+  },
+  {
+   "p": "rico-flap/js/ui.js",
+   "s": 20147,
+   "h": "675ac8b030bf571f0326ef130db8168e006d258e87e883c7d021ccef1c37df1e"
+  },
+  {
+   "p": "rico-flap/js/welt.js",
+   "s": 48467,
+   "h": "be546dd42279069bc791a68f0401a4dd435e0c300e2815f8b291c253fe24cbcd"
   },
   {
    "p": "rico-flap/manifest.webmanifest",
    "s": 755,
-   "h": "80b905ce4fca48865b7400191216d681008d431505b9e6b0d0504aa56f00aac1"
+   "h": "609d6198a6c5696f3c505e153516a5d9f989a40331b72b1e2dea6b2fa93486ab"
   },
   {
    "p": "rico-flap/style.css",
-   "s": 6285,
-   "h": "ee39f8c1258d71a91f9744239bc100ac350d22f0e6108b68c6dbf6dac8ffe650"
+   "s": 20441,
+   "h": "dd7bf7e4011776a1fe8e86c5d014038edfa1aaa3ac94a73a66626216e2e0bd23"
   },
   {
    "p": "rico-flap/sw.js",
    "s": 1980,
-   "h": "13ff08bb013337d1b3f62a730374c4e5817ba8ef9b1ac1fd88ef8619370de78a"
+   "h": "b6976e403308ab90303b83d9596323409f3cdfa07f8edb84b6a6f06761c74c71"
+  },
+  {
+   "p": "rico-flap/tiktok.js",
+   "s": 16188,
+   "h": "951548566c21e6b547f962bb78e19f7dee8463611b8e04e92df9ca5c2daa0c98"
   },
   {
    "p": "ricopoly/assets/felder.webp",
@@ -33707,6 +33877,16 @@
    "h": "25265b6840f96248953a2c9daffe8128f78db5543d884d758715e0fea26250a3"
   },
   {
+   "p": "shots/tiktok/flattersturm-hoch.webp",
+   "s": 56778,
+   "h": "d67401dfa8905a0354ffc4408c957fae30419122251c05551100acf4925da96b"
+  },
+  {
+   "p": "shots/tiktok/flattersturm-quer.webp",
+   "s": 75424,
+   "h": "b5739fb4fd2309d2b810ed9a505f07bd9b4decacb6b0acb05c951cf3a4b1876b"
+  },
+  {
    "p": "shots/tiktok/funkhaus-hoch.webp",
    "s": 45410,
    "h": "1092475ce825f19985689c1c874f7f506c9cad10e32a877bd683762763f64b1d"
@@ -35348,8 +35528,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242414,
-   "h": "5c890e27f0016065071db86b6667451c7c14dd80bab21bca0edabe020c4f2844"
+   "s": 242722,
+   "h": "9fdc82741db1a31cac1542bb06f6bc40e54e3dbb9c6d7e77d22e2093efd5cdd3"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -38502,6 +38682,11 @@
    "h": "a889b4f62d1385e34385b81736903f13f0d82488e6126f675355a403e7af192f"
   },
   {
+   "p": "thumbs/rico-flap.webp",
+   "s": 30218,
+   "h": "89eb452cdbb71a2292382583ecfd0d47b15aeb41046232d0ae716b9c3bc14310"
+  },
+  {
    "p": "thumbs/ricopoly.webp",
    "s": 63198,
    "h": "41685d7e114b491cdebed1e92c2b151ab8c8c3a875f5c4cbf9c07d3758b3a254"
@@ -38563,8 +38748,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2124,
-   "h": "c533f3be098689f3a33c9d0cf94f0e5e3f0978b69d57fb6e3c780dd99d7bc028"
+   "s": 2149,
+   "h": "3897f906a00d60ceb79072fd58c3df0d5845f4cf8e3ab095d4c3c1a1ff12f58b"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -38603,8 +38788,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 20571,
-   "h": "4576d42470d37c8270813a19b43f2188301da0187e712e7ef6cd10166a7dd2da"
+   "s": 21810,
+   "h": "9185cf2eaa821fc504b14ef0ab495ec0b9702dea7e47c88606e69ff31fc58230"
   },
   {
    "p": "tortenschlacht/card.jpg",
