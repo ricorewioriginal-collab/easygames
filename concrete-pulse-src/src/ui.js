@@ -56,6 +56,8 @@ const TIPS = [
   'Im Manual Flip, Grind oder Grab drücken: Casper, Pogo und One Foot Manual verlängern jede Combo.',
   'Senkrecht aus der Rampe Revert drücken: Spine Transfer auf die andere Seite.',
   'Zweimal kurz Hoch, dann Ollie: Boneless – der höchste Sprung vom Boden.',
+  'Runter halten und springen: Nollie. Mit Fakie- und Switch-Stand gibt jeder Trick Bonuspunkte.',
+  'Revert auf flachem Boden wechselt in den Switch-Stand – dann steht der andere Fuß vorne.',
   'Im Replay mit 0,25× siehst du genau, ob ein Flip vor der Landung fertig war.',
   'Zotik, Ricardo, Andrew und Marco findest du im Skater-Menü – jeder mit eigenen Spezialtricks.',
   'Im Skater-Editor stellst du Körper, Frisur, Bart, Kleidung, Extras, Brett und Fahrstil ein.',

@@ -66,6 +66,7 @@ export async function makeSkater(scene, look, shadow) {
       if (boneOf[i] === 'Head') { hc[0] += pos[i * 3]; hc[1] += pos[i * 3 + 1]; hc[2] += pos[i * 3 + 2]; hn++; }
     }
     if (hn) hc = hc.map(v => v / hn);
+    const zs = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
       const bn = boneOf[i];
       let z = zoneOf(bn, look);
@@ -73,7 +74,7 @@ export async function makeSkater(scene, look, shadow) {
       if (z === ZONE.top && look.print && /^spine_0[23]/.test(bn) && nz > 0.45 && y > 0.4 && y < 0.6 && Math.abs(x) < 0.1) z = ZONE.print;
       if (z === ZONE.top && look.topStyle === 'vest' && /^spine/.test(bn) && nz > 0.25 && Math.abs(x) < 0.075) z = ZONE.belly;
       if (fox && z === ZONE.skin && /^(lowerarm|upperarm)/.test(bn) && nz > 0.3) z = ZONE.skin;
-      colors.set([cols[z].r, cols[z].g, cols[z].b, 1], i * 4);
+      colors.set([cols[z].r, cols[z].g, cols[z].b, 1], i * 4); zs[i] = z;
       if (!nor) continue;
       let off = 0;
       if (z === ZONE.top || z === ZONE.print || (z === ZONE.belly && look.topStyle !== 'vest')) off = PUFF[look.topStyle] || 0.012;
@@ -92,7 +93,9 @@ export async function makeSkater(scene, look, shadow) {
       if (off) for (let k = 0; k < 3; k++) pos[i * 3 + k] += nor[i * 3 + k] * off;
       if (fox && bn === 'Head') for (let k = 0; k < 3; k++) pos[i * 3 + k] = hc[k] + (pos[i * 3 + k] - hc[k]) * 0.82;
     }
+    if (nor) smoothCloth(pos, nor, zs, look.topStyle === 'tank' ? 0.5 : 1);
     m.setVerticesData(VertexBuffer.PositionKind, pos, false);
+    if (nor) m.setVerticesData(VertexBuffer.NormalKind, nor, false);
     m.setVerticesData(VertexBuffer.ColorKind, colors, false, 4);
     m.refreshBoundingInfo();
     const mat = new PBRMaterial('skin_' + look.id, scene);
@@ -112,6 +115,34 @@ export async function makeSkater(scene, look, shadow) {
   const rig = new Rig(root, fig, nodes, scene);
   rig.tail = kit.tail || null;
   return rig;
+}
+
+// Stoff statt Haut: Oberteil glätten, damit Brust- und Bauchmuskeln des Grundmodells nicht durchscheinen
+function smoothCloth(pos, nor, zs, amt) {
+  const T = [], C = 0.05, key = (x, y, z) => ((x / C) | 0) * 73856093 ^ ((y / C) | 0) * 19349663 ^ ((z / C) | 0) * 83492791;
+  for (let i = 0; i < zs.length; i++) if (zs[i] === ZONE.top || zs[i] === ZONE.print || zs[i] === ZONE.belly) T.push(i);
+  if (!T.length) return;
+  for (let it = 0; it < 5; it++) {
+    const grid = new Map();
+    for (let i = 0; i < zs.length; i++) { const k = key(pos[i * 3] + 50, pos[i * 3 + 1] + 50, pos[i * 3 + 2] + 50); let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(i); }
+    const np = new Float32Array(T.length * 3), nn = new Float32Array(T.length * 3);
+    T.forEach((i, t) => {
+      const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; let sx = 0, sy = 0, sz = 0, c = 0, ax = 0, ay = 0, az = 0;
+      const cx = ((x + 50) / C) | 0, cy = ((y + 50) / C) | 0, cz = ((z + 50) / C) | 0;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+        const a = grid.get((cx + dx) * 73856093 ^ (cy + dy) * 19349663 ^ (cz + dz) * 83492791); if (!a) continue;
+        for (const j of a) {
+          const ex = pos[j * 3] - x, ey = pos[j * 3 + 1] - y, ez = pos[j * 3 + 2] - z; if (ex * ex + ey * ey + ez * ez > C * C) continue;
+          if (nor[i * 3] * nor[j * 3] + nor[i * 3 + 1] * nor[j * 3 + 1] + nor[i * 3 + 2] * nor[j * 3 + 2] < 0) continue;   // andere Körperseite (Arm am Rumpf)
+          sx += pos[j * 3]; sy += pos[j * 3 + 1]; sz += pos[j * 3 + 2]; ax += nor[j * 3]; ay += nor[j * 3 + 1]; az += nor[j * 3 + 2]; c++;
+        }
+      }
+      const w = 0.7 * amt;
+      np[t * 3] = x + (sx / c - x) * w; np[t * 3 + 1] = y + (sy / c - y) * w * 0.5; np[t * 3 + 2] = z + (sz / c - z) * w;
+      const l = Math.hypot(ax, ay, az) || 1; nn[t * 3] = ax / l; nn[t * 3 + 1] = ay / l; nn[t * 3 + 2] = az / l;
+    });
+    T.forEach((i, t) => { for (let k = 0; k < 3; k++) { pos[i * 3 + k] = np[t * 3 + k]; nor[i * 3 + k] = nn[t * 3 + k]; } });
+  }
 }
 
 // Baukasten für angehängte Teile: Halter am Knochen, Achsen wie Figurraum (Y hoch, Z vorne, X links)

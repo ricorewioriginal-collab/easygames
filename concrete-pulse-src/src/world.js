@@ -1,5 +1,6 @@
 // Park aufbauen: Boden (mit Pool-Aussparungen), Elemente, Deko, Sammelobjekte, Licht.
 import { buildProps } from './props.js';
+import { buildScenery, groundWear, grindMarks } from './scenery.js';
 import { Vector3, Color3 } from '@babylonjs/core/Maths/math';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
@@ -82,6 +83,7 @@ export function buildWorld(game, park) {
   const lights = [];
   for (const d of park.deco) {
     switch (d.t) {
+      case 'scenery': buildScenery(scene, park, d, deco, shadow, night); break;
       case 'city': {
         const mats = [0, 1, 2].map(i => { const m = pbr(scene, 'bld' + i, { tex: texWindows(scene, d.seed + i, !!d.lit, !!d.neon), rough: 0.6, metal: 0.1 }); if (d.lit) { m.emissiveTexture = m.albedoTexture; m.emissiveColor = Color3.White(); m.emissiveIntensity = d.neon ? 0.9 : 0.35; } return m; });
         const parts = [[], [], []];
@@ -195,6 +197,8 @@ export function buildLevel(game, def, M, park) {
   if (level.bowls.length) outer = outerRing(scene, park.bounds, M._outer);
   else { outer = MeshBuilder.CreateGround('outer', { width: 420, height: 420 }, scene); outer.position.y = -0.05; outer.material = M._outer; outer.receiveShadows = true; }
   meshes.push(outer);
+  const wear = groundWear(scene, park, level, null, night); meshes.push(wear);
+  const gm = grindMarks(scene, level, null); if (gm) meshes.push(gm);
   return { level, meshes };
 }
 export function rebuildLevel(game, park) {
