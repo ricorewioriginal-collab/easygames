@@ -1,4 +1,4 @@
-/* Spinwelten 3D – private Online-Räume: Regeln und Protokoll (ohne DOM, in Node testbar).
+/* Wolkenpiraten – private Online-Räume: Regeln und Protokoll (ohne DOM, in Node testbar).
  * Der Gastgeber ist die Autorität: Er würfelt, prüft jede Aktion (Folgenummer + eindeutige Aktions-ID) und verteilt den
  * Zustand mit Versionsnummer und Prüfsumme. Gäste schicken nur Wünsche. Leere Plätze besetzen Computer-Spieler (als Bot markiert).
  * Modi: Inselrennen (Punkte aus Spins), Schatzduell (verdeckte Fundstellen, gleiche Wahl teilt die Beute), Weltenhilfe (gemeinsames Ziel). */

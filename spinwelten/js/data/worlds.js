@@ -1,11 +1,11 @@
-/* Spinwelten 3D – Kapitel und die 30 Inselwelten des Himmelsarchipels (Story, Paletten, Silhouetten, Bauwerke, Extras, Musik) */
+/* Wolkenpiraten – Kapitel und die 30 Inselwelten des Himmelsarchipels (Story, Paletten, Silhouetten, Bauwerke, Extras, Musik) */
 (function (SW) {
   'use strict';
 
   SW.CHAPTERS = [
     { id: 'a',
       name: { de: 'Das Erwachen', en: 'The Awakening' },
-      intro: { de: 'Der Sternensturm ist vorüber, doch die Inseln treiben zerbrochen im Himmel. Kivi hat dich gefunden – den ersten Weltenhüter seit hundert Jahren. Zeit, die Runenmaschine anzuwerfen!', en: 'The star storm has passed, but the islands drift broken across the sky. Kivi has found you – the first World Keeper in a hundred years. Time to fire up the Rune Machine!' },
+      intro: { de: 'Der Sternensturm ist vorüber, doch die Inseln treiben zerbrochen im Himmel. Kivi hat dich gefunden – den ersten Wolkenkapitän seit hundert Jahren. Zeit, die Schatzwalze anzuwerfen!', en: 'The star storm has passed, but the islands drift broken across the sky. Kivi has found you – the first Sky Captain in a hundred years. Time to fire up the Treasure Reels!' },
       giver: { name: 'Hafenmeisterin Lunara', role: { de: 'Hüterin der Sternenbucht', en: 'Keeper of Starlight Bay' } },
       finale: { de: 'Fünf Inseln leuchten wieder, und ihre Bewohner winken dir von den Klippen zu. Kivis Kompassnadel zittert: Weiter draußen ruft etwas Metallisches.', en: 'Five islands glow again, and their folk wave to you from the cliffs. Kivi\'s compass needle trembles: something metallic is calling from further out.' } },
     { id: 'b',
@@ -30,7 +30,7 @@
       finale: { de: 'Die vergessenen Pfade sind wieder hell, und das Polarlicht zeichnet einen Weg in den Himmel. An seinem Ende pulsiert ein warmes Licht: das Sternenherz.', en: 'The forgotten paths shine again, and the aurora draws a road into the sky. At its end a warm light pulses: the Star Heart.' } },
     { id: 'f',
       name: { de: 'Das Sternenherz', en: 'The Star Heart' },
-      intro: { de: 'Die letzten Inseln umkreisen das zersplitterte Sternenherz, die Quelle aller Inselmagie. Die Sternenweberin Aurelia wartet dort seit dem großen Sturm. Nur ein Weltenhüter kann die Splitter wieder vereinen.', en: 'The final islands circle the shattered Star Heart, the source of all island magic. The Star Weaver Aurelia has waited there since the great storm. Only a World Keeper can reunite the shards.' },
+      intro: { de: 'Die letzten Inseln umkreisen das zersplitterte Sternenherz, die Quelle aller Inselmagie. Die Sternenweberin Aurelia wartet dort seit dem großen Sturm. Nur ein Wolkenkapitän kann die Splitter wieder vereinen.', en: 'The final islands circle the shattered Star Heart, the source of all island magic. The Star Weaver Aurelia has waited there since the great storm. Only a Sky Captain can reunite the shards.' },
       giver: { name: 'Sternenweberin Aurelia', role: { de: 'Wächterin des Sternenherzens', en: 'Guardian of the Star Heart' } },
       finale: { de: 'Mit einem hellen Klang fügen sich die Splitter zusammen, und das Sternenherz schlägt wieder. Alle dreißig Inseln leuchten wie ein Sternbild über dem Wolkenmeer. Doch Kivi entdeckt am Horizont neue Wirbel – bereit für ein Neues Spiel+?', en: 'With a bright chime the shards fit together, and the Star Heart beats again. All thirty islands shine like a constellation above the sea of clouds. But Kivi spots new swirls on the horizon – ready for New Game+?' } }
   ];
@@ -633,7 +633,7 @@
       npc: 'sprite',
       buildings: [
         { id: 'kernreaktor', name: { de: 'Kernreaktor (magisch)', en: 'Magic Core' }, arch: 'crystal', roof: 'dome', tall: 1.4, wide: 1.2, desc: { de: 'Hier pulsiert die Magie aller Inseln.', en: 'The magic of every island pulses here.' } },
-        { id: 'denkmal', name: { de: 'Denkmal', en: 'Monument' }, arch: 'obelisk', roof: 'dome', tall: 1.5, wide: 1.0, desc: { de: 'Ehrt alle Weltenhüter.', en: 'Honours every World Keeper.' } },
+        { id: 'denkmal', name: { de: 'Denkmal', en: 'Monument' }, arch: 'obelisk', roof: 'dome', tall: 1.5, wide: 1.0, desc: { de: 'Ehrt alle Wolkenkapitän.', en: 'Honours every Sky Captain.' } },
         { id: 'buendnishalle', name: { de: 'Bündnishalle', en: 'Alliance Hall' }, arch: 'hall', roof: 'spire', tall: 1.3, wide: 1.4, desc: { de: 'Alle Inselvölker an einem Tisch.', en: 'All island folk at one table.' } },
         { id: 'lichtbaum', name: { de: 'Lichtbaum', en: 'Tree of Light' }, arch: 'treehouse', roof: 'crystal', tall: 1.6, wide: 1.2, desc: { de: 'Seine Blätter sind kleine Sterne.', en: 'Its leaves are tiny stars.' } },
         { id: 'finalportal', name: { de: 'Finalportal', en: 'Final Portal' }, arch: 'gate', roof: 'cone', tall: 1.5, wide: 1.3, desc: { de: 'Wohin es führt? Zu neuen Abenteuern!', en: 'Where does it lead? To new adventures!' } }

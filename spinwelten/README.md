@@ -1,12 +1,12 @@
-# Spinwelten 3D – Das Abenteuer der Wunderinseln
+# Wolkenpiraten – Das Abenteuer der Wunderinseln
 
-„Drehen. Entdecken. Bauen. Erobern.“ Insel-Abenteuer mit Runenmaschine, eigener Grafik und eigenen Figuren
+„Drehen. Entdecken. Bauen. Erobern.“ Insel-Abenteuer mit Schatzwalze, eigener Grafik und eigenen Figuren
 (keine fremden Marken oder Vorlagen). Reines HTML/CSS/JS, 3D mit Three.js r128 aus `../vendor/`, Töne und Musik
 werden im Browser erzeugt. Kein Echtgeld, keine Käufe, keine Werbung.
 
 ## Inhalt
 
-- Runenmaschine mit großen Walzen (3 Reihen sichtbar), Einsatz ×1 bis ×50 (Freischaltung über Inseln), Auto-Drehen per Gedrückthalten,
+- Schatzwalze mit großen Walzen (3 Reihen sichtbar), Einsatz ×1 bis ×50 (Freischaltung über Inseln), Auto-Drehen per Gedrückthalten,
   Gewinnanzeige mit Münzregen. Sturm- und Expeditionsziele werden direkt auf der Insel angetippt. Auf Handys startet echtes Vollbild.
 - Animationen: Kivi sitzt auf der Maschine und reagiert auf jeden Spin; Sturm mit Gewitterwolke, Blitz, Trümmern und Rauch;
   Mira hüpft zur Grabstelle, gräbt, der Fund steigt aus dem Boden; Truhenkarten drehen sich nacheinander auf (Tippen = sofort).
