@@ -5,6 +5,7 @@ import { robinLand } from './mwrobinland.js';
 export function makeLand({ T, G, M, mk, glow }) {
   // Kleine Bausteine, die mehrere Welten nutzen
 const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11) < 90;
+const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k), 0);   // Grundfarbe für helle Bausatz-Oberflächen
   function kit(b) {
     const K = {
       // Fachwerk-/Steinhaus mit Satteldach, Tür, leuchtenden Fenstern
@@ -271,79 +272,79 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       const K = kit(b), S = 0x9a948a, R = 0xb83a2a;
       b.tmap = { 0x9a948a: 'stone', 0xa8a296: 'stone', 0x7a746a: 'stone', 0xe0d4bc: 'plaster', 0x6a4a2a: 'wood', 0x7a5a3a: 'wood' };
       // Hof der Familie Hua: Haus mit geschwungenem Dach, Webstuhl, Pflaumenbaum, Brunnen
-      b.box(-34, 0, -21, 8, 3, 5, 0xe0d4bc, { solid: 1 }); const rf = b.cone(-34, 3, -21, 1, 1.8, 0x2a2a30, { lo: 1 }); rf.rotation.y = Math.PI / 4; rf.scale.set(6.6, 1.8, 4.4);
-      for (const s of [-1, 1]) { const tip = b.cone(-34 + s * 4.4, 3.1, -18.4, .15, .6, 0x2a2a30); tip.rotation.z = -s * 1; } b.box(-34, 0, -18.45, 1.2, 2, .08, R, { cast: false });
-      for (const s of [-1, 1]) b.box(-28 + s * 1, 0, -14, .15, 1.8, 1.6, 0x6a4a2a); b.box(-28, 1.4, -14, 2.2, .12, 1.4, 0x6a4a2a); b.box(-28, .9, -14, 1.6, .5, .05, 0xe0e0f0, { cast: false }); b.addCol(-28, -14, 1.1);
-      K.tree(-38, -8, 1, 0x4a3a2a, 0xf0a0c0, { n: 3 }); b.cyl(-26, 0, -9, .9, .8, 0x7a746a, { solid: 1 }); b.box(-26, .8, -9, 2.1, .1, .1, 0x6a4a2a);
-      for (const z of [-24, -8]) K.fence(-41, z, -24, z, 0x7a5a3a);
+      b.teil('huahaus', -34, -21, {}, () => { b.box(-34, 0, -21, 8, 3, 5, 0xe0d4bc, { solid: 1 }); const rf = b.cone(-34, 3, -21, 1, 1.8, 0x2a2a30, { lo: 1 }); rf.rotation.y = Math.PI / 4; rf.scale.set(6.6, 1.8, 4.4);
+      for (const s of [-1, 1]) { const tip = b.cone(-34 + s * 4.4, 3.1, -18.4, .15, .6, 0x2a2a30); tip.rotation.z = -s * 1; } b.box(-34, 0, -18.45, 1.2, 2, .08, R, { cast: false }); });
+      b.teil('webstuhl', -28, -14, {}, () => { for (const s of [-1, 1]) b.box(-28 + s * 1, 0, -14, .15, 1.8, 1.6, 0x6a4a2a); b.box(-28, 1.4, -14, 2.2, .12, 1.4, 0x6a4a2a); b.box(-28, .9, -14, 1.6, .5, .05, 0xe0e0f0, { cast: false }); }); b.addCol(-28, -14, 1.1);
+      b.teil('pflaume', -38, -8, {}, () => K.tree(-38, -8, 1, 0x4a3a2a, 0xf0a0c0, { n: 3 })); b.teil('ziehbrunnen', -26, -9, {}, () => { b.cyl(-26, 0, -9, .9, .8, 0x7a746a, { solid: 1 }); b.box(-26, .8, -9, 2.1, .1, .1, 0x6a4a2a); });
+      b.reihe('zaun', 2.4, [[-41, -24, -24, -24], [-41, -8, -24, -8]], q => K.fence(q[0], q[1], q[2], q[3], 0x7a5a3a));
       // Die vier Märkte: Stände nach Ost, West, Süd und Nord, Laternenmast in der Mitte
-      b.cyl(14, 0, -28, .15, 5, 0x3a2a1a, { lo: 1, solid: 1 }); for (let i = 0; i < 4; i++) { const a = i * 1.57; b.sph(14 + Math.cos(a) * .9, 4.2, -28 + Math.sin(a) * .9, .32, .42, .32, 0xe84a2a, { mat: { e: 0xc02a10, ei: 1.4 } }); }
+      b.teil('laternenbaum', 14, -28, {}, () => { b.cyl(14, 0, -28, .15, 5, 0x3a2a1a, { lo: 1, solid: 1 }); for (let i = 0; i < 4; i++) { const a = i * 1.57; b.sph(14 + Math.cos(a) * .9, 4.2, -28 + Math.sin(a) * .9, .32, .42, .32, 0xe84a2a, { mat: { e: 0xc02a10, ei: 1.4 } }); } });
       K.stall(31, -28, R, Math.PI / 2, 0xc8a070); K.stall(-3, -28, 0x3a6ac8, -Math.PI / 2, 0x8a5a3a); K.stall(14, -12, 0xd8b040, 0, 0x6a4a2a); K.stall(14, -44, 0x4a8a4a, Math.PI, 0x3a2a1a);
       // Heerlager: Zelte, Banner, Trommel
-      for (const [x, z] of [[42, -52], [41, -63], [30, -61]]) { b.box(x, 0, z, 3.6, 1.6, 3, 0xd8ccb0, { solid: 1 }); const tr = b.cone(x, 1.6, z, 1, 1.4, 0xc8bca0, { lo: 1 }); tr.rotation.y = Math.PI / 4; tr.scale.set(2.9, 1.4, 2.5); }
-      for (const [x, z] of [[28, -48], [44, -46], [46, -58]]) { b.cyl(x, 0, z, .07, 4.4, 0x3a2a1a, { lo: 1, solid: 1 }); const f = b.box(x + .55, 3.4, z, 1, 1.8, .04, R, { cast: false }); A.sway(f, x); }
-      b.cyl(38, .5, -48, .8, 1, 0x8a2a1a, { solid: 1 }); b.cyl(38, 1.5, -48, .82, .06, 0xe8d8c0, { cast: false });
+      b.viele('heerzelt', [[42, -52, 1, -.5], [41, -63, 1, -.3], [30, -61, 1, .3]], (x, z) => { b.box(x, 0, z, 3.6, 1.6, 3, 0xd8ccb0, { solid: 1 }); const tr = b.cone(x, 1.6, z, 1, 1.4, 0xc8bca0, { lo: 1 }); tr.rotation.y = Math.PI / 4; tr.scale.set(2.9, 1.4, 2.5); });
+      b.viele('heerfahne', [[28, -48], [44, -46], [46, -58]], (x, z) => { b.cyl(x, 0, z, .07, 4.4, 0x3a2a1a, { lo: 1, solid: 1 }); const f = b.box(x + .55, 3.4, z, 1, 1.8, .04, R, { cast: false }); A.sway(f, x); });
+      b.teil('trommel', 38, -48, {}, () => { b.cyl(38, .5, -48, .8, 1, 0x8a2a1a, { solid: 1 }); b.cyl(38, 1.5, -48, .82, .06, 0xe8d8c0, { cast: false }); });
       // Große Mauer mit Torturm (rotes Dach) und Wachtürmen
-      const Z = -87; K.wall(-62, Z, -6, Z, 7, 4, S, { cren: 1, walk: 1 }); K.wall(6, Z, 62, Z, 7, 4, S, { cren: 1, walk: 1 });
-      b.box(0, 0, Z, 12, 10, 6, 0xa8a296, { solid: 1 }); b.box(0, 0, Z + 3.05, 3.6, 5, .1, 0x2a2420, { cast: false }); b.box(0, 10, Z, 8, 3, 4.6, R);
-      const gr = b.cone(0, 13, Z, 1, 2.6, 0x2a2a30, { lo: 1 }); gr.rotation.y = Math.PI / 4; gr.scale.set(7.4, 2.6, 5.2); for (const s of [-1, 1]) { const tip = b.cone(s * 5.2, 13.1, Z + 2.4, .15, .7, 0x2a2a30); tip.rotation.z = -s; }
-      for (const x of [-30, 30]) { b.box(x, 0, Z, 6.4, 11, 6.4, S, { solid: 1 }); b.box(x, 11, Z, 7, .8, 7, 0x7a746a); }
-      for (const x of [-3.4, 3.4]) { b.cyl(x, 0, Z + 4.4, .08, 4.4, 0x5a4030, { lo: 1, solid: 1 }); const f = b.box(x + .5, 3, Z + 4.4, .9, 1.7, .04, R, { cast: false }); A.sway(f, x); }
+      const Z = -87; b.reihe('mauerzug', 4, [[-62, Z, -6, Z], [6, Z, 62, Z]], q => K.wall(q[0], q[1], q[2], q[3], 7, 4, S, { cren: 1, walk: 1 }));
+      b.teil('torturm', 0, Z, {}, () => { b.box(0, 0, Z, 12, 10, 6, 0xa8a296, { solid: 1 }); b.box(0, 0, Z + 3.05, 3.6, 5, .1, 0x2a2420, { cast: false }); b.box(0, 10, Z, 8, 3, 4.6, R);
+      const gr = b.cone(0, 13, Z, 1, 2.6, 0x2a2a30, { lo: 1 }); gr.rotation.y = Math.PI / 4; gr.scale.set(7.4, 2.6, 5.2); for (const s of [-1, 1]) { const tip = b.cone(s * 5.2, 13.1, Z + 2.4, .15, .7, 0x2a2a30); tip.rotation.z = -s; } });
+      b.viele('wehrturm', [[-30, Z], [30, Z]], x => { b.box(x, 0, Z, 6.4, 11, 6.4, S, { solid: 1 }); b.box(x, 11, Z, 7, .8, 7, 0x7a746a); });
+      b.viele('heerfahne', [[-3.4, Z + 4.4], [3.4, Z + 4.4]], x => { b.cyl(x, 0, Z + 4.4, .08, 4.4, 0x5a4030, { lo: 1, solid: 1 }); const f = b.box(x + .5, 3, Z + 4.4, .9, 1.7, .04, R, { cast: false }); A.sway(f, x); });
       const roof = (x, z, w, d, y, col) => { const r = b.cone(x, y, z, 1, 1.8, col || 0x2a2a30, { lo: 1 }); r.rotation.y = Math.PI / 4; r.scale.set(w * .82, 1.8, d * .82); for (const s of [-1, 1]) { const tip = b.cone(x + s * w * .55, y + .1, z + d * .4, .15, .6, col || 0x2a2a30); tip.rotation.z = -s; } };
       // Gelber Fluss: Lagerfeuer, Zelte am Ufer, Bogenbrücke aus Stein
-      A.fire(-40, 12, 1); for (const [x, z] of [[-46, 6], [-34, 4]]) { b.box(x, 0, z, 3, 1.4, 2.6, 0xd8ccb0, { solid: 1 }); roof(x, z, 3.4, 3, 1.4, 0xc8bca0); }
+      A.fire(-40, 12, 1); b.viele('heerzelt', [[-46, 6, .85, .9], [-34, 4, .85, -.6]], (x, z) => { b.box(x, 0, z, 3, 1.4, 2.6, 0xd8ccb0, { solid: 1 }); roof(x, z, 3.4, 3, 1.4, 0xc8bca0); });
       for (const [x, z, r] of [[-50, 20, .4], [-46, 22, 2.2], [-30, 18, -1]]) { const h = A.creature('reiter', [0x8a5a3a, 0xe8e0d0, 0x3a2a1a][Math.abs(x) % 3], .75); h.children[0] && h.traverse(c => { if (c.isMesh && c.position.y > 1.5) c.visible = false; }); h.position.set(x, b.h(x, z), z); h.rotation.y = r; b.addCol(x, z, .9); }
       // Turm der Nachtwache: hoher Wachturm mit Dach, Gong-Gestell
-      b.box(78, 0, -44, 6, 12, 6, 0x9a948a, { solid: 1, tex: 'stone' }); b.box(78, 12, -44, 7, .6, 7, 0x7a746a); for (const [dx, dz] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) b.box(78 + dx, 12.6, -44 + dz, .4, 2.4, .4, R); roof(78, -44, 7.6, 7.6, 15, 0x2a2a30);
-      for (let i = 0; i < 4; i++) b.box(78 + (i % 2 ? 2.2 : -2.2), 13.4, -44, .5, .5, .5, 0xe84a2a, { mat: { e: 0xc02a10, ei: 1.4 }, cast: false });
+      b.teil('nachtwache', 78, -44, {}, () => { b.box(78, 0, -44, 6, 12, 6, 0x9a948a, { solid: 1, tex: 'stone' }); b.box(78, 12, -44, 7, .6, 7, 0x7a746a); for (const [dx, dz] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) b.box(78 + dx, 12.6, -44 + dz, .4, 2.4, .4, R); roof(78, -44, 7.6, 7.6, 15, 0x2a2a30);
+      for (let i = 0; i < 4; i++) b.box(78 + (i % 2 ? 2.2 : -2.2), 13.4, -44, .5, .5, .5, 0xe84a2a, { mat: { e: 0xc02a10, ei: 1.4 }, cast: false }); });
       // Schwarze Berge jenseits der Mauer: dunkle Felsen, Reiterlager mit Feuern
       K.cliff([[-98, -86, 8, 14], [-100, -112, 9, 16], [-70, -116, 7, 12], [-102, -98, 6, 10], [-66, -104, 5, 8]], 0x2a2a30);
-      for (const [x, z] of [[-86, -94], [-78, -106]]) { K.tent(x, z, 2.2, 2.6, 0x3a2e24, { flag: 0x1a1410 }); } A.fire(-82, -100, 1.2);
+      b.viele('heerzelt', [[-86, -94, 1, 1.4], [-78, -106, 1, .2]], (x, z) => K.tent(x, z, 2.2, 2.6, 0x3a2e24, { flag: 0x1a1410 })); A.fire(-82, -100, 1.2);
       // Halle des Lichts: Kaiserhalle auf Terrasse, rote Säulen, goldene Dachkante
-      b.box(72, 0, 12, 16, 1.2, 12, 0xd8d0c0, { solid: 1, tex: 'marble' }); b.box(72, 1.2, 9, 12, 5, 6, 0xe0d4bc, { solid: 1 });
+      b.teil('halle', 72, 12, {}, () => { b.box(72, 0, 12, 16, 1.2, 12, 0xd8d0c0, { solid: 1, tex: 'marble' }); b.box(72, 1.2, 9, 12, 5, 6, 0xe0d4bc, { solid: 1 });
       for (let i = 0; i < 6; i++) b.cyl(66.5 + i * 2.2, 1.2, 13, .28, 4.6, R, { solid: 1 }); roof(72, 9, 14, 9, 6.2, 0x2a2a30); b.box(72, 6.1, 13.4, 14, .25, .25, 0xd8b040, { mat: { m: .9, r: .3 } });
       for (const x of [64, 80]) { b.box(x, 1.2, 16, 1, 1.2, 1, 0x9a948a); b.sph(x, 2.8, 16, .55, .5, .55, 0x9a948a); }
-      for (let i = 0; i < 6; i++) { const l = b.sph(66 + i * 2.4, 4.6, 16, .3, .4, .3, 0xe84a2a, { mat: { e: 0xc02a10, ei: 1.6 }, cast: false }); A.bob(l, .08, 1 + i * .1); }
+      for (let i = 0; i < 6; i++) { const l = b.sph(66 + i * 2.4, 4.6, 16, .3, .4, .3, 0xe84a2a, { mat: { e: 0xc02a10, ei: 1.6 }, cast: false }); A.bob(l, .08, 1 + i * .1); } });
       // Karawanenrast: Kamel, Wasserstelle, Lasten
-      { const C2 = 0xc8a070; b.sph(40, 1.9, 52, 1.5, .8, .7, C2); for (const dx of [-.5, .55]) b.sph(40 + dx, 2.6, 52, .5, .6, .5, C2); b.cyl(41.5, 2, 52, .2, 1.2, C2); b.sph(41.9, 3.2, 52, .45, .28, .26, C2); b.sph(41.65, 3.25, 52, .12, .2, .1, C2);
-        for (const [dx, dz] of [[-.9, -.4], [-.9, .4], [.9, -.4], [.9, .4]]) b.cyl(40 + dx, 0, 52 + dz, .13, 1.6, C2); b.box(40, 2.3, 52, 1.6, .2, 1.5, 0x8a2a1a, { cast: false }); b.addCol(40, 52, 1.6); }
+      b.teil('kamel', 40, 52, {}, () => { const C2 = 0xc8a070; b.sph(40, 1.9, 52, 1.5, .8, .7, C2); for (const dx of [-.5, .55]) b.sph(40 + dx, 2.6, 52, .5, .6, .5, C2); b.cyl(41.5, 2, 52, .2, 1.2, C2); b.sph(41.9, 3.2, 52, .45, .28, .26, C2); b.sph(41.65, 3.25, 52, .12, .2, .1, C2);
+        for (const [dx, dz] of [[-.9, -.4], [-.9, .4], [.9, -.4], [.9, .4]]) b.cyl(40 + dx, 0, 52 + dz, .13, 1.6, C2); b.box(40, 2.3, 52, 1.6, .2, 1.5, 0x8a2a1a, { cast: false }); b.addCol(40, 52, 1.6); });
       K.water(46, 46, 2.6, 0x5a8a9a); for (let i = 0; i < 5; i++) b.box(34 + (i % 3) * 1.4, 0, 54 + (i > 2 ? 1.4 : 0), 1.1, .8, .8, [0x8a5a3a, 0xc8a070, 0x6a4a2a][i % 3], { tex: 'wood' }); K.lamp(36, 48, 0xff6a3a);
     },
     nimmerland(b, w, A) {
       const K = kit(b), WD = 0x6a4a2a, DK = 0x2a1e14, h = (x, z) => b.h(x, z);
       b.tmap = { 0x6a4a2a: 'wood', 0x5a3a22: 'wood', 0x8a6a4a: 'wood', 0x7a7470: 'rock', 0xe8dcc0: 'plaster' };
       // Haus unter der Erde: sieben hohle Bäume um den Hängebaum, Peters Hut als Schornstein
-      for (let i = 0; i < 7; i++) { const a = i * .9 + .3, x = -24 + Math.cos(a) * 8, z = -58 + Math.sin(a) * 8; K.tree(x, z, 1.25, 0x5a3a22, 0x3a7a3a, { n: 4 }); b.ico(x + Math.cos(a) * .45, .9, z + Math.sin(a) * .45, .3, .55, .1, DK, { cast: false }); }
-      b.cyl(-24, 0, -58, 1.3, 4.2, 0x5a3a22, { solid: 1, tex: 'bark' }); for (let i = 0; i < 5; i++) b.ico(-24 + Math.cos(i * 1.3) * 2.2, 5 + (i % 2), -58 + Math.sin(i * 1.3) * 2.2, 2.4, 1.8, 2.4, 0x2a6a2a);
-      b.cyl(-19, 0, -54, .26, .7, 0x2a2a1a, { lo: 1 }); b.cyl(-19, .7, -54, .5, .06, 0x3a7a3a, { lo: 1 }); b.box(-18.8, .5, -54, .05, .3, .2, 0xc83a2a, { cast: false }); A.smoke(-19, 1.1, -54);
+      for (let i = 0; i < 7; i++) { const a = i * .9 + .3, x = -24 + Math.cos(a) * 8, z = -58 + Math.sin(a) * 8; b.teil('hohlbaum', x, z, { ry: a + 1.57, s: 1 + (i % 3) * .1 }, () => { K.tree(x, z, 1.25, 0x5a3a22, 0x3a7a3a, { n: 4 }); b.ico(x + Math.cos(a) * .45, .9, z + Math.sin(a) * .45, .3, .55, .1, DK, { cast: false }); }); }
+      b.teil('haengebaum', -24, -58, {}, () => { b.cyl(-24, 0, -58, 1.3, 4.2, 0x5a3a22, { solid: 1, tex: 'bark' }); for (let i = 0; i < 5; i++) b.ico(-24 + Math.cos(i * 1.3) * 2.2, 5 + (i % 2), -58 + Math.sin(i * 1.3) * 2.2, 2.4, 1.8, 2.4, 0x2a6a2a); });
+      b.teil('hutkamin', -19, -54, {}, () => { b.cyl(-19, 0, -54, .26, .7, 0x2a2a1a, { lo: 1 }); b.cyl(-19, .7, -54, .5, .06, 0x3a7a3a, { lo: 1 }); b.box(-18.8, .5, -54, .05, .3, .2, 0xc83a2a, { cast: false }); }); A.smoke(-19, 1.1, -54);
       // Wendys kleines Haus: von den Jungen gebaut, Johns Zylinder als Schornstein, Rosen an der Wand
-      K.house(-6, -30, 5, 4, 2.4, 0xe8dcc0, 0xc85a3a, .2, { beams: 0x8a6a4a }); b.cyl(-5, 3.6, -30.6, .26, .9, 0x1a1a22, { lo: 1 }); b.cyl(-5, 3.6, -30.6, .42, .05, 0x1a1a22, { lo: 1 }); A.smoke(-5, 4.6, -30.6);
-      for (let i = 0; i < 6; i++) b.sph(-8.2 + i * .9, .5 + (i % 2) * .3, -27.8, .22, .22, .16, 0xe03a5a, { cast: false });
+      K.house(-6, -30, 5, 4, 2.4, 0xe8dcc0, 0xc85a3a, .2, { beams: 0x8a6a4a }); if (!b.bau) { b.cyl(-5, 3.6, -30.6, .26, .9, 0x1a1a22, { lo: 1 }); b.cyl(-5, 3.6, -30.6, .42, .05, 0x1a1a22, { lo: 1 }); } A.smoke(-5, 4.6, -30.6);
+      if (!b.bau) for (let i = 0; i < 6; i++) b.sph(-8.2 + i * .9, .5 + (i % 2) * .3, -27.8, .22, .22, .16, 0xe03a5a, { cast: false });
       // Tigerlilies Lager: Zelte, Totempfahl, Lagerfeuer, Trommeln
       for (const [x, z, c] of [[34, -34, 0xd8c8a0], [46, -36, 0xc8b890], [52, -24, 0xd8c8a0], [36, -18, 0xc8b890], [48, -14, 0xd0c098]]) K.tent(x, z, 2.2, 3.6, c, { flag: 0xc83a2a });
-      for (let i = 0; i < 4; i++) b.box(42, i * 1.1, -28, .9, 1.1, .9, [0xc83a2a, 0x2a6ac8, 0xe8c040, 0x3a8a3a][i], { tex: 'wood', solid: i === 0 }); for (const s of [-1, 1]) b.box(42 + s * .9, 3.4, -28, 1, .2, .4, 0xc83a2a);
-      A.fire(42, -22, 1.1); for (let i = 0; i < 3; i++) b.cyl(38 + i * 2.5, 0, -40, .45, .8, 0x8a5a3a, { tex: 'wood' });
+      b.teil('totem', 42, -28, {}, () => { for (let i = 0; i < 4; i++) b.box(42, i * 1.1, -28, .9, 1.1, .9, [0xc83a2a, 0x2a6ac8, 0xe8c040, 0x3a8a3a][i], { tex: 'wood', solid: i === 0 }); for (const s of [-1, 1]) b.box(42 + s * .9, 3.4, -28, 1, .2, .4, 0xc83a2a); });
+      A.fire(42, -22, 1.1); b.viele('trommel', [[38, -40], [40.5, -40, 1.2], [43, -40, .9]], (x, z) => b.cyl(x, 0, z, .45, .8, 0x8a5a3a, { tex: 'wood' }));
       // Nixenlagune mit dem Strafenfelsen
-      b.ico(-50, .2, -14, 2.2, 2.6, 1.8, 0x7a7470, { solid: 1, tex: 'rock' }); for (const [x, z] of [[-58, -8], [-42, -22], [-56, -22]]) b.ico(x, 0, z, 1.1, .8, 1, 0x7a7470, { tex: 'rock' });
-      for (const [x, z, c] of [[-58, -8, 0x3ac8a0], [-42, -22, 0x8a6ae0]]) { b.sph(x, .9, z, .28, .4, .24, 0xf0d0c0, { cast: false }); b.cone(x, .2, z + .1, .32, .7, c, { lo: 1 }); b.glow(c, 2.6, x, 1, z, .6); }
+      b.teil('strafenfels', -50, -14, { ry: .4 }, () => b.ico(-50, .2, -14, 2.2, 2.6, 1.8, 0x7a7470, { solid: 1, tex: 'rock' })); b.viele('nixenfels', [[-58, -8, 1, .5], [-42, -22, 1, 2], [-56, -22, 1.1, 4]], (x, z) => b.ico(x, 0, z, 1.1, .8, 1, 0x7a7470, { tex: 'rock' }));
+      for (const [x, z, c] of [[-58, -8, 0x3ac8a0], [-42, -22, 0x8a6ae0]]) { b.teil('nixe', x, z, { y: .45, ry: x, mat: K => ({ plane: K.std(c, { roughness: .35, metalness: .3 }) }) }, () => { b.sph(x, .9, z, .28, .4, .24, 0xf0d0c0, { cast: false }); b.cone(x, .2, z + .1, .32, .7, c, { lo: 1 }); }); b.glow(c, 2.6, x, 1, z, .6); }
       // Feenhain: Pilzring, schwebende Feenlichter, Glöckchens Laterne
-      for (let i = 0; i < 12; i++) { const a = i * .5236, x = -72 + Math.cos(a) * 6, z = -66 + Math.sin(a) * 6; b.cyl(x, 0, z, .14, .6, 0xf0e8d8, { lo: 1 }); b.cone(x, .6, z, .45, .35, [0xe83a5a, 0xf0c040, 0x8a6ae0][i % 3], { lo: 1 }); }
+      for (let i = 0; i < 12; i++) { const a = i * .5236, x = -72 + Math.cos(a) * 6, z = -66 + Math.sin(a) * 6, c = [0xe83a5a, 0xf0a020, 0x7a4ad0][i % 3]; b.teil('feenpilz', x, z, { ry: a, s: .9 + (i % 4) * .15, mat: K => ({ pilzhut: K.std(c, { roughness: .6, emissive: c, emissiveIntensity: .12 }) }) }, () => { b.cyl(x, 0, z, .14, .6, 0xf0e8d8, { lo: 1 }); b.cone(x, .6, z, .45, .35, c, { lo: 1 }); }); }
       for (let i = 0; i < 9; i++) { const f = b.sph(-72 + Math.cos(i * 2.1) * 3.5, 1.4 + (i % 3) * .6, -66 + Math.sin(i * 2.1) * 3.5, .09, .09, .09, 0xfff0a0, { mat: { e: 0xffe060, ei: 3 }, cast: false }); A.bob(f, .35, 1.2 + i * .1); }
-      b.glow(0xffe8a0, 6, -72, 1.6, -66, .8); b.cyl(-70, 0, -60, .06, 1.6, 0x3a2a1a, { lo: 1 }); b.sph(-70, 1.7, -60, .16, .2, .16, 0xfff0a0, { mat: { e: 0xffe060, ei: 2.6 }, cast: false });
+      b.glow(0xffe8a0, 6, -72, 1.6, -66, .8); b.teil('feenlaterne', -70, -60, {}, () => { b.cyl(-70, 0, -60, .06, 1.6, 0x3a2a1a, { lo: 1 }); b.sph(-70, 1.7, -60, .16, .2, .16, 0xfff0a0, { mat: { e: 0xffe060, ei: 2.6 }, cast: false }); });
       // Nest des Nimmervogels: schwimmendes Nest mit Vogel
-      b.tor(74, .45, -58, 2.4, 0x8a6a3a, { rx: Math.PI / 2, d: 1.4 }); b.cyl(74, 0, -58, 2.2, .3, 0x6a4a2a, { solid: 1 }); A.creature('vogel', 0xe8d8b0, 1.5).position.set(74, .8, -58);
+      b.teil('nest', 74, -58, {}, () => { b.tor(74, .45, -58, 2.4, 0x8a6a3a, { rx: Math.PI / 2, d: 1.4 }); b.cyl(74, 0, -58, 2.2, .3, 0x6a4a2a, { solid: 1 }); }); A.creature('vogel', 0xe8d8b0, 1.5).position.set(74, .8, -58);
       // Krokodilsumpf: Schilf und ein alter Wecker im Schlamm
-      for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 6 + (i % 4); b.cyl(-60 + Math.cos(a) * r, 0, 16 + Math.sin(a) * r, .04, 1.4 + (i % 3) * .4, 0x5a7a3a, { lo: 1, cast: false }); }
-      b.cyl(-54, .1, 22, .4, .14, 0xd8b040, { mat: { m: .9, r: .3 } }); b.glow(0xffd060, 2, -54, .4, 22, .5);
+      b.viele('schilf', Array.from({ length: 26 }, (_, i) => [-60 + Math.cos(i * 2.4) * (6 + (i % 4)), 16 + Math.sin(i * 2.4) * (6 + (i % 4)), .9 + (i % 3) * .15, i]), (x, z, i) => b.cyl(x, 0, z, .04, 1.4 + (i % 3) * .4, 0x5a7a3a, { lo: 1, cast: false }));
+      b.teil('wecker', -54, 22, { ry: .4, s: 1.3 }, () => b.cyl(-54, .1, 22, .4, .14, 0xd8b040, { mat: { m: .9, r: .3 } })); b.glow(0xffd060, 2, -54, .4, 22, .5);
       // Kidds Bucht: die Jolly Roger vor Anker (Rumpf begehbar, Masten, Segel, Totenkopfflagge)
       const sx = 30, sz = -94, sy = Math.max(-.4, h(sx, sz)) + .2;
-      b.box(sx, sy, sz, 6, 2.2, 15, 0x3a2a1a, { solid: 1, tex: 'wood' }); b.box(sx, sy + 2.2, sz - 5.2, 6, 1.6, 4.6, 0x4a3420, { solid: 1, tex: 'wood' }); b.box(sx, sy, sz + 7.4, 4.2, 2.2, 4.2, 0x3a2a1a, { ry: Math.PI / 4, tex: 'wood' }); b.box(sx, sy + 1.6, sz + 10.2, .25, .25, 3, 0x4a3420);
+      b.teil('schiff', sx, sz, { abs: 1, y: sy }, () => { b.box(sx, sy, sz, 6, 2.2, 15, 0x3a2a1a, { solid: 1, tex: 'wood' }); b.box(sx, sy + 2.2, sz - 5.2, 6, 1.6, 4.6, 0x4a3420, { solid: 1, tex: 'wood' }); b.box(sx, sy, sz + 7.4, 4.2, 2.2, 4.2, 0x3a2a1a, { ry: Math.PI / 4, tex: 'wood' }); b.box(sx, sy + 1.6, sz + 10.2, .25, .25, 3, 0x4a3420);
       for (const s of [-1, 1]) b.box(sx + s * 2.9, sy + 2.2, sz + 1, .2, .7, 10, 0x2a1e14);
       for (const [dz, ht] of [[3, 11], [-2, 13]]) { b.cyl(sx, sy + 2.2, sz + dz, .22, ht, 0x4a3420, { lo: 1 }); for (let k = 0; k < 2; k++) { const sl = b.box(sx, sy + 5 + k * 4, sz + dz, 5 - k * 1.2, 3, .08, 0x1a1a22, { cast: false }); A.sway(sl, dz + k); } }
       b.box(sx, sy + 16, sz - 2, 1.4, .9, .05, 0x0a0a0a, { cast: false }); b.sph(sx, sy + 16.1, sz - 1.97, .22, .22, .02, 0xf0f0e8, { cast: false });
-      b.box(sx, sy + 3.8, sz - 6.8, .2, 1, .2, 0x2a1e14); b.tor(sx, sy + 4.6, sz - 6.8, .5, 0x6a4a2a, { d: .1 }); b.glow(0xffb060, 4, sx + 2, sy + 4, sz - 4, .6);
+      b.box(sx, sy + 3.8, sz - 6.8, .2, 1, .2, 0x2a1e14); b.tor(sx, sy + 4.6, sz - 6.8, .5, 0x6a4a2a, { d: .1 }); }); b.glow(0xffb060, 4, sx + 2, sy + 4, sz - 4, .6);
       // Totenschädelfelsen am Rand der Bucht
-      b.sph(62, 3, -100, 4, 3.6, 3.4, 0xd8d0c0, { solid: 1, tex: 'rock' }); for (const s of [-1, 1]) b.sph(62 + s * 1.4, 3.6, -96.8, .9, 1, .4, 0x14100c, { cast: false }); b.box(62, 1.6, -96.9, 1.6, .5, .3, 0x14100c, { cast: false });
+      b.teil('schaedelfels', 62, -100, {}, () => { b.sph(62, 3, -100, 4, 3.6, 3.4, 0xd8d0c0, { solid: 1, tex: 'rock' }); for (const s of [-1, 1]) b.sph(62 + s * 1.4, 3.6, -96.8, .9, 1, .4, 0x14100c, { cast: false }); b.box(62, 1.6, -96.9, 1.6, .5, .3, 0x14100c, { cast: false }); });
       // Zweiter Stern rechts: ein heller Stern über der Insel
       const st = b.oct(26, 46, -150, 2.2, 2.2, 2.2, 0xfff4d0, { mat: { e: 0xfff0b0, ei: 3 } }); b.glow(0xfff0c0, 22, 26, 46, -150, .9); A.spin(st, .3);
     },
@@ -351,33 +352,33 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       const K = kit(b), HD = 0x2a6a2a, RD = 0xd82a3a, WT = 0xf4f0e6;
       b.tmap = { 0x6a4a2a: 'wood', 0x5a3a22: 'wood', 0xe8dcc0: 'plaster', 0x7a7470: 'rock' };
       // Kaninchenbau unter einem alten Baum
-      K.tree(2, -8, 1.6, 0x5a3a22, 0x3a7a3a, { n: 5 }); b.ico(2, .1, -4.6, 1.6, 1.1, 1.2, 0x14100c, { cast: false }); b.ico(2, .2, -4.2, 2.2, .6, 1.6, 0x6a4a2a, { cast: false });
+      b.teil('kaninchenbau', 2, -8, {}, () => { K.tree(2, -8, 1.6, 0x5a3a22, 0x3a7a3a, { n: 5 }); b.ico(2, .1, -4.6, 1.6, 1.1, 1.2, 0x14100c, { cast: false }); b.ico(2, .2, -4.2, 2.2, .6, 1.6, 0x6a4a2a, { cast: false }); });
       // Verrückte Teegesellschaft: langer Tisch, Stühle, Teekannen, Tassen, der große Sessel
-      b.box(-34, 0, -30, 12, .9, 2.2, 0xf4f0e6, { solid: 1 }); b.box(-34, .9, -30, 12.2, .06, 2.4, 0xe8e0f0, { cast: false });
+      b.teil('teetafel', -34, -30, {}, () => { b.box(-34, 0, -30, 12, .9, 2.2, 0xf4f0e6, { solid: 1 }); b.box(-34, .9, -30, 12.2, .06, 2.4, 0xe8e0f0, { cast: false });
       for (let i = 0; i < 9; i++) { const x = -39.5 + i * 1.35; b.box(x, 0, -31.8 - (i % 2) * .2, .6, .55, .6, [0xc83a5a, 0x3a8a5a, 0x5a5ac8][i % 3]); b.box(x, .55, -32.1, .6, .9, .1, [0xc83a5a, 0x3a8a5a, 0x5a5ac8][i % 3]); }
       for (let i = 0; i < 7; i++) { const x = -39 + i * 1.7; b.cyl(x, .95, -30, .14, .12, WT, { mat: { r: .3 } }); if (i % 3 === 0) { b.sph(x + .6, 1.15, -29.6, .3, .26, .3, [0xe8c040, 0x5ac8c8, 0xd8a0e0][i % 3], { mat: { r: .3 } }); b.cone(x + .95, 1.2, -29.6, .06, .3, 0xe8c040, { lo: 1 }); } }
-      b.box(-26, 0, -30, 1.4, 1.2, 1.4, 0x8a2a4a); b.box(-26, 1.2, -30.6, 1.4, 1.6, .25, 0x8a2a4a); b.cyl(-34, 2.2, -27, .4, .5, 0x2a2a2a, { lo: 1 }); b.cyl(-34, 2.2, -27, .65, .05, 0x2a2a2a, { lo: 1 });
+      }); b.teil('sessel', -26, -30, { ry: -1.3 }, () => { b.box(-26, 0, -30, 1.4, 1.2, 1.4, 0x8a2a4a); b.box(-26, 1.2, -30.6, 1.4, 1.6, .25, 0x8a2a4a); b.cyl(-34, 2.2, -27, .4, .5, 0x2a2a2a, { lo: 1 }); b.cyl(-34, 2.2, -27, .65, .05, 0x2a2a2a, { lo: 1 }); });
       K.lamp(-42, -24, 0xffd8a0); K.lamp(-26, -24, 0xffd8a0);
       // Pilz der Raupe und weitere Riesenpilze
-      for (const [x, z, s, c] of [[30, -26, 2.2, 0x8a6ae0], [38, -18, 1.4, 0xe83a5a], [22, -34, 1.2, 0xf0c040], [40, -32, 1.6, 0x5ac8a0], [-14, -46, 1.5, 0xe83a5a], [48, -46, 1.8, 0x8a6ae0]]) { b.cyl(x, 0, z, .45 * s, 2.2 * s, 0xf0e8d8, { solid: 1 }); b.sph(x, 2.2 * s, z, 1.8 * s, .7 * s, 1.8 * s, c, { mat: { r: .6 } }); for (let i = 0; i < 5; i++) b.sph(x + Math.cos(i * 1.3) * s, 2.55 * s, z + Math.sin(i * 1.3) * s, .25 * s, .12 * s, .25 * s, WT, { cast: false }); }
+      for (const [x, z, s, c] of [[30, -26, 2.2, 0x8a6ae0], [38, -18, 1.4, 0xe83a5a], [22, -34, 1.2, 0xf0c040], [40, -32, 1.6, 0x5ac8a0], [-14, -46, 1.5, 0xe83a5a], [48, -46, 1.8, 0x8a6ae0]]) b.teil('riesenpilz', x, z, { s, ry: x, mat: K => ({ pilzhut: K.std(dunkler(c), { roughness: .45, emissive: c, emissiveIntensity: .08 }) }) }, () => { b.cyl(x, 0, z, .45 * s, 2.2 * s, 0xf0e8d8, { solid: 1 }); b.sph(x, 2.2 * s, z, 1.8 * s, .7 * s, 1.8 * s, c, { mat: { r: .6 } }); for (let i = 0; i < 5; i++) b.sph(x + Math.cos(i * 1.3) * s, 2.55 * s, z + Math.sin(i * 1.3) * s, .25 * s, .12 * s, .25 * s, WT, { cast: false }); });
       b.cyl(31, 4.9, -26, .04, .6, 0x8a6a4a, { lo: 1 }); A.smoke(31, 5.6, -26);
       // Haus der Herzogin mit Pfefferrauch
       K.house(-62, -66, 7, 5.4, 3.2, 0xe8dcc0, 0x6a4a8a, .4, { beams: 0x5a3a22, chimney: 1 }); A.smoke(-60, 6, -67); A.smoke(-59, 6.2, -66);
       // Rosengarten: Hecken, Bögen, Brunnen
-      for (const [x0, z0, x1, z1] of [[10, -50, 10, -74], [38, -50, 38, -74], [10, -74, 20, -74], [28, -74, 38, -74]]) { const L = Math.hypot(x1 - x0, z1 - z0), ry = Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2; b.box((x0 + x1) / 2, 0, (z0 + z1) / 2, L, 1.8, 1.2, HD, { ry, solid: 1, tex: 'grass', to: { s: .6 } }); }
-      for (const z of [-56, -66]) b.tor(24, 2, z, 1.8, HD, { d: .5, rx: 0 }); b.cyl(24, 0, -62, 1.6, .6, 0xd8d0c8, { solid: 1, tex: 'marble' }); b.cyl(24, .6, -62, .2, 1.2, 0xd8d0c8); b.sph(24, 1.9, -62, .5, .3, .5, RD, { mat: { e: 0xa01020, ei: .6 } });
+      b.reihe('rosenhecke', 2, [[10, -50, 10, -74], [38, -50, 38, -74], [10, -74, 20, -74], [28, -74, 38, -74]], ([x0, z0, x1, z1]) => { const L = Math.hypot(x1 - x0, z1 - z0), ry = Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2; b.box((x0 + x1) / 2, 0, (z0 + z1) / 2, L, 1.8, 1.2, HD, { ry, solid: 1, tex: 'grass', to: { s: .6 } }); });
+      b.viele('rosenbogen', [[24, -56], [24, -66]], (x, z) => b.tor(24, 2, z, 1.8, HD, { d: .5, rx: 0 })); b.teil('rosenbrunnen', 24, -62, {}, () => { b.cyl(24, 0, -62, 1.6, .6, 0xd8d0c8, { solid: 1, tex: 'marble' }); b.cyl(24, .6, -62, .2, 1.2, 0xd8d0c8); b.sph(24, 1.9, -62, .5, .3, .5, RD, { mat: { e: 0xa01020, ei: .6 } }); });
       // Krocketplatz: Torbögen, Igel-Bälle, Zielstab
-      for (let i = 0; i < 6; i++) { const x = 50 + (i % 3) * 7, z = -74 - (i > 2 ? 10 : 0); b.tor(x, 0, z, .7, WT, { d: .08, rx: 0 }); b.sph(x + 1.2, .25, z + 1, .3, .26, .3, 0x6a5a4a, { mat: { r: 1 } }); }
-      b.cyl(66, 0, -80, .07, 1.4, WT, { lo: 1 }); for (let i = 0; i < 4; i++) b.cyl(66, .3 + i * .28, -80, .09, .08, [RD, 0x2a6ac8, 0xe8c040, 0x2a8a3a][i], { lo: 1 });
+      const KT = Array.from({ length: 6 }, (_, i) => [50 + (i % 3) * 7, -74 - (i > 2 ? 10 : 0)]); b.viele('krockettor', KT, (x, z) => b.tor(x, 0, z, .7, WT, { d: .08, rx: 0 })); b.viele('igel', KT.map(([x, z], i) => [x + 1.2, z + 1, 1, i * 2]), (x, z) => b.sph(x, .25, z, .3, .26, .3, 0x6a5a4a, { mat: { r: 1 } }));
+      b.teil('zielstab', 66, -80, {}, () => { b.cyl(66, 0, -80, .07, 1.4, WT, { lo: 1 }); for (let i = 0; i < 4; i++) b.cyl(66, .3 + i * .28, -80, .09, .08, [RD, 0x2a6ac8, 0xe8c040, 0x2a8a3a][i], { lo: 1 }); });
       // Hinter den Spiegeln: Schachbrett mit Riesenfiguren und Spiegelrahmen
-      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) b.box(-40 + i * 2.6, 0, -102 + j * 2.6, 2.6, .06, 2.6, (i + j) % 2 ? 0xf0ece0 : 0x2a2a30, { cast: false, mat: { r: .3 } });
-      for (const [x, z, c, k] of [[-37.4, -99.4, 0xf0ece0, 'k'], [-22, -86, 0x2a2a30, 'q'], [-32, -94, 0xc82a2a, 'k'], [-27, -99, 0xf0ece0, 'p'], [-35, -89, 0x2a2a30, 'p']]) { b.cyl(x, 0, z, .8, .5, c, { solid: 1 }); b.cyl(x, .5, z, .45, k === 'p' ? 1 : 2.2, c); b.sph(x, k === 'p' ? 1.7 : 2.9, z, .45, .45, .45, c); if (k !== 'p') b.cone(x, 3.2, z, .3, .5, c, { lo: 1 }); }
-      b.box(-44, 0, -84, 3, 4.4, .3, 0xd8b040, { solid: 1, mat: { m: .9, r: .3 } }); b.box(-44, .3, -83.82, 2.4, 3.8, .04, 0xd8e8ff, { cast: false, mat: { m: 1, r: .05 } }); b.glow(0xd8e8ff, 3, -44, 2.2, -83.5, .5);
+      b.teil('schachbrett', -30.9, -92.9, {}, () => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) b.box(-40 + i * 2.6, 0, -102 + j * 2.6, 2.6, .06, 2.6, (i + j) % 2 ? 0xf0ece0 : 0x2a2a30, { cast: false, mat: { r: .3 } }); });
+      for (const [x, z, c, k] of [[-37.4, -99.4, 0xf0ece0, 'k'], [-22, -86, 0x2a2a30, 'q'], [-32, -94, 0xc82a2a, 'k'], [-27, -99, 0xf0ece0, 'p'], [-35, -89, 0x2a2a30, 'p']]) b.teil(k === 'k' ? 'koenig' : k === 'q' ? 'dame' : 'bauer', x, z, { y: .05, mat: K => ({ plane: K.std(c === 0xf0ece0 ? 0xc0b8bc : c === 0x2a2a30 ? 0x241c34 : 0xa01020, { roughness: .2 }) }) }, () => { b.cyl(x, 0, z, .8, .5, c, { solid: 1 }); b.cyl(x, .5, z, .45, k === 'p' ? 1 : 2.2, c); b.sph(x, k === 'p' ? 1.7 : 2.9, z, .45, .45, .45, c); if (k !== 'p') b.cone(x, 3.2, z, .3, .5, c, { lo: 1 }); });
+      b.teil('spiegel', -44, -84, {}, () => { b.box(-44, 0, -84, 3, 4.4, .3, 0xd8b040, { solid: 1, mat: { m: .9, r: .3 } }); b.box(-44, .3, -83.82, 2.4, 3.8, .04, 0xd8e8ff, { cast: false, mat: { m: 1, r: .05 } }); }); b.glow(0xd8e8ff, 3, -44, 2.2, -83.5, .5);
       // Das Herzschloss: Kartenhaus-Burg in Rot und Weiß mit Herzen
-      for (const x of [-10, 14]) { K.tower(x, -106, 2.4, 9, WT, RD, 4, { tex: 'plaster' }); b.sph(x - .3, 9.4, -103.5, .5, .5, .25, RD, { cast: false }); b.sph(x + .3, 9.4, -103.5, .5, .5, .25, RD, { cast: false }); }
-      K.wall(-8, -106, 12, -106, 6.5, 2, WT, { cren: 1, tex: 'plaster' }); b.box(2, 0, -104.9, 4, 4.4, .1, RD, { cast: false }); for (let i = 0; i < 5; i++) b.box(-6 + i * 4, 6.6, -104.7, 1.4, 2, .1, i % 2 ? RD : 0x1a1a2a, { cast: false });
+      b.teil('herzschloss', 2, -106, {}, () => { for (const x of [-10, 14]) { K.tower(x, -106, 2.4, 9, WT, RD, 4, { tex: 'plaster' }); b.sph(x - .3, 9.4, -103.5, .5, .5, .25, RD, { cast: false }); b.sph(x + .3, 9.4, -103.5, .5, .5, .25, RD, { cast: false }); }
+      K.wall(-8, -106, 12, -106, 6.5, 2, WT, { cren: 1, tex: 'plaster' }); b.box(2, 0, -104.9, 4, 4.4, .1, RD, { cast: false }); for (let i = 0; i < 5; i++) b.box(-6 + i * 4, 6.6, -104.7, 1.4, 2, .1, i % 2 ? RD : 0x1a1a2a, { cast: false }); });
       // verstreute Riesenkarten im Gras
-      for (let i = 0; i < 10; i++) { const a = i * 2.3, x = Math.cos(a) * (30 + i * 4), z = -40 + Math.sin(a) * 34; const c = b.box(x, 0, z, 1.6, 2.4, .08, WT, { ry: a, cast: false }); c.rotation.z = .25 * Math.sin(i); b.sph(x, 1.25, z, .2, .2, .1, i % 2 ? RD : 0x1a1a2a, { cast: false }); }
+      for (let i = 0; i < 10; i++) { const a = i * 2.3, x = Math.cos(a) * (30 + i * 4), z = -40 + Math.sin(a) * 34; b.teil(i % 2 ? 'karteherz' : 'kartepik', x, z, { ry: a }, () => { const c = b.box(x, 0, z, 1.6, 2.4, .08, WT, { ry: a, cast: false }); c.rotation.z = .25 * Math.sin(i); b.sph(x, 1.25, z, .2, .2, .1, i % 2 ? RD : 0x1a1a2a, { cast: false }); }); }
     },
     pinocchio(b, w, A) {
       const K = kit(b), WD = 0x8a5a3a, h = (x, z) => b.h(x, z);
