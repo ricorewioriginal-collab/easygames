@@ -112,27 +112,27 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       // Ratsfelsen: flacher, mächtiger Felsblock mit Steinkreis
       b.ico(0, .8, -76, 5.6, 1.7, 4.4, 0x8a7a64, { solid: 1, mat: { r: 1 } }); for (let i = 0; i < 9; i++) { const a = i * .62 - 2.5; b.ico(Math.sin(a) * 9, .45, -72 + Math.cos(a) * 8, .8, .7, .8, 0x6a6458, { solid: 1 }); }
       // Kalte Höhlen: Stufentempel, zerfallene Mauern, Kuppeln, Säulen voller Ranken
-      const ST = 0x8a8a78; for (let k = 0; k < 4; k++) b.box(40, k * 2, -74, 12 - k * 3, 2, 12 - k * 3, ST - k * 0x040404, { solid: k === 0, mat: { r: 1 } }); b.sph(40, 8.4, -74, 1.4, 1.6, 1.4, 0x7a7a6a);
-      for (const [x, z, h] of [[22, -56, 4.6], [28, -74, 3.2], [46, -50, 5], [20, -70, 2.4], [50, -64, 4], [36, -48, 3]]) { b.box(x, 0, z, 1.6, h, 1.6, ST, { solid: 1, mat: { r: 1 } }); b.ico(x, h + .2, z, 1.2, .5, 1.2, 0x3a7a2a); if (h > 4) b.sph(x, h + .3, z, 1.2, .9, 1.2, 0x7a7a6a); }
+      const ST = 0x8a8a78; b.teil('tempel', 40, -74, {}, () => { for (let k = 0; k < 4; k++) b.box(40, k * 2, -74, 12 - k * 3, 2, 12 - k * 3, ST - k * 0x040404, { solid: k === 0, mat: { r: 1 } }); b.sph(40, 8.4, -74, 1.4, 1.6, 1.4, 0x7a7a6a); });
+      for (const [x, z, h] of [[22, -56, 4.6], [28, -74, 3.2], [46, -50, 5], [20, -70, 2.4], [50, -64, 4], [36, -48, 3]]) b.teil('saeule', x, z, { s: h / 5, ry: x }, () => { b.box(x, 0, z, 1.6, h, 1.6, ST, { solid: 1, mat: { r: 1 } }); b.ico(x, h + .2, z, 1.2, .5, 1.2, 0x3a7a2a); if (h > 4) b.sph(x, h + .3, z, 1.2, .9, 1.2, 0x7a7a6a); });
       K.wall(18, -64, 26, -66, 3, 1.2, ST); K.wall(48, -56, 48, -46, 3.4, 1.2, ST); K.arch(30, -54, 4, 3.6, ST, .3, .9);
       for (let i = 0; i < 10; i++) { const a = i * .63; b.cyl(26 + Math.cos(a) * 3.2, 0, -50 + Math.sin(a) * 3.2, .55, .5, ST, { cast: false }); }
       K.water(26, -50, 3, 0x3a7a6a, .2);
       // Banyanbaum mit Luftwurzeln
-      b.cyl(-14, 0, -58, 1.4, 6, 0x5a4430, { solid: 1 }); b.ico(-14, 7.5, -58, 6, 2.5, 6, 0x2a6a2a); for (let i = 0; i < 8; i++) b.cyl(-14 + Math.cos(i * .8) * 4.2, 0, -58 + Math.sin(i * .8) * 4.2, .12, 6.6, 0x6a5440, { lo: 1, solid: 1 });
+      b.teil('banyan', -14, -58, {}, () => { b.cyl(-14, 0, -58, 1.4, 6, 0x5a4430, { solid: 1 }); b.ico(-14, 7.5, -58, 6, 2.5, 6, 0x2a6a2a); for (let i = 0; i < 8; i++) b.cyl(-14 + Math.cos(i * .8) * 4.2, 0, -58 - Math.sin(i * .8) * 4.2, .12, 6.6, 0x6a5440, { lo: 1, solid: 1 }); });
       // Menschendorf: Lehmhütten mit Strohdach, Feuerstellen (die Rote Blume), Büffel
-      for (const [x, z] of [[42, -4], [36, -17], [24, -4], [46, -12]]) { b.cyl(x, 0, z, 2.2, 2, 0xb08a5a, { solid: 1 }); b.cone(x, 2, z, 2.9, 2.2, 0xc8b070, {}); b.box(x, 0, z + 2.18, .9, 1.5, .06, 0x3a2a1a, { cast: false }); }
+      for (const [x, z] of [[42, -4], [36, -17], [24, -4], [46, -12]]) b.teil('huette', x, z, { ry: Math.atan2(34 - x, -9 - z) }, () => { b.cyl(x, 0, z, 2.2, 2, 0xb08a5a, { solid: 1 }); b.cone(x, 2, z, 2.9, 2.2, 0xc8b070, {}); b.box(x, 0, z + 2.18, .9, 1.5, .06, 0x3a2a1a, { cast: false }); });
       for (const [x, z] of [[30, -1], [40, -11], [27, -12]]) { for (let i = 0; i < 6; i++) b.ico(x + Math.cos(i) * .8, .15, z + Math.sin(i) * .8, .22, .18, .22, 0x6a6458); A.fire(x, z, .7); }
       for (const [x, z, r] of [[48, -24, .4], [52, -18, 1.6], [44, -28, 2.8]]) { const g = A.creature('eber', 0x3a3a3e, 1.2); g.position.set(x, b.h(x, z), z); g.rotation.y = r; b.addCol(x, z, 1.1); }
       // Friedensfelsen (Wasserfrieden): flacher Fels am Wasserloch, Hathis Ruheplatz
       b.ico(-88, .3, -2, 4.6, 1.6, 3.6, 0x8a7a64, { solid: 1, mat: { r: 1 } }); for (let i = 0; i < 7; i++) b.ico(-80 + Math.cos(i) * 9, .3, -4 + Math.sin(i) * 8, .9, .6, .8, 0x6a6458, { solid: 1 });
       // Bienenfelsen: zerklüftete Felsen voller Waben, summende Lichtpunkte
       K.cliff([[-82, -96, 4, 7], [-70, -100, 4.6, 8], [-62, -92, 3.4, 6], [-84, -84, 3, 5]], 0x7a6a58);
-      for (let i = 0; i < 16; i++) { const x = -74 + Math.cos(i * .9) * (6 + i % 3), z = -94 + Math.sin(i * .9) * 4; b.sph(x, 2 + (i % 4) * .9, z, .5, .7, .4, 0xd8a030, { mat: { e: 0x8a5a10, ei: .8 }, cast: false }); }
+      for (let i = 0; i < 16; i++) { const x = -74 + Math.cos(i * .9) * (6 + i % 3), z = -94 + Math.sin(i * .9) * 4, y = 2 + (i % 4) * .9; b.teil('wabe', x, z, { y, s: 1.15, ry: i }, () => b.sph(x, y, z, .5, .7, .4, 0xd8a030, { mat: { e: 0x8a5a10, ei: .8 }, cast: false })); }
       for (let i = 0; i < 8; i++) b.glow(0xffd040, 1.2, -74 + Math.cos(i * 2.3) * 7, 3 + (i % 3), -92 + Math.sin(i * 2.3) * 5, .7);
       // Schatzgewölbe unter den Kalten Höhlen: Torbogen, Goldhaufen, Kobra-Statue
       K.arch(66, -86, 5, 4.6, 0x8a8a78, 0, .9); K.wall(60, -100, 72, -100, 4, 1.2, 0x8a8a78); K.wall(58, -88, 58, -100, 4, 1.2, 0x8a8a78); K.wall(74, -88, 74, -100, 4, 1.2, 0x8a8a78);
-      for (let i = 0; i < 9; i++) b.sph(62 + (i % 3) * 3, .2, -96 + Math.floor(i / 3) * 2.4, .9, .45, .9, 0xd8b040, { mat: { m: .9, r: .3, e: 0x6a4a10, ei: .5 }, cast: false });
-      b.cyl(66, 0, -98, .5, 3.2, 0xe8e4d8, { solid: 1 }); b.sph(66, 3.3, -97.6, .6, .5, .45, 0xe8e4d8); b.glow(0xffe08a, 6, 66, 1.5, -94, .4);
+      for (let i = 0; i < 9; i++) { const x = 62 + (i % 3) * 3, z = -96 + Math.floor(i / 3) * 2.4; b.teil('schatz', x, z, { s: .7 + (i % 4) * .1, ry: i * 1.3 }, () => b.sph(x, .2, z, .9, .45, .9, 0xd8b040, { mat: { m: .9, r: .3, e: 0x6a4a10, ei: .5 }, cast: false })); }
+      b.teil('kobra', 66, -98, {}, () => { b.cyl(66, 0, -98, .5, 3.2, 0xe8e4d8, { solid: 1 }); b.sph(66, 3.3, -97.6, .6, .5, .45, 0xe8e4d8); }); b.glow(0xffe08a, 6, 66, 1.5, -94, .4);
       // Büffelschlucht (Tiger! Tiger!): zwei Felswände, Büffelherde am Hang
       K.cliff([[64, 4, 3, 7], [64, -8, 3.4, 8], [64, -20, 3, 7], [86, 2, 3, 7], [86, -10, 3.6, 8], [86, -22, 3, 6]], 0x8a7a64);
       for (const [x, z, r] of [[70, -2, .2], [76, 0, -.4], [80, -6, .8], [72, -14, 2.8], [78, -18, 3.1]]) { const g = A.creature('eber', 0x2a2a2e, 1.4); g.position.set(x, b.h(x, z), z); g.rotation.y = r; b.addCol(x, z, 1.2); }
@@ -228,40 +228,40 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       const K = kit(b);
       b.tmap = { 0xe8b0c0: 'coral', 0xf0c8d8: 'coral', 0x5a3a24: 'wood', 0x6a4a30: 'wood', 0x3a3428: 'stone' };
       // Schloss des Meerkönigs: Korallenmauern, hohe Bernsteinfenster, Muschelschalen auf dem Dach, die sich öffnen und schließen
-      const CO = 0xe8b0c0, Z = -79;
+      const CO = 0xe8b0c0, Z = -79; b.teil('burg', 0, Z, {}, () => {
       b.box(0, 0, Z, 26, 9, 5, CO, { solid: 1, mat: { e: 0x5a2a3a, ei: .4 } });
       for (let i = 0; i < 7; i++) { const x = -10.5 + i * 3.5; if (i === 3) continue; b.box(x, 2, Z + 2.55, 1.3, 4.2, .1, 0xffb040, { mat: { e: 0xff8a10, ei: 1.6 }, cast: false }); b.cone(x, 6.2, Z + 2.55, .66, 1.3, 0xffb040, { mat: { e: 0xff8a10, ei: 1.6 }, cast: false, rz2: .06 }); }
       b.tor(0, 3.6, Z + 2.6, 2.4, 0xf8f0ff, { mat: { e: 0xa0d8ff, ei: .8, m: .6, r: .2 }, rx: 0, d: 1 }); b.box(0, 0, Z + 2.56, 3.6, 4.4, .1, 0x0a2a3a, { cast: false });
-      for (const x of [-15, 15]) { K.tower(x, Z + .5, 2.2, 13, 0xf0c8d8); b.sph(x, 13, Z + .5, 2.3, 1.6, 2.3, 0x2a4a8a, { mat: { m: .4, r: .3 } }); }
-      for (let i = 0; i < 8; i++) { const sh = b.sph(-10.5 + i * 3, 9.2, Z, 1.3, .8, 1.3, 0x3a5a9a, { mat: { m: .5, r: .25 } }); A.shell(sh, i); b.sph(-10.5 + i * 3, 9.3, Z, .3, .3, .3, 0xf8f8ff, { mat: { e: 0xd8e8ff, ei: 1.2 }, cast: false }); }
+      for (const x of [-15, 15]) { K.tower(x, Z + .5, 2.2, 13, 0xf0c8d8); b.sph(x, 13, Z + .5, 2.3, 1.6, 2.3, 0x2a4a8a, { mat: { m: .4, r: .3 } }); } });
+      for (let i = 0; i < 8; i++) { const x = -10.5 + i * 3, a = b.teil('dachmuschel', x, Z + 1.2, { y: 9.1 }, () => { const sh = b.sph(x, 9.2, Z, 1.3, .8, 1.3, 0x3a5a9a, { mat: { m: .5, r: .25 } }); A.shell(sh, i); b.sph(x, 9.3, Z, .3, .3, .3, 0xf8f8ff, { mat: { e: 0xd8e8ff, ei: 1.2 }, cast: false }); }); if (a) A.shell(a, i); }
       for (const x of [-6, 6]) { b.cyl(x, 0, Z + 6, .5, 4, 0xf0c8d8, { solid: 1 }); b.cone(x, 4, Z + 6, .8, 2, 0x6ad8c8, { mat: { e: 0x2a7a6a, ei: .8 } }); }
       b.glow(0xa0f0ff, 12, 0, 5, Z + 3, .35);
       // Gärten der Prinzessinnen: sechs runde Beete; das jüngste rund wie die Sonne, rot, mit Marmorstatue und rosa Trauerweide
       const GC = [[-30, -28, 0x4a8ac8, 'Walfisch'], [-24, -34, 0xd8b040, 'Meerweib'], [-36, -34, 0x8a4ac8, ''], [-27, -40, 0x4ac88a, ''], [-34, -42, 0xe0e0f0, ''], [-30, -34, 0xe0302a, 'sonne']];
-      for (const [x, z, c, t] of GC) { const bed = mk(new T.CircleGeometry(t === 'sonne' ? 2.8 : 2.2, 24), M(0x6a5a3a), x, .06, z, t === 'Walfisch' ? 1.5 : 1, 1, 1, false); bed.rotation.x = -Math.PI / 2; b.g.add(bed);
-        for (let i = 0; i < 10; i++) { const a = i * .63, r = (t === 'sonne' ? 2.2 : 1.6) * (.4 + (i % 2) * .5); b.sph(x + Math.cos(a) * r * (t === 'Walfisch' ? 1.5 : 1), .35, z + Math.sin(a) * r, .26, .26, .26, c, { mat: { e: c, ei: .9 }, cast: false }); } }
-      b.cyl(-30, 0, -34, .45, .7, 0xf0f0f4, { solid: 1 }); b.cyl(-30, .7, -34, .22, 1.1, 0xf8f8fc); b.sph(-30, 2.05, -34, .22, .25, .22, 0xf8f8fc);
-      K.tree(-33.5, -31, .9, 0x8a5a6a, 0xe890b0, { n: 3 });
+      for (const [x, z, c, t] of GC) b.teil('beet', x, z, { s: t === 'sonne' ? 1.2 : 1, ry: x, mat: K => ({ beetblume: K.std(c, { emissive: c, emissiveIntensity: .35, roughness: .5, side: T.DoubleSide }) }) }, () => { const bed = mk(new T.CircleGeometry(t === 'sonne' ? 2.8 : 2.2, 24), M(0x6a5a3a), x, .06, z, t === 'Walfisch' ? 1.5 : 1, 1, 1, false); bed.rotation.x = -Math.PI / 2; b.g.add(bed);
+        for (let i = 0; i < 10; i++) { const a = i * .63, r = (t === 'sonne' ? 2.2 : 1.6) * (.4 + (i % 2) * .5); b.sph(x + Math.cos(a) * r * (t === 'Walfisch' ? 1.5 : 1), .35, z + Math.sin(a) * r, .26, .26, .26, c, { mat: { e: c, ei: .9 }, cast: false }); } });
+      b.teil('statue', -30, -34, { s: .62 }, () => { b.cyl(-30, 0, -34, .45, .7, 0xf0f0f4, { solid: 1 }); b.cyl(-30, .7, -34, .22, 1.1, 0xf8f8fc); b.sph(-30, 2.05, -34, .22, .25, .22, 0xf8f8fc); });
+      b.teil('weide', -33.5, -31, { s: .85 }, () => K.tree(-33.5, -31, .9, 0x8a5a6a, 0xe890b0, { n: 3 }));
       // Schiffswrack: schräger Rumpf, Mast, Segel, Kanone
-      b.box(32, -.3, -32, 4, 3, 13, 0x5a3a24, { solid: 1, ry: .3, rz: .25 }); b.box(32, 2.4, -32, 3.6, .2, 12, 0x6a4a30, { ry: .3, rz: .25 }); const ms = b.cyl(31, 0, -30, .22, 10, 0x4a3020, { lo: 1 }); ms.rotation.z = .4; b.box(28.5, 5, -30, 4.4, 3, .05, 0xd8d0b8, { rz: .4, cast: false });
+      b.teil('wrack', 32, -32, { ry: .3, y: -.2 }, () => { b.box(32, -.3, -32, 4, 3, 13, 0x5a3a24, { solid: 1, ry: .3, rz: .25 }); b.box(32, 2.4, -32, 3.6, .2, 12, 0x6a4a30, { ry: .3, rz: .25 }); const ms = b.cyl(31, 0, -30, .22, 10, 0x4a3020, { lo: 1 }); ms.rotation.z = .4; b.box(28.5, 5, -30, 4.4, 3, .05, 0xd8d0b8, { rz: .4, cast: false }); });
       b.cyl(28, .3, -38, .3, 1.8, 0x2a2a30, { cast: false }).rotation.z = Math.PI / 2; b.addCol(28, -38, .6);
       // Strudel: drehende Wirbel (Kraft im Spiel, siehe currents)
       for (const [x, z, r] of w.currents) A.vortex(x, z, r);
       // Haus der Meerhexe: Knochenbögen, Polypenwald
-      for (const s of [-1, 1]) { const r = b.tor(-42 + s * 2.2, 2.6, -76, 2.6, 0xe8e0c8, { rx: 0, ry: s * .5, d: .5 }); r.scale.y = 1.6; } b.box(-42, 0, -78, 6, 4.4, 4, 0x3a3428, { solid: 1 }); b.box(-42, 0, -75.98, 1.6, 2.4, .1, 0x0a0a0c, { cast: false });
-      for (let i = 0; i < 14; i++) { const a = i * .45, r = 6 + (i % 3); const t = b.cyl(-40 + Math.cos(a) * r, 0, -72 + Math.sin(a) * r * .8, .14, 2.6 + (i % 3), 0x5a8a3a, { lo: 1, mat: { e: 0x1a4a1a, ei: 1 } }); A.sway(t, i); }
+      b.teil('hexenhaus', -42, -78, {}, () => { for (const s of [-1, 1]) { const r = b.tor(-42 + s * 2.2, 2.6, -76, 2.6, 0xe8e0c8, { rx: 0, ry: s * .5, d: .5 }); r.scale.y = 1.6; } b.box(-42, 0, -78, 6, 4.4, 4, 0x3a3428, { solid: 1 }); b.box(-42, 0, -75.98, 1.6, 2.4, .1, 0x0a0a0c, { cast: false }); });
+      for (let i = 0; i < 14; i++) { const a = i * .45, r = 6 + (i % 3); const x = -40 + Math.cos(a) * r, z = -72 + Math.sin(a) * r * .8, q = b.teil('polyp', x, z, { s: 1 + (i % 3) * .3, ry: i }, () => { const t = b.cyl(x, 0, z, .14, 2.6 + (i % 3), 0x5a8a3a, { lo: 1, mat: { e: 0x1a4a1a, ei: 1 } }); A.sway(t, i); }); if (q) A.sway(q, i); }
       for (const [x, z] of w.vents) A.vent(x, z);
       for (const [x, z] of [[-10, -36], [12, -18], [6, -46], [-28, -14], [20, -60]]) { const m = mk(G.cyl, new T.MeshBasicMaterial({ color: 0x8ae8ff, transparent: true, opacity: .06, depthWrite: false, blending: T.AdditiveBlending }), x, 12, z, 2.6, 24, 2.6, false); b.g.add(m); }
       // Eisberg (was die zweite Schwester sah): großer Eisblock bis über das Wasser, Glühen von oben
-      b.ico(-78, 2, -14, 7, 9, 6, 0xd8f0ff, { solid: 1, mat: { r: .15, m: .1, e: 0x4a8aaa, ei: .4 } }); b.ico(-70, 1, -6, 3, 4, 3, 0xe8f8ff, { solid: 1, mat: { r: .15, e: 0x4a8aaa, ei: .4 } }); b.glow(0xc8f4ff, 12, -78, 12, -14, .35);
+      b.teil('eisberg', -78, -14, { s: 1.08 }, () => b.ico(-78, 2, -14, 7, 9, 6, 0xd8f0ff, { solid: 1, mat: { r: .15, m: .1, e: 0x4a8aaa, ei: .4 } })); b.teil('eisberg', -70, -6, { s: .45, ry: 2 }, () => b.ico(-70, 1, -6, 3, 4, 3, 0xe8f8ff, { solid: 1, mat: { r: .15, e: 0x4a8aaa, ei: .4 } })); b.glow(0xc8f4ff, 12, -78, 12, -14, .35);
       // Garten mit dem Marmorjüngling: rundes Beet, rote Trauerweide, Statue
-      for (let i = 0; i < 12; i++) { const a = i * .52; b.sph(-70 + Math.cos(a) * 6, .2, -60 + Math.sin(a) * 6, .7, .4, .7, 0xe84a3a, { mat: { e: 0x8a1a1a, ei: .6 }, cast: false }); }
-      b.box(-70, 0, -60, 1.6, 1.2, 1.6, 0xe8e4dc, { solid: 1, tex: 'marble' }); b.cyl(-70, 1.2, -60, .32, 1.6, 0xf0ece4, { tex: 'marble' }); b.sph(-70, 3.1, -60, .34, .4, .34, 0xf0ece4, { tex: 'marble' }); for (const s of [-1, 1]) b.cyl(-70 + s * .45, 1.9, -60, .1, .9, 0xf0ece4, { lo: 1, cast: false });
-      for (let i = 0; i < 9; i++) b.cyl(-62 + Math.cos(i * .7) * 1.2, 0, -54 + Math.sin(i * .7) * 1.2, .08, 4 + (i % 3), 0xc8402a, { lo: 1, cast: false });
+      for (let i = 0; i < 12; i++) { const a = i * .52, x = -70 + Math.cos(a) * 6, z = -60 + Math.sin(a) * 6; b.teil('koralle', x, z, { s: .55, ry: i }, () => b.sph(x, .2, z, .7, .4, .7, 0xe84a3a, { mat: { e: 0x8a1a1a, ei: .6 }, cast: false })); }
+      b.teil('statue', -70, -60, {}, () => { b.box(-70, 0, -60, 1.6, 1.2, 1.6, 0xe8e4dc, { solid: 1, tex: 'marble' }); b.cyl(-70, 1.2, -60, .32, 1.6, 0xf0ece4, { tex: 'marble' }); b.sph(-70, 3.1, -60, .34, .4, .34, 0xf0ece4, { tex: 'marble' }); for (const s of [-1, 1]) b.cyl(-70 + s * .45, 1.9, -60, .1, .9, 0xf0ece4, { lo: 1, cast: false }); });
+      b.teil('weide', -62, -54, { s: 1.3, ry: 1 }, () => { for (let i = 0; i < 9; i++) b.cyl(-62 + Math.cos(i * .7) * 1.2, 0, -54 + Math.sin(i * .7) * 1.2, .08, 4 + (i % 3), 0xc8402a, { lo: 1, cast: false }); });
       // Zweites Wrack aus der Sturmnacht: geborstener Rumpf, Mast, Laternen
-      b.box(70, .8, -70, 12, 3, 4, 0x5a3a22, { solid: 1, tex: 'wood', rz: .2, ry: .5 }); b.cyl(66, 0, -66, .3, 9, 0x4a2e1a, { tex: 'wood' }).rotation.z = .6; for (const [x, z] of [[74, -66], [64, -74]]) b.glow(0xffc060, 3, x, 1.2, z, .6);
+      b.teil('wrack', 70, -70, { ry: .5 + Math.PI / 2, s: 1.05 }, () => { b.box(70, .8, -70, 12, 3, 4, 0x5a3a22, { solid: 1, tex: 'wood', rz: .2, ry: .5 }); b.cyl(66, 0, -66, .3, 9, 0x4a2e1a, { tex: 'wood' }).rotation.z = .6; }); for (const [x, z] of [[74, -66], [64, -74]]) b.glow(0xffc060, 3, x, 1.2, z, .6);
       // Polypenwald vor dem Haus der Hexe: graue Polypen mit Armen, Knochen
-      for (let i = 0; i < 16; i++) { const a = i * .4, r = 6 + (i % 4) * 2.4, x = 60 + Math.cos(a) * r, z = -92 + Math.sin(a) * r; b.cyl(x, 0, z, .35, 2 + (i % 3), 0x6a7a5a, { lo: 1, solid: 1 }); for (let k = 0; k < 4; k++) b.cyl(x + Math.cos(k * 1.6) * .5, 2.4 + (i % 3), z + Math.sin(k * 1.6) * .5, .07, 1.4, 0x5a6a4a, { lo: 1, cast: false }).rotation.z = .9; }
+      for (let i = 0; i < 16; i++) { const a = i * .4, r = 6 + (i % 4) * 2.4, x = 60 + Math.cos(a) * r, z = -92 + Math.sin(a) * r; b.teil('polyp', x, z, { s: 1.1 + (i % 3) * .35, ry: i * 2 }, () => { b.cyl(x, 0, z, .35, 2 + (i % 3), 0x6a7a5a, { lo: 1, solid: 1 }); for (let k = 0; k < 4; k++) b.cyl(x + Math.cos(k * 1.6) * .5, 2.4 + (i % 3), z + Math.sin(k * 1.6) * .5, .07, 1.4, 0x5a6a4a, { lo: 1, cast: false }).rotation.z = .9; }); }
       for (let i = 0; i < 6; i++) b.box(56 + i * 1.4, .1, -86 + (i % 2), .9, .14, .14, 0xe8e0d0, { cast: false, ry: i });
       // Lichtsäule der Töchter der Luft: helle Säule von der Oberfläche
       { const m = b.cyl(0, 0, 40, 3, 30, 0xfff8e0, { mat: { e: 0xfff0c0, ei: 1, t: .18 }, cast: false }); m.material.depthWrite = false; } b.glow(0xfff0c0, 14, 0, 6, 40, .4);
