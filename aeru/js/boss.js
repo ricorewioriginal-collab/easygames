@@ -5,7 +5,7 @@ import { Creature } from './mon.js';
 import * as SV from './save.js';
 import { ENDE } from './cine.js';
 const { sin, cos, min, max, hypot, atan2, PI, abs } = Math, $ = s => document.querySelector(s), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), wrap = a => atan2(sin(a), cos(a));
-const DEF = { brams: { m: 'ogre', s: 2.3, tint: '#b8c4d8', n: 'Brams der Rammritter', hp: 3 }, knolle: { m: 'maw', s: 3, tint: '#ffffff', n: 'Die Knollenkönigin', hp: 3 }, morbel: { m: 'morbel', s: 1.15, n: 'Morbel der Graumacher', hp: 4 } };
+const DEF = { brams: { m: 'brams', s: 2.2, n: 'Brams der Rammritter', hp: 3 }, knolle: { m: 'knolle', s: 2.7, n: 'Die Knollenkönigin', hp: 3 }, morbel: { m: 'morbel', s: 1.15, n: 'Morbel der Graumacher', hp: 4 } };
 export class Boss {
   static needs(L) { const d = DEF[L.boss]; return d ? [d.m, ...(L.boss === 'knolle' ? ['shroom', 'frog'] : L.boss === 'morbel' ? ['wisp', 'beetle'] : [])] : []; }
   constructor(G, L, lv) { this.G = G; this.L = L; this.d = DEF[L.boss]; this.lv = lv; this.t = 0; this.done = SV.lv(G.id).x.includes('boss'); const c = this.c = new Creature(this.d.m, { scale: this.d.s, tint: this.d.tint }); const n = G.W.nodes.arena; this.home = new T.Vector3(n.x, n.h, n.z - 8); c.g.position.copy(this.home); lv.add(c.g); this.p = c.g.position; this.yaw = 0; this.hp = this.d.hp; this.st = 'wait'; this.waves = []; this.k = 0; this.cd = 2;

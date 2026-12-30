@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "1502c0f585e2",
- "generated": "2026-12-30T02:09:23+00:00",
- "commit": "301862178860f95241fbdfc55306ec478a3d23ca",
+ "version": "94b5ae5c4acc",
+ "generated": "2026-12-30T02:16:48+00:00",
+ "commit": "0bfdca8d042a4ba5396f327de4b38eef7d3bd616",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -702,14 +702,19 @@
    "h": "181a4e6052b6299d801e5d3b9d7f2ec880ddce2753c732eb01820f68f34ca66d"
   },
   {
+   "p": "aeru/assets/mon/brams.bin",
+   "s": 2284776,
+   "h": "dc212e2388e5c9f2f376262ebe555da6b5580a0606187db26dfb6a2c4838f6fb"
+  },
+  {
    "p": "aeru/assets/mon/crab.bin",
    "s": 306960,
    "h": "3373e86a33605b9f61b082441c2c68cb560eb801766f3231bc0096d9d0743bfc"
   },
   {
    "p": "aeru/assets/mon/dieb.bin",
-   "s": 483416,
-   "h": "5017b5defa7442ff3f392911aa084c739c8863b3f1c1feff2693348c0068ea15"
+   "s": 974196,
+   "h": "bac6347c32e57df29bfaa6c86a21f254c4a751d27f8d5b723650cdac18e848e1"
   },
   {
    "p": "aeru/assets/mon/frog.bin",
@@ -728,8 +733,8 @@
   },
   {
    "p": "aeru/assets/mon/golem.bin",
-   "s": 357652,
-   "h": "6173eaa66078229631339a5abce2c698ece2660b73422e7e375ededce746e367"
+   "s": 1261208,
+   "h": "fe1c6f341a74927e07a80c3e4c22d5d97c19153c6abbeb8214962396bf918fa1"
   },
   {
    "p": "aeru/assets/mon/harpy.bin",
@@ -740,6 +745,11 @@
    "p": "aeru/assets/mon/imp.bin",
    "s": 322108,
    "h": "1c8f09faf943157c0d8490e0288be4d74e16d7ac257dfe761aee25c6f0292351"
+  },
+  {
+   "p": "aeru/assets/mon/knolle.bin",
+   "s": 2045692,
+   "h": "a7ab96f9e335daeaa1b3d960e5c1ca9e6b848b2d988345e62cd69abefac64c2f"
   },
   {
    "p": "aeru/assets/mon/lizard.bin",
@@ -758,8 +768,8 @@
   },
   {
    "p": "aeru/assets/mon/morbel.bin",
-   "s": 711504,
-   "h": "e0b6dde02ea508359e3beb813070b2ea7312639b09131847f22277b80bd906ec"
+   "s": 1670416,
+   "h": "915ebbc89f66b788b20956ab9ad640732141438adfc63147d101319a07c456af"
   },
   {
    "p": "aeru/assets/mon/ogre.bin",
@@ -778,8 +788,8 @@
   },
   {
    "p": "aeru/assets/mon/shroom.bin",
-   "s": 359068,
-   "h": "908760e86355d9ba222c57520cc82943a50ed820875610dd02341869d082875b"
+   "s": 1237948,
+   "h": "698582e881e06b451814ded54cb1df0e2a703935452b19e62272afdd28ed6e70"
   },
   {
    "p": "aeru/assets/mon/slime.bin",
@@ -1443,8 +1453,8 @@
   },
   {
    "p": "aeru/js/boss.js",
-   "s": 11568,
-   "h": "ce3ff67e631acfb81da63bbca6ed2ba29514c0c0535257a881b7e2c8503700c7"
+   "s": 11540,
+   "h": "77a599b6739dbbef88074aca5c92dcb36a5cb2186e93ba8883786fe72ec2398c"
   },
   {
    "p": "aeru/js/cam.js",
@@ -31054,7 +31064,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249313,
-   "h": "15769d55acc6021b2e07d8bb0373c9767a4d547a6665d2249b34b57be499011d"
+   "h": "c20d555eff5215a057efb6e3cb6c16e9f6b69d625d56d1289e3817be8927b0dc"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
