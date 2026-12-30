@@ -10,6 +10,7 @@ import { createHdri } from './hdri.js';
 import { geoSet, propSet, makeEnv, makeT, addDetail, setFurLevel } from './gfx.js';
 import { buildFox, coat } from './fox.js';
 import { createCreatures } from './creatures.js';
+import { createTierfig } from './tierfig.js';
 import { createFlight } from './flight.js';
 import { createAniFig } from './anifig.js';
 import { createRooms } from './rooms.js';
@@ -850,12 +851,12 @@ function makeFelli(){
   b.add(glow(0xb8ff7a,1.4,0,.4,0,.35));mergeStatic(b);coat(T,root,[[GL,furMat(T,0x9be05a,{len:.05,dens:64,root:.8,tip:1.05})],[G2,furMat(T,0xd0f08a,{len:.05,dens:64,root:.85,tip:1.05})]],TOUCH?4:6);return {root,body:b}}
 
 /* ---------- Gegner ---------- */
-function makeRiftling(){const root=new T.Group(),b=new T.Group();root.add(b);
+function makeRiftling(){const neu=TFX().make('rissling',0x6a4ad0,false);if(neu)return neu;const root=new T.Group(),b=new T.Group();root.add(b);
   b.add(mk(G.oct,M(0x9a5cff,{e:0x7a3cff,ei:1.7,r:.2}),0,0,0,.5,.7,.5));b.add(mk(G.oct,M(0xffffff,{e:0xd0b0ff,ei:2}),0,0,0,.2,.28,.2,false));
   for(const s of [-1,1])b.add(mk(G.sph0,M(0xffffff,{e:0xffffff,ei:2}),s*.17,.08,.34,.07,.09,.04,false));
   const sh=[];for(let i=0;i<4;i++){const m=mk(G.oct,M(0x6a3cff,{e:0x5a2cff,ei:1.3}),0,0,0,.14,.26,.14,false);b.add(m);sh.push(m)}
   b.add(glow(0xa070ff,2.6,0,0,0,.7));mergeStatic(b,new Set(sh));return {root,body:b,sh}}
-function makeWolf(boss){
+function makeWolf(boss){const neu=TFX().make(boss?'alphawolf':'dornwolf',boss?0xc4d0f0:0x6a7a9c,boss);if(neu)return neu;
   const root=new T.Group(),b=new T.Group();root.add(b);
   const FR=M(boss?0xc4d0f0:0x6a7a9c,{r:.9,e:boss?0x2a3450:0x1a2236,ei:1}),FL=M(boss?0xf0f6ff:0xa8b6d4,{r:.9,e:0x2a3040,ei:1}),EY=M(boss?0x6af0ff:0xffd86a,{e:boss?0x40e0ff:0xffc030,ei:2.4});
   b.add(mk(G.sph,FR,0,.78,-.05,.4,.38,.78));b.add(mk(G.sph,FL,0,.8,.55,.36,.36,.4));
@@ -867,7 +868,8 @@ function makeWolf(boss){
   const legs=[];for(const [x,z] of [[-.22,.55],[.22,.55],[-.22,-.4],[.22,-.4]]){const l=new T.Group();l.position.set(x,.6,z);l.add(mk(G.cyl,FR,0,-.3,0,.09,.6,.09));l.add(mk(G.sph,FL,0,-.62,.05,.1,.07,.14));b.add(l);legs.push(l)}
   const tail=new T.Group();tail.position.set(0,.85,-.78);tail.rotation.x=-.9;b.add(tail);tail.addm(mk(G.cone0,FR,0,-.3,0,.12,.7,.12)).rotation.x=Math.PI;
   mergeStatic(head);mergeStatic(b,new Set([head,...legs,tail]));coat(T,root,[[FR,furMat(T,FR.color.getHex(),{len:boss?.1:.075,dens:boss?34:42,root:.7,tip:1.05})],[FL,furMat(T,FL.color.getHex(),{len:boss?.1:.075,dens:boss?34:42,root:.8,tip:1.04})]],TOUCH?4:7);return {root,body:b,head,legs,tail}}
-let _cr=null;function CR(){return _cr||(_cr=createCreatures({T,mk,G,M,glow,mergeStatic,SK:TX.skin}))}
+let _cr=null;function CR(){return _cr||(_cr=createCreatures({T,mk,G,M,glow,mergeStatic,SK:TX.skin,TF:(k,c,b,f)=>k&&TFX().make(k,c,b,false,f)}))}
+let _tfx=null;function TFX(){return _tfx||(_tfx=createTierfig({T,TOUCH,glow}))}
 function makeHerb(){const g=new T.Group();for(let i=0;i<5;i++){const l=mk(G.cone0,M(0x6aff9a,{e:0x2ad060,ei:1.4}),0,.28,0,.07,.55,.04,false);l.rotation.set(.5,i*1.256,0);l.position.set(Math.sin(i*1.256)*.1,.28,Math.cos(i*1.256)*.1);g.add(l)}g.add(mk(G.sph0,M(0xd8ffe8,{e:0x8affc0,ei:2}),0,.6,0,.09,.09,.09,false));g.add(glow(0x6affb0,1.8,0,.5,0,.8));return g}
 /* Truhen: KayKit-Truhe (CC0) mit beweglichem Deckel, goldene Variante für besondere Funde; Lichtsäule und Funkeln zeigen sie von Weitem. Bis das Modell geladen ist, steht eine einfache Truhe da. */
 function makeChest(gold){const g=new T.Group(),tmp=new T.Group();tmp.add(mk(G.box,M(0x6a4428),0,.3,0,.9,.6,.6));tmp.add(mk(G.box,M(0xe8c060,{m:.8,r:.3}),0,.62,0,.92,.08,.62,false));g.add(tmp);
@@ -1104,10 +1106,11 @@ Object.assign(ED,{
 const SF_MON={pilz:['m_pilz',1.3,0],thornwolf:['m_wolf',1.15,0],frostwolf:['m_wolf',1.15,3.2],rothund:['m_wolf',1,.6],steppenwolf:['m_wolf',1.2,-.3],tiger:['m_tiger',1.3,0],
   riese:['m_troll',3.4,0],ratte:['m_ratte',.6,0,Math.PI/2],kriecher:['m_spinne',.9,0],spinne:['m_spinne',.9,0],skorpion:['m_skorpion',1,0],hai:['m_hai',1.3,0],qualle:['m_qualle',1.6,0],
   fledermaus:['m_fledermaus',.9,0],geist:['m_geist',1.4,0,0,0xa8b8d8],'geist@6':['m_geist2',1.5,0,0,0x9ab8e0],eisgolem:['m_eisgolem',2.4,0],nullgolem:['m_eisgolem',2.4,1.6],
-  steinfratze:['m_steingolem',2.2,0],wasserspeier:['m_steingolem',2.8,-.4],affe:['m_affe',1.2,0],schleim:['m_schleim',.8,0]};
+  steinfratze:['m_steingolem',2.2,0],wasserspeier:['m_steingolem',2.8,-.4],affe:['m_affe',1.2,0],schleim:['m_schleim',.8,0],'thornwolf@8':['m_wolf',1.15,4.2],'skorpion@7':['m_skorpion',1,-.6],'geist@7':['m_geist',1.4,0,0,0x8a8a8a]};
 /* Zweibeinige Gegner der Märchenwelten aus dem Figuren-Baukasten (models/vf/vg_*.glb, tools/zotik-figuren/gegner.py; Piraten, Wachen, Königinnen aus volk.py):
    [Modell, Höhe, Breite, Farben (Glut bzw. Haut, Haar, Hauptfarbe, Stoff, Beine, Borte), Leuchtkraft der Augen, Waffe]; 0 bei einer Farbe = Farbe des Gegners aus den Weltdaten */
-const VG_MON={schattenritter:['vg_ritter',2.05,1.1,[0xff4a3a,0xc02a3a,0,0x5a1a2a,0x20202c,0xc89a4a],1.1],sheriff_s:['vg_ritter',2.1,1.14,[0xffb040,0x3a6a3a,0,0x2a4a2a,0x2a2a30,0xd8b050],.9],karte:['vg_karte',1.95,1,[0xffe070,0xffffff,0,0xf4f0e6,0x1a1a24,0xd8b050],.8],
+const VG_MON={ritter:['vg_ritter',2.1,1.14,[0xffd060,0xc82a3a,0,0x2a3a7a,0x2a2a34,0xe8c050],1.1],echo:['vg_ritter',2,1.05,[0x7af0ff,0x60d8ff,0,0x3a2a6a,0x2a2a40,0xd8e8ff],1.2],tempel:['vg_ritter',2.05,1.12,[0xffe080,0xffd060,0,0xe8e4f0,0x3a3a5a,0xe8c050],1.1],vergessen:['vg_schatten',2,1.05,[0x9a7aff,0x3a2a5a,0,0x2a2040,0x1a1428,0x9a7aff],1.2],archiv:['vg_ritter',2.05,1.12,[0x60ffe0,0x40c0b0,0,0x1a4a5a,0x1a2a34,0xd8b050],1.1],
+  schattenritter:['vg_ritter',2.05,1.1,[0xff4a3a,0xc02a3a,0,0x5a1a2a,0x20202c,0xc89a4a],1.1],sheriff_s:['vg_ritter',2.1,1.14,[0xffb040,0x3a6a3a,0,0x2a4a2a,0x2a2a30,0xd8b050],.9],karte:['vg_karte',1.95,1,[0xffe070,0xffffff,0,0xf4f0e6,0x1a1a24,0xd8b050],.8],
   marionette:['vg_marionette',1.75,.95,[0xffd040,0x6a3a1c,0xc83a2a,0xe8dcc0,0x3a5a3a,0xd8b050],.9],scheuche:['vg_scheuche',2,1,[0xffa020,0,0x6a4028,0x8a3a24,0x3a4456,0xc08a3a],1.1],jaeger:['vg_schatten',2,1.05,[0xff5040,0x3a2a4a,0x2c2244,0x3a2a3a,0x18141f,0x8a6ab8],1.1],
   kopflos:['vg_kopflos',2.1,1.12,[0xff9a2a,0xff7a1a,0x2a2a3a,0x5a1a1a,0x1c1c26,0xb08a4a],.9],wache:['vk_m6',1.9,1.12,[0xd9a27c,0x3a2418,0x7a2a2a,0,0x34343e,0xd8b050],0,{r:'sword_1handed',l:'shield_round'}],pirat:['vk_m9',1.85,1.05,[0xd09a74,0x241610,0,0xe8e0d0,0x2a2a38,0xd0a040],0,{r:'cutlass'}],
   hook:['vk_m9',2.05,1.06,[0xe0b090,0x120c10,0,0xf4f0e8,0x1a1a24,0xf0c850],0,{r:'cutlass'}],zauberer:['vk_m7',1.95,1.05,[0xa87048,0x120c10,0,0x6a3a8a,0x2a1a3a,0xe8b830],0,{r:'staff'}],koenigin_s:['vk_f6',2,1.04,[0xe8d8e4,0x14101c,0,0x241630,0x3a1a54,0xe0b850],0,{r:'staff'}],
@@ -1153,7 +1156,7 @@ function ensureBoss(){if(S.boss||boss)return;boss=spawnEnemy('boss',ARENA.x,AREN
 /* ---- Kampf-Verfeinerung: Schwächen & Bruch (Lufia/FF), Treffergefühl & Kombo (KH), Perfektes Ausweichen ---- */
 const EL={fire:['🔥','Feuer'],light:['✨','Licht'],nature:['🌿','Natur'],ice:['❄️','Eis'],storm:['⚡','Sturm']};
 const weakOf=e=>e.d.weak||(e.d.base==='rift'?'light':'fire');
-let _mw=null;const MWX=()=>_mw||(_mw=createMaerchen({TOUCH,ringe:(x,y,z)=>sammelring(x,y,z),vista:(col,n,snow,cx,cz)=>vista(col,n,snow,cx,cz),sfPlace:(g,l)=>KK.place(g,l,'sf'),sfMon:(...a)=>sfMon(...a),kkCast:id=>kkCast(id),onSeal:w=>{if(w.id==='ricorewi')recruit('rico')},jumpPath:(n,o)=>jumpPath(n,o),bounce:v=>{pl.vy=v;pl.air=true;pl.dj=false},tint:(m,c,k)=>tintModel(m,c,k),house:(...a)=>house(...a),kit:n=>kitOf(n),inHouse:(x,z,r)=>inHouseR(x,z,r),climb:o=>clbAdd(o),climbDome:(...a)=>clbDome(...a),climbDisc:(...a)=>clbDisc(...a),folk:(n,o,w)=>folkNpc(n,o,w),NAT,T,G,PG,M,mk,glow,mergeStatic,scene,keyHint:KH,inMode:()=>INP.mode(),S:()=>S,MP:()=>MP,CHP,setWLD:w=>{WLD=w},W:()=>WLD,setAtmos,tooSteep,addCol,colFree,rng:mul32,animObjs,emit,pl,addNpc,CR:()=>CR(),makeVillager,ED,spawnEnemy,INT,say:(...a)=>say(...a),travel:n=>travel(n),$,sfx:n=>sfx(n),banner:(...a)=>banner(...a),toast:(...a)=>toast(...a),saveGame:q=>saveGame(q),
+let _mw=null;const MWX=()=>_mw||(_mw=createMaerchen({TF:()=>TFX(),ringe:(x,y,z)=>sammelring(x,y,z),vista:(col,n,snow,cx,cz)=>vista(col,n,snow,cx,cz),sfPlace:(g,l)=>KK.place(g,l,'sf'),sfMon:(...a)=>sfMon(...a),kkCast:id=>kkCast(id),onSeal:w=>{if(w.id==='ricorewi')recruit('rico')},jumpPath:(n,o)=>jumpPath(n,o),bounce:v=>{pl.vy=v;pl.air=true;pl.dj=false},tint:(m,c,k)=>tintModel(m,c,k),house:(...a)=>house(...a),kit:n=>kitOf(n),inHouse:(x,z,r)=>inHouseR(x,z,r),climb:o=>clbAdd(o),climbDome:(...a)=>clbDome(...a),climbDisc:(...a)=>clbDisc(...a),folk:(n,o,w)=>folkNpc(n,o,w),NAT,T,G,PG,M,mk,glow,mergeStatic,scene,keyHint:KH,inMode:()=>INP.mode(),S:()=>S,MP:()=>MP,CHP,setWLD:w=>{WLD=w},W:()=>WLD,setAtmos,tooSteep,addCol,colFree,rng:mul32,animObjs,emit,pl,addNpc,CR:()=>CR(),makeVillager,ED,spawnEnemy,INT,say:(...a)=>say(...a),travel:n=>travel(n),$,sfx:n=>sfx(n),banner:(...a)=>banner(...a),toast:(...a)=>toast(...a),saveGame:q=>saveGame(q),
   setBoss:e=>{boss=e},clearBoss:()=>{$('boss').hidden=true;boss=null},FX:()=>FXH,gainXp:x=>gainXp(x),giveGear:id=>giveGear(id),time:()=>time,setMBG:c=>{MBG=c},
   TX,PLAT,TOUCH,KK,makeChest:g=>makeChest(g),chests,CMP,PARTY,PORT,setCam:o=>setCam(o),snapCam:()=>snapCam(),hurtE:(...a)=>hurtE(...a),shake:v=>{camShake=Math.max(camShake,v)},makeNaut:()=>makeNaut(),chDone:n=>chDone(n),openTravel:()=>toggleMenu(true,'travel'),E:()=>E,dlgOn:()=>dlg.on}));
 /* Kampfsystem einheitlich im ganzen Spiel: auto (Welten Echtzeit, Weltkarte/Meer rundenbasiert), real (überall Echtzeit), turn (überall rundenbasiert) */
@@ -2738,14 +2741,14 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
     setTimeout(()=>{if(cut.mid)cutscene(cut.mid,()=>say(C.d.gate));else say(C.d.gate)},1000)}
   /* Gegner */
   const mkE=(key,d,make,extra)=>{ED[key]=Object.assign({hp:d[1],dmg:Math.round(d[2]*.8),xp:Math.round(d[1]*.45),spd:3.4,aggro:17,rng:9,wind:.8,cool:2.4,sc:1,sh:[n,n*2+2],col:d[3],name:d[0],make},extra);edKeys.push(key)};
-  const own=(sl,d,fb)=>()=>{const pk=CR().PLAN[n],sm=pk&&sfMon(pk['ABMX'.indexOf(sl)],n);if(sm)return sm;const m=CR().makeCreature(n,sl,d[3]);return m||fb()};   // eigene Gegner je Welt (creatures.js), sonst wie bisher
+  const own=(sl,d,fb)=>()=>{const pk=CR().PLAN[n],sm=pk&&sfMon(pk['ABMX'.indexOf(sl)],n,d[3],sl==='X');if(sm)return sm;const m=CR().makeCreature(n,sl,d[3]);return m||fb()};   // eigene Gegner je Welt (creatures.js), sonst wie bisher
   mkE('a'+n,C.A,own('A',C.A,()=>tintModel(makeRiftling(),C.A[3],.6)),{base:'rift',ranged:true,hov:1.3});{const k0=CR().PLAN[n]&&CR().PLAN[n][0];if(SF_MON[k0]&&!['qualle','geist','fledermaus'].includes(k0))ED['a'+n].hov=0}
   const WKN={3:'nature',5:'storm',6:'ice',8:'storm',10:'light'}[n];   /* die Kunst aus der Welt davor trifft hier die Schwäche */
   mkE('b'+n,C.B,own('B',C.B,()=>tintModel(makeWolf(false),C.B[3],.5)),{weak:WKN,base:'wolf',spd:5.8,aggro:15,rng:2.5,wind:.6,cool:1.3,sh:[n+1,n*2+3]});
   mkE('m'+n,C.M,own('M',C.M,()=>tintModel(makeWolf(false),C.M[3],.55)),{kit:MKIT[n],base:'wolf',spd:5.2,aggro:30,rng:3.4,wind:.75,cool:1.1,sc:1.55,hp:C.M[1],xp:Math.round(C.M[1]*.7),sh:[10+n*3,18+n*5],mini:true});
   mkE('x'+n,C.X,own('X',C.X,()=>tintModel(makeWolf(true),C.X[3],.45)),{kit:BKIT[n],base:'wolf',spd:5.4,aggro:60,rng:4.6,wind:.7,cool:1.1,sc:2.0,xp:Math.round(C.X[1]*.5),sh:[34+n*6,44+n*8],boss:true,sub:C.X[4],p2t:C.X[0]+' bäumt sich auf!',minion:'a'+n,intro:()=>cutscene(cut.boss)});
   const place=(k,cnt,zr)=>{let c=0,t=0;while(c<cnt&&t++<500){const z=rr(zr[0],zr[1]),x=pathx(z)+rr(-32,32);if(blk(x,z)||Math.hypot(x,z+182)<36||Math.hypot(x,z)<36)continue;spawnEnemy(k,x,z);c++}};
-  for(const [i,key] of [[0,'c'],[1,'d']]){const q=CR().makeExtra(n,i);if(q)mkE(key+n,[q.name,60,10,q.col],q.make,i?{base:'wolf',spd:5.4,aggro:15,rng:2.6,wind:.65,cool:1.4,sh:[n+1,n*2+3],shield:[3,6,9].includes(n),leap:[5,7,8,10].includes(n)}:{base:'rift',ranged:true,hov:1.3,burst:n>=4})}   // je Welt zwei weitere Arten
+  for(const [i,key] of [[0,'c'],[1,'d']]){const q=CR().makeExtra(n,i);if(q)mkE(key+n,[q.name,60,10,q.col],()=>sfMon(q.kind,n,q.col)||q.make(),i?{base:'wolf',spd:5.4,aggro:15,rng:2.6,wind:.65,cool:1.4,sh:[n+1,n*2+3],shield:[3,6,9].includes(n),leap:[5,7,8,10].includes(n)}:{base:'rift',ranged:true,hov:q.kind==='schleim'?0:1.3,burst:n>=4})}   // je Welt zwei weitere Arten
   {const ex=Math.min(4,2*(S.ng||0));place('a'+n,13+ex,[-52,-112]);place('b'+n,10+ex,[-62,-146])}if(ED['c'+n])place('c'+n,7,[-52,-104]);if(ED['d'+n])place('d'+n,7,[-96,-146]);
   /* allein: der Zwischengegner wartet am Ende der Vorhallen (Eingang am Weg); im Koop wie bisher auf dem Weg */
   let dunGate=false;

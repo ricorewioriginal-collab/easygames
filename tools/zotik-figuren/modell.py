@@ -16,6 +16,13 @@ class Teil:
         s.L.append((f, np.array(lo), np.array(hi), lin(col), t, g, k, weg))
         if m: s.L.append((lambda P, f=f: f(P * [-1, 1, 1]), np.array([-hi[0], lo[1], lo[2]]), np.array([-lo[0], hi[1], hi[2]]), lin(col), t, g, k, weg))
         return s
+    def haut(s, a, P, col, g=0, dicke=.012, bogen=.16):
+        """Flughaut: Fächer von a zu den Punkten P, Rand zwischen den Fingern eingezogen, beidseitig"""
+        a = np.array(a, float)
+        for p, q in zip(P, P[1:]):
+            p, q = np.array(p, float), np.array(q, float); n = 6; U = np.linspace(0, 1, n + 1); R = np.array([p * (1 - u) + q * u + (a - (p + q) / 2) * bogen * 4 * u * (1 - u) for u in U]); nn = np.cross(p - a, q - a); nn /= np.linalg.norm(nn)
+            for v in (1, -1): V = np.concatenate([a[None], R]) + nn * v * dicke; F = np.array([(0, i + 1, i + 2) if v > 0 else (0, i + 2, i + 1) for i in range(n)]); s.X.append((V, np.tile(nn * v, (n + 2, 1)), F, lin(col), g))
+        return s
     def _koerper(s, V, N, n, h, col, g, m):
         N = N / np.maximum(1e-9, np.linalg.norm(N, axis=1, keepdims=True)); F = np.array([f for j in range(h - 1) for i in range(n) for f in ((j * n + i, j * n + (i + 1) % n, (j + 1) * n + i), (j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i))])
         f = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); F = F[(f * f).sum(1) > 1e-20]; f = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
@@ -33,7 +40,7 @@ class Teil:
     def ell(s, c, r, rot=None, **o):   # Ellipsoid
         c = np.array(c, float); r = np.array(r if np.ndim(r) else (r, r, r), float); M = dreh(rot) if rot else np.eye(3); R = np.abs(M) @ r
         if o.get('t', 1) == 0 and o.get('k', .05) <= .0121 and not o.get('weg'):
-            n, h = (12, 8) if max(r) < .12 else (22, 13); w = np.arange(n) * 2 * np.pi / n; E = np.concatenate([np.stack([np.sin(q) * np.cos(w), np.full(n, np.cos(q)), np.sin(q) * np.sin(w)], 1) for q in np.linspace(0, np.pi, h)]); N = E / r; return s._koerper(c + (E * r) @ M.T, N @ M.T, n, h, o.get('col', '#ffffff'), o.get('g', 0), o.get('m', False))
+            n, h = (12, 8) if max(r) < .12 else (12, 7) if max(r) < .2 and min(r) < .05 else (22, 13); w = np.arange(n) * 2 * np.pi / n; E = np.concatenate([np.stack([np.sin(q) * np.cos(w), np.full(n, np.cos(q)), np.sin(q) * np.sin(w)], 1) for q in np.linspace(0, np.pi, h)]); N = E / r; return s._koerper(c + (E * r) @ M.T, N @ M.T, n, h, o.get('col', '#ffffff'), o.get('g', 0), o.get('m', False))
         def f(P): q = (P - c) @ M; a = np.linalg.norm(q / r, axis=1); b = np.linalg.norm(q / r ** 2, axis=1); return a * (a - 1) / np.maximum(b, 1e-6)
         return s._dazu(f, c - R, c + R, o.get('col', '#ffffff'), o.get('t', 1), o.get('g', 0), o.get('k', .05), o.get('m', False), o.get('weg', False))
     def zug(s, P, r0, r1, **o):   # Kette weicher Kapseln (Hals, Schwanz, Geweih, Ranke)

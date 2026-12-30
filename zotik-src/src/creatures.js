@@ -3,7 +3,7 @@ let _rb = null; const RBOX = () => _rb || (_rb = new RoundedBoxGeometry(1, 1, 1,
 // Eigene Gegner je Welt: jede Welt hat eigene Körperformen statt umgefärbter Riftlinge/Wölfe.
 // Schwebende Fernkämpfer (base 'rift') liefern {root, body, sh}, Nahkämpfer (base 'wolf') {root, body, head, legs[4], tail} –
 // genau das, was die Animation in main.js bewegt (sh kreisen, legs[0]/[3] gegen legs[1]/[2], tail, head).
-export function createCreatures({ T, mk, G, M, glow, mergeStatic, SK }) {
+export function createCreatures({ T, mk, G, M, glow, mergeStatic, SK, TF }) {
   // Weichere Formen: abgerundete Kästen und fein unterteilte Kugeln/Kegel statt kantiger Grundkörper
   G = Object.assign({}, G, { box: RBOX(), sph0: G.sph, cone0: G.cone, cyl0: G.cyl });
   const C = (h, o) => (SK && !(o && (o.e !== undefined || o.t || o.m))) ? SK(h, o) : M(h, o), E = (h, i) => M(h, { e: h, ei: i ?? 1.6 });
@@ -190,14 +190,17 @@ export function createCreatures({ T, mk, G, M, glow, mergeStatic, SK }) {
     10: [['qualle', 'Prismenqualle', 0xffe0ff], ['vergessen', 'Splitterwandler', 0xf0f0ff]],
     11: [['spiegel', 'Risswirbel', 0xff9af0], ['echo', 'Rissritter', 0xc8a0ff]]
   };
-  function makeExtra(n, i) { const q = PLAN2[n]; if (!q) return null; const [kind, name, col] = q[i]; return { name, col, make: () => i === 0 ? hover(kind, col) : walker(kind, col, false) }; }
+  /* richtige Figuren (tierfig.js) statt der Grundformen; die Grundformen bleiben als Ersatz */
+  const NEU = { funke: 'funke', falter: 'falter', stern: 'stern', spiegel: 'spiegelspinne', sphinx: 'sphinx', krabbe: 'krabbe', kaefer: 'kaefer', golem: 'moosgolem', schmiede: 'schmiede', sand: 'sandgolem', rost: 'rostgolem', kristall: 'kristallgolem', schlange: 'seeschlange', vogel: 'schwinge', eisvogel: 'eisvogel', sonne: 'sonnenvogel', drache: 'drache', kristalldrache: 'kristalldrache', koenigin: 'wurzelkoenigin', uhr: 'uhrspinne' }, NEUX = { '3golem': 'pflastergolem', '5kriecher': 'muraene', '6sphinx': 'luchs' };
+  const alt = (kind, col, boss) => hover(kind, col) || walker(kind, col, boss), bau = (kind, col, boss, n) => (TF && TF(NEUX[n + kind] || NEU[kind], col, boss, () => alt(kind, col, boss))) || alt(kind, col, boss);
+  function makeExtra(n, i) { const q = PLAN2[n]; if (!q) return null; const [kind, name, col] = q[i]; return { name, col, kind, make: () => bau(kind, col, false, n) }; }
   function makeCreature(n, slot, col) {
     const p = PLAN[n]; if (!p) return null;
     const i = 'ABMX'.indexOf(slot), kind = p[i];
-    return i === 0 ? hover(kind, col) : walker(kind, col, i === 3);
+    return bau(kind, col, i === 3, n);
   }
   // Beliebige Art mit eigener Farbe (Märchenwelten): schwebende Arten über hover(), alle anderen als Läufer
   const HOV = new Set(['pilz', 'schleim', 'geist', 'qualle', 'funke', 'falter', 'stern', 'spiegel']);
-  const makeKind = (kind, col, boss) => HOV.has(kind) ? hover(kind, col) : walker(kind, col, !!boss);
+  const makeKind = (kind, col, boss) => bau(kind, col, !!boss);
   return { makeCreature, makeExtra, makeKind, HOV, PLAN };
 }

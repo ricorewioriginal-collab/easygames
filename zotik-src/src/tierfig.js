@@ -3,9 +3,13 @@
 import { GLTFLoader } from './glb.js';
 export function createTierfig({ T, TOUCH, glow, ersatz }) {
   const SCHLAG = new Set(['falke', 'rabe', 'stymphal', 'nachteule', 'wespe', 'dschinn', 'taube', 'thunfisch']);
+  /* zweites Paket (wesen.glb, tools/zotik-figuren/wesen.py): Gegner und Endbosse der Kapitelwelten, wird erst geladen, wenn eines davon auftritt */
+  const LAUF2 = ['moosgolem', 'schmiede', 'sandgolem', 'rostgolem', 'kristallgolem', 'pflastergolem', 'wurzelkoenigin', 'sphinx', 'luchs', 'seeschlange', 'muraene', 'drache', 'kristalldrache', 'uhrspinne', 'schwinge', 'eisvogel', 'sonnenvogel', 'alphawolf', 'dornwolf', 'krabbe', 'kaefer', 'nadler', 'meerhexe'];
+  const FLUG2 = ['funke', 'falter', 'stern', 'spiegelspinne', 'scherbe', 'magnet', 'irrlicht', 'laubkoenig', 'rissling'], ZWEI = new Set([...LAUF2, ...FLUG2]), GLUT = { drache: 0xff5010, sonnenvogel: 0xffd040, uhrspinne: 0x9a6aff, meerhexe: 0x8aff4a, laubkoenig: 0xff9a30 };
+  FLUG2.forEach(k => SCHLAG.add(k));
   const HEB = { taube: 1.1, falke: 1.1, thunfisch: .9, dschinn: 1.15 };   // Flughöhe, wenn sie als Person in der Welt stehen
-  const HAT = new Set(['fahlhirsch', 'reiter', 'pferd', 'loewe', 'katze', 'eber', 'baer', 'mungo', 'elefant', 'kroete', 'krokodil', 'hase', 'kuerbis', 'giftapfel', 'dornling', 'polyp', 'hydra', 'schlange', 'grinsekatze', 'panther', 'wolf', 'spuerhund', 'fuchs', 'ziege', 'siebenschlaefer', 'raupe', 'grille', 'flamingo', ...SCHLAG]);
-  const AUS = /[?&]notier/.test(location.search), mats = new Map(); let pack = null;
+  const HAT = new Set(['fahlhirsch', 'reiter', 'pferd', 'loewe', 'katze', 'eber', 'baer', 'mungo', 'elefant', 'kroete', 'krokodil', 'hase', 'kuerbis', 'giftapfel', 'dornling', 'polyp', 'hydra', 'schlange', 'grinsekatze', 'panther', 'wolf', 'spuerhund', 'fuchs', 'ziege', 'siebenschlaefer', 'raupe', 'grille', 'flamingo', ...SCHLAG, ...LAUF2]);
+  const AUS = /[?&]notier/.test(location.search), mats = new Map(), packs = {};
   /* Aussehen = feste Punktfarbe + Anteil · Gegnerfarbe; Augen und Glut leuchten */
   function mat(hex) {
     let m = mats.get(hex); if (m) return m; const c = new T.Color(hex), l = c.r * .3 + c.g * .59 + c.b * .11; if (l < .16) c.lerp(new T.Color(.5, .48, .62), .24 - l); c.convertSRGBToLinear();
@@ -16,20 +20,20 @@ export function createTierfig({ T, TOUCH, glow, ersatz }) {
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * (.2 + vTg.y * 1.5);'); };
     m.customProgramCacheKey = () => 'zotik-tier'; mats.set(hex, m); return m;
   }
-  const load = () => pack || (pack = new Promise((res, rej) => new GLTFLoader().load('models/vf/tiere.glb', res, null, rej)).then(g => { const P = {};
+  const load = kind => { const datei = ZWEI.has(kind) ? 'wesen' : 'tiere'; return packs[datei] || (packs[datei] = new Promise((res, rej) => new GLTFLoader().load('models/vf/' + datei + '.glb', res, null, rej)).then(g => { const P = {};
     g.scene.traverse(o => { if (!o.isMesh) return; const [art, teil] = (o.userData.name || o.name).split('|'), A = o.geometry.attributes, n = A.position.count, s = o.scale.x;
       const nimm = (a, k, F, f) => { const u = new F(n * k), get = ['getX', 'getY', 'getZ']; for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) u[i * k + j] = a[get[j]](i) * f; return u; }, q = new T.BufferGeometry();
       const roh = a => (a.isInterleavedBufferAttribute ? a.data.array : a.array), nz = a => !a.normalized ? 1 : roh(a) instanceof Int16Array ? 1 / 32767 : roh(a) instanceof Int8Array ? 1 / 127 : 1;
       q.setIndex(o.geometry.index); q.setAttribute('position', new T.BufferAttribute(nimm(A.position, 3, Float32Array, s * nz(A.position)), 3)); q.setAttribute('normal', new T.BufferAttribute(nimm(A.normal, 3, Int8Array, 1), 3, true));
       q.setAttribute('color', new T.BufferAttribute(nimm(A.color, 3, Uint8Array, 1), 3, true)); q.setAttribute('tg', new T.BufferAttribute(nimm(A._tg, 2, Uint8Array, 1), 2, true)); q.computeBoundingSphere(); (P[art] = P[art] || {})[teil] = { q, p: o.position.clone() }; });
-    return P; }));
-  function make(kind, col, boss, person) {
+    return P; })); };
+  function make(kind, col, boss, person, notfall) {
     if (!HAT.has(kind) || AUS) return null; if (Array.isArray(col)) col = col[0]; const root = new T.Group(), body = new T.Group(), fl = SCHLAG.has(kind), L = [], neu = p => { const g = new T.Group(); (p || body).add(g); return g; }; const halt = neu(root); halt.add(body); if (person && fl) halt.position.y = HEB[kind] || 0; let farbe = col;
-    const head = neu(), tail = neu(), legs = fl ? [] : [neu(), neu(), neu(), neu()], sh = fl ? (kind === 'dschinn' ? [] : kind === 'wespe' ? [neu(), neu(), neu(), neu()] : [neu(), neu()]) : null;
+    const head = neu(), tail = neu(), legs = fl ? [] : [neu(), neu(), neu(), neu()], sh = fl ? (kind === 'dschinn' || (ZWEI.has(kind) && kind !== 'falter') ? [] : kind === 'wespe' ? [neu(), neu(), neu(), neu()] : [neu(), neu()]) : null;
     const P = { root, body, head, tail, legs, tierK: kind, tier: { fertig: false, tint(tc, k) { farbe = new T.Color(farbe).lerp(tc, Math.min(.7, k * 2)).getHex(); for (const m of L) m.material = mat(farbe); } } }; if (fl) { P.sh = sh; P.flap = true; }
-    load().then(A => { const D = A[kind]; for (const n in D) { const g = n === 'b' ? body : n === 'k' ? head : n === 's' ? tail : n[0] === 'f' ? sh[+n[1]] : legs[+n]; if (g !== body) g.position.copy(D[n].p); const m = new T.Mesh(D[n].q, mat(farbe)); m.castShadow = !TOUCH; m.receiveShadow = false; g.add(m); L.push(m); if (person && fl && n === 'b') m.onBeforeRender = () => { const t = performance.now() / 1000; sh.forEach((q, i) => { q.rotation.z = (i % 2 ? -1 : 1) * (.1 + Math.sin(t * (kind === 'thunfisch' ? 3 : 7)) * .4); }); halt.position.y = (HEB[kind] || 0) + Math.sin(t * 1.6) * .08; }; } P.tier.fertig = true; })
-      .catch(e => { console.warn('[Zotik] Tiere', e && e.message); if (ersatz) body.add(ersatz(kind, col, boss).root); });
-    if (kind === 'dschinn') body.add(glow(col, 2.6, 0, .1, 0, .35)); if (boss) { root.add(glow(0xfff0a0, 1.2, 0, .2, 0, .25)); body.add(glow(col, 4, 0, 1.3, 0, .25)); }
+    load(kind).then(A => { const D = A[kind]; for (const n in D) { const g = n === 'b' ? body : n === 'k' ? head : n === 's' ? tail : n === 'r' ? neu() : n[0] === 'f' ? sh[+n[1]] : legs[+n]; if (g !== body) g.position.copy(D[n].p); const m = new T.Mesh(D[n].q, mat(farbe)); m.castShadow = !TOUCH; m.receiveShadow = false; g.add(m); L.push(m); if (n === 'r') m.onBeforeRender = () => { g.rotation.y = performance.now() / 1000 * 1.3; }; if (person && fl && n === 'b') m.onBeforeRender = () => { const t = performance.now() / 1000; sh.forEach((q, i) => { q.rotation.z = (i % 2 ? -1 : 1) * (.1 + Math.sin(t * (kind === 'thunfisch' ? 3 : 7)) * .4); }); halt.position.y = (HEB[kind] || 0) + Math.sin(t * 1.6) * .08; }; } P.tier.fertig = true; })
+      .catch(e => { console.warn('[Zotik] Tiere', e && e.message); const q = notfall ? notfall() : ersatz && ersatz(kind, col, boss); if (q) body.add(q.root); });
+    if (kind === 'dschinn') body.add(glow(col, 2.6, 0, .1, 0, .35)); if (boss) { root.add(glow(0xfff0a0, 1.2, 0, .2, 0, .25)); body.add(glow(GLUT[kind] || col, 4, 0, 1.3, 0, .25)); } else if (FLUG2.includes(kind)) body.add(glow(col, 2.2, 0, 0, 0, .3));
     return P;
   }
   return { make, load, FLUG: SCHLAG, has: k => HAT.has(k) && !AUS };
