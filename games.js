@@ -27,7 +27,7 @@ const GAMES = [
   { id: 'riftzone', title: 'RIFTZONE', icon: '🌀', img: 'riftzone/card.png', bg: 'linear-gradient(160deg,#6a4be0,#c98be8 60%,#ffd83a)', glow: 'rgba(140,90,240,.55)',
     path: 'riftzone/', desc: 'Battle Royale auf der Insel Aurelia: abspringen, plündern, bauen, überleben. 7 Modi, darunter Rangliste, Blitz, Neustart und die Live-Insel, auf der alle zusammen online spielen, die gerade da sind. Wächter mit mythischen Waffen, Helden mit eigenen Kräften, Riftpass. Solo, Duo, Squad – offline mit Bots oder online per Link.' },
   { id: 'aeru', title: 'AERU – Die Sterneninseln', icon: '🐉', img: 'aeru/card.png', bg: 'linear-gradient(145deg,#15374f,#65bcae 55%,#efcb93)', glow: 'rgba(101,188,174,.5)',
-    path: 'aeru/', desc: '3D-Drachenabenteuer mit durchgehender Geschichte: 6 Kapitel, zwei Bosskämpfe, Tagebuch und Zielkompass, Flug mit Aufwinden, 144 Splitter. Tastatur oder Touch.' },
+    path: 'aeru/', desc: '3D-Drachen-Plattformer: Kristalldrachen befreien, Edelsteine sammeln, Eierdiebe jagen, gleiten, rammen, Feuer speien – 3 Reiche, 15 Gebiete, Flugprüfungen und 3 Bosse. Handy, PC, TV und Controller.' },
   { id: 'funkrenner', title: 'Funkrenner', icon: '🏃', img: 'funkrenner/card.jpg', bg: 'linear-gradient(145deg,#19f0ff,#7a5cff 55%,#ff3dc8)', glow: 'rgba(122,92,255,.55)',
     path: 'funkrenner/', desc: '3D-Runner à la Temple Run: 15 Level in Dschungel, Radiostudio und Fantasy-Welt, Endlos-Modus, 5 echte Helden, Upgrades – plus Beat-Modus mit 13 Sender-Songs und 🎹 über 100 Klavierlicht-Liedern.' },
   { id: 'anmacha-radio-match', title: 'Royal Radio Match 3D', icon: '👑', img: 'anmacha-radio-match/card.jpg', bg: 'linear-gradient(145deg,#ffcf4a,#a45cff 55%,#2c2070)', glow: 'rgba(255,207,74,.5)',

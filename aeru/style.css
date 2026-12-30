@@ -124,3 +124,4 @@ html.hoch #flight { flex-wrap: wrap; justify-content: center; width: 92vw; } htm
 @media (max-height: 460px) { #card { top: 14vh; } .mbox { padding: 16px 18px; } .logo { margin-bottom: 12px; } .titel .logo .l1 { font-size: 64px; } .mi { padding: 8px 14px; font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation-duration: .01s !important; transition-duration: .01s !important; } }
 html.im-dialog #bossbar, html.im-dialog #prompt, html.im-menu #prompt { opacity: 0; }
+.titel .mbox { padding: 6px 10px; }

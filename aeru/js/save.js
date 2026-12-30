@@ -12,5 +12,7 @@ function load() { const s = read(KS); return s && s.v === 4 ? Object.assign(fres
 export function has() { return !!S; }
 export function neu() { S = fresh(); store(); return S; }
 export function store() { if (S) write(KS, S); }
-export const lv = id => (S.lv[id] ||= { g: [], d: [], e: [], x: [], best: 0 });
+let TMP = null; // Titelbild ohne Spielstand: nichts speichern
+export const tmp = () => (TMP ||= fresh());
+export const lv = id => ((S || tmp()).lv[id] ||= { g: [], d: [], e: [], x: [], best: 0 });
 export function wipe() { try { localStorage.removeItem(KS); } catch (e) { /* egal */ } S = null; }

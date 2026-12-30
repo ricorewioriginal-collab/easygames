@@ -26,7 +26,7 @@ const D = (at, m, n, say, o = {}) => ({ at, m, n, say, ...o });
 export const LEVELS = {
   /* ================= REICH 1: SONNWIESEN ================= */
   sonnhof: { name: 'Sonnhof', realm: 1, kind: 'hub', theme: 'sonne', size: 250, seed: 3, water: -1.2, spawn: ['wiese', 0, 8, Math.PI],
-    base: { h: 0, amp: 1.3, f: 0.02 }, pits: [[40, 42, 22, -4.5]],
+    base: { h: 0, amp: 1.3, f: 0.02, ring: 28 }, pits: [[40, 42, 22, -4.5]],
     nodes: { wiese: [0, 56, 0.6, 14, { cliff: 0.35 }], hof: [0, 0, 4.4, 19, { cliff: 2.4 }], tor: [0, -60, 8.5, 15, { cliff: 2.6 }], muehle: [-54, 18, 7, 12, { cliff: 1.6 }], klippe: [56, -18, 12.5, 6.5, { cliff: 3.2, wob: 1.4 }],
       i1: [30, 36, 1.8, 2.6, { cliff: 4, wob: 0.5 }], i2: [40, 46, 2.6, 2.4, { cliff: 4, wob: 0.5 }], i3: [50, 36, 3.4, 2.4, { cliff: 4, wob: 0.5 }], i4: [44, 26, 4.4, 3.4, { cliff: 4, wob: 0.6 }],
       hafen: [-58, -46, 11, 9, { cliff: 2.8 }], garten: [54, -62, 9, 12, { cliff: 2.2 }], m1: [0, 32, 1.2, 6], m2: [0, -32, 6.4, 5] },

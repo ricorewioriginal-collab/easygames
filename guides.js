@@ -61,17 +61,18 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "aeru": {
-  "anleitung": "Aeru ist ein 3D-Drachenabenteuer über sechs Sterneninseln: Der Wind ist verstummt und du folgst der Spur durch die Geschichte (Kapitel, Quests, Bosse wie Vesper und Die Stille). Du läufst, springst, fliegst und kämpfst mit Windstößen gegen Gegner. Optional kannst du 168 Himmelssplitter sammeln (24 pro Insel), die Upgrades freischalten – ab 144 gibt es Sternenglanz. Bei Tod geht es zurück zum letzten Rastpunkt, der Questfortschritt bleibt.",
+  "anleitung": "AERU ist ein 3D-Drachen-Plattformer: Morbel der Graumacher hat alle Drachen in Kristall verwandelt. Als kleinster Drache Aeru befreist du sie mit dem Glühwürmchen Funkel, sammelst Edelsteine, jagst Krümeldieben die Dracheneier ab, meisterst Flugprüfungen und besiegst drei Bosse – in drei Reichen mit je einer Heimatwelt voller Portale.",
   "steuerung": [
-   "PC: WASD/Pfeile = Bewegen, Maus ziehen/Q/E/Mausrad = Kamera (C = hinter Aeru), Leertaste = Springen/Flügelschlag (halten = höher, in der Luft halten = gleiten), G = Flug ein/aus (im Flug Leertaste halten = steigen), Umschalt = Ausweichen bzw. im Flug sinken, F = Windstoß, R oder Enter = Sprechen/Tor, J = Tagebuch, Esc oder P = Pause",
-   "Touch: linker Stick = Bewegen, rechts wischen = Kamera, Tasten SPRUNG, FLUG, WIND, RAMM, REDEN (nur wenn jemand in der Nähe ist), ☰ = Tagebuch, Ⅱ = Pause",
-   "Controller: linker Stick oder Steuerkreuz = Bewegen, A = Springen/Bestätigen, X = Windstoß, Y = Sprechen, RT = Flug, LT = Rammstoß/sinken, LB/RB = Kamera drehen, Select = Tagebuch, Start oder B = Pause"
+   "PC: WASD/Pfeile = Laufen, Leertaste = Springen (halten = höher, in der Luft = Gleiten, im Gleiten = Schweben), J/F/Linksklick = Feueratem, Umschalt/K/Rechtsklick halten = Ansturm (in der Luft: Kopfstoß), Maus/Q/E = Kamera, R = Funkel zeigt Edelsteine, Tab = Reiseführer, Esc = Pause",
+   "Touch: links ziehen = Laufen, rechts wischen = Kamera, Tasten Sprung, Feuer, Ansturm und ✦, oben 🗺 und ⏸",
+   "Controller: linker Stick = Laufen, rechter Stick/LB/RB = Kamera, A = Springen/Gleiten, B = Feuer, X = Ansturm/Kopfstoß, Y = Funkel, Select = Reiseführer, Start = Pause"
   ],
   "tipps": [
-   "Türkise Aufwinde und der Boden laden die Flügelkraft wieder auf.",
-   "Das Tagebuch zeigt das aktuelle Ziel; ein Kompass und ein Lichtstrahl weisen den Weg."
+   "Gepanzerte Gegner rammen, große Gegner anfeuern.",
+   "Eisentruhen öffnet nur der Kopfstoß, Eisentore nur der Superansturm von den leuchtenden Pfeilen."
   ]
  },
+
  "anmacha-radio-match": {
   "anleitung": "Royal Radio Match 3D: ein 3D-Match-3 mit 200 Leveln in 10 Radio-Welten. Tausche zwei benachbarte Bauteile, drei gleiche in einer Reihe oder Spalte verschwinden. Jedes Level hat Ziele (Bauteile sammeln, Kisten, Moos, Eis oder Rauschen räumen, Pakete und Kassetten nach unten bringen, Punkte, Combos) in begrenzten Zügen. Vierer, L/T-Formen, Quadrate und Fünfer bauen Wellenrakete, Bassbombe, Funkdrohne und Frequenzkugel; zwei Spezialteile miteinander getauscht ergeben starke Kombos. Mit Sternen baust du das Funkhaus aus, Münzen gibt es nur fürs Spielen. Dazu Bonuslevel und ein Duell zu zweit oder gegen die KI.",
   "steuerung": [
