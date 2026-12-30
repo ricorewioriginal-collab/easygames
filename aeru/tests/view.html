@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#888}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script></head><body>
+<script type="module">
+import * as T from 'three'; import { preloadMon, Creature } from '../js/mon.js'; import { sky } from '../js/kit.js';
+const q = new URLSearchParams(location.search), ids = (q.get('id') || 'aeru').split(','), W = 1200, H = 700;
+const r = new T.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const s = new T.Scene(); const sk = sky(r, { az: 0.6, el: 0.5, sky: ['#5aa0e8', '#cfe4f4', '#fff0d0'], clouds: 1 }); s.add(sk.dome); s.environment = sk.env;
+const sun = new T.DirectionalLight('#fff0d8', 2.6); sun.position.set(3, 6, 4); sun.castShadow = true; s.add(sun, new T.HemisphereLight('#bfe0ff', '#6a5a3a', 0.6));
+const gnd = new T.Mesh(new T.CircleGeometry(30, 40).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#6a9a4a' })); gnd.receiveShadow = true; s.add(gnd);
+await preloadMon(ids); const cs = ids.map((id, i) => { const c = new Creature(id); c.g.position.x = (i - (ids.length - 1) / 2) * (+q.get('sp') || 1.6); c.g.rotation.y = +(q.get('ry') || 0.6); s.add(c.g); c.want = +(q.get('mv') || 0); if (q.get('act')) c.play(q.get('act')); return c; });
+const z = +(q.get('z') || 2.4), y = +(q.get('y') || 0.6); const cam = new T.PerspectiveCamera(35, W / H, 0.05, 500); cam.position.set(0, y + 0.4, z); cam.lookAt(0, y, 0);
+for (let i = 0; i < 30; i++) cs.forEach(c => c.update(+(q.get('t') || 0.03)));
+r.render(s, cam); window.done = 1;
+</script></body></html>

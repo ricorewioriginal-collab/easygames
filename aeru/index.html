@@ -15,75 +15,51 @@ b.textContent='\ud83d\udcf2 Als App installieren';x.textContent='\u2715';x.setAt
 b.style.cssText='all:unset;cursor:pointer;padding:9px 6px 9px 14px';x.style.cssText='all:unset;cursor:pointer;padding:9px 13px 9px 8px;opacity:.7';
 b.onclick=function(){d.remove();dp.prompt();dp=null};x.onclick=function(){d.remove();try{localStorage.setItem(K,Date.now())}catch(e){}};
 d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},15000)}})();</script><!--/pwa-->
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b2a35"><meta name="description" content="Aeru – Die Sterneninseln. Ein eigenständiges 3D-Drachenabenteuer für Browser und Handy."><title>AERU · Die Sterneninseln</title><link rel="icon" href="card.svg" type="image/svg+xml"><link rel="icon" href="card.png" type="image/png"><link rel="apple-touch-icon" href="card.png"><link rel="stylesheet" href="style.css?v=nextgen1"><script src="../cloud/anmacha-cloud.js" data-game="aeru" data-prefix="aeru-save-v1" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#123a4a">
+<meta name="description" content="AERU – Die Sterneninseln: 3D-Drachen-Plattformer. Befreie die Kristalldrachen, sammle Edelsteine, jage Eierdiebe, meistere Flugprüfungen und Bosse. Für Handy, PC, TV und Controller.">
+<title>AERU · Die Sterneninseln</title><link rel="icon" href="card.png" type="image/png"><link rel="stylesheet" href="style.css?v=r5">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script src="../cloud/anmacha-cloud.js" data-game="aeru" data-prefix="aeru-save-v4" defer></script>
 </head>
 <body>
-<div id="boot" role="status" aria-label="AERU lädt"><div class="bootCard"><div class="bootDragon" aria-hidden="true"><i></i><i></i><i></i></div><div class="bootLogo">AERU</div><small class="bootSub">DIE STERNENINSELN</small><div class="bootBar"><i id="bootFill"></i></div><p id="bootTip">Der Wind trägt dich, wenn du ihn lässt.</p></div></div>
-<script>(function(){var t=['Tipp: Drück Sprung in der Luft nochmal – Aeru gleitet weit.','Tipp: Halte die Rammtaste für einen Ansturm – er zerbricht Gegner und Schatzkörbe.','Tipp: Funkels Farbe zeigt deine Herzen. Lichtfalter heilen.','Tipp: Türkise Aufwinde laden deine Flügelkraft.','Tipp: Neben dem Inselstart warten Portale zur Bunten Insel und nach Zotik.','Tipp: Ein Controller wird sofort erkannt – PlayStation, Switch und Xbox.','Tipp: Der goldene Pfeil im Zielfeld zeigt immer zum nächsten Ziel.','Tipp: Im Heimathain östlich von Welt 1 führt ein Portal in jede Welt.'],n=0,f=document.getElementById('bootFill'),b=document.getElementById('boot');document.getElementById('bootTip').textContent=t[Math.floor(Math.random()*t.length)];window.__aeruBoot=function(){n++;if(f)f.style.width=Math.min(85,n*14)+'%'};addEventListener('load',function(){var t0=Date.now();(function w(){if(!window.__aeruReady&&Date.now()-t0<7000)return setTimeout(w,100);if(f)f.style.width='100%';setTimeout(function(){b.classList.add('done');setTimeout(function(){b.hidden=true},700)},250)})()})})();</script>
-<canvas id="world" aria-label="3D-Spielwelt" tabindex="-1"></canvas>
-<div id="graphicsNotice" hidden>Vereinfachter 2D-Modus</div>
-<div id="vignette"></div>
+<canvas id="gl" aria-label="AERU – 3D-Spielwelt" tabindex="-1"></canvas>
+<div id="boot" role="status" aria-label="AERU lädt"><div class="bootIn"><div class="bootLogo"><span>AERU</span><small>Die Sterneninseln</small></div><div class="bootBar"><i id="bootFill"></i></div><p id="bootTip">Halte Sprung gedrückt – Aeru springt höher. Drück in der Luft nochmal – er gleitet.</p><p id="bootErr" hidden></p></div></div>
 <div id="fade"></div>
-<header id="hud" hidden>
-  <div class="brand"><span id="health" role="img" aria-label="Lebensenergie"></span><small id="region">Die Sterneninseln</small></div>
-  <div class="stats"><span class="jewel" title="Edelsteine dieser Welt (Wert)"><i>◈</i><b id="jewels">0</b><small id="jewelMax">/0</small></span><span class="crystal" title="Himmelssplitter"><i>◆</i><b id="gems">0</b><small id="gemMax">/144</small></span><span class="chest" title="Himmelstruhen"><i>▣</i><b id="chests">0</b><small id="chestMax">/21</small></span><span class="cores" title="Leuchtkerne"><i>✺</i><b id="cores">0</b><small id="coreMax">/6</small></span></div>
-  <button id="journal" class="square" aria-label="Tagebuch">☰</button><button id="pause" class="square" aria-label="Pause">Ⅱ</button>
-</header>
-<aside id="quest" hidden aria-live="polite">
-  <small id="questLabel">◈ ZIEL</small><strong id="objective"></strong><span id="detail"></span><em id="why"></em>
-  <div id="compass" hidden><span id="compassArrow" aria-hidden="true">➤</span><span id="compassText"></span></div>
-  <span id="sideObjective"></span>
-</aside>
-<div id="flightHud" hidden><div class="flightHead"><i>✧</i><small id="flightState">FLÜGELKRAFT</small></div><div class="flightTrack"><i id="flightFill"></i></div><span class="keys"><kbd>G</kbd> Flug <kbd>␣</kbd> Schlag · halten: steigen <kbd>⇧</kbd> sinken</span></div>
-<canvas id="map" width="160" height="160" aria-label="Minikarte" hidden></canvas>
-<div id="bossHud" hidden><small id="bossName">VESPER</small><div><i id="bossBar"></i></div><span id="bossHint"></span></div>
-<div id="toast" role="status"></div>
 <div id="letterbox" aria-hidden="true"><i></i><i></i></div>
-<div id="chapterCard" hidden aria-live="polite"><small id="ccLabel"></small><strong id="ccTitle"></strong><span id="ccText"></span></div>
-<section id="cine" hidden aria-live="polite"><div class="cineBox"><small id="cineLabel"></small><p id="cineText"></p></div><button id="cineSkip" class="skip">Überspringen ⏭</button></section>
-<div id="trophy" hidden role="status"><i>🏆</i><div><small>TROPHÄE FREIGESCHALTET</small><strong id="trophyName"></strong><span id="trophyText"></span></div></div>
-<div id="worldCard" aria-hidden="true"><small id="worldNo">WELT 1</small><strong id="worldName"></strong><em id="worldTitle"></em></div>
-<div id="padHelp" aria-hidden="true"></div>
-<button id="prompt" hidden><kbd id="promptKey">R</kbd><span id="promptText"></span></button>
-<div id="perf" hidden></div>
-<div id="desktopHelp" hidden><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Bewegen</span><span><kbd>Maus</kbd><kbd>Q</kbd><kbd>E</kbd>Kamera</span><span><kbd>␣</kbd>Sprung</span><span><kbd>G</kbd>Flug</span><span><kbd>⇧</kbd>Rammen</span><span><kbd>F</kbd>Feuer</span><span><kbd>R</kbd>Reden</span><span><kbd>J</kbd>Tagebuch</span><span><kbd>Esc</kbd>Pause</span></div>
-<div id="touch" hidden>
-  <div id="stick" aria-label="Virtueller Bewegungsstick"><div id="knob"></div></div>
-  <div class="actions">
-    <button id="talk" aria-label="Sprechen">☷<small>REDEN</small></button>
-    <button id="dodge" aria-label="Rammstoß, im Flug sinken">↯<small>RAMM</small></button>
-    <button id="fly" aria-label="Flug aktivieren oder landen" aria-pressed="false">✧<small>FLUG</small></button>
-    <button id="attack" aria-label="Feueratem">🔥<small>FEUER</small></button>
-    <button id="jump" aria-label="Springen, in der Luft nochmal: Gleiten, dann Flügelschlag">↟<small>SPRUNG</small></button>
+<header id="hud" hidden>
+  <div class="zaehler">
+    <span id="hFunkel" data-n="3" title="Funkel"><i></i></span>
+    <span id="hGem" class="z"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/><path d="M2 9h20M8 3l4 18 4-18" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none"/></svg><b>0</b><small>/0</small></span>
+    <span id="hDr" class="z"><svg viewBox="0 0 24 24"><path d="M4 18c2-6 6-9 11-9 2 0 4-2 4-5 2 2 3 5 1 8 2 1 3 3 2 6-3-2-6-2-9 0-3 2-6 1-9 0z" fill="currentColor"/></svg><b>0</b><small>/0</small></span>
+    <span id="hEi" class="z"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="7" ry="9" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="#0003"/><circle cx="14" cy="16" r="2" fill="#0003"/></svg><b>0</b><small>/0</small></span>
   </div>
-  <span class="cameraHint">Rechts wischen: Kamera</span>
+  <div class="knoepfe"><button id="bAtlas" type="button" aria-label="Reiseführer">🗺</button><button id="bPause" type="button" aria-label="Pause">⏸</button></div>
+</header>
+<div id="flight" hidden></div>
+<div id="bossbar" hidden><b></b><div><i></i></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="card" aria-live="polite"></div>
+<div id="prompt" hidden></div>
+<div id="dlg" hidden aria-live="polite"></div>
+<div id="menu" hidden></div>
+<div id="touch" hidden>
+  <div class="tz"></div>
+  <div class="stick"><i></i></div>
+  <div class="tb">
+    <button type="button" data-a="hint" class="k hint" aria-label="Funkel zeigt Edelsteine">✦</button>
+    <button type="button" data-a="charge" class="k charge" aria-label="Ansturm (halten), in der Luft: Kopfstoß">➶<small>Ansturm</small></button>
+    <button type="button" data-a="fire" class="k fire" aria-label="Feueratem">🔥<small>Feuer</small></button>
+    <button type="button" data-a="jump" class="k jump" aria-label="Springen, in der Luft: Gleiten">⤒<small>Sprung</small></button>
+  </div>
 </div>
-<section id="menu" class="overlay"><div class="menuContent"><div class="logo"><small class="kicker">EIN DRACHENABENTEUER</small><h1>AERU</h1><div class="ribbon">DIE STERNENINSELN</div></div><p class="intro">Der Wind wird leiser. Du hast noch Flügel.</p><div id="menuStats" hidden></div><p id="saveNote" class="fine warn" hidden></p><nav class="menuButtons"><button id="continue" class="secondary" hidden><span class="ico">▶</span>Reise fortsetzen</button><button id="start" class="primary"><span class="ico">✦</span>Neues Abenteuer</button><a href="../" class="secondary"><span class="ico">⌂</span>Spielesammlung</a></nav><p class="portalNote">Portale in jeder Welt: <b>Bunte Insel</b> · <b>Zotik</b></p><p class="fine"><span id="menuHint" class="padHint"><kbd>↑</kbd><kbd>↓</kbd> Wählen <kbd>Enter</kbd> Bestätigen</span></p></div></section>
-<section id="pauseMenu" class="overlay centered" hidden><div class="panel wide">
-  <h2>PAUSE</h2>
-  <nav class="tabs" role="tablist"><button id="travelTabButton" role="tab">Reise</button><button id="journalTabButton" role="tab">Tagebuch</button><button id="settingsTabButton" role="tab">Einstellungen</button></nav>
-  <div id="travelTab" role="tabpanel"><div class="pauseGrid"><nav class="pauseButtons"><button id="resume" class="primary">Weiterfliegen</button><button id="rescue" class="secondary">Zum letzten Rastpunkt</button><button id="restart" class="secondary">Zum Inselstart</button><button id="toTitle" class="secondary">Speichern &amp; Titelbild</button></nav>
-    <div class="pauseInfo"><small>STEUERUNG</small><ul class="controls"><li><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Bewegen</li><li><span><kbd>␣</kbd></span>Sprung · in der Luft nochmal: gleiten · dann: Flügelschlag</li><li><span><kbd>G</kbd></span>Abheben / Landen · im Flug <kbd>␣</kbd> halten: steigen</li><li><span><kbd>⇧</kbd></span>Rammstoß (trifft Gegner, macht unverwundbar) · halten: Ansturm · im Flug: sinken</li><li><span><kbd>F</kbd></span>Feueratem (halten)</li><li><span><kbd>R</kbd></span>Sprechen / Tor</li><li><span><kbd>Q</kbd><kbd>E</kbd></span>Kamera · <kbd>C</kbd> hinter Aeru</li><li><span><kbd>J</kbd></span>Tagebuch</li></ul><p class="tip">Der goldene Pfeil im Zielfeld zeigt zum nächsten Ziel. Türkise Aufwinde heben dich an und laden die Flügelkraft. Graue Steinplatten sind Rastpunkte.</p></div></div>
-    <div class="islandSelect" aria-label="Inselwahl"><small>INSELWAHL</small><button id="travel0" class="secondary" disabled>Insel 1</button><button id="travel1" class="secondary" disabled>Insel 2</button><button id="travel2" class="secondary" disabled>Insel 3</button><button id="travel3" class="secondary" disabled>Insel 4</button><button id="travel4" class="secondary" disabled>Insel 5</button><button id="travel5" class="secondary" disabled>Insel 6</button><button id="travel6" class="secondary" disabled>Insel 7</button></div></div>
-  <div id="journalTab" role="tabpanel" hidden><div id="journalBody" class="journal"></div></div>
-  <div id="settingsTab" role="tabpanel" hidden><div id="settingsBody" class="settings"></div></div>
-</div></section>
-<section id="dialog" hidden aria-modal="true" role="dialog" aria-labelledby="speaker"><div class="portrait" id="portrait">✧</div><div class="dialogBody"><div class="nameplate"><h2 id="speaker"></h2><small id="role"></small></div><p id="speech" aria-live="polite"></p><button id="skip" class="skip" hidden>Überspringen ⏭</button><button id="next" class="next">Weiter ▾</button></div></section>
-<section id="notice" class="overlay centered" hidden><div class="panel"><small>SPIELSTAND ÜBERNOMMEN</small><h2>Willkommen zurück</h2><div id="noticeText"></div><nav class="pauseButtons"><button id="noticeOk" class="primary">Verstanden</button></nav></div></section>
-<section id="ending" class="overlay centered" hidden><div class="panel">
-  <small>DER NACHTGARTEN BLÜHT</small><h2>Sieben Kerne. Ein offener Himmel.</h2>
-  <div id="credits" class="credits"><div class="creditsRoll">
-    <p>Aeru hat die Windlaternen geweckt, die Erinnerungen des Bernsteinhains gehört, Vesper zugehört statt ihn nur zu besiegen, die Windwege geknüpft, das Echo der Wahrheit gefunden, den eingesperrten Wind befreit und den letzten Samen der Stille zum Blühen gebracht.</p>
-    <p>Der Himmelshafen in den Morgenruinen steht wieder offen – für alle, die sich im Himmel verirren. Und im Nachtgarten blüht jeden Abend Morgenschein.</p>
-    <h3>Mit</h3><p>Mira · Edda · Pip · Oru · Fenn · Nim · Sela · Ivo · Tavi · Luma · Tessa · Kito · Yara · Elin · Boro · Neri · Juno · Vela · Sorel · Mott · Pilla<br>und Vesper, Sternenwächter</p>
-    <h3>AERU – Die Sterneninseln</h3><p>Figuren, Welt, Geschichte und Musik wurden für dieses Spiel erstellt.<br>Bäume und Felsen: Wizp (CC0) · Gegner: Quaternius (CC0)<br>Three.js (MIT-Lizenz).</p>
-  </div></div>
-  <p id="endingStats"></p>
-  <nav class="pauseButtons"><button id="explore" class="primary">Weiter erkunden</button><button id="endTitle" class="secondary">Titelbild</button><a class="secondary" href="../">Spielesammlung</a></nav>
-</div></section>
-<div id="error" class="overlay centered" hidden><div class="panel"><h2>Aeru kann hier nicht zeichnen.</h2><p id="errorText">Bitte öffne das Spiel in einem aktuellen Browser.</p><nav class="pauseButtons"><button class="primary" onclick="location.reload()">Neu laden</button><a class="secondary" href="https://ricorewioriginal-collab.github.io/easygames/aeru/" target="_blank" rel="noopener">Im Browser öffnen</a><a class="secondary" href="../">Zur Spielesammlung</a></nav></div></div>
-<script src="vendor/three-compatible.min.js?v=128" onload="__aeruBoot()"></script><script src="../vendor/three-r128-gltfloader.js" onload="__aeruBoot()"></script><script src="content.js?v=nextgen1" onload="__aeruBoot()"></script><script src="story.js?v=nextgen1" onload="__aeruBoot()"></script><script src="quests.js?v=nextgen1" onload="__aeruBoot()"></script><script src="game.js?v=nextgen1" onload="__aeruBoot()"></script>
-<script src="../gamepad.js" data-pad-labels="ls=Laufen/Fliegen (analog); rs=Kamera; dpad=Bewegt/Menü; a=Springen · nochmal: Gleiten · dann Flügelschlag; b=Feueratem; x=Rammstoß · halten: Ansturm; y=Sprechen/Portal; rt=Flug an/aus; lt=Rammstoß · im Flug sinken; lb=Kamera links; rb=Kamera rechts; r3=Kamera hinter Aeru; select=Tagebuch; start=Pause" data-pad="a=Space/Enter b=KeyF x=ShiftLeft y=KeyR lt=ShiftLeft rt=KeyG lb=KeyQ rb=KeyE r3=KeyC select=KeyJ start=KeyP rs=none" defer></script>
+<script>
+(function(){var n=0,f=document.getElementById('bootFill');window.__aeruBoot=function(){n++;if(f)f.style.width=Math.min(96,20+n*25)+'%'};
+var t=['Halte Sprung gedrückt – Aeru springt höher. Drück in der Luft nochmal – er gleitet.','Gepanzerte Gegner lachen über Feuer. Ramm sie mit dem Ansturm!','Große Gegner sind zu schwer zum Rammen – feuer sie an.','Funkels Farbe zeigt deine Kraft: Gold, Blau, Grün.','Feuer einen Wolli an – sein Lichtfalter stärkt Funkel.','Eiserne Truhen öffnet nur ein Kopfstoß von oben.','Leuchtende Pfeile laden den Superansturm – damit brechen Eisentore.','Kristalldrachen befreist du, indem du sie berührst.'];document.getElementById('bootTip').textContent=t[Math.random()*t.length|0];
+var w=setInterval(function(){if(window.__aeruReady){clearInterval(w);var b=document.getElementById('boot');b.classList.add('weg');setTimeout(function(){b.remove()},900)}},120);
+addEventListener('error',function(e){var b=document.getElementById('bootErr');if(b&&!window.__aeruReady){b.hidden=false;b.textContent='AERU konnte nicht starten: '+(e.message||'Datei fehlt')+'. Bitte neu laden.'}});})();
+</script>
+<script type="module" src="js/main.js?v=r5"></script>
+<script src="../gamepad.js" data-pad="info nonav hud=off dlg=off" data-pad-labels="ls=Laufen / Auswählen; dpad=Laufen / Auswählen; rs=Kamera; a=Springen · halten: höher · in der Luft: Gleiten / Bestätigen; b=Feueratem / Zurück; x=Ansturm (halten) · in der Luft: Kopfstoß; y=Funkel zeigt Edelsteine; lb=Kamera links; rb=Kamera rechts; start=Pause; select=Reiseführer" defer></script>
 <script src="../egstat.js" defer></script>
 <script src="../bunte-insel/rueckweg.js" defer></script>
 <script src="../anmacha-podcast-tycoon/rueckweg.js" defer></script>
