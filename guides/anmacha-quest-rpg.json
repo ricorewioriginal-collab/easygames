@@ -113,7 +113,8 @@
     "Silas baut unterwegs ein Fahrzeug, das mitwächst: erst ein Dampfboot, dann ein U-Boot, am Ende ein Luftschiff. Auf der Weltkarte rufst du es mit der Werkzeugtaste, als Boot in der Nähe von Wasser. Aktion legt an, taucht oder landet.",
     "Lindmark hat am Schlossplatz ein Auftragsbrett, die Arena und das Schloss der Königin.",
     "Königin Adelind in Lindmark, Jarlin Sigrun in Hohenfrost und Emira Zahra in Aschgrund haben einen Thronsaal und eigene Aufgaben: Jagden, Botengänge und je ein Duell.",
-    "In Hafenau kannst du am Wasser angeln."
+    "In Hafenau kannst du am Wasser angeln.",
+    "Minikarte oben rechts: Sie dreht sich mit der Kamera, oben ist immer deine Blickrichtung, das goldene N zeigt nach Norden. Draußen zeigt sie Orte und dein nächstes Ziel (goldener Punkt, bei großer Entfernung am Rand), in Städten und Höhlen Türen (hellblau), ungeöffnete Truhen (gold), Leute (weiß) und Monster (rot). Abschalten unter Einstellungen, Minikarte."
    ]
   },
   {
@@ -168,6 +169,12 @@
    "p": [
     "Auf der Südostinsel, neben dem Schrein der Dunkelheit, liegt Jubelhafen. In der Jubelhalle gibt es Spiele, die es nur hier gibt: Klangfolge (merk dir die Töne und spiel sie nach) und Hoch oder Tief (rate, ob die nächste Karte höher oder tiefer ist). Dazu kommen das Sphärenrad und die Klangwalzen.",
     "An der Jubeltheke tauschst du Marken gegen besondere Preise, zum Beispiel die Jubelflöte und den Gauklermantel. Es gelten dieselben Marken wie in Lindmark."
+   ]
+  },
+  {
+   "t": "Glanzschätze",
+   "p": [
+    "Zwölf Glanzschätze sind in der Welt versteckt, acht an Land und vier auf offener See. Kommst du nah heran, funkelt es. Mit der Aktionstaste hebst du den Schatz, auf See vom Boot aus. Die Weltkarte im Menü zeigt, wie viele du schon hast. Wer alle zwölf findet, bekommt von einem Sammler 20 000 Gold."
    ]
   }
  ],
@@ -613,6 +620,13 @@
     "6: Leuchtturmwärter Ole in Muschelruh, nachdem Kapitän Ohneklang besiegt ist.",
     "7: Im Strudel nach dem Sieg über den Schlund im Süden des Meeres.",
     "8: Fischer Kai in Muschelruh, nachdem der Schlund besiegt ist."
+   ]
+  },
+  {
+   "t": "Fundorte der Glanzschätze",
+   "list": [
+    "An Land: Tonküste nordwestlich von Hafenau, Grollende Ebene östlich der Echogruft, Küste westlich von Lindmark, Rosental südlich vom Rosenhain, Weißer Norden östlich der Frostzinne, Aschenland nordöstlich von Aschgrund, Ufer des Spiegelsees südöstlich von Lindmark, Südostinsel nahe dem Schrein der Dunkelheit.",
+    "Auf See: im Binnenmeer nördlich vom Hafen, im Süden vor der Küste, im Südosten zwischen den Inseln, ganz im Nordosten nahe Wolkenheim."
    ]
   }
  ],

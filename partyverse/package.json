@@ -1,8 +1,8 @@
 {
   "name": "partyverse",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "PARTYVERSE – 3D-Brettspiel-Partyspiel mit 50 Layouts, 22 Minispielen und Online-Mehrspieler über Firebase",
+  "description": "PARTYVERSE – Brettspiel-Party in 3D mit 6 Welten, 27 Minispielen und Online-Mehrspieler über Firebase",
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts",
@@ -26,7 +26,6 @@
     "eslint": "9.39.5",
     "eslint-config-prettier": "9.1.0",
     "globals": "15.14.0",
-    "jsqr": "1.4.0",
     "prettier": "3.4.2",
     "tsx": "4.19.2",
     "typescript": "5.6.3",

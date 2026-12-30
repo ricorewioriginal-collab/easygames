@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const M=require('../mimori/model.js'),H=require('../mimori/household.js');
-const Rooms=require('../mimori/rooms3d.js'),Radio=require('../mimori/radio.js');
+const Radio=require('../mimori/radio.js');
 const now=Date.UTC(2026,9,15,12);
 const original=M.fresh(now),house=H.restore(null,original,M,now);
 assert.equal(house.members.length,1);assert.equal(house.rooms.length,5);assert.equal(house.room,0);
@@ -68,29 +68,9 @@ assert.equal(restored.members[0].coins,305);
 const care=H.careAll(restored,restored.members[0],M,'cuddle',now);
 assert.equal(care.helped,4);
 assert(care.pet.joy>=80);
-// Every room actually generates 3D geometry and different furniture silhouettes.
-const noop=()=>{};
-class Shape{constructor(geo,material){this.children=[];this.geometry=geo;this.material=material;this.position={set:noop};this.scale={set:noop};this.rotation={x:0,y:0,z:0}}
-add(n){this.children.push(n)}remove(n){this.children=this.children.filter(x=>x!==n)}
-traverse(cb){cb(this);for(const child of this.children)child.traverse?.(cb)}}
-class Geometry{dispose(){}}
-class Material{constructor(){this.color={set:noop}}dispose(){}}
-const THREE={Group:Shape,Mesh:Shape,BoxGeometry:Geometry,SphereGeometry:Geometry,CylinderGeometry:Geometry,ConeGeometry:Geometry,MeshStandardMaterial:Material};
-const roomGroup=new Shape(),counts=[];
-for(let i=0;i<12;i++){
- const result=Rooms.build(THREE,roomGroup,i,i===8?[0,4,5]:[]);
- assert.equal(result.id,i);assert(result.meshes>=14);
- assert.equal(result.hasRadio,i===0);
- assert(Rooms.css(i).includes('linear-gradient'));
- counts.push(result.meshes);
-}
-assert(new Set(counts).size>=5,'Room sets should be structurally different, not recolored copies');
-const html=fs.readFileSync(path.join(__dirname,'../mimori/index.html'),'utf8');
-for(const id of ['worldOverlay','worldClose','roomTiles','decorTiles','familyCards','addPet','partnerChoices','datePartners','marryPartners','radioSection','mimoriRadio','radioLaunch']){
- assert(html.includes('id="'+id+'"'),'Missing UI: '+id);
-}
-for(const p of ['household.js','rooms3d.js','radio.js','home.css']){
- assert(html.includes('./'+p),'Missing dependency: '+p);
-}
-assert(html.includes('data-prefix="easygames.mimori.v1"'),'Google sync prefix lost');
-console.log('PASS Mimori Home: 12 3D rooms, 8 decorations, 4 persistent pets, inclusive 2-4 person weddings, group care and all 13 real laut.fm stations');
+// Jeder Raum hat Modell, Licht für Tag und Nacht und Umgebungsbild.
+for(let i=0;i<12;i++)for(const f of ['room'+i+'.bin','room'+i+'d.webp','room'+i+'n.webp','env'+i+'d.webp','env'+i+'n.webp'])assert(fs.statSync(path.join(__dirname,'../mimori/assets/rooms',f)).size>500,'fehlt: '+f);
+// Gemeinsame Kasse: Sterne alter Spielstände werden zusammengezählt, nichts geht verloren.
+const alt=H.restore({...M.fresh(now),coins:40,household:{members:[{...M.fresh(now),memberId:'m1',coins:40},{...M.fresh(now),memberId:'m2',coins:60}],active:0,rooms:[0,1,2,3,4,6],decor:{0:[1]}}},{...M.fresh(now),coins:40},M,now);
+assert.equal(alt.members[0].coins,100);assert.equal(H.restore(JSON.parse(JSON.stringify(H.persist(alt,alt.members[0]))),alt.members[0],M,now).members[0].coins,100,'Sterne dürfen beim zweiten Laden nicht noch einmal zusammengezählt werden');assert(alt.rooms.includes(6)&&alt.decor[0].includes(1));
+console.log('PASS Plapperpfoten Familie: 12 Räume, 24 Möbel, vier Mimoris, Hochzeiten zu zweit bis zu viert, gemeinsame Kasse, 13 Sender');

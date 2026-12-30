@@ -1,53 +1,39 @@
 import * as THREE from 'three';
 
-/** Gemeinsame Toon-Materialien (Cartoon-Look): wenige Helligkeitsstufen, kräftige Farben. */
-let gradient: THREE.DataTexture | null = null;
-function gradientMap(): THREE.DataTexture {
-  if (!gradient) {
-    const data = new Uint8Array([
-      70, 70, 70, 255, 150, 150, 150, 255, 215, 215, 215, 255, 255, 255, 255, 255,
-    ]);
-    gradient = new THREE.DataTexture(data, 4, 1, THREE.RGBAFormat);
-    gradient.minFilter = gradient.magFilter = THREE.NearestFilter;
-    gradient.needsUpdate = true;
-    gradient.userData.shared = true;
-  }
-  return gradient;
-}
-
+/** Gemeinsame Materialien: glattes „Sammelfiguren“-Vinyl mit weichem Randlicht – reagiert auf Sonne, Himmel und Schatten. */
 const cache = new Map<string, THREE.Material>();
 
-/** Weiches Randlicht (Fresnel): Figuren und Objekte heben sich plastisch vom Hintergrund ab – kostet nur ein paar Rechenschritte. */
-const addRim = (sh: { fragmentShader: string }): void => {
+/** Weiches Randlicht (Fresnel): Figuren heben sich plastisch vom Hintergrund ab. */
+export const addRim = (sh: { fragmentShader: string }): void => {
   sh.fragmentShader = sh.fragmentShader.replace(
     '#include <opaque_fragment>',
     'float rimF = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n' +
-      'outgoingLight += (diffuseColor.rgb * 0.6 + 0.2) * rimF * 0.5;\n#include <opaque_fragment>',
+      'outgoingLight += (diffuseColor.rgb * 0.5 + 0.12) * rimF * 0.45;\n#include <opaque_fragment>',
   );
 };
 
-/** Toon-Material in einer Farbe (zwischengespeichert, wird beim Aufräumen NICHT freigegeben). */
+/** Vinyl-Material in einer Farbe (zwischengespeichert, wird beim Aufräumen NICHT freigegeben). */
 export function toon(
   color: number | string,
-  opts: { emissive?: number; emissiveIntensity?: number } = {},
-): THREE.MeshToonMaterial {
-  const key = `${new THREE.Color(color).getHexString()}|${opts.emissive ?? ''}|${opts.emissiveIntensity ?? ''}`;
-  let m = cache.get(key) as THREE.MeshToonMaterial | undefined;
+  opts: { emissive?: number; emissiveIntensity?: number; rough?: number; metal?: number } = {},
+): THREE.MeshStandardMaterial {
+  const key = `${new THREE.Color(color).getHexString()}|${opts.emissive ?? ''}|${opts.emissiveIntensity ?? ''}|${opts.rough ?? ''}|${opts.metal ?? ''}`;
+  let m = cache.get(key) as THREE.MeshStandardMaterial | undefined;
   if (!m) {
-    m = new THREE.MeshToonMaterial({
+    m = new THREE.MeshStandardMaterial({
       color,
-      gradientMap: gradientMap(),
-      ...(opts.emissive !== undefined
-        ? { emissive: opts.emissive, emissiveIntensity: opts.emissiveIntensity ?? 1 }
-        : {}),
+      roughness: opts.rough ?? 0.42,
+      metalness: opts.metal ?? 0,
+      ...(opts.emissive !== undefined ? { emissive: opts.emissive, emissiveIntensity: opts.emissiveIntensity ?? 1 } : {}),
     });
     m.onBeforeCompile = addRim;
-    m.customProgramCacheKey = () => 'toon-rim';
+    m.customProgramCacheKey = () => 'vinyl-rim';
     m.userData.shared = true;
     cache.set(key, m);
   }
   return m;
 }
+export const FONT = '"Fredoka", "Baloo 2", "Segoe UI", system-ui, sans-serif';
 
 /** Selbstleuchtendes Material (ohne Beleuchtung) */
 export function glow(color: number | string, opacity = 1): THREE.MeshBasicMaterial {
@@ -83,7 +69,7 @@ export function textSprite(
   const size = opts.size ?? 64;
   const c = document.createElement('canvas');
   const g = c.getContext('2d') as CanvasRenderingContext2D;
-  g.font = `800 ${size}px Inter, "Segoe UI", Arial, sans-serif`;
+  g.font = `700 ${size}px ${FONT}`;
   const w = Math.ceil(g.measureText(text).width) + size * 0.8;
   c.width = w;
   c.height = size * 1.5;
@@ -94,7 +80,7 @@ export function textSprite(
     g2.roundRect(0, 0, c.width, c.height, size * 0.4);
     g2.fill();
   }
-  g2.font = `800 ${size}px Inter, "Segoe UI", Arial, sans-serif`;
+  g2.font = `700 ${size}px ${FONT}`;
   g2.fillStyle = opts.color ?? '#ffffff';
   g2.textAlign = 'center';
   g2.textBaseline = 'middle';

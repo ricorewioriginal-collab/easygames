@@ -1,49 +1,19 @@
-import './style.css';
+import './ui/style.css';
+import { normCode, isCode } from './net/p2pLink';
 
-const params = new URLSearchParams(location.search);
-
-/** Startet entweder ein Entwickler-Labor (?lab=, ?charlab=, ?worldlab=) oder das Spiel */
 async function boot(): Promise<void> {
-  const lab = params.get('lab');
-  if (lab) {
-    const { startLab } = await import('./dev/lab');
-    startLab(lab, params);
-    return;
-  }
-  if (params.get('charlab')) {
-    const { startCharLab } = await import('./dev/charlab');
-    startCharLab(params);
-    return;
-  }
-  if (params.get('worldlab')) {
-    const { startWorldLab } = await import('./dev/worldlab');
-    startWorldLab(params);
-    return;
-  }
-  const host = document.getElementById('app');
-  if (!host) return;
+  const host = document.getElementById('app')!, q = new URLSearchParams(location.search);
   host.textContent = 'PARTYVERSE lädt …';
   try {
     const { App } = await import('./app/app');
-    const app = new App(host);
-    (window as unknown as { __app: unknown }).__app = app;
-    // Einladungslink (?room=CODE): direkt zum Beitreten
-    const room = (params.get('room') || '')
-      .toUpperCase()
-      .replace(/[^A-Z0-9]/g, '')
-      .slice(0, 5);
-    if (room) {
-      try {
-        history.replaceState(null, '', location.pathname);
-      } catch {
-        /* egal */
-      }
-      await app.go('p2p', { room });
-    } else await app.go('menu');
+    const room = normCode(q.get('room') ?? q.get('join') ?? ''), tv = q.has('tv') && q.get('tv') !== '0' && !room;
+    const app = new App(host, tv);
+    (window as unknown as { __pv: unknown }).__pv = app;
+    if (room) { try { history.replaceState(null, '', location.pathname); } catch { /* egal */ } }
+    await app.boot(isCode(room) ? room : '');
   } catch (e) {
     console.error(e);
-    host.textContent =
-      'PARTYVERSE konnte nicht gestartet werden. Dein Browser unterstützt WebGL möglicherweise nicht – bitte aktualisiere ihn oder versuche einen anderen.';
+    host.textContent = 'PARTYVERSE konnte nicht gestartet werden. Dein Browser unterstützt die 3D-Grafik (WebGL) möglicherweise nicht. Bitte aktualisiere ihn oder versuche einen anderen.';
   }
 }
 void boot();

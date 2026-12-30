@@ -1,5 +1,5 @@
 /*! AnMaCha Chat – Firestore-REST-Bausteine für den easygames-Chat (chat.html): Abfragen und Schreibvorgänge als reine Funktionen ohne DOM
- *  (Test: node tools/test-chat.mjs; gegen die echten Regeln: ricoville-src/firebase/chat.rules.test.mjs). Regeln: cloud/firestore.rules (Abschnitt „easygames-Chat“).
+ *  (Test: node tools/test-chat.mjs; gegen die echten Regeln: lumenau-src/firebase/chat.rules.test.mjs). Regeln: cloud/firestore.rules (Abschnitt „easygames-Chat“).
  *  Aufbau: chat/<raum>/m/<id> {u,n,x,t}, chat_last/<uid> {t} (Flutschutz), chat_online/<uid> {n,t}, chat_reports/<id>, chat_ban/<uid>, chat_admin/<uid>. */
 (function (root) {
   'use strict';

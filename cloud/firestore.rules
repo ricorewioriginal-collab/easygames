@@ -41,12 +41,12 @@ service cloud.firestore {
         && request.resource.data.rt.size() < 2000;
       allow list, update: if false;
     }
-    // ---- RicoVille-Nachbarn (Spark-Tarif, ohne Server). Der Schutz liegt allein in diesen Regeln:
+    // ---- Lumenau-Nachbarn (Sammlung heißt weiter ricoville_cities) (Spark-Tarif, ohne Server). Der Schutz liegt allein in diesen Regeln:
     //  - Jeder schreibt nur seine eigene Stadtansicht und seine eigene Nachbarliste.
     //  - In fremde Posteingänge passen nur kleine, fest geformte Nachrichten: höchstens eine je Absender, Art und Tag
     //    (Dokument-ID = Absender_Tag_Art; Ändern und Löschen am selben Tag ist verboten).
     //  - Der Empfänger darf eine Nachricht nur als erledigt markieren und erst ab dem Folgetag löschen.
-    //  Tests: ricoville-src/firebase (npm test, lokaler Emulator).
+    //  Tests: lumenau-src/firebase (npm test, lokaler Emulator).
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
     // Heutiger Tag in UTC als Zahl JJJJMMTT (dieselbe Rechnung macht das Spiel)

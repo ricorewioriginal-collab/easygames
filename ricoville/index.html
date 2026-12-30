@@ -1,38 +1,46 @@
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#2f7fd1" />
-    <meta name="description" content="RicoVille – Deine Stadt lebt! Gemütliches 3D-Städtebauspiel: Straßen, Häuser, Felder, Läden, Fabriken, Aufträge und Erweiterungen." />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="RicoVille" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <title>RicoVille – Deine Stadt lebt!</title>
-    <script src="../cloud/anmacha-cloud.js" data-game="ricoville" data-prefix="ricoville.save,ricoville.profile" data-mount="#cloudMount" defer></script>
-    <script type="module" crossorigin src="./assets/index-Ba31iYgM.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-Cyi9Njma.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DM7de2RE.css">
-  </head>
-  <body>
-    <div id="boot">
-      <div>
-        <div class="logo" aria-label="RicoVille"><span>R</span><span>i</span><span>c</span><span>o</span><span>V</span><span>i</span><span>l</span><span>l</span><span>e</span></div>
-        <div class="bar"><i></i></div>
-        <small>RicoVille wird geladen …</small>
-      </div>
-    </div>
-    <div id="app">
-      <canvas id="scene" aria-label="Stadtansicht"></canvas>
-      <div id="ui" role="main"></div>
-      <div id="cloudMount" class="hidden"></div>
-      <noscript>RicoVille benötigt JavaScript.</noscript>
-    </div>
-  <script src="../gamepad.js" data-pad="lb=Minus rb=Equal" data-pad-labels="ls=Verschieben; dpad=Verschieben; a=Öffnen · Bestätigen; b=Zurück; lb=Herauszoomen; rb=Hineinzoomen; rs=Zeiger" defer></script>
-<script src="../egstat.js" defer></script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b34">
+<meta name="robots" content="noindex">
+<title>RicoVille heißt jetzt Lumenau</title>
+<link rel="canonical" href="https://ricorewioriginal-collab.github.io/easygames/lumenau/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="../lumenau/favicon.svg" type="image/svg+xml">
+<!-- Alte Adresse: holt den Cloud-Spielstand von RicoVille auf das Gerät und leitet zu Lumenau weiter (dort wird er übernommen). -->
+<script src="../cloud/anmacha-cloud.js" data-game="ricoville" data-prefix="ricoville.save,ricoville.profile" data-mount="#cloud" data-board="off" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#0d1b34,#3b3468 60%,#b8695f);color:#fff;font:18px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center}
+main{width:min(440px,100%)}img{width:100%;max-width:340px;border-radius:28px;display:block;margin:0 auto 18px;box-shadow:0 18px 50px #0008}h1{font-size:27px;margin:0 0 8px}p{margin:0 0 16px}
+a.go{display:block;min-height:54px;padding:14px 20px;border-radius:18px;background:#ffb52e;color:#241503;font-weight:700;text-decoration:none}a.go:focus-visible{outline:4px solid #fff}
+#cloud{margin-top:18px;font-size:15px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<img src="../lumenau/card.jpg" alt="Lumenau: Küstenstadt mit Leuchtturm">
+<h1>RicoVille heißt jetzt Lumenau</h1>
+<p id="t">Neue Geschichte, neue Grafik, Freunde in Echtzeit. Deine Stadt zieht mit um.</p>
+<a class="go" id="go" href="../lumenau/" data-pad-first>Weiter zu Lumenau</a>
+<div id="cloud"></div>
+</main>
+<script>
+(function () {
+  var ziel = '../lumenau/' + location.search + location.hash, go = document.getElementById('go'), halt = false, weg = false;
+  go.href = ziel;
+  function weiter() { if (!halt && !weg) { weg = true; location.replace(ziel); } }
+  // Wer sich hier noch anmelden möchte, wird nicht mitten im Tippen weitergeleitet
+  document.getElementById('cloud').addEventListener('pointerdown', function () { halt = true; });
+  addEventListener('load', function () {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (l) { l.forEach(function (r) { if (/\/ricoville\/$/.test(r.scope)) r.update().catch(function () {}); }); }).catch(function () {});
+    var c = window.AnMaChaCloud, p = c && c.sync ? Promise.resolve(c.sync()).catch(function () {}) : Promise.resolve();
+    p.then(function () { setTimeout(weiter, 2500); });
+    setTimeout(weiter, 9000);
+  });
+})();
+</script>
+<script src="../gamepad.js" defer></script>
 </body>
 </html>

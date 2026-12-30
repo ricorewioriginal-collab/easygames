@@ -1,5 +1,4 @@
 import qrcode from 'qrcode-generator';
-import { t } from '../i18n';
 
 /** Zeichnet einen QR-Code (Einladungslink) auf ein Canvas */
 export function qrCanvas(text: string, px = 300): HTMLCanvasElement {
@@ -14,7 +13,7 @@ export function qrCanvas(text: string, px = 300): HTMLCanvasElement {
   c.width = c.height = size;
   c.style.cssText = `width:${Math.min(px, size * 2)}px;height:${Math.min(px, size * 2)}px;max-width:100%;image-rendering:pixelated;background:#fff;border-radius:10px`;
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', t('qr.alt'));
+  c.setAttribute('aria-label', 'QR-Code mit dem Einladungslink');
   const g = c.getContext('2d');
   if (g) {
     g.fillStyle = '#fff';
