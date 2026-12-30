@@ -2,82 +2,8 @@
    python3 tools/zotik-welten/lunaris.py [ziel.glb]   (pip install bpy)
    Jedes Teil ist ein Knoten mit seinem Namen; die Materialnamen (stein, sims, holz, eisen, gold, stoff, stoff2, glas, wasser, kristall, laub, bluete, ferne, licht)
    ersetzt das Spiel durch seine eigenen Oberflächen (lunaris.js). Vertexfarben tragen Schmutz und Schatten in den Fugen. Maße in Metern, z zeigt nach oben."""
-import bpy, sys, math, random
-from math import sin, cos, pi
-from mathutils import Vector, Matrix
-ZIEL = next((a for a in sys.argv[1:] if a.endswith('.glb')), 'zotik-src/public/models/welt/lunaris.glb')
-bpy.ops.wm.read_factory_settings(use_empty=True); random.seed(7)
-MAT = {}
-def mat(n):
-    if n not in MAT: MAT[n] = bpy.data.materials.new(n)
-    return MAT[n]
-
-class Teil:
-    """Sammelt Flächen je Material; ao(z) dunkelt unten ab."""
-    def __init__(s, name): s.name, s.v, s.f, s.m, s.sm, s.c = name, [], [], [], [], []
-    def add(s, v, f, m, glatt=False, M=None, c=1.0):
-        o = len(s.v); s.v += [tuple(M @ Vector(p)) if M else tuple(p) for p in v]; s.c += [c * random.uniform(.94, 1.0)] * len(v)
-        for q in f: s.f.append([i + o for i in q]); s.m.append(m); s.sm.append(glatt)
-    def dreh(s, prof, m, n=24, M=None, glatt=True, a0=0.0, c=1.0):
-        """Drehkörper; harte Kanten durch doppelte Ringe"""
-        for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
-            v = []; f = []
-            for i in range(n):
-                a = a0 + 2 * pi * i / n; v += [(r0 * cos(a), r0 * sin(a), z0), (r1 * cos(a), r1 * sin(a), z1)]
-            for i in range(n): j = (i + 1) % n; f.append((2 * i, 2 * j, 2 * j + 1, 2 * i + 1))
-            s.add(v, f, m, glatt, M, c)
-    def kasten(s, x, y, z, sx, sy, sz, m, b=.03, M=None, c=1.0):
-        """Kasten mit gefasten Kanten (Mitte x,y; z = Unterkante)"""
-        b = min(b, sx * .3, sy * .3, sz * .3); hx, hy = sx / 2, sy / 2; v = []; f = []
-        def ring(ix, iy, zz): return [(x + a * (hx - ix) , y + bb * (hy - iy), zz) for a, bb in ()]
-        pts = lambda e, zz: [(x - hx + b, y - hy + e, zz), (x + hx - b, y - hy + e, zz), (x + hx - e, y - hy + b, zz), (x + hx - e, y + hy - b, zz), (x + hx - b, y + hy - e, zz), (x - hx + b, y + hy - e, zz), (x - hx + e, y + hy - b, zz), (x - hx + e, y - hy + b, zz)]
-        R = [pts(b, z), pts(0, z + b), pts(0, z + sz - b), pts(b, z + sz)]
-        for r in R: v += r
-        for k in range(3):
-            for i in range(8): j = (i + 1) % 8; f.append((k * 8 + i, k * 8 + j, (k + 1) * 8 + j, (k + 1) * 8 + i))
-        f.append(tuple(range(7, -1, -1))); f.append(tuple(range(24, 32))); s.add(v, f, m, False, M, c)
-    def rohr(s, pts, r, m, n=8, M=None, c=1.0):
-        """Rohr entlang einer Linie; r Zahl oder Liste"""
-        P = [Vector(p) for p in pts]; v = []; f = []; up = Vector((0.13, .31, 1)).normalized()
-        for i, p in enumerate(P):
-            t = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized(); u = t.cross(up)
-            if u.length < .1: u = t.cross(Vector((1, 0, 0)))
-            u.normalize(); w = t.cross(u); rr = r[i] if isinstance(r, (list, tuple)) else r
-            for k in range(n): a = 2 * pi * k / n; v.append(tuple(p + u * cos(a) * rr + w * sin(a) * rr))
-        for i in range(len(P) - 1):
-            for k in range(n): j = (k + 1) % n; f.append((i * n + k, i * n + j, (i + 1) * n + j, (i + 1) * n + k))
-        f.append(tuple(range(n - 1, -1, -1))); f.append(tuple(range((len(P) - 1) * n, len(P) * n))); s.add(v, f, m, True, M, c)
-    def kugel(s, x, y, z, rx, ry, rz, m, n=14, k=8, c=1.0):
-        v = []; f = []
-        for i in range(k + 1):
-            t = pi * i / k
-            for j in range(n): a = 2 * pi * j / n; v.append((x + rx * sin(t) * cos(a), y + ry * sin(t) * sin(a), z + rz * cos(t)))
-        for i in range(k):
-            for j in range(n): q = (j + 1) % n; f.append((i * n + j, (i + 1) * n + j, (i + 1) * n + q, i * n + q))
-        s.add(v, f, m, True, None, c)
-    def kristall(s, x, y, z, r, h, m='kristall', n=6, kipp=0.0, dreh=0.0):
-        M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(dreh, 4, 'Z') @ Matrix.Rotation(kipp, 4, 'Y')
-        s.dreh([(0.001, 0), (r, h * .3), (r * .82, h * .68), (0.001, h)], m, n, M, False)
-    def sichel(s, x, y, z, R, dicke, m, M=None):
-        """Mondsichel in der xz-Ebene, Öffnung nach rechts"""
-        n = 22; v = []; f = []
-        for i in range(n + 1):
-            t = i / n; a = math.radians(48 + 264 * t); w = R * .34 * sin(pi * t) ** .8 + .002; d = dicke * (.25 + .75 * sin(pi * t))
-            c = Vector((x + cos(a) * (R - w * .5), y, z + sin(a) * (R - w * .5))); e = Vector((cos(a), 0, sin(a)))
-            v += [tuple(c + e * w * .5), tuple(c + Vector((0, d, 0))), tuple(c - e * w * .5), tuple(c - Vector((0, d, 0)))]
-        for i in range(n):
-            for k in range(4): j = (k + 1) % 4; f.append((i * 4 + k, i * 4 + j, i * 4 + 4 + j, i * 4 + 4 + k))
-        s.add(v, f, m, True, M)
-    def fertig(s, ao=.55, hoehe=1.2):
-        me = bpy.data.meshes.new(s.name); me.from_pydata(s.v, [], s.f); names = sorted(set(s.m))
-        for n in names: me.materials.append(mat(n))
-        me.polygons.foreach_set('material_index', [names.index(n) for n in s.m]); me.polygons.foreach_set('use_smooth', s.sm)
-        ob = bpy.data.objects.new(s.name, me); bpy.context.collection.objects.link(ob)
-        import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
-        ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
-        for i, p in enumerate(me.vertices): k = ao + (1 - ao) * min(1, max(0, p.co.z / hoehe)) ** .6; k *= s.c[i]; ca.data[i].color = (k, k, k, 1)
-        me.color_attributes.active_color = ca; print(s.name, len(me.loops) - 2 * len(me.polygons), 'Dreiecke'); return ob
-
+from bausatz import *
+ZIEL = ziel('lunaris')
 def achteck(r): return r / cos(pi / 8)
 
 # ---------- Mondbrunnen: achteckiges Becken auf zwei Stufen, Säule, zwei Schalen, Sichelmond ----------
@@ -316,6 +242,4 @@ for x0, x1, h in ((-44, -22, 14), (-22, 22, 20), (22, 46, 14)): t.kasten((x0 + x
 for i in range(30): t.kasten(-43 + i * 3, -2.3, 13.9 if abs(-43 + i * 3) > 22 else 19.9, 1.5, .6, 1.4, 'ferne', .05)
 t.fertig(.6, 40)
 
-import os; os.makedirs(os.path.dirname(ZIEL) or '.', exist_ok=True)
-bpy.ops.export_scene.gltf(filepath=ZIEL, export_format='GLB', export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_active_vertex_color_when_no_material=True, export_texcoords=False, export_animations=False)
-print(ZIEL, os.path.getsize(ZIEL) // 1024, 'KB')
+schreiben(ZIEL)
