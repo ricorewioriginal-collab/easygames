@@ -11,7 +11,7 @@ export const mesh = (g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z
   o.receiveShadow = true;
   return o;
 };
-export const GOLD = (): THREE.MeshStandardMaterial => toon(0xffc93a, { rough: 0.24, metal: 0.75, emissive: 0xff9500, emissiveIntensity: 0.18 });
+export const GOLD = (): THREE.MeshStandardMaterial => toon(0xffc93a, { rough: 0.24, metal: 0.4, emissive: 0xff9500, emissiveIntensity: 0.32 });
 export const box = (w: number, h: number, d: number, r = 0.08): THREE.BufferGeometry => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1));
 
 /** Die Krone: fünf Zacken mit Kugeln, Edelsteinen und Samtkissen */
@@ -120,6 +120,7 @@ export function stall(c1: number, c2: number, sign: string): THREE.Group {
     const e = mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.07, 14, 1, false, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(-Math.PI / 2), toon(i % 2 ? 0xffffff : c1), -1.155 + i * 0.33, 1.9, 1.0);
     g.add(p, e);
   }
+  if (!sign) return g;
   const l = label(sign, '#ffe27a', 0.85);
   l.position.set(0, 2.95, 0.3);
   g.add(l);

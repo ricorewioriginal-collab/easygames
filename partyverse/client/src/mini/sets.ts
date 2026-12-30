@@ -145,7 +145,7 @@ export const SETS: Record<string, SetDef> = {
       const [v0, r0] = at(94); const line = s.add(mesh(new THREE.PlaneGeometry(wide * 2, 0.9).rotateX(-1.57), new THREE.MeshStandardMaterial({ map: pattern('checker', 0xffffff, 0x201a38, 5, 1) })), v0.x, 0.03, v0.z, r0); line.castShadow = false;
       const b = new Batch(); for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283, R = 21 + (i % 3) * 3; if (Math.cos(a) * R < 9) b.put('paradox/' + ['building-skyscraper-a', 'building-m', 'building-c', 'building-skyscraper-c', 'building-h'][i % 5]!, Math.sin(a) * R * 1.2, -0.1, Math.cos(a) * R - 3, 0, 1); }
       b.put(M + 'grand-stand-covered', -2, 0, 0.6, 0, 1.2).put(M + 'grand-stand-covered', 2, 0, 0.6, 0, 1.2); for (let i = 0; i < 34; i++) { const a = i * 0.7 + 1, z = Math.cos(a) * (12 + (i % 4)); if (z < 7) b.put(TREES[i % 5]!, Math.sin(a) * (16 + (i % 5)), 0, z, i, 0.9 + (i % 3) * 0.2); } b.build(s.root); s.crowd(-2, 1.1, 1.2, 8, 0.7); s.crowd(2, 1.1, 1.2, 8, 0.7);
-      s.actors.length; const cars: THREE.Mesh[] = [];
+      const cars: THREE.Mesh[] = [];
       s.colors.forEach((col, i) => { const m = model(i % 2 ? M + 'race' : M + 'race-future'); m.scale.setScalar(0.62); const mt = packMat.clone(); mt.color.setHex(col).lerp(new THREE.Color(0xffffff), 0.25); mt.onBeforeCompile = packMat.onBeforeCompile; m.material = mt; s.root.add(m); cars.push(m); });
       s.every((_d, _t, q) => cars.forEach((m, i) => { const a = s.actors[i]!; m.position.copy(a.root.position); m.rotation.y = a.rig.root.rotation.y; a.rig.root.position.y = 0.3; a.ring.visible = false; if (a.rig.current !== 'idle') a.rig.play('idle'); if (q.boost[i] > 0) s.fx.add({ x: m.position.x - Math.sin(m.rotation.y) * 0.8, y: 0.25, z: m.position.z - Math.cos(m.rotation.y) * 0.8, life: 0.3, s0: 0.5, s1: 0, color: 0xff9d1f }); }));
     },
@@ -206,7 +206,7 @@ export const SETS: Record<string, SetDef> = {
       for (let i = -3; i <= 3; i++) s.add(cyl(0.16, 2, toon(0x7a5230)), i * 2.3, -0.5, 2.7);
       const back = s.add(mesh(new THREE.CircleGeometry(60, 48, 0, Math.PI).rotateX(-1.57), toon(0x86cc4e, { rough: 0.95 })), 0, -0.2, -8); back.castShadow = false;
       s.around(TREES, 50, 10, 30, -0.2, 1, 1.9, { front: -9.5, sx: 1.4 }); const b = new Batch(); for (let i = 0; i < 16; i++) b.put(M + (i % 3 ? 'stone-large-a' : 'log-large'), -15 + i * 2, -0.4, -8.2 + Math.sin(i * 3) * 0.6, i, 1); b.build(s.root);
-      s.actors; const fl: THREE.Group[] = [], rods: THREE.Mesh[] = [], lines: THREE.Line[] = [], sh: THREE.Mesh[] = [], fs: THREE.Mesh[] = [];
+      const fl: THREE.Group[] = [], rods: THREE.Mesh[] = [], lines: THREE.Line[] = [], sh: THREE.Mesh[] = [], fs: THREE.Mesh[] = [];
       s.colors.forEach((c) => {
         const f = grp(mesh(new THREE.SphereGeometry(0.22, 16, 10, 0, 7, 0, 1.57), toon(c)), mesh(new THREE.SphereGeometry(0.22, 16, 10, 0, 7, 1.57, 1.57), toon(0xffffff)), mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.35, 8), toon(0xffffff), 0, 0.3, 0)); s.root.add(f); fl.push(f);
         const r = mesh(new THREE.CylinderGeometry(0.03, 0.06, 2.4, 8).translate(0, 1.2, 0), toon(0x8a5a30)); s.root.add(r); rods.push(r);
@@ -232,7 +232,7 @@ export const SETS: Record<string, SetDef> = {
     ent: Object.fromEntries((['frog', 'slime_pink', 'crab', 'mushroom_king'] as const).map((f, i) => [['frog', 'slime', 'crab', 'mushroom'][i]!, (s: Stage): THREE.Object3D => { const g = s.figure(f, 1.05, 'walk'); g.root.userData['tick'] = (o: THREE.Object3D, e: { r: number }): void => { o.rotation.y = e.r; }; return g.root; }])),
     build(s, st) {
       s.ground(-0.05, 0x74bf46); s.floor(24, 7.6, 'dirt', 0xe2bd7c, 0xc99b58, { rep: 5, y: 0, z: -1.7, h: 0.1 }); const pod = [0, 1, 2, 3].map((i) => s.add(cyl(0.95, 0.5, toon(C4[i]!), 1.05), (i - 1.5) * 3.4, 0.2, 4.6)); void pod;
-      s.actors; s.every(() => s.actors.forEach((a) => { a.rig.root.position.y = 0.45; a.ring.position.y = 0.48; }));
+      s.every(() => s.actors.forEach((a) => { a.rig.root.position.y = 0.45; a.ring.position.y = 0.48; }));
       s.around([...TREES, M + 'bush-1-e'], 46, 9, 24, 0, 0.9, 1.6, { front: -6, sx: 1.5 });
       const w = st.what as number, S = sign(s, 0, 4.1, -5, 1.1); const val = [0, 1, 2, 3].map((i) => sign(s, (i - 1.5) * 3.4, 3.5, 4.6, 1.15));
       s.every((_d, _t, q) => { S(q.t < 17 ? `Zähl die ${CRITTER_NAME[w]}!` : q.done ? `Es waren ${q.n}!` : `Wie viele ${CRITTER_NAME[w]} waren es?`, '#ffe27a'); val.forEach((v, i) => v(q.open ? (q.ok[i] ? '✓ ' : '') + q.val[i] : '', q.ok[i] ? '#9dffb0' : '#fff')); });
@@ -386,7 +386,7 @@ export const SETS: Record<string, SetDef> = {
   hammer: {
     world: 'wurzelwild', cam: { look: [0, 0.4, 0], w: 6.4, h: 5.6, pitch: 0.8 }, noRing: true,
     build(s) {
-      s.ground(-2.4, 0x5f9e3a); const sh = new THREE.Shape(); sh.moveTo(-5.4, -4.6); sh.lineTo(5.4, -4.6); sh.lineTo(5.4, 4.6); sh.lineTo(-5.4, 4.6); for (const [x, z] of HOLES) { const h = new THREE.Path(); h.absarc(x, -z, 0.95, 0, 6.2832, false); sh.holes.push(h); }
+      s.ground(-2.4, 0x5f9e3a); const sh = new THREE.Shape(); sh.moveTo(-5.4, -4.6); sh.lineTo(5.4, -4.6); sh.lineTo(5.4, 4.6); sh.lineTo(-5.4, 4.6); for (const [x, z] of HOLES) { const h = new THREE.Path(); h.absarc(x, -z, 0.95, 0, 6.2832, true); sh.holes.push(h); }
       s.add(mesh(new THREE.ExtrudeGeometry(sh, { depth: 1.6, bevelEnabled: false, curveSegments: 28 }).rotateX(-1.5708).translate(0, -1.6, 0), [new THREE.MeshStandardMaterial({ map: pattern('grass', 0x8bd452, 0x5fae35, 0.3), roughness: 0.9 }), toon(0x6b4326, { rough: 0.95 })] as unknown as THREE.Material)); s.add(mesh(box(10.6, 0.2, 9, 0.05), toon(0x4a2f1c)), 0, -2, 0);
       for (const [x, z] of HOLES) s.add(mesh(new THREE.TorusGeometry(1.02, 0.16, 10, 36).rotateX(1.5708), toon(0xa8713f, { rough: 0.95 })), x, 0.03, z);
       const h = grp(mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.5, 28).rotateZ(1.57), toon(0xff5a6e)), mesh(new THREE.CylinderGeometry(0.74, 0.74, 0.3, 28).rotateZ(1.57), GOLD(), -0.5, 0, 0), mesh(new THREE.CylinderGeometry(0.74, 0.74, 0.3, 28).rotateZ(1.57), GOLD(), 0.5, 0, 0), mesh(new THREE.CylinderGeometry(0.11, 0.11, 3, 12).rotateX(1.57), toon(0xd9a463), 0, 0, 1.6)); s.root.add(h); const r = s.add(new THREE.Mesh(new THREE.RingGeometry(1.15, 1.32, 40).rotateX(-1.57), glow(0xff3a4a, 0.9)));
@@ -399,7 +399,7 @@ export const SETS: Record<string, SetDef> = {
     world: 'paradox', cam: { look: [0, 1.2, 0], w: 5.6, h: 3.6, pitch: 0.22 }, packs: ['paradox'], size: 1.2,
     build(s) {
       s.ground(-0.05, 0x6a5fc0); s.floor(16, 6, 'stone', 0xb3a8f0, 0x8f84d6, { rep: 4, h: 0.4 }); const b = new Batch(); for (let i = 0; i < 9; i++) b.put('paradox/' + ['building-a', 'building-e', 'building-b', 'building-f'][i % 4]!, -20 + i * 5, 0, -7.5, 0, 1); for (let i = 0; i < 9; i++) b.put('paradox/building-skyscraper-' + 'abcde'[i % 5]!, -30 + i * 8, 0, -22, 0, 1.3); b.build(s.root);
-      const S = sign(s, 0, 3.4, 0, 2.6), T = sign(s, 0, 1.2, 1, 0.8); s.every((_d, _t, q) => { S(q.ph === 1 ? '!' : q.ph === 0 ? q.sig : '', q.ph === 1 ? '#ffe000' : '#bfb4ff'); T(q.ph === 2 ? q.sig : '', '#fff'); s.world.sky; });
+      const S = sign(s, 0, 3.4, 0, 2.6), T = sign(s, 0, 1.2, 1, 0.8); s.every((_d, _t, q) => { S(q.ph === 1 ? '!' : q.ph === 0 ? q.sig : '', q.ph === 1 ? '#ffe000' : '#bfb4ff'); T(q.ph === 2 ? q.sig : '', '#fff'); });
       for (const x of [-6.5, 6.5]) { s.add(cyl(0.12, 4, toon(0x3b3468)), x, 2, -1.5); s.add(sph(0.35, glow(0xffe27a)), x, 4.1, -1.5); }
     },
   },
@@ -423,7 +423,7 @@ export const SETS: Record<string, SetDef> = {
         const dead = q.hp <= 0; d.root.position.x += (q.bx - d.root.position.x) * Math.min(1, dt * 10); d.root.position.z += (q.bz - d.root.position.z) * Math.min(1, dt * 10); d.root.position.y = dead ? -q.dead * 1.2 : 0.35 + Math.sin(t * 2.4) * 0.2; d.root.rotation.y = dead ? t * 16 : Math.sin(t) * 0.3; d.root.scale.setScalar(q.hurt > 0 ? 1.12 : 1);
         d.play(dead ? 'death' : q.hurt > 0 ? 'hit' : q.atk < 0.6 ? 'attack' : 'idle'); mast.position.set(d.root.position.x, d.root.position.y + 3.6, d.root.position.z); mast.visible = !dead;
         waves.forEach((m, i) => { const r = q.wave[i] as number | undefined; m.visible = r !== undefined; if (r !== undefined) { m.position.set(q.bx, 0.22, q.bz); m.scale.set(r, 14, r); } });
-        hp.position.set(0, 5.7, -5.6); hp.quaternion.copy(s.camera.quaternion); hp.children[1]!.scale.x = Math.max(0.001, q.hp / HP);
+        hp.position.set(0, 4.8, -5.6); hp.quaternion.copy(s.camera.quaternion); hp.children[1]!.scale.x = Math.max(0.001, q.hp / HP);
         have.forEach((o, i) => { const a = s.actors[i]!; o.visible = !!q.has[i]; o.position.set(a.root.position.x, a.root.position.y + 2.25, a.root.position.z); });
       });
       s.around(['nova/meteor', 'nova/rock_largeA', 'nova/satelliteDish_large'], 22, 17, 34, -6, 0.8, 1.7, { front: -7 }); void st; for (const x of [-6.6, 6.6]) s.add(model(M + 'satelliteDish_detailed', 2.6), x, 0, -5, -x * 0.1);

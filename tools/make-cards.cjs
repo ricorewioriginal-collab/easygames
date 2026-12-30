@@ -26,6 +26,8 @@ const CARDS = {
   'pestwacht': ['ÜBERLEBEN · AUFBAU · 3D', ['PEST-', 'WACHT'], '🏰', ['🌿', '⚔️']],
   'concrete-pulse': ['SKATE · 3D', ['CONCRETE', 'PULSE'], '🛹', ['⚡', '🏆']]
 };
+// Karten mit echtem Spielbild (card.jpg nicht überschreiben)
+const OWN = new Set(['partyverse']);
 function colors(id) {
   const src = fs.readFileSync(path.join(root, 'games.js'), 'utf8'), i = src.indexOf("id: '" + id + "'");
   const m = i >= 0 && /bg:\s*'([^']+)'/.exec(src.slice(i, i + 900));
@@ -55,6 +57,7 @@ function logoSvg(id) {
   const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 512, height: 512 }, deviceScaleFactor: 1 });
   for (const id of ids) {
     if (!CARDS[id]) { console.error('unbekannt: ' + id); process.exitCode = 1; continue; }
+    if (OWN.has(id)) continue;
     await page.setContent(html(id)); await page.waitForTimeout(150);
     const out = path.join(root, id, 'card.jpg');
     await page.screenshot({ path: out, type: 'jpeg', quality: 90, clip: { x: 0, y: 0, width: 512, height: 512 } });

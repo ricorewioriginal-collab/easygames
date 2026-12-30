@@ -2585,7 +2585,7 @@
   {
    "id": "partyverse",
    "title": "PARTYVERSE",
-   "desc": "3D-Brett-Partyspiel: 5 Welten, 50 Bretter, 22 Minispiele, 8 Figuren. Gegen Bots, lokal zu viert oder online mit Freunden per Raumcode. Handy und PC.",
+   "desc": "Die große Brettspiel-Party in 3D: 6 Welten mit eigenen Regeln, 27 Minispiele, 8 Figuren mit eigenem Würfel, Gefährten, Läden, Bosskampf und Bonuskronen. Allein gegen Computergegner, bis zu viert an einem Gerät oder online mit Handys und TV per Link und Raumcode.",
    "icon": "🎲",
    "img": "partyverse/card.jpg",
    "bg": "linear-gradient(145deg,#2a1a8a,#ff3e9d 55%,#2de2e6)",
@@ -2597,21 +2597,23 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "3D-Brett-Partyspiel: Jede Runde würfelt jeder, zieht Feld für Feld und wählt an Weggabelungen den Weg. Glimmer sind die Währung; am Chrono-Altar kostet ein Siegpunkt-Splitter 20 Glimmer. Nach jeder Runde spielen alle ein Minispiel (22 Stück), die Besten bekommen Glimmer. Wer nach der letzten Runde (inkl. Bonus-Splitter) die meisten Splitter hat, gewinnt. Modi: gegen Bots, lokal auf einem Gerät (2 bis 4), online per QR-Code/Text-Code.",
+    "anleitung": "Brettspiel-Party in 3D: Alle würfeln reihum, laufen über eine von sechs Welten und sammeln Glimmer. Für 20 Glimmer gibt es eine Krone. Nach jeder Runde treten alle in einem von 27 Minispielen an. Wer am Ende mit Bonuskronen die meisten Kronen hat, gewinnt. Allein gegen Computergegner, bis zu viert an einem Gerät oder online per Link, Code und QR-Code, auch mit TV und Handys.",
     "steuerung": [
-     "PC: Würfeln mit Leertaste oder Enter (Würfel mit „Stopp!“ anhalten); Weg per Knopf oder Feld anklicken; Kamera ziehen = drehen, Mausrad oder Q/E = Zoom; Esc = Pausemenü bzw. zurück. Spieltasten frei belegbar unter Optionen → ⌨️ Tastatur.",
-     "Gamecontroller: Steuerkreuz/linker Stick wählen und laufen, A bestätigen/würfeln, B zurück, X Aktion B, LB/RB Zoom, rechter Stick Zeiger, Start Pausemenü; Symbole (Xbox, PlayStation, Switch) und Belegung unter Optionen → 🎮 Controller.",
-     "Touch: Knöpfe und Felder antippen; Wischen = Kamera drehen, Zwei-Finger = Zoom; Minispiele mit virtuellem Stick und Knöpfen A/B bzw. Antippen.",
-     "Minispiele: WASD/Pfeile, Leertaste/Enter = A, Umschalt/X = B, Zielspiele auch mit Maus oder rechtem Stick; die Anleitung erscheint vor jedem Minispiel.",
-     "Online: im Menü „🌐 Online mit Freunden“ einen Raum eröffnen und Code, Link oder QR-Code teilen; Freunde treten von jedem Gerät bei."
+     "Überall gleich: Stick zum Laufen und Wählen, A und B für Aktionen.",
+     "PC: WASD oder Pfeile, Leertaste oder Enter = A, Umschalt oder E = B, Esc = Pause.",
+     "Touch: Knöpfe antippen; in Minispielen erscheinen Stick, A und B.",
+     "Gamecontroller: linker Stick oder Steuerkreuz, A, B, Start = Pause.",
+     "Zu zweit an einer Tastatur: WASD mit Leertaste und Pfeile mit Enter.",
+     "Online: „🌐 Online & Handys“ öffnen, Raum eröffnen und Code, Link oder QR-Code teilen."
     ],
     "tipps": [
-     "Bei Mautbrücken zahlst du 3 Glimmer oder ein Schlüsselfragment.",
-     "Auf manchen Brettern erscheinen und verschwinden Wege je Runde (gestrichelt): vorausplanen."
+     "Behalte 20 Glimmer, wenn die Krone in der Nähe ist.",
+     "Jede Figur hat einen eigenen Würfel: Brumm würfelt sicher, Zapp riskant.",
+     "Jede Welt hat ihre eigene Regel. Schau vor dem Zug auf die Karte."
     ]
    },
-   "size": 1428252,
-   "files": 47,
+   "size": 30184998,
+   "files": 120,
    "offline": true,
    "cloud": {
     "game": "partyverse",

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "6c686f9007c6",
- "generated": "2026-12-30T02:18:27+00:00",
- "commit": "c0d76b266a69b565acaecf2329e7364888bd67cf",
+ "version": "9c4c45628722",
+ "generated": "2026-12-30T04:30:59+00:00",
+ "commit": "1478c253d5bd1605d7e7bf377d7a540a4b0d936c",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12488,8 +12488,8 @@
   },
   {
    "p": "cloud/anmacha-gameach.js",
-   "s": 42980,
-   "h": "e828aaec11b441a33ad5463183bbcb499784e3126e14a6df2dad37f182801794"
+   "s": 42958,
+   "h": "d6f48e7da09525bf300cfc49a79ab299e9c38d042e2bb84ee3ecbcbc1dc1ba2b"
   },
   {
    "p": "cloud/fire-peer.js",
@@ -15683,8 +15683,8 @@
   },
   {
    "p": "games.js",
-   "s": 55503,
-   "h": "0f4b53b010c9aa2f83f9b4e5ed398b86559efd1d81d9340d44e09433831af6d2"
+   "s": 55622,
+   "h": "e810902ea581896f409abcce097ea5255fd9f964c9c4107d9770ffaaf30c8839"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -15763,8 +15763,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173271,
-   "h": "eb3fe3eb3da68eb81416ffc754d8f4b74459ea1ba901a9d655051afbf3a34578"
+   "s": 172773,
+   "h": "aa644e1dfc1637b4d0c646c1a51e1cd93b2d516cb0abbbac885bd60bc4e7d92c"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -16028,8 +16028,8 @@
   },
   {
    "p": "guides/partyverse.json",
-   "s": 35151,
-   "h": "0e9f05bd0973dd35e197bdcaf16489c6cad7a4e7a33851323bd812295e73257d"
+   "s": 18508,
+   "h": "d6028c28b9dbba1dd133974924a2011fdda00d47b663485039e9042893c4e177"
   },
   {
    "p": "guides/pestwacht.json",
@@ -16842,214 +16842,579 @@
    "h": "84db81b73347e2dad5bb89bc382900ffef258a6085bd9a2385288d0c47e03316"
   },
   {
-   "p": "partyverse/app/assets/BufferGeometryUtils-DMBVqCOs.js",
-   "s": 3832,
-   "h": "a67afd3193b6024d53946ea1fdb1c8b1de99f5d9da2b2e64ba8c895657e3e2a9"
+   "p": "partyverse/app/assets/app-Bn702yge.js",
+   "s": 1038485,
+   "h": "947cb89dd78fd2c9f9a36032f5ed9871dae98f65149080b14edf7d5dc9d06445"
   },
   {
-   "p": "partyverse/app/assets/achievements-Bvz2Aoa4.js",
-   "s": 2054,
-   "h": "74642ef743430c1d64246f83af456372eec6716dfcf7c42ebfc83f9440c85fc0"
+   "p": "partyverse/app/assets/index-C-FeX8HW.css",
+   "s": 27621,
+   "h": "a8464a81c919adb0a240263c79599615d5911a5573df99fec80f372335946568"
   },
   {
-   "p": "partyverse/app/assets/achievements-C1x9Muqj.js",
-   "s": 4818,
-   "h": "bc101688e837d32c0b3cdb0ee1fd8871b98b63ccddcdb529fa8a7f3fcbfb9502"
+   "p": "partyverse/app/assets/index-CtrGI33V.js",
+   "s": 5612,
+   "h": "3337c9143648427baea9ce03e6e6b87e376ffaa48ca525e35121eb84844bb2ae"
   },
   {
-   "p": "partyverse/app/assets/app-UXOzyU4W.js",
-   "s": 38301,
-   "h": "3dfa39c00ea9087b7c5f1b594d7f177626e60633ec117993cadda946e3117875"
+   "p": "partyverse/app/bilder/carnival.webp",
+   "s": 26336,
+   "h": "12ac1b0e05ec9e11044ae8025d20d172d16e3d0a9a56f09ccb370884062b0f49"
   },
   {
-   "p": "partyverse/app/assets/characters-BHwkMDbz.js",
-   "s": 37185,
-   "h": "39b5eebe860ee1cedc0b7827602593f71eccf92052e93cd762b8629cff0726d0"
+   "p": "partyverse/app/bilder/funkinsel.webp",
+   "s": 24754,
+   "h": "ecc0aa624a332c78d4e5375223656021d0a5bbd26a01181be93126d3bf57e4fb"
   },
   {
-   "p": "partyverse/app/assets/characters-H_6OcGOn.js",
-   "s": 2875,
-   "h": "6c2d8d5036188266a134f4a1dfb56c98fa5d9f39db881e4c5b6c399219dac80b"
+   "p": "partyverse/app/bilder/nova.webp",
+   "s": 22852,
+   "h": "66cae1cc5b068206860873adbbd5ad46f44cbf3175d83534677586e7d5e6c541"
   },
   {
-   "p": "partyverse/app/assets/charlab-Cm3jYLl9.js",
-   "s": 3644,
-   "h": "dfc1f8e5515794bbe9f34381892f46668db731824544e1b288a9ae743de87a42"
+   "p": "partyverse/app/bilder/paradox.webp",
+   "s": 32488,
+   "h": "178a085379f2057eea2a43578199e2a5edfae5277887a4ef089e9805d2a3eb62"
   },
   {
-   "p": "partyverse/app/assets/common-6-fqYyVn.css",
-   "s": 2172,
-   "h": "77d4938900a25fd60eae2954ad68c8a7363ef3411a0f94071aa4951d75b3b01e"
+   "p": "partyverse/app/bilder/prismara.webp",
+   "s": 19328,
+   "h": "b77354a1ea22bf0bc8152c01fd5654c17f472cea550dcb3f7b7acf625faebbd4"
   },
   {
-   "p": "partyverse/app/assets/common-Bg2hAuBq.js",
-   "s": 492,
-   "h": "8450d8c8d62c921095fa9dbb1d19d9d778bf71de0b8986434692725d050a1d05"
+   "p": "partyverse/app/bilder/wurzelwild.webp",
+   "s": 20174,
+   "h": "2289cd18575be9974805aed7a29847046bc6105e5fcae48b16a8823082c37d4b"
   },
   {
-   "p": "partyverse/app/assets/common-DlQXFOaa.js",
-   "s": 8538,
-   "h": "04e9347bdec268ace9b27241d7549f94833b9e2e80dc4059b8fbc3b54705d0ce"
+   "p": "partyverse/app/figuren/alien_big.glb",
+   "s": 202496,
+   "h": "acbb2bbc3c575b5f1fc6ec5db90bce80a206edafd766a3985e1191a54e380172"
   },
   {
-   "p": "partyverse/app/assets/controls-BgUKctVP.js",
-   "s": 185729,
-   "h": "a3a47c9682bbaec292db75e0ee21f9f536eb70f86eef193c6c7ae19f1b289e3a"
+   "p": "partyverse/app/figuren/bee.glb",
+   "s": 61528,
+   "h": "dbe1f01490d2d0c2c8ad86dadbce5993f8eec97932197be70f263198286b8efa"
   },
   {
-   "p": "partyverse/app/assets/cosmetics-DD48OgHx.js",
-   "s": 3766,
-   "h": "704dfc4e61bbfa9e6d4937191ce1d84b4a352c6cd1190fbc74e10659831fd5e2"
+   "p": "partyverse/app/figuren/blob_yeti.glb",
+   "s": 49488,
+   "h": "e36852fed17342522e87adcd5f09f3800c10c3696d246e274051a15c608741e5"
   },
   {
-   "p": "partyverse/app/assets/credits-DY10Nhk1.js",
-   "s": 1674,
-   "h": "d8c4b2a5542d4898f6f6a5dda949adef0566486593f3486bb45df5d99092b173"
+   "p": "partyverse/app/figuren/crab.glb",
+   "s": 73760,
+   "h": "def8e4a3a0e35ba9923670c2b819067b2f8e69c09fdd28d48c858aa2953ffa46"
   },
   {
-   "p": "partyverse/app/assets/engine-b7p47MrQ.js",
-   "s": 536140,
-   "h": "786aec5b61f710fcd7fba6a3eab0d2664b815d814a7c0057edaa6459c3259088"
+   "p": "partyverse/app/figuren/demon_blue.glb",
+   "s": 194900,
+   "h": "41e6bc6b554420ec39dad64dacc01f9f02d5adba24826e1823cecf1865260e84"
   },
   {
-   "p": "partyverse/app/assets/gameScreen-BwnH-0G9.js",
-   "s": 41541,
-   "h": "955a7756b08a1d2218038d32c31606ccc00ff64625e229de011396b6af52d89d"
+   "p": "partyverse/app/figuren/dragon_whelp.glb",
+   "s": 96084,
+   "h": "fd7eaf15d621873ad1525a1d41de82b90f5c2e7a51d280a43310e4bda4399546"
   },
   {
-   "p": "partyverse/app/assets/index-8ng3Vig7.js",
-   "s": 49822,
-   "h": "f34602cdd04eaff9cecb2b5d3d31a854fe6932014f961421855a323066f3a08d"
+   "p": "partyverse/app/figuren/frog.glb",
+   "s": 169864,
+   "h": "20d156405a379ee38d2c2cd856ca2f50151d2f7193bf4d8640cd48cb0aa24fa1"
   },
   {
-   "p": "partyverse/app/assets/index-DcDDdez9.js",
-   "s": 3655,
-   "h": "18244efd41fc1cfe77c220c1aadfa363e471ca42a1c87c28d91874a269d02f6a"
+   "p": "partyverse/app/figuren/ghost.glb",
+   "s": 99616,
+   "h": "3157d7a85c476a6d1430d04be61c676c9b05ded02dd25c24949fdb51d815dfbe"
   },
   {
-   "p": "partyverse/app/assets/index-DyL7gILq.css",
-   "s": 15651,
-   "h": "6e7b545a60ebe30c05cb84e7140a537aa24b731911028f28e9473916f6f7eaa2"
+   "p": "partyverse/app/figuren/mushroom_king.glb",
+   "s": 198844,
+   "h": "50db1ced7b079e0606d85b9a62bfdf3423f23e91aac1c47744004f4eb03835da"
   },
   {
-   "p": "partyverse/app/assets/index-E4InUCHo.js",
-   "s": 68116,
-   "h": "51162cb2faa7575e37d70b004472589a4219a014ece4c840f9d664df50dd3fd7"
+   "p": "partyverse/app/figuren/robot_large.glb",
+   "s": 114984,
+   "h": "755ba37a418a010a91277484824e15343f1d6790b6054e3181cd316cfa9f1176"
   },
   {
-   "p": "partyverse/app/assets/items-CDMi3g47.js",
-   "s": 3258,
-   "h": "dd9070cd0799a9c240664a9b0ce775626efcff27a9aed59562bd33f0a89f3288"
+   "p": "partyverse/app/figuren/slime_pink.glb",
+   "s": 34820,
+   "h": "7de220e22cea257d946d1e3c0f8bbfca8680a1a19f4d34716a951ce9b51b96f9"
   },
   {
-   "p": "partyverse/app/assets/keymap-Cuh1DX2A.js",
-   "s": 1724,
-   "h": "bb0e6b52711f1251f366e7b6a9bb6a507623c332b4d7d799df7cbae8a872e7de"
-  },
-  {
-   "p": "partyverse/app/assets/lab-cwESUbHg.js",
-   "s": 1664,
-   "h": "521d89a47a66fc360d8b3c3925d315c0dec6b9dd053a9e148e5edb16fe3ebf13"
-  },
-  {
-   "p": "partyverse/app/assets/mainMenu-jnZ1QIez.js",
-   "s": 3290,
-   "h": "a32c478b23d40c483ae107eff254b4cdfb9947184192676b8876afe0171277ab"
-  },
-  {
-   "p": "partyverse/app/assets/materials-x1UgsG__.js",
-   "s": 2159,
-   "h": "f0e48803dd60ae995f9dc762be72ba3f4009db44f8cf6356c37d0f599f6f6e96"
-  },
-  {
-   "p": "partyverse/app/assets/options-Do2ek7tE.js",
-   "s": 6006,
-   "h": "6be0b51c7fcbc8bcc5f2e76152d844e04c872975cf2bcd2763704a4032c176d1"
-  },
-  {
-   "p": "partyverse/app/assets/p2p-BFcf5sXp.js",
-   "s": 44519,
-   "h": "4213f29d2573246fb2992e1b24c9abe5f084e605665fb8a2f7472fb6ddd03fd4"
-  },
-  {
-   "p": "partyverse/app/assets/pickers-Clpp2VBI.js",
-   "s": 3088,
-   "h": "f7b2247af3df7148e783538d92169493470165b583b465901b848366fc22c8d7"
-  },
-  {
-   "p": "partyverse/app/assets/protocol-D15s5kg9.js",
-   "s": 1232,
-   "h": "6a27edae15bb4898939d4d84817a1cff341d4486a43ebca47996b0bb0f83e159"
-  },
-  {
-   "p": "partyverse/app/assets/registry-D9ofiO8N.js",
-   "s": 102468,
-   "h": "32f4b9273594735869ea3100b784694a981cae643dae4193a0b7bd30742bb625"
-  },
-  {
-   "p": "partyverse/app/assets/rng-heOttI8c.js",
-   "s": 998,
-   "h": "c94f20b2ec5326364a26d2f9afb5d101125f6f4d6a2008300b73773fa65330fa"
-  },
-  {
-   "p": "partyverse/app/assets/rules-BUIUF63t.js",
-   "s": 7274,
-   "h": "614c56f54b1debf9b4fda08de553ab261202c735e60c1cabbb40a658393b9d79"
-  },
-  {
-   "p": "partyverse/app/assets/session-CHP_gbDY.js",
-   "s": 24970,
-   "h": "b06d0f432d5e28a0d607ba6bda06f477e522405db69d08d64be86b18f77b7a10"
-  },
-  {
-   "p": "partyverse/app/assets/setup-Dc5ZaqbI.js",
-   "s": 3547,
-   "h": "44154f41340131aa5eb5a8d88b60718850ee65fb905a87d2db5c3ba60835b3a8"
-  },
-  {
-   "p": "partyverse/app/assets/simulate-BMyE_JP8.js",
-   "s": 2244,
-   "h": "f86b5a7b8b8d8270205879b521860297a7b239f61751e45d9ced6b72f0121a93"
-  },
-  {
-   "p": "partyverse/app/assets/types-CQvaslrR.js",
-   "s": 181,
-   "h": "47b65203ef336d5f986b3ddfaa77205b2bb78ae935503ce1dcebfa374ccab0b4"
-  },
-  {
-   "p": "partyverse/app/assets/types-HBBz0Yqt.js",
-   "s": 78,
-   "h": "d501abbf527729894b7e368bbfcf112fc5b0df8ecc15de9d52cbcaaa8f7b168e"
-  },
-  {
-   "p": "partyverse/app/assets/worldlab-BOB6gtZm.js",
-   "s": 1238,
-   "h": "0d54930e72f03c92780a16622b15174d44f0202636547b4fc9f153387215a94a"
+   "p": "partyverse/app/figuren/yeti.glb",
+   "s": 189692,
+   "h": "b911f4640d063dd246f406b5e90648d4b2bf2b0e5d6d1be374a3e83b7d110d63"
   },
   {
    "p": "partyverse/app/index.html",
-   "s": 1178,
-   "h": "3cf3f1b6e5f4f43840708e3e1d9e24c4bd07df5c9c0ab4cd4b0a79703a221818"
+   "s": 1152,
+   "h": "1713fad34a7b007edd4e592a6dd2179be4d7f842e95c727ad155fe1e5e43d2c1"
+  },
+  {
+   "p": "partyverse/app/musik/carnival.mp3",
+   "s": 646732,
+   "h": "a7d018b5cdf2426f5db4241ea922b201547b6c0509e3cbdc275ea9e2ec1ba689"
+  },
+  {
+   "p": "partyverse/app/musik/finale.mp3",
+   "s": 507551,
+   "h": "9c7f264a2aeccf4a7dbb9aa21723d1239235bcab194ad6ac62319ceb9c6f4ff7"
+  },
+  {
+   "p": "partyverse/app/musik/funkinsel.mp3",
+   "s": 860205,
+   "h": "eb87af5152df2d0465f222d1e29b1366d28cd616706e7c2a269db02657bdba38"
+  },
+  {
+   "p": "partyverse/app/musik/j_krone.mp3",
+   "s": 84368,
+   "h": "5c78d11469f0d9cdc6774183430306adffc1a71b40f00bf3a2d73434ad70cacb"
+  },
+  {
+   "p": "partyverse/app/musik/j_minisieg.mp3",
+   "s": 58350,
+   "h": "bb5a841dc0f788a513d07e7b24e083c07a145773f356e9bb58e6a00c65a60303"
+  },
+  {
+   "p": "partyverse/app/musik/j_stoer.mp3",
+   "s": 87189,
+   "h": "2a2350524c7cc189c2c67824286251a0be8fd8bccbf676f1ae1144c82af39690"
+  },
+  {
+   "p": "partyverse/app/musik/menue.mp3",
+   "s": 738265,
+   "h": "e0256bcbed4b4e8bb28b7a92f9d55e1b9f78e05cb12ba0c39deedab7f7ddb95e"
+  },
+  {
+   "p": "partyverse/app/musik/mini1.mp3",
+   "s": 428244,
+   "h": "3d9cf195108068ae14bd40e7755e755ab16640ce74d0da72b301af89ad46dc44"
+  },
+  {
+   "p": "partyverse/app/musik/mini2.mp3",
+   "s": 564289,
+   "h": "ee5fbe3a77a876a14fd728c5e049ae4cc9965b35a5384b581c6c9c588d6f17ca"
+  },
+  {
+   "p": "partyverse/app/musik/mini3.mp3",
+   "s": 461471,
+   "h": "2019558da13cf31357b77009c1a2f46690df5a78f00cf262faf5b538a9f147d3"
+  },
+  {
+   "p": "partyverse/app/musik/nova.mp3",
+   "s": 774941,
+   "h": "b7b7ab53d05baa8c85087025fc7741fda201d980aa28370d56108c92ab817905"
+  },
+  {
+   "p": "partyverse/app/musik/paradox.mp3",
+   "s": 893119,
+   "h": "a38340d98e70fd38686691f582e80a1573f862dec8c8f9435df24f99b0738ca6"
+  },
+  {
+   "p": "partyverse/app/musik/prismara.mp3",
+   "s": 966784,
+   "h": "7b113a5937be1b1326d985b0217725442764afd35ec940bc462d4630802967a7"
+  },
+  {
+   "p": "partyverse/app/musik/wurzelwild.mp3",
+   "s": 829798,
+   "h": "1880b0bfce44c27c7fa6414bb2511ef9a4b7fee6ff718ba80fe1d6ed7436ab85"
+  },
+  {
+   "p": "partyverse/app/packs/carnival.pvm",
+   "s": 375992,
+   "h": "58c1586a612b5cad7cdeb582d3831a555acee8655c5a1ef91ae9c5c680bcd498"
+  },
+  {
+   "p": "partyverse/app/packs/common.pvm",
+   "s": 390444,
+   "h": "01c745cc400284c968764f33005b0f3987c31e0d01c93bc3dcbd23fb318cfda6"
+  },
+  {
+   "p": "partyverse/app/packs/funkinsel.pvm",
+   "s": 394168,
+   "h": "e1799093c276bb25e7be46fea9b79b48a8715bc72bfe933156a11b4b1cf0c829"
+  },
+  {
+   "p": "partyverse/app/packs/mini.pvm",
+   "s": 641012,
+   "h": "6e504e85234bfb73fbe1b75ee6c6295a926f50f4b5343f3b574bd5d7fa45a88a"
+  },
+  {
+   "p": "partyverse/app/packs/nova.pvm",
+   "s": 632648,
+   "h": "9ac796b0f54958e1117c7afbae4485d46e2c5707a70ea5153eb97dfa78e39db7"
+  },
+  {
+   "p": "partyverse/app/packs/paradox.pvm",
+   "s": 934784,
+   "h": "5c0bb187d49c151acc9e3e9b0d644a31ef79da8e2e39dc32d5bf7e014df09924"
+  },
+  {
+   "p": "partyverse/app/packs/prismara.pvm",
+   "s": 622252,
+   "h": "3a985ec6e2189ac3d65e8597f055a0f1e3695ef6013253b06d0115795e2b7484"
+  },
+  {
+   "p": "partyverse/app/packs/wurzelwild.pvm",
+   "s": 652700,
+   "h": "72b979633d0004e4f1b0f1190a77c8eb6991aadd24f5b21f578e996638e2d854"
+  },
+  {
+   "p": "partyverse/app/schrift/fredoka.woff2",
+   "s": 29732,
+   "h": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+  },
+  {
+   "p": "partyverse/app/sfx/boom.mp3",
+   "s": 39228,
+   "h": "a4b44985d6bd3738c3f87975204b963c34b3811c880e96d51ac7d316b976d7b0"
+  },
+  {
+   "p": "partyverse/app/sfx/boost.mp3",
+   "s": 22614,
+   "h": "5eab3cf77b24529b7014d5c1782db601a5f87c157fac013a6961f267f59a9013"
+  },
+  {
+   "p": "partyverse/app/sfx/box.mp3",
+   "s": 13210,
+   "h": "06f1ada46499808fb0fefaf166396a4bbb79baff71d2eaebcc5bef94478abb42"
+  },
+  {
+   "p": "partyverse/app/sfx/bump.mp3",
+   "s": 2866,
+   "h": "a093151f921d6aa0baefd6996ae876df598b20137bb3a6c3fb81c30aae5c18df"
+  },
+  {
+   "p": "partyverse/app/sfx/got.mp3",
+   "s": 15091,
+   "h": "3fe49d1032e6a24f52ba75b51ee290053da991ddbd967178c2ab6576e524b61e"
+  },
+  {
+   "p": "partyverse/app/sfx/hit.mp3",
+   "s": 11016,
+   "h": "f5314bade58be63e40239ec59719ea5f5b786309a6c8a00530125454fec11eea"
+  },
+  {
+   "p": "partyverse/app/sfx/jubel.mp3",
+   "s": 60858,
+   "h": "b9db5d5446eeec60df9e68f95f4fd2499792b4cb1f3fee29e97de712e249923b"
+  },
+  {
+   "p": "partyverse/app/sfx/lap.mp3",
+   "s": 18539,
+   "h": "42c23127f3ce92b187bdf486635a258d7551ed04c87879942df491481db5cc35"
+  },
+  {
+   "p": "partyverse/app/sfx/pad.mp3",
+   "s": 14151,
+   "h": "31c50287230bf8ff467f5db374a2074355d88d48ee39f5b56a87b69dc3c4768f"
+  },
+  {
+   "p": "partyverse/app/sfx/slip.mp3",
+   "s": 12270,
+   "h": "e1fb8f64a0fb8eac3b4874cc1dcdf3f073620bb3c2d92aa7946a200664578112"
+  },
+  {
+   "p": "partyverse/app/sfx/smash.mp3",
+   "s": 9135,
+   "h": "640af66174c95bf73092656b50a9266e5c63aca71bad3b00dc84efb5f25aa878"
+  },
+  {
+   "p": "partyverse/app/sfx/splat.mp3",
+   "s": 3806,
+   "h": "f70600898933e8c97b3f38f7befccaba427cd020ebbced9636e2b923b9ffffc0"
+  },
+  {
+   "p": "partyverse/app/sfx/throw.mp3",
+   "s": 5374,
+   "h": "67f3c20da1a48730db95244410db7c7563fd012aac56b8c8674fbf97d4352a3e"
   },
   {
    "p": "partyverse/card.jpg",
-   "s": 42810,
-   "h": "271bb753fdc0bbd84a11aa1465e44b3052913d5dd41d0593472b54129baf391d"
+   "s": 72660,
+   "h": "365117a6345ee005530a37fa9a90ad7070dd1c55e65dd22a9d742456515913b5"
   },
   {
    "p": "partyverse/client/index.html",
-   "s": 1081,
-   "h": "398d547d61f845f950ceef2b8de41fb646afc9081db7af42330c7fe0e19950f5"
+   "s": 1055,
+   "h": "a31bb7fbc1b1d9d8bb429cd0d0e9d93eaf003d207893f2ec3c255953cc62bbd9"
   },
   {
-   "p": "partyverse/client/src/style.css",
-   "s": 20425,
-   "h": "af112b1ccf08d6faadb8927ee6501830526dd611192061ca32cd45ab7939797e"
+   "p": "partyverse/client/public/bilder/carnival.webp",
+   "s": 26336,
+   "h": "12ac1b0e05ec9e11044ae8025d20d172d16e3d0a9a56f09ccb370884062b0f49"
   },
   {
-   "p": "partyverse/client/src/ui/screens/screens.css",
-   "s": 2957,
-   "h": "c112791fe6c47c27e509ca95cba41d3346c7364bcdaf3affd201cfdafa977d82"
+   "p": "partyverse/client/public/bilder/funkinsel.webp",
+   "s": 24754,
+   "h": "ecc0aa624a332c78d4e5375223656021d0a5bbd26a01181be93126d3bf57e4fb"
+  },
+  {
+   "p": "partyverse/client/public/bilder/nova.webp",
+   "s": 22852,
+   "h": "66cae1cc5b068206860873adbbd5ad46f44cbf3175d83534677586e7d5e6c541"
+  },
+  {
+   "p": "partyverse/client/public/bilder/paradox.webp",
+   "s": 32488,
+   "h": "178a085379f2057eea2a43578199e2a5edfae5277887a4ef089e9805d2a3eb62"
+  },
+  {
+   "p": "partyverse/client/public/bilder/prismara.webp",
+   "s": 19328,
+   "h": "b77354a1ea22bf0bc8152c01fd5654c17f472cea550dcb3f7b7acf625faebbd4"
+  },
+  {
+   "p": "partyverse/client/public/bilder/wurzelwild.webp",
+   "s": 20174,
+   "h": "2289cd18575be9974805aed7a29847046bc6105e5fcae48b16a8823082c37d4b"
+  },
+  {
+   "p": "partyverse/client/public/figuren/alien_big.glb",
+   "s": 202496,
+   "h": "acbb2bbc3c575b5f1fc6ec5db90bce80a206edafd766a3985e1191a54e380172"
+  },
+  {
+   "p": "partyverse/client/public/figuren/bee.glb",
+   "s": 61528,
+   "h": "dbe1f01490d2d0c2c8ad86dadbce5993f8eec97932197be70f263198286b8efa"
+  },
+  {
+   "p": "partyverse/client/public/figuren/blob_yeti.glb",
+   "s": 49488,
+   "h": "e36852fed17342522e87adcd5f09f3800c10c3696d246e274051a15c608741e5"
+  },
+  {
+   "p": "partyverse/client/public/figuren/crab.glb",
+   "s": 73760,
+   "h": "def8e4a3a0e35ba9923670c2b819067b2f8e69c09fdd28d48c858aa2953ffa46"
+  },
+  {
+   "p": "partyverse/client/public/figuren/demon_blue.glb",
+   "s": 194900,
+   "h": "41e6bc6b554420ec39dad64dacc01f9f02d5adba24826e1823cecf1865260e84"
+  },
+  {
+   "p": "partyverse/client/public/figuren/dragon_whelp.glb",
+   "s": 96084,
+   "h": "fd7eaf15d621873ad1525a1d41de82b90f5c2e7a51d280a43310e4bda4399546"
+  },
+  {
+   "p": "partyverse/client/public/figuren/frog.glb",
+   "s": 169864,
+   "h": "20d156405a379ee38d2c2cd856ca2f50151d2f7193bf4d8640cd48cb0aa24fa1"
+  },
+  {
+   "p": "partyverse/client/public/figuren/ghost.glb",
+   "s": 99616,
+   "h": "3157d7a85c476a6d1430d04be61c676c9b05ded02dd25c24949fdb51d815dfbe"
+  },
+  {
+   "p": "partyverse/client/public/figuren/mushroom_king.glb",
+   "s": 198844,
+   "h": "50db1ced7b079e0606d85b9a62bfdf3423f23e91aac1c47744004f4eb03835da"
+  },
+  {
+   "p": "partyverse/client/public/figuren/robot_large.glb",
+   "s": 114984,
+   "h": "755ba37a418a010a91277484824e15343f1d6790b6054e3181cd316cfa9f1176"
+  },
+  {
+   "p": "partyverse/client/public/figuren/slime_pink.glb",
+   "s": 34820,
+   "h": "7de220e22cea257d946d1e3c0f8bbfca8680a1a19f4d34716a951ce9b51b96f9"
+  },
+  {
+   "p": "partyverse/client/public/figuren/yeti.glb",
+   "s": 189692,
+   "h": "b911f4640d063dd246f406b5e90648d4b2bf2b0e5d6d1be374a3e83b7d110d63"
+  },
+  {
+   "p": "partyverse/client/public/musik/carnival.mp3",
+   "s": 646732,
+   "h": "a7d018b5cdf2426f5db4241ea922b201547b6c0509e3cbdc275ea9e2ec1ba689"
+  },
+  {
+   "p": "partyverse/client/public/musik/finale.mp3",
+   "s": 507551,
+   "h": "9c7f264a2aeccf4a7dbb9aa21723d1239235bcab194ad6ac62319ceb9c6f4ff7"
+  },
+  {
+   "p": "partyverse/client/public/musik/funkinsel.mp3",
+   "s": 860205,
+   "h": "eb87af5152df2d0465f222d1e29b1366d28cd616706e7c2a269db02657bdba38"
+  },
+  {
+   "p": "partyverse/client/public/musik/j_krone.mp3",
+   "s": 84368,
+   "h": "5c78d11469f0d9cdc6774183430306adffc1a71b40f00bf3a2d73434ad70cacb"
+  },
+  {
+   "p": "partyverse/client/public/musik/j_minisieg.mp3",
+   "s": 58350,
+   "h": "bb5a841dc0f788a513d07e7b24e083c07a145773f356e9bb58e6a00c65a60303"
+  },
+  {
+   "p": "partyverse/client/public/musik/j_stoer.mp3",
+   "s": 87189,
+   "h": "2a2350524c7cc189c2c67824286251a0be8fd8bccbf676f1ae1144c82af39690"
+  },
+  {
+   "p": "partyverse/client/public/musik/menue.mp3",
+   "s": 738265,
+   "h": "e0256bcbed4b4e8bb28b7a92f9d55e1b9f78e05cb12ba0c39deedab7f7ddb95e"
+  },
+  {
+   "p": "partyverse/client/public/musik/mini1.mp3",
+   "s": 428244,
+   "h": "3d9cf195108068ae14bd40e7755e755ab16640ce74d0da72b301af89ad46dc44"
+  },
+  {
+   "p": "partyverse/client/public/musik/mini2.mp3",
+   "s": 564289,
+   "h": "ee5fbe3a77a876a14fd728c5e049ae4cc9965b35a5384b581c6c9c588d6f17ca"
+  },
+  {
+   "p": "partyverse/client/public/musik/mini3.mp3",
+   "s": 461471,
+   "h": "2019558da13cf31357b77009c1a2f46690df5a78f00cf262faf5b538a9f147d3"
+  },
+  {
+   "p": "partyverse/client/public/musik/nova.mp3",
+   "s": 774941,
+   "h": "b7b7ab53d05baa8c85087025fc7741fda201d980aa28370d56108c92ab817905"
+  },
+  {
+   "p": "partyverse/client/public/musik/paradox.mp3",
+   "s": 893119,
+   "h": "a38340d98e70fd38686691f582e80a1573f862dec8c8f9435df24f99b0738ca6"
+  },
+  {
+   "p": "partyverse/client/public/musik/prismara.mp3",
+   "s": 966784,
+   "h": "7b113a5937be1b1326d985b0217725442764afd35ec940bc462d4630802967a7"
+  },
+  {
+   "p": "partyverse/client/public/musik/wurzelwild.mp3",
+   "s": 829798,
+   "h": "1880b0bfce44c27c7fa6414bb2511ef9a4b7fee6ff718ba80fe1d6ed7436ab85"
+  },
+  {
+   "p": "partyverse/client/public/packs/carnival.pvm",
+   "s": 375992,
+   "h": "58c1586a612b5cad7cdeb582d3831a555acee8655c5a1ef91ae9c5c680bcd498"
+  },
+  {
+   "p": "partyverse/client/public/packs/common.pvm",
+   "s": 390444,
+   "h": "01c745cc400284c968764f33005b0f3987c31e0d01c93bc3dcbd23fb318cfda6"
+  },
+  {
+   "p": "partyverse/client/public/packs/funkinsel.pvm",
+   "s": 394168,
+   "h": "e1799093c276bb25e7be46fea9b79b48a8715bc72bfe933156a11b4b1cf0c829"
+  },
+  {
+   "p": "partyverse/client/public/packs/mini.pvm",
+   "s": 641012,
+   "h": "6e504e85234bfb73fbe1b75ee6c6295a926f50f4b5343f3b574bd5d7fa45a88a"
+  },
+  {
+   "p": "partyverse/client/public/packs/nova.pvm",
+   "s": 632648,
+   "h": "9ac796b0f54958e1117c7afbae4485d46e2c5707a70ea5153eb97dfa78e39db7"
+  },
+  {
+   "p": "partyverse/client/public/packs/paradox.pvm",
+   "s": 934784,
+   "h": "5c0bb187d49c151acc9e3e9b0d644a31ef79da8e2e39dc32d5bf7e014df09924"
+  },
+  {
+   "p": "partyverse/client/public/packs/prismara.pvm",
+   "s": 622252,
+   "h": "3a985ec6e2189ac3d65e8597f055a0f1e3695ef6013253b06d0115795e2b7484"
+  },
+  {
+   "p": "partyverse/client/public/packs/wurzelwild.pvm",
+   "s": 652700,
+   "h": "72b979633d0004e4f1b0f1190a77c8eb6991aadd24f5b21f578e996638e2d854"
+  },
+  {
+   "p": "partyverse/client/public/schrift/fredoka.woff2",
+   "s": 29732,
+   "h": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+  },
+  {
+   "p": "partyverse/client/public/sfx/boom.mp3",
+   "s": 39228,
+   "h": "a4b44985d6bd3738c3f87975204b963c34b3811c880e96d51ac7d316b976d7b0"
+  },
+  {
+   "p": "partyverse/client/public/sfx/boost.mp3",
+   "s": 22614,
+   "h": "5eab3cf77b24529b7014d5c1782db601a5f87c157fac013a6961f267f59a9013"
+  },
+  {
+   "p": "partyverse/client/public/sfx/box.mp3",
+   "s": 13210,
+   "h": "06f1ada46499808fb0fefaf166396a4bbb79baff71d2eaebcc5bef94478abb42"
+  },
+  {
+   "p": "partyverse/client/public/sfx/bump.mp3",
+   "s": 2866,
+   "h": "a093151f921d6aa0baefd6996ae876df598b20137bb3a6c3fb81c30aae5c18df"
+  },
+  {
+   "p": "partyverse/client/public/sfx/got.mp3",
+   "s": 15091,
+   "h": "3fe49d1032e6a24f52ba75b51ee290053da991ddbd967178c2ab6576e524b61e"
+  },
+  {
+   "p": "partyverse/client/public/sfx/hit.mp3",
+   "s": 11016,
+   "h": "f5314bade58be63e40239ec59719ea5f5b786309a6c8a00530125454fec11eea"
+  },
+  {
+   "p": "partyverse/client/public/sfx/jubel.mp3",
+   "s": 60858,
+   "h": "b9db5d5446eeec60df9e68f95f4fd2499792b4cb1f3fee29e97de712e249923b"
+  },
+  {
+   "p": "partyverse/client/public/sfx/lap.mp3",
+   "s": 18539,
+   "h": "42c23127f3ce92b187bdf486635a258d7551ed04c87879942df491481db5cc35"
+  },
+  {
+   "p": "partyverse/client/public/sfx/pad.mp3",
+   "s": 14151,
+   "h": "31c50287230bf8ff467f5db374a2074355d88d48ee39f5b56a87b69dc3c4768f"
+  },
+  {
+   "p": "partyverse/client/public/sfx/slip.mp3",
+   "s": 12270,
+   "h": "e1fb8f64a0fb8eac3b4874cc1dcdf3f073620bb3c2d92aa7946a200664578112"
+  },
+  {
+   "p": "partyverse/client/public/sfx/smash.mp3",
+   "s": 9135,
+   "h": "640af66174c95bf73092656b50a9266e5c63aca71bad3b00dc84efb5f25aa878"
+  },
+  {
+   "p": "partyverse/client/public/sfx/splat.mp3",
+   "s": 3806,
+   "h": "f70600898933e8c97b3f38f7befccaba427cd020ebbced9636e2b923b9ffffc0"
+  },
+  {
+   "p": "partyverse/client/public/sfx/throw.mp3",
+   "s": 5374,
+   "h": "67f3c20da1a48730db95244410db7c7563fd012aac56b8c8674fbf97d4352a3e"
+  },
+  {
+   "p": "partyverse/client/src/ui/style.css",
+   "s": 28143,
+   "h": "c2d3e86f2f60ea6cdb0806c79ecc9a9d0e296956c84306d7dceed4560b77d60a"
   },
   {
    "p": "partyverse/index.html",
@@ -17073,8 +17438,8 @@
   },
   {
    "p": "partyverse/sw.js",
-   "s": 1976,
-   "h": "62e8a79516cd0b3a130e39ca5050d271381432e99b5236be2f66d8ee51aa9940"
+   "s": 1980,
+   "h": "d2f0afe0ab74f773850c4d9e5c87068205a06132c5993891a55a2acb059bb29d"
   },
   {
    "p": "pestwacht/card.jpg",
@@ -31063,8 +31428,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249313,
-   "h": "4d38970a3c7bb9075e7618d132be9327211aa2c090c19045a6ed71ad380c60ab"
+   "s": 248939,
+   "h": "2835f6647797c1da4f8531e25c1cb032a3cc2b55ba7fe7aa0f7deba2f8174b0e"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -34178,8 +34543,8 @@
   },
   {
    "p": "thumbs/partyverse.webp",
-   "s": 14740,
-   "h": "4731f6903a27ec543670c8bc74fe93afc3aea15c2ff7bce30f12bb365f416249"
+   "s": 31584,
+   "h": "35aaa2b3184484a34825d4f11b7e42402549801f677558584e6972b1c78ae2c0"
   },
   {
    "p": "thumbs/pestwacht.webp",
@@ -34259,7 +34624,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2022,
-   "h": "c0285557f0e8ec807bbac968da62273b21383af91ee4ac00256de350a13699a2"
+   "h": "25771daaf0e74d38294572d6707e517de665e2a80ac4bf9f039d45022b1ff5bb"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

@@ -49,7 +49,7 @@ export class TitleView implements View {
       g.add(r.root);
       this.rigs.push({ id: c.id, r, x, z, next: 1 + i * 0.9 });
     });
-    for (const [x, z, t, c] of [[-13, -9, 'PARTY', 0xff5a6e], [13, -9, 'VERSE', 0x3fa9ff], [-6.5, -14, 'SPASS', 0xffb02e], [6.5, -14, 'GLÜCK', 0x4fd66b]] as const) { const s = stall(c, 0xffd9a0, t); s.position.set(x, -1, z); s.rotation.y = -x * 0.035; s.scale.setScalar(1.9); g.add(s); }
+    for (const [x, z, t, c] of [[-13, -9, '', 0xff5a6e], [13, -9, '', 0x3fa9ff], [-6.5, -14, 'SPASS', 0xffb02e], [6.5, -14, 'GLÜCK', 0x4fd66b]] as const) { const s = stall(c, 0xffd9a0, t); s.position.set(x, -1, z); s.rotation.y = -x * 0.035; s.scale.setScalar(1.9); g.add(s); }
     void loadPack('carnival').then(() => void 0).catch(() => void 0);
     void loadPack('mini').then(() => { const b = new Batch(); for (let i = 0; i < 26; i++) { const a = 1.9 + (i / 25) * 2.5, R = 21 + (i % 4) * 3; b.put('mini/' + ['tree-1-a', 'tree-3-a', 'tree-5-c', 'tree-1-b'][i % 4]!, Math.sin(a) * R * 1.3, -1, Math.cos(a) * R, i, 1.4 + (i % 3) * 0.3); } b.build(g); }).catch(() => void 0);
   }

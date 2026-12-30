@@ -15,7 +15,7 @@ import { pattern, type Pattern } from './tex';
 import { SETS } from './sets';
 
 export interface Cam { look: [number, number, number]; w: number; h: number; pitch?: number; fov?: number; turn?: boolean }
-export type AnyState = Omit<Base, 'k'> & { k: any } & Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+export type AnyState = Omit<Base, 'k'> & { k: any } & Record<string, any>;  
 export interface SetDef {
   world: string;
   cam: Cam;
