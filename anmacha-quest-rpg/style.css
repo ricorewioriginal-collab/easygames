@@ -135,3 +135,5 @@ kbd.t-ok:before{content:'Enter'}kbd.t-tool:before{content:'F'}kbd.t-lr:before{co
 #raetsel.puls{animation:rpuls .5s}
 @keyframes rpuls{40%{box-shadow:0 0 0 2px var(--aether),0 0 18px var(--aether)}}
 .hoch #raetsel{top:auto;bottom:calc(150px + var(--sb))}
+
+.tonfeld{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;padding:1em;max-width:28em;margin:0 auto}.tonfeld i{aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.35;box-shadow:inset 0 -6px 12px rgba(0,0,0,.35);transition:opacity .12s,transform .12s}.tonfeld i.an{opacity:1;transform:scale(1.08);box-shadow:0 0 22px var(--c),inset 0 -6px 12px rgba(0,0,0,.2)}
