@@ -113,3 +113,10 @@ kbd.t-ok:before{content:'Enter'}kbd.t-tool:before{content:'F'}kbd.t-lr:before{co
 
 #kampf .trupp { transition: opacity .25s, transform .25s; }
 @media (orientation: landscape) { #kampf.schau .trupp { opacity: .22; } }
+/* Feinschliff: Geisterbilder, Ansage unter Bossleiste, Siegtafel immer mit sichtbarem Weiter */
+.gk img.gb{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:50%;display:block}
+#lvls{transition:opacity .3s,top .2s}
+@media (orientation: landscape){#kampf:has(.gf.boss) .ansage{top:calc(31% + var(--st))}}
+.beute>.knopf.start{position:sticky;bottom:0;z-index:1;margin-top:.4em;box-shadow:0 6px 0 10px var(--platte)}
+@media (orientation: landscape) and (max-height:560px){.beute:not(.tot){top:calc(8px + var(--st));transform:none;width:min(900px,74vw);max-height:calc(100vh - 16px - var(--st) - var(--sb));padding:.9em 1.3em 1em;font-size:.86em;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:start}.beute:not(.tot)>:not(.auf){grid-column:1/-1}.beute h2{font-size:2.1em}.beute .auf{align-items:flex-start}.beute .auf small{font-size:.76em}.beute>.knopf.start{justify-self:center}}
+.hoch .beute{bottom:auto;top:calc(10vh + var(--st));max-height:min(64vh,calc(100vh - 34vh))}
