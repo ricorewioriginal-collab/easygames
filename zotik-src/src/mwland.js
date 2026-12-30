@@ -70,15 +70,16 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       b.box(-34, .35, -54.5, 1.4, 1, 1.9, 0x5a4a3a, { solid: 1 }); for (let i = 0; i < 4; i++) b.oct(-34 + (i - 1.5) * .3, 1.05, -54.5 + (i % 2) * .4, .18, .26, .18, 0xc8a0ff, { mat: { e: 0x8a5ad8, ei: 1.4 } });
       // Schloss der Königin: Bergfried, Türme mit Spitzdächern, violette Fenster, Dornenhecken
       const SW = 0x3a3442, SR = 0x2a1a3a;
+      b.teil('burg', 10, -89, { y: 0, abs: 1 }, () => {
       b.box(10, 0, -89, 14, 12, 10, SW, { solid: 1, mat: { r: .9 } }); b.box(10, 12, -89, 15, .8, 11, 0x2a2432); for (let i = 0; i < 6; i++) b.box(4 + i * 2.4, 12.8, -83.6, .9, .9, .5, SW);
       for (const [x, z, r, h] of [[1, -82, 2.4, 17], [19, -82, 2.4, 17], [5, -95, 2, 22], [15, -95, 2, 20]]) K.tower(x, z, r, h, SW, SR, r * 3.2, { win: 0xa060ff });
       b.box(10, 0, -83.98, 4, 5.4, .1, 0x0a080c, { cast: false }); b.cone(10, 5.4, -83.95, 2, 1.6, SW, { cast: false, rz2: .1 });
       for (const x of [6.2, 13.8]) b.box(x, 6.5, -83.96, 1.2, 1.8, .08, 0xb080ff, { mat: { e: 0x8a4aff, ei: 1.6 }, cast: false });
-      K.wall(1, -82, 6, -82, 7, 1.6, SW, { cren: 1 }); K.wall(14, -82, 19, -82, 7, 1.6, SW, { cren: 1 });
+      K.wall(1, -82, 6, -82, 7, 1.6, SW, { cren: 1 }); K.wall(14, -82, 19, -82, 7, 1.6, SW, { cren: 1 }); });
       for (let i = 0; i < 9; i++) { b.ico(-3, .6, -66 - i * 1.6, 1, .9, .9, 0x2a2a1e, { solid: 1 }); b.ico(23, .6, -66 - i * 1.6, 1, .9, .9, 0x2a2a1e, { solid: 1 }); }
       // der große Zauberspiegel (dort erscheint das Schlüsselloch)
-      b.box(10, 0, -72.6, 5, .9, 1.4, 0x2a2232, { solid: 1 }); const fr = b.tor(10, 4.2, -72.6, 2.3, 0xc8a24a, { mat: { m: .9, r: .25 }, rx: 0, d: 1.3 }); fr.scale.y = 2.7;
-      const mir = b.sph(10, 4.2, -72.6, 2.1, 2.9, .06, 0xd8e8ff, { mat: { m: 1, r: .04, e: 0x4a2a7a, ei: .6 } }); A.pulse(mir.material, 0x4a2a7a, .3, 1.2);
+      b.teil('zauberspiegel', 10, -72.6, {}, () => { b.box(10, 0, -72.6, 5, .9, 1.4, 0x2a2232, { solid: 1 }); const fr = b.tor(10, 4.2, -72.6, 2.3, 0xc8a24a, { mat: { m: .9, r: .25 }, rx: 0, d: 1.3 }); fr.scale.y = 2.7;
+      const mir = b.sph(10, 4.2, -72.6, 2.1, 2.9, .06, 0xd8e8ff, { mat: { m: 1, r: .04, e: 0x4a2a7a, ei: .6 } }); A.pulse(mir.material, 0x4a2a7a, .3, 1.2); });
       b.glow(0xc8a0ff, 8, 10, 4.2, -72, .4);
       // Apfelbaum der Königin mit giftig schimmernden Äpfeln
       K.tree(-6, -74, 1.1, 0x3a2a2a, 0x2a3a2a, { fruit: 0xc81a3a, glowF: 1 });
@@ -89,12 +90,12 @@ const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11
       b.box(-66, 0, -22, .2, 2, .2, 0x5a3a22, { lo: 1 }); b.box(-65.4, 1.7, -22, 1.4, .4, .08, 0x7a5a3a, { cast: false });
       // Giftküche (Ost): Hütte, brodelnder Kessel, Fässer, Kräuterbunde, grünes Glühen
       K.house(80, -56, 9, 6.4, 3, 0x4a4252, 0x2a1a3a, -.5, { beams: 0x2a1a1a, chimney: 1, dark: 1 }); A.smoke(83, 5.4, -57);
-      b.cyl(68, 0, -50, 1.5, 1.1, 0x2a2a30, { solid: 1, mat: { m: .6, r: .4 } }); b.sph(68, 1.1, -50, 1.3, .25, 1.3, 0x5aff8a, { mat: { e: 0x2adf5a, ei: 2.2 }, cast: false }); b.glow(0x5aff8a, 6, 68, 1.6, -50, .7); A.fire(68, -50, .5);
+      b.teil('kessel', 68, -50, {}, () => { b.cyl(68, 0, -50, 1.5, 1.1, 0x2a2a30, { solid: 1, mat: { m: .6, r: .4 } }); b.sph(68, 1.1, -50, 1.3, .25, 1.3, 0x5aff8a, { mat: { e: 0x2adf5a, ei: 2.2 }, cast: false }); }); b.glow(0x5aff8a, 6, 68, 1.6, -50, .7); A.fire(68, -50, .5);
       for (const [x, z] of [[64, -58], [74, -42], [78, -46], [62, -46]]) b.cyl(x, 0, z, .55, 1, 0x5a3a22, { solid: 1, tex: 'wood' });
       for (let i = 0; i < 6; i++) { b.box(60 + i * .6, 1.9, -52, .35, .05, .05, 0x8a8a40, { cast: false }); b.cone(60 + i * .6, 1.2, -52, .12, .7, [0x3a7a2a, 0x7a3a8a, 0x8a8a2a][i % 3], { lo: 1, cast: false }).rotation.x = Math.PI; }
       for (let i = 0; i < 5; i++) b.sph(72 + Math.cos(i * 1.3) * 7, .3, -50 + Math.sin(i * 1.3) * 7, .3, .3, .3, 0xc81a3a, { mat: { e: 0x5a0a10, ei: .8 }, cast: false });
       // Der gläserne Sarg (Nordwest): Sockel, Glassarg mit goldener Schrift, Zwergen-Stühlchen, Steinbögen, Trauerweide
-      b.box(-58, 0, -100, 4.4, .7, 2.6, 0x7a7a82, { solid: 1, tex: 'marble' }); b.box(-58, .7, -100, 3.8, 1, 2, 0xc8e8ff, { mat: { m: .9, r: .05, t: .42, e: 0x4a6a9a, ei: .3 }, cast: false }); b.box(-58, 1.72, -100, 3.9, .08, 2.1, 0xd8b040, { mat: { m: .9, r: .2 }, cast: false });
+      b.teil('sarg', -58, -100, {}, () => { b.box(-58, 0, -100, 4.4, .7, 2.6, 0x7a7a82, { solid: 1, tex: 'marble' }); b.box(-58, .7, -100, 3.8, 1, 2, 0xc8e8ff, { mat: { m: .9, r: .05, t: .42, e: 0x4a6a9a, ei: .3 }, cast: false }); b.box(-58, 1.72, -100, 3.9, .08, 2.1, 0xd8b040, { mat: { m: .9, r: .2 }, cast: false }); });
       for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; b.box(-58 + Math.cos(a) * 6, 0, -100 + Math.sin(a) * 5.6, .45, .55, .45, [0xb02a2a, 0x2a4ab0, 0x2a8a3a, 0xc8a020, 0x8a2ab0, 0xc86a20, 0x2a9a9a][i], { solid: 1 }); }
       K.arch(-58, -88, 5.4, 4.2, 0x7a7a82, 0, .7); K.arch(-58, -112, 5.4, 4.2, 0x7a7a82, 0, .7); b.glow(0xc8e8ff, 9, -58, 2.4, -100, .35);
       K.tree(-72, -108, 1.4, 0x3a2a22, 0x2a5a3a, { n: 4 });

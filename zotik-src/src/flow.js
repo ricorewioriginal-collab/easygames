@@ -8,7 +8,7 @@ export function createFlow(C) {
   let rails = [], poles = [], mats = [];
   const rnd = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } };
   const V = new T.Vector3(), Q = new T.Quaternion(), UP = new T.Vector3(0, 1, 0);
-  const seg = (a, b, r, mat) => { const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, l = Math.hypot(dx, dy, dz), m = mk(G.cyl0, mat, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, r, l, r, false); V.set(dx / l, dy / l, dz / l); Q.setFromUnitVectors(UP, V); m.quaternion.copy(Q); return m };
+  const metall = c => M(new T.Color(0xc8964a).lerp(new T.Color(c), .25).getHex(), { r: .3, m: .75, e: 0x241808, ei: 1 });
 
   function clear() { rails = []; poles = []; mats = []; pl.flow = null }
 
@@ -28,9 +28,10 @@ export function createFlow(C) {
       for (const q of pts) q.y = Math.max(q.y, C.hgt(q.x, q.z) + 1.25);
       const L = [0]; for (let i = 1; i <= N; i++) L.push(L[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y, pts[i].z - pts[i - 1].z));
       const mat = new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .2, roughness: .35, metalness: .5 }); mats.push(mat);
-      const g = new T.Group(), post = M(0x5a5e72, { r: .6, m: .4 });
-      for (let i = 0; i < N; i++) g.add(seg(pts[i], pts[i + 1], .09, mat));
-      for (let i = 0; i <= N; i++) { const q = pts[i], gy = C.hgt(q.x, q.z); if (i % 3 === 0) g.add(mk(G.cyl0, post, q.x, (gy + q.y) / 2 - .1, q.z, .07, q.y - gy, .07)); if (i % 5 === 0) g.add(glow(col, 1.1, q.x, q.y, q.z, .5)); }
+      const g = new T.Group();
+      const cv = new T.CatmullRomCurve3(pts.map(q => new T.Vector3(q.x, q.y, q.z))), cu = new T.CatmullRomCurve3(pts.map(q => new T.Vector3(q.x, q.y - .17, q.z))), met = metall(col);   /* glatte Messingschiene, darunter ein feiner Lichtfaden in der Farbe der Welt */
+      const m0 = new T.Mesh(new T.TubeGeometry(cv, N * 3, .065, 7), met); m0.castShadow = true; g.add(m0, new T.Mesh(new T.TubeGeometry(cu, N * 2, .024, 5), mat));
+      for (let i = 0; i <= N; i++) { const q = pts[i], gy = C.hgt(q.x, q.z); if (i % 3 === 0) { g.add(mk(G.cyl0, met, q.x, (gy + q.y) / 2 - .05, q.z, .045, q.y - gy, .045)); g.add(mk(G.sph0, met, q.x, q.y, q.z, .11, .11, .11, false)); g.add(mk(G.cyl0, met, q.x, gy + .05, q.z, .22, .1, .22, false)); } if (i % 5 === 0) g.add(glow(col, 1.1, q.x, q.y, q.z, .5)); }
       scene.add(g);
       let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const q of pts) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); z0 = Math.min(z0, q.z); z1 = Math.max(z1, q.z) }
       const r = { pts, L, len: L[N], bb: [x0 - 1.5, x1 + 1.5, z0 - 1.5, z1 + 1.5] }; rails.push(r);
@@ -42,10 +43,10 @@ export function createFlow(C) {
   }
   function mkPole(x, z, col) {
     if (C.pBlocked(x, z) || !C.colFree(x, z, 1.4)) return null;
-    const y = C.hgt(x, z), h = 4.6, g = new T.Group(), met = M(0x7a7e94, { r: .35, m: .6 }), gm = M(col, { e: col, ei: 1.2 });
-    g.position.set(x, y, z); g.add(mk(G.cyl0, M(0x4a4e60, { r: .8 }), 0, .15, 0, .55, .3, .55)); g.add(mk(G.cyl0, met, 0, h / 2, 0, .16, h, .16));
-    for (const k of [1.2, 2.2, 3.2]) g.add(mk(G.cyl0, gm, 0, k, 0, .21, .08, .21, false));
-    g.add(mk(G.sph0, gm, 0, h + .1, 0, .24, .24, .24, false)); g.add(glow(col, 2.2, 0, h + .1, 0, .6)); scene.add(g);
+    const y = C.hgt(x, z), h = 4.6, g = new T.Group(), met = metall(col), gm = M(col, { e: col, ei: .7 });
+    g.position.set(x, y, z); g.add(mk(G.cyl0, met, 0, .08, 0, .6, .16, .6)); g.add(mk(G.cyl0, met, 0, .24, 0, .36, .18, .36)); g.add(mk(G.cyl0, met, 0, h / 2, 0, .11, h, .11));
+    for (const k of [1.2, 2.2, 3.2]) { g.add(mk(G.sph0, met, 0, k, 0, .2, .12, .2, false)); g.add(mk(G.cyl0, gm, 0, k, 0, .215, .035, .215, false)); }
+    g.add(mk(G.oct, gm, 0, h + .3, 0, .2, .34, .2, false)); g.add(glow(col, 2.2, 0, h + .1, 0, .6)); scene.add(g);
     C.addCol(x, z, .42); poles.push({ x, z, y, h }); return poles[poles.length - 1];
   }
   function build(n) {

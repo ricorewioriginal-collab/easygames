@@ -7,6 +7,8 @@ import { arealMask, arealHeight, arealCutDepth, arealDress } from './mwareal.js'
 import { WORLDS } from './mwdata.js';
 import { makeLand } from './mwland.js';
 import { createMwFoes } from './mwfoes.js';
+import { LOOK } from './mwlook.js';
+for (const w of WORLDS) { const q = LOOK[w.id]; if (q) { const a = w.atm; Object.assign(w, q.w); w.atm = Object.assign({}, a, q.w.atm); } }
 export const MW_FIRST = 21, MW_LAST = 36, MW = WORLDS;
 const CX = 0; let CZ = -36, R = 58; const PATHX = z => Math.sin(z * .08) * 5;
 const GTEX = { spiegel: 'forest', dschungel: 'forest', notredame: 'cobble', theben: 'sand', meer: 'sand', mauer: 'grass', camelot: 'grass', nimmerland: 'grass', wunderland: 'grass', pinocchio: 'grass', aladdin: 'sand', kurbelhafen: 'grass', ricorewi: 'grass', gulliver: 'grass', robinhood: 'forest', sleepyhollow: 'grass' };
@@ -24,7 +26,7 @@ export function createMaerchen(C) {
   const seals = () => WORLDS.filter(w => st(w.id).done).length;
   const unlocked = w => { const s = st(w.id); return s.done || s.m > 0 || s.seen || C.chDone(w.link); };
   const open = n => { const w = W(n); return !!w && !C.MP().on && unlocked(w); };
-  let cur = null, title = null;
+  let cur = null, title = null; const LK = () => cur && LOOK[cur.w.id] || {};
   for (const w of WORLDS) for (const d of w.npcs.concat([w.guest])) if (d.port || d.em) C.PORT[d.name] = C.PORT[d.name] || [d.port ? d.port[0] : d.em, d.port ? d.port[1] : d.css];
   Object.assign(C.PORT, { 'Erzähler': C.PORT['Erzähler'] || ['📖', '#e8d8b0'], 'Alte Krämerin': ['🧺', '#9a6aa8'], 'Kaa': ['🐍', '#b0a040'], 'Djali': ['🐐', '#d8c890'], 'Schiffsjunge': ['⛵', '#6a8ac0'], 'Dame vom See': ['🌊', '#8ac0e0'], 'Erzählerstein': ['📜', '#c8b890'] });
 
@@ -51,7 +53,7 @@ export function createMaerchen(C) {
       for (const [px, pz, r] of pools) { const pd = Math.hypot(x - px, z - pz); q -= 1.4 * (1 - sm(r - 1, r + 1.5, pd)); }
       if (rv) { const rd = riverDist(rv, x, z), cut = 1 - sm(rv.w * .5 - 1.2, rv.w * .5 + .8, rd), ford = x > rv.ford[0] && x < rv.ford[1]; q -= cut * (ford ? (rv.bridge ? 0 : .35) : 1.7); }
       if (AH) q = AH(x, z, q);
-      const k = Math.max(0, d - R); return q + k * k * .38;
+      const k = Math.max(0, d - R), v = k * k * .38; return q + (v < 10 ? v : 10 + 6 * (1 - Math.exp((10 - v) / 6)));   // Randwall endet bei 16 m: darüber sind Himmel, ferne Berge und Wahrzeichen zu sehen
     };
   }
   /* Areale (KH-Gebiete mit Gassen und Waldwänden), Maske je Welt einmal berechnet */
@@ -65,13 +67,15 @@ export function createMaerchen(C) {
   function B(g) {
     const mt = (col, op) => { const t = op.tex || (o.tmap && o.tmap[col]); return t ? C.TX.tri(t, col, op.to || {}) : M(col, op.mat || {}); };
     const o = {
-      g, h: (x, z) => cur.h(x, z), addCol: C.addCol, solid: solidBox, tmap: null, house: C.house, enter: (k, x, z, r, q) => cur.doors.push({ k, x, z, r, q }),
+      g, h: (x, z) => cur.h(x, z), addCol: C.addCol, solid: solidBox, tmap: null, house: (x, z, w, d, h, wall, roof, ry, op) => { const q = LK().haus; return C.house(x, z, w, d, h, wall, roof, ry, q ? Object.assign({}, op, { hs: Object.assign({}, op && op.hs, q) }) : op); }, kit: null,
+      /* Bauteil aus dem Bausatz der Welt; fn baut die einfache Ersatzform (mit Kollision), sie verschwindet, sobald der Bausatz geladen ist */
+      teil(name, x, z, op, fn) { op = op || {}; const K = C.kit(cur.w.n), n0 = g.children.length; if (fn) fn(); if (!K) return; const e = g.children.splice(n0), q = new T.Group(), a = new T.Group(); for (const m of e) { m.parent = null; q.add(m); } a.position.set(x, op.abs ? op.y || 0 : cur.h(x, z) + (op.y || 0), z); q.add(a); C.scene.add(q); if (op.solid) C.addCol(x, z, op.solid); K.fit(a, name, { s: op.s || 1, ry: op.ry || 0, hide: op.lass ? [] : e }); return a; }, enter: (k, x, z, r, q) => cur.doors.push({ k, x, z, r, q }),
       mat: (col, tex, to) => tex ? C.TX.tri(tex, col, to || {}) : M(col),
       box(x, y, z, w, h, d, col, op) { op = op || {}; const m = mk(G.box, mt(col, op), x, y + h / 2, z, w, h, d, op.cast !== false); if (op.ry) m.rotation.y = op.ry; if (op.rx) m.rotation.x = op.rx; if (op.rz) m.rotation.z = op.rz; g.add(m); if (op.solid) solidBox(x, z, w, d, op.ry, h >= .8 ? y + h : null); return m; },
       cyl(x, y, z, r, h, col, op) { op = op || {}; const m = mk(op.lo ? G.cyl0 : G.cyl, mt(col, op), x, y + h / 2, z, r, h, r, op.cast !== false); g.add(m); if (op.solid) { const big = r >= 1.2 && C.climb; C.addCol(x, z, r, big ? y + h : null); if (big) C.climb({ x, z, rd: 1, hx: r, hz: r, y: y + h }); } return m; },
       cone(x, y, z, r, h, col, op) { op = op || {}; const m = mk(op.lo ? G.cone0 : G.cone, mt(col, op), x, y + h / 2, z, r, h, op.rz2 || r, op.cast !== false); if (op.ry) m.rotation.y = op.ry; g.add(m); if (op.solid) C.addCol(x, z, r * .85); return m; },
       sph(x, y, z, sx, sy, sz, col, op) { op = op || {}; const m = mk(G.sph, mt(col, op), x, y, z, sx, sy, sz, op.cast !== false); g.add(m); if (op.solid) C.addCol(x, z, Math.min(sx, sz) * .95); return m; },
-      ico(x, y, z, sx, sy, sz, col, op) { op = op || {}; const m = mk(PG.rock, op.tex || (o.tmap && o.tmap[col]) ? mt(col, op) : C.TX.tri('rock', col, { s: .5 }), x, y, z, sx, sy, sz); g.add(m); if (op.solid) C.addCol(x, z, Math.min(sx, sz) * .9); return m; },
+      ico(x, y, z, sx, sy, sz, col, op) { op = op || {}; if (LK().klippe && (op.tex === 'rock' || (!op.tex && !(o.tmap && o.tmap[col])))) col = LK().klippe; const m = mk(PG.rock, op.tex || (o.tmap && o.tmap[col]) ? mt(col, op) : C.TX.tri('rock', col, { s: .5 }), x, y, z, sx, sy, sz); g.add(m); if (op.solid) C.addCol(x, z, Math.min(sx, sz) * .9); return m; },
       oct(x, y, z, sx, sy, sz, col, op) { op = op || {}; const m = mk(G.oct, M(col, op.mat || {}), x, y, z, sx, sy, sz, false); g.add(m); return m; },
       tor(x, y, z, s, col, op) { op = op || {}; const m = mk(G.tor, M(col, op.mat || {}), x, y, z, s, s, op.d || s, false); if (op.rx != null) m.rotation.x = op.rx; if (op.ry) m.rotation.y = op.ry; g.add(m); return m; },
       glow(col, sz, x, y, z, op) { const s = glow(col, sz, x, y, z, op); g.add(s); return s; }
@@ -155,18 +159,19 @@ export function createMaerchen(C) {
     rock: { k: ['fels2', 'fels3', 'fels4'], box: [2.3, 1.35] }, rockbig: { k: ['fels1', 'moosfels1', 'fels2'], box: [8.2, 6], snow: 1 }, bush: { k: ['busch1', 'busch2', 'busch4'], h: 1.5, w: 2.4 }, olive: { k: ['laub3', 'strauchbaum'], h: 4, w: 4.2 },
     cypress: { k: ['tanne2'], box: [2, 6.3] }, maple: { k: ['laub2', 'laub5'], h: 5.7, w: 5.6, tint: 0xe0701c, mix: .9 }, maple2: { k: ['laub5', 'laub2'], h: 5.7, w: 5.6, tint: 0xecb42e, mix: .9 }, maple3: { k: ['laub2', 'laub1'], h: 5.7, w: 5.6, tint: 0xb4301c, mix: .9 },
     deadtree: { k: ['kahl1', 'kahl2'], h: 6, w: 4.6 }, palm: { k: ['palme1'], h: 5.6, w: 4.2 } };
+  const natOpt = () => { const q = LK().baum; return q ? { mix: q.mix, glow: q.glow || .06, gain: q.gain || 1.35 } : { glow: .06 }; };
   function scatter(g, list, keep, snow, wall) {
     const by = {}, nat = [], firs = []; for (const it of list) (by[it[2]] = by[it[2]] || []).push(it);
     for (const k in by) { const D = DECOR[k], L = by[k], N = C.NAT && NATK[k];
-      if (N && k === 'pine' && C.sfPlace) L.forEach(([x, z, , s, r]) => firs.push({ k: 'tanne', x, y: cur.h(x, z) - .08 * s, z, ry: r, h: N.h * s }));
-      else if (N) L.forEach(([x, z, , s, r], i) => { const sn = snow && N.snow, o = { k: N.k[(i + Math.abs(Math.round(x * 3 + z))) % N.k.length], x, y: cur.h(x, z) - .08 * s, z, ry: r, tint: sn ? 0xe4ecf8 : N.tint, mix: sn ? .6 : N.mix || 0 }; if (N.box) { o.box = [N.box[0] * s, N.box[1] * s]; o.tintAll = 1; } else { o.h = N.h * s; o.w = N.w * s; } nat.push(o); });
+      if (N && k === 'pine' && C.sfPlace) L.forEach(([x, z, , s, r]) => firs.push({ k: 'tanne', x, y: cur.h(x, z) - .08 * s, z, ry: r, h: N.h * s, tint: LK().baum && LK().baum.nadel }));
+      else if (N) L.forEach(([x, z, , s, r], i) => { const sn = snow && N.snow, o = { k: N.k[(i + Math.abs(Math.round(x * 3 + z))) % N.k.length], x, y: cur.h(x, z) - .08 * s, z, ry: r, tint: sn ? 0xe4ecf8 : N.tint, mix: sn ? .6 : N.mix || 0 }, bm = LK().baum, fl = LK().fels; if (bm && !sn && !N.tint && !N.box && k !== 'deadtree') { o.tint = bm.laub[(i * 7 + 3) % bm.laub.length]; o.mix = bm.mix; } if (N.box) { if (fl && k !== 'cypress') { o.k = fl[0] + (1 + i % 2); o.tint = fl[1]; } o.box = [N.box[0] * s, N.box[1] * s]; o.tintAll = 1; } else { o.h = N.h * s; o.w = N.w * s; } nat.push(o); });
       else D.parts.forEach((p, pi) => { const geo = p[0](), col = snow && pi === D.parts.length - 1 && (k === 'pine' || k === 'rockbig') ? 0xe8eef4 : p[1], im = new T.InstancedMesh(geo, geo === PG.trunk ? C.TX.tri('bark', col, { s: .9, gain: 1.7 }) : geo === PG.rock ? C.TX.tri(snow && col === 0xe8eef4 ? 'snow' : 'rock', col, { s: .45, gain: 1.7 }) : k === 'column' && pi === 0 ? C.TX.tri('marble', col, { s: .6 }) : k === 'barrel' ? C.TX.tri('wood', col, { s: 1.2 }) : M(col, p[6] || {}), L.length), q = new T.Object3D(), tc = new T.Color();
       L.forEach(([x, z, , s, r], i) => { const of = (offs[k] && offs[k][pi]) || [0, 0], y = cur.h(x, z); q.position.set(x + of[0] * s, y + p[2] * s, z + of[1] * s); q.rotation.set(0, r, 0); q.scale.set(p[3] * s, p[4] * s, p[5] * s); q.updateMatrix(); im.setMatrixAt(i, q.matrix); im.setColorAt && im.setColorAt(i, tc.setHex(0xffffff).multiplyScalar(.82 + ((i * 37) % 10) * .036)); });
       if (im.instanceColor) im.instanceColor.needsUpdate = true; im.castShadow = !wall && k !== 'flower' && k !== 'shell'; im.receiveShadow = true; im.frustumCulled = false; g.add(im); keep.push(im); });
       const tp = !wall && C.climbDome && TOPS[k];
       if (D.col && !wall) for (const [x, z, , s] of L) if (Math.hypot(x - CX, z - CZ) < R + 1) C.addCol(x, z, D.col * s, tp ? cur.h(x, z) + tp[0] * s : undefined);
       if (tp) for (const [x, z, , s] of L) { const y = cur.h(x, z); for (const q of tp[1]) q[0] === 'd' ? C.climbDome(x, z, y + q[1] * s, q[2] * s, q[3] * s) : C.climbDisc(x, z, y + q[1] * s, q[2] * s); } }
-    if (nat.length) C.NAT.place(g, nat, { glow: .06 }); if (firs.length) C.sfPlace(g, firs);
+    if (nat.length) C.NAT.place(g, nat, natOpt()); if (firs.length) C.sfPlace(g, firs);
   }
 
   /* ---------- Figuren ---------- */
@@ -270,7 +275,7 @@ export function createMaerchen(C) {
     const zn = { wild: [w.name, w.sub], ruin: ['Drinnen', w.name] }; for (const q of w.zones) zn[q[0]] = [q[1], q[2]];
     const WD = { n, C: C.CHP[n], h, blocked: blk, zone, ims: [], edKeys: [], terr: null, story: true, mw: w, lv: Math.max(3, S.lvl - 1), grav: w.grav || 1,
       zn, path: PATHX, secs: () => cur && cur.sec, mbg: null, spawn: [0, 12], refresh, menuQuest, kill, zoneEnter() { }, ensureBoss() { }, sealedNow: () => false, spawnMini() { }, tick };
-    C.setWLD(WD); cur = { w, h, g: null, items: [], ints: [], doors: [], rooms: [], boss: null, guest: null, react: null, swing: null, wave: 0 };
+    C.setWLD(WD); cur = { w, h, g: null, items: [], ints: [], doors: [], rooms: [], boss: null, guest: null, react: null, swing: null, wave: 0, lat: [] };
     C.setAtmos({ sun: [.38, .66, .66], ...w.atm });   // Sonne von vorn-oben: Fassaden zur Kamera hin beleuchtet
     // Boden: glatte Schattierung, Farbverlauf, Weg, Sand am Wasser, Schnee am Rand; feine Bodenstruktur als Textur
     const PS = 2 * R + 54, PN = Math.min(240, Math.round(PS * .8)), geo = new T.PlaneGeometry(PS, PS, PN, PN); geo.rotateX(-Math.PI / 2); geo.translate(CX, 0, CZ);
@@ -279,7 +284,7 @@ export function createMaerchen(C) {
       c.copy(c1).lerp(c2, .5 + nz * .5); const pd = Math.abs(x - PATHX(z)), rdd = roadD(w, x, z); if (rdd < 2.4) c.lerp(cp, .85 * (1 - sm(1.4, 2.4, rdd))); if (z < 16 && z > -88 && pd < 2.6) c.lerp(cp, 1 - sm(1.6, 2.6, pd)); if (AM) { const e = AM.E(x, z), sl = Math.hypot(h(x + .6, z) - h(x - .6, z), h(x, z + .6) - h(x, z - .6)); c.lerp(floor, sm(.6, 3, e) * .75).lerp(rock, sm(.9, 1.6, sl) * .8 * (1 - sm(1, 3, e))); for (const q of w.zones) { const zd = Math.hypot(x - q[3], z - q[4]); if (zd < q[5] * .6) c.lerp(cp, (1 - sm(q[5] * .35, q[5] * .6, zd)) * (.3 + .1 * Math.sin(zd * 1.6))); } }
       if (y < -.5) c.lerp(sand, Math.min(1, -y - .5)); c.lerp(cr, sm(R, R + 5, d)); if (w.snow) c.lerp(sn, Math.min(1, sm(R - 2, R + 4, d) * .9 + sm(3, 6, y) * .6)); col.set([c.r, c.g, c.b], i * 3); }
     geo.setAttribute('color', new T.BufferAttribute(col, 3)); geo.computeVertexNormals();
-    const terr = new T.Mesh(geo, C.TX.tri(GTEX[w.id] || 'grass', 0xffffff, { vc: 1, s: .22, gain: 2.1, n: .8 })); terr.receiveShadow = true; C.scene.add(terr); WD.terr = terr;
+    const terr = new T.Mesh(geo, C.TX.tri(LK().boden ? LK().boden[0] : GTEX[w.id] || 'grass', (LK().boden || [])[2] || 0xffffff, { vc: 1, s: .22, gain: LK().boden ? LK().boden[1] : 2.1, n: .8 })); terr.receiveShadow = true; C.scene.add(terr); WD.terr = terr;
     for (const [px, pz, r, wc] of pools) { const wm = mk(new T.CircleGeometry(r + .6, 64), new T.MeshStandardMaterial({ color: wc, metalness: .6, roughness: .06, transparent: true, opacity: .82 }), px, -.4, pz, 1, 1, 1, false); wm.rotation.x = -Math.PI / 2; C.scene.add(wm); }
     if (w.river) { const rv = w.river, wm = mk(new T.PlaneGeometry(PS - 20, PS - 20, 1, 1), new T.MeshStandardMaterial({ color: rv.col, metalness: .5, roughness: .08, transparent: true, opacity: .82 }), CX, -.62, CZ, 1, 1, 1, false); wm.rotation.x = -Math.PI / 2; C.scene.add(wm); }
     // Wahrzeichen
@@ -295,9 +300,10 @@ export function createMaerchen(C) {
       if ((Math.abs(x - PATHX(z)) < 4 && z < 16 && z > -88) || roadD(w, x, z) < 3.2) continue; if (busy.some(([bx, bz, br]) => Math.hypot(x - bx, z - bz) < br + 1.5)) continue; if ((w.rects || []).some(([x0, x1, z0, z1]) => x > x0 - 2 && x < x1 + 2 && z > z0 - 2 && z < z1 + 2)) continue;
       if (blk(x, z) || C.inHouse(x, z, 1.2) || (w.river && riverDist(w.river, x, z) < w.river.w * .5 + 1.5)) continue; if (list.some(q => DECOR[q[2]].col && Math.hypot(q[0] - x, q[1] - z) < 2.6)) continue;
       list.push([x, z, kind, .8 + R2() * .5, R2() * 6.3]); n2++; } }
-    if (AM) { const wl = []; arealDress({ C, w, b, g, h, M: AM, R2, blk, busy, roadD: (x, z) => Math.min(roadD(w, x, z), z < 16 && z > -88 ? Math.abs(x - PATHX(z)) : 1e9), wallList: wl, TOUCH: C.TOUCH, mk, G, MAT: M }); scatter(g, wl, WD.ims, w.snow, 1); }
+    if (AM) { const wl = []; C.natTint = LK().baum && LK().baum.laub; C.natOpt = natOpt(); C.fels = LK().fels; arealDress({ C, w, b, g, h, M: AM, R2, blk, busy, roadD: (x, z) => Math.min(roadD(w, x, z), z < 16 && z > -88 ? Math.abs(x - PATHX(z)) : 1e9), wallList: wl, TOUCH: C.TOUCH, mk, G, MAT: M }); scatter(g, wl, WD.ims, w.snow, 1); }
     /* Weitblick: ferne Bergketten hinter dem Weltrand (nicht unter Wasser) */
-    if (C.vista && !w.under) g.add(C.vista(w.snow ? 0xdfe8f4 : (w.ridge || 0x5a6a5a), 50 + (w.id ? w.id.length * 7 + w.id.charCodeAt(0) : 0), !!w.snow, CX, CZ));
+    ausstatten(w, h, blk);
+    if (C.vista && !w.under) { const v = C.vista(w.snow ? 0xdfe8f4 : (LK().vista || w.ridge || 0x5a6a5a), 50 + (w.id ? w.id.length * 7 + w.id.charCodeAt(0) : 0), !!w.snow, CX, CZ); if (C.kit(n)) v.scale.y = .62; g.add(v); }
     scatter(g, list, WD.ims, w.snow);
     C.mergeStatic(g, keepSet);
     // Figuren
@@ -308,10 +314,10 @@ export function createMaerchen(C) {
         boss ? { boss: true, sub: f[3], p2t: f[4], minion: 'mw' + n + 'a', aggro: 30 } : {}, boss && f[5] ? { kit: f[5], kitN: f[6] } : {}); WD.edKeys.push(key);
       /* Varianten jeder Art: Späher (klein, flink, springt an bzw. schießt schneller) und Anführer (groß, goldener Schimmer, zäh, schlägt öfter zu) */
       if (!boss) { const d0 = C.ED[key], mel = d0.base === 'wolf';
-        C.ED[key + 's'] = Object.assign({}, d0, { name: f[1] + ' · Späher', sc: d0.sc * .82, spd: (d0.spd || 4) * 1.3, cool: (d0.cool || 2) * (mel ? .9 : .7), leap: mel ? 1 : d0.leap, make: () => C.tint(d0.make(), 0x9ae8ff, .3) });
-        C.ED[key + 'e'] = Object.assign({}, d0, { name: f[1] + ' · Anführer', mini: true, sc: d0.sc * 1.32, cool: (d0.cool || 2) * .8, wind: (d0.wind || .7) * .85, rng: (d0.rng || 2.5) * (mel ? 1.15 : 1), make: () => C.tint(d0.make(), 0xffc040, .5) });
+        C.ED[key + 's'] = Object.assign({}, d0, { name: f[1] + ' · Späher', sc: d0.sc * .82, spd: (d0.spd || 4) * 1.3, cool: (d0.cool || 2) * (mel ? .9 : .7), leap: mel ? 1 : d0.leap, make: () => C.tint(d0.make(), 0x9ae8ff, .14) });
+        C.ED[key + 'e'] = Object.assign({}, d0, { name: f[1] + ' · Anführer', mini: true, sc: d0.sc * 1.32, cool: (d0.cool || 2) * .8, wind: (d0.wind || .7) * .85, rng: (d0.rng || 2.5) * (mel ? 1.15 : 1), make: () => C.tint(d0.make(), 0xffc040, .2) });
         WD.edKeys.push(key + 's', key + 'e');
-        if (k === 'b') { C.ED[key + 'c'] = Object.assign({}, d0, { name: f[1] + ' · Champion', mini: true, sc: d0.sc * 1.6, spd: (d0.spd || 4) * 1.1, cool: (d0.cool || 2) * .7, wind: (d0.wind || .7) * .8, leap: mel ? 1 : d0.leap, aggro: 22, make: () => C.tint(d0.make(), 0xff3a4a, .5) }); WD.edKeys.push(key + 'c'); } } }
+        if (k === 'b') { C.ED[key + 'c'] = Object.assign({}, d0, { name: f[1] + ' · Champion', mini: true, sc: d0.sc * 1.6, spd: (d0.spd || 4) * 1.1, cool: (d0.cool || 2) * .7, wind: (d0.wind || .7) * .8, leap: mel ? 1 : d0.leap, aggro: 22, make: () => C.tint(d0.make(), 0xff3a4a, .28) }); WD.edKeys.push(key + 'c'); } } }
     // Gegner in der Wildnis (nicht am Ankunftsplatz, nicht in Dörfern)
     let ne = 0, tries = 0; const calm = w.zones.filter(q => ['lichtung', 'dorf', 'agora', 'hof', 'gaerten', 'parvis'].includes(q[0]));
     const NE = Math.round(10 * Math.min(AK, 3.2)); while (ne < NE && tries++ < 900) { const a = R2() * 6.283, rr = 14 + R2() * (R - 18), x = CX + Math.sin(a) * rr, z = CZ + Math.cos(a) * rr; if (z > -4 || blk(x, z) || !C.colFree(x, z, 1) || calm.some(q => Math.hypot(x - q[3], z - q[4]) < q[5])) continue;
@@ -323,10 +329,10 @@ export function createMaerchen(C) {
       C.INT.push({ x: -4.6, z: 12.4, name: 'Nautilux', pr: 'Weiterreisen', rad: 3.2, talk() { C.openTravel(); } }); }
     // Truhen, Krüge, Erzählersteine, Spiegel, Lianen, Strömungen
     (w.chests || []).forEach(([x, z], i) => { const o = { id: 'mw_' + w.id + '_c' + i, x, z, m: C.makeChest(i === 3), reward: i === 3 ? { shards: 140, potions: 1 } : { shards: 60 + i * 25, potions: i % 2 }, pr: 'Truhe öffnen' }; o.m.position.set(x, h(x, z), z); o.m.rotation.y = Math.atan2(-x, -z - 36); if (S.chests[o.id]) o.m.visible = false; C.scene.add(o.m); C.chests.push(o); C.addCol(x, z, .7); });
-    (w.pots || []).forEach(([x, z]) => { const m = mk(G.sph, M(0xa86a3a, { r: .8 }), x, h(x, z) + .45, z, .42, .5, .42); m.add(mk(G.cyl, M(0x8a5a2a), 0, .55, 0, .5, .4, .5, false)); C.scene.add(m); C.addCol(x, z, .45);
-      C.INT.push({ x, z: z + 1.2, name: 'Krug', pr: 'Zerschlagen', rad: 2, vis: () => m.visible, talk() { m.visible = false; C.sfx('hit'); C.emit(x, h(x, z) + .5, z, 0xa86a3a, 14, 3, .5, .3, 9); const S2 = C.S(), r = Math.random(); if (r < .15) { S2.potions++; C.toast('🧪 Heiltrank gefunden'); } else { const v = 6 + (r * 14 | 0); S2.shards += v; C.toast('💎 +' + v); } } }); });
-    (w.lore || []).forEach(([x, z, txt]) => { b.ico(x, .6, z, .7, 1.2, .5, 0x8a8478, { solid: 1 }); const pl = mk(G.box, M(0xe8d8a8, { e: 0x6a5a30, ei: .6 }), x, h(x, z) + 1, z + .42, .7, .5, .04, false); C.scene.add(pl); C.INT.push({ x, z: z + 1.6, name: 'Erzählerstein', pr: 'Lesen', rad: 2.4, talk() { C.say([['Erzählerstein', txt]]); } }); });
-    (w.portals || []).forEach(([x, z, nm], i, L) => { const pg = new T.Group(); pg.position.set(x, h(x, z), z); const fr = mk(G.tor, M(0xc8a24a, { m: .9, r: .25 }), 0, 1.7, 0, .95, .95, .5, false); fr.scale.y = 1.7; pg.add(fr); pg.add(mk(G.sph, M(0xd8e8ff, { m: 1, r: .04, e: 0x6a4aaa, ei: .8 }), 0, 1.7, 0, .85, 1.5, .04, false)); pg.add(mk(G.box, M(0x2a2232), 0, .1, 0, 1.4, .2, .5)); pg.add(glow(0xc8a0ff, 3.4, 0, 1.7, .2, .5)); C.scene.add(pg); C.addCol(x, z, .6);
+    (w.pots || []).forEach(([x, z]) => { const m = mk(G.sph, M(0xa86a3a, { r: .8 }), x, h(x, z) + .45, z, .42, .5, .42); m.add(mk(G.cyl, M(0x8a5a2a), 0, .55, 0, .5, .4, .5, false)); const kr = new T.Group(); kr.position.set(x, h(x, z), z); C.scene.add(kr); C.scene.add(m); if (C.kit(n)) C.kit(n).load().then(P => { if (P.zerbrich && m.visible) { C.kit(n).fit(kr, 'zerbrich', { ry: x * 3 }); m.material = new T.MeshBasicMaterial({ visible: false }); m.children[0].visible = false; } }).catch(() => { }); C.addCol(x, z, .45);
+      C.INT.push({ x, z: z + 1.2, name: 'Krug', pr: 'Zerschlagen', rad: 2, vis: () => m.visible, talk() { m.visible = kr.visible = false; C.sfx('hit'); C.emit(x, h(x, z) + .5, z, 0xa86a3a, 14, 3, .5, .3, 9); const S2 = C.S(), r = Math.random(); if (r < .15) { S2.potions++; C.toast('🧪 Heiltrank gefunden'); } else { const v = 6 + (r * 14 | 0); S2.shards += v; C.toast('💎 +' + v); } } }); });
+    (w.lore || []).forEach(([x, z, txt]) => { const pl = mk(G.box, M(0xe8d8a8, { e: 0x6a5a30, ei: .6 }), x, h(x, z) + 1, z + .42, .7, .5, .04, false); b.teil('tafel', x, z, {}, () => { b.ico(x, .6, z, .7, 1.2, .5, 0x8a8478, { solid: 1 }); if (C.kit(n)) g.add(pl); else C.scene.add(pl); }); C.INT.push({ x, z: z + 1.6, name: 'Erzählerstein', pr: 'Lesen', rad: 2.4, talk() { C.say([['Erzählerstein', txt]]); } }); });
+    (w.portals || []).forEach(([x, z, nm], i, L) => { const pg = new T.Group(); pg.position.set(x, h(x, z), z); const fr = mk(G.tor, M(0xc8a24a, { m: .9, r: .25 }), 0, 1.7, 0, .95, .95, .5, false); fr.scale.y = 1.7; pg.add(fr); pg.add(mk(G.sph, M(0xd8e8ff, { m: 1, r: .04, e: 0x6a4aaa, ei: .8 }), 0, 1.7, 0, .85, 1.5, .04, false)); pg.add(mk(G.box, M(0x2a2232), 0, .1, 0, 1.4, .2, .5)); pg.add(glow(0xc8a0ff, 3.4, 0, 1.7, .2, .5)); if (C.kit(n)) C.kit(n).fit(pg, 'portal', { hide: pg.children.filter(q => q.isMesh) }); C.scene.add(pg); C.addCol(x, z, .6);
       C.INT.push({ x, z: z + 1.5, name: nm, pr: w.portalPr || 'Durch den Spiegel', rad: 2.4, talk() { const [tx, tz] = L[(i + 1) % L.length]; C.sfx('portal'); C.FX().pillar(C.pl.x, C.pl.y, C.pl.z, 0xc8a0ff, 1.1, 5, .8); C.pl.x = tx; C.pl.z = tz + 2.2; C.pl.y = h(C.pl.x, C.pl.z); C.snapCam(); C.FX().pillar(C.pl.x, C.pl.y, C.pl.z, 0xc8a0ff, 1.1, 5, .8); C.toast('🪞 ' + L[(i + 1) % L.length][2]); } }); });
     /* Echte Ausgänge (z. B. Portal zu einem anderen easygames-Spiel): erst fragen, Spielstand sichern, dann wechseln. Masten mit Sender-ID schalten das Abenteurer-Radio um. */
     (w.ints || []).forEach(([x, z, nm, pr, a]) => C.INT.push({ x, z, name: nm, pr, rad: 2.4, talk() {
@@ -339,7 +345,8 @@ export function createMaerchen(C) {
     if (w.climb) C.INT.push({ x: w.climb.cx + 1.2, z: w.climb.cz + 6, name: 'Glockenturm', pr: 'Ansehen', rad: 2.6, vis: () => C.pl.y < 1, talk() { C.say([['Zotik', 'Steinvorsprünge winden sich um den Turm nach oben. Sprung für Sprung – bis zur Glockenstube.']]); } });
     // Laternen entlang der Wege zu den Orten
     { const post = M(0x3a2e24, { r: .8 }), lm = M(0xffd890, { e: 0xffc060, ei: 2 }); let k = 0; for (const [ax, az, bx, bz] of roads(w)) { const L = Math.hypot(bx - ax, bz - az), nx = -(bz - az) / L, nz = (bx - ax) / L; for (let t = 7; t < L - 3; t += 13) { const sd = (k++ % 2 ? 1 : -1) * 2.7, x = ax + (bx - ax) * t / L + nx * sd, z = az + (bz - az) * t / L + nz * sd; if (blk(x, z) || C.inHouse(x, z, .5) || !C.colFree(x, z, .6)) continue; const y = h(x, z);
-      const lg = new T.Group(); lg.position.set(x, y, z); lg.add(mk(G.cyl0, post, 0, 1.3, 0, .09, 2.6, .09)); lg.add(mk(G.box, post, 0, 2.62, 0, .34, .08, .34, false)); lg.add(mk(G.sph0, lm, 0, 2.4, 0, .17, .24, .17, false)); lg.add(glow(0xffc060, 2.4, 0, 2.4, 0, .55)); g.add(lg); C.addCol(x, z, .25); } } }
+      if (C.kit(n)) { lampe(x, y, z, -nx * Math.sign(sd), -nz * Math.sign(sd)); C.addCol(x, z, .25); continue; } const lg = new T.Group(); lg.position.set(x, y, z); lg.add(mk(G.cyl0, post, 0, 1.3, 0, .09, 2.6, .09)); lg.add(mk(G.box, post, 0, 2.62, 0, .34, .08, .34, false)); lg.add(mk(G.sph0, lm, 0, 2.4, 0, .17, .24, .17, false)); lg.add(glow(0xffc060, 2.4, 0, 2.4, 0, .55)); g.add(lg); C.addCol(x, z, .25); } } }
+    if (cur.lat.length) C.kit(n).viele(C.scene, 'laterne', cur.lat);
     life(w); side(w, s, folkLife(w, R2, blk, busy), R2, blk); rooms(w); jumps(w, R2, blk);
     if (s.st === 1) arm(w, s);
     keyhole(w, s);
@@ -347,6 +354,23 @@ export function createMaerchen(C) {
     refresh();
     return WD;
   }
+
+  /* ---------- Bausatz der Welt: Pflaster, Welttor, Teile, Horizont ---------- */
+  function lampe(x, y, z, dx, dz) { cur.lat.push([x, y, z, 1.15, Math.atan2(-dz, dx)]); C.scene.add(glow(LK().licht || 0xff8a5a, 2.6, x + dx * .8, y + 2.35, z + dz * .8, .6)); }
+  function pflaster(w, L, hw, mat) { const p = [], c = [], ix = [], Q = [-1, -.86, -.4, 0, .4, .86, 1], K = Q.length;   // Bänder entlang der Wege, Rand unregelmäßig und im Boden versenkt
+    for (const P of L) { const o0 = p.length / 3; P.forEach(([x, z], i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, e = hw * (1 + .1 * Math.sin((x + z) * 1.9) + .06 * Math.sin((x - z) * 4.3));
+        for (const q of Q) { const px = x + nx * q * e, pz = z + nz * q * e, r = Math.abs(q) === 1, k = (.82 + .18 * Math.sin((px + pz) * 1.3 + q * 4)) * (Math.abs(q) > .8 ? .7 : 1); p.push(px, cur.h(px, pz) + (r ? -.16 : .07 + .012 * (L.indexOf(P) % 3)), pz); c.push(k, k, k); } });
+      for (let i = 0; i < P.length - 1; i++) for (let j = 0; j < K - 1; j++) { const a = o0 + i * K + j, b = a + K; ix.push(a, a + 1, b, a + 1, b + 1, b); } }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.setIndex(ix); g.computeVertexNormals(); { const y = g.attributes.normal; if (y.getY(3) < 0) { for (let i = 0; i < ix.length; i += 3) { const t = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = t; } g.setIndex(ix); g.computeVertexNormals(); } }
+    const m = new T.Mesh(g, mat); m.receiveShadow = true; m.frustumCulled = false; C.scene.add(m); }
+  function ausstatten(w, h, blk) { const K = C.kit(w.n), q = LK(); if (!K) return;
+    if (q.weg) { const mat = C.TX.tri(q.weg[0], q.weg[1], Object.assign({ vc: 1 }, q.weg[2])), L = [[]], st = .8; for (let z = 13; z > -88; z -= st) L[0].push([PATHX(z), z]);
+      for (const [ax, az, bx, bz] of roads(w)) { const l = Math.hypot(bx - ax, bz - az), P = []; for (let t = 0; t <= l - 2; t += st) { const x = ax + (bx - ax) * t / l, z = az + (bz - az) * t / l; if (blk(x, z)) break; P.push([x, z]); } if (P.length > 3) L.push(P); }
+      pflaster(w, L.map(P => { const i = P.findIndex(([x, z]) => blk(x, z)); return i > 3 ? P.slice(0, i) : P; }), q.hw || 1.9, mat); for (const [x, z, r] of q.platz || []) K.platz(C.scene, x, z, .01, r, mat); }
+    const setz = (name, x, z, o = {}) => { const a = new T.Group(); a.position.set(x, h(x, z) + (o.y || 0), z); C.scene.add(a); K.fit(a, name, { s: o.s || 1, ry: o.ry || 0 }); if (o.solid) C.addCol(x, z, o.solid * (o.s || 1)); return a; };
+    if (q.tor) { const [x, z, ry, s] = q.tor, t = setz('tor', x, z, { ry, s }); for (const k of [-1, 1]) C.addCol(x + Math.cos(ry) * k * 3.9 * s, z - Math.sin(ry) * k * 3.9 * s, .75 * s); }
+    for (const [name, x, z, o] of q.teile || []) setz(name, x, z, o);
+    if (!w.under || q.fern) { const a = new T.Group(); a.position.set(CX, q.fernY ?? 20, CZ - 285); C.scene.add(a); K.fit(a, 'landmark', { s: q.fernS || 1 }); } }
 
   /* ---------- Leben in der Szene ---------- */
   function life(w) {
@@ -372,7 +396,7 @@ export function createMaerchen(C) {
     for (let i = 0, t = 0; i < 4 && t < 300; t++) { const a = R2() * 6.283, rr = 14 + R2() * (R - 20), x = CX + Math.sin(a) * rr, z = CZ + Math.cos(a) * rr;
       if (z > -2 || blk(x, z) || !C.colFree(x, z, 2) || C.inHouse(x, z, 2) || cur.pads.some(p => Math.hypot(p.x - x, p.z - z) < 25)) continue; const y = cur.h(x, z);
       const pad = new T.Group(); pad.add(mk(G.cyl, M(w.col, { e: w.col, ei: .6 }), 0, .08, 0, 1.4, .16, 1.4)); const tr = mk(G.tor, M(0xffe08a, { e: 0xffd040, ei: .8 }), 0, .18, 0, 1.4, 1.4, .3, false); tr.rotation.x = Math.PI / 2; pad.add(tr);
-      pad.add(glow(w.col, 2.6, 0, .4, 0, .5)); pad.position.set(x, y, z); C.scene.add(pad); cur.pads.push({ x, z, y, m: pad, cd: 0 });
+      if (C.kit(w.n)) C.kit(w.n).fit(pad, 'sprung', { hide: pad.children.slice() }); pad.add(glow(w.col, 2.6, 0, .4, 0, .5)); pad.position.set(x, y, z); C.scene.add(pad); cur.pads.push({ x, z, y, m: pad, cd: 0 });
       for (let k = 0; k < 4; k++) { const key = 'r' + i + k; if (got[key]) continue; const r = C.ringe(x, y + 4 + k * 1.6, z); C.scene.add(r); cur.rings.push({ key, x, z, y: y + 4 + k * 1.6, m: r }); } i++; }
   }
   /* ---------- Innenräume für Türme und Zelte: Tür am Bau, drinnen ein eigener Raum (hinter der Welt bei z≈330) ----------

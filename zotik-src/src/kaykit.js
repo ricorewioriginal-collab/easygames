@@ -310,7 +310,8 @@ export function createKayKit({ T, G, TOUCH }) {
         if (PH[k] === undefined) { const b = new T.Box3().setFromObject(src); PH[k] = Math.max(.05, b.max.y - b.min.y); }
         src.traverse(o => { if (!o.isMesh) return;
           const loc = new T.Matrix4().multiplyMatrices(inv, o.matrixWorld);
-          const im = new T.InstancedMesh(c === k ? o.geometry : cellGeo(o.geometry), o.material, by[c].length); im.castShadow = !TOUCH; im.receiveShadow = true;
+          let mt = o.material; if (f === 'sf' && by[c].some(q => q.tint) && !Array.isArray(mt)) mt = mt.userData.tm || (mt.userData.tm = Object.assign(mt.clone(), { userData: {}, onBeforeCompile: mt.onBeforeCompile, customProgramCacheKey: mt.customProgramCacheKey }));   /* gefärbte Instanzen brauchen ein eigenes Material */
+          const im = new T.InstancedMesh(c === k ? o.geometry : cellGeo(o.geometry), mt, by[c].length); im.castShadow = !TOUCH; im.receiveShadow = true;
           by[c].forEach((q, i) => { (q._h || (q._h = [])).push([im, i]); ob.position.set(q.x, q.y || 0, q.z); ob.rotation.set(0, q.ry || 0, 0); ob.scale.setScalar(q.h ? q.h / PH[k] * (q.s || 1) : q.s || 1); ob.updateMatrix(); M4.multiplyMatrices(ob.matrix, loc); im.setMatrixAt(i, M4); });
           if (by[c].some(q => q.tint)) { const cc = new T.Color(); by[c].forEach((q, i) => im.setColorAt(i, cc.set(q.tint || 0xffffff))); im.instanceColor.needsUpdate = true; }
           im.instanceMatrix.needsUpdate = true; im.frustumCulled = c !== k; if (c !== k) { cellSphere(im); const fi = fernIndex(o); if (fi) { ZELLEN.add({ im, nah: im.geometry.index, fern: fi }); im.geometry.setIndex(fi); } } par.add(im); });

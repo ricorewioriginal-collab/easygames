@@ -51,8 +51,8 @@ const APPLY = {
     + 'void main(){vec4 c=texture2D(tDiffuse,vUv);float a=texture2D(tA,vUv).r;float l=dot(c.rgb,vec3(.299,.587,.114));vec3 o=c.rgb*mix(a,1.,smoothstep(.7,1.6,l));'
     + 'float z0=-vz(vUv);if(ol>0.&&z0<90.){float e=0.;'
     + 'float z1=-vz(vUv+vec2(px.x,0.)),z2=-vz(vUv-vec2(px.x,0.)),z3=-vz(vUv+vec2(0.,px.y)),z4=-vz(vUv-vec2(0.,px.y));'
-    + 'float th=.045*z0+.12;e=max(max(z1-z0,z2-z0),max(z3-z0,z4-z0));e=smoothstep(th,th*3.,e);'   /* nur der Vordergrund bekommt die Linie, nicht der Hintergrund */
-    + 'o=mix(o,vec3(.02,.035,.1),e*.7*ol*(1.-smoothstep(45.,90.,z0)));}'
+    + 'float th=.045*z0+.12;e=max(max(z1-z0,z2-z0),max(z3-z0,z4-z0));e=smoothstep(th,th*3.,e)*(1.-step(fr*.9,max(max(z1,z2),max(z3,z4))));'   /* nur der Vordergrund bekommt die Linie; gegen den Himmel und in der Ferne keine (halbe Auflösung, wäre zackig) */
+    + 'o=mix(o,vec3(.02,.035,.1),e*.4*ol*(1.-smoothstep(12.,32.,z0)));}'
     + 'gl_FragColor=vec4(o,c.a);}'
 };
 function createAO(renderer, scene, camera) {
