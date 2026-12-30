@@ -35,12 +35,12 @@ bpy.ops.object.mode_set(mode='OBJECT')
 def skin_body():
     V = []; E = []; R = []
     def v(p, rx, ry=None): V.append(p); R.append((rx, ry or rx)); return len(V) - 1
-    hips = v((0, 0, .53), .150, .125); sp = v((0, -.005, .66), .135, .115); sp1 = v((0, -.01, .78), .140, .115); ch = v((0, -.012, .88), .125, .105); nk = v((0, -.01, .97), .062, .062)
+    hips = v((0, 0, .53), .150, .125); sp = v((0, -.005, .66), .118, .105); sp1 = v((0, -.01, .78), .142, .112); ch = v((0, -.012, .88), .135, .108); nk = v((0, -.01, .97), .062, .062)
     E += [(hips, sp), (sp, sp1), (sp1, ch), (ch, nk)]
     for k in (1, -1):
         sh = v((k * .125, 0, .905), .06); el = v((k * .22, -.01, .73), .054); wr = v((k * .25, -.03, .575), .048)
         E += [(ch, sh), (sh, el), (el, wr)]
-        hp = v((k * .085, 0, .49), .088); kn = v((k * .095, -.01, .28), .078); an = v((k * .095, 0, .115), .064)
+        hp = v((k * .085, 0, .49), .095); kn = v((k * .095, -.01, .28), .062); an = v((k * .095, 0, .115), .052)
         E += [(hips, hp), (hp, kn), (kn, an)]
     tl = [v(TAIL[0], .06)]
     for p, r in zip(TAIL[1:], (.12, .17, .2, .16, .08)): tl.append(v(p, r))
@@ -97,24 +97,24 @@ def cone(bm, c, r1, r2, h, rot=None, seg=14):
 def rotv(a, b): return Vector(a).rotation_difference(Vector(b)).to_matrix()
 HC = Vector((0, -.015, 1.19)); HS = 1.3
 def head(bm):
-    sph(bm, HC, .205, (1.12, 1.0, .93), 28, 18)                                       # Schädel, breite Wangen
-    for k in (1, -1): sph(bm, HC + Vector((k * .155, -.07, -.075)), .08, (1, 1, .9), 14, 10)  # Wangen
+    sph(bm, HC, .205, (1.0, .97, .98), 28, 18)                                       # Schädel, breite Wangen
+    for k in (1, -1): sph(bm, HC + Vector((k * .13, -.075, -.08)), .07, (1, 1, .9), 14, 10)  # Wangen
 head_col = lambda p: CREAM if (p.y < HC.y - .1 and p.z < HC.z - .0 and abs(p.x) < .13 and p.z < HC.z + .02) or (abs(p.x) > .12 and p.y < HC.y - .02 and p.z < HC.z - .03) else FUR
 part('head', 'Head', head_col, head)
-part('muzzle', 'Head', lambda p: CREAM, lambda bm: (sph(bm, HC + Vector((0, -.16, -.065)), .085, (.78, 1.55, .72), 20, 12), sph(bm, HC + Vector((0, -.085, -.095)), .075, (.9, 1.1, .6), 14, 8)))
-part('nose', 'Head', NOSE, lambda bm: sph(bm, HC + Vector((0, -.285, -.04)), .034, (1.2, .9, .85), 12, 8))
-part('mouth', 'Head', DARK, lambda bm: sph(bm, HC + Vector((0, -.27, -.085)), .05, (.9, .3, .16), 12, 6))
+part('muzzle', 'Head', lambda p: CREAM, lambda bm: (sph(bm, HC + Vector((0, -.145, -.065)), .08, (.8, 1.3, .72), 20, 12), sph(bm, HC + Vector((0, -.085, -.095)), .075, (.9, 1.1, .6), 14, 8)))
+part('nose', 'Head', NOSE, lambda bm: sph(bm, HC + Vector((0, -.255, -.045)), .032, (1.2, .9, .85), 12, 8))
+for k in (1, -1): part('mouth%d' % k, 'Head', DARK, lambda bm, k=k: sph(bm, HC + Vector((k * .03, -.235, -.088)), .03, (1.4, .3, .22), 10, 6, rot=Matrix.Rotation(-k * .45, 3, 'Y')))
 for k in (1, -1):
-    ec = HC + Vector((k * .088, -.152, .035))
-    part('eyew%d' % k, 'Head', EYEW, lambda bm, ec=ec: sph(bm, ec, .056, (.9, .6, 1.1), 16, 10))
-    part('iris%d' % k, 'Head', IRIS, lambda bm, ec=ec, k=k: sph(bm, ec + Vector((-k * .004, -.021, 0)), .043, (.88, .42, 1.0), 16, 10))
-    part('pupil%d' % k, 'Head', NOSE, lambda bm, ec=ec, k=k: sph(bm, ec + Vector((-k * .004, -.034, 0)), .024, (.8, .35, 1.1), 12, 8))
+    ec = HC + Vector((k * .086, -.146, .035))
+    part('eyew%d' % k, 'Head', EYEW, lambda bm, ec=ec, k=k: sph(bm, ec, .062, (.95, .55, 1.2), 16, 10, rot=Matrix.Rotation(k * .28, 3, 'Y')))
+    part('iris%d' % k, 'Head', IRIS, lambda bm, ec=ec, k=k: sph(bm, ec + Vector((-k * .004, -.019, 0)), .05, (.9, .4, 1.15), 16, 10, rot=Matrix.Rotation(k * .28, 3, 'Y')))
+    part('pupil%d' % k, 'Head', NOSE, lambda bm, ec=ec, k=k: sph(bm, ec + Vector((-k * .004, -.031, 0)), .029, (.75, .35, 1.2), 12, 8))
     part('glint%d' % k, 'Head', WHITE, lambda bm, ec=ec, k=k: sph(bm, ec + Vector((k * .014, -.042, .02)), .011, (1, .6, 1), 8, 6))
-    part('brow%d' % k, 'Head', DARK, lambda bm, ec=ec, k=k: sph(bm, ec + Vector((-k * .01, -.035, .078)), .028, (1.5, .35, .35), 10, 6, rot=Matrix.Rotation(k * .35, 3, 'Y')))
+    part('brow%d' % k, 'Head', DARK, lambda bm, ec=ec, k=k: sph(bm, ec + Vector((-k * .01, -.006, .08)), .03, (1.6, .35, .3), 10, 6, rot=Matrix.Rotation(k * .4, 3, 'Y')))
     # Ohren: außen orange, innen cremeweiß, Spitze dunkel
     base = HC + Vector((k * .115, .02, .165)); tilt = Matrix.Rotation(-k * .28, 3, 'Y') @ Matrix.Rotation(-.1, 3, 'X')
-    part('ear%d' % k, ('Left' if k > 0 else 'Right') + 'Ear', lambda p, b=base: DARK if p.z > b.z + .17 else FUR, lambda bm, base=base, tilt=tilt: cone(bm, base + tilt @ Vector((0, 0, .1)), .085, .006, .24, tilt, 16))
-    part('earin%d' % k, ('Left' if k > 0 else 'Right') + 'Ear', CREAM, lambda bm, base=base, tilt=tilt: cone(bm, base + tilt @ Vector((0, -.022, .085)), .057, .004, .185, tilt, 14))
+    part('ear%d' % k, ('Left' if k > 0 else 'Right') + 'Ear', lambda p, b=base: DARK if p.z > b.z + .21 else FUR, lambda bm, base=base, tilt=tilt: cone(bm, base + tilt @ Vector((0, 0, .115)), .1, .006, .28, tilt, 18))
+    part('earin%d' % k, ('Left' if k > 0 else 'Right') + 'Ear', CREAM, lambda bm, base=base, tilt=tilt: cone(bm, base + tilt @ Vector((0, -.03, .09)), .072, .004, .22, tilt, 16))
     # Wangenfell: zwei Zotteln nach außen unten
     for j, (dz, rr) in enumerate(((-.085, .05), (-.125, .042))):
         cp = HC + Vector((k * .2, -.035, dz)); part('cheek%d_%d' % (k, j), 'Head', CREAM, lambda bm, cp=cp, k=k, rr=rr: cone(bm, cp, rr, .004, .13, rotv((0, 0, 1), (k * .8, .15, -.45)), 10))
@@ -124,6 +124,8 @@ def shell(name, keep, off, colr):
     """Kleidung als Schale des Körpernetzes: gleiche Form, gleiche Gewichte, weiche Übergänge"""
     ob = body.copy(); ob.data = body.data.copy(); ob.name = name; col.objects.link(ob)
     bm = bmesh.new(); bm.from_mesh(ob.data); bm.faces.ensure_lookup_table()
+    pre = [f for f in bm.faces if keep(f.calc_center_median())]; near = set(e for f in pre for e in f.edges); ring = set(e for v in set(v for e in near for v in e.verts) for e in v.link_edges)
+    bmesh.ops.subdivide_edges(bm, edges=list(ring), cuts=1, use_grid_fill=True); bm.faces.ensure_lookup_table()
     bad = [f for f in bm.faces if not keep(f.calc_center_median())]; bmesh.ops.delete(bm, geom=bad, context='FACES')
     bm.verts.ensure_lookup_table(); bm.normal_update()
     for v in bm.verts: v.co += v.normal * off(v.co) if callable(off) else v.normal * off
@@ -131,26 +133,28 @@ def shell(name, keep, off, colr):
     for f in bm.faces:
         for l in f.loops: l[lay] = colr(l.vert.co) if callable(colr) else colr
     bm.to_mesh(ob.data); bm.free(); parts.append(ob); return ob
-shell('vest', lambda c: .66 < c.z < .93 and abs(c.x) < .16 - max(0, c.z - .84) * .55 and c.y < .13 and not (c.y < -.04 and abs(c.x) < .035), .022, lambda p: LEATH2 if p.z > .91 else LEATH)
-shell('straps', lambda c: c.y < -.0 and abs(c.x) < .15 and .62 < c.z < .93 and (abs(c.z - (.775 - c.x * 1.04)) < .028 or abs(c.z - (.775 + c.x * 1.04)) < .028), .036, LEATH2)
-shell('pants', lambda c: .2 < c.z < .60 and c.y < .09, .034, PANT)
-shell('bootshaft', lambda c: c.z < .21, .03, LEATH)
-shell('sleeve', lambda c: .6 < c.z < .86 and abs(c.x) > .17, .012, FUR)
+shell('vest', lambda c: .64 < c.z < .94 and (c.x / (.175 - max(0, c.z - .86) * 1.2)) ** 2 + (c.y / .16) ** 2 <= 1.0 and not (c.y < -.04 and abs(c.x) < .035), .03, lambda p: LEATH2 if p.z > .91 else LEATH)
+shell('straps', lambda c: c.y < -.0 and abs(c.x) < .16 and .62 < c.z < .93 and (abs(c.z - (.775 - c.x * 1.04)) < .028 or abs(c.z - (.775 + c.x * 1.04)) < .028), .05, LEATH2)
+shell('pants', lambda c: .29 < c.z < .60 and c.y < .09, lambda p: .058 if p.z > .36 else .04, PANT)
+shell('pantscuff', lambda c: .29 < c.z < .33, .062, LEATH2)
+shell('bootshaft', lambda c: c.z < .2, .034, LEATH)
 # Arme/Beine: Handschuhe, Stiefel
 for s, k in (('Left', 1), ('Right', -1)):
     h = Vector(J[s + 'Hand'][0])
-    part(s + 'glove', s + 'Hand', LEATH, lambda bm, h=h: (sph(bm, h + Vector((0, -.015, -.045)), .056, (1, .95, 1.1), 14, 10), cone(bm, h + Vector((0, .0, .045)), .054, .047, .06, None, 14)))
+    part(s + 'glove', s + 'Hand', LEATH, lambda bm, h=h: (sph(bm, h + Vector((0, -.01, -.035)), .05, (1.05, .85, .9), 14, 10), [cone(bm, h + Vector(((j - 1.5) * .02, -.028 - abs(j - 1.5) * .003, -.085 - (.008 if j in (1, 2) else 0))), .0125, .008, .05, rotv((0, 0, 1), (0, .35, -1)), 8) for j in range(4)], cone(bm, h + Vector((0, .0, .045)), .054, .047, .06, None, 14)))
     part(s + 'cuff', s + 'ForeArm', LEATH2, lambda bm, h=h: cone(bm, h + Vector((0, .0, .06)), .053, .053, .03, None, 14))
     part(s + 'thumb', s + 'Hand', LEATH, lambda bm, h=h, k=k: sph(bm, h + Vector((-k * .045, -.04, -.03)), .022, (1, 1.4, 1), 8, 6))
     a = Vector(J[s + 'Foot'][0])
+    for hz in (.045, .1): part(s + 'bootbuckle%d' % int(hz * 100), s + 'Leg', GOLD, lambda bm, a=a, hz=hz: cone(bm, a + Vector((0, 0, hz)), .066, .066, .016, None, 16))
     part(s + 'bootcuff', s + 'Leg', LEATH2, lambda bm, a=a: cone(bm, a + Vector((0, 0, .155)), .082, .082, .035, None, 16))
     part(s + 'foot', s + 'Foot', LEATH, lambda bm, a=a: (sph(bm, a + Vector((0, -.065, -.04)), .07, (1, 1.75, .78), 16, 10), ))
     part(s + 'sole', s + 'Foot', SOLE, lambda bm, a=a: sph(bm, a + Vector((0, -.065, -.075)), .066, (1.05, 1.8, .28), 14, 8))
     part(s + 'pad', s + 'Arm', LEATH2, lambda bm, s=s, k=k: sph(bm, Vector((k * .17, 0, .935)), .066, (1.2, 1.1, .75), 14, 10))      # Schulterplatte
 # Gürtel, Schnalle, Beutel, Weste
-part('belt', 'Hips', LEATH2, lambda bm: [cone(bm, (0, -.003, .615), .163, .163, .045, None, 28)])
-part('buckle', 'Hips', GOLD, lambda bm: sph(bm, (0, -.145, .615), .03, (1, .35, 1), 10, 6))
-part('pouch', 'Hips', LEATH, lambda bm: sph(bm, (.155, -.03, .58), .05, (.7, 1, 1), 10, 8))
+part('belt', 'Hips', LEATH2, lambda bm: [cone(bm, (0, -.003, .60), .165, .165, .075, None, 28)])
+part('buckle', 'Hips', GOLD, lambda bm: sph(bm, (0, -.158, .60), .042, (1.2, .3, 1.1), 10, 6))
+for k in (1, -1): part('pouch%d' % k, 'Hips', LEATH, lambda bm, k=k: sph(bm, (k * .16, -.06, .555), .055, (.7, 1.0, 1.1), 10, 8))
+part('pouchback', 'Hips', LEATH, lambda bm: sph(bm, (0, .15, .56), .07, (1.4, .7, 1), 10, 8))
 def vest(bm):
     # offene Weste: Zylinder-Mantel um den Oberkörper, Vorderseite offen (Brust bleibt cremeweiß)
     bmesh.ops.create_cone(bm, cap_ends=False, segments=24, radius1=.172, radius2=.16, depth=.30, matrix=Matrix.Translation((0, -.004, .775)) @ Matrix.Diagonal((1, .9, 1, 1)))
@@ -163,7 +167,7 @@ part('scarfroll', 'Neck', GREEN2, lambda bm: sph(bm, (0, -.012, .94), .1, (1.0, 
 part('knot', 'Neck', GREEN, lambda bm: sph(bm, (.06, -.095, .945), .042, (1, .9, .9), 12, 8))
 part('scarftail', 'Spine2', GREEN, lambda bm: (bm.faces.new([bm.verts.new(p) for p in ((.045, -.09, .93), (.1, -.1, .93), (.11, -.12, .74), (.045, -.11, .74))]) and None))
 part('scarfback', 'Spine2', GREEN2, lambda bm: sph(bm, (-.03, .1, .86), .06, (1.1, .22, 2.4), 10, 8))
-part('tailtip_fluff', 'Tail5', WHITE, lambda bm: sph(bm, TAIL[-1], .06, (1, 1.2, 1.4), 12, 8))
+part('tailtip_fluff', 'Tail5', WHITE, lambda bm: cone(bm, Vector(TAIL[-1]) + Vector((0, -.01, .07)), .07, .004, .22, rotv((0, 0, 1), (0, -.15, 1)), 14))
 
 # ---- Verfeinerung nach Master Sheet: Hose, Riemen, Armschienen, größerer Schal, Fellzotteln ----
 for s, k in (('Left', 1), ('Right', -1)):
@@ -177,7 +181,7 @@ def strap(bm, a, b, w=.03):
     vs = [bm.verts.new(p) for p in (a - n, a + n, b + n, b - n)]; bm.faces.new(vs)
 part('strapgem', 'Spine1', GEM, lambda bm: sph(bm, (0, -.158, .77), .028, (1, .5, 1), 10, 6))
 # Schal größer, mit wehenden Tüchern
-part('scarfroll2', 'Neck', GREEN, lambda bm: sph(bm, (0, -.02, .95), .125, (1.0, .92, .4), 26, 10))
+part('scarfroll2', 'Neck', GREEN, lambda bm: [sph(bm, (0, -.015 - j * .006, .965 - j * .035), .125 + j * .012, (1.0, .95, .42), 26, 10) for j in range(3)])
 def cloth(bm, pts, w0, w1, wave=.02):
     prev = None; n = len(pts)
     for i, p in enumerate(pts):
@@ -185,15 +189,25 @@ def cloth(bm, pts, w0, w1, wave=.02):
         a = bm.verts.new((p[0] - w, p[1] + off, p[2])); b = bm.verts.new((p[0] + w, p[1] - off, p[2]))
         if prev: bm.faces.new((prev[0], prev[1], b, a))
         prev = (a, b)
-part('scarfback2', 'ScarfA', GREEN, lambda bm: cloth(bm, [(-.04, .09, .93 - i * .07) for i in range(9)], .05, .085, .025))
+part('scarfback2', 'ScarfA', GREEN, lambda bm: cloth(bm, [(-.04 + math.sin(i * .6) * .03, .09 + i * .018, .93 - i * .075) for i in range(10)], .06, .11, .03))
 part('scarfback3', 'ScarfB', GREEN2, lambda bm: cloth(bm, [(.06, .1, .93 - i * .06) for i in range(7)], .04, .06, .03))
-part('scarffront', 'Spine2', GREEN, lambda bm: cloth(bm, [(.06 - i * .004, -.12 - i * .004, .93 - i * .058) for i in range(7)], .035, .055, .012))
+part('scarffront', 'Spine2', GREEN, lambda bm: cloth(bm, [(.08 - i * .004, -.135 - i * .006, .93 - i * .055) for i in range(8)], .04, .07, .02))
 # Fellzotteln: Kopf, Brust, Schweif
 def tufts(bm, items, rr, hh, colr=None):
     for (c, dv) in items: cone(bm, Vector(c), rr, .004, hh, rotv((0, 0, 1), dv), 8)
 part('tufts_head', 'Head', FUR2, lambda bm: tufts(bm, [((x * .05, -.06, HC.z + .2), (x * .5, .3, 1)) for x in (-2, -1, 1, 2)] + [((x * .185, .0, HC.z + .09), (x * 1, .3, .35)) for x in (-1, 1)], .03, .07))
 part('tufts_cheek', 'Head', CREAM, lambda bm: tufts(bm, [((x * .19, -.05, HC.z - dz), (x * 1, .1, -.6 - dz * 3)) for x in (-1, 1) for dz in (.03, .075, .115)], .04, .12))
 part('ruff', 'Spine2', CREAM, lambda bm: tufts(bm, [((x * .085, -.1, .93 - dz), (x * .5, -.4, -1)) for x in (-1, -.5, 0, .5, 1) for dz in (0, .035)], .032, .09))
+import random
+random.seed(7)
+for i in range(1, 6):
+    pa, pb = Vector(TAIL[i - 1]), Vector(TAIL[i]); r = (.09, .13, .17, .19, .14, .08)[i]
+    def tf(bm, pa=pa, pb=pb, r=r, i=i):
+        for _ in range(16):
+            t = random.random(); c = pa.lerp(pb, t); a = random.random() * 6.28; d = Vector((math.cos(a), math.sin(a) * .2, math.sin(a)))
+            if abs(d.x) < .15: continue
+            cone(bm, c + Vector((d.x * r * .9, 0, d.z * r * .9)), r * .13, .003, r * .55, rotv((0, 0, 1), (d.x, .5 if i < 4 else .1, d.z * .6 + (.7 if i >= 3 else .1))), 6)
+    part('tailfur%d' % i, 'Tail%d' % i, WHITE if i == 5 else FUR2, tf)
 # ---------------- zusammenführen ----------------
 bpy.ops.object.select_all(action='DESELECT')
 allm = [body] + parts

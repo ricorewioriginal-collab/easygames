@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "03003302217b",
- "generated": "2026-12-30T00:55:15+00:00",
- "commit": "8a77301b2063f95678c2df6df47bad4329b77cc6",
+ "version": "6d98914a9d54",
+ "generated": "2026-12-30T01:11:20+00:00",
+ "commit": "87a1049f4f4c78295bc577858269ffe5bd4530a2",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -30154,7 +30154,7 @@
   {
    "p": "sync/catalog.json",
    "s": 249516,
-   "h": "4d6b74ef2ce07750c06563739e9a6b58f26ffc39fcb5a6f5e1bd3c3e18e72556"
+   "h": "7f6c71b1ba4975828e34a57a97971a3ae30c3a7296eecf1e38ce67c089e492b7"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -88303,8 +88303,8 @@
   },
   {
    "p": "zotik/models/zf/zotik2.glb",
-   "s": 1673428,
-   "h": "e8eac34d6a9b3ca658cb92df949530feaa165983e2951e26462587a6dccb376f"
+   "s": 2164212,
+   "h": "e178890ad1b434a6f45640ebec12fe71cb9925dd08ca48b8ba20d6d1bc564f12"
   },
   {
    "p": "zotik/sw.js",
