@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "9f75c1b49e7f",
- "generated": "2026-12-30T07:22:02+00:00",
- "commit": "c52e13a9ce57b3747adaac3f8c5afe1e19bd1b0e",
+ "version": "043018812a06",
+ "generated": "2026-12-30T07:56:15+00:00",
+ "commit": "b35a333be69b968642b7bc6133becde337de82ce",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17378,8 +17378,8 @@
   },
   {
    "p": "funkrenner/js/themes.js",
-   "s": 32708,
-   "h": "27ddb04ff96096ce76ee2cb18ccc4b648d00772c9ef489aa224105dbc8a349ef"
+   "s": 32710,
+   "h": "42a73a4c76e434a736f6c333420941e97028fb5a8f3f7e1dd85a1a237387d599"
   },
   {
    "p": "funkrenner/js/view.js",
@@ -34474,7 +34474,7 @@
   {
    "p": "sync/catalog.json",
    "s": 243818,
-   "h": "d5adf427b0ab05c71f8df5e00aaa67f64c091523d17c67fd24c58bd2251b088d"
+   "h": "816f3f1fa9d024150c30428619e9742ff416d94602d6c6372f82a3304dc13cdb"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
