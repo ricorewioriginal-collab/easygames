@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "dee225d5ce5b",
- "generated": "2026-12-30T06:01:56+01:00",
- "commit": "99477e908f335df282d153189b86c65df44dc912",
+ "version": "44f487a1ab57",
+ "generated": "2026-12-30T04:49:49+00:00",
+ "commit": "3af445257046401c3532863a2b5b5b42702085b4",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -9873,8 +9873,8 @@
   },
   {
    "p": "anmacha-quest-rpg/index.html",
-   "s": 6889,
-   "h": "35dceedecf2398a0de472fe445d9e9c42537d1c4793db4b93c66ed21842eb909"
+   "s": 6936,
+   "h": "a3a349b5eed6ffd5a78cad39156c1f137e36f5867a8791d60367557912d4c03f"
   },
   {
    "p": "anmacha-quest-rpg/js/anims.js",
@@ -9963,8 +9963,13 @@
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 33287,
-   "h": "a0d303b131e62cd4ed6720dab57765b9919cdbdc2733f1bddb977aad1a6ef465"
+   "s": 33349,
+   "h": "a1ebff5794d5c049f4d1526d86ea2d886fb51c973945f66742ef1b9dc2b72c26"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/minikarte.js",
+   "s": 4129,
+   "h": "7d34711f350be315732f111b4e2a34565b56c1301ae713e73153f571950b2966"
   },
   {
    "p": "anmacha-quest-rpg/js/monster.js",
@@ -10033,8 +10038,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/ui.js",
-   "s": 50582,
-   "h": "047f5c0180c3599f82a3e7337d9d49d4e2966e4c13cdb7da9b000d4b3a78187d"
+   "s": 50642,
+   "h": "308b777d5cad37dc88c88cf0284f68c2b4af5bf5c25263b2172442cc6e76ad33"
   },
   {
    "p": "anmacha-quest-rpg/js/welt.js",
@@ -10053,8 +10058,8 @@
   },
   {
    "p": "anmacha-quest-rpg/style.css",
-   "s": 43865,
-   "h": "f5a658d10ad4a13d228acdf9cd9d224726f89c066c74e0c7c2bd74dd824fc61e"
+   "s": 44416,
+   "h": "ab371c999feb0a77c955d90daa228a1aeb9e36e7e751d9b5c2edde1a97bfdafb"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
@@ -15848,8 +15853,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 44912,
-   "h": "eb147b4c1d3d2e5973ed2176b024c267d5c675b73ac4d4aa0414a914abf5a75a"
+   "s": 45287,
+   "h": "fb1495d60258e0cf1af9de51c67b61771570d9c65b07926cb9857c61793db0b3"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -31889,7 +31894,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244016,
-   "h": "de0ab0166ed3482173dede31f321068c95b211ba479c4d2032014ea2a7ed1a53"
+   "h": "8973532c66ecb6930bba0e7d9fbd7747d7f2ef576fc566ae576b31909fa26864"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
