@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "6b5ef8f42a00",
- "generated": "2026-12-30T00:47:36+00:00",
- "commit": "c8f89d2acfcdeefacec983b57a96cb2424084e3b",
+ "version": "b4c54cc7de67",
+ "generated": "2026-12-30T00:55:15+00:00",
+ "commit": "8a77301b2063f95678c2df6df47bad4329b77cc6",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -9054,7 +9054,7 @@
   {
    "p": "anmacha-quest-rpg/js/main.js",
    "s": 33287,
-   "h": "35200b5f59583916acae6679bd51e5ffd6df0f8cb57e1bd03e2620e8a5bdf37f"
+   "h": "a0d303b131e62cd4ed6720dab57765b9919cdbdc2733f1bddb977aad1a6ef465"
   },
   {
    "p": "anmacha-quest-rpg/js/monster.js",
