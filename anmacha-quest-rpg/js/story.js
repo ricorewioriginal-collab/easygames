@@ -134,6 +134,26 @@ aren: Du machst sie aus. Warum?
 : Er hebt eine Laterne vom Boden auf und haucht hinein. Ein winziges Licht geht an. Auf dem Glas steht sein eigener Name.
 : Der Lampenwärter: „Weiter unten brennt die Flamme, die alle anderen nährt. Sie ist müde. Sei freundlich zu ihr.“
 @flag b_docht`;
+S.boss_kapitaen = `
+@schau aren P
+: Am Steuer steht ein Skelett in Kapitänsmantel. Es dreht das Rad, obwohl das Schiff kein Ruder mehr hat.
+: Kapitän Ohneklang: „Land in Sicht? Nein. Nie. Ich habe vergessen, wo wir zu Hause sind. Also fahren wir, bis es mir einfällt.“
+aren: Dein Hafen hieß bestimmt irgendwie. Wir finden ihn.
+: Kapitän Ohneklang: „Finden? Dann müsste ich ankommen. Und wer ankommt, hört auf.“
+@mus boss
+@kampf b_kapitaen
+@mus abschied
+: Der Kapitän lässt das Steuer los. Er lacht leise, wie jemand, dem ein Wort auf der Zunge liegt.
+: Kapitän Ohneklang: „Muschelruh. Wir kamen aus Muschelruh. Sag dem Leuchtturm, er darf jetzt ausgehen.“
+@flag b_kapitaen`;
+S.see_levi = `
+: Das Wasser wird schwarz. Etwas Riesiges hebt sich unter der Libelle.
+aren: Festhalten!
+@mus boss
+@kampf b_levi
+@mus flug
+: Der Schlund sinkt zurück in die Tiefe. Das Meer ist plötzlich sehr still. Dann schlagen wieder Wellen gegen den Rumpf, ganz gewöhnliche.
+@flag b_levi`;
 S.boss_riff = `
 @schau aren P
 : Zwischen rosa Korallen windet sich eine riesige Seeschlange. Sie summt. Mit jedem Ton wird eine Koralle grau.
