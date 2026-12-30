@@ -284,6 +284,24 @@
    ]
   },
   {
+   "t": "Freiwillig: Laternenkrypta",
+   "p": [
+    "Nach der Frostzinne erscheint südwestlich von Lindmark der Eingang zur Laternenkrypta. Empfohlen ab Stufe 24, alle vier Werkzeuge nötig. Die Gegner fürchten Wasser und Licht."
+   ],
+   "list": [
+    "Raum 1 (1. Untergeschoss, Eingang): Truhe: Heiltrank ×3.",
+    "Raum 2 (1. Untergeschoss): Quelle in der Mitte. Die Tür nach Norden braucht einen Schlüssel.",
+    "Raum 3 (Westen): Entzünde alle vier Fackeln mit der Glut. Truhe: Schlüssel.",
+    "Raum 4 (Osten): Das Pult nennt die Reihenfolge See, Wind, Berg, Sonne: blau (oben rechts), grün (unten rechts), braun (oben links), rot (unten links). Truhe: Phönixdaune ×2.",
+    "Raum 5: Besiege alle Gegner. Truhen: Blutring und 2 Klangsplitter.",
+    "Raum 6 (2. Untergeschoss): Boss Der Lampenwärter (Schatten, schwach gegen Licht). Beute: Mantel des Lampenwärters.",
+    "Raum 7 (2. Untergeschoss): Quelle, Truhe: Mondwasser. Die Tür nach Norden braucht den großen Schlüssel.",
+    "Raum 8 (Westen): Drehe die beiden Spiegel, bis das Licht den Kelch füllt. Truhe: Großer Schlüssel.",
+    "Raum 9 (Osten): Schiebe zuerst den unteren Stein auf seine Platte, dann den oberen. Truhen: Talisman der Ruhe und 3 Klangsplitter.",
+    "Raum 10 (3. Untergeschoss): Boss Die Ewige Flamme (Feuer, schwach gegen Wasser, heilt sich). Beute: Letzter Funke, danach Truhe mit Sphärentau."
+   ]
+  },
+  {
    "t": "Kapitel 5: Glutschlund",
    "p": [
     "Vorher in Lindmark bei Silas vorbeischauen (Werkstatt oben rechts): Er hat ein Boot gebaut. Dann durch das Aschenland nach Aschgrund. Wasser ist hier Gold wert."
