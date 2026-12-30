@@ -1,17 +1,23 @@
 {
-  "name": "Pufi & der Farbwind 3D",
+  "name": "Pufi & der Farbwind",
   "short_name": "Pufi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1b1840",
   "theme_color": "#2b2f5c",
-  "description": "3D-Insel-Abenteuer mit 24 Leveln auf sechs Inseln: Flattersprung, Zunge, Eierwurf, viele Gegner, Hilfen, Retro-Zonen und zwei Bosse – plus Klassik 2D und das Minispiel Lumo Wolkenpfad.",
+  "description": "3D-Insel-Abenteuer: 24 Level auf sechs Inseln, Höhlen, Elementeier, sechs Bosse, sechs Hexen-Minispiele und Zwischensequenzen. Dazu Klassik 2D und Lumo Wolkenpfad.",
   "icons": [
     {
-      "src": "card.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

@@ -585,35 +585,34 @@
   },
   {
    "id": "pufi-farbwind",
-   "title": "Pufi & der Farbwind 3D",
-   "desc": "Insel-Abenteuer in echtem 3D: frei laufen, Kamera drehen, Flattersprung, Zunge, Farbeier zielen und werfen, Stampfen und Tamo vor den Nebelgreifern retten. 24 unterschiedliche Level auf sechs schwebenden Inseln (Wiese, Honigklippen, Wolken, Glut, Frostgipfel, Pilzdschungel, Kristallgrotte, Sternennacht) mit vielen Gegnern, Hilfen wie Flatterfeder und Regenbogenstern, Farbwind-Säulen, Glutgeysiren, Eisplatten, ?-Wolken, Farbschaltern, Pixel-Retro-Zonen und zwei Bosskämpfen, eigene Musik und Effekte, moderner Startbildschirm. Dazu das Original als Klassik 2D mit 24 Leveln. Controller, Touch und Tastatur, Google-Speicher, offline spielbar.",
+   "title": "Pufi & der Farbwind",
+   "desc": "Großes 3D-Insel-Abenteuer: Pufi und Wolkentapir Tamo holen den Farbwind aus Malvas Nebelkessel zurück. 24 Level auf sechs schwebenden Inseln mit Höhlen, Greifblüten, Drehbalken, Dornenpendeln und Retro-Zonen, Blattranke, Kullerrolle und Elementeiern (Glut, Frost, Wind), sechs Bossen samt dreistufigem Finale, sechs Hexen-Minispielen, vertonten Zwischensequenzen und freischaltbaren Fellfarben. Eigene Musik und Effekte. Dazu Klassik 2D und Lumo Wolkenpfad. Controller, Touch und Tastatur, Google-Speicher, offline spielbar.",
    "icon": "🎨",
-   "img": "pufi-farbwind/card.svg",
+   "img": "pufi-farbwind/card.jpg",
    "bg": "linear-gradient(145deg,#dc95b8,#84d8ee)",
    "glow": null,
    "path": "pufi-farbwind/",
    "modes": {},
    "multiplayer": false,
    "guide": {
-    "anleitung": "Neuauflage in echtem 3D: Pufi trägt den Wolkentapir Tamo frei laufend über sechs schwebende Inseln mit je vier Leveln – 24 unterschiedliche Level mit den Bossen Brummnebel und Sturmnebel. Wirst du getroffen, schwebt Tamo in einer Blase davon und die Sterne zählen herunter – hol ihn zurück, bevor sie 0 erreichen. Fang Muffel mit der Zunge, leg Eier (bis zu sechs folgen dir) und wirf sie auf Gegner, ?-Wolken und den Boss. Farbwind-Säulen tragen dich nach oben, Farbschalter lassen Blöcke erscheinen, und hinter Pixeltoren warten Retro-Zonen in Seitenansicht. Farbringe sind Rücksetzpunkte (+10 Sterne). Am Farbtor zählen Sterne, 8 rote Münzen und 5 Farbblüten zu bis zu 100 Punkten. Das 2D-Original mit 24 Leveln steckt im Hauptmenü unter Klassik 2D. Dazu im Hauptmenü und auf der Inselkarte: das Minispiel „Lumo – Wolkenpfad“, ein Jump-and-Run mit 20 Leveln in vier Welten.",
+    "anleitung": "Malva Mottenhut hat den Farbwind in ihren Nebelkessel gesperrt. Lauf mit Pufi und Tamo durch 24 Level auf sechs Inseln bis zum Farbtor. Fang Gegner mit der Blattranke, mach Eier daraus und wirf sie: Gluteier verbrennen Dornen, Frosteier wecken Eisblumen, Windeier drehen Windräder. An Greifblüten schwingst du über Lücken. Ein Treffer kostet eine von vier Farbkräften; sammelst du die drei Farbfunken schnell ein, kommt sie zurück. Farbbrunnen füllen alles auf und merken sich deinen Weg. In jedem vierten Level wartet ein Wächter, dazwischen öffnen Hexen-Minispiele. Je Level gibt es drei Siegel: alle Farbblüten, alle Farbperlen, ohne Kratzer.",
     "steuerung": [
-     "PC: W A S D/Pfeile laufen, Leertaste springen (halten = flattern), X/J Zunge, C/K Ei zielen und werfen, V/L/Shift stampfen bzw. Ei legen, Maus ziehen oder Q/E Kamera, R Kamera hinter Pufi, Esc Pause, M Musik, F Vollbild.",
-     "Controller: linker Stick laufen, rechter Stick Kamera, A springen/flattern, X Zunge, B/RB/RT Ei zielen (halten) und werfen, Y/LB stampfen bzw. Ei legen, LT/L3 Kamera hinter Pufi, Start Pause. Menüs mit Steuerkreuz und A/B.",
-     "Touch: links Daumen-Stick, rechts wischen dreht die Kamera, A Sprung, B Ei, X Zunge, Y Stampfen, 🎥 Kamera hinter Pufi."
+     "PC: W A S D/Pfeile laufen, Leertaste springen (halten = flattern), X/J Blattranke, C/K Ei zielen und werfen, V/L/Shift stampfen (Luft), Kullerrolle oder Ei machen, Maus ziehen oder Q/E Kamera, R Kamera hinter Pufi, Esc Pause, M Musik, F Vollbild.",
+     "Controller: linker Stick laufen, rechter Stick Kamera, A springen/flattern, X Blattranke, B/RB/RT Ei zielen (halten) und werfen, Y/LB stampfen, rollen oder Ei machen, LT/L3 Kamera hinter Pufi, Start Pause. Menüs mit Steuerkreuz und A/B.",
+     "Touch: links Daumen-Stick, rechts wischen dreht die Kamera, A Sprung, B Ei, X Ranke, Y Stampfen/Rolle, 🎥 Kamera hinter Pufi."
     ],
     "tipps": [
-     "Der Schattenfleck unter Pufi zeigt, wo du landest.",
-     "Zu kurze Sprünge mit Flattern retten: Sprungtaste nach dem Höhepunkt halten.",
-     "Stampfen auf einem Pilz katapultiert dich besonders hoch.",
-     "Honigstufen bröckeln – nicht stehen bleiben.",
-     "In Retro-Zonen zählt nur links und rechts.",
-     "Brummnebel: über die Schockwelle springen, dann Eier auf den leuchtenden Bauch.",
-     "Hinweistafeln (!) erklären neue Hindernisse; Hilfen wie Flatterfeder, Münzmagnet und Regenbogenstern machen schwere Stellen leichter.",
-     "Wirbelkreisel von oben anspringen – sie katapultieren dich hoch."
+     "Beim Zielen wechselt X die Eiersorte.",
+     "Aus der Kullerrolle heraus springst du weiter.",
+     "Tamo schnuppert Farbblüten: Folge der rosa Funkenspur.",
+     "Gefundenes bleibt gefunden, auch wenn du ein Level abbrichst.",
+     "Jeder Boss kündigt Angriffe an. Ist er benommen, wirf ein Ei oder stampfe.",
+     "Zu knifflig? Der Entdecker-Modus in den Optionen gibt mehr Farbkraft und unendlich Leben.",
+     "Belohnungen aus dem Zauberzelt benutzt du im Pausemenü."
     ]
    },
-   "size": 517047,
-   "files": 29,
+   "size": 1148013,
+   "files": 24,
    "offline": true,
    "cloud": {
     "game": "pufi-farbwind",
