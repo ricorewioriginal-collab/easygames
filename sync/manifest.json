@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "6d98914a9d54",
- "generated": "2026-12-30T01:11:20+00:00",
- "commit": "87a1049f4f4c78295bc577858269ffe5bd4530a2",
+ "version": "6be221baddf0",
+ "generated": "2026-12-30T02:04:36+00:00",
+ "commit": "26fa8b6e84363811f459b754e5796052d1c3f9dd",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -617,29 +617,914 @@
    "h": "5f4eb3789f877f29aea50b90d81075041c92e5217afb964e0c1ae5d66aeadbbe"
   },
   {
+   "p": "aeru/assets/fonts/OFL-FiraSans.txt",
+   "s": 4370,
+   "h": "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd"
+  },
+  {
+   "p": "aeru/assets/fonts/OFL.txt",
+   "s": 5424,
+   "h": "0defe4807af026ba4e576d25f0ec6a40a6890e4ed749e953ac53b8af479d666b"
+  },
+  {
+   "p": "aeru/assets/fonts/fira-500.woff",
+   "s": 46280,
+   "h": "ba64c314ad154720f55ca975382395683871fd6825de0818d65df56d317f9a65"
+  },
+  {
+   "p": "aeru/assets/fonts/fira-600.woff",
+   "s": 48280,
+   "h": "b56dd68d83d4b60619a9569bbc446b243e546b0fa72c9fd8ad1fe1fa6121e4c7"
+  },
+  {
+   "p": "aeru/assets/fonts/fira-800.woff",
+   "s": 48664,
+   "h": "b9b730cf1daab967d9e2dfb7494ba689933621396bbf0ba4c818071e50526712"
+  },
+  {
+   "p": "aeru/assets/fonts/saira-600.woff2",
+   "s": 17980,
+   "h": "d20f5b8d2d6a1a236cf776fa3ac0bec671503824cbed5dedf656b61930dc87ee"
+  },
+  {
+   "p": "aeru/assets/fonts/saira-800.woff2",
+   "s": 17984,
+   "h": "5afa98eefcd54d5e7c4d9e5dc5a01a8ae61dc6ad91e2bbc0aaed82525063ae91"
+  },
+  {
+   "p": "aeru/assets/mon/aeru.bin",
+   "s": 878036,
+   "h": "5e8999767184deb38fbebc7c407aaa3ec58ef072d6a420a94819a22e9abe115b"
+  },
+  {
+   "p": "aeru/assets/mon/alt_frost.bin",
+   "s": 893304,
+   "h": "67d99eae554a408acd5eea6563967251a20cf8614a1d54e5ca517abbb8c89498"
+  },
+  {
+   "p": "aeru/assets/mon/alt_glut.bin",
+   "s": 715356,
+   "h": "5385e655c918b3d89b5673e18b7a7a8a811c924cb09a24a463d9647a9338d18d"
+  },
+  {
+   "p": "aeru/assets/mon/alt_moos.bin",
+   "s": 745344,
+   "h": "4ab144259d820f9805957bb2e14cb6947af27472c047ed0e258000a805e6228f"
+  },
+  {
+   "p": "aeru/assets/mon/alt_sonne.bin",
+   "s": 885852,
+   "h": "1e2f810c1657320e7a150edad4c6555f23dc5101f729334069706bab7714ec89"
+  },
+  {
+   "p": "aeru/assets/mon/alt_stein.bin",
+   "s": 856120,
+   "h": "60c28a9ce13e06c21aa1018302ecf0d1d5343454268232564c747a1c1c9e4625"
+  },
+  {
+   "p": "aeru/assets/mon/alt_sturm.bin",
+   "s": 856104,
+   "h": "4d85bc4adf8b31fe588e87d55c09a1e93fc929496e7d0ec28760679acb6974b4"
+  },
+  {
+   "p": "aeru/assets/mon/bat.bin",
+   "s": 286940,
+   "h": "e4dd348dc3bc396b32ede89b6a228765d46d45b7029152c687acc250970daf32"
+  },
+  {
+   "p": "aeru/assets/mon/beetle.bin",
+   "s": 356344,
+   "h": "7ad5e55727d1630dfe361b96b10803d41e4f6658e46a6aecba5d6db8bcafdbbe"
+  },
+  {
+   "p": "aeru/assets/mon/boar.bin",
+   "s": 373716,
+   "h": "181a4e6052b6299d801e5d3b9d7f2ec880ddce2753c732eb01820f68f34ca66d"
+  },
+  {
+   "p": "aeru/assets/mon/crab.bin",
+   "s": 306960,
+   "h": "3373e86a33605b9f61b082441c2c68cb560eb801766f3231bc0096d9d0743bfc"
+  },
+  {
+   "p": "aeru/assets/mon/dieb.bin",
+   "s": 483416,
+   "h": "5017b5defa7442ff3f392911aa084c739c8863b3f1c1feff2693348c0068ea15"
+  },
+  {
+   "p": "aeru/assets/mon/frog.bin",
+   "s": 294412,
+   "h": "6f57d6903542f922dd12ca37ff880a77377fcd85cfcb13fadc17016e6ecac8f5"
+  },
+  {
+   "p": "aeru/assets/mon/frostling.bin",
+   "s": 167784,
+   "h": "a5d2265962f8657735f9afa2c1a16facd6a0f67dd153674be67e15832d1e5545"
+  },
+  {
+   "p": "aeru/assets/mon/funkel.bin",
+   "s": 147560,
+   "h": "365955e27805ba8bc48cafd50eaf3225787de767e9a2469a1336ef0311e09810"
+  },
+  {
+   "p": "aeru/assets/mon/golem.bin",
+   "s": 357652,
+   "h": "6173eaa66078229631339a5abce2c698ece2660b73422e7e375ededce746e367"
+  },
+  {
+   "p": "aeru/assets/mon/harpy.bin",
+   "s": 310800,
+   "h": "a1659d4b02fa3a677eb7b614c9d981faba404f2a6434b7c9c2ab31c56c64d1c7"
+  },
+  {
+   "p": "aeru/assets/mon/imp.bin",
+   "s": 322108,
+   "h": "1c8f09faf943157c0d8490e0288be4d74e16d7ac257dfe761aee25c6f0292351"
+  },
+  {
+   "p": "aeru/assets/mon/lizard.bin",
+   "s": 356708,
+   "h": "848166aa7ba6537973f01e440404f1cec54718a2ad86510752f169cbf5f1577f"
+  },
+  {
+   "p": "aeru/assets/mon/maw.bin",
+   "s": 340060,
+   "h": "4032c3181a1a5c6ae6343d6f8c736aa1d147d5642c7b3265c7d8cca599cb05b6"
+  },
+  {
+   "p": "aeru/assets/mon/mimic.bin",
+   "s": 339796,
+   "h": "042b25ff0b3babc9de0babf4a69cbdceeb616458fdfd352d10f186e5e7672063"
+  },
+  {
+   "p": "aeru/assets/mon/morbel.bin",
+   "s": 711504,
+   "h": "e0b6dde02ea508359e3beb813070b2ea7312639b09131847f22277b80bd906ec"
+  },
+  {
+   "p": "aeru/assets/mon/ogre.bin",
+   "s": 313036,
+   "h": "7818bdf4b4de65f1a30e160c5e94ec1365d1b7910b72be803d09a059245a94d3"
+  },
+  {
+   "p": "aeru/assets/mon/scorpion.bin",
+   "s": 346368,
+   "h": "aa9fdff517e9b85b8222f4b78d6931a89a0a9bcd5fa6ba024a88f9c920986f9e"
+  },
+  {
+   "p": "aeru/assets/mon/serpent.bin",
+   "s": 357264,
+   "h": "be8a4398a4797398a82c7cbdaf0c7fc3f671011b30a95f71d398e7447b0bc2d8"
+  },
+  {
+   "p": "aeru/assets/mon/shroom.bin",
+   "s": 359068,
+   "h": "908760e86355d9ba222c57520cc82943a50ed820875610dd02341869d082875b"
+  },
+  {
+   "p": "aeru/assets/mon/slime.bin",
+   "s": 290092,
+   "h": "ffcab262c12ef270ac4980dab35e6c26e66f5a984170ae4d5eaaaa7b4809874c"
+  },
+  {
+   "p": "aeru/assets/mon/spider.bin",
+   "s": 412052,
+   "h": "b1b23bc1e57f9f694a55535eab502e5baa4431fed987c7e4c5aef00dc0c288be"
+  },
+  {
+   "p": "aeru/assets/mon/treant.bin",
+   "s": 455616,
+   "h": "8e55375296374170ba37740e881d0fe229866be5399dd7958b748e6955a165be"
+  },
+  {
+   "p": "aeru/assets/mon/wisp.bin",
+   "s": 173780,
+   "h": "bfba43f515d22619cdb642a4f26eb2397df761c4874982b791356d3196dd7d54"
+  },
+  {
+   "p": "aeru/assets/mon/wolli.bin",
+   "s": 204884,
+   "h": "60efac15946c5ffd2a3f42fa9545abdf2a52a4e9534890604f1ccdb50917398f"
+  },
+  {
+   "p": "aeru/assets/music/abspann.mp3",
+   "s": 2650044,
+   "h": "d92f9c0f7dcf7ebb1f6c2bf9d30817f1316b317d858725786c8d6ec9defe5b64"
+  },
+  {
+   "p": "aeru/assets/music/bernstein.mp3",
+   "s": 884756,
+   "h": "05bce62a4a034411244529f637d5249f35aaca1f5bd6f77dfd54db03619c5a24"
+  },
+  {
+   "p": "aeru/assets/music/boss.mp3",
+   "s": 1050352,
+   "h": "68530486f77d813bfb8606ed05ce161be74709c70879974c75be4e005c7c33ef"
+  },
+  {
+   "p": "aeru/assets/music/feste.mp3",
+   "s": 1375434,
+   "h": "736a2abc1c0fcc3c2cc7bde115a1638c25812d981bcab1fc7209381ca2982fc3"
+  },
+  {
+   "p": "aeru/assets/music/finale.mp3",
+   "s": 1005991,
+   "h": "f21b43909bdd0da3a61c73ab70206c0553d9899bdcc3ad033392be927f50be1a"
+  },
+  {
+   "p": "aeru/assets/music/flug.mp3",
+   "s": 1191010,
+   "h": "2d23982d5b60be78d25650bb30a81c7d77210623f6a287586eee723436e8dd37"
+  },
+  {
+   "p": "aeru/assets/music/frost.mp3",
+   "s": 1385508,
+   "h": "a8094c506902b12967431449c68a9bf0c8d9ded2cb2bc6b950baf9a3e4e976f7"
+  },
+  {
+   "p": "aeru/assets/music/laenge.json",
+   "s": 258,
+   "h": "ac3ffcf13191c4f54c7d6ced0886837a731f90e71209125b61857e132e19af6b"
+  },
+  {
+   "p": "aeru/assets/music/moor.mp3",
+   "s": 1669274,
+   "h": "0b55ffd7d32de58ec31aae58dd1037941bf34fed35fc8fa4d80f3af03e30fa95"
+  },
+  {
+   "p": "aeru/assets/music/schlucht.mp3",
+   "s": 1495312,
+   "h": "347d078edd5a59374a053fe6f683d5b130caf58451ecaa50915888f9e0ef7ee0"
+  },
+  {
+   "p": "aeru/assets/music/sieg.mp3",
+   "s": 151069,
+   "h": "a5256ef448fd950e1a87f548b5a559c23f78993ba6953021ed5baf11224615e8"
+  },
+  {
+   "p": "aeru/assets/music/sonnwiesen.mp3",
+   "s": 1373866,
+   "h": "a19af51c17244aaa1abb70efe79b57cb63333702af27445a4c647d4f0051c609"
+  },
+  {
+   "p": "aeru/assets/music/sterne.mp3",
+   "s": 1456247,
+   "h": "7475f0a4113c4d460dacdaf4cc0bfd665eb93c3537ce1adf5f272446d3e19f81"
+  },
+  {
+   "p": "aeru/assets/music/titel.mp3",
+   "s": 2069756,
+   "h": "e1ec7842ec42c3efd63b77bd72b5b6d7261842083534f641c29b68ab2e48259d"
+  },
+  {
+   "p": "aeru/assets/music/zinnen.mp3",
+   "s": 1584216,
+   "h": "294223f39e1d4e27449214fb6d5649631ecfd0812d65e72f40f50eba74173f64"
+  },
+  {
+   "p": "aeru/assets/nature.glb",
+   "s": 2470200,
+   "h": "e80a87bfcac66310288d0e33b78ea340486078ed291ca8a4efcd622c24efa998"
+  },
+  {
+   "p": "aeru/assets/sfx/ambient.mp3",
+   "s": 384984,
+   "h": "8602dbdeb37a9b05448cdcaa37209524f056342bc39aa1db3f4c127ceb73dfe7"
+  },
+  {
+   "p": "aeru/assets/sfx/ansturm.mp3",
+   "s": 3806,
+   "h": "cac9d5e44e23745f7b3e5de4082eff666bc69156d4950509f428434b32840b30"
+  },
+  {
+   "p": "aeru/assets/sfx/boing.mp3",
+   "s": 6314,
+   "h": "059304323c51eb058a715260a6ba404d84a6e99dff63a8472303263bc5feca1c"
+  },
+  {
+   "p": "aeru/assets/sfx/bruch.mp3",
+   "s": 53513,
+   "h": "1bd5d34dbb5236e40e9b4515cbf738a7ffbaec621b4f8ae4ad829bb6eb303bf4"
+  },
+  {
+   "p": "aeru/assets/sfx/chest.mp3",
+   "s": 24809,
+   "h": "00b637c545470a6d934b70ec6a0f2199264ff2ad92c78351621c39cbec543bd6"
+  },
+  {
+   "p": "aeru/assets/sfx/click.mp3",
+   "s": 1925,
+   "h": "74f27f869fc5d1c52f945d107fa2d745e33825011a53cdd205afd6db52f33dd5"
+  },
+  {
+   "p": "aeru/assets/sfx/door-1.mp3",
+   "s": 11956,
+   "h": "3fa72910c0c2bbcf6a32a1feb6016e27ec35080a0203463cda553cf664efa1d6"
+  },
+  {
+   "p": "aeru/assets/sfx/drache.mp3",
+   "s": 27003,
+   "h": "268c4705dd341a819e515da1a1da0a3b3b6afda6ab2dd639a929bb38668b4108"
+  },
+  {
+   "p": "aeru/assets/sfx/ei.mp3",
+   "s": 26376,
+   "h": "ed140c0a08d1e7d52dfd6c69d6a4f78d500b7fab81fa7d17a2de1061fdf00c16"
+  },
+  {
+   "p": "aeru/assets/sfx/elem_fire.mp3",
+   "s": 7776,
+   "h": "578cd84f6f5d73ee98fcac8a74b1365991cb4685c9b84c90e31c72ab52aa493a"
+  },
+  {
+   "p": "aeru/assets/sfx/explosion-1.mp3",
+   "s": 39228,
+   "h": "6e6fe160e16d2cdda57407919b37e322b6830444bf0274ae272bb77074ea7eca"
+  },
+  {
+   "p": "aeru/assets/sfx/falsch.mp3",
+   "s": 33602,
+   "h": "cd5e4513a99a31f6d051eacce632af2612821b1f5ecd32822cdbf9853343f32c"
+  },
+  {
+   "p": "aeru/assets/sfx/geloest.mp3",
+   "s": 60686,
+   "h": "f7630063a5144d5aff20d155dc777a20e23bbbfd8bde6be9cf2ea2b4a2ab0a8c"
+  },
+  {
+   "p": "aeru/assets/sfx/gem1.mp3",
+   "s": 16345,
+   "h": "c59c289d07b7033397c8fa31cc6ca454bf4346633cd65f0edef70643baf10d2d"
+  },
+  {
+   "p": "aeru/assets/sfx/gem10.mp3",
+   "s": 17599,
+   "h": "39e0cddd7df1968d960281c3a909736eea131ec76f2b938a6dd8abbcf5dadf45"
+  },
+  {
+   "p": "aeru/assets/sfx/gem2.mp3",
+   "s": 16972,
+   "h": "2860e932afbd128761c119b2972dec437a54c13f18002384f4873b70a772f5b5"
+  },
+  {
+   "p": "aeru/assets/sfx/gem25.mp3",
+   "s": 17912,
+   "h": "aca488236272d4cfb04e635461df5be60efb129643b79d3a00cb1ffc93904f81"
+  },
+  {
+   "p": "aeru/assets/sfx/gem5.mp3",
+   "s": 16972,
+   "h": "669c917c70b5460bbfcacfeb41d7f89537a4db4ccd245b0f9395696d79bd2912"
+  },
+  {
+   "p": "aeru/assets/sfx/gong.mp3",
+   "s": 36615,
+   "h": "b3fffe8a9aaee64454e3f3725c3c0c45e8ad34be6eec968a51851957031635e8"
+  },
+  {
+   "p": "aeru/assets/sfx/gut.mp3",
+   "s": 27401,
+   "h": "9396c804c931a9b984d7549cd71bc7554df49d862db5a375ea7ad4fbe9eaf710"
+  },
+  {
+   "p": "aeru/assets/sfx/harvestWood-1.mp3",
+   "s": 6941,
+   "h": "070493741e1be22ea0f9ac0c78f9cd1f629a7992bc5a962b611166e1881a696c"
+  },
+  {
+   "p": "aeru/assets/sfx/harvestWood-2.mp3",
+   "s": 7881,
+   "h": "323b8fb977413ee3c07e1dad041eac4eba7a6c2a650449b55058f80e2766eb02"
+  },
+  {
+   "p": "aeru/assets/sfx/heal.mp3",
+   "s": 22301,
+   "h": "a8a673cb7bda619fbaf5805252c8afa15d760584c2c31993c2eac86e794c7c68"
+  },
+  {
+   "p": "aeru/assets/sfx/heavy1.mp3",
+   "s": 4641,
+   "h": "0780612fe6af32cbff1856e9305d96465126af26ec94d4603e0dffb9d1e9c5e3"
+  },
+  {
+   "p": "aeru/assets/sfx/hit1.mp3",
+   "s": 2342,
+   "h": "2fffdfaf044c38ce29249abb4f15ed1f0c934c18f034a9eeeecf2ce6ede5cdea"
+  },
+  {
+   "p": "aeru/assets/sfx/hit2.mp3",
+   "s": 2342,
+   "h": "3bafd68b5a1d7d9b9f3300590c2e4ac512f8dc33a3e3571a6f790fcadc90ce9b"
+  },
+  {
+   "p": "aeru/assets/sfx/hover.mp3",
+   "s": 1612,
+   "h": "de28c4373e0d8699c6281a85bf089c793705cc769525c341a2f13f2eca9bb5a6"
+  },
+  {
+   "p": "aeru/assets/sfx/hurt-1.mp3",
+   "s": 5060,
+   "h": "0c60ad929bf5f31377d7998359c7d3d3b73d60b1e3d308d4f7562336bb99676c"
+  },
+  {
+   "p": "aeru/assets/sfx/item.mp3",
+   "s": 6104,
+   "h": "feb1721ac5e29ea8aa582f2719cf21c21687bcb3379701540b4c7018c3b03602"
+  },
+  {
+   "p": "aeru/assets/sfx/jump-1.mp3",
+   "s": 8508,
+   "h": "8bc1ff69adce80568e4d2950ed56fbba0ffb0a8eb66b6bcab54bc58e8af873a1"
+  },
+  {
+   "p": "aeru/assets/sfx/k_ab.mp3",
+   "s": 30608,
+   "h": "bea709eec67ec24540a98e084e95ec9b1370a657b559bce8bd26c79eb2cb30d0"
+  },
+  {
+   "p": "aeru/assets/sfx/k_auf.mp3",
+   "s": 30608,
+   "h": "88c1beb0602fc6fbd9f34c27719751254306e934ca0b5e0b8601baae5730999f"
+  },
+  {
+   "p": "aeru/assets/sfx/k_beben.mp3",
+   "s": 30608,
+   "h": "33c893e62d8270c4197270734ad70e72c3fc2a49b8dd1d2f79f12c17cfc0e765"
+  },
+  {
+   "p": "aeru/assets/sfx/k_blitz1.mp3",
+   "s": 30608,
+   "h": "3cd8f71e4959cfbc4637db2802cae269ef22b63ccbc9841ab578c6ec917c37d8"
+  },
+  {
+   "p": "aeru/assets/sfx/k_dunkel1.mp3",
+   "s": 30608,
+   "h": "3ae455630aa0fb25a6cc6b3e2f48d2c7d5ddfa07865bb8fd5c7bc822db4409bf"
+  },
+  {
+   "p": "aeru/assets/sfx/k_eis1.mp3",
+   "s": 30608,
+   "h": "f0b8ea1c7a8f65d01f0322285b63bfddac2cecb50f5ec673af2ffea768cd28fe"
+  },
+  {
+   "p": "aeru/assets/sfx/k_erweck.mp3",
+   "s": 30608,
+   "h": "9b4502857a313acb5a1527f785b8d9907aa8c544e11001df02ed73d4720784ef"
+  },
+  {
+   "p": "aeru/assets/sfx/k_feuer1.mp3",
+   "s": 30608,
+   "h": "bac5bdf2c62830907e0ae1bbac034970e75325149afda81267e4532c03e30871"
+  },
+  {
+   "p": "aeru/assets/sfx/k_feuer2.mp3",
+   "s": 30608,
+   "h": "74812428a73409add9a14528b28b51a719b8d0bdafc0821e39c9f2c607c1d85f"
+  },
+  {
+   "p": "aeru/assets/sfx/k_heil1.mp3",
+   "s": 30608,
+   "h": "7cd8a143925d3c20042f4ca0e869479b608f8c3d3ab4636a14480b088c137077"
+  },
+  {
+   "p": "aeru/assets/sfx/k_krit.mp3",
+   "s": 30608,
+   "h": "b603e652f74050766068f72d5c8e7264e5603d8c86f9725bfabc3b4975bce6b9"
+  },
+  {
+   "p": "aeru/assets/sfx/k_ladung.mp3",
+   "s": 25123,
+   "h": "74ec6a41f52810ef99137bde863bec1d2e298d68ec2059e0e839c3ab67661558"
+  },
+  {
+   "p": "aeru/assets/sfx/k_licht1.mp3",
+   "s": 30608,
+   "h": "89dc5c5a2274321d53bd53b78d6ed1745ede47ea408ffe7fe4dbb56afffb7fb0"
+  },
+  {
+   "p": "aeru/assets/sfx/k_wind.mp3",
+   "s": 23033,
+   "h": "b725fbc9e6a482326397c3265c3fb2c1bf5a6eac5ac453deddc6d71626d6e1bd"
+  },
+  {
+   "p": "aeru/assets/sfx/k_wucht.mp3",
+   "s": 30608,
+   "h": "c4d7fb4369646c406bee871df0eda872d328112397b013202af1eac674838a8a"
+  },
+  {
+   "p": "aeru/assets/sfx/kichern.mp3",
+   "s": 16658,
+   "h": "4ddf58b9736c4365e1c0ff6ea6e7dc125d69ef920a02c59bbbb87b9420b4f687"
+  },
+  {
+   "p": "aeru/assets/sfx/knock.mp3",
+   "s": 6627,
+   "h": "c5dd40f84a22ec7e7ec33cd4141b2518edeeca846c1c89d6fe9214b9dc4738ff"
+  },
+  {
+   "p": "aeru/assets/sfx/kristall.mp3",
+   "s": 16972,
+   "h": "d509bd9b1ce81953438589275ac8afe81b4c8f645b0e5c9d0575b852cd89b441"
+  },
+  {
+   "p": "aeru/assets/sfx/laden.mp3",
+   "s": 69750,
+   "h": "dc7c1d7fda70cbfdf4257f8b1bbb546556138f1481b82987aa3896d73054174e"
+  },
+  {
+   "p": "aeru/assets/sfx/lampe.mp3",
+   "s": 16972,
+   "h": "833b9ef6140e34f44b27b0c194edfaedff95feb6d8375ed3b73ae40b75b90424"
+  },
+  {
+   "p": "aeru/assets/sfx/land.mp3",
+   "s": 7881,
+   "h": "3b2d41863d9184d5461810eaf2b0a00ef14555491f91ad4739f050c43af0269d"
+  },
+  {
+   "p": "aeru/assets/sfx/musou.mp3",
+   "s": 13418,
+   "h": "895cdcc125fa5297cff6ebb4c0fe8efaabe861b465cd601a81e8b1ced295f764"
+  },
+  {
+   "p": "aeru/assets/sfx/perfekt.mp3",
+   "s": 33846,
+   "h": "281414bbde46f5ec959ba0e428cebf1ae6f7fe9b3855b60a6b3226d17ffa1183"
+  },
+  {
+   "p": "aeru/assets/sfx/phase.mp3",
+   "s": 78443,
+   "h": "7ad99cf7c442046f535306f13ae5d1adb39b199f1cf20f1b1568a7f5992ccacd"
+  },
+  {
+   "p": "aeru/assets/sfx/pickup-1.mp3",
+   "s": 4747,
+   "h": "51eccaac494b375954ced01d89beb7e7e7363ab99a0c93db3a0ef5cfcf1692b0"
+  },
+  {
+   "p": "aeru/assets/sfx/pickup-2.mp3",
+   "s": 4120,
+   "h": "0f50beee731248404924a6eaffb8ed1e4c80d7ce31332adc23eba45a07883c93"
+  },
+  {
+   "p": "aeru/assets/sfx/pling.mp3",
+   "s": 15091,
+   "h": "8665c895f1152001ee7ae2bc2eb7228cf63cfe5a542e619c0229643b5532dee6"
+  },
+  {
+   "p": "aeru/assets/sfx/portal.mp3",
+   "s": 19480,
+   "h": "2f28c0065fe2081f54261aef0f8a3434605d5712e105144cdf95fbcdf8dfc983"
+  },
+  {
+   "p": "aeru/assets/sfx/puff.mp3",
+   "s": 5060,
+   "h": "6866a77d38e99fa512e3f8b7976c7a05939fcc7c1e76363698146bb45dc6dd2a"
+  },
+  {
+   "p": "aeru/assets/sfx/ring.mp3",
+   "s": 18226,
+   "h": "3dd25a3e791efc815a445ad14371796d73355553f2fe711bfb3d40c6feb45d5d"
+  },
+  {
+   "p": "aeru/assets/sfx/schalter.mp3",
+   "s": 41182,
+   "h": "e4c16adbc57e21f165bab1bc8dfb4a01eef7d217e0a96e55acf302c92d978d1c"
+  },
+  {
+   "p": "aeru/assets/sfx/schnauben.mp3",
+   "s": 2866,
+   "h": "b201e34baa3a787f157685937127604f3673a729f48318acea28ee9b9e9f35dd"
+  },
+  {
+   "p": "aeru/assets/sfx/shieldBreak.mp3",
+   "s": 12270,
+   "h": "ea0374207f7bd7a57f216955c1da52cb6ecfb7cd88d7aaf6c23b4c3f9bb2c520"
+  },
+  {
+   "p": "aeru/assets/sfx/slam.mp3",
+   "s": 9448,
+   "h": "f2f20664f7c24e46576b6dad0c25050d91860f8e62a203f1665e3a6574eab4c2"
+  },
+  {
+   "p": "aeru/assets/sfx/speichern.mp3",
+   "s": 65064,
+   "h": "a00450e26f4131bc8b912a67ceae601a124dd528dda67b69cbb5ea4b242bbf1b"
+  },
+  {
+   "p": "aeru/assets/sfx/splash.mp3",
+   "s": 20107,
+   "h": "8fcfb6354af41b14033fdd9ddb95132609e0d0a7314031f9eeedeb1c8cced6a2"
+  },
+  {
+   "p": "aeru/assets/sfx/step-1.mp3",
+   "s": 6000,
+   "h": "7e1e42e815ceed77a3b551b50b339fe093a04262825c7ca41de1f5e7d1002cf8"
+  },
+  {
+   "p": "aeru/assets/sfx/step-2.mp3",
+   "s": 5687,
+   "h": "301afbc3fb7fbd9da6602608b3c6c0028612fe3de6a56bc82d8248a97546dffe"
+  },
+  {
+   "p": "aeru/assets/sfx/step-3.mp3",
+   "s": 4747,
+   "h": "af8ccad416a3e4005614dabe299a588600c24518490717c52a6cde09285face5"
+  },
+  {
+   "p": "aeru/assets/sfx/storm.mp3",
+   "s": 289271,
+   "h": "a3235ef303a21f1bc20cd144a5ea48f5a56d1eb50d02fe0209dca522c1b2d8e8"
+  },
+  {
+   "p": "aeru/assets/sfx/stufe.mp3",
+   "s": 56465,
+   "h": "d58e94e00de7296f4cc0f4cd3223a07ea37c556daccfd7d612c9b3384152b66d"
+  },
+  {
+   "p": "aeru/assets/sfx/super.mp3",
+   "s": 15091,
+   "h": "a99c6a3836e07967aa6cde7a8d7be2c3826ab233179abb7baabaea12631f08e7"
+  },
+  {
+   "p": "aeru/assets/sfx/swing-1.mp3",
+   "s": 7568,
+   "h": "84c69e3b5b8f025c1900fd6bbcf0b1d25952cd42649ed7640fc0d1336d79f00b"
+  },
+  {
+   "p": "aeru/assets/sfx/swing-2.mp3",
+   "s": 6314,
+   "h": "4aa1cadfa59674fadff2df644da3c363aaad45f7e361274a63202ff7f7b7017b"
+  },
+  {
+   "p": "aeru/assets/sfx/throw.mp3",
+   "s": 6941,
+   "h": "e1a9cad4bef51cfaf45d158028d8ec090a509ba88e18d9be8c3474e7e1b67d9f"
+  },
+  {
+   "p": "aeru/assets/sfx/truhe.mp3",
+   "s": 53382,
+   "h": "a8a42834d26caea09bd238a6c49f38f2340ed0c30e67670810097dce19c243fa"
+  },
+  {
+   "p": "aeru/assets/sfx/wind.mp3",
+   "s": 257088,
+   "h": "c0d0fe4140c19b5aa019812179fc8656239312a5d6df42dd7c1bf63b5c199efa"
+  },
+  {
+   "p": "aeru/assets/tex/bark_d.webp",
+   "s": 243996,
+   "h": "9482103713a709bb4b2ea1dabd5f4f9d919f347b7bfb426e6e17cf9939b75b0f"
+  },
+  {
+   "p": "aeru/assets/tex/bark_n.webp",
+   "s": 103324,
+   "h": "4a5dcf42e652f2bff369b7e3169152fe6eb13f7442a14c6335c8846c3fc34947"
+  },
+  {
+   "p": "aeru/assets/tex/brick_d.webp",
+   "s": 89112,
+   "h": "be91e85a6218113e919f330369eb4806ca217cb8446c5b3186bc1e8e417c759a"
+  },
+  {
+   "p": "aeru/assets/tex/brick_n.webp",
+   "s": 85372,
+   "h": "658bff1d849e1cfd742a0028a21bae53ef8ddbc8a653d7d75ef9307bcaf346d8"
+  },
+  {
+   "p": "aeru/assets/tex/cobble_d.webp",
+   "s": 137290,
+   "h": "ceb31e194e75dc1f2f3f33ee5f2ff43b2fb504a4fe614e82ec685937489d9276"
+  },
+  {
+   "p": "aeru/assets/tex/cobble_n.webp",
+   "s": 51122,
+   "h": "94a667eca6fdb7ca5d33774bd55bb9961c6bbe6cfa1b3b944539378abab95150"
+  },
+  {
+   "p": "aeru/assets/tex/forest_d.webp",
+   "s": 318498,
+   "h": "dfdf1436c02516bd3a3ef1a63cbbc2dffdd2db302c9f368d055b7c60aa168c3b"
+  },
+  {
+   "p": "aeru/assets/tex/forest_n.webp",
+   "s": 107698,
+   "h": "de326f46cfa1469a7d9545f19ac41a38a16271359fef3c4ded329a7eeaa5ff61"
+  },
+  {
+   "p": "aeru/assets/tex/grass_d.webp",
+   "s": 169878,
+   "h": "4b131bee43500f5c6f8f622b1cbad490f1c7d7b722950073495171ff10b87567"
+  },
+  {
+   "p": "aeru/assets/tex/grass_n.webp",
+   "s": 117220,
+   "h": "d573acec80fb0a1ea56933a01731f086d3e1a1de64978d7aae21f0314943820f"
+  },
+  {
+   "p": "aeru/assets/tex/marble_d.webp",
+   "s": 49738,
+   "h": "b1ac475b0ffc3ae247d9aaf07c856e687edf88d3847ba89829abde46a5b5bbdd"
+  },
+  {
+   "p": "aeru/assets/tex/marble_n.webp",
+   "s": 2182,
+   "h": "dad707e7bab042c1712db80c2f1b96c582bead575985fb35a8216e30f5c3b852"
+  },
+  {
+   "p": "aeru/assets/tex/mud_d.webp",
+   "s": 166644,
+   "h": "162910f1681df68228d0d221b2d6065a51b4039eafc8402bc452293878b1a930"
+  },
+  {
+   "p": "aeru/assets/tex/mud_n.webp",
+   "s": 102526,
+   "h": "00ef7fa623d83ad159a2b419836d478a7d717c4bfd621f63934bf8d76d9c68d7"
+  },
+  {
+   "p": "aeru/assets/tex/plaster_d.webp",
+   "s": 114668,
+   "h": "cbd5d3eea51bc074cb8f75736ce8b65eaab0ff23071e71b028babb32eac2561b"
+  },
+  {
+   "p": "aeru/assets/tex/plaster_n.webp",
+   "s": 72836,
+   "h": "3797efca1e808e067498e214709aea87e86b38032528efc168d4b710aeb55e24"
+  },
+  {
+   "p": "aeru/assets/tex/rock_d.webp",
+   "s": 290812,
+   "h": "92d87e00d38f666a767d8645d449bbb049b34162f76ae155aa855308fe143592"
+  },
+  {
+   "p": "aeru/assets/tex/rock_n.webp",
+   "s": 62932,
+   "h": "6d6b721348ea2d3a031f9d0d46ddb5f91e44005960a6e36d41487e5d50904922"
+  },
+  {
+   "p": "aeru/assets/tex/roof_d.webp",
+   "s": 193706,
+   "h": "673eeb09724e439ebd39077a06e3137243d7579200178847651aac2c78535929"
+  },
+  {
+   "p": "aeru/assets/tex/roof_n.webp",
+   "s": 82120,
+   "h": "6321204fcf13afa7ec42f667d38da0ce8c8055a60919ff167c09d1977e9497da"
+  },
+  {
+   "p": "aeru/assets/tex/sand_d.webp",
+   "s": 228350,
+   "h": "a147763bf3cd0e91908b81efe49cacef934f2a5a02eb4255ad7eb87a6d835ee2"
+  },
+  {
+   "p": "aeru/assets/tex/sand_n.webp",
+   "s": 83770,
+   "h": "8c1b077df5be243b888c9ba5537c814c28b8f1595cd7e486259e18563ca5ffce"
+  },
+  {
+   "p": "aeru/assets/tex/slate_d.webp",
+   "s": 218998,
+   "h": "f03adc8f2d879ecc5640ddeac18297b32055a442fb4dfd523c24e20e67774810"
+  },
+  {
+   "p": "aeru/assets/tex/slate_n.webp",
+   "s": 36602,
+   "h": "07df18b14db397ccfea346abb0bb0158c21f5ca570d3cf23f615999d08d8b745"
+  },
+  {
+   "p": "aeru/assets/tex/snow_d.webp",
+   "s": 68318,
+   "h": "595ea41c1aeb5a37f143442478529d0fa36f1504c4492f5bc8ce6a5b0265fbf6"
+  },
+  {
+   "p": "aeru/assets/tex/snow_n.webp",
+   "s": 76440,
+   "h": "4ff8298961039c4c01573e986fbce400fb250cf9633528b9ce8ec9a44167a065"
+  },
+  {
+   "p": "aeru/assets/tex/stone_d.webp",
+   "s": 176660,
+   "h": "5c6f7bf56f4becace000eea579993495a83e409ee4ca8b90c06f9d2fc538a1d5"
+  },
+  {
+   "p": "aeru/assets/tex/stone_n.webp",
+   "s": 98950,
+   "h": "b07f83f463ef91f8665cd1b74a7cc7b89af63224375f49ee3e624600ec645028"
+  },
+  {
+   "p": "aeru/assets/tex/wood_d.webp",
+   "s": 89068,
+   "h": "976c1bc1c608fa1a51fbabd6f80f2f9b5b565505cb7454574f3ed3ebd97b01ad"
+  },
+  {
+   "p": "aeru/assets/tex/wood_n.webp",
+   "s": 13960,
+   "h": "0db29fe0a41d6e0a4841b551d2d7a6f2dd2bac74d7e968ba41e907edb51dd9c0"
+  },
+  {
    "p": "aeru/card.png",
-   "s": 48193,
-   "h": "d7dee9d1368fd142dadd7f206608af3981b5c8944c410e9d6e9dfa1c1341acef"
-  },
-  {
-   "p": "aeru/card.svg",
-   "s": 1539,
-   "h": "46b4b62566ea01b3b213cde65521b660842def8d1e9373c5c6edaf606781b1df"
-  },
-  {
-   "p": "aeru/content.js",
-   "s": 4813,
-   "h": "cb3194737a879e723630d425de31ba4b3a31ab17cf3600e491e62e27e807ab4f"
-  },
-  {
-   "p": "aeru/game.js",
-   "s": 240359,
-   "h": "343b5d2129b9d18e2e2f0872021a00ddad6fcafea354c42acfce77d42e535e7a"
+   "s": 453284,
+   "h": "2b5b428d7089b5708b63663d1ec894de37b124079cd3985223be67280dcf8ca4"
   },
   {
    "p": "aeru/index.html",
-   "s": 16423,
-   "h": "3d0cc8d8aa4a59d5caf0fe47c3231b115a211663c7880ad1cbff8999bf8e15db"
+   "s": 8714,
+   "h": "2fb98e21f55b6494e50a29e1711f6e6cf68739ca65515db986cc6b369d175124"
+  },
+  {
+   "p": "aeru/js/audio.js",
+   "s": 6201,
+   "h": "497bf6f17dd1ea5d9127ee3c5e9eaa5c119ee4d62145a9cfada8fc396066f321"
+  },
+  {
+   "p": "aeru/js/bau.js",
+   "s": 10036,
+   "h": "89976d7a64ab53ff018ea832ca4f0b4640626aa9fb6fb041b37156b48133af4e"
+  },
+  {
+   "p": "aeru/js/boss.js",
+   "s": 11568,
+   "h": "ce3ff67e631acfb81da63bbca6ed2ba29514c0c0535257a881b7e2c8503700c7"
+  },
+  {
+   "p": "aeru/js/cam.js",
+   "s": 4251,
+   "h": "a5cb5966de1635adb2f757139e2b577cb6f2d751e89f6a7abec9e9e757df2b37"
+  },
+  {
+   "p": "aeru/js/cine.js",
+   "s": 6471,
+   "h": "c62f66e671f8437aeecbf9dd274e00495e1372929bf6534f67ccf154e29ba603"
+  },
+  {
+   "p": "aeru/js/ents.js",
+   "s": 33821,
+   "h": "ab51f3c66e7af2139cfaba4c7d26e0a2501275476eb51a706e36cba0dd222e46"
+  },
+  {
+   "p": "aeru/js/flight.js",
+   "s": 7710,
+   "h": "f8f6f01af69578ffc2af69c25689ee0aa101ecb5aa4c0926739080ab0f9d29b0"
+  },
+  {
+   "p": "aeru/js/fx.js",
+   "s": 17267,
+   "h": "02817037345fd18cdf66e43ed67b2af00b44e00c0bdbc98248a83bff13e37b85"
+  },
+  {
+   "p": "aeru/js/hero.js",
+   "s": 18028,
+   "h": "a9b4296bbc1a86d97f87f318d5fb581334b3d63740038a3ed142b893efaa8d94"
+  },
+  {
+   "p": "aeru/js/input.js",
+   "s": 8325,
+   "h": "1643fca3e9fbdc727a45586a55cc53e4c23c55f75b1a0500a5cac0efa513ab20"
+  },
+  {
+   "p": "aeru/js/kit.js",
+   "s": 25268,
+   "h": "a1b366fe317bfce1330f21ec9f45631f87120fbe5c5296392bce8e8427a8bc72"
+  },
+  {
+   "p": "aeru/js/levels.js",
+   "s": 53446,
+   "h": "96a060f82da5175b1312b4c72a2018df2645303b0424118ff1f3c80cd1eeb1bb"
+  },
+  {
+   "p": "aeru/js/main.js",
+   "s": 25171,
+   "h": "6b0e457946f649ecf8b133671fde6f2f19fe5a03b810521e1e4ca1b86a5f9847"
+  },
+  {
+   "p": "aeru/js/mat.js",
+   "s": 8170,
+   "h": "fd2882c1c3f44c878eb20eee4fba5c417c77027faba76f5d08212ab27357aaef"
+  },
+  {
+   "p": "aeru/js/mon.js",
+   "s": 12639,
+   "h": "1b6d3de04dccf50fa73737d10638c18d0e324ca2e8974f52ee3101f81ad50447"
+  },
+  {
+   "p": "aeru/js/rausch.js",
+   "s": 593,
+   "h": "eb2716ddb4fd05624d32fb4de57c60d0db86870189695fcaa4090e57d8a4f5a1"
+  },
+  {
+   "p": "aeru/js/save.js",
+   "s": 1440,
+   "h": "d309de12e5f84a4ea7a6808531c3973944f983e9c91f38508b811df50ed4de55"
+  },
+  {
+   "p": "aeru/js/ui.js",
+   "s": 9928,
+   "h": "4645c0ef4a35c58cbb2ace37fed676d1d83033cc99163662799cc11f96fb8e77"
+  },
+  {
+   "p": "aeru/js/world.js",
+   "s": 16630,
+   "h": "fe4e70b5d9f6a715d5d00a91eb0531ec880424bf08e5937f33230ed47e06a560"
   },
   {
    "p": "aeru/manifest.webmanifest",
@@ -647,74 +1532,89 @@
    "h": "53725bff31c3ab36690d8e2dad525f66859fc08b2bd8e197f53306d9a9b89dd5"
   },
   {
-   "p": "aeru/models/armabee.glb",
-   "s": 122244,
-   "h": "38834853d05abb96819c18dfac36f4c139e0f136437e7941c9a119a0ff2c2f8b"
-  },
-  {
-   "p": "aeru/models/castle.glb",
-   "s": 873412,
-   "h": "aac4fc7a40d3e8e98a240cc468ab209bae178637ce4c24cec1cbc94086fd59a4"
-  },
-  {
-   "p": "aeru/models/ghost.glb",
-   "s": 175968,
-   "h": "ba309c94ddb67f6e3d3521ca2cfaf40945baae32b51360aa3c97fd48c3f8a335"
-  },
-  {
-   "p": "aeru/models/glub.glb",
-   "s": 127496,
-   "h": "1747141e0c352607c3394e727c5a406d4328730d7a66c0a8bf4c0ed3546e7548"
-  },
-  {
-   "p": "aeru/models/goleling.glb",
-   "s": 177724,
-   "h": "d4fddb7b2ccd2cd33f26d88cc228b048f4382ab45b938e55bac57ef143791780"
-  },
-  {
-   "p": "aeru/models/hywirl.glb",
-   "s": 173492,
-   "h": "bd94ef17ad1856d77aefb47161bfe9b915f39d2fd4642c524c51b475d5efb505"
-  },
-  {
-   "p": "aeru/models/scenery.glb",
-   "s": 667644,
-   "h": "acab92dd25496c1eb56f3691d0f1d20067bccb1b810cd4c3a951db1511865480"
-  },
-  {
-   "p": "aeru/quests.js",
-   "s": 19291,
-   "h": "39261cd2a18d92e7352c0db94cc56b10ae132c5ba68d9c5b89bc58e3e9dc8242"
-  },
-  {
    "p": "aeru/rueckweg.js",
    "s": 2100,
    "h": "131658fe700ee6cc3a26ae899dbd4906ea3ad0d4b989e6c6d9067b1bc9fc12e7"
   },
   {
-   "p": "aeru/story.js",
-   "s": 48858,
-   "h": "c4db6655d847817772084ca9de3bcc68818f2ae60e954f795329d1e99c470890"
-  },
-  {
    "p": "aeru/style.css",
-   "s": 38967,
-   "h": "951297eea9852834dc85a2c06d6bff01f08914475bd9f416716f85a90cdac1ac"
+   "s": 16671,
+   "h": "b6bc405d266c61dec270195d4b364d3165452ca4a7336318413e73281e9bd557"
   },
   {
    "p": "aeru/sw.js",
-   "s": 1980,
-   "h": "294b989e851e871c69fd6fd73d29233bc53286c4054b8e17283d2e2aceb175bc"
+   "s": 1984,
+   "h": "ed8261f4045f92baf61b2faf2f2136445395949f9b768a4192ca7c3845bf0f3e"
   },
   {
-   "p": "aeru/vendor/three-compatible.min.js",
-   "s": 603445,
-   "h": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+   "p": "aeru/vendor/addons/loaders/GLTFLoader.js",
+   "s": 108522,
+   "h": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
   },
   {
-   "p": "aeru/vendor/three.min.js",
-   "s": 545986,
-   "h": "57bf8f9f062349ed05116bf375972004ac130d084e4fefd3fb4fc433304560fa"
+   "p": "aeru/vendor/addons/postprocessing/EffectComposer.js",
+   "s": 4651,
+   "h": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669"
+  },
+  {
+   "p": "aeru/vendor/addons/postprocessing/MaskPass.js",
+   "s": 2231,
+   "h": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f"
+  },
+  {
+   "p": "aeru/vendor/addons/postprocessing/OutputPass.js",
+   "s": 2398,
+   "h": "13817fc7a87f662d29d2c5e00f44d3a4588c9afac4a372de0cacb0e44e368ffd"
+  },
+  {
+   "p": "aeru/vendor/addons/postprocessing/Pass.js",
+   "s": 1706,
+   "h": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92"
+  },
+  {
+   "p": "aeru/vendor/addons/postprocessing/RenderPass.js",
+   "s": 1915,
+   "h": "1c90c085312871c4bcdccfcf519499c6276dd503363fcf7cb7f703add45cf4a2"
+  },
+  {
+   "p": "aeru/vendor/addons/postprocessing/ShaderPass.js",
+   "s": 1576,
+   "h": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781"
+  },
+  {
+   "p": "aeru/vendor/addons/postprocessing/UnrealBloomPass.js",
+   "s": 12406,
+   "h": "8f09315c0cec117a0ca2494d3e3586035b3c4323d6dcb037537cc51b04c3cdba"
+  },
+  {
+   "p": "aeru/vendor/addons/shaders/CopyShader.js",
+   "s": 571,
+   "h": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d"
+  },
+  {
+   "p": "aeru/vendor/addons/shaders/LuminosityHighPassShader.js",
+   "s": 1192,
+   "h": "3d841cc594a0c1767d1b0185720b32761a0133c5f1b70b56658e28f2fb9b7900"
+  },
+  {
+   "p": "aeru/vendor/addons/shaders/OutputShader.js",
+   "s": 1393,
+   "h": "53a52e430c27bc36ceaab8ae90a2b4af7b02672d7ee4b29d6ba3c28e09c92c2a"
+  },
+  {
+   "p": "aeru/vendor/addons/utils/BufferGeometryUtils.js",
+   "s": 31906,
+   "h": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+  },
+  {
+   "p": "aeru/vendor/addons/utils/SkeletonUtils.js",
+   "s": 8007,
+   "h": "83748c5072a5ce96e9d68d8efda908a1f1a06c0b5fd2618edc3e54a361a8fd5b"
+  },
+  {
+   "p": "aeru/vendor/three.module.min.js",
+   "s": 670681,
+   "h": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
   },
   {
    "p": "anleitung.html",
@@ -8978,8 +9878,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/battleview.js",
-   "s": 40496,
-   "h": "87a84df9c420b88cf0aff1d8d6f08d2166b865700b16156120ad2b8e8d44a3a9"
+   "s": 40601,
+   "h": "7ba5c06ac28f6af7c050966455b0db9fa1ed53a63c3a74735e262e84389d31eb"
   },
   {
    "p": "anmacha-quest-rpg/js/bau.js",
@@ -8998,8 +9898,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/data.js",
-   "s": 48020,
-   "h": "dd8592bccb903fed5c0c9f20ad91a80d56486ffaa6a3b44425117b03afd10a5e"
+   "s": 48573,
+   "h": "d8639b82ac7374f2b3e285b471f8e89ec9336654d4b01c702812c602a853d884"
   },
   {
    "p": "anmacha-quest-rpg/js/erfolge.js",
@@ -9008,8 +9908,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 101661,
-   "h": "0ab97ddb5de501142880cdf8a84b2d065e37176d0c1c3573a27b65221cfd0e03"
+   "s": 104512,
+   "h": "21795bd9fca160e30cad48c9f9ccd3fa7a9bf5889218a109045a6ce0f466af81"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -9054,7 +9954,7 @@
   {
    "p": "anmacha-quest-rpg/js/main.js",
    "s": 33287,
-   "h": "35200b5f59583916acae6679bd51e5ffd6df0f8cb57e1bd03e2620e8a5bdf37f"
+   "h": "a0d303b131e62cd4ed6720dab57765b9919cdbdc2733f1bddb977aad1a6ef465"
   },
   {
    "p": "anmacha-quest-rpg/js/monster.js",
@@ -9068,13 +9968,13 @@
   },
   {
    "p": "anmacha-quest-rpg/js/orte.js",
-   "s": 17664,
-   "h": "22cbbf4d4c71b7af1a62b935f8641890ca53c3339e0aae9c1eff504df38e37cb"
+   "s": 18598,
+   "h": "cd98e311299e6efbace4841a2e444c8fda2e22125a7da026b49914ad6cbb0e79"
   },
   {
    "p": "anmacha-quest-rpg/js/orte2.js",
-   "s": 24222,
-   "h": "8e359df33e0d446d7467d4536ccad4f78020d800ae3e4461958be3b2e3fcded5"
+   "s": 24889,
+   "h": "62a0b489593a956ee90231c02497162a2bd77753dc828c001f56709d9cd541d4"
   },
   {
    "p": "anmacha-quest-rpg/js/raeume.js",
@@ -9108,8 +10008,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/story.js",
-   "s": 56961,
-   "h": "e21dcc28bf23cefd9209b5195f74369e2a9d376df14e6b1c989121135cab9476"
+   "s": 57072,
+   "h": "6ff93532cf0ff05c74d1d42c8566060a13b84b2dd10aa888982433fdd69a749d"
   },
   {
    "p": "anmacha-quest-rpg/js/tiefe.js",
@@ -9123,8 +10023,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/ui.js",
-   "s": 49757,
-   "h": "a382e8c7be3cf49fb8533a4cd004595fd74d1490d1257be2a8ab43c5b1250283"
+   "s": 50238,
+   "h": "9f233d120abdf0ff66b344af3211e5baa79bb25b92672b1a019c84cdc21ee857"
   },
   {
    "p": "anmacha-quest-rpg/js/welt.js",
@@ -9133,8 +10033,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/weltdaten.js",
-   "s": 9478,
-   "h": "64c9793e8b49a5a94f1d649a241cccbf4fa5f6898a071b03488a1913759d56df"
+   "s": 9590,
+   "h": "1539d5be5f3cf40c6d7e6f37008111decc1602642c7220e8c714de9a6c6c8f11"
   },
   {
    "p": "anmacha-quest-rpg/manifest.webmanifest",
@@ -14773,8 +15673,8 @@
   },
   {
    "p": "games.js",
-   "s": 55462,
-   "h": "ab49a883b6e6302a697c367aa51a0ab25d20635d90f7128baaa24fa58ce71b82"
+   "s": 55503,
+   "h": "0f4b53b010c9aa2f83f9b4e5ed398b86559efd1d81d9340d44e09433831af6d2"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -14853,8 +15753,8 @@
   },
   {
    "p": "guides.js",
-   "s": 173516,
-   "h": "dfc993008387b6518962be7c7629d6af30e82e5745b7e313bb2d0175549e24ea"
+   "s": 173271,
+   "h": "eb3fe3eb3da68eb81416ffc754d8f4b74459ea1ba901a9d655051afbf3a34578"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -14868,8 +15768,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 28192,
-   "h": "0acdac45396df9a0252b1336d956f1f041ec0d2b3336765ee351af8700cecb27"
+   "s": 13515,
+   "h": "1c1502d5b0a26ecd1ffe4b6032da201ebbb976227f5f4ec9696d6c2ef7467033"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -14938,8 +15838,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 38831,
-   "h": "574445aaa0696c08f98176bc354031941fa66452d47508ddf626ebd935eacab4"
+   "s": 39951,
+   "h": "d2c6aaff5b40cfefa337aa5c098f39d5945a325f6be94c315735dedd9ab0d473"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -30153,8 +31053,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 249516,
-   "h": "7f6c71b1ba4975828e34a57a97971a3ae30c3a7296eecf1e38ce67c089e492b7"
+   "s": 249313,
+   "h": "68f496e9504c2a7ce7ca44b9adfac8525692ef884d9e7dd5aa5c01c2f91f3be4"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -33063,8 +33963,8 @@
   },
   {
    "p": "thumbs/aeru.webp",
-   "s": 10512,
-   "h": "63f78661ae16d3bd02515c6f1cf894f48e5a32437068ce200764d3531367b665"
+   "s": 48168,
+   "h": "fa9ddb902ee2e10c1fb11e1ddecafdc44491f93456584e991077b4e127018391"
   },
   {
    "p": "thumbs/anmacha-flipper.webp",
@@ -33349,7 +34249,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2022,
-   "h": "b9679736cb537ebebaae2fd1ff0bec7e49e4bfa9018642009707a9e8d968d480"
+   "h": "c0285557f0e8ec807bbac968da62273b21383af91ee4ac00256de350a13699a2"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -87852,29 +88752,29 @@
    "h": "026917766f534c156286f07975850978dabf17c42e742bbfaaebbcb2215e4e11"
   },
   {
-   "p": "zotik/assets/basisTextureLoader-IYwyWpYz.js",
+   "p": "zotik/assets/basisTextureLoader-ClV_0x9D.js",
    "s": 29845,
-   "h": "fc9d83a3d8df2ccd5ded1f0906afc4ef7228f025ce9f5dd39d6c006492d97f9a"
+   "h": "18fc5d6dc348d8003fb064626d135e836505fff996e303194596e23733c3cc37"
   },
   {
-   "p": "zotik/assets/bphys-CAn4oIXI.js",
+   "p": "zotik/assets/bphys-DvqYj6X0.js",
    "s": 102644,
-   "h": "06ef1869dff74f6b50d1b92374eb6f1a92272e85a3a10ecfc554425155d686bc"
+   "h": "367a5218a08383a4ed17c14e231a23280997f54fbae5ed8d77c744ea7b68adc4"
   },
   {
-   "p": "zotik/assets/cubemapToSphericalPolynomial-gpilZg-z.js",
+   "p": "zotik/assets/cubemapToSphericalPolynomial-B06aFCFf.js",
    "s": 3667,
-   "h": "b0e94f16a0aa1ead448140b924dac03347ba029f04879291e83f26e54b64e3d8"
+   "h": "6d31fcbc4ac1a1e3e4304b4d3af6f19195bc232195614bc5dd620061cc2f590e"
   },
   {
-   "p": "zotik/assets/dds.pure-piQBaS7c.js",
+   "p": "zotik/assets/dds.pure-CCJB2zbt.js",
    "s": 7054,
-   "h": "6d96700cf030915f5d7eb031959e6cf9042e2e243c0106808cef8a32ef2397fd"
+   "h": "40dbe6424e7a9319e8f27df4736da6641b4f627e939e892d79ee6f0a085a6baf"
   },
   {
-   "p": "zotik/assets/ddsTextureLoader-Bpbqkzd2.js",
+   "p": "zotik/assets/ddsTextureLoader-DqIP_1N3.js",
    "s": 1317,
-   "h": "3b077f90b4ee6255ecafb653c52c9c9abfd4092839e04bfdd1eed49f0e86f186"
+   "h": "66717c395823bd71f145f386a03f7e9b88b0eda5b9b5df0d056609a7adddfd3b"
   },
   {
    "p": "zotik/assets/empty-Dd4V9ggj.js",
@@ -87882,9 +88782,9 @@
    "h": "2daa995e49659d6afb5d023678f1442a2d9742a9d3b1327547662112e45048e7"
   },
   {
-   "p": "zotik/assets/envTextureLoader-sJrfxJeB.js",
+   "p": "zotik/assets/envTextureLoader-CjMkMas-.js",
    "s": 31696,
-   "h": "9faadd9af95cf05f63cad093af66ab519f711e89dd03dc5db285d4a06697ec8a"
+   "h": "8939ba31a91d3e9e5f9f1097161f15a8d57032d3205a39c185d32af56d56cd33"
   },
   {
    "p": "zotik/assets/hdrTextureLoader-uIlgWB6O.js",
@@ -87892,19 +88792,19 @@
    "h": "2da05798051a7530a370ef4ce02dbbdc787e5388cbde876441600f3a684c218f"
   },
   {
-   "p": "zotik/assets/iesTextureLoader-d-igNhTK.js",
+   "p": "zotik/assets/iesTextureLoader-CYfuBBGQ.js",
    "s": 2489,
-   "h": "e7acda06649f1c0ec6a24adc6eb1daed0b31306c4c0277a43a23320c2f542002"
+   "h": "3dae12996affd668172b4fc64dfa83482f8772834cf7413ef6d737a8b0e00507"
   },
   {
-   "p": "zotik/assets/index-BH3BM7gJ.js",
-   "s": 3114308,
-   "h": "d3ba5506bf8b9853012de623dc3e4afa6e77ad617186061ca1e5f6ca717e01b2"
+   "p": "zotik/assets/index-VKKwMdY2.js",
+   "s": 3114689,
+   "h": "2c07708e976755f6cf422129838f9e454c2a6dbf9b9e4d9a81288667e0a9bf24"
   },
   {
-   "p": "zotik/assets/ktxTextureLoader-Cgy4S_Qh.js",
+   "p": "zotik/assets/ktxTextureLoader-CD3EotUD.js",
    "s": 16756,
-   "h": "4781a418bf392f919ce471e452f6d3703e09d49b8354649ae522cb8901bb0117"
+   "h": "97cbaadabf7f1bb5f07cbbfa0566415398fcbd4cbf6a1f559568a966c77f6148"
   },
   {
    "p": "zotik/assets/mesh.vertexData.functions-ayNlGC5K.js",
@@ -87912,29 +88812,29 @@
    "h": "109b0c291f78ec6b98053b23c7a9ce01eb8bcee909a0964ce337a68a9b4bc61e"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-BpNGd8vh.js",
+   "p": "zotik/assets/postprocess.vertex-BY1Ml_Ym.js",
    "s": 459,
-   "h": "2a745d92735e942a7d2ff8be84c088ae8804fe083631327fe9e19810369002f7"
+   "h": "399876162cb3c318ff69f1af95d2e94e32c12b7e83b76bcea21e033e059f6371"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-NL843kFE.js",
+   "p": "zotik/assets/postprocess.vertex-CNib6KGz.js",
    "s": 583,
-   "h": "de3f7f03b27cc236e0190eb9f7727fa8386c622d23405becb0c36957ec5f5452"
+   "h": "b9256ecfbf2f878ca3da840b027fd26e0f5813d9e63146c2fad7ac61943c91e5"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-BPJh1qtA.js",
-   "s": 7344,
-   "h": "33f13d56350099744a4818c81cc16cc7581703a953c591cc6c1836e87d8564f7"
-  },
-  {
-   "p": "zotik/assets/rgbdDecode.fragment-D3CI3ZFc.js",
+   "p": "zotik/assets/rgbdDecode.fragment-BhSGnMAG.js",
    "s": 7135,
-   "h": "e698e14184de57e5603f71bdbceadbdc18f5ef9a69ad1164cc57ab7c936711e7"
+   "h": "5fd1a9bf12ef8bad6028a782a65dfaa982b4e0c1094108f23b299409b26a4c38"
   },
   {
-   "p": "zotik/assets/tgaTextureLoader-BoDnZQbA.js",
+   "p": "zotik/assets/rgbdDecode.fragment-DBK8c-4T.js",
+   "s": 7344,
+   "h": "61cb0f4bd59599073cc3738c3d3ac4a47563e8a9c4ddd9fb736b48ff01622985"
+  },
+  {
+   "p": "zotik/assets/tgaTextureLoader-BtlvydAs.js",
    "s": 3527,
-   "h": "b9755f5e0c215ed9973408662133cce141f7907e0ab16c5502a1c66180a69bc2"
+   "h": "4297af37a19871521bbf0ddbf060b496289a487ba21f3e9915d9163bf924d402"
   },
   {
    "p": "zotik/assets/zotik-180-sQKcJfHD.png",
@@ -87974,7 +88874,7 @@
   {
    "p": "zotik/index.html",
    "s": 82755,
-   "h": "9e5ccddaf58c0bbf35465d5ee6417f9bdc6da59ed6b7b805b60557d109199ae5"
+   "h": "8f4d266abe095eac4182c2fab0c65bcaaefae03b424544e8039ffefe2fe80414"
   },
   {
    "p": "zotik/manifest.webmanifest",
@@ -88303,8 +89203,8 @@
   },
   {
    "p": "zotik/models/zf/zotik2.glb",
-   "s": 2164212,
-   "h": "e178890ad1b434a6f45640ebec12fe71cb9925dd08ca48b8ba20d6d1bc564f12"
+   "s": 3220448,
+   "h": "fc3166a456d228ba490e8695c99d271ae1bcdc1e11c7800714cb311401c00561"
   },
   {
    "p": "zotik/sw.js",
