@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Klang: alle Geräusche werden mit WebAudio erzeugt (keine Audiodateien), dazu eine leise Inselmelodie
+/* Wolkenpiraten – Klang: alle Geräusche werden mit WebAudio erzeugt (keine Audiodateien), dazu eine leise Inselmelodie
  * aus Tonleiter und Tempo der Welt. Startet erst nach der ersten Berührung, pausiert im Hintergrund. */
 (function (SW) {
   'use strict';

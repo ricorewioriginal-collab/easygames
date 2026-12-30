@@ -1,4 +1,4 @@
-/* Spinwelten 3D – 12 Begleiter. Wirkung je Stufe (1–10) als Zahl; game/companions.js wendet sie an.
+/* Wolkenpiraten – 12 Begleiter. Wirkung je Stufe (1–10) als Zahl; game/companions.js wendet sie an.
  * Ein Begleiter ist AKTIV (volle Wirkung), ein zweiter kann als HELFER mitlaufen (halbe Wirkung).
  * unlock: Bedingung über einen Spielzähler (stats) – alles im Spiel erreichbar, nichts kaufbar. */
 (function (SW) {
@@ -11,7 +11,7 @@
     { id: 'mira',  shape: 'fox',    col: '#ff9d5c', col2: '#fff1d6', effect: 'raid',    per: 0.04, unlock: { stat: 'raids', n: 3 },
       name: { de: 'Mira', en: 'Mira' }, skill: { de: 'Mehr Beute bei Schatzexpeditionen, zeigt ab Stufe 3 eine Fundstelle', en: 'More expedition loot, reveals a spot from level 3' } },
     { id: 'runo',  shape: 'golem',  col: '#8fa6b8', col2: '#7dffcf', effect: 'guard',   per: 0.03, unlock: { stat: 'blocks', n: 2 },
-      name: { de: 'Runo', en: 'Runo' }, skill: { de: 'Ein Schutzorb mehr Platz und Chance, Stürme abzuwehren', en: 'One more shield slot and a chance to deflect storms' } },
+      name: { de: 'Runo', en: 'Runo' }, skill: { de: 'Ein Schutzschild mehr Platz und Chance, Stürme abzuwehren', en: 'One more shield slot and a chance to deflect storms' } },
     { id: 'blixi', shape: 'spark',  col: '#c58bff', col2: '#ffe066', effect: 'storm',   per: 0.06, unlock: { stat: 'attacks', n: 4 },
       name: { de: 'Blixi', en: 'Blixi' }, skill: { de: 'Mehr Münzen bei Sturmangriffen', en: 'More coins from storm attacks' } },
     { id: 'mokka', shape: 'robot',  col: '#c08a5a', col2: '#3fd8e8', effect: 'discount', per: 0.02, unlock: { stat: 'builds', n: 25 },

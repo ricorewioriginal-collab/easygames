@@ -1,4 +1,4 @@
-/* Spinwelten 3D – DOM-Bausteine: Elemente, Hinweise, Dialoge, Fenster mit Reitern, Fokus-Navigation für Tastatur/Controller. */
+/* Wolkenpiraten – DOM-Bausteine: Elemente, Hinweise, Dialoge, Fenster mit Reitern, Fokus-Navigation für Tastatur/Controller. */
 (function (SW) {
   'use strict';
   const L = (de, en) => SW.L(de, en);

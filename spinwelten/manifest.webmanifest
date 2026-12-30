@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Spinwelten 3D",
-  "short_name": "Spinwelten 3D",
+  "name": "Wolkenpiraten – Schätze über den Wolken",
+  "short_name": "Wolkenpiraten",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#02050d",
-  "theme_color": "#040813",
+  "background_color": "#050614",
+  "theme_color": "#08091e",
   "categories": [
     "games"
   ],

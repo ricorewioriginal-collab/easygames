@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Zufall.
+/* Wolkenpiraten – Zufall.
  * Zwei Quellen mit gleicher Schnittstelle (next() liefert [0,1)):
  *  - SW.rng.secure(): echte Zufallszahlen aus crypto.getRandomValues (normales Spiel, Gastgeber im Online-Raum)
  *  - SW.rng.seeded(seed): reproduzierbar (sfc32 + xmur3) für Tests, Bots und Simulationen

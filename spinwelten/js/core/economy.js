@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Wirtschaft: Formeln und Tabellen (rein rechnerisch, ohne Zustand, in Node testbar).
+/* Wolkenpiraten – Wirtschaft: Formeln und Tabellen (rein rechnerisch, ohne Zustand, in Node testbar).
  * Grundidee (nachvollziehbar): Eine Insel soll im Modus "Klassisch" mit Multiplikator x1 etwa
  *   spinsTarget(w) Spins kosten (Insel 1 = 35 fürs Tutorial, dann 90 + 9·(w−1): Insel 2 ≈ 99, Insel 30 ≈ 351).
  * Die Baukosten werden daraus mit dem EXAKT berechneten Münz-Erwartungswert eines Spins abgeleitet,

@@ -1,4 +1,4 @@
-/* Spinwelten 3D – 12 Events, Truhen, Tages-/Wochenziele.
+/* Wolkenpiraten – 12 Events, Truhen, Tages-/Wochenziele.
  * Event-Kalender (ohne Server deterministisch aus dem Datum): ab 2026-01-01 UTC wechselt alle 3 Tage das Event,
  * Reihenfolge wie in EVENTS. Jedes Event hat echte Punktequellen (pts: Aktion -> Punkte) und Belohnungsschwellen.
  * Kein Fake-Countdown: angezeigt wird die echte Restzeit bis zum Wechsel. */
@@ -7,10 +7,10 @@
   const T = (de, en) => ({ de, en });
   SW.EVENTS = [
     { id: 'bau_festival', icon: '🏗️', name: T('Bau-Festival', 'Building Festival'), desc: T('Jeder Ausbauschritt bringt Festpunkte.', 'Every upgrade step earns festival points.'), pts: { build: 12, portal: 1 } },
-    { id: 'sternenregen', icon: '🌠', name: T('Sternenregen', 'Star Shower'), desc: T('Sternenkristalle auf der Maschine zählen doppelt.', 'Star crystals on the machine count double.'), pts: { sym_star: 6, portal: 1 } },
+    { id: 'sternenregen', icon: '🌠', name: T('Sternenregen', 'Star Shower'), desc: T('Sternenkristalle an der Schatzwalze zählen doppelt.', 'Gold sacks on the machine count double.'), pts: { sym_star: 6, portal: 1 } },
     { id: 'kristalljagd', icon: '💎', name: T('Kristalljagd', 'Crystal Hunt'), desc: T('Gewinne Minispiele und finde Kristalle.', 'Win minigames and find crystals.'), pts: { mg_win: 40, sym_star: 3, portal: 1 } },
     { id: 'kompass_woche', icon: '🧭', name: T('Schatzkompass-Tage', 'Compass Days'), desc: T('Schatzexpeditionen bringen viele Punkte.', 'Treasure expeditions earn lots of points.'), pts: { raid: 50, sym_compass: 4, portal: 1 } },
-    { id: 'portalmarathon', icon: '🌀', name: T('Portalmarathon', 'Portal Marathon'), desc: T('Portalfunken zählen dreifach.', 'Portal sparks count triple.'), pts: { portal: 3 } },
+    { id: 'portalmarathon', icon: '🌀', name: T('Portalmarathon', 'Portal Marathon'), desc: T('Festtickets zählen dreifach.', 'Festival tickets count triple.'), pts: { portal: 3 } },
     { id: 'kartenfest', icon: '🃏', name: T('Kartenfest', 'Card Festival'), desc: T('Jede neue Karte und jede Truhe zählt.', 'Every new card and chest counts.'), pts: { new_card: 25, chest: 15, portal: 1 } },
     { id: 'freundeshilfe', icon: '🤝', name: T('Freundeshilfe', 'Friendly Help'), desc: T('Tauschen, Online-Runden und Reparaturen bringen Punkte.', 'Trades, online rounds and repairs earn points.'), pts: { trade: 40, online: 60, repair: 20, portal: 1 } },
     { id: 'begleiter_rallye', icon: '🐾', name: T('Begleiter-Rallye', 'Companion Rally'), desc: T('Trainiere und pflege deine Begleiter.', 'Train and care for your companions.'), pts: { train: 35, care: 15, portal: 1 } },
@@ -71,6 +71,6 @@
     { id: 'chest_gold', kind: 'chest', arg: 'gold', price: 160 },
     { id: 'chest_stern', kind: 'chest', arg: 'stern', price: 420 },
     { id: 'snack', kind: 'snack', arg: 3, price: 15, name: T('3 Funkelsnacks (Begleiter-Training)', '3 Sparkle Snacks (companion training)') },
-    { id: 'shield', kind: 'shield', arg: 1, price: 40, daily: 1, name: T('Schutzorb (1× pro Tag)', 'Shield orb (once a day)') }
+    { id: 'shield', kind: 'shield', arg: 1, price: 40, daily: 1, name: T('Schutzschild (1× pro Tag)', 'Shield (once a day)') }
   ];
 })(globalThis.SW = globalThis.SW || {});

@@ -1,5 +1,5 @@
-/* Spinwelten 3D – 🌐 Online: private Räume über cloud/fire-peer.js (PeerJS-Schnittstelle, Vermittlung über Firebase),
- * öffentliche Räume und Online-Konto nur mit eingetragenem Spinwelten-Server. Kein Freitext-Chat.
+/* Wolkenpiraten – 🌐 Online: private Räume über cloud/fire-peer.js (PeerJS-Schnittstelle, Vermittlung über Firebase),
+ * öffentliche Räume und Online-Konto nur mit eingetragenem Wolkenpiraten-Server. Kein Freitext-Chat.
  * Einladungslinks zeigen immer auf die easygames-Homepage (EasyGamesLink.share). */
 (function (SW) {
   'use strict';
@@ -9,7 +9,7 @@
   const PRE = 'spinwelten-', RKEY = 'spinweltenRoom';
   const N = { peer: null, conns: [], host: null, guest: null, code: '', role: '', st: null, lastMsg: 0, retry: 0, paidOut: {}, view: false, timer: 0 };
   function pid() { try { let p = localStorage.getItem('spinweltenPid'); if (!p) { p = SW.rng.uid(14); localStorage.setItem('spinweltenPid', p); } return p; } catch (e) { return N._pid || (N._pid = SW.rng.uid(14)); } }
-  const myName = () => (G().s.name || L('Weltenhüter', 'Keeper')).slice(0, 16);
+  const myName = () => (G().s.name || L('Wolkenkapitän', 'Keeper')).slice(0, 16);
   function shareUrl(code) { const u = location.href.split('#')[0].split('?')[0] + '#join=' + code; return window.EasyGamesLink ? window.EasyGamesLink.share(u) : u; }
   function qrImg(text) {
     if (typeof window.qrcode !== 'function') return null;
@@ -142,7 +142,7 @@
       body.appendChild(h('p', { style: 'text-align:center' }, L('Mitspieler treten per Link, QR-Code oder Code von überall bei – Handy, Tablet oder PC.', 'Friends join from anywhere via link, QR code or code – phone, tablet or PC.')));
       const q = qrImg(url); if (q) body.appendChild(q);
       body.appendChild(h('div', { cls: 'row', style: 'justify-content:center' }, [btn(L('Link kopieren', 'Copy link'), () => { try { navigator.clipboard.writeText(url).then(() => UI().toast(L('Link kopiert', 'Link copied'))); } catch (e) { UI().toast(url); } }, 'small'),
-        navigator.share ? btn(L('Teilen', 'Share'), () => navigator.share({ title: 'Spinwelten 3D', text: L('Komm in meinen Raum: ', 'Join my room: ') + N.code, url }).catch(() => {}), 'small') : null]));
+        navigator.share ? btn(L('Teilen', 'Share'), () => navigator.share({ title: 'Wolkenpiraten', text: L('Komm in meinen Raum: ', 'Join my room: ') + N.code, url }).catch(() => {}), 'small') : null]));
     }
     const list = h('div', { cls: 'list' });
     st.players.slice().sort((a, b) => (st.phase === 'lobby' ? 0 : b.score - a.score)).forEach(p => {
@@ -193,7 +193,7 @@
   function pubTab(body) {
     const api = SW.OnlineAPI;
     if (!api || !api.configured()) {
-      body.appendChild(h('p', null, L('Öffentliche Räume brauchen einen Spinwelten-Server. Es ist noch keiner eingetragen – private Räume per Code funktionieren trotzdem.', 'Public rooms require a Spinwelten server. None is set up yet – private rooms by code still work.')));
+      body.appendChild(h('p', null, L('Öffentliche Räume brauchen einen Wolkenpiraten-Server. Es ist noch keiner eingetragen – private Räume per Code funktionieren trotzdem.', 'Public rooms require a Wolkenpiraten server. None is set up yet – private rooms by code still work.')));
       body.appendChild(btn(L('Server eintragen', 'Set up server'), () => SW.Panels.settings('n'), 'small')); return;
     }
     const out = h('div', { cls: 'list' }, h('p', { cls: 'note' }, L('Lade Räume …', 'Loading rooms …'))); body.appendChild(out);
@@ -205,7 +205,7 @@
   }
   function accTab(body) {
     const api = SW.OnlineAPI;
-    if (!api || !api.configured()) { body.appendChild(h('p', null, L('Mit einem Spinwelten-Server spielst du ein gemeinsames Online-Konto: Der Server würfelt und bucht, du kannst echte Spieler angreifen, in Teams spielen und in weltweiten Ranglisten stehen. Dein Offline-Spiel bleibt davon getrennt.', 'With a Spinwelten server you play a shared online account: the server rolls and books, you can attack real players, join teams and appear in worldwide leaderboards. Your offline game stays separate.'))); body.appendChild(btn(L('Server eintragen', 'Set up server'), () => SW.Panels.settings('n'), 'small')); return; }
+    if (!api || !api.configured()) { body.appendChild(h('p', null, L('Mit einem Wolkenpiraten-Server spielst du ein gemeinsames Online-Konto: Der Server würfelt und bucht, du kannst echte Spieler angreifen, in Teams spielen und in weltweiten Ranglisten stehen. Dein Offline-Spiel bleibt davon getrennt.', 'With a Wolkenpiraten server you play a shared online account: the server rolls and books, you can attack real players, join teams and appear in worldwide leaderboards. Your offline game stays separate.'))); body.appendChild(btn(L('Server eintragen', 'Set up server'), () => SW.Panels.settings('n'), 'small')); return; }
     const out = h('div'); body.appendChild(out);
     const fail = e => { out.innerHTML = ''; out.appendChild(h('p', { cls: 'warn' }, e.code === 'needs-login' ? L('Bitte zuerst über ☁ mit Google anmelden.', 'Please sign in with Google via ☁ first.') : L('Fehler: ', 'Error: ') + (e.code || e.message))); };
     const show = r => {

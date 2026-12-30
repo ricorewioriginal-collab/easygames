@@ -1,4 +1,4 @@
-/* Spinwelten 3D – Eingabe: Tastatur (frei belegbar), Controller (Standard-Layout, Totzone, Hotplug, frei belegbar).
+/* Wolkenpiraten – Eingabe: Tastatur (frei belegbar), Controller (Standard-Layout, Totzone, Hotplug, frei belegbar).
  * Alles wird zu Aktionen ('ok', 'back', 'up', …) zusammengefasst; die App entscheidet je nach Ansicht, was passiert.
  * Controller-Tasten lösen nie zusätzlich synthetische Klicks aus – es gibt nur den einen Aktionsweg. */
 (function (SW) {
