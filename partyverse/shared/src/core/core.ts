@@ -1,996 +1,822 @@
-import { Rng, randomSeed } from '../rng';
-import { getLayout } from '../levels';
-import { outgoing } from '../levels/graph';
-import type { Layout } from '../levels/types';
-import { MINIGAMES, getMiniGame } from '../minigames/registry';
-import { runBot, simulate } from '../minigames/simulate';
-import { validateLog } from '../minigames/input';
-import { EVENTS, EVENT_IDS, ITEMS, ITEM_IDS, isItemId } from './items';
-import {
-  ALTAR_COST,
-  Action,
-  ApplyResult,
-  Difficulty,
-  EventId,
-  FinaleBonus,
-  GATE_TOLL,
-  GameConfig,
-  GameEvent,
-  GameState,
-  ItemId,
-  MAX_ITEMS,
-  MAX_PLAYERS,
-  MIN_PLAYERS,
-  MinigameRun,
-  Pending,
-  PlayerState,
-  START_COINS,
-} from './types';
+import { Rng } from '../rng';
+import { getBoard, isPass } from '../board/build';
+import type { Board } from '../board/types';
+import { BUDDIES, BUDDY_IDS, ITEMS, ITEM_IDS, OWN_DICE } from './items';
+import type { Answer, Ask, Ev, GameConfig, GameState, ItemId, MiniKind, MiniReq, PlayerState, SpaceKind, Step } from './types';
+import { CROWN_PRICE, GHOST_CROWN, MAX_ITEMS, START_COINS } from './types';
 
-export const BOT_SKILL: Record<Difficulty, number> = { easy: 0.3, normal: 0.6, hard: 0.88 };
-const FFA_REWARDS: Record<number, number[]> = { 2: [8, 3], 3: [10, 5, 2], 4: [10, 6, 3, 1] };
-/** Preis für einen Splitter beim Ereignis Splitterräuber */
-const SHARD_THEFT_COST = 15;
+export type MiniType = 'ffa' | '2v2' | '1v3' | 'duel' | 'boss';
+export type MiniPool = Array<{ id: string; type: MiniType }>;
+export type Flow<R = void> = Generator<Step, R, Answer | number[]>;
 
-/** Fehler bei ungültiger Konfiguration (für Lobby/Server) */
-export function validateConfig(c: GameConfig, layout?: Layout): string | null {
-  if (!c || typeof c !== 'object') return 'Ungültige Konfiguration';
-  if (!layout) {
-    try {
-      getLayout(c.layoutId);
-    } catch {
-      return 'Unbekanntes Brett';
-    }
-  }
-  if (!Number.isInteger(c.rounds) || c.rounds < 1 || c.rounds > 30) return 'Rundenzahl muss 1 bis 30 sein';
-  if (!Array.isArray(c.players) || c.players.length < MIN_PLAYERS || c.players.length > MAX_PLAYERS)
-    return `Es braucht ${MIN_PLAYERS} bis ${MAX_PLAYERS} Spieler`;
-  const ids = new Set<string>();
-  for (const p of c.players) {
-    if (!p || typeof p.id !== 'string' || p.id.length < 1 || p.id.length > 64) return 'Ungültige Spieler-ID';
-    if (ids.has(p.id)) return 'Doppelte Spieler-ID';
-    ids.add(p.id);
-    if (typeof p.name !== 'string' || p.name.trim().length < 1 || p.name.length > 20)
-      return 'Ungültiger Spielername';
-    if (p.kind !== 'human' && p.kind !== 'bot') return 'Ungültige Spielerart';
-  }
-  if (!c.players.some((p) => p.kind === 'human')) return 'Mindestens ein menschlicher Spieler nötig';
-  return null;
+export interface SaveData {
+  v: 2;
+  cfg: GameConfig;
+  state: GameState;
+  rng: number;
+  real: number;
+  recent: string[];
 }
 
-/**
- * Der Spielkern: reine Regeln ohne Oberfläche und ohne Uhr. Wird identisch im Browser (lokale Partie)
- * und beim Online-Gastgeber verwendet. Der Zufallsgenerator gehört dem Kern und ist NICHT Teil des
- * sichtbaren Zustands – so kann kein Client Würfel vorhersagen.
- */
-export class GameCore {
-  readonly layout: Layout;
+const D10 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const NOTE = { glued: 'Festgeklebt!' };
+/** Belohnung nach Platz */
+export const REWARD = [10, 6, 3, 0];
+export const BOSS_REWARD = [15, 10, 6, 3];
+export const lastRoundsFor = (rounds: number): number => (rounds <= 5 ? 2 : rounds <= 10 ? 3 : 5);
+
+/** Platzierung aus Punkten (höher = besser, Gleichstand teilt den Platz; 0 = Erster) */
+export function places(scores: number[]): number[] {
+  return scores.map((s) => scores.filter((o) => o > s + 1e-9).length);
+}
+export function ranking(s: GameState): string[] {
+  return s.order.slice().sort((a, b) => {
+    const A = s.players[a]!, B = s.players[b]!;
+    return B.crowns - A.crowns || B.coins - A.coins || s.order.indexOf(a) - s.order.indexOf(b);
+  });
+}
+/** Preis der Krone für einen Spieler */
+export function crownPrice(s: GameState, p: PlayerState): number {
+  let n = s.price;
+  if (s.finalFx === 'rabatt') n = Math.max(5, n - 10);
+  return p.buddy?.id === 'frosti' ? Math.ceil(n / 2) : n;
+}
+export const kindAt = (s: GameState, b: Board, n: number): SpaceKind => s.kinds[n] ?? b.nodes[n]!.kind;
+export const spaceColor = (k: SpaceKind): PlayerState['color'] => (k === 'blue' || k === 'item' || k === 'lucky' || k === 'bank' || k === 'start' ? 'blue' : k === 'red' || k === 'unlucky' || k === 'villain' ? 'red' : 'green');
+/** Ist der Weg von a nach b gerade begehbar? */
+export function isOpen(s: GameState, b: Board, from: number, to: number): boolean {
+  if (b.def.id !== 'wurzelwild') return true;
+  const seg = b.nodes[to]!.seg;
+  if (b.nodes[from]!.seg === seg) return true;
+  return !(seg === 'wurzelA' && s.g.a !== 0) && !(seg === 'wurzelB' && s.g.a !== 1);
+}
+/** Plattform eines Feldes (Nova Nexus), −1 = Kern */
+export function platformOf(b: Board, n: number): number {
+  const N = b.nodes[n]!;
+  const m = /^p(\d)$/.exec(N.seg);
+  if (m) return +m[1]!;
+  if (N.seg === 'kern' || Math.hypot(N.x, N.z) < 10) return -1;
+  return Math.abs(N.z) > Math.abs(N.x) ? (N.z < 0 ? 0 : 2) : N.x > 0 ? 1 : 3;
+}
+
+export class Game {
+  readonly board: Board;
+  readonly rng: Rng;
   state: GameState;
-  /** Ereignisse der Initialisierung (Reihenfolge, erste Runde) */
-  readonly initialEvents: GameEvent[] = [];
-  private rng: Rng;
-  private events: GameEvent[] = [];
-  /** Mautbrücke, die in diesem Zug bereits geöffnet wurde */
-  private openGate = -1;
+  /** Zelt mit der Krone – nur der Gastgeber kennt es */
+  private real = -1;
+  private recent: string[] = [];
+  /** Stand am Anfang der laufenden Runde (Fortsetzen) */
+  saved: SaveData | null = null;
 
-  constructor(
-    readonly config: GameConfig,
-    seed: number = randomSeed(),
-    layout?: Layout,
-  ) {
-    const err = validateConfig(config, layout);
-    if (err) throw new Error(err);
-    this.layout = layout ?? getLayout(config.layoutId);
-    this.rng = new Rng(seed);
-    const players: Record<string, PlayerState> = {};
-    for (const s of config.players) {
-      players[s.id] = {
-        id: s.id,
-        name: s.name.trim(),
-        character: s.character,
-        kind: s.kind,
-        difficulty: s.difficulty ?? 'normal',
-        position: this.layout.start,
-        coins: config.startCoins ?? START_COINS,
-        shards: 0,
-        items: [],
-        diceMode: 'one',
-        mantle: false,
-        shield: false,
-        frozen: false,
-        rollBonus: 0,
-        stats: { minigameWins: 0, events: 0, coinsEarned: 0, steps: 0, steals: 0 },
-        connected: true,
-      };
-    }
-    this.state = {
-      phase: 'turn',
-      round: 1,
-      rounds: config.rounds,
-      foldPhase: 0,
-      foldShift: 0,
-      order: [],
-      turnIndex: 0,
-      current: '',
-      players,
-      altar: this.layout.altarSites[0] ?? 0,
-      pending: null,
-      lastDice: null,
-      minigame: null,
-      recentMinigames: [],
-      layoutId: config.layoutId,
-      rolled: false,
-      finale: null,
-      version: 0,
-    };
-    this.events = this.initialEvents;
-    this.state.altar = this.rng.pick(this.layout.altarSites);
-    this.rollOrder();
-    this.startRound(true);
-    this.events = [];
-  }
-
-  // ------------------------------------------------------------------ Abfragen
-  get players(): PlayerState[] {
-    return this.state.order.map((id) => this.state.players[id] as PlayerState);
-  }
-  player(id: string): PlayerState {
-    const p = this.state.players[id];
-    if (!p) throw new Error('Unbekannter Spieler ' + id);
-    return p;
-  }
-  /** Fortschritt nach Faltung: tatsächliche Phase der aktuellen Runde */
-  effectivePhase(): number {
-    const n = this.layout.foldPhases;
-    return n <= 1 ? 0 : (((this.state.round - 1 + this.state.foldShift) % n) + n) % n;
-  }
-  /** Welche Spieler müssen jetzt etwas tun? */
-  pendingActors(): string[] {
-    const s = this.state;
-    if (s.phase === 'ended') return [];
-    if (s.phase === 'turn') return [s.current];
-    if (s.phase === 'decision' && s.pending) return [s.pending.player];
-    if (s.phase === 'minigame' && s.minigame) {
-      const m = s.minigame;
-      return s.order.filter(
-        (id) =>
-          this.player(id).kind === 'human' && (m.stage === 'intro' ? !m.ready[id] : m.results[id] === null),
-      );
-    }
-    return [];
-  }
-
-  // ------------------------------------------------------------------ Aktionen
-  /** Prüft eine Aktion, ohne sie auszuführen. Gibt eine Fehlermeldung oder null zurück. */
-  validate(playerId: string, a: Action): string | null {
-    const s = this.state;
-    const p = s.players[playerId];
-    if (!p) return 'Unbekannter Spieler';
-    if (s.phase === 'ended') return 'Das Spiel ist beendet';
-    if (!a || typeof a !== 'object' || typeof (a as { type?: unknown }).type !== 'string')
-      return 'Ungültige Aktion';
-    switch (a.type) {
-      case 'useItem': {
-        if (s.phase !== 'turn' || s.current !== playerId) return 'Du bist nicht am Zug';
-        if (s.rolled) return 'Du hast schon gewürfelt';
-        if (!isItemId(a.item)) return 'Unbekannter Gegenstand';
-        const def = ITEMS[a.item];
-        if (!def.active) return `${def.name} wirkt automatisch`;
-        if (!p.items.includes(a.item)) return 'Du besitzt diesen Gegenstand nicht';
-        if (def.needsTarget) {
-          const t = typeof a.target === 'string' ? s.players[a.target] : undefined;
-          if (!t || t.id === playerId) return 'Wähle einen Mitspieler als Ziel';
-        }
-        if ((a.item === 'zwillingswuerfel' || a.item === 'praezisionswuerfel') && p.diceMode !== 'one')
-          return 'Du würfelst schon mit einem Spezialwürfel';
-        if (a.item === 'schutzschild' && p.shield) return 'Dein Schutzschild ist schon aktiv';
-        if (a.item === 'phasenmantel' && p.mantle) return 'Dein Phasenmantel ist schon aktiv';
-        return null;
-      }
-      case 'roll':
-        if (s.phase !== 'turn' || s.current !== playerId) return 'Du bist nicht am Zug';
-        if (s.rolled) return 'Du hast schon gewürfelt';
-        return null;
-      case 'chooseBranch': {
-        const pd = s.pending;
-        if (s.phase !== 'decision' || !pd || pd.kind !== 'branch' || pd.player !== playerId)
-          return 'Keine Routenwahl offen';
-        if (!pd.options.includes(a.node)) return 'Diese Route ist nicht begehbar';
-        return null;
-      }
-      case 'gate': {
-        const pd = s.pending;
-        if (s.phase !== 'decision' || !pd || pd.kind !== 'gate' || pd.player !== playerId)
-          return 'Keine Mautbrücke offen';
-        if (a.choice === 'pay' && !pd.canPay) return 'Zu wenig Glimmer für die Maut';
-        if (a.choice === 'key' && !pd.hasKey) return 'Kein Schlüsselfragment';
-        if (!['pay', 'key', 'back'].includes(a.choice)) return 'Ungültige Wahl';
-        return null;
-      }
-      case 'altar': {
-        const pd = s.pending;
-        if (s.phase !== 'decision' || !pd || pd.kind !== 'altar' || pd.player !== playerId)
-          return 'Kein Altar-Angebot offen';
-        if (typeof a.buy !== 'boolean') return 'Ungültige Wahl';
-        return null;
-      }
-      case 'shopBuy': {
-        const pd = s.pending;
-        if (s.phase !== 'decision' || !pd || pd.kind !== 'shop' || pd.player !== playerId)
-          return 'Kein Laden offen';
-        const it = pd.offers[a.index];
-        if (!Number.isInteger(a.index) || it === undefined) return 'Diesen Gegenstand gibt es nicht';
-        if (p.coins < ITEMS[it].cost) return 'Zu wenig Glimmer';
-        if (p.items.length >= MAX_ITEMS) return `Du kannst höchstens ${MAX_ITEMS} Gegenstände tragen`;
-        return null;
-      }
-      case 'shopLeave': {
-        const pd = s.pending;
-        if (s.phase !== 'decision' || !pd || pd.kind !== 'shop' || pd.player !== playerId)
-          return 'Kein Laden offen';
-        return null;
-      }
-      case 'minigameReady': {
-        const m = s.minigame;
-        if (s.phase !== 'minigame' || !m || m.stage !== 'intro') return 'Kein Minispiel in der Vorbereitung';
-        if (m.ready[playerId] === undefined) return 'Du nimmst nicht teil';
-        return null;
-      }
-      case 'minigameSubmit': {
-        const m = s.minigame;
-        if (s.phase !== 'minigame' || !m || m.stage !== 'play') return 'Kein Minispiel läuft';
-        if (m.results[playerId] === undefined) return 'Du nimmst nicht teil';
-        if (m.results[playerId] !== null) return 'Du hast dein Ergebnis schon abgegeben';
-        if (p.kind !== 'human') return 'Bots spielen automatisch';
-        const g = getMiniGame(m.gameId);
-        if (!validateLog(a.log, Math.ceil(g.duration * 60) + 2)) return 'Ungültiges Eingabeprotokoll';
-        return null;
-      }
-      default:
-        return 'Unbekannte Aktion';
-    }
-  }
-
-  /** Führt eine Aktion aus. Bei Fehlern bleibt der Zustand unverändert. */
-  apply(playerId: string, a: Action): ApplyResult {
-    const err = this.validate(playerId, a);
-    if (err) return { ok: false, error: err, events: [] };
-    return this.run(() => this.dispatch(playerId, a));
-  }
-
-  private run(fn: () => void): ApplyResult {
-    const snapshot = JSON.stringify(this.state);
-    const rngState = this.rng.state;
-    const gate = this.openGate;
-    this.events = [];
-    try {
-      fn();
-      this.state.version++;
-      return { ok: true, events: this.events };
-    } catch (e) {
-      this.state = JSON.parse(snapshot) as GameState;
-      this.rng.state = rngState;
-      this.openGate = gate;
-      return { ok: false, error: 'Interner Fehler: ' + (e as Error).message, events: [] };
-    }
-  }
-
-  private emit(e: GameEvent): void {
-    this.events.push(e);
-  }
-
-  private dispatch(id: string, a: Action): void {
-    switch (a.type) {
-      case 'useItem':
-        return this.useItem(id, a.item, a.target);
-      case 'roll':
-        return this.roll(id);
-      case 'chooseBranch':
-        return this.chooseBranch(id, a.node);
-      case 'gate':
-        return this.resolveGate(id, a.choice);
-      case 'altar':
-        return this.resolveAltar(id, a.buy);
-      case 'shopBuy':
-        return this.shopBuy(id, a.index);
-      case 'shopLeave':
-        return this.shopLeave(id);
-      case 'minigameReady':
-        return this.minigameReady(id);
-      case 'minigameSubmit':
-        return this.minigameSubmit(id, a.log);
-    }
-  }
-
-  // ------------------------------------------------------------------ Zugablauf
-  private useItem(id: string, item: ItemId, targetId?: string): void {
-    const p = this.player(id);
-    p.items.splice(p.items.indexOf(item), 1);
-    this.emit({ t: 'itemUsed', player: id, item, ...(targetId ? { target: targetId } : {}) });
-    const target = targetId ? this.player(targetId) : null;
-    switch (item) {
-      case 'zwillingswuerfel':
-        p.diceMode = 'two';
-        break;
-      case 'praezisionswuerfel':
-        p.diceMode = 'best';
-        break;
-      case 'phasenmantel':
-        p.mantle = true;
-        break;
-      case 'schutzschild':
-        p.shield = true;
-        break;
-      case 'tauschkristall':
-        if (target && !this.shielded(target, 'Platztausch')) this.swapPositions(p, target, 'Tauschkristall');
-        break;
-      case 'taschenspiegel':
-        if (target && !this.shielded(target, 'Diebstahl')) this.steal(target, p, 6, 'Taschenspiegel');
-        break;
-      case 'frostuhr':
-        if (target) target.frozen = true;
-        break;
-      default:
-        break;
-    }
-  }
-
-  /** Prüft ein Schutzschild (wird verbraucht) */
-  private shielded(target: PlayerState, reason: string): boolean {
-    if (target.shield) {
-      target.shield = false;
-      this.emit({ t: 'blocked', player: target.id, reason: `Schutzschild: ${reason} abgewehrt` });
-      return true;
-    }
-    return false;
-  }
-
-  private die(): number {
-    return this.rng.range(1, 6);
-  }
-
-  private roll(id: string): void {
-    const p = this.player(id);
-    let dice: number[];
-    let base: number;
-    if (p.diceMode === 'two') {
-      dice = [this.die(), this.die()];
-      base = dice[0]! + dice[1]!;
-    } else if (p.diceMode === 'best') {
-      dice = [this.die(), this.die()];
-      base = Math.max(dice[0]!, dice[1]!);
-    } else {
-      dice = [this.die()];
-      base = dice[0]!;
-    }
-    const bonus = p.rollBonus;
-    let total = Math.max(1, base + bonus);
-    if (p.frozen) total = Math.max(1, Math.floor(total / 2));
-    p.diceMode = 'one';
-    p.rollBonus = 0;
-    p.frozen = false;
-    this.state.rolled = true;
-    this.state.lastDice = { player: id, dice, total };
-    this.emit({ t: 'dice', player: id, dice, total, bonus });
-    this.openGate = -1;
-    this.moveLoop(id, total);
-  }
-
-  /** Läuft Schritt für Schritt, bis ein Halt, eine Entscheidung oder das Ziel erreicht ist. */
-  private moveLoop(id: string, remaining: number): void {
-    const p = this.player(id);
-    const s = this.state;
-    while (remaining > 0) {
-      const opts = outgoing(this.layout, p.position, this.effectivePhase());
-      if (opts.length === 0) {
-        this.land(id, p.position);
-        return;
-      }
-      if (opts.length > 1) {
-        s.pending = { kind: 'branch', player: id, options: opts.map((e) => e.to), remaining };
-        s.phase = 'decision';
-        return;
-      }
-      const next = (opts[0] as { to: number }).to;
-      const r = this.enter(id, next, remaining);
-      if (r === 'wait') return;
-      if (r === 'stop') {
-        this.finishTurn(id);
-        return;
-      }
-      remaining = r;
-    }
-    this.land(id, p.position);
-  }
-
-  /** Betritt ein Feld. Rückgabe: verbleibende Schritte, 'wait' (Entscheidung nötig) oder 'stop' (Bewegung beendet). */
-  private enter(id: string, to: number, remaining: number): number | 'wait' | 'stop' {
-    const p = this.player(id);
-    const s = this.state;
-    const node = this.layout.nodes[to] as Layout['nodes'][number];
-    if (node.kind === 'gate' && this.openGate !== to) {
-      const canPay = p.coins >= GATE_TOLL;
-      const hasKey = p.items.includes('schluesselfragment');
-      if (!canPay && !hasKey) {
-        this.emit({
-          t: 'blocked',
-          player: id,
-          reason: 'Die Mautbrücke bleibt verschlossen – du hast weder Glimmer noch Schlüssel.',
-        });
-        return 'stop';
-      }
-      s.pending = { kind: 'gate', player: id, node: to, toll: GATE_TOLL, canPay, hasKey, remaining };
-      s.phase = 'decision';
-      return 'wait';
-    }
-    this.openGate = -1;
-    const from = p.position;
-    p.position = to;
-    p.stats.steps++;
-    const left = remaining - 1;
-    this.emit({ t: 'step', player: id, from, to, remaining: left });
-    // Überholen: Gegner auf dem Feld, auf dem wir nicht stehen bleiben
-    if (left > 0) {
-      for (const o of this.players) {
-        if (o.id !== id && o.position === to && o.coins > 0 && !p.mantle) {
-          this.emit({ t: 'pass', player: id, other: o.id, node: to });
-          if (!this.shielded(o, 'Überholen')) this.steal(o, p, 1, 'Überholt');
-          break;
-        }
-      }
-    }
-    if (to === s.altar && p.coins >= ALTAR_COST) {
-      s.pending = { kind: 'altar', player: id, cost: ALTAR_COST, remaining: left };
-      s.phase = 'decision';
-      return 'wait';
-    }
-    return left;
-  }
-
-  private chooseBranch(id: string, node: number): void {
-    const s = this.state;
-    const pd = s.pending as Extract<Pending, { kind: 'branch' }>;
-    s.pending = null;
-    s.phase = 'turn';
-    const r = this.enter(id, node, pd.remaining);
-    if (r === 'wait') return;
-    if (r === 'stop') return this.finishTurn(id);
-    this.moveLoop(id, r);
-  }
-
-  private resolveGate(id: string, choice: 'pay' | 'key' | 'back'): void {
-    const s = this.state;
-    const p = this.player(id);
-    const pd = s.pending as Extract<Pending, { kind: 'gate' }>;
-    s.pending = null;
-    s.phase = 'turn';
-    if (choice === 'back') {
-      this.emit({ t: 'blocked', player: id, reason: 'Du drehst vor der Mautbrücke um.' });
-      return this.finishTurn(id);
-    }
-    if (choice === 'pay') this.addCoins(p, -pd.toll, 'Maut');
-    else {
-      p.items.splice(p.items.indexOf('schluesselfragment'), 1);
-      this.emit({ t: 'itemUsed', player: id, item: 'schluesselfragment' });
-    }
-    this.openGate = pd.node;
-    const r = this.enter(id, pd.node, pd.remaining);
-    if (r === 'wait') return;
-    if (r === 'stop') return this.finishTurn(id);
-    this.moveLoop(id, r);
-  }
-
-  private resolveAltar(id: string, buy: boolean): void {
-    const s = this.state;
-    const p = this.player(id);
-    const pd = s.pending as Extract<Pending, { kind: 'altar' }>;
-    s.pending = null;
-    s.phase = 'turn';
-    if (buy && p.coins >= pd.cost) {
-      this.addCoins(p, -pd.cost, 'Zeitsplitter');
-      p.shards++;
-      this.emit({ t: 'shard', player: id });
-      this.relocateAltar();
-    }
-    this.moveLoop(id, pd.remaining);
-  }
-
-  private relocateAltar(): void {
-    const sites = this.layout.altarSites.filter((n) => n !== this.state.altar);
-    this.state.altar = this.rng.pick(sites.length ? sites : this.layout.altarSites);
-    this.emit({ t: 'altarMoved', node: this.state.altar });
-  }
-
-  // ------------------------------------------------------------------ Landung und Felder
-  private addCoins(p: PlayerState, delta: number, reason: string): number {
-    const real = delta < 0 ? -Math.min(p.coins, -delta) : delta;
-    p.coins += real;
-    if (real > 0) p.stats.coinsEarned += real;
-    if (real !== 0) this.emit({ t: 'coins', player: p.id, delta: real, reason });
-    return real;
-  }
-
-  private steal(from: PlayerState, to: PlayerState, amount: number, reason: string): void {
-    const real = Math.min(amount, from.coins);
-    if (real <= 0) return;
-    from.coins -= real;
-    to.coins += real;
-    to.stats.coinsEarned += real;
-    to.stats.steals++;
-    this.emit({ t: 'steal', from: from.id, to: to.id, amount: real, reason });
-  }
-
-  private swapPositions(a: PlayerState, b: PlayerState, reason: string): void {
-    const t = a.position;
-    a.position = b.position;
-    b.position = t;
-    this.emit({ t: 'swap', a: a.id, b: b.id, reason });
-  }
-
-  private giveItem(p: PlayerState, item: ItemId, from: 'field' | 'shop' | 'event'): void {
-    if (p.items.length >= MAX_ITEMS) {
-      this.addCoins(p, 4, 'Gegenstand zu schwer');
+  constructor(readonly cfg: GameConfig, seed: number, readonly pool: MiniPool, load?: SaveData) {
+    this.board = getBoard(cfg.boardId);
+    this.rng = new Rng(load ? load.rng : seed);
+    if (load) {
+      this.state = structuredClone(load.state);
+      this.real = load.real;
+      this.recent = load.recent.slice();
       return;
     }
-    p.items.push(item);
-    this.emit({ t: 'itemGot', player: p.id, item, from });
+    const players: Record<string, PlayerState> = {};
+    for (const p of cfg.players)
+      players[p.id] = {
+        id: p.id, name: p.name, character: p.character, kind: p.kind, difficulty: p.difficulty ?? 'normal',
+        pos: this.board.start, coins: START_COINS, crowns: 0, items: [], color: 'none', buddy: null, shield: false, glued: false,
+        stats: { miniWins: 0, miniCoins: 0, events: 0, steps: 0, items: 0, spent: 0, bad: 0, maxCoins: START_COINS },
+      };
+    this.state = {
+      boardId: cfg.boardId, round: 0, rounds: cfg.rounds, bonus: cfg.bonus, order: cfg.players.map((p) => p.id), cur: cfg.players[0]!.id, players,
+      crown: null, price: CROWN_PRICE, tents: [], traps: [], buddyAt: null, kinds: {}, bank: 0, g: { a: 0, b: 0 }, final: false, finalFx: '', lastRounds: lastRoundsFor(cfg.rounds),
+    };
   }
 
-  private randomItem(): ItemId {
-    const total = ITEM_IDS.reduce((a, id) => a + ITEMS[id].weight, 0);
-    let x = this.rng.next() * total;
-    for (const id of ITEM_IDS) {
-      x -= ITEMS[id].weight;
-      if (x <= 0) return id;
+  // ───── Ablauf ─────
+  *run(): Flow {
+    const s = this.state, b = this.board;
+    if (s.round === 0) {
+      yield { ev: { t: 'intro' } };
+      const vals = this.rng.shuffle(D10);
+      const rolls: Record<string, number> = {};
+      s.order.forEach((id, i) => (rolls[id] = vals[i]!));
+      s.order.sort((x, y) => rolls[y]! - rolls[x]!);
+      s.cur = s.order[0]!;
+      if (b.def.id === 'funkinsel') s.g.a = 4;
+      if (b.def.id === 'nova') s.g = { a: 1, b: -1 };
+      if (b.def.id === 'paradox') s.g.a = this.rng.pick([10, 20, 30]);
+      yield { ev: { t: 'order', rolls } };
+      yield* this.placeCrown();
+      s.round = 1;
     }
-    return ITEM_IDS[0] as ItemId;
+    for (; s.round <= s.rounds; s.round++) {
+      s.cur = s.order[0]!;
+      this.saved = { v: 2, cfg: this.cfg, state: structuredClone(s), rng: this.rng.state, real: this.real, recent: this.recent.slice() };
+      yield { ev: { t: 'round' } };
+      yield* this.roundStart();
+      for (const id of s.order) {
+        s.cur = id;
+        yield { ev: { t: 'turn', p: id } };
+        yield* this.turn(s.players[id]!);
+      }
+      yield* this.roundEnd();
+    }
+    s.round = s.rounds;
+    yield* this.ending();
   }
 
-  private land(id: string, node: number): void {
-    const p = this.player(id);
-    const s = this.state;
-    const n = this.layout.nodes[node] as Layout['nodes'][number];
-    this.emit({ t: 'land', player: id, node, kind: n.kind });
-    switch (n.kind) {
-      case 'glimmer':
-        this.addCoins(p, this.finalStretch() ? 6 : 3, 'Glimmer-Feld');
+  private get all(): PlayerState[] {
+    return this.state.order.map((id) => this.state.players[id]!);
+  }
+  private others(p: PlayerState): PlayerState[] {
+    return this.all.filter((o) => o !== p);
+  }
+
+  // ───── Runden ─────
+  private *roundStart(): Flow {
+    const s = this.state, b = this.board, r = this.rng;
+    if (!s.final && s.round === s.rounds - s.lastRounds + 1) {
+      s.final = true;
+      const last = ranking(s).at(-1)!;
+      yield { ev: { t: 'final', p: last } };
+      const fx = ['doppelt', 'stoer', 'rabatt', 'segen'] as const;
+      const hit = r.int(4);
+      s.finalFx = fx[hit]!;
+      yield { ev: { t: 'wheel', p: last, title: 'Endspurt-Rad', opts: ['Minispiele zahlen doppelt', 'Störfunk überall', 'Kronen 10 billiger', '20 Glimmer für dich'], hit, tone: 'chaos' } };
+      if (s.finalFx === 'stoer') for (const n of b.nodes) if (n.kind === 'red') s.kinds[n.id] = 'villain';
+      if (s.finalFx === 'segen') yield* this.coins(s.players[last]!, 20);
+    }
+    switch (b.def.id) {
+      case 'wurzelwild':
+        s.g.a = s.round % 2;
+        yield { ev: { t: 'board', id: 'wurzeln', text: s.g.a === 0 ? 'Opa Knorr hebt die linke Wurzel – der Weg in die Mitte ist frei!' : 'Opa Knorr legt die rechte Wurzel um – die linke Brücke ist zu.' } };
         break;
-      case 'thorn':
-        if (p.mantle)
-          this.emit({ t: 'blocked', player: id, reason: 'Der Phasenmantel schützt vor dem Dornenfeld.' });
-        else this.addCoins(p, this.finalStretch() ? -6 : -3, 'Dornenfeld');
-        break;
-      case 'item':
-        this.giveItem(p, this.randomItem(), 'field');
-        break;
-      case 'event':
-        this.randomEvent(p);
-        break;
-      case 'shop': {
-        const offers: ItemId[] = [];
-        while (offers.length < 3) {
-          const it = this.randomItem();
-          if (!offers.includes(it)) offers.push(it);
+      case 'funkinsel': {
+        if (s.g.b > 0 && --s.g.b === 0) {
+          for (const n of b.nodes) if (s.kinds[n.id] === 'red') delete s.kinds[n.id];
+          yield { ev: { t: 'board', id: 'lavaweg', text: 'Die Lava ist abgekühlt.' } };
         }
-        s.pending = { kind: 'shop', player: id, offers };
-        s.phase = 'decision';
-        return;
+        if (--s.g.a <= 0) {
+          s.g = { a: 4, b: 2 };
+          const top = new Set(b.segs['gipfel']);
+          for (const n of b.nodes) if (n.kind === 'blue' && (top.has(n.id) || r.chance(0.35))) s.kinds[n.id] = 'red';
+          yield { ev: { t: 'board', id: 'ausbruch', text: 'Der Vulkan bricht aus! Lava färbt Felder rot.', nodes: Object.keys(s.kinds).map(Number) } };
+          for (const p of this.all) if (top.has(p.pos) || p.pos === b.named['G'] || p.pos === b.named['H']) yield* this.port(p, b.start, 'vulkan');
+        } else if (s.g.a === 1) yield { ev: { t: 'board', id: 'brodeln', text: 'Der Vulkan brodelt – nächste Runde kracht es!' } };
+        break;
+      }
+      case 'nova':
+        s.g.a = (s.round % 3) + 1;
+        if (s.round % 2 === 0) {
+          s.g.b = r.int(4);
+          yield { ev: { t: 'board', id: 'meteorwarnung', text: 'Meteoralarm! Die markierte Plattform wird am Ende der Runde getroffen.', nodes: this.platform(s.g.b) } };
+        }
+        break;
+      case 'paradox':
+        s.price = s.g.a;
+        s.g.a = r.pick([10, 20, 30].filter((x) => x !== s.price));
+        yield { ev: { t: 'board', id: 'kurs', text: `Kronenkurs heute: ${s.price} Glimmer. Morgen: ${s.g.a}.` } };
+        break;
+    }
+    if (!s.buddyAt && !s.final && s.round >= 3 && (s.round - 3) % 4 === 0 && s.round < s.rounds) {
+      const free = b.nodes.filter((n) => n.kind === 'blue' && n.id !== s.crown && !s.tents.some((t) => t.node === n.id) && this.all.every((p) => p.pos !== n.id));
+      s.buddyAt = { node: r.pick(free).id, id: r.pick(BUDDY_IDS.filter((x) => this.all.every((p) => p.buddy?.id !== x))) };
+      yield { ev: { t: 'buddyNew', ...s.buddyAt } };
+    }
+  }
+  private platform(i: number): number[] {
+    return this.board.nodes.filter((n) => platformOf(this.board, n.id) === i).map((n) => n.id);
+  }
+  private *roundEnd(): Flow {
+    const s = this.state;
+    const boss = s.rounds > 5 && s.round === s.rounds - s.lastRounds;
+    if (boss) yield* this.mini('boss', this.pickMini('boss'), s.order.slice(), null, 0);
+    else yield* this.roundMini();
+    if (this.board.def.id === 'nova' && s.g.b >= 0) {
+      const nodes = this.platform(s.g.b);
+      s.g.b = -1;
+      yield { ev: { t: 'board', id: 'meteor', text: 'Einschlag!', nodes } };
+      for (const p of this.all)
+        if (nodes.includes(p.pos)) {
+          yield* this.coins(p, -10, 'Meteor');
+          yield* this.port(p, this.board.start, 'knall');
+        }
+    }
+  }
+  private pickMini(type: MiniType): string {
+    const c = this.pool.filter((m) => m.type === type);
+    if (!c.length) throw new Error('Kein Minispiel vom Typ ' + type);
+    const fresh = c.filter((m) => !this.recent.includes(m.id));
+    // sind alle gespielt, kommt das am längsten zurückliegende dran
+    const id = fresh.length ? this.rng.pick(fresh).id : this.recent.find((x) => c.some((m) => m.id === x))!;
+    this.recent = this.recent.filter((x) => x !== id);
+    this.recent.push(id);
+    return id;
+  }
+  private *roundMini(): Flow {
+    const s = this.state;
+    const col = s.order.map((id) => {
+      const p = s.players[id]!;
+      if (p.color !== 'blue' && p.color !== 'red') p.color = this.rng.chance(0.5) ? 'blue' : 'red';
+      return p.color;
+    });
+    const B = s.order.filter((_, i) => col[i] === 'blue'), R = s.order.filter((_, i) => col[i] === 'red');
+    if (B.length === 2) yield* this.mini('round', this.pickMini('2v2'), [...B, ...R], [[0, 1], [2, 3]], 0);
+    else if (B.length === 1 || R.length === 1) {
+      const [solo, trio] = B.length === 1 ? [B, R] : [R, B];
+      yield* this.mini('round', this.pickMini('1v3'), [...solo, ...trio], [[0], [1, 2, 3]], 0);
+    } else yield* this.mini('round', this.pickMini('ffa'), s.order.slice(), null, 0);
+  }
+
+  /** Spielt ein Minispiel und verteilt die Belohnung; gibt die Plätze zurück. */
+  private *mini(kind: MiniKind, id: string, ids: string[], teams: number[][] | null, stake: number): Flow<number[]> {
+    const s = this.state;
+    const req: MiniReq = { id, kind, ids, teams, seed: this.rng.int(2 ** 31), stake };
+    const scores = (yield { mini: req }) as number[];
+    const pl = places(ids.map((_, i) => scores?.[i] ?? 0));
+    const P = ids.map((x) => s.players[x]!);
+    let gain = pl.map(() => 0);
+    const mul = kind === 'round' && s.finalFx === 'doppelt' ? 2 : 1;
+    if (kind === 'round' || kind === 'boss') {
+      if (teams) {
+        const draw = pl.every((x) => x === 0);
+        gain = pl.map((x, i) => (draw ? 5 : x > 0 ? 0 : teams[0]!.length === 1 && i === 0 ? 15 : 10) * mul);
+      } else gain = pl.map((x) => (kind === 'boss' ? BOSS_REWARD : REWARD)[x]! * mul);
+    } else if (kind === 'vs') {
+      const pot = P.map((p) => Math.min(stake, p.coins));
+      const sum = pot.reduce((a, c) => a + c, 0);
+      const share = [0.6, 0.3, 0.1, 0];
+      gain = pl.map((x) => {
+        const same = pl.filter((y) => y === x).length;
+        let w = 0;
+        for (let k = x; k < x + same; k++) w += share[k] ?? 0;
+        return Math.floor((sum * w) / same);
+      });
+      const rest = sum - gain.reduce((a, c) => a + c, 0);
+      gain[pl.indexOf(0)]! += rest;
+      gain = gain.map((g, i) => g - pot[i]!);
+    } else if (kind === 'duel') {
+      const w = pl[0] === pl[1] ? -1 : pl.indexOf(0);
+      if (w >= 0) {
+        const n = Math.min(stake, P[1 - w]!.coins);
+        gain[w] = n;
+        gain[1 - w] = -n;
+      }
+    }
+    P.forEach((p, i) => {
+      p.coins = Math.max(0, p.coins + gain[i]!);
+      p.stats.maxCoins = Math.max(p.stats.maxCoins, p.coins);
+      if (pl[i] === 0 && !pl.every((x) => x === 0)) p.stats.miniWins++;
+      if (gain[i]! > 0) p.stats.miniCoins += gain[i]!;
+    });
+    yield { ev: { t: 'miniResult', kind, ids, places: pl, gain } };
+    return pl;
+  }
+
+  // ───── Hilfen ─────
+  private *coins(p: PlayerState, d: number, why?: string): Flow {
+    if (d < 0) d = -Math.min(p.coins, -d);
+    p.coins += d;
+    p.stats.maxCoins = Math.max(p.stats.maxCoins, p.coins);
+    const ev: Ev = { t: 'coins', p: p.id, d };
+    if (why) ev.why = why;
+    yield { ev };
+  }
+  private *steal(from: PlayerState, to: PlayerState, n: number, why: string): Flow {
+    n = Math.min(n, from.coins);
+    if (n <= 0) return;
+    from.coins -= n;
+    to.coins += n;
+    to.stats.maxCoins = Math.max(to.stats.maxCoins, to.coins);
+    yield { ev: { t: 'steal', from: from.id, to: to.id, n, why } };
+  }
+  private *shielded(p: PlayerState): Flow<boolean> {
+    if (!p.shield) return false;
+    p.shield = false;
+    yield { ev: { t: 'use', p: p.id, item: 'schild' } };
+    return true;
+  }
+  private *give(p: PlayerState, item: ItemId, why: string): Flow {
+    if (p.items.length >= MAX_ITEMS) return yield* this.coins(p, 5, 'Tasche voll');
+    p.items.push(item);
+    yield { ev: { t: 'item', p: p.id, item, why } };
+  }
+  private randomItem(): ItemId {
+    const sum = ITEM_IDS.reduce((a, i) => a + ITEMS[i].w, 0);
+    let x = this.rng.next() * sum;
+    for (const i of ITEM_IDS) if ((x -= ITEMS[i].w) < 0) return i;
+    return 'brause';
+  }
+  private *port(p: PlayerState, to: number, how: string): Flow {
+    p.pos = to;
+    yield { ev: { t: 'port', p: p.id, to, how } };
+  }
+  private *wheel(p: PlayerState, title: string, opts: string[], weights: number[], tone: 'gut' | 'schlecht' | 'chaos' | 'stoer'): Flow<number> {
+    let x = this.rng.next() * weights.reduce((a, c) => a + c, 0), hit = 0;
+    for (let i = 0; i < weights.length; i++) if ((x -= weights[i]!) < 0) { hit = i; break; }
+    yield { ev: { t: 'wheel', p: p.id, title, opts, hit, tone } };
+    return hit;
+  }
+  private *placeCrown(): Flow {
+    const s = this.state, b = this.board, r = this.rng;
+    if (b.def.crown === 'tents') {
+      s.tents = r.shuffle(b.sites).slice(0, 3).map((node) => ({ node, empty: false }));
+      this.real = r.pick(s.tents).node;
+      s.crown = null;
+      yield { ev: { t: 'crownMove', node: -1 } };
+      return;
+    }
+    const old = s.crown;
+    // nicht direkt vor jemandes Nase
+    const far = b.sites.filter((n) => n !== old && this.all.every((p) => Math.hypot(b.nodes[p.pos]!.x - b.nodes[n]!.x, b.nodes[p.pos]!.z - b.nodes[n]!.z) > 9));
+    s.crown = r.pick(far.length ? far : b.sites.filter((n) => n !== old));
+    yield { ev: { t: 'crownMove', node: s.crown } };
+  }
+  private *ask(a: Ask): Flow<Answer> {
+    return (yield { ask: a }) as Answer;
+  }
+  private *pick(a: Ask, n: number, none = false): Flow<number> {
+    const r = yield* this.ask(a);
+    const i = r && r.k === 'pick' && Number.isInteger(r.i) ? r.i : none ? -1 : 0;
+    return i >= 0 && i < n ? i : none ? -1 : 0;
+  }
+
+  // ───── Zug ─────
+  private *turn(p: PlayerState): Flow {
+    const r = this.rng;
+    if (p.buddy) {
+      if (p.buddy.turns <= 0) {
+        const id = p.buddy.id;
+        p.buddy = null;
+        yield { ev: { t: 'buddyBye', p: p.id, id } };
+      } else {
+        p.buddy.turns--;
+        if (p.buddy.id === 'blechi') yield* this.coins(p, 5, BUDDIES.blechi.name);
+        if (p.buddy.id === 'morchel') yield* this.give(p, this.randomItem(), BUDDIES.morchel.name);
+      }
+    }
+    const mod = { plus: 0, n: 1, fixed: 0 };
+    const own = OWN_DICE[p.character]!.faces;
+    let used = false, useOwn = false;
+    for (;;) {
+      const a = yield* this.ask({ k: 'turn', p: p.id, die: own });
+      if (a && a.k === 'item' && !used && p.items[a.i] && !ITEMS[p.items[a.i]!].passive) {
+        const item = p.items[a.i]!;
+        const ok = yield* this.use(p, item, a.i, mod);
+        if (ok) used = true;
+        if (item === 'portal' && ok) return yield* this.afterPortal(p);
+        continue;
+      }
+      useOwn = !!a && a.k === 'roll' && a.own;
+      break;
+    }
+    const dice: number[] = [];
+    const faces = p.glued ? [1, 2, 3] : useOwn ? own : D10;
+    for (let i = 0; i < mod.n; i++) dice.push(mod.fixed || r.pick(faces));
+    const buddy = p.buddy?.id === 'summi' ? r.range(1, 4) : 0;
+    const plus = mod.plus + buddy;
+    const total = dice.reduce((x, y) => x + y, 0) + plus;
+    const ev: Ev = { t: 'dice', p: p.id, dice, plus, total, own: useOwn && !p.glued };
+    if (p.glued) ev.note = NOTE.glued;
+    p.glued = false;
+    yield { ev };
+    const eq = dice.length > 1 ? Math.max(...dice.map((d) => dice.filter((x) => x === d).length)) : 1;
+    if (eq === 2) yield* this.coins(p, dice.length === 3 ? 20 : 10, 'Pasch');
+    if (eq === 3) yield* this.coins(p, 30, 'Drilling');
+    yield* this.walk(p, total);
+    yield* this.land(p);
+  }
+  private *afterPortal(p: PlayerState): Flow {
+    yield* this.offerCrown(p);
+    yield* this.land(p);
+  }
+
+  private *use(p: PlayerState, item: ItemId, i: number, mod: { plus: number; n: number; fixed: number }): Flow<boolean> {
+    const s = this.state, r = this.rng;
+    const spend = (): void => {
+      p.items.splice(i, 1);
+      p.stats.items++;
+    };
+    const target = function* (g: Game, list: PlayerState[]): Flow<PlayerState> {
+      return list[yield* g.pick({ k: 'target', p: p.id, why: item, targets: list.map((o) => o.id) }, list.length)]!;
+    };
+    const ev = (t?: PlayerState): Step => ({ ev: t ? { t: 'use', p: p.id, item, target: t.id } : { t: 'use', p: p.id, item } });
+    switch (item) {
+      case 'brause': spend(); mod.plus += 5; yield ev(); return true;
+      case 'doppel': spend(); mod.n = 2; yield ev(); return true;
+      case 'dreifach': spend(); mod.n = 3; yield ev(); return true;
+      case 'wunsch': {
+        const n = yield* this.pick({ k: 'number', p: p.id }, 11);
+        spend(); mod.fixed = Math.max(1, n); yield ev(); return true;
+      }
+      case 'kleber': {
+        const t = yield* target(this, this.others(p));
+        spend(); t.glued = true; yield ev(t); return true;
       }
       case 'portal': {
-        const to = n.portal as number;
-        this.emit({ t: 'teleport', player: id, from: node, to, reason: 'Portal' });
-        p.position = to;
-        break;
+        const goal = s.crown ?? r.pick(s.tents.filter((t) => !t.empty)).node;
+        spend(); yield ev(); yield* this.port(p, goal, 'portal'); return true;
       }
-      case 'chaos': {
-        const others = this.players.filter((o) => o.id !== id);
-        if (others.length === 0) break;
-        if (p.mantle) {
-          this.emit({ t: 'blocked', player: id, reason: 'Der Phasenmantel schützt vor dem Chaos-Feld.' });
-          break;
+      case 'tausch': {
+        const t = r.pick(this.others(p));
+        spend(); [p.pos, t.pos] = [t.pos, p.pos];
+        yield ev(t);
+        yield { ev: { t: 'swap', a: p.id, b: t.id } };
+        return true;
+      }
+      case 'falle':
+        if (s.traps.some((t) => t.node === p.pos)) return false;
+        spend(); s.traps.push({ node: p.pos, owner: p.id }); yield ev(); return true;
+      case 'handschuh': {
+        const list = this.others(p).filter((o) => o.coins > 0);
+        if (!list.length || p.coins < 1) return false;
+        const t = yield* target(this, list);
+        spend(); yield ev(t); yield* this.duel(p, t); return true;
+      }
+      case 'glocke': spend(); yield ev(); yield* this.ghost(p); return true;
+      case 'magnet': spend(); yield ev(); yield* this.placeCrown(); return true;
+      case 'schild': spend(); p.shield = true; yield ev(); return true;
+      default: return false;
+    }
+  }
+  private *duel(p: PlayerState, t: PlayerState): Flow {
+    const stake = Math.min(15, Math.max(5, Math.min(p.coins, t.coins)));
+    yield* this.mini('duel', this.pickMini('duel'), [p.id, t.id], null, stake);
+  }
+
+  private *walk(p: PlayerState, total: number): Flow {
+    const s = this.state, b = this.board;
+    let left = total, path: number[] = [];
+    const flush = function* (): Flow {
+      if (!path.length) return;
+      const ev: Ev = { t: 'walk', p: p.id, path, left };
+      path = [];
+      yield { ev };
+    };
+    while (left > 0) {
+      const here = b.nodes[p.pos]!;
+      let next = here.next.filter((n) => isOpen(s, b, p.pos, n));
+      if (next.length > 1) {
+        const key = p.items.includes('schluessel');
+        const cost = next.map((n) => (b.nodes[n]!.kind === 'gate' ? (key ? 0 : 5) : 0));
+        const ok = next.map((_, i) => cost[i]! <= p.coins);
+        next = next.filter((_, i) => ok[i]);
+        if (next.length > 1) {
+          yield* flush();
+          const c = cost.filter((_, i) => ok[i]);
+          next = [next[yield* this.pick({ k: 'path', p: p.id, options: next, left, cost: c }, next.length)]!];
         }
-        const o = this.rng.pick(others);
-        if (!this.shielded(o, 'Chaos-Tausch')) this.swapPositions(p, o, 'Chaos-Feld');
-        break;
       }
-      default:
-        break;
+      const to = next[0]!;
+      p.pos = to;
+      path.push(to);
+      const kind = b.nodes[to]!.kind;
+      if (!isPass(kind)) {
+        left--;
+        p.stats.steps++;
+      }
+      const last = left === 0 && !isPass(kind);
+      if (kind === 'gate') {
+        yield* flush();
+        const k = p.items.indexOf('schluessel');
+        if (k >= 0) {
+          p.items.splice(k, 1);
+          p.stats.items++;
+          yield { ev: { t: 'use', p: p.id, item: 'schluessel' } };
+        } else {
+          p.stats.spent += 5;
+          yield* this.coins(p, -5, 'Tor');
+        }
+      } else if (kind === 'shop') {
+        yield* flush();
+        yield* this.shop(p);
+      } else if (kind === 'ghost') {
+        yield* flush();
+        yield { ev: { t: 'ghost', p: p.id } };
+        yield* this.ghost(p);
+      } else if (kind === 'station') {
+        yield* flush();
+        yield* this.station(p);
+      } else if (kind === 'bank' && !last) {
+        const n = Math.min(3, p.coins);
+        if (n) {
+          yield* flush();
+          s.bank += n;
+          yield* this.coins(p, -n, 'Bank');
+        }
+      }
+      if (to === s.crown || s.tents.some((t) => t.node === to && !t.empty)) {
+        yield* flush();
+        yield* this.offerCrown(p);
+      }
+      if (s.buddyAt?.node === to) {
+        yield* flush();
+        yield* this.showdown();
+      }
+      if (p.buddy?.id === 'funki' && !last)
+        for (const o of this.others(p))
+          if (o.pos === to && o.coins > 0) {
+            yield* flush();
+            if (!(yield* this.shielded(o))) yield* this.steal(o, p, 4, BUDDIES.funki.name);
+          }
     }
-    // Rempler: Wer auf demselben Feld landet wie ein Gegner, schnappt sich 2 Glimmer
-    const victims = this.players.filter((o) => o.id !== id && o.position === p.position && o.coins > 0);
-    if (victims.length && !p.mantle) {
-      const o = this.rng.pick(victims);
-      if (!this.shielded(o, 'Rempler')) this.steal(o, p, 2, 'Rempler');
-    }
-    this.finishTurn(id);
+    yield* flush();
   }
 
-  /** Löst ein bestimmtes Ereignis aus (Tests und Serverbefehle). */
-  forceEvent(playerId: string, id: EventId): ApplyResult {
-    return this.run(() => this.randomEvent(this.player(playerId), id));
-  }
-
-  private randomEvent(p: PlayerState, forced?: EventId): void {
-    const id = forced ?? (this.rng.pick(EVENT_IDS) as EventId);
-    p.stats.events++;
-    const s = this.state;
-    const ev: GameEvent = { t: 'event', player: p.id, id };
-    this.emit(ev);
-    const bad = !EVENTS[id].good;
-    if (bad && p.mantle) {
-      this.emit({ t: 'blocked', player: p.id, reason: 'Der Phasenmantel schützt vor dem Ereignis.' });
+  private *offerCrown(p: PlayerState): Flow {
+    const s = this.state, b = this.board;
+    const price = crownPrice(s, p);
+    if (p.coins < price) {
+      yield { ev: { t: 'say', who: 'host', text: `Eine Krone kostet ${price} Glimmer. Dir fehlen noch ${price - p.coins}!` } };
       return;
     }
-    const others = this.players.filter((o) => o.id !== p.id);
-    switch (id) {
-      case 'glueck':
-        this.addCoins(p, 6, 'Glitzerregen');
-        break;
-      case 'dornen':
-        this.addCoins(p, -4, 'Dornenwind');
-        break;
-      case 'schatz':
-        this.giveItem(p, this.randomItem(), 'event');
-        break;
-      case 'splitterraub': {
-        // Wie ein Sternenraub: Der Führende verliert einen Splitter, wenn man ihn bezahlen kann
-        const leader = others
-          .filter((o) => o.shards > 0)
-          .sort((a, b) => b.shards - a.shards || b.coins - a.coins)[0];
-        if (leader && p.coins >= SHARD_THEFT_COST) {
-          if (this.shielded(leader, 'Splitterraub')) break;
-          this.addCoins(p, -SHARD_THEFT_COST, 'Splitterräuber');
-          leader.shards--;
-          p.shards++;
-          this.emit({ t: 'shardStolen', from: leader.id, to: p.id, cost: SHARD_THEFT_COST });
-        } else {
-          const rich = others.slice().sort((a, b) => b.coins - a.coins)[0];
-          if (rich && !this.shielded(rich, 'Diebstahl')) this.steal(rich, p, 5, 'Splitterräuber');
-        }
-        break;
+    if ((yield* this.pick({ k: 'crown', p: p.id, price }, 2)) !== 1) return;
+    const tent = s.tents.find((t) => t.node === p.pos);
+    if (tent) {
+      const real = tent.node === this.real;
+      if (!real) {
+        tent.empty = true;
+        yield { ev: { t: 'tent', p: p.id, node: tent.node, real } };
+        yield* this.coins(p, -5, 'Eintritt');
+        return;
       }
-      case 'dieb': {
-        const o = others.length ? this.rng.pick(others) : null;
-        if (o) this.steal(p, o, 5, 'Taschendieb');
-        break;
-      }
-      case 'spende':
-        for (const o of this.players) this.addCoins(o, o.id === p.id ? 4 : 2, 'Spende');
-        break;
-      case 'umverteilung': {
-        const sorted = this.players.slice().sort((a, b) => b.coins - a.coins);
-        const rich = sorted[0] as PlayerState;
-        const poor = sorted[sorted.length - 1] as PlayerState;
-        if (rich.id !== poor.id) this.steal(rich, poor, 3, 'Umverteilung');
-        break;
-      }
-      case 'faltung':
-        s.foldShift++;
-        s.foldPhase = this.effectivePhase();
-        this.emit({ t: 'fold', phase: s.foldPhase, reason: 'event' });
-        break;
-      case 'rueckenwind':
-        p.rollBonus += 3;
-        break;
-      case 'gegenwind':
-        p.rollBonus -= 2;
-        break;
-      case 'ausgleich': {
-        const last = this.players
-          .slice()
-          .sort((a, b) => a.shards - b.shards || a.coins - b.coins)[0] as PlayerState;
-        this.addCoins(last, 5, 'Sternschnuppe');
-        break;
-      }
-      case 'portalblitz': {
-        const portals = this.layout.nodes.filter((n) => n.kind === 'portal' && n.id !== p.position);
-        if (portals.length) {
-          const to = (this.rng.pick(portals) as { id: number }).id;
-          this.emit({ t: 'teleport', player: p.id, from: p.position, to, reason: 'Portalblitz' });
-          p.position = to;
-        } else this.addCoins(p, 3, 'Portalblitz');
-        break;
-      }
-      case 'altarruf':
-        this.relocateAltar();
-        break;
+      yield { ev: { t: 'tent', p: p.id, node: tent.node, real } };
     }
+    p.coins -= price;
+    p.stats.spent += price;
+    p.crowns++;
+    yield { ev: { t: 'crown', p: p.id, d: 1, why: 'gekauft' } };
+    if (b.def.id === 'prismara' && b.nodes[p.pos]!.y > 5) yield* this.coins(p, 10, 'Gipfelbonus');
+    yield* this.placeCrown();
   }
 
-  private shopBuy(id: string, index: number): void {
-    const p = this.player(id);
-    const pd = this.state.pending as Extract<Pending, { kind: 'shop' }>;
-    const item = pd.offers[index] as ItemId;
-    this.addCoins(p, -ITEMS[item].cost, 'Laden');
-    this.giveItem(p, item, 'shop');
-    pd.offers.splice(index, 1);
-    if (pd.offers.length === 0 || p.items.length >= MAX_ITEMS) this.shopLeave(id);
-  }
-
-  private shopLeave(id: string): void {
-    this.state.pending = null;
-    this.state.phase = 'turn';
-    this.finishTurn(id);
-  }
-
-  // ------------------------------------------------------------------ Zug- und Rundenwechsel
-  private finishTurn(id: string): void {
-    const s = this.state;
-    const p = this.player(id);
-    p.mantle = false;
-    s.pending = null;
-    s.phase = 'turn';
-    s.rolled = false;
-    this.openGate = -1;
-    this.emit({ t: 'turnEnd', player: id });
-    s.turnIndex++;
-    if (s.turnIndex >= s.order.length) return this.startMinigame();
-    s.current = s.order[s.turnIndex] as string;
-    this.emit({ t: 'turn', player: s.current });
-  }
-
-  private rollOrder(): void {
-    const ids = this.config.players.map((p) => p.id);
-    const rolls: Record<string, number> = {};
-    for (const id of ids) rolls[id] = this.die();
-    // Gleichstand: Nachwürfeln (deterministisch über den Kern-Zufall)
-    const key: Record<string, number> = {};
-    for (const id of ids) key[id] = (rolls[id] as number) * 1000;
-    const sorted = ids.slice();
-    let guard = 0;
-    for (;;) {
-      sorted.sort((a, b) => (key[b] as number) - (key[a] as number));
-      let tie = false;
-      for (let i = 0; i + 1 < sorted.length; i++) {
-        const a = sorted[i] as string;
-        const b = sorted[i + 1] as string;
-        if (key[a] === key[b]) {
-          tie = true;
-          key[a] = (key[a] as number) + this.die();
-          key[b] = (key[b] as number) + this.die();
-        }
-      }
-      if (!tie || guard++ > 50) break;
+  private *shop(p: PlayerState): Flow {
+    if (p.items.length >= MAX_ITEMS || p.coins < 3) {
+      yield { ev: { t: 'say', who: 'host', text: p.coins < 3 ? 'Ohne Glimmer kein Einkauf. Komm bald wieder!' : 'Deine Tasche ist voll. Benutz erst etwas!' } };
+      return;
     }
-    this.state.order = sorted;
-    this.emit({ t: 'order', order: sorted, rolls });
+    const set = new Set<ItemId>();
+    while (set.size < 4) set.add(this.randomItem());
+    const offers = [...set].map((item) => ({ item, price: ITEMS[item].price })).sort((x, y) => x.price - y.price);
+    const i = yield* this.pick({ k: 'shop', p: p.id, offers }, offers.length, true);
+    const o = offers[i];
+    if (!o || o.price > p.coins) return;
+    p.stats.spent += o.price;
+    yield* this.coins(p, -o.price, 'Laden');
+    yield* this.give(p, o.item, 'gekauft');
   }
 
-  /** Die letzten drei Runden einer Partie ab 6 Runden */
-  finalStretch(): boolean {
-    const s = this.state;
-    return s.rounds >= 6 && s.round > s.rounds - 3;
-  }
-
-  private startRound(first = false): void {
-    const s = this.state;
-    s.foldPhase = this.effectivePhase();
-    s.turnIndex = 0;
-    s.current = s.order[0] as string;
-    s.phase = 'turn';
-    s.rolled = false;
-    this.emit({ t: 'round', round: s.round, foldPhase: s.foldPhase });
-    if (!first && this.layout.foldPhases > 1) this.emit({ t: 'fold', phase: s.foldPhase, reason: 'round' });
-    if (this.finalStretch() && s.round === s.rounds - 2) {
-      // Endspurt: Felder zählen doppelt, der Letzte bekommt Aufholhilfe
-      const last = this.players
-        .slice()
-        .sort((a, b) => a.shards - b.shards || a.coins - b.coins)[0] as PlayerState;
-      this.emit({ t: 'finalStretch', player: last.id });
-      this.addCoins(last, 10, 'Aufholhilfe');
+  private *ghost(p: PlayerState): Flow {
+    const T = this.others(p).filter((o) => o.coins > 0 || o.crowns > 0);
+    if (!T.length) return;
+    const a = yield* this.ask({ k: 'ghost', p: p.id, targets: T.map((o) => o.id), crownCost: GHOST_CROWN });
+    if (!a || a.k !== 'ghost') return;
+    const t = T.find((o) => o.id === a.target);
+    if (!t) return;
+    const crown = a.crown && t.crowns > 0 && p.coins >= GHOST_CROWN;
+    if (!crown && t.coins <= 0) return;
+    if (crown) {
+      p.stats.spent += GHOST_CROWN;
+      yield* this.coins(p, -GHOST_CROWN, 'Flacker');
     }
-    this.emit({ t: 'turn', player: s.current });
+    if (yield* this.shielded(t)) return;
+    if (crown) {
+      t.crowns--;
+      p.crowns++;
+      yield { ev: { t: 'crownSteal', from: t.id, to: p.id, why: 'Flacker' } };
+    } else yield* this.steal(t, p, this.rng.range(5, 14), 'Flacker');
   }
 
-  // ------------------------------------------------------------------ Minispiele
-  private startMinigame(): void {
+  private *station(p: PlayerState): Flow {
+    const b = this.board;
+    const to = b.nodes.filter((n) => n.kind === 'station' && n.id !== p.pos).map((n) => n.id);
+    if (p.coins < 5) return;
+    const i = yield* this.pick({ k: 'station', p: p.id, to, cost: 5 }, to.length, true);
+    if (i < 0) return;
+    p.stats.spent += 5;
+    yield* this.coins(p, -5, 'U-Bahn');
+    yield* this.port(p, to[i]!, 'ubahn');
+  }
+
+  private *showdown(): Flow {
     const s = this.state;
-    const recent = new Set(s.recentMinigames.slice(-6));
-    const pool = MINIGAMES.filter((g) => !recent.has(g.id));
-    const game = this.rng.pick(pool.length ? pool : MINIGAMES);
-    s.recentMinigames.push(game.id);
+    const { id } = s.buddyAt!;
+    yield { ev: { t: 'say', who: 'host', text: `${BUDDIES[id].name} sucht einen Partner! Wer dieses Minispiel gewinnt, bekommt Begleitung.` } };
     const ids = s.order.slice();
-    const team = ids.length === 4 && this.rng.chance(0.4);
-    const shuffled = team ? this.rng.shuffle(ids) : [];
-    const teams = team ? [shuffled.slice(0, 2), shuffled.slice(2)] : [];
-    const seed = this.rng.int(2147483647);
-    const run: MinigameRun = {
-      gameId: game.id,
-      seed,
-      mode: team ? 'team' : 'ffa',
-      teams,
-      ready: {},
-      results: {},
-      stage: 'intro',
-    };
-    ids.forEach((id, i) => {
-      const p = this.player(id);
-      if (p.kind === 'bot') {
-        const skill = BOT_SKILL[p.difficulty];
-        const botSeed = this.rng.int(2147483647);
-        const r = runBot(game, seed, { playerIndex: i, players: ids.length }, skill, botSeed);
-        // Seed und Stärke mitgeben: Clients lassen den Bot damit live mitlaufen (gleiches Ergebnis)
-        run.results[id] = { score: r.score, source: 'bot', bot: { seed: botSeed, skill } };
-      } else {
-        run.results[id] = null;
-        run.ready[id] = false;
-      }
-    });
-    s.minigame = run;
-    s.phase = 'minigame';
-    s.pending = null;
-    this.emit({ t: 'minigameStart', gameId: game.id, mode: run.mode, teams });
-    if (Object.keys(run.ready).length === 0) {
-      run.stage = 'play';
-      this.maybeFinishMinigame();
+    const pl = yield* this.mini('buddy', this.pickMini('ffa'), ids, null, 0);
+    s.buddyAt = null;
+    const win = ids.filter((_, i) => pl[i] === 0);
+    const w = s.players[this.rng.pick(win)]!;
+    w.buddy = { id, turns: 3 };
+    yield { ev: { t: 'buddyGet', p: w.id, id } };
+  }
+
+  // ───── Felder ─────
+  private *land(p: PlayerState): Flow {
+    const s = this.state, b = this.board, r = this.rng;
+    const kind = kindAt(s, b, p.pos);
+    p.color = spaceColor(kind);
+    yield { ev: { t: 'land', p: p.id, node: p.pos, kind } };
+    const trap = s.traps.findIndex((t) => t.node === p.pos && t.owner !== p.id);
+    if (trap >= 0) {
+      const { owner, node } = s.traps.splice(trap, 1)[0]!;
+      yield { ev: { t: 'trap', p: p.id, owner, node } };
+      yield* this.steal(p, s.players[owner]!, 10, 'Falle');
     }
-  }
-
-  private minigameReady(id: string): void {
-    const m = this.state.minigame as MinigameRun;
-    m.ready[id] = true;
-    if (Object.values(m.ready).every(Boolean)) m.stage = 'play';
-  }
-
-  private minigameSubmit(id: string, log: number[]): void {
-    const m = this.state.minigame as MinigameRun;
-    const g = getMiniGame(m.gameId);
-    const idx = this.state.order.indexOf(id);
-    const r = simulate(g, m.seed, { playerIndex: idx, players: this.state.order.length }, log);
-    this.setResult(id, r.score, 'human');
-  }
-
-  private setResult(id: string, score: number, source: 'human' | 'bot' | 'auto'): void {
-    const m = this.state.minigame as MinigameRun;
-    m.results[id] = { score, source };
-    this.emit({ t: 'minigameResult', player: id, score });
-    this.maybeFinishMinigame();
-  }
-
-  private maybeFinishMinigame(): void {
-    const m = this.state.minigame as MinigameRun;
-    if (Object.values(m.results).some((r) => r === null)) return;
-    this.finishMinigame();
-  }
-
-  private finishMinigame(): void {
-    const s = this.state;
-    const m = s.minigame as MinigameRun;
-    const ids = s.order;
-    const score = (id: string): number => (m.results[id] as { score: number }).score;
-    const rewards: Record<string, number> = {};
-    let ranking: string[];
-    let winners: string[];
-    if (m.mode === 'team') {
-      const tscore = m.teams.map((t) => t.reduce((a, id) => a + score(id), 0));
-      const a = tscore[0] as number;
-      const b = tscore[1] as number;
-      m.teams.forEach((t, ti) => {
-        const mine = tscore[ti] as number;
-        const other = tscore[1 - ti] as number;
-        for (const id of t) rewards[id] = mine > other ? 8 : mine === other ? 5 : 2;
-      });
-      winners = a === b ? [] : (m.teams[a > b ? 0 : 1] as string[]);
-      ranking = ids
-        .slice()
-        .sort((x, y) => (rewards[y] as number) - (rewards[x] as number) || score(y) - score(x));
-    } else {
-      ranking = ids.slice().sort((x, y) => score(y) - score(x) || ids.indexOf(x) - ids.indexOf(y));
-      const table = FFA_REWARDS[ids.length] as number[];
-      let i = 0;
-      while (i < ranking.length) {
-        let j = i;
-        while (j + 1 < ranking.length && score(ranking[j + 1] as string) === score(ranking[i] as string)) j++;
-        const share = Math.floor(table.slice(i, j + 1).reduce((x, y) => x + y, 0) / (j - i + 1));
-        for (let k = i; k <= j; k++) rewards[ranking[k] as string] = share;
-        i = j + 1;
+    const mul = s.final ? 2 : 1;
+    switch (kind) {
+      case 'start':
+      case 'blue': yield* this.coins(p, 3 * mul); break;
+      case 'red': p.stats.bad++; yield* this.coins(p, -3 * mul); break;
+      case 'item': yield* this.give(p, this.randomItem(), 'Feld'); break;
+      case 'bank': {
+        const n = s.bank;
+        s.bank = 0;
+        yield* this.coins(p, n || 3, 'Bank geknackt');
+        break;
       }
-      const top = score(ranking[0] as string);
-      winners = ranking.filter((id) => score(id) === top);
+      case 'event': p.stats.events++; yield* this.event(p, b.nodes[p.pos]!.tag ?? ''); break;
+      case 'lucky': yield* this.lucky(p); break;
+      case 'unlucky': p.stats.bad++; yield* this.unlucky(p); break;
+      case 'vs': {
+        const stakes = [5, 7, 10, 15, 20];
+        const i = yield* this.wheel(p, 'Alle gegen alle: Einsatz', stakes.map((x) => `${x} Glimmer`), [3, 3, 3, 2, 1], 'chaos');
+        yield* this.mini('vs', this.pickMini('ffa'), s.order.slice(), null, stakes[i]!);
+        break;
+      }
+      case 'villain': p.stats.bad++; yield* this.villain(p); break;
+      case 'chaos': p.stats.events++; yield* this.chaos(); break;
     }
-    for (const id of ids) this.addCoins(this.player(id), rewards[id] as number, 'Minispiel');
-    for (const id of winners) this.player(id).stats.minigameWins++;
-    const scores: Record<string, number> = {};
-    for (const id of ids) scores[id] = score(id);
-    this.emit({ t: 'minigameDone', ranking, rewards, winners, scores });
-    s.minigame = null;
-    this.endRound();
-  }
-
-  private endRound(): void {
-    const s = this.state;
-    if (s.round >= s.rounds) return this.finale();
-    s.round++;
-    this.startRound();
-  }
-
-  private finale(): void {
-    const s = this.state;
-    const ps = this.players;
-    const bonuses: FinaleBonus[] = [];
-    const best = (f: (p: PlayerState) => number, id: FinaleBonus['id']): void => {
-      const max = Math.max(...ps.map(f));
-      if (max <= 0) return;
-      bonuses.push({ id, players: ps.filter((p) => f(p) === max).map((p) => p.id) });
-    };
-    best((p) => p.stats.minigameWins, 'minigame');
-    best((p) => p.coins, 'coins');
-    best((p) => p.stats.events, 'events');
-    for (const b of bonuses) for (const id of b.players) this.player(id).shards++;
-    const ranking = ps
-      .slice()
-      .sort(
-        (a, b) =>
-          b.shards - a.shards ||
-          b.coins - a.coins ||
-          b.stats.minigameWins - a.stats.minigameWins ||
-          s.order.indexOf(a.id) - s.order.indexOf(b.id),
-      )
-      .map((p) => p.id);
-    s.finale = { bonuses, ranking };
-    s.phase = 'ended';
-    s.pending = null;
-    this.emit({ t: 'finale', bonuses, ranking });
-  }
-
-  // ------------------------------------------------------------------ Hilfen für Zeitlimits, Verbindungsabbrüche und Tests
-  /** Setzt die Verbindung eines Spielers (Anzeige) */
-  setConnected(id: string, connected: boolean): void {
-    this.player(id).connected = connected;
-    this.state.version++;
-  }
-
-  /** Bestätigt für alle noch nicht bereiten Spieler (Zeitüberschreitung der Anleitung) */
-  forceReady(): ApplyResult {
-    if (this.state.phase !== 'minigame' || this.state.minigame?.stage !== 'intro')
-      return { ok: false, error: 'Keine Anleitung offen', events: [] };
-    return this.run(() => {
-      const m = this.state.minigame as MinigameRun;
-      for (const id of Object.keys(m.ready)) m.ready[id] = true;
-      m.stage = 'play';
-    });
-  }
-
-  /** Setzt für alle fehlenden Ergebnisse ein KI-Ergebnis (Zeitüberschreitung/Verbindungsabbruch) */
-  forceResults(): ApplyResult {
-    const m = this.state.minigame;
-    if (this.state.phase !== 'minigame' || !m || m.stage !== 'play')
-      return { ok: false, error: 'Kein Minispiel läuft', events: [] };
-    return this.run(() => {
-      const g = getMiniGame(m.gameId);
-      this.state.order.forEach((id, i) => {
-        if (m.results[id] !== null) return;
-        const r = runBot(
-          g,
-          m.seed,
-          { playerIndex: i, players: this.state.order.length },
-          BOT_SKILL.easy * 0.7,
-          this.rng.int(2147483647),
-        );
-        m.results[id] = { score: r.score, source: 'auto' };
-        this.emit({ t: 'minigameResult', player: id, score: r.score });
-      });
-      this.maybeFinishMinigame();
-    });
-  }
-
-  /** Wählt für einen Spieler eine einfache Standardaktion (Zeitüberschreitung im Zug) */
-  fallbackAction(playerId: string): Action | null {
-    const s = this.state;
-    if (s.phase === 'turn' && s.current === playerId) return { type: 'roll' };
-    const pd = s.pending;
-    if (s.phase === 'decision' && pd && pd.player === playerId) {
-      switch (pd.kind) {
-        case 'branch':
-          return { type: 'chooseBranch', node: pd.options[0] as number };
-        case 'gate':
-          return { type: 'gate', choice: pd.hasKey ? 'key' : pd.canPay ? 'pay' : 'back' };
-        case 'altar':
-          return { type: 'altar', buy: true };
-        case 'shop':
-          return { type: 'shopLeave' };
+    if (s.final && s.players[p.id]!.coins > 0) {
+      const o = this.others(p).filter((x) => x.pos === p.pos && x.coins > 0);
+      if (o.length) {
+        const t = r.pick(o);
+        yield { ev: { t: 'say', who: 'host', text: `Endspurt! ${p.name} und ${t.name} stehen auf demselben Feld – Duell!` } };
+        yield* this.duel(p, t);
       }
     }
-    return null;
+  }
+
+  private *lucky(p: PlayerState): Flow {
+    const i = yield* this.wheel(p, 'Glücksrad', ['+5 Glimmer', '+10 Glimmer', '+20 Glimmer', 'Gegenstand', '4 von jedem', 'Schutzschirm'], [3, 3, 1, 3, 2, 2], 'gut');
+    if (i <= 2) yield* this.coins(p, [5, 10, 20][i]!);
+    else if (i === 3) yield* this.give(p, this.randomItem(), 'Glück');
+    else if (i === 4) for (const o of this.others(p)) yield* this.steal(o, p, 4, 'Glücksrad');
+    else yield* this.give(p, 'schild', 'Glück');
+  }
+  private *unlucky(p: PlayerState): Flow {
+    const i = yield* this.wheel(p, 'Pechrad', ['−5 Glimmer', '−10 Glimmer', '−15 Glimmer', 'Gegenstand weg', '4 an jeden', 'Zurück zum Start'], [3, 3, 1, 2, 2, 2], 'schlecht');
+    if (i <= 2) yield* this.coins(p, -[5, 10, 15][i]!);
+    else if (i === 3) {
+      if (p.items.length) {
+        const [item] = p.items.splice(this.rng.int(p.items.length), 1);
+        yield { ev: { t: 'say', who: 'host', text: `${ITEMS[item!].name} ist futsch!` } };
+      } else yield* this.coins(p, -5);
+    } else if (i === 4) for (const o of this.others(p)) yield* this.steal(p, o, 4, 'Pechrad');
+    else yield* this.port(p, this.board.start, 'zurueck');
+  }
+  private *villain(p: PlayerState): Flow {
+    yield { ev: { t: 'say', who: 'stoer', text: this.rng.pick(['Krrrzzt! Hier sendet Graf Störfunk! Zeit für schlechten Empfang.', 'Bzzzt! Willkommen auf meiner Frequenz. Dein Glück wird abgeschaltet.', 'Rausch, rausch! Mal sehen, was ich dir heute vermiese.']) } };
+    const i = yield* this.wheel(p, 'Störfunk-Rad', ['−10 Glimmer', 'Halbe Glimmer weg', 'Krone weg', 'Alle verlieren 10', 'Gleichmacher', '„Versehentliches“ Geschenk'], [4, 3, p.crowns ? 1.5 : 0.4, 2, 1.2, 1], 'stoer');
+    if (i === 0) yield* this.coins(p, -10, 'Störfunk');
+    else if (i === 1) yield* this.coins(p, -Math.ceil(p.coins / 2), 'Störfunk');
+    else if (i === 2) {
+      if (p.crowns) {
+        p.crowns--;
+        yield { ev: { t: 'crown', p: p.id, d: -1, why: 'Störfunk' } };
+      } else yield* this.coins(p, -20, 'Störfunk');
+    } else if (i === 3) for (const o of this.all) yield* this.coins(o, -10, 'Störfunk');
+    else if (i === 4) {
+      const avg = Math.floor(this.all.reduce((a, o) => a + o.coins, 0) / this.all.length);
+      for (const o of this.all) if (o.coins !== avg) yield* this.coins(o, avg - o.coins, 'Gleichmacher');
+    } else yield* this.coins(p, 20, 'Störfunk');
+  }
+  private *chaos(): Flow {
+    const r = this.rng;
+    const [a, c] = r.shuffle(this.all) as [PlayerState, PlayerState];
+    const what = ['10 Glimmer', '20 Glimmer', 'alle Gegenstände', 'Glimmer tauschen', '1 Krone', 'Kronen tauschen'];
+    let x = r.next() * 12, i = 0;
+    for (const w of [3, 3, 2, 2, 1.5, 0.5]) { if ((x -= w) < 0) break; i++; }
+    i = Math.min(i, 5);
+    yield { ev: { t: 'chaos', from: a.id, what: what[i]!, to: c.id } };
+    if (i <= 1) yield* this.steal(a, c, [10, 20][i]!, 'Chaos');
+    else if (i === 2) {
+      while (a.items.length && c.items.length < MAX_ITEMS) yield* this.give(c, a.items.shift()!, 'Chaos');
+    } else if (i === 3) {
+      const d = c.coins - a.coins;
+      if (d > 0) yield* this.steal(c, a, d, 'Chaos');
+      else yield* this.steal(a, c, -d, 'Chaos');
+    } else if (i === 4 && a.crowns) {
+      a.crowns--;
+      c.crowns++;
+      yield { ev: { t: 'crownSteal', from: a.id, to: c.id, why: 'Chaos' } };
+    } else if (i === 5 && a.crowns !== c.crowns) {
+      const [hi, lo] = a.crowns > c.crowns ? [a, c] : [c, a];
+      [hi.crowns, lo.crowns] = [lo.crowns, hi.crowns];
+      yield { ev: { t: 'crownSteal', from: hi.id, to: lo.id, why: 'Chaos' } };
+    } else yield { ev: { t: 'say', who: 'host', text: 'Da gibt es nichts zu holen!' } };
+  }
+
+  /** Ereignisfelder der sechs Welten */
+  private *event(p: PlayerState, tag: string): Flow {
+    const s = this.state, b = this.board, r = this.rng;
+    const say = (id: string, text: string, nodes?: number[]): Step => ({ ev: nodes ? { t: 'board', id, p: p.id, text, nodes } : { t: 'board', id, p: p.id, text } });
+    const twin = (): number => r.pick(b.nodes.filter((n) => n.tag === tag && n.id !== p.pos)).id;
+    switch (tag) {
+      case 'bienen': {
+        yield say(tag, 'Die Bienen haben dich gern – ab durch die Luft!');
+        const to = r.pick(b.nodes.filter((n) => n.kind === 'blue' && n.id !== p.pos)).id;
+        yield* this.port(p, to, 'bienen');
+        break;
+      }
+      case 'knorr':
+        if (r.chance(0.55)) {
+          yield say('knorrgut', 'Haaatschi! Opa Knorr niest Glimmer für alle!');
+          for (const o of this.all) yield* this.coins(o, o === p ? 10 : 4, 'Knorr');
+        } else {
+          yield say('knorrschlecht', 'Haaatschi! Kastanien prasseln auf die anderen!');
+          for (const o of this.others(p)) yield* this.coins(o, -5, 'Kastanien');
+        }
+        break;
+      case 'boot': yield say(tag, 'Alles einsteigen! Das Funkboot legt ab.'); yield* this.port(p, twin(), 'boot'); break;
+      case 'turm': {
+        const i = r.int(4);
+        yield say('turm' + i, ['Jetzt läuft: „Glimmerregen“ – 5 Glimmer für alle!', 'Jetzt läuft: „Kleb an mir“ – alle anderen würfeln nur 1 bis 3!', 'Jetzt läuft: „Umzugspolka“ – alle tauschen die Plätze!', 'Jetzt läuft: „Bescherung im Sommer“ – Gegenstände für alle!'][i]!);
+        if (i === 0) for (const o of this.all) yield* this.coins(o, 5, 'Radio');
+        else if (i === 1) for (const o of this.others(p)) o.glued = true;
+        else if (i === 2) {
+          const pos = this.all.map((o) => o.pos);
+          const k = r.range(1, 3);
+          for (const [j, o] of this.all.entries()) o.pos = pos[(j + k) % 4]!;
+          for (const o of this.all) yield { ev: { t: 'port', p: o.id, to: o.pos, how: 'polka' } };
+        } else for (const o of this.all) yield* this.give(o, this.randomItem(), 'Radio');
+        break;
+      }
+      case 'glocke': {
+        const hang = [...(b.segs['hang'] ?? []), b.named['G']!, b.named['T']!];
+        yield say(tag, 'Die Glocke läutet … eine Lawine donnert den Steilhang hinunter!', hang);
+        for (const o of this.all)
+          if (hang.includes(o.pos)) {
+            yield* this.port(o, b.start, 'lawine');
+            yield* this.coins(o, -5, 'Lawine');
+          }
+        break;
+      }
+      case 'rodel':
+        yield say(tag, 'Festhalten! Der Schlitten saust ins Tal.');
+        yield* this.port(p, b.named['A']!, 'schlitten');
+        yield* this.coins(p, r.range(4, 10), 'Eisbahn');
+        break;
+      case 'tor': {
+        const to = (platformOf(b, p.pos) + s.g.a) % 4;
+        yield say(tag, 'Sprungtor aktiv – drei, zwei, eins …');
+        yield* this.port(p, b.nodes.find((n) => n.tag === 'tor' && platformOf(b, n.id) === to)!.id, 'tor');
+        break;
+      }
+      case 'konsole': {
+        const lead = s.players[ranking(s).find((x) => x !== p.id)!]!;
+        const pl = platformOf(b, lead.pos), mine = platformOf(b, p.pos);
+        s.g.b = pl >= 0 && pl !== mine ? pl : (mine + 2) % 4;
+        yield say(tag, `Neuer Kurs: Der Meteor fliegt auf Plattform ${s.g.b + 1}!`, this.platform(s.g.b));
+        break;
+      }
+      case 'kasino': {
+        const i = yield* this.wheel(p, 'Glimmerautomat', ['+5', '+10', '+25', 'Verdoppeln (bis 20)', '−5', '−10'], [3, 3, 1, 2, 2, 1.5], 'chaos');
+        yield* this.coins(p, [5, 10, 25, Math.min(20, p.coins), -5, -10][i]!, 'Kasino');
+        break;
+      }
+      case 'rad': yield say(tag, 'Einsteigen bitte! Das Riesenrad dreht sich.'); yield* this.port(p, twin(), 'rad'); break;
+      case 'bahn': {
+        const track = b.segs['bahn'] ?? [];
+        yield say(tag, 'Freie Fahrt! Die Achterbahn rast über die Strecke.', track);
+        const hit = this.others(p).filter((o) => track.includes(o.pos));
+        for (const o of hit) yield* this.steal(o, p, 5, 'Achterbahn');
+        if (!hit.length) yield* this.coins(p, 6, 'Fahrkarten');
+        break;
+      }
+    }
+  }
+
+  // ───── Finale ─────
+  private *ending(): Flow {
+    const s = this.state;
+    if (s.bonus) {
+      const f: Array<[string, string, (p: PlayerState) => number]> = [
+        ['Minispiel-Krone', 'die meisten Minispiele gewonnen', (p) => p.stats.miniWins],
+        ['Wanderkrone', 'am weitesten gelaufen', (p) => p.stats.steps],
+        ['Abenteuerkrone', 'auf den meisten Ereignisfeldern', (p) => p.stats.events],
+        ['Trickkrone', 'die meisten Gegenstände benutzt', (p) => p.stats.items],
+        ['Shoppingkrone', 'am meisten ausgegeben', (p) => p.stats.spent],
+        ['Pechkrone', 'am häufigsten auf Pechfeldern', (p) => p.stats.bad],
+        ['Schatzkrone', 'die meisten Glimmer auf einmal', (p) => p.stats.maxCoins],
+      ];
+      const n = s.rounds >= 15 ? 3 : 2;
+      for (const [name, why, val] of this.rng.shuffle(f.filter((x) => Math.max(...this.all.map(x[2])) > 0)).slice(0, n)) {
+        const max = Math.max(...this.all.map(val));
+        const ids = this.all.filter((p) => val(p) === max).map((p) => p.id);
+        for (const id of ids) s.players[id]!.crowns++;
+        yield { ev: { t: 'bonus', name, why, ids } };
+      }
+    }
+    yield { ev: { t: 'end', rank: ranking(s) } };
   }
 }
