@@ -102,7 +102,11 @@ Aufbereitet mit `tools/make-zotik-houses.mjs`.
 - hs9 t3 (Welt 11): „Tower Fantasy Style with Crystals“ von dexhort – https://sketchfab.com/3d-models/tower-fantasy-style-with-crystals-6709e06c25a646e3abb3ec6dc1d7f42a – CC BY 4.0
 - pl k1 (Sprungplatten aller Welten): „Rock platform“ von manwolf2001 – https://sketchfab.com/3d-models/rock-platform-6f19bb29dd034781a3ff5bbc9045ab27 – CC BY 4.0
 
-## Zotik als animierte Figur (`zf/zotik.glb`)
+## Zotik, neue Figur (`zf/zotik2.glb`)
+
+- Eigene Figur nach dem Master Sheet: Grundform aus dem eigenen Bild mit TRELLIS.2 Turbo (MIT-Lizenz) erzeugt; vereinfacht, Textur neu gebacken, Skelett, Gewichte und Animationen selbst in Blender gebaut (`tools/zotik-rig/1_grundform.py`, `2_rig.py`).
+
+## Zotik als animierte Figur (`zf/zotik.glb`, nur noch mit `?zf1`)
 Aufbereitet mit `tools/make-zotik-fox.mjs` und `tools/zotik-fox-recolor.py` (nach dem Zotik-Master-Sheet umgefärbt: grüne Augen, braune Lederweste, dunkle Hose; verkleinert).
 - „KAI – The Little Fox Warrior (Animated)“ von Realidad Aumentada Empezando Desde Cero – https://sketchfab.com/3d-models/kai-the-little-fox-warrior-animated-aa56e447b578470b8d6b1b9587fd29ac – CC BY 4.0
 

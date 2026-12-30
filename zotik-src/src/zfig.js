@@ -8,7 +8,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { SkeletonUtils } from 'three/examples/jsm/utils/SkeletonUtils.js';
 const skClone = o => SkeletonUtils.clone(o);
 
-const NEW = !/[?&]zf1\b/.test(location.search);   // neues Eigenbau-Modell (tools/zotik-rig), ?zf1 = altes Sketchfab-Modell
+const NEW = !/[?&]zf1\b/.test(location.search);   // neue Figur nach Master Sheet (tools/zotik-rig: TRELLIS.2-Grundform, in Blender geriggt), ?zf1 = altes Sketchfab-Modell
 
 export function createZFig({ T }) {
   let file = null;
@@ -18,7 +18,7 @@ export function createZFig({ T }) {
   /* Fellton aus dem Editor: nur kräftig orange Texel (Fell) werden umgefärbt, Weste, Augen und helles Fell bleiben */
   const FUR = { value: new T.Vector3(1, 1, 1) }, FUR0 = new T.Color(0xff8a22).convertSRGBToLinear(), _c = new T.Color();
   function furTint(o) {
-    const m = o.material = o.material.clone(); if (NEW) { m.onBeforeCompile = sh => { sh.uniforms.uFur = FUR; sh.fragmentShader = 'uniform vec3 uFur;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  { vec3 c = diffuseColor.rgb; float k = smoothstep(.25, .5, c.r - c.b) * step(c.g, c.r * .6) * step(.35, c.r); diffuseColor.rgb = mix(c, min(c * uFur, vec3(1.)), k); }'); }; return; }
+    const m = o.material = o.material.clone(); if (NEW) { m.onBeforeCompile = sh => { sh.uniforms.uFur = FUR; sh.fragmentShader = 'uniform vec3 uFur;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  { vec3 c = diffuseColor.rgb; float k = smoothstep(.25, .5, c.r - c.b) * step(c.g, c.r * .6) * step(.3, c.r); c.g = mix(c.g, c.g * 1.3, k); diffuseColor.rgb = mix(c, min(c * uFur, vec3(1.)), k); }'); }; return; }
     m.onBeforeCompile = sh => { sh.uniforms.uFur = FUR; sh.fragmentShader = 'uniform vec3 uFur;\n' + sh.fragmentShader.replace('#include <map_fragment>',
       '#include <map_fragment>\n  { vec3 c = diffuseColor.rgb; float k = smoothstep(.25, .5, c.r - c.b) * step(c.g, c.r); diffuseColor.rgb = mix(c, min(c * uFur, vec3(1.)), k);'
       /* Master Sheet: Fell leuchtend orange (nicht rot), helle Partien (Brust, Schnauze, Schweifspitze) warmes Cremeweiß statt Blaugrau */
@@ -39,7 +39,7 @@ export function createZFig({ T }) {
       mixer.update(.4); m.updateMatrixWorld(true);
       /* Größe: Fußsohle auf 0, Kopf auf die Gerüsthöhe */
       let lo = 1e9, hi = -1e9; m.traverse(o => { if (o.isBone && !/Ear|Scarf|Tail/.test(o.name)) { o.getWorldPosition(_p); lo = Math.min(lo, _p.y); hi = Math.max(hi, _p.y); } });
-      const k = height / ((hi - lo) * (NEW ? 1.85 : 1.12)); zg.scale.setScalar(k); zg.position.y = -lo * k;
+      const k = height / ((hi - lo) * (NEW ? 1.45 : 1.12)); zg.scale.setScalar(k); zg.position.y = -lo * k;
       f.body.add(zg); zg.updateMatrixWorld(true);
       /* Hüfte mittig über das Gerüst (das Modell steht im Original etwas vor seinem Ursprung) */
       if (bones.Hips) { const hp = f.body.worldToLocal(bones.Hips.getWorldPosition(_p)); zg.position.x -= hp.x; zg.position.z -= hp.z - .02; zg.updateMatrixWorld(true); }
@@ -58,7 +58,12 @@ export function createZFig({ T }) {
         const t = new T.Mesh(new T.TorusGeometry(.17, .07, 8, 20), f.mats.GR); t.rotation.x = Math.PI / 2 - .25; t.castShadow = true; ring.add(t);
         const kn = new T.Mesh(new T.SphereGeometry(.075, 10, 8), f.mats.GR); kn.position.set(.06, -.05, .14); kn.scale.set(1, .85, .8); ring.add(kn);
         ring.position.set(n.x, n.y - .07, n.z + .01); f.body.add(ring); f.body.updateMatrixWorld(true); bones.Neck.attach(ring);
-      } pin(f.handSword, 'LeftHand'); pin(f.backSword, 'Spine2');
+      }
+      /* neue Figur: Schwerter an die Faust bzw. über den Umhang setzen (das alte Gerüst hat andere Maße) */
+      if (NEW && bones.LeftHand && bones.Spine2) { const h = bones.LeftHand.getWorldPosition(new T.Vector3()), e = bones.LeftForeArm.getWorldPosition(new T.Vector3());
+        f.handSword.parent.worldToLocal(h.lerp(e, -.45)); f.handSword.position.copy(h);
+        const c = f.body.worldToLocal(bones.Spine2.getWorldPosition(new T.Vector3())); f.backSword.position.set(c.x - .2, c.y - .2, c.z - .27); f.body.updateMatrixWorld(true); }
+      pin(f.handSword, 'LeftHand'); pin(f.backSword, 'Spine2');
       const Z = { fur: FUR, scOff: !NEW && f.scarf && bones.Neck ? new T.Vector3(-.1, -.02, -.16) : null, zg, mixer, act, bones, MAP, ref, hide, w: 0, wl: 0, spd: 0, on: true };
       f.zf = Z; return Z;
     });
