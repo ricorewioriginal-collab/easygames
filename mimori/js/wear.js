@@ -9,7 +9,7 @@ export function wear(pet, outfit) {
   for (const n of Object.values(outfit || {})) {
     const slot = slotOf(n); if (!slot || !props.has('a' + n)) continue; const m = props.mesh('a' + n), f = FIT[n] || [0, 0, 0]; m.frustumCulled = false; let s = k;
     if (slot === 'head') { m.position.set(f[0], F.top - hp[1] + (f[1] - .05) * k, .02 + f[2] * k); s = k * (f[3] || .98); m.rotation.x = -.05; pet.B.head.add(m); }
-    else if (slot === 'face') { m.position.set(0, F.eye[1] - hp[1], F.eye[2] + F.eyeR * .86); s = F.eye[0] / .305 * .98; pet.B.head.add(m); }
+    else if (slot === 'face') { m.position.set(0, F.eye[1] - hp[1] + .045, F.eye[2] + F.eyeR * .86); s = F.eye[0] / .305 * 1.05; pet.B.head.add(m); }
     else if (slot === 'neck') { m.position.set(0, hp[1] - bp[1] + .10, .02); s = k * (pet.species === 1 ? 1.4 : 1.26); pet.B.body.add(m); }
     else if (slot === 'back') { m.position.set(0, hp[1] - bp[1] + .05, -.10); s = k * (pet.species === 1 ? (n === 29 ? 1.12 : 1.22) : 1.18); pet.B.body.add(m); }
     else { m.position.set(-.06, -.2, .22); pet.B.armR2.add(m); m.rotation.set(.5, 0, .3); s = .9; }
