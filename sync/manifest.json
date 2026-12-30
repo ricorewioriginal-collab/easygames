@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "52eb172b61e6",
- "generated": "2026-12-30T08:10:21+00:00",
- "commit": "3a08c59c7e040930fd9d3f56869085fda6dcddc2",
+ "version": "17dc6fb4d748",
+ "generated": "2026-12-30T08:24:22+00:00",
+ "commit": "023c5f0f4a0d5b5c4913a1e851430de53d0caa42",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -16927,64 +16927,409 @@
    "h": "5373145ea2ef9cfe38f0733ad6dd1a69f5ebc6df84f783c983762e20fcc7f9ed"
   },
   {
+   "p": "fabelkick/assets/fig/affe.glb",
+   "s": 1489568,
+   "h": "f145671a00f4a97d62f813bc4ffdc6563b8c6e29f9884c2d94313534fa3a4c39"
+  },
+  {
+   "p": "fabelkick/assets/fig/anim.bin",
+   "s": 562016,
+   "h": "11e277f1c31f7af2545d20dc46dc1b3d61ff01762f6c6247bc4ce9f882db3a64"
+  },
+  {
+   "p": "fabelkick/assets/fig/anim.json",
+   "s": 4106,
+   "h": "b3c1bec3b2282eeae4561737dd6d868ccc0cdfe021b7a511453114971c99dc59"
+  },
+  {
+   "p": "fabelkick/assets/fig/drache.glb",
+   "s": 1479080,
+   "h": "64434c928fd5bcfa5a6357680605c9ab21a080df654195218b90755a0ec2f278"
+  },
+  {
+   "p": "fabelkick/assets/fig/elf1.glb",
+   "s": 952852,
+   "h": "31fdfd1eebc4a780ed17a2b86d6971b5f45d8ba8f1ba91dd1d7a726603e1d1fa"
+  },
+  {
+   "p": "fabelkick/assets/fig/elf2.glb",
+   "s": 1922768,
+   "h": "64e6fd242cdade97c7a1026082c918817e89e5a01498701e71572a50285ed2df"
+  },
+  {
+   "p": "fabelkick/assets/fig/elf3.glb",
+   "s": 1482500,
+   "h": "c68277051cf3c0ae9b8760cd1864b0cb66d86a2d825e3c3515187cda66df5a18"
+  },
+  {
+   "p": "fabelkick/assets/fig/elf4.glb",
+   "s": 1319684,
+   "h": "25b79e409caabce1739636af914eba8ce8746cd8edeae8c5372f827ca8d7a581"
+  },
+  {
+   "p": "fabelkick/assets/fig/gorilla.glb",
+   "s": 1355652,
+   "h": "74707ba2a6bc65feb036d732c0fb66f1c6fef16aea1c076699d7c2a2f4f03c7d"
+  },
+  {
+   "p": "fabelkick/assets/fig/ork.glb",
+   "s": 1133932,
+   "h": "c60e859e5fa53c0524fc4a27f16d7596849e0dad597d45d53b46d7fbd6a61e67"
+  },
+  {
+   "p": "fabelkick/assets/fig/schiri.glb",
+   "s": 861304,
+   "h": "bb04ddfa9d5a5674b2dd8a81662037d58f4abdf3eb051ce8ea30890c1b3ea823"
+  },
+  {
+   "p": "fabelkick/assets/fig/troll.glb",
+   "s": 1550588,
+   "h": "d5e9e565ede6879f17393ee80eb1a3f99d9f4a7bba50222d57dd0410efd71c4c"
+  },
+  {
+   "p": "fabelkick/assets/fig/yeti.glb",
+   "s": 1624476,
+   "h": "4483a6bef732d3039dd87adf3163aa1acf89aff5edb9b8e0cb5808198e00bd56"
+  },
+  {
+   "p": "fabelkick/assets/fig/zwerg1.glb",
+   "s": 1366984,
+   "h": "0984e9625075f5d8009efa58aa14b09f0771b19221fc91a9e308daac1556b6cb"
+  },
+  {
+   "p": "fabelkick/assets/fig/zwerg2.glb",
+   "s": 1299744,
+   "h": "e2eea501d16fcc2ac8515646e8d8f0b1ee6e53a332706a49657fe517adb3a4e7"
+  },
+  {
+   "p": "fabelkick/assets/fig/zwerg3.glb",
+   "s": 1237692,
+   "h": "9e4889ce8e6aa38bdffe5a9997aa87d85cbc7b8266f8a6751b3b2a04472fa868"
+  },
+  {
+   "p": "fabelkick/assets/schrift/titan-cond.woff2",
+   "s": 21352,
+   "h": "0b281bf2f4179c06ba68f0a427f2341287c41eacc2ce9d534c6f5c513ac633fb"
+  },
+  {
+   "p": "fabelkick/assets/schrift/titan-display.woff2",
+   "s": 22816,
+   "h": "32f1f20a0581659cb453205948c8826a28819723130d3466729597ab06ba1037"
+  },
+  {
+   "p": "fabelkick/assets/schrift/titan-text-bold.woff2",
+   "s": 21724,
+   "h": "65a47caa5183b035bf78d0f93adbe5cea500333410259c54abf2de356740df7e"
+  },
+  {
+   "p": "fabelkick/assets/schrift/titan-text.woff2",
+   "s": 20960,
+   "h": "7c0597b1b0c771139c958982210f05b275993037f0f3ba20d7a9300a0741dc80"
+  },
+  {
+   "p": "fabelkick/assets/ton/aah.mp3",
+   "s": 31491,
+   "h": "8f557caf386f7e66a15228d2765d78e6a6eef496c7330a7eee63281f99b07b82"
+  },
+  {
+   "p": "fabelkick/assets/ton/applaus.mp3",
+   "s": 50560,
+   "h": "59304800f4a8cac5db26977c629b27c0a58740f87c0d6852e71e77d5b2e92d85"
+  },
+  {
+   "p": "fabelkick/assets/ton/bumms.mp3",
+   "s": 5792,
+   "h": "b188ca6ddc03fcccde4fdb8a3c48459441eb11eb7bb8004acc745bc39508b363"
+  },
+  {
+   "p": "fabelkick/assets/ton/feuer.mp3",
+   "s": 9710,
+   "h": "280395266e7f7b7a1716a439636d665829f0c63f174cd2955a93f101d3f303b9"
+  },
+  {
+   "p": "fabelkick/assets/ton/gong.mp3",
+   "s": 28780,
+   "h": "e025f5880a3c41b585df6e8b16c7444ad43e243aadf40b2de4f263bd8a358809"
+  },
+  {
+   "p": "fabelkick/assets/ton/hupe.mp3",
+   "s": 5369,
+   "h": "47e27d05fd08e4572f8d067676f9c72db1ea7f1c13357dbb549c44ecd2f3b149"
+  },
+  {
+   "p": "fabelkick/assets/ton/jubel.mp3",
+   "s": 38706,
+   "h": "6d24a3b090d3606fa7be8aedd9c9754ee0f5572df9a5915bc441f9de2e40ebbd"
+  },
+  {
+   "p": "fabelkick/assets/ton/jubel2.mp3",
+   "s": 17907,
+   "h": "15b44bf08f134bffa3d2aca3c6c8f97a86e67f50ba99e9c671236621f082171c"
+  },
+  {
+   "p": "fabelkick/assets/ton/kanone.mp3",
+   "s": 12584,
+   "h": "201e0b45b794ddb3385716b279fdfb9c0b63fc17d08dc0a69b07508f8fba30a0"
+  },
+  {
+   "p": "fabelkick/assets/ton/menge.mp3",
+   "s": 231692,
+   "h": "352276387be08467616e406a113c07e48040f9afa56e478e218384797ec1057e"
+  },
+  {
+   "p": "fabelkick/assets/ton/mus-lauf.mp3",
+   "s": 768775,
+   "h": "7d073ef8da81b6fafd55e956f4bd2d13cfc37445dd5462fa5f8b3b3a17ccb0b8"
+  },
+  {
+   "p": "fabelkick/assets/ton/mus-menu.mp3",
+   "s": 720867,
+   "h": "1cab8621bbc5d1e422be635f8d7e561c62e95d5c9e280c69efe768052b3d4794"
+  },
+  {
+   "p": "fabelkick/assets/ton/mus-sieg.mp3",
+   "s": 191313,
+   "h": "e356dcba5da056bd79fc70b56f1e56fdcd972071e2ae0579d895f73f3c0bfe6b"
+  },
+  {
+   "p": "fabelkick/assets/ton/oh.mp3",
+   "s": 15818,
+   "h": "f8810505db20abdbd1e4ff1d70eaf4a5ca0aaffc884079fdfbfff22c10e8ba57"
+  },
+  {
+   "p": "fabelkick/assets/ton/pfiff.mp3",
+   "s": 9710,
+   "h": "f5eec17ecb8af40bb5b20072d5e7201aa2d04fc84f510f7555395765d3585ddb"
+  },
+  {
+   "p": "fabelkick/assets/ton/raunen.mp3",
+   "s": 22772,
+   "h": "9daa9e088b32c6eb7f792efb6509fa011026031d9179f5f4cbafaf2784f3664a"
+  },
+  {
+   "p": "fabelkick/assets/ton/regen.mp3",
+   "s": 200763,
+   "h": "3623294b7f7af203800af91d5cf335e2751fe7d75888be46b3cab6cb54159b1e"
+  },
+  {
+   "p": "fabelkick/assets/ton/stoss1.mp3",
+   "s": 3540,
+   "h": "a7918ce892fe5bb2db77552b6bd173e77b35dd3de60e9d69130d9da4cdfe4116"
+  },
+  {
+   "p": "fabelkick/assets/ton/stoss2.mp3",
+   "s": 4846,
+   "h": "3259075c36248a731954e4f42564661f949894cfd3ccf9b827a23555c369234a"
+  },
+  {
+   "p": "fabelkick/assets/ton/trommel.mp3",
+   "s": 11800,
+   "h": "793a16177679d23bf686ce3249a5f2584b515b39cd3a51fa9ca33e94eeafd879"
+  },
+  {
+   "p": "fabelkick/assets/ton/wind.mp3",
+   "s": 168789,
+   "h": "e49eb1849a1b11472db7a7d131436895fc82c2efee9c9726965fb0fd4d975da5"
+  },
+  {
+   "p": "fabelkick/assets/ton/wusch.mp3",
+   "s": 5270,
+   "h": "136c901885ae6d3ccd4cd83e3f44fdf5905650ccae576b0e1c7f283f1e3d52ce"
+  },
+  {
+   "p": "fabelkick/assets/welt/abend.hdr",
+   "s": 1173154,
+   "h": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34"
+  },
+  {
+   "p": "fabelkick/assets/welt/asphalt.webp",
+   "s": 398310,
+   "h": "5bd09e23b913b6a9d9bcdcb4da5891d451ad620ab9777921c7a00b88725c0d5d"
+  },
+  {
+   "p": "fabelkick/assets/welt/asphalt_n.webp",
+   "s": 56080,
+   "h": "5e974154ae6e518747a02e6b52f1e4cfe15e20d249a0a6ffc364efee80a30f5a"
+  },
+  {
+   "p": "fabelkick/assets/welt/beton.webp",
+   "s": 19260,
+   "h": "88bc95677b405f9f1bac05114a35deb60c4f0365bea567fcb4eb21a8910b9563"
+  },
+  {
+   "p": "fabelkick/assets/welt/fels.webp",
+   "s": 300500,
+   "h": "c23796090b41a1668ac1776ba445f12e9ce8c79089089b6447445142f24dfe0b"
+  },
+  {
+   "p": "fabelkick/assets/welt/fels_n.webp",
+   "s": 44578,
+   "h": "ba0a7b8aba26747076885b61bfc51a731f54880e4023f8a0124c12c351e0bb13"
+  },
+  {
+   "p": "fabelkick/assets/welt/haus1.webp",
+   "s": 149880,
+   "h": "e1c34281f129c702d5765a2931d9ef82673711a6c391ef0f276c892c4cae2411"
+  },
+  {
+   "p": "fabelkick/assets/welt/haus1_e.webp",
+   "s": 4384,
+   "h": "d1a83747f34187d42721604d300a31dc273dc604769cff958982532357035961"
+  },
+  {
+   "p": "fabelkick/assets/welt/haus2.webp",
+   "s": 166420,
+   "h": "be610993ea472063513bb8b822a2031f72e65b0498283efe3495d69eda4f852f"
+  },
+  {
+   "p": "fabelkick/assets/welt/haus2_e.webp",
+   "s": 4590,
+   "h": "29681190f9a0becc8cad8743167bec44d34ebab61c90c3c63189ef0a9146e634"
+  },
+  {
+   "p": "fabelkick/assets/welt/nacht.hdr",
+   "s": 1393622,
+   "h": "2b94f1046750f91616b1442236edd233142608c8452f76b4c427a4c2901b352b"
+  },
+  {
+   "p": "fabelkick/assets/welt/rasen.webp",
+   "s": 205562,
+   "h": "7bd61dc608da3c3e5069a59559fef6d53a68540bca01550c438af40f34a0f745"
+  },
+  {
+   "p": "fabelkick/assets/welt/rasen_n.webp",
+   "s": 89908,
+   "h": "9e0a99b66cc4e11177623373d40b83137f59faf588d24b38fb2c413583be8fbc"
+  },
+  {
+   "p": "fabelkick/assets/welt/rinde.webp",
+   "s": 9078,
+   "h": "04bb885d36dae9479e1e51fb7fa47d5bb6a16a744c634253ef40e6a0c13a961f"
+  },
+  {
+   "p": "fabelkick/assets/welt/tag.hdr",
+   "s": 1435119,
+   "h": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+  },
+  {
+   "p": "fabelkick/assets/welt/wedel.webp",
+   "s": 24628,
+   "h": "1843c9c040fdbf08bc5e0431be0d639a1e416565a12fdd5184d0093db1a44060"
+  },
+  {
+   "p": "fabelkick/assets/welt/ziegel.webp",
+   "s": 88280,
+   "h": "fbeeece04a68acae7dec2b490631df05e577ef910a5a983e3cf5149ee858dd14"
+  },
+  {
+   "p": "fabelkick/assets/welt/ziegel_n.webp",
+   "s": 64270,
+   "h": "33156e547665595dbc2c986aa49c4b5aba9684619d214cb029341dbf7bc7fd4d"
+  },
+  {
    "p": "fabelkick/card.jpg",
-   "s": 42235,
-   "h": "0fe3d9476b065c622ac1c8af1a084c5501eb2b01ceadc82615b27e9e43227f6b"
+   "s": 144022,
+   "h": "cc4531d7372a0773cf00f257b2bfa55261de345d54ffe4c007fca9fedb969695"
   },
   {
    "p": "fabelkick/index.html",
-   "s": 15465,
-   "h": "3e4b628b0143369a3fb566368e013fd30ad0d82acbeaa3f5386310addee3628e"
+   "s": 11575,
+   "h": "65b01d8d4aaea53262b5521bedae907b5a418e9e6a6f5975d5513a6d4ad2e973"
   },
   {
    "p": "fabelkick/js/audio.js",
-   "s": 6837,
-   "h": "47f3924393270ccc08727d4b0ff562b1fa3ded0f7ee7bd22d986ea062b7bcec8"
+   "s": 11332,
+   "h": "b0a32bdfbc4d80b8c4ab5bdbf38e21e99f5e8baf6d596b016790803f6a3e1e21"
+  },
+  {
+   "p": "fabelkick/js/bewegung.js",
+   "s": 7223,
+   "h": "e1f8c6156319d70019d624c2e293e3c60aad5d429205cc95115faa65eb539e03"
   },
   {
    "p": "fabelkick/js/data.js",
-   "s": 8632,
-   "h": "0fd02f1c58d640a4c0940e103f9ac6994c449a818f784e846849ad8fbcf89b82"
+   "s": 11130,
+   "h": "b32030e20e1fee86f0a3266cdfd3095e66f1257931e0a2fd4c18c2a258616828"
+  },
+  {
+   "p": "fabelkick/js/figur.js",
+   "s": 11458,
+   "h": "e59ba98ce3bf7c2317aa3d795455b5d9e598c3f2470d139456dfed11fbffbbed"
   },
   {
    "p": "fabelkick/js/input.js",
-   "s": 9907,
-   "h": "845a4ba68593c8e41ba82d535cec80a8f05697af6c0563ff6e60404959ad57b6"
+   "s": 9998,
+   "h": "ddd7e6a8adea5fdaefae86ca51c2a4106945d78f5feac33f44f9e0676a242174"
   },
   {
-   "p": "fabelkick/js/match.js",
-   "s": 78916,
-   "h": "dd531cfccbcfb5835cbe9622f9382758453a6e81425a17fd18c6da0411b8cd00"
+   "p": "fabelkick/js/main.js",
+   "s": 43013,
+   "h": "0a8ea9162c20d2435e169529f540e2d244cd72e3063a9aab09bfd2faf3b092dc"
   },
   {
-   "p": "fabelkick/js/ui.js",
-   "s": 33978,
-   "h": "2dafd707304c3283125545df9f07f6baac5b251259aa786f8658b5562baeaf2e"
+   "p": "fabelkick/js/regie.js",
+   "s": 49566,
+   "h": "47f0e26661001150073d04f41a8e5cbcfd46622b3ab7ac229847942095661004"
   },
   {
-   "p": "fabelkick/js/world.js",
-   "s": 40505,
-   "h": "8803a63127fa067fc49a3f34cd5ae874317c8c709cb47c9f479b64fa66cf210b"
+   "p": "fabelkick/js/spiel.js",
+   "s": 87896,
+   "h": "8804ce4fe5f5a37ed4eee4d6af2c009041c7697548a3ea21cc256792e71d4db8"
+  },
+  {
+   "p": "fabelkick/js/welt.js",
+   "s": 60493,
+   "h": "f6ee6bfa09f52155d4ae2d0626b70d3c277e7dc9afd647d695b8146da4553f89"
   },
   {
    "p": "fabelkick/logo.svg",
    "s": 1709,
-   "h": "567bd13954d555df034b3a627baaf98473440bf652b600df93fff560d6b29fef"
+   "h": "34758f96aa5f903c35591569ecdbd25d4c07042256245edc670c0536c6996092"
   },
   {
    "p": "fabelkick/manifest.webmanifest",
    "s": 776,
-   "h": "8793b84e6abd08955481f8b7301d0af38d2322db2fd53a74b27485dff300bc9b"
+   "h": "0b64bc208b3f2a29477eaabcc7103ad94694cbf84f6f27113307dad1692e342a"
   },
   {
    "p": "fabelkick/style.css",
-   "s": 22792,
-   "h": "f339dc1977a51816ef9e63783dd6896429da992467baaa378537f320e2174893"
+   "s": 21073,
+   "h": "2ce2c4161b4c59ee0f0738e94ae77e61c7e5f65bda8c7dc9283364bbe2ab9138"
   },
   {
    "p": "fabelkick/sw.js",
    "s": 2001,
    "h": "49454e3965a67ab1a8aa4e0503b3071b557068ccef705151a7860b8c32a5b4b1"
+  },
+  {
+   "p": "fabelkick/vendor/BufferGeometryUtils.js",
+   "s": 35539,
+   "h": "fda7e946b8e0b5ab39b779206589e7a1079a22eb24efb89d7223e03fdfb1f751"
+  },
+  {
+   "p": "fabelkick/vendor/GLTFLoader.js",
+   "s": 114732,
+   "h": "adbbafe8ce40416525b6be0ee5cac0d3782482bcf0122c8ca8ec1ffa77d3440b"
+  },
+  {
+   "p": "fabelkick/vendor/HDRLoader.js",
+   "s": 12456,
+   "h": "d7053cfc4019f520335ae07e0fe82b4ef5a66b6766e8b253d066616184995e89"
+  },
+  {
+   "p": "fabelkick/vendor/RGBELoader.js",
+   "s": 268,
+   "h": "6c08f9c441040a61a188ad7711078da4df48f8c5ac3b3725dd6f10ac9ff81162"
+  },
+  {
+   "p": "fabelkick/vendor/three.core.min.js",
+   "s": 381124,
+   "h": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de"
+  },
+  {
+   "p": "fabelkick/vendor/three.module.min.js",
+   "s": 338908,
+   "h": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
   },
   {
    "p": "fall-akte/card.jpg",
@@ -18108,8 +18453,8 @@
   },
   {
    "p": "games.js",
-   "s": 55746,
-   "h": "3520920cab830e03c1e8c57822f866d589c10928b23f8eb0d7c3ab885dbaee3a"
+   "s": 55837,
+   "h": "aea7266ec4f4abf72a2df93d623ebe0be38c632d1e08f1998ee41864e99b1c62"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18188,8 +18533,8 @@
   },
   {
    "p": "guides.js",
-   "s": 167560,
-   "h": "7cfc2de7eeb3585b16dfc463d61fbe42c74d0f7491af96666cd7dbf6c825569a"
+   "s": 166216,
+   "h": "c851bf9b569a00b4b8f74a4d5b229789e02cb106f0693fd0b5d63f1e67c1441b"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18363,8 +18708,8 @@
   },
   {
    "p": "guides/fabelkick.json",
-   "s": 17054,
-   "h": "74741491ab044e47ded7df76492b95ad8a764ad63e0f376ee4318ca44b4fdd25"
+   "s": 7898,
+   "h": "5638b1823badeb4e15578667d8aec7159e7851f77a19b2f4170c4a6af8180123"
   },
   {
    "p": "guides/fall-akte.json",
@@ -18463,8 +18808,8 @@
   },
   {
    "p": "guides/pestwacht.json",
-   "s": 42047,
-   "h": "50db96fabdda2da78efcc9fda1a65cec52d930de501fc3d077cd646b81132dba"
+   "s": 52784,
+   "h": "027149f798433291b4c2759f2f28c9155df291dcdb7a56677cc682e8c54d8d40"
   },
   {
    "p": "guides/pride-city.json",
@@ -20377,19 +20722,779 @@
    "h": "d2f0afe0ab74f773850c4d9e5c87068205a06132c5993891a55a2acb059bb29d"
   },
   {
+   "p": "pestwacht/bilder/alter-g.webp",
+   "s": 10404,
+   "h": "729ae80c6e167cc3079964cddf60b1287909b49c2de8245b7de47d8f4321fb0e"
+  },
+  {
+   "p": "pestwacht/bilder/alter.webp",
+   "s": 4432,
+   "h": "938b128b73ab2b42f83a30b1d70808abdcdce87cb63b670e9c5f08d40bf58471"
+  },
+  {
+   "p": "pestwacht/bilder/anselm-g.webp",
+   "s": 13476,
+   "h": "5c1ede95bdbc38f2bc75fa56015f98fcf07cd99e14caedc285c96d062e54ccf0"
+  },
+  {
+   "p": "pestwacht/bilder/anselm.webp",
+   "s": 5614,
+   "h": "209b0d9debedf275c689404859b8391100cd126bc506a849bb229a30f85ddfb8"
+  },
+  {
+   "p": "pestwacht/bilder/arnhild-g.webp",
+   "s": 10788,
+   "h": "73c3dd69a521269565df4c5d3440c45783d00778d2d69f4630d7ffa15b8aeca2"
+  },
+  {
+   "p": "pestwacht/bilder/arnhild.webp",
+   "s": 4154,
+   "h": "a63948eee408f6ddd19fefd3d608cd1f45c647f4ccd40c4808ad20d6999d7c99"
+  },
+  {
+   "p": "pestwacht/bilder/b-akademie.webp",
+   "s": 8898,
+   "h": "1374df7bac6a830935a7c4cafa2a92a6847ac7a96c9d558cbbcbfdcbbdde1bf1"
+  },
+  {
+   "p": "pestwacht/bilder/b-apotheke.webp",
+   "s": 9644,
+   "h": "e0b431ed4cc1aedd50b22e2f29eb016a9d6866495c4f41f8308c301e2c7068c3"
+  },
+  {
+   "p": "pestwacht/bilder/b-brunnen.webp",
+   "s": 7484,
+   "h": "792e0287ddaf4af198caafbf3012c2cb61f9fcb7debe6f60dd926b9e4bc55459"
+  },
+  {
+   "p": "pestwacht/bilder/b-diplomatie.webp",
+   "s": 7592,
+   "h": "68b576a76d1b1cc9c132ddaa17b1a3fcb96a1c8d267c7f3ace5ab9df8f7b6111"
+  },
+  {
+   "p": "pestwacht/bilder/b-farm.webp",
+   "s": 9136,
+   "h": "1b66ae42b1a1f8586d987f44eeb96462943589ffa964f5cf66a2fa2e80985b01"
+  },
+  {
+   "p": "pestwacht/bilder/b-garten.webp",
+   "s": 5266,
+   "h": "6b3bb288d937a796e3081723b7f67bac7896df7e5687e024cd91aeed72ffa1e2"
+  },
+  {
+   "p": "pestwacht/bilder/b-gedenk.webp",
+   "s": 7502,
+   "h": "065c19f4c7d318275f80b9c56075b620d29af01a7eaa17cba2ec7452d9c87b4f"
+  },
+  {
+   "p": "pestwacht/bilder/b-handel.webp",
+   "s": 8372,
+   "h": "11b934c3d726fffca8196fd19c2ecb073ca0ce8479334874d19b8f2e8a776a17"
+  },
+  {
+   "p": "pestwacht/bilder/b-haus.webp",
+   "s": 10668,
+   "h": "6aeaf16f4f5a0562c3ca7cf5d13c530dbbcb5396355faff56646ae2b5194ba0f"
+  },
+  {
+   "p": "pestwacht/bilder/b-heilstube.webp",
+   "s": 10396,
+   "h": "ee532e5d9f5a78098ff76315fcd6deba156985ddaa231c8482eebf9833c2840b"
+  },
+  {
+   "p": "pestwacht/bilder/b-heldengilde.webp",
+   "s": 8480,
+   "h": "fd6914889a32c1f6cb460c9b30ff4aa9114dc108818b8a089b2164237f97fcae"
+  },
+  {
+   "p": "pestwacht/bilder/b-hq.webp",
+   "s": 7426,
+   "h": "6eb3f19deada473203a5209b0e442a0ce4c988a0e0fe89fbfefeb652de87d2ae"
+  },
+  {
+   "p": "pestwacht/bilder/b-kaserne.webp",
+   "s": 6618,
+   "h": "85e74e988e6a71633669d25259dfd981402c79bc9e678b707265cd93b5385135"
+  },
+  {
+   "p": "pestwacht/bilder/b-kommando.webp",
+   "s": 5868,
+   "h": "883b38eb48161aec031644f50d0e5bc67480cb62bf72215277919e5458668c12"
+  },
+  {
+   "p": "pestwacht/bilder/b-kraeuter.webp",
+   "s": 7858,
+   "h": "75a896427d0dadc6818684e2962465cf40cf984fb1f7b409018b78c1b5286fac"
+  },
+  {
+   "p": "pestwacht/bilder/b-kundschafter.webp",
+   "s": 7480,
+   "h": "a39a018362bb6b0be266252c7fd84da06d77408376f4362622778a554d1f58cf"
+  },
+  {
+   "p": "pestwacht/bilder/b-lager.webp",
+   "s": 9106,
+   "h": "cc24e54ebd72220346c293d38d940744030145837d9fce80a2b595bf2661803f"
+  },
+  {
+   "p": "pestwacht/bilder/b-laterne.webp",
+   "s": 2398,
+   "h": "cf2c4888ad9994eb11ba1e74137ae569a1f3bcac48072aece8a44cdefeeb5498"
+  },
+  {
+   "p": "pestwacht/bilder/b-lazarett.webp",
+   "s": 7404,
+   "h": "1043625df88b9454cb688223759b5625c3ec747ff28beb965e2c119682439ced"
+  },
+  {
+   "p": "pestwacht/bilder/b-markt.webp",
+   "s": 5314,
+   "h": "9fc28d97dd64a5a4a13ed2d15efc9dfb96814a89056d9a87a928c12e459cf95a"
+  },
+  {
+   "p": "pestwacht/bilder/b-mauer.webp",
+   "s": 5376,
+   "h": "1d9441e4121bded173da10c1c11db1bc3777ecdc009055f668dc0e695f8aaa2c"
+  },
+  {
+   "p": "pestwacht/bilder/b-mine.webp",
+   "s": 6256,
+   "h": "b8cebc50d93359ddcaee13e790c44535bbbbaeb1830947749a23f777bcc1233b"
+  },
+  {
+   "p": "pestwacht/bilder/b-quarantaene.webp",
+   "s": 11136,
+   "h": "d9c3ee101dc3d3a43a5c69a6a96f5ef93c31dc7ebe22f9633b756aee11edc00c"
+  },
+  {
+   "p": "pestwacht/bilder/b-saege.webp",
+   "s": 8592,
+   "h": "3a54915a7063826cf717ed1ca64adad93d1488037288841e0092e5b6aea5ccc9"
+  },
+  {
+   "p": "pestwacht/bilder/b-schiessplatz.webp",
+   "s": 6718,
+   "h": "aedec75a479dfb4ec11d1829681cd824a22c2f5e327282a095458c477cfd348e"
+  },
+  {
+   "p": "pestwacht/bilder/b-schmiede.webp",
+   "s": 8856,
+   "h": "aba16e66c3bf577fe0b8566e89f44ca593a86dca6b866b9f6aa7db385aceb01f"
+  },
+  {
+   "p": "pestwacht/bilder/b-stall.webp",
+   "s": 7690,
+   "h": "07b92b5d25fd05428b1c8a04f7e55ebbe0128f4e92e70a91e34bceeb4fd5fffb"
+  },
+  {
+   "p": "pestwacht/bilder/b-statue.webp",
+   "s": 4918,
+   "h": "e72c0809093ee37ff161ae2eb310fd1c3adf7a073ed6fd502e3de78befb3a182"
+  },
+  {
+   "p": "pestwacht/bilder/b-steinbruch.webp",
+   "s": 5588,
+   "h": "4bcd2429ebd294cbb0047d0efe382f777809c18ce3ab6a3478572a750b040de0"
+  },
+  {
+   "p": "pestwacht/bilder/b-turm_balliste.webp",
+   "s": 4300,
+   "h": "3f21826b51943b1abad7b6cdf7bda6f3f30ac42591d2e20bd1ce0e8c9711ac54"
+  },
+  {
+   "p": "pestwacht/bilder/b-turm_feuer.webp",
+   "s": 4724,
+   "h": "c10b43a9e35804edc48c69b33afbfeb0c0fb9aebb94a65f24ccfe405d50a0f97"
+  },
+  {
+   "p": "pestwacht/bilder/b-turm_pfeil.webp",
+   "s": 4072,
+   "h": "bbc74dc23106d0423a8d46b7b9ebfb869a8540d1af687e1ce43546831ca88098"
+  },
+  {
+   "p": "pestwacht/bilder/b-turm_rauch.webp",
+   "s": 4378,
+   "h": "07ff62f57fadfb35c9d615c0085512c40cbb12cc50a4e599b5bf8fb50142062b"
+  },
+  {
+   "p": "pestwacht/bilder/bo-g.webp",
+   "s": 16936,
+   "h": "05961ffc98e45926f7b85a00efe6c8520539878f074e33ad7ba5b99a4aa50602"
+  },
+  {
+   "p": "pestwacht/bilder/bo.webp",
+   "s": 5920,
+   "h": "e0a7767e275560f281659c4aeb181d80fdb8a662bd0db7f875673b1e0a54b21a"
+  },
+  {
+   "p": "pestwacht/bilder/brand-g.webp",
+   "s": 13970,
+   "h": "1d26d2204ee15a493fc54e67eb6047cb8191e656d65c8817964d882912601d15"
+  },
+  {
+   "p": "pestwacht/bilder/brand.webp",
+   "s": 4988,
+   "h": "07a9e439cc6a78e4cc1ed9b43fa1f6426b8f10eeffa9934bd3aa9261179a83ee"
+  },
+  {
+   "p": "pestwacht/bilder/dorle-g.webp",
+   "s": 10768,
+   "h": "bbc3ba6de0857f317c17140e9e7e42952fb1b4bce698139cd4148be83ecb339a"
+  },
+  {
+   "p": "pestwacht/bilder/dorle.webp",
+   "s": 4080,
+   "h": "6eb379ef2a454cc0cdce5b9b5ef440ae6a5c491c1addc4d0986a41400b9c47cd"
+  },
+  {
+   "p": "pestwacht/bilder/edda-g.webp",
+   "s": 12564,
+   "h": "bd0ec1ee1dace627daba8b6607ac72606d4623cd06e18cded10338a1849b80e6"
+  },
+  {
+   "p": "pestwacht/bilder/edda.webp",
+   "s": 5158,
+   "h": "2bfab05a666c1b31f191250eb57f310a6c575475e604832799c159204748b64a"
+  },
+  {
+   "p": "pestwacht/bilder/elke-g.webp",
+   "s": 12940,
+   "h": "25562af559a3fe9b1cf56f69349096f54e11462d04d3d9fc1d70bceb34423cdb"
+  },
+  {
+   "p": "pestwacht/bilder/elke.webp",
+   "s": 4788,
+   "h": "1f4fb5417f5af222ee2aee71ab6ffdcda8957fbae9c4f1e95e03bfde48721192"
+  },
+  {
+   "p": "pestwacht/bilder/fahler-g.webp",
+   "s": 12128,
+   "h": "7a91bf0fb43baef091db054aa6f22d88bd67c3cde94b6b1b11c3e28122a51d04"
+  },
+  {
+   "p": "pestwacht/bilder/fahler.webp",
+   "s": 5578,
+   "h": "0c3e596b51adc5dda058a03b387a4d9da0939a3f6bfb4c0afa5c860c97091aa3"
+  },
+  {
+   "p": "pestwacht/bilder/falk-g.webp",
+   "s": 13822,
+   "h": "a0c65b839c359416b1904f31e408c332fd6ef4b49ea63ad5527eec5cb126ea06"
+  },
+  {
+   "p": "pestwacht/bilder/falk.webp",
+   "s": 6526,
+   "h": "2967907b8d435692babf3881ca1cb355a0431a1d479612aefe2ca2b8bfba80ab"
+  },
+  {
+   "p": "pestwacht/bilder/fluegler.webp",
+   "s": 2336,
+   "h": "46cd5ef76299be6fde7767c75c916c732b66a0e01e44ebdcb20ce114f6046f8d"
+  },
+  {
+   "p": "pestwacht/bilder/frau-g.webp",
+   "s": 9472,
+   "h": "d72276d5cf105df7d81d7b345a11e2008d153061bf96872329fec220c16ececf"
+  },
+  {
+   "p": "pestwacht/bilder/frau.webp",
+   "s": 3350,
+   "h": "cc66d505d1469d9e2789b51b94203cff9da051ea10d3a440a9e27c3efa2a4a07"
+  },
+  {
+   "p": "pestwacht/bilder/heilerin-g.webp",
+   "s": 10070,
+   "h": "eb52e0f8c05446806eec5e060cbedef87afe312162c961adc5fc0430f0bf001f"
+  },
+  {
+   "p": "pestwacht/bilder/heilerin.webp",
+   "s": 4222,
+   "h": "fe4f9360fc6fb870633a3549ea67f75047491fbdd350674f276bb7a504262cb2"
+  },
+  {
+   "p": "pestwacht/bilder/hetzer.webp",
+   "s": 4740,
+   "h": "dfe21639f00b198d391b13391371c0ae16d445c93045515516a5aa8e484f3f0b"
+  },
+  {
+   "p": "pestwacht/bilder/hildrun-g.webp",
+   "s": 12390,
+   "h": "76efd3cb5e1dd165590e094a644e5abd671517fac5171d10a482466ce336221b"
+  },
+  {
+   "p": "pestwacht/bilder/hildrun.webp",
+   "s": 4596,
+   "h": "ef0ac9d75b8c3761230ded8dcc76bf6e28017452617e406995de7918af7463e4"
+  },
+  {
+   "p": "pestwacht/bilder/hueter-g.webp",
+   "s": 13376,
+   "h": "0ca80dd7221faaae809213559a0621d9c2f9f0b5358218a9615e8b80eb598d6e"
+  },
+  {
+   "p": "pestwacht/bilder/hueter.webp",
+   "s": 5414,
+   "h": "bdaf35a2e110f3a4248311249eb4975e57e3f7e059a7c2dc01a229fcc3239652"
+  },
+  {
+   "p": "pestwacht/bilder/jaeger-g.webp",
+   "s": 10696,
+   "h": "e2a6315277bd94653b6ff97eb67dcefe9841380f65579037144a2ad6cefc38f8"
+  },
+  {
+   "p": "pestwacht/bilder/jaeger.webp",
+   "s": 4470,
+   "h": "c9ff111cb7ee2efe12697695eeff8aaeb98e9a063e99469dc53b840544e8d3fc"
+  },
+  {
+   "p": "pestwacht/bilder/jorin-g.webp",
+   "s": 12050,
+   "h": "65c3a781f3424baa2b6069c63683bb631b2ece5d82bece810616399cc523da0d"
+  },
+  {
+   "p": "pestwacht/bilder/jorin.webp",
+   "s": 4694,
+   "h": "3f533878eae51b1858e947809d2a228229cf67d51af2e0c528ec1b350d066f30"
+  },
+  {
+   "p": "pestwacht/bilder/kasimir-g.webp",
+   "s": 11996,
+   "h": "bf7e2e09ca44f64a937ef5de0abbee0377ef0843bfff3d59d13fd1d0bd0b1a56"
+  },
+  {
+   "p": "pestwacht/bilder/kasimir.webp",
+   "s": 5910,
+   "h": "c49f3a4fdff92dd455be123c8f10dae34e83562706c053114b5bde0969e740f8"
+  },
+  {
+   "p": "pestwacht/bilder/koloss.webp",
+   "s": 5018,
+   "h": "190b6c5f5954691a6ed0fe27918997fa5350129c32b7d82666637a32beecae87"
+  },
+  {
+   "p": "pestwacht/bilder/korbin-g.webp",
+   "s": 12398,
+   "h": "d9e6c97c1a1261dade75ca2b7ce1736cfd6429e2cc9d7c7e70b6bcaf9ccbaf28"
+  },
+  {
+   "p": "pestwacht/bilder/korbin.webp",
+   "s": 4990,
+   "h": "62b8b5632e9fbe34bc7fdd585270cceec3a94eab6d181ebb96681a44c2cd7de7"
+  },
+  {
+   "p": "pestwacht/bilder/krank-g.webp",
+   "s": 11464,
+   "h": "5ae96dae6f3a804305bd3c584e94d97090c474621cf66f0c3e5a6ebcd1a32ea3"
+  },
+  {
+   "p": "pestwacht/bilder/krank.webp",
+   "s": 4290,
+   "h": "97d259a85cc88a0b483d5ab60552ae61e35453f4229174d7f1083d080c874594"
+  },
+  {
+   "p": "pestwacht/bilder/kriecher.webp",
+   "s": 6722,
+   "h": "88962815a3073dad009de50f92a5fe0b5f3bc9f90ddbd5e8190ee2d301aa0da0"
+  },
+  {
+   "p": "pestwacht/bilder/lene-g.webp",
+   "s": 12018,
+   "h": "3a407503c29f9fbb5e685d0d4d718acc7d87e0f7e7e8ee6d46957e771f209c3e"
+  },
+  {
+   "p": "pestwacht/bilder/lene.webp",
+   "s": 4922,
+   "h": "b883159b68aa9998b3cc183380d98a5dbf4af4ffdd74f24de108c4f6e4ae27ca"
+  },
+  {
+   "p": "pestwacht/bilder/magd-g.webp",
+   "s": 9646,
+   "h": "389fc48c47703f108693cbc441ce6be2cf86ac427e8251c34593d290ebd41d4a"
+  },
+  {
+   "p": "pestwacht/bilder/magd.webp",
+   "s": 3858,
+   "h": "11fc721c780044f8ffa3e00490a857de2f5512c6b984ff585270288a988b1ab9"
+  },
+  {
+   "p": "pestwacht/bilder/mann-g.webp",
+   "s": 10662,
+   "h": "7d21fdee8889860fd62a45b704503f828016f77e1b60e73abb8d1085895cdba9"
+  },
+  {
+   "p": "pestwacht/bilder/mann.webp",
+   "s": 4384,
+   "h": "944bc31b358568574eb324d6b781c9d19815ab5e15fad89411b2d3b7940e8822"
+  },
+  {
+   "p": "pestwacht/bilder/mira-g.webp",
+   "s": 10286,
+   "h": "4e14194a59452784ba27cbf1cf43e4145df31c802bb1e0c4f5be831bef12a574"
+  },
+  {
+   "p": "pestwacht/bilder/mira.webp",
+   "s": 5062,
+   "h": "f5f60ba2bf7e4fd5113c7d2798bd7343182d9e6a23c69c5f50a134812f897ff5"
+  },
+  {
+   "p": "pestwacht/bilder/nele-g.webp",
+   "s": 11628,
+   "h": "233db5aa63b0360e61a4a9ebcad0a2c0e388c485aa7dfb1d4f70af3ed51a62e5"
+  },
+  {
+   "p": "pestwacht/bilder/nele.webp",
+   "s": 6120,
+   "h": "ac5303cb62b8e4ca331a49a73f431986213e1db7c898dbbbda858cbff2280427"
+  },
+  {
+   "p": "pestwacht/bilder/osric-g.webp",
+   "s": 17824,
+   "h": "98592fb0f9042304caff08a46747c13854176dd3bca4b64c6798156c1ff41cca"
+  },
+  {
+   "p": "pestwacht/bilder/osric.webp",
+   "s": 5894,
+   "h": "47172ed666995641562b233496a882d8b0993e1aab31e7f337b03e4ecf79e666"
+  },
+  {
+   "p": "pestwacht/bilder/ottokar-g.webp",
+   "s": 17532,
+   "h": "cba796d7a28b55dfe54fe438f83ac230ba2daf806ff162bb492e4fdde756da4d"
+  },
+  {
+   "p": "pestwacht/bilder/ottokar.webp",
+   "s": 5890,
+   "h": "623a3faa378ad765f89ebc427bee01e3b2bdde0cc53b0e2c3853c20b3cd26e7d"
+  },
+  {
+   "p": "pestwacht/bilder/raeuber-g.webp",
+   "s": 12220,
+   "h": "dc9454900c8921e076b684c6d5dd2b28860b0b8a5eb02bbeaa5c6ef31199f981"
+  },
+  {
+   "p": "pestwacht/bilder/raeuber.webp",
+   "s": 5244,
+   "h": "e4005146269336beaa1ca5d840f1fb857dc40cbdacb54087a90725a45e3ffceb"
+  },
+  {
+   "p": "pestwacht/bilder/runa-g.webp",
+   "s": 14198,
+   "h": "1ae5904218dde3c9bede3a9ace8519df71a50ce3ed922a36ec459bd31792bfe6"
+  },
+  {
+   "p": "pestwacht/bilder/runa.webp",
+   "s": 4584,
+   "h": "00186f41337786b79ec5aa629fa9f5a8966c73e7b618230cfd96989c5b07d8bd"
+  },
+  {
+   "p": "pestwacht/bilder/schuetze-g.webp",
+   "s": 13040,
+   "h": "76ef52fcb36aefae00ed6d548fd57465aaac48c86bef24fcc6450d5ce4a77534"
+  },
+  {
+   "p": "pestwacht/bilder/schuetze.webp",
+   "s": 5810,
+   "h": "c48dc349e13fd6b088a1251df6f60c0f16c0b6ba36c83965f9d58ac4e05cbd24"
+  },
+  {
+   "p": "pestwacht/bilder/sera-g.webp",
+   "s": 11884,
+   "h": "08d99742bfccc937b7494c7513d9a19c3763eaeaf973427f4bb06465e25fa423"
+  },
+  {
+   "p": "pestwacht/bilder/sera.webp",
+   "s": 5104,
+   "h": "aab70d54f40af95d2584c18e2afb80be1386208fbd33e3fa08118ba9f669d75c"
+  },
+  {
+   "p": "pestwacht/bilder/tamsin-g.webp",
+   "s": 11146,
+   "h": "228d7b92d2a9663f3875052d78b73bc4383f78dee68bd877fe8e25bfed2b8fe2"
+  },
+  {
+   "p": "pestwacht/bilder/tamsin.webp",
+   "s": 4758,
+   "h": "265cbc84d56ae747903792946c7d9885736e3e636ba9d16b1e353574c44617ee"
+  },
+  {
+   "p": "pestwacht/bilder/tilla-g.webp",
+   "s": 9480,
+   "h": "eca83b58fd87fe13ec7751710f70e2f6575400db215f7d360195c1e45ee441dd"
+  },
+  {
+   "p": "pestwacht/bilder/tilla.webp",
+   "s": 4078,
+   "h": "007f5ac4450d71563aeab9456c7e37bbb3d777e12e47baf84d2d4adf2d43cc02"
+  },
+  {
+   "p": "pestwacht/bilder/veit-g.webp",
+   "s": 16894,
+   "h": "30c56d0a9cba4a6272cb3697cc892b182f2d377326efda5a506f9cb99aad03f7"
+  },
+  {
+   "p": "pestwacht/bilder/veit.webp",
+   "s": 5988,
+   "h": "8dda98320796c423bb518269cc9caa3823e4a622dee96e7f50f5cf61c91389a8"
+  },
+  {
+   "p": "pestwacht/bilder/wache-g.webp",
+   "s": 13026,
+   "h": "549efd1daa240ea0e31e30875f41ae83975f0ea3a2432912edf2305a862f1756"
+  },
+  {
+   "p": "pestwacht/bilder/wache.webp",
+   "s": 5898,
+   "h": "105533de4028d18840c2d77e5d5a0cad074a6524f381a25b5b52ec5314b712d4"
+  },
+  {
+   "p": "pestwacht/bilder/wendel-g.webp",
+   "s": 13432,
+   "h": "800ae7333ea4c983accd77fbae432b87d8a94133be64341652036529d9b6f0f6"
+  },
+  {
+   "p": "pestwacht/bilder/wendel.webp",
+   "s": 6736,
+   "h": "22a286b97efc809102096132e74b94bebe5da16d73cf795be78e5d61347c9efa"
+  },
+  {
+   "p": "pestwacht/bilder/wilma-g.webp",
+   "s": 11980,
+   "h": "ae337c3ac51f7d40485b7260471c59cec078194c632a127376938ef32bb7df80"
+  },
+  {
+   "p": "pestwacht/bilder/wilma.webp",
+   "s": 4882,
+   "h": "c7bcb9f785d731b9ff9c89a910eed85cf10df88e1091df8fefcaa33bf9f46422"
+  },
+  {
+   "p": "pestwacht/bilder/ysolde-g.webp",
+   "s": 10904,
+   "h": "6d63729b330daaaf55b4feb64dd597573f95f97d04164184e4be5e3787eea7e1"
+  },
+  {
+   "p": "pestwacht/bilder/ysolde.webp",
+   "s": 5286,
+   "h": "36778c4789a4dbbc6f35d11861e4b418fe25cfd38b2741338e95f09eda22e300"
+  },
+  {
    "p": "pestwacht/card.jpg",
-   "s": 41306,
-   "h": "303f6054b7bc51d6fcab924ee4440cd866c040094c1833c685775fa71fdd85b5"
+   "s": 85659,
+   "h": "f75fb833f699626c33a347834e634204e112ed5bafb65dda00934dff4bdd32df"
+  },
+  {
+   "p": "pestwacht/figuren/alter.glb",
+   "s": 265488,
+   "h": "cdd4a405de8dc185a671f89ebe4f18ae941ff86f798b2111a19824ed4ca7fafd"
+  },
+  {
+   "p": "pestwacht/figuren/anselm.glb",
+   "s": 431392,
+   "h": "5debeed18844fb7ce58803b371998e9af7f8af959d72de4f11c37662736b5d5e"
+  },
+  {
+   "p": "pestwacht/figuren/arnhild.glb",
+   "s": 450256,
+   "h": "6f9ff6f1ea84db481d7d0cdf186a0d8a961a5fd3ca86d22ce970932ec8a5f476"
+  },
+  {
+   "p": "pestwacht/figuren/bo.glb",
+   "s": 499992,
+   "h": "572dffc9d52db72854520b070e1a8b582d2ff57aa6384e34d4a533684e1e3f57"
+  },
+  {
+   "p": "pestwacht/figuren/brand.glb",
+   "s": 436912,
+   "h": "17939571445c773d791c57b08ccfa06cf2353f904b925f70f1a6da6db2ef6980"
+  },
+  {
+   "p": "pestwacht/figuren/dorle.glb",
+   "s": 386380,
+   "h": "e8b96129a623ddca1c6d1c25b703fba8c654cdbfa34ec1c46842987252f1127a"
+  },
+  {
+   "p": "pestwacht/figuren/edda.glb",
+   "s": 513540,
+   "h": "a9b3513536625c38440a263fd37b397cf44e3f634908c018a33541a689594220"
+  },
+  {
+   "p": "pestwacht/figuren/elke.glb",
+   "s": 444556,
+   "h": "815639697379124bc0bf2351fc9016cfddf80c7e915d3b3417b627c8e557e2e0"
+  },
+  {
+   "p": "pestwacht/figuren/fahler.glb",
+   "s": 312176,
+   "h": "75c3e185cc54c89ec7111f197491d6ae823ecc2d293cd315229e2522c793ee91"
+  },
+  {
+   "p": "pestwacht/figuren/falk.glb",
+   "s": 474572,
+   "h": "f31c7dee2eadd215add7039147a42da2e640bbcc4350765f5b85ac24530cea80"
+  },
+  {
+   "p": "pestwacht/figuren/frau.glb",
+   "s": 232024,
+   "h": "06fcb912ac2f629e5da24b5af9e1a7c1f65ac518a2cfa75961ff998f29815dd5"
+  },
+  {
+   "p": "pestwacht/figuren/heilerin.glb",
+   "s": 263152,
+   "h": "ab2c9d040951e7e82f473d660ad684d93fb060449c8b9ca65faf1629cd2bd2a9"
+  },
+  {
+   "p": "pestwacht/figuren/hildrun.glb",
+   "s": 489844,
+   "h": "9db28d665ed186f99e3c99fde53bfc811076d052712831e3e992e1b26521c8c0"
+  },
+  {
+   "p": "pestwacht/figuren/hueter.glb",
+   "s": 524064,
+   "h": "0fe039385706440e754bd0fc22326a74976393e6faa90b8296b37e67e7d5c1b3"
+  },
+  {
+   "p": "pestwacht/figuren/jaeger.glb",
+   "s": 371176,
+   "h": "7f24ccfa94c2ca818922b5d6b7d2bea24a29d13ed687810148d5d537d9c4ef96"
+  },
+  {
+   "p": "pestwacht/figuren/jorin.glb",
+   "s": 456472,
+   "h": "bb4a800f3b6edbaf8457b2ed6fafd15a44718514a0c7398119b3fbaa8ef0f20c"
+  },
+  {
+   "p": "pestwacht/figuren/kasimir.glb",
+   "s": 429436,
+   "h": "278668bd05885c7b04562f6a98459bcb1b3b422b9391831550cd2b57af094188"
+  },
+  {
+   "p": "pestwacht/figuren/korbin.glb",
+   "s": 433608,
+   "h": "61c5f5f65e0f6f5833d627d161d524f6a1356bf72c67667075762489d9950d65"
+  },
+  {
+   "p": "pestwacht/figuren/krank.glb",
+   "s": 221660,
+   "h": "51ae71da2bbeb9a4db4e8180737e47b44f764299f2ac37362b3c202682f5de63"
+  },
+  {
+   "p": "pestwacht/figuren/lene.glb",
+   "s": 483068,
+   "h": "9ae3b3d020d4d8c5da103ee698e93c0b4fbad9507720bcf2240b87aec940ef8d"
+  },
+  {
+   "p": "pestwacht/figuren/magd.glb",
+   "s": 226256,
+   "h": "b759ba79fb6f239c5ac788a22d75625723a9346ce6518edb00798e7b459c1882"
+  },
+  {
+   "p": "pestwacht/figuren/mann.glb",
+   "s": 233360,
+   "h": "9338a1b4c6ac262338a462ba9052bc558546961c5776d2e7216357eaed5e833b"
+  },
+  {
+   "p": "pestwacht/figuren/mira.glb",
+   "s": 481848,
+   "h": "c85b540f7c18893abdecc37db491e265dd9ae19520b7ebc492c40a3d6a16b4e2"
+  },
+  {
+   "p": "pestwacht/figuren/nele.glb",
+   "s": 459632,
+   "h": "21aff0a7da2e20bf4672e73f54c015c4eb7c8a4ecf5b5a492086cf8e5de11ef9"
+  },
+  {
+   "p": "pestwacht/figuren/osric.glb",
+   "s": 536060,
+   "h": "d088f208cbefae7b7458981ef38f6627676451a1640ef06c078065bbdf0fa861"
+  },
+  {
+   "p": "pestwacht/figuren/ottokar.glb",
+   "s": 533008,
+   "h": "e08d9b1a6e089cfd94804f98526822566c6eba1fa2c0816c8623053d920c299c"
+  },
+  {
+   "p": "pestwacht/figuren/raeuber.glb",
+   "s": 387504,
+   "h": "613901219764557cbb5a7ab6d8b11915d621a9a44f79f61ee3761a2524863e81"
+  },
+  {
+   "p": "pestwacht/figuren/runa.glb",
+   "s": 486076,
+   "h": "bd1f7e12d72f5cfc544dc483b3a6240017471ea33fbb2bf5e3c75b23800cb2bd"
+  },
+  {
+   "p": "pestwacht/figuren/schuetze.glb",
+   "s": 379044,
+   "h": "fa7c9fae7f388353de62538ab19bb740d43e9bcaed044b5933ad853257e0f88a"
+  },
+  {
+   "p": "pestwacht/figuren/sera.glb",
+   "s": 483196,
+   "h": "1feaea2644ce16efffbca3c968d29c683305521097f05a212c82da1e60757066"
+  },
+  {
+   "p": "pestwacht/figuren/tamsin.glb",
+   "s": 472488,
+   "h": "0bbd46c541009a6718fd4ee45e64b023fb45f33a39ee47cba2636c62c492fc33"
+  },
+  {
+   "p": "pestwacht/figuren/tilla.glb",
+   "s": 451660,
+   "h": "2a548f0e92a94bba39211ff1c5465c1dbd770c60c0ece07db8a3964e4ac2abb4"
+  },
+  {
+   "p": "pestwacht/figuren/veit.glb",
+   "s": 780180,
+   "h": "6d2ddd51196ebd9f1f8e039f7b169e8cbc05218bfae79dc189e4a23ed3638be2"
+  },
+  {
+   "p": "pestwacht/figuren/wache.glb",
+   "s": 314644,
+   "h": "47bdac4220ac934f3de06b0ab177b003b211884d543b7c82c6a0f950d8bef594"
+  },
+  {
+   "p": "pestwacht/figuren/wendel.glb",
+   "s": 465244,
+   "h": "3e815ff9232d5c4887f0e50777cc38db1a688a256d8f967f0cd9bb725b6fd2a5"
+  },
+  {
+   "p": "pestwacht/figuren/wilma.glb",
+   "s": 459240,
+   "h": "04628c0d0ce269ce92865c561ff7b78df1ef8b3071eb02e432392b4db93e12a5"
+  },
+  {
+   "p": "pestwacht/figuren/ysolde.glb",
+   "s": 472648,
+   "h": "843dc2058c796b95ad44d7b0a5b9eb7642d3b06e14d2a71a47a84c7fb0ec2d5a"
+  },
+  {
+   "p": "pestwacht/fonts/OFL-Almendra.txt",
+   "s": 4400,
+   "h": "b7eae5e3c3447f70caa14e0c43f5e0d953f54ee59df406f6362863bcee1a0a95"
+  },
+  {
+   "p": "pestwacht/fonts/OFL-Nunito.txt",
+   "s": 4385,
+   "h": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65"
+  },
+  {
+   "p": "pestwacht/fonts/almendra.woff2",
+   "s": 11048,
+   "h": "72afbc509e6340add7d504a384a090b46732fb6143dd9abf6515bd47b03750dd"
+  },
+  {
+   "p": "pestwacht/fonts/nunito.woff2",
+   "s": 33388,
+   "h": "4293273b6cd9a3c7c0648fee42a548a23886e9215471f87cf776a7bb342c05bb"
   },
   {
    "p": "pestwacht/icon.svg",
-   "s": 416,
-   "h": "ea7d7de336d025816a28b992710c90ad8b251deb678f04bab730a2be6ac6e755"
+   "s": 1443,
+   "h": "ed1cb5e0720157ca59ad52ad4de58f4481665efdbf87f4799c02c6f4c6453e5b"
   },
   {
    "p": "pestwacht/index.html",
-   "s": 7639,
-   "h": "4ece33596838d9731237900bd2c131caca244ac4e0662962a317439982cada4f"
+   "s": 8739,
+   "h": "c9b82d9cfd172182554810bf55f40dacb75a6f4331fdf15a5f623237d8f2514d"
   },
   {
    "p": "pestwacht/js/ai.js",
@@ -20398,8 +21503,8 @@
   },
   {
    "p": "pestwacht/js/audio.js",
-   "s": 5321,
-   "h": "f4ad30b0fdbca97f6df069acc1b55169c5c25a0d4ba24983ec7c0d54654d2a5e"
+   "s": 10441,
+   "h": "e7c5797feb9e8e088838d15d9f1cb95c036e8298ab9d004d73e545747d9621ef"
   },
   {
    "p": "pestwacht/js/battle.js",
@@ -20407,24 +21512,39 @@
    "h": "5198f80014689055981db1d182fd1f84ee67e3ad45bb58fcd3f2b026ef211fd0"
   },
   {
+   "p": "pestwacht/js/bau.js",
+   "s": 31942,
+   "h": "b9b763d5c8ec9e4f7634e0a15b4538135cc8a7db2a0fdc2a6a05b0d0990cd9bc"
+  },
+  {
+   "p": "pestwacht/js/bewegung.js",
+   "s": 19631,
+   "h": "8085d7ebd9db61eb52e395a724a9d078e3496c071f04b428152434ef8e447b77"
+  },
+  {
+   "p": "pestwacht/js/buehne.js",
+   "s": 9058,
+   "h": "a715fa2c8455e9370229f3aac40c026f049227525c4ec7766cd700fe3ea5fa34"
+  },
+  {
    "p": "pestwacht/js/campaign.js",
-   "s": 17136,
-   "h": "03e4b6f433ff1387fb9468690a9c357b0511ec709b14faaa5455c4d325d4797b"
+   "s": 17121,
+   "h": "e460cff9ee0c977b8bc716ed2bc72a88613ab38dbd14a2f4d081b1e99705066a"
   },
   {
    "p": "pestwacht/js/city.js",
-   "s": 11865,
-   "h": "72cf6837fd92a11f9f0c7d66b33c0c9b8f03174da1ca273e787166c366e364a2"
+   "s": 12072,
+   "h": "56350be3d2822cb19f686869f13d3ee9735b617958d6637d0dc6d5e72009251f"
   },
   {
    "p": "pestwacht/js/core.js",
-   "s": 5355,
-   "h": "164e71b977379a89ef5367adb86ad42f7d85f8f3f0b70bc6b3565546d4853dd2"
+   "s": 5463,
+   "h": "731dd14f745482db22e78f2efd3b08dbb2fd116b6292d93f943a6ed5f703d94e"
   },
   {
    "p": "pestwacht/js/data.js",
-   "s": 43255,
-   "h": "d65f42e9c5025c2ad769271c8130d4a579b14e0417c00109d4cdd2990fe423dc"
+   "s": 48281,
+   "h": "6930f0e63ef97967fd6ef1693fa57a4e94a3d8031a6a59f99bd6488f5faa66be"
   },
   {
    "p": "pestwacht/js/diplo.js",
@@ -20433,63 +21553,148 @@
   },
   {
    "p": "pestwacht/js/econ.js",
-   "s": 14646,
-   "h": "6092aaa4143937ba2280da45a6ba50e013ae8bceca4a4e1f9ce3d72f1487ec77"
+   "s": 14681,
+   "h": "57d1754fa89f6f3339cb246be338a25f0aebbe81b2994425f841e6e93394aa53"
+  },
+  {
+   "p": "pestwacht/js/fight.js",
+   "s": 23994,
+   "h": "88ad695a3034ba5af39c39b42002fa56dca020dab4014b7f27c42601ceefee0e"
+  },
+  {
+   "p": "pestwacht/js/figures.js",
+   "s": 3478,
+   "h": "a4ae6f3aa5eecf4f52c95ee74365f8b0bfe320d360bbc3d0e5c7a92fab090757"
+  },
+  {
+   "p": "pestwacht/js/fuss.js",
+   "s": 19902,
+   "h": "6c33db20edff7eef0dfd90c726024ca971474dd86b368a154a35561045ee051c"
   },
   {
    "p": "pestwacht/js/game.js",
-   "s": 16176,
-   "h": "e6965409ae305931b0263633cf1ecf86234534cf323f15595d12774f4fe077d4"
+   "s": 16252,
+   "h": "cf995673d97ba7fbbfc75b1cb16bd814d671e74ef0595bd0fa977872ddf8576c"
   },
   {
    "p": "pestwacht/js/heroes.js",
-   "s": 5032,
-   "h": "dcad85de23f86b9fa1945baf30f67a2b38dec86873bdb2df9cef76f973bef223"
+   "s": 5506,
+   "h": "68b3c40cdb0584329fe315b7d6d267cb948e1857c701721150bbb767b7dea907"
+  },
+  {
+   "p": "pestwacht/js/herz.js",
+   "s": 24909,
+   "h": "1805bed59847fab297ee7e70cf2eab7d8858aaeb1568b67ae10c18f48170d654"
+  },
+  {
+   "p": "pestwacht/js/hueter.js",
+   "s": 25987,
+   "h": "77b55eed25ff51b9ced234097d3ce8cd02ccc13698cc0bb22aa70bf5ab2897f0"
+  },
+  {
+   "p": "pestwacht/js/icons.js",
+   "s": 25332,
+   "h": "a2ae924bbf4d653991667e9547d787976054ae430b66e3ca122b048d3b47df9c"
   },
   {
    "p": "pestwacht/js/input.js",
-   "s": 4897,
-   "h": "17f2cc2e327bfac7e0bd3e05014cf423f9f81d984a4096a16f33655be6cfa3cd"
+   "s": 5916,
+   "h": "1c9c1ffad814493958a58ca251c5df58fba75c23aef4801a45c42c20d4b430d3"
+  },
+  {
+   "p": "pestwacht/js/lauf.js",
+   "s": 5222,
+   "h": "9ec2ce96abe7b93d7488fa4a27516df91c81afa0573882af295e8bbfe14434c1"
   },
   {
    "p": "pestwacht/js/main.js",
-   "s": 4276,
-   "h": "0bf4df4111657bf6ec16477021e61827ff2d31f09785cf2f6604e64652ad8478"
+   "s": 6552,
+   "h": "0a267fd11230e669b5485b928e588ca9ef4a63b862b9b3d079ded1874b742ee3"
   },
   {
    "p": "pestwacht/js/march.js",
-   "s": 23108,
-   "h": "8477d42d71fa1d32eb790d1e6125cbec9bee8d30101fecf664114eb9b7856e9c"
+   "s": 23102,
+   "h": "aa7010f7e83fc2ec7599cb65e7f7eaf162c57f53a7b82502b6bb92f4e97115aa"
+  },
+  {
+   "p": "pestwacht/js/mesh.js",
+   "s": 8889,
+   "h": "6cf797dd66fc3036aec96fce41c99374d02915edaafcb3ca76539afac344afb8"
+  },
+  {
+   "p": "pestwacht/js/meta.js",
+   "s": 25586,
+   "h": "b5a8f1934c6a979e830db04b1015ad4ff48647f2b0f5ff6126c8965f4aa07393"
+  },
+  {
+   "p": "pestwacht/js/models.js",
+   "s": 29326,
+   "h": "c3e80607314ea296fc170b2537e7e93c91ae4a33b50e69d038a01212db66762e"
   },
   {
    "p": "pestwacht/js/panels.js",
-   "s": 68169,
-   "h": "9dbcf829023994643b4866d4b941698089e83466b6644491d251b6cad2faad90"
+   "s": 57044,
+   "h": "633a06dae1b0841860c19d6d55fad0de7fbfc88e004f7b1d968bafe8240327d5"
   },
   {
    "p": "pestwacht/js/render.js",
-   "s": 92646,
-   "h": "b5d6c0e5c3c08ad6e5ad1b9e204bcd06da6bbe115d2b76d8858e49d7ea9e4d18"
+   "s": 53178,
+   "h": "f5c04331882512286f4bc7d64de4acd154d82fd2cc11cf82f8123d35f4db5b9a"
   },
   {
    "p": "pestwacht/js/save.js",
-   "s": 6006,
-   "h": "60c15ab4469e9dadaf9b394f67ba75dc9c16f94575ebe4c601886b0242185329"
+   "s": 6132,
+   "h": "69c268ea095ac18354b0906d9e2a245e2b492d9d89a79f86091d6a8d58d11a80"
+  },
+  {
+   "p": "pestwacht/js/screens.js",
+   "s": 32313,
+   "h": "74c688eb6aac0766eb36166f3e10ee7ad0c3983b332bc1aa0a97157583158a4a"
+  },
+  {
+   "p": "pestwacht/js/squad.js",
+   "s": 17316,
+   "h": "178ba55ee0a785b134301011618dbbe29c150b3bf1a2114a884cb9945e37d2bb"
+  },
+  {
+   "p": "pestwacht/js/stadt.js",
+   "s": 52119,
+   "h": "b6f1468bbdc9440ed5c22d558b96c8bdc2e27d62e5339a3315b0c009bb4a8af6"
+  },
+  {
+   "p": "pestwacht/js/stoffe.js",
+   "s": 16044,
+   "h": "6d5bd269ea88827fc32aac5cbe98397c14b0bd8ee9bd92f96d8da442526e3f88"
   },
   {
    "p": "pestwacht/js/ui.js",
-   "s": 47300,
-   "h": "7b045236a89e09039a33b60eca34b347d7e2f4ff988cc5e1b52313ffa4dcf739"
+   "s": 58018,
+   "h": "d426231a6f87618eef4261fd2f2913636adef45e2d7612b653d40d1ce176371f"
   },
   {
    "p": "pestwacht/js/ward.js",
-   "s": 10528,
-   "h": "711827ac5782ee045fca3f044470ae6a5838a825761d5ace956167e40056c5b8"
+   "s": 10533,
+   "h": "f768ec67c2a1699a40cf459335753897071ee1a8cd76137d2d87eff9348e8a94"
   },
   {
    "p": "pestwacht/js/waves.js",
-   "s": 18574,
-   "h": "659d5c1fd70e136549472745f69b1418db265543e73ad3cf9e590c9ba4b3fb35"
+   "s": 18572,
+   "h": "1116b3782a075b53ee7168af29e05b89a6400745d388456e8e94a3be1ce138d9"
+  },
+  {
+   "p": "pestwacht/js/welt.js",
+   "s": 37676,
+   "h": "f778a1d57e2d196cdcd8c093fb8e872d5193a68062a9188e991fbf73f1539501"
+  },
+  {
+   "p": "pestwacht/js/wesen.js",
+   "s": 7311,
+   "h": "69e8e30dc693dffd5428aa3ae7bfa28171c319c699a70da5bc4d50bbb8c04ee8"
+  },
+  {
+   "p": "pestwacht/js/wildnis.js",
+   "s": 7972,
+   "h": "ca80befec3cba149497c2aa97c9dd2b99b0ef65b33d8a9dc504d68d7d6d9e958"
   },
   {
    "p": "pestwacht/js/world.js",
@@ -20498,23 +21703,43 @@
   },
   {
    "p": "pestwacht/logo.svg",
-   "s": 1538,
-   "h": "8c332c9689fa5a3af9199824c05a7001b458f882aca70885f9e6e04b2005bfae"
+   "s": 1443,
+   "h": "ed1cb5e0720157ca59ad52ad4de58f4481665efdbf87f4799c02c6f4c6453e5b"
   },
   {
    "p": "pestwacht/manifest.webmanifest",
    "s": 773,
-   "h": "cdab0ce2f972d34d942b046c8ddef4647954c93d39680856119f9392e4a3f59f"
+   "h": "fa11846512156eb2be15a88f99ba1c94077b9202a6b676634743fb152ecd53a5"
   },
   {
    "p": "pestwacht/style.css",
-   "s": 16290,
-   "h": "9da06c2cfaeec8dbe20505b1186e50afebe93c66cf15253b62b03b198f697cda"
+   "s": 43384,
+   "h": "e256b31c316b484a178cad6a47384e604c56db99b802032f1fae6d818fc37c36"
   },
   {
    "p": "pestwacht/sw.js",
    "s": 2001,
    "h": "62759995b42672bed9d17515b2145b873d408dddcedeb55dbe93b6918e99047b"
+  },
+  {
+   "p": "pestwacht/tex/welt-farbe.webp",
+   "s": 525818,
+   "h": "02d19fb56e8a3f562f0c8d676b9286b8f25d717e27af3ce768dd52e94e72ee50"
+  },
+  {
+   "p": "pestwacht/tex/welt-klein-farbe.webp",
+   "s": 128524,
+   "h": "486edbf5d4915b92364c0c609bcc3dde494044e9909a3ec44b53f5c8d3833d54"
+  },
+  {
+   "p": "pestwacht/tex/welt-klein-relief.webp",
+   "s": 192158,
+   "h": "9157ba5fc79de23fa4f5df60777055b569103f6c29aae5616c77fb079c6f2932"
+  },
+  {
+   "p": "pestwacht/tex/welt-relief.webp",
+   "s": 802962,
+   "h": "7cf2163050a47a7563895230a472a454fe4259f0ceacfdecf37091da2a80caa4"
   },
   {
    "p": "pride-city/assets/audio/covers/bluemoon.webp",
@@ -34473,8 +35698,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 243818,
-   "h": "13951e88da811db69bcdb3f5113073250c96fcf42cfb499c6290fb5e319f16fb"
+   "s": 242588,
+   "h": "57b81af9cfca6b14cc57846c2743a3815eb83bd25b537ed743645c4fd9e6a484"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -37518,8 +38743,8 @@
   },
   {
    "p": "thumbs/fabelkick.webp",
-   "s": 14812,
-   "h": "c79fa70a2467b5c658bbbe1fdcd1951dbaa4bbbfa8044c44b0d450b7a430e31e"
+   "s": 59166,
+   "h": "5dfda44dbd8cbc39f71c35ccf959e982580032bac4db230ae6fd99a134ca2363"
   },
   {
    "p": "thumbs/fall-akte.webp",
@@ -37598,8 +38823,8 @@
   },
   {
    "p": "thumbs/pestwacht.webp",
-   "s": 13624,
-   "h": "8c1344207f74b0e966e13e8d8382d67cd00944637b08417a2a4df8e0c378d533"
+   "s": 44404,
+   "h": "e88d78d6f6af142f5b6e440c8a85ab594e453bf27e75cd13b07c650e8ed06056"
   },
   {
    "p": "thumbs/pride-city.webp",
@@ -37684,7 +38909,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2095,
-   "h": "6ec42446f95588f6bb7dc9acd5976c119911dd28b714cc43e4c86f8334ad0329"
+   "h": "36e6746ec11fb553a21425af18681f1123075f0092bbde8b5f35d23935011581"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

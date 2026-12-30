@@ -208,7 +208,7 @@
   // Heldenfähigkeit in der Verteidigung
   WV.skillInfo = {
     segen: 'Repariert das Tor um 15 %', dunst: 'Repariert das Tor um 10 %, Garnison heilt', schildwall: 'Tor nimmt 8 s halben Schaden', bollwerk: 'Tor nimmt 8 s halben Schaden',
-    pfeilhagel: 'Flächenschaden', kalkbombe: 'Flächenschaden, dreifach gegen Seuchenwesen', feuerphiole: 'Setzt Feinde in Brand', hinterhalt: 'Betäubt Feinde am Tor 3 s',
+    pfeilhagel: 'Flächenschaden', kalkbombe: 'Flächenschaden, dreifach gegen Nebelwesen', feuerphiole: 'Setzt Feinde in Brand', hinterhalt: 'Betäubt Feinde am Tor 3 s',
     flanke: 'Garnison 8 s doppelter Schaden', sturm: 'Garnison 8 s doppelter Schaden', rammstoss: 'Schwerer Treffer gegen den stärksten Feind', durchschlag: 'Schwerer Treffer gegen den stärksten Feind'
   };
   WV.skill = function (S, h) {

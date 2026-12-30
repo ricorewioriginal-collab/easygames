@@ -4,6 +4,8 @@
   const PW = root.PW = root.PW || {};
   const H = PW.Heroes = {};
 
+  H.MAXSTAR = 5;
+  H.sealCost = h => (h.star < 2 ? 0 : [20, 40, 80][h.star - 2]);
   H.cap = h => 10 + 10 * (h.star || 0);
   H.make = () => ({ lv: 1, xp: 0, sp: 0, tal: { kraft: 0, zaeh: 0, fuehrung: 0 }, eq: { waffe: null, ruestung: null, talisman: null }, star: 0, inj: 0, where: 'stadt' });
   H.unlock = function (S, id, why) {
@@ -18,6 +20,7 @@
     const m = PW.RARITY[d.rar].m * (1 + 0.06 * (h.lv - 1)) * (1 + 0.15 * h.star);
     let hp = d.hp * m * (1 + 0.08 * h.tal.zaeh), atk = d.atk * m * (1 + 0.06 * h.tal.kraft), def = d.def * m;
     Object.keys(h.eq).forEach(slot => { const it = h.eq[slot] && S.items.find(x => x.uid === h.eq[slot]); const D = it && PW.ITEM[it.id]; if (D) { hp += D.hp || 0; atk += D.atk || 0; def += D.def || 0; } });
+    if (PW.Herz) { const k = PW.Herz.held(S, id); hp *= k; atk *= k; }
     const lead = 0.03 * h.tal.fuehrung + (d.cls === 'taktiker' ? 0.05 : 0);
     return { id, name: d.name, cls: d.cls, hp: Math.round(hp), atk: Math.round(atk), def: Math.round(def), lead, skill: d.skill.id, cd: d.skill.cd, ranged: d.cls === 'fern' || d.cls === 'alchemist' };
   };
@@ -38,16 +41,17 @@
   H.promoteCost = h => ({ coin: 300 * (h.star + 1), know: 120 * (h.star + 1), med: 20 * (h.star + 1) });
   H.promote = function (S, id) {
     const h = S.heroes[id]; if (!h) return { ok: false, why: 'Unbekannt' };
-    if (h.star >= 2) return { ok: false, why: 'Höchste Aufwertung erreicht' };
+    if (h.star >= H.MAXSTAR) return { ok: false, why: 'Höchste Aufwertung erreicht' };
     if (h.lv < H.cap(h)) return { ok: false, why: 'Erst Stufe ' + H.cap(h) + ' erreichen' };
-    const g = PW.City.lv(S, 'heldengilde'); if (g < 2 + h.star * 2) return { ok: false, why: 'Heldengilde Stufe ' + (2 + h.star * 2) + ' nötig' };
+    const need = [2, 4, 5, 6, 7][h.star], g = PW.City.lv(S, 'heldengilde'), sc = H.sealCost(h), seals = S.meta ? S.meta.seals : null; if (g < need) return { ok: false, why: 'Heldengilde Stufe ' + need + ' nötig' };
+    if (sc && !(seals && (seals[id] || 0) >= sc)) return { ok: false, why: sc + ' Siegel von ' + PW.HERO[id].name.split(' ')[0] + ' nötig' };
     if (!PW.pay(S.res, H.promoteCost(h), S.spent)) return { ok: false, why: 'Zu wenig Rohstoffe' };
-    h.star++; PW.log(S, '🌟 ' + PW.HERO[id].name + ' wurde aufgewertet (' + '★'.repeat(h.star) + ')', 'held');
+    if (sc) seals[id] -= sc; h.star++; PW.log(S, '🌟 ' + PW.HERO[id].name + ' wurde aufgewertet (' + '★'.repeat(h.star) + ')', 'held');
     return { ok: true };
   };
   H.recruitWhy = function (S, id) {
     const d = PW.HERO[id]; if (!d || S.heroes[id]) return 'Bereits in der Zuflucht';
-    if (d.unlock !== 'gilde') return 'Wird in der Kampagne oder auf Expeditionen gefunden';
+    if (d.unlock === 'taverne') return 'Kommt durch Werbebriefe in die Taverne'; if (d.unlock !== 'gilde') return 'Wird in der Kampagne oder auf Expeditionen gefunden';
     const g = PW.City.lv(S, 'heldengilde'); if (g < d.guild) return 'Heldengilde Stufe ' + d.guild + ' nötig';
     if (!PW.canPay(S.res, d.price)) return 'Zu wenig Rohstoffe';
     return null;

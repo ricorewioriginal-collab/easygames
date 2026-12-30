@@ -1,0 +1,18 @@
+/* Spielkarte aus dem laufenden Spiel: node tools/karte.cjs [Adresse] → card.jpg (512×512), Roh-Bild ohne Schrift nach /tmp/karte-roh.png */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+(async () => {
+  const url = process.argv[2] || 'http://localhost:8765/pestwacht/', D = path.join(__dirname, '..'), b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 512, height: 512 }, deviceScaleFactor: 2 });
+  p.on('pageerror', e => console.log('FEHLER', e.message)); await p.goto(url); await p.waitForSelector('#titleNav button', { timeout: 60000 });
+  const bild = await p.evaluate(async () => {
+    PW.UI.save = () => true; PW.R.setQuality('hoch'); const S = PW.Game.newGame({ seed: 'karte', mode: 'free' }); PW.UI.start(S); while (PW.UI.open.length) PW.UI.closeModal(null, true); S.paused = true; const W = PW.Welt, h = PW.Herz.state(S), F = PW.R.frame; PW.R.frame = () => {}; h.kap = 7; h.l = 95; const w = t => new Promise(r => setTimeout(r, t));
+    W.p.x = -.55; W.p.z = 8.4; W.p.yaw = .18; const cam = new THREE.PerspectiveCamera(33, 1, .1, 400), r = PW.R.gl(); W.sicht = 'fuss';
+    PW.Lauf.volkFrame = () => {};
+    const N = PW.Nebel, put = N.flush; N.flush = () => { N.put('hetzer', 1.55, 0, 4.2, -.75, 1.0, 1.1, .6, .7, 0, 0); N.put('kriecher', -2.15, 0, 5.6, .5, 1.25, 2, .8, .4, 0, 0); N.put('kriecher', 3.5, 0, 4.4, -.4, 1.2, 3, .8, .2, 0, 0); N.put('fluegler', 2.5, 4.3, -3, -.7, 1.9, 1, 1, 0, 0, 0); put(); };
+    for (let i = 0; i < 90; i++) { W.frame(S, PW.UI, .05, cam); if (i % 12 === 0) await w(400); W.p.x = -.55; W.p.z = 8.4; W.p.yaw = .18; }
+    ['arnhild', 'tilla', 'frau', 'mann', 'alter', 'magd'].forEach(n => { PW.Stadt.schar[n].put = () => {}; }); W.p.clip = 'gehenW'; W.p.alt = null; W.p.k = 1; W.p.t = .4; W.frame(S, PW.UI, .02, cam); cam.fov = 33; cam.position.set(-.35, 1.05, 12.6); cam.lookAt(-.3, 1.62, 6); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); PW.Stoff.U.uHeld.value.w = 0;
+    PW.Stoff.U.uLampC.value.forEach((c, i) => { const q = PW.Stoff.U.uLamp.value[i]; if (Math.hypot(q.x - W.p.x, q.z - W.p.z) < 1.6 && q.y < 3) c.multiplyScalar(.3); }); r.setRenderTarget(null); r.toneMappingExposure = 2.1; r.setPixelRatio(2); r.setSize(512, 512, false); r.render(W.scene, cam); return r.domElement.toDataURL('image/png');
+  });
+  fs.writeFileSync('/tmp/karte-roh.png', Buffer.from(bild.split(',')[1], 'base64'));
+  await p.goto(url + 'fonts/OFL-Almendra.txt'); await p.setContent(`<style>@font-face{font-family:A;src:url(${url}fonts/almendra.woff2)}*{margin:0}body{width:512px;height:512px;overflow:hidden;position:relative;font-family:A;text-align:center}img{width:512px;height:512px;display:block;filter:contrast(1.08) saturate(1.12)}.v{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 42%,#0000 45%,#03080cb0 100%),linear-gradient(180deg,#0000 58%,#04090de6 92%)}.t{position:absolute;left:0;right:0;bottom:50px;font-size:92px;line-height:1;color:#ffe3a6;text-shadow:0 3px 0 #6a3c12,0 6px 18px #000,0 0 34px #ff9a3c90}.u{position:absolute;left:0;right:0;bottom:22px;font-size:26px;letter-spacing:.06em;color:#e8f2f0;text-shadow:0 2px 8px #000}</style><img src="${bild}"><div class="v"></div><div class="t">Pestwacht</div><div class="u">Die letzte Zuflucht</div>`); await p.evaluate(() => document.fonts.load('92px A', 'Pestwacht').then(() => document.fonts.ready)); await p.waitForTimeout(300);
+  await p.screenshot({ path: '/tmp/karte.png' }); await p.screenshot({ path: D + '/card.jpg', type: 'jpeg', quality: 90, scale: 'css' }); await b.close();
+})();

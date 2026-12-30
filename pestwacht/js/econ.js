@@ -210,7 +210,7 @@
 
   // ---------- Markt: Waren gegen Münzen tauschen ----------
   E.PRICE = { wood: 0.5, stone: 0.6, iron: 1.6, food: 0.45, water: 0.3, herb: 1.0, med: 3.2, cloth: 1.4, know: 2.5 };
-  E.marketRate = function (S, k, buy) { const lv = C().lv(S, 'markt'); const base = E.PRICE[k] || 1; const spread = 0.35 - 0.025 * lv; return buy ? base * (1 + spread) : base * (1 - spread); };
+  E.marketRate = function (S, k, buy) { const lv = C().lv(S, 'markt'); const base = E.PRICE[k] || 1; const spread = 0.35 - 0.025 * lv; return buy ? base * (1 + spread) * (PW.Herz ? PW.Herz.preis(S) : 1) : base * (1 - spread); };
   E.trade = function (S, k, amount, buy) {
     if (!C().lv(S, 'markt')) return { ok: false, why: 'Marktplatz nötig' };
     if (k === 'coin' || amount <= 0) return { ok: false, why: 'Ungültig' };
