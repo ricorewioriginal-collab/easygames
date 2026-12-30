@@ -14,26 +14,26 @@
       fluid: 'wasser', fluidY: -2, deep: '#3a3f9a', shallow: '#e58fb5', grass: '#6fc06a', grass2: '#c2e07a', cliff: '#a8786a', cliff2: '#7a5258', music: 'abend', sunDir: [-0.6, 0.45, -0.3], grassOn: 1 },
     klippe: { skyTop: '#3f8ee8', skyMid: '#ffd79a', skyBot: '#ffe9c2', sun: '#ffe2a0', sunI: 1.3, hemiS: '#ffe5b8', hemiG: '#8a6a3a', hemiI: 0.7, fog: '#ffdcae', fogN: 55, fogF: 230,
       fluid: 'wasser', fluidY: -2, deep: '#1d6f9a', shallow: '#59c9c4', grass: '#a6c84f', grass2: '#e0d06a', cliff: '#e0a64a', cliff2: '#b0702e', music: 'klippe', sunDir: [0.7, 0.6, 0.2], grassOn: 1 },
-    wolken: { skyTop: '#8a7cff', skyMid: '#ffc6ea', skyBot: '#ffeefa', sun: '#fff0ff', sunI: 1.15, hemiS: '#ffe0f7', hemiG: '#b09ad8', hemiI: 0.9, fog: '#f6d6f2', fogN: 45, fogF: 200,
-      fluid: 'wolken', fluidY: -3, deep: '#f3d9ff', shallow: '#ffffff', grass: '#f6f0ff', grass2: '#ffd9f4', cliff: '#d9c8f2', cliff2: '#b3a0de', music: 'wolken', sunDir: [0.4, 0.7, 0.5], grassOn: 0 },
-    glut: { skyTop: '#2a1440', skyMid: '#a8344a', skyBot: '#ff9a4a', sun: '#ffb070', sunI: 1.0, hemiS: '#ff9a7a', hemiG: '#3a1a1a', hemiI: 0.65, fog: '#7a2f3a', fogN: 35, fogF: 170,
-      fluid: 'lava', fluidY: -1, deep: '#c92a00', shallow: '#ffb020', grass: '#5a4a52', grass2: '#7a5a5a', cliff: '#5a3e44', cliff2: '#3a2630', music: 'glut', sunDir: [0.3, 0.7, -0.4], grassOn: 0 },
-    burg: { skyTop: '#120c30', skyMid: '#4a2a7a', skyBot: '#9a6ad0', sun: '#c9b0ff', sunI: 0.95, hemiS: '#9a8ad8', hemiG: '#2a1a3a', hemiI: 0.75, fog: '#3a2560', fogN: 35, fogF: 170,
-      fluid: 'nebel', fluidY: -6, deep: '#2a1a4a', shallow: '#7a5ab0', grass: '#6a7aa0', grass2: '#8a9ac0', cliff: '#6a6080', cliff2: '#40385a', music: 'burg', sunDir: [-0.4, 0.75, 0.3], grassOn: 0 },
-    eis: { skyTop: '#3a7ad8', skyMid: '#bfe4ff', skyBot: '#f2fbff', sun: '#f4fbff', sunI: 1.3, hemiS: '#e0f2ff', hemiG: '#7a9ab8', hemiI: 0.85, fog: '#d8ecff', fogN: 50, fogF: 210,
+    wolken: { skyTop: '#8a7cff', skyMid: '#ffc6ea', skyBot: '#ffeefa', sun: '#fff0ff', sunI: 0.95, hemiS: '#ffe0f7', hemiG: '#b09ad8', hemiI: 0.62, fog: '#f6d6f2', fogN: 45, fogF: 200,
+      fluid: 'wolken', fluidY: -3, deep: '#c9a6ee', shallow: '#fff2fb', grass: '#e2d2fa', grass2: '#ffd9f4', cliff: '#d9c8f2', cliff2: '#b3a0de', music: 'wolken', sunDir: [0.4, 0.7, 0.5], grassOn: 0 },
+    glut: { skyTop: '#2a1440', skyMid: '#a8344a', skyBot: '#ff9a4a', sun: '#ffb070', sunI: 1.0, hemiS: '#ffd0b8', hemiG: '#8a4a4a', hemiI: 1.9, fog: '#7a2f3a', fogN: 35, fogF: 170,
+      fluid: 'lava', fluidY: -1, deep: '#c92a00', shallow: '#ffb020', grass: '#a08088', grass2: '#7a5a5a', cliff: '#8a626a', cliff2: '#5a3a46', music: 'glut', sunDir: [0.3, 0.7, -0.4], grassOn: 0 },
+    burg: { skyTop: '#120c30', skyMid: '#4a2a7a', skyBot: '#9a6ad0', sun: '#c9b0ff', sunI: 1.15, hemiS: '#9a8ad8', hemiG: '#2a1a3a', hemiI: 1.7, fog: '#3a2560', fogN: 35, fogF: 170,
+      fluid: 'nebel', fluidY: -6, deep: '#2a1a4a', shallow: '#7a5ab0', grass: '#8a90c0', grass2: '#8a9ac0', cliff: '#6a6080', cliff2: '#40385a', music: 'burg', sunDir: [-0.4, 0.75, 0.3], grassOn: 0 },
+    eis: { skyTop: '#3a7ad8', skyMid: '#bfe4ff', skyBot: '#f2fbff', sun: '#f4fbff', sunI: 1.3, hemiS: '#e0f2ff', hemiG: '#7a9ab8', hemiI: 0.6, fog: '#d8ecff', fogN: 50, fogF: 210,
       fluid: 'wasser', fluidY: -2, deep: '#1a5a9a', shallow: '#9fe6ff', grass: '#f4fbff', grass2: '#d8f0ff', cliff: '#9ab8d8', cliff2: '#5a7aa8', music: 'eis', sunDir: [0.45, 0.6, 0.45], grassOn: 0 },
     dschungel: { skyTop: '#2f8fd0', skyMid: '#a8f0c0', skyBot: '#fff8c8', sun: '#fff4c0', sunI: 1.2, hemiS: '#d8ffd0', hemiG: '#3a6a3a', hemiI: 0.8, fog: '#b8e8c0', fogN: 40, fogF: 190,
       fluid: 'wasser', fluidY: -2, deep: '#0f6a5a', shallow: '#4fd0a0', grass: '#4fb048', grass2: '#8ad85a', cliff: '#8a6a4a', cliff2: '#5a4430', music: 'dschungel', sunDir: [0.3, 0.85, 0.3], grassOn: 1 },
-    kristall: { skyTop: '#1a1650', skyMid: '#3a6ac0', skyBot: '#8ae0ff', sun: '#c8f4ff', sunI: 1.0, hemiS: '#a0d8ff', hemiG: '#3a2a6a', hemiI: 0.85, fog: '#3a4a9a', fogN: 35, fogF: 175,
+    kristall: { skyTop: '#1a1650', skyMid: '#3a6ac0', skyBot: '#8ae0ff', sun: '#c8f4ff', sunI: 1.0, hemiS: '#a0d8ff', hemiG: '#3a2a6a', hemiI: 1.3, fog: '#3a4a9a', fogN: 35, fogF: 175,
       fluid: 'nebel', fluidY: -6, deep: '#1a2a6a', shallow: '#5ac8ff', grass: '#8ab0e8', grass2: '#c0a8ff', cliff: '#6a6ab8', cliff2: '#3a3a80', music: 'kristall', sunDir: [-0.3, 0.8, 0.4], grassOn: 0 },
-    nacht: { skyTop: '#0a0a2a', skyMid: '#2a2a6a', skyBot: '#6a4a9a', sun: '#b8c8ff', sunI: 0.9, hemiS: '#8a9ae0', hemiG: '#2a2040', hemiI: 0.8, fog: '#2a2a5a', fogN: 40, fogF: 185,
-      fluid: 'wasser', fluidY: -2, deep: '#0a1a4a', shallow: '#4a6ad8', grass: '#4a8a7a', grass2: '#7ac0a0', cliff: '#5a5a8a', cliff2: '#2a2a50', music: 'nacht', sunDir: [0.5, 0.7, -0.3], grassOn: 1 }
+    nacht: { skyTop: '#0a0a2a', skyMid: '#2a2a6a', skyBot: '#6a4a9a', sun: '#b8c8ff', sunI: 1.4, hemiS: '#8a9ae0', hemiG: '#2a2040', hemiI: 3, fog: '#2a2a5a', fogN: 40, fogF: 185,
+      fluid: 'wasser', fluidY: -2, deep: '#0a1a4a', shallow: '#4a6ad8', grass: '#5aa88e', grass2: '#8ad8b4', cliff: '#5a5a8a', cliff2: '#2a2a50', music: 'nacht', sunDir: [0.5, 0.7, -0.3], grassOn: 1 }
   };
   // ---------- Renderer ----------
   G.init = function (canvas, quality) {
     const hi = quality !== 'niedrig';
     const r = new T.WebGLRenderer({ canvas, antialias: hi, powerPreference: 'high-performance', alpha: false });
-    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
+    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.9;
     r.shadowMap.enabled = quality !== 'niedrig'; r.shadowMap.type = T.PCFSoftShadowMap;
     G.renderer = r; G.quality = quality;
     G.scene = new T.Scene();
@@ -60,7 +60,7 @@
     G.scene.fog.color = c(th.fog); G.scene.fog.near = th.fogN; G.scene.fog.far = th.fogF;
     G.renderer.setClearColor(c(th.fog));
     const su = G.sky.material.uniforms; su.top.value = lin(th.skyTop); su.mid.value = lin(th.skyMid); su.bot.value = lin(th.skyBot); su.sunDir.value.set(...th.sunDir).normalize(); su.sunCol.value = lin(th.sun);
-    const fu = G.fluid.material.uniforms; fu.deep.value = lin(th.deep); fu.shallow.value = lin(th.shallow); fu.skyc.value = lin(th.skyMid);
+    const fu = G.fluid.material.uniforms; fu.deep.value = lin(th.deep); fu.shallow.value = lin(th.shallow); fu.skyc.value = lin(th.skyMid); fu.sunC.value = lin(th.sun); fu.sunD.value.set(...th.sunDir);
     fu.mode.value = th.fluid === 'lava' ? 1 : th.fluid === 'wolken' ? 2 : th.fluid === 'nebel' ? 3 : 0; G.fluid.position.y = th.fluidY;
     G.mats.grassTop.color = c(th.grass); G.mats.cliff.color = c(th.cliff); G.mats.cliffDark.color = c(th.cliff2);
     G.mats.blade.color = c(th.grass2);
@@ -69,6 +69,7 @@
   G.resize = function (w, h, pr) {
     G.renderer.setPixelRatio(pr); G.renderer.setSize(w, h, false); G.camera.aspect = w / h; G.camera.updateProjectionMatrix();
     G.particles.mat.uniforms.scale.value = h * pr * 0.5; G.puffs.mat.uniforms.scale.value = h * pr * 0.5;
+    if (G.post) G.post.resize(Math.max(1, Math.floor(w * pr)), Math.max(1, Math.floor(h * pr)));
   };
   // ---------- Texturen ----------
   function canvasTex(size, draw, repeat = true) {
@@ -169,9 +170,10 @@
   G.island = function (r, h, theme) {
     const grp = new T.Group();
     const pts = [], n = 14;
-    pts.push(new T.Vector2(0.001, 0));
-    pts.push(new T.Vector2(r - 0.35, 0)); pts.push(new T.Vector2(r - 0.08, -0.08)); pts.push(new T.Vector2(r, -0.35));
+    pts.push(new T.Vector2(0.001, -0.12));   // unter der Grasdecke, sonst flimmern beide Flächen
+    pts.push(new T.Vector2(r - 0.7, -0.12)); pts.push(new T.Vector2(r - 0.32, 0)); pts.push(new T.Vector2(r - 0.08, -0.08)); pts.push(new T.Vector2(r, -0.35));
     for (let i = 1; i <= n; i++) { const f = i / n, y = -0.35 - f * (h - 0.35); const w = r * (1.02 - 0.15 * f) * (1 - Math.pow(f, 2.2) * 0.92) + Math.sin(f * 9) * 0.12 * r / 8; pts.push(new T.Vector2(Math.max(0.15, w), y)); }
+    pts.reverse();   // von unten nach oben: Außenseite zeigt nach außen
     const lg = new T.LatheGeometry(pts, Math.max(24, Math.min(64, r * 5 | 0)));
     const cols = [], pos = lg.attributes.position, uv = lg.attributes.uv, th = G.THEMES[theme] || G.THEMES.wiese;
     const top = new T.Color(th.grass), mid = new T.Color('#ffffff'), bot = new T.Color(th.cliff2).multiplyScalar(1.4);
@@ -224,7 +226,7 @@
   function makeFluid() {
     const m = new T.ShaderMaterial({
       fog: true, transparent: false,
-      uniforms: T.UniformsUtils.merge([T.UniformsLib.fog, { time: { value: 0 }, deep: { value: new T.Color() }, shallow: { value: new T.Color() }, skyc: { value: new T.Color() }, mode: { value: 0 } }]),
+      uniforms: T.UniformsUtils.merge([T.UniformsLib.fog, { time: { value: 0 }, deep: { value: new T.Color() }, shallow: { value: new T.Color() }, skyc: { value: new T.Color() }, mode: { value: 0 }, sunC: { value: new T.Color() }, sunD: { value: new T.Vector3(0, 1, 0) } }]),
       vertexShader: `varying vec3 vW; uniform float time; uniform float mode;
         #include <fog_pars_vertex>
         void main(){ vec3 p = position; vec4 w = modelMatrix * vec4(p,1.0);
@@ -232,16 +234,22 @@
           vW = w.xyz; vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;
           #include <fog_vertex>
         }`,
-      fragmentShader: `varying vec3 vW; uniform float time; uniform vec3 deep, shallow, skyc; uniform float mode;
+      fragmentShader: `varying vec3 vW; uniform float time; uniform vec3 deep, shallow, skyc, sunC, sunD; uniform float mode;
         #include <fog_pars_fragment>
+        vec2 h2(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453); }
+        float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i).x,h2(i+vec2(1,0)).x,f.x),mix(h2(i+vec2(0,1)).x,h2(i+vec2(1,1)).x,f.x),f.y); }
+        float zell(vec2 p){ vec2 i=floor(p), f=fract(p); float a=8., b=8.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y), o=g+.5+.42*sin(time*.7+6.28*h2(i+g))-f; float d=dot(o,o); if(d<a){b=a;a=d;} else if(d<b) b=d; } return sqrt(b)-sqrt(a); }
         void main(){
-          float n = sin(vW.x*0.35+time*1.1)*sin(vW.z*0.31-time*0.9) + 0.5*sin((vW.x+vW.z)*0.9+time*2.0) + 0.25*sin(vW.x*1.7-vW.z*1.3+time*2.7);
-          vec3 V = normalize(cameraPosition - vW); float fres = pow(1.0 - clamp(V.y,0.0,1.0), 3.0);
-          vec3 c;
-          if (mode > 0.5 && mode < 1.5) { float f = 0.5 + 0.5*sin(vW.x*0.25 + n*1.4 + time*0.6); c = mix(deep, shallow, f*f) * (1.3 + 0.4*n); c += vec3(1.0,0.7,0.2) * smoothstep(1.2,1.7,n) * 0.8; }
-          else if (mode > 1.5) { float f = 0.5 + 0.25*n; c = mix(deep, shallow, f); c = mix(c, skyc, fres*0.5); }
-          else { c = mix(shallow, deep, clamp(0.55 + 0.22*n, 0.0, 1.0)); c = mix(c, skyc, fres*0.55);
-            float sp = smoothstep(0.93, 1.0, sin(vW.x*2.1+time*3.0)*sin(vW.z*1.7-time*2.4)); c += sp*0.5; }
+          vec2 q = vW.xz; float dist = length(cameraPosition - vW), nah = exp(-dist*.018);
+          float w1 = vn(q*.09 + time*.12), w2 = vn(q*.31 - time*.22), n = w1*.65 + w2*.35;
+          vec3 V = normalize(cameraPosition - vW); float fres = pow(1.0 - clamp(V.y,0.0,1.0), 3.0); vec3 c;
+          if (mode > 0.5 && mode < 1.5) { float e = zell(q*.2 + n*1.2); c = mix(shallow*1.5, deep*.55, smoothstep(.02,.3,e)); c = mix(c, vec3(.16,.04,.05), smoothstep(.22,.6,e)*(.35+.4*w2)); c += shallow*.35*smoothstep(.62,.9,w1); }
+          else if (mode > 1.5) { float f = smoothstep(.25,.8, vn(q*.05+time*.05)*.55 + vn(q*.14-time*.07)*.3 + vn(q*.42)*.15); c = mix(deep*.82, shallow, f); c = mix(c, skyc, fres*0.45); }
+          else {
+            float e = .35; vec2 r = q*.5 + time*.25; vec3 N = normalize(vec3((vn(r)-vn(r+vec2(e,0.)))*(.25+nah), 1., (vn(r)-vn(r+vec2(0.,e)))*(.25+nah)));
+            c = mix(deep, shallow, smoothstep(.25,.85,n)*.75); c = mix(c, skyc, clamp(fres*.6 + N.x*.12,0.,1.));
+            float ka = 1.-smoothstep(.0,.13, zell(q*.34 + n*.8)); c += shallow*ka*.42*nah;
+            c += sunC*pow(max(0., dot(reflect(-V,N), normalize(sunD))), 90.)*.9; }
           gl_FragColor = vec4(c, 1.0);
           #include <tonemapping_fragment>
           #include <encodings_fragment>
@@ -302,7 +310,7 @@
     g.add(mesh(sph(r * 0.2, 10, 8), new T.MeshBasicMaterial({ color: '#ffffff' }), r * 0.18, r * 0.3, r * 0.68, 1, 1, 1, false));
     return g;
   }
-  G.eye = eye;
+  G.eye = eye; G.sph = sph; G.mesh = mesh; G.canvasTex = canvasTex;
   // Pufi: rosafarbener Wolkendrache mit Blattkamm (eigene Figur), Tamo als Wolkentapir auf dem Rücken
   G.makePufi = function () {
     const root = new T.Group(), body = new T.Group(); root.add(body);

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "600374698c06",
- "generated": "2026-12-30T09:53:30+00:00",
- "commit": "a752eec214a87bf5c727c97ccb303a496a518968",
+ "version": "1c97efa5f23c",
+ "generated": "2026-12-30T11:15:29+00:00",
+ "commit": "d577bbf008d51dd672b3014d353e896909b556a8",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -18453,8 +18453,8 @@
   },
   {
    "p": "games.js",
-   "s": 56001,
-   "h": "65c959e08e35dee19f4c49da93449157c12b963c46275fa8a5dbfb1fe19f00ad"
+   "s": 55880,
+   "h": "383f644e00781122fbab57f6c1743f3ab80241a6913a6ec4cfc4c131d4135ee5"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18533,8 +18533,8 @@
   },
   {
    "p": "guides.js",
-   "s": 166625,
-   "h": "b6f9ef8e9ee1daf2c2305d84d4b036a0f39b555a689e7df614785f7cfffc47c6"
+   "s": 166274,
+   "h": "d05ce593f6ac0acaebe0b7439fcf76c08e7ef01826d60df61c0214b9ac6f6d5e"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18823,8 +18823,8 @@
   },
   {
    "p": "guides/pufi-farbwind.json",
-   "s": 58325,
-   "h": "9f0181b8ab3de0dd521613f4c51ac9388bc76d401e35cb44deb5c5138c053192"
+   "s": 52304,
+   "h": "d7c9e20268a65afbe22c0d432f487e2534a136223bde87711ca3ca91c1c79a0f"
   },
   {
    "p": "guides/radio-bingo.json",
@@ -24332,29 +24332,59 @@
    "h": "43171da5b421d853149f55533f85dcd51b7fa7cd8ea880dd75bfbb2b8b322bc0"
   },
   {
+   "p": "pufi-farbwind/3d/bosse.js",
+   "s": 17568,
+   "h": "00fc14db54fb19a0e926e0959855c695a349e1ba2c6c3b9649143b30c132ba7a"
+  },
+  {
+   "p": "pufi-farbwind/3d/effekte.js",
+   "s": 5493,
+   "h": "26fa8c399ef9400ff87bb84e51fabd1d58849d2c105243c4a0474c5f8e91b566"
+  },
+  {
+   "p": "pufi-farbwind/3d/figuren.js",
+   "s": 24928,
+   "h": "077260d777b60c96598e058e0a10ffba9255d0386b4226de5d6748c27b1f6b41"
+  },
+  {
    "p": "pufi-farbwind/3d/grafik.js",
-   "s": 59410,
-   "h": "94fb36690c7124d13e4bc7121a2044d8df17174667c341ad1294e71358c87ecf"
+   "s": 60811,
+   "h": "570b34e910c041599c385f04a9f867365dd548247a23abf92864400468b3e2af"
+  },
+  {
+   "p": "pufi-farbwind/3d/hexe.js",
+   "s": 15053,
+   "h": "3ef9e5bb964a7824210e44c45232830f5131aabd8425fff52a9a84d21a0082ef"
+  },
+  {
+   "p": "pufi-farbwind/3d/hindernisse.js",
+   "s": 11356,
+   "h": "4ef4830559189f5968b6fdcbd6fb081f9a3b4e2767a19c351d5399e157175260"
   },
   {
    "p": "pufi-farbwind/3d/klang.js",
-   "s": 20907,
-   "h": "04906a5de99ae1e05e594425454bd00da5371aefe1b2f2085bbfc5473a114d56"
+   "s": 25921,
+   "h": "2335c41e2c34de0f828f5d8ab8eccb1bdb113bb246c7e7b2691ed4cabc110246"
   },
   {
    "p": "pufi-farbwind/3d/spiel.js",
-   "s": 93418,
-   "h": "8c3717b05281dc7839e3b5dd1c1ba7f4376ad00fb1178bbdaaa88e376cca5067"
+   "s": 114589,
+   "h": "0fb78de25c9021e44104de1298034c886513a6ce8f98f0f2c662fdc14dcfdab6"
   },
   {
    "p": "pufi-farbwind/3d/stil.css",
-   "s": 16073,
-   "h": "7c7d038032ec8f497c2332311f907c00a0abdd0d93303a8e672d29b908dabdda"
+   "s": 24348,
+   "h": "15c680ea26c792e3c6fd3b5d7c4d88fcf0ee9da5a69dc5f83a69283c4709108e"
+  },
+  {
+   "p": "pufi-farbwind/3d/szenen.js",
+   "s": 12979,
+   "h": "39edb26d773c32b5c0ad4bd28f67b9b219ae1d132e611a97c7cfe7b9eb74b419"
   },
   {
    "p": "pufi-farbwind/3d/welten.js",
-   "s": 39863,
-   "h": "a2158e6dee8ef98ed890a8dbed3bc94d40b2111e7bc5b885b675aeb788aaef4b"
+   "s": 52614,
+   "h": "08b3a30c224f998445ced479f696d8312d691ec25a9058ee8bcae3ba2dba86f4"
   },
   {
    "p": "pufi-farbwind/assets/retro-bloecke.png",
@@ -24362,74 +24392,9 @@
    "h": "2ceef2ad6bb440f57511fa5d006ea3877250fce44355d697dc7e53019c05330b"
   },
   {
-   "p": "pufi-farbwind/assets/sfx/button.mp3",
-   "s": 2061,
-   "h": "fffed1fba48f2627bbdedecd1739822b0c25411ba63667d912419581c2eb5642"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/gift.mp3",
-   "s": 2061,
-   "h": "120cdebec3abb59ed9478ed2ffb5a8b327b3bfade888255b8d4a9cec30a4748d"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/hit.mp3",
-   "s": 2061,
-   "h": "406e3599e13d194cac9526e1f13a06660f614353ef9fa2e7689fd7e47aa40c84"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/hurt.mp3",
-   "s": 1809,
-   "h": "e69a7874474b6d6dc394f27e8f506f70c1027a88d571d06d7aaf938098acbbcf"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/jump.mp3",
-   "s": 2313,
-   "h": "293a4fef2c251d8b9c8b4bdce7dfae8a53d8afe343534b8ad360f2a0de49b3a8"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/kid-jump.mp3",
-   "s": 1557,
-   "h": "6ac54426f4bcf78859d34ec4b9370f0bff976c6935f46ae8fac8fc7446db9899"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/kid.mp3",
-   "s": 4329,
-   "h": "a3c0bf66c052162a0e5620d62e3a76685e6e114dd88c8f925c67104028c89f5e"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/leaf.mp3",
-   "s": 1557,
-   "h": "68d75684ee3d606aa2eccab326525fadc8622ba0f43531a86d7e06cb6859fd58"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/life.mp3",
-   "s": 1557,
-   "h": "3b51d1cdca627353fa36e04f361b085dbc5f4a44baa181f6858d5a6e5f239df4"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/on-ground.mp3",
-   "s": 1053,
-   "h": "6cf34c5afb864f09364a528132dc38d01c8b11b44222cbe01178c5de56456bd4"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/shoot-normal.mp3",
-   "s": 1053,
-   "h": "ddaa4c6e214da8671513a88c80f5ea87ee90d203b2e2ffb6091803ca3da8d784"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/super-jump.mp3",
-   "s": 6093,
-   "h": "6fc317e596d11fda227385e9fa3b299e192c8f93afc2447cf77f4e3a95da5800"
-  },
-  {
-   "p": "pufi-farbwind/assets/sfx/ultra-jump.mp3",
-   "s": 12141,
-   "h": "d24522efa56ebf2e22d5a3158de5a4e20f20dfc52d9c5665069c0673f0d1b794"
-  },
-  {
-   "p": "pufi-farbwind/card.svg",
-   "s": 2632,
-   "h": "b3432523e5c0523d136976adb03ae398984c1a2f34de1582c085b82a447444a8"
+   "p": "pufi-farbwind/card.jpg",
+   "s": 174048,
+   "h": "992ed77a26b9d9209a97ea4604bfa8c7db54b639923617532e9f092484bb1a6f"
   },
   {
    "p": "pufi-farbwind/game.js",
@@ -24437,14 +24402,24 @@
    "h": "954a2161d9b7582b5607f1fcb848e4282bc528fdb3ca866f34f91da02d88b359"
   },
   {
+   "p": "pufi-farbwind/icon-192.png",
+   "s": 58698,
+   "h": "31d5f30c2f66abaa85330832f49f1272682177124ce6d2e7fbd299a3de73b7cb"
+  },
+  {
+   "p": "pufi-farbwind/icon-512.png",
+   "s": 303715,
+   "h": "7552c49cef6f3cb186bb5a0ce637d346926c2753e09ec08996d9120ca52cfbf2"
+  },
+  {
    "p": "pufi-farbwind/index.html",
-   "s": 4323,
-   "h": "8637f4676b9f3b70f6454064b02fc69ed9a6d5db078c4df83b84ebd75ca06247"
+   "s": 4871,
+   "h": "73a86d22d3dc66fdd5059aeb634a45efd664339595ef248136f76f10e3adef13"
   },
   {
    "p": "pufi-farbwind/klassik.html",
    "s": 13933,
-   "h": "019b5a505b802b8ad9be2957f0dcdd354baa71d531da3974723e7e4d09c7dfea"
+   "h": "391066baf2d07dbdb8cd26d1946ac66c7bedc6c9eb7bb1dc3612158860abb3e1"
   },
   {
    "p": "pufi-farbwind/levels.js",
@@ -24453,13 +24428,13 @@
   },
   {
    "p": "pufi-farbwind/manifest.webmanifest",
-   "s": 527,
-   "h": "89550daed4562be6b3c992e46f85a6cd2699872951b0f82d341bb2f8daca555e"
+   "s": 624,
+   "h": "5c46473944a221bcda043749ddccafbbbb79e242f7738ab3df08c820442b9446"
   },
   {
    "p": "pufi-farbwind/sw.js",
-   "s": 1038,
-   "h": "9bcec6fff39b019dfc217e6c04b9285c988882cdd088043e90bbbe1e62db1879"
+   "s": 1186,
+   "h": "bde527605b5531c77540e1ab689a165badb4dbcaca3fff888984ea771a015d86"
   },
   {
    "p": "pufi-farbwind/wolkenpfad/audio.js",
@@ -24474,7 +24449,7 @@
   {
    "p": "pufi-farbwind/wolkenpfad/index.html",
    "s": 5193,
-   "h": "f6103781a7c08699507012f98532b0556ee9bcc01e35d041ab1afd2f9636712c"
+   "h": "cfa6dd65016d6bac371ca2aaa3dc289da8d8e78514a5df4112dac32e3fdb322c"
   },
   {
    "p": "radio-bingo/assets/fredoka-latin-wght-normal-DM6njrJ3.woff2",
@@ -35733,8 +35708,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 243167,
-   "h": "97e33dc555ba5ecd9c3959fb9f31b78ba7ee6e4698aa8c1b086b69313962fda9"
+   "s": 242704,
+   "h": "b137760984a0deb142c82b9492c2b022b2aad51b083e032d4401d6e2ba8956cc"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -38872,6 +38847,11 @@
    "h": "97e92c480bb6c6ec59806af033b01e42473b8fccb734256110beb0940bd6026a"
   },
   {
+   "p": "thumbs/pufi-farbwind.webp",
+   "s": 53556,
+   "h": "9604f9678afb99478f2b1dffb45b8b22f29b5962d99b8ee6e865dfe54d9050f3"
+  },
+  {
    "p": "thumbs/radio-bingo.webp",
    "s": 24142,
    "h": "f0a623c25f451d87ddc3542bf18f6266edeceed9c9a124b5385af3eedea9aa9d"
@@ -38943,8 +38923,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2095,
-   "h": "ba767efd91b229a87d965649d38958d4a95cef78adfed9d653062d31f0abea43"
+   "s": 2124,
+   "h": "b1d6bee4deeca707d27fcaacdc2e13b4f9e84237ae71027c70e22ca6fa852db2"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -93447,29 +93427,29 @@
    "h": "026917766f534c156286f07975850978dabf17c42e742bbfaaebbcb2215e4e11"
   },
   {
-   "p": "zotik/assets/basisTextureLoader-c_ecsf2J.js",
+   "p": "zotik/assets/basisTextureLoader-B6Zus64_.js",
    "s": 29845,
-   "h": "b9703c3376dfbb926b94d2733e5de9ddbbdbb6643525d5f709b239c91e466ba5"
+   "h": "c728b535ad2cc4aa10828004c2ee8aa3ce17f8c880c087bb96e424c667a853ce"
   },
   {
-   "p": "zotik/assets/bphys-B5XSS7c2.js",
+   "p": "zotik/assets/bphys-CyfieOeT.js",
    "s": 102644,
-   "h": "2966489ebae7134ad228f862eb9d78732b168f9ebb29f4a08a2f2aa5fc752d25"
+   "h": "ae98a23b136e83a65679b5e3605abf9a2485360e051928eaf781326d4a3ebe6c"
   },
   {
-   "p": "zotik/assets/cubemapToSphericalPolynomial-Dbxe3qK1.js",
+   "p": "zotik/assets/cubemapToSphericalPolynomial-DNam0a3d.js",
    "s": 3667,
-   "h": "55dd18dea89c337e64f2bd65989fe2e81cf9090d7b4328a5ed576614885b7dd2"
+   "h": "32b4464fdc906ea2e484155829e5e1a54932a6312ba7e8c503ff59e40a14cf99"
   },
   {
-   "p": "zotik/assets/dds.pure-ZjahkFHq.js",
+   "p": "zotik/assets/dds.pure-BRutDy1K.js",
    "s": 7054,
-   "h": "69420a2713767b15ac6fddd8ec9057d0f9cacd27df250b6ad5058d2341b5044f"
+   "h": "14d51171188ea58e515b2a67617c86d6bd15f58519810b032c0b91982d8627af"
   },
   {
-   "p": "zotik/assets/ddsTextureLoader-BkRZWiQK.js",
+   "p": "zotik/assets/ddsTextureLoader-BOtMgP4w.js",
    "s": 1317,
-   "h": "7afc2bb0b472d50a3145867ca7a5d2abfae624e2bed06b13cb1c8a4df72ba745"
+   "h": "b287e1f894195ff8334b2e137c6883e72692c5ca87412870f83a85ba3c9c7ffd"
   },
   {
    "p": "zotik/assets/empty-Dd4V9ggj.js",
@@ -93477,9 +93457,9 @@
    "h": "2daa995e49659d6afb5d023678f1442a2d9742a9d3b1327547662112e45048e7"
   },
   {
-   "p": "zotik/assets/envTextureLoader-D11h56mq.js",
+   "p": "zotik/assets/envTextureLoader-CWufTnHX.js",
    "s": 31696,
-   "h": "2377e3b3bbb111628a639e8a982b1d5a767fe14e378935dd26fa1ceccdb33c60"
+   "h": "62a6cdf348a626a63cc23fc1c48f38ad99cf93ceff0a9b2e6b4ea5606869e2c4"
   },
   {
    "p": "zotik/assets/hdrTextureLoader-uIlgWB6O.js",
@@ -93487,19 +93467,19 @@
    "h": "2da05798051a7530a370ef4ce02dbbdc787e5388cbde876441600f3a684c218f"
   },
   {
-   "p": "zotik/assets/iesTextureLoader-C-B0sFIc.js",
+   "p": "zotik/assets/iesTextureLoader-YgLfObNa.js",
    "s": 2489,
-   "h": "2e3831a4d78238fbf32e5700bfb119d4670147c7e44dbb5b64fa9d910b6644ae"
+   "h": "45b9dcac44f4999c1a6685d9cd38759c4e1cb5856dc21340d0c86ebcc37e6f79"
   },
   {
-   "p": "zotik/assets/index-DI4mjnwy.js",
-   "s": 3124366,
-   "h": "1be4ccb8b3bc6454a8aef318a1cca923531f5600a7ccd5e0b2d26aacd8bec917"
+   "p": "zotik/assets/index-D01ZJcFt.js",
+   "s": 3130996,
+   "h": "b7dcfa301566215a04a42c91eab4699f15c2073e531a795a0953bc7c218b62ef"
   },
   {
-   "p": "zotik/assets/ktxTextureLoader-BEslcX-N.js",
+   "p": "zotik/assets/ktxTextureLoader-pP7SDtQt.js",
    "s": 16756,
-   "h": "3d4f089297223f26023d335cb324a12361a929251656aa0177ce6f407f81127d"
+   "h": "4ddb7ea4d29dc047b8deb4579cc961f2c2b9f906b6e516fee7d9eeae2ef73b10"
   },
   {
    "p": "zotik/assets/mesh.vertexData.functions-ayNlGC5K.js",
@@ -93507,29 +93487,29 @@
    "h": "109b0c291f78ec6b98053b23c7a9ce01eb8bcee909a0964ce337a68a9b4bc61e"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-BC2tsUFy.js",
+   "p": "zotik/assets/postprocess.vertex-DODcgXv7.js",
    "s": 459,
-   "h": "574a3846f09ddc489dda0ff4dec758767bf06606467a433bdb6a0cea1abae6c9"
+   "h": "efad46b032012dcd50f6588b62eb6e98ba8c4fd825b86f14d9fa048041546c2c"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-BCa7VkSb.js",
+   "p": "zotik/assets/postprocess.vertex-fUhpRojP.js",
    "s": 583,
-   "h": "4625c5624c195a1b592fb56ec108cd5a2bdd46d3bda4dd4943278aaedfc2cf52"
+   "h": "40d1a3db7b5c4cc307ab1c750a5fa912dbd451930345639fd2b3d31773e2dcbc"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-Blsw09PZ.js",
+   "p": "zotik/assets/rgbdDecode.fragment-9xpkGjCg.js",
    "s": 7135,
-   "h": "e0ab57d630c67e83f7a34837a685e8db5cf814c06496c2619e9ec5d1863235cf"
+   "h": "f26fafb8886240ca7f7402832d536fcc6ab74f93fc3b22f0475a399a54f84aaa"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-DKkbH-Uv.js",
+   "p": "zotik/assets/rgbdDecode.fragment-v4pxJOE-.js",
    "s": 7344,
-   "h": "2d66da89429fa4f6717304f85762ad2fbd4fbbacca0a25b08232b5b977d3032e"
+   "h": "eb686e7a1319f3a9a123b0ea8d7f144a9d53911d189652dc4e84b62066f569c5"
   },
   {
-   "p": "zotik/assets/tgaTextureLoader-DHTaSnRI.js",
+   "p": "zotik/assets/tgaTextureLoader-Crw4p2uL.js",
    "s": 3527,
-   "h": "e5c5cbc02c82bfd149925ac81def2a6e5586a268977dc0eca255265472907496"
+   "h": "ba3d1057225a4612e57274cb2ac2b92e9a124b68bab9bf7eee7522862d43bd56"
   },
   {
    "p": "zotik/assets/zotik-180-sQKcJfHD.png",
@@ -93569,7 +93549,7 @@
   {
    "p": "zotik/index.html",
    "s": 82755,
-   "h": "09d9eb0f7e7e9af73c3ccaf8a6abf4ee0c184ab0c25910910981edcdada67816"
+   "h": "7d6c9417f4a834e0db1104642409d1cc3f4a26b1a33657c8bc6d01853fd716ec"
   },
   {
    "p": "zotik/manifest.webmanifest",
@@ -94020,6 +94000,11 @@
    "p": "zotik/models/vf/vk_m9.glb",
    "s": 937204,
    "h": "bddc3e07253d00c6236a555c5c2c8dc5b1677fbc03f8a1003819bdedbe0ec05f"
+  },
+  {
+   "p": "zotik/models/welt/lunaris.glb",
+   "s": 1876068,
+   "h": "8872cdc7b9bc592f62befa66f74e4b2d2734a164e03d76ef3adc765da3f4f393"
   },
   {
    "p": "zotik/models/wz/wz.glb",
