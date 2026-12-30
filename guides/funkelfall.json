@@ -16,7 +16,7 @@
     "Tagesinsel: jeden Tag eine neue Strecke, für alle dieselbe.",
     "Figuren: Figur wählen und Anzüge für Funken kaufen.",
     "Einstellungen: Musik, Geräusche, Grafik, Hilfe, Kamera, Wackeln, Knopfseite, Tasten und Sprache.",
-    "Erfolge und Extras: Geschichte, Steuerung, Statistik, Google-Speicher und das alte KIKO."
+    "Erfolge und Extras: Geschichte, Steuerung, Statistik und Google-Speicher."
    ]
   },
   {
@@ -669,7 +669,7 @@
  "faq": [
   {
    "q": "Was ist aus KIKO geworden?",
-   "a": "FUNKELFALL ist die komplett neu gebaute und erweiterte Fassung. Das alte KIKO findest du weiter in der Spieleliste und unter Extras."
+   "a": "FUNKELFALL ist die komplett neu gebaute und erweiterte Fassung. Sie ersetzt das alte KIKO. Dein KIKO-Spielstand auf diesem Gerät wird beim ersten Start übernommen."
   },
   {
    "q": "Ich finde einen Stern nicht. Verpasse ich etwas?",

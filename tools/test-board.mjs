@@ -120,7 +120,7 @@ ok('Registry: Schlüsselnamen kommen im Spielcode vor (Tippfehler-Schutz)', () =
     }
   }
 });
-ok('Registry: Spiele mit abweichendem Skriptpfad (Kiko) laden das Board-Skript', () => {
+ok('Registry: Spiele mit abweichendem Skriptpfad laden das Board-Skript', () => {
   for (const [g, info] of games) {
     if (!REG[g]) continue;
     const src = /src="([^"]+)"/.exec(info.tag)?.[1] ?? '';

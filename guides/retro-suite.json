@@ -4,7 +4,7 @@
   {
    "t": "Worum es geht",
    "p": [
-    "Die Retro Gamesuite ist eine Sammlung aus einundzwanzig eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level und Musik sind neu erfunden, bei den Märchenspielen stehen alte, freie Märchen Pate. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen.",
+    "Die Retro Gamesuite ist eine Sammlung aus dreißig eigenen Spielen im Stil der 16-Bit-Zeit. Figuren, Level und Musik sind neu erfunden, bei den Märchenspielen stehen alte, freie Märchen Pate. Das Bild ist breit, läuft mit 60 Bildern pro Sekunde und kann auf Wunsch wie ein alter Röhrenfernseher aussehen.",
     "Die Spiele sind auf lange Spielzeit gebaut: viele Level, Pokale, Geschichten mit Spielstand und dauerhafte Verbesserungen."
    ]
   },
@@ -301,19 +301,105 @@
    ]
   },
   {
+   "t": "Kranichflug",
+   "p": [
+    "Im Papierkranich fliegst du in den Bildschirm hinein, zehn Flüge durch gefaltete Landschaften. Nach den Wellen wartet jedes Mal ein Endgegner mit gelbem Kern. Im Titelmenü stellst du Leicht, Normal oder Schwer ein."
+   ],
+   "list": [
+    "A halten schießt dorthin, wohin das Fadenkreuz zeigt.",
+    "B, L oder R macht eine Rolle. Geschosse prallen dabei ab und fliegen zurück.",
+    "X zündet eine Konfettibombe, Y ist der Turbo.",
+    "Goldene Ringe flicken die Flügel, unter Bögen hindurch gibt es Extrapunkte."
+   ]
+  },
+  {
+   "t": "Teppichtaktik",
+   "p": [
+    "Blaues gegen rotes Blechspielzeug, Zug um Zug auf dem Kinderzimmerteppich. Zwölf Einsätze gegen den Rechner und drei Karten zu zweit an einem Gerät. Du gewinnst mit der Eroberung der roten Burg oder wenn Rot nichts mehr hat. Ein laufendes Gefecht wird gespeichert."
+   ],
+   "list": [
+    "A wählt eine Figur, zeigt ihre Reichweite und bestätigt. B geht zurück.",
+    "L und R springen zur nächsten Figur, X beendet den Zug.",
+    "Zinnsoldaten erobern Keksdosen (100 Knöpfe pro Zug), Spielzeugkisten und Burgen.",
+    "Auf einer freien eigenen Spielzeugkiste baust du mit A Nachschub.",
+    "Zu schwer? Im Titelmenü auf „Taschengeld: Viel“ stellen, dann gibt es 200 Knöpfe extra pro Zug."
+   ]
+  },
+  {
+   "t": "Fell & Fäuste",
+   "p": [
+    "Igel Ivo boxt sich durch acht Gegner und danach durch acht härtere Revanchen. Es geht nicht ums Draufhauen, sondern ums Lesen: Jeder Gegner kündigt seine Schläge an."
+   ],
+   "list": [
+    "A rechte, B linke Faust. Mit Hoch dazu geht der Schlag zum Kopf, sonst zum Bauch.",
+    "Links und rechts weichen aus, Runter duckt, Y halten deckt.",
+    "Leuchtet der Gegner gelb, kommt eine Gerade, bei Rot ein Aufwärtshaken, bei Blau ein Schwinger.",
+    "Ein Treffer genau beim Ausholen bringt einen Stachel, X macht daraus einen Riesenschlag."
+   ]
+  },
+  {
+   "t": "Hinterhofkörbe",
+   "p": [
+    "Straßenbasketball zwei gegen zwei über zwei Halbzeiten. Such dir eines von acht Teams aus und schlag die anderen auf der Leiter. Zu zweit spielt ihr gegeneinander oder zusammen gegen das stärkste Team."
+   ],
+   "list": [
+    "A halten springt, Loslassen wirft. Ganz oben ist der beste Moment.",
+    "Y halten rennt. Rennen und A nahe am Korb ist ein Dunk.",
+    "B passt, in der Abwehr klaut B und A blockt.",
+    "Drei Körbe in Folge vom selben Spieler: Er brennt und trifft fast alles."
+   ]
+  },
+  {
+   "t": "Drei im Turm",
+   "p": [
+    "Juna, Balduin und Pips kommen nur zusammen durch das leuchtende Tor. 15 Stockwerke, Feld für Feld und ohne Zeitdruck. Jeder Zug lässt sich zurücknehmen."
+   ],
+   "list": [
+    "B wechselt die Figur, L und R gehen zur vorigen oder nächsten.",
+    "Juna: A springt über Lücken bis zwei Felder oder klettert zwei Felder hohe Wände hoch.",
+    "Balduin schiebt Kisten beim Laufen. A zerschlägt rissige Wände oder wirft Pips nach vorn.",
+    "Pips passt durch Mauselöcher, A schießt auf Hebel in gerader Linie.",
+    "X nimmt Züge zurück. Wer eine Weile überlegt, sieht den Tipp noch einmal."
+   ]
+  },
+  {
+   "t": "Zackzack!",
+   "p": [
+    "Direktor Zacks Blitzvarieté: 24 Spiele von je vier Sekunden, die immer schneller werden. Vier Shows mit eigenem Thema, eine große Gala mit allem, dazu Endlos und Blitzlauf. Am Ende jeder Show wartet eine längere Schlussnummer."
+   ],
+   "list": [
+    "Vor jeder Nummer siehst du, ob das Steuerkreuz, A oder beides gebraucht wird.",
+    "Der Zuruf sagt, was zu tun ist. Die Lampen unten zeigen die Zeit.",
+    "Eine verpatzte Nummer kostet eine von vier Kerzen.",
+    "Im Blitzlauf hast du nur eine Kerze."
+   ]
+  },
+  {
+   "t": "Fliesenzauber",
+   "p": [
+    "Zahlenbilder: Die Zahlen am Rand sagen, wie viele Fliesen in einer Reihe oder Spalte am Stück liegen. 40 Bilder in drei Größen, alle ohne Raten lösbar, und im Musterkeller endlos neue Muster. Fertige Bilder hängen an Minas Bilderwand."
+   ],
+   "list": [
+    "A legt eine Fliese, B markiert ein Feld als frei. Halten und bewegen setzt mehrere.",
+    "L und R springen fünf Felder weiter.",
+    "Eine falsche Fliese zerbricht und zählt als Fehler.",
+    "X löst die aktuelle Reihe, kostet aber einen Stern."
+   ]
+  },
+  {
    "t": "Bedienung",
    "list": [
     "Tastatur: Pfeile oder WASD, Leertaste oder Enter = A, J oder Umschalt = B, L = X, I oder F = Y, Q = L, E = R, Esc oder P = Pause.",
     "Touch: Steuerkreuz links, die vier Knöpfe A, B, X und Y rechts im Kreuz, je nach Spiel dazu L und R, Pause oben rechts.",
     "Controller: Stick oder Steuerkreuz, unterer Knopf = A, rechter = B, linker = Y, oberer = X, Schultertasten = L und R, Start = Pause.",
     "TV: Pfeile, OK und Zurück reichen zum Spielen. Für das Kampfspiel und den Shooter ist ein Controller bequemer.",
-    "Zu zweit an einem Gerät: Dachduell, Brausebande, Perlenfall, Gassenhelden, Blechsturm, Kleckergolf und Krümelrennen."
+    "Zu zweit an einem Gerät: Dachduell, Brausebande, Perlenfall, Gassenhelden, Blechsturm, Kleckergolf, Krümelrennen, Hinterhofkörbe und Teppichtaktik (abwechselnd)."
    ]
   },
   {
    "t": "Speichern, Sterne und Erfolge",
    "p": [
-    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt 27 Erfolge, die auch auf der Erfolge-Seite erscheinen."
+    "Rekorde, Sterne, Spielstände und Optionen liegen auf dem Gerät. In den Optionen kannst du sie zusätzlich mit Google sichern. Es gibt 38 Erfolge, die auch auf der Erfolge-Seite erscheinen."
    ]
   }
  ],
@@ -321,7 +407,7 @@
   {
    "t": "Für den Einstieg",
    "p": [
-    "Zum Reinkommen eignen sich Flocke, die Dachgassen in Kupferkalle oder ein Einzelrennen auf dem Salzspiegel. Wer lange an einem Spiel bleiben will, nimmt Moorlicht, Echotiefe, Die letzte Stunde oder Hollerhof. In Dachduell und Korallenstern ist Leicht ein guter Anfang."
+    "Zum Reinkommen eignen sich Flocke, die Dachgassen in Kupferkalle oder ein Einzelrennen auf dem Salzspiegel. Wer lange an einem Spiel bleiben will, nimmt Moorlicht, Echotiefe, Die letzte Stunde oder Hollerhof. In Dachduell und Korallenstern ist Leicht ein guter Anfang. Für zwischendurch passen Zackzack! und Fliesenzauber, zum Grübeln Drei im Turm und Teppichtaktik."
    ]
   },
   {
@@ -342,7 +428,14 @@
     "Kellerlicht: Kämpfe in Gängen, dann kommt nur ein Gegner an dich heran.",
     "Kleckergolf: Zu schnelle Bälle springen über das Loch.",
     "Krümelrennen: Bessere Reifen helfen auf engen Strecken am meisten.",
-    "Hollerhof: Gieße jeden Tag, sonst wächst nichts."
+    "Hollerhof: Gieße jeden Tag, sonst wächst nichts.",
+    "Kranichflug: Rolle in dichte Schüsse hinein. Zurückgeworfene Geschosse treffen den Endgegner dreimal so hart.",
+    "Teppichtaktik: Lass Rot in deine Reichweite kommen und greif zuerst an. Verletzte Figuren auf eigene Häuser stellen.",
+    "Fell & Fäuste: Weich zuerst nur aus und zähl mit. Nach jedem Fehlschlag hast du ein kurzes Fenster.",
+    "Hinterhofkörbe: Pass zum freien Mitspieler, statt gegen eine Hand zu werfen.",
+    "Drei im Turm: Überleg vom Tor aus rückwärts, wer zuletzt durch welche Tür muss.",
+    "Zackzack!: Lies das Zeichen vor der Nummer, dann liegt der Daumen schon richtig.",
+    "Fliesenzauber: Fang mit den größten Zahlen an und markier sichere Lücken."
    ]
   },
   {
@@ -353,7 +446,9 @@
     "Verklemmte Steinblöcke in Moorlicht: Raum verlassen und wieder betreten.",
     "Tiefe Feger lassen sich im Stehen nicht blocken.",
     "In den Hüpfspielen auf Stachelwesen springen: Nimm dafür den B-Angriff.",
-    "Endgegner der Hüpfspiele angreifen, bevor sie taumeln."
+    "Endgegner der Hüpfspiele angreifen, bevor sie taumeln.",
+    "In Fell & Fäuste blind drauflosschlagen: Geblockte Schläge kosten Herzen, ohne Herzen wird Ivo müde.",
+    "In Teppichtaktik Kanonen nach vorn stellen: Aus der Nähe können sie sich nicht wehren."
    ]
   }
  ],
@@ -524,6 +619,89 @@
     "Glutfähre: Unter den Klingen auf dem Floß nicht springen.",
     "Laternenspinne: Nach dem Absturz läuft sie einmal quer durch den Raum und taumelt am Rand."
    ]
+  },
+  {
+   "t": "Fell & Fäuste: die Gegner",
+   "list": [
+    "Gelb: ausweichen oder decken. Rot: zur Seite. Blau: ducken.",
+    "Gockel Günter: Wenn er kräht, triff seinen Bauch.",
+    "Fridolin Frosch: Viele Schwinger, also ducken.",
+    "Kater Kasimir: Bei einer Finte zuckt er nur. Warte ab.",
+    "Oskar Ochs: Nach jedem Fehlschlag steht er lange offen.",
+    "Haken-Hanni: Geraden decken, nach der Serie kontern.",
+    "Kroko-Kuno: Seine Deckung wandert zwischen Kopf und Bauch. Triff, wo sie fehlt.",
+    "Nora Nashorn: Nur nach einem Fehlschlag tut es ihr weh.",
+    "König Bruno: Alles zusammen und schnell. Stacheln für ihn aufheben."
+   ]
+  },
+  {
+   "t": "Kranichflug: Endgegner",
+   "list": [
+    "Falterkönigin Flatter: Folge ihrem Bogen und bleib auf dem gelben Kern.",
+    "Kistenkoloss: Er schießt Fächer und danach eine Spirale. Rolle hindurch, statt auszuweichen.",
+    "Knickkrabbe: Schieß die Sterne ab, die sie losschickt.",
+    "Laternendrache: Der Kern ist am Kopf, der Körper schluckt Schüsse.",
+    "Der Zerknüller: Konfettibomben und zurückgerollte Geschosse aufheben, bis er halb leer ist."
+   ]
+  },
+  {
+   "t": "Teppichtaktik: Einsätze",
+   "list": [
+    "Frühe Einsätze: Mit Zinnsoldaten zuerst die nahen Keksdosen holen.",
+    "Milch verschüttet: Der Mittelsteg ist eng. Ein Panzer hält ihn, der Stiftwerfer wartet dahinter auf Flieger.",
+    "Rote Übermacht: In der Nähe der eigenen Burg auf Klötzen warten, bis der erste Angriff gebrochen ist.",
+    "Unter dem Bett: Je ein Panzer auf der oberen und unteren Bahn.",
+    "Inselhüpfen: Früh einen Flieger bauen und die Dosen in der Mitte sichern.",
+    "Kistenklau: Die freien Kisten in der Mitte entscheiden, Zinnsoldaten zuerst losschicken.",
+    "Kanonendonner: Flieger können Kanonen angreifen, Kanonen aber keine Flieger.",
+    "Der Blechgeneral: Erst verteidigen, dann mit Panzern und einer Kanone dahinter vorrücken."
+   ]
+  },
+  {
+   "t": "Drei im Turm: kürzeste Wege mit Kristall",
+   "p": [
+    "Achtung, hier steht alles. Drehen auf der Stelle zählt nicht als Zug."
+   ],
+   "list": [
+    "1. Zusammen los (18 Züge): Juna rechts, hoch; Balduin rechts; Pips hoch; Balduin 9× rechts; Juna A nach rechts; Balduin 3× rechts, A nach rechts.",
+    "2. Die offene Tür (25 Züge): Juna links, A nach links, links; Balduin 3× rechts; Juna 3× A nach rechts, rechts; Pips 2× rechts; Balduin rechts; Juna hoch; Pips rechts; Balduin A nach rechts, 4× rechts; Juna A nach rechts; Balduin A nach rechts, 3× rechts.",
+    "3. Kleine Ohren (28 Züge): Balduin links; Juna hoch; Balduin links; Juna A nach links, rechts; Balduin 4× rechts; Pips 3× rechts, A nach rechts; Juna rechts; Balduin 2× rechts; Juna rechts; Pips hoch; Balduin 5× rechts; Juna A nach rechts; Balduin 3× rechts, A nach rechts.",
+    "4. Guter Wurf (25 Züge): Juna A nach rechts; Balduin 2× rechts, A nach rechts; Juna A nach rechts, rechts; Balduin 2× rechts; Juna hoch; Pips 3× rechts, A nach rechts, hoch; Balduin 6× rechts; Juna A nach rechts; Balduin 3× rechts, A nach rechts.",
+    "5. Schweres Gepäck (28 Züge): Juna links, 3× A nach links, rechts; Balduin rechts; Pips hoch; Balduin 3× rechts; Juna 2× A nach rechts; Balduin 5× rechts; Juna rechts, 2× A nach rechts; Pips rechts; Balduin rechts; Pips rechts; Balduin A nach rechts, 4× rechts.",
+    "6. Oben und unten (58 Züge): Juna rechts, hoch; Balduin rechts; Pips hoch; Balduin 2× rechts, A nach rechts, 2× rechts; Juna 4× rechts; Balduin 3× rechts; Pips 8× rechts, 9× links, A nach rechts; Juna 6× rechts; Balduin 6× rechts; Pips 2× links, 10× rechts.",
+    "7. Kistenbrücke (42 Züge): Juna rechts; Balduin 5× links, hoch, 10× rechts, 5× links; Juna rechts; Balduin links; Juna links; Pips links; Balduin 8× rechts; Juna 2× A nach rechts; Balduin 3× rechts; Pips 3× rechts.",
+    "8. Leitern für alle (42 Züge): Juna rechts, hoch; Balduin 3× rechts; Juna 3× hoch, 2× links, rechts; Balduin 2× hoch; Pips 2× rechts, A nach rechts, 5× links, 2× hoch; Balduin A nach rechts, hoch, 2× rechts; Juna A nach rechts; Balduin 2× rechts; Juna 3× A nach rechts; Balduin 2× rechts; Pips 2× rechts; Balduin A nach rechts, 4× rechts.",
+    "9. Zwei Türen, ein Stein (29 Züge): Juna A nach links; Balduin rechts, A nach rechts; Pips rechts; Juna A nach rechts; Balduin rechts; Pips 2× rechts; Balduin 2× rechts; Juna rechts; Pips links; Balduin rechts; Juna 2× rechts; Balduin 5× rechts; Juna rechts; Balduin rechts; Juna rechts; Pips 2× rechts; Balduin A nach rechts, 2× rechts; Juna A nach rechts.",
+    "10. Balduin geht voran (35 Züge): Juna A nach rechts; Balduin 2× rechts, A nach rechts; Juna A nach rechts, rechts; Balduin 2× rechts; Juna hoch; Balduin rechts; Pips 4× rechts; Balduin A nach rechts, rechts; Pips A nach rechts; Balduin rechts; Pips links; Balduin rechts; Juna rechts; Balduin rechts; Juna rechts, 3× A nach rechts; Balduin 2× rechts; Pips 2× rechts; Balduin A nach rechts, 4× rechts.",
+    "11. Mauseturm (55 Züge): Juna rechts, hoch; Balduin 2× rechts; Pips 5× rechts, 5× hoch, A nach rechts; Juna rechts; Balduin 2× rechts; Juna rechts; Balduin rechts; Pips links; Balduin rechts; Juna 3× hoch, 2× rechts, 3× A nach rechts, rechts, links, A nach links, links, 3× A nach links, 2× A nach rechts, rechts; Balduin 3× rechts; Juna hoch; Balduin rechts; Pips 4× rechts; Balduin A nach rechts, rechts; Juna A nach rechts; Balduin 3× rechts.",
+    "12. Teamleiter (36 Züge): Balduin links; Juna hoch, A nach links; Balduin 2× rechts, A nach rechts; Pips rechts; Juna A nach rechts; Balduin 4× rechts; Juna 2× rechts; Balduin rechts; Juna hoch; Balduin rechts; Juna A nach rechts; Balduin 4× rechts; Juna rechts, A nach rechts, 2× rechts; Balduin rechts; Pips 6× rechts; Balduin rechts; Pips 2× rechts.",
+    "13. Hebelwirkung (28 Züge): Juna rechts, hoch; Balduin rechts, A nach rechts, 2× rechts; Pips 2× rechts, A nach rechts; Juna rechts; Balduin 2× rechts; Juna rechts; Pips hoch; Balduin 3× rechts, A nach rechts; Juna A nach rechts, rechts, A nach rechts; Balduin 2× rechts, A nach rechts, 4× rechts.",
+    "14. Turmwache (47 Züge): Juna rechts; Balduin 3× links, 2× hoch, 6× rechts, A nach rechts, 3× links; Juna hoch; Pips links, rechts; Balduin 4× rechts; Juna rechts; Balduin rechts; Juna 2× rechts; Pips 3× rechts; Balduin 2× rechts; Juna A nach rechts, rechts; Balduin 2× rechts; Pips 2× rechts; Balduin A nach rechts; Pips A nach links; Juna 2× rechts, A nach rechts; Balduin 4× rechts.",
+    "15. Das letzte Stockwerk (37 Züge): Balduin links; Juna hoch; Balduin links; Juna A nach links; Balduin 3× rechts; Pips hoch; Balduin 3× rechts; Juna A nach rechts, rechts, A nach rechts; Balduin rechts; Juna A nach rechts; Balduin rechts; Juna rechts, hoch, A nach rechts; Pips rechts; Balduin 2× rechts; Juna rechts; Pips 3× rechts, A nach rechts; Balduin A nach rechts, 3× rechts; Juna A nach rechts; Balduin rechts, A nach rechts, 2× rechts."
+   ]
+  },
+  {
+   "t": "Zackzack!: Nummern, an denen viele scheitern",
+   "list": [
+    "Nicht drücken!: Einfach nichts tun.",
+    "Warte ... zieh!: Kleines Zucken ignorieren, erst beim Ausrufezeichen A drücken.",
+    "Balance halten: kurz antippen, nie festhalten.",
+    "Sanft landen: Schub in kurzen Stößen, bis der Tempobalken grün ist.",
+    "Durch die Lücke: A drücken, kurz bevor die Lücke ganz unten steht.",
+    "Weidenlauf: Steine überspringen, unter Vögeln ducken.",
+    "Merk dir das: Drei Runden mit drei, vier und fünf Kerzen."
+   ]
+  },
+  {
+   "t": "Fliesenzauber: alle Bilder",
+   "p": [
+    "Die Namen verraten, worauf du achten kannst."
+   ],
+   "list": [
+    "Brunnenhof (5×5): Herz, Häuschen, Fliegenpilz, Baum, Boot, Goldfisch, Schlüssel, Blume, Schirm, Katze, Pokal, Gespenst.",
+    "Teehaus (10×10): Apfel, Ente, Kaffeetasse, Kaktus, Rakete, Schnecke, Glühbirne, Eis, Pinguin, Gitarre, Teekanne, Frosch, Hut, Marienkäfer, Anker, Diamant, Mond, Wal.",
+    "Sternenpalast (15×15): Schloss, Dampflok, Schmetterling, Eule, Segelschiff, Leuchtturm, Elefant, Palmeninsel, Krone, Drachen."
+   ]
   }
  ],
  "faq": [
@@ -541,7 +719,7 @@
   },
   {
    "q": "Welche Spiele gehen zu zweit?",
-   "a": "Dachduell, Brausebande, Perlenfall, Gassenhelden, Blechsturm, Kleckergolf und Krümelrennen, jeweils an einem Gerät."
+   "a": "Dachduell, Brausebande, Perlenfall, Gassenhelden, Blechsturm, Kleckergolf, Krümelrennen, Hinterhofkörbe und Teppichtaktik, jeweils an einem Gerät."
   },
   {
    "q": "Bleibt mein Fortschritt erhalten?",
