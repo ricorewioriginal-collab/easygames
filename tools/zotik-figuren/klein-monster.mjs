@@ -1,0 +1,4 @@
+import{NodeIO}from'@gltf-transform/core';import{ALL_EXTENSIONS}from'@gltf-transform/extensions';import{resample,prune,dedup,quantize}from'@gltf-transform/functions';
+// Monster (models/sf/m_*.glb) verkleinern: unveränderte Schlüsselbilder raus, Normalen und Knochennummern klein. Gewichte bleiben Kommazahlen, weil kaykit.js (sfig) die Größe mit boneTransform misst.
+// npm i @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4; node klein-monster.mjs <datei.glb …>
+for(const f of process.argv.slice(2)){const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),d=await io.read(f);await d.transform(resample({tolerance:1e-4}),prune({keepAttributes:false}),dedup(),quantize({pattern:/^(NORMAL|TEXCOORD|JOINTS|TANGENT|COLOR)(_\d)?$/}));await io.write(f,d);console.log(f,(await import('fs')).statSync(f).size)}

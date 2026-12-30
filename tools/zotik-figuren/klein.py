@@ -1,11 +1,11 @@
-"""GLB verkleinern: Gewichte und Normalen als 8 Bit, Texturkoordinaten als 16 Bit, PNG-Bilder als WebP (Aussehen praktisch gleich).
+"""GLB verkleinern: Gewichte und Normalen als 8 Bit, Texturkoordinaten als 16 Bit, Drehungen der Bewegungen als 16 Bit, PNG- und JPEG-Bilder als WebP (Aussehen praktisch gleich).
 python3 klein.py <datei.glb …>"""
 import io, json, struct, sys
 import numpy as np
 def klein(f):
     d = open(f, 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; j = json.loads(d[20:20 + n]); B = d[28 + n:]; A = j['accessors']; V = j['bufferViews']; roh = [B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']] for v in V]
     erw = set(j.get('extensionsUsed', []))
-    for m in j['meshes']:
+    for m in j.get('meshes', []):
         for p in m['primitives']:
             for k, q in p['attributes'].items():
                 a = A[q]; v = a['bufferView']
@@ -19,11 +19,16 @@ def klein(f):
                     t = np.frombuffer(roh[v], np.float32)
                     if t.min() < 0 or t.max() > 1: continue
                     roh[v] = np.round(t * 65535).astype(np.uint16).tobytes(); a['componentType'] = 5123; a['normalized'] = True; a.pop('min', 0); a.pop('max', 0)
+    dreh = {x['samplers'][c['sampler']]['output'] for x in j.get('animations', []) for c in x['channels'] if c['target']['path'] == 'rotation'}
+    for q in dreh:   # Drehungen der Bewegungen: 16 Bit (Fehler unter 0,01 Grad)
+        a = A[q]; v = a['bufferView']
+        if a['componentType'] != 5126 or a['type'] != 'VEC4' or a.get('byteOffset') or V[v].get('byteStride') or sum(x.get('bufferView') == v for x in A) != 1: continue
+        roh[v] = np.round(np.clip(np.frombuffer(roh[v][:a['count'] * 16], np.float32), -1, 1) * 32767).astype(np.int16).tobytes(); a['componentType'] = 5122; a['normalized'] = True; a.pop('min', 0); a.pop('max', 0)
     for i, b in enumerate(j.get('images', [])):
-        if b.get('mimeType') != 'image/png': continue
+        if b.get('mimeType') not in ('image/png', 'image/jpeg'): continue
         from PIL import Image
-        q = io.BytesIO(); Image.open(io.BytesIO(roh[b['bufferView']])).save(q, 'WEBP', quality=90, method=6)
-        if len(q.getvalue()) > .8 * len(roh[b['bufferView']]): continue
+        q = io.BytesIO(); Image.open(io.BytesIO(roh[b['bufferView']])).save(q, 'WEBP', quality=90 if b['mimeType'] == 'image/png' else 86, method=6)
+        if len(q.getvalue()) > .85 * len(roh[b['bufferView']]): continue
         roh[b['bufferView']] = q.getvalue(); b['mimeType'] = 'image/webp'; erw.add('EXT_texture_webp')
         for t in j['textures']:
             if t.get('source') == i: del t['source']; t.setdefault('extensions', {})['EXT_texture_webp'] = {'source': i}
