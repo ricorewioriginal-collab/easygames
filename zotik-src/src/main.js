@@ -2945,7 +2945,7 @@ $('bMini').onclick=()=>{initAudio();window.ZotikMinigames&&window.ZotikMinigames
 const BUNT_URL=new URL('../bunte-insel/?from=zotik',location.href).href;
 function toBunt(){try{saveGame(true)}catch(e){}location.href=BUNT_URL} /* nur aus dem laufenden Spiel (Menü, Tor): speichert vorher */
 $('bBunt').onclick=()=>{location.href=BUNT_URL}; /* Titel-Menü: kein Spielstand aktiv → nichts speichern (sonst würde Platz 1 überschrieben) */
-$('mBunt').onclick=toBunt;
+$('mBunt').onclick=toBunt;{const mb=$('mMore'),bx=$('mbox');if(mb)mb.onclick=()=>{const o=bx.classList.toggle('more');mb.setAttribute('aria-expanded',o);mb.textContent=o?'⚙️ Weniger':'⚙️ Optionen'}}
 /* Ankunft aus der Bunten Insel (?from=bunteinsel): in Lunaris am grünen Tor absetzen, sonst nur begrüßen */
 let FROM_BUNT=/[?&]from=bunteinsel\b/.test(location.search);if(FROM_BUNT){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
 $('thClose').onclick=()=>{$('thelp').hidden=true;tStage='menu'};
