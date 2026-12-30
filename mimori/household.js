@@ -25,6 +25,17 @@ const decorations=[
 ["Pinnwand","📌",70],
 ["Globus","🌐",110],
 ["Katzenkratzbaum","🐈",125]];
+// Geldbeutel, Vorräte und Sammlungen gehören der ganzen Familie und wandern beim Wechsel mit.
+const shared=['coins','inventory','food','owns','records','stats','tasted','brews','heard','wonGames','stickers','garden','missions','streak','lastDaily','lastWheel','hatched'];
+function pool(members,active){
+ const a={...members[active]};for(const m of members){if(m===members[active])continue;a.coins=Math.min(1000000,(a.coins||0)+(m.coins||0));
+  a.inventory={berry:Math.min(999,(a.inventory?.berry||0)+(m.inventory?.berry||0)),soap:Math.min(999,(a.inventory?.soap||0)+(m.inventory?.soap||0))};
+  a.owns={...a.owns};for(const k in m.owns||{})a.owns[k]=Array.from(new Set([...(a.owns[k]||[]),...m.owns[k]]));
+  a.records={...a.records};for(const k in m.records||{})a.records[k]=Math.max(a.records[k]||0,m.records[k]||0);
+  a.hatched=a.hatched||m.hatched;}
+ return a;
+}
+function share(from,to){const p={...to};for(const k of shared)if(from[k]!==undefined)p[k]=from[k];return p}
 const idString=(x)=>String(x||'').slice(0,30).replace(/[^a-z0-9_-]/gi,'');
 const rawPet=p=>{const o={...p};delete o.household;return o};
 const pairKey=(a,b)=>[a,b].sort().join(':');
@@ -36,6 +47,9 @@ function restore(source,current,model,now=Date.now()){
  let active=Number.isInteger(raw?.active)?raw.active:0;active=Math.max(0,Math.min(members.length-1,active));
  // Top-level pet is the authoritative active pet: preserve older Google save edits.
  if(raw?.members?.length){const top=model.load(source,now);members[active]={...rawPet(top),memberId:members[active].memberId}}
+ if(!raw?.shared&&members.length>1)members[active]=rawPet(pool(members,active));
+ members.forEach((m,i)=>{if(i!==active)members[i]=rawPet(share(members[active],m))});
+ const spots={};for(const [key,o] of Object.entries(raw?.spots||{})){const i=Number(key);if(i>=0&&i<rooms.length&&o&&typeof o==='object'){spots[i]={};for(const [d,v] of Object.entries(o))if(decorations[d]&&Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))spots[i][d]=v.map(x=>Math.max(-9,Math.min(9,Math.round(x*100)/100)))}}
  const unlocked=Array.from(new Set([0,1,2,3,4,...(raw?.rooms||[]).map(Number).filter(x=>Number.isInteger(x)&&x>=0&&x<rooms.length)]));
  const upgrades={};for(const [key,values] of Object.entries(raw?.decor||{})){
   const idx=Number(key);if(Number.isInteger(idx)&&idx>=0&&idx<rooms.length&&Array.isArray(values)){
@@ -53,7 +67,7 @@ function restore(source,current,model,now=Date.now()){
  const personalRooms={};for(const [id,selected] of Object.entries(raw?.personalRooms||{})){
  if(members.some(m=>m.memberId===id)&&unlocked.includes(selected))personalRooms[id]=selected;
 }
-return {members,active,room,rooms:unlocked,personalRooms,decor:upgrades,bonds,weddings,nextId:Math.max(Number(raw?.nextId)||members.length+1,members.length+1)};
+return {shared:true,spots,members,active,room,rooms:unlocked,personalRooms,decor:upgrades,bonds,weddings,nextId:Math.max(Number(raw?.nextId)||members.length+1,members.length+1)};
 }
 function select(house,index,current,model,now=Date.now()){
  if(!Number.isInteger(index)||index<0||index>=house.members.length)return null;
@@ -62,7 +76,7 @@ function select(house,index,current,model,now=Date.now()){
  house.personalRooms[house.members[house.active].memberId]=house.room;
  house.active=index;
  house.room=house.rooms.includes(house.personalRooms[house.members[index].memberId])?house.personalRooms[house.members[index].memberId]:0;
- return model.load(house.members[index],now);
+ return {...model.load(share(current,house.members[index]),now),memberId:house.members[index].memberId};
 }
 function persist(house,activePet){
  house.members[house.active]=rawPet({...activePet,memberId:house.members[house.active].memberId});
@@ -76,7 +90,7 @@ function create(house,model,name,species,look,now=Date.now()){
  p.memberId=id;p.name=String(name||'Mimori').replace(/[<>]/g,'').trim().slice(0,18)||'Mimori';
  p.species=Math.max(0,Math.min(3,Math.floor(Number(species)||0)));
  p.appearance=Math.max(0,Math.min(2,Math.floor(Number(look)||0)));
- house.members.push(rawPet(p));
+ p.hatched=true;house.members.push(rawPet(share(house.members[house.active],p)));
  return {ok:true,index:house.members.length-1,pet:p};
 }
 function addBond(house,a,b,points=30){
@@ -107,13 +121,14 @@ function buyDecor(house,pet,id){
 }
 function careAll(house,current,model,kind,now=Date.now()){
  house.members[house.active]=rawPet(current);
- let helped=0;
+ let helped=0,bag=current.inventory,stats=current.stats;
  house.members=house.members.map(item=>{
-  const result=model.act(model.load(item,now),kind,now);
-  if(result.ok){helped++;return {...rawPet(result.pet),memberId:item.memberId}}
+  const result=model.act({...model.load(item,now),inventory:bag,stats},kind,now);
+  if(result.ok){helped++;bag=result.pet.inventory;stats=result.pet.stats;return {...rawPet(result.pet),memberId:item.memberId}}
   return item;
  });
+ house.members=house.members.map(m=>({...m,inventory:bag,stats}));
  return {helped,total:house.members.length,pet:house.members[house.active]};
 }
-return {looks,rooms,decorations,restore,select,persist,create,addBond,marry,buyRoom,buyDecor,careAll,pairKey,rawPet};
+return {looks,rooms,decorations,restore,select,persist,create,addBond,marry,buyRoom,buyDecor,careAll,share,pairKey,rawPet};
 });
