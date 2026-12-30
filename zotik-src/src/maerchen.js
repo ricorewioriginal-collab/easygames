@@ -190,7 +190,7 @@ export function createMaerchen(C) {
     if (d.kk && C.kkCast) return C.kkCast(d.kk);   // Hauptfigur als KayKit-Figur (z. B. RiCARDO)
     if (d.ani) { const [kind, col, sc] = d.ani, P = FOE.has(kind) ? FOE.make(kind, col, false) : C.CR().makeKind(kind, col, false); P.root.scale.setScalar(sc); P.arms = [new T.Group()]; if (!P.legs || P.legs.length < 2) P.legs = [new T.Group(), new T.Group()]; if (!P.head) P.head = new T.Group(); return P; }
     const W = { bow: { l: 'bow_withString' }, sword: { r: 'sword_1handed' }, staff: { r: 'staff' }, club: { r: 'hammer_B' }, pick: { r: 'hammer_A' } }[d.extra] || {};
-    const P = C.folk(d.name, d.v, { pal: 1, ...W, alt: !!d.extra, hideX: d.extra === 'tail' ? 'Leg|Cape' : '' }); if (d.extra && !W.r && !W.l) { if (d.extra === 'tail') P.tailCol = d.v.cloth; else extra(P, d.extra, 1); } return P;
+    const P = C.folk(d.name, d.v, { pal: 1, ...W, vw: cur && cur.w && cur.w.id, hideX: d.extra === 'tail' ? 'Leg|Cape' : '' }); if (d.extra && !W.r && !W.l) { if (d.extra === 'tail') P.tailCol = d.v.cloth; else extra(P, d.extra, 1); } return P;
   }
   function piece(look, i) {
     const g = new T.Group();
@@ -412,7 +412,7 @@ export function createMaerchen(C) {
     const NR = w.life && w.life.includes('fish') ? 2 : 6, folk = []; let made = 0, tries = 0;
     while (made < NR && tries++ < 200) { const z0 = calm.length && R2() < .6 ? calm[(R2() * calm.length) | 0] : null, a = R2() * 6.283, rr = z0 ? R2() * z0[5] * .7 : 4 + R2() * 5, z = z0 ? z0[4] + Math.cos(a) * rr : -8 - R2() * 70, x = z0 ? z0[3] + Math.sin(a) * rr : PATHX(z) + (R2() < .5 ? -1 : 1) * rr;
       if (blk(x, z) || !C.colFree(x, z, 1) || busy.some(([bx, bz, br]) => Math.hypot(x - bx, z - bz) < br)) continue;
-      const [role, g] = ROLES[(made + w.n) % ROLES.length], P = C.folk(role, { g: g === 'k' ? 'm' : g, cloth: pal[(R2() * pal.length) | 0], cloth2: pal[(R2() * pal.length) | 0], hair: [0x2a1c16, 0x6a4a2a, 0xb07a3a, 0xd0d0d0][(R2() * 4) | 0], sc: g === 'k' ? .7 : .9 + R2() * .15 }, { pal: 1 });
+      const [role, g] = ROLES[(made + w.n) % ROLES.length], P = C.folk(role, { g: g === 'k' ? 'm' : g, cloth: pal[(R2() * pal.length) | 0], cloth2: pal[(R2() * pal.length) | 0], hair: [0x2a1c16, 0x6a4a2a, 0xb07a3a, 0xd0d0d0][(R2() * 4) | 0], sc: g === 'k' ? .7 : .9 + R2() * .15 }, { pal: 1, vw: w.id });
       const zz = w.zones[(made * 3 + w.n) % w.zones.length], lines = [0, 1, 2].map(i => FOLKL[(made + i * 2 + w.n) % FOLKL.length](zz));
       const o = C.addNpc('mw_folk' + made, role, x, z, P, () => o.side ? o.side() : C.say([[role, lines[(o.k = ((o.k || 0) + 1)) % lines.length]]]), R2() * 6.3); o.wander = { x, z, r: z0 ? 6 : 5, w: R2() * 4, sp: g === 'k' ? 1.8 : 1.2 }; o.lines = lines; folk.push(o); made++; }
     /* Kleintiere: Hasen und Hühner hoppeln umher und flüchten, wenn man ihnen zu nahe kommt */

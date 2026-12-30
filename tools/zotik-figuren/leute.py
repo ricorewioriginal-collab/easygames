@@ -14,15 +14,19 @@ def rockw(z0, z1, bein=.8):   # Rock/Mantel: oben Hüfte, nach unten mit den Bei
         k = ss(z0, z1, P[:, 2]) * bein; s = ss(-.13, .13, P[:, 0]); lo = ss(.62, .3, P[:, 2]) * .35 * k; return {'hips': 1 - k, 'leftLeg': (k - lo) * s, 'rightLeg': (k - lo) * (1 - s), 'leftKnee': lo * s, 'rightKnee': lo * (1 - s)}
     return f
 def gemeinsam(b, haut, augen, haar, detail=.14):
-    H = b.mat(haut, 'haut', detail=detail)
-    def gesicht(col, h, P, u, v, s):   # Wangen und Lippen
-        c, r = s.hc, s.hr; bl = np.exp(-(((np.abs(P[:, 0]) - .036) / .016) ** 2 + ((P[:, 2] - (c[2] - r[2] * .28)) / .014) ** 2)) * (P[:, 1] < c[1]) * (.28 if s.body == 'w' else .12); return col * (1 - bl[:, None]) + np.array([.93, .45, .42]) * bl[:, None], h
-    b.M[H]['mal'] = gesicht
-    P = b.raw['auge'][0]; e = P[P[:, 0] > 0]; ec = (e.min(0) + e.max(0)) / 2; yf = e[:, 1].min(); ir = np.array([int(augen[i:i + 2], 16) / 255 for i in (1, 3, 5)])
-    def auge(col, h, P, u, v, s):
-        d = np.hypot(np.abs(P[:, 0]) - ec[0], P[:, 2] - ec[2]) + (P[:, 1] > yf + .014) * 1.; c = np.array([.95, .95, .96]) * np.ones_like(P); I = d < .0088; g = np.clip((ec[2] + .006 - P[:, 2]) / .014, 0, 1); c = np.where(I[:, None], ir * (.55 + .8 * g)[:, None], c); c = np.where(((d < .0088) & (d > .0076))[:, None], ir * .3, c); c = np.where((d < .0038)[:, None], .03, c)
-        gl = np.hypot(P[:, 0] - np.sign(P[:, 0]) * ec[0] + .0028, P[:, 2] - ec[2] - .0032) < .0019; return np.where((gl & I)[:, None], 1., c), h
-    return H, b.mat('#ffffff', 'glatt', mal=auge, tex=3), b.mat(haar, 'haar', glanz=0)
+    H = b.mat(haut, 'haut', detail=detail); P = b.raw['auge'][0]; e = P[P[:, 0] > 0]; ec = (e.min(0) + e.max(0)) / 2; yf = e[:, 1].min(); fr = b.body == 'w'; u0 = 1 if fr else 1.08; ir = np.array([int(augen[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+    mix = lambda col, k, f: col * (1 - k[:, None]) + np.array(f) * k[:, None]
+    def gesicht(col, h, P, u, v, s):   # Wangenrot, Nasenspitze, Lippen, zarte Lidfalte
+        x = np.abs(P[:, 0]); t = (P[:, 2] - ec[2]) / u0; vorn = P[:, 1] < -.03; g = lambda q, b: np.exp(-(q / b) ** 2)
+        col = mix(col, g(x - .044, .017) * g(t + .037, .013) * vorn * (.3 if fr else .16), (1., .5, .45)); col = mix(col, g(x, .012) * g(t + .038, .009) * vorn * .16, (1., .55, .48)); z0 = -.0685 + .0015 * ss(.006, .02, x)
+        ob = .0062 * np.sqrt(np.maximum(0, 1 - (x / .0225) ** 2)) * (1 - .22 * g(x, .004)); un = .0085 * np.sqrt(np.maximum(0, 1 - (x / .0215) ** 2)); l = np.where(t > z0, ss(ob + .0012, ob - .0008, t - z0), ss(un + .0014, un - .001, z0 - t)) * (x < .0225) * vorn
+        col = mix(col, l * (.5 if fr else .2), (.88, .4, .4)); return mix(col, g(t - z0, .0013) * ss(.024, .019, x) * vorn * (.7 if fr else .45), (.45, .16, .16)), h
+    b.M[H]['mal'] = gesicht; R = .0136 if fr else .0118
+    def auge(col, h, P, u, v, s):   # große Iris mit Verlauf, zwei Glanzlichter, Lidschatten auf dem Augapfel
+        dx, dz = np.abs(P[:, 0]) - ec[0] + .001, P[:, 2] - ec[2]; d = np.hypot(dx, dz * .95) + (P[:, 1] > yf + .017) * 1.; c = np.array([.99, .985, .98]) * np.ones_like(P); g = np.clip((R * .8 - dz) / (R * 1.7), 0, 1); q = ss(R, R - .0011, d); c = mix(c, q, (0, 0, 0)) + q[:, None] * ir * (.42 + 1.0 * g)[:, None]; c = mix(c, ss(R - .0026, R - .0008, d) * q * .75, ir * .22); c = mix(c, ss(R * .5, R * .5 - .0011, d), (.03, .03, .05))
+        c = mix(c, ss(.004, .0135, dz) * .32, (.32, .24, .32)); sx = P[:, 0] - np.sign(P[:, 0]) * (ec[0] - .001); c = mix(c, ss(.0040, .0030, np.hypot(sx + .0045, dz - .0052)), (1, 1, 1)); return np.clip(mix(c, ss(.0021, .0013, np.hypot(sx - .0048, dz + .0055)) * .85, (1, 1, 1)), 0, 1), h
+    def braue(col, h, P, u, v, s): t = (P[:, 2] - ec[2]) / u0; k = ss(.0135, .0125, t); return mix(np.clip(col * (.8 if fr else .9), 0, 1), k, (.13, .08, .08)), h * 0
+    return H, b.mat('#ffffff', 'glatt', mal=auge, tex=3), b.mat(haar, 'haar', glanz=0, mal=braue)
 def stiefel(b, m, schnalle, sohle, zoben=.36, r=.066):
     for s, w in ((1, 'left'), (-1, 'right')):
         f = b.J[w + 'Ankle']; x = f[0]; ww = lambda P, f=f, w=w: (lambda k: {w + 'Ankle': 1 - k, w + 'Toe': k})(ss(f[1] - .1, f[1] - .17, P[:, 1]))
@@ -77,11 +81,16 @@ def stachelhaar(b, m, n=70, lang=.075, seed=2, dick=.017, tief=-.5, heben=.5):
         if abs(d[0]) > .55 and d[1] < -.1 and y < .1: continue
         s0 = c + d * r * .96; l = lang * rg.uniform(.7, 1.3) * (1 if y > 0 else .7); wo = d * .75 + np.array([rg.uniform(-.4, .4), (.25 if d[1] > -.5 else -.35), heben * (y > .1) - .55 * (y < .1)]) ; wo /= np.linalg.norm(wo)
         b.rohr([s0 - d * .012, s0 + d * .018 + wo * l * .25, s0 + wo * l * .65 + d * .012, s0 + wo * l + np.array([0, 0, -.12 * l])], lambda v: dick * (1 - v) ** .75 + .001, m, 'head', 6, 8, .55, d)
-def pony(b, m, n=7, lang=.5, seed=5, breit=.02, scheitel=.01, h=.42, bogen=1.25):
-    rg = np.random.default_rng(seed); c, r = b.hc, b.hr; top = b.h1[2]
-    for i in range(n):
-        t = (i + .5) / n * 2 - 1; a = t * bogen; sx, sy = math.sin(a), -math.cos(a); z1 = c[2] + r[2] * (h - lang * abs(t) ** 1.2 * 1.35 + rg.uniform(-.05, .05)); o = .012
-        b.rohr([(scheitel, c[1] + .02, top + .014), (c[0] + sx * r[0] * .55 + scheitel * .5, c[1] + sy * r[1] * .75, top - .004), (c[0] + sx * (r[0] + o), c[1] + sy * (r[1] + o), c[2] + r[2] * .62), (c[0] + sx * (r[0] + o + .004), c[1] + sy * (r[1] + o + .002), z1)], lambda v, w=breit * rg.uniform(.85, 1.2): w * (1 - max(0, v - .45) / .55) ** .75 + .0015, m, 'head', 7, 12, .35, (sx, sy, .2))
+def lagen(b, m, winkel, ende, h=.017, breit=.022, seed=1, heben=.1, wirbel=(.012, .03), streu=.05, tief=0, spitz=.75):   # gelegte Strähnen vom Wirbel bis zur Höhe ende(a) (Anteil der Kopfhöhe)
+    c, r = b.hc, b.hr; rg = np.random.default_rng(seed)
+    for a in winkel:
+        a = a + rg.uniform(-streu, streu); e1 = math.asin(max(-.96, min(.95, ende(a) + rg.uniform(-streu, streu)))); pts = []
+        for t in np.linspace(0, 1, 7): e_ = 1.52 + (e1 - 1.52) * t; a_ = a + .3 * (1 - t) * math.sin(a * .5 + .6); k = h + heben * .06 * t ** 3 + .004 * math.sin(t * pi); pts.append((wirbel[0] * (1 - t) + math.sin(a_) * math.cos(e_) * (r[0] + k), c[1] + wirbel[1] * (1 - t) - math.cos(a_) * math.cos(e_) * (r[1] + k), c[2] + math.sin(e_) * (r[2] + k)))
+        pts[-1] = (pts[-1][0] + rg.uniform(-.008, .008), pts[-1][1], pts[-1][2] - tief); b.rohr(pts, lambda v: breit * math.sin(pi * min(1, .25 + v * spitz)) ** .75 + .0012, m, 'head', 7, 9, .38, (math.sin(a), -math.cos(a), .5))
+def pony(b, m, n=7, lang=.5, seed=5, breit=.02, scheitel=.01, h=.42, bogen=1.25):   # Stirnfransen, seitlich länger als Rahmen fürs Gesicht
+    f = lambda a: .39 - .06 * lang - .62 * ss(.55, 1.25, np.array(abs(a - scheitel * 4))) - .05 * math.sin(a * 7 + seed)
+    lagen(b, m, np.linspace(-1.5, 1.5, 17), lambda a: float(f(a)), .018, .019, seed, .16, (scheitel, -.01), .035, .004); lagen(b, m, np.linspace(-1.3, 1.3, 10), lambda a: float(f(a)) + .22, .025, .02, seed + 1, .1, (scheitel, -.01), .05)
+def deckhaar(b, m, tief=-.6, n=18, seed=4): lagen(b, m, np.linspace(1.2, 2 * pi - 1.2, n), lambda a: tief + .25 * abs(math.sin(a)), .016, .026, seed, 0, (0, .0), .03, 0, .7)   # Hinterkopf glatt gekämmt (Zopf, Dutt, Hochfrisur)
 def umw(b, y=.12):   # Umhang an eigene Knochen (umhang1–3)
     zz = (1.38, 1.0, .68); [b.J.__setitem__('umhang%d' % (i + 1), np.array([0, y + .04 * i, z])) for i, z in enumerate(zz)]
     return lambda P: (lambda k1, k2, k3: {'chest': 1 - k1, 'umhang1': k1 - k2, 'umhang2': k2 - k3, 'umhang3': k3})(ss(1.4, 1.2, P[:, 2]), ss(1.1, .9, P[:, 2]), ss(.78, .58, P[:, 2]))
@@ -197,7 +206,7 @@ def rovan(B):
     haar = b.mat('#6a4128', 'haar'); blau = b.mat('#3f6fae', 'leder'); nacht = b.mat('#27304a'); hose = b.mat('#2b2d38'); leder = b.mat('#6e4526', 'leder'); dunkel = b.mat('#35251d', 'leder'); gold = b.mat('#b98440', 'metall'); stein = b.mat('#58b8ff', 'leucht'); futter = b.mat('#cbbfa8'); sohle = b.mat('#201713', 'leder'); stahl = b.mat('#6f7f98', 'metall')
     def zone(P):
         x, z = np.abs(P[:, 0]), P[:, 2]; m = np.full(len(P), -1); o = np.zeros(len(P)); t = (x < .24) & (z > .98) & (z < 1.56); m[t] = nacht; o[t] = .014; k = t & (z > 1.08) & (z < 1.44) & (x < .15 - .05 * np.abs(z - 1.3)); m[k] = blau; e = k & ((x > .142 - .05 * np.abs(z - 1.3)) | (z > 1.43) | (np.abs(x) < .004)); m[e] = gold; a = (x >= .24) & (x < .40) & (z > 1.3); m[a] = blau; o[a] = .012; m[a & (x > .388)] = gold; h = (z <= 1.0) & (z > .4) & (x < .26); m[h] = hose; o[h] = .014; f = z < .4; m[f] = dunkel; o[f] = -.01; g = (x > J['leftWrist'][0] - .02) & (x < J['leftWrist'][0] + .11) & (z > 1.2); m[g] = dunkel; o[g] = .003; return m, o
-    b.koerper(*HB, zone, glatt=8, auf=.002, gr=(1.12, 1.25), kinn=.05, brau=-.12); armschiene(b, dunkel, gold, .05, .0, (.062, .05)); schulter(b, blau, gold, .1, 3, stein); stiefel(b, dunkel, (leder, gold), sohle, .40, .076)
+    b.koerper(*HB, zone, glatt=8); armschiene(b, dunkel, gold, .05, .0, (.062, .05)); schulter(b, blau, gold, .1, 3, stein); stiefel(b, dunkel, (leder, gold), sohle, .40, .076)
     for w, s in (('left', 1), ('right', -1)): k = J[w + 'Knee']; b.kugel((k[0], k[1] - .062, k[2] + .01), (.05, .03, .062), leder, {w + 'Knee': .5, w + 'Leg': .5}, 12, 7); b.ring((k[0], k[1] - .088, k[2] + .01), .024, .005, gold, {w + 'Knee': .5, w + 'Leg': .5})
     guertel(b, 1.05, leder, gold, stein, .034, .028); riemen(b, leder, (-.15, 1.47), (.15, 1.1), gold); riemen(b, leder, (.15, 1.47), (-.15, 1.1)); y, rx, ry = b.schnitt(.93)
     for s in (1, -1): tasche(b, s * (rx + .05) * .93, y - .05, .95, leder, dunkel, gold, (.045, .028, .05))
@@ -207,7 +216,7 @@ def prof(B):
     haar = b.mat('#efedea', 'haar'); mantelm = b.mat('#eee4cf'); weste = b.mat('#3a3430', 'leder'); hemd = b.mat('#f0ece4'); hose = b.mat('#35405a'); leder = b.mat('#7a4d2a', 'leder'); dunkel = b.mat('#35251d', 'leder'); gold = b.mat('#b98440', 'metall'); stein = b.mat('#58c8ff', 'leucht'); sohle = b.mat('#201713', 'leder'); futter = b.mat('#c9b48e'); blau = b.mat('#3d7fae')
     def zone(P):
         x, z = np.abs(P[:, 0]), P[:, 2]; m = np.full(len(P), -1); o = np.zeros(len(P)); t = (x < .24) & (z > .98) & (z < 1.56); m[t] = weste; o[t] = .014; v = t & (z > 1.3) & (x < (z - 1.3) * .35); m[v] = hemd; m[t & (np.abs(x - (z - 1.3) * .35) < .004) & (z > 1.3)] = gold; m[t & (x < .008) & (z < 1.28) & (np.sin(z * 90) > .6)] = gold; h = (z <= 1.0) & (z > .4) & (x < .26); m[h] = hose; o[h] = .014; f = z < .4; m[f] = dunkel; o[f] = -.01; g = (x > J['leftWrist'][0] - .02) & (x < J['leftWrist'][0] + .11) & (z > 1.2); m[g] = dunkel; o[g] = .003; return m, o
-    b.koerper(*HB, zone, glatt=16, auf=.001, gr=(1.1, 1.18), kinn=.0, brau=-.05); aermel(b, mantelm, .08, .078, -.21, .13, .05, gold); armschiene(b, dunkel, gold, .11, .0, (.06, .05)); schulter(b, leder, gold, .102, 1, stein); stiefel(b, dunkel, (leder, gold), sohle, .40, .076)
+    b.koerper(*HB, zone, glatt=16); aermel(b, mantelm, .08, .078, -.21, .13, .05, gold); armschiene(b, dunkel, gold, .11, .0, (.06, .05)); schulter(b, leder, gold, .102, 1, stein); stiefel(b, dunkel, (leder, gold), sohle, .40, .076)
     k2 = lambda P: (lambda k: {'chest': k, 'spine': 1 - k})(ss(1.08, 1.28, P[:, 2]))
     b.loft([b.rumpfring(1.47, .014), b.rumpfring(1.36, .036), b.rumpfring(1.2, .04), b.rumpfring(1.05, .044)], b.mat('#eee4cf', mal=saum(.035, 2)), k2, 34, pi * .24, pi * 1.76, dick=futter); mantel(b, b.mat('#eee4cf', mal=saum(.03, .96)), futter, .34, .24, 1.0, 1.08, 10, .02, .044)
     for i in range(6): [b.kugel((s * (.16 + i * .008), -.118 - i * .017, .96 - i * .085), (.011, .008, .016), stein, rockw(1.02, .78, .72), 8, 5) for s in (1, -1)] if 0 else None
@@ -219,12 +228,7 @@ def prof(B):
     for i in range(3): a = i * pi / 3; b.rohr([(math.cos(a) * .1, yb + .083, 1.28 + math.sin(a) * .1), (0, yb + .092, 1.28), (-math.cos(a) * .1, yb + .083, 1.28 - math.sin(a) * .1)], .008, gold, 'chest', 6, 5)
     for s in (1, -1): b.rohr([(s * .17, yb - .02, 1.1), (s * .17, yb - .02, 1.25), (s * .17, yb - .02, 1.42)], .036, dunkel, 'chest', 12, 6); b.kugel((s * .17, yb - .02, 1.43), (.034, .034, .03), gold, 'chest', 12, 7); b.kugel((s * .17, yb - .02, 1.1), (.034, .034, .03), gold, 'chest', 12, 7)
     # Haare, Bart, Schutzbrille
-    haarkappe(b, haar, .55, -.05, -.75, .012); stachelhaar(b, haar, 85, .07, 7, .019, -.6, .15); c, r = b.hc, b.hr; mz = c[2] - r[2] * .52; rg = np.random.default_rng(3); yf = lambda x: b.bP[(np.abs(b.bP[:, 0] - x) < .008) & (np.abs(b.bP[:, 2] - (mz - .03)) < .012)][:, 1].min()
-    for L in range(3):
-        for t in np.linspace(-1, 1, 13 - L * 2):
-            x = t * (.068 - L * .012); y0 = c[1] - r[1] * math.sqrt(max(.05, 1 - (t * .93) ** 2)) * (.9 if abs(t) > .3 else .93); z0 = mz + .035 * abs(t) ** 1.5 * 2 - .012 - L * .014 * (1 - abs(t)); l = (.085 - .04 * abs(t)) * rg.uniform(.85, 1.15); b.rohr([(x, y0 + .008, z0 + .008), (x * 1.06, y0 - .012, z0 - l * .3), (x * .95, y0 - .01, z0 - l * .7), (x * .6 + rg.uniform(-.006, .006), y0 + .002, z0 - l)], lambda v: .0135 * (1 - v) ** .6 + .001, haar, 'head', 6, 8, .6, (x, -.1, 0))
-    for s in (1, -1):
-        for k in range(3): b.rohr([(s * .003, yf(0) - .006, mz + .024 - k * .004), (s * .022, yf(.02) - .009, mz + .022 - k * .006), (s * (.047 + k * .003), yf(.04) - .004, mz + .004 - k * .008)], lambda v: .009 * math.sin(pi * min(1, .25 + v * .75)) + .001, haar, 'head', 6, 8, .7, (0, -1, .2))
+    haarkappe(b, haar, .55, -.05, -.75, .012); stachelhaar(b, haar, 85, .07, 7, .019, -.6, .15); c, r = b.hc, b.hr; from volk import vollbart; vollbart(b, haar, .06)
     gz = c[2] + r[2] * .56; b.loft([((0, c[1], gz + d), r[0] + o, r[1] + o) for d, o in ((-.014, .012), (-.012, .02), (.012, .02), (.014, .012))], dunkel, 'head', 28)
     for s in (1, -1): q = (s * .037, c[1] - r[1] - .022, gz); b.ring(q, .029, .009, gold, 'head'); b.kugel(q, (.026, .012, .026), stein, 'head', 14, 7)
     stab(b, b.mat('#8d99a8', 'metall'), gold, stein, 2)
