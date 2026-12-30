@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "2288fcf5964f",
- "generated": "2026-12-30T10:20:49+00:00",
- "commit": "638ce9ac688a3b36d2815deb75b566a026924bb4",
+ "version": "a938d210c75b",
+ "generated": "2026-12-30T10:34:36+00:00",
+ "commit": "6c27ceb9be3f6bab21960b3c22ce785997dee9f0",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12468,8 +12468,8 @@
   },
   {
    "p": "cloud/anmacha-board.js",
-   "s": 38043,
-   "h": "7624c70fd2440d35ac17b220d623271a72db070c5959139ac401ada8b8e8e092"
+   "s": 38185,
+   "h": "d5048d16b7d5d0ceee1c7e44f0d036d84f61026ee9bd791429887e4cd3b401f2"
   },
   {
    "p": "cloud/anmacha-bug.js",
@@ -17693,753 +17693,353 @@
   },
   {
    "p": "funkrenner/card.jpg",
-   "s": 48387,
-   "h": "eea08f53c9ed803473eafaaafeeb75c2df64a49f963db29f8a7bdf9b25f76c7d"
+   "s": 64328,
+   "h": "03034a81506c231becc28811368d1eb26deadf6a6464d0fbca4ec5f98014c153"
+  },
+  {
+   "p": "funkrenner/daten/bild-dschungel.webp",
+   "s": 34496,
+   "h": "7f65a6e2393353bca80b4a2aaf2624c6fbe553928f737e9cfb89989504715a5b"
+  },
+  {
+   "p": "funkrenner/daten/bild-fenna.webp",
+   "s": 16496,
+   "h": "8cbf839e43ecf4b28a065a0eb8cf8917d208c479c000c94babcd9ec23fe67c29"
+  },
+  {
+   "p": "funkrenner/daten/bild-glut.webp",
+   "s": 31518,
+   "h": "74223acb7dba3d85b70c66e02c6f86c0750babc7f55ae811f553ef09ae2efd80"
+  },
+  {
+   "p": "funkrenner/daten/bild-himmel.webp",
+   "s": 24626,
+   "h": "2cf563616c18c7ad4d20e809d066a375fb83611afce059172901b098c6d43973"
+  },
+  {
+   "p": "funkrenner/daten/bild-klonk.webp",
+   "s": 16440,
+   "h": "c77a8f92e9ec9ac8d07ded7acd6b88d62ee1444ce25648b60cc672ef8c8efb4e"
+  },
+  {
+   "p": "funkrenner/daten/bild-korallen.webp",
+   "s": 34104,
+   "h": "967189699ad45c716c9568a0937dfb7ee4b8af5d5d6e978aa658c7ad10a6210d"
+  },
+  {
+   "p": "funkrenner/daten/bild-nara.webp",
+   "s": 14508,
+   "h": "cd2d7399ccbf1b03bd6514192b8aba86d470d833a3f1ef13a516647fea9a58fb"
+  },
+  {
+   "p": "funkrenner/daten/bild-neon.webp",
+   "s": 34088,
+   "h": "8c9e4a8658414d5545c072bee7ac2bf20ecae1d8abcd84ec0338159e6d3accc8"
+  },
+  {
+   "p": "funkrenner/daten/bild-ori.webp",
+   "s": 20878,
+   "h": "64034d678af9f97d27e851d8f96a41e2339948c6070db0dee1e1c0cbac846b15"
+  },
+  {
+   "p": "funkrenner/daten/bild-taps.webp",
+   "s": 17776,
+   "h": "a63a2d8fadcd0dadc2e8dc5c99451571dc6e1dfb036178088505017aa78b4832"
+  },
+  {
+   "p": "funkrenner/daten/bild-zauber.webp",
+   "s": 24412,
+   "h": "400bd5c4b75edd5a07ae37676caacdbb7f095479c0d21849d3f2e13eb9ceb430"
+  },
+  {
+   "p": "funkrenner/daten/bild-zisch.webp",
+   "s": 18556,
+   "h": "03214dcf3bd3976a49ff4589bbb568911d11174bc32b68bc03e067409eeef144"
+  },
+  {
+   "p": "funkrenner/daten/boden-asphalt-n.webp",
+   "s": 26910,
+   "h": "395f60784f68a4ab7b63e050700529074744ba60db83544d7a9a943e8f4c4560"
+  },
+  {
+   "p": "funkrenner/daten/boden-asphalt.webp",
+   "s": 68642,
+   "h": "77af38ac3ae640b2243b501c1a0086ad1a3a204b478ee48b95324d179013557e"
+  },
+  {
+   "p": "funkrenner/daten/boden-fels-n.webp",
+   "s": 44496,
+   "h": "8157b36b7236c47fb1d299e403dc401147be30ca1ba380a95becb112b6c60946"
+  },
+  {
+   "p": "funkrenner/daten/boden-fels.webp",
+   "s": 73756,
+   "h": "c0d50b279019c2a8340ec37b4772d40cec3a522d22824fed42d329a703f24a3e"
+  },
+  {
+   "p": "funkrenner/daten/boden-gras-n.webp",
+   "s": 88464,
+   "h": "b4b2da36c9e0b7ec88e2ef2bcfda26b3695564f3019b5e0a4e58d7abdfbe0d8c"
+  },
+  {
+   "p": "funkrenner/daten/boden-gras.webp",
+   "s": 41520,
+   "h": "5f0f7cf12230c26dab588e409dd3f2c430f9234644f83e2727b682bbf4d02f48"
+  },
+  {
+   "p": "funkrenner/daten/boden-sand-n.webp",
+   "s": 59962,
+   "h": "154ea9947fdf71904982f302eb7622a699dfb2cbbe434da40a64a1940dd495f4"
+  },
+  {
+   "p": "funkrenner/daten/boden-sand.webp",
+   "s": 54090,
+   "h": "97da170669573094eb72442a733bd5151db79df36638a6ba5f360278c8de6573"
+  },
+  {
+   "p": "funkrenner/daten/boden-wald-n.webp",
+   "s": 80342,
+   "h": "a39a7a332e6bb151e1b7fccf34fcfbe2cada7ddf231b30164d7bb73fe672f825"
+  },
+  {
+   "p": "funkrenner/daten/boden-wald.webp",
+   "s": 70632,
+   "h": "cc168c55e39ba4d5396752727f9e631e4d5148d10a846499c4395256fc2a4671"
+  },
+  {
+   "p": "funkrenner/daten/dschungel.bin",
+   "s": 553092,
+   "h": "7bd405f01b32b6deb1f583747afc88a7059a1e95f40fbf0e3209743ab558b3d4"
+  },
+  {
+   "p": "funkrenner/daten/gemeinsam.bin",
+   "s": 248944,
+   "h": "10afe0f17bb590d9b3667e4a7580648d8f23a60b3d09e9014015692446e784f0"
+  },
+  {
+   "p": "funkrenner/daten/glut.bin",
+   "s": 450044,
+   "h": "cc1e1072e8d6e5017dac0c13bdbf8636fb39bdb1a412fb3583ff461d965b2ca4"
+  },
+  {
+   "p": "funkrenner/daten/helden.bin",
+   "s": 3175436,
+   "h": "7b5dfcf3e1f9ac311047c854bcff82e43b6a8e7232c285fb0fd72b7c54a36703"
+  },
+  {
+   "p": "funkrenner/daten/himmel.bin",
+   "s": 634500,
+   "h": "ea593427f914e31b7c98e27685965d1f0dd8ccc1ce0f9307132590456ff9bddb"
+  },
+  {
+   "p": "funkrenner/daten/korallen.bin",
+   "s": 529268,
+   "h": "b05b8900f647fbb4edbe139b9242d364d4bfbd87ef87c6fd3da65f132433391e"
+  },
+  {
+   "p": "funkrenner/daten/neon.bin",
+   "s": 393172,
+   "h": "584c9227d612abf16e77620137e0bfdf6414e6b041c50a277afb7ca1c5845c21"
+  },
+  {
+   "p": "funkrenner/daten/rauschen.webp",
+   "s": 24726,
+   "h": "24400b4d5457a6f769596242af36107b3510d12ef201777d81b5055205e75683"
+  },
+  {
+   "p": "funkrenner/daten/schrift/breit.woff2",
+   "s": 21352,
+   "h": "0b281bf2f4179c06ba68f0a427f2341287c41eacc2ce9d534c6f5c513ac633fb"
+  },
+  {
+   "p": "funkrenner/daten/schrift/text-fett.woff2",
+   "s": 21724,
+   "h": "65a47caa5183b035bf78d0f93adbe5cea500333410259c54abf2de356740df7e"
+  },
+  {
+   "p": "funkrenner/daten/schrift/text.woff2",
+   "s": 20960,
+   "h": "7c0597b1b0c771139c958982210f05b275993037f0f3ba20d7a9300a0741dc80"
+  },
+  {
+   "p": "funkrenner/daten/weg-dschungel-n.webp",
+   "s": 63472,
+   "h": "5c011f0fd714173736336bab7cf5f3c7868be94992011fa70d845fa841d00d86"
+  },
+  {
+   "p": "funkrenner/daten/weg-dschungel.webp",
+   "s": 34686,
+   "h": "b1136d54f6152b557b80b69eb34fb6896db2520813060265ab2e2a2ee7081703"
+  },
+  {
+   "p": "funkrenner/daten/weg-glut-e.webp",
+   "s": 7024,
+   "h": "e4b9f132fd4935fb8cc133917d7f097ba30fd3327aad89d16dee0c750be7894d"
+  },
+  {
+   "p": "funkrenner/daten/weg-glut-n.webp",
+   "s": 56830,
+   "h": "4a7bffd9449c637c374f10e770b8ce856fdf947bf8c6e5408f4f127e50842dfc"
+  },
+  {
+   "p": "funkrenner/daten/weg-glut.webp",
+   "s": 18360,
+   "h": "e23bc9c2aa042b3a1dad232605dd33fb5afc4cf8ad7609d1dfe0a3ff608681dc"
+  },
+  {
+   "p": "funkrenner/daten/weg-himmel-n.webp",
+   "s": 23538,
+   "h": "4f377535248396597fc09591d8d1d423b636b8b1f530810d9f4436537d81aa86"
+  },
+  {
+   "p": "funkrenner/daten/weg-himmel.webp",
+   "s": 31374,
+   "h": "df72df7dd1dc97798a6f342b1d96b566cc99ca4b9cdfda7aad207a95fa20963b"
+  },
+  {
+   "p": "funkrenner/daten/weg-korallen-n.webp",
+   "s": 80012,
+   "h": "79029295c3744eb1a084433bf7a662124860a1a35fe42b8d3cbf296abbe06bc3"
+  },
+  {
+   "p": "funkrenner/daten/weg-korallen.webp",
+   "s": 39590,
+   "h": "2f2844e8057b6f7725bdad1fc4c5c30bac5e08913697168b6964496f3d7f7736"
+  },
+  {
+   "p": "funkrenner/daten/weg-neon-e.webp",
+   "s": 1832,
+   "h": "da69b7c385b8fbae2477a0d1e573e1c6cc576bcd70c82fd423692090cd88d6ea"
+  },
+  {
+   "p": "funkrenner/daten/weg-neon-n.webp",
+   "s": 9414,
+   "h": "f31b7f2efd4d1386431519f7991ae4021c22c0853f681cf115670976bacce13e"
+  },
+  {
+   "p": "funkrenner/daten/weg-neon.webp",
+   "s": 8968,
+   "h": "15678c52360390219645b3529fc6b82c31d1431b5f29023b36fa0a74c0021e0a"
+  },
+  {
+   "p": "funkrenner/daten/weg-zauber-e.webp",
+   "s": 7780,
+   "h": "4487f8ee1d0dd6b92ba580b863d9805db26981bc968b0e9b8ebea133cbbfd3b3"
+  },
+  {
+   "p": "funkrenner/daten/weg-zauber-n.webp",
+   "s": 85330,
+   "h": "b7189f0edc84b0e2b66fe4b8078eaea836a080cb4c04cdcc2b701d2a0ada3c78"
+  },
+  {
+   "p": "funkrenner/daten/weg-zauber.webp",
+   "s": 32562,
+   "h": "9d648ed378849ca63b48c5ce2f5075485c76c37872632dedd5ff76689512dcc9"
+  },
+  {
+   "p": "funkrenner/daten/zauber.bin",
+   "s": 607328,
+   "h": "b4edb8d44cb6d0ea21d3d3c6c5715b89c69bdb2abda874292c52d8905a788125"
   },
   {
    "p": "funkrenner/index.html",
-   "s": 14083,
-   "h": "22e9fc103dacc5e7699f8fe66188da0dd8602f370786b983cef5d1c9d6460ee7"
+   "s": 8504,
+   "h": "a486bc1e1c34d1d21f5950f87bc30309bc1df21274d33dddc672e91a9cae862d"
   },
   {
    "p": "funkrenner/js/app.js",
-   "s": 41152,
-   "h": "eea49d07ec92caabc2a1842238fe24335045902d7b5f7bcb812bf206fd9a5f4b"
+   "s": 37197,
+   "h": "eabf9fd15670f9c200a302ea1bc0a8df33b15c2af9b77661a1bde041ed206789"
   },
   {
-   "p": "funkrenner/js/beat.js",
-   "s": 22338,
-   "h": "7582754e9354daf90efaab2dcfb15574dd04f362a367151a40d96ac9a26bf2dd"
+   "p": "funkrenner/js/blitz-bau.js",
+   "s": 8087,
+   "h": "b313b17486a6852f639fca08c09c073b6a3e84c57f8d974c7ebf39fb31fb9607"
   },
   {
-   "p": "funkrenner/js/core.js",
-   "s": 12656,
-   "h": "c79525c7b590a6f67d0cc5b776f5a8899be0fd350312e659fbe71dda94c603db"
+   "p": "funkrenner/js/buehne.js",
+   "s": 25347,
+   "h": "d398d52f1f8cfeb7e1a6b9e52988c15745196cd84950033baa0e56ed22ec3e1f"
   },
   {
-   "p": "funkrenner/js/hero.js",
-   "s": 3419,
-   "h": "889af70d299a0ee02754e9c0ca3229ce7306f1acf8ae29b4e4f69faea3230a6e"
+   "p": "funkrenner/js/effekte.js",
+   "s": 8770,
+   "h": "050ab11ea4522ead7440d18b1da226331166f9a12a62ecf984b5f29c5ed7f243"
   },
   {
-   "p": "funkrenner/js/themes.js",
-   "s": 32710,
-   "h": "42a73a4c76e434a736f6c333420941e97028fb5a8f3f7e1dd85a1a237387d599"
+   "p": "funkrenner/js/eingabe.js",
+   "s": 7544,
+   "h": "b9bdea845c071ca2c2c68a0e57f61efd58bb1eea6c9acb6ac9b8d90fb0caa4f6"
   },
   {
-   "p": "funkrenner/js/view.js",
-   "s": 17683,
-   "h": "890178b10b9f96ccf5ac91e3169030612855b18086cfdf9810696096dd0ec3a0"
+   "p": "funkrenner/js/figur.js",
+   "s": 8050,
+   "h": "273d6e1e1eba04404ed369936adfc41308052deb46d40e4ac12853fdd34828f1"
   },
   {
-   "p": "funkrenner/js/world.js",
-   "s": 14689,
-   "h": "6cdb85a9f47be9ef2793a4f4b016b4d37436566a648fd62c9f984ec72db1b3e7"
+   "p": "funkrenner/js/halle.js",
+   "s": 2537,
+   "h": "db073cba60c6a8c37239b306af6d5c53d1941de5798c8f2a3414e5a5dfab028e"
   },
   {
-   "p": "funkrenner/logos/01.webp",
-   "s": 10202,
-   "h": "67157d7042cdb9c455cd225c12f474c8d0603d406ba145c482363dcefa2976d2"
+   "p": "funkrenner/js/inhalt.js",
+   "s": 9402,
+   "h": "7071673158f1f6977fbc6fa77e842f12d6986f525990f10c99b53a6598b86c94"
   },
   {
-   "p": "funkrenner/logos/02.webp",
-   "s": 10776,
-   "h": "30d511a1594a68e203f226f1a34e39a7ee9cc38f59465c4eba110400d3b5b611"
+   "p": "funkrenner/js/kern-blitz.js",
+   "s": 20615,
+   "h": "fce6c5adf4ac0fa88c4ae2114aed30fd9d9b6c709a682291230d886202f0650e"
   },
   {
-   "p": "funkrenner/logos/03.webp",
-   "s": 15444,
-   "h": "66ed5b5ff89db4fd716705388a9fab6b26e47d22c4eacde949ea42f82ccd03a2"
+   "p": "funkrenner/js/kern-lauf.js",
+   "s": 13736,
+   "h": "aa5dabbbf13a8162306a017bea7d266931723ff5ae617fa3a7861b00f6406ad0"
   },
   {
-   "p": "funkrenner/logos/04.webp",
-   "s": 12112,
-   "h": "41e1dd60978a46e14829a0c858ba285b48e9ef7f660935614edfbdf5471338ab"
+   "p": "funkrenner/js/netz.js",
+   "s": 5487,
+   "h": "dd5aaeeb51141edb6ddeb1bbc62995588c69799da79933dac8870ef320570260"
   },
   {
-   "p": "funkrenner/logos/05.webp",
-   "s": 14578,
-   "h": "e94a1202a057a41e4bc49742324612cd5b9f80bf31c2819e7b8832f7b98b1edd"
+   "p": "funkrenner/js/pfad.js",
+   "s": 3955,
+   "h": "5fab5a1b27ef258e6b69a10d437daddc32e506d95da9f059177976c9d5f13a69"
   },
   {
-   "p": "funkrenner/logos/06.webp",
-   "s": 14392,
-   "h": "672eef8c9488595f18c9d1f5626df956abaff954d4933dda3f067492c7721ee3"
+   "p": "funkrenner/js/stand.js",
+   "s": 6483,
+   "h": "3900cb3fd8780e0a367736cb14d2087861e1b552d2e9c9d23465e098c033044c"
   },
   {
-   "p": "funkrenner/logos/07.webp",
-   "s": 13866,
-   "h": "be6502dda436e45e1a1d1d94e62e9f50f208d76d4a1e518c037adccd92151e63"
+   "p": "funkrenner/js/szene.js",
+   "s": 41012,
+   "h": "b0a7fe00bc843b945f8334d9e610fb74e5793494d2666754a9239b9b305e9e52"
   },
   {
-   "p": "funkrenner/logos/08.webp",
-   "s": 15816,
-   "h": "b028549cea0a3bd087ad3d10de9474d87afd30ce1fe8d7ce68f4c5eea960315f"
-  },
-  {
-   "p": "funkrenner/logos/09.webp",
-   "s": 4886,
-   "h": "850469fd9d4a3f0db557cea0e13720f2ab55e5be62e8997a9edd833c06a8d523"
-  },
-  {
-   "p": "funkrenner/logos/10.webp",
-   "s": 21882,
-   "h": "2acc5fe10f0a06a56b4025024b27d633e47cee737c30a6d685f3932348b876f0"
-  },
-  {
-   "p": "funkrenner/logos/11.webp",
-   "s": 6634,
-   "h": "697282bdd1a16148b943147cb33777a6af6301270ecc1ee330741f35e234cd74"
-  },
-  {
-   "p": "funkrenner/logos/12.webp",
-   "s": 6756,
-   "h": "964ba1dbbee6fafa1852405190a7d7abe90efcb155051c1fc6968f9536768dd2"
-  },
-  {
-   "p": "funkrenner/logos/13.webp",
-   "s": 7078,
-   "h": "fc84074d141021de57fe3d3e8426e5e5f8b66b2254cfb40280d8b5886e5b1d1e"
+   "p": "funkrenner/js/ton.js",
+   "s": 17989,
+   "h": "7ab639ac278379194357ca04f79c6b6e1999397210479fe2de9092838fbeb085"
   },
   {
    "p": "funkrenner/manifest.webmanifest",
    "s": 754,
-   "h": "4682469fbbea1c3cc5e76c9736f53ee5030e56786ba39fcf497da5917f09820e"
-  },
-  {
-   "p": "funkrenner/models/env/armchair.glb",
-   "s": 34276,
-   "h": "6b51f1091195b7ce00d522562cc949a8ebc9c5de848315889266df174ccbee7f"
-  },
-  {
-   "p": "funkrenner/models/env/banner_patternA_red.glb",
-   "s": 25164,
-   "h": "64243b0a8110bbc6e5a02f5c0acbe447dc7ea65319123319c402dd26486dad25"
-  },
-  {
-   "p": "funkrenner/models/env/banner_patternB_blue.glb",
-   "s": 24224,
-   "h": "a86be2d4bc01207ab694b614a9bb9e358ed498467a8e8bcd695c838be0f4f88a"
-  },
-  {
-   "p": "funkrenner/models/env/banner_shield_blue.glb",
-   "s": 55104,
-   "h": "27fc58e296e15ce180f212be6998677ab191b5055d194d2b062c95ce8c7acef7"
-  },
-  {
-   "p": "funkrenner/models/env/banner_shield_green.glb",
-   "s": 55104,
-   "h": "6d6363e9dc4ee70a666b7d7cb51bfc1d2cdfaf159d756dd3d3cf7e9ce50d5165"
-  },
-  {
-   "p": "funkrenner/models/env/banner_shield_red.glb",
-   "s": 55104,
-   "h": "d332133c940fa9dc6bea1668f2f8f2c07b5dce5db23b865ade5d035c8dc8e949"
-  },
-  {
-   "p": "funkrenner/models/env/banner_thin_red.glb",
-   "s": 23080,
-   "h": "1a96a91574f6ef233dc11286eb66f9f9502ef3c52a425199109f1469d1fb310a"
-  },
-  {
-   "p": "funkrenner/models/env/banner_triple_blue.glb",
-   "s": 36232,
-   "h": "58e9a9625c99b199e7ae3f387e1594915a4d6091b0e93da0d0b2ac18aeb691bc"
-  },
-  {
-   "p": "funkrenner/models/env/banner_triple_red.glb",
-   "s": 36232,
-   "h": "39a41d11c12ec80629d322107de803a6bc21a4da94b7d4ba5183ee863a877f7e"
-  },
-  {
-   "p": "funkrenner/models/env/banner_triple_yellow.glb",
-   "s": 36236,
-   "h": "cdc8eab3dc0446cb76c8023a398a78e3d67791df3dbb592c64236bba8c063e11"
-  },
-  {
-   "p": "funkrenner/models/env/barrel.glb",
-   "s": 32724,
-   "h": "7329cbf7efb3dd87f1c9354094622ee662a6798aee9b360e3eb3a7214bbd855f"
-  },
-  {
-   "p": "funkrenner/models/env/barrel_large.glb",
-   "s": 44292,
-   "h": "9fae6a79056241baf253fe9272dc7a7ddb174e1caf153eb5013c58a596722148"
-  },
-  {
-   "p": "funkrenner/models/env/barrel_small.glb",
-   "s": 32060,
-   "h": "f46d0c421e46080aff079286ce9459a22da25e1b4f3489a04243f17617175212"
-  },
-  {
-   "p": "funkrenner/models/env/barrel_small_stack.glb",
-   "s": 98092,
-   "h": "c23dc73a11c5a57ed33cb8a9df99f2b2793517341c5d62c6e50b0150652e8e99"
-  },
-  {
-   "p": "funkrenner/models/env/barrier.glb",
-   "s": 23292,
-   "h": "2c6a1b89de1c87778c7ae9afc17fa9eabc4aa4148f3b8748f062b5c8ec7f6c00"
-  },
-  {
-   "p": "funkrenner/models/env/barrier_column.glb",
-   "s": 24856,
-   "h": "aa65dd217a0a1e4d208800023ca93bd6ee6311db20c368142c34861541e914ba"
-  },
-  {
-   "p": "funkrenner/models/env/barrier_half.glb",
-   "s": 19948,
-   "h": "cc4c5641e641c54bc1e7ca7851f9b2d82080ff8f3d0cc334d59e6f1f38245236"
-  },
-  {
-   "p": "funkrenner/models/env/book_set.glb",
-   "s": 28572,
-   "h": "a289798ad81deb7d3c1c82bb0ed140c802b6a70de5b4943e94432136a5932484"
-  },
-  {
-   "p": "funkrenner/models/env/box_large.glb",
-   "s": 28740,
-   "h": "6dacda267f04769f8ebbb7e991885785054923ea3d5eb19e833768a911d5b661"
-  },
-  {
-   "p": "funkrenner/models/env/box_stacked.glb",
-   "s": 146968,
-   "h": "c9035de1145d1cee058941abc4bc9ea7b039c98e94c56712cb5e9626a3d18017"
-  },
-  {
-   "p": "funkrenner/models/env/building_bridge_A.glb",
-   "s": 42732,
-   "h": "dd3d089b51aa49262be6a13ac5fbdff6fcfa492619426eb3d25018f4023679f9"
-  },
-  {
-   "p": "funkrenner/models/env/building_castle_blue.glb",
-   "s": 334920,
-   "h": "6df0ccb7d4f181316de8781e84d4654d5c8c8a3c0261b27e7a3865090ee29a0c"
-  },
-  {
-   "p": "funkrenner/models/env/building_castle_red.glb",
-   "s": 334916,
-   "h": "26dabf6c04aaaf211629a0aafd3e0093d5d50a37dfbbdc975e6f2fcc5862a9ba"
-  },
-  {
-   "p": "funkrenner/models/env/building_church_red.glb",
-   "s": 106940,
-   "h": "9af82a1ed4439e65e10bbe038aa3be61100c264adec853d8e8d6bdcc6453d0fc"
-  },
-  {
-   "p": "funkrenner/models/env/building_home_A_red.glb",
-   "s": 72552,
-   "h": "c665f47be4e82ad5b6d93db5fbd054e2445a969b9068d07ef4241cb6ed4aae98"
-  },
-  {
-   "p": "funkrenner/models/env/building_home_A_yellow.glb",
-   "s": 72556,
-   "h": "e201b540765e6c60f9b3f29511b8c67999160f6a3ea1246482952e07f7b093f9"
-  },
-  {
-   "p": "funkrenner/models/env/building_home_B_blue.glb",
-   "s": 99324,
-   "h": "b0685c1a2a259708e2d52b45e00093ea51069ea7bdb5efe548cfb72f5d47a73c"
-  },
-  {
-   "p": "funkrenner/models/env/building_stage_A.glb",
-   "s": 58988,
-   "h": "5e14fb04410547ee1b0f457a8bdf6f4df9736691dee5ee56a5e83cd95a211f88"
-  },
-  {
-   "p": "funkrenner/models/env/building_tavern_green.glb",
-   "s": 188060,
-   "h": "2c0eb123538b50128469dc582ee461c1fe22aac621a1de741c575487e5944269"
-  },
-  {
-   "p": "funkrenner/models/env/building_tower_A_blue.glb",
-   "s": 130880,
-   "h": "2a170b85a7d553f23aa81f91d451c23307774ac73dbb97771ef5cc27bbce902d"
-  },
-  {
-   "p": "funkrenner/models/env/building_tower_A_red.glb",
-   "s": 130876,
-   "h": "50e60ba42e5ebba903ff538178c550fb31f12741d6b9166edd3772cc546a94d1"
-  },
-  {
-   "p": "funkrenner/models/env/building_tower_B_green.glb",
-   "s": 148980,
-   "h": "d159e3b2fcd25630c9ef3c0ea371a2cd4d828825ffb9ec3d43311bad457f1515"
-  },
-  {
-   "p": "funkrenner/models/env/building_tower_B_yellow.glb",
-   "s": 148984,
-   "h": "2d4c513d43e8a9384eff5c49a877e7fdbfc8f4c03a4bd9e380fe18358f9df637"
-  },
-  {
-   "p": "funkrenner/models/env/building_tower_base_red.glb",
-   "s": 98880,
-   "h": "4691894e47196ae8e08bba980b3a8f1f0db32c3bb01900056f1ae803acd1caf4"
-  },
-  {
-   "p": "funkrenner/models/env/building_watermill_red.glb",
-   "s": 129460,
-   "h": "868659ba76f188edf79136f3397c153f1279f1df996563e0810da9404fda8426"
-  },
-  {
-   "p": "funkrenner/models/env/building_windmill_green.glb",
-   "s": 160688,
-   "h": "4989885606227b114ae03793693d829c988c88eefafd2c2f089f0285a94b584c"
-  },
-  {
-   "p": "funkrenner/models/env/building_windmill_yellow.glb",
-   "s": 160696,
-   "h": "b16942b09db89de4f912a7c4ceefec7f4045f7f0b2259870cca3b895ffe6cea0"
-  },
-  {
-   "p": "funkrenner/models/env/cabinet_medium.glb",
-   "s": 40244,
-   "h": "7f1ed583219592c753ef4903a1f103afcb42e7ed5d900dd1ae56dc5343c340b5"
-  },
-  {
-   "p": "funkrenner/models/env/cabinet_small_decorated.glb",
-   "s": 44552,
-   "h": "32ba445fbf08a6bc1bf87a758468f792efd78a011a8a721bca63ba8705b5a85a"
-  },
-  {
-   "p": "funkrenner/models/env/cactus_medium_A.glb",
-   "s": 34548,
-   "h": "f1a337b605f4530135ec8c7851bde9d02ac135f670f6df79b267e6bf01a17c5d"
-  },
-  {
-   "p": "funkrenner/models/env/cactus_small_A.glb",
-   "s": 26332,
-   "h": "6a574070fb9959439bbae1b90ea80d07468667e74393db25b82fc6b3ed1a2bfe"
-  },
-  {
-   "p": "funkrenner/models/env/candle_triple.glb",
-   "s": 28240,
-   "h": "3536f0a55df50c728ec9c369c4a6a81c913b33a507ac4a192d418d28fd6677c2"
-  },
-  {
-   "p": "funkrenner/models/env/chair_A.glb",
-   "s": 33472,
-   "h": "30791588df73c1d06bf9469c56063ddc13ab9c56ad1e7493de63980292251ef2"
-  },
-  {
-   "p": "funkrenner/models/env/chair_stool.glb",
-   "s": 27816,
-   "h": "02297f1ed26fe12a5f6f3694370e6bf81e690ba2c94bc0f29946badc3942f7f2"
-  },
-  {
-   "p": "funkrenner/models/env/chest_gold.glb",
-   "s": 140140,
-   "h": "04708d5f88ed59d361c8a6cec1efe8b7028dbc641dfae0a1467f272e14a94b6e"
-  },
-  {
-   "p": "funkrenner/models/env/cloud_big.glb",
-   "s": 32016,
-   "h": "80034328fb8c73364db35dc09ac02f7edc5cc683ed0e575a85852de2c2af75c9"
-  },
-  {
-   "p": "funkrenner/models/env/cloud_small.glb",
-   "s": 25288,
-   "h": "b8391d4c383c1c51bd1ea9d2c4fcb153a1c3de653f00fddc75471a07047af8a1"
-  },
-  {
-   "p": "funkrenner/models/env/coin.glb",
-   "s": 21776,
-   "h": "97d3abdd239d8fa365b14957f7bf45c892aad9d211b3c3b47b4b2311bf947297"
-  },
-  {
-   "p": "funkrenner/models/env/coin_stack_large.glb",
-   "s": 101076,
-   "h": "1a64011dc0d6754bc95d932744ad7717132c538206976a0262293bd4ba31627e"
-  },
-  {
-   "p": "funkrenner/models/env/coin_stack_small.glb",
-   "s": 38404,
-   "h": "b7395adb0c3f8d392f42f483d667af672232a25de4e0cdb23c58fca8bab1dd8f"
-  },
-  {
-   "p": "funkrenner/models/env/column.glb",
-   "s": 20260,
-   "h": "761adf0fcc1a86ab1c42740b7a8ad340d73982f94257e7892b2c7998f98c304e"
-  },
-  {
-   "p": "funkrenner/models/env/couch.glb",
-   "s": 38380,
-   "h": "5ea9359e6bc3ae58cd466e6d3769dbddc0361605c2de815ed739fbfe64638930"
-  },
-  {
-   "p": "funkrenner/models/env/couch_pillows.glb",
-   "s": 44604,
-   "h": "88f31fb6ef11a236782f9b0edaaf3e02cadb8381e5e17ba50ba75ceeda204ce6"
-  },
-  {
-   "p": "funkrenner/models/env/crate_A_big.glb",
-   "s": 24180,
-   "h": "5c61ea33b4129f804683e9d3d989607b224d4a035016138d196b339655f352dc"
-  },
-  {
-   "p": "funkrenner/models/env/crate_A_small.glb",
-   "s": 24180,
-   "h": "b063c71d3652b1f5b2c84bba887fdf0f56ac18e0bed7533c1ff7fb796e473bc4"
-  },
-  {
-   "p": "funkrenner/models/env/crate_long_A.glb",
-   "s": 31368,
-   "h": "4ce3cb39e52feb5e7f1103c0ba2b6d74e6d1628678cadf565a9a812b124ebccf"
-  },
-  {
-   "p": "funkrenner/models/env/crates_stacked.glb",
-   "s": 103704,
-   "h": "43182b077ead9b033804300ef453b7402bdc979f00cfce2d7f0c91dcf6bb5d3c"
-  },
-  {
-   "p": "funkrenner/models/env/fence_stone_straight.glb",
-   "s": 30992,
-   "h": "81cde6625a291f3652eb742f43b4a959302e4d9928eb999223c3c77cc79de5af"
-  },
-  {
-   "p": "funkrenner/models/env/fence_wood_straight.glb",
-   "s": 32208,
-   "h": "b0d2c3b8aaeb9d11e13c796ed57af6d646ffe6cb63c18464655e5b1803343489"
-  },
-  {
-   "p": "funkrenner/models/env/flag_blue.glb",
-   "s": 19612,
-   "h": "032c519609204e46fbadd2ed836006c36ed345a1e8888378a09aaac500deb88f"
-  },
-  {
-   "p": "funkrenner/models/env/flag_green.glb",
-   "s": 19616,
-   "h": "556d0558a3bef12cf4b8520cd17487d98fd9e6584757d38c910d5e45eda1675d"
-  },
-  {
-   "p": "funkrenner/models/env/flag_red.glb",
-   "s": 19612,
-   "h": "e1657fccf47d5b768730a6fb02eef3ce82ac4a8d717fcee976c6f036cd0f7391"
-  },
-  {
-   "p": "funkrenner/models/env/flag_yellow.glb",
-   "s": 19616,
-   "h": "103b43448e80da28bc6c2fb913ab2cb3f8e29e424cabc109db3e769b0e935019"
-  },
-  {
-   "p": "funkrenner/models/env/floor_tile_big_spikes.glb",
-   "s": 80644,
-   "h": "7a4e94decf860b64456a45cc1c2d7bb26f0b3ca75824ccf2c4d0addee088d9ad"
-  },
-  {
-   "p": "funkrenner/models/env/hills_A_trees.glb",
-   "s": 48208,
-   "h": "00cd544c80eb5561427b2e493b4288c3054d6f8ec3e96a8e8abc0090637dc464"
-  },
-  {
-   "p": "funkrenner/models/env/hills_B_trees.glb",
-   "s": 42400,
-   "h": "1347d88aba474050a1f4520ca4aa87c5e1b5b3cd8061f06fd82cd1a7821d17d9"
-  },
-  {
-   "p": "funkrenner/models/env/key.glb",
-   "s": 24432,
-   "h": "e9ea072e6e5f8b1f049677f62144d9ae1dcc1cfd2252aec54b42bec29d518dff"
-  },
-  {
-   "p": "funkrenner/models/env/lamp_standing.glb",
-   "s": 28624,
-   "h": "88335223afc7ff04b5a24a6a668a0a32910961769030127f86fd8fcf39c94fca"
-  },
-  {
-   "p": "funkrenner/models/env/lamp_table.glb",
-   "s": 29788,
-   "h": "03e2823ef1a69f44f340796168dceca8805dca04ed92bc76f208b5291cd57e40"
-  },
-  {
-   "p": "funkrenner/models/env/mountain_A.glb",
-   "s": 24800,
-   "h": "46755e39f1629f15058b5c6c90be519f970564b8a4ad3a8336c4998c8d1cbac3"
-  },
-  {
-   "p": "funkrenner/models/env/mountain_A_grass_trees.glb",
-   "s": 44516,
-   "h": "902d922cc0deb26ac25badffd9aafc71590740d625b26c7d28b2f6064daa3e80"
-  },
-  {
-   "p": "funkrenner/models/env/mountain_B.glb",
-   "s": 24804,
-   "h": "7664bbaab8f4cd65427ffc4454c1a42de837dbfed119c8ccdcbf7f1ecda0365a"
-  },
-  {
-   "p": "funkrenner/models/env/mountain_B_grass_trees.glb",
-   "s": 50372,
-   "h": "2be02f3165d1985790b223b409e420200f1ff62dbddf019eeabff9b29c3ddfc0"
-  },
-  {
-   "p": "funkrenner/models/env/mountain_C_grass_trees.glb",
-   "s": 60552,
-   "h": "0c818950e53b693ef37a35750b9257054e30ce7d8a5e18f8349e738a643c7746"
-  },
-  {
-   "p": "funkrenner/models/env/pallet.glb",
-   "s": 22188,
-   "h": "cecb961d03b2c0d753a494af3a7480c4e6f599c140ce4b055eea09e28abd0935"
-  },
-  {
-   "p": "funkrenner/models/env/pictureframe_large_A.glb",
-   "s": 20180,
-   "h": "b3a7c1ea8f0d4092ab207c26d575a6690234af417604a943ccd3aaf8928bc748"
-  },
-  {
-   "p": "funkrenner/models/env/pictureframe_large_B.glb",
-   "s": 20164,
-   "h": "1311091a58379f1c068a6630dd2e052e99710fe27839763c308d3e475abbb87e"
-  },
-  {
-   "p": "funkrenner/models/env/pictureframe_medium.glb",
-   "s": 20180,
-   "h": "f4183318cc9a04c7356d403996d61d1f9425a8eb62b1dd3d7d7ea47c39909f67"
-  },
-  {
-   "p": "funkrenner/models/env/pillar.glb",
-   "s": 25552,
-   "h": "e31da496461921475384c62ce761cd23924892bd6f32aeea68bd913545caee33"
-  },
-  {
-   "p": "funkrenner/models/env/pillar_decorated.glb",
-   "s": 62460,
-   "h": "eecf7d454a1b6767a113e2490cb1536134abea0b57329a50cf2250d3ed8e2f65"
-  },
-  {
-   "p": "funkrenner/models/env/pillow_A.glb",
-   "s": 19700,
-   "h": "a9bad500d3018c59218d6e91e355e32eabaea591f0c26c7841449d54e95385c2"
-  },
-  {
-   "p": "funkrenner/models/env/rock_single_A.glb",
-   "s": 18380,
-   "h": "dacc2975dd4e8699cd9e0df64406e56f9f11015887598df580b34d367801e0fc"
-  },
-  {
-   "p": "funkrenner/models/env/rock_single_B.glb",
-   "s": 18800,
-   "h": "e74e2536509b01d82d353d029d4775084608743b19a0887faac763ccc189070a"
-  },
-  {
-   "p": "funkrenner/models/env/rock_single_C.glb",
-   "s": 19364,
-   "h": "3e274af104879ada8569dda865a3831430c488a5b156ff5970e1dd8a4849d84b"
-  },
-  {
-   "p": "funkrenner/models/env/rock_single_D.glb",
-   "s": 18520,
-   "h": "6294a29febc2c86b507324c2711d863af3823a5fec627e129f6460b9c1704ba6"
-  },
-  {
-   "p": "funkrenner/models/env/rock_single_E.glb",
-   "s": 21480,
-   "h": "3e8638ffa860e5d087c424fdb27858db09d62eefd1014090bd17ffcb190a8a10"
-  },
-  {
-   "p": "funkrenner/models/env/rug_oval_A.glb",
-   "s": 23476,
-   "h": "25589b8b5bfca524a480e1b80de5f5ca88f867fe3ed05e2f3c4c08a9054efcf8"
-  },
-  {
-   "p": "funkrenner/models/env/rug_rectangle_stripes_A.glb",
-   "s": 19632,
-   "h": "78e999d5e5ccfc3dc61c47e867dab21066034bcdf806e46092a0cef93cee012b"
-  },
-  {
-   "p": "funkrenner/models/env/sack.glb",
-   "s": 20400,
-   "h": "082e46cbb5a18b84114958e52ac20614c4212ed33afca4dc561dadeda89c11e2"
-  },
-  {
-   "p": "funkrenner/models/env/shelf_A_big.glb",
-   "s": 27072,
-   "h": "519905a5cbd5a3c4a9f337af6e83522d84696d3eb2761709e3c7296be9367585"
-  },
-  {
-   "p": "funkrenner/models/env/shelf_B_large_decorated.glb",
-   "s": 42772,
-   "h": "031550faeef8bd7809b7294d5dfa53ff51acd9bfd3f2e8c1dc774169442c8da4"
-  },
-  {
-   "p": "funkrenner/models/env/stairs_wide.glb",
-   "s": 43372,
-   "h": "f3301f11a6bb6d9e64fbe625fbc2f0b61ba4f7e1de1ceba348d53c93325d4754"
-  },
-  {
-   "p": "funkrenner/models/env/sword_shield.glb",
-   "s": 47764,
-   "h": "4dc33b156a166b2c47cf3ac0344f9462946e952ee8c12945bbe6aedddf63af72"
-  },
-  {
-   "p": "funkrenner/models/env/table_long.glb",
-   "s": 35128,
-   "h": "83996a7a544a257630510b61eadebb8842e4313ca3c774b35774cad9b6f949c8"
-  },
-  {
-   "p": "funkrenner/models/env/table_low.glb",
-   "s": 29344,
-   "h": "156ba38a462f6d43d517e1f74e296cb2fe1a39d3f15189a80c155d76e91809f1"
-  },
-  {
-   "p": "funkrenner/models/env/table_medium.glb",
-   "s": 26244,
-   "h": "ec3290c87188c433d36b5fba12b58db32052f6c38e1ec22cc4d1b4af088133a2"
-  },
-  {
-   "p": "funkrenner/models/env/table_medium_long.glb",
-   "s": 26252,
-   "h": "f5cdc28332629d38b9ed72b810839377e9b42b33b2c45409f0fe598680f2683b"
-  },
-  {
-   "p": "funkrenner/models/env/target.glb",
-   "s": 24256,
-   "h": "24c1484d287c1d20d23a04635678a95ac0e203b17840cd7498539f461352b1fa"
-  },
-  {
-   "p": "funkrenner/models/env/tent.glb",
-   "s": 23288,
-   "h": "3835a4207f428fb923f1302111395e5fef94a62e69abc08940eb3302ebd81ca3"
-  },
-  {
-   "p": "funkrenner/models/env/torch_lit.glb",
-   "s": 31244,
-   "h": "45fcfeb3b129722019d42aef0acae8f6c5f8f6dbdf5d3346ceea1f084b69b396"
-  },
-  {
-   "p": "funkrenner/models/env/torch_mounted.glb",
-   "s": 33220,
-   "h": "a617c159e02932db48ca81ec46f1f100acc8904fb6ece43e919d2f93c13950e9"
-  },
-  {
-   "p": "funkrenner/models/env/tree_single_A.glb",
-   "s": 20516,
-   "h": "8453f1de1ea6a8534e369cd614d71321f7bbf7db5ae66425094a51eb6191a19a"
-  },
-  {
-   "p": "funkrenner/models/env/tree_single_A_cut.glb",
-   "s": 18232,
-   "h": "c36e39d7dad450e018bc108154785f100fc2f8081cec7f160a7b8c640cdc2124"
-  },
-  {
-   "p": "funkrenner/models/env/tree_single_B.glb",
-   "s": 24544,
-   "h": "4c1a047cce128c2e25829eab9225f4d205f18e826678c121b7a2878b6cbce25c"
-  },
-  {
-   "p": "funkrenner/models/env/trees_A_large.glb",
-   "s": 74212,
-   "h": "b2d84f7de42939c1819600449e58cce82270c87407c4e8d409572e50e4c39ad7"
-  },
-  {
-   "p": "funkrenner/models/env/trees_A_medium.glb",
-   "s": 48868,
-   "h": "f2baf607e0b2ec9ba96e0fb86d9763e9f647be333267e5f0ffd1096629914678"
-  },
-  {
-   "p": "funkrenner/models/env/trees_B_large.glb",
-   "s": 69148,
-   "h": "5b49ec3b99bd7ff64d19f46166e3a39cb0b0875ad58ace0859217c100b9f6745"
-  },
-  {
-   "p": "funkrenner/models/env/trees_B_medium.glb",
-   "s": 54284,
-   "h": "73aea3e1f0235e2f188d41784bb2fe2521da233a228c914a2f46d7c630ba4bae"
-  },
-  {
-   "p": "funkrenner/models/env/wall_arched.glb",
-   "s": 69124,
-   "h": "916a7d81b8d6ebddb069440a0f9ecb14c9c2a1e5cd7769acf2218d630bd56cb8"
-  },
-  {
-   "p": "funkrenner/models/env/wall_archedwindow_open.glb",
-   "s": 58028,
-   "h": "8c75cb77edc51c94b91c5625828391fb56c70bf31e2235cf5abf718eae0d842a"
-  },
-  {
-   "p": "funkrenner/models/env/wall_corner_A_outside.glb",
-   "s": 41964,
-   "h": "88f62c6d6f603ce2195968822f9b4fe427013c60c53ee0c53678efc84f7cebbb"
-  },
-  {
-   "p": "funkrenner/models/env/wall_doorway.glb",
-   "s": 100596,
-   "h": "2be5369a2d1d1d8795150b2156d8343b3e37620d78de256cb03276c54ea70c97"
-  },
-  {
-   "p": "funkrenner/models/env/wall_half.glb",
-   "s": 36840,
-   "h": "9e65c438f55d96cbcd554489bf2dec236feb575a8192c709d3bf6886599339a8"
-  },
-  {
-   "p": "funkrenner/models/env/wall_straight.glb",
-   "s": 48220,
-   "h": "8d29ab925f714295f9b306bf1a5950b95a4244e4a0a663b01bf6b5fe1f697428"
-  },
-  {
-   "p": "funkrenner/models/env/wall_straight_gate.glb",
-   "s": 66192,
-   "h": "3cd304c88a0ecdd6689ecd4e25233f2d17a6d53c707b8549a8620e718b14737a"
-  },
-  {
-   "p": "funkrenner/models/env/waterlily_A.glb",
-   "s": 19768,
-   "h": "21d1937e73dcecbc35badfd8024c556d58187d6d061dc3aa09d3734a41965c25"
-  },
-  {
-   "p": "funkrenner/models/env/waterplant_A.glb",
-   "s": 20160,
-   "h": "d2e4a92fdb24fa40e6f683f1ba9177c2087c5ee5fc05670fddc553bc260b7676"
-  },
-  {
-   "p": "funkrenner/models/env/waterplant_B.glb",
-   "s": 22984,
-   "h": "0f424ab36f94ffd47b3de661bd761cebe42171bb9d17ce61f16940ed373529d1"
-  },
-  {
-   "p": "funkrenner/models/env/weaponrack.glb",
-   "s": 20092,
-   "h": "c29e98b9e249d5bd375e16a18f165464fbe29e43741083d5930c661578034606"
-  },
-  {
-   "p": "funkrenner/models/env/wheelbarrow.glb",
-   "s": 36200,
-   "h": "60901246eda4cf4a1f0ea3e6d846812adffe6e774c402653c75ddb722bfeef6e"
-  },
-  {
-   "p": "funkrenner/models/heroes/Barbarian.glb",
-   "s": 1207604,
-   "h": "0dcc6776925cd2c400c667c2c28f67180e3b4157ecaa24979e8586880ab42fbc"
-  },
-  {
-   "p": "funkrenner/models/heroes/Knight.glb",
-   "s": 1253536,
-   "h": "05bda38b4dee9ad19ed49fc1a5e1983799d49d25cdfad106eb2f35996fcdf924"
-  },
-  {
-   "p": "funkrenner/models/heroes/Mage.glb",
-   "s": 1183972,
-   "h": "d1e8fb595cf69529048f7cda2d808e4c6dcacbf261bf5c0928ed659f5ee8bb68"
-  },
-  {
-   "p": "funkrenner/models/heroes/Rogue.glb",
-   "s": 1210592,
-   "h": "748b5f51b6d8c8cd8f658039f4d4a1017d0a9ab229c3b3126bcaf9c074b255f2"
-  },
-  {
-   "p": "funkrenner/models/heroes/Rogue_Hooded.glb",
-   "s": 1192164,
-   "h": "fd5d25e247158c41d77da54041b5f963c88fa1922f5ee7c56f5c6f8c3ed9ffe7"
+   "h": "9f1977c3f5470360edb42620ba35e4acab1ae2e71ccc778f5ab44cdfb5c26378"
   },
   {
    "p": "funkrenner/style.css",
-   "s": 15440,
-   "h": "c5d3cf1e9b0fc470ef575c80ac2ed2542e4f66e01bb45480c3c6d8f73955b7a5"
+   "s": 23991,
+   "h": "79cb6fdeca84cf16e7ce34af051884a702fba949e71fa5ad74f580d9d7d7a9d1"
   },
   {
    "p": "funkrenner/sw.js",
    "s": 1980,
    "h": "e9971dd82b0d151f9fe41b78065bbf6d0ee1689719872988b0808ced67c28af0"
+  },
+  {
+   "p": "funkrenner/vendor/three.js",
+   "s": 718843,
+   "h": "93e79af8608384abe50d2fc7512eb3f5c51395f5fca54b014d1f66b424c33f03"
   },
   {
    "p": "gamekit.js",
@@ -18453,8 +18053,8 @@
   },
   {
    "p": "games.js",
-   "s": 55716,
-   "h": "e00001971685ac60cad627ce23e03ec7101b478e423d88308932e51512d55ddb"
+   "s": 55794,
+   "h": "0ccbd9210e275c6f7d47335b8f0fe6c09149e67607f36e813860d41bf853dd44"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18533,8 +18133,8 @@
   },
   {
    "p": "guides.js",
-   "s": 165865,
-   "h": "9ba797e791ca027d3316cc5712c8901c55b16d56148fd2b72f329cc8229c1376"
+   "s": 165993,
+   "h": "defd12732fc8a3d23bd59f74727897b8160fc5b0e1d812eebe91aa227177bed5"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18748,8 +18348,8 @@
   },
   {
    "p": "guides/funkrenner.json",
-   "s": 7649,
-   "h": "1f48f05cb71ba2b375c7df60a3ab1155ac0f9a5b78af6ef11a8f543b4023ddb3"
+   "s": 12347,
+   "h": "88110823666d808998265616749d9c468a19bd79e3f561e33b31c3cdcdcb19e7"
   },
   {
    "p": "guides/groove-arena.json",
@@ -35673,8 +35273,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242125,
-   "h": "e035facc696f6e3577b58ce6200ccb69fef344df67e3febc6b63d199d943f6c4"
+   "s": 242329,
+   "h": "b767bf1d2ea6e8922b20232d65d3ac3263af6613a542c712e6656982410d222f"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -38753,8 +38353,8 @@
   },
   {
    "p": "thumbs/funkrenner.webp",
-   "s": 24356,
-   "h": "b6eac84bf8f62cdac80090ae10d174940f63c3a68091c39a695c85c1f4ada3de"
+   "s": 32790,
+   "h": "f1225621af8155c4f3d30446912a4046e59aa681c83f69b47da855c7cd5cd26f"
   },
   {
    "p": "thumbs/groove-arena.webp",
@@ -38889,7 +38489,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2124,
-   "h": "77e40cdd5f41666a7a2c4361611f4abae2a687424930977ea22ef19d797b3f55"
+   "h": "9b16b844f7cf0d64c292a1410c4ce4e04179c8a84601d3804362aacd652d9aa7"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

@@ -86,8 +86,9 @@
       { id: 'main', title: 'Siege gesamt', key: 'riftzone.profile', path: 'totals.wins', order: 'desc', unit: 'Siege' }
     ],
     'funkrenner': [
-      { id: 'main', title: 'Endlos – bester Rekord', key: 'funkrenner-save', path: 'endless.*', agg: 'max', order: 'desc', unit: 'Punkte' },
-      { id: 'beat', title: 'Beat-Modus – Gesamtpunkte', key: 'funkrenner-save', path: 'beatBest.*', agg: 'sum', order: 'desc', unit: 'Punkte' }
+      { id: 'main', title: 'Endloslauf – bester Rekord', key: 'funkrenner-neu-v1', path: 'endlos.*', agg: 'max', order: 'desc', unit: 'Punkte' },
+      { id: 'tag', title: 'Tagesstrecke – bester Rekord', key: 'funkrenner-neu-v1', path: 'tagBest', order: 'desc', unit: 'Punkte' },
+      { id: 'blitz', title: 'Blitzlauf – Gesamtpunkte', key: 'funkrenner-neu-v1', path: 'blitz.*.p', agg: 'sum', order: 'desc', unit: 'Punkte' }
     ],
     'flipper': [
       { id: 'main', title: 'Highscore', key: 'anmachaFlipperBest', order: 'desc', unit: 'Punkte' }
