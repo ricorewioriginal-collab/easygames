@@ -1,0 +1,4 @@
+// Liegt alles, was man einsammeln oder benutzen muss, wirklich auf seiner Insel?
+import { World } from '../src/core/world.js'; import { edge } from '../src/core/solids.js'; import { LEVELS, level } from '../src/data/levels.js'; let bad = 0;
+for (const l of LEVELS) { const w = new World(level(l.i)); for (const k of ['gems', 'stars', 'sw', 'springs', 'cps', 'cannons', 'spikes', 'flames', 'hearts', 'coins']) for (const o of w[k]) if (o.s !== undefined) { const d = edge(w.solids[o.s], o.x, o.z).d; if (d > (k === 'coins' ? -.1 : -.45)) { bad++; console.log(l.i, l.id, k, 'Insel', o.s, 'u', o.u, 'v', o.v, d.toFixed(2)); } } for (const f of w.foes) if (f.type !== 'glutling' && edge(w.solids[f.s], f.x, f.z).d > -.5) { bad++; console.log(l.i, 'foe', f.type, f.s, f.u, f.v); } }
+console.log(bad ? bad + ' ausserhalb' : 'alles auf den Inseln'); process.exitCode = bad ? 1 : 0;

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "094c8b7cbc4a",
- "generated": "2026-12-30T12:39:29+00:00",
- "commit": "8fdc37bc53c7f142cb34ec4281fb1f393dec730c",
+ "version": "5441b07352d2",
+ "generated": "2026-12-30T13:17:49+00:00",
+ "commit": "6d97168b11671cd8c877951c7635c3e2548ae995",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12418,8 +12418,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3072,
-   "h": "ece25672555db10f134a115e0cc7b6f4c35914ff60721a0733da40df34c3559a"
+   "s": 3099,
+   "h": "f53bd7bab7dd4d6bd5d1bb4502cc120479556aeb987079f626f6bc0a17b39eb8"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -12493,13 +12493,13 @@
   },
   {
    "p": "cloud/anmacha-ach.js",
-   "s": 25253,
-   "h": "688034b6750efa263970655dc0e4c629927fbafeaf89ea0e08c7c71fd6c838b5"
+   "s": 25267,
+   "h": "522e2493401a1b6124a9985f4470b3c6f64aed282df6cc1f827f902881639d44"
   },
   {
    "p": "cloud/anmacha-board.js",
-   "s": 38316,
-   "h": "6a8a8266bbf482439d81c6d77c41f4eb478516ef71cb74ede4dcd5405ffe66c4"
+   "s": 38479,
+   "h": "4f9156bf3016a74ea447308dec3cf256d79037b00d85ec936c287a9493eea756"
   },
   {
    "p": "cloud/anmacha-bug.js",
@@ -17647,6 +17647,111 @@
    "h": "86f83add93f444ee1cf792ff679b9fd6b55538b3d8342a71cfa54f6947b94088"
   },
   {
+   "p": "funkelfall/assets/fredoka.woff2",
+   "s": 29732,
+   "h": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+  },
+  {
+   "p": "funkelfall/assets/logo.webp",
+   "s": 65010,
+   "h": "c1144835f670827193637efa690a7f6897e6f9238a2504dd90af892c545082f4"
+  },
+  {
+   "p": "funkelfall/assets/modelle.bin",
+   "s": 8555716,
+   "h": "99a3955057b3e926bb034f3e3ea76ee3825b9bb409303585e5606ce1bfe0216e"
+  },
+  {
+   "p": "funkelfall/assets/modelle.json",
+   "s": 23591,
+   "h": "b2d20bb5435903dc2921018b4a5d2aaaef98a5ab04a0a3434332fc8b783825e8"
+  },
+  {
+   "p": "funkelfall/assets/musik/boss.m4a",
+   "s": 593880,
+   "h": "6e6966c612ce5b86b88d1075a0077d742447adbf61a72f22f46760d63b128024"
+  },
+  {
+   "p": "funkelfall/assets/musik/bucht.m4a",
+   "s": 1005769,
+   "h": "38cac555a375c3cee4bfe2826757db9c9c1c8e00b4e26c54d2a8bb2fdc8ee108"
+  },
+  {
+   "p": "funkelfall/assets/musik/frost.m4a",
+   "s": 1185433,
+   "h": "9912ec06914a9c8a4cc35806764f1b10f3feb60b48722f6cfe1d6a5df938caa8"
+  },
+  {
+   "p": "funkelfall/assets/musik/glut.m4a",
+   "s": 858640,
+   "h": "317cbfd4dc2bbf1c93cb9ea86794cd7975aae48b0f9b9ad07916d1274e5b3bd1"
+  },
+  {
+   "p": "funkelfall/assets/musik/sieg.m4a",
+   "s": 82606,
+   "h": "e83d56aea675b0d3a1a3f93d84f5fe6f55b04c3c13897fdd392eb0c11f55d39c"
+  },
+  {
+   "p": "funkelfall/assets/musik/sterne.m4a",
+   "s": 1018020,
+   "h": "2e07b5e907690f2857b7301cb397cdd2088956606b1e3f95f4e6a92b6f736450"
+  },
+  {
+   "p": "funkelfall/assets/musik/titel.m4a",
+   "s": 685853,
+   "h": "39a0daf0e79d2b5077953eccfe96b156f003de5be4c744c3ad2596895ae6f699"
+  },
+  {
+   "p": "funkelfall/assets/musik/verloren.m4a",
+   "s": 53586,
+   "h": "13026d9123d73e7d20567e48917ca8b9c46235a15bbe1f79e956a9c056648f43"
+  },
+  {
+   "p": "funkelfall/assets/musik/wald.m4a",
+   "s": 1107603,
+   "h": "9c93735d34a43037ffa469fae085372f1ed81848e7e4e178fa30e54da2820dab"
+  },
+  {
+   "p": "funkelfall/assets/musik/wiese.m4a",
+   "s": 1128392,
+   "h": "49f82949aadec0fb3c7148e94c1ba608fc1a7db4f0a6a16e7cd541b7778b2254"
+  },
+  {
+   "p": "funkelfall/card.jpg",
+   "s": 56691,
+   "h": "1962085c3cbedc333154645c47659717da1bb64a98cae52d6d0f2f9944527d81"
+  },
+  {
+   "p": "funkelfall/funkelfall.js",
+   "s": 802854,
+   "h": "1808d12380f6dfb004d8b92d318f52333d44c748f0387f60cc821c7116886482"
+  },
+  {
+   "p": "funkelfall/index.html",
+   "s": 5497,
+   "h": "f4d3096bc77378169e1eb5db26ef01d34a73c3881bfb5814e56d8d0f9f86805a"
+  },
+  {
+   "p": "funkelfall/manifest.webmanifest",
+   "s": 776,
+   "h": "7ad37ff26781b0d481e2a876447588d8d00001a7840227402a07d78b5d0ad956"
+  },
+  {
+   "p": "funkelfall/style.css",
+   "s": 16303,
+   "h": "b8972c2a28c956571d05a30217c6752ffc092c3b0aaba41ffa6c8e57c809a03a"
+  },
+  {
+   "p": "funkelfall/sw.js",
+   "s": 2002,
+   "h": "a2f605a452382a04c3fb4e30d1bb142634044741c234a2a8398b5e4e5623b974"
+  },
+  {
+   "p": "funkelfall/tiktok.js",
+   "s": 2729,
+   "h": "a319e4e2cf62887c302e8f697a9d7fc54b568acc3cec41ba6ee097f062f3dc1f"
+  },
+  {
    "p": "funkgolf/card.jpg",
    "s": 40797,
    "h": "d33391abccdc5ba277d03093bb241168c310101d67a6d24b59491afedd59f252"
@@ -18083,8 +18188,8 @@
   },
   {
    "p": "games.js",
-   "s": 56080,
-   "h": "cf0a984fb56cef3f591e98d4f069636e3c5cfff2923c5485cdb3324cf7c496c7"
+   "s": 56585,
+   "h": "ab3b4ccf79620c5f0288af1ed6ff01d77a02327bff3267f4fe52687d898e26f6"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18163,8 +18268,8 @@
   },
   {
    "p": "guides.js",
-   "s": 166071,
-   "h": "67b011813a8f467388c271b7583f1e8b729ea7fa5a3c64e053a745a9fcb1007a"
+   "s": 167509,
+   "h": "f377ffab65ba5c51e7c5889257b857ff4c902f8d4abcf4fc4b6a4a3a45e91856"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18365,6 +18470,11 @@
    "p": "guides/funkblasen.json",
    "s": 35608,
    "h": "9bb5af455248b5c854ffde45533ac2ea1a740683412173367410d1fe4f3e434b"
+  },
+  {
+   "p": "guides/funkelfall.json",
+   "s": 28497,
+   "h": "7ba15eb27ddf3f32ebaa2fb31343a2dbd3b54ba2144b832b3d081464030ebc91"
   },
   {
    "p": "guides/funkgolf.json",
@@ -18668,8 +18778,8 @@
   },
   {
    "p": "index.html",
-   "s": 105775,
-   "h": "aac48828c3caa1d8d1be73bfe375046453342261458b63d05afb6cc184b6a5ed"
+   "s": 105759,
+   "h": "3c4dff9e05a143e5ab8a834f91c48feaf393a9741f062f9865297c6f6c8786cb"
   },
   {
    "p": "kiko-sterneninseln/card.svg",
@@ -19748,8 +19858,8 @@
   },
   {
    "p": "modes.js",
-   "s": 3468,
-   "h": "41559679b9bd3e40bba28b278a4668096edfee0518f28f7a87623e1b04ee18ed"
+   "s": 3501,
+   "h": "23f8cb43fe15b57f47bf1bb54bba2b8adebe8a2cdd832bda7e8a671743a9857c"
   },
   {
    "p": "partyverse/app/assets/app-Bn702yge.js",
@@ -33887,6 +33997,16 @@
    "h": "b5739fb4fd2309d2b810ed9a505f07bd9b4decacb6b0acb05c951cf3a4b1876b"
   },
   {
+   "p": "shots/tiktok/funkelfall-hoch.webp",
+   "s": 40658,
+   "h": "cb7379d6a8fba16fb4b2182f8067f3ca84b99dccd1c5d4026ffa33d56eff4835"
+  },
+  {
+   "p": "shots/tiktok/funkelfall-quer.webp",
+   "s": 56296,
+   "h": "d6e9edc6e8ced55026cc96ec4420f61ac18d70cfb1bc05072ea7b505faa9e676"
+  },
+  {
    "p": "shots/tiktok/funkhaus-hoch.webp",
    "s": 45410,
    "h": "1092475ce825f19985689c1c874f7f506c9cad10e32a877bd683762763f64b1d"
@@ -35528,8 +35648,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242722,
-   "h": "9b23fad5b269ab8f332077ea88535720201c0af51c884c53fe97b50b9a18bed0"
+   "s": 244999,
+   "h": "011ab20c7e960f9b50a31820545ef5a1a13b9506aaf89693506be4b5e1f0bc21"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -38597,6 +38717,11 @@
    "h": "6e9bfdfc558ed307b83186c51efd1d8fb81bb70c032bd7c944ca432f8efa6be0"
   },
   {
+   "p": "thumbs/funkelfall.webp",
+   "s": 28104,
+   "h": "950ef2c84bf06d283fa9bd40e9ee36dd5525671d720467304fec9bfd88e57dc7"
+  },
+  {
    "p": "thumbs/funkgolf.webp",
    "s": 18870,
    "h": "627e027e794988b7dbdab36f011b100953c45b1c71d92da0130ab587b5018846"
@@ -38748,8 +38873,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2149,
-   "h": "3897f906a00d60ceb79072fd58c3df0d5845f4cf8e3ab095d4c3c1a1ff12f58b"
+   "s": 2175,
+   "h": "51ba582873d54dbbc9466d13c9fe04fca727ce58b24e4598954cb39b1d9971b6"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -38788,8 +38913,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 21810,
-   "h": "9185cf2eaa821fc504b14ef0ab495ec0b9702dea7e47c88606e69ff31fc58230"
+   "s": 22612,
+   "h": "27eff8bdab3f97843f36f4973640d4c667f7492c9f50607c7e3a9597b7213e73"
   },
   {
    "p": "tortenschlacht/card.jpg",
