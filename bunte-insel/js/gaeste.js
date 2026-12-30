@@ -1,6 +1,6 @@
 'use strict';
 /* Bunte Insel – Gäste aus anderen easygames 🎮: Figuren aus KIKO, Wolkenhopser, Krawallvögel, Hüpfstraße, Kart Rush, Radio Maze, Winzflitzer,
-   Spinwelten, Urwaldlager, Podcast Tycoon und 2048 Deluxe besuchen die Insel (Vorbild: die Kämpferliste von EASYCLASH, figuren/roster.js).
+   Spinwelten, Urwaldlager, Podcast Tycoon und 2048 Deluxe besuchen die Insel (Vorbild: die Kämpferliste von EASYCLASH, easyclash/js/roster.js).
    Sie stehen am easygames-Treff auf der Hauptinsel, laufen dort herum und erzählen von ihrem Spiel; wer 8 von ihnen anspricht, bekommt den Sticker „Gästefreund“.
    Alle Gäste sind auch als Vorlage spielbar (BI.HEROES). Menschen nutzen BI.makeChar, Tiere und Fantasiewesen BI.makeBuddy (runde Trickfilm-Figuren,
    gleiche Knochen und Bewegungen wie makeChar: legL/legR/armL/armR, pose, dance, sit, punch – so funktionieren sie überall, wo eine Figur gebraucht wird). */

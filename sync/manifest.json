@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "74358ef2d945",
- "generated": "2026-12-30T06:11:30+00:00",
- "commit": "5e45e0bceecb4e8d196e6b1bcf5f046719148cde",
+ "version": "a1942b8b357a",
+ "generated": "2026-12-30T06:11:39+00:00",
+ "commit": "c35c3c6a24a3b4b26e5069d266b2381a94d2ed36",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -11763,8 +11763,8 @@
   },
   {
    "p": "bunte-insel/js/gaeste.js",
-   "s": 18095,
-   "h": "ae6d0ee826a4c681cdf10c135fd1a86e0f2c3633536dfef99448714c6842636f"
+   "s": 18100,
+   "h": "0035975cfe68ff5d3d7c3d191ba913e67575f6f840e2531db847964927b4876b"
   },
   {
    "p": "bunte-insel/js/gamepad.js",
@@ -34314,7 +34314,7 @@
   {
    "p": "sync/catalog.json",
    "s": 243248,
-   "h": "ba88cb322ecf73dd3c16b652811abe5820dff4c50bf4403f34c6cc70657f0d39"
+   "h": "2f55111566d99b64c16cac9272ec070dfdfcc67fdfcd3cc6bc9a4f8acb8932d2"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
