@@ -80,6 +80,7 @@ describe('Canvas-Malpfade (Attrappe statt DOM)', () => {
     const ctx: any = new Proxy({}, {
       get: (_t, k) => {
         if (k === 'createLinearGradient') return () => ({ addColorStop: () => { calls++; } });
+        if (k === 'getImageData' || k === 'createImageData') return () => ({ data: new Uint8ClampedArray(4) });
         if (k === 'measureText') return (t: string) => ({ width: t.length * 10 });
         return (..._a: unknown[]) => { calls++; };
       },

@@ -90,6 +90,17 @@ h3{font-size:calc(16px*var(--fs));margin:.6em 0 .3em;color:var(--acc)}
 .btn.tile.primary small{color:#3a2a00}
 .btn.tile .ti{font-size:1.6em;width:1.5em;text-align:center;flex:none}
 .btn.tile.big{min-height:76px}.btn.tile.big b{font-size:1.25em}
+.btn.tile .ti{display:inline-flex;align-items:center;justify-content:center;color:var(--acc)}.btn.tile.primary .ti{color:inherit}
+.btn.ib{display:inline-flex;align-items:center;gap:8px}
+.homebg{background:linear-gradient(180deg,rgba(9,17,29,.62) 0,rgba(9,17,29,.3) 34%,rgba(9,17,29,.93) 82%),url(./assets/ui/home.webp) center/cover no-repeat fixed,#0d1726}
+.home{display:grid;gap:14px;max-width:980px;margin:0 auto}.home .logo{margin:0;font-size:calc(30px*var(--fs));line-height:1.05;text-shadow:0 2px 10px #000a}.home .logo b{display:block;font-size:.6em;margin-top:5px}
+.home .menu2{max-width:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.homebg .notice{max-width:980px;margin-left:auto;margin-right:auto}.modes,.pics{display:grid;gap:12px}.modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.pics{grid-template-columns:repeat(auto-fill,minmax(min(46%,215px),1fr))}
+.btn.pic{position:relative;padding:0;overflow:hidden;border-radius:18px;border:2px solid #ffffff2e;aspect-ratio:16/10;text-align:left;background:#13233a}.btn.pic.mode{aspect-ratio:16/9;max-height:42vh;width:100%}
+.btn.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}.btn.pic:hover img,body.pad .btn.pic:focus img{transform:scale(1.05)}
+.btn.pic .pt{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(0deg,rgba(6,12,22,.93) 0,rgba(6,12,22,.74) 55%,transparent);color:#fff}
+.btn.pic b{display:block;font-size:1.15em;line-height:1.2}.btn.pic small{display:block;font-weight:500;color:#dbe6f2;font-size:.85em;line-height:1.3}.btn.pic.mode b{font-size:1.6em;color:#ffd35c}.btn.pic.mode small{font-size:.95em}
+.btn.pic:hover{border-color:var(--acc)}.pst{position:absolute;right:8px;top:8px;display:inline-flex;align-items:center;gap:4px;background:#ffc400;color:#3b2600;border-radius:99px;padding:3px 10px;font-weight:800}.pst svg{fill:#fff;color:#fff}
+.kidq{font-size:1.25em;font-weight:700;margin:.2em 0 .7em}
 .btn.tile.dis{opacity:.55}
 .foot{margin-top:4px}
 .tag{display:inline-block;font-size:.75em;padding:2px 8px;border-radius:99px;background:#24405f;color:var(--muted);margin-left:6px;font-weight:600}

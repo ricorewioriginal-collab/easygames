@@ -149,7 +149,7 @@ export class Sky {
     // Licht
     const useSun = sinE > -0.03;
     const dir = useSun ? this.sd : this.md;
-    const I = useSun ? 3.6 * smooth01((sinE + 0.03) / 0.25) * (1 - cloud * 0.86) : 0.6 * smooth01((-sinE - 0.03) / 0.15) * (1 - cloud * 0.8);
+    const I = useSun ? 3.6 * smooth01((sinE + 0.03) / 0.25) * (1 - cloud * 0.86) : 1.5 * smooth01((-sinE - 0.03) / 0.15) * (1 - cloud * 0.8);
     this.sun.intensity = I;
     if (useSun) this.sun.color.copy(K.sunO).lerp(K.sunW, smooth01(sinE / 0.3)); else this.sun.color.copy(K.moon);
     // Schattenkarte vor die Kamera legen und auf ganze Texel runden (kein Flimmern)
@@ -159,9 +159,9 @@ export class Sky {
     this.sun.target.position.set(rx.x * pr + up.x * pu + L.x * pl, rx.y * pr + up.y * pu + L.y * pl, rx.z * pr + up.z * pu + L.z * pl);
     this.sun.position.copy(this.sun.target.position).addScaledVector(L, 500);
     this.sun.castShadow = shadows && I > 0.05;
-    this.ambient.intensity = 0.62 + 1.75 * day * (1 - 0.1 * cloud) + fl * 3;
-    this.ambient.color.copy(hor).lerp(zen, 0.45).lerp(this.tc.setScalar(this.zen.g * 0.6 + this.hor.g * 0.4), 0.62).addScalar(0.03);
-    this.ambient.groundColor.copy(K.hemiG).multiplyScalar(0.12 + 1.0 * day);
+    this.ambient.intensity = 1.5 + 0.87 * day * (1 - 0.1 * cloud) + fl * 3;
+    this.ambient.color.copy(hor).lerp(zen, 0.45).lerp(this.tc.setScalar(this.zen.g * 0.6 + this.hor.g * 0.4), 0.62).addScalar(0.03); this.ambient.color.r += 0.03 * (1 - day); this.ambient.color.g += 0.045 * (1 - day); this.ambient.color.b += 0.085 * (1 - day);
+    this.ambient.groundColor.copy(K.hemiG).multiplyScalar(0.34 + 0.78 * day);
     this.night = 1 - day;
     this.light = 0.15 + 0.85 * day;
     // Nebel

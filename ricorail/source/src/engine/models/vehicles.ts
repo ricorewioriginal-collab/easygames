@@ -114,7 +114,7 @@ let NIGHT = 0.12;
 /** Innenlicht der Züge (0 = Tag … 1 = Nacht/Tunnel) */
 export function setVehicleNight(n: number) { n = 0.1 + n * 1.25; if (Math.abs(n - NIGHT) < 0.01) return; NIGHT = n; for (const m of MATS.values()) if (m.userData.glow) (m as THREE.MeshStandardMaterial).emissiveIntensity = n; }
 /** Aus der Bemalung abgeleitet: Rauheit/Metall (Glas spiegelt) und Leuchtkarte (Innenlicht hinter Fenstern, LED-Anzeigen) */
-function auxMaps(key: string, src: THREE.Texture | null, inside: number): { aux: THREE.Texture | null; glow: THREE.Texture | null } {
+function auxMaps(key: string, src: THREE.Texture | null, inside: number, cab = 0): { aux: THREE.Texture | null; glow: THREE.Texture | null } {
   if (!src) return { aux: null, glow: null };
   if (TEXS.has(key + '|a')) return { aux: TEXS.get(key + '|a') ?? null, glow: TEXS.get(key + '|g') ?? null };
   const c = src.image as HTMLCanvasElement, w = c.width >> 1, h = c.height >> 1, a = makeCanvas(w, h)!, b = makeCanvas(w, h)!, ga = a.getContext('2d', { willReadFrequently: true })!, gb = b.getContext('2d')!;
@@ -122,8 +122,8 @@ function auxMaps(key: string, src: THREE.Texture | null, inside: number): { aux:
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = (y * w + x) * 4, r = d[i], g = d[i + 1], bl = d[i + 2], glass = bl < 132 && bl - r >= 8 && bl > r * 1.24 && bl < r * 2.35 && g >= r, led = r > 200 && g > 90 && g < 190 && bl < 70 && r - g > 40;
     if (glass) {
-      // Innenraum: Deckenleuchten oben hell, Sitze unten dunkel, Fensterholme je Abteil leicht verschieden
-      const f = ((y / h) * 9.2) % 1, v = 0.88 + 0.12 * Math.sin(x / (h * 0.5)), k = inside * v * (0.72 + 0.28 * Math.cos(f * 6.28));
+      // Innenraum warm beleuchtet, je Abteil leicht verschieden; Führerstand (cab = Anteil am vorderen Ende) bleibt dunkel
+      const v = 0.88 + 0.12 * Math.sin(x / (h * 0.5)), k = x > w * (1 - cab) ? 0.04 : inside * v * 0.86;
       e[i] = 255 * k; e[i + 1] = 222 * k; e[i + 2] = 168 * k;
     }
     if (led) { e[i] = 255; e[i + 1] = 150; e[i + 2] = 30; }
@@ -513,7 +513,7 @@ class Ctx {
   shell(fn: (p: Pt) => void, key = 'side', fallback = this.t.color): THREE.Material {
     const W = TEXW[this.q], H = W / 8, uv = this.uv, k = `${key}|${this.t.id}|${this.q}`;
     const tex = canvasTex(k, W, H, (g) => { const p = new Pt(g, W, H, uv.x0, uv.x1, uv.y0, uv.y1); fn(p); if (key === 'side') this.weather(p); });
-    return mat(this.q, 'tx|' + k, { color: tex ? 0xffffff : fallback, map: tex, rough: 0.4, metal: 0.2, coat: 0.7, ...auxMaps(k, tex, this.t.seats ? 0.85 : 0) });
+    return mat(this.q, 'tx|' + k, { color: tex ? 0xffffff : fallback, map: tex, rough: 0.4, metal: 0.2, coat: 0.7, ...auxMaps(k, tex, this.t.seats ? 0.85 : 0, this.t.cab ? 4.4 / this.t.len : 0) });
   }
   /** Gebrauchsspuren: Blechstöße, Glanzlinie, Bremsstaub unten, Ruß am Dach, Fahrzeugnummer */
   weather(p: Pt) {

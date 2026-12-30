@@ -7,7 +7,7 @@ import { hash2, rng } from './noise';
 import { SURF, WIN } from './surfaces';
 import { AD, board } from './decals';
 import { plant } from './veg';
-import type { Bld, Hall } from './ctx';
+import type { Bld, Hall, StPoint } from './ctx';
 
 type Style = 'village' | 'town' | 'city' | 'neon' | 'alpine' | 'harbour';
 const P = {
@@ -184,10 +184,10 @@ function hall(b: CB, H: Hall) {
       if (!last && k) g.bar(at(s, l0, h0 - 0.06), at(e, l0, h0 - 0.06), 0.06, steel, 3);
     }
     // Stützen auf Bahnsteighöhe
-    for (const l of [H.l0, H.l1]) { const p = at(s, l, -1); g.use(0).box(p[0], p[1], p[2], dx, dz, 0.45, 0.6, base + 1, steel); g.use(SURF.wall).box(p[0], p[1], p[2], dx, dz, 1, 1.1, 2.4, C.platEdge); }
+    for (const l of [H.l0, H.l1]) { const p = at(s, l, -1); g.use(0).box(p[0], p[1], p[2], dx, dz, 0.45, 0.6, base + 1, steel); g.use(SURF.concrete).box(p[0], p[1], p[2], dx, dz, 0.9, 1, 2.1, C.platEdge); }
     if (i % 2 === 0) for (const l of [c - R * 0.45, c + R * 0.45]) { const p = at(s, l, H.h * 0.62); b.glow.box(p[0], p[1], p[2], dx, dz, 1.1, 1.1, 0.25, C.lampGlow); g.bar([p[0], p[1] + 0.2, p[2]], [p[0], p[1] + H.h * 0.24, p[2]], 0.02, C.mast, 3); }
     if (!last) for (let k = 0; k < N; k++) {
-      const [l0, h0] = pr[k], [l1, h1] = pr[k + 1], f = (k + 0.5) / N, glass = f > 0.14 && f < 0.86 && !(f > 0.3 && f < 0.36) && !(f > 0.64 && f < 0.7);
+      const [l0, h0] = pr[k], [l1, h1] = pr[k + 1], f = (k + 0.5) / N, glass = f > 0.05 && f < 0.95 && !(f > 0.27 && f < 0.36) && !(f > 0.64 && f < 0.73);
       const a = at(s, l0, h0), d = at(s, l1, h1), cc = at(e, l1, h1), bb = at(e, l0, h0); t.point(s, PT); const ml = (l0 + l1) / 2 - c, ox = -PT.dz * ml, oz = PT.dx * ml, oy = R * 0.8;
       const uv = [0, 0, 1, 0, 1, 2, 0, 2];
       if (glass) { g.use(0, WIN.sky); g.quad(a, bb, cc, d, rgb(0xa9bfc6), -ox, -oy, -oz, uv); g.use(SURF.metal, WIN.hall); g.quad(a, bb, cc, d, C.mast, ox, oy, oz, uv); }
@@ -326,6 +326,76 @@ function tree(b: CB, x: number, z: number, r: () => number, conifer?: boolean) {
 }
 
 // ------------------------------------------------------------------ prozedural
+const townR = (pax: number) => Math.min(520, 190 + pax * 0.12);
+const FACADES = [0xe9ddc4, 0xd8c3a0, 0xf1ebdf, 0xc9b79f, 0xd9b7a0, 0xbfc7c4, 0xe6cf9f, 0xcfd3d0, 0xb98d78];
+/** Stadtviertel: Straßenraster parallel zum Gleis, Blockrandbebauung mit Läden, Gehwege, Laternen, Bäume, Autos */
+function* town(b: CB, sp: StPoint): Generator<void, void, void> {
+  const ctx = b.ctx, g = b.st, R = townR(sp.pax), BU = 88, BV = 68, lo = b.q.level === 'low', fx = sp.dx, fz = sp.dz, nx = -fz, nz = fx, big = sp.pax >= 1200;
+  const W = (u: number, v: number): [number, number] => [sp.x + fx * u + nx * v, sp.z + fz * u + nz * v];
+  const near = (x: number, z: number, d: number) => ctx.idx.nearest(x, z, d, null, NEAR), sea = ctx.terrain.seaLevel;
+  const nu = Math.ceil(R / BU), nv = Math.ceil(R / BV); let n = 0;
+  for (let iv = -nv; iv <= nv; iv++) for (let iu = -nu; iu <= nu; iu++) {
+    const cu = (iu + 0.5) * BU, cv = (iv + 0.5) * BV, [cx, cz] = W(cu, cv), far = Math.hypot(cu, cv) / R;
+    if (far > 1.05 || Math.abs(cx - b.ox - CH / 2) > CH / 2 + 70 || Math.abs(cz - b.oz - CH / 2) > CH / 2 + 70) continue;
+    const r = rng(hash2(iu + 77, iv + 131, (sp.x | 0) ^ (sp.z | 0)) * 4294967296);
+    // Straßen: Fahrbahn und Gehwege, dem Gelände angelegt
+    const strip = (u0: number, v0: number, along: boolean, len: number) => {
+      const seg = 11, m = Math.round(len / seg);
+      for (let i = 0; i < m; i++) {
+        const a = -len / 2 + (i * len) / m, e = a + len / m, c = W(u0 + (along ? (a + e) / 2 : 0), v0 + (along ? 0 : (a + e) / 2));
+        if (!b.inside(c[0], c[1]) || near(c[0], c[1], 12) || !b.free(c[0], c[1], 3)) continue;
+        for (const [w0, w1, sf, h, col] of [[-3.7, 3.7, SURF.asphalt, 0.1, 0x6b6d70], [3.7, 7, SURF.slabs, 0.22, 0xb4b0a8], [-7, -3.7, SURF.slabs, 0.22, 0xb4b0a8]] as [number, number, number, number, number][]) {
+          const q = (l: number, w: number): V3 => { const p = along ? W(u0 + l, v0 + w) : W(u0 + w, v0 + l); return [p[0], b.H(p[0], p[1]) + h, p[1]]; };
+          g.use(sf).quad(q(a, w0), q(e, w0), q(e, w1), q(a, w1), rgb(col), 0, 1, 0);
+        }
+        const k = i % 2 ? 1 : -1, s = along ? W(u0 + (a + e) / 2, v0 + 4.6 * k) : W(u0 + 4.6 * k, v0 + (a + e) / 2), y = b.H(s[0], s[1]);
+        if (i % 3 === 1) { g.use(0).bar([s[0], y, s[1]], [s[0], y + 5.2, s[1]], 0.07, C.mast, 4); b.glow.box(s[0], y + 5.2, s[1], fx, fz, 0.7, 0.34, 0.16, C.lampGlow); }
+        else if (r() < (lo ? 0.25 : 0.5)) b.trees.push(s[0], y - 0.1, s[1], 0.5 + r() * 0.2, 0, r());
+        if (!lo && r() < 0.6) { const p = along ? W(u0 + (a + e) / 2 + 2, v0 - 2.7 * k) : W(u0 - 2.7 * k, v0 + (a + e) / 2 + 2); car(b, p[0], b.H(p[0], p[1]) + 0.1, p[1], along ? fx * k : nx * k, along ? fz * k : nz * k, r); }
+      }
+    };
+    strip(cu, cv - BV / 2, true, BU - 14); strip(cu - BU / 2, cv, false, BV - 14);
+    { const p = W(cu - BU / 2, cv - BV / 2); if (b.inside(p[0], p[1]) && !near(p[0], p[1], 15) && b.free(p[0], p[1], 5)) { const q = (l: number, w: number): V3 => { const c = W(cu - BU / 2 + l, cv - BV / 2 + w); return [c[0], b.H(c[0], c[1]) + 0.1, c[1]]; }; g.use(SURF.asphalt).quad(q(-7, -7), q(7, -7), q(7, 7), q(-7, 7), rgb(0x6b6d70), 0, 1, 0); } }
+    // Häuser am Blockrand
+    const L = BU - 15, D = BV - 15, dep = 11.5, stories = big ? 4 : 2, put: number[] = [];
+    const row = (u0: number, v0: number, along: boolean, len: number, out: number) => {
+      let a = -len / 2;
+      while (a < len / 2 - 6) {
+        let w = 11 + r() * 6; if (len / 2 - a - w < 8) w = len / 2 - a;
+        const m = a + w / 2, [x, z] = along ? W(u0 + m, v0) : W(u0, v0 + m); a += w;
+        const h = 3.3 * (stories + Math.floor(r() * (big ? 2.4 : 1.8))) + 0.7, gap = r();
+        if (!b.inside(x, z) || gap < far * (big ? 0.16 : 0.5) || near(x, z, 20) || !b.free(x, z, 9)) continue;
+        if (sea !== null && b.H(x, z) < sea + 1.5) continue;
+        terrace(b, x, z, along ? fx : nx, along ? fz : nz, along ? nx * out : fx * out, along ? nz * out : fz * out, w, dep, h, r, big); put.push(x, z);
+      }
+    };
+    row(cu, cv - D / 2 + dep / 2, true, L, -1); row(cu, cv + D / 2 - dep / 2, true, L, 1); row(cu - L / 2 + dep / 2, cv, false, D - dep * 2, -1); row(cu + L / 2 - dep / 2, cv, false, D - dep * 2, 1);
+    for (let i = 0; i < put.length; i += 2) b.take(put[i], put[i + 1], 7);
+    if (++n % 2 === 0) yield;
+  }
+  g.use(0);
+}
+/** Reihenhaus der Stadt: Laden oder Hochparterre, Obergeschosse, Gesims, Mansarddach; (ox,oz) = Straßenseite */
+function terrace(b: CB, x: number, z: number, dx: number, dz: number, ox: number, oz: number, L: number, W: number, H: number, r: () => number, big: boolean) {
+  const g = b.st, brick = r() < 0.22, modern = r() < 0.2, wall = brick ? rgb(pick([0x94604f, 0xa27560, 0x856052], r)) : mix(rgb(pick(FACADES, r)), C.white, r() * 0.2), sf = brick ? SURF.brick : SURF.plaster, roof = rgb(pick([0x744438, 0x4e5257, 0x5f4038, 0x3f454b], r));
+  const gy = Math.min(b.H(x, z), b.H(x + ox * W / 2, z + oz * W / 2)) - 1, base = b.H(x + ox * W / 2, z + oz * W / 2) + 0.15, fh = 3.3, win = modern ? WIN.modern : WIN.old, shop = r() < (big ? 0.7 : 0.35), low = b.q.level === 'low';
+  const at = (u: number, v: number, h: number): V3 => [x + dx * u + ox * v, base + h, z + dz * u + oz * v];
+  g.use(SURF.concrete).box(x, gy, z, dx, dz, L, W, base - gy, mix(wall, C.dark, 0.4));
+  g.facade(x, base, z, dx, dz, L, W, fh + 0.7, mix(wall, C.dark, shop ? 0.35 : 0.08), sf, shop ? WIN.shop : win, shop ? 4 : 2.7, fh + 0.7);
+  g.facade(x, base + fh + 0.7, z, dx, dz, L, W, H - fh - 0.7, wall, sf, win, 2.7, fh, roof, SURF.concrete);
+  g.use(SURF.concrete); for (const h of low ? [H] : [fh + 0.6, H]) { const c = at(0, W / 2 + 0.12, h - 0.16); g.box(c[0], c[1], c[2], dx, dz, L, 0.42, 0.32, mix(wall, C.white, 0.45)); }
+  if (shop && !low) { const c = at(0, W / 2 + 0.75, fh - 0.15), k = pick([0x9c2f2f, 0x2f5d4c, 0x274a78, 0xb98a2f, 0x3b3f44], r); if (r() < 0.6) { const A = at(-L * 0.42, W / 2 + 0.05, fh + 0.35), B = at(L * 0.42, W / 2 + 0.05, fh + 0.35), D = at(L * 0.42, W / 2 + 1.5, fh - 0.35), E = at(-L * 0.42, W / 2 + 1.5, fh - 0.35); g.use(0); g.quad(E, D, B, A, rgb(k), ox, 1.6, oz); g.quad(E, D, B, A, rgb(k), -ox, -1.6, -oz); } else g.use(0).box(c[0] - ox * 0.6, c[1], c[2] - oz * 0.6, dx, dz, L * 0.8, 0.2, 0.6, rgb(k)); }
+  if (modern) { g.use(SURF.metal); const c = at(L * 0.1, 0, H); g.box(c[0], c[1], c[2], dx, dz, 3.4, 3, 2.2, C.mast); g.use(0); return; }
+  // Mansarde: steil bis 2,6 m, dann flach
+  const o = 0.35, w0 = W / 2 + o, w1 = W / 2 - 1.5, h1 = 2.6, h2 = 4.4; g.use(SURF.tiles);
+  for (const k of [1, -1]) {
+    g.quad(at(-L / 2, w0 * k, H), at(L / 2, w0 * k, H), at(L / 2, w1 * k, H + h1), at(-L / 2, w1 * k, H + h1), roof, ox * k * 2, 1, oz * k * 2);
+    g.quad(at(-L / 2, w1 * k, H + h1), at(L / 2, w1 * k, H + h1), at(L / 2, 0, H + h2), at(-L / 2, 0, H + h2), roof, ox * k * 0.4, 1, oz * k * 0.4);
+    g.use(sf); g.quad(at(L / 2 * k, -w0, H), at(L / 2 * k, w0, H), at(L / 2 * k, w1, H + h1), at(L / 2 * k, -w1, H + h1), wall, dx * k, 0, dz * k); g.tri3(at(L / 2 * k, -w1, H + h1), at(L / 2 * k, w1, H + h1), at(L / 2 * k, 0, H + h2), wall, dx * k, 0, dz * k); g.use(SURF.tiles);
+  }
+  if (!low) for (let u = -L / 2 + 2.2; u < L / 2 - 1.5; u += 3.6) { const c = at(u, W / 2 - 0.75, H + 0.45); g.facade(c[0], c[1], c[2], dx, dz, 1.5, 1.9, 1.75, mix(wall, C.white, 0.3), SURF.plaster, WIN.modern, 1.5, 1.75, roof, SURF.tiles); }
+  const c = at(L * 0.35, -W * 0.15, H + 2.8); g.use(SURF.brick).box(c[0], c[1], c[2], dx, dz, 1.5, 0.7, 2.6, rgb(0x8a5a48), rgb(0x3a3a3a)); g.use(0);
+}
 function* procedural(b: CB): Generator<void, void, void> {
   const ctx = b.ctx, q = b.q, theme = ctx.net.def.theme, st = style(b), r = b.rnd;
   const ox = b.ox, oz = b.oz, cxm = ox + CH / 2, czm = oz + CH / 2;
@@ -343,9 +413,12 @@ function* procedural(b: CB): Generator<void, void, void> {
     }
   }
   if (city) yield;
+  // Stadtviertel um größere Bahnhöfe: geschlossene Häuserblöcke an Straßen
+  const urban = (pax: number) => !city && st !== 'neon' && pax >= (st === 'alpine' ? 1000 : 600); // im Gebirge nur Großstädte
+  for (const sp of ctx.stPts) if (urban(sp.pax) && Math.hypot(sp.x - cxm, sp.z - czm) < townR(sp.pax) + 380) { yield* town(b, sp); yield; }
   // Häuser um Bahnhöfe
   for (const sp of ctx.stPts) {
-    const d = Math.hypot(sp.x - cxm, sp.z - czm); if (d > 800) continue;
+    const d = Math.hypot(sp.x - cxm, sp.z - czm); if (d > 800 || urban(sp.pax)) continue;
     const n = Math.round(q.houses * Math.min(2.5, 0.6 + sp.pax / 800));
     const rr = rng(hash2(sp.x | 0, sp.z | 0, b.chunk.key & 0xffff) * 4294967296);
     for (let i = 0; i < n * 3; i++) {

@@ -19,7 +19,7 @@ export interface PlatInfo { p: PlatformDef; st: StationDef; w: number }
 export interface Bld { st: StationDef; x: number; y: number; z: number; dx: number; dz: number; fx: number; fz: number; big: boolean }
 /** Bahnhofshalle: Mitte auf Gleis ti bei s, Länge, seitliche Grenzen (Gleisnormale), Höhe */
 export interface Hall { ti: number; s: number; len: number; l0: number; l1: number; h: number; id: string; x: number; z: number }
-export interface StPoint { x: number; z: number; pax: number }
+export interface StPoint { x: number; z: number; pax: number; /** Gleisrichtung am Bahnsteig */ dx: number; dz: number }
 
 export class WorldCtx {
   readonly idx: TrackIndex;
@@ -137,19 +137,19 @@ export class WorldCtx {
   private prepStations() {
     for (const st of this.net.def.stations) {
       if (st.kind === 'yard' || !st.platforms.length) continue;
-      let sx = 0, sz = 0;
+      let sx = 0, sz = 0, tdx = 1, tdz = 0;
       const infos: PlatInfo[] = [];
       for (const p of st.platforms) {
         const ti = this.idx.tIndex.get(p.track); if (ti === undefined) continue;
         const t = this.idx.tracks[ti], m = t.point((p.s0 + p.s1) / 2);
-        sx += m.x; sz += m.z;
+        sx += m.x; sz += m.z; if (!infos.length) { tdx = m.dx; tdz = m.dz; }
         const [gl, gr] = this.idx.sideGaps(m.x, m.z, -m.dz, m.dx, ti, 12);
         const gap = p.side === 'R' ? gr : gl;
         const info: PlatInfo = { p, st, w: gap < 10 ? Math.max(1.2, gap / 2 - 1.65) : 3.35 };
         infos.push(info); push(this.plats, ti, info);
       }
       if (!infos.length) continue;
-      this.stPts.push({ x: sx / infos.length, z: sz / infos.length, pax: st.pax ?? 300 });
+      this.stPts.push({ x: sx / infos.length, z: sz / infos.length, pax: st.pax ?? 300, dx: tdx, dz: tdz });
       // Große Halle über allen Gleisen (Hauptbahnhöfe)
       if ((st.pax ?? 0) >= 2000 && infos.length >= 3) {
         const ip = infos[0].p, ti = this.idx.tIndex.get(ip.track)!, t = this.idx.tracks[ti], s = (ip.s0 + ip.s1) / 2, m = t.point(s);

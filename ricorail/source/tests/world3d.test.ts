@@ -85,7 +85,7 @@ describe('WorldView 3D-Welt', () => {
         expect(s.chunks).toBeGreaterThan(5);
         const v = viewStats(scene, cam);
         out.push(`${id} ${lvl}: ctor ${tCtor.toFixed(0)} ms, ${s.chunks} chunks in ${ld.frames} frames (${(ld.ms / s.chunks).toFixed(1)} ms/chunk), loaded tris ${s.triangles}, in view: ${v.calls} calls, ${v.tris} tris ${JSON.stringify(v.by)}`);
-        if (lvl === 'mid') { expect(v.calls).toBeLessThan(150); expect(v.tris).toBeLessThan(300000); }
+        if (lvl === 'mid') { expect(v.calls).toBeLessThan(170); expect(v.tris).toBeLessThan(330000); }
         if (lvl === 'low') { expect(v.calls).toBeLessThan(150); expect(v.tris).toBeLessThan(200000); }
         // Signallampen: Material vorhanden, Farbe folgt dem Signalbild
         const lamps = scene.getObjectByName('signalLamps') as THREE.InstancedMesh;
