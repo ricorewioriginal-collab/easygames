@@ -365,7 +365,7 @@ public sealed class Store
             }
             BusyProgress = (progress, total); Fire();
             await ApplyAsync(feed, files, stale, ct, n => { Interlocked.Add(ref progress, n); BusyProgress = (Interlocked.Read(ref progress), total); Fire(); });
-            // Abhängigkeiten: Spiele, die Dateien aus anderen Spielordnern nutzen (z. B. ../easyclash/js/model.js) oder große Bibliotheken
+            // Abhängigkeiten: Spiele, die Dateien aus anderen Spielordnern nutzen (z. B. ../figuren/figuren.js) oder große Bibliotheken
             var deps = folder.StartsWith("vendor/", StringComparison.Ordinal) ? new List<string>() : ScanDeps(folder, folders, feed);
             lock (_gate)
             {

@@ -21,7 +21,7 @@ class LiveLibraryTest {
             lib.install(fp.id)
             val st = lib.status(fp)
             println("Funkparcours: installiert=${st.installed}, braucht=${st.needs}, gesamt ${lib.diskBytes / 1_000_000} MB")
-            assertTrue(st.installed && !st.update && "easyclash" in st.needs)
+            assertTrue(st.installed && !st.update && "figuren" in st.needs)
             val ga = lib.games.first { it.folder == "groove-arena" }
             lib.install(ga.id)
             println("Groove Arena braucht: ${lib.status(ga).needs}")

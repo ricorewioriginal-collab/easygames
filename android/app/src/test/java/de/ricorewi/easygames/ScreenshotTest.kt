@@ -49,7 +49,7 @@ class ScreenshotTest {
             val inst = installed[g.id]
             val size = manifest.files.filter { it.p.startsWith(g.folder + "/") }.sumOf { it.s }
             GameUi(g, GameStatus(inst != null, g.id == "anmacha-flipper", g.id in setOf("schatzfieber", "radio-bingo", "leuchtfeuer"), size,
-                inst?.first ?: 0, inst?.second ?: 0, if (g.id == "anmacha-funkparcours") listOf("easyclash") else emptyList()), cats[g.id] ?: "mehr", cover)
+                inst?.first ?: 0, inst?.second ?: 0, if (g.id == "anmacha-funkparcours") listOf("figuren") else emptyList()), cats[g.id] ?: "mehr", cover)
         }
         return UiState(games, online = online, baseReady = true, busyId = busy, done = done, total = total, queue = if (busy != null) listOf("anmacha-memory") else emptyList(),
             autoUpdate = false, disk = 41_800_000, appUpdate = update)

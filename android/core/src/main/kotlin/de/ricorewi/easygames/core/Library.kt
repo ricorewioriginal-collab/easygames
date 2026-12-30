@@ -33,7 +33,7 @@ data class RefreshResult(val online: Boolean, val changed: Boolean, val newGames
  *
  * Einheiten: die **Basis** (alles außerhalb der Spielordner: Konto-/Profil-/Ranglisten-Seiten, `cloud/fire-peer.js`, Bibliotheken,
  * Anleitungen, Vorschaubilder und das Kartenbild jedes Spiels), je **Spielordner** und große **Bibliotheken** (`vendor/<name>` ab 2 MB,
- * z. B. MediaPipe), die nur Spiele bekommen, die sie nutzen. Spiele, die Dateien eines anderen Spiels laden (`../easyclash/js/…`),
+ * z. B. MediaPipe), die nur Spiele bekommen, die sie nutzen. Spiele, die Dateien eines anderen Spiels laden (`../figuren/…`),
  * ziehen dieses automatisch mit.
  *
  * Dateien liegen unter ihrem Pfad in `root/files`, der Zustand in `root/state.json`. Ohne Netz bleibt der letzte Stand spielbar.
