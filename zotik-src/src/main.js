@@ -1838,7 +1838,7 @@ function updateCamera(dt){
   {const nr=mode==='play'&&!IN&&!naut.on&&!dlg.on?1:.2;if(camera.near!==nr){camera.near=nr;camera.updateProjectionMatrix()}}   /* Laternen und Schilder direkt vor der Linse verdecken nichts */
   if(window.__camHook)window.__camHook(camera);   /* nur für Tests/Fotos (?debug) */
   if(camShake>0){camShake=Math.max(0,camShake-dt*1.8);if(!WX.calm){camera.position.x+=(Math.random()-.5)*camShake*.5;camera.position.y+=(Math.random()-.5)*camShake*.5}}
-  camAir+=((naut.on&&nAir()?6:0)-camAir)*(1-Math.exp(-4*dt));camera.lookAt(camTarget.x,camTarget.y+camAir,camTarget.z);   /* Luftschiff sitzt im unteren Bilddrittel, der Blick nach vorn bleibt frei */
+  camAir+=((naut.on&&nAir()?6:0)-camAir)*(1-Math.exp(-4*dt));camera.lookAt(camTarget.x,camTarget.y+camAir,camTarget.z);if(window.__camLook)camera.lookAt(...window.__camLook);   /* Luftschiff sitzt im unteren Bilddrittel, der Blick nach vorn bleibt frei */
 }
 /* HUD */
 let lh=-1,lm=-1,lx=-1,ll=-1,lp=-1,lc=[];
