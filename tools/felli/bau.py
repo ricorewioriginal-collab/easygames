@@ -1,7 +1,7 @@
 """Felli als richtiges Modell: eine durchgehende weiche Form (Metaball-Vereinigung), Blatt-Ohren/-Schopf/-Schwanz, Gesicht, Skelett und drei Animationen.
    pip install bpy ; python3 tools/felli/bau.py <ausgabe.glb>   (keine KI-3D, alles gerechnet)"""
 import sys
-LID_S = .1
+LID_S = .1; EYE_YAW = 16
 
 import bpy, bmesh, math, sys, random
 from mathutils import Vector, noise, Matrix, Euler
@@ -110,7 +110,7 @@ for s in (-1, 1):
               sphere('Glanz', .016, (s * .125 - .014, -.284, .404), (1, .5, 1), matw, seg=10), sphere('Glanz2', .009, (s * .125 + .012, -.288, .36), (1, .5, 1), matw, seg=10),
               sphere('Lid', .07, (s * .125, -.262, .38), (.98, .68, 1.12), mat, seg=14)):
         eyes.append(o); grp.append(o)
-        if o.name.startswith('Lid'): col_attr(o.data, lambda co, i: GR)
+
 nose = sphere('Nase', .02, (0, -.318, .325), (1.3, .7, .9), matd, seg=12)
 # Mund: kleines Lächeln als gebogenes Band
 me = bpy.data.meshes.new('Mund'); bm = bmesh.new(); prev = None
@@ -167,9 +167,17 @@ for grp, sx in ((eyeL, -.125), (eyeR, .125)):
 dyN = surf(0, .325)[0].y - (-.318) - .004
 nose.location.y += dyN; mouth.location.y += dyN - .014
 for o in eyes + [nose, mouth]: fest(o)
+for grp, sg in ((eyeL, -1), (eyeR, 1)):   # Augen nach außen drehen, damit sie der Kopfrundung folgen (rund statt schräg angeschnitten)
+    iris = [o for o in grp if o.name.startswith('Iris')][0]; vs = [v.co for v in iris.data.vertices]
+    pv = Vector((sum(v.x for v in vs) / len(vs), sum(v.y for v in vs) / len(vs), 0))
+    M = Matrix.Translation(pv) @ Matrix.Rotation(math.radians(EYE_YAW) * sg, 4, 'Z') @ Matrix.Translation(-pv)
+    for o in grp:
+        if not o.name.startswith('Lid'): o.data.transform(M)
+        else: o.data.transform(M)
 for o in eyes:   # Lider: im Ruhezustand offen = flach nach hinten in den Kopf geschoben; Zu = Pose (Gegenschritt)
     if o.name.startswith('Lid'):
         xs_ = [v.co.x for v in o.data.vertices]; px = .125 if sum(xs_) / len(xs_) > 0 else -.125
+        col_attr(o.data, body_col)   # Lid in derselben Felltextur wie der Kopf
         pv = Vector((px, YS + .013, .455))
         M = Matrix.Translation(pv) @ Matrix.Diagonal((LID_S, LID_S, LID_S, 1)) @ Matrix.Translation(-pv)   # gleichmäßig zum oberen Lidansatz geschrumpft = unsichtbar im Fell
         o.data.transform(M)
