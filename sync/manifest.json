@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "28a662de69fd",
- "generated": "2026-12-30T22:24:20+00:00",
- "commit": "ca9a11e891f1b5c3603fdbe13e72347a6cf2ee59",
+ "version": "eead0421857a",
+ "generated": "2026-12-31T01:54:45+00:00",
+ "commit": "612434a28946e2ee5cb57ff75ef2a89569610079",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -36099,7 +36099,7 @@
   {
    "p": "sync/catalog.json",
    "s": 242803,
-   "h": "26acc93534e7167e1a4fdcc66834885045513cdf6a94833bc7e13c65a368a74e"
+   "h": "5fd5f2cf3e1b5fe6cd4ec25544a7d99087e6667264277e1fcf11865efc2c54d2"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -93827,29 +93827,29 @@
    "h": "026917766f534c156286f07975850978dabf17c42e742bbfaaebbcb2215e4e11"
   },
   {
-   "p": "zotik/assets/basisTextureLoader-DQO5ZaFM.js",
+   "p": "zotik/assets/basisTextureLoader-BSHaBxz7.js",
    "s": 29845,
-   "h": "52fa32c929e8f8c75f597c56ea9f62cdf0d3804d67569a4893f496bb75a89093"
+   "h": "b8804d5eecab9a7d08bde9b5838082d38bfdfd350940c2831f7eeaf3a7b9a99f"
   },
   {
-   "p": "zotik/assets/bphys-C3nZ6TKj.js",
+   "p": "zotik/assets/bphys-Cbuq4abV.js",
    "s": 102644,
-   "h": "c9acb3d1f6529399013d1a204e58ff6fe19f78e6de2ecd6ec139b5176eadc1c8"
+   "h": "23a1fd11d28a1863d2e815cdaf6404fd665165e54ebb33e93cbf3ff129e6f545"
   },
   {
-   "p": "zotik/assets/cubemapToSphericalPolynomial-D7JrOjGQ.js",
+   "p": "zotik/assets/cubemapToSphericalPolynomial-BwJo1KNk.js",
    "s": 3667,
-   "h": "bd730e9c9057455df5af2401ae63d1943a1588ff06f491fb4153007a0dd8e9d2"
+   "h": "5c019b4eff1cab3eb3276daf9d5138dcc37ec5a033fcca1bf71620fd2b003932"
   },
   {
-   "p": "zotik/assets/dds.pure-DXh8ycRm.js",
+   "p": "zotik/assets/dds.pure-Cyj-PY06.js",
    "s": 7054,
-   "h": "26540e146e4de0edab429c0e04d9a88fd4e276bdac8da599875655ed3d1091d9"
+   "h": "d0fac187a457705794b17fc34fd873aa451b2eea24432ea57ecd21b0852d97d1"
   },
   {
-   "p": "zotik/assets/ddsTextureLoader-BTUHTQNV.js",
+   "p": "zotik/assets/ddsTextureLoader-BQNiIj0H.js",
    "s": 1317,
-   "h": "033e940d9902376d080f665fdc547dd3621c36765853181550da5e771e9bdefd"
+   "h": "b803e5b6d98b45e9336991897f75b0a8259305d344ee116b6879fb12a553265e"
   },
   {
    "p": "zotik/assets/empty-Dd4V9ggj.js",
@@ -93857,9 +93857,9 @@
    "h": "2daa995e49659d6afb5d023678f1442a2d9742a9d3b1327547662112e45048e7"
   },
   {
-   "p": "zotik/assets/envTextureLoader-Onv-CYxJ.js",
+   "p": "zotik/assets/envTextureLoader-DIDMb7H9.js",
    "s": 31696,
-   "h": "e9b64eb24e6875365d2cf0578fc246916d5164ac68d4d2120ec4545597321d65"
+   "h": "3ccf6fdad246d6cd1c387310ff2691d7fb516eb96a17001a078c73fb7aab5ca5"
   },
   {
    "p": "zotik/assets/hdrTextureLoader-uIlgWB6O.js",
@@ -93867,19 +93867,19 @@
    "h": "2da05798051a7530a370ef4ce02dbbdc787e5388cbde876441600f3a684c218f"
   },
   {
-   "p": "zotik/assets/iesTextureLoader-BgGdXjqo.js",
+   "p": "zotik/assets/iesTextureLoader-CqbrKWl-.js",
    "s": 2489,
-   "h": "a3dcb805e58ea2cea54c1be530f46d2a62b5c33b64f77bca8d101c7d00bf06e8"
+   "h": "6777a332d00381f01ce6b512d3dee0e6e0658794adac78530fd00dfa9ade2161"
   },
   {
-   "p": "zotik/assets/index-BYjfy2rY.js",
-   "s": 3273945,
-   "h": "49d351961779c7966f301991abdb3bd94b317ef6c945e1630e43e99f123268e1"
+   "p": "zotik/assets/index-C7W_WJSG.js",
+   "s": 3274071,
+   "h": "4c575ce5e78ba876e614890a0628a29da34905f82e5ca25b2f36a2673e4f5120"
   },
   {
-   "p": "zotik/assets/ktxTextureLoader-BmkouSdD.js",
+   "p": "zotik/assets/ktxTextureLoader-Gyt3ZDQh.js",
    "s": 16756,
-   "h": "b5b9d9156d86d5f2235ab3f62e9cab019722da770502e46f5829424fa0ebb7eb"
+   "h": "357d47244b6711e4a1595ad3c67f70cf8a83ed3270bb08e13097be40d570dea4"
   },
   {
    "p": "zotik/assets/mesh.vertexData.functions-ayNlGC5K.js",
@@ -93887,29 +93887,29 @@
    "h": "109b0c291f78ec6b98053b23c7a9ce01eb8bcee909a0964ce337a68a9b4bc61e"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-BGX5tx5Z.js",
+   "p": "zotik/assets/postprocess.vertex-Bn7LSe-o.js",
    "s": 459,
-   "h": "7338ecdfc8514e0910ff63c2d354d4b504756f5615cc42188ec18e093ba7ca3c"
+   "h": "75afefafb254e57f001b3310ff987fa629f293ad9a9c6f3252d22ffe87cd7b74"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-pQ1FtNA7.js",
+   "p": "zotik/assets/postprocess.vertex-aVjqUWWR.js",
    "s": 583,
-   "h": "a4d0af5544b56d86dcea74233db533c1c9afe4880f29bdba2ad9e47334db0d9d"
+   "h": "3135b7740213e176c52949f54db6cf0b964b1ea4e1f015b14110ec492c025de2"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-BFWP_64d.js",
-   "s": 7344,
-   "h": "3c9cc414df3432bd87f0f5242bec10df31dd9628debd74fc9da470e69c296c79"
-  },
-  {
-   "p": "zotik/assets/rgbdDecode.fragment-BVOk5gvB.js",
+   "p": "zotik/assets/rgbdDecode.fragment-C3lb-4To.js",
    "s": 7135,
-   "h": "03c09106826f31ce35769036d90e9bb24e27884c3e6265ae0f8c1706b42eaef4"
+   "h": "37b949204d0e3df70bfff67c7bd1aeaa78b2660e53efc50b0ac8a482f427aa11"
   },
   {
-   "p": "zotik/assets/tgaTextureLoader-C8qFl9qz.js",
+   "p": "zotik/assets/rgbdDecode.fragment-CRdpGm68.js",
+   "s": 7344,
+   "h": "15c10b24ac526d20226099cf269e554341c828e8d5878dd5dcb9044b7e092fff"
+  },
+  {
+   "p": "zotik/assets/tgaTextureLoader-CvT2mg2k.js",
    "s": 3527,
-   "h": "4adea9917ea358c3b10ebae9be41c670dab1bd10138528015fdc24affa5103f2"
+   "h": "d53ea4500439c5c0bd75f6094d23052c10ab207c41cabeabb5d255b29ab26471"
   },
   {
    "p": "zotik/assets/zotik-180-sQKcJfHD.png",
@@ -93949,7 +93949,7 @@
   {
    "p": "zotik/index.html",
    "s": 86626,
-   "h": "a0f71a8fd6fccd9d3a829c32c0026fa46ea200da649387dcccf77f22a9f251d2"
+   "h": "78c050bda182dfbd7040b8de16e5473e144a7fb61ede14adb51b0d6b5b1a850f"
   },
   {
    "p": "zotik/manifest.webmanifest",
