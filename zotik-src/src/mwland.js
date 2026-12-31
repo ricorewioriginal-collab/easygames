@@ -541,7 +541,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.box(-6, 1.2, -83, 2, 1.4, 2, 0x3a3a3a); { const hn = b.cone(-6, 2.6, -82, 2.4, 3.2, 0xd8d8d8, { mat: { m: .7, r: .3 } }); hn.rotation.x = -Math.PI / 2; hn.position.set(-6, 4.4, -81.4); A.bob(hn, .08, 2.6); }
       { const t = b.tor(-17, 3, -83, .9, 0xc8c8c8, { d: .4, mat: { m: .9, r: .25 } }); A.bob(t, .1, 2); } for (let i = 0; i < 5; i++) { const n = b.box(-14 + i * 1.6, 5 + (i % 2) * .6, -80, .3, .5, .05, BK, { cast: false }); A.bob(n, .4, 1.6 + i * .3); } }); { const q = b.teil('noten', -12, -79.4, { y: 5.6 }); if (q) A.bob(q, .35, 1.7); }
       // Windmühle mit drehenden Flügeln
-      gate(b, -64, -68, 2.2, { k: 'tower', name: 'Mühle am Hafen', h: 9, wall: 0xf0f0f0, roof: 0x3a3a3a });
+      gate(b, -64, -68, 2.2, { k: 'tower', name: 'Mühle am Hafen', h: 9, fit: 'muehle', wall: 0xf0f0f0, roof: 0x3a3a3a });
       b.teil('muehle', -64, -68, {}, () => { b.cyl(-64, 0, -68, 2.2, 8, WH, { solid: 1, ...P }); b.cone(-64, 8, -68, 2.6, 2.4, 0x3a3a3a); });
       dreh('fluegel', -64, b.h(-64, -68) + 6.6, -65.4, .9, () => { const bl = new T.Group(); for (let k = 0; k < 4; k++) { const pv = new T.Group(); pv.rotation.z = k * Math.PI / 2; pv.add(mk(G.box, M(0xe8e8e8), 0, 2.6, 0, .9, 5, .08)); pv.add(mk(G.box, M(0x3a3a3a), .5, 2.6, 0, .06, 5, .1, false)); bl.add(pv); }
         bl.position.set(-64, 6.6, -65.6); b.g.add(bl); A.spin(bl, .9); b.box(-64, 6.3, -65.8, .6, .6, .6, BK); });

@@ -446,6 +446,23 @@ export function createMaerchen(C) {
       } else if (tw) { // Wendeltreppe an den Wänden entlang, oben eine Galerie
         const n = Math.max(8, Math.round(H / .95)); for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 * 1.25 + Math.PI * .75, px = Math.cos(a) * (hw - 1.4), pz = Math.sin(a) * (hd - 1.4), top = .9 * (k + 1);
           g.add(mk(G.box, C.TX.tri('stone', 0x9a948a, { s: .6, gain: 1.5 }), px, top - .2, pz, 1.7, .4, 1.7)); C.PLAT.push({ x: rx + px, z: rz + pz, hx: .85, hz: .85, top, th: .5 }); if (k % 3 === 1) lampAt(px * 1.15, top + 1.6, pz * 1.15); }
+        { // Einrichtung im Turmkern: Wachstube (Standard) oder Mühle
+          const fit = d.q.fit || 'wache', wood = M(0x6a4a30, { r: .9 }), iron = M(0x4a4a52, { m: .7, r: .4 });
+          if (fit === 'muehle') {
+            g.add(mk(G.cyl, C.TX.tri('stone', 0x9a948a, { s: .6, gain: 1.5 }), 0, .35, 0, 2.6, .7, 2.6)); g.add(mk(G.cyl, C.TX.tri('stone', 0xb0a898, { s: .6, gain: 1.5 }), 0, .85, 0, 2.3, .3, 2.3, false));
+            g.add(mk(G.box, wood, 0, 2.2, 0, .3, 2.6, .3, false)); for (let k = 0; k < 4; k++) g.add(mk(G.box, wood, Math.cos(k * 1.571) * 1.2, 2.6, Math.sin(k * 1.571) * 1.2, 2.4, .12, .4, false));
+            for (const [sx, sz] of [[-2.4, 1.8], [2.4, 1.6], [-2.9, .2], [2.8, -.4]]) g.add(mk(G.sph, M(0xe8dcc0, { r: 1 }), sx, .45, sz, .9, .9, .7));
+            g.add(mk(G.box, wood, 0, .5, 3.1, 2.4, 1, .9));
+          } else {
+            g.add(mk(G.box, iron, 0, .55, 0, .9, 1.1, .9)); g.add(mk(G.sph0, M(0xff7a2a, { e: 0xff5a10, ei: 2 }), 0, 1.2, 0, .6, .35, .6, false)); g.add(glow(0xff7a2a, 4.5, 0, 1.4, 0, .6));   // Kohlebecken
+            g.add(mk(G.box, wood, -2.3, 1.2, -1.6, .15, 2.4, .15)); g.add(mk(G.box, wood, -.9, 1.2, -1.6, .15, 2.4, .15)); g.add(mk(G.box, wood, -1.6, 2.3, -1.6, 1.6, .12, .12)); g.add(mk(G.cyl, M(0xd8a838, { m: .8, r: .3 }), -1.6, 1.5, -1.6, 1.0, .08, 1.0, false));   // Gong
+            g.add(mk(G.box, wood, 2.0, .9, -1.6, 1.8, 1.8, .3)); for (let k = 0; k < 3; k++) { g.add(mk(G.box, iron, 1.5 + k * .5, 1.2, -1.4, .08, 1.6, .08, false)); }   // Waffenständer
+            g.add(mk(G.box, M(0x8a3a3a, { r: 1 }), -2.2, .12, 1.4, 1.0, .2, 2.0, false)); g.add(mk(G.box, M(0x3a5a8a, { r: 1 }), 2.2, .12, 1.6, 1.0, .2, 2.0, false));   // Schlaflager
+            const P = C.folk(d.q.who || 'Turmwächter', Object.assign({ g: 'm', cloth: 0x3a4a6a, cloth2: 0xb8b8c0, hair: 0x6a5a4a, beard: 1 }, d.q.look || {}));
+            const lines = d.q.lines || ['Hier oben halten wir Wache, Tag und Nacht. Wenn der Gong schlägt, naht Gefahr.', 'Die Treppe führt zur Galerie. Dort liegt noch eine Truhe – nimm dir, was du brauchst.'];
+            let li = 0; const o = C.addNpc('mw_wache' + i, d.q.who || 'Turmwächter', rx, rz + 1.9, P, () => C.say([[d.q.who || 'Turmwächter', lines[li++ % lines.length]]], null, [{ t: '💾 Spielstand sichern', fn() { C.saveGame(true); C.sfx('quest'); C.toast('💾 Spielstand gespeichert'); } }, { t: 'Gehen', fn() { } }]), 0); o.noRoute = 1;
+          }
+        }
         const gt = .9 * (n + 1), gx = 0, gz = -hd + 1.6; g.add(mk(G.box, C.TX.tri('wood', 0x6a4a30, { s: .6 }), gx, gt - .2, gz, hw * 2 - .8, .4, 2.6)); C.PLAT.push({ x: rx + gx, z: rz + gz, hx: hw - .4, hz: 1.3, top: gt, th: .5 });
         const id = 'mw_' + w.id + '_t' + i, o = { id, x: rx + 1.5, z: rz + gz, m: C.makeChest(true), reward: { shards: 90 + w.n * 6, potions: 1 }, pr: 'Truhe öffnen' }; o.m.position.set(o.x, gt, o.z); if (S.chests[id]) o.m.visible = false; C.scene.add(o.m); C.chests.push(o); o.py = gt;
         g.add(mk(G.box, M(0xd8e8ff, { e: 0x8ab8ff, ei: 1.2 }), 0, gt + 1.6, -hd + .25, 1.1, 1.6, .05, false));
