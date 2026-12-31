@@ -34,17 +34,17 @@ export function createLicht(scene, touch) {
 
   /* Bodenleben: Grasbüschel, Blumen und Steine als Instanzen rund um Zotik (3 Zeichenaufrufe), je Welt in deren Farben */
   const LR = 24, LC = 2.4, LN = Math.ceil(LR * 2 / LC) | 0, LT = LN * LN; let lf = null, lfCell = [1e9, 1e9], lfT = 0;
-  const tuft = (() => { const P = [], C = []; for (let b = 0; b < 3; b++) { const a = b * 1.047, cx = Math.cos(a), sz = Math.sin(a), w = .09 + b * .01, h = .5 + b * .12;
-      P.push(-cx * w, 0, -sz * w, cx * w, 0, sz * w, cx * .05, h, sz * .05); C.push(.45, .45, .45, .45, .45, .45, 1.15, 1.15, 1.15);
-      P.push(cx * w, 0, sz * w, -cx * w, 0, -sz * w, cx * .05, h, sz * .05); C.push(.45, .45, .45, .45, .45, .45, 1.15, 1.15, 1.15) }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.computeVertexNormals(); return g })();
+  const tuft = (() => { const P = [], C = []; let r = 7; const R = () => (r = (r * 16807) % 2147483647) / 2147483647;   /* Büschel aus 9 schmalen, leicht gebogenen Halmen */
+    for (let b = 0; b < 9; b++) { const a = R() * 6.283, d = R() * .16, x = Math.cos(a) * d, z = Math.sin(a) * d, ta = R() * 6.283, w = .028 + R() * .014, h = .38 + R() * .5, lean = .05 + R() * .16, ca = Math.cos(R() * 3.14), sa = Math.sin(R() * 3.14), tx = x + Math.cos(ta) * lean, tz = z + Math.sin(ta) * lean;
+      P.push(x - ca * w, 0, z - sa * w, x + ca * w, 0, z + sa * w, tx, h, tz); C.push(.4, .4, .4, .4, .4, .4, 1.2, 1.2, 1.2) }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.computeNormals ? 0 : 0; g.computeVertexNormals(); return g })();
   const bloom = (() => { const g = new T.SphereGeometry(.11, 6, 4); g.translate(0, .46, 0); const st = new T.CylinderGeometry(.012, .012, .46, 4); st.translate(0, .23, 0); const P = [], C = [], I = []; let o = 0;
     for (const [q, c] of [[st, [.25, .5, .2]], [g, [1, 1, 1]]]) { const p = q.attributes.position.array; for (let i = 0; i < p.length; i += 3) { P.push(p[i], p[i + 1], p[i + 2]); C.push(...c) } const ix = q.index.array; for (let i = 0; i < ix.length; i++) I.push(ix[i] + o); o += p.length / 3 }
     const r = new T.BufferGeometry(); r.setAttribute('position', new T.Float32BufferAttribute(P, 3)); r.setAttribute('color', new T.Float32BufferAttribute(C, 3)); r.setIndex(I); r.computeVertexNormals(); return r })();
   const rockG = new T.IcosahedronGeometry(.22, 0).scale(1, .6, .85);
   const mkLife = (geo, mat) => { const im = new T.InstancedMesh(geo, mat, LT); im.frustumCulled = false; im.visible = false; im.instanceMatrix.setUsage(T.DynamicDrawUsage); im.castShadow = false; im.receiveShadow = false; scene.add(im); return im };
   const swayU = { value: 0 }, gMat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
-  gMat.onBeforeCompile = sh => { sh.uniforms.uT = swayU; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed.x += sin(uT * 1.7 + instanceMatrix[3].x * .6 + instanceMatrix[3].z * .4) * .07 * position.y; transformed.z += cos(uT * 1.3 + instanceMatrix[3].z * .5) * .05 * position.y;') };
+  gMat.onBeforeCompile = sh => { sh.uniforms.uT = swayU; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed.x += sin(uT * 1.7 + instanceMatrix[3].x * .6 + instanceMatrix[3].z * .4) * .10 * position.y * position.y; transformed.z += cos(uT * 1.3 + instanceMatrix[3].z * .5) * .07 * position.y * position.y;') };
   const lG = mkLife(tuft, gMat), lF = mkLife(bloom, new T.MeshLambertMaterial({ vertexColors: true })), lS = mkLife(rockG, new T.MeshStandardMaterial({ roughness: .95, metalness: 0, color: 0x8a8a8a }));
   const dm = new T.Matrix4(), dq = new T.Quaternion(), dp = new T.Vector3(), ds = new T.Vector3(), up = new T.Vector3(0, 1, 0), cc = new T.Color();
   const h2 = (a, b, c) => { const x = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453; return x - Math.floor(x) };
