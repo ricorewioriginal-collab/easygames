@@ -1,0 +1,1 @@
+{"name":"ideallinie-src","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test/run.mjs"},"dependencies":{"@dgreenheck/ez-tree":"^1.1.0","esbuild":"^0.25.0","meshoptimizer":"^0.22.0","three":"0.188.0"}}

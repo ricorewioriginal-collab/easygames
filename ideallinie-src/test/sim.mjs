@@ -1,0 +1,6 @@
+import { CARLIST } from '../src/data.js'; import { newCar, derive, lap } from '../src/tuning.js'; import { Car, STEP } from '../src/physics.js'; import { Route } from '../src/route.js'; import { TRACKS } from '../src/tracks.js';
+const flat = { query(x, z, o) { Object.assign(o, { y: 0, type: 0, grip: 1, rough: 0, nx: 0, nz: 0, wall: 1e3, wx: 1, wz: 0, lampHit: -1 }); return o; } };
+for (const c of CARLIST) { const p = derive(newCar(c.id)); const run = () => { const C = new Car(p, flat); C.in.thr = 1; let t = 0, t100 = 0, q = 0, t200 = 0; while (t < 60) { C.step(); t += STEP; if (!t100 && C.kmh > 100) t100 = t; if (!t200 && C.kmh > 200) t200 = t; if (!q && C.z > 402) q = t; } const vm = C.kmh; let z = C.z; while (C.kmh > 100) { C.in.thr = 0; C.in.brk = 1; C.step(); } z = C.z; while (C.kmh > 2) C.step(); return [t100, t200, q, vm, C.z - z]; }; const r = run();
+  // Kreisfahrt
+  const C = new Car(p, flat); C.in.thr = .5; let mxa = 0; C.vz = 25; for (let i = 0; i < 1200; i++) { C.in.steer = Math.min(1, i / 300); C.in.thr = C.kmh < 90 ? .6 : 0; C.step(); if (i > 500) mxa = Math.max(mxa, Math.abs(C.ay) / 9.81); }
+  console.log(c.id.padEnd(11), 'PP', p.pp, '0-100', r[0].toFixed(1), '0-200', r[1].toFixed(1), '402m', r[2].toFixed(1), 'vmax', r[3].toFixed(0) + '/' + c.vmax, 'brems', r[4].toFixed(0), 'g', mxa.toFixed(2), 'beta', C.beta.toFixed(2)); }
