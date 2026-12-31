@@ -1963,7 +1963,7 @@ const CHP={
    after:['Der Wald flüstert wieder friedlich.','Nia kommt gleich mit frischem Pilztee vorbei.'],
    folk:[['Sela',V(0xd9a050,0x6a4a28,0x2a1c16,{apron:0xffffff,hat:1,sc:.95}),['Frische Tränke! Der Wald liefert die besten Zutaten.','Bleib nicht zu lange im Dunkeln.']],['Elio',V(0x4a8ae0,0x2a3a8a,0x8a4a2a,{sc:.9}),['Pilze, die sprechen? Ich habe schon alles gesehen.','Im Turm sollen alte Erinnerungen wohnen.']],['Nia',V(0xe07ab0,0x7a3a6a,0xf0c060,{look:'nia',sc:.9}),['Ich schreibe alles auf, was der Wald erzählt.','Rovan streift draußen umher. Er kennt jeden Pfad.']]]}},
 3:{name:'Valdoria',sub:'Die Stadt, die niemals schläft',at:'in der Gildenhalle',hubN:'Marktplatz',wildN:'Vergessene Kanäle',depthN:'Zisterne',
-  sky:[[.03,.03,.12],[.12,.1,.32],[.8,.45,.35],[1,.6,.3],[.9,.6,.4]],moon:0xffe8d0,fog:[0x2a2240,.004],hemi:[0xe0b090,0x2a2030,.7],lite:[0xffd8b8,1.1],stars:.8,expo:1.05,
+  sky:[[.03,.03,.12],[.12,.1,.32],[.8,.45,.35],[1,.6,.3],[.9,.6,.4]],moon:0xffe8d0,fog:[0x4a2a50,.0058],hemi:[0xffc090,0x3a2040,.8],lite:[0xffc890,1.25],stars:.8,expo:1.05,
   pal:{g1:0x6a6a74,g2:0x4a4a58,path:0x9a8a6a,arena:0x3a3a5a,rock:0x5a5a6a},hub:[0xcbb8a0,0xb8a490,0xa04a3a,0x4a5a8a],
   trees:['broad','dead','tower'],leaf:[0x6a8a5a,0x4a6a4a,0x8a9a5a],trunk:0x3a2a22,emis:0x101810,grass:[0x5a7a5a,0x4a6a4a],glowc:[0xffb04a,0xff8a3a],flow:[0xffd45a,0xff8a5a],rift:0xffa040,land:'skyline',tn:60,
   elder:['Harlan',V(0x3a5a8a,0x2a2a3a,0x8a8a8a,{beard:1,wide:1.15,sc:1.05})],bk:'Schleusenventile',bkp:'Ventil öffnen',ord:0,
@@ -1974,7 +1974,7 @@ const CHP={
    after:['Valdoria schläft nie. Aber heute Nacht schlafen wir ruhig.','Die Gilde hat dein Wappen an die Wand gehängt.'],
    folk:[['Haldor',V(0xb85a3a,0x3a2a22,0x5a3a26,{apron:0x4a3a30,beard:1,bald:1,wide:1.25,sc:1.1,skin:0xe0a888}),['Gute Ware zu fairen Preisen, mein Freund!','Ein Heiltrank wärmt den Magen und rettet das Leben.']],['Tibor',V(0x4a6a50,0x2a3a30,0x3a2a1a,{hood:1}),['Am Kanaltor wird gemunkelt, es gäbe Schätze.','Die Kanalratten werden immer frecher.']],['Lotte',V(0xe0a0b8,0x7a4a5a,0x8a3a2a,{apron:0xffffff,sc:.9}),['Ich backe die besten Brezeln der Stadt.','Hör auf Harlan, er kennt jeden Winkel.']]]}},
 4:{name:'Solmera',sub:'Wo der Sand sich erinnert',at:'in der Oase',hubN:'Oase',wildN:'Dünenmeer',depthN:'Sonnenhalle',amp:1.5,
-  sky:[[.08,.06,.2],[.55,.3,.35],[1,.62,.3],[1,.7,.2],[1,.8,.4]],moon:0xfff0c0,fog:[0x8a5a3a,.0034],hemi:[0xffd8a0,0x5a3a20,.85],lite:[0xffe0a8,1.25],stars:.5,expo:1.1,
+  sky:[[.08,.06,.2],[.55,.3,.35],[1,.62,.3],[1,.7,.2],[1,.8,.4]],moon:0xfff0c0,fog:[0xc07840,.0046],hemi:[0xffd090,0x7a4a20,.92],lite:[0xffd890,1.35],stars:.5,expo:1.1,
   pal:{g1:0xd9b36a,g2:0xc4954a,path:0xe8d09a,arena:0xa8743a,rock:0x9a6a3a},hub:[0xf0d8a8,0xe0c088,0xc4703a,0x2a8a9a],
   trees:['cactus','cactus','palm','spire'],leaf:[0x5aa04a,0x6ab05a,0x3a8a40],trunk:0x6a4a2a,emis:0x000000,grass:[0xc8a050,0xd8b060,0xb89040],glowc:[0xffd25a,0xffa030],flow:[0xff8a4a,0xffe27a],rift:0xffc040,land:'pyramid',
   elder:['Nuri',V(0xe0a050,0x7a4a20,0x2a1c16,{hat:1,sc:.95})],bk:'Sonnenspiegel',bkp:'Spiegel ausrichten',ord:0,
@@ -1985,7 +1985,7 @@ const CHP={
    after:['Die Oase blüht wieder. Kharos schläft tief unter den Dünen.','Heute Nacht zählen wir die Sterne über der Wüste.'],
    folk:[['Amani',V(0x4aa88a,0x2a5a4a,0x2a1c16,{sc:.95}),['Ich handle mit den besten Kräutern der Wüste.','Pass auf die Skorpione auf.']],['Zeyd',V(0xe0e0d0,0x8a7a5a,0x3a2a1a,{hood:1,beard:1}),['Der Sand singt, wenn der Wind weht.','Trink genug, Wanderer!']],['Jabir',V(0xc0603a,0x5a2a1a,0x5a3a26,{sc:.92,hat:1}),['Die Nächte sind kalt, die Tage heiß.','Alte Karten zeigen die Stadt unter den Dünen.']]]}},
 5:{name:'Aqualis',sub:'Die Stadt unter dem Meer',at:'am Korallentor',hubN:'Kuppelstadt',wildN:'Korallenhöhlen',depthN:'Weltenarchiv',
-  sky:[[0,.05,.15],[0,.2,.4],[.1,.55,.7],[.2,1,.9],[.3,.8,.9]],moon:0xc8fff8,fog:[0x0a3a55,.0058],hemi:[0x70d0f0,0x0a2a40,.8],lite:[0xb0f0ff,1.0],stars:.15,expo:1.05,
+  sky:[[0,.05,.15],[0,.2,.4],[.1,.55,.7],[.2,1,.9],[.3,.8,.9]],moon:0xc8fff8,fog:[0x0a5a7a,.0072],hemi:[0x70e0ff,0x0a3050,.9],lite:[0xb0f0ff,1.1],stars:.15,expo:1.05,
   pal:{g1:0x2a8a9a,g2:0x1a5a7a,path:0xcaa870,arena:0x1a3a6a,rock:0x3a6a8a},hub:[0xcfe8f0,0xb0d4e0,0x2a8aa8,0x3a5ab8],
   trees:['coral','coral','mush','crystal'],leaf:[0xff6aa8,0xff9a6a,0x6affd8,0xb06aff],trunk:0x6a4a5a,emis:0x1a2a4a,grass:[0x3affc0,0x2ad0a0,0x6affd8],glowc:[0x5affd8,0x6ab0ff],flow:[0xff8ac8,0x9affea,0xffe27a],rift:0x5affd8,land:'dome',
   elder:['Nerea',V(0x3ab0c0,0x1a5a6a,0x4affc0,{sc:.95})],bk:'Strömungskristalle',bkp:'Kristall stimmen',ord:0,
@@ -1996,7 +1996,7 @@ const CHP={
    after:['Unter Wasser klingen alle Geräusche anders.','Das Archiv singt manchmal nachts.'],
    folk:[['Oriel',V(0x4a7ae0,0x2a3a8a,0xe0e0f0,{sc:.95,beard:1}),['Mein Laden hat alles, was du brauchst.','Unter Wasser klingen alle Geräusche anders.']],['Doran',V(0x5ab0a0,0x2a5a50,0x3a2a1a,{wide:1.2}),['Ich zähle die Fische. Es werden weniger.','Hast du die Leuchtquallen gesehen?']],['Perla',V(0xe08aa8,0x7a3a5a,0xf0e0c0,{sc:.88}),['Perlen sammeln ist mein Leben!','Das Archiv singt manchmal nachts.']]]}},
 6:{name:'Frosthain',sub:'Der Winter, der nichts vergisst',at:'im Dorf Hjalm',hubN:'Dorf Hjalm',wildN:'Eiswald',depthN:'Eistempel',
-  sky:[[.02,.06,.2],[.2,.35,.65],[.7,.82,.95],[.5,.9,1],[.6,.8,1]],moon:0xeaf4ff,fog:[0x5a7aa0,.0048],hemi:[0xc8e0ff,0x405a80,.85],lite:[0xe0f0ff,1.2],stars:1,expo:1.1,
+  sky:[[.02,.06,.2],[.2,.35,.65],[.7,.82,.95],[.5,.9,1],[.6,.8,1]],moon:0xeaf4ff,fog:[0x8ab0d8,.0062],hemi:[0xd8ecff,0x5070a0,.92],lite:[0xe0f0ff,1.3],stars:1,expo:1.1,
   pal:{g1:0xe8f0f8,g2:0xc4d8ea,path:0x9aaabc,arena:0x6a90b8,rock:0x7a90a8},hub:[0xe8d8c0,0xd0c0a8,0x6a4a3a,0x8a3a3a],
   trees:['pine','pine','crystal'],leaf:[0xdcecff,0xbcd8f0,0x9cc0e0],trunk:0x4a3a30,emis:0x103050,grass:[0xd0e8ff,0xe8f4ff],glowc:[0x8ad8ff,0xb0f0ff],flow:[0xffffff,0xaaddff],rift:0x8ad8ff,land:'glacier',
   elder:['Falk',V(0x3a6a9a,0x2a3a5a,0xc0c0c0,{hood:1,beard:1,wide:1.2,sc:1.05})],bk:'Erinnerungseis',bkp:'Eis lösen',ord:1,
@@ -2007,7 +2007,7 @@ const CHP={
    after:['Heißer Met gegen die Kälte, Wanderer!','Hast du schon die Nordlichter gesehen?'],
    folk:[['Ysa',V(0xc0504a,0x5a2a2a,0xe0b060,{apron:0xffffff,sc:.92}),['Heißer Met gegen die Kälte, Wanderer!','Die Frostwölfe heulen heute besonders laut.']],['Tormund',V(0x5a6a7a,0x2a3a4a,0x8a4a2a,{beard:1,wide:1.25,sc:1.1}),['Meine Axt ist schärfer als der Wind.','Im Eiswald liegen alte Geschichten begraben.']],['Brisa',V(0x6ab0e0,0x2a5a8a,0xf0f0f0,{hood:1,sc:.85}),['Lass die Mütze auf, das Eis kennt keine Gnade.','Hast du schon die Nordlichter gesehen?']]]}},
 7:{name:'Ignara',sub:'Das Feuer unter der Welt',at:'in Kaldera',hubN:'Kaldera',wildN:'Aschefelder',depthN:'Vulkanherz',amp:1.2,
-  sky:[[.10,.05,.16],[.42,.14,.16],[1,.5,.2],[1,.4,.1],[1,.55,.25]],moon:0xffc890,fog:[0x6a3030,.0042],hemi:[0xffc0a0,0x7a4038,1.15],lite:[0xffd8b8,1.55],stars:.2,expo:1.05,
+  sky:[[.10,.05,.16],[.42,.14,.16],[1,.5,.2],[1,.4,.1],[1,.55,.25]],moon:0xffc890,fog:[0x8a3a20,.0058],hemi:[0xffb080,0x8a3a30,1.2],lite:[0xffc890,1.65],stars:.2,expo:1.05,
   pal:{g1:0x7e625c,g2:0x54403e,path:0xa88874,arena:0x702c20,rock:0x74544e},hub:[0x6a5a58,0x5a4a48,0xa03a20,0x3a3038],
   trees:['spire','dead','crystal'],leaf:[0x3a2a28,0x4a3030,0x5a3a30],trunk:0x2a1a18,emis:0x601808,grass:[0x5a3a30,0x3a2a28],glowc:[0xff6a1a,0xffa030],flow:[0xff6a2a,0xffb03a],rift:0xff6a1a,land:'volcano',
   elder:['Brenna',V(0xc0402a,0x3a1a1a,0xe05a2a,{apron:0x2a2a2a,wide:1.1,sc:1})],bk:'Druckventile',bkp:'Ventil öffnen',ord:1,
@@ -2018,7 +2018,7 @@ const CHP={
    after:['Hammer und Amboss, das ist mein Leben!','Die Minen sind sicher. Fürs Erste.'],
    folk:[['Orsk',V(0x8a4a2a,0x2a2a2a,0x1a1a1a,{apron:0x3a3a3a,bald:1,beard:1,wide:1.3,sc:1.12}),['Hammer und Amboss, das ist mein Leben!','Die Schmiedegolems laufen leider Amok.']],['Varek',V(0x5a5a6a,0x2a2a3a,0x3a2a1a,{sc:1}),['Vorsicht vor der Glut!','Meine Waffen halten jedem Feuer stand.']],['Zinna',V(0xe0902a,0x7a3a1a,0xc0301a,{sc:.88}),['Funken sprühen überall, wunderschön, oder?','Die Minen sind gefährlicher als sie aussehen.']]]}},
 8:{name:'Noctaris',sub:'Die Stadt, die sich erinnert',at:'in Nocturna',hubN:'Nocturna',wildN:'Vergessene Gassen',depthN:'Erinnerungsherz',
-  sky:[[.03,.02,.12],[.17,.08,.32],[.62,.28,.56],[.7,.3,1],[.6,.3,.9]],moon:0xffd8ec,fog:[0x3a2860,.004],hemi:[0xc8b0ff,0x4a3870,1.05],lite:[0xffdcf0,1.45],stars:1,expo:1.05,
+  sky:[[.03,.02,.12],[.17,.08,.32],[.62,.28,.56],[.7,.3,1],[.6,.3,.9]],moon:0xffd8ec,fog:[0x5a3a90,.0056],hemi:[0xd0b8ff,0x5a3a90,1.1],lite:[0xffdcf0,1.5],stars:1,expo:1.05,
   pal:{g1:0x6c6090,g2:0x483c70,path:0x9c8cb8,arena:0x4a3478,rock:0x7a6ca0},hub:[0x4a4068,0x3a3458,0x6a3a9a,0x2a5a8a],
   trees:['dead','crystal','mush'],leaf:[0x6a3aaa,0x4a2a8a,0x8a5acf],trunk:0x1a1428,emis:0x2a1060,grass:[0x5a3a9a,0x7a4acf,0x3a2a6a],glowc:[0xc84aff,0x6a8aff],flow:[0xc84aff,0x6affea],rift:0xc84aff,land:'moonclock',
   elder:['Eryn',V(0x6a4a9a,0x2a1a4a,0xb0a0e0,{hood:1,sc:.95})],bk:'Erinnerungen',bkp:'Erinnerung wecken',ord:1,
@@ -2029,7 +2029,7 @@ const CHP={
    after:['Die Schatten flüstern heute leise.','Ich erinnere mich an alles, außer an gestern.'],
    folk:[['Vael',V(0x3a3a8a,0x1a1a4a,0x8a8ae0,{sc:.95,apron:0x2a2a5a}),['Handel im Dunkeln hat seinen Reiz.','Meine Tränke wirken, ich verspreche es.']],['Ossian',V(0x5a5a6a,0x2a2a3a,0xe0e0e0,{beard:1,bald:1,sc:1}),['Ich erinnere mich an alles, außer an gestern.','Die Schatten flüstern heute leise.']],['Nyx',V(0x2a2a3a,0x6a3a9a,0x1a1a2a,{hood:1,sc:.88}),['Die Nacht ist mein Zuhause.','Wer die Gassen nachts betritt, kehrt nicht unverändert zurück.']]]}},
 9:{name:'Astralis',sub:'Wenn die Sterne wandern',at:'im Wolkenhafen',hubN:'Wolkenhafen',wildN:'Schwebeinseln',depthN:'Sternentempel',amp:1.3,
-  sky:[[.10,.17,.52],[.36,.42,.86],[.92,.56,.62],[.55,.4,.45],[.9,.75,.9]],moon:0xfff0e0,fog:[0xa88cc8,.0034],hemi:[0xdcd8ff,0x8878b0,.95],lite:[0xffe0c8,1.4],stars:.8,expo:1.0,
+  sky:[[.10,.17,.52],[.36,.42,.86],[.92,.56,.62],[.55,.4,.45],[.9,.75,.9]],moon:0xfff0e0,fog:[0xc0a0e0,.0046],hemi:[0xe8e0ff,0x9a88c8,1.0],lite:[0xffe0c8,1.45],stars:.8,expo:1.0,
   pal:{g1:0x34847e,g2:0x4a78a4,path:0x9484bc,arena:0x605c98,rock:0x6c64a0},hub:[0xe8e8f8,0xd0d4ee,0x6a70d8,0xc08ad8],
   trees:['crystal','palm','broad'],leaf:[0xd8a0ff,0x9ab0ff,0xffc0e0],trunk:0x8a7aa0,emis:0x2a2a70,grass:[0xb0b8ff,0xd0b0ff,0x90a0f0],glowc:[0xffe27a,0xaad0ff],flow:[0xffe27a,0xffa0d8],rift:0xffe27a,land:'ring',
   elder:['Aera',V(0x7aa0e8,0x3a4a8a,0xfff0c0,{sc:.95})],bk:'Sternenscheiben',bkp:'Scheibe einstellen',ord:1,
@@ -2040,7 +2040,7 @@ const CHP={
    after:['Die Wolken tragen uns überall hin.','Die Sterne verraten mir viele Geheimnisse.'],
    folk:[['Sora',V(0xe0c0ff,0x7a4a9a,0x4a2a6a,{sc:.9}),['Meine Sternenkarten sind die besten.','Die Sterne verraten mir viele Geheimnisse.']],['Ilvo',V(0x6ab0e0,0x2a5a8a,0xf0d080,{pack:1,sc:.95}),['Die Wolken tragen uns überall hin.','Pass auf, dass dich kein Windstoß erwischt!']],['Pim',V(0xff9ac0,0x8a4a6a,0x8a4a2a,{sc:.62}),['Ich fliege später mal ein eigenes Luftschiff!','Hast du Felli mitgebracht? Er ist so süß!']]]}},
 10:{name:'Elyndra',sub:'Der Weltenkern',at:'in Elyndra',hubN:'Elyndra',wildN:'Realitätsebenen',depthN:'Weltenkern',
-  sky:[[.01,.07,.13],[.05,.29,.36],[.86,.66,.36],[.6,.48,.26],[.5,.85,.8]],moon:0xfff4d8,fog:[0x4c7c80,.0034],hemi:[0xc8ecec,0x5c5870,.85],lite:[0xffe4b8,1.25],stars:1,expo:1.02,
+  sky:[[.01,.07,.13],[.05,.29,.36],[.86,.66,.36],[.6,.48,.26],[.5,.85,.8]],moon:0xfff4d8,fog:[0x58a0a0,.0046],hemi:[0xd0f8f8,0x6c6890,.92],lite:[0xffe4b8,1.35],stars:1,expo:1.02,
   pal:{g1:0x1c5c64,g2:0x34487c,path:0xc09850,arena:0x3c4478,rock:0x3c5c74},hub:[0xf0e8d0,0xe0d4b0,0xc8a050,0x8a8ac8],
   trees:['crystal','spire','broad'],leaf:[0xf0b850,0xf098b8,0x58c8b8],trunk:0xc8a060,emis:0x403020,grass:[0xe0a848,0x48b0a0],glowc:[0xfff0a0,0xc8e0ff],flow:[0xffffff,0xffe27a],rift:0xffe890,land:'core',
   elder:['Veyra',V(0xe0e0f0,0x8a8ab0,0xffffff,{sc:1,wide:1.05})],bk:'Spiegel',bkp:'Spiegel wecken',ord:1,
@@ -2128,12 +2128,14 @@ function autoCol(){if(mode!=='play'||X.dun||(WLD&&WLD.cave)||pl.z>300)return;AC_
     const r=Math.min(w,d)/2*.85;if(COL.some(c=>Math.hypot(c.x-cx,c.z-cz)<c.r+r*.7)||HOUSES.some(H=>Math.hypot(H.x-cx,H.z-cz)<H.R+r*.5))return;
     addCol(cx,cz,r,AC_B.max.y);n++});return n}
 function autoColNow(){acN=3;acT=2.5}
+const LIFEC={3:{dens:.3,bl:.1,st:.25,stone:0x8a7a70},4:{dens:.5,bl:.12,st:.3,stone:0xc09a68,grass:[0x9a7a30,0xd8b060],flow:[0xff7a5a,0xffd060]},6:{dens:.7,bl:.08,st:.2,stone:0x9ab0c8,flow:[0xffffff,0xbfe0ff]},7:{dens:.45,bl:.1,st:.3,stone:0x5a4a48,grass:[0x6a3a20,0xa05a28],flow:[0xff8a3a,0xffd070]},8:{dens:.35,bl:.3,st:.2,stone:0x5a4a78,grass:[0x3a2a6a,0x7a5ac0],flow:[0xff9ae0,0xa0a0ff]},9:{dens:.6,bl:.25,st:.15,stone:0xb0a8d0,grass:[0x6a7ac0,0xb0a0e0],flow:[0xfff0c0,0xffb0d8]},10:{dens:.5,bl:.2,st:.2,stone:0x80a0a0,grass:[0x3a8a8a,0x80d0c0],flow:[0xfff0b0,0xc0f0ff]}};
+function lifeOf(n){const C=CHP[n]||{},o=Object.assign({},LIFEC[n]||{});if(!o.grass&&C.grass)o.grass=C.grass;if(!o.flow&&C.flow)o.flow=C.flow;return o}
 function switchWorld(n){
   if(n===curCh&&(n===1||WLD))return;if(PHY)PHY.clear();
   MP.quiet=true;
   try{WPX().clear();if(_fl)_fl.clear();if(_emb)_emb.clear();BRK.length=0;if(curCh===1&&!WLD){if(n!==1)leaveLunaris()}else destroyWorld();
   if(n===1)restoreLunaris();else if(n===12)buildCave();else if(n===13)buildCamp();else if(n===14)buildPixRoom();else if(n===15)buildOver();else if(n>=MW_FIRST){MWX().build(n);TOWN.flush(n)}else buildWorld(n)}finally{MP.quiet=false}
-  if(n>=MW_FIRST)castleSite(n);NZ().activate(n);curCh=n;S.ch=n;curZone='';autoColNow();mpWorldChanged(n);if(n===1&&!JP1)JP1=jumpPath(1);NQ.enter(n);LF().arrive(n);if(WLD)WLD.jp=n>1&&n<12?jumpPaths(n):null;wmAbort();if(n>1&&n<12&&WLD&&!WLD.cave&&!WLD.story){owSign(n,3.2,13);advCamp(n);kbDress(n);wzDress(n)}if(n>1&&n<11&&WLD&&!WLD.cave&&!WLD.story){worldMark(n);if(!MP.on)WPX().build(n,WLD.path,hgt)}if(!MP.on&&WLD&&!WLD.cave&&((n>1&&n<11&&!WLD.story)||(n>=MW_FIRST&&n<=MW_LAST)))EMB().build(n,WLD,hgt);if(WLD&&!WLD.cave&&(WLD.mw||(n>1&&n<11&&!WLD.story)))FLX().build(n);worldRule(WLD&&!WLD.cave&&!WLD.story?n:0);if((n<12&&!(WLD&&(WLD.cave||WLD.story)))||n>=MW_FIRST)brkScatter(n);
+  if(n>=MW_FIRST)castleSite(n);NZ().activate(n);curCh=n;S.ch=n;LI.life(WLD&&!WLD.cave&&n>1&&n<12&&n!==5?lifeOf(n):n===1?lifeOf(1):null);curZone='';autoColNow();mpWorldChanged(n);if(n===1&&!JP1)JP1=jumpPath(1);NQ.enter(n);LF().arrive(n);if(WLD)WLD.jp=n>1&&n<12?jumpPaths(n):null;wmAbort();if(n>1&&n<12&&WLD&&!WLD.cave&&!WLD.story){owSign(n,3.2,13);advCamp(n);kbDress(n);wzDress(n)}if(n>1&&n<11&&WLD&&!WLD.cave&&!WLD.story){worldMark(n);if(!MP.on)WPX().build(n,WLD.path,hgt)}if(!MP.on&&WLD&&!WLD.cave&&((n>1&&n<11&&!WLD.story)||(n>=MW_FIRST&&n<=MW_LAST)))EMB().build(n,WLD,hgt);if(WLD&&!WLD.cave&&(WLD.mw||(n>1&&n<11&&!WLD.story)))FLX().build(n);worldRule(WLD&&!WLD.cave&&!WLD.story?n:0);if((n<12&&!(WLD&&(WLD.cave||WLD.story)))||n>=MW_FIRST)brkScatter(n);
 }
 /* ---- Ladebild je Welt: Name, Untertitel, Zeichen in der Weltfarbe, ein Tipp ---- */
 const WTIPS=['Blocken im richtigen Moment wirft Gegner aus dem Takt.','Jede Figur hat ein eigenes Element. Schwächen treffen doppelt.','Tippe oben links auf einen Gefährten, um ihn selbst zu spielen.','Im Camp rasten füllt Leben und Mana und speichert.','Hinweistafeln in Ruinen zeigen die nächste Platte mit einer grünen Lichtsäule.','Im Casino spielst du nur um Splitter, nie um echtes Geld.','Weltwaffen verstärken die Figur, die zu einer Welt gehört.','Ausweichen im letzten Moment verlangsamt kurz die Zeit.','Lies Bücherregale in den Städten: Dort stehen Hinweise zur Welt.'];
@@ -2189,10 +2191,10 @@ function arcSoon(n,tries=0){if(MP.on)return;setTimeout(()=>{if(mode!=='play'||cu
   document.body.classList.add('cut');say(a.l.map(x=>x.slice()),()=>{document.body.classList.remove('cut');arcSoon(n)})},tries?2500:7000)}
 /* Eigene Wohnung in Valdoria: ausruhen, speichern, Andenken ansehen, Einrichtung wählen */
 const HOME_STYLES=['Gemütlich','Seefahrer','Sternenzimmer','Rissforscher'];
-function homeTalk(){S.home=S.home||{st:0};const done=[];for(let n=2;n<=10;n++)if(chDone(n))done.push(CHP[n].name);const kk=Object.keys(S.arc||{}).length;
+function homeTalk(){S.home=S.home||{};S.home.st=((+S.home.st||0)%HOME_STYLES.length+HOME_STYLES.length)%HOME_STYLES.length;const done=[];for(let n=2;n<=10;n++)if(chDone(n))done.push(CHP[n].name);const kk=Object.keys(S.arc||{}).length;
   say([['Zotik',`Meine Wohnung (${HOME_STYLES[S.home.st]}). ${done.length?'An der Wand hängen Andenken aus '+done.join(', ')+'.':'Noch ziemlich leer hier.'}${kk?' Im Regal liegen '+kk+' Erinnerungen an Gespräche mit meinen Freunden.':''}`]],null,
     [{t:'😴 Ausruhen & speichern',fn:()=>{S.hp=maxHp();S.mp=maxMp();cMpFull();for(const a of CMP){cmpRevive(a,1);a.hp=cmax(a.id)}saveGame(true);sfx('heal');toast('😴 Ausgeruht – alle geheilt, gespeichert')}},
-     {t:'🛋️ Einrichtung ändern',fn:()=>{S.home.st=(S.home.st+1)%HOME_STYLES.length;saveGame(true);toast('🛋️ Neue Einrichtung: '+HOME_STYLES[S.home.st])}},
+     {t:'🛋️ Einrichtung ändern',fn:()=>{S.home.st=((+S.home.st||0)+1)%HOME_STYLES.length;saveGame(true);toast('🛋️ Neue Einrichtung: '+HOME_STYLES[S.home.st])}},
      {t:'Gehen',fn:()=>{}}])}
 /* Professoriums gelöschte Erinnerungen: bei jedem Besuch ein Stück mehr, je weiter die Reise */
 const PROF_ARC=[{need:2,l:[['Professorium','Ich summe seit Tagen dieselbe Melodie. Ich weiß nicht, woher ich sie kenne. Seltsam, oder?']]},

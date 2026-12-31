@@ -31,14 +31,46 @@ export function createLicht(scene, touch) {
     else if (!m.transparent && m.metalness < .2 && m.roughness >= .7 && (m.map || m.vertexColors || (hsl.s < .22 && hsl.l > .25 && hsl.l < .85)) && m.emissive.getHex() === 0) { m.roughness = .96; m.envMapIntensity = Math.min(m.envMapIntensity, .25); nSt.stein++ }
   }
   function scan() { lamps = []; scene.traverse(o => { if (o.isMesh) { const mt = o.material; if (Array.isArray(mt)) mt.forEach(stoff); else stoff(mt) } if (!o.isSprite || !o.visible || !o.material || o.material.blending !== T.AdditiveBlending || o.material.opacity < .25) return; const sc = o.scale.x; if (sc < .8 || sc > 7) return; o.getWorldPosition(wp); lamps.push({ x: wp.x, y: wp.y, z: wp.z, c: o.material.color.getHex(), s: sc }) }) }
+
+  /* Bodenleben: Grasbüschel, Blumen und Steine als Instanzen rund um Zotik (3 Zeichenaufrufe), je Welt in deren Farben */
+  const LR = 24, LC = 2.4, LN = Math.ceil(LR * 2 / LC) | 0, LT = LN * LN; let lf = null, lfCell = [1e9, 1e9], lfT = 0;
+  const tuft = (() => { const P = [], C = []; for (let b = 0; b < 3; b++) { const a = b * 1.047, cx = Math.cos(a), sz = Math.sin(a), w = .09 + b * .01, h = .5 + b * .12;
+      P.push(-cx * w, 0, -sz * w, cx * w, 0, sz * w, cx * .05, h, sz * .05); C.push(.45, .45, .45, .45, .45, .45, 1.15, 1.15, 1.15);
+      P.push(cx * w, 0, sz * w, -cx * w, 0, -sz * w, cx * .05, h, sz * .05); C.push(.45, .45, .45, .45, .45, .45, 1.15, 1.15, 1.15) }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.computeVertexNormals(); return g })();
+  const bloom = (() => { const g = new T.SphereGeometry(.11, 6, 4); g.translate(0, .46, 0); const st = new T.CylinderGeometry(.012, .012, .46, 4); st.translate(0, .23, 0); const P = [], C = [], I = []; let o = 0;
+    for (const [q, c] of [[st, [.25, .5, .2]], [g, [1, 1, 1]]]) { const p = q.attributes.position.array; for (let i = 0; i < p.length; i += 3) { P.push(p[i], p[i + 1], p[i + 2]); C.push(...c) } const ix = q.index.array; for (let i = 0; i < ix.length; i++) I.push(ix[i] + o); o += p.length / 3 }
+    const r = new T.BufferGeometry(); r.setAttribute('position', new T.Float32BufferAttribute(P, 3)); r.setAttribute('color', new T.Float32BufferAttribute(C, 3)); r.setIndex(I); r.computeVertexNormals(); return r })();
+  const rockG = new T.IcosahedronGeometry(.22, 0).scale(1, .6, .85);
+  const mkLife = (geo, mat) => { const im = new T.InstancedMesh(geo, mat, LT); im.frustumCulled = false; im.visible = false; im.instanceMatrix.setUsage(T.DynamicDrawUsage); im.castShadow = false; im.receiveShadow = false; scene.add(im); return im };
+  const swayU = { value: 0 }, gMat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
+  gMat.onBeforeCompile = sh => { sh.uniforms.uT = swayU; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed.x += sin(uT * 1.7 + instanceMatrix[3].x * .6 + instanceMatrix[3].z * .4) * .07 * position.y; transformed.z += cos(uT * 1.3 + instanceMatrix[3].z * .5) * .05 * position.y;') };
+  const lG = mkLife(tuft, gMat), lF = mkLife(bloom, new T.MeshLambertMaterial({ vertexColors: true })), lS = mkLife(rockG, new T.MeshStandardMaterial({ roughness: .95, metalness: 0, color: 0x8a8a8a }));
+  const dm = new T.Matrix4(), dq = new T.Quaternion(), dp = new T.Vector3(), ds = new T.Vector3(), up = new T.Vector3(0, 1, 0), cc = new T.Color();
+  const h2 = (a, b, c) => { const x = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453; return x - Math.floor(x) };
+  function lifeFill(pl, hgt) {
+    const ci = Math.floor(pl.x / LC), ck = Math.floor(pl.z / LC), half = LN / 2 | 0, g0 = new T.Color(lf.grass[0]), g1 = new T.Color(lf.grass[1]), fl = lf.flow.map(c => new T.Color(c));
+    for (let dx = -half; dx < half; dx++) for (let dz = -half; dz < half; dz++) {
+      const cx = ci + dx, cz = ck + dz, slot = (((cx % LN) + LN) % LN) * LN + (((cz % LN) + LN) % LN), r1 = h2(cx, cz, 1), r2 = h2(cx, cz, 2), r3 = h2(cx, cz, 3), r4 = h2(cx, cz, 4);
+      const x = (cx + r1) * LC, z = (cz + r2) * LC, d = Math.hypot(x - pl.x, z - pl.z), fade = d > LR * .55 ? Math.max(0, 1 - (d - LR * .55) / (LR * .45)) : 1, y = hgt(x, z);
+      const ok = r3 < lf.dens && fade > 0 && Math.abs(x) + Math.abs(z) > 0;
+      dq.setFromAxisAngle(up, r4 * 6.283);
+      dp.set(x, y - .02, z); ds.setScalar(ok ? (.7 + r3 * .9 / Math.max(.2, lf.dens)) * fade * lf.k : 0); dm.compose(dp, dq, ds); lG.setMatrixAt(slot, dm); lG.setColorAt(slot, cc.copy(g0).lerp(g1, r4));
+      const bf = ok && r4 < lf.bl, rock = !bf && r4 > 1 - lf.st && fade > 0;
+      dp.set(x + (r2 - .5) * 1.3, hgt(x + (r2 - .5) * 1.3, z + (r1 - .5) * 1.3) - .01, z + (r1 - .5) * 1.3); ds.setScalar(bf ? (.8 + r1 * .6) * fade : 0); dm.compose(dp, dq, ds); lF.setMatrixAt(slot, dm); lF.setColorAt(slot, cc.copy(fl[(r2 * 7 | 0) % fl.length]).multiplyScalar(1.1));
+      dp.set(x - (r2 - .5) * 1.6, hgt(x - (r2 - .5) * 1.6, z - (r1 - .5) * 1.6) + .04, z - (r1 - .5) * 1.6); ds.setScalar(rock ? (.5 + r3 * 1.1) * fade : 0); dm.compose(dp, dq, ds); lS.setMatrixAt(slot, dm); lS.setColorAt(slot, cc.setHex(lf.stone).multiplyScalar(.75 + r1 * .5));
+    }
+    for (const im of [lG, lF, lS]) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true }
+  }
   const v = new T.Vector3(); let on = true, rk = .5;
   return {
     pool,
     mood(m) { Object.assign(mood, m) },
     rescan() { scanT = -9 },
+    life(c) { lf = c ? Object.assign({ grass: [0x3a6a3a, 0x6a9a4a], flow: [0xffd060, 0xff8aa0], stone: 0x8a8a8a, dens: .9, bl: .22, st: .1, k: 1 }, c) : null; lfCell = [1e9, 1e9]; lG.visible = lF.visible = lS.visible = !!lf },
     stoffe: nSt, wasserTick(t) { for (let i = 0; i < wat.length; i++) wat[i][0].emissiveIntensity = wat[i][1] * (.88 + .12 * Math.sin(t * 1.4 + i * 1.7)) },
     atmos(a) { const h = a.hor || [.5, .5, .5]; rim.color.setRGB(Math.min(1, .35 + h[0] * 1.2), Math.min(1, .35 + h[1] * 1.2), Math.min(1, .4 + h[2] * 1.2)); rk = a.rim != null ? a.rim : 1.5; if (a.hemi) { mood.patch = [new T.Color(a.hemi[1]).multiplyScalar(.7).getHex(), new T.Color(a.hemi[0]).lerp(new T.Color(0xcfe890), .5).getHex()] } scanT = -9 },
-    set on(x) { on = x; if (!x) { rim.intensity = 0; pool.concat(isl, kg, fl).forEach(m => m.visible = false) } },
+    set on(x) { on = x; lG.visible = lF.visible = lS.visible = x && !!lf; if (!x) { rim.intensity = 0; pool.concat(isl, kg, fl).forEach(m => m.visible = false) } },
     update(camera, pl, hgt, list) {
       if (!on) return;
       v.set(pl.x - camera.position.x, 0, pl.z - camera.position.z).normalize();
@@ -48,6 +80,7 @@ export function createLicht(scene, touch) {
       put(pl.x, pl.z, 1.0, pl.y);
       if (list) { const c = []; for (const e of list) { if (e.dead || !e.m.root.visible) continue; const d = (e.x - pl.x) ** 2 + (e.z - pl.z) ** 2; if (d < 900) c.push([d, e]) } c.sort((a, b) => a[0] - b[0]); for (const [, e] of c) put(e.x, e.z, (e.rad || .6) * (e.d && e.d.sc ? 1 : 1), e.m.root.position.y) }
       for (; i < N; i++) pool[i].visible = false;
+      swayU.value = tm; if (lf) { const ci = Math.floor(pl.x / LC), ck = Math.floor(pl.z / LC); if (ci !== lfCell[0] || ck !== lfCell[1]) { lfCell = [ci, ck]; lifeFill(pl, hgt) } }
       tm += .016; if (tm - scanT > 4) { scanT = tm; scan() } if (wat.length) this.wasserTick(tm)
       /* Lichtinseln: die nächsten Lichtquellen bekommen einen warmen Fleck am Boden */
       const near = lamps.filter(l => (l.x - pl.x) ** 2 + (l.z - pl.z) ** 2 < 1600 && l.y - hgt(l.x, l.z) > .4).sort((a, b) => ((a.x - pl.x) ** 2 + (a.z - pl.z) ** 2) - ((b.x - pl.x) ** 2 + (b.z - pl.z) ** 2));
