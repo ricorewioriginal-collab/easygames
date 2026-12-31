@@ -98,8 +98,8 @@ export function createNat({ T, TOUCH, hi }) {
     const chk = ++sweep > 15; if (chk) sweep = 0;
     for (const G of GR) { let p = G.grp, vis = true; while (p.parent) { vis = vis && p.visible; p = p.parent; }
       if (!p.isScene) { if (chk && (G.gone = (G.gone || 0) + 1) > 2) GR.delete(G); continue; } G.gone = 0; if (vis) fill(G, cam); } }
-  const stat = () => { let groups = 0, items = 0, near = 0, far = 0, draws = 0; for (const G of GR) { let p = G.grp, vis = true; while (p.parent) { vis = vis && p.visible; p = p.parent; } if (!p.isScene || !vis) continue; groups++;
-      for (const K of G.keys) { items += K.items.length; const n = K.meshes[0].count; near += n; if (n) draws += K.meshes.length; } if (G.far && G.far.count) { far += G.far.count; draws++; } } return { groups, items, near, far, draws }; };
+  const stat = () => { let groups = 0, items = 0, near = 0, far = 0, draws = 0, faded = 0; for (const G of GR) { let p = G.grp, vis = true; while (p.parent) { vis = vis && p.visible; p = p.parent; } if (!p.isScene || !vis) continue; groups++;
+      for (const K of G.keys) { items += K.items.length; for (const it of K.items) if (it.fd > 0) faded++; const n = K.meshes[0].count; near += n; if (n) draws += K.meshes.length; } if (G.far && G.far.count) { far += G.far.count; draws++; } } return { groups, items, near, far, draws, faded }; };
   /* Schatztruhe mit beweglichem Deckel (Knoten 'lid', Scharnier hinten oben); gold = goldene Variante */
   const chest = gold => load().then(M => { const B = M.truhe, L = M.truhedeckel; if (!B || !L) return null;
     const g = new T.Group(), lid = new T.Group(), mats = new Map(), mat = m => { if (!gold) return m; let c = mats.get(m); if (!c) { c = m.clone(); c.color.set(0xffd27a); c.metalness = .55; c.roughness = .4; mats.set(m, c); } return c; };
