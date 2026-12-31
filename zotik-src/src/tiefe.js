@@ -1,6 +1,7 @@
 /* Unterwasser-Stimmung (Welten 37–40 und das Meerkönigreich): wandernde Lichtmuster (Kaustik) im Material, Lichtstrahlen von oben, Blasen und Schwebeteilchen,
    Fischschwärme, die Zotik ausweichen, und größere Korallen/Muscheln/Felsen je Welt in eigenen Formen. Alles Instanzen/Punkte/Shader, kein zusätzliches echtes Licht. */
 import * as T from 'three';
+import { GLTFLoader } from './glb.js';
 export function createTiefe(scene, touch) {
   const U = { sT: { value: 0 }, sA: { value: 0 }, sC: { value: new T.Color(.5, .85, 1) } };
   const grp = new T.Group(); grp.visible = false; grp.frustumCulled = false; scene.add(grp);
@@ -56,48 +57,65 @@ export function createTiefe(scene, touch) {
     fragmentShader: 'uniform vec3 col; uniform float t; varying vec2 vU; varying float vF; void main() { float a = pow(vU.y, 1.6) * vF * .34 * (.7 + .3 * sin(t * .6 + vU.x * 12.0)); gl_FragColor = vec4(col * a, a); }' });
   for (let i = 0; i < nS; i++) { const m = new T.Mesh(sg, sm); m.frustumCulled = false; m.renderOrder = 3; grp.add(m); shafts.push(m) }
 
-  /* ---- Fischschwärme: weichen Zotik aus, schwimmen in Wellen um ihn herum ---- */
-  const nSch = 3, per = touch ? 12 : 18, nF = nSch * per, fg = new T.OctahedronGeometry(1, 0); fg.scale(.22, .32, .95);
-  const fish = new T.InstancedMesh(fg, new T.MeshBasicMaterial({ color: 0xffffff, fog: false }), nF); fish.frustumCulled = false; fish.instanceMatrix.setUsage(T.DynamicDrawUsage); grp.add(fish);
-  const fp = Array.from({ length: nF }, () => new T.Vector3()), fd = new Float32Array(nF), fq = new T.Quaternion(), fm = new T.Matrix4(), fs = new T.Vector3(), tp = new T.Vector3(), up = new T.Vector3(0, 1, 0), lk = new T.Matrix4();
+  /* ---- Modelle (Blender, tools/tiefe/bau.py): Fische und Bewuchs, einmal laden ---- */
+  const GEO = {}; let loaded = null;
+  const load = () => loaded || (loaded = new Promise(res => new GLTFLoader().load('models/tiefe/tiefe.glb', g => { g.scene.traverse(o => { if (o.isMesh) { const ge = o.geometry.clone(); if (!/^fisch/.test(o.name)) ge.rotateX(-Math.PI / 2); GEO[o.name] = ge } }); res(GEO) }, null, () => res(GEO))));
+  const FT = { value: 0 };   /* Zeit für den Schwanzschlag */
+  const bodyMat = (o = {}) => { const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: o.r ?? .6, metalness: o.m ?? 0, side: o.side || T.FrontSide });
+    m.onBeforeCompile = sh => { sh.uniforms.sT = U.sT; sh.uniforms.sA = U.sA; sh.uniforms.sC = U.sC; sh.uniforms.ft = FT;
+      if (o.fish) sh.vertexShader = 'uniform float ft;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+  { float ph = instanceMatrix[3].x * .7 + instanceMatrix[3].z * .5; float tw = 1.0 - smoothstep(-.9, .75, position.z);   /* Schwanzschlag: Körper schlängelt sich, am Schwanz am stärksten */
+    transformed.x += sin(ft * 9.0 + ph - position.z * 4.5) * .16 * tw * tw; }`);
+      if (o.glow) sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  totalEmissiveRadiance += vec3(1.0, .42, .08) * smoothstep(.3, .85, vColor.r - vColor.b * 1.4) * ${o.glow.toFixed(2)};`) };
+    m.customProgramCacheKey = () => 'tf' + (o.fish ? 'f' : '') + (o.glow ? 'g' : ''); return m };
 
-  /* ---- Bewuchs am Wegrand: je Welt eigene Formen ---- */
-  const FORM = {
-    spire: () => { const g = new T.ConeGeometry(.5, 1, 5); g.translate(0, .5, 0); return g },
-    reed: () => { const g = new T.CylinderGeometry(.06, .16, 1, 4); g.translate(0, .5, 0); return g },
-    tube: () => { const g = new T.CylinderGeometry(.32, .5, 1, 7, 1, true); g.translate(0, .5, 0); return g },
-    dome: () => { const g = new T.SphereGeometry(1, 8, 5, 0, 6.283, 0, 1.45); g.scale(1.2, .7, 1.2); return g },
-    shard: () => { const g = new T.OctahedronGeometry(.5, 0); g.scale(.7, 1.6, .7); g.translate(0, .8, 0); return g },
-    plate: () => { const g = new T.CylinderGeometry(1, .9, .12, 10); g.translate(0, .06, 0); return g },
-    fan: () => { const g = new T.CircleGeometry(.9, 9, 0, 3.3); g.translate(0, .1, 0); g.rotateZ(1.2); return g }
+  /* ---- Fischschwärme: je Welt zwei bis drei Arten, kleine Körper, Schwanzschlag im Shader, weichen Zotik aus ---- */
+  const SCH = {
+    37: [['fisch_scheibe', 1, 1, 1], ['fisch_rund', 1, 1, 1], ['fisch_schlank', 1, .95, .8]],
+    38: [['fisch_schlank', .6, .85, 1.3], ['fisch_scheibe', .55, .75, 1.5], ['fisch_schlank', 1.2, 1, 1.4]],
+    39: [['fisch_rund', 1.2, .4, .3], ['fisch_schlank', .5, .42, .5], ['fisch_scheibe', 1.4, .8, .3]],
+    40: [['fisch_schlank', 1.1, 1, 1.5], ['fisch_scheibe', 1.3, 1.2, 1.7], ['fisch_rund', .9, .9, 1.6]],
+    23: [['fisch_rund', 1, 1, 1], ['fisch_scheibe', 1, .5, .7], ['fisch_schlank', 1, 1, 1]]
   };
-  const PRE = {   /* tall, low: Form, Farbe A/B, Höhe von/bis, Glanz */
-    37: { tall: ['reed', 0x4a9a5a, 0xc8c060, 1.6, 4.6, 0, 0], low: ['dome', 0xf0c8a0, 0xe89aa0, .6, 1.5, 0, 0], dens: [.5, .3] },
-    38: { tall: ['tube', 0x5a7ae8, 0x9a6ae0, 1.2, 3.6, 0, 0], low: ['fan', 0xe8f4ff, 0xb8d0ff, .8, 1.8, 0, 0], dens: [.4, .35] },
-    39: { tall: ['spire', 0x2a1e1c, 0x4a2a22, 2.2, 6, 0, 0], low: ['dome', 0xff7a22, 0xffc040, .35, .9, 0xff6010, 1.4], dens: [.4, .28] },
-    40: { tall: ['shard', 0xc8c0f0, 0x9a80e0, 1.4, 4.2, 0, .8], low: ['plate', 0xe8e8ff, 0xb8a8f0, .7, 1.6, 0, .9], dens: [.38, .3] },
-    23: { tall: ['tube', 0xff7a7a, 0xffa050, 1.0, 3.2, 0, 0], low: ['dome', 0xf0a0c8, 0xf8d8e8, .5, 1.3, 0, 0], dens: [.5, .35] }
+  const per = touch ? 12 : 16, nSch = 3, nF = nSch * per; let schools = [];
+  const fp = Array.from({ length: nF }, () => new T.Vector3()), fd = new Float32Array(nF), fsz = new Float32Array(nF).map(() => .2 + Math.random() * .13), fyaw = new Float32Array(nF);
+  const eu = new T.Euler(), fq = new T.Quaternion(), fm = new T.Matrix4(), fs = new T.Vector3(), tp = new T.Vector3(), up = new T.Vector3(0, 1, 0);
+  function mkFish() {
+    for (const m of schools) { grp.remove(m); m.dispose() } schools = []; const P = SCH[cfg.n]; if (!P) return;
+    P.forEach((sp, k) => { const g = GEO[sp[0]]; if (!g) return; const m = new T.InstancedMesh(g, bodyMat({ fish: 1, r: .45 }), per); m.frustumCulled = false; m.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      for (let i = 0; i < per; i++) m.setColorAt(i, new T.Color(sp[1], sp[2], sp[3]).multiplyScalar(.85 + Math.random() * .3)); grp.add(m); schools.push(m) })
+  }
+
+  /* ---- Bewuchs am Wegrand: je Welt eigene Formen (Blender-Modelle) ---- */
+  const PRE = {   /* tall/low: Modellname, Größe von/bis, Tönung A/B */
+    37: { tall: ['schilf', .9, 1.5, [1, 1, 1], [1.1, 1, .8]], low: ['muschel', .6, 1.3, [1, 1, 1], [1, .85, .8]], dens: [.5, .3] },
+    38: { tall: ['roehren', .8, 1.5, [1, 1, 1], [1.1, .9, 1.2]], low: ['faecher', .8, 1.5, [1, 1, 1], [.85, .95, 1.2]], dens: [.4, .35] },
+    39: { tall: ['schlot', .6, 1.3, [1, 1, 1], [1.1, .9, .8]], low: ['lavastein', .5, 1.2, [1, 1, 1], [1, 1, 1]], dens: [.36, .3], glow: 1.4 },
+    40: { tall: ['kristall', .9, 1.7, [.9, .95, 1.2], [1.2, 1, 1.4]], low: ['muschel', .7, 1.4, [.8, .85, 1.3], [1, .9, 1.4]], dens: [.4, .3], metal: .55 },
+    23: { tall: ['geweih', 1.0, 1.8, [1, 1, 1], [1, .85, .85]], low: ['hirnkoralle', .7, 1.5, [1, 1, 1], [1.1, .9, .9]], dens: [.5, .35] }
   };
   const DR = 38, DC = 6.5, DN = Math.ceil(DR * 2 / DC) | 0; let tall = null, low = null;
   function mkDecor() {
-    for (const o of [tall, low]) if (o) { grp.remove(o); o.geometry.dispose(); o.material.dispose(); o.dispose() }
-    const P = PRE[cfg.n]; if (!P) { tall = low = null; return }
-    const mat = (s, em) => new T.MeshStandardMaterial({ color: 0xffffff, roughness: s[6] ? .25 : .62, metalness: s[6] || 0, flatShading: true, side: T.DoubleSide, emissive: s[5] ? new T.Color(s[5]) : new T.Color(0), emissiveIntensity: em || 0 });
-    tall = new T.InstancedMesh(FORM[P.tall[0]](), mat(P.tall, P.tall[5] ? 1 : 0), DN * DN); low = new T.InstancedMesh(FORM[P.low[0]](), mat(P.low, P.low[5] ? P.low[6] : 0), DN * DN);
-    for (const o of [tall, low]) { o.frustumCulled = false; o.castShadow = false; grp.add(o) }
+    for (const o of [tall, low]) if (o) { grp.remove(o); o.dispose() } tall = low = null;
+    const P = PRE[cfg.n]; if (!P || !GEO[P.tall[0]] || !GEO[P.low[0]]) return;
+    const gl = P.glow, mt = P.metal || 0;
+    tall = new T.InstancedMesh(GEO[P.tall[0]], bodyMat({ r: mt ? .25 : .6, m: mt, glow: gl && P.tall[0] === 'schlot' ? gl : 0, side: T.DoubleSide }), DN * DN);
+    low = new T.InstancedMesh(GEO[P.low[0]], bodyMat({ r: mt ? .3 : .6, m: mt * .6, glow: gl ? gl : 0, side: T.DoubleSide }), DN * DN);
+    for (const o of [tall, low]) { o.frustumCulled = false; grp.add(o) }
     cell = [1e9, 1e9];
   }
   const dq = new T.Quaternion(), dp = new T.Vector3(), ds = new T.Vector3(), dm = new T.Matrix4(), cc = new T.Color();
   function fill(pl, hgt) {
-    const P = PRE[cfg.n]; if (!P) return; const ci = Math.floor(pl.x / DC), ck = Math.floor(pl.z / DC), half = DN / 2 | 0;
-    const ta = new T.Color(P.tall[1]), tb = new T.Color(P.tall[2]), la = new T.Color(P.low[1]), lb = new T.Color(P.low[2]);
+    const P = PRE[cfg.n]; if (!P || !tall) return; const ci = Math.floor(pl.x / DC), ck = Math.floor(pl.z / DC), half = DN / 2 | 0;
+    const ta = new T.Color(...P.tall[3]), tb = new T.Color(...P.tall[4]), la = new T.Color(...P.low[3]), lb = new T.Color(...P.low[4]);
     for (let dx = -half; dx < half; dx++) for (let dz = -half; dz < half; dz++) {
       const cx = ci + dx, cz = ck + dz, slot = (((cx % DN) + DN) % DN) * DN + (((cz % DN) + DN) % DN), r1 = h2(cx, cz, 1), r2 = h2(cx, cz, 2), r3 = h2(cx, cz, 3), r4 = h2(cx, cz, 4), r5 = h2(cx, cz, 5);
       const x = (cx + r1) * DC, z = (cz + r2) * DC, d = Math.hypot(x - pl.x, z - pl.z), fade = d > DR * .6 ? Math.max(0, 1 - (d - DR * .6) / (DR * .4)) : (d < 3.5 ? d / 3.5 : 1), y = hgt(x, z);
       const okT = r3 < P.dens[0] && fade > 0, okL = !okT && r4 < P.dens[1] && fade > 0;
       dq.setFromAxisAngle(up, r5 * 6.283);
-      dp.set(x, y - .05, z); const hT = (P.tall[3] + r4 * (P.tall[4] - P.tall[3])) * fade; ds.set((.8 + r2 * .7) * (okT ? 1 : 0), okT ? hT : 0, (.8 + r1 * .7) * (okT ? 1 : 0)); dm.compose(dp, dq, ds); tall.setMatrixAt(slot, dm); tall.setColorAt(slot, cc.copy(ta).lerp(tb, r5));
-      const x2 = x + (r3 - .5) * 3, z2 = z + (r4 - .5) * 3, s = (P.low[3] + r5 * (P.low[4] - P.low[3])) * fade * (okL ? 1 : 0); dp.set(x2, hgt(x2, z2) - .04, z2); ds.setScalar(s); dm.compose(dp, dq, ds); low.setMatrixAt(slot, dm); low.setColorAt(slot, cc.copy(la).lerp(lb, r3));
+      const sT = (P.tall[1] + r4 * (P.tall[2] - P.tall[1])) * fade * (okT ? 1 : 0); dp.set(x, y - .05, z); ds.set(sT * (.85 + r2 * .3), sT * (.9 + r1 * .3), sT * (.85 + r1 * .3)); dm.compose(dp, dq, ds); tall.setMatrixAt(slot, dm); tall.setColorAt(slot, cc.copy(ta).lerp(tb, r5));
+      const x2 = x + (r3 - .5) * 3, z2 = z + (r4 - .5) * 3, sL = (P.low[1] + r5 * (P.low[2] - P.low[1])) * fade * (okL ? 1 : 0); dp.set(x2, hgt(x2, z2) - .04, z2); ds.setScalar(sL); dm.compose(dp, dq, ds); low.setMatrixAt(slot, dm); low.setColorAt(slot, cc.copy(la).lerp(lb, r3));
     }
     for (const o of [tall, low]) { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true }
   }
@@ -108,8 +126,8 @@ export function createTiefe(scene, touch) {
     set(n, a) {
       act = n > 0; grp.visible = act; U.sA.value = act ? 1 : 0; if (!act) { cfg = null; return }
       cfg = { n }; if (a) { const h = a.hor || [.3, .5, .6], u = a.aur || h; U.sC.value.setRGB(Math.min(1, .35 + u[0] * 1.3), Math.min(1, .55 + u[1] * 1.1), Math.min(1, .7 + u[2] * 1.0)); sm.uniforms.col.value.copy(U.sC.value).multiplyScalar(.9);
-        const fc = [new T.Color(1, .55, .22), rgb(u, 1.5).lerp(new T.Color(.2, .6, 1), .5), new T.Color(1, .85, .3)]; for (let i = 0; i < nF; i++) fish.setColorAt(i, fc[(i / per) | 0].clone().multiplyScalar(.75 + h2(i, 1, 2) * .4)); fish.instanceColor.needsUpdate = true }
-      mkDecor(); scanT = -9
+      }
+      load().then(() => { if (cfg && cfg.n === n) { mkFish(); mkDecor(); scanT = -9 } }); return
     },
     update(dt, pl, hgt, camera) {
       if (!act) return; tm += dt; U.sT.value = tm; PT.value = tm; PC.value.set(pl.x, pl.y + 3, pl.z);
@@ -117,13 +135,16 @@ export function createTiefe(scene, touch) {
       for (let j = 0; j < nS; j++) { const m = shafts[j], a = j / nS * 6.283 + Math.floor(pl.x / 40) * .7, r = 7 + h2(j, 3, 9) * 22, x = pl.x + Math.sin(a) * r, z = pl.z + Math.cos(a) * r; m.position.set(x, hgt(x, z) - .5, z); m.rotation.z = .16; m.rotation.y = a; m.scale.set(.6 + h2(j, 1, 4) * .9, 1, .6 + h2(j, 1, 4) * .9) }
       let fx = pl.x - camera.position.x, fz = pl.z - camera.position.z; const fl = Math.hypot(fx, fz) || 1; fx /= fl; fz /= fl;   /* Schwärme bleiben vor der Kamera im Bild */
       for (let s = 0; s < nSch; s++) { const a = s * 2.1 + tm * (.1 + s * .02), r = 4.5 + s * 2.2, cx = pl.x + fx * (9 + s * 3) + Math.cos(a) * r, cz = pl.z + fz * (9 + s * 3) + Math.sin(a * 1.3) * r, cy = Math.max(hgt(cx, cz), pl.y - 2) + 2.2 + Math.sin(tm * .3 + s) * 1.3;
-        for (let k = 0; k < per; k++) { const i = s * per + k, p = fp[i], ph = i * 2.1;
+        const sm2 = schools[s]; for (let k = 0; k < per; k++) { const i = s * per + k, p = fp[i], ph = i * 2.1;
           tp.set(cx + Math.sin(tm * .9 + ph) * 2.8 + Math.cos(tm * .4 + k) * 1.6, cy + Math.sin(tm * 1.1 + ph * 1.3) * 1.0, cz + Math.cos(tm * .8 + ph) * 2.8);
           const dx = tp.x - pl.x, dz = tp.z - pl.z, dy = tp.y - (pl.y + 1), dd = Math.hypot(dx, dy, dz), tgt = dd < 4.2 ? (4.2 - dd) * 1.1 : 0; fd[i] += (tgt - fd[i]) * Math.min(1, dt * 5);
           if (fd[i] > .01 && dd > .01) tp.addScaledVector(fs.set(dx, dy * .5, dz).normalize(), fd[i]);
-          const mx = tp.x - p.x, mz = tp.z - p.z, my = tp.y - p.y; if (p.lengthSq() === 0) p.copy(tp); const yaw = Math.atan2(mx, mz) + Math.sin(tm * 9 + ph) * .12;
-          p.lerp(tp, Math.min(1, dt * 3.2)); fq.setFromAxisAngle(up, (Math.hypot(mx, mz) > .004 ? yaw : (fp[i].userData || 0))); fs.set(1, 1, 1 + Math.sin(tm * 9 + ph) * .06); fm.compose(p, fq, fs); fish.setMatrixAt(i, fm) } }
-      fish.instanceMatrix.needsUpdate = true;
+          if (p.lengthSq() === 0) p.copy(tp); const ox = p.x, oy = p.y, oz = p.z; p.lerp(tp, Math.min(1, dt * 2.6));
+          const vx = p.x - ox, vz = p.z - oz, vy = p.y - oy, sp = Math.hypot(vx, vz);   /* Schwarm schaut in Bewegungsrichtung */
+          if (sp > .0015) { let da = Math.atan2(vx, vz) - fyaw[i]; da = Math.atan2(Math.sin(da), Math.cos(da)); fyaw[i] += da * Math.min(1, dt * 6) }
+          if (!sm2) continue; fq.setFromEuler(eu.set(-Math.atan2(vy, Math.max(.001, sp)) * .6, fyaw[i], 0, 'YXZ')); fs.setScalar(fsz[i]); fm.compose(p, fq, fs); sm2.setMatrixAt(k, fm) }
+        if (sm2) sm2.instanceMatrix.needsUpdate = true }
+      FT.value = tm;
       const ci = Math.floor(pl.x / DC), ck = Math.floor(pl.z / DC); if (tall && (ci !== cell[0] || ck !== cell[1])) { cell = [ci, ck]; fill(pl, hgt) }
     }
   };
