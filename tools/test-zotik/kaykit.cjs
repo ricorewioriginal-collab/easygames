@@ -1,4 +1,4 @@
-// KayKit-Figuren (CC0): Skelett-Gegner laden, bewegen sich mit Skelett-Animationen, sterben mit Animation; Abenteurer-NPCs; Dungeon-Requisiten.
+// Figuren: Skelett-Gegner (vg_skelett, vg_magier) laden, bewegen sich mit Skelett-Animationen, sterben mit Animation; Abenteurer-NPCs; Dungeon-Requisiten.
 //   node tools/test-zotik/kaykit.cjs [bild]  – mit „bild“ Fotos nach /tmp/zotik-test/kk-*.jpg
 const { chromium, ARGS, open, intro } = require('./lib.cjs');
 const BILD = process.argv[2] === 'bild', fs = require('fs');
@@ -11,10 +11,12 @@ const BILD = process.argv[2] === 'bild', fs = require('fs');
   await p.waitForFunction(() => __L.every(e => e.m.kk.ready), null, { timeout: 90000 }).catch(() => { });
   ok('Skelette geladen', await p.evaluate(() => __L.every(e => e.m.kk.ready)), await p.evaluate(() => __L.map(e => e.d.name + ':' + e.m.kk.ready).join(', ')));
   ok('Größe gesetzt', await p.evaluate(() => __L.every(e => { const s = e.m.root.children[0].scale.x; return s > .05 && s < 5; })));
-  const r0 = await p.evaluate(() => { const b = __L[0].m.kk.bones['upperlegl']; return b.quaternion.toArray().join(); });
+  const r0 = await p.evaluate(() => { const B = __L[0].m.kk.bones; window.__bein = B.upperlegl || B[Object.keys(B).find(n => /upperleg.*l$/i.test(n))]; return window.__bein ? window.__bein.quaternion.toArray().join() : Object.keys(B).join(); });
   await p.evaluate(() => { for (const e of __L) { e.st = 'chase'; } __zotik.step(1 / 30, 20); });
-  ok('Animation läuft', await p.evaluate(r0 => __L[0].m.kk.bones['upperlegl'].quaternion.toArray().join() !== r0 && __L[0].m.kk.cur !== '', r0), await p.evaluate(() => __L.map(e => e.m.kk.cur).join(', ')));
+  ok('Animation läuft', await p.evaluate(r0 => !!window.__bein && window.__bein.quaternion.toArray().join() !== r0 && __L[0].m.kk.cur !== '', r0), await p.evaluate(() => __L.map(e => e.m.kk.cur).join(', ')));
   await p.evaluate(() => { for (const e of __L) { e.st = 'rec'; e.rt = 999; } __zotik.step(1 / 30, 10); }); await shot('skelette');
+  const hieb = await p.evaluate(() => { const Z = __zotik; return __L.filter(e => e.d.name !== 'Skelettmagier').map(e => { e.st = 'wind'; e.atk = { type: 'bite', t: 0, dur: .7, r: .1, tx: 0, tz: 0 }; Z.step(1 / 30, 6); const c = e.m.kk.cur, t = e.m.kk.act.Attack.time; e.st = 'rec'; e.rt = 999; e.atk = null; e.tel.visible = false; Z.step(1 / 30, 45); return c + ' ' + t.toFixed(2) + ' ' + e.m.kk.cur; }); });
+  ok('Nahkampf holt mit dem Arm aus', hieb.every(h => /^Attack 0\.\d+ Idle_A$/.test(h) && !/ 0\.00 /.test(h)), hieb.join(', '));
   await p.evaluate(() => { const Z = __zotik, e = __L[0]; e.hp = 1; Z.hurtE ? Z.hurtE(e, 50, 0, 0) : (e.dead = true); Z.step(1 / 30, 12); });
   ok('Sterbe-Animation', await p.evaluate(() => __L[0].dead && __L[0].m.kk.cur === 'Death_A' && __L[0].m.root.visible), await p.evaluate(() => __L[0].dead + ' ' + __L[0].m.kk.cur));
   await p.evaluate(() => __zotik.step(1 / 30, 80));

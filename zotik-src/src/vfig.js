@@ -45,7 +45,9 @@ export function createVFig({ T, G, TOUCH }) {
     P.vf = dt => {
       if (V) return step(P, V, dt);
       if (busy || !P.ready || !P.mixer) return; busy = true;
-      load(name).then(g => { V = init(P, g, o); }).catch(e => { console.warn('[Zotik] Gefährte', name, e && e.message); P.vf = null; });
+      /* Gerüstfigur beim Laden kurz verbergen, damit keine fremde Gestalt aufblitzt; lädt das Modell länger, steht sie als Ersatz da */
+      const src = P.root.children.find(c => { let k = false; c.traverse(m => { k = k || !!m.isSkinnedMesh; }); return k; }), auf = () => { if (src) src.visible = true; }, uhr = setTimeout(auf, 2500); if (src) src.visible = false;
+      load(name).then(g => { V = init(P, g, o); }).catch(e => { console.warn('[Zotik] Gefährte', name, e && e.message); P.vf = null; }).finally(() => { clearTimeout(uhr); auf(); });
     };
     return P;
   }

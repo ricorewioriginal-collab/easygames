@@ -10,9 +10,9 @@ import { makeLand } from './mwland.js';
 import { createMwFoes } from './mwfoes.js';
 import { LOOK } from './mwlook.js';
 for (const w of WORLDS) { const q = LOOK[w.id]; if (q) { const a = w.atm; Object.assign(w, q.w); w.atm = Object.assign({}, a, q.w.atm); } }
-export const MW_FIRST = 21, MW_LAST = 36, MW = WORLDS;
+export const MW_FIRST = 21, MW_LAST = 40, MW = WORLDS;
 const CX = 0; let CZ = -36, R = 58; const PATHX = z => Math.sin(z * .08) * 5;
-const GTEX = { spiegel: 'forest', dschungel: 'forest', notredame: 'cobble', theben: 'sand', meer: 'sand', mauer: 'grass', camelot: 'grass', nimmerland: 'grass', wunderland: 'grass', pinocchio: 'grass', aladdin: 'sand', kurbelhafen: 'grass', ricorewi: 'grass', gulliver: 'grass', robinhood: 'forest', sleepyhollow: 'grass' };
+const GTEX = { spiegel: 'forest', dschungel: 'forest', notredame: 'cobble', theben: 'sand', meer: 'sand', mauer: 'grass', camelot: 'grass', nimmerland: 'grass', wunderland: 'grass', pinocchio: 'grass', aladdin: 'sand', kurbelhafen: 'grass', ricorewi: 'grass', gulliver: 'grass', robinhood: 'forest', sleepyhollow: 'grass', qamra: 'sand', archiv: 'sand', siedegrund: 'cobble', spiegelmeer: 'sand' };
 const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const hex = n => '#' + n.toString(16).padStart(6, '0');
 
@@ -25,7 +25,7 @@ export function createMaerchen(C) {
   const st = id => { const S = C.S(); S.mw = S.mw || {}; let s = S.mw[id]; const w = WORLDS.find(q => q.id === id);
     if (!s || s.v !== 2) s = S.mw[id] = { v: 2, m: s && s.done ? w.ms.length : 0, st: 0, c: 0, got: {}, done: s && s.done ? 1 : 0, seen: 0 };
     return s; };
-  const seals = () => WORLDS.filter(w => st(w.id).done).length;
+  const MAER = WORLDS.filter(w => !w.tiefe), seals = () => MAER.filter(w => st(w.id).done).length;
   const unlocked = w => { const s = st(w.id); return s.done || s.m > 0 || s.seen || C.chDone(w.link); };
   const open = n => { const w = W(n); return !!w && !C.MP().on && unlocked(w); };
   let cur = null, title = null; const LK = () => cur && LOOK[cur.w.id] || {};
@@ -542,12 +542,14 @@ export function createMaerchen(C) {
   /* ---------- Aufträge ---------- */
   const mis = () => { if (!cur) return null; const s = st(cur.w.id); return s.done || s.m >= cur.w.ms.length ? null : cur.w.ms[s.m]; };
   const who = id => (cur.w.npcs.find(d => d.id === id) || {}).name || id;
+  const DAT = { 'Bäcker': 'dem Bäcker', 'Feldherr': 'dem Feldherrn', 'Hofbeamter': 'dem Hofbeamten', 'Kampfgefährte': 'dem Kampfgefährten', 'Pferdehändler': 'dem Pferdehändler', 'Pariser Bürgerin': 'der Pariser Bürgerin', 'Kleiner Bruder': 'dem Kleinen Bruder', 'Grauer Bruder': 'dem Grauen Bruder', 'Großmutter': 'der Großmutter', 'Ältere Schwester': 'der Älteren Schwester', 'Älteste Schwester': 'der Ältesten Schwester' };
+  const dat = n => DAT[n] || n.replace(/^Der /, 'dem ').replace(/^Die /, 'der ');
   function mark(id) { const m = mis(), s = cur && st(cur.w.id); return !!m && m.g === id && s.st === 0; }
   function objText() {
     if (!cur) return ''; const w = cur.w, s = st(w.id), m = mis();
     if (s.done) return 'Welt versiegelt ✅ – mit der Nautilux geht es weiter.';
     if (!m) return 'Versiegle das Schlüsselloch am Wahrzeichen.';
-    if (s.st === 0) return 'Sprich mit ' + who(m.g) + ' ❗';
+    if (s.st === 0) return 'Sprich mit ' + dat(who(m.g)) + ' ❗';
     if (m.t === 'collect') return m.n + ': ' + Object.keys(s.got).length + ' / ' + m.pts.length + ' ' + m.item + '.';
     if (m.t === 'ring') return m.n + ': ' + Object.keys(s.got).length + ' / ' + m.pts.length + ' – ' + m.pts.filter((q, i) => !s.got[i]).map(q => q[2]).join(', ') + '.';
     if (m.t === 'defeat') return m.n + ': ' + s.c + ' / ' + m.cnt + ' besiegt' + (m.waves ? ' (Runde ' + (cur.wave + 1) + '/' + m.waves.length + ')' : '') + '.';
@@ -648,8 +650,8 @@ export function createMaerchen(C) {
       C.say([['Erzähler', 'Ein Lichtstrahl schießt aus Zotiks Klinge in das Schlüsselloch. Mit einem Klang wie von tausend Glocken schließt es sich.'], ['Zotik', 'Versiegelt. Das Herz dieser Welt ist sicher – kein Riss kommt hier mehr durch.']].concat(w.outro), () => {
         const S = C.S(), s2 = st(w.id); s2.done = 1; S.shards += 300; S.potions += 2; S.items.phoenix = (S.items.phoenix || 0) + 1; C.gainXp(250 + S.lvl * 20); C.sfx('level');
         if (BR[w.id]) C.say(BR[w.id].back);
-        const k = seals(); C.banner('Welt versiegelt', w.em + ' ' + w.name + ' · Siegel ' + k + '/' + WORLDS.length); C.toast('💎 +300 · 🧪 +2 · 🔥 Phönix-Trank');
-        if (k >= WORLDS.length && !S.fl.mwAll) { S.fl.mwAll = 1; C.giveGear('w_maer'); C.say([['Erzähler', 'Alle sieben Märchenwelten sind versiegelt. Aus den Siegeln formt sich eine Klinge, in der jede Geschichte weiterklingt.'], ['Zotik', 'Die Erzählerklinge … Danke, ihr alle.']]); }
+        const k = seals(); C.banner('Welt versiegelt', w.em + ' ' + w.name + (w.tiefe ? ' · Tiefenperle' : ' · Siegel ' + k + '/' + MAER.length)); C.toast('💎 +300 · 🧪 +2 · 🔥 Phönix-Trank');
+        if (w.tiefe) { S.fl['tiefenperle_' + w.id] = 1; C.toast('🫧 Tiefenperle'); } if (k >= MAER.length && !S.fl.mwAll) { S.fl.mwAll = 1; C.giveGear('w_maer'); C.say([['Erzähler', 'Alle sieben Märchenwelten sind versiegelt. Aus den Siegeln formt sich eine Klinge, in der jede Geschichte weiterklingt.'], ['Zotik', 'Die Erzählerklinge … Danke, ihr alle.']]); }
         mat.color.setHex(0x8a8a9a); mat.emissive.setHex(0x2a2a3a); refresh(); if (C.onSeal) C.onSeal(w); C.saveGame(true); });
     } });
   }
