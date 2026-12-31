@@ -1248,12 +1248,13 @@ function hurtE(e,dmg,kx,kz,crit,el){if(e.dead)return;if(tbOk(e)&&tbGo(e,'p'))ret
   e.hp-=dmg;e.flash=.14;e.barT=4;e.hitT=time;
   if(e.ay>0&&(e.jg||0)<4){e.jg=(e.jg||0)+1;e.avy=Math.max(e.avy,5.2)}   /* Luftkombo: Treffer halten den Gegner oben */
   dnum(e.x,e.m.root.position.y+1.8*e.d.sc,e.z,Math.round(dmg)+(wk?' '+EL[el][0]:''),cls);sfx(crit?'crit':'hit');emit(e.x,e.m.root.position.y+1,e.z,crit?0xffe08a:wk?0xffb060:0xffffff,crit||wk?18:8,4,.5,.5,6);FXH.impact(e.x-(kx||0)*e.rad*.8,e.m.root.position.y+1*e.d.sc,e.z-(kz||0)*e.rad*.8,crit?0xffe08a:wk?0xffb060:0xfff4e0,crit||wk);
-  if(!MP.on)hitStop=Math.max(hitStop,pl.atk>=0&&pl.combo>=2?.1:crit||wk?.075:.045);{const fin=pl.atk>=0&&pl.combo>=2;WX.hit(fin?1:crit||wk?.8:.4,fin||crit||wk)}if(pl.atk>=0&&pl.combo>=2)camShake=Math.max(camShake,.16);if(crit||wk)camShake=Math.max(camShake,.2);comboHit();
+  if(!MP.on)hitStop=Math.max(hitStop,pl.atk>=0&&pl.combo>=2?.1:crit||wk?.075:.045);{const fin=pl.atk>=0&&pl.combo>=2;WX.hit(fin?1:crit||wk?.8:.4,false);hitFx(e,fin,crit||wk)}if(pl.atk>=0&&pl.combo>=2)camShake=Math.max(camShake,.16);if(crit||wk)camShake=Math.max(camShake,.2);comboHit();
   if(!e.boss){e.kx+=kx*(e.d.ranged?3:5);e.kz+=kz*(e.d.ranged?3:5);if(e.st==='wind'&&dmg>atkV()*1.2){e.st='rec';e.rt=.5;e.atk=null;e.tel.visible=false}}
   if(e.st==='idle')e.st='chase';
   if(e.hp<=0){killE(e);return}
   if(el)XT.reaction(e,el,dmg);
   if(!(e.brk>0)){e.bg=(e.bg||0)+dmg/e.max*100*(wk?1.8:1)*(crit?1.4:1)*(e.boss?1.6:1.1);if(e.bg>=100)enterBreak(e)}}
+function hitFx(e,fin,big){const x=e.x,z=e.z,y=e.m.root.position.y+1*(e.d.sc||1),c=big?0xffe08a:0xfff4e0;emit(x,y,z,0xffffff,fin?26:big?16:8,fin?9:6,.35,.6,3);if(big||fin){fxRing(x,z,c,fin?3.4:2.2,fin?.45:.3);MFX.circle(x,hgt(x,z),z,c,fin?2.2:1.4,.35)}if(fin)setTimeout(()=>{if(!e.dead)FXH.impact(x,y+.2,z,0xffffff,true)},60)}
 function killE(e,remote){LF().kill(e);if(e.rw)ruinKill(e);e.dead=true;e.dt=0;e.tel.visible=false;e.atk=null;sfx('die');if(!e.sea&&!X.sea&&mode==='play'&&phyBurst.f!==frameNo()){phyBurst.f=frameNo();const dx=e.x-pl.x,dz=e.z-pl.z,d=Math.hypot(dx,dz)||1,sc=Math.min(2.2,e.d.sc||1);phyBurst(e.x,e.m.root.position.y||hgt(e.x,e.z),e.z,dx/d,dz/d,false,e.d.col||(e.k==='rift'?0xa070ff:0x9ab0ff),Math.round((TOUCH?4:7)*(e.boss?1.8:1)),sc)}   /* Gegner zerfällt in echte Brocken, die vom Schlag wegfliegen – nicht im Runden-/Seekampf, höchstens ein Zerfall je Bild */FXH.soul(e.x,e.m.root.position.y+1.2*e.d.sc,e.z,e.d.col||0xbfd8ff);emit(e.x,e.m.root.position.y+1,e.z,e.d.col||(e.k==='rift'?0xa070ff:0x9ab0ff),30,6,.9,.8,4);
   gainXp(Math.round((e.xp?e.xp*Math.max(.2,Math.min(1.3,1-(S.lvl-e.lv)*.12)):e.d.xp)*XT.rew()*XO.ev('xp',e)));extKill(e,remote);if(!remote){XT.kill(e);XO.kill(e)}drop(e.x,e.z,'shard',Math.round((e.d.sh[0]+(Math.random()*(e.d.sh[1]-e.d.sh[0]+1)|0))*XO.ev('sh')));if(Math.random()<(e.boss?1:.12))drop(e.x,e.z,'potion',e.boss?2:1);if(!e.sea&&!X.sea){drop(e.x,e.z,'hp',e.boss?8:S.hp<maxHp()?2:1);drop(e.x,e.z,'mp',e.boss?6:1)}   /* Lebens- und Magiekugeln wie im Vorbild (je Kugel 3 % Leben bzw. 2 MP) */
   if(remote){if(e.boss)$('boss').hidden=true;return}
@@ -1648,7 +1649,7 @@ $('mResume').onclick=()=>toggleMenu(false);$('saveBtn').onclick=()=>saveGame();
 {const R=createRadio({ducking:()=>dlg.on||document.body.classList.contains('cut'),muteMusic:m=>{if(musGain&&m&&musGain.gain.value)musGain.gain.value=0;if(musGain&&!m&&mode!=='pix')musGain.gain.value=.2},getVolOk:()=>{try{const a=new Audio();a.volume=.5;return a.volume===.5}catch(e){return false}}});window.ZotikRadio=R;$('mRadio').onclick=()=>{initAudio();R.open()}}
 $('mGfx').onclick=()=>{const k=Object.keys(PROFILES);GFX=k[(k.indexOf(GFX)+1)%k.length];saveProfile(GFX);$('mGfx').textContent='🖼️ Grafik: '+PROFILES[GFX].name;setQ(qLv);qBad=qGood=0};$('mGfx').textContent='🖼️ Grafik: '+PROFILES[GFX].name;
 function cycleCombat(){const k=Object.keys(COMBATS);setCombat(k[(k.indexOf(combatMode())+1)%k.length]);sfx('ui');if(X.deck)X.deck.dirty=true;toast('⚔️ Kampfsystem: '+({auto:'Auto – Welten in Echtzeit, Weltkarte und Meer rundenbasiert',real:'Echtzeit im ganzen Spiel',turn:'Rundenbasiert im ganzen Spiel'})[combatMode()]);return COMBATS[combatMode()]}
-$('mCombat').onclick=cycleCombat;$('mSound').onclick=()=>{sndOn=!sndOn;if(master)master.gain.value=sndOn?.85:0;$('mSound').textContent=sndOn?'🔊 Ton an':'🔇 Ton aus';initAudio()};
+$('mCombat').onclick=cycleCombat;$('mCalm').onclick=()=>{WX.setCalm(!WX.calm);$('mCalm').textContent=WX.calm?'🌿 Wucht-Effekte: aus':'💥 Wucht-Effekte: an'};$('mCalm').textContent=WX.calm?'🌿 Wucht-Effekte: aus':'💥 Wucht-Effekte: an';$('mSound').onclick=()=>{sndOn=!sndOn;if(master)master.gain.value=sndOn?.85:0;$('mSound').textContent=sndOn?'🔊 Ton an':'🔇 Ton aus';initAudio()};
 
 /* ================= Spielschleife ================= */
 let time=0,curZone='',autoT=0;
@@ -1801,7 +1802,7 @@ function updateCamera(dt){
   const gh=hgt(_cp.x,_cp.z)+1.1;if(_cp.y<gh)_cp.y=gh;
   camPos.lerp(_cp,1-Math.exp(-16*dt));camera.position.copy(camPos);
   {const nr=mode==='play'&&!IN&&!naut.on&&!dlg.on?1:.2;if(camera.near!==nr){camera.near=nr;camera.updateProjectionMatrix()}}   /* Laternen und Schilder direkt vor der Linse verdecken nichts */
-  if(camShake>0){camShake=Math.max(0,camShake-dt*1.8);camera.position.x+=(Math.random()-.5)*camShake*.5;camera.position.y+=(Math.random()-.5)*camShake*.5}
+  if(camShake>0){camShake=Math.max(0,camShake-dt*1.8);if(!WX.calm){camera.position.x+=(Math.random()-.5)*camShake*.5;camera.position.y+=(Math.random()-.5)*camShake*.5}}
   camAir+=((naut.on&&nAir()?6:0)-camAir)*(1-Math.exp(-4*dt));camera.lookAt(camTarget.x,camTarget.y+camAir,camTarget.z);   /* Luftschiff sitzt im unteren Bilddrittel, der Blick nach vorn bleibt frei */
 }
 /* HUD */
