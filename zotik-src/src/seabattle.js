@@ -125,7 +125,12 @@ body.rbat #dOpts{max-height:34vh}}
 #rbh .rb-p .rb-c{flex:1 1 0;width:auto;min-width:0;padding:5px 6px}.rb-pt{flex:0 0 36px;height:36px}.rb-ci b{font-size:12px}.rb-ci .rr2 em{width:30px}
 body.rbat #dlg{top:max(8px,env(safe-area-inset-top));bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:250px;max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 body.rbat #dOpts{max-height:none}body.rbat #dOpts button{padding:7px 10px 7px 24px;font-size:14px}
-body.rbat #dName{font-size:17px}}`;
+body.rbat #dName{font-size:17px}}
+/* Befehlsmenü kompakt: zwei Spalten, im Querformat und Hochformat über den Karten, damit Gruppe und Figur sichtbar bleiben */
+@media (min-height:521px){body.rbat #dlg{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 150px);width:min(430px,calc(100vw - 16px));max-height:none}
+body.rbat #dOpts{display:grid;grid-template-columns:1fr 1fr;max-height:none;overflow:visible}body.rbat #dOpts button{padding:10px 8px 10px 22px;min-height:42px;font-size:14px;border-left:1px solid rgba(120,200,255,.18)}body.rbat #dOpts button:nth-child(odd){border-left:0}
+body.rbat #dText{min-height:0;padding:5px 10px;font-size:12px}body.rbat #dPort{width:44px;height:44px}}
+@media (orientation:portrait) and (max-width:700px){body.rbat #dlg{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 140px);right:max(8px,env(safe-area-inset-right))}}`;
   document.head.appendChild(st3);
   const st4 = document.createElement('style'); st4.textContent = `#rbh .rb-tl{display:none!important}#rbh .rb-p .rb-c.dn{opacity:.55}#rbh .rb-p .rb-c.dn::after{content:'✓';position:absolute;right:6px;top:2px;color:#7aff9a;font-weight:800}#rbh .rb-p .rb-c{position:relative}#rbh .rb-ord small{font:800 11px system-ui;letter-spacing:.08em;color:#ffd45a;margin-right:4px}#rbh .rb-ord b.dn{opacity:.35}
 #rbh .rb-p .rb-c.pnd{border-color:rgba(255,212,90,.7)}#rbh .rb-p .rb-c.on{box-shadow:0 0 0 2px #ffd45a,0 0 24px rgba(255,212,90,.7)}
@@ -279,9 +284,10 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       if (!B.boss) o.push({ t: B.sea ? '🏃 Davonsegeln' : '🏃 Flucht', fn: () => res({ k: 'flee' }) });
       o.forEach(x => { if (!x.d) { const r = DES.find(z => z[0].test(x.t)); if (r) x.d = r[1]; } }); showTI(null);
       /* Hauptliste: Angriff, Magie ▸, Fähigkeiten ▸, Wechsel, Taktik, Items, Abwehr, Auto, Flucht */
-      o.push({ t: '🎯 Takt: ' + TK[takt()], d: 'Takt-Ring wie in Aetherion: Taste oder Tippen, wenn sich der Ring schließt. Perfekt = mehr Schaden beim Angriff und weniger Schaden bei der Abwehr. Aus, Leicht, Normal, Streng.', fn: () => { cycleTakt(); again(); } });
-      if (C.cycleCombat) o.push({ t: '⚙️ Kampfsystem wechseln', d: 'Schnellaktion: stellt das Kampfsystem um (Auto, Echtzeit, Rundenbasiert). Gilt ab dem nächsten Kampf.', fn: () => { C.cycleCombat(); again(); } });
-      const by = re => o.find(x => re.test(x.t)), main = ['^⚔️', '✨ Magie', null, '🎯 Takt', 'Taktik', '🧪', '🔮', '🛡️', '⏩', '🏃', '⚙️ Kampfsystem'].map(r => r === null ? 'F' : by(new RegExp(r))).filter(Boolean);
+      const optMenu = () => say([[m.n, 'Optionen']], null, [{ t: '🎯 Takt: ' + TK[takt()], d: 'Takt-Ring wie in Aetherion: Taste oder Tippen, wenn sich der Ring schließt. Perfekt = mehr Schaden beim Angriff und weniger Schaden bei der Abwehr. Aus, Leicht, Normal, Streng.', fn: () => { cycleTakt(); optMenu(); } },
+        ...(C.cycleCombat ? [{ t: '⚙️ Kampfsystem wechseln', d: 'Schnellaktion: stellt das Kampfsystem um (Auto, Echtzeit, Rundenbasiert). Gilt ab dem nächsten Kampf.', fn: () => { C.cycleCombat(); optMenu(); } }] : []), { t: '↩ Zurück', fn: again }]);
+      o.push({ t: '⚙️ Optionen ▸', d: 'Takt-Ring und Kampfsystem.', fn: optMenu });
+      const by = re => o.find(x => re.test(x.t)), main = ['^⚔️', '✨ Magie', null, 'Taktik', '🧪', '🔮', '🛡️', '⏩', '🏃', '⚙️ Optionen'].map(r => r === null ? 'F' : by(new RegExp(r))).filter(Boolean);
       const abil = o.filter(x => !main.includes(x));
       if (abil.length) { const e = { t: '🌠 Fähigkeiten ▸', d: 'Kunst, Teamangriff, Zielfeuer, Beschwörung und Attraktion.', fn: () => say([[m.n, 'Fähigkeiten']], null, [...abil, { t: '↩ Zurück', fn: again }]) }; main.splice(main.indexOf('F'), 1, e); } else main.splice(main.indexOf('F'), 1);
       const mg = main.find(x => /Magie/.test(x.t)); if (mg) mg.t = '✨ Magie ▸';
