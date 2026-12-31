@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "version": "afb2e74a2626",
- "generated": "2026-12-31T14:58:35+00:00",
- "commit": "751c0e1a9ac4982b64e83c9269d63e2ac6c8e510",
+ "generated": "2026-12-31T14:59:05+00:00",
+ "commit": "5edd40ea4f6750febfa7f2f91bda27e2ba2b921e",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
