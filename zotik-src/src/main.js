@@ -111,7 +111,7 @@ function brkScatter(n){const R=mul32(n*3301+7),K=['barrel_large','box_large','bo
 /* Platzierung: frei von Kollisionen, Häusern und Sprungplatten (samt Rand), damit keine Deko, Figur oder Requisite auf Platten steht */
 const colFree=(x,z,r)=>colFree0(x,z,r)&&!PLAT.some(p=>Math.abs(x-p.x)<p.hx+r+1&&Math.abs(z-p.z)<p.hz+r+1);
 const colFree0=(x,z,r)=>!COL.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r)&&!HOUSES.some(H=>Math.hypot(H.x-x,H.z-z)<H.R+r);   /* kein Baum, Fels oder Haus im Weg */
-const CAMCOL=[],HOUSES=[];let inH=null;
+const CAMCOL=[],HOUSES=[];let inH=null,camInOff=0;
 /* Springen und Plattformen: PLAT = schwebende Platten {x,z,hx,hz,top,th}; man landet von oben darauf, von der Seite sind sie eine Wand, hohe Platten unterläuft man */
 const PLAT=[],GRAV=26,JUMPV=10;
 function platTop(x,z,y,st){st=st||.4;let t=-1e9,P=null;for(const p of PLAT)if(Math.abs(x-p.x)<p.hx&&Math.abs(z-p.z)<p.hz&&y>=p.top-st&&p.top>t){t=p.top;P=p}return P}
@@ -477,7 +477,7 @@ const DOME=new T.SphereGeometry(1,TOUCH?16:28,TOUCH?8:14,0,Math.PI*2,0,Math.PI/2
    Draußen sieht man das Modell, drinnen (H.f) den bisherigen Innenraum; Kollision, Tür, Dachklettern und Einrichtung bleiben unverändert. */
 const _hsP={};const HSK=(f='hs')=>_hsP[f]||(_hsP[f]=new Promise((res,rej)=>new GLTFLoader().load('models/hs/'+f+'.glb',res,null,rej)).then(g=>{const m={};
   for(const c of [...g.scene.children])if(/^p_?[a-z]+\d/.test(c.name)){c.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const mt=o.material;if(mt.map)mt.map.anisotropy=TOUCH?4:8;mt.envMapIntensity=.7});zusammen(T,c);m[c.name.replace(/^p_?/,'')]=c}return m}));
-const HSKIN_OK=new Set(['home','potions','magic','smith','tavern','church']);
+const HSKIN_OK=new Set(['home','potions','magic','smith','tavern','church','hall']);
 /* Hausmodelle je Welt nach WORLDS_MASTER (models/hs/hs<welt>.glb): Elaris Baum-/Elfenhäuser, Valdoria Fachwerk-Stadt, Solmera Lehmhäuser, Frosthain Schneehütten, Ignara Steintürme/Schmiede, Noctaris Gotik, Astralis/Elyndra/Welt 11 Türme (hs9) */
 const WSK={1:{f:'hs',pick:{church:'hs4',tavern:'hs2',smith:'hs3'},home:['hs1','hs3','hs2']},2:{f:'hs2',home:['e1','e2','e3']},3:{f:'hs3',pick:{smith:'v3'},home:['v1','v1','v3']},4:{f:'hs4',home:['s1','s2']},
   6:{f:'hs6',home:['f1','f2'],base:{f2:.4}},7:{f:'hs7',pick:{smith:'i1'},home:['i2','i3','i1'],base:{i3:.5}},8:{f:'hs8',home:['n1','n2']},9:{f:'hs9',home:['t1'],base:{t1:.42}},10:{f:'hs9',home:['t2']},11:{f:'hs9',home:['t3']}};
@@ -620,7 +620,8 @@ function houseClimb(H0,f,w,d,h,y){if(f==='spire')return;const B={x:H0.x,z:H0.z,c
   else{const hh=h*.56;B.f=(lx,lz)=>hh*Math.max(0,1-Math.max(Math.abs(lx)/(w/2+.4),Math.abs(lz)/(d/2+.4)))}clbAdd(B)}
 function updHouses(dt){let cur=null;
   for(const H of HOUSES){const dx=pl.x-H.x,dz=pl.z-H.z,lx=dx*H.c-dz*H.s,lz=dx*H.s+dz*H.c;H.in=Math.abs(lx)<H.w/2-.2&&Math.abs(lz)<H.d/2-.2&&!(H.top!=null&&pl.y>H.top-.5);if(H.in)cur=H;if(H.sk){const iv=H.f>0||H.in;if(H.iv!==iv){H.iv=iv;for(const o of H.sk.parent.children)if(o!==H.sk&&o!==H.roof&&o!==H.ceil&&!H.wins.includes(o))o.visible=iv}}
-    const tg=H.in?1:0;if(H.f!==tg){H.f+=(tg-H.f)*Math.min(1,dt*7);if(Math.abs(H.f-tg)<.01)H.f=tg;const tr=H.f>0;if(H.wm.transparent!==tr){H.wm.transparent=tr;H.wm.needsUpdate=true}H.wm.opacity=H.fm.opacity=1-.9*H.f;H.wm.depthWrite=H.fm.depthWrite=!tr;if(H.fm.transparent!==tr){H.fm.transparent=tr;H.fm.needsUpdate=true}if(H.sk){H.sk.visible=H.f<.5;H.wm.visible=H.f>0}else{for(const m of H.wins)m.visible=H.f<.5;H.roof.visible=H.ceil.visible=H.f<.5}}}
+    /* Drinnen bleibt der Raum geschlossen: Wände, Decke und Fenster stehen undurchsichtig, die Kamera bleibt im Raum (siehe camIn unten) */
+    const tg=H.in?1:0;if(H.f!==tg){H.f=tg;if(H.sk){H.sk.visible=!tg;H.wm.visible=!!tg;H.roof.visible=H.ceil.visible=!!tg&&false;H.ceil.visible=!!tg}else{for(const m of H.wins)m.visible=true;H.roof.visible=true;H.ceil.visible=true}}}
   inH=cur;houseL.intensity+=((cur?1.0:0)-houseL.intensity)*Math.min(1,dt*7);if(cur)houseL.position.set(cur.x,cur.y+cur.h-.5,cur.z)}
 function lantern(x,z){const y=hgt(x,z),g=new T.Group();g.position.set(x,y,z);g.add(mk(G.cyl0,M(0x3a2a22),0,1.1,0,.07,2.2,.07));g.add(mk(G.sph0,M(0xffd890,{e:0xffc060,ei:2}),0,2.3,0,.22,.28,.22,false));const gl=glow(0xffc060,3.2,0,2.3,0,.75);g.add(gl);scene.add(g);addCol(x,z,.2);
   const K=WLD?KT:LUNA;if(K){const ry=x>(WLD?0:PATHX(z))?Math.PI:0;K.fit(g,'laterne',{s:1.2,ry,hide:[g.children[0],g.children[1]]});gl.position.set(Math.cos(ry)*.79,2.42,0);gl.scale.set(2.6,2.6,1);gl.material.opacity=.6}}
@@ -1720,12 +1721,20 @@ function updateCamera(dt){
   if(camBigK>.01&&BG){const top=BG.m.root.position.y+bh*.62;ty=lerp(ty,Math.max(ty,top),.6*camBigK);lkD+=Math.min(6,bh*.45)*camBigK}
   if(IN&&IN.x!=null){tx=lerp(tx,IN.x,.22*camInK);tz=lerp(tz,IN.z,.22*camInK)}
   {const k=1-Math.exp(-(LK?8:14)*dt),ky=1-Math.exp(-(LK?8:pl.air&&!pl.flow&&!naut.on?(pl.vy>0?3.2:7):10)*dt);camTarget.x+=(tx-camTarget.x)*k;camTarget.z+=(tz-camTarget.z)*k;camTarget.y+=(ty-camTarget.y)*ky}   /* Sprünge und Stufen: Kamera hüpft nicht mit */
-  {const fz=(pl.dash>0?5:0)+Math.max(0,pl.mv-1)*6;camFz+=(fz-camFz)*(1-Math.exp(-(fz>camFz?14:5)*dt));const fv=(camera.aspect<.8?70:58)+camFz;if(Math.abs(camera.fov-fv)>.03){camera.fov=fv;camera.updateProjectionMatrix()}}
+  {const fz=(pl.dash>0?5:0)+Math.max(0,pl.mv-1)*6;camFz+=(fz-camFz)*(1-Math.exp(-(fz>camFz?14:5)*dt));const fv=(camera.aspect<.8?70:58)+camFz+(inH?11:0);if(Math.abs(camera.fov-fv)>.03){camera.fov=fv;camera.updateProjectionMatrix()}}
   const cpt=lerp(Math.max(.04,(X.dun&&WLD&&WLD.hall?Math.max(camPitch,.74):camPitch)+lkP),-.12,camBigK),cp=Math.cos(cpt),dist=lerp(camDist,Math.min(camDist,camInR=IN?(inH?clamp(IN.r*.6,4.6,6.2):6.2):camInR),camInK)+lkD+(WLD&&WLD.mw&&WLD.mw.camAdd?WLD.mw.camAdd(pl.x,pl.z):0)+pl.mv*.5+(boss&&boss.awake&&!boss.dead?2.5:0)+(naut.on&&nAir()?9:0);   /* Luftschiff: Kamera weiter weg, sonst verdeckt der Ballon die Sicht */
   _cp.set(camTarget.x+Math.sin(camYaw)*cp*dist,camTarget.y+Math.sin(cpt)*dist,camTarget.z+Math.cos(camYaw)*cp*dist);
   let kFree=X.dun?.22:1;for(let k=1;k>=.22;k-=.13){const px=lerp(camTarget.x,_cp.x,k),pz=lerp(camTarget.z,_cp.z,k),py=lerp(camTarget.y,_cp.y,k);let hit=false;if(py<hgt(px,pz)+6.5){for(let i=0;i<COL.length;i++){const c=COL[i],dx=px-c.x,dz=pz-c.z,m=c.r+.7;if(dx*dx+dz*dz<m*m){hit=true;break}}if(!hit&&!inH)for(let i=0;i<CAMCOL.length;i++){const c=CAMCOL[i],dx=px-c.x,dz=pz-c.z,m=c.r+.7;if(dx*dx+dz*dz<m*m){hit=true;break}}}if(!hit&&X.dun)for(const q of CAMQ)if(WLD.blocked(px+q[0],pz+q[1])){hit=true;break}if(!hit){kFree=k;break}}
   camK+=(kFree-camK)*(kFree<camK?1-Math.exp(-18*dt):1-Math.exp(-2.5*dt));
   {const k=camK;_cp.set(lerp(camTarget.x,_cp.x,k),lerp(camTarget.y,_cp.y,k)+(1-k)*1.2,lerp(camTarget.z,_cp.z,k))}
+  /* Im Haus bleibt die Kamera im Raum (wie bei Kingdom Hearts): Strecke zum Spieler kürzen, bis sie innerhalb der Wände und unter der Decke liegt */
+  if(inH&&mode==='play'&&!naut.on){const H=inH,hx=H.w/2-.4,hz=H.d/2-.4,top=H.y+H.h-.35,tx0=camTarget.x,ty0=camTarget.y,tz0=camTarget.z,ex0=_cp.x-tx0,ez0=_cp.z-tz0;
+    const reach=o=>{const c=Math.cos(o),sn=Math.sin(o),ex=tx0+ex0*c-ez0*sn,ez=tz0+ex0*sn+ez0*c;for(let k=1;k>=0;k-=.05){const px=tx0+(ex-tx0)*k,pz=tz0+(ez-tz0)*k,py=ty0+(_cp.y-ty0)*k,dx=px-H.x,dz=pz-H.z,lx=dx*H.c-dz*H.s,lz=dx*H.s+dz*H.c;if(Math.abs(lx)<hx&&Math.abs(lz)<hz&&py<top)return[k,ex,ez]}return[0,ex,ez]};
+    /* ist hinter dem Spieler zu wenig Platz, schwenkt die Kamera weich zur Seite, wo mehr Raum ist */
+    let bo=0,bk=reach(0)[0];if(bk<.75)for(const o of [.45,-.45,.9,-.9,1.35,-1.35]){const r=reach(o)[0];if(r>bk+.12){bk=r;bo=o}}
+    camInOff+=(bo-camInOff)*Math.min(1,dt*3);const [kk,ex,ez]=reach(camInOff);
+    _cp.set(tx0+(ex-tx0)*kk,Math.min(top,ty0+(_cp.y-ty0)*kk+.25*(1-kk)),tz0+(ez-tz0)*kk)}
+  else camInOff*=.9;
   const gh=hgt(_cp.x,_cp.z)+1.1;if(_cp.y<gh)_cp.y=gh;
   camPos.lerp(_cp,1-Math.exp(-16*dt));camera.position.copy(camPos);
   {const nr=mode==='play'&&!IN&&!naut.on&&!dlg.on?1:.2;if(camera.near!==nr){camera.near=nr;camera.updateProjectionMatrix()}}   /* Laternen und Schilder direkt vor der Linse verdecken nichts */
