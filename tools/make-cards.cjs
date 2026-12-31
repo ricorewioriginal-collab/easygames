@@ -27,7 +27,7 @@ const CARDS = {
   'concrete-pulse': ['SKATE · 3D', ['CONCRETE', 'PULSE'], '🛹', ['⚡', '🏆']]
 };
 // Karten mit echtem Spielbild (card.jpg nicht überschreiben)
-const OWN = new Set(['partyverse', 'fabelkick', 'pestwacht', 'funkrenner']); // funkrenner: tools/funkrenner/make-karte.cjs, fabelkick: tools/fabelkick/make-karte.cjs, pestwacht: pestwacht/tools/karte.cjs
+const OWN = new Set(['partyverse', 'fabelkick', 'pestwacht', 'funkrenner', 'ideallinie']); // ideallinie: ideallinie-src/tools/karte.cjs, funkrenner: tools/funkrenner/make-karte.cjs, fabelkick: tools/fabelkick/make-karte.cjs, pestwacht: pestwacht/tools/karte.cjs
 function colors(id) {
   const src = fs.readFileSync(path.join(root, 'games.js'), 'utf8'), i = src.indexOf("id: '" + id + "'");
   const m = i >= 0 && /bg:\s*'([^']+)'/.exec(src.slice(i, i + 900));
