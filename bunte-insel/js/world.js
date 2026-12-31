@@ -50,6 +50,9 @@ BI.homeSpawns = function (f) {
 BI.buildWorld = function (scene) {
   const K = BI.WORLD, rnd = BI.rng(20240611), rr = (a, b) => a + rnd() * (b - a), pick = a => a[(rnd() * a.length) | 0];
   const st = new BI.Batch(), win = new BI.Batch(), lamp = new BI.Batch(), roofB = new BI.Batch();
+  /* Laternen: aus den schlichten Leuchtkugeln auf Masten wird der Laternen-Kopf der jeweiligen Welt (gebiete-bau.js) */
+  if (BI.NG.on && BI.laterne) { const kugel = lamp.sph.bind(lamp), OW = Object.keys(BI.LATERNEN).filter(k => BI[k] && BI[k].R).concat([]), stil = (x, z) => { for (const k of OW) if (Math.hypot(x - BI[k].x, z - BI[k].z) < BI[k].R + 12) return BI.LATERNEN[k]; const G = BI.GEBIETE.at(x, z, 12); return BI.LATERNEN[G ? G.welt : 'MAIN']; };
+    lamp.sph = function (x, y, z, r, c, d, sx, sy, sz) { if (r >= .28 && r <= .36 && y >= 3 && y <= 5.2 && !sx && x < 2800) BI.laterne(st, lamp, x, y - .16, z, 0, stil(x, z), c === 0xfff3b0 || c === 0xfff2b0 || c === 0xfff2c0 ? 0xffe2a0 : c, 0); else kugel(x, y, z, r, c, d, sx, sy, sz); }; }
   const W = { K, boxes: [], circles: [], dyn: [], bigMeshes: [], vehicleSpawns: [], roadPts: [], houses: [], parts: [] };
 
   /* ---------- Kollision (Raster) ---------- */
@@ -124,8 +127,8 @@ BI.buildWorld = function (scene) {
       else if (W.atlantis && W.atlantis.fix(px, pz, r, out)) { px = out.fx; pz = out.fz; hit = out.fhit; /* Atlantis (unter der Erde) */ }
       else if (W.radio && W.radio.fix(px, pz, r, out)) { px = out.fx; pz = out.fz; hit = out.fhit; /* Funkwelle (Radio-Insel) */ }
       else if (W.isles && isleWalk(px, pz, r)) { /* Brücke / kleine Inseln (Fußball, Märchenland …) */ }
-      else if (W.isles && isleClamp(out, px, pz, r)) { px = out.cx; pz = out.cz; hit = true; }
       else if (W.bauland && baulandWalk(px, pz, r)) { /* Brücke / Bauland */ }
+      else if (W.isles && isleClamp(out, px, pz, r)) { px = out.cx; pz = out.cz; hit = true; }
       else if (W.bauland && Math.hypot(px - W.bauland.x, pz - W.bauland.z) < W.bauland.R + 60 && Math.hypot(px - W.bauland.x, pz - W.bauland.z) < Math.hypot(px, pz)) { const dd = Math.hypot(px - W.bauland.x, pz - W.bauland.z) || 1, k = Math.min(1, (W.bauland.R - r) / dd); px = W.bauland.x + (px - W.bauland.x) * k; pz = W.bauland.z + (pz - W.bauland.z) * k; hit = true; }
       else { const k = (K.LIMIT - r) / rad; px *= k; pz *= k; hit = true; }
     }
@@ -519,6 +522,7 @@ BI.buildWorld = function (scene) {
   BI.buildAtlantisGround({ W, st, lamp, ROADY, scene });
   BI.buildZotikGround({ W, st, lamp, scene });
   BI.buildRadioGround({ W, st, lamp, scene });
+  BI.buildGebiete({ W, st, lamp, ROADY }); /* neue Gebiete hinter jeder Welt (gebiete.js) */
   if (BI.registerDoors) { BI.registerDoors(W); BI.buildDoorMarks({ W, st, lamp }); }
   BI.buildArcades({ W, st, lamp }); BI.ATLANTIS.addArcade(); BI.ZOTIK.addArcade(); BI.RADIO.addArcade(); BI.buildExtraArcades({ W, st, lamp }); BI.ATLANTIS.addExtraArcade('blasen_atlantis', -13, 136, 0x0f5a73, 0x9fe3ff);
 
@@ -808,6 +812,7 @@ BI.buildWorld = function (scene) {
   for (const stMesh of BI.layerMeshes(st, 80, W.deco)) { scene.add(stMesh); W.bigMeshes.push(stMesh); }
   W.winMat = BI.NG.on ? new THREE.MeshPhongMaterial({ color: 0x5f8fb4, shininess: 90 }) : new THREE.MeshBasicMaterial({ color: 0x9fd8ff }); W.lampMat = new THREE.MeshBasicMaterial({ color: 0xdcdcdc });
   for (const m of [...BI.chunkMeshes(win, W.winMat, 96), ...BI.chunkMeshes(lamp, W.lampMat, 128)]) { scene.add(m); W.bigMeshes.push(m); }
+  for (const b of [st, win, lamp, roofB]) { b.p = []; b.n = []; b.c = []; } /* Rohdaten freigeben: die Meshes haben ihre eigenen, kompakten Kopien */
   // Leuchtturm-Strahl (nur nachts)
   { const bg = new THREE.ConeGeometry(14, 80, 12, 1, true); bg.translate(0, -40, 0); bg.rotateX(Math.PI / 2); // Spitze am Ursprung, Öffnung nach +z
     W.beamMat = new THREE.MeshBasicMaterial({ color: 0xfff3b0, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });

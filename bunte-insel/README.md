@@ -501,6 +501,13 @@ Eigene Insel, INSPIRIERT von klassischen 16-Bit-Rollenspielen mit Rätsel-Verlie
 - **Wald-Insel** (früher Verbotener Wald): 5. Boss **Titan Kron** (steinerner Riese).
 - **Strand & Meer überall**: man kann jetzt von jedem Strand der Hauptinsel und aller Inseln ins Meer und rundherum **schwimmen** (keine unsichtbaren Mauern mehr, `tests/meer.mjs`). Märchenland: breite Basar-Gassen, **Märchen-Taxi** (Taxifahrer Theo) mit Straße.
 
+### 🏔️ Neue Gebiete und Bewuchs (`js/gebiete.js`, `js/gebiete-bau.js`, `js/bewuchs.js`)
+- **19 Gebiete**, je eins hinter einer Brücke pro Welt (`BI.GEBIETE`): begehbarer Berg (`G.hoehe(u, v)`), Wahrzeichen (`BI.GEB_BAU`), Rutsche, Seilbahn, Achterbahn oder Riesenrad, Sprungpolster, Bewohner, 8 Fundstücke. Spielstand `save.geb` (`v` entdeckt, `g` Gipfel, `r` Fahrt, `s` Fundstücke, `m` gemeistert).
+- Gezeichnet wird erst in der Nähe (unter 210 m), weit weg wird der Speicher wieder frei. Neue Welt = neuer Eintrag in `LISTE`, `BI.GEB_FARBE`, `BI.GEB_BAU` und `TEXTE`.
+- **Laternen je Welt** (`BI.LATERNEN`, `BI.laterne`): aus schlichten Leuchtkugeln werden Laternen passend zur Welt.
+- **Bewuchs**: Baumgruppen, Blumen, Gras, Farne, Pilze und Felsen auf freien Wiesen aller Inseln, immer an denselben Stellen, nie auf Wegen, vor Türen, auf dem Bauplatz oder dem Fußballfeld.
+- Tests: `tests/gebiete.mjs` (alles zu Fuß erreichbar, Fahrten, Belohnungen), `tests/bewuchs.mjs`.
+
 ### 🚪 Gebäude betreten – Open-World-Prinzip (`js/innen.js`)
 - **Möbel-Baukasten** (`js/moebel.js`, rund 120 Möbel) + **Grundrisse, Zimmer, Etagen, Licht, Bewohner** (`js/stuben.js`: `BI.GRUNDRISS`, `BI.ZIMMER`, `BI.INNEN_LEUTE`) + **Mitmach-Stationen** (`js/raumspiele.js`: 13 Stationen, je 3 Stufen) + **offene Häuser der Hauptinsel, Stadt und Fellretter-Bucht** (`js/einrichten.js`: `BI.EINRICHTEN`, Möbel erscheinen erst in der Nähe).
 - **67 Türen**, darunter 9 Schlösser und Burgen, Türme, Schiffe, Aufzüge in den Hochhäusern. Die Türnummer steht im Spielstand (`save.innen`): **neue Türen immer am Ende von `BI.registerDoors` anhängen.** `tor: 'gold|eis|fels|licht'` baut ein großes Portal, `y` eine Tür in der Höhe.

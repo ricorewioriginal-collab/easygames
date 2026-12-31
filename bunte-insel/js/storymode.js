@@ -54,7 +54,8 @@ BI.createStoryMode = function (G) {
       glass.repeat.set(1, 1); const tex = glass.clone(); tex.needsUpdate = true; tex.repeat.set(Math.round(I.r * 6.28 / 9), 2);
       const m = new THREE.Mesh(new THREE.CylinderGeometry(I.r, I.r, 18, 64, 1, true), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false, color: 0xffffff })); m.position.set(O.x, 9, O.z); m.visible = false; m.renderOrder = 6; scene.add(m); I.mesh = m;
       const sp = signOf(I), l = Math.hypot(O.x, O.z) || 1, dx = -O.x / l, dz = -O.z / l; sp.position.set(O.x + dx * (I.r + 1), 4.8, O.z + dz * (I.r + 1)); sp.visible = false; scene.add(sp); I.sp = sp;
-      I.subs = Object.keys(BI).filter(k => BI[k] && BI[k].partOf === d.key).map(k => { const o = BI[k], l = { x: o.x, z: o.z, r: o.R + 8, on: false }; (W.lock = W.lock || []).push(l); return { o, l }; }); /* Teil-Inseln (z. B. Wunsch-Insel) sperren mit */
+      I.subs = Object.keys(BI).filter(k => BI[k] && BI[k].partOf === d.key).map(k => { const o = BI[k], l = { x: o.x, z: o.z, r: o.R + 8, on: false }; (W.lock = W.lock || []).push(l); return { o, l }; });
+      for (const o of BI.GEBIETE || []) if (o.welt === d.key || BI[o.welt] && BI[o.welt].partOf === d.key) { const l = { x: o.x, z: o.z, r: o.R + 8, on: false }; (W.lock = W.lock || []).push(l); I.subs.push({ o, l }); } /* Gebiet hinter der Welt sperrt mit */ /* Teil-Inseln (z. B. Wunsch-Insel) sperren mit */
       K.list.push(I); (W.lock = W.lock || []).push(I.lock);
     }
   }

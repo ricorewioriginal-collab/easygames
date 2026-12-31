@@ -16,8 +16,8 @@ BI.FUSSBALL = (function () {
 BI.buildIsleBridge = function (c, I) {
   const { W, st, lamp, ROADY } = c, BR = I.bridge, px = -I.uz, pz = I.ux;
   (W.isles || (W.isles = [])).push(I);
-  st.strip(BR.mx, BR.mz, BR.w, BR.L, BR.ry, ROADY, 0x9a6b3d);
-  for (let t = -BR.L / 2 + 1; t < BR.L / 2; t += 2) st.strip(BR.mx + I.ux * t, BR.mz + I.uz * t, BR.w, .1, BR.ry + Math.PI / 2, ROADY + .01, 0x7a5230);
+  st.strip(BR.mx, BR.mz, BR.w, BR.L, BR.ry, ROADY + .035, 0x9a6b3d);
+  for (let t = -BR.L / 2 + 1; t < BR.L / 2; t += 2) st.strip(BR.mx + I.ux * t, BR.mz + I.uz * t, BR.w, .1, BR.ry, ROADY + .045, 0x7a5230);
   for (const sd of [-1, 1]) { const ox = px * sd * (BR.w / 2 - .4), oz = pz * sd * (BR.w / 2 - .4); st.box(BR.mx + ox, 0, BR.mz + oz, .3, 1.1, BR.L, 0xc8a27a, BR.ry); st.box(BR.mx + ox, 1.1, BR.mz + oz, .4, .12, BR.L, 0xe8c99a, BR.ry);
     for (let t = -BR.L / 2 + 1; t <= BR.L / 2 - 1; t += 2.5) W.addCircle(BR.mx + ox + I.ux * t, BR.mz + oz + I.uz * t, .4, false, 1.3);
     for (let t = -BR.L / 2 + 6; t < BR.L / 2 - 3; t += 14) { st.cyl(BR.mx + ox + I.ux * t, 1.1, BR.mz + oz + I.uz * t, .08, .1, 2.2, 0x444a5a, 6); lamp.sph(BR.mx + ox + I.ux * t, 3.5, BR.mz + oz + I.uz * t, .3, 0xfff3b0, 1); } }

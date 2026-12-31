@@ -21,7 +21,7 @@ BI.buildBaulandGround = function (c) {
   /* Schachbrett-Raster (16 m) hilft beim Orientieren */
   for (let i = -9; i < 9; i++) for (let j = -9; j < 9; j++) { if ((i + j) & 1) continue; const x0 = B.x + i * 16, z0 = B.z + j * 16; if (Math.hypot(x0 + 8 - B.x, z0 + 8 - B.z) > B.R - 14) continue; st.rect(x0, z0, x0 + 16, z0 + 16, ROADY, 0x86dc72); }
   /* Brücke: Holzplanken, Geländer mit Laternen */
-  st.strip(BR.mx, BR.mz, BR.w, BR.L, BR.ry, ROADY, 0x9a6b3d); for (let t = -BR.L / 2 + 1; t < BR.L / 2; t += 2) st.strip(BR.mx + B.ux * t, BR.mz + B.uz * t, BR.w, .1, BR.ry + Math.PI / 2, ROADY + .01, 0x7a5230);
+  st.strip(BR.mx, BR.mz, BR.w, BR.L, BR.ry, ROADY + .03, 0x9a6b3d); for (let t = -BR.L / 2 + 1; t < BR.L / 2; t += 2) st.strip(BR.mx + B.ux * t, BR.mz + B.uz * t, BR.w, .1, BR.ry, ROADY + .04, 0x7a5230);
   for (const sd of [-1, 1]) { const ox = px * sd * 4.6, oz = pz * sd * 4.6; st.box(BR.mx + ox, 0, BR.mz + oz, .3, 1.1, BR.L, 0xc8a27a, BR.ry); st.box(BR.mx + ox, 1.1, BR.mz + oz, .4, .12, BR.L, 0xe8c99a, BR.ry);
     for (let t = -BR.L / 2 + 1; t <= BR.L / 2 - 1; t += 2) W.addCircle(BR.mx + ox + B.ux * t, BR.mz + oz + B.uz * t, .4, false, 1.3);
     for (let t = -BR.L / 2 + 6; t < BR.L / 2 - 3; t += 14) { st.cyl(BR.mx + ox + B.ux * t, 1.1, BR.mz + oz + B.uz * t, .08, .1, 2.2, 0x444a5a, 6); lamp.sph(BR.mx + ox + B.ux * t, 3.5, BR.mz + oz + B.uz * t, .3, 0xfff3b0, 1); } }
