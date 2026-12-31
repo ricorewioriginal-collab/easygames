@@ -14,7 +14,7 @@ export function fortschritt(S) {
   Z.push({ id: 'geister', n: 'Kapselgeister', hat: 7 - fehl.length, max: 7, wo: fehl.length ? 'Noch offen: ' + fehl.map(g => `${PUNKT[SCHREIN[g][0]].n} (${SCHREIN[g][1]})`).join(' · ') : 'Alle sieben Schreine gelöst.' });
   const ur = URALT.filter(k => !f[`t_${k}_1`]);
   Z.push({ id: 'uralt', n: 'Uralte Waffen', hat: 9 - ur.length, max: 9, wo: ur.length ? 'Morscher Boden in: ' + ur.map(k => UN[k]).join(', ') : 'Alle neun gefunden.' });
-  Z.push({ id: 'schatz', n: 'Glanzschätze', hat: SCHATZ.filter((_, i) => f['sz_' + i]).length, max: SCHATZ.length, wo: 'Es funkelt in der Landschaft, vier liegen auf offener See. In der Nähe zeigt die Minikarte sie in Gold.' });
+  Z.push({ id: 'schatz', n: 'Glanzschätze', hat: SCHATZ.filter((_, i) => f['sz_' + i]).length, max: SCHATZ.length, wo: 'Es funkelt in der Landschaft, vier liegen auf offener See und vier am Meeresgrund (abtauchen). In der Nähe zeigt die Minikarte sie in Gold.' });
   Z.push({ id: 'eier', n: 'Dracheneier', hat: f.wunsch ? 8 : n(S.items.drachenei, 8), max: 8, wo: f.wunsch ? 'Der Wunsch ist erfüllt.' : 'Bei Bossen, in Truhen und bei Leuten am Meer. Alle acht bringst du zur Drachenhüterin in Muschelruh.' });
   const B = Object.keys(BEUTE), bf = B.filter(b => !f['be_' + b]);
   Z.push({ id: 'beute', n: 'Boss-Beute', hat: B.length - bf.length, max: B.length, wo: bf.length ? 'Noch nicht besiegt: ' + bf.slice(0, 6).map(b => ENEMIES[b]?.n || b).join(', ') + (bf.length > 6 ? ' …' : '') : 'Jeder Boss hat seine Beute abgegeben.' });

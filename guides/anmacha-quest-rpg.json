@@ -156,7 +156,9 @@
    "p": [
     "Schnellreise: Öffne das Menü, Reiter Karte. Unter der Weltkarte reist du mit „Schnellreise“ sofort zu jedem Ort, Dungeon oder Schrein, den du schon betreten hast. Aus Dungeons heraus geht das nicht, dafür gibt es den Heimruf-Zauber.",
     "Silas’ Labor liegt oben rechts am Schlossplatz von Lindmark. Dort steht sein Gefährt im Dock. In den Umbau-Szenen wird es vor deinen Augen zur Libelle, zum Tauchboot und zum Sphärensegler. Gehilfin Pim verrät dir, wohin es als Nächstes geht.",
-    "Auf offener See greifen Meereswesen das Boot an: Riffzwicker, Gischtqualle, Brandungsnatter und Sturmangler. Gekämpft wird auf einem Deck mitten im Wasser. Alle sind wasserkundig und gegen Sturm schwach."
+    "Auf offener See greifen Meereswesen das Boot an: Riffzwicker, Gischtqualle, Brandungsnatter und Sturmangler. Gekämpft wird auf einem Deck mitten im Wasser. Alle sind wasserkundig und gegen Sturm schwach.",
+    "Mit der Libelle als U-Boot und mit dem Sphärensegler wechselst du auf dem Meer per Werkzeugtaste: Wassern, Abtauchen, wieder Abheben. Aktion taucht auf oder legt an. Unter Wasser liegen Korallen, Tang und vier Schätze, und dort leben Laternenangler, Hofmeister der Tiefe, Thronkrabbe, Schleierqualle und Ertrunkener Gardist.",
+    "Ab Stufe 34 wird das Meer wilder. Oben kommen Sturmpanzer, Wetterqualle, Orkannatter und Böenharpyie, unten Grabenlaterne, Tintenschleier, Grabenaal, Strömungsreiter und Ankerwacht."
    ]
   },
   {
@@ -189,7 +191,7 @@
   {
    "t": "Glanzschätze",
    "p": [
-    "Zwölf Glanzschätze sind in der Welt versteckt, acht an Land und vier auf offener See. Kommst du nah heran, funkelt es. Mit der Aktionstaste hebst du den Schatz, auf See vom Boot aus. Die Weltkarte im Menü zeigt, wie viele du schon hast. Wer alle zwölf findet, bekommt von einem Sammler 20 000 Gold."
+    "Sechzehn Glanzschätze sind in der Welt versteckt, acht an Land, vier auf offener See und vier am Meeresgrund. Kommst du nah heran, funkelt es. Mit der Aktionstaste hebst du den Schatz, auf See vom Boot aus, am Grund mit dem U-Boot. Die Weltkarte im Menü zeigt, wie viele du schon hast. Wer alle sechzehn findet, bekommt von einem Sammler 20 000 Gold."
    ]
   },
   {
@@ -284,7 +286,7 @@
    "t": "Auf See",
    "list": [
     "Seegegner sind schneller als Landgegner. Weich ihnen aus, indem du den Kurs wechselst, oder stelle dich dem Kampf für Erfahrung.",
-    "Sturmzauber und Blitzpfeile treffen alle Seegegner hart.",
+    "Sturmzauber und Blitzpfeile treffen fast alle Seegegner hart. Wetterqualle und Böenharpyie sind gegen Erde schwach, Grabenlaterne und Tintenschleier gegen Licht.",
     "Nahe am Hafen von Lindmark ist das Wasser ruhig, dort tauchen keine Seegegner auf."
    ]
   },
@@ -687,7 +689,8 @@
    "t": "Fundorte der Glanzschätze",
    "list": [
     "An Land: Tonküste nordwestlich von Hafenau, Grollende Ebene östlich der Echogruft, Küste westlich von Lindmark, Rosental südlich vom Rosenhain, Weißer Norden östlich der Frostzinne, Aschenland nordöstlich von Aschgrund, Ufer des Spiegelsees südöstlich von Lindmark, Südostinsel nahe dem Schrein der Dunkelheit.",
-    "Auf See: im Binnenmeer nördlich vom Hafen, im Süden vor der Küste, im Südosten zwischen den Inseln, ganz im Nordosten nahe Wolkenheim."
+    "Auf See: im Binnenmeer nördlich vom Hafen, im Süden vor der Küste, im Südosten zwischen den Inseln, ganz im Nordosten nahe Wolkenheim.",
+    "Am Meeresgrund (abtauchen): Singende Muschel im Binnenmeer in der Mitte der Karte, Goldener Anker im Süden, Taucherglocke ganz im Nordosten, Perlenharfe weit im Osten."
    ]
   },
   {
