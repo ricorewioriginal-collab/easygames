@@ -228,7 +228,8 @@ export function createWeltkit({ T, TX, M, hgt }, welt) {
       const k = ((x * 100 + 100.5 | 0) * 201 + (y * 100 + 100.5 | 0)) * 201 + (z * 100 + 100.5 | 0); for (let j = 0; j < 3; j++) { const v = ix[i + j], s = v * 8200000 + k; let q = W.get(s); if (q === undefined) { q = P.length / 3; W.set(s, q); P.push(p[v * 3], p[v * 3 + 1], p[v * 3 + 2]); N.push(x, y, z); C.push(c[v * 3], c[v * 3 + 1], c[v * 3 + 2]); } I[i + j] = q; } }
     const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setAttribute('color', new T.Float32BufferAttribute(C, 3)); o.setIndex(new T.BufferAttribute(I, 1)); return o; }
   const netz = (g, m, n, fern) => { const q = new T.Mesh(g, m); q.name = n; q.castShadow = !fern && !/wasser|strahl|kristall|glas$|glocke|rauch|qualle|blase|welle|nord/.test(n); q.receiveShadow = !fern && !/strahl/.test(n); return q; };
-  let pack = null;
+  let pack = null; const pend = [];   /* Formen aus dem Bausatz: die Ersatzformen bleiben unsichtbar, bis das Teil da ist (oder das Laden scheitert); ready() wartet auf alle */
+  const ready = ms => { const t = new Promise(r => setTimeout(r, ms || 4500)), all = () => Promise.allSettled(pend.splice(0)).then(() => pend.length ? all() : 0); return Promise.race([all(), t]) };
   const load = () => pack || (pack = new Promise((res, rej) => new GLTFLoader().load('models/welt/' + welt + '.glb', res, null, rej)).then(g => { const P = {};
     for (const o of g.scene.children) { const G = P[o.name] = new T.Group(), SAM = [], NM = {}; o.updateMatrixWorld(true); o.traverse(m => { if (!m.isMesh) return; const N = 3, A = m.geometry.attributes;   /* 16-/8-Bit-Werte (bausatz.py, klein) auspacken, Maß und Lage des Knotens einrechnen */
       const auf = (a) => { const t = a.array, k = !a.normalized ? 1 : t instanceof Int8Array ? 127 : t instanceof Uint8Array ? 255 : t instanceof Int16Array ? 32767 : 65535, f = new Float32Array(a.count * N), get = ['getX', 'getY', 'getZ']; for (let i = 0; i < a.count; i++) for (let j = 0; j < N; j++) f[i * N + j] = a[get[j]](i) / k; return new T.BufferAttribute(f, N); };
@@ -237,8 +238,8 @@ export function createWeltkit({ T, TX, M, hgt }, welt) {
       NM[n] ? NM[n].push([m.geometry, mt]) : NM[n] = [[m.geometry, mt]]; }); for (const n in NM) G.add(netz(NM[n].length > 1 ? sammeln(NM[n], 1) : NM[n][0][0], NM[n][0][1], n, /schloss|landmark/.test(o.name))); if (SAM.length) G.add(netz(sammeln(SAM), BUNT, 'bunt', false)); }
     return P; }));
   /* Teil in die Gruppe g setzen; o: hide = Ersatzformen, die dann verschwinden, y, s, ry, mat = { name: Material } */
-  function fit(g, name, o = {}) { load().then(P => { const q = P[name] && P[name].clone(); if (!q) return; q.position.set(o.x || 0, o.y || 0, o.z || 0); q.rotation.y = o.ry || 0; q.scale.setScalar(o.s || 1);
-    if (o.mat) q.traverse(m => { if (m.isMesh && o.mat[m.name]) m.material = o.mat[m.name]; }); for (const m of o.hide || []) m.visible = false; g.add(q); let w = g; while (w.parent) w = w.parent; w.userData.neu = 1; }).catch(() => { }); return g; }
+  function fit(g, name, o = {}) { const hd = o.hide || []; for (const m of hd) m.visible = false; const rest = () => { for (const m of hd) m.visible = true }; pend.push(load().then(P => { const q = P[name] && P[name].clone(); if (!q) return rest(); q.position.set(o.x || 0, o.y || 0, o.z || 0); q.rotation.y = o.ry || 0; q.scale.setScalar(o.s || 1);
+    if (o.mat) q.traverse(m => { if (m.isMesh && o.mat[m.name]) m.material = o.mat[m.name]; }); g.add(q); let w = g; while (w.parent) w = w.parent; w.userData.neu = 1; }).catch(rest)); return g; }
   /* viele gleiche Teile als Instanzen, in Zellen von 45 m (Zellen außerhalb des Bildes werden übersprungen); L: [x, y, z, Maß, Drehung] */
   function viele(par, name, L) { const baum = /tree|baum|palm|eiche|tanne|pine|oak|laub|kiefer|weide/i.test(name); const G = new T.Group(); par.add(G); load().then(P => { const q = P[name]; if (!q) return; const Z = new Map(), mx = new T.Matrix4(), o = new T.Object3D(); for (const e of L) { const k = Math.floor(e[0] / 45) + ',' + Math.floor(e[2] / 45); Z.has(k) ? Z.get(k).push(e) : Z.set(k, [e]); }
     for (const l of Z.values()) { const cx = l.reduce((a, e) => a + e[0], 0) / l.length, cz = l.reduce((a, e) => a + e[2], 0) / l.length, cy = l[0][1]; for (const m of q.children) { const g = new T.BufferGeometry(); g.index = m.geometry.index; Object.assign(g.attributes, m.geometry.attributes); g.boundingSphere = new T.Sphere(new T.Vector3(0, 0, 0), l.reduce((a, e) => Math.max(a, Math.hypot(e[0] - cx, e[1] - cy, e[2] - cz) + e[3] * 4), 0));
@@ -267,5 +268,5 @@ export function createWeltkit({ T, TX, M, hgt }, welt) {
     const K = Q.length; for (let i = 0; i < n; i++) for (let j = 0; j < K - 1; j++) { const a = i * K + j, b = a + K; ix.push(a, b, a + 1, a + 1, b, b + 1); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.setIndex(ix); g.computeVertexNormals();
     const m = new T.Mesh(g, boden || TX.tri('cobble', 0xc2cae6, { vc: 1, s: .32, gain: 1.7, r: .8 })); m.receiveShadow = true; scene.add(m); return m; }
-  return { load, fit, viele, occlude, platz, weg, mat, std };
+  return { load, ready, fit, viele, occlude, platz, weg, mat, std };
 }
