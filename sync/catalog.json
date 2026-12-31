@@ -699,7 +699,7 @@
      "Heiltränke gibt es im Laden gegen Rissplitter."
     ]
    },
-   "size": 139811983,
+   "size": 139822908,
    "files": 1060,
    "offline": true,
    "cloud": {
@@ -2989,7 +2989,7 @@
   {
    "id": "bunte-insel",
    "title": "Bunte Insel",
-   "desc": "Kinderspiel mit offener Insel-Welt: laufen, 9 Fahrzeuge (auch Hubschrauber & Zug-Simulation), Spielzeugladen, Bauen wie bei den Sims, Tanzparty, Seifenblasen, Baum hauen, Polizeihund Blitz und Pappnase. Touch mit festem Joystick und Tastatur.",
+   "desc": "Offene 3D-Inselwelt für Kinder von 6 bis 15 in neuer Konsolen-Optik: Story und freie Welt, laufen, 9 Fahrzeuge (auch Hubschrauber & Zug-Simulation), Spielzeugladen, Bauen wie bei den Sims, Tanzparty, Seifenblasen, Baum hauen, Polizeihund Blitz und Pappnase. Touch mit festem Joystick und Tastatur.",
    "icon": "🚓",
    "img": "bunte-insel/card.png",
    "bg": "linear-gradient(145deg,#4ab8ff,#4cd07d 55%,#ffd23f)",
@@ -3013,8 +3013,8 @@
      "Gekämpft wird nur in der Kampfarena und auf der Wald-Insel (das Waldtor im alten Verbotenen Wald bringt dich hin)."
     ]
    },
-   "size": 10249327,
-   "files": 166,
+   "size": 12291284,
+   "files": 190,
    "offline": true,
    "cloud": {
     "game": "bunte-insel",
@@ -3163,7 +3163,7 @@
      "Die Lizenzprüfungen sind kurz und schenken dir ganze Autos."
     ]
    },
-   "size": 39860212,
+   "size": 39863870,
    "files": 129,
    "offline": true,
    "cloud": {
