@@ -13,6 +13,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
@@ -228,6 +229,19 @@ class GameActivity : Activity(), ContentWebViewClient.Callbacks, WebBridge.Host 
             if (Build.VERSION.SDK_INT >= 33 && !hasPermission(Manifest.permission.POST_NOTIFICATIONS)) {
                 requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFY)
             } else reportNotificationState()
+        }
+    }
+
+    override fun micState(): String = if (hasPermission(Manifest.permission.RECORD_AUDIO)) "granted" else "denied"
+
+    override fun openAppSettings() {
+        runOnUiThread {
+            if (isFinishing || isDestroyed || resumedAt == 0L) return@runOnUiThread
+            try {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+            } catch (e: ActivityNotFoundException) {
+                Log.w(TAG, "App-Einstellungen nicht verfügbar", e)
+            }
         }
     }
 
