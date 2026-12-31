@@ -146,12 +146,14 @@
       return { id: g.id, index: g.index, connected: g.connected, timestamp: g.timestamp, mapping: 'standard', buttons: b, axes: g.axes.map(function (v) { return -v; }), vibrationActuator: g.vibrationActuator }; }
     function fire(type) { try { var ev = new Event(type); Object.defineProperty(ev, 'gamepad', { value: virt }); root.dispatchEvent(ev); } catch (e) { } }
     var polls = 0;   // wie oft das Spiel (oder die Hilfsschicht) Controller abfragt – TikTok-Steuerung erkennt so Spiele ohne eigene Abfrage
+    var remote = false;   // virtueller Controller ist die TV-Fernbedienung (device.js)
+    function blank(g) { return { id: g.id, index: g.index, connected: true, timestamp: g.timestamp, mapping: 'standard', buttons: g.buttons.map(function () { return btn(0); }), axes: g.axes.map(function () { return 0; }) }; }
     function list() {
       polls++;
       var o = stdList(), i;
       var sw = swapAB();
       for (i = 0; i < o.length; i++) if (o[i]) o[i] = remapped(sw ? swapped(o[i]) : o[i]);
-      if (virt) { if (o[virt.index]) virt.index = Math.max(4, o.length); while (o.length < virt.index) o.push(null); o[virt.index] = virt; }
+      if (virt) { if (o[virt.index]) virt.index = Math.max(4, o.length); while (o.length < virt.index) o.push(null); o[virt.index] = remote && hold ? blank(virt) : virt; }
       if (troll.invert) for (i = 0; i < o.length; i++) if (o[i] && o[i] !== virt) o[i] = flip(o[i]);   // TikTok-Streich: Steuerung des Spielers vertauscht
       if (troll.block || hold) for (i = 0; i < o.length; i++) if (o[i] && o[i] !== virt) o[i] = { id: o[i].id, index: o[i].index, connected: true, timestamp: o[i].timestamp, mapping: 'standard',   // Steuerung weg
         buttons: o[i].buttons.map(function () { return { pressed: false, touched: false, value: 0 }; }), axes: o[i].axes.map(function () { return 0; }) };
@@ -171,10 +173,13 @@
         else if (!on && virt) { virt.connected = false; fire('gamepaddisconnected'); virt = null; }
         return virt;
       },
+      /** TV-Fernbedienung: virtueller Controller als erster Controller; true = gerade erst angemeldet. isRemote() = wird benutzt. */
+      remote: function () { if (virt) return false; remote = true; virt = { id: 'easygames TV-Fernbedienung (STANDARD GAMEPAD)', index: 0, connected: true, mapping: 'standard', timestamp: 0, buttons: [], axes: [0, 0, 0, 0] }; for (var i = 0; i < 17; i++) virt.buttons[i] = btn(0); var o = stdList(); if (o[0]) virt.index = Math.max(4, o.length); fire('gamepadconnected'); return true; },
+      isRemote: function () { return remote; },
       troll: troll,   // { invert: true } vertauscht, { block: true } sperrt die Steuerung echter Controller (TikTok-Streiche)
       /** Umbelegung dieses Spiels: remap() liest, remap(obj) speichert ({} = Standard); physical() = Pads ohne Umbelegung/Sperre; hold(on) sperrt das Spiel. */
       remap: function (m) { if (m === undefined) return remap; remap = m || {}; try { if (Object.keys(remap).length) root.localStorage.setItem(RKEY, JSON.stringify(remap)); else root.localStorage.removeItem(RKEY); } catch (e) { } return remap; },
-      physical: function () { var o = stdList(), sw = swapAB(); for (var i = 0; i < o.length; i++) if (o[i] && sw) o[i] = swapped(o[i]); return o; },
+      physical: function () { var o = stdList(), sw = swapAB(); for (var i = 0; i < o.length; i++) if (o[i] && sw) o[i] = swapped(o[i]); if (remote && virt) o.push(virt); return o; },
       /** Controller-Art für Symbole: kind() = xbox|ps|switch; style(v) liest/setzt die Vorgabe (auto|xbox|ps|switch). */
       kind: kind, style: function (v) { return pref(SKEY, v); },
       /** Bestätigen-Knopf: confirm(v) liest/setzt auto|bottom|right; swapped() = A und B getauscht (Nintendo-Art). */
@@ -472,7 +477,7 @@
   }
   function activate() {
     var c = focusEl && usable(focusEl); if (!c) { clearRing(); return false; }
-    if (oskField(c.e)) { try { c.e.focus(); } catch (x) {} oskOpen(c.e); return true; }
+    if (oskField(c.e)) { noIme(c.e); try { c.e.focus(); } catch (x) {} oskOpen(c.e); return true; }
     if (c.e.tagName === 'SELECT' && c.e.options.length) {   // Auswahlliste lässt sich nicht per Skript aufklappen: A nimmt den nächsten Eintrag
       c.e.selectedIndex = (c.e.selectedIndex + 1) % c.e.options.length;
       c.e.dispatchEvent(new Event('input', { bubbles: true })); c.e.dispatchEvent(new Event('change', { bubbles: true }));
@@ -600,8 +605,11 @@
     ps: { g: { a: '✕', b: '○', x: '□', y: '△', lb: 'L1', rb: 'R1', lt: 'L2', rt: 'R2', select: 'Create', start: 'Options' }, c: { a: '#2563eb', b: '#dc2626', x: '#db2777', y: '#16a34a' } },
     switch: { g: { a: 'B', b: 'A', x: 'Y', y: 'X', lb: 'L', rb: 'R', lt: 'ZL', rt: 'ZR', select: '−', start: '+' }, c: {} }
   };
+  var REMOTE = { a: 'OK', b: 'Zurück', x: 'Rot', y: 'Grün', lb: 'Gelb', rb: 'Blau', start: 'Play', lt: '⏪', rt: '⏩' }, REMOTE_COL = { x: '#dc2626', y: '#16a34a', lb: '#ca8a04', rb: '#2563eb' };   // TV-Fernbedienung (device.js)
+  var MOVES = /lauf|lenk|beweg|fahr|spur|ziel|punkt|schieb|cursor|kreuz|stick/i;
+  function isRemote() { return !!(NORM && NORM.isRemote && NORM.isRemote()); }
   function padKind() { return NORM && NORM.kind ? NORM.kind() : 'xbox'; }
-  function glyph(k) { var s = GSTYLE[padKind()]; return (s && s.g[k]) || GLYPH[k] || k; }
+  function glyph(k) { if (isRemote() && REMOTE[k]) return REMOTE[k]; var s = GSTYLE[padKind()]; return (s && s.g[k]) || GLYPH[k] || k; }
   function gcol(k) { var s = GSTYLE[padKind()]; return (s ? s.c[k] : GCOL[k]) || '#334155'; }
   // Lage des Knopfs, der für den logischen Knopf i gedrückt wird (Umbelegung, A/B-Tausch) – für die Symbole
   function swp(p) { return NORM && NORM.swapped && NORM.swapped() && p < 2 ? 1 - p : p; }
@@ -620,7 +628,7 @@
   function legendList() {
     var out = [];
     ['ls', 'rs', 'dpad', 'up', 'down', 'left', 'right'].concat(BTN).forEach(function (k) {
-      if (!LABEL[k]) return;
+      if (!LABEL[k] || isRemote() && !REMOTE[k] && k !== 'dpad' && k !== 'ls') return;
       var g = k in NAMES ? BTN[posOf(NAMES[k])] : k;   // nach Umbelegung: Symbol des echten Knopfs
       out.push([glyph(g), LABEL[k], g]);
     });
@@ -728,6 +736,7 @@
     if (!handled && e.form && e.form.requestSubmit && e.isConnected) { try { e.form.requestSubmit(); } catch (x) { } }
     if (doc.activeElement === e) { try { e.blur(); } catch (x) { } }
   }
+  function noIme(e) { if (isRemote()) e.setAttribute('inputmode', 'none'); }   // am TV nicht zusätzlich die Tastatur des Fernsehers öffnen
   function oskOpen(e) {
     if (osk && osk.el === e) return;
     if (!oskEl) {
@@ -737,7 +746,7 @@
         osk.r = +t.getAttribute('data-r'); osk.i = +t.getAttribute('data-i'); oskPress(oskKeys()[osk.r][osk.i]);
       });
     }
-    releaseAll(); clearRing();
+    releaseAll(); clearRing(); noIme(e);
     osk = { el: e, r: 1, i: 0, mode: e.type === 'number' || e.type === 'tel' ? 'sym' : 'abc', shift: 0, prev: oskState(), dir: '', next: 0 };
     if (NORM && NORM.hold) NORM.hold(true);
     if (!e.isContentEditable) { try { var L = e.value.length; e.setSelectionRange(L, L); } catch (x) { } }   // Cursor ans Ende (vorgegebener Text)
@@ -957,6 +966,12 @@
     if (!ms || opt.plain) { show(legendEl, false); return; }
     var l = legendList(); if (!l.length) return;
     legendBox();
+    if (isRemote()) {   // TV: schmale Zeile am unteren Rand, damit sie kein Menü verdeckt
+      legendEl.style.columns = 'auto'; legendEl.style.minWidth = ''; legendEl.style.bottom = '4px'; legendEl.style.padding = '4px 10px'; legendEl.style.width = 'max-content';
+      legendEl.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;font-size:11px;line-height:1.5">' + l.filter(function (x) { return x[2] !== 'ls' || !LABEL.dpad || !MOVES.test(LABEL.dpad); }).map(function (x) {
+        return '<span style="white-space:nowrap"><b style="padding:0 5px;margin-right:4px;border-radius:6px;background:' + (REMOTE_COL[x[2]] || '#334155') + '">' + (x[2] === 'ls' ? '✚' : x[0]) + '</b>' + x[1].replace(/</g, '&lt;') + '</span>'; }).join('') + '</div>';
+      show(legendEl, true); legendTimer = root.setTimeout(function () { show(legendEl, false); }, Math.min(ms, 5000)); return;
+    }
     legendEl.style.columns = '2 220px'; legendEl.style.minWidth = '';
     legendEl.innerHTML = '<div style="column-span:all;font-size:11px;letter-spacing:.06em;color:#7ff3ff;margin-bottom:4px">🎮 CONTROLLER · ' + glyph('select') + ' + ' + glyph('start') + ': Belegung ändern' + (hudBtn() ? ' · ' + glyph(hudBtn()) + ' halten: Knöpfe auf dem Bildschirm' : '') + '</div>' +
       l.map(function (x) { return '<div style="break-inside:avoid;white-space:nowrap"><b style="display:inline-block;min-width:26px;padding:0 5px;margin-right:6px;border-radius:7px;text-align:center;background:' + gcol(x[2]) + '">' + x[0] + '</b>' + x[1].replace(/</g, '&lt;') + '</div>'; }).join('');
@@ -1001,7 +1016,21 @@
   start();   // Controller, der schon vor dem Laden verbunden war
   root.setInterval(start, 1000);   // falls das Verbindungs-Ereignis fehlt (z. B. Fenster hatte beim Verbinden keinen Fokus, Bluetooth-Controller wacht auf)
 
+  // TV-Fernbedienung (device.js): Hat das Steuerkreuz im Spiel eine andere Aufgabe als Laufen/Lenken/Zielen, lenken die Pfeile dort den linken Stick –
+  // in Menüs und Fenstern bleiben sie das Steuerkreuz.
+  function remoteStick() {
+    if (!LABEL.ls || !MOVES.test(LABEL.ls) || MOVES.test(LABEL.dpad || '') || (!opt.info && opt.ls === 'arrows')) return false;
+    if (dlg || osk || menu || focusEl || cand || menuAt()) return false;
+    var a = doc.activeElement; if (a && /^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && usable(a)) return false;
+    for (var e = doc.elementFromPoint(root.innerWidth / 2, root.innerHeight / 2); e && e !== doc.body && e !== doc.documentElement; e = e.parentElement) {
+      if (e.tagName === 'CANVAS') return true;
+      var l = e.matches(SEL) ? [e] : e.querySelectorAll(SEL); for (var i = 0; i < l.length; i++) if (usable(l[i])) return false;
+    }
+    return true;
+  }
+
   root.EasyGamesPad = {
+    remote: function () { var first = NORM.remote(); start(); return first; }, remoteStick: remoteStick,
     version: 3, map: MAP, dpad: DPAD, labels: LABEL, binds: BIND, options: opt,
     enabled: function (on) { if (on === undefined) return enabled; enabled = !!on; if (!enabled) { releaseAll(); clearRing(); show(cursor, false); } return enabled; },
     // Leuchtrahmen auf einen bestimmten Knopf setzen (z. B. die erste Taste einer Bildschirmtastatur)
