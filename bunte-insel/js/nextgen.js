@@ -36,8 +36,14 @@ BI.NG = (function () {
   NG.hook = sh => { for (const k in U) sh.uniforms[k] = U[k]; };
 
   const SKYFN = `
+float biP5( float x ) { float y = x * x; return y * y * x; }
+#ifdef BI_LOW
+vec3 biLin( vec3 c ) { c = max( c, vec3( 0.0 ) ); return c * c; }
+vec3 biTone( vec3 c ) { c = ( c * ( 2.51 * c * 0.72 + 0.03 ) ) / ( c * ( 2.43 * c * 0.72 + 0.50 ) + 0.10 ); c = sqrt( clamp( c, 0.0, 1.0 ) ); float l = dot( c, vec3( 0.3, 0.59, 0.11 ) ); return clamp( mix( vec3( l ), c, 1.10 ), 0.0, 1.0 ); }
+#else
 vec3 biLin( vec3 c ) { return pow( max( c, vec3( 0.0 ) ), vec3( 2.2 ) ); }
 vec3 biTone( vec3 c ) { c = ( c * ( 2.51 * c * 0.72 + 0.03 ) ) / ( c * ( 2.43 * c * 0.72 + 0.50 ) + 0.10 ); c = pow( clamp( c, 0.0, 1.0 ), vec3( 0.4545 ) ); float l = dot( c, vec3( 0.3, 0.59, 0.11 ) ); return clamp( mix( vec3( l ), c, 1.10 ), 0.0, 1.0 ); }
+#endif
 `;
   const PARS = `
 uniform sampler2D biN; uniform float biT; uniform vec3 biSky; uniform vec3 biHor; uniform vec3 biGnd; uniform vec3 biSun; uniform vec3 biSunC; uniform float biNight; uniform float biWx; uniform float biQ; uniform float biCave;
@@ -129,11 +135,12 @@ void main() {
 	{
 		vec3 p = vBiL; float up = LN.y, dist = length( vViewPosition ), nearK = 1.0 - smoothstep( 25.0, 90.0, dist );
 		float flatK = 1.0 - smoothstep( 0.01, 0.05, length( fwidth( vBiN ) ) );
-		vec4 a = texture2D( biN, p.xz * 0.021 ), b = texture2D( biN, p.xz * 0.17 + 0.37 );
 		float floorK = smoothstep( 0.86, 0.97, up ) * flatK;
 		/* kleine Wasserflächen: See, Brunnen, Becken */
-		gloss *= 1.0 - 0.75 * green; float wat = floorK * smoothstep( 0.10, 0.30, alb.b - alb.r ) * smoothstep( 0.62, 0.78, alb.b ) * smoothstep( 0.42, 0.55, alb.g );
+		gloss *= 1.0 - 0.75 * green; float wat = floorK * smoothstep( 0.985, 0.998, up ) * smoothstep( 0.10, 0.30, alb.b - alb.r ) * smoothstep( 0.62, 0.78, alb.b ) * smoothstep( 0.42, 0.55, alb.g );
+		#ifndef BI_LOW
 		if ( biQ > 0.5 ) {
+			vec4 a = texture2D( biN, p.xz * 0.021 ), b = texture2D( biN, p.xz * 0.17 + 0.37 );
 			/* Wiese: warme und kühle Flecken, feine Halme, Mähstreifen */
 			float gr = green * floorK;
 			vec3 gA = alb * vec3( 0.80, 0.90, 0.66 ), gB = alb * vec3( 1.12, 1.04, 0.74 );
@@ -174,6 +181,7 @@ void main() {
 			ao *= mix( 1.0, 0.70 + 0.30 * smoothstep( 0.0, 1.3, vBiW.y + ( w.g - 0.5 ) * 0.5 ), wall * step( -0.5, vBiW.y ) );
 			bump = vec3( b.g - 0.5, 0.0, a.g - 0.5 ) * ( gr * 0.16 + bare * 0.06 );
 		}
+		#endif
 		if ( wat > 0.01 ) {
 			vec4 r1 = texture2D( biN, p.xz * 0.10 + vec2( biT * 0.018, biT * 0.011 ) ), r2 = texture2D( biN, p.zx * 0.13 - vec2( biT * 0.015, -biT * 0.02 ) );
 			bump += vec3( r1.a - r2.g, 0.0, r2.a - r1.g ) * 0.30 * wat; wet = wat; gloss = mix( gloss, 0.95, wat );
@@ -187,7 +195,7 @@ void main() {
 	/* Haut: rosiger Ton und Licht, das leicht durchscheint */
 	float skin = ${PH ? 'smoothstep( 0.12, 0.3, alb.r ) * smoothstep( 0.42, 0.52, alb.g / max( alb.r, 0.01 ) ) * smoothstep( 0.86, 0.72, alb.g / max( alb.r, 0.01 ) ) * smoothstep( 0.20, 0.30, alb.b / max( alb.r, 0.01 ) ) * smoothstep( 0.78, 0.62, alb.b / max( alb.r, 0.01 ) )' : '0.0'}; alb = mix( alb, alb * vec3( 1.08, 1.0, 1.24 ), skin );
 	vec3 N = inverseTransformDirection( normal, viewMatrix ), VW = inverseTransformDirection( V, viewMatrix );
-	float nv = clamp( dot( normal, V ), 0.0, 1.0 ), fr = pow( 1.0 - nv, 4.0 );
+	float nv = clamp( dot( normal, V ), 0.0, 1.0 ), fr = ( 1.0 - nv ) * ( 1.0 - nv ); fr *= fr;
 	vec3 sky = biLin( biSky ), hor = biLin( biHor ), gnd = biLin( biGnd );
 	/* Himmelslicht von oben, warmes Bodenlicht von unten */
 	float hw = N.y * 0.5 + 0.5; vec3 amb = vec3( 0.0 );
@@ -197,7 +205,7 @@ void main() {
 	#if NUM_HEMI_LIGHTS > 1
 		amb += biLin( hemisphereLights[ 1 ].skyColor ) * 0.4;
 	#endif
-	amb += vec3( 0.050, 0.066, 0.105 ) * biNight * ( 1.0 - biCave ) * ${PH ? '2.1' : '1.0'}; /* Mondlicht: nachts bleibt alles gut erkennbar */
+	amb += vec3( 0.082, 0.100, 0.150 ) * biNight * ( 1.0 - biCave ) * ${PH ? '2.1' : '1.0'}; /* Mondlicht: nachts bleibt alles gut erkennbar */
 	vec3 lit = amb * ao * alb, spec = vec3( 0.0 );
 	float shadow = 1.0;
 	#if NUM_DIR_LIGHTS > 0
@@ -213,7 +221,9 @@ void main() {
 		dl = mix( dl, max( nl * 0.7 + 0.3, 0.0 ), leaf * 0.8 );
 		lit += alb * sc * dl * shadow * mix( 1.0, ao, 0.4 );
 		/* Licht scheint durch Blätter und Halme */
+		#ifndef BI_LOW
 		lit += alb * sc * leaf * 0.35 * pow( max( dot( -V, L ), 0.0 ), 3.0 ) * shadow;
+		#endif
 		vec3 H = normalize( L + V ); float se = mix( 12.0, 420.0, gloss * gloss );
 		lit += alb * vec3( 1.0, 0.32, 0.20 ) * sc * skin * 0.22 * smoothstep( -0.6, 0.4, nl );
 		spec += sc * pow( max( dot( normal, H ), 0.0 ), se ) * gloss * gloss * ( 0.55 + 2.2 * wet ) * shadow * step( 0.0, nl );
@@ -235,14 +245,23 @@ void main() {
 	#endif
 	#ifdef USE_FOG
 		float biF = smoothstep( fogNear, fogFar, fogDepth ); biF *= 1.0 - 0.25 * smoothstep( 4.0, 60.0, vBiW.y );
-		vec3 fc = fogColor + vec3( 0.16, 0.10, 0.02 ) * pow( max( dot( -VW, biSun ), 0.0 ), 5.0 ) * ( 1.0 - biNight ) * ( 1.0 - biWx );
+		vec3 fc = fogColor + vec3( 0.16, 0.10, 0.02 ) * biP5( max( dot( -VW, biSun ), 0.0 ) ) * ( 1.0 - biNight ) * ( 1.0 - biWx );
 		gl_FragColor.rgb = mix( gl_FragColor.rgb, fc, biF );
 	#endif
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
 }`;
   T.ShaderLib.lambert.vertexShader = T.ShaderLib.phong.vertexShader = VERT;
-  T.ShaderLib.lambert.fragmentShader = FRAG(false); T.ShaderLib.phong.fragmentShader = FRAG(true);
+  /* Sparstufe (BI_LOW): eigener, kurzer Shader ohne Oberflächen-Texturen. Ein bloßes if im Shader kostet auf schwachen Grafikchips trotzdem Rechenzeit. */
+  let low = null;
+  let scene = null;
+  function setLow(v) {
+    if (low === v) return; const first = low === null; low = v; const d = v ? '#define BI_LOW\n' : '';
+    T.ShaderLib.lambert.fragmentShader = d + FRAG(false); T.ShaderLib.phong.fragmentShader = d + FRAG(true);
+    if (!first && scene) scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) if (m.isMeshLambertMaterial || m.isMeshPhongMaterial) m.needsUpdate = true; });
+  }
+  for (const M of [T.MeshLambertMaterial, T.MeshPhongMaterial]) M.prototype.customProgramCacheKey = function () { return (low ? 'L' : 'H') + this.onBeforeCompile.toString(); };
+  setLow(false);
   T.MeshLambertMaterial.prototype.onBeforeCompile = T.MeshPhongMaterial.prototype.onBeforeCompile = NG.hook;
   /* WebGL 1: fwidth braucht die Erweiterung */
   for (const M of [T.MeshLambertMaterial, T.MeshPhongMaterial]) Object.defineProperty(M.prototype, 'extensions', { value: { derivatives: true }, writable: true });
@@ -300,7 +319,7 @@ void main() {
   };
 
   /* ---------- Schatten der Sonne: Karte folgt dem Spieler, in ganzen Bildpunkten (kein Flimmern) ---------- */
-  let R = null, scene = null, sun = null, coarse = false, shK = 0, scanT = 0, shOn = false, frameN = 0;
+  let R = null, sun = null, coarse = false, shK = 0, scanT = 0, shOn = false, frameN = 0;
   const SUN = new V3(60, 82, 40).normalize(), _x = new V3(), _y = new V3(), _c = new V3();
   NG.sunDir = SUN; U.biSun.value.copy(SUN);
   NG.init = function (o) {
@@ -311,7 +330,7 @@ void main() {
     _y.set(0, 1, 0).cross(SUN).normalize(); _x.copy(SUN).cross(_y).normalize(); NG.setTier(o.tier);
   };
   NG.setTier = function (t) {
-    if (NG.force === '1') t = 0; else if (NG.force === '0' || NG.soft) t = 2; NG.tier = t; U.biQ.value = t < 2 ? 1 : 0;
+    if (NG.force === '1') t = 0; else if (NG.force === '0' || NG.soft) t = 2; NG.tier = t; U.biQ.value = t < 2 ? 1 : 0; setLow(t > 1);
     const on = t < 2; if (on !== shOn) { shOn = on; sun.castShadow = on; scanT = 0; } if (NG.onTier) NG.onTier(t);
   };
   NG.shadows = () => shOn;

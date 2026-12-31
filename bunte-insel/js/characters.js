@@ -94,7 +94,7 @@
   let charMat = null;
   BI.charMat = () => charMat || (charMat = (() => {
     const m = new T.MeshPhongMaterial({ vertexColors: true, shininess: 26, specular: 0x1c1c1c });
-    if (!BI.NG.on) m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',
+    if (!(BI.NG && BI.NG.on)) m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',
       'float biRim = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ); outgoingLight *= 1.0 + 0.5 * biRim * biRim * biRim; gl_FragColor = vec4( outgoingLight, diffuseColor.a );'); };
     return m;
   })());
@@ -170,7 +170,7 @@
       P.push([sx*R*f,1.462+Math.cos(ph)*R*.93-dn,cz*R*f-.016]); O.push([sx,Math.cos(ph)*(1-dn*2)+.001,cz]); const k=Math.sin(Math.min(1,.18+t*1.02)*Math.PI*.86); W.push(Math.max(.004,w*(.45+.75*k)*(t>.82?(1-t)/.18*.9+.1:1))); D.push(Math.max(.003,.036*(.5+.6*k)*(t>.82?(1-t)/.18*.9+.1:1))); }
       b.strand(P,O,W,D,root,lite); };
     const LEN={bowl:[1.20,1.66,2.02,0],fringe:[1.24,1.60,2.0,0],short:[1.02,1.50,1.95,0],pixie:[1.10,1.70,1.95,0],side:[1.02,1.52,1.95,0],curtain:[1.05,1.72,2.05,0],long:[1.08,1.72,1.85,.52],wavy:[1.10,1.72,1.85,.46],bob:[1.18,1.74,1.88,.17],mullet:[1.05,1.50,1.9,.30],shaggy:[1.18,1.70,2.05,.03],spiky:[.98,1.40,1.9,0],bun:[.92,1.45,1.85,0],topknot:[.92,1.45,1.85,0],twinbuns:[1.10,1.50,1.85,0],pig:[1.12,1.50,1.85,0],braids:[1.10,1.50,1.85,0],ponytail:[1.0,1.50,1.85,0],dreads:[1.0,1.45,1.8,0],mohawk:[.85,1.30,1.7,0]}[st];
-    if(LEN&&BI.NG.on){ const n=17,h1=(k)=>{const q=Math.sin(k*91.7+st.length*13.1)*4371.3;return q-Math.floor(q);};
+    if(LEN&&BI.NG&&BI.NG.on){ const n=17,h1=(k)=>{const q=Math.sin(k*91.7+st.length*13.1)*4371.3;return q-Math.floor(q);};
       for(let k=0;k<n;k++){ const a=(k+.5)/n*Math.PI*2-Math.PI, f=Math.abs(a), r=h1(k); let end=f<.95?LEN[0]:f<1.55?LEN[0]+(LEN[1]-LEN[0])*(f-.95)/.6:f<2.2?LEN[1]+(LEN[2]-LEN[1])*(f-1.55)/.65:LEN[2]; end+=(r-.5)*.10;
         const back=f>1.35, drop=LEN[3]&&back?LEN[3]*(.86+r*.28):0; let sweep=st==='side'||st==='pixie'?.42:st==='curtain'||st==='long'||st==='wavy'?(f<1?Math.sign(a)*.55:0):f<1?(r-.5)*.30:0;
         strand(a,end,drop,.062+r*.012,st==='spiky'?.10+r*.05:st==='shaggy'?.05*r:st==='wavy'&&back?.02:0,sweep,st==='wavy'?.22:st==='mullet'?.12:drop?.05:0); } }
@@ -185,6 +185,6 @@
     if(st==='dreads')for(let j=0;j<8;j++){const a=.65+j/7*5.0,x=Math.sin(a)*.28,z=Math.cos(a)*-.27-.04;lock(x,1.43,z,.052,.85,3,1);}
     if(o.hair2!=null)for(const x of [-.1,.06])b.sph(x,1.721,.05,.027,o.hair2,0,.65,.4,3);
     // Subtle parting and separated locks add readability without a texture download.
-    if(!BI.NG.on&&['short','side','pixie','bowl'].includes(st))b.arc(-.015,1.62,-.025,.11,.12,.008,shade,.15,Math.PI-.15,8);
+    if(!(BI.NG && BI.NG.on)&&['short','side','pixie','bowl'].includes(st))b.arc(-.015,1.62,-.025,.11,.12,.008,shade,.15,Math.PI-.15,8);
   };
 })();

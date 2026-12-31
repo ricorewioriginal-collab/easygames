@@ -7,6 +7,8 @@ Kinderspiel mit kleiner offener Insel-Welt (Three.js r128 per CDN, sonst keine B
 - **Figuren, Hunde, Bäume, Gras**: runde Körper aus einem Guss, Strähnen-Frisuren, Laubkronen aus Blättern, abgerundete Kanten, Rasen, der sich um den Helden biegt.
 - **Oberfläche**: Ladebild aus dem Spiel (`loading.webp`), Startmenü mit dem Helden im Bild, Insel-Handy mit großen Kacheln, Dialoge mit Porträt und laufendem Text, dunkles Glas für die Spielanzeige. Eine Schrift (Fredoka, OFL, `fonts/`) und ein Symbolsatz (Phosphor Icons, MIT, `js/icons.js`), beides liegt offline bei. Alle Element-IDs und die Bedienung mit Touch, Tastatur, Controller und Fernseher sind gleich geblieben.
 - **Spielgefühl** (`js/feel.js`, `?feel=0` aus): weiches An- und Auslaufen, Landung mit Staub und Federn, Kameraflug beim Start und beim Zaubern, mehr Weite bei Tempo, Ortsnamen beim Betreten, Sterne fliegen zur Anzeige. „Weniger Bewegung“ im Betriebssystem wird beachtet.
+- **Minispiele** (`js/minilook.js`): 16 gerenderte Kulissen und 156 3D-Figuren (`minis/*.webp`, Lageplan `js/minisprites.js`), Titelkarte mit 3-2-1, Anzeige, Kombo und Schlussbild. Regeln, Punkte und Zufallsfolgen sind unverändert, dadurch passen Rekorde und Duelle weiter. Neu erzeugen: `NODE_PATH=$(npm root -g) node bunte-insel/tools/make-minis.cjs` (Modelle in `tools/mini-modelle.js`, Kulissen in `tools/mini-kulissen.js`). `?mgintro=0` überspringt die Titelkarte.
+- **Sparstufe**: Stufe 2 nutzt einen eigenen kurzen Shader (`BI_LOW`) ohne Oberflächen-Texturen, damit auch schwache Geräte flüssig bleiben.
 - **Töne** (`js/audio.js`): Schritte und Landung je Untergrund, Menütöne, Brandung, Wind, Vögel am Tag und Grillen in der Nacht, weichere Musik mit Raumklang.
 
 ## Held und Freunde

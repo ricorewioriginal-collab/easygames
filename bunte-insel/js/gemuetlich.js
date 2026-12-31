@@ -55,14 +55,14 @@ BI.Cozy = (function () {
   }
   /* Laubkrone der neuen Bäume: glatter Kern + echte kleine Blätter (BI.leafBall) */
   function leaves(S, r, cx, cy, cz, v, sy, leaf) {
-    const L = BI.leafBall(v, Math.round((80 + r * 75) * (typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches ? .55 : 1))), c = new THREE.Vector3(); let n0 = S.p.length / 3;
+    const L = BI.leafBall(v, Math.round((17 + r * 15) * (typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches ? .55 : 1))), c = new THREE.Vector3(); let n0 = S.p.length / 3;
     for (let i = 0; i < L.k.length; i++) { const x = L.p[i * 3] * r * .98 + cx, y = L.p[i * 3 + 1] * r * .98 * (sy || 1) + cy, z = L.p[i * 3 + 2] * r * .98 + cz, q = leaf(x, y, z, L.n[i * 3], L.n[i * 3 + 1], L.n[i * 3 + 2]), f = L.k[i] * 1.06; S.p.push(x, y, z); S.n.push(L.n[i * 3], L.n[i * 3 + 1], L.n[i * 3 + 2]); S.c.push(Math.min(1, q[0] * f), Math.min(1, q[1] * f), Math.min(1, q[2] * f)); S.i.push(n0++); }
   }
   function broadleaf(o) {
     if (BI.NG.on) {
       const S = new Shape(); trunk(S, o.th, .24, .42, o.bark); const leaf = leafColor(o.base, o.hi, o.th - .6, o.th + o.cr * 2.2), cy = o.th + o.cr * .6;
       leaves(S, o.cr * 1.08, 0, cy, 0, 0, .92, leaf); for (let k = 0; k < o.n - 2; k++) { const a = k / (o.n - 2) * Math.PI * 2 + .4, d = o.cr * .86, r = o.cr * (.56 + h3(k, 3, o.n) * .18); leaves(S, r, Math.sin(a) * d, cy - o.cr * .18 + (k & 1 ? .32 : -.08), Math.cos(a) * d, k % 3, .92, leaf); } leaves(S, o.cr * .68, .12, cy + o.cr * .74, -.1, 1, .95, leaf);
-      if (o.dots) { const D = col(o.dots); for (let k = 0; k < 16; k++) { const a = k * 2.4, e = .1 + h3(k, 1, 2) * 1.1, r = o.cr * 1.42; S.add(new THREE.IcosahedronGeometry(.12, 1).translate(Math.sin(a) * Math.cos(e) * r, cy + Math.sin(e) * r * .8, Math.cos(a) * Math.cos(e) * r), () => D); } }
+      if (o.dots) { const D = col(o.dots); for (let k = 0; k < 16; k++) { const a = k * 2.4, e = .1 + h3(k, 1, 2) * 1.1, r = o.cr * 1.42; S.add(new THREE.IcosahedronGeometry(.12, 0).translate(Math.sin(a) * Math.cos(e) * r, cy + Math.sin(e) * r * .8, Math.cos(a) * Math.cos(e) * r), () => D); } }
       return S.geo();
     }
     const S = new Shape(); trunk(S, o.th, .26, .4, o.bark);
@@ -93,7 +93,7 @@ BI.Cozy = (function () {
   }
   function bush(o) {
     if (BI.NG.on) { const S = new Shape(), leaf = leafColor(o.base, o.hi, 0, o.r * 2); leaves(S, o.r, 0, o.r * .68, 0, 0, .85, leaf); for (let k = 0; k < 3; k++) { const a = k * 2.1 + .3, d = o.r * .7; leaves(S, o.r * .62, Math.sin(a) * d, o.r * .46, Math.cos(a) * d, k, .85, leaf); }
-      if (o.dots) { const D = col(o.dots); for (let k = 0; k < 11; k++) { const a = k * 2.4, e = .2 + h3(k, 5, 1) * .9, r = o.r * 1.18; S.add(new THREE.IcosahedronGeometry(.085, 1).translate(Math.sin(a) * Math.cos(e) * r, o.r * .66 + Math.sin(e) * r * .75, Math.cos(a) * Math.cos(e) * r), () => D); } }
+      if (o.dots) { const D = col(o.dots); for (let k = 0; k < 11; k++) { const a = k * 2.4, e = .2 + h3(k, 5, 1) * .9, r = o.r * 1.18; S.add(new THREE.IcosahedronGeometry(.085, 0).translate(Math.sin(a) * Math.cos(e) * r, o.r * .66 + Math.sin(e) * r * .75, Math.cos(a) * Math.cos(e) * r), () => D); } }
       return S.geo(); }
     const S = new Shape(), leaf = leafColor(o.base, o.hi, 0, o.r * 2);
     S.add(blob(o.r, 2, 0, o.r * .75, 0, .25, .85), leaf);

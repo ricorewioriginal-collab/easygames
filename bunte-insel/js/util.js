@@ -1,6 +1,7 @@
 'use strict';
 /* Bunte Insel – Grundlagen: Mathe, Zufall, Geometrie-Bündelung (Batch), Spielfigur, Partikel */
 const BI = window.BI = {};
+BI.NG = { on: false }; /* neue Grafik: nextgen.js ersetzt diesen Platzhalter; ohne die Datei (Tests) bleibt alles bei der einfachen Darstellung */
 BI.TAU = Math.PI * 2;
 BI.clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 BI.lerp = (a, b, t) => a + (b - a) * t;
@@ -69,7 +70,7 @@ BI.store = {
     for (let i = 0; i < P.count; i++) { dir.fromBufferAttribute(P, i); const u = dir.y / .80, f = 1 + Math.sin(dir.x * 5 + seed) * Math.cos(dir.z * 4.3 + seed * 2) * .07; p.push(dir.x * f, dir.y * f, dir.z * f); dir.normalize(); nn.push(dir.x, dir.y, dir.z); k.push(.60 + .30 * (u * .5 + .5)); }
     for (let i = 0; i < n; i++) {
       const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), a = i * 2.39996; dir.set(Math.sin(a) * rr, y, Math.cos(a) * rr); up.set(rn() - .5, rn() - .1, rn() - .5); t.copy(up).addScaledVector(dir, -up.dot(dir)).normalize(); b.crossVectors(dir, t);
-      const L = .34 + rn() * .16, W = .13 + rn() * .06, lift = .06 + rn() * .20, R0 = .82 + rn() * .16, f = (.70 + .42 * (y * .5 + .5)) * (.80 + rn() * .42), pt = (u, v, h) => [dir.x * (R0 + h) + t.x * u + b.x * v, dir.y * (R0 + h) + t.y * u + b.y * v, dir.z * (R0 + h) + t.z * u + b.z * v];
+      const gs = Math.min(1.6, Math.max(1, Math.sqrt(120 / n))), L = (.34 + rn() * .16) * gs, W = (.13 + rn() * .06) * gs, lift = .06 + rn() * .20, R0 = .82 + rn() * .16, f = (.70 + .42 * (y * .5 + .5)) * (.80 + rn() * .42), pt = (u, v, h) => [dir.x * (R0 + h) + t.x * u + b.x * v, dir.y * (R0 + h) + t.y * u + b.y * v, dir.z * (R0 + h) + t.z * u + b.z * v];
       const A = pt(-L * .5, 0, 0), B = pt(0, W, lift * .7), C = pt(L * .62, 0, lift), D = pt(0, -W, lift * .7);
       for (const [q3, f3] of [[A, f * .82], [B, f], [C, f * 1.12], [A, f * .82], [C, f * 1.12], [D, f]]) { p.push(...q3); k.push(f3); const nx = dir.x + (q3 === B ? b.x : q3 === D ? -b.x : 0) * .35, ny = dir.y + .15, nz = dir.z + (q3 === B ? b.z : q3 === D ? -b.z : 0) * .35, l = Math.hypot(nx, ny, nz); nn.push(nx / l, ny / l, nz / l); }
     }
@@ -129,20 +130,20 @@ BI.store = {
       if (BI.NG.on && this.constructor === BI.Batch) {
         const a = Math.max(w, d), c = Math.min(w, d), m = Math.min(w, h, d);
         if (h <= .13 && y > 2.2 && a >= 2 && a <= 4.2 && c <= .95 && (rx || rz || h <= .1) && isGreen(color)) { const al = d >= w; this._push(base('frond', frondBase), x, y - a * .10, z, rx, ry + (al ? 0 : Math.PI / 2), rz, Math.max(c, .5) * 1.9, a * .55, a * 1.16, color, jit); return; }
-        if (SOFTBOX && m >= .3 && a <= 9 && h <= 6) { const q = Math.min(.07, m * .16), key = 'rb' + Math.round(w * 20) + '|' + Math.round(h * 20) + '|' + Math.round(d * 20); this._push(base(key, () => roundBox(w, h, d, q)), x, y + h / 2, z, rx, ry, rz, 1, 1, 1, color, jit); return; }
+        if (SOFTBOX && m >= .45 && a <= 9 && h <= 6) { const q = Math.min(.07, m * .16), key = 'rb' + Math.round(w * 20) + '|' + Math.round(h * 20) + '|' + Math.round(d * 20); this._push(base(key, () => roundBox(w, h, d, q)), x, y + h / 2, z, rx, ry, rz, 1, 1, 1, color, jit); return; }
       }
       this._push(base('box', () => nonIdx(new THREE.BoxGeometry(1, 1, 1))), x, y + h / 2, z, rx, ry, rz, w, h, d, color, jit);
     }
     cyl(x, y, z, rt, rb, h, color, seg = 8, rx = 0, ry = 0, rz = 0, jit = 0) {
-      if (BI.NG.on && this.constructor === BI.Batch && seg >= 6) { const R = Math.max(rt, rb); seg = Math.max(seg, R > 2 ? 32 : R > .8 ? 22 : R > .25 ? 14 : 8); }
+      if (BI.NG.on && this.constructor === BI.Batch && seg >= 6) { const R = Math.max(rt, rb); seg = Math.max(seg, R > 2 ? 28 : R > .8 ? 18 : R > .25 ? 12 : 8); }
       const key = 'cyl' + seg + '|' + rt + '|' + rb;
       this._push(base(key, () => nonIdx(new THREE.CylinderGeometry(rt, rb, 1, seg), seg >= 6)), x, y + h / 2, z, rx, ry, rz, 1, h, 1, color, jit);
     }
     cone(x, y, z, r, h, color, seg = 6, jit = 0) { this.cyl(x, y, z, 0, r, h, color, seg, 0, 0, 0, jit); }
     sph(x, y, z, r, color, detail = 1, sx = 1, sy = 1, sz = 1, jit = 0) {
       if (BI.NG.on && this.constructor === BI.Batch) {
-        if (r >= .5 && r < 3.4 && sy >= .55 && sx < 1.7 && isLeaf(color)) { const v = Math.abs(Math.round(x * 3 + z * 5)) % 3, big = r > 1.05; this._push(base('leaf' + v + big, () => leafBall(v, (big ? 190 : 90) * (SOFTBOX ? 1 : .5) | 0)), x, y, z, 0, (x * 7 + z * 3) % 6.28, 0, r * sx * .95, r * sy * .95, r * sz * .95, color, jit); return; }
-        if (r >= .9) detail = Math.max(detail, 3); else if (r >= .4) detail = Math.max(detail, 2);
+        if (r >= .5 && r < 3.4 && sy >= .55 && sx < 1.7 && isLeaf(color)) { const v = Math.abs(Math.round(x * 3 + z * 5)) % 3, big = r > 1.05; this._push(base('leaf' + v + big, () => leafBall(v, (big ? 64 : 36) * (SOFTBOX ? 1 : .5) | 0)), x, y, z, 0, (x * 7 + z * 3) % 6.28, 0, r * sx * .95, r * sy * .95, r * sz * .95, color, jit); return; }
+        if (r >= 1.6) detail = Math.max(detail, 3); else if (r >= .4) detail = Math.max(detail, 2);
       }
       this._push(base('sphere' + detail, () => nonIdx(new THREE.SphereGeometry(1, Math.max(8, 8 + detail * 4), Math.max(6, 6 + detail * 2)), true)), x, y, z, 0, 0, 0, r * sx, r * sy, r * sz, color, jit);
     }

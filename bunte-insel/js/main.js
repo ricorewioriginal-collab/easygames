@@ -648,6 +648,7 @@
     if (mini.active) { if (e.code === 'Escape') $('mgExit').click(); return; }
     if (themen.open && themen.key(e.code)) { e.preventDefault(); return; }
     if (kids.open && state === 'play') { if (e.code === 'Escape' && kids.open !== 'break') { kids.close(); e.preventDefault(); } else kids.keydown(e.code) && e.preventDefault(); return; }
+    if (guideOpen && state === 'play' && e.code === 'Escape') { closeGuide(); e.preventDefault(); return; }
     if (gamesOpen && e.code === 'Escape') { closeGames(); e.preventDefault(); return; }
     if (wardOpen && e.code === 'Escape') { closeWard(); e.preventDefault(); return; }
     if (pack.open && (e.code === 'Escape' || e.code === 'KeyI')) { pack.close(); e.preventDefault(); return; }
@@ -2227,7 +2228,7 @@
         dx = fx_ * jy + rx * jx; dz = fz_ * jy + rz * jx; const l = Math.hypot(dx, dz) || 1; const m = Math.min(1, Math.hypot(jx, jy));
         P.h += BI.angDiff(P.h, Math.atan2(dx, dz)) * Math.min(1, dt * 14); dx = dx / l * spd * m; dz = dz / l * spd * m;
       }
-      { const k = 1 - Math.exp(-(jx || jy ? 16 : 20) * dt); P.gx = (P.gx || 0) + (dx - (P.gx || 0)) * k; P.gz = (P.gz || 0) + (dz - (P.gz || 0)) * k; if (!jx && !jy && Math.hypot(P.gx, P.gz) < .25) P.gx = P.gz = 0; dx = P.gx; dz = P.gz; } /* weich anlaufen und auslaufen statt ruckartig */
+      { const k = 1 - Math.exp(-(jx || jy ? 28 : 24) * dt); P.gx = (P.gx || 0) + (dx - (P.gx || 0)) * k; P.gz = (P.gz || 0) + (dz - (P.gz || 0)) * k; if (!jx && !jy && Math.hypot(P.gx, P.gz) < .25) P.gx = P.gz = 0; dx = P.gx; dz = P.gz; } /* weich anlaufen und auslaufen statt ruckartig */
       /* Bewegung in kurzen Schritten auflösen: so kann auch ein langer Frame keine Wand überspringen.
          Sprünge gehen weiter über niedrige Hindernisse, aber nicht durch Haus- oder Weltwände. */
       const moveX = dx * dt, moveZ = dz * dt, moveSteps = Math.max(1, Math.ceil(Math.hypot(moveX, moveZ) / .22));
