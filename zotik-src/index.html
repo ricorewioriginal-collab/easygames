@@ -430,6 +430,32 @@ body.wtc #banner,body.wtc #zone{opacity:0!important}
  .mc-b{height:14px!important}.mc-b span{font-size:9.5px!important;line-height:14px!important}
  #mbox .mb>#mResume,#mbox .mb>#saveBtn,#mbox .mb>#mMore{flex:0 1 auto!important}
 }
+/* ===== Fehlerbehebung HUD (Handy): Zahlen in den Balken mittig, Gefährten-Leiste bricht um und läuft nie unter die Minikarte ===== */
+.bar span{top:50%!important;transform:translateY(-50%);line-height:1!important;white-space:nowrap}
+#mates{flex-wrap:wrap;max-width:100%;row-gap:12px}
+#mates i.pm{background-size:cover;background-position:center top}
+body.touch #mates{gap:5px 6px}body.touch #mates i{width:34px;height:34px;font-size:17px}
+body.touch #mates .pm::after{right:auto;left:50%;transform:translateX(-50%);bottom:-8px;font-size:8px;padding:0 3px;z-index:2}
+body.touch #lcol{max-width:calc(100vw - 150px - max(12px,env(safe-area-inset-left)))}
+
+/* ===== Handy: Aktionstasten im Daumenbogen um „Angriff“, größeres Befehlsmenü (öffnet nach oben) ===== */
+body.touch #skills{width:260px;height:250px}
+body.touch #skills #bAtk{right:0;bottom:0;width:96px;height:96px}
+body.touch #skills #bDodge{width:74px;height:74px;right:106px;bottom:4px}
+body.touch #skills #bJump{width:68px;height:68px;right:90px;bottom:96px;left:auto}
+body.touch #skills #bUse{width:74px;height:74px;right:6px;bottom:106px}
+body.touch #skills #bLock{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;right:168px;bottom:100px;font-size:23px;background:rgba(30,24,62,.72);border:3px solid #ff8da1}
+body.touch #skills #bLock .bl{display:block;font-size:9.5px;color:#ddd6f5}
+body.touch #deck{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+body.touch #deck .dh{order:2;padding:10px 16px!important;font-size:14px!important}
+body.touch #deck{width:max-content!important;min-width:128px;max-width:min(168px,44vw)!important}body.touch #deck button{order:1;min-height:40px!important;padding:7px 11px!important;font-size:13.5px!important;width:100%;gap:4px}body.touch #deck button small{display:none}body.touch #deck button span{overflow:hidden;text-overflow:ellipsis}
+body.touch #deck.open{padding:6px;gap:5px}
+@media (orientation:portrait){body.touch #deck{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 178px)}}
+/* Querformat: Befehle in zwei Spalten mit flachen Feldern, damit die Liste nie über den Bildrand ragt */
+@media (orientation:landscape){body.touch #deck.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:252px!important;max-width:calc(100vw - 440px)!important;min-width:200px}
+body.touch #deck.open .dh{grid-column:1/-1;order:2;justify-self:start;padding:6px 12px!important;font-size:13px!important}
+body.touch #deck.open button{min-height:34px!important;padding:4px 9px!important;font-size:12.5px!important}}
+@media (orientation:landscape) and (max-height:400px){body.touch #deck.open button{min-height:30px!important;font-size:12px!important}body.touch #deck.open{gap:3px;padding:4px}}
 </style>
 </head>
 <body>
