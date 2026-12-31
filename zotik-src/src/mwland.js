@@ -347,6 +347,10 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.teil('wecker', -54, 22, { ry: .4, s: 1.3 }, () => b.cyl(-54, .1, 22, .4, .14, 0xd8b040, { mat: { m: .9, r: .3 } })); b.glow(0xffd060, 2, -54, .4, 22, .5);
       // Kidds Bucht: die Jolly Roger vor Anker (Rumpf begehbar, Masten, Segel, Totenkopfflagge)
       const sx = 30, sz = -94, sy = Math.max(-.4, h(sx, sz)) + .2;
+      { const W = 0x6a4a30; // Landungssteg vom Strand (x≈54) zum Schiff, dann Stufen aufs Deck
+        for (let x = 53; x >= 36; x -= 2.5) { b.box(x, -.6, -92, 2.6, 1, 2.2, W, { tex: 'wood' }); b.plat(x, -92, 1.3, 1.1, .4); }
+        b.box(34.6, -.4, -92, 2, 1.6, 2.2, W, { tex: 'wood' }); b.plat(34.6, -92, 1, 1.1, 1.2); b.plat(30, -94, 2.6, 7.4, sy + 2.2, 2.2); }
+      gate(b, sx, sz - 5.2, 2.3, { k: 'hall', y: sy + 2.2, ds: .6, name: 'Kapitänskajüte der Jolly Roger', who: 'Der Bootsmann Smee', g: 'm', col: 0x7a2a1a, wall: 0x6a4a30, lines: ['Hier schläft Käpt’n Hook, wenn er nicht gerade Kinder jagt. Fass nichts an, das Krokodil tickt noch immer.', 'In der Truhe liegt Beute. Aber sag nicht, dass du sie von mir hast.'] });
       b.teil('schiff', sx, sz, { abs: 1, y: sy }, () => { b.box(sx, sy, sz, 6, 2.2, 15, 0x3a2a1a, { solid: 1, tex: 'wood' }); b.box(sx, sy + 2.2, sz - 5.2, 6, 1.6, 4.6, 0x4a3420, { solid: 1, tex: 'wood' }); b.box(sx, sy, sz + 7.4, 4.2, 2.2, 4.2, 0x3a2a1a, { ry: Math.PI / 4, tex: 'wood' }); b.box(sx, sy + 1.6, sz + 10.2, .25, .25, 3, 0x4a3420);
       for (const s of [-1, 1]) b.box(sx + s * 2.9, sy + 2.2, sz + 1, .2, .7, 10, 0x2a1e14);
       for (const [dz, ht] of [[3, 11], [-2, 13]]) { b.cyl(sx, sy + 2.2, sz + dz, .22, ht, 0x4a3420, { lo: 1 }); for (let k = 0; k < 2; k++) { const sl = b.box(sx, sy + 5 + k * 4, sz + dz, 5 - k * 1.2, 3, .08, 0x1a1a22, { cast: false }); A.sway(sl, dz + k); } }
@@ -522,6 +526,8 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.tmap = { 0x5a5a5a: 'wood', 0x6a6a6a: 'wood', 0x7a7a7a: 'stone' };
       const dreh = (name, x, y, z, sp, fn) => { const q = b.teil(name, x, z, { abs: 1, y }, fn); if (q) A.spin(q, sp); };   // Bausatzteil, das sich dreht
       // Raddampfer „Tuut-Tuut“ im Hafenbecken: Rumpf, Kajüte, zwei Schornsteine mit Rauch, drehende Schaufelräder
+      b.box(46.3, -.4, -28, 1.8, 1.3, 2, 0x7a7a7a); b.plat(46.3, -28, .9, 1, .85); b.box(48.4, -.4, -28, 2.4, 2.2, 2, 0x7a7a7a); b.plat(48.4, -28, 1.2, 1, 1.7); b.plat(58, -30, 8, 3, 1.7, 1.7);   // Landungssteg vom Kai aufs Deck
+      gate(b, 58, -30, 2.2, { k: 'hall', y: 1.7, ds: .6, name: 'Salon des Raddampfers', who: 'Kapitän Kurbel', g: 'm', col: 0x6a6a6a, wall: 0xe8e8e8, lines: ['Willkommen im Salon der Tuut-Tuut! Jede Fahrt beginnt hier mit einem Lied.', 'Seit der Riss da ist, fährt sie nur noch in Schwarzweiß. Aber sie fährt.'] });
       b.teil('dampfer', 58, -30, { abs: 1 }, () => { b.box(58, -.9, -30, 16.4, .9, 6.2, BK); b.box(58, 0, -30, 16, 1.7, 6, WH, P); b.box(58, 1.7, -30, 9, 2.2, 4.4, WH, P); b.box(58, 3.9, -30, 10, .16, 5, BK);
       for (let i = 0; i < 5; i++) b.box(54.6 + i * 1.7, 2.6, -27.75, .8, .8, .05, 0xfff8e0, { mat: { e: 0xfff0c0, ei: 1.2 }, cast: false });
       for (const x of [56, 60]) { b.cyl(x, 4, -30, .55, 3.6, BK); b.cyl(x, 6.9, -30, .62, .35, WH); } }); for (const x of [56, 60]) A.smoke(x, 7.8, -30);
