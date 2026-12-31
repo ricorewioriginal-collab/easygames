@@ -19,6 +19,9 @@ export const DUNG = {
   grat: { n: 'Kranichgrat', th: 'berg', mus: 'flug', lv: 22, pool: ['gratfalke', 'gratwolf', 'geroell', 'sonnenechse'], start: 'q1', aus: 'S' },
   wrack: { n: 'Geisterschiff Ohneklang', th: 'geist', mus: 'hoehle', lv: 27, pool: ['russfleder', 'dochtgeist', 'tiefritter', 'gischtangler'], start: 'n1', aus: 'S' },
   koralle: { n: 'Korallenschlund', th: 'grotte', mus: 'hoehle', lv: 25, pool: ['riffkrabbe', 'wellenqualle', 'brandungsnatter', 'gischtangler'], start: 'm1', aus: 'S' },
+  unterton: { n: 'Unter dem Tonstein', th: 'hall', mus: 'hoehle', lv: 38, pool: ['hallkrabbe', 'echoqualle', 'tonschleim', 'grottenecho'], start: 'u1', aus: 'S', punkt: 'grotte' },
+  uhrinsel: { n: 'Taktmoor, die Uhrwerkinsel', th: 'uhr', mus: 'ruine', lv: 41, pool: ['zahngolem', 'pendelfleder', 'federspinne', 'uhrritter'], start: 'z1', aus: 'S' },
+  kehrseite: { n: 'Kehrseite der Stille', th: 'kehr', mus: 'stille', lv: 44, pool: ['stillritter', 'lautgeist', 'gegenauge', 'hallreiter'], start: 'e1', aus: 'S', punkt: 'turm' },
   turm: { n: 'Turm der Stille', th: 'stille', mus: 'stille', lv: 34, pool: ['stillritter', 'schemen', 'nachtauge', 'nachtweber', 'leertreant', 'nachtdrake'], start: 't1', aus: 'S' }
 };
 const T = (i, n = 1) => ({ i, n }), G = g => ({ g }), M = m => ({ m }), KEY = { key: 1 }, BIG = { big: 1 }, SPL = n => ({ s: n }), TOOL = t => ({ tool: t }), ER = { er: 1 };
@@ -1252,6 +1255,305 @@ t10: { d: 'turm', ex: { S: 't8' }, boss: 'nihl', szene: 'boss_nihl', truhe: {}, 
   ~.............~
   ~~...........~~
   ~~~....S....~~~
+  ~~~~~.....~~~~~`) },
+/* ------------------------------------------------ Kapitel 8: Unter dem Tonstein (Eingang über die Gezeitengrotte) */
+u1: { d: 'unterton', ex: { N: 'u2' }, mon: 3, tipp: 'Es hallt. Über die Leiter kommst du auf die Galerie, von der Kante springst du wieder hinunter.', truhe: { 1: T('trank3', 2), 2: T('wein2', 2) }, r: R(`
+  ~~~~~.....~~~~~
+  ~~...........~~
+  ~2.p.......p..~
+  ~.............~
+  ~Y....,...,...~
+  ~.............~
+  ~..,..........~
+  ~.............~
+  ~..p.......p1.~
+  ~~...........~~
+  ~~~~~.....~~~~~`), z: R(`
+  000000000000000
+  011000000000000
+  011000000000000
+  011000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000`) },
+u2: { d: 'unterton', ex: { S: 'u1', W: 'u3', O: 'u4', N: 'u5' }, zu: { N: 'S' }, mon: 3, truhe: {}, r: R(`
+  ~~~~~.....~~~~~
+  ~~...........~~
+  ~..f.......f..~
+  ...............
+  ....ppp.ppp....
+  ...............
+  ....ppp.ppp....
+  ...............
+  ~..f.......f..~
+  ~~...........~~
+  ~~~~~.....~~~~~`) },
+u3: { d: 'unterton', ex: { O: 'u2' }, mon: 2, tipp: 'Zwei Steine, zwei Platten. Dann öffnet sich die Truhe.', truhe: { 1: KEY }, kiste: 'R', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~#...........#~
+  ~#.x.......x.#~
+  ~#...........#~
+  ~#...O...O...#~
+  ~#.............
+  ~#...........#~
+  ~#...........#~
+  ~#.....1.....#~
+  ~#...........#~
+  ~~~~~~~~~~~~~~~`) },
+u4: { d: 'unterton', ex: { W: 'u2' }, mon: 3, tipp: 'Vier kalte Fackeln. Wer Feuer hat, bringt Licht ins Echo.', truhe: { 1: T('elixier', 2), 2: SPL(5) }, kiste: 'R', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~t...........t~
+  ~.............~
+  ~..,.......,..~
+  ~.............~
+  ..............~
+  ~.............~
+  ~..,.......,..~
+  ~.............~
+  ~t....1.2....t~
+  ~~~~~~~~~~~~~~~`) },
+u5: { d: 'unterton', ex: { S: 'u2', N: 'u6' }, zu: { N: 'R' }, tipp: 'Jede leuchtende Fliese genau einmal. Der Kreis hat keinen Anfang, also fang einfach an.', truhe: {}, r: R(`
+  ~~~~~.....~~~~~
+  ~.............~
+  ~.............~
+  ~....****.....~
+  ~....*..*.....~
+  ~....*..*.....~
+  ~....****.....~
+  ~.............~
+  ~.............~
+  ~.............~
+  ~~~~~.....~~~~~`) },
+u6: { d: 'unterton', ex: { S: 'u5' }, boss: 'b_widerhall', szene: 'boss_widerhall', truhe: { 1: T('elixier', 1) }, kiste: 'B', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~~~~...P...~~~~
+  ~~...........~~
+  ~.............~
+  ~..p.......p..~
+  ~.............~
+  ~..p.......p..~
+  ~.............~
+  ~~...........~~
+  ~~~1.........~~
+  ~~~~~.....~~~~~`) },
+/* ------------------------------------------------ Kapitel 8: Taktmoor, die Uhrwerkinsel (nur mit dem Boot) */
+z1: { d: 'uhrinsel', ex: { N: 'z2' }, mon: 3, truhe: { 1: T('trank3', 2) }, r: R(`
+  ~~~~~.....~~~~~
+  ~#...........#~
+  ~#.p.......p.#~
+  ~#...........#~
+  ~#....,.,....#~
+  ~#...........#~
+  ~#...........#~
+  ~#.p.......p.#~
+  ~#.1.........#~
+  ~#...........#~
+  ~~~~~.....~~~~~`) },
+z2: { d: 'uhrinsel', ex: { S: 'z1', W: 'z3', O: 'z4', N: 'z5' }, zu: { N: 'S' }, mon: 2, truhe: {}, r: R(`
+  ~~~~~.....~~~~~
+  ~#...........#~
+  ~#..p.....p..#~
+  ~#...........#~
+  ~#.....S.....#~
+  ...............
+  ~#...........#~
+  ~#..p.....p..#~
+  ~#...........#~
+  ~#...........#~
+  ~~~~~.....~~~~~`) },
+z3: { d: 'uhrinsel', ex: { O: 'z2' }, mon: 2, tipp: 'Das Uhrwerk spielt nur in der richtigen Folge. Das Pult kennt sie.', seq: 'MKNL', buch: [7, 4, '„Erst die Sonne (rot), dann der Berg (braun), dann der Wind (grün), zuletzt der See (blau).“'], truhe: { 1: KEY }, kiste: 'R', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~#...........#~
+  ~#..K.....L..#~
+  ~#...........#~
+  ~#...........#~
+  ~#.............
+  ~#...........#~
+  ~#..M.....N..#~
+  ~#...........#~
+  ~#.1.........#~
+  ~~~~~~~~~~~~~~~`) },
+z4: { d: 'uhrinsel', ex: { W: 'z2' }, mon: 2, tipp: 'Über den Spalt kommst du nur mit dem Haken.', truhe: { 2: T('sfrucht', 1), 3: SPL(5) }, r: R(`
+  ~~~~~~~~~~~~~~~
+  ~#.....~~~...#~
+  ~#.....~~~.h.#~
+  ~#.....~~~...#~
+  ~#.....~~~...#~
+  .......~~~...#~
+  ~#.....~~~...#~
+  ~#.....~~~...#~
+  ~#.h...~~~.2.#~
+  ~#.....~~~..3#~
+  ~~~~~~~~~~~~~~~`) },
+z5: { d: 'uhrinsel', ex: { S: 'z2', N: 'z6', O: 'z7' }, zu: { N: 'G' }, mon: 3, tipp: 'Das Zifferblatt hat zwei Ebenen. Hinauf geht es nur über Leitern.', truhe: { 1: T('wein2', 2) }, r: R(`
+  ~~~~~.....~~~~~
+  ~#...........#~
+  ~#..f.....f..#~
+  ~#...........#~
+  ~#...Y...Y...#~
+  ~#.............
+  ~#...........#~
+  ~#..f.....f..#~
+  ~#...........#~
+  ~#.1.........#~
+  ~~~~~.....~~~~~`), z: R(`
+  000001111100000
+  000111111111000
+  000111111111000
+  000111111111000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000`) },
+z7: { d: 'uhrinsel', ex: { W: 'z5' }, mon: 2, tipp: 'Vier Fackeln an den Ecken. Brenn sie alle an, dann schlägt die große Glocke.', truhe: { 1: BIG }, kiste: 'R', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~#t.........t#~
+  ~#...........#~
+  ~#...pp.pp...#~
+  ~#...........#~
+  .............#~
+  ~#...........#~
+  ~#...pp.pp...#~
+  ~#...........#~
+  ~#t....1....t#~
+  ~~~~~~~~~~~~~~~`) },
+z6: { d: 'uhrinsel', ex: { S: 'z5' }, boss: 'b_takt', szene: 'boss_takt', truhe: { 1: T('elixier', 1) }, kiste: 'B', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~~~~...P...~~~~
+  ~~...........~~
+  ~.............~
+  ~..f.......f..~
+  ~.............~
+  ~..f.......f..~
+  ~.............~
+  ~~...........~~
+  ~~~.........1~~
+  ~~~~~.....~~~~~`) },
+/* ------------------------------------------------ Kapitel 8: Die Kehrseite der Stille (unter dem Turm) */
+e1: { d: 'kehrseite', ex: { N: 'e2' }, mon: 3, truhe: { 1: T('trank3', 2) }, r: R(`
+  ~~~.........~~~
+  ~..p.......p..~
+  ...............
+  ...p.......p...
+  ...............
+  .......,.......
+  ...............
+  ...p.......p...
+  ...............
+  ~..p.......p1.~
+  ~~~.........~~~`) },
+e2: { d: 'kehrseite', ex: { S: 'e1', N: 'e3', W: 'e4' }, zu: { N: 'R' }, mon: 2, tipp: 'Alles steht kopf. Die Steine gehören trotzdem auf die Platten.', truhe: {}, r: R(`
+  ~~~~~.....~~~~~
+  ~#...........#~
+  ~#.x.......x.#~
+  ~#...........#~
+  ~#...O...O...#~
+  .............#~
+  ~#...........#~
+  ~#....p.p....#~
+  ~#...........#~
+  ~#...........#~
+  ~~~~~.....~~~~~`) },
+e4: { d: 'kehrseite', ex: { O: 'e2' }, mon: 4, tipp: 'Besiege alle Gegner.', truhe: { 1: KEY }, kiste: 'K', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~#...........#~
+  ~#..p.....p..#~
+  ~#...........#~
+  ~#...........#~
+  ~#.............
+  ~#...........#~
+  ~#..p.....p..#~
+  ~#...........#~
+  ~#.....1.....#~
+  ~~~~~~~~~~~~~~~`) },
+e3: { d: 'kehrseite', ex: { S: 'e2', N: 'e5', O: 'e6' }, zu: { N: 'S' }, mon: 3, tipp: 'Die Terrassen führen hinauf. Oben wartet eine Truhe.', truhe: { 1: T('sfrucht', 1) }, r: R(`
+  ~~~~~.....~~~~~
+  ~#1..........#~
+  ~#...........#~
+  ~#...........#~
+  ~#.Y.........#~
+  ~#.............
+  ~#...Y.......#~
+  ~#...........#~
+  ~#...........#~
+  ~#...........#~
+  ~~~~~.....~~~~~`), z: R(`
+  000000000000000
+  002220000000000
+  002220000000000
+  002220000000000
+  001111000000000
+  001111000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000`) },
+e6: { d: 'kehrseite', ex: { W: 'e3' }, mon: 2, tipp: 'Dornen aus Schweigen. Feuer hilft, und vier Fackeln wollen brennen.', truhe: { 1: BIG }, kiste: 'R', r: R(`
+  ~~~~~~~~~~~~~~~
+  ~#t.........t#~
+  ~#...........#~
+  ~#vvvvvvvvvvv#~
+  ~#...........#~
+  .............#~
+  ~#...........#~
+  ~#vvvvvvvvvvv#~
+  ~#...........#~
+  ~#t....1....t#~
+  ~~~~~~~~~~~~~~~`) },
+e5: { d: 'kehrseite', ex: { S: 'e3', N: 'e7' }, zu: { N: 'G' }, mon: 4, truhe: { 1: T('elixier', 2) }, r: R(`
+  ~~~~~.....~~~~~
+  ~#...........#~
+  ~#..p.....p..#~
+  ~#...........#~
+  ~#.....S.....#~
+  ~#...........#~
+  ~#...........#~
+  ~#..p.....p..#~
+  ~#...........#~
+  ~#.1.........#~
+  ~~~~~.....~~~~~`) },
+e7: { d: 'kehrseite', ex: { S: 'e5', N: 'e8' }, mon: 2, szene: 'kehr_vor', truhe: { 1: T('wein2', 2) }, r: R(`
+  ~~f.........f~~
+  ~.............~
+  ..p.........p..
+  ...............
+  .....Y...Y.....
+  ...............
+  ...............
+  ..p.........p..
+  ...............
+  ~............1~
+  ~~~.........~~~`), z: R(`
+  001111111111100
+  011111111111110
+  111111111111111
+  111111111111111
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000`) },
+e8: { d: 'kehrseite', ex: { S: 'e7' }, boss: 'b_nachhall', szene: 'boss_nachhall', truhe: {}, r: R(`
+  ~~~~~~~~~~~~~~~
+  ~~~~...P...~~~~
+  ~~...........~~
+  ~.............~
+  ~.............~
+  ~.............~
+  ~.............~
+  ~.............~
+  ~~...........~~
+  ~~~....S....~~~
   ~~~~~.....~~~~~`) }
 };
 /* ------------------------------------------------ Kapselschreine (Geist in der Truhe 1) */
@@ -1557,7 +1859,9 @@ t11: GEH('turm', 't7', 'u_glas', `
 /* Morscher Boden: Raum → [Felder, darunter]. Wer darauf tritt, fällt ins Stockwerk darunter. */
 export const FALL = { a3: [[[13, 10], [12, 10]], 'a7'], g8: [[[2, 1], [3, 1], [2, 2]], 'g11'], r3: [[[15, 3], [15, 4], [15, 5]], 'r10'], l6: [[[14, 10], [15, 10], [15, 9]], 'l9'], f5: [[[2, 9], [3, 9], [2, 8]], 'f11'], v7: [[[1, 11], [2, 11], [1, 10]], 'v11'], w5: [[[14, 2], [13, 2], [15, 3]], 'w7'], k6: [[[15, 10], [15, 11], [14, 11]], 'k9'], t7: [[[14, 10], [13, 10], [15, 9]], 't11'] };
 /* Stockwerke: 0 = Eingang. Türen zwischen Stockwerken sind Treppen. */
-export const ETAGE = { a: { a1: -1, a2: -1, a3: -2, a4: -2, a5: -2, a6: -3, a7: -3 }, g: { g1: -1, g2: -1, g3: -1, g4: -1, g5: -1, g6: -2, g7: -2, g8: -2, g9: -2, g10: -3, g11: -3 }, r: { r1: 0, r2: 0, r4: 0, r5: 0, r3: 1, r7: 1, r6: 2, r8: 2, r9: 3, r10: 0 }, l: { l1: 0, l2: -1, l3: -1, l4: -1, l5: -1, l6: -2, l7: -2, l8: -3, l9: -3 }, f: { f1: 0, f2: 1, f4: 1, f3: 2, f6: 2, f5: 3, f7: 3, f8: 4, f9: 4, f10: 5, f11: 2 }, v: { v1: -1, v2: -2, v4: -2, v5: -2, v3: -3, v7: -3, v6: -4, v8: -5, v9: -5, v10: -6, v11: -4 }, w: { w1: 0, w2: 1, w3: 1, w4: 1, w5: 2, w6: 3, w7: 1 }, k: { k1: 0, k2: -1, k3: -1, k4: -1, k5: -1, k6: -2, k7: -2, k8: -3, k9: -3 }, n: { n1: 0, n2: 0, n3: 0, n4: 0, n5: 1 }, q: { q1: 0, q2: 1, q3: 1, q4: 2, q5: 2, q6: 3, q7: 4 }, m: { m1: -1, m2: -1, m3: -1, m4: -1, m5: -2 }, c: { c1: -1, c2: -1, c3: -1, c4: -1, c5: -1, c6: -2, c7: -2, c8: -2, c9: -2, c10: -3 }, t: { t1: 0, t2: 1, t3: 2, t5: 2, t4: 3, t6: 4, t7: 5, t9: 5, t8: 6, t10: 7, t11: 4 } };
+// Rätselräume ohne Gegner bekommen Wächter, damit keine Höhle leer wirkt (neue Räume tragen ihre Zahl selbst)
+for (const r of Object.values(RAUM)) if (!r.mon && !r.boss && !r.geheim && !DUNG[r.d].schrein) r.mon = r.r.join('').split('').filter(c => c === '.' || c === ',').length > 70 ? 2 : 1;
+export const ETAGE = { a: { a1: -1, a2: -1, a3: -2, a4: -2, a5: -2, a6: -3, a7: -3 }, g: { g1: -1, g2: -1, g3: -1, g4: -1, g5: -1, g6: -2, g7: -2, g8: -2, g9: -2, g10: -3, g11: -3 }, r: { r1: 0, r2: 0, r4: 0, r5: 0, r3: 1, r7: 1, r6: 2, r8: 2, r9: 3, r10: 0 }, l: { l1: 0, l2: -1, l3: -1, l4: -1, l5: -1, l6: -2, l7: -2, l8: -3, l9: -3 }, f: { f1: 0, f2: 1, f4: 1, f3: 2, f6: 2, f5: 3, f7: 3, f8: 4, f9: 4, f10: 5, f11: 2 }, v: { v1: -1, v2: -2, v4: -2, v5: -2, v3: -3, v7: -3, v6: -4, v8: -5, v9: -5, v10: -6, v11: -4 }, w: { w1: 0, w2: 1, w3: 1, w4: 1, w5: 2, w6: 3, w7: 1 }, k: { k1: 0, k2: -1, k3: -1, k4: -1, k5: -1, k6: -2, k7: -2, k8: -3, k9: -3 }, n: { n1: 0, n2: 0, n3: 0, n4: 0, n5: 1 }, q: { q1: 0, q2: 1, q3: 1, q4: 2, q5: 2, q6: 3, q7: 4 }, m: { m1: -1, m2: -1, m3: -1, m4: -1, m5: -2 }, c: { c1: -1, c2: -1, c3: -1, c4: -1, c5: -1, c6: -2, c7: -2, c8: -2, c9: -2, c10: -3 }, u: { u1: -4, u2: -4, u3: -4, u4: -4, u5: -5, u6: -6 }, z: { z1: 0, z2: 0, z3: 0, z4: 0, z5: 1, z7: 1, z6: 2 }, e: { e1: -1, e2: -2, e4: -2, e3: -3, e6: -3, e5: -4, e7: -5, e8: -6 }, t: { t1: 0, t2: 1, t3: 2, t5: 2, t4: 3, t6: 4, t7: 5, t9: 5, t8: 6, t10: 7, t11: 4 } };
 export const etage = id => ETAGE[id[0]]?.[id] ?? 0;
 const SPITZE = { q1: 'Am Fuß des Grats', q2: 'Plattenschlucht', q3: 'Ziegenpfad', q4: 'Windwiese', q5: 'Platten im Nichts', q6: 'Steilwand', q7: 'Gipfel', r9: 'Baumkrone', f10: 'Gipfel', v10: 'Glutkern', w1: 'Kiel', w2: 'Frachtdeck', w3: 'Frachtdeck', w4: 'Frachtdeck', w5: 'Oberdeck', w6: 'Bug', w7: 'Zwischendeck', t10: 'Turmspitze', k8: 'Thronsaal in der Tiefe' };
 export const etageName = id => SPITZE[id] || (e => e === 0 ? 'Erdgeschoss' : e < 0 ? `${-e}. Untergeschoss` : `${e}. Stockwerk`)(etage(id));
