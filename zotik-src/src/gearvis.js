@@ -3,7 +3,7 @@
    Rahmen fr: { p(knochen) Weltlage im Figurenraum, put(knochen, objekt, [x,y,z]) hängt ans Gelenk, s Maße } */
 export function createGearVis({ T, M, glow }) {
   const geo = {
-    sph: new T.SphereGeometry(1, 14, 10), dome: new T.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI * .55), cyl: new T.CylinderGeometry(1, 1, 1, 18, 1, true), cylT: new T.CylinderGeometry(.88, 1, 1, 18, 1, true),
+    sph: new T.SphereGeometry(1, 14, 10), dome: new T.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI * .55), cyl: new T.CylinderGeometry(1, 1, 1, 18, 1, true), cylT: new T.CylinderGeometry(.8, .98, 1, 20, 1, true),
     cylc: new T.CylinderGeometry(1, 1, 1, 14), cone: new T.ConeGeometry(1, 1, 8), oct: new T.OctahedronGeometry(1), tor: new T.TorusGeometry(1, .16, 7, 22), box: new T.BoxGeometry(1, 1, 1),
   };
   const mat = (c, o) => M(c, Object.assign({ r: .5, m: .35 }, o || {}));
@@ -48,7 +48,6 @@ export function createGearVis({ T, M, glow }) {
     const R = s.chR, m1 = mat(c1, { m: kind === 'wander' ? .05 : .35, r: kind === 'wander' ? .8 : .45 }), m2 = mat(c2, { m: .55 }), mg = gl(c2);
     const ch = new T.Group();
     ch.add(part('cylT', m1, 0, 0, 0, R * 1.04, R * 1.15, R * .86)); ch.add(part('cyl', m2, 0, -R * .62, 0, R * 1.06, R * .16, R * .88));   // Brust und Gürtel
-    ch.add(part('tor', m2, 0, R * .55, 0, R * 1.02, R * 1.02, R * .86, Math.PI / 2));
     if (kind === 'star') { for (let i = 0; i < 3; i++) ch.add(part('oct', mg, (i - 1) * R * .45, (i % 2 ? .1 : .25) * R, R * .9, R * .09, R * .09, R * .04)); ch.add(glow(0xffe27a, R * 2, 0, 0, R * .9, .35)); }
     if (kind === 'ur') ch.add(part('oct', mg, 0, 0, R * .86, R * .12, R * .2, R * .05));
     if (kind === 'frost' || kind === 'coral') for (const x of [-.4, 0, .4]) ch.add(part('cone', mat(c2, { r: .2, m: .1 }), x * R, R * .1, R * .86, R * .08, R * .3, R * .08, Math.PI / 2));
@@ -107,10 +106,9 @@ export function createGearVis({ T, M, glow }) {
   /* Gefährten: g = { w, a, c } aus CG, cg = CG-Tabelle; Waffe erhält einen Stufenschimmer an der Waffenhand */
   function gefaehrte(s, st, g, cg) {
     const sig = [g.w, g.a, g.c].join('|'); if (st.sig === sig) return false; st.sig = sig; clear(st);
-    const a = cg[g.a], w = cg[g.w], c = cg[g.c];
+    const a = cg[g.a], c = cg[g.c];
     if (a) body(s, st, BODY[tierKey(a.tier)], false);
     if (c) { const k = ['c_mond', 'c_amul', 'c_glocke', 'c_glueck', 'c_ur'][Math.min(4, Math.max(0, Math.floor((c.tier - 1) / 2)))]; jewel(s, st, JEW[k], false); }
-    if (w && w.tier >= 3) { const col = CGW[w.tier] || 0xffffff, h = new T.Group(); h.add(glow(col, s.wrist * 7, 0, 0, 0, .55)); h.add(part('oct', gl(col), 0, 0, 0, s.wrist * .7)); (st.arm = st.arm || []).push(h); s.fr.put('rh', h, [0, -s.wrist * 3, 0], 'wr'); }
     return true;
   }
   return { zotik, gefaehrte, clear, V, V2 };
