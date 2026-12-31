@@ -1,5 +1,8 @@
 """Felli als richtiges Modell: eine durchgehende weiche Form (Metaball-Vereinigung), Blatt-Ohren/-Schopf/-Schwanz, Gesicht, Skelett und drei Animationen.
    pip install bpy ; python3 tools/felli/bau.py <ausgabe.glb>   (keine KI-3D, alles gerechnet)"""
+import sys
+LID_S = .1
+
 import bpy, bmesh, math, sys, random
 from mathutils import Vector, noise, Matrix, Euler
 out = sys.argv[-1] if sys.argv[-1].endswith('.glb') else '/tmp/felli.glb'
@@ -98,13 +101,16 @@ def sphere(name, r, loc, scl, m, smooth=True, seg=20):
     for p in o.data.polygons: p.use_smooth = smooth
     o.data.materials.append(m); return o
 matI = bpy.data.materials.new('FelliIris'); matI.use_nodes = True
-bi = matI.node_tree.nodes['Principled BSDF']; bi.inputs['Base Color'].default_value = (.05, .45, .34, 1); bi.inputs['Roughness'].default_value = .1
+bi = matI.node_tree.nodes['Principled BSDF']; bi.inputs['Base Color'].default_value = (.72, .38, .06, 1); bi.inputs['Roughness'].default_value = .1
 eyes = []; eyeL = []; eyeR = []
 for s in (-1, 1):
     grp = eyeL if s < 0 else eyeR
-    for o in (sphere('Iris', .062, (s * .125, -.275, .38), (1, .8, 1.15), matI, seg=24), sphere('Pupille', .034, (s * .122, -.298, .382), (1, .45, 1.25), matd, seg=16),
-              sphere('Glanz', .02, (s * .104, -.312, .418), (1, .5, 1), matw, seg=10), sphere('Glanz2', .011, (s * .146, -.314, .346), (1, .5, 1), matw, seg=10)):
+    # flache Kuppen: Iris (Rand), große Pupille, Lichtpunkte; Lid = Fellkappe, die sich über das Auge schließt
+    for o in (sphere('Iris', .066, (s * .125, -.255, .38), (1, .5, 1.2), matI, seg=16), sphere('Pupille', .039, (s * .125, -.276, .38), (1, .5, 1.25), matd, seg=14),
+              sphere('Glanz', .016, (s * .125 - .014, -.284, .404), (1, .5, 1), matw, seg=10), sphere('Glanz2', .009, (s * .125 + .012, -.288, .36), (1, .5, 1), matw, seg=10),
+              sphere('Lid', .07, (s * .125, -.262, .38), (.98, .68, 1.12), mat, seg=14)):
         eyes.append(o); grp.append(o)
+        if o.name.startswith('Lid'): col_attr(o.data, lambda co, i: GR)
 nose = sphere('Nase', .02, (0, -.318, .325), (1.3, .7, .9), matd, seg=12)
 # Mund: kleines Lächeln als gebogenes Band
 me = bpy.data.meshes.new('Mund'); bm = bmesh.new(); prev = None
@@ -130,6 +136,8 @@ for s, n in ((-1, 'L'), (1, 'R')):
 bone('schwanz1', (0, .17, .15), (0, .3, .22), 'rumpf'); bone('schwanz2', (0, .3, .22), (0, .44, .3), 'schwanz1'); bone('schwanz3', (0, .44, .3), (0, .54, .4), 'schwanz2')
 bone('schopf', (0, 0, .46), (0, 0, .62), 'kopf')
 bone('auge_L', (-.125, -.2, .38), (-.125, -.28, .38), 'kopf'); bone('auge_R', (.125, -.2, .38), (.125, -.28, .38), 'kopf')
+_ok, _loc, _n, _i = body.ray_cast(Vector((.125, -1.0, .38)), Vector((0, 1, 0))); YS = _loc.y if _ok else -.27; print('YS', YS)
+bone('lid_L', (-.125, YS + .013, .455), (-.125, YS + .013, .40), 'kopf'); bone('lid_R', (.125, YS + .013, .455), (.125, YS + .013, .40), 'kopf')
 bpy.ops.object.mode_set(mode='OBJECT')
 
 # Blätter an die Knochen setzen
@@ -154,11 +162,17 @@ def surf(x, z):
 def aufsetzen(o, x, z, tief):
     loc, nrm = surf(x, z); o.location = (loc.x, loc.y + tief, loc.z); fest(o)
 for grp, sx in ((eyeL, -.125), (eyeR, .125)):
-    dy = surf(sx, .38)[0].y - .045 - (-.275)      # Iris-Mitte liegt knapp unter der Oberfläche: nur eine flache Kuppe schaut heraus
+    dy = surf(sx, .38)[0].y - (-.275)      # Iris-Mitte liegt knapp unter der Oberfläche: nur eine flache Kuppe schaut heraus
     for o in grp: o.location.y += dy
 dyN = surf(0, .325)[0].y - (-.318) - .004
 nose.location.y += dyN; mouth.location.y += dyN - .014
 for o in eyes + [nose, mouth]: fest(o)
+for o in eyes:   # Lider: im Ruhezustand offen = flach nach hinten in den Kopf geschoben; Zu = Pose (Gegenschritt)
+    if o.name.startswith('Lid'):
+        xs_ = [v.co.x for v in o.data.vertices]; px = .125 if sum(xs_) / len(xs_) > 0 else -.125
+        pv = Vector((px, YS + .013, .455))
+        M = Matrix.Translation(pv) @ Matrix.Diagonal((LID_S, LID_S, LID_S, 1)) @ Matrix.Translation(-pv)   # gleichmäßig zum oberen Lidansatz geschrumpft = unsichtbar im Fell
+        o.data.transform(M)
 # ---------- Skinning ----------
 def parts_bind(o, groups, auto=False):
     for n in groups:
@@ -176,8 +190,8 @@ def bind_leaf(o, b1, b2, along, a0, a1):
 bind_leaf(earL, 'ohr1_L', 'ohr2_L', lambda w: w.z, .44, .72); bind_leaf(earR, 'ohr1_R', 'ohr2_R', lambda w: w.z, .44, .72)
 bind_leaf(tail, 'schwanz1', 'schwanz2', lambda w: w.y, .17, .5)
 for t in tuft: bind_rigid(t, 'schopf')
-for o in eyeL: bind_rigid(o, 'auge_L')
-for o in eyeR: bind_rigid(o, 'auge_R')
+for o in eyeL: bind_rigid(o, 'lid_L' if o.name.startswith('Lid') else 'auge_L')
+for o in eyeR: bind_rigid(o, 'lid_R' if o.name.startswith('Lid') else 'auge_R')
 for o in [nose, mouth]: bind_rigid(o, 'kopf')
 bind_rigid(berry, 'schopf')
 # Körper: Gewichte nach Lage
@@ -212,11 +226,12 @@ def action(name, fps_len, frames):
     tr = arm.animation_data.nla_tracks.new(); tr.name = name; st = tr.strips.new(name, 1, act); arm.animation_data.action = None
     return act
 S = lambda a, b, c: (a, b, c)
+
 # Stehen: atmen, Ohren und Schwanz wippen
 action('stehen', 48, [
     (1, dict(rumpf=dict(scl=S(1, 1, 1)), ohr1_L=dict(rot=(0, 0, 0)), ohr1_R=dict(rot=(0, 0, 0)), ohr2_L=dict(rot=(0, 0, 0)), ohr2_R=dict(rot=(0, 0, 0)), schwanz1=dict(rot=(0, 0, -6)), schwanz2=dict(rot=(0, 0, 8)), schwanz3=dict(rot=(0, 0, -8)), kopf=dict(rot=(0, 0, 0)))),
     (24, dict(rumpf=dict(scl=S(1.025, 1.025, .97)), ohr1_L=dict(rot=(0, 0, 4)), ohr1_R=dict(rot=(0, 0, -4)), ohr2_L=dict(rot=(0, 0, 10)), ohr2_R=dict(rot=(0, 0, -10)), schwanz1=dict(rot=(0, 0, 6)), schwanz2=dict(rot=(0, 0, -8)), schwanz3=dict(rot=(0, 0, 8)), kopf=dict(rot=(2, 0, 3)))),
-    (28, dict(auge_L=dict(scl=S(1, 1, 1)), auge_R=dict(scl=S(1, 1, 1)))), (31, dict(auge_L=dict(scl=S(1, 1, .08)), auge_R=dict(scl=S(1, 1, .08)))), (34, dict(auge_L=dict(scl=S(1, 1, 1)), auge_R=dict(scl=S(1, 1, 1)))),
+    (28, dict(lid_L=dict(scl=S(1, 1, 1)), lid_R=dict(scl=S(1, 1, 1)))), (31, dict(lid_L=dict(scl=S(1 / LID_S, 1 / LID_S, 1 / LID_S)), lid_R=dict(scl=S(1 / LID_S, 1 / LID_S, 1 / LID_S)))), (34, dict(lid_L=dict(scl=S(1, 1, 1)), lid_R=dict(scl=S(1, 1, 1)))),
     (48, dict(rumpf=dict(scl=S(1, 1, 1)), ohr1_L=dict(rot=(0, 0, 0)), ohr1_R=dict(rot=(0, 0, 0)), ohr2_L=dict(rot=(0, 0, 0)), ohr2_R=dict(rot=(0, 0, 0)), schwanz1=dict(rot=(0, 0, -6)), schwanz2=dict(rot=(0, 0, 8)), schwanz3=dict(rot=(0, 0, -8)), kopf=dict(rot=(0, 0, 0))))])
 # Hüpfen: Hocke, Absprung gestreckt, Landung gestaucht; Ohren schlagen nach hinten, Ärmchen schwingen
 action('huepfen', 20, [
