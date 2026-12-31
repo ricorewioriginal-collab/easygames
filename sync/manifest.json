@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "4009c7429988",
- "generated": "2026-12-31T09:15:24Z",
- "commit": "52268b5af026a14fbf53baf7098db62c2f03f4fa",
+ "version": "087cf533590e",
+ "generated": "2026-12-31T09:15:35+00:00",
+ "commit": "8259b42b3d934d0b87b3e4be85077cd17c7cdffa",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -24214,8 +24214,8 @@
   },
   {
    "p": "ideallinie/game.js",
-   "s": 1080749,
-   "h": "0ca4415e45ef087a59608b7cfbca18696740a28e7102b2de14345d5a2efcf1a8"
+   "s": 1082912,
+   "h": "6f9b682ece52777a24133b21e5d0c0d66e44e073a8fa93697dbc1dc1cbe206ec"
   },
   {
    "p": "ideallinie/index.html",
@@ -24229,8 +24229,8 @@
   },
   {
    "p": "ideallinie/stil.css",
-   "s": 14203,
-   "h": "ebd34e7e6af2cd25577518ce580315e04c0e6ee4522760b11a8fca5a4e431d88"
+   "s": 15698,
+   "h": "e952b784582fbce8525ef9f27f156f198f19591a6bf11080ade8a7d89d163c74"
   },
   {
    "p": "ideallinie/sw.js",
@@ -41895,7 +41895,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244224,
-   "h": "944fafc4f6bf2b20ad69d24b5b629005d073b17fbebd1b74f026a83259873eee"
+   "h": "5081e775814de83f8249ec7b53da06625b41b6cf57ffc6d5cb0eb544b6b44857"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
