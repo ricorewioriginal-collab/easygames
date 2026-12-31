@@ -1703,6 +1703,7 @@ function animPlayer(dt){
   else{f.arms[1].rotation.z=0}
   {const sw=((pl.air&&SWIM())||pl.wat)&&pl.atk<0;f.zst={mv:pl.dash>0?0:pl.mv,pose:pl.atk>=0||pl.air||!!pl.clb||sw||!!pl.flow,legs:pl.air||!!pl.clb||sw||!!pl.flow||pl.atk>=0,
     st:sw||pl.clb||pl.flow||naut.on||pl.dead||S.lead?null:{atk:pl.atk>=0?Math.min(1,pl.atkT/ATD[pl.combo]):-1,cm:pl.combo,air:pl.air,vy:clamp((pl.vy||0)/JUMPV,-1,1),dash:pl.dash>0?clamp(1-pl.dash/.34,.01,1):0,land:pl.land>0?Math.min(1,pl.land/.09):0,lean:pl.lean||0,stand:pl.sheath>0}}}
+  poseBlend(f,dt);
   FXH.trail(f.handSword,!S.lead&&pl.atk>=0&&pl.atkT/ATD[pl.combo]>.24&&pl.atkT/ATD[pl.combo]<.72||pl.spin>0,X.form&&X.form.on>0?0xffd870:0xbfe4ff,dt);
   if(pl.dash>0){const a=(1-pl.dash/.34)*Math.PI*2,h=.58;f.body.rotation.x=a;f.body.position.y=h-h*Math.cos(a)-.1*Math.sin(a/2);f.body.position.z=-h*Math.sin(a)}else f.body.position.z=0   /* Rolle dreht um die Körpermitte statt um die Füße */
   if(pl.spin>0){pl.spin-=dt;f.body.rotation.y=(1-pl.spin/.55)*Math.PI*2;f.arms[1].rotation.x=-1.6;f.arms[0].rotation.x=-1.6}
@@ -1712,6 +1713,15 @@ function animPlayer(dt){
   const draw=pl.atk>=0||pl.spin>0||pl.sheath>0;f.handSword.visible=draw;f.backSword.visible=!draw;XO.player(f,dt,pl);
   auraL.position.set(pl.x,pl.y+2.2,pl.z);
 }
+/* Weiche Übergänge: wechselt der Zustand (Boden, Sprung, Hieb 1–4, Rolle, Sonderhaltung), blendet das Gerüst vom letzten Ausgabewert in die neue Pose (kurz in den Hieb, länger heraus).
+   Die Rolle dreht den Körper ganz herum und wird nicht verblendet. */
+function poseBlend(f,dt){if(window.__noPB)return;const st=naut.on||pl.dead||S.lead?'x':pl.dash>0?'d':pl.spin>0?'s':pl.atk>=0?'a'+pl.combo:pl.clb||pl.flow||(pl.air&&SWIM())||pl.wat?'o':pl.air?'j':'g';
+  const cur={a0:f.arms[0].rotation.toArray(),a1:f.arms[1].rotation.toArray(),l0:f.legs[0].rotation.toArray(),l1:f.legs[1].rotation.toArray(),b:f.body.rotation.toArray(),h:f.head.rotation.toArray(),by:f.body.position.y};
+  const pb=f.pb||(f.pb={st,t:1,T:.12,out:cur});
+  if(pb.st!==st){const hard=st==='d'||pb.st==='d'||st==='s'||pb.st==='s'||st==='x'||pb.st==='x';const old=pb.st;pb.from=hard?null:pb.out;pb.st=st;pb.t=0;pb.T=st[0]==='a'?.06:old[0]==='a'?.14:st==='g'?.12:.1}
+  if(pb.from&&pb.t<pb.T){pb.t=Math.min(pb.T,pb.t+dt);const k=sm(0,1,pb.t/pb.T),L=(x,y)=>[lerp(x[0],y[0],k),lerp(x[1],y[1],k),lerp(x[2],y[2],k)];
+    const o=pb.from;f.arms[0].rotation.set(...L(o.a0,cur.a0));f.arms[1].rotation.set(...L(o.a1,cur.a1));f.legs[0].rotation.set(...L(o.l0,cur.l0));f.legs[1].rotation.set(...L(o.l1,cur.l1));f.body.rotation.set(...L(o.b,cur.b));f.head.rotation.set(...L(o.h,cur.h));f.body.position.y=lerp(o.by,cur.by,k)}
+  pb.out={a0:f.arms[0].rotation.toArray(),a1:f.arms[1].rotation.toArray(),l0:f.legs[0].rotation.toArray(),l1:f.legs[1].rotation.toArray(),b:f.body.rotation.toArray(),h:f.head.rotation.toArray(),by:f.body.position.y}}
 /* Schwerthiebe in drei Phasen wie im Kampfsport: Ausholen (Gewicht nach hinten), schneller Schlag mit Ausfallschritt und Hüftdrehung, Nachschwung und Fangen.
    Pose = [Arm hoch/runter, Arm seitlich, Hüftdrehung, Oberkörper vor/zurück] für Ausholen (W), Treffer (S) und Ende (R) */
 const APOSE=[[[-.4,0,0,0],[-2.7,-.9,.75,-.1],[.75,.85,-.85,.3],[-.3,.25,-.2,.06]],
