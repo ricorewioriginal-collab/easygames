@@ -24,4 +24,20 @@ while [ "$d" != "/" ]; do
 done
 runuser -u easygames -- test -w "$DIR" || { echo "FEHLER: easygames kann trotz ACL nicht in $DIR schreiben – bitte 'namei -l $DIR' prüfen"; exit 1; }
 if grep -q '^#\?PUBLISH_DIR=' "$ENV_FILE"; then sed -i "s|^#\?PUBLISH_DIR=.*|PUBLISH_DIR=$DIR|" "$ENV_FILE"; else printf 'PUBLISH_DIR=%s\n' "$DIR" >> "$ENV_FILE"; fi
+# Dauerhaft: Ein chmod auf dem Ordner (z. B. Deploy der Seite oder Hosting-Verwaltung) setzt die ACL-Maske und nimmt damit das
+# Schreibrecht wieder weg. systemd setzt die Rechte deshalb vor jedem Lauf neu ("+" = als root, "-" = Fehler stoppt den Build nicht).
+# Bewusst nur feste setfacl-Aufrufe: Dateien aus dem Repo dürfen nie als root laufen, der Benutzer easygames kann sie ändern.
+UNIT_DIR=${UNIT_DIR:-/etc/systemd/system}; DROP="$UNIT_DIR/easygames-build.service.d"; ACL=$(command -v setfacl)
+case "$DIR" in
+  *[!A-Za-z0-9/._-]*) echo "Hinweis: Sonderzeichen im Pfad – Rechte werden nicht automatisch erneuert." ;;
+  *)
+    mkdir -p "$DROP"
+    { echo "[Service]"
+      d=$(dirname "$DIR"); parents=
+      while [ "$(dirname "$d")" != "/" ] && [ "$d" != "/" ]; do parents="$d $parents"; d=$(dirname "$d"); done
+      [ -z "$parents" ] || echo "ExecStartPre=-+$ACL -m u:easygames:x ${parents% }"
+      echo "ExecStartPre=-+$ACL -m u:easygames:rwx $DIR"
+    } > "$DROP/publish-rights.conf"
+    systemctl daemon-reload ;;
+esac
 echo "PUBLISH_DIR=$DIR gesetzt. Test: sudo systemctl start easygames-build.service ; danach: ls -l $DIR/easygames-*"
