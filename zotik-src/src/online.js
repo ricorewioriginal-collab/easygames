@@ -178,33 +178,29 @@ export function createOnline(C) {
   }
 
   /* ---------- Zuhause ---------- */
-  const PX = -20, PZ = 8;
+  const PX = -30, PZ = 4;
   const grp = new T.Group(), inner = new T.Group(); grp.add(inner); C.scene.add(grp); grp.userData.t = -1;
   const myCols = [];
   const PYR = new T.ConeGeometry(1, 1, 4);
   function put(o, x, z, y) { o.position.x = PX + x; o.position.z = PZ + z; o.position.y += (y || 0) + hgt(PX + x, PZ + z); inner.add(o); return o }
   function col(x, z, r) { const c = { x: PX + x, z: PZ + z, r }; C.COL.push(c); myCols.push(c) }
-  function hut(x, z, w, h, d, wall, roof) {
-    const g = new T.Group();
-    g.add(mk(G.box, M(wall, { r: .9 }), 0, h / 2, 0, w, h, d)); const rf = mk(PYR, M(roof, { r: .8 }), 0, h + h * .35, 0, w * .78, h * .7, d * .78); rf.rotation.y = Math.PI / 4; g.add(rf);
-    g.add(mk(G.box, M(0x4a2e1c), w / 2 + .01, h * .3, 0, .05, h * .6, .9, false));
-    g.add(mk(G.box, M(0xffd88a, { e: 0xffb84a, ei: 1.4 }), w / 2 + .01, h * .6, d * .3, .05, .5, .5, false));
-    g.add(mk(G.box, M(0xffd88a, { e: 0xffb84a, ei: 1.4 }), w / 2 + .01, h * .6, -d * .3, .05, .5, .5, false));
-    return put(g, x, z);
-  }
+  /* Echte, betretbare Lunaris-Häuser (house() aus main.js: Innenraum, Tür, Dach-Skin); werden einmal gebaut und bleiben stehen */
+  const built = {};
+  let pend = false;
+  function build(id, x, z, w, d, h, wall, roof, opt) { if (built[id]) return; if (!C.inLunaris()) { pend = true; return } built[id] = 1; C.house(PX + x, PZ + z, w, d, h, wall, roof, Math.PI / 2, opt) }
   function lantern(x, z) { const g = new T.Group(); g.add(mk(G.cyl0, M(0x3a2a22), 0, 1, 0, .06, 2, .06)); g.add(mk(G.sph0, M(0xffe0a0, { e: 0xffc060, ei: 2 }), 0, 2.05, 0, .16, .2, .16, false)); g.add(glow(0xffc060, 1.6, 0, 2.05, 0, .7)); put(g, x, z) }
   function rebuild() {
     for (const c of myCols.splice(0)) { const i = C.COL.indexOf(c); if (i >= 0) C.COL.splice(i, 1) }
     for (const ch of inner.children.slice()) inner.remove(ch);
     const t = home().t || 0; grp.userData.t = t;
     for (let i = 0; i < 16; i++) { const a = i / 16, sd = Math.floor(a * 4), u = (a * 4 % 1) * 16 - 8; const [x, z] = [[u, -8], [8, u], [-u, 8], [-8, -u]][sd]; if (sd === 1 && Math.abs(u) < 2.5) continue; put(mk(G.box, M(0x8a6a44, { r: .9 }), 0, .5, 0, .14, 1, .14), x, z) }
-    if (t >= 1) { hut(-3, 0, 5, 3, 4, 0xeadcc4, 0x9a4a3a); put(mk(G.box, M(0x7a7a80), 0, .9, 0, .5, 1.8, .5), -4.5, 1.2, 3.4); col(-3, 0, 2.8) }
+    if (t >= 1) build('h1', -4, 1, 7, 6, 3.6, 0xe9d6b8, 0xb04a3a, { kind: 'home', moebel: 1, rug: 0x2f5a8a, chest: { id: 'zh1', reward: { shards: 40, potions: 1 } } })
     if (t >= 2) {
       for (let i = 0; i < 6; i++) put(mk(G.sph0, M([0xff7ab0, 0xffe27a, 0x9ad0ff][i % 3], { e: 0x3a1a2a, ei: .4 }), 0, .25, 0, .28, .22, .28, false), 1 + (i % 3) * 1.1, -5.6 + (i > 2 ? 1 : 0));
-      put(mk(G.box, M(0x8a5a34), 0, .45, 0, 1.8, .12, .5), 2, 5.5); put(mk(G.box, M(0x5a5a62, { m: .6, r: .4 }), 0, .45, 0, .8, .5, .4), -5.8, 5.8);
-      hut(-5.8, -5.5, 2.4, 2, 2.4, 0xb89a74, 0x5a4a3a); col(-5.8, -5.5, 1.6)
+      put(mk(G.box, M(0x8a5a34), 0, .45, 0, 1.8, .12, .5), 2, 5.5);
+      build('h2', -4, -5.6, 4.6, 4.4, 3.4, 0xb89a74, 0x5a4a3a, { kind: 'smith' })
     }
-    if (t >= 3) { hut(3.5, -6, 3, 2.4, 3, 0xd8c8a8, 0x4a6a9a); hut(3.5, 6, 3, 2.4, 3, 0xe0d0b0, 0x6a8a4a); col(3.5, -6, 1.9); col(3.5, 6, 1.9); for (const x of [6.5, 2]) { lantern(x, -1.5); lantern(x, 1.5) }
+    if (t >= 3) { build('h3', 4.5, -5.6, 4.6, 4.4, 3.4, 0xd8c8a8, 0x4a6a9a, { kind: 'home', moebel: 1, rug: 0x3a7a5a }); build('h4', 4.5, 5.6, 4.6, 4.4, 3.4, 0xe0d0b0, 0x6a8a4a, { kind: 'potions' }); for (const x of [6.5, 2]) { lantern(x, -1.5); lantern(x, 1.5) }
       put(mk(G.cyl0, M(0x8a8a90), 0, .4, 0, .8, .8, .8), 0.5, -3); put(mk(G.cyl0, M(0x3a8cff, { e: 0x2a6cff, ei: .8 }), 0, .78, 0, .62, .05, .62, false), .5, -3); col(.5, -3, .9) }
     if (t >= 4) { put(mk(G.cyl0, M(0xb0a090), 0, 3, 0, 1, 6, 1), -6.5, 6.5); put(mk(G.cone0, M(0x6a3a6a), 0, 6.7, 0, 1.4, 1.6, 1.4), -6.5, 6.5); col(-6.5, 6.5, 1.2);
       for (const z of [-2.8, 2.8]) { const g = new T.Group(); g.add(mk(G.box, M(0x8a5a34), 0, .5, 0, 1.6, 1, .8)); g.add(mk(G.box, M(z < 0 ? 0xd94a4a : 0x4a8ad9), 0, 1.9, 0, 1.9, .1, 1.1)); for (const sx of [-.8, .8]) g.add(mk(G.cyl0, M(0x5a3a22), sx, 1.2, .45, .05, 1.4, .05)); put(g, 0, z * 2); col(0, z * 2, 1) } }
@@ -230,7 +226,7 @@ export function createOnline(C) {
     player(f, dt, pl) { if (!cur) return; if (pl.mv > .1 || pl.atk >= 0 || pl.dash > 0 || pl.dead) { cur = null; return } cur.t += dt; emoAnim(f, cur.id, cur.t, f.root.position, dt); if (cur.t > 3.4 && !hold) cur = null },
     remote(f, idx, t, dt) { const e = EMO[idx - 1]; if (e) emoAnim(f, e[0], t, f.root.position, dt) },
     tick(dt) {
-      if (C.inLunaris() && grp.userData.t !== (home().t || 0)) rebuild();
+      if (C.inLunaris() && (pend || grp.userData.t !== (home().t || 0))) { pend = false; rebuild() }
       inner.visible = !(C.MP.role === 'guest' && home().acc === 'priv');
       const s = S(), day = UTC_DAY(); if (C.playing() && (s.ev || (s.ev = {})).day !== day) {
         s.ev.day = day; const b = 100 + 10 * Math.min(s.lvl, 50); s.shards += b; const list = evs();
@@ -253,10 +249,14 @@ export function createOnline(C) {
       const hm = home(), t = hm.t || 0, nx = HOME[t + 1], s = S(), m = s.mat || {}, near = nearHome();
       let h = `<h3>🏡 Zuhause: ${HOME[t][0]}</h3><p style="color:var(--dim);font-size:13px">${HOME[t][1]} Dein Grundstück liegt in Lunaris, westlich vom Dorfplatz (Schild „Bauplan“).</p>`;
       h += `<div class="row"><span>Ausbaustufe</span><span>${t} / ${HOME.length - 1}</span></div>`;
+      const here = C.inLunaris(), dist = Math.round(Math.hypot(C.pl.x - PX, C.pl.z - PZ));
+      h += `<div class="row"><span>📍 Grundstück<br><small style="color:var(--dim)">Lunaris, westlich vom Dorfplatz${here ? ' · ' + (near ? 'du stehst darauf' : dist + ' m entfernt') : ' · du bist gerade in einer anderen Welt'}</small></span><span>${here ? (near ? '' : '<button class="cpb" id="hGo">Hinlaufen</button>') : '<button class="cpb trv" data-n="1">Nach Lunaris</button>'}</span></div>`;
       if (nx) {
-        const can = s.shards >= nx[2] && Object.keys(nx[3]).every(k => (m[k] || 0) >= nx[3][k]);
-        h += `<div class="row"><span>Nächste Stufe: <b>${nx[0]}</b><br><small style="color:var(--dim)">${nx[1]}<br>${nx[2]} Rissplitter${Object.keys(nx[3]).map(k => ', ' + nx[3][k] + ' ' + MATN[k]).join('')}</small></span><span><button class="cpb" id="hBuild" ${can && near ? '' : 'disabled'}>Bauen</button></span></div>`;
-        if (!near) h += '<p style="color:var(--dim);font-size:13px">Zum Bauen musst du auf deinem Grundstück in Lunaris stehen.</p>';
+        const have = (k) => k === 'shards' ? s.shards : (m[k] || 0), need = [['shards', '💎 Rissplitter', nx[2]]].concat(Object.keys(nx[3]).map(k => [k, MATN[k], nx[3][k]]));
+        const can = need.every(q => have(q[0]) >= q[2]);
+        h += `<div class="row"><span>Nächste Stufe: <b>${nx[0]}</b><br><small style="color:var(--dim)">${nx[1]}</small></span><span><button class="cpb" id="hBuild" ${can && near ? '' : 'disabled'}>Bauen</button></span></div>`;
+        h += need.map(q => { const ok = have(q[0]) >= q[2]; return `<div class="row"><span>${ok ? '✅' : '❌'} ${q[1]}</span><span style="color:${ok ? '#8fe0a0' : '#ff9a8a'}">${have(q[0])} / ${q[2]}${ok ? '' : ' (noch ' + (q[2] - have(q[0])) + ')'}</span></div>` }).join('');
+        h += '<p style="color:var(--dim);font-size:13px">Materialien fallen bei Gegnern, Rissplitter bei Aufträgen und Tagesbonus.' + (can && !near ? ' <b>Alles da: lauf zum Grundstück und tippe auf Bauen.</b>' : '') + '</p>';
       } else h += '<p style="color:var(--dim);font-size:13px">Deine Metropole ist fertig ausgebaut.</p>';
       const inc = INCOME[t], day = UTC_DAY();
       if (inc) h += `<div class="row"><span>💰 Einnahmen (Gasthaus, Markt)<br><small style="color:var(--dim)">${inc} Rissplitter pro Tag</small></span><span><button class="cpb" id="hInc" ${hm.inc !== day ? '' : 'disabled'}>${hm.inc !== day ? 'Abholen' : 'Morgen wieder'}</button></span></div>`;
@@ -271,6 +271,7 @@ export function createOnline(C) {
         const gb = c.querySelector('#gimBig'); if (gb) gb.onclick = () => { S().gim.on = !S().gim.on; rerender() };
       }
       if (tab === 'home') {
+        const go = c.querySelector('#hGo'); if (go) go.onclick = () => { C.pl.x = PX + 7; C.pl.z = PZ; C.pl.y = hgt(C.pl.x, C.pl.z); C.sfx('ui'); C.toggleMenu(false) };
         const b = c.querySelector('#hBuild'); if (b) b.onclick = () => { const hm = home(), nx = HOME[(hm.t || 0) + 1], s = S(), m = s.mat || (s.mat = {}); if (!nx || !nearHome()) return; if (s.shards < nx[2] || Object.keys(nx[3]).some(k => (m[k] || 0) < nx[3][k])) return;
           s.shards -= nx[2]; for (const k in nx[3]) m[k] -= nx[3][k]; hm.t = (hm.t || 0) + 1; rebuild(); C.sfx('level'); C.banner('Gebaut: ' + nx[0], nx[1]); C.fxRing(PX, PZ, 0xffe27a, 9, .8); C.saveGame(true); rerender() };
         const ic = c.querySelector('#hInc'); if (ic) ic.onclick = () => { const hm = home(), d = UTC_DAY(); if (hm.inc === d) return; hm.inc = d; S().shards += INCOME[hm.t || 0]; C.toast('💰 +' + INCOME[hm.t || 0] + ' Rissplitter'); C.saveGame(true); rerender() };
