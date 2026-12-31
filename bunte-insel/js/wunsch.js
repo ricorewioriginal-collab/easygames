@@ -10,11 +10,11 @@ BI.WUNSCH = (function () {
     bridge: { mx: (A0.x + A1.x) / 2, mz: (A0.z + A1.z) / 2, L: Math.hypot(A1.x - A0.x, A1.z - A0.z) + 2, w: 7, ry: Math.atan2(ux, uz) } };
   T.at = (a, b) => ({ x: cx + ux * a - uz * b, z: cz + uz * a + ux * b });
   T.loc = (x, z) => { const dx = x - cx, dz = z - cz; return { a: dx * ux + dz * uz, b: -dx * uz + dz * ux }; };
-  /* Höhe des Bodens: Felsen-Stufen (Hügel) und Holzplattformen (Rechtecke) – world.js (groundY) fragt das ab */
+  /* Höhe des Bodens: Felsenhügel (js/berge.js) und Holzplattformen (Rechtecke) – world.js (groundY) fragt das ab */
   T.floor = function (x, z) {
     const p = T.loc(x, z); if (Math.abs(p.a) > R + 4 || Math.abs(p.b) > R + 4) return 0;
     for (const r of T.rects) if (p.a > r.a0 && p.a < r.a1 && p.b > r.b0 && p.b < r.b1) return r.y;
-    for (const h of T.hills) { const d = Math.hypot(p.a - h.a, p.b - h.b); if (d < h.r0) return Math.min(h.tiers, 1 + Math.floor((h.r0 - d) / h.dr)) * h.step; }
+    { const y = BI.BERG.boden(T.hills, p.a, p.b); if (y !== null) return y; }
     return 0;
   };
   /* zusätzlich begehbar: Holzstege zu den Mini-Inselchen und die Inselchen selbst (world.js → isleWalk) */
@@ -42,7 +42,7 @@ BI.buildWunschGround = function (c) {
   const sph = (a, b, y, r, col, sy) => { const p = L(a, b); st.sph(p.x, y, p.z, r, col, 1, 1, sy || 1, 1); return p; };
   const glow = (a, b, y, r, col) => { const p = L(a, b); lamp.sph(p.x, y, p.z, r, col, 1); return p; };
   const solid = (a, b, r, h) => { const p = L(a, b); W.addCircle(p.x, p.z, r, false, h || 4); return p; };
-  const hill = (a, b, r0, tiers, step, dr, cA, cB) => { T.hills.push({ a, b, r0, tiers, step, dr }); for (let k = 1; k <= tiers; k++) cyl(a, b, r0 - dr * (k - 1), r0 - dr * (k - 1), step, k % 2 ? cA : cB, (k - 1) * step, 40); };
+  const hill = (a, b, r0, tiers, step, dr, look) => { const h = { a, b, r0, tiers, step, dr }; T.hills.push(h); BI.BERG.huegel(st, h, L, look); return (x, y) => BI.BERG.hoehe(h, x - a, y - b); };
   const plat = (a0, b0, a1, b1, y, col) => { T.rects.push({ a0, b0, a1, b1, y }); bx((a0 + a1) / 2, (b0 + b1) / 2, b1 - b0, .3, a1 - a0, col || 0xb98a52, y - .3); for (const [a, b] of [[a0 + .5, b0 + .5], [a1 - .5, b0 + .5], [a0 + .5, b1 - .5], [a1 - .5, b1 - .5]]) cyl(a, b, .18, .2, y - .3, 0x7a4a2a, 0, 6); };
   const palm = (a, b, h0) => { const h = h0 || 5 + rn() * 2.4, q = L(a, b), lean = (rn() - .5) * 1.2; for (let k = 0; k < 5; k++) st.cyl(q.x + lean * k * .15, k * h / 5, q.z, .24 - k * .02, .3 - k * .02, h / 5 + .05, 0x9a6a3a, 6); for (let f = 0; f < 7; f++) { const g = f / 7 * TAU; st.box(q.x + lean * .6 + Math.sin(g) * 1.35, h - .2 - (f & 1) * .2, q.z + Math.cos(g) * 1.35, 3, .1, .85, 0x3fae4a, g); } st.sph(q.x + lean * .6, h - .3, q.z, .28, 0x7a4a2a, 0); solid(a, b, .5, 6); BI.isleTree(q.x, q.z, h); return q; };
   const rock = (a, b, r, col) => { const p = L(a, b); st.sph(p.x, r * .45, p.z, r, col || 0x9a96a0, 1, 1, .75, 1, .08); solid(a, b, r * .8, 3); };
@@ -69,11 +69,11 @@ BI.buildWunschGround = function (c) {
   /* ---- Floß-Bauplatz am Strand + Steg ---- */
   { const [a, b] = Q.raft; sand(a, b, 8, 0xe9d49c); for (let i = 0; i < 3; i++) bx(a + 4, b - 3 + i * 3, 4, .3, .6, 0x9a6a3a, i * .35); bx(a - 3, b, 1.6, 1, 1.6, 0xc8903c); bx(a - 3, b + 2, 1.2, .8, 1.2, 0xc8903c);
     bx((Q.dock[0] + a) / 2 - 1, b, 2.6, .3, Math.abs(a - Q.dock[0]) - 4, 0xb98a52, .35); for (let k = 0; k < 4; k++) cyl(Q.dock[0] + 1 + k * 4, b + 1.6, .16, .18, .9, 0x7a4a2a, 0, 6); W.spots.wRaft = L(a, b); W.spots.wDock = L(Q.dock[0] + 2, b); T.ex.push({ a0: Q.dock[0] - 6, a1: a - 3, b0: b - 1.3, b1: b + 1.3 }); }
-  /* ---- Aussichtsturm: Felsen-Stufen zum Hochklettern + Holzhütte oben, Fernrohr, Truhe; zwei weitere Felsen mit Truhen; Holzsteg dazwischen ---- */
-  { const [a, b] = Q.tower; hill(a, b, 15, 7, .9, 2, 0xa89878, 0xb8a888); const top = 7 * .9; bx(a, b, 5.4, .2, 5.4, 0xb98a52, top); for (const [da, db] of [[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6]]) bx(a + da, b + db, .3, 2.4, .3, 0x7a4a2a, top); const p = L(a, b); st.prism(p.x, top + 2.4, p.z, 6.4, 2, 6.4, 0xe8453c, ry + Math.PI / 2);
+  /* ---- Aussichtsturm: Felsenhügel zum Hochklettern + Holzhütte oben, Fernrohr, Truhe; zwei weitere Felsen mit Truhen; Holzsteg dazwischen ---- */
+  { const [a, b] = Q.tower; const FE = { boden: 0x7cc060, oben: 0x98d070, fels: 0xa89878, fels2: 0xc4b08c }, FG = { boden: 0x74b868, oben: 0x90cc78, fels: 0x918c98, fels2: 0xb0abb8 }; hill(a, b, 15, 7, .9, 2, FE); const top = 7 * .9; bx(a, b, 5.4, .2, 5.4, 0xb98a52, top); for (const [da, db] of [[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6]]) bx(a + da, b + db, .3, 2.4, .3, 0x7a4a2a, top); const p = L(a, b); st.prism(p.x, top + 2.4, p.z, 6.4, 2, 6.4, 0xe8453c, ry + Math.PI / 2);
     bx(a + 1.6, b - 1.4, .3, 1, .3, 0x555a66, top); bx(a + 1.7, b - 1.4, 1.2, .25, .25, 0x2a2a38, top + 1); glow(a, b, top + 2.8, .3, 0xfff3b0); W.spots.wTower = L(a + 1.8, b - 1.4); W.spots.wTowerTop = { x: p.x, z: p.z, y: top };
-    hill(...Q.rockA, 7, 3, 1, 2, 0x9a96a0, 0xaaa6b0); hill(...Q.rockB, 8, 4, 1, 2, 0x9a96a0, 0xaaa6b0);
-    hill(...Q.rockC, 6, 3, .9, 1.5, 0x9a96a0, 0xaaa6b0); plat(46, 28.2, 56, 31.8, 2.7, 0xb98a52); for (const sd of [28.2, 31.8]) bx(51, sd, .15, .9, 10, 0x7a4a2a, 2.7); /* Abkürzung: Holzsteg vom Turm zum Felsen C */ }  /* Truhen-Sockel (Meshes der Truhen kommen zur Laufzeit) */
+    hill(...Q.rockA, 7, 3, 1, 2, FG); hill(...Q.rockB, 8, 4, 1, 2, FG);
+    hill(...Q.rockC, 6.6, 3, .9, 1.8, FG); plat(46, 28.2, 56, 31.8, 2.7, 0xb98a52); for (const sd of [28.2, 31.8]) bx(51, sd, .15, .9, 10, 0x7a4a2a, 2.7); /* Abkürzung: Holzsteg vom Turm zum Felsen C */ }  /* Truhen-Sockel (Meshes der Truhen kommen zur Laufzeit) */
   for (const [i, ch] of Q.chests.entries()) { const y = i === 0 ? 7 * .9 : i === 1 ? 3 : 4; bx(ch[0], ch[1], 2.2, .25, 1.6, 0x8a5a2a, y); }
   /* ---- Schattenarena (versiegelt): runde Steinplatte mit Rissen, vier Pfeiler, dunkle Symbole ---- */
   { const [a, b] = Q.arena, r = Q.arenaR, p = L(a, b); st.disc(p.x, p.z, r + 1.4, ROADY + .002, 0x3a3548, 56); st.disc(p.x, p.z, r, ROADY + .006, 0x4a4560, 56); st.ring(p.x, p.z, r - 2.4, r - 1.8, ROADY + .01, 0x8a6ad8, 56); st.ring(p.x, p.z, 7, 7.5, ROADY + .01, 0x8a6ad8, 40); st.disc(p.x, p.z, 1.6, ROADY + .012, 0x1a1626, 20);
