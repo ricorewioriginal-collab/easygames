@@ -4,10 +4,10 @@ import { hdr, setAniso } from './assets.js';
 import { LAMP } from './materials.js';
 import { shared } from './carmodel.js';
 export const QUAL = {
-  niedrig: { dpr: .8, shadow: 0, sRange: 30, post: false, msaa: 0, bloom: 0, far: 700, props: .45, carHi: false, lod0: 1, refl: 0, near3d: 35, aniso: 2, blur: 0 },
-  mittel: { dpr: 1, shadow: 1024, sRange: 36, post: true, msaa: 2, bloom: 4, far: 1100, props: .7, carHi: true, lod0: 1, refl: 0, near3d: 55, aniso: 4, blur: 1 },
-  hoch: { dpr: 1.25, shadow: 2048, sRange: 48, post: true, msaa: 4, bloom: 5, far: 1700, props: 1, carHi: true, lod0: 0, refl: .5, near3d: 95, aniso: 8, blur: 1 },
-  ultra: { dpr: 1.75, shadow: 4096, sRange: 60, post: true, msaa: 4, bloom: 6, far: 2600, props: 1, carHi: true, lod0: 0, refl: .75, near3d: 150, aniso: 16, blur: 1 }
+  niedrig: { dpr: .8, shadow: 0, sRange: 30, post: false, msaa: 0, bloom: 0, far: 700, props: .45, carHi: false, lod0: 1, refl: 0, near3d: 24, aniso: 2, blur: 0 },
+  mittel: { dpr: 1, shadow: 1024, sRange: 36, post: true, msaa: 2, bloom: 4, far: 1100, props: .7, carHi: true, lod0: 1, refl: 0, near3d: 38, aniso: 4, blur: 1 },
+  hoch: { dpr: 1.25, shadow: 2048, sRange: 48, post: true, msaa: 4, bloom: 5, far: 1700, props: 1, carHi: true, lod0: 0, refl: .5, near3d: 62, aniso: 8, blur: 1 },
+  ultra: { dpr: 1.75, shadow: 4096, sRange: 60, post: true, msaa: 4, bloom: 6, far: 2600, props: 1, carHi: true, lod0: 0, refl: .75, near3d: 95, aniso: 16, blur: 1 }
 };
 // Tageszeiten: Himmel, Sonne, Nebel, Belichtung
 export const ZEIT = {
