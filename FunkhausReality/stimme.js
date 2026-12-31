@@ -1,0 +1,27 @@
+/* Funkhaus Reality – Stimmen. Jeder Bewohner hat eine feste Stimme passend zum Geschlecht, dazu Regie und Moderator.
+   Die Aufnahmen liegen als Pakete in assets/stimmen (Verzeichnis + ein MP3-Block je Stimme) und werden erst beim ersten Satz geladen.
+   Namen und Zahlen sind eigene Aufnahmen: Ein Satz wird an ihnen geteilt und lückenlos zusammengesetzt. Erzeugt mit tools/funkhaus-stimmen. */
+export const STIMMEN = { f1: 'f', f2: 'f', f3: 'f', m1: 'm', m2: 'm', m3: 'm', regie: 'm', rico: 'm' };
+/** Figur → [Stimme, Tonlage] */
+const WER = { r00: ['f3', 1.07], r02: ['f1', 0.97], r04: ['f2', 0.94], r06: ['f1', 1.08], r08: ['f3', 0.97], r14: ['f2', 1.03], r16: ['f1', 1.03], r19: ['f2', 0.98], r03: ['m1', 0.96], r05: ['m1', 1.08], r07: ['m3', 0.97], r09: ['m2', 1.07], r12: ['m3', 1.05], r21: ['m2', 0.99], r23: ['m1', 1.02], r28: ['m2', 0.93], rico: ['rico', 1] };
+export const stimmeVon = m => WER[m] || WER.r03;
+export const rein = t => String(t).replace(/[„“”"]/g, '').replace(/\s+/g, ' ').replace(/^[\s,:;.!?–-]+/, '').replace(/[\s,:;–-]+$/, '').trim();
+export function schluessel(t) { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+/** Satz an Namen und Zahlen teilen → [[Text, istName], …] */
+export function teile(t, namen, zahlen = true) { const n = [...new Set(namen)].filter(Boolean).sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), re = new RegExp(`(^|[^\\p{L}\\d])(${[...n, ...(zahlen ? ['\\d{1,2}'] : [])].join('|') || '(?!)'})(?![\\p{L}\\d])`, 'gu'), o = []; let i = 0, m; while ((m = re.exec(t))) { const a = m.index + m[1].length, v = rein(t.slice(i, a)); if (v) o.push([v, 0]); o.push([m[2], 1]); i = a + m[2].length; re.lastIndex = i; } const r = rein(t.slice(i)); if (r) o.push([r, 0]); return o; }
+
+let ac = null, an = true, namen = []; const P = {}, kanal = { leute: { q: [], cur: null }, regie: { q: [], cur: null } };
+export const Stimme = {
+  /** ctx: gemeinsamer AudioContext, ziel: Ausgang */
+  init(c, ziel) { if (ac === c) return; ac = c; const eq = c.createBiquadFilter(), hp = c.createBiquadFilter(), k = c.createDynamicsCompressor(), g = c.createGain(); this.leute = c.createGain(); this.leute.gain.value = 1.5; this.leute.connect(ziel); hp.type = 'highpass'; hp.frequency.value = 240; eq.type = 'peaking'; eq.frequency.value = 1900; eq.gain.value = 5; g.gain.value = 1.5; hp.connect(eq); eq.connect(k); k.connect(g); g.connect(ziel); this.durchsage = hp; const d = c.createDelay(0.5), f = c.createGain(); d.delayTime.value = 0.085; f.gain.value = 0.2; k.connect(d); d.connect(f); f.connect(g); },
+  setOn(v) { an = v; if (!v) this.still(); }, setNamen(l) { namen = l; }, get laeuft() { return !!(kanal.leute.cur || kanal.regie.cur); },
+  still() { for (const k in kanal) { kanal[k].q.length = 0; stopp(kanal[k]); } },
+  paket(v) { return P[v] || (P[v] = Promise.all([fetch(`assets/stimmen/${v}.json`).then(r => r.json()), fetch(`assets/stimmen/${v}.bin`).then(r => r.arrayBuffer())]).then(([i, b]) => ({ i, b, z: new Map() })).catch(() => { delete P[v]; return null; })); },
+  /** Aufnahmen für einen Satz suchen; null, wenn ein Stück fehlt (fehlende Namen werden ausgelassen) */
+  async satz(v, t) { const p = await this.paket(v); if (!p) return null; const hat = x => p.i[schluessel(x)], voll = rein(t); let l = hat(voll) ? [[voll, 0]] : null; if (!l) for (const z of [false, true]) { const q = teile(t, namen, z); if (q.length && q.every(x => x[1] || hat(x[0]))) { l = q.filter(x => hat(x[0])); break; } } if (!l || !l.length) return null; return Promise.all(l.map(x => klang(p, schluessel(x[0])))); },
+  /** o: { neu: laufenden Satz abbrechen, nach: hinter den laufenden stellen } → true, wenn es eine Aufnahme gibt */
+  async sprich(wer, t, o = {}) { if (!an || !ac || !t) return false; const [v, r] = typeof wer === 'string' && STIMMEN[wer] ? [wer, 1] : stimmeVon(wer), k = v === 'regie' ? kanal.regie : kanal.leute, marke = k.marke = (k.marke || 0) + 1; const l = await this.satz(v, t); if (!l) return false; if (!an || (o.neu && k.marke !== marke)) return true; const e = { l: l.filter(Boolean), r, v, ich: o.ich }; if (!k.cur) return start(k, e), true; if (o.neu && !k.cur.ich) { k.q.length = 0; stopp(k); start(k, e); } else { if (o.neu) k.q.length = 0; k.q.push(e); if (k.q.length > 2) k.q.shift(); } return true; }
+};
+function klang(p, k) { let b = p.z.get(k); if (!b) { const [a, n] = p.i[k]; b = new Promise(res => { try { const q = ac.decodeAudioData(p.b.slice(a, a + n), res, () => res(null)); if (q && q.catch) q.catch(() => res(null)); } catch (e) { res(null); } }); p.z.set(k, b); if (p.z.size > 60) p.z.delete(p.z.keys().next().value); } return b; }
+function stopp(k) { const c = k.cur; if (!c) return; k.cur = null; clearTimeout(c.to); const t = ac.currentTime; c.g.gain.setTargetAtTime(0, t, 0.02); c.s.forEach(s => { try { s.stop(t + 0.1); } catch (e) { /* schon zu Ende */ } }); }
+function start(k, e) { const g = ac.createGain(); g.connect(e.v === 'regie' ? Stimme.durchsage : Stimme.leute); let t = ac.currentTime + 0.04; const s = e.l.map(b => { const q = ac.createBufferSource(); q.buffer = b; q.playbackRate.value = e.r; q.connect(g); q.start(t); t += b.duration / e.r + (e.l.length > 1 ? 0.03 : 0); return q; }); const c = k.cur = { g, s, ich: e.ich, to: setTimeout(() => { if (k.cur !== c) return; k.cur = null; const n = k.q.shift(); if (n) start(k, n); }, (t - ac.currentTime) * 1000 + 120) }; }

@@ -279,5 +279,5 @@ P.pop('sieb', None)
 if __name__ == '__main__':
     all_, rng, off, idx = [], {}, 0, 0
     for n, f in P.items():
-        k = Kit(); f(k); m = k.merge(); m['f'] = m['f'] + off; off += len(m['v']); rng[n] = [idx, m['f'].size, *[round(float(x), 3) for x in m['v'].min(0)], *[round(float(x), 3) for x in m['v'].max(0)]]; idx += m['f'].size; all_.append(m)
-    M = {q: np.concatenate([m[q] for m in all_]) for q in all_[0]}; print(len(P), 'Dinge', len(M['v']), 'Ecken', idx // 3, 'Dreiecke', write(sys.argv[1], M, dict(ranges=rng)) // 1024, 'KB')
+        k = Kit(); f(k); m = k.merge(); assert len(m['v']) < 65536; rng[n] = [idx, m['f'].size, *[round(float(x), 3) for x in m['v'].min(0)], *[round(float(x), 3) for x in m['v'].max(0)], off]; off += len(m['v']); idx += m['f'].size; all_.append(m)
+    M = {q: np.concatenate([m[q] for m in all_]) for q in all_[0]}; print(len(P), 'Dinge', len(M['v']), 'Ecken', idx // 3, 'Dreiecke', write(sys.argv[1], M, dict(ranges=rng, local=1), local=True) // 1024, 'KB')

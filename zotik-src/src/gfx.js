@@ -111,6 +111,9 @@ export function makeEnv(renderer) {
   es.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
   const moon = new T.Mesh(new T.SphereGeometry(1.6, 12, 8), new T.MeshBasicMaterial({ color: new T.Color(3, 3.3, 4.2) }));
   moon.position.set(-.42, .5, -.76).normalize().multiplyScalar(8); es.add(moon);
+    for (const [az, el, w, h, cr, cg, cb] of [[.7, .32, 10, 4.5, 5, 4.4, 3.4], [2.5, .2, 8, 3.6, 3.2, 4, 5.2], [4.3, .45, 9, 3, 4.2, 3.6, 3.2], [1.6, .12, 16, 1.2, 3, 3, 3]]) {   /* helle Lichtflächen: Metall und Glas bekommen sichtbare Glanzlichter statt gleichförmiger Fläche */
+      const sb = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(cr, cg, cb), side: T.DoubleSide })); sb.position.set(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).multiplyScalar(8.5); sb.lookAt(0, 0, 0); es.add(sb) }
+
   const t = pm.fromScene(es, .02).texture; pm.dispose(); return t;
 }
 

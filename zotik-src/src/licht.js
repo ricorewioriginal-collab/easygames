@@ -21,16 +21,39 @@ export function createLicht(scene, touch) {
   let lamps = [], scanT = -9, tm = 0, mood = { warm: 0xffc070, patch: [0x0d3a22, 0x8acb60], k: 1 }; const wp = new T.Vector3();
   const rnd = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x) };
   /* Stoffe: Wasser, Metall, Glas und Stein bekommen klar verschiedene Oberflächen (nur Materialwerte, keine zusätzlichen Zeichenaufrufe). Jedes Material wird einmal eingestuft. */
-  const done = new WeakSet(), wat = [], hsl = {}; let nSt = { wasser: 0, metall: 0, glas: 0, stein: 0 };
-  function stoff(m) {
-    if (!m || done.has(m) || !m.isMeshStandardMaterial || m.skinning || m.isShaderMaterial || m.userData.eyes) return; done.add(m);
-    const c = m.color; if (!c) return; c.getHSL(hsl); const op = m.transparent ? m.opacity : 1, blue = c.b >= c.r * 1.15 && c.b > .25;
-    if (m.metalness >= .5 && op > .9) { m.envMapIntensity = Math.max(m.envMapIntensity, 1.4); m.roughness = Math.min(.45, Math.max(.16, m.roughness)); nSt.metall++ }
-    else if (m.transparent && op >= .5 && op <= .92 && blue) { m.roughness = .05; m.metalness = Math.max(m.metalness, .35); m.envMapIntensity = 1.9; if (m.emissiveIntensity > 0) wat.push([m, m.emissiveIntensity]); nSt.wasser++ }
+  let hot = false; const done = new WeakSet(), wat = [], hsl = {}; let nSt = { wasser: 0, metall: 0, glas: 0, stein: 0 };
+  /* Wasseroberfläche: laufende Wellen (Normalen), Himmelsspiegelung nach Fresnel und Glitzerpunkte – nur Material, keine Nachbearbeitung nötig */
+  const WT = { value: 0 }; let wfx = 0;
+  function wasserFx(m, c) {
+    m.userData.wfx = 1; const WC = { value: c || [0, 0, 0] }; wfx++; const prev = m.onBeforeCompile;
+    m.onBeforeCompile = sh => { if (prev) prev(sh); sh.uniforms.wT = WT; sh.uniforms.wC = WC;
+      sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'uniform float wT; uniform vec3 wC; varying vec3 vWP;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `
+  vec2 wp = vWP.xz; float w1 = wp.x * 2.6 + wT * 1.5, w2 = wp.y * 2.3 - wT * 1.2, w3 = (wp.x + wp.y) * 4.7 + wT * 2.3, w4 = (wp.x - wp.y) * 7.9 - wT * 3.1;
+  vec2 wg = vec2(cos(w1) * 2.6 + cos(w3) * 3.0 + cos(w4) * 2.4, cos(w2) * 2.3 + cos(w3) * 3.0 - cos(w4) * 2.4) * .045;
+  float wfo = 0.0;
+  if (wC.z > 0.0) for (int i = 0; i < 4; i++) { float an = float(i) * 1.5708; vec2 pc = wC.xy + vec2(cos(an), sin(an)) * wC.z * .34; vec2 dv = wp - pc; float dd = length(dv);   /* Ringe und Spritzer, wo die Strahlen auftreffen */
+    float rg = sin(dd * 26.0 - wT * 5.5 + float(i)) * exp(-dd * 2.6) * smoothstep(0.0, .12, dd); wg += normalize(dv + 1e-4) * rg * .55; wfo += exp(-dd * dd * 40.0) * (.55 + .45 * sin(wT * 9.0 + float(i) * 2.0)) + max(rg, 0.0) * .35; }
+  normal = normalize(normal + (viewMatrix * vec4(wg.x, 0.0, wg.y, 0.0)).xyz);
+  float wfr = pow(1.0 - max(dot(normal, normalize(vViewPosition)), 0.0), 2.5);
+  totalEmissiveRadiance += vec3(.12, .36, .7) * wfr * .4 + vec3(.8, .92, 1.0) * wfo * .45;
+  float wsp = smoothstep(.55, 1.0, sin(w1 * 2.1 + w4) * sin(w2 * 2.7 - w3) * .5 + .5); wsp = wsp * wsp * wsp; totalEmissiveRadiance += vec3(1.0, .97, .88) * wsp * .45;   /* weiche, feine Glitzer statt harter Flecken */
+  #include <emissivemap_fragment>`) };
+    m.customProgramCacheKey = () => 'wfx'; m.needsUpdate = true;
+  }
+  function stoff(m, isW, o) {
+    if (!m || done.has(m) || !m.isMeshStandardMaterial || m.skinning || m.isShaderMaterial || m.userData.eyes) return; if (m.map && !m.map.image) return; done.add(m);
+    const c = m.color; if (!c) return;
+    if (hot && m.map && /^(House_mat|Scene_-_Root|Fantasy_House|Church|House_detail)/.test(m.name)) { c.multiply(new T.Color(.68, .8, .84)); m.envMapIntensity = Math.min(m.envMapIntensity, .3) }   /* Haus-Modelle mit grellem Rot (Valdoria, Ziegelwände) nicht glühen lassen */
+    if (m.map && m.map.name === 'brick') { c.multiply(new T.Color(.74, .64, .58)); m.roughness = Math.max(m.roughness, .9); m.envMapIntensity = Math.min(m.envMapIntensity, .2) }   /* Ziegel-Foto ist grell rot/gelb: abgedunkelt und entsättigt, damit Wände nicht glühen */ c.getHSL(hsl); const op = m.transparent ? m.opacity : 1, blue = c.b >= c.r * 1.15 && c.b > .25;
+    if (m.metalness >= .5 && op > .9) { const hi = m.metalness >= .75; m.envMapIntensity = Math.max(m.envMapIntensity, hi ? 2.8 : 2.0); if (hi) { m.metalness = .95; if (m.emissive && m.emissive.getHex() && !m.userData.emD) { m.userData.emD = 1; m.emissiveIntensity *= .2 } }   /* Selbstleuchten würde die Spiegelung zudecken */ m.roughness = Math.min(hi ? .26 : .4, Math.max(.12, m.roughness)); nSt.metall++ }   /* Messing/Silber spiegeln die Umgebung klar */
+    else if (m.transparent && op >= .6 && op < .9 && hsl.l < .2 && m.roughness <= .1) { m.envMapIntensity = 2.6; m.metalness = .85; m.opacity = Math.min(op, .72); nSt.glas++ }   /* dunkles Fensterglas: spiegelt den Himmel */
+    else if (isW || (m.transparent && op >= .5 && op <= .92 && blue)) { if (!m.userData.wfx && m.name !== 'zotik') { let c = null; if (o && o.geometry) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld), sx = bb.max.x - bb.min.x; if (sx > 3 && sx < 8 && bb.max.y - bb.min.y < 3.2) c = [(bb.min.x + bb.max.x) / 2, (bb.min.z + bb.max.z) / 2, sx / 2] } wasserFx(m, c) }
+      if (isW) { m.roughness = .05; m.metalness = .12; m.envMapIntensity = 1.0; nSt.wasser++ } else { m.roughness = .05; m.metalness = Math.min(m.metalness, .12); m.envMapIntensity = 1.0; if (m.emissiveIntensity > 0) wat.push([m, m.emissiveIntensity]); nSt.wasser++ } }
     else if (m.transparent && op < .6 && !m.map && m.blending === T.NormalBlending && m.depthWrite !== false && m.roughness <= .4) { m.roughness = .04; m.envMapIntensity = 1.7; nSt.glas++ }
     else if (!m.transparent && m.metalness < .2 && m.roughness >= .7 && (m.map || m.vertexColors || (hsl.s < .22 && hsl.l > .25 && hsl.l < .85)) && m.emissive.getHex() === 0) { m.roughness = .96; m.envMapIntensity = Math.min(m.envMapIntensity, .25); nSt.stein++ }
   }
-  function scan() { lamps = []; scene.traverse(o => { if (o.isMesh) { const mt = o.material; if (Array.isArray(mt)) mt.forEach(stoff); else stoff(mt) } if (!o.isSprite || !o.visible || !o.material || o.material.blending !== T.AdditiveBlending || o.material.opacity < .25) return; const sc = o.scale.x; if (sc < .8 || sc > 7) return; o.getWorldPosition(wp); lamps.push({ x: wp.x, y: wp.y, z: wp.z, c: o.material.color.getHex(), s: sc }) }) }
+  function scan() { lamps = []; scene.traverse(o => { if (o.isMesh) { const mt = o.material; if (Array.isArray(mt)) mt.forEach(x => stoff(x, o.name === 'wasser', o)); else stoff(mt, o.name === 'wasser', o) } if (!o.isSprite || !o.visible || !o.material || o.material.blending !== T.AdditiveBlending || o.material.opacity < .25) return; const sc = o.scale.x; if (sc < .8 || sc > 7) return; o.getWorldPosition(wp); lamps.push({ x: wp.x, y: wp.y, z: wp.z, c: o.material.color.getHex(), s: sc }) }) }
 
   /* Bodenleben: Grasbüschel, Blumen und Steine als Instanzen rund um Zotik (3 Zeichenaufrufe), je Welt in deren Farben */
   const LR = 24, LC = 2.4, LN = Math.ceil(LR * 2 / LC) | 0, LT = LN * LN; let lf = null, lfCell = [1e9, 1e9], lfT = 0;
@@ -68,8 +91,8 @@ export function createLicht(scene, touch) {
     mood(m) { Object.assign(mood, m) },
     rescan() { scanT = -9 },
     life(c) { lf = c ? Object.assign({ grass: [0x3a6a3a, 0x6a9a4a], flow: [0xffd060, 0xff8aa0], stone: 0x8a8a8a, dens: .9, bl: .22, st: .1, k: 1 }, c) : null; lfCell = [1e9, 1e9]; lG.visible = lF.visible = lS.visible = !!lf },
-    stoffe: nSt, wasserTick(t) { for (let i = 0; i < wat.length; i++) wat[i][0].emissiveIntensity = wat[i][1] * (.88 + .12 * Math.sin(t * 1.4 + i * 1.7)) },
-    atmos(a) { const h = a.hor || [.5, .5, .5]; rim.color.setRGB(Math.min(1, .35 + h[0] * 1.2), Math.min(1, .35 + h[1] * 1.2), Math.min(1, .4 + h[2] * 1.2)); rk = a.rim != null ? a.rim : 1.5; if (a.hemi) { mood.patch = [new T.Color(a.hemi[1]).multiplyScalar(.7).getHex(), new T.Color(a.hemi[0]).lerp(new T.Color(0xcfe890), .5).getHex()] } scanT = -9 },
+    stoffe: nSt, wasserTick(t) { WT.value = t; for (let i = 0; i < wat.length; i++) wat[i][0].emissiveIntensity = wat[i][1] * (.88 + .12 * Math.sin(t * 1.4 + i * 1.7)) },
+    atmos(a) { const h = a.hor || [.5, .5, .5]; hot = h[0] > h[2] + .25; rim.color.setRGB(Math.min(1, .35 + h[0] * 1.2), Math.min(1, .35 + h[1] * 1.2), Math.min(1, .4 + h[2] * 1.2)); rk = a.rim != null ? a.rim : 1.5; if (a.hemi) { mood.patch = [new T.Color(a.hemi[1]).multiplyScalar(.7).getHex(), new T.Color(a.hemi[0]).lerp(new T.Color(0xcfe890), .5).getHex()] } scanT = -9 },
     set on(x) { on = x; lG.visible = lF.visible = lS.visible = x && !!lf; if (!x) { rim.intensity = 0; pool.concat(isl, kg, fl).forEach(m => m.visible = false) } },
     update(camera, pl, hgt, list) {
       if (!on) return;
@@ -81,7 +104,7 @@ export function createLicht(scene, touch) {
       if (list) { const c = []; for (const e of list) { if (e.dead || !e.m.root.visible) continue; const d = (e.x - pl.x) ** 2 + (e.z - pl.z) ** 2; if (d < 900) c.push([d, e]) } c.sort((a, b) => a[0] - b[0]); for (const [, e] of c) put(e.x, e.z, (e.rad || .6) * (e.d && e.d.sc ? 1 : 1), e.m.root.position.y) }
       for (; i < N; i++) pool[i].visible = false;
       swayU.value = tm; if (lf) { const ci = Math.floor(pl.x / LC), ck = Math.floor(pl.z / LC); if (ci !== lfCell[0] || ck !== lfCell[1]) { lfCell = [ci, ck]; lifeFill(pl, hgt) } }
-      tm += .016; if (tm - scanT > 4) { scanT = tm; scan() } if (wat.length) this.wasserTick(tm)
+      tm += .016; if (tm - scanT > 4) { scanT = tm; scan() } if (wat.length || wfx) this.wasserTick(tm)
       /* Lichtinseln: die nächsten Lichtquellen bekommen einen warmen Fleck am Boden */
       const near = lamps.filter(l => (l.x - pl.x) ** 2 + (l.z - pl.z) ** 2 < 1600 && l.y - hgt(l.x, l.z) > .4).sort((a, b) => ((a.x - pl.x) ** 2 + (a.z - pl.z) ** 2) - ((b.x - pl.x) ** 2 + (b.z - pl.z) ** 2));
       for (let j = 0; j < nI; j++) { const m = isl[j], l = near[j]; if (!l) { m.visible = false; continue } m.visible = true; const r = Math.max(3, l.s * 1.5) * mood.k; m.position.set(l.x, hgt(l.x, l.z) + .06, l.z); m.scale.set(r * 2, 1, r * 2); m.material.color.setHex(mood.warm); m.material.opacity = .5 }

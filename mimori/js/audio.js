@@ -24,11 +24,15 @@ export class Sound {
   }
   get musicTime() { return this.src && this.ctx ? this.ctx.currentTime - this.src.t0 : 0; }
   voice(sp) { return this.voices[sp] = this.voices[sp] || bank(`voice/${NAMES[sp]}.bin`).catch(e => { delete this.voices[sp]; throw e; }); }
+  // Zweiter Sprachsatz (Spaziergang, Gedächtnis, Tricks): zwei Stimmlagen für vier Tiere, wird erst bei Bedarf geladen
+  async more(sp) { const [n, r] = [['hoch', 1.05], ['tief', .95], ['hoch', .95], ['tief', 1.04]][sp]; this.voices[n] = this.voices[n] || bank(`voice/${n}.bin`).catch(e => { delete this.voices[n]; throw e; }); return [await this.voices[n], r]; }
   // Satz sprechen; liefert den Text sofort (Sprechblase) und spielt den Ton, sobald er bereit ist
   async say(sp, key, o = {}) {
-    let bk; try { bk = await this.voice(sp); } catch (_) { return null; } const L = bk.idx[key]; if (!L) return null; let i = Math.floor(Math.random() * L.length); if (L.length > 1 && this.last['v' + sp + key] === i) i = (i + 1) % L.length; this.last['v' + sp + key] = i; const e = L[i];
-    if (!o.silent && this.ctx && this.ctx.state === 'running' && this.on) { const b = await this.slice(bk, e[0], e[1]); if (b) this.speak(b, this.rate * (o.rate || 1), o.done); } return e[2];
+    let bk; try { bk = await this.voice(sp); } catch (_) { return null; } let L = bk.idx[key], rr = 1; if (!L) { try { [bk, rr] = await this.more(sp); } catch (_) { return null; } L = bk.idx[key]; if (!L) return null; } let i = Math.floor(Math.random() * L.length); if (L.length > 1 && this.last['v' + sp + key] === i) i = (i + 1) % L.length; this.last['v' + sp + key] = i; const e = L[i];
+    if (!o.silent && this.ctx && this.ctx.state === 'running' && this.on) { const b = await this.slice(bk, e[0], e[1]); if (b) this.speak(b, this.rate * rr * (o.rate || 1), o.done); } return e[2];
   }
+  // leiser Nachhall aus dem Wald
+  async echo(vol, rate) { try { const [bk] = await this.more(0), e = bk.idx.echo[0], b = this.ctx && this.on && await this.slice(bk, e[0], e[1]); if (!b) return; const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g); g.connect(this.gF); s.start(); } catch (_) { } }
   speak(b, rate = 1, done) {
     this.hush(); const s = this.ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = rate; s.connect(this.gV); s.onended = () => { if (this.speaking === s) { this.speaking = null; this.duck = 1; this.setVol(); } done && done(); }; s.start(); this.speaking = s; this.duck = .45; this.setVol(); return b.duration / rate;
   }

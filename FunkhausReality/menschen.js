@@ -40,7 +40,7 @@ function measure(k, rig, c0) {
 }
 // ---------------------------------------------------------------- Mimik: Verschiebungen der Gesichtsknochen in Metern (x hoch, y vor, z seitlich)
 const MIENEN = { froh: { smile: 0.85 }, lachen: { smile: 1, jaw: 0.35, lid: 0.25 }, traurig: { sad: 1 }, wut: { angry: 1 }, staun: { jaw: 0.5, brow: 1 }, skeptisch: { angry: 0.45, brow: 0.25 }, verliebt: { smile: 0.6, lid: 0.2, brow: 0.25 }, ekel: { angry: 0.6, sad: 0.4 }, schlaf: { lid: 1 }, neutral: {} };
-const NACH = { laugh: 'lachen', lachen2: 'lachen', cheer: 'lachen', dance1: 'froh', dance3: 'froh', dance4: 'froh', dance5: 'froh', wave: 'froh', clap: 'froh', traurig: 'traurig', weinen: 'traurig', schlaf: 'schlaf', lie: 'schlaf' };
+const NACH = { laugh: 'lachen', lachen2: 'lachen', cheer: 'lachen', dance1: 'froh', dance3: 'froh', dance4: 'froh', dance5: 'froh', wave: 'froh', clap: 'froh', sonnen: 'froh', traurig: 'traurig', weinen: 'traurig', schlaf: 'schlaf', lie: 'schlaf' };
 const KN = ['LEyeBlinkTop', 'REyeBlinkTop', 'LEyeBlinkBottom', 'REyeBlinkBottom', 'LMouthCorner', 'RMouthCorner', 'LCheek', 'RCheek', 'LInnerEyebrow', 'RInnerEyebrow', 'LOuterEyebrow', 'ROuterEyebrow', 'LUpperlip', 'RUpperlip', 'LCaninus', 'RCaninus', 'MMiddleEyebrow', 'MJaw'];
 function gesicht(bones) {
   const G = {}; for (const k of KN) { const b = bones['Bip01_' + k]; if (b) G[k] = { b, p: b.position.clone(), q: b.quaternion.clone() }; } const z = { lid: 0, jaw: 0, smile: 0, sad: 0, angry: 0, brow: 0 }; let naechst = 1 + Math.random() * 3, blink = 0; const s0 = Math.random() * 10;
@@ -51,7 +51,7 @@ function gesicht(bones) {
     mv('MMiddleEyebrow', 0.003 * z.sad - 0.005 * z.angry + 0.006 * br, 0, 0); const j = G.MJaw; if (j) { j.b.quaternion.copy(j.q); j.b.rotateZ(0.2 * jaw); }
   };
 }
-const SPEED = { walk: 1.35, run: 3.4, traggang: 1.2 }, LIEGT = new Set(['lie']);
+const SPEED = { walk: 1.35, run: 3.4, traggang: 1.2 }, LIEGT = new Set(['lie', 'sonnen']);
 export async function makeMensch(model, height) {
   const g = MODELS[model] || 'm', id = MODELS[model] ? model : 'r03', [gl, set] = await Promise.all([load('people/' + id), clipSet(g)]), licht = Array.from({ length: 6 }, () => new T.Vector3(0.4, 0.4, 0.4)), rig = rigOf(gl.scene, licht), M = measure(model, rig, set.idle), s = (height || (g === 'f' ? 1.68 : 1.8)) / M.h;
   const inner = new T.Group(); inner.add(rig.scene); inner.scale.setScalar(s); inner.position.y = -M.lo * s; const body = new T.Group(); body.add(inner); const root = new T.Group(); root.add(body);
@@ -70,6 +70,7 @@ export async function makeMensch(model, height) {
     dauer(n) { return set[n] ? set[n].duration : 1; },
     update(dt, time, nah = true) {
       mixer.update(dt); const lie = LIEGT.has(name); body.rotation.x += ((lie ? -Math.PI / 2 : 0) - body.rotation.x) * Math.min(1, dt * 7); body.position.z = lie ? 0.85 : 0; const b = rig.bones;
+      if (name === 'sonnen') { b.Bip01_Spine && b.Bip01_Spine.rotateZ(0.34); b.Bip01_Neck && b.Bip01_Neck.rotateZ(0.12); }
       if (name === 'traurig' && b.Bip01_Head) { b.Bip01_Head.rotateZ(-0.35); b.Bip01_Neck && b.Bip01_Neck.rotateZ(-0.25); }
       if (name === 'balance') { const w = Math.sin(time * 5) * 0.2; for (const [k, r] of [['Bip01_L_UpperArm', -1], ['Bip01_R_UpperArm', 1]]) if (b[k]) b[k].rotateY(r * (1.05 + w)); }
       if (F.lookT != null && !lie && b.Bip01_Head) { F.look += (Math.max(-0.95, Math.min(0.95, F.lookT)) - F.look) * Math.min(1, dt * 5); } else F.look *= 1 - Math.min(1, dt * 4);

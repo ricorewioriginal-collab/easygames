@@ -75,7 +75,7 @@ assert.equal(M.load({version:1,name:'Alt',born:epoch,updated:epoch,color:2,hunge
 const alt=M.load({version:1,name:'Mimi',born:epoch-9*M.DAY,updated:epoch,hunger:70,joy:70,energy:70,clean:70,health:80,xp:200,coins:77,accessory:4,color:2,species:2,owns:{accessory:[0,4],theme:[0]},inventory:{berry:2,soap:1},records:{catch:120,memory:80}},epoch+1);
 assert.equal(alt.hatched,true,'alter Spielstand darf nicht wieder als Ei beginnen');assert.equal(alt.coins,77);assert.equal(alt.records.catch,120);assert.equal(alt.records.memory,80);
 assert.deepEqual(alt.outfit,{face:4},'altes Accessoire fehlt im Kleiderschrank');assert.equal(M.fresh(epoch).hatched,false);
-assert.equal(M.games.length,12);assert.equal(Object.keys(M.foods).length,25);assert.equal(Object.keys(M.brews).length,15);assert.equal(M.stickers.length,36);assert.equal(M.prices.accessory.length,32);
+assert.equal(M.games.length,12);assert.equal(Object.keys(M.foods).length,25);assert.equal(Object.keys(M.brews).length,15);assert.equal(M.stickers.length,46);assert.equal(M.prices.accessory.length,32);
 const rund=p=>M.load(JSON.parse(JSON.stringify(p)),p.updated);
 let r=M.buyFood({...M.fresh(epoch),coins:50},'pizza',1);assert(r.ok);assert.equal(r.pet.food.pizza,1);assert.equal(r.pet.coins,38);
 r=M.eat({...r.pet,hunger:30},'pizza',epoch);assert(r.ok&&r.pet.hunger===68&&!r.pet.food.pizza);assert.equal(M.eat({...r.pet,hunger:30},'pizza',epoch).ok,false);
@@ -95,5 +95,11 @@ assert(!/https?:\/\/(?!ricorewioriginal-collab)/.test(html.replace(/xmlns[^"]*"[
 const imCache=[...sw.matchAll(/'(\.\.?\/[^']*)'/g)].map(m=>m[1]).filter(f=>f!=='./');for(const f of imCache)assert(fs.existsSync(path.join(dir,f)),'sw.js nennt fehlende Datei '+f);
 const walk=d=>fs.readdirSync(dir+d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+e.name+'/'):[d+e.name]);
 for(const f of [...walk('js/'),...walk('assets/'),...walk('vendor/')])assert(imCache.includes('./'+f),'nicht offline verfügbar: '+f);
-const mb=walk('').reduce((n,f)=>n+fs.statSync(dir+f).size,0)/1048576;assert(mb<31,'Spiel ist zu groß: '+mb.toFixed(1)+' MB');
+// Gedächtnis: Eingaben werden bereinigt, Fragen und Stimmen passen zusammen, Tricks, Wünsche und Wesen rechnen richtig
+const N=M.Mind,g0=N.load({you:{name:' <i>Ma\nco ',farbe:'xx',essen:'pizza',bday:'02-30'},tricks:{sitz:'500',quatsch:3},words:[{w:'<b>'},{id:7,w:'Hey'}],finds:{99:1,0:'2'},wish:{k:'constructor',t:epoch},pals:'x'},epoch);
+assert.deepEqual(g0.you,{essen:'pizza',name:'iMaco'});assert.deepEqual([g0.tricks,g0.finds,g0.wish,g0.pals,g0.seq],[{sitz:100},{0:2},null,[],8]);assert.equal(N.learn(g0,'farbe','constructor'),false);assert.equal(N.learn(g0,'bday','02-29'),true);
+const g1=N.fresh();assert.equal(N.visit(g1,epoch).kind,'neu');assert.equal(N.visit(g1,epoch+5*86400000).kind,'lang');for(let i=0;i<30;i++)N.act(g1,'walks',1);assert.equal(N.main(g1),'walk');assert.equal(N.train(g1,'pfote','falsch'),0);let ueb=0;while(N.train(g1,'pfote','ja')!==2)ueb++;assert(ueb<12&&N.can(g1)[0]==='pfote');
+N.makeWish(g1,{fed:4},epoch,.99);assert.equal(N.wishDone(g1,{[g1.wish.k]:g1.wish.base+1}),true);N.meet(g1,{n:'Socke',s:1,c:2,r:'park'});assert.equal(N.meet(g1,{n:'Socke'}).m,2);const weg=N.forget(g1);assert.deepEqual([weg.you,weg.log,weg.tricks.pfote],[{},[],100]);assert.deepEqual(M.load({version:1,mind:g0},epoch).mind.you,g0.you);
+const ton=f=>{const b=fs.readFileSync(dir+f);return JSON.parse(b.subarray(4,4+b.readUInt32LE(0)))};for(const s of ['hoch','tief']){const v=ton('assets/voice/'+s+'.bin'),k=['q_name','q_bday',...Object.keys(N.wishes).map(x=>'wu_'+x),...Object.keys(N.traits).map(x=>'t_'+x),...Object.entries(N.questions).flatMap(([q,o])=>['q_'+q,'r_'+q,...Object.keys(o[4]).map(x=>'o_'+q+'_'+x)])];assert.deepEqual(k.filter(x=>!v[x]),[],'Stimme fehlt in '+s)}
+const mb=walk('').reduce((n,f)=>n+fs.statSync(dir+f).size,0)/1048576;assert(mb<33,'Spiel ist zu groß: '+mb.toFixed(1)+' MB');
 console.log('PASS Plapperpfoten: Pflege, alte Spielstände, 25 Speisen, Garten, 15 Tränke, Aufgaben, Rad, Offline-Liste, '+mb.toFixed(1)+' MB');

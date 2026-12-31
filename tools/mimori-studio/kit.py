@@ -85,11 +85,11 @@ class Kit:
         o = 0; F = []
         for p in s.parts: F.append(p['f'] + o); o += len(p['v'])
         return {k: np.concatenate([p[k] for p in s.parts]) for k in ('v', 'n', 'c', 'uv', 'p')} | {'f': np.concatenate(F)}
-def write(path, m, meta, uv1=None):
+def write(path, m, meta, uv1=None, local=False):   # local: Eckennummern zählen je Ding von 0, dann reichen 16 Bit
     n = len(m['v']); S = max(1., np.abs(m['v']).max()) / 32767; c = np.clip(m['c'], 0, 1) ** (1 / 2.2)
     A = [('position', 'i16', 3, (m['v'] / S).round().astype('<i2'), S), ('normal', 'i8', 4, np.c_[(m['n'] * 127).round(), np.zeros(n)].astype('i1'), 1), ('color', 'u8', 4, np.c_[c * 255, np.zeros(n)].round().astype('u1'), 1), ('uv', 'f16', 2, m['uv'].astype('<f2'), 1),
          ('prop', 'u8', 4, np.c_[m['p'][:, 0], np.clip(m['p'][:, 1:], 0, 4) * [255, 63, 63]].round().clip(0, 255).astype('u1'), 1)]
     if uv1 is not None: A.append(('uv1', 'u16', 2, (uv1.clip(0, 1) * 65535).round().astype('<u2'), 1))
-    A.append(('index', 'u32' if n > 65535 else 'u16', 1, m['f'].astype('<u4' if n > 65535 else '<u2').ravel(), 1)); blob, at = b'', []
+    A.append(('index', 'u32' if n > 65535 and not local else 'u16', 1, m['f'].astype('<u4' if n > 65535 and not local else '<u2').ravel(), 1)); blob, at = b'', []
     for nm, t, k, a, sc in A: b = a.tobytes(); at.append(dict(n=nm, t=t, c=k, o=len(blob), l=a.size, s=sc)); blob += b + b'\0' * (-len(b) % 4)
     h = json.dumps(dict(meta, attrs=at)).encode(); h += b' ' * (-len(h) % 4); os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'wb').write(struct.pack('<I', len(h)) + h + blob); return len(h) + len(blob)

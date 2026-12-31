@@ -17,7 +17,7 @@ const srv = http.createServer((q, r) => {
 });
 async function session(conflict, live) {
   const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}), c = await b.newContext();
-  const log = []; let doc = null, ver = 0;
+  const log = []; let doc = null, ver = 0, still = 0;
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
   await c.route(/^https?:\/\/(?!127)/, async r => {
     const req = r.request(), u = new URL(req.url());
@@ -30,7 +30,7 @@ async function session(conflict, live) {
     if (u.host === 'www.ricorewi-radio.de' && u.pathname === '/cms/api.php') {   // simulierter eigener Server (saves_get / saves_put)
       const J = { ...cors, 'content-type': 'application/json' }, act = u.searchParams.get('action');
       if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
-      if (act === 'saves_ver') { log.push('VER'); return doc ? r.fulfill({ status: 200, headers: J, body: JSON.stringify({ status: 'ok', ver: 'v' + ver }) }) : r.fulfill({ status: 404, headers: J, body: '{}' }); }
+      if (act === 'saves_ver') { log.push('VER'); return doc ? r.fulfill({ status: 200, headers: J, body: JSON.stringify({ status: 'ok', ver: 'v' + (still || ver) }) }) : r.fulfill({ status: 404, headers: J, body: '{}' }); }
       if (act === 'saves_get') { log.push('GET'); return doc ? r.fulfill({ status: 200, headers: J, body: JSON.stringify({ status: 'ok', d: doc.d, t: doc.t, ver: 'v' + ver }) }) : r.fulfill({ status: 404, headers: J, body: '{"status":"none"}' }); }
       if (act === 'saves_put') {
         const b = JSON.parse(req.postData()), pre = b.pre;
@@ -50,7 +50,8 @@ async function session(conflict, live) {
     await p.clock.runFor(50000);
     let got = null; for (let i = 0; i < 12 && got !== 'von anderem Geraet'; i++) { await new Promise(r => setTimeout(r, 400)); await p.clock.runFor(1000); got = await p.evaluate(() => localStorage.getItem('tkey1')); } await b.close(); return { liveOk: got === 'von anderem Geraet' };
   }
-  if (conflict) { doc = Object.assign({}, doc); ver++; await p.evaluate(() => localStorage.setItem('tkey1', 'zweites Geraet')); await p.clock.runFor(90000); }
+  // Die 45-s-Abfrage meldet das andere Gerät hier noch nicht: sonst gleicht sie je nach Tempo des Rechners vor dem Speichern ab und der Konflikt bleibt aus
+  if (conflict) { still = ver; doc = Object.assign({}, doc); ver++; await p.evaluate(() => localStorage.setItem('tkey1', 'zweites Geraet')); await p.clock.runFor(90000); }
   await p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
   await p.clock.runFor(3000); await new Promise(r => setTimeout(r, 1500)); await p.clock.runFor(1000); await new Promise(r => setTimeout(r, 800));
   const local = await p.evaluate(() => localStorage.getItem('tkey1'));

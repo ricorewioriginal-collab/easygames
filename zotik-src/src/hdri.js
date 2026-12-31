@@ -20,6 +20,9 @@ export function createHdri(renderer, scene, fallback) {
     const tint = new T.Color(Math.min(1.4, (.55 + .6 * hr[0] / mx * .8) * s), Math.min(1.4, (.55 + .6 * hr[1] / mx * .8) * s), Math.min(1.4, (.55 + .6 * hr[2] / mx * .8) * s));
     const es = new T.Scene(), m = new T.Mesh(new T.SphereGeometry(10, 32, 16), new T.MeshBasicMaterial({ map: t, color: tint, side: T.BackSide }));
     m.scale.x = -1; es.add(m);                                 /* Blickrichtung wie bei einer Umgebungskarte */
+    for (const [az, el, w, h, cr, cg, cb] of [[.7, .32, 10, 4.5, 5, 4.4, 3.4], [2.5, .2, 8, 3.6, 3.2, 4, 5.2], [4.3, .45, 9, 3, 4.2, 3.6, 3.2], [1.6, .12, 16, 1.2, 3, 3, 3]]) {   /* helle Lichtflächen: Metall und Glas bekommen sichtbare Glanzlichter statt gleichförmiger Fläche */
+      const sb = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(cr, cg, cb), side: T.DoubleSide })); sb.position.set(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).multiplyScalar(8.5); sb.lookAt(0, 0, 0); es.add(sb) }
+
     const r = pm.fromScene(es, 0, .1, 30).texture; m.material.dispose(); m.geometry.dispose(); return r;
   }
   return {

@@ -315,7 +315,9 @@ export const VOICE = {
 };
 
 export const TIPS = [
-  'Im Supermarkt zählt jeder Euro: Vier Euro gibt es pro Bewohner, der noch im Haus ist.',
+  'Das Glücksrad bestimmt das Einkaufsgeld: ein bis drei Euro je Bewohner. Im Laden hast du 60 Sekunden und darfst nur ein Teil tragen.',
+  'Nudeln allein machen niemanden glücklich. Mit Soße und Käse wird daraus ein Essen für alle.',
+  'Auf den Bildschirmen siehst du, was im anderen Bereich passiert. Manchmal verrät dort jemand seinen Plan.',
   'Zwischen den Waren kann ein Umschlag liegen. Schutz, Zwangsnominierung oder ein Partyabend, du weißt es erst danach.',
   'Nach Pool, Whirlpool und Dusche: Mikrofon wieder anlegen, sonst gibt es eine Verwarnung.',
   'Beim Lästern hört immer jemand mit. Zuhören ist oft klüger als mitreden.',
