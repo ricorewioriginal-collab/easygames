@@ -168,8 +168,8 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
   const center = L => { const c = { x: 0, y: 0, z: 0 }; for (const f of L) { c.x += f.base.x; c.y += f.base.y; c.z += f.base.z; } const n = L.length || 1; return { x: c.x / n, y: c.y / n, z: c.z / n }; };
 
   function mkFoe(d, i, cnt, k, boss) {
-    const P = d.mk(), v = (i - (cnt - 1) / 2) * (B.sea ? 4.4 : 3.6), u = (B.sea ? 10 : 8) + (cnt === 3 && i === 1 ? .9 : 0), p = at(u, v), sc = d.sc * (boss ? 1.55 : 1);
-    P.root.scale.setScalar(sc); const y = gy(p.x, p.z) + (d.hov ? (B.sea ? .6 : .9) : 0) + (d.fly ? 1.6 : 0); P.root.position.set(p.x, y - (B.sea ? 2.5 : 0), p.z); scene.add(P.root);
+    const P = d.mk(), v = (i - (cnt - 1) / 2) * (B.sea ? 4.4 : 3.6), u = (B.sea ? 10 : 8) + (cnt === 3 && i === 1 ? .9 : 0), p = at(u, v), sc = (P.kk ? 1.25 : d.sc) * (boss ? 1.55 : 1);
+    P.root.scale.setScalar(sc); const y = gy(p.x, p.z) + (d.hov && P.sh ? (B.sea ? .6 : .9) : 0) + (d.fly ? 1.6 : 0); P.root.position.set(p.x, y - (B.sea ? 2.5 : 0), p.z); scene.add(P.root);
     const fs = d.st || C.foeStat(boss ? 'X' : 'A', C.WLV[reg(k)] + (boss ? 4 : Math.random() * 3 | 0)), lv = fs.lv, hp = fs.hp;
     return actor(P.root, { x: p.x, y, z: p.z }, 0, { d, P, kk: P.kk || null, v, h: 1.4 * sc, sc, hp, max: hp, atk: fs.dmg, xp: fs.xp, lv, boss, brk: boss ? 4 : 2, brk0: boss ? 4 : 2, broken: 0, dead: 0, rise: B.sea ? 1 : 0,
       name: (boss ? '★ ' : '') + d.n + (cnt > 1 ? ' ' + 'ABC'[i] : '') });
@@ -446,10 +446,10 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     for (const f of B.foes) { const r = f.root;
       if (f.dead) { f.dt += dt; r.position.y -= dt * (f.kk ? .3 : 1.6); r.scale.setScalar(f.sc * Math.max(.01, 1 - f.dt * .8)); if (f.dt > 1.3) r.visible = false; continue; }
       if (f.rise) { f.rise = Math.max(0, f.rise - dt * 1.2); }
-      const mv = pose(f, dt), bob = f.d.hov || f.d.fly ? Math.sin(t * 2 + f.v) * .2 : B.sea ? Math.sin(t * 1.8 + f.v) * .15 : 0;
+      const mv = pose(f, dt), bob = f.d.hov && f.P.sh || f.d.fly ? Math.sin(t * 2 + f.v) * .2 : B.sea ? Math.sin(t * 1.8 + f.v) * .15 : 0;
       r.position.y += bob - f.rise * 2.5; r.rotation.y = Math.atan2(B.ox - f.base.x, B.oz - f.base.z); r.rotation.z = B.sea ? Math.sin(t * 1.3 + f.v) * .06 : 0;
       if (f.charge > 0) f.charge -= dt; const pulse = (f.flash > 0 ? (f.flash -= dt, .12) : 0) + (f.charge > 0 ? Math.sin(f.charge * 20) * .06 : 0); r.scale.setScalar(f.sc * (1 + pulse));
-      if (f.kk) C.KK.walk(f.kk, mv); else if (f.P.legs) { const s = Math.sin(t * (mv ? 14 : 3)) * (mv ? .7 : .08); f.P.legs.forEach((g, i) => { if (g) g.rotation.x = (i === 0 || i === 3 ? s : -s); }); if (f.P.tail) f.P.tail.rotation.y = Math.sin(t * 4) * .4; }
+      if (f.kk) C.KK.walk(f.kk, mv); else if (f.P.flap) f.P.sh.forEach((g, i) => { g.rotation.z = (i % 2 ? -1 : 1) * (.15 + Math.sin(t * 9 + i) * .45); }); else if (f.P.legs) { const s = Math.sin(t * (mv ? 14 : 3)) * (mv ? .7 : .08); f.P.legs.forEach((g, i) => { if (g) g.rotation.x = (i === 0 || i === 3 ? s : -s); }); if (f.P.tail) f.P.tail.rotation.y = Math.sin(t * 4) * .4; }
       if (f.P.sh) f.P.sh.forEach((m, i) => { const a = t * 1.6 + i * 6.283 / f.P.sh.length; m.position.set(Math.cos(a) * .75, Math.sin(t * 2 + i) * .15, Math.sin(a) * .75); }); }
   }
   return { start, update, pool, get on() { return !!B; }, get cool() { return performance.now() < coolT; } };
