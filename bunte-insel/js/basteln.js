@@ -72,7 +72,7 @@ BI.createBasteln = function (G) {
     W.addCircle(P0(0, 0).x, P0(0, 0).z, 1.5, false, 2);
     if (G.textSprite) { const s = G.textSprite('🛠️ Bastelbank', 5, 1.1, 60); s.position.set(at.x, 3.5, at.z); scene.add(s); }
     /* Biber Benno: eigene Figur aus Kugeln, mit Latzhose und flachem Schwanz */
-    const ben = new THREE.Group(), bb = new BI.Batch();
+    const ben = new THREE.Group(), bb = new BI.Batch(1);
     bb.sph(0, .62, 0, .5, 0x9a6438, 1, 1, 1.15, .95); bb.sph(0, .5, .2, .38, 0x3f6fbf, 1, 1, .9, .8); bb.sph(0, 1.25, .08, .36, 0xa86f40, 1); bb.sph(0, 1.16, .38, .2, 0xe8c8a0, 1); bb.sph(0, 1.24, .55, .07, 0x3a2a20, 0); bb.box(0, .97, .5, .14, .12, .04, 0xffffff);
     bb.sph(-.14, 1.37, .36, .06, 0x22252e, 0); bb.sph(.14, 1.37, .36, .06, 0x22252e, 0); bb.sph(-.26, 1.56, .02, .1, 0x8a5430, 0); bb.sph(.26, 1.56, .02, .1, 0x8a5430, 0);
     bb.sph(0, .25, -.55, .32, 0x5a3a22, 1, 1.2, .25, 1.6); bb.sph(-.2, .06, .12, .13, 0x7a4a2a, 0); bb.sph(.2, .06, .12, .13, 0x7a4a2a, 0); bb.box(0, 1.55, .08, .5, .09, .5, 0xffd23f); bb.box(0, 1.62, .02, .36, .18, .36, 0xffd23f);

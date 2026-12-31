@@ -46,7 +46,7 @@ BI.tailMat = new THREE.MeshBasicMaterial({ color: 0xa02020 });
   const GLASS = 0xa8dcff, DARK = 0x2b2f3a, SILVER = 0xc9ced6, wheelGeos = {};
   function wheelGeo(r, w) {
     const key = r + '|' + w; if (wheelGeos[key]) return wheelGeos[key];
-    const b = new BI.Batch(); b.cyl(0, -w / 2, 0, r, r, w, 0x23262d, 12, 0, 0, Math.PI / 2); b.cyl(0, -(w + .06) / 2, 0, r * .55, r * .55, w + .06, 0xd6dae2, 8, 0, 0, Math.PI / 2);
+    const b = new BI.Batch(1); b.cyl(0, -w / 2, 0, r, r, w, 0x23262d, 12, 0, 0, Math.PI / 2); b.cyl(0, -(w + .06) / 2, 0, r * .55, r * .55, w + .06, 0xd6dae2, 8, 0, 0, Math.PI / 2);
     return wheelGeos[key] = b.mesh(BI.mat()).geometry;
   }
   function addBox(m, x, y, z, w, h, d, mat) { const mm = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); mm.position.set(x, y, z); m.add(mm); return mm; }
@@ -302,7 +302,7 @@ BI.tailMat = new THREE.MeshBasicMaterial({ color: 0xa02020 });
   BI.Vehicle = class Vehicle {
     constructor(type, x, z, h, opts) {
       opts = opts || {}; this.type = type; this.spec = BI.VEH[type]; this.x = x; this.z = z; this.h = h || 0; this.v = 0; this.steerCur = 0; this.acc = 0; this.siren = false; this.beat = 0; this.driver = null; this.ai = !!opts.ai; this.yawIdle = 0; this.y = 0; this.vy = 0; this.rotorW = 0;
-      const b = new BI.Batch(), model = (MODELS[type] || MODELS.car)(b, { color: opts.color }) || {};
+      const b = new BI.Batch(1), model = (MODELS[type] || MODELS.car)(b, { color: opts.color }) || {};
       this.model = model; this.root = new THREE.Group(); this.tilt = new THREE.Group(); this.root.add(this.tilt);
       const body = b.mesh(BI.mat()); body.frustumCulled = false; this.tilt.add(body); this.body = body; this.lamps = [];
       this.wheels = (model.wheels || []).map(w => {
@@ -313,16 +313,16 @@ BI.tailMat = new THREE.MeshBasicMaterial({ color: 0xa02020 });
       this.beacons = (model.beacons || []).map(p => { const mat = new THREE.MeshBasicMaterial({ color: p[3] }); const m = addBox(this.tilt, p[0], p[1], p[2], .4, .22, .3, mat); return { mat, base: p[3], m }; });
       if (model.rotor) {
         const mk = (bt, pos, ax) => { const g = new THREE.Group(); g.position.set(pos[0], pos[1], pos[2]); g.add(bt.mesh(BI.mat())); this.tilt.add(g); return g; };
-        const mb = new BI.Batch(); mb.box(0, 0, 0, .4, .05, 7.4, 0x2b2f3a); mb.box(0, 0, 0, 7.4, .05, .4, 0x2b2f3a); this.rotorMain = mk(mb, model.rotor.main);
-        const tb = new BI.Batch(); tb.box(0, -.6, 0, .06, 1.2, .16, 0x2b2f3a); this.rotorTail = mk(tb, model.rotor.tail);
+        const mb = new BI.Batch(1); mb.box(0, 0, 0, .4, .05, 7.4, 0x2b2f3a); mb.box(0, 0, 0, 7.4, .05, .4, 0x2b2f3a); this.rotorMain = mk(mb, model.rotor.main);
+        const tb = new BI.Batch(1); tb.box(0, -.6, 0, .06, 1.2, .16, 0x2b2f3a); this.rotorTail = mk(tb, model.rotor.tail);
         this.shadow = new THREE.Mesh(new THREE.CircleGeometry(1.9, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, depthWrite: false })); this.shadow.rotation.x = -Math.PI / 2; this.root.add(this.shadow);
       }
       if (type === 'funkenballon') { // Brenner-Flamme (dreht sich) + Schatten
-        const pb = new BI.Batch(); pb.cone(0, 0, 0, .28, .9, 0xff7a1a, 6); pb.cone(0, 0, 0, .16, .6, 0xffd23f, 6); this.prop = new THREE.Group(); this.prop.add(pb.mesh(BI.mat())); this.prop.position.set(0, 3.0, 0); this.tilt.add(this.prop);
+        const pb = new BI.Batch(1); pb.cone(0, 0, 0, .28, .9, 0xff7a1a, 6); pb.cone(0, 0, 0, .16, .6, 0xffd23f, 6); this.prop = new THREE.Group(); this.prop.add(pb.mesh(BI.mat())); this.prop.position.set(0, 3.0, 0); this.tilt.add(this.prop);
         this.shadow = new THREE.Mesh(new THREE.CircleGeometry(3.2, 18), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, depthWrite: false })); this.shadow.rotation.x = -Math.PI / 2; this.root.add(this.shadow);
       }
       if (type === 'nautilux') { // Heckpropeller + Schatten
-        const pb = new BI.Batch(); for (let i = 0; i < 3; i++) pb.box(0, 0, 0, .14, 1.7, .08, 0xd8a24a, 0, 0, i * 2.094); this.prop = new THREE.Group(); this.prop.add(pb.mesh(BI.mat())); this.prop.position.set(0, 3.4, -5.6); this.tilt.add(this.prop);
+        const pb = new BI.Batch(1); for (let i = 0; i < 3; i++) pb.box(0, 0, 0, .14, 1.7, .08, 0xd8a24a, 0, 0, i * 2.094); this.prop = new THREE.Group(); this.prop.add(pb.mesh(BI.mat())); this.prop.position.set(0, 3.4, -5.6); this.tilt.add(this.prop);
         this.shadow = new THREE.Mesh(new THREE.CircleGeometry(3.6, 18), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, depthWrite: false })); this.shadow.rotation.x = -Math.PI / 2; this.root.add(this.shadow);
       }
       if (type === 'keymobil' || type === 'wolke') { this.shadow = new THREE.Mesh(new THREE.CircleGeometry(2.4, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, depthWrite: false })); this.shadow.rotation.x = -Math.PI / 2; this.root.add(this.shadow); }
@@ -483,7 +483,7 @@ BI.tailMat = new THREE.MeshBasicMaterial({ color: 0xa02020 });
 
   /* ---------- Zug ---------- */
   function trainBody(kind, color) {
-    const b = new BI.Batch();
+    const b = new BI.Batch(1);
     if (kind === 'loco') {
       b.box(0, .5, 0, 2.6, .5, 8.0, DARK); horiz(b, 0, 1.75, 1.3, 1.05, 4.8, 0x2f6fe0, 12); b.box(0, .7, -2.3, 2.6, 2.7, 2.6, 0xe0382b); b.box(0, 3.4, -2.3, 3.0, .25, 3.0, 0x333c4a);
       for (const x of [-1.31, 1.31]) b.box(x, 1.7, -2.3, .05, .9, 1.3, GLASS);
@@ -548,5 +548,5 @@ BI.tailMat = new THREE.MeshBasicMaterial({ color: 0xa02020 });
     nearest(px, pz) { let best = 1e9; for (const c of this.cars) { const d = Math.hypot(px - c.x, pz - c.z) - c.len * .5; if (d < best) best = d; } return best; }
   };
   const tw = {};
-  BI.trainWheel = r => tw[r] || (tw[r] = (() => { const b = new BI.Batch(); b.cyl(0, -.12, 0, r, r, .24, 0x23262d, 12, 0, 0, Math.PI / 2); b.cyl(0, -.15, 0, r * .55, r * .55, .3, 0xe0382b, 8, 0, 0, Math.PI / 2); return b.mesh(BI.mat()).geometry; })());
+  BI.trainWheel = r => tw[r] || (tw[r] = (() => { const b = new BI.Batch(1); b.cyl(0, -.12, 0, r, r, .24, 0x23262d, 12, 0, 0, Math.PI / 2); b.cyl(0, -.15, 0, r * .55, r * .55, .3, 0xe0382b, 8, 0, 0, Math.PI / 2); return b.mesh(BI.mat()).geometry; })());
 })();

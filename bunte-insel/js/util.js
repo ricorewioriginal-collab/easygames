@@ -93,12 +93,25 @@ BI.store = {
   }
   function base(key, make) { return cache[key] || (cache[key] = make()); }
 
+  /* ---- Oberflächen: jede Kiste, Wand, Säule, jedes Dach und jeder Boden bekommt beim Bauen eine passende Oberfläche (Ziegel, Holz, Putz, Fels, Pflaster …).
+     Die Nummer (1–16, Reihenfolge wie tools/make-oberflaechen.py) steckt als +4·Nummer im Rot-Wert der Vertexfarbe; js/nextgen.js liest sie wieder aus.
+     Von Hand: BI.TEX.<name> vor dem Zeichnen über b.mt = BI.TEX.fels festlegen, b.mt = -1 = glatt lassen, b.mt = 0 = automatisch. new BI.Batch(1) = ganz ohne. ---- */
+  const TX = BI.TEX = { gras: 1, sand: 2, asphalt: 3, pflaster: 4, platten: 5, putz: 6, ziegel: 7, holz: 8, schindeln: 9, fels: 10, rinde: 11, laub: 12, metall: 13, stoff: 14, quader: 15, schnee: 16 };
+  const hsl = c => { _c.set(c); const r = _c.r, g = _c.g, b = _c.b, hi = Math.max(r, g, b), lo = Math.min(r, g, b); return { r, g, b, hi, sat: hi ? (hi - lo) / hi : 0, green: g > Math.max(r, b) + .04, brown: r > g + .05 && g > b + .015 && hi < .78 && (hi - lo) / hi > .3, warm: r > g && g > b }; };
+  const cC = new Map(), cls = c => { let q = typeof c === 'number' ? cC.get(c) : null; if (!q) { q = hsl(c); if (typeof c === 'number') cC.set(c, q); } return q; };
+  /* Boden: Wiese, Straße, Pflaster, Platten, Sand, Holzboden */
+  const floorTex = (c, size) => { const q = cls(c); if (q.green) return q.sat > .22 ? TX.gras : 0; if (q.b > q.r + .12 && q.sat > .4) return q.hi > .6 ? 0 : TX.platten; if (q.hi < .55 && q.sat < .35) return TX.asphalt; if (q.brown) return TX.holz; if (q.sat < .10 && q.hi > .93) return size > 6 ? TX.platten : 0; if (q.warm && q.sat > .16) return size > 7 ? TX.sand : TX.pflaster; return size > 2.5 ? (q.hi > .72 ? TX.pflaster : TX.platten) : 0; };
+  /* Wand: Holz, Ziegel, Steinquader, Putz */
+  const wallTex = (c, a, h) => { const q = cls(c); if (q.brown) return TX.holz; if (a > 2 && h > .4 && q.sat < .2 && q.hi > .2 && q.hi < .84) return TX.quader; if (a < 1.4 || h < 1.2) return 0; if (q.green && q.sat > .45) return 0; if (q.sat < .2) return q.hi < .2 ? TX.metall : q.hi < .84 ? TX.quader : TX.putz; if (q.r > q.g * 1.7 && q.r > q.b * 1.7 && a > 3) return TX.ziegel; return a > 2.4 && h > 1.8 ? TX.putz : 0; };
+  const roofTex = c => { const q = cls(c); return q.green && q.sat > .3 && q.g < .72 ? TX.laub : TX.schindeln; };
+  BI.floorTex = floorTex;
+
   BI.Batch = class Batch {
-    constructor() { this.p = []; this.n = []; this.c = []; }
+    constructor(plain) { this.p = []; this.n = []; this.c = []; this.plain = plain === 1 || !BI.NG.on; this.tx = 0; }
     _push(base, px, py, pz, rx, ry, rz, sx, sy, sz, color, jit) {
       _m.compose(_v.set(px, py, pz), _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')), _s.set(sx, sy, sz));
       const e = _m.elements, src = base.p; _c.set(color);
-      let r = _c.r, g = _c.g, b = _c.b;
+      const tx = this.tx; let r = _c.r, g = _c.g, b = _c.b;
       if (jit) { const k = 1 + (Math.random() - .5) * jit; r *= k; g *= k; b *= k; }
       /* weiche Normalen: Normalenmatrix = Drehung · Skalierung⁻¹ → Spalte k von e geteilt durch s_k² */
       const SN = base.n && Math.abs(sx) > 1e-6 && Math.abs(sy) > 1e-6 && Math.abs(sz) > 1e-6 ? base.n : null, ix = 1 / (sx * sx), iy = 1 / (sy * sy), iz = 1 / (sz * sz);
@@ -114,7 +127,7 @@ BI.store = {
         const l = Math.hypot(nx, ny, nz); if (l < 1e-9) continue;
         nx /= l; ny /= l; nz /= l;
         for (let k = 0; k < 3; k++) {
-          this.p.push(_t[k * 3], _t[k * 3 + 1], _t[k * 3 + 2]); if (base.k) { const f = base.k[(i / 3) + k]; this.c.push(Math.min(1, r * f), Math.min(1, g * f), Math.min(1, b * f)); } else this.c.push(r, g, b);
+          this.p.push(_t[k * 3], _t[k * 3 + 1], _t[k * 3 + 2]); if (base.k) { const f = base.k[(i / 3) + k]; this.c.push(Math.min(1, r * f) + tx, Math.min(1, g * f), Math.min(1, b * f)); } else this.c.push(r + tx, g, b);
           if (SN) {
             const ax = SN[i + k * 3] * ix, ay = SN[i + k * 3 + 1] * iy, az = SN[i + k * 3 + 2] * iz;
             let mx = e[0] * ax + e[4] * ay + e[8] * az, my = e[1] * ax + e[5] * ay + e[9] * az, mz = e[2] * ax + e[6] * ay + e[10] * az; const ml = Math.hypot(mx, my, mz);
@@ -124,8 +137,10 @@ BI.store = {
         }
       }
     }
+    _tex(f) { if (this.plain || this.constructor !== BI.Batch) { this.tx = 0; return; } const m = this.mt | 0; this.tx = m < 0 ? 0 : 4 * (m || f()); }
     /* alle Körper stehen mit der Unterkante auf y (Kugel: y = Mitte) */
     box(x, y, z, w, h, d, color, ry = 0, rx = 0, rz = 0, jit = 0) {
+      this._tex(() => { const a = Math.max(w, d), c = Math.min(w, d), tilt = Math.abs(rx) + Math.abs(rz); if (tilt > .22 && tilt < 1.2 && a > 2 && c > 1 && h < .6) return roofTex(color); if (h < .5 && c > 1.1 && a > 1.8) return floorTex(color, a); return wallTex(color, a, h); });
       /* Next-Gen: flache grüne Latten hoch oben sind Palmwedel → gefiederte, gebogene Wedel; mittelgroße Kisten bekommen weiche, abgerundete Kanten */
       if (BI.NG.on && this.constructor === BI.Batch) {
         const a = Math.max(w, d), c = Math.min(w, d), m = Math.min(w, h, d);
@@ -135,27 +150,30 @@ BI.store = {
       this._push(base('box', () => nonIdx(new THREE.BoxGeometry(1, 1, 1))), x, y + h / 2, z, rx, ry, rz, w, h, d, color, jit);
     }
     cyl(x, y, z, rt, rb, h, color, seg = 8, rx = 0, ry = 0, rz = 0, jit = 0) {
+      this._tex(() => { const q = cls(color), R = Math.max(rt, rb); if (rt < .3 * rb && rb > 1 && h > 1) return q.green ? TX.laub : q.sat < .15 && q.hi < .85 ? TX.fels : TX.schindeln; if (q.brown) return seg <= 9 && h > R * 2 ? TX.rinde : TX.holz; if (h < .5 && R > 1.4) return floorTex(color, R * 2); return R > .9 && h > 1.2 ? (q.sat < .2 && q.hi < .84 ? TX.quader : q.green ? 0 : TX.putz) : q.sat < .15 && q.hi < .75 && q.hi > .3 && R > .3 && h > 1.4 ? TX.quader : 0; });
       if (BI.NG.on && this.constructor === BI.Batch && seg >= 6) { const R = Math.max(rt, rb); seg = Math.max(seg, R > 2 ? 28 : R > .8 ? 18 : R > .25 ? 12 : 8); }
       const key = 'cyl' + seg + '|' + rt + '|' + rb;
       this._push(base(key, () => nonIdx(new THREE.CylinderGeometry(rt, rb, 1, seg), seg >= 6)), x, y + h / 2, z, rx, ry, rz, 1, h, 1, color, jit);
     }
     cone(x, y, z, r, h, color, seg = 6, jit = 0) { this.cyl(x, y, z, 0, r, h, color, seg, 0, 0, 0, jit); }
     sph(x, y, z, r, color, detail = 1, sx = 1, sy = 1, sz = 1, jit = 0) {
+      this._tex(() => { const q = cls(color); return r > .35 && q.sat < .2 && q.hi < .8 ? TX.fels : q.green && q.sat > .3 && r > .9 ? (y > 1.2 ? TX.laub : TX.gras) : 0; });
       if (BI.NG.on && this.constructor === BI.Batch) {
-        if (r >= .5 && r < 3.4 && sy >= .55 && sx < 1.7 && isLeaf(color)) { const v = Math.abs(Math.round(x * 3 + z * 5)) % 3, big = r > 1.05; this._push(base('leaf' + v + big, () => leafBall(v, (big ? 64 : 36) * (SOFTBOX ? 1 : .5) | 0)), x, y, z, 0, (x * 7 + z * 3) % 6.28, 0, r * sx * .95, r * sy * .95, r * sz * .95, color, jit); return; }
+        if (r >= .5 && r < 3.4 && sy >= .55 && sx < 1.7 && isLeaf(color)) { const v = Math.abs(Math.round(x * 3 + z * 5)) % 3, big = r > 1.05; if (!this.plain) this.tx = 4 * TX.laub; this._push(base('leaf' + v + big, () => leafBall(v, (big ? 64 : 36) * (SOFTBOX ? 1 : .5) | 0)), x, y, z, 0, (x * 7 + z * 3) % 6.28, 0, r * sx * .95, r * sy * .95, r * sz * .95, color, jit); return; }
         if (r >= 1.6) detail = Math.max(detail, 3); else if (r >= .4) detail = Math.max(detail, 2);
       }
       this._push(base('sphere' + detail, () => nonIdx(new THREE.SphereGeometry(1, Math.max(8, 8 + detail * 4), Math.max(6, 6 + detail * 2)), true)), x, y, z, 0, 0, 0, r * sx, r * sy, r * sz, color, jit);
     }
     /* Dachprisma: Breite w (x), Höhe h, Länge len (z); ry=π/2 dreht den First */
     prism(x, y, z, w, h, len, color, ry = 0, jit = 0) {
+      this._tex(() => w > 1.2 && len > 1.2 ? roofTex(color) : 0);
       this._push(base('prism', prismBase), x, y, z, 0, ry, 0, w, h, len, color, jit);
     }
     /* flache Dreiecke/Vierecke von oben (Straßen, Boden) */
     tri(ax, az, bx, bz, cx, cz, y, color) {
-      _c.set(color);
+      if (!this._in) this._tex(() => { const L = Math.max(Math.hypot(bx - ax, bz - az), Math.hypot(cx - ax, cz - az), Math.hypot(cx - bx, cz - bz)), w = Math.abs((bx - ax) * (cz - az) - (bz - az) * (cx - ax)) / (L || 1); return w < .75 ? 0 : floorTex(color, L); }); _c.set(color); const r = _c.r + this.tx, g = _c.g, b = _c.b;
       if ((bz - az) * (cx - ax) - (bx - ax) * (cz - az) < 0) { let t = bx; bx = cx; cx = t; t = bz; bz = cz; cz = t; }
-      for (const [x, z] of [[ax, az], [bx, bz], [cx, cz]]) { this.p.push(x, y, z); this.n.push(0, 1, 0); this.c.push(_c.r, _c.g, _c.b); }
+      for (const [x, z] of [[ax, az], [bx, bz], [cx, cz]]) { this.p.push(x, y, z); this.n.push(0, 1, 0); this.c.push(r, g, b); }
     }
     quad(ax, az, bx, bz, cx, cz, dx, dz, y, color) { this.tri(ax, az, bx, bz, cx, cz, y, color); this.tri(ax, az, cx, cz, dx, dz, y, color); }
     rect(x0, z0, x1, z1, y, color) { this.quad(x0, z0, x1, z0, x1, z1, x0, z1, y, color); }
@@ -166,19 +184,24 @@ BI.store = {
         cx + sx * hl + rx * hw, cz + sz * hl + rz * hw, cx - sx * hl + rx * hw, cz - sz * hl + rz * hw, y, color);
     }
     ring(cx, cz, r0, r1, y, color, segs = 48, a0 = 0, a1 = BI.TAU) {
+      this._tex(() => r1 - r0 < .75 ? 0 : floorTex(color, r1)); this._in = 1; try { this._ring(cx, cz, r0, r1, y, color, segs, a0, a1); } finally { this._in = 0; }
+    }
+    _ring(cx, cz, r0, r1, y, color, segs, a0, a1) {
       for (let i = 0; i < segs; i++) {
         const t0 = a0 + (a1 - a0) * i / segs, t1 = a0 + (a1 - a0) * (i + 1) / segs, s0 = Math.sin(t0), c0 = Math.cos(t0), s1 = Math.sin(t1), c1 = Math.cos(t1);
         this.quad(cx + s0 * r0, cz + c0 * r0, cx + s0 * r1, cz + c0 * r1, cx + s1 * r1, cz + c1 * r1, cx + s1 * r0, cz + c1 * r0, y, color);
       }
     }
     disc(cx, cz, r, y, color, segs = 24) {
+      this._tex(() => floorTex(color, r * 2)); this._in = 1;
       for (let i = 0; i < segs; i++) {
         const t0 = BI.TAU * i / segs, t1 = BI.TAU * (i + 1) / segs;
         this.tri(cx, cz, cx + Math.sin(t0) * r, cz + Math.cos(t0) * r, cx + Math.sin(t1) * r, cz + Math.cos(t1) * r, y, color);
-      }
+      } this._in = 0;
     }
     get empty() { return !this.p.length; }
     mesh(mat) {
+      if (mat && !mat.isMeshLambertMaterial && !mat.isMeshPhongMaterial) for (let i = 0; i < this.c.length; i += 3) this.c[i] %= 4; /* Oberflächen-Nummer kennt nur der Next-Gen-Shader */
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
       g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
@@ -238,7 +261,7 @@ BI.store = {
     constructor() { this.t = new Map(); }
     tri(p, c, i) {
       const ax = p[i], y = p[i + 1], az = p[i + 2], bx = p[i + 3], bz = p[i + 5], cx = p[i + 6], cz = p[i + 8], det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(det) < .02) return;
-      const col = ((c[i] * 255 & 255) << 16) | ((c[i + 1] * 255 & 255) << 8) | (c[i + 2] * 255 & 255), i0 = Math.ceil(Math.min(ax, bx, cx) - .5), i1 = Math.floor(Math.max(ax, bx, cx) - .5), j0 = Math.ceil(Math.min(az, bz, cz) - .5), j1 = Math.floor(Math.max(az, bz, cz) - .5);
+      const col = ((c[i] % 4 * 255 & 255) << 16) | ((c[i + 1] * 255 & 255) << 8) | (c[i + 2] * 255 & 255), i0 = Math.ceil(Math.min(ax, bx, cx) - .5), i1 = Math.floor(Math.max(ax, bx, cx) - .5), j0 = Math.ceil(Math.min(az, bz, cz) - .5), j1 = Math.floor(Math.max(az, bz, cz) - .5);
       for (let a = i0; a <= i1; a++) for (let j = j0; j <= j1; j++) { const px = a + .5, pz = j + .5, w0 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / det, w1 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / det; if (w0 < -1e-6 || w1 < -1e-6 || w0 + w1 > 1 + 1e-6) continue;
         const k = (a >> 5) * 65536 + (j >> 5); let T = this.t.get(k); if (!T) this.t.set(k, T = { y: new Float32Array(1024).fill(-9), c: new Uint32Array(1024) }); const q = (a & 31) * 32 + (j & 31); if (y >= T.y[q]) { T.y[q] = y; T.c[q] = col; } }
     }
@@ -430,7 +453,7 @@ BI.makePet = function (kind, name) {
     fuchs: { c: 0xe8742a, c2: 0xffffff, ear: 'point', sn: .1, tail: 'puff', sz: .85 }, waschbaer: { c: 0x8a8d98, c2: 0x3a3a44, ear: 'fsmall', sn: .02, tail: 'long', sz: .8 },
     einhorn: { c: 0xffffff, c2: 0xff9ad8, ear: 'point', sn: .12, tail: 'long', sz: 1.05 }, baerchen: { c: 0x8a5a33, c2: 0xe0b890, ear: 'fsmall', sn: .06, tail: 'puff', sz: 1.05 }
   }[def.id], mat = BI.mat(), C = K.c, C2 = K.c2, DK = 0x2a2a33;
-  const root = new THREE.Group(), b = new BI.Batch(), inner = new THREE.Group(); root.add(inner);
+  const root = new THREE.Group(), b = new BI.Batch(1), inner = new THREE.Group(); root.add(inner);
   /* runde, weiche Formen (Kugeln/Kapseln) statt Kisten */
   b.sph(0, .5, 0, 1, C, 2, .23, .21, .46); b.sph(0, .4, .04, 1, C2, 2, .18, .13, .36); b.sph(0, .55, .44, 1, C, 2, .19, .2, .17);
   b.sph(0, .83, .84, .2, C, 2, 1, .95, 1); b.sph(0, .77, 1.02 + K.sn * .5, 1, C2, 2, .11, .08, .1 + K.sn * .5); b.sph(0, .81, 1.12 + K.sn, .045, def.id === 'schnuffel' ? 0xff3a7a : DK, 1);
@@ -442,9 +465,9 @@ BI.makePet = function (kind, name) {
   if (def.id === 'einhorn') b.cyl(0, 1.0, .95, .005, .05, .28, 0xffd23f, 8, .45);
   if (K.spikes) { for (let i = 0; i < 5; i++) b.cone(0, .66, .35 - i * .22, .08 - i * .008, .2, 0xffb02e, 8); b.sph(0, .8, 1.05, 1, 0xffffff, 1, .1, .03, .03); }
   inner.add(b.mesh(mat));
-  function leg(x, z) { const g = new THREE.Group(), l = new BI.Batch(); l.cyl(0, -.36, 0, .066, .058, .36, C, 10); l.sph(0, -.37, .03, 1, C2, 1, .08, .05, .1); g.add(l.mesh(mat)); g.position.set(x, .38, z); inner.add(g); return g; }
+  function leg(x, z) { const g = new THREE.Group(), l = new BI.Batch(1); l.cyl(0, -.36, 0, .066, .058, .36, C, 10); l.sph(0, -.37, .03, 1, C2, 1, .08, .05, .1); g.add(l.mesh(mat)); g.position.set(x, .38, z); inner.add(g); return g; }
   const fl = leg(-.15, .5), fr = leg(.15, .5), bl = leg(-.15, -.36), br = leg(.15, -.36);
-  const tg = new THREE.Group(), t = new BI.Batch();
+  const tg = new THREE.Group(), t = new BI.Batch(1);
   if (K.tail === 'long') { t.cyl(0, -.22, -.24, .028, .05, .5, C, 8, -.95); t.sph(0, .2, -.43, .05, def.id === 'einhorn' ? 0xff9ad8 : 0x5e6478, 1); }
   else if (K.tail === 'puff') t.sph(0, .02, -.14, .17, C2, 2);
   else if (K.tail === 'curl') { t.sph(0, .05, -.1, .07, C2, 1); t.sph(0, .16, -.16, .07, C2, 1); t.sph(0, .2, -.06, .06, C2, 1); }
@@ -633,7 +656,7 @@ BI.makePappnase = function () {
 
 /* ---- Blitz: Polizeihund-Helfer (eigener Entwurf, Schäferhund-Look mit blauer Mütze) ---- */
 BI.makeDog = function (o) {
-  o = o || {}; const root = new THREE.Group(), b = new BI.Batch(), TAN = o.fur != null ? o.fur : 0xc9944f, BLK = o.dark != null ? o.dark : 0x2a2a33, BLUE = o.uni != null ? o.uni : 0x2d6be0, GOLD = o.trim != null ? o.trim : 0xffd23f, mat = BI.NG.on && BI.charMat ? BI.charMat() : BI.mat(), hat = o.hat || 'cap';
+  o = o || {}; const root = new THREE.Group(), b = new BI.Batch(1), TAN = o.fur != null ? o.fur : 0xc9944f, BLK = o.dark != null ? o.dark : 0x2a2a33, BLUE = o.uni != null ? o.uni : 0x2d6be0, GOLD = o.trim != null ? o.trim : 0xffd23f, mat = BI.NG.on && BI.charMat ? BI.charMat() : BI.mat(), hat = o.hat || 'cap';
   /* runde Formen: Körper, Weste, Kopf, Schnauze, große Augen (statt Kisten) */
   const MUZ = new THREE.Color(TAN).lerp(new THREE.Color(0xffffff), .35).getHex();
   b.sph(0, .5, 0, 1, TAN, 2, .24, .22, .46); b.sph(0, .68, .6, 1, TAN, 2, .15, .2, .2); for (const sx of [-1, 1]) { b.sph(sx * .14, .44, -.32, 1, TAN, 2, .11, .16, .16); b.sph(sx * .14, .44, .46, 1, TAN, 2, .1, .15, .12); } b.sph(0, .62, -.06, 1, BLK, 2, .2, .1, .32); b.sph(0, .54, .4, 1, BLUE, 2, .255, .235, .2); b.sph(0, .56, .6, .05, GOLD, 1, 1, 1, .5);
@@ -644,9 +667,9 @@ BI.makeDog = function (o) {
   else if (hat === 'hard') { b.sph(0, 1.04, .84, .22, BLUE, 2, 1, .75, 1); b.sph(0, 1.06, 1.0, 1, BLUE, 1, .18, .02, .12); b.box(0, 1.2, .84, .06, .04, .3, GOLD); }
   else if (hat === 'goggles') { b.cyl(0, 1.0, .84, .19, .2, .12, BLK, 16); b.cyl(0, 1.0, .84, .205, .205, .05, BLUE, 16); b.sph(-.1, 1.12, 1.0, .07, GOLD, 1); b.sph(.1, 1.12, 1.0, .07, GOLD, 1); b.box(0, 1.12, 1.0, .12, .03, .03, BLK); }
   const inner = new THREE.Group(); root.add(inner); inner.add(b.mesh(mat));
-  function leg(x, z) { const g = new THREE.Group(), l = new BI.Batch(); l.cyl(0, -.34, 0, .082, .056, .38, TAN, 14); l.sph(0, -.335, .035, 1, MUZ, 2, .078, .05, .105); for (const q of [-.035, 0, .035]) l.sph(q, -.335, .115, 1, MUZ, 1, .024, .03, .03); g.add(l.mesh(mat)); g.position.set(x, .38, z); inner.add(g); return g; }
+  function leg(x, z) { const g = new THREE.Group(), l = new BI.Batch(1); l.cyl(0, -.34, 0, .082, .056, .38, TAN, 14); l.sph(0, -.335, .035, 1, MUZ, 2, .078, .05, .105); for (const q of [-.035, 0, .035]) l.sph(q, -.335, .115, 1, MUZ, 1, .024, .03, .03); g.add(l.mesh(mat)); g.position.set(x, .38, z); inner.add(g); return g; }
   const fl = leg(-.15, .5), fr = leg(.15, .5), bl = leg(-.15, -.36), br = leg(.15, -.36);
-  const tg = new THREE.Group(), t = new BI.Batch(); for (let i = 0; i < 6; i++) t.sph(0, -.14 + i * .055 + i * i * .004, -.03 - i * .058, 1, i > 4 ? BLK : TAN, 2, .058 - i * .003, .062, .062); tg.add(t.mesh(mat)); tg.position.set(0, .62, -.46); inner.add(tg);
+  const tg = new THREE.Group(), t = new BI.Batch(1); for (let i = 0; i < 6; i++) t.sph(0, -.14 + i * .055 + i * i * .004, -.03 - i * .058, 1, i > 4 ? BLK : TAN, 2, .058 - i * .003, .062, .062); tg.add(t.mesh(mat)); tg.position.set(0, .62, -.46); inner.add(tg);
   const cv = document.createElement('canvas'); cv.width = 192; cv.height = 56; const cx = cv.getContext('2d'); cx.font = 'bold 36px Fredoka, system-ui, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineWidth = 7; cx.strokeStyle = '#16335e'; cx.strokeText(o.name || 'Blitz', 96, 30); cx.fillStyle = '#fff'; cx.fillText(o.name || 'Blitz', 96, 30);
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: BI.labelTexture(cv), transparent: true, depthWrite: false })); sp.scale.set(1.1, .32, 1); sp.position.set(0, 1.65, .3); if (!o.noName) root.add(sp);
   return {
@@ -665,7 +688,7 @@ BI.makeDog = function (o) {
 
 /* ---- Drachen mit bunter Schleife ---- */
 BI.makeKite = function () {
-  const b = new BI.Batch(), root = new THREE.Group(); b.box(0, 0, 0, .9, .9, .03, 0xff5a5a, 0, 0, .785); b.box(0, 0, .02, .42, .42, .03, 0xffd23f, 0, 0, .785); b.box(0, -.6, .02, .03, 1.2, .02, 0x6b4a2a); b.box(0, -.1, .02, 1.1, .03, .02, 0x6b4a2a);
+  const b = new BI.Batch(1), root = new THREE.Group(); b.box(0, 0, 0, .9, .9, .03, 0xff5a5a, 0, 0, .785); b.box(0, 0, .02, .42, .42, .03, 0xffd23f, 0, 0, .785); b.box(0, -.6, .02, .03, 1.2, .02, 0x6b4a2a); b.box(0, -.1, .02, 1.1, .03, .02, 0x6b4a2a);
   [0x4da3ff, 0x4cd07d, 0xff8fc8, 0xffd23f, 0xb36bff].forEach((c, i) => b.box(Math.sin(i * 1.3) * .12, -.8 - i * .22, .02, .16, .1, .02, c, 0, 0, i * .3));
   root.add(b.mesh(BI.mat())); return { group: root };
 };

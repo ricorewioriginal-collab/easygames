@@ -5,10 +5,10 @@
    2. Oberflächen aus Farbe + Form: Wiese, Asphalt, Pflaster, Sand, Putz, Holz, Dachziegel und kleine Wasserflächen bekommen echte Struktur (eine Rausch-Textur).
    3. Echte weiche Schatten der Sonne rund um den Spieler (Schattenkarte), Himmel mit Wolken, Sonne, Sternen, Meer mit Wellen, Schaum und Spiegelung.
    4. Nachbearbeitung: Leuchten (Bloom), Farbabstimmung, Vignette – nur auf Geräten, die das flüssig schaffen.
-   Stufen: BI.NG.tier 0 = alles, 1 = ohne Nachbearbeitung, 2 = ohne Schatten und Struktur. main.js regelt bei wenig Bildern nach.
-   Adresse: ?ng=0 alte Optik · ?hq=1 volle Stufe erzwingen · ?hq=0 sparsame Stufe erzwingen */
+   Stufen: BI.NG.tier 0 = alles, 1 = ohne Nachbearbeitung, 2 = auch ohne Schatten, 3 = einfache Optik ohne Oberflächen. main.js regelt bei wenig Bildern nach.
+   Adresse: ?ng=0 alte Optik · ?hq=1 volle Stufe erzwingen · ?hq=2 mit Schatten (Handy) · ?hq=3 ohne Schatten · ?hq=0 einfache Stufe */
 BI.NG = (function () {
-  const Q = typeof location !== 'undefined' ? location.search : '', NG = { on: !/[?&]ng=0/.test(Q), force: (Q.match(/[?&]hq=([01])/) || [])[1], tier: 0, soft: false };
+  const Q = typeof location !== 'undefined' ? location.search : '', NG = { on: !/[?&]ng=0/.test(Q), force: (Q.match(/[?&]hq=([0-3])/) || [])[1], tier: 0, soft: false };
   const T = THREE, V3 = T.Vector3, C3 = T.Color;
   if (!T.ShaderLib || !T.ShaderLib.lambert) NG.on = false;
 
@@ -32,7 +32,24 @@ BI.NG = (function () {
   /* gemeinsame Werte – ein Objekt für alle Materialien, einmal pro Bild gesetzt */
   const U = NG.U = { biN: { value: null }, biT: { value: 0 }, biSky: { value: new C3(0x3f9dff) }, biHor: { value: new C3(0xd6ecff) }, biGnd: { value: new C3(0x7f9f5a) }, biSun: { value: new V3(.45, .8, .35).normalize() }, biSunC: { value: new C3(0xffe8c2) }, biNight: { value: 0 }, biWx: { value: 0 }, biQ: { value: 1 }, biCave: { value: 0 } };
   if (!NG.on) { NG.hook = () => { }; NG.init = NG.scan = NG.frame = () => { }; NG.render = null; return NG; }
+  let R = null, coarse = false;
   U.biN.value = noiseTex();
+  /* Oberflächen-Bild laden (texturen/oberflaechen.webp: links Helligkeit, rechts Höhe) und als Stapel in die Grafikkarte legen. R Helligkeit, G/B Neigung, A Höhe */
+  const TL = 16, TS = 512, flat = new Uint8Array(TL * 4 * 4 * 4); for (let i = 0; i < flat.length; i += 4) { flat[i] = flat[i + 1] = flat[i + 2] = flat[i + 3] = 128; }
+  U.biA = { value: null };
+  if (T.DataTexture2DArray) { const t0 = new T.DataTexture2DArray(flat, 4, 4, TL); t0.format = T.RGBAFormat; t0.type = T.UnsignedByteType; t0.wrapS = t0.wrapT = T.RepeatWrapping; t0.minFilter = t0.magFilter = T.LinearFilter; t0.needsUpdate = true; U.biA.value = t0; }
+  NG.loadSurfaces = function () {
+    if (!T.DataTexture2DArray || NG.surf || !R.capabilities.isWebGL2) return; NG.surf = 1; const im = new Image(); im.onerror = () => { NG.surf = 0; };
+    im.onload = () => {
+      const D = new Uint8Array(TL * TS * TS * 4), cv = document.createElement('canvas'); cv.width = TS * 2; cv.height = TS; const c = cv.getContext('2d', { willReadFrequently: true }); let k = 0;
+      const step = () => {
+        c.drawImage(im, 0, k * TS, TS * 2, TS, 0, 0, TS * 2, TS); const s = c.getImageData(0, 0, TS * 2, TS).data, o = k * TS * TS * 4, W2 = TS * 2, m = TS - 1;
+        for (let y = 0; y < TS; y++) { const r0 = y * W2 + TS, ru = ((y - 1) & m) * W2 + TS, rd = ((y + 1) & m) * W2 + TS; for (let x = 0; x < TS; x++) { const q = o + (y * TS + x) * 4, dx = s[(r0 + ((x - 1) & m)) * 4] - s[(r0 + ((x + 1) & m)) * 4], dy = s[(ru + x) * 4] - s[(rd + x) * 4]; D[q] = s[(y * W2 + x) * 4]; D[q + 1] = Math.max(0, Math.min(255, 128 + dx * 1.7)); D[q + 2] = Math.max(0, Math.min(255, 128 + dy * 1.7)); D[q + 3] = s[(r0 + x) * 4]; } }
+        if (++k < TL) { setTimeout(step, 0); return; }
+        const t = new T.DataTexture2DArray(D, TS, TS, TL); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(coarse ? 2 : 6, R.capabilities.getMaxAnisotropy()); t.onUpdate = () => { t.image.data = null; }; t.needsUpdate = true; const old = U.biA.value; U.biA.value = t; NG.surf = 2; if (old) old.dispose();
+      }; step();
+    }; im.src = 'texturen/oberflaechen.webp?v=1';
+  };
   NG.hook = sh => { for (const k in U) sh.uniforms[k] = U[k]; };
 
   const SKYFN = `
@@ -47,11 +64,16 @@ vec3 biTone( vec3 c ) { c = ( c * ( 2.51 * c * 0.72 + 0.03 ) ) / ( c * ( 2.43 * 
 `;
   const PARS = `
 uniform sampler2D biN; uniform float biT; uniform vec3 biSky; uniform vec3 biHor; uniform vec3 biGnd; uniform vec3 biSun; uniform vec3 biSunC; uniform float biNight; uniform float biWx; uniform float biQ; uniform float biCave;
-varying vec3 vBiL; varying vec3 vBiN; varying vec3 vBiW;
+varying vec3 vBiL; varying vec3 vBiN; varying vec3 vBiW; varying float vBiK;
+#ifdef BI_ARR
+uniform sampler2DArray biA;
+/* Kachelgröße in Metern, Stärke der Unebenheit – je Oberfläche */
+vec2 biSc( float k ) { return k < 1.5 ? vec2( 2.6, 0.5 ) : k < 2.5 ? vec2( 3.4, 0.55 ) : k < 3.5 ? vec2( 3.6, 0.5 ) : k < 4.5 ? vec2( 2.8, 0.9 ) : k < 5.5 ? vec2( 3.6, 0.7 ) : k < 6.5 ? vec2( 3.2, 0.5 ) : k < 7.5 ? vec2( 1.9, 0.9 ) : k < 8.5 ? vec2( 2.2, 0.8 ) : k < 9.5 ? vec2( 2.7, 1.0 ) : k < 10.5 ? vec2( 5.0, 1.5 ) : k < 11.5 ? vec2( 1.5, 1.1 ) : k < 12.5 ? vec2( 1.7, 1.1 ) : k < 13.5 ? vec2( 2.4, 0.6 ) : k < 14.5 ? vec2( 1.2, 0.5 ) : k < 15.5 ? vec2( 3.0, 1.1 ) : vec2( 5.0, 0.5 ); }
+#endif
 ` + SKYFN;
 
   const VERT = `
-varying vec3 vViewPosition; varying vec3 vNormal; varying vec3 vBiL; varying vec3 vBiN; varying vec3 vBiW;
+varying vec3 vViewPosition; varying vec3 vNormal; varying vec3 vBiL; varying vec3 vBiN; varying vec3 vBiW; varying float vBiK;
 #include <common>
 #include <uv_pars_vertex>
 #include <uv2_pars_vertex>
@@ -65,7 +87,15 @@ varying vec3 vViewPosition; varying vec3 vNormal; varying vec3 vBiL; varying vec
 void main() {
 	#include <uv_vertex>
 	#include <uv2_vertex>
+	vBiK = 0.0;
+	#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )
+		vColor = color; vBiK = floor( vColor.r * 0.25 + 0.0001 ); vColor.r -= vBiK * 4.0;
+		#ifdef USE_INSTANCING_COLOR
+			vColor.rgb *= instanceColor.xyz;
+		#endif
+	#else
 	#include <color_vertex>
+	#endif
 	#include <beginnormal_vertex>
 	#include <morphnormal_vertex>
 	#include <skinbase_vertex>
@@ -134,53 +164,35 @@ void main() {
 	#if defined( USE_COLOR ) && ${PH ? 0 : 1}
 	{
 		vec3 p = vBiL; float up = LN.y, dist = length( vViewPosition ), nearK = 1.0 - smoothstep( 25.0, 90.0, dist );
-		float flatK = 1.0 - smoothstep( 0.01, 0.05, length( fwidth( vBiN ) ) );
-		float floorK = smoothstep( 0.86, 0.97, up ) * flatK;
+		float flatK = 1.0 - smoothstep( 0.01, 0.05, length( fwidth( vBiN ) ) ), floorK = smoothstep( 0.86, 0.97, up ) * flatK, k = floor( vBiK + 0.5 );
+		gloss *= 1.0 - 0.75 * green;
 		/* kleine Wasserflächen: See, Brunnen, Becken */
-		gloss *= 1.0 - 0.75 * green; float wat = floorK * smoothstep( 0.985, 0.998, up ) * smoothstep( 0.10, 0.30, alb.b - alb.r ) * smoothstep( 0.62, 0.78, alb.b ) * smoothstep( 0.42, 0.55, alb.g );
+		float wat = ( k > 0.5 ? 0.0 : 1.0 ) * floorK * smoothstep( 0.985, 0.998, up ) * smoothstep( 0.10, 0.30, alb.b - alb.r ) * smoothstep( 0.62, 0.78, alb.b ) * smoothstep( 0.60, 0.70, alb.g / max( alb.b, 0.01 ) );
 		#ifndef BI_LOW
-		if ( biQ > 0.5 ) {
-			vec4 a = texture2D( biN, p.xz * 0.021 ), b = texture2D( biN, p.xz * 0.17 + 0.37 );
-			/* Wiese: warme und kühle Flecken, feine Halme, Mähstreifen */
-			float gr = green * floorK;
-			vec3 gA = alb * vec3( 0.80, 0.90, 0.66 ), gB = alb * vec3( 1.12, 1.04, 0.74 );
-			vec3 gc = mix( gA, gB, a.r ); vec4 f = texture2D( biN, p.xz * vec2( 0.9, 0.55 ) );
-			gc *= 0.90 + 0.20 * b.g + ( f.b - 0.5 ) * 0.34 * nearK;
-			alb = mix( alb, gc, gr ); leaf = max( leaf, green * ( 1.0 - floorK ) );
-			/* Boden ohne Grün: Asphalt, Pflaster, Sand */
-			float bare = floorK * ( 1.0 - green ) * ( 1.0 - wat );
-			float dark = 1.0 - smoothstep( 0.60, 0.70, hi ), grey = bare * ( 1.0 - smoothstep( 0.30, 0.42, sat ) );
-			vec4 g2 = texture2D( biN, p.xz * 0.83 );
-			alb *= 1.0 + grey * dark * ( ( g2.b - 0.5 ) * 0.42 * nearK + ( a.a - 0.5 ) * 0.30 + ( b.r - 0.5 ) * 0.14 );
-			float pav = bare * ( 1.0 - dark ) * step( 0.004, p.y ) * ( 1.0 - smoothstep( 0.195, 0.24, sat ) );
-			float sand = bare * ( 1.0 - dark ) * smoothstep( 0.195, 0.24, sat ); alb *= 1.0 + sand * ( sin( dot( p.xz, vec2( 2.1, 1.3 ) ) + a.a * 14.0 + b.r * 6.0 ) * 0.035 * nearK + ( g2.b - 0.5 ) * 0.10 );
-			alb = mix( alb, vec3( dot( alb, vec3( 0.36, 0.42, 0.16 ) ) ) * vec3( 1.0, 0.985, 0.97 ) * 0.92, grey * dark * 0.85 );
-			vec2 tl = p.xz / vec2( 0.9 ); tl.x += 0.5 * mod( floor( tl.y ), 2.0 ); vec2 tf = abs( fract( tl ) - 0.5 ); vec2 tw = fwidth( tl ) + 0.012;
-			float jn = max( smoothstep( 0.478 - tw.x, 0.492, tf.x ), smoothstep( 0.478 - tw.y, 0.492, tf.y ) ) * nearK;
-			float id = fract( sin( dot( floor( tl ), vec2( 12.99, 78.23 ) ) ) * 4375.5 );
-			alb *= mix( 1.0, ( 0.94 + 0.10 * id ) * ( 1.0 - 0.26 * jn ), pav * nearK );
-			alb *= 1.0 + bare * ( 1.0 - dark ) * ( ( b.a - 0.5 ) * 0.16 + ( g2.b - 0.5 ) * 0.14 * nearK );
-			/* Wände: Putz und Holz, unten etwas dunkler (Bodennähe) */
-			float wall = ( 1.0 - smoothstep( 0.10, 0.30, abs( up ) ) ) * ( 1.0 - green );
-			vec2 wuv = vec2( p.x * LN.z - p.z * LN.x, p.y );
-			vec4 w = texture2D( biN, wuv * 0.31 ), w2 = texture2D( biN, wuv * 1.3 );
-			float brown = smoothstep( 0.35, 0.5, sat ) * smoothstep( 0.04, 0.12, alb.r - alb.g ) * smoothstep( 0.02, 0.08, alb.g - alb.b ) * ( 1.0 - smoothstep( 0.60, 0.76, hi ) );
-			vec4 wd = texture2D( biN, ( abs( up ) > 0.7 ? p.xz : wuv.yx ) * vec2( 0.12, 1.7 ) );
-			alb *= 1.0 + brown * ( wd.b - 0.5 ) * 0.42 * ( 0.35 + 0.65 * nearK );
-			alb *= 1.0 + wall * ( 1.0 - brown ) * ( ( w.r - 0.5 ) * 0.16 + ( w2.b - 0.5 ) * 0.10 * nearK );
-			/* Dielen auf Holzböden */
-			float pl = floorK * brown; vec2 pw = vec2( fract( p.x / 0.42 ), fwidth( p.x / 0.42 ) ); alb *= 1.0 - pl * 0.38 * ( 1.0 - smoothstep( 0.03 + pw.y, 0.06 + pw.y * 2.0, min( pw.x, 1.0 - pw.x ) ) ) * ( 1.0 - smoothstep( 0.3, 0.8, pw.y ) );
-			/* Dachziegel auf ebenen, schrägen, farbigen Flächen */
-			float slope = smoothstep( 0.20, 0.34, up ) * ( 1.0 - smoothstep( 0.90, 0.97, up ) ) * flatK * ( 1.0 - green ) * smoothstep( 2.0, 2.8, p.y ) * smoothstep( 0.18, 0.32, sat );
-			if ( slope > 0.01 ) {
-				vec3 tx = normalize( cross( LN, vec3( 0.0, 1.0, 0.0 ) ) + vec3( 0.0001 ) ); float cu = dot( p, tx ) / 0.42, cv = p.y / max( 0.2, sqrt( 1.0 - up * up ) ) / 0.46;
-				cu += 0.5 * mod( floor( cv ), 2.0 ); float fv = fract( cv ), fu = fract( cu ) - 0.5; float sh = 0.74 + 0.42 * smoothstep( 0.0, 0.9, 1.0 - fv ) - 0.9 * fu * fu;
-				float tid = fract( sin( dot( floor( vec2( cu, cv ) ), vec2( 41.3, 17.7 ) ) ) * 3571.3 ); float far = 1.0 - smoothstep( 0.25, 0.7, max( fwidth( cu ), fwidth( cv ) ) );
-				alb *= mix( 1.0, sh * ( 0.90 + 0.22 * tid ), slope * far );
-			}
-			ao *= mix( 1.0, 0.70 + 0.30 * smoothstep( 0.0, 1.3, vBiW.y + ( w.g - 0.5 ) * 0.5 ), wall * step( -0.5, vBiW.y ) );
-			bump = vec3( b.g - 0.5, 0.0, a.g - 0.5 ) * ( gr * 0.16 + bare * 0.06 );
-		}
+		vec4 a = texture2D( biN, p.xz * 0.019 + p.y * 0.013 );
+		#ifdef BI_ARR
+		if ( k > 0.5 ) {
+			/* Ausrichtung: Boden (x,z) · Wand (waagerecht, Höhe) · Dachschräge (First, Gefälle) */
+			vec3 A = abs( LN ), tT, tB; vec2 uv;
+			if ( k > 8.5 && k < 9.5 ) { tT = normalize( cross( vec3( 0.0, 1.0, 0.0 ), LN + vec3( 0.0001 ) ) ); tB = normalize( cross( tT, LN ) ); if ( tB.y > 0.0 ) tB = -tB; uv = vec2( dot( p, tT ), dot( p, tB ) ); }
+			else if ( A.y > 0.62 ) { tT = vec3( 1.0, 0.0, 0.0 ); tB = vec3( 0.0, 0.0, 1.0 ); uv = p.xz; }
+			else if ( flatK > 0.5 ) { tT = normalize( vec3( LN.z, 0.0, -LN.x ) ); tB = vec3( 0.0, -1.0, 0.0 ); uv = vec2( dot( p, tT ), -p.y ); }
+			else if ( A.x > A.z ) { tT = vec3( 0.0, 0.0, -1.0 ); tB = vec3( 0.0, -1.0, 0.0 ); uv = vec2( -p.z, -p.y ); }
+			else { tT = vec3( 1.0, 0.0, 0.0 ); tB = vec3( 0.0, -1.0, 0.0 ); uv = vec2( p.x, -p.y ); }
+			vec2 sc = biSc( k ); vec4 t = texture( biA, vec3( uv / sc.x, k - 1.0 ) ); vec4 t2 = t;
+			if ( k < 3.5 || k > 9.5 && k < 10.5 ) { t2 = texture( biA, vec3( uv.yx / ( sc.x * 3.7 ) + 0.31, k - 1.0 ) ); t = mix( t, t2, 0.36 ); }
+			float dt = t.r * 2.0; alb *= mix( 1.0, dt, 0.92 ) * ( 0.88 + 0.24 * a.r );
+			float isG = 1.0 - step( 1.5, k ), asp = step( 2.5, k ) * step( k, 3.5 ), rock = step( 9.5, k ) * step( k, 10.5 ), stone = max( rock, step( 14.5, k ) * step( k, 15.5 ) );
+			alb *= mix( vec3( 1.0 ), mix( vec3( 0.66, 0.80, 0.62 ), vec3( 1.10, 0.98, 0.74 ), clamp( a.r * 0.75 + t.a * 0.35, 0.0, 1.0 ) ), isG ); alb = mix( alb, vec3( dot( alb, vec3( 0.34, 0.42, 0.24 ) ) ) * vec3( 1.02, 1.0, 0.99 ), asp * 0.85 );
+			/* Moos auf Fels und Mauer, wo Licht hinkommt */
+			alb = mix( alb, vec3( 0.36, 0.50, 0.17 ) * dt * ( 0.6 + 0.4 * hi ), stone * smoothstep( 0.50, 0.72, a.g + max( up, 0.0 ) * 0.55 - 0.12 ) * 0.75 * ( 1.0 - biCave * 0.7 ) );
+			bump = ( tT * ( t.g - 0.5 ) + tB * ( t.b - 0.5 ) ) * 2.0 * sc.y * ( 1.0 - smoothstep( 40.0, 140.0, dist ) * 0.7 );
+			gloss *= 0.5 + 1.1 * t.a; ao *= 0.80 + 0.20 * t.a; green *= isG;
+		} else
+		#endif
+		{ alb *= 0.96 + 0.08 * a.g; }
+		float wall = 1.0 - smoothstep( 0.10, 0.30, abs( up ) );
+		ao *= mix( 1.0, 0.62 + 0.38 * smoothstep( 0.0, 1.5, vBiW.y + ( a.g - 0.5 ) * 0.6 ), wall * step( -0.5, vBiW.y ) );
 		#endif
 		if ( wat > 0.01 ) {
 			vec4 r1 = texture2D( biN, p.xz * 0.10 + vec2( biT * 0.018, biT * 0.011 ) ), r2 = texture2D( biN, p.zx * 0.13 - vec2( biT * 0.015, -biT * 0.02 ) );
@@ -190,7 +202,7 @@ void main() {
 	}
 	#endif
 	#endif
-	if ( biQ > 0.5 || wet > 0.0 ) normal = normalize( normal + ( viewMatrix * vec4( bump, 0.0 ) ).xyz );
+	normal = normalize( normal + ( viewMatrix * vec4( bump, 0.0 ) ).xyz );
 	alb = biLin( alb );
 	/* Haut: rosiger Ton und Licht, das leicht durchscheint */
 	float skin = ${PH ? 'smoothstep( 0.12, 0.3, alb.r ) * smoothstep( 0.42, 0.52, alb.g / max( alb.r, 0.01 ) ) * smoothstep( 0.86, 0.72, alb.g / max( alb.r, 0.01 ) ) * smoothstep( 0.20, 0.30, alb.b / max( alb.r, 0.01 ) ) * smoothstep( 0.78, 0.62, alb.b / max( alb.r, 0.01 ) )' : '0.0'}; alb = mix( alb, alb * vec3( 1.08, 1.0, 1.24 ), skin );
@@ -206,11 +218,11 @@ void main() {
 		amb += biLin( hemisphereLights[ 1 ].skyColor ) * 0.4;
 	#endif
 	amb += vec3( 0.082, 0.100, 0.150 ) * biNight * ( 1.0 - biCave ) * ${PH ? '2.1' : '1.0'}; /* Mondlicht: nachts bleibt alles gut erkennbar */
-	vec3 lit = amb * ao * alb, spec = vec3( 0.0 );
+	vec3 lit = amb * mix( 0.80, 1.0, biNight ) * ao * alb, spec = vec3( 0.0 );
 	float shadow = 1.0;
 	#if NUM_DIR_LIGHTS > 0
 	{
-		vec3 L = directionalLights[ 0 ].direction, sc = biLin( directionalLights[ 0 ].color / PI ) * mix( 4.5, 3.5, max( biNight, biWx ) ); sc = mix( sc, vec3( dot( sc, vec3( 0.3, 0.6, 0.1 ) ) ), 0.42 ); float nl = dot( normal, L );
+		vec3 L = directionalLights[ 0 ].direction, sc = biLin( directionalLights[ 0 ].color / PI ) * mix( 5.4, 4.4, max( biNight, biWx ) ); sc = mix( sc, vec3( dot( sc, vec3( 0.3, 0.6, 0.1 ) ) ), 0.42 ); float nl = dot( normal, L );
 		#ifdef USE_SHADOWMAP
 			shadow = getShadowMask();
 			#if NUM_DIR_LIGHT_SHADOWS > 0
@@ -253,14 +265,14 @@ void main() {
 }`;
   T.ShaderLib.lambert.vertexShader = T.ShaderLib.phong.vertexShader = VERT;
   /* Sparstufe (BI_LOW): eigener, kurzer Shader ohne Oberflächen-Texturen. Ein bloßes if im Shader kostet auf schwachen Grafikchips trotzdem Rechenzeit. */
-  let low = null;
+  let low = null, lowK = null;
   let scene = null;
   function setLow(v) {
-    if (low === v) return; const first = low === null; low = v; const d = v ? '#define BI_LOW\n' : '';
+    const key = v + '|' + !!R; if (low === key) return; const first = !scene || lowK === null; low = key; lowK = v; const d = v ? '#define BI_LOW\n' : (R && R.capabilities.isWebGL2 ? 'precision highp sampler2DArray;\n#define BI_ARR\n' : '');
     T.ShaderLib.lambert.fragmentShader = d + FRAG(false); T.ShaderLib.phong.fragmentShader = d + FRAG(true);
     if (!first && scene) scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) if (m.isMeshLambertMaterial || m.isMeshPhongMaterial) m.needsUpdate = true; });
   }
-  for (const M of [T.MeshLambertMaterial, T.MeshPhongMaterial]) M.prototype.customProgramCacheKey = function () { return (low ? 'L' : 'H') + this.onBeforeCompile.toString(); };
+  for (const M of [T.MeshLambertMaterial, T.MeshPhongMaterial]) M.prototype.customProgramCacheKey = function () { return (lowK ? 'L' : 'H') + this.onBeforeCompile.toString(); };
   setLow(false);
   T.MeshLambertMaterial.prototype.onBeforeCompile = T.MeshPhongMaterial.prototype.onBeforeCompile = NG.hook;
   /* WebGL 1: fwidth braucht die Erweiterung */
@@ -281,7 +293,7 @@ void main() {
 	vec3 q = d * 90.0, qi = floor( q ); float r = fract( sin( dot( qi, vec3( 12.98, 78.23, 37.71 ) ) ) * 43758.5 ); float st = step( 0.985, r ) * smoothstep( 0.35, 0.0, length( fract( q ) - 0.5 ) ); c += st * biNight * ( 0.6 + 0.4 * sin( biT * 2.0 + r * 900.0 ) ) * ( 1.0 - biWx );
 	/* Wolken: weiche Haufen mit heller Sonnenseite */
 	if ( d.y > 0.015 ) {
-		vec2 p = d.xz / ( d.y + 0.16 ) * 4.2; float cov = mix( 0.565, 0.40, biWx ), n = dens( p ), a = smoothstep( cov, cov + 0.17, n ) * smoothstep( 0.015, 0.16, d.y );
+		vec2 p = d.xz / ( d.y + 0.16 ) * 4.2; float cov = mix( 0.565, 0.47, biWx ), n = dens( p ), a = smoothstep( cov, cov + 0.17, n ) * smoothstep( 0.015, 0.16, d.y );
 		if ( a > 0.004 ) { float n2 = dens( p + biSun.xz * 0.55 ), l = clamp( 0.86 + ( n - n2 ) * 1.5 - ( n - cov ) * 0.35, 0.0, 1.0 );
 			vec3 cd = mix( biHor * vec3( 0.86, 0.91, 0.98 ), vec3( 1.0, 0.995, 0.98 ), l ); cd = mix( cd, vec3( 0.62, 0.67, 0.74 ) * ( 0.7 + 0.45 * l ), biWx * 0.85 ); cd = mix( cd, mix( biSky, biHor, 0.7 ) * ( 0.9 + 0.7 * l ), biNight * 0.92 ); c = mix( c, cd, a * 0.93 ); }
 	}
@@ -319,7 +331,7 @@ void main() {
   };
 
   /* ---------- Schatten der Sonne: Karte folgt dem Spieler, in ganzen Bildpunkten (kein Flimmern) ---------- */
-  let R = null, sun = null, coarse = false, shK = 0, scanT = 0, shOn = false, frameN = 0;
+  let sun = null, shK = 0, scanT = 0, shOn = false, frameN = 0;
   const SUN = new V3(60, 82, 40).normalize(), _x = new V3(), _y = new V3(), _c = new V3();
   NG.sunDir = SUN; U.biSun.value.copy(SUN);
   NG.init = function (o) {
@@ -327,10 +339,10 @@ void main() {
     try { const gl = R.getContext(), ex = gl.getExtension('WEBGL_debug_renderer_info'); NG.soft = !!ex && /swiftshader|llvmpipe|software/i.test(String(gl.getParameter(ex.UNMASKED_RENDERER_WEBGL))); } catch (e) { }
     R.info.autoReset = false; R.shadowMap.enabled = true; R.shadowMap.type = coarse ? T.PCFShadowMap : T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
     const s = sun.shadow, k = coarse ? 34 : 46; shK = k; s.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048); s.camera.left = s.camera.bottom = -k; s.camera.right = s.camera.top = k; s.camera.near = 10; s.camera.far = 260; s.bias = -.0006; s.normalBias = .06; s.radius = 1.6;
-    _y.set(0, 1, 0).cross(SUN).normalize(); _x.copy(SUN).cross(_y).normalize(); NG.setTier(o.tier);
+    _y.set(0, 1, 0).cross(SUN).normalize(); _x.copy(SUN).cross(_y).normalize(); NG.setTier(o.tier); NG.loadSurfaces();
   };
   NG.setTier = function (t) {
-    if (NG.force === '1') t = 0; else if (NG.force === '0' || NG.soft) t = 2; NG.tier = t; U.biQ.value = t < 2 ? 1 : 0; setLow(t > 1);
+    if (NG.force === '1') t = 0; else if (NG.force === '2') t = 1; else if (NG.force === '3') t = 2; else if (NG.force === '0' || NG.soft) t = 3; NG.tier = t; U.biQ.value = t < 3 ? 1 : 0; setLow(t > 2);
     const on = t < 2; if (on !== shOn) { shOn = on; sun.castShadow = on; scanT = 0; } if (NG.onTier) NG.onTier(t);
   };
   NG.shadows = () => shOn;
@@ -345,7 +357,7 @@ void main() {
     const tex = shK * 2 / sun.shadow.mapSize.x; _c.set(tx, 0, tz); const a = Math.round(_c.dot(_x) / tex) * tex, b = Math.round(_c.dot(_y) / tex) * tex, d = _c.dot(SUN);
     _c.set(0, 0, 0).addScaledVector(_x, a).addScaledVector(_y, b).addScaledVector(SUN, d); sun.target.position.copy(_c); sun.position.copy(_c).addScaledVector(SUN, 120);
     /* Handy: Schattenkarte nur jedes zweite Bild neu zeichnen */
-    if (shOn && (!coarse || frameN & 1)) R.shadowMap.needsUpdate = true;
+    if (shOn && frameN % (NG.shadowEvery || (coarse ? 2 : 1)) === 0) R.shadowMap.needsUpdate = true;
   };
 
   /* ---------- Nachbearbeitung ---------- */
