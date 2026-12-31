@@ -17,13 +17,13 @@ BI.createBeauty = function (G) {
 
   /* ---------- Wasser: zwei langsam laufende Wellen-Schichten ---------- */
   const waves = [];
-  if (!soft) { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'); c.clearRect(0, 0, 128, 128); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 3; c.lineCap = 'round';
+  if (!soft && !BI.NG.on) { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'); c.clearRect(0, 0, 128, 128); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 3; c.lineCap = 'round';
     for (let i = 0; i < 9; i++) { const y0 = 8 + i * 14, ph = i * 1.3; c.beginPath(); for (let x = 0; x <= 128; x += 6) c.lineTo(x, y0 + Math.sin(x / 128 * TAU * 2 + ph) * 3); c.stroke(); }
     const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(46, 46);
     for (const [r, op, sp] of (eco ? [[300, .22, [.012, .006]]] : [[300, .24, [.012, .006]], [300, .16, [-.008, .01]]])) { const t2 = tex.clone(); t2.needsUpdate = true; t2.repeat.set(r / 6.5, r / 6.5); const m = new THREE.Mesh(new THREE.CircleGeometry(r, 36), new THREE.MeshBasicMaterial({ map: t2, transparent: true, opacity: op, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -.3 + waves.length * .01; scene.add(m); waves.push({ m, sp }); } }
 
   /* ---------- Sonne am Himmel (Glühen) ---------- */
-  const sunSp = soft ? { position: new THREE.Vector3(), material: { opacity: 0 }, visible: false } : (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'), g = c.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,230,1)'); g.addColorStop(.18, 'rgba(255,240,170,.9)'); g.addColorStop(.5, 'rgba(255,220,120,.25)'); g.addColorStop(1, 'rgba(255,200,100,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+  const sunSp = soft || BI.NG.on ? { position: new THREE.Vector3(), material: { opacity: 0 }, visible: false } : (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'), g = c.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,230,1)'); g.addColorStop(.18, 'rgba(255,240,170,.9)'); g.addColorStop(.5, 'rgba(255,220,120,.25)'); g.addColorStop(1, 'rgba(255,200,100,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending })); s.scale.set(190, 190, 1); s.renderOrder = -1; scene.add(s); return s; })();
   const sunDir = new THREE.Vector3(60, 100, 40).normalize();
 
@@ -37,7 +37,7 @@ BI.createBeauty = function (G) {
   if (!soft) { const stem = new BI.Batch(), head = new BI.Batch(), tuft = new BI.Batch();
     stem.cyl(0, 0, 0, .02, .02, .34, 0x3fa84e, 4); for (let petal = 0; petal < 5; petal++) { const a = petal / 5 * BI.TAU; head.sph(Math.sin(a) * .105, .38, Math.cos(a) * .105, .095, 0xffffff, 0, 1, .45, 1); } head.sph(0, .405, 0, .065, 0xffd23f, 0, 1, .6, 1);
     for (let k = 0; k < 3; k++) tuft.cone(Math.sin(k * 2.1) * .07, 0, Math.cos(k * 2.1) * .07, .09, .42 + k * .05, 0x5cc04a, 4);
-    const NF = eco ? 120 : 330, NT = eco ? 200 : 520, mk = (b, n) => { const g = b.mesh(mat).geometry, im = new THREE.InstancedMesh(g, mat.clone(), n); im.frustumCulled = false; scene.add(im); return im; };
+    const NF = eco ? 120 : 330, NT = BI.NG.on ? 0 : eco ? 200 : 520, mk = (b, n) => { const g = b.mesh(mat).geometry, im = new THREE.InstancedMesh(g, mat.clone(), n); im.frustumCulled = false; scene.add(im); return im; };
     const iS = mk(stem, NF), iH = mk(head, NF), iT = mk(tuft, NT), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), col = new THREE.Color();
     const PAL = [0xff5a8a, 0xffd23f, 0xffffff, 0xb36bff, 0xff8a1f, 0x6ac0ff];
     let nf = 0, nt = 0;
@@ -69,7 +69,7 @@ BI.createBeauty = function (G) {
   let anchorT = 0;
   K.update = function (dt, t, night, wx) {
     const day = (1 - night) * (1 - wx * .8);
-    shMat.opacity = .26 * (1 - night * .8) * (1 - wx * .6);
+    shMat.visible = !BI.NG.on || !BI.NG.shadows(); shMat.opacity = .26 * (1 - night * .8) * (1 - wx * .6);
     for (const w of waves) { const mp = w.m.material.map; mp.offset.x += w.sp[0] * dt; mp.offset.y += w.sp[1] * dt; w.m.material.opacity = (w.m.material.opacity > .2 ? .24 : .16) * (1 - night * .6); }
     sunSp.position.copy(camera.position).addScaledVector(sunDir, 640); sunSp.material.opacity = Math.max(0, day); sunSp.visible = day > .02;
     const px = camera.position.x, pz = camera.position.z;
