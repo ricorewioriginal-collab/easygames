@@ -542,12 +542,14 @@ export function createMaerchen(C) {
   /* ---------- Aufträge ---------- */
   const mis = () => { if (!cur) return null; const s = st(cur.w.id); return s.done || s.m >= cur.w.ms.length ? null : cur.w.ms[s.m]; };
   const who = id => (cur.w.npcs.find(d => d.id === id) || {}).name || id;
+  const DAT = { 'Bäcker': 'dem Bäcker', 'Feldherr': 'dem Feldherrn', 'Hofbeamter': 'dem Hofbeamten', 'Kampfgefährte': 'dem Kampfgefährten', 'Pferdehändler': 'dem Pferdehändler', 'Pariser Bürgerin': 'der Pariser Bürgerin', 'Kleiner Bruder': 'dem Kleinen Bruder', 'Grauer Bruder': 'dem Grauen Bruder', 'Großmutter': 'der Großmutter', 'Ältere Schwester': 'der Älteren Schwester', 'Älteste Schwester': 'der Ältesten Schwester' };
+  const dat = n => DAT[n] || n.replace(/^Der /, 'dem ').replace(/^Die /, 'der ');
   function mark(id) { const m = mis(), s = cur && st(cur.w.id); return !!m && m.g === id && s.st === 0; }
   function objText() {
     if (!cur) return ''; const w = cur.w, s = st(w.id), m = mis();
     if (s.done) return 'Welt versiegelt ✅ – mit der Nautilux geht es weiter.';
     if (!m) return 'Versiegle das Schlüsselloch am Wahrzeichen.';
-    if (s.st === 0) return 'Sprich mit ' + who(m.g) + ' ❗';
+    if (s.st === 0) return 'Sprich mit ' + dat(who(m.g)) + ' ❗';
     if (m.t === 'collect') return m.n + ': ' + Object.keys(s.got).length + ' / ' + m.pts.length + ' ' + m.item + '.';
     if (m.t === 'ring') return m.n + ': ' + Object.keys(s.got).length + ' / ' + m.pts.length + ' – ' + m.pts.filter((q, i) => !s.got[i]).map(q => q[2]).join(', ') + '.';
     if (m.t === 'defeat') return m.n + ': ' + s.c + ' / ' + m.cnt + ' besiegt' + (m.waves ? ' (Runde ' + (cur.wave + 1) + '/' + m.waves.length + ')' : '') + '.';
