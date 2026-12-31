@@ -107,7 +107,8 @@
   {
    "t": "Kapselgeister",
    "p": [
-    "Sieben Geister warten in Schreinen auf der Weltkarte. Einer davon kämpft selbstständig mit. Du fütterst ihn mit Gegenständen und Ausrüstung, die du nicht mehr brauchst. Ist er reif, wechselt er mit einer Sphärenfrucht seine Gestalt, zweimal."
+    "Sieben Geister warten in Schreinen auf der Weltkarte. Einer davon kämpft selbstständig mit. Du fütterst ihn mit Gegenständen und Ausrüstung, die du nicht mehr brauchst. Ist er reif, wechselt er mit einer Sphärenfrucht seine Gestalt, zweimal.",
+    "Im Menü unter Geister stehen alle Schreine, die du noch nicht gelöst hast, mit Wegbeschreibung. Füttern: Geist antippen, dann einen Gegenstand wählen. Neue Gestalt ab Stufe 12 und 26, jeweils mit einer Sphärenfrucht. Die gibt es in den Läden von Hohenfrost, Aschgrund, Muschelruh und Wolkenheim, später auch in Lindmark."
    ],
    "list": [
     "Flämmchen → Glutfuchs → Sonnenlöwe (Feuer)",
@@ -213,6 +214,13 @@
    "t": "Unsinn mit Belohnung",
    "p": [
     "In der Welt verstecken sich Dinge, die niemand braucht und die sich trotzdem lohnen: eine Ziege an unmöglichen Orten, ein sprechender Kiesel, ein roter Knopf, ein Fisch mit Ehrgeiz, ein Echo mit eigener Meinung und ein Schild, auf dem nichts steht."
+   ]
+  },
+  {
+   "t": "Nach dem Ende: Kapitel 8 und 100 %",
+   "p": [
+    "Nach dem Abspann geht es weiter: Wähle im Titelbild „Weiterspielen“. In Hafenau beginnt Kapitel 8, „Der Nachhall“, mit drei neuen Dungeons, drei Bossen und neuen Szenen. Auch dein alter Spielstand vom Ende landet dort.",
+    "Im Menü unter Journal › 100 % steht, was dir noch fehlt: Hauptgeschichte, Erinnerungssplitter, Kapselgeister, uralte Waffen, Glanzschätze, Dracheneier, Boss-Beute, Aufträge, Bestiarium, Tiefe der Echos, Arena und Erfolge, jeweils mit einem Hinweis, wo du suchen musst. Ist die Geschichte durch, zeigt die Zielzeile oben den nächsten offenen Punkt."
    ]
   }
  ],
@@ -699,6 +707,18 @@
     "In 30 Räumen der alten Höhlen, Türme und Schiffe steht je eine weitere Truhe, meist in einer Ecke fern der Türen. Ungeöffnete Truhen zeigt die Minikarte in Gold, der Höhlenplan im Menü zählt sie je Raum.",
     "Auf dem Kranichgrat liegen 13 weitere Truhen."
    ]
+  },
+  {
+   "t": "Kapitel 8: Der Nachhall",
+   "p": [
+    "Nach dem Ende ist die Welt zu laut: Nihl hält die Pausen zwischen den Tönen nicht mehr. Isra schickt euch los, drei Pausen zurückzuholen. Die Gegner sind etwa Stufe 38 bis 46."
+   ],
+   "list": [
+    "Unter dem Tonstein: Am Eingang der Gezeitengrotte „Unter dem Tonstein“ wählen. Raum 1: Über die Leiter links auf die Galerie zur Truhe. Raum 2: Tür nach oben braucht den Schlüssel. Raum 3 (links): beide Steine nach oben und dann nach außen auf die Platten schieben, die Truhe hat den Schlüssel. Raum 4 (rechts): die vier Fackeln anzünden. Raum 5: den Fliesenring einmal ganz ablaufen. Boss: Der Widerhall (schwach gegen Sturm).",
+    "Taktmoor, die Uhrwerkinsel: mit der Libelle im Südosten zwischen Bibliothek und Jubelhafen anlegen. Raum 3 (links): Klangsteine in der Folge Rot, Braun, Grün, Blau anschlagen, die Truhe hat den Schlüssel. Raum 4 (rechts): mit dem Haken über den Spalt zum rechten Pfosten, zurück über den linken Pfosten. Raum 5: über die Leitern auf das obere Zifferblatt. Raum 7 (rechts von 5): vier Fackeln anzünden, die Truhe hat den großen Schlüssel. Boss: Der Taktfresser (schwach gegen Erde).",
+    "Silas’ Labor in Lindmark: Silas baut aus beiden Pausen die Fermate.",
+    "Kehrseite der Stille: am Turm der Stille „Kehrseite der Stille“ wählen. Raum 2: Steine auf die Platten. Raum 4 (links): alle Gegner besiegen für den Schlüssel. Raum 3: über zwei Leitern auf die Terrasse zur Sphärenfrucht. Raum 6 (rechts von 3): Dornen verbrennen, vier Fackeln anzünden, großer Schlüssel. Raum 7: über die Leitern hinauf. Boss: Der Nachhall (schwach gegen Schatten). Beute: die Fermate, ein Schwert."
+   ]
   }
  ],
  "faq": [
@@ -721,6 +741,10 @@
   {
    "q": "Kann ich das bessere Ende verpassen?",
    "a": "Du kannst die Splitter bis zum letzten Kampf jederzeit nachholen, alle Höhlen bleiben offen."
+  },
+  {
+   "q": "Ich habe das Spiel durchgespielt. Wie geht es weiter?",
+   "a": "Wähle „Weiterspielen“. In Hafenau beginnt Kapitel 8. Was danach noch fehlt, steht im Journal unter 100 %."
   }
  ]
 }

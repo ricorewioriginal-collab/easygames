@@ -1,6 +1,6 @@
 // Prüft jeden Raum auf Lösbarkeit: von jeder Tür aus müssen alle Ausgänge und Truhen erreichbar sein.
 import { RAUM, DUNG, karte, strahl, DIRS } from '../js/raeume.js';
-const ORD = ['grotte', 'gruft', 'hain', 'biblio', 'frost', 'laterne', 'koralle', 'wrack', 'grat', 'glut', 'see', 'himmel', 'turm'];
+const ORD = ['grotte', 'gruft', 'hain', 'biblio', 'frost', 'laterne', 'koralle', 'wrack', 'grat', 'glut', 'see', 'himmel', 'turm', 'unterton', 'uhrinsel', 'kehrseite'];
 export function werkzeuge(id) { const d = RAUM[id].d; if (d[1] === '_') return new Set(['bogen', 'bombe', 'glut', 'haken']); const i = ORD.indexOf(d), t = new Set(); if (i > 1 || ['g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11'].includes(id)) t.add('bogen'); if (i > 1 || ['g8', 'g9', 'g10', 'g11'].includes(id)) t.add('bombe'); if (i > 2 || (d === 'hain' && !['r1', 'r4', 'r5'].includes(id))) t.add('glut'); if (i > 3 || ['l6', 'l7', 'l8', 'l9'].includes(id)) t.add('haken'); return t; }
 const DD = [[0, -1], [0, 1], [-1, 0], [1, 0]];
 export function loese(id, von, ziele, max = 400000, jetzt = null) {
