@@ -142,7 +142,7 @@ class Library(
             val resp = if (fresh) fetcher.getManifest(base + "sync/manifest.json?t=" + now(), null)
                 else fetcher.getManifest(base + "sync/manifest.json", synchronized(lock) { state.etag })
             if (resp.notModified && manifest != null && catalog != null) {
-                syncBase(manifest!!, cancel)
+                refreshBase(manifest!!, cancel)
                 return RefreshResult(true, false, emptyList(), updates())
             }
             mText = resp.text ?: throw IOException("Leeres Manifest")
@@ -166,7 +166,7 @@ class Library(
         catalog = c
         save()
         onCatalog()                     // Liste schon zeigen, während die Basis lädt
-        syncBase(m, cancel)
+        refreshBase(m, cancel)
         val fresh = if (before.isEmpty()) emptyList() else c.games.filter { it.id !in before }
         return RefreshResult(true, true, fresh, updates())
     }
@@ -196,8 +196,7 @@ class Library(
                 installOnce(id, cancel, progress)
                 return
             } catch (e: IOException) {
-                val stale = e is ChecksumException || (e is HttpStatusException && e.code == 404)
-                if (!stale) throw e
+                if (!isStale(e)) throw e
                 if (++attempt > 3) throw IOException("Update wird gerade veröffentlicht – bitte in ein paar Minuten nochmal versuchen.", e)
                 val before = manifest?.version
                 val r = refresh(cancel, true) {}
@@ -275,6 +274,13 @@ class Library(
         }
         apply(files, stale, cancel) { }
     }
+
+    /** Basis beim Abgleich: Passt eine Datei (noch) nicht zum Manifest, ist die App trotzdem online – der nächste Abgleich holt sie nach. */
+    private fun refreshBase(m: Manifest, cancel: AtomicBoolean) {
+        try { syncBase(m, cancel) } catch (e: IOException) { if (!isStale(e)) throw e }
+    }
+
+    private fun isStale(e: IOException) = e is ChecksumException || (e is HttpStatusException && e.code == 404)
 
     private fun installedUnitOf(p: String): Boolean {
         val c = catalog ?: return false
@@ -390,6 +396,7 @@ class Library(
 
     private fun download(e: FileEntry, tmp: File, cancel: AtomicBoolean, failed: AtomicBoolean, onBytes: (Int) -> Unit) {
         var attempt = 0
+        var from = fileBase()
         while (true) {
             attempt++
             try {
@@ -397,7 +404,7 @@ class Library(
                 var got = 0L
                 FileOutputStream(tmp).use { out ->
                     // Ab dem 2. Versuch am CDN-Cache vorbei: dieselbe Datei, aber eigene Cache-Adresse je Prüfsumme.
-                    val url = fileBase() + encodePath(e.p) + if (attempt > 1) "?v=" + e.h.take(16) else ""
+                    val url = from + encodePath(e.p) + if (attempt > 1) "?v=" + e.h.take(16) else ""
                     fetcher.download(url, object : java.io.OutputStream() {
                         override fun write(b: Int) { out.write(b); md.update(b.toByte()) }
                         override fun write(b: ByteArray, off: Int, len: Int) { out.write(b, off, len); md.update(b, off, len) }
@@ -416,6 +423,7 @@ class Library(
                 throw ex
             } catch (ex: IOException) {
                 if (attempt >= 3) throw ex
+                if (isStale(ex)) from = base        // Commit im Manifest passt nicht zur Datei: aktueller Stand auf main (Prüfsumme gilt weiter)
                 Thread.sleep(if (ex is ChecksumException) 1500L * attempt else 500L * attempt)
             }
         }

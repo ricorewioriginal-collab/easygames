@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import de.ricorewi.easygames.Guide
 import de.ricorewi.easygames.UiState
 import de.ricorewi.easygames.core.Game
@@ -111,7 +113,7 @@ fun App(s: UiState, nav: Nav, actions: Actions, messages: Flow<String> = emptyFl
                                         .padding(horizontal = 5.dp), color = Color(0xFF1B0D02), style = MaterialTheme.typography.labelSmall)
                                 }
                             },
-                            label = { Text(t.label) },
+                            label = { TabLabel(t.label) },
                             colors = NavigationBarItemDefaults.colors(indicatorColor = Color(0xFF2A2350), selectedIconColor = Color.White, selectedTextColor = Color.White,
                                 unselectedIconColor = EG.muted, unselectedTextColor = EG.muted),
                         )
@@ -135,4 +137,12 @@ fun App(s: UiState, nav: Nav, actions: Actions, messages: Flow<String> = emptyFl
             }
         }
     }
+}
+
+/** Beschriftung in der unteren Leiste: immer einzeilig; bei großer Systemschrift wird sie kleiner statt umzubrechen. */
+@Composable
+private fun TabLabel(text: String) {
+    var size by remember(text) { mutableFloatStateOf(12f) }
+    Text(text, fontSize = size.sp, maxLines = 1, softWrap = false,
+        onTextLayout = { if (it.hasVisualOverflow && size > 7f) size -= 0.5f })
 }
