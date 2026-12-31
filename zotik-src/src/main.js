@@ -494,7 +494,8 @@ function houseSkin(H0,g,w,d,h,rh,kind,wn=1,ton,HS){const W=WSK[wn],k=W.pick&&W.p
     const sx=(w+.5)/(sz[0]*bf),sz2=(d+.5)/(sz[2]*bf),sy0=(h+rh+.8)/sz[1],sy=k==='hs4'||sz[1]>1.2?(sx+sz2)/2*.9:Math.max(sy0*.85,Math.min(sy0*1.3,(sx+sz2)/2));
     c.position.set(0,.15,0);c.scale.set(sx,sy,sz2);sk.add(c);renderer.shadowMap.needsUpdate=true}).catch(()=>{H0.wm.visible=true;H0.roof.visible=H0.ceil.visible=true;for(const m of H0.wins)m.visible=true;g.remove(sk);H0.sk=null})}
 function house(x,z,w,d,h,wall,roof,ry,opt){
-  opt=opt||{};const g=new T.Group(),y=hgt(x,z),c=Math.cos(ry),sn=Math.sin(ry);g.position.set(x,y-.2,z);g.rotation.y=ry;
+  opt=opt||{};if(opt.kind&&opt.kind!=='home'&&opt.kind!=='casino'&&opt.kind!=='church'&&h<4.8)h+=.9;   /* Läden etwas höher: Platz für die Kamera drinnen */
+  const g=new T.Group(),y=hgt(x,z),c=Math.cos(ry),sn=Math.sin(ry);g.position.set(x,y-.2,z);g.rotation.y=ry;
   const HS=opt.hs||(opt.sty&&WLD&&WLD.mw?HSTY[opt.sty]:HST),wm=TX.tri(HS.w,wall,{s:.45,gain:HS.w==='plaster'?1.7:1.5,n:.8,r:.85,e:WLD&&WLD.n===8&&!WLD.mw?0x181030:0x3a2c1e,ei:1,fresh:1}),segs=[],t=.4,H=h+.4,dw=.75;
   const H0={x,z,y,w,d,h,c,s:sn,R:Math.hypot(w,d)/2+1,segs,wm,f:0,roof:null,ceil:null};
   const W2=(lx,lz)=>[x+lx*c+lz*sn,z-lx*sn+lz*c];
@@ -1704,7 +1705,7 @@ function updateCamera(dt){
   const LK=X.lock&&!X.lock.dead?X.lock:null;
   /* Innenräume wie bei KH (Häuser, Vorhallen, Höhlen, Ruinen): Kamera näher und steiler, richtet sich an den Raumachsen aus, Blick leicht zur Raummitte */
   const IN=mode==='play'&&!naut.on&&(inH||X.dun||(WLD&&WLD.cave)||pl.z>300)?(inH?{a:Math.atan2(inH.s,inH.c),x:inH.x,z:inH.z,r:Math.max(inH.w,inH.d)}:{a:0,x:null,z:null,r:12}):null;
-  camInK+=((IN?1:0)-camInK)*Math.min(1,dt*3);const inPit=.42+.26*camInK,axis=y=>IN?IN.a+Math.round((y-IN.a)/(Math.PI/2))*(Math.PI/2):y;
+  camInK+=((IN?1:0)-camInK)*Math.min(1,dt*3);const inPit=.42+(inH?.4:.26)*camInK,axis=y=>IN?IN.a+Math.round((y-IN.a)/(Math.PI/2))*(Math.PI/2):y;
   if(camRecT>time){camYaw+=ang(camYaw,pl.face+Math.PI)*Math.min(1,dt*10);camPitch+=(inPit-camPitch)*Math.min(1,dt*8)}
   let yv=0;if(camRecT>time);
   else if(!LK&&mode==='play'&&!drag&&!menuOpen&&!dlg.on&&time-camIn>.9&&!pl.clb&&!pl.flow&&!naut.on){
@@ -1721,7 +1722,7 @@ function updateCamera(dt){
   if(camBigK>.01&&BG){const top=BG.m.root.position.y+bh*.62;ty=lerp(ty,Math.max(ty,top),.6*camBigK);lkD+=Math.min(6,bh*.45)*camBigK}
   if(IN&&IN.x!=null){tx=lerp(tx,IN.x,.22*camInK);tz=lerp(tz,IN.z,.22*camInK)}
   {const k=1-Math.exp(-(LK?8:14)*dt),ky=1-Math.exp(-(LK?8:pl.air&&!pl.flow&&!naut.on?(pl.vy>0?3.2:7):10)*dt);camTarget.x+=(tx-camTarget.x)*k;camTarget.z+=(tz-camTarget.z)*k;camTarget.y+=(ty-camTarget.y)*ky}   /* Sprünge und Stufen: Kamera hüpft nicht mit */
-  {const fz=(pl.dash>0?5:0)+Math.max(0,pl.mv-1)*6;camFz+=(fz-camFz)*(1-Math.exp(-(fz>camFz?14:5)*dt));const fv=(camera.aspect<.8?70:58)+camFz+(inH?11:0);if(Math.abs(camera.fov-fv)>.03){camera.fov=fv;camera.updateProjectionMatrix()}}
+  {const fz=(pl.dash>0?5:0)+Math.max(0,pl.mv-1)*6;camFz+=(fz-camFz)*(1-Math.exp(-(fz>camFz?14:5)*dt));const fv=(camera.aspect<.8?70:58)+camFz+(inH?11+Math.max(0,.7-camK)*14:0);if(Math.abs(camera.fov-fv)>.03){camera.fov=fv;camera.updateProjectionMatrix()}}
   const cpt=lerp(Math.max(.04,(X.dun&&WLD&&WLD.hall?Math.max(camPitch,.74):camPitch)+lkP),-.12,camBigK),cp=Math.cos(cpt),dist=lerp(camDist,Math.min(camDist,camInR=IN?(inH?clamp(IN.r*.6,4.6,6.2):6.2):camInR),camInK)+lkD+(WLD&&WLD.mw&&WLD.mw.camAdd?WLD.mw.camAdd(pl.x,pl.z):0)+pl.mv*.5+(boss&&boss.awake&&!boss.dead?2.5:0)+(naut.on&&nAir()?9:0);   /* Luftschiff: Kamera weiter weg, sonst verdeckt der Ballon die Sicht */
   _cp.set(camTarget.x+Math.sin(camYaw)*cp*dist,camTarget.y+Math.sin(cpt)*dist,camTarget.z+Math.cos(camYaw)*cp*dist);
   let kFree=X.dun?.22:1;for(let k=1;k>=.22;k-=.13){const px=lerp(camTarget.x,_cp.x,k),pz=lerp(camTarget.z,_cp.z,k),py=lerp(camTarget.y,_cp.y,k);let hit=false;if(py<hgt(px,pz)+6.5){for(let i=0;i<COL.length;i++){const c=COL[i],dx=px-c.x,dz=pz-c.z,m=c.r+.7;if(dx*dx+dz*dz<m*m){hit=true;break}}if(!hit&&!inH)for(let i=0;i<CAMCOL.length;i++){const c=CAMCOL[i],dx=px-c.x,dz=pz-c.z,m=c.r+.7;if(dx*dx+dz*dz<m*m){hit=true;break}}}if(!hit&&X.dun)for(const q of CAMQ)if(WLD.blocked(px+q[0],pz+q[1])){hit=true;break}if(!hit){kFree=k;break}}
