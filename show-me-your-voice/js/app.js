@@ -28,6 +28,8 @@
   const meter = (v, max) => `<div class="meter"><i style="width:${Math.max(0, Math.min(100, v / (max || 100) * 100))}%"></i></div>`;
 
   let save = load(), cur = 'sLoad', stage = null, flow = null, timers = [];
+  // Figuren aus älteren Spielständen: Hosenfarbe und Hut der alten 3D-Figur übernehmen
+  { const l = save.profile && save.profile.look; if (l && l.body == null) { l.body = 'm'; if (Number.isInteger(l.kkC2)) l.legColor = l.kkC2; if (l.kkHat && l.kkHat !== 'none' && (!l.acc || l.acc === 'keine')) l.acc = 'hut'; Object.keys(l).filter(k => /^kk/.test(k)).forEach(k => delete l[k]); } }
   const backTo = {};
   const prep = { music: '', kl: null, klCat: '', klQ: '', style: 'pop', approach: 'gefuehl', action: 'publikum', how: 'sing' };   // Story: echt singen ist Standard, Klavierlicht-Songs (Noten im Takt) bleiben wählbar
   const sysReduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -175,7 +177,7 @@
     $('#menuInfo').dataset.cur = '';
     $('#menuList').querySelectorAll('.mi').forEach(b => { b.onfocus = () => info(b, true); b.onmouseenter = () => info(b); }); info($('#menuList .mi')); clockTick();
   };
-  function menuFace() { const p = save.profile; $('#menuFace').innerHTML = p ? AV.svg(p.look, 'happy') : '<img src="img/kk-rico.jpg" alt="">'; }
+  function menuFace() { const p = save.profile; $('#menuFace').innerHTML = p ? AV.svg(p.look, 'happy') : '<img src="img/pic-rico.jpg" alt="">'; }
   function clockTick() { const d = new Date(); $('#menuClock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
   setInterval(() => { if (cur === 'sMenu') clockTick(); }, 10000);
   // 3D-Figuren fertig geladen: eigene Figur auf die Bühne stellen und offene Ansichten auf 3D umstellen
@@ -212,18 +214,17 @@
   // ---------- Avatar ----------
   const ROWS = [['skin', 'Hautton', 'sw'], ['hair', 'Frisur', 'step'], ['hairColor', 'Haarfarbe', 'sw'], ['beard', 'Bart', 'step'],
     ['outfit', 'Outfit', 'step'], ['outfitColor', 'Outfit-Farbe', 'sw'], ['acc', 'Accessoire', 'step'], ['piercing', 'Piercing', 'step']];
-  // Mit 3D: KayKit-Figur aus Teilen zusammenstellen (Kopf, Oberteil, Arme, Beine, Hut, Umhang, Farben)
-  const ROWS3D = [['kkHead', 'Kopf & Haare', 'step'], ['skin', 'Hautton', 'sw'], ['kkBody', 'Oberteil', 'step'], ['outfitColor', 'Outfit-Farbe', 'sw'],
-    ['kkArms', 'Arme', 'step'], ['kkLegs', 'Beine', 'step'], ['kkC2', 'Hose & Schuhe', 'sw'], ['kkHat', 'Kopfbedeckung', 'step'], ['kkCape', 'Umhang', 'step']];
+  // Mit 3D kommen Körperbau und Hosenfarbe dazu
+  const ROWS3D = [['body', 'Körperbau', 'step']].concat(ROWS.slice(0, 6), [['legColor', 'Hosen-Farbe', 'sw']], ROWS.slice(6));
   const rows = () => (window.SMYV3D && SMYV3D.isReady && SMYV3D.isReady() ? ROWS3D : ROWS);
   const edit = { look: null, mode: 'career', expr: 'neutral' };
   function openAvatar(mode) {
-    edit.mode = mode; edit.look = Object.assign({}, AV.DEF, mode === 'edit' && save.profile ? save.profile.look : {});
+    edit.mode = mode; edit.view = ''; edit.look = Object.assign({}, AV.DEF, mode === 'edit' && save.profile ? save.profile.look : {});
     backTo.sAvatar = mode === 'edit' ? 'sProfile' : 'sMenu';
     go('sAvatar');
     $('#avaName').value = mode === 'edit' || mode === 'free' || mode === 'prof' || mode === 'sing' ? (save.profile ? save.profile.name : '') : '';
   }
-  function drawAva() { $('#avaPrev').innerHTML = AV.svg(edit.look, edit.expr); if (window.SMYV3D && SMYV3D.player) SMYV3D.player(edit.look); }
+  function drawAva() { $('#avaPrev').innerHTML = AV.svg(edit.look, edit.expr, '', edit.view); if (window.SMYV3D && SMYV3D.player) SMYV3D.player(edit.look); }
   RENDER.sAvatar = () => {
     $('#avaRows').innerHTML = rows().map(([k, label, kind]) => {
       if (kind === 'sw') return `<div class="optRow"><span>${label}</span><div class="sw">${AV.OPT[k].map((c, i) => { const rw = k === 'outfitColor' && colorReward(i), lock = rw && !S.unlocked(save, rw);
@@ -234,7 +235,7 @@
   };
   $('#avaRows').addEventListener('click', e => {
     const b = e.target.closest('[data-k]'); if (!b) return;
-    const k = b.dataset.k;
+    const k = b.dataset.k; edit.view = /^(body|outfit|outfitColor|legColor)$/.test(k) ? 'full' : '';   // Kleidung: ganze Figur zeigen, Gesicht: nah dran
     if (b.dataset.v != null) {
       edit.look[k] = +b.dataset.v;
       b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -613,7 +614,7 @@
         imgs.forEach((im, i) => { if (k !== 'miss' || i === 0) { im.classList.add(cls); setTimeout(() => im.classList.remove(cls), 700); } });
       },
       onDone: out => { if (window.SMYV3D) SMYV3D.unbind(); stage = null; A.micStop(); ytStop(); finishStage(out); } });
-    if (window.SMYV3D) { SMYV3D.bind(stage); SMYV3D.text(cfg.title ? cfg.title.replace(/[^\p{L}\p{N} &!-]/gu, '').trim() : ''); }
+    if (window.SMYV3D) { SMYV3D.panel(cfg.panel || D.MAIN_JURY); SMYV3D.bind(stage); SMYV3D.text(cfg.title ? cfg.title.replace(/[^\p{L}\p{N} &!-]/gu, '').trim() : ''); }
     if (cfg.ext) { cfg.ext.P.play(); setTimeout(() => { if (stage && flow === cfg && cfg.ext && !cfg.ext.P.playing() && !stage.paused) overlay(`<h3>▶ Song starten</h3><p class="muted">Der Browser wartet auf deinen Tipp, bevor das Video mit Ton startet.</p><button class="btn gold" type="button" data-act="go">▶ Los geht's</button>`, { go: () => { closeOv(); if (cfg.ext) cfg.ext.P.play(); }, esc: () => { closeOv(); if (cfg.ext) cfg.ext.P.play(); } }); }, 3000); }
   }
   // ---------- Klavierlicht-Song: Noten laden, Klavier spielt die Begleitung (mit Mikro ohne Kopfhörer nur die Begleitung, damit das Mikro nicht die Melodie hört) ----------
@@ -1311,7 +1312,7 @@
     }
     // Blind Audition: dieselbe Jury, die am Ende entscheidet, dreht sich live um, sobald sie Ja sagen würde
     const isOnline = !!(cx && cx.mode === 'online');
-    run.panel = career ? S.panelOf(s, s.round) : isOnline ? (cx.panel || D.MAIN_JURY).slice() : D.MAIN_JURY.slice();
+    run.panel = career ? S.panelOf(s, s.round) : isOnline ? (cx.panel || D.MAIN_JURY).slice() : D.MAIN_JURY.slice(); if (window.SMYV3D) SMYV3D.panel(run.panel);
     run.jseed = career ? s.seed : isOnline ? cx.seed : run.seed; run.jround = career ? s.round : isOnline ? cx.r : 0; run.jwho = isOnline ? ON.me : 'p';
     if (isOnline) run.len = ONLINE_SING;
     run.full = !run.len;   // ganzer Song: endet mit dem Video (oder spätestens nach FULL_MAX), a cappella mit „Fertig“
