@@ -32,14 +32,12 @@
       // Schlangen: Glieder als Instanzen (eine Zeichnung für alle), Kopf mit Augen
       const nS = Math.round((ctx.short ? 7 : 11) * ctx.k);
       const segG = new T.SphereGeometry(0.105, 9, 6); segG.scale(1, 0.8, 1.15);
-      ctx.segIM = new T.InstancedMesh(segG, new T.MeshLambertMaterial({ color: 0xffffff }), nS * SEG); sc.add(ctx.segIM);
+      ctx.segIM = new T.InstancedMesh(segG, UL.Tiere.schuppen(), nS * SEG); sc.add(ctx.segIM);
       const COLS = [0x3a6a2a, 0x8a6a2a, 0x2a4a3a, 0x6a4a2a, 0x4a7a3a], cl = new T.Color();
       ctx.snakes = [];
       for (let i = 0; i < nS; i++) {
         const a = rng.range(0, 6.28), d = rng.range(1.5, RAD - 1), col = COLS[i % COLS.length];
-        const head = new T.Group(); const hm = new T.Mesh(new T.SphereGeometry(0.15, 10, 8), R.mat(col)); hm.scale.set(1, 0.7, 1.4); head.add(hm);
-        for (const s of [-1, 1]) { const e = new T.Mesh(new T.SphereGeometry(0.03, 6, 4), new T.MeshBasicMaterial({ color: 0xffe040 })); e.position.set(s * 0.08, 0.05, 0.12); head.add(e); }
-        const tongue = new T.Mesh(new T.BoxGeometry(0.02, 0.01, 0.16), new T.MeshBasicMaterial({ color: 0xd02030 })); tongue.position.set(0, -0.02, 0.24); head.add(tongue);
+        const head = UL.Tiere.schlangenkopf(col), tongue = head.userData.zunge;
         sc.add(head);
         const sn = { head, tongue, x: Math.cos(a) * d, z: Math.sin(a) * d, dir: rng.range(0, 6.28), alert: 0, strike: 0, cool: 0, ph: rng.range(0, 6), trail: [] };
         for (let k = 0; k < SEG; k++) { sn.trail.push({ x: sn.x, z: sn.z }); cl.set(k % 5 === 2 ? 0xc8a850 : k % 5 === 4 ? 0x1c1a10 : col).convertSRGBToLinear(); ctx.segIM.setColorAt(i * SEG + k, cl); }

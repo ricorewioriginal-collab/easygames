@@ -35,7 +35,7 @@
       ctx.eels = [];
       const ne = Math.round(3 * ctx.k + (ctx.short ? 1 : 0));
       for (let i = 0; i < ne; i++) {
-        const f = A.sized('fish', 0.9, 'xz'); sc.add(f);
+        const f = UL.Tiere.fisch(1.2, true); sc.add(f);
         ctx.eels.push({ o: f, r: ctx.rng.range(2, RAD - 1.5), y: WY - ctx.rng.range(1, DEPTH - 0.5), a: ctx.rng.next() * 6.28, sp: ctx.rng.range(0.25, 0.45) * ctx.k * (i % 2 ? 1 : -1) });
       }
       ctx.pos = new T.Vector3(0, WY, -RAD + 1.5); ctx.vel = new T.Vector3(); ctx.yaw = 0; ctx.air = 1; ctx.stun = 0;

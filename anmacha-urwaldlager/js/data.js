@@ -10,12 +10,12 @@
 
   // Moderatoren-Duo und Lager-Arzt (KayKit-Figuren, umgefärbt)
   D.HOSTS = [
-    { id: 'lotte', name: 'Lotte Brandt', look: { rb: 'Business_Female_01', model: 'rogue', skin: 0, shirt: 0x7a1f3d, pants: 0x22283a, accent: 0xffd36b, hair: 0x6b3a1f, mic: true, micColor: 0x37c46a } },
-    { id: 'mats', name: 'Mats Feldmann', look: { rb: 'Business_Male_01', model: 'knight', skin: 1, shirt: 0x1f2a44, pants: 0x1f2a44, accent: 0xf4f4f4, hair: 0x3a2a1a, mic: true, cards: true, micColor: 0x37c46a } }
+    { id: 'lotte', name: 'Lotte Brandt', look: { rb: 'lotte', model: 'rogue', skin: 0, shirt: 0x7a1f3d, pants: 0x22283a, accent: 0xffd36b, hair: 0x6b3a1f, mic: true, micColor: 0x37c46a } },
+    { id: 'mats', name: 'Mats Feldmann', look: { rb: 'mats', model: 'knight', skin: 1, shirt: 0x1f2a44, pants: 0x1f2a44, accent: 0xf4f4f4, hair: 0x3a2a1a, mic: true, cards: true, micColor: 0x37c46a } }
   ];
-  D.DOC = { id: 'doc', name: 'Doc Rudi', look: { rb: 'Medical_Male_01', model: 'mage', skin: 2, shirt: 0xf2f2ee, pants: 0x3a5a7a, accent: 0xffffff, glasses: true, hat: 'cap', hatColor: 0x2a8a4a } };
+  D.DOC = { id: 'doc', name: 'Doc Rudi', look: { rb: 'doc', model: 'mage', skin: 2, shirt: 0xf2f2ee, pants: 0x3a5a7a, accent: 0xffffff } };
   // Ranger: bewachen das Lager, bringen Lieferungen, holen Camper zur Prüfung ab (frei erfunden)
-  D.RANGER = { id: 'ranger', name: 'Ranger Kalle', look: { rb: 'Male_Adult_05', model: 'barbarian', skin: 1, shirt: 0x6b6a3a, pants: 0x3a4a2a, accent: 0xd8c89a, hat: 'busch', hatColor: 0x7a6a3a } };
+  D.RANGER = { id: 'ranger', name: 'Ranger Kalle', look: { rb: 'kalle', model: 'barbarian', skin: 1, shirt: 0x6b6a3a, pants: 0x3a4a2a, accent: 0xd8c89a } };
   D.VOICE = { lotte: { pitch: 1.12, rate: 1.04 }, mats: { pitch: 0.92, rate: 1.0 }, doc: { pitch: 0.8, rate: 0.95 }, ranger: { pitch: 0.7, rate: 0.98 } };
   // Sprüche von Lager-Sanitäter Doc Rudi (eigene Figur) und Ranger Kalle
   D.DOC_LINES = {
@@ -38,25 +38,23 @@
   D.CAST = [
     { id: 'mandy', name: 'Mandy Glitzer', job: 'Reality-Sternchen', form: 'w', model: 'rogue', skin: 0, hat: 'band', hatColor: 0xff4fa0, hair: 0xf2d27a, t: { nett: 0.5, drama: 0.9, mut: 0.3, fleiss: 0.3, humor: 0.6 }, quote: 'Ich bin nicht zickig, ich bin ehrlich – laut!' },
     { id: 'ronny', name: 'Ronny Bolzen', job: 'Ex-Fußballprofi', form: 'm', model: 'barbarian', skin: 1, hat: 'cap', hatColor: 0x1f6ad8, t: { nett: 0.6, drama: 0.4, mut: 0.8, fleiss: 0.6, humor: 0.5 }, quote: 'Die Prüfung ist wie ein Elfmeter: Kopf aus, rein damit.' },
-    { id: 'gisela', name: 'Gisela von Hohenstein', job: 'Society-Lady', form: 'w', model: 'mage', skin: 0, glasses: true, hat: 'busch', hatColor: 0xe8e0c8, t: { nett: 0.4, drama: 0.7, mut: 0.2, fleiss: 0.2, humor: 0.4 }, quote: 'Reis und Bohnen? Darling, das ist doch kein Menü.' },
-    { id: 'kev', name: 'Kev Kracher', job: 'Influencer', form: 'm', model: 'rogue_hooded', skin: 2, glasses: true, t: { nett: 0.6, drama: 0.6, mut: 0.5, fleiss: 0.3, humor: 0.8 }, quote: 'Leute, ich hab hier null Netz. Absolute Katastrophe.' },
-    { id: 'bodo', name: 'Bodo Brummer', job: 'Schlagersänger', form: 'm', model: 'knight', skin: 0, hat: 'busch', t: { nett: 0.8, drama: 0.3, mut: 0.4, fleiss: 0.5, humor: 0.7 }, quote: 'Ein Lied am Lagerfeuer und alles ist wieder gut!' },
-    { id: 'chantal', name: 'Chantal Funkel', job: 'Model & Unternehmerin', form: 'w', model: 'rogue', skin: 3, hat: 'kopftuch', hatColor: 0xffb000, t: { nett: 0.5, drama: 0.7, mut: 0.6, fleiss: 0.4, humor: 0.5 }, quote: 'Ich hab schon Schlimmeres gegessen. Auf Fashion-Partys.' },
+    { id: 'gisela', name: 'Gisela von Hohenstein', job: 'Society-Lady', form: 'w', model: 'mage', skin: 0, t: { nett: 0.4, drama: 0.7, mut: 0.2, fleiss: 0.2, humor: 0.4 }, quote: 'Reis und Bohnen? Darling, das ist doch kein Menü.' },
+    { id: 'kev', name: 'Kev Kracher', job: 'Influencer', form: 'm', model: 'rogue_hooded', skin: 2, t: { nett: 0.6, drama: 0.6, mut: 0.5, fleiss: 0.3, humor: 0.8 }, quote: 'Leute, ich hab hier null Netz. Absolute Katastrophe.' },
+    { id: 'bodo', name: 'Bodo Brummer', job: 'Schlagersänger', form: 'm', model: 'knight', skin: 0, t: { nett: 0.8, drama: 0.3, mut: 0.4, fleiss: 0.5, humor: 0.7 }, quote: 'Ein Lied am Lagerfeuer und alles ist wieder gut!' },
+    { id: 'chantal', name: 'Chantal Funkel', job: 'Model & Unternehmerin', form: 'w', model: 'rogue', skin: 3, t: { nett: 0.5, drama: 0.7, mut: 0.6, fleiss: 0.4, humor: 0.5 }, quote: 'Ich hab schon Schlimmeres gegessen. Auf Fashion-Partys.' },
     { id: 'hanno', name: 'Hanno Würze', job: 'Fernsehkoch', form: 'm', model: 'mage', skin: 1, hat: 'cap', hatColor: 0xffffff, t: { nett: 0.7, drama: 0.4, mut: 0.5, fleiss: 0.9, humor: 0.5 }, quote: 'Gebt mir eine Bohne, und ich mach euch ein Drei-Gänge-Menü.' },
     { id: 'svenja', name: 'Svenja Sturm', job: 'Wetterfee', form: 'w', model: 'rogue_hooded', skin: 0, t: { nett: 0.8, drama: 0.2, mut: 0.6, fleiss: 0.7, humor: 0.5 }, quote: 'Morgen: 30 Grad, Regen, und ganz viel Drama.' },
-    { id: 'moritz', name: 'Moritz Matsch', job: 'Comedian', form: 'm', model: 'barbarian', skin: 0, keepHat: true, t: { nett: 0.6, drama: 0.5, mut: 0.5, fleiss: 0.3, humor: 1.0 }, quote: 'Ich hab Angst vor Spinnen. Und vor Bohnen. Und vor Spinnen in Bohnen.' },
+    { id: 'moritz', name: 'Moritz Matsch', job: 'Comedian', form: 'm', model: 'barbarian', skin: 0, t: { nett: 0.6, drama: 0.5, mut: 0.5, fleiss: 0.3, humor: 1.0 }, quote: 'Ich hab Angst vor Spinnen. Und vor Bohnen. Und vor Spinnen in Bohnen.' },
     { id: 'tamara', name: 'Tamara Turbo', job: 'Ex-Rennfahrerin', form: 'w', model: 'knight', skin: 2, hat: 'band', hatColor: 0x111111, hair: 0x2a1a10, t: { nett: 0.5, drama: 0.5, mut: 1.0, fleiss: 0.7, humor: 0.4 }, quote: 'Angst? Kenn ich nur vom Hörensagen.' },
-    { id: 'dieter', name: 'Dieter Dosenfeld', job: 'Kult-Wirt', form: 'm', model: 'barbarian', skin: 4, hat: 'busch', hatColor: 0x6a4a2a, mug: true, t: { nett: 0.7, drama: 0.6, mut: 0.3, fleiss: 0.4, humor: 0.8 }, quote: 'Wo ist hier der Tresen? Ich frag für einen Freund.' },
+    { id: 'dieter', name: 'Dieter Dosenfeld', job: 'Kult-Wirt', form: 'm', model: 'barbarian', skin: 4, mug: true, t: { nett: 0.7, drama: 0.6, mut: 0.3, fleiss: 0.4, humor: 0.8 }, quote: 'Wo ist hier der Tresen? Ich frag für einen Freund.' },
     { id: 'lia', name: 'Lia Lametta', job: 'Popsängerin', form: 'w', model: 'mage', skin: 3, hat: 'band', hatColor: 0x8a5cff, hair: 0x1a1018, t: { nett: 0.9, drama: 0.3, mut: 0.4, fleiss: 0.6, humor: 0.5 }, quote: 'Ich vermisse meine Katze. Und mein Kopfkissen. Und Pommes.' }
   ];
-  D.CAST.forEach(c => { c.look = Object.assign({ model: c.model, skin: c.skin, shirt: RED, pants: KHAKI, accent: 0xf2e6c8 }, { hat: c.hat, hatColor: c.hatColor, glasses: c.glasses, hair: c.hair, keepHat: c.keepHat, mug: c.mug }); });
-  // echte Menschen (Microsoft Rocketbox, MIT-Lizenz) für jeden Camper; KayKit bleibt als Rückfall, falls eine Datei fehlt
-  const CAST_RB = { mandy: 'Female_Adult_03', gisela: 'Female_Adult_05', chantal: 'Female_Adult_08', svenja: 'Female_Adult_01', tamara: 'Female_Adult_04', lia: 'Female_Adult_07',
-    ronny: 'Male_Adult_06', kev: 'Male_Adult_04', bodo: 'Male_Adult_02', hanno: 'Male_Adult_08', moritz: 'Male_Adult_01', dieter: 'Male_Adult_03' };
-  D.CAST.forEach(c => { c.look.rb = CAST_RB[c.id]; });
-  // Auswahl für die eigene Figur
-  D.RB_PLAYER = [['Female_Adult_02', 'Anna'], ['Female_Adult_09', 'Jule'], ['Female_Adult_06', 'Amira'], ['Male_Adult_09', 'Ben'], ['Male_Adult_10', 'Leo'], ['Male_Adult_07', 'Can']];
-  D.RB_ALL = [...new Set(Object.values(CAST_RB).concat(D.RB_PLAYER.map(x => x[0]), ['Business_Female_01', 'Business_Male_01', 'Medical_Male_01', 'Male_Adult_05']))];
+  D.CAST.forEach(c => { c.look = Object.assign({ model: c.model, skin: c.skin, shirt: RED, pants: KHAKI, accent: 0xf2e6c8 }, { hat: c.hat, hatColor: c.hatColor, glasses: c.glasses, mug: c.mug }); });
+  // Figurenmodelle: models/leute/<id>.glb (tools/urwaldlager). RB_ALT übersetzt Modellnamen aus alten Spielständen
+  D.CAST.forEach(c => { c.look.rb = c.id; });
+  D.RB_ALT = { Female_Adult_03: 'mandy', Female_Adult_05: 'gisela', Female_Adult_08: 'chantal', Female_Adult_01: 'svenja', Female_Adult_04: 'tamara', Female_Adult_07: 'lia', Male_Adult_06: 'ronny', Male_Adult_04: 'kev', Male_Adult_02: 'bodo', Male_Adult_08: 'hanno', Male_Adult_01: 'moritz', Male_Adult_03: 'dieter', Female_Adult_02: 'anna', Female_Adult_09: 'jule', Female_Adult_06: 'amira', Male_Adult_09: 'ben', Male_Adult_10: 'leo', Male_Adult_07: 'can' };
+  D.RB_PLAYER = [['anna', 'Anna'], ['jule', 'Jule'], ['amira', 'Amira'], ['ben', 'Ben'], ['leo', 'Leo'], ['can', 'Can']];
+  D.RB_ALL = [...new Set(D.CAST.map(c => c.id).concat(D.RB_PLAYER.map(x => x[0]), ['lotte', 'mats', 'doc', 'kalle']))];
   D.PLAYER_JOBS = ['Schauspieler:in', 'Sänger:in', 'Influencer:in', 'Sportler:in', 'Comedian', 'TV-Koch/Köchin', 'Model', 'Reality-Star', 'Moderator:in', 'Tänzer:in'];
   D.HATS = [['none', 'Ohne'], ['busch', 'Buschhut'], ['cap', 'Kappe'], ['band', 'Stirnband'], ['kopftuch', 'Kopftuch']];
   D.SHIRTS = [[0xc8372d, 'Camp-Rot'], [0xd8622d, 'Orange'], [0x2d6ac8, 'Blau'], [0x2d9a52, 'Grün'], [0x8a3dc8, 'Lila'], [0x333a48, 'Anthrazit']];

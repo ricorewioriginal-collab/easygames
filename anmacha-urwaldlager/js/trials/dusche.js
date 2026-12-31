@@ -50,7 +50,7 @@
       if (p.kind === 'star') { o = R.star(0.42); }
       else if (p.kind === 'slime') { o = new T.Mesh(new T.SphereGeometry(0.3, 10, 8), new T.MeshLambertMaterial({ color: R.lin(0x6fdc3a), transparent: true, opacity: 0.85 })); }
       else if (p.kind === 'fish') { o = A.sized('fish', 0.5, 'xz'); }
-      else { o = new T.Group(); for (let i = 0; i < 6; i++) { const b = new T.Mesh(new T.SphereGeometry(0.06, 6, 4), R.mat(0x2a1a0a)); b.scale.set(1, 0.5, 1.6); b.position.set((Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.4); o.add(b); } }
+      else { o = new T.Group(); for (let i = 0; i < 6; i++) { const b = new T.Mesh(UL.Tiere.kakerlake(), UL.Tiere.mat({ rau: 0.26, lack: 1 })); b.scale.setScalar(0.16); b.rotation.set(Math.random() * 6, Math.random() * 6, 0); b.position.set((Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.4); o.add(b); } }
       o.position.set(p.x, 3.9, p.z); ctx.scene.add(o);
       ctx.items.push({ o, kind: p.kind, vy: 0, x: p.x, z: p.z });
       p.mouth.material.emissive = R.lin(0x000000);

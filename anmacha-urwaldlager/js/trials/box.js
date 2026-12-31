@@ -4,14 +4,8 @@
   const UL = window.UL, T = THREE, R = UL.R, A = UL.A;
   const S = 0.5, HY = 1.62, FY = 1.3;   // halbe Kantenlänge innen, Kopfhöhe, Boxboden (Hals)
 
-  // Mehlwürmer als Instanzen (Kapseln aus gestauchten Kugeln)
-  function worms(scene, n) {
-    const g = new T.SphereGeometry(0.5, 6, 4); g.scale(0.32, 0.32, 1.6);
-    const m = new T.InstancedMesh(g, new T.MeshLambertMaterial({ color: R.lin(0xd8b878) }), n); scene.add(m);
-    const list = []; for (let i = 0; i < n; i++) list.push({ x: 0, y: -9, z: 0, r: 0, s: 0.028, on: false, ph: Math.random() * 6 });
-    const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), V = new T.Vector3(), P = new T.Vector3();
-    return { mesh: m, list, sync(t) { list.forEach((w, i) => { E.set(Math.sin(t * 5 + w.ph) * 0.3, w.r, 0); Q.setFromEuler(E); V.setScalar(w.on ? w.s : 0.0001); P.set(w.x, w.y, w.z); M.compose(P, Q, V); m.setMatrixAt(i, M); }); m.instanceMatrix.needsUpdate = true; } };
-  }
+  // Mehlwürmer als Schwarm
+  const worms = (scene, n) => { const w = UL.Tiere.schwarm(scene, n, 'made'), sy = w.sync; w.list.forEach(b => { b.y = -9; b.s = 0.0001; b.on = false; }); w.sync = t => { w.list.forEach(b => { b.s = b.on ? 0.03 : 0.0001; }); sy(t); }; return w; };
 
   UL.Trials.reg('box', {
     walkIn: true,

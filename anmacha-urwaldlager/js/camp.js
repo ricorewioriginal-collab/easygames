@@ -632,7 +632,7 @@
     st.scene.attach(box); box.position.set(0, st.h(0, -3.2) + 0.22, -3.2); box.rotation.set(0, 0.2, 0);
     UL.Audio.sfx('pick');
     await wait(0.5);
-    const kinds = ['fish', 'banana', 'apple', 'carrot', 'pumpkin', 'watermelon'].filter(A.has);
+    const kinds = ['fish', 'banana', 'apple', 'ananas', 'bread', 'meat_ribs'].filter(A.has);
     const items = [];
     const bp = box.position;
     if (stars > 0) {
