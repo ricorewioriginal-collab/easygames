@@ -31,7 +31,7 @@ BI.createMuseum = function (G) {
   const vit = new THREE.Mesh(new THREE.BoxGeometry(3, 1, 1.2), glassM); vit.position.set(VT.x, 1.4, VT.z); vit.rotation.y = face; scene.add(vit);
   if (G.textSprite) { const s = G.textSprite('🏛️ Inselmuseum', 6.4, 1.25, 60), c = P0(0, R + .8); s.position.set(c.x, 6.6, c.z); scene.add(s); }
   /* Ida, die Igel-Forscherin (eigene Figur aus Kugeln und Stacheln) */
-  const ida = new THREE.Group(), ib = new BI.Batch();
+  const ida = new THREE.Group(), ib = new BI.Batch(1);
   ib.sph(0, .75, 0, .62, 0xc99a6a, 1, 1, 1.05, 1); ib.sph(0, .8, .42, .38, 0xf3d9b8, 1); ib.sph(0, .72, .82, .1, 0x3a2a20, 1); ib.sph(-.17, .98, .66, .07, 0x22252e, 0); ib.sph(.17, .98, .66, .07, 0x22252e, 0); ib.sph(-.26, .85, .6, .08, 0xff9ab0, 0); ib.sph(.26, .85, .6, .08, 0xff9ab0, 0);
   for (let k = 0; k < 22; k++) { const a = k * 2.4, e = .1 + (k % 5) * .28; ib.sph(Math.sin(a) * .5 * Math.cos(e), .85 + Math.sin(e) * .5, -.12 + Math.cos(a) * .45 * Math.cos(e) - .1, .16, 0x7a5236, 0, 1, 1, 1.6); }
   ib.box(0, 1.33, .05, .5, .1, .5, 0x3f6fbf); ib.box(0, 1.45, .05, .34, .2, .34, 0x3f6fbf); ib.sph(-.22, .08, .15, .14, 0x7a5236, 0); ib.sph(.22, .08, .15, .14, 0x7a5236, 0);

@@ -18,7 +18,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EIGENE = {'prismrush', 'wobbel', 'mimori', 'pufi-farbwind', 'lumenau', 'ricorail'}          # haben ein eigenes Manifest + eigenen Service Worker
-CACHE_VERSION = {'bunte-insel': 8} # andere Spiele erhalten beim nächsten make-pwa-Lauf v2          # Versionssprung löscht veraltete Offline-Dateien dieses Spiels
+CACHE_VERSION = {'bunte-insel': 10} # andere Spiele erhalten beim nächsten make-pwa-Lauf v2          # Versionssprung löscht veraltete Offline-Dateien dieses Spiels
 MARK = re.compile(r'\n?<!--pwa-->.*?<!--/pwa-->', re.S)
 
 

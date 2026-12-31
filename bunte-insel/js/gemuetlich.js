@@ -53,7 +53,18 @@ BI.Cozy = (function () {
     for (let i = 0; i < P.count; i++) { const y = P.getY(i), f = y < h * .25 ? 1 + (1 - y / (h * .25)) * .55 : 1; P.setX(i, P.getX(i) * f + Math.sin(y * .9) * .06); P.setZ(i, P.getZ(i) * f); }
     g.computeVertexNormals(); S.add(g, barkColor(hex)); /* Zylinder ist indiziert: Normalen bleiben rund */
   }
+  /* Laubkrone der neuen Bäume: glatter Kern + echte kleine Blätter (BI.leafBall) */
+  function leaves(S, r, cx, cy, cz, v, sy, leaf) {
+    const L = BI.leafBall(v, Math.round((17 + r * 15) * (typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches ? .55 : 1))), c = new THREE.Vector3(); let n0 = S.p.length / 3;
+    for (let i = 0; i < L.k.length; i++) { const x = L.p[i * 3] * r * .98 + cx, y = L.p[i * 3 + 1] * r * .98 * (sy || 1) + cy, z = L.p[i * 3 + 2] * r * .98 + cz, q = leaf(x, y, z, L.n[i * 3], L.n[i * 3 + 1], L.n[i * 3 + 2]), f = L.k[i] * 1.06; S.p.push(x, y, z); S.n.push(L.n[i * 3], L.n[i * 3 + 1], L.n[i * 3 + 2]); S.c.push(Math.min(1, q[0] * f) + 48, Math.min(1, q[1] * f), Math.min(1, q[2] * f)); /* +48 = Oberfläche Laub (BI.TEX) */ S.i.push(n0++); }
+  }
   function broadleaf(o) {
+    if (BI.NG.on) {
+      const S = new Shape(); trunk(S, o.th, .24, .42, o.bark); const leaf = leafColor(o.base, o.hi, o.th - .6, o.th + o.cr * 2.2), cy = o.th + o.cr * .6;
+      leaves(S, o.cr * 1.08, 0, cy, 0, 0, .92, leaf); for (let k = 0; k < o.n - 2; k++) { const a = k / (o.n - 2) * Math.PI * 2 + .4, d = o.cr * .86, r = o.cr * (.56 + h3(k, 3, o.n) * .18); leaves(S, r, Math.sin(a) * d, cy - o.cr * .18 + (k & 1 ? .32 : -.08), Math.cos(a) * d, k % 3, .92, leaf); } leaves(S, o.cr * .68, .12, cy + o.cr * .74, -.1, 1, .95, leaf);
+      if (o.dots) { const D = col(o.dots); for (let k = 0; k < 16; k++) { const a = k * 2.4, e = .1 + h3(k, 1, 2) * 1.1, r = o.cr * 1.42; S.add(new THREE.IcosahedronGeometry(.12, 0).translate(Math.sin(a) * Math.cos(e) * r, cy + Math.sin(e) * r * .8, Math.cos(a) * Math.cos(e) * r), () => D); } }
+      return S.geo();
+    }
     const S = new Shape(); trunk(S, o.th, .26, .4, o.bark);
     const leaf = leafColor(o.base, o.hi, o.th - .6, o.th + o.cr * 2.2), cy = o.th + o.cr * .55;
     S.add(blob(o.cr, 2, 0, cy, 0, .14), leaf);
@@ -63,6 +74,14 @@ BI.Cozy = (function () {
     return S.geo();
   }
   function pine(o) {
+    if (BI.NG.on) { /* Tanne aus Nadelzweigen: Kern-Kegel + überlappende, hängende Zweigfächer je Etage */
+      const S = new Shape(); trunk(S, o.th + .6, .18, .32, 0x7a4e30); const leaf = leafColor(o.base, o.hi, o.th - .4, o.th + o.tiers * o.step + 1), top = o.th + o.tiers * o.step + .75, T = o.tiers * 2 + 1;
+      S.add(new THREE.ConeGeometry(o.r * .62, top - o.th, 12, 3).translate(0, (top + o.th) / 2, 0), (x, y, z, a, b, c) => leaf(x, y, z, a, b, c).map(v => v * .62));
+      for (let j = 0; j < T; j++) { const f = j / T, y = o.th + .1 + f * (top - o.th - .35), R = o.r * (1 - f * .90), n = Math.round(12 - f * 6);
+        for (let k = 0; k < n; k++) { const a = (k + (j & 1) * .5) / n * Math.PI * 2 + h3(j, k, 1) * .2, r = R * (.88 + h3(j, k, 2) * .24), sx = Math.sin(a), sz = Math.cos(a), w = .10 + r * .23, P = (d, s, h) => [sx * d + sz * s, y + h, sz * d - sx * s], A = P(.05, 0, .32), B = P(r * .62, w, -.02), C = P(r, 0, -.34 - r * .08), D = P(r * .62, -w, -.02), M = P(r * .6, 0, .16);
+          for (const t of [[A, B, M], [M, B, C], [A, M, D], [M, C, D]]) for (const v of t) { const nx = sx * .62 + (v === B ? sz : v === D ? -sz : 0) * .45, nz = sz * .62 + (v === B ? -sx : v === D ? sx : 0) * .45, l = Math.hypot(nx, .72, nz), q = leaf(v[0], v[1], v[2], nx / l, .72 / l, nz / l), g = (v === C ? 1.22 : v === A ? .66 : .94) * (.9 + h3(k, j, 5) * .2); S.p.push(...v); S.n.push(nx / l, .72 / l, nz / l); S.c.push(Math.min(1, q[0] * g), Math.min(1, q[1] * g), Math.min(1, q[2] * g)); S.i.push(S.p.length / 3 - 1); } } }
+      return S.geo();
+    }
     const S = new Shape(); trunk(S, o.th, .22, .34, 0x8a5a36);
     const leaf = leafColor(o.base, o.hi, o.th - .4, o.th + o.tiers * o.step + 1);
     for (let k = 0; k < o.tiers; k++) {
@@ -73,6 +92,9 @@ BI.Cozy = (function () {
     return S.geo();
   }
   function bush(o) {
+    if (BI.NG.on) { const S = new Shape(), leaf = leafColor(o.base, o.hi, 0, o.r * 2); leaves(S, o.r, 0, o.r * .68, 0, 0, .85, leaf); for (let k = 0; k < 3; k++) { const a = k * 2.1 + .3, d = o.r * .7; leaves(S, o.r * .62, Math.sin(a) * d, o.r * .46, Math.cos(a) * d, k, .85, leaf); }
+      if (o.dots) { const D = col(o.dots); for (let k = 0; k < 11; k++) { const a = k * 2.4, e = .2 + h3(k, 5, 1) * .9, r = o.r * 1.18; S.add(new THREE.IcosahedronGeometry(.085, 0).translate(Math.sin(a) * Math.cos(e) * r, o.r * .66 + Math.sin(e) * r * .75, Math.cos(a) * Math.cos(e) * r), () => D); } }
+      return S.geo(); }
     const S = new Shape(), leaf = leafColor(o.base, o.hi, 0, o.r * 2);
     S.add(blob(o.r, 2, 0, o.r * .75, 0, .25, .85), leaf);
     for (let k = 0; k < 4; k++) { const a = k * 1.7 + .3, d = o.r * .75; S.add(blob(o.r * .62, 1, Math.sin(a) * d, o.r * .5, Math.cos(a) * d, .3, .85), leaf); }
@@ -98,10 +120,10 @@ BI.Cozy = (function () {
     return S.geo();
   }
   /* auf die Größe des alten Modells bringen (Fuß bei y=0, Mitte bei x=z=0) */
-  function fitTo(g, old) {
+  function fitTo(g, old, wide) {
     if (!old) return g; if (!old.boundingBox) old.computeBoundingBox(); const a = old.boundingBox, b = g.boundingBox;
     const sx = Math.max(a.max.x - a.min.x, a.max.z - a.min.z) / Math.max(b.max.x - b.min.x, b.max.z - b.min.z), sy = (a.max.y - a.min.y) / (b.max.y - b.min.y), s = Math.min(sx * 1.1, sy);
-    g.translate(-(b.max.x + b.min.x) / 2, -b.min.y, -(b.max.z + b.min.z) / 2); g.scale(s, sy, s); g.computeBoundingBox(); return g;
+    g.translate(-(b.max.x + b.min.x) / 2, -b.min.y, -(b.max.z + b.min.z) / 2); g.scale(s * (wide || 1), sy, s * (wide || 1)); g.computeBoundingBox(); return g;
   }
   /* Deko-Paket: weiche Formen statt Kenney-Ecken */
   C.patchDeko = function (D) {
@@ -110,21 +132,30 @@ BI.Cozy = (function () {
       tree_oak: () => broadleaf({ th: 2.3, cr: 1.55, n: 6, base: 0x3f9f3a, hi: 0xa8e05c, bark: 0x9b6a3e }),
       tree_fat: () => broadleaf({ th: 2.0, cr: 1.75, n: 7, base: 0x52a83c, hi: 0xc8e866, bark: 0x8e5f37, dots: 0xff9f6a }),
       tree_autumn: () => broadleaf({ th: 2.2, cr: 1.6, n: 6, base: 0xf08fb8, hi: 0xffe6f0, bark: 0x8a5a36, dots: 0xffffff }),
-      tree_pine: () => pine({ th: 1.1, tiers: 4, step: 1.05, r: 1.9, base: 0x23704f, hi: 0x6fb97a }),
-      tree_pine_tall: () => pine({ th: 1.2, tiers: 5, step: 1.1, r: 1.7, base: 0x1f6a4c, hi: 0x63b075 }),
+      tree_pine: () => pine({ th: 1.1, tiers: 4, step: 1.05, r: 1.9, base: BI.NG.on ? 0x2f8a55 : 0x23704f, hi: BI.NG.on ? 0x86cf82 : 0x6fb97a }),
+      tree_pine_tall: () => pine({ th: 1.2, tiers: 5, step: 1.1, r: 1.7, base: BI.NG.on ? 0x2a8250 : 0x1f6a4c, hi: BI.NG.on ? 0x7cc67c : 0x63b075 }),
       bush: () => bush({ r: .7, base: 0x3f8f3c, hi: 0x9fd25c }),
       bush_large: () => bush({ r: .9, base: 0x478f3a, hi: 0xb0d860, dots: 0xff86b0 }),
       rock_large: () => rock({ two: true }), rock_small: () => rock({}),
       flower_red: () => flowers()
     };
-    for (const k in make) if (D.G[k]) { try { const g = fitTo(make[k](), D.G[k]); D.G[k] = g; if (D.M[k]) { const bb = g.boundingBox; D.M[k].size = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z]; } } catch (e) { console.warn('cozy', k, e); } }
+    for (const k in make) if (D.G[k]) { try { const g = fitTo(make[k](), D.G[k], BI.NG.on && /pine/.test(k) ? 1.55 : 1); D.G[k] = g; if (D.M[k]) { const bb = g.boundingBox; D.M[k].size = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z]; } } catch (e) { console.warn('cozy', k, e); } }
   };
   /* Wind für Gras: wiegt die Halme oben (Shader-Zusatz, kostet fast nichts) */
-  const uT = { value: 0 };
+  const uT = { value: 0 }, uP = { value: new THREE.Vector4(0, 0, 0, 1) }, uR = { value: 24 };
   function windMat() {
     const m = new THREE.MeshLambertMaterial({ vertexColors: true });
-    m.onBeforeCompile = sh => { sh.uniforms.uT = uT; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);\n#else\nvec3 ip = vec3(0.0);\n#endif\nfloat sw = (sin(uT * 1.6 + ip.x * .31 + ip.z * .23) * .6 + sin(uT * 2.7 + ip.x * .7) * .25) * position.y * .35;\ntransformed.x += sw; transformed.z += sw * .5;'); };
+    m.onBeforeCompile = sh => { BI.NG.hook(sh); sh.uniforms.uT = uT; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);\n#else\nvec3 ip = vec3(0.0);\n#endif\nfloat sw = (sin(uT * 1.6 + ip.x * .31 + ip.z * .23) * .6 + sin(uT * 2.7 + ip.x * .7) * .25) * position.y * .35;\ntransformed.x += sw; transformed.z += sw * .5;' + (BI.NG.on ? '\nvec3 bw = ( instanceMatrix * vec4( transformed, 1.0 ) ).xyz; vec2 bd = bw.xz - uP.xz; float bl = length( bd ), bk = smoothstep( 1.0, 0.25, bl ) * step( uP.y, 0.8 ); transformed.xz += ( inverse2( mat2( instanceMatrix[0].xz, instanceMatrix[2].xz ) ) * ( bd / max( bl, 0.05 ) ) ) * bk * position.y * 0.9; transformed.y *= ( 1.0 - bk * 0.55 ) * smoothstep( uR, uR * 0.62, distance( bw.xz, uP.xz ) );' : '')); if (BI.NG.on) { sh.uniforms.uP = uP; sh.uniforms.uR = uR; sh.vertexShader = 'uniform vec4 uP; uniform float uR;\nmat2 inverse2( mat2 m ) { return mat2( m[1][1], -m[0][1], -m[1][0], m[0][0] ) / ( m[0][0] * m[1][1] - m[0][1] * m[1][0] ); }\n' + sh.vertexShader; } };
     return m;
+  }
+  /* Rasenfläche: viele schmale, gebogene Halme je Büschel; Farbe = Wiese darunter (Instanzfarbe) × Verlauf dunkel → hell */
+  function lawnGeo(n, spread) {
+    const p = [], c = [], N = [], q = []; for (let k = 0; k < n; k++) {
+      const a = k * 2.39996, rr = Math.sqrt((k + .5) / n) * spread, h = .13 + h3(k, 4, 4) * .17, x = Math.sin(a) * rr, z = Math.cos(a) * rr, b = h3(k, 2, 7) * 6.28, w = .020 + h3(k, 8, 1) * .012, px = Math.cos(b) * w, pz = -Math.sin(b) * w, lx = Math.sin(b) * h * .42, lz = Math.cos(b) * h * .42, hi = 1.06 + h3(k, 1, 1) * .26;
+      const A = [x - px, 0, z - pz], B = [x + px, 0, z + pz], C = [x + px * .7 + lx * .35, h * .58, z + pz * .7 + lz * .35], D = [x - px * .7 + lx * .35, h * .58, z - pz * .7 + lz * .35], T = [x + lx, h, z + lz];
+      for (const t of [[A, B, C], [A, C, D], [D, C, T], [A, C, B], [A, D, C], [D, T, C]]) for (const v of t) { const f = v === T ? hi : v === C || v === D ? .97 : .74; p.push(...v); c.push(f * 1.03, f, f * .80); N.push(0, 1, 0); q.push(p.length / 3 - 1); }
+    }
+    const S = new Shape(); S.p = p; S.c = c; S.n = N; S.i = q; return S.geo();
   }
   function tuftGeo() {
     /* Halme als Dreiecke von beiden Seiten (eigene Rückseite, damit kein Halm von hinten schwarz wirkt) */
@@ -139,24 +170,25 @@ BI.Cozy = (function () {
   /* Gras rund um den Spieler + feste Blumenwiesen auf der Hauptinsel */
   C.build = function (o) {
     if (OFF) return { update() {} };
-    const { scene, W } = o, eco = !!o.eco, CELL = eco ? 2.2 : 1.6, RAD = eco ? 18 : 24, NX = Math.ceil(RAD * 2 / CELL) + 1, N = NX * NX;
+    const { scene, W } = o, eco = !!o.eco, NGO = BI.NG.on, lite = eco || o.coarse || BI.NG.soft && BI.NG.force !== '1', CELL = NGO ? lite ? 1.25 : .82 : eco ? 2.2 : 1.6, RAD = NGO ? lite ? 15 : 23 : eco ? 18 : 24, NX = Math.ceil(RAD * 2 / CELL) + 1, N = NX * NX;
     const ok = new Map(), farm = W.farm;
     const grassAt = (x, z) => {
       const key = Math.round(x * 10) * 100003 + Math.round(z * 10); let v = ok.get(key); if (v !== undefined) return v;
+      if (NGO) { const g = BI.groundMap.get(x, z), R = g >> 16 & 255, G = g >> 8 & 255, B = g & 255; v = g !== null && G > Math.max(R, B) + 22 && !(W.noGrass && W.noGrass.some(q => (x - q.x) * (x - q.x) + (z - q.z) * (z - q.z) < q.r * q.r)) && !(farm && x > farm.x0 - 1 && x < farm.x1 + 1 && z > farm.z0 - 1 && z < farm.z1 + 1) && Math.abs(W.groundY(x, z)) < .12 && !W.onRoad(x, z) && (!W.railSdf || W.railSdf(x, z) > 1.8) && W.free(x, z, .2); if (v) v = 1 + g; ok.set(key, v); return v; }
       const d = Math.hypot(x, z); v = d < 152 && !(W.noGrass && W.noGrass.some(q => (x - q.x) * (x - q.x) + (z - q.z) * (z - q.z) < q.r * q.r)) && !(farm && x > farm.x0 - 2 && x < farm.x1 + 2 && z > farm.z0 - 2 && z < farm.z1 + 2) && W.groundY(x, z) < .05 && !W.onRoad(x, z) && (!W.railSdf || W.railSdf(x, z) > 2.2) && W.free(x, z, .35);
       ok.set(key, v); return v;
     };
-    const tuft = new THREE.InstancedMesh(tuftGeo(), windMat(), N); tuft.count = 0; tuft.frustumCulled = false; scene.add(tuft);
+    const tuft = new THREE.InstancedMesh(NGO ? lawnGeo(lite ? 9 : 13, CELL * .72) : tuftGeo(), windMat(), N), tc = new THREE.Color(); uR.value = RAD; tuft.userData.noShadow = true; if (NGO) tuft.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3).fill(1), 3); tuft.count = 0; tuft.frustumCulled = false; scene.add(tuft);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     let cx = 1e9, cz = 1e9;
     function rebuild(px, pz) {
       cx = px; cz = pz; let n = 0; const gx = Math.floor((px - RAD) / CELL), gz = Math.floor((pz - RAD) / CELL);
       for (let i = 0; i < NX; i++) for (let j = 0; j < NX; j++) {
-        const ix = gx + i, iz = gz + j, r = h3(ix, 0, iz); if (r > .86) continue;
-        const x = (ix + h3(ix, 1, iz)) * CELL, z = (iz + h3(ix, 2, iz)) * CELL; if ((x - px) * (x - px) + (z - pz) * (z - pz) > RAD * RAD || !grassAt(x, z)) continue;
-        const s = .75 + h3(ix, 3, iz) * .7; m4.compose(v3.set(x, 0, z), q.setFromAxisAngle(up, r * 40), s3.set(s, s * (.8 + r * .5), s)); tuft.setMatrixAt(n++, m4);
+        const ix = gx + i, iz = gz + j, r = h3(ix, 0, iz); if (!NGO && r > .86) continue;
+        const x = (ix + h3(ix, 1, iz)) * CELL, z = (iz + h3(ix, 2, iz)) * CELL; if ((x - px) * (x - px) + (z - pz) * (z - pz) > RAD * RAD) continue; const gc = grassAt(x, z); if (!gc) continue; if (NGO) tuft.setColorAt(n, tc.setHex(gc - 1));
+        const s = .75 + h3(ix, 3, iz) * .7; m4.compose(v3.set(x, NGO ? Math.max(0, W.groundY(x, z)) : 0, z), q.setFromAxisAngle(up, r * 40), s3.set(s, s * (.8 + r * .5), s)); tuft.setMatrixAt(n++, m4);
       }
-      tuft.count = n; tuft.instanceMatrix.needsUpdate = true;
+      tuft.count = n; tuft.instanceMatrix.needsUpdate = true; if (tuft.instanceColor) tuft.instanceColor.needsUpdate = true;
     }
     /* Blumenwiesen: feste Gruppen auf der Hauptinsel */
     const fl = new THREE.InstancedMesh(flowers(), BI.mat(), eco ? 260 : 520); let nf = 0; const rn = BI.rng(77);
@@ -168,7 +200,7 @@ BI.Cozy = (function () {
     C.grass = tuft; C.flowers = fl;
     return {
       update(dt, t, px, pz, py, hide) {
-        uT.value = t; const vis = !hide && py < 25 && Math.hypot(px, pz) < 175; tuft.visible = vis; if (!vis) return;
+        uT.value = t; const vis = !hide && py < 25 && (NGO || Math.hypot(px, pz) < 175); uP.value.set(px, py, pz, 1); tuft.visible = vis; if (!vis) return;
         if (Math.abs(px - cx) > 3.5 || Math.abs(pz - cz) > 3.5) rebuild(px, pz);
       }
     };

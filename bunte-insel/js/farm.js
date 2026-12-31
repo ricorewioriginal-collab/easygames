@@ -18,7 +18,7 @@ BI.createFarm = function (G) {
   const FAV = { rabbit: 'carrot', horse: 'carrot', donkey: 'carrot', chicken: 'corn', pig: 'pumpkin', goat: 'sunflower', cow: 'tulip', sheep: 'rose', duck: 'strawberry' };
 
   /* ---------- Tier-Modelle ---------- */
-  function mk(fn, scale) { const b = new BI.Batch(); fn(b); const g = new THREE.Group(), m = b.mesh(mat); m.frustumCulled = false; g.add(m); g.scale.setScalar(scale || 1); return g; }
+  function mk(fn, scale) { const b = new BI.Batch(1); fn(b); const g = new THREE.Group(), m = b.mesh(mat); m.frustumCulled = false; g.add(m); g.scale.setScalar(scale || 1); return g; }
   const legs = (b, c, x, z, h, w) => { for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box(sx * x, 0, sz * z, w, h, w, c); };
   const MODEL = {
     cow: () => mk(b => { const C = 0xffffff; b.box(0, .95, 0, .8, .8, 1.7, C); b.box(-.41, 1.0, .1, .04, .4, .5, 0x2b2b30); b.box(.41, 1.15, -.3, .04, .35, .45, 0x2b2b30); legs(b, 0xf2f2f2, .27, .65, .75, .2); b.box(0, 1.2, .95, .5, .55, .5, C); b.box(0, 1.05, 1.28, .38, .28, .2, 0xffb0c0); b.box(-.15, 1.4, 1.0, .06, .06, .04, 0x222222); b.box(.15, 1.4, 1.0, .06, .06, .04, 0x222222); b.cone(-.22, 1.6, .9, .05, .2, 0xf0e0b0, 5); b.cone(.22, 1.6, .9, .05, .2, 0xf0e0b0, 5); b.box(-.32, 1.5, .85, .12, .08, .22, 0x2b2b30); b.box(.32, 1.5, .85, .12, .08, .22, 0x2b2b30); b.box(0, .95, -.95, .08, .7, .08, 0x2b2b30, 0, .15); b.box(0, .5, -.2, .35, .14, .5, 0xffb0c0); }, 1),

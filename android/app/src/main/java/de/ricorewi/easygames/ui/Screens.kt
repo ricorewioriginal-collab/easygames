@@ -64,10 +64,8 @@ fun HomeScreen(s: UiState, nav: Nav, a: Actions) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.size(46.dp).clip(RoundedCornerShape(12.dp)).background(EG.grad))
-                Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    GradientTitle("easygames")
+                    Image(painterResource(R.drawable.wordmark), "easygames", Modifier.height(38.dp))
                     Text("${s.games.size} Spiele · ${s.games.count { it.status.installed }} installiert", color = EG.muted, fontSize = 13.sp)
                 }
                 IconButton(onClick = { nav.showLibrary("all") }) { Icon(Icons.Filled.Search, "Suchen", tint = EG.text) }
