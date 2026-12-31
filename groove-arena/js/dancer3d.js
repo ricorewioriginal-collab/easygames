@@ -109,7 +109,7 @@ export function buildDancers({ loader, mobile, U }) {
           const kd = d3.clone().multiplyScalar(ca).addScaledVector(pole, Math.sqrt(Math.max(0, 1 - ca * ca))); aim(U2, Lg, kd); Lg.getWorldPosition(b); aim(Lg, F, tg.clone().sub(b));
           const pit = clamp((goal[i].y + f.h) * 2.6, 0, 0.85); ax.set(1, 0, 0).applyQuaternion(yaw); const wq = new Q().setFromAxisAngle(ax, pit).multiply(yaw).multiply(restW[f.side + 'Foot']); F.parent.getWorldQuaternion(q2); F.quaternion.copy(q2.invert().multiply(wq)); });
         if (tail) { tail.rotation.copy(tail.userData.r); tail.rotateZ(Math.sin(t * 6) * 0.16); }
-        const bt = (t + ph) % 4.3, bl = bt < 0.16 ? Math.sin(bt / 0.16 * Math.PI) : 0; face.forEach(o => { const D = o.morphTargetDictionary, w = o.morphTargetInfluences, set = (n, v) => { if (D[n] != null) w[D[n]] = v; }; set('eyeBlinkLeft', bl); set('eyeBlinkRight', bl); set('mouthSmile', 0.95); set('browInnerUp', 0.2); set('jawOpen', 0.05 + 0.07 * nod); });
+        const bt = (t + ph) % 4.3, bl = !window.GA_STILL && bt < 0.16 ? Math.sin(bt / 0.16 * Math.PI) : 0; face.forEach(o => { const D = o.morphTargetDictionary, w = o.morphTargetInfluences, set = (n, v) => { if (D[n] != null) w[D[n]] = v; }; set('eyeBlinkLeft', bl); set('eyeBlinkRight', bl); set('mouthSmile', 0.6); set('browInnerUp', 0.2); set('jawOpen', 0.05 + 0.07 * nod); });
         u.nP.value = nod;
       },
       dispose() { base.traverse(o => { if (o.isMesh) o.material.dispose(); }); } };
