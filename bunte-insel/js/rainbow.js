@@ -115,7 +115,7 @@ BI.createRainbow = function (G) {
   let ps = 0;
   const board = txt => { const c2 = document.createElement('canvas'); c2.width = 512; c2.height = 128; const x = c2.getContext('2d'), g = x.createLinearGradient(0, 0, 512, 0); CSS.forEach((c, k) => g.addColorStop(k / 5, c)); x.fillStyle = g; x.fillRect(0, 0, 512, 128); x.fillStyle = 'rgba(255,255,255,.88)'; x.fillRect(10, 10, 492, 108); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#4a1d6e'; x.font = 'bold 60px Fredoka, system-ui, sans-serif'; x.fillText(txt, 256, 68); return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c2), side: THREE.FrontSide }); };
   const wheel = (b, x, z, r) => b.cyl(x, r - .2, z, r, r, .4, 0x1b1b22, 10, 0, 0, Math.PI / 2);
-  const vehicle = (kind, cab, d, txt, dancers) => { const b = new BI.Batch(), g = new THREE.Group();
+  const vehicle = (kind, cab, d, txt, dancers) => { const b = new BI.Batch(1), g = new THREE.Group();
     if (kind === 'truck') { b.box(0, .5, 0, 2.4, .45, 6, 0x2a2f3a); b.box(0, .95, 2.0, 2.4, 1.9, 1.9, cab); b.box(0, 1.9, 2.97, 2.0, .7, .06, 0xbfe6ff); b.box(0, .95, -.9, 2.6, .25, 4.0, 0x6b4a2a);
       for (let k = 0; k < 6; k++) for (const sd of [-1, 1]) b.box(sd * 1.32, .62 + k * .1, -.9, .06, .1, 4.0, RB[k]);
       for (const z of [2, -1.2, -2.4]) for (const sd of [-1, 1]) wheel(b, sd * 1.3, z, .55);

@@ -42,7 +42,7 @@ BI.createFeel = function (G) {
   /* ---------- Ortsname beim Betreten ---------- */
   const pc = document.createElement('div'); pc.id = 'placeCard'; pc.setAttribute('aria-hidden', 'true'); pc.innerHTML = '<b></b><small></small>'; document.body.appendChild(pc);
   const seen = {}; let placeT = 2.5, cur = null, near = null, stay = 0;
-  K.title = (big, small) => { pc.firstChild.textContent = big; pc.lastChild.textContent = small || ''; pc.classList.remove('on'); void pc.offsetWidth; pc.classList.add('on'); };
+  K.title = (big, small) => { const br = /^(.*?)\s*\((.+)\)\s*$/.exec(big); if (br) { big = br[1]; small = small && small.length > 3 ? small : br[2]; } pc.firstChild.textContent = big; pc.lastChild.textContent = small || ''; pc.classList.remove('on'); void pc.offsetWidth; pc.classList.add('on'); };
   function places(dt, now) {
     if ((placeT -= dt) > 0) return; placeT = .5; let best = null, bd = 17;
     for (const d of G.dest()) { let q; try { q = d.at(); } catch (e) { continue; } if (!q || !Number.isFinite(q.x)) continue; const m = Math.hypot(q.x - P.x, q.z - P.z); if (m < bd) { bd = m; best = d; } }

@@ -41,7 +41,7 @@ BI.createCombat = function (G) {
     gblob: b => { b.sph(0, .55, 0, .6, 0xb36bff, 1, 1, .85, 1); eyes(b, .72, .42, .22, .14); b.box(0, .5, .58, .34, .06, .04, 0x4a2b6b); for (let i = 0; i < 3; i++) b.cone(-.3 + i * .3, 1.05, 0, .1, .3, 0xff8fc8, 4); },
     boss: b => { b.cyl(0, 0, 0, .6, .85, 1.6, 0x4a3a2a, 8); b.sph(0, 2.0, 0, .85, 0x2f6b4a, 1, 1, .9, 1); for (let i = 0; i < 6; i++) b.cone(Math.sin(i) * .6, 2.6, Math.cos(i) * .5, .2, .6, 0x1f4a3a, 5); for (const sx of [-1, 1]) { b.box(sx * 1.0, 1.1, 0, .28, 1.3, .28, 0x4a3a2a, 0, sx * .5); b.sph(sx * .3, 2.0, .72, .18, 0xffe14a, 0); b.box(sx * 1.2, .6, 0, .5, .12, .12, 0x4a3a2a); } b.box(0, 1.55, .85, .6, .1, .06, 0x1a1a1a); }
   };
-  const geo = k => geos[k] || (geos[k] = (() => { const b = new BI.Batch(); MODEL[k](b); return b.mesh(mat).geometry; })());
+  const geo = k => geos[k] || (geos[k] = (() => { const b = new BI.Batch(1); MODEL[k](b); return b.mesh(mat).geometry; })());
   const TYPES = {
     blob: { n: 'Glibbi', hp: 30, spd: 2.0, dmg: 7, reach: 1.5, base: 1 }, spike: { n: 'Stachli', hp: 40, spd: 2.8, dmg: 9, reach: 1.5, base: 1 }, mush: { n: 'Pilzling', hp: 36, spd: 2.3, dmg: 8, reach: 1.5, base: 1 },
     wichtel: { n: 'Dunkelwichtel', hp: 34, spd: 2.5, dmg: 8, reach: 1.5, base: 1.1 }, moos: { n: 'Moosling', hp: 32, spd: 2.0, dmg: 7, reach: 1.5, base: 1 }, wolf: { n: 'Dornenwolf', hp: 44, spd: 3.0, dmg: 10, reach: 1.7, base: 1.1 }, frost: { n: 'Frostgeist', hp: 38, spd: 2.4, dmg: 9, reach: 1.6, base: 1.1 }, lava: { n: 'Lavadrache', hp: 60, spd: 2.2, dmg: 12, reach: 2.0, base: 1.3 },
