@@ -13,11 +13,12 @@ const BOT = () => { const Z = __zotik, pl = Z.pl; const B = window.B = { log: []
   int(re) { return Z.INT.find(i => re.test(i.name || '') && (!i.vis || i.vis())); },
   killAll(f) { let k = 0; for (const e of Z.E.slice()) if (!e.dead && f(e)) { B.tp(...(B.free(e.x, e.z, 2) || [e.x, e.z])); Z.hurtE(e, 1e7, 0, 0, false); k++; B.step(3); } return k; },
   quest() { return document.getElementById('qo').textContent.replace(/\n/g, ' / '); },
-  puzzle() { const P = document.getElementById('puz'); if (P.hidden) return 'kein Rätsel offen'; const key = Object.keys(Z.PZD).find(k => '🧩 ' + Z.PZD[k].name === document.getElementById('pT').textContent && !Z.S().pz[k]); const d = Z.PZD[key]; if (!d) return 'Rätsel unbekannt: ' + document.getElementById('pT').textContent;
-    const W = document.getElementById('pW');
-    if (d.kind === 'dials') { const bs = W.querySelectorAll('.pzd'); d.sol.forEach((v, i) => { const n = ((v - (d.init[i] || 0)) % d.dial_states + d.dial_states) % d.dial_states; for (let k = 0; k < n; k++) bs[i].click(); }); }
-    else if (d.kind === 'sequence') { const bs = W.querySelectorAll('.pzn'); for (const i of d.sol) bs[i].click(); }
-    else { const vb = W.querySelectorAll('.pzb'), m = d.valve_map; let best = null; for (let s = 0; s < (1 << m.length); s++) { const v = d.init.slice(0, d.channels); for (let i = 0; i < m.length; i++) if (s >> i & 1) for (const ch of m[i]) v[ch] = v[ch] ? 0 : 1; if (v.every((x, i) => x === d.sol[i])) { best = s; break; } } if (best === null) return 'Ventilrätsel unlösbar: ' + key; for (let i = 0; i < m.length; i++) if (best >> i & 1) vb[i].click(); }
+  /* Welträtsel am Altar (wpuz.js): Sockel mit der Aktionstaste in der Reihenfolge der Lösung bedienen */
+  puzzle(key) { key = key || Object.keys(Z.WPF).find(k => Z.WPF[k].g.parent && !Z.S().pz[k] && Z.INT.some(i => i.wp != null && i.vis() && Z.WPF[k].at.some(a => a[0] === i.x && a[1] === i.z))); const d = Z.PZD[key], f = Z.WPF[key]; if (!d || !f) return 'kein Rätsel aufgebaut';
+    let L = []; if (d.kind === 'sequence') L = d.sol; else if (d.kind === 'dials') d.sol.forEach((v, i) => { const n = ((v - (d.init[i] || 0)) % d.dial_states + d.dial_states) % d.dial_states; for (let k = 0; k < n; k++) L.push(i); });
+    else { const m = d.valve_map; for (let s = 0; s < (1 << m.length) && !L.length; s++) { const v = d.init.slice(0, d.channels); for (let i = 0; i < m.length; i++) if (s >> i & 1) for (const ch of m[i]) v[ch] = v[ch] ? 0 : 1; if (v.every((x, i) => x === d.sol[i])) for (let i = 0; i < m.length; i++) if (s >> i & 1) L.push(i); } }
+    B.dlg(); B.tp(f.at[0][0], f.at[0][1] + 1.2); B.step(90);   /* nach der Luftschiff-Etappe erst landen */
+    for (const i of L) { const a = f.at[i], it = Z.INT.find(q => q.wp === i && q.x === a[0] && q.z === a[1]); if (!it || !it.vis()) return key + ': SOCKEL ' + (i + 1) + ' NICHT BEDIENBAR'; B.dlg(); B.step(4); B.tp(it.x, it.z + 1.2); const r = B.prompt() || 'KEINE ANZEIGE'; Z.interact(); B.step(2); if (!r.includes(it.name)) return key + ': Sockel ' + (i + 1) + ' NICHT ERREICHBAR (' + r + ' · y ' + pl.y.toFixed(1) + ' Boden ' + Z.hgt(pl.x, pl.z).toFixed(1) + ' · Schiff ' + Z.naut.on + ')'; }
     return key + (Z.S().pz[key] ? ' gelöst' : ' NICHT gelöst'); } }; };
 (async () => { const b = await chromium.launch({ args: ARGS }); const p = await open(b); const L = s => console.log(s); const ev = (f, a) => p.evaluate(f, a); const w = ms => p.waitForTimeout(ms);
   await ev(BOT); await ev(() => { __zotik.startDbg(); __zotik.X.noDetour = 1; }); await w(600);

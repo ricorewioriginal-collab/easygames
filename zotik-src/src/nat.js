@@ -45,6 +45,9 @@ export function createNat({ T, TOUCH, hi }) {
     [[[0, 0, -1], 0], [[1, 0, 0], .5]].forEach(([u, u0]) => { for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(u[0] * a, b, u[2] * a); N.push(0, 1, 0); V.push(u0 + (a < 0 ? 0 : .5), b < 0 ? 0 : 1); } });
     g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(V, 2)); g.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]); return g; };
   const _o = new T.Object3D(), _m = new T.Matrix4(), _c = new T.Color(), _f = new T.Matrix4();
+  /* Instanzen im Umkreis ausblenden (z. B. Kampfbühne freiräumen); gibt die Rückstellfunktion zurück */
+  function hide(grp, x, z, r) { const G = grp.userData.G; if (!G) return () => { }; const L = []; for (const K of G.keys) for (const it of K.items) if (!it.off && Math.hypot(it.x - x, it.z - z) < r) { it.off = true; L.push(it); } G.cx = 1e9; if (lastCam) fill(G, lastCam, true);
+    return () => { for (const it of L) it.off = false; G.cx = 1e9; if (lastCam) fill(G, lastCam, true); }; }
   function place(par, list, o = {}) {
     const grp = new T.Group(); grp.name = 'nat'; par.add(grp); if (!list.length) return grp;
     load().then(M => {
@@ -62,18 +65,18 @@ export function createNat({ T, TOUCH, hi }) {
       const fars = items.filter(it => it.fm); let far = null;
       if (fars.length && M._far) { const g = farGeo(); g.setAttribute('uvo', new T.InstancedBufferAttribute(new Float32Array(fars.length * 4), 4)); g.setAttribute('amix', new T.InstancedBufferAttribute(new Float32Array(fars.length), 1));
         far = new T.InstancedMesh(g, leafMat(M._far, o, true), fars.length); far.setColorAt(0, _c.set(0xffffff)); far.count = 0; far.frustumCulled = false; grp.add(far); }
-      const G = { grp, keys: [...keys.values()], fars, far, cx: 1e9, cz: 1e9 }; GR.add(G); if (lastCam) fill(G, lastCam, true);
+      const G = { grp, keys: [...keys.values()], fars, far, cx: 1e9, cz: 1e9 }; grp.userData.G = G; GR.add(G); if (lastCam) fill(G, lastCam, true);
     }).catch(e => console.warn('Natur', e && e.message));
     return grp;
   }
   /* Instanzen neu verteilen: nah → Modell, fern → Fernansicht */
   function fill(G, cam, force) {
     if (!force && Math.hypot(cam.x - G.cx, cam.z - G.cz) < 3) return; G.cx = cam.x; G.cz = cam.z;
-    for (const K of G.keys) { let n = 0; for (const it of K.items) { const d = Math.hypot(cam.x - it.x, cam.z - it.z); it.near = d < (it.r + (it.near ? 4 : 0)) * range; if (!it.near) continue;
+    for (const K of G.keys) { let n = 0; for (const it of K.items) { const d = Math.hypot(cam.x - it.x, cam.z - it.z); it.near = !it.off && d < (it.r + (it.near ? 4 : 0)) * range; if (!it.near) continue;
         for (const im of K.meshes) { im.setMatrixAt(n, _m.multiplyMatrices(it.m, im.userData.loc)); im.setColorAt(n, _c.set(im.userData.leaf || it.all ? it.col : 0xffffff)); } n++; }
       for (const im of K.meshes) { im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; } }
     if (G.far) { const f = G.far, uvo = f.geometry.attributes.uvo, am = f.geometry.attributes.amix; let n = 0;
-      for (const it of G.fars) { if (it.near) continue; f.setMatrixAt(n, it.fm); f.setColorAt(n, _c.set(it.col)); uvo.setXYZW(n, it.uv[0], it.uv[1], it.uv[2], it.uv[3]); am.setX(n, it.mix); n++; }
+      for (const it of G.fars) { if (it.near || it.off) continue; f.setMatrixAt(n, it.fm); f.setColorAt(n, _c.set(it.col)); uvo.setXYZW(n, it.uv[0], it.uv[1], it.uv[2], it.uv[3]); am.setX(n, it.mix); n++; }
       f.count = n; f.instanceMatrix.needsUpdate = true; f.instanceColor.needsUpdate = true; uvo.needsUpdate = true; am.needsUpdate = true; }
   }
   let lastCam = null, acc = 0, sweep = 0;
@@ -103,5 +106,5 @@ export function createNat({ T, TOUCH, hi }) {
       else if (kind === 'f3') { const s = sy * .54 / F.h, r = F.w * s * .5; put(g, F, cx - r, y0, cz, s, .4); put(g, F, cx + r, y0, cz, s, 2.1); put(g, F, cx, y0 + F.h * s * .98, cz, s, 1.1); }
       else { const lx = sx >= sz, s = Math.max(sx, sz) / K.w * .96, n = Math.max(1, Math.round(sy / (K.h * s))), ry = lx ? Math.PI / 2 : 0; for (let i = 0; i < n; i++) put(g, K, cx, y0 + i * K.h * s, cz, s, ry + (i % 2 ? .22 : -.08) * (i ? 1 : 0)); }
       g.updateMatrixWorld(true); m[name] = g; } });
-  return { swapProps, chest, place, update, load, stat, setRange: f => { range = f; for (const G of GR) G.cx = 1e9; } };
+  return { swapProps, chest, place, hide, update, load, stat, setRange: f => { range = f; for (const G of GR) G.cx = 1e9; } };
 }

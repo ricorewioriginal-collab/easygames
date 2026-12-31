@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Sendemast-Sumo – Schubs sie vom Mast!",
-  "short_name": "Sendemast-Sumo",
+  "name": "WUCHTKRONE – Sumo der wilden Meister",
+  "short_name": "WUCHTKRONE",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#38170b",
-  "theme_color": "#512210",
+  "background_color": "#2f0809",
+  "theme_color": "#450b0d",
   "categories": [
     "games"
   ],

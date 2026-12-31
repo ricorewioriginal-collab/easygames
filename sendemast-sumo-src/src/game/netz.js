@@ -7,7 +7,7 @@ export class Netz {
   constructor(cb) { this.cb = cb; this.v = new Map(); this.rolle = ''; this.code = ''; }
   peer() { return laden('../vendor/peerjs-1.5.4.min.js', () => !!window.Peer); }
   async qr() { await laden('../vendor/qrcode-generator-1.4.4.js', () => !!window.qrcode); const q = window.qrcode(0, 'M'); q.addData(this.link()); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
-  link() { const u = location.href.split('#')[0].split('?')[0] + '?join=' + this.code; return window.EasyGamesLink ? window.EasyGamesLink.share(u) : u; }
+  link() { const u = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') + '?join=' + this.code; return window.EasyGamesLink ? window.EasyGamesLink.share(u) : u; }
   reg(c, auf) { c.on('open', () => { this.v.set(c.peer, c); auf?.(); }); c.on('data', d => { if (d && typeof d === 'object') this.cb.daten(c.peer, d); }); const weg = () => { if (this.v.get(c.peer) !== c) return; this.v.delete(c.peer); this.cb.weg(c.peer); }; c.on('close', weg); c.on('error', weg); }
   async gastgeber() {
     this.zu(); await this.peer(); for (let k = 0; k < 6 && !this.p; k++) { const code = Array.from({ length: 4 }, () => ALPHA[Math.random() * ALPHA.length | 0]).join(''), ok = await new Promise(res => { const p = new window.Peer(PRE + code); let d = false; p.on('open', () => { if (d) return; d = true; this.p = p; this.code = code; this.rolle = 'host'; res(true); }); p.on('error', e => { if (!d) { d = true; try { p.destroy(); } catch { } res(e?.type === 'unavailable-id' ? false : 'err'); } }); }); if (ok === 'err') throw Error('broker'); }

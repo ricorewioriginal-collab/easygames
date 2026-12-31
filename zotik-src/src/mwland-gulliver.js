@@ -22,6 +22,7 @@ export function makeGulliverLand(kit) {
     b.teil('minibrunnen', CX, CZ, {}, () => { b.cyl(CX, 0, CZ, .5, .22, 0x9a9aa8, { solid: 1 }); b.cyl(CX, .22, CZ, .1, .6, 0x9a9aa8); }); if (!b.bau) b.sph(CX, .9, CZ, .15, .1, .15, 0x6ad8ff, { mat: { e: 0x3a9ae8, ei: 1.4 }, cast: false }); b.glow(0x6ad8ff, 1.4, CX, .9, CZ, .4);
     b.viele('minifahne', [[CX - 2.4, CZ + 2, .9], [CX + 2.4, CZ + 2, .9]], () => {}); if (!b.bau) for (const sx of [-1, 1]) { b.cyl(CX + sx * 2.4, 0, CZ + 2, .03, 1.1, 0x5a4030, { lo: 1 }); const f = b.box(CX + sx * 2.4 + .2, .9, CZ + 2, .4, .22, .02, sx < 0 ? 0xc83a3a : 0x3a6aa8, { cast: false }); A.sway(f, sx); }
     b.teil('kaiserpalast', CX, -54, { solid: 1.5 }, () => mini(CX, -54, .95, 0xf0e4d0, 0xc83a3a, 0)); b.glow(0xffd890, 3, CX, 1.4, -52, .6);
+    if (b.enter) b.enter('hall', CX, -54, .9, { name: 'Kaiserpalast von Liliput', ds: .45, who: 'Der Kaiser von Liliput', g: 'm', col: 0xc83a3a, wall: 0xf0e4d0, lines: ['Willkommen, Riese! Im Palast bist du so groß wie wir, das ist Zauberei meiner Hofmagier.', 'Du hast einen Fuchs auf der Schulter? Bei uns wäre er ein Ungeheuer. Hier ist er ein Gast.'] });
     // Ufer: gestrandetes Boot (Gullivers Beiboot, für ihn nur ein Spielzeug), Fäden am Boden
     b.teil('beiboot', 16, -2, { ry: .45 }, () => { b.box(16, 0, -2, 7, 1.1, 2.6, 0x7a5a3a, { ry: .45, solid: 1, tex: 'wood' }); b.cyl(15, 1.1, -2, .1, 4, 0x5a4030, { lo: 1 }); { const f = b.box(15.8, 3.2, -2, 1.4, 1.8, .05, 0xf0ece0, { cast: false }); A.sway(f, 3); } });
     b.viele('faden', [0, 1, 2, 3, 4, 5].map(i => [-12 + i * 3.2, -6 + (i % 2) * 6, 1, .5 + i]), () => {}); if (!b.bau) for (let i = 0; i < 6; i++) { const t = b.box(-12 + i * 3.2, .04, -6 + (i % 2) * 6, 7, .05, .05, 0xe8e0c8, { ry: .5 + i, cast: false, mat: { e: 0xd8c870, ei: .8 } }); }
@@ -37,6 +38,9 @@ export function makeGulliverLand(kit) {
     b.teil('steg', -62, -81.6, { abs: 1 }, () => b.box(-62, 0, -81.6, 1.2, .15, 4.4, 0x7a5a3a, { cast: false, tex: 'wood' }));
 
     /* ---- Brobdingnag: alles riesig. Das Bauernhaus ist eine Wand aus Holz; begehbar ist nur Gullivers Reisekasten davor ---- */
+    if (b.enter) b.enter('hall', 44, -60, 8, { name: 'Riesen-Bauernhaus', ds: 1.6, who: 'Die Riesenbäuerin', g: 'f', col: 0x8a5a3a, wall: 0xb89a6a, lines: ['Ein Mäuschen in der Stube! Bleib nur, ich tu dir nichts. Meine Kinder spielen gern mit kleinen Gästen.', 'Alles in diesem Haus ist für uns Riesen gemacht. Pass auf, dass dir kein Löffel auf den Kopf fällt.'] });
+    if (b.enter) b.enter('tower', 24, -76, 3.6, { name: 'Linker Torpfeiler des Riesentors', ds: 1.4, h: 14, wall: 0xd8d0c0, roof: 0x2a5aa8 });
+    if (b.enter) b.enter('tower', 48, -76, 3.6, { name: 'Rechter Torpfeiler des Riesentors', ds: 1.4, h: 14, wall: 0xd8d0c0, roof: 0x2a5aa8 });
     b.teil('bauernhaus', 44, -60, {}, () => { b.box(44, 0, -60, 30, 28, 16, 0xb89a6a, { solid: 1, ...P }); for (const sd of [-1, 1]) { const r = b.box(44, 28 + 4, -60 + sd * 4.2, 32, .9, 10, 0x6a3a2a, { cast: false }); r.rotation.x = sd * .62; }
     b.box(44, 0, -51.9, 7, 12, .3, 0x4a3220, { cast: false }); b.box(36, 12, -51.9, 4, 4.4, .3, 0xffd890, { cast: false, mat: { e: 0xffc060, ei: 1.2 } }); b.box(52, 12, -51.9, 4, 4.4, .3, 0xffd890, { cast: false, mat: { e: 0xffc060, ei: 1.2 } }); });
     K.house(44, -40, 8, 6, 3.4, 0xc8a070, 0x6a3a2a, 0, { beams: 0x4a3220, hs: { teile: ['reisekasten'] } });   // Gullivers Reisekasten: für die Riesen eine Spielzeugkiste, für Zotik ein Haus
@@ -56,7 +60,7 @@ export function makeGulliverLand(kit) {
     // Lorbrulgrud: Riesentor, Turm, Spinett, Sahnetopf
     b.teil('riesentor', 36, -76, {}, () => { for (const sx of [24, 48]) { b.cyl(sx, 0, -76, 3.6, 30, 0xd8d0c0, { solid: 1, tex: 'stone' }); b.cone(sx, 30, -76, 4.2, 4, 0x2a5aa8, {}); }
     b.box(36, 30, -76, 30, 3.6, 5.4, 0xd8d0c0, { tex: 'stone' }); });
-    b.teil('koenigsturm', 36, -112, {}, () => K.tower(36, -112, 9, 50, 0xd8d0c0, 0x2a5aa8, 14, { crown: 1, closed: 1, win: 0xffd890 }));
+    b.teil('koenigsturm', 36, -112, {}, () => K.tower(36, -112, 9, 50, 0xd8d0c0, 0x2a5aa8, 14, { crown: 1, win: 0xffd890 }));
     b.teil('spinett', 56, -96, {}, () => { b.box(56, 7, -96, 18, 1.2, 9, 0x5a3a22, { tex: 'wood', cast: false }); for (const [dx, dz] of [[-7.6, -3.6], [7.6, -3.6], [-7.6, 3.6], [7.6, 3.6]]) b.cyl(56 + dx, 0, -96 + dz, .8, 7, 0x4a3020, { solid: 1 });   // Spinett (Beine tragen die Tasten, man läuft unten hindurch)
     b.box(56, 8.2, -96, 17, 2.4, 8, 0x7a4a2a, { cast: false }); for (let i = 0; i < 18; i++) b.box(48.2 + i * .9, 10.7, -92.6, .75, .2, 2.4, i % 3 === 1 ? 0x1a1a1a : 0xf4f0e0, { cast: false }); });
     b.teil('sahnetopf', 34, -94, {}, () => { b.cyl(34, 0, -94, 3.6, 5, 0xe8e0d0, { solid: 1 }); b.cyl(34, 4.9, -94, 3.3, .3, 0xfff8e0, { cast: false }); });

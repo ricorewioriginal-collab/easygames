@@ -28,7 +28,7 @@ export function createRooms({ T, mk, G, M, glow, scene, hgt, INT, anim, pl, toas
     const gl = glow(col, 3 * s, 0, 1.3 * s, 0, 0); g.add(gl); scene.add(g);
     return { g, c, gl, lit(on) { c.material = M(col, { e: col, ei: on ? 2 : .2, r: .2 }); gl.material.opacity = on ? .8 : 0; } };
   }
-  const tag = (txt, x, y, z) => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); g.font = '44px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 32, 36);
+  const tag = (txt, x, y, z) => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); g.font = '44px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = '#0a1230'; g.fillStyle = '#fff'; if (/^[= \d]+$/.test(txt)) { g.font = 'bold ' + (txt.length > 3 ? 28 : 44) + 'px sans-serif'; g.strokeText(txt, 32, 36); } g.fillText(txt, 32, 36);
     const sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(cv), transparent: true })); sp.position.set(x, y, z); sp.scale.set(.9, .9, 1); scene.add(sp); return sp; };
 
   // area: {x0,x1,z0,z1} frei begehbare Fläche; opt.R Zufall; opt.lv Schwierigkeit (1…); done() wenn gelöst

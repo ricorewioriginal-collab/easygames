@@ -699,8 +699,8 @@
      "Heiltränke gibt es im Laden gegen Rissplitter."
     ]
    },
-   "size": 135966140,
-   "files": 956,
+   "size": 139745453,
+   "files": 1060,
    "offline": true,
    "cloud": {
     "game": "zotik2",
@@ -1037,8 +1037,8 @@
      "Alle zehn Erinnerungssplitter führen zum wahren Ende."
     ]
    },
-   "size": 66394952,
-   "files": 277,
+   "size": 86095722,
+   "files": 1165,
    "offline": true,
    "cloud": {
     "game": "quest-rpg",
@@ -1607,12 +1607,12 @@
   },
   {
    "id": "sendemast-sumo",
-   "title": "Sendemast-Sumo – Schubs sie vom Mast!",
-   "desc": "Party-Prügelei in 3D hoch über den Wolken: Sumo-Ringer schubsen sich auf einer bröckelnden Plattform ganz oben auf einem Sendemast gegenseitig über den Rand. Schubs, Stampfer mit Druckwelle, Power-ups und fünf Arenen mit Wind, Blitzen, Eis und Kipp-Plattform. Turnier gegen den Computer, schnelles Spiel, lokal zu viert mit Tastatur und Controllern oder online – Handys werden per QR-Code zum Controller.",
+   "title": "WUCHTKRONE – Sumo der wilden Meister",
+   "desc": "Next-Gen-Sumo in 3D: Zwölf tierische Meister mit eigenen Spezialkräften schubsen, stampfen, packen und werfen sich in zwölf bröckelnden Arenen vom Ring, vom Kirschtal über Lava und Neonstadt bis zum Sternenthron. Kampagne mit 30 Kämpfen und 6 Wächtern, Schnellkampf mit bis zu 8 Ringern, Teams und Spezialregeln, Endlos-Ansturm, Meisterschaft, Tagesprüfung, lokal zu viert oder online: Handys werden per Link oder QR-Code zum Controller.",
    "icon": "🤼",
    "img": "sendemast-sumo/card.jpg",
-   "bg": "linear-gradient(145deg,#ff6b35,#ffd23f 55%,#19c3b1)",
-   "glow": "rgba(255,107,53,.5)",
+   "bg": "linear-gradient(145deg,#d9252a,#ffc83a 55%,#3a1f4a)",
+   "glow": "rgba(217,37,42,.5)",
    "path": "sendemast-sumo/",
    "modes": {
     "pad": true,
@@ -1622,21 +1622,22 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "Sendemast-Sumo ist eine Party-Prügelei in 3D: Sumo-Ringer stehen auf einer Plattform ganz oben auf einem Sendemast über den Wolken. Schubst die anderen über den Rand – wer zuletzt oben steht, gewinnt die Runde. Nach kurzer Zeit bröckelt die Plattform Ring für Ring (der Rand blinkt vorher rot), am Ende schrumpft sie immer weiter. 💨 Schubs ist ein kurzer Sprint, der viel stärker schiebt; 💥 Stampfer ist ein Sprung mit Druckwelle bei der Landung – in der Luft kann dich niemand schubsen. Power-ups: 🍔 Mega (groß und schwer), ⚡ Turbo, 🛡️ Schild, 💥 Druckwelle. Fünf Arenen: Abendrot, Eiszacken (rutschig), Sturmmast (Böen), Gewitterspitze (Blitze) und Wackelturm (kippt). Modi: 🏆 Turnier (5 Masten gegen je 3 immer stärkere Gegner, Punkte für die Rangliste), ⚡ Schnelles Spiel, 🎮 Lokal (bis zu 4 an einem Gerät mit zwei Tastatur-Belegungen und Controllern, Start schon mit einem Menschen, den Rest übernimmt der Computer) und 🌐 Online & Handys (bis zu 8 Handys als Controller per QR-Code, Lücken füllt der Computer). Acht erfundene Kämpfer mit eigenen Fantasie-Sendern.",
+    "anleitung": "WUCHTKRONE ist die neue Fassung von Sendemast-Sumo: Zwölf tierische Sumo-Meister kämpfen in zwölf 3D-Arenen um die Krone. Stoß die anderen vom Ring, wer zuletzt oben steht, gewinnt die Runde. Der Ring bricht von außen nach innen (der Rand blinkt vorher). Schubs ist ein kurzer Sturmlauf, Stampfer ein Sprung mit Druckwelle (in der Luft trifft dich nichts), mit Griff packst und wirfst du Gegner, und ist dein Balken voll, löst du mit Wucht die Spezialkraft deines Ringers aus. Fällst du, rettet dich der Stampfer einmal pro Runde. Spielarten: 👑 Kronenweg (30 Kämpfe, 6 Wächter, 90 Sterne), ⚔️ Schnellkampf (bis 8 Ringer, Teams, Spezialregeln), 🌊 Endlos-Ansturm, 🏆 Meisterschaft mit Bestenliste, 🎯 Tagesprüfung, 🎮 Zu mehreren (2 bis 4 an einem Gerät) und 🌐 Online & Handys (bis zu 8, Beitritt per Link oder QR-Code von überall, das Handy ist der Controller und zeigt den Ring). Im 🥋 Dojo gibt es neue Farben gegen Ehre.",
     "steuerung": [
-     "Tastatur links: WASD laufen, Leertaste/F Schubs, Shift/G Stampfer. Tastatur rechts: Pfeile, Enter/L Schubs, K/Shift rechts/Ziffernblock 0 Stampfer. Esc/P Pause.",
-     "Touch: linker Daumen auf den Stick, rechts 💨 Schubs und 💥 Stampfer.",
-     "Gamecontroller: Stick/Steuerkreuz laufen, A Schubs, B/X Stampfer, Start Pause – bis zu 4 Controller; im Menü Steuerkreuz und A.",
-     "Online: Das Handy ist der Controller (Stick und zwei Knöpfe), gekämpft wird auf dem großen Bildschirm."
+     "Tastatur: WASD oder Pfeile laufen, Leertaste Schubs, Shift Stampfer, E Griff und Wurf, Q Wucht. Esc/P Pause.",
+     "Zweiter Spieler an der Tastatur: Pfeile, Enter Schubs, Shift rechts Stampfer, Punkt Griff, Minus Wucht.",
+     "Touch: linker Daumen auf den Stick, rechts SCHUBS, STAMPF, GRIFF und WUCHT.",
+     "Gamecontroller: Stick/Steuerkreuz laufen, A Schubs, B Stampfer, X Griff, Y oder RB Wucht, Start Pause, bis zu 4 Controller.",
+     "Fernbedienung: Pfeile laufen, OK Schubs, OK doppelt Griff, OK halten Stampfer oder Wucht, Zurück Pause."
     ],
     "tipps": [
-     "Stell dich zwischen Gegner und Mitte – dann schubst du nach außen und nicht ins Leere.",
-     "Kommt ein Schubs auf dich zu: Stampfer! In der Luft prallt alles ab, und bei der Landung schiebst du zurück.",
-     "Auf Eis nie mit Vollgas zum Rand – du rutschst weiter, als du denkst."
+     "Bleib zwischen Gegner und Mitte, dann schiebst du nach außen.",
+     "Kommt ein Schubs auf dich zu: Stampfer! In der Luft geht er ins Leere.",
+     "Fällst du über den Rand, drück sofort Stampfer. Der Rettungssprung klappt einmal pro Runde."
     ]
    },
-   "size": 198015,
-   "files": 9,
+   "size": 19961820,
+   "files": 72,
    "offline": true,
    "cloud": {
     "game": "sendemast-sumo",
@@ -2125,12 +2126,12 @@
   },
   {
    "id": "challenge-show",
-   "title": "Die große Challenge-Show",
-   "desc": "3D-Spielshow mit bis zu 24 Kandidaten im TV-Studio samt jubelndem Publikum und Moderator-Stimme: 🚦 Ampel-Lauf mit dem Ampel-Roboter, 🌉 Wackelbrücke über der Schaumstoffgrube, 🪢 Seilziehen im Takt, 🍪 Keks-Kunst (Form nachfahren), 🪑 Reise nach Jerusalem und das 👑 Schubs-Finale auf der schrumpfenden Plattform. Computer füllen auf, drei Stärken, kinderfreundlich – Ausscheiden heißt Konfetti-Puff. 🌐 Online & Handys: Freunde spielen von überall mit, oder der Fernseher zeigt die Show und Handys sind die Controller.",
-   "icon": "🎬",
+   "title": "KRONENSTURM – Die Weltenshow",
+   "desc": "Die große 3D-Spielshow, komplett neu gebaut: bis zu 24 Kandidaten, 13 Spiele in 13 detailreichen Welten und nur eine Krone. Renn durch die Neonstadt am Robo-Boss vorbei, spring über die Zuckerschlucht, weich in der Piratenbucht Kanonenkugeln aus, sammle Kristalle im Eispalast, klettere auf den Kronengipfel oder schubs alle von der Vulkankrone. Weltenshow mit 4 bis 12 Runden, Einzelspiel, tägliche Show, Garderobe mit 8 Figuren und 18 Hüten, 23 Erfolge, eigene Musik für jede Welt und ein Moderator, der alles kommentiert. 🌐 Online & Handys: Freunde spielen per Code, Link oder QR-Code von überall mit, oder der Fernseher zeigt die Show und Handys sind die Controller. Touch, Tastatur und Gamecontroller.",
+   "icon": "👑",
    "img": "challenge-show/card.jpg",
-   "bg": "linear-gradient(145deg,#ff3aa8,#4a1ab0 55%,#ffd23a)",
-   "glow": "rgba(255,58,168,.5)",
+   "bg": "linear-gradient(145deg,#ff3f9a,#4a1ab0 55%,#ffc62e)",
+   "glow": "rgba(255,63,154,.5)",
    "path": "challenge-show/",
    "modes": {
     "pad": true,
@@ -2140,20 +2141,21 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "Die große Challenge-Show ist eine 3D-Spielshow im TV-Studio: Bis zu 24 Kandidaten (12, 16 oder 24 – Computer füllen auf) treten in sechs Runden an, ein Moderator kommentiert mit Sprachausgabe und Untertiteln, das Publikum jubelt. In jeder Runde scheiden einige aus – kinderfreundlich mit Konfetti-Puff in die weiche Schaumstoffgrube – und füllen den 💰 Topf. 🚦 Ampel-Lauf: bei Grün laufen, bei Rot einfrieren, denn der Ampel-Roboter dreht sich um und sieht jede Bewegung; ins Ziel, bevor die Zeit abläuft. 🌉 Wackelbrücke: nacheinander Reihe für Reihe links oder rechts springen, nur eine Pudding-Platte hält, bekannte Platten leuchten grün. 🪢 Seilziehen: zwei Teams, wer im grünen Takt-Feld tippt, zieht doppelt so stark. 🍪 Keks-Kunst: Kreis, Dreieck, Stern oder Herz vom ⭐ aus nachfahren, ohne dass der Keks bricht. 🪑 Reise nach Jerusalem: Musik stoppt, Stühle tauchen auf, es gibt immer zu wenige. 👑 Schubs-Finale: mit dem Sprint-Stoß die anderen von der schrumpfenden Plattform ins Bällebad schubsen – der Letzte holt Krone und Topf. Wähle Name, Farbe und Hut für deinen Kandidaten, die Stärke der Computer (Leicht, Normal, Schwer) und die Länge (alle 6 Runden oder kurze Show mit 4). Bist du raus, schaust du zu, schickst Jubel-Emojis oder spulst vor. 🌐 Online & Handys: Der Gastgeber zeigt Code und QR-Code, bis zu 12 Mitspieler treten von überall bei und sehen die Show auf dem eigenen Gerät; im Modus „📺 Nur Fernseher“ zeigt der Fernseher die Show und die Handys sind die Controller.",
+    "anleitung": "KRONENSTURM – Die Weltenshow ist eine große 3D-Spielshow: Bis zu 24 Kandidaten reisen durch 13 Welten mit je einem eigenen Spiel, von der Neonstadt über die Riesen-Backstube bis zur Vulkankrone. In jeder Runde scheiden einige aus und füllen den Topf, der letzte holt die Krone. Du spielst die Weltenshow mit 4 bis 12 Runden, jedes Spiel einzeln, die Tages-Show oder 🌐 Online & Handys mit Freunden von überall. Mit Münzen aus dem Spiel gestaltest du deinen Kandidaten in der Garderobe.",
     "steuerung": [
-     "Tastatur & Maus: WASD/Pfeile laufen, Leertaste ziehen (Seil) und schubsen (Finale), ←/→ oder A/D wählen die Brückenseite, Maus gedrückt halten zum Nachfahren des Kekses, Enter überspringt die Rundenkarte, Esc Pause.",
-     "Touch: Joystick links zum Laufen, große Tasten LINKS/RECHTS, ZIEH! und SCHUBS, den Keks mit dem Finger nachfahren.",
-     "Gamecontroller: linker Stick laufen, A ziehen/schubsen, Steuerkreuz ←/→ oder LB/RB für die Brücke, beim Keks Stick bewegen und A halten, Start Pause."
+     "Tastatur & Maus: WASD oder Pfeile laufen, Leertaste springen und ziehen, Umschalt oder X hechten, A und D für die Brücke, Maus für den Keks, Esc Pause.",
+     "Touch: Joystick links, SPRUNG und HECHT rechts, große Tasten für Brücke und Seil, Keks mit dem Finger.",
+     "Gamecontroller: linker Stick laufen, A springen und ziehen, X oder B hechten, Steuerkreuz oder LB/RB für die Brücke, Start Pause."
     ],
     "tipps": [
-     "Beim Ampel-Lauf lieber bei Gelb schon stehen bleiben – wer bei Rot noch rutscht, fliegt.",
-     "Auf der Wackelbrücke lohnt es sich, später dran zu sein: Grün leuchtende Platten sind sicher.",
-     "Beim Keks langsam fahren und dem pinken Punkt folgen – Abweichen macht Risse."
+     "Beim Ampel-Lauf schon bei Gelb stehen bleiben.",
+     "Auf der Wackelbrücke die Sprünge der anderen merken.",
+     "Beim Seil nur im grünen Feld drücken.",
+     "Im Finale die Mitte halten und den Stern holen."
     ]
    },
-   "size": 229912,
-   "files": 12,
+   "size": 18860727,
+   "files": 64,
    "offline": true,
    "cloud": {
     "game": "challenge-show",
@@ -3129,6 +3131,44 @@
    "cloud": {
     "game": "funk-survivor",
     "prefix": "funksurvivor-"
+   },
+   "trailer": null
+  },
+  {
+   "id": "ideallinie",
+   "title": "IDEALLINIE – Straße, Rundstrecke, Neonhafen",
+   "desc": "Großes 3D-Rennspiel mit Karriere: 28 Autos, neun Rennstrecken und eine offene Nachtstadt mit Verkehr und Polizei. Über 50 Rennen in sechs Kapiteln, dazu Drift, Dragrennen, K. o., Verfolgungsjagden, Langstrecke mit Boxenstopp, 24 Lizenzprüfungen, Meisterschaften und Rivalen. Garage mit Tuning, Abstimmung, Lack, Folien und Felgen. Regen, Schnee, Tag und Nacht, Wiederholung, Fotomodus und geteilter Bildschirm für zwei. Touch, Neigen, Tastatur oder Controller.",
+   "icon": "🏎️",
+   "img": "ideallinie/card.jpg",
+   "bg": "linear-gradient(145deg,#0b0c0e,#4a1208 52%,#ff4b1f)",
+   "glow": "rgba(255,75,31,.55)",
+   "path": "ideallinie/",
+   "modes": {
+    "pad": true,
+    "multi": true
+   },
+   "multiplayer": true,
+   "guide": {
+    "anleitung": "IDEALLINIE ist ein 3D-Rennspiel mit Karriere. Du wählst ein erstes Auto, gewinnst Geld und Erfahrung und öffnest sechs Kapitel mit Rundkursen, Straßenrennen, Zeitfahren, Drift, Dragrennen, K.-o.-Rennen, Fluchten vor der Polizei, eigenen Polizeieinsätzen und Langstrecken mit Boxenstopp. In jedem Kapitel warten eine Meisterschaft und ein Rivale, der bei einer Niederlage sein Auto abgibt. In der Garage baust du Teile ein, stellst das Fahrwerk ab und gestaltest Lack, Folie, Felgen und Flügel. Der Neonhafen ist frei befahrbar, mit Blitzern, Driftzonen und 30 versteckten Falken. Jedes Rennen hat eine Obergrenze an Leistungspunkten (PP). Der Spielstand wird automatisch gespeichert.",
+    "steuerung": [
+     "Handy: links lenken (Knöpfe, Lenkrad oder Neigen, wählbar), rechts Gas, Bremse, Handbremse und Nitro.",
+     "PC: W/S oder Pfeile für Gas und Bremse, A/D oder Pfeile lenken, Leertaste Handbremse, linke Umschalttaste Nitro, C Kamera, R zurück auf die Strecke, Esc Pause.",
+     "Controller: RT Gas, LT Bremse, linker Stick lenkt, A Nitro, B Handbremse, RB/LB schalten, Y Kamera, Start Pause.",
+     "Zu zweit: zwei Controller, Controller und Tastatur oder eine Tastatur (WASD und Pfeile)."
+    ],
+    "tipps": [
+     "Bremse gerade und vor der Kurve, dann außen anfahren und innen am Scheitel vorbei.",
+     "Kauf zuerst bessere Reifen, sie helfen überall.",
+     "Bleib knapp unter der PP-Grenze des Rennens.",
+     "Die Lizenzprüfungen sind kurz und schenken dir ganze Autos."
+    ]
+   },
+   "size": 39860212,
+   "files": 129,
+   "offline": true,
+   "cloud": {
+    "game": "ideallinie",
+    "prefix": "ideallinie_"
    },
    "trailer": null
   }

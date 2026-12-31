@@ -57,7 +57,7 @@ let ok = 0, bad = 0; const chk = (c, m) => { if (c) { ok++; console.log('ok   ' 
     const sh0 = await p.evaluate(() => __zotik.S().shards); const rk = await talk(p, 'Schlüsselloch'); await skip(p);
     chk(rk === '' && await p.evaluate(() => { const Z = __zotik; return !!Z.MWX().st(Z.WLD.mw.id).done; }) && await p.evaluate(s => __zotik.S().shards >= s + 300, sh0), `${info.name}: Schlüsselloch versiegelt, Belohnung erhalten` + (rk ? ' (' + rk + ')' : ''));
     await p.evaluate(() => { const Z = __zotik, w = Z.WLD.mw; Z.pl.x = w.key[0]; Z.pl.z = w.key[1] + 9; Z.cam(0, .3, 13); Z.step(1 / 30, 10); }); await shot(p, 'mw-' + info.id + '-wahrzeichen'); await p.evaluate(() => { __zotik.noRender = true; });
-    const nt = await talk(p, 'Nautilux'); chk(nt === '' && await p.evaluate(() => { const m = document.getElementById('menu'); return !!m && !m.hidden && /trv/.test(m.innerHTML); }), `${info.name}: Nautilux öffnet die Reisekarte`);
+    await skip(p); const nt = await talk(p, 'Nautilux'); chk(nt === '' && await p.evaluate(() => { const m = document.getElementById('menu'); return !!m && !m.hidden && /trv/.test(m.innerHTML); }), `${info.name}: Nautilux öffnet die Reisekarte`);
     await p.evaluate(() => __zotik.toggleMenu && __zotik.toggleMenu(false)); await p.keyboard.press('Escape');
   }
   if (!only) chk(await p.evaluate(() => __zotik.S().fl.mwAll === 1 && !!(__zotik.S().inv || {}).w_maer), 'alle Siegel: Erzählerklinge erhalten');

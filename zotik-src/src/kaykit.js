@@ -138,7 +138,7 @@ export function createKayKit({ T, G, TOUCH }) {
       P.mixer = new T.AnimationMixer(c);
       const cl = Object.fromEntries(g.animations.filter(a => !a.name.includes('|')).map(a => [a.name, a])), used = new Set();
       for (const n in QCLIP) { let a = cl[QCLIP[n]]; if (!a) continue; if (used.has(a.name)) a = a.clone(); used.add(a.name); P.act[n] = P.mixer.clipAction(a); }
-      for (const n of ['Death_A', 'Hit_A', 'Spawn_Ground', 'Throw', 'Use_Item', 'Interact']) if (P.act[n]) { P.act[n].setLoop(T.LoopOnce, 1); P.act[n].clampWhenFinished = true; }
+      for (const n of ['Death_A', 'Hit_A', 'Spawn_Ground', 'Throw', 'Use_Item', 'Interact', 'Attack']) if (P.act[n]) { P.act[n].setLoop(T.LoopOnce, 1); P.act[n].clampWhenFinished = true; }
       P.mixer.addEventListener('finished', () => { P.once = null; play(P, P.want, .15); });
       P.ready = true; play(P, P.want, 0);
     }).catch(e => console.warn('Quaternius-Figur', id, e && e.message));
@@ -159,6 +159,7 @@ export function createKayKit({ T, G, TOUCH }) {
     if (P.down && n !== 'Death_A') return; if (!P.act[n] && P.ready) return; P.once = n; P.cur = ''; play(P, n, fade); }
 
   /* Gegner steuern: Zustand des Gegners → Bewegung, Ausholen per Arm-Schwung über der Animation */
+  const HIEB = .38;   // Sekunde im Schlag-Clip, in der die Klinge vorn ist
   function drive(P, e, spd) {
     if (!P.ready) { P.want = spd > .6 ? 'Running_A' : spd > .05 ? 'Walking_A' : 'Idle_A'; return; }
     if (e.dead) { if (P.cur !== 'Death_A') once(P, 'Death_A', .08); return; }
@@ -166,6 +167,10 @@ export function createKayKit({ T, G, TOUCH }) {
     const ht = e.hitT || -9; if (ht !== P.lastHit) { P.lastHit = ht; if (!P.once && Math.random() < .6) once(P, 'Hit_A'); }
     const a = e.st === 'wind' && e.atk ? e.atk : null;
     if (a && a.type === 'shot') { if (P.cur !== 'Throw' && a.t < .1) once(P, 'Throw'); P.swing = 0; }
+    else if (P.q) {   // Figuren auf dem Quaternius-Gerüst: Schlag-Bewegung, so gestreckt, dass der Hieb genau mit dem Treffer zusammenfällt
+      if (a && !(a.t >= P.atkT)) { once(P, 'Attack', .12); if (P.act.Attack) P.act.Attack.setEffectiveTimeScale(Math.min(2.2, HIEB / Math.max(.25, a.dur - a.t))); }
+      else if (!a && P.once === 'Attack') { P.act.Attack.setEffectiveTimeScale(1.5); if (spd > .6) P.once = null; }   // nach dem Treffer zügig ausschwingen, beim Loslaufen sofort
+      P.atkT = a ? a.t : NaN; }
     else P.swing = a ? Math.min(1, a.t / Math.max(.2, a.dur)) : Math.max(0, P.swing - .12);
     P.speed = 1;
     loop(P, spd > .6 ? 'Running_A' : spd > .05 ? 'Walking_A' : 'Idle_A');
@@ -209,7 +214,7 @@ export function createKayKit({ T, G, TOUCH }) {
   /** q.h: Zielhöhe statt Faktor (aus der Ruhegröße des Teils) */
   const PH = {};
   /* in Raster-Zellen (40 m): was außerhalb des Bildes liegt, wird nicht gezeichnet */
-  function place(par, list, f) {
+  function place(par, list, f, mat) {   // mat: eigene Oberfläche für alle Teile
     if (!list.length) return;
     props(f).then(m => {
       const all = {}, by = {}, kOf = {}; for (const q of list) if (m[q.k]) (all[q.k] = all[q.k] || []).push(q);
@@ -221,7 +226,7 @@ export function createKayKit({ T, G, TOUCH }) {
         if (PH[k] === undefined) { const b = new T.Box3().setFromObject(src); PH[k] = Math.max(.05, b.max.y - b.min.y); }
         src.traverse(o => { if (!o.isMesh) return;
           const loc = new T.Matrix4().multiplyMatrices(inv, o.matrixWorld);
-          let mt = o.material; if (f === 'sf' && by[c].some(q => q.tint) && !Array.isArray(mt)) mt = mt.userData.tm || (mt.userData.tm = Object.assign(mt.clone(), { userData: {}, onBeforeCompile: mt.onBeforeCompile, customProgramCacheKey: mt.customProgramCacheKey }));   /* gefärbte Instanzen brauchen ein eigenes Material */
+          let mt = mat || o.material; if (f === 'sf' && by[c].some(q => q.tint) && !Array.isArray(mt)) mt = mt.userData.tm || (mt.userData.tm = Object.assign(mt.clone(), { userData: {}, onBeforeCompile: mt.onBeforeCompile, customProgramCacheKey: mt.customProgramCacheKey }));   /* gefärbte Instanzen brauchen ein eigenes Material */
           const im = new T.InstancedMesh(c === k ? o.geometry : cellGeo(o.geometry), mt, by[c].length); im.castShadow = !TOUCH; im.receiveShadow = true;
           by[c].forEach((q, i) => { (q._h || (q._h = [])).push([im, i]); ob.position.set(q.x, q.y || 0, q.z); ob.rotation.set(0, q.ry || 0, 0); ob.scale.setScalar(q.h ? q.h / PH[k] * (q.s || 1) : q.s || 1); ob.updateMatrix(); M4.multiplyMatrices(ob.matrix, loc); im.setMatrixAt(i, M4); });
           if (by[c].some(q => q.tint)) { const cc = new T.Color(); by[c].forEach((q, i) => im.setColorAt(i, cc.set(q.tint || 0xffffff))); im.instanceColor.needsUpdate = true; }

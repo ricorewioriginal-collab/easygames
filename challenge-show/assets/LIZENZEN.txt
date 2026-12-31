@@ -1,0 +1,5 @@
+KRONENSTURM – Herkunft der Dateien
+models.bin, audio/, ui/, shots/: eigens für dieses Spiel erzeugt (Quellen: challenge-show-src/).
+tex/: Poly Haven (https://polyhaven.com), Lizenz CC0 1.0.
+fonts/: Lilita One und Fredoka, SIL Open Font License 1.1 (siehe fonts/LICENSE-*.txt).
+js/game.js enthält three.js, postprocessing, meshoptimizer (MIT/Zlib) und n8ao (CC0).
