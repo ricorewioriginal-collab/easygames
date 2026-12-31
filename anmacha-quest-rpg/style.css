@@ -177,3 +177,5 @@ html.mk:not(.hoch) #kompass{right:calc(160px + var(--sr))!important;top:calc(14p
 .touch.hoch #kampf.echt .kh .lpz{font-size:.7em}
 .touch.hoch #kampf.echt .kh b{padding-right:3.2em}
 .touch.hoch .rtm{width:92vw;max-width:92vw}
+/* Tauchfahrt */
+.tauch #vig{background:radial-gradient(ellipse at center,rgba(20,120,160,.10) 40%,rgba(2,24,50,.62)),linear-gradient(rgba(90,210,230,.16),rgba(4,40,80,.22))}.tb.tool small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font-size:12px;white-space:nowrap;text-shadow:0 1px 3px #000}
