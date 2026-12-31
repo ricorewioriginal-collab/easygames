@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "c33730ccdae5",
- "generated": "2026-12-31T19:18:05+00:00",
+ "version": "24e2d4816dca",
+ "generated": "2026-12-31T19:18:23+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -899,8 +899,8 @@
   },
   {
    "p": "FunkhausReality/leben.js",
-   "s": 27410,
-   "h": "57ed3de0e919606cc45a70ddc48ca0bc5bd9a9306ca898f8dbd448c26508b35b"
+   "s": 27539,
+   "h": "60ac10a378b6a2dca7f441f68075c5e98c380cd00b6d75340946b17730c23998"
   },
   {
    "p": "FunkhausReality/logo.png",
@@ -44935,7 +44935,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244868,
-   "h": "cdcc3ebd028c53c10dbdd61f400ad5826c3307e24acd1a07f122eb358f76f770"
+   "h": "85b204f47ab2495d36e752fc7df101a285c46053f684fac5fc69f1abf9e96376"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

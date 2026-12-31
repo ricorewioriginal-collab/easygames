@@ -34,7 +34,7 @@ export const LEBEN = {
     return O;
   },
   /** Blick auf die ganze Runde */
-  totale(b, o) { const O = o || ORT[b]; if (O.sitz === 'tisch') this.shot = { x: -11.6, y: 1.95, z: 4.2, tx: -9.2, ty: 0.9, tz: 0.9, fov: 56 }; else if (O.sitz === 'sofa') this.shot = { x: -2, y: 1.9, z: 4.3, tx: -2, ty: 0.8, tz: -0.8, fov: 56 }; else if (O.sitz) this.shot = { x: O.x + 0.9, y: 1.85, z: O.z + 3.4, tx: O.x, ty: 0.85, tz: O.z - 0.2, fov: 58 }; else this.shot = { x: O.x - 0.2, y: 1.95, z: -2.55, tx: O.x, ty: 1.02, tz: O.z + 0.2, fov: 60 }; },
+  totale(b, o) { const O = o || ORT[b]; if (O.sitz === 'tisch') this.shot = { x: -11.6, y: 1.95, z: 4.2, tx: -9.2, ty: 0.9, tz: 0.9, fov: 56 }; else if (O.sitz === 'sofa') this.shot = { x: -2, y: 1.9, z: 4.3, tx: -2, ty: 0.8, tz: -0.8, fov: 56 }; else if (O.sitz) this.shot = { x: O.x + 0.9, y: 1.85, z: O.z + 3.4, tx: O.x, ty: 0.85, tz: O.z - 0.2, fov: 58 }; else if (b) this.shot = { x: 16.1, y: 2.25, z: -1.5, tx: O.x + 0.1, ty: 0.95, tz: O.z, fov: 58 }; /* an der Feuertonne vorbei */ else this.shot = { x: O.x - 0.2, y: 1.95, z: -2.55, tx: O.x, ty: 1.02, tz: O.z + 0.2, fov: 60 }; },
   /** Großaufnahme schräg von vorn, mit freier Sicht */
   gross(i, d = 1.55) { const c = this.C[i], sitz = /^(sit|hinsetzen)$/.test(c.a) || c.spot; let w = c.r + 0.3; for (const o of [0.3, -0.3, 0.7, -0.7, 0]) { const x = c.x + Math.sin(c.r + o) * d, z = c.z + Math.cos(c.r + o) * d; if (!blocked(x, z, this.zaun, 0.1) && !this.C.some(q => q !== c && q.v && hyp(q.x - x, q.z - z) < 0.5)) { w = c.r + o; break; } } this.shot = { x: c.x + Math.sin(w) * d, y: sitz ? 1.25 : 1.52, z: c.z + Math.cos(w) * d, tx: c.x, ty: sitz ? 1.08 : 1.36, tz: c.z, fov: 42 }; },
   /** gesprochene Zeile für alle, wartet bis sie zu Ende ist */
