@@ -19,6 +19,7 @@ Spiel-ID und Speicherschlüssel (`easygames.mimori.v1`) sind geblieben, alte Spi
 | `js/game.js`, `js/apps.js`, `js/ui.js` | Spielkern, PfotenPhone, Bedienung |
 | `js/mini.js` | zwölf Minispiele in einem gemeinsamen Rahmen |
 | `js/memory.js` | Gedächtnis im Spiel: Begrüßung, Fragen, Erinnerungen, Tricks üben, eigene Wörter (Aufnahmen in IndexedDB, nur auf dem Gerät) |
+| `js/quatsch.js` | Quatschkiste (Effekte aus `js/live.js` im normalen Spiel), Plappi-Besuche, Rache auf dem Bildschirm |
 | `js/walk.js` | Spaziergang: vier Wege, Begegnungen (`EV`), echte Schritte über den Bewegungssensor |
 | `js/live.js`, `tiktok.js` | TikTok-LIVE-Modus und Schnittstelle zu `../stream-tiktok.js` |
 

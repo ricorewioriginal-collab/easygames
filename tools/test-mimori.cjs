@@ -75,7 +75,7 @@ assert.equal(M.load({version:1,name:'Alt',born:epoch,updated:epoch,color:2,hunge
 const alt=M.load({version:1,name:'Mimi',born:epoch-9*M.DAY,updated:epoch,hunger:70,joy:70,energy:70,clean:70,health:80,xp:200,coins:77,accessory:4,color:2,species:2,owns:{accessory:[0,4],theme:[0]},inventory:{berry:2,soap:1},records:{catch:120,memory:80}},epoch+1);
 assert.equal(alt.hatched,true,'alter Spielstand darf nicht wieder als Ei beginnen');assert.equal(alt.coins,77);assert.equal(alt.records.catch,120);assert.equal(alt.records.memory,80);
 assert.deepEqual(alt.outfit,{face:4},'altes Accessoire fehlt im Kleiderschrank');assert.equal(M.fresh(epoch).hatched,false);
-assert.equal(M.games.length,12);assert.equal(Object.keys(M.foods).length,25);assert.equal(Object.keys(M.brews).length,15);assert.equal(M.stickers.length,43);assert.equal(M.prices.accessory.length,32);
+assert.equal(M.games.length,12);assert.equal(Object.keys(M.foods).length,25);assert.equal(Object.keys(M.brews).length,15);assert.equal(M.stickers.length,46);assert.equal(M.prices.accessory.length,32);
 const rund=p=>M.load(JSON.parse(JSON.stringify(p)),p.updated);
 let r=M.buyFood({...M.fresh(epoch),coins:50},'pizza',1);assert(r.ok);assert.equal(r.pet.food.pizza,1);assert.equal(r.pet.coins,38);
 r=M.eat({...r.pet,hunger:30},'pizza',epoch);assert(r.ok&&r.pet.hunger===68&&!r.pet.food.pizza);assert.equal(M.eat({...r.pet,hunger:30},'pizza',epoch).ok,false);

@@ -109,7 +109,7 @@
     "Oben rechts öffnest du das PfotenPhone. Ein roter Punkt zeigt, dass Tagesgeschenk, Glücksrad oder eine fertige Aufgabe wartet."
    ],
    "list": [
-    "Anrufen, Kamera, Gassi, Gedächtnis, Tricks, Fundkiste, Spiele, Aufgaben, Sticker, Glücksrad",
+    "Anrufen, Kamera, Gassi, Gedächtnis, Tricks, Quatsch, Fundkiste, Spiele, Aufgaben, Sticker, Glücksrad",
     "Laden, Anziehen, Zuhause, Familie, Garten, Radio",
     "Retro-Ei: dein Mimori als Pixeltier mit drei Knöpfen, wie früher",
     "TikTok LIVE und Einstellungen"
@@ -148,6 +148,15 @@
     "Leckerreihe: Tausche Leckereien und bring drei gleiche in eine Reihe. Wischen oder zwei Felder nacheinander wählen.",
     "Plapper-Echo: Dein Mimori macht Geräusche vor. Mach sie in der gleichen Reihenfolge nach. Felder antippen oder Pfeiltasten.",
     "Beat-Party: Triff die Noten, wenn sie im Ring sind. Spuren antippen oder Pfeiltasten."
+   ]
+  },
+  {
+   "t": "Quatschkiste und Plappis",
+   "p": [
+    "Mit „Quatsch“ in der unteren Leiste oder im PfotenPhone öffnest du die Quatschkiste. Darin stecken 21 Streiche und Effekte, die es sonst nur im TikTok-LIVE-Modus gibt: Tortenwurf, Riesig, Winzig, Schwerelos, Riesenkopf, Drei Klone, Disco, Schneebälle, Mega-Show und mehr.",
+    "Freche Streiche füllen den Frechheitsbalken. Ist er voll, rächt sich dein Mimori: Dann landen Torte, Wasser oder eine Stinkewolke auf deinem Bildschirm. Der Herzregen beruhigt es, und mit der Zeit sinkt der Balken von allein.",
+    "Ab und zu ziehen für etwa eine Minute kleine Plappis ein. Jeder hat seinen eigenen Lieblingsblödsinn. Tippe jeden an, dann kichert er und lässt zwei Sterne fallen. Beim Abschied gibt es ein kleines Geschenk. Bei einer neuen Stufe feiern sie mit.",
+    "Du kannst die Plappis auch in der Quatschkiste rufen oder ihre Besuche in den Einstellungen ausschalten."
    ]
   },
   {
@@ -332,7 +341,12 @@
     "Besuche 6 Räume (20 Sterne)",
     "Koste 3 verschiedene Speisen (25 Sterne)",
     "Kuschle 5-mal (20 Sterne)",
-    "Schieße 5 Tore im Garten (25 Sterne)"
+    "Schieße 5 Tore im Garten (25 Sterne)",
+    "Geh mit deinem Mimori spazieren (25 Sterne)",
+    "Finde 3 Dinge beim Spazieren (25 Sterne)",
+    "Erfülle deinem Mimori einen Wunsch (20 Sterne)",
+    "Übe 5-mal einen Trick (20 Sterne)",
+    "Mach 3-mal Quatsch aus der Quatschkiste (20 Sterne)"
    ]
   },
   {
@@ -347,7 +361,7 @@
    ]
   },
   {
-   "t": "Alle 43 Sticker",
+   "t": "Alle 46 Sticker",
    "list": [
     "Geschlüpft: Dein Mimori ist da",
     "Vielfraß: 50-mal gefüttert",
@@ -391,7 +405,10 @@
     "Beliebte Pfote: 8 Mimoris unterwegs kennengelernt",
     "Zirkusreif: Ein Mimori kann alle 8 Tricks",
     "Kennt dich auswendig: Dein Mimori weiß alles über dich",
-    "Gedankenleser: 25 Wünsche erfüllt"
+    "Gedankenleser: 25 Wünsche erfüllt",
+    "Quatschkopf: 60-mal Quatsch gemacht",
+    "Volltreffer: 5-mal die Rache deines Mimoris abbekommen",
+    "Plappi-Kumpel: 30 Plappis durchgekitzelt"
    ]
   },
   {

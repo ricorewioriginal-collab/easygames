@@ -17,7 +17,7 @@ const questions={
 };
 // Wesenszüge entstehen allein durch den Umgang: Zeichen, Name, Beschreibung, wie viel dafür nötig ist
 const traits={cuddle:['💗','Verschmust','Braucht viel Nähe und schnurrt ständig',30],play:['🤸','Verspielt','Hüpft, tanzt und will immer noch eine Runde',45],feed:['🍔','Verfressen','Denkt morgens, mittags und nachts an Essen',40],wash:['🫧','Reinlich','Duftet und schüttelt jeden Krümel ab',12],walk:['🧭','Abenteuerlustig','Kennt jeden Weg und will raus',10],talk:['🗨️','Plapperig','Redet gern und merkt sich jedes Wort',25],trick:['🎓','Schlau','Lernt schnell und zeigt gern, was es kann',35]};
-const from={petted:['cuddle',1],tickled:['play',.35],games:['play',1.5],danced:['play',1],fed:['feed',1],washed:['wash',1],echoed:['talk',1],calls:['talk',1.5],told:['talk',1.5],walks:['walk',1.5],found:['walk',.3],trained:['trick',1]};
+const from={petted:['cuddle',1],tickled:['play',.35],games:['play',1.5],danced:['play',1],fed:['feed',1],washed:['wash',1],echoed:['talk',1],calls:['talk',1.5],told:['talk',1.5],walks:['walk',1.5],found:['walk',.3],trained:['trick',1],pranks:['play',.5],plappis:['play',.3]};
 // Tricks: Zeichen, Kommando, Bewegung, Dauer
 const tricks={sitz:['🪑','Sitz!','sit',1.8],pfote:['🐾','Pfote geben','wave',1.6],dreh:['🌀','Dreh dich','spin',1.3],hopp:['🦘','Hopp!','jump',1.2],kuss:['😘','Küsschen','love',1.6],tot:['😵','Toter Mimori','faint',2.6],tanz:['🪩','Discotanz','dance2',2.8],flug:['🛫','Abheben','fly',2.6]};
 // Wünsche: Zähler, der sich ändern muss, Zeichen, Text, passendes Wesen
