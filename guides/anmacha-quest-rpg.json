@@ -60,7 +60,7 @@
   {
    "t": "Echtzeitkampf",
    "p": [
-    "Unter Einstellungen › Kampfart schaltest du vom Rundenkampf auf Echtzeit um. Gleiche Gegner, gleiche Werte, aber du läufst frei durch die Arena und kämpfst selbst. Deine Mitstreiter kämpfen eigenständig mit."
+    "Unter Einstellungen › Kampfart schaltest du vom Rundenkampf auf Echtzeit um. Gleiche Gegner, gleiche Werte, aber gekämpft wird direkt dort, wo du einem Monster begegnest, im Dungeon oder auf der Weltkarte, ohne Wechsel in eine Arena. Bosse und Seekämpfe finden auf ihrer eigenen Bühne statt. Du kämpfst selbst, deine Mitstreiter unterstützen dich mit schwächeren Hieben, Heilung und Zaubern."
    ],
    "list": [
     "Laufen: Stick, WASD/Pfeiltasten oder links auf dem Bildschirm wischen.",

@@ -4,7 +4,7 @@ const { chromium, ARGS, open, skip, opt, shot } = require('./lib.cjs');
 const BILD = process.argv[2] === 'bild';
 (async () => { const b = await chromium.launch({ args: ARGS }); const p = await open(b, { render: BILD, ctx: { viewport: { width: 960, height: 540 } } }); const res = [], w = ms => p.waitForTimeout(ms);
   const ok = (n, c, i) => { res.push(!!c); console.log(`${c ? 'ok  ' : 'FEHL'} ${n}${i ? ' · ' + i : ''}`); };
-  await p.evaluate(() => { const Z = __zotik; Z.startDbg(); const S = Z.S(); S.stage = 8; S.lvl = 14; S.party = ['lyra']; Z.setCombat('turn'); localStorage.setItem('zotik.takt', 'leicht'); localStorage.setItem('zotik.tk1', '1'); });
+  await p.evaluate(() => { const Z = __zotik; Z.startDbg(); const S = Z.S(); S.stage = 8; S.lvl = 4; S.party = ['lyra']; Z.setCombat('turn'); localStorage.setItem('zotik.takt', 'leicht'); localStorage.setItem('zotik.tk1', '1'); });
   await p.evaluate(() => __zotik.switchWorld(15)); await w(1200); await skip(p);
   await p.evaluate(() => { const Z = __zotik, r = Z.W.roam[0]; Z.pl.x = r.x + .8; Z.pl.z = r.z + .8; Z.pl.y = Z.W.h(Z.pl.x, Z.pl.z); Z.step(1 / 30, 3); });
   await w(2800);
@@ -19,7 +19,7 @@ const BILD = process.argv[2] === 'bild';
     if (st.ring) { /* Ring offen: im richtigen Moment drücken */
       for (let k = 0; k < 200; k++) { const s = await p.evaluate(() => { const o = document.querySelector('#rbh .rb-tk:not(.q0):not(.q1):not(.q2) i.o'); return o ? parseFloat((o.style.transform.match(/scale\(([\d.]+)\)/) || [0, 9])[1]) : -1; }); if (s < 0) break; if (s < 1.18) { await p.keyboard.press('Space'); break; } await p.waitForTimeout(8); }
       await w(250); const r = await p.evaluate(() => { const e = [...document.querySelectorAll('#rbh .rb-tk')].pop(); return e ? e.className + '|' + e.textContent : ''; }); qs.push(r); if (/def/.test(r)) got.def++; else got.hit++; if (BILD && qs.length === 1) await shot(p, 'takt-ring'); continue; }
-    if (await p.evaluate(() => !document.getElementById('dlg').hidden)) { await skip(p); const m = await p.evaluate(() => [...document.querySelectorAll('#dOpts button')].map(q => q.textContent)); if (m.some(t => /Angriff/.test(t))) { if (BILD && !got.shot) { got.shot = 1; await shot(p, 'takt-menue'); } await opt(p, 'Angriff'); await skip(p); const t2 = await p.evaluate(() => [...document.querySelectorAll('#dOpts button')].map(q => q.textContent)); if (t2.length && !t2.some(t => /Angriff/.test(t))) await p.evaluate(() => document.querySelector('#dOpts button').click()); } continue; }
+    if (await p.evaluate(() => !document.getElementById('dlg').hidden)) { await skip(p); const m = await p.evaluate(() => [...document.querySelectorAll('#dOpts button')].map(q => q.textContent)); if (m.some(t => /Angriff/.test(t))) { if (BILD && !got.shot) { got.shot = 1; await shot(p, 'takt-menue'); } if (qs.length >= 1 && !got.def && m.some(t => /Abwehr/.test(t))) { await opt(p, 'Abwehr'); await w(1500); continue; } await opt(p, 'Angriff'); await skip(p); const t2 = await p.evaluate(() => [...document.querySelectorAll('#dOpts button')].map(q => q.textContent)); if (t2.length && !t2.some(t => /Angriff/.test(t))) await p.evaluate(() => document.querySelector('#dOpts button').click()); } continue; }
     await w(150); }
   console.log(qs.join('\n'));
   ok('Takt-Ring beim Angriff getroffen (gut/perfekt)', qs.some(r => !/def/.test(r) && /q[12]/.test(r)), qs.length + ' Ringe');
