@@ -1,0 +1,11 @@
+// Spielstand: lokal, mit Prüfung und Sicherheitskopie
+import { newCar, SETUP0 } from './tuning.js'; import { CARS } from './data.js'; import { level, xpFuer } from './career.js';
+const KEY = 'ideallinie_save', KEY2 = 'idl-sicherung', KG = 'idl-geister';
+export const NEU = () => ({ v: 1, geld: 12000, xp: 0, autos: [], akt: 0, ev: {}, riv: {}, mst: {}, liz: {}, lizP: {}, tr: {}, st: { rennen: 0, siege: 0, km: 0, drift: 0, driftB: 0, vmax: 0, flucht: 0, zeit: 0, teile: 0, knapp: 0, tage: [], box: 0, gold: 0 }, best: {}, blitz: {}, chips: [], kauf: [],  nr: 1, o: { q: 'auto', fps: 60, master: .9, musik: .55, sfx: .9, hilfe: 1, line: 1, auto: 1, tcs: 1, abs: 1, esp: 1, lenk: 1, dmg: 1, einheit: 'kmh', cam: 0, touch: 'knopf', gyro: 1, vib: 1, blur: 1, hud: 1, gegner: 1, tut: 0, gasauto: 0 } });
+export const save = { d: NEU(), ghost: {}, ro: false,
+  load() { try { this.ghost = JSON.parse(localStorage.getItem(KG) || '{}') || {}; } catch (e) { this.ghost = {}; } for (const k of [KEY, KEY2]) { try { const j = JSON.parse(localStorage.getItem(k) || 'null'); if (j && j.v === 1 && Array.isArray(j.autos)) { const n = NEU(); this.d = { ...n, ...j, st: { ...n.st, ...j.st }, o: { ...n.o, ...j.o } }; this.d.autos = j.autos.filter(a => a && CARS[a.id]).map(a => { const b = newCar(a.id); return { ...b, ...a, setup: { ...SETUP0, ...a.setup }, paint: { ...b.paint, ...a.paint }, teile: { ...a.teile } }; }); if (this.d.akt >= this.d.autos.length) this.d.akt = 0; for (const q of ['geld', 'xp']) if (!Number.isFinite(this.d[q])) this.d[q] = 0; return true; } } catch (e) { /* naechste Kopie */ } } this.d = NEU(); return false; },
+  write() { try { const s = JSON.stringify(this.d), old = localStorage.getItem(KEY); if (old && old !== s) localStorage.setItem(KEY2, old); localStorage.setItem(KEY, s); } catch (e) { try { localStorage.removeItem(KEY2); localStorage.setItem(KEY, JSON.stringify(this.d)); } catch (e2) { this.ro = true; } } },
+  ghosts() { try { localStorage.setItem(KG, JSON.stringify(this.ghost)); } catch (e) { this.ghost = {}; } },
+  reset() { this.ghost = {}; this.ghosts(); this.d = NEU(); try { localStorage.removeItem(KEY2); } catch (e) { /* egal */ } this.write(); },
+  get car() { return this.d.autos[this.d.akt]; }, get lv() { return level(this.d.xp); }, next() { const l = this.lv; return [this.d.xp - xpFuer(l), xpFuer(l + 1) - xpFuer(l)]; }
+};

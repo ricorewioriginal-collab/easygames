@@ -143,3 +143,18 @@ kbd.t-ok:before{content:'Enter'}kbd.t-tool:before{content:'F'}kbd.t-lr:before{co
 html.mk:not(.hoch) #kompass{right:calc(160px + var(--sr))!important;top:calc(14px + var(--st))!important}html.mk:not(.hoch) #schl{right:calc(160px + var(--sr))}html.mk:not(.hoch) #kompass.an~#schl{top:calc(56px + var(--st))}
 .starren{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;background:radial-gradient(circle,#2a8fb4,#08202e);color:#fff;font:700 1.3em Fira,sans-serif;text-align:center;touch-action:none}.starren p{max-width:86vw;min-height:2.6em;margin:0}.starren::after{content:"";position:absolute;left:0;bottom:0;height:8px;width:calc(var(--q,0)*100%);background:#ffd04a}
 .kuno{position:relative;width:min(46vw,46vh);aspect-ratio:1.15;border-radius:50% 50% 46% 46%;background:linear-gradient(#ffb05a,#f0702a);box-shadow:inset 0 -18px 30px rgba(120,30,0,.45)}.kuno i{position:absolute;top:16%;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#101018 0 34%,#fff 36%)}.kuno i:first-child{left:9%}.kuno i:nth-child(2){right:9%}.kuno b{position:absolute;left:40%;bottom:14%;width:20%;aspect-ratio:1.2;border-radius:50%;border:6px solid #b8481a;background:#5a1a0a;animation:kunoB 1.6s infinite}.starren.irre .kuno{animation:kunoI .09s infinite alternate}@keyframes kunoB{50%{transform:scale(.6,1.2)}}@keyframes kunoI{to{transform:translate(2px,-2px) rotate(.6deg)}}
+/* Echtzeitkampf */
+#kampf.echt .folge{display:none}
+.touch.kampf.echt-lauf #touch{display:block!important}
+.echt-lauf #touch .tb{display:none!important}
+#touch .rtk{display:none}
+.echt-lauf #touch .rtk{display:block}
+.rtk button{position:fixed;border-radius:50%;border:2px solid rgba(255,240,210,.55);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(20,24,40,.72));color:#fff6e0;font:700 12px/1 system-ui,sans-serif;backdrop-filter:blur(4px);touch-action:none;box-shadow:0 4px 16px rgba(0,0,0,.4);pointer-events:auto}
+.rtk button b{pointer-events:none;text-shadow:0 1px 3px #000}
+.rtk button.on{transform:scale(.9);background:radial-gradient(circle,rgba(255,220,140,.6),rgba(40,30,20,.8))}
+.rtk .hau{right:calc(22px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));width:92px;height:92px;font-size:14px;border-color:#ffcf6a}
+.rtk .roll{right:calc(124px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:66px;height:66px;border-color:#8ad8ff}
+.rtk .bef{right:calc(30px + env(safe-area-inset-right));bottom:calc(128px + env(safe-area-inset-bottom));width:66px;height:66px;border-color:#d0a8ff}
+.rtk .zw{right:calc(108px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:11px}
+.touch #kampf.echt .trupp{right:auto;left:calc(10px + var(--sl));top:calc(8px + env(safe-area-inset-top));bottom:auto;width:min(210px,27vw)}
+.touch.hoch #kampf.echt .trupp{left:calc(8px + var(--sl));right:calc(8px + var(--sr));width:auto;top:auto;bottom:calc(230px + var(--sb))}

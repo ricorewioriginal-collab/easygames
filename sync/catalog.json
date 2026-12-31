@@ -699,7 +699,7 @@
      "Heiltränke gibt es im Laden gegen Rissplitter."
     ]
    },
-   "size": 139738699,
+   "size": 139767941,
    "files": 1060,
    "offline": true,
    "cloud": {
@@ -1037,8 +1037,8 @@
      "Alle zehn Erinnerungssplitter führen zum wahren Ende."
     ]
    },
-   "size": 86070121,
-   "files": 1164,
+   "size": 86095722,
+   "files": 1165,
    "offline": true,
    "cloud": {
     "game": "quest-rpg",
@@ -3130,6 +3130,44 @@
    "cloud": {
     "game": "funk-survivor",
     "prefix": "funksurvivor-"
+   },
+   "trailer": null
+  },
+  {
+   "id": "ideallinie",
+   "title": "IDEALLINIE – Straße, Rundstrecke, Neonhafen",
+   "desc": "Großes 3D-Rennspiel mit Karriere: 28 Autos, neun Rennstrecken und eine offene Nachtstadt mit Verkehr und Polizei. Über 50 Rennen in sechs Kapiteln, dazu Drift, Dragrennen, K. o., Verfolgungsjagden, Langstrecke mit Boxenstopp, 24 Lizenzprüfungen, Meisterschaften und Rivalen. Garage mit Tuning, Abstimmung, Lack, Folien und Felgen. Regen, Schnee, Tag und Nacht, Wiederholung, Fotomodus und geteilter Bildschirm für zwei. Touch, Neigen, Tastatur oder Controller.",
+   "icon": "🏎️",
+   "img": "ideallinie/card.jpg",
+   "bg": "linear-gradient(145deg,#0b0c0e,#4a1208 52%,#ff4b1f)",
+   "glow": "rgba(255,75,31,.55)",
+   "path": "ideallinie/",
+   "modes": {
+    "pad": true,
+    "multi": true
+   },
+   "multiplayer": true,
+   "guide": {
+    "anleitung": "IDEALLINIE ist ein 3D-Rennspiel mit Karriere. Du wählst ein erstes Auto, gewinnst Geld und Erfahrung und öffnest sechs Kapitel mit Rundkursen, Straßenrennen, Zeitfahren, Drift, Dragrennen, K.-o.-Rennen, Fluchten vor der Polizei, eigenen Polizeieinsätzen und Langstrecken mit Boxenstopp. In jedem Kapitel warten eine Meisterschaft und ein Rivale, der bei einer Niederlage sein Auto abgibt. In der Garage baust du Teile ein, stellst das Fahrwerk ab und gestaltest Lack, Folie, Felgen und Flügel. Der Neonhafen ist frei befahrbar, mit Blitzern, Driftzonen und 30 versteckten Falken. Jedes Rennen hat eine Obergrenze an Leistungspunkten (PP). Der Spielstand wird automatisch gespeichert.",
+    "steuerung": [
+     "Handy: links lenken (Knöpfe, Lenkrad oder Neigen, wählbar), rechts Gas, Bremse, Handbremse und Nitro.",
+     "PC: W/S oder Pfeile für Gas und Bremse, A/D oder Pfeile lenken, Leertaste Handbremse, linke Umschalttaste Nitro, C Kamera, R zurück auf die Strecke, Esc Pause.",
+     "Controller: RT Gas, LT Bremse, linker Stick lenkt, A Nitro, B Handbremse, RB/LB schalten, Y Kamera, Start Pause.",
+     "Zu zweit: zwei Controller, Controller und Tastatur oder eine Tastatur (WASD und Pfeile)."
+    ],
+    "tipps": [
+     "Bremse gerade und vor der Kurve, dann außen anfahren und innen am Scheitel vorbei.",
+     "Kauf zuerst bessere Reifen, sie helfen überall.",
+     "Bleib knapp unter der PP-Grenze des Rennens.",
+     "Die Lizenzprüfungen sind kurz und schenken dir ganze Autos."
+    ]
+   },
+   "size": 39860212,
+   "files": 129,
+   "offline": true,
+   "cloud": {
+    "game": "ideallinie",
+    "prefix": "ideallinie_"
    },
    "trailer": null
   }

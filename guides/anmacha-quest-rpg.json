@@ -58,6 +58,20 @@
    ]
   },
   {
+   "t": "Echtzeitkampf",
+   "p": [
+    "Unter Einstellungen › Kampfart schaltest du vom Rundenkampf auf Echtzeit um. Gleiche Gegner, gleiche Werte, aber du läufst frei durch die Arena und kämpfst selbst. Deine Mitstreiter kämpfen eigenständig mit."
+   ],
+   "list": [
+    "Laufen: Stick, WASD/Pfeiltasten oder links auf dem Bildschirm wischen.",
+    "Angriff (A, Leertaste, Knopf Angriff): bis zu vier Hiebe als Kombo, der vierte trifft am härtesten. Bogen und Stab schießen aus der Ferne.",
+    "Rolle (B, X, Knopf Rolle): kurz unverwundbar. Rollst du genau beim Einschlag, wird die Zeit langsam und du bekommst IP.",
+    "Ziel (X am Controller, F, Q/E, Knopf Ziel): wechselt den fixierten Gegner, die Kamera blickt zu ihm.",
+    "Befehle (Y, M, Knopf Befehle): Taktikpause. Die Zeit steht, du wählst Magie, IP-Künste, Gegenstände oder Flucht wie im Rundenkampf.",
+    "Rote Kreise am Boden zeigen, wo gleich ein Angriff einschlägt. Raus aus dem Kreis oder rollen!"
+   ]
+  },
+  {
    "t": "Stufen, Talente und Meisterstufen",
    "p": [
     "Die Stufe jedes Helden steht oben links am Bild, im Kampf neben dem Namen und im Menü. Der Balken darunter zeigt, wie viel bis zur nächsten Stufe fehlt. Über Gegnern steht ihre Stufe: grau ist leicht, weiß passend, gelb stark, rot gefährlich.",
