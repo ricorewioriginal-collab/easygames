@@ -54,6 +54,11 @@ BI.BUCH = {
       ['h', 'Mitmach-Stationen und Funkelsterne'],
       ['ul', ['Leuchtende Kreise am Boden sind Mitmach-Stationen: Klavier, Zauberkristall, Knöpfe, Laternen, Kochen, Suppe, Tränke mischen, Schmieden, Kanone, Klötze stapeln, Malen, Weben und Rechnen. Jede Station hat drei Stufen (+1, +2 und +3 ⭐).', '✨ Funkelsterne sind in jedem Gebäude versteckt: drei in Häusern, fünf in Schlössern, verteilt auf alle Etagen.', '🏅 Alle Funkelsterne, die Truhe und eine Station: Das Gebäude ist gemeistert (+4 ⭐, Schloss +8 ⭐). Sticker für 10 Stationen und 10 gemeisterte Gebäude.', 'Setz dich auf Sofas und Throne, leg dich ins Bett, spül das Klo, füttere die Kuh: Fast jedes Möbelstück macht etwas.', 'Auch die offenen Häuser der Hauptinsel und der Stadt, Krankenhaus, Polizei, Feuerwehr, Schule, Kino, Läden und Bahnhöfe sind voll eingerichtet.']]
     ] },
+    { id: 'gebiete', icon: '🏔️', title: 'Neue Gebiete hinter den Welten', body: [
+      ['p', 'Hinter 19 Welten führt eine Holzbrücke in ein neues Gebiet mit einem Berg, einem Wahrzeichen auf dem Gipfel und einer eigenen Fahrt. Du findest sie im 🧭 Wohin? unter „Orte“.'],
+      ['ul', ['🔭 Gipfel: Folge dem Weg nach oben. Am Gipfel gibt es „Aussicht genießen“ (+2 ⭐ beim ersten Mal).', '🛝 Fahrt: Vom Gipfel geht es mit der Rutsche oder Seilbahn hinunter. Im Achterbahn-Berg wartet ein Bahnhof, am Skyline-Ufer auch ein Riesenrad.', '💎 Fundstücke: In jedem Gebiet schweben acht Sammelstücke. Einfach berühren (+1 ⭐, das letzte +5 ⭐).', '🍄 Sprungpolster schleudern dich hoch in die Luft.', '🏅 Gipfel, Fahrt und alle acht Fundstücke geschafft: Das Gebiet ist gemeistert (+5 ⭐).', 'Im Story-Modus öffnet sich ein Gebiet zusammen mit seiner Welt.']],
+      ['@gebiete']
+    ] },
     { id: 'begleiter', icon: '🐾', title: 'Haustiere und Begleiter', body: [
       ['ul', ['Unter „Mein Held → 🐾 Haustier“ wählst du dein Tier. „Mitnehmen“ lässt es überall mitkommen, „Zu Hause lassen“ wartet es in der Wohnung.', 'Freischaltbare Tiere: 🦊 Funki (Sticker Schlüsselreisender), 🦝 Räubi (Bucht-Besucher), 🦄 Sternenstaub (Karussell-Kind), 🐻 Brummi (Türöffner).', 'Maskottchen aus den Welten (z. B. Zündel, Willi, Felli) werden dort als Partner freigeschaltet.', 'Dein Kapselmonster (Rätsel-Insel) ist ebenfalls ein Begleiter, sobald du am Kapsel-Schrein ein Ei gewählt hast – es kämpft im Wald weiter mit.', 'Dein Begleiter hält immer mit dir Schritt (auch mit Flitzeschuhen oder Hoverboard), fährt im Auto mit und hüpft beim Aussteigen neben dich. Bleibt er irgendwo hängen, springt er nach kurzer Zeit zu dir. Wartest du, setzt er sich gemütlich hin.']]
     ] },
@@ -85,6 +90,10 @@ BI.BUCH = {
     { id: 'l_gebaeude', icon: '🏰', title: 'Gebäude meistern', body: [
       ['p', 'So bekommst du die Medaille „gemeistert“ für ein Haus oder Schloss.'],
       ['ul', ['1. Geh durch alle Zimmer und Etagen. Ein Funkelstern schwebt etwa in Bauchhöhe und dreht sich. Die Anzeige sagt dir, wie viele noch fehlen.', '2. Öffne die Truhe (in Schlössern steht je Etage eine).', '3. Spiel eine Mitmach-Station: einfach an den leuchtenden Kreis stellen und A drücken.', 'Klavier, Kristall, Knöpfe, Laternen: Reihenfolge anschauen und genauso nachdrücken. Sie wird jede Runde um eins länger.', 'Schmieden und Kanone: drücken, wenn der Zeiger im grünen Feld ist. Stapeln: loslassen, wenn das Teil genau über dem Turm steht.', 'Kochen, Suppe, Mischen: die Zutaten in der gezeigten Reihenfolge antippen. Malen und Weben: das kleine Vorbild Feld für Feld nachmalen.', 'Weite Wege: Der Eispalast liegt am Fuß des Eisbergs, der Königsfels am Fuß des Löwenfelsens, die Tür der Salzigen Möwe auf dem Deck am Heck, die Himmelsfestung erreichst du mit dem Lichtlift der Rätsel-Insel.']]
+    ] },
+    { id: 'l_gebiete', icon: '🏔️', title: 'Neue Gebiete: alle Fundstücke', body: [
+      ['p', 'So meisterst du ein Gebiet: erst zu Fuß auf den Gipfel und die Aussicht genießen, dann hinunterfahren, dann die acht Fundstücke suchen. Die Angaben gelten vom Torbogen aus gesehen: vorne ist beim Tor, hinten am Strand gegenüber.'],
+      ['@fundorte']
     ] },
     { id: 'reise', icon: '📖', title: 'Die Inselreise Schritt für Schritt', body: [['@reise']] },
     { id: 'freischalten', icon: '🔓', title: 'Story: Welten freischalten', body: [['p', 'Für jede Welt müssen 3 Sticker geschafft werden. Die Aufgaben stehen auch an der Glaswand, im 🧭 Wohin? und im Aufgaben-Buch.'], ['@freischalten']] },

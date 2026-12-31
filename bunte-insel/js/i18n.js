@@ -296,7 +296,7 @@
   });
   function setLanguage(value){
     if(!['de','en'].includes(value))return;
-    if(value==='en'&&!en2&&!window.__biEnLoading){window.__biEnLoading=1;const sc=document.createElement('script');sc.src='js/i18n-en.js?v=gast1';sc.onload=sc.onerror=()=>{en2=true;if(lang==='en')setLanguage('en')};document.head.appendChild(sc)}
+    if(value==='en'&&!en2&&!window.__biEnLoading){window.__biEnLoading=1;const sc=document.createElement('script');sc.src='js/i18n-en.js?v=ng6';sc.onload=sc.onerror=()=>{en2=true;if(lang==='en')setLanguage('en')};document.head.appendChild(sc)}
     lang=value;document.documentElement.lang=value;
     try{localStorage.setItem(KEY,value)}catch(_){}
     walk(document.body);
