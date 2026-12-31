@@ -115,7 +115,7 @@ export function createNautModel({ M, glow, KEEPX, scene }) {
     nm.rf.visible = f === 3 || k.rf > .02; nm.rf.scale.setScalar(Math.max(.001, k.rf));
     // Segel: Bauch im Wind, Großbaum folgt der Kurve, Wimpel flattert
     const w = Math.sin(time * 1.7) * .08 + Math.min(.4, s.spd * .03), turn = Math.max(-.7, Math.min(.7, s.turn * .35));
-    nm.main.rotation.y = damp(nm.main.rotation.y, -turn * .8, 4, dt); nm.main.scale.z = 1 + w; nm.jib.rotation.y = damp(nm.jib.rotation.y, turn * .8, 4, dt); nm.jib.scale.z = 1 + w * .8;
+    nm.main.rotation.y = damp(nm.main.rotation.y, .38 - turn * .8, 4, dt); nm.main.scale.z = 1 + w; nm.jib.rotation.y = damp(nm.jib.rotation.y, -.38 + turn * .8, 4, dt); nm.jib.scale.z = 1 + w * .8;
     nm.flag.rotation.y = Math.PI / 2 + Math.sin(time * 9) * .25; nm.flag.rotation.x = Math.sin(time * 7) * .12;
     // Tragflügel / Tauchflossen / Flügel
     nm.foil.scale.set(1, 1, 1); nm.foil.position.y = -.35 + k.foil * .35; nm.foil.visible = k.foil > .02 || f === 0;
