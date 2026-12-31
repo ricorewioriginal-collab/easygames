@@ -6,7 +6,7 @@ import { LAMP } from './materials.js';
 import { tex, loadMany } from './assets.js';
 import { waterMaterial } from './road.js';
 import { TrackWorld } from './track.js';
-export const P = 120, HS = 11, SW = 4.5, NX = 9, NZ = 8;   // Raster, halbe Straße, Gehweg, Bloecke
+import { P, HS, SW, NX, NZ } from './grid.js'; export { P, HS, SW, NX, NZ };   // Raster, halbe Straße, Gehweg, Blöcke
 export const node = (i, j) => [i * P, j * P];
 /** Routen als Gitterpfade [i,j] */
 export const CITY_ROUTES = [

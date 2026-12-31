@@ -52,5 +52,5 @@ export const LIVERY = ['Ohne', 'Doppelstreifen', 'Seitenschwung', 'Diagonale', '
 export const COLORS = ['#c4121a', '#e85a0c', '#f2a516', '#ffd21f', '#7fbf1f', '#0f6b52', '#0f3b2a', '#0de0d0', '#1890e0', '#0a3fd0', '#1a1c4a', '#5a1fb0', '#b0208a', '#ff5fa8', '#6a1020', '#5a3a24', '#c9a36a', '#f1f2f3', '#c9ced3', '#8a9099', '#3b3f46', '#15171b', '#050506', '#5b5f45'];
 export const RIMCOL = ['#b9bcc2', '#6c7076', '#17181a', '#c99a3c', '#a86a3a', '#f0f0ee', '#b01414', '#1250c8', '#19b8a8'];
 export const NEONCOL = ['', '#ff2030', '#ff7a10', '#ffe020', '#30ff50', '#10e0ff', '#2050ff', '#a030ff', '#ff30c0', '#ffffff'];
-export const KLASSE = [['D', 0, '#7d8791'], ['C', 420, '#3fa35b'], ['B', 500, '#2f7fe0'], ['A', 580, '#8c49e0'], ['S', 660, '#e08a1c'], ['R', 760, '#e02a2a']];
+export const KLASSE = [['D', 0, '#7d8791'], ['C', 560, '#3fa35b'], ['B', 620, '#2f7fe0'], ['A', 680, '#8c49e0'], ['S', 750, '#e08a1c'], ['R', 870, '#e02a2a']];
 export const klasse = pp => { let k = KLASSE[0]; for (const q of KLASSE) if (pp >= q[1]) k = q; return k; };

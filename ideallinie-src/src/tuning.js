@@ -14,5 +14,5 @@ export function derive(car, opt = {}) {
 }
 let ref; export function accel(p, mu = p.mu) { const P = p.ps * 735.5 * p.eff * .93; return v => { const F = Math.min(P / Math.max(v, 6), mu * p.m * G * (p.drv === 'a' ? .94 : p.drv === 'f' ? .56 : .60) + p.df * v * v * .5); return Math.max(.12, (F - p.cd * v * v - p.m * G * .011) / p.m); }; }
 export function lap(route, p, mu = p.mu) { const v = route.speeds(mu * .97, accel(p, mu), Math.min(p.brk * G * .95, mu * G * .95), p.vmax, p.df / p.m); return [route.lapTime(v), v]; }
-export function pp(p) { if (!ref) { const t = TRACKS.find(q => q.id === 'kronberg'); ref = new Route(t.pts, { ...t, ds: 6 }); } const [t] = lap(ref, p); return Math.round(clamp(1000 * Math.pow(76 / t, 1.72), 100, 1100)); }
+export function pp(p) { if (!ref) { const t = TRACKS.find(q => q.id === 'kronberg'); ref = new Route(t.pts, { ...t, ds: 6 }); } const [t] = lap(ref, p); return Math.round(clamp(1000 * Math.pow(76 / t, 1.72), 100, 1400)); }
 export const wert = car => { const d = CARS[car.id]; return Math.round(d.preis); };
