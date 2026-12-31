@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#2a4a3a"><canvas id=c></canvas>
+<script type=importmap>{"imports":{"three":"/zotik-src/node_modules/three/build/three.module.js","three/examples/jsm/":"/zotik-src/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as T from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+const q=new URLSearchParams(location.search),W=innerWidth,H=innerHeight,r=new T.WebGLRenderer({canvas:c,antialias:true});r.setSize(W,H);r.outputEncoding=T.sRGBEncoding;
+const s=new T.Scene();s.background=new T.Color(0x3a6a52);const cam=new T.PerspectiveCamera(30,W/H,.05,50);
+s.add(new T.HemisphereLight(0xcfe8ff,0x3a5a30,1.1));const d=new T.DirectionalLight(0xfff0d0,1.6);d.position.set(2,3,3);s.add(d);const rim=new T.DirectionalLight(0xa0ffd0,1.2);rim.position.set(-2,2,-3);s.add(rim);
+new GLTFLoader().load(q.get('m')||'/tmp/felli.glb',g=>{const o=g.scene;s.add(o);const mx=new T.AnimationMixer(o);const a=g.animations.find(x=>x.name===(q.get('a')||'stehen'));if(a){const ac=mx.clipAction(a);ac.play();mx.setTime(+q.get('t')||0)}
+ const ang=+(q.get('ang')||0)*Math.PI/180,dist=+(q.get('d')||2.2);cam.position.set(Math.sin(ang)*dist,.55+(+q.get('h')||0),-Math.cos(ang)*dist*-1);cam.position.z=Math.cos(ang)*dist;cam.lookAt(0,+(q.get('ly')||.38),0);
+ r.render(s,cam);document.title='fertig '+g.animations.map(x=>x.name)});
+</script>
