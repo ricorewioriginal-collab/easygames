@@ -1816,10 +1816,10 @@ function updateCamera(dt){
   const BG=X.bi?X.bi.e:LK||(boss&&boss.awake&&!boss.dead&&Math.hypot(boss.x-pl.x,boss.z-pl.z)<26?boss:null),bh=BG?tallOf(BG):0,big=bh>3.4||ibk>0;
   camBigK+=((ibk>0?1:big?(LK?1:.6):0)-camBigK)*Math.min(1,dt*(ibk>0?5:2.5));
   let ty=pl.y+1.55,tx=pl.x,tz=pl.z,lkD=0,lkP=0;
-  if(LK){const ex=LK.x-pl.x,ez=LK.z-pl.z,ed=Math.hypot(ex,ez),k=Math.min(.4,ed*.05);tx+=ex*k;tz+=ez*k;{const so=1.5*clamp((7-ed)/4,0,1)/(ed||1);tx+=-ez*so;tz+=ex*so}   /* Ziel nah: Blick leicht seitlich, damit Zotik und Gegner nebeneinander im Bild stehen */
+  if(LK){const ex=LK.x-pl.x,ez=LK.z-pl.z,ed=Math.hypot(ex,ez),k=Math.min(.4,ed*.05);tx+=ex*k;tz+=ez*k;{const so=1.1*clamp((7-ed)/4,0,1)/(ed||1);tx+=-ez*so;tz+=ex*so}   /* Ziel nah: Blick leicht seitlich, damit Zotik und Gegner nebeneinander im Bild stehen */
     ty=lerp(ty,LK.m.root.position.y+1.2*(LK.d.sc||1),k*.7);lkD=clamp((ed-4)*.28,0,5)+Math.max(0,(LK.d.sc||1)-1.4)*1.6;lkP=.05}
   {let n=0,cx=0,cz=0;if(mode==='play'&&!IN&&!naut.on&&!dlg.on)for(const e of E){if(e.dead||e.boss||e.fixed)continue;if(Math.hypot(e.x-pl.x,e.z-pl.z)<12&&(e.st==='chase'||e.st==='wind'||e.st==='rec')){n++;cx+=e.x;cz+=e.z}}
-    camFight+=((n?1:0)-camFight)*Math.min(1,dt*(n?2.2:1.1));if(n&&camFight>.01&&!LK&&!camBigK){tx=lerp(tx,cx/n,.28*camFight);tz=lerp(tz,cz/n,.28*camFight)}
+    camFight+=((n?1:0)-camFight)*Math.min(1,dt*(n?2.2:1.1));if(n&&camFight>.01&&!LK&&!camBigK){tx=lerp(tx,cx/n,.14*camFight);tz=lerp(tz,cz/n,.14*camFight)}
     ty+=camFight*(innerHeight>innerWidth?.75:.25)}   /* Kampf: Kamera näher und tiefer, Gegnergruppe im Bild, im Hochformat Zotik über den Tasten */
   if(camBigK>.01&&BG){const top=BG.m.root.position.y+bh*.62;ty=lerp(ty,Math.max(ty,top),.6*camBigK);lkD+=Math.min(6,bh*.45)*camBigK}
   if(ibk>0&&BG)camYaw+=ang(camYaw,Math.atan2(pl.x-BG.x,pl.z-BG.z))*Math.min(1,dt*5*ibk);
