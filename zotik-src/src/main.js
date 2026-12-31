@@ -494,7 +494,8 @@ function houseSkin(H0,g,w,d,h,rh,kind,wn=1,ton,HS){const W=WSK[wn],k=W.pick&&W.p
     const sx=(w+.5)/(sz[0]*bf),sz2=(d+.5)/(sz[2]*bf),sy0=(h+rh+.8)/sz[1],sy=k==='hs4'||sz[1]>1.2?(sx+sz2)/2*.9:Math.max(sy0*.85,Math.min(sy0*1.3,(sx+sz2)/2));
     c.position.set(0,.15,0);c.scale.set(sx,sy,sz2);sk.add(c);renderer.shadowMap.needsUpdate=true}).catch(()=>{H0.wm.visible=true;H0.roof.visible=H0.ceil.visible=true;for(const m of H0.wins)m.visible=true;g.remove(sk);H0.sk=null})}
 function house(x,z,w,d,h,wall,roof,ry,opt){
-  opt=opt||{};if(opt.kind&&opt.kind!=='home'&&opt.kind!=='casino'&&opt.kind!=='church'&&h<4.8)h+=.9;   /* Läden etwas höher: Platz für die Kamera drinnen */
+  opt=opt||{};if(opt.grow){w*=1.2;d*=1.2}   /* innen größer als gedacht: Läden bekommen mehr Platz für Einrichtung und Kamera */
+  if(opt.kind&&opt.kind!=='home'&&opt.kind!=='casino'&&opt.kind!=='church'&&h<4.8)h+=.9;   /* Läden etwas höher: Platz für die Kamera drinnen */
   const g=new T.Group(),y=hgt(x,z),c=Math.cos(ry),sn=Math.sin(ry);g.position.set(x,y-.2,z);g.rotation.y=ry;
   const HS=opt.hs||(opt.sty&&WLD&&WLD.mw?HSTY[opt.sty]:HST),wm=TX.tri(HS.w,wall,{s:.45,gain:HS.w==='plaster'?1.7:1.5,n:.8,r:.85,e:WLD&&WLD.n===8&&!WLD.mw?0x181030:0x3a2c1e,ei:1,fresh:1}),segs=[],t=.4,H=h+.4,dw=.75;
   const H0={x,z,y,w,d,h,c,s:sn,R:Math.hypot(w,d)/2+1,segs,wm,f:0,roof:null,ceil:null};
@@ -636,10 +637,10 @@ const fountain=(function(){
   animObjs.push({fn(t){cr.rotation.y=t*.8;cr.position.y=2.5+Math.sin(t*1.6)*.12}});return g;
 })();
 house(-13,9,7,6,3.6,0xe9d6b8,0x5a6ec8,.35,{chest:{id:'h1',reward:{shards:15}}});
-house(15,10,8,6,3.8,0xd9c1a0,0x6a58c0,-.3,{kind:'potions'});
-house(-17,-10,7,6,3.6,0xe4cdb0,0x2a9a9a,.5,{kind:'magic',chest:{id:'h2',reward:{potions:1,shards:10}}});
-house(18,-10,8,7,3.8,0xc9b8a0,0x7a4a4a,-.45,{chimney:1,kind:'smith'});   /* Boros Schmiede */
-house(-16,28,9,6,3.8,0xe9d6b8,0x4aa88a,.35,{kind:'tavern',chest:{id:'h3',reward:{shards:25}}});house(17,30,8,13,5.2,0xe8e2d8,0x5a6ec8,-.4,{kind:'church'});                  /* Taverne */
+house(15,10,8,6,3.8,0xd9c1a0,0x6a58c0,-.3,{kind:'potions',grow:1});
+house(-17,-10,7,6,3.6,0xe4cdb0,0x2a9a9a,.5,{kind:'magic',grow:1,chest:{id:'h2',reward:{potions:1,shards:10}}});
+house(18,-10,8,7,3.8,0xc9b8a0,0x7a4a4a,-.45,{chimney:1,kind:'smith',grow:1});   /* Boros Schmiede */
+house(-16,28,9,6,3.8,0xe9d6b8,0x4aa88a,.35,{kind:'tavern',grow:1,chest:{id:'h3',reward:{shards:25}}});house(17,30,8,13,5.2,0xe8e2d8,0x5a6ec8,-.4,{kind:'church'});                  /* Taverne */
 const WORKSHOP=(function(){ /* Professoriums Werkstatt: Kuppel */
   const x=-27,z=-16,y=hgt(x,z),g=new T.Group();g.position.set(x,y,z);
   g.add(mk(G.cyl,M(0xd8cfc0),0,1.8,0,4.4,3.6,4.4));g.add(mk(G.sph,M(0xb98a4a,{m:.8,r:.35}),0,3.6,0,4.5,2.6,4.5));
@@ -2689,7 +2690,7 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
     gc.add(mk(G.cyl,M(0x8d93b0,{r:.6}),0,.3,0,3.2,.6,3.2));gc.add(mk(G.cyl,M(gl0,{e:gl0,ei:.9,r:.2,t:.8}),0,.6,0,2.8,.06,2.8,false));gc.add(mk(G.cyl,M(0x9aa0be),0,1.1,0,.45,1.2,.45));
     const cr=mk(G.oct,M(gl0,{e:gl0,ei:1.8,r:.2}),0,2.5,0,.42,.8,.42);gc.add(cr);gc.add(glow(gl0,7,0,2.5,0,.8));const L=new T.PointLight(gl0,1.2,26,1.5);L.position.set(0,3,0);gc.add(L);if(KB){cr.visible=true;KB.fit(gc,'brunnen',{hide:gc.children.filter(m=>m.isMesh)});gc.children[4].scale.multiplyScalar(.5);gc.children[4].material.opacity=.35;KB.platz(scene,0,0,2.9,10.5,KPL[n]&&TX.tri(...KPL[n]))}scene.add(gc);addCol(0,0,2.8);
     animObjs.push({fn(t){cr.rotation.y=t*.8;cr.position.y=2.5+Math.sin(t*1.6)*.12}})}
-  const hb=C.hub,hh2=[[-13,9,7,6,3.6,.35,{chest:{id:n+'h1',reward:{shards:15+n*5}}}],[15,10,8,6,3.8,-.3,{kind:'potions'}],[-17,-10,7,6,3.6,.5,{kind:'magic',chest:{id:n+'h2',reward:{potions:1,shards:10+n*4}}}],[18,-10,8,7,3.8,-.45,{chimney:1,kind:'smith'}],[-16,28,9,6,3.8,.35,{kind:'tavern',chest:{id:n+'h3',reward:{shards:25+n*6}}}]];
+  const hb=C.hub,hh2=[[-13,9,7,6,3.6,.35,{chest:{id:n+'h1',reward:{shards:15+n*5}}}],[15,10,8,6,3.8,-.3,{kind:'potions',grow:1}],[-17,-10,7,6,3.6,.5,{kind:'magic',grow:1,chest:{id:n+'h2',reward:{potions:1,shards:10+n*4}}}],[18,-10,8,7,3.8,-.45,{chimney:1,kind:'smith',grow:1}],[-16,28,9,6,3.8,.35,{kind:'tavern',grow:1,chest:{id:n+'h3',reward:{shards:25+n*6}}}]];
   hh2.forEach((q,i)=>{const t=tl?tl[i]:[q[0]*mir,q[1],q[5]*mir];house(t[0],t[1],q[2],q[3],q[4],hb[i%2],hb[2+(i>>1)%2],t[2],q[6])});
   {const t=tl?tl[5]:[17*mir,30,-.4*mir];house(t[0],t[1],8,13,5.2,0xe8e2d8,hb[2],t[2],{kind:'church'})}if(n===3)house(-30*mir,0,14,11,4.4,0x4a2a6a,0x2a1a4a,.5*mir,{kind:'casino'});TOWN.flush(n);
   for(const [x,z] of [[-5,10],[5,10],[-6,-5],[6,-6],[-4,-30],[4,-33],[-6,-70]])lantern(x+pathx(z)*(z<-20?1:0),z);
