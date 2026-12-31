@@ -82,3 +82,5 @@ body:not(.hm) button[data-pad-skip]{display:none!important}
 @media(prefers-reduced-transparency:reduce){.top>*,.ask,.pn,#plan{backdrop-filter:none}}
 .fl{border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.spiel:not(.touch) #letter.on~#hud #voice,.spiel:not(.touch) #letter.on~#hud #rede{bottom:calc(7vh + 14px)}#formate button{padding:7px 5px}
 @media(min-aspect-ratio:4/5){#plan.auf~#toasts,#plan.auf~#ziel{left:calc(260px + var(--sl))}#plan.auf~#ziel{top:calc(60px + var(--st))}#plan.auf~#toasts{top:calc(100px + var(--st))}}
+.ib .sy{display:inline-flex!important;margin:0;font-size:18px}.ib span span{margin:0}
+@media(max-width:480px){#markt{width:calc(100vw - 190px);padding:9px 11px}.mr b{font-size:23px}.mr span{font-size:14px}}

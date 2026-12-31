@@ -6,6 +6,7 @@ export const ROOMS = {
   garten: { n: 'Garten', b: [-16, 5, 9, 18] }, baugarten: { n: 'Hinterhof', b: [9, 5, 18, 18], bau: 1 }, geheim: { n: 'Geheimraum', b: [37, -11, 43, -5] }, markt: { n: 'Supermarkt', b: [36, 4, 46, 12] }
 };
 export const ARENA = { x: 0, z: 60, w: 18, d: 12 };
+/** Trennwand am Durchgang zwischen den Bereichen; im Garten steht sie vor dem Drahtzaun */
 export const GATE = { x: 9, z1: 0, z2: 2 };
 export const roomAt = (x, z) => { for (const k in ROOMS) { const b = ROOMS[k].b; if (x >= b[0] && x < b[2] && z >= b[1] && z < b[3]) return k; } return ''; };
 // Wände: [x1, z1, x2, z2, Art] – Art: '' Wand, 'g' Glas, 'h' Hecke/Zaun, 'd' Drahtzaun; Türen sind Lücken
@@ -49,7 +50,7 @@ export const SPOTS = [
   ...[-0.55, 0.55].flatMap((o, i) => [S('feuerA' + i, 'feuer', 4.4 + o, 7.95, 0, 'sit', { fx: 4.4 + o, fz: 8.7 }), S('feuerB' + i, 'feuer', 4.4 + o, 11.75, 180, 'sit', { fx: 4.4 + o, fz: 11 }), S('feuerC' + i, 'feuer', 6.55, 9.8 + o, -90, 'sit', { fx: 5.8, fz: 9.8 + o })]),
   S('hantel', 'sport', 5.2, 15.4, 90, 'cheer'), S('laufband', 'sport', 3.8, 15.5, 180, 'run', { y: 0.2, fx: 3.8, fz: 14.1 }),
   S('bauherd', 'koch', 16.7, 2.8, 90, 'talk', { bau: 1 }), S('bauessen', 'essen', 16.7, 2.1, 90, 'drink', { bau: 1 }), S('eimer', 'dusche', 17.1, -2.95, 0, 'idle', { bau: 1, fx: 16.2, fz: -2.4 }), ...[-0.6, 0.6].flatMap((o, i) => [S('bankA' + i, 'feuer', 13.4 + o, -1.4, 0, 'sit', { fx: 13.4 + o, fz: -0.75, bau: 1 }), S('bankB' + i, 'feuer', 11.2, 0.8 + o, 90, 'sit', { fx: 11.9, fz: 0.8 + o, bau: 1 }), S('bankC' + i, 'feuer', 15.6, 0.8 + o, -90, 'sit', { fx: 14.9, fz: 0.8 + o, bau: 1 })]),
-  S('reifen', 'sport', 16.1, 10.3, 180, 'cheer', { bau: 1 }), S('kiosk', 'kiosk', 13.5, 15.4, 0, 'talk', { bau: 1 }), S('zaunL', 'zaun', 8.3, 12, 90, 'talk'), S('zaunB', 'zaun', 9.7, 12, -90, 'talk', { bau: 1 }),
+  S('reifen', 'sport', 16.1, 10.3, 180, 'cheer', { bau: 1 }), S('kiosk', 'kiosk', 13.5, 15.4, 0, 'talk', { bau: 1 }), S('ruf', 'ruf', 9.55, 3.3, -90, 'telefon', { bau: 1 }), S('klappe', 'klappe', 8.45, 2.9, 90, 'talk'), S('zaunL', 'zaun', 8.3, 12, 90, 'talk'), S('zaunB', 'zaun', 9.7, 12, -90, 'talk', { bau: 1 }),
   // Supermarkt: vor jedem Regal ein Platz, die Kasse beendet den Einkauf
   ...[[37.4, 5.4, 180, 'brot'], [39, 5.4, 180, 'nudeln'], [40.7, 5.4, 180, 'snack'], [42, 5.4, 180, 'suess'], [43.9, 5.6, 180, 'kuehl'], [37.4, 8, -90, 'dosen'], [39, 8.9, 180, 'haushalt'], [40.3, 7, 0, 'kaffee'], [41.8, 8, 90, 'obst']].map(p => S('m_' + p[3], 'markt', p[0], p[1], p[2], 'aufheben', { markt: 1, ware: p[3] })), S('kasse', 'kasse', 42.6, 10.1, 0, 'talk', { markt: 1 })
 ];
