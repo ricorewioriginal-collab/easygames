@@ -123,7 +123,7 @@ export function createLufia(C) {
   /* Gegner mit eigenem Namen aus dem Grundgegner der Welt */
   function foe(n, key, name, sub, col, mul, x, z) {
     const W = C.WLD(), ED = C.ED, base = ED['b' + n] || ED.rift, k = 'lf_' + key;
-    if (!ED[k]) { ED[k] = Object.assign({}, base, { name, sub, mini: true, make: () => C.tint(base.make(), col, .55) }); if (W && W.edKeys) W.edKeys.push(k) }
+    if (!ED[k]) { ED[k] = Object.assign({}, base, { name, sub, mini: true, make: () => C.fig(key) || C.tint(base.make(), col, .55) }); if (W && W.edKeys) W.edKeys.push(k) }
     const e = C.spawnEnemy(k, x, z); e.summoned = true; e.elite = 1; e.hp = e.max = Math.round(e.max * mul); e.m.root.scale.setScalar((e.d.sc || 1) * 1.4); e.rad *= 1.3; e.st = 'chase'; return e;
   }
   const near = (d) => { const p = C.pl, a = Math.random() * 6.283; return [p.x + Math.cos(a) * d, p.z + Math.sin(a) * d] };
