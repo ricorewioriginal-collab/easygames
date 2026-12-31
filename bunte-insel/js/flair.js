@@ -19,7 +19,7 @@ BI.createFlair = function (G) {
     const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), sd = [];
     for (let i = 0; i < N; i++) { sd.push([Math.random(), Math.random(), Math.random(), Math.random()]); const c = colors[i % colors.length]; col.set(c, i * 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const m = new THREE.Points(g, new THREE.PointsMaterial({ size, vertexColors: true, transparent: true, opacity: opacity || .9, depthWrite: false })); m.frustumCulled = false; scene.add(m);
+    const m = new THREE.Points(g, new THREE.PointsMaterial({ size, map: BI.dotTex(), vertexColors: true, transparent: true, opacity: opacity || .9, depthWrite: false })); m.frustumCulled = false; scene.add(m);
     return { m, upd(t) { for (let i = 0; i < N; i++) fn(pos, i * 3, sd[i], t); g.attributes.position.needsUpdate = true; } };
   }
   /* einfacher Drache aus Kästchen mit schlagenden Flügeln */

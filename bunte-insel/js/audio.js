@@ -49,6 +49,11 @@ BI.audio = (function () {
     const t = ctx.currentTime + delay, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf(); s.onended = ended; f.type = 'highpass'; f.frequency.value = hp;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); g.connect(dest); s.start(t, Math.random() * .5, dur + .02);
   }
+  let amb = null;
+  function soft(f, vol, dur, to) { /* weiches Rauschen (Bandpass) für Schritte und Wischgeräusche */
+    if (!ctx || !voice(false)) return; const t = ctx.currentTime, s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf(); s.onended = ended; b.type = 'bandpass'; b.Q.value = .8; b.frequency.setValueAtTime(f, t); if (to) b.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, vol * 3), t + Math.min(.012, dur * .4)); g.gain.exponentialRampToValueAtTime(.0001, t + dur + .03); s.connect(b); b.connect(g); g.connect(sfxBus); s.start(t, Math.random() * .8, dur + .05);
+  }
   function osc(type, f, vol, dest) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; g.gain.value = vol; o.connect(g); g.connect(dest || sfxBus); o.start(); return { o, g }; }
 
   /* ---------- Bereichs-Musik: kleiner Step-Sequencer (Themen aus themes.js), alles im Browser erzeugt ---------- */
@@ -73,7 +78,7 @@ BI.audio = (function () {
   }
   function zoneMusic(zone, night) {
     const now = ctx.currentTime, th = zone && BI.THEMES ? (BI.THEMES[zone] || BI.THEMES.insel) : null;
-    if (!zBus) { zBus = ctx.createGain(); zBus.gain.value = 0; zBus.connect(musBus); }
+    if (!zBus) { zBus = ctx.createGain(); zBus.gain.value = 0; { const lp = ctx.createBiquadFilter(), wt = ctx.createGain(); lp.type = 'lowpass'; lp.frequency.value = 5200; lp.Q.value = .3; zBus.connect(lp); lp.connect(musBus); try { const cv = ctx.createConvolver(), n = ctx.sampleRate * 1.6 | 0, ir = ctx.createBuffer(2, n, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); } cv.buffer = ir; wt.gain.value = COARSE ? 0 : .3; if (!COARSE) { lp.connect(cv); cv.connect(wt); wt.connect(musBus); } } catch (e) { } } }
     if (th !== zCur) {
       if (!zCur) { zCur = th; zStep = 0; zNext = now + .1; zSw = 0; zBus.gain.setTargetAtTime(1.4, now, .3); }
       else if (!zSw) { zSw = now + .9; zBus.gain.setTargetAtTime(0, now, .22); }
@@ -214,6 +219,22 @@ BI.audio = (function () {
       s.connect(f); f.connect(g); g.connect(sfxBus); s.start(); g.gain.setTargetAtTime(.12, ctx.currentTime, .05); A._w = { s, g };
     },
     /* Klänge für Mini-Spiele (eigener Bus, wird von der Bereichs-Musik nicht ausgeblendet) */
+    /* Schritte und Landung je Untergrund: kurzes, gefiltertes Rauschen + dumpfer Tritt */
+    footstep(k, v, side) { if (!ctx || muted) return; const S = { grass: [900, .05, .06, 90], sand: [1700, .045, .08, 75], stone: [2400, .035, .035, 150], wood: [700, .05, .045, 175], water: [600, .12, .14, 210] }[k] || [900, .05, .06, 90], r = (side ? 1.08 : .94) * (.95 + Math.random() * .1);
+      soft(S[0] * r, S[1] * v, S[2]); tone(S[3] * r, .07, 'sine', .07 * v, S[3] * .55); if (k === 'water') tone(420 * r, .12, 'sine', .04 * v, 820); },
+    land(k, f) { if (!ctx || muted) return; A.footstep(k, .9 + f, 0); tone(120, .16, 'sine', .1 + f * .14, 48); },
+    ui(k) { if (!ctx || muted) return; if (k === 'move') tone(740, .045, 'sine', .035); else if (k === 'tap') { tone(620, .06, 'sine', .09, 780); soft(3200, .02, .02); } else if (k === 'back') { tone(620, .07, 'sine', .08, 430); } else { tone(523, .09, 'triangle', .1); tone(784, .16, 'triangle', .1, 0, .06); } },
+    travel() { if (!ctx || muted) return; soft(500, .12, .9, 2600); [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, .3, 'sine', .06, 0, .12 + i * .07)); },
+    place2(first) { if (!ctx || muted) return; (first ? [659, 784, 988, 1318] : [784, 988]).forEach((f, i) => tone(f, .5, 'sine', .07, 0, i * .11)); },
+    /* Natur: Brandung (an- und abschwellend) und Wind als Schleifen, Vögel und Grillen als einzelne Rufe */
+    ambience(o) {
+      if (!ctx || muted) return; const t = ctx.currentTime;
+      if (!amb) { const mk = (type, f) => { const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf(); s.loop = true; s.playbackRate.value = .6; b.type = type; b.frequency.value = f; g.gain.value = 0; s.connect(b); b.connect(g); g.connect(sfxBus); s.start(); return { b, g }; }; amb = { sea: mk('lowpass', 650), wind: mk('bandpass', 420) }; }
+      amb.sea.g.gain.setTargetAtTime(o.sea * (.05 + .045 * Math.sin(t * .75)), t, .5); amb.sea.b.frequency.setTargetAtTime(560 + 260 * Math.sin(t * .75), t, .5);
+      amb.wind.g.gain.setTargetAtTime(o.wind * .09, t, .5); amb.wind.b.frequency.setTargetAtTime(320 + o.wind * 700, t, .5);
+      if (o.birds && Math.random() < .13) { const f = 2100 + Math.random() * 1500, n = 2 + (Math.random() * 4 | 0), v = .012 + Math.random() * .016; for (let i = 0; i < n; i++) tone(f * (1 + .1 * (i % 2)), .09, 'sine', v, f * (1.25 - .3 * (i % 3)), i * .13); }
+      if (o.crickets && Math.random() < .3) for (let i = 0; i < 4; i++) tone(4300, .035, 'sine', .012, 0, i * .055);
+    },
     now() { return ctx ? ctx.currentTime : 0; },
     note(f, dur, type, vol, delay, slide) { if (!ctx || muted) return; if (!gBus) { gBus = ctx.createGain(); gBus.gain.value = 1.4; gBus.connect(musBus); } tone(f, dur, type || 'triangle', vol || .1, slide || 0, delay || 0, gBus); },
     drum(k, delay) { if (!ctx || muted) return; if (!gBus) { gBus = ctx.createGain(); gBus.gain.value = 1.4; gBus.connect(musBus); } const d = delay || 0; if (k === 'k') tone(150, .14, 'sine', .22, 45, d, gBus); else if (k === 's') noiseTo(.12, .1, 1500, d, gBus); else noiseTo(.045, .035, 6500, d, gBus); },
@@ -253,7 +274,7 @@ BI.audio = (function () {
       if (!ctx) return; if (on && !A._rain) { const s = ctx.createBufferSource(); s.buffer = noiseBuf(); s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .7; const g = ctx.createGain(); g.gain.value = .0001; g.gain.linearRampToValueAtTime(.025, ctx.currentTime + 1.5); s.connect(f); f.connect(g); g.connect(sfxBus); s.start(); A._rain = { s, g }; }
       else if (!on && A._rain) { const r = A._rain; A._rain = null; r.g.gain.linearRampToValueAtTime(.0001, ctx.currentTime + 1); setTimeout(() => { try { r.s.stop(); } catch (e) { } }, 1200); }
     },
-    stopAll() { A.rain(false); A.engine('car', 0, false); A.horn('car', false); A.siren('police', false); A.water(false); if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) { } } }
+    stopAll() { A.rain(false); if (amb) { amb.sea.g.gain.setTargetAtTime(0, ctx.currentTime, .1); amb.wind.g.gain.setTargetAtTime(0, ctx.currentTime, .1); } A.engine('car', 0, false); A.horn('car', false); A.siren('police', false); A.water(false); if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) { } } }
   };
   /* Sprachwechsel: laufende Ausgabe stoppen, gecachte Stimme neu wählen. */
   document.addEventListener('bunteinsel:languagechange', () => {

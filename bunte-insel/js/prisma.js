@@ -45,14 +45,14 @@ BI.PRISMA_CARDS = [['🐉', 'Kristalldrache', 9, 'w'], ['🧙', 'Sternmagier', 8
     round++; deal();
   };
   const card = (c, r, sel, hidden) => {
-    const x = h.ctx(); x.save(); x.fillStyle = hidden ? '#3a2a7a' : '#fff8e8'; x.strokeStyle = sel ? '#ffe27a' : '#16335e'; x.lineWidth = sel ? 7 : 4; x.beginPath(); x.roundRect ? x.roundRect(r.x, r.y, r.w, r.h, 14) : x.rect(r.x, r.y, r.w, r.h); x.fill(); x.stroke();
+    const x = h.ctx(); x.save(); const up = sel ? 8 : 0; x.translate(0, -up); h.L.tile(r.x, r.y, r.w, r.h, 18, hidden ? '#4a3aa0' : ECOL[C[c][3]]); if (!hidden) { const q = x.createLinearGradient(0, r.y, 0, r.y + r.h); q.addColorStop(0, '#fffdf6'); q.addColorStop(1, '#e8ecff'); x.fillStyle = q; h.L.path(r.x + 7, r.y + r.h * .19, r.w - 14, r.h * .56, 12); x.fill(); } if (sel) { x.strokeStyle = '#ffe27a'; x.lineWidth = 6; h.L.path(r.x - 2, r.y - 2, r.w + 4, r.h + 4, 20); x.stroke(); }
     if (hidden) { h.emoji('🃏', r.x + r.w / 2, r.y + r.h / 2, r.w * .5); x.restore(); return; }
-    const k = C[c]; x.fillStyle = ECOL[k[3]]; x.fillRect(r.x + 6, r.y + 6, r.w - 12, r.h * .16); h.text(EL[k[3]] + ' ' + k[2], r.x + r.w / 2, r.y + 6 + r.h * .08, r.w * .17, '#fff');
-    h.emoji(k[0], r.x + r.w / 2, r.y + r.h * .54, r.w * .46); h.text(k[1], r.x + r.w / 2, r.y + r.h * .88, Math.min(r.w * .12, 22, r.w * 1.55 / k[1].length), '#ffe27a'); x.restore();
+    const k = C[c]; h.text(EL[k[3]] + ' ' + k[2], r.x + r.w / 2, r.y + r.h * .1, r.w * .17, '#fff');
+    h.emoji(k[0], r.x + r.w / 2, r.y + r.h * .47, r.w * .5); h.text(k[1], r.x + r.w / 2, r.y + r.h * .84, Math.min(r.w * .12, 22, r.w * 1.55 / k[1].length), '#ffe27a'); x.restore();
   };
   G.draw = function () {
     const W = h.W(), H = h.H(); h.bg('#2a1a5a', '#6a3aa8'); const L = lay(), cw = L[0].w, ch = L[0].h;
-    h.text('Du ' + me + ' : ' + ai + ' Kaia', W / 2, 74, Math.min(34, W * .07), '#fff'); h.text(msg, W / 2, 112, Math.min(24, W * .05), '#ffe27a');
+    h.hint('Du ' + me + ' : ' + ai + ' Kaia  ·  ' + msg, W / 2, 84, Math.min(20, W * .042), '#ffe27a');
     const fr = { x: W / 2 - cw * .45, y: Math.max(130, L[0].y - ch * .9 - 24), w: cw * .9, h: ch * .9 }; card(foe, fr, false, mine < 0); h.text('Kaia', W / 2, fr.y - 14, 20, '#ff9be0');
     L.forEach((r, i) => card(hand[i], r, hand[i] === mine, false));
     if (mine < 0) h.text('🔥 > 🌿 > 💧 > 🔥  (+3)', W / 2, L[0].y - 16, Math.min(20, W * .045), '#fff');
