@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "c4cef55d4159",
- "generated": "2026-12-31T02:10:44+00:00",
- "commit": "6f42918e10f44e9b73e42d7ac12d9faa63be9c95",
+ "version": "707c6f75ed76",
+ "generated": "2026-12-31T04:03:43+00:00",
+ "commit": "1846942c74d2a41b57e3f5274d593b0a4d243a8c",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12418,8 +12418,8 @@
   },
   {
    "p": "categories.js",
-   "s": 3064,
-   "h": "451a39b60c30afaee92d929f7ae7423cd553e4cd76d2621af1a5ffc59f4d0aa1"
+   "s": 3088,
+   "h": "c163545e3fe3a73d4c8a2bf12a284aec0e7ab91e99b01ed903de5c00af382a81"
   },
   {
    "p": "challenge-show/card.jpg",
@@ -12493,8 +12493,8 @@
   },
   {
    "p": "cloud/anmacha-ach.js",
-   "s": 25245,
-   "h": "927971cca81853710a4e7cf9c462fd6fe89b9a02ec1d1ee0451d1dfa0fd9767f"
+   "s": 25259,
+   "h": "73a7a54c2a2c62fc53c5446d8a87a01ef0d5c637e43a6f02580b65c1332f8489"
   },
   {
    "p": "cloud/anmacha-board.js",
@@ -18188,8 +18188,8 @@
   },
   {
    "p": "games.js",
-   "s": 56247,
-   "h": "968bed69668eece23da50723bf5d8f25616239a08b292273423a07064aa0bb99"
+   "s": 56960,
+   "h": "f951cea77b9c41b7c839582304a23e5064c4968dbdcd07d25736150a092136c6"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18268,8 +18268,8 @@
   },
   {
    "p": "guides.js",
-   "s": 165958,
-   "h": "ae2860e0c0ed2c2001c87ef2b89e43795cb30c0636690252cb1924d2c36f1a87"
+   "s": 167426,
+   "h": "de96f8b9372574741122898d0d880bf209e69aa67417ce970972fee9076ebc37"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18500,6 +18500,11 @@
    "p": "guides/huepfstrasse.json",
    "s": 11439,
    "h": "d8671109ce7c587c8b6c2c629196d945980e2044435474190b2302cd206bc55f"
+  },
+  {
+   "p": "guides/ideallinie.json",
+   "s": 19362,
+   "h": "d2cce0ccff840f94b3d69d837cd9273f09ae94bf6659b5f9a1408774a113ddc8"
   },
   {
    "p": "guides/klavierlicht.json",
@@ -18765,6 +18770,651 @@
    "p": "huepfstrasse/sw.js",
    "s": 2015,
    "h": "95db3d0a9895b13baaeb5fd390c8e29f8451cb7b16be206295aefe9959865115"
+  },
+  {
+   "p": "ideallinie/assets/cars/brake.ilm",
+   "s": 903108,
+   "h": "0cb91a596f5229950a5985c32adba35bfc1477065e050b0b7be21e704ee6b735"
+  },
+  {
+   "p": "ideallinie/assets/cars/gt.ilm",
+   "s": 909240,
+   "h": "aa108ee043476eaf1bf2cce601214e92b5fb568614e2fb6b0c9a4367f81fae93"
+  },
+  {
+   "p": "ideallinie/assets/cars/gt3.ilm",
+   "s": 904088,
+   "h": "9387d4503d686c39c42ba0dcea26aecba076c174ada561071be0b437430f4f51"
+  },
+  {
+   "p": "ideallinie/assets/cars/hatch.ilm",
+   "s": 896108,
+   "h": "5785ab6797d4f07ed09a1a522018758fb7e00a7a2b48ee7b3b0415d93a41a66a"
+  },
+  {
+   "p": "ideallinie/assets/cars/hyper.ilm",
+   "s": 887424,
+   "h": "9f12ce65468fe260aa2e068ae12461be75f228ed549719ec5440314bc604889f"
+  },
+  {
+   "p": "ideallinie/assets/cars/lightbar.ilm",
+   "s": 5460,
+   "h": "7330197add4c60a4423505601084162ad5e734e2d370d8c6ca753c026bffe2a4"
+  },
+  {
+   "p": "ideallinie/assets/cars/muscle.ilm",
+   "s": 901156,
+   "h": "a2b5c5722471a2b857d6215c6a12d940e7cf48faf44084b0d51c180556eec689"
+  },
+  {
+   "p": "ideallinie/assets/cars/rally.ilm",
+   "s": 888724,
+   "h": "22d9007f2e3d1992e910ec171b27bd94b0dd484f8f867f09838b44d5adf9193c"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim0.ilm",
+   "s": 75500,
+   "h": "944d9e1ed83db79d6e4970c78d176f956849686bed210f96f8ddb69107b12987"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim1.ilm",
+   "s": 80980,
+   "h": "aabb5946f97f9e0e00c5cd128dad769a96f0c53e7bfd2fa62b868ef63f803e84"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim2.ilm",
+   "s": 81140,
+   "h": "a59b03ef1bd218d17dc1f5969d813c16fd2c24860e43de4d88ec95910f84fae5"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim3.ilm",
+   "s": 92276,
+   "h": "3386d06677c88920e5672f63386e825f92ce146980b136da52bc64b01a0bf666"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim4.ilm",
+   "s": 86112,
+   "h": "1880065a40eef3d70789923931637ca3a295bbd475046d63b56a3c7a9981d044"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim5.ilm",
+   "s": 93824,
+   "h": "5949e0f5dd8c3d2394b709f4ae7240184869de3d053ef6b6b989f43160dc28b3"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim6.ilm",
+   "s": 97032,
+   "h": "1bb64a4feb39301332c3c6535d669d1704630eabeded4d324b9cc9fd7b86296a"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim7.ilm",
+   "s": 80800,
+   "h": "34773cb46c66fa7f00d91d743c11b7f3dd8e9b7b94e0def81628ba64d6650b86"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim8.ilm",
+   "s": 77496,
+   "h": "5051f8fc96f0fc1241383da2de6fc28a460da29afb5e11fcd45179fd34b4f3c1"
+  },
+  {
+   "p": "ideallinie/assets/cars/rim9.ilm",
+   "s": 83508,
+   "h": "bb843f46531e6c402bf7a0582e4d923370249d77f98c421d48ea318725ec7eb7"
+  },
+  {
+   "p": "ideallinie/assets/cars/roadster.ilm",
+   "s": 770948,
+   "h": "6766160b3d858e20ece9b7c185b7678f562000d5b95879bd61e27acf385ccad5"
+  },
+  {
+   "p": "ideallinie/assets/cars/scoop0.ilm",
+   "s": 4448,
+   "h": "f2862abf187582032ef0c268fc8f202a73eb8d300e640ea38261744cf304b471"
+  },
+  {
+   "p": "ideallinie/assets/cars/scoop1.ilm",
+   "s": 4564,
+   "h": "a6e09ca3a258ea44f2c68c756b144dda56dd21c519c65aed42006b3d1b05615d"
+  },
+  {
+   "p": "ideallinie/assets/cars/suv.ilm",
+   "s": 897024,
+   "h": "28aff9cb1585fbcd99d7fd6ffbbddf13ef59b1239191068a3cf24432e9caca2d"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_compact.ilm",
+   "s": 253328,
+   "h": "e7393f98f7359af62f47540c1bfc9e0aa86e032ce7453e21491210d91bf57c08"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_compact.webp",
+   "s": 36690,
+   "h": "a731f4cfc7e1462d7199b75e1bde4cdd94099d5bcc24dfd7c566b4d99abcf2f7"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_coupe.ilm",
+   "s": 210236,
+   "h": "582b71be74b3e065586b4ea1dfea08878a702f4e43acc81d55e68b3556622519"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_coupe.webp",
+   "s": 33898,
+   "h": "078dd13ae638bdcbd09bae6a847d23235d12d34ff6186eb3e155335c30a6c549"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_delivery.ilm",
+   "s": 254156,
+   "h": "b2a4b23bd4e5b1f861d73baad79878ddba830ccaee20a4b7c063fcc2ca985210"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_delivery.webp",
+   "s": 31194,
+   "h": "d4b8d8b5d0fb225e25d75d02e0ca60e5ed516df5a933eaa0f134b7043c6a9653"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_hatchback.ilm",
+   "s": 235852,
+   "h": "a4b77be422b72a2319ef36744ce60571c29a9f4b8d7238f510dcf0ec764cc7b8"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_hatchback.webp",
+   "s": 37400,
+   "h": "b946851821d25e317fe58af60610fa8ab4bb0b1b19cb4f4164d423e20b9ba6e9"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_minivan.ilm",
+   "s": 254156,
+   "h": "b2a4b23bd4e5b1f861d73baad79878ddba830ccaee20a4b7c063fcc2ca985210"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_minivan.webp",
+   "s": 31298,
+   "h": "fcf91f3f55c940548a29e9a547b3ab93e6a167c35ec0221fe177fc1f63980a10"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_pickup.ilm",
+   "s": 243264,
+   "h": "256049ee81efd5a21753df3cdd7f12b73b709c5c41e148e3406f72589a7e8723"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_pickup.webp",
+   "s": 31164,
+   "h": "248ac8c5a57d7c39a5641e88dce0a4a335ed7343a020694f7562b7085d617ab8"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_sedan.ilm",
+   "s": 245348,
+   "h": "a76f1ce01278e7902fd6a70e63763851f846476ba7fd79c48cb55bd58eb10955"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_sedan.webp",
+   "s": 37114,
+   "h": "791c3742d4717dfdc0d0daf3bbf4b129656986c5ccc09668af4e07a24e755079"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_stationwagon.ilm",
+   "s": 240828,
+   "h": "b4078d923a466fb5e648bba0f020c1bf1783c732092f06090a9546929999a21a"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_stationwagon.webp",
+   "s": 46180,
+   "h": "2c40f63a96857d546d52e62c111e74bd52c5ffb8248485e9879b56886f835712"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_suv.ilm",
+   "s": 270980,
+   "h": "806508015cb38ecbbfc9f6523274645560a8d307bee955b702d15b14b92b1eda"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_suv.webp",
+   "s": 24476,
+   "h": "32d2613e51c99f0d0b564a06bd8c72bc77fcdcc17e80acaedafce8e25b822a14"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_taxi.ilm",
+   "s": 245348,
+   "h": "a76f1ce01278e7902fd6a70e63763851f846476ba7fd79c48cb55bd58eb10955"
+  },
+  {
+   "p": "ideallinie/assets/cars/t_taxi.webp",
+   "s": 36292,
+   "h": "2888f5fe36688cf917a0fc0a80fae2f9b0e1bbaeee1fd70ce335a5c3ea6b28ed"
+  },
+  {
+   "p": "ideallinie/assets/cars/tuner.ilm",
+   "s": 907840,
+   "h": "fd8a9ae67234d166279e698a27f30c4d900309150a2b17d533c7d9f74837439e"
+  },
+  {
+   "p": "ideallinie/assets/cars/vael.ilm",
+   "s": 853016,
+   "h": "1d023c994a862331e27cf7eaead66d964202b5d49913448f2ee781b224a0667e"
+  },
+  {
+   "p": "ideallinie/assets/cars/volt.ilm",
+   "s": 870704,
+   "h": "1388d65cfe6d1fcbe0c6af802b16ee1c5ed937596b5450bee8e545804dcb1a26"
+  },
+  {
+   "p": "ideallinie/assets/cars/wing1.ilm",
+   "s": 8216,
+   "h": "5ded2fd4084d918bac38cd17c90afcdb9b070811df24fa8a217126f5b07911c6"
+  },
+  {
+   "p": "ideallinie/assets/cars/wing2.ilm",
+   "s": 8424,
+   "h": "8e2665559362b6c2d8d8f5045521ecee9298f3e8faf790ef323518cfae0ea8e2"
+  },
+  {
+   "p": "ideallinie/assets/cars/wing3.ilm",
+   "s": 9492,
+   "h": "c8f4d4355e5cf81be84acbe496fa3a39ea1b87fa5063fc01dacc14d1ad3bfcc9"
+  },
+  {
+   "p": "ideallinie/assets/cars/wing4.ilm",
+   "s": 16724,
+   "h": "5546c4c94bbdb696412efeb23e3d12c389c5e0e70c572c6a028103a6878b6e6e"
+  },
+  {
+   "p": "ideallinie/assets/cars/wing5.ilm",
+   "s": 14144,
+   "h": "d76cdd9407babf1968adbaa7da8e04a6a84cd063cf25d45250eafc05aadc9426"
+  },
+  {
+   "p": "ideallinie/assets/fonts/breit.woff2",
+   "s": 21352,
+   "h": "0b281bf2f4179c06ba68f0a427f2341287c41eacc2ce9d534c6f5c513ac633fb"
+  },
+  {
+   "p": "ideallinie/assets/fonts/text-fett.woff2",
+   "s": 21724,
+   "h": "65a47caa5183b035bf78d0f93adbe5cea500333410259c54abf2de356740df7e"
+  },
+  {
+   "p": "ideallinie/assets/fonts/text.woff2",
+   "s": 20960,
+   "h": "7c0597b1b0c771139c958982210f05b275993037f0f3ba20d7a9300a0741dc80"
+  },
+  {
+   "p": "ideallinie/assets/hdr/abend.hdr",
+   "s": 1173154,
+   "h": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34"
+  },
+  {
+   "p": "ideallinie/assets/hdr/city.hdr",
+   "s": 524337,
+   "h": "f0d115d3be5977465ff5883d6b269f7758ee6c08cdc76e9f66cca2e3259f5144"
+  },
+  {
+   "p": "ideallinie/assets/hdr/dunst.hdr",
+   "s": 702293,
+   "h": "3d5b95033feb1fbbe3881ecbbda5e3732dc0476201b0f16c3d430ad69659cc08"
+  },
+  {
+   "p": "ideallinie/assets/hdr/nacht.hdr",
+   "s": 1393622,
+   "h": "2b94f1046750f91616b1442236edd233142608c8452f76b4c427a4c2901b352b"
+  },
+  {
+   "p": "ideallinie/assets/hdr/night.hdr",
+   "s": 524337,
+   "h": "55f7b50954b257431ead0db43f6c36bd4fa5952d66f46bd023b1055d82c916f4"
+  },
+  {
+   "p": "ideallinie/assets/hdr/tag.hdr",
+   "s": 1435119,
+   "h": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+  },
+  {
+   "p": "ideallinie/assets/musik/garage.m4a",
+   "s": 1703824,
+   "h": "fcf4566aac6c1e1105b724cab9e40ad2a0cf799260a114fe90ea6980981bc3bf"
+  },
+  {
+   "p": "ideallinie/assets/musik/gipfel.m4a",
+   "s": 1705494,
+   "h": "87bc04f84c5b99c2bb4906c154c3fd812371e1c67181122b9633574be77a34f6"
+  },
+  {
+   "p": "ideallinie/assets/musik/hafen.m4a",
+   "s": 1610181,
+   "h": "4ac2127fd80b1597ca82414af1223dfcac06588ab30d6c1197da43d153442023"
+  },
+  {
+   "p": "ideallinie/assets/musik/ideallinie.m4a",
+   "s": 1637938,
+   "h": "77d6c488bf0eacb9957fb5a8e46783541c97925fe0bb7fa43289530607495c03"
+  },
+  {
+   "p": "ideallinie/assets/musik/kaltstart.m4a",
+   "s": 1652910,
+   "h": "852cc2bfc307ecb52fe59334d24a978d3f7e14796de283284e64d80b4966dd1f"
+  },
+  {
+   "p": "ideallinie/assets/musik/nachtschicht.m4a",
+   "s": 1691976,
+   "h": "746f7f8271de3710e6a90220534e5cf05073ef3ba56716c005785e47d54baf19"
+  },
+  {
+   "p": "ideallinie/assets/musik/redline.m4a",
+   "s": 1747249,
+   "h": "b09d89cb6aec1e140bdc76836da4ffc1126c7984b6e4770572dd1f836bba97e5"
+  },
+  {
+   "p": "ideallinie/assets/musik/regenlicht.m4a",
+   "s": 1639329,
+   "h": "48a76279f71a47ba42e0f837a7269badc366022277411f49b020329dd8d206ae"
+  },
+  {
+   "p": "ideallinie/assets/tex/asphalt.webp",
+   "s": 128304,
+   "h": "fcc668dd624ef11bdf555949f208993e6d934d20ddb83aaedc0c613cf28d5a0d"
+  },
+  {
+   "p": "ideallinie/assets/tex/asphalt_n.webp",
+   "s": 330452,
+   "h": "03a043f1cb5ceabfd112f9bc78bb14333183aa382481d15fc2e62c74abdf9a42"
+  },
+  {
+   "p": "ideallinie/assets/tex/bark_birch.webp",
+   "s": 50484,
+   "h": "a582847f73c61a90cb877425f6208721da5492ddc67cce1160e31a12dc214517"
+  },
+  {
+   "p": "ideallinie/assets/tex/bark_oak.webp",
+   "s": 78180,
+   "h": "ee0fab0ed7a3e65c9730d0dc9a9eb6dd4d7580aa29a4c3062cb7d252ddd93158"
+  },
+  {
+   "p": "ideallinie/assets/tex/bark_palm.webp",
+   "s": 10222,
+   "h": "b938e1e89fcb3ff4b27f389813c99bdc1b6725f29c7b0cc495b663cbe8aff088"
+  },
+  {
+   "p": "ideallinie/assets/tex/bark_pine.webp",
+   "s": 58868,
+   "h": "ecf76b3e3d74c4a7b2b060d8f11e113c37437b014bad04caa6f347658ded9312"
+  },
+  {
+   "p": "ideallinie/assets/tex/dry.webp",
+   "s": 181526,
+   "h": "e9c472913aa3212d8d7642d41c77666ab55a7854bba678df079ba79303cb9609"
+  },
+  {
+   "p": "ideallinie/assets/tex/dry_n.webp",
+   "s": 102250,
+   "h": "3906036e29a08c33617f87788e0f889a6d83f80e9d7adf55dcc98213a3a0ff44"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac0.webp",
+   "s": 149880,
+   "h": "e1c34281f129c702d5765a2931d9ef82673711a6c391ef0f276c892c4cae2411"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac0_e.webp",
+   "s": 4384,
+   "h": "d1a83747f34187d42721604d300a31dc273dc604769cff958982532357035961"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac0_n.webp",
+   "s": 45502,
+   "h": "17a50f6f6337666b07414be536527345a4e58ab3b727b922c252dd2e8b1c07a1"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac1.webp",
+   "s": 166420,
+   "h": "be610993ea472063513bb8b822a2031f72e65b0498283efe3495d69eda4f852f"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac1_e.webp",
+   "s": 4590,
+   "h": "29681190f9a0becc8cad8743167bec44d34ebab61c90c3c63189ef0a9146e634"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac1_n.webp",
+   "s": 50462,
+   "h": "d9e43bd4bae2e52589acdd72e58e392bf7290535d464b8e1c5887ea1f4abcced"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac2.webp",
+   "s": 176716,
+   "h": "439fc7866903650079426add509dbd222cb6d50b0c48e193f45565f3d3131973"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac2_e.webp",
+   "s": 7306,
+   "h": "f27376390e726e4ea8d03e358eb572992ff44a0c3bc1575b9dd1ac9dc2507d06"
+  },
+  {
+   "p": "ideallinie/assets/tex/fac2_n.webp",
+   "s": 50038,
+   "h": "ab28003c38e1e97af5ed7e6a600e8685b0ac5b27e0fa919d36e0b36008c4565a"
+  },
+  {
+   "p": "ideallinie/assets/tex/flakes.webp",
+   "s": 170792,
+   "h": "ac1d10cba075383c30c6447a5fb341edc2633d8aee8448c4f86f5e0b290b162a"
+  },
+  {
+   "p": "ideallinie/assets/tex/forest.webp",
+   "s": 337432,
+   "h": "037521017d0079e5c919c3b25446097cb1d9e19deddcfb0dc40cc0787f0fb827"
+  },
+  {
+   "p": "ideallinie/assets/tex/forest_n.webp",
+   "s": 91426,
+   "h": "48fd7a3cea971af2ad7f15c72a506b794578b718153d6ec079d882ab4840aaf0"
+  },
+  {
+   "p": "ideallinie/assets/tex/grass.webp",
+   "s": 205562,
+   "h": "7bd61dc608da3c3e5069a59559fef6d53a68540bca01550c438af40f34a0f745"
+  },
+  {
+   "p": "ideallinie/assets/tex/grass_n.webp",
+   "s": 89908,
+   "h": "9e0a99b66cc4e11177623373d40b83137f59faf588d24b38fb2c413583be8fbc"
+  },
+  {
+   "p": "ideallinie/assets/tex/imp_busch.webp",
+   "s": 29080,
+   "h": "4dfac36c401631a91abfda5a05c6fa4058aea36bc739b9228b7824eb2ef46286"
+  },
+  {
+   "p": "ideallinie/assets/tex/imp_eiche.webp",
+   "s": 20046,
+   "h": "a2a2d5ccb7eda06616459ab37b15df7661d4b6e9155336ed4d147c439d0a302a"
+  },
+  {
+   "p": "ideallinie/assets/tex/imp_esche.webp",
+   "s": 33014,
+   "h": "dd0c01b7c328fcd88a4273d03ee470ef6e4151a1a3685d6609aacacca3ea3760"
+  },
+  {
+   "p": "ideallinie/assets/tex/imp_espe.webp",
+   "s": 23128,
+   "h": "87e0e2f4317e02058b6fb1acd8c041885bb8bee081fc376469feff831cd54b70"
+  },
+  {
+   "p": "ideallinie/assets/tex/imp_fichte.webp",
+   "s": 19054,
+   "h": "a2bd3732d05c8d698361e12ad9acf3f0918b8fc212f41c6a4afb476e74fb4cbb"
+  },
+  {
+   "p": "ideallinie/assets/tex/imp_kiefer.webp",
+   "s": 16426,
+   "h": "0470fd8b0aef4a506c08ed20ec03efc8681192d5bdb7bac69e34e94e737cad16"
+  },
+  {
+   "p": "ideallinie/assets/tex/leaf_ash.webp",
+   "s": 53370,
+   "h": "139ae02af0c8766a1da981721f3d4d6d07acaf092cc0c0789b379f7015d39ddc"
+  },
+  {
+   "p": "ideallinie/assets/tex/leaf_aspen.webp",
+   "s": 53766,
+   "h": "f446d50a97509567022b6da8504bbc513c8062ee015bcf5c21b25b2275cf3ec3"
+  },
+  {
+   "p": "ideallinie/assets/tex/leaf_oak.webp",
+   "s": 70840,
+   "h": "d85466622084005925181eb6b3b8eccd38e9de9db47b9edefb650df6d3887569"
+  },
+  {
+   "p": "ideallinie/assets/tex/leaf_palm.webp",
+   "s": 71612,
+   "h": "88ce3a5886b5ffd1e3e18fc94795719ebf0f19140e85d439f9da7156eabcb8a0"
+  },
+  {
+   "p": "ideallinie/assets/tex/leaf_pine.webp",
+   "s": 103268,
+   "h": "0f7cfb8256665d78902776eecfe24ecef46f615224ec5a1caf7f2b7896f03919"
+  },
+  {
+   "p": "ideallinie/assets/tex/mud.webp",
+   "s": 182330,
+   "h": "00baa2e63173dddeacef521add208bc388671cfe025ab9f3bf7759a41bf70278"
+  },
+  {
+   "p": "ideallinie/assets/tex/mud_n.webp",
+   "s": 85856,
+   "h": "2566ebcf3582f69673c9cf176eb3502dca1d12b93eacf173c70cbcc3ca695460"
+  },
+  {
+   "p": "ideallinie/assets/tex/noise.webp",
+   "s": 132146,
+   "h": "76fd8e358de52b66ef7c0da7ae0ef1a111811cd67c1c34a7af55a22bbd154d89"
+  },
+  {
+   "p": "ideallinie/assets/tex/paving.webp",
+   "s": 142076,
+   "h": "4ea992726b1415e1881d2a7230c262672ab27d20c824f7f3ab92e507f0543370"
+  },
+  {
+   "p": "ideallinie/assets/tex/paving_n.webp",
+   "s": 24364,
+   "h": "9ef6484d3f940c7027df9ae526b74cd61d1f630729cacefdd755792d9192e5a8"
+  },
+  {
+   "p": "ideallinie/assets/tex/plaster.webp",
+   "s": 104328,
+   "h": "8bf095ce84177eafb283bd453e78412331a7d4b49d6410a57c280fa0e13474a4"
+  },
+  {
+   "p": "ideallinie/assets/tex/plaster_n.webp",
+   "s": 57006,
+   "h": "0cbb3780524da27f431b709bb92156c7589ba45a4be57a505838db956938d9c6"
+  },
+  {
+   "p": "ideallinie/assets/tex/rock.webp",
+   "s": 311494,
+   "h": "94733eaefd9752cb5aa180d053558eeb42ad29ad6e485fbe015d72d1bafe00d0"
+  },
+  {
+   "p": "ideallinie/assets/tex/rock_n.webp",
+   "s": 48376,
+   "h": "4c44649e4025e93d9daeffca16bdde48e513daf643d9c8334c0ccf6594817d1f"
+  },
+  {
+   "p": "ideallinie/assets/tex/sand.webp",
+   "s": 259968,
+   "h": "e4d31150f9f9db578c08fb955317d3b490d0808d42c3756791b44af5b708ba42"
+  },
+  {
+   "p": "ideallinie/assets/tex/sand_n.webp",
+   "s": 61134,
+   "h": "80919a4f32bedffab530ff7bbf49d3069e2bc64a1a5a5c8d634b15e2cfef90a2"
+  },
+  {
+   "p": "ideallinie/assets/tex/snow.webp",
+   "s": 76760,
+   "h": "6254ecc73ac98a6254472a1b102ed15b9eb0b6e161dbbd97cf55d414b1650446"
+  },
+  {
+   "p": "ideallinie/assets/tex/snow_n.webp",
+   "s": 60076,
+   "h": "fbc751115b9ec2a45734ccee47fc7cef38390f8cd1b454b49f37701d0e289659"
+  },
+  {
+   "p": "ideallinie/assets/tex/stone.webp",
+   "s": 191552,
+   "h": "a997b015f2c390d31620ed9fd7cef5ea8a938c24df03739409b3e5bc9d8ed423"
+  },
+  {
+   "p": "ideallinie/assets/tex/stone_n.webp",
+   "s": 83630,
+   "h": "1fab27ab705ba0fa485190b60f87782af78de01a86a839ce7139a9ca303876dc"
+  },
+  {
+   "p": "ideallinie/assets/tex/water_n.webp",
+   "s": 15930,
+   "h": "a5e98f8e5b165d8ff1d7d1bf47cf6b460eb42f39bcf3d07cfea110d823d8c1df"
+  },
+  {
+   "p": "ideallinie/assets/trees/busch.ilm",
+   "s": 67468,
+   "h": "6cbec6dc4a6bd928de46eeb9d7277801c8e7f37f94fdfac37428d2772e16da6a"
+  },
+  {
+   "p": "ideallinie/assets/trees/eiche.ilm",
+   "s": 36124,
+   "h": "8e0fa3ebead530ad13d08bb1bca6176e26ed332ce402f531d3fd972b5244ca5e"
+  },
+  {
+   "p": "ideallinie/assets/trees/esche.ilm",
+   "s": 47132,
+   "h": "14673f1906c993639f016ed3fb407cc68be2b3a5aede80ceeb84e223bbb61542"
+  },
+  {
+   "p": "ideallinie/assets/trees/espe.ilm",
+   "s": 43440,
+   "h": "3c468e483004d027244c787ce779a8040ea66a04b95adfd02a35ac6e159e4425"
+  },
+  {
+   "p": "ideallinie/assets/trees/fichte.ilm",
+   "s": 76056,
+   "h": "345051d8dd5e245fe28d9e02a9ff6ee3328b47dfb07c37a087d15ef01bd8c4dd"
+  },
+  {
+   "p": "ideallinie/assets/trees/kiefer.ilm",
+   "s": 66404,
+   "h": "d0665ac120d764f345b77b6d7f991b7feaa5476a1d240c861ad1c90fd3e97fb9"
+  },
+  {
+   "p": "ideallinie/assets/trees/palme.ilm",
+   "s": 7868,
+   "h": "9802455525f9b6b36740cfc464474e34838b03fa5c28bf033928fd2e0714fd3f"
+  },
+  {
+   "p": "ideallinie/card.jpg",
+   "s": 76722,
+   "h": "bf2bab51360249e34e84571e536cea4b8794a7c51101c679a121f4116cfaa394"
+  },
+  {
+   "p": "ideallinie/game.js",
+   "s": 1080749,
+   "h": "0ca4415e45ef087a59608b7cfbca18696740a28e7102b2de14345d5a2efcf1a8"
+  },
+  {
+   "p": "ideallinie/index.html",
+   "s": 5385,
+   "h": "9543e64f7852f0e9a1dee17c57caeed7ed6e621882013185d0df6285f8457348"
+  },
+  {
+   "p": "ideallinie/manifest.webmanifest",
+   "s": 790,
+   "h": "b1a10e9725935c0ddd01025c0629d07d368a85cfefbe4a1b63b2a0764936029d"
+  },
+  {
+   "p": "ideallinie/stil.css",
+   "s": 14203,
+   "h": "ebd34e7e6af2cd25577518ce580315e04c0e6ee4522760b11a8fca5a4e431d88"
+  },
+  {
+   "p": "ideallinie/sw.js",
+   "s": 2016,
+   "h": "49498663edf04e578f9393a502285836761ee602380725856517d31cf67b0769"
   },
   {
    "p": "impressum.html",
@@ -19738,8 +20388,8 @@
   },
   {
    "p": "modes.js",
-   "s": 3501,
-   "h": "23f8cb43fe15b57f47bf1bb54bba2b8adebe8a2cdd832bda7e8a671743a9857c"
+   "s": 3545,
+   "h": "272c2798dee4400e8b452b8aa6356ee573b7b43807030d50a12d9baf3c0fa756"
   },
   {
    "p": "partyverse/app/assets/app-Bn702yge.js",
@@ -36098,8 +36748,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242803,
-   "h": "61f878e6dd1f7fa1a519453c69afca5596a89f12dcb63bc7bbe42ee3f87b28d0"
+   "s": 245330,
+   "h": "75297850cd26494040c8a239a2ec39ada5e6ec3de3357f5693b8ac3bb4f18d2d"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -39197,6 +39847,11 @@
    "h": "72c4990a6e09e1051d54c05aa1d1b08f346bfafc432941b6427537d3599ef391"
   },
   {
+   "p": "thumbs/ideallinie.webp",
+   "s": 31868,
+   "h": "ab7dec0029d92eaeb2a6892a420d8e4645005bed2d818f884b5d2be11f311344"
+  },
+  {
    "p": "thumbs/klavierlicht.webp",
    "s": 9212,
    "h": "c7c79cf8894fb239b4f05b8914a61b4479d4fda6ec8de28bcefca65ffd8689e1"
@@ -39323,8 +39978,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 2175,
-   "h": "5798560a8c24f68e67360fd328d2954fec0dbfd3429ed2ed528b108b23d43cc6"
+   "s": 2201,
+   "h": "4875bbb431827915d84aeb1b6eabfd46503504df0a8cf1ba5206890e455d519d"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
