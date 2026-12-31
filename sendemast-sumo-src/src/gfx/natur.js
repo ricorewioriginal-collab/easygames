@@ -1,0 +1,21 @@
+// Baeume, Farne und Felsen (Poly Haven, CC0) als Instanzen mit Wind und Nebel.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'meshoptimizer';
+import { U, GEM } from './material.js';
+const N = {}; let L = null;
+export function ladeNatur(base) { return L || (L = new Promise((ok, no) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(base + 'natur.glb', g => { g.scene.updateMatrixWorld(true); g.scene.traverse(p => { if (!p.name.startsWith('p_')) return; const inv = p.matrixWorld.clone().invert(), teile = [], box = new THREE.Box3(); p.traverse(m => { if (!m.isMesh) return; const mt = inv.clone().multiply(m.matrixWorld); m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox.clone().applyMatrix4(mt)); teile.push({ geo: m.geometry, mat: m.material, mt, krone: /krone/.test(m.name) || m.material.alphaTest > 0 }); }); N[p.name.slice(2)] = { teile, box }; }); ok(); }, undefined, no))); }
+function mat(src, krone, o) {
+  const m = new THREE.MeshStandardMaterial({ map: src.map, normalMap: krone ? null : src.normalMap, roughness: krone ? .75 : .9, metalness: 0, side: krone ? THREE.DoubleSide : THREE.FrontSide, alphaTest: krone ? .38 : 0, color: src.color }); const F = { uTon: { value: new THREE.Vector4(...(o.ton || [1, 1, 1]), o.ton ? (o.tonK ?? 1) : 0) }, uSch: { value: o.schnee || 0 } };
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, U, F); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;uniform float uZeit;uniform vec3 uWind;').replace('#include <beginnormal_vertex>', krone ? '#include <beginnormal_vertex>\nobjectNormal=normalize(mix(objectNormal,normalize(position+vec3(0.,.35,0.)),.72));' : '#include <beginnormal_vertex>')
+    .replace('#include <project_vertex>', `vec4 wp=modelMatrix*instanceMatrix*vec4(transformed,1.);${krone ? 'float ph=instanceMatrix[3].x*.7+instanceMatrix[3].z*.5;float wk=length(uWind.xz)+.25;wp.xyz+=vec3(sin(uZeit*1.5+ph+wp.y*.6),sin(uZeit*2.3+wp.x*1.3)*.35,cos(uZeit*1.2+ph))*.055*wk+sin(uZeit*5.+wp.x*5.+wp.z*4.)*.012*wk;' : ''}vW=wp.xyz;vec4 mvPosition=viewMatrix*wp;gl_Position=projectionMatrix*mvPosition;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;uniform vec4 uTon;uniform float uSch;' + GEM).replace('#include <map_fragment>', '#include <map_fragment>\n{float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,uTon.rgb*(.25+2.6*l),uTon.a);}').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nvec3 wN=normalize((vec4(normal,0.)*viewMatrix).xyz);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.92,1.),smoothstep(.15,.6,wN.y)*uSch);')
+      .replace('#include <opaque_fragment>', `${krone ? 'outgoingLight+=diffuseColor.rgb*uSonneF*.13*pow(max(dot(normalize(vW-cameraPosition),uSonne),0.),2.);' : ''}outgoingLight+=diffuseColor.rgb*punkte(vW,wN);outgoingLight=nebel(outgoingLight,vW);\n#include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'nat' + krone + !!m.normalMap; return m;
+}
+/** liste: [x,y,z,hoehe,drehung,neigung] ; hoehe = Zielhoehe in Metern (bei Felsen groesste Kante) */
+export function pflanze(name, liste, o = {}) {
+  const g = new THREE.Group(), P = N[name]; if (!P || !liste.length) return g; const sz = P.box.getSize(new THREE.Vector3()), ref = o.fels ? Math.max(sz.x, sz.y, sz.z) : sz.y, D = new THREE.Object3D(), M = new THREE.Matrix4(), c = P.box.getCenter(new THREE.Vector3());
+  for (const t of P.teile) { const m = new THREE.InstancedMesh(t.geo, mat(t.mat, t.krone, o), liste.length); liste.forEach((p, i) => { const k = p[3] / ref; D.position.set(p[0], p[1], p[2]); D.rotation.set(p[5] || 0, p[4] || 0, (p[5] || 0) * .6); D.scale.setScalar(k); D.updateMatrix(); M.copy(D.matrix).multiply(new THREE.Matrix4().makeTranslation(-c.x, -P.box.min.y - (o.fels ? sz.y * .22 : 0), -c.z)).multiply(t.mt); m.setMatrixAt(i, M); }); m.castShadow = !!o.schatten; if (o.schatten && t.krone) m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t.mat.map, alphaTest: .38 }); m.receiveShadow = true; m.computeBoundingSphere(); g.add(m); }
+  return g;
+}

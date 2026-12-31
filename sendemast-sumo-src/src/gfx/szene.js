@@ -1,0 +1,23 @@
+// Haelt Bild, Licht, Kamera, Welt und Ring zusammen.
+import * as THREE from 'three';
+import { Bild } from './bild.js'; import { U, baueTexturen } from './material.js'; import { maleHimmel, setzeLicht } from './himmel.js'; import { ladeNatur } from './natur.js'; import { ladeModelle } from './modell.js'; import { Welt } from './welt.js'; import { Arena } from './arena.js'; import { THEMEN } from './themen.js'; import { wetter } from './wetter.js'; import { Fx } from './fx.js'; import { ARENEN } from '../data/daten.js';
+const texs = {}; let BASE = '';
+export const tex = n => { if (texs[n]) return texs[n]; const t = new THREE.TextureLoader().load(BASE + 'tex/' + n + '.webp', () => { t.da = true; }, undefined, () => { t.da = true; }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (n.endsWith('_d')) t.colorSpace = THREE.SRGBColorSpace; return texs[n] = t; };
+export class Szene {
+  constructor(cv, q = 2) { this.b = new Bild(cv); this.R = this.b.R; this.b.stufe(q); this.S = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(36, 1, .25, 700); this.kampf = new THREE.Group(); this.S.add(this.kampf); this.fx = new Fx(700); this.S.add(this.fx.m); const L = this.L = new THREE.DirectionalLight(0xffffff, 1); L.castShadow = true; L.shadow.normalBias = .025; L.shadow.bias = -.0004; Object.assign(L.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 70 }); this.S.add(L, L.target); this.pm = new THREE.PMREMGenerator(this.R); this.t = 0; this.zeitQ(q); }
+  get q() { return this.b.q; }
+  zeitQ(q) { const n = [1024, 1536, 2048, 2560][q]; this.L.shadow.mapSize.set(n, n); this.L.shadow.map?.dispose(); this.L.shadow.map = null; this.L.shadow.radius = q > 1 ? 2.5 : 1; }
+  async lade(base, onP) { BASE = base; baueTexturen(); let a = 0, b = 0; const p = () => onP?.(a * .75 + b * .25); await Promise.all([ladeModelle(base, k => { a = k; p(); }), ladeNatur(base).then(() => { b = 1; p(); })]); }
+  /** Welt und Ring einer Arena aufbauen */
+  baue(i, neu) {
+    if (this.idx === i && !neu) { this.ringNeu(); return; } this.idx = i; const T = this.T = THEMEN[i], q = this.q; this.welt?.weg(); if (this.welt) this.S.remove(this.welt.g); if (this.wet) { this.S.remove(this.wet); this.wet.geometry.dispose(); } this.him?.dispose(); this.env?.dispose();
+    setzeLicht(T); this.him = maleHimmel(this.R, T, [512, 768, 1024, 1024][q]); this.env = this.pm.fromCubemap(this.him.texture); this.S.environment = this.env.texture; this.S.environmentIntensity = T.umg ?? .8; this.S.background = this.him.texture; this.L.color.setRGB(...T.licht); this.L.position.copy(U.uSonne.value).multiplyScalar(34); this.fx.clear();
+    this.welt = new Welt(i, ARENEN[i], T, tex, q, this.him.texture); this.S.add(this.welt.g); this.ringNeu(); if (T.wetter) { this.wet = wetter(T.wetter[0], Math.round(T.wetter[1] * [.4, .7, 1, 1.4][q])); this.S.add(this.wet); } this.wind0 = U.uWind.value.clone();
+  }
+  ringNeu() { if (this.arena) { this.arena.weg(); this.kampf.remove(this.arena.g); } this.arena = new Arena(this.idx, ARENEN[this.idx], this.T, tex, this.q); this.kampf.add(this.arena.g); this.kampf.rotation.set(0, 0, 0); }
+  bereit() { return Object.values(texs).every(t => t.da); }
+  /** Punktlichter: die vier wichtigsten, Gefahren zuerst */
+  lichter(ziel) { const t = this.t, A = []; for (const l of this.arena.licht) A.push([l[0], l[1], l[2], l[3], l[4], l[5] ?? 1, 0]); for (const l of this.extra || []) A.push([...l, 0]); for (const l of this.welt.l) A.push([l[0], l[1], l[2], l[3] * 1.5, l[4], 1 - l[5] * .25 * (.5 + .5 * Math.sin(t * 9 + l[0] * 3) * Math.sin(t * 5.3 + l[2])), 5 + Math.hypot(l[0] - ziel.x, l[2] - ziel.z)]); A.sort((a, b) => a[6] - b[6]); for (let i = 0; i < 4; i++) { const l = A[i]; if (l) { U.uLicht.value[i].set(l[0], l[1], l[2], l[3]); U.uLichtF.value[i].setRGB(l[4][0] * l[5], l[4][1] * l[5], l[4][2] * l[5]); } else U.uLichtF.value[i].setRGB(0, 0, 0); } }
+  schritt(dt, W) { this.t += dt; U.uZeit.value = this.t % 3600; this.arena.schritt(W, dt, this.fx, this.cam); this.welt.schritt(this.t); { const k = this.arena.kipp || [0, 0], r = this.kampf.rotation, f = Math.min(1, dt * 6); r.x += (k[0] - r.x) * f; r.z += (k[1] - r.z) * f; if (this.welt.sockel) this.welt.sockel.rotation.copy(r); } if (W && this.arena.windK != null) U.uWind.value.set(W.wind.x * 1.6 * this.arena.windK + this.wind0.x, 0, W.wind.z * 1.6 * this.arena.windK + this.wind0.z); this.fx.step(dt, this.t); }
+  zeichne() { const c = this.cam, a = this.b.w / this.b.h; if (c.aspect !== a) { c.aspect = a; c.updateProjectionMatrix(); } this.lichter(this.ziel || c.position); this.b.zeichne(this.S, c, this.T); }
+}
