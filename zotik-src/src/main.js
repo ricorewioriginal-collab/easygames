@@ -857,11 +857,11 @@ function makeVillager(o){
 
 function makeFelli(){
   const root=new T.Group(),b=new T.Group();root.add(b);
-  const GL=M(0x9be05a,{r:.9,e:0x1a3a08,ei:1}),G2=M(0xd0f08a,{r:.9,e:0x2a3a10,ei:1}),DKG=M(0x4a8a2a,{r:.9});
+  const GL=M(0x9be05a,{r:.9,e:0x1a3a08,ei:.3}),G2=M(0xd0f08a,{r:.9,e:0x2a3a10,ei:.3}),DKG=M(0x4a8a2a,{r:.9});
   b.add(mk(G.sph,GL,0,.32,0,.34,.3,.3));b.add(mk(G.sph,G2,0,.26,.18,.2,.17,.14));
   for(const s of [-1,1]){b.add(mk(G.sph,M(0x1a2a14),s*.1,.4,.27,.045,.06,.03,false));b.add(mk(G.sph,M(0xffffff,{e:0xffffff}),s*.09,.42,.295,.013,.013,.01,false));b.add(mk(G.sph,DKG,s*.14,.03,.07,.1,.06,.14))}
-  for(let i=0;i<3;i++){if(i==1){b.add(mk(G.sph0,M(0xe0382b,{e:0x601010,ei:1}),0,.66,0,.09,.09,.09));continue}const l=mk(G.cone0,M(0x6ac040,{e:0x1a4a10,ei:1}),(i-1)*.14,.62,0,.07,.28,.05);l.rotation.z=(1-i)*.6;b.add(l)}
-  b.add(glow(0xb8ff7a,1.4,0,.4,0,.35));mergeStatic(b);coat(T,root,[[GL,furMat(T,0x9be05a,{len:.05,dens:64,root:.8,tip:1.05})],[G2,furMat(T,0xd0f08a,{len:.05,dens:64,root:.85,tip:1.05})]],TOUCH?4:6);return {root,body:b}}
+  for(let i=0;i<3;i++){if(i==1){b.add(mk(G.sph0,M(0xe0382b,{e:0x601010,ei:1}),0,.66,0,.09,.09,.09));continue}const l=mk(G.cone0,M(0x6ac040,{e:0x1a4a10,ei:.3}),(i-1)*.14,.62,0,.07,.28,.05);l.rotation.z=(1-i)*.6;b.add(l)}
+  b.add(glow(0xb8ff7a,.5,0,.4,0,.35));mergeStatic(b);coat(T,root,[[GL,furMat(T,0x9be05a,{len:.05,dens:64,root:.8,tip:.95})],[G2,furMat(T,0xd0f08a,{len:.05,dens:64,root:.85,tip:.95})]],TOUCH?4:6);return {root,body:b}}
 
 /* ---------- Gegner ---------- */
 function makeRiftling(){const neu=TFX().make('rissling',0x6a4ad0,false);if(neu)return neu;const root=new T.Group(),b=new T.Group();root.add(b);
@@ -2327,15 +2327,7 @@ function updEnemyC(e,dt){let a=null;
   if(!a||pl.dead){updEnemy(e,dt);return}
   const sx=pl.x,sz=pl.z;pl.x=a.x;pl.z=a.z;CTGT=a;try{updEnemy(e,dt)}finally{pl.x=sx;pl.z=sz;CTGT=null}}
 function syncParty(){for(const a of CMP.splice(0)){scene.remove(a.P.root);KEEPX.delete(a.P.root)}for(const id of S.party)addCmp(id);rebuildMates()}
-const MFACE={};
-/* Porträt eines Gefährten: Kopf der echten 3D-Figur aus der Nähe in ein kleines Bild rendern (statt Emoji) */
-function cmpPortrait(id){if(MFACE[id]||FACE[id])return;const a=CMP.find(c=>c.id===id);if(!a||!a.P||!a.P.root||mode!=='play')return setTimeout(()=>{if(S.party.includes(id)&&!MFACE[id]&&(MFACE['#'+id]=(MFACE['#'+id]||0)+1)<6)cmpPortrait(id)},1500);
-  try{const r=a.P.root,bx=new THREE.Box3().setFromObject(r),h=bx.max.y-bx.min.y;if(!(h>.3&&h<30))return;const c=bx.getCenter(new THREE.Vector3());c.y=bx.max.y-h*.14;const cam=new THREE.PerspectiveCamera(28,1,.05,60),dd=h*.8,fy=r.rotation.y;cam.position.set(c.x+Math.sin(fy)*dd,c.y+h*.03,c.z+Math.cos(fy)*dd);cam.lookAt(c);
-    const N=96,rt=new THREE.WebGLRenderTarget(N,N),bg=scene.background,fg=scene.fog,pr=renderer.getRenderTarget(),vis=fox.root.visible;scene.background=new THREE.Color(0x1d2a52);scene.fog=null;fox.root.visible=false;
-    renderer.setRenderTarget(rt);renderer.render(scene,cam);const px=new Uint8Array(N*N*4);renderer.readRenderTargetPixels(rt,0,0,N,N,px);renderer.setRenderTarget(pr);scene.background=bg;scene.fog=fg;fox.root.visible=vis;rt.dispose();
-    const cv2=document.createElement('canvas');cv2.width=cv2.height=N;const g=cv2.getContext('2d'),im=g.createImageData(N,N);for(let y=0;y<N;y++)im.data.set(px.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);g.putImageData(im,0,0);
-    MFACE[id]=cv2.toDataURL('image/jpeg',.82);document.querySelectorAll('#mates .pm[data-id="'+id+'"]').forEach(e=>{e.textContent='';e.style.backgroundImage='url('+MFACE[id]+')';e.classList.add('ph')})}catch(e){}}
-function rebuildMates(){const m=document.getElementById('mates');m.querySelectorAll('.pm').forEach(e=>e.remove());for(const id of S.party){const d=PARTY[id],i=document.createElement('i');i.className='pm';i.dataset.id=id;i.title=d.n+(CSK[id]?' – '+CSK[id].n+' (antippen)':'');i.style.borderColor=d.css;if(FACE[id])i.style.backgroundImage='url('+FACE[id]+')';else if(MFACE[id])i.style.backgroundImage='url('+MFACE[id]+')',i.classList.add('ph');else{i.textContent=d.em;setTimeout(()=>cmpPortrait(id),700)}const b=document.createElement('b');b.className='hpb';i.appendChild(b);let tm=0,lp=0;i.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();lp=0;clearTimeout(tm);tm=setTimeout(()=>{lp=1;cmpSkill(id)},450)});i.addEventListener('pointerup',ev=>{ev.preventDefault();ev.stopPropagation();clearTimeout(tm);if(!lp)setLead(S.lead===id?null:id)});i.addEventListener('pointerleave',()=>clearTimeout(tm));i.classList.toggle('lead',S.lead===id);m.appendChild(i)}}
+function rebuildMates(){const m=document.getElementById('mates');m.querySelectorAll('.pm').forEach(e=>e.remove());for(const id of S.party){const d=PARTY[id],i=document.createElement('i');i.className='pm';i.dataset.id=id;i.title=d.n+(CSK[id]?' – '+CSK[id].n+' (antippen)':'');i.style.borderColor=d.css;if(FACE[id])i.style.backgroundImage='url('+FACE[id]+')';else{i.textContent=d.em;i.style.backgroundImage='radial-gradient(circle at 50% 35%,'+d.css+'aa,#14203f 78%)'}const b=document.createElement('b');b.className='hpb';i.appendChild(b);let tm=0,lp=0;i.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();lp=0;clearTimeout(tm);tm=setTimeout(()=>{lp=1;cmpSkill(id)},450)});i.addEventListener('pointerup',ev=>{ev.preventDefault();ev.stopPropagation();clearTimeout(tm);if(!lp)setLead(S.lead===id?null:id)});i.addEventListener('pointerleave',()=>clearTimeout(tm));i.classList.toggle('lead',S.lead===id);m.appendChild(i)}}
 {const f=document.getElementById('face');if(f)f.addEventListener('pointerup',()=>{if(S.lead)setLead(null)})}
 function partyLeave(id,silent){const i=S.party.indexOf(id);if(i<0)return;S.party.splice(i,1);const a=CMP.find(c=>c.id===id);if(a){scene.remove(a.P.root);KEEPX.delete(a.P.root);CMP.splice(CMP.indexOf(a),1)}rebuildMates();if(!silent)toast('👋 '+PARTY[id].n+' verlässt die Gruppe');saveGame(true)}
 const kept=()=>S.party.filter(id=>PERM.includes(id)||S.fl['gk_'+id]);
