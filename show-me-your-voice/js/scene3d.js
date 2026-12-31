@@ -11,7 +11,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const q = new URLSearchParams(location.search);
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sysReduced = matchMedia('(prefers-reduced-motion: reduce)').matches; let reduced = sysReduced;   // dazu „Weniger Bewegung“ in den Spiel-Einstellungen (siehe frame)
 const mobile = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 700;
 const cv = document.createElement('canvas'); cv.id = 'c3d'; cv.setAttribute('aria-hidden', 'true');
 let r;
@@ -42,13 +42,14 @@ const ledTex = new THREE.CanvasTexture(led); ledTex.colorSpace = THREE.SRGBColor
 const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 7), new THREE.MeshBasicMaterial({ map: ledTex, toneMapped: false, color: 0x8c8c8c })); wall.position.set(0, 4.3, -6); s.add(wall);
 const wallFrame = new THREE.Mesh(new THREE.BoxGeometry(16.5, 7.5, 0.3), metal); wallFrame.position.set(0, 4.3, -6.2); s.add(wallFrame);
 const side = [-11.5, 11.5].map(x => { const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 7), new THREE.MeshBasicMaterial({ map: ledTex, toneMapped: false, color: 0x555555 })); m.position.set(x, 4.3, -4.6); m.rotation.y = -Math.sign(x) * 0.5; s.add(m); return m; });
-let ledText = 'SHOW ME YOUR VOICE', ledHue = 320;
+let ledText = '', ledHue = 320;   // ohne Text (Titel, Startbildschirm): Equalizer
 function drawLed(t, e) {
   const w = led.width, h = led.height;
   const g = lg.createLinearGradient(0, 0, w, h); g.addColorStop(0, `hsl(${ledHue - 60},80%,${14 + e * 10}%)`); g.addColorStop(0.5, `hsl(${ledHue},90%,${30 + e * 14}%)`); g.addColorStop(1, `hsl(${ledHue + 40},95%,${24 + e * 10}%)`);
   lg.fillStyle = g; lg.fillRect(0, 0, w, h);
   lg.lineWidth = 3; for (let i = 0; i < 22; i++) { const rr = ((i * 26 + t * 60) % 600); lg.strokeStyle = `rgba(255,255,255,${0.12 * (1 - rr / 600)})`; lg.beginPath(); lg.arc(w / 2, h / 2, rr, 0, 7); lg.stroke(); }
   lg.fillStyle = '#fff'; lg.textAlign = 'center'; lg.textBaseline = 'middle'; lg.shadowColor = '#ff6ad0'; lg.shadowBlur = 30;
+  if (!ledText) { for (let i = 0; i < 32; i++) { const v = Math.abs(Math.sin(t * 1.7 + i * 0.55) * Math.cos(t * 0.9 + i * 0.23)), n = 1 + Math.round(v * 9); for (let k = 0; k < n; k++) { lg.fillStyle = k > 7 ? 'rgba(255,201,60,.8)' : `rgba(255,255,255,${0.5 - k * 0.035})`; lg.fillRect(i * 32 + 4, h - 34 - k * 38, 24, 28); } } }
   const words = ledText.split(' '); const half = Math.ceil(words.length / 2);
   const l1 = words.length > 2 ? words.slice(0, half).join(' ') : ledText, l2 = words.length > 2 ? words.slice(half).join(' ') : '';
   lg.font = '900 96px Impact, "Arial Black", sans-serif';
@@ -245,12 +246,12 @@ function buildStageFigures() {
   }
 }
 Promise.all(KCLS.map(c => loader.loadAsync('assets3d/kk-' + c + '.glb').then(g => { KK[c] = g; })).concat(fetch('assets3d/kk-moves.json').then(r2 => r2.json()).then(list => { list.forEach(j => { kmoves[j.name] = THREE.AnimationClip.parse(j); }); })))
-  .then(() => { kkReady = true; addMic(); buildStageFigures(); buildFigures(); }).catch(e => console.warn('3D-Figuren', e));
+  .then(() => { kkReady = true; addMic(); buildStageFigures(); buildFigures(); window.dispatchEvent(new Event('smyv3d-ready')); }).catch(e => console.warn('3D-Figuren', e));
 function setTint(hex) { look.tint = hex; if (kkReady) buildStageFigures(); }
 
 // ---------- Notenbahn (3D-Highway) ----------
 const HW = new THREE.Group(); s.add(HW); HW.visible = false;
-const LANE_COL = [0x3a86ff, 0x22c55e, 0xf4b400, 0xff4d8d];
+const LANES_STD = [0x2f7bff, 0x22c55e, 0xf4b400, 0xff3d8b], LANES_CB = [0x0072b2, 0x009e73, 0xe69f00, 0xcc79a7]; let LANE_COL = LANES_STD;
 const laneMeshes = [], ringsM = [], noteMeshes = [];
 const noteGeo = new THREE.SphereGeometry(1, 24, 16); noteGeo.scale(1, 0.55, 1);
 for (let i = 0; i < 4; i++) {
@@ -260,6 +261,7 @@ for (let i = 0; i < 4; i++) {
 }
 const hitBar = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.03), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, toneMapped: false })); hitBar.rotation.x = -Math.PI / 2; HW.add(hitBar);
 const noteMat = LANE_COL.map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.6, metalness: 0.3, roughness: 0.2 }));
+function laneColors(cb) { LANE_COL = cb ? LANES_CB : LANES_STD; LANE_COL.forEach((c, i) => { laneMeshes[i].material.color.set(c); ringsM[i].material.color.set(c); noteMat[i].color.set(c); noteMat[i].emissive.set(c); }); }   // Farbenblind-Modus gilt auch für die 3D-Bahn
 const missMat = new THREE.MeshStandardMaterial({ color: 0x333344, transparent: true, opacity: 0.4 });
 function noteMesh(k) { while (noteMeshes.length <= k) { const m = new THREE.Mesh(noteGeo, noteMat[0]); HW.add(m); noteMeshes.push(m); } return noteMeshes[k]; }
 const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -FLOOR - 0.02), tmpV = new THREE.Vector3();
@@ -269,8 +271,10 @@ const VX = 80, ZX = -80;   // Villa und Zitterraum liegen neben dem Studio
 // ---------- Kamera-Einstellungen je Bildschirm ----------
 const SHOTS = {
   stage: { p: [0, 3.9, 14.5], t: [0, 1.5, 0], fov: 30, hue: 320, orbit: 0.35 },
-  title: { p: [0, 3.4, 13.5], t: [0, 2.1, -1], fov: 34, hue: 300, orbit: 0.6 },
-  menu: { p: [-4.5, 3.8, 13], t: [0.5, 1.5, 0], fov: 32, hue: 280, orbit: 0.4, up: 0.34 },   // up: im Hochformat Bild nach oben schieben, unten liegen die Kacheln
+  title: { p: [-2.2, 2.3, 9.5], t: [-2.1, 1.55, 0], fov: 34, hue: 300, orbit: 0.3 },   // Figur rechts, Logo links
+  titleP: { p: [0, 2.6, 10.5], t: [0, 0.9, 0], fov: 40, hue: 300, orbit: 0.3 },
+  menu: { p: [-3.4, 2.2, 8.6], t: [-1.7, 0.75, 0], fov: 32, hue: 280, orbit: 0.3 },   // Figur rechts oben, Kacheln darunter
+  menuP: { p: [-1.6, 2.4, 9.6], t: [0, 1.35, 0], fov: 36, hue: 280, orbit: 0.3, up: 0.31 },   // up: im Hochformat Bild nach oben schieben, unten liegen die Kacheln
   backstage: { p: [VX + 7, 6.5, 10], t: [VX, 0.8, 0], fov: 46, hue: 30, orbit: 0.2, dim: 0.75 },
   zitter: { p: [ZX, 1.9, 7.5], t: [ZX, 1.35, 0], fov: 34, hue: 230, orbit: 0.25, dim: 1 },
   chairs: { p: [0.4, 2.1, 3.2], t: [0, 1.25, 7.8], fov: 40, hue: 200, orbit: 0.2 },
@@ -282,27 +286,29 @@ const SHOTS = {
 };
 let shot = SHOTS.title, shotName = 'title', blend = 1;
 const camP = new THREE.Vector3(...shot.p), camT = new THREE.Vector3(...shot.t); let camFov = shot.fov, dim = 1, camUp = 0, camUpSet = 0;
-function setShot(name) { const n = SHOTS[name] ? name : 'stage'; if (n === shotName) return; shotName = n; shot = SHOTS[n]; blend = 0; if (n === 'win') boom(240, 0, 9, 0, 6, [0xffd23f, 0xff4d8d, 0x3a86ff, 0xffffff]); }
+function setShot(name) { const up = innerHeight > innerWidth * 1.15 && SHOTS[name + 'P'], n = up ? name + 'P' : SHOTS[name] ? name : 'stage'; if (n === shotName) return; shotName = n; shot = SHOTS[n]; blend = 0; if (n === 'win') boom(240, 0, 9, 0, 6, [0xffd23f, 0xff4d8d, 0x3a86ff, 0xffffff]); }
 
 // ---------- Nachbearbeitung ----------
 let comp = null;
 if (!mobile && !reduced && !q.has('nobloom')) { comp = new EffectComposer(r); comp.addPass(new RenderPass(s, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.5, 0.82)); comp.addPass(new OutputPass()); }
-function resize() { const w = innerWidth, h = innerHeight; r.setSize(w, h, false); cam.aspect = w / h; camUpSet = -1; cam.updateProjectionMatrix(); if (comp) comp.setSize(w, h); }
+function resize() { const w = innerWidth, h = innerHeight; if (/^(menu|title|play)P?$/.test(shotName)) setShot(shotName.replace(/P$/, ''));   // Drehen: passende Einstellung fürs Format
+  r.setSize(w, h, false); cam.aspect = w / h; camUpSet = -1; cam.updateProjectionMatrix(); if (comp) comp.setSize(w, h); }
 addEventListener('resize', resize); resize();
 
 // ---------- Auftritt ----------
 let st = null, seen = new WeakSet(), flash = [0, 0, 0, 0];
 const API = window.SMYV3D = {
-  mode(name) { setShot(name); },
+  mode(name) { if (!st) ledText = ''; setShot(name); },
   text(t) { if (t) ledText = String(t).toUpperCase().slice(0, 40); },
   tint(hex) { setTint(hex); },
-  bind(stage) { st = stage; seen = new WeakSet(); setShot(innerHeight > innerWidth ? 'playP' : 'play'); },
+  bind(stage) { st = stage; laneColors(document.body.classList.contains('cb')); seen = new WeakSet(); setShot('play'); },
   unbind() { st = null; HW.visible = false; },
   jury(i, on) { if (buzz[i]) buzz[i].material.color.set(on ? 0xff1a30 : 0x551018); },
   cheer(n) { boom(n || 160, 0, 8.5, 0, 5, [0xffd23f, 0xff4d8d, 0x3a86ff, 0x22c55e, 0xffffff]); },
   ready: true,
   portrait(id, lk, w, h) { return portrait(typeof id === 'object' ? id : specFor(id, lk), w, h); },
   spec: specFor, isReady() { return kkReady; },
+  kit: { THREE, makeChar, specFor },   // für tools/make-smyv-covers.cjs (Kachelbilder)
   player(lk) { pSpec = lk ? Object.assign({}, lk.kkSpec || specFor('p' + (lk.seed || ''), lk)) : null; if (!kkReady) return; buildStageFigures(); if (player) { const pos = player.position.clone(), ry = player.rotation.y; V.remove(player); const p = makeChar(playerSpec()); p.f.position.copy(pos); p.f.rotation.y = ry; V.add(p.f); player = p.f; pMix = p.m; p.play('Idle', 0); pAct = p; } },
   dbg() { return { cam: cam.position.toArray().map(v => +v.toFixed(2)), walk: walkSt.on, x: walkSt.x, z: walkSt.z, player: !!player, moves: Object.keys(kmoves).length }; }
 };
@@ -310,7 +316,7 @@ window.dispatchEvent(new Event('smyv3d'));
 
 function drawHighway() {
   const p = st && st.part; const on = !!(p && p.type === 'rhythm' && st.cv && !st.done);
-  const hideJ = on || shotName === 'menu' || shotName === 'title'; HW.visible = on; desk.visible = !hideJ; judges.forEach(x => { x.j.visible = !hideJ; }); if (!on) return;
+  const hideJ = on || /^(menu|title)/.test(shotName); HW.visible = on; desk.visible = !hideJ; judges.forEach(x => { x.j.visible = !hideJ; }); if (!on) return;
   const W = innerWidth, H = innerHeight, rc = st.cv.getBoundingClientRect(), g = st.laneGeo();
   const yHit = rc.top + g.hitY, xs = [0, 1, 2, 3].map(i => rc.left + g.x0 + (i + 0.5) * g.lw);
   const pts = xs.map(x => screenToFloor(x, yHit, W, H)); if (pts.some(v => !v)) { HW.visible = false; return; }
@@ -431,8 +437,8 @@ function stepWalk(dt) {
   let near = null, nd = 1.6; for (const k of walkSt.spots) { const sp = SPOTS[k], d = Math.hypot(sp[0] - walkSt.x, sp[1] - walkSt.z); if (d < nd) { nd = d; near = k; } }
   walkSt.near = near;
   // Beschriftungen über den Orten
-  if (walkSt.labels) walkSt.labels.forEach(b => { const sp = SPOTS[b.dataset.w]; tmpV.set(VX + sp[0], 2.3, sp[1]).project(cam); const vis = tmpV.z < 1;
-    b.style.transform = `translate(-50%,-50%) translate(${(tmpV.x * 0.5 + 0.5) * innerWidth}px,${(-tmpV.y * 0.5 + 0.5) * innerHeight}px)`; b.style.opacity = vis ? 1 : 0; b.classList.toggle('near', b.dataset.w === near); });
+  if (walkSt.labels) walkSt.labels.forEach(b => { const sp = SPOTS[b.dataset.w]; tmpV.set(VX + sp[0], 2.3, sp[1]).project(cam); const vis = tmpV.z < 1 && Math.abs(tmpV.x) < 0.97 && Math.abs(tmpV.y) < 0.97;
+    b.style.transform = `translate(-50%,-50%) translate(${(tmpV.x * 0.5 + 0.5) * innerWidth}px,${(-tmpV.y * 0.5 + 0.5) * innerHeight}px)`; b.style.opacity = vis ? 1 : 0; b.style.visibility = vis ? '' : 'hidden'; b.classList.toggle('near', b.dataset.w === near); });
   // Kamera folgt
   const tp = new THREE.Vector3(VX + walkSt.x * 0.8, 5.2, walkSt.z + 7.5); camP.lerp(tp, Math.min(1, dt * 3)); camT.lerp(new THREE.Vector3(VX + walkSt.x, 1.1, walkSt.z - 1), Math.min(1, dt * 4));
 }
@@ -448,6 +454,7 @@ const clock = new THREE.Clock(); let slowT = 0, quality = 2, tAcc = 0, lastE = 0
 function frame() {
   raf = requestAnimationFrame(frame);
   if (document.hidden) return;
+  reduced = sysReduced || document.body.classList.contains('reduced');
   const rawDt = clock.getDelta(), dt = Math.min(0.05, rawDt); tAcc += dt;
   slowT = rawDt > 0.045 ? slowT + rawDt : Math.max(0, slowT - rawDt * 0.5);   // langsames Gerät: Qualität automatisch senken
   if (slowT > 2.5 && quality > 0) { quality--; slowT = 0; if (quality === 1) { comp = null; r.shadowMap.enabled = false; } else { r.setPixelRatio(0.7); s.fog.density = 0.03; } } const t = reduced ? 1 : tAcc;
@@ -458,7 +465,7 @@ function frame() {
   const orb = shot.orbit * Math.sin(t * 0.15);
   const tp = new THREE.Vector3(...shot.p); tp.x += orb * 3; tp.y += Math.sin(t * 0.3) * 0.1 * shot.orbit;
   if (!walkSt.on) camP.lerp(tp, reduced ? 1 : 0.02 + k * 0.06); if (!walkSt.on) camT.lerp(new THREE.Vector3(...shot.t), reduced ? 1 : 0.04 + k * 0.06); camFov += (shot.fov - camFov) * 0.06;
-  const upT = innerHeight > innerWidth * 1.15 ? (shot.up || 0) : 0; camUp += (upT - camUp) * (reduced ? 1 : 0.08); if (Math.abs(camUp - upT) < 0.002) camUp = upT;
+  const upT = innerHeight > innerWidth * 1.15 ? (shot.up || (walkSt.on ? 0.16 : 0)) : 0; camUp += (upT - camUp) * (reduced ? 1 : 0.08); if (Math.abs(camUp - upT) < 0.002) camUp = upT;
   cam.position.copy(camP); cam.lookAt(camT);
   if (Math.abs(cam.fov - camFov) > 0.01 || camUp !== camUpSet) { cam.fov = camFov; camUpSet = camUp; if (camUp) cam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * camUp, innerWidth, innerHeight); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }
   dim += ((shot.dim || 1) - dim) * 0.05; s.fog.density += ((walkSt.on || shotName === 'backstage' ? 0.006 : shotName === 'zitter' ? 0.02 : 0.03) - s.fog.density) * 0.1; r.toneMappingExposure = 0.55 + 0.4 * dim;

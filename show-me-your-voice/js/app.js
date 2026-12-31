@@ -74,23 +74,40 @@
     if (window.SMYV3D && SMYV3D.player) { const lk = save.profile && save.profile.look, k = JSON.stringify(lk || null); if (k !== go.lk && (!SMYV3D.isReady || SMYV3D.isReady())) { go.lk = k; SMYV3D.player(lk); } }
     if (window.SMYV3D) SMYV3D.mode(id === 'sTitle' || id === 'sLoad' ? 'title' : id === 'sMenu' ? 'menu' : BG[id] || 'stage');
     if (RENDER[id]) RENDER[id](arg);
-    focusFirst(el);
+    if (id === 'sStage') { if (document.activeElement) document.activeElement.blur(); } else focusFirst(el);   // auf der Bühne darf Enter nicht auf der Pause-Taste liegen
+    hints();
   }
   function sub(id, arg) { backTo[id] = cur; go(id, arg); }
   function back() { go(backTo[cur] || 'sMenu'); }
   function focusFirst(root) {
-    const f = root.querySelector('[data-focus]') || root.querySelector('.mi, .btn:not([disabled]), .opt');
+    const vis = q => Array.from(root.querySelectorAll(q)).find(x => x.getClientRects().length);   // versteckte Knöpfe können keinen Fokus bekommen
+    const f = vis('[data-focus]') || vis('.mi, .btn:not([disabled]), .opt');
     if (f) try { f.focus({ preventScroll: true }); } catch (e) { /* alt */ }
   }
 
   // Overlay
-  let ovEsc = null;
+  let ovEsc = null, ovFrom = null;
   function overlay(html, binds) {
-    $('#ovBox').innerHTML = html; $('#ov').hidden = false;
+    if ($('#ov').hidden) ovFrom = document.activeElement;
+    $('#ovBox').innerHTML = html; $('#ov').hidden = false; $('#ovBox').scrollTop = 0;
     $('#ovBox').querySelectorAll('[data-act]').forEach(b => { b.onclick = () => { A.sfx('click'); const f = binds[b.dataset.act]; if (f) f(b); }; });
-    ovEsc = binds.esc || closeOv; focusFirst($('#ovBox'));
+    ovEsc = binds.esc || closeOv; focusFirst($('#ovBox')); hints();
   }
-  function closeOv() { $('#ov').hidden = true; $('#ovBox').innerHTML = ''; ovEsc = null; const el = document.getElementById(cur); if (cur !== 'sStage') focusFirst(el); }
+  function closeOv() {
+    $('#ov').hidden = true; $('#ovBox').innerHTML = ''; ovEsc = null; hints();
+    if (cur === 'sStage') return;
+    if (ovFrom && ovFrom.isConnected && ovFrom.getClientRects().length) ovFrom.focus({ preventScroll: true }); else focusFirst(document.getElementById(cur));   // zurück zu dem Knopf, der das Fenster geöffnet hat
+  }
+  // Hinweisleiste unten (PC, TV, Controller): zeigt die passenden Tasten zum gerade benutzten Gerät
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const backEl = () => document.querySelector('#' + cur + ' [data-back], #' + cur + ' #singX, #' + cur + ' [data-b="menu"], #' + cur + ' [data-o="leave"]');   // was Esc/Ⓑ auf dieser Seite auslöst
+  function hints() {
+    const pad = document.documentElement.classList.contains('eg-pad'), ov = !$('#ov').hidden, walk = document.body.classList.contains('walking') && !ov;
+    const on = !/^(sLoad|sTitle|sStage)$/.test(cur) && (pad || fine.matches); document.body.classList.toggle('hinted', on); if (!on) return;
+    const k = (a, b, t) => `<span><kbd>${pad ? a : b}</kbd>${t}</span>`, back = ov || backEl();
+    $('#hints').innerHTML = k('✥', walk ? 'WASD' : 'Pfeile', walk ? 'Laufen' : 'Bewegen') + k('A', 'Enter', walk ? 'Benutzen' : 'Auswählen') + (back || cur === 'sBack' ? k('B', 'Esc', back ? 'Zurück' : 'Menü') : '');
+  }
+  addEventListener('easygames:pad', hints);
   function confirmBox(title, text, yes, onYes) {
     overlay(`<h3>${title}</h3><p>${text}</p><button class="btn red" data-act="y" type="button">${yes}</button><button class="btn" data-act="n" type="button">Abbrechen</button>`,
       { y: () => { closeOv(); onYes(); }, n: closeOv });
@@ -102,7 +119,8 @@
     if (!d || !root) return;
     const t = document.activeElement;
     if (t && t.tagName === 'INPUT' && (t.type === 'text' || t.type === 'search' || t.type === 'url' || (t.type === 'range' && d[0]))) return;
-    const els = Array.from(root.querySelectorAll('button:not([disabled]), a[href], input, summary')).filter(x => x.offsetParent !== null && !x.closest('.pads'));
+    if (t && t.tagName === 'SELECT' && d[1]) return;   // Auswahlliste: hoch/runter ändert den Eintrag, links/rechts verlässt sie
+    const els = Array.from(root.querySelectorAll('button:not([disabled]), a[href], input:not([type=file]), select, summary')).filter(x => x.offsetParent !== null && !x.closest('.pads'));
     if (!els.length) return;
     e.preventDefault();
     if (!t || !els.includes(t)) { els[0].focus(); return; }
@@ -122,7 +140,7 @@
     if (cur === 'sBack' && document.body.classList.contains('walking') && $('#ov').hidden && /^(Arrow(Up|Down|Left|Right)|Key[WASD]|Enter|Space|KeyF)$/.test(e.code) && !(e.target && e.target.closest && e.target.closest('input,textarea,select'))) { e.preventDefault(); return; }   // Villa: Figur läuft
     if (!$('#ov').hidden) { if (e.code === 'Escape') { e.preventDefault(); if (ovEsc) ovEsc(); } else navKeys(e, $('#ovBox')); return; }
     if (cur === 'sTitle' && (e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyF')) { e.preventDefault(); start(); return; }
-    if (e.code === 'Escape') { const b = document.querySelector('#' + cur + ' [data-back]'); if (b) { e.preventDefault(); b.click(); } return; }
+    if (e.code === 'Escape') { const b = backEl(); if (b) { e.preventDefault(); b.click(); } return; }
     navKeys(e, document.getElementById(cur));
   });
   document.addEventListener('click', e => {
@@ -137,20 +155,35 @@
   $('#bStart').onclick = start;
   $('#sTitle').addEventListener('pointerdown', e => { if (!e.target.closest('button')) start(); });
 
-  // Konsolen-Menü wie eine TV-Show: Rubriken links, „Monitor“ rechts erklärt den gewählten Punkt (auf dem Handy unten)
+  // Startbildschirm wie auf der Konsole: Reihe mit Bild-Kacheln, darunter runde System-Knöpfe, großer Titel zum gewählten Punkt
+  const SYS = { prof: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>', set: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>',
+    help: '<path d="M7 7h10a5 5 0 0 1 5 5.5c0 3-1 5.5-3 5.5-1.8 0-2.2-3-4-3H9c-1.8 0-2.2 3-4 3-2 0-3-2.5-3-5.5A5 5 0 0 1 7 7Z"/><path d="M8 9.5v3M6.5 11h3M16 11h.01"/>', cred: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/>' };
   RENDER.sMenu = () => {
     const s = save.season, p = save.profile, running = p && s && s.status === 'backstage';
-    const G = [['🏆 Karriere', [running && ['cont', '▶', 'Karriere fortsetzen', 'Weiter in deiner Staffel: ' + D.ROUNDS[s.round].name + '.', esc(p.name) + ' · ' + D.ROUNDS[s.round].name],
-        ['new', '🌟', 'Neue Karriere', 'Avatar bauen, zum Casting und durch die ganze Staffel – Recall, Mottoshow, Battle, Finale.']]],
-      ['🎤 Bühne frei', [['free', '🎤', 'Freies Casting', 'Ein Auftritt vor der Jury – mit Klavierlicht-Songs (Noten im Takt) oder echt gesungen.'], ['sing', '🎙️', 'Vorsingen & Karaoke', 'Über 400 Karaoke-Songs, Genre-Challenges und der Song des Tages – du singst ins Mikrofon.'],
-        ['party', '🎉', 'Karaoke-Abend', 'Mehrere Sänger, ein Gerät, eine Siegerehrung.'], ['online', '🌐', 'Online-Show', 'Live-Show mit Freunden – jede Person auf dem eigenen Gerät, beitreten per Link, Code oder QR-Code.']]],
-      ['✨ Extras', [['train', '🏋️', 'Training', 'Drei Minispiele mit Coach Sophie.'], ['bonus', '❄️', 'Winterglanz-Gala', 'Bonus-Challenge · Rekord ' + (save.best || 0) + '.'], ['arch', '📺', 'Show-Archiv', 'Alle Folgen der echten Show auf YouTube.']]],
-      ['⚙️ Mehr', [['prof', '👤', 'Profil & Erfolge', p ? esc(p.name) + ' · Level ' + S.level(p.xp) : 'Noch kein Avatar.'], ['set', '⚙️', 'Einstellungen', 'Ton, Mikrofon, Jury, Barrierefreiheit.'], ['help', '🎮', 'Steuerung & Tutorial', 'So wird gespielt.'], ['cred', 'ℹ️', 'Credits', 'Über SHOW ME YOUR VOICE und die Musik-Quellen.']]]];
-    $('#menuList').innerHTML = G.map(([h, items]) => `<p class="mGroup">${h}</p>` + items.filter(Boolean).map(([id, ic, t, d, sub2]) => `<button class="mi${id === 'cont' || (!running && id === 'new') ? ' hero' : ''}" data-m="${id}" data-i="${esc(d)}" data-ic="${ic}" type="button"><i>${ic}</i><b>${t}</b>${sub2 ? `<small>${sub2}</small>` : ''}</button>`).join('')).join('');
-    $('#menuWho').textContent = p ? p.name : 'Willkommen im Studio!'; $('#menuStat').textContent = p ? 'Level ' + S.level(p.xp) + ' · ' + (p.fans || 0) + ' Fans' : 'Bau dir deinen Avatar und ab ins Casting';
-    const info = b => { if (!b) return; const box = $('#menuInfo'); box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''; if (b.scrollIntoView && document.body.classList.contains('has3d')) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); box.innerHTML = `<i>${b.dataset.ic}</i><b>${b.querySelector('b').textContent}</b><p>${b.dataset.i}</p>`; };
-    $('#menuList').querySelectorAll('.mi').forEach(b => { b.onfocus = b.onmouseenter = () => info(b); }); info($('#menuList .mi'));
+    const G = [['Karriere', [running && ['cont', 'Karriere fortsetzen', 'Weiter in deiner Staffel: ' + D.ROUNDS[s.round].name + '.', esc(p.name) + ' · ' + D.ROUNDS[s.round].name],
+        ['new', 'Neue Karriere', 'Avatar bauen, zum Casting und durch die ganze Staffel – Recall, Mottoshow, Battle, Finale.']]],
+      ['Bühne frei', [['free', 'Freies Casting', 'Ein Auftritt vor der Jury – mit Klavierlicht-Songs (Noten im Takt) oder echt gesungen.'], ['sing', 'Vorsingen & Karaoke', 'Über 400 Karaoke-Songs, Genre-Challenges und der Song des Tages – du singst ins Mikrofon.'],
+        ['party', 'Karaoke-Abend', 'Mehrere Sänger, ein Gerät, eine Siegerehrung.'], ['online', '🌐 Online-Show', 'Live-Show mit Freunden – jede Person auf dem eigenen Gerät, beitreten per Link, Code oder QR-Code.']]],
+      ['Extras', [['train', 'Training', 'Drei Minispiele mit Coach Sophie.'], ['bonus', 'Winterglanz-Gala', 'Bonus-Challenge · Rekord ' + (save.best || 0) + '.'], ['arch', 'Show-Archiv', 'Alle Folgen der echten Show auf YouTube.']]]];
+    const sys = [['prof', 'Profil', p ? esc(p.name) + ' · Level ' + S.level(p.xp) + ' · deine Werte und Erfolge.' : 'Noch kein Avatar – hier baust du ihn.', 'Profil & Erfolge'], ['set', 'Einstellungen', 'Ton, Mikrofon, Jury, Barrierefreiheit und Google-Spielstand.'], ['help', 'Steuerung', 'So wird gespielt – mit Tutorial.', 'Steuerung & Tutorial'], ['cred', 'Credits', 'Über SHOW ME YOUR VOICE und die Musik-Quellen.']];
+    $('#menuList').innerHTML = '<div class="tiles">' + G.map(([h, items]) => `<p class="mGroup">${h}</p>` + items.filter(Boolean).map(([id, t, d, sub2]) => `<button class="mi tile${id === 'cont' || (!running && id === 'new') ? ' hero' : ''}" style="background-image:url(img/tile-${id}.webp)" data-m="${id}" data-i="${esc(d)}" type="button"><b>${t}</b>${sub2 ? `<small>${sub2}</small>` : ''}</button>`).join('')).join('')
+      + '</div><div class="sysRow">' + sys.map(([id, t, d, long]) => `<button class="mi sys" data-m="${id}" data-i="${esc(d)}" data-t="${esc(long || t)}" type="button"><svg viewBox="0 0 24 24" aria-hidden="true">${SYS[id]}</svg><b>${t}</b></button>`).join('') + '</div>';
+    menuFace(); $('#menuWho').textContent = p ? p.name : 'Willkommen im Studio!'; $('#menuStat').textContent = p ? 'Level ' + S.level(p.xp) + ' · ' + (p.fans || 0) + ' Fans' : 'Bau dir deinen Avatar und ab ins Casting';
+    const info = (b, scroll) => { if (!b) return; const box = $('#menuInfo'); if (box.dataset.cur !== b.dataset.m) { box.dataset.cur = b.dataset.m; box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap'); }
+      if (scroll && b.classList.contains('tile')) b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
+      box.innerHTML = `<b>${esc(b.dataset.t || b.querySelector('b').textContent)}</b><p>${esc(b.dataset.i)}</p>`; };
+    $('#menuInfo').dataset.cur = '';
+    $('#menuList').querySelectorAll('.mi').forEach(b => { b.onfocus = () => info(b, true); b.onmouseenter = () => info(b); }); info($('#menuList .mi')); clockTick();
   };
+  function menuFace() { const p = save.profile; $('#menuFace').innerHTML = p ? AV.svg(p.look, 'happy') : '<img src="img/kk-rico.jpg" alt="">'; }
+  function clockTick() { const d = new Date(); $('#menuClock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  setInterval(() => { if (cur === 'sMenu') clockTick(); }, 10000);
+  // 3D-Figuren fertig geladen: eigene Figur auf die Bühne stellen und offene Ansichten auf 3D umstellen
+  addEventListener('smyv3d-ready', () => {
+    go.lk = JSON.stringify((save.profile && save.profile.look) || null); if (save.profile) SMYV3D.player(save.profile.look);
+    if (cur === 'sMenu') menuFace(); else if (cur === 'sAvatar') RENDER.sAvatar();
+  });
+  $('#menuList').addEventListener('wheel', e => { const t = e.target.closest('.tiles'); if (t && t.scrollWidth > t.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); t.scrollLeft += e.deltaY; } }, { passive: false });   // Mausrad blättert durch die Kacheln
   $('#menuList').addEventListener('click', e => {
     const b = e.target.closest('[data-m]'); if (!b) return;
     const m = b.dataset.m, p = save.profile;
@@ -160,7 +193,7 @@
       const running = save.season && save.season.status === 'backstage' && save.season.round > 0;
       overlay(`<h3>🌟 Neue Karriere</h3>${running ? '<p class="muted">Deine laufende Staffel wird dabei beendet.</p>' : ''}
         <button class="btn gold" data-act="season" type="button">Neue Staffel mit ${esc(p.name)}</button>
-        <button class="btn" data-act="ava" type="button">Neuen Avatar erstellen</button>
+        <button class="btn" data-act="ava" type="button">Neuen Avatar erstellen<br><small>Level, Fans und Erfolge starten dann von vorn</small></button>
         <button class="btn sm" data-act="x" type="button">Abbrechen</button>`,
       { season: () => { closeOv(); startSeason(); }, ava: () => { closeOv(); openAvatar('fresh'); }, x: closeOv });
     } else if (m === 'online') openOnline();
@@ -385,7 +418,7 @@
     const asgBox = asg ? `<div class="banner gold assign">${asg.img ? `<img class="jimg" src="${asg.img}" alt="">` : ''}<span>🎯 <b>${esc(asg.name)}</b> hat dir einen Song zugeteilt:<br><b>„${esc(asg.t)}“</b></span></div>` : '';
     const pickRow = (group, src) => `<div class="chips">${Object.keys(src).map(k => chip(group, k, src[k].name)).join('')}</div><p class="optDesc">${esc((src[prep[group]] || {}).desc || '')}</p>`;
     $('#prepBox').innerHTML = `
-      <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>${career ? def.icon + ' ' + def.name : '🎤 Freies Casting'}</h2><span class="onair">● LIVE</span></header>
+      <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>${career ? def.icon + ' ' + def.name : '🎤 Freies Casting'}</h2><span class="onair">LIVE</span></header>
       <div class="showCard">${motto ? `<p class="motto">🎭 Motto: <b>${motto.name}</b></p>` : ''}<div class="flow">${flow2.map(x => `<span>${x}</span>`).join('<i>›</i>')}</div><p class="muted">${esc(career ? def.rule : 'Zum Üben – zählt nicht für die Staffel. Weiter mit 2 von 3 Jury-Ja.')}</p>${rivalTxt}</div>
       ${real ? asgBox : kasg ? `<div class="banner gold assign">${kasg.img ? `<img class="jimg" src="${kasg.img}" alt="">` : ''}<span>🎯 <b>${esc(kasg.name)}</b> hat dir ein Klavierlicht-Stück zugeteilt:<br><b>„${esc(kasg.kl.title)}“</b></span></div>` : ''}
       <h3><span class="stepN">1</span> Auftritt</h3><div class="opts two">${opt('how', 'game', '🎹 Klavierlicht-Songs', 'Echte Noten im Takt – Tasten, Touch, Controller oder Mikro')}${opt('how', 'sing', '🎙️ Echt singen', 'Ins Mikro singen – die Jury hört zu')}</div>
@@ -473,7 +506,7 @@
         ${before.length ? '<p class="muted">Schon vor der Jury:</p>' + before.map(c => { const a = S.aiPerf(s, c, 0), j = S.judge(a.crit, c.style, s.seed, 0, c.id), y = j.filter(x => x.yes).length; return `<span class="tag ${y >= 2 ? 'ok' : 'bad'}">${esc(c.name)} ${y >= 2 ? '✅' : '❌'} ${y}/3</span>`; }).join('') : '<p class="muted">Du bist als Erste/r dran!</p>'}</div>`;
     }
     const kl = prep.how !== 'sing' && prep.kl;
-    $('#talkBox').innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>${talk.casting ? '🎤 Vor der Jury' : '🎙️ Interview'}</h2><span></span></header>
+    $('#talkBox').innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>${talk.casting ? '🎤 Vor der Jury' : '🎙️ Interview'}</h2><span></span></header>
       ${kl ? `<div class="panel"><p>🎹 Dein Song: <b>${esc(kl.title)}</b> · ${esc(kl.artist || '')}</p></div>` : ''}${wait}<div class="panel" id="talkQ"></div>`;
     talkStep();
   };
@@ -557,7 +590,7 @@
     $('#snow').hidden = !cfg.bonus || reduced();
     $('#rivalBox').hidden = true;
     const pads = $('#pads'); pads.className = 'pads' + (('ontouchstart' in window || navigator.maxTouchPoints > 0) ? '' : ' auto');
-    stage = new ST.Stage({ canvas: $('#cv'), pads, parts: cfg.parts, settings: save.settings, mic, ext: cfg.ext, bonus: !!cfg.bonus, hints: cfg.hints, captions: caption, juryStop: !!cfg.juryStop,
+    stage = new ST.Stage({ canvas: $('#cv'), pads, parts: cfg.parts, settings: Object.assign({}, save.settings, { reduced: reduced() }), mic, ext: cfg.ext, bonus: !!cfg.bonus, hints: cfg.hints, captions: caption, juryStop: !!cfg.juryStop,
       onPart: (i, p) => {
         if (mic && (p.type === 'pitch' || p.type === 'rhythm')) A.micStart().catch(() => {}); else A.micStop();
         pads.classList.toggle('pitch', p.type === 'pitch'); pads.classList.toggle('hide', p.type === 'rival');
@@ -614,7 +647,8 @@
     return ytCur;
   }
   $('#stSync').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b || !stage || !ytCur) return; const d = +b.dataset.d; stage.shift(d); ytCur.beat0 += d; save.ytSync = save.ytSync || {}; save.ytSync[ytCur.vid] = Math.round(((save.ytSync[ytCur.vid] || 0) + d) * 1000) / 1000; persist(); toast((d > 0 ? '▶ Noten später ' : '◀ Noten früher ') + Math.abs(d * 1000) + ' ms', 1200); });
-  $('#bPause').onclick = () => { if (stage) stage.pause(false); };
+  $('#bPause').onclick = e => { e.currentTarget.blur(); if (stage) stage.pause(false); };   // sonst drückt Enter/Ⓐ beim Spielen den Pause-Knopf
+  $('#stSync').addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); });
   function showPause(auto) {
     A.micStop();   // in der Pause hört niemand zu
     if (ytCur) ytCur.P.pause();
@@ -711,7 +745,7 @@
     const live = sg && out.pts != null ? `<div class="banner gold singRate">${esc(out.title || '')} · 🎯 ${out.pts.toLocaleString('de-DE')} Punkte${out.combo ? ' · beste Combo ×' + out.combo : ''}${out.daily ? `<br><small>📅 Song des Tages: ${out.daily.rec ? '🏆 neuer Tagesrekord! ' : ''}heute bestes Ergebnis ${out.daily.best.toLocaleString('de-DE')} · <a href="../ranglisten.html?game=show-me-your-voice" target="_blank" rel="noopener">Rangliste</a></small>` : ''}${out.turned && out.turned.length ? '<br><small>🔴 Umgedreht: ' + out.turned.map(id => esc(jur(id).name)).join(', ') + '</small>' : ''}</div>` : '';
     const sgHint = sg ? '<p class="hint">Intonation zählt relativ zu deiner eigenen Tonart: Wie genau triffst du Halbtöne und hältst sie? Umfang = tiefe bis hohe Töne, Dynamik = laut und leise.</p>' : '';
     const mult = oc.mult !== 1 ? `<p class="muted center">Ansatz-Faktor ×${String(oc.mult).replace('.', ',')}</p>` : '';
-    return `<h2 class="center">Deine Performance</h2><div class="center"><div class="big">${nf(oc.perf)}</div><p class="muted">von 100 Punkten</p>${credit ? `<p class="hint">${esc(credit)}</p>` : ''}</div>${live}
+    return `<h2 class="center">Deine Performance</h2><div class="center"><div class="dial" style="--p:${Math.max(0, Math.min(100, oc.perf))}"><div class="big">${nf(oc.perf)}</div><p class="muted">von 100 Punkten</p></div>${credit ? `<p class="hint">${esc(credit)}</p>` : ''}</div>${live}
       <div class="stats">${st.map(x => `<span>${x}</span>`).join('')}</div>${mult}${sgHint}${rec}
       <div class="panel">${rows}<p class="hint">Kriterien: 85 % dein Auftritt, 15 % deine Trainingswerte. Daraus bewertet jede Jurorin und jeder Juror mit eigener Gewichtung.</p></div>`;
   }
@@ -838,7 +872,7 @@
       const head = !inNext ? `<div class="banner lose">❌ Battle verloren – und zu wenige Votes.</div>${rico(fill(vo(rnd(D.HOST.out)), { n: name }))}`
         : saved ? `<div class="banner gold">💖 Von der Community gerettet!</div>${rico(fill(vo(D.HOST.saved), { n: name }))}`
           : `<div class="banner win">⚔️ Battle gewonnen gegen ${esc(opp ? cand(opp).name : '')}!</div>${rico(fill(vo(rnd(D.HOST.advance)), { n: name }))}`;
-      return head + `<div class="panel">${quotes}</div><div class="panel"><p><b>Alle Battles</b> (Pfeile = Stimme von Marc, Lena, David)</p><div class="pairs">${pairs}</div>
+      return head + `<div class="panel">${quotes}</div><div class="panel"><p><b>Alle Battles</b> (Pfeile = Stimme von ${(res.panel || D.MAIN_JURY).map(x => esc(jur(x).name)).join(', ')})</p><div class="pairs">${pairs}</div>
         <p class="hint">Gerettet mit den meisten Votes unter den Verlierern: <b>${esc(b.saved ? nm(b.saved) : '–')}</b></p></div>` + rankTable(res, 0, wts);
     }
     if (def.final) {
@@ -908,7 +942,7 @@
   RENDER.sProfile = () => {
     const p = save.profile; if (!p) { go('sMenu'); return; }
     const lv = S.level(p.xp), base = 60 * (lv - 1) * (lv - 1), nxt = 60 * lv * lv;
-    $('#profBox').innerHTML = `<div class="panel avaEdit" style="grid-template-columns:140px 1fr">${AV.svg(p.look, 'happy')}<div>
+    $('#profBox').innerHTML = `<div class="panel avaEdit profBox">${AV.svg(p.look, 'happy')}<div>
       <h2>${esc(p.name)}</h2><p>Level ${lv} · ${p.xp} XP</p>${meter(p.xp - base, nxt - base)}<p>⭐ ${p.fans} Fans</p>
       <button class="btn sm" type="button" id="bEdit">✏️ Avatar bearbeiten</button></div></div>
       <div class="panel"><h3 style="margin-top:0">Fähigkeiten</h3>${S.TRAINABLE.map(k => `<div class="crit"><span>${D.CRIT[k]}</span>${meter(p.attrs[k])}<b>${p.attrs[k]}</b></div>`).join('')}
@@ -962,7 +996,7 @@
   let lastBonus = null;
   RENDER.sBonus = () => {
     const lb = lastBonus;
-    $('#bonusBox').innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><span></span><span class="tag gold">Rekord ${save.best}</span></header>
+    $('#bonusBox').innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><span></span><span class="tag gold">Rekord ${save.best}</span></header>
       <div class="bonusHead"><h2>❄️ Winterglanz-Gala ❄️</h2><p>Die festliche Sonderausgabe – unabhängig von deiner Karriere.</p></div>
       ${lb ? `<div class="panel center"><p>Dein Ergebnis</p><div class="big">${lb.score}</div><p>⭐ ${lb.stars} Sterne · Titel: <b>${galaTitle(lb.score)}</b>${lb.record ? ' · <b>NEUER REKORD!</b>' : ''}</p>
         <div class="stats">${lb.parts.map(x => `<span>${x}</span>`).join('')}</div>${lb.credit ? `<p class="hint">${esc(lb.credit)}</p>` : ''}</div>` : ''}
@@ -1132,7 +1166,7 @@
       return `<button type="button" class="opt${ok ? '' : ' lock'}" data-rw="${r.id}" aria-pressed="${save.rew[t] === r.id}" ${ok ? '' : 'disabled'}><b>${r.name}</b><small>${ok ? 'freigeschaltet' : '🔒 ab ' + r.need + ' ★'}</small></button>`; }).join('');
     setBg((D.REWARDS.find(r => r.id === save.rew.stage) || D.REWARDS[5]).bg, true);
     $('#singBox').innerHTML = `
-      <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>${pt ? '🎉 ' + esc(party.players[pt.i]) + ' ist dran' : sing.ctx ? esc(sing.ctx.title) : '🎙️ Freies Vorsingen'}</h2><span></span></header>
+      <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>${pt ? '🎉 ' + esc(party.players[pt.i]) + ' ist dran' : sing.ctx ? esc(sing.ctx.title) : '🎙️ Freies Vorsingen'}</h2><span></span></header>
       ${plain ? `<div class="panel daily"><p><b>📅 Song des Tages:</b> ${esc(ds.title)}</p><p class="muted">Für alle gleich, 60 Sekunden. ${dBest ? 'Dein Rekord heute: <b>' + dBest.toLocaleString('de-DE') + '</b> Punkte' : 'Heute noch nicht gesungen'} · <a href="../ranglisten.html?game=show-me-your-voice" target="_blank" rel="noopener">🏆 Rangliste</a></p>
         <button class="btn gold" type="button" id="singDaily">🎤 Song des Tages singen</button></div>` : ''}
       <p class="singLead">${sing.ctx ? '<b>Jetzt zählt’s!</b> ' : ''}Sing einen Song deiner Wahl – die Jury hört auf <b>Intonation, Stabilität, Stimmumfang und Ausdruck</b>.</p>
@@ -1523,7 +1557,7 @@
   RENDER.sParty = () => {
     const n = party.players.length, total = n * party.rounds, box = $('#partyBox');
     if (!party.on) {
-      box.innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>🎉 Karaoke-Abend</h2><span></span></header>
+      box.innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>🎉 Karaoke-Abend</h2><span></span></header>
         <div class="panel"><p>Ihr singt nacheinander am selben Gerät – jede Person sucht sich ihren Song aus. Die Jury urteilt nach jedem Auftritt, am Ende gibt es die <b>Siegerehrung</b> nach Live-Punkten.</p></div>
         <h3>Wer singt mit?</h3><div class="partyNames">${party.players.map((x, i) => `<div class="row2"><input class="pName" data-pi="${i}" type="text" maxlength="16" value="${esc(x)}" placeholder="Sänger ${i + 1}" aria-label="Name Sänger ${i + 1}">${n > 2 ? `<button class="btn sm" type="button" data-pdel="${i}" aria-label="Sänger ${i + 1} entfernen">✖</button>` : ''}</div>`).join('')}</div>
         ${n < 8 ? '<button class="btn sm violet" type="button" id="pAdd">＋ Sänger hinzufügen</button>' : ''}
@@ -1537,7 +1571,7 @@
     const table = `<div class="panel">${rank.map((r, k) => `<div class="crit"><span>${k + 1}. ${esc(r.name)}</span><b>${r.pts.toLocaleString('de-DE')}</b></div>`).join('')}</div>`;
     if (party.turn < total) {
       const i = party.turn % n, rd = Math.floor(party.turn / n) + 1;
-      box.innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">← Menü</button><h2>🎉 Karaoke-Abend</h2><span>Runde ${rd}/${party.rounds}</span></header>
+      box.innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">‹ Menü</button><h2>🎉 Karaoke-Abend</h2><span>Runde ${rd}/${party.rounds}</span></header>
         <div class="banner gold" style="font-size:1.3em">🎤 Jetzt dran: <b>${esc(party.players[i])}</b></div>
         <button class="btn gold xl" type="button" id="pSing" data-focus style="width:100%">🎶 Song wählen & singen</button>
         <h3>Zwischenstand</h3>${table}
@@ -1545,7 +1579,7 @@
       return;
     }
     const med = ['🥇', '🥈', '🥉'];
-    box.innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">← Menü</button><h2>🏆 Siegerehrung</h2><span></span></header>
+    box.innerHTML = `<header class="bar"><button class="btn sm" data-back type="button">‹ Menü</button><h2>🏆 Siegerehrung</h2><span></span></header>
       <div class="podium">${rank.slice(0, 3).map((r, k) => `<div class="pod p${k + 1}"><div class="medal">${med[k]}</div><b>${esc(r.name)}</b><small>${r.pts.toLocaleString('de-DE')} Punkte</small>${r.best ? `<small class="muted">${esc(r.best.title)}<br>„${esc(r.best.song)}“</small>` : ''}</div>`).join('')}</div>
       ${rank.length > 3 ? `<div class="panel">${rank.slice(3).map((r, k) => `<div class="crit"><span>${k + 4}. ${esc(r.name)}</span><b>${r.pts.toLocaleString('de-DE')}</b></div>`).join('')}</div>` : ''}
       <div class="panel host">${AV.svg(D.HOST.look, 'happy')}<div class="speech"><b>Rico:</b> ${rank[0] && rank[0].pts ? 'Applaus für ' + esc(rank[0].name) + ' – der Star des Abends!' : 'Was für ein Abend!'}</div></div>
@@ -1723,18 +1757,19 @@
     runStage({ mode: 'tutorial', ret: 'sHelp', title: '🎓 Tutorial', bg: 'stage', mic: false,
       parts: [{ type: 'rhythm', len: 22, bpm: 96, style: 'pop', density: 0.5, seed: 4242, shows: 1, title: 'Tutorial: Rhythmus', sub: 'Ganz entspannt' },
         { type: 'pitch', len: 14, bpm: 90, style: 'ballade', seed: 99, title: 'Tutorial: Gesang', sub: 'Halte den Punkt auf der Linie' }],
-      hints: [[{ t: 1.6, d: 4, text: 'Noten fallen – drück, wenn sie den Kreis unten berühren!' }, { t: 5.8, d: 4, text: 'Tastatur ← ↓ ↑ → / D F J K · Touch: große Tasten · Controller: Steuerkreuz' }, { t: 10, d: 2.4, text: 'Gleich kommt ein Show-Moment: drück die angezeigte Spur!' }, { t: 15.5, d: 5, text: 'Combo halten bringt Ausdruck – Fehlgriffe brechen sie.' }],
-        [{ t: 1.4, d: 5, text: '↑/↓ halten oder ziehen: Bleib auf der blauen Linie.' }, { t: 7, d: 5, text: 'Je länger du auf der Linie bist, desto besser deine Stimme.' }]] });
+      hints: [[{ t: 1.6, d: 4, text: 'Noten fallen – drück, wenn sie den Kreis unten berühren!' }, { t: 5.8, d: 4, text: coarseIn() ? 'Tipp auf die großen Tasten unten – oder direkt in die Spur.' : 'Tastatur ← ↓ ↑ → oder D F J K · Controller: Steuerkreuz' }, { t: 10, d: 2.4, text: 'Gleich kommt ein Show-Moment: drück die angezeigte Spur!' }, { t: 15.5, d: 5, text: 'Combo halten bringt Ausdruck – Fehlgriffe brechen sie.' }],
+        [{ t: 1.4, d: 5, text: coarseIn() ? 'Zieh auf dem Bildschirm: Bleib auf der blauen Linie.' : '↑/↓ halten oder ziehen: Bleib auf der blauen Linie.' }, { t: 7, d: 5, text: 'Je länger du auf der Linie bist, desto besser deine Stimme.' }]] });
   };
 
   // ---------- Konfetti ----------
   function confetti() {
     if (reduced()) return;
     const cv = $('#confetti'), c = cv.getContext('2d'), w = cv.width = innerWidth, h = cv.height = innerHeight;
-    const cols = ['#ffc93c', '#ff4d8d', '#8a5cf6', '#3a86ff', '#22c55e', '#fff'];
+    const run = confetti.n = (confetti.n || 0) + 1, cols = ['#ffc93c', '#ff4d8d', '#8a5cf6', '#3a86ff', '#22c55e', '#fff'];
     const ps = Array.from({ length: 110 }, () => ({ x: Math.random() * w, y: -20 - Math.random() * h * 0.5, vx: (Math.random() - 0.5) * 2, vy: 2 + Math.random() * 3, r: Math.random() * 6, s: 4 + Math.random() * 5, c: rnd(cols) }));
     const t0 = performance.now();
     (function f(t) {
+      if (run !== confetti.n) return;   // neues Konfetti löst das alte ab
       c.clearRect(0, 0, w, h);
       for (const p of ps) { p.x += p.vx; p.y += p.vy; p.r += 0.1; c.fillStyle = p.c; c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); c.restore(); }
       if (t - t0 < 3200) requestAnimationFrame(f); else c.clearRect(0, 0, w, h);
@@ -1783,7 +1818,7 @@
     return N;
   }
   const netErr = e => ({ nocode: 'Diese Show gibt es nicht (mehr). Stimmt der Code?', timeout: 'Keine Verbindung – bitte nochmal versuchen.', code: 'Bitte den 4-stelligen Code eingeben.' }[e && e.message] || 'Online ist gerade nicht erreichbar. Prüfe das Internet und versuche es nochmal.');
-  const cleanLook = l => { const o = {}; if (l && typeof l === 'object') for (const k of ['skin', 'hair', 'hairColor', 'outfit', 'outfitColor', 'acc', 'beard', 'piercing']) { const v = l[k]; if (typeof v === 'number' || (typeof v === 'string' && v.length < 24)) o[k] = v; } return o; };
+  const cleanLook = l => { const o = {}; if (l && typeof l === 'object') for (const k of Object.keys(AV.OPT)) { const v = l[k]; if (typeof AV.DEF[k] === 'number' ? Number.isInteger(v) && v >= 0 && v < AV.OPT[k].length : AV.OPT[k].includes(v)) o[k] = v; } return o; };
   const STYLE_ROT = ['pop', 'soul', 'rock', 'ballade'];
   const ON_MODES = [['song', '🎹 Klavierlicht-Songs'], ['beat', '🥁 Noten · Takt'], ['sing', '🎙️ Echt singen']];
   function onModeTxt(st) { const m = st.mode || 'beat';
@@ -1932,8 +1967,8 @@
       // Auftritt automatisch starten, sobald die Runde beginnt (auch aus einer anderen Ansicht der Show heraus)
       return;
     }
-    const st = ON.st, box = $('#onBox'), me = ON.me, p = save.profile;
-    const head = `<header class="bar"><button class="btn sm" type="button" data-o="leave">← ${st ? 'Verlassen' : 'Zurück'}</button><h2>🌐 Online-Show</h2><span class="tag">${st && st.code ? 'Code ' + esc(st.code) : ''}</span></header>`;
+    const st = ON.st, box = $('#onBox'), me = ON.me, p = save.profile, af = document.activeElement, had = box.contains(af) ? (af.dataset.o ? `[data-o="${af.dataset.o}"]` : af.dataset.vote ? `[data-vote="${CSS.escape(af.dataset.vote)}"]` : '.btn') : af === document.body ? '.btn' : '';
+    const head = `<header class="bar"><button class="btn sm" type="button" data-o="leave">‹ ${st ? 'Verlassen' : 'Zurück'}</button><h2>🌐 Online-Show</h2><span class="tag">${st && st.code ? 'Code ' + esc(st.code) : ''}</span></header>`;
     const ava = (pl, ex) => `<div class="onP ${pl.on === false ? 'off' : ''}">${AV.svg(pl.look || {}, ex || 'happy')}<b>${esc(pl.name)}${pl.id === me ? ' (du)' : ''}</b></div>`;
     if (!st) {
       box.innerHTML = head + `<div class="panel"><p><b>Live-Show mit Freunden:</b> Jede Person singt auf dem eigenen Handy, Tablet oder PC. Die Jury bewertet alle, ihr stimmt gegenseitig ab, wer weiterkommt. 2 bis 8 Personen.</p>
@@ -1978,6 +2013,7 @@
         (amHost() ? (r.final ? '<button class="btn gold xl" type="button" data-o="again" style="width:100%">↻ Neue Show mit allen</button>' : '<button class="btn gold xl" type="button" data-o="next" style="width:100%">▶ Nächste Runde</button>') : '<p class="center muted">Der Gastgeber startet die nächste Runde …</p>');
     }
     box.innerHTML = head + body;
+    if (had && $('#ov').hidden) { const nf2 = box.querySelector(had + ':not([disabled])'); if (nf2) nf2.focus({ preventScroll: true }); else focusFirst(box); }   // neu gezeichnet: Auswahl für Tastatur/Controller behalten
     if (st.phase === 'lobby' && st.code && ON.net) ON.net.loadQR().then(() => { const el = $('#onQR'); if (!el) return; const q = qrcode(0, 'M'); q.addData(ON.net.link()); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }).catch(() => { /* Code reicht */ });
     if ((st.phase === 'result' || st.phase === 'final') && st.res && ON.shown !== st.res.round + ':' + st.phase) {
       ON.shown = st.res.round + ':' + st.phase; const r = st.res;

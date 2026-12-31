@@ -11,16 +11,16 @@
     {
       "t": "Hauptmenü",
       "list": [
-        "▶ Karriere fortsetzen: deine laufende Staffel im Backstage weiterspielen.",
-        "🌟 Neue Karriere: Avatar, Casting, ganze Staffel.",
-        "🌐 Online & Handys: Live-Show mit Freunden, jede Person auf dem eigenen Gerät.",
-        "🎙️ Freies Vorsingen: dein Song, Karaoke, Genre-Challenges und Song des Tages.",
-        "🎉 Karaoke-Abend: mehrere Sänger, ein Gerät, eine Siegerehrung.",
-        "🎤 Freies Casting: ein einzelner Auftritt vor der Jury.",
-        "🏋️ Training: drei Minispiele mit Vocal-Coach Sophie.",
-        "❄️ Winterglanz-Gala: Bonus-Challenge mit Rekord.",
-        "📺 Show-Archiv: alle Folgen der echten Show auf YouTube.",
-        "👤 Profil & Erfolge, ⚙️ Einstellungen, 🎮 Steuerung & Tutorial (Tutorial dauert 1 Minute), ℹ️ Credits."
+        "Karriere fortsetzen: deine laufende Staffel im Backstage weiterspielen.",
+        "Neue Karriere: Avatar, Casting, ganze Staffel.",
+        "🌐 Online-Show: Live-Show mit Freunden, jede Person auf dem eigenen Gerät.",
+        "Vorsingen & Karaoke: dein Song, Karaoke, Genre-Challenges und Song des Tages.",
+        "Karaoke-Abend: mehrere Sänger, ein Gerät, eine Siegerehrung.",
+        "Freies Casting: ein einzelner Auftritt vor der Jury.",
+        "Training: drei Minispiele mit Vocal-Coach Sophie.",
+        "Winterglanz-Gala: Bonus-Challenge mit Rekord.",
+        "Show-Archiv: alle Folgen der echten Show auf YouTube.",
+        "Runde Knöpfe darunter (am Handy die Leiste unten): Profil, Einstellungen, Steuerung (mit Tutorial, 1 Minute) und Credits."
       ]
     },
     {
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "t": "Online & Handys",
+      "t": "Online-Show",
       "steps": [
-        "Eine Person eröffnet über 🌐 Online & Handys die Show und bekommt einen 4-stelligen Code, Link und QR-Code.",
+        "Eine Person eröffnet über 🌐 Online-Show die Show und bekommt einen 4-stelligen Code, Link und QR-Code.",
         "Bis zu 8 Personen treten bei – von überall, auch übers Internet.",
         "Alle singen gleichzeitig auf dem eigenen Gerät zur gleichen Musik, die Jury bewertet, danach stimmt ihr gegenseitig ab.",
         "Ablauf: Casting (2 von 3 Ja, mindestens zwei kommen weiter) → Recall → Live-Shows (die besten 60 % kommen weiter) → Finale mit höchstens drei Personen.",
@@ -130,7 +130,7 @@
       "t": "Fortschritt und Speichern",
       "p": [
         "Profil, laufende Staffel, Einstellungen, Rekorde und Challenge-Sterne werden auf dem Gerät gespeichert. Dein Profil sammelt Erfahrung (XP) für Auftritte und Training; das Level steigt mit der Erfahrung. Bricht ein Auftritt ab (z. B. durch Neuladen), geht es zurück in den Backstage, die Runde bleibt gleich.",
-        "Ohne Anmeldung wird nur lokal auf diesem Gerät gespeichert. Mit „Mit Google speichern“ (runder Google-Knopf unten links) sicherst du den Spielstand zusätzlich in deinem Google-Konto, kannst auf anderen Geräten weiterspielen und holst ihn mit „Spielstand mit Google wiederherstellen“ zurück."
+        "Ohne Anmeldung wird nur lokal auf diesem Gerät gespeichert. Mit „Mit Google speichern“ (in ⚙️ Einstellungen) sicherst du den Spielstand zusätzlich in deinem Google-Konto, kannst auf anderen Geräten weiterspielen und holst ihn mit „Spielstand mit Google wiederherstellen“ zurück."
       ]
     }
   ],
@@ -286,7 +286,7 @@
     },
     {
       "q": "Ist mein Spielstand weg, wenn ich die Browserdaten lösche?",
-      "a": "Ohne Google-Anmeldung liegt alles nur lokal in diesem Browser: Nach dem Löschen der Browserdaten, im privaten Fenster oder auf einem anderen Gerät ist es nicht da. Hast du dich vorher mit „Mit Google speichern“ (runder Google-Knopf unten links) angemeldet, ist der Spielstand zusätzlich in deinem Google-Konto gesichert: Melde dich wieder an und hol ihn mit „Spielstand mit Google wiederherstellen“ zurück – auch auf einem anderen Gerät. Aufnahmen aus dem Freien Vorsingen bleiben nur auf deinem Gerät."
+      "a": "Ohne Google-Anmeldung liegt alles nur lokal in diesem Browser: Nach dem Löschen der Browserdaten, im privaten Fenster oder auf einem anderen Gerät ist es nicht da. Hast du dich vorher mit „Mit Google speichern“ (in ⚙️ Einstellungen) angemeldet, ist der Spielstand zusätzlich in deinem Google-Konto gesichert: Melde dich wieder an und hol ihn mit „Spielstand mit Google wiederherstellen“ zurück – auch auf einem anderen Gerät. Aufnahmen aus dem Freien Vorsingen bleiben nur auf deinem Gerät."
     }
   ]
 }

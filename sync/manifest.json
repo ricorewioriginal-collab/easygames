@@ -1,8 +1,9 @@
 {
  "schema": 1,
- "version": "f4173df904aa",
- "generated": "2026-12-31T08:31:21Z",
- "commit": "0ffcfb1b30bf27047cddaf71740375921fb21ace",
+ "version": "5e927f657e8a",
+ "generated": "2026-12-31T08:52:46+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -23323,8 +23324,8 @@
   },
   {
    "p": "guides/show-me-your-voice.json",
-   "s": 21394,
-   "h": "dc1b943a76b47121fe7a413067b6076cd29cab58e344f5b1191730b9a9f79383"
+   "s": 21330,
+   "h": "46a50a1e46627b386203f15d87f2b8c984bcb1b9003ba6b9f3901daab8f49cae"
   },
   {
    "p": "guides/sonnenhof.json",
@@ -40247,6 +40248,16 @@
    "h": "1f186bf8c7aa8e4f704ff906ffba21a62c9c96c08f41a9d0df267ac9af30a06d"
   },
   {
+   "p": "show-me-your-voice/fonts/OFL-red-hat-display.txt",
+   "s": 4394,
+   "h": "435fbfb7e66988b2a06686a4cb966faec733f35d8fe100a1601573c27f3e0bb8"
+  },
+  {
+   "p": "show-me-your-voice/fonts/red-hat-display.woff2",
+   "s": 29912,
+   "h": "0ef24458a038c16ba4d84f7e786507011b34947562645657d668e9e3c5ccafe6"
+  },
+  {
    "p": "show-me-your-voice/img/bg-arena.jpg",
    "s": 33774,
    "h": "2676febbbddbf93ad0baa72fc5960c2d2aae1d1db7168e54f436662e7d49a972"
@@ -40412,14 +40423,59 @@
    "h": "ad20ff7016c3a18a928c538a3640b27a5c7dd2e2bfca222fc0a01bcd372e0297"
   },
   {
+   "p": "show-me-your-voice/img/tile-arch.webp",
+   "s": 8654,
+   "h": "2f0bcf3299483264e78e80188683d297a1118f58503d329c0c0b1984fbe0eb09"
+  },
+  {
+   "p": "show-me-your-voice/img/tile-bonus.webp",
+   "s": 16416,
+   "h": "b95a3b30401a05699faedc5c7990dd36271ca2378298b0cf9454c82e1198b5d1"
+  },
+  {
+   "p": "show-me-your-voice/img/tile-cont.webp",
+   "s": 16112,
+   "h": "e330198eb0f942a58605c8e71f364a8e6d41e612ae4e5a25d0235635215f9e68"
+  },
+  {
+   "p": "show-me-your-voice/img/tile-free.webp",
+   "s": 13092,
+   "h": "a497412f22264921bc84f6c72cdef04ab09a60d41f0623bc6d4b6b3264475ea1"
+  },
+  {
+   "p": "show-me-your-voice/img/tile-new.webp",
+   "s": 15324,
+   "h": "9358b0dce3b5c81e1cbbc24289ad75485741406adb57d43c5ed59f7c1d34fc03"
+  },
+  {
+   "p": "show-me-your-voice/img/tile-online.webp",
+   "s": 23804,
+   "h": "95f8d81e51616a38fff4b78ad99705f63fc8553e7edcd76f62208b79d11c3f69"
+  },
+  {
+   "p": "show-me-your-voice/img/tile-party.webp",
+   "s": 23874,
+   "h": "ebef12b6c216333c8457ef09f26ba13b53522360ab5be32fd4c72338ac755235"
+  },
+  {
+   "p": "show-me-your-voice/img/tile-sing.webp",
+   "s": 13466,
+   "h": "3bc5ffb06483b6ad809746c7c05c8f846719769fd3a07995b6353b7df5619e84"
+  },
+  {
+   "p": "show-me-your-voice/img/tile-train.webp",
+   "s": 16892,
+   "h": "aa7304001b46c4b9029f73ab7c7897002614bc84d27e1ff5da64239814704baa"
+  },
+  {
    "p": "show-me-your-voice/index.html",
-   "s": 20092,
-   "h": "e04fe5d151a9a34d6629e966ae025076b0cb1c2b3223bb93f35bd10150f6cce1"
+   "s": 20242,
+   "h": "752a85fe308bca16ab08956b2557220be99ebbc4330c78fc76e43e2a9e4207cd"
   },
   {
    "p": "show-me-your-voice/js/app.js",
-   "s": 196629,
-   "h": "702cd50219b604ff56233e2df3bae07902fac482b99b50ea0248e22b22a262f7"
+   "s": 201383,
+   "h": "ffa8ce3029b1b70eacbf81486833a5b9953b9645d9698ecff94f26f290a4e597"
   },
   {
    "p": "show-me-your-voice/js/audio.js",
@@ -40453,13 +40509,13 @@
   },
   {
    "p": "show-me-your-voice/js/scene3d.js",
-   "s": 49480,
-   "h": "13f296a9a7a50e1f6c63e227c376580176da1272c85a46dbdb3f1ecea89cccc7"
+   "s": 51097,
+   "h": "9140ff6707a4e1ee20b23d919e5e13c4263fc72759179c014b976b71827791b9"
   },
   {
    "p": "show-me-your-voice/js/stage.js",
-   "s": 34053,
-   "h": "63421fe747a8db4a02bbb46122aa94e134813dd57cecdf3c13a42a38d88e9de4"
+   "s": 36551,
+   "h": "f01f15bc46fb24dbacc5b9dd4043e0b6d610f1295f503fb5be9ecf2fa8862e74"
   },
   {
    "p": "show-me-your-voice/klavierlicht/archiv/aloha-oe.json",
@@ -41053,8 +41109,8 @@
   },
   {
    "p": "show-me-your-voice/style.css",
-   "s": 55611,
-   "h": "c901860ef68270813b49a97d375e88162a2e57656b55d0b7592e029d42bfe7db"
+   "s": 50580,
+   "h": "e6d50a4a0f8c9f51a1496f60693d871ece342e06851f89defe16ba9727c81cce"
   },
   {
    "p": "show-me-your-voice/sw.js",
@@ -41774,7 +41830,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244168,
-   "h": "1a8ad9895416eb3f02ef6a3ee7ee91934c92bd621cf996143575cf49e65b3a46"
+   "h": "bee6b158ab7b1a519a135c8d8c26e072853a9907a5bf98a68c43ea50f4bed055"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
