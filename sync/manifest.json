@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "8f0e90cac198",
- "generated": "2026-12-31T08:14:48Z",
- "commit": "fa6989e2d4478b8a9838f309d05c047ff8fbc9c4",
+ "version": "f4173df904aa",
+ "generated": "2026-12-31T08:31:21Z",
+ "commit": "0ffcfb1b30bf27047cddaf71740375921fb21ace",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17198,8 +17198,8 @@
   },
   {
    "p": "cloud/anmacha-board.js",
-   "s": 38300,
-   "h": "90fdd77fc4c5078d5335ede1db3cc3c75beaf06dd322de7662a2c17b16e6cbfa"
+   "s": 38665,
+   "h": "72b64c0c375ee424fbff68aa861df44ada25716c6cf7a86ca7437d3bc27dca4a"
   },
   {
    "p": "cloud/anmacha-bug.js",
@@ -22888,8 +22888,8 @@
   },
   {
    "p": "games.js",
-   "s": 57138,
-   "h": "7c99c56c4c062fa9b86d216d13867b7a0ebe1fb08dc7ec06adc14d370ee11577"
+   "s": 57170,
+   "h": "69d4272c235f0370db39e05e4d67ca10f3fb5fa032f0c21b7aead2101ab5da68"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -22968,8 +22968,8 @@
   },
   {
    "p": "guides.js",
-   "s": 166196,
-   "h": "739b9f7d2f3bb8c3c0b0d8365e226bf9aa351b3005dbd2d002cb174977e91376"
+   "s": 166043,
+   "h": "62c5a050c500b06e835749d4fb86155fdc4ce6e71c87abb67eb552c13668f551"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -23318,8 +23318,8 @@
   },
   {
    "p": "guides/sendemast-sumo.json",
-   "s": 15246,
-   "h": "efdfe19bb6815df681e1b4e1237a2da1f0bbaa94004a43b2d826af946784da86"
+   "s": 19558,
+   "h": "b29c0f03a42840b000455e1ece60819065b8cef45bad1eaa26a5eec050d35d3f"
   },
   {
    "p": "guides/show-me-your-voice.json",
@@ -39717,49 +39717,364 @@
    "h": "b605842a801c2ad0188dfb0058f825ab65212f9662533fbb785e274d7b64e7b8"
   },
   {
+   "p": "sendemast-sumo/assets/bilder/a_eis.webp",
+   "s": 30498,
+   "h": "3b701046cc0ec0193d936664d27bb25f9fd05254d8dac14ea2024c4cbe629c41"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_gezeiten.webp",
+   "s": 36810,
+   "h": "f7c6257c8175a2b07422073becd6c1f54c4333e0f75dd2cd94101b898cdfc247"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_gong.webp",
+   "s": 33906,
+   "h": "1bcd43c6e60c2c119a95751065fb80b97ea59e21da29957b02f616daf64327f1"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_kessel.webp",
+   "s": 36006,
+   "h": "255852e3364f49b94d6583c2796538642876cddb4724669b8a01ee5b60fb1dd4"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_klippe.webp",
+   "s": 28444,
+   "h": "ccabe46b640425a32c99ace256d25a8ed682b8dbfccceae6e373acdce2acf964"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_kronen.webp",
+   "s": 21264,
+   "h": "10c1331bef27e1873102e0e2e01bd5fadfeeb5f602daf6a298d1cc5220f3fa48"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_lawine.webp",
+   "s": 28970,
+   "h": "a97d4893d8bbcf28b0df48cc5b9c19cf26b79cc79cc6657ccb8d16f8f46855be"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_mond.webp",
+   "s": 20336,
+   "h": "2aeb660e7671efcdc45afe680bd0acf4eb83fe1ef35e2be555953807b0f961b6"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_scheibe.webp",
+   "s": 32652,
+   "h": "b30bf589936810632af36e25163a8d222576d3f5f36fd855c0c310da055e1c17"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_schmiede.webp",
+   "s": 26688,
+   "h": "9a1f6c952c8a9e5cfde96a541db13b4e5bf133fd20062899df748edecb3c2d6e"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_spannung.webp",
+   "s": 37168,
+   "h": "d32a1f85f797ddce3651782ab1b08f0ce9ce1bf3bc8571f13a4e4c63cea18e18"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/a_tempel.webp",
+   "s": 32674,
+   "h": "6331b561c57328371773cbd110119b2a140828c86f9b986e9b20e35ed416177d"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_baer.webp",
+   "s": 10636,
+   "h": "fa46eb7666c41aeb3667695e5f4e78eb6814e1dda93c1d586d3af5cc16d1e050"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_frosch.webp",
+   "s": 9258,
+   "h": "cba48628ef8e6cd431eb4c96e1f5db9d746d6064cef396c814efe5774180509f"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_golem.webp",
+   "s": 12158,
+   "h": "b2f0478fe45887c6b7e6fd6cf9816dd4fb17ca92dde42781df43f5a397b246de"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_hase.webp",
+   "s": 13704,
+   "h": "0a949c39ba3c061ca67eb02161e33a566f204e7d4f87cc50ed5a7d814566da2f"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_hirsch.webp",
+   "s": 14034,
+   "h": "700aff5ed86c65ea6c674a2805c401a05fc374037ea07b412dc845092a3423d5"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_kroete.webp",
+   "s": 11090,
+   "h": "5cd7ff9bca76766f9837a052bf709a030a552e9a3f83af9b28e5f29bf8f4c4ce"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_loewe.webp",
+   "s": 13766,
+   "h": "21f9b83fa1ba9ae027d4dc0e0a854dee58eba0f484cd15d523cd9eccd56d2ee1"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_robot.webp",
+   "s": 9158,
+   "h": "8278989fd89a28a4a8c611a7d4ccf78e1210dbc25758962aa4798d2b41390162"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_rpanda.webp",
+   "s": 8968,
+   "h": "09336761b0273a2dcb115bcee4b7c3604709c512453d2c567c8bb95ab67fc81d"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_tiger.webp",
+   "s": 13548,
+   "h": "adad9ebaa7fa98d53831711ad9a4df5c1c61ed6827905796a426412f3187f9eb"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_walross.webp",
+   "s": 10482,
+   "h": "60503057e2ab6ced9df209c1c1bf341fd892278cded63f32dc73a2a05f3bd83a"
+  },
+  {
+   "p": "sendemast-sumo/assets/bilder/f_yeti.webp",
+   "s": 10990,
+   "h": "69de24a370f0b2fcfa33897239ed2cef030544e1166c039f5b2e13d5256c867b"
+  },
+  {
+   "p": "sendemast-sumo/assets/dela.woff2",
+   "s": 13772,
+   "h": "298d4d6e96645a955a24d94a66c75494228fb6fe8cb2fe534dc320a54fc40cda"
+  },
+  {
+   "p": "sendemast-sumo/assets/fredoka.woff2",
+   "s": 29732,
+   "h": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+  },
+  {
+   "p": "sendemast-sumo/assets/logo.webp",
+   "s": 49956,
+   "h": "ba95714ce920966e7043dbd57fff53e901f35edf1a461fa4e7fdd8d104c02de2"
+  },
+  {
+   "p": "sendemast-sumo/assets/modelle.bin",
+   "s": 6307132,
+   "h": "f6b7e2254ab4c46d5bb1865c3b6194432c1109c7dea61f65bf8098887c8f0ee4"
+  },
+  {
+   "p": "sendemast-sumo/assets/modelle.json",
+   "s": 18831,
+   "h": "d92ff76096e1e8aa813d8c9cf63383698a15d9c786546b0beff800ea0afb4bdd"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/boss.m4a",
+   "s": 586823,
+   "h": "71e93b8d38dc6eb5981d03ae019af7428dbd5355f89247e3dcf72147a4d4236c"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/frost.m4a",
+   "s": 891690,
+   "h": "2cf41fe1020bfd6b0f4618a7258847e5ffc815c8f6ea2a232a4cdf9c6416eef2"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/glut.m4a",
+   "s": 636493,
+   "h": "fea11a59e67c0748d40e189512bdc460759f5f8c0245c69b9ff4ca508faadb4d"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/kirsch.m4a",
+   "s": 796154,
+   "h": "b899bb8697519481e8db6f47b67a5a9b212cec9559a06350f4502a6247a337af"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/laengen.json",
+   "s": 171,
+   "h": "a3e7c28556901d0c2f5aa742e9b0388d6369bd1a44a317fbb4b3c8d1b96efc25"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/menue.m4a",
+   "s": 775759,
+   "h": "5e8a40111c8107c2c966687858a06b1e0bca35b135d85ba6751c51378f46fd85"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/neon.m4a",
+   "s": 697247,
+   "h": "223da3c73fe3d33358603fcca06fab2635ba2c47a8a5c9d981ed80e8db52bbdb"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/riff.m4a",
+   "s": 708383,
+   "h": "b993fc383a1ac1e89faf3035c0e7b7331fa155b17c3ab349703a8a43dfbc2755"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/sieg.m4a",
+   "s": 57712,
+   "h": "69a48bd978d23ebdcbac10a5d605d9203b2163e128c12278836929ef7c00f729"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/stern.m4a",
+   "s": 823704,
+   "h": "35ede51d34dcfbb9e4111a50dc25a932c19ec4e26287434a38e58b39461f369f"
+  },
+  {
+   "p": "sendemast-sumo/assets/musik/verloren.m4a",
+   "s": 50631,
+   "h": "74d14980934a7d659aec2e73048e150643a71b37ef39090c67cdfe4e09c8845a"
+  },
+  {
+   "p": "sendemast-sumo/assets/natur.glb",
+   "s": 3272524,
+   "h": "0be8bdb037d028a62ce6a2859e3df00421c1e908e3d808cb9a07ad0563d06b0a"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/cobble_d.webp",
+   "s": 74576,
+   "h": "52d3dcf33175b3098a7f8912d1075f904e38a09ba16e25bc554a19519b1e96e1"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/cobble_n.webp",
+   "s": 84600,
+   "h": "84ad794d020d33630e7b896793959494b1a3338dac446964079d0afe98a12464"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/coral_d.webp",
+   "s": 68264,
+   "h": "0d023eaddbf13db2244bf87b7b35837e2af70626a09ab7d5a0ac7f66054f3bdb"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/coral_n.webp",
+   "s": 187736,
+   "h": "2649c15269712442a5576474c05ce22a3d2b8823d4910d04925a60d398c0d671"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/grass_d.webp",
+   "s": 84584,
+   "h": "89b15ac355d5bfcfeeb5c57eeb5d542be5c7e4659808e1ea093fdebf45169de3"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/grass_n.webp",
+   "s": 251888,
+   "h": "d138ddb851cf880f806a223b852c74f8ad6521eae8e2b2107d5757e57cfdf59a"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/marble_d.webp",
+   "s": 21852,
+   "h": "e4944c36a6d9fe6451f36b722abf7dea620517236cb7f4d0f65096315eed89ec"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/marble_n.webp",
+   "s": 3438,
+   "h": "e026a4a97193784cd098c3ab59bdc6dee80a8145cffeb5ff7de86a0ea87f2442"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/mud_d.webp",
+   "s": 94138,
+   "h": "f0d5468e7ecc86aa6ebc661dd70866d3b156b907cc945c314f01e8e2656ee540"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/mud_n.webp",
+   "s": 191946,
+   "h": "915733f8f03d1fe592cf2ef40defbf246a9e61d3a87a3998199b534dc7e34521"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/plaster_d.webp",
+   "s": 42738,
+   "h": "ed471b2eaeed462848548d2da689127d7d64d792bc2519d2abcf719612268d15"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/plaster_n.webp",
+   "s": 141334,
+   "h": "a5ee53d20a875e4b20f788d1df02bcdba077df53517527e55c32cd643431a279"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/rock_d.webp",
+   "s": 143788,
+   "h": "5b9dc520ab8f1362c2804b6b9d83acb46df606d34966a6dbd99484ee91150971"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/rock_n.webp",
+   "s": 119628,
+   "h": "9f22eacd1c77469ff9152f98090bebcb09f78c62a0c1ee5e14bfa689e48aed69"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/sand_d.webp",
+   "s": 118000,
+   "h": "c324c88c4be78d46f2bbb0d3b7f4b235aa67139531d285949c8175ad03d130cf"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/sand_n.webp",
+   "s": 170064,
+   "h": "d576c44cf790a75a2d9e130cc842d548882403124b9febc77e8109c584cffccb"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/slate_d.webp",
+   "s": 100104,
+   "h": "cec651617d8130b28bec04b5be3a5e519590a580b2932954c7862f75f5ab8d0f"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/slate_n.webp",
+   "s": 66306,
+   "h": "6464f3028d733eda9bcb8f35d2becc462d13a42d96a422c33b535323269c3dee"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/snow_d.webp",
+   "s": 25910,
+   "h": "32aa8d0aae83750894bf1f5eb508fe36a4bc1b1f687403c307550cd3a69c63db"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/snow_n.webp",
+   "s": 158456,
+   "h": "8d10e87f89eed9bbe86856e407cd0a8b10ba82d8037e2c84eba8b8986448daae"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/stone_d.webp",
+   "s": 91352,
+   "h": "51a45032e55917ae24a591b7d9c05045e8db9e64a7a27771c58b52f4f9fdd823"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/stone_n.webp",
+   "s": 190808,
+   "h": "00e1df827711e1a32b27fae357412f5c2ca6d70a8e2d8932603179e4563c453d"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/wood_d.webp",
+   "s": 27840,
+   "h": "c01bdb80bafcfe086fa546a8acd1793a5b60d08974e7476c1042546857b20ec4"
+  },
+  {
+   "p": "sendemast-sumo/assets/tex/wood_n.webp",
+   "s": 41000,
+   "h": "496aa1e42a5498ddd3b94445e05e0a110aa6f9feceaf9b93cdd293c94fa1e290"
+  },
+  {
    "p": "sendemast-sumo/card.jpg",
-   "s": 51208,
-   "h": "da07e02867107323362837584344b782e94664634f9bb72fd93170de3940717f"
+   "s": 190635,
+   "h": "b701bb4a4c6967c99b078910c0eeeba3757ccc8167868061f61446eb46c0e19c"
   },
   {
    "p": "sendemast-sumo/index.html",
-   "s": 16225,
-   "h": "fc4da28c39a8437ac88645e1e156fea8b09e49217952b240265766b73184709b"
-  },
-  {
-   "p": "sendemast-sumo/js/app.js",
-   "s": 48710,
-   "h": "acdbe3b114328fcc29907418d2e3fbb50b03e3851a2e554b0361f4cde28bff5e"
-  },
-  {
-   "p": "sendemast-sumo/js/core.js",
-   "s": 19272,
-   "h": "b4caab6e20da4cf8817a6e6193fdde58876d706b15646b9e3443e691c4956583"
-  },
-  {
-   "p": "sendemast-sumo/js/scene.js",
-   "s": 31988,
-   "h": "515fa40b8fb0aee136b458eebac216f3b34e77dd415b398875766a1a7529b715"
-  },
-  {
-   "p": "sendemast-sumo/js/sound.js",
-   "s": 5576,
-   "h": "96d15b4404df520ceedceda2231ee1d50ad5b3a9ecb68f69065d3aa987dce64a"
+   "s": 5946,
+   "h": "0e6745a223c04119175d0d10f9876063b027244923d1a6463ef1a6e71c4c53bd"
   },
   {
    "p": "sendemast-sumo/manifest.webmanifest",
-   "s": 799,
-   "h": "887352077f29043add51279f7dec7bd4e00d49b4ca32c30ef1bc47b5eeb60ec6"
+   "s": 794,
+   "h": "aa8423ff9dd9bc4f578815ffa8050ce88adf9a0f0f5cfafb9cf522924f1ce724"
   },
   {
    "p": "sendemast-sumo/style.css",
-   "s": 22220,
-   "h": "be6ef62ffb50c8359ec68c6cfcde005033c5c0d417bedf947e27ea50cf858264"
+   "s": 25832,
+   "h": "bfe37c206577f160768ebb14eb7363a27ee529d11667ae5924326d51ac4e3bfe"
   },
   {
    "p": "sendemast-sumo/sw.js",
-   "s": 2017,
-   "h": "4a300da54fab86834b92b1e5630f47cdd16e129b00896834531edf69f57d193a"
+   "s": 2016,
+   "h": "6996fb3bc4b7371106a9d8ba42031467997dbaa29882970b031375c983a27e13"
+  },
+  {
+   "p": "sendemast-sumo/tiktok.js",
+   "s": 2786,
+   "h": "7f40bd52805307d1ef7c72ea526d183748115d9cc6e68b4ffe039639c41ea832"
+  },
+  {
+   "p": "sendemast-sumo/wuchtkrone.js",
+   "s": 1013539,
+   "h": "6015519ba542730d0e4034292681c9ff14b4132c7fbe8b834fcda332c73ac940"
   },
   {
    "p": "shots/tiktok/aetherion-hoch.webp",
@@ -39875,6 +40190,16 @@
    "p": "shots/tiktok/urwaldlager-quer.webp",
    "s": 78336,
    "h": "aeb6849fcaa7084e9d60b10c382e2276f5e2ab0a95233a0e5946b1c5e6893f7d"
+  },
+  {
+   "p": "shots/tiktok/wuchtkrone-hoch.webp",
+   "s": 95500,
+   "h": "66a850cb88704c3f6f62a46480e274cb8b4389e1b14e2494ad3a4a02dee70b7f"
+  },
+  {
+   "p": "shots/tiktok/wuchtkrone-quer.webp",
+   "s": 150800,
+   "h": "404e70141ab3f3bd0fd564506d3718ca92fccffbe75623038877b1a2a229c89c"
   },
   {
    "p": "shots/tiktok/zeitsprung-hoch.webp",
@@ -41448,8 +41773,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244284,
-   "h": "f3f6217edc7646444753bf937af1f1ec8f16d53c7cce0a26e95d953e0d9ecb0a"
+   "s": 244168,
+   "h": "1a8ad9895416eb3f02ef6a3ee7ee91934c92bd621cf996143575cf49e65b3a46"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -44648,8 +44973,8 @@
   },
   {
    "p": "thumbs/sendemast-sumo.webp",
-   "s": 24788,
-   "h": "297f93ad9b6399f6caa1d1fe9c50772aabef39476c67061faa0ec93302064160"
+   "s": 59398,
+   "h": "19a15d44e1a4baac29a5c7a9695eccc405ce87e1e4a0361e2ff207324c0dcfbf"
   },
   {
    "p": "thumbs/show-me-your-voice.webp",
@@ -44679,7 +45004,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2201,
-   "h": "f2fb08d8663f199c32ab0f0fe24038da5cda0057dd8ae64214adeb15ef8d734c"
+   "h": "774b467b13a68c49fdc0395c6313ff8bba9b5ab2b9910bf9ffa977c767f4763b"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -44718,8 +45043,8 @@
   },
   {
    "p": "tiktok-live.js",
-   "s": 22612,
-   "h": "27eff8bdab3f97843f36f4973640d4c667f7492c9f50607c7e3a9597b7213e73"
+   "s": 23405,
+   "h": "326113d6699f1d7d9e45fa9c550c242695683399ad4e3a3f02842c1f3c1383a7"
   },
   {
    "p": "tortenschlacht/card.jpg",
