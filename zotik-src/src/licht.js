@@ -21,10 +21,12 @@ export function createLicht(scene, touch) {
   let lamps = [], scanT = -9, tm = 0, mood = { warm: 0xffc070, patch: [0x0d3a22, 0x8acb60], k: 1 }; const wp = new T.Vector3();
   const rnd = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x) };
   /* Stoffe: Wasser, Metall, Glas und Stein bekommen klar verschiedene Oberflächen (nur Materialwerte, keine zusätzlichen Zeichenaufrufe). Jedes Material wird einmal eingestuft. */
-  const done = new WeakSet(), wat = [], hsl = {}; let nSt = { wasser: 0, metall: 0, glas: 0, stein: 0 };
+  let hot = false; const done = new WeakSet(), wat = [], hsl = {}; let nSt = { wasser: 0, metall: 0, glas: 0, stein: 0 };
   function stoff(m) {
-    if (!m || done.has(m) || !m.isMeshStandardMaterial || m.skinning || m.isShaderMaterial || m.userData.eyes) return; done.add(m);
-    const c = m.color; if (!c) return; c.getHSL(hsl); const op = m.transparent ? m.opacity : 1, blue = c.b >= c.r * 1.15 && c.b > .25;
+    if (!m || done.has(m) || !m.isMeshStandardMaterial || m.skinning || m.isShaderMaterial || m.userData.eyes) return; if (m.map && !m.map.image) return; done.add(m);
+    const c = m.color; if (!c) return;
+    if (hot && m.map && /^(House_mat|Scene_-_Root|Fantasy_House|Church|House_detail)/.test(m.name)) { c.multiply(new T.Color(.68, .8, .84)); m.envMapIntensity = Math.min(m.envMapIntensity, .3) }   /* Haus-Modelle mit grellem Rot (Valdoria, Ziegelwände) nicht glühen lassen */
+    if (m.map && m.map.name === 'brick') { c.multiply(new T.Color(.74, .64, .58)); m.roughness = Math.max(m.roughness, .9); m.envMapIntensity = Math.min(m.envMapIntensity, .2) }   /* Ziegel-Foto ist grell rot/gelb: abgedunkelt und entsättigt, damit Wände nicht glühen */ c.getHSL(hsl); const op = m.transparent ? m.opacity : 1, blue = c.b >= c.r * 1.15 && c.b > .25;
     if (m.metalness >= .5 && op > .9) { m.envMapIntensity = Math.max(m.envMapIntensity, 1.4); m.roughness = Math.min(.45, Math.max(.16, m.roughness)); nSt.metall++ }
     else if (m.transparent && op >= .5 && op <= .92 && blue) { m.roughness = .05; m.metalness = Math.max(m.metalness, .35); m.envMapIntensity = 1.9; if (m.emissiveIntensity > 0) wat.push([m, m.emissiveIntensity]); nSt.wasser++ }
     else if (m.transparent && op < .6 && !m.map && m.blending === T.NormalBlending && m.depthWrite !== false && m.roughness <= .4) { m.roughness = .04; m.envMapIntensity = 1.7; nSt.glas++ }
@@ -69,7 +71,7 @@ export function createLicht(scene, touch) {
     rescan() { scanT = -9 },
     life(c) { lf = c ? Object.assign({ grass: [0x3a6a3a, 0x6a9a4a], flow: [0xffd060, 0xff8aa0], stone: 0x8a8a8a, dens: .9, bl: .22, st: .1, k: 1 }, c) : null; lfCell = [1e9, 1e9]; lG.visible = lF.visible = lS.visible = !!lf },
     stoffe: nSt, wasserTick(t) { for (let i = 0; i < wat.length; i++) wat[i][0].emissiveIntensity = wat[i][1] * (.88 + .12 * Math.sin(t * 1.4 + i * 1.7)) },
-    atmos(a) { const h = a.hor || [.5, .5, .5]; rim.color.setRGB(Math.min(1, .35 + h[0] * 1.2), Math.min(1, .35 + h[1] * 1.2), Math.min(1, .4 + h[2] * 1.2)); rk = a.rim != null ? a.rim : 1.5; if (a.hemi) { mood.patch = [new T.Color(a.hemi[1]).multiplyScalar(.7).getHex(), new T.Color(a.hemi[0]).lerp(new T.Color(0xcfe890), .5).getHex()] } scanT = -9 },
+    atmos(a) { const h = a.hor || [.5, .5, .5]; hot = h[0] > h[2] + .25; rim.color.setRGB(Math.min(1, .35 + h[0] * 1.2), Math.min(1, .35 + h[1] * 1.2), Math.min(1, .4 + h[2] * 1.2)); rk = a.rim != null ? a.rim : 1.5; if (a.hemi) { mood.patch = [new T.Color(a.hemi[1]).multiplyScalar(.7).getHex(), new T.Color(a.hemi[0]).lerp(new T.Color(0xcfe890), .5).getHex()] } scanT = -9 },
     set on(x) { on = x; lG.visible = lF.visible = lS.visible = x && !!lf; if (!x) { rim.intensity = 0; pool.concat(isl, kg, fl).forEach(m => m.visible = false) } },
     update(camera, pl, hgt, list) {
       if (!on) return;
