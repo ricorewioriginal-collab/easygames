@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "7d72dbcef6c5",
- "generated": "2026-12-31T07:03:18+00:00",
- "commit": "5667682f06d13fff1d5e57f8e413129a3de96a30",
+ "version": "a94fe80bf910",
+ "generated": "2026-12-31T07:14:19+00:00",
+ "commit": "fde3b6971e0099342f763ec1d4fe42f7b56932f2",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12723,8 +12723,8 @@
   },
   {
    "p": "challenge-show/js/game.js",
-   "s": 1390674,
-   "h": "337558c421d2f1622311c9c91d8aeb353545a160d0251325e60dabd00d85fac1"
+   "s": 1391129,
+   "h": "81e2151c9131d1e28ba3587803080ad4fefe170d6ed9a732a0225e67d33127ce"
   },
   {
    "p": "challenge-show/manifest.webmanifest",
@@ -36359,7 +36359,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241756,
-   "h": "90e2cc2ee8404063152f5d41338d3fb51e24c6b1a0e6e225a6e9f1bb81b40125"
+   "h": "85e6a5835d474b4a3d38f7d71e7873bd54f7ccb13bcad6442477d53179913180"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
