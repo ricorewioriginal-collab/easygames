@@ -189,6 +189,15 @@
    ]
   },
   {
+   "t": "Prüfkammern",
+   "p": [
+    "In jeder der neun alten Höhlen gibt es eine Prüfkammer mit einem Extra-Rätsel, von der Gezeitengrotte (leicht) bis zum Turm der Stille (schwer). Der Höhlenplan im Menü und die Übersicht Journal › 100 % zeigen, welche noch offen sind. Wer alle neun löst, bekommt 15 000 Gold und drei Sphärenfrüchte.",
+    "Merkfliesen leuchten der Reihe nach auf. Betritt sie danach in derselben Reihenfolge. Eine falsche Fliese löscht alles, dann zeigt der Raum die Folge noch einmal.",
+    "Wechselfliesen schalten sich selbst und ihre direkten Nachbarn um. Am Ende müssen alle leuchten.",
+    "Zeitfackeln gehen nach einigen Sekunden wieder aus. Zünde alle an, bevor die Zeit oben im Bild abläuft."
+   ]
+  },
+  {
    "t": "Glanzschätze",
    "p": [
     "Sechzehn Glanzschätze sind in der Welt versteckt, acht an Land, vier auf offener See und vier am Meeresgrund. Kommst du nah heran, funkelt es. Mit der Aktionstaste hebst du den Schatz, auf See vom Boot aus, am Grund mit dem U-Boot. Die Weltkarte im Menü zeigt, wie viele du schon hast. Wer alle sechzehn findet, bekommt von einem Sammler 20 000 Gold."
@@ -222,7 +231,7 @@
    "t": "Nach dem Ende: Kapitel 8 und 100 %",
    "p": [
     "Nach dem Abspann geht es weiter: Wähle im Titelbild „Weiterspielen“. In Hafenau beginnt Kapitel 8, „Der Nachhall“, mit drei neuen Dungeons, drei Bossen und neuen Szenen. Auch dein alter Spielstand vom Ende landet dort.",
-    "Im Menü unter Journal › 100 % steht, was dir noch fehlt: Hauptgeschichte, Erinnerungssplitter, Kapselgeister, uralte Waffen, Glanzschätze, Dracheneier, Boss-Beute, Aufträge, Bestiarium, Tiefe der Echos, Arena und Erfolge, jeweils mit einem Hinweis, wo du suchen musst. Ist die Geschichte durch, zeigt die Zielzeile oben den nächsten offenen Punkt."
+    "Im Menü unter Journal › 100 % steht, was dir noch fehlt: Hauptgeschichte, Erinnerungssplitter, Kapselgeister, uralte Waffen, Prüfkammern, Glanzschätze, Dracheneier, Boss-Beute, Aufträge, Bestiarium, Tiefe der Echos, Arena und Erfolge, jeweils mit einem Hinweis, wo du suchen musst. Ist die Geschichte durch, zeigt die Zielzeile oben den nächsten offenen Punkt."
    ]
   }
  ],
@@ -486,6 +495,20 @@
     "Raum 9 (5. Stockwerk): Glutpfeil von Spalte 13, Reihe 2 nach links. Knallkapsel von Spalte 3, Reihe 6 nach oben an den Riss legen. Knallkapsel von Spalte 3, Reihe 6 nach unten an den Riss legen. Bogen von Spalte 4, Reihe 2 nach rechts auf den Kristall. Stein (Spalte 13, Reihe 9): 2 Felder nach unten. Stein (Spalte 13, Reihe 11): 1 Feld nach rechts. Truhen: Großer Schlüssel.",
     "Raum 10 (Turmspitze): Kampf gegen Nihl, Stufe 37, schwach gegen Licht.",
     "Danach folgt noch ein Kampf: Herz der Stille, Stufe 38, schwach gegen Licht."
+   ]
+  },
+  {
+   "t": "Alle neun Prüfkammern",
+   "list": [
+    "1 Gezeitengrotte (Nordtür im Raum mit den drei Wegen): links oben, rechts unten, rechts oben, links unten.",
+    "2 Echogruft (Osttür im Raum vor der Schatzkammer): Stein nach oben auf die Platte schieben. Dann im Kreuz: obere Fliese, Mitte, wieder obere Fliese.",
+    "3 Rosenhain (Nordtür in der zweiten Etage): Stell dich zwischen die Hecken, zünde die mittlere Fackel zuerst an und lauf dann in die beiden Seitennischen. Neun Sekunden.",
+    "4 Versunkene Bibliothek (Osttür im Hakensaal, unten rechts am Wasser entlang): beide Spiegel einmal drehen. Fliesen: links oben, rechts unten, rechts oben, links unten, Mitte, ganz unten.",
+    "5 Frostzinne (Osttür im vierten Stock): drei Fliesen, erst links, dann unten rechts, dann ganz unten rechts. Rutsche immer gegen einen Eiskristall und lies vor jedem Schritt, wo du anhältst. Am Rand kannst du neu ansetzen.",
+    "6 Glutschlund (Osttür im fünften Untergeschoss): erst die beiden linken Fackeln von rechts anschießen, dann in der vierten Reihe mit dem Haken hinüber und die beiden rechten von innen anzünden. 16 Sekunden.",
+    "7 Thalvara (Osttür im zweiten Untergeschoss): Reihe/Spalte 1/1, 1/2, 1/3, 3/1, 3/3, 1/2, 2/2. Dazwischen außen herumlaufen.",
+    "8 Himmelswrack (Osttür im Oberdeck): unten links, oben rechts, ganz oben Mitte, oben links, unten rechts, unten Mitte, dann die Fliese links neben der oberen Leiter.",
+    "9 Turm der Stille (Osttür im fünften Stock): Stein auf die Platte, vier Fackeln in neun Sekunden, dann die Fliesen einmal außen herum: erste Reihe von links nach rechts, rechts hinunter, unten zurück nach links und links die zweite Reihe."
    ]
   },
   {
