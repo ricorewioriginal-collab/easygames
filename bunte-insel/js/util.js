@@ -200,11 +200,12 @@ BI.store = {
       } this._in = 0;
     }
     get empty() { return !this.p.length; }
-    mesh(mat) {
+    mesh(mat, klein) { /* klein = 1: Normalen in 4 statt 12 Byte je Ecke (große Welt, spart Speicher auf Handys) */
       if (mat && !mat.isMeshLambertMaterial && !mat.isMeshPhongMaterial) for (let i = 0; i < this.c.length; i += 3) this.c[i] %= 4; /* Oberflächen-Nummer kennt nur der Next-Gen-Shader */
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
-      g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
+      if (klein) { const n = this.n, k = n.length / 3, N8 = new Int8Array(k * 4); for (let i = 0; i < k; i++) { N8[i * 4] = Math.round(n[i * 3] * 127); N8[i * 4 + 1] = Math.round(n[i * 3 + 1] * 127); N8[i * 4 + 2] = Math.round(n[i * 3 + 2] * 127); } g.setAttribute('normal', new THREE.BufferAttribute(N8, 4, true)); }
+      else g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
       g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
       g.computeBoundingSphere();
       return new THREE.Mesh(g, mat || BI.mat());
@@ -229,12 +230,12 @@ BI.store = {
        so bleiben die Zeichenaufrufe wenige und trotzdem fällt alles hinter der Kamera weg */
     const out = [], big = new Map();
     for (const [key, d] of cells) {
-      if (d.p.length / 9 >= minCell) { const m = d.mesh(mat); m.frustumCulled = true; out.push(m); continue; }
+      if (d.p.length / 9 >= minCell) { const m = d.mesh(mat, 1); d.p = d.n = d.c = null; m.frustumCulled = true; out.push(m); continue; }
       const [cx, cz] = key.split(',').map(Number), bk = Math.floor(cx / 4) + ',' + Math.floor(cz / 4);
       let r = big.get(bk); if (!r) big.set(bk, r = new BI.Batch());
       for (let j = 0; j < d.p.length; j++) { r.p.push(d.p[j]); r.n.push(d.n[j]); r.c.push(d.c[j]); }
     }
-    for (const r of big.values()) { const m = r.mesh(mat); m.frustumCulled = true; out.push(m); }
+    for (const r of big.values()) { const m = r.mesh(mat, 1); r.p = r.n = r.c = null; m.frustumCulled = true; out.push(m); }
     return out;
   };
   const LAYERS = [.0005, .006, .016, .021, .0255, .0265, .0275, .0285, .035, .055, .065, .071, .075, .08, .09, .11, .2], lmats = [], pmats = [];
@@ -269,12 +270,13 @@ BI.store = {
   };
   BI.groundMap = new BI.GroundMap();
   BI.layerMeshes = (b, chunk, hmap) => {
-    const p = b.p, n = b.n, c = b.c, L = LAYERS.map(() => new BI.Batch()), M = new BI.Batch();
+    let p = b.p, n = b.n, c = b.c; const L = LAYERS.map(() => new BI.Batch()), M = new BI.Batch();
     for (let i = 0; i < p.length; i += 9) {
       const y0 = p[i + 1]; let d = M;
       if (n[i + 1] > .9 && y0 < .2 && Math.abs(p[i + 4] - y0) < 1e-4 && Math.abs(p[i + 7] - y0) < 1e-4) { for (let k = 0; k < LAYERS.length; k++) if (y0 <= LAYERS[k]) { d = L[k]; break; } if (hmap && BI.NG.on) BI.groundMap.tri(p, c, i); if (hmap) hmap.tri(p[i], y0, p[i + 2], p[i + 3], p[i + 5], p[i + 6], p[i + 8]); }
       for (let j = 0; j < 9; j++) { d.p.push(p[i + j]); d.n.push(n[i + j]); d.c.push(c[i + j]); }
     }
+    if (hmap) { b.p = []; b.n = []; b.c = []; p = n = c = null; } /* große Welt: Rohdaten sofort freigeben, sonst liegt beim Laden alles mehrfach im Speicher */
     const mk = (bb, mt) => chunk ? BI.chunkMeshes(bb, mt, chunk) : [bb.mesh(mt)];
     /* Detail-Ebene (nur große Welt mit Kacheln): winzige Dreiecke (< 0,03 m² – Blumen, Schrauben, kleine Kugeln, ~55 % aller Dreiecke) kommen in eigene,
        feinere Kacheln, die main.js ab einer Entfernung ausblendet (BI.DETAIL, je nach Grafikstufe 70–150 m); kleine Teile (< 0,3 m²) erst ab 150–360 m. Nah sieht alles gleich aus. ?lod=0 = aus. */
@@ -286,6 +288,7 @@ BI.store = {
         const ar = .5 * Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx), d = ar < .03 ? det : ar < .3 ? mid : big;
         for (let j = 0; j < 9; j++) { d.p.push(q[i + j]); d.n.push(M.n[i + j]); d.c.push(M.c[i + j]); }
       }
+      if (hmap) { M.p = []; M.n = []; M.c = []; }
       out = mk(big, BI.mat());
       /* Stufe 1 = winzige Teile (verschwinden zuerst), Stufe 2 = kleine Teile (erst weit draußen, z. B. Häuser-Details auf fernen Inseln) */
       for (const [bb, tier] of [[det, 1], [mid, 2]]) if (!bb.empty) for (const m of BI.chunkMeshes(bb, BI.mat(), 56, 0, 0)) { m.userData.detail = tier; BI.DETAIL.push(m); out.push(m); }

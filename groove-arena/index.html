@@ -71,7 +71,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="cats" id="cats"></div><div class="cats" id="vcats" hidden></div>
     <p class="hint" id="sMsg" hidden></p>
     <div class="grid" id="grid"></div>
-    <p class="hint small src">Quellen: Songinfos &amp; Cover von Apple iTunes · Videos von YouTube (Kanal steht an jedem Video) · Songaufbau von LRCLIB · Rechte bei den Urhebern. Du kannst auch einen YouTube-Link ins Suchfeld einfügen.</p>
+    <p class="hint small src">Quellen: Songinfos, Cover &amp; Hörproben von Apple iTunes · Videos von YouTube (Kanal steht an jedem Video) · Songaufbau von LRCLIB · Rechte bei den Urhebern. Du kannst auch einen YouTube-Link ins Suchfeld einfügen.</p>
   </div>
 </section>
 
@@ -89,6 +89,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <p class="hint" id="pInfo"></p>
     <div class="vids" id="pVids"></div>
     <p class="hint dn" id="pDance" hidden></p>
+    <div id="pTips" hidden><p class="lbl">⭐ Tanzvideo-Tipps</p><div class="vids" id="pTipL"></div></div>
     <p class="src" id="pSrc"></p>
     <button class="btn small nav" id="pOrig" hidden>🎬 Original-Tanz auf YouTube suchen</button>
     <p class="lbl">Wie tanzt du?</p><div class="seg" id="pInput"></div>
@@ -205,6 +206,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <p class="lbl">Takt-Verzögerung (Mikrofon) <span id="oLatV"></span></p><input type="range" id="oLat" class="nav" min="0" max="350" step="10">
   <label class="chk"><input type="checkbox" id="oMirror"> Kamera-Bild spiegeln</label>
   <label class="chk"><input type="checkbox" id="oSkel"> Erkanntes Skelett anzeigen</label>
+  <label class="chk"><input type="checkbox" id="oPrev"> Songvorschau automatisch starten (TV, Tasten, Controller)</label>
   <label class="chk"><input type="checkbox" id="oSfx"> Klänge</label>
   <label class="chk"><input type="checkbox" id="oVib"> Vibration</label>
 </div><div class="row"><button class="btn pri nav" id="optX">Fertig</button></div></div></div>
@@ -225,9 +227,10 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <script src="js/songs-data.js"></script>
 <script src="js/songs.js"></script>
 <script src="js/modes.js"></script>
+<script src="js/preview.js"></script>
 <script src="js/app.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="groove-arena" data-prefix="groove-arena-" defer></script>
-<script src="../gamepad.js" data-pad="info" data-pad-labels="dpad=Auswählen; a=Bestätigen · Takt klopfen; b=Zurück" defer></script>
+<script src="../gamepad.js" data-pad="info" data-pad-labels="dpad=Auswählen; a=Bestätigen · Takt klopfen; b=Zurück; x=Songvorschau" defer></script>
 <script src="../egstat.js" defer></script>
 </body>
 </html>

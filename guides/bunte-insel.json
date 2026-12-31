@@ -175,6 +175,18 @@
     "In jedem Gebäude sind Funkelsterne versteckt: drei in Häusern, fünf in Schlössern.",
     "Alle Funkelsterne, die Truhe und eine Station zusammen: Das Gebäude ist gemeistert und bringt Bonussterne."
    ]
+  },
+  {
+   "t": "Neue Gebiete hinter den Welten",
+   "p": [
+    "Hinter 19 Welten führt eine Holzbrücke in ein neues Gebiet mit einem Berg, einem Wahrzeichen und einer eigenen Fahrt."
+   ],
+   "list": [
+    "Folge dem Weg auf den Gipfel und genieße die Aussicht.",
+    "Fahre mit Rutsche, Seilbahn, Achterbahn oder Riesenrad.",
+    "Sammle in jedem Gebiet acht Fundstücke.",
+    "Gipfel, Fahrt und alle Fundstücke zusammen: Das Gebiet ist gemeistert und bringt Bonussterne."
+   ]
   }
  ],
  "ratgeber": [
@@ -604,6 +616,13 @@
     "Prüfungsturm und Himmelsfestung (mit dem Lichtlift hinauf): Rätsel-Insel.",
     "Burg Felsenstein: im Burghof im Hüpfland. Drachenburg: Drachenhöhen. Schloss am Himmel: Lichttor in Lunaris.",
     "Leuchtturm auf der Hauptinsel, Uhrturm und Aufzüge der Hochhäuser in der Stadt."
+   ]
+  },
+  {
+   "t": "Neue Gebiete meistern",
+   "p": [
+    "Geh zuerst zu Fuß auf den Gipfel und genieße die Aussicht. Fahre dann hinunter und suche zum Schluss die acht Fundstücke rund um den Berg.",
+    "Die genauen Fundorte aller 19 Gebiete stehen im Spiel im Lösungsbuch unter „Neue Gebiete: alle Fundstücke“."
    ]
   }
  ],
