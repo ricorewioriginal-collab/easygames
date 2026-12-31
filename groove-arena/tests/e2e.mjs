@@ -16,7 +16,17 @@ await p.click('.dz[data-id="rico"]'); await p.waitForFunction(() => GAView.real,
 await p.click('.dz[data-id="_new"]'); await p.waitForSelector('#sCreator.on'); await p.fill('#crName', 'Testi'); await p.click('#crHair .sg[data-v="curly"]'); await p.click('#crHat .sg[data-v="cap"]'); await p.waitForTimeout(2500); await shot('editor');
 await p.click('#crSave'); ok(await p.evaluate(() => JSON.parse(localStorage.getItem('groove-arena-chars') || '[]').some(c => c.name === 'Testi' && c.look.hair.style === 'curly')), 'eigene Figur gespeichert');
 await p.evaluate(() => GAApp.toMenu());
-await p.click('[data-go="songs"]'); await p.waitForSelector('#grid .card', { timeout: 10000 }); ok(await p.locator('#grid .card').count() >= 3, 'Kategorie zeigt Songs (iTunes)'); await shot('songs');
+await p.click('[data-go="songs"]'); ok(await p.locator('#grid .card').count() >= 35 && await p.locator('#cats .chip.on').getAttribute('data-c') === 'kult', 'Tanzen öffnet die Kult-Tänze'); await shot('kult');
+await p.click('#cats .chip[data-c="pop"]'); await p.waitForSelector('#gMore', { timeout: 8000 }); { const n = await p.locator('#grid .card').count(); ok(await p.locator('#grid .card.own').count() === 3 && n > 4, 'Genre Pop: eigene Songs oben, darunter bekannte'); await p.click('#gMore'); await p.waitForFunction(() => document.getElementById('sMsg').hidden); ok(await p.locator('#grid .card').count() >= n - 1, 'Mehr Songs lädt nach'); }
+// Kult-Tanz: bekannte Moves, auch wenn die Songsuche nichts Passendes findet
+await p.click('#cats .chip[data-c="kult"]'); await p.click('#grid .card >> nth=1'); await p.waitForFunction(() => GAApp.S && GAApp.S.ready, null, { timeout: 25000 }); ok(/Reiter/.test(await p.textContent('#pDance')) && await p.isVisible('#pOrig'), 'Gangnam Style: Kult-Tanz erkannt, Original-Tanz wählbar');
+await p.evaluate(() => { GAApp.SET.input = 'none'; GAApp.startDance(); GAApp.lock(132, .2); }); ok(await p.evaluate(() => GAApp.D.ch.dance === 'gangnam' && GAApp.D.ch.list.some(x => x.mv.n === 'Reiter')), 'Choreografie mit Reiter und Lasso'); await p.evaluate(() => { GAApp.toMenu(); });
+// Songs von RicoReWi: Datei lädt, Zeit läuft im Raster, eigener Tanz; ab 18 mit Nachfrage
+await p.evaluate(() => GAApp.songsScreen('pride')); ok(await p.locator('#grid .card').count() === 6, 'Pride-Songs'); await p.evaluate(() => GAApp.songsScreen('maker')); ok(await p.locator('#grid .card').count() === 10, 'zehn Songs von RicoReWi'); await shot('ricorewi');
+await p.click('#grid .card >> nth=9'); ok(await p.isVisible('#ovAge'), 'ab 18: Nachfrage'); await p.click('#agNo'); await p.click('#grid .card >> nth=0'); await p.waitForFunction(() => GAApp.S && GAApp.S.ready, null, { timeout: 15000 }); await p.evaluate(() => { GAApp.SET.input = 'none'; GAApp.startDance(); GAApp.S.player.seek(70); }); await p.waitForTimeout(3500);
+{ const r = await p.evaluate(() => { const P = GAApp.S.player, T = GAApp.S.track, a = P.el.currentTime; return { t: P.time(), g: a - GATracks.dev(T.dev, a), play: P.playing(), d: GAApp.D.ch.dance, bpm: GAApp.D.bpm }; }); ok(r.play && r.t > 71 && Math.abs(r.t - r.g) < .12 && r.d === 'ricardo' && Math.abs(r.bpm - 125) < .1, 'Song läuft im Takt-Raster ' + JSON.stringify(r)); await shot('pride-tanz'); }
+await p.evaluate(() => { GAApp.S.player.vol(0); }); ok(await p.evaluate(() => GAApp.S.player.el.muted), 'Stopptanz: Ton stumm'); await p.evaluate(() => GAApp.toMenu()); ok(await p.evaluate(() => GAApp.S === null || GAApp.S.player === undefined || !GAApp.S.player.playing()), 'im Menü ist der Song still');
+await p.click('[data-go="songs"]'); await p.click('#cats .chip[data-c="own"]'); ok(await p.locator('#grid .card.own').count() === 12, 'zwölf eigene Songs ohne Internet'); await shot('originale'); await p.click('#cats .chip[data-c="pop"]'); await p.waitForSelector('#grid .card:not(.own):not(.more)', { timeout: 10000 }); ok(await p.locator('#grid .card').count() >= 3, 'Kategorie zeigt Songs (iTunes)'); await shot('songs');
 await p.fill('#sq', 'Tanz die Nacht'); await p.click('#sGo'); await p.waitForTimeout(500); await p.click('#grid .card >> nth=0'); await p.waitForSelector('#sPrep.on');
 await p.waitForFunction(() => GAApp.S && GAApp.S.ready, null, { timeout: 10000 }); ok(await p.evaluate(() => GAApp.S.vids[0].id === 'AAAAAAAAAAA'), 'offizielles Video gewählt (Piped)');
 await p.waitForFunction(() => GAApp.S.sections, null, { timeout: 8000 }).then(() => ok(true, 'Songaufbau aus lrclib'), () => ok(false, 'Songaufbau aus lrclib'));
@@ -35,7 +45,7 @@ await p.evaluate(() => { const C = GAApp.C; GAApp.D.counts = { perfekt: 0, super
 const c2 = await p.evaluate(() => GAApp.D.counts); ok(c2.perfekt < c2.daneben + c2.ok + c2.gut, 'stillstehen wird schlecht bewertet: ' + JSON.stringify(c2));
 await p.evaluate(() => window.__simCam(5)); await p.waitForTimeout(500); await shot('dance2');
 await p.evaluate(() => { GAApp.finish(); }); await p.waitForSelector('#sResult.on'); await p.waitForTimeout(500); await shot('result');
-ok(await p.evaluate(() => localStorage.getItem('groove-arena-highscore') !== null && Object.keys(GAApp.BEST).length === 1), 'Bestwert + Highscore gespeichert');
+ok(await p.evaluate(() => localStorage.getItem('groove-arena-highscore') !== null && Object.keys(GAApp.BEST).length === 1 && GAApp.ST.xp > 0), 'Bestwert + Highscore gespeichert');
 // Tanz-Video-Modus
 await p.evaluate(() => { GAApp.toMenu(); GAApp.songsScreen('videos'); }); await p.waitForSelector('#grid .card', { timeout: 8000 }); await shot('videos');
 await p.click('#grid .card >> nth=0'); await p.waitForFunction(() => GAApp.S && GAApp.S.ready, null, { timeout: 8000 }); ok(await p.evaluate(() => GAApp.S.mode === 'video'), 'Tanz-Video geöffnet');
@@ -82,7 +92,7 @@ await p.click('#pGo'); await p.waitForSelector('#sDance.on');
 await p.waitForFunction(() => GAApp.D && GAApp.D.locked, null, { timeout: 20000 }).then(() => ok(true, 'Radio ohne Analyse: sofort im Takt'), () => ok(false, 'Radio ohne Analyse: sofort im Takt'));
 ok(await p.evaluate(() => GAApp.S.player.plain && Math.abs(GAApp.D.bpm - 128) < 2 && /Hörprobe/.test(document.getElementById('dSync').textContent) && /Apple iTunes/.test(document.getElementById('rbSrc').textContent)), 'Tempo aus der Hörprobe: ' + await p.evaluate(() => GAApp.D && GAApp.D.bpm) + ' BPM · ' + await p.textContent('#dSync'));
 ok(await p.evaluate(() => JSON.parse(localStorage.getItem('groove-arena-bpm') || '{}')['bonnietyler|holdingoutforahero']), 'Tempo je Song gespeichert'); await shot('radio-hoerprobe');
-for (let i = 0; i < 4; i++) { await p.click('#dTap'); await p.waitForTimeout(469); }
+await p.evaluate(async () => { const b = document.getElementById('dTap'); for (let i = 0; i < 4; i++) { b.click(); await new Promise(r => setTimeout(r, 469)); } });
 ok(await p.evaluate(() => Math.abs(GAApp.D.bpm - 128) < 2 && GAApp.D.taps.length === 0 && /Takt gefunden/.test(document.getElementById('dSync').textContent)), '4× tippen: Phase gesetzt, Tempo bleibt ' + await p.evaluate(() => GAApp.D.bpm.toFixed(1)));
 RADIO.nocors = false; await p.evaluate(() => GAApp.toMenu());
 // Handy

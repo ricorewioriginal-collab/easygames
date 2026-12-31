@@ -5,20 +5,41 @@
       "t": "Ziel des Spiels",
       "p": [
         "Groove Arena ist ein Tanzspiel zum Nachmachen. Du wählst einen Song, eine 3D-Vortänzerin oder ein Vortänzer tanzt eine Choreografie, und du machst die Moves spiegelbildlich nach – wie vor einem Spiegel. Hebt die Figur den Arm auf der rechten Bildseite, hebst du deinen rechten Arm.",
-        "Die Choreografie wird für genau diesen Song erzeugt und bleibt immer gleich: über die ganze Songlänge mit Intro, Strophen, einem Refrain mit festen Wiederholungs-Moves, Bridge, ✨ Gold-Moves und einem großen Finale. Den Songaufbau liest das Spiel aus den Liedtext-Zeitstempeln. Ziel sind möglichst viele PERFEKT-Treffer, lange Combos und fünf Sterne."
+        "Die Choreografie wird für genau diesen Song erzeugt und bleibt immer gleich: über die ganze Songlänge mit Intro, Strophen, einem Refrain mit festen Wiederholungs-Moves, Bridge, ✨ Gold-Moves und einem großen Finale. Den Songaufbau liest das Spiel aus den Liedtext-Zeitstempeln. Ziel sind möglichst viele PERFEKT-Treffer, lange Combos und fünf Sterne. Bei den zwölf Groove Originalen kennt das Spiel den Aufbau ganz genau."
       ]
     },
     {
       "t": "Hauptmenü",
       "list": [
-        "💃 Tanzen: Kategorie antippen oder Song suchen. Kategorien: Pop, Hip-Hop, Latin, K-Pop, Disco & 80er, Kids, Fitness, Line Dance, Party und Schlager. In das Suchfeld kannst du auch einen YouTube-Link einfügen.",
+        "💃 Tanzen: Los geht es mit den Kult-Tänzen. Daneben stehen RicoReWi Musik, Pride, alle Genres (Pop, Hip-Hop, Latin, K-Pop, Disco & 80er, Kids, Fitness, Line Dance, Party, Schlager), die Groove Originale und Tanz-Videos. In einem Genre lädt „Mehr Songs“ weitere Interpreten nach. In das Suchfeld kannst du jeden Song oder einen YouTube-Link eingeben.",
+        "🎉 Party: kurze Runden mit wechselnden Regeln, allein oder mit Handys für alle.",
+        "📺 TV & Handys (🌐 Online): Der große Bildschirm zeigt die Bühne, jedes Handy wird Tanz-Controller, Kamera oder Fernbedienung.",
+        "💪 Workout: 5 bis 30 Minuten nonstop tanzen.",
+        "🔁 Nonstop-Mix: ein Song nach dem anderen.",
         "🎬 Tanz-Videos: Choreo- und Tanz-Videos laufen groß (Kids-Tanz, Zumba, Trend-Tänze, K-Pop gespiegelt, Line Dance, Hip-Hop Choreo, Disco-Workout, Party-Tänze). Bewertet werden Takt und Bewegung.",
-        "📻 Radio: live zu den RicoReWi-Sendern tanzen. Senderlogo und aktueller Titel stehen oben, bei jedem neuen Titel gibt es neue Moves.",
-        "🌐 Online & Handys: Tanzfläche öffnen oder mit Code mittanzen.",
+        "📻 Radio: live zu den RicoReWi-Sendern tanzen, bei jedem neuen Titel gibt es neue Moves.",
         "🧑‍🎤 Tänzer & Editor: alle 3D-Figuren ansehen und eigene bauen.",
         "⭐ Meine Songs: zuletzt getanzte Songs mit deinem besten Ergebnis.",
-        "⚙️ Einstellungen und ❓ Anleitung.",
-        "Bedienung im Menü: Pfeile + Enter wählen, Esc zurück."
+        "👤 Profil, ⚙️ Einstellungen und ❓ Anleitung liegen unten in der Leiste."
+      ]
+    },
+    {
+      "t": "Kult-Tänze",
+      "p": [
+        "35 bekannte Songs haben ihre typischen Moves: Reiter und Lasso bei Gangnam Style, die Buchstaben bei Y.M.C.A., Schnabel und Flügel beim Ententanz. Die Tänze sind für das Spiel aus den bekannten Gesten zusammengestellt, sie sind keine exakte Kopie der Original-Choreografien."
+      ],
+      "list": [
+        "Suchst du einen dieser Songs, erkennst du ihn am Zeichen 🕺 Kult-Tanz.",
+        "Auch im Radio kommen die bekannten Moves, wenn so ein Song läuft.",
+        "„🎬 Original-Tanz auf YouTube suchen“ in der Vorbereitung findet für jeden Song echte Tanz-Videos zum Nachtanzen."
+      ]
+    },
+    {
+      "t": "RicoReWi Musik und Pride",
+      "list": [
+        "Zehn ganze Songs von Love United, Giftkind, Straßenkind und XXXPLICIT, jeder mit einem eigenen Tanz.",
+        "Pride: Songs für Liebe, Stolz und Freiheit auf der Regenbogen-Bühne.",
+        "🅴 ab 18: Songs mit sexuellen oder derben Texten starten erst, wenn du dein Alter bestätigst. In Party und Workout kommen sie nicht vor."
       ]
     },
     {
@@ -29,12 +50,16 @@
         "👀 Nur tanzen (ohne Wertung): ganz ohne Punkte – am Ende siehst du, wie lange und wie viele Moves du getanzt hast.",
         "Schwierigkeit: 🧸 Leicht (nur die Arme zählen, großzügige Wertung), 🙂 Normal oder 🔥 Profi (strengere Wertung).",
         "Vortänzer und Tanzstil: Je Stil gibt es eigene Figuren (z. B. Mila für Pop, Kenzo für Hip-Hop, Zotik im Fuchs-Kostüm und Kiki für Kids). „⏭ Ab nächstem Song“ merkt sich deine Wahl.",
-        "💃 Tanzen! startet den Song."
+        "Spielregel: Jede Sonderregel aus der Party kannst du auch für einen einzelnen Song wählen, Turbo nur bei den Groove Originalen.",
+        "Auf der Bühne: Solo, Duo, Trio oder ganze Crew.",
+        "Welt: ✨ Passend wählt die Bühne zum Song. Oder du nimmst Show-Arena, Skyline, Sonnenstrand, Weltraum, Disco, Polarlicht oder Regenbogen.",
+        "Tanzen! startet den Song."
       ]
     },
     {
       "t": "Takt und Synchronisierung",
       "list": [
+        "Die Groove Originale laufen immer genau im Takt, hier musst du nichts einstellen.",
         "Beim ersten Mal hört das Spiel über das Mikrofon auf den Beat und merkt sich den Takt für dieses Video.",
         "Ohne Mikrofon klopfst du 8× im Takt mit – Leertaste, 👆 oder A am Controller.",
         "Beim Radio erkennt das Spiel den Takt direkt aus dem Stream (du kannst auch mitklopfen).",
@@ -54,9 +79,40 @@
       ]
     },
     {
+      "t": "Party-Regeln",
+      "p": [
+        "Eine Party hat 3, 5 oder 8 Runden. Jede Runde ist ein Ausschnitt mit Refrain aus einem anderen Song. Los geht es klassisch, die letzte Runde ist immer der Goldrausch."
+      ],
+      "list": [
+        "💃 Klassisch: Moves nachmachen, ganz ohne Haken.",
+        "✨ Goldrausch: Jeder dritte Move ist ein Gold-Move.",
+        "🧊 Stopptanz: Geht die Musik aus und das Bild wird blau, bleibst du sofort stehen. Wer wackelt, verliert Punkte.",
+        "🙈 Ohne Bilder: Die Piktogramme fehlen.",
+        "🌑 Licht aus: Das Licht geht immer wieder aus, dann helfen nur die Piktogramme.",
+        "🎢 Achterbahn: Die Kamera fährt wild hin und her.",
+        "⚡ Turbo: Der Song läuft 15 Prozent schneller."
+      ]
+    },
+    {
+      "t": "Workout und Nonstop-Mix",
+      "list": [
+        "Workout: 5, 10, 20 oder 30 Minuten. Es beginnt ruhig, wird in der Mitte kräftiger und klingt ruhig aus.",
+        "Am Ende siehst du Zeit und geschätzte Kalorien. Stell dafür dein Gewicht ein. Die Zahl ist nur ein grober Richtwert.",
+        "Nonstop-Mix: Groove Originale, RicoReWi Musik, Pride oder deine letzten Songs ohne Pause hintereinander."
+      ]
+    },
+    {
+      "t": "Profil, Level und Abzeichen",
+      "list": [
+        "Jeder getanzte Song bringt Erfahrung: für Punkte, Sterne und getanzte Zeit.",
+        "Mit dem Level steigt dein Titel, vom Zimmertänzer bis Unaufhaltsam (ab Level 50).",
+        "Das Profil zeigt außerdem deine Tanzwoche und 13 Abzeichen."
+      ]
+    },
+    {
       "t": "Bedienung",
       "list": [
-        "Menüs: Maus/Touch, Pfeiltasten + Enter oder Gamepad (Steuerkreuz/Stick wählen, A bestätigt, B zurück).",
+        "Menüs: Maus/Touch, Pfeiltasten + Enter, TV-Fernbedienung, Gamepad (Steuerkreuz/Stick wählen, A bestätigt, B zurück) oder ein verbundenes Handy als Fernbedienung.",
         "Beim Tanzen: Leertaste oder A = Takt klopfen, Esc, P oder Start = Pause, [ ] = Choreo früher/später.",
         "Pause: ▶ Weiter, 🎤 Takt neu erkennen, ✕ Song beenden. Beim Radio führt „Beenden“ zum Ergebnis."
       ]
@@ -70,19 +126,22 @@
       ]
     },
     {
-      "t": "Online & Handys",
+      "t": "Am Fernseher mit Handys und 🌐 Online",
       "steps": [
-        "Am Fernseher oder PC „🌐 Online & Handys“ und „📺 Tanzfläche öffnen“ wählen. Der Bildschirm zeigt Code und QR-Code, mit „🔗 Link kopieren“ teilst du den Link.",
-        "Mitspieler treten von überall per Code, Link oder QR-Code bei („🔑 Mit Code mittanzen“) – bis zu 8 Personen.",
-        "Im selben Raum tanzen alle mit dem Handy in der Hand. Freunde von woanders sehen das Video auf ihrem Gerät („▶ Video starten & mittanzen“) und tanzen mit Kamera oder Handy.",
-        "Der Gastgeber wählt den Song („🎵 Song auswählen“). Die Punkte aller erscheinen live auf der Tanzfläche, am Ende gibt es eine Rangliste."
+        "Öffne das Spiel am Fernseher oder PC, wähle „TV & Handys“ und „📺 Tanzfläche öffnen“. Der Bildschirm zeigt Code und QR-Code, mit „🔗 Link kopieren“ teilst du den Link.",
+        "Mitspieler scannen den QR-Code oder geben den Code ein („🔑 Mit Code mittanzen“), wählen Namen und Figur. Bis zu 8 Personen tanzen gleichzeitig.",
+        "„📱 Handy in der Hand“: Das Handy liegt beim Tanzen in der rechten Hand und spürt deine Bewegungen.",
+        "„📷 Handy als Kamera“: Stell das Handy unter den Fernseher. Die Kamera schaut dich an und du tanzt mit freien Händen. Das Bild bleibt auf dem Handy.",
+        "„🌍 Ich bin woanders“: Song und Vortänzer laufen auf deinem eigenen Gerät mit, du tanzt von zu Hause mit.",
+        "Jedes Handy hat dazu eine Fernbedienung mit Pfeilen, OK, Zurück, Menü, Pause und Songsuche. So steuerst du den Fernseher, ohne aufzustehen.",
+        "Die Punkte aller erscheinen live auf der Bühne, am Ende gibt es ein Siegertreppchen. Die Verbindung bleibt für den nächsten Song bestehen, auch für Party, Workout und Mix."
       ]
     },
     {
       "t": "Einstellungen und Speichern",
       "list": [
         "Einstellungen: Schwierigkeit, Takt-Verzögerung (Mikrofon), Kamera-Bild spiegeln, Erkanntes Skelett anzeigen, Klänge und Vibration.",
-        "Gespeichert werden auf dem Gerät: Einstellungen, dein bestes Ergebnis je Song, Video und Sender, die zuletzt getanzten Songs, der erkannte Takt je Video, eigene Figuren und deine Statistik. Ohne Anmeldung wird nur lokal auf diesem Gerät gespeichert. Mit „Mit Google speichern“ (runder Google-Knopf unten links) sicherst du den Spielstand zusätzlich in deinem Google-Konto, kannst auf anderen Geräten weiterspielen und holst ihn mit „Spielstand mit Google wiederherstellen“ zurück.",
+        "Gespeichert werden auf dem Gerät: Einstellungen, dein bestes Ergebnis je Song, Video und Sender, die zuletzt getanzten Songs, der erkannte Takt je Video, eigene Figuren, Level, Abzeichen und deine Statistik. Ohne Anmeldung wird nur lokal auf diesem Gerät gespeichert. Mit „Mit Google speichern“ (runder Google-Knopf unten links) sicherst du den Spielstand zusätzlich in deinem Google-Konto, kannst auf anderen Geräten weiterspielen und holst ihn mit „Spielstand mit Google wiederherstellen“ zurück.",
         "Bei Rap-Kategorien weist das Spiel darauf hin, dass Texte derbe Sprache enthalten können (🅴 Explicit-Hinweis)."
       ]
     }
@@ -91,6 +150,7 @@
     {
       "t": "Tipps für Einsteiger",
       "list": [
+        "Fang mit einem ruhigen Groove Original an, zum Beispiel Hüpfmonster oder Staubige Stiefel.",
         "Große, deutliche Bewegungen werden besser erkannt als kleine.",
         "Tanz spiegelbildlich: rechte Bildseite der Figur = dein rechter Arm.",
         "Starte auf „Leicht“ – dort zählen nur die Arme.",
@@ -113,8 +173,9 @@
       "list": [
         "Fünf Sterne gibt es schon ab 72 % der möglichen Punkte – du musst nicht jeden Move perfekt treffen.",
         "Derselbe Song bekommt immer dieselbe Choreografie. Übe einen Song mehrmals, um ihn auswendig zu können.",
-        "Für Online-Partys: Im selben Raum ist „Handy in der Hand“ am fairsten, weil alle gleich bewertet werden.",
-        "Beim Radio bekommt jeder neue Titel eigene Moves. Bleib locker – das Ziel ist Ausdauer."
+        "Am Fernseher ist es am fairsten, wenn alle dasselbe nehmen: entweder alle das Handy in der Hand oder alle die Handy-Kamera.",
+        "Beim Radio bekommt jeder neue Titel eigene Moves. Bleib locker – das Ziel ist Ausdauer.",
+        "Beim Stopptanz zählt nur Ruhe: lieber die Pose halten, wie sie ist, als sie noch schnell zu verbessern."
       ]
     },
     {
@@ -132,10 +193,48 @@
       "t": "Beste Strategie je Modus",
       "list": [
         "💃 Tanzen (Songs): Song mehrmals spielen, bis Refrain und Gold-Moves sitzen. Profi-Schwierigkeit erst, wenn du auf Normal regelmäßig 5 Sterne holst.",
+        "🎉 Party: Die letzte Runde ist immer der Goldrausch. Dort kannst du einen Rückstand noch aufholen.",
+        "💪 Workout: Teil dir die Kraft ein, die Mitte ist am schnellsten.",
         "🎬 Tanz-Videos: Hier wird nach Takt und Bewegung bewertet. Bleib in Bewegung und triff die Betonungen.",
         "📻 Radio: Kein festes Ende – über Pause → Beenden siehst du dein Ergebnis. Für hohe Punktzahl lange durchtanzen.",
         "👀 Nur tanzen: ohne Wertung, ideal zum Aufwärmen oder für Kinder.",
         "🌐 Online: Wer zuerst den Takt sicher hat, sammelt die Combo. Klopf als Gastgeber den Takt sauber ein."
+      ]
+    },
+    {
+      "t": "Alle Kult-Tänze",
+      "p": [
+        "Macarena, Gangnam Style, The Ketchup Song, Call Me Maybe, Babydoll (Jamie Miller), Y.M.C.A., Saturday Night, Cotton Eye Joe, Cha Cha Slide, Cupid Shuffle, Thriller, Single Ladies, Waka Waka, Baby Shark, Das Fliegerlied, Der Ententanz, Veo Veo, Cowboy und Indianer, Jerusalema, APT., Never Gonna Give You Up, Uptown Funk, Stayin' Alive, Time Warp, Agadou, Moskau, Rasputin, Watch Me, Aramsamsam, Kopf Schulter Knie und Fuß, Blinding Lights, Walk Like an Egyptian, The Loco-Motion, Let's Twist Again und Achy Breaky Heart.",
+        "Der Refrain ist immer der bekannte Teil und wiederholt sich. Wer ihn einmal kann, holt dort die meisten Punkte."
+      ]
+    },
+    {
+      "t": "Die zwölf Groove Originale",
+      "list": [
+        "Neonherz: Pop, 122 Schläge pro Minute.",
+        "Betonpuls: Hip-Hop, 94.",
+        "Sonne im Takt: Latin, 98.",
+        "Sternsignal: K-Pop, 128.",
+        "Spiegelkugel: Disco, 116.",
+        "Hüpfmonster: Kids, 112.",
+        "Vollgas: Fitness, 134 und damit der schnellste Song.",
+        "Staubige Stiefel: Line Dance, 108.",
+        "Konfettikanone: Party, 130.",
+        "Sternenzelt: Schlager, 126.",
+        "Mitternachtsbahn: Disco, 104.",
+        "Polarfeuer: K-Pop, 124.",
+        "Alle zwölf getanzt bringt das Abzeichen Kenner."
+      ]
+    },
+    {
+      "t": "Alle Abzeichen",
+      "list": [
+        "Erster Schritt: 1 Song · Aufgewärmt: 10 Songs · Dauerkarte: 50 Songs.",
+        "Superstar: einmal fünf Sterne · Sternenregen: zehnmal fünf Sterne.",
+        "Goldfieber: 25 Gold-Moves · Im Flow: 25 Moves in Folge SUPER oder besser.",
+        "Partylöwe: eine Party bis zum Ende · Eiszapfen: zehnmal beim Stopptanz stillgestanden.",
+        "Durchgezogen: ein Workout ab 10 Minuten · Ausdauer: insgesamt 60 Minuten getanzt.",
+        "Kenner: alle 12 Groove Originale · Gastgeber: mit Handys am großen Bildschirm getanzt."
       ]
     },
     {
@@ -172,14 +271,21 @@
       "q": "Die Kamera erkennt mich nicht.",
       "a": "Erlaube den Kamerazugriff, stell dich 2–3 Meter entfernt hin, sodass Kopf bis Knie im Bild sind, und sorge für gutes Licht. Mit „Erkanntes Skelett anzeigen“ siehst du, was das Spiel erkennt. Es wird kein Bild hochgeladen."
     },
-    {"q": "Kann ich mit Wii-Remote oder Joy-Con tanzen?", "a": "Ja, am PC in Chrome oder Edge und in easygames für Windows: In der Vorbereitung „🎮 Wii-Remote / Joy-Con“ wählen und „Controller verbinden“. Die Wii-Remote verbindest du am einfachsten über die Mayflash DolphinBar im Modus 4 (an der Remote 1 + 2 drücken) oder per Bluetooth; Joy-Con und Pro Controller per Bluetooth. Den Controller in die rechte Hand nehmen und die Arm-Bewegungen nachmachen – gewertet wird wie mit dem Handy in der Hand. Auf Handys und in der Android-App geht das nicht (dort Kamera oder Handy)."},
+    {
+      "q": "Kann ich am Fernseher ohne Kamera am TV tanzen?",
+      "a": "Ja. Öffne das Spiel im Browser des Fernsehers oder schließ einen PC an, wähle „TV & Handys“ und scanne den QR-Code. Dein Handy ist dann Controller in der Hand oder steht als Kamera unter dem Fernseher."
+    },
+    {
+      "q": "Kann ich mit Wii-Remote oder Joy-Con tanzen?",
+      "a": "Ja, am PC in Chrome oder Edge und in easygames für Windows: In der Vorbereitung „🎮 Wii-Remote / Joy-Con“ wählen und „Controller verbinden“. Die Wii-Remote verbindest du am einfachsten über die Mayflash DolphinBar im Modus 4 (an der Remote 1 + 2 drücken) oder per Bluetooth; Joy-Con und Pro Controller per Bluetooth. Den Controller in die rechte Hand nehmen und die Arm-Bewegungen nachmachen – gewertet wird wie mit dem Handy in der Hand. Auf Handys und in der Android-App geht das nicht (dort Kamera oder Handy)."
+    },
     {
       "q": "Die Moves sind nicht im Takt.",
       "a": "Schieb die Choreo mit [ und ] (oder ◀ ▶) früher oder später, oder wähle in der Pause „🎤 Takt neu erkennen“. Ohne Mikrofon klopfst du 8× im Takt mit der Leertaste oder 👆."
     },
     {
       "q": "Es wird kein Video gefunden.",
-      "a": "Füge einen YouTube-Link ins Suchfeld ein oder nutze „🔗 Link einfügen“. Videos und Songsuche brauchen Internet."
+      "a": "Füge einen YouTube-Link ins Suchfeld ein oder nutze „🔗 Link einfügen“. Videos und Songsuche brauchen Internet. Die Groove Originale laufen auch ohne Internet."
     },
     {
       "q": "Online klappt nicht.",
