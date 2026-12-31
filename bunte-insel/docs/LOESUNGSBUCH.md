@@ -4,25 +4,40 @@
 
 ## Inhalt
 
-1. 📖 Die Inselreise Schritt für Schritt
-2. 🔓 Story: Welten freischalten
-3. 📜 Inselgeschichten
-4. 🗿 Rätsel-Insel der Uralten
-5. 🌲 Wald-Insel (hier wird gekämpft)
-6. 🗝️ Schlüsselreich
-7. 🧽 Schwammi-Bucht
-8. 🎠 Märchenland
-9. 🌊 Weitere Welten
-10. 🌀 Taschi-Land: das Portal zum Taschi-Spiel
-11. 🌀 Spiel-Portale & Welten-Shows
-12. 💞 Freundschaft mit Bewohnern
-13. 🌠 Wunsch-Insel (hinter dem Schlüsselreich)
-14. 🎪 Themenbereiche
-15. 🍄 Hüpfland (Insel im Westen)
-16. 📋 Alle Aufgaben der Welten
-17. 🏅 Alle Sticker
-18. 🔑 Geheimcodes
-19. 💡 Tipps und Tricks
+1. 🏰 Gebäude meistern
+2. 📖 Die Inselreise Schritt für Schritt
+3. 🔓 Story: Welten freischalten
+4. 📜 Inselgeschichten
+5. 🗿 Rätsel-Insel der Uralten
+6. 🌲 Wald-Insel (hier wird gekämpft)
+7. 🗝️ Schlüsselreich
+8. 🧽 Schwammi-Bucht
+9. 🎠 Märchenland
+10. 🌊 Weitere Welten
+11. 🌀 Taschi-Land: das Portal zum Taschi-Spiel
+12. 🌀 Spiel-Portale & Welten-Shows
+13. 💞 Freundschaft mit Bewohnern
+14. 🌠 Wunsch-Insel (hinter dem Schlüsselreich)
+15. 🎪 Themenbereiche
+16. 🍄 Hüpfland (Insel im Westen)
+17. 📋 Alle Aufgaben der Welten
+18. 🏅 Alle Sticker
+19. 🔑 Geheimcodes
+20. 💡 Tipps und Tricks
+
+---
+
+## 🏰 Gebäude meistern
+
+So bekommst du die Medaille „gemeistert“ für ein Haus oder Schloss.
+
+- 1. Geh durch alle Zimmer und Etagen. Ein Funkelstern schwebt etwa in Bauchhöhe und dreht sich. Die Anzeige sagt dir, wie viele noch fehlen.
+- 2. Öffne die Truhe (in Schlössern steht je Etage eine).
+- 3. Spiel eine Mitmach-Station: einfach an den leuchtenden Kreis stellen und A drücken.
+- Klavier, Kristall, Knöpfe, Laternen: Reihenfolge anschauen und genauso nachdrücken. Sie wird jede Runde um eins länger.
+- Schmieden und Kanone: drücken, wenn der Zeiger im grünen Feld ist. Stapeln: loslassen, wenn das Teil genau über dem Turm steht.
+- Kochen, Suppe, Mischen: die Zutaten in der gezeigten Reihenfolge antippen. Malen und Weben: das kleine Vorbild Feld für Feld nachmalen.
+- Weite Wege: Der Eispalast liegt am Fuß des Eisbergs, der Königsfels am Fuß des Löwenfelsens, die Tür der Salzigen Möwe auf dem Deck am Heck, die Himmelsfestung erreichst du mit dem Lichtlift der Rätsel-Insel.
 
 ---
 
@@ -709,7 +724,8 @@ Eine bunte Hüpf-Insel über die Brücke im Westen (🧭 → „Hüpfland“). P
 
 ### 🚪 Gebäude erkunden
 
-- 🚪 Gebäude betreten: 0 von 49 (5 für den Sticker)
+- 🏅 Gebäude gemeistert (Funkelsterne, Truhe, Station): 0 von 67
+- 🚪 Gebäude betreten: 0 von 67 (5 für den Sticker)
 - 🏘️ 20 verschiedene Gebäude betreten
 - 🎁 Schatztruhen in Gebäuden öffnen: 0 von 10
 
@@ -855,6 +871,8 @@ So bekommst du jeden Sticker:
 | 🦖 Hüpf-Profi | Schaffe das Hüpf-Abenteuer am Automaten |
 | 🪨 Brocko-Kitzler | Kitzle Felsenkönig Brocko in seiner Burg durch |
 | 🌞 Hüpf-Held | Schaffe die Geschichte des Hüpflands (Der Sonnenstern) |
+| 🎹 Mitmach-Meister | Schaffe 10 Mitmach-Stationen in Häusern und Schlössern |
+| 🏰 Schlossherr | Meistere 10 Gebäude: alle Funkelsterne, Truhe und eine Station |
 | 🏛️ Museums-Forscher | Bring Ida 10 Stücke ins Inselmuseum |
 | 💭 Wunscherfüller | Erfülle an einem Tag alle 3 Wünsche der Bewohner |
 | 🛠️ Bastelprofi | Bastle 5 verschiedene Sachen an Bennos Bastelbank |

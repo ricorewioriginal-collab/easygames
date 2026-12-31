@@ -207,7 +207,7 @@ function mergeChar(P,bodySkip,headSkip){if(P.head)mergeStatic(P.head,new Set((he
 /* Anime-Look für Figuren: Cel-Shading in drei Stufen und eine dunkle Konturlinie (wie bei Kingdom Hearts), statt matter Klötzchen-Optik */
 const TOONG=(()=>{const t=new T.DataTexture(new Uint8Array([110,110,110,255,185,185,185,255,255,255,255,255]),3,1,T.RGBAFormat);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;return t})();
 const TOONC=new Map();
-function toonOf(m){if(!m||!m.isMeshStandardMaterial)return m;let t=TOONC.get(m);if(!t){const hc=m.color.clone(),hs={};hc.getHSL(hs);if(hs.s>.78&&hs.l>.33&&!m.map&&!m.vertexColors){hc.setHSL(hs.h,hs.s*.86,hs.l*.8)}   /* grelle Vollfarben (z. B. orange Haare) dämpfen */
+function toonOf(m){if(!m||!m.isMeshStandardMaterial)return m;let t=TOONC.get(m);if(!t){const hc=m.color.clone(),hs={};hc.getHSL(hs);if(hs.s>.7&&hs.l>.28&&!m.map&&!m.vertexColors){hc.setHSL(hs.h,hs.s*.78,hs.l*.66)}   /* grelle Vollfarben (z. B. orange Haare) dämpfen */
     t=new T.MeshToonMaterial({color:hc,vertexColors:m.vertexColors,map:m.map,gradientMap:TOONG,emissive:m.emissive,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity});TOONC.set(m,t)}return t}
 const OUTM=(()=>{const m=new T.MeshBasicMaterial({color:0x1c1622,side:T.BackSide});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n  transformed += normal * 0.016;')};return m})();
 const AF=createAniFig({T,G:TOONG,TOUCH});
@@ -1177,7 +1177,7 @@ function eLevel(d,bonus){const b=(WLD&&WLD.lv?WLD.lv:WLV[Math.min(11,Math.max(1,
 function spawnEnemy(k,x,z,bonus){if(MP.role==='guest'&&!MP.applying)return dummyE(k,x,z);for(const q of TWR){const dx=x-q.x,dz=z-q.z,d=Math.hypot(dx,dz);if(d<10){const f=10/(d||1);x=q.x+(d?dx:1)*f;z=q.z+(d?dz:0)*f}}const d=ED[k],m=d.make(),sc=d.sc;m.root.scale.setScalar(sc);scene.add(m.root);
   const tel=new T.Mesh(telGeo,new T.MeshBasicMaterial({color:0xff3050,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));tel.visible=false;scene.add(tel);
   const fl=glow(0xffffff,3.2*sc,0,.9*sc,0,0);m.root.add(fl);
-  const e={id:EID++,k,d,m,x,z,hx:x,hz:z,y:hgt(x,z),hp:Math.round(d.hp*(1+.5*(S.ng||0))*XO.ev('hp')),max:Math.round(d.hp*(1+.5*(S.ng||0))*XO.ev('hp')),st:'idle',t:Math.random()*6,face:Math.random()*6,flash:0,dead:false,dt:0,cd:rnd(.3,1.5),wt:0,tx:x,tz:z,kx:0,kz:0,barT:0,tel,fl,atk:null,rt:0,dash:null,boss:!!d.boss,awake:false,p2:false,howl:5,sp:0,rad:.7*sc};
+  const e={id:EID++,born:performance.now(),k,d,m,x,z,hx:x,hz:z,y:hgt(x,z),hp:Math.round(d.hp*(1+.5*(S.ng||0))*XO.ev('hp')),max:Math.round(d.hp*(1+.5*(S.ng||0))*XO.ev('hp')),st:'idle',t:Math.random()*6,face:Math.random()*6,flash:0,dead:false,dt:0,cd:rnd(.3,1.5),wt:0,tx:x,tz:z,kx:0,kz:0,barT:0,tel,fl,atk:null,rt:0,dash:null,boss:!!d.boss,awake:false,p2:false,howl:5,sp:0,rad:.7*sc};
   if(chNow()!==12&&!d.fixed){const r=eRole(d),fs=foeStat(r,eLevel(d,bonus));e.lv=fs.lv;e.hp=e.max=fs.hp;e.dmg=fs.dmg;e.xp=fs.xp}
   /* Neues Spiel+: ein Teil der Gegner tritt verändert auf (schneller, zäher oder mit schnelleren Angriffen), bringt mehr Erfahrung und zählt als eigene Art im Bestiarium */
   if((S.ng||0)>0&&!d.boss&&!d.mini&&!d.fixed&&chNow()!==12&&Math.random()<Math.min(.7,.3+.1*S.ng)){const a=Math.random()*3|0,nd=Object.assign({},d,{name:['Sturm-','Fels-','Wut-'][a]+d.name,sc:d.sc*1.12});if(a===0)nd.spd=(d.spd||3.4)*1.35;else if(a===1)e.hp=e.max=Math.round(e.max*1.6);else{nd.cool=(d.cool||2)*.65;nd.wind=(d.wind||.7)*.8}e.d=nd;e.ngx=a+1;e.xp=Math.round((e.xp||d.xp)*1.4);m.root.scale.setScalar(nd.sc)}
@@ -1241,7 +1241,8 @@ function perfectDodge(){if(pl.pdCd>0)return;XT.count('pd');pl.pdCd=1.2;pl.cd.dg=
 function launchOk(e){return !e.dead&&!e.boss&&!e.mini&&!e.sea&&!e.dummy&&!X.sea&&!MP.on&&(e.d.sc||1)<=1.7&&!(e.rootU>time)}
 function launchE(e,vy){if(!launchOk(e))return false;if(!(e.ay>0)){e.ay=.01;e.jg=0}e.avy=Math.max(e.avy||0,vy||8.5);e.atk=null;e.tel.visible=false;e.st='rec';e.rt=.5;return true}
 function airE(e,dt){e.avy-=20*dt;e.ay+=e.avy*dt;if(e.ay<=0){e.ay=0;e.avy=0;e.jg=0;e.st='rec';e.rt=.45;emit(e.x,(e.y||hgt(e.x,e.z))+.15,e.z,0xd8d0c0,10,2.5,.4,.5,0);sfx('hit');e.m.root.rotation.x=0;return false}return true}
-function hurtE(e,dmg,kx,kz,crit,el){if(e.dead)return;if(tbOk(e)&&tbGo(e,'p'))return;if(el==='ice')e.slowU=time+4;if(e.first){e.first=false;dmg*=2;dnum(e.x,(e.m.root.position.y||0)+2.6,e.z,'Erstschlag!','c')}
+function eHid(e){const k=e.m&&e.m.kk;return !!k&&(!k.ready||k.vfWait)&&performance.now()-e.born<7000}   /* Modell noch nicht geladen: Gegner unsichtbar, greift nicht an, ist nicht treffbar (nach 7 s trotzdem da) */
+function hurtE(e,dmg,kx,kz,crit,el){if(e.dead||eHid(e))return;if(tbOk(e)&&tbGo(e,'p'))return;if(el==='ice')e.slowU=time+4;if(e.first){e.first=false;dmg*=2;dnum(e.x,(e.m.root.position.y||0)+2.6,e.z,'Erstschlag!','c')}
   /* Schildträger: Klingenhiebe von vorn prallen ab – von hinten, mit Zaubern, im Bruch oder während er ausholt/taumelt trifft man voll */
   if(e.d.shield&&!el&&!(e.brk>0)&&e.st!=='wind'&&e.st!=='rec'&&!(e.rootU>time)&&Math.cos(ang(e.face,Math.atan2(pl.x-e.x,pl.z-e.z)))>.3){dmg*=.15;if(!e.shT||time-e.shT>1.2){e.shT=time;dnum(e.x,e.m.root.position.y+2.2*e.d.sc,e.z,'🛡️ Schild','b');sfx('hit')}}
   const wk=!!el&&el===weakOf(e);if(wk)dmg*=1.5;const lbl=Math.round(dmg)+(wk?' '+EL[el][0]:''),cls=wk?'w':crit?'c':'';
@@ -1306,6 +1307,7 @@ function strike(e){const a=e.atk,d=e.d,dp=Math.hypot(pl.x-e.x,pl.z-e.z),sc=d.sc;
   }}
 function updEnemy(e,dt){
   if(MP.role==='guest'){puppetEnemy(e,dt);return}
+  if(!e.dead&&eHid(e)){e.cd=Math.max(e.cd,.6);e.st='idle';return}
   const dp=Math.hypot(pl.x-e.x,pl.z-e.z),root=e.m.root,d=e.d;
   if(e.dead){e.dt+=dt;const dl=e.m.kk?1.1:0;if(dl){KK.drive(e.m.kk,e,0);if(e.dt>dl&&!e.soul){e.soul=1;FXH.soul(e.x,root.position.y+.6*d.sc,e.z,d.col||0xbfd8ff)}}const k=Math.max(0,1-Math.max(0,e.dt-dl)/.8);root.scale.setScalar(Math.max(.001,k)*d.sc);if(dl)root.position.y=(e.y||0)+(1-k)*.5*d.sc;if(e.dt>.8+dl)root.visible=false;if(!e.boss&&!e.summoned&&e.dt>75&&dp>48)resetEnemy(e);return}
   const vis=dp<85||e.boss;if(root.visible!==vis&&e.dt<.8)root.visible=vis;if(!vis&&e.st==='idle')return;
@@ -1456,7 +1458,7 @@ let lsCd=-1,lsOp=-1;
 $('menuBtn').addEventListener('pointerdown',e=>{e.stopPropagation();initAudio();if(mode==='play'&&!dlg.on)toggleMenu(true)});
 
 /* ================= Kampf des Spielers ================= */
-function nearestEnemy(range,cone){let b=null,bd=range;for(const e of E){if(e.dead||(e.boss&&!e.awake&&false))continue;const d=Math.hypot(e.x-pl.x,e.z-pl.z)-e.rad;if(d<bd&&(!cone||Math.cos(ang(pl.face,Math.atan2(e.x-pl.x,e.z-pl.z)))>cone)){bd=d;b=e}}return b}
+function nearestEnemy(range,cone){let b=null,bd=range;for(const e of E){if(e.dead||eHid(e)||(e.boss&&!e.awake&&false))continue;const d=Math.hypot(e.x-pl.x,e.z-pl.z)-e.rad;if(d<bd&&(!cone||Math.cos(ang(pl.face,Math.atan2(e.x-pl.x,e.z-pl.z)))>cone)){bd=d;b=e}}return b}
 function inputVec(){if(menuOpen)return[0,0];let x=(keys.KeyD?1:0)-(keys.KeyA?1:0),y=(keys.KeyW?1:0)-(keys.KeyS?1:0);if(REMOTE&&!X.deck.nav){y+=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);if(mode==='flight')x+=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)}if(!x&&!y){x=joy.x;y=-joy.y}if(x||y||joy.id>=0)goTo=null;else if(goTo){const dx=goTo.x-pl.x,dz=goTo.z-pl.z,d=Math.hypot(dx,dz);if(d<.9||performance.now()-goTo.t>9000)goTo=null;else{const s=Math.sin(camYaw),c=Math.cos(camYaw),wx=dx/d,wz=dz/d;x=c*wx-s*wz;y=-s*wx-c*wz}}const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}if(l<.12)return[0,0];return[x,y]}
 function worldDir(ix,iy){const s=Math.sin(camYaw),c=Math.cos(camYaw);return[-s*iy+c*ix,-c*iy-s*ix]}
 /* Gegner in der Luft vor Zotik (für die Luftkombo): solange einer da ist und noch Hiebe frei sind, schlägt Zotik weiter statt herabzustürzen */
@@ -1867,7 +1869,7 @@ function updateFelli(dt){fel.t+=dt;const tx=pl.x-Math.sin(pl.face)*2.2+Math.cos(
   if(d>.4){const sp=Math.min(d*3,9);fel.x+=(tx-fel.x)/d*sp*dt;fel.z+=(tz-fel.z)/d*sp*dt}if(d>14){fel.x=tx;fel.z=tz}{const R=mwRoom();if(R){const lx=R.w/2-.8,lz=R.d/2-.8;fel.x=Math.max(R.x-lx,Math.min(R.x+lx,fel.x));fel.z=Math.max(R.z-lz,Math.min(R.z+lz,fel.z))}}
   const hop=d>.6?Math.abs(Math.sin(fel.t*9))*.35:Math.sin(fel.t*2)*.03;felli.root.position.set(fel.x,hgt(fel.x,fel.z)+hop,fel.z);felli.root.rotation.y=Math.atan2(pl.x-fel.x,pl.z-fel.z);felli.body.scale.set(1+hop*.2,1-hop*.15,1+hop*.2)}
 
-function update(dt){KK.update(dt,camera.position);NAT.update(dt,camera.position);if(PHY)PHY.step(dt,pl);if(X.sea){SBX().update(dt);dlgTick(dt);return}LF().update(dt);owEdge(dt);if(curCh===1&&!WLD&&!X.owSign1&&mode==='play'){X.owSign1=1;owSign(1,3.2,13)}if(WLD&&WLD.tick&&mode==='play')WLD.tick(dt);
+function update(dt){KK.update(dt,camera.position);NAT.update(dt,camera.position);if(mode==='play'&&!inH&&!X.dun&&!naut.on){const tp={x:pl.x,y:pl.y+1.2,z:pl.z};NAT.occlude(dt,camera.position,tp);const kt=KITS[curCh];if(kt)kt.occlude(dt,camera.position,tp)}if(PHY)PHY.step(dt,pl);if(X.sea){SBX().update(dt);dlgTick(dt);return}LF().update(dt);owEdge(dt);if(curCh===1&&!WLD&&!X.owSign1&&mode==='play'){X.owSign1=1;owSign(1,3.2,13)}if(WLD&&WLD.tick&&mode==='play')WLD.tick(dt);
   updNaut(dt);if(mode==='play'&&!dlg.on){NZ().update(dt,time);EPX().update(dt,time)}const frozen=dlg.on;S.t=(S.t||0)+dt;
   updatePlayer(dt);updHouses(dt);zonesUpd(dt);worldRuleUpd(dt);
   if(MP.on){

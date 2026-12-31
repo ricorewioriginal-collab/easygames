@@ -55,7 +55,8 @@ BI.Deko = (function () {
 BI.buildDeko = function (c) {
   const { W, scene, eco } = c, D = BI.Deko, rn = BI.rng(4242), TAU = Math.PI * 2;
   D.load(); if (D.failed) return;
-  const okAt = (x, z, r) => W.groundY(x, z) < .25 && !W.onRoad(x, z) && W.free(x, z, r) && !(W.lock && W.lock.some && W.lock.some(q => Math.hypot(q.x - x, q.z - z) < (q.r || 0) + 2));
+  const frei = Object.values(W.spots || {}).filter(q => q && q.x != null && q.z != null).map(q => [q.x, q.z, 3.6]).concat((BI.DOORS || []).map(d => [d.x + Math.sin(d.h) * 3, d.z + Math.cos(d.h) * 3, 5.5])); /* Türen und Treffpunkte bleiben frei */
+  const okAt = (x, z, r) => !frei.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + r) && W.groundY(x, z) < .25 && !W.onRoad(x, z) && !W.imHaus(x, z, r) && W.free(x, z, r) && !(W.lock && W.lock.some && W.lock.some(q => Math.hypot(q.x - x, q.z - z) < (q.r || 0) + 2));
   /* Streu-Deko je Insel: Felsen (mit Kollision), Büsche, Blumen, Stümpfe, Stämme */
   const ISL = [{ x: 0, z: 0, R: 150, min: 40, n: 70 }];
   for (const k of ['CITY', 'PARK', 'RAINBOW', 'PUPS', 'DAMPF', 'DRACHEN', 'BAULAND', 'FUSSBALL', 'MAERCHEN', 'SCHLUESSEL', 'SCHWAMM', 'RAETSEL', 'ZOTIK', 'RADIO', 'WUNSCH', 'TASCHI', 'HUEPF', 'PRISMA']) { const O = BI[k]; if (O && O.x != null && O.R) ISL.push({ x: O.x, z: O.z, R: O.R, min: 12, n: 16 }); }

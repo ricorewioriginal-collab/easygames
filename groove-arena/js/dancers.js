@@ -1,12 +1,15 @@
-/* Groove Arena – Tänzerinnen und Tänzer: realistische 3D-Menschen aus ../figuren/ (EasyFiguren, CC0-Körper mit Kleidung, Frisuren, Hüten)
- * plus Rico (aus EASYCLASH) und Zotik (Fuchs-Kostüm mit Ohren, Schnauze und Schwanz). Eigene Figuren baut der Charakter-Editor.
- * look = Steckbrief für EasyFiguren.make + name, glow (Leucht-Umriss/Bühnenfarbe), extra ('fox'), bg (Bühnen-Verlauf). */
+/* Groove Arena – Tänzerinnen und Tänzer: realistische 3D-Menschen (MakeHuman, CC0) aus assets3d/cast/; Zotik und eigene Figuren aus dem
+ * Charakter-Editor bestehen aus Einzelteilen (assets3d/ava/, js/avatar3d.js).
+ * cast = fertige Figur, tint = Farben einzelner Stoffe, look = Steckbrief für den Editor (Vorlage), glow (Leuchtkante, Handschuh, Bühnenfarbe),
+ * extra ('fox'), bg (Bühnen-Verlauf). */
 (function () {
   'use strict';
-  const P = (id, name, look, glow, bg, styles) => ({ id, name, look, glow, bg, styles: styles || [] });
+  const CAST = { rico: 'rico', mila: 'nina', kenzo: 'david', luz: 'mira', yuna: 'yuki', dex: 'tarik', kiki: 'fenja', max: 'lio', dolly: 'sophie', toni: 'tamo', sepp: 'ruben', nova: 'nova', bruno: 'benno', frieda: 'greta', ole: 'jaxx' };
+  const TINT = { toni: { 'Suit jacket|Suit trousers': '#7a35e0' }, dolly: { 'Suit trousers': '#3a5fae' } };
+  const P = (id, name, look, glow, bg, styles) => ({ id, name, look, glow, bg, styles: styles || [], cast: CAST[id] || '', tint: TINT[id] || null });
   const PRESETS = [
     P('rico', 'Rico', { body: 'm', skin: '#f2c6a4', top: '#8645e0', topStyle: 'tee', bottom: '#2c3554', bottomStyle: 'pants', shoes: '#ffffff', hair: { style: 'spiky', color: '#4b2e1a' }, beard: '#5e3b22' }, '#c77dff', ['#1a0838', '#8645e0'], ['pop', 'party']),
-    P('zotik', 'Zotik', { body: 'm', skin: '#e8731c', top: '#e8731c', topStyle: 'long', bottom: '#5a3a28', bottomStyle: 'pants', shoes: '#3a2418', hair: { style: 'buzz', color: '#e8731c' }, extra: 'fox', scarf: '#4be3c8' }, '#4be3c8', ['#081a2a', '#4be3c8'], ['kids']),
+    P('zotik', 'Zotik', { body: 'm', skin: '#f2c6a4', top: '#e8731c', topStyle: 'long', bottom: '#5a3a28', bottomStyle: 'pants', shoes: '#3a2418', hair: { style: 'fringe', color: '#d8641a' }, extra: 'fox', scarf: '#4be3c8' }, '#4be3c8', ['#081a2a', '#4be3c8'], ['kids']),
     P('mila', 'Mila', { body: 'w', skin: '#f1c7a5', top: '#3ad8ff', topStyle: 'tank', bottom: '#2a2a6a', bottomStyle: 'pants', shoes: '#ffffff', hair: { style: 'pony', color: '#ff5aa8' } }, '#ff3aa8', ['#2a0a5a', '#ff3aa8'], ['pop']),
     P('kenzo', 'Kenzo', { body: 'm', skin: '#8a5a3a', top: '#ffd23a', topStyle: 'tee', bottom: '#3a3a3a', bottomStyle: 'pants', shoes: '#ff3a3a', hair: { style: 'buzz', color: '#111111' }, hat: { type: 'cap', color: '#ff3a3a' } }, '#ffd23a', ['#101030', '#ffb020'], ['hiphop']),
     P('luz', 'Luz', { body: 'w', skin: '#d8a070', top: '#ff3a4a', topStyle: 'tank', bottom: '#1a0a1a', bottomStyle: 'pants', shoes: '#ffd23a', hair: { style: 'long', color: '#2a1208' } }, '#ff6a3a', ['#3a0a1a', '#ff6a3a'], ['latin']),

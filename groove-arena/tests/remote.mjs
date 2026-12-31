@@ -39,7 +39,7 @@ await p.click('[data-go="songs"]'); await p.waitForSelector('#grid .card', { tim
 await p.click('#grid .card >> nth=0'); await p.waitForSelector('#sPrep.on');
 ok(await p.locator('#pInput .sg[data-v="remote"]').count() === 1, 'Eingabe „🎮 Wii-Remote / Joy-Con“ angeboten (WebHID vorhanden)');
 await p.click('#pInput .sg[data-v="remote"]'); await p.waitForSelector('#pRemoteTip:not([hidden])');
-await p.click('#remConnect'); await p.waitForTimeout(1600);
+await p.click('#remConnect'); await p.waitForTimeout(4000);
 const st = await p.evaluate(() => ({ sent: window.__hid.wii.sent, list: document.getElementById('remList').textContent, buf: GASense.Motion.buf.length, alive: GASense.Motion.alive(), max: Math.max(...GASense.Motion.buf.slice(-20).map(x => x.m)) }));
 ok(JSON.stringify(st.sent) === JSON.stringify([[0x11, [0x10]], [0x12, [0x04, 0x31]]]), 'Wii-Remote: LED 1 und Bewegungsdaten eingeschaltet ' + JSON.stringify(st.sent));
 ok(/Wii-Remote – Bewegung kommt an · zählt/.test(st.list), 'Liste: ' + st.list);

@@ -159,6 +159,7 @@ BI.buildWorld = function (scene) {
   const floors = []; W.addFloor = (x, z, r, y) => { floors.push({ x, z, r, y }); };
   W.floorAt = (x, z, y) => { let b = -1e9; for (const f of floors) if (f.y > b && f.y <= y + .65 && (x - f.x) * (x - f.x) + (z - f.z) * (z - f.z) < f.r * f.r) b = f.y; return b; };
   const _o = {}, _o2 = {};
+  W.imHaus = (x, z, r) => (W.interiors || []).some(q => Math.abs(x - q.cx) < q.w / 2 + r && Math.abs(z - q.cz) < q.d / 2 + r); /* in/an einem begehbaren Haus: keine Büsche, Felsen, Bäume */
   W.free = (x, z, r) => { const p = W.resolve(x, z, r, _o); return !p.hit; };
 
   /* ---------- Straßen-/Schienen-Geometrie ---------- */
@@ -727,7 +728,7 @@ BI.buildWorld = function (scene) {
   let nT = 0;
   for (let tries = 0; nT < 190 && tries < 2500; tries++) {
     const a = rnd() * BI.TAU, d = Math.sqrt(rnd()) * 160, x = Math.sin(a) * d, z = Math.cos(a) * d;
-    if (blockedAt(x, z, 3)) continue;
+    if (blockedAt(x, z, 3) || W.imHaus(x, z, 3)) continue;
     if (W.farm && x > W.farm.x0 - 8 && x < W.farm.x1 + 8 && z > W.farm.z0 - 8 && z < W.farm.z1 + 8) continue;
     if (x > -78 && x < -42 && z > 42 && z < 70) { if (rnd() < .5) continue; }
     if (x > -130 && x < -78 && z > 52 && z < 78) continue; // Platz vor Scheune/Silo
@@ -735,21 +736,21 @@ BI.buildWorld = function (scene) {
   }
   for (let i = 0, tries = 0; i < 26 && tries < 300; tries++) { // Palmen am Strand
     const a = rnd() * BI.TAU, d = rr(158, 172), x = Math.sin(a) * d, z = Math.cos(a) * d;
-    if (blockedAt(x, z, 4)) continue; tree(x, z, 'palm'); i++;
+    if (blockedAt(x, z, 4) || W.imHaus(x, z, 4)) continue; tree(x, z, 'palm'); i++;
   }
   finalizeTrees();
   for (let i = 0, tries = 0; i < 90 && tries < 900; tries++) { // Büsche
     const a = rnd() * BI.TAU, d = Math.sqrt(rnd()) * 165, x = Math.sin(a) * d, z = Math.cos(a) * d;
-    if (blockedAt(x, z, 1.5)) continue; st.sph(x, .55, z, rr(.6, 1.1), pick([0x4c9d61, 0x66ae73, 0x7abd80]), 1, 1, .75, 1, .1); i++; // Büsche sind weich: man fährt hindurch
+    if (blockedAt(x, z, 1.5) || W.imHaus(x, z, 1.5)) continue; st.sph(x, .55, z, rr(.6, 1.1), pick([0x4c9d61, 0x66ae73, 0x7abd80]), 1, 1, .75, 1, .1); i++; // Büsche sind weich: man fährt hindurch
   }
   for (let i = 0, tries = 0; i < 260 && tries < 1500; tries++) { // Blumen
     const a = rnd() * BI.TAU, d = Math.sqrt(rnd()) * 160, x = Math.sin(a) * d, z = Math.cos(a) * d;
-    if (nearRoad(x, z, 1) || W.railSdf(x, z) < 5 || Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 2) continue;
+    if (nearRoad(x, z, 1) || W.railSdf(x, z) < 5 || Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 2 || W.imHaus(x, z, .5)) continue;
     const c = pick([0xff5a8f, 0xffd23f, 0xffffff, 0xb36bff, 0xff8a3a]); st.cyl(x, 0, z, .03, .03, .35, 0x3fa84e, 3); st.sph(x, .42, z, .16, c, 0); i++;
   }
   for (let i = 0, tries = 0; i < 26 && tries < 400; tries++) { // Steine
     const a = rnd() * BI.TAU, d = rr(60, 168), x = Math.sin(a) * d, z = Math.cos(a) * d;
-    if (blockedAt(x, z, 2)) continue; const s = rr(.5, 1.4); st.sph(x, s * .4, z, s, pick([0xaab2bd, 0x9aa3ae, 0xbfc6cf]), 0, 1, .7, 1); W.addCircle(x, z, s * .8); i++;
+    if (blockedAt(x, z, 2) || W.imHaus(x, z, 2)) continue; const s = rr(.5, 1.4); st.sph(x, s * .4, z, s, pick([0xaab2bd, 0x9aa3ae, 0xbfc6cf]), 0, 1, .7, 1); W.addCircle(x, z, s * .8); i++;
   }
 
   /* ---------- Schienen ---------- */

@@ -1,6 +1,7 @@
 /* Aetherion – Orte: Städte und Innenräume als Zeichenkarten.
    Stadt: . Wiese  p Pflaster  ~ Wasser/Abgrund  # Rand  T Baum  L Laterne  F/G Zaun  o Fass  k Kisten  W Brunnen  A Statue  h Bank  u Krug  s Stumpf  x Kristall  M Schneemann  Z Feuer  S Quelle  = Steg  1–9 Truhen
    haus: [x, y, Breite, Tiefe, Stockwerke, Ziel (Innenraum) , Schild, Farben] – (x, y) ist das Feld VOR der Tür */
+import { haeuser, schmuck, zuFelder, TEILE } from './insel.js';
 const R = s => s.trim().split('\n').map(l => l.trim());
 export const ORT = {
   hafenau: { n: 'Hafenau', th: 'hafen', mus: 'hafenau', sub: 'Die Stadt am ersten Ton', start: [15, 21], see: 'N', r: R(`
@@ -86,6 +87,31 @@ export const ORT = {
 #T...L......pp.....L...T#
 ############.pp.#########`),
     haus: [[5, 7, 5, 2, 1, 'm_gasthof', 'inn'], [11, 7, 5, 2, 1, 'm_laden', 'item'], [18, 7, 5, 2, 1, 'm_waffen', 'waffe'], [6, 12, 4, 2, 1, 'm_haus1']], deko: [['boot', 8.5, 1.6, 0.5, '#5a7a8a', '#e8d8b0']], ziel: 'welt' },
+  neuklang: { n: 'Neuklang', th: 'hafen', mus: 'hafenau', sub: 'Eure eigene Insel', start: [13, 21], see: 'N', r: R(`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~=~~~~~~~~~~~~~=~~~~~~
+~~~~~~=~~~~~~~~~~~~~=~~~~~~
+#~..ko=pppppLpppppp.=ok..~#
+#..ppppppppppppppppppppp..#
+#T.......................T#
+#.........................#
+#.........................#
+#T.......................T#
+#..pppppppppppppppppppppp.#
+#............pp...........#
+#T..........pppp.........T#
+#..........pppppp.........#
+#..........pppppp.........#
+#..pppppppppppppppppppppp.#
+#.....p.....pppp......p...#
+#..pppppL...pppp...L..p..T#
+#.pppppppp..pppp.......T..#
+#.pppppppp..pppp..T..T....#
+#.pppppppp..pppp..........#
+#.pppppppp..pppp.........T#
+#..........LppppL.........#
+############pppp###########`),
+    get haus() { return haeuser(); }, get deko() { return schmuck(); }, get zu() { return zuFelder(); }, ziel: 'welt' },
   rosenweiler: { n: 'Rosenweiler', th: 'rosen', mus: 'hafenau', sub: 'Dorf unter den Dornen', start: [13, 18], r: R(`
 ###########################
 #T...T......TT.......T...T#
@@ -240,14 +266,15 @@ export const INNEN = {
   h_mira: I('laden', 'innen', { n: 'Miras Glasladen', ort: 'hafenau' }), h_gasthof: I('gasthof', 'innen', { n: 'Zum schlafenden Anker', ort: 'hafenau' }), h_waffen: I('waffen', 'innen', { n: 'Holms Schmiede', ort: 'hafenau' }), h_aren: I('haus', 'innen', { n: 'Arens Haus', ort: 'hafenau', truhe: { 1: { i: 'trank', n: 3 } }, tr: [[8, 6]] }), h_rat: I('haus', 'innen', { n: 'Haus der Ältesten', ort: 'hafenau' }),
   l_gasthof: I('gasthof', 'innen', { n: 'Gasthof Tausendlicht', ort: 'lindmark' }), l_waffen: I('waffen', 'innen', { n: 'Zunfthaus der Klingen', ort: 'lindmark' }), l_item: I('laden', 'innen', { n: 'Kräuter und Kram', ort: 'lindmark' }), l_magie: I('laden', 'wolkeinnen', { n: 'Akademie der Töne', ort: 'lindmark' }), l_spiel: I('casino', 'innen', { n: 'Zum Sphärenrad', ort: 'lindmark' }), l_schloss: I('thron', 'wolkeinnen', { n: 'Schloss Lindmark', ort: 'lindmark' }), l_werft: I('labor', 'innen', { n: 'Silas’ Labor', ort: 'lindmark', truhe: { 1: { i: 'wein2', n: 1 } }, tr: [[3, 8]], fz: [12, 4.2] }),
   j_gasthof: I('gasthof', 'innen', { n: 'Zum lachenden Wal', ort: 'jubelhafen' }), j_halle: I('casino', 'innen', { n: 'Jubelhalle', ort: 'jubelhafen' }),
+  i_gasthof: I('gasthof', 'innen', { n: 'Zum sicheren Hafen', ort: 'neuklang' }), i_laden: I('laden', 'innen', { n: 'Krämerei Treibgut', ort: 'neuklang' }), i_schmiede: I('waffen', 'innen', { n: 'Hammer und Welle', ort: 'neuklang' }), i_geist: I('haus', 'innen', { n: 'Haus der Kapselgeister', ort: 'neuklang' }), i_hafen: I('haus', 'innen', { n: 'Seefahrerhaus', ort: 'neuklang' }),
   m_gasthof: I('gasthof', 'innen', { n: 'Zur Muschel', ort: 'muschelruh' }), m_laden: I('laden', 'innen', { n: 'Strandgut', ort: 'muschelruh' }), m_waffen: I('waffen', 'innen', { n: 'Harpunenmacherin', ort: 'muschelruh' }), m_haus1: I('haus', 'innen', { n: 'Haus des Leuchtturmwärters', ort: 'muschelruh', truhe: { 1: { i: 'sfrucht', n: 2 } }, tr: [[8, 6]] }),
   r_gasthof: I('gasthof', 'innen', { n: 'Zur letzten Rose', ort: 'rosenweiler' }), r_laden: I('laden', 'innen', { n: 'Blütenladen', ort: 'rosenweiler' }), r_waffen: I('waffen', 'innen', { n: 'Bogenmacher', ort: 'rosenweiler' }), r_haus1: I('haus', 'innen', { n: 'Bauernhaus', ort: 'rosenweiler', truhe: { 1: { er: 1 } }, tr: [[8, 6]] }), r_haus2: I('haus', 'innen', { n: 'Haus der Weberin', ort: 'rosenweiler' }),
   f_gasthof: I('gasthof', 'schneeinnen', { n: 'Die warme Stube', ort: 'hohenfrost' }), f_waffen: I('waffen', 'schneeinnen', { n: 'Eisenherz', ort: 'hohenfrost' }), f_laden: I('laden', 'schneeinnen', { n: 'Pelze und Proviant', ort: 'hohenfrost' }), f_haus1: I('haus', 'schneeinnen', { n: 'Jägerhütte', ort: 'hohenfrost', truhe: { 1: { i: 'zelt', n: 2 } }, tr: [[8, 6]] }), f_halle: I('thron', 'schneeinnen', { n: 'Halle der Jarle', ort: 'hohenfrost' }), f_haus2: I('haus', 'schneeinnen', { n: 'Haus der Wartenden', ort: 'hohenfrost' }),
   g_gasthof: I('gasthof', 'ascheinnen', { n: 'Oase', ort: 'aschgrund' }), g_waffen: I('waffen', 'ascheinnen', { n: 'Glutschmiede', ort: 'aschgrund' }), g_laden: I('laden', 'ascheinnen', { n: 'Karawanserei', ort: 'aschgrund' }), g_haus1: I('haus', 'ascheinnen', { n: 'Haus der Bergleute', ort: 'aschgrund', truhe: { 1: { er: 1 } }, tr: [[8, 6]] }), g_palast: I('thron', 'ascheinnen', { n: 'Palast der Emira', ort: 'aschgrund' }), g_magie: I('laden', 'ascheinnen', { n: 'Feuerlesen', ort: 'aschgrund' }),
   w_laden: I('laden', 'wolkeinnen', { n: 'Sternwarte', ort: 'wolkenheim' }), w_gasthof: I('gasthof', 'wolkeinnen', { n: 'Zum weichen Bett', ort: 'wolkenheim' }), w_haus1: I('haus', 'wolkeinnen', { n: 'Haus des Alten', ort: 'wolkenheim', truhe: { 1: { i: 'elixier', n: 1 } }, tr: [[8, 6]] }), w_waffen: I('waffen', 'wolkeinnen', { n: 'Himmelsesse', ort: 'wolkenheim' })
 };
-export function ortKarte(id) { const O = ORT[id], c = O.r.map(l => [...l]), w = c[0].length, h = c.length, block = new Set(), tuer = {}; for (const [x, y, b, d, , ziel] of O.haus) { if (!b) { if (ziel) for (const i of [x, x - 1]) { tuer[i + ',' + (y - 1)] = ziel; block.add(i + ',' + (y - 1)); } continue; } for (let j = y - d; j < y; j++) for (let i = x - Math.floor(b / 2); i <= x + Math.ceil(b / 2) - 1; i++) block.add(i + ',' + j); if (ziel) tuer[x + ',' + (y - 1)] = ziel; } return { w, h, c, door: {}, block, tuer, em: [] }; }
+export function ortKarte(id) { const O = ORT[id], c = O.r.map(l => [...l]), w = c[0].length, h = c.length, block = new Set(), tuer = {}; for (const [x, y, b, d, , ziel] of O.haus) { if (!b) { if (ziel) for (const i of [x, x - 1]) { tuer[i + ',' + (y - 1)] = ziel; block.add(i + ',' + (y - 1)); } continue; } for (let j = y - d; j < y; j++) for (let i = x - Math.floor(b / 2); i <= x + Math.ceil(b / 2) - 1; i++) block.add(i + ',' + j); if (ziel) tuer[x + ',' + (y - 1)] = ziel; } for (const p of O.zu || []) block.add(p.join()); return { w, h, c, door: {}, block, tuer, em: [] }; }
 export function innenKarte(id) { const D = INNEN[id], t = V[D.v], iw = t.r[0].length, w = iw + 2, c = [Array(w).fill('#'), ...t.r.map(l => ['#', ...l, '#']), Array(w).fill('#')], h = c.length, dx = (w - 1) / 2 | 0; c[h - 1][dx] = 'D'; const block = new Set(t.zu.map(p => p.join())); (D.tr || []).forEach(([x, y], i) => { c[y][x] = String(i + 1); }); return { w, h, c, door: { S: [dx, h - 1] }, block, tuer: {}, em: [], v: t }; }
 /* Häuser und Schmuck eines Orts in den Baumeister geben */
-export function ortBau(id, { haus, P }, C) { const O = ORT[id]; return (L, A) => { O.haus.forEach(([x, y, b, d, fl, ziel, schild], i) => { if (!b) return; const w = b * C - 1.3, t = d * C - 1.1, cx = (x - (b % 2 ? 0 : 0.5)) * C, cz = (y - 0.5) * C - 0.35 - t / 2; A.at(cx, 0, cz); haus(A, L.th.stil, w, t, { fl, schild, seed: i + 3 }); A.end(); L.lights.push([cx, 2.4, cz + t / 2 + 1, L.th.licht, 3.5, 0]); }); for (const [k, x, y, ...a] of O.deko) if (P[k]) P[k](A, x * C, y * C, ...a); else if (k === 'burg') burg(A, x * C, y * C); }; }
+export function ortBau(id, { haus, P }, C) { const O = ORT[id]; return (L, A) => { O.haus.forEach(([x, y, b, d, fl, ziel, schild], i) => { if (!b) return; const w = b * C - 1.3, t = d * C - 1.1, cx = (x - (b % 2 ? 0 : 0.5)) * C, cz = (y - 0.5) * C - 0.35 - t / 2; A.at(cx, 0, cz); haus(A, L.th.stil, w, t, { fl, schild, seed: i + 3 }); A.end(); L.lights.push([cx, 2.4, cz + t / 2 + 1, L.th.licht, 3.5, 0]); }); for (const [k, x, y, ...a] of O.deko) if (P[k] || TEILE[k]) (P[k] || TEILE[k])(A, x * C, y * C, ...a); else if (k === 'burg') burg(A, x * C, y * C); }; }
 function burg(A, x, z) { A.at(x, 0, z); const s = '#d8c8ac', r = '#b8503a'; A.box('stone', 20, 5.5, 3, 0, 2.7, -2, s, 0, 0, 0, 0.35); A.box('stone', 20.6, 0.4, 3.4, 0, 5.5, -2, '#b8a88c'); for (let i = 0; i < 14; i++) A.box('stone', 0.8, 0.8, 0.6, -9.6 + i * 1.48, 6.0, -0.6, s); for (const k of [-9.5, -4.2, 4.2, 9.5]) { const h = Math.abs(k) > 5 ? 8.5 : 7.4; A.cyl('stone', 1.6, 1.5, h, k, h / 2, -1.2, s, 14); A.cyl('stone', 1.8, 1.8, 0.5, k, h, -1.2, '#b8a88c', 14); A.cone('roof', 1.95, 3.0, k, h + 1.7, -1.2, r, 14); A.box('glut', 0.5, 1.0, 0.1, k, h * 0.62, 0.36, '#ffd890'); A.cyl('metall', 0.03, 0.03, 1.2, k, h + 3.7, -1.2, '#5a5040', 5); A.box('stoff', 0.8, 0.45, 0.03, k + 0.42, h + 4.0, -1.2, '#e8b83a'); } A.box('wood', 2.6, 3.6, 0.3, 0, 1.8, -0.45, '#6a4028'); A.tor('stone', 1.6, 0.3, 0, 3.0, -0.4, '#b8a88c', 0, 0, 16, Math.PI); for (const k of [-2.4, 2.4]) { A.box('stoff', 1.2, 3.0, 0.05, k, 3.4, -0.42, '#8a2f3a'); A.box('gold', 1.3, 0.1, 0.1, k, 4.9, -0.42, '#d8a840'); } A.end(); }

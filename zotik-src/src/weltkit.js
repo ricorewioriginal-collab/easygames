@@ -240,9 +240,21 @@ export function createWeltkit({ T, TX, M, hgt }, welt) {
   function fit(g, name, o = {}) { load().then(P => { const q = P[name] && P[name].clone(); if (!q) return; q.position.set(o.x || 0, o.y || 0, o.z || 0); q.rotation.y = o.ry || 0; q.scale.setScalar(o.s || 1);
     if (o.mat) q.traverse(m => { if (m.isMesh && o.mat[m.name]) m.material = o.mat[m.name]; }); for (const m of o.hide || []) m.visible = false; g.add(q); let w = g; while (w.parent) w = w.parent; w.userData.neu = 1; }).catch(() => { }); return g; }
   /* viele gleiche Teile als Instanzen, in Zellen von 45 m (Zellen außerhalb des Bildes werden übersprungen); L: [x, y, z, Maß, Drehung] */
-  function viele(par, name, L) { const G = new T.Group(); par.add(G); load().then(P => { const q = P[name]; if (!q) return; const Z = new Map(), mx = new T.Matrix4(), o = new T.Object3D(); for (const e of L) { const k = Math.floor(e[0] / 45) + ',' + Math.floor(e[2] / 45); Z.has(k) ? Z.get(k).push(e) : Z.set(k, [e]); }
+  function viele(par, name, L) { const baum = /tree|baum|palm|eiche|tanne|pine|oak|laub|kiefer|weide/i.test(name); const G = new T.Group(); par.add(G); load().then(P => { const q = P[name]; if (!q) return; const Z = new Map(), mx = new T.Matrix4(), o = new T.Object3D(); for (const e of L) { const k = Math.floor(e[0] / 45) + ',' + Math.floor(e[2] / 45); Z.has(k) ? Z.get(k).push(e) : Z.set(k, [e]); }
     for (const l of Z.values()) { const cx = l.reduce((a, e) => a + e[0], 0) / l.length, cz = l.reduce((a, e) => a + e[2], 0) / l.length, cy = l[0][1]; for (const m of q.children) { const g = new T.BufferGeometry(); g.index = m.geometry.index; Object.assign(g.attributes, m.geometry.attributes); g.boundingSphere = new T.Sphere(new T.Vector3(0, 0, 0), l.reduce((a, e) => Math.max(a, Math.hypot(e[0] - cx, e[1] - cy, e[2] - cz) + e[3] * 4), 0));
-      const im = new T.InstancedMesh(g, m.material, l.length); im.position.set(cx, cy, cz); im.castShadow = m.castShadow; im.receiveShadow = m.receiveShadow; l.forEach((e, i) => { o.position.set(e[0] - cx, e[1] - cy, e[2] - cz); o.rotation.y = e[4] || 0; o.scale.setScalar(e[3]); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); G.add(im); } } }).catch(() => { }); return G; }
+      const im = new T.InstancedMesh(g, m.material, l.length); im.position.set(cx, cy, cz); im.castShadow = m.castShadow; im.receiveShadow = m.receiveShadow; l.forEach((e, i) => { o.position.set(e[0] - cx, e[1] - cy, e[2] - cz); o.rotation.y = e[4] || 0; o.scale.setScalar(e[3]); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); G.add(im);
+      if (baum) { const bb = new T.Box3().setFromObject(q); if (bb.max.y - bb.min.y > 2.5) OCC.push({ im, l, cx, cy, cz, h: bb.max.y, r: Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) * .21, fd: new Float32Array(l.length), base: l.map((e, i) => { const mm = new T.Matrix4(); im.getMatrixAt(i, mm); return mm; }) }); } } } }).catch(() => { }); return G; }
+  /* Bäume aus Bausatzteilen: zwischen Kamera und Spielfigur schrumpfen sie weich (wie bei nat.js), sonst steckt die Kamera in Ästen */
+  const OCC = [], _ps = new T.Matrix4(), _pq = new T.Matrix4(), _ss = new T.Matrix4(), _mm = new T.Matrix4(); let ocA = 0;
+  function occlude(dt, cam, tgt) { if (!OCC.length || !cam || !tgt) return; ocA += dt; if (ocA < .08) return; const step = ocA; ocA = 0; const ax = cam.x, az = cam.z, dx = tgt.x - ax, dz = tgt.z - az, L2 = dx * dx + dz * dz || 1;
+    for (let k = OCC.length - 1; k >= 0; k--) { const G = OCC[k]; if (!G.im.parent) { OCC.splice(k, 1); continue; } let ch = false;
+      for (let i = 0; i < G.l.length; i++) { const e = G.l[i], x = e[0], z = e[2], rad = G.r * e[3], th = G.h * e[3]; let want = 0;
+        const t = ((x - ax) * dx + (z - az) * dz) / L2;
+        if (t > .02 && t < .97) { const px = ax + dx * t - x, pz = az + dz * t - z, sy = cam.y + (tgt.y - cam.y) * t; if (px * px + pz * pz < (rad + 1.8) * (rad + 1.8) && sy < e[1] + th * .98 && sy > e[1] - 1) want = 1; }
+        const cx = x - ax, cz = z - az; if (!want && cx * cx + cz * cz < (rad + 1.2) * (rad + 1.2) && cam.y < e[1] + th) want = 1;
+        const f0 = G.fd[i]; if (f0 === want) continue; const f = f0 + Math.sign(want - f0) * Math.min(Math.abs(want - f0), step * 4); G.fd[i] = f; ch = true;
+        const kf = Math.max(.02, 1 - f); _ps.makeTranslation(x - G.cx, e[1] - G.cy, z - G.cz); _pq.makeTranslation(-(x - G.cx), -(e[1] - G.cy), -(z - G.cz)); _ss.makeScale(kf, kf, kf); _mm.copy(_ps).multiply(_ss).multiply(_pq).multiply(G.base[i]); G.im.setMatrixAt(i, _mm); }
+      if (ch) G.im.instanceMatrix.needsUpdate = true; } }
   /* Dorfplatz aus Pflastersteinen, folgt dem Gelände, mit Randstein */
   function platz(scene, x, z, r0, r1, boden) { const N = 72, R = 9, p = [], c = [], ix = [];
     for (let j = 0; j <= R; j++) for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, r = r0 + (r1 - r0) * j / R, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, rand = j === R; p.push(px, hgt(px, pz) + (rand ? -.12 : .07), pz); const k = (.8 + .2 * Math.sin(a * 9 + j * 2.1) * Math.cos(j * 1.7 + a * 5)) * (j === R - 1 ? .7 : 1); c.push(k, k, k * 1.04); }
@@ -255,5 +267,5 @@ export function createWeltkit({ T, TX, M, hgt }, welt) {
     const K = Q.length; for (let i = 0; i < n; i++) for (let j = 0; j < K - 1; j++) { const a = i * K + j, b = a + K; ix.push(a, b, a + 1, a + 1, b, b + 1); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.setIndex(ix); g.computeVertexNormals();
     const m = new T.Mesh(g, boden || TX.tri('cobble', 0xc2cae6, { vc: 1, s: .32, gain: 1.7, r: .8 })); m.receiveShadow = true; scene.add(m); return m; }
-  return { load, fit, viele, platz, weg, mat, std };
+  return { load, fit, viele, occlude, platz, weg, mat, std };
 }

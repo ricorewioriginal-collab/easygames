@@ -227,6 +227,9 @@ const GACore = (() => {
     // feste Routinen: Refrain (4 Phrasen, immer gleich), Strophe A/B, Bridge
     const chorus = [phrase(P, r, { own: true }), phrase(P, r, { own: true }), phrase(P, r), phrase(P, r, { own: true })]; const g = pickMove(P, r, { sig: true, gold: true }); chorus[3] = chorus[3].slice(0, 0); let tt = 0; const c3 = []; while (tt + g.b < 8) { const m = pickMove(P, r, { maxB: Math.min(4, 8 - g.b - tt) }); if (tt + m.b > 8 - g.b) break; c3.push(m); tt += m.b; } while (tt < 8 - g.b) { c3.push(finalize({ kind: 'combo', n: 'locker+wippen', arm: ARMS.locker, step: STEPS.wippen, b: 1, en: 1 })); tt += 1; } c3.push(g); chorus[3] = c3;
     const verseA = [phrase(P, r), phrase(P, r), phrase(P, r), phrase(P, r)], verseB = [verseA[0], verseA[1], phrase(P, r), phrase(P, r)], bridge = [phrase(P, r, { sig: true }), phrase(P, r, { sig: true })];
+    // Kult-Tanz: Refrain und jede zweite Strophen-Hälfte bekommen die bekannten Moves des Songs (dances.js)
+    const hit = song.dance && typeof GADances !== 'undefined' ? GADances.byId(song.dance) : null, hitPh = k => { const ph = []; let t = 0; for (const m of GADances.moves(hit, k)) { if (t % 8 === 0) ph.push([]); ph[ph.length - 1].push(finalize({ kind: 'sig', n: m.n, def: { keys: m.keys }, b: m.b, gold: false, hit: true }, m.mirror)); t += m.b; } return ph; };
+    if (hit) { const c = hitPh('c'), v = hitPh('v'); for (let i = 0; i < 4; i++) { chorus[i] = c[i % c.length]; verseA[i] = v[i % v.length]; verseB[i] = i < 2 ? c[i % c.length] : v[i % v.length]; } bridge[0] = c[0]; const e = chorus[3] = chorus[3].slice(); e[e.length - 1] = Object.assign({}, e[e.length - 1], { gold: true }); }
     const introPh = [finalize({ kind: 'combo', n: 'locker+wippen', arm: ARMS.locker, step: STEPS.wippen, b: 8, en: 1 })], outroPh = [pickMove(P, r, { sig: true, gold: true }), finalize({ kind: 'sig', n: 'Siegerpose', def: SIG.find(s => s.n === 'Siegerpose'), b: 4, gold: true })];
     const list = []; let verseN = 0, chorusIdx = 0, verseIdx = 0, bridgeIdx = 0, prev = '';
     for (let p = 0; p < nPh; p++) {
@@ -235,7 +238,7 @@ const GACore = (() => {
       let t = p * 8; for (const mv of ph) { list.push({ b0: t, mv, sec: L0, gold: !!mv.gold }); t += mv.b; }
     }
     function fitOutro(ph) { const tot = ph.reduce((s, m) => s + m.b, 0); if (tot === 8) return ph; return ph.slice(-1).concat([finalize({ kind: 'combo', n: 'locker+wippen', arm: ARMS.locker, step: STEPS.wippen, b: 8 - ph[ph.length - 1].b, en: 1 })]).reverse(); }
-    return { style, seed, bpm: song.bpm, beat0: song.beat0, spb, nBeats, nPh, lab, list, dur: song.dur, golds: list.filter(x => x.gold).length, own: own.map(m => m.n) };
+    return { style, seed, bpm: song.bpm, beat0: song.beat0, spb, nBeats, nPh, lab, list, dur: song.dur, golds: list.filter(x => x.gold).length, own: own.map(m => m.n), dance: hit ? hit.id : '' };
   }
   // Pose der Vortänzerin zur Songzeit t (Sekunden)
   function at(ch, t) {
