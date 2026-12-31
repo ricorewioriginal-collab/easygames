@@ -76,6 +76,15 @@ class SyncEngine(
     private val base = if (baseUrl.endsWith("/")) baseUrl else "$baseUrl/"
     private val manifestUrl = base + "sync/manifest.json"
     private val lock = ReentrantLock()
+    @Volatile private var fileBase = base
+
+    /** Feste Commit-Adresse statt `main`, damit Merges während des Downloads keine 404 erzeugen. */
+    private fun pinned(m: Manifest): String {
+        val c = m.commit
+        if (c == null || !Regex("[0-9a-f]{40}").matches(c)) return base
+        if (!base.startsWith("https://raw.githubusercontent.com/") || !base.endsWith("/main/")) return base
+        return base.removeSuffix("main/") + c + "/"
+    }
 
     fun hasPending(): Boolean = store.hasPending()
 
@@ -193,6 +202,7 @@ class SyncEngine(
 
         val run = Run(cancel, onProgress, filesTotal, bytesTotal, filesDone0, bytesDone0)
         run.emit(true)
+        fileBase = pinned(remote)
         downloadAll(run, toDownload)
         run.check()
 
@@ -249,7 +259,7 @@ class SyncEngine(
 
     /** Lädt eine Datei, prüft Größe + SHA-256 und legt sie atomar im Store ab. */
     private fun fetchFile(run: Run, e: FileEntry) {
-        val url = base + encodePath(e.p)
+        val url = fileBase + encodePath(e.p)
         retrying(run::check) {
             val tmp = store.newTmpFile()
             var attemptBytes = 0L

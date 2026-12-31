@@ -699,8 +699,8 @@
      "Heiltränke gibt es im Laden gegen Rissplitter."
     ]
    },
-   "size": 136075124,
-   "files": 957,
+   "size": 139767065,
+   "files": 1060,
    "offline": true,
    "cloud": {
     "game": "zotik2",
@@ -1037,8 +1037,8 @@
      "Alle zehn Erinnerungssplitter führen zum wahren Ende."
     ]
    },
-   "size": 66394952,
-   "files": 277,
+   "size": 86095722,
+   "files": 1165,
    "offline": true,
    "cloud": {
     "game": "quest-rpg",
@@ -1607,12 +1607,12 @@
   },
   {
    "id": "sendemast-sumo",
-   "title": "Sendemast-Sumo – Schubs sie vom Mast!",
-   "desc": "Party-Prügelei in 3D hoch über den Wolken: Sumo-Ringer schubsen sich auf einer bröckelnden Plattform ganz oben auf einem Sendemast gegenseitig über den Rand. Schubs, Stampfer mit Druckwelle, Power-ups und fünf Arenen mit Wind, Blitzen, Eis und Kipp-Plattform. Turnier gegen den Computer, schnelles Spiel, lokal zu viert mit Tastatur und Controllern oder online – Handys werden per QR-Code zum Controller.",
+   "title": "WUCHTKRONE – Sumo der wilden Meister",
+   "desc": "Next-Gen-Sumo in 3D: Zwölf tierische Meister mit eigenen Spezialkräften schubsen, stampfen, packen und werfen sich in zwölf bröckelnden Arenen vom Ring, vom Kirschtal über Lava und Neonstadt bis zum Sternenthron. Kampagne mit 30 Kämpfen und 6 Wächtern, Schnellkampf mit bis zu 8 Ringern, Teams und Spezialregeln, Endlos-Ansturm, Meisterschaft, Tagesprüfung, lokal zu viert oder online: Handys werden per Link oder QR-Code zum Controller.",
    "icon": "🤼",
    "img": "sendemast-sumo/card.jpg",
-   "bg": "linear-gradient(145deg,#ff6b35,#ffd23f 55%,#19c3b1)",
-   "glow": "rgba(255,107,53,.5)",
+   "bg": "linear-gradient(145deg,#d9252a,#ffc83a 55%,#3a1f4a)",
+   "glow": "rgba(217,37,42,.5)",
    "path": "sendemast-sumo/",
    "modes": {
     "pad": true,
@@ -1622,21 +1622,22 @@
    },
    "multiplayer": true,
    "guide": {
-    "anleitung": "Sendemast-Sumo ist eine Party-Prügelei in 3D: Sumo-Ringer stehen auf einer Plattform ganz oben auf einem Sendemast über den Wolken. Schubst die anderen über den Rand – wer zuletzt oben steht, gewinnt die Runde. Nach kurzer Zeit bröckelt die Plattform Ring für Ring (der Rand blinkt vorher rot), am Ende schrumpft sie immer weiter. 💨 Schubs ist ein kurzer Sprint, der viel stärker schiebt; 💥 Stampfer ist ein Sprung mit Druckwelle bei der Landung – in der Luft kann dich niemand schubsen. Power-ups: 🍔 Mega (groß und schwer), ⚡ Turbo, 🛡️ Schild, 💥 Druckwelle. Fünf Arenen: Abendrot, Eiszacken (rutschig), Sturmmast (Böen), Gewitterspitze (Blitze) und Wackelturm (kippt). Modi: 🏆 Turnier (5 Masten gegen je 3 immer stärkere Gegner, Punkte für die Rangliste), ⚡ Schnelles Spiel, 🎮 Lokal (bis zu 4 an einem Gerät mit zwei Tastatur-Belegungen und Controllern, Start schon mit einem Menschen, den Rest übernimmt der Computer) und 🌐 Online & Handys (bis zu 8 Handys als Controller per QR-Code, Lücken füllt der Computer). Acht erfundene Kämpfer mit eigenen Fantasie-Sendern.",
+    "anleitung": "WUCHTKRONE ist die neue Fassung von Sendemast-Sumo: Zwölf tierische Sumo-Meister kämpfen in zwölf 3D-Arenen um die Krone. Stoß die anderen vom Ring, wer zuletzt oben steht, gewinnt die Runde. Der Ring bricht von außen nach innen (der Rand blinkt vorher). Schubs ist ein kurzer Sturmlauf, Stampfer ein Sprung mit Druckwelle (in der Luft trifft dich nichts), mit Griff packst und wirfst du Gegner, und ist dein Balken voll, löst du mit Wucht die Spezialkraft deines Ringers aus. Fällst du, rettet dich der Stampfer einmal pro Runde. Spielarten: 👑 Kronenweg (30 Kämpfe, 6 Wächter, 90 Sterne), ⚔️ Schnellkampf (bis 8 Ringer, Teams, Spezialregeln), 🌊 Endlos-Ansturm, 🏆 Meisterschaft mit Bestenliste, 🎯 Tagesprüfung, 🎮 Zu mehreren (2 bis 4 an einem Gerät) und 🌐 Online & Handys (bis zu 8, Beitritt per Link oder QR-Code von überall, das Handy ist der Controller und zeigt den Ring). Im 🥋 Dojo gibt es neue Farben gegen Ehre.",
     "steuerung": [
-     "Tastatur links: WASD laufen, Leertaste/F Schubs, Shift/G Stampfer. Tastatur rechts: Pfeile, Enter/L Schubs, K/Shift rechts/Ziffernblock 0 Stampfer. Esc/P Pause.",
-     "Touch: linker Daumen auf den Stick, rechts 💨 Schubs und 💥 Stampfer.",
-     "Gamecontroller: Stick/Steuerkreuz laufen, A Schubs, B/X Stampfer, Start Pause – bis zu 4 Controller; im Menü Steuerkreuz und A.",
-     "Online: Das Handy ist der Controller (Stick und zwei Knöpfe), gekämpft wird auf dem großen Bildschirm."
+     "Tastatur: WASD oder Pfeile laufen, Leertaste Schubs, Shift Stampfer, E Griff und Wurf, Q Wucht. Esc/P Pause.",
+     "Zweiter Spieler an der Tastatur: Pfeile, Enter Schubs, Shift rechts Stampfer, Punkt Griff, Minus Wucht.",
+     "Touch: linker Daumen auf den Stick, rechts SCHUBS, STAMPF, GRIFF und WUCHT.",
+     "Gamecontroller: Stick/Steuerkreuz laufen, A Schubs, B Stampfer, X Griff, Y oder RB Wucht, Start Pause, bis zu 4 Controller.",
+     "Fernbedienung: Pfeile laufen, OK Schubs, OK doppelt Griff, OK halten Stampfer oder Wucht, Zurück Pause."
     ],
     "tipps": [
-     "Stell dich zwischen Gegner und Mitte – dann schubst du nach außen und nicht ins Leere.",
-     "Kommt ein Schubs auf dich zu: Stampfer! In der Luft prallt alles ab, und bei der Landung schiebst du zurück.",
-     "Auf Eis nie mit Vollgas zum Rand – du rutschst weiter, als du denkst."
+     "Bleib zwischen Gegner und Mitte, dann schiebst du nach außen.",
+     "Kommt ein Schubs auf dich zu: Stampfer! In der Luft geht er ins Leere.",
+     "Fällst du über den Rand, drück sofort Stampfer. Der Rettungssprung klappt einmal pro Runde."
     ]
    },
-   "size": 198015,
-   "files": 9,
+   "size": 19961820,
+   "files": 72,
    "offline": true,
    "cloud": {
     "game": "sendemast-sumo",
@@ -3130,6 +3131,44 @@
    "cloud": {
     "game": "funk-survivor",
     "prefix": "funksurvivor-"
+   },
+   "trailer": null
+  },
+  {
+   "id": "ideallinie",
+   "title": "IDEALLINIE – Straße, Rundstrecke, Neonhafen",
+   "desc": "Großes 3D-Rennspiel mit Karriere: 28 Autos, neun Rennstrecken und eine offene Nachtstadt mit Verkehr und Polizei. Über 50 Rennen in sechs Kapiteln, dazu Drift, Dragrennen, K. o., Verfolgungsjagden, Langstrecke mit Boxenstopp, 24 Lizenzprüfungen, Meisterschaften und Rivalen. Garage mit Tuning, Abstimmung, Lack, Folien und Felgen. Regen, Schnee, Tag und Nacht, Wiederholung, Fotomodus und geteilter Bildschirm für zwei. Touch, Neigen, Tastatur oder Controller.",
+   "icon": "🏎️",
+   "img": "ideallinie/card.jpg",
+   "bg": "linear-gradient(145deg,#0b0c0e,#4a1208 52%,#ff4b1f)",
+   "glow": "rgba(255,75,31,.55)",
+   "path": "ideallinie/",
+   "modes": {
+    "pad": true,
+    "multi": true
+   },
+   "multiplayer": true,
+   "guide": {
+    "anleitung": "IDEALLINIE ist ein 3D-Rennspiel mit Karriere. Du wählst ein erstes Auto, gewinnst Geld und Erfahrung und öffnest sechs Kapitel mit Rundkursen, Straßenrennen, Zeitfahren, Drift, Dragrennen, K.-o.-Rennen, Fluchten vor der Polizei, eigenen Polizeieinsätzen und Langstrecken mit Boxenstopp. In jedem Kapitel warten eine Meisterschaft und ein Rivale, der bei einer Niederlage sein Auto abgibt. In der Garage baust du Teile ein, stellst das Fahrwerk ab und gestaltest Lack, Folie, Felgen und Flügel. Der Neonhafen ist frei befahrbar, mit Blitzern, Driftzonen und 30 versteckten Falken. Jedes Rennen hat eine Obergrenze an Leistungspunkten (PP). Der Spielstand wird automatisch gespeichert.",
+    "steuerung": [
+     "Handy: links lenken (Knöpfe, Lenkrad oder Neigen, wählbar), rechts Gas, Bremse, Handbremse und Nitro.",
+     "PC: W/S oder Pfeile für Gas und Bremse, A/D oder Pfeile lenken, Leertaste Handbremse, linke Umschalttaste Nitro, C Kamera, R zurück auf die Strecke, Esc Pause.",
+     "Controller: RT Gas, LT Bremse, linker Stick lenkt, A Nitro, B Handbremse, RB/LB schalten, Y Kamera, Start Pause.",
+     "Zu zweit: zwei Controller, Controller und Tastatur oder eine Tastatur (WASD und Pfeile)."
+    ],
+    "tipps": [
+     "Bremse gerade und vor der Kurve, dann außen anfahren und innen am Scheitel vorbei.",
+     "Kauf zuerst bessere Reifen, sie helfen überall.",
+     "Bleib knapp unter der PP-Grenze des Rennens.",
+     "Die Lizenzprüfungen sind kurz und schenken dir ganze Autos."
+    ]
+   },
+   "size": 39860212,
+   "files": 129,
+   "offline": true,
+   "cloud": {
+    "game": "ideallinie",
+    "prefix": "ideallinie_"
    },
    "trailer": null
   }

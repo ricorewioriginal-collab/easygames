@@ -7,6 +7,7 @@ import { createBWorld } from './bworld.js';
 import { createExtra } from './extra.js';
 import { createOnline } from './online.js';
 import { createHdri } from './hdri.js';
+import { createHalle } from './halle.js';
 import { geoSet, propSet, makeEnv, makeT, addDetail, setFurLevel } from './gfx.js';
 import { buildFox, coat } from './fox.js';
 import { createCreatures } from './creatures.js';
@@ -68,7 +69,7 @@ const PATHX=z=>(Math.sin(z*.045)*12+Math.sin(z*.013)*8)*sm(-150,-110,z)*(1-sm(0,
 let WLD=null;
 let EID=1;const MP={role:'',on:false,rp:null,net:null,quiet:false,applying:false,ghost:false,wait:false,trav:false,tgt:false,aoe:[],newE:[],sq:[],pendEl:null,hb:null,hbOld:null,base:{},name:'Zotik',hname:'',code:'',qr:'',t:0,pa:0,sa:0,ea:0,ha:0,lastNeed:-9,rf:null,tag:null,rn:null,rnSpin:null,rnEx:null,busy:false,auto:0,joinT:0};
 /* Bauplätze großer Gebäude am Stadtrand (Kirche, Wirtshaus, Casino): dort ist der Boden so eben wie auf dem Marktplatz */
-const bflat=(x,z,P)=>{let f=0;for(const [px,pz,r] of P){const k=1-sm(r,r+7,Math.hypot(x-px,z-pz));if(k>f)f=k}return f},LPADS=[[17,30,10],[-16,28,7]];
+const bflat=(x,z,P)=>{let f=0;for(const [px,pz,r] of P){const k=1-sm(r,r+7,Math.hypot(x-px,z-pz));if(k>f)f=k}return f},LPADS=[[17,30,10],[-16,28,7],[-30,4,12]];
 function hgt(x,z){if(z>300)return 0;return WLD?(WLD.hm?WLD.hm(x,z):WLD.h(x,z)):hgtLG(x,z)}
 /* Lunaris: Höhe genau wie das sichtbare Gelände-Gitter (sonst sinkt man an Hängen ein) */
 let HGL=null;function hgtLG(x,z){const NX=135,NZ=160,gx=TW/NX,gz=TD/NZ,x0=TCX-TW/2,z0=TCZ-TD/2;
@@ -107,13 +108,13 @@ function brkSmash(px,pz,ax,az){let hit=false;for(const b of BRK){if(!b.hp)contin
   const x=b.q.x,z=b.q.z,y=(b.q.y||hgt(x,z));emit(x,y+.6,z,0xb08050,18,4.5,.8,.3,9,3);FXH.impact(x,y+.7,z,0xffe0a0,false);sfx('chest');phyBurst(x,y,z,ax,az,/barrel/.test(b.q.k));camShake=Math.max(camShake,.12);XT.count&&XT.count('box');
   const r=Math.random(),n=chNow()||1;if(r<.12){S.potions++;dnum(x,y+1.4,z,'🧪 +1','h')}else if(r<.18){cgGive(cgDrop(n<12?n:6))}else if(r<.22){S.items=S.items||{};S.items.ether=(S.items.ether||0)+1;dnum(x,y+1.4,z,'🔷 +1','x')}else{const sh=2+(Math.random()*5|0)+Math.min(10,n);S.shards+=sh;dnum(x,y+1.4,z,'💎 +'+sh,'x')}}return hit}
 /* in jeder Welt ein paar Kistenstapel und Fässer am Weg (auch Lunaris und Märchenwelten) */
-function brkScatter(n){const R=mul32(n*3301+7),K=['barrel_large','box_large','box_stacked','crates_stacked','barrel_small_stack'],L=[];
+function brkScatter(n){if(WLD&&WLD.mw&&WLD.mw.tiefe)return;const R=mul32(n*3301+7),K=['barrel_large','box_large','box_stacked','crates_stacked','barrel_small_stack'],L=[];
   const disc=n>=MW_FIRST||!WLD;for(let t=0,c=0;c<14&&t<600;t++){let x,z;if(disc){const a=R()*6.283,r=8+R()*(n===1?40:75);x=Math.sin(a)*r;z=Math.cos(a)*r-10}else{z=6-R()*150;x=(WLD.path?WLD.path(z):0)+(R()<.5?-1:1)*(4+R()*16)}if(blocked(x,z)||(WLD&&WLD.reach&&!WLD.reach(x,z))||!colFree(x,z,1.6)||Math.hypot(x,z-9)<5)continue;
     const k=K[R()*K.length|0],y=hgt(x,z);L.push({k,x,y,z,ry:R()*6.28});if(R()<.5){const a=R()*6.28;L.push({k:K[R()*2|0],x:x+Math.cos(a)*1.3,y,z:z+Math.sin(a)*1.3,ry:R()*6.28})}c++}
   placeBrk(scene,L)}
 /* Platzierung: frei von Kollisionen, Häusern und Sprungplatten (samt Rand), damit keine Deko, Figur oder Requisite auf Platten steht */
 const colFree=(x,z,r)=>colFree0(x,z,r)&&!PLAT.some(p=>Math.abs(x-p.x)<p.hx+r+1&&Math.abs(z-p.z)<p.hz+r+1);
-const colFree0=(x,z,r)=>!COL.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r)&&!HOUSES.some(H=>Math.hypot(H.x-x,H.z-z)<H.R+r);   /* kein Baum, Fels oder Haus im Weg */
+const colFree0=(x,z,r)=>!(WLD&&WLD.n===11&&Math.hypot(x-HALL.x,z-HALL.z)<17+r)&&!COL.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r)&&!HOUSES.some(H=>Math.hypot(H.x-x,H.z-z)<H.R+r);   /* kein Baum, Fels oder Haus im Weg */
 const CAMCOL=[],HOUSES=[];let inH=null,camInOff=0;
 /* Springen und Plattformen: PLAT = schwebende Platten {x,z,hx,hz,top,th}; man landet von oben darauf, von der Seite sind sie eine Wand, hohe Platten unterläuft man */
 const PLAT=[],GRAV=26,JUMPV=10;
@@ -497,7 +498,8 @@ function houseSkin(H0,g,w,d,h,rh,kind,wn=1,ton,HS){const W=WSK[wn],k=W.pick&&W.p
     const sx=(w+.5)/(sz[0]*bf),sz2=(d+.5)/(sz[2]*bf),sy0=(h+rh+.8)/sz[1],sy=k==='hs4'||sz[1]>1.2?(sx+sz2)/2*.9:Math.max(sy0*.85,Math.min(sy0*1.3,(sx+sz2)/2));
     c.position.set(0,.15,0);c.scale.set(sx,sy,sz2);sk.add(c);renderer.shadowMap.needsUpdate=true}).catch(()=>{H0.wm.visible=true;H0.roof.visible=H0.ceil.visible=true;for(const m of H0.wins)m.visible=true;g.remove(sk);H0.sk=null})}
 function house(x,z,w,d,h,wall,roof,ry,opt){
-  opt=opt||{};if(opt.kind&&opt.kind!=='home'&&opt.kind!=='casino'&&opt.kind!=='church'&&h<4.8)h+=.9;   /* Läden etwas höher: Platz für die Kamera drinnen */
+  opt=opt||{};if(opt.grow){w*=1.2;d*=1.2}   /* innen größer als gedacht: Läden bekommen mehr Platz für Einrichtung und Kamera */
+  if(opt.kind&&opt.kind!=='home'&&opt.kind!=='casino'&&opt.kind!=='church'&&h<4.8)h+=.9;   /* Läden etwas höher: Platz für die Kamera drinnen */
   const g=new T.Group(),y=hgt(x,z),c=Math.cos(ry),sn=Math.sin(ry);g.position.set(x,y-.2,z);g.rotation.y=ry;
   const HS=opt.hs||(opt.sty&&WLD&&WLD.mw?HSTY[opt.sty]:HST),wm=TX.tri(HS.w,wall,{s:.45,gain:HS.w==='plaster'?1.7:1.5,n:.8,r:.85,e:WLD&&WLD.n===8&&!WLD.mw?0x181030:0x3a2c1e,ei:1,fresh:1}),segs=[],t=.4,H=h+.4,dw=.75;
   const H0={x,z,y,w,d,h,c,s:sn,R:Math.hypot(w,d)/2+1,segs,wm,f:0,roof:null,ceil:null};
@@ -565,6 +567,12 @@ function house(x,z,w,d,h,wall,roof,ry,opt){
     box(M(0x2a2a30,{m:.6,r:.4}),fx-1.5,0,.4,.5,.5,.8);box(M(0x2a2a30,{m:.6,r:.4}),fx-1.5,.5,.4,.7,.18,1.0);solid(fx-1.5,.4,.4,.55);
     box(wood2,-w/2+t+.2,.9,-d/2+t+.15,w*.35,.12,.18);for(let k=0;k<4;k++)box(M(0xb8c0d0,{m:.8,r:.3}),-w/2+t+1+k*.55,1.0,-d/2+t+.15,.07,.8,.05);
     bed(-w/2+t+.85,-d/2+t+1.2);table(-w/2+t+1.7,1.0,1.3,.8);stool(-w/2+t+1.7,1.9);lamp(0,h-.3,0,2.8);rug(-.4,.5,0x4a4a6a);
+  }else if(kind==='home'&&opt.moebel){
+    /* Zuhause: echte Möbelmodelle (KayKit) statt Kisten */
+    const fp=(nm,lx,lz,ry2,want,sol)=>{const pr=KK.prop(nm);if(!pr)return;pr.visible=false;g.add(pr);if(sol)solid(lx,lz,sol[0],sol[1]);const f=()=>{const b=new T.Box3().setFromObject(pr);if(b.isEmpty())return setTimeout(f,250);const sz=b.getSize(new T.Vector3());pr.scale.multiplyScalar(want/Math.max(.1,sz.x,sz.z));pr.position.set(lx,.22,lz);pr.rotation.y=ry2;pr.visible=true};f()};
+    rug(-.2,.6,opt.rug||0x8a2f3a);lamp(0,h-.3,0,2.4);
+    fp('bed_floor',-w/2+t+1.1,-d/2+t+1.4,0,2.1,[.9,1.1]);fp('table_medium_decorated_A',w/2-t-1.5,.3,Math.PI/2,1.7,[.9,.9]);fp('chair',w/2-t-2.6,.3,-Math.PI/2,.8);fp('chair',w/2-t-.5,.3,Math.PI/2,.8);
+    fp('shelves',w/2-t-.45,-d/2+t+1.3,-Math.PI/2,1.4,[.4,.8]);fp('candle_triple',w/2-t-1.5,.3,0,.3);
   }else if(kind==='home'){
     bed(-w/2+t+.7,-d/2+t+1.15);table(w/2-t-1.2,.4,1.3,.85);stool(w/2-t-1.9,1.3);stool(w/2-t-.5,1.3);cup(w/2-t-1.4,-d/2+t+.3,1.4);
     rug(-.2,.6,opt.rug||0x8a2f3a);lamp(0,h-.3,0,2.4);
@@ -639,10 +647,10 @@ const fountain=(function(){
   animObjs.push({fn(t){cr.rotation.y=t*.8;cr.position.y=2.5+Math.sin(t*1.6)*.12}});return g;
 })();
 house(-13,9,7,6,3.6,0xe9d6b8,0x5a6ec8,.35,{chest:{id:'h1',reward:{shards:15}}});
-house(15,10,8,6,3.8,0xd9c1a0,0x6a58c0,-.3,{kind:'potions'});
-house(-17,-10,7,6,3.6,0xe4cdb0,0x2a9a9a,.5,{kind:'magic',chest:{id:'h2',reward:{potions:1,shards:10}}});
-house(18,-10,8,7,3.8,0xc9b8a0,0x7a4a4a,-.45,{chimney:1,kind:'smith'});   /* Boros Schmiede */
-house(-16,28,9,6,3.8,0xe9d6b8,0x4aa88a,.35,{kind:'tavern',chest:{id:'h3',reward:{shards:25}}});house(17,30,8,13,5.2,0xe8e2d8,0x5a6ec8,-.4,{kind:'church'});                  /* Taverne */
+house(15,10,8,6,3.8,0xd9c1a0,0x6a58c0,-.3,{kind:'potions',grow:1});
+house(-17,-10,7,6,3.6,0xe4cdb0,0x2a9a9a,.5,{kind:'magic',grow:1,chest:{id:'h2',reward:{potions:1,shards:10}}});
+house(18,-10,8,7,3.8,0xc9b8a0,0x7a4a4a,-.45,{chimney:1,kind:'smith',grow:1});   /* Boros Schmiede */
+house(-16,28,9,6,3.8,0xe9d6b8,0x4aa88a,.35,{kind:'tavern',grow:1,chest:{id:'h3',reward:{shards:25}}});house(17,30,8,13,5.2,0xe8e2d8,0x5a6ec8,-.4,{kind:'church'});                  /* Taverne */
 const WORKSHOP=(function(){ /* Professoriums Werkstatt: Kuppel */
   const x=-27,z=-16,y=hgt(x,z),g=new T.Group();g.position.set(x,y,z);
   g.add(mk(G.cyl,M(0xd8cfc0),0,1.8,0,4.4,3.6,4.4));g.add(mk(G.sph,M(0xb98a4a,{m:.8,r:.35}),0,3.6,0,4.5,2.6,4.5));
@@ -849,11 +857,11 @@ function makeVillager(o){
 
 function makeFelli(){
   const root=new T.Group(),b=new T.Group();root.add(b);
-  const GL=M(0x9be05a,{r:.9,e:0x1a3a08,ei:1}),G2=M(0xd0f08a,{r:.9,e:0x2a3a10,ei:1}),DKG=M(0x4a8a2a,{r:.9});
+  const GL=M(0x9be05a,{r:.9,e:0x1a3a08,ei:.3}),G2=M(0xd0f08a,{r:.9,e:0x2a3a10,ei:.3}),DKG=M(0x4a8a2a,{r:.9});
   b.add(mk(G.sph,GL,0,.32,0,.34,.3,.3));b.add(mk(G.sph,G2,0,.26,.18,.2,.17,.14));
   for(const s of [-1,1]){b.add(mk(G.sph,M(0x1a2a14),s*.1,.4,.27,.045,.06,.03,false));b.add(mk(G.sph,M(0xffffff,{e:0xffffff}),s*.09,.42,.295,.013,.013,.01,false));b.add(mk(G.sph,DKG,s*.14,.03,.07,.1,.06,.14))}
-  for(let i=0;i<3;i++){if(i==1){b.add(mk(G.sph0,M(0xe0382b,{e:0x601010,ei:1}),0,.66,0,.09,.09,.09));continue}const l=mk(G.cone0,M(0x6ac040,{e:0x1a4a10,ei:1}),(i-1)*.14,.62,0,.07,.28,.05);l.rotation.z=(1-i)*.6;b.add(l)}
-  b.add(glow(0xb8ff7a,1.4,0,.4,0,.35));mergeStatic(b);coat(T,root,[[GL,furMat(T,0x9be05a,{len:.05,dens:64,root:.8,tip:1.05})],[G2,furMat(T,0xd0f08a,{len:.05,dens:64,root:.85,tip:1.05})]],TOUCH?4:6);return {root,body:b}}
+  for(let i=0;i<3;i++){if(i==1){b.add(mk(G.sph0,M(0xe0382b,{e:0x601010,ei:1}),0,.66,0,.09,.09,.09));continue}const l=mk(G.cone0,M(0x6ac040,{e:0x1a4a10,ei:.3}),(i-1)*.14,.62,0,.07,.28,.05);l.rotation.z=(1-i)*.6;b.add(l)}
+  b.add(glow(0xb8ff7a,.5,0,.4,0,.35));mergeStatic(b);coat(T,root,[[GL,furMat(T,0x9be05a,{len:.05,dens:64,root:.8,tip:.95})],[G2,furMat(T,0xd0f08a,{len:.05,dens:64,root:.85,tip:.95})]],TOUCH?4:6);return {root,body:b}}
 
 /* ---------- Gegner ---------- */
 function makeRiftling(){const neu=TFX().make('rissling',0x6a4ad0,false);if(neu)return neu;const root=new T.Group(),b=new T.Group();root.add(b);
@@ -1077,7 +1085,7 @@ addNpc('finn','Finn',-8,13,folkNpc('Finn',{cloth:0x4a8a50,cloth2:0x2a4a30,hood:1
 addNpc('elwen','Elwen',-7,-2,folkNpc('Elwen',{cloth:0xe07ab0,cloth2:0x7a3a6a,hair:0xf0c060,sc:.9}),talkVill('Elwen',['Die Blumen leuchten heute so hell. Das ist doch ein gutes Zeichen!','Mira sagt, der Riss wächst. Aber Zotik wird das schon richten.','Hast du die Glühwürmchen gesehen? Sie werden immer mehr!']),.8);
 addNpc('sari','Sari',-10,24,folkNpc('Sari',{cloth:0xd9a050,cloth2:0x6a4a28,apron:0xffffff,hair:0x2a1c16,hat:1,sc:.92}),talkVill('Sari',['Frisches Mondbrot! ... leider schon aufgegessen.','Wenn du aus dem Wald zurückkommst, hab ich Tee für dich.','Wölfe im Wald? Ich bleibe lieber beim Teig.']),3.1);
 addNpc('kid','Pip',10,2,folkNpc('Pip',{cloth:0x4a6ae0,cloth2:0x2a3a8a,hair:0x8a4a2a,sc:.62}),talkVill('Pip',['Ich will auch mal ein Abenteurer werden!','Zotik! Zeig mir deinen Schwanz-Trick!','Felli ist mein Lieblingsmoosling!']),-1.8);
-const XO=createOnline({T,mk,G,M,glow,hgt,scene,COL,S:()=>S,pl,blocked,addNpc,toast,banner,sfx,emit:(...a)=>emit(...a),fxRing:(...a)=>fxRing(...a),saveGame:q=>saveGame(q),chDone:n=>chDone(n),toggleMenu:(o,t)=>toggleMenu(o,t),get MP(){return MP},dlgOn:()=>dlg.on,inLunaris:()=>curCh===1&&!WLD,playing:()=>mode==='play'&&!(MP.role==='guest'),anim:fn=>animObjs.push({fn})});XO.initHome();
+const XO=createOnline({T,mk,G,M,glow,hgt,scene,COL,house:(...a)=>house(...a),S:()=>S,pl,blocked,addNpc,toast,banner,sfx,emit:(...a)=>emit(...a),fxRing:(...a)=>fxRing(...a),saveGame:q=>saveGame(q),chDone:n=>chDone(n),toggleMenu:(o,t)=>toggleMenu(o,t),get MP(){return MP},dlgOn:()=>dlg.on,inLunaris:()=>curCh===1&&!WLD,playing:()=>mode==='play'&&!(MP.role==='guest'),anim:fn=>animObjs.push({fn})});XO.initHome();
 /* Truhen & Kräuter */
 function chestAt(id,z,off,reward){const x=PATHX(z)+off,o={id,x,z,m:makeChest(),reward,pr:'Truhe öffnen'};o.m.position.set(x,hgt(x,z),z);o.m.rotation.y=wr(0,6);if(S.chests[id])o.m.visible=false;scene.add(o.m);chests.push(o);addCol(x,z,.7)}
 chestAt('c1',-72,11,{shards:25,potions:1});chestAt('c2',-112,-12,{shards:40});chestAt('c3',-138,9,{shards:50,potions:2});
@@ -1410,9 +1418,12 @@ btn('bAtk',()=>actPrimary());{const b=$('bAtk'),off=()=>{X.upHold=false};b.addEv
 /* Beschriftung der Aktionstaste und der Fähigkeit */
 let luI='',luL='',lsI='';
 function useShort(o){const t=(o.pr||'Sprechen');return /Truhe/.test(t)?'Öffnen':/Rätsel/.test(t)?'Rätsel':/Weltentor|Bunte Insel/.test(t)?'Reisen':/Siegel/.test(t)?'Siegel':/Prüfung/.test(t)?'Antreten':/Kristallslots|Casino/.test(t)?'Spielen':t.split(' ')[0].slice(0,9)}
+let nwT=0,nwV=false;
+/* Einsteigen-Knopf nur, wo die Nautilux etwas kann: am Wasser (12 m) oder mit Flugform */
+function nearWater(){if(NF[3]&&NF[3].ok())return true;const t=performance.now();if(t-nwT<400)return nwV;nwT=t;nwV=false;try{for(const [dx,dz] of [[0,0],[8,0],[-8,0],[0,8],[0,-8],[12,12],[-12,12],[12,-12],[-12,-12]])if(NZ().lakeAt(pl.x+dx,pl.z+dz)||owLake(pl.x+dx,pl.z+dz)){nwV=true;break}}catch(e){nwV=true}return nwV}
 function updTouchBtns(){if(!TOUCH)return;let i='✋',l='Aktion',idle=false;
   if(X.rx&&!dlg.on&&!pl.dead){i='▲';l=X.rx.n}else if(nearI&&!dlg.on&&!pl.dead){i=/Truhe/.test(nearI.pr||'')?'📦':/Schiff|Steg|Boot|Nautilux/.test(nearI.pr||'')?'🚤':'💬';l=useShort(nearI)}
-  else if(S.fl.naut){if(naut.on){i=NF[naut.f].em;l='Aussteigen'}else{i='🚤';l='Einsteigen'}}else idle=true;
+  else if(S.fl.naut&&(naut.on||nearWater())){if(naut.on){i=NF[naut.f].em;l='Aussteigen'}else{i='🚤';l='Einsteigen'}}else idle=true;
   if(i!==luI){luI=i;$('bUseI').textContent=i}if(l!==luL){luL=l;$('bUseL').textContent=l;$('bUse').classList.toggle('idle',idle)}
   const k=SKS[selSk()],t=k.em+'|'+(k.cd?S.potions:'');if(t!==lsI){lsI=t;$('bSkI').textContent=k.em;$('bSkL').textContent=k.s;const n=$('bSkN');n.hidden=selSk()!==2;n.textContent=S.potions}
   {const it=X.deck.nav?deckItems()[X.deck.sel]:null,al=naut.on&&(nAir()||nSub())?'Steigen':X.deck.sub?(it?it.t.replace(/^\S+\s/,'').slice(0,12):'OK'):(it?it.t:'Angriff'),ab=$('bAtk').querySelector('.bl');if(ab&&ab.textContent!==al)ab.textContent=al}   // Aktionstaste zeigt den markierten Befehl (wie bei Kingdom Hearts)
@@ -1493,8 +1504,36 @@ function interact(){if(!nearI||dlg.on||pl.dead)return;const o=nearI;sfx('ui');
   else if(o.reward){if(S.chests[o.id])return;S.chests[o.id]=1;chestOpen(o.m);sfx('chest');if(WLD&&WLD.n>1&&WLD.n<11&&/^\d+[cx]\d$/.test(o.id))setTimeout(()=>toast('🧰 Truhen '+WPX().count(WLD.n)+'/12'),900);FXH.pillar(o.x,hgt(o.x,o.z),o.z,0xffe08a,.8,5,1.3);const r=o.reward;let t=[];if(r.shards){S.shards+=r.shards;t.push('💎 +'+r.shards)}if(r.potions){S.potions+=r.potions;t.push('🧪 +'+r.potions)}extChest(o,r,t);sfx('pick');toast(t.join('  '));emit(o.x,hgt(o.x,o.z)+1,o.z,0xffe08a,30,5,.8,.7,2);saveGame(true)}}
 
 /* ================= Menü ================= */
-function toggleMenu(on,tab){menuOpen=on;$('menu').hidden=!on;if(on){mState.shop=false;renderMenu(tab||'quest');sfx('ui');MN.zone='tabs';MN.on=document.documentElement.classList.contains('eg-pad')||REMOTE;MN.i=Math.max(0,mnItems().findIndex(b=>b.classList.contains('on')));mnMark()}else{saveGame(true);X.course=0}if(!on)for(const k in keys)keys[k]=false}
-const TABS=[['quest','📜','Aufgaben'],['travel','🌍','Weltreise'],['inv','🎒','Inventar'],['equip','🛡️','Ausrüstung'],['party','🧑‍🤝‍🧑','Gruppe'],['felli','🌿','Felli'],['skills','✨','Fähigkeiten'],['help','🎮','Steuerung'],['coop','👥','Koop'],['chron','📖','Chronik'],['mem','🎞️','Erinnerungen'],['camp','⛺','Camp'],['events','🎉','Events'],['home','🏡','Zuhause'],['lens','📷','Linse']];
+function toggleMenu(on,tab){menuOpen=on;$('menu').hidden=!on;if(on){mState.shop=false;renderMenu(tab||'start');sfx('ui');MN.zone='tabs';MN.on=document.documentElement.classList.contains('eg-pad')||REMOTE;MN.i=Math.max(0,mnItems().findIndex(b=>b.classList.contains('on')));mnMark()}else{saveGame(true);X.course=0}if(!on)for(const k in keys)keys[k]=false}
+const TABS=[['start','🏠','Start'],['quest','📜','Aufgaben'],['travel','🌍','Weltreise'],['chron','📖','Chronik'],['mem','🎞️','Erinnerungen'],['events','🎉','Events'],['equip','🛡️','Ausrüstung'],['party','🧑‍🤝‍🧑','Gruppe'],['inv','🎒','Inventar'],['skills','✨','Fähigkeiten'],['felli','🌿','Felli'],['camp','⛺','Camp'],['home','🏡','Zuhause'],['lens','📷','Linse'],['opts','⚙️','Optionen'],['coop','👥','Koop'],['help','🎮','Steuerung']];
+/* Hauptpunkte wie bei Kingdom Hearts: links wenige große Punkte, oben im Inhalt die Untermenüs */
+const MAING=[['start','🏠','Start',['start']],['adv','📜','Abenteuer',['quest','travel','chron','mem','events']],['hero','🛡️','Held',['equip','party','inv','skills','felli']],['world','🌍','Welt',['camp','home','lens']],['sys','⚙️','System',['opts','coop','help']]];
+const mainOf=t=>MAING.find(g=>g[3].includes(t))||MAING[0];
+function subHTML(tab){const g=mainOf(tab),vis=g[3].filter(k=>k!=='travel'||S.stage>=8);if(vis.length<2)return'';return '<div class="stab">'+vis.map(k=>{const q=TABS.find(x=>x[0]===k);return `<button class="${k===tab?'on':''}" data-st="${k}"><em>${q[1]}</em><span>${q[2]}</span></button>`}).join('')+'</div>'}
+function optsBack(){const mb=document.querySelector('#mbox .mb'),og=$('optg');if(og&&mb)for(const b of [...og.children]){b.classList.remove('cpb','optb');mb.appendChild(b)}}
+function optsHTML(){return '<h3>⚙️ Optionen</h3><p style="color:var(--dim);font-size:13px;margin:2px 0 8px">Grafik, Kampfsystem, Ton, Radio und Sprachausgabe. Das Abenteurer-Radio läuft weiter, auch wenn du das Menü schließt.</p><div id="optg" class="optg"></div>'}
+function optsFill(){const mb=document.querySelector('#mbox .mb'),og=$('optg');if(!og||!mb)return;for(const b of [...mb.children])if(!['mResume','saveBtn','mMore'].includes(b.id)){if(b.tagName==='BUTTON')b.classList.add('cpb','optb');og.appendChild(b)}}
+function startHTML(){const w=wInfo(curCh),mem=[{n:'Zotik',em:'🦊',css:'#ffd45a',lv:S.lvl,hp:S.hp,mh:maxHp(),mp:S.mp,mm:maxMp(),face:FACE.zotik}];
+  for(const id of (S.party||[])){if(!PARTY[id])continue;const a=CMP.find(q=>q.id===id);mem.push({n:PARTY[id].n,em:PARTY[id].em,css:PARTY[id].css,lv:cLv(id),hp:a?a.hp:cmax(id),mh:cmax(id),face:FACE[id]||''})}
+  let h=`<div class="st-top"><div class="st-loc"><small>${w.kind}</small><b>${w.em} ${w.name}</b></div><div class="st-info"><span>💎 ${S.shards}</span><span>🧪 ${S.potions}</span><span>⏱ ${fmtPT()}</span></div></div><div class="st-party">`;
+  for(const m of mem)h+=`<div class="st-m" style="--c:${m.css}"><i style="${m.face?'background-image:url('+m.face+')':''}">${m.face?'':m.em}</i><b>${m.n} <small>Stufe ${m.lv}</small></b><div class="mc-b hp"><i style="width:${Math.max(0,m.hp/m.mh)*100}%"></i><span>LP ${Math.ceil(m.hp)} / ${m.mh}</span></div>${m.mm?`<div class="mc-b mp"><i style="width:${Math.max(0,m.mp/m.mm)*100}%"></i><span>MP ${Math.floor(m.mp)} / ${m.mm}</span></div>`:''}</div>`;
+  h+='</div><div class="st-tiles">';
+  for(const [k,ic,n,d] of [['quest','📜','Aufgaben','Ziele und Nebenaufgaben'],['equip','🛡️','Ausrüstung','Auto-Ausrüsten, Sets, Vorlagen'],['party','🧑‍🤝‍🧑','Gruppe','Gefährten und ihre Ausrüstung'],['skills','✨','Fähigkeiten','Punkte, Künste, Kampf'],['inv','🎒','Inventar','Werte und Gegenstände'],[S.stage>=8?'travel':'chron',S.stage>=8?'🌍':'📖',S.stage>=8?'Weltreise':'Chronik',S.stage>=8?'Sternenkarte':'Geschichte'],['camp','⛺','Camp','Lagerfeuer der Reisenden'],['opts','⚙️','Optionen','Grafik, Ton, Radio, Sprache']])h+=`<button class="sttile" data-go="${k}"><em>${ic}</em><b>${n}</b><small>${d}</small></button>`;
+  return h+'</div>'}
+/* Zotik als drehbare 3D-Figur: das echte Modell kurz in eine eigene Szene stellen, rendern, zurückstellen */
+let FG=null;
+function figRender(cv,ang){if(!cv||!fox||!fox.root)return;try{const W=cv.width,H=cv.height;if(!FG){const sc=new T.Scene(),cam=new T.PerspectiveCamera(26,W/H,.1,60);sc.add(new T.AmbientLight(0xffffff,.8));const d=new T.DirectionalLight(0xfff0d8,1.5);d.position.set(2,3,4);sc.add(d);const r2=new T.DirectionalLight(0x8aa8ff,.8);r2.position.set(-3,1,-2);sc.add(r2);FG={sc,cam,rt:new T.WebGLRenderTarget(W,H),px:new Uint8Array(W*H*4),box:null}}
+  const r=fox.root,par=r.parent,pos=r.position.clone(),rot=r.rotation.clone(),vis=r.visible;FG.sc.add(r);r.position.set(0,0,0);r.rotation.set(0,ang,0);r.visible=true;r.updateMatrixWorld(true);
+  if(!FG.box){const b=new T.Box3().setFromObject(r),sz=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());FG.box={h:Math.max(1,sz.y),cy:c.y}}
+  const dist=FG.box.h*.62/Math.tan(13*Math.PI/180);FG.cam.position.set(0,FG.box.cy+FG.box.h*.05,dist);FG.cam.lookAt(0,FG.box.cy,0);
+  const pv=renderer.getRenderTarget(),pc=renderer.getClearColor(new T.Color()).getHex(),pa=renderer.getClearAlpha();renderer.setRenderTarget(FG.rt);renderer.setClearColor(0,0);renderer.clear();renderer.render(FG.sc,FG.cam);renderer.readRenderTargetPixels(FG.rt,0,0,W,H,FG.px);renderer.setRenderTarget(pv);renderer.setClearColor(pc,pa);
+  FG.sc.remove(r);(par||scene).add(r);r.position.copy(pos);r.rotation.copy(rot);r.visible=vis;
+  const x=cv.getContext('2d'),im=x.createImageData(W,H);for(let y=0;y<H;y++)im.data.set(FG.px.subarray((H-1-y)*W*4,(H-y)*W*4),y*W*4);x.putImageData(im,0,0)}catch(e){}}
+let figT=0;
+function figBind(c){const cv=c.querySelector('#eqfig');if(!cv)return;clearInterval(figT);let last=-9;mState.ang=mState.ang==null?.5:mState.ang;let drag=null;const draw=()=>{if(mState.ang!==last){last=mState.ang;figRender(cv,mState.ang)}};draw();
+  figT=setInterval(()=>{if(!document.body.contains(cv)||!menuOpen){clearInterval(figT);return}if(!drag&&!mState.still){mState.ang+=.035}draw()},90);
+  cv.onpointerdown=e=>{drag=e.clientX;mState.still=1;try{cv.setPointerCapture(e.pointerId)}catch(_){}};cv.onpointermove=e=>{if(drag==null)return;mState.ang+=(e.clientX-drag)*.012;drag=e.clientX;draw()};cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+  c.querySelectorAll('[data-rot]').forEach(b=>b.onclick=()=>{mState.still=1;mState.ang+=.6*+b.dataset.rot;sfx('ui');draw()})}
 /* Menü wie an der Konsole (Controller, Tastatur, Fernbedienung): links die Reiter, rechts der Inhalt.
    ↑↓ Reiter wählen (Inhalt wechselt sofort) · → bzw. A in den Inhalt · im Inhalt Steuerkreuz wählt, A bestätigt/rüstet aus,
    ← am linken Rand oder B zurück zu den Reitern · B auf den Reitern schließt · LB/RB (Q/E) Reiter vor/zurück. Maus und Touch bleiben, wie sie sind. */
@@ -1515,7 +1554,7 @@ function mnMove(dx,dy){const l=mnItems();if(!l.length)return;const cur=l[MN.i]||
   if(best<0&&dy)best=clamp(MN.i+dy,0,l.length-1);
   if(best<0||best===MN.i){if(dx<0&&!mState.shop&&$('tabs').querySelector('button')){MN.zone='tabs';MN.i=mnItems().findIndex(b=>b.classList.contains('on'));sfx('ui')}mnMark();return}
   MN.i=best;sfx('ui');mnMark()}
-function mnEnter(){const save=MN.i;MN.zone='content';MN.i=0;if(!mnItems().length){MN.zone='tabs';MN.i=save}else sfx('ui');mnMark()}
+function mnEnter(){const save=MN.i;MN.zone='content';MN.i=0;{const l=mnItems(),k=l.findIndex(b=>b.classList.contains('eqslot')&&b.classList.contains('on'));if(k>0)MN.i=k}if(!mnItems().length){MN.zone='tabs';MN.i=save}else sfx('ui');mnMark()}
 function mnOk(){const el=mnItems()[MN.i];if(!el)return;if(MN.zone==='tabs'){mnEnter();return}
   if(el.tagName==='SELECT'){el.selectedIndex=(el.selectedIndex+1)%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));return}
   if(el.tagName==='INPUT'&&/^(text|search|number)$/.test(el.type||'text')){el.focus();return}
@@ -1567,10 +1606,10 @@ function controlsHTML(){const K=(a,b)=>`<div><b>${a}</b><span>${b}</span></div>`
   if(REMOTE)return '<div class="ctl">'+K('↑ ↓','Laufen (vor / zurück)')+K('← →','Drehen')+K('OK','Angriff · Sprechen / Öffnen, wenn etwas in der Nähe ist')+K('Zurück','Kommandomenü: ↑↓ wählen, OK ausführen, Zurück schließen')+K('☰','Menü: letzter Eintrag im Kommandomenü')+K('OK halten','Nautilux: steigen (Sinken im Kommandomenü)')+'</div>';
   if(document.documentElement.classList.contains('eg-pad')&&window.EasyGamesPad&&EasyGamesPad.legend)return '<div class="ctl">'+EasyGamesPad.legend().map(l=>K('🎮 '+l[0],l[1])).join('')+(()=>{const g=n=>EasyGamesPad.glyph(n),L=g('lt')+' + ';return K(L+g('a')+' / '+g('b'),'Funkenwirbel / Lichtstoß')+K(L+g('x')+' / '+g('y'),'Heiltrank / Rissform')+K(L+'✚',' ↑ Werkzeug benutzen · → wechseln · ↓ Nautilux · ← Rufen')+K(L+g('lb')+' '+g('rb')+' '+g('rt'),'IP-Techniken 1 2 3')+K(L+g('r3'),'Fotomodus')})()+K('🎮 Select + Start','Belegung einblenden')+'</div>';
   return '<div class="ctl">'+(TOUCH?K('🕹','Stick links: Bewegen (kurz tippen = dorthin gehen)')+K('👆','Rechts wischen: Kamera (folgt beim Laufen von selbst) · mit Ziel: zur Seite wischen = Ziel wechseln')+K('⚔️','Angriff: führt den markierten Befehl aus')+K('📋','„☰ Befehle“ antippen klappt das Kommandomenü auf: Spezialangriff, Magie, Item, Rufen')+K('⤴','Springen antippen (auf schwebende Platten)')+K('💨','Ausweichen antippen, halten = Block (Nautilux: Turbo halten)')+K('✋','Aktion: Sprechen, Öffnen, Einsteigen; halten = Nautilux-Form')+K('🎯','Ziel: tippen = erfassen/wechseln, halten = aus, ohne Gegner = Kamera hinter Zotik')+K('▲','Reaktion: Aktion-Taste, wenn ▲ erscheint')+K('☰','Menü (oben links)'):K(['up','left','down','right'].map(c=>INP.keyName(INP.code(c))).join(' '),'Bewegen')+K('Maus','Kamera (ziehen, folgt beim Laufen von selbst) · mit Ziel: seitlich ziehen = Ziel wechseln')+K(KH('atk')+' / Klick','Angriff · Befehl ausführen · in der Nähe: Sprechen / Öffnen')+K(KH('jump'),'Springen')+K(KH('dodge'),'Ausweichen')+K(KH('block'),'Block halten (kostet Mana)')+K(KH('sk1')+' '+KH('sk2'),'Fähigkeiten')+K(KH('potion'),'Heiltrank')+K(KH('use'),'Sprechen / Öffnen')+K(KH('lock'),'Ziel erfassen / wechseln')+K(KH('react'),'Reaktion (wenn ▲ erscheint)')+K('↑ ↓ ⏎','Befehlsleiste (⌫ zurück)')+K(KH('call'),'Rufen: Gefährten, Nautilux')+K(KH('form'),'Rissform')+K('4 5 6','IP-Techniken')+K(KH('tool')+' / '+KH('toolnext'),'Werkzeug benutzen / wechseln')+K(KH('naut'),'Nautilux')+K(KH('menu'),'Menü')+K('⚙️','Tasten frei belegen: unten unter ⌨️ Tastatur'))+'</div>'}
-function renderMenu(tab){mState.tab=tab;const t=$('tabs'),c=$('mcont');menuChrome();
+function renderMenu(tab){mState.tab=tab;const t=$('tabs'),c=$('mcont');optsBack();menuChrome();
   if(mState.shop){if(mState.shopKind){TOWN.shop(c,t,mState.shopKind,mState.shopName,()=>renderMenu('shop'));return}t.innerHTML='<b style="color:var(--gold)">🎒 '+(mState.shopName||'Finns Laden')+'</b>';c.innerHTML=`<div class="row"><span>Deine Splitter</span><span>💎 ${S.shards}</span></div><div class="row"><span>Heiltränke</span><span>🧪 ${S.potions}</span></div><div id="shopl"><button data-n="1" data-c="20"><span>🧪 Heiltrank</span><span>20 💎</span></button><button data-n="3" data-c="55"><span>🧪🧪🧪 3 Heiltränke</span><span>55 💎</span></button></div>`;
     c.querySelectorAll('#shopl button').forEach(b=>{b.disabled=S.shards<+b.dataset.c;b.onclick=()=>buy(+b.dataset.n,+b.dataset.c)});extShop(c);return}
-  t.innerHTML='';for(const [k,ic,n] of TABS.filter(q=>q[0]!=='travel'||S.stage>=8)){const b=document.createElement('button');b.innerHTML='<em>'+ic+'</em><span>'+n+'</span>';if(k===tab)b.className='on';b.onclick=()=>{sfx('ui');renderMenu(k)};t.appendChild(b)}{const on=t.querySelector('.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}
+  optsBack();t.innerHTML='';mState.gl=mState.gl||{};mState.gl[mainOf(tab)[0]]=tab;for(const g of MAING){const b=document.createElement('button');b.innerHTML='<em>'+g[1]+'</em><span>'+g[2]+'</span>';if(g===mainOf(tab))b.className='on';b.onclick=()=>{sfx('ui');renderMenu(mState.gl[g[0]]||g[3][0])};t.appendChild(b)}{const on=t.querySelector('.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}
   let h='';
   if(tab==='quest'&&WLD)h+=WLD.menuQuest();
   else if(tab==='quest'){h+='<h3>Hauptgeschichte: Der erste Riss</h3>';STG.forEach((s,i)=>{const st=i<S.stage?'✅':i===S.stage?'👉':'▫️';if(i<=S.stage)h+=`<div class="row"><span>${st} ${i===S.stage?objective():s}</span></div>`});
@@ -1582,9 +1621,9 @@ function renderMenu(tab){mState.tab=tab;const t=$('tabs'),c=$('mcont');menuChrom
   if(tab==='help')h+=controlsHTML()+INP.optionsHTML()+`<h3>Optionen</h3><div class="row"><span>🆘 Feststecken? Befreit dich an einen freien Ort</span><span><button class="cpb" id="optFree">Befreien</button></span></div><div class="row"><span>📺 Fernbedienung (nur Pfeile, OK und Zurück)</span><span><button class="cpb" id="optRem">${REMOTE?'an – ausschalten':'aus – einschalten'}</button></span></div><div class="row"><span>🎰 Casino (Kristallslots, nur Spiel-Splitter)</span><span><button class="cpb" id="optCas">${S.cas&&S.cas.off?'aus – einschalten':'an – ausschalten'}</button></span></div>`;
   if(tab==='travel')h+=travelHTML();
   if(tab==='party')h+=partyHTML();if(tab==='events')h+=XO.eventsHTML();if(tab==='home')h+=XO.homeHTML();if(tab==='lens')h+=EMB().html(EMW);if(tab==='chron')h+=XT.chronHTML();if(tab==='mem')h+=memHTML();if(tab==='camp')h+=LF().campHTML()+XT.campHTML();if(tab==='coop')h+=coopHTML();if(tab==='equip')h+=equipHTML();if(tab==='felli')h+=felliHTML()+LF().soulHTML();if(tab==='skills')h=skHTML()+artHTML()+h+extSkillsHTML();
-  c.innerHTML=h;if(tab==='mem')c.querySelectorAll('[data-mem]').forEach(b=>b.onclick=()=>{sfx('ui');replayCut(b.dataset.mem)});if(tab==='party')partyBind(c);c.querySelectorAll('.trv').forEach(b=>b.onclick=()=>travel(+b.dataset.n));
+  if(tab==='start')h=startHTML();if(tab==='opts')h=optsHTML();c.innerHTML=subHTML(tab)+h;if(tab==='opts')optsFill();c.querySelectorAll('[data-st],[data-go]').forEach(b=>b.onclick=()=>{sfx('ui');renderMenu(b.dataset.st||b.dataset.go)});if(tab==='equip')figBind(c);if(tab==='mem')c.querySelectorAll('[data-mem]').forEach(b=>b.onclick=()=>{sfx('ui');replayCut(b.dataset.mem)});if(tab==='party')partyBind(c);c.querySelectorAll('.trv').forEach(b=>b.onclick=()=>travel(+b.dataset.n));
   c.querySelectorAll('[data-tw]').forEach(b=>b.onclick=()=>{sfx('ui');mState.tw=+b.dataset.tw;renderMenu('travel')});{const o=c.querySelector('.wn.on');if(o)try{o.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
-  c.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{sfx('ui');mState.es=b.dataset.es;mState.ep='';renderMenu('equip')});c.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const id=b.dataset.pick;if(mState.ep===id&&gearSet()[GEAR[id].s]!==id){equip(id);renderMenu('equip');return}sfx('ui');mState.ep=id;renderMenu('equip')});{const gc=c.querySelector('#goCas');if(gc)gc.onclick=()=>travel(3)}if(tab==='coop')coopBind();if(tab==='lens'){const g=$('fotoGo');if(g)g.onclick=()=>FOTO().open()}extBind(c,tab);LF().bind(c,tab,()=>renderMenu(tab));if(tab==='camp')XT.bind(c,()=>renderMenu('camp'));XO.bind(c,tab,()=>renderMenu(tab));if(tab==='help')INP.bindOptions(c,()=>renderMenu('help'));{const or=$('optRem');if(or)or.onclick=()=>{setRemote(!REMOTE,true);sfx('ui');toast(REMOTE?'📺 Fernbedienung an: ↑↓ laufen · ←→ drehen · OK Angriff/Aktion · Zurück Befehle':'📺 Fernbedienung aus');renderMenu('help')}}{const of=$('optFree');if(of)of.onclick=()=>{unstuck()}}const oc=$('optCas');if(oc)oc.onclick=()=>{S.cas.off=!S.cas.off;sfx('ui');toast(S.cas.off?'🎰 Casino ausgeschaltet':'🎰 Casino eingeschaltet');saveGame(true);renderMenu('help')}}
+  c.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{sfx('ui');mState.es=b.dataset.es;mState.ep='';renderMenu('equip')});c.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const id=b.dataset.pick;if(mState.ep===id&&gearSet()[mState.es||GEAR[id].s]!==id){equip(id,mState.es);renderMenu('equip');return}sfx('ui');mState.ep=id;renderMenu('equip')});{const gc=c.querySelector('#goCas');if(gc)gc.onclick=()=>travel(3)}if(tab==='coop')coopBind();if(tab==='lens'){const g=$('fotoGo');if(g)g.onclick=()=>FOTO().open()}extBind(c,tab);LF().bind(c,tab,()=>renderMenu(tab));if(tab==='camp')XT.bind(c,()=>renderMenu('camp'));XO.bind(c,tab,()=>renderMenu(tab));if(tab==='help')INP.bindOptions(c,()=>renderMenu('help'));{const or=$('optRem');if(or)or.onclick=()=>{setRemote(!REMOTE,true);sfx('ui');toast(REMOTE?'📺 Fernbedienung an: ↑↓ laufen · ←→ drehen · OK Angriff/Aktion · Zurück Befehle':'📺 Fernbedienung aus');renderMenu('help')}}{const of=$('optFree');if(of)of.onclick=()=>{unstuck()}}const oc=$('optCas');if(oc)oc.onclick=()=>{S.cas.off=!S.cas.off;sfx('ui');toast(S.cas.off?'🎰 Casino ausgeschaltet':'🎰 Casino eingeschaltet');saveGame(true);renderMenu('help')}}
 $('mResume').onclick=()=>toggleMenu(false);$('saveBtn').onclick=()=>saveGame();
 {const R=createRadio({ducking:()=>dlg.on||document.body.classList.contains('cut'),muteMusic:m=>{if(musGain&&m&&musGain.gain.value)musGain.gain.value=0;if(musGain&&!m&&mode!=='pix')musGain.gain.value=.2},getVolOk:()=>{try{const a=new Audio();a.volume=.5;return a.volume===.5}catch(e){return false}}});window.ZotikRadio=R;$('mRadio').onclick=()=>{initAudio();R.open()}}
 $('mGfx').onclick=()=>{const k=Object.keys(PROFILES);GFX=k[(k.indexOf(GFX)+1)%k.length];saveProfile(GFX);$('mGfx').textContent='🖼️ Grafik: '+PROFILES[GFX].name;setQ(qLv);qBad=qGood=0};$('mGfx').textContent='🖼️ Grafik: '+PROFILES[GFX].name;
@@ -2037,7 +2076,7 @@ function travel(n){
   dismount();
   toggleMenu(false);
   /* Abstecher wie bei Kingdom Hearts: Auf dem Weg zum nächsten Kapitel liegt eine Märchenwelt */
-  if(!X.noDetour&&n<MW_FIRST&&curCh<MW_FIRST){const w=MWX().detourFor(curCh,n);if(w){const C2=CHP[n];say([['Zotik','Auf dem Weg nach '+C2.name+' leuchtet etwas zwischen den Sternen: '+w.em+' '+w.name+'. Ein Abstecher?']],null,[{t:w.em+' Abstecher: '+w.name,fn:()=>{X.noDetour=1;travel(w.n);X.noDetour=0}},{t:'🚀 Direkt nach '+C2.name,fn:()=>{MWX().decline(w);X.noDetour=1;travel(n);X.noDetour=0}}]);return}}
+  if(!X.noDetour&&n<MW_FIRST&&curCh<MW_FIRST){const w=MWX().detourFor(curCh,n);if(w){const C2=CHP[n];say(((MWX().BR[w.id]||{}).call||[]).concat([['Zotik','Auf dem Weg nach '+C2.name+' leuchtet etwas zwischen den Sternen: '+w.em+' '+w.name+'. Ein Abstecher?']]),null,[{t:w.em+' Abstecher: '+w.name,fn:()=>{X.noDetour=1;travel(w.n);X.noDetour=0}},{t:'🚀 Direkt nach '+C2.name,fn:()=>{MWX().decline(w);X.noDetour=1;travel(n);X.noDetour=0}}]);return}}
   /* Reiseart wie bei Lufia: fliegen (Nautilux), übers Weltmeer segeln oder zu Fuß wandern */
   if(!MP.on&&!X.jr&&!X.noFlight&&n<12&&curCh<12){const C3=n===1?{name:'Lunaris'}:CHP[n],go=m=>{const f=()=>{if(dlg.on)return setTimeout(f,200);X.jr=m;X.noDetour=1;travel(n);X.jr=0;X.noDetour=0};setTimeout(f,80)},o=[];if(S.fl.naut)o.push({t:'🚀 Mit der Nautilux fliegen',fn:()=>go('fly')},{t:'🔧 Werkstatt: Schiff aufrüsten',fn:()=>setTimeout(nautShop,80)});o.push({t:S.fl.naut?'🚤 Mit der Nautilux übers Weltmeer':'⛵ Übers Weltmeer segeln',fn:()=>go('sea')},{t:'🥾 Zu Fuß wandern (dauert länger)',fn:()=>go('walk')},{t:'✨ Sofort reisen',fn:()=>go('fade')});say([['Zotik','Wie reisen wir nach '+C3.name+'?']],null,o);return}
   if(!MP.on&&n!==12&&n!==13&&n!==14&&n!==15&&curCh!==13&&curCh!==12&&curCh!==14&&curCh!==15&&(S.fl.naut||X.jr==='sea'||X.jr==='walk')&&X.jr!=='fade'&&!X.noFlight){const jm=X.jr==='sea'||X.jr==='walk'?X.jr:null;const from=curCh,C=n===1?{name:'Lunaris'}:CHP[n],F0=from===1?{name:'Lunaris'}:CHP[from]||{name:'?'},th0=flyTheme(from),th1=flyTheme(n);$('fade').style.opacity=1;
@@ -2100,7 +2139,7 @@ const FLH=(()=>{const d=document.createElement('div');d.id='flt';d.hidden=true;d
   let o=null;const vec=[0,0];d.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;o=[e.clientX,e.clientY];d.setPointerCapture(e.pointerId)});d.addEventListener('pointermove',e=>{if(!o)return;vec[0]=Math.max(-1,Math.min(1,(e.clientX-o[0])/60));vec[1]=Math.max(-1,Math.min(1,-(e.clientY-o[1])/60))});
   const up=()=>{o=null;vec[0]=vec[1]=0};d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
   let popT=0;return{vec,st,pop(t){const p=$('flPop');p.textContent=t;p.style.opacity=1;clearTimeout(popT);popT=setTimeout(()=>{p.style.opacity=0},1800)},show(a,b,m){$('flFrom').textContent='von '+a;$('flTo').textContent=(m==='sea'?'⛵ ':m==='walk'?'🥾 ':'')+'Kurs: '+b;d.querySelector('.fh').textContent=m?'Lenken: Stick / WASD / Joystick · Kisten und Ringe sammeln, Hindernissen ausweichen':TOUCH?'Ziehen = lenken (oben = hoch) · 🔫 halten = Schnellfeuer, lange halten + loslassen = Riss-Strahl · Block-Wände zerschießen, Extras sammeln':'Lenken: Stick / WASD (oben = hoch) · '+KH('atk')+' / Leertaste halten = Schnellfeuer, lange halten + loslassen = Riss-Strahl · Block-Wände zerschießen, Extras einsammeln';fb.style.display=m?'none':'';ib.style.display=m?'none':'';$('flPw').textContent='';$('flCo').textContent='';d.hidden=false},update(o){$('flP').style.width=Math.round(o.prog*100)+'%';$('flHp').textContent=Math.round(o.hp);$('flGot').textContent=o.got;$('flPw').textContent=o.pw||'';$('flCo').textContent=o.combo>=2?'×'+o.combo:'';$('flCh').firstChild.style.width=Math.round((o.chg||0)*100)+'%'},hide(){d.hidden=true}}})();
-const FL=createFlight({renderer,makeShip:()=>{const sv=[naut.spin,naut.ex],g=makeNaut();naut.spin=sv[0];naut.ex=sv[1];return g},netz:(...a)=>TFX().netz(...a),makeIsle:n=>MINI.island(n),makeWalker:()=>{const f=makeFox();return{root:f.root,anim:(t,mv)=>animFox(f,t,mv,false)}},inputVec:()=>{const v=inputVec();return(v[0]||v[1])?v:FLH.vec},fireHeld:()=>FLH.st.fire||!!keys[INP.code('atk')]||!!keys.Space,invertY:()=>FLH.st.inv,sfx,hud:FLH});
+const FL=createFlight({renderer,animShip:(g,s,dt,t)=>NMD().animate(g,s,dt,t),makeShip:()=>{const sv=[naut.spin,naut.ex],g=makeNaut();naut.spin=sv[0];naut.ex=sv[1];return g},netz:(...a)=>TFX().netz(...a),makeIsle:n=>MINI.island(n),makeWalker:()=>{const f=makeFox();return{root:f.root,anim:(t,mv)=>animFox(f,t,mv,false)}},inputVec:()=>{const v=inputVec();return(v[0]||v[1])?v:FLH.vec},fireHeld:()=>FLH.st.fire||!!keys[INP.code('atk')]||!!keys.Space,invertY:()=>FLH.st.inv,sfx,hud:FLH});
 addEventListener('keydown',e=>{if(mode==='flight'&&(e.code==='Escape'||e.code==='Backspace')){e.preventDefault();FL.skip()}});
 const MINI=createMinis({T,M,mk,G,glow});
 const hx=c=>'#'+((c||0)>>>0).toString(16).padStart(6,'0');
@@ -2248,18 +2287,23 @@ const CWN={lyra:'Buch',nia:'Bogen',rovan:'Hammer',kael:'Dolch',mirael:'Schlüsse
 const cgName=(k,id)=>{const d=CG[k];return !d?'–':d.s==='w'?d.t+'-'+(CWN[id]||'Waffe'):d.n},cgInfo=k=>{const d=CG[k];if(!d)return'';return[d.atk&&'+'+d.atk+' Angriff',d.hp&&'+'+d.hp+' LP',d.def&&'−'+Math.round(d.def*100)+' % Schaden',d.crit&&'+'+Math.round(d.crit*100)+' % Kritisch',d.heal&&'+'+Math.round(d.heal*100)+' % Heilung',d.spd&&'+'+Math.round(d.spd*100)+' % Tempo'].filter(Boolean).join(' · ')};
 function cSt(id){S.cl=S.cl||{};S.cinv=S.cinv||{};if(!S.cl[id]){S.cl[id]={lv:Math.max(1,(S.lvl||1)-1),xp:0,g:{w:'g_w1',a:'g_a1',c:''}};S.cinv.g_w1=(S.cinv.g_w1||0)+1;S.cinv.g_a1=(S.cinv.g_a1||0)+1}return S.cl[id]}
 const cLv=id=>cSt(id).lv,cg=(id,k)=>{let v=0;const g=cSt(id).g;for(const sl in g){const d=CG[g[sl]];if(d&&d[k])v+=d[k]}return v};
-const cAtk=id=>((PARTY[id]||{atk:7}).atk*1.5+cLv(id)*1.25+cg(id,'atk')),cXpNeed=lv=>Math.round(40+lv*lv*12);
+const cAtk=id=>((PARTY[id]||{atk:7}).atk*1.5+cLv(id)*1.25+cg(id,'atk'))*(1+grpBon()),cXpNeed=lv=>Math.round(40+lv*lv*12);
 function cGain(n){for(const id of new Set([...(S.party||[]),...(S.res||[])])){if(!PARTY[id])continue;const c=cSt(id),act=CMP.some(a=>a.id===id);c.xp+=Math.round(n*(act?1:.5));let up=0;while(c.xp>=cXpNeed(c.lv)&&c.lv<(XT.LVCAP||99)){c.xp-=cXpNeed(c.lv);c.lv++;up++}
   if(up){const a=CMP.find(q=>q.id===id);if(a){a.hp=cmax(id);FXH.pillar(a.x,hgt(a.x,a.z),a.z,PARTY[id].col,1,5,1.2)}toast('⬆️ '+PARTY[id].n+' erreicht Stufe '+c.lv)}}}
 function cgGive(k,quiet){if(!CG[k])return;S.cinv=S.cinv||{};S.cinv[k]=(S.cinv[k]||0)+1;if(!quiet){toast('🎁 Gefährten-Ausrüstung: '+(CG[k].s==='w'?CG[k].t+'-Waffe':CG[k].n));sfx('level')}}
 const cgFree=k=>{let used=0;for(const id in (S.cl||{}))for(const sl in S.cl[id].g)if(S.cl[id].g[sl]===k)used++;return ((S.cinv||{})[k]||0)-used};
 function cgDrop(n){const t=Math.max(1,Math.min(10,n)),L=Object.keys(CG).filter(k=>CG[k].tier<=t&&CG[k].tier>=t-4);return L.length?L[Math.random()*L.length|0]:'g_w1'}
 function partyHTML(){const ids=[...new Set([...(S.party||[]),...(S.res||[])])].filter(id=>PARTY[id]);if(!ids.length)return'<p style="color:var(--dim)">Noch niemand in der Gruppe.</p>';
-  let h='<p style="color:var(--dim);font-size:13px">Jeder Gefährte sammelt eigene Erfahrung (im Camp zur Hälfte) und trägt eigene Ausrüstung. Neue Teile findest du in Truhen und nach Kämpfen.</p>';
+  let h='<div class="eqtb"><button class="cpb" id="cgAuto">✨ Gruppe automatisch ausrüsten</button></div><p style="color:var(--dim);font-size:13px">Jeder Gefährte sammelt eigene Erfahrung (im Camp zur Hälfte) und trägt eigene Ausrüstung. Neue Teile findest du in Truhen und nach Kämpfen.</p>';
   for(const id of ids){const c=cSt(id),p=PARTY[id],a=CMP.find(q=>q.id===id),res=!a;h+=`<h3 style="color:${p.css}">${p.em} ${p.n} · Stufe ${c.lv}${res?' <small style="color:var(--dim)">(Camp)</small>':''}</h3><div class="row"><span>Erfahrung</span><span>${c.xp} / ${cXpNeed(c.lv)}</span></div><div class="row"><span>Leben · Angriff</span><span>${a?Math.ceil(a.hp)+' / ':''}${cmax(id)} · ${Math.round(cAtk(id))}</span></div>`;
     for(const sl of ['w','a','c']){const k=c.g[sl];h+=`<div class="row"><span>${SLOTN[sl]}: <b>${k?cgName(k,id):'–'}</b><br><small style="color:var(--dim)">${cgInfo(k)}</small></span><span><button class="cpb" data-cg="${id}:${sl}">Wechseln</button></span></div>`}}
   return h}
-function partyBind(c){c.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{const [id,sl]=b.dataset.cg.split(':'),g=cSt(id).g,L=['',...Object.keys(CG).filter(k=>CG[k].s===sl&&(cgFree(k)>0||g[sl]===k))],i=L.indexOf(g[sl]||'');g[sl]=L[(i+1)%L.length];const a=CMP.find(q=>q.id===id);if(a)a.hp=Math.min(a.hp,cmax(id));sfx('ui');saveGame(true);renderMenu('party')})}
+const CROLE={lyra:'h',mirael:'h',mira:'h',rovan:'t',toren:'t'};
+function cgScore(id,k){const d=CG[k],r=CROLE[id]||'d';return r==='h'?(d.hp||0)/10+(d.heal||0)*40+(d.def||0)*60+(d.atk||0)*.4:r==='t'?(d.hp||0)/8+(d.def||0)*120+(d.atk||0)*.6:(d.atk||0)*2+(d.crit||0)*80+(d.spd||0)*60+(d.hp||0)/20}
+function cgAuto(){const ids=[...new Set([...(S.party||[]),...(S.res||[])])].filter(id=>PARTY[id]);for(const id of ids){const g=cSt(id).g;g.w=g.a=g.c=''}
+  for(const sl of ['w','a','c'])for(const id of ids){const g=cSt(id).g;let b='',bs=-1;for(const k in CG)if(CG[k].s===sl&&cgFree(k)>0){const sc=cgScore(id,k);if(sc>bs){bs=sc;b=k}}g[sl]=b;const a=CMP.find(q=>q.id===id);if(a)a.hp=Math.min(a.hp,cmax(id))}
+  sfx('level');toast('✨ Gruppe ausgerüstet: Heiler auf Leben/Heilung, Tanks auf Abwehr, Kämpfer auf Angriff');saveGame(true)}
+function partyBind(c){const ga=c.querySelector('#cgAuto');if(ga)ga.onclick=()=>{cgAuto();renderMenu('party')};c.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{const [id,sl]=b.dataset.cg.split(':'),g=cSt(id).g,L=['',...Object.keys(CG).filter(k=>CG[k].s===sl&&(cgFree(k)>0||g[sl]===k))],i=L.indexOf(g[sl]||'');g[sl]=L[(i+1)%L.length];const a=CMP.find(q=>q.id===id);if(a)a.hp=Math.min(a.hp,cmax(id));sfx('ui');saveGame(true);renderMenu('party')})}
 const CSK={lyra:{n:'Heilwelle',em:'💚',cd:18,d:'heilt alle, belebt K.O.-Gefährten'},nia:{n:'Zielschuss',em:'🎯',cd:9,d:'starker Schuss aufs Ziel'},rovan:{n:'Provokation',em:'📣',cd:15,d:'Gegner greifen Rovan an'},
   kael:{n:'Rissdolche',em:'🗡️',cd:9,ty:'shot',d:'schneller Treffer aufs Ziel'},mirael:{n:'Kühlnebel',em:'💧',cd:20,ty:'heal',d:'heilt die Gruppe'},toren:{n:'Glutschlag',em:'🔥',cd:15,ty:'taunt',d:'zieht Gegner auf Toren'},
   eryn:{n:'Erinnerungspfeil',em:'📜',cd:10,ty:'shot',d:'starker Treffer aufs Ziel'},aera:{n:'Sternenlanze',em:'🌟',cd:10,ty:'shot',d:'Lanzenstoß aufs Ziel'},
@@ -2283,7 +2327,7 @@ function updEnemyC(e,dt){let a=null;
   if(!a||pl.dead){updEnemy(e,dt);return}
   const sx=pl.x,sz=pl.z;pl.x=a.x;pl.z=a.z;CTGT=a;try{updEnemy(e,dt)}finally{pl.x=sx;pl.z=sz;CTGT=null}}
 function syncParty(){for(const a of CMP.splice(0)){scene.remove(a.P.root);KEEPX.delete(a.P.root)}for(const id of S.party)addCmp(id);rebuildMates()}
-function rebuildMates(){const m=document.getElementById('mates');m.querySelectorAll('.pm').forEach(e=>e.remove());for(const id of S.party){const d=PARTY[id],i=document.createElement('i');i.className='pm';i.dataset.id=id;i.title=d.n+(CSK[id]?' – '+CSK[id].n+' (antippen)':'');i.textContent=d.em;i.style.borderColor=d.css;const b=document.createElement('b');b.className='hpb';i.appendChild(b);let tm=0,lp=0;i.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();lp=0;clearTimeout(tm);tm=setTimeout(()=>{lp=1;cmpSkill(id)},450)});i.addEventListener('pointerup',ev=>{ev.preventDefault();ev.stopPropagation();clearTimeout(tm);if(!lp)setLead(S.lead===id?null:id)});i.addEventListener('pointerleave',()=>clearTimeout(tm));i.classList.toggle('lead',S.lead===id);m.appendChild(i)}}
+function rebuildMates(){const m=document.getElementById('mates');m.querySelectorAll('.pm').forEach(e=>e.remove());for(const id of S.party){const d=PARTY[id],i=document.createElement('i');i.className='pm';i.dataset.id=id;i.title=d.n+(CSK[id]?' – '+CSK[id].n+' (antippen)':'');i.style.borderColor=d.css;if(FACE[id])i.style.backgroundImage='url('+FACE[id]+')';else{i.textContent=d.em;i.style.backgroundImage='radial-gradient(circle at 50% 35%,'+d.css+'aa,#14203f 78%)'}const b=document.createElement('b');b.className='hpb';i.appendChild(b);let tm=0,lp=0;i.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();lp=0;clearTimeout(tm);tm=setTimeout(()=>{lp=1;cmpSkill(id)},450)});i.addEventListener('pointerup',ev=>{ev.preventDefault();ev.stopPropagation();clearTimeout(tm);if(!lp)setLead(S.lead===id?null:id)});i.addEventListener('pointerleave',()=>clearTimeout(tm));i.classList.toggle('lead',S.lead===id);m.appendChild(i)}}
 {const f=document.getElementById('face');if(f)f.addEventListener('pointerup',()=>{if(S.lead)setLead(null)})}
 function partyLeave(id,silent){const i=S.party.indexOf(id);if(i<0)return;S.party.splice(i,1);const a=CMP.find(c=>c.id===id);if(a){scene.remove(a.P.root);KEEPX.delete(a.P.root);CMP.splice(CMP.indexOf(a),1)}rebuildMates();if(!silent)toast('👋 '+PARTY[id].n+' verlässt die Gruppe');saveGame(true)}
 const kept=()=>S.party.filter(id=>PERM.includes(id)||S.fl['gk_'+id]);
@@ -2433,7 +2477,7 @@ function cycleNaut(){if(mode!=='play'||menuOpen||dlg.on||!S.fl.naut)return;let k
   if(naut.f===1||naut.f===2)landSafe();nForm(k,true);if(!naut.on)mount()}
 function landSafe(){if(!blocked(pl.x,pl.z)&&!poolB(pl.x,pl.z))return;for(let r=2;r<90;r+=2)for(let a=0;a<16;a++){const x=pl.x+Math.cos(a*.3927)*r,z=pl.z+Math.sin(a*.3927)*r;if(!blocked(x,z)&&!poolB(x,z)){pl.x=x;pl.z=z;pl.y=hgt(x,z);return}}pl.x=0;pl.z=WLD?9:8}
 function mount(){if(naut.on||!S.fl.naut||dlg.on||pl.dead||inH)return;if(pl.z>300||(WLD&&WLD.cave))return toast('Hier drin passt die Nautilux nicht hinein');naut.on=true;if(!naut.g)naut.g=makeNaut();if(!NF[naut.f].ok())naut.f=0;nForm(naut.f,false);naut.g.visible=true;fox.root.visible=false;sfx('quest');toast(INP.mode()==='touch'?`${NF[naut.f].em} Nautilux (${NF[naut.f].n}): ✋ halten = Form`:`${NF[naut.f].em} Nautilux (${NF[naut.f].n}): ${KH('naut')} aussteigen`+(NF.filter(f=>f.ok()).length>1?` · ${KH('block')} Form wechseln`:'')+(S.fl.naut2?` · ${KH('dodge')} Turbo`:''))}
-function dismount(){if(!naut.on)return;if(naut.foam)naut.foam.visible=false;naut.ns=null;if(nAir()||nSub()||NZ().lakeAt(pl.x,pl.z)||owLake(pl.x,pl.z))landSafe();naut.on=false;naut.alt=naut.dep=null;if(naut.g)naut.g.visible=false;fox.root.visible=!S.lead;naut.lift=0}
+function dismount(){if(!naut.on)return;if(naut.uv)naut.uv.style.opacity=0;if(naut.foam)naut.foam.visible=false;naut.ns=null;if(nAir()||nSub()||NZ().lakeAt(pl.x,pl.z)||owLake(pl.x,pl.z))landSafe();naut.on=false;naut.alt=naut.dep=null;if(naut.g)naut.g.visible=false;fox.root.visible=!S.lead;naut.lift=0}
 function toggleNaut(){if(mode!=='play'||menuOpen)return;if(!S.fl.naut)return toast('Du hast noch keine Nautilux (Professorium, nach Kapitel 1)');if(naut.on&&nAir()&&blocked(pl.x,pl.z))return toast('Hier kannst du nicht landen: zu steil');naut.on?dismount():mount()}
 function updNaut(dt){
   if(S.fl.naut&&!S.fl.naut2&&chDone(4))S.fl.naut2=1;
@@ -2448,6 +2492,7 @@ function updNaut(dt){
   /* Übergänge: Gischt beim Eintauchen und Auftauchen, Tauchblasen, Kielwasser, Schaumring, Dampfspur in der Luft */
   if(under!==ns.sub){ns.sub=under;if(LKn){emit(pl.x,wl+.2,pl.z,0xeaf8ff,26,5,.7,.5,6,3);sfx('dodge');toast(under?'🌊 Abgetaucht':'☀️ Aufgetaucht')}}
   if(onWater!==ns.wat){ns.wat=onWater;if(onWater&&LKn)emit(pl.x,wl+.2,pl.z,0xeaf8ff,14,3.5,.6,.45,5,2)}
+  {const uv=naut.uv||(naut.uv=(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(40,140,200,.2),rgba(10,50,100,.5));opacity:0;transition:opacity .5s;z-index:3';document.body.appendChild(d);return d})());uv.style.opacity=under&&LKn===OWLK?1:0}
   const fm=naut.foam||(naut.foam=N.makeFoam());fm.visible=onWater&&!!LKn;if(fm.visible){fm.position.set(pl.x,wl+.07,pl.z);const fs=1.8+Math.min(1.4,sp*.05)+Math.sin(time*4)*.12;fm.scale.set(fs,fs,1);fm.material.opacity=.28+Math.min(.3,sp*.02)}else fm.material.opacity=0;
   if(onWater&&sp>2.5&&(ns.fy-=dt)<=0){ns.fy=.045;const bx=-Math.sin(pl.face),bz=-Math.cos(pl.face);emit(pl.x+bx*2.2,wl+.12,pl.z+bz*2.2,0xeaf6ff,2,1.6,.7,.5,0);if(sp>8)emit(pl.x+Math.cos(pl.face)*1.1,wl+.15,pl.z-Math.sin(pl.face)*1.1,0xffffff,1,2,.5,.35,0)}
   if(under&&(ns.fy-=dt)<=0){ns.fy=.07;emit(pl.x+(Math.random()-.5)*2,pl.y+.4,pl.z+(Math.random()-.5)*2,0xbfe9ff,1,1.2,.9,.32,-2)}
@@ -2483,18 +2528,22 @@ function extraHTML(){let h='';if(S.trk.length){h+='<h3>Andenken</h3>';for(const 
   if(S.ng)h+=`<div class="row"><span>♻️ Neues Spiel+</span><span>Stufe ${S.ng}</span></div>`;return h}
 /* ---- Halle der 100 ---- */
 const HALL={x:0,z:0,n:0,run:null};
-function hallAbort(){for(const e of E)if(e.hall&&!e.dead){e.dead=true;e.m.root.visible=false;e.tel.visible=false}HALL.run=null;if(MP.role==='host')mpSend({t:'ha'})}
+const HALLE=createHalle({T,mk,M,G,glow,addCol,scene});
+let hallHud=null;
+function hudHall(){if(!hallHud){hallHud=document.createElement('div');hallHud.style.cssText='position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:30;min-width:210px;padding:7px 14px;border-radius:12px;background:rgba(14,18,44,.72);border:1px solid #ffd45a88;color:#fff;font:600 13px system-ui;text-align:center;pointer-events:none;backdrop-filter:blur(4px)';document.body.appendChild(hallHud)}
+  const r=HALL.run;if(!r){hallHud.style.display='none';return}hallHud.style.display='block';hallHud.innerHTML=`🏛️ Prüfung ${r.t}${r.t%10===0?' · Boss':''}<div style="height:5px;border-radius:3px;background:#10183a;margin-top:5px;overflow:hidden"><i style="display:block;height:100%;width:${Math.round((r.n-r.left)/r.n*100)}%;background:linear-gradient(90deg,#ffd45a,#ff9d4a)"></i></div><small>Gegner ${r.left} von ${r.n}</small>`}
+function hallAbort(){for(const e of E)if(e.hall&&!e.dead){e.dead=true;e.m.root.visible=false;e.tel.visible=false}HALL.run=null;HALLE.active=0;hudHall();if(MP.role==='host')mpSend({t:'ha'})}
 function openHall(){const act=E.some(e=>e.hall&&!e.dead);if(!act)HALL.run=null;
   openPanel('🏛️ Halle der 100',()=>`Prüfung ${Math.min(S.hall+1,100)} von 100 · Rang ${Math.min(Math.floor(S.hall/10)+1,10)} · Jede zehnte Prüfung ist ein Bosskampf.`,W=>{
-    const bar=document.createElement('div');bar.style.cssText='height:12px;border-radius:6px;background:#10183a;margin:8px 0;overflow:hidden';bar.innerHTML=`<i style="display:block;height:100%;width:${S.hall}%;background:linear-gradient(90deg,#ffd45a,#ff9d4a)"></i>`;W.appendChild(bar);
+    const bar=document.createElement('div');bar.style.cssText='display:flex;gap:4px;margin:8px 0';for(let k=0;k<10;k++){const d=Math.max(0,Math.min(10,S.hall-k*10));bar.innerHTML+=`<div title="Rang ${k+1}" style="flex:1;text-align:center;font:600 11px system-ui;border-radius:6px;padding:3px 0;background:${d>=10?'linear-gradient(#ffd45a,#ff9d4a)':'#10183a'};color:${d>=10?'#2a1a00':'#8890b8'}"><div>${k+1}</div><div style="height:3px;margin:2px 4px 0;border-radius:2px;background:#0008;overflow:hidden"><i style="display:block;height:100%;width:${d*10}%;background:#ffd45a"></i></div></div>`}W.appendChild(bar);
     if(S.hall>=100)pRow(W,'🏆 Halle gemeistert. Der letzte Splitter gehört dir.');
     else pRow(W,`Nächste Prüfung: ${S.hall+1}${(S.hall+1)%10===0?' (Boss)':''}<br><small>Belohnung: ${30+(S.hall+1)*8} Splitter</small>`,pBtn(HALL.run?'läuft ...':'Antreten',()=>hallStart(),!!HALL.run));
     pRow(W,'Rang-Belohnungen: 500 Splitter × Rang und 3 Tränke nach jedem Rang.')})}
 function hallStart(){if(MP.role==='guest'){toast('Nur der Gastgeber startet die Prüfung.');return}if(HALL.run||!WLD||WLD.n!==11)return;const t=S.hall+1;closePuzzle();const boss=t%10===0,cnt=boss?4:Math.min(15,3+Math.floor((t-1)/8)),mult=1+.06*(t-1);let left=0;
   for(let i=0;i<cnt;i++){const k=boss&&i===0?'m11':(i%2?'b11':'a11');let x,z,tr=0;do{const a=Math.random()*6.283,r=9+Math.random()*3;x=HALL.x+Math.cos(a)*r;z=HALL.z+Math.sin(a)*r}while(blocked(x,z)&&tr++<20);
-    const e=spawnEnemy(k,x,z);e.hall=1;e.summoned=true;e.st='chase';e.hp=e.max=Math.round(e.max*mult*(boss&&i===0?1.8:1));left++}
-  HALL.run={t,left};banner(`Prüfung ${t}`,boss?'Boss-Prüfung':`Rang ${Math.floor((t-1)/10)+1}`);sfx('roar')}
-function hallKill(e){const r=HALL.run;if(!r)return;r.left--;if(r.left>0)return;const t=r.t;HALL.run=null;S.hall=t;const g=30+t*8;S.shards+=g;gainXp(40+t*6);sfx('level');toast(`✔ Prüfung ${t} bestanden · 💎 +${g}`);
+    const e=spawnEnemy(k,x,z);e.hall=1;e.summoned=true;e.st='chase';HALLE.spawn(x,z);e.hp=e.max=Math.round(e.max*mult*(boss&&i===0?1.8:1));left++}
+  HALL.run={t,left,n:left};HALLE.active=1;HALLE.pulse(0);hudHall();banner(`Prüfung ${t}`,boss?'Boss-Prüfung':`Rang ${Math.floor((t-1)/10)+1}`);sfx('roar')}
+function hallKill(e){const r=HALL.run;if(!r)return;r.left--;hudHall();if(r.left>0)return;const t=r.t;HALL.run=null;S.hall=t;HALLE.active=0;HALLE.lit(t);HALLE.pulse(1);hudHall();const g=30+t*8;S.shards+=g;gainXp(40+t*6);sfx('level');toast(`✔ Prüfung ${t} bestanden · 💎 +${g}`);
   if(t%10===0){const rk=t/10;S.shards+=500*rk;S.potions+=3;banner(`Rang ${rk} bestanden`,`+${500*rk} Splitter · 3 Tränke`)}
   if(t===100){S.fl.hall100=1;S.shards+=5000;banner('Halle der 100 gemeistert','Der letzte Splitter gehört dir (+5000)')}saveGame(true)}
 /* ---- Neues Spiel+ ---- */
@@ -2668,7 +2717,7 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
     gc.add(mk(G.cyl,M(0x8d93b0,{r:.6}),0,.3,0,3.2,.6,3.2));gc.add(mk(G.cyl,M(gl0,{e:gl0,ei:.9,r:.2,t:.8}),0,.6,0,2.8,.06,2.8,false));gc.add(mk(G.cyl,M(0x9aa0be),0,1.1,0,.45,1.2,.45));
     const cr=mk(G.oct,M(gl0,{e:gl0,ei:1.8,r:.2}),0,2.5,0,.42,.8,.42);gc.add(cr);gc.add(glow(gl0,7,0,2.5,0,.8));const L=new T.PointLight(gl0,1.2,26,1.5);L.position.set(0,3,0);gc.add(L);if(KB){cr.visible=true;KB.fit(gc,'brunnen',{hide:gc.children.filter(m=>m.isMesh)});gc.children[4].scale.multiplyScalar(.5);gc.children[4].material.opacity=.35;KB.platz(scene,0,0,2.9,10.5,KPL[n]&&TX.tri(...KPL[n]))}scene.add(gc);addCol(0,0,2.8);
     animObjs.push({fn(t){cr.rotation.y=t*.8;cr.position.y=2.5+Math.sin(t*1.6)*.12}})}
-  const hb=C.hub,hh2=[[-13,9,7,6,3.6,.35,{chest:{id:n+'h1',reward:{shards:15+n*5}}}],[15,10,8,6,3.8,-.3,{kind:'potions'}],[-17,-10,7,6,3.6,.5,{kind:'magic',chest:{id:n+'h2',reward:{potions:1,shards:10+n*4}}}],[18,-10,8,7,3.8,-.45,{chimney:1,kind:'smith'}],[-16,28,9,6,3.8,.35,{kind:'tavern',chest:{id:n+'h3',reward:{shards:25+n*6}}}]];
+  const hb=C.hub,hh2=[[-13,9,7,6,3.6,.35,{chest:{id:n+'h1',reward:{shards:15+n*5}}}],[15,10,8,6,3.8,-.3,{kind:'potions',grow:1}],[-17,-10,7,6,3.6,.5,{kind:'magic',grow:1,chest:{id:n+'h2',reward:{potions:1,shards:10+n*4}}}],[18,-10,8,7,3.8,-.45,{chimney:1,kind:'smith',grow:1}],[-16,28,9,6,3.8,.35,{kind:'tavern',grow:1,chest:{id:n+'h3',reward:{shards:25+n*6}}}]];
   hh2.forEach((q,i)=>{const t=tl?tl[i]:[q[0]*mir,q[1],q[5]*mir];house(t[0],t[1],q[2],q[3],q[4],hb[i%2],hb[2+(i>>1)%2],t[2],q[6])});
   {const t=tl?tl[5]:[17*mir,30,-.4*mir];house(t[0],t[1],8,13,5.2,0xe8e2d8,hb[2],t[2],{kind:'church'})}if(n===3)house(-30*mir,0,14,11,4.4,0x4a2a6a,0x2a1a4a,.5*mir,{kind:'casino'});TOWN.flush(n);
   for(const [x,z] of [[-5,10],[5,10],[-6,-5],[6,-6],[-4,-30],[4,-33],[-6,-70]])lantern(x+pathx(z)*(z<-20?1:0),z);
@@ -2822,11 +2871,8 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
   }
   if(n===11){
     const hx=pathx(-30)+(pathx(-30)>0?-17:17),hz=-30,hy=h(hx,hz),g=new T.Group();g.position.set(hx,hy,hz);HALL.x=hx;HALL.z=hz;
-    g.add(mk(G.cyl,M(0x5a3a7a,{r:.6}),0,.35,0,6.5,.7,6.5));const rg=mk(G.tor,M(0xffe890,{e:0xffd060,ei:1.4}),0,.8,0,6.4,6.4,.18,false);rg.rotation.x=Math.PI/2;g.add(rg);
-    for(let k=0;k<4;k++){const a=k*1.57+.78;g.add(mk(G.cyl0,M(0x8e93ae),Math.cos(a)*5.6,2.2,Math.sin(a)*5.6,.45,4,.45));g.add(mk(G.oct,M(0xffe890,{e:0xffc040,ei:1.8}),Math.cos(a)*5.6,4.6,Math.sin(a)*5.6,.45,.7,.45,false))}
-    g.add(mk(G.cyl0,M(0x8e93ae),0,1.5,0,.8,2,.8));const hb=mk(G.oct,M(0xffe890,{e:0xffc040,ei:1.6}),0,3.2,0,.6,.9,.6,false);g.add(hb);g.add(glow(0xffd060,7,0,3.2,0,.6));scene.add(g);addCol(hx,hz,.9);
-    animObjs.push({fn(t){hb.rotation.y=t;hb.position.y=3.2+Math.sin(t*2)*.15}});
-    INT.push({x:hx,z:hz,name:'Halle der 100',pr:'Prüfungen',rad:5,vis:()=>true,talk(){openHall()}});
+    HALLE.build(hx,hz,hy,[pathx(-30)-hx,0-0]);HALLE.lit(S.hall);animObjs.push({fn(t,dt){HALLE.tick(t,dt||.016)}});
+    INT.push({x:hx,z:hz,name:'Halle der 100',pr:'Prüfungen',rad:5.5,vis:()=>true,talk(){openHall()}});
     HALL.n=n;
     const ex=[['Sela',V(0x4aa86a,0x2a5a3a,0x8a5a2a,{sc:.95}),9,-4,-1.2],['Nerea',V(0x3a8ac8,0x1a3a7a,0xe8f0ff,{sc:.95}),-9,-3,1.2],['Professorium',null,0,-11,3.14]];
     for(const q of ex){const P=q[1]?folkNpc(q[0],q[1]):kkCast('prof');addNpc(q[0].toLowerCase(),q[0],q[2]*mir,q[3],P,()=>sqTalk(q[0],false),q[4],()=>sqMark(q[0]))}
@@ -2966,7 +3012,7 @@ $('bMini').onclick=()=>{initAudio();window.ZotikMinigames&&window.ZotikMinigames
 const BUNT_URL=new URL('../bunte-insel/?from=zotik',location.href).href;
 function toBunt(){try{saveGame(true)}catch(e){}location.href=BUNT_URL} /* nur aus dem laufenden Spiel (Menü, Tor): speichert vorher */
 $('bBunt').onclick=()=>{location.href=BUNT_URL}; /* Titel-Menü: kein Spielstand aktiv → nichts speichern (sonst würde Platz 1 überschrieben) */
-$('mBunt').onclick=toBunt;{const mb=$('mMore'),bx=$('mbox');if(mb)mb.onclick=()=>{const o=bx.classList.toggle('more');mb.setAttribute('aria-expanded',o);mb.textContent=o?'⚙️ Weniger':'⚙️ Optionen'}}
+$('mBunt').onclick=toBunt;{const mb=$('mMore'),bx=$('mbox');if(mb){mb.textContent='⚙️ Optionen';mb.onclick=()=>{sfx('ui');renderMenu('opts')}}}
 /* Ankunft aus der Bunten Insel (?from=bunteinsel): in Lunaris am grünen Tor absetzen, sonst nur begrüßen */
 let FROM_BUNT=/[?&]from=bunteinsel\b/.test(location.search);if(FROM_BUNT){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
 $('thClose').onclick=()=>{$('thelp').hidden=true;tStage='menu'};
@@ -3318,12 +3364,28 @@ const GEAR={
  c_amul:{n:'Fuchsamulett',s:'c',crit:.06,ip:{n:'Zweiter Atem',c:140,f:'fullheal'},p:300,tier:2},
  c_glocke:{n:'Kapselglocke',s:'c',felli:1.5,ip:{n:'Felli-Ruf',c:60,f:'fellicall'},tier:4},
  c_glueck:{n:'Glücksring',s:'c',luck:1,ip:{n:'Splitterregen',c:100,f:'shardrain'},tier:8},
- c_ur:{n:'Uralter Ring',s:'c',crit:.1,mp:60,ip:{n:'Rissecho',c:120,f:'riftecho'},rare:1}};
+ c_ur:{n:'Uralter Ring',s:'c',crit:.1,mp:60,ip:{n:'Rissecho',c:120,f:'riftecho'},rare:1},
+ /* Kopf (k) und Hände (h) ohne IP-Technik, dafür günstiger; zweiter Schmuckplatz (d) nimmt Schmuck-Teile */
+ k_kappe:{n:'Wanderkappe',s:'k',def:3,hp:10,p:80,tier:1},k_rinde:{n:'Rindenhelm',s:'k',def:6,hp:25,p:220,tier:2},k_koralle:{n:'Korallenreif',s:'k',def:9,hp:40,mp:15,p:600,tier:5},
+ k_frost:{n:'Frosthelm',s:'k',def:12,hp:70,p:1000,tier:7},k_stern:{n:'Sternendiadem',s:'k',def:15,hp:90,mp:25,crit:.02,p:2100,tier:10},k_ur:{n:'Urkrone',s:'k',def:19,hp:120,crit:.03,rare:1},
+ h_leder:{n:'Lederhandschuhe',s:'h',atk:2,p:90,tier:1},h_dorn:{n:'Dornenhandschuhe',s:'h',atk:4,crit:.02,p:380,tier:3},h_glut:{n:'Glutfäustlinge',s:'h',atk:7,hp:20,p:900,tier:6},
+ h_stern:{n:'Sternenhandschuhe',s:'h',atk:10,mp:15,crit:.03,p:1700,tier:9},h_ur:{n:'Uralte Handschuhe',s:'h',atk:13,crit:.05,rare:1}};
 const kernN=()=>{let k=0;for(let i=2;i<=8;i++)if(S.fl&&S.fl['rb'+i])k++;return k};
-const SLOTN={w:'Waffe',a:'Rüstung',c:'Schmuck'},IPMAX=200;
+const SLOTN={w:'Waffe',a:'Rüstung',c:'Schmuck',d:'Schmuck 2',k:'Kopf',h:'Hände'},IPMAX=200,SLOTS=['w','k','a','h','c','d'],sType=k=>k==='d'?'c':k;
 const gearSet=()=>inCave()?S.cave.run.gear:(S.gear||{});
 const invSet=()=>inCave()?S.cave.run.inv:(S.inv||{});
-function gsum(k){const g=gearSet();let v=0;for(const s of ['w','a','c']){const d=GEAR[g[s]];if(d&&d[k])v+=k==='atk'||k==='def'||k==='hp'?Math.round(d[k]*(1+.15*((!inCave()&&S.up&&S.up[g[s]])||0))):d[k]}return v}
+/* Set-Boni: passende Teile ergänzen sich (2 Teile / 3 Teile), ein volles Set stärkt zusätzlich die Gefährten */
+const SETS={mond:{n:'Mondpfad',em:'🌙',p:['w_mond','a_wander','c_mond'],b2:{hp:30},b3:{atk:4,mp:20,hp:30}},
+ wald:{n:'Waldläufer',em:'🌿',p:['w_dorn','a_rinde','c_amul'],b2:{def:3},b3:{atk:6,crit:.05,def:3}},
+ gezeit:{n:'Gezeitenflamme',em:'🔥',p:['w_glut','a_koralle','a_frost','c_glocke'],b2:{hp:60},b3:{atk:8,mp:30,hp:60}},
+ stern:{n:'Sternenhimmel',em:'⭐',p:['w_stern','a_stern','c_glueck'],b2:{mp:40},b3:{atk:12,crit:.06,mp:40}},
+ ur:{n:'Urzeit',em:'🗿',p:['w_ur','w_maer','a_ur','c_ur'],b2:{atk:6,hp:60},b3:{atk:14,def:6,crit:.08,hp:60}}};
+const SETSL={w:'Waffe',a:'Rüstung',c:'Schmuck'};
+function setCnt(g,sk){let n=0;for(const s of ['w','a','c'])if(SETS[sk].p.includes(g[s]))n++;return n}
+function setBon(g,k){g=g||gearSet();let v=0;for(const sk in SETS){const n=setCnt(g,sk),d=SETS[sk];if(n>=3)v+=d.b3[k]||0;else if(n>=2)v+=d.b2[k]||0}return v}
+const setFull=()=>{const g=gearSet();let n=0;for(const sk in SETS)if(setCnt(g,sk)>=3)n++;return n};
+const grpBon=()=>.05*setFull();
+function gsum(k){const g=gearSet();let v=0;for(const s of SLOTS){const d=GEAR[g[s]];if(d&&d[k])v+=k==='atk'||k==='def'||k==='hp'?Math.round(d[k]*(1+.15*((!inCave()&&S.up&&S.up[g[s]])||0))):d[k]}return v+setBon(g,k)}
 const upTag=id=>!inCave()&&S.up&&S.up[id]?' <b style="color:var(--gold)">+'+S.up[id]+'</b>':'';   /* Verstärkung aus der Schmiede */
 const magV=()=>(1+.1*(S.mag||0))*(1+.06*skR('arc'));   /* Zauberkunde aus dem Magieladen */
 /* ---- Fähigkeitenbaum: je Stufe ein Punkt, Rang r kostet r Punkte, jederzeit kostenlos neu verteilbar (in der Echogrotte ruht er) ---- */
@@ -3336,8 +3398,20 @@ function skHTML(){const f=skFree();let h=`<h3>🌟 Fähigkeitenbaum</h3><div cla
 function skBind(c){c.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;S.sk=S.sk||{};const r=S.sk[k]||0;if(r>=5||skFree()<r+1)return;S.sk[k]=r+1;sfx('level');toast(`${SKT[k][0]} ${SKT[k][1]} Rang ${r+1}`);saveGame(true);renderMenu('skills')});
   c.querySelectorAll('[data-skr]').forEach(b=>b.onclick=()=>{S.sk={};S.hp=Math.min(S.hp,maxHp());S.mp=Math.min(S.mp,maxMp());sfx('ui');toast('🌟 Alle Punkte sind wieder frei');saveGame(true);renderMenu('skills')})}
 function usePhoenix(){if(pl.dead||dlg.on)return;if(!(S.items.phoenix>0)){toast('Kein Phönix-Trank');return}const ko=CMP.filter(a=>a.ko);if(!ko.length){toast('Kein Gefährte ist gefallen');return}S.items.phoenix--;for(const a of ko)cmpRevive(a,.6);sfx('heal');toast('🔥 Phönix-Trank: deine Gefährten sind zurück');X.deck.dirty=true}
-function giveGear(id,quiet){const d=GEAR[id];if(!d)return;const I=invSet();I[id]=(I[id]||0)+1;const g=gearSet();if(!g[d.s])g[d.s]=id;X.deck.dirty=true;if(!quiet){toast(`🛡️ ${d.n} erhalten (${SLOTN[d.s]})`);sfx('level')}}
-function equip(id){const d=GEAR[id],I=invSet();if(!d||!I[id])return;gearSet()[d.s]=id;S.hp=Math.min(S.hp,maxHp());S.mp=Math.min(S.mp,maxMp());sfx('ui');X.deck.dirty=true}
+function giveGear(id,quiet){const d=GEAR[id];if(!d)return;const I=invSet();I[id]=(I[id]||0)+1;const g=gearSet();if(!g[d.s])g[d.s]=id;else if(d.s==='c'&&!g.d&&g.c!==id)g.d=id;else if(S.autoEq&&!inCave())autoEquip(S.autoEq,true);X.deck.dirty=true;if(!quiet){toast(`🛡️ ${d.n} erhalten (${SLOTN[d.s]})`);sfx('level')}}
+function equip(id,slot){const d=GEAR[id],I=invSet();if(!d||!I[id])return;const g=gearSet();let sl=slot&&sType(slot)===d.s?slot:d.s;if(sl==='c'&&!slot&&g.c&&g.c!==id&&!g.d&&I[id]>0&&false)sl='d';if(sl==='d'&&g.c===id&&I[id]<2)g.c='';if(sl==='c'&&g.d===id&&I[id]<2)g.d='';g[sl]=id;S.hp=Math.min(S.hp,maxHp());S.mp=Math.min(S.mp,maxMp());sfx('ui');X.deck.dirty=true}
+/* Automatisch ausrüsten: probiert alle Kombinationen aus dem Besitz durch (inkl. Set-Boni) und nimmt die beste nach Ziel */
+const AEM={best:['⚖️','Beste Werte'],atk:['⚔️','Angriff'],def:['🛡️','Abwehr'],mp:['🔷','Magie']};
+function aeScore(g,m){const t=k=>{let v=0;for(const s of SLOTS)v+=gv(g[s],k);return v+setBon(g,k)};const a=t('atk'),d=t('def'),h=t('hp'),mp=t('mp'),c=t('crit')*100;
+  return m==='atk'?a*3+c*2+h/40:m==='def'?d*3+h/12+a*.3:m==='mp'?mp*2+a*.8+h/40+c:a*2+d*1.6+h/14+mp/3+c*1.5}
+function autoEquip(m,quiet){const I=invSet(),own=t=>['',...Object.keys(I).filter(k=>GEAR[k]&&GEAR[k].s===t&&I[k]>0)],g=gearSet();let best=null,bs=-1e9;
+  const W=own('w'),A=own('a'),C=own('c');for(const w of W)for(const a of A)for(const c of C){const x={w,a,c},sc=aeScore(x,m)+(w?.01:0)+(a?.01:0)+(c?.01:0);if(sc>bs){bs=sc;best=x}}
+  if(!best)return;const pk=(t,not)=>{let b='',q=-1e9;for(const id of own(t)){if(id&&id===not&&I[id]<2)continue;const sc=aeScore({[t]:id},m)+(id?.01:0);if(sc>q){q=sc;b=id}}return b};
+  best.k=pk('k');best.h=pk('h');best.d=pk('c',best.c);if(best.d&&best.d===best.c&&I[best.c]<2)best.d='';
+  const ch=SLOTS.some(s=>(g[s]||'')!==(best[s]||''));Object.assign(g,best);S.hp=Math.min(S.hp,maxHp());S.mp=Math.min(S.mp,maxMp());X.deck.dirty=true;sfx(ch?'level':'ui');if(!quiet)toast(ch?'✨ Automatisch ausgerüstet: '+AEM[m][1]:'Schon die beste Ausrüstung ('+AEM[m][1]+')')}
+function loSave(i){if(inCave())return;S.lo=S.lo||{};const g=gearSet();S.lo[i]={};for(const q of SLOTS)S.lo[i][q]=g[q]||'';sfx('ui');toast('💾 Vorlage '+i+' gespeichert')}
+function loLoad(i){const l=S.lo&&S.lo[i];if(!l||inCave())return;const I=invSet(),g=gearSet();for(const s of SLOTS)g[s]=l[s]&&I[l[s]]>0?l[s]:'';S.hp=Math.min(S.hp,maxHp());S.mp=Math.min(S.mp,maxMp());X.deck.dirty=true;sfx('ui');toast('📂 Vorlage '+i+' geladen')}
+function unequipAll(){const g=gearSet();for(const q of SLOTS)g[q]='';S.hp=Math.min(S.hp,maxHp());S.mp=Math.min(S.mp,maxMp());X.deck.dirty=true;sfx('ui')}
 function unequip(s){gearSet()[s]='';S.hp=Math.min(S.hp,maxHp());S.mp=Math.min(S.mp,maxMp());sfx('ui');X.deck.dirty=true}
 /* ---------------- Gauges ---------------- */
 const formOk=k=>k===0?!!(S.orun||S.blade2):k===1?chDone(6):!!(chDone(7)&&S.party&&S.party.length>=2);
@@ -3873,7 +3947,8 @@ function pixExit(done){mode='play';$('hud').hidden=false;if(musGain)musGain.gain
   saveGame(true);if(WLD&&WLD.refresh)WLD.refresh()}
 /* ---- Weltkarte: Wegpfade zwischen den Welten, Meer mit Stegen für die Nautilux, Märchen-Inseln draußen ---- */
 function owGo(from){if(!chOpen(15))return;X.owFrom=from;X.jr='fade';X.noDetour=1;travel(15);X.jr=0;X.noDetour=0}
-function buildOver(){const O=createOverworld({T,M,mk,G,glow,scene,MINI,TX}).build({open:n=>chOpen(n),mw:n=>MW.find(w=>w.n===n)});
+const OVL=[],OVSC={24:.055,28:.065,21:.2},OVPART={21:'zauberspiegel',24:'burg',28:'schiff',32:'muehle',22:'turm',23:'turm',25:'turm',26:'turm',27:'turm',29:'herzschloss',30:'leuchtturm',31:'lampenturm',33:'sendeturm',34:'burgturm',35:'koenigsturm',36:'kirchturm'};
+function buildOver(){OVL.length=0;const O=createOverworld({T,M,mk,G,glow,scene,MINI,TX,NAT,landmark:(isl,n,sc,mw)=>{OVL.push({isl,n,sc,mw,done:0})}}).build({open:n=>chOpen(n),mw:n=>MW.find(w=>w.n===n)});
   const zn={village:['Weltkarte',''],forest:['Weltkarte',''],ruin:['Weltkarte',''],cave:['Weltkarte','']};for(const k in OWN)zn['r'+k]=[wInfo(+k).name+' · Umland','Weltkarte'];
   const pts=[];for(const m of O.marks){const w=wInfo(m.n);pts.push({x:m.x,z:m.z,rad:m.mw?15:12,name:w.name,pr:m.open?'Betreten':'Versiegelt',mw:m.mw,talk(){
     if(!chOpen(m.n))return say([['Zotik',m.mw?'Ein Schleier aus Rissenergie liegt über der Insel. Sie öffnet sich nach '+wInfo((MW.find(w=>w.n===m.n)||{link:1}).link).name+'.':'Eine Kuppel aus Rissenergie versperrt den Weg nach '+w.name+'. Erst wenn das vorige Kapitel geschafft ist, öffnet sie sich.']]);
@@ -3900,17 +3975,17 @@ function buildOver(){const O=createOverworld({T,M,mk,G,glow,scene,MINI,TX}).buil
   WLD.roam=roam;
   const fins=[],fm=M(0x1a2a3a,{r:.4}),wm=new T.MeshBasicMaterial({color:0xe8f8ff,transparent:true,opacity:.55,depthWrite:false});
   const finAt=()=>{for(let t=0;t<200;t++){const x=(Math.random()-.5)*360,z=-70+(Math.random()-.5)*580;if(O.water(x,z)&&O.H(x,z)<OW_WL-1.2&&!O.docks.some(d=>Math.hypot(d.x-x,d.z-z)<30)&&Math.hypot(x-pl.x,z-pl.z)>40)return[x,z]}return null};
-  for(let i=0;i<9;i++){const p=finAt();if(!p)continue;const g=new T.Group();g.position.set(p[0],OW_WL,p[1]);const fn=mk(G.cone,fm,0,.55,0,.32,1.3,.08);fn.rotation.z=-.25;g.add(fn);const wk=mk(G.tor,wm,0,.05,0,1.1,1.1,.25,false);wk.rotation.x=Math.PI/2;g.add(wk);scene.add(g);fins.push({g,wk,x:p[0],z:p[1],a:Math.random()*6.28,gone:0,rt:0})}
+  for(let i=0;i<22;i++){const p=finAt();if(!p)continue;const g=new T.Group();g.position.set(p[0],OW_WL,p[1]);const fn=mk(G.cone,fm,0,.55,0,.32,1.3,.08);fn.rotation.z=-.25;g.add(fn);try{const F=TFX().make(i%3?'seeschlange':'tiefseefisch',[0x3a8a9a,0x6a5ab8,0x2a6a8a][i%3],false);if(F&&F.root){F.root.scale.setScalar(1.5);F.root.position.y=-.55;g.add(F.root);fn.visible=false}}catch(e){}const wk=mk(G.tor,wm,0,.05,0,1.1,1.1,.25,false);wk.rotation.x=Math.PI/2;g.add(wk);scene.add(g);fins.push({g,wk,x:p[0],z:p[1],a:Math.random()*6.28,gone:0,rt:0})}
   /* Echtzeitkampf auf der Weltkarte: das berührte Symbolwesen wird zu echten Gegnern (auf See schweben sie über dem Wasser, die Nautilux darf dann angreifen) */
   const realFight=(r,kinds,sea)=>{if(r.gone)return;r.gone=1;r.rt=0;const n=sea?2:1+(Math.random()*2|0);for(let i=0;i<n;i++){const a=i*2.4+Math.random(),k=kinds[Math.random()*kinds.length|0],e=spawnEnemy(k,pl.x+Math.sin(a)*9,pl.z+Math.cos(a)*9);e.st='chase';if(sea){e.sea=1;e.y=OW_WL}}
     if(sea){toast('🌊 Seemonster! '+KH('atk')+' = Angriff von Bord')}else toast('⚔️ Gegner!')};
-  WLD.fins=fins;WLD.tick=dt=>{if(X.sea||dlg.on)return;const sail=naut.on&&!nAir();
+  WLD.fins=fins;WLD.tick=dt=>{if(X.sea||dlg.on)return;for(const v of OVL){if(v.done||Math.hypot(pl.x-v.isl.position.x,pl.z-v.isl.position.z)>140)continue;v.done=1;const K=kitOf(v.n),nm=v.mw?OVPART[v.n]:'wahrzeichen';if(K&&nm)K.fit(v.isl,nm,{s:OVSC[v.n]||.115,y:.02,hide:v.isl.children.filter(c=>c.isMesh&&!c.userData.keep).slice(4)})}const sail=naut.on&&!nAir();
   for(const r of roam){if(r.gone){r.P.root.visible=false;r.rt+=dt;if(r.rt>50&&Math.hypot(pl.x-r.hx,pl.z-r.hz)>40)newRoam(r);continue}const g=r.P.root,d=Math.hypot(pl.x-r.x,pl.z-r.z);if(d>110){g.visible=false;continue}g.visible=true;r.t+=dt;
     const ch=!naut.on&&!pl.dead&&d<13&&!SBX().cool&&(r.stun||0)<time,tx=ch?pl.x:r.hx+Math.sin(r.t*.3)*7,tz=ch?pl.z:r.hz+Math.cos(r.t*.23)*7,ta=Math.atan2(tx-r.x,tz-r.z),sp=(ch?4.4:1.6)*dt;r.a+=ang(r.a,ta)*Math.min(1,dt*5);
     const nx=r.x+Math.sin(r.a)*sp,nz=r.z+Math.cos(r.a)*sp,mv=Math.hypot(tx-r.x,tz-r.z)>1;if(mv&&!O.blocked(nx,nz)){r.x=nx;r.z=nz}g.position.set(r.x,O.H(r.x,r.z)+(r.def.hov?.8+Math.sin(time*2+r.hx)*.15:0),r.z);g.rotation.y=r.a;
     if(r.P.kk)KK.walk(r.P.kk,mv?(ch?1:.5):0);else if(r.P.legs){const s=Math.sin(time*(ch?13:7))*(mv?.6:.05);r.P.legs.forEach((q,i)=>{if(q)q.rotation.x=i===0||i===3?s:-s})}
     if(ch&&d<2.4){if(turnFor('map')){r.pre='f';r.fled=function(){this.stun=time+8;const a=Math.atan2(this.x-pl.x,this.z-pl.z);this.x+=Math.sin(a)*8;this.z+=Math.cos(a)*8};SBX().start(r.k,r,'land');if(X.sea)g.visible=false;return}realFight(r,['wolf','skw','skn','rift'],false);g.visible=false;return}}for(const f of fins){if(f.gone){f.g.visible=false;f.rt+=dt;if(f.rt>60){const p=finAt();if(p){f.x=p[0];f.z=p[1];f.gone=0;f.rt=0;f.g.visible=true}}continue}
-    const dx=pl.x-f.x,dz=pl.z-f.z,d=Math.hypot(dx,dz),ch=sail&&d<28&&(f.stun||0)<time;if(ch)f.a=Math.atan2(dx,dz);else f.a+=(Math.random()-.5)*dt*1.6;const sp=(ch?4.6:2)*dt,nx=f.x+Math.sin(f.a)*sp,nz=f.z+Math.cos(f.a)*sp;
+    const dx=pl.x-f.x,dz=pl.z-f.z,d=Math.hypot(dx,dz),ch=sail&&d<40&&(f.stun||0)<time;if(ch)f.a=Math.atan2(dx,dz);else f.a+=(Math.random()-.5)*dt*1.6;const sp=(ch?5.4:2)*dt,nx=f.x+Math.sin(f.a)*sp,nz=f.z+Math.cos(f.a)*sp;
     if(O.water(nx,nz)&&O.H(nx,nz)<OW_WL-.6){f.x=nx;f.z=nz}else f.a+=Math.PI*.7;f.g.position.set(f.x,OW_WL+Math.sin(time*2+f.a)*.06,f.z);f.g.rotation.y=f.a;f.wk.scale.setScalar(1+Math.sin(time*3+f.x)*.15);
     if(sail&&d<3.8&&!pl.dead&&(f.stun||0)<time){if(turnFor('sea')){f.pre='f';f.fled=function(){this.stun=time+8;this.a+=Math.PI};SBX().start(lvOf(f.x,f.z),f)}else realFight(f,['rift','rift','skm'],true)}}};
   setAtmos({top:[.16,.36,.72],mid:[.36,.58,.86],hor:[.78,.84,.9],aur:[.3,.5,.8],ms:[.5,.62,.85],gr:[.18,.3,.18],moon:0xffffff,mg:[0x4a7a5a,0x2a5a4a],fog:0xa8cce8,fd:.0035,hemi:[0xe8f2ff,0x4a5a3a,1],lite:[0xfff2d8,1.2],stars:0,expo:1.05});
@@ -3943,14 +4018,23 @@ function volkFarben(v,h,vk){const VHAUT=[0xfcd5b5,0xf6c8a0,0xecbb92,0xd9a27a,0xb
   const skin=new T.Color(v.skin||VHAUT[(h>>>3)%5]);if(skin.r-skin.b<.22)skin.lerp(new T.Color(0xf8cdaa),.65);   // blasse Haut bekommt Wärme
   return{skin:skin.getHex(),hair:v.hair||(v.beard&&h%2?0xe0dcd4:[0x5a3a22,0x2a1c16,0x8a4a2a,0xd9b060,0x6a4128][(h>>>6)%5]),top,top2:/f7|f8|f9|f11|m13/.test(t)?(un===top?C(top,1.5):un):t==='m8'?0xe8d8b0:(h>>>9)%2?0xe9dfcb:v.cape||0xd8c8a8,
     pants:/f6|f8|f11/.test(t)?top:t==='m8'?v.cape||un:C(un,1.25),trim:/f6|m8|m13|f9/.test(t)?0xe8c050:VBORTE[(h>>>11)%4]}}
+const ADVC={2:[0x7a9a50,0xa8683a],3:[0xa83040,0xe8d8b0],4:[0xd8b070,0x30a0a0],5:[0xe86a5a,0x40a8c0],6:[0x90b8e0,0xf0f4ff],7:[0x8a2a1a,0x4a3a38],8:[0x6a4aa8,0x2a3a78],9:[0x4a50c0,0xc0c8f0],10:[0xd878b0,0xe8c060],11:[0xc8c0d8,0x6a6080]};
+const ADVM={};function advMat(n){const c=ADVC[n]||ADVC[2];return ADVM[n]||(ADVM[n]={stoff:advCloth(c[0]),stoff2:advCloth(c[1])})}
+function advCloth(col){const c=new T.Color(col);return new T.MeshStandardMaterial({color:col,vertexColors:true,side:T.DoubleSide,roughness:.95,emissive:c.multiplyScalar(.12)})}
+/* Abenteurerlager: Bausatz des Camps (lager.glb) mit Zeltstoff in den Farben der Welt */
 function advCamp(n){const p=(()=>{for(let t=0;t<60;t++){const z=-14-t*1.7,x=(WLD.path?WLD.path(z):0)+(t%2?11:-11)+(Math.random()-.5)*4;if(!blocked(x,z)&&colFree(x,z,4)&&!blocked(x+3,z)&&!blocked(x-3,z)&&natFree(x,z,3))return[x,z]}return null})();if(!p)return;
-  const [cx,cz]=p,y=hgt(cx,cz),f=new T.Group();f.position.set(cx,y,cz);
-  for(let i=0;i<4;i++){const l=mk(G.cyl0,M(0x5a3a22,{r:.9}),0,.1,0,.09,.8,.09);l.rotation.set(Math.PI/2,i*.8,0);l.position.y=.1;f.add(l)}
-  const fl=mk(G.cone0,M(0xffa040,{e:0xff7a20,ei:2.2}),0,.42,0,.24,.6,.24,false);f.add(fl);f.add(glow(0xffa050,3.2,0,.6,0,.7));scene.add(f);animObjs.push({fn(t){fl.scale.set(.24+Math.sin(t*9)*.03,.6+Math.sin(t*13)*.08,.24)}});addCol(cx,cz,.6);
+  const [cx,cz]=p,y=hgt(cx,cz),f=new T.Group();f.position.set(cx,y,cz);const mt=advMat(n),R=mul32(n*41+7);
+  const KIT=(k,x,z,ry,s=1,m)=>LAGER.fit(f,k,{x,z,ry,s,y:hgt(cx+x,cz+z)-y,mat:m||(k==='zelt2'||k==='zelt3'?mt:undefined)});
+  const fl=mk(G.cone0,M(0xffa040,{e:0xff7a20,ei:2.2}),0,.42,0,.24,.6,.24,false);f.add(fl);f.add(glow(0xffa050,3.2,0,.6,0,.7));scene.add(f);animObjs.push({fn(t){fl.scale.set(.24+Math.sin(t*9)*.03,.6+Math.sin(t*13)*.08,.24)}});addCol(cx,cz,.9);
+  KIT('feuerstelle',0,0,0,.8);if(n%2===0)KIT('kessel',0,0,n,.8);
+  const ta=n*1.7;for(let i=0;i<3;i++){const an=ta+i*2.1+1.05,px=Math.sin(an)*3.3,pz=Math.cos(an)*3.3;KIT('stamm',px,pz,Math.atan2(-px,-pz),.9)}
+  const za=n*2.3,zx=Math.sin(za)*6.4,zz=Math.cos(za)*6.4;KIT(n%3===0?'zelt3':'zelt2',zx,zz,Math.atan2(-zz,-zx),1);addCol(cx+zx,cz+zz,1.7);
+  const va=za+1.9,vx=Math.sin(va)*5.6,vz=Math.cos(va)*5.6;KIT('vorrat',vx,vz,va);KIT('holz',Math.sin(za-1.7)*5.8,Math.cos(za-1.7)*5.8,za);KIT('schlaf',Math.sin(za+.5)*5.2,Math.cos(za+.5)*5.2,za+.9);
+  {const la=za-.9,lx=Math.sin(la)*4.8,lz=Math.cos(la)*4.8;KIT('laterne',lx,lz,la);f.add(glow(0xffc070,2.2,lx+Math.cos(la)*.55,hgt(cx+lx,cz+lz)-y+1.78,lz-Math.sin(la)*.55,.5))}
   const pick=[...ADV].sort((a,b)=>((a[1].charCodeAt(0)*7+n*13)%11)-((b[1].charCodeAt(0)*7+n*13)%11)).slice(0,3);
-  pick.forEach((a,i)=>{const an=i*2.1+n,x=cx+Math.sin(an)*2.4,z=cz+Math.cos(an)*2.4,P=vkChar(a[0],a[0][0]==='f'?1.64:1.76,1,{r:a[2],l:a[3]},a[4]);
+  pick.forEach((a,i)=>{const an=i*2.1+n,x=cx+Math.sin(an)*2.2,z=cz+Math.cos(an)*2.2,P=vkChar(a[0],a[0][0]==='f'?1.64:1.76,1,{r:a[2],l:a[3]},a[4]);
     addNpc('adv'+n+i,a[1],x,z,P,()=>advTalk(n,a[1],i),Math.atan2(cx-x,cz-z),()=>!S.fl['adv'+n])});
-  const R=mul32(n*41+7),L=[];for(let i=0;i<5;i++){const an=i*1.3+.6+n,r=4+R()*1.2;L.push({k:['bed_floor','barrel_large','box_stacked','trunk_medium_B','crates_stacked'][i],x:cx+Math.sin(an)*r,y:0,z:cz+Math.cos(an)*r,ry:an+Math.PI})}
+  const L=[];for(let i=0;i<2;i++){const an=za+3.4+i*.9,r=7.4;L.push({k:['barrel_large','crates_stacked'][i],x:cx+Math.sin(an)*r,y:0,z:cz+Math.cos(an)*r,ry:an+Math.PI})}
   for(const q of L){q.y=hgt(q.x,q.z);addCol(q.x,q.z,.5)}placeBrk(scene,L)}
 /* Gebäude aus dem KayKit „Medieval Builder Pack“ (CC0) je Kapitelwelt: Mühlen, Gehöfte, Wachtürme, Märkte am Wegesrand (mit Kollision) */
 const KBW={2:['lumbermill','mill','watchtower'],3:['market','well','barracks'],4:['well','market','mine'],5:['watermill','well','market'],6:['lumbermill','watchtower','barracks'],7:['mine','barracks','watchtower'],
@@ -4167,7 +4251,9 @@ function deckRender(){const it=deckItems();X.deck.sel=clamp(X.deck.sel,0,it.leng
   deckEl.querySelector('.dh').addEventListener('pointerdown',e=>{e.stopPropagation();if(fold&&!X.deck.sub){e.preventDefault();X.deck.open=!X.deck.open;sfx('ui');X.deck.dirty=true}else deckBack()});X.deck.dirty=false}
 addEventListener('pointerdown',e=>{if(TOUCH&&X.deck.open&&!(e.target.closest&&e.target.closest('#deck'))){X.deck.open=false;X.deck.sub=null;X.deck.sel=0;X.deck.dirty=true}},true);   /* Tippen ins Spiel klappt das Menü wieder zu */
 function deckMove(d){const n=deckItems().length;X.deck.sel=(X.deck.sel+d+n)%n;sfx('ui');X.deck.dirty=true;if(!REMOTE){X.deck.nav=true;X.deck.nt=time+7}}   /* Pfeil/Steuerkreuz: Befehl markieren, Angriff-Taste führt ihn aus (KH-Stil); nach 7 s Ruhe wieder „Angriff“ */
-function actPrimary(){if(mode!=='play'||menuOpen||dlg.on)return;if(naut.on&&(nAir()||nSub()))return;const it=X.deck.nav?deckItems()[X.deck.sel]:null;if(!X.deck.sub&&(!it||it.t==='Angriff')){if(nearI&&!X.rx)return interact();startAttack()}else deckExec()}
+/* Kampf hat Vorrang: ist ein Gegner nah oder erfasst, greift die Angriffstaste an, statt einen NPC anzusprechen (dafür gibt es die Aktionstaste) */
+function foeNear(){if(X.lock&&!X.lock.dead)return true;for(const e of E)if(!e.dead&&!e.dummy&&(!e.boss||e.awake)&&Math.hypot(e.x-pl.x,e.z-pl.z)-e.rad<7)return true;return false}
+function actPrimary(){if(mode!=='play'||menuOpen||dlg.on)return;if(naut.on&&(nAir()||nSub()))return;const it=X.deck.nav?deckItems()[X.deck.sel]:null;if(!X.deck.sub&&(!it||it.t==='Angriff')){if(nearI&&!X.rx&&!foeNear())return interact();startAttack()}else deckExec()}
 function deckExec(){const o=deckItems()[X.deck.sel];if(!o)return;if(!REMOTE&&!X.deck.sub&&o.f&&!o.off&&!o.keep){X.deck.nav=false;X.deck.sel=0}else if(!REMOTE)X.deck.nt=time+7;if(o.s){X.deck.sub=o.s;X.deck.sel=0;sfx('ui')}else if(o.f){if(o.off){sfx('hit');return}o.f();if(o.keep){X.deck.dirty=true;return}if(X.deck.sub&&X.deck.sub!=='tool'){X.deck.sub=null;X.deck.sel=0;if(!REMOTE)X.deck.nav=false}if(TOUCH)X.deck.open=false}X.deck.dirty=true}
 function deckBack(){if(X.deck.sub){X.deck.sub=null;X.deck.sel=0;sfx('ui');X.deck.dirty=true}else if(!REMOTE&&X.deck.nav){X.deck.nav=false;X.deck.sel=0;sfx('ui');X.deck.dirty=true}}
 function deckOpen(s){X.deck.sub=s;X.deck.sel=0;X.deck.dirty=true;if(TOUCH)specPop()}
@@ -4186,25 +4272,31 @@ holdBtn('bSpec',()=>{if(S.tools.length)useTool();else specPop()},specPop);
 holdBtn('bLock',()=>lockCycle(),()=>{lockOff();toast('🎯 Zielerfassung aus')});
 /* ---------------- Menü-Seiten ---------------- */
 function statLine(d){const a=[];if(d.atk)a.push('Angriff +'+d.atk);if(d.def)a.push('Abwehr '+d.def+'%');if(d.hp)a.push('Leben +'+d.hp);if(d.mp)a.push('Mana +'+d.mp);if(d.crit)a.push('Krit +'+Math.round(d.crit*100)+'%');if(d.felli)a.push('Felli ×'+d.felli);if(d.luck)a.push('Glück');return a.join(' · ')}
-const GEMI={a_wander:'🧥',a_rinde:'🪵',a_koralle:'🐚',a_frost:'❄️',a_stern:'🌌',a_ur:'🗿',c_mond:'🌙',c_amul:'🦊',c_glocke:'🔔',c_glueck:'🍀',c_ur:'💠'},SLOTI={w:'⚔️',a:'🛡️',c:'💍'};
+const GEMI={a_wander:'🧥',a_rinde:'🪵',a_koralle:'🐚',a_frost:'❄️',a_stern:'🌌',a_ur:'🗿',c_mond:'🌙',c_amul:'🦊',c_glocke:'🔔',c_glueck:'🍀',c_ur:'💠',k_kappe:'🧢',k_rinde:'🪖',k_koralle:'🐚',k_frost:'❄️',k_stern:'👑',k_ur:'🗿',h_leder:'🧤',h_dorn:'🌵',h_glut:'🔥',h_stern:'✨',h_ur:'💠'},SLOTI={w:'⚔️',a:'🛡️',c:'💍',d:'💍',k:'⛑️',h:'🧤'};
 function gearImg(id,s){if(s==='w'){const u=WPNS.thumb(renderer,id||'');if(u)return `<img src="${u}" alt="">`}return `<em>${GEMI[id]||SLOTI[s]}</em>`}
 function gv(id,k){const d=GEAR[id];if(!d||!d[k])return 0;return k==='atk'||k==='def'||k==='hp'?Math.round(d[k]*(1+.15*((!inCave()&&S.up&&S.up[id])||0))):d[k]}
 /* Ausrüstung wie im JRPG: oben die drei Plätze mit Bild, links die Auswahl, rechts großes Bild und Werte-Vergleich */
-function equipHTML(){const g=gearSet(),I=invSet(),s=mState.es||'w',own=Object.keys(I).filter(k=>GEAR[k]&&GEAR[k].s===s&&I[k]>0),pk=mState.ep&&GEAR[mState.ep]&&GEAR[mState.ep].s===s&&I[mState.ep]?mState.ep:g[s]||own[0]||'';
-  let h=`<div class="eqv"><div class="eqs">`;
-  for(const k of ['w','a','c']){const id=g[k],d=GEAR[id];h+=`<button class="eqslot${k===s?' on':''}" data-es="${k}"><i class="eqi">${gearImg(id,k)}</i><span><small>${SLOTN[k]}</small>${d?d.n+upTag(id):k==='w'?'Reiseklinge':'– frei –'}</span></button>`}
+function equipHTML(){const g=gearSet(),I=invSet(),s=mState.es||'w',ty=sType(s),own=Object.keys(I).filter(k=>GEAR[k]&&GEAR[k].s===ty&&I[k]>0),pk=mState.ep&&GEAR[mState.ep]&&GEAR[mState.ep].s===ty&&I[mState.ep]?mState.ep:g[s]||own[0]||'';
+  let h=`<div class="eqv"><div class="eqtb eqtop"><div class="eqtg eqauto" title="Automatisch ausrüsten"><b class="eqal">✨ Automatisch<span> ausrüsten</span></b>${Object.keys(AEM).map(m=>`<button class="cpb" data-ae="${m}"><i>${AEM[m][0]}</i><span>${AEM[m][1]}</span></button>`).join('')}<button class="cpb" data-uqa="1"><i>🚫</i><span>Ablegen</span></button></div></div><div class="eqs">`;
+  {const sl=k=>{const id=g[k],d=GEAR[id];return `<button class="eqslot${k===s?' on':''}" data-es="${k}"><i class="eqi">${gearImg(id,k)}</i><span><small>${SLOTN[k]}</small>${d?d.n+upTag(id):k==='w'?'Reiseklinge':'– frei –'}</span></button>`};
+  h+=`<div class="eqstage"><div class="eqcol">${['k','a','h'].map(sl).join('')}</div><div class="eqfigw"><canvas id="eqfig" width="300" height="400"></canvas><div class="eqrot"><button class="cpb" data-rot="-1" aria-label="links drehen">◀</button><button class="cpb" data-rot="1" aria-label="rechts drehen">▶</button></div></div><div class="eqcol">${['w','c','d'].map(sl).join('')}</div></div>`}
   h+=`</div><div class="eqg"><div class="eql">`;
   for(const id of own){const d=GEAR[id];h+=`<button class="eqit${id===pk?' on':''}" data-pick="${id}"><i class="eqi">${gearImg(id,s)}</i><span>${d.n}${upTag(id)}${I[id]>1?' ×'+I[id]:''}</span>${id===g[s]?'<b class="eqE">E</b>':''}</button>`}
   if(!own.length)h+=`<p class="eqn">Noch nichts für diesen Platz. Truhen, Läden und Ruinen halten mehr bereit.</p>`;
   h+=`</div><div class="eqc">`;
-  if(pk){const d=GEAR[pk];h+=`<div class="eqbig">${gearImg(pk,s)}</div><b class="eqname">${d.n}${upTag(pk)}</b><small class="eqip">✦ IP-Technik: ${d.ip.n} (${d.ip.c} IP)</small>`;
+  if(pk){const d=GEAR[pk];h+=`<div class="eqbig">${gearImg(pk,s)}</div><b class="eqname">${d.n}${upTag(pk)}</b>${d.ip?`<small class="eqip">✦ IP-Technik: ${d.ip.n} (${d.ip.c} IP)</small>`:`<small class="eqip">${SLOTN[ty]}-Teil · ${statLine(d)}</small>`}`;
     if(d.key)h+=`<small class="eqip">🗝️ Kernsplitter ${kernN()} / 7 · jeder macht ihn stärker</small>`;
     h+='<div class="eqst">';
-    for(const [k,l,pc] of [['atk','Angriff'],['def','Abwehr','%'],['hp','Leben'],['mp','Mana'],['crit','Krit','%']]){const a=gsum(k),b=a-gv(g[s],k)+gv(pk,k),f=v=>k==='crit'?Math.round(v*100)+'%':v+(pc||'');if(!a&&!b)continue;
-      h+=`<div><span>${l}</span><b>${f(a)}</b><i>▸</i><b class="${b>a?'up':b<a?'dn':''}">${f(b)}${b>a?' ▲':b<a?' ▼':''}</b></div>`}
+    {const tot=(gg,k)=>SLOTS.reduce((v,q)=>v+gv(gg[q],k),0)+setBon(gg,k),g3=Object.assign({},g,{[s]:pk});
+    for(const [k,l,pc] of [['atk','Angriff'],['def','Abwehr','%'],['hp','Leben'],['mp','Mana'],['crit','Krit','%']]){const a=tot(g,k),b=tot(g3,k),f=v=>k==='crit'?Math.round(v*100)+'%':v+(pc||''),dl=k==='crit'?Math.round((b-a)*100):b-a;if(!a&&!b)continue;
+      h+=`<div><span>${l}</span><b>${f(a)}</b><i>▸</i><b class="${b>a?'up':b<a?'dn':''}">${f(b)}</b><em class="${b>a?'up':b<a?'dn':''}">${dl>0?'+'+dl:dl<0?'−'+Math.abs(dl):'±0'}</em></div>`}}
     h+='</div>'+(pk===g[s]?`<button class="cpb" data-uq="${s}">Ablegen</button>`:`<button class="cpb eqgo" data-eq="${pk}">Ausrüsten</button>`)}
-  h+=`</div></div><div class="eqip2"><span>IP-Leiste</span><i><b style="width:${Math.min(100,S.ip/IPMAX*100)}%"></b></i><span>${Math.floor(S.ip)} / ${IPMAX}</span></div>
-  <p style="color:var(--dim);font-size:13px">Die IP-Leiste füllt sich, wenn Zotik getroffen wird (und etwas bei eigenen Treffern). IP-Techniken: Tasten 4, 5, 6, Kommandomenü bzw. Spezial-Taste ⟡. Die ausgerüstete Waffe trägt Zotik sichtbar auf dem Rücken und in der Hand.</p></div>`;return h}
+  {const cv=inCave();h+=`</div></div>`+(cv?'':`<div class="eqtb"><div class="eqtg"><small>📁 Vorlagen</small>${[1,2,3].map(i=>`<span class="eqlo"><button class="cpb" data-lol="${i}" ${S.lo&&S.lo[i]?'':'disabled'}>${i} laden</button><button class="cpb" data-los="${i}">speichern</button></span>`).join('')}</div><div class="eqtg"><small>🔁 Neue Funde</small><button class="cpb" data-aeo="1">${S.autoEq?'Auto-Ausrüsten: an ('+AEM[S.autoEq][1]+')':'Auto-Ausrüsten: aus'}</button></div></div>`);
+  const g2=gearSet();let sh='';for(const sk in SETS){const d=SETS[sk],n=setCnt(g2,sk),owned=d.p.filter(id=>I[id]>0).length;if(!owned&&!n)continue;const bt=o=>Object.entries(o).map(([k,v])=>({atk:'Angriff',def:'Abwehr',hp:'Leben',mp:'Mana',crit:'Krit'}[k])+' +'+(k==='crit'?Math.round(v*100)+'%':v)).join(', ');
+    sh+=`<div class="eqset${n>=2?' act':''}"><b>${d.em} ${d.n} <small>${n}/3</small></b><span class="${n>=2?'on':''}">2 Teile: ${bt(d.b2)}</span><span class="${n>=3?'on':''}">3 Teile: ${bt(d.b3)} · Gefährten +5 % Angriff</span><small>${d.p.map(id=>GEAR[id].n).join(' · ')}</small></div>`}
+  h+=`<div class="eqsets"><h3>🔗 Set-Boni</h3>${sh||'<p class="eqn">Sammle passende Teile (Waffe, Rüstung, Schmuck eines Sets), um Boni freizuschalten.</p>'}</div>`;h+=`<div class="eqip2">
+  <span>IP-Leiste</span><i><b style="width:${Math.min(100,S.ip/IPMAX*100)}%"></b></i><span>${Math.floor(S.ip)} / ${IPMAX}</span></div>
+  <p style="color:var(--dim);font-size:13px">Die IP-Leiste füllt sich, wenn Zotik getroffen wird (und etwas bei eigenen Treffern). IP-Techniken: Tasten 4, 5, 6, Kommandomenü bzw. Spezial-Taste ⟡. Die ausgerüstete Waffe trägt Zotik sichtbar auf dem Rücken und in der Hand.</p></div>`;return h}}
 function felliHTML(){const f=S.felli,st=fStage(),nx=FST[st+1];let h=`<h3>${LF().em()} Felli · ${FST[st][0]}</h3><div class="row"><span>Stufe</span><span>${f.lv} / 20</span></div><div class="row"><span>Erfahrung</span><span>${Math.floor(f.xp)} / ${fNeed()}</span></div>
   <div class="row"><span>Angriff</span><span>${Math.round(felliDmg())}${st>=2?' (Fläche)':''}</span></div><div class="row"><span>Nächste Entwicklung</span><span>${nx?nx[0]+' ab Stufe '+nx[1]:'– voll entwickelt'}</span></div>
   <div class="row"><span>Kämpft mit</span><span><button class="cpb" id="fOn">${f.on?'an – ausschalten':'aus – einschalten'}</button></span></div><h3>Füttern</h3>
@@ -4219,7 +4311,7 @@ function extShop(c){const tier=Math.min(10,Math.max(1,curCh===11?10:curCh)),div=
   row('🔷 Äther (Mana)',40,()=>{S.items.ether++;toast('🔷 +1 Äther')});row('🍐 Kristallfrucht (Felli)',90,()=>{S.items.fruit++;toast('🍐 +1 Kristallfrucht')});
   for(const [id,d] of Object.entries(GEAR)){if(d.rare||!d.p||(d.tier||1)>tier)continue;const own=(S.inv[id]||0);row(`🛡️ ${d.n} <small style="color:var(--dim)">(${statLine(d)})${own?' · hast du':''}</small>`,d.p,()=>giveGear(id))}
   c.appendChild(div)}
-function extBind(c,tab){if(tab==='skills')skBind(c);c.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{equip(b.dataset.eq);renderMenu('equip')});c.querySelectorAll('[data-uq]').forEach(b=>b.onclick=()=>{unequip(b.dataset.uq);renderMenu('equip')});
+function extBind(c,tab){if(tab==='skills')skBind(c);c.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{equip(b.dataset.eq,mState.es);renderMenu('equip')});c.querySelectorAll('[data-uq]').forEach(b=>b.onclick=()=>{unequip(b.dataset.uq);renderMenu('equip')});c.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>{autoEquip(b.dataset.ae);mState.ep='';renderMenu('equip')});c.querySelectorAll('[data-uqa]').forEach(b=>b.onclick=()=>{unequipAll();mState.ep='';renderMenu('equip')});c.querySelectorAll('[data-los]').forEach(b=>b.onclick=()=>{loSave(+b.dataset.los);renderMenu('equip')});c.querySelectorAll('[data-lol]').forEach(b=>b.onclick=()=>{loLoad(+b.dataset.lol);mState.ep='';renderMenu('equip')});c.querySelectorAll('[data-aeo]').forEach(b=>b.onclick=()=>{const k=Object.keys(AEM),i=S.autoEq?k.indexOf(S.autoEq):-1;S.autoEq=i+1>=k.length?'':k[i+1];sfx('ui');renderMenu('equip')});
   c.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{feed(b.dataset.fd);renderMenu('felli')});const fo=c.querySelector('#fOn');if(fo)fo.onclick=()=>{S.felli.on=S.felli.on?0:1;sfx('ui');renderMenu('felli')}}
 /* ---------------- HUD ---------------- */
 let hudT=0;
@@ -4228,7 +4320,7 @@ function extHud(dt){const ip=gearSet().w||gearSet().a||gearSet().c,rg=formOk(0),
   if(ip){gEl.querySelector('.ipb i').style.width=(S.ip/IPMAX*100)+'%';gEl.querySelector('#gIP span').textContent=Math.floor(S.ip)}
   if(rg){gEl.querySelector('.rgb i').style.width=(X.form.on>0?X.form.on/18*100:S.rg)+'%';gEl.querySelector('#gRG').classList.toggle('full',S.rg>=100||X.form.on>0)}
   if(tg){gEl.querySelector('.tgb i').style.width=S.tg+'%';gEl.querySelector('#gTG').classList.toggle('full',S.tg>=100)}
-  if(X.rx){const t=`▲ ${X.rx.n} <b>${KH('react')}</b>`;if(rxEl.innerHTML!==t)rxEl.innerHTML=t;rxEl.hidden=false}else rxEl.hidden=true;
+  if(X.rx&&!TOUCH){const t=`▲ ${X.rx.n} <b>${KH('react')}</b>`;if(rxEl.innerHTML!==t)rxEl.innerHTML=t;rxEl.hidden=false}else rxEl.hidden=true;
   if(!REMOTE&&X.deck.nav&&!X.deck.sub&&time>X.deck.nt){X.deck.nav=false;X.deck.sel=0;X.deck.dirty=true}hudT+=dt;if(X.deck.dirty||hudT>.3){hudT=0;deckRender()}
   padCam(dt);padLayer(performance.now());
   const sp=$('bSpI');if(sp){const ready=S.tg>=100||(S.rg>=100&&formOk(0)&&X.form.on<=0);const t=S.tools.length?TOOLS[S.tools[S.tool]].em:'⟡';if(sp.textContent!==t)sp.textContent=t;$('bSpec').classList.toggle('ready',ready)}}
@@ -4297,6 +4389,6 @@ function drawOb(mx){if(pl.z>300){mx.fillStyle='#2a2a3e';mx.fillRect(-13,333,26,3
 ensureBoss();
 camTarget.set(0,2,12);
 requestAnimationFrame(frame);
-if(/[?&]debug\b/.test(location.search)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__zotik={TFX:()=>TFX(),get FSI(){return FSI},camera,zfTick:dt=>zfTick(dt),NAT,WZ,snapCam:()=>snapCam(),sfMon:(k,n,c,b)=>vgMon(k,c,b),lockCycle,lockSide,get lock(){return X.lock},tallOf,camInfo:()=>({yaw:camYaw,pitch:camPitch,tx:camTarget.x,tz:camTarget.z,ty:camTarget.y,cy:camera.position.y,cd:camera.position.distanceTo(camTarget),inK:camInK,bigK:camBigK}),folkNpc:(n,v,w)=>folkNpc(n,v,w),SBX,dlg,dlgQ,cycleCombat,beistand,setCombat,combatMode,turnFor,FLX:()=>FLX(),EMB:()=>EMB(),FOTO:()=>FOTO(),setCombat,combatMode,turnFor,AR:()=>AR(),OB,TWR,BRK,CLB,clbY,NZ:()=>NZ(),dodge:()=>dodge(),jump:()=>jump(),gainXp:n=>gainXp(n),kkCast:id=>kkCast(id),dunEnter:(n,c)=>dunEnter(n,c),set noRender(v){frame.off=!!v},owGo,owLake,mount,cycleNaut,get naut(){return naut},get nearI(){return nearI},get MFX(){return MFX},ipUse,WPNS,KK,ED,MINI,get mState(){return mState},PX:()=>PX(),WP:()=>WPX(),RIDE:()=>RIDEX(),doHit:()=>doHit(),pixEnter:()=>pixEnter(),get mode(){return mode},INP,T,platWall,MWX:()=>MWX(),FXH:()=>FXH,TOWN,NPC,NQ,killE,E,resetEnemy,RMS,refreshQuest,ARTS,artOn,get WR(){return WRU},WRN,WM,wmStart,guestBye,guestArrive,partyPick,setLead,ruinGuard,leadSkill2,CSK2,WWG,cwOf,fox,profJoin,miraJoin,recruit,skill1,skill2,ZON,BKIT,MKIT,startAtk,ED,zone,artThorn,artGust,artFrost,artBolt,artStar,startAttack,dodge,keys,skR,skFree,spawnEnemy,PLAT,jump,dunEnter,dunLeave,DUNF,dunWin(){if(X.dun)dunLeave(true)},get dun(){return X.dun},get WLD(){return WLD},get jp(){return WLD?WLD.jp:JP1},setCam(y,pt,di){camIn=time;camYaw=y;if(pt!=null)camPitch=pt;if(di!=null)camDist=di},AF,NZ,EPX,nautTo,pl,joy,inputVec,CR:()=>CR(),get goTo(){return goTo},get steer(){return steer},set steer(v){steer=v},get mode(){return mode},startNew(){S=DEF();S.ch=13;S.x=0;S.z=1;mode='play';begin(true)},startDbg(){S=DEF();for(let n=2;n<=10;n++)S.fl['wr'+n]=1;S.cos={fur:cr.fur,scarf:cr.scarf,outfit:cr.outfit};mode='play';begin(true)},X,OB,GEAR,TOOLS,lockCycle,doReaction,teamAttack,formStart,ipUse,useTool,toolNext,caveEnter,caveNext,caveExit,LF:()=>LF(),get CUT(){return CUT},giveGear,equip,feed,felliXp,deckExec,deckMove,deckOpen,ruinGo,unstuck,get CAVE_DOOR(){return CAVE_DOOR},spellHeal,useEther,fStage,findRx,proj,maxHp:()=>maxHp(),atkV:()=>atkV(),toBunt,BUNT_URL,get qLv(){return qLv},setQ,get naut(){return naut},pushOut,INST,blocked,hgt,pBlocked,COL,HOUSES,PZD,CUT,puzzleHint,WPF,closePuzzle,cutscene,joinParty,CMP,lunOpen,spawnOrun,get puzOpen(){return puzOpen},get W(){return WLD},get ch(){return curCh},INT,CHP,switchWorld,travel,ARENA,herbs,chests,drops,projs,step:(dt,n)=>{for(let i=0;i<n;i++){time+=dt;for(const o of animObjs)o.fn(time,dt);update(dt);updParticles(dt)}},cam:(y,p,d)=>{camYaw=y;camPitch=p;camDist=d},S:()=>S,pl,E,NPC,begin,say,toast,setStage,hurtP,get boss(){return boss},camera,scene,renderer,skill1,skill2,startAttack,dodge,interact,keys,MP,mpMsg,mpSend,mpHost,mpJoin,mpTick,variantCos,sharedFlat,spawnEnemy,hurtE,killE,get boss2(){return boss},toggleMenu,renderMenu,XT,XO};
+if(/[?&]debug\b/.test(location.search)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__zotik={TFX:()=>TFX(),HALL,HALLE,camSet:(y,p,d)=>{CAMO=null;camYaw=y;camPitch=p;camDist=d;camIn=time},get FSI(){return FSI},camera,zfTick:dt=>zfTick(dt),NAT,WZ,snapCam:()=>snapCam(),sfMon:(k,n,c,b)=>vgMon(k,c,b),lockCycle,lockSide,get lock(){return X.lock},tallOf,camInfo:()=>({yaw:camYaw,pitch:camPitch,tx:camTarget.x,tz:camTarget.z,ty:camTarget.y,cy:camera.position.y,cd:camera.position.distanceTo(camTarget),inK:camInK,bigK:camBigK}),folkNpc:(n,v,w)=>folkNpc(n,v,w),SBX,dlg,dlgQ,cycleCombat,beistand,setCombat,combatMode,turnFor,FLX:()=>FLX(),EMB:()=>EMB(),FOTO:()=>FOTO(),setCombat,combatMode,turnFor,AR:()=>AR(),OB,TWR,BRK,CLB,clbY,NZ:()=>NZ(),dodge:()=>dodge(),jump:()=>jump(),gainXp:n=>gainXp(n),kkCast:id=>kkCast(id),dunEnter:(n,c)=>dunEnter(n,c),set noRender(v){frame.off=!!v},owGo,owLake,mount,cycleNaut,get naut(){return naut},get nearI(){return nearI},get MFX(){return MFX},ipUse,WPNS,KK,ED,MINI,get mState(){return mState},PX:()=>PX(),WP:()=>WPX(),RIDE:()=>RIDEX(),doHit:()=>doHit(),pixEnter:()=>pixEnter(),get mode(){return mode},INP,T,platWall,MWX:()=>MWX(),FXH:()=>FXH,TOWN,NPC,NQ,killE,E,resetEnemy,RMS,refreshQuest,ARTS,artOn,get WR(){return WRU},WRN,WM,wmStart,guestBye,guestArrive,partyPick,setLead,ruinGuard,leadSkill2,CSK2,WWG,cwOf,fox,profJoin,miraJoin,recruit,skill1,skill2,ZON,BKIT,MKIT,startAtk,ED,zone,artThorn,artGust,artFrost,artBolt,artStar,startAttack,dodge,keys,skR,skFree,spawnEnemy,PLAT,jump,dunEnter,dunLeave,DUNF,dunWin(){if(X.dun)dunLeave(true)},get dun(){return X.dun},get WLD(){return WLD},get jp(){return WLD?WLD.jp:JP1},setCam(y,pt,di){camIn=time;camYaw=y;if(pt!=null)camPitch=pt;if(di!=null)camDist=di},AF,NZ,EPX,nautTo,pl,joy,inputVec,CR:()=>CR(),get goTo(){return goTo},get steer(){return steer},set steer(v){steer=v},get mode(){return mode},startNew(){S=DEF();S.ch=13;S.x=0;S.z=1;mode='play';begin(true)},startDbg(){S=DEF();for(let n=2;n<=10;n++)S.fl['wr'+n]=1;S.cos={fur:cr.fur,scarf:cr.scarf,outfit:cr.outfit};mode='play';begin(true)},X,OB,GEAR,TOOLS,lockCycle,doReaction,teamAttack,formStart,ipUse,useTool,toolNext,caveEnter,caveNext,caveExit,LF:()=>LF(),get CUT(){return CUT},giveGear,equip,autoEquip,unequipAll,loSave,loLoad,cgAuto,SETS,setBon,gsum,feed,felliXp,deckExec,deckMove,deckOpen,ruinGo,unstuck,get CAVE_DOOR(){return CAVE_DOOR},spellHeal,useEther,fStage,findRx,proj,maxHp:()=>maxHp(),atkV:()=>atkV(),toBunt,BUNT_URL,get qLv(){return qLv},setQ,get naut(){return naut},pushOut,INST,blocked,hgt,pBlocked,COL,HOUSES,PZD,CUT,puzzleHint,WPF,closePuzzle,cutscene,joinParty,CMP,lunOpen,spawnOrun,get puzOpen(){return puzOpen},get W(){return WLD},get ch(){return curCh},INT,CHP,switchWorld,travel,ARENA,herbs,chests,drops,projs,step:(dt,n)=>{for(let i=0;i<n;i++){time+=dt;for(const o of animObjs)o.fn(time,dt);update(dt);updParticles(dt)}},cam:(y,p,d)=>{camYaw=y;camPitch=p;camDist=d},S:()=>S,pl,E,NPC,begin,say,toast,setStage,hurtP,get boss(){return boss},camera,scene,renderer,skill1,skill2,startAttack,dodge,interact,keys,MP,mpMsg,mpSend,mpHost,mpJoin,mpTick,variantCos,sharedFlat,spawnEnemy,hurtE,killE,get boss2(){return boss},toggleMenu,renderMenu,XT,XO};
 if(window.__zotik){window.__zotik.bst=BST;window.__zotik.phy=()=>PHY;window.__zotik.launchE=launchE;window.__zotik.extOnHit=extOnHit;window.__zotik.formStart=formStart;window.__zotik.X=X;window.__zotik.hurtP=hurtP;window.__zotik.enterBreak=enterBreak;window.__zotik.rx=()=>X.rx;window.__zotik.doRx=doReaction;window.__zotik.resetRx=()=>{X.rescT=0;X.rxCd=0};window.__zotik.drops=drops;window.__zotik.drop=drop;window.__zotik.jump=jump;window.__zotik.maxMp=()=>maxMp();window.__zotik.doHit=doHit;window.__zotik.phyLoad=phyLoad;window.__zotik.BRK=BRK;window.__zotik.brkSmash=brkSmash}
 if(window.__zotik)window.__zotik.bw=async()=>{const {createBWorld}=await import('./bworld.js');return createBWorld({COL,HOUSES})};   /* Babylon-Kollisionswelt (Phase 1, nur Debug) */
