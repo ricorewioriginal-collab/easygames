@@ -2075,7 +2075,7 @@ function autoCol(){if(mode!=='play'||X.dun||(WLD&&WLD.cave)||pl.z>300)return;AC_
     if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();o.updateWorldMatrix(true,false);AC_B.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
     const w=AC_B.max.x-AC_B.min.x,d=AC_B.max.z-AC_B.min.z,h=AC_B.max.y-AC_B.min.y;
     if(w>4.5||d>4.5){   /* große Felsbrocken (Bausatzteile „fels“, „hexfels“, „riesenstein“, „basalt“): Kreiskette entlang der Ellipse, nur kompakte Formen (Tore und Bögen bleiben offen) */
-      if(!(Math.min(w,d)>=3&&Math.max(w,d)<=14&&h>=1.5&&h<=16&&Math.max(w,d)<=Math.min(w,d)*1.8&&/fels|riesenstein|basalt|erzbrocken/i.test(o.name||m.name||'')))return;
+      if(!(Math.min(w,d)>=3&&Math.max(w,d)<=14&&h>=1.5&&h<=16&&Math.max(w,d)<=Math.min(w,d)*1.8&&(/fels|riesenstein|basalt|erzbrocken/i.test(o.name||m.name||'')||(h>=5&&/sand|stein|marmor|alabaster|rinde|holz/i.test(o.name||m.name||'')))))return;
       const cx=(AC_B.min.x+AC_B.max.x)/2,cz=(AC_B.min.z+AC_B.max.z)/2,g=hgt(cx,cz);if(AC_B.min.y>g+.5||AC_B.max.y<g+1.5||HOUSES.some(H=>Math.hypot(H.x-cx,H.z-cz)<H.R+Math.max(w,d)/2)||INT.some(i=>Math.hypot(i.x-cx,i.z-cz)<Math.max(w,d)/2+1.5))return;
       const ax=w/2-.45,az=d/2-.45,k=Math.max(8,Math.ceil(Math.PI*(ax+az)/.9));for(let i=0;i<k;i++){const a=i/k*6.2832,x=cx+Math.cos(a)*ax,z=cz+Math.sin(a)*az;if(!COL.some(c=>Math.hypot(c.x-x,c.z-z)<c.r*.5))addCol(x,z,.6,AC_B.max.y)}n++;return}
     if(!(w>=1.2&&d>=1.2&&h>=1.2&&h<=14))return;
