@@ -167,6 +167,38 @@ class LibraryTest {
         try { l.install("a"); fail() } catch (e: IOException) { assertTrue(e.message!!.contains("gerade veröffentlicht")) }
     }
 
+    /** Wie auf GitHub: Dateien liegen unter main/ und unter dem Commit, der im Manifest steht. */
+    private fun pinnedLib(oldAtCommit: Map<String, String>, main: Map<String, ByteArray>): Library {
+        val raw = "https://raw.githubusercontent.com/o/r/"
+        val sha = "a".repeat(40)
+        for ((p, b) in main) { net.files[raw + "main/" + p] = b; net.files["$raw$sha/$p"] = b }
+        for ((p, t) in oldAtCommit) net.files["$raw$sha/$p"] = T.bytes(t)
+        net.manifestText = JSONObject(T.manifestJson("v9", main)).put("commit", sha).toString()
+        net.etag = "\"v9\""
+        return Library(dir, net, raw + "main/") { clock }.also { libs += it }
+    }
+
+    @Test fun catalogMissingInPinnedCommitIsTakenFromMain() {
+        // Der Katalog entsteht erst nach dem Commit im Manifest: dort liegt noch die alte Fassung.
+        val l = pinnedLib(mapOf("catalog.json" to "{}"), content(games3, baseFiles + gameFiles))
+        val r = l.refresh()
+        assertTrue(r.online)
+        assertTrue(l.baseReady)
+        l.install("a")
+        assertTrue(l.status(l.find("a")!!).installed)
+    }
+
+    @Test fun staleBaseFileIsNotOffline() {
+        val main = content(games3, baseFiles + gameFiles)
+        val l = pinnedLib(mapOf("konto.html" to "alt"), main)
+        net.files["https://raw.githubusercontent.com/o/r/main/konto.html"] = T.bytes("alt")
+        val r = l.refresh()
+        assertTrue("Netz ist da, nur eine Datei passt noch nicht", r.online)
+        assertEquals(3, l.games.size)
+        assertFalse(l.baseReady)
+        try { l.install("a"); fail() } catch (e: IOException) { assertTrue(e.message!!.contains("gerade veröffentlicht")) }
+    }
+
     @Test fun playTimeAndUnsafePaths() {
         val l = lib(); l.refresh(); l.install("b")
         l.addPlayTime("b", 90); l.addPlayTime("b", 30)
