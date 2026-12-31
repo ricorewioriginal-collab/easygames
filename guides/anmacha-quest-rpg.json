@@ -67,7 +67,7 @@
     "Angriff (A, Leertaste, Knopf Angriff): bis zu vier Hiebe als Kombo, der vierte trifft am härtesten. Bogen und Stab schießen aus der Ferne.",
     "Rolle (B, X, Knopf Rolle): kurz unverwundbar. Rollst du genau beim Einschlag, wird die Zeit langsam und du bekommst IP.",
     "Ziel (X am Controller, F, Q/E, Knopf Ziel): wechselt den fixierten Gegner, die Kamera blickt zu ihm.",
-    "Befehle (Y, M, Knopf Befehle): Taktikpause. Die Zeit steht, du wählst Magie, IP-Künste, Gegenstände oder Flucht wie im Rundenkampf.",
+    "Künste (Y, M, Knopf Künste): Schnellmenü mit Magie, IP-Künsten, Gegenständen und Flucht. Die Zeit läuft dabei langsam weiter. Angriffe treffen das fixierte Ziel, Heilung geht automatisch an den Verletztesten, ohne Zielabfrage.",
     "Rote Kreise am Boden zeigen, wo gleich ein Angriff einschlägt. Raus aus dem Kreis oder rollen!"
    ]
   },
