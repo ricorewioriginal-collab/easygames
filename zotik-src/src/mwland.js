@@ -2,6 +2,7 @@
 // Jeder Bau bekommt Kollision nur dort, wo er sichtbar steht (Kreisketten entlang der Wände, siehe solidBox in maerchen.js).
 import { makeGulliverLand } from './mwland-gulliver.js';
 import { robinLand } from './mwrobinland.js';
+import { tiefeLand } from './mwtiefeland.js';
 export function makeLand({ T, G, M, mk, glow }) {
   // Kleine Bausteine, die mehrere Welten nutzen
 const dark = c => ((c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11) < 90;
@@ -660,5 +661,6 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
   };
   LAND.gulliver = makeGulliverLand(kit);
   LAND.robinhood = robinLand({ T, G, M, mk }, kit);
+  Object.assign(LAND, tiefeLand({ T, G, M, mk }, kit));
   return { LAND, kit };
 }
