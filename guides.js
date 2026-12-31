@@ -577,17 +577,18 @@ window.EASYGAMES_GUIDES = {
   ]
  },
  "sendemast-sumo": {
-  "anleitung": "Sendemast-Sumo ist eine Party-Prügelei in 3D: Sumo-Ringer stehen auf einer Plattform ganz oben auf einem Sendemast über den Wolken. Schubst die anderen über den Rand – wer zuletzt oben steht, gewinnt die Runde. Nach kurzer Zeit bröckelt die Plattform Ring für Ring (der Rand blinkt vorher rot), am Ende schrumpft sie immer weiter. 💨 Schubs ist ein kurzer Sprint, der viel stärker schiebt; 💥 Stampfer ist ein Sprung mit Druckwelle bei der Landung – in der Luft kann dich niemand schubsen. Power-ups: 🍔 Mega (groß und schwer), ⚡ Turbo, 🛡️ Schild, 💥 Druckwelle. Fünf Arenen: Abendrot, Eiszacken (rutschig), Sturmmast (Böen), Gewitterspitze (Blitze) und Wackelturm (kippt). Modi: 🏆 Turnier (5 Masten gegen je 3 immer stärkere Gegner, Punkte für die Rangliste), ⚡ Schnelles Spiel, 🎮 Lokal (bis zu 4 an einem Gerät mit zwei Tastatur-Belegungen und Controllern, Start schon mit einem Menschen, den Rest übernimmt der Computer) und 🌐 Online & Handys (bis zu 8 Handys als Controller per QR-Code, Lücken füllt der Computer). Acht erfundene Kämpfer mit eigenen Fantasie-Sendern.",
+  "anleitung": "WUCHTKRONE ist die neue Fassung von Sendemast-Sumo: Zwölf tierische Sumo-Meister kämpfen in zwölf 3D-Arenen um die Krone. Stoß die anderen vom Ring, wer zuletzt oben steht, gewinnt die Runde. Der Ring bricht von außen nach innen (der Rand blinkt vorher). Schubs ist ein kurzer Sturmlauf, Stampfer ein Sprung mit Druckwelle (in der Luft trifft dich nichts), mit Griff packst und wirfst du Gegner, und ist dein Balken voll, löst du mit Wucht die Spezialkraft deines Ringers aus. Fällst du, rettet dich der Stampfer einmal pro Runde. Spielarten: 👑 Kronenweg (30 Kämpfe, 6 Wächter, 90 Sterne), ⚔️ Schnellkampf (bis 8 Ringer, Teams, Spezialregeln), 🌊 Endlos-Ansturm, 🏆 Meisterschaft mit Bestenliste, 🎯 Tagesprüfung, 🎮 Zu mehreren (2 bis 4 an einem Gerät) und 🌐 Online & Handys (bis zu 8, Beitritt per Link oder QR-Code von überall, das Handy ist der Controller und zeigt den Ring). Im 🥋 Dojo gibt es neue Farben gegen Ehre.",
   "steuerung": [
-   "Tastatur links: WASD laufen, Leertaste/F Schubs, Shift/G Stampfer. Tastatur rechts: Pfeile, Enter/L Schubs, K/Shift rechts/Ziffernblock 0 Stampfer. Esc/P Pause.",
-   "Touch: linker Daumen auf den Stick, rechts 💨 Schubs und 💥 Stampfer.",
-   "Gamecontroller: Stick/Steuerkreuz laufen, A Schubs, B/X Stampfer, Start Pause – bis zu 4 Controller; im Menü Steuerkreuz und A.",
-   "Online: Das Handy ist der Controller (Stick und zwei Knöpfe), gekämpft wird auf dem großen Bildschirm."
+   "Tastatur: WASD oder Pfeile laufen, Leertaste Schubs, Shift Stampfer, E Griff und Wurf, Q Wucht. Esc/P Pause.",
+   "Zweiter Spieler an der Tastatur: Pfeile, Enter Schubs, Shift rechts Stampfer, Punkt Griff, Minus Wucht.",
+   "Touch: linker Daumen auf den Stick, rechts SCHUBS, STAMPF, GRIFF und WUCHT.",
+   "Gamecontroller: Stick/Steuerkreuz laufen, A Schubs, B Stampfer, X Griff, Y oder RB Wucht, Start Pause, bis zu 4 Controller.",
+   "Fernbedienung: Pfeile laufen, OK Schubs, OK doppelt Griff, OK halten Stampfer oder Wucht, Zurück Pause."
   ],
   "tipps": [
-   "Stell dich zwischen Gegner und Mitte – dann schubst du nach außen und nicht ins Leere.",
-   "Kommt ein Schubs auf dich zu: Stampfer! In der Luft prallt alles ab, und bei der Landung schiebst du zurück.",
-   "Auf Eis nie mit Vollgas zum Rand – du rutschst weiter, als du denkst."
+   "Bleib zwischen Gegner und Mitte, dann schiebst du nach außen.",
+   "Kommt ein Schubs auf dich zu: Stampfer! In der Luft geht er ins Leere.",
+   "Fällst du über den Rand, drück sofort Stampfer. Der Rettungssprung klappt einmal pro Runde."
   ]
  },
  "deluxe-2048": {

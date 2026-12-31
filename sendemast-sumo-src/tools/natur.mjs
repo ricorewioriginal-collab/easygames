@@ -1,0 +1,10 @@
+// Zieht die benoetigten Poly-Haven-Baeume und -Felsen (CC0) aus ../zotik/models/ph/ph.glb und Texturen aus ../zotik/tex.
+// Aufruf: GT=/pfad/node_modules node tools/natur.mjs
+import { createRequire } from 'module'; import path from 'path'; import fs from 'fs';
+const req = createRequire(path.join(process.env.GT, 'x.js')), { NodeIO } = req('@gltf-transform/core'), { ALL_EXTENSIONS } = req('@gltf-transform/extensions'), { prune, dedup, meshopt, textureCompress } = req('@gltf-transform/functions'), { MeshoptDecoder, MeshoptEncoder } = req('meshoptimizer'), sharp = req('sharp');
+await MeshoptDecoder.ready; await MeshoptEncoder.ready; const H = path.dirname(new URL(import.meta.url).pathname), Z = H + '/../../zotik/', O = H + '/../../sendemast-sumo/assets/';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
+const N = ['laub4', 'laub1', 'tanne1', 'tanne2', 'kiefer1', 'kahl1', 'totbaum1', 'busch1', 'farn1', 'gras1', 'fels1', 'fels2', 'moosfels1', 'wuestenfels1', 'mondfels1', 'felswand'], d = await io.read(Z + 'models/ph/ph.glb');
+for (const n of d.getRoot().listNodes()) if (n.getMesh() && !N.includes(n.getName().replace(/_(m\d|krone)$/, ''))) n.dispose();
+await d.transform(prune(), dedup(), textureCompress({ encoder: sharp, targetFormat: 'webp', quality: 82, resize: [1024, 1024] }), meshopt({ encoder: MeshoptEncoder, level: 'medium' })); await io.write(O + 'natur.glb', d); console.log('natur.glb', fs.statSync(O + 'natur.glb').size >> 10, 'KB', d.getRoot().listNodes().map(n => n.getName()).join(' '));
+fs.mkdirSync(O + 'tex', { recursive: true }); let s = 0; for (const t of ['stone', 'sand', 'snow', 'rock', 'wood', 'marble', 'cobble', 'grass', 'mud', 'coral', 'slate', 'plaster']) for (const k of ['d', 'n']) { const f = O + 'tex/' + t + '_' + k + '.webp'; await sharp(Z + 'tex/' + t + '_' + k + '1k.jpg').resize(768, 768).webp({ quality: k === 'n' ? 84 : 76 }).toFile(f); s += fs.statSync(f).size; } console.log('Texturen', s >> 10, 'KB');
