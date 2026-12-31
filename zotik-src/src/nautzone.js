@@ -21,6 +21,7 @@ export function createNautZone(c) {
   const lakeAt = (x, z) => { const L = Z && Z.lake; return L && Math.hypot(x - L.x, z - L.z) < L.r * 1.05 && c.hgt(x, z) < L.wl - .1 ? L : null; };
 
   function foeMesh(kind, col) {
+    { const F = c.fig && c.fig({ sky: 'rochen', sea: 'seeschlange' }[kind] || 'tiefseefisch', col); if (F) { const g = new T.Group(), b = new T.Group(); g.add(b); b.add(F.root); F.root.scale.setScalar(kind === 'sky' ? 1.5 : 1.35); F.root.position.y = kind === 'sea' ? -.6 : kind === 'deep' ? -.9 : -.5; return { g, b }; } }
     const g = new T.Group(), b = new T.Group(); g.add(b); const C = M(col, { r: .5 }), E = M(0xffffff, { e: 0xffffff, ei: 2 });
     if (kind === 'sky') {   // Wolkenrochen
       const w = mk(G.oct, C, 0, 0, 0, 2.2, .35, 1.4); b.add(w); b.add(mk(G.sph, M(col, { e: col, ei: .6 }), 0, .15, .6, .5, .35, .6));

@@ -6,7 +6,7 @@
 // und taucht am Ende in den Himmel der neuen Welt ein – Hindernisse, Nebel und Planet passen zur Zielwelt (from/to-Themen).
 import * as T from 'three';
 
-export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVec, sfx, hud, fireHeld = () => false, invertY = () => false }) {
+export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVec, sfx, hud, netz, fireHeld = () => false, invertY = () => false }) {
   let F = null;
   const R = (a, b) => a + Math.random() * (b - a);
 
@@ -129,6 +129,9 @@ export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVe
     const ti = new T.Group(), dark = new T.MeshStandardMaterial({ color: 0x1a1030, roughness: .8, flatShading: true }), eye = new T.MeshBasicMaterial({ color: 0xff4a8a });
     const body = new T.Mesh(new T.IcosahedronGeometry(14, 1), dark); body.scale.set(1.5, .8, 1); ti.add(body);
     for (const sx of [-1, 1]) { const e = new T.Mesh(new T.SphereGeometry(1.8, 8, 6), eye); e.position.set(sx * 6, 2, 11); ti.add(e); const w = new T.Mesh(new T.ConeGeometry(7, 34, 4), dark); w.rotation.z = sx * 1.45; w.position.set(sx * 26, 2, 0); ti.add(w); }
+    /* richtige Figuren statt Grundformen, sobald sie geladen sind: Risslinge als kleine Gegner, der Abyss als Riese */
+    if (netz) { netz('rissling', 0x9a6aff, 1.5, .5).then(q => { for (const m of [...f.obj.filter(o => o.kind === 'drone' || o.kind === 'swoop'), ...f.wild].map(o => o.m)) { m.geometry = q.geo; m.material = q.mat; } f.droneG = q.geo; f.droneM = q.mat; }).catch(() => {});
+      netz('abyss', 0x5a4ab8, 15, .35).then(q => { while (ti.children.length) ti.remove(ti.children[0]); ti.add(new T.Mesh(q.geo, q.mat)); }).catch(() => {}); }
     ti.visible = false; f.scene.add(ti); f.titan = { g: ti, t: -1, at: R(.3, .5) };
   }
   function debris(p, color, n, sp = 7) {
@@ -243,8 +246,8 @@ export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVe
     for (let i = f.shots.length - 1; i >= 0; i--) { const m = f.shots[i]; m.position.z -= 120 * dt; m.position.x += m.userData.vx * dt; if (m.position.z < -170) { f.scene.remove(m); f.shots.splice(i, 1); } }
     for (let i = f.obj.length - 1; i >= 0; i--) {
       const o = f.obj[i], m = o.m, spd = sp * (o.slow > 0 ? .5 : 1); m.position.z += spd * dt; o.ph += dt; if (o.slow > 0) o.slow -= dt;
-      if (o.kind === 'drone') { m.position.x += Math.sin(o.ph * 2) * dt * 4; m.rotation.y += dt * 3; }
-      else if (o.kind === 'swoop') { if (m.position.z > -90 && m.position.z < -10) { m.position.x += (f.x - m.position.x) * dt * 1.6; m.position.y += (f.y - m.position.y) * dt * 1.6; } m.rotation.y += dt * 5; m.rotation.z += dt * 2; }
+      if (o.kind === 'drone') { m.position.x += Math.sin(o.ph * 2) * dt * 4; m.rotation.y = Math.sin(o.ph * 1.5) * .5; m.rotation.z = Math.sin(o.ph * 2) * .3; }
+      else if (o.kind === 'swoop') { if (m.position.z > -90 && m.position.z < -10) { m.position.x += (f.x - m.position.x) * dt * 1.6; m.position.y += (f.y - m.position.y) * dt * 1.6; } m.rotation.y = 0; m.rotation.z += dt * 3; }
       else if (o.kind === 'rock') { m.rotation.x += dt * .8; m.rotation.y += dt * .5; }
       else if (o.kind === 'pu') { m.rotation.y += dt * 2.5; m.children[1].rotation.x += dt * 3; }
       else if (o.kind === 'ring') m.rotation.z += dt;
@@ -277,7 +280,7 @@ export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVe
     for (let i = f.wild.length - 1; i >= 0; i--) {
       const w = f.wild[i]; w.z += sp * dt * w.sp; w.a += dt * 1.6 * w.sp;
       w.m.position.set(w.side * (14 + Math.abs(Math.sin(w.a * .7)) * w.amp) + Math.sin(w.a * 2 + w.i) * 3, Math.sin(w.a * 1.3 + w.i) * 9 + 2, w.z);
-      w.m.rotation.y += dt * 4; w.m.rotation.x += dt * 2;
+      w.m.rotation.y = Math.sin(w.a * 2) * .6; w.m.rotation.z += dt * 2;
       let dead = w.hp <= 0;
       if (!dead) for (let j = f.shots.length - 1; j >= 0; j--) { const s = f.shots[j]; if (s.position.distanceTo(w.m.position) < 1.8) { f.scene.remove(s); f.shots.splice(j, 1); dead = true; f.kills++; f.got += 1; break; } }
       if (dead) { debris(w.m.position, 0xb06aff, 6); sfx('hit'); }

@@ -29,14 +29,14 @@ export function createArena(c) {
     if (c.ED['arA' + k]) return; const C = c.CHP[k]; if (!C) return;
     const mk = (key, d, make, ex) => { c.ED[key] = Object.assign({ hp: d[1], dmg: Math.round(d[2] * .8), xp: Math.round(d[1] * .3), spd: 3.4, aggro: 60, rng: 9, wind: .8, cool: 2.4, sc: 1, sh: [k, k * 2 + 2], col: d[3], name: d[0], make }, ex); c.WLD().edKeys.push(key) };
     const own = (sl, d, fb) => () => c.makeCreature(k, sl, d[3]) || fb();
-    mk('arA' + k, C.A, own('A', C.A, () => c.tint(c.makeRiftling(), C.A[3], .6)), { base: 'rift', ranged: true, hov: 1.3 });
+    mk('arA' + k, C.A, own('A', C.A, () => c.tint(c.makeRiftling(), C.A[3], .6)), { base: 'rift', ranged: true, hov: c.schwebt(k) ? 1.3 : 0 });
     mk('arB' + k, C.B, own('B', C.B, () => c.tint(c.makeWolf(false), C.B[3], .5)), { base: 'wolf', spd: 5.8, rng: 2.5, wind: .6, cool: 1.3 });
     mk('arM' + k, C.M, own('M', C.M, () => c.tint(c.makeWolf(false), C.M[3], .55)), { kit: c.MKIT[k], base: 'wolf', spd: 5.2, rng: 3.4, wind: .75, cool: 1.1, sc: 1.55, mini: true });
     mk('arX' + k, C.X, own('X', C.X, () => c.tint(c.makeWolf(true), C.X[3], .45)), { kit: c.BKIT[k], base: 'wolf', spd: 5.4, rng: 4.6, wind: .7, cool: 1.1, sc: 2, boss: true, sub: C.X[4], p2t: C.X[0] + ' bäumt sich auf!', minion: 'arA' + k });
   }
   function ensureSup(q) {
     const key = 'ars_' + q.id; if (c.ED[key]) return; ensure(10);
-    c.ED[key] = { hp: 900, dmg: 40, xp: 400, spd: 5.6, aggro: 60, rng: 4.8, wind: .65, cool: 1, sc: 2.5, sh: [80, 140], col: q.col, name: q.n, make: () => c.tint(c.makeWolf(true), q.col, .55), kit: q.kit, base: 'wolf', boss: true, sub: q.sub, p2t: q.n + ' entfesselt seine Kraft!', minion: 'arA10' };
+    c.ED[key] = { hp: 900, dmg: 40, xp: 400, spd: 5.6, aggro: 60, rng: 4.8, wind: .65, cool: 1, sc: 2.5, sh: [80, 140], col: q.col, name: q.n, make: () => c.fig({ urwolf: 'urwolf', aschen: 'orun', kern: 'kern' }[q.id], { aschen: 0x5a2a2a }[q.id] || q.col) || c.tint(c.makeWolf(true), q.col, .55), kit: q.kit, base: 'wolf', boss: true, sub: q.sub, p2t: q.n + ' entfesselt seine Kraft!', minion: 'arA10' };
     c.WLD().edKeys.push(key);
   }
   const base = () => { const W = c.WLD(); return W && W.lv ? W.lv : c.WLV[3] };
@@ -156,5 +156,5 @@ export function createArena(c) {
   /* Nach einer geretteten Welt: Hinweis auf neue Turniere */
   function news(n) { const fl = finList().length; for (const q of CUPS) if (!q.ending && fl === q.need) return c.toast('🏟️ Die Arena in Valdoria öffnet den ' + q.n); if (n === 10) c.toast('🏟️ In der Arena von Valdoria wartet bald das Platinturnier') }
   function stat() { const A = R(); if (!A.pts && !Object.keys(A.cup).length) return ''; return '<div class="row"><span>🏟️ Arena: ' + CUPS.filter(q => A.cup[q.id]).map(q => q.em).join(' ') + ' ' + Object.keys(A.sup).length + '/3 Superbosse</span><span>' + A.pts + ' Punkte</span></div>' }
-  return { build, kill, abort, open, news, stat, board, run, CUPS, SUPERS, finList, ensure };
+  return { build, kill, abort, open, news, stat, board, run, CUPS, SUPERS, finList, ensure, ensureSup };
 }

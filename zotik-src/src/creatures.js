@@ -3,7 +3,7 @@ let _rb = null; const RBOX = () => _rb || (_rb = new RoundedBoxGeometry(1, 1, 1,
 // Eigene Gegner je Welt: jede Welt hat eigene Körperformen statt umgefärbter Riftlinge/Wölfe.
 // Schwebende Fernkämpfer (base 'rift') liefern {root, body, sh}, Nahkämpfer (base 'wolf') {root, body, head, legs[4], tail} –
 // genau das, was die Animation in main.js bewegt (sh kreisen, legs[0]/[3] gegen legs[1]/[2], tail, head).
-export function createCreatures({ T, mk, G, M, glow, mergeStatic, SK, TF }) {
+export function createCreatures({ T, mk, G, M, glow, mergeStatic, SK, TF, VG, FL }) {
   // Weichere Formen: abgerundete Kästen und fein unterteilte Kugeln/Kegel statt kantiger Grundkörper
   G = Object.assign({}, G, { box: RBOX(), sph0: G.sph, cone0: G.cone, cyl0: G.cyl });
   const C = (h, o) => (SK && !(o && (o.e !== undefined || o.t || o.m))) ? SK(h, o) : M(h, o), E = (h, i) => M(h, { e: h, ei: i ?? 1.6 });
@@ -174,7 +174,8 @@ export function createCreatures({ T, mk, G, M, glow, mergeStatic, SK, TF }) {
     7: ['funke', 'kaefer', 'schmiede', 'drache'],
     8: ['falter', 'vergessen', 'nullgolem', 'uhr'],
     9: ['stern', 'vogel', 'tempel', 'sonne'],
-    10: ['spiegel', 'echo', 'kristall', 'kristalldrache']
+    10: ['spiegel', 'echo', 'kristall', 'kristalldrache'],
+    11: ['geist', 'vergessen', 'nullgolem', 'nullschatten']
   };
   // Weitere Arten je Welt (Fernkämpfer C, Nahkämpfer D) – eigene Namen und Farben, damit jede Welt mehr Vielfalt hat
   const PLAN2 = {
@@ -191,8 +192,9 @@ export function createCreatures({ T, mk, G, M, glow, mergeStatic, SK, TF }) {
     11: [['spiegel', 'Risswirbel', 0xff9af0], ['echo', 'Rissritter', 0xc8a0ff]]
   };
   /* richtige Figuren (tierfig.js) statt der Grundformen; die Grundformen bleiben als Ersatz */
-  const NEU = { funke: 'funke', falter: 'falter', stern: 'stern', spiegel: 'spiegelspinne', sphinx: 'sphinx', krabbe: 'krabbe', kaefer: 'kaefer', golem: 'moosgolem', schmiede: 'schmiede', sand: 'sandgolem', rost: 'rostgolem', kristall: 'kristallgolem', schlange: 'seeschlange', vogel: 'schwinge', eisvogel: 'eisvogel', sonne: 'sonnenvogel', drache: 'drache', kristalldrache: 'kristalldrache', koenigin: 'wurzelkoenigin', uhr: 'uhrspinne' }, NEUX = { '3golem': 'pflastergolem', '5kriecher': 'muraene', '6sphinx': 'luchs' };
-  const alt = (kind, col, boss) => hover(kind, col) || walker(kind, col, boss), bau = (kind, col, boss, n) => (TF && TF(NEUX[n + kind] || NEU[kind], col, boss, () => alt(kind, col, boss))) || alt(kind, col, boss);
+  const NEU = { pilz: 'pilz', schleim: 'schleim', geist: 'geist', qualle: 'qualle', kriecher: 'spinne', skorpion: 'skorpion', thornwolf: 'dornwolf', frostwolf: 'frostwolf', rothund: 'wolf', steppenwolf: 'wolf', eisgolem: 'eisgolem', nullgolem: 'nullgolem', funke: 'funke', falter: 'falter', stern: 'stern', spiegel: 'spiegelspinne', sphinx: 'sphinx', krabbe: 'krabbe', kaefer: 'kaefer', golem: 'moosgolem', schmiede: 'schmiede', sand: 'sandgolem', rost: 'rostgolem', kristall: 'kristallgolem', schlange: 'seeschlange', vogel: 'schwinge', eisvogel: 'eisvogel', sonne: 'sonnenvogel', drache: 'drache', kristalldrache: 'kristalldrache', koenigin: 'wurzelkoenigin', uhr: 'uhrspinne' }, NEUX = { '3golem': 'pflastergolem', '5kriecher': 'muraene', '6sphinx': 'luchs' };
+  const alt = (kind, col, boss) => hover(kind, col) || walker(kind, col, boss), bau = (kind, col, boss, n) => (VG && VG(kind, col, boss)) || (TF && TF(NEUX[n + kind] || NEU[kind] || kind, col, boss, () => alt(kind, col, boss))) || alt(kind, col, boss);
+  const schwebt = n => { const k = PLAN[n] && PLAN[n][0]; return !!k && !!FL && FL(NEUX[n + k] || NEU[k] || k); };   // Schwebt der Fernkämpfer dieser Welt oder steht er auf dem Boden?
   function makeExtra(n, i) { const q = PLAN2[n]; if (!q) return null; const [kind, name, col] = q[i]; return { name, col, kind, make: () => bau(kind, col, false, n) }; }
   function makeCreature(n, slot, col) {
     const p = PLAN[n]; if (!p) return null;
@@ -202,5 +204,5 @@ export function createCreatures({ T, mk, G, M, glow, mergeStatic, SK, TF }) {
   // Beliebige Art mit eigener Farbe (Märchenwelten): schwebende Arten über hover(), alle anderen als Läufer
   const HOV = new Set(['pilz', 'schleim', 'geist', 'qualle', 'funke', 'falter', 'stern', 'spiegel']);
   const makeKind = (kind, col, boss) => bau(kind, col, !!boss);
-  return { makeCreature, makeExtra, makeKind, HOV, PLAN };
+  return { makeCreature, makeExtra, makeKind, schwebt, HOV, PLAN };
 }
