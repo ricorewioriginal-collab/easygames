@@ -1,13 +1,13 @@
 // Groove Arena – 3D-Bühne (three.js): Welten, Tänzer-Crew, Kamera, Licht im Takt, Konfetti und Nachbearbeitung.
 // view.js lädt dieses Modul und reicht die Aufrufe des Spiels weiter. Kamera steht frontal: rechts im Bild = linke Seite der Figur (Spiegelbild).
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/loaders/meshopt_decoder.module.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import * as THREE from '../vendor/three/three.module.min.js';
+import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/three/addons/loaders/meshopt_decoder.module.js';
+import { EffectComposer } from '../vendor/three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from '../vendor/three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from '../vendor/three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from '../vendor/three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from '../vendor/three/addons/postprocessing/ShaderPass.js';
 import { buildArena } from './arena3d.js';
 import { buildWorld, WORLDS } from './worlds3d.js';
 import { buildDancers } from './dancer3d.js';

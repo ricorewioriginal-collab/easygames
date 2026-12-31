@@ -1,7 +1,7 @@
 // Groove Arena – Tänzerinnen und Tänzer: realistische Menschen (MakeHuman-Daten, CC0) aus assets3d/, von GACore.joints bewegt.
 // Oberkörper, Arme und Kopf folgen genau der bewerteten Pose. Die Beine laufen über IK mit Fußkontakt: Füße bleiben stehen, bis ein Schritt nötig ist.
-import * as THREE from 'three';
-import * as SU from 'three/addons/utils/SkeletonUtils.js';
+import * as THREE from '../vendor/three/three.module.min.js';
+import * as SU from '../vendor/three/addons/utils/SkeletonUtils.js';
 import { buildAvatars, furBeard, curls } from './avatar3d.js';
 
 const V3 = THREE.Vector3, Q = THREE.Quaternion, UP = new V3(0, 1, 0), FEM = /^(nina|mira|yuki|fenja|sophie|nova|greta)$/;

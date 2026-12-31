@@ -1,7 +1,7 @@
 // Groove Arena (Grundlage: show-me-your-voice/js/avatar3d.js) – Figur aus dem Charakter-Editor aus Einzelteilen (assets3d/ava): Körper + Outfit, Frisur, Bart, Accessoire, Piercing.
 // Alle Teile sind auf demselben Körper erzeugt (tools/smyv-cast) und hängen am selben Skelett. Farben kommen erst hier dazu.
-import * as THREE from 'three';
-import * as SU from 'three/addons/utils/SkeletonUtils.js';
+import * as THREE from '../vendor/three/three.module.min.js';
+import * as SU from '../vendor/three/addons/utils/SkeletonUtils.js';
 
 const SKIN = [[1, 0.9, 0.86], [1, 0.8, 0.68], [0.82, 0.55, 0.4], [0.6, 0.36, 0.24], [1.75, 1.6, 1.5], [0.95, 0.88, 0.85]];   // Faktor auf die Hautvorlage je Hautton
 const SKIN_L = [0.86, 0.79, 0.65, 0.52, 0.39, 0.26];   // Helligkeit der sechs Vorlagen-Hauttöne

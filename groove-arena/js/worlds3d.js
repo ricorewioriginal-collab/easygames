@@ -1,6 +1,6 @@
 // Groove Arena – Bühnenwelten: Skyline, Sonnenuntergang am Strand, Weltraum, Disco und Polarlicht. Alles aus Geometrie und Shadern (keine Bilddateien).
 // Die Bühne mit Spiegelboden kommt aus arena3d.js (base) und bleibt in jeder Welt gleich.
-import * as THREE from 'three';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 export const WORLDS = { arena: 'Show-Arena', city: 'Skyline', beach: 'Sonnenstrand', space: 'Weltraum', disco: 'Disco', aurora: 'Polarlicht' };
 const HU = src => src.replace(/HU\(([^)]*)\)/g, 'clamp(abs(mod((hue+$1)*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.)');

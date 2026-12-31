@@ -1,7 +1,7 @@
 // Groove Arena – Show-Arena (Grundlage: show-me-your-voice/js/arena3d.js): spiegelnde Bühne, LED-Wand, Traversen, Moving Heads, Lichtstrahlen und Publikum.
 // Bewegung und Leuchten rechnet die Grafikkarte (Shader), damit das Handy trotz voller Halle flüssig bleibt.
-import * as THREE from 'three';
-import { Reflector } from 'three/addons/objects/Reflector.js';
+import * as THREE from '../vendor/three/three.module.min.js';
+import { Reflector } from '../vendor/three/addons/objects/Reflector.js';
 
 const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
