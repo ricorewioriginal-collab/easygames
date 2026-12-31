@@ -10,7 +10,7 @@ BI.createFlair = function (G) {
   const day = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   const S = () => save.flair || (save.flair = {});
   function spot(O, f0, avoid) {
-    const ok = (x, z) => W.groundY(x, z) < .3 && !W.onRoad(x, z) && W.free(x, z, 2.6) && !(avoid || []).some(q => Math.hypot(q.x - x, q.z - z) < 14);
+    const ok = (x, z) => W.groundY(x, z) < .3 && !W.onRoad(x, z) && !W.imHaus(x, z, 2.6) && W.free(x, z, 2.6) && !(avoid || []).some(q => Math.hypot(q.x - x, q.z - z) < 14);
     for (const f of [f0, f0 - .12, f0 + .12, .3, .8]) for (let i = 0; i < 32; i++) { const a = i / 32 * TAU + 1.9, x = O.x + Math.sin(a) * O.R * f, z = O.z + Math.cos(a) * O.R * f; if (ok(x, z)) return { x, z }; }
     return { x: O.x, z: O.z + O.R * .3 };
   }

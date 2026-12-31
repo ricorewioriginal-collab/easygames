@@ -16,7 +16,7 @@ const r = await p.evaluate(async () => {
   { const sv = __bi.save; (sv.wunsch = sv.wunsch || {}).cave = 1; } /* Lichtgrotte öffnet erst nach dem Schlucht-Rätsel */
   const bad = []; let built = 0;
   for (const d of D) {
-    P.veh = null; P.x = d.x; P.z = d.z; P.y = 0; P.vy = 0; await sl(40); const n = K.near();
+    P.veh = null; P.x = d.x; P.z = d.z; P.y = d.y || 0; P.vy = 0; await sl(40); const n = K.near();
     if (!n || n.k !== 'door' || n.d !== d) { bad.push('near:' + d.name); continue; }
     K.act(n); await sl(40); if (!K.inside || P.x < 2800) { bad.push('enter:' + d.name); continue; } built++;
     const R = K.inside; const m = W.resolve(P.x, P.z, .45, {}); if (Math.hypot(m.x - P.x, m.z - P.z) > .05) bad.push('stuck:' + d.name);
@@ -32,6 +32,11 @@ const r = await p.evaluate(async () => {
   out.stars = (save.stars | 0) - st0; out.chestOnce = Object.keys(save.innen.c).length === 1;
   out.npc = !!R.npc && R.npc.c.group.visible && b.town.folk.includes(R.npc);
   K.leave();
+  /* Mehrere Stockwerke: jede Treppe hinauf bis ganz oben und wieder hinunter; in jedem Schloss wohnt jemand Eigenes */
+  { const hoch = []; let etagen = 0; for (const d of D) { K.enter(d); let R = K.inside; const n = R.floors; if (n < 2) { K.leave(); continue; } for (let f = 1; f <= n; f++) { const l = R.items.find(i => i.type === 'lift'); if (!l) { hoch.push('keine Treppe:' + d.name + f); break; } P.x = l.x; P.z = l.z; await sl(20); K.act({ k: 'initem', i: l }); R = K.inside; if (R.fl !== f % n) hoch.push(d.name + ' ' + R.fl); const m = W.resolve(P.x, P.z, .4, {}); if (Math.hypot(m.x - P.x, m.z - P.z) > .3) hoch.push('steckt:' + d.name + f); etagen++; } K.leave(); } out.hoch = hoch; out.etagen = etagen;
+    out.leute = D.filter(d => BI.INNEN_GROSS.includes(d.kind) && !(BI.INNEN_LEUTE[d.name] || []).length).map(d => d.name); }
+  /* Mitmach-Stationen: jede Sorte einmal spielen und lösen */
+  { const da = {}; for (const d of D) { if (Object.keys(da).length >= Object.keys(BI.STATION).length) break; K.enter(d); for (let f = 0; f < K.inside.floors; f++) { if (f) K.act({ k: 'initem', i: K.inside.items.find(i => i.type === 'lift') }); for (const i of K.inside.items) if (i.type === 'spiel' && !da[i.f]) { K.act({ k: 'initem', i }); da[i.f] = K.busy() ? 'auf' : 'zu'; if (K.busy() && K.spiele.cur.sol) { for (let v = 0; v < 90 && !(save.innen.p[d.id + i.f] | 0); v++) { K.spiele.cur.sol(); await sl(110); } da[i.f] = (save.innen.p[d.id + i.f] | 0) >= 1 ? 'gelöst' : 'offen'; } K.spiele.close(); } } K.leave(); } out.stationen = da; out.stSoll = Object.keys(BI.STATION); }
   /* Laden */
   const ld = D.find(d => d.kind === 'laden'); if (ld) { P.x = ld.x; P.z = ld.z; await sl(40); K.act(K.near()); await sl(40); out.shop = await goAct('shop'); out.shopOpen = !!K.panel && K.busy(); document.body.removeChild(K.panel); K.panel = null; K.leave(); }
   /* Themen-Häuser: Bewohner passt zur Welt, Mitmach-Ding schenkt einmal etwas, wer bis an die Tür läuft, geht hinaus */
@@ -50,5 +55,7 @@ ok(!r.bad.length && r.built === r.n, 'jede Tür: finden → betreten → Raum be
 ok(r.chest === 'ok' && r.chest2 === 'ok' && r.chestOnce, 'Truhe nur einmal'); ok(r.table === 'ok' && r.shelf === 'ok' && r.bed === 'ok', 'Tisch, Regal, Bett'); ok(r.stars >= 2, 'Sterne für Entdecken, Truhe, Snack (' + r.stars + ')'); ok(r.npc, 'Bewohner im Raum');
 ok(r.shop === 'ok' && r.shopOpen, 'Laden: Einkaufsfenster'); ok(r.hdoor && r.hnear && r.hin, 'Uralte Höhle ist begehbar'); ok(r.hsave, 'Höhlen-Besuch gespeichert');
 ok(r.themeNpc === 'Wirtin Grete', 'Gasthaus hat passende Bewohnerin (' + r.themeNpc + ')'); ok(r.funNear && r.funGift, 'Mitmach-Ding: erreichbar, Geschenk nur einmal'); ok(r.autoLeave, 'An der Tür hinausgehen');
+ok(!r.hoch.length && r.etagen > 20, 'Treppen: alle Stockwerke erreichbar (' + r.etagen + ') ' + r.hoch.join(' ')); ok(!r.leute.length, 'Schlösser haben eigene Bewohner ' + r.leute.join(' '));
+ok(r.stSoll.every(k => r.stationen[k] === 'gelöst'), 'alle Mitmach-Stationen spielbar ' + JSON.stringify(r.stationen));
 ok(errs.length === 0, 'keine JS-Fehler ' + errs.slice(0, 3).join(' | '));
 await browser.close(); console.log(fails ? fails + ' FEHLER' : 'ALLES OK'); process.exit(fails ? 1 : 0);

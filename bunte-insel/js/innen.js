@@ -48,6 +48,18 @@ BI.registerDoors = function (W) {
   wo(181, -179, 'haus', 'Bauhaus', 'bauland', 0, -150); wo(207, -148, 'huette', 'Bauhütte', 'bauland', 0, -150); wo(207, -174, 'werkstatt', 'Werkstatt-Haus', 'bauland', 0, -150);
   wo(246, 8, 'laden', 'Park-Büro', 'park', 200, 0); wo(-266, -162, 'haus', 'Hafenhaus', 'dampf', -230, -150); wo(-301, -135, 'kapitaen', 'Kapitänshaus', 'dampf', -270, -150); wo(240, 184, 'turm', 'Funkturm', 'radio', 200, 170);
   wo(-66, 60, 'turm', 'Wasserturm', 'insel', 0, 0); wo(162, -28, 'haus', 'Ferienhaus', 'insel', 100, 0); wo(-165, -11, 'huette', 'Bauernhütte', 'insel', -100, 0);
+  /* Schlösser, Türme und Schiffe. Die Nummer einer Tür steht im Spielstand: neue Türen immer hier unten anhängen!
+     lt = Tür an einer festen Stelle: (a,b) Platz vor der Tür, (da,db) Blickrichtung hinaus, y Höhe, tor = großes Portal statt Haustür */
+  const lt = (I, a, b, da, db, kind, name, isle, o) => { const c = I.at(a, b), t = I.at(a + da, b + db); return BI.addDoor(Object.assign({ x: c.x, z: c.z, h: Math.atan2(t.x - c.x, t.z - c.z), kind, name, isle }, o)); };
+  if (M) { lt(M, 38, -9.7, 0, 1, 'schloss', 'Schloss Sternenglanz', 'maerchen', { tor: 'gold' }); lt(M, -10, -34.8, 0, 1, 'eispalast', 'Eispalast Frostgipfel', 'maerchen', { tor: 'eis' }); lt(M, -10, 33.8, 0, -1, 'felsburg', 'Königsfels', 'maerchen', { tor: 'fels' });
+    lt(M, -53.2, -43.6, 1, 0, 'schiff', 'Salzige Möwe', 'maerchen', { y: 2.4 }); lt(M, 27.1, -30, -1, 0, 'baumhaus', 'Baumhaus Nimmerland', 'maerchen', { y: 4.5 }); }
+  if (R) { lt(R, 2.9, -8.6, -1, 0, 'pruefturm', 'Kammern des Prüfungsturms', 'raetsel', { y: 0, tor: 'fels' }); lt(R, -8.6, 0, -1, 0, 'himmelsschloss', 'Himmelsfestung', 'raetsel', { y: 72, tor: 'gold' }); }
+  if (S) { lt(S, 58.4, -38, -1, 0, 'zauberturm', 'Schleier-Turm', 'schluessel', { y: 6.3 }); lo(S, 6, 44, -1, 0, 'raumschiff', 'Sternenschiff', 'schluessel'); }
+  if (BI.HUEPF && W.spots.huepfCastle) { const c = W.spots.huepfCastle; BI.addDoor({ x: c.x, z: c.z0 + 1.7, h: 0, kind: 'felsburg', name: 'Burg Felsenstein', isle: 'huepf', tor: 'fels' }); }
+  if (BI.DRACHEN) BI.addDoor({ x: BI.DRACHEN.x + 24, z: BI.DRACHEN.z + 17, h: Math.atan2(-24, -17), kind: 'drachenburg', name: 'Drachenburg', isle: 'drachen', tor: 'fels', burg: 1 });
+  if (BI.ZOTIK) BI.addDoor({ x: BI.ZOTIK.x - 38 * BI.ZOTIK.S, z: BI.ZOTIK.z - 42 * BI.ZOTIK.S, h: Math.atan2(38, 42), kind: 'himmelsschloss', name: 'Schloss am Himmel über Lunaris', isle: 'zotik', tor: 'licht' });
+  BI.doorToward(-160, -36, 3.3, 0, 0, 'leuchtturm', 'Leuchtturm', 'insel'); wo(0, -326, 'uhrturm', 'Stadt-Uhrturm', 'city', 0, -300);
+  for (const [x, z, w, d, k, n] of [[-34, -327, 14, 9, 'hochhaus', 'Büro-Hochhaus'], [-12, -330, 12, 9, 'bank', 'Tresorraum der Bank'], [14, -329, 14, 10, 'hotel', 'Hotelzimmer'], [36, -326, 12, 9, 'kaufhaus', 'Kaufhaus, 1. Etage']]) BI.addDoor({ x: x + w / 2 - 2.2, z: z - d / 2 + 1.7, h: 0, kind: k, name: n, isle: 'city', lift: 1 });
 };
 
 /* Türmatten und goldene Türrahmen (sichtbar, damit Kinder die Tür finden) – nach dem Bau aller Inseln aufrufen */
@@ -55,12 +67,27 @@ BI.buildDoorMarks = function (c) {
   const { st, lamp, W } = c; W.doors = BI.DOORS;
   for (const d of BI.DOORS) {
     if (d.nomark) continue; /* eigenes Tor in der Welt (z. B. Lichtgrotte) */
-    st.disc(d.x, d.z, 1.1, .05, 0xffd23f, 16); st.disc(d.x, d.z, .75, .06, 0xfff0a0, 16);
-    /* sichtbare Haustür an der Wand (Rahmen, Tür, Knauf, Fenster, Laterne, Stufe) – Wand liegt ca. .85 hinter dem Türplatz */
-    const nx = Math.sin(d.h), nz = Math.cos(d.h), tx = nz, tz = -nx, wx = d.x - nx * .85, wz = d.z - nz * .85, col = [0x8a4a2a, 0x3a6ad8, 0xc23a3a, 0x2f9a5a][d.id % 4];
-    st.box(wx, 0, wz, 2.3, 3.1, .22, 0xf6e6c8, d.h); st.box(wx + nx * .06, 0, wz + nz * .06, 1.8, 2.7, .2, col, d.h); st.box(wx + nx * .17, 1.3, wz + nz * .17, 1.1, 2.1, .06, col + 0x151515, d.h);
-    st.sph(wx + nx * .24 + tx * .55, 1.25, wz + nz * .24 + tz * .55, .1, 0xffd23f, 0); lamp.sph(wx + nx * .3 + tx * 1.5, 2.6, wz + nz * .3 + tz * 1.5, .16, 0xfff3b0, 1); lamp.sph(wx + nx * .3 - tx * 1.5, 2.6, wz + nz * .3 - tz * 1.5, .16, 0xfff3b0, 1);
-    st.box(wx + nx * .5, 0, wz + nz * .5, 2.2, .14, .7, 0xb8b0a0, d.h);
+    const Y = d.y || 0, nx = Math.sin(d.h), nz = Math.cos(d.h), tx = nz, tz = -nx, wx = d.x - nx * .85, wz = d.z - nz * .85, col = [0x8a4a2a, 0x3a6ad8, 0xc23a3a, 0x2f9a5a][d.id % 4];
+    st.disc(d.x, d.z, 1.1, Y + .05, 0xffd23f, 16); st.disc(d.x, d.z, .75, Y + .06, 0xfff0a0, 16);
+    const at = (s, n) => [wx + nx * n + tx * s, wz + nz * n + tz * s], bx = (s, y, n, w, h, dd, c) => { const p = at(s, n); st.box(p[0], Y + y, p[1], w, h, dd, c, d.h); }, gl = (s, y, n, r, c) => { const p = at(s, n); lamp.sph(p[0], Y + y, p[1], r, c, 1); };
+    if (d.tor) { /* großes Portal: Säulen, Treppe, Rundbogen aus Steinen, zweiflüglige Tür mit Beschlägen, Laternen */
+      const [A1, A2, T1, GO, LI] = { gold: [0xfff0fa, 0xe8b0cc, 0x8a3a6a, 0xffd23f, 0xfff3b0], eis: [0xe0f6ff, 0x9ad8f8, 0x4a9ad8, 0xffffff, 0xbfeaff], fels: [0xb8a88e, 0x8a7a66, 0x6a4024, 0xd8a848, 0xffb45a], licht: [0xd8ccff, 0x9a86e8, 0x4a3a9a, 0xffe27a, 0xbfa8ff] }[d.tor];
+      for (let k = 0; k < 3; k++) bx(0, 0, .75 - k * .3, 5.6 - k * .5, .1 + k * .09, .5, k % 2 ? A2 : A1);
+      for (const sd of [-1, 1]) { const p = at(sd * 2, .1); st.box(p[0], Y, p[1], 1.05, .5, 1.05, A2, d.h); st.cyl(p[0], Y + .5, p[1], .36, .42, 3.3, A1, 14); st.box(p[0], Y + 3.8, p[1], 1, .32, 1, A2, d.h); st.sph(p[0], Y + 4.5, p[1], .4, GO, 1); const q = at(sd * 2, .75); st.box(q[0], Y + 2.5, q[1], .08, .08, .5, 0x4a4038, d.h); gl(sd * 2, 2.3, .95, .2, LI); }
+      for (let k = 0; k <= 8; k++) { const g = Math.PI * k / 8, p = at(Math.cos(g) * 1.62, .1); st.box(p[0], Y + 2.5 + Math.sin(g) * 1.62 - .26, p[1], .6, .52, .62, k % 2 ? A2 : A1, d.h, 0, 0); }
+      bx(0, 0, -.06, 3.2, 2.7, .24, 0x2a1a24); { const p = at(0, -.06); st.cyl(p[0], Y + 2.6, p[1], 1.5, 1.5, .24, 0x2a1a24, 20, d.h, Math.PI / 2); }
+      for (const sd of [-1, 1]) { bx(sd * .72, .28, .12, 1.36, 2.5, .14, T1); for (const y of [.75, 1.75, 2.45]) bx(sd * .72, y, .2, 1.3, .1, .06, GO); { const p = at(sd * .2, .28); st.sph(p[0], Y + 1.45, p[1], .11, GO, 1); } bx(sd * .72, 2.78, .1, 1.1, .5, .12, T1); }
+      gl(0, 3.35, .3, .26, LI);
+      if (d.burg) for (const sd of [-1, 1]) { const p = at(sd * 4.6, -1.6); st.cyl(p[0], Y, p[1], 1.9, 2.2, 8, 0x8d97b5, 14); st.cyl(p[0], Y + 8, p[1], 2.3, 2, .7, 0x6a7396, 14); st.cone(p[0], Y + 8.7, p[1], 2.5, 3.6, 0xc23a4a, 14); W.addCircle(p[0], p[1], 2.2, false, 9); for (const y of [3, 5.8]) { const q = at(sd * 4.6, .35); lamp.box(q[0], Y + y, q[1], .5, 1, .14, 0xffd070, d.h); } }
+      if (d.burg) { bx(0, 0, -2.6, 8, 6.4, 3.6, 0x9aa4c2); for (let k = -3; k <= 3; k++) bx(k * 1.2, 6.4, -1, .7, .7, .5, 0x6a7396); for (let k = -3; k <= 3; k++) { const p = at(k * 1.2, -2.6); W.addCircle(p[0], p[1], 1.7, false, 7); } }
+      if (d.tor === 'licht') { const p = at(0, -1.7); st.sph(p[0], Y, p[1], 3.4, 0x8a7ac0, 1, 1, .4, .6); for (let k = 0; k < 10; k++) gl(Math.sin(k * 2.1) * 2.6, 3.6 + k * .7, -.6, .13, [0xfff3b0, 0xbfa8ff][k % 2]); W.addCircle(p[0], p[1], 1.2, false, 5); }
+      continue;
+    }
+    if (d.lift) { bx(0, 0, 0, 2.5, 3, .2, 0x8a94a4); for (const sd of [-1, 1]) bx(sd * .5, .05, .1, .96, 2.5, .08, 0xd6dee8); bx(0, 2.62, .12, 1.5, .24, .06, 0x2a3040); gl(0, 2.74, .18, .07, 0x7aff9a); bx(1.42, 1.2, .08, .24, .4, .06, 0x3a4250); gl(1.42, 1.45, .13, .05, 0xffd060); continue; }
+    /* sichtbare Haustür an der Wand (Rahmen, Tür, Kassetten, Knauf, Fenster, Laternen, Stufe) – Wand liegt ca. .85 hinter dem Türplatz */
+    bx(0, 0, 0, 2.3, 3.1, .22, 0xf6e6c8); bx(0, 3.1, .04, 2.6, .2, .4, 0xe0c898); bx(0, 0, .06, 1.8, 2.7, .2, col); for (const sd of [-1, 1]) for (const [y, h] of [[.3, .85]]) bx(sd * .4, y, .16, .56, h, .05, col + 0x0c0c0c); bx(0, 1.35, .16, 1.24, 1.1, .05, 0xf6e6c8); { const p = at(0, .19); lamp.box(p[0], Y + 1.42, p[1], 1.08, .96, .04, 0xffe9b0, d.h); } bx(0, 1.42, .22, .07, .96, .03, 0xf6e6c8); bx(0, 1.86, .22, 1.08, .07, .03, 0xf6e6c8);
+    { const p = at(.7, .24); st.sph(p[0], Y + 1.2, p[1], .09, 0xffd23f, 1); } for (const sd of [-1, 1]) { bx(sd * 1.5, 2.3, .16, .08, .08, .34, 0x4a4038); bx(sd * 1.5, 2.72, .34, .34, .08, .34, 0x4a4038); gl(sd * 1.5, 2.52, .34, .17, 0xfff3b0); }
+    bx(0, 0, .5, 2.2, .14, .7, 0xb8b0a0);
   }
 };
 
@@ -180,7 +207,7 @@ BI.createInnen = function (G) {
     /* Funkelsterne: drei je Gebäude, fünf im Schloss, über alle Zimmer und Stockwerke verteilt */
     const nF = K.funkN(d), q = BI.rng(d.id * 97 + 3); R.funk = [];
     for (let k = 0; k < nF; k++) { const f = Math.floor(q() * R.floors), ri = q(), ax = q(), az = q(); if (f !== R.fl) continue; const r = R.rooms[Math.floor(ri * R.rooms.length)], s = R.freeSpot(r, r.x0 + .8 + ax * (r.w - 1.6), r.z0 + 1 + az * (r.d - 1.8), .35), m = new THREE.Mesh(funkGeo, funkMat); m.position.set(s.x, .75, s.z); m.visible = !(S().f[d.id] || []).includes(k); R.grp.add(m); R.funk.push({ k, x: s.x, z: s.z, m }); }
-    const T = { schloss: '🏰', eispalast: '❄️', felsburg: '🦁', himmelsschloss: '☁️', pruefturm: '🗿', zauberturm: '🗼', drachenburg: '🐉', schiff: '🏴‍☠️', leuchtturm: '💡', restaurant: '🍔', hochhaus: '🏢', hotel: '🏨', bank: '🏦', disco: '🪩', baumhaus: '🌳', stall: '🐄', felsenburg: '🪨' }, r0 = R.main; R.grp.add(sprite((T[d.kind] || (KIND[d.kind] || {}).title || '🏠') + ' ' + d.name, R.H + .35, Math.min(6, 3 + d.name.length * .16), r0.cx, r0.z0 + .35));
+    const T = { schloss: '🏰', eispalast: '❄️', felsburg: '🦁', himmelsschloss: '☁️', pruefturm: '🗿', zauberturm: '🗼', drachenburg: '🐉', schiff: '🏴‍☠️', leuchtturm: '💡', restaurant: '🍔', raumschiff: '🚀', kaufhaus: '🏬', uhrturm: '🕰️', kuppel: '🌳', hochhaus: '🏢', hotel: '🏨', bank: '🏦', disco: '🪩', baumhaus: '🌳', stall: '🐄', felsenburg: '🪨' }, r0 = R.main; R.grp.add(sprite((T[d.kind] || (KIND[d.kind] || {}).title || '🏠') + ' ' + d.name, R.H + .35, Math.min(6, 3 + d.name.length * .16), r0.cx, r0.z0 + .35));
     R.grp.visible = false; return R;
   }
   const BIG = BI.INNEN_GROSS; K.funkN = d => BIG.includes(d.kind) ? 5 : 3;
@@ -199,11 +226,11 @@ BI.createInnen = function (G) {
   /* ---------- Hineingehen / Hinausgehen ---------- */
   K.enter = function (d) {
     if (P.veh) { say('🚪 Steig erst aus 🙂', 1800); return; }
-    K.back = { x: d.x, z: d.z, h: d.h }; fx.burst(P.x, 1.2, P.z, 10, [[1, .85, .3], [1, 1, 1]], 3, .8, 26, 3); A.pop && A.pop(); note(180, .12, 'sine', .12); note(120, .2, 'sine', .1, .12); goRoom(d, 0);
+    K.back = { x: d.x, z: d.z, h: d.h, y: d.y }; fx.burst(P.x, 1.2, P.z, 10, [[1, .85, .3], [1, 1, 1]], 3, .8, 26, 3); A.pop && A.pop(); note(180, .12, 'sine', .12); note(120, .2, 'sine', .1, .12); goRoom(d, 0);
     if (d.onEnter) d.onEnter(); const s = S(); if (!s.v[d.id]) { s.v[d.id] = 1; persist(); stars(1); const n = Object.keys(s.v).length; say('🚪 ' + d.name + ' – neu entdeckt! +1 ⭐ (' + n + ' Gebäude)', 3600); if (n >= 5) earn('forscher5'); if (n >= 20) earn('forscher20'); if (n >= 40) earn('forscher40'); } else say('🚪 ' + d.name, 1800);
   };
   K.leave = function () {
-    const R = K.inside; if (!R) return; const b = K.back; K.inside = null; K.pose = null; show(null); G.mood && G.mood(null); P.x = b.x; P.z = b.z; P.y = W.groundY(b.x, b.z); P.vy = 0; P.h = b.h; A.pop && A.pop(); fx.burst(P.x, 1.2, P.z, 10, [[1, .85, .3], [1, 1, 1]], 3, .8, 26, 3);
+    const R = K.inside; if (!R) return; const b = K.back; K.inside = null; K.pose = null; show(null); G.mood && G.mood(null); P.x = b.x; P.z = b.z; P.y = b.y != null ? b.y : W.groundY(b.x, b.z); P.vy = 0; P.h = b.h; A.pop && A.pop(); fx.burst(P.x, 1.2, P.z, 10, [[1, .85, .3], [1, 1, 1]], 3, .8, 26, 3);
   };
   /* ---------- Bild für Bild im Raum: Wände ausblenden, bewegte Dinge, Funkelsterne, Sitzen und Liegen ---------- */
   let zeit = 0, hinweis = null;
@@ -221,7 +248,7 @@ BI.createInnen = function (G) {
     if (P.veh || P.y - (K.inside ? 0 : W.groundY(P.x, P.z)) > 2.5 || K.busy()) return null;
     if (K.inside) { const R = K.inside; if (K.pose) return { k: 'aufstehen', label: ['🧍', 'Aufstehen'] }; if (R.exit && nr(R.exit, 1.3)) return { k: 'inout', label: ['🚪', 'Hinausgehen'] }; let best = null, bd = 1e9; for (const i of R.items) { const dd = Math.hypot(P.x - i.x, P.z - i.z); if (dd < i.r && dd < bd) { bd = dd; best = i; } } /* das nächste Ding gewinnt, nicht das zuerst gebaute */
       return best ? { k: 'initem', i: best, label: best.type === 'chest' && best.open ? ['🎁', 'Truhe (leer)'] : best.label } : null; }
-    if (P.x < 2500) for (const d of BI.DOORS) if (Math.abs(P.x - d.x) < 3 && Math.abs(P.z - d.z) < 3 && Math.hypot(P.x - d.x, P.z - d.z) < 2.3 && (!d.gate || d.gate(save))) return { k: 'door', d, label: ['🚪', d.name + ' betreten'] };
+    if (P.x < 2500) for (const d of BI.DOORS) if (Math.abs(P.x - d.x) < 3 && Math.abs(P.z - d.z) < 3 && Math.hypot(P.x - d.x, P.z - d.z) < 2.3 && (d.y == null || Math.abs(P.y - d.y) < 2.5) && (!d.gate || d.gate(save))) return { k: 'door', d, label: ['🚪', d.name + ' betreten'] };
     return null;
   };
   K.busy = () => !!K.panel || !!spiele.panel;
@@ -259,6 +286,8 @@ BI.createInnen = function (G) {
     if (i.type === 'throne') { K.pose = { k: 'sit', t: 0, x: P.x, z: P.z, y: .55 }; P.x += (i.px - i.x) * .72; P.z += (i.pz - i.z) * .72; P.h = i.face + Math.PI; P.speed = 0; A.fanfare && A.fanfare(); fx.burst(P.x, 2.4, P.z, 24, [[1, .85, .3], [1, .5, .8], [.5, .8, 1]], 4, 1.4, 30, 3); say('👑 Du sitzt auf dem Thron! Alle jubeln.', 3200); return; }
     if (i.type === 'stairs') { say('🕳️ Du steigst die Stufen hinab … Stockwerk 1!', 2200); G.start && G.start('hoehle_raetsel'); return; }
   };
+  /* Mitmach-Dinge in den begehbaren Häusern der Stadt (js/einrichten.js) nutzen dieselben Aktionen */
+  K.kit = function (i, key) { const alt = K.inside; K.inside = { d: { id: key, kind: '', isle: 'insel', name: 'Haus' }, fl: 0 }; try { K.act({ k: 'initem', i }); } finally { K.inside = alt; } };
   /* Bild für Bild: Innenraum gibt es nur, solange man drin ist; Tür-Hinweis außen */
   let doorHint = 0;
   K.update = function (dt) {
