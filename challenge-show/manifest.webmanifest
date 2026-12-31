@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Die große Challenge-Show",
-  "short_name": "Die große Cha…",
+  "name": "KRONENSTURM – Die Weltenshow",
+  "short_name": "KRONENSTURM",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#380c24",
-  "theme_color": "#511235",
+  "background_color": "#380d21",
+  "theme_color": "#511431",
   "categories": [
     "games"
   ],
