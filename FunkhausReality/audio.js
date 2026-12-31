@@ -22,6 +22,22 @@ export const SFX = {
   beep: g((f = 880) => note(f, 0.18, 'square', 0.05)),
   swoosh: g(() => noise(0.25, 0.05, 0, 1800, 'bandpass')),
   pad: g(i => note([262, 330, 392, 523][i % 4], 0.35, 'triangle', 0.09)),
+  platsch: g(() => { noise(0.7, 0.16, 0, 900, 'lowpass'); noise(0.9, 0.07, 0.06, 2600); note(220, 0.25, 'sine', 0.08, 0, { to: 60 }); for (let i = 0; i < 5; i++) note(500 + Math.random() * 700, 0.09, 'sine', 0.03, 0.25 + i * 0.09, { to: 1400 }); }),
+  dusche: g(() => { noise(2.9, 0.05, 0, 3200, 'highpass'); noise(2.9, 0.03, 0, 900); }),
+  gong: g(() => { [587, 440].forEach((f, i) => { note(f, 1.4, 'sine', 0.13, i * 0.42); note(f * 2.01, 0.9, 'sine', 0.04, i * 0.42); }); }),
+  kasse: g(() => { note(1980, 0.09, 'square', 0.03); note(2640, 0.35, 'triangle', 0.07, 0.09); noise(0.1, 0.04, 0.02, 4200, 'highpass'); }),
+  tuer: g(() => { note(1318, 0.5, 'sine', 0.08); note(1046, 0.8, 'sine', 0.08, 0.22); noise(0.5, 0.03, 0.1, 700, 'lowpass'); }),
+  mikro: g(() => { noise(0.05, 0.12, 0, 900); noise(0.04, 0.1, 0.12, 1200); note(1000, 0.12, 'sine', 0.03, 0.25); }),
+  murmel: g(() => { for (let i = 0; i < 5; i++) note(150 + Math.random() * 130, 0.09, 'triangle', 0.035, i * 0.1 + Math.random() * 0.03, { to: 130 + Math.random() * 120 }); }),
+  schritt: g(() => noise(0.05, 0.03, 0, 260, 'lowpass')),
   jingle: g(() => { [72, 74, 76, 79, 76, 79, 84].forEach((n, i) => note(hz(n), 0.28, 'triangle', 0.07, i * 0.13)); })
 };
 export const Audio_ = { unlock() { try { ctx(); } catch (e) {} }, setOn(v) { on = v; }, get on() { return on; } };
+
+/** Raumklang: Wasser am Pool, Knistern am Feuer, Grillen in der Nacht, Partybeat. Lautstärke 0…1 je Quelle, jeden halben Moment nachgeführt */
+const RK = {}; let beatT = 0;
+export function raumklang(z) {
+  if (!ac || !on) { for (const k in RK) RK[k].g.gain.value = 0; return; } const c = ac, t = c.currentTime, q = (k, f, typ, Q) => { if (!RK[k]) { const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = noiseBuf; s.loop = true; fl.type = typ; fl.frequency.value = f; fl.Q.value = Q; g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(master); s.start(); RK[k] = { g, fl }; } return RK[k]; };
+  for (const [k, f, typ, Q, m] of [['wasser', 520, 'lowpass', 0.4, 0.05], ['feuer', 1500, 'bandpass', 0.6, 0.02], ['nacht', 4300, 'bandpass', 14, 0.03], ['raum', 180, 'lowpass', 0.3, 0.02]]) { const n = q(k, f, typ, Q); n.g.gain.setTargetAtTime((z[k] || 0) * m * (k === 'nacht' ? 0.5 + 0.5 * Math.sin(t * 9) : 1), t, 0.25); if (k === 'wasser') n.fl.frequency.setTargetAtTime(420 + Math.sin(t * 0.9) * 160, t, 0.3); }
+  if (z.feuer > 0.2 && Math.random() < 0.25) noise(0.02, 0.05 * z.feuer, 0, 2600 + Math.random() * 2500); if (z.party > 0.05) { if (beatT < t) beatT = t + 0.05; while (beatT < t + 0.6) { const b = Math.round(beatT / 0.242) % 8, at = beatT - t, v = z.party; if (b % 2 === 0) note(120, 0.2, 'sine', 0.2 * v, at, { to: 42 }); if (b % 2) noise(0.05, 0.05 * v, at, 7000, 'highpass'); if (b === 2 || b === 6) noise(0.13, 0.07 * v, at, 1900); note(hz([45, 45, 48, 45, 52, 45, 50, 48][b]), 0.17, 'sawtooth', 0.035 * v, at); if (b === 0) [69, 72, 76].forEach(n => note(hz(n), 0.3, 'triangle', 0.02 * v, at)); beatT += 0.242; } }
+}
