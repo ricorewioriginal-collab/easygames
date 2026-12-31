@@ -59,6 +59,37 @@ BI.store = {
     const a = [-.5, 0, -.5], b = [.5, 0, -.5], c = [0, 1, -.5], d = [-.5, 0, .5], e = [.5, 0, .5], f = [0, 1, .5];
     return { p: new Float32Array([].concat(a, c, b, d, e, f, a, d, f, a, f, c, b, c, f, b, f, e)), n: null };
   }
+  /* ---- Next-Gen-Formen ---- */
+  const SOFTBOX = !(typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches);
+  const isGreen = c => { _c.set(c); return _c.g > Math.max(_c.r, _c.b) + .1; };
+  /* Laub: kräftige Grüntöne sowie Blüten-Rosa der Kirschbäume */
+  const LEAFX = new Set([0xffb7d5, 0xffc8e0, 0xe8b84a, 0xff9ecb]), isLeaf = c => LEAFX.has(c) || isGreen(c) && _c.g < .88 && _c.g - _c.b > .15 && _c.r < _c.g - .06;
+  function leafBall(seed, n) {
+    const p = [], nn = [], k = [], g = new THREE.IcosahedronGeometry(.80, 1), q = g.index ? g.toNonIndexed() : g, P = q.attributes.position, rn = BI.rng(311 + seed * 17), dir = new THREE.Vector3(), t = new THREE.Vector3(), b = new THREE.Vector3(), up = new THREE.Vector3();
+    for (let i = 0; i < P.count; i++) { dir.fromBufferAttribute(P, i); const u = dir.y / .80, f = 1 + Math.sin(dir.x * 5 + seed) * Math.cos(dir.z * 4.3 + seed * 2) * .07; p.push(dir.x * f, dir.y * f, dir.z * f); dir.normalize(); nn.push(dir.x, dir.y, dir.z); k.push(.60 + .30 * (u * .5 + .5)); }
+    for (let i = 0; i < n; i++) {
+      const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), a = i * 2.39996; dir.set(Math.sin(a) * rr, y, Math.cos(a) * rr); up.set(rn() - .5, rn() - .1, rn() - .5); t.copy(up).addScaledVector(dir, -up.dot(dir)).normalize(); b.crossVectors(dir, t);
+      const L = .34 + rn() * .16, W = .13 + rn() * .06, lift = .06 + rn() * .20, R0 = .82 + rn() * .16, f = (.70 + .42 * (y * .5 + .5)) * (.80 + rn() * .42), pt = (u, v, h) => [dir.x * (R0 + h) + t.x * u + b.x * v, dir.y * (R0 + h) + t.y * u + b.y * v, dir.z * (R0 + h) + t.z * u + b.z * v];
+      const A = pt(-L * .5, 0, 0), B = pt(0, W, lift * .7), C = pt(L * .62, 0, lift), D = pt(0, -W, lift * .7);
+      for (const [q3, f3] of [[A, f * .82], [B, f], [C, f * 1.12], [A, f * .82], [C, f * 1.12], [D, f]]) { p.push(...q3); k.push(f3); const nx = dir.x + (q3 === B ? b.x : q3 === D ? -b.x : 0) * .35, ny = dir.y + .15, nz = dir.z + (q3 === B ? b.z : q3 === D ? -b.z : 0) * .35, l = Math.hypot(nx, ny, nz); nn.push(nx / l, ny / l, nz / l); }
+    }
+    return { p: new Float32Array(p), n: new Float32Array(nn), k };
+  }
+  BI.leafBall = leafBall;
+  function frondBase() {
+    const p = [], n = [], k = [], N = 9, arc = t => .42 - 1.7 * (t - .42) * (t - .42), seg = (a, b, c, f) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2]; let x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx; const l = Math.hypot(x, y, z) || 1, s = y < 0 ? -1 : 1; x *= s / l; y *= s / l; z *= s / l; for (const o of [[a, b, c], [a, c, b]]) for (const v of o) { p.push(...v); n.push(x, y, z); k.push(f); } };
+    for (let i = 0; i < N; i++) { const t0 = i / N, t1 = (i + 1) / N, z0 = t0 - .5, z1 = t1 - .5, w = Math.sin(Math.min(1, .16 + t0 * .95) * Math.PI) * .5 + .05, y0 = arc(t0), y1 = arc(t1); for (const s of [-1, 1]) seg([0, y0, z0], [s * w, y0 - .13 - w * .12, z1 + .03], [0, y1, z1], i & 1 ? 1.06 : .9); }
+    return { p: new Float32Array(p), n: new Float32Array(n), k };
+  }
+  /* Kiste mit gefasten Kanten und weich verlaufenden Normalen (44 Dreiecke) */
+  function roundBox(w, h, d, q) {
+    const p = [], n = [], H = [w / 2, h / 2, d / 2], tri = (a, b, c, na, nb, nc) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2], f = (uy * wz - uz * wy) * (na[0] + nb[0] + nc[0]) + (uz * wx - ux * wz) * (na[1] + nb[1] + nc[1]) + (ux * wy - uy * wx) * (na[2] + nb[2] + nc[2]); if (f < 0) { [b, c, nb, nc] = [c, b, nc, nb]; } p.push(...a, ...b, ...c); n.push(...na, ...nb, ...nc); };
+    const pt = (ax, s) => s.map((v, i) => v * (i === ax ? H[i] : H[i] - q)), ns = (ax, s) => { const o = [0, 0, 0]; o[ax] = s[ax]; return o; };
+    for (let ax = 0; ax < 3; ax++) { const u = (ax + 1) % 3, v = (ax + 2) % 3; for (const s of [-1, 1]) { const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const o = [0, 0, 0]; o[ax] = s; o[u] = a; o[v] = b; return o; }), P = c.map(o => pt(ax, o)), N = ns(ax, c[0]); tri(P[0], P[1], P[2], N, N, N); tri(P[0], P[2], P[3], N, N, N); }
+      for (const a of [-1, 1]) for (const b of [-1, 1]) { const mk = t => { const o = [0, 0, 0]; o[ax] = t; o[u] = a; o[v] = b; return o; }, o0 = mk(-1), o1 = mk(1), A = pt(u, o0), B = pt(u, o1), C = pt(v, o1), D = pt(v, o0), NU = ns(u, o0), NV = ns(v, o0); tri(A, B, C, NU, NU, NV); tri(A, C, D, NU, NV, NV); } }
+    for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) { const o = [a, b, c]; tri(pt(0, o), pt(1, o), pt(2, o), ns(0, o), ns(1, o), ns(2, o)); }
+    return { p: new Float32Array(p), n: new Float32Array(n) };
+  }
   function base(key, make) { return cache[key] || (cache[key] = make()); }
 
   BI.Batch = class Batch {
@@ -82,7 +113,7 @@ BI.store = {
         const l = Math.hypot(nx, ny, nz); if (l < 1e-9) continue;
         nx /= l; ny /= l; nz /= l;
         for (let k = 0; k < 3; k++) {
-          this.p.push(_t[k * 3], _t[k * 3 + 1], _t[k * 3 + 2]); this.c.push(r, g, b);
+          this.p.push(_t[k * 3], _t[k * 3 + 1], _t[k * 3 + 2]); if (base.k) { const f = base.k[(i / 3) + k]; this.c.push(Math.min(1, r * f), Math.min(1, g * f), Math.min(1, b * f)); } else this.c.push(r, g, b);
           if (SN) {
             const ax = SN[i + k * 3] * ix, ay = SN[i + k * 3 + 1] * iy, az = SN[i + k * 3 + 2] * iz;
             let mx = e[0] * ax + e[4] * ay + e[8] * az, my = e[1] * ax + e[5] * ay + e[9] * az, mz = e[2] * ax + e[6] * ay + e[10] * az; const ml = Math.hypot(mx, my, mz);
@@ -94,14 +125,25 @@ BI.store = {
     }
     /* alle Körper stehen mit der Unterkante auf y (Kugel: y = Mitte) */
     box(x, y, z, w, h, d, color, ry = 0, rx = 0, rz = 0, jit = 0) {
+      /* Next-Gen: flache grüne Latten hoch oben sind Palmwedel → gefiederte, gebogene Wedel; mittelgroße Kisten bekommen weiche, abgerundete Kanten */
+      if (BI.NG.on && this.constructor === BI.Batch) {
+        const a = Math.max(w, d), c = Math.min(w, d), m = Math.min(w, h, d);
+        if (h <= .13 && y > 2.2 && a >= 2 && a <= 4.2 && c <= .95 && (rx || rz || h <= .1) && isGreen(color)) { const al = d >= w; this._push(base('frond', frondBase), x, y - a * .10, z, rx, ry + (al ? 0 : Math.PI / 2), rz, Math.max(c, .5) * 1.9, a * .55, a * 1.16, color, jit); return; }
+        if (SOFTBOX && m >= .3 && a <= 9 && h <= 6) { const q = Math.min(.07, m * .16), key = 'rb' + Math.round(w * 20) + '|' + Math.round(h * 20) + '|' + Math.round(d * 20); this._push(base(key, () => roundBox(w, h, d, q)), x, y + h / 2, z, rx, ry, rz, 1, 1, 1, color, jit); return; }
+      }
       this._push(base('box', () => nonIdx(new THREE.BoxGeometry(1, 1, 1))), x, y + h / 2, z, rx, ry, rz, w, h, d, color, jit);
     }
     cyl(x, y, z, rt, rb, h, color, seg = 8, rx = 0, ry = 0, rz = 0, jit = 0) {
+      if (BI.NG.on && this.constructor === BI.Batch && seg >= 6) { const R = Math.max(rt, rb); seg = Math.max(seg, R > 2 ? 32 : R > .8 ? 22 : R > .25 ? 14 : 8); }
       const key = 'cyl' + seg + '|' + rt + '|' + rb;
       this._push(base(key, () => nonIdx(new THREE.CylinderGeometry(rt, rb, 1, seg), seg >= 6)), x, y + h / 2, z, rx, ry, rz, 1, h, 1, color, jit);
     }
     cone(x, y, z, r, h, color, seg = 6, jit = 0) { this.cyl(x, y, z, 0, r, h, color, seg, 0, 0, 0, jit); }
     sph(x, y, z, r, color, detail = 1, sx = 1, sy = 1, sz = 1, jit = 0) {
+      if (BI.NG.on && this.constructor === BI.Batch) {
+        if (r >= .5 && r < 3.4 && sy >= .55 && sx < 1.7 && isLeaf(color)) { const v = Math.abs(Math.round(x * 3 + z * 5)) % 3, big = r > 1.05; this._push(base('leaf' + v + big, () => leafBall(v, (big ? 190 : 90) * (SOFTBOX ? 1 : .5) | 0)), x, y, z, 0, (x * 7 + z * 3) % 6.28, 0, r * sx * .95, r * sy * .95, r * sz * .95, color, jit); return; }
+        if (r >= .9) detail = Math.max(detail, 3); else if (r >= .4) detail = Math.max(detail, 2);
+      }
       this._push(base('sphere' + detail, () => nonIdx(new THREE.SphereGeometry(1, Math.max(8, 8 + detail * 4), Math.max(6, 6 + detail * 2)), true)), x, y, z, 0, 0, 0, r * sx, r * sy, r * sz, color, jit);
     }
     /* Dachprisma: Breite w (x), Höhe h, Länge len (z); ry=π/2 dreht den First */
@@ -190,11 +232,23 @@ BI.store = {
     }
     get(x, z) { const i = Math.floor(x / this.s), j = Math.floor(z / this.s), T = this.t.get((i >> 5) * 65536 + (j >> 5)); return T ? T[(i & 31) * 32 + (j & 31)] / 1000 : 0; }
   };
+  /* Bodenfarben (1-m-Raster): oberste Fläche je Punkt – daran erkennt das Gras auf ALLEN Inseln, wo Wiese ist und welche Farbe sie hat */
+  BI.GroundMap = class {
+    constructor() { this.t = new Map(); }
+    tri(p, c, i) {
+      const ax = p[i], y = p[i + 1], az = p[i + 2], bx = p[i + 3], bz = p[i + 5], cx = p[i + 6], cz = p[i + 8], det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(det) < .02) return;
+      const col = ((c[i] * 255 & 255) << 16) | ((c[i + 1] * 255 & 255) << 8) | (c[i + 2] * 255 & 255), i0 = Math.ceil(Math.min(ax, bx, cx) - .5), i1 = Math.floor(Math.max(ax, bx, cx) - .5), j0 = Math.ceil(Math.min(az, bz, cz) - .5), j1 = Math.floor(Math.max(az, bz, cz) - .5);
+      for (let a = i0; a <= i1; a++) for (let j = j0; j <= j1; j++) { const px = a + .5, pz = j + .5, w0 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / det, w1 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / det; if (w0 < -1e-6 || w1 < -1e-6 || w0 + w1 > 1 + 1e-6) continue;
+        const k = (a >> 5) * 65536 + (j >> 5); let T = this.t.get(k); if (!T) this.t.set(k, T = { y: new Float32Array(1024).fill(-9), c: new Uint32Array(1024) }); const q = (a & 31) * 32 + (j & 31); if (y >= T.y[q]) { T.y[q] = y; T.c[q] = col; } }
+    }
+    get(x, z) { const i = Math.floor(x), j = Math.floor(z), T = this.t.get((i >> 5) * 65536 + (j >> 5)); if (!T) return null; const q = (i & 31) * 32 + (j & 31); return T.y[q] < -5 ? null : T.c[q]; }
+  };
+  BI.groundMap = new BI.GroundMap();
   BI.layerMeshes = (b, chunk, hmap) => {
     const p = b.p, n = b.n, c = b.c, L = LAYERS.map(() => new BI.Batch()), M = new BI.Batch();
     for (let i = 0; i < p.length; i += 9) {
       const y0 = p[i + 1]; let d = M;
-      if (n[i + 1] > .9 && y0 < .2 && Math.abs(p[i + 4] - y0) < 1e-4 && Math.abs(p[i + 7] - y0) < 1e-4) { for (let k = 0; k < LAYERS.length; k++) if (y0 <= LAYERS[k]) { d = L[k]; break; } if (hmap) hmap.tri(p[i], y0, p[i + 2], p[i + 3], p[i + 5], p[i + 6], p[i + 8]); }
+      if (n[i + 1] > .9 && y0 < .2 && Math.abs(p[i + 4] - y0) < 1e-4 && Math.abs(p[i + 7] - y0) < 1e-4) { for (let k = 0; k < LAYERS.length; k++) if (y0 <= LAYERS[k]) { d = L[k]; break; } if (hmap && BI.NG.on) BI.groundMap.tri(p, c, i); if (hmap) hmap.tri(p[i], y0, p[i + 2], p[i + 3], p[i + 5], p[i + 6], p[i + 8]); }
       for (let j = 0; j < 9; j++) { d.p.push(p[i + j]); d.n.push(n[i + j]); d.c.push(c[i + j]); }
     }
     const mk = (bb, mt) => chunk ? BI.chunkMeshes(bb, mt, chunk) : [bb.mesh(mt)];

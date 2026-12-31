@@ -132,7 +132,7 @@ void main() {
 		vec4 a = texture2D( biN, p.xz * 0.021 ), b = texture2D( biN, p.xz * 0.17 + 0.37 );
 		float floorK = smoothstep( 0.86, 0.97, up ) * flatK;
 		/* kleine Wasserflächen: See, Brunnen, Becken */
-		float wat = floorK * smoothstep( 0.10, 0.30, alb.b - alb.r ) * smoothstep( 0.62, 0.78, alb.b ) * smoothstep( 0.42, 0.55, alb.g );
+		gloss *= 1.0 - 0.75 * green; float wat = floorK * smoothstep( 0.10, 0.30, alb.b - alb.r ) * smoothstep( 0.62, 0.78, alb.b ) * smoothstep( 0.42, 0.55, alb.g );
 		if ( biQ > 0.5 ) {
 			/* Wiese: warme und kühle Flecken, feine Halme, Mähstreifen */
 			float gr = green * floorK;
@@ -142,12 +142,12 @@ void main() {
 			alb = mix( alb, gc, gr ); leaf = max( leaf, green * ( 1.0 - floorK ) );
 			/* Boden ohne Grün: Asphalt, Pflaster, Sand */
 			float bare = floorK * ( 1.0 - green ) * ( 1.0 - wat );
-			float grey = bare * ( 1.0 - smoothstep( 0.18, 0.30, sat ) ), dark = 1.0 - smoothstep( 0.60, 0.70, hi );
+			float dark = 1.0 - smoothstep( 0.60, 0.70, hi ), grey = bare * ( 1.0 - smoothstep( 0.30, 0.42, sat ) );
 			vec4 g2 = texture2D( biN, p.xz * 0.83 );
 			alb *= 1.0 + grey * dark * ( ( g2.b - 0.5 ) * 0.42 * nearK + ( a.a - 0.5 ) * 0.30 + ( b.r - 0.5 ) * 0.14 );
-			float pav = bare * ( 1.0 - dark ) * step( 0.004, p.y ) * ( 1.0 - smoothstep( 0.23, 0.29, sat ) );
-			float sand = bare * ( 1.0 - dark ) * smoothstep( 0.23, 0.29, sat ); alb *= 1.0 + sand * ( sin( dot( p.xz, vec2( 2.1, 1.3 ) ) + a.a * 14.0 + b.r * 6.0 ) * 0.035 * nearK + ( g2.b - 0.5 ) * 0.10 );
-			alb = mix( alb, vec3( dot( alb, vec3( 0.36, 0.42, 0.16 ) ) ) * vec3( 1.02, 1.0, 1.0 ), grey * dark * 0.75 );
+			float pav = bare * ( 1.0 - dark ) * step( 0.004, p.y ) * ( 1.0 - smoothstep( 0.195, 0.24, sat ) );
+			float sand = bare * ( 1.0 - dark ) * smoothstep( 0.195, 0.24, sat ); alb *= 1.0 + sand * ( sin( dot( p.xz, vec2( 2.1, 1.3 ) ) + a.a * 14.0 + b.r * 6.0 ) * 0.035 * nearK + ( g2.b - 0.5 ) * 0.10 );
+			alb = mix( alb, vec3( dot( alb, vec3( 0.36, 0.42, 0.16 ) ) ) * vec3( 1.0, 0.985, 0.97 ) * 0.92, grey * dark * 0.85 );
 			vec2 tl = p.xz / vec2( 0.9 ); tl.x += 0.5 * mod( floor( tl.y ), 2.0 ); vec2 tf = abs( fract( tl ) - 0.5 ); vec2 tw = fwidth( tl ) + 0.012;
 			float jn = max( smoothstep( 0.478 - tw.x, 0.492, tf.x ), smoothstep( 0.478 - tw.y, 0.492, tf.y ) ) * nearK;
 			float id = fract( sin( dot( floor( tl ), vec2( 12.99, 78.23 ) ) ) * 4375.5 );
@@ -161,6 +161,8 @@ void main() {
 			vec4 wd = texture2D( biN, ( abs( up ) > 0.7 ? p.xz : wuv.yx ) * vec2( 0.12, 1.7 ) );
 			alb *= 1.0 + brown * ( wd.b - 0.5 ) * 0.42 * ( 0.35 + 0.65 * nearK );
 			alb *= 1.0 + wall * ( 1.0 - brown ) * ( ( w.r - 0.5 ) * 0.16 + ( w2.b - 0.5 ) * 0.10 * nearK );
+			/* Dielen auf Holzböden */
+			float pl = floorK * brown; vec2 pw = vec2( fract( p.x / 0.42 ), fwidth( p.x / 0.42 ) ); alb *= 1.0 - pl * 0.38 * ( 1.0 - smoothstep( 0.03 + pw.y, 0.06 + pw.y * 2.0, min( pw.x, 1.0 - pw.x ) ) ) * ( 1.0 - smoothstep( 0.3, 0.8, pw.y ) );
 			/* Dachziegel auf ebenen, schrägen, farbigen Flächen */
 			float slope = smoothstep( 0.20, 0.34, up ) * ( 1.0 - smoothstep( 0.90, 0.97, up ) ) * flatK * ( 1.0 - green ) * smoothstep( 2.0, 2.8, p.y ) * smoothstep( 0.18, 0.32, sat );
 			if ( slope > 0.01 ) {
@@ -311,7 +313,7 @@ void main() {
   NG.shadows = () => shOn;
   /* neue Objekte bekommen Schatten: alles Undurchsichtige mit Licht-Material */
   NG.scan = function () {
-    scene.traverse(o => { if (!o.isMesh || o.userData.ngS) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; o.userData.ngS = 1; if (!m || !(m.isMeshLambertMaterial || m.isMeshPhongMaterial)) return; o.receiveShadow = true; if (m.transparent || o.userData.noShadow || o.renderOrder <= -80) return; o.castShadow = true; });
+    scene.traverse(o => { if (!o.isMesh || o.userData.ngS) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; o.userData.ngS = 1; if (!m || !(m.isMeshLambertMaterial || m.isMeshPhongMaterial)) return; o.receiveShadow = true; if (m.transparent || o.userData.noShadow || o.renderOrder <= -80 || o.userData.detail === 1 && !o.isInstancedMesh) return; o.castShadow = true; });
   };
   /* vor jedem Bild: Sonne zum Ziel schieben, Werte setzen */
   NG.frame = function (dt, t, tx, tz, night, wx, cave) {
