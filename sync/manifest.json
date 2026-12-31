@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "2adfa1ee85f9",
- "generated": "2026-12-31T13:58:50Z",
- "commit": "0082ba7dfad71e00850cfc57ae9e47d150523488",
- "pinned": true,
+ "version": "edffb7aa6ddb",
+ "generated": "2026-12-31T13:59:55+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -15404,8 +15404,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 125275,
-   "h": "bdce62b7b571d1ade738c535ec38dc5573b18bfcf847f69bbda1aa7fe3866a31"
+   "s": 125291,
+   "h": "f1fb87365a50174d43777b69d5fe356bb6ed4db2f4ad52cbf2ee1917b7e9bb7e"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -15459,8 +15459,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 34316,
-   "h": "e0ca06bf15fae785f5268d45b7d7117b02877a88403b24d18aef2ec6e3aa8514"
+   "s": 34511,
+   "h": "3c0337650c991fa0ee522034a7ec1aed00748b70d868d3464ea1c7c7969b7e4c"
   },
   {
    "p": "anmacha-quest-rpg/js/minikarte.js",
@@ -15506,6 +15506,11 @@
    "p": "anmacha-quest-rpg/js/rausch2.js",
    "s": 233,
    "h": "07fdd070da1c8b1354634591d2aa03c7d5c4e1f51d79202a39ea9fca1777f06c"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/rettung.js",
+   "s": 2137,
+   "h": "de85633f3e86e92be82d71d5aa7b61178e16b20545bf76f985b05f856c501891"
   },
   {
    "p": "anmacha-quest-rpg/js/rig.js",
@@ -15564,8 +15569,8 @@
   },
   {
    "p": "anmacha-quest-rpg/style.css",
-   "s": 50238,
-   "h": "9b7d7ee97b3662dd866e9bba7d0eb14ac6affbd3d1d905e8c2fd7af40940a7b7"
+   "s": 50719,
+   "h": "cac12b9d11198410ddb920327d0d576e5704b7cd8aab1cde6ef2096c389d0acf"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
@@ -44280,7 +44285,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244749,
-   "h": "042b6bac8e7a98242e0ed5da71d656d81fc4cc1c0d1a4e88ae26178bf4eca6ef"
+   "h": "a1a2360b8ea9c73a2e4c56123548b7c982c8989c11e0e496a3ed10b8b46aa302"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
