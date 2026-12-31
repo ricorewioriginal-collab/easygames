@@ -48,8 +48,12 @@
   function applyWx() {
     if (!NG.on) sky.material.color.setScalar(1 - .38 * wxK); else { const u = NG.U; mix2(DAY.top, NIGHT.top, u.biSky.value).lerp(tmpC.setHex(0x8fb4d8).multiplyScalar(1 - night * .8), wxK * .45); mix2(DAY.hor, NIGHT.hor, u.biHor.value).lerp(tmpC.setHex(0xc2ccd6).multiplyScalar(1 - night * .8), wxK * .7); u.biGnd.value.copy(hemi.groundColor); } mix2(DAY.fog, NIGHT.fog, scene.fog.color); scene.fog.color.lerp(tmpC.copy(GREY).multiplyScalar(1 - night * .8), wxK * .6); scene.background = scene.fog.color;
     hemi.intensity = BI.lerp(.74, .62, night) * (1 - .22 * wxK); sun.intensity = BI.lerp(.85, .4, night) * (1 - (NG.on ? .26 : .6) * wxK);
-    if (atlIn) applyAtl();
+    if (atlIn) applyAtl(); if (roomIn) applyRoom();
   }
+  /* Drinnen (js/stuben.js): warmes Zimmerlicht, dunkler Rand statt Himmel, Außenwelt aus (spart GPU) */
+  let roomIn = null; const ROOM_L = { '': [0x2a2036, 0xfff0dc, 0xb09078, .8, 0xffe4bc, .72], hoehle: [0x0c0a18, 0xb8b0f0, 0x5a4a80, .72, 0xd0c0ff, .34], mond: [0x141432, 0xd8d8ff, 0x7068a0, .78, 0xd0d0ff, .52] };
+  function applyRoom() { const L = ROOM_L[roomIn.mood || (roomIn.d.isle === 'zotik' ? 'mond' : '')], n = night * (roomIn.mood ? 0 : 1); scene.fog.color.setHex(L[0]); scene.fog.near = 60; scene.fog.far = 200; scene.background = scene.fog.color; hemi.color.setHex(L[1]); hemi.groundColor.setHex(L[2]); hemi.intensity = L[3] * (1 - .12 * n); sun.color.setHex(L[4]); sun.intensity = L[5] * (1 - .42 * n); if (NG.on) { const u = NG.U; u.biSky.value.setHex(0xe8dcc8); u.biHor.value.setHex(0xf4e4cc); u.biGnd.value.setHex(L[2]); } }
+  function setRoomMood(R) { const was = roomIn; roomIn = R; if (!!was !== !!R) { sky.visible = starPts.visible = !R; if (W.clouds) W.clouds.visible = !R; weather.indoor = !!R || atlIn; for (const m of W.bigMeshes) m.visible = !R; } if (R) { BI._nacht = night > .5; applyRoom(); } else { scene.fog.near = 130; scene.fog.far = 520; applyNight(); } if (NG.scan) setTimeout(() => NG.shadows && NG.shadows() && NG.scan(), 60); }
   /* Atlantis: Höhle statt Himmel – Hauptwelt-Meshes aus (spart GPU), Nebel/Licht bläulich, kein Wetter */
   function applyAtl() { scene.fog.color.setHex(0x06304a); scene.fog.near = 50; scene.fog.far = 380; scene.background = scene.fog.color; hemi.color.setHex(0xa6dcf0); hemi.groundColor.setHex(0x1b4a66); hemi.intensity = .68; sun.color.setHex(0x9fd8ff); sun.intensity = .3; }
   function setAtlMood(on) { atlIn = on; sky.visible = starPts.visible = !on; if (W.clouds) W.clouds.visible = !on; weather.indoor = on; for (const m of W.bigMeshes) m.visible = !on; document.body.classList.toggle('underground', on); if (on) applyAtl(); else { scene.fog.near = 130; scene.fog.far = 520; applyNight(); } }
@@ -1453,7 +1457,7 @@
   const schatz = BI.createSchatz({ scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), guide: id => { const d = DEST.find(x => x.id === id); if (d) setGuide(d); } }); schatz.people(town.folk);
   function callMobil() { const v = vehicles.find(q => q.type === 'keymobil' && !q.driver), hx = P.x + Math.sin(P.h) * 3.5, hz = P.z + Math.cos(P.h) * 3.5; if (v) { const q = W.resolve(hx, hz, .6, {}); v.setPose(q.x, q.z, P.h + Math.PI / 2); v.v = 0; v.y = 0; v.vy = 0; } else addVeh('keymobil', hx, hz, P.h + Math.PI / 2); }
   const raetsel = BI.createRaetsel({ handBusy: () => gear.handBusy(), petKapsel: () => (save.pet || '').startsWith('kapsel_'), petPos: () => ({ x: pup.x, z: pup.z }), unlockPet: id => { const mm = save.mascots || (save.mascots = []); if (!mm.includes(id)) { mm.push(id); persist(); const d = BI.PETS.find(q => q.id === id); if (d) setTimeout(() => say('🐾 ' + d.icon + ' ' + d.name + ' ist jetzt auch ein Begleiter! Wähle ihn unter „Mein Held → 🐾 Haustier“ – zu Hause oder überall dabei.', 6500), 1800); } }, refreshPet: () => { if ((save.pet || '').startsWith('kapsel_')) setPet(save.pet); }, scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), char: () => char, setStick, updateButtons: f => updateButtons(f), inv: () => garden.inv(), foods: () => pack.FOOD, start: k => startGame(k, true), combat: () => combat }); raetsel.people(town.folk);
-  const innen = BI.createInnen({ taschiHeal: () => taschi.healVisit(), taschiTeam: () => taschi.openTeam(), taschiShop: () => taschi.openShop(), scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), setStick, updateButtons: f => updateButtons(f), inv: () => garden.inv(), start: k => startGame(k, true), cam }); innen.people(town.folk); raetsel.setInnen && raetsel.setInnen(innen);
+  const innen = BI.createInnen({ camera, mood: R => setRoomMood(R), taschiHeal: () => taschi.healVisit(), taschiTeam: () => taschi.openTeam(), taschiShop: () => taschi.openShop(), scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), setStick, updateButtons: f => updateButtons(f), inv: () => garden.inv(), start: k => startGame(k, true), cam }); innen.people(town.folk); raetsel.setInnen && raetsel.setInnen(innen);
   const schwamm = BI.createSchwamm({ scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), char: () => char, setStick, updateButtons: f => updateButtons(f), inv: () => garden.inv(), start: k => startGame(k, true) }); schwamm.people(town.folk);
   const mplus = BI.createMaerchenPlus({ scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), char: () => char });
   const bade = BI.createBade({ scene, W, A, fx, P, say, save, persist, addStars: n => addStars(n), earn: id => kids.earn(id), char: () => char });
@@ -2269,6 +2273,7 @@
         char.punch(k); g.rotation.x = .25 * Math.sin(Math.min(1, k) * Math.PI);
       } else if (fun.dancing) { char.dance(t, fun.style); g.position.y += Math.abs(Math.sin(t * 8)) * .18; g.rotation.y = P.h + Math.sin(t * 2) * .7; }
       else char.pose(P.phase, P.speed > .3 && P.y < .1 ? Math.min(1.1, P.speed * .17 + (running ? .2 : 0)) : (P.y > .1 ? .6 : 0), P.wave > 0);
+      if (innen.inside && innen.pose) { const q = innen.pose; if (q.k === 'lie') { g.position.y = (q.y || .72) + .08; g.rotation.set(-Math.PI / 2, 0, 0); char.pose(0, 0, false); g.position.z += .5; } else { char.sit(); char.armL.rotation.x = char.armR.rotation.x = -.45 + Math.sin(t * 2) * .05; g.position.y = q.y != null ? q.y - .1 : -.12; } if (q.t > .35 && (P.speed > .4 || Math.hypot(inp.kx, inp.ky) > .3 || Math.hypot(inp.sx, inp.sy) > .3)) innen.steh(); }
       if (sw) swimPose(sw, dt);
     }
     hitCool -= dt;
@@ -2510,8 +2515,8 @@
       if (drag.id == null) { cam.idle += dt; if (cam.idle > (Math.abs(v.v) > 2 ? .9 : 3.2)) { const want = v.h + Math.PI, speed = Math.abs(v.v) > .5 ? (v.spec.fly ? 1.25 : 2.4) : .72; cam.yaw += BI.angDiff(cam.yaw, want) * Math.min(1, dt * speed); } }
       pitch = BI.lerp(pitch, Math.abs(v.v) > 12 ? .3 : .42, .02);
     } else { tx = P.x; ty = P.y + 1.3; tz = P.z; dist = 7.2 * cam.zoom; const sh = Math.max(build.shelter(P.x, P.z), W.shelter ? W.shelter(P.x, P.z) : 0); cam.sp = BI.damp(cam.sp || 0, sh === 2 ? 1.12 : sh === 1 ? .85 : 0, 3, dt); if (cam.sp > .04 && !build.active) pitch = Math.max(pitch, cam.sp); if (innen && innen.inside) { /* Puppenstube: Raum (fast) ganz im Bild – Blick auf die Raummitte, Abstand passend zu Bildschirmbreite und Raumgröße */
-        const R = innen.inside, k = R.hw > 8 ? .15 : .65, asp = Math.max(.3, innerWidth / Math.max(1, innerHeight)), tv = Math.tan(camera.fov * Math.PI / 360), th = tv * asp;
-        tx = BI.lerp(P.x, R.X0, k); tz = BI.lerp(P.z, R.Z0 + .6, k); ty = .6; dist = Math.min(18, Math.max(7.5, (Math.min(R.hw, 8) + 1) / th * .92, (Math.min(R.hd, 8) + 1.2) / tv * .8)) * Math.max(.8, cam.zoom); pitch = Math.max(pitch, .92); } }
+        const R0 = innen.inside, rc = R0.cur, R = rc ? { hw: rc.w / 2, hd: rc.d / 2, X0: rc.cx, Z0: rc.cz } : R0, k = innerWidth < innerHeight ? .3 : R.hw > 8 ? .3 : .55, asp = Math.max(.3, innerWidth / Math.max(1, innerHeight)), tv = Math.tan(camera.fov * Math.PI / 360), th = tv * asp;
+        tx = BI.lerp(P.x, R.X0, k); tz = BI.lerp(P.z, R.Z0 + .6, k); ty = .8; dist = Math.min(13.5, Math.max(7.2, (Math.min(R.hw, 6.5) + .6) / th * (asp < 1 ? .58 : .84), (Math.min(R.hd, 6) + .8) / tv * .74)) * clamp(cam.zoom, .55, 1.3); pitch = clamp(pitch, .62, 1.15); if (dist < 7) pitch = Math.max(.42, pitch - .15); cam.rx = BI.damp(cam.rx == null ? tx : cam.rx, tx, 5, dt); cam.rz = BI.damp(cam.rz == null ? tz : cam.rz, tz, 5, dt); if (Math.hypot(cam.rx - tx, cam.rz - tz) > 20) { cam.rx = tx; cam.rz = tz; } tx = cam.rx; tz = cam.rz; } }
     { const L = !v && combat.lock(); if (L) { tx = L.x; tz = L.z; ty = 1.3; dist = 9; pitch = .3; cam.yaw += BI.angDiff(cam.yaw, L.yaw) * Math.min(1, dt * 3); } }
     cam.fwp = BI.damp(cam.fwp || 0, cam.fw > 0 ? 1 : 0, 2.5, dt); if (cam.fw > 0) cam.fw -= dt; if (cam.fwp > .01) pitch = BI.lerp(pitch, Math.min(pitch, .08), cam.fwp);
     if (keys.q) cam.yaw += dt * 1.6; if (keys.r) cam.yaw -= dt * 1.6;
@@ -2607,7 +2612,7 @@
   }
   /* Stabil: ein Fehler in einem einzelnen Spielteil hält das Bild nicht mehr an – das Bild wird trotzdem gezeichnet, der Fehler einmal gemeldet */
   function draw(dt) {
-    const c = camera.position; if (dt && NG.on) { const v = P.veh, far = Math.min(16, cam.dist * 1.6), fx0 = (v ? v.x : P.x), fz0 = (v ? v.z : P.z); NG.frame(dt, t, fx0 - Math.sin(cam.yaw) * far, fz0 - Math.cos(cam.yaw) * far, night, wxK, atlIn); }
+    const c = camera.position; if (dt && NG.on) { const v = P.veh, far = Math.min(16, cam.dist * 1.6), fx0 = (v ? v.x : P.x), fz0 = (v ? v.z : P.z); NG.frame(dt, t, fx0 - Math.sin(cam.yaw) * far, fz0 - Math.cos(cam.yaw) * far, roomIn ? 0 : night, roomIn ? 0 : wxK, atlIn || !!(roomIn && roomIn.mood === 'hoehle')); }
     if (NG.on) renderer.info.reset(); if (tv.render()) return; if (NG.render) NG.render(scene, camera); else renderer.render(scene, camera);
   }
   const frameErr = new Set();

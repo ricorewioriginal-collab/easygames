@@ -185,7 +185,7 @@ void main() {
 			float isG = 1.0 - step( 1.5, k ), asp = step( 2.5, k ) * step( k, 3.5 ), rock = step( 9.5, k ) * step( k, 10.5 ), stone = max( rock, step( 14.5, k ) * step( k, 15.5 ) );
 			alb *= mix( vec3( 1.0 ), mix( vec3( 0.66, 0.80, 0.62 ), vec3( 1.10, 0.98, 0.74 ), clamp( a.r * 0.75 + t.a * 0.35, 0.0, 1.0 ) ), isG ); alb = mix( alb, vec3( dot( alb, vec3( 0.34, 0.42, 0.24 ) ) ) * vec3( 1.02, 1.0, 0.99 ), asp * 0.85 );
 			/* Moos auf Fels und Mauer, wo Licht hinkommt */
-			alb = mix( alb, vec3( 0.36, 0.50, 0.17 ) * dt * ( 0.6 + 0.4 * hi ), stone * smoothstep( 0.50, 0.72, a.g + max( up, 0.0 ) * 0.55 - 0.12 ) * 0.75 * ( 1.0 - biCave * 0.7 ) );
+			alb = mix( alb, vec3( 0.36, 0.50, 0.17 ) * dt * ( 0.6 + 0.4 * hi ), stone * smoothstep( 0.50, 0.72, a.g + max( up, 0.0 ) * 0.55 - 0.12 ) * 0.75 * ( 1.0 - biCave * 0.7 ) * step( vBiW.x, 2500.0 ) );
 			bump = ( tT * ( t.g - 0.5 ) + tB * ( t.b - 0.5 ) ) * 2.0 * sc.y * ( 1.0 - smoothstep( 40.0, 140.0, dist ) * 0.7 );
 			gloss *= 0.5 + 1.1 * t.a; ao *= 0.80 + 0.20 * t.a; green *= isG;
 		} else

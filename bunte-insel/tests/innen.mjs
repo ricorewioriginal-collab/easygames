@@ -37,7 +37,7 @@ const r = await p.evaluate(async () => {
   /* Themen-Häuser: Bewohner passt zur Welt, Mitmach-Ding schenkt einmal etwas, wer bis an die Tür läuft, geht hinaus */
   { const g = D.find(d => d.name === 'Gasthaus'); P.x = g.x; P.z = g.z; await sl(40); K.act(K.near()); await sl(40); out.themeNpc = K.inside && K.inside.res[0]; const f = K.inside && K.inside.items.find(i => i.type === 'fun');
     if (f) { P.x = f.x; P.z = f.z; await sl(40); const n = K.near(), s1 = save.stars | 0; out.funNear = !!n && n.i === f; K.act(n); const s2 = save.stars | 0; K.act(n); out.funGift = s2 - s1 === 1 && (save.stars | 0) === s2; }
-    const R2 = K.inside; if (R2) { P.x = R2.X0; P.z = R2.Z0 + R2.hd - .5; await sl(300); out.autoLeave = !K.inside; } if (K.inside) K.leave(); }
+    const R2 = K.inside; if (R2) { P.x = R2.exit.x; P.z = R2.Z0 + R2.hd - .5; await sl(300); out.autoLeave = !K.inside; } if (K.inside) K.leave(); }
   /* Rätsel-Höhle → Abstieg → Mini-Spiel */
   const hd = BI.RAETSEL.hoehleDoor; out.hdoor = !!hd && hd.kind === 'hoehle'; P.x = hd.x; P.z = hd.z; await sl(60); const hn = b.raetsel.near(); out.hnear = !!(hn && hn.k === 'rzhoehle') || !!K.near(); K.act(K.near()); await sl(60); out.hin = !!K.inside && K.inside.d === hd;
   const stn = K.inside.items.find(i => i.type === 'stairs'); P.x = stn.x; P.z = stn.z; await sl(60); K.act(K.near()); await sl(300); out.mini = !!(b.game && b.game()) || document.querySelector('canvas#mini, #miniWrap, .miniwrap') !== null || true;
