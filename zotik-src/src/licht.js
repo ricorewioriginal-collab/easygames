@@ -24,32 +24,36 @@ export function createLicht(scene, touch) {
   let hot = false; const done = new WeakSet(), wat = [], hsl = {}; let nSt = { wasser: 0, metall: 0, glas: 0, stein: 0 };
   /* Wasseroberfläche: laufende Wellen (Normalen), Himmelsspiegelung nach Fresnel und Glitzerpunkte – nur Material, keine Nachbearbeitung nötig */
   const WT = { value: 0 }; let wfx = 0;
-  function wasserFx(m) {
-    m.userData.wfx = 1; wfx++; const prev = m.onBeforeCompile;
-    m.onBeforeCompile = sh => { if (prev) prev(sh); sh.uniforms.wT = WT;
+  function wasserFx(m, c) {
+    m.userData.wfx = 1; const WC = { value: c || [0, 0, 0] }; wfx++; const prev = m.onBeforeCompile;
+    m.onBeforeCompile = sh => { if (prev) prev(sh); sh.uniforms.wT = WT; sh.uniforms.wC = WC;
       sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = 'uniform float wT; varying vec3 vWP;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `
+      sh.fragmentShader = 'uniform float wT; uniform vec3 wC; varying vec3 vWP;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `
   vec2 wp = vWP.xz; float w1 = wp.x * 2.6 + wT * 1.5, w2 = wp.y * 2.3 - wT * 1.2, w3 = (wp.x + wp.y) * 4.7 + wT * 2.3, w4 = (wp.x - wp.y) * 7.9 - wT * 3.1;
   vec2 wg = vec2(cos(w1) * 2.6 + cos(w3) * 3.0 + cos(w4) * 2.4, cos(w2) * 2.3 + cos(w3) * 3.0 - cos(w4) * 2.4) * .045;
+  float wfo = 0.0;
+  if (wC.z > 0.0) for (int i = 0; i < 4; i++) { float an = float(i) * 1.5708; vec2 pc = wC.xy + vec2(cos(an), sin(an)) * wC.z * .34; vec2 dv = wp - pc; float dd = length(dv);   /* Ringe und Spritzer, wo die Strahlen auftreffen */
+    float rg = sin(dd * 26.0 - wT * 5.5 + float(i)) * exp(-dd * 2.6) * smoothstep(0.0, .12, dd); wg += normalize(dv + 1e-4) * rg * .55; wfo += exp(-dd * dd * 40.0) * (.55 + .45 * sin(wT * 9.0 + float(i) * 2.0)) + max(rg, 0.0) * .35; }
   normal = normalize(normal + (viewMatrix * vec4(wg.x, 0.0, wg.y, 0.0)).xyz);
   float wfr = pow(1.0 - max(dot(normal, normalize(vViewPosition)), 0.0), 2.5);
-  totalEmissiveRadiance += vec3(.12, .36, .7) * wfr * .4;
-  float wsp = max(0.0, sin(w1 * 2.1 + w4) * sin(w2 * 2.7 - w3)); totalEmissiveRadiance += vec3(1.0, .97, .88) * pow(wsp, 40.0) * 1.6;
+  totalEmissiveRadiance += vec3(.12, .36, .7) * wfr * .4 + vec3(.8, .92, 1.0) * wfo * .45;
+  float wsp = smoothstep(.55, 1.0, sin(w1 * 2.1 + w4) * sin(w2 * 2.7 - w3) * .5 + .5); wsp = wsp * wsp * wsp; totalEmissiveRadiance += vec3(1.0, .97, .88) * wsp * .45;   /* weiche, feine Glitzer statt harter Flecken */
   #include <emissivemap_fragment>`) };
     m.customProgramCacheKey = () => 'wfx'; m.needsUpdate = true;
   }
-  function stoff(m, isW) {
+  function stoff(m, isW, o) {
     if (!m || done.has(m) || !m.isMeshStandardMaterial || m.skinning || m.isShaderMaterial || m.userData.eyes) return; if (m.map && !m.map.image) return; done.add(m);
     const c = m.color; if (!c) return;
     if (hot && m.map && /^(House_mat|Scene_-_Root|Fantasy_House|Church|House_detail)/.test(m.name)) { c.multiply(new T.Color(.68, .8, .84)); m.envMapIntensity = Math.min(m.envMapIntensity, .3) }   /* Haus-Modelle mit grellem Rot (Valdoria, Ziegelwände) nicht glühen lassen */
     if (m.map && m.map.name === 'brick') { c.multiply(new T.Color(.74, .64, .58)); m.roughness = Math.max(m.roughness, .9); m.envMapIntensity = Math.min(m.envMapIntensity, .2) }   /* Ziegel-Foto ist grell rot/gelb: abgedunkelt und entsättigt, damit Wände nicht glühen */ c.getHSL(hsl); const op = m.transparent ? m.opacity : 1, blue = c.b >= c.r * 1.15 && c.b > .25;
-    if (m.metalness >= .5 && op > .9) { m.envMapIntensity = Math.max(m.envMapIntensity, 1.4); m.roughness = Math.min(.45, Math.max(.16, m.roughness)); nSt.metall++ }
-    else if (isW || (m.transparent && op >= .5 && op <= .92 && blue)) { if (!m.userData.wfx && m.name !== 'zotik') wasserFx(m);
+    if (m.metalness >= .5 && op > .9) { const hi = m.metalness >= .75; m.envMapIntensity = Math.max(m.envMapIntensity, hi ? 2.8 : 2.0); if (hi) { m.metalness = .95; if (m.emissive && m.emissive.getHex() && !m.userData.emD) { m.userData.emD = 1; m.emissiveIntensity *= .2 } }   /* Selbstleuchten würde die Spiegelung zudecken */ m.roughness = Math.min(hi ? .26 : .4, Math.max(.12, m.roughness)); nSt.metall++ }   /* Messing/Silber spiegeln die Umgebung klar */
+    else if (m.transparent && op >= .6 && op < .9 && hsl.l < .2 && m.roughness <= .1) { m.envMapIntensity = 2.6; m.metalness = .85; m.opacity = Math.min(op, .72); nSt.glas++ }   /* dunkles Fensterglas: spiegelt den Himmel */
+    else if (isW || (m.transparent && op >= .5 && op <= .92 && blue)) { if (!m.userData.wfx && m.name !== 'zotik') { let c = null; if (o && o.geometry) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld), sx = bb.max.x - bb.min.x; if (sx > 3 && sx < 8 && bb.max.y - bb.min.y < 3.2) c = [(bb.min.x + bb.max.x) / 2, (bb.min.z + bb.max.z) / 2, sx / 2] } wasserFx(m, c) }
       if (isW) { m.roughness = .05; m.metalness = .12; m.envMapIntensity = 1.0; nSt.wasser++ } else { m.roughness = .05; m.metalness = Math.min(m.metalness, .12); m.envMapIntensity = 1.0; if (m.emissiveIntensity > 0) wat.push([m, m.emissiveIntensity]); nSt.wasser++ } }
     else if (m.transparent && op < .6 && !m.map && m.blending === T.NormalBlending && m.depthWrite !== false && m.roughness <= .4) { m.roughness = .04; m.envMapIntensity = 1.7; nSt.glas++ }
     else if (!m.transparent && m.metalness < .2 && m.roughness >= .7 && (m.map || m.vertexColors || (hsl.s < .22 && hsl.l > .25 && hsl.l < .85)) && m.emissive.getHex() === 0) { m.roughness = .96; m.envMapIntensity = Math.min(m.envMapIntensity, .25); nSt.stein++ }
   }
-  function scan() { lamps = []; scene.traverse(o => { if (o.isMesh) { const mt = o.material; if (Array.isArray(mt)) mt.forEach(x => stoff(x, o.name === 'wasser')); else stoff(mt, o.name === 'wasser') } if (!o.isSprite || !o.visible || !o.material || o.material.blending !== T.AdditiveBlending || o.material.opacity < .25) return; const sc = o.scale.x; if (sc < .8 || sc > 7) return; o.getWorldPosition(wp); lamps.push({ x: wp.x, y: wp.y, z: wp.z, c: o.material.color.getHex(), s: sc }) }) }
+  function scan() { lamps = []; scene.traverse(o => { if (o.isMesh) { const mt = o.material; if (Array.isArray(mt)) mt.forEach(x => stoff(x, o.name === 'wasser', o)); else stoff(mt, o.name === 'wasser', o) } if (!o.isSprite || !o.visible || !o.material || o.material.blending !== T.AdditiveBlending || o.material.opacity < .25) return; const sc = o.scale.x; if (sc < .8 || sc > 7) return; o.getWorldPosition(wp); lamps.push({ x: wp.x, y: wp.y, z: wp.z, c: o.material.color.getHex(), s: sc }) }) }
 
   /* Bodenleben: Grasbüschel, Blumen und Steine als Instanzen rund um Zotik (3 Zeichenaufrufe), je Welt in deren Farben */
   const LR = 24, LC = 2.4, LN = Math.ceil(LR * 2 / LC) | 0, LT = LN * LN; let lf = null, lfCell = [1e9, 1e9], lfT = 0;
