@@ -14,7 +14,7 @@
   /* ---------- iTunes-Suche ---------- */
   async function songs(term, limit) {
     const u = 'https://itunes.apple.com/search?media=music&entity=song&country=DE&lang=de_de&limit=' + (limit || 25) + '&term=' + encodeURIComponent(term);
-    const j = await getJSON(u); return (j.results || []).filter(x => x.trackName && x.artistName).map(x => ({ title: x.trackName, artist: x.artistName, dur: Math.round((x.trackTimeMillis || 0) / 1000), genre: x.primaryGenreName || '', cover: (x.artworkUrl100 || '').replace('100x100', '300x300'), year: (x.releaseDate || '').slice(0, 4) }));
+    const j = await getJSON(u); return (j.results || []).filter(x => x.trackName && x.artistName).map(x => ({ title: x.trackName, artist: x.artistName, dur: Math.round((x.trackTimeMillis || 0) / 1000), genre: x.primaryGenreName || '', cover: (x.artworkUrl100 || '').replace('100x100', '300x300'), year: (x.releaseDate || '').slice(0, 4), preview: x.previewUrl || '' }));
   }
 
   /* ---------- YouTube-Suche über Piped / Invidious ---------- */
@@ -106,17 +106,20 @@
     for (let i = 0, k = 0; i + hop <= d.length; i += hop, k++) { let lo = 0, al = 0; for (let j = i; j < i + hop; j++) { const x = d[j]; lp += (x - lp) * .02; lo += lp * lp; al += x * x; } lo = Math.sqrt(lo / hop); al = Math.sqrt(al / hop); out.push({ t: k / 100 + .01, v: Math.max(0, lo - pl) * 2.2 + Math.max(0, al - pa) }); pl = lo; pa = al; }
     return out; }
   const nmz = s => String(s || '').toLowerCase().replace(/\(.*?\)|\[.*?\]|feat\..*$/g, '').replace(/[^a-z0-9äöüß]/g, '');
+  // Takt einer Hörprobe: { bpm, beat0, conf } (die letzten Ergebnisse bleiben gemerkt)
+  const tmC = new Map(); function tempoOf(url) { if (tmC.has(url)) return tmC.get(url); const p = (async () => {
+    const ab = await (await fetch(url, { referrerPolicy: 'no-referrer' })).arrayBuffer(), OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return null;
+    const buf = await new Promise((res, rej) => { const q = new OC(1, 44100, 44100).decodeAudioData(ab, res, rej); if (q && q.catch) q.catch(rej); }); return GACore.tempo(onsets(buf)); })().catch(() => { tmC.delete(url); return null; });
+    if (tmC.size > 40) tmC.delete(tmC.keys().next().value); tmC.set(url, p); return p; }
   function bpmOf(n) {
     if (!n || !n.title) return Promise.resolve(null); const key = nmz(n.artist) + '|' + nmz(n.title); if (bpmC[key]) return Promise.resolve(bpmC[key]); if (bpmP[key]) return bpmP[key];
     return bpmP[key] = (async () => {
       const j = await getJSON('https://itunes.apple.com/search?media=music&entity=song&country=DE&limit=8&term=' + encodeURIComponent(((n.artist || '') + ' ' + n.title).trim()));
       const t = nmz(n.title).slice(0, 12), a = nmz(n.artist).slice(0, 6), r = (j.results || []).filter(x => x.previewUrl && nmz(x.trackName).startsWith(t));
       const hit = r.find(x => !a || nmz(x.artistName).includes(a)) || (a ? null : r[0]); if (!hit) return null;
-      const ab = await (await fetch(hit.previewUrl, { referrerPolicy: 'no-referrer' })).arrayBuffer(), OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return null;
-      const buf = await new Promise((res, rej) => { const p = new OC(1, 44100, 44100).decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); });
-      const tm = GACore.tempo(onsets(buf)); if (!tm) return null; const v = { bpm: tm.bpm, conf: tm.conf };
+      const tm = await tempoOf(hit.previewUrl); if (!tm) return null; const v = { bpm: tm.bpm, conf: tm.conf };
       bpmC[key] = v; const ks = Object.keys(bpmC); if (ks.length > 400) ks.slice(0, 100).forEach(k => delete bpmC[k]); try { localStorage.setItem(BK, JSON.stringify(bpmC)); } catch (e) { } return v;
     })().catch(() => null).finally(() => { delete bpmP[key]; });
   }
-  window.GAMedia = { songs, videos, videoFor, lyrics, idFromUrl, parseTitle, player, radio, station, nowPlaying, bpmOf, onsets, loadApi, hosts: () => ({ piped: PIPED, inv: INV }) };
+  window.GAMedia = { songs, videos, videoFor, lyrics, idFromUrl, parseTitle, player, radio, station, nowPlaying, bpmOf, tempoOf, onsets, loadApi, hosts: () => ({ piped: PIPED, inv: INV }) };
 })();

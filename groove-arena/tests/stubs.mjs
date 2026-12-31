@@ -7,7 +7,7 @@ export const YT_STUB = `(function(){var Y=window.__yt={players:[]};function P(el
  window.YT={Player:P};setTimeout(function(){window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady()},10);})();`;
 export const ITUNES = { results: [
   { trackName: 'Tanz die Nacht', artistName: 'Test Band', trackTimeMillis: 198000, primaryGenreName: 'Pop', artworkUrl100: '', releaseDate: '2025-01-01' },
-  { trackName: 'Disco Rakete', artistName: 'Die Glitzer', trackTimeMillis: 214000, primaryGenreName: 'Disco', artworkUrl100: '', releaseDate: '1979-01-01' },
+  { trackName: 'Disco Rakete', artistName: 'Die Glitzer', previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/preview/rakete.m4a', trackTimeMillis: 214000, primaryGenreName: 'Disco', artworkUrl100: '', releaseDate: '1979-01-01' },
   { trackName: 'Salsa Sol', artistName: 'Luz y Ritmo', trackTimeMillis: 187000, primaryGenreName: 'Latin', artworkUrl100: '', releaseDate: '2024-01-01' } ] };
 export const PIPED = { items: [ { url: '/watch?v=AAAAAAAAAAA', title: 'Test Band - Tanz die Nacht (Official Video)', duration: 200, uploaderName: 'Test Band' }, { url: '/watch?v=BBBBBBBBBBB', title: 'Tanz die Nacht (Live)', duration: 260, uploaderName: 'Fan' } ] };
 export function lrc() { let s = '', t = 10; const v = ['eins', 'zwei', 'drei', 'vier'], c = ['tanz mit mir', 'die ganze nacht', 'tanz mit mir', 'bis zum morgen']; for (let r = 0; r < 3; r++) { for (const x of v) { s += `[${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(2).padStart(5, '0')}] ${x} ${r}\n`; t += 4; } for (const x of c) { s += `[${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(2).padStart(5, '0')}] ${x}\n`; t += 4; } } return s; }
