@@ -1,6 +1,7 @@
 'use strict';
 /* Bunte Insel – Grundlagen: Mathe, Zufall, Geometrie-Bündelung (Batch), Spielfigur, Partikel */
 const BI = window.BI = {};
+BI.NG = { on: false }; /* neue Grafik: nextgen.js ersetzt diesen Platzhalter; ohne die Datei (Tests) bleibt alles bei der einfachen Darstellung */
 BI.TAU = Math.PI * 2;
 BI.clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 BI.lerp = (a, b, t) => a + (b - a) * t;
@@ -59,6 +60,37 @@ BI.store = {
     const a = [-.5, 0, -.5], b = [.5, 0, -.5], c = [0, 1, -.5], d = [-.5, 0, .5], e = [.5, 0, .5], f = [0, 1, .5];
     return { p: new Float32Array([].concat(a, c, b, d, e, f, a, d, f, a, f, c, b, c, f, b, f, e)), n: null };
   }
+  /* ---- Next-Gen-Formen ---- */
+  const SOFTBOX = !(typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches);
+  const isGreen = c => { _c.set(c); return _c.g > Math.max(_c.r, _c.b) + .1; };
+  /* Laub: kräftige Grüntöne sowie Blüten-Rosa der Kirschbäume */
+  const LEAFX = new Set([0xffb7d5, 0xffc8e0, 0xe8b84a, 0xff9ecb]), isLeaf = c => LEAFX.has(c) || isGreen(c) && _c.g < .88 && _c.g - _c.b > .15 && _c.r < _c.g - .06;
+  function leafBall(seed, n) {
+    const p = [], nn = [], k = [], g = new THREE.IcosahedronGeometry(.80, 1), q = g.index ? g.toNonIndexed() : g, P = q.attributes.position, rn = BI.rng(311 + seed * 17), dir = new THREE.Vector3(), t = new THREE.Vector3(), b = new THREE.Vector3(), up = new THREE.Vector3();
+    for (let i = 0; i < P.count; i++) { dir.fromBufferAttribute(P, i); const u = dir.y / .80, f = 1 + Math.sin(dir.x * 5 + seed) * Math.cos(dir.z * 4.3 + seed * 2) * .07; p.push(dir.x * f, dir.y * f, dir.z * f); dir.normalize(); nn.push(dir.x, dir.y, dir.z); k.push(.60 + .30 * (u * .5 + .5)); }
+    for (let i = 0; i < n; i++) {
+      const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), a = i * 2.39996; dir.set(Math.sin(a) * rr, y, Math.cos(a) * rr); up.set(rn() - .5, rn() - .1, rn() - .5); t.copy(up).addScaledVector(dir, -up.dot(dir)).normalize(); b.crossVectors(dir, t);
+      const gs = Math.min(1.6, Math.max(1, Math.sqrt(120 / n))), L = (.34 + rn() * .16) * gs, W = (.13 + rn() * .06) * gs, lift = .06 + rn() * .20, R0 = .82 + rn() * .16, f = (.70 + .42 * (y * .5 + .5)) * (.80 + rn() * .42), pt = (u, v, h) => [dir.x * (R0 + h) + t.x * u + b.x * v, dir.y * (R0 + h) + t.y * u + b.y * v, dir.z * (R0 + h) + t.z * u + b.z * v];
+      const A = pt(-L * .5, 0, 0), B = pt(0, W, lift * .7), C = pt(L * .62, 0, lift), D = pt(0, -W, lift * .7);
+      for (const [q3, f3] of [[A, f * .82], [B, f], [C, f * 1.12], [A, f * .82], [C, f * 1.12], [D, f]]) { p.push(...q3); k.push(f3); const nx = dir.x + (q3 === B ? b.x : q3 === D ? -b.x : 0) * .35, ny = dir.y + .15, nz = dir.z + (q3 === B ? b.z : q3 === D ? -b.z : 0) * .35, l = Math.hypot(nx, ny, nz); nn.push(nx / l, ny / l, nz / l); }
+    }
+    return { p: new Float32Array(p), n: new Float32Array(nn), k };
+  }
+  BI.leafBall = leafBall;
+  function frondBase() {
+    const p = [], n = [], k = [], N = 9, arc = t => .42 - 1.7 * (t - .42) * (t - .42), seg = (a, b, c, f) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2]; let x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx; const l = Math.hypot(x, y, z) || 1, s = y < 0 ? -1 : 1; x *= s / l; y *= s / l; z *= s / l; for (const o of [[a, b, c], [a, c, b]]) for (const v of o) { p.push(...v); n.push(x, y, z); k.push(f); } };
+    for (let i = 0; i < N; i++) { const t0 = i / N, t1 = (i + 1) / N, z0 = t0 - .5, z1 = t1 - .5, w = Math.sin(Math.min(1, .16 + t0 * .95) * Math.PI) * .5 + .05, y0 = arc(t0), y1 = arc(t1); for (const s of [-1, 1]) seg([0, y0, z0], [s * w, y0 - .13 - w * .12, z1 + .03], [0, y1, z1], i & 1 ? 1.06 : .9); }
+    return { p: new Float32Array(p), n: new Float32Array(n), k };
+  }
+  /* Kiste mit gefasten Kanten und weich verlaufenden Normalen (44 Dreiecke) */
+  function roundBox(w, h, d, q) {
+    const p = [], n = [], H = [w / 2, h / 2, d / 2], tri = (a, b, c, na, nb, nc) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2], f = (uy * wz - uz * wy) * (na[0] + nb[0] + nc[0]) + (uz * wx - ux * wz) * (na[1] + nb[1] + nc[1]) + (ux * wy - uy * wx) * (na[2] + nb[2] + nc[2]); if (f < 0) { [b, c, nb, nc] = [c, b, nc, nb]; } p.push(...a, ...b, ...c); n.push(...na, ...nb, ...nc); };
+    const pt = (ax, s) => s.map((v, i) => v * (i === ax ? H[i] : H[i] - q)), ns = (ax, s) => { const o = [0, 0, 0]; o[ax] = s[ax]; return o; };
+    for (let ax = 0; ax < 3; ax++) { const u = (ax + 1) % 3, v = (ax + 2) % 3; for (const s of [-1, 1]) { const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const o = [0, 0, 0]; o[ax] = s; o[u] = a; o[v] = b; return o; }), P = c.map(o => pt(ax, o)), N = ns(ax, c[0]); tri(P[0], P[1], P[2], N, N, N); tri(P[0], P[2], P[3], N, N, N); }
+      for (const a of [-1, 1]) for (const b of [-1, 1]) { const mk = t => { const o = [0, 0, 0]; o[ax] = t; o[u] = a; o[v] = b; return o; }, o0 = mk(-1), o1 = mk(1), A = pt(u, o0), B = pt(u, o1), C = pt(v, o1), D = pt(v, o0), NU = ns(u, o0), NV = ns(v, o0); tri(A, B, C, NU, NU, NV); tri(A, C, D, NU, NV, NV); } }
+    for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) { const o = [a, b, c]; tri(pt(0, o), pt(1, o), pt(2, o), ns(0, o), ns(1, o), ns(2, o)); }
+    return { p: new Float32Array(p), n: new Float32Array(n) };
+  }
   function base(key, make) { return cache[key] || (cache[key] = make()); }
 
   BI.Batch = class Batch {
@@ -82,7 +114,7 @@ BI.store = {
         const l = Math.hypot(nx, ny, nz); if (l < 1e-9) continue;
         nx /= l; ny /= l; nz /= l;
         for (let k = 0; k < 3; k++) {
-          this.p.push(_t[k * 3], _t[k * 3 + 1], _t[k * 3 + 2]); this.c.push(r, g, b);
+          this.p.push(_t[k * 3], _t[k * 3 + 1], _t[k * 3 + 2]); if (base.k) { const f = base.k[(i / 3) + k]; this.c.push(Math.min(1, r * f), Math.min(1, g * f), Math.min(1, b * f)); } else this.c.push(r, g, b);
           if (SN) {
             const ax = SN[i + k * 3] * ix, ay = SN[i + k * 3 + 1] * iy, az = SN[i + k * 3 + 2] * iz;
             let mx = e[0] * ax + e[4] * ay + e[8] * az, my = e[1] * ax + e[5] * ay + e[9] * az, mz = e[2] * ax + e[6] * ay + e[10] * az; const ml = Math.hypot(mx, my, mz);
@@ -94,14 +126,25 @@ BI.store = {
     }
     /* alle Körper stehen mit der Unterkante auf y (Kugel: y = Mitte) */
     box(x, y, z, w, h, d, color, ry = 0, rx = 0, rz = 0, jit = 0) {
+      /* Next-Gen: flache grüne Latten hoch oben sind Palmwedel → gefiederte, gebogene Wedel; mittelgroße Kisten bekommen weiche, abgerundete Kanten */
+      if (BI.NG.on && this.constructor === BI.Batch) {
+        const a = Math.max(w, d), c = Math.min(w, d), m = Math.min(w, h, d);
+        if (h <= .13 && y > 2.2 && a >= 2 && a <= 4.2 && c <= .95 && (rx || rz || h <= .1) && isGreen(color)) { const al = d >= w; this._push(base('frond', frondBase), x, y - a * .10, z, rx, ry + (al ? 0 : Math.PI / 2), rz, Math.max(c, .5) * 1.9, a * .55, a * 1.16, color, jit); return; }
+        if (SOFTBOX && m >= .45 && a <= 9 && h <= 6) { const q = Math.min(.07, m * .16), key = 'rb' + Math.round(w * 20) + '|' + Math.round(h * 20) + '|' + Math.round(d * 20); this._push(base(key, () => roundBox(w, h, d, q)), x, y + h / 2, z, rx, ry, rz, 1, 1, 1, color, jit); return; }
+      }
       this._push(base('box', () => nonIdx(new THREE.BoxGeometry(1, 1, 1))), x, y + h / 2, z, rx, ry, rz, w, h, d, color, jit);
     }
     cyl(x, y, z, rt, rb, h, color, seg = 8, rx = 0, ry = 0, rz = 0, jit = 0) {
+      if (BI.NG.on && this.constructor === BI.Batch && seg >= 6) { const R = Math.max(rt, rb); seg = Math.max(seg, R > 2 ? 28 : R > .8 ? 18 : R > .25 ? 12 : 8); }
       const key = 'cyl' + seg + '|' + rt + '|' + rb;
       this._push(base(key, () => nonIdx(new THREE.CylinderGeometry(rt, rb, 1, seg), seg >= 6)), x, y + h / 2, z, rx, ry, rz, 1, h, 1, color, jit);
     }
     cone(x, y, z, r, h, color, seg = 6, jit = 0) { this.cyl(x, y, z, 0, r, h, color, seg, 0, 0, 0, jit); }
     sph(x, y, z, r, color, detail = 1, sx = 1, sy = 1, sz = 1, jit = 0) {
+      if (BI.NG.on && this.constructor === BI.Batch) {
+        if (r >= .5 && r < 3.4 && sy >= .55 && sx < 1.7 && isLeaf(color)) { const v = Math.abs(Math.round(x * 3 + z * 5)) % 3, big = r > 1.05; this._push(base('leaf' + v + big, () => leafBall(v, (big ? 64 : 36) * (SOFTBOX ? 1 : .5) | 0)), x, y, z, 0, (x * 7 + z * 3) % 6.28, 0, r * sx * .95, r * sy * .95, r * sz * .95, color, jit); return; }
+        if (r >= 1.6) detail = Math.max(detail, 3); else if (r >= .4) detail = Math.max(detail, 2);
+      }
       this._push(base('sphere' + detail, () => nonIdx(new THREE.SphereGeometry(1, Math.max(8, 8 + detail * 4), Math.max(6, 6 + detail * 2)), true)), x, y, z, 0, 0, 0, r * sx, r * sy, r * sz, color, jit);
     }
     /* Dachprisma: Breite w (x), Höhe h, Länge len (z); ry=π/2 dreht den First */
@@ -190,11 +233,23 @@ BI.store = {
     }
     get(x, z) { const i = Math.floor(x / this.s), j = Math.floor(z / this.s), T = this.t.get((i >> 5) * 65536 + (j >> 5)); return T ? T[(i & 31) * 32 + (j & 31)] / 1000 : 0; }
   };
+  /* Bodenfarben (1-m-Raster): oberste Fläche je Punkt – daran erkennt das Gras auf ALLEN Inseln, wo Wiese ist und welche Farbe sie hat */
+  BI.GroundMap = class {
+    constructor() { this.t = new Map(); }
+    tri(p, c, i) {
+      const ax = p[i], y = p[i + 1], az = p[i + 2], bx = p[i + 3], bz = p[i + 5], cx = p[i + 6], cz = p[i + 8], det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(det) < .02) return;
+      const col = ((c[i] * 255 & 255) << 16) | ((c[i + 1] * 255 & 255) << 8) | (c[i + 2] * 255 & 255), i0 = Math.ceil(Math.min(ax, bx, cx) - .5), i1 = Math.floor(Math.max(ax, bx, cx) - .5), j0 = Math.ceil(Math.min(az, bz, cz) - .5), j1 = Math.floor(Math.max(az, bz, cz) - .5);
+      for (let a = i0; a <= i1; a++) for (let j = j0; j <= j1; j++) { const px = a + .5, pz = j + .5, w0 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / det, w1 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / det; if (w0 < -1e-6 || w1 < -1e-6 || w0 + w1 > 1 + 1e-6) continue;
+        const k = (a >> 5) * 65536 + (j >> 5); let T = this.t.get(k); if (!T) this.t.set(k, T = { y: new Float32Array(1024).fill(-9), c: new Uint32Array(1024) }); const q = (a & 31) * 32 + (j & 31); if (y >= T.y[q]) { T.y[q] = y; T.c[q] = col; } }
+    }
+    get(x, z) { const i = Math.floor(x), j = Math.floor(z), T = this.t.get((i >> 5) * 65536 + (j >> 5)); if (!T) return null; const q = (i & 31) * 32 + (j & 31); return T.y[q] < -5 ? null : T.c[q]; }
+  };
+  BI.groundMap = new BI.GroundMap();
   BI.layerMeshes = (b, chunk, hmap) => {
     const p = b.p, n = b.n, c = b.c, L = LAYERS.map(() => new BI.Batch()), M = new BI.Batch();
     for (let i = 0; i < p.length; i += 9) {
       const y0 = p[i + 1]; let d = M;
-      if (n[i + 1] > .9 && y0 < .2 && Math.abs(p[i + 4] - y0) < 1e-4 && Math.abs(p[i + 7] - y0) < 1e-4) { for (let k = 0; k < LAYERS.length; k++) if (y0 <= LAYERS[k]) { d = L[k]; break; } if (hmap) hmap.tri(p[i], y0, p[i + 2], p[i + 3], p[i + 5], p[i + 6], p[i + 8]); }
+      if (n[i + 1] > .9 && y0 < .2 && Math.abs(p[i + 4] - y0) < 1e-4 && Math.abs(p[i + 7] - y0) < 1e-4) { for (let k = 0; k < LAYERS.length; k++) if (y0 <= LAYERS[k]) { d = L[k]; break; } if (hmap && BI.NG.on) BI.groundMap.tri(p, c, i); if (hmap) hmap.tri(p[i], y0, p[i + 2], p[i + 3], p[i + 5], p[i + 6], p[i + 8]); }
       for (let j = 0; j < 9; j++) { d.p.push(p[i + j]); d.n.push(n[i + j]); d.c.push(c[i + j]); }
     }
     const mk = (bb, mt) => chunk ? BI.chunkMeshes(bb, mt, chunk) : [bb.mesh(mt)];
@@ -424,7 +479,7 @@ BI.makeChar = function (o) {
   if (J) { const dz = kkB ? .03 : 0; // bunter Aufdruck wie beim Marvel-Shirt
     body.sph(0, 1.085, .152 + dz, .17, 0xffffff, 3, 1, .2, .1); body.sph(0, .975, .156 + dz, .11, 0x3fd18a, 3, 1, .45, .12); body.sph(0, .86, .16 + dz, .1, 0x9a5be0, 3, 1, 1, .12); body.sph(0, .86, .168 + dz, .045, 0xe8eaff, 3, 1, 1, .1); body.sph(0, .75, .156 + dz, .14, 0xff5fa8, 3, 1, .36, .12); /* runde, weiche Aufdruck-Formen */
   }
-  if (!kkB) {
+  if (!kkB && BI.NG.on) BI.bodyHull(body, o, shirt, pants, skin); else if (!kkB) {
   body.profile(0,.5,0,[[0,0],[.21,0],[.225,.035],[.225,.2],[.20,.22],[0,.22]],.62,pants);
   body.profile(0,.66,0,[[0,0],[.238,0],[.25,.035],[.245,.16],[.245,.37],[.228,.47],[.15,.50],[0,.50]],.66,shirt);
   if (o.rainbow) { const RB = [0x9b4de0, 0x3f8cff, 0x4cd07d, 0xffd23f, 0xff8a1f, 0xe8453c], coat = (o.ctype | 0) === 3; for (let k = 0; k < 6; k++) { if (coat) body.box(0, .70 + k * .052, .165, .27, .052, .02, RB[k]); else body.profile(0, .71 + k * .052, 0, [[.2535, 0], [.2535, .052]], .66, RB[k]); } } // Regenbogen-Pride-Shirt (Mantel offen: Streifen in der Mitte)
@@ -438,8 +493,8 @@ BI.makeChar = function (o) {
   if (((o.face | 0) & 3) === 2) hd.sph(0, 1.325, .008, .20, skin, 1, 1.12, .65, 1.1); // eckiger Kiefer
   const mz = (o.beard | 0) >= 5 ? .285 : .255, dz = mz - .255, lip = o.lip != null ? o.lip : 0xc2453d;
   { const sk2 = new THREE.Color(skin).multiplyScalar(.86).getHex(), hc = new THREE.Color(hair).multiplyScalar(.8).getHex(), ey = o.eye != null ? o.eye : 0x3a2a1a, bc = o.beardc != null ? o.beardc : hair;
-    body.cyl(0, 1.1, 0, .085, .095, .12, skin, 8); // Hals
-    for (const sd of [-1, 1]) { if (!kkB) body.sph(sd * .27, 1.1, 0, .105, shirt, 1, 1, 1, 1); hd.sph(sd * .262, 1.42, 0, .05, skin, 0, .55, 1, .9); } // Schultern + Ohren
+    if (!BI.NG.on || kkB) body.cyl(0, 1.1, 0, .085, .095, .12, skin, 8); // Hals
+    for (const sd of [-1, 1]) { if (!kkB && !BI.NG.on) body.sph(sd * .27, 1.1, 0, .105, shirt, 1, 1, 1, 1); hd.sph(sd * .262, 1.42, 0, .05, skin, 0, .55, 1, .9); } // Schultern + Ohren
     BI.characterFace(hd, o, skin, hair, FS, J);
     const bd = o.beard | 0; // Bart
     if (bd === 1) hd.sph(0, 1.3, 0, .28, new THREE.Color(skin).lerp(new THREE.Color(bc), .2).getHex(), 1, .95, .42, 1); /* Bartstoppeln: weicher Schatten am Kinn, Mund liegt davor */
@@ -510,14 +565,14 @@ BI.makeChar = function (o) {
   let hg = null; if (sepHead) { const hm = hd.mesh(mat); hg = new THREE.Group(); hg.position.set(0, 1.3, 0); hm.position.set(0, -1.2, 0); hg.scale.setScalar(hsc * HK); hg.add(hm); root.add(hg); }
   function arm(sleeve, hand, x, y) { // Ärmel bis zum Ellbogen (lang = ganzer Arm, ohne = Haut), Unterarm in Hautfarbe, runde Hand
     const sl = o.sleeve | 0, g = new THREE.Group(), b = new BI.CharacterBatch();
-    if (!(kkB && FG.arm(b, o, KK, x, sleeve, hand))) { b.cyl(0, -.25, 0, .082, .07, .25, sl === 2 ? hand : sleeve, 6); b.sph(0, -.25, 0, .07, sl === 1 ? sleeve : hand, 3); b.cyl(0, -.44, 0, .062, .052, .2, sl === 1 ? sleeve : hand, 6); b.sph(0, -.47, .01, .072, hand, 1, .95, 1.1, .9); b.sph(x<0?.051:-.051,-.445,.036,.027,hand,0,.8,1.1,1);
+    if (BI.NG.on && !kkB) BI.armHull(b, o, sleeve, hand, x < 0 ? -1 : 1); else if (!(kkB && FG.arm(b, o, KK, x, sleeve, hand))) { b.cyl(0, -.25, 0, .082, .07, .25, sl === 2 ? hand : sleeve, 6); b.sph(0, -.25, 0, .07, sl === 1 ? sleeve : hand, 3); b.cyl(0, -.44, 0, .062, .052, .2, sl === 1 ? sleeve : hand, 6); b.sph(0, -.47, .01, .072, hand, 1, .95, 1.1, .9); b.sph(x<0?.051:-.051,-.445,.036,.027,hand,0,.8,1.1,1);
     if (o.gloves) { b.cyl(0, -.44, 0, .068, .064, .09, o.gloves, 8); b.cyl(0, -.5, 0, .06, .06, .035, o.gloves, 8); } } // fingerlose Handschuhe
     if (o.watch && x < 0) { b.box(0, -.4, 0, .13, .055, .13, 0x23262d); b.box(0, -.4, .068, .07, .045, .012, 0xffd23f); }
     g.add(b.mesh(mat)); g.position.set(x * BLD[0], y, 0); g.scale.set(lx, 1, lx); root.add(g); return g;
   }
   function leg(pant, shoeC, x, y) { // Oberschenkel, Wade, Schuh (Turnschuh / Stiefel / Sandale / barfuß)
     const bt = o.bot | 0, st = o.shoeT | 0, lc = bt >= 2 ? skin : pant, lo = bt === 1 || bt >= 2 ? skin : pant, g = new THREE.Group(), b = new BI.CharacterBatch();
-    if (!(kkB && FG.leg(b, o, KK, x, pant, shoeC, skin))) { b.cyl(0, -.34, 0, .105, .088, .34, lc, 6); b.sph(0, -.34, 0, .088, lo, 3); b.cyl(0, -.58, 0, .088, .07, .26, lo, 6);
+    if (BI.NG.on && !kkB) BI.legHull(b, o, pant, shoeC, skin); else if (!(kkB && FG.leg(b, o, KK, x, pant, shoeC, skin))) { b.cyl(0, -.34, 0, .105, .088, .34, lc, 6); b.sph(0, -.34, 0, .088, lo, 3); b.cyl(0, -.58, 0, .088, .07, .26, lo, 6);
     if (st === 2 || st === 3) { b.box(0, -.62, .045, .17, .06, .3, skin); b.sph(0, -.6, .17, .087, skin, 3, 1, .6, 1.1); if (st === 2) { b.box(0, -.56, .08, .18, .03, .05, shoeC); b.box(0, -.56, -.02, .18, .03, .05, shoeC); } }
     else { b.box(0, -.62, .045, .17, .09, .3, shoeC); b.sph(0, -.6, .17, .087, shoeC, 3, 1, .75, 1.1); b.box(0,-.615,.047,.176,.032,.31,0xfff6e5); b.box(0, -.55, -.02, .15, .03, .12, 0xffffff); for(const zz of [.05,.095])b.box(0,-.54,zz,.105,.009,.012,0xfff6e5); if (st === 1) b.cyl(0, -.52, 0, .098, .098, .2, shoeC, 6); } }
     g.add(b.mesh(mat)); g.position.set(x * BLD[0], y, 0); g.scale.set(lx, 1, lx); root.add(g); return g;
@@ -578,20 +633,20 @@ BI.makePappnase = function () {
 
 /* ---- Blitz: Polizeihund-Helfer (eigener Entwurf, Schäferhund-Look mit blauer Mütze) ---- */
 BI.makeDog = function (o) {
-  o = o || {}; const root = new THREE.Group(), b = new BI.Batch(), TAN = o.fur != null ? o.fur : 0xc9944f, BLK = o.dark != null ? o.dark : 0x2a2a33, BLUE = o.uni != null ? o.uni : 0x2d6be0, GOLD = o.trim != null ? o.trim : 0xffd23f, mat = BI.mat(), hat = o.hat || 'cap';
+  o = o || {}; const root = new THREE.Group(), b = new BI.Batch(), TAN = o.fur != null ? o.fur : 0xc9944f, BLK = o.dark != null ? o.dark : 0x2a2a33, BLUE = o.uni != null ? o.uni : 0x2d6be0, GOLD = o.trim != null ? o.trim : 0xffd23f, mat = BI.NG.on && BI.charMat ? BI.charMat() : BI.mat(), hat = o.hat || 'cap';
   /* runde Formen: Körper, Weste, Kopf, Schnauze, große Augen (statt Kisten) */
   const MUZ = new THREE.Color(TAN).lerp(new THREE.Color(0xffffff), .35).getHex();
-  b.sph(0, .5, 0, 1, TAN, 2, .24, .22, .46); b.sph(0, .62, -.06, 1, BLK, 2, .2, .1, .32); b.sph(0, .54, .4, 1, BLUE, 2, .255, .235, .2); b.sph(0, .56, .6, .05, GOLD, 1, 1, 1, .5);
+  b.sph(0, .5, 0, 1, TAN, 2, .24, .22, .46); b.sph(0, .68, .6, 1, TAN, 2, .15, .2, .2); for (const sx of [-1, 1]) { b.sph(sx * .14, .44, -.32, 1, TAN, 2, .11, .16, .16); b.sph(sx * .14, .44, .46, 1, TAN, 2, .1, .15, .12); } b.sph(0, .62, -.06, 1, BLK, 2, .2, .1, .32); b.sph(0, .54, .4, 1, BLUE, 2, .255, .235, .2); b.sph(0, .56, .6, .05, GOLD, 1, 1, 1, .5);
   b.sph(0, .86, .82, .22, TAN, 2, 1, .95, 1); b.sph(0, .79, 1.02, 1, MUZ, 2, .12, .09, .14); b.sph(0, .835, 1.155, .048, 0x111111, 1);
-  for (const sd of [-1, 1]) { b.sph(sd * .085, .92, .985, .052, 0xffffff, 1); b.sph(sd * .085, .92, 1.024, .032, 0x111111, 1); b.sph(sd * .074, .936, 1.048, .012, 0xffffff, 0); b.cyl(sd * .15, .94, .76, .01, .075, .26, BLK, 8, 0, 0, -sd * .3); }
+  for (const sd of [-1, 1]) { b.sph(sd * .085, .92, .985, .052, 0xffffff, 1); b.sph(sd * .085, .92, 1.024, .032, 0x111111, 1); b.sph(sd * .074, .936, 1.048, .012, 0xffffff, 0); b.sph(sd * .205, .90, .74, 1, BLK, 2, .045, .15, .085); b.sph(sd * .15, 1.0, .76, 1, BLK, 2, .08, .05, .08); }
   if (hat === 'cap') { b.cyl(0, 1.02, .82, .19, .21, .1, BLUE, 16); b.sph(0, 1.12, .82, 1, BLUE, 2, .19, .08, .19); b.sph(0, 1.035, 1.0, 1, 0x1c3f9e, 1, .16, .02, .12); b.sph(0, 1.14, 1.0, .035, GOLD, 1, 1, 1, .5); }
   else if (hat === 'helmet') { b.sph(0, 1.02, .84, .24, BLUE, 2, 1, .8, 1); b.box(0, 1.2, .84, .07, .05, .34, GOLD); b.box(0, 1.1, 1.05, .22, .04, .08, GOLD); }
   else if (hat === 'hard') { b.sph(0, 1.04, .84, .22, BLUE, 2, 1, .75, 1); b.sph(0, 1.06, 1.0, 1, BLUE, 1, .18, .02, .12); b.box(0, 1.2, .84, .06, .04, .3, GOLD); }
   else if (hat === 'goggles') { b.cyl(0, 1.0, .84, .19, .2, .12, BLK, 16); b.cyl(0, 1.0, .84, .205, .205, .05, BLUE, 16); b.sph(-.1, 1.12, 1.0, .07, GOLD, 1); b.sph(.1, 1.12, 1.0, .07, GOLD, 1); b.box(0, 1.12, 1.0, .12, .03, .03, BLK); }
   const inner = new THREE.Group(); root.add(inner); inner.add(b.mesh(mat));
-  function leg(x, z) { const g = new THREE.Group(), l = new BI.Batch(); l.cyl(0, -.36, 0, .068, .06, .36, TAN, 10); l.sph(0, -.37, .03, 1, BLK, 1, .08, .05, .1); g.add(l.mesh(mat)); g.position.set(x, .38, z); inner.add(g); return g; }
+  function leg(x, z) { const g = new THREE.Group(), l = new BI.Batch(); l.cyl(0, -.34, 0, .082, .056, .38, TAN, 14); l.sph(0, -.335, .035, 1, MUZ, 2, .078, .05, .105); for (const q of [-.035, 0, .035]) l.sph(q, -.335, .115, 1, MUZ, 1, .024, .03, .03); g.add(l.mesh(mat)); g.position.set(x, .38, z); inner.add(g); return g; }
   const fl = leg(-.15, .5), fr = leg(.15, .5), bl = leg(-.15, -.36), br = leg(.15, -.36);
-  const tg = new THREE.Group(), t = new BI.Batch(); t.cyl(0, -.16, -.2, .03, .055, .42, TAN, 8, -1.1); t.sph(0, .14, -.39, .05, BLK, 1); tg.add(t.mesh(mat)); tg.position.set(0, .62, -.46); inner.add(tg);
+  const tg = new THREE.Group(), t = new BI.Batch(); for (let i = 0; i < 6; i++) t.sph(0, -.14 + i * .055 + i * i * .004, -.03 - i * .058, 1, i > 4 ? BLK : TAN, 2, .058 - i * .003, .062, .062); tg.add(t.mesh(mat)); tg.position.set(0, .62, -.46); inner.add(tg);
   const cv = document.createElement('canvas'); cv.width = 192; cv.height = 56; const cx = cv.getContext('2d'); cx.font = 'bold 36px Fredoka, system-ui, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineWidth = 7; cx.strokeStyle = '#16335e'; cx.strokeText(o.name || 'Blitz', 96, 30); cx.fillStyle = '#fff'; cx.fillText(o.name || 'Blitz', 96, 30);
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: BI.labelTexture(cv), transparent: true, depthWrite: false })); sp.scale.set(1.1, .32, 1); sp.position.set(0, 1.65, .3); if (!o.noName) root.add(sp);
   return {
@@ -664,12 +719,14 @@ BI.C = { // Farben für Partikel (r,g,b 0..1)
 
 /* Meer: hellere Flachwasser-Säume um alle Inseln und sanft wandernde Lichtstreifen (im Shader berechnet, kostet kaum etwas, keine Textur).
    Die Grundfarbe bleibt material.color (Tag/Nacht wie bisher). Inseln = alle BI.<WELT> mit x, z, R plus die Hauptinsel. ?wasser=0 = schlicht. */
+BI.dotTex = () => { if (BI._dot) return BI._dot; const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, '#fff'); g.addColorStop(.35, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return (BI._dot = new THREE.CanvasTexture(c)); }; /* runder, weicher Lichtpunkt für Glitzer-Teilchen */
 BI.prettyWater = function (water) {
   if (!water || !water.material || /[?&]wasser=0/.test(location.search)) return;
   const N = 24, isl = [new THREE.Vector3(0, 0, BI.WORLD ? BI.WORLD.R + 6 : 196)];
   for (const k in BI) { const v = BI[k]; if (isl.length < N && v && typeof v === 'object' && typeof v.x === 'number' && typeof v.z === 'number' && v.R > 20 && v.bridge !== undefined) isl.push(new THREE.Vector3(v.x, v.z, v.R + 8)); }
   for (const k in BI) { const v = BI[k]; if (isl.length < N && v && typeof v === 'object' && typeof v.x === 'number' && typeof v.z === 'number' && v.R > 20 && v.bridge === undefined && !isl.some(q => q.x === v.x && q.y === v.z)) isl.push(new THREE.Vector3(v.x, v.z, v.R + 8)); }
   while (isl.length < N) isl.push(new THREE.Vector3(1e5, 1e5, 1));
+  if (BI.NG.on) { BI.NG.ocean(water, isl); return; }
   const uT = { value: 0 }, m = water.material;
   m.onBeforeCompile = sh => {
     sh.uniforms.uT = uT; sh.uniforms.uIsl = { value: isl };

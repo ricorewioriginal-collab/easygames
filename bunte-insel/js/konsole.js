@@ -8,37 +8,38 @@ BI.createKonsole = function (G) {
   if (!card) return K;
   const mk = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   const css = mk('style'); css.textContent = `
-#pause .pauseCard.kPhone{width:min(560px,100%);border-radius:38px;background:linear-gradient(180deg,#fdf8e8 0,#f3f9ee 60%,#e8f5f2 100%);border:6px solid #fff;box-shadow:0 0 0 3px #b9d8c8,0 18px 40px rgba(20,40,60,.35);overflow:hidden}
-.kStatus{flex:none;display:flex;align-items:center;gap:10px;padding:12px 22px 6px;font-weight:800;color:#4a6a5a;font-size:15px}
-.kStatus .kTime{font-size:26px;color:#2f4f44;letter-spacing:.5px}.kStatus .kDay{font-size:13px;opacity:.8;line-height:1.1}.kStatus .kSp{flex:1}
+#pause .pauseCard.kPhone{width:min(720px,100%);height:auto;max-height:calc(100dvh - 24px);border-radius:36px;background:linear-gradient(180deg,#f6fbff,#e3f1fb);border:0;box-shadow:0 0 0 10px #12314f,0 30px 70px rgba(4,24,48,.55);overflow:hidden}
+.kStatus{flex:none;display:flex;align-items:center;gap:10px;padding:12px 22px 6px;font-weight:800;color:#3f6485;font-size:15px}
+.kStatus .kTime{font-size:26px;color:#12314f}.kStatus .kDay{font-size:13px;opacity:.8;line-height:1.1}.kStatus .kSp{flex:1}
 .kStatus .kStars{background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
-.kTitle{flex:none;text-align:center;font-weight:900;font-size:clamp(22px,6vw,28px);color:#ff8a3a;margin:2px 0 6px;text-shadow:0 2px 0 #fff}
+.kTitle{flex:none;text-align:center;font-weight:700;font-size:clamp(22px,4vw,30px);color:#12314f;margin:2px 0 8px}
 .kPage{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 16px}
 .kPage[hidden]{display:none}
-.kGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding:4px 2px}
-@media (min-width:520px) and (min-height:520px){.kGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-height:520px){.kGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.kApp .kIc{width:52px;height:52px;font-size:28px}.kStatus{padding-top:6px}.kTitle{display:none}}
-.kApp{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:6px 2px;border-radius:18px;text-align:center;-webkit-tap-highlight-color:transparent}
-.kApp .kIc{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),0 4px 8px rgba(30,60,50,.18);transition:transform .12s}
-.kApp .kLb{font-size:13px;font-weight:800;color:#3b5248;line-height:1.1}
+.kGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 2px}
+@media (min-width:520px){.kGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-height:520px){.kGrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px}.kApp .kIc{height:52px!important;font-size:28px!important}.kStatus{padding-top:6px}.kTitle{display:none}}
+.kApp{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:0 0 4px;border-radius:24px;text-align:center;-webkit-tap-highlight-color:transparent}
+.kApp .kIc{width:100%;height:clamp(72px,13vh,112px);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:clamp(36px,6.4vh,56px);color:#fff;box-shadow:0 4px 12px rgba(8,34,62,.18);transition:transform .16s cubic-bezier(.2,.9,.25,1.3)}
+.kApp{animation:kIn .3s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(var(--n)*22ms)}@keyframes kIn{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.kApp .kLb{font-size:15px;font-weight:600;color:#12314f;line-height:1.1}
 .kApp:hover .kIc,.kApp:focus-visible .kIc,.kApp.gp-focus .kIc{transform:translateY(-3px) scale(1.06)}
-.kApp.gp-focus{outline:none!important;box-shadow:0 0 0 4px #ffb02a!important;background:rgba(255,255,255,.7)}
+.kApp.gp-focus{outline:none!important;box-shadow:0 0 0 5px #ffc93c!important;background:rgba(255,255,255,.7)}
 .kApp:active .kIc{transform:scale(.94)}
-.kTabs{display:flex;gap:6px;background:#e3efe7;border-radius:999px;padding:4px;margin:0 0 10px;position:sticky;top:0;z-index:2}
-.kTab{all:unset;flex:1;text-align:center;padding:8px 4px;border-radius:999px;font-weight:800;font-size:13px;color:#4a6a5a;cursor:pointer}
-.kTab.sel{background:#fff;color:#ff7a1a;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.kTabs{display:flex;gap:6px;background:#d3e5f3;border-radius:999px;padding:4px;margin:0 0 10px;position:sticky;top:0;z-index:2}
+.kTab{all:unset;flex:1;text-align:center;padding:8px 4px;border-radius:999px;font-weight:800;font-size:13px;color:#3f6485;cursor:pointer}
+.kTab.sel{background:#fff;color:#0a5c98;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .kSec{display:none;flex-direction:column;gap:8px}.kSec.sel{display:flex}
 .kRow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 12px;min-height:48px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
-.kRow>.kL{flex:1;font-weight:800;color:#3b5248;font-size:15px}.kRow>.kL small{display:block;font-weight:600;opacity:.7;font-size:12px}
+.kRow>.kL{flex:1;font-weight:800;color:#12314f;font-size:15px}.kRow>.kL small{display:block;font-weight:600;opacity:.7;font-size:12px}
 .kSeg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.kSeg button{border:0;border-radius:999px;padding:7px 11px;font:800 13px inherit;background:#eef3ef;color:#4a6a5a;cursor:pointer;min-height:36px}
-.kSeg button.sel{background:#4cc07a;color:#fff}
-.kSec .tb{position:static!important;width:100%!important;height:auto!important;min-height:48px;display:flex!important;align-items:center;gap:10px;justify-content:flex-start;background:#fff!important;color:#3b5248!important;border:0!important;border-radius:16px!important;padding:8px 12px!important;font:800 15px inherit!important;box-shadow:0 2px 0 rgba(0,0,0,.06)!important;margin:0!important}
-.kSec #bMusic::after,.kSec #bVoice::after{content:'AN';margin-left:auto;background:#4cc07a;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
+.kSeg button{border:0;border-radius:999px;padding:7px 11px;font:800 13px inherit;background:#e6f1fa;color:#3f6485;cursor:pointer;min-height:36px}
+.kSeg button.sel{background:#1fa463;color:#fff}
+.kSec .tb{position:static!important;width:100%!important;height:auto!important;min-height:48px;display:flex!important;align-items:center;gap:10px;justify-content:flex-start;background:#fff!important;color:#12314f!important;border:0!important;border-radius:16px!important;padding:8px 12px!important;font:800 15px inherit!important;box-shadow:0 2px 0 rgba(0,0,0,.06)!important;margin:0!important}
+.kSec #bMusic::after,.kSec #bVoice::after{content:'AN';margin-left:auto;background:#1fa463;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
 .kSec #bMusic.off::after,.kSec #bVoice.off::after{content:'AUS';background:#c9d3cf}
 .kSec .pauseGroup,.kSec .pauseHelp{margin:0}
 .kSec .pill{min-height:44px}
-.kBack{all:unset;cursor:pointer;font-weight:900;color:#4a6a5a;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.kBack{all:unset;cursor:pointer;font-weight:900;color:#3f6485;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 #pause .pauseHead,#pause .pauseActions{display:none}
 body.kPaused #toast{display:none}
 .kSec #bSteer::before{content:'Touch-Steuerung:';margin-right:2px}
@@ -49,7 +50,7 @@ body.dlgOpen #toast{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 12
   const scroll = card.querySelector('.pauseScroll');
   /* Statusleiste + Titel */
   const status = mk('div', 'kStatus', '<span class="kTime"></span><span class="kDay"></span><span class="kSp"></span><span class="kStars"></span>');
-  const title = mk('div', 'kTitle', '📱 Insel-Handy');
+  const title = mk('div', 'kTitle', 'Insel-Handy');
   card.insertBefore(title, card.firstChild); card.insertBefore(status, card.firstChild);
   /* Startseite: App-Kacheln */
   const home = mk('div', 'kPage'); home.id = 'kHome'; const grid = mk('div', 'kGrid'); home.appendChild(grid);
@@ -57,12 +58,12 @@ body.dlgOpen #toast{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 12
   card.insertBefore(home, scroll); card.insertBefore(set, scroll); scroll.hidden = true; scroll.style.display = 'none';
   const resumeThen = id => () => { G.resume(); setTimeout(() => { const b = $(id); if (b) b.click(); }, 30); };
   const APPS = [
-    ['▶️', 'Weiter', '#ffb347', () => G.resume(), 'kResume'], ['🧭', 'Wohin?', '#6ac8ff', resumeThen('bGuide')], ['📋', 'Aufgaben', '#ffd23f', resumeThen('bLog')],
-    ['🎒', 'Tasche', '#ff8a6a', resumeThen('bPack')], ['🎉', 'Spaß', '#ff7ac0', resumeThen('bFun')], ['🏗️', 'Bauen', '#a0d468', resumeThen('bBuild')],
-    ['🗺️', 'Karte', '#58c8a8', resumeThen('mini')], ['📚', 'Handbuch', '#b48aff', () => $('bBuchP').click()], ['👥', 'Online', '#4cc0e8', () => $('bFriendsP').click(), 'kOnline'],
-    ['💾', 'Speichern', '#7ad07a', () => { $('bSaveNow').click(); title.textContent = '✔ Gespeichert!'; clearTimeout(K.tt); K.tt = setTimeout(() => { title.textContent = '📱 Insel-Handy'; }, 1800); }], ['⚙️', 'Einstellungen', '#9aa8b8', () => K.show('set')], ['🏠', 'Titelbild', '#e8a87a', () => $('bToMenu').click()]
+    ['▶️', 'Weiter', '#1fa463', () => G.resume(), 'kResume'], ['🧭', 'Wohin?', '#0f86c9', resumeThen('bGuide')], ['📋', 'Aufgaben', '#ff8a1f', resumeThen('bLog')],
+    ['🎒', 'Tasche', '#e0563a', resumeThen('bPack')], ['🎉', 'Spaß', '#d9468f', resumeThen('bFun')], ['🏗️', 'Bauen', '#5d9a2a', resumeThen('bBuild')],
+    ['🗺️', 'Karte', '#0f9a8a', resumeThen('mini')], ['📚', 'Handbuch', '#8a5be0', () => $('bBuchP').click()], ['👥', 'Online', '#2f6fe0', () => $('bFriendsP').click(), 'kOnline'],
+    ['💾', 'Speichern', '#2c8f6a', () => { $('bSaveNow').click(); title.textContent = '✔ Gespeichert!'; clearTimeout(K.tt); K.tt = setTimeout(() => { title.textContent = 'Insel-Handy'; }, 1800); }], ['⚙️', 'Einstellungen', '#5b728a', () => K.show('set')], ['🏠', 'Titelbild', '#a8683a', () => $('bToMenu').click()]
   ];
-  for (const [ic, lb, col, fn, id] of APPS) { const b = mk('button', 'kApp', '<span class="kIc" style="background:' + col + '">' + ic + '</span><span class="kLb">' + lb + '</span>'); b.type = 'button'; if (id) b.id = id; b.setAttribute('aria-label', lb); b.addEventListener('click', fn); grid.appendChild(b); }
+  for (const [ic, lb, col, fn, id] of APPS) { const b = mk('button', 'kApp', '<span class="kIc" style="background:' + col + '">' + ic + '</span><span class="kLb">' + lb + '</span>'); b.type = 'button'; if (id) b.id = id; b.setAttribute('aria-label', lb); b.style.setProperty('--n', grid.childElementCount); b.addEventListener('click', fn); grid.appendChild(b); }
   /* Einstellungen-App: Reiter */
   const head = mk('div', null); head.style.cssText = 'display:flex;align-items:center;gap:10px;margin:0 0 8px'; const back = mk('button', 'kBack', '◀ Zurück'); back.type = 'button'; back.id = 'kBack'; back.onclick = () => K.show('home');
   head.appendChild(back); head.appendChild(mk('b', null, '⚙️ Einstellungen')); set.appendChild(head);
