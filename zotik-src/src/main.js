@@ -354,7 +354,7 @@ const WARM=0xffc46a;
 const chests=[],herbs=[];
 const houseL=new T.PointLight(0xffb060,0,15,1.6);scene.add(houseL);
 /* Städte: Einrichtung, Personen und Läden der Gebäude (town.js); alles Spätere wird erst beim Aufruf nachgeschlagen */
-const KITS={},kitOf=n=>WELTKITS[n]?KITS[n]||(KITS[n]=createWeltkit({T,TX,M,hgt},WELTKITS[n])):null,LUNA=kitOf(1);var KT=null;   /* Bauteile der Mondstadt, nur für Lunaris – andere Welten haben ihre eigenen */
+const LAGER=createWeltkit({T,TX,M,hgt},'lager'),KITS={},kitOf=n=>WELTKITS[n]?KITS[n]||(KITS[n]=createWeltkit({T,TX,M,hgt},WELTKITS[n])):null,LUNA=kitOf(1);var KT=null;   /* Bauteile der Mondstadt, nur für Lunaris – andere Welten haben ihre eigenen */
 const TOWN=createTown({folk:(n,o)=>folkNpc(n,o),T,mk,G,M,glow,scene,S:()=>S,INT:()=>INT,CMP:()=>CMP,GEAR:()=>GEAR,XT:()=>XT,time:()=>time,tier:()=>Math.min(10,Math.max(1,curCh===11?10:curCh)),anim:fn=>animObjs.push({fn}),say:(...a)=>say(...a),toast:(...a)=>toast(...a),sfx:(...a)=>sfx(...a),emit:(...a)=>emit(...a),addNpc:(...a)=>addNpc(...a),makeVillager:o=>makeVillager(o),openShop:(n,k)=>openShop(n,k),maxHp:()=>maxHp(),maxMp:()=>maxMp(),cmax:id=>cmax(id),cAtk:id=>cAtk(id),cg:(id,k)=>cg(id,k),cgDrop:n=>{const k=cgDrop(n);cgGive(k,true);return CG[k].s==='w'?CG[k].t+'-Waffe':CG[k].n},cmpRevive:(a,f)=>cmpRevive(a,f),saveGame:q=>saveGame(q),giveGear:id=>giveGear(id),statLine:d=>statLine(d),Q:()=>NQ});
 /* Nebenquest-Ketten der Städte (quests.js) */
 const nqEmo={};
@@ -4043,30 +4043,37 @@ function owEdge(dt){if(curCh<2||curCh>11||!WLD||WLD.cave||WLD.story||dlg.on||men
   else{X.owE=0;if(pl.z<66)X.owAsk=0}}
 function buildCamp(){const FX=0,FZ=-14,RAD=19;
   const seat=i=>{const a=Math.PI*.15+i*Math.PI*.62,x=FX+Math.sin(a)*3.1,z=FZ+Math.cos(a)*3.1;return[x,z,Math.atan2(FX-x,FZ-z)]};
-  const blk=(x,z)=>Math.hypot(x-FX,z-FZ)>RAD&&!(Math.abs(x)<2.2&&z>FZ&&z<8)||Math.hypot(x-FX,z-FZ)<1.1||z>7||[[-7,-21],[7,-22],[0,-27]].some(([tx,tz])=>Math.hypot(x-tx,z-tz)<1.85);
+  const blk=(x,z)=>Math.hypot(x-FX,z-FZ)>RAD&&!(Math.abs(x)<2.2&&z>FZ&&z<8)||Math.hypot(x-FX,z-FZ)<1.1||z>7||[[-7,-21,1.85],[7,-22,1.7],[0,-27,2.1],[9,-9,1.2],[-10.5,-15,1.1],[10.5,-16,1.1]].some(([tx,tz,tr])=>Math.hypot(x-tx,z-tz)<tr);
   WLD={n:13,C:CHP[13],h:()=>0,blocked:blk,zone:()=>'camp',ims:[],edKeys:[],terr:null,zn:{camp:['Camp','Lagerfeuer der Weltenreisenden'],village:['Camp',''],forest:['Camp',''],ruin:['Camp','']},path:()=>0,mbg:null,spawn:[0,1],camp:true,seat,fire:[FX,FZ],
     refresh(){$('qt').textContent='Camp · Lagerfeuer';$('qo').textContent=S.stage<1?'Folge dem Pfad nach Süden ins Dorf Lunaris und frag Mira nach dem Summen.':(S.party.length?'Setz dich zu deinen Gefährten ans Feuer – oder reise über den Weltenstein weiter.':'Rasten am Feuer, dann über den Pfad oder den Weltenstein weiterziehen.')},
     menuQuest(){return `<h3>⛺ Camp</h3><p style="color:var(--dim);font-size:13px">Am Feuer rasten (Leben und Mana füllen, speichern), mit den Gefährten reden und über den Weltenstein oder den Pfad nach Lunaris weiterreisen.</p>`},
     kill(){},zoneEnter(){},ensureBoss(){},sealedNow:()=>false,spawnMini(){}};
-  setAtmos({top:[.02,.03,.09],mid:[.05,.06,.16],hor:[.22,.14,.2],aur:[.25,.35,.6],ms:[.15,.15,.3],gr:[.05,.07,.05],moon:0xc8d8ff,mg:[0x2a3a2a,0x1a2a1a],fog:0x0e1220,fd:.018,hemi:[0x9ab0e0,0x2a2a1a,.6],lite:[0xffc890,.55],stars:1,expo:1.1});
-  const fl=new T.Mesh(new T.CircleGeometry(RAD+16,48),new T.MeshStandardMaterial({color:0x2e4a2a,roughness:1}));fl.rotation.x=-Math.PI/2;fl.position.set(FX,0,FZ);fl.receiveShadow=true;scene.add(fl);WLD.terr=fl;
+  setAtmos({top:[.02,.03,.09],mid:[.05,.06,.16],hor:[.22,.14,.2],aur:[.25,.35,.6],ms:[.15,.15,.3],gr:[.05,.07,.05],moon:0xc8d8ff,mg:[0x2a3a2a,0x1a2a1a],fog:0x0e1220,fd:.018,hemi:[0x9ab0e0,0x3a3a24,.85],lite:[0xffc890,.55],stars:1,expo:1.1});
+  const fl=new T.Mesh(new T.CircleGeometry(RAD+16,48),TX.tri('grass',0x8cb468,{s:.2,gain:3,n:.8,r:.95}));fl.rotation.x=-Math.PI/2;fl.position.set(FX,0,FZ);fl.receiveShadow=true;scene.add(fl);WLD.terr=fl;
   const g=new T.Group();scene.add(g);
-  g.add(mk(G.cyl0,M(0x6a5a3a,{r:1}),0,.01,-3,2,.02,13,false));   // Trampelpfad nach Süden
+  const dirt=TX.tri('sand',0xa08460,{s:.3,gain:1.6,r:1});g.add(mk(G.cyl0,dirt,0,.012,-3,2,.02,13,false));const ring=mk(G.cyl0,dirt,FX,.014,FZ,3.9,.02,3.9,false);g.add(ring);   // Trampelpfad nach Süden, festgetretener Platz am Feuer
   for(let i=0;i<34;i++){const a=i/34*6.283+.05,r=RAD+2+(i%3)*1.6;if(Math.abs(Math.sin(a))<.18&&Math.cos(a)>0)continue;const x=FX+Math.sin(a)*r,z=FZ+Math.cos(a)*r,hh=5+(i*7%5);
     g.add(mk(G.cyl0,M(0x4a3424),x,hh*.25,z,.35,hh*.5,.35));g.add(mk(G.cone0,M(i%2?0x1e4a2e:0x24563a,{f:1}),x,hh*.62,z,2.1,hh*.8,2.1))}
   {/* Lichtungsrand: dichte Hecke statt unsichtbarer Kreisgrenze (eine Instanz-Gruppe, ein Zeichenaufruf) */const P=[];for(let a=0;a<6.283;a+=.085){const x=FX+Math.sin(a)*(RAD+.5),z=FZ+Math.cos(a)*(RAD+.5);if(Math.abs(x)<2.6&&z>FZ)continue;P.push([x,z,a])}
     for(let x=-3.4;x>=-5.2;x-=1.1)P.push([x,7.6,0],[-x,7.6,0]);for(let z=8;z>FZ+RAD-1;z-=1.2)P.push([-2.9,z,0],[2.9,z,0]);
     const hm=new T.InstancedMesh(G.ico,M(0x24502c,{f:1}),P.length),q=new T.Object3D();P.forEach(([x,z,a],i)=>{const k=1.15+((i*37)%7)*.07;q.position.set(x,k*.62,z);q.rotation.set(0,a*3+i,0);q.scale.set(k*1.25,k*.95,k*1.25);q.updateMatrix();hm.setMatrixAt(i,q.matrix)});hm.castShadow=true;hm.receiveShadow=true;hm.frustumCulled=false;g.add(hm);
-    /* Tor am Ende des Trampelpfads: dahinter geht es nach Lunaris (ansprechen) */const gt=new T.Group();gt.position.set(0,0,7.5);const wd=M(0x6a4a2a);for(const sx of [-1.7,1.7])gt.add(mk(G.cyl0,wd,sx,1.1,0,.16,2.2,.16));for(const y of [.5,1.1,1.7])gt.add(mk(G.box,wd,0,y,0,3.4,.18,.1));gt.add(mk(G.box,M(0x8a6a3a),0,2.35,-.1,1.6,.5,.08));g.add(gt)}
-  for(const [tx,tz,c] of [[-7,-21,0xc86a3a],[7,-22,0x3a7ac8],[0,-27,0xd8b04a]]){g.add(mk(G.cone0,M(c,{f:1}),tx,1.15,tz,2.2,2.3,2.2));g.add(mk(G.box,M(0x1a1410),tx,.55,tz+1.6,.7,1.1,.3,false))}
-  for(let i=0;i<3;i++){const [x,z,f]=seat(i),b=mk(G.cyl0,M(0x6a4a2a),FX+(x-FX)*1.25,.3,FZ+(z-FZ)*1.25,.3,1.6,.3);b.rotation.set(0,f,Math.PI/2);g.add(b)}
-  for(let i=0;i<5;i++){const l=mk(G.cyl0,M(0x5a3a1a),FX,.15,FZ,.12,1.3,.12);l.rotation.set(Math.PI/2,i*1.26,0);l.rotation.order='YXZ';g.add(l)}
-  for(let i=0;i<8;i++){const a=i/8*6.283;g.add(mk(G.sph0,M(0x6a6a72),FX+Math.cos(a)*.95,.12,FZ+Math.sin(a)*.95,.22,.16,.22,false))}
+    }
+  /* Camp-Bausatz (tools/zotik-welten/lager.py → models/welt/lager.glb): Zelte, Feuerstelle, Kessel, Sitzstämme, Vorräte, Laternen, Weltenstein, Tor */
+  const KIT=(n,x,z,face,s=1,y=0)=>LAGER.fit(g,n,{x,y,z,ry:face,s});
+  const toF=(x,z)=>Math.atan2(-(FZ-z),FX-x);   /* Blickrichtung +x des Bausatzes zum Feuer drehen */
+  KIT('zelt',-7,-21,toF(-7,-21));KIT('zelt2',7,-22,toF(7,-22));KIT('zelt3',0,-27,toF(0,-27));
+  KIT('feuerstelle',FX,FZ,0);KIT('kessel',FX,FZ,.5);
+  for(let i=0;i<3;i++){const [x,z]=seat(i),px=FX+(x-FX)*1.28,pz=FZ+(z-FZ)*1.28;KIT('stamm',px,pz,Math.atan2(-(px-FX),-(pz-FZ)),1)}
+  KIT('vorrat',-10.5,-15,.6);KIT('holz',10.5,-16,-.4);KIT('schlaf',-8.6,-18.4,.35);KIT('schlaf',8.6,-18,2.9);
+  KIT('laterne',-2.5,-3,0);KIT('laterne',2.5,-3,Math.PI);KIT('laterne',-4.6,-23.5,.6);KIT('laterne',4.8,-24,Math.PI-.4);
+  KIT('wimpel',5.2,-8,.3);KIT('wimpel',-5.4,-9,Math.PI-.3);KIT('weltenstein',9,-9,0);KIT('tor',0,7.5,0);
+  for(const [lx,lz] of [[-2.5+.55,-3],[2.5-.55,-3],[-4.6+.55*Math.cos(.6),-23.5-.55*Math.sin(.6)],[4.8-.55*Math.cos(-.4),-24+.55*Math.sin(-.4)]])g.add(glow(0xffc070,2.2,lx,1.78,lz,.55));
+  {g.add(glow(0x8ad0ff,3.4,9,2.5,-9,.55));const wp=new T.PointLight(0x7ac0ff,1.1,9,1.8);wp.position.set(9,2.4,-9);g.add(wp);
+   const FF=[];for(let i=0;i<14;i++)FF.push({a:Math.random()*6.283,r:5+Math.random()*13,s:.2+Math.random()*.3,y:1+Math.random()*2.2});animObjs.push({fn(t){if(!WLD||!WLD.camp||Math.random()>.4)return;const q=FF[(Math.random()*FF.length)|0];q.a+=q.s*.05;emit(FX+Math.cos(q.a)*q.r,q.y+Math.sin(t*2+q.a)*.3,FZ+Math.sin(q.a)*q.r,0xd8ff80,1,.15,1.6,.1,0,.1)}})}
   const fire=mk(G.cone0,M(0xff8a2a,{e:0xff6a10,ei:2.2}),FX,.75,FZ,.45,1.1,.45,false),fire2=mk(G.cone0,M(0xffe08a,{e:0xffd060,ei:2.6}),FX,.6,FZ,.25,.7,.25,false);g.add(fire,fire2);
   const gl=glow(0xffa040,3.6,FX,1,FZ,.55);g.add(gl);const pt=new T.PointLight(0xffa050,2.2,18,1.6);pt.position.set(FX,1.6,FZ);g.add(pt);
   let sp=0;animObjs.push({fn(t){const k=1+Math.sin(t*9)*.08+Math.sin(t*23)*.05;fire.scale.set(.45*k,1.1*(2-k),.45*k);fire2.scale.set(.25,.7*k,.25);pt.intensity=2+Math.sin(t*11)*.35;if(t-sp>.25){sp=t;emit(FX,1.2,FZ,0xffb050,2,1.2,.9,.12,-1,2)}}});
-  const ws=new T.Group();ws.position.set(9,0,-9);ws.add(mk(G.box,M(0x7a7a9a),0,1.1,0,1.1,2.2,.6));ws.add(mk(G.oct,M(0x8ad0ff,{e:0x4aa0ff,ei:1.6}),0,2.6,0,.35,.5,.35,false));ws.add(glow(0x8ad0ff,3,0,2.6,0,.6));g.add(ws);
-  INT.push({x:FX,z:FZ,name:'Lagerfeuer',pr:'Am Feuer rasten',rad:2.6,talk(){S.hp=maxHp();S.mp=maxMp();sfx('heal');saveGame(true);LF().motif('zotik');say([['Zotik',S.party.length?'Das Feuer knistert. Für einen Moment ist alles ruhig.':'Das Feuer knistert. Felli rollt sich neben mir zusammen.'],['Erzähler','Leben und Mana sind wieder voll. Gespeichert.']])}});
+  INT.push({x:FX,z:FZ,name:'Lagerfeuer',pr:'Am Feuer rasten',rad:2.6,talk(){S.hp=maxHp();S.mp=maxMp();for(const q of CMP){if(q.ko)cmpRevive(q,1);q.hp=cmax(q.id)}sfx('heal');saveGame(true);LF().motif('zotik');say([['Zotik',S.party.length?'Das Feuer knistert. Für einen Moment ist alles ruhig.':'Das Feuer knistert. Felli rollt sich neben mir zusammen.'],['Erzähler','Leben und Mana sind wieder voll. Gespeichert.']])}});
   {const [x,z]=seat(4.6);INT.push({x,z,name:'👥 Gruppe',pr:'Aufstellen',rad:2,vis:()=>kept().length+(S.res||[]).length>1,talk(){partyPick()}})}
   for(const id of ['lyra','nia','rovan']){const i=['lyra','nia','rovan'].indexOf(id),[x,z]=seat(i);INT.push({x,z,name:PARTY[id].n,pr:'Am Feuer reden',rad:2,vis:()=>S.party.includes(id),talk(){LF().fireTalk(id)}})}
   /* Gefährten in Reserve warten sichtbar im Camp (auch alte Spielstände: wer beigetreten ist, aber weder in der Gruppe noch in Reserve steht) */
@@ -4074,6 +4081,7 @@ function buildCamp(){const FX=0,FZ=-14,RAD=19;
     S.res.forEach((id,i)=>{const P=makeCmp(id);KEEPX.delete(P.root);const x=-6.2+(i%4)*1.6,z=-8.6-Math.floor(i/4)*1.6,f=Math.atan2(FX-x,FZ-z);P.root.position.set(x,0,z);P.root.rotation.y=f;const t0=Math.random()*9;
       animObjs.push({fn(t){if(!WLD||!WLD.camp||!P.root.parent)return;P.root.visible=(S.res||[]).includes(id);if(P.root.visible)animHuman(P,t+t0,0)}});
       INT.push({x,z,name:PARTY[id].n,pr:'Reden · in die Gruppe holen',rad:1.9,vis:()=>(S.res||[]).includes(id),talk(){say([[PARTY[id].n,id==='prof'?'Ah, Zotik! Ich justiere gerade die Nautilux-Zündkerzen. Brauchst du mich draußen? Sag nur Bescheid.':'Ich warte hier am Feuer. Wenn du mich brauchst, bin ich sofort dabei.']],()=>partyPick())}})})}
+  INT.push({x:-10.5,z:-15,name:'Vorräte',pr:'Händler am Lager',rad:2.2,talk(){openShop('Vorräte am Lager')}});
   INT.push({x:9,z:-9,name:'Weltenstein',pr:'Weltreise',rad:2.4,talk(){toggleMenu(true,'travel')}});
   INT.push({x:0,z:5,name:'Pfad nach Lunaris',pr:'Ins Dorf gehen',rad:2.4,talk(){X.fromCamp=true;travel(1)}});
   WLD.mbg=(function(){const c=document.createElement('canvas');c.width=260;c.height=310;const x=c.getContext('2d');x.fillStyle='#0a0e24';x.fillRect(0,0,260,310);x.fillStyle='#2e4a2a';x.beginPath();x.arc(FX+130,FZ+234,RAD,0,6.283);x.fill();x.fillStyle='#6a5a3a';x.fillRect(128,FZ+234,4,24);x.fillStyle='#ffa040';x.fillRect(FX+128,FZ+232,4,4);x.fillStyle='#8ad0ff';x.fillRect(137,223,4,4);return c})();MBG=WLD.mbg;
