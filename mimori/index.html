@@ -37,7 +37,7 @@
  <div id="cloudBox" hidden><div id="cloudMount"></div></div>
  <div id="load"><div class="paw"><i></i><i></i><i></i><i></i><b></b></div><h1>Plapperpfoten</h1><p id="loadText">Die Pfötchen werden gewärmt …</p><i class="lb"><em id="loadFill"></em></i></div>
 </div>
-<script src="./model.js"></script><script src="./household.js"></script><script src="./radio.js"></script><script src="./fallback.js"></script><script src="../cloud/anmacha-chatfilter.js"></script>
+<script src="./mind.js"></script><script src="./model.js"></script><script src="./household.js"></script><script src="./radio.js"></script><script src="./fallback.js"></script><script src="../cloud/anmacha-chatfilter.js"></script>
 <script type="module">
 const ok = (() => { try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch (_) { return false; } })();
 if (ok && !/[?&]flach=1/.test(location.search)) import('./js/game.js').catch(e => { console.error(e); window.MimoriFallback.page(); }); else window.MimoriFallback.page();
