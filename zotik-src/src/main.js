@@ -14,6 +14,8 @@ import { createTierfig } from './tierfig.js';
 import { createFlight } from './flight.js';
 import { createAniFig } from './anifig.js';
 import { createRooms } from './rooms.js';
+import { createWorldPuzzle } from './wpuz.js';
+import { dunStil } from './dunstil.js';
 import { arealMask, arealHeight, arealCutDepth, arealDress } from './mwareal.js';
 import { createNautZone } from './nautzone.js';
 import { createEtappen, ETAP } from './etappen.js';
@@ -404,7 +406,7 @@ let _rgeo=null;function sammelring(x,y,z){if(!_rgeo){const L=[new T.TorusGeometr
   const r=mk(_rgeo,M(0xffc850,{m:.75,r:.25,e:0x8a5208,ei:.7}),x,y,z,1,1,1,false);r.add(mk(G.oct,M(0xfff0b0,{e:0xffc040,ei:1.4}),0,0,0,.13,.2,.13,false));return r}
 /* Farbe und Gestein der Sprungplatten je Kapitelwelt */
 const PLM={1:['rock',0xb4b2dc,2.2],2:['forest',0xa8cc78,1.9],3:['stone',0xc8a8b8,1.8],4:['stone',0xffd8a4,1.9],5:['coral',0xc8b8f0,2.1],6:['snow',0xc8dcff,1.25],7:['rock',0xa08078,1.7],8:['slate',0xb898e8,1.9],9:['marble',0xc4ccff,1.5],10:['marble',0xb8c4f4,1.5]},plMat=n=>{const q=PLM[n]||(LOOKN[n]||{}).jp;return q&&TX.tri(q[0],q[1],{s:1.4,gain:q[2],r:.9,obj:1,n:1})};
-function platSkin(m,r,n){if(/[?&]noskin/.test(location.search))return;try{HSK('pl').then(M=>{const src=M.k1;if(!src)return;const c=src.clone(true),sz=src.userData.size||[1,.77,1],s=2*r*1.08,sy=s*.55,pm=plMat(n);if(pm)c.traverse(o=>{if(o.isMesh)o.material=pm});
+function platSkin(m,r,n,mt){if(/[?&]noskin/.test(location.search))return;try{HSK('pl').then(M=>{const src=M.k1;if(!src)return;const c=src.clone(true),sz=src.userData.size||[1,.77,1],s=2*r*1.08,sy=s*.55,pm=mt||plMat(n);if(pm)c.traverse(o=>{if(o.isMesh)o.material=pm});
   c.scale.set(s,sy,s);c.position.y=-sz[1]*sy;c.rotation.y=(m.position.x*3.7+m.position.z*1.3)%6.28;m.add(c);m.children[0].visible=false;renderer.shadowMap.needsUpdate=true}).catch(()=>{})}catch(e){}}
 function jumpPath(n,o){o=o||{};const col=o.col??(n===1?0x7ab0ff:CHP[n].glowc[0]),NS=o.steps||4;let q=null,dir=0;
   const lineOk=(c,d,pass)=>{const y0=hgt(c[0],c[1]);for(let i=1;i<=(NS+4)*4/3;i++){const x=c[0]+Math.sin(d)*3*i,z=c[1]+Math.cos(d)*3*i,dh=hgt(x,z)-y0;if(dh>(pass?.5:.25)*i+(pass?.2:.3)||dh<(pass?-4:-2)||pBlocked(x,z)||!colFree(x,z,2))return false}return true};
@@ -2198,46 +2200,20 @@ function cutscene(id,cb){const L=CUT[id];if(!L){cb&&cb();return}if(S&&S.seen&&!S
 const CODE={2:'ELA',3:'VAL',4:'SOL',5:'AQU',6:'FRO',7:'IGN',8:'NOC',9:'AST',10:'ELY'},PZK={2:'ELA_TURM',3:'VAL_VALVES',4:'SOL_MIRRORS',5:'AQU_CURRENTS',6:'FRO_ICE',7:'IGN_VALVES',8:'NOC_MEMORY',9:'AST_DIALS',10:'ELY_ECHO'};
 function cutOf(n){if(n===11)return{arr:'END_ARRIVAL'};const ks=Object.keys(CUT).filter(k=>k.startsWith(CODE[n]+'_')),r={arr:CODE[n]+'_ARRIVAL'};r.def=ks.find(k=>k.endsWith('_DEFEAT'));const rest=ks.filter(k=>k!==r.arr&&k!==r.def);r.boss=rest[rest.length-1];r.mid=rest.length>1?rest[0]:null;return r}
 function lyraBridge(cb){if(!S.fl.bridge){S.fl.bridge=1;saveGame(true);cutscene('LUN_LYRA_BRIDGE',cb)}else if(cb)cb()}
-/* ================= Rätsel-Oberfläche ================= */
-let puzOpen=false,puzCur=null;
-function closePuzzle(){puzOpen=false;menuOpen=false;$('puz').hidden=true;for(const k in keys)keys[k]=false;puzCur=null}
-function openPuzzle(key,onSolve){
-  const d=PZD[key];if(!d)return;if(S.pz[key]){toast('✔ Schon gelöst');return}
-  puzOpen=true;menuOpen=true;sfx('ui');$('pHint').hidden=false;const P={d,hint:0,key};puzCur=P;
-  $('pT').textContent='🧩 '+d.name;$('puz').hidden=false;{const C=WLD&&WLD.C&&WLD.C.glowc?WLD.C:null,pe=$('puz');if(C){const h='#'+('000000'+C.glowc[0].toString(16)).slice(-6);pe.style.setProperty('--khb',h);pe.style.setProperty('--khg',h);$('pT').textContent='🧩 '+d.name+' · '+(C.depthN||C.name)}else{pe.style.removeProperty('--khb');pe.style.removeProperty('--khg')}}
-  const W=$('pW'),H=$('pH'),D=$('pD');W.innerHTML='';H.textContent='';
-  const showH=()=>{const hs=d.hints||[];H.innerHTML=hs.slice(0,P.hint).map((t,i)=>i?`<p>💡 ${i+1}/${hs.length}: ${t}</p>`:`<p class="clue">📜 ${t}</p>`).join('');$('pHint').hidden=P.hint>=hs.length};
-  const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
-  const solved=()=>{if(S.pz[key])return;S.pz[key]=1;S.shards+=d.cur||0;sfx('level');toast('✨ Rätsel gelöst!'+(d.cur?' 💎 +'+d.cur:''));D.textContent='✅ Gelöst!';setTimeout(()=>{closePuzzle();saveGame(true);onSolve&&onSolve()},950)};
-  const shake=()=>{W.classList.remove('shk');void W.offsetWidth;W.classList.add('shk');sfx('hurt')};
-  const mkb=(txt,cls,fn)=>{const b=document.createElement('button');b.className=cls||'pzb';b.textContent=txt;b.onclick=e=>{e.stopPropagation();fn(b)};return b};
-  if(d.kind==='dials'){
-    const n=d.dial_count,st=d.dial_states,sym=d.sym||['🔴','🔵','🟢','🟡'],v=d.init.slice(0,n);while(v.length<n)v.push(0);
-    D.textContent='Drehe die Scheiben, bis die richtige Stellung erreicht ist. Tippe eine Scheibe, um sie weiterzudrehen.';
-    const row=document.createElement('div');row.className='pzr';const bs=[];
-    const lab=d.labels,sh=(b,i)=>{b.innerHTML=sym[v[i]]+(lab?'<small>'+lab[v[i]]+'</small>':'')};
-    for(let i=0;i<n;i++){const b=mkb('','pzd',()=>{v[i]=(v[i]+1)%st;sh(b,i);sfx('ui');if(eq(v,d.sol))solved()});sh(b,i);bs.push(b);row.appendChild(b)}W.appendChild(row)
-  }else if(d.kind==='sequence'){
-    const n=d.nodes,lab=d.node_labels||Array.from({length:n},(_,i)=>String(i+1));let pos=0;
-    D.textContent='Wecke die Säulen in der richtigen Reihenfolge. Ein Fehler setzt alles zurück.';
-    const row=document.createElement('div');row.className='pzr';const bs=[],dots=document.createElement('div');dots.className='pzp';
-    const upd=()=>{dots.textContent='●'.repeat(pos)+'○'.repeat(n-pos)};
-    const tn=i=>{if(d.tones)tone(d.tones[i],.55,'sine',.28)};
-    for(let i=0;i<n;i++){const b=mkb(lab[i],'pzn',()=>{if(b.classList.contains('on'))return;tn(i);if(i===d.sol[pos]){pos++;b.classList.add('on');sfx('pick');upd();if(pos>=n)solved()}else{pos=0;bs.forEach(x=>x.classList.remove('on'));upd();shake();toast('✖ Falsche Reihenfolge')}});bs.push(b);row.appendChild(b)}
-    W.appendChild(row);if(d.tones){const lr=document.createElement('div');lr.className='pzl';for(let i=0;i<n;i++)lr.appendChild(mkb('🔊 '+lab[i],'',()=>tn(i)));W.appendChild(lr)}W.appendChild(dots);upd()
-  }else{ /* valves */
-    const c=d.channels,v=d.init.slice(0,c);D.textContent='Jedes Ventil schaltet mehrere Leitungen zugleich um. Bring alle Leitungen in den Zielzustand (leer).';
-    const row=document.createElement('div');row.className='pzr';const cb=[];
-    for(let i=0;i<c;i++){const e=document.createElement('div');e.className='pzc';cb.push(e);row.appendChild(e)}
-    const upd=()=>cb.forEach((e,i)=>{e.textContent=(v[i]?'💧 ':'▫️ ')+d.channel_labels[i];e.classList.toggle('on',!!v[i])});
-    const vr=document.createElement('div');vr.className='pzr';
-    d.valve_map.forEach((m,i)=>vr.appendChild(mkb('Ventil '+(i+1),'pzb',()=>{for(const ch of m)v[ch]=v[ch]?0:1;sfx('ui');upd();if(eq(v,d.sol))solved()})));
-    W.appendChild(row);W.appendChild(vr);upd()
-  }
-  P.hint=d.hints&&d.hints.length?1:0;showH();
-  $('pHint').onclick=e=>{e.stopPropagation();const hs=d.hints;if(!hs||!hs.length)return;P.hint=Math.min(P.hint+1,hs.length);showH();sfx('ui')};
-  $('pClose').onclick=e=>{e.stopPropagation();closePuzzle()};
-}
+/* ================= Rätsel ================= */
+/* Fenster #puz: Tafeln wie Casino, Schmiede, Prüfungen (openPanel) */
+let puzOpen=false;
+function closePuzzle(){puzOpen=false;menuOpen=false;$('puz').hidden=true;for(const k in keys)keys[k]=false}
+/* Welträtsel stehen als Kristalle, Drehsteine und Ventile direkt am Altar (wpuz.js), Daten in PZD */
+let _wpz=null;const WPZ=()=>_wpz||(_wpz=createWorldPuzzle({T,mk,G,M,glow,scene,hgt:(x,z)=>hgt(x,z),INT,anim:fn=>animObjs.push({fn}),addCol,pl,toast:(...a)=>toast(...a),sfx:(...a)=>sfx(...a),tone:(...a)=>tone(...a),emit:(...a)=>emit(...a)}));
+const WPF={};   /* Rätsel → aufgebaute Sockel dieser Welt */
+function worldPuzzle(key,n,x,z,col,active,onSolve){const d=PZD[key];if(!d)return;const y0=hgt(x,z);
+  return WPF[key]=WPZ().build({d,cx:x,cz:z,col,stone:plMat(n)||TX.tri('stone',0xb4b8d0,{s:.6,gain:1.9}),solved:()=>!!S.pz[key],active,ok:(a,b)=>!blocked(a,b)&&colFree0(a,b,.75)&&Math.abs(hgt(a,b)-y0)<1.6,
+    onSolve(){S.pz[key]=1;S.shards+=d.cur||0;toast('✨ Rätsel gelöst!'+(d.cur?' 💎 +'+d.cur:''));saveGame(true);setTimeout(()=>{const f=WPF[key];if(f&&f.g.parent&&onSolve)onSolve()},950)}})}
+/* Altar ansprechen: erst die Inschrift, dann bei jedem weiteren Mal ein deutlicherer Hinweis */
+const WPH={},WPT={sequence:'Ich muss die Kristalle vor dem Altar in der richtigen Reihenfolge wecken.',dials:'Ich muss die Drehsteine richtig stellen. Es zählt das Zeichen, das nach vorn zeigt.',valves:'Jedes Ventil schaltet mehrere Lampen um. Am Ende müssen alle Lampen dunkel sein.'};
+function puzzleHint(key){const d=PZD[key],hs=d.hints||[],k=WPH[key]=Math.min(WPH[key]==null?0:WPH[key]+1,Math.max(0,hs.length-1));
+  say([[d.name,(k?'💡 Hinweis '+k+' von '+(hs.length-1)+': ':'📜 ')+(hs[k]||'')],['Zotik',k?(k<hs.length-1?'Der Altar verrät mir noch mehr, wenn ich ihn wieder frage.':'Jetzt weiß ich, wie es geht.'):WPT[d.kind]]])}
 /* ================= Begleiter ================= */
 const PARTY={lyra:{n:'Lyra',col:0x6a8ad9,css:'#6a8ad9',em:'📘',atk:7,rng:9,cd:1.6,heal:25,hcd:10,thr:.45},nia:{n:'Nia',col:0xd9a03a,css:'#d9a03a',em:'🏹',atk:6,rng:10,cd:1},rovan:{n:'Rovan',col:0x7a6a5a,css:'#8a7a6a',em:'🛡️',atk:11,rng:2.2,cd:1.8,melee:1},
   kael:{n:'Kael',col:0x8a3ac8,css:'#8a5ad8',em:'🗡️',atk:9,rng:2,cd:.9,melee:1},mirael:{n:'Mirael',col:0x2ab0c8,css:'#3ac0d8',em:'🔧',atk:6,rng:9,cd:1.3,heal:14,hcd:14,thr:.35},
@@ -2396,7 +2372,8 @@ function lunOpen(){return S.stage>=6||!!(S.pz.LUN_MOONGATE&&S.pz.LUN_RESONANCE_B
     INT.push({x,z,name,pr:'Rätsel lösen',rad:3.8,talk(){
       if(S.stage<5)return say([['Zotik','Die Anlage reagiert noch nicht. Erst muss ich mehr über diesen Ort wissen.']]);
       if(need&&!S.pz[need])return say([['Zotik','Die Kristalle schweigen. Vielleicht muss erst das Mondtor offen sein.']]);
-      openPuzzle(key,()=>{if(lunOpen()){banner('Das Risstor öffnet sich','Der Weg in die Höhle ist frei');sfx('quest')}else{toast('🌙 Das Mondtor ist offen');refreshQuest()}refreshQuest()})}})};
+      if(S.pz[key])return toast('✔ Schon gelöst');puzzleHint(key)}});
+    let f=null;animObjs.push({fn(){if(f||mode!=='play')return;f=worldPuzzle(key,1,x,z,col,()=>S.stage>=5&&(!need||!!S.pz[need]),()=>{if(lunOpen()){banner('Das Risstor öffnet sich','Der Weg in die Höhle ist frei');sfx('quest')}else toast('🌙 Das Mondtor ist offen');refreshQuest()})}})};
   mkAlt(PATHX(-122)+9,-122,0x9ab8ff,'LUN_MOONGATE','Mondtor-Scheiben');
   mkAlt(PATHX(-140)-8,-140,0xa66cff,'LUN_RESONANCE_BRIDGE','Resonanzkristalle','LUN_MOONGATE');
   let wt=0;animObjs.push({fn(t,dt){wt-=dt;if(mode==='play'&&!WLD&&!lunOpen()&&pl.z<-138&&wt<=0){wt=4;toast('🔒 Das Risstor ist versiegelt. '+objective())}}})
@@ -2417,10 +2394,11 @@ CHP[11]=Object.assign({},CHP[10],{name:'Weltenriss',sub:'Wo alle Welten zusammen
 /* ---- Rätsel lösbar machen: Bedeutung der Scheiben, Beschriftung der Säulen, hörbare Kristalle, stimmige Hinweise ---- */
 (function(){const P=(k,o)=>{if(PZD[k])Object.assign(PZD[k],o)};
   P('LUN_MOONGATE',{labels:['Neumond','Zunehmend','Vollmond','Abnehmend']});
-  P('LUN_RESONANCE_BRIDGE',{tones:[294,494,220,370],hints:['Die Kristalle summen unterschiedlich hoch (🔊 zum Anhören). Wecke sie vom tiefsten zum höchsten Ton.','Reihenfolge der Töne: tief, mittel-tief, mittel-hoch, hoch.','Kristalle 3, 1, 4, 2 (von links gezählt).']});
+  P('LUN_RESONANCE_BRIDGE',{tones:[294,494,220,370],hints:['Die Kristalle summen unterschiedlich hoch (geh dicht an einem vorbei, dann hörst du ihn). Wecke sie vom tiefsten zum höchsten Ton.','Reihenfolge der Töne: tief, mittel-tief, mittel-hoch, hoch.','Kristalle 3, 1, 4, 2 (von links gezählt).']});
   P('SOL_MIRRORS',{sym:['⬆️','➡️','⬇️','⬅️'],labels:['Nord','Ost','Süd','West'],hints:['Das Relief an der Wand zeigt die Sonne von links nach rechts im Osten, dann im Westen, dann im Norden und zuletzt im Süden. Jeder Spiegel dreht sich im Uhrzeigersinn: Nord, Ost, Süd, West.','Der erste Spiegel zeigt nach Osten, der zweite nach Westen.','Erster Spiegel einmal drehen (Ost), zweiter dreimal (West), dritter gar nicht (Nord), vierter zweimal (Süd).']});
   P('AST_DIALS',{sym:['🌸','☀️','🍂','❄️'],labels:['Frühling','Sommer','Herbst','Winter'],hints:['Das Wandbild zeigt die Wanderung der Vögel von links nach rechts: Sie brechen im Herbst auf, ruhen im Frühling, fliegen im Winter weiter und kehren im Sommer zurück. Jede Scheibe dreht sich Jahreszeit für Jahreszeit weiter.','Die erste Scheibe zeigt den Herbst, die zweite den Frühling.','Erste Scheibe zweimal drehen (Herbst), zweite gar nicht (Frühling), dritte dreimal (Winter), vierte einmal (Sommer).']});
   if(PZD.ELA_TURM&&PZD.ELA_TURM.hints)PZD.ELA_TURM.hints[0]='Die Wandbilder erzählen von der Nacht, in der der Wald erwachte: Erst ging der Mond auf, dann wuchs etwas unter ihm, dann leuchteten die Kristalle, und zuletzt kam das Feuer.';
+  P('IGN_VALVES',{chsym:'🔥',chcol:0xff5a1a});P('AQU_CURRENTS',{chsym:'🌀',chcol:0x3affd0});
   P('FRO_ICE',{node_labels:['☀️ Mittag','🌆 Abend','🌅 Morgen','🌌 Spätabend','🌤️ Nachmittag'],hints:['Fünf Eiskristalle erinnern sich an einen Tag. Sie leuchten in der Reihenfolge, in der der Tag verging – rückwärts, vom späten Abend zurück zum Morgen.','Beginne mit dem späten Abend (rechts der Mitte). Der Morgen kommt zuletzt.','Kristalle 4, 2, 5, 1, 3 (von links gezählt).']});
   P('NOC_MEMORY',{node_labels:['Die Splitter fallen','Die Stadt vergisst','Zotik kommt an','Der Kern zerbricht','Nocturna entsteht'],hints:['Fünf Säulen halten je eine Erinnerung. Wecke sie in der Reihenfolge, in der sie wirklich geschahen.','Alles begann mit dem Zerbrechen des Kerns. Ganz am Ende steht deine eigene Ankunft.','Säulen 4, 1, 5, 2, 3 (von links gezählt).']});
   P('ELY_ECHO',{node_labels:['Frosthain','Noctaris','Solmera','Aqualis','Astralis','Ignara'],hints:['Sechs Spiegel zeigen je das Echo einer Welt. Die Trennung begann bei der Welt, die du zuletzt betreten hast, und lief rückwärts durch deine Reise.','Zuerst Astralis, dann Noctaris – immer eine Welt weiter zurück.','Spiegel 5, 2, 6, 1, 4, 3 (von links gezählt).']});
@@ -2742,12 +2720,12 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
     gb.add(mk(G.cyl,M(0x6a6c8c,{r:.7}),0,.5,0,1.8,1,1.8));gb.add(mk(G.cyl0,M(0x8e93ae),0,1.7,0,.5,2.4,.5));if(KB)KB.fit(gb,'altar',{hide:gb.children.slice()});
     const orb=mk(G.oct,M(0x4a4a60,{e:0x1a1a30,ei:.6,r:.3}).clone(),0,3.5,0,.8,1.2,.8);gb.add(orb);const gl=glow(C.rift,5,0,3.5,0,0);gb.add(gl);scene.add(gb);addCol(ALX,ALZ,1.2);
     animObjs.push({fn(t){const lit=!!S.pz[pzKey];orb.rotation.y=t*(lit?1.6:.5);orb.position.y=3.5+Math.sin(t*1.8)*.1;orb.material.emissive.setHex(lit?C.rift:0x1a1a30);orb.material.color.setHex(lit?C.rift:0x4a4a60);orb.material.emissiveIntensity=lit?1.8:.6;gl.material.opacity=lit?.8:0}});
-    INT.push({x:ALX,z:ALZ,name:pzd.name,pr:'Rätsel lösen',rad:3.8,talk(){puzzleAlt()},vis:()=>true})}
+    INT.push({x:ALX,z:ALZ,name:pzd.name,pr:'Rätsel lösen',rad:3.4,talk(){puzzleAlt()},vis:()=>true});worldPuzzle(pzKey,n,ALX,ALZ,C.rift,()=>cs().st===3,solvedPz)}
   function puzzleAlt(){const s=cs();
     if(s.st<3)return say([['Zotik','Die Anlage reagiert noch nicht. Erst muss ich mehr über diesen Ort erfahren.']]);
     if(s.st>3)return toast('✔ Schon gelöst');
     if(S.pz[pzKey])return solvedPz();
-    openPuzzle(pzKey,solvedPz)}
+    puzzleHint(pzKey)}
   function solvedPz(){const s=cs();if(s.st!==3)return;s.st=4;sfx('level');banner('Weg geöffnet',C.M[0]+' erwacht');spawnMini();
     if(n===2){joinParty('nia');joinParty('rovan')}
     refresh();saveGame(true);
@@ -2817,7 +2795,7 @@ function buildWorld(n){HST=HSTY[n]||HSTY[1];const KB=KT=kitOf(n),PLZ=[];
     if(v===0)return cutscene(q.cut,()=>{ES[i]=1;spawnFor(i,'sb');refresh();saveGame(true)});
     if(v===1){if(stnEnemy(i))return toast('⚔ '+q.n+' ist noch nicht besiegt');spawnFor(i,'sb');return}
     if(v===2||v===3){if(stnEnemy(i))return toast('⚔ '+(v===2?q.n:q.g)+' ist noch nicht besiegt');ES[i]=3;toast('Der Wächter von '+q.dn+' erwacht');spawnFor(i,'gd');refresh();return}
-    if(v===4){if(S.pz[q.pz])return vault(i);return openPuzzle(q.pz,()=>vault(i))}
+    if(v===4){if(S.pz[q.pz])return vault(i);const f=WPF[q.pz];if(!f||!f.g.parent)worldPuzzle(q.pz,n,stx(i),stz(i),q.c,()=>ES[i]===4,()=>vault(i));return puzzleHint(q.pz)}
     toast('✔ Siegel gebrochen')}
   function vault(i){const q=EQ[i];if(ES[i]===5)return;ES[i]=5;const sh=400+i*120;S.shards+=sh;S.potions+=2;gainXp(200+i*60);sfx('level');banner('Schatzkammer geöffnet',q.dn);toast(`💎 +${sh} Splitter · 🧪 +2`);
     if(endAll())setTimeout(()=>toast('🌍 Alle Siegel gebrochen. Sprich mit Veyra.'),1800);refresh();saveGame(true)}
@@ -3599,9 +3577,9 @@ const RUIN_GEAR={1:'c_mond',2:'a_rinde',3:'w_dorn',4:'c_glocke',5:'a_koralle',6:
 /* Dungeon-Ausstattung aus dem KayKit-Dungeon-Pack (CC0): Fässer, Kisten, Regale, Banner, Truhen, Kerzen, Waffenwände – an den Wänden, als Instanzen */
 const KKD=[['barrel_large',1],['barrel_small_stack',1],['box_large',1],['box_stacked',1],['crates_stacked',1],['shelf_small_candles',1],['shelves',1],['trunk_large_A',1],['trunk_medium_B',1],['table_small_decorated_A',.9],['candle_triple',1],['rubble_large',1],['rubble_half',1],['sword_shield',1],['sword_shield_broken',1],['coin_stack_small',1],['bed_floor',1],['chair',1],['stool',1]];
 const KKB=['banner_patternA_red','banner_patternB_blue','banner_shield_green','banner_thin_yellow','banner_triple_white'];
-function kkDress(par,g,N,cx,cz,cs,seed,skip){const R=mul32(seed*977+13),out=[];
+function kkDress(par,g,N,cx,cz,cs,seed,skip,ban=KKB){const R=mul32(seed*977+13),out=[];
   for(const [x,z,a] of DG().gridSpots(g,N,cx,cz,cs,skip)){const r=R(),ry=Math.atan2(-Math.cos(a),-Math.sin(a)),side=(R()-.5)*cs*.5,sx=-Math.sin(a)*side,sz=Math.cos(a)*side;
-    if(r<.16)out.push({k:KKB[R()*KKB.length|0],x:x+Math.cos(a)*.62+sx,y:.4,z:z+Math.sin(a)*.62+sz,ry,s:1.2});
+    if(r<.16){if(ban.length)out.push({k:ban[R()*ban.length|0],x:x+Math.cos(a)*.62+sx,y:.4,z:z+Math.sin(a)*.62+sz,ry,s:1.2});}
     else if(r<.46){const q=KKD[R()*KKD.length|0];out.push({k:q[0],x:x+Math.cos(a)*.15+sx,y:0,z:z+Math.sin(a)*.15+sz,ry:ry+(R()-.5)*.5,s:q[1]*(.95+R()*.15)})}}
   placeBrk(par,out);return out.length}
 /* Ruinen-Kämpfe: Hinterhalt je Raum, Ruinenwächter vor dem Schatz (erst nach dem Rätsel) */
@@ -3751,10 +3729,10 @@ function castleSite(n){const c=CST[n];if(!c||!WLD||!WLD.mw||MP.on)return;const w
   INT.push({x:ix,z:iz,name:c.name,get pr(){return done()?'Erneut betreten (befreit ✓)':'Betreten'},rad:2.6,talk(){say([['Zotik',done()?'Hier haben wir '+c.boss+' schon besiegt. Die Rätsel ordnen sich aber jedes Mal neu.':(c.th==='dom'?'Das Portal steht offen. Im Kirchenschiff wachen versteinerte Diener, oben im Glockenturm wartet ':'Das Tor steht offen. Zwei Stockwerke, Rätsel und Wachen – und oben wartet ')+c.boss+'.']],null,[{t:'Hineingehen',fn:()=>dunEnter(n,c)},{t:'Später',fn(){}}])}});
   WLD.castle={x,z,gx:ix,gz:iz}}
 /* Innenausbau einer Burg-Ebene: Wände mit Fenstern, Säulen und Bannern an den Gangkanten, Steinboden je Feld, Fackeln */
-function castleDress(g,N,cx,cz,CS,R,o={}){const L=[],P=[],s=CS/4,TH=o.th||'tower',WL=TH==='tower'?['wall','wall','wall_window_closed','wall','wall_archedwindow_gated','wall_pillar']:['wall','wall_pillar','wall','wall_pillar'];
+function castleDress(g,N,cx,cz,CS,R,o={}){let nt=0;const L=[],WA=[],P=[],s=CS/4,TH=o.th||'tower',WL=TH==='tower'?['wall','wall','wall_window_closed','wall','wall_archedwindow_gated','wall_pillar']:['wall','wall_pillar','wall','wall_pillar'];
   /* Schloss und Kathedrale: Bleiglasfenster in den Wänden, Läufer bzw. heller Stein, Kerzenleuchter, Thron oder Altar und Glocken in der Halle */
-  if(TH!=='tower'){const WC=TH==='dom'?[0x4a6aff,0xd83a4a,0xffc040,0x4ac0a0,0x9a5aff]:[0xd8b040,0x8a2a3a,0x4a6ad8],free=(i,j)=>i>=0&&j>=0&&i<N&&j<N&&!g[i][j],fx=new T.Group();scene.add(fx);
-    const run=TH==='castle'?new T.InstancedMesh(G.box,M(0x8a1a26,{r:.95}),N*N*3):null,q=new T.Object3D();let rn=0;const rug=(x,z,w,d)=>{if(!run)return;q.position.set(x,.05,z);q.scale.set(w,.04,d);q.updateMatrix();run.setMatrixAt(rn++,q.matrix)};
+  if(TH!=='tower'){const WC=o.st.win,RC=o.st.rug,free=(i,j)=>i>=0&&j>=0&&i<N&&j<N&&!g[i][j],fx=new T.Group();scene.add(fx);
+    const run=TH==='castle'?new T.InstancedMesh(G.box,M(RC,{r:.95}),N*N*3):null,q=new T.Object3D();let rn=0;const rug=(x,z,w,d)=>{if(!run)return;q.position.set(x,.05,z);q.scale.set(w,.04,d);q.updateMatrix();run.setMatrixAt(rn++,q.matrix)};
     for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(g[i][j])continue;const x=cx(i),z=cz(j);rug(x,z,2.2,2.2);if(free(i+1,j))rug(x+CS/2,z,CS-2.2+.01,1.6);if(free(i,j+1))rug(x,z+CS/2,1.6,CS-2.2+.01);
       for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){if(free(i+a,j+b))continue;if((i*5+j*3+a*2+b)%3)continue;const c=WC[(i*7+j+a+3*b+N*9)%WC.length],wx=x+a*(CS/2-.06),wz=z+b*(CS/2-.06),ry=a?Math.PI/2:0;
         const w=mk(G.box,M(c,{e:c,ei:1.5,r:.3}),wx,1.9,wz,1,2.3,.05,false);w.rotation.y=ry;fx.add(w);const tp=mk(G.cone,M(c,{e:c,ei:1.5}),wx,3.4,wz,.5,.7,.05,false);tp.rotation.y=ry;fx.add(tp);
@@ -3763,7 +3741,7 @@ function castleDress(g,N,cx,cz,CS,R,o={}){const L=[],P=[],s=CS/4,TH=o.th||'tower
     if(run){run.count=rn;run.instanceMatrix.needsUpdate=true;run.receiveShadow=true;scene.add(run)}
     if(TH==='dom'){for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(!g[i][j]&&free(i+1,j)&&(i+j)%2===0)for(const b of [-1,1])L.push({k:'column',x:cx(i)+CS/2,y:0,z:cz(j)+b*(CS/2-.7),ry:0,s:s*1.2})}
     if(o.hx!=null){const {hx,hz}=o,ed=hz+CS*1.25;
-      if(TH==='castle'&&o.last){const tg=new T.Group();tg.position.set(hx,0,ed);tg.rotation.y=Math.PI;scene.add(tg);const gd=M(0xd8b040,{m:.85,r:.3}),rd=M(0x8a1a26,{r:.8});
+      if(TH==='castle'&&o.last){const tg=new T.Group();tg.position.set(hx,0,ed);tg.rotation.y=Math.PI;scene.add(tg);const gd=M(0xd8b040,{m:.85,r:.3}),rd=M(RC,{r:.8});
         tg.add(mk(G.box,M(0x6a6058,{r:.9}),0,.25,0,4,.5,2.4),mk(G.box,M(0x7a7068,{r:.9}),0,.675,-.2,3,.35,1.6),mk(G.box,rd,0,1.075,0,1.3,.45,1.1),mk(G.box,gd,0,2.15,-.55,1.5,2.6,.2),mk(G.box,rd,0,2.2,-.44,1.1,1.8,.05),mk(G.cone,gd,0,3.8,-.55,.5,.7,.2));
         for(const sx of [-.7,.7])tg.add(mk(G.box,gd,sx,1.225,0,.15,.75,1.1));tg.add(glow(0xffd070,5,0,2.4,-.3,.5));addCol(hx,ed,1.5);rug(hx,hz,2,CS*2.6)}
       if(TH==='dom'){if(o.last){for(const [k,dx] of [[1.2,-2.4],[1.5,0],[1,2.4]]){const b=new T.Group();b.position.set(hx+dx,4.4,ed);b.add(mk(G.cone,M(0xb08a3a,{m:.85,r:.3}),0,-.3-.7*k,0,.8*k,1.4*k,.8*k),mk(G.cyl0,M(0x3a2a1a),0,0,0,.05,.6,.05,false));scene.add(b);
@@ -3772,14 +3750,15 @@ function castleDress(g,N,cx,cz,CS,R,o={}){const L=[],P=[],s=CS/4,TH=o.th||'tower
           if(o.mode==='hunt')for(let r=0;r<4;r++)for(const sx of [-1,1])scene.add(mk(G.box,M(0x5a3a22,{r:.85}),hx+sx*2.6,.375,hz-CS*.9+r*1.7,3.2,.75,.5))}}}
     if(P.length)KK.place(scene,P,'props')}
 
-  for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(g[i][j])continue;L.push({k:TH==='dom'?((i+j)%2?'floor_tile_large':'floor_tile_small_decorated'):TH==='castle'?'floor_tile_large':(i+j)%5?'floor_tile_large':'floor_wood_large',x:cx(i),y:.02,z:cz(j),ry:((i*3+j)%4)*Math.PI/2,s});
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(g[i][j])continue;
     for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const ii=i+a,jj=j+b;if(ii>=0&&jj>=0&&ii<N&&jj<N&&!g[ii][jj])continue;const r=R(),x=cx(i)+a*(CS/2+.6*s),z=cz(j)+b*(CS/2+.6*s),ry=a?Math.PI/2:0;
-      L.push({k:WL[r*WL.length|0],x,y:0,z,ry,s});if(r<.12)L.push({k:'torch_mounted',x:cx(i)+a*(CS/2-.05),y:2.6,z:cz(j)+b*(CS/2-.05),ry:Math.atan2(-a,-b)});else if(r>(TH==='castle'?.78:TH==='dom'?.97:.93))L.push({k:TH==='castle'?'banner_patternA_red':R()<.5?'banner_patternA_red':'banner_shield_green',x:cx(i)+a*(CS/2-.7),y:0,z:cz(j)+b*(CS/2-.7),ry:Math.atan2(-a,-b)+Math.PI})}}
-  KK.place(scene,L,'kb')}
+      WA.push({k:WL[r*WL.length|0],x,y:0,z,ry,s});if(r<.12)L.push({k:'torch_mounted',x:cx(i)+a*(CS/2-.05),y:2.6,z:cz(j)+b*(CS/2-.05),ry:Math.atan2(-a,-b)});else if(r>.88&&o.st.tuch&&nt++<9)DG().banner(scene,cx(i)+a*(CS/2-.12),3.5,cz(j)+b*(CS/2-.12),Math.atan2(-a,-b),o.st.tuch)}}
+  KK.place(scene,L,'kb');KK.place(scene,WA,'kb',o.st.wand())}
 function dunEnter(n,mw){if(MP.on||X.dun)return;for(const k in S.obst)if(k.startsWith('v'+n+'_'))delete S.obst[k];const keep={};if(mw){keep['a'+n]=Object.assign({},ED.skm);keep['b'+n]=Object.assign({},ED.skw);keep['m'+n]=Object.assign({},ED.skw,{name:mw.boss,make:vgFoe('skw'),sc:1.7,mini:true,hp:ED.skw.hp*9,aggro:30,xp:300,sh:[40,70],col:mw.col})}else for(const k of ['a','b','m'])keep[k+n]=ED[k+n];X.dun={n,f:1,keep,mw:mw||null,ex:pl.x,ez:pl.z,seed:(Math.random()*1e9)|0,key:false};dunGo()}
 function dunGo(){const D=X.dun;sfx('quest');$('fade').style.opacity=1;setTimeout(()=>{MP.quiet=true;try{destroyWorld();Object.assign(ED,D.keep);buildDungeon()}finally{MP.quiet=false}const sp=WLD.spawn;pl.x=sp[0];pl.z=sp[1];pl.y=0;pl.vx=pl.vz=0;pl.air=false;fel.x=pl.x+1;fel.z=pl.z+1;placeParty();lockOff();curZone='';refreshQuest();$('fade').style.opacity=0},500)}
 function dunLeave(won){const D=X.dun;if(!D)return;X.dun=null;$('fade').style.opacity=1;setTimeout(()=>{MP.quiet=true;try{destroyWorld();if(D.mw){MWX().build(D.n);TOWN.flush(D.n)}else buildWorld(D.n)}finally{MP.quiet=false}NZ().activate(D.n);NQ.enter(D.n);WLD.jp=D.mw?null:jumpPaths(D.n);if(D.mw)castleSite(D.n);else worldRule(D.n);FLX().build(D.n);pl.x=D.ex;pl.z=D.ez;pl.y=hgt(pl.x,pl.z);pl.vx=pl.vz=0;pl.air=false;fel.x=pl.x+1;fel.z=pl.z+1;placeParty();lockOff();curZone='';if(won&&D.mw){const fr=!S.fl['cs'+D.n];S.fl['cs'+D.n]=1;const sh=fr?300:60;S.shards+=sh;if(fr)S.potions+=2;setTimeout(()=>banner(D.mw.name+' befreit','+'+sh+' 💎'+(fr?' · 🧪×2':'')),600)}else if(won)WLD.kill({mini:true});refreshQuest();$('fade').style.opacity=0;saveGame(true)},500)}
 function dunDeath(){if(!X.dun)return false;pl.dead=false;pl.iframes=2;S.hp=maxHp();S.mp=maxMp();$('fade').style.opacity=0;dunLeave(false);setTimeout(()=>toast('Du erwachst vor dem Eingang. Die Vorhallen haben sich neu geordnet.'),1500);return true}
+let _dst=null;const DST=()=>_dst||(_dst=dunStil({T,TX}));
 function buildDungeon(){const D=X.dun,n=D.n,f=D.f,F=D.mw?2:DUNF(n),last=f===F,C=D.mw?{glowc:[D.mw.col],depthN:D.mw.name,M:[D.mw.boss],pal:{arena:0x9a9088,rock:0x4a4650}}:CHP[n],R=mul32((D.seed|0)*613+f*271+n*17),N=11,CS=5,X0=-N*CS/2,Z0=-100;D.key=false;
   const MZ=mazeGen(R,N,8),g=MZ.g,dist=MZ.dist,far=MZ.far;let dead=MZ.dead.filter(c=>!(c[0]===far[0]&&c[1]===far[1])&&dist[c[0]][c[1]]>3);
   /* am fernen Ende eine Halle (3×3 Felder) freiräumen: Rätselraum, Plattformraum oder Halle des Zwischengegners */
@@ -3792,13 +3771,10 @@ function buildDungeon(){const D=X.dun,n=D.n,f=D.f,F=D.mw?2:DUNF(n),last=f===F,C=
     refresh(){$('qt').textContent=name+' · Ebene '+f+'/'+F;$('qo').textContent=need();$('qo').style.whiteSpace='pre-line'},
     menuQuest(){return `<h3>${name}</h3><div class="row"><span>Ebene</span><span>${f} / ${F}</span></div><div class="row"><span>Schlüssel</span><span>${last?'–':D.key?'🗝️ gefunden':'fehlt'}</span></div><div class="row"><span>🧩 Gelöste Rätsel (gesamt)</span><span>${(S.lf&&S.lf.pz)||0}</span></div><p style="color:var(--dim);font-size:13px">${need()} Am Start jeder Ebene steht ein Ausgangskristall; wer die Vorhallen verlässt, beginnt sie neu.</p>`},
     kill(e){if(e.mini){banner(C.M[0]+' besiegt','Das Tor nach draußen öffnet sich');sfx('level');$('boss').hidden=true;boss=null}this.refresh()},zoneEnter(){},ensureBoss(){},sealedNow:()=>false,spawnMini(){}};
-  {/* Vorhallen der Kapitelwelten: Nebel, Licht und Himmel in der Farbe der Welt (Wald grün, Meer türkis, Eis blau, Glut rot …) statt überall dasselbe Blaugrau */
-    const tc=(c,k)=>{const q=new T.Color(c);return[q.r*k,q.g*k,q.b*k]},mx=(c,k)=>new T.Color(0xa8a8c8).lerp(new T.Color(c),k).getHex(),dk=(c,k)=>new T.Color(c).multiplyScalar(k).getHex();
-    if(D.mw)setAtmos({top:[.01,.01,.03],mid:[.03,.03,.07],hor:[.08,.07,.12],aur:[.2,.3,.5],ms:[.1,.1,.2],gr:[.02,.02,.04],moon:0x404050,mg:[0x202030,0x202030],fog:0x0a0a14,fd:.026,hemi:[0x9a9ac0,0x1a1a2a,.6],lite:[0xb0b0d0,.55],stars:0,expo:1});
-    else setAtmos({top:tc(gl,.03),mid:tc(gl,.06),hor:tc(gl,.12),aur:tc(gl,.45),ms:tc(gl,.18),gr:tc(gl,.04),moon:dk(gl,.5),mg:[dk(gl,.18),dk(gl,.18)],fog:dk(gl,.14),fd:.026,hemi:[mx(gl,.55),dk(gl,.12),.65],lite:[mx(gl,.45),.6],stars:0,expo:1})}
-  const fl=new T.Mesh(new T.PlaneGeometry(N*CS+20,N*CS+20),TX.tri('cobble',C.pal.arena,{s:.3,gain:2.3,r:1,e:0x1a120c,ei:1,fresh:1}));fl.rotation.x=-Math.PI/2;fl.position.set(0,0,Z0+N*CS/2);fl.receiveShadow=true;scene.add(fl);WLD.terr=fl;
-  const TH=D.mw&&(D.mw.th||(D.mw.k==='castle'?'castle':'tower'));if(TH&&TH!=='tower')setAtmos({top:[.06,.04,.03],mid:[.1,.07,.05],hor:[.2,.15,.1],aur:[.4,.3,.2],ms:[.2,.15,.1],gr:[.05,.04,.03],moon:0x605040,mg:[0x302820,0x302820],fog:TH==='dom'?0x2a2418:0x1e140e,fd:.014,hemi:[TH==='dom'?0xfff0d8:0xffe0c0,0x3a2a1a,1.05],lite:[0xffe0b0,.9],stars:0,expo:1.1});
-  const im=DG().walls(g,N,cx,cz,CS,D.mw?4.6:2.8,TH==='dom'?0xc8c0b0:TH==='castle'?0x9a8a7c:C.pal.rock,R,TH==='castle'?'brick':TH==='dom'?'marble':'stone',TH&&TH!=='tower');scene.add(im);WLD.ims.push(im);WLD.hall=[hx,hz];if(D.mw)castleDress(g,N,cx,cz,CS,R,{th:D.mw.th||(D.mw.k==='castle'?'castle':'tower'),hx,hz,last,mode});
+  const TH=D.mw&&(D.mw.th||(D.mw.k==='castle'?'castle':'tower')),ST=DST().get(n);   /* Stein, Licht und Deko der Welt (dunstil.js) */
+  setAtmos(ST.himmel);
+  const fl=new T.Mesh(new T.PlaneGeometry(N*CS+20,N*CS+20),ST.boden());fl.rotation.x=-Math.PI/2;fl.position.set(0,0,Z0+N*CS/2);fl.receiveShadow=true;scene.add(fl);WLD.terr=fl;
+  const im=DG().walls(g,N,cx,cz,CS,D.mw?4.6:2.8,0,R,'',ST.glatt,ST.wand());scene.add(im);WLD.ims.push(im);WLD.hall=[hx,hz];if(D.mw)castleDress(g,N,cx,cz,CS,R,{th:TH,st:ST,hx,hz,last,mode});
   /* Leuchtkristalle in der Farbe der Welt */
   const deco=new T.Group();scene.add(deco);for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++)if(!(TH&&TH!=='tower')&&!g[i][j]&&(i*7+j*3+f)%5===0){deco.add(mk(G.oct,M(gl,{e:gl,ei:1.6,r:.2}),cx(i)+1.9,1.1,cz(j)+1.9,.22,.5,.22,false));deco.add(glow(gl,3,cx(i)+1.9,1.2,cz(j)+1.9,.4))}
   /* Rätselnischen (Lufia-Takt, eigene Umsetzung): Sackgassen der Gänge mit Schatz, verschlossen mit dem, was Zotik schon kann –
@@ -3827,7 +3803,8 @@ function buildDungeon(){const D=X.dun,n=D.n,f=D.f,F=D.mw?2:DUNF(n),last=f===F,C=
   /* Gegner */
   const cells=[];for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++)if(!g[i][j]&&dist[i][j]>3&&Math.max(Math.abs(i-hc[0]),Math.abs(j-hc[1]))>1&&!nicheC.has(i+','+j))cells.push([i,j]);
   /* Ausstattung wie in alten Dungeons (Fackeln, Krüge, Kisten, Statuen …), Start, Halle und Rätselnischen bleiben frei */
-  {const sk=(i,j)=>(i<=1&&j<=1)||(Math.abs(i-hc[0])<=1&&Math.abs(j-hc[1])<=1)||nicheC.has(i+','+j);DG().dress(scene,g,N,cx,cz,CS,mul32(f*313+n*71),{glow:gl,rock:C.pal.rock,h:2.8,skip:sk,cave:!(TH&&TH!=='tower')});kkDress(scene,g,N,cx,cz,CS,f*31+n*7,sk)}
+  {const sk=(i,j)=>(i<=1&&j<=1)||(Math.abs(i-hc[0])<=1&&Math.abs(j-hc[1])<=1)||nicheC.has(i+','+j);const KD=DST().deko(ST,kitOf(n),scene,DG().gridSpots(g,N,cx,cz,CS,sk),[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>[hx+a*6.7,hz+b*6.7,Math.atan2(-a,-b)]),mul32(f*97+n*13));for(const [x,z] of KD.ort)addCol(x,z,.45);
+    const sk2=(i,j)=>sk(i,j)||KD.zu.has(i+','+j);DG().dress(scene,g,N,cx,cz,CS,mul32(f*313+n*71),{glow:gl,rock:ST.s,stone:ST.s,h:2.8,skip:sk2,cave:!ST.glatt});kkDress(scene,g,N,cx,cz,CS,f*31+n*7,sk2,ST.ban||[])}
   const ne=Math.min(15,6+f*2+(n>5?1:0)+(mode==='hunt'?1:0));for(let q=0;q<ne&&cells.length;q++){const [i,j]=cells.splice(R()*cells.length|0,1)[0],k0=R()<.5?'a'+n:'b'+n,e=spawnEnemy(Math.random()<.35?skelKey():k0,cx(i),cz(j));e.summoned=true}
   /* Start: Ausgangskristall und (außer auf der letzten Ebene) die verschlossene Treppe */
   const side=g[2][1]?[0,2.2]:[2.2,0],ex=cx(1)-side[0]*.8,ez=cz(1)-side[1]*.8,xc=new T.Group();xc.position.set(ex,0,ez);xc.add(mk(G.oct,M(0x6af0ff,{e:0x2ac0ff,ei:1.8}),0,1.4,0,.4,.75,.4,false));xc.add(glow(0x6af0ff,3.4,0,1.4,0,.7));scene.add(xc);
@@ -3840,7 +3817,7 @@ function buildDungeon(){const D=X.dun,n=D.n,f=D.f,F=D.mw?2:DUNF(n),last=f===F,C=
     /* Halle: Schlüsseltruhe und ihr Schutz */
     let open=mode!=='puzzle',kx=hx,kz=hz-4.5,ky=0;
     if(mode==='puzzle'){const kind=['tones','lights','statues','pairs','order','pattern','sum','dark'][(n*3+f)%8],pz=RMS().build(kind,{x0:hx-5,x1:hx+5,z0:hz-3,z1:hz+5.5},{lv:D.mw?8:n,R,tx:kx,tz:kz},()=>{open=true;S.lf=S.lf||{pz:0};S.lf.pz++;toast('🗝️ Die Schlüsseltruhe ist frei · gelöste Rätsel: '+S.lf.pz);WLD.refresh()});WLD.pz=pz}
-    else if(mode==='jump'){const slab=(x,z,top,r)=>{const m=new T.Group();m.position.set(x,top,z);platSkin(m,r);m.add(mk(G.cyl,TX.tri('stone',0xb4b8d0,{s:.6,gain:1.9,n:.9}),0,-.15,0,r,.3,r));m.add(mk(G.cyl,M(gl,{e:gl,ei:1.4,r:.2}),0,-.31,0,r*.82,.05,r*.82,false));m.add(glow(gl,r*2.4,0,-.5,0,.3));scene.add(m);PLAT.push({x,z,hx:r*.86,hz:r*.86,top,th:.34})};
+    else if(mode==='jump'){const slab=(x,z,top,r)=>{const m=new T.Group();m.position.set(x,top,z);platSkin(m,r,n,ST.platte());m.add(mk(G.cyl,TX.tri('stone',0xb4b8d0,{s:.6,gain:1.9,n:.9}),0,-.15,0,r,.3,r));m.add(mk(G.cyl,M(gl,{e:gl,ei:1.4,r:.2}),0,-.31,0,r*.82,.05,r*.82,false));m.add(glow(gl,r*2.4,0,-.5,0,.3));scene.add(m);PLAT.push({x,z,hx:r*.86,hz:r*.86,top,th:.34})};
       slab(hx-5.2,hz+4.6,1.15,1.5);slab(hx-1.2,hz+4.6,2.3,1.5);slab(hx+2.8,hz+4.6,3.45,1.5);slab(hx+4.4,hz+.6,4.6,1.7);kx=hx+4.4;kz=hz+.2;ky=4.6;slab(kx,hz-3.6,5.6,2.3);kz=hz-3.6}
     const ch=makeChest();tintModel({root:ch},0xffd45a,.5);ch.position.set(kx,ky?5.6:0,kz);scene.add(ch);const sealG=glow(0xff5a5a,3.4,kx,(ky?5.6:0)+1,kz,.6);scene.add(sealG);
     const free=()=>open&&(mode!=='hunt'||!E.some(e=>!e.dead));animObjs.push({fn(){sealG.visible=!D.key&&!free();ch.visible=!D.key}});
@@ -4320,6 +4297,6 @@ function drawOb(mx){if(pl.z>300){mx.fillStyle='#2a2a3e';mx.fillRect(-13,333,26,3
 ensureBoss();
 camTarget.set(0,2,12);
 requestAnimationFrame(frame);
-if(/[?&]debug\b/.test(location.search)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__zotik={TFX:()=>TFX(),get FSI(){return FSI},camera,zfTick:dt=>zfTick(dt),NAT,WZ,snapCam:()=>snapCam(),sfMon:(k,n,c,b)=>vgMon(k,c,b),lockCycle,lockSide,get lock(){return X.lock},tallOf,camInfo:()=>({yaw:camYaw,pitch:camPitch,tx:camTarget.x,tz:camTarget.z,ty:camTarget.y,cy:camera.position.y,cd:camera.position.distanceTo(camTarget),inK:camInK,bigK:camBigK}),folkNpc:(n,v,w)=>folkNpc(n,v,w),SBX,dlg,dlgQ,cycleCombat,beistand,setCombat,combatMode,turnFor,FLX:()=>FLX(),EMB:()=>EMB(),FOTO:()=>FOTO(),setCombat,combatMode,turnFor,AR:()=>AR(),OB,TWR,BRK,CLB,clbY,NZ:()=>NZ(),dodge:()=>dodge(),jump:()=>jump(),gainXp:n=>gainXp(n),kkCast:id=>kkCast(id),dunEnter:(n,c)=>dunEnter(n,c),set noRender(v){frame.off=!!v},owGo,owLake,mount,cycleNaut,get naut(){return naut},get nearI(){return nearI},get MFX(){return MFX},ipUse,WPNS,KK,ED,MINI,get mState(){return mState},PX:()=>PX(),WP:()=>WPX(),RIDE:()=>RIDEX(),doHit:()=>doHit(),pixEnter:()=>pixEnter(),get mode(){return mode},INP,T,platWall,MWX:()=>MWX(),FXH:()=>FXH,TOWN,NPC,NQ,killE,E,resetEnemy,RMS,refreshQuest,ARTS,artOn,get WR(){return WRU},WRN,WM,wmStart,guestBye,guestArrive,partyPick,setLead,ruinGuard,leadSkill2,CSK2,WWG,cwOf,fox,profJoin,miraJoin,recruit,skill1,skill2,ZON,BKIT,MKIT,startAtk,ED,zone,artThorn,artGust,artFrost,artBolt,artStar,startAttack,dodge,keys,skR,skFree,spawnEnemy,PLAT,jump,dunEnter,dunLeave,DUNF,dunWin(){if(X.dun)dunLeave(true)},get dun(){return X.dun},get WLD(){return WLD},get jp(){return WLD?WLD.jp:JP1},setCam(y,pt,di){camIn=time;camYaw=y;if(pt!=null)camPitch=pt;if(di!=null)camDist=di},AF,NZ,EPX,nautTo,pl,joy,inputVec,CR:()=>CR(),get goTo(){return goTo},get steer(){return steer},set steer(v){steer=v},get mode(){return mode},startNew(){S=DEF();S.ch=13;S.x=0;S.z=1;mode='play';begin(true)},startDbg(){S=DEF();for(let n=2;n<=10;n++)S.fl['wr'+n]=1;S.cos={fur:cr.fur,scarf:cr.scarf,outfit:cr.outfit};mode='play';begin(true)},X,OB,GEAR,TOOLS,lockCycle,doReaction,teamAttack,formStart,ipUse,useTool,toolNext,caveEnter,caveNext,caveExit,LF:()=>LF(),get CUT(){return CUT},giveGear,equip,feed,felliXp,deckExec,deckMove,deckOpen,ruinGo,unstuck,get CAVE_DOOR(){return CAVE_DOOR},spellHeal,useEther,fStage,findRx,proj,maxHp:()=>maxHp(),atkV:()=>atkV(),toBunt,BUNT_URL,get qLv(){return qLv},setQ,get naut(){return naut},pushOut,INST,blocked,hgt,pBlocked,COL,HOUSES,PZD,CUT,openPuzzle,closePuzzle,cutscene,joinParty,CMP,lunOpen,spawnOrun,get puzOpen(){return puzOpen},get W(){return WLD},get ch(){return curCh},INT,CHP,switchWorld,travel,ARENA,herbs,chests,drops,projs,step:(dt,n)=>{for(let i=0;i<n;i++){time+=dt;for(const o of animObjs)o.fn(time,dt);update(dt);updParticles(dt)}},cam:(y,p,d)=>{camYaw=y;camPitch=p;camDist=d},S:()=>S,pl,E,NPC,begin,say,toast,setStage,hurtP,get boss(){return boss},camera,scene,renderer,skill1,skill2,startAttack,dodge,interact,keys,MP,mpMsg,mpSend,mpHost,mpJoin,mpTick,variantCos,sharedFlat,spawnEnemy,hurtE,killE,get boss2(){return boss},toggleMenu,renderMenu,XT,XO};
+if(/[?&]debug\b/.test(location.search)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__zotik={TFX:()=>TFX(),get FSI(){return FSI},camera,zfTick:dt=>zfTick(dt),NAT,WZ,snapCam:()=>snapCam(),sfMon:(k,n,c,b)=>vgMon(k,c,b),lockCycle,lockSide,get lock(){return X.lock},tallOf,camInfo:()=>({yaw:camYaw,pitch:camPitch,tx:camTarget.x,tz:camTarget.z,ty:camTarget.y,cy:camera.position.y,cd:camera.position.distanceTo(camTarget),inK:camInK,bigK:camBigK}),folkNpc:(n,v,w)=>folkNpc(n,v,w),SBX,dlg,dlgQ,cycleCombat,beistand,setCombat,combatMode,turnFor,FLX:()=>FLX(),EMB:()=>EMB(),FOTO:()=>FOTO(),setCombat,combatMode,turnFor,AR:()=>AR(),OB,TWR,BRK,CLB,clbY,NZ:()=>NZ(),dodge:()=>dodge(),jump:()=>jump(),gainXp:n=>gainXp(n),kkCast:id=>kkCast(id),dunEnter:(n,c)=>dunEnter(n,c),set noRender(v){frame.off=!!v},owGo,owLake,mount,cycleNaut,get naut(){return naut},get nearI(){return nearI},get MFX(){return MFX},ipUse,WPNS,KK,ED,MINI,get mState(){return mState},PX:()=>PX(),WP:()=>WPX(),RIDE:()=>RIDEX(),doHit:()=>doHit(),pixEnter:()=>pixEnter(),get mode(){return mode},INP,T,platWall,MWX:()=>MWX(),FXH:()=>FXH,TOWN,NPC,NQ,killE,E,resetEnemy,RMS,refreshQuest,ARTS,artOn,get WR(){return WRU},WRN,WM,wmStart,guestBye,guestArrive,partyPick,setLead,ruinGuard,leadSkill2,CSK2,WWG,cwOf,fox,profJoin,miraJoin,recruit,skill1,skill2,ZON,BKIT,MKIT,startAtk,ED,zone,artThorn,artGust,artFrost,artBolt,artStar,startAttack,dodge,keys,skR,skFree,spawnEnemy,PLAT,jump,dunEnter,dunLeave,DUNF,dunWin(){if(X.dun)dunLeave(true)},get dun(){return X.dun},get WLD(){return WLD},get jp(){return WLD?WLD.jp:JP1},setCam(y,pt,di){camIn=time;camYaw=y;if(pt!=null)camPitch=pt;if(di!=null)camDist=di},AF,NZ,EPX,nautTo,pl,joy,inputVec,CR:()=>CR(),get goTo(){return goTo},get steer(){return steer},set steer(v){steer=v},get mode(){return mode},startNew(){S=DEF();S.ch=13;S.x=0;S.z=1;mode='play';begin(true)},startDbg(){S=DEF();for(let n=2;n<=10;n++)S.fl['wr'+n]=1;S.cos={fur:cr.fur,scarf:cr.scarf,outfit:cr.outfit};mode='play';begin(true)},X,OB,GEAR,TOOLS,lockCycle,doReaction,teamAttack,formStart,ipUse,useTool,toolNext,caveEnter,caveNext,caveExit,LF:()=>LF(),get CUT(){return CUT},giveGear,equip,feed,felliXp,deckExec,deckMove,deckOpen,ruinGo,unstuck,get CAVE_DOOR(){return CAVE_DOOR},spellHeal,useEther,fStage,findRx,proj,maxHp:()=>maxHp(),atkV:()=>atkV(),toBunt,BUNT_URL,get qLv(){return qLv},setQ,get naut(){return naut},pushOut,INST,blocked,hgt,pBlocked,COL,HOUSES,PZD,CUT,puzzleHint,WPF,closePuzzle,cutscene,joinParty,CMP,lunOpen,spawnOrun,get puzOpen(){return puzOpen},get W(){return WLD},get ch(){return curCh},INT,CHP,switchWorld,travel,ARENA,herbs,chests,drops,projs,step:(dt,n)=>{for(let i=0;i<n;i++){time+=dt;for(const o of animObjs)o.fn(time,dt);update(dt);updParticles(dt)}},cam:(y,p,d)=>{camYaw=y;camPitch=p;camDist=d},S:()=>S,pl,E,NPC,begin,say,toast,setStage,hurtP,get boss(){return boss},camera,scene,renderer,skill1,skill2,startAttack,dodge,interact,keys,MP,mpMsg,mpSend,mpHost,mpJoin,mpTick,variantCos,sharedFlat,spawnEnemy,hurtE,killE,get boss2(){return boss},toggleMenu,renderMenu,XT,XO};
 if(window.__zotik){window.__zotik.bst=BST;window.__zotik.phy=()=>PHY;window.__zotik.launchE=launchE;window.__zotik.extOnHit=extOnHit;window.__zotik.formStart=formStart;window.__zotik.X=X;window.__zotik.hurtP=hurtP;window.__zotik.enterBreak=enterBreak;window.__zotik.rx=()=>X.rx;window.__zotik.doRx=doReaction;window.__zotik.resetRx=()=>{X.rescT=0;X.rxCd=0};window.__zotik.drops=drops;window.__zotik.drop=drop;window.__zotik.jump=jump;window.__zotik.maxMp=()=>maxMp();window.__zotik.doHit=doHit;window.__zotik.phyLoad=phyLoad;window.__zotik.BRK=BRK;window.__zotik.brkSmash=brkSmash}
 if(window.__zotik)window.__zotik.bw=async()=>{const {createBWorld}=await import('./bworld.js');return createBWorld({COL,HOUSES})};   /* Babylon-Kollisionswelt (Phase 1, nur Debug) */

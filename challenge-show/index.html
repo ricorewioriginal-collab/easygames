@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../pwa-icons/challenge-show-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Die große Cha…"><script>(function(){var ua=navigator.userAgent,fr=false;try{fr=top!==self}catch(e){fr=true}
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../pwa-icons/challenge-show-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KRONENSTURM"><script>(function(){var ua=navigator.userAgent,fr=false;try{fr=top!==self}catch(e){fr=true}
 if(fr||/RicoReWiApp/.test(ua)||location.hostname==='appassets.local'||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
 var sa=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
 if('serviceWorker' in navigator)addEventListener('load',function(){var reloadAfterUpdate=false,offered=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){function offer(w){if(offered||!w)return;offered=true;var d=document.createElement('div'),b=document.createElement('button'),t=document.createElement('span');d.id='egUpdate';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:#102747;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);font:600 14px system-ui,sans-serif';t.textContent='✨ Ein Update ist bereit';b.type='button';b.textContent='Jetzt aktualisieren';b.style.cssText='border:0;border-radius:12px;padding:9px 12px;background:#ff9e28;color:#fff;font:700 14px system-ui,sans-serif;cursor:pointer';b.onclick=function(){reloadAfterUpdate=true;b.disabled=true;b.textContent='Lädt …';w.postMessage({type:'EG_SKIP_WAITING'})};d.append(t,b);document.body.appendChild(d)}function check(){if(r.waiting&&navigator.serviceWorker.controller)offer(r.waiting)}check();r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloadAfterUpdate)location.reload()});document.addEventListener('visibilitychange',function(){if(!document.hidden)try{r.update()}catch(e){}})}).catch(function(){})});
@@ -18,159 +18,108 @@ b.onclick=function(){d.remove();dp.prompt();dp=null};x.onclick=function(){d.remo
 d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},15000)}})();</script><!--/pwa-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2a0a5a">
-<title>Die große Challenge-Show</title>
-<meta name="description" content="Die große Challenge-Show: 3D-Spielshow mit bis zu 24 Kandidaten und sechs Runden – Ampel-Lauf mit dem Ampel-Roboter, Wackelbrücke über der Schaumstoffgrube, Seilziehen im Takt, Keks-Kunst, Reise nach Jerusalem und das Schubs-Finale um die Krone. Computer füllen auf, Moderator mit Sprachausgabe, kinderfreundlich (Ausscheiden = Konfetti). Online & Handys: Freunde spielen von überall per Code, Link oder QR-Code mit, oder der Fernseher zeigt die Show und Handys sind die Controller. PC, Handy, Fernseher und Gamepad.">
-<link rel="stylesheet" href="../vendor/fonts/fredoka.css">
+<meta name="theme-color" content="#1c0b3d">
+<title>KRONENSTURM – Die Weltenshow</title>
+<meta name="description" content="KRONENSTURM – Die Weltenshow: große 3D-Spielshow mit bis zu 24 Kandidaten und 13 Spielen in 13 Welten, von der Neonstadt über die Riesen-Backstube bis zur Vulkankrone. Figuren gestalten, Münzen und Erfolge sammeln, Tages-Show spielen und mit Freunden online per Code, Link oder QR-Code antreten. PC, Handy, Fernseher und Controller.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-scr="sLoad">
 <canvas id="cv"></canvas>
+<div id="wipe" aria-hidden="true"></div>
 
-<section class="scr on" id="sLoad"><div class="load"><div class="lSpin">🎬</div><h1 class="logo">DIE GROSSE<span>CHALLENGE-SHOW</span></h1><div class="bar"><i id="loadBar"></i></div><p class="tip" id="loadTip">Scheinwerfer werden ausgerichtet …</p></div></section>
+<section class="scr on" id="sLoad"><div class="load"><h1 class="logo"></h1><div class="bar"><i id="loadBar"></i></div><p id="loadTip">Scheinwerfer werden ausgerichtet …</p></div></section>
 
 <section class="scr" id="sTitle">
-  <div class="titleBox"><h1 class="logo big">DIE GROSSE<span>CHALLENGE-SHOW</span></h1><p class="claim">24 Kandidaten · 6 Runden · nur einer holt die Krone 👑</p><button class="press nav" id="bPress">▶ <span id="pressTxt">Tippe zum Start</span></button></div>
-  <p class="corner"><a href="../">← Alle Spiele</a></p>
+  <h1 class="logo big"></h1>
+  <div class="tFoot"><p class="claim">24 Kandidaten, 13 Welten, eine Krone</p><button class="press nav" id="bPress"><span id="pressTxt">Tippe zum Start</span></button><a href="../" class="lnk">Alle Spiele</a></div>
 </section>
 
 <section class="scr" id="sMenu">
-  <div class="menuWrap">
-    <header class="mHead"><h1 class="logo small">DIE GROSSE<span>CHALLENGE-SHOW</span></h1><div class="mStat" id="menuStat"></div></header>
-    <div class="mBody">
-      <div class="mList" id="mList">
-        <button class="mi nav hero" data-go="show" data-i="Die ganze Show gegen Computer-Kandidaten: Ampel-Lauf, Wackelbrücke, Seilziehen, Keks-Kunst, Reise nach Jerusalem und das Schubs-Finale. Wer übersteht alle Runden?"><i>🎬</i><b>Show starten</b></button>
-        <button class="mi nav online" data-go="online" data-i="Online & Handys: Freunde spielen von überall per Code, Link oder QR-Code mit – jeder sieht die Show auf seinem Gerät. Oder der Fernseher zeigt die Show und Handys sind die Controller."><i>🌐</i><b>Online &amp; Handys</b></button>
-        <button class="mi nav" data-go="cand" data-i="Dein Kandidat: Name, Farbe und Hut."><i>🙋</i><b>Kandidat</b></button>
-        <button class="mi nav" data-go="hall" data-i="Deine Siege, Platzierungen und Punkte-Rekorde."><i>🏆</i><b>Ruhmeshalle</b></button>
-        <button class="mi nav" data-go="opts" data-i="Ton, Musik, Moderator-Stimme, Untertitel und Vibration."><i>⚙️</i><b>Einstellungen</b></button>
-        <button class="mi nav" data-go="help" data-i="Alle Runden und die Steuerung erklärt."><i>❓</i><b>Anleitung</b></button>
-      </div>
-      <div class="mInfo"><p id="mInfo"></p><div class="mChar" id="mCand"></div></div>
-    </div>
-    <footer class="mFoot"><span class="hintKeys">Pfeile + Enter: wählen · Esc: zurück</span><a href="../" class="nav">← Alle Spiele</a></footer>
+  <header class="mHead"><h1 class="logo small"></h1><div class="mStat" id="menuStat"></div></header>
+  <div class="mList" id="mList">
+    <button class="mi nav hero" data-go="show" data-ic="crown" data-i="Die große Show: mehrere Welten nacheinander, in jeder scheiden Kandidaten aus. Nur einer holt die Krone."><b>Weltenshow</b><small>Bis zu 13 Welten am Stück</small></button>
+    <button class="mi nav" data-go="single" data-ic="target" data-i="Such dir eines der 13 Spiele aus und übe es, so oft du willst."><b>Einzelspiel</b><small>13 Spiele frei wählbar</small></button>
+    <button class="mi nav" data-go="daily" data-ic="day" data-i="Jeden Tag eine neue Reihenfolge, für alle gleich. Beim ersten Mal gibt es 100 Münzen extra."><b>Tages-Show</b><small></small></button>
+    <button class="mi nav online" data-go="online" data-i="Freunde spielen von überall per Code, Link oder QR-Code mit. Oder der Fernseher zeigt die Show und Handys sind die Controller."><i>🌐</i><b>Online &amp; Handys</b><small>Mit Freunden von überall</small></button>
+    <div class="mRow"><button class="mi sm nav" data-go="ward" data-ic="shirt" data-i="Gestalte deinen Kandidaten: Figur, Farbe, Hut, Muster, Blick und Jubel."><b>Garderobe</b></button><button class="mi sm nav" data-go="hall" data-ic="cup" data-i="Dein Level, deine Rekorde und alle Erfolge."><b>Erfolge</b></button><button class="mi sm nav" data-go="opts" data-ic="gear" data-i="Ton, Moderator, Untertitel, Vibration und Grafik."><b>Optionen</b></button><button class="mi sm nav" data-go="help" data-ic="help" data-i="Alle 13 Spiele und die Steuerung erklärt."><b>Anleitung</b></button></div>
   </div>
+  <footer class="mFoot"><p id="mInfo"></p><a href="../" class="lnk nav">Alle Spiele</a></footer>
 </section>
 
-<section class="scr" id="sCand">
-  <div class="panel">
-    <h2>🙋 Dein Kandidat</h2>
-    <input class="field nav" id="cName" maxlength="12" placeholder="Dein Name" autocomplete="nickname">
-    <p class="lbl">Farbe</p><div class="sws" id="cCols"></div>
-    <p class="lbl">Hut</p><div class="seg" id="cHats"></div>
-    <div class="prev" id="cPrev"></div>
-    <div class="row"><button class="btn nav" id="cBack">← Zurück</button><button class="btn pri big nav" id="cOk">✔ Fertig</button></div>
-  </div>
-</section>
+<section class="scr side" id="sSetup"><div class="panel">
+  <h2>Weltenshow</h2>
+  <p class="lbl">Länge</p><div class="seg" id="suLen"></div>
+  <p class="lbl">Kandidaten, Computer füllen auf</p><div class="seg" id="suN"></div>
+  <p class="lbl">Stärke der Computer</p><div class="seg" id="suDiff"></div>
+  <div class="row"><button class="btn nav" id="suBack" data-ic="back">Zurück</button><button class="btn pri big nav" id="suGo" data-ic="play">Show starten</button></div>
+</div></section>
 
-<section class="scr" id="sSetup">
-  <div class="panel">
-    <h2>🎬 Neue Show</h2>
-    <p class="lbl">Kandidaten (Computer füllen auf)</p><div class="seg" id="suN"></div>
-    <p class="lbl">Stärke der Computer</p><div class="seg" id="suDiff"></div>
-    <p class="lbl">Länge</p><div class="seg" id="suLen"></div>
-    <p class="hint">Leicht: mehr Zeit, mehr Spielraum beim Keks, Computer machen mehr Fehler. Schwer: knapp und gnadenlos.</p>
-    <div class="row"><button class="btn nav" id="suBack">← Zurück</button><button class="btn pri big nav" id="suGo">▶ Show starten</button></div>
-  </div>
-</section>
+<section class="scr full" id="sSingle"><div class="panel wide"><h2>Einzelspiel</h2><div class="sgList" id="sgList"></div><div class="row"><button class="btn nav" id="sgBack" data-ic="back">Zurück</button></div></div></section>
 
-<section class="scr" id="sHall"><div class="panel"><h2>🏆 Ruhmeshalle</h2><div id="hallBody"></div><div class="row"><button class="btn pri nav" id="hallBack">← Zurück</button></div></div></section>
+<section class="scr side" id="sWard"><div class="panel ward">
+  <div class="wTop"><input class="field nav" id="cName" maxlength="12" placeholder="Dein Name" aria-label="Dein Name" autocomplete="nickname"><span class="pill gold" id="wCoins"></span></div>
+  <div class="tabs" id="wTabs"></div><div class="items" id="wItems"></div>
+  <button class="btn buy nav" id="wBuy" hidden></button>
+  <div class="row"><button class="btn nav" id="wRnd" data-ic="redo">Zufall</button><button class="btn pri big nav" id="wOk" data-ic="check">Fertig</button></div>
+</div></section>
 
-<section class="scr game" id="sGame">
+<section class="scr full" id="sHall"><div class="panel wide"><h2>Ruhmeshalle</h2><div class="scroll" id="hallBody" tabindex="-1"></div><div class="row"><button class="btn pri nav" id="hallBack" data-ic="back">Zurück</button></div></div></section>
+
+<section class="scr full" id="sHelp"><div class="panel wide"><h2>Anleitung</h2><div class="scroll help" tabindex="-1">
+  <p>Bis zu 24 Kandidaten treten an, freie Plätze füllt der Computer. In jeder Welt scheiden einige aus und füllen den Topf. Wer am Ende übrig bleibt, holt die Krone. Auf „Leicht“ rettet dich ein Schutzengel einmal pro Show vor dem Ausscheiden (nicht im Finale).</p>
+  <table><tr><th></th><th>PC</th><th>Handy</th><th>Controller</th></tr><tr><td>Laufen</td><td>WASD, Pfeile</td><td>Joystick links</td><td>Linker Stick</td></tr><tr><td>Springen, ziehen</td><td>Leertaste</td><td>SPRUNG, ZIEH!</td><td>A</td></tr><tr><td>Hechten, schubsen</td><td>Umschalt oder X</td><td>HECHT</td><td>X oder B</td></tr><tr><td>Brücke</td><td>A und D, Pfeile</td><td>LINKS, RECHTS</td><td>Steuerkreuz, LB, RB</td></tr><tr><td>Keks</td><td>Maus gedrückt</td><td>Mit dem Finger</td><td>Stick, A halten</td></tr><tr><td>Pause</td><td>Esc</td><td>Knopf oben</td><td>Start</td></tr></table>
+  <p><b>Online &amp; Handys:</b> Der Gastgeber zeigt Code und QR-Code, Mitspieler treten von überall bei. Im Modus „Nur Fernseher“ zeigt der große Bildschirm die Show und die Handys sind Controller.</p>
+  <div class="hGames" id="helpGames"></div></div>
+  <div class="row"><button class="btn pri nav" id="helpBack" data-ic="back">Zurück</button></div></div></section>
+
+<section class="scr" id="sGame">
+  <div id="tags"></div><p id="padMsg"></p>
   <div class="hud">
-    <div class="hTop"><span class="chip" id="hRound"></span><span class="chip" id="hTime"></span><span class="chip" id="hAlive"></span><span class="chip" id="hPot"></span></div>
-    <div class="hMe chip" id="hMe"></div>
-    <div class="hFeed" id="hFeed"></div>
-    <div id="light" hidden></div>
-    <button class="pbtn nav" id="bPause" aria-label="Pause">⏸</button>
+    <div class="hTop"><div class="chip hRound" id="hRound"></div><div class="chip hTime" id="hTime"></div><div class="chip" id="hAlive"></div><div class="chip gold" id="hPot"></div></div>
+    <button class="pbtn" id="bPause" data-ic="pause" aria-label="Pause"></button>
+    <div class="chip hMe" id="hMe"></div><div class="hFeed" id="hFeed"></div><div class="hList" id="hList"></div>
+    <div id="light" hidden></div><div class="hWant" id="hWant" hidden><span>Lauf zu</span><canvas id="hWantC" width="160" height="160"></canvas></div>
   </div>
-  <div class="tc" id="tpad" hidden></div>
-  <div id="ctl"></div>
-  <div class="hSub" id="hSub" hidden></div>
-  <div id="big" hidden></div>
-  <div class="card" id="card" hidden><div class="cdIcon" id="cdIcon"></div><p class="cdNum" id="cdNum"></p><h2 id="cdName"></h2><p id="cdRule"></p><p class="cdCtrl" id="cdCtrl"></p><p class="cdAlive" id="cdAlive"></p></div>
+  <div class="tc" id="tpad" hidden></div><div id="ctl"></div>
+  <div class="hSub" id="hSub" hidden></div><div id="big" hidden></div>
+  <div class="card" id="card" hidden><p class="cdNum"><span id="cdNum"></span><b id="cdWelt"></b></p><h2 id="cdName"></h2><p id="cdRule"></p><div class="cdCtrl" id="cdCtrl"></div><div class="cdFoot"><p id="cdAlive"></p><div class="cdWay" id="cdWay"></div></div></div>
   <div class="rEnd" id="rEnd" hidden><h2 id="reTitle"></h2><div id="reBody"></div></div>
-  <div class="spect" id="spect" hidden><p id="spMsg"></p><div class="spEmo" id="spEmo"><button>👏</button><button>🎉</button><button>😂</button><button>😱</button><button>❤️</button></div><div class="row tight"><button class="btn small" id="spFast">⏩ Schneller</button><button class="btn small" id="spSkip">⏭ Zum Ergebnis</button></div></div>
+  <div class="spect" id="spect" hidden><div class="spRow"><button class="btn sq" id="spL" data-ic="left" aria-label="Vorheriger"></button><p id="spMsg"></p><button class="btn sq" id="spR" data-ic="right" aria-label="Nächster"></button></div><div class="spRow"><div class="spEmo" id="spEmo"><button aria-label="Applaus">👏</button><button aria-label="Feiern">🎉</button><button aria-label="Lachen">😂</button><button aria-label="Staunen">😱</button></div><button class="btn small" id="spFast"></button><button class="btn small" id="spSkip">Zum Ergebnis</button></div></div>
   <div id="hEmo"></div>
 </section>
 
-<section class="scr" id="sResult">
-  <div class="panel">
-    <h2 id="rsT">👑</h2>
-    <div class="rsBody" id="rsBody"></div>
-    <div class="row" id="rsBtns"></div>
-  </div>
-</section>
+<section class="scr side" id="sResult"><div class="panel"><h2 id="rsT"></h2><div class="scroll" id="rsBody" tabindex="-1"></div><div class="row" id="rsBtns"></div></div></section>
 
-<section class="scr" id="sHelp">
-  <div class="panel wide">
-    <h2>❓ So läuft die Show</h2>
-    <div class="help">
-      <p>Bis zu 24 Kandidaten treten an – fehlende Plätze füllen Computer auf. In jeder Runde scheiden einige aus (mit einem Konfetti-Puff in die weiche Schaumstoffgrube). Jeder Ausgeschiedene füllt den 💰 Topf. Wer als Letzter übrig bleibt, holt die 👑 Krone und den Topf.</p>
-      <p><b>🚦 Ampel-Lauf:</b> Bei Grün laufen, bei Rot sofort stehen bleiben – der Ampel-Roboter dreht sich um und sieht jede Bewegung. Ins Ziel, bevor die Zeit abläuft!</p>
-      <p><b>🌉 Wackelbrücke:</b> Nacheinander Reihe für Reihe links oder rechts springen. Nur eine Pudding-Platte hält. Was die anderen schon herausgefunden haben, leuchtet grün.</p>
-      <p><b>🪢 Seilziehen:</b> Zwei Teams. Tippe, wenn der Zeiger im grünen Feld ist – das zieht doppelt so stark. Das unterlegene Team scheidet aus.</p>
-      <p><b>🍪 Keks-Kunst:</b> Fahre die Form (Kreis, Dreieck, Stern oder Herz) vom ⭐ aus nach. Weichst du von der Linie ab, bekommt der Keks Risse – bei zu vielen bricht er.</p>
-      <p><b>🪑 Reise nach Jerusalem:</b> Solange die Musik spielt, herumlaufen. Stoppt sie, schnell auf einen Stuhl – es gibt immer zu wenige!</p>
-      <p><b>👑 Schubs-Finale:</b> Schubs die anderen mit dem Sprint-Stoß von der schrumpfenden Plattform ins Bällebad.</p>
-      <p><b>Steuerung:</b> <kbd>WASD</kbd>/Pfeile laufen, <kbd>Leertaste</kbd> ziehen/schubsen, <kbd>←</kbd>/<kbd>→</kbd> Brücke, Maus für den Keks, <kbd>Enter</kbd> überspringt die Rundenkarte, <kbd>Esc</kbd> Pause. <b>Handy:</b> Joystick links, große Tasten, mit dem Finger nachfahren. <b>Gamepad:</b> Stick, <kbd>A</kbd>, Steuerkreuz/LB/RB.</p>
-      <p><b>🌐 Online &amp; Handys:</b> Der Gastgeber zeigt Code und QR-Code – Mitspieler treten von überall bei und sehen die Show auf dem eigenen Gerät. Im Modus „📺 Nur Fernseher“ zeigt der Fernseher die Show und die Handys sind die Controller. Ausgeschiedene schicken Jubel-Emojis.</p>
-    </div>
-    <div class="row"><button class="btn pri nav" id="helpBack">← Zurück</button></div>
+<section class="scr full" id="sLobby"><div class="panel wide">
+  <h2>🌐 Online &amp; Handys</h2>
+  <div id="lbHost" class="scroll">
+    <div class="hostBox"><div class="qr" id="qr">…</div><div class="hostTxt"><div class="code" id="code">····</div><p class="hint" id="lobbyMsg"></p><p class="url" id="url"></p><button class="btn small nav" id="lbCopy" data-ic="link">Link kopieren</button></div></div>
+    <p class="lbl" id="lbCount"></p><div class="lobbyList" id="lobbyList"></div>
+    <div class="lbGrid"><div><p class="lbl">Dieses Gerät</p><div class="seg" id="lbPlay"></div></div><div><p class="lbl">Kandidaten</p><div class="seg" id="lbN"></div></div><div><p class="lbl">Computer</p><div class="seg" id="lbDiff"></div></div><div><p class="lbl">Länge</p><div class="seg" id="lbLen"></div></div></div>
+    <div class="row"><button class="btn nav" id="lbBack" data-ic="back">Zurück</button><button class="btn pri big nav" id="lbGo" data-ic="play" disabled>Show starten</button></div>
   </div>
-</section>
-
-<section class="scr" id="sLobby">
-  <div class="panel wide">
-    <h2>🌐 Online &amp; Handys</h2>
-    <p class="hint">Mitspieler treten <b>von überall</b> per Code, Link oder QR-Code bei – mit dem Handy, Tablet oder PC. Jeder sieht die Show auf seinem Gerät und spielt mit.</p>
-    <div id="lbHost">
-      <div class="hostBox"><div class="qr" id="qr">…</div><div class="hostTxt"><div class="code" id="code">····</div><p class="url" id="url"></p><div class="row tight"><button class="btn small nav" id="lbCopy">🔗 Link kopieren</button></div><p class="hint" id="lobbyMsg">Die Show wird vorbereitet …</p></div></div>
-      <div class="lobbyList" id="lobbyList"></div><p class="hint" id="lbCount"></p>
-      <p class="lbl">Gastgeber</p><div class="seg" id="lbPlay"></div>
-      <p class="lbl">Kandidaten · Computer · Länge</p><div class="seg" id="lbN"></div> <div class="seg" id="lbDiff"></div> <div class="seg" id="lbLen"></div>
-      <div class="row"><button class="btn nav" id="lbBack">← Zurück</button><button class="btn pri big nav" id="lbGo" disabled>▶ Show starten</button></div>
-    </div>
-    <div id="lbJoin" hidden>
-      <input class="field nav" id="jName" maxlength="12" placeholder="Dein Name" autocomplete="nickname">
-      <input class="field nav code" id="jCode" maxlength="4" placeholder="CODE" autocapitalize="characters">
-      <p class="hint" id="jMsg">Gib den Code der Show ein.</p>
-      <div class="lobbyList" id="joinList"></div>
-      <div class="row"><button class="btn nav" id="jBack">← Zurück</button><button class="btn pri nav" id="jGo">Beitreten</button></div>
-    </div>
+  <div id="lbJoin" hidden>
+    <p class="hint" id="jMsg"></p>
+    <input class="field nav" id="jName" maxlength="12" placeholder="Dein Name" aria-label="Dein Name" autocomplete="nickname"><input class="field nav codeIn" id="jCode" maxlength="4" placeholder="CODE" aria-label="Code der Show" autocapitalize="characters" autocomplete="off">
+    <div class="lobbyList" id="joinList"></div>
+    <div class="row"><button class="btn nav" id="jBack" data-ic="back">Zurück</button><button class="btn pri big nav" id="jGo" data-ic="play">Beitreten</button></div>
   </div>
-</section>
+</div></section>
 
-<div class="ov" id="ovOnline" hidden><div class="panel"><h2>🌐 Online &amp; Handys</h2><p class="hint">Mitspieler können per Link oder Code von überall beitreten.</p><div class="col"><button class="btn pri nav" id="onHost">🏠 Show erstellen</button><button class="btn nav" id="onJoin">🔑 Mit Code beitreten</button><button class="btn nav" id="onX">← Zurück</button></div></div></div>
-<div class="ov" id="ovPause" hidden><div class="panel"><h2>⏸ Pause</h2><div class="col"><button class="btn pri nav" id="paGo">▶ Weiter</button><button class="btn nav" id="paOpt">⚙️ Einstellungen</button><button class="btn nav" id="paQuit">✕ Show verlassen</button></div></div></div>
-<div class="ov" id="ovOpts" hidden>
-  <div class="panel">
-    <h2>⚙️ Einstellungen</h2>
-    <div class="opts">
-      <label class="chk"><input type="checkbox" id="oSound"> Geräusche</label>
-      <label class="chk"><input type="checkbox" id="oMusic"> Musik</label>
-      <label class="chk"><input type="checkbox" id="oVoice"> Moderator-Stimme</label>
-      <label class="chk"><input type="checkbox" id="oSubs"> Untertitel</label>
-      <label class="chk"><input type="checkbox" id="oVib"> Vibration</label>
-    </div>
-    <div class="row"><button class="btn pri nav" id="optX">Fertig</button></div>
-  </div>
-</div>
-<div class="toast" id="toast" hidden></div>
+<div class="ov" id="ovOnline" hidden><div class="panel"><h2>🌐 Online &amp; Handys</h2><p class="hint">Mitspieler treten per Link, QR-Code oder Code von überall bei. Bis zu 12 Freunde passen in eine Show.</p><div class="col"><button class="btn pri big nav" id="onHost" data-ic="home">Show erstellen</button><button class="btn nav" id="onTv" data-ic="play">Fernseher als Bühne</button><button class="btn nav" id="onJoin" data-ic="link">Mit Code beitreten</button><button class="btn nav" id="onX" data-ic="back">Zurück</button></div></div></div>
+<div class="ov" id="ovPause" hidden><div class="panel"><h2>Pause</h2><div class="col"><button class="btn pri big nav" id="paGo" data-ic="play">Weiter</button><button class="btn nav" id="paOpt" data-ic="gear">Einstellungen</button><button class="btn nav" id="paQuit" data-ic="home">Show verlassen</button></div></div></div>
+<div class="ov" id="ovOpts" hidden><div class="panel"><h2>Einstellungen</h2><div class="scroll">
+  <div class="opts"><label class="sw"><span>Musik</span><input class="nav" type="checkbox" id="oMusic"><i></i></label><label class="rg"><span>Lautstärke Musik</span><input class="nav" type="range" min="0" max="100" step="5" id="oMv"></label><label class="sw"><span>Geräusche</span><input class="nav" type="checkbox" id="oSound"><i></i></label><label class="rg"><span>Lautstärke Geräusche</span><input class="nav" type="range" min="0" max="100" step="5" id="oSv"></label><label class="sw"><span>Moderator spricht</span><input class="nav" type="checkbox" id="oVoice"><i></i></label><label class="sw"><span>Untertitel</span><input class="nav" type="checkbox" id="oSubs"><i></i></label><label class="sw"><span>Vibration</span><input class="nav" type="checkbox" id="oVib"><i></i></label></div>
+  <p class="lbl">Grafik</p><div class="seg" id="oQ"></div></div>
+  <div class="row"><button class="btn pri nav" id="optX" data-ic="check">Fertig</button></div></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../vendor/three-r128.min.js"></script>
 <script src="../device.js"></script>
 <script src="../gamekit.js"></script>
 <script src="../cloud/fire-peer.js"></script>
-<script src="js/env.js"></script>
-<script src="js/core.js"></script>
-<script src="js/view.js"></script>
-<script src="js/voice.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/touch.js"></script>
-<script src="js/app.js"></script>
+<script src="js/game.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="challenge-show" data-prefix="challenge-show-" defer></script>
-<script src="../gamepad.js" data-pad="info" data-pad-labels="ls=Laufen; a=Ziehen/schubsen; dpad=←/→ oder LB/RB für die Brücke,…; start=Pause; b=Zurück" defer></script>
+<script src="../gamepad.js" data-pad="info" data-pad-labels="ls=Laufen; a=Springen/Ziehen/OK; x=Hechten/Schubsen; dpad=Brücke: links/rechts; start=Pause; b=Zurück" defer></script>
 <script src="../egstat.js" defer></script>
 </body>
 </html>
