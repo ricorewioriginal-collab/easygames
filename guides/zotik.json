@@ -296,6 +296,7 @@
   {
    "t": "Die Vorhallen (Dungeon vor dem Weltenboss)",
    "p": [
+    "🧩 Welträtsel: Vor jedem Rätselaltar stehen Kristalle, Drehsteine oder Ventile direkt in der Welt. Stell dich davor und nutze die Aktionstaste: Kristalle weckst du in der richtigen Reihenfolge, bei Drehsteinen zählt das Zeichen, das nach vorn zeigt, und jedes Ventil schaltet mehrere Lampen um, bis alle dunkel sind. Der Altar selbst verrät dir die Inschrift und danach immer deutlichere Hinweise.",
     "Ab Elaris liegt vor jedem Weltenboss ein Dungeon. Sobald das Rätsel der Welt gelöst ist, öffnet sich am Weg im Norden ein steinernes Tor: die Vorhallen. In Welt 2 bis 4 haben sie zwei, ab Welt 5 drei Ebenen; die Gänge ordnen sich bei jedem Besuch neu."
    ],
    "list": [
@@ -499,7 +500,7 @@
     "Rätsel Mondtor (Scheiben am Weg im Norden): linke Scheibe auf Vollmond (zweimal drehen), mittlere auf Neumond (nicht drehen), rechte auf abnehmenden Mond (dreimal drehen).",
     "Betritt die Risshöhle am Ende des Weges und besiege den Mondwolf-Alpha. Danach erscheint Orun, der Hüter des Risses – sein Sieg bringt die Weltenklinge (+8 Angriff) und schaltet die Rissform frei.",
     "Kehre zu Mira ins Dorf zurück. Kapitel 1 geschafft! Professorium übergibt dir die Nautilux, und das Weltentor öffnet die nächste Welt.",
-    "Rätsel Resonanzbrücke in Lunaris: die Resonanzkristalle vom tiefsten zum höchsten Ton wecken (🔊 zum Anhören) – Kristalle 3, 1, 4, 2 (von links gezählt).",
+    "Rätsel Resonanzbrücke in Lunaris: die Resonanzkristalle vom tiefsten zum höchsten Ton wecken (beim Vorbeigehen hörst du jeden Kristall leise) – Kristalle 3, 1, 4, 2 (von links gezählt).",
     "Nebenaufgabe Wolfsplage: Sprich mit Boro im Dorf, besiege 4 Dornenwölfe und kehre zu ihm zurück."
    ]
   },
@@ -691,7 +692,7 @@
   },
   {
    "q": "Ich komme an einem Rätsel nicht weiter.",
-   "a": "Jedes Rätsel bietet drei Hinweise, der letzte nennt die Lösung. Alle Lösungen stehen auch hier im Lösungsbuch."
+   "a": "Sprich den Rätselaltar mehrmals an: Er gibt nacheinander drei Hinweise, der letzte nennt die Lösung. Alle Lösungen stehen auch hier im Lösungsbuch."
   },
   {
    "q": "Warum kann ich die Nautilux nicht umwandeln?",
