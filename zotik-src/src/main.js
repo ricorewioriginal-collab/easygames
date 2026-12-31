@@ -4,6 +4,7 @@ import { GLTFLoader } from './glb.js';
 import { createZFig } from './zfig.js';
 import { createPost } from './post.js';
 import { createWucht } from './wucht.js';
+import { createLicht } from './licht.js';
 import { createBWorld } from './bworld.js';
 import { createExtra } from './extra.js';
 import { createOnline } from './online.js';
@@ -246,7 +247,7 @@ const hemi=new T.HemisphereLight(0x849de9,0x244348,.64);scene.add(hemi);
 const moonL=new T.DirectionalLight(0xc4d4ff,1.15);moonL.castShadow=true;
 const SH=TOUCH?1024:3072;moonL.shadow.mapSize.set(SH,SH);const sc=moonL.shadow.camera;sc.left=-34;sc.right=34;sc.top=34;sc.bottom=-34;sc.near=1;sc.far=190;moonL.shadow.bias=-.0006;moonL.shadow.normalBias=.04;
 scene.add(moonL,moonL.target);
-const auraL=new T.PointLight(0xffd6a0,1.1,15,1.5);scene.add(auraL);
+const auraL=new T.PointLight(0xffd6a0,1.1,15,1.5);scene.add(auraL);const LI=createLicht(scene,TOUCH);
 const KEEP=new Set(scene.children);
 
 /* ================= Terrain ================= */
@@ -1765,7 +1766,7 @@ function updateProjs(dt){
     if(dead){dropProj(p);projs.splice(i,1)}}
   for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.t+=dt;const k=r.t/r.T;r.m.scale.setScalar(.2+(r.R)*Math.min(1,k));r.m.material.opacity=.9*(1-k);if(k>=1){scene.remove(r.m);r.m.material.dispose();rings.splice(i,1)}}
 }
-let camTarget=new T.Vector3(),camK=1,camAir=0,camInK=0,camBigK=0,camInR=6.2,camYv=0,camFz=0;
+let camCalm=0,camCalmT=0,camTarget=new T.Vector3(),camK=1,camAir=0,camInK=0,camBigK=0,camInR=6.2,camYv=0,camFz=0;
 /* Kamera-Regie (Kingdom-Hearts-Szenen): {p,l} feste Einstellung (dlg: solange das Gespräch läuft, d: Dauer), {from,to:'player',d} Kameraflug zur Spielerkamera */
 let CAMO=null;const _co=new T.Vector3(),_cl=new T.Vector3();
 function setCam(o){CAMO=Object.assign({t:0},o);if(o.from){camPos.set(...o.from.p);camTarget.set(...o.from.l)}}
@@ -1789,6 +1790,7 @@ function updateCamera(dt){
     if(time-camIn>2.2||(IN&&camPitch<inPit-.05))camPitch+=(inPit-camPitch)*Math.min(1,dt*(IN?2:.7))}
   camYv+=(yv-camYv)*(1-Math.exp(-5*dt));if(LK||drag||time-camIn<.05)camYv=0;camYaw+=camYv*dt;   /* Nachführung läuft weich an und aus */
   /* Große Bosse wie bei KH: Kamera geht tief und blickt nach oben, damit der ganze Gegner ins Bild passt */
+  {const calm=mode==='play'&&!LK&&!pl.air&&pl.mv<.05&&pl.atk<0&&!menuOpen&&!dlg.on&&!X.bi&&!(boss&&boss.awake&&!boss.dead)&&!E.some(e=>!e.dead&&e.st==='chase'&&Math.hypot(e.x-pl.x,e.z-pl.z)<20)&&!IN?1:0;camCalm+=((calm&&time-camCalmT>2.5?1:0)-camCalm)*Math.min(1,dt*(calm?.7:4));if(!calm)camCalmT=time}   /* ruhige Szene: nach 2,5 s im Stand sinkt die Kamera sanft etwas ab und rückt heran – mehr Tiefe, sobald es losgeht sofort wieder normal */
   let ibk=0,ibp=0;if(X.bi){const bi=X.bi;bi.t+=dt;if(bi.e.dead||bi.t>2.6||mode!=='play')X.bi=null;else{const pr=bi.t/2.6;ibk=Math.sin(Math.PI*Math.min(1,pr)),ibk=Math.min(1,ibk*1.6);ibp=-.2+.35*pr}}   /* Boss-Auftritt: Fahrt von unten nach oben, Boss ganz im Bild, danach weich zurück */
   const BG=X.bi?X.bi.e:LK||(boss&&boss.awake&&!boss.dead&&Math.hypot(boss.x-pl.x,boss.z-pl.z)<26?boss:null),bh=BG?tallOf(BG):0,big=bh>3.4||ibk>0;
   camBigK+=((ibk>0?1:big?(LK?1:.6):0)-camBigK)*Math.min(1,dt*(ibk>0?5:2.5));
@@ -1800,7 +1802,7 @@ function updateCamera(dt){
   if(IN&&IN.x!=null){tx=lerp(tx,IN.x,.22*camInK);tz=lerp(tz,IN.z,.22*camInK)}
   {const k=1-Math.exp(-(LK?8:14)*dt),ky=1-Math.exp(-(LK?8:pl.air&&!pl.flow&&!naut.on?(pl.vy>0?3.2:7):10)*dt);camTarget.x+=(tx-camTarget.x)*k;camTarget.z+=(tz-camTarget.z)*k;camTarget.y+=(ty-camTarget.y)*ky}   /* Sprünge und Stufen: Kamera hüpft nicht mit */
   {const fz=(pl.dash>0?5:0)+Math.max(0,pl.mv-1)*6+(naut.on?Math.min(8,Math.hypot(pl.vx,pl.vz)*.4):0);WX.update(dt);camFz+=(fz-camFz)*(1-Math.exp(-(fz>camFz?14:5)*dt));const fv=(camera.aspect<.8?70:58)+camFz-WX.fov+((inH||mwRoom())?11+Math.max(0,.7-camK)*14:0);if(Math.abs(camera.fov-fv)>.03){camera.fov=fv;camera.updateProjectionMatrix()}}
-  const MR=mode==='play'?mwRoom():null,cpt=lerp(Math.max(.04,(X.dun&&WLD&&WLD.hall?Math.max(camPitch,.74):MR?Math.max(.3,Math.min(camPitch,.36)):camPitch)+lkP),-.12+ibp*ibk,camBigK),cp=Math.cos(cpt),dist=lerp(camDist,Math.min(MR?4.4:camDist,camInR=IN?(inH?clamp(IN.r*.6,4.6,6.2):6.2):camInR),camInK)+lkD+(WLD&&WLD.mw&&WLD.mw.camAdd?WLD.mw.camAdd(pl.x,pl.z):0)+pl.mv*.5+(boss&&boss.awake&&!boss.dead?2.5:0)+(naut.on&&nAir()?9:0);   /* Luftschiff: Kamera weiter weg, sonst verdeckt der Ballon die Sicht */
+  const MR=mode==='play'?mwRoom():null,cpt=lerp(Math.max(.04,(X.dun&&WLD&&WLD.hall?Math.max(camPitch,.74):MR?Math.max(.3,Math.min(camPitch,.36)):camPitch)+lkP),-.12+ibp*ibk,camBigK)-.07*camCalm,cp=Math.cos(cpt),dist=lerp(camDist,Math.min(MR?4.4:camDist,camInR=IN?(inH?clamp(IN.r*.6,4.6,6.2):6.2):camInR),camInK)+lkD+(WLD&&WLD.mw&&WLD.mw.camAdd?WLD.mw.camAdd(pl.x,pl.z):0)+pl.mv*.5-.5*camCalm+(boss&&boss.awake&&!boss.dead?2.5:0)+(naut.on&&nAir()?9:0);   /* Luftschiff: Kamera weiter weg, sonst verdeckt der Ballon die Sicht */
   _cp.set(camTarget.x+Math.sin(camYaw)*cp*dist,camTarget.y+Math.sin(cpt)*dist,camTarget.z+Math.cos(camYaw)*cp*dist);
   let kFree=X.dun?.22:1;for(let k=1;k>=.22;k-=.13){const px=lerp(camTarget.x,_cp.x,k),pz=lerp(camTarget.z,_cp.z,k),py=lerp(camTarget.y,_cp.y,k);let hit=false;if(py<hgt(px,pz)+6.5){for(let i=0;i<COL.length;i++){const c=COL[i],dx=px-c.x,dz=pz-c.z,m=c.r+.7;if(dx*dx+dz*dz<m*m){hit=true;break}}if(!hit&&!inH)for(let i=0;i<CAMCOL.length;i++){const c=CAMCOL[i],dx=px-c.x,dz=pz-c.z,m=c.r+.7;if(dx*dx+dz*dz<m*m){hit=true;break}}}if(!hit&&X.dun)for(const q of CAMQ)if(WLD.blocked(px+q[0],pz+q[1])){hit=true;break}if(!hit){kFree=k;break}}
   camK+=(kFree-camK)*(kFree<camK?1-Math.exp(-18*dt):1-Math.exp(-2.5*dt));
@@ -1873,7 +1875,7 @@ function update(dt){KK.update(dt,camera.position);NAT.update(dt,camera.position)
     else{for(const e of E)updEnemy(e,dt);updateProjs(dt);if(!frozen)updCmp(dt);if(boss&&boss.dummy)boss=MP.hb||null}}
   else if(!frozen){for(const e of E){const dd=Math.abs(e.x-pl.x)+Math.abs(e.z-pl.z);if(dd<160||e.boss)updEnemyC(e,dt)}updateProjs(dt);updCmp(dt)}
   extUpdate(dt,frozen);if(CB.n){CB.t-=dt;if(CB.t<=0)comboEnd()}updateNpcs(dt);extFelli(dt,frozen);if(acN>0&&(acT-=dt)<=0){acN--;acT=5;autoCol()}animPlayer(dt);dlgTick(dt);updateCamera(dt);
-  moonL.position.set(pl.x+LDIR.x*100,pl.y+LDIR.y*100,pl.z+LDIR.z*100);moonL.target.position.set(pl.x,pl.y,pl.z);
+  moonL.position.set(pl.x+LDIR.x*100,pl.y+LDIR.y*100,pl.z+LDIR.z*100);moonL.target.position.set(pl.x,pl.y,pl.z);LI.on=mode==='play'&&!inH&&!X.sea&&!naut.on;LI.update(camera,pl,hgt,E);
   updateHud();extHud(dt);checkZone();drawMapT+=dt;if(drawMapT>(TOUCH?.1:.05)){drawMapT=0;drawMap()}
   autoT+=dt;if(autoT>25){autoT=0;if(!pl.dead)saveGame(true)}
 }
@@ -2044,7 +2046,7 @@ Object.assign(PORT,{Mara:['🔬','#7a4ac8'],Sela:['🧪','#d9a050'],Elio:['📖'
 const ATM0={top:[.015,.035,.17],mid:[.09,.17,.52],hor:[.36,.30,.68],aur:[.2,.9,.9],ms:[.35,.5,.95],gr:[.08,.1,.3],moon:0xdde8ff,mg:[0x7fa8ff,0xbfd6ff],fog:0x2a3a86,fd:.0037,hemi:[0x93a8f2,0x33506a,.98],lite:[0xcfdcff,1.5],stars:1,expo:1.1};
 function setAtmos(a){const u=skyMat.uniforms;u.uT.value.setRGB(...a.top);u.uM.value.setRGB(...a.mid);u.uH.value.setRGB(...a.hor);u.uA.value.setRGB(...a.aur);u.uS.value.setRGB(...a.ms);u.uG.value.setRGB(...a.gr);
   scene.fog.color.setHex(a.fog);scene.fog.density=a.fd;hemi.color.setHex(a.hemi[0]);hemi.groundColor.setHex(a.hemi[1]);hemi.intensity=a.hemi[2];moonL.color.setHex(a.lite[0]);moonL.intensity=a.lite[1];
-  if(MOONM)MOONM.material.color.setHex(a.moon);MOONGL.forEach((g,i)=>g.material.color.setHex(a.mg[i]));if(STARS)STARS.material.opacity=a.stars;renderer.toneMappingExposure=a.expo;if(a.sun)LDIR.set(...a.sun).normalize();else LDIR.copy(MOON_DIR);renderer.domElement.style.filter=a.bw?'grayscale(1) contrast(1.06) brightness(1.08) sepia(.08)':'';document.body.classList.toggle('bwfilm',!!a.bw);HD.apply(a,GFX==='niedrig'?0:1)}
+  if(MOONM)MOONM.material.color.setHex(a.moon);MOONGL.forEach((g,i)=>g.material.color.setHex(a.mg[i]));if(STARS)STARS.material.opacity=a.stars;renderer.toneMappingExposure=a.expo;if(a.sun)LDIR.set(...a.sun).normalize();else LDIR.copy(MOON_DIR);renderer.domElement.style.filter=a.bw?'grayscale(1) contrast(1.06) brightness(1.08) sepia(.08)':'';document.body.classList.toggle('bwfilm',!!a.bw);HD.apply(a,GFX==='niedrig'?0:1);LI.atmos(a)}
 function atmOf(C){const s=C.sky;return{top:s[0],mid:s[1],hor:s[2],aur:s[3],ms:s[4],gr:s[2].map(v=>v*.3),moon:C.moon,mg:[C.rift,C.moon],fog:C.fog[0],fd:C.fog[1],hemi:C.hemi,lite:C.lite,stars:C.stars,expo:C.expo}}
 /* ---- Gegner einfärben (Material-Kopien) ---- */
 function tintModel(m,hex,k){k=k??.5;const tc=new T.Color(hex),seen=new Map();if(m.tier){m.tier.tint(tc,k);return m}if(m.vkPal)for(const q of['top','top2','trim'])m.vkPal[q]=new T.Color(m.vkPal[q]).lerp(tc,Math.min(.6,k*1.6)).getHex();   // Baukasten-Figuren laden später: Farbe schon in der Palette
