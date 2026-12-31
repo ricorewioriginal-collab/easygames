@@ -30,6 +30,8 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <div id="radioBox"><img id="rbLogo" alt="" referrerpolicy="no-referrer"><div><b id="rbName"></b><span id="rbNow"></span><small class="rbAdv" id="rbAdv" hidden>🅴 Explicit-Hinweis: Rap-Texte enthalten oft derbe, vulgäre Sprache.</small><small class="src" id="rbSrc"></small></div></div>
 <div id="camBox"><video id="camv" playsinline muted></video><canvas id="camSk"></canvas></div>
 
+<script>/* Große Schrift am Handy (System-Einstellung) vergrößert auch vw-Größen: messen, damit der Schriftzug nie über den Rand läuft */
+(function () { var p = document.createElement('i'); p.className = 'tzp'; p.textContent = 'M'; document.body.appendChild(p); function m() { var z = p.offsetHeight / 100; if (z > .5) document.documentElement.style.setProperty('--tz', Math.max(1, z).toFixed(3)); } m(); addEventListener('resize', m); addEventListener('load', m); })();</script>
 <section class="scr on" id="sLoad"><div class="load"><h1 class="logo big">Groove<span>Arena</span></h1><div class="bar"><i id="loadBar"></i></div><p class="tip">Die Bühne wird aufgebaut</p></div></section>
 
 <section class="scr" id="sTitle">

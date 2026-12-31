@@ -8,9 +8,9 @@ async function open(opt) { const ctx = await b.newContext(Object.assign({ servic
 const drawn = p => p.evaluate(() => { const c = document.querySelector('.pvC'); if (!c) return 0; const d = c.getContext('2d').getImageData(0, 0, 360, 360).data, s = new Set(); for (let i = 0; i < d.length; i += 4004) s.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]); return s.size; });
 const shot = (p, n) => OUT ? p.screenshot({ path: OUT + '/ga-' + n + '.jpg', quality: 85 }) : 0;
 async function phone() {
-  const p = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await p.evaluate(() => { GAApp.toMenu(); GAApp.songsScreen('kult'); });
+  const p = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await p.evaluate(() => { GAApp.SET.dancer = 'zotik'; GAApp.toMenu(); GAApp.songsScreen('kult'); });
   ok(await p.locator('.pvB').count() === 35, 'Handy: Vorschau-Knopf auf jedem Kult-Tanz'); await p.tap('.pvB >> nth=0'); await p.waitForSelector('.cell.pvOn', { timeout: 15000 }); await p.waitForTimeout(2500);
-  ok(await drawn(p) > 15 && await p.evaluate(() => GAApp.cur === 'sSongs' && GAApp.PV.state.ch.dance === 'macarena'), 'Figur tanzt die Macarena auf dem Cover'); await shot(p, 'vorschau-handy');
+  ok(await p.evaluate(() => GAView.stage.crew[0].d.id !== 'zotik' && GAView.stage.crew.length === 1), 'Demo-Figur statt des eigenen Charakters'); ok(await drawn(p) > 15 && await p.evaluate(() => GAApp.cur === 'sSongs' && GAApp.PV.state.ch.dance === 'macarena'), 'Figur tanzt die Macarena auf dem Cover'); await shot(p, 'vorschau-handy');
   await p.tap('.pvB >> nth=1'); await p.waitForFunction(() => GAApp.PV.on && GAApp.PV.state.ch.dance === 'gangnam'); ok(await p.locator('.pvC').count() === 1, 'nur eine Vorschau gleichzeitig'); await p.tap('.pvB >> nth=1'); ok(await p.evaluate(() => !GAApp.PV.on && !document.querySelector('.pvC')), 'zweites Tippen beendet sie');
   await p.evaluate(() => GAApp.songsScreen('maker')); await p.tap('.cell:not(:has(.tag)) .pvB >> nth=0'); await p.waitForSelector('.cell.pvOn', { timeout: 20000 }); await p.waitForTimeout(1500); ok(await p.evaluate(() => { const s = GAApp.PV.state; return s.track.playing() && s.track.time() >= s.from; }), 'eigener Song spielt ab dem Refrain');
   await p.tap('.cell:has(.pvOn), .cell.pvOn .card'); await p.waitForSelector('#sPrep.on'); ok(await p.evaluate(() => !GAApp.PV.on && !!GAApp.S.track), 'Tippen auf den Song öffnet ihn und beendet die Vorschau');
@@ -23,4 +23,12 @@ async function tv() {
   const s = await p.evaluate(() => ({ bpm: GAApp.PV.state.ch.bpm, snd: !!GAApp.PV.state.time })); ok(Math.abs(s.bpm - 128) < 1.5 && s.snd, 'TV: Vorschau startet von selbst, Takt aus der Hörprobe: ' + JSON.stringify(s)); await p.waitForTimeout(1500); await shot(p, 'vorschau-tv');
   await p.keyboard.press('v'); ok(await p.evaluate(() => !GAApp.PV.on), 'V beendet die Vorschau'); await p.evaluate(() => { GAApp.SET.prev = false; }); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1500); ok(await p.evaluate(() => !GAApp.PV.on), 'Automatik abschaltbar');
 }
-const r = await Promise.allSettled([phone(), tv()]); r.forEach(x => { if (x.status === 'rejected') errs.push(String(x.reason).slice(0, 500)); }); await b.close(); console.log(errs.length ? 'FEHLER\n' + errs.join('\n') : 'alles ok'); process.exit(errs.length ? 1 : 0);
+// Große System-Schrift (Android vergrößert auch vw-Größen): der Schriftzug bleibt im Bild; Schärfe folgt dem Tempo, Ladepausen zählen nicht
+async function big() {
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' }); await stub(ctx);
+  await ctx.route(/groove-arena\/style\.css/, async r => r.fulfill({ contentType: 'text/css', body: (await (await r.fetch()).text()).replace(/font-size: ([^;}]*(?:px|vw|vh|vmin|\)))(?=[ ;}])/g, 'font-size: calc(($1) * 1.4)') }));
+  const p = await ctx.newPage(); await p.goto(BASE + 'groove-arena/index.html'); const w = sel => p.evaluate(s => { const h = document.querySelector(s), r = document.createRange(); r.selectNodeContents(h); return Math.round(r.getBoundingClientRect().right); }, sel);
+  ok(await w('#sLoad .logo') <= 408, 'große Schrift: Schriftzug beim Laden passt'); await p.waitForSelector('#sTitle.on', { timeout: 40000 }); ok(await w('#sTitle .logo') <= 408, 'große Schrift: Schriftzug im Titel passt'); await shot(p, 'grosse-schrift');
+  await p.waitForFunction(() => GAView.real, null, { timeout: 40000 }); const q = await p.evaluate(() => { const S = GAView.stage, R = S.renderer, run = (n, t) => { for (let i = 0; i < n; i++) S.pace(t); }, o = [R.getPixelRatio()]; run(300, .4); o.push(R.getPixelRatio()); run(900, .06); o.push(R.getPixelRatio()); return o; }); ok(q[1] === q[0] && q[2] >= 1, 'Schärfe: ' + q.join(' → '));
+}
+const r = await Promise.allSettled([phone(), tv()]); r.push(...await Promise.allSettled([big()])); r.forEach(x => { if (x.status === 'rejected') errs.push(String(x.reason).slice(0, 500)); }); await b.close(); console.log(errs.length ? 'FEHLER\n' + errs.join('\n') : 'alles ok'); process.exit(errs.length ? 1 : 0);

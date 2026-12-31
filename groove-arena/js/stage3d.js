@@ -14,7 +14,7 @@ import { buildDancers } from './dancer3d.js';
 
 export function create(canvas, opt) {
   const low = !!opt.low, mobile = low || matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 700, FLOOR = 0.42;
-  const r = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep });
+  const r = new THREE.WebGLRenderer({ canvas, antialias: !low, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep });
   const DPR = low ? 0.7 : Math.min(devicePixelRatio || 1, mobile ? 1.6 : 1.75); r.setPixelRatio(DPR);
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.95; r.shadowMap.enabled = !mobile; r.shadowMap.type = THREE.PCFSoftShadowMap;
   const s = new THREE.Scene(); s.background = new THREE.Color(0x05030c); s.fog = new THREE.FogExp2(0x0a0618, 0.03);
@@ -43,7 +43,7 @@ export function create(canvas, opt) {
   const SPOT = { 1: [[0, 0]], 2: [[-0.62, 0], [0.62, -0.05]], 3: [[0, 0.25], [-1.3, -0.75], [1.3, -0.75]], 4: [[0, 0.3], [-1.25, -0.6], [1.25, -0.6], [0, -1.7]] };
   const crew = []; let tok = 0, ghost = 1;
   async function setCrew(list) {   // list = Einträge aus GADancers; erst laden, dann austauschen (kein leeres Bild)
-    const my = ++tok; let ok = false; const spots = SPOT[Math.min(4, list.length)] || SPOT[1];
+    const my = ++tok; let ok = false; settle = Math.max(settle, 2); const spots = SPOT[Math.min(4, list.length)] || SPOT[1];
     for (let i = 0; i < Math.min(4, list.length); i++) { const key = list[i].id + JSON.stringify(list[i].look || '') + list[i].glow, old = crew[i]; if (old && old.key === key) { ok = true; old.reset(); [old.x, old.z] = spots[i]; continue; }
       let m; try { m = await dancers.make(list[i]); } catch (e) { console.warn('3D-Figur', e); continue; } if (my !== tok) { m.dispose(); return true; }
       m.key = key; m.floor = FLOOR + 0.004; [m.x, m.z] = spots[i]; if (crew[i]) { s.remove(crew[i].g); crew[i].dispose(); } crew[i] = m; s.add(m.g); ok = true; if (lastJ) m.pose(lastJ, lastP, 0.016, time, beatPh); }
@@ -67,7 +67,7 @@ export function create(canvas, opt) {
   if (!mobile) { comp = new EffectComposer(r, new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 })); comp.addPass(new RenderPass(s, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.36, 0.6, 0.92)); comp.addPass(new OutputPass());
     comp.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform sampler2D tDiffuse;varying vec2 u;void main(){vec2 d=u-.5;vec3 c=texture2D(tDiffuse,u).rgb;float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.12);c=mix(c,c*c*(3.-2.*c),.2);c*=1.-dot(d,d)*.6;gl_FragColor=vec4(c,1.);}' })); }
 
-  let time = 0, beatPh = 0, energy = 0.5, enT = 0.5, gold = 0, dim = 1, dimT = 1, lastJ = null, lastP = null, slow = 0, q = low ? 0 : 2; const hsl = {}; if (low) arena.low();
+  let time = 0, beatPh = 0, energy = 0.5, enT = 0.5, gold = 0, dim = 1, dimT = 1, lastJ = null, lastP = null, settle = 5, sumT = 0, sumN = 0, fast = 0, rose = false, q = low ? 0 : 2; const PXR = [low ? 0.7 : Math.min(DPR, mobile ? 1.1 : 0.85), Math.min(DPR, mobile ? 1.35 : 1.1), DPR]; const hsl = {}; if (low) arena.low();
   return {
     WORLDS, setWorld, setCrew, resize, boom, get crew() { return crew; }, get world() { return world; }, get ready() { return !!crew[0]; }, THREE, scene: s, cam, renderer: r,
     setGlow(a, b) { new THREE.Color(a).getHSL(hsl); hueT = hsl.h; rimL.color.set(a); rimR.color.set(b || a); if (b) rimR.color.lerp(new THREE.Color(0xffffff), 0.15); },
@@ -75,9 +75,14 @@ export function create(canvas, opt) {
     beat(p) { beatPh = p; }, energy(v) { enT = v; }, text(x) { arena.text(x); }, dim(v) { dimT = v; }, zoom(v) { zoomT = v; }, shoot(a) { fix = a; }, snap() { snap = true; }, sway(v) { sway = v; }, reset() { crew.forEach(c => c && c.reset()); },
     gold() { gold = 1; boom(mobile ? 60 : 130, 0, FLOOR + 1.3, 0.2, 5, ['#ffd23a', '#fff2b0', '#ff9a1a']); },
     party(n) { for (const x of [-2.6, 0, 2.6]) boom((n || 180) / 3 | 0, x, 4.2, -0.5, 5.5, ['#ffd23a', '#ff3aa8', '#3ad8ff', '#3ae07a', '#ffffff']); },
-    quality(l) { q = l; if (l < 2) { if (comp) { comp.dispose(); comp = null; } arena.low(); r.shadowMap.enabled = false; r.setPixelRatio(l === 1 ? Math.min(1, DPR) : 0.7); r.setSize(W, H, false); } return q; },
+    quality(l) { q = l; if (l < 2) { if (comp) { comp.dispose(); comp = null; } arena.low(); r.shadowMap.enabled = false; } r.setPixelRatio(PXR[q]); r.setSize(W, H, false); return q; },
+    // Schärfe nach dem echten Tempo des Geräts: Mittel über 3 Sekunden, Ladepausen und einzelne Hänger zählen nicht. Läuft es wieder flüssig, wird das Bild einmal schärfer
+    pace(raw) {
+      if (settle > 0) { settle -= Math.min(raw, 0.1); return; } if (raw > 0.25) return; sumT += raw; sumN++; if (sumT < 3) return;
+      const m = sumT / sumN; sumT = sumN = 0; if (m > 0.04 && q > 0) { fast = 0; settle = 1; this.quality(q - 1); } else if (m < 0.019 && q < 2 && !rose) { if (++fast > 5) { fast = 0; rose = true; settle = 1; this.quality(q + 1); } } else fast = 0;
+    },
     render(dt, raw) {
-      time += dt; const t = time; if (raw > 0.045 && !low) { slow += raw; if (slow > 3 && q > 0) { slow = 0; this.quality(q - 1); } } else slow = Math.max(0, slow - dt * 0.5);   // langsames Gerät: Qualität von selbst senken
+      time += dt; const t = time; if (!low) this.pace(raw);
       energy += (enT - energy) * Math.min(1, dt * 2); gold = Math.max(0, gold - dt * 0.9); dim += (dimT - dim) * Math.min(1, dt * 4); zoom += (zoomT - zoom) * Math.min(1, dt * 1.6); let dh = hueT - hue; dh -= Math.round(dh); hue += dh * Math.min(1, dt * 2.5); U.led.value = led;
       const bt = Math.pow(1 - beatPh, 2); arena.update(t, energy, bt, hue * 360, dim); if (worlds[world] && worlds[world].tick) worlds[world].tick(t);
       crew.forEach(c => { if (c) c.u.nG.value = gold; }); front.intensity = 0.55 * (0.35 + 0.65 * dim) + gold * 0.5; rimL.intensity = (1.3 + bt * 0.7 * energy) * dim; rimR.intensity = (1.1 + bt * 0.6 * energy) * dim;

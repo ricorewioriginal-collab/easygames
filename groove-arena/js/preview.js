@@ -1,7 +1,7 @@
 /* Groove Arena – Vorschau in der Songauswahl: kurze Hörprobe und dazu tanzt die Figur auf dem Cover die Moves zum Song.
  * Kein Extra-Video: Das Bild kommt live von der 3D-Bühne (view.js) und wird je Bild auf das Cover kopiert.
  * Ton: eigene Songs ab dem Refrain, bekannte Songs mit der 30-Sekunden-Hörprobe von Apple iTunes; der Takt wird aus der Hörprobe gelesen.
- * create({ C, V, M, TR, danceId, resolve, dancer, onStop, toast }) → { toggle(cell, song), stop(), pose(t), draw(), on } */
+ * create({ C, V, M, TR, danceId, resolve, demo, onStop, toast }) → { toggle(cell, song), stop(), pose(t), draw(), on } */
 (function () {
   'use strict';
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=', LEN = 30;
@@ -13,7 +13,7 @@
     function stop() { const p = P; if (!p) return; P = null; clearTimeout(p.end); if (p.track) p.track.destroy(); if (el) { el.onplaying = el.onended = el.onerror = null; el.pause(); } ui(p, ''); p.cv.remove(); o.onStop(); }
     async function start(cell, s) {
       stop(); const p = P = { cell, s, t0: performance.now(), time: null, ch: null, cv: document.createElement('canvas') }, live = () => P === p;
-      p.cv.width = p.cv.height = 360; p.cv.className = 'pvC'; cell.querySelector('.pvL').prepend(p.cv); ui(p, 'pvLoad'); V.setCrew([o.dancer(s.style || 'pop')], s.style || 'pop', s.world || ''); V.snap();
+      p.cv.width = p.cv.height = 360; p.cv.className = 'pvC'; cell.querySelector('.pvL').prepend(p.cv); ui(p, 'pvLoad'); const demo = o.demo(s); V.setCrew([demo.who], s.style || 'pop', demo.world); V.snap();
       const begin = () => { if (!live()) return; ui(p, 'pvOn'); clearTimeout(p.end); p.end = setTimeout(() => { if (live()) stop(); }, LEN * 1000); };
       if (s.kit) { const from = (s.hook || s.sections[2]).t0; p.ch = C.choreograph({ id: 'own:' + s.id, dur: s.dur, bpm: s.exact || s.bpm, beat0: s.beat0, style: s.style, sections: s.sections, mode: 'song', dance: s.dance || '' }); p.from = from;
         let once = false; p.track = TR.player(s, (ev, pl) => { if (!live()) return; if (ev === 'ready' && !once) { once = true; pl.vol(70); pl.seek(from); pl.play(); p.time = () => pl.time(); begin(); } if (ev === 'error') { o.toast('📶 Der Song konnte nicht geladen werden.'); stop(); } }); return; }

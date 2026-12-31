@@ -95,7 +95,10 @@
   function msg(t) { $('sMsg').textContent = t; $('sMsg').hidden = !t; }
   const dots = n => `<span class="lv" aria-label="Schwierigkeit ${n} von 3">${'<i></i>'.repeat(n)}${'<i class="o"></i>'.repeat(3 - n)}</span>`;
   // Vorschau: ▶ auf dem Cover (Handy, Maus), V oder X am Controller; mit Fernbedienung, Tasten und Controller startet sie von selbst, wenn man kurz auf einem Song bleibt
-  let pvT = 0; const PV = GAPreview.create({ C, V, M, TR, toast, key: s => songKey(s), dancer: st => dancerOf(st), danceId: s => s.kult ? s.kult.id : (DN.find(s.title, s.artist) || {}).id || '', onStop: () => { shownDancer = ''; if (cur === 'sSongs') showDancer('pop'); },
+  // Demo-Tänzer der Vorschau: Figur und Welt wie auf dem Cover (tools/make-groove-covers.cjs), nie der eigene gewählte Charakter
+  function demoOf(s) { const st = s.style || 'pop', by = DZ.BY_STYLE[st] || 'mila', i = s.kult ? DN.LIST.indexOf(s.kult) : -1, me = dancerOf(st).id, own = SET.dancer && SET.dancer !== 'auto', l = [by, 'mila', 'rico', 'toni', 'luz', 'nova', 'bruno', 'frieda', 'ole'];
+    let id = i >= 0 ? l[i % 9] : { mitternacht: 'nova', polarfeuer: 'frieda', konfetti: 'bruno' }[s.id] || by; if (own && id === me) id = l.find(x => x !== me); return { who: DZ.byId(id), world: i >= 0 ? ['arena', 'disco', 'city', 'space', 'beach', 'aurora'][i % 6] : s.world || '' }; }
+  let pvT = 0; const PV = GAPreview.create({ C, V, M, TR, toast, key: s => songKey(s), demo: demoOf, danceId: s => s.kult ? s.kult.id : (DN.find(s.title, s.artist) || {}).id || '', onStop: () => { shownDancer = ''; if (cur === 'sSongs') showDancer('pop'); },
     resolve: async s => { const h = s.kult ? await kultSong(s.kult) : null; return h && h.preview; } });
   function songPreview(cell) { clearTimeout(pvT); const s = cell && results[+cell.querySelector('.card').dataset.i]; if (!s || s.isVideo) return; if (s.explicit && !SET.ok18) return askAge(() => PV.start(cell, s)); PV.toggle(cell, s); }
   function autoPreview(cell) { clearTimeout(pvT); if (PV.on && PV.cell !== cell) PV.stop(); if (!SET.prev || !(remoteUse || document.body.classList.contains('kbd'))) return; pvT = setTimeout(() => { const s = results[+cell.querySelector('.card').dataset.i]; if (cur === 'sSongs' && !overlays().length && cell.isConnected && !PV.on && s && !(s.explicit && !SET.ok18)) songPreview(cell); }, 900); }
