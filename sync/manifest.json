@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "bac499a19900",
- "generated": "2026-12-31T12:26:55+00:00",
+ "version": "8fd9f284eb86",
+ "generated": "2026-12-31T12:27:34+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -14994,8 +14994,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 121704,
-   "h": "d9211d699458926deec01deed2569dfec76c8e74ba8321866096fdc69973de18"
+   "s": 121768,
+   "h": "b53f7538e250a4ca4e80e51a5bb145145376f63cfbdd9493f3a76f6bfa9f5bea"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -42940,7 +42940,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244225,
-   "h": "3c3cbaff03f044ec57b1ce7c46dffd2ffb81e991b637d2a76f8ba266e1c2158b"
+   "h": "2970a6e40b6fd4a16461366b431bcf547224a5a89188eb40d5d810b3d11f0753"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
