@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "d0db0044f8ec",
- "generated": "2026-12-31T15:11:37Z",
- "commit": "787aae82af93b5e7b154c0422ce1fbb381d507f6",
+ "version": "eec74a99cc87",
+ "generated": "2026-12-31T15:13:24Z",
+ "commit": "eff2654ec6f43ecb5e6c05dc7b6fd1b62f662363",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -27119,13 +27119,13 @@
   },
   {
    "p": "mimori/js/apps.js",
-   "s": 49149,
-   "h": "4364744b0afbbf9a6b8e433e8f510714bab0f9c180d0131e9b0a012b16ed9418"
+   "s": 51731,
+   "h": "6153b36d5a37f7b3f47ca40d1e824d2b1f16f8edc9659615c2fe367c580bcfa7"
   },
   {
    "p": "mimori/js/audio.js",
-   "s": 8160,
-   "h": "b30196259e61dad4b6322ad3dc8141a6945e5d87c517f38381e7b03506269060"
+   "s": 8862,
+   "h": "bef18524f286118e02b4aead63b81478a7548463a0e56ec48b5068a0e5ebe9a2"
   },
   {
    "p": "mimori/js/engine.js",
@@ -44305,7 +44305,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244749,
-   "h": "a33a7cb183f0fc91971bde98682b95b4e1b765be75e5d5eb76abef0a687dfaea"
+   "h": "00517330e32c2a5c34c167a9ed6817a5aea314f1cf1c81941a04195c9178d74f"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
