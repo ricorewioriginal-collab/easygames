@@ -1,12 +1,12 @@
 // Plapperpfoten – Oberflächen-Bausteine: Bilder der 3D-Dinge, Meldungen, Tafel, Tastatur/Controller-Fokus.
-import { props } from './props.js';
+import { props, out } from './props.js';
 export const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 // ---------- kleine 3D-Bilder: werden nach und nach gezeichnet, damit nichts ruckelt ----------
 const icons = {}, want = []; let eng = null; export const setEngine = e => { eng = e; };
 export const ico = n => `<canvas width="112" height="112" data-ico="${n}"></canvas>`;
 export function fillIcons(root = document) { root.querySelectorAll('canvas[data-ico]:not([data-ok])').forEach(c => { c.dataset.ok = 1; const n = c.dataset.ico; if (icons[n]) c.getContext('2d').drawImage(icons[n], 0, 0); else want.push(c); }); }
-export function stepIcons(budget = 5) { if (!eng || !props.r) return; const t = performance.now(); while (want.length && performance.now() - t < budget) { const c = want.shift(); if (!c.isConnected && !c.dataset.keep) { delete c.dataset.ok; continue; } const n = c.dataset.ico; if (!props.has(n)) continue; const s = icons[n] = icons[n] || props.icon(eng, n, 112, FACE[n]?.[0], FACE[n]?.[1]); c.getContext('2d').drawImage(s, 0, 0); } }
+export function stepIcons(budget = 5) { if (!eng || !props.r) return; const t = performance.now(); while (want.length && performance.now() - t < budget) { const c = want.shift(); if (!c.isConnected && !c.dataset.keep) { delete c.dataset.ok; continue; } const n = c.dataset.ico; const src = props.has(n) ? props : out.has(n) ? out : null; if (!src) { if (/^z\d/.test(n)) { want.push(c); break; } continue; } const s = icons[n] = icons[n] || src.icon(eng, n, 112, FACE[n]?.[0], FACE[n]?.[1]); c.getContext('2d').drawImage(s, 0, 0); } }
 const FACE = { telefon: [.1, .4], d1: [0, .2], d21: [0, .2], a4: [.05, .35], a15: [.05, .35], a24: [.05, .5], a12: [0, Math.PI - .4], a31: [.1, Math.PI - .5], a29: [.05, Math.PI - .4], f_pizza: [.9, 0], f_ei: [.8, 0], d3: [.9, 0], plappi: [.1, .2], huerde: [.2, .3] };
 // ---------- Meldungen ----------
 export function toast(icon, text, sub = '', ms = 3300) { const t = h(`<div class="toast"><span class="e">${icon}</span><span>${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></div>`); const b = $('toasts'); b.append(t); while (b.children.length > 3) b.firstChild.remove(); setTimeout(() => t.remove(), ms); }
