@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0c0e">
+<title>IDEALLINIE</title>
+<meta name="description" content="Rennspiel mit Karriere, 28 Autos, 9 Strecken und offener Nachtstadt.">
+<link rel="preload" href="assets/fonts/breit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script src="../gamepad.js" data-pad="info menu=.screen dlg=off hud=off" data-pad-labels="rt=Gas; lt=Bremse / Rückwärts; ls=Lenken; dpad=Lenken; a=Nitro / Bestätigen; b=Handbremse; x=Musik weiter; y=Kamera; lb=Runterschalten; rb=Hochschalten; start=Pause; select=Zurück auf die Strecke; r3=Blick zurück" defer></script>
+<script src="../egstat.js" defer></script>
+<script src="../cloud/anmacha-cloud.js" data-game="ideallinie" data-prefix="ideallinie_" data-mount="#wolke" data-hint="Mit Google sicherst du Autos, Geld und Fortschritt und fährst auf jedem Gerät weiter." defer></script>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="huds"></div>
+<div id="touch" hidden></div>
+<div id="ui"></div>
+<div id="laden"><div class="l-in"><h1>IDEALLINIE</h1><svg viewBox="0 0 600 60" aria-hidden="true"><path id="lbahn" d="M4 46 C90 46 110 12 190 14 S300 50 380 40 S500 6 596 12"/></svg><p id="ltext">Motor wird warm …</p></div></div>
+<div id="wolke" hidden></div>
+<div id="toast" aria-live="polite"></div>
+<noscript>Dieses Spiel braucht JavaScript.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>
