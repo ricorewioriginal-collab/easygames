@@ -162,4 +162,56 @@ t.rohr([(-.5, 0, 1.56), (-.5, 0, 1.4)], .012, 'seil', 4); t.rohr([(.5, 0, 1.56),
 t.kugel(-1.9, 0, 2.62, .12, .12, .12, 'glas', 8, 6)
 for sx in (-1, 1): t.kristall(sx * 1.9, .0, 2.5, .05, .0001, 'eisen', 3)
 t.fertig(.7, 2.6)
+
+# ---------- Wachstube und Mühle (Türme der Märchenwelten): Gong, Waffenständer, Kohlebecken, Feldbett, Mühlstein, Mehlsack ----------
+t = Teil('gong')
+for sy in (-1, 1):
+    t.dreh([(.14, 0), (.12, .1), (.09, .3), (.09, 2.2), (.12, 2.28), (.001, 2.38)], 'holz', 8, Matrix.Translation((0, sy * .95, 0)))
+    t.kasten(0, sy * .95, 0, .5, .24, .1, 'holz', .02); t.kasten(0, sy * .95, .0, .24, .5, .1, 'holz', .02)
+t.kasten(0, 0, 2.1, .16, 2.2, .16, 'holz', .03)
+R = Matrix.Rotation(pi / 2, 4, 'Y')
+t.dreh([(.001, 0), (.56, 0), (.6, .04), (.6, .09), (.56, .12), (.5, .12), (.001, .12)], 'kupfer', 20, Matrix.Translation((0, 0, 1.2)) @ R)
+t.dreh([(.001, 0), (.2, .0), (.2, .03), (.001, .06)], 'eisen', 14, Matrix.Translation((.1, 0, 1.2)) @ R)
+t.rohr([(0, -.5, 2.1), (0, -.38, 1.7)], .012, 'seil', 4); t.rohr([(0, .5, 2.1), (0, .38, 1.7)], .012, 'seil', 4)
+t.rohr([(.5, .75, .3), (.18, .75, 1.0)], .025, 'holz', 6); t.kugel(.15, .75, 1.04, .09, .09, .09, 'leder', 8, 6)
+t.fertig(.7, 2.4)
+
+t = Teil('waffen')
+t.kasten(-.1, 0, .0, .1, 2.0, .12, 'holz', .02); t.kasten(-.1, 0, 1.6, .12, 2.0, .1, 'holz', .02); t.kasten(0, 0, .3, .2, 2.0, .08, 'holz', .02)
+for sy in (-1, 1): t.kasten(-.05, sy * .95, 0, .14, .1, 1.9, 'holz', .02)
+for i, yy in enumerate((-.7, -.45, -.2)):
+    t.rohr([(.05, yy, .1), (.05, yy, 2.1)], .02, 'holz', 6); t.kristall(.05, yy, 2.1, .045, .26, 'eisen', 4)
+for i, yy in enumerate((.1, .35)):
+    t.kasten(.1, yy, .5, .03, .06, 1.2, 'eisen', .008); t.kasten(.1, yy, .5, .02, .26, .05, 'kupfer', .008); t.rohr([(.1, yy, .35), (.1, yy, .52)], .022, 'leder', 6)
+t.dreh([(.001, 0), (.3, 0), (.3, .04), (.26, .08), (.001, .12)], 'rot', 16, Matrix.Translation((.14, .75, 1.1)) @ R); t.dreh([(.3, .0), (.32, .0), (.32, .05), (.3, .05)], 'kupfer', 16, Matrix.Translation((.14, .75, 1.1)) @ R)
+t.fertig(.7, 2.0)
+
+t = Teil('becken')
+for i in range(3):
+    a = i * 2 * pi / 3; t.rohr([(cos(a) * .42, sin(a) * .42, 0), (cos(a) * .2, sin(a) * .2, .72)], .03, 'eisen', 6)
+t.dreh([(.001, .66), (.3, .68), (.5, .86), (.52, .96), (.46, .96), (.28, .76), (.001, .74)], 'eisen', 16)
+for i in range(7): a = i * 2.4; t.kugel(cos(a) * .22, sin(a) * .22, .88, .13, .12, .08, 'glut', 8, 5)
+t.dreh([(.001, .9), (.34, .9), (.001, .93)], 'glut', 12)
+t.fertig(.6, 1.0)
+
+t = Teil('bett')
+for sx in (-1, 1):
+    for sy in (-1, 1): t.kasten(sx * .86, sy * .36, 0, .08, .08, .32, 'holz', .015)
+for sy in (-1, 1): t.kasten(0, sy * .36, .26, 1.84, .07, .08, 'holz', .015)
+for sx in (-1, 1): t.kasten(sx * .86, 0, .26, .07, .8, .08, 'holz', .015)
+t.kasten(0, 0, .3, 1.76, .72, .05, 'seil', .01); t.kasten(0, 0, .35, 1.7, .68, .1, 'stoff2', .04); t.kasten(.28, 0, .42, 1.2, .72, .06, 'rot', .03)
+t.kugel(-.68, 0, .5, .24, .3, .1, 'stoff2', 10, 6)
+t.fertig(.7, .6)
+
+t = Teil('muehlstein')
+t.dreh([(.001, 0), (1.3, 0), (1.3, .5), (1.18, .52), (.001, .52)], 'stein', 24); t.dreh([(.001, .52), (1.1, .52), (1.1, .78), (.001, .8)], 'stein', 24)
+t.dreh([(.12, .8), (.12, 1.9)], 'holz', 8); t.dreh([(.3, 1.2), (.62, 1.9), (.55, 1.9), (.24, 1.2)], 'holz', 4, Matrix.Translation((0, 0, .0)))
+for i in range(6): a = i * pi / 3; t.kasten(cos(a) * 1.18, sin(a) * 1.18, .5, .1, .1, .02, 'eisen', .01)
+t.fertig(.7, 1.9)
+
+t = Teil('mehlsack')
+t.dreh([(.001, 0), (.3, 0), (.38, .22), (.4, .5), (.3, .8), (.14, .92), (.1, .98), (.16, 1.04), (.001, 1.04)], 'stoff2', 12)
+t.rohr([(.14, .0, .9), (.13, .0, .91)], .1, 'seil', 8)
+t.fertig(.7, 1.0)
+
 schreiben(ZIEL)
