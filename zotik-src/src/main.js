@@ -2130,7 +2130,8 @@ function autoCol(){if(mode!=='play'||X.dun||(WLD&&WLD.cave)||pl.z>300)return;AC_
     addCol(cx,cz,r,AC_B.max.y);n++});return n}
 function autoColNow(){acN=3;acT=2.5}
 const LIFEC={5:{dens:.8,bl:.3,st:.2,stone:0x7a9aa0,grass:[0x1a6a6a,0x40d0b0],flow:[0xff7aa0,0xffd070,0xb0f0ff]},3:{dens:.14,bl:.06,st:.25,stone:0x8a7a70},4:{dens:.5,bl:.12,st:.3,stone:0xc09a68,grass:[0x9a7a30,0xd8b060],flow:[0xff7a5a,0xffd060]},6:{dens:.38,bl:.08,st:.2,stone:0x9ab0c8,flow:[0xffffff,0xbfe0ff]},7:{dens:.45,bl:.1,st:.3,stone:0x5a4a48,grass:[0x6a3a20,0xa05a28],flow:[0xff8a3a,0xffd070]},8:{dens:.16,bl:.2,st:.2,stone:0x5a4a78,grass:[0x3a2a6a,0x7a5ac0],flow:[0xff9ae0,0xa0a0ff]},9:{dens:.4,bl:.25,st:.15,stone:0xb0a8d0,grass:[0x6a7ac0,0xb0a0e0],flow:[0xfff0c0,0xffb0d8]},10:{dens:.3,bl:.2,st:.2,stone:0x80a0a0,grass:[0x3a8a8a,0x80d0c0],flow:[0xfff0b0,0xc0f0ff]}};
-function mwLife(n){const w=MWX().W(n);if(!w||!w.atm||(w.life||[]).includes('fish'))return null;const a=w.atm,hx=(c,k)=>(Math.min(255,Math.round(c[0]*k*255))<<16)|(Math.min(255,Math.round(c[1]*k*255))<<8)|Math.min(255,Math.round(c[2]*k*255)),snow=(w.life||[]).includes('snow');
+function mwLife(n){const w=MWX().W(n);if(!w||!w.atm)return null;const a=w.atm,hx=(c,k)=>(Math.min(255,Math.round(c[0]*k*255))<<16)|(Math.min(255,Math.round(c[1]*k*255))<<8)|Math.min(255,Math.round(c[2]*k*255)),snow=(w.life||[]).includes('snow'),sea=(w.life||[]).includes('fish');
+  if(sea)return{grass:[hx(a.gr,1.5),hx(a.aur,1.7)],flow:[hx(a.aur,2.2),hx(a.hor,2),0xff8aa8,0xffd070],stone:hx(a.gr,1.8),dens:.8,bl:.32,st:.2};
   return{grass:[hx(a.gr,1.7),hx(a.gr,3.2)],flow:[hx(a.hor,1.1),hx(a.aur,1.8)],stone:hx(a.gr,2.2),dens:snow?.35:.7,bl:.18,st:.14}}
 function lifeOf(n){const C=CHP[n]||{},o=Object.assign({},LIFEC[n]||{});if(!o.grass&&C.grass)o.grass=C.grass;if(!o.flow&&C.flow)o.flow=C.flow;return o}
 function switchWorld(n){
