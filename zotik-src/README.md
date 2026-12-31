@@ -25,3 +25,4 @@ Qualität: die automatische Stufenregelung (`setQ`) schaltet bei niedriger Bildr
 - Gefährten-MP (`cMaxMp`, `cMp`, `cMpSet`, `cMpFull` in `main.js`): jeder Gefährte hat eigene MP (24 + 5 je Stufe + Ausrüstung `mp`), gespeichert in `S.cl[id].mp` (fehlt = voll). Rundenkampf: Zauber je Figur (`spellsFor` in `seabattle.js`), Äther-Befehl, +4 % je eigenem Zug; Echtzeit: Heiler-KI zahlt MP, Regeneration 1,2 %/s; Rast und Lagerfeuer füllen alle. Test `tools/test-zotik/kampf-mp.cjs`.
 
 Debug: `?debug` an die Adresse hängen, dann steht `__zotik` in der Konsole bereit.
+- Wucht & Kino (`src/wucht.js`): Treffer-Impuls (Blickfeld-Stoß), Strahlen-Blitz bei Schlusshieb/Krit/Perfekt, Kinoleisten + Zeitlupe beim Boss-Auftritt, Wandaufprall geschleuderter Gegner (`wbT` in `main.js`). Läuft auch am Handy (nur FOV + CSS). Test `tools/test-zotik/wucht.cjs`.
