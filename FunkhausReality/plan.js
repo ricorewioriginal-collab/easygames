@@ -1,11 +1,12 @@
 /* Funkhaus Reality – Grundriss (rein): Räume, Wände, Möbel, Plätze zum Benutzen, Kollision und Wegfindung. Maße in Metern.
-   x nach rechts, z nach vorn (Garten). Arena und Geheimraum liegen weit weg vom Haus. */
+   x nach rechts, z nach vorn (Garten). Arena, Geheimraum und Supermarkt liegen weit weg vom Haus. */
 export const ROOMS = {
   schlaf: { n: 'Schlafzimmer', b: [-16, -12, -7, -4] }, bad: { n: 'Bad', b: [-7, -12, -2.5, -4] }, sprech: { n: 'Sprechzimmer', b: [-2.5, -12, 2.5, -4] }, chef: { n: 'Chef-Suite', b: [2.5, -12, 9, -4] },
   bauschlaf: { n: 'Baustelle · Schlaflager', b: [9, -12, 18, -4], bau: 1 }, kueche: { n: 'Küche', b: [-16, -4, -7, 5] }, wohn: { n: 'Luxus-Loft', b: [-7, -4, 9, 5] }, bau: { n: 'Baustelle', b: [9, -4, 18, 5], bau: 1 },
-  garten: { n: 'Garten', b: [-16, 5, 9, 18] }, baugarten: { n: 'Hinterhof', b: [9, 5, 18, 18], bau: 1 }, geheim: { n: 'Geheimraum', b: [37, -11, 43, -5] }
+  garten: { n: 'Garten', b: [-16, 5, 9, 18] }, baugarten: { n: 'Hinterhof', b: [9, 5, 18, 18], bau: 1 }, geheim: { n: 'Geheimraum', b: [37, -11, 43, -5] }, markt: { n: 'Supermarkt', b: [36, 4, 46, 12] }
 };
 export const ARENA = { x: 0, z: 60, w: 18, d: 12 };
+/** Trennwand am Durchgang zwischen den Bereichen; im Garten steht sie vor dem Drahtzaun */
 export const GATE = { x: 9, z1: 0, z2: 2 };
 export const roomAt = (x, z) => { for (const k in ROOMS) { const b = ROOMS[k].b; if (x >= b[0] && x < b[2] && z >= b[1] && z < b[3]) return k; } return ''; };
 // Wände: [x1, z1, x2, z2, Art] – Art: '' Wand, 'g' Glas, 'h' Hecke/Zaun, 'd' Drahtzaun; Türen sind Lücken
@@ -13,7 +14,8 @@ const h = (z, xs, a = '') => { const o = []; for (let i = 0; i < xs.length; i +=
 export const WALLS = [
   ...h(-12, [-16, 18]), ...v(-16, [-12, 5]), ...v(18, [-12, 5]), ...h(18, [-16, 18], 'h'), ...v(-16, [5, 18], 'h'), ...v(18, [5, 18], 'h'),
   ...h(-4, [-16, -12.3, -10.7, -5.55, -3.95, -0.8, 0.8, 4.95, 6.55, 12.7, 14.3, 18]), ...v(-7, [-12, -4]), ...v(-2.5, [-12, -4]), ...v(2.5, [-12, -4]), ...v(9, [-12, 0, 2, 5]), ...v(9, [5, 18], 'd'),
-  ...h(5, [-16, -12.4, -10.6, -0.4, 2.4, 9], 'g'), ...h(5, [9, 12.7, 14.3, 18]), ...h(-11, [37, 43]), ...h(-5, [37, 43]), ...v(37, [-11, -5]), ...v(43, [-11, -5])
+  ...h(5, [-16, -12.4, -10.6, -0.4, 2.4, 9], 'g'), ...h(5, [9, 12.7, 14.3, 18]), ...h(-11, [37, 43]), ...h(-5, [37, 43]), ...v(37, [-11, -5]), ...v(43, [-11, -5]),
+  ...h(4, [36, 46]), ...h(12, [36, 46]), ...v(36, [4, 12]), ...v(46, [4, 12])
 ];
 // Möbel: [Art, x, z, Drehung°, Breite, Tiefe] – Breite/Tiefe = Stellfläche vor der Drehung
 export const FURN = [
@@ -27,7 +29,8 @@ export const FURN = [
   ['feuertonne', 13.4, 0.6, 0, 0.7, 0.7], ['bank', 13.4, -1.4, 0, 2.2, 0.45], ['bank', 11.2, 0.8, 90, 2.2, 0.45], ['bank', 15.6, 0.8, -90, 2.2, 0.45], ['gaskocher', 17.4, 2.8, -90, 1.6, 0.6], ['eimerdusche', 17.2, -3.1, 0, 1, 1], ['kisten', 9.8, 4.2, 20, 1.1, 0.9], ['geruest', 16.2, 4.5, 0, 2.6, 0.5],
   ['pool', -9.6, 12.6, 0, 8, 5], ['liege', -12.5, 8.4, 0, 0.8, 1.9], ['liege', -10.6, 8.4, 0, 0.8, 1.9], ['liege', -8.7, 8.4, 0, 0.8, 1.9], ['whirl', -1.4, 14.7, 0, 3.2, 3.2], ['feuer', 4.4, 9.8, 0, 1.2, 1.2], ['bank2', 4.4, 7.9, 0, 2.2, 0.5], ['bank2', 4.4, 11.8, 180, 2.2, 0.5], ['bank2', 6.6, 9.8, -90, 2.2, 0.5],
   ['hantel', 6.3, 15.6, 0, 1.4, 2], ['laufband', 3.8, 15.6, 0, 0.9, 1.9], ['palme', -15, 6.4, 0, 0.6, 0.6], ['palme', -15, 16.8, 0, 0.6, 0.6], ['palme', 1.2, 17, 0, 0.6, 0.6], ['palme', 8.1, 17, 0, 0.6, 0.6],
-  ['kiosk', 13.5, 16.6, 0, 3, 1.4], ['kisten', 10, 16.8, 10, 1.2, 1.2], ['reifen', 16.6, 9, 0, 1.2, 1.2], ['betonmischer', 10.4, 8.2, 30, 1.3, 1], ['holz', 16.9, 14, 90, 2.2, 0.8], ['monitorwand', 40, -10.7, 0, 4, 0.3], ['sessel', 40, -7.6, 180, 0.9, 0.9]
+  ['kiosk', 13.5, 16.6, 0, 3, 1.4], ['kisten', 10, 16.8, 10, 1.2, 1.2], ['reifen', 16.6, 9, 0, 1.2, 1.2], ['betonmischer', 10.4, 8.2, 30, 1.3, 1], ['holz', 16.9, 14, 90, 2.2, 0.8], ['monitorwand', 40, -10.7, 0, 4, 0.3], ['sessel', 40, -7.6, 180, 0.9, 0.9],
+  ['mregal', 38.2, 4.4, 0, 3, 0.5], ['mregal', 41.4, 4.4, 0, 3, 0.5], ['mregal', 36.4, 8, 90, 3.6, 0.5], ['mregal', 39.6, 7.95, 0, 2.6, 1], ['mregal', 43.9, 4.45, 0, 2.7, 0.8], ['mregal', 43.2, 8, 0, 1.8, 1.2], ['mregal', 43.4, 11, 0, 2.2, 0.7]
 ];
 const FLACH = { dj: 0, kamera: 1 };
 // Plätze: hier passiert etwas. pose = Bewegung, y = Höhe, dreh = Blickrichtung °
@@ -40,14 +43,16 @@ export const SPOTS = [
   S('king', 'bett', 5.2, -10.8, 0, 'lie', { y: 0.66, fx: 6.7, fz: -10, chef: 1 }), S('sessel', 'sofa', 8.15, -8.4, -90, 'sit', { fx: 7.2, fz: -8.4, chef: 1 }),
   ...[10.3, 12.1, 13.9, 15.7].map((x, i) => S('feld' + i, 'bett', x, -10.8, 0, 'lie', { y: 0.45, fx: x + 0.85, fz: -9.4, bau: 1 })), S('feld4', 'bett', 16.8, -6.5, 90, 'lie', { y: 0.45, fx: 15.6, fz: -5.7, bau: 1 }),
   S('dusche1', 'dusche', -6.2, -10.9, 0, 'idle', { fx: -6.2, fz: -9.5 }), S('dusche2', 'dusche', -4.4, -10.9, 0, 'idle', { fx: -4.4, fz: -9.5 }), S('spiegel1', 'spiegel', -3.7, -8, 90, 'idle'), S('spiegel2', 'spiegel', -3.7, -6.8, 90, 'talk'),
-  S('sprech', 'sprech', 0, -9.55, 0, 'sit', { fx: 0, fz: -8.4 }), S('telefon', 'telefon', 7.3, -2.6, 135, 'talk'),
+  S('sprech', 'sprech', 0, -8.9, 0, 'sit', { y: 0.05, fx: 0, fz: -8.4 }), S('telefon', 'telefon', 7.3, -2.6, 135, 'talk'),
   ...[[4.2, 0.4], [5.6, 0.2], [6.6, 1.4], [5.2, 2], [3.9, 2.6], [6.4, 3]].map((p, i) => S('tanz' + i, 'tanz', p[0], p[1], 180, i % 2 ? 'dance3' : 'dance1')),
   ...[-3.3, -1.4, 0.5].map((o, i) => S('pool' + i, 'pool', -9.6 + o, 11.6 + (i % 2) * 1.6, i * 120, 'idle', { y: -1.05, fx: -9.6 + o, fz: 9.72 })), ...[-12.5, -10.6, -8.7].map((x, i) => S('liege' + i, 'liege', x, 8.4, 0, 'lie', { y: 0.42, fx: x + 0.95, fz: 8.4 })),
   ...[0, 90, 180, 270].map((a, i) => S('whirl' + i, 'whirl', -1.4 + Math.sin(a * Math.PI / 180) * -0.95, 14.7 + Math.cos(a * Math.PI / 180) * -0.95, a, 'sit', { y: 0.12, fx: -1.4 + (i === 1 ? -2 : i === 3 ? 2 : 0), fz: 14.7 + (i === 0 ? -2 : i === 2 ? 2 : 0) })),
   ...[-0.55, 0.55].flatMap((o, i) => [S('feuerA' + i, 'feuer', 4.4 + o, 7.95, 0, 'sit', { fx: 4.4 + o, fz: 8.7 }), S('feuerB' + i, 'feuer', 4.4 + o, 11.75, 180, 'sit', { fx: 4.4 + o, fz: 11 }), S('feuerC' + i, 'feuer', 6.55, 9.8 + o, -90, 'sit', { fx: 5.8, fz: 9.8 + o })]),
   S('hantel', 'sport', 5.2, 15.4, 90, 'cheer'), S('laufband', 'sport', 3.8, 15.5, 180, 'run', { y: 0.2, fx: 3.8, fz: 14.1 }),
   S('bauherd', 'koch', 16.7, 2.8, 90, 'talk', { bau: 1 }), S('bauessen', 'essen', 16.7, 2.1, 90, 'drink', { bau: 1 }), S('eimer', 'dusche', 17.1, -2.95, 0, 'idle', { bau: 1, fx: 16.2, fz: -2.4 }), ...[-0.6, 0.6].flatMap((o, i) => [S('bankA' + i, 'feuer', 13.4 + o, -1.4, 0, 'sit', { fx: 13.4 + o, fz: -0.75, bau: 1 }), S('bankB' + i, 'feuer', 11.2, 0.8 + o, 90, 'sit', { fx: 11.9, fz: 0.8 + o, bau: 1 }), S('bankC' + i, 'feuer', 15.6, 0.8 + o, -90, 'sit', { fx: 14.9, fz: 0.8 + o, bau: 1 })]),
-  S('reifen', 'sport', 16.1, 10.3, 180, 'cheer', { bau: 1 }), S('kiosk', 'kiosk', 13.5, 15.4, 0, 'talk', { bau: 1 }), S('zaunL', 'zaun', 8.3, 12, 90, 'talk'), S('zaunB', 'zaun', 9.7, 12, -90, 'talk', { bau: 1 })
+  S('reifen', 'sport', 16.1, 10.3, 180, 'cheer', { bau: 1 }), S('kiosk', 'kiosk', 13.5, 15.4, 0, 'talk', { bau: 1 }), S('ruf', 'ruf', 9.55, 3.3, -90, 'telefon', { bau: 1 }), S('klappe', 'klappe', 8.45, 2.9, 90, 'talk'), S('zaunL', 'zaun', 8.3, 12, 90, 'talk'), S('zaunB', 'zaun', 9.7, 12, -90, 'talk', { bau: 1 }),
+  // Supermarkt: vor jedem Regal ein Platz, die Kasse beendet den Einkauf
+  ...[[37.4, 5.4, 180, 'brot'], [39, 5.4, 180, 'nudeln'], [40.7, 5.4, 180, 'snack'], [42, 5.4, 180, 'suess'], [43.9, 5.6, 180, 'kuehl'], [37.4, 8, -90, 'dosen'], [39, 8.9, 180, 'haushalt'], [40.3, 7, 0, 'kaffee'], [41.8, 8, 90, 'obst']].map(p => S('m_' + p[3], 'markt', p[0], p[1], p[2], 'aufheben', { markt: 1, ware: p[3] })), S('kasse', 'kasse', 42.6, 10.1, 0, 'talk', { markt: 1 })
 ];
 SPOTS.forEach(s => { if (s.fx == null) { s.fx = s.x; s.fz = s.z; } if (s.bau == null) s.bau = 0; });
 export const spot = id => SPOTS.find(s => s.id === id);
@@ -64,7 +69,7 @@ export function move(p, dx, dz, zaun) { const q = 0.26; const fest = blocked(p.x
 /** Kamera: freie Länge des Strahls bis zur nächsten Wand (0…1) */
 export function ray(x0, z0, x1, z1, zaun) { let t = 1; const dx = x1 - x0, dz = z1 - z0; for (const r of zaun ? [...R, GR] : R) { if (!r[4]) continue; let a = 0, b = 1; for (const [o, d, lo, hi] of [[x0, dx, r[0] - 0.12, r[2] + 0.12], [z0, dz, r[1] - 0.12, r[3] + 0.12]]) { if (Math.abs(d) < 1e-6) { if (o < lo || o > hi) { a = 2; break; } continue; } let u = (lo - o) / d, w = (hi - o) / d; if (u > w) [u, w] = [w, u]; a = Math.max(a, u); b = Math.min(b, w); } if (a <= b && a > 0 && a < t) t = a; } return t; }
 // ---------------------------------------------------------------- Wege (A* auf 0,4-m-Raster)
-const C = 0.4, X0 = -16.4, Z0 = -12.4, NX = 88, NZ = 78, grid = [new Uint8Array(NX * NZ), new Uint8Array(NX * NZ)];
+const C = 0.4, X0 = -16.4, Z0 = -12.4, NX = 158, NZ = 78, grid = [new Uint8Array(NX * NZ), new Uint8Array(NX * NZ)];
 for (let k = 0; k < 2; k++) for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) grid[k][j * NX + i] = blocked(X0 + i * C, Z0 + j * C, k, 0.27) ? 1 : 0;
 const cell = (x, z, g) => { let i = Math.round((x - X0) / C), j = Math.round((z - Z0) / C), best = -1, bd = 1e9; for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const p = i + a, q = j + b; if (p < 0 || q < 0 || p >= NX || q >= NZ || g[q * NX + p]) continue; const X = X0 + p * C, Z = Z0 + q * C, d = (X - x) ** 2 + (Z - z) ** 2; if (d < bd) { bd = d; best = q * NX + p; } } return best; };
 const G = new Float32Array(NX * NZ), P = new Int32Array(NX * NZ), F = new Float32Array(NX * NZ);
