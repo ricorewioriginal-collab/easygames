@@ -5,6 +5,7 @@
 // Zustand: S.mw[id] = { v: 2, m: Auftrag, st: 0 frei / 1 läuft, c: Zähler, got: {Teil: 1}, done: 1, seen: 1, no: 1 (Abstecher abgelehnt) }.
 import { arealMask, arealHeight, arealCutDepth, arealDress } from './mwareal.js';
 import { WORLDS } from './mwdata.js';
+import { BR } from './mwbruecke.js';
 import { makeLand } from './mwland.js';
 import { createMwFoes } from './mwfoes.js';
 import { LOOK } from './mwlook.js';
@@ -646,6 +647,7 @@ export function createMaerchen(C) {
       C.setCam({ p: [x + 5, y + 3.2, z + 8], l: [x, y + 2.4, z + 2.2], dlg: 1 });
       C.say([['Erzähler', 'Ein Lichtstrahl schießt aus Zotiks Klinge in das Schlüsselloch. Mit einem Klang wie von tausend Glocken schließt es sich.'], ['Zotik', 'Versiegelt. Das Herz dieser Welt ist sicher – kein Riss kommt hier mehr durch.']].concat(w.outro), () => {
         const S = C.S(), s2 = st(w.id); s2.done = 1; S.shards += 300; S.potions += 2; S.items.phoenix = (S.items.phoenix || 0) + 1; C.gainXp(250 + S.lvl * 20); C.sfx('level');
+        if (BR[w.id]) C.say(BR[w.id].back);
         const k = seals(); C.banner('Welt versiegelt', w.em + ' ' + w.name + ' · Siegel ' + k + '/' + WORLDS.length); C.toast('💎 +300 · 🧪 +2 · 🔥 Phönix-Trank');
         if (k >= WORLDS.length && !S.fl.mwAll) { S.fl.mwAll = 1; C.giveGear('w_maer'); C.say([['Erzähler', 'Alle sieben Märchenwelten sind versiegelt. Aus den Siegeln formt sich eine Klinge, in der jede Geschichte weiterklingt.'], ['Zotik', 'Die Erzählerklinge … Danke, ihr alle.']]); }
         mat.color.setHex(0x8a8a9a); mat.emissive.setHex(0x2a2a3a); refresh(); if (C.onSeal) C.onSeal(w); C.saveGame(true); });
@@ -653,8 +655,8 @@ export function createMaerchen(C) {
   }
 
   /* ---------- Reise ---------- */
-  function detourFor(from, to) { const w = WORLDS.find(q => q.link === from); if (!w || to !== from + 1 || C.MP().on || !unlocked(w)) return null; const s = st(w.id); return s.done || s.no ? null : w; }
-  function decline(w) { st(w.id).no = 1; }
+  function detourFor(from, to) { if (to !== from + 1 || C.MP().on) return null; return WORLDS.find(q => q.link === from && unlocked(q) && !st(q.id).done && !st(q.id).no) || null; }
+  function decline(w) { for (const q of WORLDS) if (q.link === w.link) st(q.id).no = 1; }
   function travelRows(curCh) {
     let h = `<h3>📖 Märchenwelten</h3><p style="color:var(--dim);font-size:13px">Abstecher mit der Nautilux – jede Welt liegt auf dem Weg zwischen zwei Kapiteln.</p>`;
     for (const w of WORLDS) { const s = st(w.id), ok = unlocked(w), lk = w.link === 1 ? 'Lunaris' : (C.CHP[w.link] || {}).name, nx = (C.CHP[w.link + 1] || {}).name;
@@ -662,5 +664,5 @@ export function createMaerchen(C) {
     return h;
   }
   const flyTheme = n => { const w = W(n); return w ? w.fly : null; };
-  return { build, leave, arrive, open, unlocked, seals, st, W, WORLDS, get cur() { return cur; }, objText, done, detourFor, decline, travelRows, flyTheme, CX, CZ, R, FOE };
+  return { build, leave, arrive, open, unlocked, seals, st, W, WORLDS, get cur() { return cur; }, objText, done, detourFor, decline, travelRows, BR, flyTheme, CX, CZ, R, FOE };
 }
