@@ -16,7 +16,7 @@ function geos() {
   const sail = (w, h) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 0, 0, w, 0, h, 0], 3)); g.computeVertexNormals(); return g; };
   GEO = {
     hull, dome, sail,
-    sph: new T.SphereGeometry(1, 14, 10), box: new T.BoxGeometry(1, 1, 1), cyl: new T.CylinderGeometry(1, 1, 1, 12), cone: new T.ConeGeometry(1, 1, 12),
+    sph: new T.SphereGeometry(1, 14, 10), box: new T.BoxGeometry(1, 1, 1), cyl: new T.CylinderGeometry(1, 1, 1, 12), cone: new T.ConeGeometry(1, 1, 12), beam: new T.ConeGeometry(1, 1, 36, 1, true),
     tor: new T.TorusGeometry(1, .07, 6, 24), oct: new T.OctahedronGeometry(1, 0), ring: new T.RingGeometry(.9, 1.3, 28), plane: new T.PlaneGeometry(1, 1),
   };
   return GEO;
@@ -71,7 +71,7 @@ export function createNautModel({ M, glow, KEEPX, scene }) {
     const peri = new T.Group(); peri.position.set(0, 1.9, -.2); peri.add(mesh(g.cyl, dark, 0, .9, 0, .07, 1.8, .07)); peri.add(mesh(g.box, brass, 0, 1.8, .16, .16, .16, .38)); peri.add(glow(0xaaf0ff, 1.0, 0, 1.8, .38, .9)); sub.add(peri);
     const tanks = []; for (const s of [-1, 1]) { const t = mesh(g.cyl, navy, s * 1.1, .55, .2, .34, 2.6, .34); t.rotation.x = Math.PI / 2; sub.add(t); tanks.push(t); const rg = mesh(g.tor, brass, s * 1.1, .55, .9, .36, .36, 1, false); rg.rotation.y = Math.PI / 2; sub.add(rg); }
     const planes = []; for (const s of [-1, 1]) { const p = new T.Group(); p.position.set(s * 1.0, .9, 1.7); p.add(mesh(g.box, copper, s * .4, 0, 0, .8, .06, .5)); sub.add(p); planes.push(p); }
-    const beam = mesh(g.cone, new T.MeshBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: .16, blending: T.AdditiveBlending, depthWrite: false }), 0, .95, 6.6, 2.6, 7.8, 2.6, false); beam.rotation.x = Math.PI / 2; beam.visible = false; sub.add(beam);
+    const beam = mesh(g.beam, new T.MeshBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: .16, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }), 0, .95, 6.6, 2.6, 7.8, 2.6, false); beam.rotation.x = Math.PI / 2; beam.visible = false; sub.add(beam);
     const ballast = glow(0x6affd8, 1.6, 0, .35, -1.4, .7); sub.add(ballast);
 
     // --- Form 2: Luftschiff (Ballonhülle, Takelage, Flügel) ---
@@ -106,12 +106,12 @@ export function createNautModel({ M, glow, KEEPX, scene }) {
   function animate(root, s, dt, time) {
     const nm = root.userData.nm; if (!nm) return; const k = nm.k, f = s.f;
     // Teile ausklappen/einfahren (weich)
-    const wantSail = f === 0 && s.onWater ? 1 : 0, wantPeri = f === 1 ? 1 : 0, wantEnv = f === 2 ? 1 : 0, wantRf = f === 3 ? 1 : 0;
-    k.sail = damp(k.sail, wantSail, 3.2, dt); k.peri = damp(k.peri, wantPeri, 3.5, dt); k.env = damp(k.env, wantEnv, 2.6, dt); k.rf = damp(k.rf, wantRf, 4, dt);
+    const wantSail = f === 0 && s.onWater ? 1 : 0, wantPeri = f === 1 ? 1 : 0, wantEnv = f === 2 ? 1 : 0, wantWing = f === 2 || f === 4 ? 1 : 0, wantRf = f === 3 ? 1 : 0;
+    k.sail = damp(k.sail, wantSail, 3.2, dt); k.peri = damp(k.peri, wantPeri, 3.5, dt); k.env = damp(k.env, wantEnv, 2.6, dt); k.wing = damp(k.wing, wantWing, 3, dt); k.rf = damp(k.rf, wantRf, 4, dt);
     k.dive = damp(k.dive, s.sub ? 1 : 0, 3, dt); k.foil = damp(k.foil, f === 0 && s.onWater && s.spd > 9 ? 1 : 0, 2.5, dt);
     nm.sails.visible = k.sail > .02; nm.sails.scale.set(1, Math.max(.001, k.sail), 1);
-    nm.sub.visible = f === 1 || k.peri > .02; nm.peri.scale.y = Math.max(.001, k.peri * (s.sub ? .55 : 1)); nm.beam.visible = f === 1 && k.dive > .05; nm.beam.material.opacity = .2 * k.dive;
-    nm.air.visible = f === 2 || k.env > .02; nm.env.scale.setScalar(Math.max(.001, k.env)); nm.rig.scale.y = Math.max(.001, k.env); nm.rig.visible = k.env > .05;
+    nm.sub.visible = f === 1 || k.peri > .02; nm.peri.scale.y = Math.max(.001, k.peri * (s.sub ? .55 : 1)); nm.beam.visible = f === 1 && k.dive > .05; nm.beam.material.opacity = .12 * k.dive;
+    nm.air.visible = k.wing > .02 || k.env > .02; nm.env.scale.setScalar(Math.max(.001, k.env)); nm.rig.scale.y = Math.max(.001, k.env); nm.rig.visible = k.env > .05;
     nm.rf.visible = f === 3 || k.rf > .02; nm.rf.scale.setScalar(Math.max(.001, k.rf));
     // Segel: Bauch im Wind, Großbaum folgt der Kurve, Wimpel flattert
     const w = Math.sin(time * 1.7) * .08 + Math.min(.4, s.spd * .03), turn = Math.max(-.7, Math.min(.7, s.turn * .35));
@@ -121,8 +121,8 @@ export function createNautModel({ M, glow, KEEPX, scene }) {
     nm.foil.scale.set(1, 1, 1); nm.foil.position.y = -.35 + k.foil * .35; nm.foil.visible = k.foil > .02 || f === 0;
     for (const p of nm.planes) p.rotation.x = damp(p.rotation.x, -Math.max(-.7, Math.min(.7, s.vy * .06)), 5, dt);
     const flap = Math.sin(time * 3) * .05 + Math.max(-.35, Math.min(.35, s.vy * .03));
-    nm.wings.forEach((wg, i) => { const sd = i ? 1 : -1; wg.rotation.z = (sd * -flap) - sd * (1 - k.env) * 1.45; wg.scale.x = Math.max(.001, k.env); });
-    for (const p of nm.tailP) p.rotation.z += dt * (6 + s.spd * .6);
+    nm.wings.forEach((wg, i) => { const sd = i ? 1 : -1; wg.rotation.z = (sd * -flap) - sd * (1 - k.wing) * 1.45; wg.scale.x = Math.max(.001, k.wing); });
+    for (const p of nm.tailP) { p.visible = k.env > .3; } for (const p of nm.tailP) p.rotation.z += dt * (6 + s.spd * .6);
     nm.env.rotation.z = Math.sin(time * 1.1) * .02; nm.env.position.y = 3.7 + Math.sin(time * 1.6) * .06;
     // Riss-Splitter, Kristall, Düsen, Ruder
     nm.shards.forEach((o, i) => { o.rotation.y += dt * (1.2 + i * .1); o.position.y = 1.2 + Math.sin(time * 2 + i) * .3; });
