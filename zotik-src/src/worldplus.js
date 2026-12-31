@@ -1,6 +1,7 @@
 /* Mehr Welt in jeder Kapitelwelt (2–10): Dinge zum Zerschlagen, Truhen-Jagd (12 je Welt), Sprungblüten mit Splitterringen,
    zwei Bewohner mit kleinem Auftrag und ein Fest nach dem Weltboss. Alles eigene Inhalte, je Welt eigenes Thema.
    Bedienung wie überall: hinlaufen, Aktion (Sprechen/Öffnen) oder Angriff (Zerschlagen). */
+import { GLTFLoader } from './glb.js';
 export const WP_TH = {
   2: { p: 'Leuchtpilz', c: 0xff7ac8, c2: 0xfff0f8, k: 'pilz', it: ['Nias Notizbuch', '📓'], it2: ['Moosflöte', '🪈'], fest: [0xff8ac8, 0xffe27a, 0x9ad0ff] },
   3: { p: 'Frachtkiste', c: 0x9a6a3a, c2: 0x5a3a20, k: 'kiste', it: ['Gildenring', '💍'], it2: ['Kanalkarte', '🗺️'], fest: [0xffb04a, 0xff5a5a, 0x5ab0ff] },
@@ -58,9 +59,47 @@ export function createWorldPlus(C) {
   /* Gegenstand für einen Auftrag: kleiner schwebender Leuchtpunkt mit Symbol-Farbe */
   function lostItem(col) { const g = new T.Group(); g.add(mk(G.oct, M(col, { e: col, ei: 1 }), 0, 1, 0, .22, .3, .22)); g.add(glow(col, 2.4, 0, 1, 0, .8)); return g }
 
+  /* ---- Wegführung (Elaris): Leuchtpilze säumen den Weg, eine Splitterspur zieht nach vorn, eine Leuchtsäule zeigt das nächste Ziel ---- */
+  const PFAD = { 2: { kappe: 0xff4a9a } };
+  let GEO = null; const loadGeo = () => GEO ? Promise.resolve(GEO) : new Promise(res => new GLTFLoader().load('models/elaris/pfad.glb', g => { GEO = {}; g.scene.traverse(o => { if (o.isMesh) { const ge = o.geometry.clone(); ge.rotateX(-Math.PI / 2); GEO[o.name] = ge } }); res(GEO) }, null, () => res(null)));
+  function pfad(w, n, path, h, st, th) {
+    if (!PFAD[n]) return; const R = rnd(4100 + n);
+    loadGeo().then(G2 => {
+      if (!G2 || W !== w) return; const grp = new T.Group(); scene.add(grp); w.pf = grp;
+      const place = [], dm = new T.Matrix4(), dq = new T.Quaternion(), dp = new T.Vector3(), ds = new T.Vector3(), up = new T.Vector3(0, 1, 0);
+      for (let z = -9, i = 0; z > -160; z -= 4.5 + R() * 3, i++) { const side = i % 2 ? 1 : -1, x = path(z) + side * (3.2 + R() * 1.7); if (C.pBlocked(x, z) || !C.colFree(x, z, .8)) continue; place.push([x, z, .85 + R() * .8, R() * 6.28]) }
+      const mk2 = (g, mat) => new T.InstancedMesh(g, mat, Math.max(1, place.length));
+      const kap = mk2(G2.pilz_kappe, new T.MeshStandardMaterial({ vertexColors: true, roughness: .55, emissive: new T.Color(PFAD[n].kappe), emissiveIntensity: .5 })), stl = mk2(G2.pilz_stiel, new T.MeshStandardMaterial({ vertexColors: true, roughness: .8 }));
+      place.forEach(([x, z, sc, ry], i) => { dq.setFromAxisAngle(up, ry); dp.set(x, h(x, z) - .03, z); ds.setScalar(sc); dm.compose(dp, dq, ds); kap.setMatrixAt(i, dm); stl.setMatrixAt(i, dm) });
+      kap.frustumCulled = stl.frustumCulled = false; grp.add(kap, stl);
+      /* Splitterspur: schwebende Kristalle in einer Schlangenlinie, wer sie einsammelt, läuft nach vorn */
+      const tr = []; st.tr = st.tr || {};
+      for (let z = -13, i = 0; z > -152; z -= 5 + R() * 1.6, i++) { const x = path(z) + Math.sin(z * .21) * 2.4; if (C.pBlocked(x, z) || st.tr[i]) continue; tr.push({ i, x, z, y: h(x, z) + 1.05, ph: R() * 6 }) }
+      const sp = new T.InstancedMesh(G2.splitter, new T.MeshStandardMaterial({ vertexColors: true, roughness: .15, metalness: .2, emissive: new T.Color(0x4ac8ff), emissiveIntensity: .9 }), Math.max(1, tr.length)); sp.frustumCulled = false; grp.add(sp); w.tr = { list: tr, mesh: sp, dm, dq, dp, ds, up };
+      /* Leuchtsäule zum nächsten Ziel */
+      const bm = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { col: { value: new T.Color(th.fest[0]) }, t: { value: 0 } },
+        vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'uniform vec3 col; uniform float t; varying vec2 vU; void main() { float a = (.45 + .55 * pow(vU.y, 1.1)) * (1.0 - smoothstep(.9, 1.0, vU.y)) * (.7 + .3 * sin(t * 2.0 + vU.y * 14.0)) * .95; vec3 cc = col * .55 + vec3(.55, .5, .45); gl_FragColor = vec4(cc * a, a); }' });
+      const bg = new T.CylinderGeometry(.3, .75, 60, 12, 1, true); bg.translate(0, 30, 0); const beam = new T.Mesh(bg, bm); beam.visible = false; beam.frustumCulled = false; beam.renderOrder = 3; grp.add(beam); w.beam = { m: beam, mat: bm, t: 0, tgt: null };
+    });
+  }
+  function pfadFrame(dt, pl, st, t) {
+    const w = W; if (!w || !w.tr) return; const { list, mesh, dm, dq, dp, ds, up } = w.tr, SR = S();
+    for (let k = 0; k < list.length; k++) { const c = list[k]; if (c.got) { ds.setScalar(0); dp.set(0, -999, 0); dm.compose(dp, dq, ds); mesh.setMatrixAt(k, dm); continue }
+      dq.setFromAxisAngle(up, t * 1.6 + c.ph); dp.set(c.x, c.y + Math.sin(t * 2 + c.ph) * .12, c.z); ds.setScalar(1.5); dm.compose(dp, dq, ds); mesh.setMatrixAt(k, dm);
+      if (Math.hypot(pl.x - c.x, pl.z - c.z) < 1.5 && Math.abs((pl.y || 0) + 1 - c.y) < 2.2) { c.got = 1; st.tr[c.i] = 1; const v = 4 + w.n; SR.shards += v; C.sfx('ui'); C.emit(c.x, c.y, c.z, 0x7ad8ff, 10, 3, .5, .2, 0, 0); C.toast('💎 +' + v + ' Splitterspur'); } }
+    mesh.instanceMatrix.needsUpdate = true;
+    const b = w.beam; if (!b) return; b.t -= dt; b.mat.uniforms.t.value = t;
+    if (b.t <= 0) { b.t = .5; let best = null, bd = 1e9; const cand = [];
+      for (const o of w.items) if (o.m.visible) cand.push([o.x, o.z, 0]);
+      if (!cand.length) for (const c of w.chests) if (!SR.chests[c.key]) cand.push([c.x, c.z, 1]);
+      for (const c of cand) { const d = Math.hypot(c[0] - pl.x, c[1] - pl.z); if (d < bd) { bd = d; best = c } }
+      b.tgt = best && bd > 5 && bd < 110 ? best : null; if (b.tgt && !st.hint) { st.hint = 1; C.toast('✨ Eine Leuchtsäule zeigt dir das nächste Ziel') } }
+    b.m.visible = !!b.tgt; if (b.tgt) b.m.position.set(b.tgt[0], C.hgt(b.tgt[0], b.tgt[1]), b.tgt[1]);
+  }
   function build(n, path, h) {
     W = null; const th = WP_TH[n]; if (!th) return; const s = S(); s.wp = s.wp || {}; const st = s.wp[n] = s.wp[n] || { q: [0, 0] };
-    const R = rnd(7700 + n * 131), w = W = { n, br: [], pads: [], rings: [], items: [], fest: null };
+    const R = rnd(7700 + n * 131), w = W = { n, br: [], pads: [], rings: [], items: [], fest: null, chests: [] };
     /* 1) Zerschlagbare Dinge: 6 im Ort, 10 am Weg */
     const spots = [];
     for (let i = 0; i < 6; i++) { const p = spot(R, path, h, -6, -30, [5, 14]); if (p) spots.push(p) }
@@ -70,7 +109,7 @@ export function createWorldPlus(C) {
     for (let i = 0; i < 9; i++) {
       const p = spot(R, path, h, -20, -160, [10, 26]); if (!p) continue;
       const rw = i % 3 === 0 ? { shards: 60 + n * 12, potions: 1 } : i % 3 === 1 ? { shards: 45 + n * 10 } : { shards: 35 + n * 8, potions: 2 };
-      C.addChest(n + 'x' + i, p[0], h(p[0], p[1]), p[1], rw);
+      C.addChest(n + 'x' + i, p[0], h(p[0], p[1]), p[1], rw); w.chests.push({ key: n + 'x' + i, x: p[0], z: p[1] });
     }
     /* 3) Sprungblüten mit Splitterringen in der Luft */
     for (let i = 0; i < 3; i++) {
@@ -87,6 +126,7 @@ export function createWorldPlus(C) {
     });
     /* 5) Weltrennen: Gastgeberin im Ort startet das Minispiel der Welt */
     { const rd = C.RIDES[n], p = spot(R, path, h, -4, -18, [4, 9]); if (rd && p) C.addNpc('wpr' + n, rd.who, p[0], p[1], C.folk(rd.who, { cloth: th.fest[0], cloth2: th.fest[1], hair: 0x3a2a1a, sc: .95, hat: 1 }), () => C.say([[rd.who, rd.em + ' ' + rd.n + '! ' + rd.txt + (S().ride && S().ride[n] ? ' Dein Rekord: ' + S().ride[n] + '.' : ' Der erste Lauf bringt einen Bonus.')]], null, [{ t: 'Rennen starten', fn: () => C.ride(n) }, { t: 'Später', fn: () => { } }]), R() * 6, () => !(S().ride && S().ride[n])) }
+    pfad(w, n, path, h, st, th);
     if (st.done) fest(n, path, h);
     C.anim((t, dt) => frame(dt, C.pl));
   }
@@ -122,6 +162,7 @@ export function createWorldPlus(C) {
     if (!W) return; const st = S().wp[W.n], t = C.time();
     for (const r of W.rings) { if (!r.m.visible) continue; r.m.rotation.y = t * 2; const d = Math.hypot(pl.x - r.x, pl.z - r.z); if (d < 1.4 && Math.abs((pl.y || 0) + 1 - r.y) < 1.3) { r.m.visible = false; st[r.key] = 1; S().shards += 20 + W.n * 3; C.sfx('ui'); C.emit(r.x, r.y, r.z, 0xffe07a, 10, 3, .5, .2, 0, 0); C.toast('💫 Splitterring · 💎 +' + (20 + W.n * 3)) } }
     for (const p of W.pads) { p.cd -= dt; if (p.cd > 0) continue; const d = Math.hypot(pl.x - p.x, pl.z - p.z); if (d < 1.2 && (pl.y || 0) <= p.y + .4) { p.cd = .8; C.bounce(17); C.sfx('portal'); C.emit(p.x, p.y + .3, p.z, WP_TH[W.n].fest[0], 16, 5, .6, .25, 4, 6) } }
+    pfadFrame(dt, pl, st, t);
     for (const o of W.items) { if (!o.m.visible) continue; o.m.rotation.y = t * 1.5; if (Math.hypot(pl.x - o.x, pl.z - o.z) < 1.6) { o.m.visible = false; st['g' + o.i] = 1; C.sfx('chest'); C.toast('✨ Gefunden: ' + o.it[1] + ' ' + o.it[0] + ' – zurück in den Ort!'); C.saveGame(true) } }
   }
   function bossDone(n, path, h) { const s = S(); if (!s.wp || !s.wp[n]) return; s.wp[n].done = 1; fest(n, path, h) }
