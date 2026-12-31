@@ -11,5 +11,13 @@ for (const diff of process.argv[3] ? [process.argv[3]] : ['leicht', 'normal', 's
   const places = S.cons.map(c => c.place).sort((x, y) => x - y); if (!fail && !(S.done && S.winner)) fail = 'kein Sieger'; if (!fail && places.some((p, i) => p !== i + 1)) fail = 'Plätze ' + places;
   fail ? (bad++, console.log('FEHLER', fail, diff, n, len, s, log.join(' '))) : ok++;
 }
+// Reihenfolge: jede Länge hat genau so viele Runden wie angekündigt, ohne Wiederholung
+const chk = (n, b) => { b ? ok++ : (bad++, console.log('FEHLER', n)); };
+for (const len in C.LEN) for (const fin of [undefined, ...C.FINALS]) for (let s = 1; s <= 200; s++) { const o = C.makeOrder(len, C.rng(s), fin); if (o.length !== C.LEN[len] || new Set(o).size !== o.length || !C.FINALS.includes(o[o.length - 1])) { chk(`Reihenfolge ${len} ${fin} ${s}: ${o}`, false); break; } }
+// Eingaben aus dem Netz: Unsinn wird verworfen, Gültiges bleibt
+const eq = (a, b) => JSON.stringify(C.cleanInput(a)) === JSON.stringify(b);
+chk('Eingabe Unsinn', eq({ mx: 'bad', mz: NaN, j: null, d: {}, pick: 'X', kp: 3 }, {}) && eq(null, {}) && eq('x', {}));
+chk('Eingabe Grenzen', eq({ mx: 9, mz: -9, kp: { prog: 'a', crack: Infinity } }, { mx: 1, mz: -1, kp: { prog: 0, crack: 0 } }));
+chk('Eingabe gültig', eq({ mx: .5, mz: -.25, j: 3, d: 2 }, { mx: .5, mz: -.25, j: 3, d: 2 }) && eq({ taps: 4, good: 2 }, { taps: 4, good: 2 }) && eq({ pick: 'L' }, { pick: 'L' }) && eq({ kp: { prog: 5, crack: .2 } }, { kp: { prog: 5, crack: .2 } }));
 for (const k in T) { const q = T[k]; console.log(k.padEnd(10), 'Ø', (q.t / q.n).toFixed(0) + 's', 'max', q.max.toFixed(0) + 's', 'Abweichung Ziel', (q.d / q.n).toFixed(1)); }
 console.log('ok', ok, 'fehler', bad); process.exit(bad ? 1 : 0);
