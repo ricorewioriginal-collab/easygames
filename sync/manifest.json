@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "afb2e74a2626",
- "generated": "2026-12-31T14:59:05+00:00",
- "commit": "5edd40ea4f6750febfa7f2f91bda27e2ba2b921e",
+ "version": "d0db0044f8ec",
+ "generated": "2026-12-31T15:11:37Z",
+ "commit": "787aae82af93b5e7b154c0422ce1fbb381d507f6",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -24849,13 +24849,13 @@
   },
   {
    "p": "groove-arena/index.html",
-   "s": 26851,
-   "h": "0ce0915071c4297328f9c60c7a830b0e7406505ad35831a837e14915ffc84f64"
+   "s": 27338,
+   "h": "ad8b115812427ff25de89f4169c1fe054572819cc1e9d7ba92702df27188d26e"
   },
   {
    "p": "groove-arena/js/app.js",
-   "s": 110545,
-   "h": "5c31fe80bb49c0ed5a93b06fce052fa588e8147f0312de250dd002f142db948e"
+   "s": 111217,
+   "h": "a7c0c3cc180945ff50afefb50e05f3b6b229fda381094c12126eb69454a480e7"
   },
   {
    "p": "groove-arena/js/arena3d.js",
@@ -24874,8 +24874,8 @@
   },
   {
    "p": "groove-arena/js/dancer3d.js",
-   "s": 16231,
-   "h": "c0a94bcb50bd257fc24e2962d312bb5bceb316dc79cfdead73b09e2980897794"
+   "s": 17273,
+   "h": "3f04a98c365a8df274db4c56e7fe18befff1006346a260d1d7f18fcb833a4bf7"
   },
   {
    "p": "groove-arena/js/dancers.js",
@@ -24899,8 +24899,8 @@
   },
   {
    "p": "groove-arena/js/preview.js",
-   "s": 4447,
-   "h": "3e8d0a221d32cf69796f702b284174a73585a3ff95d60428f1f71bb5cb9162b5"
+   "s": 4448,
+   "h": "a60fe08acfae3dc2f6b772cefdc308775239e15ff40c9b89f5e7d7ae98566912"
   },
   {
    "p": "groove-arena/js/remote.js",
@@ -24929,8 +24929,8 @@
   },
   {
    "p": "groove-arena/js/stage3d.js",
-   "s": 10314,
-   "h": "c58ffdeb06ebf3e57b9ea11ecaa2f3aef06ee90e5d4b241d8c192a866d10c2d2"
+   "s": 10881,
+   "h": "dac15b4f958469bc3eb0e7787fad9f88e789f8dc613b481b14b806fb999f1c77"
   },
   {
    "p": "groove-arena/js/tracks.js",
@@ -25004,8 +25004,8 @@
   },
   {
    "p": "groove-arena/style.css",
-   "s": 40102,
-   "h": "ceddb5e3ff4e6f53d265fc6668ed0f0d1adf4b751d6f0f795859d512f8c3cba0"
+   "s": 40347,
+   "h": "35f8c33745cfe775e361a7f34e9394415835805c4bf29dd644fa1bc674fc4257"
   },
   {
    "p": "groove-arena/sw.js",
@@ -44305,7 +44305,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244749,
-   "h": "e909d324064aacd7967cb01ed2b17ee987b5fe74a14ead4dcc308d7caa761690"
+   "h": "a33a7cb183f0fc91971bde98682b95b4e1b765be75e5d5eb76abef0a687dfaea"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
