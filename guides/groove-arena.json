@@ -11,7 +11,7 @@
     {
       "t": "Hauptmenü",
       "list": [
-        "💃 Tanzen: Unter „Groove Originale“ stehen zwölf eigene Songs, die sofort und ohne Internet laufen. Dazu Kategorien von Pop bis Schlager, die Songsuche und ein Feld, in das du auch einen YouTube-Link einfügen kannst.",
+        "💃 Tanzen: Los geht es mit den Kult-Tänzen. Daneben stehen RicoReWi Musik, Pride, alle Genres (Pop, Hip-Hop, Latin, K-Pop, Disco & 80er, Kids, Fitness, Line Dance, Party, Schlager), die Groove Originale und Tanz-Videos. In einem Genre lädt „Mehr Songs“ weitere Interpreten nach. In das Suchfeld kannst du jeden Song oder einen YouTube-Link eingeben.",
         "🎉 Party: kurze Runden mit wechselnden Regeln, allein oder mit Handys für alle.",
         "📺 TV & Handys (🌐 Online): Der große Bildschirm zeigt die Bühne, jedes Handy wird Tanz-Controller, Kamera oder Fernbedienung.",
         "💪 Workout: 5 bis 30 Minuten nonstop tanzen.",
@@ -24,6 +24,25 @@
       ]
     },
     {
+      "t": "Kult-Tänze",
+      "p": [
+        "35 bekannte Songs haben ihre typischen Moves: Reiter und Lasso bei Gangnam Style, die Buchstaben bei Y.M.C.A., Schnabel und Flügel beim Ententanz. Die Tänze sind für das Spiel aus den bekannten Gesten zusammengestellt, sie sind keine exakte Kopie der Original-Choreografien."
+      ],
+      "list": [
+        "Suchst du einen dieser Songs, erkennst du ihn am Zeichen 🕺 Kult-Tanz.",
+        "Auch im Radio kommen die bekannten Moves, wenn so ein Song läuft.",
+        "„🎬 Original-Tanz auf YouTube suchen“ in der Vorbereitung findet für jeden Song echte Tanz-Videos zum Nachtanzen."
+      ]
+    },
+    {
+      "t": "RicoReWi Musik und Pride",
+      "list": [
+        "Zehn ganze Songs von Love United, Giftkind, Straßenkind und XXXPLICIT, jeder mit einem eigenen Tanz.",
+        "Pride: Songs für Liebe, Stolz und Freiheit auf der Regenbogen-Bühne.",
+        "🅴 ab 18: Songs mit sexuellen oder derben Texten starten erst, wenn du dein Alter bestätigst. In Party und Workout kommen sie nicht vor."
+      ]
+    },
+    {
       "t": "Vorbereitung: Wie tanzt du?",
       "list": [
         "📷 Kamera: Stell das Gerät so auf, dass du von Kopf bis Knie zu sehen bist (2–3 Meter Abstand, gutes Licht). Die Körper-Erkennung läuft nur auf deinem Gerät, es wird kein Bild hochgeladen.",
@@ -33,7 +52,7 @@
         "Vortänzer und Tanzstil: Je Stil gibt es eigene Figuren (z. B. Mila für Pop, Kenzo für Hip-Hop, Zotik im Fuchs-Kostüm und Kiki für Kids). „⏭ Ab nächstem Song“ merkt sich deine Wahl.",
         "Spielregel: Jede Sonderregel aus der Party kannst du auch für einen einzelnen Song wählen, Turbo nur bei den Groove Originalen.",
         "Auf der Bühne: Solo, Duo, Trio oder ganze Crew.",
-        "Welt: ✨ Passend wählt die Bühne zum Song. Oder du nimmst Show-Arena, Skyline, Sonnenstrand, Weltraum, Disco oder Polarlicht.",
+        "Welt: ✨ Passend wählt die Bühne zum Song. Oder du nimmst Show-Arena, Skyline, Sonnenstrand, Weltraum, Disco, Polarlicht oder Regenbogen.",
         "Tanzen! startet den Song."
       ]
     },
@@ -79,7 +98,7 @@
       "list": [
         "Workout: 5, 10, 20 oder 30 Minuten. Es beginnt ruhig, wird in der Mitte kräftiger und klingt ruhig aus.",
         "Am Ende siehst du Zeit und geschätzte Kalorien. Stell dafür dein Gewicht ein. Die Zahl ist nur ein grober Richtwert.",
-        "Nonstop-Mix: alle Groove Originale oder deine letzten Songs ohne Pause hintereinander."
+        "Nonstop-Mix: Groove Originale, RicoReWi Musik, Pride oder deine letzten Songs ohne Pause hintereinander."
       ]
     },
     {
@@ -180,6 +199,13 @@
         "📻 Radio: Kein festes Ende – über Pause → Beenden siehst du dein Ergebnis. Für hohe Punktzahl lange durchtanzen.",
         "👀 Nur tanzen: ohne Wertung, ideal zum Aufwärmen oder für Kinder.",
         "🌐 Online: Wer zuerst den Takt sicher hat, sammelt die Combo. Klopf als Gastgeber den Takt sauber ein."
+      ]
+    },
+    {
+      "t": "Alle Kult-Tänze",
+      "p": [
+        "Macarena, Gangnam Style, The Ketchup Song, Call Me Maybe, Babydoll (Jamie Miller), Y.M.C.A., Saturday Night, Cotton Eye Joe, Cha Cha Slide, Cupid Shuffle, Thriller, Single Ladies, Waka Waka, Baby Shark, Das Fliegerlied, Der Ententanz, Veo Veo, Cowboy und Indianer, Jerusalema, APT., Never Gonna Give You Up, Uptown Funk, Stayin' Alive, Time Warp, Agadou, Moskau, Rasputin, Watch Me, Aramsamsam, Kopf Schulter Knie und Fuß, Blinding Lights, Walk Like an Egyptian, The Loco-Motion, Let's Twist Again und Achy Breaky Heart.",
+        "Der Refrain ist immer der bekannte Teil und wiederholt sich. Wer ihn einmal kann, holt dort die meisten Punkte."
       ]
     },
     {

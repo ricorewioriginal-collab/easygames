@@ -31,7 +31,7 @@
     rand = rand || Math.random; const sh = a => a.map(x => [rand(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]), ts = sh(tracks), rs = ['klassisch'].concat(sh(Object.keys(RULES).filter(k => k !== 'klassisch' && k !== 'gold'))); const o = [];
     for (let i = 0; i < n; i++) o.push({ track: ts[i % ts.length].id, rule: i === n - 1 && n > 1 ? 'gold' : rs[i % rs.length], clip: true }); return o;
   }
-  const clipOf = tr => { const c = tr.sections[2]; return [c.t0 - 8 * tr.spb, c.t1 + 8 * tr.spb]; };   // eine Phrase Anlauf, der ganze Refrain, eine Phrase danach
+  const clipOf = tr => { const c = tr.hook || tr.sections[2]; return [c.t0 - 8 * tr.spb, c.t1 + 8 * tr.spb]; };   // eine Phrase Anlauf, der ganze Refrain, eine Phrase danach
   // Workout: ruhig beginnen, in der Mitte steigern, am Ende ruhiger – insgesamt etwa min Minuten
   function workout(tracks, min, rand) {
     rand = rand || Math.random; const by = l => tracks.filter(t => t.level === l), o = []; let left = min * 60, last = ''; const total = left;

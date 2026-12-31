@@ -44,7 +44,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="sv"></div>
     <div class="mBody">
       <div class="mList" id="mList">
-        <button class="mi nav hero" data-go="songs" data-i="Such dir einen Song aus. Die Vortänzer zeigen eine eigene Choreografie über den ganzen Song, du machst nach."><img alt="" src="assets3d/ui/tile-songs.webp"><span><b>Tanzen</b><small>Zwölf eigene Songs und jeder Song von YouTube</small></span></button>
+        <button class="mi nav hero" data-go="songs" data-i="Pop, Hip-Hop, Latin, K-Pop, Disco, Kids, Schlager und mehr. Die Vortänzer zeigen eine eigene Choreografie über den ganzen Song, du machst nach."><img alt="" src="assets3d/ui/tile-songs.webp"><span><b>Tanzen</b><small>Kult-Tänze, alle Genres, jeder Song</small></span></button>
         <button class="mi nav" data-go="party" data-i="Kurze Runden mit Stopptanz, Licht aus, Achterbahn und mehr. Allein oder mit Handys für alle."><img alt="" src="assets3d/ui/tile-party.webp"><span><b>Party</b><small>Kurze Runden, verrückte Regeln</small></span></button>
         <button class="mi nav online" data-go="online" data-i="🌐 Online und im Wohnzimmer: Der Fernseher zeigt die Bühne, jedes Handy wird Tanz-Controller, Kamera oder Fernbedienung. Freunde tanzen per Code, Link oder QR-Code von überall mit."><img alt="" src="assets3d/ui/tile-online.webp"><span><b>TV &amp; Handys <em>🌐 Online</em></b><small>Handy als Controller</small></span></button>
         <button class="mi nav" data-go="fitness" data-i="Nonstop tanzen mit Aufwärmen und Ausklang, Zeit und geschätzten Kalorien."><img alt="" src="assets3d/ui/tile-fitness.webp"><span><b>Workout</b><small>5 bis 30 Minuten</small></span></button>
@@ -88,7 +88,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <div class="pHead"><img id="pCover" alt=""><div><h2 id="pTitle"></h2><p class="hint" id="pArtist"></p></div></div>
     <p class="hint" id="pInfo"></p>
     <div class="vids" id="pVids"></div>
+    <p class="hint dn" id="pDance" hidden></p>
     <p class="src" id="pSrc"></p>
+    <button class="btn small nav" id="pOrig" hidden>🎬 Original-Tanz auf YouTube suchen</button>
     <p class="lbl">Wie tanzt du?</p><div class="seg" id="pInput"></div>
     <div id="pCamBox" class="note"><p id="camMsg">📷 Kamera …</p><p class="hint small">Die Körper-Erkennung läuft nur auf diesem Gerät – es wird kein Bild hochgeladen.</p></div>
     <div id="pRemoteTip" class="note" hidden><p>🎮 <b>Wii-Remote</b> oder <b>Joy-Con</b> in die rechte Hand nehmen und die Arm-Bewegungen nachmachen. Verbinden: <b>DolphinBar</b> auf <b>Modus 4</b> stellen und an der Remote 1 + 2 drücken – oder den Controller per Bluetooth mit dem PC koppeln. Dann hier verbinden (Chrome, Edge oder easygames für Windows).</p><p><button class="btn small" id="remConnect" type="button">🔗 Controller verbinden</button></p><ul id="remList" class="remList"></ul></div>
@@ -153,6 +155,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <section class="scr" id="sHelp">
   <div class="panel wide"><h2>So wird getanzt</h2><div class="help">
     <p><b>Nachmachen wie vor einem Spiegel:</b> Hebt die Figur in der Mitte den Arm auf der rechten Bildseite, hebst du deinen rechten Arm. Ihre leuchtende Hand ist deine rechte Hand. Unten laufen die Bilder der nächsten Moves. Erreicht ein Bild den Rahmen, zählt die Pose. ✨ Gold-Moves bringen Extrapunkte.</p>
+    <p><b>🕺 Kult-Tänze:</b> 35 bekannte Songs mit ihren typischen Moves, von Macarena bis Gangnam Style. Suchst du so einen Song, siehst du das Zeichen 🕺. <b>❤️ RicoReWi Musik:</b> ganze Songs von Love United, Giftkind, Straßenkind und XXXPLICIT mit eigenen Tänzen.</p>
     <p><b>🎧 Groove Originale:</b> Zwölf eigene Songs des Spiels. Sie laufen sofort, ohne Internet und immer genau im Takt.</p>
     <p><b>Jeder andere Song:</b> Kategorie antippen, suchen oder einen YouTube-Link einfügen. Beim ersten Mal hört das Spiel über das Mikrofon auf den Takt und merkt ihn sich. Ohne Mikrofon klopfst du 8× mit (Leertaste oder 👆). Mit ◀ ▶ schiebst du die Choreo früher oder später.</p>
     <p><b>📷 Kamera:</b> Stell das Gerät so, dass du von Kopf bis Knie zu sehen bist (2 bis 3 Meter Abstand, gutes Licht). Die Körper-Erkennung läuft nur auf deinem Gerät. <b>📱 Handy in der Hand:</b> Halte es fest in der rechten Hand, bewertet wird die Bewegung deines Arms. <b>👀 Nur tanzen:</b> ganz ohne Punkte.</p>
@@ -195,6 +198,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
 <button class="tvCode nav" id="tvCode" hidden></button>
 <div class="ov" id="ovOnline" hidden><div class="panel"><h2>🌐 TV, Handys &amp; Online</h2><p class="hint">Dieses Gerät wird die Bühne, oder du tanzt auf einer anderen mit. Mitspieler können per Link oder Code von überall beitreten.</p><div class="col"><button class="btn pri nav" id="onHost">📺 Hier ist die Bühne (TV oder PC)</button><button class="btn nav" id="onJoin">📱 Mit Code mittanzen</button><button class="btn nav" id="onX">← Zurück</button></div></div></div>
+<div class="ov" id="ovAge" hidden><div class="panel"><h2>🅴 Song ab 18</h2><p class="hint">Dieser Song hat sexuelle oder derbe Texte. Bist du mindestens 18 Jahre alt?</p><div class="col"><button class="btn nav" id="agNo">Nein, zurück</button><button class="btn pri nav" id="agYes">Ja, ich bin 18</button></div></div></div>
 <div class="ov" id="ovPause" hidden><div class="panel"><h2>Pause</h2><div class="col"><button class="btn pri nav" id="paGo">▶ Weiter</button><button class="btn nav" id="paRe">🎤 Takt neu erkennen</button><button class="btn nav" id="paQuit">✕ Song beenden</button></div></div></div>
 <div class="ov" id="ovOpts" hidden><div class="panel"><h2>Einstellungen</h2><div class="opts">
   <p class="lbl">Schwierigkeit</p><div class="seg" id="oDiff"></div>
@@ -211,12 +215,15 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <script src="../cloud/fire-peer.js"></script>
 <script src="js/dancers.js"></script>
 <script src="js/core.js"></script>
+<script src="js/dances.js"></script>
 <script src="js/media.js"></script>
 <script src="js/sense.js"></script>
 <script src="js/remote.js"></script>
 <script src="js/view.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/tracks.js"></script>
+<script src="js/songs-data.js"></script>
+<script src="js/songs.js"></script>
 <script src="js/modes.js"></script>
 <script src="js/app.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="groove-arena" data-prefix="groove-arena-" defer></script>

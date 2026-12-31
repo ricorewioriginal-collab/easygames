@@ -2,7 +2,7 @@
 // Die Bühne mit Spiegelboden kommt aus arena3d.js (base) und bleibt in jeder Welt gleich.
 import * as THREE from '../vendor/three/three.module.min.js';
 
-export const WORLDS = { arena: 'Show-Arena', city: 'Skyline', beach: 'Sonnenstrand', space: 'Weltraum', disco: 'Disco', aurora: 'Polarlicht' };
+export const WORLDS = { arena: 'Show-Arena', city: 'Skyline', beach: 'Sonnenstrand', space: 'Weltraum', disco: 'Disco', aurora: 'Polarlicht', pride: 'Regenbogen' };
 const HU = src => src.replace(/HU\(([^)]*)\)/g, 'clamp(abs(mod((hue+$1)*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.)');
 const OUT = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 
@@ -88,6 +88,22 @@ export function buildWorld(name, { U, NOISE, mobile, FLOOR }) {
     const ice = new THREE.MeshPhysicalMaterial({ color: 0x8fdcff, roughness: 0.08, metalness: 0.1, clearcoat: 1, emissive: 0x0a5a80, emissiveIntensity: 0.55, flatShading: true, envMapIntensity: 1.6 }); for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const h = 0.8 + R() * 2.1, o = M(new THREE.CylinderGeometry(0.02, 0.2 + R() * 0.14, h, 6), ice, s * (4.6 + R() * 2.2), h / 2 - 0.05, -6.2 + i * 0.3); o.rotation.z = -s * (0.08 + R() * 0.3); }
     const sn = mobile ? 350 : 900, sg = new THREE.BufferGeometry(), sp = new Float32Array(sn * 3); for (let i = 0; i < sn; i++) { sp[i * 3] = (R() - 0.5) * 26; sp[i * 3 + 1] = R() * 9; sp[i * 3 + 2] = -14 + R() * 22; } sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
     const sm = new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, vertexShader: 'uniform float t;void main(){vec3 p=position;p.y=mod(p.y-t*(.45+fract(p.x*7.)*.4),9.);p.x+=sin(t*.7+p.z*3.)*.35;vec4 m=modelViewMatrix*vec4(p,1.);gl_PointSize=min(9.,34./-m.z);gl_Position=projectionMatrix*m;}', fragmentShader: 'void main(){gl_FragColor=vec4(.85,.95,1.,smoothstep(.5,.1,length(gl_PointCoord-.5))*.7);}' }), so = new THREE.Points(sg, sm); so.frustumCulled = false; G.add(so);
+  }
+  if (name === 'pride') {
+    Object.assign(cfg, { fog: 0x1a0c38, dens: 0.006, hemi: 0xb08cff, ground: 0x2a1440, hk: 0.75 });
+    // die sechs Farben der Regenbogenflagge, k = 0..1 von oben nach unten
+    const RB = 'vec3 rb(float k){float i=floor(clamp(k,0.,.999)*6.);return i<1.?vec3(.90,.01,.02):i<2.?vec3(1.,.27,.0):i<3.?vec3(1.,.78,.0):i<4.?vec3(.0,.35,.06):i<5.?vec3(.0,.10,.75):vec3(.28,.02,.42);}';
+    sky('float h=d.y;c=mix(vec3(.42,.10,.38),vec3(.10,.04,.24),smoothstep(-.02,.28,h));c=mix(c,vec3(.015,.012,.06),smoothstep(.2,.8,h));vec2 s=sph(d);c+=vec3(.9)*star(s*44.,.92)*smoothstep(.1,.35,h);float n=fbm(vec2(s.x*3.+t*.01,s.y*12.));c+=vec3(.55,.2,.5)*smoothstep(.5,.85,n)*smoothstep(.45,.04,h)*.45;');
+    // Regenbogen über der Bühne
+    const bow = shade(VW, VF + RB + `void main(){float r=length(w.xy-vec2(0.,-2.5)),k=(11.6-r)/3.;if(k<0.||k>1.)discard;float a=atan(w.y+2.5,w.x);vec3 c=mix(rb(k),rb(min(k+.02,.999)),.5);float sh=.75+.25*sin(a*34.-t*2.2)+.5*beat*e*step(.8,fract(a*5.-t*.35));float ed=smoothstep(0.,.03,k)*smoothstep(1.,.97,k);gl_FragColor=vec4(c*sh*ed*dim*1.15,.92*ed);${OUT}}`, { transparent: true, side: THREE.DoubleSide, depthWrite: false }); M(new THREE.PlaneGeometry(26, 14), bow, 0, 4.5, -11);
+    // wehende Fahnen links und rechts
+    const fv = 'uniform float t;varying vec2 u;varying float l;void main(){u=uv;vec3 p=position;float k=uv.x;p.z+=sin(k*7.-t*3.4+p.y)*.28*k;p.y+=sin(k*5.-t*2.6)*.10*k;l=cos(k*7.-t*3.4+p.y)*k;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}';
+    const fm = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, vertexShader: fv, fragmentShader: 'uniform float dim;varying vec2 u;varying float l;' + RB + `void main(){gl_FragColor=vec4(rb(1.-u.y)*(.62+.3*l)*mix(.5,1.,dim),1.);${OUT}}` }), pole = new THREE.MeshStandardMaterial({ color: 0xd8d8e6, metalness: 0.9, roughness: 0.3 }), fg = new THREE.PlaneGeometry(2.3, 1.45, 30, 12);
+    [[-5.6, -4.2, 1], [-8.2, -7.4, 1.35], [5.6, -4.2, 1], [8.2, -7.4, 1.35], [-3.4, -8.6, 1.2], [3.4, -8.6, 1.2]].forEach(([x, z, k]) => { M(new THREE.CylinderGeometry(0.035, 0.045, 4.6 * k, 10), pole, x, 2.3 * k, z); const f = M(fg, fm, x + (x < 0 ? -1.15 : 1.15) * k, 3.8 * k, z); f.scale.set(x < 0 ? -k : k, k, k); });
+    // Platz mit farbigen Lichtkreisen und schwebenden Lampions
+    const gd = M(new THREE.CircleGeometry(60, 64), shade(VW, VF + RB + `void main(){float r=length(w.xz);float k=fract(r*.055-t*.03);float q=smoothstep(.0,.04,fract(k*6.))*smoothstep(1.,.96,fract(k*6.));gl_FragColor=vec4(vec3(.012,.008,.025)+rb(k)*q*exp(-r*.075)*(.32+.35*beat*e)*dim,1.);${OUT}}`), 0, -0.05); gd.rotation.x = -Math.PI / 2;
+    const LN = mobile ? 40 : 80, li = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 14, 10), shade(VW, VF + RB + `void main(){float f=max(dot(normalize(n),normalize(cameraPosition-w)),0.);gl_FragColor=vec4(mix(rb(id),vec3(1.,.9,.75),.35*f)*(.7+.9*f+.5*beat*e*step(.6,id)),1.);${OUT}}`), LN), lp = []; for (let i = 0; i < LN; i++) { const a = Math.PI + (R() - 0.5) * 3, r = 9 + R() * 20; lp.push([Math.sin(a) * r, 2.5 + R() * 9, Math.cos(a) * r, R() * 6]); } li.frustumCulled = false; G.add(li);
+    tick = t => { lp.forEach((p, i) => { m4.makeTranslation(p[0], p[1] + Math.sin(t * 0.5 + p[3]) * 0.35, p[2]); li.setMatrixAt(i, m4); }); li.instanceMatrix.needsUpdate = true; };
   }
   if (cfg.sun) { const l = new THREE.DirectionalLight(cfg.sun.c, cfg.sun.k); l.position.set(...cfg.sun.p); G.add(l); }
   return { G, cfg, tick };
