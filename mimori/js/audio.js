@@ -35,9 +35,18 @@ export class Sound {
   hush() { const s = this.speaking; if (s) { this.speaking = null; s.onended = null; try { s.stop(); } catch (_) { } this.duck = 1; this.setVol(); } }
   tick() { let l = 0; if (this.speaking) { this.an.getByteTimeDomainData(this.buf); let q = 0; for (let i = 0; i < 512; i += 2) { const d = (this.buf[i] - 128) / 128; q += d * d; } l = clamp(Math.sqrt(q / 256) * 4.2); } this.level += (l - this.level) * .5; return this.level; }
   // ---------- Nachplappern: hört zu, erkennt Sprechpausen, gibt das Gesagte zurück. Aufnahmen bleiben im Gerät und werden sofort verworfen. ----------
+  // Android startet das Mikrofon direkt nach der Freigabe oder mit Wunsch-Einstellungen nicht immer: dann einmal schlicht nachfassen. Gesperrt heißt gesperrt, da nicht erneut fragen.
+  async openMic() {
+    const get = a => navigator.mediaDevices.getUserMedia({ audio: a });
+    try { return await get({ echoCancellation: true, noiseSuppression: true, autoGainControl: true }); }
+    catch (e) { if (e.name === 'NotAllowedError' || e.name === 'SecurityError') throw e; await new Promise(r => setTimeout(r, 400)); return get(true); }
+  }
   async listen(cb) {
-    this.unlock(); if (this.mic) return true; if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('nomic');
-    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }), c = this.ctx, src = c.createMediaStreamSource(st), an = c.createAnalyser(); an.fftSize = 1024; src.connect(an); const d = new Uint8Array(1024), m = this.mic = { st, src, state: 'wait', floor: .02 };
+    this.unlock(); if (this.mic) return true; if (this.asking) return false; if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('nomic');
+    let st; this.asking = true; try { st = await this.openMic(); this.hear(st, cb); return true; } catch (e) { this.unlisten(); st?.getTracks().forEach(t => t.stop()); throw e; } finally { this.asking = false; }
+  }
+  hear(st, cb) {
+    if (!document.hidden) this.unlock(); const c = this.ctx, src = c.createMediaStreamSource(st), an = c.createAnalyser(); an.fftSize = 1024; src.connect(an); const d = new Uint8Array(1024), m = this.mic = { st, src, state: 'wait', floor: .02 };
     let rec, chunks, t0; const start = () => { chunks = []; rec = new MediaRecorder(st); rec.ondataavailable = e => e.data.size && chunks.push(e.data); rec.start(); t0 = performance.now(); m.rec = rec; m.on = 0; m.state = 'wait'; }; start();
     m.timer = setInterval(async () => {
       if (this.mic !== m || m.state === 'busy') return; if (this.speaking) return; an.getByteTimeDomainData(d); let q = 0; for (let i = 0; i < 1024; i += 2) { const x = (d[i] - 128) / 128; q += x * x; } const l = Math.sqrt(q / 512), now = performance.now(); m.level = l; cb.level && cb.level(clamp(l * 6));
@@ -49,7 +58,7 @@ export class Sound {
           if (this.mic === m) setTimeout(() => this.mic === m && start(), 120);
         }
       }
-    }, 40); return true;
+    }, 40);
   }
-  unlisten() { const m = this.mic; if (!m) return; this.mic = null; clearInterval(m.timer); try { m.rec.state !== 'inactive' && m.rec.stop(); } catch (_) { } m.st.getTracks().forEach(t => t.stop()); m.src.disconnect(); }
+  unlisten() { const m = this.mic; if (!m) return; this.mic = null; clearInterval(m.timer); try { m.rec && m.rec.state !== 'inactive' && m.rec.stop(); } catch (_) { } m.st.getTracks().forEach(t => t.stop()); m.src.disconnect(); }
 }
