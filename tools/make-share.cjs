@@ -16,7 +16,7 @@ const CATCOL = { abenteuer: '#ff9f43', action: '#ff4d6d', denken: '#9b7bff', qui
 const short = (d, n) => { d = String(d || '').replace(/\s+/g, ' ').trim(); const i = d.search(/[.!?](\s|$)/); if (i > 25 && i < n) d = d.slice(0, i + 1); return d.length > n ? d.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : d; };
 const b64 = f => { const p = path.join(root, f); const ext = f.split('.').pop().toLowerCase(), mime = { png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg' }[ext] || 'image/jpeg'; return fs.existsSync(p) ? 'data:' + mime + ';base64,' + fs.readFileSync(p).toString('base64') : ''; };
 const FONT = "'Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif";
-const logo = b64('branding/easygames-logo.png');
+const logo = b64('branding/easygames-icon-192.png');
 
 function gameHtml(g) {
   const cat = C.list.find(c => c.id === C.of[g.id]), col = CATCOL[cat && cat.id] || '#00E5FF', m = Object.assign({}, M[g.id], g.modes);

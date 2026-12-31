@@ -535,4 +535,4 @@ Eigenes Schleuder-Physikspiel nach dem bekannten Prinzip, mit eigenen Figuren, G
 - Test ohne Browser: `node tools/test-krawallvoegel.cjs` (mit `--all` spielt ein Zielbot alle 150 Level).
 
 ## Logo & Branding
-Logo, App-Symbol (auch maskable), Apple-Touch-Icon und Lockup „easygames by RicoReWi × AnMaCha“ liegen in [`branding/`](branding/); `logo.png` erscheint automatisch im Seitenkopf, `favicon.ico` als Browser-Symbol. Dateien nur in place austauschen (Namen nicht ändern).
+Logo, App-Symbol (auch maskable), Apple-Touch-Icon und Lockup „easygames by RicoReWi × AnMaCha“ liegen in [`branding/`](branding/); `easygames-wordmark.svg` erscheint im Seitenkopf, `logo.png` ist das Symbol in 256 px, `favicon.ico` als Browser-Symbol. Dateien nur in place austauschen (Namen nicht ändern).

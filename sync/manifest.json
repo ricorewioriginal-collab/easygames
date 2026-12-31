@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "f4173df904aa",
- "generated": "2026-12-31T08:31:21Z",
- "commit": "0ffcfb1b30bf27047cddaf71740375921fb21ace",
+ "version": "98bc7ebaeae6",
+ "generated": "2026-12-31T08:32:36+00:00",
+ "commit": "ab505e200daf0c4c380260cbd001f1404e59e038",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -16003,23 +16003,28 @@
   },
   {
    "p": "branding/easygames-apple-touch-icon.png",
-   "s": 17166,
-   "h": "8b3edcc8f3ddf30a39eeb5eb3370805c675a1bed2a7d7c5d9c8d2610e5697aa0"
+   "s": 6613,
+   "h": "4a52b1320fe4b579effc69397f753cd2e763377dc440e341461f2a114caee6c0"
   },
   {
    "p": "branding/easygames-icon-192.png",
-   "s": 20697,
-   "h": "ce9d6829b6abc34676ad9847b8d09f09d0d401b9eb3c0aa24f439b40641c00e3"
+   "s": 12304,
+   "h": "e87861c28af91618b9ec3082b016fbec811bd113dc3389fe0256d40d6f8ad6c3"
   },
   {
    "p": "branding/easygames-icon-512-maskable.png",
-   "s": 87926,
-   "h": "fbc48bb24c2c656df91ee5ed3ce7f65c582db7d3ec740e678735f792a0df95bd"
+   "s": 16106,
+   "h": "d409489a0f45db1ca3353be4f66ce77caaa4f8225a32c43ab6f4c529ca3e6add"
   },
   {
    "p": "branding/easygames-icon-512.png",
-   "s": 111036,
-   "h": "4c9536af9fe70cc484c808f1723a2513c0c281e5658a35c8846cbb275f2f22e8"
+   "s": 38077,
+   "h": "c5940c9d34af36e658c1a239e14d0681819617443280c8ccb890b0637987ba9a"
+  },
+  {
+   "p": "branding/easygames-wordmark.svg",
+   "s": 7922,
+   "h": "f869d3bfe2e69b433fd7216ff221e3fcd6ab9e505986c8ddefb1bc679f44f246"
   },
   {
    "p": "bug.html",
@@ -22113,8 +22118,8 @@
   },
   {
    "p": "favicon.ico",
-   "s": 12090,
-   "h": "d5ef61cb780ac29613e137e3f5e2103928d9b1b102772d90cfe3551b52e5c6da"
+   "s": 7398,
+   "h": "34664b2cd3354885cef5fde5298979c7de8fa319617909bd5d6c333e9a632468"
   },
   {
    "p": "figuren/anim.glb",
@@ -24123,8 +24128,8 @@
   },
   {
    "p": "index.html",
-   "s": 105759,
-   "h": "3c4dff9e05a143e5ab8a834f91c48feaf393a9741f062f9865297c6f6c8786cb"
+   "s": 105557,
+   "h": "d958f8777250b975aa38eadbce90d92ab08d06b12c7c40d0af21b78a69d1e39f"
   },
   {
    "p": "klavierlicht/card.jpg",
@@ -24473,8 +24478,8 @@
   },
   {
    "p": "logo.png",
-   "s": 34732,
-   "h": "14c626be404d5188444f9137fa57bef6a22e7938eb3ab4fde71e8af00f2ef162"
+   "s": 17079,
+   "h": "2f1f49a2c4175595d80bde9ffd84306168e92525da0f737e10edc6f34c7e4a0d"
   },
   {
    "p": "lumenau/assets/fredoka-latin-wght-normal-DM6njrJ3.woff2",
