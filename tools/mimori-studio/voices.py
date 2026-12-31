@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stimmen: Thorsten-Stimme (CC0) über Piper, je Tier umgeformt (Tonhöhe, Formanten, Tempo). Aufruf: python voices.py <modell.onnx> <Ausgabe>"""
 import sys, json, struct, subprocess, io, wave, numpy as np
+RATE = '48k'
 from multiprocessing import Pool
 ALL = {  # Schlüssel: Sätze, die alle vier Tiere sprechen
  'hallo': ['Hallo! Da bist du ja endlich!', 'Na, auch schon wach?', 'Juhu! Mein Lieblingsmensch ist da!'],
@@ -51,7 +52,7 @@ def shape(a):
     except Exception: y = np.interp(np.arange(0, len(x), 1.6), np.arange(len(x)), x)
     if n == 'drachi': t = np.arange(len(y)) / sr; y = y * (1 + .22 * np.sin(2 * np.pi * 62 * t))
     e = np.convolve(np.abs(y), np.ones(200) / 200, 'same'); i = np.where(e > .012)[0]; y = y[max(0, i[0] - 300):i[-1] + 900] if len(i) else y; y = y / max(1e-3, np.abs(y).max()) * .92; f = min(200, len(y) // 4); y[-f:] *= np.linspace(1, 0, f)
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', 'treble=g=4:f=4000,acompressor=threshold=-16dB:ratio=3', '-ar', '24000', '-b:a', '48k', '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], input=(y * 32767).astype('<i2').tobytes(), capture_output=True, check=True); return r.stdout
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', 'treble=g=4:f=4000,acompressor=threshold=-16dB:ratio=3', '-ar', '24000', '-b:a', RATE, '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], input=(y * 32767).astype('<i2').tobytes(), capture_output=True, check=True); return r.stdout
 if __name__ == '__main__':
     model, out = sys.argv[1:3]; texts = sorted({t for v in ALL.values() for t in v} | {t for o in OWN for v in o.values() for t in v})
     with Pool(2) as p:

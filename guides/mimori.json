@@ -48,9 +48,42 @@
   {
    "t": "Plappern, Anrufen und Kamera",
    "list": [
-    "Plappern: Dein Mimori hört zu und spricht mit lustiger Stimme nach. Dafür braucht das Spiel die Mikrofon-Erlaubnis. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert.",
+    "Plappern: Dein Mimori hört zu und spricht mit lustiger Stimme nach. Dafür braucht das Spiel die Mikrofon-Erlaubnis. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert. Nur Wörter, die du im Gedächtnis selbst einsprichst, bleiben auf dem Gerät.",
     "Anrufen: Stell eine Frage mit dem Mikrofon, tippe eine Frage an oder lass dir eine würfeln. Dein Mimori antwortet mit Ja, Nein, Vielleicht, Haha oder Bäh.",
     "Kamera: Pose und Filter aussuchen, abdrücken, Bild speichern oder teilen."
+   ]
+  },
+  {
+   "t": "Spazieren gehen",
+   "p": [
+    "Mit „Gassi gehen“ im Wohnzimmer, im Garten oder im PfotenPhone geht ihr zusammen raus: in den Stadtpark, den Zauberwald, an den Strand oder ins Mimoridorf. Nach jedem Wegstück kommt eine Kreuzung, an der du den nächsten Weg wählst. Mit dem Haus oben rechts geht es nach Hause."
+   ],
+   "list": [
+    "Unterwegs passiert ständig etwas: Fundstücke, Pfützen, Tiere, Schmetterlinge, Verstecken, Buddeln, ein Eiswagen, ein Wunschbrunnen und andere Mimoris. Wähle unten, was ihr macht. Ohne Antwort geht es nach kurzer Zeit weiter.",
+    "Zwischendurch: rennen, Stöckchen werfen, knuddeln, erzählen lassen, gelernte Tricks zeigen.",
+    "Echte Schritte: Vor dem Losgehen einschalten, Handy mitnehmen und wirklich laufen. Dein Mimori geht nur, wenn du gehst, und sammelt Funde von selbst ein. Schau dabei auf den Weg, nicht aufs Handy. Geräte ohne Bewegungssensor spielen ganz normal ohne Schritte.",
+    "Müde unter 10 Energie oder krank geht kein Mimori vor die Tür. Tageszeit und Wetter sind draußen wie in deinen Räumen."
+   ]
+  },
+  {
+   "t": "Das Gedächtnis",
+   "p": [
+    "Jedes Mimori lernt dich selbst kennen und hat sein eigenes Gedächtnis. Alles steht im PfotenPhone unter „Gedächtnis“."
+   ],
+   "list": [
+    "Über dich: Ab und zu erscheint unten der Knopf „Frage“. Dein Mimori will dann zum Beispiel deine Lieblingsfarbe wissen und spricht dich später darauf an. Namen und Geburtstag trägst du selbst ein, am Geburtstag gibt es eine Feier mit 50 Sternen und 3 Kuchen.",
+    "Wesen: Durch deinen Umgang wird dein Mimori verschmust, verspielt, verfressen, reinlich, abenteuerlustig, plapperig oder schlau. Danach richtet sich, was es von selbst sagt, tut und sich wünscht.",
+    "Tagebuch: Spaziergänge, neue Bekannte, gelernte Dinge und besondere Tage.",
+    "Wörter: Bring ihm bis zu zwölf eigene Wörter bei, getippt oder eingesprochen. Aufnahmen bleiben nur auf deinem Gerät.",
+    "Du kannst jede Antwort ändern oder alles über dich löschen. Im TikTok-LIVE-Modus verrät dein Mimori nichts davon."
+   ]
+  },
+  {
+   "t": "Tricks und Wünsche",
+   "list": [
+    "Tricks: Kommando antippen, zuschauen und nur loben, wenn wirklich der richtige Trick kam. Bei Unsinn wartest du ab. Bei 100 Prozent sitzt der Trick und bringt 30 Sterne.",
+    "Acht Tricks: Sitz, Pfote geben, Dreh dich, Hopp, Küsschen, Toter Mimori, Discotanz und Abheben.",
+    "Wünsche: Manchmal wünscht sich dein Mimori etwas. Der Knopf „Wunsch“ bringt dich hin, die Erfüllung gibt 15 Sterne und viel Laune."
    ]
   },
   {
@@ -76,7 +109,7 @@
     "Oben rechts öffnest du das PfotenPhone. Ein roter Punkt zeigt, dass Tagesgeschenk, Glücksrad oder eine fertige Aufgabe wartet."
    ],
    "list": [
-    "Anrufen, Kamera, Spiele, Aufgaben, Sticker, Glücksrad",
+    "Anrufen, Kamera, Gassi, Gedächtnis, Tricks, Fundkiste, Spiele, Aufgaben, Sticker, Glücksrad",
     "Laden, Anziehen, Zuhause, Familie, Garten, Radio",
     "Retro-Ei: dein Mimori als Pixeltier mit drei Knöpfen, wie früher",
     "TikTok LIVE und Einstellungen"
@@ -193,6 +226,15 @@
    ]
   },
   {
+   "t": "Vertrautheit und Tricks",
+   "list": [
+    "Vertrautheit wächst durch beantwortete Fragen, gemeinsame Tage und Abwechslung. Mach von allem etwas, statt nur eine Sache oft.",
+    "Falsches Loben kostet 6 Prozent, richtiges bringt 14. Richtig abwarten bringt immerhin 5.",
+    "Beim Spaziergang erst schnuppern: Manchmal liegt darunter etwas Seltenes. Manchmal wird nur geniest.",
+    "Tiere bedanken sich für eine Beere oft mit einem Fund. Nimm vor dem Losgehen ein paar Beeren mit."
+   ]
+  },
+  {
    "t": "Garten",
    "p": [
     "Drei Beete im Garten. Gegossene Pflanzen wachsen um die Hälfte schneller."
@@ -294,7 +336,18 @@
    ]
   },
   {
-   "t": "Alle 36 Sticker",
+   "t": "Alle 16 Fundstücke",
+   "list": [
+    "Stadtpark: Kastanie, Glücksklee (selten), Blaue Feder, Schneckenhaus",
+    "Zauberwald: Ahornblatt, Tannenzapfen, Goldpilz (selten), Eichel",
+    "Strand: Rosa Muschel, Seestern, Flaschenpost (selten), Perle (selten)",
+    "Mimoridorf: Rosa Knopf, Alter Schlüssel, Glasmurmel, Glücksmünze (selten)",
+    "Seltene Funde gibt es am ehesten beim Schnuppern, Buddeln und als Dank der Tiere.",
+    "Beim Verstecken wackelt der richtige Busch öfter als die anderen."
+   ]
+  },
+  {
+   "t": "Alle 43 Sticker",
    "list": [
     "Geschlüpft: Dein Mimori ist da",
     "Vielfraß: 50-mal gefüttert",
@@ -331,7 +384,14 @@
     "Wunscherfüller: 10 Sternschnuppen gefangen",
     "Schneeballschlacht: 30 Schneebälle geworfen",
     "Livestar: Erste TikTok-LIVE-Show",
-    "Sternenwesen: Letzte Entwicklungsstufe erreicht"
+    "Sternenwesen: Letzte Entwicklungsstufe erreicht",
+    "Frischluftfan: 10-mal spazieren gewesen",
+    "Kilometerfresser: 3000 Meter zusammen gelaufen",
+    "Schatzsucher: Alle 16 Fundstücke gefunden",
+    "Beliebte Pfote: 8 Mimoris unterwegs kennengelernt",
+    "Zirkusreif: Ein Mimori kann alle 8 Tricks",
+    "Kennt dich auswendig: Dein Mimori weiß alles über dich",
+    "Gedankenleser: 25 Wünsche erfüllt"
    ]
   },
   {
@@ -372,6 +432,10 @@
   {
    "q": "Brauchen Zuschauer eine App?",
    "a": "Nein. Sie schreiben einfach im TikTok-LIVE-Chat oder schicken Geschenke."
+  },
+  {
+   "q": "Wo wird gespeichert, was mein Mimori über mich weiß?",
+   "a": "Auf deinem Gerät und, wenn du dich mit Google angemeldet hast, in deinem eigenen Spielstand. Aufgenommene Wörter bleiben nur auf dem Gerät. Unter „Gedächtnis“ kannst du alles löschen."
   }
  ]
 }

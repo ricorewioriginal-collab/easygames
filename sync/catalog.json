@@ -558,7 +558,7 @@
   {
    "id": "mimori",
    "title": "Plapperpfoten – Dein sprechendes 3D-Haustier",
-   "desc": "Dein flauschiges 3D-Haustier plappert alles nach, beantwortet Fragen und lacht beim Kitzeln. Früher hieß es Mimori. Jetzt mit 25 Speisen, 12 Räumen, 15 Zaubertränken, eigenem Garten, 32 Accessoires, 12 Minispielen, Familie und Hochzeit, 13 Radiosendern und einem TikTok-LIVE-Modus, in dem Zuschauer als kleine Plappis mitspielen. Alte Spielstände bleiben erhalten, offline spielbar.",
+   "desc": "Dein flauschiges 3D-Haustier plappert alles nach, beantwortet Fragen und lacht beim Kitzeln. Geht zusammen spazieren, auf Wunsch mit echten Schritten, und schau zu, wie es dich kennenlernt, Tricks übt und sich an euch erinnert. Früher hieß es Mimori. Jetzt mit 25 Speisen, 12 Räumen, 15 Zaubertränken, eigenem Garten, 32 Accessoires, 12 Minispielen, Familie und Hochzeit, 13 Radiosendern und einem TikTok-LIVE-Modus, in dem Zuschauer als kleine Plappis mitspielen. Alte Spielstände bleiben erhalten, offline spielbar.",
    "icon": "🐾",
    "img": "mimori/cover.png",
    "bg": "linear-gradient(145deg,#7a3fd6,#ff5b8a)",
@@ -583,8 +583,8 @@
      "Zum Nachplappern braucht das Spiel das Mikrofon. Die Aufnahme bleibt auf deinem Gerät."
     ]
    },
-   "size": 30594029,
-   "files": 108,
+   "size": 33542593,
+   "files": 114,
    "offline": true,
    "cloud": {
     "game": "mimori",
@@ -699,7 +699,7 @@
      "Heiltränke gibt es im Laden gegen Rissplitter."
     ]
    },
-   "size": 140207537,
+   "size": 140210046,
    "files": 1061,
    "offline": true,
    "cloud": {

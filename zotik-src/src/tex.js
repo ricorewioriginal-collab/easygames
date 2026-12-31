@@ -4,7 +4,7 @@
 export function createTex({ T, renderer, hi }) {
   const L = new T.TextureLoader(), cache = {}, mats = new Map(), aniso = Math.min(hi ? 16 : 8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
   const tex = (k, srgb) => { const id = k + (srgb ? 'd' : 'n'); if (cache[id]) return cache[id];
-    const t = L.load('tex/' + k + '_' + (srgb ? 'd' : 'n') + (hi ? '1k' : '') + '.jpg');   /* PC/TV: 1024 px für scharfe Oberflächen, Handy: 512 px */ t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = aniso; if (srgb) t.encoding = T.sRGBEncoding; return cache[id] = t; };
+    const t = L.load('tex/' + k + '_' + (srgb ? 'd' : 'n') + (hi ? '1k' : '') + '.jpg');   /* PC/TV: 1024 px für scharfe Oberflächen, Handy: 512 px */ t.name = k; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = aniso; if (srgb) t.encoding = T.sRGBEncoding; return cache[id] = t; };
   // Kopien (z. B. zum Einfärben von Gegnern) behalten die Texturprojektion
   function cloneTri() { const c = T.MeshStandardMaterial.prototype.clone.call(this); c.onBeforeCompile = this.onBeforeCompile; c.customProgramCacheKey = this.customProgramCacheKey; c.clone = cloneTri; return c; }
   // Material mit Dreiseiten-Projektion; o: { s: Maßstab (Wiederholungen je Meter), gain: Helligkeit, n: Normalenstärke, r, m, e, ei, vc: Vertexfarben }
@@ -12,7 +12,7 @@ export function createTex({ T, renderer, hi }) {
     const id = key + '|' + color + '|' + JSON.stringify(o); if (!o.fresh && mats.has(id)) return mats.get(id);
     const m = new T.MeshStandardMaterial({ color, roughness: o.r ?? .9, metalness: o.m ?? 0, vertexColors: !!o.vc });
     if (o.e !== undefined) { m.emissive = new T.Color(o.e); m.emissiveIntensity = o.ei ?? 1; }
-    const U = { triD: { value: tex(key, 1) }, triN: { value: tex(key, 0) }, triS: { value: o.s ?? .35 }, triG: { value: o.gain ?? 1.6 }, triNS: { value: o.n ?? 1 } };
+    const U = { triD: { value: tex(key, 1) }, triN: { value: tex(key, 0) }, triS: { value: o.s ?? .35 }, triG: { value: o.gain ?? 1.6 }, triNS: { value: o.n ?? 1 }, triDs: { value: o.ds ?? (key === 'brick' ? .5 : 1) } };
     m.onBeforeCompile = sh => {
       Object.assign(sh.uniforms, U);
       sh.vertexShader = 'varying vec3 vTriP; varying vec3 vTriN;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
@@ -21,11 +21,12 @@ export function createTex({ T, renderer, hi }) {
     mat3 im = mat3(instanceMatrix); tp = instanceMatrix * tp; tn = im * (tn / vec3(dot(im[0], im[0]), dot(im[1], im[1]), dot(im[2], im[2])));   /* ungleich gestreckte Instanzen: Normale richtig mitnehmen, sonst verschmiert die Projektion */
   #endif
     vTriP = ${o.obj ? 'tp.xyz' : '(modelMatrix * tp).xyz'}; vTriN = normalize(${o.obj ? 'tn' : 'mat3(modelMatrix) * (tn / vec3(dot(modelMatrix[0].xyz, modelMatrix[0].xyz), dot(modelMatrix[1].xyz, modelMatrix[1].xyz), dot(modelMatrix[2].xyz, modelMatrix[2].xyz)))'}); }`);
-      sh.fragmentShader = 'uniform sampler2D triD; uniform sampler2D triN; uniform float triS; uniform float triG; uniform float triNS; varying vec3 vTriP; varying vec3 vTriN;\n' + sh.fragmentShader
+      sh.fragmentShader = 'uniform sampler2D triD; uniform sampler2D triN; uniform float triS; uniform float triG; uniform float triNS; uniform float triDs; varying vec3 vTriP; varying vec3 vTriN;\n' + sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
   vec3 triW = pow(abs(vTriN), vec3(4.0)); triW /= (triW.x + triW.y + triW.z + 1e-4);
   vec3 triPp = vTriP * triS;
   vec4 triC = sRGBToLinear(texture2D(triD, triPp.zy)) * triW.x + sRGBToLinear(texture2D(triD, triPp.xz)) * triW.y + sRGBToLinear(texture2D(triD, triPp.xy)) * triW.z;
+  triC.rgb = mix(vec3(dot(triC.rgb, vec3(.3, .59, .11))), triC.rgb, triDs);   /* Ziegel: Foto-Sättigung zurücknehmen, sonst glüht die Wand */
   diffuseColor.rgb *= triC.rgb * triG;`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   { vec3 nX = texture2D(triN, triPp.zy).xyz * 2.0 - 1.0, nY = texture2D(triN, triPp.xz).xyz * 2.0 - 1.0, nZ = texture2D(triN, triPp.xy).xyz * 2.0 - 1.0;
