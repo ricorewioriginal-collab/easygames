@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "abda257df0fc",
- "generated": "2026-12-31T04:36:27+00:00",
- "commit": "b8b244541fb4d4f08b0d07b9590ee4165348e9b3",
+ "version": "3a62e8cb9653",
+ "generated": "2026-12-31T04:46:16+00:00",
+ "commit": "f98874e248e96662282c8bda93510a38ecef1029",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -36358,8 +36358,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 241755,
-   "h": "031797a791eb0119e728651c4df8435059b6890d0861d4f6a8af3341cd9c1e08"
+   "s": 241756,
+   "h": "35352dd84c6e9dddc5c010c58ab71e67843aa0c3252a3dfa24d55f754af2c62f"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -94087,29 +94087,29 @@
    "h": "026917766f534c156286f07975850978dabf17c42e742bbfaaebbcb2215e4e11"
   },
   {
-   "p": "zotik/assets/basisTextureLoader-BQdMSFd0.js",
+   "p": "zotik/assets/basisTextureLoader-DLMKeC0W.js",
    "s": 29845,
-   "h": "3db422b1ff66fb20e0273681ea9f68ab6f8356e3b583ea879a3ae260389f5e51"
+   "h": "e0ad6e56d0c5667869a8258b55c480f1917b2ad2401c2774971360a87d63847a"
   },
   {
-   "p": "zotik/assets/bphys-f5VR8IxZ.js",
+   "p": "zotik/assets/bphys-Dh_G7efS.js",
    "s": 102644,
-   "h": "3e62aa8784b5c4046e875423542b34052927d489030e708b045f7b516467a00d"
+   "h": "8077073411360cd91650e8d64720e9fa8dc90c8bab9612bc3e40c92b8ebce153"
   },
   {
-   "p": "zotik/assets/cubemapToSphericalPolynomial-kfBCiePt.js",
+   "p": "zotik/assets/cubemapToSphericalPolynomial-LyAs1UGA.js",
    "s": 3667,
-   "h": "1881f8cbe9951a5dd0664582153e1cc745b7545728c4b45be2a5270a53f8d8c0"
+   "h": "d5aa03b62b0422016b8e6c886583a9e79a37c706f170ab895457e19dcbd9f2ca"
   },
   {
-   "p": "zotik/assets/dds.pure-B0xjCokf.js",
+   "p": "zotik/assets/dds.pure-EgCrRUku.js",
    "s": 7054,
-   "h": "1885dab0155237ba7afa90bf2add871f40655295648df76edbdf9791cc1dddf0"
+   "h": "7d7d505c6ed4924145225ea08762d7e16c791daa2950f6558100154dfe2d95fa"
   },
   {
-   "p": "zotik/assets/ddsTextureLoader-CYV5CUQT.js",
+   "p": "zotik/assets/ddsTextureLoader-BhulvSOZ.js",
    "s": 1317,
-   "h": "5a5a460ce34527fa689c442ea7fa78452e5e52e929b5fb30be9470721290f85c"
+   "h": "01237b0c94818edc100bcb84fa25c7445c255c55fefefd31cc187e605b7411f0"
   },
   {
    "p": "zotik/assets/empty-Dd4V9ggj.js",
@@ -94117,9 +94117,9 @@
    "h": "2daa995e49659d6afb5d023678f1442a2d9742a9d3b1327547662112e45048e7"
   },
   {
-   "p": "zotik/assets/envTextureLoader-CV-ZBxrq.js",
+   "p": "zotik/assets/envTextureLoader-BDDviOt6.js",
    "s": 31696,
-   "h": "951e72710c31779298b2b4757f7357045a743908dc632cd1abec398e1baa655b"
+   "h": "372d34ca0670f764054509679f25113c09214891006db593238f0b038944cd64"
   },
   {
    "p": "zotik/assets/hdrTextureLoader-uIlgWB6O.js",
@@ -94127,19 +94127,19 @@
    "h": "2da05798051a7530a370ef4ce02dbbdc787e5388cbde876441600f3a684c218f"
   },
   {
-   "p": "zotik/assets/iesTextureLoader-C3CBjrJB.js",
+   "p": "zotik/assets/iesTextureLoader-CYO9d-o3.js",
    "s": 2489,
-   "h": "51eca8209bce7de34023d83e2f7f69056d5b2dab0c65fe11b639bd2952732262"
+   "h": "df4f754027233a9ea13cfb37f6dd73819594838cbb2919d16e9a46c33119e3cc"
   },
   {
-   "p": "zotik/assets/index-BWv4N0xt.js",
-   "s": 3310168,
-   "h": "5d2bf5cf3e2a47023524514469ea6ea79af2b75a0f418df27b3b6edad340973c"
+   "p": "zotik/assets/index-DukNr48l.js",
+   "s": 3310193,
+   "h": "dc1f9d7b1d0053586ebf15054175b4b928fbb3cc0819e8e8ca2c8af73c9950dc"
   },
   {
-   "p": "zotik/assets/ktxTextureLoader-nyQhxAEO.js",
+   "p": "zotik/assets/ktxTextureLoader-BR5ghH-1.js",
    "s": 16756,
-   "h": "d005cb910a676749c6e372efb0d5147a028615acd9dd36f6b86133394c62427c"
+   "h": "7ddca8b392047ee92737d46d86b3cc26a5336d483ece42dae0eb674724cfa921"
   },
   {
    "p": "zotik/assets/mesh.vertexData.functions-ayNlGC5K.js",
@@ -94147,29 +94147,29 @@
    "h": "109b0c291f78ec6b98053b23c7a9ce01eb8bcee909a0964ce337a68a9b4bc61e"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-BXtTOz2N.js",
-   "s": 583,
-   "h": "6e6be58ef33c8a5bdde32d63551fcfea06bcffb947591330c7029e1a1ad2a9db"
-  },
-  {
-   "p": "zotik/assets/postprocess.vertex-CQSYZA8e.js",
+   "p": "zotik/assets/postprocess.vertex-BndGENJB.js",
    "s": 459,
-   "h": "1658f19d4ec6de926b1bb1eeadde659ed38b419d632e0e45483a050d33152e97"
+   "h": "bd5842ce4e663ee509c1019216cdbf10436c81d77b51de08bbb636a0b8048302"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-Bbq3kLMm.js",
+   "p": "zotik/assets/postprocess.vertex-Co2JTbyX.js",
+   "s": 583,
+   "h": "a80b5119c8a14dd98e1d54e61af7149b235207e543e39d0381c656b0cf219264"
+  },
+  {
+   "p": "zotik/assets/rgbdDecode.fragment-DiWWZJkD.js",
    "s": 7344,
-   "h": "65fd5e638cbda2063a34f62aada7ac0e3813693b8f1c753c2c93b7f715be4758"
+   "h": "664308126fece52178d121de29d8fe587755557e623354615856871c9b4ee25d"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-BpVcEWKr.js",
+   "p": "zotik/assets/rgbdDecode.fragment-njT0IyzM.js",
    "s": 7135,
-   "h": "41d1ae7f1b0af61ba270dcb200ca6709dd8593c35244658ae93da9b37ea87cc2"
+   "h": "0ac6043421e577d9e68e1af70b6e244a359496f4e628c21675eb6ce640deb56a"
   },
   {
-   "p": "zotik/assets/tgaTextureLoader-DZ2r7g38.js",
+   "p": "zotik/assets/tgaTextureLoader-0UMyoE-y.js",
    "s": 3527,
-   "h": "506ffb270b805976ab14773027eb87f5a4a47ddec9a69f7ffea846099c9c20f6"
+   "h": "2d66afe3cc80d258a37dc12ed78a0a4bc355117882c879a791455e93782dac13"
   },
   {
    "p": "zotik/assets/zotik-180-sQKcJfHD.png",
@@ -94209,7 +94209,7 @@
   {
    "p": "zotik/index.html",
    "s": 86626,
-   "h": "bea875eab8fcbf45309bcc7324b5e977ee60b51c9ef2f4e7317c59a4c8d0156b"
+   "h": "b33ede9a2b2b2451d6eb256b77cc870c4e4a224bfd37d3002503d5ab5de2f0fe"
   },
   {
    "p": "zotik/manifest.webmanifest",
@@ -95068,18 +95068,18 @@
   },
   {
    "p": "zotik/voice/1083haq.mp3",
-   "s": 11181,
-   "h": "bcb56f06679eb68bf079ed89fde62a88ffd88059aa60bd5ade18218564e4df66"
+   "s": 10752,
+   "h": "81a344b2f81a1560c2351992fcb573eb60bb97f78da9acdb5f22eb59cafe0e56"
   },
   {
    "p": "zotik/voice/109oq7b.mp3",
-   "s": 4053,
-   "h": "aa38edb981450cd48bf7db1c2dd65f848cf18126c0371fc7aefcf5bc46d9f8b8"
+   "s": 4608,
+   "h": "c9ecc7c7fe33b5bc599dfe6aed0b3cc8d1b7e4b4c1483997dbdaf084e019864d"
   },
   {
    "p": "zotik/voice/10f7e5s.mp3",
-   "s": 16293,
-   "h": "459f7c4d81c1fcdf9385c809bcfd13ab286cb44328219133deb846ce775d82c9"
+   "s": 17760,
+   "h": "32c2fda3285edf37107b08e12c3cc5ee67fcd09069555f69cf1888f64cb4c7b6"
   },
   {
    "p": "zotik/voice/10f8ng7.mp3",
@@ -95088,8 +95088,8 @@
   },
   {
    "p": "zotik/voice/10h7sfk.mp3",
-   "s": 10749,
-   "h": "3be99c634e150bd31af20bfd3224d8b6701b6f48fb87aa920c2147b54179c2d2"
+   "s": 12192,
+   "h": "04196c98419c5343129b24f758dd24320952ab60f8da60c297e19f04ee5fd038"
   },
   {
    "p": "zotik/voice/10kh7py.mp3",
@@ -95097,29 +95097,34 @@
    "h": "4ecc06ad8056bb5b8ff6f528a107633143f948fdc10f64a3d30c48b74e7ea98c"
   },
   {
+   "p": "zotik/voice/10rcqgw.mp3",
+   "s": 30048,
+   "h": "184d6e290ebef62348a1ac25dfac4531a86a0b6e6f25c3b743aa7c06cafae9b2"
+  },
+  {
    "p": "zotik/voice/10riexo.mp3",
-   "s": 16581,
-   "h": "df29d2a79f7340a1920e16fafafdf607841946067a2c3496ef96234aea095a06"
+   "s": 16032,
+   "h": "a9e68bb1690a0e2110651423568d31ca5808d60063e19d533f482fa07ff90434"
   },
   {
    "p": "zotik/voice/10taadf.mp3",
-   "s": 16653,
-   "h": "8b290a9f7f742122a5456cfb8db305dc3ae6e0aa77145faf1840fee6114f0fb6"
+   "s": 18144,
+   "h": "7af06c8839b0eb7b239f29cf91fdfaf0b8391f4dd3a0c1a48893266c2ed3c1d0"
   },
   {
    "p": "zotik/voice/10wxkfc.mp3",
-   "s": 27597,
-   "h": "cdeb882224cdf1258752a82555364b931eadde0187c03f3ddffea68fc27091c3"
+   "s": 29472,
+   "h": "5007cee00bb734d67e52d8f9f8c0994e4243d9f5b6830c06f2c70400852620b2"
   },
   {
    "p": "zotik/voice/10x26z8.mp3",
-   "s": 16797,
-   "h": "50a35259f447dc19c2fdb42ebd79968c69ce55e5018d56dfaecdfeafce6591f2"
+   "s": 20064,
+   "h": "4d6a897601d86e8a6820c51188bd05eaae20e628468e826c9cb8702c26c25bdb"
   },
   {
    "p": "zotik/voice/10zrsn.mp3",
-   "s": 11109,
-   "h": "639c35dc9bd020c9696360484fd0395b6765aca26a7971761c3cb4460e49f023"
+   "s": 12288,
+   "h": "290b0768a1033c76bfbd2f5deea296002fd55a1cb35e81cc613a2df9e22469c3"
   },
   {
    "p": "zotik/voice/110wos7.mp3",
@@ -95128,23 +95133,33 @@
   },
   {
    "p": "zotik/voice/113y11r.mp3",
-   "s": 2757,
-   "h": "2125823efa0a0670815535fbbd17417a2c7a7c7cddee39cdea03bb81d6eefec9"
+   "s": 3456,
+   "h": "5b739aa8efc504703179c0252614cdd41bac1ae29d32c6b2f09872c20acb1a9b"
   },
   {
    "p": "zotik/voice/116hg3y.mp3",
-   "s": 3189,
-   "h": "90b12c53cc198f4ce51dab128a552af02bc5dda17d25fdbef05342fe18cce767"
+   "s": 4032,
+   "h": "9d0c5207efd518d9362de81ec85d466cf342b0692dd25553c58e1a4d017df5df"
   },
   {
    "p": "zotik/voice/116ne1y.mp3",
-   "s": 23349,
-   "h": "145cf235ea70dfa8d7217eb0e2451651f49e9e2848c8a872d9905b2e62791acd"
+   "s": 27264,
+   "h": "de1483944a31547a1bb29ce906f15cfac51bd62d5678818650283e704b959408"
   },
   {
    "p": "zotik/voice/11cknho.mp3",
    "s": 7653,
    "h": "ec3526ff4eba5b23764a72719cee694d09173b029f735e90a624ce6d445bf556"
+  },
+  {
+   "p": "zotik/voice/11dapya.mp3",
+   "s": 3189,
+   "h": "3350bf719511c96bde888d08f802e264e0e86cf547c20d4effae3330a7a1385d"
+  },
+  {
+   "p": "zotik/voice/11eerd.mp3",
+   "s": 29664,
+   "h": "00dc97373d28e685387a8edd3c85952444976bc62b919ac10583da2497536343"
   },
   {
    "p": "zotik/voice/11eml9w.mp3",
@@ -95153,13 +95168,13 @@
   },
   {
    "p": "zotik/voice/11ja4fb.mp3",
-   "s": 5637,
-   "h": "a8e0d1627d537bb722cecb395f7effc350c740917074455aaf59b5f82c94e7f6"
+   "s": 6816,
+   "h": "27adc656cf6d4ceed0cd7248c638e59c7c4a27e0b42f2f40cf9fc145b6c8c501"
   },
   {
    "p": "zotik/voice/11lh83d.mp3",
-   "s": 20685,
-   "h": "a8c5c3abf280e3ecddc874926cb8ad68a15e2b320d2eff1d97ffaf5e5aa6dc6a"
+   "s": 20256,
+   "h": "cdd286fd86f1856cc7b73fe7db3b44de1af43d690b3be793b31c1e2ec923bdf6"
   },
   {
    "p": "zotik/voice/11obw39.mp3",
@@ -95168,13 +95183,13 @@
   },
   {
    "p": "zotik/voice/11p2n48.mp3",
-   "s": 17949,
-   "h": "e2fc16b6f50fbc80e876abddc33d8b6e2b3e6130833b76727950a40d2279517f"
+   "s": 20064,
+   "h": "d1259aa95c0d278c95b00714d8f7ddea58024d31cd1bd544cc1e481933e05dad"
   },
   {
    "p": "zotik/voice/11qqq5c.mp3",
-   "s": 11829,
-   "h": "836f53f45bbce7a514552f2f0d9a29b7ad6a69f92a1e3c871f3558a70668f4d4"
+   "s": 10080,
+   "h": "53b6e835d5794859a8db468ba09093c360e349c0d3cf8426ab0ef81c6e36cf6b"
   },
   {
    "p": "zotik/voice/11t2sm4.mp3",
@@ -95183,18 +95198,33 @@
   },
   {
    "p": "zotik/voice/11x45sg.mp3",
-   "s": 18093,
-   "h": "b818028bb680b9fd879559fb29dfe0e573ab0cee774da6d284476a8c95b92561"
+   "s": 20544,
+   "h": "019710de6f60636772ccd956c72a7e8db6b2eb6a7162b349d37bc09d367c362e"
   },
   {
    "p": "zotik/voice/1253myy.mp3",
-   "s": 10461,
-   "h": "07b750a70b1092ccfe485a3d3af34576394d5e46849b143fe50b4ee41dc9e5b2"
+   "s": 11712,
+   "h": "963236b45f70b907530fc25704e9297a0db2850ea426020991f97c7f1045156b"
+  },
+  {
+   "p": "zotik/voice/126cw33.mp3",
+   "s": 35520,
+   "h": "85f06bed1f74cb0e04f1ea1c56e3f50b9a79d18f4d6d25ab487e06cbf70491c8"
+  },
+  {
+   "p": "zotik/voice/126noan.mp3",
+   "s": 36960,
+   "h": "5f7ae7bbedd6f2aedf442451f95cab32fed754b8e7bf886da5db5c6abeeb9d34"
+  },
+  {
+   "p": "zotik/voice/12bt0be.mp3",
+   "s": 4989,
+   "h": "84cb62f19febda087040f2f988a7406cf84ca2f7b49e8d4470679ef396feb7f3"
   },
   {
    "p": "zotik/voice/12cjf6c.mp3",
-   "s": 4557,
-   "h": "3a183f27f4095dc048533639502eabaa9f4983f7a5c224507d70d269f384c779"
+   "s": 7680,
+   "h": "99d1d9c07099e5b5a40bc7383fcaeb832b424f7dcff71666d7ff9561835305a5"
   },
   {
    "p": "zotik/voice/12d0oc4.mp3",
@@ -95203,8 +95233,8 @@
   },
   {
    "p": "zotik/voice/12d6hiz.mp3",
-   "s": 7797,
-   "h": "c7051ff31f94a4fc5181f5a9b489d51a2ed8b5a7bbf60334a8fe9adc01acab0e"
+   "s": 7680,
+   "h": "e792a4e6d750c4435f6ae4796b538c02342522d60efd63d350ca12583dfe5e7d"
   },
   {
    "p": "zotik/voice/12ddrzr.mp3",
@@ -95213,8 +95243,8 @@
   },
   {
    "p": "zotik/voice/12evc44.mp3",
-   "s": 21261,
-   "h": "373d8ccf4c37d3ba6a3e6bb4c12377dc91cfeaac503fc5eacf21a3bdb0211756"
+   "s": 24960,
+   "h": "0ee9712c6df7c04f6ec0bb4da3c286437d4c0e7368d1ea1c2b9208acebc75b9d"
   },
   {
    "p": "zotik/voice/12lm8io.mp3",
@@ -95238,8 +95268,8 @@
   },
   {
    "p": "zotik/voice/12oexag.mp3",
-   "s": 19389,
-   "h": "2fa667bc267df1cfb212f35f3f98a2e8288cf5e88056cbe2d8e5d07426cee190"
+   "s": 20832,
+   "h": "adf348df2372261b5dc82b52dd50aea879e777112abd989ea60ad309cf4b04a7"
   },
   {
    "p": "zotik/voice/12qfkff.mp3",
@@ -95258,28 +95288,28 @@
   },
   {
    "p": "zotik/voice/12yy70l.mp3",
-   "s": 30045,
-   "h": "2049dc94bb20f7b6404ca751b1ec53902cf9c1f1188032e396e1c7d553605bfb"
+   "s": 33792,
+   "h": "6baddb1371b0d6ad7e2b96df4f48f4cd33a598b3ed7a7f2812e2f2157fb45271"
   },
   {
    "p": "zotik/voice/132salu.mp3",
-   "s": 9309,
-   "h": "ebf921832c503729740451d1ae8a8bb12ca058fa19aa3ad079c03dedaf521178"
+   "s": 9120,
+   "h": "cbdabb749deb529e7cbc6abb217f083c837e804df806de1773aa3e9e616bd12a"
   },
   {
    "p": "zotik/voice/135q3bu.mp3",
-   "s": 9669,
-   "h": "5b24ad319fdf2cb869786265f53fb1aaa981b0ebf7f9ea76c251e89959454444"
+   "s": 9696,
+   "h": "1cefbccd1e911e9fc231d9f9127b91b16cf7910357552459f81ee66d4ca5a14c"
   },
   {
    "p": "zotik/voice/13c6l9n.mp3",
-   "s": 15717,
-   "h": "aa671d10c31e07ae33159e7455bd5d0816bbd00eb432f529d31df285e27888cd"
+   "s": 14688,
+   "h": "deb0d6144597d69d07416897726e776a4e7df1c1234534a583bacad62867ed6e"
   },
   {
    "p": "zotik/voice/13cwmnv.mp3",
-   "s": 9597,
-   "h": "38a6a47504b406dff0bc5ce21f5687f12a76069add43068e8b648c727f31bafe"
+   "s": 12384,
+   "h": "e3fd7bc86a302f52e31bd96930ec5b96b5d71b24245c461b0590bde857c81a20"
   },
   {
    "p": "zotik/voice/13dr3ly.mp3",
@@ -95288,13 +95318,13 @@
   },
   {
    "p": "zotik/voice/13g5hps.mp3",
-   "s": 25797,
-   "h": "5b760b6eab1528ec830531788f969e3d3969ec8d73423056316a5d4faf1fd269"
+   "s": 26592,
+   "h": "5e472285e50039d994476a82afc1f93fe6efd3ed7086b9cbbe29e5870b8f8f3b"
   },
   {
    "p": "zotik/voice/13jz8kb.mp3",
-   "s": 3405,
-   "h": "1c02f398a9138b9b8cbc56c38cb2a206e03316163ba5294c2711901f7b5add35"
+   "s": 3552,
+   "h": "fd3e9c2eb895bdd209552e3888a61c2fa78acdde317ac5cd0bfb4ce7a90eedcf"
   },
   {
    "p": "zotik/voice/13lyrf0.mp3",
@@ -95303,13 +95333,18 @@
   },
   {
    "p": "zotik/voice/13nkm0p.mp3",
-   "s": 21045,
-   "h": "ea827f389e7dc9a9a22ce4956e832f39991f6a16158cf271bfc38431e566cf3f"
+   "s": 27936,
+   "h": "de02bad226960d1faab29066863e216e8250b84713cefb0035ff9bbbb7817b93"
+  },
+  {
+   "p": "zotik/voice/13t63hz.mp3",
+   "s": 32640,
+   "h": "e604cf64ad6a9bf4e391ae06f0fab19ad1e4bf1fddec03a7fa3290aa2ba02aef"
   },
   {
    "p": "zotik/voice/146zoea.mp3",
-   "s": 12261,
-   "h": "57be05e830caeef7ae533393136baae7a7306921b4e00a908cb69ec5e755f65d"
+   "s": 12960,
+   "h": "786a4fe478ca93a2c308f0fa4264aab86301d258fe6384afdc6ffdb6b5f4d5c4"
   },
   {
    "p": "zotik/voice/1495lsu.mp3",
@@ -95318,33 +95353,38 @@
   },
   {
    "p": "zotik/voice/149psxw.mp3",
-   "s": 11253,
-   "h": "08410522a236b078af1c004040758ba1b24d6f9e36b9cb4c4e4f41e613224948"
+   "s": 13344,
+   "h": "5b80fc86cc1540639e504b68dd57984661c2d898e672298dc369a3764569d0de"
   },
   {
    "p": "zotik/voice/149wypw.mp3",
-   "s": 19893,
-   "h": "3fab8f6dda0b13414d85ead55d5ab9f0cbbf72d3dd658c482197109462f71f8d"
+   "s": 27168,
+   "h": "527fc168e7143046b278bf3d24a9fa0eb1b8a3d7c410aa0b0e24d7d724326c30"
+  },
+  {
+   "p": "zotik/voice/14dbthp.mp3",
+   "s": 43872,
+   "h": "319dc57e15a70766f17f6e2e2accf196ee66382ac7f8ee415f245216b5fd6469"
   },
   {
    "p": "zotik/voice/14dj3yp.mp3",
-   "s": 8373,
-   "h": "044228df1856fa18ed28fb79c2bcd937f456ec8edcb953ce0090689e4bd1b1b8"
+   "s": 9984,
+   "h": "43861b509577267d33b340c520a0b9ddcfb6255e61985edb25c6369bf6c2bfc9"
   },
   {
    "p": "zotik/voice/14f91ta.mp3",
-   "s": 15069,
-   "h": "dccd66ff293014e070ec2785094d29936c64aebf3a58ac609fca508d0529ba30"
+   "s": 12576,
+   "h": "e2964616e76536d7ccb638de501047089cb70c935dd0486bcf2e422d399a82b6"
   },
   {
    "p": "zotik/voice/14k0er4.mp3",
-   "s": 17733,
-   "h": "9fb85a96b85a24925d696a8020d1df284a3b1feb4719f4e5e48ffbdf5909756a"
+   "s": 17088,
+   "h": "9c6a85f2a6f0b503dab0164b163f68f21eeda7cde82a0fb2951750714417774b"
   },
   {
    "p": "zotik/voice/14kriu3.mp3",
-   "s": 18309,
-   "h": "d88102270ebd87db0821641ad5133642a39be2de53cb53bf41e192a8dfb41183"
+   "s": 20064,
+   "h": "7ddd83123e0c4db25e234706a66858590ec1841cee797a364959b7a2d2d67b71"
   },
   {
    "p": "zotik/voice/14pmuh4.mp3",
@@ -95353,23 +95393,33 @@
   },
   {
    "p": "zotik/voice/14rw6yp.mp3",
-   "s": 18237,
-   "h": "315ec98a9f27059eb936be288877846610263713d8fdef848ec9dae0b57c2387"
+   "s": 21024,
+   "h": "2c72cde896ed6c884d97909b9b68cd0bb22470cd1c4df505d781e424b35cf59c"
   },
   {
    "p": "zotik/voice/14wgbrr.mp3",
-   "s": 12189,
-   "h": "d84093be8c9f159ff1edf61cf4051f0d84c02d9b7f5555071ca8ecee714aba35"
+   "s": 15744,
+   "h": "db5516a18f81c95047201350479ab1e43b6d5d52b38beb70dedd1f9190168510"
+  },
+  {
+   "p": "zotik/voice/14ydbap.mp3",
+   "s": 8805,
+   "h": "bf92e47333ff557576ffb5d1ab669ef2027d63e1117ace41d81ee69bfc26e730"
   },
   {
    "p": "zotik/voice/150q9x3.mp3",
-   "s": 14781,
-   "h": "e3956a61afa19c8e46aa4bd8d242b7ed127c421344b606f15e3fd629b889d779"
+   "s": 14592,
+   "h": "9c494873d8c3849d301855c6691f753b4366733b97a08377085045e4c90433ed"
   },
   {
    "p": "zotik/voice/1554yml.mp3",
-   "s": 13341,
-   "h": "e07b5dbdfe7dec7bf3496e258ccf16b7151ddbd6b364aa96d1979990dc14c977"
+   "s": 13440,
+   "h": "af1e3211d7a057c3ddc8cb4f389f2dbe4e7efa3b62604da976b790abbdde1d46"
+  },
+  {
+   "p": "zotik/voice/155zmq9.mp3",
+   "s": 10245,
+   "h": "1e9f9b127d8eb4c5cb650bbe6e18faa8015d2b4bd4e0859a3c1f43cefd387cae"
   },
   {
    "p": "zotik/voice/1568vpt.mp3",
@@ -95378,13 +95428,13 @@
   },
   {
    "p": "zotik/voice/157ptc0.mp3",
-   "s": 17877,
-   "h": "17616e753c1e90fd4c2f37fc5a1fcf2572f0834944e6fcf22382780576db7bea"
+   "s": 14976,
+   "h": "b67b4dded995014480044b2760956e44666d3e4b4b456dd5b21485c5d7e963bf"
   },
   {
    "p": "zotik/voice/157u6n8.mp3",
-   "s": 4341,
-   "h": "78de1371dda7cdb317a8bd6e2a28cacd4b3a497f2f800bd4b0977248405d600c"
+   "s": 3360,
+   "h": "55469d47f088e61f6f402516e1b3e5b6a06ff896cb01776ec8ee8aafc45e7099"
   },
   {
    "p": "zotik/voice/159luim.mp3",
@@ -95393,28 +95443,33 @@
   },
   {
    "p": "zotik/voice/159rhnn.mp3",
-   "s": 13197,
-   "h": "b8231b6427341dbf86183e5443f1d002be22a076f3ef4a41d4026d44e086248c"
+   "s": 17376,
+   "h": "2fae2b0302b8a9627d9620fb487b0c5a120119509a2e1da32083eddd66aca6de"
+  },
+  {
+   "p": "zotik/voice/15affct.mp3",
+   "s": 40032,
+   "h": "29052e5aeaa8c3664eb89c084f302f3d48a788533fc7d2a37ded30cd851855fa"
   },
   {
    "p": "zotik/voice/15b8iqw.mp3",
-   "s": 21189,
-   "h": "b1dc421664140b11e6e6845c6f5a77c0b2cc32dc9ecc823bfaf0bdeab79b5e49"
+   "s": 27744,
+   "h": "a6cd80ded1b97696e82b299350ff47e1a0f7eae76f1063f71542ee5fe297fb38"
   },
   {
    "p": "zotik/voice/15bd66m.mp3",
-   "s": 27597,
-   "h": "a5e0f28c77d4a1eef3c0db1bae3586c44e7a55cc83cfb475385c92528710c0e3"
+   "s": 28416,
+   "h": "538a4b3a68b5c07aac0aaeabfad9dc13a2aedd767cf36103383ea413c3b73ff2"
   },
   {
    "p": "zotik/voice/15hdl66.mp3",
-   "s": 4269,
-   "h": "5078221f1b65ebbb5fa7653b4943fd6c5f79384c3bb68ef3754a35704fdb6139"
+   "s": 4032,
+   "h": "73feaa7578044b5f99c06bf1c7db64d602b2fcb81dda5b59704ca2e55659ef6e"
   },
   {
    "p": "zotik/voice/15hryfg.mp3",
-   "s": 12477,
-   "h": "9d9d3e9fdf4b1f4ce470fc63f1e2a72be9c55f70ab0cc14905f5a4abdddd2567"
+   "s": 12288,
+   "h": "ea892e591ae9e1e5bb93630dc80e79832e226d95bfb15aedeb5e46f8ab9297dc"
   },
   {
    "p": "zotik/voice/15j24d3.mp3",
@@ -95427,19 +95482,39 @@
    "h": "68801f4776865091d8f79e45b0937f9d7a6365079d382c0c8ee5246755f06d1e"
   },
   {
+   "p": "zotik/voice/15mtmb.mp3",
+   "s": 2109,
+   "h": "d494b4ece045c4e83b8d7cb650f362ac3a2479f3eaaf57918f58f7e5af2e5498"
+  },
+  {
    "p": "zotik/voice/15p1m73.mp3",
    "s": 8589,
    "h": "57806426a1d240182d2028055faf42bf4b2d8f0ebef2e527609731c62eda203f"
   },
   {
    "p": "zotik/voice/15qf4ze.mp3",
-   "s": 21189,
-   "h": "a28c6fff3479b2004925c2072bbcf882e5a3cd0e627118d1557c561a2581e838"
+   "s": 22176,
+   "h": "34cde82bd9ca64dd845d9c895b8d0c187458300664d611c8d9872d67ffc4a038"
   },
   {
    "p": "zotik/voice/15xb2ce.mp3",
-   "s": 10677,
-   "h": "5155362a895b8d4af5e062b52cd34eca51f6b9eafc7d3b8ab9895e13a58815c9"
+   "s": 11328,
+   "h": "fc3062d8ded54e81a6c6d7e072331ab1d8f89bdd8d2e2f779bee4cb0161feabc"
+  },
+  {
+   "p": "zotik/voice/15z5wsq.mp3",
+   "s": 5637,
+   "h": "84370e552ac35d997332915d6e9d0bfadc83ad1bb94d582c9c2c5313c64c9034"
+  },
+  {
+   "p": "zotik/voice/1620p36.mp3",
+   "s": 24141,
+   "h": "d9ca47006d9dc5554fd0a0de7f178dab470e60cfe31a652b3ea069a7c4e3b2ed"
+  },
+  {
+   "p": "zotik/voice/1687b3y.mp3",
+   "s": 45888,
+   "h": "b2459e6a04cb5a5a27d003b06435898adfedd93c62339e50781039dbd8ab895a"
   },
   {
    "p": "zotik/voice/168sbog.mp3",
@@ -95448,28 +95523,33 @@
   },
   {
    "p": "zotik/voice/16bbw0t.mp3",
-   "s": 16005,
-   "h": "6a8b426507482986ec18beda9db4f2a90e902367e7b38167a94665ae7a3937a8"
+   "s": 12288,
+   "h": "8439afdaec69f34261c104e099a09542c46b90d18040cd9a1676e82b4fd3b4e2"
   },
   {
    "p": "zotik/voice/16d2o8o.mp3",
-   "s": 3981,
-   "h": "2ee05542a0cf4fbb62bbfe8abd30fa684d3d7f9246b4f852fda3ff44f1b6518d"
+   "s": 4416,
+   "h": "df3f3e64b2e1b39d7923049797a54276d5177b12dd025dbe80d0ed6bcfda3f5a"
   },
   {
    "p": "zotik/voice/16jw4gl.mp3",
-   "s": 25437,
-   "h": "bfc41d4dffcf5efd58f912d3299db85b6221a208fe4418218c5f27ddb19b33a0"
+   "s": 26496,
+   "h": "f49c0a0c8fe4debc51ab1d55fb544f888917d4d09278e726df1ce1573bb92827"
   },
   {
    "p": "zotik/voice/16mik3u.mp3",
-   "s": 23565,
-   "h": "24a45e0e5286e69f4f987cc485b339ca791979cf7f0db4b1bf34c182f8ad2d1f"
+   "s": 24000,
+   "h": "0a2cf23b81090b2a4e77a34adc85047594cc91cc2a1791833361de26cf3801fd"
   },
   {
    "p": "zotik/voice/16pqyyn.mp3",
    "s": 10533,
    "h": "2d62f081ee8fff342466e86d5f37df5f091bbe43961f9af56212c324004a93c0"
+  },
+  {
+   "p": "zotik/voice/16rodo1.mp3",
+   "s": 37824,
+   "h": "67fc49f68fb0420624ef63dd14d719f17a036fdf093838b25cb17808eed5ec0f"
   },
   {
    "p": "zotik/voice/16tifld.mp3",
@@ -95483,13 +95563,13 @@
   },
   {
    "p": "zotik/voice/172xmmy.mp3",
-   "s": 14277,
-   "h": "822e48f9a26b69e1b66a612e5163e3636df025377ce48805b0d4b4187edf3609"
+   "s": 12960,
+   "h": "5a0de0fc855edacf8fa6c5d6148dddac530b600fb3026996a53302ea5b37a38e"
   },
   {
    "p": "zotik/voice/17410fn.mp3",
-   "s": 19677,
-   "h": "c34d159b12003a14b1c974ac8a4a70ccffcebed84283e41fa8eff7f3a9d93830"
+   "s": 22368,
+   "h": "6f31a049d9234ec889870dc4c6e0eddd63a0af9f8b4399983b172b8daec9e077"
   },
   {
    "p": "zotik/voice/174m4el.mp3",
@@ -95498,8 +95578,8 @@
   },
   {
    "p": "zotik/voice/177atrq.mp3",
-   "s": 7005,
-   "h": "b36f3ca862a7d6faad58da70b0a9f5ad5590a2e61644056224958bde963c0f4e"
+   "s": 8160,
+   "h": "08c73657e64205ec566fea9c17fcb5165086a19f233f3aa287e3b6178d73b53c"
   },
   {
    "p": "zotik/voice/178q3dv.mp3",
@@ -95513,13 +95593,13 @@
   },
   {
    "p": "zotik/voice/17e062k.mp3",
-   "s": 30765,
-   "h": "295f382372448d3310c526ac36d0d213380aa84add0d51291e9e772cf06c4041"
+   "s": 39072,
+   "h": "938c605743e40769c66587077e427b6eeea4ae70469d3aee4d84eda2b42b0acd"
   },
   {
    "p": "zotik/voice/17fm9xa.mp3",
-   "s": 6141,
-   "h": "0dd18c8de40cf6a03d885c1192f0c7bcb4f72608dc0a4aed3d21ecf2583bf8c6"
+   "s": 6144,
+   "h": "8653873e42f63908d56f75ca2f5ef53a9172fb3603e4ee3735dae4bbcb83c47b"
   },
   {
    "p": "zotik/voice/17p4amg.mp3",
@@ -95528,18 +95608,18 @@
   },
   {
    "p": "zotik/voice/17pza80.mp3",
-   "s": 6789,
-   "h": "6080641089490581f2e8bbc988e2c9c5ca0f9035285f49eb672d0eb4d837453a"
+   "s": 6336,
+   "h": "72b02017f25d8ed8308fd75b2a7911bfdb9a9f26b98ede3ce57dec974f94c278"
   },
   {
    "p": "zotik/voice/17tj73l.mp3",
-   "s": 13917,
-   "h": "8c944cca99e1a2b61950b5d210df1cb48c71cbbd0c04674f7c811f849c25fd9d"
+   "s": 14304,
+   "h": "7adb14bdee565c3679d8c90f27ecc3aabb3f4fa1c7f4bc05741c5ad59f5b725e"
   },
   {
    "p": "zotik/voice/17xhhu4.mp3",
-   "s": 9381,
-   "h": "edb2a5d3ce012424f2971527471c995ced7c8cdbcd48fc3d83bc3f1f8a3e3614"
+   "s": 10944,
+   "h": "357150adcd8a108eac2bbc4b3eb3d671e75b99e90d579814508c7dab1ce7c4b2"
   },
   {
    "p": "zotik/voice/17y653w.mp3",
@@ -95548,18 +95628,18 @@
   },
   {
    "p": "zotik/voice/17yx4sc.mp3",
-   "s": 18237,
-   "h": "813a2526036ad7e0ec87f34624ad4048efa51896e5df61c46bc594b6249b6b13"
+   "s": 22464,
+   "h": "4bc96763a1afb4425460aec0e84187ae0bb16a54df675f6924be3c8715ba6b5e"
   },
   {
    "p": "zotik/voice/17zp6uf.mp3",
-   "s": 13197,
-   "h": "ebf7e9e632ce3765a6fc614fadde5884b96f0e671636b5958395e388ea701378"
+   "s": 11808,
+   "h": "b23c0c050fd4487cb96b53135cb0f707a400cde2d7bccd71f46709709d1b5796"
   },
   {
    "p": "zotik/voice/181id2h.mp3",
-   "s": 17157,
-   "h": "29a9519783c145b36393990b34ed6ac16efdf00982c8d3d06bba63ff24c6daf6"
+   "s": 17184,
+   "h": "c8b0bf6f52a89de5ae8aad1412e5791c310ce8d05e5a8d164e1202c1af6eda43"
   },
   {
    "p": "zotik/voice/183yntv.mp3",
@@ -95578,8 +95658,8 @@
   },
   {
    "p": "zotik/voice/18fn8jn.mp3",
-   "s": 26229,
-   "h": "4cbbc9cd539eb3ae2efd862b03571d98e8145df85491651c3d5484a38271aab3"
+   "s": 24000,
+   "h": "77dc59939c165750d03ce1fc9b633fad36494b29ac090e167eead6bf220aa865"
   },
   {
    "p": "zotik/voice/18k8dkk.mp3",
@@ -95593,13 +95673,13 @@
   },
   {
    "p": "zotik/voice/18q50p2.mp3",
-   "s": 29037,
-   "h": "3a83b11bfa626e40a70ef22e60cbd24bff520ef6dded9e171a86ebd1431c37f8"
+   "s": 38400,
+   "h": "c0fb3287caa8b8f80f8708cb12ae235457629335a669245256aa50fb93c21a08"
   },
   {
    "p": "zotik/voice/18r7ofg.mp3",
-   "s": 12045,
-   "h": "9ba03793b13efdf34dc35eafdfd9e27ee98fbe86e8e07c67d6e1390100f5b310"
+   "s": 14112,
+   "h": "bd287e6cbf748c1c3b4d3fe02fdb61cb40a3753be893683e5b7338a6d8e72b67"
   },
   {
    "p": "zotik/voice/191aane.mp3",
@@ -95607,29 +95687,34 @@
    "h": "403acea83af4ee4991361c65fd91c19d4f4b78851ae23116b054dd16395e964a"
   },
   {
+   "p": "zotik/voice/1948a7.mp3",
+   "s": 4413,
+   "h": "103b5201114456763b10a7b612d2e353bff7f3dbf0dc84e7da093c627a19fb54"
+  },
+  {
    "p": "zotik/voice/196qkdm.mp3",
-   "s": 16005,
-   "h": "bda2db8e6c4476ed5e8b5f278c4ff68be02f2582e39aaa6acbb927e46885846e"
+   "s": 18432,
+   "h": "1a2d645cfaca69c572c839817c17ada3ae4a4d0fedcd9b9589fb67c3c982b95b"
   },
   {
    "p": "zotik/voice/1979uh8.mp3",
-   "s": 11613,
-   "h": "680fa8f6286a9abb0a5965383d1e30d5190ad755d137fc94869e84c71cdf10c3"
+   "s": 16128,
+   "h": "1e5014638840ccedca95684d7c713141aa08ced2a66ec17cf1c8acbb6f872d71"
   },
   {
    "p": "zotik/voice/198g27i.mp3",
-   "s": 8661,
-   "h": "fca670a96212ee419e5cb5f157c04929ba142d7e8600047ca7b6002dd2063c8b"
+   "s": 9120,
+   "h": "a946b5e21c521b28d3574a7b895d327261eb627dd3fb1deca79cc0b5d910f20c"
   },
   {
    "p": "zotik/voice/199z6oq.mp3",
-   "s": 17733,
-   "h": "121291eca21d71d53762c8775e57a35b7281b651aacd9193fea6c1c569ae0a39"
+   "s": 20352,
+   "h": "3571e3ec843e4012e3b86dfb38dc52ea51e12f0430f990a2408b292ceed7fda6"
   },
   {
    "p": "zotik/voice/19a12qh.mp3",
-   "s": 17733,
-   "h": "31a872eabd87c24825e460c876f138aa5113374178021eafb4ddb0f7d3f85ab9"
+   "s": 21504,
+   "h": "3259547558e4b0d3604a32309cc46e6bbccbdda1768acfc70c3e74a46b3ff926"
   },
   {
    "p": "zotik/voice/19c57x5.mp3",
@@ -95638,8 +95723,13 @@
   },
   {
    "p": "zotik/voice/19gx367.mp3",
-   "s": 15285,
-   "h": "7a5e77ca1f5041f0771ebaf439cc6e3e6e8c6488ae127307f42853d198d18614"
+   "s": 16800,
+   "h": "deb49e6605c06699002fc454cee390e26844d6d7031c02a380a6acd681d1cf84"
+  },
+  {
+   "p": "zotik/voice/1a05jib.mp3",
+   "s": 35040,
+   "h": "0bd4820f945d62441c1d8471131346efe19ea2c670f730a51a7a60de32c70777"
   },
   {
    "p": "zotik/voice/1aacawy.mp3",
@@ -95653,13 +95743,13 @@
   },
   {
    "p": "zotik/voice/1ahheb3.mp3",
-   "s": 17949,
-   "h": "d67a4157166895841ca59b1eeb97ac13df4ae309f743fb8edf8b999f53c1ae69"
+   "s": 21120,
+   "h": "eece67b4c022ccd94bcfa269dfedde6cc1e38319abe3a42ded46ab921d44dacc"
   },
   {
    "p": "zotik/voice/1aijm9w.mp3",
-   "s": 16581,
-   "h": "2c5d25fc3f43732de57a900810371c5699f25426fdcdcc58d803ce17dfb23aa4"
+   "s": 15936,
+   "h": "4a83e21ec09312214bd3502491fb4f5200d2160d2db9e55851415dbe76e84fb4"
   },
   {
    "p": "zotik/voice/1amlw3.mp3",
@@ -95683,23 +95773,23 @@
   },
   {
    "p": "zotik/voice/1auobr5.mp3",
-   "s": 8949,
-   "h": "0519e9aad36842a80430c24847d31f249742529e5155ff80cbc64ef18fed4586"
+   "s": 11520,
+   "h": "737bc0789dd08cc9fd53479898140ac2e3e2fb2d7d7393859490ad03a745a3ba"
   },
   {
    "p": "zotik/voice/1awx1km.mp3",
-   "s": 9669,
-   "h": "0cc73d46f4e174c8cafd932f2f012520dd3ab77c2da51b2c28b8905be1c4f968"
+   "s": 16032,
+   "h": "54e3f6a85d8d68de874fafd40008269c97e1beeebdf70bfa4465f22f93798892"
   },
   {
    "p": "zotik/voice/1b0zk2e.mp3",
-   "s": 11037,
-   "h": "6d1cbb8400a6b755ca7b49bbb3e7e020360e81885755e9ef24a25af355e777ba"
+   "s": 13920,
+   "h": "c8d5908eaee185b410dda5f7428e6c85ddb569cde5ff9ef09025b42287716dcd"
   },
   {
    "p": "zotik/voice/1b6kwj7.mp3",
-   "s": 12189,
-   "h": "0c4e4f05806c99974bea59648f331686da5d293e3e2b9a7fa32cddd6f8d4def0"
+   "s": 16704,
+   "h": "16c7b3d194681d956fd3abce21e5f3111b5aa2e48ce57085667adaaf632bb176"
   },
   {
    "p": "zotik/voice/1be7qxi.mp3",
@@ -95712,19 +95802,29 @@
    "h": "4fa8bfe964de45285900719668de4c34d087c9d88c32f4f073a3ebafce7c4913"
   },
   {
+   "p": "zotik/voice/1bgp3pw.mp3",
+   "s": 37728,
+   "h": "78ccff00f2031b0b527346631ebcc4b85085de816f06893dc5ce58fc3ff4e637"
+  },
+  {
    "p": "zotik/voice/1bjjqkn.mp3",
-   "s": 18453,
-   "h": "79b11167b7e3acd9bc9297c93f10fbb0aafef16213fac9a5855aea684cc8368c"
+   "s": 18336,
+   "h": "74b411990f02cf153c2452ec5e398116c3578c3050e7d4bdcbdd49a7bd9554f2"
   },
   {
    "p": "zotik/voice/1blr5us.mp3",
-   "s": 16077,
-   "h": "d03971b8d9578143d1c303c21355b2530903a0c511cdd393abcd6680e32687c0"
+   "s": 16896,
+   "h": "b03f4a752f7dfb5344cf710caab16c99a7d0086e347d33ec65e2b37789212037"
+  },
+  {
+   "p": "zotik/voice/1bvge9e.mp3",
+   "s": 22656,
+   "h": "64ae6f1dd1c6517b0874e2cdae9a298ff720c2bcbcc96f4a8711a59a41ac7bdb"
   },
   {
    "p": "zotik/voice/1bzwp9j.mp3",
-   "s": 21981,
-   "h": "3b2f0eb2cdd315002b054d62ae5499e6965ee144cd4b361f3c4f3bea97c0e41f"
+   "s": 18144,
+   "h": "c6f04169d0ea88404eebebe252c063da754547c4954310c7967954b5ee7e2dd9"
   },
   {
    "p": "zotik/voice/1c312o4.mp3",
@@ -95733,18 +95833,18 @@
   },
   {
    "p": "zotik/voice/1c32r9f.mp3",
-   "s": 21837,
-   "h": "db62d4715c0c37664d32ab4b7ed02a274a939016b7b76b1f5b92653d2511cd10"
+   "s": 19968,
+   "h": "9a139f05c85ea51f1e56c08a47b8265e29a87dae4bd8e6f7c602d82467d00af4"
   },
   {
    "p": "zotik/voice/1c7b8pr.mp3",
-   "s": 22269,
-   "h": "d9c9fffd96bcf9b8eaacb6647021cc88d621dbcc015e3394bc8d62251eb9ce70"
+   "s": 23616,
+   "h": "097a621cda2d345092e57498b3768d9bb2827591c980499775ca62134d82a164"
   },
   {
    "p": "zotik/voice/1cbrqoi.mp3",
-   "s": 4917,
-   "h": "a12accf204ed51170218582a76dd24a81aa0b27656bfc6568147a78ee48ac7d7"
+   "s": 4608,
+   "h": "30ae063f4e9571e6a1454854ac0ca0ca590599f4c18ef1f1829ae22e88863cd0"
   },
   {
    "p": "zotik/voice/1cigv1b.mp3",
@@ -95757,9 +95857,14 @@
    "h": "a93f5a1be28ca615c24b2b3224eee32189a5483d4ef124d454eb65a25e7239f7"
   },
   {
+   "p": "zotik/voice/1da3vc5.mp3",
+   "s": 22944,
+   "h": "63117fee7da17ef16abddeb7a202576a7bd32e3b262009199554894c21a9cc24"
+  },
+  {
    "p": "zotik/voice/1dir8uq.mp3",
-   "s": 14565,
-   "h": "92c6cce01c54ac479e4b17a37275e4567e8f4cf3361609dcb4f2d7d8be2933a2"
+   "s": 22560,
+   "h": "1107140ce664119a9d271a20cb6f76fe6edcc0836df0a44414f101308328badc"
   },
   {
    "p": "zotik/voice/1dk34nh.mp3",
@@ -95768,28 +95873,28 @@
   },
   {
    "p": "zotik/voice/1dnj9g0.mp3",
-   "s": 9957,
-   "h": "bd04440c71b13f54def0546b6e158d70ccee3f7704902ad266a5878ba628ca22"
+   "s": 11808,
+   "h": "633b6f17b474220ce0f7c02eacb11c8b11093b58b12e3500896a89424e0c0d87"
   },
   {
    "p": "zotik/voice/1do5ivd.mp3",
-   "s": 3333,
-   "h": "29bb02d8da9d66726a6965886b0dbcacc1fb843f50e58b6f1a2178f95c7337f9"
+   "s": 5376,
+   "h": "2425d6de32e3a78f688d0669b6fe8ff1c2875e3fe35591533d807e1068e60753"
   },
   {
    "p": "zotik/voice/1dof4ob.mp3",
-   "s": 35157,
-   "h": "65fb501e110fcc5915f01ea33609987092aa803bc5a2b8485d60a46addb08bb5"
+   "s": 36768,
+   "h": "280f3d12051a34bf9f78fc857092781c40700f5ce7dbafb15ec9265d95738765"
   },
   {
    "p": "zotik/voice/1dpf94m.mp3",
-   "s": 19677,
-   "h": "4abe3ff5ce823b22dbe8477b746aae111ca1c29b677a7f88f0dfc2900b995bd6"
+   "s": 26400,
+   "h": "824c0d6ae99f412c8fd792f49d82c73189392ad55275c1b35820acd99fab43ce"
   },
   {
    "p": "zotik/voice/1dpwm4t.mp3",
-   "s": 6213,
-   "h": "f2edf1910a76bc3ca18ac01dae069dcb914b80ef0e585012fd3744cf3715e28c"
+   "s": 7584,
+   "h": "c7a1198a1c7b4beff9887f15994f19bab8db6056ca5445b4c04e8e3638a5034f"
   },
   {
    "p": "zotik/voice/1drv53o.mp3",
@@ -95798,8 +95903,8 @@
   },
   {
    "p": "zotik/voice/1dw62vj.mp3",
-   "s": 6285,
-   "h": "be6e002d05163b6548a4eecb16ed79fbfab9e58636b7c8e5fa891d1a10e91096"
+   "s": 7584,
+   "h": "b485b43fd6bb8b094c9284188112e59bb63066cc2f9ec676aa6570480a77d8be"
   },
   {
    "p": "zotik/voice/1e0rmfg.mp3",
@@ -95808,28 +95913,28 @@
   },
   {
    "p": "zotik/voice/1e194ek.mp3",
-   "s": 8661,
-   "h": "db722afd42146641348cb14f1ad537e6d3b15a6a8ee016552ab9bde9d3655524"
+   "s": 11904,
+   "h": "4072957ba7ccab529d475466669d1ca795cefefad0a47c1b411c4ba8dfc1d2e5"
   },
   {
    "p": "zotik/voice/1e42e73.mp3",
-   "s": 16005,
-   "h": "4ea6e6f55dea63e49f26372f78fded445aa25bbb5024e28079b7019d047c006c"
+   "s": 20160,
+   "h": "eee88ca8189cdfc2239527ff8105bcc34f9ab9618c78b1c22878668dc40663db"
   },
   {
    "p": "zotik/voice/1e59tnw.mp3",
-   "s": 20685,
-   "h": "cae6122425895f0b6bac3a4b16d93a78d03c88e76ee578f01b12010b4a5bda0f"
+   "s": 26208,
+   "h": "30a3e4482e3070c94bf609e26d2dc80f6fdcf08108b767f085d1df77b8c6b58c"
   },
   {
    "p": "zotik/voice/1e7t7hh.mp3",
-   "s": 24861,
-   "h": "253fd0f2b7f8ece42fb074df9b1a4694d6ad152378574127d66c1d29e30e49c2"
+   "s": 28032,
+   "h": "88765f13c055028e0253faa41b8d346921ac9cc45461aa4dd247be27182153be"
   },
   {
    "p": "zotik/voice/1e8iih1.mp3",
-   "s": 20469,
-   "h": "e6c13099f2da69a50aabf56524bb3ec540b6e41c9707e8b5f5ca56da336144b4"
+   "s": 19776,
+   "h": "84168d1e38fbfb93c8378ab60644f7643f3de514d9d43bd3ba6214a9af48b31c"
   },
   {
    "p": "zotik/voice/1ea7yah.mp3",
@@ -95838,8 +95943,8 @@
   },
   {
    "p": "zotik/voice/1edud3i.mp3",
-   "s": 16437,
-   "h": "70dcee8afac31644925ecfeb31e7289d979166236f64518cc730c5d6b1aabeb3"
+   "s": 19008,
+   "h": "fa4fd76710a91879fccc7b9d057d68e27a5486887df527fc790d6feef8c7112e"
   },
   {
    "p": "zotik/voice/1ehjt40.mp3",
@@ -95863,23 +95968,28 @@
   },
   {
    "p": "zotik/voice/1ewsskq.mp3",
-   "s": 8445,
-   "h": "7bdff928108b5ad400ae3469aed26c9212491a7d37f2e2a4ae862bd38896de84"
+   "s": 8832,
+   "h": "77f6592dc7acc525e21da4843f5ce27372c3a38253390d8ac1e35cf08562ace9"
   },
   {
    "p": "zotik/voice/1ewyiag.mp3",
-   "s": 11613,
-   "h": "84731b490692f28a4a7b7321d1ffc6f403cf427ee1e9b5e5607f2029f47ec3a2"
+   "s": 9024,
+   "h": "1a75883609449dd58e691b004046847c3be1c676a15c5a2f3547a426a6d7f4d8"
   },
   {
    "p": "zotik/voice/1f0l00j.mp3",
-   "s": 14349,
-   "h": "da8ce6699ff9f977f606e26130950232b4cc4be3dc0dd3a7886a9a088f71641c"
+   "s": 16704,
+   "h": "aaa5ad140e5f25fdb73ac5d8263042e045784445dbbea769bcf6944cdd721d37"
   },
   {
    "p": "zotik/voice/1f3krsu.mp3",
    "s": 8373,
    "h": "25a77909963958c3ca3620a74fe2f55a02d6e45b721f6a1a7e3ba192df2b6bb1"
+  },
+  {
+   "p": "zotik/voice/1fdol1b.mp3",
+   "s": 16224,
+   "h": "4aae63a9332f68ffafbdef4334ae1e9d42a590fe9dbc6a8400985e8f1fc0e28f"
   },
   {
    "p": "zotik/voice/1fkmi2m.mp3",
@@ -95888,13 +95998,18 @@
   },
   {
    "p": "zotik/voice/1fktr5z.mp3",
-   "s": 13701,
-   "h": "db56fff7db9866a54574a560670e530194bdf1ee40eb5c4fdb3e8d28f8d53052"
+   "s": 18144,
+   "h": "684826c34e953f5a787716ea6df1120aa23147de78aa1aa7c5a7dbddc8f8c1da"
   },
   {
    "p": "zotik/voice/1fnd8zk.mp3",
-   "s": 24357,
-   "h": "c836bc7d4eba3374599f8a3b4c8d4c180062a75bbf1eb2da563be15010942c50"
+   "s": 27264,
+   "h": "46ee2c7566f839e449f815d97920b96cf3b7ad87307603297c91b8932ec31daf"
+  },
+  {
+   "p": "zotik/voice/1fsem6b.mp3",
+   "s": 18453,
+   "h": "741a02706de3bf1b430aacf563dc4c49a26e4986649595f0c73dfa5382b778b5"
   },
   {
    "p": "zotik/voice/1fvpcz.mp3",
@@ -95903,8 +96018,8 @@
   },
   {
    "p": "zotik/voice/1fy1pwm.mp3",
-   "s": 17517,
-   "h": "144167463adeaf8de90d4503719e25c5da93d74e474e709a953f2dd5eac08769"
+   "s": 23136,
+   "h": "8a5b12324634b6a500ab8b771a4bc7010faaba865256d1b623ef7729be370d96"
   },
   {
    "p": "zotik/voice/1g2xt0i.mp3",
@@ -95928,13 +96043,13 @@
   },
   {
    "p": "zotik/voice/1g9hlhz.mp3",
-   "s": 18309,
-   "h": "5a0ae60d91f78ba26d2ecaaa710a47db09ec68fd4ccd422c98a426a5e7b8e730"
+   "s": 22752,
+   "h": "18fe0cf7ee7290c808f0d8a39196cbe19b0351a65853f27dc07070855381256f"
   },
   {
    "p": "zotik/voice/1gfa6o5.mp3",
-   "s": 15285,
-   "h": "0b497893a57570c4371f8ce96b8c7feca0fd3e4066143dfc14bcdec30e06c919"
+   "s": 10944,
+   "h": "0e76366d9cc44a7b59cdcfaea4e9e61a1f0bf8ac3a4e356d2f89987b9dc48975"
   },
   {
    "p": "zotik/voice/1gqkh82.mp3",
@@ -95947,19 +96062,29 @@
    "h": "0ea8b7dc6121c7a4af7bbd3ab9169cdcf4d466396f710f91bbc38e84551c1102"
   },
   {
+   "p": "zotik/voice/1gsem9q.mp3",
+   "s": 18144,
+   "h": "f833895cc8771f900649aa3d6d2eb8788519c8cc9cd29293f6f0a61d1a793590"
+  },
+  {
    "p": "zotik/voice/1gt1vri.mp3",
-   "s": 21405,
-   "h": "5313d7bc9693060fb83a9ac4c162f736fc44655c2ff0ad298219131e538fa99e"
+   "s": 26784,
+   "h": "41dbccae46a3f468b8a000677e4e59e81c9be897e644cecdae6c77c01290566c"
   },
   {
    "p": "zotik/voice/1gtgd1r.mp3",
-   "s": 31125,
-   "h": "531c35043fc12e70abe2a4f195ad7b8ce896974697e3fdbab21f3fe73d53c6f9"
+   "s": 35616,
+   "h": "474df01219cfabc4e742a1c6c41f7d2be4fd09de64aec2867df46ec2c0821d32"
+  },
+  {
+   "p": "zotik/voice/1gtimhm.mp3",
+   "s": 25728,
+   "h": "a028cb167d649800b51f164d22294e475c01e75ec7ac9bf4c3c8717d1414147b"
   },
   {
    "p": "zotik/voice/1gz7mpw.mp3",
-   "s": 21909,
-   "h": "1a1103288c582ef5156eab88f7610ac90725ce409bfad447ed88362781a62f66"
+   "s": 26400,
+   "h": "81cb45536daf4560cae8d0c1c1089e90746ebbdd12f3e1f0a96a151b7d68b94a"
   },
   {
    "p": "zotik/voice/1gzcfgy.mp3",
@@ -95968,13 +96093,13 @@
   },
   {
    "p": "zotik/voice/1h1d35e.mp3",
-   "s": 15069,
-   "h": "9227e6e90a890a68814fd5ee727cc81988ef46a0ae91034e9ce9a7c4b1e5f79c"
+   "s": 14400,
+   "h": "dc72772b0bd4c8c626f4502d3821a341b4b4f46861f10fad8d7572df7457d459"
   },
   {
    "p": "zotik/voice/1h5gbm8.mp3",
-   "s": 5565,
-   "h": "e00307913ecca84913288f52b746091169c5096a2945468b7710aca063779119"
+   "s": 6816,
+   "h": "5135e5b0c000ae0c380183a4b104e6cd73fd89ca2e475bd3368f74e65836ae8b"
   },
   {
    "p": "zotik/voice/1h6nemr.mp3",
@@ -95983,8 +96108,8 @@
   },
   {
    "p": "zotik/voice/1h6vb3z.mp3",
-   "s": 13557,
-   "h": "c7554069bfe627e92fb6c449f15182e757a39a478abe2588e230637b7dcefcc5"
+   "s": 13152,
+   "h": "4af80554f3ec657f840931e1160b29f4fd82163b363bb36d3c0243b7e945f568"
   },
   {
    "p": "zotik/voice/1h7dph8.mp3",
@@ -95993,18 +96118,18 @@
   },
   {
    "p": "zotik/voice/1h87snl.mp3",
-   "s": 17949,
-   "h": "6ee7b83d544767c86a4fa7f9850ac84c96df76f35d59afad2059ccdb762614be"
+   "s": 17952,
+   "h": "632c5086a18d789b970d1e54f7830951f6568756b1b47d8f25e4ee1f544cc09c"
   },
   {
    "p": "zotik/voice/1h93cq1.mp3",
-   "s": 5853,
-   "h": "de531670d25810fbc7614e8b3591418110600a888f267f5371ec0e1593820060"
+   "s": 7008,
+   "h": "041e2f200ed6ddb54be0bf7fa828e95f0093042a79c109c8401774dc3218828a"
   },
   {
    "p": "zotik/voice/1hbdwto.mp3",
-   "s": 11829,
-   "h": "93d8e1be42aa0f037eb12fd15ea7617ee6b8aa3c463981c4563dea58a03d6fe7"
+   "s": 13152,
+   "h": "3ab9f796ffd274588d88352cca710a920174e72ac12a2a254b3c4a27ef17a209"
   },
   {
    "p": "zotik/voice/1hc30s4.mp3",
@@ -96013,13 +96138,13 @@
   },
   {
    "p": "zotik/voice/1hclbuh.mp3",
-   "s": 11973,
-   "h": "c65ff8465ce45886dccf3bee47a8ca4605ae594b9ff384ef59975e9ac8aa10c2"
+   "s": 12768,
+   "h": "4654e3eeb499dc07df5c8b7ffecaec4539b4042950920ad6181b5aa0b6e02846"
   },
   {
    "p": "zotik/voice/1hcxz7x.mp3",
-   "s": 16509,
-   "h": "3058429e35c1fd62b20f825556e4f3439fa65349e9743f837818e1801248750b"
+   "s": 26304,
+   "h": "4d24ed4b4b98e9f085acd45a69826d609acab630a9b4100c594766d12010a012"
   },
   {
    "p": "zotik/voice/1hdaqnp.mp3",
@@ -96032,9 +96157,14 @@
    "h": "a95c6ad6c65136108db551eae80c435ea157f5f5945b1c95ca0fde8d4d8a507a"
   },
   {
+   "p": "zotik/voice/1hedxqv.mp3",
+   "s": 18144,
+   "h": "09646ae2a76758071e3d4c9e676ed80695c279021693cb3138b50e0655d14cea"
+  },
+  {
    "p": "zotik/voice/1hfgmht.mp3",
-   "s": 10461,
-   "h": "e24ea7e9117105ddb730c275f5c7228a00eb944fb05b83cad40d8b4f6122ff9b"
+   "s": 10368,
+   "h": "917aa7cb22da5d897b6f8016e5b3850245755c4bdbb7e4dfc6c8e8cb4f3e4478"
   },
   {
    "p": "zotik/voice/1hiob1f.mp3",
@@ -96043,18 +96173,18 @@
   },
   {
    "p": "zotik/voice/1hq9d38.mp3",
-   "s": 8373,
-   "h": "3b7d40c7d11e8c7c81685a4474252c86c396a15abeae17d7708968e453770be0"
+   "s": 16608,
+   "h": "274eae2a8e5ecf2566d9bfd5d0bda6f514245fe15d7b71afb58225b94dd432c8"
   },
   {
    "p": "zotik/voice/1hrlk44.mp3",
-   "s": 19461,
-   "h": "e31df0fa8ec7936c19fc8466ff6c358a324a55700f6296be97bab7be9ab3028b"
+   "s": 25920,
+   "h": "2da76159f58f658b4a045f0fe28de1c86f9dbef72709d3517be2bae7847a9da0"
   },
   {
    "p": "zotik/voice/1hskl3j.mp3",
-   "s": 9885,
-   "h": "401808b57bc545f2042f23c32fdb109c703538dc30ed904f7e07a7a8631dbd1f"
+   "s": 12576,
+   "h": "a64a4be4fb49bddc0ce67822845a0077b81383d451488cdb2230639667f80b8c"
   },
   {
    "p": "zotik/voice/1ht0k2h.mp3",
@@ -96063,48 +96193,63 @@
   },
   {
    "p": "zotik/voice/1ht5exz.mp3",
-   "s": 22053,
-   "h": "5c7f0e68f05fcc497f8e939b9f7bca931c31acb35682ac828733d7a44c000131"
+   "s": 22368,
+   "h": "6967048f8787318c42d36df4338f9547e5403b22d487ef9b9e9d93278110e7dd"
+  },
+  {
+   "p": "zotik/voice/1hvaq5k.mp3",
+   "s": 22848,
+   "h": "3872d157284c9706a80b5c53e7263fc4c9637bbdfd3f536e5334575679290508"
   },
   {
    "p": "zotik/voice/1hvn6a.mp3",
-   "s": 13629,
-   "h": "29a421816aed549f946e9ad4097500bd56f23d3ddb00055f48c5673768f89a7b"
+   "s": 15360,
+   "h": "7c277ece5d59be9e3ae1a34c007f84eaacbb2c82d0ed216c5500f31ca220b7e8"
+  },
+  {
+   "p": "zotik/voice/1hyw33s.mp3",
+   "s": 16320,
+   "h": "9b6e0f79dc33a444fe7889bf45d3dd1cd714d53eb28defbb3c85292f4b9c8511"
   },
   {
    "p": "zotik/voice/1i0bcqt.mp3",
-   "s": 17229,
-   "h": "020c0b468d13ba5fe34e25331491633c76339dd36473da601d932e8db70ea6df"
+   "s": 27360,
+   "h": "2a89ea9e4f564ec75372d9dfc9f7226cd7ea5858459b51271321412000134b4e"
   },
   {
    "p": "zotik/voice/1i319hb.mp3",
-   "s": 7797,
-   "h": "e7232c02ce51381544b8a0d6ac8ccc97d70786321ca59b5d30255383555e3820"
+   "s": 9984,
+   "h": "8547e2716aac27c56b5d45d9e2e9c23611c1216966a59c0fbe5fb4ce666a568c"
   },
   {
    "p": "zotik/voice/1i4xlcm.mp3",
-   "s": 19749,
-   "h": "a20b33b3c9ca92eeea80bfa270380af60080699827170154834906deb0bdeda7"
+   "s": 26976,
+   "h": "cf30d9ae021bfaac3795687492944a763ac7e4d4642b248f36f0f407dd6ca12f"
   },
   {
    "p": "zotik/voice/1i9h1yx.mp3",
-   "s": 25365,
-   "h": "c446fb9139d60b4fdaf5509707b7c596ecaa397bd670c2fb505be40b569ada3f"
+   "s": 25152,
+   "h": "1e4c1ef8dd249acb3a8c8195432264452eeec311bc565fb4dad372850830f743"
+  },
+  {
+   "p": "zotik/voice/1i9jgxr.mp3",
+   "s": 6285,
+   "h": "f0ebbfd485ea508c1a8f97f828008443f3aa7803c43027f32c676d7d7b4c118d"
   },
   {
    "p": "zotik/voice/1ict098.mp3",
-   "s": 19245,
-   "h": "3b6a7ac3b235a42560af3c5a919651f3aba436cd10e44d47c537fd3e5bea0f17"
+   "s": 25344,
+   "h": "905e70e64b05cba997cb518b797d146c4108f3896a376696f388fd7c88894b83"
   },
   {
    "p": "zotik/voice/1ihs86m.mp3",
-   "s": 8949,
-   "h": "63168e2961c135d992d9f10795f7197b6329580b789a4a59318964342ca7178e"
+   "s": 13056,
+   "h": "d21aa29d7225850d8debe805e76af14907dde98cf6e403e9b605545a85560192"
   },
   {
    "p": "zotik/voice/1iijaci.mp3",
-   "s": 15501,
-   "h": "bd5b24154e338bc07287a9fd24255098cf9ccd6fd4278e181f8fe010ae41c3c7"
+   "s": 21312,
+   "h": "d08f32a7abeede12ff41b07046f518e3b3b02b42190a36a8a64278ef54dd3aad"
   },
   {
    "p": "zotik/voice/1ima3s7.mp3",
@@ -96112,9 +96257,14 @@
    "h": "28678650129f48b54309f87aa484f24cc3e8e962b742c204ea7bc52c355ad19d"
   },
   {
+   "p": "zotik/voice/1imw69w.mp3",
+   "s": 17280,
+   "h": "96c2a46d89a5689e98439f68c3c157d5b4e10279684b4ec66619410139e1a2f7"
+  },
+  {
    "p": "zotik/voice/1inddjm.mp3",
-   "s": 13341,
-   "h": "6f8b9d542a58bd266a13bb3db765a36733bc31037731a5f074029ddd556de333"
+   "s": 11040,
+   "h": "41ce533bb38cb30548656e75df4394a5022040a01ef9d388f84b012767db344f"
   },
   {
    "p": "zotik/voice/1inu0cs.mp3",
@@ -96128,38 +96278,38 @@
   },
   {
    "p": "zotik/voice/1iqrzdb.mp3",
-   "s": 29973,
-   "h": "d678c2806964aa66b0e7b7852d928947dd72be8aa63cd8733ac9721c34825003"
+   "s": 32928,
+   "h": "b152e7e025cb821b5279c4b55c60ae8f2269918ba6a50889be0d90d63f161047"
   },
   {
    "p": "zotik/voice/1ivnqcn.mp3",
-   "s": 15141,
-   "h": "45317cbc541a9a6f2888e0a539fe8e184ab7a4f0e37b89c5c7c5621053ef1122"
+   "s": 13440,
+   "h": "7f9208859f21350cc5e036aade2246745b7c3a4b1d8889a371101ea67182a6ff"
   },
   {
    "p": "zotik/voice/1j6qlsm.mp3",
-   "s": 15501,
-   "h": "760654faa62376aca913091148dd8c3e2971a57ef0722700a9e139d0a124f890"
+   "s": 20160,
+   "h": "6f45a0433dbbb3e3a2956e36c9a5a63700b4affd56bd8b22e9c69cc574f25cc7"
   },
   {
    "p": "zotik/voice/1j954q7.mp3",
-   "s": 28533,
-   "h": "a51b406cc4bd96504b8a2a4bab10e06670d3313c5381264aac9a6d738041aff4"
+   "s": 37344,
+   "h": "807e5acb1f3113da51cc8c43748d35e84355115cdfd5de26dccf8b30494d073a"
   },
   {
    "p": "zotik/voice/1jckjpf.mp3",
-   "s": 6069,
-   "h": "1649f5592d61b1557d84f4aaa766545f3e2088b621d011ab0b89fe0f780d7290"
+   "s": 8064,
+   "h": "9d72deedf3ae5c16a846ecaf6e5e6af2489ea6239923b7101177e1b60fe22e90"
   },
   {
    "p": "zotik/voice/1jg6ylk.mp3",
-   "s": 15861,
-   "h": "1faec3c92ef486a16abcc1887148379d41eabae18da19b2ec76c9421052249f8"
+   "s": 16320,
+   "h": "f0bddfae34ac6abdd84391fb13541d17691792035b3b16d0b5d338cf0b32572c"
   },
   {
    "p": "zotik/voice/1jh298i.mp3",
-   "s": 25293,
-   "h": "e4befdbfad82e2bd261ded439859a0bc0675838a9d79ab7b5ea8aa2616bc16a4"
+   "s": 26784,
+   "h": "5a479fe47544d8956637be243418ac353bbb7752c0c1520143058c04f31193e9"
   },
   {
    "p": "zotik/voice/1jnj8cp.mp3",
@@ -96168,8 +96318,13 @@
   },
   {
    "p": "zotik/voice/1jox5er.mp3",
-   "s": 11973,
-   "h": "fadda2acae8d47e6f9374b64c2ae51febc42f6d693d7f2a92c58a79e1300a428"
+   "s": 8352,
+   "h": "01aa683b131080e85189f1bcc475f1920d4904441c243a344f9c842d14db672b"
+  },
+  {
+   "p": "zotik/voice/1jpybky.mp3",
+   "s": 21216,
+   "h": "ee0573c779877e7c55f35bd6b2099b813512e96c42c47e7294efc95202ff727e"
   },
   {
    "p": "zotik/voice/1jx98in.mp3",
@@ -96178,38 +96333,38 @@
   },
   {
    "p": "zotik/voice/1k1seah.mp3",
-   "s": 11253,
-   "h": "63800422426a9be1c7915d3c6441f2e382fc121ca48c31d17b796a8761b780ab"
+   "s": 16416,
+   "h": "139600891c045d08ff151df8860a31b3968b56fc7a62f859c6bb8f0ccd72ed0d"
   },
   {
    "p": "zotik/voice/1k7dabk.mp3",
-   "s": 29541,
-   "h": "4a93ce238c3b2beba2b4f6fdcf49008e3cd9778b2a20b9800787a7b92154ebf9"
+   "s": 27360,
+   "h": "a1e4ac3a42457057615aaf42febeea412652c06e0443aa11fe52dd076fac4c22"
   },
   {
    "p": "zotik/voice/1k89vdp.mp3",
-   "s": 29901,
-   "h": "74bc3f940665884357c3e759d6ff80a8de36f1337eb1ffc3a64026e7495a1189"
+   "s": 29760,
+   "h": "f6f58b073e35d07a0dc360e1bc3a62e642a1b75d2d049bd8a8b371e6cd2610ea"
   },
   {
    "p": "zotik/voice/1ka4q6.mp3",
-   "s": 27957,
-   "h": "2fbf53dd9730d94b60c74f56f9bf8d0d3e42c81547736b8bf655f39a4b4dcc50"
+   "s": 26880,
+   "h": "a35f59190928360726ed3f1c38f3c601c2067d02d4a4c52660743c05c6d63457"
   },
   {
    "p": "zotik/voice/1kcbe6a.mp3",
-   "s": 20541,
-   "h": "615d28e6ec0871f40ba4488f41e49b6a6f04a66e13d5f6942ee9b835664edccc"
+   "s": 20544,
+   "h": "88a9f5299215d71313f2c9d2f008ed1b9fbdc424e296f8ac851082eac55508fb"
   },
   {
    "p": "zotik/voice/1kcxb6o.mp3",
-   "s": 11037,
-   "h": "a57c0224f9a2c0aa23844ba98a2a281b587e9236fa05ebcc48fed615615a2f6b"
+   "s": 9984,
+   "h": "6f0a0f28c5c08ffc20cf9d0e9121d18e33386f05721df63a00bac42144038587"
   },
   {
    "p": "zotik/voice/1kcxskc.mp3",
-   "s": 11181,
-   "h": "a79ccdf0e3b40d67c3966516e2032870bd6c9dadfaa432daa8e0005f5b911e27"
+   "s": 17568,
+   "h": "aaa8653cc2b09da8f850162a019ffa1d746be1d8811498e9dd35624eb9087453"
   },
   {
    "p": "zotik/voice/1kes3uf.mp3",
@@ -96228,38 +96383,48 @@
   },
   {
    "p": "zotik/voice/1kxzf7c.mp3",
-   "s": 10317,
-   "h": "1dfd4511ea9cb8fffec3f791f83e11c53fa36a0a39f21070479fdb5dcebf3642"
+   "s": 13632,
+   "h": "d39e7d1978ed2e86792dac22073933993887b05922920f57c161d62dead3c77f"
   },
   {
    "p": "zotik/voice/1kyhhj7.mp3",
-   "s": 29829,
-   "h": "d3a6489c045f2715f155d0489ac5bae456cbf90f744a762e61a08aa2b95b0c9b"
+   "s": 33408,
+   "h": "4c89f999fc2427e16106a0325edbd0eaa962f76b103fa1f93c66b2930ae66d72"
   },
   {
    "p": "zotik/voice/1l0cw6w.mp3",
-   "s": 23709,
-   "h": "48bbc47a25c56bceb467d94bfb33fa3464f520cebe0b2ce9b7a75f547fd9611f"
+   "s": 27648,
+   "h": "0add90c33a1b9dd3e0ab2b88adb32fbb83cfd6954fc8e7bbbc03e36cc6009c8c"
   },
   {
    "p": "zotik/voice/1l5dr8n.mp3",
-   "s": 16869,
-   "h": "0635ca59001479726dfde878a69cac28bcf3c3f2207a99c8677d6fe4bad7980c"
+   "s": 18048,
+   "h": "1170f90c3a2dccaef377ffd7caaf0efaeaf8ff3d7bfe2fcb345e7e2b04c8d1d5"
+  },
+  {
+   "p": "zotik/voice/1lbi2ut.mp3",
+   "s": 34464,
+   "h": "be162b5d7d7ba51fd0f7ca00d521083d0f1ec494a7a31e1823b690e7d6ac193a"
   },
   {
    "p": "zotik/voice/1ld8ohv.mp3",
-   "s": 33789,
-   "h": "555370deacf59b4a9e17b3e0ca6f219d35dc1c97970e759e70ec20d60cf11fa7"
+   "s": 41184,
+   "h": "f6247c33dcfa938d4439173fd2e32d12bf3399aae9b7df211132b8d890907442"
   },
   {
    "p": "zotik/voice/1ldrhbc.mp3",
-   "s": 9957,
-   "h": "a0fd548ddbfa8776b3bbc0d9cdc0d88eeadb1eb740cf6bfffe0e802e1c74c7b1"
+   "s": 10656,
+   "h": "32decf58a98424eefabd42ee49b61a9cbf1bfb7015be7d417ba3dd40aad74fef"
+  },
+  {
+   "p": "zotik/voice/1lebjy9.mp3",
+   "s": 17664,
+   "h": "e957b6c12c701e643ebfb66e310adc9c24b12e884aaae2cb15a00bf45e59c851"
   },
   {
    "p": "zotik/voice/1lo79g4.mp3",
-   "s": 7581,
-   "h": "d90fe770f7e2c26b75bb445f3989b32102379f506be92e9ca6e5952c2a9a74d5"
+   "s": 9600,
+   "h": "53a4a5140a2517e6f12a628f11beed77b23e672336890d72c7928123c042bfd2"
   },
   {
    "p": "zotik/voice/1lpe62h.mp3",
@@ -96273,13 +96438,13 @@
   },
   {
    "p": "zotik/voice/1luw2wz.mp3",
-   "s": 7221,
-   "h": "b3287cb91ea0f0ca86c53e66c473c85a2c05fb407ce449eed6de6bead7424173"
+   "s": 7680,
+   "h": "07bd6468a7cbd0ea557ddae57b8e86e0019261435a767488f7fdb19fba0c25c9"
   },
   {
    "p": "zotik/voice/1lwb0k8.mp3",
-   "s": 16365,
-   "h": "d4a1ebe43fb0e2d3c2415bef9c382a8f200fb340382eb81bcc42bdc267c4499e"
+   "s": 16800,
+   "h": "6b0189495cfd452c058990204369f05b73a45566dbce73c3aac5283390a92f38"
   },
   {
    "p": "zotik/voice/1lxghk8.mp3",
@@ -96293,13 +96458,13 @@
   },
   {
    "p": "zotik/voice/1m8rsus.mp3",
-   "s": 13845,
-   "h": "f469fbc210a65ec464829cef65412f43361924eb0f8d56a1d97b4cccba908f0f"
+   "s": 10944,
+   "h": "f3e9e6d8e312ba1ef1eac5ea3771aa8d36fbc483bd9e3665749dceb2ec92524d"
   },
   {
    "p": "zotik/voice/1mjqbpa.mp3",
-   "s": 14637,
-   "h": "b82eacff88bab662ed49c9d719b7d9b04af4be7503b6556517d92326778b3e01"
+   "s": 13152,
+   "h": "1e435e2ca50f5c864d89f4afebe9e97ec9919de39d19db75edb73114886ff618"
   },
   {
    "p": "zotik/voice/1mm1ien.mp3",
@@ -96308,13 +96473,18 @@
   },
   {
    "p": "zotik/voice/1mmmrlz.mp3",
-   "s": 13845,
-   "h": "8da44b03cec6687878a2f4257751d03d5e5ff926ff19312fb93417426ff87a15"
+   "s": 12480,
+   "h": "06a6bf167f594e142a8ccf8d560efdee5bc9c91dc0151e37dac5168013031be9"
   },
   {
    "p": "zotik/voice/1mncz98.mp3",
-   "s": 7869,
-   "h": "8ac716260e1c210ed0f4cb6a6defcee9f5d4f1df7027f65d61b0a2c011a4c239"
+   "s": 6720,
+   "h": "e926b0876a2f8a05538f60e8492b8bebe921894d667eb87a7e95fd5fa3ccae9c"
+  },
+  {
+   "p": "zotik/voice/1modw3b.mp3",
+   "s": 4773,
+   "h": "3e6cf6a75be13ce8aba3276c153756267081dc8856d80e2ec227855291b4079f"
   },
   {
    "p": "zotik/voice/1moefyy.mp3",
@@ -96322,9 +96492,14 @@
    "h": "08e045a996d7953620950a648577b23db0448c7374bc857fd06d036f8ed87775"
   },
   {
+   "p": "zotik/voice/1moxgnb.mp3",
+   "s": 36960,
+   "h": "5fad5b52d3aac5d6d4dcaf977afe2f209fc384e1b67667191aa1c8efbfb904fb"
+  },
+  {
    "p": "zotik/voice/1mprfv6.mp3",
-   "s": 26589,
-   "h": "8f851d73ededd1a45fa7f7f4cb569bbafd8403dd81b4d58a9c350ad6d9a06392"
+   "s": 31680,
+   "h": "ead65f2f87d3113b538be91dc4ba7690290faa17d6876ac7eeccf4c6eeefe13d"
   },
   {
    "p": "zotik/voice/1mpxz1k.mp3",
@@ -96333,8 +96508,8 @@
   },
   {
    "p": "zotik/voice/1mu212j.mp3",
-   "s": 9597,
-   "h": "ff918491525494b91ab69bc0d7dcdf7e6da39dd1bdb15f339024c6003cb49bbe"
+   "s": 10752,
+   "h": "768e1c417741508f4abc0a08512f3b23d75580c318c9ac8dfa5e779dfc254353"
   },
   {
    "p": "zotik/voice/1n0ezug.mp3",
@@ -96343,8 +96518,8 @@
   },
   {
    "p": "zotik/voice/1n4qo84.mp3",
-   "s": 5205,
-   "h": "c1066ea0afcf02ab9bdd4f7beb53b2c73af56f3d55f8b70eef282374002a486e"
+   "s": 5664,
+   "h": "dec253de4cff64ec8ec6e27206128d6eb62de0a2bfd80acf55f2f1ad931485cf"
   },
   {
    "p": "zotik/voice/1na3fcp.mp3",
@@ -96353,8 +96528,8 @@
   },
   {
    "p": "zotik/voice/1ncushm.mp3",
-   "s": 18597,
-   "h": "d0bb9ce39b7929a192bc8a613fd2a2363124444b567f17c47e6e5a1655569de8"
+   "s": 22368,
+   "h": "32b12781c1f021952cd88d08f7e959f1729c70edec5842012883592e3499af14"
   },
   {
    "p": "zotik/voice/1ngsa4l.mp3",
@@ -96368,13 +96543,13 @@
   },
   {
    "p": "zotik/voice/1ni9gbp.mp3",
-   "s": 12333,
-   "h": "1c9adc81bcb7672446d9f7cc6ca8270025a11e45fdeef07a06c439e1280ff04c"
+   "s": 18240,
+   "h": "bc777feb6eb9e0868491c91c546a3cae1e9e9b0b82b67969c41fb1108cfee166"
   },
   {
    "p": "zotik/voice/1niusea.mp3",
-   "s": 11541,
-   "h": "19bd1def5091cfaf6084b48bd724561d968f8d7e3c8ad7355ba5d6b8fd9d353d"
+   "s": 13248,
+   "h": "fbae4eddb4acd0bb74f61af77e03ca37fb9c4dda4a7aac562ffbbc183006d6d3"
   },
   {
    "p": "zotik/voice/1nkyx0d.mp3",
@@ -96388,18 +96563,18 @@
   },
   {
    "p": "zotik/voice/1nta39x.mp3",
-   "s": 23925,
-   "h": "59875d3eb254ce79be538773793af5346c115953bbb223f476f38f35f1fc82d9"
+   "s": 19392,
+   "h": "862d1b9b77479ff6aa0c904188642bcff56bffb5366425f6a86efad497c220b5"
   },
   {
    "p": "zotik/voice/1o0wdw9.mp3",
-   "s": 7797,
-   "h": "d8e39532eaf96091bb01de09c63c2d304425f2d706493f943f571cf3d9fd094b"
+   "s": 7872,
+   "h": "e0e6480526ca95906ac20d879441ed629125d21a726d49097969d8c33b9f4bda"
   },
   {
    "p": "zotik/voice/1o50v0s.mp3",
-   "s": 7437,
-   "h": "2141859842878599f051b6804ec71f5d69b435a840af712af622e0cb9763d16e"
+   "s": 8352,
+   "h": "725e54da97adfb54b270bafcd53321138ddb4e8a4f2200ab044fff2c372e08f9"
   },
   {
    "p": "zotik/voice/1oa414q.mp3",
@@ -96408,8 +96583,8 @@
   },
   {
    "p": "zotik/voice/1ocshe6.mp3",
-   "s": 36381,
-   "h": "4da910c367c15aea837c40c0751d608cea9848c4ff927928b8712766a512e19f"
+   "s": 39648,
+   "h": "d711a28afd80faf609fa42f7f05356977b488c4ef343f3cb2c1bc2a8864bd8cc"
   },
   {
    "p": "zotik/voice/1ofevg5.mp3",
@@ -96418,8 +96593,8 @@
   },
   {
    "p": "zotik/voice/1off3b2.mp3",
-   "s": 9597,
-   "h": "d3ac9916cd0fc840d33e09e6a855b790d3dd15e47a11b85aff7ee43b40fbfe51"
+   "s": 12288,
+   "h": "464dfff6d5507cb83d191fb521cef0ede05ab082eeb03d790fa9f1bbd703fc11"
   },
   {
    "p": "zotik/voice/1oq8opl.mp3",
@@ -96438,63 +96613,68 @@
   },
   {
    "p": "zotik/voice/1oscg5n.mp3",
-   "s": 8661,
-   "h": "d1d48711e6bd95ea4752db3c2fcbbcbf2acc2e54c6534d0814856dfc55f03916"
+   "s": 9696,
+   "h": "3b626eae925f11babd5ecb85eb8a329a564666187dbd864d084b759c87ff7e1c"
   },
   {
    "p": "zotik/voice/1ozqrca.mp3",
-   "s": 10677,
-   "h": "f913edc2b89438a6583782976ba4ef36ba09bf332f76266b1610d4b874a809f2"
+   "s": 16224,
+   "h": "2f9c3e2f3005443d7a0e444726c9595df05cd21ef8cde2195573eeb10333e37d"
   },
   {
    "p": "zotik/voice/1p12nbe.mp3",
-   "s": 9741,
-   "h": "6c3315b9284f78b0e445eab6992b7793069321d9bd0aebbfcc5434630ce3560a"
+   "s": 10944,
+   "h": "4da12859b6675f26e4e8d3cc981f19fd762297ebabcc995da8933cbd77aea8de"
   },
   {
    "p": "zotik/voice/1p1uq3d.mp3",
-   "s": 18381,
-   "h": "2fb3bf6cb9c4c2a7951adc4e3b8f552ac4c46d25bdf7f3bea1a3865712ded62b"
+   "s": 16320,
+   "h": "4e7f860d00c37e733c1390161c847831e673e6dd3d2dd148f2fea64f67bb8e05"
   },
   {
    "p": "zotik/voice/1pbqou5.mp3",
-   "s": 18669,
-   "h": "9d2a97c45275db61c325bce34b74750a406367515f54972dd6c97e774d2b580f"
+   "s": 21984,
+   "h": "fb809a97b0c5025812926892f31b41b5402a9ceb39328513806c976c1fcaa15c"
+  },
+  {
+   "p": "zotik/voice/1pbue5g.mp3",
+   "s": 30432,
+   "h": "4f6734151b35166c051ae07db42e735a605b5d0d503a716e92c11b2eef2a6f19"
   },
   {
    "p": "zotik/voice/1pf6xjl.mp3",
-   "s": 17445,
-   "h": "6f094c0b15b3d276045a581c075a47e93cbba3e246a537fb51ca4e6adfaa2a53"
+   "s": 20256,
+   "h": "bab97ddf97f449f609150a90e7d6c34e780dd3fd78489fb406e29440afb132cb"
   },
   {
    "p": "zotik/voice/1pgrq24.mp3",
-   "s": 12981,
-   "h": "0a6c7d859d4dd41a828b7c3f690ab81a436f63e4fb18a8e38ca97d6c013c19ff"
+   "s": 17856,
+   "h": "816b22dfe08db6ac5c01ff5c3c2a7d46e9b65bfa1be6ddaeaf863641a50648b6"
   },
   {
    "p": "zotik/voice/1pjj26a.mp3",
-   "s": 20757,
-   "h": "6dbf0b5bf0112174531866746a4042d37b2b2317754d4fa32fa4d1768ab7bb87"
+   "s": 23424,
+   "h": "b9611f1d133917280ba6c0dc4aeedddad43af8c584c286969ec2f9d5f9e95b39"
   },
   {
    "p": "zotik/voice/1pu9a1r.mp3",
-   "s": 16509,
-   "h": "9e3d6fd95b63720ca69abb2782e751970925c98e2e15135887efaf2f620b6910"
+   "s": 24096,
+   "h": "4d5df9e15eb85eedf6504439e0ea7f45f4a3bd506402f128e031a265dc96dbc1"
   },
   {
    "p": "zotik/voice/1pudi4t.mp3",
-   "s": 16869,
-   "h": "a2598b807a9db85f7f20c4525eaa78ff507db7a53655b76ba6013414e205ea86"
+   "s": 24096,
+   "h": "22a6d8c51c3675c9ddf32dcf2618ff3c41800fb39abf0757e30a70bdb19fa1e6"
   },
   {
    "p": "zotik/voice/1px482c.mp3",
-   "s": 6357,
-   "h": "4929743d8ef7d588838588e2c185e852333b3f0f582b724f107fe90e9a7291b9"
+   "s": 5088,
+   "h": "c8e1bc9bef25be71e0b551ad721249697048261c5d4bc992445566ef3645f1ce"
   },
   {
    "p": "zotik/voice/1py4nhf.mp3",
-   "s": 20037,
-   "h": "8b6935b9c0077f9d48a54d6961f4a575c5bf128c8d80904340bae80f35631a06"
+   "s": 23136,
+   "h": "2afba1a93b4b16c7e23ff62f78ddc39c6b7d0998d3ee3fd9d2efd058fb70a7ad"
   },
   {
    "p": "zotik/voice/1pyjski.mp3",
@@ -96503,13 +96683,13 @@
   },
   {
    "p": "zotik/voice/1q4czl5.mp3",
-   "s": 4125,
-   "h": "3cd6d1e38ff62b665a6190d60e379c357e389303ce89983e72df4360c9ed5873"
+   "s": 4800,
+   "h": "58d9299719a469dd5695f6f427d7d68a6f9f2700614d6becc8177177a5fa0b74"
   },
   {
    "p": "zotik/voice/1q5w4up.mp3",
-   "s": 15285,
-   "h": "ded838879b000640eedc6a041ddc4aceaebc9f917cefe932647ab2f5ee1213d1"
+   "s": 16032,
+   "h": "152ff30aa7145242faae7a3075bceb5d739aee95b47a7f9714ca978018f02d54"
   },
   {
    "p": "zotik/voice/1q7y0gg.mp3",
@@ -96518,13 +96698,13 @@
   },
   {
    "p": "zotik/voice/1q8kmbh.mp3",
-   "s": 13053,
-   "h": "9621596f5d0f68eae24c705894abfa0d2d62099c2f92eb23e1b9ab84692be939"
+   "s": 18528,
+   "h": "659107c47365288a6a6b2f448681b3b8573565003cd620a234638650271fe342"
   },
   {
    "p": "zotik/voice/1qi6dv0.mp3",
-   "s": 14133,
-   "h": "e85c9901450bbdefbc27bac9c60722c5fb70fcbd819a018dae84a9887190bb36"
+   "s": 17664,
+   "h": "c76e9ea450562cfd6839a7f7d71e28bcb4ba8cbbf08dc509a4bb27bf54a05787"
   },
   {
    "p": "zotik/voice/1qo0dwh.mp3",
@@ -96532,9 +96712,14 @@
    "h": "e9b0eacd53d35094f8646433adf16a13f406141aa602e22236905f82fd3f49cc"
   },
   {
+   "p": "zotik/voice/1qotkpu.mp3",
+   "s": 18144,
+   "h": "a2d3345b3d76426e42256089808367a4deac1f2b087119d93cb7ade1c4dd2f57"
+  },
+  {
    "p": "zotik/voice/1qpl9vw.mp3",
-   "s": 29829,
-   "h": "3ea4dc3c646a8b44bd7ee171e8d9f090129ff6ad7cadd38e1ce4b3b4ed0c842f"
+   "s": 37920,
+   "h": "ff08d5e1ca879008b2eb8518b84734bad175cdaa334993d52f295ff8bd928321"
   },
   {
    "p": "zotik/voice/1qsovit.mp3",
@@ -96557,19 +96742,24 @@
    "h": "20af67db38d89c7ff14269e7697fd6af32b3aefdaf646f2634c131de20a149bd"
   },
   {
+   "p": "zotik/voice/1ridk2b.mp3",
+   "s": 51552,
+   "h": "0affb10c245056ed2ce6daad4f84a4af1d00aeace17b6d591b54b7e7523e2a52"
+  },
+  {
    "p": "zotik/voice/1rmytkd.mp3",
-   "s": 3549,
-   "h": "4c3bf26cf379a56ba556c5bc2bfbf8c76c8643eb170617141cdf15b13ead111e"
+   "s": 4032,
+   "h": "ee17769ecf154d472128aa565beceb2790afc88e8aed293a86d2cb43f72b887f"
   },
   {
    "p": "zotik/voice/1ro9gks.mp3",
-   "s": 14853,
-   "h": "0de213f1d21a471fc9f772c9299fa41677187e22271f79af23a39e34ae8d1c45"
+   "s": 19104,
+   "h": "7719759311c35c88b8bfa9adfb0cd7f7cd651253e566d65adc3ff09dbec01cc0"
   },
   {
    "p": "zotik/voice/1rolxcw.mp3",
-   "s": 17013,
-   "h": "9db9bfd281b3efdc8a3dbd886420e45e57b8eac324dbc6acf59e98276a760741"
+   "s": 21024,
+   "h": "ee380b4c0d8293168ac5b4e3193fe28256dcc333cd9d521ab7b00ff506df78fd"
   },
   {
    "p": "zotik/voice/1rqgi32.mp3",
@@ -96578,8 +96768,8 @@
   },
   {
    "p": "zotik/voice/1rvhary.mp3",
-   "s": 23997,
-   "h": "e8e0e3682e4dd68e90a750feb9e8f15e5bf79ece7e6097511cf56c4df79e57a7"
+   "s": 21984,
+   "h": "07b33ed606d37a622d1b07392c85b8ed07017f585f0152944755506b524a3604"
   },
   {
    "p": "zotik/voice/1rvjyyu.mp3",
@@ -96588,43 +96778,48 @@
   },
   {
    "p": "zotik/voice/1rwbxgp.mp3",
-   "s": 15717,
-   "h": "4d8ef702310eb6d828a310248698f981c28f6fdab192724d1f92aac6f939f6f0"
+   "s": 18144,
+   "h": "bf0f3e1b5f883cd0e399eaee310b281299c05bbe3f476f1ba35a60bcfb7f14f1"
   },
   {
    "p": "zotik/voice/1ry4n34.mp3",
-   "s": 10389,
-   "h": "3eac3d488d467fc2dc2b0759fce28595f71566c0b851fb1d095ade69d8b6a91c"
+   "s": 15264,
+   "h": "07bf62ee5abfcd8042733254de16f6299c38abb54145884b7c2e314f67f055c6"
   },
   {
    "p": "zotik/voice/1ryfg73.mp3",
-   "s": 15573,
-   "h": "06957a58f8e3bb19c0acd782fecea73571d231b5438613c028cab4986127d56f"
+   "s": 17280,
+   "h": "73be206a05e310a63799699d75d95cd885c67de62a6a0e894fd50e232dc86c1e"
   },
   {
    "p": "zotik/voice/1s1vp59.mp3",
-   "s": 18381,
-   "h": "30f56ce3879acca44855b56c49e27d50d60a932385daa68731e486fc0ca797b8"
+   "s": 21024,
+   "h": "15e76cde9a4948f27b65941fb3d46e05f3a4442566d26e315f877166e693bd4c"
   },
   {
    "p": "zotik/voice/1s8sjd0.mp3",
-   "s": 14781,
-   "h": "6d6df18c1f92f18fdf53892eb68cf01a136abff8dc498a0f979395605c574bef"
+   "s": 12288,
+   "h": "729a5d70d9aaa090f0545b9cfbfc42143ca823fc862a34b98bd7eb7c84360761"
   },
   {
    "p": "zotik/voice/1sbf23i.mp3",
-   "s": 25797,
-   "h": "fc99af51478d201e9e023d39cdf0691459a2e408f9a19358d89f214631f0abce"
+   "s": 22656,
+   "h": "7f939377a1947d846968f51ba80cdb795a8295e25f112a4a0eec4150d2654d5e"
   },
   {
    "p": "zotik/voice/1sbms9h.mp3",
-   "s": 21405,
-   "h": "40bba8498f940f75c592f9c7f94ff6fa91d019cfd95ce02296e40d4aa191f7d9"
+   "s": 19680,
+   "h": "03817a1b8de9778005c7998f7babed3c31e38057b8c3ebb5875dc0147d15a198"
   },
   {
    "p": "zotik/voice/1sh8g4p.mp3",
    "s": 14925,
    "h": "9de6b125e885197050b050c85de1b090c6dbdc58150f7675a02ff76f5c16867a"
+  },
+  {
+   "p": "zotik/voice/1sn5nad.mp3",
+   "s": 8448,
+   "h": "dc3eb9194d44d24f6860ce640993120698e5c9f8c4cd76c469c21eb2baa9aa0b"
   },
   {
    "p": "zotik/voice/1sp7j88.mp3",
@@ -96633,8 +96828,13 @@
   },
   {
    "p": "zotik/voice/1suod03.mp3",
-   "s": 5205,
-   "h": "0ac3365267c6a677d7f5202449c83bb04673383dda51a7963353fd895da8b3a8"
+   "s": 7008,
+   "h": "1aa14bb71f02a62f9fba8b5f79ddde19e194d180ad059bc0918aced4663afa3e"
+  },
+  {
+   "p": "zotik/voice/1t0795g.mp3",
+   "s": 8661,
+   "h": "982adffda08812c0844ccfd561d0503315f2f9028b29d152ca07ba477105124d"
   },
   {
    "p": "zotik/voice/1t3exgj.mp3",
@@ -96643,8 +96843,8 @@
   },
   {
    "p": "zotik/voice/1t4a6x7.mp3",
-   "s": 25365,
-   "h": "5e6fdb801e665b8662a0951d8b72c31657d330b5f12ea070d54ac8de02e679c8"
+   "s": 24576,
+   "h": "040a7c630d6ad9f3310cabe59670a7c96ec56b2700a074fb2be1defaf0adcb95"
   },
   {
    "p": "zotik/voice/1t4dzbe.mp3",
@@ -96658,8 +96858,13 @@
   },
   {
    "p": "zotik/voice/1t75tlv.mp3",
-   "s": 13701,
-   "h": "229ebef96afbe2c9d7d7c9b65950cfe692a31196712d325e486eef2af1944dc8"
+   "s": 18528,
+   "h": "09f9eca5a0f9b9053e8c5f3754ae349d31e9018c5ced26bc7108a156af217ba0"
+  },
+  {
+   "p": "zotik/voice/1t86xg8.mp3",
+   "s": 19104,
+   "h": "9238e24e8b664e4d91a3ba07752a48640fde48c8a1a61410ba966e22ddae1109"
   },
   {
    "p": "zotik/voice/1t9f734.mp3",
@@ -96668,13 +96873,13 @@
   },
   {
    "p": "zotik/voice/1tcfx0.mp3",
-   "s": 17301,
-   "h": "d165d08de8c5326ecb626723690f751c693354734a0be0223e45c01edc0ff0a8"
+   "s": 16416,
+   "h": "13247d330448297643a0f38b7ede8e89794ffe79de1e7140e709f2d2992b834e"
   },
   {
    "p": "zotik/voice/1tdhj6b.mp3",
-   "s": 23781,
-   "h": "0b626bf244864a87b5af201720aecd79f345aed05f2909a451c61ed4e92a7cde"
+   "s": 19392,
+   "h": "2eb241e2a7bf120d86016b1fe22c7a5bb77dc0cdcf9fb66b98d79555dad118ba"
   },
   {
    "p": "zotik/voice/1tehfv2.mp3",
@@ -96683,8 +96888,8 @@
   },
   {
    "p": "zotik/voice/1tk9zgp.mp3",
-   "s": 26733,
-   "h": "2906c9471e3e55253afc195ec71609824dc2c338bb372b7c2f409a733b5d616c"
+   "s": 27360,
+   "h": "cb28b37de53f63eda493efcd294b33cc76bccd9d69bad96f68880ce37a6b9dc3"
   },
   {
    "p": "zotik/voice/1tkq9mp.mp3",
@@ -96702,34 +96907,44 @@
    "h": "1882079e251b44f1049d642b1eb6862cb0f9832ca019b25704fd9cf6f3ba53d1"
   },
   {
+   "p": "zotik/voice/1tqe0cn.mp3",
+   "s": 6573,
+   "h": "a1392a633aa2d5845076d99e5ee1f9bdbbb00aaeee400a3bb5404b3659b83d2c"
+  },
+  {
    "p": "zotik/voice/1trh1r0.mp3",
-   "s": 14997,
-   "h": "3f3a23f5b2efbd26191a0af3cffd71c063c4eb58b9ddc1b4366f98e446b8e722"
+   "s": 14784,
+   "h": "bc8ad47680658fb8ebeff41db8cbf120490807bb4cdd22c79110078daa0e58fc"
   },
   {
    "p": "zotik/voice/1tyrchc.mp3",
-   "s": 17733,
-   "h": "e0baf18c8e55cf481c6ca27193fdc007d12ff3fa2828b522e2575af64b7781f9"
+   "s": 20928,
+   "h": "cdfbf6f50291dca7d65d4232ab9f58369a094cbae23f7c742dc1452e00ecab8d"
   },
   {
    "p": "zotik/voice/1u1mk5c.mp3",
-   "s": 9165,
-   "h": "ac26e9640a20d1982e6e3989e279606a4979c21662460914a09fdb111843b47f"
+   "s": 12384,
+   "h": "31b43cbd74a15b16424afa72eb87b272a54853b5e65204c17257041277f38005"
   },
   {
    "p": "zotik/voice/1u35lmz.mp3",
-   "s": 17085,
-   "h": "ef6f02843c95e72aad0cae6b8fded453776b62da8459f95c146c5a54f5f8bd01"
+   "s": 17952,
+   "h": "39186ae74e78d061c858803adf5c71f9a34689fe8756311db8ba6fa74e8931a1"
   },
   {
    "p": "zotik/voice/1u3jxvj.mp3",
-   "s": 4341,
-   "h": "ce8ab35b957f11826bbc480b8564bcbd40ae1e2bacb839c8f877e287b52d03de"
+   "s": 6720,
+   "h": "9171dd6b2a62ce318a2f1f106fb0ad90bc02ac861010249b5219fd65c7537470"
+  },
+  {
+   "p": "zotik/voice/1u4295k.mp3",
+   "s": 24096,
+   "h": "bbcc9f8a5ee50140acc07ca25d51a19e05ed919e04624f235249ba27a818e4b6"
   },
   {
    "p": "zotik/voice/1u5soe.mp3",
-   "s": 10245,
-   "h": "e5b17d4a219909e6642c48c176dbf15cacb69325e6a3e49f6760dafb7ed1675b"
+   "s": 9792,
+   "h": "e225403771371a78cb451f3fb0eb172649375acc64483af30426d0c3925ac66f"
   },
   {
    "p": "zotik/voice/1u64oj5.mp3",
@@ -96743,8 +96958,8 @@
   },
   {
    "p": "zotik/voice/1u9bfjm.mp3",
-   "s": 27237,
-   "h": "6d253a19a05fd8924547be630b7d697f36913caf5e4ff63c6d910d59d8362412"
+   "s": 29664,
+   "h": "7e39f34f4dde960b34292ca6dbc779fb10cb407190ba3b2daf21c089fb2cd09d"
   },
   {
    "p": "zotik/voice/1ucd3jf.mp3",
@@ -96753,33 +96968,43 @@
   },
   {
    "p": "zotik/voice/1ue1ldf.mp3",
-   "s": 9381,
-   "h": "eed0fe1d8811eabe57b40d3b7d09c20d33b8c2b4726797f1f26ec0a5201f7012"
+   "s": 11040,
+   "h": "2d2a94ad4aae812f92125601bc1b0295396e29cf8b203ced57428d55168a5000"
   },
   {
    "p": "zotik/voice/1uehcnn.mp3",
-   "s": 11469,
-   "h": "8767c4755358864487234974596d9603df0291afa6067e9c8e668cc7b77c57ee"
+   "s": 9312,
+   "h": "a74ae2fa38ccab251f93e38b7b55beb3b8d29d7b8ecafdec55f7f5c24add37f9"
   },
   {
    "p": "zotik/voice/1uj7z79.mp3",
-   "s": 17589,
-   "h": "ca80f246918d98cdeaa769a9615efd3e4d979549fc427174dd1fa80195e8599b"
+   "s": 19776,
+   "h": "b4d80b4265fd32db5eff114f6398d9d9b3dbf01b7381f057ad090af70f69fe5d"
   },
   {
    "p": "zotik/voice/1um4nzh.mp3",
-   "s": 15573,
-   "h": "14558b92f1e91cc019eaa71d4e6c1f411ddd19e00ac64b1611deb015c4631940"
+   "s": 17856,
+   "h": "26b3ec0d0f87fbd09d3f0435fcd6317225805072f118941aac661d0830df04f5"
+  },
+  {
+   "p": "zotik/voice/1uoq1c9.mp3",
+   "s": 12864,
+   "h": "999aaea7d094ae5014462e2d816f27ffc83f1c88000a6919b73ea6f90b8df51f"
   },
   {
    "p": "zotik/voice/1uoshb8.mp3",
-   "s": 18381,
-   "h": "c508466989926f181797082fcedf904cc2da3ed0df72fa563f17a80aeb508cc0"
+   "s": 24000,
+   "h": "7d23e31a54634fc06423dfcd7e5ce381a1d4b341fa3d8c572e7ecd09fed4d76b"
+  },
+  {
+   "p": "zotik/voice/1uqx8wb.mp3",
+   "s": 22368,
+   "h": "6a7a2f34bb82b93e1abfdcb4d971672f73c282b7934cc4cb3db085ffa8ce044d"
   },
   {
    "p": "zotik/voice/1v1b7a4.mp3",
-   "s": 12045,
-   "h": "93579310cf1342cd90e429b9e5d9a070b92cae55a9aa34c4db00f7fd371bf200"
+   "s": 12384,
+   "h": "4ee54a37cb6dcef83a49845d676b8966e486e37167e80c41849fb65af50a670e"
   },
   {
    "p": "zotik/voice/1v2zpok.mp3",
@@ -96788,8 +97013,13 @@
   },
   {
    "p": "zotik/voice/1v4vl0u.mp3",
-   "s": 13053,
-   "h": "d06ee16a443909a4dcee103960143a7fc06a69d8c57941cd913ac3912191ecd3"
+   "s": 11424,
+   "h": "13c5264310612e3a069b7a1fd2cdc363cc9d78dc7a789bf4493000a1c054b7ba"
+  },
+  {
+   "p": "zotik/voice/1v52led.mp3",
+   "s": 18336,
+   "h": "47b660872fd3d449109e21b5cf1b6623b0771604229d45ed2ead194329dd1a35"
   },
   {
    "p": "zotik/voice/1v9lj9w.mp3",
@@ -96813,8 +97043,13 @@
   },
   {
    "p": "zotik/voice/1vnzza3.mp3",
-   "s": 17085,
-   "h": "b8de334694e6356fe3207a827d8ba62d6e0cdabb84cc6c4dee07e44e900d5a5d"
+   "s": 14400,
+   "h": "10056c9f834d8169cac10bc4b5c2ab05cd5099e554ddd28c0ddd6842cafe32e5"
+  },
+  {
+   "p": "zotik/voice/1vp2khk.mp3",
+   "s": 2973,
+   "h": "ece188e8166a0a83bbb1a84a64294de1a7bb4a2755bcb40af6a05c9e56d63238"
   },
   {
    "p": "zotik/voice/1vpu3uk.mp3",
@@ -96848,43 +97083,43 @@
   },
   {
    "p": "zotik/voice/1w8hb2v.mp3",
-   "s": 19533,
-   "h": "af7330bee998d212643efa2770181874770d66e1e0342cd65eeb16fff4f96b90"
+   "s": 24000,
+   "h": "6a36d73a34857aa9c9124a73c725a4c17be14f422e7244b483378f6441902c01"
   },
   {
    "p": "zotik/voice/1wan5ku.mp3",
-   "s": 3837,
-   "h": "ccc4416c1cac80e72b1e833548b40e9a926c14317140fb8a38d064b6e0ae0b27"
+   "s": 4896,
+   "h": "fa07252566423746acc5aa314f4e98d5588d0cb6947a77ec0db055862dc69928"
   },
   {
    "p": "zotik/voice/1wc3j49.mp3",
-   "s": 24789,
-   "h": "ea00fec405fa82ac07c45c1f754dc822a97dc6b41909d6a5ecc71329f526f3ff"
+   "s": 26016,
+   "h": "ddbfe36f66b936100c5153108c069214f59b2d39f42911675d5e6e610ec81396"
   },
   {
    "p": "zotik/voice/1wdb2tz.mp3",
-   "s": 10821,
-   "h": "4c39f4a05a635f9e6bae59969160484fcd27716bc00bd025bf9992105522436a"
+   "s": 13152,
+   "h": "ce893e94e889e15db0c5abe0c15d3cf4c7fa5b65382caf95afb4181988b7c321"
   },
   {
    "p": "zotik/voice/1wf4c6a.mp3",
-   "s": 23493,
-   "h": "8fb080cf132bd9dbbbab69e350197d63e895c98905b4796da2718ce45ccb9657"
+   "s": 26976,
+   "h": "6d14ddde26d079bd4944a6990b6f3286d294c88e0e40e32ef7ea442dc2cb13e7"
   },
   {
    "p": "zotik/voice/1wg67di.mp3",
-   "s": 17877,
-   "h": "cdf69cae1cc63542901853bc8f226120e022c0501827c7b935c806a37b3dee44"
+   "s": 21504,
+   "h": "f067e962fcb522e298e82bd33fafb6be2b43cfaa655a1ad28246fd3476aff1c9"
   },
   {
    "p": "zotik/voice/1wn1sea.mp3",
-   "s": 15933,
-   "h": "e9affacb14858e0cf7a489a4c8008b20f1350c29c086bd05964b5ab474534d00"
+   "s": 21600,
+   "h": "51f9e24d0e4ab928bed44fa01a1cce53a9114af78bde4757d17417f2f1f7ce5c"
   },
   {
    "p": "zotik/voice/1wo5iuo.mp3",
-   "s": 29829,
-   "h": "89ebb4b913fbfbcfa43b9f3ca6687ac8af47d5e5c85b50741d3489cb370d4240"
+   "s": 36288,
+   "h": "e7494a0a3e29c49b7a0286eaf7963c9e1fc7db59b972d68a3da5951e1a10306a"
   },
   {
    "p": "zotik/voice/1wtw3tj.mp3",
@@ -96893,8 +97128,8 @@
   },
   {
    "p": "zotik/voice/1wvxwfb.mp3",
-   "s": 14421,
-   "h": "84c5f8ae2bad7523d7b1788459a5a3d68c841d0ee3f41f489478862b2f0eee8d"
+   "s": 16992,
+   "h": "e725eb9f7323cfdf5a4b2a7c5907f8926d5cd9269a3b7cf2a418e3158f200c65"
   },
   {
    "p": "zotik/voice/1x3xhof.mp3",
@@ -96908,8 +97143,8 @@
   },
   {
    "p": "zotik/voice/1x7rad6.mp3",
-   "s": 5997,
-   "h": "2a47e19ec3274f10b4e1147f63f4dcc2ced7517608c178ccdd2832bd34479ad6"
+   "s": 6720,
+   "h": "7ff47b409699235ba999416c5f39470fda1b1d7375b2f4a72541bad1ff44fb01"
   },
   {
    "p": "zotik/voice/1x8hdk0.mp3",
@@ -96923,8 +97158,8 @@
   },
   {
    "p": "zotik/voice/1xlryh2.mp3",
-   "s": 16581,
-   "h": "538cf93c857fb2f6ff83610435a32ca103010d9ad6e3093ec3c3249054d03d99"
+   "s": 15360,
+   "h": "7bbd40d4513c1dac326c04ef58653842cd1ebf492fdd404ff5ff8d6e373874da"
   },
   {
    "p": "zotik/voice/1xmd084.mp3",
@@ -96943,33 +97178,33 @@
   },
   {
    "p": "zotik/voice/1xr9i77.mp3",
-   "s": 4413,
-   "h": "43b4d7dff1c1850ae096d497fd1d30437819c78f4d3c3f796f6f029ed0cb58ad"
+   "s": 5184,
+   "h": "a6419882a643cc8c898f888b7d5d3aca65a03ca9a45ad59f1d45e017bd87bcac"
   },
   {
    "p": "zotik/voice/1xrfeb7.mp3",
-   "s": 15573,
-   "h": "6e47b885c9b877c298a523e1e3340d532888a2462caee95cf879ecad0bea042a"
+   "s": 16224,
+   "h": "cbe7f62232d0191e5f9fc7fd4f531e51c902f6c1d781a1f54edf629a43a4ecfe"
   },
   {
    "p": "zotik/voice/1xrso2i.mp3",
-   "s": 4989,
-   "h": "eea11733c63779e3345c23246c5a74870bfbb6ddfde790ebd64c1476f174c2f0"
+   "s": 5856,
+   "h": "6b87bcb9ed3731cd32b45c9bce71432d6dbb41b4c9c54231291722d2a28318a0"
   },
   {
    "p": "zotik/voice/1xs788g.mp3",
-   "s": 15069,
-   "h": "cdf09f886a74424c79a07f92ea4d580d16ace30e92f70d6179147b071e3a60e1"
+   "s": 17664,
+   "h": "9c6645f9e4d48b48925a30b91207d5bbb1beb8d698202cb22d61220e4cffa3c8"
   },
   {
    "p": "zotik/voice/1xtx15p.mp3",
-   "s": 21621,
-   "h": "583018e378dd7f48dadf5fecfe946dc29ac2d3c45f84439810f84653f2473d06"
+   "s": 27264,
+   "h": "6638910db9059cacc98cf3fef28c66722ab4497ad03b62ccf7dd0101f54d55e8"
   },
   {
    "p": "zotik/voice/1xuiu36.mp3",
-   "s": 6933,
-   "h": "72952cf763bde38d4e4e5fbbde3ca87df91069b12775467262b4621722d5178c"
+   "s": 7296,
+   "h": "b3eee815357cefc187b8aa08e915b6873b203c333c2d6f405593b9b7421d2e73"
   },
   {
    "p": "zotik/voice/1xvi75w.mp3",
@@ -96978,8 +97213,8 @@
   },
   {
    "p": "zotik/voice/1ydqp7c.mp3",
-   "s": 21189,
-   "h": "b34f56890229e605bf6219501fa0524c3f05df397b8dc0c808f604664a141ab5"
+   "s": 20928,
+   "h": "3c47915dc4ad94aaa83c069ff05f9e86cbcd300314dd7e7aeb11ace3b23b2bc8"
   },
   {
    "p": "zotik/voice/1yf4fms.mp3",
@@ -96988,8 +97223,8 @@
   },
   {
    "p": "zotik/voice/1yoe73n.mp3",
-   "s": 14637,
-   "h": "4d39dee7aeb0c9451581398f117f6f04985cf74e85f332b6054c04a4864bf6fa"
+   "s": 15744,
+   "h": "9a322cec063167afcb8841aa395aa18d47612aaeb25b2105d372ca06bc1f09c1"
   },
   {
    "p": "zotik/voice/1z0h188.mp3",
@@ -96998,8 +97233,8 @@
   },
   {
    "p": "zotik/voice/1zehqh.mp3",
-   "s": 2613,
-   "h": "ae97529961348518f737b4d78b149e7976cb9d381ef75c323daaba132fbfdb40"
+   "s": 4224,
+   "h": "60493e81a7b9fdd53e58b4ac2ca27ee519629ed409ad135b99097bd11ddbf4b3"
   },
   {
    "p": "zotik/voice/21rhhv.mp3",
@@ -97008,23 +97243,23 @@
   },
   {
    "p": "zotik/voice/23vvmg.mp3",
-   "s": 17373,
-   "h": "5e80362f502eb313c3ce815b02aab6cbd755e2be71ba087d80f1adcd216374e1"
+   "s": 23040,
+   "h": "b912a4a17f0710d07fc5462c292c34f733594b807e063e1d1e4d42e5e8d69d23"
   },
   {
    "p": "zotik/voice/248t4f.mp3",
-   "s": 23997,
-   "h": "30fb009775a85d9ece83252be6c9243a15ad458a6080d1f8c9e5f4bc7485b231"
+   "s": 21984,
+   "h": "abcde55a72056094af29acc3369a32eaef82aaa308289a243ba533c43c2770fe"
   },
   {
    "p": "zotik/voice/26wrxf.mp3",
-   "s": 15789,
-   "h": "419067e44ec805ea76a2885d359dca3018a4ca73abd914b7777da73b3bf0ecf6"
+   "s": 15744,
+   "h": "d276f68a9e075ef8c92cf57c4523a13c5d99edc849973247189de51aa2edeea1"
   },
   {
    "p": "zotik/voice/28b4jb.mp3",
-   "s": 26373,
-   "h": "285c12642db6146337cf8eafc34ce868fcee524dbdd0b288c2635c79bc44ac73"
+   "s": 24288,
+   "h": "9ceb2d21c4fbdaaa46e6a1fa3a99edbecc602a661354eada54d3225ecedef86e"
   },
   {
    "p": "zotik/voice/2dmc8w.mp3",
@@ -97033,33 +97268,43 @@
   },
   {
    "p": "zotik/voice/2f5qjs.mp3",
-   "s": 15213,
-   "h": "367c89e985c6f72d2e8a66d171e879dddc491777bac5719de760430a18af33c5"
+   "s": 25440,
+   "h": "ad274f97c78c6ad828fc7869d17cf9f8e0d91d8071cf782f523740b097660565"
   },
   {
    "p": "zotik/voice/2rm9n.mp3",
-   "s": 19245,
-   "h": "ecb2e855631e3c9f9655a3f23c3fe47ad21a2a73448fe4411f20ebba4800d299"
+   "s": 20352,
+   "h": "ac63e7ffda4a17cad3ecbac3466f3928788346872461b7dc553b232334b07cdb"
   },
   {
    "p": "zotik/voice/2ytj8j.mp3",
-   "s": 3621,
-   "h": "5f6da7f07f0df6ff52cab7b78ba3ff80b151d4872996f1f0ee5884cdff1e1dfa"
+   "s": 5568,
+   "h": "7006e806dd61081085a4acff57cce4b642a607a80c230c27b2afc8b1e931b7da"
+  },
+  {
+   "p": "zotik/voice/332e4n.mp3",
+   "s": 17184,
+   "h": "e378f4e9c5c42ce7a5721d37ec3f805aac539b358a5c78d37ea4d253824cb271"
   },
   {
    "p": "zotik/voice/39861c.mp3",
-   "s": 3333,
-   "h": "d71806f1b8c1f00ff264ee3ae771b045a92b59bfb703a06bb20c5f1f71cfe7c1"
+   "s": 2784,
+   "h": "e5a46c1a7efce4106419f4349dc0dc18474a7cc99631104527faee23e47d9342"
   },
   {
    "p": "zotik/voice/39uc0r.mp3",
-   "s": 16149,
-   "h": "5d965558f2e627687c7ccd720eb33f621f94e23708236732cd7e5b6913215baf"
+   "s": 17568,
+   "h": "879096c4eb1fbd64bac8e5a24c74283ba8ec9f3332642f0c91ab4b8ef094eeda"
   },
   {
    "p": "zotik/voice/3c29w.mp3",
-   "s": 14349,
-   "h": "af54f3e5104deeded872d631adb4eeeb59dc92d3a1f0e5adc32e7fc54a4e23ef"
+   "s": 16128,
+   "h": "1c5229102f9969d81aafa475ee04f9b755f5c09ee83174ac0198d2e3595b77ca"
+  },
+  {
+   "p": "zotik/voice/3d3r2a.mp3",
+   "s": 6645,
+   "h": "40121af34a4655086e7789ec5f9e858b8fe7ba0a8c8c7d97de48421e0887e3de"
   },
   {
    "p": "zotik/voice/3dambc.mp3",
@@ -97072,19 +97317,29 @@
    "h": "b86ffbc403277293fa08503c432ec4da5cd95ed46ddaf2b75f3de5ebf0fd1317"
   },
   {
+   "p": "zotik/voice/3g9hv6.mp3",
+   "s": 31776,
+   "h": "ffca4c32da72255ebb83b69e3143c4b98c7e5b7cd218315d96c460b8032b397f"
+  },
+  {
    "p": "zotik/voice/3idk1v.mp3",
    "s": 26517,
    "h": "f77db52f94c536aa27ce9f5939f74fcbb1fee890ffcd468f23131cccf2457ea1"
   },
   {
    "p": "zotik/voice/3lc8bp.mp3",
-   "s": 15069,
-   "h": "9ac1af20e069e75b2d018c555d8d5f05986578f74dcbcf9ac85f52cdfc2b2e34"
+   "s": 14016,
+   "h": "3f4842a29ea1e0276f7ee1c989d5e7cfddae183385b14bbc699f0b8a8fefcf6e"
   },
   {
    "p": "zotik/voice/3p2upt.mp3",
-   "s": 17013,
-   "h": "135184853a07bdd971b47a81edc32262a7bb9d42e3aa1bc0bae62fe3f9d3cc7e"
+   "s": 15840,
+   "h": "35599223b24bc73388ef60d393439b1c4661a28c86222450f76a001f3137ad9f"
+  },
+  {
+   "p": "zotik/voice/3v4pqp.mp3",
+   "s": 9309,
+   "h": "7561e38004e74e5707bd435b37220e9e3cd4a9b28337a1dc4621c271e7d913db"
   },
   {
    "p": "zotik/voice/3xmlcj.mp3",
@@ -97093,8 +97348,8 @@
   },
   {
    "p": "zotik/voice/4e9gfu.mp3",
-   "s": 5133,
-   "h": "8beff3a4fb136e1350365cfc47130c5d1c95467a23629fe80088b141049a223f"
+   "s": 4608,
+   "h": "5d02e225a8a3c7130f48e5e6e9f23a4366b67b4896e06fd4449609d2ab220645"
   },
   {
    "p": "zotik/voice/4hylaw.mp3",
@@ -97108,33 +97363,38 @@
   },
   {
    "p": "zotik/voice/4jgt8z.mp3",
-   "s": 17733,
-   "h": "07335f75f78e199fe9ae691d0f4407ad40c4a1ff2159c63118852ebd28fe6c8a"
+   "s": 16416,
+   "h": "db924e2aa2a879f9fa7ed67d59e3264901df80ca482343f46916b582d8e0331d"
   },
   {
    "p": "zotik/voice/4od6sq.mp3",
-   "s": 15645,
-   "h": "91e21b824afaaf4e1480a194ad4e27f75e35d618aae90c19db8aa293ccd02f11"
+   "s": 19584,
+   "h": "aceba5f7548ce4564e5fd372b59e0d154793ef5622ca536344aa2c5a71ddeb50"
   },
   {
    "p": "zotik/voice/4osxa7.mp3",
-   "s": 17157,
-   "h": "3814a5c79a071be234fd82eb5b25e745581333f952a1bf5ff2076d2feacd48d1"
+   "s": 16416,
+   "h": "69ab08cb9309ba9aa72a6804732f5470d78f6957a61d7e9184a34fcd001f4a18"
   },
   {
    "p": "zotik/voice/4p58wq.mp3",
-   "s": 10101,
-   "h": "b1d4bbc044e18736f2b3be12e42323445171e2b6f7a3c39410fc9c8ea3405a9e"
+   "s": 14976,
+   "h": "17722698a4cca89abcb2e155ff7fb64599cfdede0c036939d7746eddcd69ac8a"
+  },
+  {
+   "p": "zotik/voice/4uou3t.mp3",
+   "s": 22752,
+   "h": "b8b40bb1294bb0f8d0309f00b87a526f8da1a933e65e120ee14165ae88407b64"
   },
   {
    "p": "zotik/voice/4x7bgk.mp3",
-   "s": 7869,
-   "h": "a3ea1510f2aca04dcdd4dad2f977b5eba223073077e1f9263fec213343353984"
+   "s": 10464,
+   "h": "8222458707c0ed28eef59bdbe5e32c8f5278ca25bfe66aefba536520f51c3b9b"
   },
   {
    "p": "zotik/voice/4xdhu.mp3",
-   "s": 20973,
-   "h": "e8a6c66a77ca7a1f4cc417c5d225ff458e3a3a40afa78aa14b14e7d045835d92"
+   "s": 19104,
+   "h": "b77762684b0498bbb42cbb11c78905a8244bd04e51c669cc9049ff6a4d866644"
   },
   {
    "p": "zotik/voice/4xw7uw.mp3",
@@ -97143,8 +97403,8 @@
   },
   {
    "p": "zotik/voice/50eqfi.mp3",
-   "s": 6789,
-   "h": "418c39be7203256d8efe01a4ebaa2960e5a90f7c904d9d0f3cc0fea036cd3600"
+   "s": 8256,
+   "h": "82d59258133e901364a523fa21df81650da2b85494bfb99ac25507fae2fefcff"
   },
   {
    "p": "zotik/voice/50k93g.mp3",
@@ -97152,9 +97412,19 @@
    "h": "d41ac80fbe081aaccc1e6a2d6ff670dd6211af93be35650ca377d65984209b94"
   },
   {
+   "p": "zotik/voice/54nnx1.mp3",
+   "s": 21504,
+   "h": "38f9b1447c126f812af347eee8681c1a2038a9752e22c998fd1b47ed9d534913"
+  },
+  {
+   "p": "zotik/voice/55f7fa.mp3",
+   "s": 36096,
+   "h": "8d26f9aa4f66da30bc8e766a5313137d84d3b8c5a54cddcc9a4c9cfb6667d2e0"
+  },
+  {
    "p": "zotik/voice/59v8rf.mp3",
-   "s": 8301,
-   "h": "daed8bef70905858fe0e395f0f172889e8ae5ebfba46da1046455f1442245804"
+   "s": 10368,
+   "h": "f6bddd53b8fd56f335d299235051a14ed94d16e7d50be40702c269722625047f"
   },
   {
    "p": "zotik/voice/5e1ajl.mp3",
@@ -97163,13 +97433,13 @@
   },
   {
    "p": "zotik/voice/5eoqgs.mp3",
-   "s": 8589,
-   "h": "ea4b9035362066a5d5a0579fda73736b6561e06a786e025ccfa6feccfd50a572"
+   "s": 8256,
+   "h": "2e39c666ab1d2709f95c6ce25b067fcfc612caf6c44b003ba7e19bcb17fcf0f8"
   },
   {
    "p": "zotik/voice/5gw3gd.mp3",
-   "s": 17445,
-   "h": "3a1389b4ec505170b4f5260a2edf41de76e0312754ef1a5e9d1e9d652e2944bb"
+   "s": 19584,
+   "h": "453b585cc9c75d82069dc98856744e0c6226fa3bc6d332354c63c7d6159e0d0f"
   },
   {
    "p": "zotik/voice/5p679m.mp3",
@@ -97187,9 +97457,14 @@
    "h": "18f11ffe88d8843af8cba33d48d65552491e710fdf92a2be962697cfaed90f93"
   },
   {
+   "p": "zotik/voice/5uzx15.mp3",
+   "s": 20640,
+   "h": "6de8036e6c620615b3350d2b47c909703b19e891fba4ee127376355bdf6bcbb0"
+  },
+  {
    "p": "zotik/voice/5wao50.mp3",
-   "s": 15357,
-   "h": "b13b503b963be6589ededebd80e1897aadb4ce6f774a8c15dffdcfdae6677d24"
+   "s": 14016,
+   "h": "d01d63df50d1e40ce40e8ccc8c656a44a9ef7dcfbdda3c66d17b26b99a283915"
   },
   {
    "p": "zotik/voice/5wvhnq.mp3",
@@ -97198,23 +97473,28 @@
   },
   {
    "p": "zotik/voice/5ycnd9.mp3",
-   "s": 30117,
-   "h": "4f73046ebd6c53ad9002c7d5c58f4c97b52f0777361ff3fc0403276738af4246"
+   "s": 30912,
+   "h": "33468a0c923d7c80efeefa098f27e1abba10c7679dcab9e014adf37ee63ddc4a"
   },
   {
    "p": "zotik/voice/61o4ce.mp3",
-   "s": 24861,
-   "h": "c08e134948b1d70563a8028c0a6394d619672093a9824fab4c85bffdbd2110f2"
+   "s": 28896,
+   "h": "365b9f2afe81b983d67b7e5a92c8ef2cda999266d32cd42333e9e2aed0fc0807"
   },
   {
    "p": "zotik/voice/63qu6a.mp3",
-   "s": 21477,
-   "h": "a92ccd922635c2932af1bdf0acd1e62fb5305f335127e45a596bedb1e21096e0"
+   "s": 22752,
+   "h": "e6156e4b9d1c5b796d37ad9d86435af0abd919e5ccfe53e61237f8a237d853a0"
   },
   {
    "p": "zotik/voice/65a5i8.mp3",
-   "s": 24717,
-   "h": "82ddbf3d15a5d28c0db9746aabdfe57e8905523d8e2a97e3e3100afefb41bd22"
+   "s": 27840,
+   "h": "094e307fc3671c3ca90b422efbfe24c9aa037eaa19860274f784c8eb412b0d66"
+  },
+  {
+   "p": "zotik/voice/66qo23.mp3",
+   "s": 12480,
+   "h": "1dff2802a56b670820137be7f9445a24816ef607a1e91b79655bf466cde522bd"
   },
   {
    "p": "zotik/voice/66v8os.mp3",
@@ -97223,53 +97503,58 @@
   },
   {
    "p": "zotik/voice/695ng2.mp3",
-   "s": 14997,
-   "h": "4466cb28a8616693f84fa370db03cde2dfbc2615d1aaaa78e097e24693b9b692"
+   "s": 18432,
+   "h": "2faf0dd1fde9551d4f1ca5091d584ae1c5a014507ecd9462eb417e8e5a9fccd3"
   },
   {
    "p": "zotik/voice/6aen0z.mp3",
-   "s": 19965,
-   "h": "578be0e4c4c9e59b431d1c992896e16082198e7905b5808fbc87516f929e82bc"
+   "s": 22080,
+   "h": "e68dba3a836f3ddba6f3282a8c3e4b4fd4938ad32620f8fa3ede53abbc4ce064"
   },
   {
    "p": "zotik/voice/6csxjh.mp3",
-   "s": 5205,
-   "h": "feed4762afba7a754720133306e6f79f2e962d138777b1efde9bbf8e91160b97"
+   "s": 5568,
+   "h": "89f5f83bd39cb91ec795af223328ad4db54031d509de5ea395953a494b339210"
   },
   {
    "p": "zotik/voice/6gzl3t.mp3",
-   "s": 10893,
-   "h": "390c04b274460e53be77766df8da716b6670ab18db938c0eeefb833b6fe26764"
+   "s": 14400,
+   "h": "6c00cc1d857161fbb8f7d2ec1d0260c2ea2004a0d409f63fd9ef45e60c2ff048"
   },
   {
    "p": "zotik/voice/6hfg6d.mp3",
-   "s": 18741,
-   "h": "4bad70d9560b5852edca4826c955e246e721271b6939082f9de8d8880d5ce58f"
+   "s": 21408,
+   "h": "f8032a749ac728baef21080b89052711fe6542446166730f0866de6b8755df15"
   },
   {
    "p": "zotik/voice/6k5a1s.mp3",
-   "s": 12045,
-   "h": "4f2ff9edd1576d3483f58ad57162443c17f535528938149f13977929909b7dfe"
+   "s": 13824,
+   "h": "ee7808906b1d449a1385750eb22c60306359e5490f9e87e1a16a43dae02088ef"
   },
   {
    "p": "zotik/voice/6k8n78.mp3",
-   "s": 6501,
-   "h": "c3897be68191a9b785bc04da4d13f64d0f0df621c8f050f52baeb1a9993b405b"
+   "s": 6336,
+   "h": "953fc4d3655fa835a43df4ea131e7974b5aa89e0a6da59d82779513698cd55ad"
   },
   {
    "p": "zotik/voice/6p81fu.mp3",
-   "s": 4989,
-   "h": "c2e6af8c34d80860a8b1b1cb8b948b37b33d0a34b89bb9f4cec36b392347f011"
+   "s": 5088,
+   "h": "e9c28f52c33ebf53290a2b4633810a5f76d838b0a88373fa664b12c5269b1451"
+  },
+  {
+   "p": "zotik/voice/6py65q.mp3",
+   "s": 35904,
+   "h": "5e32dc223dbaaeb2f4e8887bd28213670564d39aa62a299838666396b381fa0c"
   },
   {
    "p": "zotik/voice/6qfp20.mp3",
-   "s": 29541,
-   "h": "cc98c5bbd8cae66a9c0fa829e4d2b86fa129293564f0eecb1cc8970bbb6b2b25"
+   "s": 35040,
+   "h": "400a147e33fbcfef1d785a96590457b6c4b7298c74c039ba58cfe8e6179ec242"
   },
   {
    "p": "zotik/voice/6vw8jr.mp3",
-   "s": 20253,
-   "h": "a04ed6abc6495ddc352f194c7c1cd006ea275fcd62b37f8bce0233973ecbda37"
+   "s": 20928,
+   "h": "4d7dfe58c775f2a28a99ef5c168c2e20918cb7002b08fa37fb7b97a4a2336c80"
   },
   {
    "p": "zotik/voice/6yhep0.mp3",
@@ -97278,28 +97563,33 @@
   },
   {
    "p": "zotik/voice/6yhlhq.mp3",
-   "s": 11181,
-   "h": "c0732b6aaccc1f1a9a001cb85392c7cefe9910a876980280b0355ba301c56f5b"
+   "s": 13728,
+   "h": "0279168dfa1c983afa9bd8571e4f74d95aefcbc2674c5a1be300bca0ae709343"
   },
   {
    "p": "zotik/voice/6zcubg.mp3",
-   "s": 7725,
-   "h": "8f312f4e7933f186dc65601446ff33984a069005a846952023591a90151df457"
+   "s": 7296,
+   "h": "94892270742f3c41fc50fb876726629aa265cb4958a12c02e7483b54286d05c1"
   },
   {
    "p": "zotik/voice/70f1yl.mp3",
-   "s": 18885,
-   "h": "dc70070c1810233ba428c75f90daa7cb8dc3cbcff6ee43150aa621e1511f8fd0"
+   "s": 17472,
+   "h": "7d59894e115e33422e4925e85c2b58701cc6071f049972ccc9efb7d6dd26acc7"
   },
   {
    "p": "zotik/voice/70nffd.mp3",
-   "s": 29181,
-   "h": "4992dde8efc2fa10278c2a338f2e8eeda724859110d913c83dc75e9520e91cd2"
+   "s": 31008,
+   "h": "f340b92457595df92ee6d9f497432779c27cf76a478b237529fe8a50999a6db4"
   },
   {
    "p": "zotik/voice/76ihlf.mp3",
    "s": 7869,
    "h": "ee5781f5a87c2c83db6a7806ca074e7f4aff2ccefc1592f63bc484b97a787ccf"
+  },
+  {
+   "p": "zotik/voice/77lt35.mp3",
+   "s": 34944,
+   "h": "3220eb5feb33f1073b73172c65eca13d0acb4d3cc5de5ecaa712b19679922988"
   },
   {
    "p": "zotik/voice/7dyjm9.mp3",
@@ -97308,43 +97598,53 @@
   },
   {
    "p": "zotik/voice/7eruri.mp3",
-   "s": 7437,
-   "h": "d5db47e6c8e13d2ef0745e0c8289432e8e02cebc51cb26eff8e6cb0b27662bba"
+   "s": 7584,
+   "h": "a84fef874c10568b7c700cf19e6c88d7ffa8f55b88678c5df5db30702c6d851a"
   },
   {
    "p": "zotik/voice/7hkuly.mp3",
-   "s": 15573,
-   "h": "d84b77959e1b6c419bb171ec48f6ecdc2fcaac99fdf28011b059cc6ffef368f1"
+   "s": 18240,
+   "h": "57ea4d6f1e06d87c5fd5ac7eeb9f27d9a460c5309ecbc158e83c377c97428b74"
+  },
+  {
+   "p": "zotik/voice/7jq8em.mp3",
+   "s": 21600,
+   "h": "6fd052b065903a39d3eb3d92b3f281001e9607eacb3cbbb170606fd257773265"
   },
   {
    "p": "zotik/voice/7pi3fe.mp3",
-   "s": 22773,
-   "h": "151dee8b39b6f1f0ab00b20aea84873f3e81e3adc9ec583e3a6825a8f54f5c7c"
+   "s": 26208,
+   "h": "098b51171531a0d9bff8e0cb987f876f0624b18bddd67ff87658323c9901eb8b"
   },
   {
    "p": "zotik/voice/7sx3go.mp3",
-   "s": 9813,
-   "h": "0e1b71580b5c05345d7a529aae42315aff9fc777bdfc78bd20318640a4235a82"
+   "s": 10656,
+   "h": "c1a3b2efcebd2f210e82c83d9aa405837c12834fd6a22e4a81ae1690c5820e35"
   },
   {
    "p": "zotik/voice/7thw1f.mp3",
-   "s": 13557,
-   "h": "161811553b163423bca8f004dfa684fd50350aae30ae700df94b6165b8b5f74b"
+   "s": 16896,
+   "h": "72c98b0e542a9a51601126e9f89596013b2eb817d84c9f91881cfa292c54701d"
+  },
+  {
+   "p": "zotik/voice/7u7d2r.mp3",
+   "s": 14637,
+   "h": "9d1f700c4b4cde94fc7498a1e6790811fcefeefdecd9119f432371cc29262056"
   },
   {
    "p": "zotik/voice/80a3rl.mp3",
-   "s": 20253,
-   "h": "9d685c901184d8a5b859b94458ba28336f4d3b8dfd483aca695e2e8575606879"
+   "s": 22560,
+   "h": "14e4f2801265278471dc5472ed70dd4b1cde2d78cf8a1e4b569d26f38421a375"
   },
   {
    "p": "zotik/voice/85bqse.mp3",
-   "s": 4413,
-   "h": "05acc003ab1b9552c5aa56b874cae2c91309de01d84b647a925174a0b08fa4a2"
+   "s": 5184,
+   "h": "49bbf061164fd5c6af568d4ef9338d05f6b65afc00407cc680beb9ade72d5ab4"
   },
   {
    "p": "zotik/voice/86j785.mp3",
-   "s": 12837,
-   "h": "c4eb0db83a1fbd10491687f3cbc26b365c2c825fe6f42123820b2af8026738a7"
+   "s": 13248,
+   "h": "8ed33186b9f0a11aefc2db81fc6489e10ff380d1993501b25f39c6df5488af5b"
   },
   {
    "p": "zotik/voice/88lc8x.mp3",
@@ -97353,18 +97653,23 @@
   },
   {
    "p": "zotik/voice/88p2ti.mp3",
-   "s": 10965,
-   "h": "8a868f2888a696b563adcc13b75a99fd39c4c8b70d66782edd594d3a07f64f48"
+   "s": 14208,
+   "h": "1ad70e15b74ed1b1e84cbe6c414848437c47ab6a5607ccfb010849d1b8dd1617"
+  },
+  {
+   "p": "zotik/voice/8dbh24.mp3",
+   "s": 38400,
+   "h": "2c07d40294af87487e59fafbe6679a73e1ea012804d81d8668e5fdccbe2fb8b2"
   },
   {
    "p": "zotik/voice/8ia79f.mp3",
-   "s": 15861,
-   "h": "e6fe3a585b38fab9079fd9d00246f6d757734b1683027f2e812d8f7a42f6a1f1"
+   "s": 16512,
+   "h": "d2e88c2c1c79e0c9bf6ea4c6381120d9d44ef24f38e46e33e57ac28b4216d4c7"
   },
   {
    "p": "zotik/voice/8jtsu3.mp3",
-   "s": 23349,
-   "h": "2de190ba0a44ffd6fa0493fa50140f8b2859c3d77344a162b19845f145f30a94"
+   "s": 26688,
+   "h": "48f977d722500403f1f12de8d1866520ac309a31c5fc64f6ea9790fd2678ce98"
   },
   {
    "p": "zotik/voice/8m7vud.mp3",
@@ -97373,8 +97678,8 @@
   },
   {
    "p": "zotik/voice/8oh3rn.mp3",
-   "s": 6717,
-   "h": "bf392416f07d2e0e2edd9b4a2ba29e7d17db850f900ededd241cca8da00cda26"
+   "s": 7200,
+   "h": "d0f40d86a002077dd63ee07996a5e9285673ef9a6869e2a6cc7eee7236c64b59"
   },
   {
    "p": "zotik/voice/8xf2ye.mp3",
@@ -97383,18 +97688,18 @@
   },
   {
    "p": "zotik/voice/8xhex2.mp3",
-   "s": 21693,
-   "h": "774a18c6ae5a13573e85e1acc45b51cbb831635ad6e9a8a499f58432260cb9d0"
+   "s": 24000,
+   "h": "1e3d5f41176edbbfcc486c32ea63ff4b0d3b8479fe768b7b6bbb9dde6078722e"
   },
   {
    "p": "zotik/voice/8xngne.mp3",
-   "s": 19749,
-   "h": "1f02beec3110693d3b2fa8f2b2f2ab623c93d111c2a74801999e99c5ca9f630e"
+   "s": 24096,
+   "h": "07d5ddef805f4f983089649b16e64851d3527c1dcef97f7d62c8e53ae062e8bb"
   },
   {
    "p": "zotik/voice/92o2zx.mp3",
-   "s": 13341,
-   "h": "05f4988c4cb98bf5273075e5a7ac68afc5b833d66707d7069ce7df62739ae733"
+   "s": 13248,
+   "h": "65615960ddbc38bbbdac32f24888bf7a8dd5bff5453aa757704cacb2e1ab7773"
   },
   {
    "p": "zotik/voice/936cwv.mp3",
@@ -97403,13 +97708,13 @@
   },
   {
    "p": "zotik/voice/93j2ep.mp3",
-   "s": 25581,
-   "h": "afa547aa52057489e2ab5f1f713fc94ab844c6a7216acb0e5215db2fa2983c5d"
+   "s": 24288,
+   "h": "cfc7749eb5a2ea75c7793c6e72d02e283ccd8e59fca977aa603ee99f63fe4389"
   },
   {
    "p": "zotik/voice/95v7oi.mp3",
-   "s": 14349,
-   "h": "cce8564176130579512b73300d6ba7cc52cae207efdc273ddda22f471a75a5d0"
+   "s": 14016,
+   "h": "4b1a922b3c3156178f6e366cc50f424ad819b31492d82a0ae558dcece6db30f2"
   },
   {
    "p": "zotik/voice/98bu5n.mp3",
@@ -97418,8 +97723,8 @@
   },
   {
    "p": "zotik/voice/9a945.mp3",
-   "s": 11541,
-   "h": "d743eab1661ff59e47ca67f39edaab34fd6b385f7e414f1c43fdaef8c36e71fa"
+   "s": 12768,
+   "h": "daba203f0c61d459bc35b75cae1ffdff06c78e8df7f3616dfc5a9c519ae955bf"
   },
   {
    "p": "zotik/voice/9i2q4a.mp3",
@@ -97427,9 +97732,14 @@
    "h": "c04b89e23602d323653d3e4d9f8c7ea741a19fbea5ec02fb3ed269d7f01f2ee3"
   },
   {
+   "p": "zotik/voice/9i3oh4.mp3",
+   "s": 20352,
+   "h": "3fff262d4cb43cfeec5aa6ff4a7880a41546bcfcd88929cc885eb821a2b5a084"
+  },
+  {
    "p": "zotik/voice/9km4y6.mp3",
-   "s": 20757,
-   "h": "f3868745e942e99ecb501f79345a8346952a745fb1a17bf7e3a2e037fdb7c127"
+   "s": 20448,
+   "h": "973b3bcbcf17328f9cc9886ef57fdf6e81fd4b710863ccf1ee9c3415892ea524"
   },
   {
    "p": "zotik/voice/9l9ph3.mp3",
@@ -97438,8 +97748,8 @@
   },
   {
    "p": "zotik/voice/9vs07q.mp3",
-   "s": 9237,
-   "h": "3a1f041f91ba1cee4340cf1f1f32fca194f8b89457e6101605e3b8dafb5d874a"
+   "s": 9600,
+   "h": "303208fedcfe5459b0a600e76e444415aad939f5e8dfac9a298bc33be324fe6f"
   },
   {
    "p": "zotik/voice/9wvy1v.mp3",
@@ -97453,13 +97763,13 @@
   },
   {
    "p": "zotik/voice/9x8t21.mp3",
-   "s": 14133,
-   "h": "acb266889c0832898b0aa4b51559095cadbefd8c2acfc6df446bc9fad06b3984"
+   "s": 18816,
+   "h": "4a96626d9e064dfd9c55a6e695880a962a4d7d1d0c28eb3a3fc9669f8c85428a"
   },
   {
    "p": "zotik/voice/a29tpv.mp3",
-   "s": 14925,
-   "h": "a2c27cdba349d0156393e1d69ff7c0f3489890a4546d474ee10c409984781d13"
+   "s": 16320,
+   "h": "e73a1c5342517517523b893795bbc56a560fba78e7193138435c29f36f7a29dc"
   },
   {
    "p": "zotik/voice/a2aw2l.mp3",
@@ -97473,8 +97783,8 @@
   },
   {
    "p": "zotik/voice/a88dhi.mp3",
-   "s": 15717,
-   "h": "c8ffb50697b653e2278e8bdfffd2a978672101a2e24729737da2f345442ae85f"
+   "s": 13152,
+   "h": "c54755301c543a1c943b625164666aa6157c91d152a22657f3c0383f55a06d9f"
   },
   {
    "p": "zotik/voice/aie03k.mp3",
@@ -97483,8 +97793,8 @@
   },
   {
    "p": "zotik/voice/alalpv.mp3",
-   "s": 11325,
-   "h": "ebb85747fbe3c45d63f9962ab3b0b51cf255cf0fd71cdff3272b4ab0ae40cc84"
+   "s": 9792,
+   "h": "95293a6a618188bd5ba963834828ff7240d9a8069110b5cfad34e69bee279b7c"
   },
   {
    "p": "zotik/voice/alr85j.mp3",
@@ -97498,8 +97808,13 @@
   },
   {
    "p": "zotik/voice/ar88ak.mp3",
-   "s": 4053,
-   "h": "e808c198ad2cc21eda090422b452e34de074a387504abbe8ca4d1582379ace67"
+   "s": 4992,
+   "h": "d1f301a1123e656625e34eecf176532db57fc85113074c9b9a6cb1d676242d6f"
+  },
+  {
+   "p": "zotik/voice/as3t82.mp3",
+   "s": 40512,
+   "h": "d1e95b7d2a974093514c0c528a11aabe6cdb73605b067b8db0a45f920be9c671"
   },
   {
    "p": "zotik/voice/at18ba.mp3",
@@ -97508,18 +97823,18 @@
   },
   {
    "p": "zotik/voice/ausmj9.mp3",
-   "s": 34221,
-   "h": "a6541fbd3c962aac69b6a8325698324a0538e9de1b825bca57165bd3df210e74"
+   "s": 32928,
+   "h": "66bc28c5b0bd124e1ca67462590f91f094f237df9275875e2440a52c20d34ca7"
   },
   {
    "p": "zotik/voice/axvgu9.mp3",
-   "s": 4773,
-   "h": "8853f65ecee8c4273461ba96a783c4deeb92e395107fbe54aa54db0d7073a47d"
+   "s": 5280,
+   "h": "ce9769c1b66ff9c5054a7c6b1924d1955b531f9791d139420befb7ed758a7699"
   },
   {
    "p": "zotik/voice/b9tqvr.mp3",
-   "s": 10605,
-   "h": "b529710c7389f1fad0959de89796e61843c016ddfe5d172590848611fdecca76"
+   "s": 13248,
+   "h": "966a5af043541737fbc0c174c5fa060289ef7fc461ea4ab73a8eda76bbba39aa"
   },
   {
    "p": "zotik/voice/b9trub.mp3",
@@ -97528,13 +97843,13 @@
   },
   {
    "p": "zotik/voice/bbb4c0.mp3",
-   "s": 19461,
-   "h": "cf2702030d62a441b0f6e04c39fa36633a3337e106a08c0636747d1db56cdb94"
+   "s": 24768,
+   "h": "70abb2d3d78fcb2ee3c5f69318edee6cbab80e1c6051fbe7ae9cd7359218580c"
   },
   {
    "p": "zotik/voice/bcrert.mp3",
-   "s": 33141,
-   "h": "7c9c15f876aaad6b78633a13d0b685a83720fc5bd491dca2402f155d0c978a32"
+   "s": 33312,
+   "h": "4cc35066148a1d8f532ce14f931c0d899848c85a47341a92fa2e8e03f75f39c3"
   },
   {
    "p": "zotik/voice/bdh0wz.mp3",
@@ -97548,13 +97863,13 @@
   },
   {
    "p": "zotik/voice/beunab.mp3",
-   "s": 17445,
-   "h": "3e1e234170bcecdb5312d50d8836e6e04a79174682a04aad224ed540869379df"
+   "s": 18336,
+   "h": "dd862e73d809b3657e03387756457474bd25466fd575b21a3c14cf8bd0d17478"
   },
   {
    "p": "zotik/voice/bfpxaf.mp3",
-   "s": 13845,
-   "h": "4de9579b8e6bd12ec967fbbf7c3eebc8144d88679b9c0c2136bc8af44fed8113"
+   "s": 13152,
+   "h": "80f73cdbf029a0db8787fc6a6ceb177947703e165e0a4af1d34f6d6caf024f31"
   },
   {
    "p": "zotik/voice/boigp4.mp3",
@@ -97568,8 +97883,8 @@
   },
   {
    "p": "zotik/voice/c2nc5h.mp3",
-   "s": 5853,
-   "h": "55b107bfcf69862878dbf6f14d8bc63616dbfb2cc351a9925bd943d9483c84cd"
+   "s": 5856,
+   "h": "aac8b6e1d06455023d8d3e901f63c819c0942d16aeda27daeca36bfb7c43b8e3"
   },
   {
    "p": "zotik/voice/c2sk89.mp3",
@@ -97578,13 +97893,13 @@
   },
   {
    "p": "zotik/voice/c34wcy.mp3",
-   "s": 10101,
-   "h": "651396d46f60f89101e3fb849bff6312a46cd13e7e9f06b729018eb2c4841c12"
+   "s": 12672,
+   "h": "50b52165ee3148acf39e4683a23a48bf3dd41988195e2ffdbc83eb703d1cc541"
   },
   {
    "p": "zotik/voice/cal6f6.mp3",
-   "s": 30909,
-   "h": "d034844841228c722c6a6c6b973541bdc78f519b6e79ede976152683a172939a"
+   "s": 32256,
+   "h": "5085f2ff06e0f8d0bfb2ddb295e64f626df749e832bcb22ae9cffcce8410c5e6"
   },
   {
    "p": "zotik/voice/ccg8dw.mp3",
@@ -97593,13 +97908,13 @@
   },
   {
    "p": "zotik/voice/ce21m9.mp3",
-   "s": 9957,
-   "h": "2970eefcb006898cfac801c91a7bca5fb64ff7e8e0a9a483042ab006ba9ae38b"
+   "s": 11904,
+   "h": "53d91e3781b59198f5d281ae4cfdfc57120bec6e68b7fc6e1af83f0704d7d74b"
   },
   {
    "p": "zotik/voice/cec4dp.mp3",
-   "s": 16869,
-   "h": "9cd8db49c9548ace44306ca6be380948897acafb712e68d232a77ebfc12c58fa"
+   "s": 20832,
+   "h": "72828a7d50e17a21eafed2507e5fa3b6b2430e5b710f02fa4ed45bb2261a4196"
   },
   {
    "p": "zotik/voice/cgcmdi.mp3",
@@ -97613,13 +97928,13 @@
   },
   {
    "p": "zotik/voice/cjn9wd.mp3",
-   "s": 16221,
-   "h": "61b022a96d05f8674794bd3ee84c7f192d0586ceae8862f45222f9b234954028"
+   "s": 17856,
+   "h": "5cd627d89cf3798107244c867261522536ee872ec9c57363d08b104afa5c062a"
   },
   {
    "p": "zotik/voice/ckwaya.mp3",
-   "s": 13917,
-   "h": "e9911ee1750d5f655a717388138bb3bf21d34965e03ef7b21cc78f23a568a05f"
+   "s": 17184,
+   "h": "6a5b1eae40f992a3d6202f263549793ae886741db3600249593bb8aaa9bb9218"
   },
   {
    "p": "zotik/voice/cky8wd.mp3",
@@ -97633,8 +97948,8 @@
   },
   {
    "p": "zotik/voice/cl7jyn.mp3",
-   "s": 22485,
-   "h": "551a88117584667b1c049feefbed6929a36060d22d4fc83a860586814a0b2f20"
+   "s": 24672,
+   "h": "dc0c9bbc96c1c7e50ccdd2bf30b02bf82642a42b985cbb30841ccf629686ba00"
   },
   {
    "p": "zotik/voice/cv4pw1.mp3",
@@ -97652,19 +97967,24 @@
    "h": "a555532b0aae17cce5baee9afe12503be2c9450d9161b482589cd1528fd2a1b7"
   },
   {
+   "p": "zotik/voice/dg4xac.mp3",
+   "s": 7509,
+   "h": "c4a1fd44096bea604a6c0d42fc0456561b40c8ba43f42b444751bc17bf15b1dd"
+  },
+  {
    "p": "zotik/voice/dk873q.mp3",
    "s": 20397,
    "h": "fb925c5c2c63b1369d5f1f207b7f40312c9fdf0d43b33385b68e1d7efbff95c4"
   },
   {
    "p": "zotik/voice/dowp20.mp3",
-   "s": 13485,
-   "h": "1eca5c5a6085d5fb8025a1faa533efd809be32ae706e2341e34f8ba9b61aff54"
+   "s": 13152,
+   "h": "a41cf20df4c87a949488cf93773983d45bc54e58e1020e3df592f0b2310a855d"
   },
   {
    "p": "zotik/voice/dp4l02.mp3",
-   "s": 19821,
-   "h": "5eb1a89225a9379d375fb58a11a9c7aacb93eabf6c3f58d585f92ec0e3aacf38"
+   "s": 18432,
+   "h": "acafd590914ec2c491c2234d7d979732f1e93181447e54b45aaf0f5d40295f25"
   },
   {
    "p": "zotik/voice/dqnp93.mp3",
@@ -97673,13 +97993,13 @@
   },
   {
    "p": "zotik/voice/ds761a.mp3",
-   "s": 21621,
-   "h": "e41dd7f46d942cfa97decd60cd3c44b0b2a91b02829db24aec11cf52532e786a"
+   "s": 19776,
+   "h": "22c61c3b39c129c3a3725e51f8336e47eacf48661ad282dfccd935980ac19c62"
   },
   {
    "p": "zotik/voice/dt32zq.mp3",
-   "s": 11757,
-   "h": "267f2fb5c96e581e95a4d2277eb2bde8bc540c3a7648972d1abd422c703dd5b2"
+   "s": 16032,
+   "h": "9d05a14a3f865af32b2d108fd84afaa53d668aa32b0664f04d1df1224f533a78"
   },
   {
    "p": "zotik/voice/dwn32r.mp3",
@@ -97688,8 +98008,8 @@
   },
   {
    "p": "zotik/voice/dyx5r1.mp3",
-   "s": 14493,
-   "h": "03b4ed0e78f2e920f97caf4d7ff879e6a6fbada045a2d494d4ea6c731e909a9e"
+   "s": 13824,
+   "h": "51357d41c5432b84db3589e032acdd5ec8bf6fd058df337f8d932bb7794fd1b9"
   },
   {
    "p": "zotik/voice/e1grgq.mp3",
@@ -97698,8 +98018,8 @@
   },
   {
    "p": "zotik/voice/e5zkil.mp3",
-   "s": 17949,
-   "h": "e3be1b1f31c694a8abca690c74934446a575b0aceeb40dddcfa0bafc79ba2428"
+   "s": 23520,
+   "h": "ff2706d070dd79b9f850f4a3ce6b97ef4dd6cdbefa20fbcf144e787a5b5609cd"
   },
   {
    "p": "zotik/voice/e664pc.mp3",
@@ -97713,18 +98033,23 @@
   },
   {
    "p": "zotik/voice/e7lk0u.mp3",
-   "s": 11829,
-   "h": "156b7590680dd6a7065b98bc8b4fe5148ee7b05c31bd9923d9f0891b82ed09a8"
+   "s": 15840,
+   "h": "256b49d3d80bb159a4764f703b8d54a3df884101bb04e5c42222b8ad9bd85c94"
   },
   {
    "p": "zotik/voice/ebmv3f.mp3",
-   "s": 26373,
-   "h": "3de474725e3e1e518c8bda7c0dbca2dd7e2f6a0731dcb64bc0b80b8f12a64750"
+   "s": 27360,
+   "h": "9be8b2fe934542e42e55612e55e4498752e0029406fc3a6d16ac64e5f82d7cdc"
   },
   {
    "p": "zotik/voice/ec07p3.mp3",
    "s": 2901,
    "h": "29b35470773c5f62dcca0ce925db732e25b916872e9ab451498a676fe5d9f164"
+  },
+  {
+   "p": "zotik/voice/ee7c3e.mp3",
+   "s": 15645,
+   "h": "ffbf4d809efc48a98d53f912e940fc4e5f39e2a668395f5d36f85ba18d5c300f"
   },
   {
    "p": "zotik/voice/egf4hq.mp3",
@@ -97733,8 +98058,8 @@
   },
   {
    "p": "zotik/voice/ekdetz.mp3",
-   "s": 8517,
-   "h": "5bb2e13c1c366123483d9c410ad5c2481c17a8c4e85ccf8f6fbf308a1e48789d"
+   "s": 8928,
+   "h": "0602a6e0488b63deefcbc28ca2952bb64da3059c8a70dbc0784f2130f1cf5404"
   },
   {
    "p": "zotik/voice/emwzgz.mp3",
@@ -97743,18 +98068,18 @@
   },
   {
    "p": "zotik/voice/enwqxq.mp3",
-   "s": 7005,
-   "h": "dfd0211ffa424a9a446a4f89602159a00eda29822da4a2f52025720e6ecb8dd3"
+   "s": 10464,
+   "h": "1693c0a8735d7613a8f6014b0890d12589397125bbc7f4ea8b4f82676277d1d9"
   },
   {
    "p": "zotik/voice/epd5cj.mp3",
-   "s": 21477,
-   "h": "cf43856463e434ba247c7618ddfd29e35694c7de83077d0fed1ba3ed7da20073"
+   "s": 29472,
+   "h": "d2ef66b477346273f77774e3e88877e200b1c56d68ea2137ee071dd5ef0de661"
   },
   {
    "p": "zotik/voice/eqg8xw.mp3",
-   "s": 16509,
-   "h": "8524406c4dcbaec451697a10157141c91efbe8f7af6cd1ee70c0a2ecd49c1a14"
+   "s": 19392,
+   "h": "72b1ac326f13e08ef168de8a983c02a8a48aac110430a9749bc25392083f4188"
   },
   {
    "p": "zotik/voice/errna3.mp3",
@@ -97763,8 +98088,8 @@
   },
   {
    "p": "zotik/voice/esft88.mp3",
-   "s": 7653,
-   "h": "be5afb38c8bebb333b89d4affc5837fd9cc79603dae30bb216ac0ba07457c2f8"
+   "s": 8448,
+   "h": "cf62868c1c69a3d5866d53b0120341f832489bca4f59a76d699dc155b670f52a"
   },
   {
    "p": "zotik/voice/ewh8js.mp3",
@@ -97778,38 +98103,38 @@
   },
   {
    "p": "zotik/voice/fcuwok.mp3",
-   "s": 20181,
-   "h": "036793ced5237818077966a18e89a76da36d0a219aafdfa8ea64fd3db9044d0e"
+   "s": 25344,
+   "h": "37135877d996b1c2e3985cbb7e18a48d66120052b8936d21d01286022d472491"
   },
   {
    "p": "zotik/voice/fd265w.mp3",
-   "s": 12837,
-   "h": "1694fd8726616787df2ae944a1ae4b81b1dc3ded938ae90283978869afae7364"
+   "s": 14400,
+   "h": "6b7dae411c4c3317788c28794e237d3c554bb8a56f05375ccedce74946eace46"
   },
   {
    "p": "zotik/voice/fesrym.mp3",
-   "s": 11757,
-   "h": "a48e9fe02aad62a7a03cfb73416e03ff37f3f34c0d6583d0483fb2ca6cdf1a92"
+   "s": 10464,
+   "h": "04bb6a731c4785f6b9bcbfac8b3ae4b518568dd449000854502be944e2dc3a97"
   },
   {
    "p": "zotik/voice/fi4b1h.mp3",
-   "s": 12477,
-   "h": "ed2954f2dc96c4bec0f4017db205d6b49758d06b2c0917639286e990ec601607"
+   "s": 17664,
+   "h": "9f122ac70e908c261d3bafbb478c2ee20a3b552d5e90527e39a4c94aa6d16418"
   },
   {
    "p": "zotik/voice/fmv1tv.mp3",
-   "s": 22629,
-   "h": "8859e9218ba66294d3168b9009e89eb5fdd3072e78fd8ef9e49f54772ae03b0c"
+   "s": 23136,
+   "h": "118d337db1084c8cd95984a0ab5120b729a19041bd3caaf694c2123ece16bd73"
   },
   {
    "p": "zotik/voice/fx5x22.mp3",
-   "s": 30477,
-   "h": "1c2ed65647838122d90452f937765fe9c2eef5ecb0285f57e5d5f18f091a115f"
+   "s": 42336,
+   "h": "4589581b2c7c53f680764418899165c24fd04014928f250d829a18165f0f7918"
   },
   {
    "p": "zotik/voice/g1daij.mp3",
-   "s": 12621,
-   "h": "7c71ab18d94989e00a72d88824940a7e8990b6ac0c996b86849ddba729e96628"
+   "s": 15936,
+   "h": "b790b513f247825048896d4e2bdebe79ccbda07a9effe2e552b830cac8dd1b9a"
   },
   {
    "p": "zotik/voice/g2gufx.mp3",
@@ -97818,8 +98143,8 @@
   },
   {
    "p": "zotik/voice/g7dzre.mp3",
-   "s": 13197,
-   "h": "9c4b538baa8a838eb021ea036e72b7e8cbf5db9bc7773c7a20bb13c12d646a3d"
+   "s": 17472,
+   "h": "b83fa191fc62ca24142777c44f3c654593c90f041e089225ac365dd823b7f9dc"
   },
   {
    "p": "zotik/voice/gaak2x.mp3",
@@ -97828,8 +98153,8 @@
   },
   {
    "p": "zotik/voice/gih1eg.mp3",
-   "s": 10173,
-   "h": "170f3544735cb3974a6cda07380d221aae085a13966e78d287653161a4857918"
+   "s": 11520,
+   "h": "b69535b22bd45637ac121878ae6e09a2f9fe6fc392da6fc6fa3d5bc60ec5d892"
   },
   {
    "p": "zotik/voice/gj6apk.mp3",
@@ -97842,14 +98167,19 @@
    "h": "b3b7825bc4faa1f943d4d8c92c623d1477d545c2766e14e6ffb282da85e24041"
   },
   {
+   "p": "zotik/voice/gmf4jz.mp3",
+   "s": 23424,
+   "h": "a3d501ea22f4fac056f0a1b1c32d273d60860229435e9a474da4ff8ffa11b444"
+  },
+  {
    "p": "zotik/voice/gprvyv.mp3",
    "s": 28245,
    "h": "a44420675f3eab5326e6aae32acaff98a4e9feeb028c86082d019360e9658b37"
   },
   {
    "p": "zotik/voice/h3k1wa.mp3",
-   "s": 10893,
-   "h": "bb09dc5b676992d4e53ed66b119ae5d2acb61718d0ab6910a47c6add298ead7d"
+   "s": 13920,
+   "h": "4d236c045aee389c8b6707f640ce0cc1d26f5ea3d239bff2da19ad9f27ac0ea4"
   },
   {
    "p": "zotik/voice/h4faai.mp3",
@@ -97863,18 +98193,23 @@
   },
   {
    "p": "zotik/voice/hd1bu2.mp3",
-   "s": 9237,
-   "h": "63b10ecef0c6bf889a6d3c3b5c08c066426b0977a837de371e69393896cab7c0"
+   "s": 16992,
+   "h": "3e37d5ea1971aa94adf9e2a1a8ae7c29bb1db0ff67095d21d177e910b6765ed5"
   },
   {
    "p": "zotik/voice/hdnu11.mp3",
-   "s": 19461,
-   "h": "c1a1fcb0a118377ef3bba312ef7d618f7fd1c0aa562886125a750c278afa1095"
+   "s": 22464,
+   "h": "4a2c5357f65992da767c8e92122eeb2c3a938c918af417afcec65b7a0cfabcce"
+  },
+  {
+   "p": "zotik/voice/helph7.mp3",
+   "s": 6933,
+   "h": "26a076c4cd25ffac6d2559528968b6daf3aec12c57be22a40358fc8b271540e4"
   },
   {
    "p": "zotik/voice/hfa9yn.mp3",
-   "s": 27597,
-   "h": "85c086e1a7e2b8eacf7416d7280a4b7d4697f686caa40a04314436cef3474297"
+   "s": 23520,
+   "h": "553b531aa237c714c70ba1fd802b392c09bf3007e591d1c6c328d3c8ec031d0d"
   },
   {
    "p": "zotik/voice/hijw5a.mp3",
@@ -97888,8 +98223,8 @@
   },
   {
    "p": "zotik/voice/hj8mcw.mp3",
-   "s": 10605,
-   "h": "f8b8bccc9babcf742baf5a894dfe1089e37f9bcde1750f66051bdbfb3f2d1278"
+   "s": 9600,
+   "h": "4477e2b22b4fdd6b136c51cf7ceb9ed5eda947775cb946d43fe56f27c5c01639"
   },
   {
    "p": "zotik/voice/hjvpnf.mp3",
@@ -97898,8 +98233,8 @@
   },
   {
    "p": "zotik/voice/hlvqs9.mp3",
-   "s": 10317,
-   "h": "3a8fc4bb3223e361243a25bff1e55c0d882f97581d6e06f6d3e63b233bc37efa"
+   "s": 12192,
+   "h": "3c2eaf5fe1bb1967e51d2ca97727988ab1e31bc317b970da29b2af519f651654"
   },
   {
    "p": "zotik/voice/hrebbj.mp3",
@@ -97908,18 +98243,23 @@
   },
   {
    "p": "zotik/voice/hwtkqz.mp3",
-   "s": 16437,
-   "h": "a832a7d5f8f832e6361daeae28f1a1a1fe36be6348374a4340563d12eed358ed"
+   "s": 18240,
+   "h": "3e8c925148276b4c251f68744a079ba992be23db24cf94d081b29039069a3acb"
+  },
+  {
+   "p": "zotik/voice/hy3cce.mp3",
+   "s": 23904,
+   "h": "a2e875ef985538d5cd921662d159fe1a0ed678e987dbc10b7765a705adc6a1a4"
   },
   {
    "p": "zotik/voice/hygeg4.mp3",
-   "s": 22845,
-   "h": "97754297b9c54f257b75b226a1c65ced66da1f865ae721d6aa80bedbfaeb37af"
+   "s": 22944,
+   "h": "1027f2707492a32e3fcab272d80398ed98e8f8644e675f23e53c8c35a2768bfd"
   },
   {
    "p": "zotik/voice/i0tov5.mp3",
-   "s": 6573,
-   "h": "8bd1f635d6110d47e97faf1f66b75e124e806386f6392a49bfcdcd22d028eee2"
+   "s": 8736,
+   "h": "e64d59aba043755428920777a4c8d3c5e34e138b2d9cf4f120a1b9146cda22e7"
   },
   {
    "p": "zotik/voice/ian5si.mp3",
@@ -97932,29 +98272,34 @@
    "h": "0819f57e19f69ff491ce2ddd06f1c3914941bf24bf35774eda8d15a3c134cae3"
   },
   {
+   "p": "zotik/voice/if5poa.mp3",
+   "s": 20640,
+   "h": "45a06ebe5e03b2471b40229c7c9869ef7a86591ddc35e0d14f0fbafd4d02e899"
+  },
+  {
    "p": "zotik/voice/ihdl3s.mp3",
-   "s": 36813,
-   "h": "4c1b7ba689db29e54fbd46c242282924a0dd054f690bb453fa8c3342345023e2"
+   "s": 42912,
+   "h": "fb77c0d62db9f782f48f1e0008298b51379403c6b184775562c16798cb6c6fe3"
   },
   {
    "p": "zotik/voice/ihnwba.mp3",
-   "s": 5277,
-   "h": "7de736b730aa8acbf6ed5aed259e0844b8c952428eab9a3b06801e77ad285463"
+   "s": 5760,
+   "h": "8661773f4eecc28e535aebcbc4db93be3a74d816797c36dccde97e8cacab3562"
   },
   {
    "p": "zotik/voice/ij6hvo.mp3",
-   "s": 14709,
-   "h": "52c6df1a50ecca16eed17ca23b670be85808670e20ed6fb97d9fb24869393061"
+   "s": 15840,
+   "h": "6b87a7593c11beb3af98bfcd86541957476ff5d222d4ae9f745febacf6856a3b"
   },
   {
    "p": "zotik/voice/ijhb2o.mp3",
-   "s": 14853,
-   "h": "fac4a946aeeda0674eee0fd4c9b073a0ffc7751f728596225551c359d54411b4"
+   "s": 18432,
+   "h": "9c7ba831a07b60ee9d972ff676d47321d288f4ed1e470cbb569edcd814042ab8"
   },
   {
    "p": "zotik/voice/index.json",
-   "s": 17461,
-   "h": "801361d6d658fbb06fe858f834e713f68aaaf20c09e02d9b32551b8cc389aa3d"
+   "s": 19573,
+   "h": "071a4fea6b30f526979a100a3907f5f318e4d0434d450e2525ef7cdc17341ac8"
   },
   {
    "p": "zotik/voice/iomjj3.mp3",
@@ -97963,23 +98308,33 @@
   },
   {
    "p": "zotik/voice/isdqyl.mp3",
-   "s": 11253,
-   "h": "023f95319a42fc15ff20a8c9c05d4d6043258c3b6f12bcf074d27175391d36e8"
+   "s": 12576,
+   "h": "7704701cfa763791eed6c0ea03f71356214d9c86ae28528c950ade78c19d4b3b"
   },
   {
    "p": "zotik/voice/isqd25.mp3",
-   "s": 11253,
-   "h": "c46c524c7850ca39b4d93e34ec80aff0ee5460261edbc20890da1bc92fb8769d"
+   "s": 11712,
+   "h": "efa05bf345ae8ee1a182178660ff1e0b1393ad3206033ecdb37f782389e63f32"
+  },
+  {
+   "p": "zotik/voice/itx7kf.mp3",
+   "s": 5421,
+   "h": "0c575b5098d838cdbadec7179fea43b4d3ec261c24be6d91ccf278996aa04bd3"
   },
   {
    "p": "zotik/voice/j4cwf1.mp3",
-   "s": 7365,
-   "h": "690c4f369026474225f4692444a9acf3590b239b9e328562279b778d9cf29517"
+   "s": 6912,
+   "h": "d8b039611fc1fff7878a10a89c113022dd430fb43f4266d3b76952a9426f939b"
+  },
+  {
+   "p": "zotik/voice/jep0s3.mp3",
+   "s": 43776,
+   "h": "4c7dedca37107cc99b74137b392d9fb908129a914c724e54c92adfc8ccaab6eb"
   },
   {
    "p": "zotik/voice/jgy2m7.mp3",
-   "s": 26949,
-   "h": "575ff1079b688cb64a5f69845f6e7c7a7da1c865f48d3e2da46a8b5ff6551956"
+   "s": 28704,
+   "h": "f045ebdfbffc087369ec1a58d689e2cccf167d8b1c2a8a83c855ad936c1e8f39"
   },
   {
    "p": "zotik/voice/jq4sz1.mp3",
@@ -97988,13 +98343,13 @@
   },
   {
    "p": "zotik/voice/jqicys.mp3",
-   "s": 18021,
-   "h": "3e179f01419c0203b34c00bda248c7b4fec7b1078448fbcf66f8f615ec3e5091"
+   "s": 17664,
+   "h": "e1c9cf38ea2471c203468e55d64ddda1f3f2ef23375ea8e844743fcc1cd9eef3"
   },
   {
    "p": "zotik/voice/jqkkp1.mp3",
-   "s": 12333,
-   "h": "3f80f97040846428bedf7cc2230886e24347e57ccceed856af5c7b7b5d88157b"
+   "s": 10272,
+   "h": "3a2d161e311ad64e9516fb1156d3f15c49c3d52b124a53da060f2164fe6842fb"
   },
   {
    "p": "zotik/voice/js2ji4.mp3",
@@ -98003,13 +98358,13 @@
   },
   {
    "p": "zotik/voice/jtqxx8.mp3",
-   "s": 24789,
-   "h": "f54653f6686777b3f7126b103eefce5b133ec2cb44e02be4d2247e15dd1be1ca"
+   "s": 27456,
+   "h": "5a4f02c675928d67409b4d7c59923287dd8c2adc9700bb1e106ad839dfbd75c9"
   },
   {
    "p": "zotik/voice/jul2ny.mp3",
-   "s": 17013,
-   "h": "6604f9664c2287caa1d3accd66f51599ba0519490b288216317af74a6641df6d"
+   "s": 22944,
+   "h": "e4caffe18886f796f267a9edd97e37831912ed12bdd63cab944edad46171dbe6"
   },
   {
    "p": "zotik/voice/juzmn1.mp3",
@@ -98018,8 +98373,8 @@
   },
   {
    "p": "zotik/voice/jxbbh9.mp3",
-   "s": 26733,
-   "h": "bdec59dab7e60859b55b445c2814e9c8af1509c2895e9e3021fbbef7c70fe1ed"
+   "s": 27072,
+   "h": "36d79aee6e602b8a20468738ed9d1d5caa7626f7f76eee0e12615bba76a19ccd"
   },
   {
    "p": "zotik/voice/k18ki1.mp3",
@@ -98028,8 +98383,8 @@
   },
   {
    "p": "zotik/voice/k67vb5.mp3",
-   "s": 13413,
-   "h": "dc7c46646407bcee45ba2173893df62431a222562e7e9aeea431e87a570ed865"
+   "s": 16704,
+   "h": "68a04e834f9d86aa1920e1392ad01d4b2b4bc20b3fca5d6fce4cd6b44328c7b0"
   },
   {
    "p": "zotik/voice/k6p31s.mp3",
@@ -98037,64 +98392,74 @@
    "h": "8f1f03878ef16fe053b7f24873b228bb43080cd9ae20f04f3605b26304f9851e"
   },
   {
+   "p": "zotik/voice/kblc1e.mp3",
+   "s": 53088,
+   "h": "fa7e1493210bfb2e0df627a988c419e15c9b1d9595d6b6b56ec833aae8441063"
+  },
+  {
    "p": "zotik/voice/kc1bxr.mp3",
-   "s": 18597,
-   "h": "00e4a2774776ca1acf540feee0c26486d0565f4ec022ed2c78bd32ea444dc54c"
+   "s": 19968,
+   "h": "40c39646d6e63b8e961038f3a47b9baf4f17ec835c913b104ee4bb70c4cde61a"
   },
   {
    "p": "zotik/voice/kcvwcf.mp3",
-   "s": 11181,
-   "h": "7eb65403205955e2b36bc605e6d4fe3c091ee61290649d48d61d9667e8e4818c"
+   "s": 16512,
+   "h": "7278b40946bcf1b3edc1e751d623b572001af50a104524ffaa4ca25dc5bc0dad"
   },
   {
    "p": "zotik/voice/kdzj2a.mp3",
-   "s": 16509,
-   "h": "6d3f482d786fe481ee12723842c477a5158adbaca796b66967da2d7f9992b279"
+   "s": 15936,
+   "h": "40f304301e76059afbba63c4350761cec850533b1ac7b74e50053ef8fe1f66f8"
   },
   {
    "p": "zotik/voice/kj9n52.mp3",
-   "s": 13197,
-   "h": "2fc2009017d75e1123c0f13017028bd7f4b0f6f8480d5cfed995914cc11b3c9f"
+   "s": 18720,
+   "h": "169b1dbe433014e5d7d5aec337bd66aa46049dd9e382eff042e8f5f0ac933911"
   },
   {
    "p": "zotik/voice/kjimoz.mp3",
-   "s": 25509,
-   "h": "90d8035cbe6cfbf6e4d9f16556faa9276edda653a7d1754f5f002fb8af0964f4"
+   "s": 33696,
+   "h": "7c280675381e4711b7a63b13f0739e3e79a80f89042add3cc74bda7cf95bbe5d"
   },
   {
    "p": "zotik/voice/kjo4sp.mp3",
-   "s": 9453,
-   "h": "ca196889850548edb270adaa884ac02128ec96b3ec59776e33515c60146c86bb"
+   "s": 10080,
+   "h": "84697e7ec0554568f7222f5ff4b073bc0553fa2b9f6b58d99e5cf62eaa18877e"
   },
   {
    "p": "zotik/voice/kku9rp.mp3",
-   "s": 3837,
-   "h": "3f2672318f4c6024b6d94025a9e0088d353af229f2aab098304ff8e1a42a2412"
+   "s": 4608,
+   "h": "d03bd44b6d13540cffb71b5c67988bee8a58e5d7d3fe5792d295bc4645b556af"
   },
   {
    "p": "zotik/voice/kmesdn.mp3",
-   "s": 4269,
-   "h": "dbbb9e20b54fb5af62aedef1a698f68db18f0b81754f7c053beba52db793a498"
+   "s": 5376,
+   "h": "55d7836b84a049da70f159faa62f3371ae3aefed20f3c5dd249598cfe22f3ea1"
+  },
+  {
+   "p": "zotik/voice/kmf67c.mp3",
+   "s": 37632,
+   "h": "4f4eed5a8cad75f2a2a788d7e86e9445cb6d4b7fb1e0aae66408544682d77ec3"
   },
   {
    "p": "zotik/voice/knh11u.mp3",
-   "s": 8085,
-   "h": "ab5558cf40bce1e16149722a76aa227c653f884f36e013323560063da064685d"
+   "s": 8832,
+   "h": "e542b28902bd3ff550946bf74a881b1bd6723e31d50901eac9d435e7ae2b8176"
   },
   {
    "p": "zotik/voice/kq1vel.mp3",
-   "s": 8589,
-   "h": "e32b049e42d7d8cf41942c2e4536c75c5906668559527742e39516a549858fb0"
+   "s": 10752,
+   "h": "ffd539511a5e24da8eeafd742605c175adbd8361ee5b0bbd9db8634df801d800"
   },
   {
    "p": "zotik/voice/kwjwlp.mp3",
-   "s": 10605,
-   "h": "9bc7e2b9547c8ddc305cf247ac5f3aa1c4356f9b99d4e3890441026a5a938086"
+   "s": 12000,
+   "h": "6cf34bde15ea5448b2174c653e56dfeb536fa7e746e6e2312ffa5abb53fab2f0"
   },
   {
    "p": "zotik/voice/l0kguc.mp3",
-   "s": 5349,
-   "h": "18fda88a2c1b3328dda0174f2b8f80a2969e9aa187c371048925e3bc2ebcf3b9"
+   "s": 4896,
+   "h": "7d7c71316a662ac5a22322b746eb61ebfe6e111e02f0f4c670ddc90a222e3d96"
   },
   {
    "p": "zotik/voice/l7yh6q.mp3",
@@ -98108,8 +98473,8 @@
   },
   {
    "p": "zotik/voice/lbx50v.mp3",
-   "s": 18309,
-   "h": "06179d25e14d7e754be4ca682dba0814ae7988416dc55cedf5295f6cfa570a53"
+   "s": 17088,
+   "h": "cd51e62557aa15572a394e0e0917c2091a881818c8cb1b61d712a5cc9afb6a23"
   },
   {
    "p": "zotik/voice/lda8mx.mp3",
@@ -98123,13 +98488,13 @@
   },
   {
    "p": "zotik/voice/lexnyw.mp3",
-   "s": 26157,
-   "h": "34fa184886c0dd4b24dad6472f2f58b00328f7249cfb899f3cca73ea22a0fb37"
+   "s": 25248,
+   "h": "2b74e24e09339a65b982e597dd132aff1edd951a24493b51916d2fbea721683d"
   },
   {
    "p": "zotik/voice/lf8ubl.mp3",
-   "s": 15861,
-   "h": "6091db78487413c8224b66af131e96154642201106f2cfd7d96b7e72ecb11301"
+   "s": 19008,
+   "h": "b6c8e747d0563333c2244e5062d6aabd563680811185f39a29a4039f1e0d4a5f"
   },
   {
    "p": "zotik/voice/lfri4d.mp3",
@@ -98138,8 +98503,8 @@
   },
   {
    "p": "zotik/voice/ll5ewg.mp3",
-   "s": 20109,
-   "h": "a401b323eb28866ce79c289145c14057463a5bcf9353f7da87ae60cbf47b079b"
+   "s": 21216,
+   "h": "602cec7a95d16fd95ddef9ce6ae271888e304d173cc81884ce23fceebaef01cd"
   },
   {
    "p": "zotik/voice/lsrct6.mp3",
@@ -98148,13 +98513,13 @@
   },
   {
    "p": "zotik/voice/mi8g35.mp3",
-   "s": 12765,
-   "h": "cfa7014e128dda3de8cd39010970703337b38c5311ba6a8e57894623e671e781"
+   "s": 16032,
+   "h": "1e6f554d056634d4eafb179a65448113ec3e9e311157154ffdabaf32474d22f7"
   },
   {
    "p": "zotik/voice/mm8sx4.mp3",
-   "s": 19317,
-   "h": "7a5eff40880b288a2bee4888b10b85f97d431042335ae1b05dccf812b8392065"
+   "s": 27168,
+   "h": "750fe032ec5dff79bddc2c0311e25f64c364012e5ef5e7453ded888c9b35c561"
   },
   {
    "p": "zotik/voice/ms0z1w.mp3",
@@ -98163,38 +98528,48 @@
   },
   {
    "p": "zotik/voice/msb0l2.mp3",
-   "s": 1893,
-   "h": "07723cbea752ed04ab8d04c2ccc6828dd47fd4ce7bbaa14ec07cdea501053283"
+   "s": 2304,
+   "h": "832d9695adb93281a1141c5ba4231f3e679986da7744939e9641054d48840b66"
   },
   {
    "p": "zotik/voice/msrmoe.mp3",
-   "s": 14997,
-   "h": "cf725f595db2c0a81a643b122d9deb965fff908a9be5c104a6c1c65e915d2a29"
+   "s": 17952,
+   "h": "47f0021e325845da1b0afd59f04a5d295b98e4e9f44c5e4050a755fbb58549b2"
+  },
+  {
+   "p": "zotik/voice/mt79rz.mp3",
+   "s": 4917,
+   "h": "a1f42dae4096a3c1490b967e5296c42f2cea468df6e425a784a4aa780519e6c1"
   },
   {
    "p": "zotik/voice/mtc9wi.mp3",
-   "s": 15645,
-   "h": "e1aaa27ec083e86f6910738a01fc70c3d53964f7662a1dc70224e81d62d5f44c"
+   "s": 19200,
+   "h": "be58c94445f8226d808e84b1af6a0fa071b60dc91bcd5b21693b77e9f27d7023"
   },
   {
    "p": "zotik/voice/mts4e1.mp3",
-   "s": 21045,
-   "h": "f6e807322ea15c0b3dfdc1187486313ca5cedffaaee3cb314e831236a1c58f75"
+   "s": 21408,
+   "h": "b7f1c669a1fb19ac17b8414cd9974ba824d9075fdf724b68eb3ee2536053ff96"
   },
   {
    "p": "zotik/voice/mxx8te.mp3",
-   "s": 10893,
-   "h": "aa9e7d3577f58ddf3998cad4b116b4642ea69a27bbdacd36bf2ac04f711080ce"
+   "s": 10848,
+   "h": "0bd62f2a4c24a31c3b923ff32c271ac8773d0951b32e1e5da70334755e8fd160"
+  },
+  {
+   "p": "zotik/voice/n03aif.mp3",
+   "s": 8229,
+   "h": "ae207a86c89e95400cb583a13fb4df8f4d2d7c6c79a702ea85f49253e9641934"
   },
   {
    "p": "zotik/voice/n1ca2n.mp3",
-   "s": 15213,
-   "h": "de31a6edc58d30ae30b3cdd90061d321cc655e6aec5f9708d6fbd1c9e5b6764f"
+   "s": 20160,
+   "h": "3aa6eb4e3edb9213c2ebcad4ee56145cb3862427074ea136612139feb3b4d743"
   },
   {
    "p": "zotik/voice/n3tba1.mp3",
-   "s": 4917,
-   "h": "caeb9edbc4fa67e00add48685d15a3f624a46dca2d5bf30879ddf7214fd44e64"
+   "s": 4608,
+   "h": "4c8b5b50b38c29d3c1c6ebfe8401f484f59e3e52b56b56d703b528e90eb19f26"
   },
   {
    "p": "zotik/voice/n4c847.mp3",
@@ -98203,8 +98578,8 @@
   },
   {
    "p": "zotik/voice/n6d4xh.mp3",
-   "s": 15069,
-   "h": "3d13125e3b90f9db99d3e733a5e03fa730da4f3ad1bf7175d6a53bf092e31bc8"
+   "s": 17952,
+   "h": "d21c6910747f3c24cbc575d7c6452dff890118983db7f2191c641a46eb5f6e9f"
   },
   {
    "p": "zotik/voice/n75noz.mp3",
@@ -98212,9 +98587,14 @@
    "h": "8d98ade9cda0a8e8b7472074d974dfe3fe344d6fb5e99892f95ca44a03bb791c"
   },
   {
+   "p": "zotik/voice/n9xmce.mp3",
+   "s": 20544,
+   "h": "5d0c54fa864b2eeda09b1ea03d04aa988c80d6280ff9c76e70f998a933b63d68"
+  },
+  {
    "p": "zotik/voice/ncvkbm.mp3",
-   "s": 14709,
-   "h": "e1d1ca0e3df33d7aa3ee152bf24a75926c4a207bfcff8e736ca1edc2d33fb53e"
+   "s": 16608,
+   "h": "c7dcf9d466ef1d3f85cb35a55d24c7272ad4964a488e25dcc6776743b4dae016"
   },
   {
    "p": "zotik/voice/nef8rk.mp3",
@@ -98227,39 +98607,49 @@
    "h": "459df9e352359bbfd655f61af555cbf5da817d564db9240f79f1618b9a1d5f9d"
   },
   {
+   "p": "zotik/voice/nfnecy.mp3",
+   "s": 9165,
+   "h": "3a79091eca1da9b8c28e0951b0633f79f7fa45e11546646cd3b7753c403f5585"
+  },
+  {
    "p": "zotik/voice/ng86dx.mp3",
-   "s": 14637,
-   "h": "2293044e3bce64c7b7a5cefc8f39faee632e03ef9627a6ad708e6b0457d8cdef"
+   "s": 11712,
+   "h": "51b7de2780aa1056d8eee036ee2a836ecd2133c121b3dd76384130e52db38d50"
   },
   {
    "p": "zotik/voice/nia2np.mp3",
-   "s": 26229,
-   "h": "e9091e4508b67bf3df5c3dda9c4f6675e711de06fb9f12a5eb084a765798341c"
+   "s": 28320,
+   "h": "759f847e4df88fe3b18d20b37252ec87304061b0fa3956f5b7e386da0e41cdc8"
+  },
+  {
+   "p": "zotik/voice/nmmpot.mp3",
+   "s": 34368,
+   "h": "0ca36a2573f747b32d986405e92c283b3ce1c4217f564b5c6a91600e3e9fecd6"
   },
   {
    "p": "zotik/voice/no0ymy.mp3",
-   "s": 10101,
-   "h": "05d342f36710fbfcf09b99db57123dc8991b485852d119b9edfe87222822b072"
+   "s": 12096,
+   "h": "40936252ffb6760a50830e014fb4e6a9ed7efd462a176fac7c6c16ed47a6b2be"
   },
   {
    "p": "zotik/voice/npb142.mp3",
-   "s": 14709,
-   "h": "a867c86869b5098a0243709b63ef1467dbcd72833a5ed26d566caabbadd8bdaf"
+   "s": 19200,
+   "h": "3b12de0a3d8c77aa6ece126ca4731e3de6f9819ef3939d4de7b3191c68d81081"
   },
   {
    "p": "zotik/voice/ntakp9.mp3",
-   "s": 23493,
-   "h": "e9566ea392f2b0556f261a6c60bde351aff321219c456148e6960718e5a3f9ec"
+   "s": 24288,
+   "h": "775cf41b62c14dd90de1c48ebd8a9da6ba1300c798066ed6b885eec71cb55810"
   },
   {
    "p": "zotik/voice/nujkvn.mp3",
-   "s": 13125,
-   "h": "4b3914c5ca6870ed1697d81dc64b519a6a011a01ca555b608c9eca17884b2bfa"
+   "s": 14976,
+   "h": "5cd8263b1a1587ddc655bd7c64123d6ac19cd23d31bd06ba74c9906c25b03f00"
   },
   {
    "p": "zotik/voice/nv9yxn.mp3",
-   "s": 26589,
-   "h": "a1063ef5b3135d96fc6c0e22bb9d2fe85af225b67547bc71999abc993099efc2"
+   "s": 29856,
+   "h": "0e42256c4834c29afe7648433ea001c5b1aad4d6024977633277605ba80fd00f"
   },
   {
    "p": "zotik/voice/nwre5x.mp3",
@@ -98278,28 +98668,33 @@
   },
   {
    "p": "zotik/voice/o3frsf.mp3",
-   "s": 7293,
-   "h": "5cfa55d796148787523259ba7dd223059ef327477f3014fb2bee53f33f80ab57"
+   "s": 7968,
+   "h": "a215e4e138f659bab04f079b4149fef829a7ea2ec83c64e7fa2a6ed14af47696"
+  },
+  {
+   "p": "zotik/voice/o46dke.mp3",
+   "s": 23520,
+   "h": "74f3ca9f9deed8786dc1550815efe2a0fb9080a60b360ccc10cf976cbc8750d3"
   },
   {
    "p": "zotik/voice/o9m6ku.mp3",
-   "s": 12837,
-   "h": "ce9400b66295ac34f1216a9aa923745ded1852b3b04a87efd0135101cdf88a46"
+   "s": 18528,
+   "h": "c963707e69eee631dfdb0e150a8f2be80ce24112280cb45555c2339144647870"
   },
   {
    "p": "zotik/voice/odcun4.mp3",
-   "s": 8661,
-   "h": "352f378a9e4beaa36e31528d85dc2d8db5e95d8a30a70c25dd6f08aeb221414f"
+   "s": 9120,
+   "h": "97d97ac5e908a5f99a85228bf5d2b34f0f3d6f5f5315e954fc2cb339ea70d2ed"
   },
   {
    "p": "zotik/voice/ofiyb7.mp3",
-   "s": 9525,
-   "h": "98318d1d128b7717f95f63d16f056831723760427164581b1d10c6bb95780f77"
+   "s": 11136,
+   "h": "6f62e8e2d259883da5682f754dd3fd89df55b842c8f205468649a423a5021af4"
   },
   {
    "p": "zotik/voice/ogitad.mp3",
-   "s": 23997,
-   "h": "2572a8f251c1610f5d7ce64ade8f6c99e124fbb249e32a375adb700dcd1bdb9b"
+   "s": 23232,
+   "h": "a2cab0c67a5e1a59a258a70e3e39ce47fd4c46824df95ac7228bb87e0366e01f"
   },
   {
    "p": "zotik/voice/ojm58z.mp3",
@@ -98318,23 +98713,23 @@
   },
   {
    "p": "zotik/voice/oqhcat.mp3",
-   "s": 4413,
-   "h": "e894f3afb2991fc8806cd59621eea4c89ac69e4ea7cf020c1ae924b3d6cf3c92"
+   "s": 6432,
+   "h": "f915396ec30b43151f3f37bf86533b6adac27c3ae74b628e09478d6201234a94"
   },
   {
    "p": "zotik/voice/os25lf.mp3",
-   "s": 20325,
-   "h": "254e09e2ecef960df53163967e20441a35ad67ca9468f5de1cc42aac5508a111"
+   "s": 28128,
+   "h": "bd4545e849127f8055f5ebc6691a3b202739d642dbe98108a17006bf5cb61350"
   },
   {
    "p": "zotik/voice/ota8n3.mp3",
-   "s": 20541,
-   "h": "25bf4d91c891f11cd1d0ba8a35c48c0c16e832abd9a63fe8156e5b270c98bec1"
+   "s": 18240,
+   "h": "9c93180de4833346531fee93c603179cfb625c141bb4e80954ba98292547efbe"
   },
   {
    "p": "zotik/voice/ou2njn.mp3",
-   "s": 15357,
-   "h": "ad1e4b331d060aff98319933219f6ff327cb8a07ae4c73b8af4d5faa7559e26f"
+   "s": 19488,
+   "h": "0552971dac095939e94f90aacc2706216e4e0dc03510deb80bafa47df1a76095"
   },
   {
    "p": "zotik/voice/oxpz3c.mp3",
@@ -98343,43 +98738,43 @@
   },
   {
    "p": "zotik/voice/p1v4pi.mp3",
-   "s": 11325,
-   "h": "3678f7508e08fb396ab6e4e3e42520fb08b950f351368d7a3bb7d613feb03a8e"
+   "s": 14208,
+   "h": "397bbc61c98b56b82d36b23af7deb628aa2bdf899a046eed275530bd5fe08ccc"
   },
   {
    "p": "zotik/voice/p32jdd.mp3",
-   "s": 22197,
-   "h": "812bbda1e703383ece56624e2131bcb6971a6b422915ce682d4216b3a4dec04d"
+   "s": 17952,
+   "h": "33a206055d6131b06d20a8e995098a69971e43161b82efc7fcdfba245a33bfef"
   },
   {
    "p": "zotik/voice/p7z8mv.mp3",
-   "s": 16581,
-   "h": "6414f4242c4c99dd0d520c9fc8758f344f2933be9a03e864f1528e716220f0b1"
+   "s": 22272,
+   "h": "98af7c069bd4bc1dd6843e5a51c4f2aa3823f1c7f80b8f25099abcac0ef12bc7"
   },
   {
    "p": "zotik/voice/p8x1q7.mp3",
-   "s": 11613,
-   "h": "d9d4512cd23a580a9dc1ceeb54a43aec0e6eb3f247ac15843fde92e6f7ffbc07"
+   "s": 10368,
+   "h": "eed874e7f72e30955cb52fa5def10a038a840948de7220e36b4e3016e8393baf"
   },
   {
    "p": "zotik/voice/pesytx.mp3",
-   "s": 17661,
-   "h": "8e5650e9242100f648fa1e2f8c28379e28a74b141f3539ccc2af19471fc413c5"
+   "s": 17856,
+   "h": "f6a13b657e09732e97f1533dabd41a5493c7ca41833d758a3d32e2f235ffed20"
   },
   {
    "p": "zotik/voice/pf1kmo.mp3",
-   "s": 21117,
-   "h": "fff53852bd81d3a18a75944ecc32edefaa937e8f780a82e1342127d800804e72"
+   "s": 28224,
+   "h": "f3f4ce64803f71794bb090c1787dc2eaf168cd5f23a69c43483c1d2e50337aeb"
   },
   {
    "p": "zotik/voice/plttnb.mp3",
-   "s": 15933,
-   "h": "590ecfe53c994b55674093a8afd8c258e569ee6086b874b38398d7f22bc76cb2"
+   "s": 24576,
+   "h": "c55b81976c8926efe13af892cebd1aeb61793ebb577b2c2934bbbacc70cca273"
   },
   {
    "p": "zotik/voice/pmw03r.mp3",
-   "s": 9597,
-   "h": "894e6646b34e251418299c087c7a6b6a450aa1c9a08388c6856541d80993c562"
+   "s": 11040,
+   "h": "aea1f80e3d9eda0863fac808b2aadbedcb63e5c5e624beb3b87aebae0aa0eed7"
   },
   {
    "p": "zotik/voice/pnd8tm.mp3",
@@ -98393,23 +98788,28 @@
   },
   {
    "p": "zotik/voice/pou3od.mp3",
-   "s": 14205,
-   "h": "b3fe1a818c1d805ec3c85832f02a2ad6c93a523cd6dc5d2ed695aeda6b19eb8d"
+   "s": 13536,
+   "h": "9d7844bab4c4f7f4e6588f4c401cada44c7983a688c65c5208c7abcebd490701"
   },
   {
    "p": "zotik/voice/psfr8c.mp3",
-   "s": 24645,
-   "h": "649279dc6b56d493f456268c9730abc307fb010ba03bbb612ce189474888a932"
+   "s": 22944,
+   "h": "ffc17c73cc35bfaa14bc823bd40f8b28ddbcdc3c38afe38a5e4eb5c2fb6a8ef7"
   },
   {
    "p": "zotik/voice/pu6n7r.mp3",
-   "s": 1965,
-   "h": "a72a7e2bf97095b35f35e614369d91d8f79e6e030e285591cfae63dc97e3b7dc"
+   "s": 2592,
+   "h": "a78abd44102c541f11b58009138fe3e5442acfdc0ab6d8f52bb5a0694b169583"
+  },
+  {
+   "p": "zotik/voice/py0goa.mp3",
+   "s": 7581,
+   "h": "d99bfb710edddd2ffc58ace4e04c3a3426ad7576f55a4d9f9de6964762b4edc3"
   },
   {
    "p": "zotik/voice/q40h06.mp3",
-   "s": 9021,
-   "h": "185073de922b075d1795ab9ed19294cb3d1bbfc20e631b9d68ca008af097e23a"
+   "s": 9504,
+   "h": "84d943e3ced7060feba8ab1652526fb03bd57dd2ec149e6b15515a10c72b30dc"
   },
   {
    "p": "zotik/voice/q8uc68.mp3",
@@ -98418,18 +98818,33 @@
   },
   {
    "p": "zotik/voice/qbwfo.mp3",
-   "s": 16509,
-   "h": "be671cb5dcd7f0744ae45bd97641fe2fe3c935050bd35f68309b9d06cd8d08c9"
+   "s": 15072,
+   "h": "5b9d40e2825b7a4c0c066a44a95868998b139ed1a1f77c78ada261a9ffdedc57"
+  },
+  {
+   "p": "zotik/voice/qdj37i.mp3",
+   "s": 16992,
+   "h": "9cc855ef514d99cfbe0c703b1c38e559d541b258cad96c0de3049d24b6ba91f8"
   },
   {
    "p": "zotik/voice/qgteoe.mp3",
-   "s": 3261,
-   "h": "4c339dcc8232f79382c49aaf4fa94caac60907c2e465123609ab5ccf6fbd04c7"
+   "s": 4320,
+   "h": "92f9b8027c26e894d13ec7cbf58ae0bf759e878b2f415bc26e88070aa00500fb"
   },
   {
    "p": "zotik/voice/qhkfc0.mp3",
-   "s": 12261,
-   "h": "7caeea03cb883915ddd18d8cda51361d85a60fffbc7f688a3a71117b8acf2ea6"
+   "s": 12672,
+   "h": "fcd1d537c0c3908d5e0d8dac5bb2a2765c210ee12d24bd656933ebd5df334c23"
+  },
+  {
+   "p": "zotik/voice/qk9cgo.mp3",
+   "s": 16800,
+   "h": "07ef32d27faf164279a353cacf2794eae26abd06494817080a889717d774984d"
+  },
+  {
+   "p": "zotik/voice/qod152.mp3",
+   "s": 29760,
+   "h": "1bd934a1d047f2dee7da2face68362beb0a7c48794356e6f98db20a132919bf7"
   },
   {
    "p": "zotik/voice/qoh92p.mp3",
@@ -98438,13 +98853,13 @@
   },
   {
    "p": "zotik/voice/qrgq7f.mp3",
-   "s": 4053,
-   "h": "0026d85bf3033dd5c12ebb18b0882ece4509febb3e865ef09167119476be3c7b"
+   "s": 4128,
+   "h": "854673cb9eb4d2aa8376ffa8ff711ffc0214ee9e9430cf4abdca1a41d28e8006"
   },
   {
    "p": "zotik/voice/qsuf1p.mp3",
-   "s": 9381,
-   "h": "daad1a6126e964a0f69b52d4926864a5d25783546c9ced35a473826ace38b060"
+   "s": 14880,
+   "h": "90030954a6982cae7e918b53a6cd73c54e9a6f21d9c0b895430c7b5ffc31dd2c"
   },
   {
    "p": "zotik/voice/qufcie.mp3",
@@ -98458,43 +98873,43 @@
   },
   {
    "p": "zotik/voice/qydh7j.mp3",
-   "s": 6645,
-   "h": "49ef3228299b1f6169de3333369310169e3f4399502d6c2232d94be11710f8ac"
+   "s": 7488,
+   "h": "61889811963d885f05d80f4ce8de3c24a483b308b632adeeefaded22a9adbee2"
   },
   {
    "p": "zotik/voice/ra87tw.mp3",
-   "s": 17517,
-   "h": "8428cebae6632d8b8ea3937970cba8e802b8c19e3e89b54f2a4b00c0b2a20375"
+   "s": 18816,
+   "h": "5645e7df74695f3ebb17275166925460af1f17c916a820838329a461598d48c7"
   },
   {
    "p": "zotik/voice/rcs3a8.mp3",
-   "s": 19821,
-   "h": "00890e36de49e66afe7a38d10e31c2513a092a6984cea0e078eef34870adf43f"
+   "s": 22176,
+   "h": "25234342b954cde4d29f09c1a826b80611b06137bf071ba609a7be547d6c68cf"
   },
   {
    "p": "zotik/voice/rik37o.mp3",
-   "s": 10461,
-   "h": "f7df5733d7c39d9a615d46e471129e9d5a91f5e1e8ec31cecf4b38e4f1cf9dea"
+   "s": 12192,
+   "h": "a45fc0e5832fa8a281de4d8fcc8d301f503bf3fddd8099f674df7463b7500719"
   },
   {
    "p": "zotik/voice/rjnaba.mp3",
-   "s": 21189,
-   "h": "e111c9e48829e3b889fdab22a59542735ccbe47ed7244426e81be2af7c879ed8"
+   "s": 23520,
+   "h": "ef1607e18e0ca35f05d5dd2a6747f63b6aaaffa4e3124fe9044f8e4950f3266a"
   },
   {
    "p": "zotik/voice/rkj0ad.mp3",
-   "s": 10749,
-   "h": "25a8f76d28ed1491dd6a4fafc9e7ddd09942e4b05821ef391d29c0498faaa74c"
+   "s": 14400,
+   "h": "1fd5ad26c31f65b8a26636797d06f5384922d4f2502e350ae83b1b3fa5b601b3"
   },
   {
    "p": "zotik/voice/rnd7rb.mp3",
-   "s": 17013,
-   "h": "a619ee95d5c08ede53aca82189c2f22b1dc36d01d5fabc6eee24e866a80272cc"
+   "s": 14304,
+   "h": "55f63c9882d06dc86cd28a659d0050e8664bf07bd3955c153821bcab07646c8e"
   },
   {
    "p": "zotik/voice/rsgbf0.mp3",
-   "s": 12477,
-   "h": "74786727c0f2904c2bacfb7646e697b1b75d3c12ddd21d3abfdd0c469f1c1829"
+   "s": 15840,
+   "h": "242ce0606db015eb42763136dc0c0db5ca3a13782d6d71f73e2cda7ad88318d5"
   },
   {
    "p": "zotik/voice/rv29aq.mp3",
@@ -98508,8 +98923,8 @@
   },
   {
    "p": "zotik/voice/rxbm6i.mp3",
-   "s": 16437,
-   "h": "337a5dd778505aa738536797ae58500fad43930d5912f7e55021af8eaaccf3ab"
+   "s": 19008,
+   "h": "217ba6b7d3fdd57528771b0e763ea2535012f966b849504df7bcd63c718e0dd1"
   },
   {
    "p": "zotik/voice/s14k6o.mp3",
@@ -98523,53 +98938,53 @@
   },
   {
    "p": "zotik/voice/sbdu1a.mp3",
-   "s": 8805,
-   "h": "dc82cb0a09779dd770bc4f8ca3dc37d271ddc5505a4517731d9f09e04e9ee378"
+   "s": 12864,
+   "h": "475fa991403850d619be0f1bc64472fffad1b6ec235bf1e14b6f11fa3a7e4136"
   },
   {
    "p": "zotik/voice/si9xsw.mp3",
-   "s": 11325,
-   "h": "50879a3a6de6632cddddbd9601cd9aca6d662424afc537064d918efb2ebc2238"
+   "s": 10848,
+   "h": "a4d427079b883f0689e7d784f62c7860c8a7c7cad7f024d4b12ea512fa84311e"
   },
   {
    "p": "zotik/voice/sikqrp.mp3",
-   "s": 11109,
-   "h": "c6a4520d699e4c6d0791cd2c5d97f6fd67abb1efa9f9c89c238833835eb5072a"
+   "s": 10176,
+   "h": "96a01a4f570f53543afd7bb1b100b6d15c6eeb5235ca301339663114dc8acf5d"
   },
   {
    "p": "zotik/voice/slt804.mp3",
-   "s": 12549,
-   "h": "d01b4aa429371387db1d42f025ebe9cad9034483df1784b202491a5c6d01bb9b"
+   "s": 24480,
+   "h": "0b6b748b47b56823b583b7898756307c7b20d57ed9b912b5aec722afa27e8f8b"
   },
   {
    "p": "zotik/voice/spnkkl.mp3",
-   "s": 10965,
-   "h": "ef2747eb92a9601ce4a23daa92cb95c0b10a51f70ca34fdd2a5d13990d0547c0"
+   "s": 12576,
+   "h": "e59b79b279459b8414d0c833439c5e4c64d02c33861a2dfbbe00564a6f0aca98"
   },
   {
    "p": "zotik/voice/sy7kuh.mp3",
-   "s": 12621,
-   "h": "ef8d92a84ea9f4b97898496ae9e3d22d671b43d41772745cd22d43a334604f8e"
+   "s": 15744,
+   "h": "1af0c814b3e2b5c21aa7a3c37fa2a9c6e50d1cc5790fa661906e3e8d285a9fed"
   },
   {
    "p": "zotik/voice/t21t5y.mp3",
-   "s": 10461,
-   "h": "5a24439a926d99e19d971f2fe99acdcd432ab8b4a87d9484e29ad168f3b62153"
+   "s": 12192,
+   "h": "73b749a28ea595fba1e37ab9e29263d3be38d850f6a5527a546ba43d79b6031c"
   },
   {
    "p": "zotik/voice/t6ijg2.mp3",
-   "s": 12405,
-   "h": "9c2667ebcd7ef194bb92ef12439e8b9a540f8770ed4a7863fe0da80c7b51902e"
+   "s": 16320,
+   "h": "0d9a3cf8549394b0775922c8fdf39c74a3d44cfd8b2b1cb1024bded09ccb4ed9"
   },
   {
    "p": "zotik/voice/t9q8me.mp3",
-   "s": 10173,
-   "h": "7dc3f3d6b50453bce690cdec8f2842715db5c0e42797967bbb6a7f22c05a097b"
+   "s": 13920,
+   "h": "6d78f74377a087412aa739d26225cce02989d023d93d6bdf81906396cfa1a414"
   },
   {
    "p": "zotik/voice/tdtsz0.mp3",
-   "s": 7077,
-   "h": "25acda93b567a788f788a8b175dba8ec2b281f38b2870fadcddeb24a8f317fd8"
+   "s": 7968,
+   "h": "2d6f844daa18bc8380867d603645f73223f41eb26c73d601e7c90a4b7f07dbbe"
   },
   {
    "p": "zotik/voice/ti0brk.mp3",
@@ -98578,8 +98993,8 @@
   },
   {
    "p": "zotik/voice/tikyzd.mp3",
-   "s": 3549,
-   "h": "655a7f4eea3ef6c35466ba177ebd90311de1513496b2285b916dc7cd70e6b72f"
+   "s": 5472,
+   "h": "f5932a2864aa8a5ecba26e00e0bd9dc8959c90e7950016eea560c44bfb2dbae1"
   },
   {
    "p": "zotik/voice/tnf0wi.mp3",
@@ -98588,18 +99003,23 @@
   },
   {
    "p": "zotik/voice/txd33h.mp3",
-   "s": 13989,
-   "h": "512b00d4d5bcb0d54658e116e954d2c7f778a7781b80b075cca11c853e0658fb"
+   "s": 11712,
+   "h": "bf0549a88e0fbc3ed0604e8b9585952ffcd2e145e3ac2110e010ce80ded53c69"
+  },
+  {
+   "p": "zotik/voice/txuh71.mp3",
+   "s": 14400,
+   "h": "b8fa6a1202142b962c4742e70d676d7c0f3f79a16794ea81d7504b4fd8827fa5"
   },
   {
    "p": "zotik/voice/u1can9.mp3",
-   "s": 10677,
-   "h": "b92d33b23f89bb387aeaebdb4ee45c66c4dee6c3d2a7fe179a070f8ac5c78594"
+   "s": 9216,
+   "h": "ca6b427fcd98281c1214eb8682ec3dd8216553152d6f9a1ad04d1957d5ace116"
   },
   {
    "p": "zotik/voice/u2gtmz.mp3",
-   "s": 24645,
-   "h": "601e4087d306c024f278a797065a91ef0f9700ca4a6bf57e538d4adfb7388096"
+   "s": 22368,
+   "h": "e32d69eb965d4664f78922b79f2e2fd4842a27aee3711bcb6c160b3e9c13a766"
   },
   {
    "p": "zotik/voice/u56iku.mp3",
@@ -98608,23 +99028,23 @@
   },
   {
    "p": "zotik/voice/u5n2hb.mp3",
-   "s": 21117,
-   "h": "4e870faf7ce571d2fa473e903bfc9ce476837037b5e005f408ec4a9fe8824cf3"
+   "s": 26880,
+   "h": "fb44ed3847447cbbe891eb976377ade5ca8b0cfa18697b1f887ae3add210c2d3"
   },
   {
    "p": "zotik/voice/u8vqyj.mp3",
-   "s": 19533,
-   "h": "14525b4a2765ccc80bd3661b5cd2f02d80988b1239eb1d1ce77d284f528eca29"
+   "s": 21792,
+   "h": "356a8e785deb97d611c67d21ad5307799dac38afca155e09ea2e4228d09422cc"
   },
   {
    "p": "zotik/voice/ugj284.mp3",
-   "s": 6717,
-   "h": "2c2520835180a1cc8b0df5b376070a1e241f4e5b2b1b79fe71e55f97f845e51a"
+   "s": 9312,
+   "h": "51625d0d322bbe7a6960fffbe23c0264f3b759ab4d92d6aa8017af690084790e"
   },
   {
    "p": "zotik/voice/uo9myu.mp3",
-   "s": 9021,
-   "h": "06e3f2729995a44b505c214f106ab755d5077e52c4e7a67101dc60224e5e6795"
+   "s": 12192,
+   "h": "e9f4194293fda882e5a5f2f824fae6cd7d1d6e648e37cdc103a2a4d465d6a4f6"
   },
   {
    "p": "zotik/voice/uqbxvq.mp3",
@@ -98633,8 +99053,8 @@
   },
   {
    "p": "zotik/voice/uxdz11.mp3",
-   "s": 19533,
-   "h": "53d11aa5e05d6def5dd92cd0ee61efa4a6fd99a1a9e0286aa2caa7d422e3b0bd"
+   "s": 14688,
+   "h": "dfb6c99805f9dc546a9858bde36f9322f883a182b907e2a7931cbf06627b49b7"
   },
   {
    "p": "zotik/voice/v2q73y.mp3",
@@ -98647,24 +99067,34 @@
    "h": "1e42d74c29b9adf26b7c749a9e39cac045d8ee23cd3c0b3294e7f38f2fffc6c4"
   },
   {
+   "p": "zotik/voice/v6xmvr.mp3",
+   "s": 51072,
+   "h": "1d77fec0e958393b2ad3c75e12b7b886ec5d09f82c07278c2182ca3ca619fb8b"
+  },
+  {
    "p": "zotik/voice/v80p6k.mp3",
-   "s": 20901,
-   "h": "f5a437253cc9597f1145c2ca81ab5dd6bfdf1b3e3c0baf547a420e6f9ede342a"
+   "s": 28704,
+   "h": "d90eef8b11a540d491c6e87bf7080b7cc66b6a6776b24d823472c124bea7e4b0"
   },
   {
    "p": "zotik/voice/vafyk8.mp3",
-   "s": 20109,
-   "h": "07ad3c5da3861283afabef480b730cdf79b7f0825f0a2b712b38fba7806d4578"
+   "s": 19392,
+   "h": "03099db54e98c349a98892a045f7a091b2026b2568f8bbb933d6a65d5522c01c"
+  },
+  {
+   "p": "zotik/voice/vk4cn6.mp3",
+   "s": 2469,
+   "h": "14248de8b2e5c719cdcb36bb0fd0fbbef9ff52202902165ec338760209718439"
   },
   {
    "p": "zotik/voice/vmidei.mp3",
-   "s": 11469,
-   "h": "141ea095c063542e2f518f606b20956ceb004630cda644f454bb392f2d7b8b27"
+   "s": 14592,
+   "h": "fecdddaa1df57f6b0ddea6182ca85bc086bafab7e6a1feecbfb9e6a83b692b5d"
   },
   {
    "p": "zotik/voice/vquitg.mp3",
-   "s": 16869,
-   "h": "7b102bc6164327279d6e1fd15222c47e935c78abed25fbcbff11cf9996d9d004"
+   "s": 20736,
+   "h": "c14fbe6fdd39c2262bc49bdd77a6168b6de614342ba1df51bae8c5f00c6d786c"
   },
   {
    "p": "zotik/voice/vtdl7p.mp3",
@@ -98678,13 +99108,18 @@
   },
   {
    "p": "zotik/voice/w00ati.mp3",
-   "s": 15717,
-   "h": "89090dfdca100479b5dd2c6e3f08b1c907a91ac10bc7e79122f61704d1b4b150"
+   "s": 26208,
+   "h": "941a8578dd70a5a73fc9de75563ff8bfa05e4460165be0695a61959e106e0589"
+  },
+  {
+   "p": "zotik/voice/w3aucq.mp3",
+   "s": 36288,
+   "h": "232dd2f73cac059da667778abbd281e0805c7393617f6253d6d3ed3a37dad974"
   },
   {
    "p": "zotik/voice/w48fp9.mp3",
-   "s": 19317,
-   "h": "a2429f462fb47b4cd33ef2b60a5c2b9fe2763563fbbf79cce4fc303a7c8d554f"
+   "s": 20544,
+   "h": "2d40eac15ce42c040c44fbc6c7bf9bb7ba00b42e9485a46ed1cb937d97ea3c2c"
   },
   {
    "p": "zotik/voice/w5a3yd.mp3",
@@ -98692,9 +99127,14 @@
    "h": "4f5f7e034f9c1369953b339148082c8e7badf89a94f2f69a833dd04b83649b01"
   },
   {
+   "p": "zotik/voice/w959ym.mp3",
+   "s": 41664,
+   "h": "6df9a69862a64a8f9acb0013fe05e3b7dfc422aa8a785105d242adcd241d1caf"
+  },
+  {
    "p": "zotik/voice/wbgs7p.mp3",
-   "s": 12045,
-   "h": "9ae91cadfe6f0dd662ac8e8d03ebb750dbba25c20872c01a272ec5fc6ae4d93e"
+   "s": 10560,
+   "h": "23d6f9f29e282c36f6d91cd37e7a8737cbec54c90b30b756a15c76a0fdeefbd3"
   },
   {
    "p": "zotik/voice/webwkm.mp3",
@@ -98703,18 +99143,18 @@
   },
   {
    "p": "zotik/voice/weqq6c.mp3",
-   "s": 22845,
-   "h": "2b2143bb0538471704569ed368caec4c8fc61bea8e655d4c44cb12c33be74137"
+   "s": 24768,
+   "h": "612a11b0118cec057cc3f4aa663ddafeff21668b80dd6648ec1c2b07af4c3c9b"
   },
   {
    "p": "zotik/voice/wgpvr4.mp3",
-   "s": 21261,
-   "h": "e4470b0b07602a23642fb19cedfebdf94c45cbb38c377c1819b0bce51e70e2b7"
+   "s": 26976,
+   "h": "d7410efbaf494081b5a98970fdb04ecc992249e7dfddde42088ddcf5db66ea27"
   },
   {
    "p": "zotik/voice/wk2uom.mp3",
-   "s": 10677,
-   "h": "d1b11f8b07665a4d0bfa2359f3dfd08b6989cbfe0265909319cada3d72878be1"
+   "s": 14592,
+   "h": "0de2f557d112b96090d73aac5c603f768678385f1e4ef076054bdf8a93eebeff"
   },
   {
    "p": "zotik/voice/wo6bqq.mp3",
@@ -98723,8 +99163,8 @@
   },
   {
    "p": "zotik/voice/wpvvmf.mp3",
-   "s": 24645,
-   "h": "73f8e5e29bab837e5e5a36f6edb0cb62924bd009485260e0ddd55d7b787340e4"
+   "s": 26592,
+   "h": "c098f8f844c6d2113831eb4ee2c1b97c6fba0726341844eaebab9a8ef9c30ce0"
   },
   {
    "p": "zotik/voice/wroe9g.mp3",
@@ -98738,8 +99178,8 @@
   },
   {
    "p": "zotik/voice/wwj21j.mp3",
-   "s": 16149,
-   "h": "52f7665ab6e56d286b0f14e1952abb43b90083069bc8aa5a5f56508c75d17591"
+   "s": 15264,
+   "h": "ade06dcc51b9b636f30dca72de00b946d8f493ab093a06f59ca063cbc36e9457"
   },
   {
    "p": "zotik/voice/wym2pc.mp3",
@@ -98748,38 +99188,43 @@
   },
   {
    "p": "zotik/voice/x0ph82.mp3",
-   "s": 2901,
-   "h": "95e94ca1b4b57815ac477fcf1eb67105c613ffdb2e515f6229f70b79e6f1d4b3"
+   "s": 3552,
+   "h": "a6ea3ad4ff11e8c74abfef317cec784591c2ddc7d15a9c34801a3ad5c3ef7baa"
   },
   {
    "p": "zotik/voice/x2kueu.mp3",
-   "s": 8733,
-   "h": "4c8d3f86e7f3bf5f10fd1b877c1509be6aabc78fadca911312497350fbe1a062"
+   "s": 6624,
+   "h": "6dbc571f25b5a459568e2ca9b679dad357b2b278be7a5f3a43e0da47d4e7731e"
   },
   {
    "p": "zotik/voice/xrbut7.mp3",
-   "s": 9453,
-   "h": "53b65f423b241fb468b5cacd6230e15939d372d54ba191c963e19a182588493f"
+   "s": 12768,
+   "h": "89f84d4f98d3ef75b5006fc8dc9448205404e50540329c3e9b84837174b60eea"
   },
   {
    "p": "zotik/voice/xvasfb.mp3",
-   "s": 10893,
-   "h": "13d1a2e39647cd1b37b7deb5505f385ff0b632b010c73d80ca4b9d45b8fb7e44"
+   "s": 13632,
+   "h": "13b6b2ef0578be6096ee77974bb297b95409c13e94d1aba7eef87187b317c729"
   },
   {
    "p": "zotik/voice/xxj7dg.mp3",
-   "s": 21693,
-   "h": "a9c868761c5ab1c41bd34db3c2708b89aded38767c75681220958e0a4da92860"
+   "s": 30912,
+   "h": "e7421ede4b6827c0cebf601d8346a105d3162f8c4b0d0583f1ca1a7f709450e2"
   },
   {
    "p": "zotik/voice/xymf3m.mp3",
-   "s": 10965,
-   "h": "95ced39c002f1bf851a69cfc1b44e63e26ff03d8570a8c9e648b4ade1643403f"
+   "s": 8064,
+   "h": "435789b32ac35ca7f9cd71132003d88d39a4b74691b28b6d5ad82d030437b2ab"
   },
   {
    "p": "zotik/voice/xzfi1l.mp3",
    "s": 17805,
    "h": "b207a4bb758fff9b63edd85de73a0f944f5aeeda89e9948422677bfd672ff57d"
+  },
+  {
+   "p": "zotik/voice/xzhize.mp3",
+   "s": 18624,
+   "h": "a99202ad8cef4664b3eac5858c7684a1147e1774900af6748bcc1a8ad4433284"
   },
   {
    "p": "zotik/voice/yaen70.mp3",
@@ -98788,28 +99233,33 @@
   },
   {
    "p": "zotik/voice/yd69kq.mp3",
-   "s": 16797,
-   "h": "d7777d186f72476904c431772b75e25530243f79d6a7627a332f3e2dab11129f"
+   "s": 17280,
+   "h": "e42c4596d2804569c3a69a6765c475d482918f178bee4c0c587b6753bf240c85"
   },
   {
    "p": "zotik/voice/yh20nk.mp3",
-   "s": 17229,
-   "h": "7da33ae2418cd4f338a542fa252ebfcaa22e4c3f20af5aa007ab38d9574b31ce"
+   "s": 16128,
+   "h": "e19e7e72e10f29d44c914eb85a863a0b0d75dd340d34145cf0cf5afa5a31eda4"
+  },
+  {
+   "p": "zotik/voice/yhof2f.mp3",
+   "s": 19584,
+   "h": "dc2dfeab7409ff4cd832a8bd3722142fc97ff2e7fdfb1e6f45cdcf5484cc7519"
   },
   {
    "p": "zotik/voice/yk8dp7.mp3",
-   "s": 13125,
-   "h": "c1cb5218174785bebb7b9523f0cd279a04bb8defa0039770d46368a8c3bea015"
+   "s": 16704,
+   "h": "acfe7ff104d7b44c8d5eb43c9fd18e6a98e54fdeae7b5139fc34a7743887e671"
   },
   {
    "p": "zotik/voice/yk95r1.mp3",
-   "s": 16293,
-   "h": "cd00315ee16a8228b986f5e1a36615737d71db9bb67253fc7a1eb09df0037ba7"
+   "s": 19392,
+   "h": "0a593b39169ba15da6133e671e4a64a9b57837c23c9842bf3cab0f744e168809"
   },
   {
    "p": "zotik/voice/ypki2z.mp3",
-   "s": 15861,
-   "h": "cfa3dfcdb51effc7604cf2983a4761a9a706c6ffd29abb09e28401f2eeeb1c76"
+   "s": 21600,
+   "h": "6a39207c1df4c2773bb0ae6b19422fd619b216d3e3af5e44128d39dbff913a12"
   },
   {
    "p": "zotik/voice/ysec5d.mp3",
@@ -98828,13 +99278,13 @@
   },
   {
    "p": "zotik/voice/z5qrfl.mp3",
-   "s": 20469,
-   "h": "861ff36b9d5dd4faed7af2b156b850eb26dda5e75f08863f687225b8d54d83dc"
+   "s": 14688,
+   "h": "e40fe2eb96e01bc8efbe0ef3e7f2fb43f9e39b36a6f6f4aa01b4487eb250186b"
   },
   {
    "p": "zotik/voice/z6soze.mp3",
-   "s": 16869,
-   "h": "f8dcc9ac3ee4907a69660f59adff0b74f6b195c96714288b1a5861a42f508880"
+   "s": 16416,
+   "h": "cc57cc8e07cdceb582a085191b9452acf56acaf371d84732c035b367c5c3d52f"
   },
   {
    "p": "zotik/voice/zg4cul.mp3",
@@ -98848,18 +99298,28 @@
   },
   {
    "p": "zotik/voice/zll0uu.mp3",
-   "s": 22485,
-   "h": "85e04cad5b9327e3d759a5600b413d0f189b81e93eba99d474d2e4ea7a1892bb"
+   "s": 23136,
+   "h": "22041c8f25856758c98d327edf7a94752b52194002210261b9bec23a7299fb7c"
+  },
+  {
+   "p": "zotik/voice/zoxe76.mp3",
+   "s": 10173,
+   "h": "11f73714752f3c36a941eb8fef44ba0c730bec23da85f2e441dcf9991ff0e323"
   },
   {
    "p": "zotik/voice/zr9i6v.mp3",
-   "s": 22917,
-   "h": "b4e4e9009175d2c8002045e98b972bcfcae99ce3b8f14cc133caec51fc496204"
+   "s": 23232,
+   "h": "7b11051cc1aa2ef948e1939ed68ee7ead7310e5bd42900eb7bdaef75f732cc31"
   },
   {
    "p": "zotik/voice/zs3byn.mp3",
    "s": 10029,
    "h": "0b136f5eb38f7414dc348ec45a55d20e5665dfff90be86b883d175f1b7bcdd73"
+  },
+  {
+   "p": "zotik/voice/zv9cgu.mp3",
+   "s": 24480,
+   "h": "228faa628bbe6c8f6ae549cefb39a83b30e056fcd2f206cca6fdeb3c1931e023"
   },
   {
    "p": "zotik/voice/zy4ad7.mp3",
