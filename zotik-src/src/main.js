@@ -3947,14 +3947,23 @@ function volkFarben(v,h,vk){const VHAUT=[0xfcd5b5,0xf6c8a0,0xecbb92,0xd9a27a,0xb
   const skin=new T.Color(v.skin||VHAUT[(h>>>3)%5]);if(skin.r-skin.b<.22)skin.lerp(new T.Color(0xf8cdaa),.65);   // blasse Haut bekommt Wärme
   return{skin:skin.getHex(),hair:v.hair||(v.beard&&h%2?0xe0dcd4:[0x5a3a22,0x2a1c16,0x8a4a2a,0xd9b060,0x6a4128][(h>>>6)%5]),top,top2:/f7|f8|f9|f11|m13/.test(t)?(un===top?C(top,1.5):un):t==='m8'?0xe8d8b0:(h>>>9)%2?0xe9dfcb:v.cape||0xd8c8a8,
     pants:/f6|f8|f11/.test(t)?top:t==='m8'?v.cape||un:C(un,1.25),trim:/f6|m8|m13|f9/.test(t)?0xe8c050:VBORTE[(h>>>11)%4]}}
+const ADVC={2:[0x7a9a50,0xa8683a],3:[0xa83040,0xe8d8b0],4:[0xd8b070,0x30a0a0],5:[0xe86a5a,0x40a8c0],6:[0x90b8e0,0xf0f4ff],7:[0x8a2a1a,0x4a3a38],8:[0x6a4aa8,0x2a3a78],9:[0x4a50c0,0xc0c8f0],10:[0xd878b0,0xe8c060],11:[0xc8c0d8,0x6a6080]};
+const ADVM={};function advMat(n){const c=ADVC[n]||ADVC[2];return ADVM[n]||(ADVM[n]={stoff:advCloth(c[0]),stoff2:advCloth(c[1])})}
+function advCloth(col){const c=new T.Color(col);return new T.MeshStandardMaterial({color:col,vertexColors:true,side:T.DoubleSide,roughness:.95,emissive:c.multiplyScalar(.12)})}
+/* Abenteurerlager: Bausatz des Camps (lager.glb) mit Zeltstoff in den Farben der Welt */
 function advCamp(n){const p=(()=>{for(let t=0;t<60;t++){const z=-14-t*1.7,x=(WLD.path?WLD.path(z):0)+(t%2?11:-11)+(Math.random()-.5)*4;if(!blocked(x,z)&&colFree(x,z,4)&&!blocked(x+3,z)&&!blocked(x-3,z)&&natFree(x,z,3))return[x,z]}return null})();if(!p)return;
-  const [cx,cz]=p,y=hgt(cx,cz),f=new T.Group();f.position.set(cx,y,cz);
-  for(let i=0;i<4;i++){const l=mk(G.cyl0,M(0x5a3a22,{r:.9}),0,.1,0,.09,.8,.09);l.rotation.set(Math.PI/2,i*.8,0);l.position.y=.1;f.add(l)}
-  const fl=mk(G.cone0,M(0xffa040,{e:0xff7a20,ei:2.2}),0,.42,0,.24,.6,.24,false);f.add(fl);f.add(glow(0xffa050,3.2,0,.6,0,.7));scene.add(f);animObjs.push({fn(t){fl.scale.set(.24+Math.sin(t*9)*.03,.6+Math.sin(t*13)*.08,.24)}});addCol(cx,cz,.6);
+  const [cx,cz]=p,y=hgt(cx,cz),f=new T.Group();f.position.set(cx,y,cz);const mt=advMat(n),R=mul32(n*41+7);
+  const KIT=(k,x,z,ry,s=1,m)=>LAGER.fit(f,k,{x,z,ry,s,y:hgt(cx+x,cz+z)-y,mat:m||(k==='zelt2'||k==='zelt3'?mt:undefined)});
+  const fl=mk(G.cone0,M(0xffa040,{e:0xff7a20,ei:2.2}),0,.42,0,.24,.6,.24,false);f.add(fl);f.add(glow(0xffa050,3.2,0,.6,0,.7));scene.add(f);animObjs.push({fn(t){fl.scale.set(.24+Math.sin(t*9)*.03,.6+Math.sin(t*13)*.08,.24)}});addCol(cx,cz,.9);
+  KIT('feuerstelle',0,0,0,.8);if(n%2===0)KIT('kessel',0,0,n,.8);
+  const ta=n*1.7;for(let i=0;i<3;i++){const an=ta+i*2.1+1.05,px=Math.sin(an)*3.3,pz=Math.cos(an)*3.3;KIT('stamm',px,pz,Math.atan2(-px,-pz),.9)}
+  const za=n*2.3,zx=Math.sin(za)*6.4,zz=Math.cos(za)*6.4;KIT(n%3===0?'zelt3':'zelt2',zx,zz,Math.atan2(-zz,-zx),1);addCol(cx+zx,cz+zz,1.7);
+  const va=za+1.9,vx=Math.sin(va)*5.6,vz=Math.cos(va)*5.6;KIT('vorrat',vx,vz,va);KIT('holz',Math.sin(za-1.7)*5.8,Math.cos(za-1.7)*5.8,za);KIT('schlaf',Math.sin(za+.5)*5.2,Math.cos(za+.5)*5.2,za+.9);
+  {const la=za-.9,lx=Math.sin(la)*4.8,lz=Math.cos(la)*4.8;KIT('laterne',lx,lz,la);f.add(glow(0xffc070,2.2,lx+Math.cos(la)*.55,hgt(cx+lx,cz+lz)-y+1.78,lz-Math.sin(la)*.55,.5))}
   const pick=[...ADV].sort((a,b)=>((a[1].charCodeAt(0)*7+n*13)%11)-((b[1].charCodeAt(0)*7+n*13)%11)).slice(0,3);
-  pick.forEach((a,i)=>{const an=i*2.1+n,x=cx+Math.sin(an)*2.4,z=cz+Math.cos(an)*2.4,P=vkChar(a[0],a[0][0]==='f'?1.64:1.76,1,{r:a[2],l:a[3]},a[4]);
+  pick.forEach((a,i)=>{const an=i*2.1+n,x=cx+Math.sin(an)*2.2,z=cz+Math.cos(an)*2.2,P=vkChar(a[0],a[0][0]==='f'?1.64:1.76,1,{r:a[2],l:a[3]},a[4]);
     addNpc('adv'+n+i,a[1],x,z,P,()=>advTalk(n,a[1],i),Math.atan2(cx-x,cz-z),()=>!S.fl['adv'+n])});
-  const R=mul32(n*41+7),L=[];for(let i=0;i<5;i++){const an=i*1.3+.6+n,r=4+R()*1.2;L.push({k:['bed_floor','barrel_large','box_stacked','trunk_medium_B','crates_stacked'][i],x:cx+Math.sin(an)*r,y:0,z:cz+Math.cos(an)*r,ry:an+Math.PI})}
+  const L=[];for(let i=0;i<2;i++){const an=za+3.4+i*.9,r=7.4;L.push({k:['barrel_large','crates_stacked'][i],x:cx+Math.sin(an)*r,y:0,z:cz+Math.cos(an)*r,ry:an+Math.PI})}
   for(const q of L){q.y=hgt(q.x,q.z);addCol(q.x,q.z,.5)}placeBrk(scene,L)}
 /* Gebäude aus dem KayKit „Medieval Builder Pack“ (CC0) je Kapitelwelt: Mühlen, Gehöfte, Wachtürme, Märkte am Wegesrand (mit Kollision) */
 const KBW={2:['lumbermill','mill','watchtower'],3:['market','well','barracks'],4:['well','market','mine'],5:['watermill','well','market'],6:['lumbermill','watchtower','barracks'],7:['mine','barracks','watchtower'],
