@@ -97,7 +97,7 @@ BI.buildRaetselGround = function (c) {
 };
 
 /* Kapselmonster-Modell (auch als Haustier/Begleiter nutzbar) */
-BI.kapselMesh = function (el, stage) { const M = BI.RAETSEL, mat = BI.mat(); const C = M.CAPS.find(q => q[0] === el), col = C[3], b = new BI.Batch(), sz = .38 + stage * .07; b.sph(0, sz, 0, sz, col, 1, 1, .95, 1.1); b.sph(0, sz * 1.5, sz * .65, sz * .7, col, 1); b.sph(-.1 * sz * 2, sz * 1.62, sz * 1.25, sz * .22, 0xffffff, 0); b.sph(.1 * sz * 2, sz * 1.62, sz * 1.25, sz * .22, 0xffffff, 0); b.sph(-.1 * sz * 2, sz * 1.62, sz * 1.4, sz * .1, 0x222222, 0); b.sph(.1 * sz * 2, sz * 1.62, sz * 1.4, sz * .1, 0x222222, 0);
+BI.kapselMesh = function (el, stage) { const M = BI.RAETSEL, mat = BI.mat(); const C = M.CAPS.find(q => q[0] === el), col = C[3], b = new BI.Batch(1), sz = .38 + stage * .07; b.sph(0, sz, 0, sz, col, 1, 1, .95, 1.1); b.sph(0, sz * 1.5, sz * .65, sz * .7, col, 1); b.sph(-.1 * sz * 2, sz * 1.62, sz * 1.25, sz * .22, 0xffffff, 0); b.sph(.1 * sz * 2, sz * 1.62, sz * 1.25, sz * .22, 0xffffff, 0); b.sph(-.1 * sz * 2, sz * 1.62, sz * 1.4, sz * .1, 0x222222, 0); b.sph(.1 * sz * 2, sz * 1.62, sz * 1.4, sz * .1, 0x222222, 0);
     b.cone(-sz * .5, sz * 2.0, sz * .5, sz * .3, sz * .6, 0xfff0d0, 5); b.cone(sz * .5, sz * 2.0, sz * .5, sz * .3, sz * .6, 0xfff0d0, 5); b.cone(0, sz * .9, -sz * 1.1, sz * .3, sz * .9, col, 5);
     if (stage >= 2) for (const sx of [-1, 1]) b.cone(sx * sz * .3, sz * 2.3, sz * .4, sz * .18, sz * .9, 0xffd23f, 5);
     if (stage >= 3) for (const sx of [-1, 1]) { b.box(sx * sz * 1.1, sz * 1.2, -sz * .3, sz * .1, sz * 1.1, sz * .9, 0xffffff, 0, 0, sx * .6); b.box(sx * sz * 1.5, sz * 1.5, -sz * .3, sz * .1, sz * .8, sz * .7, col, 0, 0, sx * .9); }

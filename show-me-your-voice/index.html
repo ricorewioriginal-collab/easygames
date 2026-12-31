@@ -18,16 +18,17 @@ b.onclick=function(){d.remove();dp.prompt();dp=null};x.onclick=function(){d.remo
 d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},15000)}})();</script><!--/pwa-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#140a3a">
+<meta name="theme-color" content="#080a1a">
 <title>SHOW ME YOUR VOICE – Das Castingshow-Spiel</title>
 <meta name="description" content="SHOW ME YOUR VOICE – das Castingshow-Spiel von RicoReWi: Avatar erstellen, im Casting singen, Jury überzeugen, Votes sammeln und eine ganze Staffel bis zum Finale spielen. Mit Freiem Vorsingen per Mikrofon, Karaoke-Challenges, Training, Winterglanz-Gala und Show-Archiv.">
+<link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="bg" class="bg"></div>
 
 <section class="scr on" id="sLoad" aria-label="Lädt">
-  <div class="loadBox"><span class="onair big">● ON AIR</span><img class="logo mid" src="img/logo.jpg" alt="SHOW ME YOUR VOICE" width="512" height="512">
+  <div class="loadBox"><span class="onair big">ON AIR</span><img class="logo mid" src="img/logo.jpg" alt="SHOW ME YOUR VOICE" width="512" height="512">
     <div class="loadBar"><i id="loadBar"></i></div><p class="hint" id="loadTip">Das Studio wird aufgebaut …</p></div>
 </section>
 
@@ -42,15 +43,14 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
 <section class="scr" id="sMenu" aria-label="Hauptmenü">
   <div class="tvMenu">
-    <header class="tvHead"><img class="logo sm" src="img/logo.jpg" alt="SHOW ME YOUR VOICE" width="512" height="512"><div class="tvWho"><span class="onair">● LIVE</span><b id="menuWho"></b><small id="menuStat"></small></div></header>
-    <div class="tvBody"><nav class="menu" id="menuList" aria-label="Hauptmenü"></nav><aside class="tvInfo" id="menuInfo" aria-live="polite"></aside></div>
-    <p class="hint padHint">⌨️ Pfeile + Enter · 🎮 Steuerkreuz + Ⓐ wählen, Ⓑ zurück</p>
+    <header class="tvHead"><div class="tvFace" id="menuFace"></div><div class="tvWho"><b id="menuWho"></b><small id="menuStat"></small></div><div class="tvStat"><span class="onair">LIVE</span><time id="menuClock"></time></div></header>
+    <div class="tvBody"><aside class="tvInfo" id="menuInfo" aria-live="polite"></aside><nav class="menu" id="menuList" aria-label="Hauptmenü"></nav></div>
   </div>
 </section>
 
 <section class="scr" id="sAvatar" aria-label="Avatar erstellen">
   <div class="wrap">
-    <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>Dein Avatar</h2><span></span></header>
+    <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>Dein Avatar</h2><span></span></header>
     <div class="avaEdit">
       <div class="avaPrev" id="avaPrev"></div>
       <div class="avaOpts">
@@ -114,21 +114,21 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
 <section class="scr" id="sCands" aria-label="Kandidaten">
   <div class="wrap">
-    <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>Kandidaten</h2><span></span></header>
+    <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>Kandidaten</h2><span></span></header>
     <div class="cards" id="candList"></div>
   </div>
 </section>
 
 <section class="scr" id="sProfile" aria-label="Profil">
   <div class="wrap">
-    <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>Profil &amp; Erfolge</h2><span></span></header>
+    <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>Profil &amp; Erfolge</h2><span></span></header>
     <div id="profBox"></div>
   </div>
 </section>
 
 <section class="scr" id="sTrain" aria-label="Training">
   <div class="wrap">
-    <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>Training mit Sophie</h2><span></span></header>
+    <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>Training mit Sophie</h2><span></span></header>
     <div id="trainBox"></div>
   </div>
 </section>
@@ -144,7 +144,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <section class="scr" id="sParty" aria-label="Karaoke-Abend"><div class="wrap" id="partyBox"></div></section>
 <section class="scr" id="sArchive" aria-label="Show-Archiv">
   <div class="wrap">
-    <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>📺 Show-Archiv</h2><span></span></header>
+    <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>📺 Show-Archiv</h2><span></span></header>
     <p class="muted">Alle Folgen der echten SHOW ME YOUR VOICE auf YouTube – nach Staffeln sortiert. Mehr auf <a href="https://smyv.ricorewi.de" target="_blank" rel="noopener">smyv.ricorewi.de</a>.</p>
     <div id="archList"></div>
   </div>
@@ -152,14 +152,15 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
 <section class="scr" id="sSettings" aria-label="Einstellungen">
   <div class="wrap">
-    <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>⚙️ Einstellungen</h2><span></span></header>
+    <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>⚙️ Einstellungen</h2><span></span></header>
     <div id="setBox" class="settings"></div>
+    <div class="cloudBox"><b>Spielstand mit Google sichern</b><div id="cloudBox"></div></div>
   </div>
 </section>
 
 <section class="scr" id="sHelp" aria-label="Steuerung und Tutorial">
   <div class="wrap">
-    <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>🎮 Steuerung &amp; Tutorial</h2><span></span></header>
+    <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>🎮 Steuerung &amp; Tutorial</h2><span></span></header>
     <div class="panel">
       <button class="btn gold" id="bTut" type="button">▶ Tutorial spielen (1 Minute)</button>
       <h3>Noten im Takt (Klavierlicht-Songs)</h3>
@@ -199,11 +200,12 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
 <section class="scr" id="sCredits" aria-label="Credits">
   <div class="wrap">
-    <header class="bar"><button class="btn sm" data-back type="button">← Zurück</button><h2>Credits</h2><span></span></header>
+    <header class="bar"><button class="btn sm" data-back type="button">‹ Zurück</button><h2>Credits</h2><span></span></header>
     <div class="panel center">
       <img class="logo mid" src="img/logo.jpg" alt="SHOW ME YOUR VOICE" width="512" height="512">
       <p><b>SHOW ME YOUR VOICE</b> ist ein Castingshow-Format von <b>RicoReWi</b> – live auf TikTok, im Archiv auf YouTube.</p>
       <p>Logo, Jury-Bilder, Hintergründe und Abzeichen: Original-Grafiken von SHOW ME YOUR VOICE.<br>Rico erscheint als fiktionale Spielfigur (Showmaster). Alle KI-Kandidaten, Songs und Dialoge sind frei erfunden.</p>
+      <p>🧍 <b>3D-Figuren:</b> Körper, Kleidung und Frisuren aus MakeHuman-Daten (CC0). Bewegungen teilweise aus der CMU-Datenbank: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</p>
       <h3>Musik-Quellen</h3>
       <p>🎹 <b>Klavierlicht-Songs:</b> Über 120 gemeinfreie Lieder (Kinderlieder, Weihnachten, Volkslieder, Klassik, Bach-Choräle) mit eigenem Klaviersatz von easygames – liegen direkt im Spiel und funktionieren auch offline. Titel, Komponist und Rechte-Angabe stehen beim Auftritt oben und im Ergebnis.</p>
       <p>🥁 <b>Training & Tutorial:</b> Die Noten laufen zu einem leisen Takt-Klick (keine Musik).</p>
@@ -214,6 +216,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   </div>
 </section>
 
+<div id="hints" aria-hidden="true"></div>
 <div class="ov" id="ov" hidden><div class="ovBox" id="ovBox" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="caption" id="caption" aria-live="polite" hidden></div>
@@ -236,6 +239,6 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module">let off = false; try { off = localStorage.getItem('smyv-3d') === 'off'; } catch (e) { /* egal */ } const q = new URLSearchParams(location.search);
   if (!off && !q.has('no3d') && !(navigator.webdriver && !q.has('3d'))) import('./js/scene3d.js').catch(() => { /* ohne WebGL bleibt das Hintergrundbild */ });</script>
-<script src="../cloud/anmacha-cloud.js" data-game="show-me-your-voice" data-prefix="smyv-" defer></script>
+<script src="../cloud/anmacha-cloud.js" data-game="show-me-your-voice" data-prefix="smyv-" data-mount="#cloudBox" defer></script>
 </body>
 </html>

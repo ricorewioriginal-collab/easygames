@@ -56,7 +56,7 @@ BI.Cozy = (function () {
   /* Laubkrone der neuen Bäume: glatter Kern + echte kleine Blätter (BI.leafBall) */
   function leaves(S, r, cx, cy, cz, v, sy, leaf) {
     const L = BI.leafBall(v, Math.round((17 + r * 15) * (typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches ? .55 : 1))), c = new THREE.Vector3(); let n0 = S.p.length / 3;
-    for (let i = 0; i < L.k.length; i++) { const x = L.p[i * 3] * r * .98 + cx, y = L.p[i * 3 + 1] * r * .98 * (sy || 1) + cy, z = L.p[i * 3 + 2] * r * .98 + cz, q = leaf(x, y, z, L.n[i * 3], L.n[i * 3 + 1], L.n[i * 3 + 2]), f = L.k[i] * 1.06; S.p.push(x, y, z); S.n.push(L.n[i * 3], L.n[i * 3 + 1], L.n[i * 3 + 2]); S.c.push(Math.min(1, q[0] * f), Math.min(1, q[1] * f), Math.min(1, q[2] * f)); S.i.push(n0++); }
+    for (let i = 0; i < L.k.length; i++) { const x = L.p[i * 3] * r * .98 + cx, y = L.p[i * 3 + 1] * r * .98 * (sy || 1) + cy, z = L.p[i * 3 + 2] * r * .98 + cz, q = leaf(x, y, z, L.n[i * 3], L.n[i * 3 + 1], L.n[i * 3 + 2]), f = L.k[i] * 1.06; S.p.push(x, y, z); S.n.push(L.n[i * 3], L.n[i * 3 + 1], L.n[i * 3 + 2]); S.c.push(Math.min(1, q[0] * f) + 48, Math.min(1, q[1] * f), Math.min(1, q[2] * f)); /* +48 = Oberfläche Laub (BI.TEX) */ S.i.push(n0++); }
   }
   function broadleaf(o) {
     if (BI.NG.on) {

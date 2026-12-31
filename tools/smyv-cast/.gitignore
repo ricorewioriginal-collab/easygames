@@ -1,0 +1,7 @@
+node_modules
+out
+ara3d
+ara3d-data
+t160
+*.json
+!package.json

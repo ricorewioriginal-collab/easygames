@@ -1,0 +1,4 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/t160/package/build/three.module.min.js","three/addons/":"/t160/package/examples/jsm/","three/examples/jsm/":"/t160/package/examples/jsm/"}}</script><script type="module">
+import * as A from '/ara3d/package/dist/index.js'; window.A=A;
+window.gen=async(input,opt)=>{const b=await A.createCharacterGLB(input,{assetsUrl:'/ara3d-data/package/assets/',...opt});let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};window.ok=1;
+</script>

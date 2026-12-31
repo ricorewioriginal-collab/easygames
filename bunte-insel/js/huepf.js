@@ -31,33 +31,33 @@ BI.HUEPF = (function () {
 /* ---------- Dino Tupfi (Reittier): Körper, 4 Beine, Schwanz, Kopf – Blick nach +z, Sattel oben ---------- */
 BI.makeDino = function () {
   const OR = 0xff9a3c, SP = 0x2ec4b6, BE = 0xfff1c8, PU = 0x9b6bff, DK = 0x2a2230, mat = BI.mat(), root = new THREE.Group();
-  const body = new BI.Batch();
+  const body = new BI.Batch(1);
   body.sph(0, 1.05, 0, .85, OR, 1, 1, .85, 1.25); body.sph(0, .92, .25, .6, BE, 1, .95, .8, 1.05);                   /* Bauch */
   for (const [x, y, z, r] of [[.55, 1.25, .2, .16], [-.6, 1.15, -.3, .2], [.45, 1.0, -.6, .14], [-.4, 1.45, .45, .13], [.2, 1.6, -.4, .15], [-.15, 1.62, .1, .1]]) body.sph(x, y, z, r, SP, 0, 1, .5, 1);
   for (let i = 0; i < 4; i++) body.cone(0, 1.62 - i * .06, -.55 + i * .32, .16 - i * .02, .32, PU, 4);             /* Rückenplatten */
   body.box(0, 1.5, -.05, .95, .1, .9, 0x3f8cff); body.box(0, 1.58, -.05, .7, .14, .6, 0x8a5a33);                  /* Decke + Sattel */
   for (const sd of [-1, 1]) { body.cyl(sd * .5, 1.05, -.05, .03, .03, .55, 0xc8a27a, 5); body.box(sd * .52, .98, -.05, .14, .06, .22, 0x555a66); }  /* Seile + Steigbügel */
   root.add(body.mesh(mat));
-  const head = new THREE.Group(), hb = new BI.Batch(); head.position.set(0, 1.45, .95);
+  const head = new THREE.Group(), hb = new BI.Batch(1); head.position.set(0, 1.45, .95);
   hb.cyl(0, -.35, 0, .3, .38, .55, OR, 10, -.5); hb.sph(0, .35, .25, .52, OR, 1, 1, .9, 1.05); hb.sph(0, .2, .62, .34, BE, 1, 1.1, .75, .8);        /* Hals, Kopf, Schnauze */
   for (const sd of [-1, 1]) { hb.sph(sd * .22, .55, .55, .14, 0xffffff, 1); hb.sph(sd * .23, .56, .66, .07, DK, 0); hb.sph(sd * .25, .6, .7, .025, 0xffffff, 0); hb.sph(sd * .1, .25, .9, .04, DK, 0); hb.cone(sd * .2, .78, .2, .07, .18, BE, 5); }
   hb.box(0, .08, .78, .28, .03, .06, 0xc0503a); hb.sph(.38, .3, .55, .07, 0xff8fa8, 0, 1, .6, 1); hb.sph(-.38, .3, .55, .07, 0xff8fa8, 0, 1, .6, 1);
   head.add(hb.mesh(mat)); root.add(head);
-  const tail = new THREE.Group(), tb = new BI.Batch(); tail.position.set(0, 1.0, -.95);
+  const tail = new THREE.Group(), tb = new BI.Batch(1); tail.position.set(0, 1.0, -.95);
   for (let i = 0; i < 5; i++) tb.sph(0, -i * .07, -i * .3, .34 - i * .055, i % 2 ? SP : OR, 1); tail.add(tb.mesh(mat)); root.add(tail);
-  const legs = [[.42, .45], [-.42, .45], [.42, -.45], [-.42, -.45]].map(([x, z]) => { const g = new THREE.Group(), lb = new BI.Batch(); g.position.set(x, .75, z); lb.cyl(0, -.7, 0, .17, .2, .72, OR, 8); lb.sph(0, -.68, .08, .2, BE, 1, 1, .55, 1.25); g.add(lb.mesh(mat)); root.add(g); return g; });
+  const legs = [[.42, .45], [-.42, .45], [.42, -.45], [-.42, -.45]].map(([x, z]) => { const g = new THREE.Group(), lb = new BI.Batch(1); g.position.set(x, .75, z); lb.cyl(0, -.7, 0, .17, .2, .72, OR, 8); lb.sph(0, -.68, .08, .2, BE, 1, 1, .55, 1.25); g.add(lb.mesh(mat)); root.add(g); return g; });
   return { root, legs, tail, head };
 };
 
 /* ---------- Felsenkönig Brocko: großer runder Felsenriese mit Moos, Krone und Umhang ---------- */
 BI.makeBrocko = function () {
   const ST = 0x9a92a8, ST2 = 0x7f778f, MO = 0x5ab85a, GD = 0xffc928, DK = 0x2a2230, mat = BI.mat(), root = new THREE.Group(), inner = new THREE.Group(); root.add(inner);
-  const b = new BI.Batch();
+  const b = new BI.Batch(1);
   b.sph(0, 1.3, 0, 1.15, ST, 1, 1.05, 1, .95); b.sph(0, 1.0, .45, .75, 0xc8bfd6, 1, 1, .9, .7);                     /* Körper + heller Bauch */
   b.box(0, .2, -.75, 2.0, 2.4, .18, 0xd0383c, 0, .12);                                                             /* Umhang */
   for (const [x, y, z, r] of [[.7, 2.0, -.2, .28], [-.6, 2.05, .1, .24], [.2, 2.25, -.5, .2], [-.8, 1.3, -.4, .22]]) b.sph(x, y, z, r, MO, 0, 1, .55, 1);
   for (const sd of [-1, 1]) { b.sph(sd * 1.15, 1.45, .1, .42, ST2, 1); b.sph(sd * 1.3, .85, .25, .38, ST, 1); b.sph(sd * .5, .25, .25, .42, ST2, 1, 1.1, .7, 1.2); }   /* Schultern, Fäuste, Füße */
-  const hd = new BI.Batch();
+  const hd = new BI.Batch(1);
   hd.sph(0, 0, 0, .78, ST, 1, 1.05, .95, 1); hd.sph(0, -.2, .55, .3, ST2, 1, 1.3, .9, .8);                          /* Kopf, Knubbelnase */
   for (const sd of [-1, 1]) { hd.sph(sd * .3, .15, .62, .17, 0xffffff, 1); hd.sph(sd * .3, .14, .76, .08, DK, 0); hd.box(sd * .3, .36, .62, .34, .1, .08, 0x4a4458, 0, 0, sd * -.35); }
   hd.box(0, -.48, .6, .44, .08, .05, DK); hd.sph(0, -.62, .45, .32, MO, 0, 1.4, .6, .8);                             /* Mund + Moosbart */
