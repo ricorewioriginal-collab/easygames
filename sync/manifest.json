@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "17741c0d6496",
- "generated": "2026-12-31T05:00:21Z",
- "commit": "2aaecb57584318c08e1e7aa80a95e02f2f7da285",
+ "version": "e68f6d7543a5",
+ "generated": "2026-12-31T05:01:30+00:00",
+ "commit": "dd598e324a06cb3fc7daa68d062a9c4a1106a965",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -36359,7 +36359,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241756,
-   "h": "c19cb70928fc98658af5e9a7d035b20d7bdac0b64d4f0673132060db4eb506bb"
+   "h": "4bf0e8da0f4ac3e4e206cd973e79fd25f10092f70664454314f4806170f5e7fb"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -96407,6 +96407,11 @@
    "h": "be162b5d7d7ba51fd0f7ca00d521083d0f1ec494a7a31e1823b690e7d6ac193a"
   },
   {
+   "p": "zotik/voice/1lcxt12.mp3",
+   "s": 28512,
+   "h": "3179dac35cc4247b997489644b66697acc759574dcad680c756bfd6a2727fb2c"
+  },
+  {
    "p": "zotik/voice/1ld8ohv.mp3",
    "s": 41184,
    "h": "f6247c33dcfa938d4439173fd2e32d12bf3399aae9b7df211132b8d890907442"
@@ -97077,6 +97082,11 @@
    "h": "3c21c16437c8acb30b8038e7530ed31095b78fc72f2fa5cfd67ed9757f72477f"
   },
   {
+   "p": "zotik/voice/1w3olsh.mp3",
+   "s": 35616,
+   "h": "e47370fdcf0f5b82069d82d8eb1adda9a5e5e4494c7fae99b854d7810bfa89cf"
+  },
+  {
    "p": "zotik/voice/1w6ogt9.mp3",
    "s": 21045,
    "h": "196faf6c9bdfafd02af0d0610bf7cfe7cc7699052d0e2ba32f5f1b0ab0c3fdb6"
@@ -97335,6 +97345,11 @@
    "p": "zotik/voice/3p2upt.mp3",
    "s": 15840,
    "h": "35599223b24bc73388ef60d393439b1c4661a28c86222450f76a001f3137ad9f"
+  },
+  {
+   "p": "zotik/voice/3ul262.mp3",
+   "s": 47616,
+   "h": "fafe68f15560ed21b77b04ae93e0e48bca65ae0584ee034ecb51aba2a2cd9e2c"
   },
   {
    "p": "zotik/voice/3v4pqp.mp3",
@@ -97792,6 +97807,11 @@
    "h": "e445aa41bce3050984f5b673418baef9d6f8f73e0416d119dfea1b02d4d280b5"
   },
   {
+   "p": "zotik/voice/ajdo40.mp3",
+   "s": 9597,
+   "h": "f5b4b022366e4090f3c467faa3144efcb36b42c7386c349bdaac61b947325cb6"
+  },
+  {
    "p": "zotik/voice/alalpv.mp3",
    "s": 9792,
    "h": "95293a6a618188bd5ba963834828ff7240d9a8069110b5cfad34e69bee279b7c"
@@ -97962,9 +97982,19 @@
    "h": "0f2556c1d4df831ecfe5f8ad14281669978788ea0e70c1cb36bfbde590812173"
   },
   {
+   "p": "zotik/voice/cwxg4o.mp3",
+   "s": 36288,
+   "h": "fbf912aeecadb9ecd24db5ddd34e4a715080c38fa98e7baf889c9b720e8794a7"
+  },
+  {
    "p": "zotik/voice/d57713.mp3",
    "s": 7869,
    "h": "a555532b0aae17cce5baee9afe12503be2c9450d9161b482589cd1528fd2a1b7"
+  },
+  {
+   "p": "zotik/voice/dckuqs.mp3",
+   "s": 35616,
+   "h": "ef81dca947cc93a835e53104f2d2e0db54776015e65a259312b6f4df3833697b"
   },
   {
    "p": "zotik/voice/dg4xac.mp3",
@@ -98298,8 +98328,8 @@
   },
   {
    "p": "zotik/voice/index.json",
-   "s": 19573,
-   "h": "071a4fea6b30f526979a100a3907f5f318e4d0434d450e2525ef7cdc17341ac8"
+   "s": 19731,
+   "h": "93e09a8250bddc53057861c90f18541c465e41d63cfc151288a0d7f6a1ebb873"
   },
   {
    "p": "zotik/voice/iomjj3.mp3",
@@ -98685,6 +98715,11 @@
    "p": "zotik/voice/odcun4.mp3",
    "s": 9120,
    "h": "97d97ac5e908a5f99a85228bf5d2b34f0f3d6f5f5315e954fc2cb339ea70d2ed"
+  },
+  {
+   "p": "zotik/voice/oeqfyc.mp3",
+   "s": 31776,
+   "h": "2434675fabc7f6d0ceaf4af98bb836356515dda3981cb3f262685b9c2c3c2357"
   },
   {
    "p": "zotik/voice/ofiyb7.mp3",
