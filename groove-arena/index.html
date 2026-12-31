@@ -18,10 +18,10 @@ b.onclick=function(){d.remove();dp.prompt();dp=null};x.onclick=function(){d.remo
 d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},15000)}})();</script><!--/pwa-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1a0838">
+<meta name="theme-color" content="#07060d">
 <title>Groove Arena – Tanz mit!</title>
-<meta name="description" content="Groove Arena: Tanzspiel zum Mitmachen mit YouTube-Songs. Such jeden Song (oder füge einen Link ein), eine 3D-Vortänzerin tanzt dazu eine eigene Choreografie über den ganzen Song – Strophe, Refrain mit Wiederholungs-Moves, Gold-Moves, Finale – und die Kamera (Körper-Erkennung direkt auf dem Gerät) oder das Handy in der Hand bewertet jede Bewegung: Perfekt, Super, Gut. Takt automatisch über das Mikrofon oder Mitklopfen. Kategorien Pop, Hip-Hop, Latin, K-Pop, Disco, Kids, Fitness, Line Dance, Party und Schlager sowie Tanz-Videos (Choreos) zum Nachtanzen. Online & Handys: Freunde tanzen von überall mit.">
-<link rel="stylesheet" href="../vendor/fonts/fredoka.css">
+<meta name="description" content="Groove Arena: das Tanzspiel für Handy, PC und Fernseher. Realistische 3D-Tänzer zeigen dir auf sechs Bühnen eine eigene Choreografie zu jedem Song, du tanzt mit: vor der Kamera, mit dem Handy in der Hand oder zu mehreren am TV mit den Handys als Controller. Zwölf eigene Songs laufen sofort und ohne Internet, dazu YouTube-Songs, Tanz-Videos und RicoReWi-Radio. Mit Party-Runden, Workout, Nonstop-Mix, Charakter-Editor, Level und Abzeichen.">
+<link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,36 +30,44 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <div id="radioBox"><img id="rbLogo" alt="" referrerpolicy="no-referrer"><div><b id="rbName"></b><span id="rbNow"></span><small class="rbAdv" id="rbAdv" hidden>🅴 Explicit-Hinweis: Rap-Texte enthalten oft derbe, vulgäre Sprache.</small><small class="src" id="rbSrc"></small></div></div>
 <div id="camBox"><video id="camv" playsinline muted></video><canvas id="camSk"></canvas></div>
 
-<section class="scr on" id="sLoad"><div class="load"><div class="lSpin">💃</div><h1 class="logo">GROOVE<span>ARENA</span></h1><div class="bar"><i id="loadBar"></i></div><p class="tip">Die Tanzfläche wird poliert …</p></div></section>
+<section class="scr on" id="sLoad"><div class="load"><h1 class="logo big">Groove<span>Arena</span></h1><div class="bar"><i id="loadBar"></i></div><p class="tip">Die Bühne wird aufgebaut</p></div></section>
 
 <section class="scr" id="sTitle">
-  <div class="titleBox"><h1 class="logo big">GROOVE<span>ARENA</span></h1><p class="claim">Jeder Song · deine Moves · tanz mit! 💃🕺</p><button class="press nav" id="bPress">▶ Los geht's</button></div>
+  <div class="titleBox"><h1 class="logo big">Groove<span>Arena</span></h1><p class="claim">Dein Song. Deine Moves. Deine Bühne.</p><button class="press nav" id="bPress">Los geht's</button></div>
+  <div class="sv"></div>
   <p class="corner"><a href="../">← Alle Spiele</a></p>
 </section>
 
 <section class="scr" id="sMenu">
   <div class="menuWrap">
-    <header class="mHead"><h1 class="logo small">GROOVE<span>ARENA</span></h1><div class="mStat" id="menuStat"></div></header>
+    <header class="mHead"><h1 class="logo small">Groove<span>Arena</span></h1><div class="mStat" id="menuStat"></div></header>
+    <div class="sv"></div>
     <div class="mBody">
       <div class="mList" id="mList">
-        <button class="mi nav hero" data-go="songs" data-i="Such dir einen Song aus – die Vortänzerin tanzt eine eigene Choreografie über den ganzen Song, du machst nach. Kategorien von Pop bis Schlager."><i>💃</i><b>Tanzen</b></button>
-        <button class="mi nav" data-go="videos" data-i="Tanz-Videos und Choreos von YouTube zum Nachtanzen (Kids, Zumba, Trend-Tänze, K-Pop, Line Dance …). Bewertet werden Takt und Bewegung."><i>🎬</i><b>Tanz-Videos</b></button>
-        <button class="mi nav" data-go="radio" data-i="Tanz live zu den RicoReWi-Sendern (laut.fm): Senderlogo und aktueller Titel werden angezeigt, jeder neue Song bekommt automatisch eigene Moves."><i>📻</i><b>Radio</b></button>
-        <button class="mi nav online" data-go="online" data-i="Online & Handys: Freunde tanzen mit – im selben Raum mit dem Handy in der Hand oder von überall mit Video und Kamera. Beitritt per Code, Link oder QR-Code."><i>🌐</i><b>Online &amp; Handys</b></button>
-        <button class="mi nav" data-go="dancers" data-i="Wähle, wer dir vortanzt – Rico, Zotik und viele mehr als echte 3D-Figuren – oder bau dir im Charakter-Editor deine eigene Figur."><i>🧑‍🎤</i><b>Tänzer &amp; Editor</b></button>
-        <button class="mi nav" data-go="mine" data-i="Deine zuletzt getanzten Songs mit Sternen und Bestwerten."><i>⭐</i><b>Meine Songs</b></button>
-        <button class="mi nav" data-go="opts" data-i="Schwierigkeit, Takt-Verzögerung, Kamera-Spiegel, Klänge."><i>⚙️</i><b>Einstellungen</b></button>
-        <button class="mi nav" data-go="help" data-i="So funktioniert das Tanzen mit Kamera, Handy und Takt."><i>❓</i><b>Anleitung</b></button>
+        <button class="mi nav hero" data-go="songs" data-i="Pop, Hip-Hop, Latin, K-Pop, Disco, Kids, Schlager und mehr. Die Vortänzer zeigen eine eigene Choreografie über den ganzen Song, du machst nach."><img alt="" src="assets3d/ui/tile-songs.webp"><span><b>Tanzen</b><small>Kult-Tänze, alle Genres, jeder Song</small></span></button>
+        <button class="mi nav" data-go="party" data-i="Kurze Runden mit Stopptanz, Licht aus, Achterbahn und mehr. Allein oder mit Handys für alle."><img alt="" src="assets3d/ui/tile-party.webp"><span><b>Party</b><small>Kurze Runden, verrückte Regeln</small></span></button>
+        <button class="mi nav online" data-go="online" data-i="🌐 Online und im Wohnzimmer: Der Fernseher zeigt die Bühne, jedes Handy wird Tanz-Controller, Kamera oder Fernbedienung. Freunde tanzen per Code, Link oder QR-Code von überall mit."><img alt="" src="assets3d/ui/tile-online.webp"><span><b>TV &amp; Handys <em>🌐 Online</em></b><small>Handy als Controller</small></span></button>
+        <button class="mi nav" data-go="fitness" data-i="Nonstop tanzen mit Aufwärmen und Ausklang, Zeit und geschätzten Kalorien."><img alt="" src="assets3d/ui/tile-fitness.webp"><span><b>Workout</b><small>5 bis 30 Minuten</small></span></button>
+        <button class="mi nav" data-go="mix" data-i="Alle Groove Originale oder deine letzten Songs ohne Pause hintereinander."><img alt="" src="assets3d/ui/tile-mix.webp"><span><b>Nonstop-Mix</b><small>Ein Song nach dem anderen</small></span></button>
+        <button class="mi nav" data-go="videos" data-i="Tanz-Videos und Choreos von YouTube zum Nachtanzen: Kids, Zumba, Trend-Tänze, K-Pop, Line Dance. Bewertet werden Takt und Bewegung."><img alt="" src="assets3d/ui/tile-videos.webp"><span><b>Tanz-Videos</b><small>Choreos nachtanzen</small></span></button>
+        <button class="mi nav" data-go="radio" data-i="Tanz live zu den RicoReWi-Sendern auf laut.fm. Jeder neue Titel bekommt automatisch eigene Moves."><img alt="" src="assets3d/ui/tile-radio.webp"><span><b>Radio</b><small>Live zu RicoReWi</small></span></button>
+        <button class="mi nav" data-go="dancers" data-i="Wähle, wer dir vortanzt, oder bau dir im Charakter-Editor deine eigene Figur."><img alt="" src="assets3d/ui/tile-dancers.webp"><span><b>Tänzer &amp; Editor</b><small>16 Figuren und deine eigene</small></span></button>
+        <button class="mi nav" data-go="mine" data-i="Deine zuletzt getanzten Songs mit Sternen und Bestwerten."><img alt="" src="assets3d/ui/tile-mine.webp"><span><b>Meine Songs</b><small>Sterne und Bestwerte</small></span></button>
+        <div class="mBar">
+          <button class="mi flat nav" data-go="profile" data-i="Dein Level, deine Tanzwoche und deine Abzeichen."><i>👤</i><b>Profil</b></button>
+          <button class="mi flat nav" data-go="opts" data-i="Schwierigkeit, Takt-Verzögerung, Kamera-Spiegel, Klänge."><i>⚙️</i><b>Einstellungen</b></button>
+          <button class="mi flat nav" data-go="help" data-i="So funktioniert das Tanzen mit Kamera, Handy, Fernseher und Takt."><i>❓</i><b>Anleitung</b></button>
+          <a href="../" class="mi flat nav" data-i="Zurück zur Spieleliste."><i>←</i><b>Alle Spiele</b></a>
+        </div>
       </div>
-      <div class="mInfo"><p id="mInfo"></p></div>
+      <p class="mInfo" id="mInfo"></p>
     </div>
-    <footer class="mFoot"><span class="hintKeys">Pfeile + Enter: wählen · Esc: zurück</span><a href="../" class="nav">← Alle Spiele</a></footer>
   </div>
 </section>
 
 <section class="scr" id="sSongs">
-  <div class="panel wide songs">
-    <div class="sHead"><button class="btn small nav" id="sBack">←</button><div class="search"><input class="field nav" id="sq" placeholder="Song oder Interpret" autocomplete="off"><button class="btn pri nav" id="sGo">🔎</button></div></div>
+  <div class="panel full songs">
+    <div class="sHead"><button class="btn small nav" id="sBack">←</button><div class="search"><input class="field nav" id="sq" enterkeyhint="search" placeholder="Song oder Interpret" autocomplete="off"><button class="btn pri nav" id="sGo">🔎</button></div></div>
     <div class="cats" id="cats"></div><div class="cats" id="vcats" hidden></div>
     <p class="hint" id="sMsg" hidden></p>
     <div class="grid" id="grid"></div>
@@ -68,18 +76,21 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 </section>
 
 <section class="scr" id="sRadio">
-  <div class="panel wide songs"><h2>📻 Zum Radio tanzen</h2><p class="hint">Live von den RicoReWi-Sendern – die Vortänzerin erkennt den Takt aus dem Stream, jeder neue Titel bekommt eigene Moves.</p>
+  <div class="panel full songs"><h2>📻 Zum Radio tanzen</h2><p class="hint">Live von den RicoReWi-Sendern – die Vortänzerin erkennt den Takt aus dem Stream, jeder neue Titel bekommt eigene Moves.</p>
     <div class="grid" id="rGrid"></div>
     <p class="hint small src">Quelle: Livestreams, Senderlogos und Titelinfos von laut.fm · Rechte bei den Urhebern.</p>
     <div class="row"><button class="btn nav" id="rBack">← Zurück</button></div></div>
 </section>
 
 <section class="scr" id="sPrep">
+  <div class="sv"></div>
   <div class="panel prep">
     <div class="pHead"><img id="pCover" alt=""><div><h2 id="pTitle"></h2><p class="hint" id="pArtist"></p></div></div>
     <p class="hint" id="pInfo"></p>
     <div class="vids" id="pVids"></div>
+    <p class="hint dn" id="pDance" hidden></p>
     <p class="src" id="pSrc"></p>
+    <button class="btn small nav" id="pOrig" hidden>🎬 Original-Tanz auf YouTube suchen</button>
     <p class="lbl">Wie tanzt du?</p><div class="seg" id="pInput"></div>
     <div id="pCamBox" class="note"><p id="camMsg">📷 Kamera …</p><p class="hint small">Die Körper-Erkennung läuft nur auf diesem Gerät – es wird kein Bild hochgeladen.</p></div>
     <div id="pRemoteTip" class="note" hidden><p>🎮 <b>Wii-Remote</b> oder <b>Joy-Con</b> in die rechte Hand nehmen und die Arm-Bewegungen nachmachen. Verbinden: <b>DolphinBar</b> auf <b>Modus 4</b> stellen und an der Remote 1 + 2 drücken – oder den Controller per Bluetooth mit dem PC koppeln. Dann hier verbinden (Chrome, Edge oder easygames für Windows).</p><p><button class="btn small" id="remConnect" type="button">🔗 Controller verbinden</button></p><ul id="remList" class="remList"></ul></div>
@@ -88,28 +99,45 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <p class="lbl">Vortänzer</p><div class="seg small dzRow" id="pDancer"></div>
     <div id="pStyleRow"><p class="lbl">Tanzstil</p><div class="seg small" id="pStyle"></div></div>
     <p class="hint" id="pLook"></p><p class="hint" id="pSync"></p>
-    <div class="row"><button class="btn nav" id="pBack">← Zurück</button><button class="btn nav" id="pNext" hidden>⏭ Ab nächstem Song</button><button class="btn pri big nav" id="pGo" disabled>💃 Tanzen!</button></div>
+    <div id="pRuleRow"><p class="lbl">Spielregel</p><div class="seg small" id="pRule"></div><p class="hint" id="pRuleD"></p></div>
+    <p class="lbl">Auf der Bühne</p><div class="seg small" id="pCrew"></div>
+    <p class="lbl">Welt</p><div class="seg small" id="pWorld"></div>
+    <div class="row stick"><button class="btn nav" id="pBack">← Zurück</button><button class="btn nav" id="pNext" hidden>⏭ Ab nächstem Song</button><button class="btn pri big nav" id="pGo" disabled>Tanzen!</button></div>
   </div>
 </section>
 
 <section class="scr" id="sDance">
+  <div class="sv"></div>
+  <div class="ice"></div>
   <div id="dHud" hidden>
-    <div class="dTop"><span class="chip" id="dTitle"></span><span class="chip" id="dSec"></span><span class="chip" id="dTime"></span><button class="pbtn nav" id="dPause" aria-label="Pause">⏸</button></div>
+    <div class="dTop"><button class="pbtn nav" id="dPause" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><div class="dInfo"><b id="dTitle"></b><span><em id="dSec"></em><em id="dTime"></em><em id="dSec2"></em><em id="dRule" hidden></em></span></div></div>
     <div class="dScore"><b id="dScore">0</b><div class="stars" id="dStars"></div><div class="sbar"><i id="dBar"></i></div><span id="dCombo"></span></div>
-    <div class="dLive" id="dLive"></div>
+    <div class="dBoard" id="dBoard" hidden><div class="dLive" id="dLive"></div></div>
     <div class="dSync" id="dSync" hidden></div>
-    <div class="dTools"><button class="btn small" id="dNudgeL" title="Choreo früher">◀</button><button class="btn small" id="dTap">👆 Takt</button><button class="btn small" id="dNudgeR" title="Choreo später">▶</button></div>
+    <div class="dTools"><button class="btn small" id="dNudgeL" title="Choreo früher" aria-label="Choreo früher">◀</button><button class="btn small" id="dTap">👆 Takt</button><button class="btn small" id="dNudgeR" title="Choreo später" aria-label="Choreo später">▶</button></div>
     <div class="fl" id="dFlash"></div>
     <canvas id="pics"></canvas>
     <span class="dSrc" id="dSrc"></span>
   </div>
 </section>
 
-<section class="scr" id="sResult"><div class="panel"><h2 id="rsT"></h2><div id="rsBody"></div><div class="row" id="rsBtns"></div></div></section>
+<section class="scr" id="sRound"><div class="sv"></div><div class="rd"><p class="rdN" id="rdN"></p><div class="rdS"><img id="rdCover" alt=""><div><h2 id="rdT"></h2><p id="rdA"></p></div></div><div class="rdRule" id="rdRule"></div><div id="rdRank"></div><div class="rdGo"><span id="rdCount">5</span><button class="btn pri big" id="rdGo">Sofort starten</button><button class="btn" id="rdStop">Beenden</button></div></div></section>
 
-<section class="scr" id="sDancers"><div class="panel side"><h2>🧑‍🎤 Wer tanzt dir vor?</h2><p class="hint">Echte 3D-Figuren – tippe eine an, um sie zu sehen. Mit „Neue Figur“ baust du deine eigene.</p><div class="dzGrid" id="dzGrid"></div><div class="row"><button class="btn nav" id="dzBack">← Zurück</button><button class="btn nav" id="dzEdit">✏️ Bearbeiten</button></div></div></section>
+<section class="scr" id="sMode"><div class="panel side"><h2 id="mdT"></h2><p class="hint" id="mdD"></p>
+  <p class="lbl" id="mdOptL"></p><div class="seg" id="mdOpt"></div>
+  <div id="mdKgRow" hidden><p class="lbl">Dein Gewicht (für die Kalorien) <span id="mdKgV"></span></p><input class="nav" type="range" id="mdKg" min="20" max="160" step="5" aria-label="Gewicht"></div>
+  <p class="lbl">Wie tanzt du?</p><div class="seg" id="mdInput"></div>
+  <button class="btn wide nav" id="mdPhones"></button>
+  <div class="rules" id="mdRules"></div>
+  <div class="row stick"><button class="btn nav" id="mdBack">← Zurück</button><button class="btn pri big nav" id="mdGo">Starten</button></div></div><div class="sv"></div></section>
 
-<section class="scr" id="sCreator"><div class="panel side creator"><h2>✏️ Charakter-Editor</h2>
+<section class="scr" id="sProfile"><div class="panel side"><div id="pfBody"></div><div class="row stick"><button class="btn pri nav" id="pfBack">← Zurück</button></div></div><div class="sv"></div></section>
+
+<section class="scr" id="sResult"><div class="sv"></div><div class="panel"><h2 id="rsT"></h2><div id="rsBody"></div><div class="row stick" id="rsBtns"></div></div></section>
+
+<section class="scr" id="sDancers"><div class="panel side"><h2>Wer tanzt dir vor?</h2><p class="hint">Echte 3D-Figuren – tippe eine an, um sie zu sehen. Mit „Neue Figur“ baust du deine eigene.</p><div class="dzGrid" id="dzGrid"></div><div class="row"><button class="btn nav" id="dzBack">← Zurück</button><button class="btn nav" id="dzEdit">✏️ Bearbeiten</button></div></div><div class="sv"></div></section>
+
+<section class="scr" id="sCreator"><div class="panel side creator"><h2>Charakter-Editor</h2>
   <input class="field nav" id="crName" maxlength="14" placeholder="Name der Figur">
   <p class="lbl">Körper</p><div class="seg small" id="crBody"></div><div class="seg small" id="crSize"></div><div class="seg small" id="crBuild"></div>
   <p class="lbl">Hautton</p><div class="sws" id="crSkin"></div>
@@ -120,50 +148,61 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <p class="lbl">Schuhe</p><div class="sws" id="crShoe"></div>
   <p class="lbl">Kopfbedeckung</p><div class="seg small" id="crHat"></div><div class="sws" id="crHatC"></div>
   <div class="row"><button class="btn nav" id="crBack">← Zurück</button><button class="btn nav" id="crRand">🎲 Zufall</button><button class="btn nav" id="crDel">🗑 Löschen</button><button class="btn pri big nav" id="crSave">⭐ Speichern</button></div>
-</div></section>
+</div><div class="sv"></div></section>
 
-<section class="scr" id="sMine"><div class="panel wide"><h2>⭐ Meine Songs</h2><div class="grid" id="mineGrid"></div><div class="row"><button class="btn pri nav" id="mineBack">← Zurück</button></div></div></section>
+<section class="scr" id="sMine"><div class="panel wide"><h2>Meine Songs</h2><div class="grid" id="mineGrid"></div><div class="row"><button class="btn pri nav" id="mineBack">← Zurück</button></div></div></section>
 
 <section class="scr" id="sHelp">
-  <div class="panel wide"><h2>❓ So wird getanzt</h2><div class="help">
-    <p><b>Song wählen:</b> Kategorie antippen oder suchen – Groove Arena findet das passende YouTube-Video (oder du fügst einen Link ein). Die Vortänzerin tanzt eine <b>eigene Choreografie für genau diesen Song</b>, über die ganze Länge: Intro, Strophen, der Refrain kommt immer mit denselben Moves wieder, ✨ Gold-Moves und ein großes Finale.</p>
-    <p><b>Nachmachen wie vor einem Spiegel:</b> Hebt die Vortänzerin den Arm auf der rechten Bildseite, hebst du deinen rechten Arm. Unten laufen die Piktogramme der nächsten Moves – wenn ein Bild die Linie erreicht, zählt die Pose.</p>
-    <p><b>📷 Kamera:</b> Stell das Gerät so, dass du von Kopf bis Knie zu sehen bist (2–3 Meter Abstand, gutes Licht). Die Körper-Erkennung läuft nur auf deinem Gerät. <b>📱 Handy in der Hand:</b> Handy fest in die rechte Hand – bewertet wird die Bewegung deines Arms.</p>
-    <p><b>Takt:</b> Beim ersten Mal hört das Spiel über das Mikrofon auf den Beat und merkt ihn sich für das Video. Ohne Mikrofon klopfst du 8× im Takt (Leertaste oder 👆). Passt es nicht ganz, schiebst du die Choreo mit ◀ ▶ früher oder später.</p>
-    <p><b>📻 Radio:</b> Tanz live zu den RicoReWi-Sendern. Angezeigt werden Senderlogo und aktueller Titel, der Takt kommt direkt aus dem Stream – bei jedem neuen Song gibt es neue, eigene Moves. Über Pause → „Beenden“ siehst du dein Ergebnis.</p>
-    <p><b>👀 Nur tanzen:</b> Ganz ohne Punkte und Bewertung – einfach mitmachen. Am Ende siehst du, wie lange und wie viele Moves du getanzt hast.</p>
-    <p><b>Quellen:</b> Bei jedem Video steht der YouTube-Kanal mit Link, beim Radio der Sender auf laut.fm. Songinfos kommen von Apple iTunes, der Songaufbau von LRCLIB.</p>
-    <p><b>🎬 Tanz-Videos:</b> Choreo- und Tanz-Videos laufen groß – du tanzt dem Video nach, bewertet werden Takt und Bewegung.</p>
-    <p><b>🌐 Online & Handys:</b> Der Bildschirm zeigt Code und QR-Code. Im selben Raum tanzen alle mit dem Handy in der Hand mit, Freunde von woanders sehen das Video auf ihrem Gerät und tanzen mit Kamera oder Handy – die Punkte erscheinen live.</p>
-    <p><b>Steuerung:</b> Menüs mit Maus/Touch, Pfeiltasten + Enter oder Gamepad (A wählen, B zurück). Beim Tanzen: Leertaste/A = Takt klopfen, Esc/Start = Pause, [ ] = Choreo früher/später.</p>
-  </div><div class="row"><button class="btn pri nav" id="helpBack">← Zurück</button></div></div>
+  <div class="panel wide"><h2>So wird getanzt</h2><div class="help">
+    <p><b>Nachmachen wie vor einem Spiegel:</b> Hebt die Figur in der Mitte den Arm auf der rechten Bildseite, hebst du deinen rechten Arm. Ihre leuchtende Hand ist deine rechte Hand. Unten laufen die Bilder der nächsten Moves. Erreicht ein Bild den Rahmen, zählt die Pose. ✨ Gold-Moves bringen Extrapunkte.</p>
+    <p><b>🕺 Kult-Tänze:</b> 35 bekannte Songs mit ihren typischen Moves, von Macarena bis Gangnam Style. Suchst du so einen Song, siehst du das Zeichen 🕺. <b>❤️ RicoReWi Musik:</b> ganze Songs von Love United, Giftkind, Straßenkind und XXXPLICIT mit eigenen Tänzen.</p>
+    <p><b>🎧 Groove Originale:</b> Zwölf eigene Songs des Spiels. Sie laufen sofort, ohne Internet und immer genau im Takt.</p>
+    <p><b>Jeder andere Song:</b> Kategorie antippen, suchen oder einen YouTube-Link einfügen. Beim ersten Mal hört das Spiel über das Mikrofon auf den Takt und merkt ihn sich. Ohne Mikrofon klopfst du 8× mit (Leertaste oder 👆). Mit ◀ ▶ schiebst du die Choreo früher oder später.</p>
+    <p><b>📷 Kamera:</b> Stell das Gerät so, dass du von Kopf bis Knie zu sehen bist (2 bis 3 Meter Abstand, gutes Licht). Die Körper-Erkennung läuft nur auf deinem Gerät. <b>📱 Handy in der Hand:</b> Halte es fest in der rechten Hand, bewertet wird die Bewegung deines Arms. <b>👀 Nur tanzen:</b> ganz ohne Punkte.</p>
+    <p><b>📺 Am Fernseher mit Handys:</b> Öffne das Spiel am TV oder PC, wähle „TV &amp; Handys“ und scanne den QR-Code. Jedes Handy ist Fernbedienung (Pfeile, OK, Suche) und beim Tanzen Controller in der Hand. Oder du stellst es unter den Fernseher und nimmst es als Tanz-Kamera, dann hast du beide Hände frei. Bis zu 8 Personen tanzen gleichzeitig.</p>
+    <p><b>🌐 Online:</b> Freunde von woanders treten mit demselben Code oder Link bei. Bei ihnen laufen Song und Vortänzer auf dem eigenen Gerät mit, die Punkte erscheinen live.</p>
+    <p><b>🎉 Party:</b> Kurze Runden mit wechselnden Regeln, zum Beispiel Stopptanz, Licht aus oder Achterbahn. <b>💪 Workout:</b> 5 bis 30 Minuten nonstop mit geschätzten Kalorien. <b>Nonstop-Mix:</b> ein Song nach dem anderen.</p>
+    <p><b>🎬 Tanz-Videos</b> laufen groß, bewertet werden Takt und Bewegung. <b>📻 Radio:</b> Tanz live zu den RicoReWi-Sendern, jeder neue Titel bekommt eigene Moves.</p>
+    <p><b>Steuerung:</b> Maus, Touch, Pfeiltasten und Enter, TV-Fernbedienung oder Gamepad (A wählen, B zurück). Beim Tanzen: Leertaste oder A klopft den Takt, Esc oder Start macht Pause.</p>
+    <p><b>Quellen:</b> Bei jedem Video steht der YouTube-Kanal mit Link, beim Radio der Sender auf laut.fm. Songinfos kommen von Apple iTunes, der Songaufbau von LRCLIB. Die Groove Originale sind eigens für das Spiel komponiert.</p>
+  </div><div class="row stick"><button class="btn pri nav" id="helpBack">← Zurück</button></div></div>
 </section>
 
 <section class="scr" id="sLobby">
-  <div class="panel wide"><h2>🌐 Online &amp; Handys</h2>
-    <p class="hint">Mitspieler treten <b>von überall</b> per Code, Link oder QR-Code bei: im selben Raum tanzen sie mit dem Handy in der Hand, von woanders mit Video und Kamera auf ihrem Gerät.</p>
-    <div class="hostBox"><div class="qr" id="qr">…</div><div class="hostTxt"><div class="code" id="code">····</div><p class="url" id="url"></p><div class="row tight"><button class="btn small nav" id="lbCopy">🔗 Link kopieren</button></div><p class="hint" id="lobbyMsg"></p></div></div>
-    <div class="lobbyList" id="lobbyList"></div>
-    <div class="row"><button class="btn nav" id="lbBack">← Zurück</button><button class="btn pri big nav" id="lbGo">🎵 Song auswählen</button></div>
+  <div class="panel wide lobby"><h2>🌐 TV &amp; Handys</h2>
+    <div class="hostBox"><div class="qr" id="qr">…</div><div class="hostTxt"><p class="hint">Kamera-App auf den QR-Code halten oder Code eingeben:</p><div class="code" id="code">····</div><p class="url" id="url"></p><button class="btn small nav" id="lbCopy">🔗 Link kopieren</button><p class="hint" id="lobbyMsg"></p></div>
+      <ul class="how"><li><i>🎮</i><span><b>Fernbedienung</b>Songs suchen und auswählen</span></li><li><i>📱</i><span><b>Controller</b>In der rechten Hand tanzen</span></li><li><i>📷</i><span><b>Tanz-Kamera</b>Unter den TV stellen, Hände frei</span></li><li><i>🌍</i><span><b>Online</b>Freunde tanzen von überall mit</span></li></ul></div>
+    <p class="lbl">Auf der Tanzfläche (bis zu 8)</p><div class="lobbyList" id="lobbyList"></div>
+    <div class="row stick"><button class="btn nav" id="lbClose">✕ Tanzfläche schließen</button><button class="btn nav" id="lbBack">☰ Menü</button><button class="btn nav" id="lbParty">🎉 Party starten</button><button class="btn pri big nav" id="lbGo">🎵 Song auswählen</button></div>
   </div>
 </section>
 
 <section class="scr" id="sPhone">
   <div class="panel" id="jWrap"><h2>🌐 Mittanzen</h2>
-    <input class="field nav" id="jName" maxlength="12" placeholder="Dein Name" autocomplete="nickname">
-    <input class="field nav code" id="jCode" maxlength="4" placeholder="CODE" autocapitalize="characters">
-    <div class="seg" id="jWhere"></div>
-    <p class="hint" id="jMsg"></p>
-    <div class="row"><button class="btn nav" id="jBack">← Zurück</button><button class="btn pri nav" id="jGo">Beitreten</button></div>
+    <input class="field nav code" id="jCode" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" aria-label="Code">
+    <input class="field nav" id="jName" maxlength="12" placeholder="Dein Name" autocomplete="nickname" aria-label="Dein Name">
+    <p class="lbl">Deine Figur auf der Bühne</p><div class="avs" id="jDz"></div>
+    <p class="lbl">So tanzt du mit</p><div class="seg" id="jWhere"></div><p class="hint" id="jWhereD"></p>
+    <p class="hint err" id="jMsg"></p>
+    <div class="row"><button class="btn nav" id="jBack">← Zurück</button><button class="btn pri big nav" id="jGo">Beitreten</button></div>
   </div>
-  <div class="panel phPlay" id="phPlay" hidden><p class="phMsg" id="phMsg"></p><p class="hint" id="phSub"></p><div class="phRate" id="phRate">💃</div><div class="phScore" id="phScore">0</div><p class="hint" id="phNext"></p><button class="btn pri big" id="phJoinVid" hidden>▶ Video starten &amp; mittanzen</button></div>
+  <div class="phPlay" id="phPlay" data-tab="pad" hidden>
+    <header><span class="phName" id="phName"></span><div class="phTabs" id="phTabs"><button data-t="pad">🎮 Fernbedienung</button><button data-t="dance">💃 Tanzen</button></div></header>
+    <div class="phPad"><div class="tvNow"><small>Am Bildschirm</small><b id="phTv">Tanzfläche</b><span id="phTvF"></span></div>
+      <form class="phFind" id="phFind"><input class="field" id="phQ" placeholder="Song am TV suchen" enterkeyhint="search" autocomplete="off" aria-label="Song am TV suchen"><button class="btn pri" aria-label="Suchen">🔎</button></form>
+      <div class="dpad"><button data-k="up" aria-label="Hoch">▲</button><button data-k="left" aria-label="Links">◀</button><button data-k="ok" class="okk">OK</button><button data-k="right" aria-label="Rechts">▶</button><button data-k="down" aria-label="Runter">▼</button></div>
+      <div class="phKeys"><button data-k="back">↩ Zurück</button><button data-k="menu">☰ Menü</button><button data-k="pause">⏯ Pause</button></div></div>
+    <div class="phDance"><p class="phMsg" id="phMsg"></p><p class="hint" id="phSub"></p><p class="phCam" id="phCam"></p><div class="phRate" id="phRate">💃</div><div class="phScore" id="phScore">0</div><p class="phNext" id="phNext"></p><button class="btn pri big" id="phJoinVid" hidden>▶ Video starten &amp; mittanzen</button><button class="btn small phPause" data-k="pause">⏯ Pause am Bildschirm</button></div>
+  </div>
 </section>
 
-<div class="ov" id="ovOnline" hidden><div class="panel"><h2>🌐 Online &amp; Handys</h2><p class="hint">Mitspieler können per Link oder Code von überall beitreten.</p><div class="col"><button class="btn pri nav" id="onHost">📺 Tanzfläche öffnen</button><button class="btn nav" id="onJoin">🔑 Mit Code mittanzen</button><button class="btn nav" id="onX">← Zurück</button></div></div></div>
-<div class="ov" id="ovPause" hidden><div class="panel"><h2>⏸ Pause</h2><div class="col"><button class="btn pri nav" id="paGo">▶ Weiter</button><button class="btn nav" id="paRe">🎤 Takt neu erkennen</button><button class="btn nav" id="paQuit">✕ Song beenden</button></div></div></div>
-<div class="ov" id="ovOpts" hidden><div class="panel"><h2>⚙️ Einstellungen</h2><div class="opts">
+<button class="tvCode nav" id="tvCode" hidden></button>
+<div class="ov" id="ovOnline" hidden><div class="panel"><h2>🌐 TV, Handys &amp; Online</h2><p class="hint">Dieses Gerät wird die Bühne, oder du tanzt auf einer anderen mit. Mitspieler können per Link oder Code von überall beitreten.</p><div class="col"><button class="btn pri nav" id="onHost">📺 Hier ist die Bühne (TV oder PC)</button><button class="btn nav" id="onJoin">📱 Mit Code mittanzen</button><button class="btn nav" id="onX">← Zurück</button></div></div></div>
+<div class="ov" id="ovAge" hidden><div class="panel"><h2>🅴 Song ab 18</h2><p class="hint">Dieser Song hat sexuelle oder derbe Texte. Bist du mindestens 18 Jahre alt?</p><div class="col"><button class="btn nav" id="agNo">Nein, zurück</button><button class="btn pri nav" id="agYes">Ja, ich bin 18</button></div></div></div>
+<div class="ov" id="ovPause" hidden><div class="panel"><h2>Pause</h2><div class="col"><button class="btn pri nav" id="paGo">▶ Weiter</button><button class="btn nav" id="paRe">🎤 Takt neu erkennen</button><button class="btn nav" id="paQuit">✕ Song beenden</button></div></div></div>
+<div class="ov" id="ovOpts" hidden><div class="panel"><h2>Einstellungen</h2><div class="opts">
   <p class="lbl">Schwierigkeit</p><div class="seg" id="oDiff"></div>
-  <p class="lbl">Takt-Verzögerung (Mikrofon) <span id="oLatV"></span></p><input type="range" id="oLat" min="0" max="350" step="10">
+  <p class="lbl">Takt-Verzögerung (Mikrofon) <span id="oLatV"></span></p><input type="range" id="oLat" class="nav" min="0" max="350" step="10">
   <label class="chk"><input type="checkbox" id="oMirror"> Kamera-Bild spiegeln</label>
   <label class="chk"><input type="checkbox" id="oSkel"> Erkanntes Skelett anzeigen</label>
   <label class="chk"><input type="checkbox" id="oSfx"> Klänge</label>
@@ -171,20 +210,21 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 </div><div class="row"><button class="btn pri nav" id="optX">Fertig</button></div></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="../vendor/three-r128.min.js"></script>
 <script src="../device.js"></script>
 <script src="../gamekit.js"></script>
 <script src="../cloud/fire-peer.js"></script>
-<script src="../vendor/three-r128-gltfloader.js"></script>
-<script src="../figuren/figuren.js"></script>
-<script src="js/env.js"></script>
 <script src="js/dancers.js"></script>
 <script src="js/core.js"></script>
+<script src="js/dances.js"></script>
 <script src="js/media.js"></script>
 <script src="js/sense.js"></script>
 <script src="js/remote.js"></script>
 <script src="js/view.js"></script>
 <script src="js/sound.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/songs-data.js"></script>
+<script src="js/songs.js"></script>
+<script src="js/modes.js"></script>
 <script src="js/app.js"></script>
 <script src="../cloud/anmacha-cloud.js" data-game="groove-arena" data-prefix="groove-arena-" defer></script>
 <script src="../gamepad.js" data-pad="info" data-pad-labels="dpad=Auswählen; a=Bestätigen · Takt klopfen; b=Zurück" defer></script>
