@@ -20,12 +20,23 @@ export function createLicht(scene, touch) {
   for (let i = 0; i < nF; i++) { const m = new T.Mesh(fgeo, new T.MeshBasicMaterial({ map: tFl, color: 0x000000, transparent: true, opacity: .0, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -1.5 })); m.visible = false; m.renderOrder = 1; m.frustumCulled = false; scene.add(m); fl.push(m) }
   let lamps = [], scanT = -9, tm = 0, mood = { warm: 0xffc070, patch: [0x0d3a22, 0x8acb60], k: 1 }; const wp = new T.Vector3();
   const rnd = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x) };
-  function scan() { lamps = []; scene.traverse(o => { if (!o.isSprite || !o.visible || !o.material || o.material.blending !== T.AdditiveBlending || o.material.opacity < .25) return; const sc = o.scale.x; if (sc < .8 || sc > 7) return; o.getWorldPosition(wp); lamps.push({ x: wp.x, y: wp.y, z: wp.z, c: o.material.color.getHex(), s: sc }) }) }
+  /* Stoffe: Wasser, Metall, Glas und Stein bekommen klar verschiedene Oberflächen (nur Materialwerte, keine zusätzlichen Zeichenaufrufe). Jedes Material wird einmal eingestuft. */
+  const done = new WeakSet(), wat = [], hsl = {}; let nSt = { wasser: 0, metall: 0, glas: 0, stein: 0 };
+  function stoff(m) {
+    if (!m || done.has(m) || !m.isMeshStandardMaterial || m.skinning || m.isShaderMaterial || m.userData.eyes) return; done.add(m);
+    const c = m.color; if (!c) return; c.getHSL(hsl); const op = m.transparent ? m.opacity : 1, blue = c.b >= c.r * 1.15 && c.b > .25;
+    if (m.metalness >= .5 && op > .9) { m.envMapIntensity = Math.max(m.envMapIntensity, 1.4); m.roughness = Math.min(.45, Math.max(.16, m.roughness)); nSt.metall++ }
+    else if (m.transparent && op >= .5 && op <= .92 && blue) { m.roughness = .05; m.metalness = Math.max(m.metalness, .35); m.envMapIntensity = 1.9; if (m.emissiveIntensity > 0) wat.push([m, m.emissiveIntensity]); nSt.wasser++ }
+    else if (m.transparent && op < .6 && !m.map && m.blending === T.NormalBlending && m.depthWrite !== false && m.roughness <= .4) { m.roughness = .04; m.envMapIntensity = 1.7; nSt.glas++ }
+    else if (!m.transparent && m.metalness < .2 && m.roughness >= .7 && (m.map || m.vertexColors || (hsl.s < .22 && hsl.l > .25 && hsl.l < .85)) && m.emissive.getHex() === 0) { m.roughness = .96; m.envMapIntensity = Math.min(m.envMapIntensity, .25); nSt.stein++ }
+  }
+  function scan() { lamps = []; scene.traverse(o => { if (o.isMesh) { const mt = o.material; if (Array.isArray(mt)) mt.forEach(stoff); else stoff(mt) } if (!o.isSprite || !o.visible || !o.material || o.material.blending !== T.AdditiveBlending || o.material.opacity < .25) return; const sc = o.scale.x; if (sc < .8 || sc > 7) return; o.getWorldPosition(wp); lamps.push({ x: wp.x, y: wp.y, z: wp.z, c: o.material.color.getHex(), s: sc }) }) }
   const v = new T.Vector3(); let on = true, rk = .5;
   return {
     pool,
     mood(m) { Object.assign(mood, m) },
     rescan() { scanT = -9 },
+    stoffe: nSt, wasserTick(t) { for (let i = 0; i < wat.length; i++) wat[i][0].emissiveIntensity = wat[i][1] * (.88 + .12 * Math.sin(t * 1.4 + i * 1.7)) },
     atmos(a) { const h = a.hor || [.5, .5, .5]; rim.color.setRGB(Math.min(1, .35 + h[0] * 1.2), Math.min(1, .35 + h[1] * 1.2), Math.min(1, .4 + h[2] * 1.2)); rk = a.rim != null ? a.rim : 1.5; if (a.hemi) { mood.patch = [new T.Color(a.hemi[1]).multiplyScalar(.7).getHex(), new T.Color(a.hemi[0]).lerp(new T.Color(0xcfe890), .5).getHex()] } scanT = -9 },
     set on(x) { on = x; if (!x) { rim.intensity = 0; pool.concat(isl, kg, fl).forEach(m => m.visible = false) } },
     update(camera, pl, hgt, list) {
@@ -37,7 +48,7 @@ export function createLicht(scene, touch) {
       put(pl.x, pl.z, 1.0, pl.y);
       if (list) { const c = []; for (const e of list) { if (e.dead || !e.m.root.visible) continue; const d = (e.x - pl.x) ** 2 + (e.z - pl.z) ** 2; if (d < 900) c.push([d, e]) } c.sort((a, b) => a[0] - b[0]); for (const [, e] of c) put(e.x, e.z, (e.rad || .6) * (e.d && e.d.sc ? 1 : 1), e.m.root.position.y) }
       for (; i < N; i++) pool[i].visible = false;
-      tm += .016; if (tm - scanT > 4) { scanT = tm; scan() }
+      tm += .016; if (tm - scanT > 4) { scanT = tm; scan() } if (wat.length) this.wasserTick(tm)
       /* Lichtinseln: die nächsten Lichtquellen bekommen einen warmen Fleck am Boden */
       const near = lamps.filter(l => (l.x - pl.x) ** 2 + (l.z - pl.z) ** 2 < 1600 && l.y - hgt(l.x, l.z) > .4).sort((a, b) => ((a.x - pl.x) ** 2 + (a.z - pl.z) ** 2) - ((b.x - pl.x) ** 2 + (b.z - pl.z) ** 2));
       for (let j = 0; j < nI; j++) { const m = isl[j], l = near[j]; if (!l) { m.visible = false; continue } m.visible = true; const r = Math.max(3, l.s * 1.5) * mood.k; m.position.set(l.x, hgt(l.x, l.z) + .06, l.z); m.scale.set(r * 2, 1, r * 2); m.material.color.setHex(mood.warm); m.material.opacity = .5 }
