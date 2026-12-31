@@ -46,3 +46,10 @@ Geschichte, Welt, Orte, Figuren, Kleidung, Rüstungen, Waffen, Monster, Kapselge
 | wind | „Car Strong Wind Noise.mp3“ von **FunWithSound** – https://freesound.org/people/FunWithSound/sounds/439242/ | CC0 1.0 |
 
 CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+## Sprachausgabe (assets/vo/)
+
+Alle Dialoge, Szenen, Lagerfeuer-Gespräche und Tafeln sind mit den kostenlosen neuronalen Stimmen von **Microsoft Edge TTS** vertont
+(über `edge-tts`, erzeugt mit `tools/aetherion-voice/`). Besetzung: Aren – Florian, Mira – Amala, Borin – Killian (tiefer), Lyra – Seraphina,
+Silas – Jonas (AT), Fenn – Jan (CH), Isra – Katja (mit Hall), Erzähler – Conrad; Bewohner bekommen je nach Art eine eigene Stimme und Tonlage.
+Neu erzeugen: `node tools/aetherion-voice/collect.mjs` und `python3 tools/aetherion-voice/gen-edge.py` (nur neue oder geänderte Sätze werden erzeugt).

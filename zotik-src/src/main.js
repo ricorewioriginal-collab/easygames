@@ -69,7 +69,7 @@ const PATHX=z=>(Math.sin(z*.045)*12+Math.sin(z*.013)*8)*sm(-150,-110,z)*(1-sm(0,
 let WLD=null;
 let EID=1;const MP={role:'',on:false,rp:null,net:null,quiet:false,applying:false,ghost:false,wait:false,trav:false,tgt:false,aoe:[],newE:[],sq:[],pendEl:null,hb:null,hbOld:null,base:{},name:'Zotik',hname:'',code:'',qr:'',t:0,pa:0,sa:0,ea:0,ha:0,lastNeed:-9,rf:null,tag:null,rn:null,rnSpin:null,rnEx:null,busy:false,auto:0,joinT:0};
 /* Bauplätze großer Gebäude am Stadtrand (Kirche, Wirtshaus, Casino): dort ist der Boden so eben wie auf dem Marktplatz */
-const bflat=(x,z,P)=>{let f=0;for(const [px,pz,r] of P){const k=1-sm(r,r+7,Math.hypot(x-px,z-pz));if(k>f)f=k}return f},LPADS=[[17,30,10],[-16,28,7]];
+const bflat=(x,z,P)=>{let f=0;for(const [px,pz,r] of P){const k=1-sm(r,r+7,Math.hypot(x-px,z-pz));if(k>f)f=k}return f},LPADS=[[17,30,10],[-16,28,7],[-30,4,12]];
 function hgt(x,z){if(z>300)return 0;return WLD?(WLD.hm?WLD.hm(x,z):WLD.h(x,z)):hgtLG(x,z)}
 /* Lunaris: Höhe genau wie das sichtbare Gelände-Gitter (sonst sinkt man an Hängen ein) */
 let HGL=null;function hgtLG(x,z){const NX=135,NZ=160,gx=TW/NX,gz=TD/NZ,x0=TCX-TW/2,z0=TCZ-TD/2;
@@ -108,7 +108,7 @@ function brkSmash(px,pz,ax,az){let hit=false;for(const b of BRK){if(!b.hp)contin
   const x=b.q.x,z=b.q.z,y=(b.q.y||hgt(x,z));emit(x,y+.6,z,0xb08050,18,4.5,.8,.3,9,3);FXH.impact(x,y+.7,z,0xffe0a0,false);sfx('chest');phyBurst(x,y,z,ax,az,/barrel/.test(b.q.k));camShake=Math.max(camShake,.12);XT.count&&XT.count('box');
   const r=Math.random(),n=chNow()||1;if(r<.12){S.potions++;dnum(x,y+1.4,z,'🧪 +1','h')}else if(r<.18){cgGive(cgDrop(n<12?n:6))}else if(r<.22){S.items=S.items||{};S.items.ether=(S.items.ether||0)+1;dnum(x,y+1.4,z,'🔷 +1','x')}else{const sh=2+(Math.random()*5|0)+Math.min(10,n);S.shards+=sh;dnum(x,y+1.4,z,'💎 +'+sh,'x')}}return hit}
 /* in jeder Welt ein paar Kistenstapel und Fässer am Weg (auch Lunaris und Märchenwelten) */
-function brkScatter(n){const R=mul32(n*3301+7),K=['barrel_large','box_large','box_stacked','crates_stacked','barrel_small_stack'],L=[];
+function brkScatter(n){if(WLD&&WLD.mw&&WLD.mw.tiefe)return;const R=mul32(n*3301+7),K=['barrel_large','box_large','box_stacked','crates_stacked','barrel_small_stack'],L=[];
   const disc=n>=MW_FIRST||!WLD;for(let t=0,c=0;c<14&&t<600;t++){let x,z;if(disc){const a=R()*6.283,r=8+R()*(n===1?40:75);x=Math.sin(a)*r;z=Math.cos(a)*r-10}else{z=6-R()*150;x=(WLD.path?WLD.path(z):0)+(R()<.5?-1:1)*(4+R()*16)}if(blocked(x,z)||(WLD&&WLD.reach&&!WLD.reach(x,z))||!colFree(x,z,1.6)||Math.hypot(x,z-9)<5)continue;
     const k=K[R()*K.length|0],y=hgt(x,z);L.push({k,x,y,z,ry:R()*6.28});if(R()<.5){const a=R()*6.28;L.push({k:K[R()*2|0],x:x+Math.cos(a)*1.3,y,z:z+Math.sin(a)*1.3,ry:R()*6.28})}c++}
   placeBrk(scene,L)}
@@ -567,6 +567,12 @@ function house(x,z,w,d,h,wall,roof,ry,opt){
     box(M(0x2a2a30,{m:.6,r:.4}),fx-1.5,0,.4,.5,.5,.8);box(M(0x2a2a30,{m:.6,r:.4}),fx-1.5,.5,.4,.7,.18,1.0);solid(fx-1.5,.4,.4,.55);
     box(wood2,-w/2+t+.2,.9,-d/2+t+.15,w*.35,.12,.18);for(let k=0;k<4;k++)box(M(0xb8c0d0,{m:.8,r:.3}),-w/2+t+1+k*.55,1.0,-d/2+t+.15,.07,.8,.05);
     bed(-w/2+t+.85,-d/2+t+1.2);table(-w/2+t+1.7,1.0,1.3,.8);stool(-w/2+t+1.7,1.9);lamp(0,h-.3,0,2.8);rug(-.4,.5,0x4a4a6a);
+  }else if(kind==='home'&&opt.moebel){
+    /* Zuhause: echte Möbelmodelle (KayKit) statt Kisten */
+    const fp=(nm,lx,lz,ry2,want,sol)=>{const pr=KK.prop(nm);if(!pr)return;pr.visible=false;g.add(pr);if(sol)solid(lx,lz,sol[0],sol[1]);const f=()=>{const b=new T.Box3().setFromObject(pr);if(b.isEmpty())return setTimeout(f,250);const sz=b.getSize(new T.Vector3());pr.scale.multiplyScalar(want/Math.max(.1,sz.x,sz.z));pr.position.set(lx,.22,lz);pr.rotation.y=ry2;pr.visible=true};f()};
+    rug(-.2,.6,opt.rug||0x8a2f3a);lamp(0,h-.3,0,2.4);
+    fp('bed_floor',-w/2+t+1.1,-d/2+t+1.4,0,2.1,[.9,1.1]);fp('table_medium_decorated_A',w/2-t-1.5,.3,Math.PI/2,1.7,[.9,.9]);fp('chair',w/2-t-2.6,.3,-Math.PI/2,.8);fp('chair',w/2-t-.5,.3,Math.PI/2,.8);
+    fp('shelves',w/2-t-.45,-d/2+t+1.3,-Math.PI/2,1.4,[.4,.8]);fp('candle_triple',w/2-t-1.5,.3,0,.3);
   }else if(kind==='home'){
     bed(-w/2+t+.7,-d/2+t+1.15);table(w/2-t-1.2,.4,1.3,.85);stool(w/2-t-1.9,1.3);stool(w/2-t-.5,1.3);cup(w/2-t-1.4,-d/2+t+.3,1.4);
     rug(-.2,.6,opt.rug||0x8a2f3a);lamp(0,h-.3,0,2.4);
@@ -1079,7 +1085,7 @@ addNpc('finn','Finn',-8,13,folkNpc('Finn',{cloth:0x4a8a50,cloth2:0x2a4a30,hood:1
 addNpc('elwen','Elwen',-7,-2,folkNpc('Elwen',{cloth:0xe07ab0,cloth2:0x7a3a6a,hair:0xf0c060,sc:.9}),talkVill('Elwen',['Die Blumen leuchten heute so hell. Das ist doch ein gutes Zeichen!','Mira sagt, der Riss wächst. Aber Zotik wird das schon richten.','Hast du die Glühwürmchen gesehen? Sie werden immer mehr!']),.8);
 addNpc('sari','Sari',-10,24,folkNpc('Sari',{cloth:0xd9a050,cloth2:0x6a4a28,apron:0xffffff,hair:0x2a1c16,hat:1,sc:.92}),talkVill('Sari',['Frisches Mondbrot! ... leider schon aufgegessen.','Wenn du aus dem Wald zurückkommst, hab ich Tee für dich.','Wölfe im Wald? Ich bleibe lieber beim Teig.']),3.1);
 addNpc('kid','Pip',10,2,folkNpc('Pip',{cloth:0x4a6ae0,cloth2:0x2a3a8a,hair:0x8a4a2a,sc:.62}),talkVill('Pip',['Ich will auch mal ein Abenteurer werden!','Zotik! Zeig mir deinen Schwanz-Trick!','Felli ist mein Lieblingsmoosling!']),-1.8);
-const XO=createOnline({T,mk,G,M,glow,hgt,scene,COL,S:()=>S,pl,blocked,addNpc,toast,banner,sfx,emit:(...a)=>emit(...a),fxRing:(...a)=>fxRing(...a),saveGame:q=>saveGame(q),chDone:n=>chDone(n),toggleMenu:(o,t)=>toggleMenu(o,t),get MP(){return MP},dlgOn:()=>dlg.on,inLunaris:()=>curCh===1&&!WLD,playing:()=>mode==='play'&&!(MP.role==='guest'),anim:fn=>animObjs.push({fn})});XO.initHome();
+const XO=createOnline({T,mk,G,M,glow,hgt,scene,COL,house:(...a)=>house(...a),S:()=>S,pl,blocked,addNpc,toast,banner,sfx,emit:(...a)=>emit(...a),fxRing:(...a)=>fxRing(...a),saveGame:q=>saveGame(q),chDone:n=>chDone(n),toggleMenu:(o,t)=>toggleMenu(o,t),get MP(){return MP},dlgOn:()=>dlg.on,inLunaris:()=>curCh===1&&!WLD,playing:()=>mode==='play'&&!(MP.role==='guest'),anim:fn=>animObjs.push({fn})});XO.initHome();
 /* Truhen & Kräuter */
 function chestAt(id,z,off,reward){const x=PATHX(z)+off,o={id,x,z,m:makeChest(),reward,pr:'Truhe öffnen'};o.m.position.set(x,hgt(x,z),z);o.m.rotation.y=wr(0,6);if(S.chests[id])o.m.visible=false;scene.add(o.m);chests.push(o);addCol(x,z,.7)}
 chestAt('c1',-72,11,{shards:25,potions:1});chestAt('c2',-112,-12,{shards:40});chestAt('c3',-138,9,{shards:50,potions:2});
@@ -3888,7 +3894,8 @@ function pixExit(done){mode='play';$('hud').hidden=false;if(musGain)musGain.gain
   saveGame(true);if(WLD&&WLD.refresh)WLD.refresh()}
 /* ---- Weltkarte: Wegpfade zwischen den Welten, Meer mit Stegen für die Nautilux, Märchen-Inseln draußen ---- */
 function owGo(from){if(!chOpen(15))return;X.owFrom=from;X.jr='fade';X.noDetour=1;travel(15);X.jr=0;X.noDetour=0}
-function buildOver(){const O=createOverworld({T,M,mk,G,glow,scene,MINI,TX}).build({open:n=>chOpen(n),mw:n=>MW.find(w=>w.n===n)});
+const OVL=[],OVSC={24:.055,28:.065,21:.2},OVPART={21:'zauberspiegel',24:'burg',28:'schiff',32:'muehle',22:'turm',23:'turm',25:'turm',26:'turm',27:'turm',29:'herzschloss',30:'leuchtturm',31:'lampenturm',33:'sendeturm',34:'burgturm',35:'koenigsturm',36:'kirchturm'};
+function buildOver(){OVL.length=0;const O=createOverworld({T,M,mk,G,glow,scene,MINI,TX,NAT,landmark:(isl,n,sc,mw)=>{OVL.push({isl,n,sc,mw,done:0})}}).build({open:n=>chOpen(n),mw:n=>MW.find(w=>w.n===n)});
   const zn={village:['Weltkarte',''],forest:['Weltkarte',''],ruin:['Weltkarte',''],cave:['Weltkarte','']};for(const k in OWN)zn['r'+k]=[wInfo(+k).name+' · Umland','Weltkarte'];
   const pts=[];for(const m of O.marks){const w=wInfo(m.n);pts.push({x:m.x,z:m.z,rad:m.mw?15:12,name:w.name,pr:m.open?'Betreten':'Versiegelt',mw:m.mw,talk(){
     if(!chOpen(m.n))return say([['Zotik',m.mw?'Ein Schleier aus Rissenergie liegt über der Insel. Sie öffnet sich nach '+wInfo((MW.find(w=>w.n===m.n)||{link:1}).link).name+'.':'Eine Kuppel aus Rissenergie versperrt den Weg nach '+w.name+'. Erst wenn das vorige Kapitel geschafft ist, öffnet sie sich.']]);
@@ -3919,7 +3926,7 @@ function buildOver(){const O=createOverworld({T,M,mk,G,glow,scene,MINI,TX}).buil
   /* Echtzeitkampf auf der Weltkarte: das berührte Symbolwesen wird zu echten Gegnern (auf See schweben sie über dem Wasser, die Nautilux darf dann angreifen) */
   const realFight=(r,kinds,sea)=>{if(r.gone)return;r.gone=1;r.rt=0;const n=sea?2:1+(Math.random()*2|0);for(let i=0;i<n;i++){const a=i*2.4+Math.random(),k=kinds[Math.random()*kinds.length|0],e=spawnEnemy(k,pl.x+Math.sin(a)*9,pl.z+Math.cos(a)*9);e.st='chase';if(sea){e.sea=1;e.y=OW_WL}}
     if(sea){toast('🌊 Seemonster! '+KH('atk')+' = Angriff von Bord')}else toast('⚔️ Gegner!')};
-  WLD.fins=fins;WLD.tick=dt=>{if(X.sea||dlg.on)return;const sail=naut.on&&!nAir();
+  WLD.fins=fins;WLD.tick=dt=>{if(X.sea||dlg.on)return;for(const v of OVL){if(v.done||Math.hypot(pl.x-v.isl.position.x,pl.z-v.isl.position.z)>140)continue;v.done=1;const K=kitOf(v.n),nm=v.mw?OVPART[v.n]:'wahrzeichen';if(K&&nm)K.fit(v.isl,nm,{s:OVSC[v.n]||.115,y:.02,hide:v.isl.children.filter(c=>c.isMesh&&!c.userData.keep).slice(4)})}const sail=naut.on&&!nAir();
   for(const r of roam){if(r.gone){r.P.root.visible=false;r.rt+=dt;if(r.rt>50&&Math.hypot(pl.x-r.hx,pl.z-r.hz)>40)newRoam(r);continue}const g=r.P.root,d=Math.hypot(pl.x-r.x,pl.z-r.z);if(d>110){g.visible=false;continue}g.visible=true;r.t+=dt;
     const ch=!naut.on&&!pl.dead&&d<13&&!SBX().cool&&(r.stun||0)<time,tx=ch?pl.x:r.hx+Math.sin(r.t*.3)*7,tz=ch?pl.z:r.hz+Math.cos(r.t*.23)*7,ta=Math.atan2(tx-r.x,tz-r.z),sp=(ch?4.4:1.6)*dt;r.a+=ang(r.a,ta)*Math.min(1,dt*5);
     const nx=r.x+Math.sin(r.a)*sp,nz=r.z+Math.cos(r.a)*sp,mv=Math.hypot(tx-r.x,tz-r.z)>1;if(mv&&!O.blocked(nx,nz)){r.x=nx;r.z=nz}g.position.set(r.x,O.H(r.x,r.z)+(r.def.hov?.8+Math.sin(time*2+r.hx)*.15:0),r.z);g.rotation.y=r.a;
@@ -4191,7 +4198,9 @@ function deckRender(){const it=deckItems();X.deck.sel=clamp(X.deck.sel,0,it.leng
   deckEl.querySelector('.dh').addEventListener('pointerdown',e=>{e.stopPropagation();if(fold&&!X.deck.sub){e.preventDefault();X.deck.open=!X.deck.open;sfx('ui');X.deck.dirty=true}else deckBack()});X.deck.dirty=false}
 addEventListener('pointerdown',e=>{if(TOUCH&&X.deck.open&&!(e.target.closest&&e.target.closest('#deck'))){X.deck.open=false;X.deck.sub=null;X.deck.sel=0;X.deck.dirty=true}},true);   /* Tippen ins Spiel klappt das Menü wieder zu */
 function deckMove(d){const n=deckItems().length;X.deck.sel=(X.deck.sel+d+n)%n;sfx('ui');X.deck.dirty=true;if(!REMOTE){X.deck.nav=true;X.deck.nt=time+7}}   /* Pfeil/Steuerkreuz: Befehl markieren, Angriff-Taste führt ihn aus (KH-Stil); nach 7 s Ruhe wieder „Angriff“ */
-function actPrimary(){if(mode!=='play'||menuOpen||dlg.on)return;if(naut.on&&(nAir()||nSub()))return;const it=X.deck.nav?deckItems()[X.deck.sel]:null;if(!X.deck.sub&&(!it||it.t==='Angriff')){if(nearI&&!X.rx)return interact();startAttack()}else deckExec()}
+/* Kampf hat Vorrang: ist ein Gegner nah oder erfasst, greift die Angriffstaste an, statt einen NPC anzusprechen (dafür gibt es die Aktionstaste) */
+function foeNear(){if(X.lock&&!X.lock.dead)return true;for(const e of E)if(!e.dead&&!e.dummy&&(!e.boss||e.awake)&&Math.hypot(e.x-pl.x,e.z-pl.z)-e.rad<7)return true;return false}
+function actPrimary(){if(mode!=='play'||menuOpen||dlg.on)return;if(naut.on&&(nAir()||nSub()))return;const it=X.deck.nav?deckItems()[X.deck.sel]:null;if(!X.deck.sub&&(!it||it.t==='Angriff')){if(nearI&&!X.rx&&!foeNear())return interact();startAttack()}else deckExec()}
 function deckExec(){const o=deckItems()[X.deck.sel];if(!o)return;if(!REMOTE&&!X.deck.sub&&o.f&&!o.off&&!o.keep){X.deck.nav=false;X.deck.sel=0}else if(!REMOTE)X.deck.nt=time+7;if(o.s){X.deck.sub=o.s;X.deck.sel=0;sfx('ui')}else if(o.f){if(o.off){sfx('hit');return}o.f();if(o.keep){X.deck.dirty=true;return}if(X.deck.sub&&X.deck.sub!=='tool'){X.deck.sub=null;X.deck.sel=0;if(!REMOTE)X.deck.nav=false}if(TOUCH)X.deck.open=false}X.deck.dirty=true}
 function deckBack(){if(X.deck.sub){X.deck.sub=null;X.deck.sel=0;sfx('ui');X.deck.dirty=true}else if(!REMOTE&&X.deck.nav){X.deck.nav=false;X.deck.sel=0;sfx('ui');X.deck.dirty=true}}
 function deckOpen(s){X.deck.sub=s;X.deck.sel=0;X.deck.dirty=true;if(TOUCH)specPop()}
@@ -4252,7 +4261,7 @@ function extHud(dt){const ip=gearSet().w||gearSet().a||gearSet().c,rg=formOk(0),
   if(ip){gEl.querySelector('.ipb i').style.width=(S.ip/IPMAX*100)+'%';gEl.querySelector('#gIP span').textContent=Math.floor(S.ip)}
   if(rg){gEl.querySelector('.rgb i').style.width=(X.form.on>0?X.form.on/18*100:S.rg)+'%';gEl.querySelector('#gRG').classList.toggle('full',S.rg>=100||X.form.on>0)}
   if(tg){gEl.querySelector('.tgb i').style.width=S.tg+'%';gEl.querySelector('#gTG').classList.toggle('full',S.tg>=100)}
-  if(X.rx){const t=`▲ ${X.rx.n} <b>${KH('react')}</b>`;if(rxEl.innerHTML!==t)rxEl.innerHTML=t;rxEl.hidden=false}else rxEl.hidden=true;
+  if(X.rx&&!TOUCH){const t=`▲ ${X.rx.n} <b>${KH('react')}</b>`;if(rxEl.innerHTML!==t)rxEl.innerHTML=t;rxEl.hidden=false}else rxEl.hidden=true;
   if(!REMOTE&&X.deck.nav&&!X.deck.sub&&time>X.deck.nt){X.deck.nav=false;X.deck.sel=0;X.deck.dirty=true}hudT+=dt;if(X.deck.dirty||hudT>.3){hudT=0;deckRender()}
   padCam(dt);padLayer(performance.now());
   const sp=$('bSpI');if(sp){const ready=S.tg>=100||(S.rg>=100&&formOk(0)&&X.form.on<=0);const t=S.tools.length?TOOLS[S.tools[S.tool]].em:'⟡';if(sp.textContent!==t)sp.textContent=t;$('bSpec').classList.toggle('ready',ready)}}

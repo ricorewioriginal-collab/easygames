@@ -84,15 +84,15 @@ export function tiefeLand({ T, G, M, mk }, kit) {
       b.teil('bank', -42, -50, {}, () => b.box(-42, 0, -50, 3, 1, 1.4, 0x5a4a3a, { solid: 1, tex: 'wood' }));
       // Siedekessel: rundes Becken, Dampf
       b.teil('kessel', 34, -48, {}, () => { b.cyl(34, 0, -48, 5.4, 1.6, IR, { solid: 1, tex: 'stone' }); b.cyl(34, 1.4, -48, 4.6, .2, 0xff8a30, { mat: { e: 0xff6a10, ei: 1.6 }, lo: 1, cast: false }); });
-      b.glow(0xff8a30, 12, 34, 3, -48, .5); A.vent(34, -48);
+      b.glow(0xff8a30, 8, 34, 3, -48, .3); A.vent(34, -48);
       // Erzhang: leuchtende Gesteinsbrocken
       for (let i = 0; i < 12; i++) { const x = 60 + (i % 4) * 3.2, z = -28 + Math.floor(i / 4) * 3.4; b.teil('erz', x, z, {}, () => { b.ico(x, .8, z, 1.1, 1.4, 1.1, BK, { solid: i % 3 === 0 }); glut(x, 1.1, z + .5, .6, .3, .1); }); }
       // Schmiedewrack: Eisenrumpf, schräg, mit Mast
       b.teil('wrack', -66, -20, { ry: .4 }, () => { b.box(-66, .4, -20, 4, 3.2, 14, IR, { solid: 1, ry: .4, rz: .22, tex: 'stone' }); b.box(-66, 3, -20, 3.6, .3, 13, 0x5a5a64, { ry: .4, rz: .22 }); const m = b.cyl(-65.4, 0, -17, .3, 10, 0x3a3a44, { lo: 1 }); m.rotation.z = .3; });
       b.glow(0xff7a2a, 8, -66, 2, -20, .4);
       // Der Kamin: ein Trichter aus Fels, innen Glut
-      b.teil('kamin', -4, -90, {}, () => { ring(10, -4, -90, 5.6, (x, z, a, i) => b.cyl(x, 0, z, 1.1, 4 + (i % 3) * 1.6, BK, { solid: 1, tex: 'rock' })); b.cyl(-4, 0, -90, 4, .3, RD, { mat: { e: RD, ei: 1.8 }, lo: 1, cast: false }); });
-      b.glow(RD, 14, -4, 3, -90, .6); A.vent(-4, -90);
+      b.teil('kamin', -4, -90, {}, () => { ring(10, -4, -90, 5.6, (x, z, a, i) => b.cyl(x, 0, z, 1.1, 4 + (i % 3) * 1.6, BK, { solid: 1, tex: 'rock' })); b.cyl(-4, 0, -90, 4, .3, 0x8a2a10, { mat: { e: RD, ei: .7 }, lo: 1, cast: false }); });
+      b.glow(RD, 8, -4, 3, -90, .3); A.vent(-4, -90);
       // Schlackenkette: eine Brücke aus Eisengliedern
       b.teil('kette', 60, -84, {}, () => { for (let i = 0; i < 6; i++) b.box(54 + i * 2.4, .1, -84, 2, .5, 2.2, i % 2 ? 0x5a5a64 : 0x3a3a44, { solid: 1, mat: { m: .7, r: .45 } }); });
       // Halde: Berge aus Schrott und Schlacke
@@ -110,12 +110,12 @@ export function tiefeLand({ T, G, M, mk }, kit) {
       spiegel(-4.6, 5.2, -22.05, 3.7).rotation.x = Math.PI / 2; spiegel(4.6, 5.2, -22.05, 3.7);
       b.glow(GL, 12, 0, 5.2, -22, .35);
       // Zwillingssaal: jede Säule doppelt, eine auf dem Kopf an einem Schwebestein
-      ring(5, -34, -48, 7, (x, z, a, i) => { b.cyl(x, 0, z, .8, 5.2, SV, { solid: 1, tex: 'marble' }); const m = b.cyl(x, 7.2, z, .8, 5.2, VI, { lo: 1, cast: false }); A.bob(m, .3, 1 + i * .1); });
+      ring(5, -34, -48, 7, (x, z, a, i) => b.teil('saal', x, z, { ry: i }, () => { b.cyl(x, 0, z, .8, 5.2, SV, { solid: 1, tex: 'marble' }); const m = b.cyl(x, 7.2, z, .8, 5.2, VI, { lo: 1, cast: false }); A.bob(m, .3, 1 + i * .1); }));
       b.sph(-34, 4, -48, 1.2, 1.2, 1.2, 0xffffff, { mat: { e: GL, ei: 1.5 } }); b.glow(GL, 10, -34, 4, -48, .5);
       // Glaswald: Kristallbäume, die leicht schwanken
       for (let i = 0; i < 16; i++) { const a = i * .82, r = 3 + (i % 5) * 2.2, x = 34 + Math.cos(a) * r, z = -48 + Math.sin(a) * r, hh = 4 + (i % 4) * 1.6, m = b.cone(x, 0, z, .7, hh, i % 2 ? 0xc8e0ff : 0xe0c8ff, { lo: 1, mat: { t: .6, e: i % 2 ? 0x4a6aa8 : 0x8a4aa8, ei: .5, r: .1 }, solid: i % 3 === 0 }); A.sway(m, i); }
       // Glimmerplatz: zwei Laternen auf der Erde, zwei in der Luft
-      for (const [x, z] of [[62, -26], [70, -26]]) b.teil('laterne2', x, z, {}, () => { b.cyl(x, 0, z, .1, 2.6, 0x2a2a46, { lo: 1, solid: 1 }); b.sph(x, 2.8, z, .3, .34, .3, 0xffffff, { mat: { e: GL, ei: 1.5 } }); });
+      for (const [x, z] of [[62, -26], [70, -26]]) b.teil('laterne', x, z, {}, () => { b.cyl(x, 0, z, .1, 2.6, 0x2a2a46, { lo: 1, solid: 1 }); b.sph(x, 2.8, z, .3, .34, .3, 0xffffff, { mat: { e: GL, ei: 1.5 } }); });
       for (const [x, z] of [[62, -18], [70, -18]]) { const m = b.sph(x, 6, z, .3, .34, .3, 0xffffff, { mat: { e: GL, ei: 1.5 }, cast: false }); A.bob(m, .4, 1.2); }
       // Stiller Riss: ein senkrechter Spalt aus Licht
       b.teil('riss', -66, -20, {}, () => { b.box(-66, 0, -20, .3, 8, 2.4, 0xffffff, { mat: { e: GL, ei: 1.8 }, cast: false }); for (const s of [-1, 1]) b.ico(-66 + s * 1.4, 1, -20, 1.4, 2.4, 1.2, VI, { solid: 1 }); });
