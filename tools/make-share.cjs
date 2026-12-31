@@ -20,7 +20,7 @@ const logo = b64('branding/easygames-logo.png');
 
 function gameHtml(g) {
   const cat = C.list.find(c => c.id === C.of[g.id]), col = CATCOL[cat && cat.id] || '#00E5FF', m = Object.assign({}, M[g.id], g.modes);
-  const name = String(g.title).split(' – ')[0], fs0 = name.length > 26 ? 50 : name.length > 16 ? 62 : 74, lines = name.length > 16 ? 2 : 3;
+  const name = String(g.title).split(' – ')[0], fs0 = name.length > 26 ? 50 : name === name.toUpperCase() && name.length > 9 ? 66 : name.length > 16 ? 62 : 74, lines = name.length > 16 ? 2 : 3;
   const badges = [m.online ? '🌐 Online' : '', m.multi ? '👥 Mehrspieler' : '', m.pad ? '📱 Controller' : ''].filter(Boolean);
   const card = b64(g.img);
   return `<!doctype html><meta charset="utf-8"><style>

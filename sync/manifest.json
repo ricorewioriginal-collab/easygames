@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "cf3f26d169e3",
- "generated": "2026-12-31T03:41:48+00:00",
- "commit": "276e616920e09089fbb99ee015cb33c1e2d04c99",
+ "version": "e71e17e6ed79",
+ "generated": "2026-12-31T03:55:42+00:00",
+ "commit": "fc2c015d32eccd51695b98a47192e584db4a7f69",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12422,64 +12422,324 @@
    "h": "451a39b60c30afaee92d929f7ae7423cd553e4cd76d2621af1a5ffc59f4d0aa1"
   },
   {
+   "p": "challenge-show/assets/LIZENZEN.txt",
+   "s": 367,
+   "h": "70b208538e117f5bfb2d514638bb706259f599a2c319db1f8b813ece580d4528"
+  },
+  {
+   "p": "challenge-show/assets/audio/a_crowd.mp3",
+   "s": 75276,
+   "h": "46c0448b565efc949c0af2ab21f4e06e56bcfc543a88211cb011195de5644bd5"
+  },
+  {
+   "p": "challenge-show/assets/audio/a_jungle.mp3",
+   "s": 75276,
+   "h": "cbbde6267ed8700ef1cf56c74768b6281d79cafd45003265135a45d6954766f1"
+  },
+  {
+   "p": "challenge-show/assets/audio/a_lava.mp3",
+   "s": 75276,
+   "h": "9d204928a918b92f24093452c94b651f59f38594bb7cce8e516e46a291df62aa"
+  },
+  {
+   "p": "challenge-show/assets/audio/a_sea.mp3",
+   "s": 75276,
+   "h": "03f1eb28658cadb1b951355310c40b1216caa325b15b70b5370af67d6b0cac58"
+  },
+  {
+   "p": "challenge-show/assets/audio/a_wind.mp3",
+   "s": 75276,
+   "h": "5833c7ca67f90de158956af7da72760fcf3cec996d8c5a2781f722a352216d82"
+  },
+  {
+   "p": "challenge-show/assets/audio/index.json",
+   "s": 2046,
+   "h": "8b5eee60cf5c55fd6e17c2bf86d8f0afbbb4604cc0ce49a9fdf31b7ba976ed03"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_ball.mp3",
+   "s": 430124,
+   "h": "c8ffd1b0c72106e3c0b468c8d49ecb3595d05dba4b9fffb01e6280c6e681896f"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_candy.mp3",
+   "s": 485713,
+   "h": "4a5520ab3aa4079ab546d8b800e1b791463681dfe5ef6fd4fbc69b7512401979"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_clock.mp3",
+   "s": 446581,
+   "h": "f7e0fd71a483d7b45563a8f2723e2254b9c453b6f3625645a0d9097eb71f931c"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_crystal.mp3",
+   "s": 432684,
+   "h": "f82b28178d7eb281c9c0336b2d73f82cf11792bb373054b00873645ddcfaafbb"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_final.mp3",
+   "s": 433467,
+   "h": "7139afc7634420490b1b209a6a3413bcd1af9b81b106ee292c943e17f6431fcb"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_ice.mp3",
+   "s": 469255,
+   "h": "8b10f942320d0d86deccd88f7c5c93894e9a6b5fb95a05d555c947c69e3073e8"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_jungle.mp3",
+   "s": 413301,
+   "h": "e24fcadd61a4675bdada245644d6fbb10452df89d69fffa547a928707c0a45b1"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_menu.mp3",
+   "s": 461575,
+   "h": "7e442287ab0987297b96f76c45c78ea60c45ae4b825de6acd614f6c66289ea99"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_neon.mp3",
+   "s": 395381,
+   "h": "06a0d2fba028881d3fb64655dcb5e5d95e667ef4d167d1b0fdb3eccae33f980d"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_pirate.mp3",
+   "s": 353324,
+   "h": "5d5f7b9f97cc41de00b38160501eba7f32d3a16fbe27d2064c2473c433afc16a"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_sky.mp3",
+   "s": 439267,
+   "h": "ed209ef2bb5affe94793998bee1014c3d415b68c783da30852485b828a79b7c7"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_space.mp3",
+   "s": 425735,
+   "h": "f9977b09704b9cc4225f73f8e2a7fab5d6cf0672d2e0e3029ef60eed8c599062"
+  },
+  {
+   "p": "challenge-show/assets/audio/m_win.mp3",
+   "s": 219107,
+   "h": "b79f3366f30139bd3de485662e527eaa767ee16dcb9a09548808b90c74fa02ce"
+  },
+  {
+   "p": "challenge-show/assets/audio/sfx.mp3",
+   "s": 887633,
+   "h": "8b296dbd4bb49dd140b4442b56d8fa094db79357ed8beb985596b063a72a38c5"
+  },
+  {
+   "p": "challenge-show/assets/fonts/fredoka.woff2",
+   "s": 28732,
+   "h": "86313f9d6424c30fbae897fa1d0a25214d8639da873ae3ecb9791ab3d8604e69"
+  },
+  {
+   "p": "challenge-show/assets/fonts/lilita.woff2",
+   "s": 10388,
+   "h": "250ffbe676bc8cf5aa75f77f7fd28854fd58c4959a1be6f06502b64e8aacc020"
+  },
+  {
+   "p": "challenge-show/assets/models.bin",
+   "s": 9224768,
+   "h": "3e71d00aad83863ad68d77380dc3854af366c55b11a5dc1f046ed4a1cc6053bc"
+  },
+  {
+   "p": "challenge-show/assets/shots/ampel.webp",
+   "s": 35136,
+   "h": "dfd8108d2d7d63ca954baeeb4dad4f12ed45935318a3016924af51d94a48437c"
+  },
+  {
+   "p": "challenge-show/assets/shots/bruecke.webp",
+   "s": 28344,
+   "h": "2d2197f9ddb5d0e65096671286fb4f451388ba10edf536e1584ed0fda7f761c3"
+  },
+  {
+   "p": "challenge-show/assets/shots/finale.webp",
+   "s": 27920,
+   "h": "4c783a5f5f8c988547087914185bb48c19bec12ca1afd382905f3a1bace10904"
+  },
+  {
+   "p": "challenge-show/assets/shots/gipfel.webp",
+   "s": 20444,
+   "h": "fdc51b9cd5be98895258a77b0c9d84936c01803cf03a314b47ec744b764f8d9d"
+  },
+  {
+   "p": "challenge-show/assets/shots/hex.webp",
+   "s": 26242,
+   "h": "450470477b86eb4fe8fc9435e97dfc612a9ff246d69aa256d217a311cdb076b7"
+  },
+  {
+   "p": "challenge-show/assets/shots/kanonen.webp",
+   "s": 30672,
+   "h": "faa3b24e1baa6bd4b737558e85649e3161e07df09beaaf7e861e23ec73931f2c"
+  },
+  {
+   "p": "challenge-show/assets/shots/keks.webp",
+   "s": 21162,
+   "h": "7d6dfcbdf466d875044dbe988a360b7608239354a686e9a7f2ef1e346504388e"
+  },
+  {
+   "p": "challenge-show/assets/shots/parcours.webp",
+   "s": 27660,
+   "h": "78e7cc3bebafe2e78882d90cf1d927094c7ed1f8aa78ffc38ee8c6af60099a7b"
+  },
+  {
+   "p": "challenge-show/assets/shots/schatz.webp",
+   "s": 21354,
+   "h": "8457b01d73a7848b534a2bd44d82c592389fb16dc7ff776ce794b12c1c338aa8"
+  },
+  {
+   "p": "challenge-show/assets/shots/seil.webp",
+   "s": 31776,
+   "h": "d929a0ef29049168fee2b1a2e2610392010b209eb54b36e07a12b2ff95241f16"
+  },
+  {
+   "p": "challenge-show/assets/shots/stuhl.webp",
+   "s": 38252,
+   "h": "8812824425390c15c6be0972564882f8d5c076c748ada7ffce822845e566d3c8"
+  },
+  {
+   "p": "challenge-show/assets/shots/symbol.webp",
+   "s": 28488,
+   "h": "6ca6808f4cb75be01b9a9423b1b15fc199f54340ed2b243c17a534005e8c7f5b"
+  },
+  {
+   "p": "challenge-show/assets/shots/walze.webp",
+   "s": 33322,
+   "h": "899dbd303e81a82804c46ec4c0c78157d19bd1cedcbd28555eaa01e0e0f9a211"
+  },
+  {
+   "p": "challenge-show/assets/tex/brick_d.webp",
+   "s": 21892,
+   "h": "285859ea12db93091eb5ba23c792b47677b4cd5437f46c535f64d2d667afdec4"
+  },
+  {
+   "p": "challenge-show/assets/tex/brick_n.webp",
+   "s": 63830,
+   "h": "efb836f98b7efc3bec32cac24821544f9d237cb1752df282146724a83d59c621"
+  },
+  {
+   "p": "challenge-show/assets/tex/cobble_d.webp",
+   "s": 69448,
+   "h": "821557c19325614bf07336b84dab3d901a323106f3bbfad26b3cb721af64ee6a"
+  },
+  {
+   "p": "challenge-show/assets/tex/cobble_n.webp",
+   "s": 67230,
+   "h": "a8a9be7e00e8903e047bbc0daad6afe26060a308762b35913ed14cc52ab726a2"
+  },
+  {
+   "p": "challenge-show/assets/tex/grass_d.webp",
+   "s": 32624,
+   "h": "a218472e763497d04fc7bf7361754dab679921746b4cc9f3593d10d96a0ca640"
+  },
+  {
+   "p": "challenge-show/assets/tex/grass_n.webp",
+   "s": 94816,
+   "h": "70746f7836ef45f4d2855f70b78d1a08005d9318e1fe060aaf34acdc8f765492"
+  },
+  {
+   "p": "challenge-show/assets/tex/marble_d.webp",
+   "s": 7450,
+   "h": "eee51604cd3115e957fb85dbe98eeaf38e485917076d30ac76d1f5377a541565"
+  },
+  {
+   "p": "challenge-show/assets/tex/marble_n.webp",
+   "s": 1484,
+   "h": "e766c9ca0e4aebb50a621d4389d131f2e741a4e37e54f0cc0425f605c6766fa8"
+  },
+  {
+   "p": "challenge-show/assets/tex/rock_d.webp",
+   "s": 137218,
+   "h": "622383737d901cb62eb2d85bb2054812efcfe484401f33a0b50d795da6092b58"
+  },
+  {
+   "p": "challenge-show/assets/tex/rock_n.webp",
+   "s": 89312,
+   "h": "30664f5d47ff80771939d281eb074db3a0b9091a32a88733d1ca08e49e5a136f"
+  },
+  {
+   "p": "challenge-show/assets/tex/sand_d.webp",
+   "s": 109866,
+   "h": "2cb5fe42f406ebfd6d3f9b55f0de6b8a3e42ee6ae8c3f73e4cd7bfb420481829"
+  },
+  {
+   "p": "challenge-show/assets/tex/sand_n.webp",
+   "s": 136752,
+   "h": "fd9acc26d3b2b944c525ef56d22cb13f0937bd45a588a1027791c2af8416a3ce"
+  },
+  {
+   "p": "challenge-show/assets/tex/snow_d.webp",
+   "s": 7934,
+   "h": "a3bbc53d8e8f8e86bd306dbff5160abc55739b6fbb36e1bc0e80ef8207df5545"
+  },
+  {
+   "p": "challenge-show/assets/tex/snow_n.webp",
+   "s": 53536,
+   "h": "c42eec5adf34f7d6345b6ed247bb16b7cd26ce824185d7386f15e70539192ec5"
+  },
+  {
+   "p": "challenge-show/assets/tex/wood_d.webp",
+   "s": 26298,
+   "h": "3b5e4acb4187a3a368d66612259d3290413d2c6b2de74cbdfbea951804535562"
+  },
+  {
+   "p": "challenge-show/assets/tex/wood_n.webp",
+   "s": 24854,
+   "h": "089ed7bb2fcf780a630da98327dcba70c0a822f58c5865fb45f027b4592813f2"
+  },
+  {
+   "p": "challenge-show/assets/ui/art.webp",
+   "s": 15498,
+   "h": "4495fd60dbb59a0f4f03aeff928ca3501a2bca087b0eef7cb56429f589eab11c"
+  },
+  {
+   "p": "challenge-show/assets/ui/face.webp",
+   "s": 10106,
+   "h": "09cf43b7599e4aa534dab1c2df6d4852a4d87795efc6e6d81730554f3d1148a5"
+  },
+  {
+   "p": "challenge-show/assets/ui/hat.webp",
+   "s": 31296,
+   "h": "987452463b02e5a62e542389e2d4e7851b331bf479312783895652a22d5e76e5"
+  },
+  {
+   "p": "challenge-show/assets/ui/jub.webp",
+   "s": 7820,
+   "h": "2e4a33a9ae1e32fad2e25671088c9fc809ab6b2b1f98efb948f72d0e56a5c668"
+  },
+  {
+   "p": "challenge-show/assets/ui/pat.webp",
+   "s": 14482,
+   "h": "b9e39d599e3cf4fdc63a48262ec4c1405eefb57809340b05aa785334d004bcd5"
+  },
+  {
    "p": "challenge-show/card.jpg",
-   "s": 60894,
-   "h": "58ce8e6319aaaa200b0213325b4b25fcac0e170332f430fdfda62b232ff89968"
+   "s": 87876,
+   "h": "4459a5fc7f295f493e9ff0eeec75f136b50c6e6f79d47920939be60b2257887b"
   },
   {
    "p": "challenge-show/index.html",
-   "s": 15782,
-   "h": "fd971bc6c19fefd3e5319b05794568f6d2cda46c8a1bfca41deaa772596efd80"
+   "s": 15755,
+   "h": "a22282b77b38329dd3b986911a9ac0bd7ccff9ffe1b1708bd57266813837cf34"
   },
   {
-   "p": "challenge-show/js/app.js",
-   "s": 50897,
-   "h": "4a33db320e2b33a95cdebc1f3de9ff58c71a3a59b6a7ddb0b0ce0df6f9895d5e"
-  },
-  {
-   "p": "challenge-show/js/core.js",
-   "s": 22420,
-   "h": "44adf957e31b903c0d96802e1eb932a36b2a9e8e079bfb02efd02bc26fda3393"
-  },
-  {
-   "p": "challenge-show/js/env.js",
-   "s": 2085,
-   "h": "ba811869c78ef08a3eb16270c94a599260efaa1505c961d8102e9878c60c47ab"
-  },
-  {
-   "p": "challenge-show/js/sound.js",
-   "s": 5285,
-   "h": "f655f1fc3a83df95b9922302de41999f2ca33e7e9e8b46c39ad38f065dbbbe20"
-  },
-  {
-   "p": "challenge-show/js/touch.js",
-   "s": 4930,
-   "h": "39ba11ee43663ca1971ce932a2f35c7cd1112fc35f6d786d0ba744e854d1e868"
-  },
-  {
-   "p": "challenge-show/js/view.js",
-   "s": 37959,
-   "h": "0ae3a88f5c4655d1902368d5b4739356b9d194f8030307ab8bf2d7a7e836f4da"
-  },
-  {
-   "p": "challenge-show/js/voice.js",
-   "s": 4711,
-   "h": "5c210ef4f3031e303bcca2c5073a5775f9ca33cf87c48aa66d5bc58f090193a8"
+   "p": "challenge-show/js/game.js",
+   "s": 1390674,
+   "h": "337558c421d2f1622311c9c91d8aeb353545a160d0251325e60dabd00d85fac1"
   },
   {
    "p": "challenge-show/manifest.webmanifest",
-   "s": 788,
-   "h": "a8f81bcc2c6708334bc253b42184d22d581e22116a8daf5db163d798c7a2d199"
+   "s": 787,
+   "h": "a88345f0874011267b6c322815af825552c60abeaae69c97e7b02459b523301f"
   },
   {
    "p": "challenge-show/style.css",
-   "s": 22158,
-   "h": "300a9b6f357394d3c32dd9ad3f18eab79f3743bcf1caa1b8fe64e8580d9762b6"
+   "s": 33281,
+   "h": "8cbcacc011d4fbcd3e408f09f876737b1fe41a8f37631040a06e4a4f463d4e6d"
   },
   {
    "p": "challenge-show/sw.js",
-   "s": 2003,
-   "h": "2102e24825b3ba8bf03c3141e72d8aafcb40eb3fb7f4df35e3462206f6f4a1a7"
+   "s": 2008,
+   "h": "32f3f839e28e2c524810da28f0fe2c766777b52ab4b515f7e7e6fc3257310bbd"
   },
   {
    "p": "chat.html",
@@ -18188,8 +18448,8 @@
   },
   {
    "p": "games.js",
-   "s": 56247,
-   "h": "968bed69668eece23da50723bf5d8f25616239a08b292273423a07064aa0bb99"
+   "s": 56425,
+   "h": "92c29902e26367f2b635446175de6cd4461ef18a656d3261a9d8fadc31c731ed"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -18268,8 +18528,8 @@
   },
   {
    "p": "guides.js",
-   "s": 165958,
-   "h": "ae2860e0c0ed2c2001c87ef2b89e43795cb30c0636690252cb1924d2c36f1a87"
+   "s": 164728,
+   "h": "635b1447b5477e73cf85edf99bee7ff7a2d78ea365f31971e68254ec79d0735f"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -18413,8 +18673,8 @@
   },
   {
    "p": "guides/challenge-show.json",
-   "s": 14268,
-   "h": "f56a7a1f19ada44784ba5dd481ef9eca52d0912a60b6dff679f4ff91bde2a35b"
+   "s": 10745,
+   "h": "86bbd19606bb0d315c0531179650af151f90f2faab7d8d6a9cf679eeb520d18d"
   },
   {
    "p": "guides/colorpop-universe.json",
@@ -18713,8 +18973,8 @@
   },
   {
    "p": "guides/zotik.json",
-   "s": 96284,
-   "h": "ccf221891b856d0243e0dc02559eede64c55e05b0ec38cbcb80012b13f4b0bef"
+   "s": 96762,
+   "h": "5c3d158297560c054d93ec776c6ea1feb8f58a82fd423edf23745d3c84b7ee4e"
   },
   {
    "p": "heute.html",
@@ -36098,8 +36358,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 242803,
-   "h": "a39f81b68b8905d7d3fe151107814c63f55031ef0a52dbac7506a2181da3a0e9"
+   "s": 241755,
+   "h": "190089737c3e4fb08f8a1b6a19adafda7f057f6f251f6640dc1321018dd67bb8"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -39118,8 +39378,8 @@
   },
   {
    "p": "thumbs/challenge-show.webp",
-   "s": 32590,
-   "h": "a6a431d2c2895d333da052fa466a78cdeef1e126765343e9e8957d2ebcc4fa11"
+   "s": 42048,
+   "h": "d3411edd227ba3336deef4d6a736c911846e549badce427cddf37376bb0ab64f"
   },
   {
    "p": "thumbs/concrete-pulse.webp",
@@ -39324,7 +39584,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2175,
-   "h": "5798560a8c24f68e67360fd328d2954fec0dbfd3429ed2ed528b108b23d43cc6"
+   "h": "f4fd9a02b62de2c2d5e4fe561aad14ff1c876fd38b8377117d739f443e675a59"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -93827,29 +94087,29 @@
    "h": "026917766f534c156286f07975850978dabf17c42e742bbfaaebbcb2215e4e11"
   },
   {
-   "p": "zotik/assets/basisTextureLoader-Cdm0XKVS.js",
+   "p": "zotik/assets/basisTextureLoader-CDJn_Dvv.js",
    "s": 29845,
-   "h": "f252d80bcaed1df745dddf9776c7f186de421d623b64d305eeb51c5096475aec"
+   "h": "c365d839300962745c21ededa542b91074a15582b44af860d4d831099d876f0d"
   },
   {
-   "p": "zotik/assets/bphys-C0Wrnlb4.js",
+   "p": "zotik/assets/bphys-D6p0YF9X.js",
    "s": 102644,
-   "h": "b997321238b3f7a625b499001a41a11624edff296be1add9eeb3951aeb9fbd84"
+   "h": "b157e2a126c05a82e505823ee7168c838c3a8e22782519d6d1d1fafeaf9cf59a"
   },
   {
-   "p": "zotik/assets/cubemapToSphericalPolynomial-Dklt_msU.js",
+   "p": "zotik/assets/cubemapToSphericalPolynomial-C42n-eOw.js",
    "s": 3667,
-   "h": "d672e1edf3eaad724778b057041eec6259fd333786ef42a478dc07c29a73a92e"
+   "h": "8c50712adb6a17d2b376c23a7e4a2671f2748635659a5ed83e384ab471bd270d"
   },
   {
-   "p": "zotik/assets/dds.pure-2qMOrzQi.js",
+   "p": "zotik/assets/dds.pure-DmWRGkt6.js",
    "s": 7054,
-   "h": "a4eadbe4a0c101b43d2f860e55416cba044b3897455a3d4685c2f307cc1ed4f1"
+   "h": "8d17b9e77c52f6fc5da4f6a51537966f1d7fa5a821596fbe4f496f2ce94a95e3"
   },
   {
-   "p": "zotik/assets/ddsTextureLoader-Ep3CnJvy.js",
+   "p": "zotik/assets/ddsTextureLoader-n-QWsFb1.js",
    "s": 1317,
-   "h": "f27c849bff48c2222e9890336e5027c8f1016fece4cde5ed6b1f5b75e491ea0c"
+   "h": "e4cd8031bab12024c9eae3d15b777602e086049414c6a6bd2b48e9d877d677cf"
   },
   {
    "p": "zotik/assets/empty-Dd4V9ggj.js",
@@ -93857,9 +94117,9 @@
    "h": "2daa995e49659d6afb5d023678f1442a2d9742a9d3b1327547662112e45048e7"
   },
   {
-   "p": "zotik/assets/envTextureLoader-D97AsRGM.js",
+   "p": "zotik/assets/envTextureLoader-BWA9yvhH.js",
    "s": 31696,
-   "h": "380db5c25744021f8b0770783e6dbaa399cdd1450d5aa6e89fb6504ab86311e8"
+   "h": "870398f8d3c3e2e2b38f310daf78bf35b8134df6e8d33e1a1b0c4207fb4a0135"
   },
   {
    "p": "zotik/assets/hdrTextureLoader-uIlgWB6O.js",
@@ -93867,19 +94127,19 @@
    "h": "2da05798051a7530a370ef4ce02dbbdc787e5388cbde876441600f3a684c218f"
   },
   {
-   "p": "zotik/assets/iesTextureLoader-CPShRCHd.js",
+   "p": "zotik/assets/iesTextureLoader-BG_rZIjV.js",
    "s": 2489,
-   "h": "e7db4a78f25c3f0e050d6ae2f86ae51990fccbf30b554523ce709f801d8940de"
+   "h": "51ddc587b282752d482c515b1e8f44c3d9b317020e6e6201ad761735cddcde79"
   },
   {
-   "p": "zotik/assets/index-DAG7IHTy.js",
-   "s": 3279941,
-   "h": "86d1fab7bb63af3ec9efacdb82dee289690d3e9baea3ca80cbadf435309fa126"
+   "p": "zotik/assets/index-CDOw5-DN.js",
+   "s": 3296323,
+   "h": "71a22fd1378ab3957e19defc7a38b2a1c1ea54c1fd9fc8e2206784c0812c2e1f"
   },
   {
-   "p": "zotik/assets/ktxTextureLoader-DiL9IirE.js",
+   "p": "zotik/assets/ktxTextureLoader-BlzV3KIL.js",
    "s": 16756,
-   "h": "e917d268df6c54c52a56d87b23898d0507f5cd915a30405476c3e880957dca9d"
+   "h": "b454058c06ee8e4b95557f62d652b69b5c7486c55128b36f31e13723ef189aae"
   },
   {
    "p": "zotik/assets/mesh.vertexData.functions-ayNlGC5K.js",
@@ -93887,29 +94147,29 @@
    "h": "109b0c291f78ec6b98053b23c7a9ce01eb8bcee909a0964ce337a68a9b4bc61e"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-BWfV1LY6.js",
+   "p": "zotik/assets/postprocess.vertex-BsShQiDS.js",
    "s": 583,
-   "h": "a6f7fe0c507dd368eb6f5fd8dcd36a392757008ab148fe6eeec320b6e74f4e3d"
+   "h": "a2b1b8004999b27ad99f2caab1af5a71cc959af321646eb2387b1099f8bae248"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-dwUQQTBi.js",
+   "p": "zotik/assets/postprocess.vertex-CZy8Yqj2.js",
    "s": 459,
-   "h": "10099bed99110d71693951f5bbec2333811f551f3d9e8bb26945e030adfc1a7c"
+   "h": "12ade1744f705c9af71d364f26dde3fa63fb3c33513cdd1ce5b0e8a2cc90b61b"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-1abod2hO.js",
-   "s": 7344,
-   "h": "917ca55215451fef08d144bf54db7daac778aaffe64440af7986bfcd02d5448a"
-  },
-  {
-   "p": "zotik/assets/rgbdDecode.fragment-Ckhc0d0u.js",
+   "p": "zotik/assets/rgbdDecode.fragment-7FEOLS5x.js",
    "s": 7135,
-   "h": "81f752e78ca4c2d77aa8e5252af313831808fd471651179f568285bb2c4ac645"
+   "h": "b20093e87bdcc8a26ee4fd48c2f35fad782d2484a6b2ed77aa414dfa7ab98db1"
   },
   {
-   "p": "zotik/assets/tgaTextureLoader-DYAGYDKW.js",
+   "p": "zotik/assets/rgbdDecode.fragment-9LvEsAp8.js",
+   "s": 7344,
+   "h": "e55b883d6128e5ea2f8e4393d16f3f5344cf5900a317f87dda2f3368f0661e09"
+  },
+  {
+   "p": "zotik/assets/tgaTextureLoader-OPZHHMUf.js",
    "s": 3527,
-   "h": "f4af187d2de421e713b0cf4bb31955ff7bd26586b7dd3771b2a8e4f1015bbb81"
+   "h": "0b7bef16ade448b2fea2e7d2dbf19187802ae1102183b13d7e2569a7df27c6d3"
   },
   {
    "p": "zotik/assets/zotik-180-sQKcJfHD.png",
@@ -93949,7 +94209,7 @@
   {
    "p": "zotik/index.html",
    "s": 86626,
-   "h": "aca0cd76ef65a70b2ed5e86bc2ddd07afe986c843bc856b9953ad40857f41659"
+   "h": "eef8f57cc839b77c3b495f8ab4e49bf1a8b733d03763e2fd53e2a75eeefed89a"
   },
   {
    "p": "zotik/manifest.webmanifest",
