@@ -1,5 +1,5 @@
 /* Aetherion – Fortschritt: Was fehlt noch für 100 %? Jede Zeile: Name, erreicht, Ziel, Hinweis wo. */
-import { ENEMIES, BEUTE } from './data.js'; import { SCHATZ, PUNKT } from './weltdaten.js'; import { AUFTRAG, ARENA } from './orte2.js'; import { ZIEL, ziel } from './story.js'; import { ACH } from './erfolge.js';
+import { ENEMIES, BEUTE } from './data.js'; import { SCHATZ, PUNKT } from './weltdaten.js'; import { AUFTRAG, ARENA } from './orte2.js'; import { PRUEF, DUNG, RAUM } from './raeume.js'; import { ZIEL, ziel } from './story.js'; import { ACH } from './erfolge.js';
 const URALT = ['a7', 'g11', 'r10', 'l9', 'f11', 'v11', 'k9', 'w7', 't11'];
 const UN = { a7: 'Gezeitengrotte', g11: 'Echogruft', r10: 'Rosenhain', l9: 'Versunkene Bibliothek', f11: 'Frostzinne', v11: 'Glutschlund', k9: 'Thalvara', w7: 'Himmelswrack', t11: 'Turm der Stille' };
 // Schreine: Geist → [Ort, Wegbeschreibung]
@@ -14,7 +14,9 @@ export function fortschritt(S) {
   Z.push({ id: 'geister', n: 'Kapselgeister', hat: 7 - fehl.length, max: 7, wo: fehl.length ? 'Noch offen: ' + fehl.map(g => `${PUNKT[SCHREIN[g][0]].n} (${SCHREIN[g][1]})`).join(' · ') : 'Alle sieben Schreine gelöst.' });
   const ur = URALT.filter(k => !f[`t_${k}_1`]);
   Z.push({ id: 'uralt', n: 'Uralte Waffen', hat: 9 - ur.length, max: 9, wo: ur.length ? 'Morscher Boden in: ' + ur.map(k => UN[k]).join(', ') : 'Alle neun gefunden.' });
-  Z.push({ id: 'schatz', n: 'Glanzschätze', hat: SCHATZ.filter((_, i) => f['sz_' + i]).length, max: SCHATZ.length, wo: 'Es funkelt in der Landschaft, vier liegen auf offener See. In der Nähe zeigt die Minikarte sie in Gold.' });
+  const pr = PRUEF.filter(k => !f['r_' + k]);
+  Z.push({ id: 'pruef', n: 'Prüfkammern', hat: 9 - pr.length, max: 9, wo: pr.length ? 'Rätsel offen in: ' + pr.map(k => DUNG[RAUM[k].d].n).join(', ') : 'Alle neun Rätsel gelöst.' });
+  Z.push({ id: 'schatz', n: 'Glanzschätze', hat: SCHATZ.filter((_, i) => f['sz_' + i]).length, max: SCHATZ.length, wo: 'Es funkelt in der Landschaft, vier liegen auf offener See und vier am Meeresgrund (abtauchen). In der Nähe zeigt die Minikarte sie in Gold.' });
   Z.push({ id: 'eier', n: 'Dracheneier', hat: f.wunsch ? 8 : n(S.items.drachenei, 8), max: 8, wo: f.wunsch ? 'Der Wunsch ist erfüllt.' : 'Bei Bossen, in Truhen und bei Leuten am Meer. Alle acht bringst du zur Drachenhüterin in Muschelruh.' });
   const B = Object.keys(BEUTE), bf = B.filter(b => !f['be_' + b]);
   Z.push({ id: 'beute', n: 'Boss-Beute', hat: B.length - bf.length, max: B.length, wo: bf.length ? 'Noch nicht besiegt: ' + bf.slice(0, 6).map(b => ENEMIES[b]?.n || b).join(', ') + (bf.length > 6 ? ' …' : '') : 'Jeder Boss hat seine Beute abgegeben.' });

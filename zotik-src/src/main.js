@@ -206,7 +206,8 @@ function mergeChar(P,bodySkip,headSkip){if(P.head)mergeStatic(P.head,new Set((he
 /* Anime-Look für Figuren: Cel-Shading in drei Stufen und eine dunkle Konturlinie (wie bei Kingdom Hearts), statt matter Klötzchen-Optik */
 const TOONG=(()=>{const t=new T.DataTexture(new Uint8Array([110,110,110,255,185,185,185,255,255,255,255,255]),3,1,T.RGBAFormat);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;return t})();
 const TOONC=new Map();
-function toonOf(m){if(!m||!m.isMeshStandardMaterial)return m;let t=TOONC.get(m);if(!t){t=new T.MeshToonMaterial({color:m.color,vertexColors:m.vertexColors,map:m.map,gradientMap:TOONG,emissive:m.emissive,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity});TOONC.set(m,t)}return t}
+function toonOf(m){if(!m||!m.isMeshStandardMaterial)return m;let t=TOONC.get(m);if(!t){const hc=m.color.clone(),hs={};hc.getHSL(hs);if(hs.s>.78&&hs.l>.33&&!m.map&&!m.vertexColors){hc.setHSL(hs.h,hs.s*.86,hs.l*.8)}   /* grelle Vollfarben (z. B. orange Haare) dämpfen */
+    t=new T.MeshToonMaterial({color:hc,vertexColors:m.vertexColors,map:m.map,gradientMap:TOONG,emissive:m.emissive,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity});TOONC.set(m,t)}return t}
 const OUTM=(()=>{const m=new T.MeshBasicMaterial({color:0x1c1622,side:T.BackSide});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n  transformed += normal * 0.016;')};return m})();
 const AF=createAniFig({T,G:TOONG,TOUCH});
 const KK=createKayKit({T,G:TOONG,TOUCH}),FSI=TOUCH&&!/[?&]nofern/.test(location.search)?createFernsicht({T,scene,camera}):null;

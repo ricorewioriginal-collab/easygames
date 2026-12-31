@@ -166,3 +166,16 @@ html.mk:not(.hoch) #kompass{right:calc(160px + var(--sr))!important;top:calc(14p
 .touch.hoch #kampf.echt .kh{padding:.2em .35em .3em}
 .touch.hoch #kampf.echt .kh b{font-size:.78em;padding-right:2.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .touch.hoch #kampf.echt .gf.boss{top:calc(74px + var(--st))}
+/* Echtzeit: Schnellmenü und kompakte Heldenkarten */
+.rtm{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:8px;max-width:min(68vw,980px);flex-wrap:wrap;justify-content:center;max-height:46vh;overflow-y:auto;padding:8px 10px;border-radius:16px;background:rgba(10,14,34,.82);backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.5);scrollbar-width:none}
+.touch .rtm{bottom:calc(200px + env(safe-area-inset-bottom))}
+.rtc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:84px;padding:8px 10px;border-radius:12px;border:2px solid rgba(255,240,210,.25);background:rgba(30,36,64,.9);color:#fff6e0;font:700 12px/1.1 system-ui,sans-serif;pointer-events:auto;touch-action:none}
+.rtc span{white-space:nowrap}.rtc em{font-style:normal;font-size:11px;color:#ffd86a}.rtc .ep{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.rtc.an{border-color:#ffcf6a;background:rgba(90,70,30,.92);transform:translateY(-3px)}.rtc.aus{opacity:.42}.rtc.zu{min-width:64px}
+.touch.hoch #kampf.echt .kh .gk{display:none}
+.touch.hoch #kampf.echt .kh .zust{position:absolute;left:.2em;top:auto;bottom:-1.3em;font-size:.68em;white-space:nowrap}
+.touch.hoch #kampf.echt .kh .lpz{font-size:.7em}
+.touch.hoch #kampf.echt .kh b{padding-right:3.2em}
+.touch.hoch .rtm{width:92vw;max-width:92vw}
+/* Tauchfahrt */
+.tauch #vig{background:radial-gradient(ellipse at center,rgba(20,120,160,.10) 40%,rgba(2,24,50,.62)),linear-gradient(rgba(90,210,230,.16),rgba(4,40,80,.22))}.tb.tool small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font-size:12px;white-space:nowrap;text-shadow:0 1px 3px #000}
