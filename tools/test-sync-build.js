@@ -55,3 +55,22 @@ test('new games and changed assets automatically change the update version', () 
     assert.equal(f.run('--check', '--strict').status, 0);
   } finally { f.cleanup(); }
 });
+test('manifest names a commit only if every listed file is in it', () => {
+  const f = fixture(); try {
+    const git = (...a) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.test', ...a], { cwd: f.dir, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
+    const man = () => JSON.parse(f.read('sync/manifest.json'));
+    git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'Spiele');
+    assert.equal(f.run('--strict').status, 0);
+    assert.equal(man().commit, null, 'Katalog liegt noch in keinem Commit');
+    git('add', 'sync/catalog.json', 'sync/version.json'); git('commit', '-qm', 'Katalog');
+    assert.equal(f.run('--strict').status, 0);
+    const m = man(); assert.equal(m.commit, git('rev-parse', 'HEAD'));
+    for (const e of m.files) assert.equal(crypto.createHash('sha256').update(spawnSync('git', ['show', m.commit + ':' + e.p], { cwd: f.dir }).stdout).digest('hex'), e.h, e.p);
+    git('add', '-A'); git('commit', '-qm', 'Manifest');
+    assert.equal(f.run('--strict').status, 0);
+    assert.equal(git('status', '--porcelain'), '', 'danach keine weiteren Änderungen');
+    f.write('demo/index.html', '<html>2</html>');
+    assert.equal(f.run('--strict').status, 0);
+    assert.equal(man().commit, null);
+  } finally { f.cleanup(); }
+});
