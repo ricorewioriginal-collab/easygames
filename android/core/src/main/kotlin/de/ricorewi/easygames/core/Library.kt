@@ -187,19 +187,21 @@ class Library(
      * Wirft bei Fehlern (kein Netz, Prüfsumme) – der bisherige Stand bleibt dann unverändert.
      */
     fun install(id: String, cancel: AtomicBoolean = AtomicBoolean(false), progress: (Long, Long) -> Unit = { _, _ -> }) {
-        try {
-            installOnce(id, cancel, progress)
-        } catch (e: ChecksumException) {
-            // Kurz nach einer Veröffentlichung passen Manifest und Datei am CDN oft noch nicht zusammen
-            // (Manifest wird nach dem Merge neu erzeugt, CDN cacht bis zu 10 Min.). Frisches Manifest holen und
-            // genau einmal neu versuchen; ist es unverändert, eine verständliche Meldung statt „Prüfsumme“.
-            val before = manifest?.version
-            val r = refresh(cancel, true) {}
-            if (!r.online || manifest?.version == before) throw IOException("Update wird gerade veröffentlicht – bitte in ein paar Minuten nochmal versuchen.", e)
+        // Kurz nach einer Veröffentlichung passen Manifest und Dateien am CDN oft noch nicht zusammen: Prüfsumme falsch
+        // oder 404 (Vite-Builds benennen Dateien um, alte Namen sind nach dem Merge weg). Dann frisches Manifest holen
+        // und bis zu dreimal neu versuchen; ändert sich nichts, eine verständliche Meldung.
+        var attempt = 0
+        while (true) {
             try {
                 installOnce(id, cancel, progress)
-            } catch (e2: ChecksumException) {
-                throw IOException("Update wird gerade veröffentlicht – bitte in ein paar Minuten nochmal versuchen.", e2)
+                return
+            } catch (e: IOException) {
+                val stale = e is ChecksumException || (e is HttpStatusException && e.code == 404)
+                if (!stale) throw e
+                if (++attempt > 3) throw IOException("Update wird gerade veröffentlicht – bitte in ein paar Minuten nochmal versuchen.", e)
+                val before = manifest?.version
+                val r = refresh(cancel, true) {}
+                if (!r.online || (manifest?.version == before && attempt > 1)) throw IOException("Update wird gerade veröffentlicht – bitte in ein paar Minuten nochmal versuchen.", e)
             }
         }
     }
