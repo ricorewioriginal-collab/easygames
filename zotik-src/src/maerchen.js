@@ -432,29 +432,29 @@ export function createMaerchen(C) {
      Turm: Wendeltreppe aus Steinstufen nach oben zu einer Galerie mit Truhe. Zelt: Teppiche, Kissen, Laterne, ein Krug. */
   function rooms(w) {
     const S = C.S(); S.chests = S.chests || {};
-    cur.doors.forEach((d, i) => { const rx = -90 + i * 26, rz = 330, tw = d.k === 'tower', pal = d.k === 'hall', kj = d.k === 'kajuete', sl = d.k === 'salon', st = d.k === 'stube', kp = d.k === 'kapelle', hw = sl ? 7.2 : kp ? 4 : st ? 4.2 : kj ? 4 : pal ? 8 : tw ? 5.5 : 3.6, hd = sl ? 5.4 : kp ? 7 : st ? 3.8 : kj ? 3.6 : pal ? 9.5 : tw ? 5.5 : 3.6, H = sl ? 3.8 : kp ? 6 : st ? 3 : kj ? 3 : pal ? 5.6 : tw ? Math.min(16, Math.max(9, d.q.h)) : 3.2;
+    cur.doors.forEach((d, i) => { const rx = -90 + i * 26, rz = 330, tw = d.k === 'tower', pal = d.k === 'hall', kj = d.k === 'kajuete', sl = d.k === 'salon', st = d.k === 'stube', kp = d.k === 'kapelle', hw = sl ? 7.6 : kp ? 4.4 : st ? 4.8 : kj ? 4.6 : pal ? 8 : tw ? 5.5 : 3.6, hd = sl ? 5.8 : kp ? 7.5 : st ? 4.4 : kj ? 4.2 : pal ? 9.5 : tw ? 5.5 : 3.6, H = sl ? 4.2 : kp ? 6 : st ? 3.4 : kj ? 3.4 : pal ? 5.6 : tw ? Math.min(16, Math.max(9, d.q.h)) : 3.2;
       const g = new T.Group(); g.position.set(rx, 0, rz); C.scene.add(g); cur.rooms.push({ x: rx, z: rz, hw: hw - .45, hd: hd - .45, H });
       const wood = C.TX.tri('wood', sl ? 0xa87a48 : 0x7a5632, { s: .8, gain: 1.5 }), wallM = kj || sl ? wood : C.TX.tri(tw || pal || kp ? 'stone' : 'plaster', tw || pal || kp ? (d.q.wall || 0x8a8478) : (d.q.wall || 0xc8a070), { s: .5, gain: tw ? 1.6 : 1.3 }), floorM = kj || sl || st ? C.TX.tri('wood', kj ? 0x9a7a52 : 0x7a5a3a, { s: .7, gain: 1.4 }) : C.TX.tri(tw ? 'stone' : 'wood', tw ? 0x6a6460 : 0x8a6a4a, { s: .6, gain: 1.4 });
       g.add(mk(G.box, floorM, 0, -.1, 0, hw * 2, .2, hd * 2, false));
       for (const [sx, sz, lw, ld, wh] of [[0, -hd, hw * 2, .4, H], [0, hd, hw * 2, .4, H], [-hw, 0, .4, hd * 2, H], [hw, 0, .4, hd * 2, H]]) g.add(mk(G.box, wallM, sx, wh / 2, sz, lw, wh, ld));   // alle Wände voll hoch, die Kamera bleibt im Raum (siehe main.js)
       if (!tw) { const dm = new T.Mesh(new T.PlaneGeometry(hw * 2, hd * 2), kj || sl || st ? wood : wallM); dm.rotation.x = Math.PI / 2; dm.position.set(0, H, 0); g.add(dm); }   // Decke: nur von unten sichtbar, von oben schaut die Kamera hinein
-      const exitZ = rz + hd - 1.2; g.add(mk(G.cyl, M(kj || sl ? 0x6a4a2a : 0xffd890, { e: kj || sl ? 0x000000 : 0xffb050, ei: kj || sl ? 0 : 1.2 }), 0, .03, hd - 1.2, .9, .04, .9, false)); if (!kj && !sl) g.add(glow(0xffd890, 1.2, 0, .4, hd - 1.2, .3));   // Lichtkreis am Ausgang
-      const lampAt = (lx, ly, lz) => { g.add(mk(G.sph0, M(0xffd890, { e: 0xffc060, ei: kj || sl ? .55 : 2 }), lx, ly, lz, .14, .18, .14, false)); if (!kj && !sl) g.add(glow(0xffc060, 2.6, lx, ly, lz, .5)); else { const pl = new T.PointLight(0xffc880, .9, 7, 1.6); pl.position.set(lx, ly - .2, lz); g.add(pl); } };
+      const exitZ = rz + hd - 1.2; g.add(mk(G.box, M(0x6a2a24, { r: 1 }), 0, .02, hd - .9, 1.3, .03, .6, false)); g.add(mk(G.box, M(0x3a1a14, { r: 1 }), 0, .035, hd - .9, 1.0, .01, .4, false));   // Fußmatte an der Tür
+      const lampAt = (lx, ly, lz) => { g.add(mk(G.sph0, M(0xffd890, { e: 0xffc060, ei: kj || sl || st || kp ? .55 : 2 }), lx, ly, lz, kj || sl || st || kp ? .07 : .14, kj || sl || st || kp ? .09 : .18, kj || sl || st || kp ? .07 : .14, false)); if (!kj && !sl) g.add(glow(0xffc060, 2.6, lx, ly, lz, .5)); else { const pl = new T.PointLight(0xffc880, .9, 7, 1.6); pl.position.set(lx, ly - .2, lz); g.add(pl); } };
       const chestAt = (id, x, z, rw) => { const ch = { id, x: rx + x, z: rz + z, m: C.makeChest(true), reward: rw, pr: 'Truhe öffnen' }; ch.m.position.set(ch.x, 0, ch.z); if (S.chests[id]) ch.m.visible = false; C.scene.add(ch.m); C.chests.push(ch); };
       const talker = (nm, x, z, look, lines) => { const P = C.folk(nm, look); let li = 0; const o = C.addNpc('mw_in' + i + nm, nm, rx + x, rz + z, P, () => C.say([[nm, lines[li++ % lines.length]]], null, [{ t: '💾 Spielstand sichern', fn() { C.saveGame(true); C.sfx('quest'); C.toast('💾 Spielstand gespeichert'); } }, { t: 'Gehen', fn() { } }]), 0); o.noRoute = 1; };
       const put = (nm, x, z, ry, sc) => C.lager && C.lager.fit(g, nm, { x, z, ry, s: sc || 1 });
       const dark = M(0x3a2616, { r: .8 }), brass = M(0xd8a838, { m: .8, r: .3, e: 0x3a2404, ei: .3 }), cloth = M(0x9a8a6a, { r: 1 });
-      const fenster = (x, y, z, w, h, ry) => { g.add(mk(G.box, dark, x, y, z, w + .24, h + .24, .1, false)); const gl = mk(G.box, M(0xb8dcff, { e: 0x6aa8e8, ei: 1.1 }), x, y, z + (ry ? 0 : .04), w, h, .06, false); g.add(gl); };
+      const fenster = (x, y, z, w, h) => { g.add(mk(G.box, dark, x, y, z, w + .24, h + .24, .1, false)); g.add(mk(G.box, M(0x7ec4f0, { e: 0x4a90c8, ei: .35 }), x, y + h / 4, z + .04, w, h / 2, .06, false)); g.add(mk(G.box, M(0x2a6aa0, { e: 0x103a60, ei: .3 }), x, y - h / 4, z + .04, w, h / 2, .06, false)); g.add(mk(G.box, dark, x, y, z + .07, w, .05, .04, false)); g.add(mk(G.box, dark, x, y, z + .07, .05, h, .04, false)); };
       if (kj) { // Kapitänskajüte: niedrige Holzkammer mit Balken, Heckfenstern, Kartentisch, Koje, Truhe, Laternen
         for (let k = -2; k <= 2; k++) g.add(mk(G.box, dark, k * 1.3, H - .12, 0, .22, .22, hd * 2 - .3, false));
         for (const sx of [-1, 1]) g.add(mk(G.box, dark, sx * (hw - .3), H / 2, 0, .2, H, .2, false));
         for (const wx of [-2.1, 0, 2.1]) fenster(wx, 1.5, -hd + .24, 1.3, .9, 0);
-        g.add(mk(G.box, dark, 0, 1.0, 0, 2.6, .12, 1.5)); g.add(mk(G.box, dark, -1.1, .5, -.5, .14, 1, .14)); g.add(mk(G.box, dark, 1.1, .5, -.5, .14, 1, .14)); g.add(mk(G.box, dark, -1.1, .5, .5, .14, 1, .14)); g.add(mk(G.box, dark, 1.1, .5, .5, .14, 1, .14));   // Kartentisch
-        g.add(mk(G.box, cloth, .1, 1.07, 0, 1.8, .02, 1.0, false)); g.add(mk(G.box, M(0xb83a2a, { r: 1 }), -.5, 1.09, .1, .5, .01, .06, false)); g.add(mk(G.cyl, brass, .8, 1.12, -.2, .18, .06, .18, false));
+        const tz = -1.5; g.add(mk(G.box, dark, 0, 1.0, tz, 2.6, .12, 1.5)); for (const [lx, lz] of [[-1.1, -.5], [1.1, -.5], [-1.1, .5], [1.1, .5]]) g.add(mk(G.box, dark, lx, .5, tz + lz, .14, 1, .14));   // Kartentisch
+        g.add(mk(G.box, cloth, .1, 1.07, tz, 1.8, .02, 1.0, false)); g.add(mk(G.box, M(0xb83a2a, { r: 1 }), -.5, 1.09, tz + .1, .5, .01, .06, false)); g.add(mk(G.cyl, brass, .8, 1.12, tz - .2, .18, .06, .18, false));
         put('bett', -2.2, -1.5, Math.PI / 2, 1.1); g.add(mk(G.box, dark, -hw + .75, 1.1, -1.3, .2, 1.5, 2.2, false));   // Koje
         chestAt('mw_' + w.id + '_k' + i, 2.3, -1.6, { shards: 110 + w.n * 6, potions: 2 }); put('vorrat', 2.5, 1.4, .8, .9); put('kessel', -2.5, 1.5, 0, .5);
         for (const [lx, lz] of [[-1.8, 0], [1.8, 0]]) { g.add(mk(G.cyl, dark, lx, H - .5, lz, .02, .5, .02, false)); lampAt(lx, H - .85, lz); }
-        talker(d.q.who || 'Bootsmann', 1.5, 1.2, Object.assign({ g: 'm', cloth: 0x2a4a7a, cloth2: 0xe8e8e8, hair: 0x3a2a1a, beard: 1 }, d.q.look || {}), d.q.lines || ['Hier schläft der Kapitän. Fass die Karten nicht an.']);
+        talker(d.q.who || 'Bootsmann', 2.4, .9, Object.assign({ g: 'm', cloth: 0x2a4a7a, cloth2: 0xe8e8e8, hair: 0x3a2a1a, beard: 1 }, d.q.look || {}), d.q.lines || ['Hier schläft der Kapitän. Fass die Karten nicht an.']);
       } else if (st) { // Stube: Kamin mit Kessel, Esstisch, Betten, Truhe, Vorräte, Bewohner
         for (let k = -2; k <= 2; k++) g.add(mk(G.box, dark, k * 1.7, H - .12, 0, .22, .22, hd * 2 - .3, false));
         g.add(mk(G.box, C.TX.tri('stone', 0x8a8478, { s: .6, gain: 1.5 }), 0, 1.1, -hd + .5, 2.6, 2.2, .8)); put('feuerstelle', 0, -hd + 1.1, 0, 1); put('kessel', 0, -hd + 1.1, .5, 1); g.add(glow(0xff8a30, 2.4, 0, .8, -hd + 1.1, .3));
@@ -476,7 +476,7 @@ export function createMaerchen(C) {
       } else if (sl) { // Salon im Zeichentrickstil der 1920er: Täfelung, Bullaugen, Schachbrettboden, Bar, Tische, Klavier
         for (let a = 0; a < 7; a++) for (let b = 0; b < 4; b++) if ((a + b) % 2) g.add(mk(G.box, M(0x1a1410, { r: .6 }), -hw + 1 + a * 2, .015, -hd + 1.2 + b * 2.1, 2, .03, 2.1, false));
         for (const wh of [0]) { g.add(mk(G.box, dark, 0, 1.05, -hd + .22, hw * 2 - .4, .12, .08, false)); g.add(mk(G.box, dark, 0, .5, -hd + .24, hw * 2 - .4, 1, .06, false)); }
-        for (const wx of [-4.6, -2.3, 0, 2.3, 4.6]) { const rim = mk(G.cyl, brass, wx, 2.2, -hd + .26, .9, .08, .9, false), gl = mk(G.cyl, M(0xb8dcff, { e: 0x6aa8e8, ei: 1.1 }), wx, 2.2, -hd + .3, .62, .1, .62, false); rim.rotation.x = gl.rotation.x = Math.PI / 2; g.add(rim); g.add(gl); }
+        for (const wx of [-4.6, -2.3, 0, 2.3, 4.6]) { const rim = mk(G.cyl, brass, wx, 2.2, -hd + .26, .9, .08, .9, false), gl = mk(G.cyl, M(0x6ab4e0, { e: 0x3a80b8, ei: .35 }), wx, 2.2, -hd + .3, .62, .1, .62, false); rim.rotation.x = gl.rotation.x = Math.PI / 2; g.add(rim); g.add(gl); }
         g.add(mk(G.box, dark, -hw + 1.6, .55, 1.0, .9, 1.1, 5.2)); g.add(mk(G.box, M(0x6a4a2a, { r: .5 }), -hw + 1.6, 1.15, 1.0, 1.1, .1, 5.4, false));   // Bar
         for (let k = 0; k < 4; k++) { g.add(mk(G.cyl, dark, -hw + 2.6, .35, -.8 + k * 1.4, .22, .7, .22, false)); g.add(mk(G.cyl, M(0xa83a2a, { r: .7 }), -hw + 2.6, .72, -.8 + k * 1.4, .34, .08, .34, false)); }
         for (let k = 0; k < 6; k++) g.add(mk(G.cyl, M([0x3a8a5a, 0xb86a2a, 0x2a5a9a][k % 3], { r: .3, e: 0x101010, ei: .2 }), -hw + 1.5, 1.4, -.9 + k * .8, .12, .36, .12, false));
@@ -525,7 +525,7 @@ export function createMaerchen(C) {
       // Tür außen und Übergang
       const dz = d.z + d.r + .15, ds = d.q.ds || 1, gy = (x, z) => d.q.y != null ? d.q.y : cur.h(x, z), door = mk(G.box, M(0x3a2618, { r: .9 }), d.x, gy(d.x, dz) + 1.1 * ds, dz, 1.2 * ds, 2.2 * ds, .12 * ds, false); C.scene.add(door); C.scene.add(glow(0xffd890, 2.2 * ds, d.x, gy(d.x, dz) + 2.4 * ds, dz + .1, .45));
       const go = (x, z, y, face) => { const fd = C.$('fade'); C.sfx('ui'); fd.style.opacity = 1; setTimeout(() => { C.pl.x = x; C.pl.z = z; C.pl.y = y; C.pl.vy = 0; C.pl.face = face; C.snapCam(); fd.style.opacity = 0; }, 260); };
-      C.INT.push({ x: d.x, z: dz + 1, name: pal || kj || sl || st || kp ? (d.q.name || (kj ? 'Kajüte' : sl ? 'Salon' : st ? 'Stube' : kp ? 'Kapelle' : 'Palast')) : tw ? (d.q.name || 'Turm') : 'Zelt', pr: 'Eintreten', rad: 2.2, talk() { go(rx, exitZ - 1.6, 0, Math.PI); } });
+      C.INT.push({ x: d.x, z: dz + 1, name: pal || kj || sl || st || kp ? (d.q.name || (kj ? 'Kajüte' : sl ? 'Salon' : st ? 'Stube' : kp ? 'Kapelle' : 'Palast')) : tw ? (d.q.name || 'Turm') : 'Zelt', pr: 'Eintreten', rad: 2.2, talk() { go(rx, kj || sl || st || kp ? rz + hd * .1 : exitZ - 1.6, 0, Math.PI); } });
       C.INT.push({ x: rx, z: exitZ, name: 'Ausgang', pr: 'Hinausgehen', rad: 1.8, vis: () => C.pl.y < 1, talk() { go(d.x, dz + (d.q.y != null ? .45 : 1.6), gy(d.x, dz + 1.6), 0); } }); });
   }
   /* ---------- Bewohner und Tiere: schlendern umher, erzählen von ihrer Welt ---------- */
