@@ -206,7 +206,7 @@ function mergeChar(P,bodySkip,headSkip){if(P.head)mergeStatic(P.head,new Set((he
 /* Anime-Look für Figuren: Cel-Shading in drei Stufen und eine dunkle Konturlinie (wie bei Kingdom Hearts), statt matter Klötzchen-Optik */
 const TOONG=(()=>{const t=new T.DataTexture(new Uint8Array([110,110,110,255,185,185,185,255,255,255,255,255]),3,1,T.RGBAFormat);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;return t})();
 const TOONC=new Map();
-function toonOf(m){if(!m||!m.isMeshStandardMaterial)return m;let t=TOONC.get(m);if(!t){const hc=m.color.clone(),hs={};hc.getHSL(hs);if(hs.s>.78&&hs.l>.33&&!m.map&&!m.vertexColors){hc.setHSL(hs.h,hs.s*.86,hs.l*.8)}   /* grelle Vollfarben (z. B. orange Haare) dämpfen */
+function toonOf(m){if(!m||!m.isMeshStandardMaterial)return m;let t=TOONC.get(m);if(!t){const hc=m.color.clone(),hs={};hc.getHSL(hs);if(hs.s>.7&&hs.l>.28&&!m.map&&!m.vertexColors){hc.setHSL(hs.h,hs.s*.78,hs.l*.66)}   /* grelle Vollfarben (z. B. orange Haare) dämpfen */
     t=new T.MeshToonMaterial({color:hc,vertexColors:m.vertexColors,map:m.map,gradientMap:TOONG,emissive:m.emissive,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity});TOONC.set(m,t)}return t}
 const OUTM=(()=>{const m=new T.MeshBasicMaterial({color:0x1c1622,side:T.BackSide});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n  transformed += normal * 0.016;')};return m})();
 const AF=createAniFig({T,G:TOONG,TOUCH});
@@ -1865,7 +1865,7 @@ function updateFelli(dt){fel.t+=dt;const tx=pl.x-Math.sin(pl.face)*2.2+Math.cos(
   if(d>.4){const sp=Math.min(d*3,9);fel.x+=(tx-fel.x)/d*sp*dt;fel.z+=(tz-fel.z)/d*sp*dt}if(d>14){fel.x=tx;fel.z=tz}{const R=mwRoom();if(R){const lx=R.w/2-.8,lz=R.d/2-.8;fel.x=Math.max(R.x-lx,Math.min(R.x+lx,fel.x));fel.z=Math.max(R.z-lz,Math.min(R.z+lz,fel.z))}}
   const hop=d>.6?Math.abs(Math.sin(fel.t*9))*.35:Math.sin(fel.t*2)*.03;felli.root.position.set(fel.x,hgt(fel.x,fel.z)+hop,fel.z);felli.root.rotation.y=Math.atan2(pl.x-fel.x,pl.z-fel.z);felli.body.scale.set(1+hop*.2,1-hop*.15,1+hop*.2)}
 
-function update(dt){KK.update(dt,camera.position);NAT.update(dt,camera.position);if(PHY)PHY.step(dt,pl);if(X.sea){SBX().update(dt);dlgTick(dt);return}LF().update(dt);owEdge(dt);if(curCh===1&&!WLD&&!X.owSign1&&mode==='play'){X.owSign1=1;owSign(1,3.2,13)}if(WLD&&WLD.tick&&mode==='play')WLD.tick(dt);
+function update(dt){KK.update(dt,camera.position);NAT.update(dt,camera.position);if(mode==='play'&&!inH&&!X.dun&&!naut.on){const tp={x:pl.x,y:pl.y+1.2,z:pl.z};NAT.occlude(dt,camera.position,tp);const kt=KITS[curCh];if(kt)kt.occlude(dt,camera.position,tp)}if(PHY)PHY.step(dt,pl);if(X.sea){SBX().update(dt);dlgTick(dt);return}LF().update(dt);owEdge(dt);if(curCh===1&&!WLD&&!X.owSign1&&mode==='play'){X.owSign1=1;owSign(1,3.2,13)}if(WLD&&WLD.tick&&mode==='play')WLD.tick(dt);
   updNaut(dt);if(mode==='play'&&!dlg.on){NZ().update(dt,time);EPX().update(dt,time)}const frozen=dlg.on;S.t=(S.t||0)+dt;
   updatePlayer(dt);updHouses(dt);zonesUpd(dt);worldRuleUpd(dt);
   if(MP.on){
