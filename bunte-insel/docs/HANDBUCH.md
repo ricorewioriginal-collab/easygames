@@ -172,6 +172,20 @@ Alle massiven Gebäude der Welten haben eine echte Haustür und eine goldene Tü
 - Die Uralte Höhle auf der Rätsel-Insel hat einen Abstieg ins Mini-Spiel.
 - Am Ausgang „Hinausgehen“. Neu betretene Häuser geben ⭐; Sticker für 5, 20 und 40 Gebäude und für 10 Truhen.
 
+### Schlösser, Türme und Schiffe
+
+- Alle Schlösser haben viele Zimmer: Thronsaal, Bibliothek, Musiksaal, Schlossküche, Festsaal, Rüstkammer, Gemächer, Sternwarte, Schatzkammer, Spielzimmer und Wintergarten. Türen verbinden die Zimmer, über die 🪜 Treppe geht es in die nächste Etage.
+- Große Portale findest du am Schloss Sternenglanz (hinten im Thronsaal), an der Kristall-Burg, am Eispalast Frostgipfel, am Königsfels, in der Burg Felsenstein, am Prüfungsturm, auf der Himmelsfestung, an der Drachenburg und am Lichttor in Lunaris.
+- Auch Leuchtturm, Stadt-Uhrturm, Schleier-Turm, Salzige Möwe, Sternenschiff und das Baumhaus im Nimmerland sind offen. In Büro, Bank, Hotel und Kaufhaus der Stadt fährt hinten rechts der 🛗 Aufzug.
+
+### Mitmach-Stationen und Funkelsterne
+
+- Leuchtende Kreise am Boden sind Mitmach-Stationen: Klavier, Zauberkristall, Knöpfe, Laternen, Kochen, Suppe, Tränke mischen, Schmieden, Kanone, Klötze stapeln, Malen, Weben und Rechnen. Jede Station hat drei Stufen (+1, +2 und +3 ⭐).
+- ✨ Funkelsterne sind in jedem Gebäude versteckt: drei in Häusern, fünf in Schlössern, verteilt auf alle Etagen.
+- 🏅 Alle Funkelsterne, die Truhe und eine Station: Das Gebäude ist gemeistert (+4 ⭐, Schloss +8 ⭐). Sticker für 10 Stationen und 10 gemeisterte Gebäude.
+- Setz dich auf Sofas und Throne, leg dich ins Bett, spül das Klo, füttere die Kuh: Fast jedes Möbelstück macht etwas.
+- Auch die offenen Häuser der Hauptinsel und der Stadt, Krankenhaus, Polizei, Feuerwehr, Schule, Kino, Läden und Bahnhöfe sind voll eingerichtet.
+
 ---
 
 ## 🐾 Haustiere und Begleiter
@@ -257,7 +271,7 @@ Brücken führen von der Hauptinsel zu den Welten. Im Story-Modus öffnen sie si
 
 **🏝️ Inseln:** 🏙️ Stadt · 🎡 Freizeitpark · 🎬 Dampfer-Hafen · 🐉 Drachenhöhen · 🌀 Prisma-Archipel · 🔱 Atlantis (Treppe an der Küste) · 🌙 Zotik – Lunaris, Dorf am Mondblick (Insel im Süden) · 📻 Funkwelle – 13 Radiosender (Insel im Südosten) · 🏰 Märchenland (Insel im Nordwesten) · 🗿 Rätsel-Insel der Uralten (Insel im Süden) · 🌲 Wald-Insel (Kampf, hinter der Rätsel-Insel) · 🧽 Schwammi-Bucht (Insel im hohen Norden) · 🗝️ Schlüsselreich (Insel im Westen) · ⚽ Fußball-Arena (Insel im Südwesten) · 🍄 Hüpfland (Insel im Westen) · 🌀 Taschi-Land mit Portal (Insel im Osten) · 🌠 Wunsch-Insel (hinter dem Schlüsselreich) · 🏗️ Bauland · 🐶 Fellretter-Bucht · 🌈 Regenbogenwelt
 
-**🏠 Hauptinsel:** 🏠 Meine Wohnung · 🌻 Mein Garten · 🧸 Spielzeugladen · 🎯 Schießbude · 🥕 Hofladen · 🌾 Felder & Maschinen · 🛒 Einkaufsstraße · 🥊 Kampfarena · 🌀 Alter Wald & Waldtor (zur Wald-Insel) · 🏁 Himmels-Parcours · 🏛️ Inselmuseum (Igel-Forscherin Ida) · 🏞️ Wasserfall-Hügel · 🛠️ Bastelbank (Biber Benno) · 🫧 Farb-Waschanlage (Auto neu lackieren) · 🎮 easygames-Treff (Gäste aus anderen Spielen) · 💡 Leuchtturm (Hauptinsel) · 🏖️ Badestrand & Wasserpark · ⛺ Camp · 🐮 Streichelzoo · 🏊 Freibad · 🚂 Bahnhof · 🏥 Krankenhaus · 🛝 Spielplatz · 🎬 Kino & Autokino
+**🏠 Hauptinsel:** 🏠 Meine Wohnung · 🌻 Mein Garten · 🧸 Spielzeugladen · 🎯 Schießbude · 🥕 Hofladen · 🌾 Felder & Maschinen · 🛒 Einkaufsstraße · 🥊 Kampfarena · 🌀 Alter Wald & Waldtor (zur Wald-Insel) · 🏁 Himmels-Parcours · 🏛️ Inselmuseum (Igel-Forscherin Ida) · 🛠️ Bastelbank (Biber Benno) · 🫧 Farb-Waschanlage (Auto neu lackieren) · 🎮 easygames-Treff (Gäste aus anderen Spielen) · 💡 Leuchtturm (Hauptinsel) · 🏖️ Badestrand & Wasserpark · ⛺ Camp · 🐮 Streichelzoo · 🏊 Freibad · 🚂 Bahnhof · 🏥 Krankenhaus · 🛝 Spielplatz · 🎬 Kino & Autokino
 
 **🕹️ Spiele:** 🏳️‍🌈 Portal zu Pride City (Regenbogenwelt) · 🪽 Portal zu AERU (Drachenwelt) · 🎙️ Portal zu AnMaCha – Der Podcast (Radiowelt) · 🛒 Portal zu Marktrausch (Stadt) · 🗺️ Schatzmeister Piet – Schatzsuche · ⛳ Minigolf (Fußball-Insel) · 🦕 Dino-Ausgrabung (Rätsel-Insel) · 🍭 Zuckerland (Regenbogeninsel) · 🔭 Sternwarte (Hauptinsel) · 🏆 Fußball-Turnier (Pokal) · 🕹️ Greifer-Automat (Spielzeug-Land) · 💠 Tor zum Zotik-Spiel (Schwesterspiel) · 🚁 Heli-Rettung (Spielautomat) · 🚕 Taxi-Rush (Spielautomat) · 🥫 Dosen-Knall (Spielautomat) · 💃 Pride-Disco (Spielautomat) · 🏗️ Hafen-Kran (Spielautomat) · 🐶 Fellretter-Sprint (Spielautomat) · 🏗️ Pixel-Plan (Spielautomat) · 💧 Strömungs-Rätsel (Spielautomat) · ⚔️ Elementar-Kampf (Spielautomat) · 📻 Frequenz-Dreher (Spielautomat) · 🦋 Schmetterlinge fangen (Spielautomat) · 🚦 Ampel-Held (Spielautomat) · 🎠 Karussell-Ringe (Spielautomat) · 🌈 Farben-Suche (Spielautomat) · 🎣 Fische fangen (Spielautomat) · 🥚 Drachen-Eier (Spielautomat) · 🐶 Welpen-Suche (Spielautomat) · ⚽ Elfmeter (Spielautomat) · 🔷 Formen-Suche (Spielautomat) · 🎵 Noten-Fang (Spielautomat) · ⭐ Sternschnuppen (Spielautomat) · 🗝️ Schatten-Jagd (Spielautomat) · 🚀 Weltenreise (Spielautomat) · 🔥 Zauber-Suche (Spielautomat) · 🦖 Hüpf-Abenteuer (Spielautomat) · 🫧 Blasen-Pop (Spielautomat)
 

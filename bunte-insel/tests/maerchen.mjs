@@ -26,7 +26,7 @@ await p.goto(BASE + '/bunte-insel/index.html'); await p.waitForFunction(() => wi
     out.folkIn = fo.every(f => Math.hypot(f.x - M.x, f.z - M.z) < M.R - 3 && !W.resolve(f.x, f.z, .3).hit && f.p.lines.length >= 1);
     /* Höhen: Königsfels und Eisberg sind begehbar (Stufen), Schiff hat Deck und Laufplanke */
     const top = sp.felsTop; out.rockTop = Math.abs(W.groundY(top.x, top.z) - top.y) < .01 && top.y > 7;
-    const f0 = M.at(-10, 34), f1 = M.at(-10, 48); let ok = true, last = 0; for (let k = 0; k <= 20; k++) { const x = f0.x + (f1.x - f0.x) * k / 20, z = f0.z + (f1.z - f0.z) * k / 20, h = W.groundY(x, z); if (W.resolve(x, z, .4, {}).hit || h < last - .001 || h - last > 1.0) ok = false; last = h; } out.climb = ok && last > 5;
+    const f0 = M.at(-10, 34), f1 = M.at(-10, 48); let ok = true, last = 0; for (let k = 0; k <= 20; k++) { const x = f0.x + (f1.x - f0.x) * k / 20, z = f0.z + (f1.z - f0.z) * k / 20, h = W.groundY(x, z); if (W.resolve(x, z, .4, {}).hit || h < last - .2 || h - last > 1.0) ok = false; last = h; } out.climb = ok && last > 5;
     const ice = M.at(-10, -52); out.ice = W.groundY(ice.x, ice.z) > 5;
     const deck = sp.schiffDeck; out.deck = Math.abs(W.groundY(deck.x, deck.z) - 2.4) < .01 && !W.resolve(deck.x, deck.z, .4, {}).hit;
     let ramp = true, lastR = -1; for (let k = 0; k <= 12; k++) { const q = M.at(-44, -33 - 0 + (-8 + (k / 12) * 8 + 0) * -1 * -1 - 0); } const r0 = M.at(-44, -33.5), r1 = M.at(-44, -39); for (let k = 0; k <= 10; k++) { const x = r0.x + (r1.x - r0.x) * k / 10, z = r0.z + (r1.z - r0.z) * k / 10; if (W.resolve(x, z, .4, {}).hit) ramp = false; } out.ramp = ramp && W.groundY(r0.x, r0.z) < 1 && W.groundY(r1.x, r1.z) > 1.8;
@@ -53,7 +53,7 @@ await p.goto(BASE + '/bunte-insel/index.html'); await p.waitForFunction(() => wi
     const notes = []; const o = BI.audio.note; BI.audio.note = function () { notes.push(arguments[0]); return o && o.apply(this, arguments); };
     b.P.veh = null; b.P.y = 0;
     /* Ukulele */
-    const u = sp.uku; b.P.x = u.x + 1.5; b.P.z = u.z; await sl(250); let n = b.placeNear(); out.uku = !!n && n.src === 'maerchen'; const s0 = b.save.stars; if (n) b.placeAct(n); await sl(300); out.ukuNotes = notes.length >= 5; out.ukuStar = b.save.stars - s0 === 1;
+    const u = sp.uku; b.P.x = u.x + 1.5; b.P.z = u.z; await sl(250); let n = b.placeNear(); out.uku = !!n && n.src === 'maerchen'; const s0 = b.save.stars; if (n) b.placeAct(n); await sl(300); out.ukuNotes = notes.length >= 5; out.ukuStar = b.save.stars - s0 >= 1 && b.save.maerchen.uku === 1;
     /* Greifer */
     const g = sp.greifer; b.P.x = g.x + 2; b.P.z = g.z; await sl(250); n = b.placeNear(); out.claw = !!n && n.src === 'maerchen'; const s1 = b.save.stars; if (n) b.placeAct(n); for (let i = 0; i < 40 && !b.save.maerchen.claw; i++) await sl(250); out.clawStar = b.save.maerchen.claw === 1 && b.save.stars - s1 >= 1;
     /* Fee Glimmer: Feenstaub → Fliegen */

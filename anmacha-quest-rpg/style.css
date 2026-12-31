@@ -179,3 +179,5 @@ html.mk:not(.hoch) #kompass{right:calc(160px + var(--sr))!important;top:calc(14p
 .touch.hoch .rtm{width:92vw;max-width:92vw}
 /* Tauchfahrt */
 .tauch #vig{background:radial-gradient(ellipse at center,rgba(20,120,160,.10) 40%,rgba(2,24,50,.62)),linear-gradient(rgba(90,210,230,.16),rgba(4,40,80,.22))}.tb.tool small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font-size:12px;white-space:nowrap;text-shadow:0 1px 3px #000}
+/* Zielanzeige: Hauptziel, Schritt, Zwischenmission */
+#ziel b{display:block;font-weight:inherit}#ziel span{display:block;margin-top:.25em;font-size:.92em;color:#ffe9b0}#ziel small{display:block;margin-top:.35em;font-size:.86em;color:#bfe9ff;animation:zneb .5s}#ziel small::before{content:'◆ ';color:var(--koralle)}#ziel.neu{animation:zneu 1.6s}@keyframes zneb{from{opacity:0}}@keyframes zneu{0%{transform:translateX(-14px);opacity:0}25%{transform:none;opacity:1;background:rgba(255,210,122,.45)}}@media (max-height:460px){#ziel{font-size:.74em;max-width:min(38vw,440px)}}

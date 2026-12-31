@@ -189,6 +189,13 @@
    ]
   },
   {
+   "t": "Zielanzeige oben links",
+   "p": [
+    "Oben steht dein Hauptziel. Darunter siehst du den nächsten Schritt, zum Beispiel ob noch ein Schlüssel fehlt oder wie viele Gegner im Raum übrig sind.",
+    "Die Zeile mit der Raute zeigt abwechselnd Zwischenmissionen: laufende und neue Aufträge, Prüfkammern, offene Truhen, Schreine und Schätze in der Nähe. Kommst du bei einem Auftrag voran, erscheint sein Stand sofort."
+   ]
+  },
+  {
    "t": "Prüfkammern",
    "p": [
     "In jeder der neun alten Höhlen gibt es eine Prüfkammer mit einem Extra-Rätsel, von der Gezeitengrotte (leicht) bis zum Turm der Stille (schwer). Der Höhlenplan im Menü und die Übersicht Journal › 100 % zeigen, welche noch offen sind. Wer alle neun löst, bekommt 15 000 Gold und drei Sphärenfrüchte.",
