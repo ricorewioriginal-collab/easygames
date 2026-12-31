@@ -111,7 +111,7 @@ function chance(G, a, t, base, extra = 0) { const A = G.res[a], T = G.res[t]; re
 export function doAction(G, a, act, t, bonus = 0) {
   const A = G.res[a], T = t >= 0 ? G.res[t] : null, rnd = () => G.rnd() - (act === 'rumor' ? -bonus : bonus); const ev = { t: 'act', week: G.week, day: G.day, a, act, tgt: t, ok: true, hl: false };
   switch (act) {
-    case 'talk': { const ok = rnd() < chance(G, a, t, 0.7, has(A, 'herzlich') || has(A, 'lustig') ? 0.08 : 0); ev.ok = ok; if (ok) { addSym(G, t, a, 6 + Math.floor(rnd() * 4) + (has(A, 'herzlich') ? 2 : 0)); addSym(G, a, t, 3); addMood(G, a, 2); addMood(G, t, 2); } else addSym(G, t, a, -4); break; }
+    case 'talk': { const ok = rnd() < chance(G, a, t, 0.7, has(A, 'herzlich') || has(A, 'lustig') ? 0.08 : 0); ev.ok = ok; if (ok) { addSym(G, t, a, 6 + Math.floor(G.rnd() * 4) + (has(A, 'herzlich') ? 2 : 0)); addSym(G, a, t, 3); addMood(G, a, 2); addMood(G, t, 2); } else addSym(G, t, a, -4); break; }
     case 'cook': { const ok = rnd() < chance(G, a, t, 0.72, has(A, 'chaot') ? -0.15 : 0.05); ev.ok = ok; if (ok) { addSym(G, a, t, 5); addSym(G, t, a, 5); addMood(G, a, 6); addMood(G, t, 6); addPop(G, a, 1.5); } else { addMood(G, a, -5); addMood(G, t, -5); addSym(G, t, a, -2); } break; }
     case 'alliance': {
       const need = T.sym[a] >= 8 && !isAlly(G, a, t), ok = need && rnd() < chance(G, a, t, 0.55, has(A, 'ehrlich') ? 0.1 : 0) + 0.1; ev.ok = ok;
@@ -121,7 +121,7 @@ export function doAction(G, a, act, t, bonus = 0) {
     case 'tease': { const ok = rnd() < chance(G, a, t, 0.65, has(A, 'lustig') || has(A, 'chaot') ? 0.1 : -0.05) ; ev.ok = ok; if (ok) { addSym(G, t, a, -10); addSym(G, a, t, -3); addMood(G, t, -6); addPop(G, a, has(A, 'lustig') || has(A, 'chaot') ? 1 : -2); ev.hl = true; } else { addSym(G, t, a, -4); addPop(G, a, -4); } break; }
     case 'secret': { const ok = T.sym[a] >= 5 && rnd() < chance(G, a, t, 0.75, has(A, 'ehrlich') ? 0.08 : 0); ev.ok = ok; if (ok) { addSym(G, t, a, 12); addSym(G, a, t, 12); if ((has(T, 'intrigant') || has(T, 'chaot')) && rnd() < 0.4) G.secrets.push({ from: a, by: t }); ev.hl = true; } else addSym(G, t, a, -2); break; }
     case 'rumor': { const fail = 0.32 + (has(A, 'ehrlich') ? 0.18 : 0) - (has(A, 'intrigant') ? 0.14 : 0), ok = rnd() >= fail; ev.ok = ok; ev.hl = true;
-      if (ok) { addPop(G, t, -(5 + Math.floor(rnd() * 3))); const w = alive(G).filter(r => r.i !== a && r.i !== t); for (let k = 0; k < 3 && w.length; k++) { const o = w.splice(Math.floor(rnd() * w.length), 1)[0]; addSym(G, o.i, t, -5); } addSym(G, t, a, -3); }
+      if (ok) { addPop(G, t, -(5 + Math.floor(G.rnd() * 3))); const w = alive(G).filter(r => r.i !== a && r.i !== t); for (let k = 0; k < 3 && w.length; k++) { const o = w.splice(Math.floor(G.rnd() * w.length), 1)[0]; addSym(G, o.i, t, -5); } addSym(G, t, a, -3); }
       else { for (const o of alive(G)) if (o.i !== a) addSym(G, o.i, a, -8); addPop(G, a, -6); addSym(G, t, a, -12); }
       break; }
     case 'show': { const ok = rnd() < clamp(0.74 + (has(A, 'lustig') || has(A, 'eitel') ? 0.1 : 0) - (has(A, 'ruhig') ? 0.1 : 0) + (A.mood - 50) * 0.002, 0.2, 0.92); ev.ok = ok; if (ok) addPop(G, a, 4 + (has(A, 'lustig') || has(A, 'eitel') ? 1 : 0)); else addPop(G, a, -3); ev.hl = true; break; }

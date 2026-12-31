@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "64a9bc437f76",
- "generated": "2026-12-31T17:41:53+00:00",
- "commit": "4fe7d6dea96bcf7f31118804c8d63aae5e3e26ef",
- "pinned": true,
+ "version": "6b472e38a1ab",
+ "generated": "2026-12-31T17:44:07+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -56,6 +56,426 @@
    "p": "FunkhausReality/assets/furn/sofa_02.glb",
    "s": 137036,
    "h": "80c2c744678f10bab943a8b6c4dab7a315b525c25cb9e0f517f1f8d5707554dd"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa-arm-lampe.webp",
+   "s": 36842,
+   "h": "10ad19f82ccb61e011456625de2f6b607423f31e31282c731048bb245954a88a"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa-arm-tag.webp",
+   "s": 21216,
+   "h": "2dfde66d77b68bd0284d8b3405e21d403a054ef898f3eb25cf3c009a3d5322e1"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa-bild.webp",
+   "s": 9878,
+   "h": "dfdfa3224c28c9f31643eb935d87054078a904c36fc331239c587957e6be86fd"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa-garten-lampe.webp",
+   "s": 20942,
+   "h": "8d2c334cebb6b6744605bd946dab9e96d0821900ce6180d6ac9562dfae950cf2"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa-garten-tag.webp",
+   "s": 25560,
+   "h": "6ceab9910be3e60ff0604135b838295a7efcc1469199c276c2ef96fd63e4b555"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa-proben.json",
+   "s": 110617,
+   "h": "6950bf7214223bdb1ab8385904f4c5a8e4741378a1921acbb18312ef7b599144"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa-reich-lampe.webp",
+   "s": 66416,
+   "h": "b6199cb7548e9c05f33d7620f24596d7ce7fc6e20244b9122e04f59954e96dde"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa-reich-tag.webp",
+   "s": 27150,
+   "h": "f5d2860b3e037d2225d337337cf0442c1a412da22f3d90076e44f23c3042ef7d"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/casa.glb",
+   "s": 6726524,
+   "h": "3400e3b7e198bd5c3b85a7c793f42e30d4dc5ebeab76f1689bad5e74ce01542d"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/fern-fern-lampe.webp",
+   "s": 58926,
+   "h": "b357a0b9f3c1c24c798c5cfc69f74d4c6dd2aa3d5690158971fe73adc2ee4547"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/fern-proben.json",
+   "s": 19685,
+   "h": "25b2de0d32a44394d4de96f201409dc23618511b4b11c6ffa7de46ae9e45c678"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/fern.glb",
+   "s": 1592268,
+   "h": "644804f2e2aa03287000e1ecdded68eb5544c1ad54d2eb0f6d1a5a6bb928cda4"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel-arm-lampe.webp",
+   "s": 38386,
+   "h": "9aa5355eb5ca24df513a7df25d3a34f61350dd31bffd505530142157ce8f7b3b"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel-arm-tag.webp",
+   "s": 22136,
+   "h": "1ff8f020f9d813173597b776c0a7a07c620dcfa3205f0c9dec79d7ecb97874df"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel-bild.webp",
+   "s": 7288,
+   "h": "3b117785cfc24a92b3cf9be1221449943847f58d09d6580fda5399a69167991a"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel-garten-lampe.webp",
+   "s": 20578,
+   "h": "f855070efdcd7347dd40c882cb40e277f0596d38cc631678fd7b2cfb9ac1e270"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel-garten-tag.webp",
+   "s": 25026,
+   "h": "04063e620ed61f5932323ec4804abd95eef68a6738b30414c4ec1bb4cec1925a"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel-proben.json",
+   "s": 110316,
+   "h": "0a1d2690beb3b6b7fdb9333c2a2517ad07363ba040aa314459647caafbbd2acc"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel-reich-lampe.webp",
+   "s": 65790,
+   "h": "c23aabfb3e183b7f4954c6a654e38a3e179d3caef6032434453362ecf237ecde"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel-reich-tag.webp",
+   "s": 25478,
+   "h": "d37aff5b70cc214919f7a0b09e6d38b683a43a8067a4b0a955df95c84f40aa43"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/hotel.glb",
+   "s": 6418792,
+   "h": "22b2aee00e22312f1272b5d6688afde83cac7544d6b17594d3bfe22c0818c214"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft-arm-lampe.webp",
+   "s": 86266,
+   "h": "3e924161e8919d5db316366a19a89c8403dd28b1156abbb1038e6b2f4329a5f8"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft-arm-tag.webp",
+   "s": 39434,
+   "h": "ba7bcdbc2eee8cdf6c21e6774d2767b0d8f07b66e6e682c6394944dcd63506fe"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft-bild.webp",
+   "s": 9112,
+   "h": "e25562e3463ab50f5422157d2fdbdd0f6e2931d103c8684e1b73833debe7432d"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft-garten-lampe.webp",
+   "s": 38292,
+   "h": "c9b1f8f74b3cda2e8856d56975584757e323f6349141af217cd53d1ef5d88579"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft-garten-tag.webp",
+   "s": 45658,
+   "h": "9b6d13945d193e55c2c4f54598c3af8bbf6bf75ef78b9e222966621c78f402ef"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft-proben.json",
+   "s": 111014,
+   "h": "47be71f150d3cb590f9b0bb409a3d453ddfe507850ef454231e4e552a9ddc264"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft-reich-lampe.webp",
+   "s": 112728,
+   "h": "2494d7c785b92cc15b9fb93cc27acb526db35cef6833b5f9631d88901bf3da90"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft-reich-tag.webp",
+   "s": 48924,
+   "h": "cbf8152e9b58e03453be68773f6bcd27b3918c53680bd3556eaaf44466a81306"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/loft.glb",
+   "s": 6544840,
+   "h": "bb130a8757575a471ac0be03aa6769f21591e27ff532006a44fcfc99fe189cb0"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet-arm-lampe.webp",
+   "s": 97208,
+   "h": "2d59205b233a921ed7e1f405d08433a55b069e11d34416d6b8ef22f644526d6f"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet-arm-tag.webp",
+   "s": 42644,
+   "h": "cd2556a2f67a8a56a67b0cf5693b5c52f9b1acdc7a6ad86cf65f62360e910a0e"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet-bild.webp",
+   "s": 6998,
+   "h": "c0b73013084718f69caa5b58285a209a0df48ca153776604c55830fc117d8f1a"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet-garten-lampe.webp",
+   "s": 38202,
+   "h": "a60e5e321f03d5d64febe0c80d60ced8727d65a97633839dbc04ac3fe66ff3b0"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet-garten-tag.webp",
+   "s": 45756,
+   "h": "7815462851fbab73346e033747c4e7c7e8e62b712a0047195b17e3a38ae5827f"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet-proben.json",
+   "s": 111456,
+   "h": "594c4385641bed6bd380b7c05d24756fa6d4b1742feba3b10b3d3fbcf2dc8730"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet-reich-lampe.webp",
+   "s": 169176,
+   "h": "00625cf437a4ad0b6dcbf18b40ff2fc65debc4079768d1ad7032dc1d45757b02"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet-reich-tag.webp",
+   "s": 62774,
+   "h": "2b0a40331a8f61ae7b4cb7126431d12dda1ad369bfe5957ebf2c8f2fe704d10f"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/planet.glb",
+   "s": 5351576,
+   "h": "0e0dfa95aefdf47568be438f33687971978935b7080c57af62367080a9de7b25"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss-arm-lampe.webp",
+   "s": 81472,
+   "h": "c6d0b1326b2b8a1b813072ba87eb655baabe160f0a4ebb5f3e78b1e2243cbaf3"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss-arm-tag.webp",
+   "s": 77100,
+   "h": "069c91e6bfb61e68ff69b61ada062853d050dae5b74d7aa11d0bb76043d2a203"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss-bild.webp",
+   "s": 8178,
+   "h": "7e4de94443b98c652dcf9abbbae17e8a4324b9e93f48cfe0a156f616183e41ae"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss-garten-lampe.webp",
+   "s": 36794,
+   "h": "007c2d010f54f106b228b1200b61901b4bcd881bfabcd93096761b019a98daff"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss-garten-tag.webp",
+   "s": 45652,
+   "h": "a22fcf813ceb7a4073e10cd8b5ab11b5ecfe1bc02fb1f7438ccb9b016cb58f38"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss-proben.json",
+   "s": 111695,
+   "h": "d24e076aa45f44d24e4bba63e16beb1ea9955eca3511439d8529ae70b2cc19b4"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss-reich-lampe.webp",
+   "s": 129588,
+   "h": "089c07f7e2f6d2a9cf7d34a729e45d6b4cb38ebfd7816392d9c8dcf80de40a5f"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss-reich-tag.webp",
+   "s": 55028,
+   "h": "124e984be82fa77f7ace0f7b697116e76c283acd21f4ec8edd80653f1b99f8fa"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/schloss.glb",
+   "s": 6061640,
+   "h": "39838413bc9bf9bb027ccc5669f464fa7afdeb6271a86d672c411167c49cbec5"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa-arm-lampe.webp",
+   "s": 188158,
+   "h": "01be6398596eb19420174db4de9a4accb0954f90bb9792ce4bb823afdf02b0c3"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa-arm-tag.webp",
+   "s": 101610,
+   "h": "468aeefa23e06e8b7ba61fd9a006eb9e8f28537d6d7b550c3e0f4870dd6a4aaf"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa-bild.webp",
+   "s": 8222,
+   "h": "72aa367ef427650c313e78cdba43f238c1316907dd85669d15d8d5960447bced"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa-garten-lampe.webp",
+   "s": 38512,
+   "h": "084962edb3ae000a1cd049eee6506d3f8005b71bc73f064334992a36a4dbefe4"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa-garten-tag.webp",
+   "s": 45426,
+   "h": "33c5b68582490aed1e01e3d1822c72045b7a1db8d29d8ddeb6142765749aa89f"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa-proben.json",
+   "s": 110999,
+   "h": "e2da249775ceb0f957bbc48eeaf61728410566b9b60900090a256c80c57d31ba"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa-reich-lampe.webp",
+   "s": 158206,
+   "h": "9b29bd989efc4d0e82c8e693ef0e8fb1bbc3fc1795b7e15556daf8fb258f5a3e"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa-reich-tag.webp",
+   "s": 55748,
+   "h": "c68dbfb5e8f7d5ec36f7c784539c889778579dba96b2ebae0054c29fd9190c3e"
+  },
+  {
+   "p": "FunkhausReality/assets/haus/villa.glb",
+   "s": 5937820,
+   "h": "8eb70bda2d3ba8b94fbd0a1d5ae3efb7a5eed5c86b6438edb6d265c908c04a19"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-0c857f.webp",
+   "s": 28900,
+   "h": "33bead679cfdaacf4cdafd5ee9ba943b6590377089be44bf5af8f48d9674a6c7"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-18892c.webp",
+   "s": 49614,
+   "h": "3643a7551bcd060d893649ce49029e52796744445a9da347fd15493326d7128d"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-1cab39.webp",
+   "s": 41722,
+   "h": "683107caa199aca7dffffcf0840a147a9cd161ad12c39ab5f98b6ee9bc910445"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-3591c9.webp",
+   "s": 38226,
+   "h": "8a5f93066c14b5c5ea6817b3142775c6b91f8e5fbb7754629666e34ef41afe60"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-419820.webp",
+   "s": 24510,
+   "h": "aa58b655d5cbe9517996200d14a0110c032b8b9ed338b69f9c69404ec47dda6a"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-b81543.webp",
+   "s": 26958,
+   "h": "ddc6d397489c914b360169f941185b4248e7010fc8a0029909b1c848e5eafa0a"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-ce6cf6.webp",
+   "s": 19064,
+   "h": "ed8af0c98245eb7dca476c09a4b0a7e846060780d935e9f12663826a7c2abf12"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-f7e96e.webp",
+   "s": 26134,
+   "h": "928a0d4e5d99d05200413a5cc8f28a45af452b3a5c9e25cb043561aea6e2bf52"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/haut-fcad31.webp",
+   "s": 29046,
+   "h": "8e652cef149e14bb2973a87daf1f0e3fdaba3dd576fb0800020dcab879a1dc14"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r00_b.glb",
+   "s": 166544,
+   "h": "beabb1064b100f78f92cefd3264a3b0ce24a5451c4a41f19577d1348ef2f1a85"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r02_b.glb",
+   "s": 165412,
+   "h": "cda8461795d761a829c08db197e48bf4a94bb28aaf9e2d5e87c3873b7b46ce2f"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r03_b.glb",
+   "s": 139728,
+   "h": "02a654b2ff31f5cc54e0dad096aafb8036b14b059952c4bc61d99790fff03e37"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r04_b.glb",
+   "s": 162968,
+   "h": "eae9f4f670c6807a376063e8b5a78979f16e99c09e5c7123c9f3a339cb488202"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r05_b.glb",
+   "s": 174276,
+   "h": "22cc080cb2dc75a7fc89481a11ddbceb0aac1e1b3efbd4d6242cb38b5f2ec93b"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r06_b.glb",
+   "s": 167244,
+   "h": "35d776add174908fdfbd9da25724d0e09a5d606ce4ba4180b77a81871d9f8f7b"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r07_b.glb",
+   "s": 138652,
+   "h": "4efb79a0a51d2bff6e9c72065e1441ee0a00703fb224a1f40cefbd0e7e91e71d"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r08_b.glb",
+   "s": 163868,
+   "h": "5b4bfb2e0d4e8d5336676daa83bf2b25863976b2bb4b5ce49868a1f816a6d754"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r09_b.glb",
+   "s": 169224,
+   "h": "f3b90b54af629e2f136cb658db62a00842ecbcad20981695589cf02016b0a734"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r12_b.glb",
+   "s": 140572,
+   "h": "697fa64a26ff72b930655803180bdbba4237b8ab079e602dfe55f4a4182a3b91"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r14_b.glb",
+   "s": 161108,
+   "h": "997188407d68860b7774efd32e2acf43c051fb8a331958c946e3f3097451d15c"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r16_b.glb",
+   "s": 167668,
+   "h": "a0a4f71506b8524b085173b7ab73393a5c29eb54e321ebcc9d34ee0ba410f998"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r19_b.glb",
+   "s": 160916,
+   "h": "9c64ea71019f853adebd361daf6e17252fdda6149a655c361cbdc4407f7e2468"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r21_b.glb",
+   "s": 172712,
+   "h": "1aa5c5fbfb758aca941d657b586773a32a98316f5385ee00366057d476d6d9d8"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r23_b.glb",
+   "s": 140264,
+   "h": "86e9d6fcf7aa79ff727aa0560162c9908b81cf73e1110e26d3289ad8f45a92ab"
+  },
+  {
+   "p": "FunkhausReality/assets/kleid/r28_b.glb",
+   "s": 138720,
+   "h": "565c4fe5b9534e43e1bc7ca37b8c6795fde5fcd004e97aee2c9b92559334812b"
+  },
+  {
+   "p": "FunkhausReality/assets/people/anim2_f.glb",
+   "s": 1066828,
+   "h": "7e76141d743ead52f2f8e98c3bd59477f5c0654dba51c4ff4d1c3aeca48781fd"
+  },
+  {
+   "p": "FunkhausReality/assets/people/anim2_m.glb",
+   "s": 1066900,
+   "h": "3cd917b0f1aeda037daf6dad61a5a0183656a21970acc982b5c3dde2d864cec5"
   },
   {
    "p": "FunkhausReality/assets/people/anim_f.glb",
@@ -238,6 +658,21 @@
    "h": "fec7485b43c7657356768ba77df292343d34d3796472e1dc312afab93f0c6779"
   },
   {
+   "p": "FunkhausReality/assets/tex/bark_col.jpg",
+   "s": 103665,
+   "h": "9a427b0dc70f86d12876a7dcb5a41062052433457368f01f4e55b1318c893a82"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/bark_nor.jpg",
+   "s": 11362,
+   "h": "6775c2dcfcb74bf562e157350360309bc678b8221df83ca25f9c876b8876203b"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/concrete_col.jpg",
+   "s": 61608,
+   "h": "835f6975b4256a7a784ca253df6708ef1fab2d178116ab7f8183eecd336d2f62"
+  },
+  {
    "p": "FunkhausReality/assets/tex/grass_col.jpg",
    "s": 124580,
    "h": "474c917a098c1abd1b1ad200c5d89e09832d94450ce6dcf2dabf4327c4aafbeb"
@@ -249,18 +684,28 @@
   },
   {
    "p": "FunkhausReality/assets/tex/linen_col.jpg",
-   "s": 34324,
-   "h": "4eb9f43dc12ebd1201c3e370efe05cf24ebdf05a54ba6ce19d3e5215132ba961"
+   "s": 51559,
+   "h": "4cda3147ccf1a303a574b0cf9c2f0260d841c2dc806d8c974a51a46dad46a494"
   },
   {
    "p": "FunkhausReality/assets/tex/marble_col.jpg",
-   "s": 71622,
-   "h": "e0c629b30805635c5633f13684e2d0e4256919de80040d67324fe44b59c5cd73"
+   "s": 74955,
+   "h": "878809469a2def34eb423f6cd79ae519c0408f49355118240ee41e43ee7c9f64"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/metal_col.jpg",
+   "s": 60900,
+   "h": "a8410203674abeb601256c780da6e971dc448622de3e8b91dfaa7f116080b90e"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/metal_nor.jpg",
+   "s": 6906,
+   "h": "14661122307126f9b4385507f57aac646fe94876a3b153143c5077adf466eccd"
   },
   {
    "p": "FunkhausReality/assets/tex/paving_col.jpg",
-   "s": 88163,
-   "h": "f233b9b00c13fdf8973930f9e9532bf9c4d8b2f92085cea4dcfaf3fd5e4d2f3f"
+   "s": 136182,
+   "h": "4df10da2899bd40ae1b88f4ab94f7f33066fa413239ed30dcdeeda06efeab38c"
   },
   {
    "p": "FunkhausReality/assets/tex/paving_nor.jpg",
@@ -268,9 +713,39 @@
    "h": "263f99834620f2785fc3308092416398d77c63c5cd7c666b9bbcec4de4c8de93"
   },
   {
+   "p": "FunkhausReality/assets/tex/plaster_col.jpg",
+   "s": 150439,
+   "h": "7dc4388bc1541a3e1ef753c9ae0266f1ff65905ce6cd3ed78d3fee65ee6f704c"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/plaster_nor.jpg",
+   "s": 232581,
+   "h": "37a8a14b51a61329160a5a23002f6bb99934a7cca7c6306f8d6caeca858aa328"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/rock_col.jpg",
+   "s": 327374,
+   "h": "ed110e8b683ff4ed76eedb03232a116ffa8af8a4d5e1f6cba2c56187436ac965"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/rock_nor.jpg",
+   "s": 211335,
+   "h": "7ed0bb39cbcb1ab653f27f3c309c0d650672d64b27f3bddb061abc6665f3d334"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/sand_col.jpg",
+   "s": 306287,
+   "h": "f90472449efa7f55258260d95ea758917cbdf0867b1f42e061a6e1f9a7914e51"
+  },
+  {
+   "p": "FunkhausReality/assets/tex/sand_nor.jpg",
+   "s": 265922,
+   "h": "e54995078ecdd9d1e6f5df8d11bd23f5835ed640aaae73071fa2348a8f07846a"
+  },
+  {
    "p": "FunkhausReality/assets/tex/velvet_col.jpg",
-   "s": 59946,
-   "h": "9c7828ff4539d51ff7b512c4514f5384483cc3c4937c5529c136400c5db7b813"
+   "s": 67841,
+   "h": "8350b95d6bf8af0107bc9284bfaaab0ba297d3edf7f516ed30364c365004f5f6"
   },
   {
    "p": "FunkhausReality/assets/tex/velvet_nor.jpg",
@@ -284,8 +759,8 @@
   },
   {
    "p": "FunkhausReality/assets/tex/wood_col.jpg",
-   "s": 66200,
-   "h": "d530d59e89ea82031a8b712e444aac1a0fea33455d752413c8f6cf4071d55a7c"
+   "s": 80041,
+   "h": "0d61c18a116fdce6bcadfd933217d51d7e1143ab45504e8953d89636f02efb92"
   },
   {
    "p": "FunkhausReality/assets/tex/wood_nor.jpg",
@@ -294,28 +769,48 @@
   },
   {
    "p": "FunkhausReality/audio.js",
-   "s": 3600,
-   "h": "4bf587b28542656d0f2792bc441e47265c3d8b46479aac0187504492c6a177ed"
+   "s": 6386,
+   "h": "b81a9d49347251ee63e83d9d4e145d9c235ded434d2d7936dfab0d51bf8d10de"
   },
   {
    "p": "FunkhausReality/card.jpg",
-   "s": 64731,
-   "h": "0a2a59739bec39b32f6dfae333daeda13abc5bbda911ccb6a84fcb99fc8b5dd9"
+   "s": 55868,
+   "h": "658ec57cfe74aa58da4191d92d50572aa13112e79e1b257f3fad2d9c7ed45068"
   },
   {
    "p": "FunkhausReality/content.js",
-   "s": 32131,
-   "h": "50db37686055c75e60ec9a3b98b9632af123bfa48fd5a5f8a635ba5b320822f9"
+   "s": 32687,
+   "h": "e166046c5078f76644d575b98a1167addc5dce9296cea954f513ba52da5e499d"
+  },
+  {
+   "p": "FunkhausReality/drei.js",
+   "s": 1344701,
+   "h": "b4ee5709e7862617f3d1abc1c8aa21cae1c776a244a07225d9dc20d46c85a7ba"
   },
   {
    "p": "FunkhausReality/engine.js",
-   "s": 26028,
-   "h": "caa0ceba4983570285028b96cc7c3afb8309204701c9bc7c832642e6eb9326e4"
+   "s": 43813,
+   "h": "9ce7dc41d1013a245e249c72e06de5c02dfd4a89f4e636de6a2d6077d75ec644"
+  },
+  {
+   "p": "FunkhausReality/haus.js",
+   "s": 51024,
+   "h": "b2b2678ee66576f6c46b61bfbf937ac251af78c33631b44bf73af4befd535a0b"
+  },
+  {
+   "p": "FunkhausReality/icons.js",
+   "s": 28657,
+   "h": "8ca05336674cec609a50c269dd8f7b1ac13b10222a66a54b69151caa71223384"
   },
   {
    "p": "FunkhausReality/index.html",
-   "s": 13608,
-   "h": "5a94ca5e47911cd89faec6237c53ceb0262eb33acaa0ae9a58984d996bba388c"
+   "s": 14795,
+   "h": "dd5edf13734742c7e169584b1223ad0a5cc66e7ddf1ff0cee03dac05a94ccc0a"
+  },
+  {
+   "p": "FunkhausReality/inhalt2.js",
+   "s": 15864,
+   "h": "13a88c0dd8588dda836f3ab8ac8b11dc11c89d052af22bde2d5b095e5ba9fc27"
   },
   {
    "p": "FunkhausReality/logo.png",
@@ -404,8 +899,8 @@
   },
   {
    "p": "FunkhausReality/main.js",
-   "s": 31573,
-   "h": "bf22b504f212492452e193bb933fd9a6e3294ac8ff6162fb85dcfd0a03384e2a"
+   "s": 36088,
+   "h": "15a8d1810d9f1065bb31e173c90330e73947e65aada309b6fcd179a22606a177"
   },
   {
    "p": "FunkhausReality/manifest.webmanifest",
@@ -414,8 +909,8 @@
   },
   {
    "p": "FunkhausReality/menschen.js",
-   "s": 6497,
-   "h": "2b4c90d994fcf024998918d3937ce540dd4bebd212188f9826dc33e2febb383f"
+   "s": 14070,
+   "h": "7e152e34c53168608aece9b722907d4099816a4e9b3c960090063a102e0a25f0"
   },
   {
    "p": "FunkhausReality/netz.js",
@@ -424,23 +919,28 @@
   },
   {
    "p": "FunkhausReality/plan.js",
-   "s": 12850,
-   "h": "24be377e6064c8579c2b577dfcd1d82b553d047bcbb4abaab6dc0dc1ff4c3465"
+   "s": 13898,
+   "h": "20c535477ae8eef047de83620ecbe757ebbbf36ce5e043a55a9683d0fc3d4c10"
   },
   {
    "p": "FunkhausReality/spiel.js",
-   "s": 70626,
-   "h": "79f5bd5014a3051e60d5d1b0f86f4e47a3d1d56b54c1e57ff5b68bdfa4a23734"
+   "s": 78995,
+   "h": "8ff0aa440be2a6aeef5b7049e479a58ff3c80ad1ff70f30b4a52ffb194feb051"
   },
   {
    "p": "FunkhausReality/style.css",
-   "s": 20867,
-   "h": "b66ccd3fd821ad855855e6894ed478daa9b84c6ba4b7f4d36beebdb13c8da03c"
+   "s": 30130,
+   "h": "df08fcfebc00482a0056c0713b944f123cdf5c4cbc7ff2e4c4013fe8348103bc"
   },
   {
    "p": "FunkhausReality/sw.js",
    "s": 1996,
    "h": "96372871b9f377d757a11e97bb4252cdd0567aca5f46885fcd127df391c2954a"
+  },
+  {
+   "p": "FunkhausReality/themen.js",
+   "s": 13183,
+   "h": "3e7b687de16c6adae203922d492ffa70dc99bac3f9cb4c7907bfb24d5122b4db"
   },
   {
    "p": "FunkhausReality/tiktok.js",
@@ -449,13 +949,13 @@
   },
   {
    "p": "FunkhausReality/ui.js",
-   "s": 15505,
-   "h": "b30f60bbbcc61ab0f1b8a52a2dac0ca4557e74d76590b359fb97297c9dbcb599"
+   "s": 18667,
+   "h": "9bd140a18e6d70c562c3babd9e6ecba1cc73bb3b87f6fb3d1d5d9c6e754c78f8"
   },
   {
    "p": "FunkhausReality/welt.js",
-   "s": 61242,
-   "h": "17f1b0285904e1a4f3bfc2dd52b884ea86554742fb22b8a52fbff37d624d06d2"
+   "s": 69091,
+   "h": "b1228b547f38e27257be04771f961f943f872151cfef1318449584c05edb7ca0"
   },
   {
    "p": "MachMichAus/audio.js",
@@ -24124,8 +24624,8 @@
   },
   {
    "p": "games.js",
-   "s": 57329,
-   "h": "74c81616d29b2cff40d63942b81047ccadf522d451e8b599e1a82b122d89a4a5"
+   "s": 57311,
+   "h": "09496f79694b1b759104753d37948b06a5f161461dbc1d67ab6ce889e29e9512"
   },
   {
    "p": "groove-arena/assets3d/ava/f-a-brille.glb",
@@ -25114,8 +25614,8 @@
   },
   {
    "p": "guides/FunkhausReality.json",
-   "s": 10571,
-   "h": "05fba75ea8c187c651a5c61629531607fced0c5c4c2d94e8d982a6834e5f36c0"
+   "s": 16154,
+   "h": "900943e1b4d0e65a007b2eb939514060108742391e293b6fb134c9d0195549f6"
   },
   {
    "p": "guides/MachMichAus.json",
@@ -44309,8 +44809,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244749,
-   "h": "da8520064fcb648ee18e235bfb5cc94f87a44143fb788827d0ca2e8aaa1ba2c6"
+   "s": 244732,
+   "h": "78ffc6b3176922a742c724c22e486e8846063684134a998f96a49bb4c159d629"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -47209,8 +47709,8 @@
   },
   {
    "p": "thumbs/FunkhausReality.webp",
-   "s": 30862,
-   "h": "b0a72cc585232e1c3082848529e76edd69a10c7616d23c8d85c2f6c382e11f76"
+   "s": 25382,
+   "h": "c58aa9b767af1536080c04a47730e66a8868cc5b401f7d90898ea40d94569c26"
   },
   {
    "p": "thumbs/MachMichAus.webp",
@@ -47540,7 +48040,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2201,
-   "h": "164feecbe5d4c7682727675844aba427074b7029d36589ca60e33c678446d951"
+   "h": "3f1fd6b803d137afd4a38abdb2183911f851e13c4a42983d0ce42859f817684c"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

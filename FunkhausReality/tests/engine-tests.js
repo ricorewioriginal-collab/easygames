@@ -1,5 +1,5 @@
 /* Regeltests: node FunkhausReality/tests/engine-tests.js */
-import { inHouse, nextWeek, wechsel, wechselPlan, verstoss, umschlag, kaufe, marktBudget, votum, chefTausch, buzzer, rette, newGame, playSeason, playWeek, alive, FORMATS, save, load, nominate, publicVote, houseVote, useVeto, toSecret, fromSecret, evict, hausWaehler, ersatzKandidaten, TRAIT_LIST, arenaResult } from '../engine.js';
+import { doAction, inHouse, nextWeek, wechsel, wechselPlan, verstoss, umschlag, kaufe, marktBudget, votum, chefTausch, buzzer, rette, newGame, playSeason, playWeek, alive, FORMATS, save, load, nominate, publicVote, houseVote, useVeto, toSecret, fromSecret, evict, hausWaehler, ersatzKandidaten, TRAIT_LIST, arenaResult } from '../engine.js';
 let f = 0; const ok = (c, m) => { if (!c) f++; if (!c || !/^·/.test(m)) console.log((c ? '✓ ' : '✗ ') + m); };
 const cast = (n, s = 0) => Array.from({ length: n }, (_, i) => ({ n: 'B' + i, traits: [TRAIT_LIST[(i + s) % 8], TRAIT_LIST[(i * 3 + 1 + s) % 8] === TRAIT_LIST[(i + s) % 8] ? TRAIT_LIST[(i + s + 1) % 8] : TRAIT_LIST[(i * 3 + 1 + s) % 8]] }));
 for (const k in FORMATS) {
@@ -24,4 +24,5 @@ const a = playSeason(newGame({ cast: cast(8), seed: 5, format: 'mix' })), b = pl
   for (const art of ['belohnung', 'nominierung', 'voting']) { const vor = inHouse(G).map(r => r.bau), P = wechsel(G, wechselPlan(G, art, { win: 2 })), nach = inHouse(G).map(r => r.bau); ok(P.hoch.length && P.hoch.length === P.runter.length && A() === 4 && vor.filter((v, i) => v !== nach[i]).length === P.hoch.length * 2, 'Bereichswechsel: ' + art); }
   const w = inHouse(G).find(r => r.bau), z = inHouse(G).find(r => !r.bau); const P = wechselPlan(G, 'belohnung', { win: w.i, ziel: z.i }); ok(P.hoch[0] === w.i && P.runter[0] === z.i, 'Arena-Sieger wählt, wer für ihn geht');
   while (inHouse(G).length > 5) evict(G, inHouse(G)[inHouse(G).length - 1].i); nextWeek(G); ok(G.zaun && A() >= 2 && 5 - A() >= 2, 'nach Auszügen wohnen in jedem Bereich mindestens zwei'); evict(G, inHouse(G)[4].i); nextWeek(G); ok(!G.zaun && !A() && G.fusion.length >= 1, 'kurz vor dem Finale werden die Bereiche zusammengelegt'); }
+{ let fehler = ''; for (let k = 0; k < 400 && !fehler; k++) { const G = newGame({ cast: cast(6), seed: 500 + k, format: 'klassik', humans: [0] }); try { for (let n = 0; n < 6; n++) doAction(G, 0, 'rumor', 1 + n % 5, 0.2); } catch (e) { fehler = e.message; } } ok(!fehler, 'Gerüchte mit Sympathie-Bonus stürzen nie ab ' + fehler); }
 console.log(f ? f + ' Fehler' : 'Alle Regeltests bestanden'); process.exit(f ? 1 : 0);
