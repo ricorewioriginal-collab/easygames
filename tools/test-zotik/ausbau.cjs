@@ -5,7 +5,7 @@ const { chromium, ARGS, open, intro } = require('./lib.cjs');
   await p.evaluate(() => { const Z = __zotik; Z.startDbg(); const S = Z.S(); S.stage = 8; S.lvl = 12; for (const e of Z.E) e.dead = true; }); await intro(p);
   const st = () => p.evaluate(() => { const Z = __zotik; return { free: Z.skFree(), atk: Z.atkV(), hp: Z.maxHp(), sk: Object.assign({}, Z.S().sk) }; });
   const a0 = await st(); await p.keyboard.press('Escape'); await w(300);
-  await p.evaluate(() => { [...document.querySelectorAll('#tabs button')].find(b => /Fähigkeiten/.test(b.textContent)).click(); }); await w(200);
+  await p.evaluate(() => { __zotik.renderMenu('skills'); }); await w(200);
   const click = sel => p.evaluate(sel => { const b = document.querySelector(sel); if (!b || b.disabled) return false; b.click(); return true; }, sel);
   ok('Baum: Punkte je Stufe', a0.free === 11, 'frei ' + a0.free);
   await click('[data-sk="str"]'); await w(120); const a1 = await st(); ok('Baum: Stärke Rang 1 wirkt', a1.free === 10 && Math.abs(a1.atk / a0.atk - 1.04) < .001, `Angriff ${a0.atk.toFixed(1)} → ${a1.atk.toFixed(1)}`);
@@ -15,7 +15,7 @@ const { chromium, ARGS, open, intro } = require('./lib.cjs');
   /* Doppelsprung ab Sprungkraft 3 */
   { await p.evaluate(() => { __zotik.pl.x = 0; __zotik.pl.z = 14; }); await w(300); const y0 = await p.evaluate(() => __zotik.pl.y); await p.keyboard.press('Space'); let top = y0; for (let i = 0; i < 12; i++) { await w(30); top = Math.max(top, await p.evaluate(() => __zotik.pl.y)); } await p.keyboard.press('Space'); for (let i = 0; i < 45; i++) { await w(30); top = Math.max(top, await p.evaluate(() => __zotik.pl.y)); }
     const e = await p.evaluate(() => [__zotik.pl.y, __zotik.pl.air]); ok('Doppelsprung', top - y0 > 2.6 && !e[1] && Math.abs(e[0] - y0) < .1, `Höhe ${(top - y0).toFixed(2)} m`); }
-  await p.keyboard.press('Escape'); await w(300); await p.evaluate(() => { [...document.querySelectorAll('#tabs button')].find(b => /Fähigkeiten/.test(b.textContent)).click(); }); await w(200);
+  await p.keyboard.press('Escape'); await w(300); await p.evaluate(() => { __zotik.renderMenu('skills'); }); await w(200);
   await click('[data-skr]'); await w(150); const a4 = await st(); ok('Baum: Neu verteilen gibt alle Punkte zurück', a4.free === 11 && Math.abs(a4.atk - a0.atk) < .001 && a4.hp === a0.hp, 'frei ' + a4.free); await p.keyboard.press('Escape'); await w(300);
   /* Bestiarium-Belohnung bei der 5. Art */
   { const r = await p.evaluate(() => { const Z = __zotik, S = Z.S(); S.bst = { a: { n: 1 }, b: { n: 1 }, c: { n: 1 }, d: { n: 1 } }; S.bstR = {}; const sh = S.shards, e = Z.spawnEnemy('wolf', 30, -60); Z.killE(e); return { n: Object.keys(S.bst).length, plus: S.shards - sh, got: !!S.bstR[5] }; }); ok('Bestiarium: Belohnung bei 5 Arten', r.n === 5 && r.got && r.plus >= 300, `+${r.plus} Splitter`); }

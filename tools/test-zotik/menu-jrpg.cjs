@@ -12,6 +12,6 @@ const L = require('./lib.cjs');
     Z.renderMenu('travel'); o.nodes = c.querySelectorAll('.wn').length; o.lit = c.querySelectorAll('line.lit').length; o.isl = !!c.querySelector('.wn img[src^="data:image"]');
     c.querySelector('[data-tw="2"]').click(); o.go = !!c.querySelector('.wsel .trv[data-n="2"]'); Z.toggleMenu(false); Z.step(1 / 30, 2); o.key = f.handSword.userData.wid; return o; });
   t('Grundklinge', r.base === '', r.base); t('Glutklinge sichtbar', r.glut === 'w_glut/w_glut', r.glut); t('Splitterschlüssel wächst', r.keyAtk2 > r.keyAtk, r.keyAtk + '>' + r.keyAtk2);
-  t('drei Plätze', r.slots === 3); t('Waffenbild', r.img); t('Vergleich', r.cmp); t('ausgerüstet', r.eq === 'w_schl'); t('Kopfzeile', /MENÜ.*Lunaris/.test(r.head), r.head); t('Figurenkarte', r.chr);
+  t('sechs Plätze', r.slots === 6); t('Waffenbild', r.img); t('Vergleich', r.cmp); t('ausgerüstet', r.eq === 'w_schl'); t('Kopfzeile', /MENÜ.*Lunaris/.test(r.head), r.head); t('Figurenkarte', r.chr);
   t('Inseln', r.nodes >= 20 && r.isl, r.nodes); t('Pfade', r.lit >= 1, r.lit); t('Reisen-Knopf', r.go); t('Schlüssel in der Hand', r.key === 'w_schl', r.key);
   t('keine Fehler', !p.errs.length, p.errs.join(' | ')); console.log(ok + '/' + (ok + bad) + ' bestanden'); await b.close(); process.exit(bad ? 1 : 0); })();

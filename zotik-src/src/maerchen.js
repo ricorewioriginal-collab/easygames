@@ -65,6 +65,11 @@ export function createMaerchen(C) {
   /* ---------- Bausteine ---------- */
   function solidBox(x, z, w, d, ry, t, f) { const L = Math.max(w, d), r = Math.min(w, d) / 2, n = Math.max(1, Math.ceil((L - r * 2) / (r * .6)) + 1), c = Math.cos(ry || 0), s = Math.sin(ry || 0);
     for (let i = 0; i < n; i++) { const u = n === 1 ? 0 : (i / (n - 1) - .5) * (L - r * 2), lx = w >= d ? u : 0, lz = w >= d ? 0 : u; C.addCol(x + lx * c + lz * s, z - lx * s + lz * c, r, t); }
+    if (Math.min(w, d) >= 2.4 && Math.max(w, d) <= 40) {   // Ecken und Kanten: Kreise am Rand, sonst läuft man an den Ecken ins sichtbare Gebäude (Kreis in der Mitte lässt die Ecken frei)
+      const rc = .6, ins = rc * .9, hx = w / 2 - ins, hz = d / 2 - ins, put = (lx, lz) => C.addCol(x + lx * c + lz * s, z - lx * s + lz * c, rc, t);
+      const nx = Math.max(1, Math.ceil(2 * hx / .95)), nz = Math.max(1, Math.ceil(2 * hz / .95));
+      for (let i = 0; i <= nx; i++) { const lx = -hx + 2 * hx * i / nx; put(lx, -hz); put(lx, hz); }
+      for (let j = 1; j < nz; j++) { const lz = -hz + 2 * hz * j / nz; put(-hx, lz); put(hx, lz); } }
     if (t != null && C.climb && Math.min(w, d) >= 1) C.climb({ x, z, c, s, hx: w / 2 + .2, hz: d / 2 + .2, y: t, f: f || null }); }
   const bunt = c => { const r = c >> 16 & 255, q = c >> 8 & 255, b = c & 255, m = Math.max(r, q, b); return m && (m - Math.min(r, q, b)) / m > .45 && (q > r || r > 0x90); };   /* Laub und Blüten, kein Fels */
   const hell = c => new T.Color(c).multiplyScalar(1.7).getHex();
