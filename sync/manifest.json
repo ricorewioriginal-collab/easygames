@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "8fd9f284eb86",
- "generated": "2026-12-31T12:27:34+00:00",
+ "version": "a975bc2aef72",
+ "generated": "2026-12-31T12:35:39+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -14994,8 +14994,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 121768,
-   "h": "b53f7538e250a4ca4e80e51a5bb145145376f63cfbdd9493f3a76f6bfa9f5bea"
+   "s": 124863,
+   "h": "0a055e65127e7f5bba7084cff9b46e4263cf956bb57e23335ed061d33be73401"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -15004,8 +15004,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/fortschritt.js",
-   "s": 4450,
-   "h": "be4526bcae014515927fefa755ff9d4984893908644d95290554593e4c3135ce"
+   "s": 4732,
+   "h": "fb8510e25ebc316e84a078342a7e4e5193cc72d20b1fd87d84eee9a1a33640a5"
   },
   {
    "p": "anmacha-quest-rpg/js/fx.js",
@@ -15034,8 +15034,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/level.js",
-   "s": 53321,
-   "h": "e11ce701132cea75d112678590c7dd3be579266e9b4f2e7de46605228903773f"
+   "s": 53331,
+   "h": "70d6d256f81935a9f2c3d18a41a02589af249a8f502283281306955ac127cae1"
   },
   {
    "p": "anmacha-quest-rpg/js/logic.js",
@@ -15074,8 +15074,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/raeume.js",
-   "s": 62855,
-   "h": "7a19f20691eb43d8e9b689871c1c95e46c92b44136cde7535496475ceab55242"
+   "s": 67223,
+   "h": "7a0b05307311eb732c935b4db760fa1c3c71b5c34e07c25a793275ceb078cf42"
   },
   {
    "p": "anmacha-quest-rpg/js/rausch.js",
@@ -23824,8 +23824,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 54060,
-   "h": "a55132ec7815ebe1ffa65da553efd2ea5bb7e38d4fdfa0abd1f665c5bd3d4b02"
+   "s": 56542,
+   "h": "f5758bfe221270333380bf142a5fdec76b26da3f1e78680f80cba40ae2c42ad7"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -42940,7 +42940,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244225,
-   "h": "2970a6e40b6fd4a16461366b431bcf547224a5a89188eb40d5d810b3d11f0753"
+   "h": "2328c514bfeec64b779957b7c32f6409fab5cc90e01da7048a7bf0c93eebda91"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
