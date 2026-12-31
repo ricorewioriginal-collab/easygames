@@ -1,5 +1,5 @@
 /* Aetherion – Zielanzeige oben links: Hauptziel, nächster Schritt und wechselnde Zwischenmissionen */
-import { ENEMIES } from './data.js'; import { SCHATZ, PUNKT, WC } from './weltdaten.js'; import { AUFTRAG } from './orte2.js'; import { ORT, INNEN } from './orte.js'; import { PRUEF, DUNG, RAUM } from './raeume.js'; import { ziel, phase } from './story.js'; import { SCHREIN, fortschritt, naechstes } from './fortschritt.js'; import * as D from './data.js'; import * as L from './logic.js';
+import { ENEMIES } from './data.js'; import { SCHATZ, PUNKT, WC } from './weltdaten.js'; import { AUFTRAG } from './orte2.js'; import { ORT, INNEN } from './orte.js'; import { PRUEF, DUNG, RAUM } from './raeume.js'; import { ziel, phase } from './story.js'; import { tipps } from './insel.js'; import { SCHREIN, fortschritt, naechstes } from './fortschritt.js'; import * as D from './data.js'; import * as L from './logic.js';
 const HOF = { l: 'bei Königin Adelind in Lindmark', f: 'in Hohenfrost', g: 'bei der Emira in Aschgrund' }, TIEFER = { nh_stein: 'unterton', nh_ende: 'kehrseite' }, EXTRA = { laterne: 'b_lampe', koralle: 'b_riff', wrack: 'b_kapitaen' };
 const tot = (f, b) => !!f[b.startsWith('b_') ? b : 'b_' + b], zahl = (n, e, m) => n === 1 ? `noch ein${e}` : `noch ${n} ${m}`;
 const endboss = d => Object.values(RAUM).filter(r => r.d === d && r.boss).map(r => r.boss).pop();
@@ -28,7 +28,7 @@ export function neben(S, X, ui) {
   if (Object.values(S.geister || {}).some(g => g.lv >= (D.EVO[g.form || 1] || 999)) && S.items.sfrucht > 0) fern.push('Ein Kapselgeist kann sich entwickeln. Schau im Menü unter Geister nach.');
   const sch = Object.keys(SCHREIN).filter(g => !S.geister?.[g] && (!PUNKT[SCHREIN[g][0]].flag || f[PUNKT[SCHREIN[g][0]].flag])).map(g => { const p = PUNKT[SCHREIN[g][0]]; return { p, t: `Kapselgeist: ${p.n}, ${SCHREIN[g][1]}.`, d: welt ? Math.hypot(p.x - x, p.y - y) : 99 }; }).sort((a, b) => a.d - b.d)[0]; if (sch) (sch.d < 18 ? nah : fern).push(sch.t);
   for (const d in EXTRA) if (f[PUNKT[d].flag] && !tot(f, EXTRA[d])) fern.push(`Freiwillig: ${PUNKT[d].n}, ab Stufe ${DUNG[d].lv}.`);
-  if (f.ende) for (const q of fortschritt(S)) if (q.hat < q.max && !['story', 'geister', 'auftrag', 'erfolge'].includes(q.id)) fern.push(`${q.n}: ${q.hat} von ${q.max}`);
+  const it = tipps(S); (X.id === 'neuklang' ? nah : fern).push(...it.slice(0, 3)); if (f.ende) for (const q of fortschritt(S)) if (q.hat < q.max && !['story', 'geister', 'auftrag', 'erfolge', 'insel'].includes(q.id)) fern.push(`${q.n}: ${q.hat} von ${q.max}`);
   return [...nah, ...fern]; }
 /* Anzeige: Zwischenmissionen wechseln alle 9 Sekunden, Fortschritt bei einem Auftrag erscheint sofort */
 export class Questlog {
