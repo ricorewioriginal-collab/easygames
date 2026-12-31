@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "5cd164e24ee4",
- "generated": "2026-12-31T21:19:06+00:00",
- "commit": "1d480b9d2fc82b7fe4ad4ea914169ab415078e93",
- "pinned": true,
+ "version": "43e12bd48944",
+ "generated": "2026-12-31T21:19:54+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -45200,7 +45200,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244919,
-   "h": "86429e0db6dba9442bb1078933ced8339e74a507a1f5cbead28986df71ae1dca"
+   "h": "f992fd3715fab37118f09e2f5ba055779b80249bbb421d72675f03b621f7fefe"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -103066,6 +103066,11 @@
    "p": "zotik/minigames.js",
    "s": 18498,
    "h": "3a14290588bf2f6d9e7f4286de9969037e9fe3a634f1a64332fcd8d7d0649a72"
+  },
+  {
+   "p": "zotik/models/elaris/pfad.glb",
+   "s": 40500,
+   "h": "d09aa4e2dcd77557b8d8e039bd4a1c84e4b80c3379ca63ef24e28cedf4243c68"
   },
   {
    "p": "zotik/models/f1.glb",
