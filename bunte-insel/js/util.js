@@ -632,20 +632,20 @@ BI.makePappnase = function () {
 
 /* ---- Blitz: Polizeihund-Helfer (eigener Entwurf, Schäferhund-Look mit blauer Mütze) ---- */
 BI.makeDog = function (o) {
-  o = o || {}; const root = new THREE.Group(), b = new BI.Batch(), TAN = o.fur != null ? o.fur : 0xc9944f, BLK = o.dark != null ? o.dark : 0x2a2a33, BLUE = o.uni != null ? o.uni : 0x2d6be0, GOLD = o.trim != null ? o.trim : 0xffd23f, mat = BI.mat(), hat = o.hat || 'cap';
+  o = o || {}; const root = new THREE.Group(), b = new BI.Batch(), TAN = o.fur != null ? o.fur : 0xc9944f, BLK = o.dark != null ? o.dark : 0x2a2a33, BLUE = o.uni != null ? o.uni : 0x2d6be0, GOLD = o.trim != null ? o.trim : 0xffd23f, mat = BI.NG.on && BI.charMat ? BI.charMat() : BI.mat(), hat = o.hat || 'cap';
   /* runde Formen: Körper, Weste, Kopf, Schnauze, große Augen (statt Kisten) */
   const MUZ = new THREE.Color(TAN).lerp(new THREE.Color(0xffffff), .35).getHex();
-  b.sph(0, .5, 0, 1, TAN, 2, .24, .22, .46); b.sph(0, .62, -.06, 1, BLK, 2, .2, .1, .32); b.sph(0, .54, .4, 1, BLUE, 2, .255, .235, .2); b.sph(0, .56, .6, .05, GOLD, 1, 1, 1, .5);
+  b.sph(0, .5, 0, 1, TAN, 2, .24, .22, .46); b.sph(0, .68, .6, 1, TAN, 2, .15, .2, .2); for (const sx of [-1, 1]) { b.sph(sx * .14, .44, -.32, 1, TAN, 2, .11, .16, .16); b.sph(sx * .14, .44, .46, 1, TAN, 2, .1, .15, .12); } b.sph(0, .62, -.06, 1, BLK, 2, .2, .1, .32); b.sph(0, .54, .4, 1, BLUE, 2, .255, .235, .2); b.sph(0, .56, .6, .05, GOLD, 1, 1, 1, .5);
   b.sph(0, .86, .82, .22, TAN, 2, 1, .95, 1); b.sph(0, .79, 1.02, 1, MUZ, 2, .12, .09, .14); b.sph(0, .835, 1.155, .048, 0x111111, 1);
-  for (const sd of [-1, 1]) { b.sph(sd * .085, .92, .985, .052, 0xffffff, 1); b.sph(sd * .085, .92, 1.024, .032, 0x111111, 1); b.sph(sd * .074, .936, 1.048, .012, 0xffffff, 0); b.cyl(sd * .15, .94, .76, .01, .075, .26, BLK, 8, 0, 0, -sd * .3); }
+  for (const sd of [-1, 1]) { b.sph(sd * .085, .92, .985, .052, 0xffffff, 1); b.sph(sd * .085, .92, 1.024, .032, 0x111111, 1); b.sph(sd * .074, .936, 1.048, .012, 0xffffff, 0); b.sph(sd * .205, .90, .74, 1, BLK, 2, .045, .15, .085); b.sph(sd * .15, 1.0, .76, 1, BLK, 2, .08, .05, .08); }
   if (hat === 'cap') { b.cyl(0, 1.02, .82, .19, .21, .1, BLUE, 16); b.sph(0, 1.12, .82, 1, BLUE, 2, .19, .08, .19); b.sph(0, 1.035, 1.0, 1, 0x1c3f9e, 1, .16, .02, .12); b.sph(0, 1.14, 1.0, .035, GOLD, 1, 1, 1, .5); }
   else if (hat === 'helmet') { b.sph(0, 1.02, .84, .24, BLUE, 2, 1, .8, 1); b.box(0, 1.2, .84, .07, .05, .34, GOLD); b.box(0, 1.1, 1.05, .22, .04, .08, GOLD); }
   else if (hat === 'hard') { b.sph(0, 1.04, .84, .22, BLUE, 2, 1, .75, 1); b.sph(0, 1.06, 1.0, 1, BLUE, 1, .18, .02, .12); b.box(0, 1.2, .84, .06, .04, .3, GOLD); }
   else if (hat === 'goggles') { b.cyl(0, 1.0, .84, .19, .2, .12, BLK, 16); b.cyl(0, 1.0, .84, .205, .205, .05, BLUE, 16); b.sph(-.1, 1.12, 1.0, .07, GOLD, 1); b.sph(.1, 1.12, 1.0, .07, GOLD, 1); b.box(0, 1.12, 1.0, .12, .03, .03, BLK); }
   const inner = new THREE.Group(); root.add(inner); inner.add(b.mesh(mat));
-  function leg(x, z) { const g = new THREE.Group(), l = new BI.Batch(); l.cyl(0, -.36, 0, .068, .06, .36, TAN, 10); l.sph(0, -.37, .03, 1, BLK, 1, .08, .05, .1); g.add(l.mesh(mat)); g.position.set(x, .38, z); inner.add(g); return g; }
+  function leg(x, z) { const g = new THREE.Group(), l = new BI.Batch(); l.cyl(0, -.34, 0, .082, .056, .38, TAN, 14); l.sph(0, -.335, .035, 1, MUZ, 2, .078, .05, .105); for (const q of [-.035, 0, .035]) l.sph(q, -.335, .115, 1, MUZ, 1, .024, .03, .03); g.add(l.mesh(mat)); g.position.set(x, .38, z); inner.add(g); return g; }
   const fl = leg(-.15, .5), fr = leg(.15, .5), bl = leg(-.15, -.36), br = leg(.15, -.36);
-  const tg = new THREE.Group(), t = new BI.Batch(); t.cyl(0, -.16, -.2, .03, .055, .42, TAN, 8, -1.1); t.sph(0, .14, -.39, .05, BLK, 1); tg.add(t.mesh(mat)); tg.position.set(0, .62, -.46); inner.add(tg);
+  const tg = new THREE.Group(), t = new BI.Batch(); for (let i = 0; i < 6; i++) t.sph(0, -.14 + i * .055 + i * i * .004, -.03 - i * .058, 1, i > 4 ? BLK : TAN, 2, .058 - i * .003, .062, .062); tg.add(t.mesh(mat)); tg.position.set(0, .62, -.46); inner.add(tg);
   const cv = document.createElement('canvas'); cv.width = 192; cv.height = 56; const cx = cv.getContext('2d'); cx.font = 'bold 36px Fredoka, system-ui, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineWidth = 7; cx.strokeStyle = '#16335e'; cx.strokeText(o.name || 'Blitz', 96, 30); cx.fillStyle = '#fff'; cx.fillText(o.name || 'Blitz', 96, 30);
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: BI.labelTexture(cv), transparent: true, depthWrite: false })); sp.scale.set(1.1, .32, 1); sp.position.set(0, 1.65, .3); if (!o.noName) root.add(sp);
   return {
@@ -718,6 +718,7 @@ BI.C = { // Farben für Partikel (r,g,b 0..1)
 
 /* Meer: hellere Flachwasser-Säume um alle Inseln und sanft wandernde Lichtstreifen (im Shader berechnet, kostet kaum etwas, keine Textur).
    Die Grundfarbe bleibt material.color (Tag/Nacht wie bisher). Inseln = alle BI.<WELT> mit x, z, R plus die Hauptinsel. ?wasser=0 = schlicht. */
+BI.dotTex = () => { if (BI._dot) return BI._dot; const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, '#fff'); g.addColorStop(.35, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return (BI._dot = new THREE.CanvasTexture(c)); }; /* runder, weicher Lichtpunkt für Glitzer-Teilchen */
 BI.prettyWater = function (water) {
   if (!water || !water.material || /[?&]wasser=0/.test(location.search)) return;
   const N = 24, isl = [new THREE.Vector3(0, 0, BI.WORLD ? BI.WORLD.R + 6 : 196)];

@@ -184,22 +184,25 @@ void main() {
 	#endif
 	if ( biQ > 0.5 || wet > 0.0 ) normal = normalize( normal + ( viewMatrix * vec4( bump, 0.0 ) ).xyz );
 	alb = biLin( alb );
+	/* Haut: rosiger Ton und Licht, das leicht durchscheint */
+	float skin = ${PH ? 'smoothstep( 0.12, 0.3, alb.r ) * smoothstep( 0.42, 0.52, alb.g / max( alb.r, 0.01 ) ) * smoothstep( 0.86, 0.72, alb.g / max( alb.r, 0.01 ) ) * smoothstep( 0.20, 0.30, alb.b / max( alb.r, 0.01 ) ) * smoothstep( 0.78, 0.62, alb.b / max( alb.r, 0.01 ) )' : '0.0'}; alb = mix( alb, alb * vec3( 1.08, 1.0, 1.24 ), skin );
 	vec3 N = inverseTransformDirection( normal, viewMatrix ), VW = inverseTransformDirection( V, viewMatrix );
 	float nv = clamp( dot( normal, V ), 0.0, 1.0 ), fr = pow( 1.0 - nv, 4.0 );
 	vec3 sky = biLin( biSky ), hor = biLin( biHor ), gnd = biLin( biGnd );
 	/* Himmelslicht von oben, warmes Bodenlicht von unten */
 	float hw = N.y * 0.5 + 0.5; vec3 amb = vec3( 0.0 );
 	#if NUM_HEMI_LIGHTS > 0
-		amb = mix( biLin( hemisphereLights[ 0 ].groundColor ) * 1.15, biLin( hemisphereLights[ 0 ].skyColor ) * 0.92 + mix( sky, vec3( dot( sky, vec3( 0.333 ) ) ), 0.55 ) * 0.26, hw ) * ${PH ? '1.16' : '1.0'};
+		amb = mix( mix( biLin( hemisphereLights[ 0 ].groundColor ), vec3( 0.24 ) * dot( biLin( hemisphereLights[ 0 ].skyColor ), vec3( 0.4 ) ), 0.45 ) * 0.95, biLin( hemisphereLights[ 0 ].skyColor ) * 0.74 + mix( sky, vec3( dot( sky, vec3( 0.333 ) ) ), 0.55 ) * 0.26, hw ) * ${PH ? '1.16' : '1.0'};
 	#endif
 	#if NUM_HEMI_LIGHTS > 1
 		amb += biLin( hemisphereLights[ 1 ].skyColor ) * 0.4;
 	#endif
+	amb += vec3( 0.050, 0.066, 0.105 ) * biNight * ( 1.0 - biCave ) * ${PH ? '2.1' : '1.0'}; /* Mondlicht: nachts bleibt alles gut erkennbar */
 	vec3 lit = amb * ao * alb, spec = vec3( 0.0 );
 	float shadow = 1.0;
 	#if NUM_DIR_LIGHTS > 0
 	{
-		vec3 L = directionalLights[ 0 ].direction, sc = biLin( directionalLights[ 0 ].color / PI ) * 3.5; float nl = dot( normal, L );
+		vec3 L = directionalLights[ 0 ].direction, sc = biLin( directionalLights[ 0 ].color / PI ) * mix( 4.5, 3.5, max( biNight, biWx ) ); sc = mix( sc, vec3( dot( sc, vec3( 0.3, 0.6, 0.1 ) ) ), 0.42 ); float nl = dot( normal, L );
 		#ifdef USE_SHADOWMAP
 			shadow = getShadowMask();
 			#if NUM_DIR_LIGHT_SHADOWS > 0
@@ -212,6 +215,7 @@ void main() {
 		/* Licht scheint durch Blätter und Halme */
 		lit += alb * sc * leaf * 0.35 * pow( max( dot( -V, L ), 0.0 ), 3.0 ) * shadow;
 		vec3 H = normalize( L + V ); float se = mix( 12.0, 420.0, gloss * gloss );
+		lit += alb * vec3( 1.0, 0.32, 0.20 ) * sc * skin * 0.22 * smoothstep( -0.6, 0.4, nl );
 		spec += sc * pow( max( dot( normal, H ), 0.0 ), se ) * gloss * gloss * ( 0.55 + 2.2 * wet ) * shadow * step( 0.0, nl );
 	}
 	#endif
@@ -248,7 +252,7 @@ void main() {
     side: T.BackSide, depthWrite: false, fog: false, uniforms: Object.assign({}, U),
     vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }',
     fragmentShader: `uniform sampler2D biN; uniform float biT, biNight, biWx, biQ; uniform vec3 biSky, biHor, biSun, biSunC; varying vec3 vD;
-float dens( vec2 p ) { vec4 a = texture2D( biN, p * 0.055 + biT * 0.0011 ), b = texture2D( biN, p * 0.19 + biT * 0.0019 ), c = texture2D( biN, p * 0.71 - biT * 0.001 ); return a.r * 0.62 + b.a * 0.28 + c.g * 0.13; }
+float dens( vec2 p ) { vec4 a = texture2D( biN, p * 0.055 + biT * 0.0011 ), b = texture2D( biN, p * 0.19 + biT * 0.0019 ), c = texture2D( biN, p * 0.71 - biT * 0.001 ); return a.r * 0.74 + b.a * 0.24 + c.g * 0.05; }
 void main() {
 	vec3 d = normalize( vD ); float h = max( d.y, 0.0 ); vec3 c = mix( biHor, biSky, 1.0 - pow( 1.0 - h, 2.6 ) ); c *= 1.0 - 0.16 * smoothstep( 0.35, 1.0, h );
 	float s = max( dot( d, biSun ), 0.0 ), day = ( 1.0 - biNight ) * ( 1.0 - biWx );
@@ -258,9 +262,9 @@ void main() {
 	vec3 q = d * 90.0, qi = floor( q ); float r = fract( sin( dot( qi, vec3( 12.98, 78.23, 37.71 ) ) ) * 43758.5 ); float st = step( 0.985, r ) * smoothstep( 0.35, 0.0, length( fract( q ) - 0.5 ) ); c += st * biNight * ( 0.6 + 0.4 * sin( biT * 2.0 + r * 900.0 ) ) * ( 1.0 - biWx );
 	/* Wolken: weiche Haufen mit heller Sonnenseite */
 	if ( d.y > 0.015 ) {
-		vec2 p = d.xz / ( d.y + 0.16 ) * 4.2; float cov = mix( 0.565, 0.40, biWx ), n = dens( p ), a = smoothstep( cov, cov + 0.13, n ) * smoothstep( 0.015, 0.16, d.y );
-		if ( a > 0.004 ) { float n2 = dens( p + biSun.xz * 0.55 ), l = clamp( 0.62 + ( n - n2 ) * 3.2 - ( n - cov ) * 0.55, 0.0, 1.0 );
-			vec3 cd = mix( biHor * vec3( 0.80, 0.86, 0.95 ), vec3( 1.0, 0.995, 0.98 ), l ); cd = mix( cd, vec3( 0.62, 0.67, 0.74 ) * ( 0.7 + 0.45 * l ), biWx * 0.85 ); cd = mix( cd, mix( biSky, biHor, 0.7 ) * ( 0.9 + 0.7 * l ), biNight * 0.92 ); c = mix( c, cd, a * 0.93 ); }
+		vec2 p = d.xz / ( d.y + 0.16 ) * 4.2; float cov = mix( 0.565, 0.40, biWx ), n = dens( p ), a = smoothstep( cov, cov + 0.17, n ) * smoothstep( 0.015, 0.16, d.y );
+		if ( a > 0.004 ) { float n2 = dens( p + biSun.xz * 0.55 ), l = clamp( 0.86 + ( n - n2 ) * 1.5 - ( n - cov ) * 0.35, 0.0, 1.0 );
+			vec3 cd = mix( biHor * vec3( 0.86, 0.91, 0.98 ), vec3( 1.0, 0.995, 0.98 ), l ); cd = mix( cd, vec3( 0.62, 0.67, 0.74 ) * ( 0.7 + 0.45 * l ), biWx * 0.85 ); cd = mix( cd, mix( biSky, biHor, 0.7 ) * ( 0.9 + 0.7 * l ), biNight * 0.92 ); c = mix( c, cd, a * 0.93 ); }
 	}
 	gl_FragColor = vec4( c, 1.0 );
 }` });
@@ -335,7 +339,7 @@ void main() {
     P.bright = quadMat('uniform sampler2D t; uniform vec2 px; void main(){ vec3 c = vec3( 0.0 ); for ( int i = 0; i < 4; i++ ) { vec2 o = vec2( i < 2 ? -1.0 : 1.0, ( i == 0 || i == 2 ) ? -1.0 : 1.0 ); c += texture2D( t, vUv + o * px ).rgb; } c *= 0.25; float l = max( c.r, max( c.g, c.b ) ); gl_FragColor = vec4( c * smoothstep( 0.80, 1.0, l ), 1.0 ); }', { t: { value: null }, px: { value: new T.Vector2() } });
     P.blur = quadMat('uniform sampler2D t; uniform vec2 px; void main(){ vec3 c = texture2D( t, vUv ).rgb * 0.227; c += ( texture2D( t, vUv + px * 1.385 ).rgb + texture2D( t, vUv - px * 1.385 ).rgb ) * 0.316; c += ( texture2D( t, vUv + px * 3.231 ).rgb + texture2D( t, vUv - px * 3.231 ).rgb ) * 0.0703; gl_FragColor = vec4( c, 1.0 ); }', { t: { value: null }, px: { value: new T.Vector2() } });
     P.out = quadMat(`uniform sampler2D t, g, g2; uniform float asp, vig, pulse; void main(){ vec3 c = texture2D( t, vUv ).rgb; vec3 bl = texture2D( g, vUv ).rgb * 0.16 + texture2D( g2, vUv ).rgb * 0.22; c = 1.0 - ( 1.0 - c ) * ( 1.0 - bl );
-	c = mix( c, c * c * ( 3.0 - 2.0 * c ), 0.16 ); float l = dot( c, vec3( 0.3, 0.59, 0.11 ) ); c = mix( vec3( l ), c, 1.05 ); vec2 q = ( vUv - 0.5 ) * vec2( mix( 1.0, asp, 0.35 ), 1.0 ); c *= 1.0 - vig * smoothstep( 0.35, 0.95, length( q ) ); c += pulse; gl_FragColor = vec4( c, 1.0 ); }`, { t: { value: null }, g: { value: null }, g2: { value: null }, asp: { value: 1 }, vig: { value: .34 }, pulse: { value: 0 } });
+	c = mix( c, c * c * ( 3.0 - 2.0 * c ), 0.16 ); float l = dot( c, vec3( 0.3, 0.59, 0.11 ) ); c = mix( vec3( l ), c, 1.16 ); vec2 q = ( vUv - 0.5 ) * vec2( mix( 1.0, asp, 0.35 ), 1.0 ); c *= 1.0 - vig * smoothstep( 0.35, 0.95, length( q ) ); c += pulse; gl_FragColor = vec4( c, 1.0 ); }`, { t: { value: null }, g: { value: null }, g2: { value: null }, asp: { value: 1 }, vig: { value: .2 }, pulse: { value: 0 } });
     P.q = new T.Mesh(new T.PlaneGeometry(2, 2), P.out); P.q.frustumCulled = false; P.sc.add(P.q);
   }
   function freePost() { if (!P) return; for (const k of ['main', 'a', 'b', 'c', 'd']) P[k].dispose(); for (const k of ['bright', 'blur', 'out']) P[k].dispose(); P.q.geometry.dispose(); P = null; }

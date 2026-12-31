@@ -2,6 +2,13 @@
 
 Kinderspiel mit kleiner offener Insel-Welt (Three.js r128 per CDN, sonst keine Bibliothek, nichts zum Nachladen – Sounds und Musik werden im Browser erzeugt). Läuft am Handy (fester virtueller Joystick) und am PC (Tastatur/Maus).
 
+## Konsolen-Optik und Spielgefühl ✨
+- **Licht und Oberflächen** (`js/nextgen.js`): alle Materialien laufen durch einen gemeinsamen Shader mit echten Schatten, Himmels- und Bodenlicht, Spiegelungen, Strukturen (Gras, Asphalt, Pflaster, Sand, Putz, Holz, Dachziegel), Wolkenhimmel, Meer mit Brandung und einer Nachbearbeitung (Leuchten, Farbabstimmung). Drei Stufen (`BI.NG.tier` 0–2) regeln sich bei wenig Bildern selbst herunter. Prüfen: `?hq=1` alles an, `?hq=0` sparsam, `?ng=0` alte Optik.
+- **Figuren, Hunde, Bäume, Gras**: runde Körper aus einem Guss, Strähnen-Frisuren, Laubkronen aus Blättern, abgerundete Kanten, Rasen, der sich um den Helden biegt.
+- **Oberfläche**: Ladebild aus dem Spiel (`loading.webp`), Startmenü mit dem Helden im Bild, Insel-Handy mit großen Kacheln, Dialoge mit Porträt und laufendem Text, dunkles Glas für die Spielanzeige. Eine Schrift (Fredoka, OFL, `fonts/`) und ein Symbolsatz (Phosphor Icons, MIT, `js/icons.js`), beides liegt offline bei. Alle Element-IDs und die Bedienung mit Touch, Tastatur, Controller und Fernseher sind gleich geblieben.
+- **Spielgefühl** (`js/feel.js`, `?feel=0` aus): weiches An- und Auslaufen, Landung mit Staub und Federn, Kameraflug beim Start und beim Zaubern, mehr Weite bei Tempo, Ortsnamen beim Betreten, Sterne fliegen zur Anzeige. „Weniger Bewegung“ im Betriebssystem wird beachtet.
+- **Töne** (`js/audio.js`): Schritte und Landung je Untergrund, Menütöne, Brandung, Wind, Vögel am Tag und Grillen in der Nacht, weichere Musik mit Raumklang.
+
 ## Held und Freunde
 - **Jannis** (blonder Pilzkopf, Marvel-Shirt, braune Hose) ist die Spielfigur, auf Wunsch auch ein „Eigener Held“ (6 Farben × 6 Mützen). In seiner Hand hält er die **Fernsteuerung** für sein **rotes RC-Auto mit der 38**: Knopf „Fernsteuern“, dann lenkt er das kleine Auto per Joystick und bleibt selbst stehen.
 - **Pappnase**, der orangefarbene Luftballon mit dem aufgemalten Gesicht, hängt an Jannis' Hand, schwebt im Spielzeugladen und taucht bei „Ballons“ frei auf (fangen = ⭐).
