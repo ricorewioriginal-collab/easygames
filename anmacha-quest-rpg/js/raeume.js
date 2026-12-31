@@ -52,7 +52,7 @@ g12: { d: 'gruft', ex: { W: 'g5' }, mon: 1, wechsel: 1, tipp: 'Erst der Stein au
   ............p..
   ..p.........1..
   f.............f`) },
-r11: { d: 'hain', ex: { S: 'r6' }, mon: 1, zeit: 9, tipp: 'Such dir zuerst einen Weg, bevor du die erste Fackel anzündest.', truhe: { 1: T('samen') }, kiste: 'R', r: R(`
+r11: { d: 'hain', ex: { S: 'r6' }, mon: 1, zeit: 12, tipp: 'Such dir zuerst einen Weg, bevor du die erste Fackel anzündest.', truhe: { 1: T('samen') }, kiste: 'R', r: R(`
   .t.#...1...#.t.
   ...#.......#...
   ...#.p.t.p.#...
@@ -88,7 +88,7 @@ f12: { d: 'frost', ex: { W: 'f8' }, mon: 1, merk: [[5, 5], [9, 9], [10, 10]], ti
   ..iipiiiiiiii..
   ..piiiiii*iii..
   ..iiiiiiip*ii..`) },
-v12: { d: 'glut', ex: { W: 'v8' }, mon: 1, zeit: 16, tipp: 'Vier Fackeln, zwei Ufer. Der Haken bringt dich hinüber.', truhe: { 1: T('elixier', 2) }, kiste: 'R', r: R(`
+v12: { d: 'glut', ex: { W: 'v8' }, mon: 1, zeit: 20, tipp: 'Vier Fackeln, zwei Ufer. Der Haken bringt dich hinüber.', truhe: { 1: T('elixier', 2) }, kiste: 'R', r: R(`
   ..p.~~~~~~~....
   .tp.~~~~~~~.pt.
   ....~~~~~~~.p..
@@ -135,7 +135,7 @@ w8: { d: 'himmel', ex: { W: 'w5' }, mon: 1, merk: [[2, 8], [12, 1], [7, 0], [2, 
   000000000000000
   000000000000000
   000000000000000`) },
-t12: { d: 'turm', ex: { W: 't7' }, mon: 1, zeit: 9, wechsel: 1, tipp: 'Die letzte Kammer: Stein, Feuer und zwölf Fliesen.', truhe: { 1: T('elixier', 3) }, kiste: 'R', r: R(`
+t12: { d: 'turm', ex: { W: 't7' }, mon: 1, zeit: 12, wechsel: 1, tipp: 'Die letzte Kammer: Stein, Feuer und zwölf Fliesen.', truhe: { 1: T('elixier', 3) }, kiste: 'R', r: R(`
   .t.#.......#.t.
   ...#.......#...
   ...#.......#.x.
