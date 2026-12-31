@@ -74,6 +74,11 @@
       { id: 'main', title: 'Klassik-Rekord', key: 'easygames.rico-flap.v1', path: 'endless', order: 'desc', unit: 'Punkte' },
       { id: 'jagd', title: 'Vogeljagd-Rekord', key: 'easygames.rico-flap.v1', path: 'jagd.best', order: 'desc', unit: 'Punkte' }
     ],
+    'sendemast-sumo': [
+      { id: 'main', title: 'Meisterschaft', key: 'sendemast-sumo-highscore', order: 'desc', unit: 'Punkte' },
+      { id: 'wellen', title: 'Endlos-Ansturm', key: 'sendemast-sumo-wellen', order: 'desc', unit: 'Wellen' },
+      { id: 'sterne', title: 'Sterne im Kronenweg', key: 'sendemast-sumo-sterne', order: 'desc', unit: 'Sterne' }
+    ],
     'funkelfall': [
       { id: 'main', title: 'Gesamtpunkte (42 Level)', key: 'funkelfall-v1', path: 'lv.*.p', agg: 'sum', order: 'desc', unit: 'Punkte' }
     ],

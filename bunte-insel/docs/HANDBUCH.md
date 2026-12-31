@@ -13,15 +13,16 @@
 7. 🚗 Fahrzeug-Menü
 8. 🏠 Zuhause, Garten und Bauernhof
 9. 🚪 Gebäude betreten
-10. 🐾 Haustiere und Begleiter
-11. 🧑‍🎤 Figuren und Spielzeugladen
-12. ⭐ Sterne, Sticker und Läden
-13. ⚔️ Kämpfen und Monster
-14. 🕹️ Mini-Spiele und Spielautomaten
-15. 🎪 Themenbereiche
-16. 🗺️ Die Welten
-17. 👥 Mitspielen
-18. 🛟 Hilfe, Eltern, Fehler melden
+10. 🏔️ Neue Gebiete hinter den Welten
+11. 🐾 Haustiere und Begleiter
+12. 🧑‍🎤 Figuren und Spielzeugladen
+13. ⭐ Sterne, Sticker und Läden
+14. ⚔️ Kämpfen und Monster
+15. 🕹️ Mini-Spiele und Spielautomaten
+16. 🎪 Themenbereiche
+17. 🗺️ Die Welten
+18. 👥 Mitspielen
+19. 🛟 Hilfe, Eltern, Fehler melden
 
 ---
 
@@ -172,6 +173,55 @@ Alle massiven Gebäude der Welten haben eine echte Haustür und eine goldene Tü
 - Die Uralte Höhle auf der Rätsel-Insel hat einen Abstieg ins Mini-Spiel.
 - Am Ausgang „Hinausgehen“. Neu betretene Häuser geben ⭐; Sticker für 5, 20 und 40 Gebäude und für 10 Truhen.
 
+### Schlösser, Türme und Schiffe
+
+- Alle Schlösser haben viele Zimmer: Thronsaal, Bibliothek, Musiksaal, Schlossküche, Festsaal, Rüstkammer, Gemächer, Sternwarte, Schatzkammer, Spielzimmer und Wintergarten. Türen verbinden die Zimmer, über die 🪜 Treppe geht es in die nächste Etage.
+- Große Portale findest du am Schloss Sternenglanz (hinten im Thronsaal), an der Kristall-Burg, am Eispalast Frostgipfel, am Königsfels, in der Burg Felsenstein, am Prüfungsturm, auf der Himmelsfestung, an der Drachenburg und am Lichttor in Lunaris.
+- Auch Leuchtturm, Stadt-Uhrturm, Schleier-Turm, Salzige Möwe, Sternenschiff und das Baumhaus im Nimmerland sind offen. In Büro, Bank, Hotel und Kaufhaus der Stadt fährt hinten rechts der 🛗 Aufzug.
+
+### Mitmach-Stationen und Funkelsterne
+
+- Leuchtende Kreise am Boden sind Mitmach-Stationen: Klavier, Zauberkristall, Knöpfe, Laternen, Kochen, Suppe, Tränke mischen, Schmieden, Kanone, Klötze stapeln, Malen, Weben und Rechnen. Jede Station hat drei Stufen (+1, +2 und +3 ⭐).
+- ✨ Funkelsterne sind in jedem Gebäude versteckt: drei in Häusern, fünf in Schlössern, verteilt auf alle Etagen.
+- 🏅 Alle Funkelsterne, die Truhe und eine Station: Das Gebäude ist gemeistert (+4 ⭐, Schloss +8 ⭐). Sticker für 10 Stationen und 10 gemeisterte Gebäude.
+- Setz dich auf Sofas und Throne, leg dich ins Bett, spül das Klo, füttere die Kuh: Fast jedes Möbelstück macht etwas.
+- Auch die offenen Häuser der Hauptinsel und der Stadt, Krankenhaus, Polizei, Feuerwehr, Schule, Kino, Läden und Bahnhöfe sind voll eingerichtet.
+
+---
+
+## 🏔️ Neue Gebiete hinter den Welten
+
+Hinter 19 Welten führt eine Holzbrücke in ein neues Gebiet mit einem Berg, einem Wahrzeichen auf dem Gipfel und einer eigenen Fahrt. Du findest sie im 🧭 Wohin? unter „Orte“.
+
+- 🔭 Gipfel: Folge dem Weg nach oben. Am Gipfel gibt es „Aussicht genießen“ (+2 ⭐ beim ersten Mal).
+- 🛝 Fahrt: Vom Gipfel geht es mit der Rutsche oder Seilbahn hinunter. Im Achterbahn-Berg wartet ein Bahnhof, am Skyline-Ufer auch ein Riesenrad.
+- 💎 Fundstücke: In jedem Gebiet schweben acht Sammelstücke. Einfach berühren (+1 ⭐, das letzte +5 ⭐).
+- 🍄 Sprungpolster schleudern dich hoch in die Luft.
+- 🏅 Gipfel, Fahrt und alle acht Fundstücke geschafft: Das Gebiet ist gemeistert (+5 ⭐).
+- Im Story-Modus öffnet sich ein Gebiet zusammen mit seiner Welt.
+
+| Eintrag | Beschreibung |
+|---|---|
+| 🎢 Achterbahn-Berg | Hinter Freizeitpark · 🎢 Achterbahn · Fundstücke: 🎟️ Goldtickets |
+| 🎡 Skyline-Ufer | Hinter Stadtinsel · 🚡 Seilbahn und 🎡 Riesenrad · Fundstücke: 🏙️ Stadt-Medaillen |
+| 🛟 Rettungs-Kap | Hinter Fellretter-Bucht · 🚡 Seilbahn · Fundstücke: 🦴 Knochen |
+| 🌈 Regenbogen-Gipfel | Hinter Regenbogeninsel · 🛝 Rutsche · Fundstücke: 💖 Leuchtherzen |
+| 🎞️ Grammophon-Hügel | Hinter Dampfer-Hafen · 🛝 Rutsche · Fundstücke: 🎬 Filmrollen |
+| 🌋 Vulkan Glutkrone | Hinter Drachenhöhen · 🛝 Rutsche · Fundstücke: 🥚 Drachen-Eier |
+| 🧱 Würfelberge | Hinter Bauland · 🛝 Rutsche · Fundstücke: 💎 Edelstein-Blöcke |
+| 🏆 Pokal-Hügel | Hinter Fußball-Insel · 🛝 Rutsche · Fundstücke: ⚽ Goldbälle |
+| 🌱 Bohnenranken-Tal | Hinter Märchenland · 🛝 Rutsche · Fundstücke: 🌹 Zauberrosen |
+| 🔑 Sternenklippe | Hinter Schlüsselreich · 🚡 Seilbahn · Fundstücke: 🌟 Sternsplitter |
+| 🪼 Quallenwiese | Hinter Schwammi-Bucht · 🛝 Rutsche · Fundstücke: 🐚 Muscheln |
+| 🗿 Hochland der Uralten | Hinter Rätsel-Insel · 🚡 Seilbahn · Fundstücke: 🌀 Runensteine |
+| 🔮 Kristallschlucht | Hinter Zotik & Lunaris · 🚡 Seilbahn · Fundstücke: 🔷 Mondkristalle |
+| 🎧 Klanghügel | Hinter Radio-Insel · 🛝 Rutsche · Fundstücke: 🎵 Goldene Noten |
+| 🌠 Sternschnuppen-Kap | Hinter Wunsch-Insel · 🚡 Seilbahn · Fundstücke: ⭐ Sternschnuppen |
+| 🌾 Wildgras-Safari | Hinter Taschi-Land · 🛝 Rutsche · Fundstücke: 🥚 Taschi-Eier |
+| 🍄 Pilzgipfel | Hinter Hüpfland · 🛝 Rutsche · Fundstücke: 🪙 Riesenmünzen |
+| 💠 Schwebende Prismen | Hinter Prisma-Archipel · 🚡 Seilbahn · Fundstücke: 🔺 Prismen |
+| 🌳 Riesenbaum-Hain | Hinter Wald-Insel · 🛝 Rutsche · Fundstücke: 🌰 Zaubereicheln |
+
 ---
 
 ## 🐾 Haustiere und Begleiter
@@ -261,7 +311,7 @@ Brücken führen von der Hauptinsel zu den Welten. Im Story-Modus öffnen sie si
 
 **🕹️ Spiele:** 🏳️‍🌈 Portal zu Pride City (Regenbogenwelt) · 🪽 Portal zu AERU (Drachenwelt) · 🎙️ Portal zu AnMaCha – Der Podcast (Radiowelt) · 🛒 Portal zu Marktrausch (Stadt) · 🗺️ Schatzmeister Piet – Schatzsuche · ⛳ Minigolf (Fußball-Insel) · 🦕 Dino-Ausgrabung (Rätsel-Insel) · 🍭 Zuckerland (Regenbogeninsel) · 🔭 Sternwarte (Hauptinsel) · 🏆 Fußball-Turnier (Pokal) · 🕹️ Greifer-Automat (Spielzeug-Land) · 💠 Tor zum Zotik-Spiel (Schwesterspiel) · 🚁 Heli-Rettung (Spielautomat) · 🚕 Taxi-Rush (Spielautomat) · 🥫 Dosen-Knall (Spielautomat) · 💃 Pride-Disco (Spielautomat) · 🏗️ Hafen-Kran (Spielautomat) · 🐶 Fellretter-Sprint (Spielautomat) · 🏗️ Pixel-Plan (Spielautomat) · 💧 Strömungs-Rätsel (Spielautomat) · ⚔️ Elementar-Kampf (Spielautomat) · 📻 Frequenz-Dreher (Spielautomat) · 🦋 Schmetterlinge fangen (Spielautomat) · 🚦 Ampel-Held (Spielautomat) · 🎠 Karussell-Ringe (Spielautomat) · 🌈 Farben-Suche (Spielautomat) · 🎣 Fische fangen (Spielautomat) · 🥚 Drachen-Eier (Spielautomat) · 🐶 Welpen-Suche (Spielautomat) · ⚽ Elfmeter (Spielautomat) · 🔷 Formen-Suche (Spielautomat) · 🎵 Noten-Fang (Spielautomat) · ⭐ Sternschnuppen (Spielautomat) · 🗝️ Schatten-Jagd (Spielautomat) · 🚀 Weltenreise (Spielautomat) · 🔥 Zauber-Suche (Spielautomat) · 🦖 Hüpf-Abenteuer (Spielautomat) · 🫧 Blasen-Pop (Spielautomat)
 
-**📍 Orte:** 🕳️ Geheime Schlucht (Wunsch-Insel) · 🗼 Aussichtsturm (Wunsch-Insel) · 🏟️ Schattenarena (Wunsch-Insel) · 🔬 Professor Ulme (Taschi-Labor) · 🌀 Taschi-Portal (zum Taschi-Spiel) · 💖 Taschi-Heilhaus · 🗿 Statue von Professor Ulme · 🎈 Heißluftballon · ⚽ Fußballplatz (Eingang) · ⭐ Wunschbrunnen (Märchenland) · 🏰 Schloss Sternenglanz · ❄️ Eispalast Frostgipfel (Eisberg) · 🦁 Königsfels (Savanne) · 🏴‍☠️ Piratenschiff „Salzige Möwe“ · 🧜 Perlenlagune · 🪔 Wüsten-Basar (Wunschgeist) · 🐉 Drachenhöhle (Drachenei) · 🗽 Statue des Lichtwanderers Lio · 🌴 Strand der Freunde (Sternfrüchte) · 🕰️ Dämmerstadt & Uhrturm · 🏰 Kristall-Burg (Licht-Rätsel) · 🌲 Wald der Schatten · 🗼 Schleier-Turm · 🚀 Sternen-Hafen & Schlüsselschwert-Mobil · 🍄 Wuschel-Dorf & Laden · 🦀 Die Knusper-Krabbe (Restaurant & Burger braten) · 🍍 Schwammis Fruchthaus, Sternchen & Sunny · 🪼 Quallenfeld (Quallenfischen) · 🛁 Heldenheim & Wannen-Mobil · 🏕️ Waldlager & Händlerin Fenja (Wald-Insel) · 🗿 Titanenkreis (Wald-Insel) · 🗝️ Schattenhain (Wald-Insel) · 🌙 Mondlichtung (Wald-Insel) · 🎬 Tintenschlucht (Wald-Insel) · 🫧 Muschelstrand (Wald-Insel) · 🏯 Prüfungsturm (Rätsel-Verlies) · 🥚 Kapsel-Schrein (Kapselmonster) · ⚒️ Schmiede (Schwert verbessern) · 🕳️ Uralte Höhle (Mini-Spiel) · 🌙 Nimmerland (Fee Glimmer, Fliegen) · 🌴 Dschungel & Honigwald · 🧸 Spielzeug-Land · 🎃 Gruselhügel · 🏖️ Strand der Träume · 🤖 Roboter-Ecke · 🏢 Park-Büro (Park-Tycoon) · 🚗 Autoscooter · 📡 Funkturm (13 Sender) · 💧 Lunaris: Kristallbrunnen & Markt · ⚒️ Lunaris: Boros Schmiede · ⚙️ Lunaris: Professoriums Werkstatt (Nautilux) · 🗼 Lunaris: Mondblick-Hügel · 🌲 Lunaris: Mondwald & Mondtor · 🔥 Lunaris: Camp der Weltenreisenden · 🐺 Lunaris: Risstor (Mondwolf) · 🌀 Lunaris: Weltentore · 🦊 Lunaris: Zotik-Statue
+**📍 Orte:** 🕳️ Geheime Schlucht (Wunsch-Insel) · 🗼 Aussichtsturm (Wunsch-Insel) · 🏟️ Schattenarena (Wunsch-Insel) · 🔬 Professor Ulme (Taschi-Labor) · 🌀 Taschi-Portal (zum Taschi-Spiel) · 💖 Taschi-Heilhaus · 🗿 Statue von Professor Ulme · 🎈 Heißluftballon · ⚽ Fußballplatz (Eingang) · ⭐ Wunschbrunnen (Märchenland) · 🏰 Schloss Sternenglanz · ❄️ Eispalast Frostgipfel (Eisberg) · 🦁 Königsfels (Savanne) · 🏴‍☠️ Piratenschiff „Salzige Möwe“ · 🧜 Perlenlagune · 🪔 Wüsten-Basar (Wunschgeist) · 🐉 Drachenhöhle (Drachenei) · 🗽 Statue des Lichtwanderers Lio · 🌴 Strand der Freunde (Sternfrüchte) · 🕰️ Dämmerstadt & Uhrturm · 🏰 Kristall-Burg (Licht-Rätsel) · 🌲 Wald der Schatten · 🗼 Schleier-Turm · 🚀 Sternen-Hafen & Schlüsselschwert-Mobil · 🍄 Wuschel-Dorf & Laden · 🦀 Die Knusper-Krabbe (Restaurant & Burger braten) · 🍍 Schwammis Fruchthaus, Sternchen & Sunny · 🪼 Quallenfeld (Quallenfischen) · 🛁 Heldenheim & Wannen-Mobil · 🏕️ Waldlager & Händlerin Fenja (Wald-Insel) · 🗿 Titanenkreis (Wald-Insel) · 🗝️ Schattenhain (Wald-Insel) · 🌙 Mondlichtung (Wald-Insel) · 🎬 Tintenschlucht (Wald-Insel) · 🫧 Muschelstrand (Wald-Insel) · 🏯 Prüfungsturm (Rätsel-Verlies) · 🥚 Kapsel-Schrein (Kapselmonster) · ⚒️ Schmiede (Schwert verbessern) · 🕳️ Uralte Höhle (Mini-Spiel) · 🌙 Nimmerland (Fee Glimmer, Fliegen) · 🌴 Dschungel & Honigwald · 🧸 Spielzeug-Land · 🎃 Gruselhügel · 🏖️ Strand der Träume · 🤖 Roboter-Ecke · 🏢 Park-Büro (Park-Tycoon) · 🚗 Autoscooter · 📡 Funkturm (13 Sender) · 💧 Lunaris: Kristallbrunnen & Markt · ⚒️ Lunaris: Boros Schmiede · ⚙️ Lunaris: Professoriums Werkstatt (Nautilux) · 🗼 Lunaris: Mondblick-Hügel · 🌲 Lunaris: Mondwald & Mondtor · 🔥 Lunaris: Camp der Weltenreisenden · 🐺 Lunaris: Risstor (Mondwolf) · 🌀 Lunaris: Weltentore · 🦊 Lunaris: Zotik-Statue · 🎢 Achterbahn-Berg · 🎡 Skyline-Ufer · 🛟 Rettungs-Kap · 🌈 Regenbogen-Gipfel · 🎞️ Grammophon-Hügel · 🌋 Vulkan Glutkrone · 🧱 Würfelberge · 🏆 Pokal-Hügel · 🌱 Bohnenranken-Tal · 🔑 Sternenklippe · 🪼 Quallenwiese · 🗿 Hochland der Uralten · 🔮 Kristallschlucht · 🎧 Klanghügel · 🌠 Sternschnuppen-Kap · 🌾 Wildgras-Safari · 🍄 Pilzgipfel · 💠 Schwebende Prismen · 🌳 Riesenbaum-Hain
 
 **🚗 Fahrzeuge:** 🚗 Auto · 🚕 Taxi · 🚗 Autoscooter · 🏍️ Motorrad · 🚓 Polizeiauto · 🚑 Krankenwagen · 🚒 Feuerwehr · 🚌 Bus · 🚜 Traktor · 🌾 Mähdrescher · 🚲 Fahrrad · 🛴 Tretroller · 🦽 Rollator · 🛹 Skateboard · 🌿 Aufsitzmäher · 🏎️ RC-Auto · ⛵ Segelboot · 🚁 RC-Hubschrauber · 🚁 Hubschrauber · 🗝️ Schlüsselschwert-Mobil · ☁️ Goldene Flugwolke · 🐲 Reit-Drache Zündel · 🐕 Fellnasen-Mobil · 🛁 Wannen-Mobil · 🛸 Aqua-Gleiter · 🛶 Floß (Wunsch-Insel) · 🎈 Funken-Ballon (Heißluftballon) · 🚢 Nautilux (Luftschiff) · 🚘 Limousine · 🧸 Rutschauto · 🏎️ Flitzer-Kart (Hüpfland) · 🦕 Dino Tupfi (Hüpfland) · 🍦 Eiswagen · 🏎️ Ki-Blitz-Roadster · 🚘 Runen-Duell-Coupé · 🛻 Datenhain-Buggy
 

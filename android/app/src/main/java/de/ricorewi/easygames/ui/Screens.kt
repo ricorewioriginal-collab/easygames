@@ -45,8 +45,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.ricorewi.easygames.BuildConfig
@@ -64,10 +66,8 @@ fun HomeScreen(s: UiState, nav: Nav, a: Actions) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.size(46.dp).clip(RoundedCornerShape(12.dp)).background(EG.grad))
-                Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    GradientTitle("easygames")
+                    Image(painterResource(R.drawable.wordmark), "easygames", Modifier.height(38.dp))
                     Text("${s.games.size} Spiele · ${s.games.count { it.status.installed }} installiert", color = EG.muted, fontSize = 13.sp)
                 }
                 IconButton(onClick = { nav.showLibrary("all") }) { Icon(Icons.Filled.Search, "Suchen", tint = EG.text) }
@@ -88,6 +88,7 @@ fun HomeScreen(s: UiState, nav: Nav, a: Actions) {
         }
         val fresh = s.games.filter { it.status.isNew }
         if (fresh.isNotEmpty()) item { GameRow("Neu bei easygames", fresh, s, nav, action = "Alle") { nav.showLibrary("new") } }
+        item { PromoRow(a) }
         // automatisch aus dem Katalog (promo/<id>-trailer-*.mp4, weitere: -trailer2-…), Video lädt online; jeder Trailer eine Karte
         val trailers = s.games.flatMap { g -> g.game.trailers.ifEmpty { listOfNotNull(g.game.trailer) }.mapIndexed { i, t -> Triple(g, i, t) } }
         if (trailers.isNotEmpty()) item {
@@ -133,6 +134,34 @@ fun GameRow(title: String, list: List<GameUi>, s: UiState, nav: Nav, action: Str
         SectionTitle(title, action = action, onAction = onAction)
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(list, key = { it.game.id }) { g -> GameCard(g, s, 132.dp) { nav.open(Screen.Detail(g.game.id)) } }
+        }
+    }
+}
+
+/** Eigenwerbung: die anderen Angebote von RicoReWi. Bilder liegen im APK, damit sie auch offline und sofort da sind. */
+private class Promo(val title: String, val text: String, val action: String, val url: String, val image: Int)
+
+private val PROMOS = listOf(
+    Promo("RicoReWi Radio", "Dreizehn Sender, rund um die Uhr – mit Charts, Magazin und Wunschbox.", "Jetzt reinhören", "https://www.ricorewi-radio.de/", R.drawable.promo_radio),
+    Promo("RicoReWi", "Musik, Medien, Geschichten und digitale Welten. Ein Kopf, tausend Ideen.", "Zur Homepage", "https://www.ricorewi.de/", R.drawable.promo_home),
+    Promo("Pride by RicoReWi", "Wissen, Geschichte, Kultur und Vielfalt rund um LGBTQIA+.", "Entdecken", "https://pride.ricorewi.de/", R.drawable.promo_pride),
+)
+
+@Composable
+private fun PromoRow(a: Actions) {
+    Column {
+        SectionTitle("Mehr von RicoReWi")
+        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(PROMOS, key = { it.url }) { p ->
+                Column(Modifier.width(270.dp).clip(RoundedCornerShape(20.dp)).background(EG.surface).border(1.dp, EG.line, RoundedCornerShape(20.dp)).clickable { a.open(p.url) }) {
+                    Image(painterResource(p.image), null, Modifier.fillMaxWidth().height(142.dp), contentScale = ContentScale.Crop)
+                    Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+                        Text(p.title, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, maxLines = 1)
+                        Text(p.text, color = EG.muted, fontSize = 13.sp, minLines = 3, maxLines = 6, overflow = TextOverflow.Ellipsis)
+                        Text(p.action + "  ›", Modifier.padding(top = 8.dp), color = EG.cyan, fontWeight = FontWeight.Bold, fontSize = 13.5.sp)
+                    }
+                }
+            }
         }
     }
 }
@@ -269,7 +298,9 @@ fun MoreScreen(s: UiState, a: Actions) {
             Info("Version", BuildConfig.VERSION_NAME + if (s.appUpdate != null) "  ·  Version ${s.appUpdate.versionName} verfügbar" else "")
             if (s.appUpdate != null) Line("Neue App-Version herunterladen", "easygames ${s.appUpdate.versionName}", a::appUpdate)
             Line("easygames im Browser", "ricorewioriginal-collab.github.io/easygames") { a.open(Origin.PUBLIC) }
-            Line("RicoReWi Radio", "Radio, Spiele und Apps von RicoReWi") { a.open("https://www.ricorewi-radio.de/") }
+        }
+        Group("Mehr von RicoReWi") {
+            PROMOS.forEach { p -> Line(p.title, p.url.removePrefix("https://").removePrefix("www.").removeSuffix("/")) { a.open(p.url) } }
         }
         Group("Unterstützen") {
             Line("☕ Kaffee spendieren", "Alle Spiele sind kostenlos – jede Spende hilft, neue zu bauen") { a.open("https://buymeacoffee.com/easygames") }

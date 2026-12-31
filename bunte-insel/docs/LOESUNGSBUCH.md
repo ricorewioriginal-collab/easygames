@@ -4,25 +4,256 @@
 
 ## Inhalt
 
-1. 📖 Die Inselreise Schritt für Schritt
-2. 🔓 Story: Welten freischalten
-3. 📜 Inselgeschichten
-4. 🗿 Rätsel-Insel der Uralten
-5. 🌲 Wald-Insel (hier wird gekämpft)
-6. 🗝️ Schlüsselreich
-7. 🧽 Schwammi-Bucht
-8. 🎠 Märchenland
-9. 🌊 Weitere Welten
-10. 🌀 Taschi-Land: das Portal zum Taschi-Spiel
-11. 🌀 Spiel-Portale & Welten-Shows
-12. 💞 Freundschaft mit Bewohnern
-13. 🌠 Wunsch-Insel (hinter dem Schlüsselreich)
-14. 🎪 Themenbereiche
-15. 🍄 Hüpfland (Insel im Westen)
-16. 📋 Alle Aufgaben der Welten
-17. 🏅 Alle Sticker
-18. 🔑 Geheimcodes
-19. 💡 Tipps und Tricks
+1. 🏰 Gebäude meistern
+2. 🏔️ Neue Gebiete: alle Fundstücke
+3. 📖 Die Inselreise Schritt für Schritt
+4. 🔓 Story: Welten freischalten
+5. 📜 Inselgeschichten
+6. 🗿 Rätsel-Insel der Uralten
+7. 🌲 Wald-Insel (hier wird gekämpft)
+8. 🗝️ Schlüsselreich
+9. 🧽 Schwammi-Bucht
+10. 🎠 Märchenland
+11. 🌊 Weitere Welten
+12. 🌀 Taschi-Land: das Portal zum Taschi-Spiel
+13. 🌀 Spiel-Portale & Welten-Shows
+14. 💞 Freundschaft mit Bewohnern
+15. 🌠 Wunsch-Insel (hinter dem Schlüsselreich)
+16. 🎪 Themenbereiche
+17. 🍄 Hüpfland (Insel im Westen)
+18. 📋 Alle Aufgaben der Welten
+19. 🏅 Alle Sticker
+20. 🔑 Geheimcodes
+21. 💡 Tipps und Tricks
+
+---
+
+## 🏰 Gebäude meistern
+
+So bekommst du die Medaille „gemeistert“ für ein Haus oder Schloss.
+
+- 1. Geh durch alle Zimmer und Etagen. Ein Funkelstern schwebt etwa in Bauchhöhe und dreht sich. Die Anzeige sagt dir, wie viele noch fehlen.
+- 2. Öffne die Truhe (in Schlössern steht je Etage eine).
+- 3. Spiel eine Mitmach-Station: einfach an den leuchtenden Kreis stellen und A drücken.
+- Klavier, Kristall, Knöpfe, Laternen: Reihenfolge anschauen und genauso nachdrücken. Sie wird jede Runde um eins länger.
+- Schmieden und Kanone: drücken, wenn der Zeiger im grünen Feld ist. Stapeln: loslassen, wenn das Teil genau über dem Turm steht.
+- Kochen, Suppe, Mischen: die Zutaten in der gezeigten Reihenfolge antippen. Malen und Weben: das kleine Vorbild Feld für Feld nachmalen.
+- Weite Wege: Der Eispalast liegt am Fuß des Eisbergs, der Königsfels am Fuß des Löwenfelsens, die Tür der Salzigen Möwe auf dem Deck am Heck, die Himmelsfestung erreichst du mit dem Lichtlift der Rätsel-Insel.
+
+---
+
+## 🏔️ Neue Gebiete: alle Fundstücke
+
+So meisterst du ein Gebiet: erst zu Fuß auf den Gipfel und die Aussicht genießen, dann hinunterfahren, dann die acht Fundstücke suchen. Die Angaben gelten vom Torbogen aus gesehen: vorne ist beim Tor, hinten am Strand gegenüber.
+
+### 🎢 Achterbahn-Berg: 🎟️ Goldtickets
+
+- 1. hinten links, am Hang
+- 2. in der Mitte links, unten
+- 3. hinten, am Hang
+- 4. in der Mitte rechts, am Hang
+- 5. hinten links, unten
+- 6. in der Mitte links, am Hang
+- 7. in der Mitte rechts, unten
+- 8. hinten links, unten
+
+### 🎡 Skyline-Ufer: 🏙️ Stadt-Medaillen
+
+- 1. vorne, unten
+- 2. vorne rechts, unten
+- 3. hinten, unten
+- 4. in der Mitte links, am Hang
+- 5. vorne, unten
+- 6. hinten links, oben am Gipfel
+- 7. hinten, oben am Gipfel
+- 8. vorne links, unten
+
+### 🛟 Rettungs-Kap: 🦴 Knochen
+
+- 1. vorne rechts, unten
+- 2. hinten, oben am Gipfel
+- 3. hinten, unten
+- 4. vorne rechts, unten
+- 5. vorne, unten
+- 6. vorne links, unten
+- 7. hinten rechts, am Hang
+- 8. in der Mitte, am Hang
+
+### 🌈 Regenbogen-Gipfel: 💖 Leuchtherzen
+
+- 1. vorne, unten
+- 2. vorne rechts, unten
+- 3. in der Mitte rechts, oben am Gipfel
+- 4. hinten, unten
+- 5. in der Mitte links, am Hang
+- 6. vorne links, unten
+- 7. in der Mitte rechts, unten
+- 8. in der Mitte links, unten
+
+### 🎞️ Grammophon-Hügel: 🎬 Filmrollen
+
+- 1. in der Mitte links, am Hang
+- 2. hinten, unten
+- 3. vorne links, unten
+- 4. hinten, oben am Gipfel
+- 5. in der Mitte rechts, unten
+- 6. in der Mitte links, unten
+- 7. vorne, unten
+- 8. hinten, oben am Gipfel
+
+### 🌋 Vulkan Glutkrone: 🥚 Drachen-Eier
+
+- 1. in der Mitte links, unten
+- 2. in der Mitte, am Hang
+- 3. vorne, unten
+- 4. in der Mitte links, unten
+- 5. vorne links, am Hang
+- 6. in der Mitte rechts, am Hang
+- 7. hinten, oben am Gipfel
+- 8. hinten, am Hang
+
+### 🧱 Würfelberge: 💎 Edelstein-Blöcke
+
+- 1. vorne, unten
+- 2. vorne links, unten
+- 3. in der Mitte links, unten
+- 4. in der Mitte links, am Hang
+- 5. in der Mitte rechts, unten
+- 6. vorne rechts, unten
+- 7. in der Mitte, unten
+- 8. hinten, unten
+
+### 🏆 Pokal-Hügel: ⚽ Goldbälle
+
+- 1. in der Mitte rechts, oben am Gipfel
+- 2. vorne rechts, unten
+- 3. hinten, oben am Gipfel
+- 4. hinten, oben am Gipfel
+- 5. in der Mitte rechts, unten
+- 6. hinten, unten
+- 7. hinten rechts, unten
+- 8. hinten links, unten
+
+### 🌱 Bohnenranken-Tal: 🌹 Zauberrosen
+
+- 1. vorne rechts, am Hang
+- 2. vorne rechts, unten
+- 3. hinten rechts, unten
+- 4. in der Mitte links, unten
+- 5. hinten links, unten
+- 6. in der Mitte rechts, unten
+- 7. vorne, unten
+- 8. in der Mitte links, am Hang
+
+### 🔑 Sternenklippe: 🌟 Sternsplitter
+
+- 1. in der Mitte, unten
+- 2. in der Mitte rechts, unten
+- 3. in der Mitte links, unten
+- 4. hinten, am Hang
+- 5. vorne, unten
+- 6. in der Mitte links, am Hang
+- 7. in der Mitte, oben am Gipfel
+- 8. vorne, unten
+
+### 🪼 Quallenwiese: 🐚 Muscheln
+
+- 1. in der Mitte links, am Hang
+- 2. hinten rechts, am Hang
+- 3. in der Mitte links, unten
+- 4. vorne, unten
+- 5. vorne rechts, unten
+- 6. in der Mitte rechts, unten
+- 7. in der Mitte rechts, am Hang
+- 8. vorne rechts, unten
+
+### 🗿 Hochland der Uralten: 🌀 Runensteine
+
+- 1. in der Mitte links, am Hang
+- 2. hinten rechts, unten
+- 3. vorne rechts, unten
+- 4. vorne, unten
+- 5. in der Mitte links, am Hang
+- 6. in der Mitte, oben am Gipfel
+- 7. hinten, oben am Gipfel
+- 8. vorne, unten
+
+### 🔮 Kristallschlucht: 🔷 Mondkristalle
+
+- 1. in der Mitte links, unten
+- 2. in der Mitte links, am Hang
+- 3. hinten links, am Hang
+- 4. hinten, oben am Gipfel
+- 5. vorne rechts, unten
+- 6. in der Mitte rechts, am Hang
+- 7. hinten rechts, unten
+- 8. vorne links, unten
+
+### 🎧 Klanghügel: 🎵 Goldene Noten
+
+- 1. hinten rechts, am Hang
+- 2. in der Mitte rechts, unten
+- 3. in der Mitte rechts, am Hang
+- 4. hinten links, unten
+- 5. in der Mitte links, unten
+- 6. hinten, am Hang
+- 7. hinten links, unten
+- 8. vorne rechts, unten
+
+### 🌠 Sternschnuppen-Kap: ⭐ Sternschnuppen
+
+- 1. vorne links, unten
+- 2. vorne, unten
+- 3. vorne, unten
+- 4. in der Mitte rechts, unten
+- 5. in der Mitte links, unten
+- 6. in der Mitte links, unten
+- 7. in der Mitte rechts, unten
+- 8. hinten rechts, am Hang
+
+### 🌾 Wildgras-Safari: 🥚 Taschi-Eier
+
+- 1. hinten, oben am Gipfel
+- 2. in der Mitte links, am Hang
+- 3. vorne links, unten
+- 4. hinten, unten
+- 5. in der Mitte rechts, unten
+- 6. hinten rechts, am Hang
+- 7. in der Mitte, unten
+- 8. hinten, am Hang
+
+### 🍄 Pilzgipfel: 🪙 Riesenmünzen
+
+- 1. hinten, am Hang
+- 2. hinten links, unten
+- 3. in der Mitte rechts, am Hang
+- 4. hinten links, am Hang
+- 5. in der Mitte links, unten
+- 6. vorne rechts, unten
+- 7. in der Mitte links, unten
+- 8. hinten rechts, unten
+
+### 💠 Schwebende Prismen: 🔺 Prismen
+
+- 1. hinten, oben am Gipfel
+- 2. hinten rechts, unten
+- 3. vorne, unten
+- 4. hinten links, oben am Gipfel
+- 5. vorne links, am Hang
+- 6. in der Mitte links, unten
+- 7. hinten, am Hang
+- 8. in der Mitte, unten
+
+### 🌳 Riesenbaum-Hain: 🌰 Zaubereicheln
+
+- 1. vorne, unten
+- 2. in der Mitte rechts, unten
+- 3. vorne links, unten
+- 4. hinten rechts, am Hang
+- 5. vorne rechts, unten
+- 6. hinten links, am Hang
+- 7. in der Mitte rechts, am Hang
+- 8. vorne, unten
 
 ---
 
@@ -597,8 +828,8 @@ Eine bunte Hüpf-Insel über die Brücke im Westen (🧭 → „Hüpfland“). P
 - 🐟 Fische im Sammelbuch: 0 von 14 (am See & Strand angeln)
 - 🐞 Käfer im Sammelbuch: 0 von 14 (Kescher im Gras)
 - 🐚 Funde im Sammelbuch: 0 von 14 (glitzernde Stellen am Strand)
-- 🎪 Heute: Angelfest – Heute beißen die Fische besser – seltene sind dreimal so oft da, und die ersten 5 Fänge geben extra ⭐!
-- 🌟 Tagesglück: heute 🦪 Perlmuschel fangen (+2 ⭐)
+- 🏖️ Heute: Buddel-Fest – Heute glitzert der Strand an mehr Stellen – seltene Funde sind häufiger, die ersten 5 geben extra ⭐!
+- 🌟 Tagesglück: heute 🐢 Wasserschildi fangen (+2 ⭐)
 
 ### 🎬 Dampfer-Hafen
 
@@ -709,9 +940,18 @@ Eine bunte Hüpf-Insel über die Brücke im Westen (🧭 → „Hüpfland“). P
 
 ### 🚪 Gebäude erkunden
 
-- 🚪 Gebäude betreten: 0 von 49 (5 für den Sticker)
+- 🏅 Gebäude gemeistert (Funkelsterne, Truhe, Station): 0 von 67
+- 🚪 Gebäude betreten: 0 von 67 (5 für den Sticker)
 - 🏘️ 20 verschiedene Gebäude betreten
 - 🎁 Schatztruhen in Gebäuden öffnen: 0 von 10
+
+### 🏔️ Neue Gebiete
+
+- 🎢 Gebiete entdecken: 0 von 19 (als Nächstes: Achterbahn-Berg)
+- 🔭 Gipfel bezwingen: 0 von 19
+- 🛝 Rutschen, Seilbahnen und Achterbahn fahren: 0 von 19
+- 💎 Fundstücke sammeln: 0 von 152
+- 🏅 Gebiete meistern (Gipfel, Fahrt und alle Fundstücke): 0 von 19
 
 ### 📜 Inselgeschichten · 🌟 Fest der Welten
 
@@ -855,6 +1095,14 @@ So bekommst du jeden Sticker:
 | 🦖 Hüpf-Profi | Schaffe das Hüpf-Abenteuer am Automaten |
 | 🪨 Brocko-Kitzler | Kitzle Felsenkönig Brocko in seiner Burg durch |
 | 🌞 Hüpf-Held | Schaffe die Geschichte des Hüpflands (Der Sonnenstern) |
+| 🏔️ Pfadfinder | Entdecke 5 neue Gebiete hinter den Welten |
+| 🧗 Entdecker-Legende | Entdecke alle 19 neuen Gebiete |
+| 🔭 Gipfelstürmer | Genieße die Aussicht auf 5 Gipfeln |
+| 🦅 Bergheld | Bezwinge alle 19 Gipfel |
+| 💎 Spürnase | Finde alle 8 Fundstücke in einem Gebiet |
+| 👑 Meisterfinder | Finde alle Fundstücke in allen 19 Gebieten |
+| 🎹 Mitmach-Meister | Schaffe 10 Mitmach-Stationen in Häusern und Schlössern |
+| 🏰 Schlossherr | Meistere 10 Gebäude: alle Funkelsterne, Truhe und eine Station |
 | 🏛️ Museums-Forscher | Bring Ida 10 Stücke ins Inselmuseum |
 | 💭 Wunscherfüller | Erfülle an einem Tag alle 3 Wünsche der Bewohner |
 | 🛠️ Bastelprofi | Bastle 5 verschiedene Sachen an Bennos Bastelbank |

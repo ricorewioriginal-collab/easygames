@@ -50,7 +50,7 @@ BI.createFun = function (G) {
   }
 
   /* ---------- Bälle ---------- */
-  const balls = [], ballGeo = (() => { const b = new BI.Batch(); b.sph(0, 0, 0, .45, 0xffffff, 1); for (const [x, y, z] of [[.4, 0, 0], [-.4, 0, 0], [0, .4, 0], [0, -.4, 0], [0, 0, .4], [0, 0, -.4]]) b.sph(x, y, z, .17, 0x23262d, 0); return b.mesh(BI.mat()).geometry; })();
+  const balls = [], ballGeo = (() => { const b = new BI.Batch(1); b.sph(0, 0, 0, .45, 0xffffff, 1); for (const [x, y, z] of [[.4, 0, 0], [-.4, 0, 0], [0, .4, 0], [0, -.4, 0], [0, 0, .4], [0, 0, -.4]]) b.sph(x, y, z, .17, 0x23262d, 0); return b.mesh(BI.mat()).geometry; })();
   F.balls = balls;
   F.ball = function () {
     const o = origin(); if (balls.length >= 3) { const old = balls.shift(); scene.remove(old.m); }
@@ -150,7 +150,7 @@ BI.createFun = function (G) {
   }
 
   /* ---------- Bäume hauen (Blätter, Äpfel, Sterne – der Baum wackelt und gibt nach 8 Treffern auf) ---------- */
-  const apples = [], appleGeo = (() => { const b = new BI.Batch(); b.sph(0, 0, 0, .22, 0xe83a3a, 1); b.cyl(0, .18, 0, .02, .02, .14, 0x6b4a2a, 4); return b.mesh(BI.mat()).geometry; })();
+  const apples = [], appleGeo = (() => { const b = new BI.Batch(1); b.sph(0, 0, 0, .22, 0xe83a3a, 1); b.cyl(0, .18, 0, .02, .02, .14, 0x6b4a2a, 4); return b.mesh(BI.mat()).geometry; })();
   for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(appleGeo, BI.mat()); m.visible = false; scene.add(m); apples.push({ m, on: false, x: 0, y: 0, z: 0, vy: 0, t: 0 }); }
   function apple(T) { const a = apples.find(q => !q.on) || apples[0]; a.on = true; a.m.visible = true; a.x = T.x + (Math.random() - .5) * 2.4; a.z = T.z + (Math.random() - .5) * 2.4; a.y = (T.top || 3.5) - .6; a.vy = 0; a.t = 40; }
   const userTrees = () => (G.userTrees ? G.userTrees() : []);

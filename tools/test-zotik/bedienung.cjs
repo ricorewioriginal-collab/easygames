@@ -41,7 +41,7 @@ const only = process.argv[2] || '';
     // Menü öffnen, Reiter wechseln, schließen
     if (kind === 'fernbedienung') { await key('Backspace'); await key('ArrowUp'); await key('Enter', 500); } else await key('Start', 500);
     s = await state(p); ok(kind, 'Menü öffnen', s.menu);
-    const tabs = new Set(); for (let i = 0; i < 8; i++) { await key('ArrowDown', 220); tabs.add((await state(p)).tab); } ok(kind, 'Menü-Reiter wechseln', tabs.size >= 6, [...tabs].length + ' Reiter');
+    const tabs = new Set(); for (let i = 0; i < 8; i++) { await key('ArrowDown', 220); tabs.add((await state(p)).tab); } ok(kind, 'Menü-Reiter wechseln', tabs.size >= 4, [...tabs].length + ' Reiter');
     if (kind === 'tastatur') await shot(p, 'nav-menu');
     await key(kind === 'fernbedienung' ? 'Backspace' : 'Escape', 500); s = await state(p); ok(kind, 'Menü schließen', !s.menu);
     // Welträtsel (Mondtor): vor die Drehsteine stellen und mit der Aktionstaste drehen

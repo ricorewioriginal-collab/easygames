@@ -29,8 +29,10 @@ BI.buildEnterable = function (c, o) {
   for (const sd of [-1, 1]) st.box(cx + sd * GAP, 0, (fa0 + fa1) / 2, .14, DH, T + .12, 0x8a5a33); st.box(cx, DH - .1, (fa0 + fa1) / 2, GAP * 2 + .3, .14, T + .12, 0x8a5a33);
   // Boden innen + Fußmatte vor der Tür
   const floorC = shop ? 0xf0e2c8 : pick([0xd9b88a, 0xe2c79a, 0xcfae80]);
-  st.rect(x0 + T, z0 + T, x1 - T, z1 - T, ROADY + .01, floorC);
-  if (shop) for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2) st.rect(x0 + T + i * (w - 2 * T) / 6, z0 + T + j * (d - 2 * T) / 5, x0 + T + (i + 1) * (w - 2 * T) / 6, z0 + T + (j + 1) * (d - 2 * T) / 5, ROADY + .012, 0xe2d2b0);
+  const hall = o.civic && !/Hütte|Scheune|Café/.test(o.title || ''); void floorC;
+  if (hall) { const nx = Math.max(2, Math.round((w - 2 * T) / 1.5)), nz = Math.max(2, Math.round((d - 2 * T) / 1.5)), a = (w - 2 * T) / nx, e = (d - 2 * T) / nz, zwei = new THREE.Color(wall).lerp(new THREE.Color(0x9ab0c8), .55).getHex(); st.mt = -1; st.rect(x0 + T, z0 + T, x1 - T, z1 - T, ROADY + .008, 0xa8a29a); for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) st.rect(x0 + T + i * a + .02, z0 + T + j * e + .02, x0 + T + (i + 1) * a - .02, z0 + T + (j + 1) * e - .02, ROADY + .014, (i + j) & 1 ? zwei : 0xf2ece2); }
+  else { st.mt = BI.TEX.holz; st.rect(x0 + T, z0 + T, x1 - T, z1 - T, ROADY + .01, shop ? 0xc89a68 : 0xb8824e); } st.mt = 0;
+  if (0) for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2) st.rect(x0 + T + i * (w - 2 * T) / 6, z0 + T + j * (d - 2 * T) / 5, x0 + T + (i + 1) * (w - 2 * T) / 6, z0 + T + (j + 1) * (d - 2 * T) / 5, ROADY + .012, 0xe2d2b0);
   st.rect(cx - 1.3, front + s * .1, cx + 1.3, front + s * 1.5, ROADY + .02, shop ? shop.awn[0] : 0xb08a64);
   c.windows(cx, cz, w, d, ...(o.win || [1.4, h > 5.5 ? 2 : 1, h > 5.5 ? 2.8 : 3.4]), s);
   // Dach (eigenes Mesh, verschwindet, wenn man drin ist)
@@ -62,14 +64,20 @@ BI.buildEnterable = function (c, o) {
       st.sph(bx + flower * .35, 1.63, bz, .055, 0xfff1bb, 0);
     }
   }
-  const it = { x0: x0 + T, x1: x1 - T, z0: z0 + T, z1: z1 - T, cx, cz, w, d, s, shop: shop ? shop.id : null, kind: shop ? 'shop' : o.civic ? 'civic' : 'house', npcDef: o.npc || null, items: [], roofB: rb, h };
+  const it = { x0: x0 + T, x1: x1 - T, z0: z0 + T, z1: z1 - T, cx, cz, w, d, s, shop: shop ? shop.id : null, kind: shop ? 'shop' : o.civic ? 'civic' : 'house', npcDef: o.npc || null, items: [], furni: [], roofB: rb, h };
   const X = u => cx + u, Z = v => back + s * v; // u: seitlich ab Mitte, v: Abstand von der Rückwand nach vorn
   const Win = w - 2 * T, LU = -Win / 2, RU = Win / 2, V0 = T;
   const furn = (u, v, bw, bd, hh, col, y0) => { st.box(X(u), y0 || 0, Z(v), bw, hh, bd, col); };
   const block = (u, v, bw, bd, hh) => solid(X(u) - bw / 2, Math.min(Z(v) - bd / 2, Z(v) + bd / 2), X(u) + bw / 2, Math.max(Z(v) - bd / 2, Z(v) + bd / 2), hh);
   const item = (k, u, v, extra) => it.items.push(Object.assign({ k, x: X(u), z: Z(v) }, extra || {}));
-  if (o.civic) { o.civic({ furn, block, item, X, Z, LU, RU, Win, V0, Dd: d - 2 * T, st, it }); }
+  /* Einrichtung aus dem Möbel-Baukasten (js/einrichten.js); alte Klotz-Möbel nur noch dort, wo es keinen Plan gibt */
+  const EI = BI.EINRICHTEN, plan = EI && (shop ? 'laden' : o.civic ? EI.finde(o.title) : 'haus'), nix = () => { }, leer = { box: nix, cyl: nix, cone: nix, sph: nix, prism: nix, rect: nix, strip: nix, disc: nix, ring: nix, tri: nix }, bild = plan === 'Kino' || plan === 'Bahnhof' || plan === 'Feuerwehr';
+  if (plan) { const V1 = d - T, put = EI.setzer(it, X, Z, s, block, LU, RU, V0, V1, GAP), q = { it, LU, RU, V0, V1, shop, stil: Math.abs(Math.round(cx * 3 + cz)), piano: Math.abs(Math.round(cx + cz)) % 3 === 0 }; if (o.civic === BI.CIVIC.lobby && h > 10) put.frei(w / 2 - 3.6, 0, w / 2, 3.2); /* Aufzug */ if (plan === 'Feuerwehr') put.frei(2.8, 3.3, 4.2, 4.7);
+    if (plan === 'haus') EI.haus(put, q); else if (shop) EI.laden(put, q, shop.id); else EI.stadt[plan](put, q); }
+  const furnA = furn, blockA = block, itemA = item;
+  if (o.civic) { const kk = { furn: plan ? nix : furn, block: plan ? nix : block, item: plan ? nix : item, X, Z, LU, RU, Win, V0, Dd: d - 2 * T, st: plan && !bild ? leer : st, it }; o.civic(kk); if (plan === 'Feuerwehr') block(3.5, 4, .5, .5, 7); }
   else if (!shop) {
+    const st = plan ? leer : c.st, furn = plan ? nix : furnA, block = plan ? nix : blockA, item = plan ? nix : itemA;
     // Wohnhaus: Bett (hinten links), Fernseher + Sofa (Mitte), Regal oder Klavier (hinten rechts), Küche (rechts), Pflanze + Lampe vorn
     const bc = pick([0xff7aa8, 0x6fb3ff, 0xffd23f, 0x7de0a0]);
     furn(LU + 1.05, V0 + 1.3, 1.8, 2.4, .45, 0x8a5a33); furn(LU + 1.05, V0 + 1.35, 1.7, 2.25, .22, bc, .45); furn(LU + .9, V0 + .55, .9, .5, .16, 0xffffff, .67); block(LU + 1.05, V0 + 1.3, 1.8, 2.4, .9); item('bed', LU + 1.05, V0 + 1.6);
@@ -77,7 +85,7 @@ BI.buildEnterable = function (c, o) {
     furn(0, V0 + 3.7, 2.3, .9, .5, pick([0x4da3ff, 0xff7a7a, 0x4cd07d])); furn(0, V0 + 4.15, 2.3, .3, .55, 0x3d86e0, .5); block(0, V0 + 3.8, 2.3, 1.2, .9); item('tv', 0, V0 + 3.1);
     st.rect(X(-1.7), Z(V0 + 2.2), X(1.7), Z(V0 + 5.2), ROADY + .02, pick([0xff8a8a, 0xffd86b, 0x8ad0ff]));
     if (rr(0, 1) < .38) { furn(RU - 1.1, V0 + .5, 1.9, .8, 1.1, 0x14161c); st.box(X(RU - 1.1), 1.1, Z(V0 + .5), 1.95, .08, .5, 0xffffff); block(RU - 1.1, V0 + .5, 1.9, .8, 1.2); item('piano', RU - 1.1, V0 + 1.5); }
-    else { furn(RU - 1.4, V0 + .3, 2.6, .5, 2.1, 0xb98650); for (let i = 0; i < 8; i++) for (let r = 0; r < 3; r++) st.box(X(RU - 2.45 + i * .33), .2 + r * .62, Z(V0 + .58), .26, .46, .06, pick([0xe0382b, 0x3fa0ff, 0x4cd07d, 0xffd23f, 0xb36bff, 0xff8a1f])); block(RU - 1.4, V0 + .3, 2.6, .5, 2.2); item('books', RU - 1.4, V0 + 1.4); }
+    else { furn(RU - 1.4, V0 + .3, 2.6, .5, 2.1, 0xb98650); for (let i = 0; i < 8; i++) for (let r = 0; r < 3; r++) st.box(X(RU - 2.45 + i * .33), .2 + r * .62, Z(V0 + .58), .26, .46, .06, pick([0xe0382b, 0x3fa0ff, 0x4cd07d, 0xffd23f, 0xb36bff, 0xff8a1f])); block(RU - 1.4, V0 + .3, 2.6, .5, 2.2); itemA('books', RU - 1.4, V0 + 1.4); }
     furn(RU - .5, V0 + 3.0, .9, .8, 1.9, 0xf4f6fa); st.box(X(RU - .96), .9, Z(V0 + 3.0), .04, .5, .12, 0x9aa3b0); block(RU - .5, V0 + 3.0, .9, .8, 1.9); item('fridge', RU - 1.4, V0 + 3.0);
     furn(RU - .45, V0 + 4.5, .8, 1.5, .95, 0xc8803c); block(RU - .45, V0 + 4.5, .8, 1.5, .95);
     st.cyl(X(LU + .6), 0, Z(Win - .4 > 4 ? Win - .4 : 6), .22, .18, .45, 0xc2453d, 8); st.sph(X(LU + .6), .85, Z(Win - .4 > 4 ? Win - .4 : 6), .42, 0x3fa84e, 1, 1, 1.2, 1); item('plant', LU + 1.0, (d - 2 * T) - .6);
@@ -85,16 +93,16 @@ BI.buildEnterable = function (c, o) {
     it.resident = { x: X(.8), z: Z(V0 + 6.0) };
   } else {
     // Laden: Regale an Rück- und Seitenwänden, Theke mit Kasse, Verkäufer/in dahinter
-    const G = shop.goods;
+    const stA = c.st, st = plan ? leer : c.st, furn = plan ? nix : furnA, block = plan ? nix : blockA, G = shop.goods;
     furn(0, V0 + .3, Win - .3, .5, 2.0, 0xb98650); for (let r = 0; r < 4; r++) for (let i = 0; i < Math.floor((Win - .6) / .6); i++) st.box(X(LU + .5 + i * .6), .25 + r * .5, Z(V0 + .6), .45, .34, .1, pick(G)); block(0, V0 + .3, Win - .3, .5, 2.1);
     for (const sd of [-1, 1]) { const u = sd * (Win / 2 - .3); furn(u, V0 + 4.0, .5, 3.4, 1.9, 0xb98650); for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) st.box(X(u - sd * .27), .25 + r * .55, Z(V0 + 2.6 + i * .65), .08, .38, .5, pick(G)); block(u, V0 + 4.0, .5, 3.4, 2.0); }
     furn(-1.4, V0 + 3.0, Win - 3.6, .9, 1.0, 0xc8803c); st.box(X(-1.4), 1.0, Z(V0 + 3.0), Win - 3.5, .08, 1.0, 0xf3e3c3); st.box(X(-1.4 + (Win - 3.6) / 2 - .6), 1.08, Z(V0 + 3.0), .5, .35, .4, 0x4a4f5a); block(-1.4, V0 + 3.0, Win - 3.6, .9, 1.1);
     for (let k = 0; k < 4; k++) st.box(X(-Win / 2 + 1 + k * 1.2), 1.08, Z(V0 + 3.1), .5, .3, .4, pick(G));
-    item('store', -.6, V0 + 4.2, { shop: shop.id }); it.keeper = { x: X(-1.0), z: Z(V0 + 2.1) };
+    itemA('store', -.6, V0 + 4.2, { shop: shop.id }); it.keeper = { x: X(-1.0), z: Z(V0 + 2.1) };
     // Markise über der Tür
-    for (let i = 0; i < 8; i++) st.box(cx - 3.5 + i * .875, DH + .35, front + s * .95, .875, .1, 1.8, shop.awn[i % 2], 0, 0, s * -.12);
-    if (shop.id === 'buecherei') { item('books', -Win / 2 + 1.0, V0 + 1.4); item('books', Win / 2 - 1.0, V0 + 1.4); }
-    if (shop.id === 'cafe') { for (const sd of [-1, 1]) { st.cyl(X(sd * 1.2), 0, Z(V0 + 5.6), .45, .45, .75, 0xffffff, 10); st.cyl(X(sd * 1.2), 0, Z(V0 + 5.6), .06, .06, .75, 0x555a66, 6); } item('sit', 0, V0 + 5.6); }
+    for (let i = 0; i < 8; i++) stA.box(cx - 3.5 + i * .875, DH + .35, front + s * .95, .875, .1, 1.8, shop.awn[i % 2], 0, 0, s * -.12);
+    if (!plan && shop.id === 'buecherei') { itemA('books', -Win / 2 + 1.0, V0 + 1.4); itemA('books', Win / 2 - 1.0, V0 + 1.4); }
+    if (!plan && shop.id === 'cafe') { for (const sd of [-1, 1]) { st.cyl(X(sd * 1.2), 0, Z(V0 + 5.6), .45, .45, .75, 0xffffff, 10); st.cyl(X(sd * 1.2), 0, Z(V0 + 5.6), .06, .06, .75, 0x555a66, 6); } itemA('sit', 0, V0 + 5.6); }
   }
   it.sign = { x: cx, y: Math.min(h - .3, DH + 1.2), z: front + s * .35, text: shop ? shop.icon + ' ' + shop.name : (o.title || null) };
   W.interiors.push(it); W.houses.push({ x: cx, z: cz, w, d });
@@ -120,7 +128,7 @@ BI.buildEnterableRot = function (c, o) {
   c.W.interiors.length = nI; c.W.houses.length = nH;
   const m = q => { if (q) { const p = P(q.x, q.z); q.x = p[0]; q.z = p[1]; } };
   { const a = P(it.x0, it.z0), b = P(it.x1, it.z1); it.x0 = Math.min(a[0], b[0]); it.x1 = Math.max(a[0], b[0]); it.z0 = Math.min(a[1], b[1]); it.z1 = Math.max(a[1], b[1]); }
-  it.items.forEach(m); m(it.resident); m(it.keeper); if (it.sign) { const p = P(it.sign.x, it.sign.z); it.sign.x = p[0]; it.sign.z = p[1]; }
+  it.items.forEach(m); it.furni.forEach(m); m(it.resident); m(it.keeper); if (it.sign) { const p = P(it.sign.x, it.sign.z); it.sign.x = p[0]; it.sign.z = p[1]; }
   const sw = it.w; it.w = it.d; it.d = sw; it.rot = true; c.W.interiors.push(it); c.W.houses.push({ x: cx, z: cz, w: it.w, d: it.d });
   return it;
 };
@@ -129,8 +137,8 @@ BI.buildEnterableRot = function (c, o) {
 BI.CIVIC = {
   drache: k => { const { furn, block, X, Z, st, Win } = k; st.rect(X(-5), Z(.6), X(5), Z(5.2), .08, 0xe0b84a); st.cyl(X(0), 0, Z(2.6), 2.1, 2.3, .35, 0xd9a441, 14); st.cyl(X(0), .35, Z(2.6), 1.6, 1.8, .18, 0xe0b84a, 14);
     for (const [u, v, c] of [[-.7, 2.3, 0x6cc6ff], [.8, 2.9, 0xff8fc8], [0, 1.9, 0xb48aff]]) { st.sph(X(u), .75, Z(v), .5, c, 1, 1, 1.35, 1); st.sph(X(u), 1.05, Z(v), .12, 0xffffff, 0); } block(0, 2.6, 4.2, 4.2, .6);
-    for (let i = 0; i < 9; i++) st.sph(X(5 + (i % 3) * .55 - .5), .3 + Math.floor(i / 3) * .35, Z(1.6 + (i % 3) * .5), .5, [0xffd23f, 0xffe27a, 0xffc21f][i % 3], 1, 1, .8, 1); for (const [u, v, c] of [[4.2, 3.4, 0xff4d6a], [5.6, 3.3, 0x3fa0ff], [6.1, 1.2, 0x4cd07d]]) st.cone(X(u), 0, Z(v), .3, .9, c, 5); furn(5.3, 2.4, 2.4, 2.8, .1, 0xffd23f); block(5.3, 2, 2.6, 3, 1);
-    for (const u of [-6.2, 6.2]) for (const v of [.7, 4.6]) { st.cone(X(u), 0, Z(v), .4, 1.6 + (v > 3 ? .5 : 0), [0x6ac8ff, 0xa66bff][(u < 0 ? 0 : 1)], 5); } for (const u of [-3.2, 3.2]) { st.cyl(X(u), 0, Z(.45), .08, .1, 2.4, 0x444a5a, 6); st.sph(X(u), 2.55, Z(.45), .28, 0xffae3a, 1); }
+    for (let i = 0; i < 9; i++) st.sph(X(5 + (i % 3) * .55 - .5), .3 + Math.floor(i / 3) * .35, Z(1.6 + (i % 3) * .5), .5, [0xffd23f, 0xffe27a, 0xffc21f][i % 3], 1, 1, .8, 1); for (const [u, v, c] of [[4.2, 3.4, 0xff4d6a], [5.6, 3.3, 0x3fa0ff], [6.1, 1.2, 0x4cd07d]]) BI.BERG.kristall(st, X(u), 0, Z(v), .24, .95, c, 0, .12, u); furn(5.3, 2.4, 2.4, 2.8, .1, 0xffd23f); block(5.3, 2, 2.6, 3, 1);
+    for (const u of [-6.2, 6.2]) for (const v of [.7, 4.6]) { BI.BERG.kristalle(st, X(u), 0, Z(v), .3, 1.7 + (v > 3 ? .5 : 0), u < 0 ? [0x6ac8ff, 0x9adcff] : [0xa66bff, 0xc49aff], v > 3 ? 1 : 0, 3); } for (const u of [-3.2, 3.2]) { st.cyl(X(u), 0, Z(.45), .08, .1, 2.4, 0x444a5a, 6); st.sph(X(u), 2.55, Z(.45), .28, 0xffae3a, 1); }
     furn(-5, 6.4, 3, 1.2, .35, 0xe0b84a); block(-5, 6.4, 3, 1.2, .4); st.sph(X(-5.2), .55, Z(6.4), .4, 0x6fae5a, 1, 1.4, .8, 1);
     k.item('egg', 0, 4.9); k.item('hoard', 4.6, 4.3); k.it.resident = { x: X(-3), z: Z(5.6) }; },
   lobby: k => { const { furn, block, X, Z, st } = k; furn(0, 3.2, 6, 1, 1.1, 0x8a5a33); block(0, 3.2, 6, 1, 1.1); st.box(X(0), 1.1, Z(3.2), 6.1, .08, 1.1, 0xf3e3c3); for (const u of [-6, 6]) { st.cyl(X(u), 0, Z(1.4), .3, .24, .5, 0xc2453d, 8); st.sph(X(u), .95, Z(1.4), .5, 0x3fa84e, 1, 1, 1.2, 1); }
@@ -157,20 +165,21 @@ BI.createTown = function (G) {
     else { const a = q.npcDef ? q.npcDef : TALK.adults[ai++ % TALK.adults.length]; q.resNpc = folk(q.resident.x, q.resident.z, { shirt: q.npcDef ? q.npcDef[2] : pick(BI.SHIRTS.slice(0, 6)), pants: pick(PN), hair: pick(HR), skin: pick(SK), hat: rnd() < .12 ? 'cap' : 'none', scale: .92 + rnd() * .08 }, { name: a[0], lines: a[1], i: 0 }, hd(q));
       if (!q.npcDef && rnd() < .5) { const k = TALK.kids[ki++ % TALK.kids.length]; folk(q.resident.x - 1.6, q.resident.z - q.s * 1.0, { shirt: pick(BI.SHIRTS.slice(0, 6)), pants: pick(PN), hair: pick(HR), skin: pick(SK), hat: 'none', scale: .6 + rnd() * .1 }, { name: k[0], lines: k[1], i: 0 }, hd(q)); } }
   }
-  K.sign = null;
+  K.sign = null; const ein = BI.createEinrichter(G);
   K.inside = () => { if (P.veh) return null; for (const q of W.interiors) if (P.x > q.x0 && P.x < q.x1 && P.z > q.z0 && P.z < q.z1) return q; return null; };
   K.update = function (dt, t) {
-    const ins = K.inside(); K.cur = ins; for (const q of W.interiors) { const v = ins !== q; if (q.roof.visible !== v) q.roof.visible = v; }
+    const ins = K.inside(); K.cur = ins; for (const q of W.interiors) { const v = ins !== q; if (q.roof.visible !== v) q.roof.visible = v; } ein.update(t, P, ins);
     for (const n of K.folk) { const d = Math.hypot(P.x - n.x, P.z - n.z), vis = d < 70; if (n.c.group.visible !== vis) n.c.group.visible = vis; if (!vis) continue; const near = d < 6 && ins; if (near) n.h += BI.angDiff(n.h, Math.atan2(P.x - n.x, P.z - n.z)) * Math.min(1, dt * 4); else n.h += BI.angDiff(n.h, n.h0) * Math.min(1, dt * 2);
       n.hop = Math.max(0, n.hop - dt); n.c.group.rotation.y = n.h; if (n.gy === undefined) n.gy = Math.max(0, W.groundY(n.x, n.z)); /* feste Bewohner auf Hügeln/Decks stehen auf dem Boden */ n.c.group.position.y = n.gy + (n.hop > 0 ? Math.sin(n.hop / .6 * Math.PI) * .5 : 0); n.c.pose(t * 1.2 + n.x, 0, near && Math.sin(t * .8 + n.x) > .6); }
   };
   /* Möbel-Interaktionen */
   const LAB = { bed: ['🛏️', 'Schlafen'], tv: ['📺', 'Fernsehen'], books: ['📖', 'Lesen'], piano: ['🎹', 'Klavier'], fridge: ['🧊', 'Kühlschrank'], plant: ['🪴', 'Gießen'], store: ['🛒', 'Einkaufen'], sit: ['☕', 'Hinsetzen'], egg: ['🥚', 'Drachenei streicheln'], hoard: ['💎', 'Schatz bestaunen'] };
   K.near = function () { const q = K.inside(); if (!q) return null; let best = null, bd = 99; for (const it of q.items) { const d = Math.hypot(P.x - it.x, P.z - it.z); if (d < (it.k === 'store' ? 2.4 : 2.0) && d < bd) { bd = d; best = it; } } return best ? { it: best, q } : null; };
-  K.label = n => { if (n.it.k === 'store') { const sh = BI.TOWN_SHOPS.find(s => s.id === n.it.shop); return [sh.icon, sh.id === 'buecherei' ? 'Bücherei' : 'Einkaufen']; } return LAB[n.it.k] || ['❔', '?']; };
+  K.label = n => { if (n.it.k === 'kit') return [n.it.a[1], n.it.a[2]]; if (n.it.k === 'store') { const sh = BI.TOWN_SHOPS.find(s => s.id === n.it.shop); return [sh.icon, sh.id === 'buecherei' ? 'Bücherei' : 'Einkaufen']; } return LAB[n.it.k] || ['❔', '?']; };
   let fridgeT = -1e9, tvN = 0, tales = 0, planted = 0;
   K.act = function (n) {
     const it = n.it, now = performance.now();
+    if (it.k === 'kit') { G.kitAct && G.kitAct({ type: it.a[0], f: it.a[3], x: it.x, z: it.z }, 'h' + Math.round(n.q.cx) + '_' + Math.round(n.q.cz) + it.m + ':'); return; }
     if (it.k === 'fridge') { if (now - fridgeT < 40000) { say('🧊 Der Kühlschrank ist gerade leer – gleich wieder!', 2200); return; } fridgeT = now; const iv = inv(); const k = Math.random() < .5 ? 'apple' : 'juice'; iv[k] = (iv[k] || 0) + 1; persist(); A.star && A.star(); say((k === 'apple' ? '🍎 Ein Apfel' : '🧃 Ein Saft') + ' aus dem Kühlschrank! (' + iv[k] + ')', 2600); }
     else if (it.k === 'tv') { const j = TALK.jokes[tvN++ % TALK.jokes.length]; A.giggle && A.giggle(); fx.burst(it.x, 1.5, it.z, 10, [BI.C.blue, BI.C.white], 3, 1, 26, 1); say('📺 ' + j, 5200); if (A.speak) A.speak(j); G.earn && G.earn('tv'); }
     else if (it.k === 'books') { const tl = TALK.tales[tales++ % TALK.tales.length]; say('📖 ' + tl[0] + ' – ' + tl[1].split('. ')[0] + '. …', 6000); if (A.speak) A.speak(tl[0] + '. ' + tl[1]); G.earn && G.earn('story'); if (tales >= 3) G.earn && G.earn('reader'); }
@@ -179,7 +188,7 @@ BI.createTown = function (G) {
     else if (it.k === 'plant') { A.splash && A.splash(); fx.burst(it.x, 1.2, it.z, 14, [BI.C.water, BI.C.white], 3, 1, 26, 5); say('🪴 Die Pflanze freut sich! 💧', 2000); planted++; }
     else if (it.k === 'egg') { A.pop && A.pop(); fx.burst(it.x, 1.2, it.z, 14, [BI.C.gold, BI.C.pink, BI.C.white], 3, 1, 26, 3); const s = save.dracheEi | 0; if (!s) { save.dracheEi = 1; persist(); addStars && addStars(1); say('🥚 Das Drachenei ist ganz warm – es wackelt! +1 ⭐', 3600); } else say('🥚 Pst … das Drachenei träumt.', 2200); if (A.speak && !s) A.speak('Das Drachenei ist ganz warm. Es wackelt!'); }
     else if (it.k === 'hoard') { A.star && A.star(); fx.burst(it.x, 1.4, it.z, 18, [BI.C.gold, BI.C.white, BI.C.blue], 4, 1, 28, 4); say('💎 So viel Gold und so viele Edelsteine! Alles vom Drachen Zündel gesammelt.', 4200); }
-    else if (it.k === 'sit') { A.pop && A.pop(); say('☕ Gemütlich hier! Die Kellnerin bringt gleich etwas.', 2400); }
+    else if (it.k === 'sit') { A.pop && A.pop(); say(/Café|Eisdiele/.test((n.q.sign || {}).text || '') || n.q.shop === 'cafe' ? '☕ Gemütlich hier! Die Kellnerin bringt gleich etwas.' : '😊 Hier sitzt man richtig gemütlich!', 2400); }
     else if (it.k === 'store') K.openStore(it.shop);
   };
   /* Läden */
@@ -247,7 +256,7 @@ BI.buildCity = function (c) {
   const shopOf = id => BI.TOWN_SHOPS.find(s => s.id === id), place = (x, zFront, s, id) => { const w = 10, d = 9, cz = zFront + s * (d / 2) * -1; const shop = id ? shopOf(id) : null; BI.buildEnterable(ctx, { cx: x, cz: s > 0 ? zFront - d / 2 : zFront + d / 2, w, d, h: rr(3.3, 3.6), wall: shop ? shop.wall : pick(WALLS), roof: pick(ROOFS), s, ridgeX: true, shop }); };
   XS.forEach((x, i) => { place(x, -257, -1, S1[i]); place(x, -273, 1, N1[i]); place(x, -304, 1, null); });
   // Skyline: hohe Häuser am Nordrand + Uhrturm (nur Kulisse)
-  [[-34, -327, 14, 9, 17, 0xc9d6e8, '🏢 Büro', 'Frau Weiß'], [-12, -330, 12, 9, 23, 0xe8d6c9, '🏦 Bank', 'Herr Gold'], [14, -329, 14, 10, 19, 0xd6e8c9, '🏨 Hotel', 'Portier Paul'], [36, -326, 12, 9, 15, 0xe8c9d6, '🏬 Kaufhaus', 'Frau Bunt']].forEach(([x, z, w, d, h, col, title, who]) => BI.buildEnterable(ctx, { cx: x, cz: z, w, d, h, wall: col, roof: 0x7c8aa0, s: 1, flat: true, gap: 1.6, dh: 3, win: [1.6, Math.floor(h / 3.2), 3.2], title, npc: [who, ['Willkommen! Schön, dass du da bist. 😊', 'Oben arbeiten ganz viele Leute.', 'Der Aufzug ist leider gerade außer Betrieb.'], 0x3d4a7a], civic: BI.CIVIC.lobby }));
+  [[-34, -327, 14, 9, 17, 0xc9d6e8, '🏢 Büro', 'Frau Weiß'], [-12, -330, 12, 9, 23, 0xe8d6c9, '🏦 Bank', 'Herr Gold'], [14, -329, 14, 10, 19, 0xd6e8c9, '🏨 Hotel', 'Portier Paul'], [36, -326, 12, 9, 15, 0xe8c9d6, '🏬 Kaufhaus', 'Frau Bunt']].forEach(([x, z, w, d, h, col, title, who]) => BI.buildEnterable(ctx, { cx: x, cz: z, w, d, h, wall: col, roof: 0x7c8aa0, s: 1, flat: true, gap: 1.6, dh: 3, win: [1.6, Math.floor(h / 3.2), 3.2], title, npc: [who, ['Willkommen! Schön, dass du da bist. 😊', 'Hinten rechts fährt der Aufzug nach oben. 🛗', 'Oben gibt es eine Dachterrasse mit Fernrohr!'], 0x3d4a7a], civic: BI.CIVIC.lobby }));
   { const x = 0, z = -326; st.box(x, 0, z, 6, 28, 6, 0xe5d6b8); st.cone(x, 28, z, 4.6, 6, 0x3f7fd9, 4); st.cyl(x, 20, z + 3.05, 1.5, 1.5, .25, 0xffffff, 16, Math.PI / 2); st.box(x, 20.8, z + 3.2, .14, 1.1, .08, 0x222); W.addBox(x - 3, z - 3, x + 3, z + 3, false, 30); }
   // Straßenlaternen, Bänke, Bäume
   for (let x = -46; x <= 46; x += 12) for (const z of [-258.6, -271.6, -289.6, -302.6]) { if (Math.abs(x) < 8) continue; st.cyl(x, 0, z, .08, .08, 3.4, 0x555a66, 6); lamp.sph(x, 3.5, z, .26, 0xffffff, 1); }

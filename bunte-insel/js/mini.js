@@ -5,16 +5,16 @@
 BI.createMini = function (G) {
   const A = G.A, cv = document.getElementById('mgCanvas'), ctx = cv.getContext('2d');
   const M = { active: false, kind: '', score: 0, t: 0, dur: 0, over: false, onEnd: null, onScore: null, others: () => '', info: null };
+  const L = BI.createMiniLook(A); let mt = 0, intro = 0, go = 9, seed0 = 0;
   const FONT = 'system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
   let W = 0, H = 0, dpr = 1, rnd = Math.random, game = null, parts = [], pops = [], lastScore = -1, sendT = 0, endT = 0;
-  function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingQuality = 'high'; L.size(ctx, W, H); }
   addEventListener('resize', () => { if (M.active) { resize(); if (game && game.resize) game.resize(); } });
-  const emoji = (e, x, y, s, a) => { ctx.save(); ctx.translate(x, y); if (a) ctx.rotate(a); ctx.font = Math.round(s) + 'px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, 0, s * .06); ctx.restore(); };
-  const text = (t, x, y, s, col, al) => { ctx.font = 'bold ' + Math.round(s) + 'px Fredoka, ' + FONT; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = Math.max(3, s / 6); ctx.strokeStyle = '#16335e'; ctx.lineJoin = 'round'; ctx.strokeText(t, x, y); ctx.fillStyle = col || '#fff'; ctx.fillText(t, x, y); };
-  const bg = (c1, c2) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+  const emoji = (e, x, y, s, a) => { if (L.sprite(e, x, y, s, a)) return; ctx.save(); ctx.translate(x, y); if (a) ctx.rotate(a); ctx.font = Math.round(s) + 'px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, 0, s * .06); ctx.restore(); };
+  const text = L.text, bg = L.bg, hint = L.banner;
   const burst = (x, y, n, cols) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.283, s = 80 + rnd() * 220; parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, t: 0, c: cols[i % cols.length], r: 3 + rnd() * 5 }); } };
   const pop = (txt, x, y, col) => pops.push({ txt, x, y, t: 0, col: col || '#ffe27a' });
-  const add = (n, x, y) => { M.score += n; pop('+' + n, x, y); };
+  const add = (n, x, y) => { M.score += n; pop('+' + n, x, y); L.hit(n, x, y); };
   const COLS = ['#ff5a5a', '#4da3ff', '#ffd23f', '#4cd07d', '#b36bff', '#ff8fc8', '#ff8a1f'];
 
   /* ---------- Ballon-Pop ---------- */
@@ -26,13 +26,12 @@ BI.createMini = function (G) {
       this.b = this.b.filter(b => b.y > -b.r * 2);
     },
     draw() {
-      bg('#8fd8ff', '#e6f7ff'); ctx.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 4; i++) { const x = ((i * 310 + M.t * 12) % (W + 200)) - 100, y = 70 + i * 55; ctx.beginPath(); ctx.ellipse(x, y, 60, 22, 0, 0, 6.283); ctx.ellipse(x + 40, y + 6, 46, 18, 0, 0, 6.283); ctx.fill(); }
+      bg('#8fd8ff', '#e6f7ff');
       for (const b of this.b) {
         const x = b.x + Math.sin(b.ph) * 8; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, b.y + b.r * 1.15); ctx.quadraticCurveTo(x + 10, b.y + b.r * 1.9, x - 4, b.y + b.r * 2.6); ctx.stroke();
-        ctx.fillStyle = b.kind === 'face' ? '#ffd23f' : b.kind === 'gold' ? '#ffcf2e' : b.c; ctx.beginPath(); ctx.ellipse(x, b.y, b.r, b.r * 1.18, 0, 0, 6.283); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(x - b.r * .35, b.y - b.r * .4, b.r * .22, b.r * .34, .5, 0, 6.283); ctx.fill();
+        { const bc = b.kind === 'n' ? b.c : '#ffc81f'; ctx.fillStyle = L.shade(bc, -.25); ctx.beginPath(); ctx.moveTo(x - b.r * .15, b.y + b.r * 1.32); ctx.lineTo(x + b.r * .15, b.y + b.r * 1.32); ctx.lineTo(x, b.y + b.r * 1.1); ctx.fill(); ctx.save(); ctx.translate(x, b.y); ctx.scale(1, 1.18); L.ball(0, 0, b.r, bc); ctx.restore(); }
         if (b.kind === 'face') { ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(x - b.r * .3, b.y - b.r * .1, b.r * .1, 0, 6.283); ctx.arc(x + b.r * .3, b.y - b.r * .1, b.r * .1, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#222'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, b.y + b.r * .15, b.r * .35, .2, 2.9); ctx.stroke(); }
-        else if (b.kind === 'gold') emoji('⭐', x, b.y, b.r * .9);
+        else if (b.kind === 'gold') emoji('⭐', x, b.y, b.r * 1.1);
       }
     },
     tap(x, y) {
@@ -52,11 +51,11 @@ BI.createMini = function (G) {
       for (const q of this.h) { if (q.up > 0) q.up -= dt; if (q.hit > 0) q.hit -= dt; }
     },
     draw() {
-      bg('#8fe39a', '#4cb85d'); const s = this.s;
+      bg('#8fe39a', '#4cb85d'); const s = this.s; { const y0 = this.oy - s * .12, g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0, '#9be36c'); g.addColorStop(1, '#5fbf45'); ctx.fillStyle = '#7ed058'; ctx.beginPath(); ctx.ellipse(W * .2, y0 + H * .62, W * .7, H * .6, 0, 0, 6.283); ctx.fill(); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(W / 2, y0 + H * .98, Math.max(W * .95, s * 2.6), H, 0, 0, 6.283); ctx.fill(); for (let i = 0; i < 46; i++) { const a = (i * 137.5) % 360 / 57.3, r = Math.sqrt(i / 46), x = W / 2 + Math.cos(a) * r * W * .5, y = y0 + H * .42 + Math.sin(a) * r * H * .38; ctx.fillStyle = i % 5 ? 'rgba(60,150,50,.35)' : ['#fff', '#ffd23f', '#ff9ac4'][i % 3]; ctx.beginPath(); if (i % 5) { ctx.moveTo(x - 6, y); ctx.lineTo(x - 3, y - 11); ctx.lineTo(x, y - 2); ctx.lineTo(x + 4, y - 13); ctx.lineTo(x + 7, y); } else for (let k = 0; k < 5; k++) ctx.arc(x + Math.cos(k * 1.256) * 4, y + Math.sin(k * 1.256) * 4, 3, 0, 6.283); ctx.fill(); } }
       for (let i = 0; i < 9; i++) {
-        const [x, y] = this.pos(i), q = this.h[i]; ctx.fillStyle = '#6b4a2a'; ctx.beginPath(); ctx.ellipse(x, y + s * .22, s * .38, s * .16, 0, 0, 6.283); ctx.fill();
+        const [x, y] = this.pos(i), q = this.h[i]; ctx.fillStyle = '#3f9a3a'; ctx.beginPath(); ctx.ellipse(x, y + s * .27, s * .47, s * .2, 0, 0, 6.283); ctx.fill(); ctx.fillStyle = '#a8703c'; ctx.beginPath(); ctx.ellipse(x, y + s * .24, s * .43, s * .18, 0, 0, 6.283); ctx.fill(); { const g = ctx.createLinearGradient(0, y + s * .08, 0, y + s * .38); g.addColorStop(0, '#2c1a10'); g.addColorStop(1, '#6b4326'); ctx.fillStyle = g; } ctx.beginPath(); ctx.ellipse(x, y + s * .22, s * .37, s * .14, 0, 0, 6.283); ctx.fill();
         if (q.up > 0 || q.hit > 0) { const k = q.hit > 0 ? q.hit / .35 : Math.min(1, q.up / .25, (q.d - q.up) / .2 + .01); ctx.save(); ctx.beginPath(); ctx.rect(x - s * .5, y - s * .8, s, s * 1.02); ctx.clip(); emoji(q.e, x, y + s * .22 - s * .55 * Math.min(1, k), s * .62, q.hit > 0 ? (1 - k) * .5 : 0); ctx.restore(); }
-        ctx.fillStyle = '#4a321c'; ctx.beginPath(); ctx.ellipse(x, y + s * .24, s * .38, s * .12, 0, 0, 3.1416); ctx.fill();
+        ctx.fillStyle = '#c08a50'; ctx.beginPath(); ctx.ellipse(x, y + s * .24, s * .43, s * .18, 0, 0, 3.1416); ctx.ellipse(x, y + s * .22, s * .37, s * .14, 0, 3.1416, 0, true); ctx.fill(); ctx.fillStyle = '#5cc046'; for (let k = -3; k <= 3; k++) { const gx = x + k * s * .13, gy = y + s * (.44 - Math.abs(k) * .028); ctx.beginPath(); ctx.moveTo(gx - s * .05, gy); ctx.lineTo(gx - s * .02, gy - s * .1); ctx.lineTo(gx + s * .01, gy - s * .02); ctx.lineTo(gx + s * .04, gy - s * .12); ctx.lineTo(gx + s * .07, gy); ctx.fill(); }
       }
     },
     tap(x, y) {
@@ -81,8 +80,8 @@ BI.createMini = function (G) {
       bg('#ffd9a8', '#ffb7c8'); const s = this.s;
       this.c.forEach((c, i) => {
         const x = this.ox + (i % this.cols) * s + s / 2, y = this.oy + ((i / this.cols) | 0) * s + s / 2, w = s * .86, k = Math.abs(Math.cos(c.f * 3.1416)), face = c.f > .5;
-        ctx.save(); ctx.translate(x, y); ctx.scale(Math.max(.05, k), 1); ctx.fillStyle = face ? (c.m ? '#d9ffd9' : '#fff') : '#4da3ff'; ctx.strokeStyle = '#16335e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-w / 2, -w / 2, w, w, w * .16) : ctx.rect(-w / 2, -w / 2, w, w); ctx.fill(); ctx.stroke();
-        if (face) emoji(c.e, 0, 0, w * .6); else { ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = 'bold ' + Math.round(w * .5) + 'px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, 0); } ctx.restore();
+        ctx.save(); ctx.translate(x, y); ctx.scale(Math.max(.05, k), 1); L.tile(-w / 2, -w / 2, w, w, w * .18, face ? (c.m ? '#c8f7cf' : '#fdfdff') : '#3f8cff'); if (!face) { ctx.lineWidth = w * .03; ctx.strokeStyle = 'rgba(255,255,255,.45)'; L.path(-w * .4, -w * .4, w * .8, w * .76, w * .12); ctx.stroke(); }
+        if (face) emoji(c.e, 0, -w * .03, w * .62); else emoji('⭐', 0, -w * .03, w * .42); ctx.restore();
       });
     },
     tap(x, y) {
@@ -103,7 +102,7 @@ BI.createMini = function (G) {
       this.f = this.f.filter(q => !q.done && q.y < H + 60);
     },
     draw() {
-      bg('#2b2f7a', '#6b4fc0'); ctx.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 40; i++) ctx.fillRect((i * 97) % W, (i * 53 + M.t * 6) % H, 2, 2);
+      bg('#2b2f7a', '#6b4fc0');
       for (const q of this.f) emoji(q.e, q.x, q.y, q.r * 2, Math.sin(q.a) * .3);
       const by = H - 70, bw = Math.min(W * .22, 150); emoji('🧺', this.x, by, bw * .95);
     },
@@ -137,14 +136,14 @@ BI.createMini = function (G) {
     update(dt) { for (let i = 0; i < 3; i++) this.shake[i] = Math.max(0, this.shake[i] - dt * 3); if (this.wait > 0) { this.wait -= dt; if (this.wait <= 0) this.next(); } if (this.tries >= 2) this.pulse += dt; },
     draw() {
       bg(this.kind === 'colors' ? '#fff3c4' : this.kind === 'animals' ? '#c9f0c2' : '#cfe9ff', '#ffffff'); const k = this.kind;
-      text('Frage ' + Math.min(8, this.r) + ' / 8', W - 20, 34, 24, '#fff', 'right');
-      if (k === 'count') { text('Wie viele ' + this.th[0] + '?', W / 2, H * .12, Math.min(44, W / 12), '#fff'); this.pts.forEach(p => emoji(this.th[0], p[0] * W, p[1] * H, Math.min(W, H) * .1)); }
-      else if (k === 'colors') { text('Wo ist ' + this.c[0].toUpperCase() + '?', W / 2, H * .2, Math.min(64, W / 8), this.c[1] === '#ffffff' ? '#cfd8e8' : this.c[1]); emoji('🔊', W / 2, H * .42, Math.min(W, H) * .16); }
-      else { text('Wer macht so?', W / 2, H * .16, Math.min(48, W / 10), '#fff'); emoji('🔊', W / 2, H * .4, Math.min(W, H) * .2); }
+      for (let i = 0; i < 8; i++) L.ball(W / 2 + (i - 3.5) * 24, H * .625, 7, i < this.r - 1 ? '#4cd07d' : i === this.r - 1 ? '#ffc81f' : '#c4cfe4');
+      if (k === 'count') { hint('Wie viele ' + this.th[0] + '?', W / 2, H * .12, Math.min(36, W / 13)); this.pts.forEach(p => emoji(this.th[0], p[0] * W, p[1] * H, Math.min(W, H) * .1)); }
+      else if (k === 'colors') { hint('Wo ist ' + this.c[0].toUpperCase() + '?', W / 2, H * .2, Math.min(50, W / 10)); const q = Math.min(W, H) * .13; L.orb(W / 2, H * .43, q); emoji('🔊', W / 2, H * .43, q * 1.1); }
+      else { hint('Wer macht so?', W / 2, H * .16, Math.min(42, W / 11)); const q = Math.min(W, H) * .15; L.orb(W / 2, H * .41, q * (1 + Math.sin(M.t * 4) * .03)); emoji('🔊', W / 2, H * .41, q * 1.1); }
       this.lay().forEach((b, i) => {
         const a = this.ans[i], sh = Math.sin(this.shake[i] * 30) * this.shake[i] * 14, hl = this.tries >= 2 && a.ok ? 1 + Math.sin(this.pulse * 8) * .06 : 1, good = this.wait > 0 && a.ok;
-        ctx.save(); ctx.translate(b.x + b.w / 2 + sh, b.y + b.h / 2); ctx.scale(hl, hl); ctx.fillStyle = good ? '#d9ffd9' : '#fff'; ctx.strokeStyle = good ? '#2fae5a' : '#16335e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 24) : ctx.rect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.fill(); ctx.stroke();
-        if (k === 'count') text(String(a.v), 0, 6, b.h * .62, '#ff7a1f'); else if (k === 'colors') { ctx.fillStyle = a.v[1]; ctx.strokeStyle = '#16335e'; ctx.beginPath(); ctx.arc(0, 0, Math.min(b.w, b.h) * .34, 0, 6.283); ctx.fill(); ctx.stroke(); } else emoji(a.v[1], 0, 0, b.h * .6);
+        ctx.save(); ctx.translate(b.x + b.w / 2 + sh, b.y + b.h / 2); ctx.scale(hl, hl); L.tile(-b.w / 2, -b.h / 2, b.w, b.h, 28, good ? '#b8f5c4' : '#fbfcff');
+        if (k === 'count') text(String(a.v), 0, 2, b.h * .6, ['#ff7a1f', '#2f8cff', '#9b4de0'][i], 'center', true); else if (k === 'colors') L.ball(0, -4, Math.min(b.w, b.h) * .34, a.v[1]); else emoji(a.v[1], 0, -4, Math.min(b.h * .66, b.w * .66));
         ctx.restore();
       });
     },
@@ -162,31 +161,34 @@ BI.createMini = function (G) {
   /* ---------- Steuerung ---------- */
   const px = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height)]; };
   let down = false;
-  cv.addEventListener('pointerdown', e => { if (!M.active || M.over) return; e.preventDefault(); A.resume(); down = true; const [x, y] = px(e); game.tap && game.tap(x, y, e.pointerId); try { cv.setPointerCapture(e.pointerId); } catch (x2) { } });
-  cv.addEventListener('pointermove', e => { if (!M.active || M.over) return; const [x, y] = px(e); if (game.move && (down || e.pointerType === 'mouse')) game.move(x, y, e.pointerId); });
+  cv.addEventListener('pointerdown', e => { if (!M.active || M.over) return; e.preventDefault(); A.resume(); if (intro > 0) { if (mt > .5) mt = Math.max(mt, L.INTRO - .8); return; } down = true; const [x, y] = px(e); game.tap && game.tap(x, y, e.pointerId); try { cv.setPointerCapture(e.pointerId); } catch (x2) { } });
+  cv.addEventListener('pointermove', e => { if (!M.active || M.over || intro > 0) return; const [x, y] = px(e); if (game.move && (down || e.pointerType === 'mouse')) game.move(x, y, e.pointerId); });
   const up = e => { down = false; if (M.active && game && game.up && e) game.up(e.pointerId); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  addEventListener('keydown', e => { if (M.active && game && game.keydown) game.keydown(e.code); }); addEventListener('keyup', e => { if (M.active && game && game.keyup) game.keyup(e.code); });
+  addEventListener('keydown', e => { if (M.active && game && game.keydown && !(intro > 0)) game.keydown(e.code); }); addEventListener('keyup', e => { if (M.active && game && game.keyup) game.keyup(e.code); });
 
   /* ---------- Ablauf ---------- */
   M.start = function (kind, seed, dur) {
     if (!GAMES[kind]) return false; game = GAMES[kind]; M.kind = kind; rnd = BI.rng(seed | 0 || 12345); M.score = 0; M.t = 0; M.dur = dur || M.GAMES[kind].dur; M.over = false; M.active = true; parts = []; pops = []; lastScore = -1; sendT = 0; endT = 0; down = false;
-    cv.hidden = false; resize(); game.init(); return true;
+    seed0 = seed | 0 || 12345; mt = 0; go = 9; cv.hidden = false; document.body.classList.add('mg-on'); resize(); L.reset(); L.scene(kind); if (L.intro && kind !== 'duell_prisma') { intro = L.INTRO; L.introStart(); } else { intro = 0; game.init(); } return true;
   };
   M.cur = () => game;
-  M.stop = function () { M.active = false; cv.hidden = true; game = null; };
+  M.stop = function () { M.active = false; intro = 0; document.body.classList.remove('mg-on'); cv.hidden = true; game = null; };
   M.update = function (dt) {
-    if (!M.active) return; if (dt > .1) dt = .1; if (!M.over) { M.t += dt; game.update(dt); if (M.t >= M.dur) { M.over = true; } }
+    if (!M.active) return; if (dt > .1) dt = .1; mt += dt;
+    if (intro > 0) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); L.begin(dt); L.bg('#5bbcff', '#e8f8ff'); L.drawIntro(mt, M.GAMES[M.kind]); if (mt >= L.INTRO) { intro = 0; go = 0; rnd = BI.rng(seed0); game.init(); } return; }
+    if (!M.over) { M.t += dt; game.update(dt); if (M.t >= M.dur) { M.over = true; } }
     for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; } parts = parts.filter(p => p.t < .7);
     for (const p of pops) p.t += dt; pops = pops.filter(p => p.t < .9);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); game.draw();
-    for (const p of parts) { ctx.globalAlpha = 1 - p.t / .7; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1;
-    for (const p of pops) { ctx.globalAlpha = 1 - p.t / .9; text(p.txt, p.x, p.y - p.t * 60, 34, p.col); } ctx.globalAlpha = 1;
-    const left = Math.max(0, Math.ceil(M.dur - M.t)); text('⭐ ' + M.score, 20, 34, 30, '#ffe27a', 'left'); text('⏱ ' + (M.kind === 'memory' ? Math.floor(M.t) : left), W / 2, 34, 30, '#fff'); const o = M.others(); if (o) text(o, W / 2, H - 22, 20, '#fff');
-    if (M.over) { endT += dt; text('Super!', W / 2, H / 2, 64, '#ffe27a'); if (endT > .9 && M.onEnd) { const f = M.onEnd; M.onEnd = null; f({ kind: M.kind, score: M.score }); } }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); L.begin(dt); game.draw();
+    for (const p of parts) L.part(p, p.t / .7); ctx.globalAlpha = 1; L.effects(dt);
+    for (const p of pops) { const k = p.t / .9; ctx.globalAlpha = Math.min(1, (1 - k) * 2); text(p.txt, p.x, p.y - 20 - (1 - (1 - k) * (1 - k)) * 56, k < .15 ? 24 + k * 110 : 40 - k * 5, p.col); } ctx.globalAlpha = 1;
+    const left = Math.max(0, Math.ceil(M.dur - M.t)); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); L.hud(M.score, String(M.kind === 'memory' ? Math.floor(M.t) : left), M.dur ? Math.max(0, 1 - M.t / M.dur) : 1, dt, M.others()); if (go < .6) { go += dt; L.drawGo(go); }
+    if (M.over) { if (!endT) { L.confetti(70); if (L.intro) A.star && A.star(); } endT += dt; L.drawEnd(endT, M.score); if (endT > (L.intro ? 1.7 : .9) && M.onEnd) { const f = M.onEnd; M.onEnd = null; f({ kind: M.kind, score: M.score }); } }
     else if (M.onScore && M.score !== lastScore) { sendT -= dt; if (sendT <= 0 || M.score > lastScore) { sendT = .3; lastScore = M.score; M.onScore(M.score); } }
   };
   /* Jump 'n' Run (jump.js): ein eigenes Level pro Welt, nutzt die Zeichen-Helfer dieses Mini-Spiel-Rahmens */
-  const HLP = { A, register: (k, g, meta) => { GAMES[k] = g; M.GAMES[k] = meta; }, rnd: () => rnd(), W: () => W, H: () => H, ctx: () => ctx, add, burst, bg, text, emoji };
+  const wrap = Object.create(A); wrap.bonk = function () { L.miss(); return A.bonk && A.bonk.apply(A, arguments); };
+  const HLP = { A: wrap, register: (k, g, meta) => { GAMES[k] = g; M.GAMES[k] = meta; }, rnd: () => rnd(), W: () => W, H: () => H, ctx: () => ctx, add, burst, bg, text, emoji, L, hint, heroT: () => mt };
   for (const inst of BI.MINI_EXT || []) inst(M, HLP);
   return M;
 };

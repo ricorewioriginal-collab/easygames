@@ -8,7 +8,8 @@
    Abschalten zum Vergleichen: ?kk=0 */
 BI.Figuren = (function () {
   const K = { ready: false, failed: false, G: {}, wait: [] }, T = THREE;
-  const off = typeof location !== 'undefined' && /[?&]kk=0/.test(location.search);
+  /* neu: Figuren kommen als glatte Hüllen aus characters.js (Next-Gen); ?kk=1 zeigt zum Vergleich die Modell-Körper */
+  const off = typeof location === 'undefined' ? false : BI.NG && BI.NG.on ? !/[?&]kk=1/.test(location.search) : /[?&]kk=0/.test(location.search);
   /* gleiche Datei-Art wie deko.bin; hier ohne Index (Figuren-Batches sind Dreieckslisten) und mit den Original-Koordinaten des Modells */
   function parse(buf) {
     const dv = new DataView(buf); if (String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !== 'BIM1') throw new Error('figuren.bin ungültig');

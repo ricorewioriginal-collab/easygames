@@ -58,7 +58,7 @@ ok(r.noCut, 'Abkürzen ohne Kontrollpunkte zählt keine Runde');
 ok(r.done && r.races >= 1 && r.stk && r.botsMoved, 'Rennen über 3 Runden mit 3 Gegnern beendet (Platz ' + r.place + ', Sticker)');
 ok(r.cleared, 'Nach dem Ziel wird das Rennen aufgeräumt');
 /* 7. Burg-Mutprobe */
-r = await sec(7, `const C = W.spots.huepfCastle; P.veh = null; P.x = C.x1 - 3; P.z = C.z; P.y = 0; await sl(200); const nn = h.near(); out.near = !!nn && nn.k === 'hboss'; h.act(nn); out.on = D.B.on; await sl(1800); out.rocks = D.rocks.length > 0;
+r = await sec(7, `const C = W.spots.huepfCastle; P.veh = null; P.x = C.x1 - 3; P.z = C.z; P.y = 0; await sl(200); const nn = h.near(); out.near = !!nn && nn.k === 'hboss'; h.act(nn); out.on = D.B.on; await until(() => D.rocks.length > 0, 8000); out.rocks = D.rocks.length > 0;
   for (let i = 0; i < 3; i++) { const bt = D.btns[D.B.step]; if (!bt) break; P.x = bt.x; P.z = bt.z; P.y = 0; for (const rk of D.rocks) rk.x = 999; await until(() => D.B.step > i || !D.B.on, 2000); }
   out.win = !D.B.on && S().boss === 1 && b.save.stk.includes('huepf_brocko');`);
 ok(r.near && r.on && r.rocks, 'Burg: Mutprobe startet, Brocko lässt Kiesel rollen');

@@ -71,7 +71,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.box(-34, 0, -67.6, 3, 3.2, .3, 0x0e0c0e, { cast: false }); for (const s of [-1, 1]) b.box(-34 + s * 1.7, 0, -67.2, .35, 3.4, .35, 0x6a4a2a); b.box(-34, 3.3, -67.2, 3.8, .35, .35, 0x6a4a2a);
       for (const s of [-.45, .45]) b.box(-34 + s, .03, -59.5, .08, .08, 15, 0x5a5a62, { cast: false }); for (let i = 0; i < 15; i++) b.box(-34, .01, -66.5 + i, 1.4, .05, .25, 0x5a4030, { cast: false });
       b.box(-34, .35, -54.5, 1.4, 1, 1.9, 0x5a4a3a, { solid: 1 }); for (let i = 0; i < 4; i++) b.oct(-34 + (i - 1.5) * .3, 1.05, -54.5 + (i % 2) * .4, .18, .26, .18, 0xc8a0ff, { mat: { e: 0x8a5ad8, ei: 1.4 } });
-      gate(b, 10, -89, 5, { name: 'Bergfried der Königin', who: 'Der Spiegelwächter', g: 'm', col: 0x7a3aa8, wall: 0xb8a8d8, lines: ['Die Königin fragt jeden Morgen ihren Spiegel. Seit der Riss da ist, antwortet er nur noch mit Rauschen.', 'Im Bergfried hängen tausend Spiegel. In einem davon siehst du dich so, wie du sein könntest.'] });
+      gate(b, 10, -89, 5, { k: 'tower', h: 12, name: 'Bergfried der Königin', who: 'Der Spiegelwächter', g: 'm', col: 0x7a3aa8, wall: 0xb8a8d8, lines: ['Die Königin fragt jeden Morgen ihren Spiegel. Seit der Riss da ist, antwortet er nur noch mit Rauschen.', 'Im Bergfried hängen tausend Spiegel. In einem davon siehst du dich so, wie du sein könntest.'] });
       // Schloss der Königin: Bergfried, Türme mit Spitzdächern, violette Fenster, Dornenhecken
       const SW = 0x3a3442, SR = 0x2a1a3a;
       b.teil('burg', 10, -89, { y: 0, abs: 1 }, () => {
@@ -254,7 +254,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       // Strudel: drehende Wirbel (Kraft im Spiel, siehe currents)
       for (const [x, z, r] of w.currents) A.vortex(x, z, r);
       // Haus der Meerhexe: Knochenbögen, Polypenwald
-      gate(b, -42, -78, 2, { name: 'Haus der Meerhexe', who: 'Die Meerhexe', g: 'f', col: 0x4a2a6a, wall: 0x3a6a5a, lines: ['Alles hat seinen Preis, kleiner Fuchs. Doch heute bin ich großzügig: Ich schenke dir einen Rat.', 'Wer seine Stimme hergibt, bereut es meistens. Gib niemals deinen Namen her.'] });
+      gate(b, -42, -78, 2, { k: 'stube', name: 'Haus der Meerhexe', who: 'Die Meerhexe', g: 'f', col: 0x4a2a6a, wall: 0x3a6a5a, lines: ['Alles hat seinen Preis, kleiner Fuchs. Doch heute bin ich großzügig: Ich schenke dir einen Rat.', 'Wer seine Stimme hergibt, bereut es meistens. Gib niemals deinen Namen her.'] });
       b.teil('hexenhaus', -42, -78, {}, () => { for (const s of [-1, 1]) { const r = b.tor(-42 + s * 2.2, 2.6, -76, 2.6, 0xe8e0c8, { rx: 0, ry: s * .5, d: .5 }); r.scale.y = 1.6; } b.box(-42, 0, -78, 6, 4.4, 4, 0x3a3428, { solid: 1 }); b.box(-42, 0, -75.98, 1.6, 2.4, .1, 0x0a0a0c, { cast: false }); });
       for (let i = 0; i < 14; i++) { const a = i * .45, r = 6 + (i % 3); const x = -40 + Math.cos(a) * r, z = -72 + Math.sin(a) * r * .8, q = b.teil('polyp', x, z, { s: 1 + (i % 3) * .3, ry: i }, () => { const t = b.cyl(x, 0, z, .14, 2.6 + (i % 3), 0x5a8a3a, { lo: 1, mat: { e: 0x1a4a1a, ei: 1 } }); A.sway(t, i); }); if (q) A.sway(q, i); }
       for (const [x, z] of w.vents) A.vent(x, z);
@@ -291,7 +291,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.teil('trommel', 38, -48, {}, () => { b.cyl(38, .5, -48, .8, 1, 0x8a2a1a, { solid: 1 }); b.cyl(38, 1.5, -48, .82, .06, 0xe8d8c0, { cast: false }); });
       // Große Mauer mit Torturm (rotes Dach) und Wachtürmen
       const Z = -87; b.reihe('mauerzug', 4, [[-62, Z, -6, Z], [6, Z, 62, Z]], q => K.wall(q[0], q[1], q[2], q[3], 7, 4, S, { cren: 1, walk: 1 }));
-      gate(b, 0, Z, 3, { name: 'Torhaus der Großen Mauer', who: 'Der Torwächter', g: 'm', col: 0x8a2a1a, wall: 0xa8a296, lines: ['Wer an der Mauer Wache steht, lernt Geduld. Die Nacht ist lang, und der Wind pfeift.', 'Kein Fremder kommt hier ungeprüft durch. Aber du siehst nicht aus, als wolltest du Ärger.'] });
+      gate(b, 0, Z, 3, { k: 'tower', h: 9, name: 'Torhaus der Großen Mauer', who: 'Der Torwächter', g: 'm', col: 0x8a2a1a, wall: 0xa8a296, lines: ['Wer an der Mauer Wache steht, lernt Geduld. Die Nacht ist lang, und der Wind pfeift.', 'Kein Fremder kommt hier ungeprüft durch. Aber du siehst nicht aus, als wolltest du Ärger.'] });
       for (const sx of [-30, 30]) gate(b, sx, Z, 3.2, { k: 'tower', name: 'Wehrturm', h: 11, wall: 0xa8a296, roof: 0x2a2a30 });
       b.teil('torturm', 0, Z, {}, () => { b.box(0, 0, Z, 12, 10, 6, 0xa8a296, { solid: 1 }); b.box(0, 0, Z + 3.05, 3.6, 5, .1, 0x2a2420, { cast: false }); b.box(0, 10, Z, 8, 3, 4.6, R);
       const gr = b.cone(0, 13, Z, 1, 2.6, 0x2a2a30, { lo: 1 }); gr.rotation.y = Math.PI / 4; gr.scale.set(7.4, 2.6, 5.2); for (const s of [-1, 1]) { const tip = b.cone(s * 5.2, 13.1, Z + 2.4, .15, .7, 0x2a2a30); tip.rotation.z = -s; } });
@@ -347,6 +347,10 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.teil('wecker', -54, 22, { ry: .4, s: 1.3 }, () => b.cyl(-54, .1, 22, .4, .14, 0xd8b040, { mat: { m: .9, r: .3 } })); b.glow(0xffd060, 2, -54, .4, 22, .5);
       // Kidds Bucht: die Jolly Roger vor Anker (Rumpf begehbar, Masten, Segel, Totenkopfflagge)
       const sx = 30, sz = -94, sy = Math.max(-.4, h(sx, sz)) + .2;
+      { const W = 0x6a4a30; // Landungssteg vom Strand (x≈54) zum Schiff, dann Stufen aufs Deck
+        for (let x = 53; x >= 36; x -= 2.5) { b.box(x, -.6, -92, 2.6, 1, 2.2, W, { tex: 'wood' }); b.plat(x, -92, 1.3, 1.1, .4); }
+        b.box(34.6, -.4, -92, 2, 1.6, 2.2, W, { tex: 'wood' }); b.plat(34.6, -92, 1, 1.1, 1.2); b.plat(30, -94, 2.6, 7.4, sy + 2.2, 2.2); }
+      gate(b, sx, sz - 5.2, 2.3, { k: 'kajuete', y: sy + 2.2, ds: .6, name: 'Kapitänskajüte der Jolly Roger', who: 'Der Bootsmann Smee', g: 'm', col: 0x7a2a1a, wall: 0x6a4a30, lines: ['Hier schläft Käpt’n Hook, wenn er nicht gerade Kinder jagt. Fass nichts an, das Krokodil tickt noch immer.', 'In der Truhe liegt Beute. Aber sag nicht, dass du sie von mir hast.'] });
       b.teil('schiff', sx, sz, { abs: 1, y: sy }, () => { b.box(sx, sy, sz, 6, 2.2, 15, 0x3a2a1a, { solid: 1, tex: 'wood' }); b.box(sx, sy + 2.2, sz - 5.2, 6, 1.6, 4.6, 0x4a3420, { solid: 1, tex: 'wood' }); b.box(sx, sy, sz + 7.4, 4.2, 2.2, 4.2, 0x3a2a1a, { ry: Math.PI / 4, tex: 'wood' }); b.box(sx, sy + 1.6, sz + 10.2, .25, .25, 3, 0x4a3420);
       for (const s of [-1, 1]) b.box(sx + s * 2.9, sy + 2.2, sz + 1, .2, .7, 10, 0x2a1e14);
       for (const [dz, ht] of [[3, 11], [-2, 13]]) { b.cyl(sx, sy + 2.2, sz + dz, .22, ht, 0x4a3420, { lo: 1 }); for (let k = 0; k < 2; k++) { const sl = b.box(sx, sy + 5 + k * 4, sz + dz, 5 - k * 1.2, 3, .08, 0x1a1a22, { cast: false }); A.sway(sl, dz + k); } }
@@ -460,7 +464,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.reihe('hofmauer', 2.8, [[26, -66, 42, -66], [26, -66, 26, -52], [42, -66, 42, -52], [26, -52, 31.5, -52], [36.5, -52, 42, -52]], q => K.wall(...q, 3.4, 1, 0xc8b088)); b.teil('hoftor', 34, -52, {}, () => K.arch(34, -52, 4.4, 4, 0xc8b088, 0, .9));
       b.teil('saecke', 29, -63, {}, () => { for (let i = 0; i < 6; i++) b.sph(29 + (i % 3) * 1.1, .45, -63 + (i > 2 ? 1 : 0), .5, .45, .45, 0xc8a878, { mat: { r: 1 } }); }); b.teil('truhen', 37, -57, {}, () => { b.box(37, 0, -57, 1.4, 1.2, 1.4, 0x7a5a3a, { solid: 1 }); b.box(38.4, 0, -55.6, 1, .9, 1, 0x7a5a3a); });
       // Stadthäuser mit Kuppeln rund um die Gassen
-      for (const [x, z, nm] of [[-22, -40, 'Haus des Teppichhändlers'], [18, -22, 'Haus des Gewürzhändlers'], [16, -70, 'Haus des Lampenmachers']]) gate(b, x, z, 3, { name: nm, who: 'Der Hausherr', g: 'm', col: 0x2a5ad8, wall: 0xe8d8b8, lines: ['Tritt ein, Fremder! Ein Gast ist ein Geschenk, sagt man bei uns.', 'Die Stadt der tausend Kuppeln ist nie still. Aber hier im Haus findest du Ruhe.'] });
+      for (const [x, z, nm] of [[-22, -40, 'Haus des Teppichhändlers'], [18, -22, 'Haus des Gewürzhändlers'], [16, -70, 'Haus des Lampenmachers']]) gate(b, x, z, 3, { k: 'stube', name: nm, who: 'Der Hausherr', g: 'm', col: 0x2a5ad8, wall: 0xe8d8b8, lines: ['Tritt ein, Fremder! Ein Gast ist ein Geschenk, sagt man bei uns.', 'Die Stadt der tausend Kuppeln ist nie still. Aber hier im Haus findest du Ruhe.'] });
       for (const [x, z, w2, d, hh, dm] of [[-22, -40, 6, 6, 3.6, 1.6], [10, -46, 6, 5, 3.2, 0], [18, -22, 7, 6, 4, 1.8], [-26, -66, 6, 6, 3.4, 0], [16, -70, 7, 5, 3.6, 1.6], [-14, -78, 6, 6, 3, 0]]) flat(x, z, w2, d, hh, [WL, SA][(x + z) & 1], dm);
       if (b.enter) b.enter('hall', 6, -101, 4.5, { name: 'Palast des Sultans', who: 'Der Sultan', g: 'm', col: 0x2a5ad8, wall: 0xf0e0c0, look: { hair: 0x2a1a10 }, lines: ['Willkommen in meinem Palast, Fremder. Mein Haus ist dein Haus, solange du die Lampe in Ruhe lässt.', 'Die Stadt der tausend Kuppeln liegt dir zu Füßen. Frag den Basar nach Neuigkeiten, dort weiß man alles.'] });
       b.teil('lampenturm', -18, -10, {}, () => minaret(-18, -10, 11));
@@ -522,6 +526,8 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.tmap = { 0x5a5a5a: 'wood', 0x6a6a6a: 'wood', 0x7a7a7a: 'stone' };
       const dreh = (name, x, y, z, sp, fn) => { const q = b.teil(name, x, z, { abs: 1, y }, fn); if (q) A.spin(q, sp); };   // Bausatzteil, das sich dreht
       // Raddampfer „Tuut-Tuut“ im Hafenbecken: Rumpf, Kajüte, zwei Schornsteine mit Rauch, drehende Schaufelräder
+      b.box(46.3, -.4, -28, 1.8, 1.3, 2, 0x7a7a7a); b.plat(46.3, -28, .9, 1, .85); b.box(48.4, -.4, -28, 2.4, 2.2, 2, 0x7a7a7a); b.plat(48.8, -28, 2, 1, 1.7); b.plat(58, -30, 8, 3, 1.7, 1.7);   // Landungssteg vom Kai aufs Deck
+      gate(b, 58, -30, 2.2, { k: 'salon', y: 1.7, ds: .6, name: 'Salon des Raddampfers', who: 'Kapitän Kurbel', g: 'm', col: 0x6a6a6a, wall: 0xe8e8e8, lines: ['Willkommen im Salon der Tuut-Tuut! Jede Fahrt beginnt hier mit einem Lied.', 'Seit der Riss da ist, fährt sie nur noch in Schwarzweiß. Aber sie fährt.'] });
       b.teil('dampfer', 58, -30, { abs: 1 }, () => { b.box(58, -.9, -30, 16.4, .9, 6.2, BK); b.box(58, 0, -30, 16, 1.7, 6, WH, P); b.box(58, 1.7, -30, 9, 2.2, 4.4, WH, P); b.box(58, 3.9, -30, 10, .16, 5, BK);
       for (let i = 0; i < 5; i++) b.box(54.6 + i * 1.7, 2.6, -27.75, .8, .8, .05, 0xfff8e0, { mat: { e: 0xfff0c0, ei: 1.2 }, cast: false });
       for (const x of [56, 60]) { b.cyl(x, 4, -30, .55, 3.6, BK); b.cyl(x, 6.9, -30, .62, .35, WH); } }); for (const x of [56, 60]) A.smoke(x, 7.8, -30);
@@ -638,7 +644,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.teil('halle', -14, -64, {}, () => { for (let i = 0; i < 8; i++) { const a = i * .785; b.cyl(-14 + Math.cos(a) * 4.6, 0, -64 + Math.sin(a) * 4.6, .3, 3.6, S, { solid: 1 }); } b.cone(-14, 3.6, -64, 5.4, 2.6, B2, {});
       b.cyl(-14, 0, -64, 2.4, .9, 0x6a4a2a, { solid: 1 }); for (let i = 0; i < 12; i++) { const a = i * .5236; b.box(-14 + Math.cos(a) * 3, 0, -64 + Math.sin(a) * 3, .5, 1.2, .5, 0x5a3a22, { ry: -a }); } });
       // Kirchhof mit Kapelle und dem Schwert im Stein
-      gate(b, 19, -51, 4.5, { name: 'Kapelle von Camelot', who: 'Der Kaplan', g: 'm', col: 0x3a5aa8, wall: 0xeae6de, lines: ['Hier schwor Artus einst seinen Eid. Die Kerzen brennen seit jenem Tag.', 'Wer die Kapelle betritt, soll ehrlich sein. Der Stein hört alles.'] });
+      gate(b, 19, -51, 4.5, { k: 'kapelle', name: 'Kapelle von Camelot', who: 'Der Kaplan', g: 'm', col: 0x3a5aa8, wall: 0xeae6de, lines: ['Hier schwor Artus einst seinen Eid. Die Kerzen brennen seit jenem Tag.', 'Wer die Kapelle betritt, soll ehrlich sein. Der Stein hört alles.'] });
       b.teil('kapelle', 19, -51, {}, () => { b.box(19, 0, -51, 6, 5, 9, 0xd8d0c0, { solid: 1 }); const cr = b.cone(19, 5, -51, 1, 2.6, 0x4a4a5a, { lo: 1 }); cr.rotation.y = Math.PI / 4; cr.scale.set(4.4, 2.6, 6.6); b.box(19, 7.4, -47, 1, 2, 1, 0xd8d0c0); });
       for (let i = 0; i < 7; i++) { const x = 4 + (i % 4) * 2.4, z = -50 - (i > 3 ? 3 : 0); b.teil('grab', x, z, { ry: (i % 3 - 1) * .12 }, () => b.box(x, 0, z, .7, 1 + (i % 2) * .3, .2, 0x8a8a8e)); }
       b.teil('schwertstein', 12, -40, {}, () => { b.ico(12, .6, -40, 1.6, 1.1, 1.4, 0x8a8a90, { solid: 1, mat: { r: 1 } }); b.box(12, 1.3, -40, .9, .5, .6, 0x4a4a52, { mat: { m: .7 } }); });
@@ -665,7 +671,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.ico(-84, 0, -28, 7, 4.2, 6, 0x3a6a2a, { solid: 1, tex: 'grass' }); b.ico(-80, .6, -23.5, 1.8, 2, .6, 0x14180e, { cast: false });
       b.cyl(-76, 0, -22, .07, 2, 0x5a4030, { lo: 1 }); b.box(-75.8, 1.9, -22, .9, .6, .08, 0x2a6a3a, { mat: { m: .8, r: .3 } });
       // Gralskapelle: kleine Kapelle mit leuchtendem Kelch
-      gate(b, 72, -96, 4, { name: 'Gralskapelle', who: 'Der Gralshüter', g: 'm', col: 0xd8b030, wall: 0xe8e0d0, lines: ['Der Gral ist kein Kelch, sagt man, sondern die Frage, die man zur rechten Zeit stellt.', 'Nur wer reinen Herzens ist, darf lange hier verweilen.'] });
+      gate(b, 72, -96, 4, { k: 'kapelle', name: 'Gralskapelle', who: 'Der Gralshüter', g: 'm', col: 0xd8b030, wall: 0xe8e0d0, lines: ['Der Gral ist kein Kelch, sagt man, sondern die Frage, die man zur rechten Zeit stellt.', 'Nur wer reinen Herzens ist, darf lange hier verweilen.'] });
       b.teil('gralskapelle', 72, -96, {}, () => { b.box(72, 0, -96, 7, 5.4, 8, 0xc8c0b0, { solid: 1 }); K.tower(72, -100, 1.4, 9, 0xc8c0b0, 0x8a6a3a, 3.4);
       for (let i = 0; i < 3; i++) b.box(70 + i * 2, 0, -91.9, 1.2, 3 + (i === 1) * .8, .1, 0x3a2a1a, { cast: false }); });
       b.box(72, 0, -88, 1.6, 1, .9, 0xd8d0c0); b.cyl(72, 1, -88, .25, .5, 0xffd860, { mat: { m: .9, r: .2, e: 0xffb020, ei: 1.6 } }); b.glow(0xfff0b0, 3, 72, 2, -88, .7);

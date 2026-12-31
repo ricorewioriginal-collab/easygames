@@ -976,19 +976,263 @@ mira: Der *gehört* so.
 [alle_er] @tafel Es klingt schief. Es gehört so.
 [alle_er] @tafel DAS WAHRE ENDE.
 @abspann`;
+/* ==================== Kapitel 8: Der Nachhall (nach dem Ende, alte Spielstände landen direkt hier) */
+S.insel1 = `
+@mus stille
+@karte Neuklang|Eine Insel ohne Namen
+: Eine Insel. Kein Steg, der nicht wackelt. Kein Haus. Nur Gras, Wind und ein Mann mit einem Zollstock.
+@auf @ottokar 0 -2
+@schau aren @ottokar
+@ottokar: Vier Schritt vierzig. Vier Schritt vierzig. Oh! Kundschaft! Oder Schiffbrüchige? Bei mir sind das meistens dieselben.
+aren: Wohnst du hier?
+@ottokar: Noch nicht. Es fehlt das Haus. Ich bin Ottokar, Baumeister. Früher habe ich ganze Städte gebaut. Dann kam die Stille, und die Leute vergaßen, wozu sie Türen haben.
+@ottokar: Aber diese Insel, die hat nie jemand vergessen. Weil nie jemand hier war. Verstehst du? Hier kann man *anfangen*.
+aren: Dann fangen wir an.
+@ottokar: Ha! Das wollte ich hören. Ihr bringt mir Holz von Land, Stein aus den Höhlen und Perlen aus dem Meer. Ich mache daraus ein Zuhause.
+@ottokar: Und Leute brauchen wir. Ein Haus ohne Leute ist nur eine Kiste mit Fenstern. In allen Städten gibt es welche, die nicht mehr wissen, wohin sie gehören. Frag sie.
+: Aren steckt einen Stock in den Sand. Es ist kein besonderer Stock. Aber es ist der erste.
+@ottokar: Sie braucht einen Namen. Ich schlage vor: *Neuklang*.
+@sfx geloest
+@mus hafenau
+@flag insel`;
+S.insel_flut1 = `
+@mus gefahr
+@beben
+: Die Wellen brechen, aber man hört sie nicht. Das Wasser steigt ganz leise den Strand hinauf. Und etwas läuft darin mit.
+@auf @ottokar 1 -1
+@ottokar: Das ist ein Rest der Stille. Das Meer hat ihn all die Jahre festgehalten. Jetzt will er an Land. Auf MEIN Land!
+aren: Hinter mich, Ottokar.
+@ottokar: Gern. Sehr gern. Ich halte solange den Zollstock.`;
+S.insel_flut2 = `
+@mus gefahr
+@beben
+: Diesmal kommt die Flut nachts. In den neuen Fenstern gehen die Lichter an, eins nach dem anderen. Niemand läuft weg.
+@auf @ottokar 1 -1
+@ottokar: Siehst du das? Sie haben Pfannen geholt. Alle neunzehn.
+aren: Sie sollen drinnen bleiben. Wir machen das.
+@ottokar: Das habe ich ihnen gesagt. Sie haben geantwortet: Das hier ist jetzt unser Zuhause.`;
+S.insel_flut3 = `
+@mus gefahr
+@beben
+: Das Meer zieht sich zurück. Weit, viel zu weit. Am Horizont steht eine Wand aus Wasser, und in der Wand steht jemand.
+@auf @ottokar 1 -1
+@ottokar: Morrak. Die alten Fischer haben von ihm erzählt. Er holt sich jedes Ufer zurück, das jemand *mein* nennt.
+aren: Dann hat er sich das falsche Ufer ausgesucht.
+@blitz
+: Hinter Aren beginnt jemand zu singen. Dann noch jemand. Die ganze Insel singt, schief und laut. Die Wand aus Wasser zögert.
+@ottokar: Jetzt, Junge! Solange es zuhört!`;
+S.insel_fest = `
+@schwarz
+@mus fest
+@karte Das Hafenfest|Neuklang, am längsten Abend des Jahres
+@hell
+: Laternen auf dem Wasser. Berta hat Fisch gemacht, neunzehn Sorten, eine Pfanne für jede. Anselm hat ein Glücksrad gebaut, bei dem jeder gewinnt.
+@auf @ottokar 0 -2
+@schau aren @ottokar
+@ottokar: Sieben Häuser. Keins ist gerade. Ich habe nachgemessen und dann beschlossen, nie wieder nachzumessen.
+aren: Es ist schön geworden.
+@ottokar: Weißt du, was ich früher gebaut habe? Mauern. Dicke. Damit nichts hereinkommt. Hier habe ich zum ersten Mal nur Türen gebaut.
+@auf @fidel 2 -2
+@fidel: Eine Bitte, Bote! Einmal die erste Strophe. Wir anderen kennen sie ja nur von dir.
+: Aren singt. Nicht laut. Die Insel hört zu, und dann singt sie zurück.
+: Der Stock vom ersten Tag steht noch im Sand. Jemand hat ein Schild daran gehängt. Darauf steht: *Hier hat es angefangen.*
+@ottokar: Den hier haben wir alle zusammen gemacht. Aus dem ersten Nagel, der übrig war. Damit du immer weißt, wohin du zurückkommen kannst.
+@schwarz
+@wait 900
+@hell`;
+S.nh_ruf = `
+@mus hafenau
+@karte Kapitel 8|Der Nachhall
+: Hafenau ist laut. Nicht fröhlich laut. Laut wie ein Topf, der seit drei Tagen überkocht.
+: Die Fischer singen beim Netzeflicken. Sie singen beim Essen. Sie singen im Schlaf, und schlafen tun sie nicht.
+@auf @oda 0 -2
+@schau aren @oda
+@oda: Aren! Gut, dass du da bist. Seit dem Morgen, an dem das Lied zurückkam, hört es nicht mehr auf.
+@oda: Die Hafenglocke läutet von allein. Die Möwen lachen nachts. Und der alte Fischer Jorin erzählt seit vier Tagen denselben Witz, weil er das Ende nicht findet.
+aren: Hat der Witz denn ein Ende?
+@oda: Das ist ja das Schlimme. Keiner weiß es mehr.
+@beben
+@auf isra 1 -3
+@schau aren isra
+isra: Du hast das Lied zurückgegeben, Aren. Jeden Ton. Aber ein Lied besteht nicht nur aus Tönen.
+isra: Zwischen den Tönen liegen Pausen. Mein Bruder hat sie gehalten, all die Jahrtausende. Als Nihl losließ, hat niemand sie aufgefangen.
+isra: Ohne Pausen hallt alles nach. Jedes Wort, jedes Lachen, jeder Streit. Die Welt ertrinkt nicht mehr in Stille. Sie ertrinkt im Nachhall.
+[!alle_er] : Hinter dir ruft jemand deinen Namen. Dann noch jemand. Der Nachhall trägt alles zurück, auch das, was vergessen war.
+[!alle_er] @auf mira -1 -3
+[!alle_er] mira: Aren? Aren. Aren! Das hallt in meinem Kopf, seit ich wach bin. Dein Name. Er hört nicht auf.
+[!alle_er] mira: Ich weiß wieder alles. Das Hafenbecken, den Fisch, den schiefen Ton. Ich kann mich nicht einmal richtig freuen, so laut ist es!
+@auf borin -3 -1
+borin: Junge! Nele hat seit drei Tagen Schluckauf. Im Takt! Mach, dass es aufhört!
+@auf silas 3 -1
+silas: Ich habe es gemessen. Die Welt wird jeden Tag ein kleines bisschen lauter. In vierzig Tagen versteht man sein eigenes Wort nicht mehr. In einundvierzig kein fremdes.
+@auf lyra 2 0
+@auf fenn -2 0
+lyra: Was müssen wir tun?
+isra: Nihl hat drei Pausen zurückgelassen, als er ging. Eine liegt unter dem Tonstein, wo der erste Ton der Welt begann. Eine auf einer Insel, auf der die Zeit nie stehen bleiben darf.
+isra: Die dritte trägt er noch bei sich. Unter dem Turm der Stille. Auf der Seite, die niemand sieht.
+fenn: In meinem Volk sagt man: Wer zu viel redet, dem hört der Wind nicht mehr zu.
+borin: Und was sagt man in deinem Volk gegen Schluckauf?
+fenn: Nichts. Wir lassen ihn ausreden.
+aren: Dann holen wir die Pausen zurück.
+isra: Fang dort an, wo alles anfing. In der Gezeitengrotte, unter dem Tonstein. Dort hallt es am lautesten.
+@ab isra
+@flag nh_ruf
+@karte |Am Eingang der Gezeitengrotte führt jetzt ein Weg unter den Tonstein.`;
+S.unterton1 = `
+@mus hoehle
+: Unter dem Tonstein geht es tiefer hinab, als du je gedacht hättest. Die Wände summen. Jeder Schritt kommt dreimal zurück.
+mira: Hallo? … Hallo … hallo …
+mira: Das wollte ich schon immer mal machen.
+silas: Die ganze Grotte ist ein Klangkörper. Wie eine Laute. Wir stehen in einer riesigen Laute, Leute.
+borin: Dann hoffe ich, dass gerade niemand auf uns spielen will.
+@flag unterton1`;
+S.boss_widerhall = `
+@schau aren P
+: In der Mitte der Höhle steht eine Gestalt aus nassem Stein. Sie spricht mit hundert Stimmen, und keine davon ist ihre eigene.
+: Der Widerhall: „Komm zurück! … zurück … Du bist zu spät! … zu spät … Schaf, Schaf, über den Zaun …“
+borin: Das ist mein Lied. Das ist MEIN Lied!
+lyra: Er wiederholt alles, was je in dieser Grotte gerufen wurde.
+aren: Und er hört nie auf, weil ihm niemand eine Pause lässt.
+@mus boss
+@kampf b_widerhall
+@mus abschied
+: Der Widerhall sinkt in sich zusammen. Zum ersten Mal seit Tagen ist es in der Grotte ganz still. Ein Tropfen fällt. Dann ein zweiter, eine Weile später.
+: Wo der Widerhall stand, liegt etwas, das man nicht sehen kann. Man hört es nur: ein kurzes, weiches Nichts.
+mira: Ist das … eine Pause?
+silas: Eine Viertelpause, würde ich schätzen. Darf ich sie halten? Ich halte sie auch ganz vorsichtig.
+fenn: Du hältst gerade gar nichts.
+silas: Genau so hält man sie.
+silas: Und die Insel, auf der die Zeit nie stehen bleiben darf? Die kenne ich. Taktmoor, die Uhrwerkinsel. Im Südosten, zwischen der Bibliothek und Jubelhafen. Kein Mensch fährt hin, weil man vom Ticken seekrank wird.
+borin: Dann nehmen wir Zwieback mit.
+@flag b_widerhall
+@flag nh_stein
+@karte |Die erste Pause`;
+S.takt1 = `
+@mus ruine
+: Die Insel tickt. Der Sand tickt. Sogar die Möwen fliegen im Takt, eins, zwei, eins, zwei.
+lyra: Hier sind Uhren in die Felsen gebaut. Tausende. Und keine geht nach.
+silas: Wer hat das gebaut? Und warum hat mich keiner eingeladen?
+fenn: Vielleicht, weil du das Ticken lauter gemacht hättest.
+silas: … Vielleicht ein bisschen.
+@flag takt1`;
+S.boss_takt = `
+@schau aren P
+: Über dem großen Zifferblatt hängt ein Drache aus Messing. Zwischen seinen Zähnen zappelt etwas Unsichtbares, und jedes Mal, wenn er zubeißt, schlägt die Uhr.
+: Der Taktfresser: „Keine Pause! Wer innehält, verpasst etwas! Weiter, weiter, weiter!“
+mira: Der hat ja gar keine Zeit für uns.
+aren: Er hat auch keine Zeit für sich.
+@mus boss
+@kampf b_takt
+@mus abschied
+: Der Messingdrache bleibt stehen. Mitten im Biss. Dann atmet er aus, zum ersten Mal, und klappert zufrieden in sich zusammen.
+: Alle Uhren der Insel halten an. Eine Sekunde lang. Es ist die schönste Sekunde, die ihr je gehört habt.
+borin: Hört ihr das?
+lyra: Ich höre nichts.
+borin: Eben.
+silas: Zwei Pausen! Mit zwei Pausen kann ich arbeiten. Kommt mit in mein Labor. Pim hat bestimmt schon Tee gekocht. Pim kocht immer Tee, wenn sie nervös ist. Ich habe ihr nicht gesagt, dass wir gehen.
+@flag b_takt
+@flag nh_insel
+@karte |Die zweite Pause`;
+S.nh_labor = `
+@mus lindmark
+@auf @pim 2 -2
+@schau aren @pim
+@pim: Professor! Sie waren drei Tage weg! Ich habe neun Kannen Tee gekocht. Und drei Teekannen erfunden.
+silas: Sehr gut, Pim. Lass sie stehen. Wir brauchen jetzt die Werkbank.
+: Silas legt die beiden Pausen auf die Werkbank. Man sieht nichts. Aber im Labor wird es ruhiger, als hätte jemand eine dicke Decke über den Lärm gelegt.
+silas: Eine Pause allein ist ein Loch. Zwei Pausen hintereinander sind ein Rhythmus. Und ein Rhythmus ist ein Schlüssel.
+silas: Ich baue euch eine Fermate. Das ist das Zeichen über einer Note, das sagt: Halte an, so lange du willst. Damit kommen wir unter den Turm.
+@beben
+@pim: Professor, das Bücherregal schwebt.
+silas: Lass es schweben. Das hat es sich verdient.
+: Als die Fermate fertig ist, sieht sie aus wie ein kleiner silberner Bogen mit einem Punkt darunter. Aren hält sie, und um ihn herum ist es einen Atemzug lang still.
+lyra: Und unter dem Turm wartet Nihl?
+silas: Unter dem Turm wartet alles, was er nicht mehr halten wollte. Das wird laut.
+fenn: Dann reden wir einfach lauter. Hat Silas im Turm auch gesagt.
+silas: Und es hat funktioniert!
+[!wunsch] @pim: Ach ja, Professor: In Muschelruh sucht eine Frau nach Dracheneiern. Und im Gasthof hat jemand gesagt, in den Schreinen draußen schlafen noch Kapselgeister.
+[wunsch] @pim: Ach ja: Ich habe für euch aufgeschrieben, was es da draußen noch zu entdecken gibt. Es steht im Journal unter „100 %“.
+@flag nh_labor
+@karte |Unter dem Turm der Stille öffnet sich die Kehrseite.`;
+S.kehr1 = `
+@mus stille
+: Unter dem Turm hängt ein zweiter Turm, mit der Spitze nach unten. Die Treppen führen hinauf, wenn man hinabsteigt. Die Fackeln brennen nach unten.
+borin: Mir ist schlecht.
+mira: Das liegt nicht am Turm, Borin. Du hast neun Kannen von Pims Tee getrunken.
+borin: Es wäre unhöflich gewesen, nur acht zu trinken.
+aren: Hier ist es laut. Lauter als in Hafenau. Alles, was Nihl je gehört hat, ist hier unten.
+@flag kehr1`;
+S.kehr_vor = `
+@schau aren P
+: Die letzte Treppe. Von oben dringt ein Rauschen herab, wie Regen auf tausend Dächern. Darin Stimmen. Lachen. Weinen. Jemand, der ruft, dass das Essen fertig ist.
+lyra: Aren. Wenn er dich wieder vergessen lassen will …
+aren: Diesmal nimmt niemand etwas weg. Diesmal bringen wir etwas hin.
+mira: Was denn?
+aren: Eine Pause. Für ihn.
+@flag kehr_vor`;
+S.boss_nachhall = `
+@schau aren P
+: Oben sitzt Nihl auf dem Boden, die Arme um die Knie. Über ihm dreht sich ein Herz aus Licht und Lärm. Jeder Ton, den die Welt je gemacht hat, schlägt darin.
+!nihl: Ihr schon wieder. Ich habe getan, was ihr wolltet. Ich habe losgelassen.
+aren: Du hast nicht losgelassen. Du hast alles fallen lassen.
+!nihl: Ist das nicht dasselbe?
+@auf isra 0 -3
+isra: Nein, Bruder. Loslassen ist eine Pause. Fallenlassen ist ein Sturz.
+!nihl: Ich kann es nicht mehr halten, Isra. Es ist zu viel. Hör doch hin!
+: Das Herz über ihm zieht sich zusammen. Der Nachhall hat eine Gestalt bekommen, und er will nicht wieder still werden.
+@ab isra
+@mus finale
+@kampf b_nachhall
+@szene nh_ende`;
+S.nh_ende = `
+@mus abschied
+@flag b_nachhall
+: Der Nachhall zerspringt nicht. Er wird leiser. Ton für Ton legt er sich, wie Staub, der endlich auf den Boden darf.
+@auf isra 0 -3
+@schau aren !nihl
+!nihl: Es ist … ruhig. Nicht still. Ruhig.
+aren: Hier. Die hast du vergessen.
+: Aren legt die Fermate in Nihls Hände. Für einen Atemzug hält die ganze Welt an. Dann geht sie weiter. Gemächlicher.
+!nihl: Ich soll die Pausen wieder halten? Allein?
+isra: Nicht allein. Ich halte die Töne, du die Pausen. Wie früher. Nur dass wir diesmal miteinander reden.
+borin: Und wenn es dir zu viel wird, kommst du nach Hafenau. Da gibt es Fisch und schlechte Lieder.
+mira: Und Kaffee. Den schulde ich jemandem.
+!nihl: … Ihr seid seltsam.
+fenn: Das sagt der Richtige.
+!nihl: Danke, Bote. Ich werde mir deinen Ton merken.
+aren: Ich habe keinen.
+!nihl: Doch. Er ist schief. Er gehört so.
+@ab !nihl
+@ab isra
+@schwarz
+@ort hafenau 14 17
+@mus hafenau
+@hell
+: Hafenau, am selben Abend. Die Glocke schweigt, bis jemand an ihr zieht. Die Möwen lachen nur noch tagsüber.
+: Und der alte Jorin hat das Ende seines Witzes gefunden. Es ist nicht gut. Alle lachen trotzdem.
+@auf @oda 0 -2
+@oda: Ihr habt die Pausen zurückgebracht. Weißt du, was ich jetzt mache, Aren?
+aren: Was denn?
+@oda: Gar nichts. Eine ganze Stunde lang. Herrlich.
+@ab @oda
+@tafel Die Welt hat wieder Töne und Pausen. Und wer genau hinhört, hört zwischen zwei Wellen am Hafen jemanden summen. Ganz leise. Mit Pausen.
+@karte Kapitel 8 beendet|Der Nachhall ist verklungen
+@flag nh_ende
+@fortschritt`;
+
 // Erinnerungssplitter (Truhen „er“), in Fundreihenfolge
 export const ERINN = ['Ein Junge steht im Regen vor einer Glaswerkstatt. Ein Mädchen macht auf. „Du tropfst“, sagt sie. „Komm rein und tropf hier.“', 'Mira hat dem Bäcker erzählt, du hättest die Brötchen gegessen. Es waren ihre Krümel. Du hast nichts gesagt. Sie hat es nie vergessen.', 'Eine Frau pfeift am Fenster. Einmal pfeift sie den Ton richtig. Sie erschrickt, sieht zu deinem Bett und pfeift ihn schnell wieder falsch.', 'Borin schreibt an Nele: „Hier ist ein Junge, der redet wenig. Wenn du groß bist, such dir so einen als Freund.“', 'Lyra hat ihren Bericht viermal angefangen. Dreimal steht dein Name in der ersten Zeile. Dreimal hat sie das Blatt zerknüllt.', 'Mutter Oda weiß, dass du manchmal nachts an der Mole übst. Sie hat allen Fischern verboten, darüber zu lachen.', 'Silas’ Notizbuch, Rand von Seite zwölf: „A. fragt nie, ob es funktioniert. A. fragt, ob ich gegessen habe.“', 'Fenn steht an einer Wegkreuzung im Schnee. Er hätte allein gehen können. „Der mit der Pfeife“, denkt er. „Der sieht aus, als wüsste er, wie das ist.“', 'Isra hat in neunhundert Jahren mit keinem Menschen zweimal geredet. Sie steht hinter einem Baum in Hafenau und sieht zwei Kindern zu, die Post spielen.', 'Eine Laterne steigt über Lindmark. Auf ihr steht in krakeliger Schrift: „Dass er merkt, dass er genug ist.“'];
 /* Ziele: das erste offene gilt */
-export const ZIEL = [['morgen', 'Steh auf. Mira klopft schon.', 'hafenau'], ['auftrag', 'Sprich mit Mutter Oda in ihrem Haus unten rechts am Dorfplatz.', 'hafenau'], ['grotte', 'Finde in der Gezeitengrotte westlich von Hafenau heraus, warum der Tonstein schweigt.', 'grotte'], ['prolog', 'Kehre zu Mutter Oda nach Hafenau zurück.', 'hafenau'], ['vorgal', 'Steige in die Echogruft in der Ebene hinab und stelle dich dem Grollen.', 'gruft'], ['lind1', 'Bring den Brief nach Lindmark, die Stadt der tausend Laternen.', 'lindmark'], ['krone1', 'Königin Adelind bittet dich ins Schloss, ganz oben am Schlossplatz von Lindmark.', 'lindmark'], ['fest', 'Übernachte im Gasthof von Lindmark. Heute ist Laternenfest.', 'lindmark'], ['rosen_auf', 'Triff Lyra in Rosenweiler im Westen.', 'rosenweiler'], ['seraphine', 'Dringe in den Rosenhain vor und wecke die Schlafenden.', 'hain'], ['lind2', 'Berichte in Lindmark.', 'lindmark'], ['biblio', 'Suche die Wahrheit in der Versunkenen Bibliothek am Spiegelsee.', 'biblio'], ['frost_auf', 'Reise nach Norden, nach Hohenfrost.', 'hohenfrost'], ['kryos', 'Erklimme die Frostzinne.', 'frost'], ['boot', 'Silas ruft euch in seine Werkstatt in Lindmark, oben rechts am Schlossplatz. Er hat etwas gebaut.', 'lindmark'], ['gipfel', 'Ein Aschesturm versperrt den Osten. Steige auf den Kranichgrat östlich von Lindmark und läute die Regenglocke.', 'grat'], ['glut_auf', 'Durchquere das Aschenland bis nach Aschgrund.', 'aschgrund'], ['pyrax', 'Steige in den Glutschlund hinab.', 'glut'], ['uboot', 'Geh mit Silas in seine Werkstatt in Lindmark. Er hat ein Problem, sagt er. Ein wunderschönes.', 'lindmark'], ['tiefsee', 'Tauche mit der Libelle im Norden des Binnenmeers hinab nach Thalvara.', 'see'], ['krone2', 'Bring Königin Adelind in Lindmark, was ihr im versunkenen Schloss gefunden habt.', 'lindmark'], ['schiff', 'Geh mit Silas in seine Werkstatt in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['wolken_auf', 'Fliege mit dem Sphärensegler nach Wolkenheim im Nordosten.', 'wolkenheim'], ['wolke', 'Finde die Stimmgabel im Himmelswrack.', 'himmel'], ['deck', 'Ruht euch in einem Gasthof aus. Es ist die letzte Nacht.', 'lindmark'], ['ende', 'Betritt den Turm der Stille.', 'turm']];
+export const ZIEL = [['morgen', 'Steh auf. Mira klopft schon.', 'hafenau'], ['auftrag', 'Sprich mit Mutter Oda in ihrem Haus unten rechts am Dorfplatz.', 'hafenau'], ['grotte', 'Finde in der Gezeitengrotte westlich von Hafenau heraus, warum der Tonstein schweigt.', 'grotte'], ['prolog', 'Kehre zu Mutter Oda nach Hafenau zurück.', 'hafenau'], ['vorgal', 'Steige in die Echogruft in der Ebene hinab und stelle dich dem Grollen.', 'gruft'], ['lind1', 'Bring den Brief nach Lindmark, die Stadt der tausend Laternen.', 'lindmark'], ['krone1', 'Königin Adelind bittet dich ins Schloss, ganz oben am Schlossplatz von Lindmark.', 'lindmark'], ['fest', 'Übernachte im Gasthof von Lindmark. Heute ist Laternenfest.', 'lindmark'], ['rosen_auf', 'Triff Lyra in Rosenweiler im Westen.', 'rosenweiler'], ['seraphine', 'Dringe in den Rosenhain vor und wecke die Schlafenden.', 'hain'], ['lind2', 'Berichte in Lindmark.', 'lindmark'], ['biblio', 'Suche die Wahrheit in der Versunkenen Bibliothek am Spiegelsee.', 'biblio'], ['frost_auf', 'Reise nach Norden, nach Hohenfrost.', 'hohenfrost'], ['kryos', 'Erklimme die Frostzinne.', 'frost'], ['boot', 'Silas ruft euch in seine Werkstatt in Lindmark, oben rechts am Schlossplatz. Er hat etwas gebaut.', 'lindmark'], ['gipfel', 'Ein Aschesturm versperrt den Osten. Steige auf den Kranichgrat östlich von Lindmark und läute die Regenglocke.', 'grat'], ['glut_auf', 'Durchquere das Aschenland bis nach Aschgrund.', 'aschgrund'], ['pyrax', 'Steige in den Glutschlund hinab.', 'glut'], ['uboot', 'Geh mit Silas in seine Werkstatt in Lindmark. Er hat ein Problem, sagt er. Ein wunderschönes.', 'lindmark'], ['tiefsee', 'Tauche mit der Libelle im Norden des Binnenmeers hinab nach Thalvara.', 'see'], ['krone2', 'Bring Königin Adelind in Lindmark, was ihr im versunkenen Schloss gefunden habt.', 'lindmark'], ['schiff', 'Geh mit Silas in seine Werkstatt in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['wolken_auf', 'Fliege mit dem Sphärensegler nach Wolkenheim im Nordosten.', 'wolkenheim'], ['wolke', 'Finde die Stimmgabel im Himmelswrack.', 'himmel'], ['deck', 'Ruht euch in einem Gasthof aus. Es ist die letzte Nacht.', 'lindmark'], ['ende', 'Betritt den Turm der Stille.', 'turm'], ['nh_ruf', 'In Hafenau ist es viel zu laut. Sieh nach, was los ist.', 'hafenau'], ['nh_stein', 'Geh zur Gezeitengrotte westlich von Hafenau und wähle am Eingang „Unter dem Tonstein“.', 'grotte'], ['nh_insel', 'Fahre mit der Libelle zur Uhrwerkinsel Taktmoor im Südosten, zwischen Bibliothek und Jubelhafen.', 'uhrinsel'], ['nh_labor', 'Bring beide Pausen zu Silas in sein Labor in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['nh_ende', 'Fahre zum Turm der Stille und wähle am Eingang „Kehrseite der Stille“.', 'turm']];
 /* Auslöser beim Betreten: [Ort, wenn, nicht, Szene] */
-export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'gipfel', 'glut_auf', 'asch1'], ['q1', 'kryos', 'grat1', 'grat1'], ['l_schloss', 'lind1', 'krone1', 'krone1'], ['l_werft', 'kryos', 'boot', 'boot'], ['l_werft', 'pyrax', 'uboot', 'uboot'], ['k1', 'uboot', 'thal1', 'thal1'], ['l_schloss', 'tiefsee', 'krone2', 'krone2'], ['l_werft', 'tiefsee', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2'], ['c1', 'kryos', 'krypta1', 'krypta1']];
+export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'gipfel', 'glut_auf', 'asch1'], ['q1', 'kryos', 'grat1', 'grat1'], ['l_schloss', 'lind1', 'krone1', 'krone1'], ['l_werft', 'kryos', 'boot', 'boot'], ['l_werft', 'pyrax', 'uboot', 'uboot'], ['neuklang', 'boot', 'insel', 'insel1'], ['k1', 'uboot', 'thal1', 'thal1'], ['l_schloss', 'tiefsee', 'krone2', 'krone2'], ['l_werft', 'tiefsee', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2'], ['c1', 'kryos', 'krypta1', 'krypta1'], ['hafenau', 'ende', 'nh_ruf', 'nh_ruf'], ['u1', 'nh_ruf', 'unterton1', 'unterton1'], ['z1', 'nh_stein', 'takt1', 'takt1'], ['l_werft', 'nh_insel', 'nh_labor', 'nh_labor'], ['e1', 'nh_labor', 'kehr1', 'kehr1']];
 // Szenen, die beim Übernachten laufen
 export const NACHT = [['lind1', 'fest', 'fest', 'lindmark'], ['wolke', 'deck', 'deck', null]];
 /* Lagerfeuer: kurze Gespräche beim Rasten [wenn, nicht, Text] */
-export const RAST = [['prolog', 'vorgal', `mira: Glaubst du, die Frau in Weiß war echt?\naren: Du hast mit ihr geredet.\nmira: Das macht es nicht besser, Aren!`], ['gruft1', 'vorgal', `borin: Nele hat mir einen Kiesel mitgegeben. „Damit du schwer bist und nicht wegfliegst.“\nmira: Funktioniert es?\nborin: Bisher bin ich noch nie weggeflogen.`], ['vorgal', 'seraphine', `borin: Sing es noch mal, Junge. Langsam. Ich schreibe mit.\naren: „Schaf, Schaf, über den Zaun …“\nborin: Warum will das Schaf denn nicht?\naren: Es hat Angst, dass die Wiese drüben nicht nach zu Hause riecht.`], ['rosen_auf', 'seraphine', `lyra: Mein Bruder hieß Emil. Er war auch Bote.\naren: Was ist passiert?\nlyra: Er kam nicht zu spät. Er kam nur nicht an.`], ['seraphine', 'biblio', `lyra: Ich habe heute Emils Mantel gefunden und mich gefragt, warum ich einen Männermantel mitschleppe.\naren: Weil er noch nach Regen riecht.\nlyra: … Danke.`], ['biblio1', 'frost_auf', `silas: Theorie vier: Alles wird gut.\nborin: Und Theorie eins bis drei?\nsilas: Über die reden wir nicht.`], ['frost_auf', 'kryos', `borin: Du hast heute wieder für zwei Leute Tee gekocht, Junge.\naren: Ich weiß.\nborin: Ich trinke ihn. Ich mag Tee. Seit eben.`], ['frost_auf', 'kryos', `fenn: In meinem Volk sagt man den Toten jeden Abend, wie der Tag war.\naren: Und wie war er?\nfenn: Kalt. Aber ich hatte Gesellschaft.`], ['kryos', 'pyrax', `lyra: Wie viele sind es jetzt? In dir?\naren: Alle.\nlyra: Und wie viel Platz bleibt für dich?\naren: Frag mich etwas Leichteres.`], ['glut_auf', 'pyrax', `silas: Meine Mutter hat nie das Meer gesehen. Sie sagt, sie glaubt es erst, wenn sie nasse Füße hat.\nfenn: Kluge Frau.`], ['boot', 'pyrax', `borin: Ein Hebel, an dem „niemals“ steht. Wer baut so was?\nsilas: Jemand, der wissen will, ob ihr lesen könnt.\nlyra: Fenn hat ihn gezogen.\nfenn: Es kam Tee heraus.`], ['tiefsee', 'wolke', `aren: Zwölf Jahre lang hat sie einen Mantel nähen lassen, ohne zu wissen, für wen.\nlyra: Vielleicht ist Liebe das, was übrig bleibt, wenn man den Namen wegnimmt.`], ['schiff', 'wolke', `borin: Nur damit das klar ist: Ich habe keine Höhenangst. Ich habe *Tiefenrespekt*.`], ['deck', 'ende', `mira: Erzähl mir von uns. Auch das Peinliche.\naren: Vor allem das Peinliche.\nmira: Oh nein.`], ['mira2', 'ende', `borin: Alle da. Weißt du was, Junge? Egal was morgen ist. Heute sind alle da.`], ['wolke', 'ende', `fenn: Wenn ich es vergesse, sag Enna … Nein. Ich sage es ihr dann selbst.`]];
+export const RAST = [['prolog', 'vorgal', `mira: Glaubst du, die Frau in Weiß war echt?\naren: Du hast mit ihr geredet.\nmira: Das macht es nicht besser, Aren!`], ['gruft1', 'vorgal', `borin: Nele hat mir einen Kiesel mitgegeben. „Damit du schwer bist und nicht wegfliegst.“\nmira: Funktioniert es?\nborin: Bisher bin ich noch nie weggeflogen.`], ['vorgal', 'seraphine', `borin: Sing es noch mal, Junge. Langsam. Ich schreibe mit.\naren: „Schaf, Schaf, über den Zaun …“\nborin: Warum will das Schaf denn nicht?\naren: Es hat Angst, dass die Wiese drüben nicht nach zu Hause riecht.`], ['rosen_auf', 'seraphine', `lyra: Mein Bruder hieß Emil. Er war auch Bote.\naren: Was ist passiert?\nlyra: Er kam nicht zu spät. Er kam nur nicht an.`], ['seraphine', 'biblio', `lyra: Ich habe heute Emils Mantel gefunden und mich gefragt, warum ich einen Männermantel mitschleppe.\naren: Weil er noch nach Regen riecht.\nlyra: … Danke.`], ['biblio1', 'frost_auf', `silas: Theorie vier: Alles wird gut.\nborin: Und Theorie eins bis drei?\nsilas: Über die reden wir nicht.`], ['frost_auf', 'kryos', `borin: Du hast heute wieder für zwei Leute Tee gekocht, Junge.\naren: Ich weiß.\nborin: Ich trinke ihn. Ich mag Tee. Seit eben.`], ['frost_auf', 'kryos', `fenn: In meinem Volk sagt man den Toten jeden Abend, wie der Tag war.\naren: Und wie war er?\nfenn: Kalt. Aber ich hatte Gesellschaft.`], ['kryos', 'pyrax', `lyra: Wie viele sind es jetzt? In dir?\naren: Alle.\nlyra: Und wie viel Platz bleibt für dich?\naren: Frag mich etwas Leichteres.`], ['glut_auf', 'pyrax', `silas: Meine Mutter hat nie das Meer gesehen. Sie sagt, sie glaubt es erst, wenn sie nasse Füße hat.\nfenn: Kluge Frau.`], ['boot', 'pyrax', `borin: Ein Hebel, an dem „niemals“ steht. Wer baut so was?\nsilas: Jemand, der wissen will, ob ihr lesen könnt.\nlyra: Fenn hat ihn gezogen.\nfenn: Es kam Tee heraus.`], ['tiefsee', 'wolke', `aren: Zwölf Jahre lang hat sie einen Mantel nähen lassen, ohne zu wissen, für wen.\nlyra: Vielleicht ist Liebe das, was übrig bleibt, wenn man den Namen wegnimmt.`], ['schiff', 'wolke', `borin: Nur damit das klar ist: Ich habe keine Höhenangst. Ich habe *Tiefenrespekt*.`], ['deck', 'ende', `mira: Erzähl mir von uns. Auch das Peinliche.\naren: Vor allem das Peinliche.\nmira: Oh nein.`], ['mira2', 'ende', `borin: Alle da. Weißt du was, Junge? Egal was morgen ist. Heute sind alle da.`], ['wolke', 'ende', `fenn: Wenn ich es vergesse, sag Enna … Nein. Ich sage es ihr dann selbst.`], ['nh_ruf', 'nh_insel', `borin: Nele hat wieder Schluckauf.\nmira: Im Takt?\nborin: Nein. Ganz durcheinander. Ich war noch nie so froh über Schluckauf.`], ['nh_ruf', 'nh_ende', `lyra: Weißt du, was das Schönste am Nachhall ist?\naren: Dass er aufhört?\nlyra: Dass ich deinen Namen nicht mehr vergessen kann. Er hallt einfach immer wieder.`], ['nh_stein', 'nh_ende', `silas: Theorie fünf: Stille ist nur eine sehr lange Pause.\nfenn: Und Theorie sechs?\nsilas: Silas sollte manchmal eine machen.`], ['nh_labor', 'nh_ende', `mira: Wenn das hier vorbei ist, schulde ich dir immer noch einen Kaffee.\naren: Ich weiß.\nmira: Gut. Dann musst du wiederkommen.`]];
 export const parse = t => t.trim().split('\n').map(l => { const c = []; l = l.trim(); let m; while ((m = /^\[([^\]]+)\]\s*/.exec(l))) { c.push(m[1]); l = l.slice(m[0].length); } if ((m = /^@(\w+)\s*(.*)$/.exec(l)) && !/^@\w+(\(\w+\))?:/.test(l)) return { c, b: m[1], a: m[2] }; if ((m = /^([@!]?\w*)(?:\((\w+)\))?:\s*(.*)$/.exec(l))) return { c, wer: m[1], pose: m[2], t: m[3] }; throw new Error('Zeile: ' + l); });
 /* Alte Spielstände: Wer weiter war, muss die neuen Kapitel nicht nachholen */
 export function nachtragen(f) { if (f.glut_auf) f.gipfel = f.gipfel || 1; if (f.fest) f.krone1 = f.krone1 || 1; if (f.pyrax && f.glut_auf) f.boot = f.boot || 1; if (f.schiff && !f.tiefsee) { f.uboot = f.uboot || 1; f.tiefsee = 1; f.krone2 = 1; } if (f.nihl || f.ende) f.krone2 = f.krone2 || 1; }
 export const gilt = (c, f) => c.every(k => k[0] === '!' ? !f[k.slice(1)] : k.includes('=') ? String(f[k.split('=')[0]]) === k.split('=')[1] : f[k]);
 export const ziel = f => ZIEL.find(z => !f[z[0]]);
-export const phase = f => f.ende ? 9 : f.wolke ? 8 : f.schiff ? 7 : f.pyrax ? 6 : f.kryos ? 5 : f.biblio ? 4 : f.seraphine ? 3 : f.vorgal ? 2 : f.prolog ? 1 : 0;
+export const phase = f => f.nh_ende ? 11 : f.nh_ruf ? 10 : f.ende ? 9 : f.wolke ? 8 : f.schiff ? 7 : f.pyrax ? 6 : f.kryos ? 5 : f.biblio ? 4 : f.seraphine ? 3 : f.vorgal ? 2 : f.prolog ? 1 : 0;

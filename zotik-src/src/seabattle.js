@@ -49,7 +49,7 @@ export function createSeaBattle(C) {
   const q = s => H.querySelector(s), pct = (a, b) => Math.max(0, Math.min(100, a / b * 100)).toFixed(1) + '%', hx = c => '#' + (c >>> 0).toString(16).padStart(6, '0');
   function hud() {
     if (!B) return; const S = C.S();
-    q('.rb-p').innerHTML = B.party.map((m, i) => { const fc = C.face ? C.face(m.id) : ''; return `<div data-i="${i}" class="rb-c${m === B.cur ? ' on' : ''}${B.phase === 'p' && m.hp > 0 && B.pend.includes(m) && m !== B.cur ? ' pnd' : ''}${B.done.has(m) && m.hp > 0 ? ' dn' : ''}${m.hp <= 0 ? ' ko' : ''}" style="--c:${hx(m.col)}"><div class="rb-pt" style="${fc ? 'background-image:url(' + fc + ')' : ''}">${fc ? '' : faceOf(m)}</div><div class="rb-ci"><b>${m.n} <small>Lv ${C.clv ? C.clv(m.id) : ''}</small></b><div class="rr2"><span>LP</span><div class="rb-bar"><i style="width:${pct(m.hp, m.max)}"></i></div><em>${Math.max(0, Math.ceil(m.hp))}</em></div>${m.id === 'zotik' ? `<div class="rr2"><span>MP</span><div class="rb-bar mp"><i style="width:${pct(S.mp, C.maxMp())}"></i></div><em>${Math.floor(S.mp)}</em></div>` : ''}<div class="rb-bar ip${m.ip >= 40 ? ' full' : ''}"><i style="width:${pct(m.ip, 100)}"></i></div></div></div>`; }).join('');
+    q('.rb-p').innerHTML = B.party.map((m, i) => { const fc = C.face ? C.face(m.id) : ''; return `<div data-i="${i}" class="rb-c${m === B.cur ? ' on' : ''}${B.phase === 'p' && m.hp > 0 && B.pend.includes(m) && m !== B.cur ? ' pnd' : ''}${B.done.has(m) && m.hp > 0 ? ' dn' : ''}${m.hp <= 0 ? ' ko' : ''}" style="--c:${hx(m.col)}"><div class="rb-pt" style="${fc ? 'background-image:url(' + fc + ')' : ''}">${fc ? '' : faceOf(m)}</div><div class="rb-ci"><b>${m.n} <small>Lv ${C.clv ? C.clv(m.id) : ''}</small></b><div class="rr2"><span>LP</span><div class="rb-bar"><i style="width:${pct(m.hp, m.max)}"></i></div><em>${Math.max(0, Math.ceil(m.hp))}</em></div><div class="rr2"><span>MP</span><div class="rb-bar mp"><i style="width:${pct(m.mp, m.mmp)}"></i></div><em>${Math.floor(m.mp)}</em></div><div class="rb-bar ip${m.ip >= 40 ? ' full' : ''}"><i style="width:${pct(m.ip, 100)}"></i></div></div></div>`; }).join('');
     q('.rb-f').innerHTML = B.foes.map(f => `<div class="rb-c${f === B.curF ? ' on' : ''}${f.dead ? ' ko' : ''}" style="--c:${hx(f.d.col || 0xff7a7a)}"><b>${f.name}<small>${EL[f.d.weak][0]} ${f.broken ? '<span class="rb-brk x">BRUCH</span>' : `<span class="rb-brk">${'◆'.repeat(Math.max(0, f.brk))}</span>`}</small></b><div class="rb-bar"><i style="width:${pct(f.hp, f.max)}"></i></div></div>`).join('');
   }
   const flashScr = () => { const w = q('.rb-w'); w.classList.remove('on'); void w.offsetWidth; w.classList.add('on'); };
@@ -125,7 +125,12 @@ body.rbat #dOpts{max-height:34vh}}
 #rbh .rb-p .rb-c{flex:1 1 0;width:auto;min-width:0;padding:5px 6px}.rb-pt{flex:0 0 36px;height:36px}.rb-ci b{font-size:12px}.rb-ci .rr2 em{width:30px}
 body.rbat #dlg{top:max(8px,env(safe-area-inset-top));bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:250px;max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 body.rbat #dOpts{max-height:none}body.rbat #dOpts button{padding:7px 10px 7px 24px;font-size:14px}
-body.rbat #dName{font-size:17px}}`;
+body.rbat #dName{font-size:17px}}
+/* Befehlsmenü kompakt: zwei Spalten, im Querformat und Hochformat über den Karten, damit Gruppe und Figur sichtbar bleiben */
+@media (min-height:521px){body.rbat #dlg{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 150px);width:min(430px,calc(100vw - 16px));max-height:none}
+body.rbat #dOpts{display:grid;grid-template-columns:1fr 1fr;max-height:none;overflow:visible}body.rbat #dOpts button{padding:10px 8px 10px 22px;min-height:42px;font-size:14px;border-left:1px solid rgba(120,200,255,.18)}body.rbat #dOpts button:nth-child(odd){border-left:0}
+body.rbat #dText{min-height:0;padding:5px 10px;font-size:12px}body.rbat #dPort{width:44px;height:44px}}
+@media (orientation:portrait) and (max-width:700px){body.rbat #dlg{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 140px);right:max(8px,env(safe-area-inset-right))}}`;
   document.head.appendChild(st3);
   const st4 = document.createElement('style'); st4.textContent = `#rbh .rb-tl{display:none!important}#rbh .rb-p .rb-c.dn{opacity:.55}#rbh .rb-p .rb-c.dn::after{content:'✓';position:absolute;right:6px;top:2px;color:#7aff9a;font-weight:800}#rbh .rb-p .rb-c{position:relative}#rbh .rb-ord small{font:800 11px system-ui;letter-spacing:.08em;color:#ffd45a;margin-right:4px}#rbh .rb-ord b.dn{opacity:.35}
 #rbh .rb-p .rb-c.pnd{border-color:rgba(255,212,90,.7)}#rbh .rb-p .rb-c.on{box-shadow:0 0 0 2px #ffd45a,0 0 24px rgba(255,212,90,.7)}
@@ -139,6 +144,15 @@ body.rbat #dName{font-size:17px}}`;
 body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-bars{display:none}}
 #rbh .rb-r.res h2.vh{text-align:center;margin:0 0 8px;font-size:34px}#rbfd{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:7;transition:opacity .4s}`; document.head.appendChild(st5);
   const FD = document.createElement('div'); FD.id = 'rbfd'; document.body.appendChild(FD);
+  const st6 = document.createElement('style'); st6.textContent = `#rbh .rb-tk{position:absolute;left:0;top:0;width:0;height:0;z-index:4;pointer-events:none}#rbh .rb-tk i{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;box-sizing:border-box;border:3px solid #fff}
+#rbh .rb-tk i.t{border-color:#ffd45a;box-shadow:0 0 14px #ffd45a,inset 0 0 10px rgba(255,212,90,.5)}#rbh .rb-tk i.o{border-color:#8ad8ff;box-shadow:0 0 10px #8ad8ff}#rbh .rb-tk.def i.o{border-color:#ff8a8a;box-shadow:0 0 10px #ff6a6a}
+#rbh .rb-tk b{position:absolute;left:-70px;width:140px;top:-64px;text-align:center;font:800 17px system-ui;letter-spacing:.08em;color:#fff;text-shadow:0 0 8px #000,0 2px 0 #000;opacity:0}
+#rbh .rb-tk.q0 b{opacity:1;color:#9aa8c0}#rbh .rb-tk.q1 b{opacity:1;color:#8affc8}#rbh .rb-tk.q2 b{opacity:1;color:#ffe05a;font-size:21px}#rbh .rb-tk.q2 i.t{border-color:#fff;box-shadow:0 0 30px #ffe05a}#rbh .rb-tk[class*=q] i.o{opacity:0}
+#rbh .rb-fn{position:absolute;left:0;top:0;width:96px;z-index:1;text-align:center;transition:opacity .2s;opacity:.8}#rbh .rb-fn.on{opacity:1}#rbh .rb-fn small{display:block;font:700 10px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}#rbh .rb-fn .rb-bar{height:5px;margin-top:1px}
+#rbh .rb-aoff{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(8px,env(safe-area-inset-bottom)) + 150px);z-index:5;pointer-events:auto;padding:10px 20px;border-radius:22px;border:2px solid #ffd45a;background:rgba(10,14,34,.9);color:#ffe9a0;font:800 15px system-ui;cursor:pointer}#rbh .rb-aoff[hidden]{display:none}
+@media (orientation:landscape) and (max-height:520px){#rbh .rb-ord{gap:4px;padding:3px 8px}#rbh .rb-ord small{display:none}#rbh .rb-ord b{width:22px;height:22px;font-size:12px}#rbh .rb-ord b.n{width:30px;height:30px;font-size:16px}#rbh .rb-fn{width:80px}}`; document.head.appendChild(st6);
+  H.insertAdjacentHTML('beforeend', '<button class="rb-aoff" type="button" hidden>⏩ Auto beenden</button>');
+  q('.rb-aoff').onclick = () => { if (!B || !B.auto) return; B.auto = 0; atbUI(); toast('Auto-Kampf aus – ab dem nächsten Zug wählst du selbst'); };
 
   H.insertAdjacentHTML('beforeend', '<div class="rb-sw2"></div><div class="rb-bars"><i></i><i></i></div><div class="rb-ord"></div><div class="rb-tl"><div class="rb-tr"><span class="w">WAIT</span><span class="c">COM</span><span class="a">ACT</span></div><div class="rb-mf"></div><div class="rb-mp"></div></div><div class="rb-ti" hidden></div>');
   const faceOf = m => m.id === 'zotik' ? '🦊' : ((C.PARTY && C.PARTY[m.id]) || {}).em || '⭐';
@@ -146,11 +160,45 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
   const DES = [[/Teamangriff/, 'Gemeinsamer Angriff aller Gefährten. Braucht die volle Teamleiste.'], [/Angriff/, 'Greift mit der Waffe an. Wählbares Ziel. Treffer auf Schwächen lassen Gegner später handeln.'], [/Magie/, 'Zauber nutzen Schwächen: wiederholte Treffer brechen den Gegner, er setzt dann Züge aus.'],
     [/Zielfeuer/, 'Bis zu drei Ziele markieren und mit einer Salve belegen.'], [/Nebelfenn/, 'Ruft einen Verbündeten, der drei Runden mitkämpft und die Gruppe heilt.'], [/Sternenbund/, 'Große Gruppen-Attraktion. Verbraucht IP der ganzen Gruppe.'], [/Taktik/, 'Rolle der Gefährten wählen: sie handeln dann selbstständig, Zotik behält die Befehle.'],
     [/Trank/, 'Heilt ein wählbares Gruppenmitglied.'], [/Abwehr/, 'Halbiert den Schaden bis zum nächsten Zug und lädt IP auf.'], [/Auto/, 'Der Kampf läuft selbstständig bis zum Ende.'], [/Flucht|Davonsegeln/, 'Versucht zu entkommen. Bei Bossen nicht möglich.'], [/IP|Rissblitz|Heilwelle|Mondlicht|Kühlnebel|Provokation|Pfeilhagel|Schattenklinge|Runensiegel|Teslafeld|Sternsturz|Volltreffer/, 'Fähigkeit: braucht volle IP, die durch Treffer und Abwehr entstehen.']];
+  /* Zugfolge nach Tempo (wie Aetherion): jede Figur hat ihre Wartezeit ct; wer am wenigsten hat, ist dran */
+  const ivl = u => 60 / Math.max(3, u.sp);
+  const actors = () => [...up(), ...live()];
+  function order(n) { const L = actors().map(u => ({ u, t: u.ct })), o = []; while (o.length < n && L.length) { L.sort((x, y) => x.t - y.t); o.push(L[0].u); L[0].t += ivl(L[0].u); } return o; }
   function atbUI() {
-    if (!B) return; const cur = B.cur || B.curF, items = B.phase === 'f' ? B.fq.filter(f => !f.dead) : [...B.pend.filter(m => m.hp > 0), ...live()];
-    q('.rb-ord').innerHTML = `<small>RUNDE ${B.round || 1}</small>` + items.map(a => `<b class="${a.party ? 'p' : 'f'}${a === cur ? ' n' : ''}" style="--c:${hx(a.party ? a.col || 0x8ad0ff : a.d.col || 0xff7a7a)}">${a.ico}</b>`).join('');
+    if (!B) return; const cur = B.cur || B.curF, items = cur ? [cur, ...order(7)] : order(8), ao = q('.rb-aoff'); if (ao) ao.hidden = !B.auto;
+    q('.rb-ord').innerHTML = `<small>RUNDE ${B.round || 1}</small>` + items.map((a, i) => { const fc = a.party && C.face ? C.face(a.id) : ''; return `<b class="${a.party ? 'p' : 'f'}${i === 0 && cur ? ' n' : ''}" style="--c:${hx(a.party ? a.col || 0x8ad0ff : a.d.col || 0xff7a7a)}${fc ? ';background:url(' + fc + ') center/cover' : ''}">${fc ? '' : a.ico}</b>`; }).join('');
   }
   function showTI(f) { const t = q('.rb-ti'); if (B && B.shot && B.shot.d === 999) B.shot = null; B && (B.tgt = f); if (!f) { t.hidden = true; return; } B.curF = f; hud(); if (B.cur) { const a = partyA(B.cur); if (a) { shotOver(a, f); B.shot.d = 999; } } t.hidden = false; t.innerHTML = `<small>ZIELINFO</small><b>Lv. ${f.lv} · ${f.name}</b><div class="rb-bar"><i style="width:${pct(f.hp, f.max)}"></i></div><span>${Math.max(0, Math.ceil(f.hp))}/${f.max} LP · Schwäche ${EL[f.d.weak][0]} ${EL[f.d.weak][2]}${f.broken ? ' · BRUCH' : ''}</span>`; }
+
+  /* ---------- Takt-Ring (wie Aetherion): Taste oder Tippen, wenn sich der Ring schließt ---------- */
+  const TK = { aus: 'Aus', leicht: 'Leicht', normal: 'Normal', streng: 'Streng' };
+  const takt = () => { let t; try { t = localStorage.getItem('zotik.takt'); } catch (e) {} return TK[t] ? t : 'normal'; };
+  function cycleTakt() { const k = Object.keys(TK), n = k[(k.indexOf(takt()) + 1) % k.length]; try { localStorage.setItem('zotik.takt', n); } catch (e) {} toast('🎯 Takt-Ring: ' + TK[n]); return n; }
+  const TKW = () => ({ leicht: 1.7, normal: 1, streng: .7 })[takt()] || 1;
+  function ring(a, d, def) {
+    if (!B || B.auto || takt() === 'aus') return Promise.resolve(0);
+    try { if (!localStorage.getItem('zotik.tk1')) { localStorage.setItem('zotik.tk1', '1'); { const h = document.createElement('div'); h.className = 'rb-hint on'; h.textContent = '🎯 Taste oder Tippen, wenn sich der Ring schließt'; H.appendChild(h); setTimeout(() => h.remove(), 3500); } } } catch (e) {}
+    return new Promise(res => {
+      const e = document.createElement('div'); e.className = 'rb-tk' + (def ? ' def' : ''); e.innerHTML = '<i class="t"></i><i class="o"></i><b></b>'; H.appendChild(e);
+      const R = B.ring = { a, d, t: 0, e, done: 0, q: 0, off: 0 };
+      R.fin = q => { if (R.off) return; R.off = 1; setTimeout(() => { e.remove(); if (B && B.ring === R) B.ring = null; }, 420); res(q); };
+    });
+  }
+  function tipp() {
+    const R = B && B.ring; if (!R || R.done || R.off) return false; if (R.t < .06) return true;
+    R.done = 1; const k = TKW(), dd = Math.abs(R.t - R.d); R.q = dd < .075 * k ? 2 : dd < .17 * k ? 1 : 0;
+    R.e.classList.add('q' + R.q); R.e.querySelector('b').textContent = ['DANEBEN', 'GUT!', 'PERFEKT!'][R.q]; if (R.q) sfx(R.q === 2 ? 'crit' : 'slash'); R.fin(R.q); return true;
+  }
+  addEventListener('keydown', e => { if (B && B.ring && !B.ring.done && !e.repeat && ['Space', 'Enter', 'NumpadEnter', 'KeyE', 'KeyJ', 'KeyF'].includes(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); tipp(); } }, true);
+  addEventListener('pointerdown', e => { if (B && B.ring && !B.ring.done && !(e.target.closest && e.target.closest('button'))) tipp(); }, true);
+  const PV = new C.T.Vector3(), px = (x, y, z) => { PV.set(x, y, z).project(camera); return [(PV.x + 1) / 2 * innerWidth, (1 - PV.y) / 2 * innerHeight, PV.z < 1]; };
+  /* Ring und schwebende Gegnerleisten folgen den Figuren (jedes Bild) */
+  function overlay(dt) {
+    const R = B.ring; if (R && !R.off) { const p = R.a.root.position, [x, y, v] = px(p.x, p.y + (R.a.h || 1.5) * .55, p.z); R.e.style.transform = `translate(${x}px,${y}px)`; R.e.style.display = v ? '' : 'none';
+      if (!R.done) { R.t += dt; R.e.children[1].style.transform = `scale(${1 + Math.max(0, 1 - R.t / R.d) * 1.9})`; if (R.t > R.d + .17 * TKW()) { R.done = 1; R.e.classList.add('q0'); R.e.querySelector('b').textContent = 'DANEBEN'; R.fin(0); } } }
+    for (const f of B.foes) { let e = f.fl; if (!e) { e = f.fl = document.createElement('div'); e.className = 'rb-fn'; e.innerHTML = '<small></small><div class="rb-bar"><i></i></div>'; e.firstChild.textContent = EL[f.d.weak][0] + ' ' + f.name; H.appendChild(e); }
+      if (f.dead) { e.style.display = 'none'; continue; } const p = f.root.position, [x, y, v] = px(p.x, p.y + f.h + .5, p.z); e.style.display = v && !B.vic ? '' : 'none'; e.style.transform = `translate(${x}px,${Math.max(40, y)}px) translate(-50%,-100%)`; e.lastChild.firstChild.style.width = pct(f.hp, f.max); e.classList.toggle('on', f === B.curF); }
+  }
 
   /* ---------- Figuren auf der Bühne ---------- */
   let B = null, coolT = 0;   /* coolT: Zeitpunkt (ms), bis zu dem nach einem Kampf kein neuer beginnt */
@@ -190,10 +238,10 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     const lead = S.lead ? C.CMP().find(a => a.id === S.lead) : null, SL = [[0, 0], [-1.3, -2.6], [-1.3, 2.6], [-2.8, 0]];
     const mkAct = (root, i) => { const s = SL[i], p = at(s[0], s[1]), y = gy(p.x, p.z); root.visible = true; return actor(root, { x: p.x, y, z: p.z }, fc, { v: s[1], h: 1.5 }); };
     if (sea) { const g = C.naut().g; B.ship = actor(g, { x: g.position.x, y: g.position.y, z: g.position.z }, g.rotation.y, { v: 0, h: 1.6, ship: 1 }); }
-    const z0 = { id: 'zotik', n: 'Zotik', col: 0x8ad0ff, ip: 20, mag: 1, melee: 1, get hp() { return S.hp; }, set hp(v) { S.hp = v; }, get max() { return C.maxHp(); }, atk: () => C.atkV() };
+    const z0 = { id: 'zotik', n: 'Zotik', col: 0x8ad0ff, ip: 20, mag: 1, melee: 1, get mp() { return S.mp; }, set mp(v) { S.mp = Math.max(0, Math.min(C.maxMp(), v)); }, get mmp() { return C.maxMp(); }, get hp() { return S.hp; }, set hp(v) { S.hp = v; }, get max() { return C.maxHp(); }, atk: () => C.atkV() };
     if (!sea) { z0.act = mkAct(lead ? lead.P.root : C.fox.root, 0); z0.act.fox = !lead; z0.act.P = lead ? lead.P : null; z0.act.kk = lead && lead.P.kk || null; }
     B.party.push(z0);
-    C.CMP().filter(a => !a.ko && !a.guest && a.id !== S.lead).slice(0, 3).forEach((a, i) => { const p = C.PARTY[a.id], m = { id: a.id, n: p.n, col: p.col, ip: 20, a, melee: !!p.melee, get hp() { return a.hp; }, set hp(v) { a.hp = v; }, get max() { return C.cmax(a.id); }, atk: () => C.cAtk(a.id), crit: () => C.cg(a.id, 'crit'), def: () => C.cg(a.id, 'def') };
+    C.CMP().filter(a => !a.ko && !a.guest && a.id !== S.lead).slice(0, 3).forEach((a, i) => { const p = C.PARTY[a.id], m = { id: a.id, n: p.n, col: p.col, ip: 20, a, melee: !!p.melee, mag: 1, get mp() { return C.cmp(a.id); }, set mp(v) { C.cmpSet(a.id, v); }, get mmp() { return C.cmpMax(a.id); }, get hp() { return a.hp; }, set hp(v) { a.hp = v; }, get max() { return C.cmax(a.id); }, atk: () => C.cAtk(a.id), crit: () => C.cg(a.id, 'crit'), def: () => C.cg(a.id, 'def') };
       if (!sea) { m.act = mkAct(a.P.root, i + 1); m.act.P = a.P; m.act.kk = a.P.kk || null; } B.party.push(m); });
     C.setOn(true); document.body.classList.add('rbat'); if (ref && ref.hide) ref.hide(); if (ref && ref.P && ref.P.root) ref.P.root.visible = false; C.$('hud').hidden = true; H.hidden = false; q('.rb-r').classList.remove('on'); swirl(); sfx('roar'); music(rare); hud();
     banner(rare ? '⚠️ ' + B.foes[0].d.n : sea ? '🌊 Seekampf' : '⚔️ Kampf', rare ? 'Eine gewaltige Bestie!' : B.foes.map(f => f.d.n).join(' · '));
@@ -201,14 +249,17 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     shot({ x: c.x + B.sx * 5 - B.fx * 4, y: c.y + 2.4, z: c.z + B.sz * 5 - B.fz * 4 }, { x: c.x, y: c.y + 1.2, z: c.z }, 1.4);
     for (const f of B.foes) if (C.MFX) C.MFX().circle(f.base.x, gy(f.base.x, f.base.z), f.base.z, f.d.col || 0xff6a6a, 2.2 * f.sc, 1.2);
     B.party.forEach((m, i) => { m.party = 1; m.ico = faceOf(m); m.sp = m.id === 'zotik' ? 11 : 9.4 + (i % 3) * .7; });
-    B.foes.forEach(f => { f.ico = (f.name.replace('★ ', '')[0] || '?'); f.sp = Math.min(13, 6.5 + f.lv * .12 + (f.d.hov ? 1.5 : 0) + (f.boss ? 2 : 0)); });
-    q('.rb-mf').innerHTML = q('.rb-mp').innerHTML = ''; showTI(null); B.foeFirst = ref && ref.pre === 'p' ? false : Math.random() < (ref && ref.pre === 'f' ? .3 : .15); if (ref && ref.pre === 'p') B.party.forEach(m => m.ip = Math.min(100, m.ip + 15)); atbUI(); setTimeout(() => B && toast(B.foeFirst ? '⚠️ Hinterhalt! Die Gegner sind zuerst dran' : ref && ref.pre === 'p' ? '⚡ Erstschlag! Die Gruppe ist zuerst dran' : '⚔️ Die Gruppe beginnt'), 900);
+    B.foes.forEach(f => { f.ico = (/ ([ABC])$/.exec(f.name) || [])[1] || (f.name.replace('★ ', '')[0] || '?'); f.sp = Math.min(13, 6.5 + f.lv * .12 + (f.d.hov ? 1.5 : 0) + (f.boss ? 2 : 0)); });
+    q('.rb-mf').innerHTML = q('.rb-mp').innerHTML = ''; showTI(null); B.foeFirst = ref && ref.pre === 'p' ? false : Math.random() < (ref && ref.pre === 'f' ? .3 : .15); if (ref && ref.pre === 'p') B.party.forEach(m => m.ip = Math.min(100, m.ip + 15)); for (const u of [...B.party, ...B.foes]) u.ct = ivl(u) * (.6 + Math.random() * .6) * (u.party ? (B.foeFirst ? 1.3 : .45) : (B.foeFirst ? .3 : 1.2)); atbUI(); setTimeout(() => B && toast(B.foeFirst ? '⚠️ Hinterhalt! Die Gegner sind zuerst dran' : ref && ref.pre === 'p' ? '⚡ Erstschlag! Die Gruppe ist zuerst dran' : '⚔️ Die Gruppe beginnt'), 900);
     setTimeout(() => B && loop(), 1700);
   }
   const live = () => B.foes.filter(f => !f.dead), up = () => B.party.filter(m => m.hp > 0);
 
   /* ---------- Befehle ---------- */
   const SPELLS = [{ id: 'fire', t: '🔥 Feuer', mp: 6, k: 1.35 }, { id: 'ice', t: '❄️ Eis', mp: 6, k: 1.35 }, { id: 'storm', t: '⚡ Blitz (alle)', mp: 12, k: .95, all: 1 }, { id: 'light', t: '✨ Licht', mp: 9, k: 1.6 }, { id: 'heal', t: '💚 Heilung (Gruppe)', mp: 10, heal: 1 }, { id: 'heal1', t: '💚 Heilung (einzeln)', mp: 5, heal: 1, one: 1 }];
+  /* Zauber je Figur: Zotik alle, Heiler Heilung + eigenes Element, Kämpfer ihr Element, Gelehrte dazu Blitz */
+  const spellsFor = m => { if (m.id === 'zotik') return SPELLS; const e = C.cel ? C.cel(m.id) : 'light', id = SPELLS.find(s => s.id === e) ? e : 'light', P = C.PARTY[m.id] || {}, o = [];
+    if (P.heal) o.push(SPELLS[4], SPELLS[5]); o.push(SPELLS.find(s => s.id === id)); if (['eryn', 'prof', 'rico', 'nia', 'aera'].includes(m.id) && id !== 'storm') o.push(SPELLS[2]); return o; };
   const ART = { zotik: ['🌠 Rissblitz', 'all', 'light'], lyra: ['💚 Heilwelle', 'heal'], mira: ['🌙 Mondlicht', 'heal'], mirael: ['💧 Kühlnebel', 'heal'], rovan: ['📣 Provokation', 'taunt'], toren: ['🔥 Glutschlag', 'big', 'fire'],
     nia: ['🏹 Pfeilhagel', 'all', 'storm'], kael: ['🗡️ Schattenklinge', 'multi'], eryn: ['📜 Runensiegel', 'all', 'light'], prof: ['⚡ Teslafeld', 'all', 'storm'], aera: ['🌟 Sternsturz', 'big', 'light'] };
   const art = id => ART[id] || ['🎯 Volltreffer', 'big'];
@@ -219,26 +270,28 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       const allyTgt = fn => up().length === 1 ? fn(up()[0]) : say([[m.n, 'Wen heilen?']], null, [...up().map(p => ({ t: p.n + ' · ' + Math.ceil(p.hp) + '/' + p.max + ' LP', fn: () => fn(p), h: () => { const a = partyA(p); if (a) { shotFace(a); B.shot.d = 999; } } })), { t: '↩ Zurück', fn: again }]);
       const tgt = fn => L.length === 1 ? fn(L[0]) : say([[m.n, 'Welches Ziel?']], null, [...L.map(f => ({ t: tagF(f), fn: () => fn(f), h: () => showTI(f) })), { t: '↩ Zurück', fn: again }]);
       o.push({ t: '⚔️ Angriff', fn: () => tgt(f => res({ k: 'atk', f })) });
-      if (m.mag) o.push({ t: '✨ Magie', fn: () => say([['Zotik', 'Welcher Zauber? (MP ' + Math.floor(S.mp) + ')']], null, [...SPELLS.map(sp => ({ t: sp.t + ' · ' + sp.mp + ' MP', d: sp.heal ? 'Heilt die ganze Gruppe.' : (sp.all ? 'Trifft alle Gegner. ' : '') + (EL[sp.id] ? 'Wirkt stark gegen Gegner mit Schwäche ' + EL[sp.id][0] + ' ' + EL[sp.id][2] + '.' : ''), fn: () => S.mp < sp.mp ? (toast('Nicht genug MP'), again()) : sp.one ? allyTgt(p => res({ k: 'spell', sp, ally: p })) : sp.all || sp.heal ? res({ k: 'spell', sp }) : tgt(f => res({ k: 'spell', sp, f })) })), { t: '↩ Zurück', fn: again }]) });
+      if (m.mag) o.push({ t: '✨ Magie', fn: () => say([[m.n, 'Welcher Zauber? (MP ' + Math.floor(m.mp) + '/' + m.mmp + ')']], null, [...spellsFor(m).map(sp => ({ t: sp.t + ' · ' + sp.mp + ' MP', d: sp.heal ? 'Heilt die ganze Gruppe.' : (sp.all ? 'Trifft alle Gegner. ' : '') + (EL[sp.id] ? 'Wirkt stark gegen Gegner mit Schwäche ' + EL[sp.id][0] + ' ' + EL[sp.id][2] + '.' : ''), fn: () => m.mp < sp.mp ? (toast('Nicht genug MP'), again()) : sp.one ? allyTgt(p => res({ k: 'spell', sp, ally: p })) : sp.all || sp.heal ? res({ k: 'spell', sp }) : tgt(f => res({ k: 'spell', sp, f })) })), { t: '↩ Zurück', fn: again }]) });
       const [an] = art(m.id); o.push({ t: an + (m.ip >= 40 ? ' ⭐' : ' · IP ' + m.ip + '/40'), fn: () => m.ip >= 40 ? res({ k: 'art' }) : (toast('IP füllen sich durch Treffer und Abwehr'), again()) });
-      const sw = B.pend.filter(p => p !== m && p.hp > 0); if (sw.length) o.splice(1, 0, { t: '🔁 Reihenfolge · ' + sw.map(p => p.n).join(', '), d: 'Eine andere Figur, die in dieser Runde noch nicht dran war, handelt zuerst.', fn: () => sw.length === 1 ? res({ k: 'swap', to: sw[0] }) : say([[m.n, 'Wer handelt zuerst?']], null, [...sw.map(p => ({ t: p.n + ' · Lv ' + (C.clv ? C.clv(p.id) : ''), fn: () => res({ k: 'swap', to: p }) })), { t: '↩ Zurück', fn: again }]) });
       const co = up().length > 1, ob = (k, ok, why, fn) => o.push({ t: BEI[k].em + ' ' + BEI[k].n + (ok ? why : ' · ' + bLock(k)), fn: ok ? fn : () => (toast('Wird mit dem Kernsplitter ' + BEI[k].rb + ' der Geschichte freigeschaltet'), again()) });
       if (S.party && S.party.length) o.push({ t: '🤝 Teamangriff · ' + Math.floor(S.tg || 0) + '%', fn: () => (S.tg || 0) >= 100 ? res({ k: 'team' }) : (toast('🤝 Teamleiste füllt sich durch Treffer'), again()) });
-      ob('focus', bOn(S, 'focus'), ' · ' + BEI.focus.mp + ' MP', () => S.mp < BEI.focus.mp ? (toast('Zu wenig MP'), again()) : pickFocus(m, L, again, res));
-      if (up().length) ob('summon', bOn(S, 'summon'), B.sum ? ' · schon da' : ' · ' + BEI.summon.mp + ' MP', () => B.sum || S.mp < BEI.summon.mp ? (toast(B.sum ? 'Der Nebelfenn ist schon da' : 'Zu wenig MP'), again()) : res({ k: 'summon' }));
+      ob('focus', bOn(S, 'focus'), ' · ' + BEI.focus.mp + ' MP', () => m.mp < BEI.focus.mp ? (toast('Zu wenig MP'), again()) : pickFocus(m, L, again, res));
+      if (up().length) ob('summon', bOn(S, 'summon'), B.sum ? ' · schon da' : ' · ' + BEI.summon.mp + ' MP', () => B.sum || m.mp < BEI.summon.mp ? (toast(B.sum ? 'Der Nebelfenn ist schon da' : 'Zu wenig MP'), again()) : res({ k: 'summon' }));
       if (co) ob('attr', bOn(S, 'attr'), ' · IP ' + up().reduce((a, p) => a + Math.floor(p.ip), 0) + '/' + 40 * Math.min(3, up().length), () => up().reduce((a, p) => a + p.ip, 0) >= 40 * Math.min(3, up().length) ? res({ k: 'attr' }) : (toast('Alle brauchen genug IP'), again()));
       if (m === B.party[0] && co) ob('tact', bOn(S, 'tact'), ' · ' + PN[B.para || 'M'], () => say([[m.n, 'Taktik der Gefährten?']], null, [...Object.entries(PN).map(([k, n]) => ({ t: (B.para || 'M') === k ? '▶ ' + n : n, fn: () => { B.para = k; toast('🎭 Taktik: ' + n); again(); } })), { t: '↩ Zurück', fn: again }]));
+      if (C.ether && C.ether() > 0) o.push({ t: '🔮 Äther (' + C.ether() + ')', d: 'Stellt 60 % der MP eines Gruppenmitglieds wieder her.', fn: () => allyTgt(p => res({ k: 'eth', ally: p })) });
       if (S.potions > 0) o.push({ t: '🧪 Trank (' + S.potions + ')', fn: () => allyTgt(p => res({ k: 'pot', ally: p })) });
-      o.push({ t: '🛡️ Abwehr', fn: () => res({ k: 'guard' }) }, { t: '⏩ Auto', fn: () => { B.auto = 1; toast('⏩ Auto-Kampf bis zum Ende'); res(autoCmd(m)); } });
+      o.push({ t: '🛡️ Abwehr', fn: () => res({ k: 'guard' }) }, { t: '⏩ Auto', fn: () => { B.auto = 1; atbUI(); toast('⏩ Auto-Kampf – oben „Auto beenden“ tippt zurück ins Menü'); res(autoCmd(m)); } });
       if (!B.boss) o.push({ t: B.sea ? '🏃 Davonsegeln' : '🏃 Flucht', fn: () => res({ k: 'flee' }) });
       o.forEach(x => { if (!x.d) { const r = DES.find(z => z[0].test(x.t)); if (r) x.d = r[1]; } }); showTI(null);
       /* Hauptliste: Angriff, Magie ▸, Fähigkeiten ▸, Wechsel, Taktik, Items, Abwehr, Auto, Flucht */
-      if (C.cycleCombat) o.push({ t: '⚙️ Kampfsystem wechseln', d: 'Schnellaktion: stellt das Kampfsystem um (Auto, Echtzeit, Rundenbasiert). Gilt ab dem nächsten Kampf.', fn: () => { C.cycleCombat(); again(); } });
-      const by = re => o.find(x => re.test(x.t)), main = ['^⚔️', '✨ Magie', null, '🔁', 'Taktik', '🧪', '🛡️', '⏩', '🏃', '⚙️ Kampfsystem'].map(r => r === null ? 'F' : by(new RegExp(r))).filter(Boolean);
+      const optMenu = () => say([[m.n, 'Optionen']], null, [{ t: '🎯 Takt: ' + TK[takt()], d: 'Takt-Ring wie in Aetherion: Taste oder Tippen, wenn sich der Ring schließt. Perfekt = mehr Schaden beim Angriff und weniger Schaden bei der Abwehr. Aus, Leicht, Normal, Streng.', fn: () => { cycleTakt(); optMenu(); } },
+        ...(C.cycleCombat ? [{ t: '⚙️ Kampfsystem wechseln', d: 'Schnellaktion: stellt das Kampfsystem um (Auto, Echtzeit, Rundenbasiert). Gilt ab dem nächsten Kampf.', fn: () => { C.cycleCombat(); optMenu(); } }] : []), { t: '↩ Zurück', fn: again }]);
+      o.push({ t: '⚙️ Optionen ▸', d: 'Takt-Ring und Kampfsystem.', fn: optMenu });
+      const by = re => o.find(x => re.test(x.t)), main = ['^⚔️', '✨ Magie', null, 'Taktik', '🧪', '🔮', '🛡️', '⏩', '🏃', '⚙️ Optionen'].map(r => r === null ? 'F' : by(new RegExp(r))).filter(Boolean);
       const abil = o.filter(x => !main.includes(x));
       if (abil.length) { const e = { t: '🌠 Fähigkeiten ▸', d: 'Kunst, Teamangriff, Zielfeuer, Beschwörung und Attraktion.', fn: () => say([[m.n, 'Fähigkeiten']], null, [...abil, { t: '↩ Zurück', fn: again }]) }; main.splice(main.indexOf('F'), 1, e); } else main.splice(main.indexOf('F'), 1);
       const mg = main.find(x => /Magie/.test(x.t)); if (mg) mg.t = '✨ Magie ▸';
-      say([[m.n, 'Runde ' + B.round + ' · Zug ' + (B.done.size + 1) + '/' + (B.done.size + B.pend.filter(p => p.hp > 0).length)]], null, main);
+      say([[m.n, 'Runde ' + B.round + ' · nächste: ' + order(4).slice(1).map(u => u.party ? u.n : u.name.replace('★ ', '')).join(', ')]], null, main);
     });
   }
   function pickFocus(m, L, again, res, got) {
@@ -249,16 +302,16 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
   function autoCmd(m) {
     const S = C.S(), L = live(), low = up().filter(p => p.hp < p.max * .4), [, ty] = art(m.id);
     if (m.ip >= 40 && (ty !== 'heal' || low.length) && (ty !== 'taunt' || low.length)) return { k: 'art' };
-    if (low.length && m.mag && S.mp >= 10) return { k: 'spell', sp: SPELLS[4] };
+    const sps = spellsFor(m), hl = sps.find(x => x.id === 'heal'); if (low.length && hl && m.mp >= hl.mp) return { k: 'spell', sp: hl };
     if (m.hp < m.max * .25 && S.potions > 0) return { k: 'pot' };
-    if (m.mag && S.mp >= 6 + 12) { const w = L.find(f => f.d.weak === 'fire' || f.d.weak === 'ice'); if (w) return { k: 'spell', sp: SPELLS.find(s => s.id === w.d.weak), f: w }; if (L.length > 1 && S.mp >= 30) return { k: 'spell', sp: SPELLS[2] }; }
+    if (m.mag && m.mp >= 6 + 12) { const w = L.find(f => sps.some(x => x.id === f.d.weak && !x.heal)); if (w) return { k: 'spell', sp: sps.find(x => x.id === w.d.weak), f: w }; const st = sps.find(x => x.id === 'storm'); if (st && L.length > 1 && m.mp >= 30) return { k: 'spell', sp: st }; }
     return { k: 'atk', f: L.slice().sort((a, b) => a.hp - b.hp)[0] };
   }
 
   /* ---------- Ablauf einer Runde ---------- */
   function paraCmd(m) {
     const S = C.S(), low = up().filter(p => p.hp < p.max * .5), [, ty] = art(m.id), P = B.para;
-    if (P === 'H') { if (m.ip >= 40 && ty === 'heal' && low.length) return { k: 'art' }; if (low.length && S.potions > 0 && m.hp < m.max * .5) return { k: 'pot' }; return { k: 'guard' }; }
+    if (P === 'H') { const hl = spellsFor(m).find(x => x.id === 'heal'); if (low.length && hl && m.mp >= hl.mp) return { k: 'spell', sp: hl }; if (m.ip >= 40 && ty === 'heal' && low.length) return { k: 'art' }; if (low.length && S.potions > 0 && m.hp < m.max * .5) return { k: 'pot' }; return { k: 'guard' }; }
     if (P === 'S') { if (m.ip >= 40 && (ty === 'taunt' || (ty === 'heal' && low.length))) return { k: 'art' }; return { k: 'guard' }; }
     return autoCmd(m);
   }
@@ -267,47 +320,34 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     C.MFX().bolt(B.sumM.position.x, B.sumM.position.y, B.sumM.position.z, f.base.x, f.base.y + f.h * .5, f.base.z, 0xbfe8ff, .3); hit(f, z.atk() * .7, null, 'storm', false); await wait(450); if (!B) return;
     B.curF = null; if (!B.sum && B.sumM) { scene.remove(B.sumM); B.sumM = null; }
   }
-  /* Klassische Runden: erst wählt und handelt jede lebende Figur der Gruppe einmal (Reihenfolge wählbar), dann jeder lebende Gegner einmal */
+  /* Zugfolge nach Tempo: Gruppe und Gegner wechseln sich je nach Tempo ab; Schwächentreffer und Bruch schieben den Gegner nach hinten */
+  async function partyTurn(m) {
+    B.cur = m; B.curF = null; B.guard[m.id] = 0; if (B.taunt === m) B.taunt = null; hud(); atbUI();
+    const a0 = partyA(m); if (a0) { B.shot = null; B.idle = { x: a0.base.x, y: a0.base.y, z: a0.base.z }; }
+    const c = B.auto ? autoCmd(m) : (B.para && B.para !== 'M' && m !== B.party[0]) ? paraCmd(m) : await ask(m); if (!B) return true;
+    showTI(null); B.shot = null;
+    if (c.k === 'attr') for (const p of up().slice(0, 3)) if (p !== m) p.ct += ivl(p);
+    if (c.k === 'flee') { if (await flee()) return true; if (B) { B.cur = null; hud(); } return; }
+    await doCmd(m, c); if (!B) return true; if (m.id !== 'zotik') m.mp += Math.max(2, Math.round(m.mmp * .04)); B.cur = null; B.idle = null; hud(); atbUI(); await wait(260);
+    if (B.sum > 0 && live().length && m === up()[0]) { await sumStrike(); if (!B) return true; }
+  }
   async function loop() {
     while (B && !B.over) {
-      B.round++; B.pend = up(); B.done = new Set(); B.fq = [];
-      for (const ph of B.round === 1 && B.foeFirst ? ['f', 'p'] : ['p', 'f']) {
-        B.phase = ph;
-        if (ph === 'p') {
-          while (B.pend.length) {
-            if (!live().length) return win(); if (!up().length) return lose();
-            B.pend = B.pend.filter(p => p.hp > 0); if (!B.pend.length) break;
-            let m = B.pend[0]; B.cur = m; B.guard[m.id] = 0; if (B.taunt === m) B.taunt = null; hud(); atbUI();
-            const setIdle = x => { const a = partyA(x); if (a) { const bs = a.base; B.shot = null; B.idle = { x: bs.x, y: bs.y, z: bs.z }; } }; setIdle(m);
-            let c = B.auto ? autoCmd(m) : (B.para && B.para !== 'M' && m !== B.party[0]) ? paraCmd(m) : await ask(m); if (!B) return;
-            while (c && c.k === 'swap') { m = c.to; B.cur = m; B.guard[m.id] = 0; hud(); atbUI(); setIdle(m); c = await ask(m); if (!B) return; }
-            showTI(null); B.shot = null;
-            B.pend = B.pend.filter(p => p !== m); B.done.add(m);
-            if (c.k === 'attr') for (const p of up().slice(0, 3)) { B.pend = B.pend.filter(x => x !== p); B.done.add(p); }
-            if (c.k === 'flee') { if (await flee()) return; B.cur = null; hud(); continue; }
-            await doCmd(m, c); if (!B) return; B.cur = null; B.idle = null; hud(); atbUI(); await wait(260);
-          }
-          if (B.sum > 0 && live().length) { await sumStrike(); if (!B) return; }
-        } else {
-          B.fq = live().sort((a, b) => (a.late || 0) - (b.late || 0) || b.sp - a.sp); B.cur = null; atbUI();
-          while (B.fq.length) {
-            if (!live().length) return win(); if (!up().length) return lose();
-            const f = B.fq.shift(); if (f.dead) continue; f.late = 0; B.curF = f; atbUI(); await foeAct(f); if (!B) return; B.turn++; B.curF = null; atbUI(); await wait(240);
-          }
-        }
-        if (!live().length) return win(); if (!up().length) return lose();
-      }
+      if (!live().length) return win(); if (!up().length) return lose();
+      const L = actors().sort((x, y) => x.ct - y.ct), u = L[0], d = u.ct; for (const k of L) k.ct -= d; u.ct = ivl(u); B.turn++; B.round = 1 + ((B.turn - 1) / L.length | 0);
+      if (u.party) { if (await partyTurn(u)) return; }
+      else { B.cur = null; B.curF = u; atbUI(); await foeAct(u); if (!B) return; B.curF = null; atbUI(); await wait(240); }
     }
   }
   async function doCmd(m, c) {
     const S = C.S(), a = partyA(m), FX = C.FXH(), MF = C.MFX();
-    if (c.k === 'atk') { const f = c.f && !c.f.dead ? c.f : live()[0]; if (!f) return; B.curF = f; hud(); shotOver(a, f); await wait(380);
+    if (c.k === 'atk') { const f = c.f && !c.f.dead ? c.f : live()[0]; if (!f) return; B.curF = f; hud(); shotOver(a, f); const rp = ring(f, .38 + (B.sea ? .38 : m.melee ? .3 : .38)); await wait(380);
       const crit = Math.random() < .14 + (m.crit ? m.crit() : 0), dmg = m.atk() * rnd(.9, 1.1) * (crit ? 1.8 : 1);
       if (B.sea) { lunge(a, f.base.x, f.base.z, 2.2, .55); sfx('slash'); await wait(220); MF.bolt(a.base.x, a.base.y + 1.2, a.base.z, f.base.x, f.base.y + f.h * .5, f.base.z, m.col || 0x8ad0ff, .25); await wait(160); }
       else if (m.melee) { lunge(a, f.base.x, f.base.z, 99, .85, 1); a.atk = 0; sfx('dodge'); await wait(300); sfx(crit ? 'crit' : 'slash'); if (a.kk) C.KK.once(a.kk, 'Throw'); }
       else { if (a.kk) C.KK.once(a.kk, 'Throw'); lunge(a, f.base.x, f.base.z, .7, .4); await wait(200); MF.flare(a.base.x, a.base.y + 1.3, a.base.z, m.col || 0xffffff, 1.4, .3); MF.bolt(a.base.x, a.base.y + 1.3, a.base.z, f.base.x, f.base.y + f.h * .5, f.base.z, m.col || 0xffffff, .22); await wait(180); }
-      hit(f, dmg, m, null, crit); if (crit) dnum(top(f).x, top(f).y + .5, top(f).z, 'KRITISCH!', 'w'); await wait(520); B.curF = null; return; }
-    if (c.k === 'spell') { const sp = c.sp; S.mp = Math.max(0, S.mp - sp.mp); shotFace(a); if (a.kk) C.KK.once(a.kk, 'Interact'); sfx('skill1');
+      const tq = await rp; if (!B) return; hit(f, dmg * [1, 1.2, 1.5][tq], m, null, crit || tq === 2); if (crit) dnum(top(f).x, top(f).y + .5, top(f).z, 'KRITISCH!', 'w'); await wait(520); B.curF = null; return; }
+    if (c.k === 'spell') { const sp = c.sp; m.mp -= sp.mp; shotFace(a); if (a.kk) C.KK.once(a.kk, 'Interact'); sfx('skill1');
       const col = sp.heal ? 0x7dffb2 : EL[sp.id][1]; MF.circle(a.base.x, a.base.y, a.base.z, col, 2.2, 1); MF.swirl(a.base.x, a.base.y, a.base.z, col, 1.2, 2.4, .9); hud(); await wait(750);
       if (sp.heal) { shot(P3(a.base, 4.5, 3, 2.6), { x: a.base.x, y: a.base.y + 1, z: a.base.z }, 1); for (const p of (sp.one ? [c.ally && c.ally.hp > 0 ? c.ally : up().sort((x, y) => x.hp / x.max - y.hp / y.max)[0]] : up())) { const h = Math.round(p.max * (sp.one ? .6 : .35)); p.hp = Math.min(p.max, p.hp + h); const pa = partyA(p); MF.heal(pa.base.x, pa.base.y, pa.base.z); dnum(pa.base.x, pa.base.y + 2.2, pa.base.z, '+' + h, 'h'); } sfx('heal'); hud(); await wait(700); return; }
       const T0 = sp.all ? live() : [c.f && !c.f.dead ? c.f : live()[0]].filter(Boolean), cc = center(T0); shot(P3(a.base, -4, 3.5, 3.4), { x: cc.x, y: cc.y + 1, z: cc.z }, 1.2); await wait(300);
@@ -327,7 +367,8 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
         for (let i = 0; i < (ty === 'multi' ? 3 : 1); i++) { MF.flare(p.x, p.y - .3, p.z, el ? EL[el][1] : 0xffffff, 3.6, .45); FX.pillar(f.base.x, f.base.y, f.base.z, el ? EL[el][1] : 0xc8d8ff, 1.2, 6, .7); if (!f.dead) hit(f, m.atk() * (ty === 'multi' ? 1.1 : 2.4), null, el, true); C.hitStop(.08); B.shk = .45; await wait(260); } } }
       await wait(800); return; }
     if (c.k === 'pot') { S.potions--; const p = c.ally && c.ally.hp > 0 ? c.ally : up().sort((x, y) => x.hp / x.max - y.hp / y.max)[0], pa = partyA(p), h = Math.round(p.max * .5); if (a.kk) C.KK.once(a.kk, 'Use_Item'); p.hp = Math.min(p.max, p.hp + h); sfx('heal'); MF.heal(pa.base.x, pa.base.y, pa.base.z); dnum(pa.base.x, pa.base.y + 2.2, pa.base.z, '+' + h, 'h'); hud(); await wait(700); return; }
-    if (c.k === 'focus') { S.mp = Math.max(0, S.mp - BEI.focus.mp); const T0 = (c.fs || []).filter(f => !f.dead); if (!T0.length) return; banner('🎯 Zielfeuer', T0.length + ' Ziele'); sfx('skill1'); shotOver(a, T0[0]); hud(); await wait(500);
+    if (c.k === 'eth') { const p = c.ally && c.ally.hp > 0 ? c.ally : m; if (C.ether() <= 0) return; C.useEth(); const g = Math.round(p.mmp * .6), pa = partyA(p); p.mp += g; sfx('heal'); if (pa) { C.MFX().heal(pa.base.x, pa.base.y, pa.base.z); dnum(pa.base.x, pa.base.y + 2.2, pa.base.z, '+' + g + ' MP', 'x'); } hud(); await wait(600); return; }
+    if (c.k === 'focus') { m.mp -= BEI.focus.mp; const T0 = (c.fs || []).filter(f => !f.dead); if (!T0.length) return; banner('🎯 Zielfeuer', T0.length + ' Ziele'); sfx('skill1'); shotOver(a, T0[0]); hud(); await wait(500);
       for (const f of T0) { MF.circle(f.base.x, f.base.y, f.base.z, 0xff6a6a, 1.4, .8); await wait(160); }
       for (let r = 0; r < 2; r++) for (const f of T0) { if (f.dead) continue; MF.bolt(a.base.x, a.base.y + 1.3, a.base.z, f.base.x, f.base.y + f.h * .5, f.base.z, 0xffd070, .2); sfx('slash'); hit(f, m.atk() * .85, m, null, false); await wait(150); }
       await wait(500); return; }
@@ -335,7 +376,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       for (const p of up()) { const pa = partyA(p); if (pa) MF.swirl(pa.base.x, pa.base.y, pa.base.z, p.col || 0xffffff, 1.2, 2, .8); }
       for (const f of L) { if (f.dead) continue; const p = top(f); MF.starfall(p.x, f.base.y, p.z, 0xffe8a0, .7, () => { if (B && !f.dead) hit(f, m.atk() * 1.7, m, 'light', true); }); await wait(180); }
       for (const p of up()) { const h = Math.round(p.max * .15); p.hp = Math.min(p.max, p.hp + h); } hud(); await wait(1100); return; }
-    if (c.k === 'summon') { S.mp = Math.max(0, S.mp - BEI.summon.mp); B.sum = 3; flashScr(); banner('🌫️ ' + BEI.summon.n, 'Ein Verbündeter erscheint'); sfx('skill2'); shotFace(a);
+    if (c.k === 'summon') { m.mp -= BEI.summon.mp; B.sum = 3; flashScr(); banner('🌫️ ' + BEI.summon.n, 'Ein Verbündeter erscheint'); sfx('skill2'); shotFace(a);
       const g = new C.T.Mesh(new C.T.SphereGeometry(.7, 14, 10), new C.T.MeshBasicMaterial({ color: 0xbfe8ff, transparent: true, opacity: .75 })); const p0 = at(-1, 5); g.position.set(p0.x, gy(p0.x, p0.z) + 1.4, p0.z); scene.add(g); B.sumM = g;
       MF.circle(p0.x, gy(p0.x, p0.z), p0.z, 0xbfe8ff, 2.4, 1.2); await wait(900);
       for (const p of up()) { const h = Math.round(p.max * .25), pa = partyA(p); p.hp = Math.min(p.max, p.hp + h); if (pa) { MF.heal(pa.base.x, pa.base.y, pa.base.z); dnum(pa.base.x, pa.base.y + 2.1, pa.base.z, '+' + h, 'h'); } } hud();
@@ -352,10 +393,10 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     dmg = Math.max(1, Math.round(dmg * k * (f.d.def || 1) * rnd(.92, 1.08))); f.hp -= dmg; f.flash = .3;
     const p = top(f), ax = f.base.x + B.fx * 3, az = f.base.z + B.fz * 3; lunge(f, ax, az, .7, .3);
     dnum(p.x, p.y, p.z, dmg, big || tag ? 'c' : ''); if (tag === 'weak') dnum(p.x, p.y + .6, p.z, EL[el][0] + ' SCHWÄCHE', 'w');
-    if (tag === 'break') { dnum(p.x, p.y + 1, p.z, 'BRUCH!', 'b'); sfx('crit'); C.hitStop(.14); flashScr(); }
+    if (tag === 'break') { shot(P3(f.base, -3.4, 2.2, f.h + .6), { x: f.base.x, y: f.base.y + f.h * .55, z: f.base.z }, .9); dnum(p.x, p.y + 1, p.z, 'BRUCH!', 'b'); sfx('crit'); C.hitStop(.14); flashScr(); }
     C.FXH().impact(p.x, p.y - .5, p.z, el ? EL[el][1] : 0xfff0c0, big || !!tag); emit(p.x, p.y - .5, p.z, el ? EL[el][1] : 0xffffff, 10, 3, .4, .3, 0);
     if (f.kk) C.KK.once(f.kk, 'Hit_A'); sfx('hit'); B.shk = Math.max(B.shk, big ? .3 : .16);
-    if (tag) { f.late = 1; dnum(p.x, p.y + 1.3, p.z, tag === 'break' ? 'UNTERBROCHEN!' : '⏳ später', tag === 'break' ? 'b' : 'x'); atbUI(); }
+    if (tag) { f.ct += ivl(f) * (tag === 'break' ? .9 : .45); dnum(p.x, p.y + 1.3, p.z, tag === 'break' ? 'UNTERBROCHEN!' : '⏳ später', tag === 'break' ? 'b' : 'x'); atbUI(); }
     if (m) { m.ip = Math.min(100, m.ip + (tag ? 14 : 8)); if (C.gAdd) C.gAdd('tg', tag ? 9 : 5); }
     if (f.hp <= 0) { f.dead = 1; f.dt = 0; sfx('die'); C.FXH().soul(p.x, p.y - .4, p.z, f.d.col || 0xc8f4ff); C.MFX().burstShards(p.x, p.y - .4, p.z, f.d.col || 0xc8f4ff, 1); if (f.kk) C.KK.ko(f.kk, true); }
     hud();
@@ -363,14 +404,14 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
   async function foeAct(f) {
     if (f.broken) { f.broken--; if (!f.broken) f.brk = f.brk0; const p = top(f); dnum(p.x, p.y, p.z, '💫 benommen', 'x'); hud(); await wait(600); return; }
     const T0 = up(); if (!T0.length) return; const m = B.taunt && B.taunt.hp > 0 ? B.taunt : T0[Math.random() * T0.length | 0], a = partyA(m), MF = C.MFX();
-    B.curF = f; hud(); const aoe = f.boss && ((f.acts = (f.acts || 0) + 1) % 3 === 0); shotSide(f, a); f.charge = .6; sfx('roar'); await wait(520); if (!B) return;
+    B.curF = f; hud(); const aoe = f.boss && ((f.acts = (f.acts || 0) + 1) % 3 === 0); shotSide(f, a); f.charge = .6; sfx('roar'); const rp = aoe ? null : ring(a, .52 + (f.d.hov ? .45 : .36), 1); await wait(520); if (!B) return;
     if (aoe) { banner(f.d.n, B.sea ? 'Mahlstrom!' : 'Beben!'); const c = center(B.party.map(partyA).filter(Boolean)); MF.ring(c.x, c.y + .2, c.z, f.d.col || 0xa06aff, 6, .9, 0); MF.circle(c.x, c.y, c.z, f.d.col || 0xa06aff, 5, 1); await wait(400); for (const p of up()) hurt(p, f.atk * .7); }
-    else if (f.d.hov) { const p = top(f), col = EL[ELS[(ELS.indexOf(f.d.weak) + 2) % 5]][1]; MF.flare(p.x, p.y - .4, p.z, col, 2, .4); await wait(250); MF.bolt(p.x, p.y - .4, p.z, a.base.x, a.base.y + 1.1, a.base.z, col, .3); await wait(200); hurt(m, f.atk); }
-    else { lunge(f, a.base.x, a.base.z, 99, .9, 1); if (f.kk) C.KK.once(f.kk, 'Throw'); await wait(360); hurt(m, f.atk); }
+    else if (f.d.hov) { const p = top(f), col = EL[ELS[(ELS.indexOf(f.d.weak) + 2) % 5]][1]; MF.flare(p.x, p.y - .4, p.z, col, 2, .4); await wait(250); MF.bolt(p.x, p.y - .4, p.z, a.base.x, a.base.y + 1.1, a.base.z, col, .3); await wait(200); hurt(m, f.atk, rp ? await rp : 0); }
+    else { lunge(f, a.base.x, a.base.z, 99, .9, 1); if (f.kk) C.KK.once(f.kk, 'Throw'); await wait(360); hurt(m, f.atk, rp ? await rp : 0); }
     await wait(560); B && (B.curF = null);
   }
-  function hurt(m, raw) {
-    if (!B || m.hp <= 0) return; const g = B.guard[m.id], a = partyA(m), d = m.id === 'zotik' ? Math.max(1, Math.round(C.dmgIn(raw) * (g ? .5 : 1))) : Math.round(raw * (g ? .5 : 1) * (1 - (m.def ? m.def() : 0))); m.hp = Math.max(0, m.hp - d); m.ip = Math.min(100, m.ip + 12);
+  function hurt(m, raw, q) {
+    if (!B || m.hp <= 0) return; raw *= [1, .7, .4][q | 0]; const g = B.guard[m.id], a = partyA(m), d = m.id === 'zotik' ? Math.max(1, Math.round(C.dmgIn(raw) * (g ? .5 : 1))) : Math.round(raw * (g ? .5 : 1) * (1 - (m.def ? m.def() : 0))); m.hp = Math.max(0, m.hp - d); m.ip = Math.min(100, m.ip + 12);
     sfx('hurt'); dnum(a.base.x, a.base.y + 2.1, a.base.z, (B.sea ? m.n + ' ' : '') + '−' + d, 'p'); C.FXH().impact(a.base.x, a.base.y + 1, a.base.z, 0xff6a5a, false); B.shk = Math.max(B.shk, .28);
     if (g) C.MFX().ring(a.base.x, a.base.y + .8, a.base.z, 0x8ad0ff, 1.4, .4, 0); if (a.kk) C.KK.once(a.kk, 'Hit_A'); if (!a.ship) lunge(a, a.base.x - B.fx * 3, a.base.z - B.fz * 3, .5, .3);
     if (m.hp <= 0) { toast('💫 ' + m.n + ' ist K.O.'); if (m.a) { m.a.ko = true; m.a.kot = 0; } if (a.kk) C.KK.ko(a.kk, true); a.down = 1; }
@@ -385,7 +426,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     for (const m of up()) { const a = partyA(m); if (a) { a.hop = 1.8; if (a.kk) C.KK.once(a.kk, 'Interact'); } }
     B.vic = 1; showTI(null); hud(); const snap = () => B.party.map(m => Object.assign({ m }, C.cinfo ? C.cinfo(m.id) : { lv: 0, xp: 0, need: 1 })), b0 = snap(); C.gainXp(xp); const b1 = snap(), r = q('.rb-r');
     r.className = 'rb-r res'; r.innerHTML = `<div class="rs"><h3>Beute</h3><div class="rr"><span>Erfahrung</span><b>${xp} <em>EP</em></b></div><div class="rr"><span>Splitter</span><b>${sh} <em>💎</em></b></div>${potion ? '<div class="rr"><span>Fund</span><b>🧪 Trank</b></div>' : ''}${gear ? '<div class="rr"><span>Ausrüstung</span><b>🎁 ' + gear + '</b></div>' : ''}</div>
-      <div class="rs"><h3>Danach</h3><div class="rc">${b1.map((x, i) => `<div class="rm" style="--c:${hx(x.m.col || 0x8ad0ff)}"><div class="pt">${faceOf(x.m)}</div><div class="nm">${x.m.n}</div><div class="lv">Stufe <b>${x.lv}</b></div>${x.lv > b0[i].lv ? '<div class="up">STUFE AUF!</div>' : ''}<div class="ln"><span>EP</span><b>${x.xp}</b></div><div class="ln"><span>Nächste Stufe</span><b>${Math.max(0, x.need - x.xp)}</b></div></div>`).join('')}</div></div><small>Tippen oder Taste zum Fortfahren</small>`;
+      <div class="rs"><h3>Danach</h3><div class="rc">${b1.map((x, i) => `<div class="rm" style="--c:${hx(x.m.col || 0x8ad0ff)}"><div class="pt"${C.face && C.face(x.m.id) ? ' style="background:url(' + C.face(x.m.id) + ') center/cover"' : ''}>${C.face && C.face(x.m.id) ? '' : faceOf(x.m)}</div><div class="nm">${x.m.n}</div><div class="lv">Stufe <b>${x.lv}</b></div>${x.lv > b0[i].lv ? '<div class="up">STUFE AUF!</div>' : ''}<div class="ln"><span>EP</span><b>${x.xp}</b></div><div class="ln"><span>Nächste Stufe</span><b>${Math.max(0, x.need - x.xp)}</b></div></div>`).join('')}</div></div><small>Tippen oder Taste zum Fortfahren</small>`;
     r.insertAdjacentHTML('afterbegin', '<h2 class="vh">SIEG!</h2>'); r.classList.add('on'); await new Promise(res => { let d = 0; const done = () => { if (d) return; d = 1; removeEventListener('keydown', done); r.removeEventListener('pointerdown', done); res(); }; setTimeout(done, 8000); setTimeout(() => { addEventListener('keydown', done); r.addEventListener('pointerdown', done); }, 900); });
     const fin = B && B.ref; await leave(); if (fin) fin.gone = 1;
   }
@@ -395,7 +436,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
   }
   function lose() { if (!B || B.over) return; B.over = 1; B.cur = B.curF = null; stopMusic(); banner(B.sea ? 'Die Nautilux treibt ab' : 'Die Gruppe zieht sich zurück', 'Zurück in Sicherheit'); const S = C.S(); S.hp = Math.round(C.maxHp() * .3); for (const m of B.party) if (m.a) { m.a.ko = false; m.a.hp = Math.round(m.max * .3); if (m.a.P.kk) C.KK.ko(m.a.P.kk, false); } leave().then(() => C.lose()); }
   function end() {
-    if (!B) return; document.body.classList.remove('rbat'); if (B.ref && !B.ref.gone) { if (B.ref.show) B.ref.show(); if (B.ref.P && B.ref.P.root) B.ref.P.root.visible = true; } stopMusic(); if (B.sumM) scene.remove(B.sumM); if (B.tl) scene.remove(B.tl); q('.rb-mf').innerHTML = q('.rb-mp').innerHTML = ''; q('.rb-ti').hidden = true; q('.rb-r').className = 'rb-r'; for (const f of B.foes) scene.remove(f.root);
+    if (!B) return; if (B.ring) B.ring.fin(0); for (const e of document.querySelectorAll('#rbh .rb-fn')) e.remove(); document.body.classList.remove('rbat'); if (B.ref && !B.ref.gone) { if (B.ref.show) B.ref.show(); if (B.ref.P && B.ref.P.root) B.ref.P.root.visible = true; } stopMusic(); if (B.sumM) scene.remove(B.sumM); if (B.tl) scene.remove(B.tl); q('.rb-mf').innerHTML = q('.rb-mp').innerHTML = ''; q('.rb-ti').hidden = true; q('.rb-r').className = 'rb-r'; for (const f of B.foes) scene.remove(f.root);
     for (const m of B.party) { const a = m.act; if (!a) continue; a.root.position.set(a.base.x, a.base.y, a.base.z); a.root.rotation.set(0, a.face, 0); if (m.a) { m.a.x = a.base.x; m.a.z = a.base.z; m.a.face = a.face; } if (a.kk && !(m.a && m.a.ko)) C.KK.ko(a.kk, false); }
     if (B.ship) B.ship.root.position.set(B.ship.base.x, B.ship.base.y, B.ship.base.z);
     const S = C.S(); if (S.hp < 1) S.hp = 1; B = null; coolT = performance.now() + 3500; H.hidden = true; q('.rb-r').classList.remove('on'); C.$('hud').hidden = false; C.setOn(false);
@@ -434,6 +475,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     camera.lookAt(B.cl.x, B.cl.y, B.cl.z);
     if (B.tgt && B.cur && !B.vic) { const a = partyA(B.cur), f = B.tgt; if (!B.tl) { const g = new C.T.BufferGeometry(); g.setFromPoints([new C.T.Vector3(), new C.T.Vector3()]); B.tl = new C.T.Line(g, new C.T.LineBasicMaterial({ color: 0xff5a5a, transparent: true, opacity: .9 })); B.tl.frustumCulled = false; scene.add(B.tl); }
       const ps = B.tl.geometry.attributes.position; ps.setXYZ(0, a.root.position.x, a.root.position.y + 1.5, a.root.position.z); ps.setXYZ(1, f.root.position.x, f.root.position.y + f.h * .5, f.root.position.z); ps.needsUpdate = true; B.tl.visible = true; } else if (B.tl) B.tl.visible = false;
+    overlay(dt);
     /* Gruppe */
     const fc = center(live().length ? live() : B.foes);
     if (B.ship) { pose(B.ship, dt); B.ship.root.rotation.y = Math.atan2(fc.x - B.ship.base.x, fc.z - B.ship.base.z); B.ship.root.position.y += Math.sin(t * 1.6) * .08; }

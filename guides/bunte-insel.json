@@ -22,7 +22,7 @@
   {
    "t": "Bildschirm und Menüs",
    "list": [
-    "⭐ oben links: deine Sterne. 📋 Aufgaben und Hinweise, ⚙️ Einstellungen, ⏸ Pause, runde Minikarte oben rechts.",
+    "⭐ oben links: deine Sterne. 📋 Aufgaben und Hinweise, ⚙️ Einstellungen, ⏸ Pause mit dem Insel-Handy, Minikarte oben rechts. Beim Betreten eines Ortes erscheint kurz sein Name.",
     "Oben zeigt eine Anzeige immer das nächste Ziel (Hof-Aufgabe oder Inselreise). Antippen öffnet das Aufgaben-Log mit „▶ Als Nächstes“, Inselreise, Hof-Aufgaben, Fellretter-Einsätzen, Aufträgen und Tagesgeschenk – offene Ziele haben einen „👣 Weg“-Knopf.",
     "Links: 🎒 Tasche (Futter, Gegenstände), 🎉 Spaß (Tanz, Spiele, Karten …), ☰ Mehr (Wohin, Kamera, Bauen …).",
     "🧭 Wohin?: alle Orte nach Themen. 👣 zeigt den Weg mit Pfeil, Entfernung und Leuchtsäule, ✨ zaubert dich hin. Im Story-Modus sind gesperrte Orte mit 🔒 markiert. Im Reiter 🚗 Fahrzeuge stehen alle Fahrzeuge zum Herholen oder Hinfinden.",
@@ -162,6 +162,30 @@
     "In vier Welten steht ein Portal zu einem anderen easygames-Spiel: Regenbogenwelt → Gay Life!, Drachenwelt → AERU, Radiowelt → AnMaCha – Der Podcast, Stadt → Marktrausch. Dazu das Taschi-Portal in Taschi-Land. Hingehen, Aktion-Knopf, „Los geht’s!“ – die Insel speichert vorher.",
     "Jede dieser Welten hat eine Mitmach-Show: Konfetti-Kanone, Drachenhorn (der Drache fliegt herab und speit Feuer), DJ-Pult mit tanzendem Equalizer und Stadtfest-Feuerwerk. Die erste Show am Tag bringt +1 ⭐.",
     "Bewohner werden deine Freunde: Einmal am Tag reden bringt Freundschaft, direkt danach kannst du für 3 ⭐ ein Geschenk geben, ein Blumenstrauß zählt besonders viel. Bis zu 5 Herzen, jedes neue Herz bringt Sterne."
+   ]
+  },
+  {
+   "t": "Schlösser, Häuser und Mitmach-Stationen",
+   "p": [
+    "Jedes Haus und jedes Schloss ist eingerichtet und begehbar. Über Treppen und Aufzüge kommst du in weitere Etagen."
+   ],
+   "list": [
+    "Goldene Türmatte oder großes Portal: hinstellen und A drücken.",
+    "Leuchtende Kreise am Boden sind Mitmach-Stationen (Musik, Kochen, Schmieden, Malen, Rechnen und mehr) mit je drei Stufen.",
+    "In jedem Gebäude sind Funkelsterne versteckt: drei in Häusern, fünf in Schlössern.",
+    "Alle Funkelsterne, die Truhe und eine Station zusammen: Das Gebäude ist gemeistert und bringt Bonussterne."
+   ]
+  },
+  {
+   "t": "Neue Gebiete hinter den Welten",
+   "p": [
+    "Hinter 19 Welten führt eine Holzbrücke in ein neues Gebiet mit einem Berg, einem Wahrzeichen und einer eigenen Fahrt."
+   ],
+   "list": [
+    "Folge dem Weg auf den Gipfel und genieße die Aussicht.",
+    "Fahre mit Rutsche, Seilbahn, Achterbahn oder Riesenrad.",
+    "Sammle in jedem Gebiet acht Fundstücke.",
+    "Gipfel, Fahrt und alle Fundstücke zusammen: Das Gebiet ist gemeistert und bringt Bonussterne."
    ]
   }
  ],
@@ -580,6 +604,25 @@
     "🎁 TAGESGESCHENK: Das Tagesgeschenk noch einmal abholen.",
     "🏠 ZUHAUSE: Sofort nach Hause beamen.",
     "↩️ ALLESAUS: Schaltet alle Specials wieder aus (Freischaltungen bleiben)."
+   ]
+  },
+  {
+   "t": "Alle Schlösser und besonderen Türen",
+   "list": [
+    "Schloss Sternenglanz: Portal hinten im Thronsaal (Märchenland).",
+    "Eispalast und Königsfels: am Fuß des Eisbergs und des Löwenfelsens (Märchenland).",
+    "Salzige Möwe: Tür auf dem Deck am Heck. Baumhaus Nimmerland: oben auf dem Mondhügel.",
+    "Kristall-Burg, Schleier-Turm und Sternenschiff: Schlüsselreich.",
+    "Prüfungsturm und Himmelsfestung (mit dem Lichtlift hinauf): Rätsel-Insel.",
+    "Burg Felsenstein: im Burghof im Hüpfland. Drachenburg: Drachenhöhen. Schloss am Himmel: Lichttor in Lunaris.",
+    "Leuchtturm auf der Hauptinsel, Uhrturm und Aufzüge der Hochhäuser in der Stadt."
+   ]
+  },
+  {
+   "t": "Neue Gebiete meistern",
+   "p": [
+    "Geh zuerst zu Fuß auf den Gipfel und genieße die Aussicht. Fahre dann hinunter und suche zum Schluss die acht Fundstücke rund um den Berg.",
+    "Die genauen Fundorte aller 19 Gebiete stehen im Spiel im Lösungsbuch unter „Neue Gebiete: alle Fundstücke“."
    ]
   }
  ],

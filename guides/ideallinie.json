@@ -1,0 +1,401 @@
+{
+ "id": "ideallinie",
+ "handbuch": [
+  {
+   "t": "Worum es geht",
+   "p": [
+    "IDEALLINIE ist ein Rennspiel mit Karriere. Du startest mit einem Kleinwagen und wenig Geld und fährst dich in sechs Kapiteln bis zum Rennen gegen Phantom hoch. Dazwischen liegen Rundkurse, Straßenrennen bei Nacht, Drifts, Dragrennen, Verfolgungsjagden, Lizenzprüfungen und Meisterschaften.",
+    "Es gibt 28 Autos von sieben erfundenen Marken, neun Strecken und den Neonhafen, eine frei befahrbare Nachtstadt mit sieben Rennrouten. Alle Autos, Marken und Orte sind ausgedacht."
+   ]
+  },
+  {
+   "t": "Start und Hauptmenü",
+   "list": [
+    "Karriere: alle Rennen nach Kapiteln, dazu je eine Meisterschaft und ein Rivale pro Kapitel.",
+    "Neonhafen: freie Fahrt durch die Stadt.",
+    "Garage: Autos wechseln, waschen, verkaufen, tunen, abstimmen, lackieren und umbauen.",
+    "Autohändler: 28 Neuwagen und jeden Tag sechs andere Gebrauchte.",
+    "Lizenzen: 24 kurze Prüfungen in vier Klassen.",
+    "Schnelles Rennen: Strecke, Tageszeit, Wetter, Runden und Gegner frei wählen. Zum Üben, ohne Preisgeld.",
+    "Zu zweit: geteilter Bildschirm an einem Gerät.",
+    "Rennen des Tages: jeden Tag ein anderes Zeitfahren mit Leihwagen.",
+    "Fahrerkarte: Level, Statistik, Bestzeiten und 30 Trophäen.",
+    "Einstellungen: Fahrhilfen, Steuerung, Grafik und Ton."
+   ]
+  },
+  {
+   "t": "Steuerung am PC",
+   "list": [
+    "Gas und Bremse: W und S oder Pfeil hoch und runter. Im Stand wird die Bremse zum Rückwärtsgang.",
+    "Lenken: A und D oder Pfeil links und rechts.",
+    "Handbremse: Leertaste. Nitro: linke Umschalttaste oder Strg.",
+    "Von Hand schalten: E hoch, Q runter (in den Einstellungen Schaltung auf „Von Hand“ stellen).",
+    "Kamera: C. Blick zurück: V. Zurück auf die Strecke: R.",
+    "Nächstes Lied: N. Fotomodus: F. Pause: Esc oder P.",
+    "Im Neonhafen öffnet die Eingabetaste das Rennen an einer Lichtsäule."
+   ]
+  },
+  {
+   "t": "Steuerung mit Controller",
+   "list": [
+    "Gas: RT oder R2. Bremse: LT oder L2. Beide reagieren stufenlos.",
+    "Lenken: linker Stick oder Steuerkreuz.",
+    "Nitro und Bestätigen: A oder Kreuz. Handbremse: B oder Kreis.",
+    "Schalten: RB hoch, LB runter.",
+    "Kamera: Y oder Dreieck. Blick zurück: rechten Stick drücken.",
+    "Nächstes Lied: X oder Viereck. Zurück auf die Strecke: Select. Pause: Start."
+   ]
+  },
+  {
+   "t": "Steuerung am Handy",
+   "list": [
+    "Halte das Handy quer, dann liegen Lenkung links und Pedale rechts.",
+    "Lenken kannst du mit Knöpfen, mit einem Lenkrad auf dem Bildschirm oder durch Neigen. Das stellst du in den Einstellungen unter Touch ein.",
+    "Gas gibst du selbst oder automatisch.",
+    "Oben rechts sind Kamera, Zurücksetzen und Pause."
+   ]
+  },
+  {
+   "t": "Rennarten",
+   "list": [
+    "Rundkurs und Straßenrennen: unter die ersten drei fahren.",
+    "Zeitfahren: eine Runde unter der Zielzeit. Dein bester Lauf fährt als Geist mit.",
+    "K.-o.-Rennen: An jeder Kontrolllinie fliegt der Letzte raus.",
+    "Drift: Punkte sammeln, solange die Uhr läuft.",
+    "Dragrennen: Beschleunigen auf der Geraden, nur der Erste gewinnt.",
+    "Duell: eins gegen eins gegen einen Rivalen. Bei einem Sieg gehört dir sein Auto.",
+    "Flucht: Schüttle die Polizei ab.",
+    "Polizeieinsatz: Du sitzt selbst im Streifenwagen und stoppst Raser durch Rammen.",
+    "Langstrecke: Reifen und Tank werden leer, du musst an die Box.",
+    "Meisterschaft: mehrere Läufe mit Punkten von 25 bis 4 für die ersten acht. Der Gesamtsieger gewinnt ein Auto."
+   ]
+  },
+  {
+   "t": "Leistungspunkte und Klassen",
+   "p": [
+    "Jedes Auto hat Leistungspunkte, kurz PP. Darin stecken Motor, Gewicht, Reifen, Abtrieb und Bremsen. Die Klassen heißen D, C (ab 560), B (ab 620), A (ab 680), S (ab 750) und R (ab 870).",
+    "Jedes Rennen nennt eine Obergrenze. Ist dein Auto stärker, wechselst du das Auto, baust Teile zurück oder nimmst den Leihwagen. Mit Leihwagen gibt es 30 Prozent weniger Geld."
+   ]
+  },
+  {
+   "t": "Tuning und Umbau",
+   "list": [
+    "Zehn Teilegruppen: Motor, Aufladung, Steuergerät, Auspuff, Getriebe, Reifen, Fahrwerk, Bremsen, Gewicht und Nitro. Elektroautos haben keine Aufladung und keinen Auspuff.",
+    "Gekaufte Teile bleiben dir. Du kannst sie jederzeit kostenlos aus- und wieder einbauen.",
+    "Abstimmung: Übersetzung, Fahrhöhe, Federhärte, Stabilisatoren, Abtrieb, Bremsbalance, Sperrdifferenzial und Ladedruck. Das kostet nichts.",
+    "Optik: 24 Farben oder jede eigene Farbe, sieben Lackarten, acht Folienmuster, zehn Felgen, fünf Flügel, Hutzen, getönte Scheiben, Tieferlegung und Unterbodenlicht."
+   ]
+  },
+  {
+   "t": "Nitro, Windschatten und Drift",
+   "p": [
+    "Nitro lädt sich durch Drifts, Windschatten und knappes Vorbeifahren auf. Es schiebt kurz stark an, macht das Auto in Kurven aber unruhig.",
+    "Dicht hinter einem anderen Auto sinkt der Luftwiderstand. Das bringt auf dem Titan Speedway am meisten.",
+    "Ein Drift zählt, solange das Auto quer steht. Je länger er dauert, desto höher steigt der Faktor, höchstens auf acht. Ein harter Treffer löscht die laufende Kette."
+   ]
+  },
+  {
+   "t": "Polizei",
+   "p": [
+    "Im Neonhafen fährt die Polizei nach mehreren Verstößen los, zum Beispiel wenn du andere Autos rammst. Es gibt fünf Fahndungsstufen. Ab höheren Stufen kommen Straßensperren und Nagelbretter dazu.",
+    "Entkommen bist du, wenn dich eine Weile kein Streifenwagen sieht. Gestellt wirst du, wenn du eingekeilt stehen bleibst. In der freien Fahrt kostet das ein Bußgeld, höchstens 6.000 Cr. In den Einstellungen lässt sich die Polizei für die freie Fahrt abschalten."
+   ]
+  },
+  {
+   "t": "Geld, Level und Speichern",
+   "p": [
+    "Rennen bringen Credits (Cr) und Erfahrung (XP). Mit steigendem Level öffnen sich die Kapitel: Kapitel 2 ab Level 4, Kapitel 3 ab 9, Kapitel 4 ab 15, Kapitel 5 ab 22 und Kapitel 6 ab 30.",
+    "Der Spielstand wird nach jedem Rennen auf deinem Gerät gespeichert. In den Einstellungen kannst du ihn zusätzlich mit Google sichern und auf einem anderen Gerät weiterfahren. Echtes Geld kostet hier nichts."
+   ]
+  },
+  {
+   "t": "Zu zweit",
+   "p": [
+    "Zwei Fahrer teilen sich den Bildschirm. Ihr braucht zwei Controller, einen Controller und die Tastatur oder nur eine Tastatur: Spieler 1 fährt mit WASD, Leertaste und linker Umschalttaste, Spieler 2 mit den Pfeilen, rechter Strg- und rechter Umschalttaste. Auf Wunsch fahren bis zu vier Computergegner mit."
+   ]
+  },
+  {
+   "t": "Wiederholung und Fotomodus",
+   "p": [
+    "Nach dem Ziel kannst du dir das Rennen als Wiederholung ansehen, die Kamera und das gezeigte Auto wechseln. Im Fotomodus drehst du die Kamera frei um dein Auto, wählst den Bildausschnitt und speicherst das Bild."
+   ]
+  }
+ ],
+ "ratgeber": [
+  {
+   "t": "Für den Anfang",
+   "list": [
+    "Lass die angezeigte Ideallinie an. Blau heißt Gas, Rot heißt bremsen.",
+    "Bremse gerade und vor der Kurve. Wer in der Kurve bremst, rutscht nach außen.",
+    "Außen anfahren, innen am Scheitel, außen heraus. So wird jede Kurve weiter.",
+    "Fahr die Lizenz B gleich zu Beginn. Die Prüfungen sind kurz, bringen Geld und am Ende einen AURELIO Brisa.",
+    "Ein gewonnenes Rennen darfst du beliebig oft wiederholen."
+   ]
+  },
+  {
+   "t": "Was zuerst kaufen",
+   "list": [
+    "Reifen zuerst. Sportreifen kosten 4.000 Cr und helfen beim Bremsen, in der Kurve und beim Herausbeschleunigen.",
+    "Danach Steuergerät und Auspuff, sie kosten wenig für das, was sie bringen.",
+    "Bremsen und Fahrwerk lohnen sich vor dem Rennmotor.",
+    "Achte auf die PP-Grenze. Ein Auto knapp unter der Grenze ist besser als ein starkes, das nicht starten darf.",
+    "Schau täglich bei den Gebrauchten vorbei. Dort stehen Autos mit eingebauten Teilen."
+   ]
+  },
+  {
+   "t": "Antriebsarten",
+   "list": [
+    "Frontantrieb schiebt in Kurven nach außen. Früher bremsen, später Gas geben.",
+    "Hinterradantrieb dreht beim Gasgeben ein. Gut für Drifts, im Regen heikel.",
+    "Allradantrieb hat am meisten Traktion und ist für Regen, Schnee und den Dragstart die sichere Wahl.",
+    "Elektroautos schieben sofort an, sind aber schwer. Früher bremsen."
+   ]
+  },
+  {
+   "t": "Regen und Schnee",
+   "list": [
+    "Regenreifen kosten 6.000 Cr. Im Trockenen sind sie langsamer, also wieder umbauen.",
+    "Nässe verlängert den Bremsweg deutlich. Pfützen glänzen, fahr daneben.",
+    "Auf der Polarlicht-Etappe hilft der NORDHEIM Fjell Rallye mehr als jeder Sportwagen."
+   ]
+  },
+  {
+   "t": "Drift",
+   "list": [
+    "Im Driftrennen sind Stabilitäts- und Traktionskontrolle automatisch aus.",
+    "Einlenken, kurz die Handbremse ziehen, Gas geben und gegenlenken.",
+    "Lange Drifts zählen mehr als viele kurze, weil der Faktor mitwächst. Zwischen zwei Drifts hast du etwa eine Sekunde, bevor die Kette gewertet wird.",
+    "Bleib von Wand und Wiese weg, sonst ist die laufende Kette verloren."
+   ]
+  },
+  {
+   "t": "Für Fortgeschrittene",
+   "list": [
+    "Schalte Traktionskontrolle und Stabilitätskontrolle auf Normal statt Stark, sobald du sauber fährst.",
+    "Schalte von Hand, wenn du vor dem Dragstart die Drehzahl selbst bestimmen willst.",
+    "Mehr Abtrieb hilft auf Sturmkamm und Porto Celeste, wenig Abtrieb auf Titan Speedway.",
+    "Die lange Übersetzung bringt Spitze, die kurze bringt Beschleunigung."
+   ]
+  },
+  {
+   "t": "Wenn es ruckelt",
+   "list": [
+    "Lass die Grafik auf Automatisch. Das Spiel senkt dann die Auflösung, bevor es stockt.",
+    "Auf älteren Handys: Grafik Niedrig und 30 Bilder pro Sekunde.",
+    "Beim ersten Start einer Strecke lädt das Spiel Bilder nach. Beim zweiten Mal geht es schneller."
+   ]
+  }
+ ],
+ "loesung": [
+  {
+   "t": "Kapitel 1: Erste Runden",
+   "p": [
+    "Offen ab Level 0. Dein Auto darf höchstens 587 PP haben."
+   ],
+   "list": [
+    "Kronberg Einsteiger-Cup: Rundkurs, Kronberg Grand Prix.",
+    "Feierabendrunde: Straßenrennen, Downtown-Schleife.",
+    "Küstenluft: Zeitfahren, Porto Celeste.",
+    "Wüstenstaub: Rundkurs, Red Mesa Trail.",
+    "Reifenflüstern: Drift, Westviertel, Gold ab 9.000, Bronze ab 2.200 Punkten, Regen.",
+    "Viertelmeile, Klasse D: Dragrennen, Flugplatz Nullacht, 402 Meter.",
+    "Letzter fliegt: K.-o.-Rennen, Neonmeile.",
+    "Falsch abgebogen: Flucht, Neonhafen, Fahndungsstufe 1.",
+    "Hafenrundfahrt: Rundkurs, Containerhafen Nord.",
+    "Meisterschaft Neulingspokal: 3 Läufe, Hauptgewinn NORDHEIM Fjell 4.",
+    "Rivale Lena Brandt: Neonmeile. Tritt an, sobald du die Hälfte der Rennen geschafft hast. Gewinn: TENKAI Hoshi 20."
+   ]
+  },
+  {
+   "t": "Kapitel 2: Neonhafen ruft",
+   "p": [
+    "Offen ab Level 4. Dein Auto darf höchstens 647 PP haben."
+   ],
+   "list": [
+    "Kaimauer: Straßenrennen, Kaistraße.",
+    "Laub im Rückspiegel: Rundkurs, Ahornpass.",
+    "Container-Ballett: Drift, Containerhafen Nord, Gold ab 16.000, Bronze ab 4.500 Punkten.",
+    "Seitenwechsel: Streife 12: Polizeieinsatz, Stadtring.",
+    "Westviertel im Regen: Straßenrennen, Westviertel, Regen.",
+    "Passhöhe vor dem Frühstück: Zeitfahren, Sturmkamm-Ring, Nebel.",
+    "Windschatten für Anfänger: Rundkurs, Titan Speedway.",
+    "Viertelmeile, Klasse C: Dragrennen, Flugplatz Nullacht, 402 Meter.",
+    "Blaulicht im Spiegel: Flucht, Neonhafen, Fahndungsstufe 2.",
+    "Vier Sektoren, vier Abschiede: K.-o.-Rennen, Kronberg Grand Prix.",
+    "Erster Schnee: Rundkurs, Polarlicht-Etappe, Schnee.",
+    "Meisterschaft Hanse-Trophäe: 3 Läufe, Hauptgewinn NORDHEIM Fjell Rallye.",
+    "Rivale Kai „Kaimauer“ Petersen: Kaistraße. Tritt an, sobald du die Hälfte der Rennen geschafft hast. Gewinn: KRANICH Pfeil RS."
+   ]
+  },
+  {
+   "t": "Kapitel 3: Asphalt und Ahorn",
+   "p": [
+    "Offen ab Level 9. Dein Auto darf höchstens 712 PP haben."
+   ],
+   "list": [
+    "Grande Corniche: Rundkurs, Porto Celeste.",
+    "Zickzack: Straßenrennen, Zickzack.",
+    "Pass bei Nacht: Rundkurs, Ahornpass.",
+    "Bergab quer: Drift, Ahornpass, Gold ab 28.000, Bronze ab 8.000 Punkten.",
+    "Nachtschicht am Terminal: Langstrecke, Containerhafen Nord.",
+    "Halbe Meile, Klasse B: Dragrennen, Flugplatz Nullacht, 804 Meter.",
+    "Straßensperre: Flucht, Neonhafen, Fahndungsstufe 3, Regen.",
+    "Abfangjäger: Polizeieinsatz, Stadtmarathon.",
+    "Red Mesa Rekord: Zeitfahren, Red Mesa Trail.",
+    "Oval-Roulette: K.-o.-Rennen, Titan Speedway.",
+    "Polarnacht: Rundkurs, Polarlicht-Etappe, Schnee.",
+    "Regenmeister: Rundkurs, Kronberg Grand Prix, Regen.",
+    "Meisterschaft Vier-Pässe-Fahrt: 4 Läufe, Hauptgewinn KRANICH Sturm Neun.",
+    "Rivale Yuki Sato: Ahornpass. Tritt an, sobald du die Hälfte der Rennen geschafft hast. Gewinn: TENKAI Hoshi R."
+   ]
+  },
+  {
+   "t": "Kapitel 4: Profi-Lizenz",
+   "p": [
+    "Offen ab Level 15. Dein Auto darf höchstens 792 PP haben."
+   ],
+   "list": [
+    "Kammlauf: Rundkurs, Sturmkamm-Ring.",
+    "Stadtring, Vollgas: Straßenrennen, Stadtring.",
+    "Gegenverkehr der Zeit: Rundkurs, Red Mesa Trail.",
+    "Kronberg 20 Minuten: Langstrecke, Kronberg Grand Prix.",
+    "Profi-Drift: Drift, Kronberg Grand Prix, Gold ab 42.000, Bronze ab 14.000 Punkten.",
+    "Der Pass gehört dir: Zeitfahren, Ahornpass.",
+    "Halbe Meile, Klasse A: Dragrennen, Flugplatz Nullacht, 804 Meter.",
+    "Nagelbrett: Flucht, Neonhafen, Fahndungsstufe 4.",
+    "Rammbock: Polizeieinsatz, Stadtring, Regen.",
+    "Eng, laut, letzter: K.-o.-Rennen, Containerhafen Nord.",
+    "Dreihundert Sachen: Rundkurs, Titan Speedway.",
+    "Meisterschaft Ideallinie-Masters: 4 Läufe, Hauptgewinn AURELIO Vael.",
+    "Rivale Carla Monti: Porto Celeste. Tritt an, sobald du die Hälfte der Rennen geschafft hast. Gewinn: AURELIO Vento."
+   ]
+  },
+  {
+   "t": "Kapitel 5: Königsklasse",
+   "p": [
+    "Offen ab Level 22. Dein Auto darf höchstens 922 PP haben."
+   ],
+   "list": [
+    "GT-Klassiker Kronberg: Rundkurs, Kronberg Grand Prix, nur Rennwagen.",
+    "Marathon der Nacht: Straßenrennen, Stadtmarathon.",
+    "Porto GT-Sprint: Rundkurs, Porto Celeste, nur Rennwagen.",
+    "Titan 500: Langstrecke, Titan Speedway.",
+    "Gipfelrausch: Drift, Sturmkamm-Ring, Gold ab 60.000, Bronze ab 20.000 Punkten.",
+    "Kronberg Bestzeit: Zeitfahren, Kronberg Grand Prix.",
+    "Halbe Meile, Klasse S: Dragrennen, Flugplatz Nullacht, 804 Meter.",
+    "Staatsfeind: Flucht, Neonhafen, Fahndungsstufe 5, Regen.",
+    "Sturm über dem Kamm: Rundkurs, Sturmkamm-Ring, Regen.",
+    "Meisterschaft GT-Weltserie: 5 Läufe, Hauptgewinn KRANICH Sturm GT3.",
+    "Rivale Viktor Demir: Kronberg Grand Prix. Tritt an, sobald du die Hälfte der Rennen geschafft hast. Gewinn: KRANICH Nachtfalke."
+   ]
+  },
+  {
+   "t": "Kapitel 6: Legende",
+   "p": [
+    "Offen ab Level 30. Dein Auto darf höchstens 1102 PP haben."
+   ],
+   "list": [
+    "Prototypen-Gipfel: Rundkurs, Kronberg Grand Prix.",
+    "Lichtgeschwindigkeit: Rundkurs, Titan Speedway.",
+    "Der lange Kamm: Langstrecke, Sturmkamm-Ring.",
+    "Letzte Nacht in Neonhafen: Straßenrennen, Stadtring, Regen.",
+    "Die Ideallinie: Zeitfahren, Sturmkamm-Ring.",
+    "Halbe Meile, offene Klasse: Dragrennen, Flugplatz Nullacht, 804 Meter.",
+    "Meisterschaft Krone der Prototypen: 5 Läufe, Hauptgewinn VOLTARA Singularität.",
+    "Rivale Phantom: Sturmkamm-Ring. Tritt an, sobald du die Hälfte der Rennen geschafft hast. Gewinn: AURELIO Eclissi LM."
+   ]
+  },
+  {
+   "t": "Lizenzen",
+   "p": [
+    "Alle sechs Prüfungen einer Klasse mit mindestens Bronze schalten die nächste Klasse frei und schenken dir ein Auto."
+   ],
+   "list": [
+    "Lizenz B: Bremsen 1, Erste Kurve, S-Kurven, Bergauf, Hafenkanten, Prüfungsrunde. Geschenk: AURELIO Brisa.",
+    "Lizenz A: Bremsen 2, Regen, Schnee, Kehren, Steilkurve, Prüfungsrunde. Geschenk: KRANICH Pfeil RS.",
+    "Internationale A: Bremsen 3, Hinterradantrieb, Nachtlinie, Mesa-Sprint, Nebel am Kamm, Prüfungsrunde. Geschenk: TENKAI Tenshi GT-Z.",
+    "Super-Lizenz: Bremsen 4, Abtrieb, Corniche, Hypercar, Prototyp, Prüfungsrunde. Geschenk: AURELIO Vento GT3."
+   ]
+  },
+  {
+   "t": "Neonhafen vollständig",
+   "list": [
+    "30 goldene Falken liegen verteilt über Blocks und Gehwege. Jeder bringt 750 Cr, alle zusammen noch einmal 40.000 Cr.",
+    "Blitzer: Sterne gibt es ab 150, 200 und 260 km/h. Jeder neue Stern bringt 1.500 Cr.",
+    "Driftzonen (lila Fläche): Sterne ab 2.500, 6.000 und 12.000 Punkten in einem Drift.",
+    "Lichtsäulen sind Rennen der Karriere, eine davon ist deine Garage.",
+    "Verfolgung überstehen: 1.500 Cr je Fahndungsstufe."
+   ]
+  },
+  {
+   "t": "Polizei abschütteln",
+   "steps": [
+    "Zuerst Abstand gewinnen: lange Gerade, Nitro.",
+    "Dann zweimal kurz hintereinander abbiegen, damit die Sichtlinie bricht.",
+    "Sperren haben immer eine offene Spur. Ab Stufe 4 kann dort ein Nagelbrett liegen, dann lieber vorher abbiegen.",
+    "Außer Sicht bleiben, bis der Zähler unter den Sternen bei null ist."
+   ]
+  },
+  {
+   "t": "Alle Trophäen",
+   "list": [
+    "Zündung: Beende dein erstes Rennen.",
+    "Ganz oben: Gewinne ein Rennen.",
+    "Gewohnheitstäter: Gewinne 10 Rennen.",
+    "Seriensieger: Gewinne 40 Rennen.",
+    "Quer ist mehr: Schaffe einen Drift über 5.000 Punkte.",
+    "Schwarze Striche: Schaffe einen Drift über 20.000 Punkte.",
+    "Dreihunderter-Club: Fahre 300 km/h.",
+    "Jenseits: Fahre 360 km/h.",
+    "Unsichtbar: Entkomme der Polizei.",
+    "Staatsfeind Nummer 1: Entkomme bei Fahndungsstufe 5.",
+    "Freund und Helfer: Schließe einen Polizeieinsatz ab.",
+    "Weiße Weste: Gewinne ohne harte Berührung.",
+    "Sammler: Besitze 5 Autos.",
+    "Eigene Tiefgarage: Besitze 15 Autos.",
+    "Schrauber: Baue 10 Teile ein.",
+    "Alles drin: Baue ein Auto komplett aus.",
+    "Geprüft: Bestehe die Lizenz B.",
+    "Super-Lizenz: Bestehe die Super-Lizenz.",
+    "Musterschüler: Hole 12 Goldmedaillen in Lizenzen.",
+    "Pokalregal: Gewinne eine Meisterschaft.",
+    "Weltmeister: Gewinne alle Meisterschaften.",
+    "Erste Kerbe: Besiege einen Rivalen.",
+    "Phantomjagd: Besiege Phantom.",
+    "Boxenfunk: Mach einen Boxenstopp.",
+    "Rotlichtsünder: Gewinne ein Dragrennen.",
+    "Kaltstart: Gewinne im Schnee.",
+    "Aquaplaning: Gewinne im Regen.",
+    "Stammgast: Fahre an 3 Tagen das Tagesrennen.",
+    "Bitte lächeln: Lass dich an allen Blitzern messen.",
+    "Falkenauge: Finde alle 30 Falken im Neonhafen."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Brauche ich Internet?",
+   "a": "Zum Laden ja. Autos, Strecken und Musik werden beim ersten Mal nachgeladen. Der Spielstand liegt auf deinem Gerät."
+  },
+  {
+   "q": "Kann ich online gegen andere fahren?",
+   "a": "Nein, aktuell gibt es nur den geteilten Bildschirm für zwei Fahrer an einem Gerät."
+  },
+  {
+   "q": "Sind das echte Autos?",
+   "a": "Nein. Alle Marken, Modelle und Strecken sind erfunden."
+  },
+  {
+   "q": "Mein Auto ist zu stark für ein Rennen. Was tun?",
+   "a": "In der Garage unter Tuning Teile zurückbauen, ein anderes Auto wählen oder den Leihwagen nehmen."
+  },
+  {
+   "q": "Ich habe zu wenig Geld für ein neues Auto.",
+   "a": "Lizenzen, Rennen des Tages und Flucht bringen viel für wenig Zeit. Rivalen, Meisterschaften und Lizenzklassen schenken dir ganze Autos."
+  },
+  {
+   "q": "Wie schalte ich die Musik weiter?",
+   "a": "Mit N, mit X auf dem Controller oder in der Pause über Nächstes Lied."
+  }
+ ]
+}

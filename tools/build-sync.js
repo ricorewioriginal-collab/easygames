@@ -15,7 +15,7 @@ const args = process.argv.slice(2), has = f => args.includes(f), val = f => { co
 
 const LINKS = { radio: 'https://www.ricorewi-radio.de', githubPage: 'https://ricorewioriginal-collab.github.io/easygames/' };
 const SHELL = ['index.html', 'einbinden.html', 'games.js', 'modes.js', 'guides.js', 'device.js', 'gamekit.js', 'easygames.js'];
-const SHELL_OPTIONAL = ['categories.js', 'tiktok-live.js', 'guidebook.js', 'anleitung.html', 'stream.html', 'ranglisten.html', 'erfolge.html', 'konto.html', 'chat.html', 'heute.html', 'radio-erfolge.html', 'radio-profil.html', 'konto-loeschen.html', 'impressum.html', 'datenschutz.html', 'profil.html', 'bug.html', 'cloud/anmacha-board.js', 'cloud/anmacha-account.js', 'cloud/anmacha-ach.js', 'cloud/radio-erfolge.js', 'cloud/radio-profil.js', 'cloud/anmacha-gameach.js', 'cloud/anmacha-chatfilter.js', 'cloud/anmacha-chat.js', 'cloud/anmacha-engage.js', 'cloud/anmacha-bug.js', 'logo.png', 'logo.jpg', 'logo.jpeg', 'logo.svg', 'logo.webp', 'favicon.ico', 'manifest.webmanifest', 'branding/easygames-icon-192.png', 'branding/easygames-icon-512.png', 'branding/easygames-icon-512-maskable.png', 'branding/easygames-apple-touch-icon.png', 'cloud/anmacha-cloud.js', 'cloud/fire-peer.js', 'show-voice.js', 'gamepad.js', 'egstat.js', 'telegram.js'];
+const SHELL_OPTIONAL = ['categories.js', 'tiktok-live.js', 'guidebook.js', 'anleitung.html', 'stream.html', 'ranglisten.html', 'erfolge.html', 'konto.html', 'chat.html', 'heute.html', 'radio-erfolge.html', 'radio-profil.html', 'konto-loeschen.html', 'impressum.html', 'datenschutz.html', 'profil.html', 'bug.html', 'cloud/anmacha-board.js', 'cloud/anmacha-account.js', 'cloud/anmacha-ach.js', 'cloud/radio-erfolge.js', 'cloud/radio-profil.js', 'cloud/anmacha-gameach.js', 'cloud/anmacha-chatfilter.js', 'cloud/anmacha-chat.js', 'cloud/anmacha-engage.js', 'cloud/anmacha-bug.js', 'logo.png', 'logo.jpg', 'logo.jpeg', 'logo.svg', 'logo.webp', 'favicon.ico', 'manifest.webmanifest', 'branding/easygames-wordmark.svg', 'branding/easygames-icon-192.png', 'branding/easygames-icon-512.png', 'branding/easygames-icon-512-maskable.png', 'branding/easygames-apple-touch-icon.png', 'cloud/anmacha-cloud.js', 'cloud/fire-peer.js', 'show-voice.js', 'gamepad.js', 'egstat.js', 'telegram.js'];
 // Nicht ins Offline-Paket: Quellcode, Doku, Tests, Build-Hilfen
 const SKIP_DIRS = new Set(['node_modules', '.git', '.github', '.vscode', 'docs', 'doc', 'test', 'tests', '__tests__', 'tools', 'coverage', 'source', 'push-server', 'promo', 'share', 'windows', 'anmacha-podcast-tycoon-src']);   // windows/: Quellen der Windows-App (kein Spielinhalt)
 const SKIP_FILE = /(^|\/)(README[^/]*|[^/]*\.md|package(-lock)?\.json|tsconfig[^/]*\.json|eslint\.config\.[^/]*|\.[^/]*|THIRD_PARTY[^/]*|LICENSE[^/]*)$|\.(map|ts|tsx|sh|py|psd|blend|log)$/i;
@@ -163,14 +163,15 @@ files.set(catalogPath, { p: catalogPath, s: Buffer.byteLength(catalogText), h: s
 
 const list = [...files.values()].sort((a, b) => a.p < b.p ? -1 : 1);
 const version = sha256(Buffer.from(list.map(f => f.p + '\0' + f.h).join('\n') + '\n' + JSON.stringify(sortedVendor))).slice(0, 12);
-let commit = null, generated = null;
-try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(); generated = execFileSync('git', ['log', '-1', '--format=%cI'], { cwd: root, encoding: 'utf8' }).trim(); } catch (e) {}
-const manifest = { schema: 1, version, generated: generated || new Date().toISOString(), commit, entry: 'index.html', catalog: catalogPath, files: list, vendor: sortedVendor };
+const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
+let generated = null;
+try { generated = execFileSync('git', ['log', '-1', '--format=%cI'], { cwd: root, encoding: 'utf8' }).trim(); } catch (e) {}
+const manifest = { schema: 1, version, generated: generated || new Date().toISOString(), commit: null, pinned: false, entry: 'index.html', catalog: catalogPath, files: list, vendor: sortedVendor };
 
 const manPath = path.join(root, 'sync', 'manifest.json');
 // Kleine Versionsdatei: die Startseite prüft damit regelmäßig auf neue Spiele, ohne das ganze Manifest zu laden
 const verPath = path.join(root, 'sync', 'version.json'), verText = JSON.stringify({ version }) + '\n';
-let oldVersion = null; try { oldVersion = JSON.parse(fs.readFileSync(manPath, 'utf8')).version; } catch (e) {}
+let oldVersion = null, oldPinned = false; try { const o = JSON.parse(fs.readFileSync(manPath, 'utf8')); oldVersion = o.version; oldPinned = o.pinned === true; } catch (e) {}
 const total = list.reduce((a, f) => a + f.s, 0);
 
 if (has('--stats')) {
@@ -190,7 +191,14 @@ if (has('--check')) {
 }
 if (errors.length) process.exit(1);
 fs.writeFileSync(path.join(root, catalogPath), catalogText);
-if (oldVersion !== version) fs.writeFileSync(manPath, JSON.stringify(manifest, null, 1) + '\n');
+// Die App lädt alle Dateien von `commit`. Er darf nur drinstehen, wenn dort JEDE Datei der Liste genau so liegt (auch der gerade
+// geschriebene Katalog) – sonst „Prüfsumme stimmt nicht“ bei jedem Update. Sonst null: Die App lädt dann von main.
+// `pinned` = Commit geprüft; ältere Manifeste ohne dieses Feld werden einmal neu geschrieben.
+try {
+  const open = [git('diff', '--name-only', '--relative', '-z', 'HEAD'), git('ls-files', '--others', '-z')].join('\0').split('\0');
+  if (!open.some(p => files.has(p))) { manifest.commit = git('rev-parse', 'HEAD').trim(); manifest.pinned = true; }
+} catch (e) {}
+if (oldVersion !== version || (manifest.pinned && !oldPinned)) fs.writeFileSync(manPath, JSON.stringify(manifest, null, 1) + '\n');
 if (!fs.existsSync(verPath) || fs.readFileSync(verPath, 'utf8') !== verText) fs.writeFileSync(verPath, verText);   // sonst unverändert lassen (kein Commit-Rauschen)
 console.log(`${list.length} Dateien, ${(total / 1048576).toFixed(1)} MB, Version ${version}${oldVersion === version ? ' (unverändert)' : ' (neu)'}`);
 

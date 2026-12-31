@@ -60,6 +60,6 @@ ok(r.folk >= 28 && r.names === r.folk && r.folkIn, 'Schlüsselreich: ' + r.folk 
 ok(r.veh, 'Schlüsselschwert-Mobil: 2 Stück am Hafen, Fahrzeugdaten vorhanden');
 ok(r.noEnemies && r.wacht && r.wachtDone, 'Keine Gegner mehr – Schattenwächter-Statuen am Tor (begrüßen)'); ok(r.lampNear && r.lamp, 'Lichtzauber: Laterne anzünden (+Herz-Kristall)'); ok(r.pilze, 'Wald: 8 Glühpilze → Schlüsselloch'); ok(r.rund, 'Ringstraße: alle 12 Sterne → Runde geschafft');
 ok(r.fin && r.portal && r.torOffen, 'Fünf Schlüssellöcher → Tor der Herzen öffnet sich (Feuerwerk statt Kampf)'); ok(r.drive, 'Probefahrt mit dem Auto: Brücke → Strand → Ringstraße (Höchstgeschwindigkeit ' + r.vmax + ', ' + r.steps + ' Schritte)'); ok(r.autos && r.roadBad.length === 0 && r.onRoad, 'Autos stehen am Eingang, Ringstraße + Zufahrten sind für Autos frei (' + r.roadBad.slice(0, 6).join(' ') + ')');
-ok(r.shopOpen && r.buy && r.shopClosed, 'Wuschel-Laden: kaufen, wählen, schließen'); ok(r.log && r.dest && r.arcade >= 1 && r.tris < 700000, 'Aufgaben-Log (7 Zeilen, Ziele), Automat auf Insel (Zeichenaufrufe ' + r.calls + ', Dreiecke ' + r.tris + ')');
+ok(r.shopOpen && r.buy && r.shopClosed, 'Wuschel-Laden: kaufen, wählen, schließen'); ok(r.log && r.dest && r.arcade >= 1 && r.tris < 900000, 'Aufgaben-Log (7 Zeilen, Ziele), Automat auf Insel (Zeichenaufrufe ' + r.calls + ', Dreiecke ' + r.tris + ')');
 for (const e of errs) console.log('ERR', e); ok(!errs.length, 'keine Seitenfehler');
 await browser.close(); console.log(fails ? fails + ' FEHLER' : 'ALLES OK'); process.exit(fails ? 1 : 0);

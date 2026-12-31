@@ -58,6 +58,20 @@
    ]
   },
   {
+   "t": "Echtzeitkampf",
+   "p": [
+    "Unter Einstellungen › Kampfart schaltest du vom Rundenkampf auf Echtzeit um. Gleiche Gegner, gleiche Werte, aber gekämpft wird direkt dort, wo du einem Monster begegnest, im Dungeon oder auf der Weltkarte, ohne Wechsel in eine Arena. Bosse und Seekämpfe finden auf ihrer eigenen Bühne statt. Du kämpfst selbst, deine Mitstreiter unterstützen dich mit schwächeren Hieben, Heilung und Zaubern."
+   ],
+   "list": [
+    "Laufen: Stick, WASD/Pfeiltasten oder links auf dem Bildschirm wischen.",
+    "Angriff (A, Leertaste, Knopf Angriff): bis zu vier Hiebe als Kombo, der vierte trifft am härtesten. Bogen und Stab schießen aus der Ferne.",
+    "Rolle (B, X, Knopf Rolle): kurz unverwundbar. Rollst du genau beim Einschlag, wird die Zeit langsam und du bekommst IP.",
+    "Ziel (X am Controller, F, Q/E, Knopf Ziel): wechselt den fixierten Gegner, die Kamera blickt zu ihm.",
+    "Künste (Y, M, Knopf Künste): Schnellmenü mit Magie, IP-Künsten, Gegenständen und Flucht. Die Zeit läuft dabei langsam weiter. Angriffe treffen das fixierte Ziel, Heilung geht automatisch an den Verletztesten, ohne Zielabfrage.",
+    "Rote Kreise am Boden zeigen, wo gleich ein Angriff einschlägt. Raus aus dem Kreis oder rollen!"
+   ]
+  },
+  {
    "t": "Stufen, Talente und Meisterstufen",
    "p": [
     "Die Stufe jedes Helden steht oben links am Bild, im Kampf neben dem Namen und im Menü. Der Balken darunter zeigt, wie viel bis zur nächsten Stufe fehlt. Über Gegnern steht ihre Stufe: grau ist leicht, weiß passend, gelb stark, rot gefährlich.",
@@ -93,7 +107,8 @@
   {
    "t": "Kapselgeister",
    "p": [
-    "Sieben Geister warten in Schreinen auf der Weltkarte. Einer davon kämpft selbstständig mit. Du fütterst ihn mit Gegenständen und Ausrüstung, die du nicht mehr brauchst. Ist er reif, wechselt er mit einer Sphärenfrucht seine Gestalt, zweimal."
+    "Sieben Geister warten in Schreinen auf der Weltkarte. Einer davon kämpft selbstständig mit. Du fütterst ihn mit Gegenständen und Ausrüstung, die du nicht mehr brauchst. Ist er reif, wechselt er mit einer Sphärenfrucht seine Gestalt, zweimal.",
+    "Im Menü unter Geister stehen alle Schreine, die du noch nicht gelöst hast, mit Wegbeschreibung. Füttern: Geist antippen, dann einen Gegenstand wählen. Neue Gestalt ab Stufe 12 und 26, jeweils mit einer Sphärenfrucht. Die gibt es in den Läden von Hohenfrost, Aschgrund, Muschelruh und Wolkenheim, später auch in Lindmark."
    ],
    "list": [
     "Flämmchen → Glutfuchs → Sonnenlöwe (Feuer)",
@@ -141,7 +156,9 @@
    "p": [
     "Schnellreise: Öffne das Menü, Reiter Karte. Unter der Weltkarte reist du mit „Schnellreise“ sofort zu jedem Ort, Dungeon oder Schrein, den du schon betreten hast. Aus Dungeons heraus geht das nicht, dafür gibt es den Heimruf-Zauber.",
     "Silas’ Labor liegt oben rechts am Schlossplatz von Lindmark. Dort steht sein Gefährt im Dock. In den Umbau-Szenen wird es vor deinen Augen zur Libelle, zum Tauchboot und zum Sphärensegler. Gehilfin Pim verrät dir, wohin es als Nächstes geht.",
-    "Auf offener See greifen Meereswesen das Boot an: Riffzwicker, Gischtqualle, Brandungsnatter und Sturmangler. Gekämpft wird auf einem Deck mitten im Wasser. Alle sind wasserkundig und gegen Sturm schwach."
+    "Auf offener See greifen Meereswesen das Boot an: Riffzwicker, Gischtqualle, Brandungsnatter und Sturmangler. Gekämpft wird auf einem Deck mitten im Wasser. Alle sind wasserkundig und gegen Sturm schwach.",
+    "Mit der Libelle als U-Boot und mit dem Sphärensegler wechselst du auf dem Meer per Werkzeugtaste: Wassern, Abtauchen, wieder Abheben. Aktion taucht auf oder legt an. Unter Wasser liegen Korallen, Tang und vier Schätze, und dort leben Laternenangler, Hofmeister der Tiefe, Thronkrabbe, Schleierqualle und Ertrunkener Gardist.",
+    "Ab Stufe 34 wird das Meer wilder. Oben kommen Sturmpanzer, Wetterqualle, Orkannatter und Böenharpyie, unten Grabenlaterne, Tintenschleier, Grabenaal, Strömungsreiter und Ankerwacht."
    ]
   },
   {
@@ -172,9 +189,43 @@
    ]
   },
   {
+   "t": "Neuklang, deine eigene Insel",
+   "p": [
+    "Sobald Silas’ Boot fertig ist, liegt im Nordosten des Meeres eine leere Insel. Fahr hin und triff Baumeister Ottokar. Ab dann baust du dort dein eigenes Dorf, auch noch lange nach dem Abspann.",
+    "Nach jedem gewonnenen Kampf bekommst du Baustoffe: Klangholz an Land, Singstein in Höhlen und Meerperlen auf See oder beim Tauchen. Bosse geben fünf Stück. Ottokar baut daraus sieben Gebäude mit je drei Stufen. Jedes Haus steht danach wirklich auf der Insel und wird mit jeder Stufe größer.",
+    "Ein Haus braucht einen Bewohner. Sieben Leute in den alten Städten warten darauf, gefragt zu werden. Jeder hat zuerst eine kleine Bitte."
+   ],
+   "list": [
+    "Gasthof: kostenlos schlafen, später volle IP-Leisten und Sphärentau.",
+    "Kramladen: Tränke kaufen und Baustoffe tauschen.",
+    "Schmiede: Helden dauerhaft stärken, bis zu neun Mal je Held.",
+    "Geisterhaus: Alle Kapselgeister sammeln Erfahrung, während du unterwegs bist.",
+    "Seefahrerhaus: Schick ein Schiff los und hol später die Ladung ab.",
+    "Garten: Kräuter, Mondblumen, Sphärenfrüchte und Kraftfrüchte säen und ernten.",
+    "Klangbühne: Lieder für mehr Erfahrung, mehr Gold oder doppelte Baustoffe.",
+    "Pflanzen und Schiffe brauchen Spielzeit. Sie wachsen und fahren weiter, während du spielst."
+   ]
+  },
+  {
+   "t": "Zielanzeige oben links",
+   "p": [
+    "Oben steht dein Hauptziel. Darunter siehst du den nächsten Schritt, zum Beispiel ob noch ein Schlüssel fehlt oder wie viele Gegner im Raum übrig sind.",
+    "Die Zeile mit der Raute zeigt abwechselnd Zwischenmissionen: laufende und neue Aufträge, Prüfkammern, offene Truhen, Schreine und Schätze in der Nähe. Kommst du bei einem Auftrag voran, erscheint sein Stand sofort."
+   ]
+  },
+  {
+   "t": "Prüfkammern",
+   "p": [
+    "In jeder der neun alten Höhlen gibt es eine Prüfkammer mit einem Extra-Rätsel, von der Gezeitengrotte (leicht) bis zum Turm der Stille (schwer). Der Höhlenplan im Menü und die Übersicht Journal › 100 % zeigen, welche noch offen sind. Wer alle neun löst, bekommt 15 000 Gold und drei Sphärenfrüchte.",
+    "Merkfliesen leuchten der Reihe nach auf. Betritt sie danach in derselben Reihenfolge. Eine falsche Fliese löscht alles, dann zeigt der Raum die Folge noch einmal.",
+    "Wechselfliesen schalten sich selbst und ihre direkten Nachbarn um. Am Ende müssen alle leuchten.",
+    "Zeitfackeln gehen nach einigen Sekunden wieder aus. Zünde alle an, bevor die Zeit oben im Bild abläuft."
+   ]
+  },
+  {
    "t": "Glanzschätze",
    "p": [
-    "Zwölf Glanzschätze sind in der Welt versteckt, acht an Land und vier auf offener See. Kommst du nah heran, funkelt es. Mit der Aktionstaste hebst du den Schatz, auf See vom Boot aus. Die Weltkarte im Menü zeigt, wie viele du schon hast. Wer alle zwölf findet, bekommt von einem Sammler 20 000 Gold."
+    "Sechzehn Glanzschätze sind in der Welt versteckt, acht an Land, vier auf offener See und vier am Meeresgrund. Kommst du nah heran, funkelt es. Mit der Aktionstaste hebst du den Schatz, auf See vom Boot aus, am Grund mit dem U-Boot. Die Weltkarte im Menü zeigt, wie viele du schon hast. Wer alle sechzehn findet, bekommt von einem Sammler 20 000 Gold."
    ]
   },
   {
@@ -199,6 +250,13 @@
    "t": "Unsinn mit Belohnung",
    "p": [
     "In der Welt verstecken sich Dinge, die niemand braucht und die sich trotzdem lohnen: eine Ziege an unmöglichen Orten, ein sprechender Kiesel, ein roter Knopf, ein Fisch mit Ehrgeiz, ein Echo mit eigener Meinung und ein Schild, auf dem nichts steht."
+   ]
+  },
+  {
+   "t": "Nach dem Ende: Kapitel 8 und 100 %",
+   "p": [
+    "Nach dem Abspann geht es weiter: Wähle im Titelbild „Weiterspielen“. In Hafenau beginnt Kapitel 8, „Der Nachhall“, mit drei neuen Dungeons, drei Bossen und neuen Szenen. Auch dein alter Spielstand vom Ende landet dort.",
+    "Im Menü unter Journal › 100 % steht, was dir noch fehlt: Hauptgeschichte, Erinnerungssplitter, Kapselgeister, uralte Waffen, Prüfkammern, Glanzschätze, Dracheneier, Boss-Beute, Aufträge, Bestiarium, Tiefe der Echos, Insel Neuklang, Arena und Erfolge, jeweils mit einem Hinweis, wo du suchen musst. Ist die Geschichte durch, zeigt die Zielzeile oben den nächsten offenen Punkt."
    ]
   }
  ],
@@ -262,7 +320,7 @@
    "t": "Auf See",
    "list": [
     "Seegegner sind schneller als Landgegner. Weich ihnen aus, indem du den Kurs wechselst, oder stelle dich dem Kampf für Erfahrung.",
-    "Sturmzauber und Blitzpfeile treffen alle Seegegner hart.",
+    "Sturmzauber und Blitzpfeile treffen fast alle Seegegner hart. Wetterqualle und Böenharpyie sind gegen Erde schwach, Grabenlaterne und Tintenschleier gegen Licht.",
     "Nahe am Hafen von Lindmark ist das Wasser ruhig, dort tauchen keine Seegegner auf."
    ]
   },
@@ -465,6 +523,20 @@
    ]
   },
   {
+   "t": "Alle neun Prüfkammern",
+   "list": [
+    "1 Gezeitengrotte (Nordtür im Raum mit den drei Wegen): links oben, rechts unten, rechts oben, links unten.",
+    "2 Echogruft (Osttür im Raum vor der Schatzkammer): Stein nach oben auf die Platte schieben. Dann im Kreuz: obere Fliese, Mitte, wieder obere Fliese.",
+    "3 Rosenhain (Nordtür in der zweiten Etage): Stell dich unter die linke Fackel und schieß nach oben, lauf unter die mittlere, dann unter die rechte. Zwölf Sekunden.",
+    "4 Versunkene Bibliothek (Osttür im Hakensaal, unten rechts am Wasser entlang): beide Spiegel einmal drehen. Fliesen: links oben, rechts unten, rechts oben, links unten, Mitte, ganz unten.",
+    "5 Frostzinne (Osttür im vierten Stock): drei Fliesen, erst links, dann unten rechts, dann ganz unten rechts. Rutsche immer gegen einen Eiskristall und lies vor jedem Schritt, wo du anhältst. Am Rand kannst du neu ansetzen.",
+    "6 Glutschlund (Osttür im fünften Untergeschoss): in der Spalte der linken Fackeln stehen und nach oben und unten schießen, dann in der vierten Reihe mit dem Haken hinüber und rechts dasselbe. 20 Sekunden.",
+    "7 Thalvara (Osttür im zweiten Untergeschoss): Reihe/Spalte 1/1, 1/2, 1/3, 3/1, 3/3, 1/2, 2/2. Dazwischen außen herumlaufen.",
+    "8 Himmelswrack (Osttür im Oberdeck): unten links, oben rechts, ganz oben Mitte, oben links, unten rechts, unten Mitte, dann die Fliese links neben der oberen Leiter.",
+    "9 Turm der Stille (Osttür im fünften Stock): links in der Fackelspalte nach oben und unten schießen, rechts dasselbe, alles in zwölf Sekunden. Danach den Stein auf die Platte und die Fliesen einmal außen herum: erste Reihe von links nach rechts, rechts hinunter, unten zurück nach links und links die zweite Reihe."
+   ]
+  },
+  {
    "t": "Geheime Untergeschosse",
    "p": [
     "Neun uralte Waffen. Den morschen Boden erkennst du an schiefen, gebrochenen Platten."
@@ -498,7 +570,8 @@
     "Königskrake: Tintenmantel der Königskrake (Nachtschneide)",
     "Wolkenleviathan: Schwinge des Leviathans (Sturmwalze)",
     "Nihl: Die letzte Pause (Sonnenlanze)",
-    "Äonendrake: Auge des Äonendrakes (Sternensturz)"
+    "Äonendrake: Auge des Äonendrakes (Sternensturz)",
+    "Morrak, die Stille Flut: Morraks Brandung (Lawine)."
    ]
   },
   {
@@ -649,6 +722,23 @@
    ]
   },
   {
+   "t": "Freiwillig: Insel Neuklang ausbauen",
+   "p": [
+    "Nimm das Boot in den Nordosten, südöstlich von Wolkenheim. Rede mit Ottokar oder geh zu einem Bauplatz. Stufe 1 kostet ungefähr 6 Holz, 4 Stein, 2 Perlen und 600 Gold. Bei jedem Gebäude ist ein Baustoff etwas teurer. Bau zuerst den Kramladen, dort tauschst du Baustoffe. Die Klangbühne verdoppelt sie später mit einem Lied.",
+    "Bei Rang 5, 11 und 17 greift die Stille Flut an. Vorher kannst du nicht weiterbauen. Zwischen den Wellen heilt deine Gruppe ein Stück. Im dritten Angriff wartet Morrak, die Stille Flut (Wasser, schwach gegen Sturm), empfohlen ab Stufe 40. Seine Beute ist der Hammer Morraks Brandung.",
+    "Stehen alle sieben Gebäude auf Stufe 3 und wohnen alle sieben Leute dort, feiert ihr das Hafenfest. Dafür gibt es den Ring Heimathafen und 20 Klangsplitter."
+   ],
+   "list": [
+    "Köchin Berta in Lindmark (Gasthof): zwei Silberlinge, also angeln.",
+    "Krämer Anselm in Jubelhafen (Kramladen): 1500 Gold.",
+    "Schmiedin Hedda in Aschgrund (Schmiede): sechs Singsteine.",
+    "Geisterpflegerin Yuna in Hohenfrost (Geisterhaus): drei Geisterkekse.",
+    "Gärtner Florin in Rosenweiler (Garten): vier Klarkräuter.",
+    "Kapitänin Jolanda in Muschelruh (Seefahrerhaus): fünf Siege auf See, nachdem du sie gefragt hast.",
+    "Geiger Fidel in Hafenau (Klangbühne): Vier andere Bewohner müssen schon auf der Insel wohnen."
+   ]
+  },
+  {
    "t": "Fundorte der Dracheneier",
    "list": [
     "1: Truhe in Muschelruh, rechts am Dorfrand.",
@@ -665,7 +755,8 @@
    "t": "Fundorte der Glanzschätze",
    "list": [
     "An Land: Tonküste nordwestlich von Hafenau, Grollende Ebene östlich der Echogruft, Küste westlich von Lindmark, Rosental südlich vom Rosenhain, Weißer Norden östlich der Frostzinne, Aschenland nordöstlich von Aschgrund, Ufer des Spiegelsees südöstlich von Lindmark, Südostinsel nahe dem Schrein der Dunkelheit.",
-    "Auf See: im Binnenmeer nördlich vom Hafen, im Süden vor der Küste, im Südosten zwischen den Inseln, ganz im Nordosten nahe Wolkenheim."
+    "Auf See: im Binnenmeer nördlich vom Hafen, im Süden vor der Küste, im Südosten zwischen den Inseln, ganz im Nordosten nahe Wolkenheim.",
+    "Am Meeresgrund (abtauchen): Singende Muschel im Binnenmeer in der Mitte der Karte, Goldener Anker im Süden, Taucherglocke ganz im Nordosten, Perlenharfe weit im Osten."
    ]
   },
   {
@@ -684,6 +775,18 @@
    "list": [
     "In 30 Räumen der alten Höhlen, Türme und Schiffe steht je eine weitere Truhe, meist in einer Ecke fern der Türen. Ungeöffnete Truhen zeigt die Minikarte in Gold, der Höhlenplan im Menü zählt sie je Raum.",
     "Auf dem Kranichgrat liegen 13 weitere Truhen."
+   ]
+  },
+  {
+   "t": "Kapitel 8: Der Nachhall",
+   "p": [
+    "Nach dem Ende ist die Welt zu laut: Nihl hält die Pausen zwischen den Tönen nicht mehr. Isra schickt euch los, drei Pausen zurückzuholen. Die Gegner sind etwa Stufe 38 bis 46."
+   ],
+   "list": [
+    "Unter dem Tonstein: Am Eingang der Gezeitengrotte „Unter dem Tonstein“ wählen. Raum 1: Über die Leiter links auf die Galerie zur Truhe. Raum 2: Tür nach oben braucht den Schlüssel. Raum 3 (links): beide Steine nach oben und dann nach außen auf die Platten schieben, die Truhe hat den Schlüssel. Raum 4 (rechts): die vier Fackeln anzünden. Raum 5: den Fliesenring einmal ganz ablaufen. Boss: Der Widerhall (schwach gegen Sturm).",
+    "Taktmoor, die Uhrwerkinsel: mit der Libelle im Südosten zwischen Bibliothek und Jubelhafen anlegen. Raum 3 (links): Klangsteine in der Folge Rot, Braun, Grün, Blau anschlagen, die Truhe hat den Schlüssel. Raum 4 (rechts): mit dem Haken über den Spalt zum rechten Pfosten, zurück über den linken Pfosten. Raum 5: über die Leitern auf das obere Zifferblatt. Raum 7 (rechts von 5): vier Fackeln anzünden, die Truhe hat den großen Schlüssel. Boss: Der Taktfresser (schwach gegen Erde).",
+    "Silas’ Labor in Lindmark: Silas baut aus beiden Pausen die Fermate.",
+    "Kehrseite der Stille: am Turm der Stille „Kehrseite der Stille“ wählen. Raum 2: Steine auf die Platten. Raum 4 (links): alle Gegner besiegen für den Schlüssel. Raum 3: über zwei Leitern auf die Terrasse zur Sphärenfrucht. Raum 6 (rechts von 3): Dornen verbrennen, vier Fackeln anzünden, großer Schlüssel. Raum 7: über die Leitern hinauf. Boss: Der Nachhall (schwach gegen Schatten). Beute: die Fermate, ein Schwert."
    ]
   }
  ],
@@ -707,6 +810,10 @@
   {
    "q": "Kann ich das bessere Ende verpassen?",
    "a": "Du kannst die Splitter bis zum letzten Kampf jederzeit nachholen, alle Höhlen bleiben offen."
+  },
+  {
+   "q": "Ich habe das Spiel durchgespielt. Wie geht es weiter?",
+   "a": "Wähle „Weiterspielen“. In Hafenau beginnt Kapitel 8. Was danach noch fehlt, steht im Journal unter 100 %."
   }
  ]
 }

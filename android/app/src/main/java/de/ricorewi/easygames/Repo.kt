@@ -2,6 +2,7 @@ package de.ricorewi.easygames
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
 import de.ricorewi.easygames.core.Game
 import de.ricorewi.easygames.core.GameStatus
@@ -73,7 +74,16 @@ class Repo(private val ctx: Context) {
         get() = library.autoUpdate
         set(v) { library.autoUpdate = v; publish(); if (v) enqueueUpdates() }
 
-    init { publish() }
+    init { publish(); watchNetwork() }
+
+    /** Netz wieder da: Offline-Hinweis nicht stehen lassen, sondern gleich neu abgleichen. */
+    private fun watchNetwork() {
+        try {
+            ctx.getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) { if (!online) refresh() }
+            })
+        } catch (e: Exception) { }
+    }
 
     // ------------------------------------------------------------------ Abgleich
 

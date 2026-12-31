@@ -143,3 +143,43 @@ kbd.t-ok:before{content:'Enter'}kbd.t-tool:before{content:'F'}kbd.t-lr:before{co
 html.mk:not(.hoch) #kompass{right:calc(160px + var(--sr))!important;top:calc(14px + var(--st))!important}html.mk:not(.hoch) #schl{right:calc(160px + var(--sr))}html.mk:not(.hoch) #kompass.an~#schl{top:calc(56px + var(--st))}
 .starren{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;background:radial-gradient(circle,#2a8fb4,#08202e);color:#fff;font:700 1.3em Fira,sans-serif;text-align:center;touch-action:none}.starren p{max-width:86vw;min-height:2.6em;margin:0}.starren::after{content:"";position:absolute;left:0;bottom:0;height:8px;width:calc(var(--q,0)*100%);background:#ffd04a}
 .kuno{position:relative;width:min(46vw,46vh);aspect-ratio:1.15;border-radius:50% 50% 46% 46%;background:linear-gradient(#ffb05a,#f0702a);box-shadow:inset 0 -18px 30px rgba(120,30,0,.45)}.kuno i{position:absolute;top:16%;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#101018 0 34%,#fff 36%)}.kuno i:first-child{left:9%}.kuno i:nth-child(2){right:9%}.kuno b{position:absolute;left:40%;bottom:14%;width:20%;aspect-ratio:1.2;border-radius:50%;border:6px solid #b8481a;background:#5a1a0a;animation:kunoB 1.6s infinite}.starren.irre .kuno{animation:kunoI .09s infinite alternate}@keyframes kunoB{50%{transform:scale(.6,1.2)}}@keyframes kunoI{to{transform:translate(2px,-2px) rotate(.6deg)}}
+/* Echtzeitkampf */
+#kampf.echt .folge{display:none}
+.touch.kampf.echt-lauf #touch{display:block!important}
+.echt-lauf #touch .tb{display:none!important}
+#touch .rtk{display:none}
+.echt-lauf #touch .rtk{display:block}
+.rtk button{position:fixed;display:flex;align-items:center;justify-content:center;padding:0;text-align:center;line-height:1;border-radius:50%;border:2px solid rgba(255,240,210,.55);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(20,24,40,.72));color:#fff6e0;font:700 12px/1 system-ui,sans-serif;backdrop-filter:blur(4px);touch-action:none;box-shadow:0 4px 16px rgba(0,0,0,.4);pointer-events:auto}
+.rtk button b{pointer-events:none;text-shadow:0 1px 3px #000;white-space:nowrap;font-size:inherit}
+.rtk .bef,.rtk .roll{font-size:11px}
+.rtk button.on{transform:scale(.9);background:radial-gradient(circle,rgba(255,220,140,.6),rgba(40,30,20,.8))}
+.rtk .hau{right:calc(22px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));width:92px;height:92px;font-size:14px;border-color:#ffcf6a}
+.rtk .roll{right:calc(124px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:66px;height:66px;border-color:#8ad8ff}
+.rtk .bef{right:calc(30px + env(safe-area-inset-right));bottom:calc(128px + env(safe-area-inset-bottom));width:66px;height:66px;border-color:#d0a8ff}
+.rtk .zw{right:calc(108px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:11px}
+.touch #kampf.echt .trupp{right:auto;left:calc(10px + var(--sl));top:calc(8px + env(safe-area-inset-top));bottom:auto;width:min(210px,27vw)}
+.touch.hoch #kampf.echt .trupp{left:calc(8px + var(--sl));right:calc(8px + var(--sr));width:auto;top:auto;bottom:calc(230px + var(--sb))}
+#kampf.echt .autoaus{top:auto;bottom:calc(16px + var(--sb));left:calc(16px + var(--sl));transform:none}
+.touch #kampf.echt .autoaus{bottom:calc(190px + var(--sb))}
+.touch.hoch #kampf.echt .trupp{top:calc(6px + var(--st));bottom:auto;gap:3px}
+.touch.hoch #kampf.echt .kh img,.touch.hoch #kampf.echt .kh .lvl{display:none}
+.touch.hoch #kampf.echt .kh{padding:.2em .35em .3em}
+.touch.hoch #kampf.echt .kh b{font-size:.78em;padding-right:2.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.touch.hoch #kampf.echt .gf.boss{top:calc(74px + var(--st))}
+/* Echtzeit: Schnellmenü und kompakte Heldenkarten */
+.rtm{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:8px;max-width:min(68vw,980px);flex-wrap:wrap;justify-content:center;max-height:46vh;overflow-y:auto;padding:8px 10px;border-radius:16px;background:rgba(10,14,34,.82);backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.5);scrollbar-width:none}
+.touch .rtm{bottom:calc(200px + env(safe-area-inset-bottom))}
+.rtc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:84px;padding:8px 10px;border-radius:12px;border:2px solid rgba(255,240,210,.25);background:rgba(30,36,64,.9);color:#fff6e0;font:700 12px/1.1 system-ui,sans-serif;pointer-events:auto;touch-action:none}
+.rtc span{white-space:nowrap}.rtc em{font-style:normal;font-size:11px;color:#ffd86a}.rtc .ep{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.rtc.an{border-color:#ffcf6a;background:rgba(90,70,30,.92);transform:translateY(-3px)}.rtc.aus{opacity:.42}.rtc.zu{min-width:64px}
+.touch.hoch #kampf.echt .kh .gk{display:none}
+.touch.hoch #kampf.echt .kh .zust{position:absolute;left:.2em;top:auto;bottom:-1.3em;font-size:.68em;white-space:nowrap}
+.touch.hoch #kampf.echt .kh .lpz{font-size:.7em}
+.touch.hoch #kampf.echt .kh b{padding-right:3.2em}
+.touch.hoch .rtm{width:92vw;max-width:92vw}
+/* Tauchfahrt */
+.tauch #vig{background:radial-gradient(ellipse at center,rgba(20,120,160,.10) 40%,rgba(2,24,50,.62)),linear-gradient(rgba(90,210,230,.16),rgba(4,40,80,.22))}.tb.tool small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font-size:12px;white-space:nowrap;text-shadow:0 1px 3px #000}
+/* Zielanzeige: Hauptziel, Schritt, Zwischenmission */
+#ziel b{display:block;font-weight:inherit}#ziel span{display:block;margin-top:.25em;font-size:.92em;color:#ffe9b0}#ziel small{display:block;margin-top:.35em;font-size:.86em;color:#bfe9ff;animation:zneb .5s}#ziel small::before{content:'◆ ';color:var(--koralle)}#ziel.neu{animation:zneu 1.6s}@keyframes zneb{from{opacity:0}}@keyframes zneu{0%{transform:translateX(-14px);opacity:0}25%{transform:none;opacity:1;background:rgba(255,210,122,.45)}}@media (max-height:460px){#ziel{font-size:.74em;max-width:min(38vw,440px)}}
+
+#rettung{position:fixed;inset:0;z-index:19;display:grid;place-items:center;padding:24px;background:#090d24}#rettung div{max-width:420px;text-align:center;color:#f6eddc}#rettung b{font-size:1.25em}#rettung p{margin:.8em 0 1.2em;line-height:1.5}#rettung button{min-height:48px;padding:12px 26px;border:0;border-radius:12px;background:#ff8f7c;color:#0e1533;font:inherit;font-weight:700;cursor:pointer}#rettung small{display:block;margin-top:1.6em;opacity:.65;overflow-wrap:anywhere}

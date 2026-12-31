@@ -45,14 +45,14 @@ BI.PRISMA_CARDS = [['🐉', 'Kristalldrache', 9, 'w'], ['🧙', 'Sternmagier', 8
     round++; deal();
   };
   const card = (c, r, sel, hidden) => {
-    const x = h.ctx(); x.save(); x.fillStyle = hidden ? '#3a2a7a' : '#fff8e8'; x.strokeStyle = sel ? '#ffe27a' : '#16335e'; x.lineWidth = sel ? 7 : 4; x.beginPath(); x.roundRect ? x.roundRect(r.x, r.y, r.w, r.h, 14) : x.rect(r.x, r.y, r.w, r.h); x.fill(); x.stroke();
+    const x = h.ctx(); x.save(); const up = sel ? 8 : 0; x.translate(0, -up); h.L.tile(r.x, r.y, r.w, r.h, 18, hidden ? '#4a3aa0' : ECOL[C[c][3]]); if (!hidden) { const q = x.createLinearGradient(0, r.y, 0, r.y + r.h); q.addColorStop(0, '#fffdf6'); q.addColorStop(1, '#e8ecff'); x.fillStyle = q; h.L.path(r.x + 7, r.y + r.h * .19, r.w - 14, r.h * .56, 12); x.fill(); } if (sel) { x.strokeStyle = '#ffe27a'; x.lineWidth = 6; h.L.path(r.x - 2, r.y - 2, r.w + 4, r.h + 4, 20); x.stroke(); }
     if (hidden) { h.emoji('🃏', r.x + r.w / 2, r.y + r.h / 2, r.w * .5); x.restore(); return; }
-    const k = C[c]; x.fillStyle = ECOL[k[3]]; x.fillRect(r.x + 6, r.y + 6, r.w - 12, r.h * .16); h.text(EL[k[3]] + ' ' + k[2], r.x + r.w / 2, r.y + 6 + r.h * .08, r.w * .17, '#fff');
-    h.emoji(k[0], r.x + r.w / 2, r.y + r.h * .54, r.w * .46); h.text(k[1], r.x + r.w / 2, r.y + r.h * .88, Math.min(r.w * .12, 22, r.w * 1.55 / k[1].length), '#ffe27a'); x.restore();
+    const k = C[c]; h.text(EL[k[3]] + ' ' + k[2], r.x + r.w / 2, r.y + r.h * .1, r.w * .17, '#fff');
+    h.emoji(k[0], r.x + r.w / 2, r.y + r.h * .47, r.w * .5); h.text(k[1], r.x + r.w / 2, r.y + r.h * .84, Math.min(r.w * .12, 22, r.w * 1.55 / k[1].length), '#ffe27a'); x.restore();
   };
   G.draw = function () {
     const W = h.W(), H = h.H(); h.bg('#2a1a5a', '#6a3aa8'); const L = lay(), cw = L[0].w, ch = L[0].h;
-    h.text('Du ' + me + ' : ' + ai + ' Kaia', W / 2, 74, Math.min(34, W * .07), '#fff'); h.text(msg, W / 2, 112, Math.min(24, W * .05), '#ffe27a');
+    h.hint('Du ' + me + ' : ' + ai + ' Kaia  ·  ' + msg, W / 2, 84, Math.min(20, W * .042), '#ffe27a');
     const fr = { x: W / 2 - cw * .45, y: Math.max(130, L[0].y - ch * .9 - 24), w: cw * .9, h: ch * .9 }; card(foe, fr, false, mine < 0); h.text('Kaia', W / 2, fr.y - 14, 20, '#ff9be0');
     L.forEach((r, i) => card(hand[i], r, hand[i] === mine, false));
     if (mine < 0) h.text('🔥 > 🌿 > 💧 > 🔥  (+3)', W / 2, L[0].y - 16, Math.min(20, W * .045), '#fff');
@@ -197,12 +197,12 @@ BI.createPrisma = function (G) {
   sign('🏟️ Duell-Stadion', at(I.RUNE.stadium[0] - 15, 0), 5.2, 7); sign('🎴 Kartenautomat', at(I.RUNE.booster[0], I.RUNE.booster[1]), 4.2, 5.5); sign('📺 Datentor', at(I.DATA.tv[0], I.DATA.tv[1]), 9.4, 6); sign('🥚 Partner-Nest', at(I.DATA.nest[0], I.DATA.nest[1]), 3.2, 5);
   function W_spot(k) { return G.W && G.W.spots ? G.W.spots[k] : null; }
   /* ---------- Sternkugeln + Altar + Lichtdrache ---------- */
-  const orbMesh = (n) => { const b = new BI.Batch(); b.sph(0, 0, 0, .5, 0xffa31a, 2); for (let k = 0; k < n; k++) { const a = n === 1 ? 0 : k / n * TAU; b.sph(Math.sin(a) * (n === 1 ? 0 : .2), Math.cos(a) * (n === 1 ? 0 : .2), .44, .08, 0xe8202a, 0); } return b; };
+  const orbMesh = (n) => { const b = new BI.Batch(1); b.sph(0, 0, 0, .5, 0xffa31a, 2); for (let k = 0; k < n; k++) { const a = n === 1 ? 0 : k / n * TAU; b.sph(Math.sin(a) * (n === 1 ? 0 : .2), Math.cos(a) * (n === 1 ? 0 : .2), .44, .08, 0xe8202a, 0); } return b; };
   const orbs = I.ORBS.map((ab, i) => { const p = at(ab[0], ab[1]), m = mesh(orbMesh(i + 1)); m.position.set(p.x, 1.2, p.z); return { m, x: p.x, z: p.z, i }; });
   const al = at(I.KI.altar[0], I.KI.altar[1]), altarOrbs = orbs.map((o, i) => { const an = i / 7 * TAU, m = mesh(orbMesh(i + 1)); m.scale.setScalar(.55); m.position.set(al.x + Math.sin(an) * 1.35, 1.75, al.z + Math.cos(an) * 1.35); return m; });
   const syncOrbs = () => { const s = S(); orbs.forEach((o, i) => { o.m.visible = !s.orbs[i]; altarOrbs[i].visible = !!s.orbs[i]; }); };
   const DRN = 30, drMat = new THREE.MeshLambertMaterial({ color: 0x6dff8f, emissive: 0x1a6a2a }), drBody = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), drMat, DRN); drBody.frustumCulled = false; drBody.visible = false; root.add(drBody);
-  const drHead = (() => { const b = new BI.Batch(); b.sph(0, 0, 0, 1.3, 0x6dff8f, 1, 1, .85, 1.3); b.sph(0, -.25, 1.3, .7, 0x8dffa8, 1, 1, .7, 1); for (const s2 of [-1, 1]) { b.sph(s2 * .55, .45, .75, .22, 0xff3030, 0); b.cyl(s2 * .55, .7, -.3, .05, .16, 1.6, 0xffd55b, 5, -.8, 0, s2 * .3); b.cyl(s2 * .3, -.5, 1.9, .03, .03, 1.6, 0xfff3a0, 4, 1.2, 0, s2 * .5); } return mesh(b); })(); drHead.visible = false;
+  const drHead = (() => { const b = new BI.Batch(1); b.sph(0, 0, 0, 1.3, 0x6dff8f, 1, 1, .85, 1.3); b.sph(0, -.25, 1.3, .7, 0x8dffa8, 1, 1, .7, 1); for (const s2 of [-1, 1]) { b.sph(s2 * .55, .45, .75, .22, 0xff3030, 0); b.cyl(s2 * .55, .7, -.3, .05, .16, 1.6, 0xffd55b, 5, -.8, 0, s2 * .3); b.cyl(s2 * .3, -.5, 1.9, .03, .03, 1.6, 0xfff3a0, 4, 1.2, 0, s2 * .5); } return mesh(b); })(); drHead.visible = false;
   const dm = new THREE.Matrix4(), dq = new THREE.Quaternion(), dv = new THREE.Vector3(), ds = new THREE.Vector3(), dpos = (u) => { const r = 5 + Math.sin(u * .8) * 2, y = Math.min(24, 1.5 + u * 3.4); return [al.x + Math.sin(u * 1.4) * r, y, al.z + Math.cos(u * 1.4) * r]; };
   let summon = null;
   function startSummon() {
@@ -221,7 +221,7 @@ BI.createPrisma = function (G) {
   }
   /* ---------- Ki-Welle im Turnier-Ring ---------- */
   const ring = at(I.KI.ring[0], I.KI.ring[1]), TCOL = [0x58d9ff, 0xffd55b, 0xff79c9];
-  const targets = I.KI.targets.map((ab, i) => { const p = at(ab[0], ab[1]), b = new BI.Batch(); b.sph(0, 0, 0, .7, TCOL[i], 0, 1, 1.5, 1); b.sph(0, 0, 0, .35, 0xffffff, 0, 1, 1.6, 1); const m = mesh(b); m.position.set(p.x, 2.4, p.z); return { m, x: p.x, z: p.z, alive: true, k: 1 }; });
+  const targets = I.KI.targets.map((ab, i) => { const p = at(ab[0], ab[1]), b = new BI.Batch(1); b.sph(0, 0, 0, .7, TCOL[i], 0, 1, 1.5, 1); b.sph(0, 0, 0, .35, 0xffffff, 0, 1, 1.6, 1); const m = mesh(b); m.position.set(p.x, 2.4, p.z); return { m, x: p.x, z: p.z, alive: true, k: 1 }; });
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: 0x8ff0ff, transparent: true, opacity: .85, depthWrite: false })); beam.visible = false; root.add(beam);
   const beamBall = new THREE.Mesh(new THREE.SphereGeometry(.55, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9 })); beamBall.visible = false; root.add(beamBall);
   let shot = null, respawn = 0; const up = new THREE.Vector3(0, 1, 0), bdir = new THREE.Vector3();
@@ -240,13 +240,13 @@ BI.createPrisma = function (G) {
   }
   /* ---------- Runen-Arena: Holo-Monster, Kartenautomat, Rätselprisma ---------- */
   const holoMat = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: .8, emissive: 0x2a3a66 });
-  const dragonB = new BI.Batch(); { const b = dragonB, C1 = 0xbfe9ff, C2 = 0x8fd8ff; b.sph(0, 2.2, 0, 1.1, C1, 1, 1, .9, 1.5); b.cyl(0, 2.6, .9, .38, .5, 1.6, C1, 8, -.6); b.sph(0, 4.0, 1.7, .62, C1, 1, 1, .85, 1.3); b.sph(0, 3.8, 2.3, .35, 0xe8f8ff, 1);
+  const dragonB = new BI.Batch(1); { const b = dragonB, C1 = 0xbfe9ff, C2 = 0x8fd8ff; b.sph(0, 2.2, 0, 1.1, C1, 1, 1, .9, 1.5); b.cyl(0, 2.6, .9, .38, .5, 1.6, C1, 8, -.6); b.sph(0, 4.0, 1.7, .62, C1, 1, 1, .85, 1.3); b.sph(0, 3.8, 2.3, .35, 0xe8f8ff, 1);
     for (const sd of [-1, 1]) { b.sph(sd * .32, 4.2, 2.1, .12, 0x2a6aff, 0); b.cone(sd * .3, 4.4, 1.4, .12, .7, 0xffffff, 5); b.box(sd * 1.7, 3.0, -.2, 2.8, .08, 1.7, C2, 0, 0, sd * -.55); b.cyl(sd * .6, .4, .6, .2, .26, 1.6, C1, 6); b.cyl(sd * .6, .4, -.8, .2, .26, 1.6, C1, 6); }
     for (let k = 0; k < 4; k++) b.sph(0, 2.0 - k * .15, -1.6 - k * .7, .5 - k * .1, C1, 1); }
-  const mageB = new BI.Batch(); { const b = mageB, RB = 0x7a4ad8; b.cyl(0, 0, 0, .45, 1.1, 2.7, RB, 10); b.cyl(0, 1.2, 0, .5, .55, .18, 0xffd55b, 10); b.sph(0, 3.1, 0, .48, 0xf0dcff, 1); b.cyl(0, 3.35, 0, .9, .9, .08, 0x4a2aa8, 12); b.cone(0, 3.4, 0, .6, 1.8, 0x4a2aa8, 8);
+  const mageB = new BI.Batch(1); { const b = mageB, RB = 0x7a4ad8; b.cyl(0, 0, 0, .45, 1.1, 2.7, RB, 10); b.cyl(0, 1.2, 0, .5, .55, .18, 0xffd55b, 10); b.sph(0, 3.1, 0, .48, 0xf0dcff, 1); b.cyl(0, 3.35, 0, .9, .9, .08, 0x4a2aa8, 12); b.cone(0, 3.4, 0, .6, 1.8, 0x4a2aa8, 8);
     for (const sd of [-1, 1]) { b.sph(sd * .18, 3.15, .42, .07, 0xffffff, 0); b.box(sd * .62, 2.0, .2, .32, .9, .32, RB, 0, 0, sd * .5); } b.cyl(1.0, .2, .5, .06, .06, 3.4, 0x8a5a33, 6); b.sph(1.0, 3.7, .5, .3, 0xffe14a, 1); }
   const holo = [[I.RUNE.holo[0], dragonB, 1.1], [I.RUNE.holo[1], mageB, 1.25]].map(([ab, b, sc], i) => { const p = at(ab[0], ab[1]), m = mesh(b, holoMat); m.scale.setScalar(sc); m.position.set(p.x, .3, p.z); m.rotation.y = ry + (i ? Math.PI : 0); return { m, x: p.x, z: p.z, ph: i * 1.7 }; });
-  const pr = at(I.RUNE.prism[0], I.RUNE.prism[1]), prismM = (() => { const b = new BI.Batch(); b.cyl(0, 0, 0, 1.3, 0, 2.2, 0xffd55b, 4); b.cyl(0, 2.2, 0, .9, 1.3, .25, 0xffe9a0, 4); b.sph(0, 1.35, .62, .2, 0x7a4ad8, 0, 1, 1, .4); return mesh(b); })(); prismM.position.set(pr.x, 1.5, pr.z);
+  const pr = at(I.RUNE.prism[0], I.RUNE.prism[1]), prismM = (() => { const b = new BI.Batch(1); b.cyl(0, 0, 0, 1.3, 0, 2.2, 0xffd55b, 4); b.cyl(0, 2.2, 0, .9, 1.3, .25, 0xffe9a0, 4); b.sph(0, 1.35, .62, .2, 0x7a4ad8, 0, 1, 1, .4); return mesh(b); })(); prismM.position.set(pr.x, 1.5, pr.z);
   const RIDDLE = ['🔺 Das Rätselprisma flüstert: „Was wird nasser, je mehr es trocknet?“ … Ein Handtuch! 😄', '🔺 „Was hat Zähne, aber beißt nie?“ … Ein Kamm!', '🔺 „Je mehr du wegnimmst, desto größer werde ich. Was bin ich?“ … Ein Loch!', '🔺 „Was läuft, hat aber keine Beine?“ … Die Nase! 👃', '🔺 „Was ist immer vor dir, aber du siehst es nie?“ … Die Zukunft! ✨'];
   let riddleI = 0, boostT = 0;
   function pack() {
@@ -264,12 +264,12 @@ BI.createPrisma = function (G) {
   const bitMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(.55, .55, .55), new THREE.MeshBasicMaterial({ color: 0xffffff }), NB); bitMesh.frustumCulled = false; root.add(bitMesh);
   { const col = new THREE.Color(); for (let i = 0; i < NB; i++) { col.setHex(BCOL[i % 4]); bitMesh.setColorAt(i, col); } if (bitMesh.instanceColor) bitMesh.instanceColor.needsUpdate = true; }
   const nest = at(I.DATA.nest[0], I.DATA.nest[1]);
-  const eggM = (() => { const b = new BI.Batch(); b.sph(0, 0, 0, .55, 0xfff8ec, 1, 1, 1.3, 1); for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; b.sph(Math.sin(a) * .5, (k % 2 ? .2 : -.15), Math.cos(a) * .5, .13, k % 2 ? 0x58d9ff : 0xff79c9, 0); } return mesh(b); })(); eggM.position.set(nest.x, 1.2, nest.z);
+  const eggM = (() => { const b = new BI.Batch(1); b.sph(0, 0, 0, .55, 0xfff8ec, 1, 1, 1.3, 1); for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; b.sph(Math.sin(a) * .5, (k % 2 ? .2 : -.15), Math.cos(a) * .5, .13, k % 2 ? 0x58d9ff : 0xff79c9, 0); } return mesh(b); })(); eggM.position.set(nest.x, 1.2, nest.z);
   const STG = [null, { name: 'Bitti', sc: 1 }, { name: 'Byton', sc: 1 }, { name: 'Gigaflux', sc: 1 }];
-  const petB = [null, (() => { const b = new BI.Batch(); b.sph(0, .5, 0, .48, 0x7fe0ff, 1, 1, .9, 1); for (const sd of [-1, 1]) { b.sph(sd * .18, .62, .38, .13, 0xffffff, 0); b.sph(sd * .18, .62, .48, .07, 0x1a1a2a, 0); b.cone(sd * .28, .85, -.05, .1, .45, 0x58d9ff, 5); b.sph(sd * .25, .1, .1, .12, 0x3a8ab8, 0); } b.sph(0, .42, .44, .06, 0xff79c9, 0); return b; })(),
-    (() => { const b = new BI.Batch(), O = 0xff9a3a; b.sph(0, .8, 0, .7, O, 1, 1, 1.05, 1.1); b.sph(0, .7, .38, .45, 0xffe2b0, 1, 1, 1, .6); b.sph(0, 1.6, .35, .5, O, 1); b.cone(0, 2.0, .3, .16, .5, 0xffe14a, 5);
+  const petB = [null, (() => { const b = new BI.Batch(1); b.sph(0, .5, 0, .48, 0x7fe0ff, 1, 1, .9, 1); for (const sd of [-1, 1]) { b.sph(sd * .18, .62, .38, .13, 0xffffff, 0); b.sph(sd * .18, .62, .48, .07, 0x1a1a2a, 0); b.cone(sd * .28, .85, -.05, .1, .45, 0x58d9ff, 5); b.sph(sd * .25, .1, .1, .12, 0x3a8ab8, 0); } b.sph(0, .42, .44, .06, 0xff79c9, 0); return b; })(),
+    (() => { const b = new BI.Batch(1), O = 0xff9a3a; b.sph(0, .8, 0, .7, O, 1, 1, 1.05, 1.1); b.sph(0, .7, .38, .45, 0xffe2b0, 1, 1, 1, .6); b.sph(0, 1.6, .35, .5, O, 1); b.cone(0, 2.0, .3, .16, .5, 0xffe14a, 5);
       for (const sd of [-1, 1]) { b.sph(sd * .2, 1.72, .78, .11, 0xffffff, 0); b.sph(sd * .2, 1.72, .86, .06, 0x1a1a2a, 0); b.cyl(sd * .35, 0, .1, .16, .2, .45, O, 6); b.box(sd * .62, .95, .2, .2, .5, .2, O, 0, 0, sd * .5); } for (let k = 0; k < 3; k++) b.sph(0, .65 - k * .1, -.75 - k * .38, .3 - k * .07, O, 0); return b; })(),
-    (() => { const b = new BI.Batch(), V = 0x8a5cff; b.sph(0, 1.5, 0, 1.0, V, 1, 1, 1.1, 1.1); b.sph(0, 1.4, .7, .55, 0xd8c8ff, 1, 1, 1, .5); b.sph(0, 2.7, .45, .62, V, 1); b.sph(0, 1.7, .95, .2, 0x58d9ff, 0);
+    (() => { const b = new BI.Batch(1), V = 0x8a5cff; b.sph(0, 1.5, 0, 1.0, V, 1, 1, 1.1, 1.1); b.sph(0, 1.4, .7, .55, 0xd8c8ff, 1, 1, 1, .5); b.sph(0, 2.7, .45, .62, V, 1); b.sph(0, 1.7, .95, .2, 0x58d9ff, 0);
       for (const sd of [-1, 1]) { b.sph(sd * .25, 2.85, .98, .12, 0xffffff, 0); b.sph(sd * .25, 2.85, 1.06, .06, 0x1a1a2a, 0); b.cone(sd * .35, 3.15, .3, .14, .7, 0xffd55b, 5); b.box(sd * 1.5, 2.0, -.3, 2.2, .1, 1.3, 0xb48aff, 0, 0, sd * -.5); b.cyl(sd * .45, 0, .1, .25, .32, .7, V, 6); } for (let k = 0; k < 4; k++) b.sph(0, 1.2 - k * .1, -1.1 - k * .45, .4 - k * .08, V, 0); return b; })()];
   const pet = { g: new THREE.Group(), m: [null], x: nest.x, z: nest.z, h: 0, hop: 0, evo: 0, stage: -1 }; root.add(pet.g); for (let i = 1; i <= 3; i++) { const m = petB[i].mesh(BI.mat()); m.visible = false; pet.g.add(m); pet.m.push(m); }
   const showStage = n => { pet.stage = n; for (let i = 1; i <= 3; i++) pet.m[i].visible = i === n; pet.g.visible = n > 0; eggM.visible = n === 0; };
