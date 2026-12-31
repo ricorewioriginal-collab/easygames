@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "24e2d4816dca",
- "generated": "2026-12-31T19:18:23+00:00",
- "commit": null,
- "pinned": false,
+ "version": "de31632b52e6",
+ "generated": "2026-12-31T19:32:26Z",
+ "commit": "3ca479424dcb13d487bbf0f5fbd7a59dede80456",
+ "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -25974,8 +25974,8 @@
   },
   {
    "p": "guides/mimori.json",
-   "s": 21303,
-   "h": "8bc97fe686a5145353717d29403e637f4f6be91f023759ddd176172ef796549c"
+   "s": 22667,
+   "h": "2ef05f10dc2709006798ef0ca85507578edb5fdd307d83cadb7b24360ed7a4f1"
   },
   {
    "p": "guides/partyverse.json",
@@ -27734,8 +27734,8 @@
   },
   {
    "p": "mimori/js/apps.js",
-   "s": 52088,
-   "h": "c4690607c7568f6b81a87c7bae1d5b4976167fc0817676ad5e490e80d2854cb3"
+   "s": 52402,
+   "h": "33da9cb2daa5af68bb6775e17aea7cd5e9d08b5c3cf436d44ae09a88fe9f0b79"
   },
   {
    "p": "mimori/js/audio.js",
@@ -27754,13 +27754,13 @@
   },
   {
    "p": "mimori/js/game.js",
-   "s": 56692,
-   "h": "4bd824f9b9ad2ac7b0ef7e9629bf4883ab98d6b3e6ac9de887ce585261506369"
+   "s": 56912,
+   "h": "0d7873d05819f29633b248fea2d86525175221dd316b22a7218100dc0ca722d8"
   },
   {
    "p": "mimori/js/live.js",
-   "s": 30404,
-   "h": "fcbf1366a43a0adf5705d37c748035ce6f06d248a9a0478eb057abd094bec0e6"
+   "s": 31847,
+   "h": "7ca3149a0d395198e5beabbcfd0e1645cbda7ea49090811365bcf5a8fa1b69d4"
   },
   {
    "p": "mimori/js/look.js",
@@ -27786,6 +27786,11 @@
    "p": "mimori/js/props.js",
    "s": 2837,
    "h": "3c129d578423ed9bcf06b930c796b4adfbae37d0f9d307def20eac67e11c8709"
+  },
+  {
+   "p": "mimori/js/quatsch.js",
+   "s": 11870,
+   "h": "ee77ee209dda4be822a77588c6283db3c339f3c934af4550e1b1d29885a60650"
   },
   {
    "p": "mimori/js/room.js",
@@ -27819,13 +27824,13 @@
   },
   {
    "p": "mimori/mind.js",
-   "s": 12734,
-   "h": "627eba7b6a3b9198c4df20d88a499c21dd36927631638b7e1ca257b137b9616b"
+   "s": 12773,
+   "h": "1687337b81eb4a55bcbe89c5bfe2b4d5761a95e78b01f0922672c739587ac14d"
   },
   {
    "p": "mimori/model.js",
-   "s": 27042,
-   "h": "0b82a70e2778999ce13078c6b1601f5e6a2aeb3d2ced32322e8190ccd60c3765"
+   "s": 27303,
+   "h": "14fd98b1aa580863469c0c20688803b51a2f17fb0198b13f20094aff64057cc0"
   },
   {
    "p": "mimori/radio.js",
@@ -27834,13 +27839,13 @@
   },
   {
    "p": "mimori/style.css",
-   "s": 31491,
-   "h": "c71cb6d2368c6c22aeb97e89f802140938fcfd4896e66d1e197dec95acc2007d"
+   "s": 33150,
+   "h": "7335c94f86b5a2bfc0b5c0f8488e8fa9d6869789919a71bea0647b7baf3dc548"
   },
   {
    "p": "mimori/sw.js",
-   "s": 4854,
-   "h": "266263e0a75ad99af41e35a2bca75e29bbd268961b5d7a667294ab1ec732d3a7"
+   "s": 4872,
+   "h": "5a31503e456ae21ebd1a84690a4089e29826b69242dff8a0c2cf07b8652ec50a"
   },
   {
    "p": "mimori/tiktok.js",
@@ -44935,7 +44940,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244868,
-   "h": "85b204f47ab2495d36e752fc7df101a285c46053f684fac5fc69f1abf9e96376"
+   "h": "7d1cee22d8ca13540c1c9a1ff332116379f76c2bee247d23d8ec789e314fa0e9"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
