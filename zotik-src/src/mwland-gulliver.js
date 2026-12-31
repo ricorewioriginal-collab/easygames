@@ -38,7 +38,7 @@ export function makeGulliverLand(kit) {
     b.teil('steg', -62, -81.6, { abs: 1 }, () => b.box(-62, 0, -81.6, 1.2, .15, 4.4, 0x7a5a3a, { cast: false, tex: 'wood' }));
 
     /* ---- Brobdingnag: alles riesig. Das Bauernhaus ist eine Wand aus Holz; begehbar ist nur Gullivers Reisekasten davor ---- */
-    if (b.enter) b.enter('hall', 44, -60, 8, { name: 'Riesen-Bauernhaus', ds: 1.6, who: 'Die Riesenbäuerin', g: 'f', col: 0x8a5a3a, wall: 0xb89a6a, lines: ['Ein Mäuschen in der Stube! Bleib nur, ich tu dir nichts. Meine Kinder spielen gern mit kleinen Gästen.', 'Alles in diesem Haus ist für uns Riesen gemacht. Pass auf, dass dir kein Löffel auf den Kopf fällt.'] });
+    if (b.enter) b.enter('stube', 44, -60, 8, { name: 'Riesen-Bauernhaus', ds: 1.6, who: 'Die Riesenbäuerin', g: 'f', col: 0x8a5a3a, wall: 0xb89a6a, lines: ['Ein Mäuschen in der Stube! Bleib nur, ich tu dir nichts. Meine Kinder spielen gern mit kleinen Gästen.', 'Alles in diesem Haus ist für uns Riesen gemacht. Pass auf, dass dir kein Löffel auf den Kopf fällt.'] });
     if (b.enter) b.enter('tower', 24, -76, 3.6, { name: 'Linker Torpfeiler des Riesentors', ds: 1.4, h: 14, wall: 0xd8d0c0, roof: 0x2a5aa8 });
     if (b.enter) b.enter('tower', 48, -76, 3.6, { name: 'Rechter Torpfeiler des Riesentors', ds: 1.4, h: 14, wall: 0xd8d0c0, roof: 0x2a5aa8 });
     b.teil('bauernhaus', 44, -60, {}, () => { b.box(44, 0, -60, 30, 28, 16, 0xb89a6a, { solid: 1, ...P }); for (const sd of [-1, 1]) { const r = b.box(44, 28 + 4, -60 + sd * 4.2, 32, .9, 10, 0x6a3a2a, { cast: false }); r.rotation.x = sd * .62; }
