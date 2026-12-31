@@ -71,8 +71,13 @@ main() {
       node tools/build-sync.js
       if [ -z "$(git status --porcelain -- sync)" ]; then log "Manifest unverändert"; return 0; fi
       [ "$MANIFEST_PUSH" = 1 ] || { log "Manifest geändert (MANIFEST_PUSH=0, nicht gepusht)"; return 0; }
+      # Erst der Katalog, dann das Manifest: Es zeigt auf den Commit, von dem die App alle Dateien lädt
+      local ident=(-c user.name="easygames-server" -c user.email="easygames-server@users.noreply.github.com")
+      git add sync/catalog.json sync/version.json
+      git diff --cached --quiet || git "${ident[@]}" commit -q -m "Spielekatalog aktualisiert (Server)" -- sync/catalog.json sync/version.json
+      node tools/build-sync.js
       git add sync
-      git -c user.name="easygames-server" -c user.email="easygames-server@users.noreply.github.com" commit -q -m "Sync-Manifest aktualisiert (Server)"
+      git diff --cached --quiet || git "${ident[@]}" commit -q -m "Sync-Manifest aktualisiert (Server)"
       if git push -q "$REMOTE" "HEAD:$BRANCH"; then log "Manifest nach GitHub gepusht ($(git rev-parse --short HEAD))"; return 0; fi
       log "Push abgelehnt (Versuch $try) – hole neuen Stand"; sync_repo
     done

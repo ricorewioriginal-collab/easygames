@@ -95,11 +95,16 @@ jobs:
       - run: node tools/build-sync.js --strict
       - name: Publish updated game catalog and checksums
         run: |
-          git add -A thumbs
-          if git diff --quiet HEAD -- sync/manifest.json sync/catalog.json sync/version.json thumbs; then exit 0; fi
+          base=$(git rev-parse HEAD)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add sync/manifest.json sync/catalog.json sync/version.json thumbs
-          git commit -m 'chore: refresh Android offline game catalog'
+          # Zwei Schritte: Die App lädt alles vom Commit, der im Manifest steht. Katalog und Vorschaubilder müssen also
+          # schon eingecheckt sein, bevor das Manifest auf diesen Commit zeigt.
+          git add -A thumbs sync/catalog.json sync/version.json
+          git diff --cached --quiet || git commit -m 'chore: refresh Android offline game catalog'
+          node tools/build-sync.js --strict
+          git add sync/manifest.json
+          git diff --cached --quiet || git commit -m 'chore: refresh Android sync manifest'
+          if [ "$(git rev-parse HEAD)" = "$base" ]; then exit 0; fi
           # Kam inzwischen ein neuer Commit auf main, erzeugt dessen eigener Lauf das passende Manifest.
-          git push origin HEAD:main || { git fetch -q origin main; [ "$(git rev-parse origin/main)" != "$(git rev-parse HEAD~1)" ] && echo "main ist weiter – der nächste Lauf übernimmt." || exit 1; }
+          git push origin HEAD:main || { git fetch -q origin main; [ "$(git rev-parse origin/main)" != "$base" ] && echo "main ist weiter – der nächste Lauf übernimmt." || exit 1; }
