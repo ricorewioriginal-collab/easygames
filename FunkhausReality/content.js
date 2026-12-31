@@ -21,7 +21,7 @@ export const CAST = [
   { n:'Samuel', age:32, job:'Marathonläufer', bio:'Sagt, was er denkt, und rennt dem Sieg hinterher.', traits:['ehrlich','ehrgeizig'], g:'m', m:'r23' },
 ];
 
-export const ROOMS = { schlaf:'im Schlafzimmer', bad:'im Bad', sprech:'im Sprechzimmer', chef:'in der Chef-Suite', kueche:'in der Küche', wohn:'im Loft', garten:'im Garten', bau:'auf der Baustelle', bauschlaf:'im Schlaflager', baugarten:'im Hinterhof', geheim:'im Geheimraum', '':'im Haus' };
+export const ROOMS = { schlaf:'im Schlafzimmer', bad:'im Bad', sprech:'im Sprechzimmer', chef:'in der Chef-Suite', kueche:'in der Küche', wohn:'im Loft', garten:'im Garten', bau:'auf der Baustelle', bauschlaf:'im Schlaflager', baugarten:'im Hinterhof', geheim:'im Geheimraum', markt:'im Supermarkt', '':'im Haus' };
 
 export const TEXT = {
   talk: {
@@ -315,6 +315,11 @@ export const VOICE = {
 };
 
 export const TIPS = [
+  'Im Supermarkt zählt jeder Euro: Vier Euro gibt es pro Bewohner, der noch im Haus ist.',
+  'Zwischen den Waren kann ein Umschlag liegen. Schutz, Zwangsnominierung oder ein Partyabend, du weißt es erst danach.',
+  'Nach Pool, Whirlpool und Dusche: Mikrofon wieder anlegen, sonst gibt es eine Verwarnung.',
+  'Beim Lästern hört immer jemand mit. Zuhören ist oft klüger als mitreden.',
+  'Schlafen am Tag ist verboten. Die Regie weckt jeden.',
   'Lies die Eigenschaften deiner Mitbewohner: Wer lustig ist, will lachen, wer ehrlich ist, will Klartext.',
   'Wer beliebt ist, übersteht das Votum. Studio-Momente und gute Szenen bringen Fans.',
   'Hungrig und müde läufst du in der Arena langsamer. Iss und schlaf vor der Show.',
@@ -371,7 +376,7 @@ export const SZENEN = [
 export const AUFTRAEGE = [
   { k:'talk', n:3, t:'Führe heute drei Gespräche.' }, { k:'koch', n:1, t:'Koche für deine Mitbewohner.' }, { k:'tanz', n:1, t:'Tanz auf dem LED-Boden, bis die Kamera glüht.' }, { k:'sport', n:1, t:'Trainiere im Garten oder an den Reifen.' },
   { k:'tease', n:1, t:'Spiel jemandem einen kleinen Streich (Sticheln).' }, { k:'beichte', n:1, t:'Erzähl dem Publikum im Sprechzimmer, was dich bewegt.' }, { k:'secret', n:1, t:'Teile ein Geheimnis mit jemandem.' }, { k:'flirt', n:2, t:'Verteile zwei Komplimente.' },
-  { k:'relax', n:2, t:'Gönn dir zwei Pausen: Pool, Feuer, Sofa oder Whirlpool.' }, { k:'frag', n:1, t:'Finde heraus, wen jemand nominieren will.' }, { k:'geschenk', n:1, t:'Mach jemandem ein Geschenk vom Kiosk.' }, { k:'plan', n:1, t:'Sprich dich mit jemandem für die Nominierung ab.' },
+  { k:'relax', n:2, t:'Gönn dir zwei Pausen: Pool, Feuer, Sofa oder Whirlpool.' }, { k:'frag', n:1, t:'Finde heraus, wen jemand nominieren will.' }, { k:'geschenk', n:1, t:'Mach jemandem ein Geschenk vom Kiosk.' }, { k:'plan', n:1, t:'Sprich dich mit jemandem für die Nominierung ab.' }, { k:'laester', n:1, t:'Mach bei einer Lästerrunde mit oder starte selbst eine.' },
 ];
 export const KIOSK = [
   { id:'schoko', i:'🍫', n:'Schokolade', p:8, d:'Geschenk: macht fast jeden weich' }, { id:'blume', i:'💐', n:'Blumenstrauß', p:12, d:'Geschenk: großer Eindruck' }, { id:'kaffee', i:'☕', n:'Doppelter Espresso', p:6, d:'Sofort: Energie +35' }, { id:'pizza', i:'🍕', n:'Pizza für alle', p:18, d:'Sofort: alle satt, alle mögen dich mehr' }, { id:'brief', i:'💌', n:'Brief von daheim', p:10, d:'Sofort: Stimmung +40' }, { id:'werbung', i:'📣', n:'Radio-Spot', p:20, d:'Sofort: Beliebtheit steigt' },

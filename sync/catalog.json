@@ -2445,7 +2445,7 @@
   {
    "id": "FunkhausReality",
    "title": "Funkhaus Reality",
-   "desc": "Zieh ins Reality-Haus! 3D-Haus, Allianzen, Arena und Votum. Online und mit TikTok LIVE.",
+   "desc": "Reality-Haus: Luxus oder Armut, Arena, Votum. Online mit TikTok LIVE.",
    "icon": "🏠",
    "img": "FunkhausReality/card.jpg",
    "bg": "linear-gradient(145deg,#1a1a6a,#ff2d95 55%,#00e5ff)",
@@ -2471,8 +2471,8 @@
      "Das rote Telefon bringt Glück oder Pech, wer abhebt, trägt die Folgen."
     ]
    },
-   "size": 12979597,
-   "files": 90,
+   "size": 62928456,
+   "files": 190,
    "offline": true,
    "cloud": {
     "game": "funkhaus",

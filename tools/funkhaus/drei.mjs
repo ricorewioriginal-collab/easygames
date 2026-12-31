@@ -1,0 +1,3 @@
+// three.js, Nachbearbeitung und Entpacker als eine Datei bündeln: npm i && node drei.mjs → ../../FunkhausReality/drei.js
+import { build } from 'esbuild'; import { statSync } from 'node:fs'; const d = new URL('.', import.meta.url).pathname, o = d + '../../FunkhausReality/drei.js';
+await build({ absWorkingDir: d, entryPoints: ['drei-inhalt.js'], bundle: true, format: 'esm', target: ['es2022', 'chrome94', 'safari15.4'], outfile: o, minify: true, legalComments: 'none', charset: 'utf8', banner: { js: '/*! three.js, postprocessing, meshoptimizer (MIT/Zlib) und n8ao (CC0) – gebaut mit tools/funkhaus/drei.mjs */' } }); console.log(Math.round(statSync(o).size / 1024) + ' KB');
