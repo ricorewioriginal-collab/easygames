@@ -56,7 +56,7 @@ export function createNat({ T, TOUCH, hi }) {
       for (const q of list) { const A = M[q.k]; if (!A) continue; const mix = q.mix ?? o.mix ?? 0, id = q.k + '|' + mix; let K = keys.get(id); if (!K) keys.set(id, K = { A, mix, items: [] });
         let sx, sy; if (q.box) { sx = q.box[0] / A.w; sy = q.box[1] / A.h; } else sx = sy = (q.h || q.w) ? Math.min(q.h ? q.h / A.h : 1e9, q.w ? q.w / A.w : 1e9) * (q.s || 1) : q.s || 1;
         _o.position.set(q.x, q.y || 0, q.z); _o.rotation.set(0, q.ry || 0, 0); _o.scale.set(sx, sy, sx); _o.updateMatrix();
-        const it = { K, x: q.x, z: q.z, m: _o.matrix.clone(), col: q.tint ?? (q.k === 'palme1' ? 0x8cc46e : 0xffffff), all: q.tintAll, near: false, r: A.far ? RN : A.h * sy > 1.8 ? RB : RS, mix };
+        const it = { K, x: q.x, z: q.z, m: _o.matrix.clone(), col: q.tint ?? (q.k === 'palme1' ? 0x8cc46e : 0xffffff), all: q.tintAll, near: false, bx: q.x, by: q.y || 0, bz: q.z, rad: A.w * sx * .42, th: A.h * sy, fd: 0, r: A.far ? RN : A.h * sy > 1.8 ? RB : RS, mix };
         if (A.far) { const F = A.far; it.fm = new T.Matrix4().multiplyMatrices(it.m, _f.makeTranslation(F.ax[0], F.cy, F.ax[1]).multiply(new T.Matrix4().makeScale(F.hs, F.hs, F.hs))); it.uv = F.uv; }
         K.items.push(it); items.push(it); }
       for (const K of keys.values()) { const A = K.A, oo = Object.assign({}, o, { mix: K.mix });
@@ -69,11 +69,25 @@ export function createNat({ T, TOUCH, hi }) {
     }).catch(e => console.warn('Natur', e && e.message));
     return grp;
   }
+  /* Bäume zwischen Kamera und Spielfigur weich ausblenden: die Instanz schrumpft in ca. 0,25 s um ihren Fuß auf fast nichts und wächst zurück, sobald die Sicht frei ist */
+  const _s = new T.Matrix4(), _p = new T.Matrix4(), _q = new T.Matrix4(), _r = new T.Matrix4();
+  function fadeM(it) { const k = Math.max(.02, 1 - it.fd); _p.makeTranslation(it.bx, it.by, it.bz); _q.makeTranslation(-it.bx, -it.by, -it.bz); _s.makeScale(k, k, k); return _r.copy(_p).multiply(_s).multiply(_q).multiply(it.m); }
+  let ocAcc = 0;
+  function occlude(dt, cam, tgt) { if (!cam || !tgt) return; ocAcc += dt; if (ocAcc < .08) return; const step = ocAcc; ocAcc = 0;
+    const ax = cam.x, az = cam.z, dx = tgt.x - ax, dz = tgt.z - az, L2 = dx * dx + dz * dz || 1;
+    for (const G of GR) { let ch = false;
+      for (const K of G.keys) for (const it of K.items) { if (!it.near && !it.fd) continue; let want = 0;
+        if (it.th > 3 && it.near) { const t = ((it.x - ax) * dx + (it.z - az) * dz) / L2;
+          if (t > .02 && t < .97) { const px = ax + dx * t - it.x, pz = az + dz * t - it.z, sy = cam.y + (tgt.y - cam.y) * t;
+            if (px * px + pz * pz < (it.rad + 1.8) * (it.rad + 1.8) && sy < it.by + it.th * .98 && sy > it.by - 1) want = 1; }
+          const cx = it.x - ax, cz = it.z - az; if (!want && cx * cx + cz * cz < (it.rad + 1.2) * (it.rad + 1.2) && cam.y < it.by + it.th) want = 1; }
+        const f = it.fd + Math.sign(want - it.fd) * Math.min(Math.abs(want - it.fd), step * 4); if (f !== it.fd) { it.fd = f; ch = true; } }
+      if (ch) fill(G, lastCam || cam, true); } }
   /* Instanzen neu verteilen: nah → Modell, fern → Fernansicht */
   function fill(G, cam, force) {
     if (!force && Math.hypot(cam.x - G.cx, cam.z - G.cz) < 3) return; G.cx = cam.x; G.cz = cam.z;
     for (const K of G.keys) { let n = 0; for (const it of K.items) { const d = Math.hypot(cam.x - it.x, cam.z - it.z); it.near = !it.off && d < (it.r + (it.near ? 4 : 0)) * range; if (!it.near) continue;
-        for (const im of K.meshes) { im.setMatrixAt(n, _m.multiplyMatrices(it.m, im.userData.loc)); im.setColorAt(n, _c.set(im.userData.leaf || it.all ? it.col : 0xffffff)); } n++; }
+        for (const im of K.meshes) { im.setMatrixAt(n, _m.multiplyMatrices(it.fd > 0 ? fadeM(it) : it.m, im.userData.loc)); im.setColorAt(n, _c.set(im.userData.leaf || it.all ? it.col : 0xffffff)); } n++; }
       for (const im of K.meshes) { im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; } }
     if (G.far) { const f = G.far, uvo = f.geometry.attributes.uvo, am = f.geometry.attributes.amix; let n = 0;
       for (const it of G.fars) { if (it.near || it.off) continue; f.setMatrixAt(n, it.fm); f.setColorAt(n, _c.set(it.col)); uvo.setXYZW(n, it.uv[0], it.uv[1], it.uv[2], it.uv[3]); am.setX(n, it.mix); n++; }
@@ -106,5 +120,5 @@ export function createNat({ T, TOUCH, hi }) {
       else if (kind === 'f3') { const s = sy * .54 / F.h, r = F.w * s * .5; put(g, F, cx - r, y0, cz, s, .4); put(g, F, cx + r, y0, cz, s, 2.1); put(g, F, cx, y0 + F.h * s * .98, cz, s, 1.1); }
       else { const lx = sx >= sz, s = Math.max(sx, sz) / K.w * .96, n = Math.max(1, Math.round(sy / (K.h * s))), ry = lx ? Math.PI / 2 : 0; for (let i = 0; i < n; i++) put(g, K, cx, y0 + i * K.h * s, cz, s, ry + (i % 2 ? .22 : -.08) * (i ? 1 : 0)); }
       g.updateMatrixWorld(true); m[name] = g; } });
-  return { swapProps, chest, place, hide, update, load, stat, setRange: f => { range = f; for (const G of GR) G.cx = 1e9; } };
+  return { swapProps, chest, place, hide, update, occlude, load, stat, setRange: f => { range = f; for (const G of GR) G.cx = 1e9; } };
 }
