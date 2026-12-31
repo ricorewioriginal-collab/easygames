@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "ce4a4cd0d20e",
- "generated": "2026-12-31T14:47:55+00:00",
+ "version": "afb2e74a2626",
+ "generated": "2026-12-31T14:54:16+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -44305,7 +44305,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244749,
-   "h": "5d2bf1ab8c5a22cf24db92702c3b7fb5ededeaf31c1f7cbd7f149323b4ffaffb"
+   "h": "e909d324064aacd7967cb01ed2b17ee987b5fe74a14ead4dcc308d7caa761690"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -102184,8 +102184,8 @@
   },
   {
    "p": "zotik/models/felli/felli.glb",
-   "s": 276140,
-   "h": "95f653eccf11ba04da6342ab2de55f7a19fafac93c74aa9ff6206b7ab2aa2c7a"
+   "s": 278352,
+   "h": "22caf295219af6b4b0c857c19958ec9744e9b0019bc49243b83b9d22dc193980"
   },
   {
    "p": "zotik/models/hs/hs.glb",
