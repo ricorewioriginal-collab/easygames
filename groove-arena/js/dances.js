@@ -1,6 +1,6 @@
 /* Groove Arena – Kult-Tänze: bekannte Songs bekommen ihre typischen Bewegungen (Reiter und Lasso, Buchstaben, Ententanz …).
  * Die Abläufe sind eigene Zusammenstellungen aus den allgemein bekannten Gesten, keine Nachbildung der Original-Choreografien;
- * zum Original führt „🎬 Original-Tanz“ (Suche nach dem echten Tanz-Video). Ohne Oberfläche, in Node testbar.
+ * zum Original führen die Tanzvideo-Tipps (VIDEOS) und die Suche nach weiteren Tanz-Videos. Ohne Oberfläche, in Node testbar.
  * Eintrag: re = Titel, by = Interpret (beide müssen passen, wenn angegeben), m = Moves, c = Refrain, v = Strophe (~ = gespiegelt), je Vielfache von 8 Schlägen.
  * Move: [Schläge, [Zeit, linker Arm, rechter Arm, Körper], …] – Arme aus GACore.SH und X, Körper aus B (mehrere mit Leerzeichen). */
 (function (root) {
@@ -81,6 +81,44 @@
   // Songtitel → Tanz. Remixe und Live-Fassungen zählen mit; bei mehrdeutigen Titeln muss der Interpret passen
   function find(title, artist) { const t = nm(title).replace(/[’´`]/g, "'").replace(/é/g, 'e').trim(), all = t + ' ' + nm(artist); return L.find(d => d.re.test(t) && (!d.by || d.by.test(all))) || null; }
   const seq = (d, k) => (d['_' + k] = d['_' + k] || d[k].map(n => { const mirror = n[0] === '~', name = n.replace('~', ''), m = d.m[name]; if (!m) throw new Error(d.id + ': ' + name); return { n: name, b: m[0], mirror, keys: m.slice(1).map(([t, l, r, b]) => [t, pose(l, r, b)]) }; }));
-  root.GADances = { LIST: L, find, OWN, byId: id => L.find(d => d.id === id) || OWN.find(d => d.id === id) || null, moves: (d, k) => seq(d, k) };
+  // Tanzvideo-Tipps je Kult-Tanz: YouTube-Kennung und was zu sehen ist, das beste zuerst. Fällt eins aus, kommt das nächste. Prüfung: node tools/check-dance-videos.mjs
+  const VIDEOS = {
+    macarena: [['neKjKnwRBec', 'Tanzstudio-Fassung'], ['KpW-djiKVg8', 'Schritt für Schritt'], ['uOnAKM0ymGY', 'Musikvideo']],
+    gangnam: [['mK-Va2sdAtg', 'Choreografie gespiegelt'], ['Y0EN7MTmn7Q', 'Anleitung von PSY'], ['9bZkp7q19f0', 'Musikvideo']],
+    ketchup: [['CCTZDXQnrm0', 'Musikvideo mit Tanz'], ['sH6bE0HdjWA', 'Anleitung'], ['AMT698ArSfQ', 'Musikvideo, zweite Fassung']],
+    callme: [['hXm0BI050UY', 'Choreografie'], ['CbANIEPirtQ', 'Schritt für Schritt'], ['kaZ7nsbvWKE', 'Tanzvideo']],
+    babydoll: [['62O-mIcx8XU', 'Trend-Tanz'], ['H2pHj6p8Er0', 'Schritt für Schritt'], ['MWqcQxv1L3A', 'Anleitung']],
+    ymca: [['nK7SEgQwfTc', 'Choreografie'], ['LFED-AZJh2w', 'Gezeigt von den Village People'], ['vi9MiTJgocM', 'Einfache Moves']],
+    saturday: [['0B3cNJhf5Ys', 'Choreografie'], ['oaIIdN6syo8', 'Der Tanz der 90er'], ['hg3MdaKGGUQ', 'Musikvideo']],
+    cotton: [['A5Zw0gV1h48', 'Line Dance'], ['63OEulfrXfo', 'Vorführung und Anleitung'], ['jWh23zhGYPM', 'Anleitung']],
+    chacha: [['YIhBFkLiamU', 'Musikvideo mit Tanz'], ['63mtJ4Xb-ks', 'Zum Mittanzen'], ['KP3NgWgs0iw', 'Tanzvideo']],
+    cupid: [['LaqJ3aNoPjI', 'Line Dance mit Musik'], ['MLX-4WysTr4', 'Line Dance mit Musik'], ['7PSWYaISCFc', 'Anleitung']],
+    thriller: [['sTCN0blNkh8', 'Choreografie'], ['BXVIHCXOJzQ', 'Ganze Anleitung'], ['KmK8_l0LYus', 'Anleitung']],
+    single: [['4m1EFMoRFvY', 'Musikvideo mit Tanz'], ['-RQ486VdAV8', 'Tanzvideo']],
+    wakawaka: [['lG5x-NfZFkg', 'Choreografie'], ['t9SdNzqVtPc', 'Anleitung gespiegelt'], ['dB_Ah5fgrGI', 'Schritt für Schritt']],
+    babyshark: [['XqZsoesa55w', 'Das Original'], ['Nuy_H-JERXQ', 'Zum Mittanzen']],
+    flieger: [['MN4Uelx1L1s', 'Choreografie'], ['mE7LpfUjmVc', 'Partymix'], ['kgsrows8ars', 'Tim Toupet 2008']],
+    ententanz: [['QzpXnMlsfIo', 'Vorgetanzt'], ['1aJaVGKWNno', 'Ententanz mit Mona'], ['k9vh1Wt8mSY', 'Chicken Dance']],
+    veoveo: [['UF_4iGWG8V0', 'Musikvideo'], ['u7qvHfd1pLE', 'Hot Banditoz'], ['OErrMOj0WRw', 'Live']],
+    cowboy: [['1fYAsRO0jhg', 'Die Tanz-Moves'], ['d2cov0n2sgI', 'Musikvideo']],
+    jerusalema: [['-25uc5RpJtg', 'Dance Challenge'], ['-aURCW12GZ8', 'Anleitung und Tanz'], ['YtuVWAQzGtE', 'Schritt für Schritt']],
+    apt: [['j3PNglwQUnY', 'Tanzvideo'], ['Vg5soWV-DOY', 'Anleitung gespiegelt'], ['zgM_WKCjq6Y', 'Schritt für Schritt']],
+    rick: [['DLM-eOZzEXk', '80er-Tanz mit Anleitung'], ['oEkgWPwkxus', 'Anleitung'], ['dQw4w9WgXcQ', 'Musikvideo']],
+    uptown: [['tyE1dQGBsts', 'Choreografie'], ['UDG4wPKPR28', 'Anleitung'], ['OPf0YbXqDm0', 'Musikvideo']],
+    alive: [['oplAcucBL-M', 'Tanz-Routine'], ['42TV4Z1puFM', 'Schritte einfach erklärt'], ['9vYDd_KoA_I', 'Line Dance']],
+    timewarp: [['4O4ozui1WzA', 'Tanzvideo'], ['4eZpWMsi-c4', 'Schritt für Schritt'], ['BMwGMOly6-c', 'Rocky Horror Picture Show']],
+    agadou: [['1Zw4HoucL_4', 'Tanzstunde'], ['bTINa9Q7q4s', 'Saragossa Band 1981'], ['dNlJNn_wlcE', 'Mit Trickfilm']],
+    moskau: [['DZXFSTky9mk', 'Choreografie'], ['RPPsw1hnD7g', 'Anleitung'], ['e29FSyDOrQc', 'Dschinghis Khan']],
+    rasputin: [['7MSU0yA762k', 'Choreografie'], ['8ZRWXnBrPfo', 'Tanzvideo'], ['5PAzUQXH2sE', 'Anleitung']],
+    whip: [['-Lmg0K7BnXY', 'Tanzvideo'], ['fI8PDrrTU4M', 'Anleitung von Silentó'], ['IiaaYpcmuus', 'Hip-Hop-Anleitung']],
+    aramsamsam: [['1TQLd-quiQ0', 'Tanz und sing mit'], ['C7XnfhW40wQ', 'Tanzen und mitsingen'], ['2jjE8d07p0c', 'Zum Nachmachen']],
+    kopfschulter: [['PUpi9XoOvq8', 'Mitsingen und bewegen'], ['PvczX0mSzEA', 'Kinderlied'], ['vyTNuVCdUzw', 'Zum Mitsingen']],
+    blinding: [['SFnPohCseUI', 'Choreografie'], ['n9Ars7dMAWg', 'Anleitung für Anfänger'], ['BIppvEryH6U', 'Die Challenge']],
+    egyptian: [['PHgtXCNO-Lo', 'Tanzvideo'], ['mQy9lsDPFSw', '80er-Tanz mit Anleitung'], ['0I4bG7mbQFw', 'Line Dance']],
+    locomotion: [['9pJ_7rVvfLE', 'Line Dance'], ['uzKojjSLq8o', 'Kylie Minogue 1988']],
+    twist: [['PxW93vFMfLM', 'Vorführung und Anleitung'], ['jn2uCc3gESA', 'Der Twist für Anfänger']],
+    achy: [['WDl6ymnJXy0', 'Line Dance'], ['ZCKxPlczdxg', 'Vorführung und Anleitung'], ['dcksiGBenQ8', 'So geht der Tanz']],
+  };
+  root.GADances = { LIST: L, find, OWN, VIDEOS, byId: id => L.find(d => d.id === id) || OWN.find(d => d.id === id) || null, moves: (d, k) => seq(d, k) };
   if (typeof module !== 'undefined') module.exports = root.GADances;
 })(typeof window !== 'undefined' ? window : globalThis);
