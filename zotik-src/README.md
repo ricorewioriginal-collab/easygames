@@ -26,3 +26,4 @@ Qualität: die automatische Stufenregelung (`setQ`) schaltet bei niedriger Bildr
 
 Debug: `?debug` an die Adresse hängen, dann steht `__zotik` in der Konsole bereit.
 - Wucht & Kino (`src/wucht.js`): Treffer-Impuls (Blickfeld-Stoß), Strahlen-Blitz bei Schlusshieb/Krit/Perfekt, Kinoleisten + Zeitlupe beim Boss-Auftritt, Wandaufprall geschleuderter Gegner (`wbT` in `main.js`). Läuft auch am Handy (nur FOV + CSS). Test `tools/test-zotik/wucht.cjs`.
+- Weiche Übergänge (`poseBlend` in `main.js`): Gerüst blendet beim Wechsel Boden/Sprung/Hieb/Sonderhaltung vom letzten Ausgabewert in die neue Pose (Rolle und Drehung ausgenommen). Test `tools/test-zotik/uebergang.cjs`.
