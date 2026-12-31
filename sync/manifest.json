@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "f0a9b8dc3088",
- "generated": "2026-12-31T17:07:01Z",
- "commit": "f85c68c48759038dcef1ed4e4bca2abb07784517",
- "pinned": true,
+ "version": "7c1c1bcc9c61",
+ "generated": "2026-12-31T17:13:41+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -314,8 +314,8 @@
   },
   {
    "p": "FunkhausReality/index.html",
-   "s": 13571,
-   "h": "589831d076941c47fa5b7477cc0e97bc989d70d6700465d4a44fbc8ef7b8a78c"
+   "s": 13608,
+   "h": "5a94ca5e47911cd89faec6237c53ceb0262eb33acaa0ae9a58984d996bba388c"
   },
   {
    "p": "FunkhausReality/logo.png",
@@ -494,8 +494,8 @@
   },
   {
    "p": "MachMichAus/index.html",
-   "s": 9472,
-   "h": "6607461ded7cbafb8719b6709461df3a5ebffccd0c45a30456c2a2f2d9e4d951"
+   "s": 9509,
+   "h": "a9c32282c5e6a39f381e4f55db1eb010c32e5a690e7ddb043834e42510b8f7b6"
   },
   {
    "p": "MachMichAus/logo.png",
@@ -1439,8 +1439,8 @@
   },
   {
    "p": "aeru/index.html",
-   "s": 8714,
-   "h": "2fb98e21f55b6494e50a29e1711f6e6cf68739ca65515db986cc6b369d175124"
+   "s": 8751,
+   "h": "25e06185052afe7667bc9ff99c12f3ac9bd20970e94c6382d94576699f6e2314"
   },
   {
    "p": "aeru/js/audio.js",
@@ -1629,8 +1629,8 @@
   },
   {
    "p": "anleitung.html",
-   "s": 10371,
-   "h": "78d4b57553c3c3cf13cfd4a6e5de1fd9345d6950279e12034ad09bfc109e8aa5"
+   "s": 10405,
+   "h": "5f24f78e1fdd3dad23deb959f34a32fd495a5897090af123d5732a71bc10a0a5"
   },
   {
    "p": "anmacha-flipper/card.jpg",
@@ -1639,8 +1639,8 @@
   },
   {
    "p": "anmacha-flipper/index.html",
-   "s": 81549,
-   "h": "d0722767b20dfa8ddcfa7348650a7aff224ea33fa9fc0d8347feeb64e5b45f48"
+   "s": 81586,
+   "h": "8849ac4fc48ece204ed01af91127d4542bcda61b6646b3d4cfcc64772e4fba0c"
   },
   {
    "p": "anmacha-flipper/logo.png",
@@ -1749,8 +1749,8 @@
   },
   {
    "p": "anmacha-frequenzrad/index.html",
-   "s": 9718,
-   "h": "4689465882fd2842effe468b7ebffcd073a66273513090390120bdba8c340ddd"
+   "s": 9755,
+   "h": "b5e149b93387a30e80d3f1c648f6525c14505e40a45df47c35683e6511336987"
   },
   {
    "p": "anmacha-frequenzrad/logo.png",
@@ -3054,8 +3054,8 @@
   },
   {
    "p": "anmacha-funkparcours/index.html",
-   "s": 18103,
-   "h": "87220f366be13f5fc8d9705043a0fd913618b6d28ea7a77fb3143d72c0e020ee"
+   "s": 18140,
+   "h": "da1933a873c0c27e77f7dc57230f5f893a45935ed6683c224ce88a9f54b3cf78"
   },
   {
    "p": "anmacha-funkparcours/kit.js",
@@ -3249,8 +3249,8 @@
   },
   {
    "p": "anmacha-gesucht/index.html",
-   "s": 22464,
-   "h": "8d07c1c02d13d084bbfa60656d433c78ff2632f205706e8ad12d702e5f9739fb"
+   "s": 22501,
+   "h": "9e1e9b0b827360debb9cd8621bb57f6f5c34be7318b09e1f1a44890b40c35e4b"
   },
   {
    "p": "anmacha-gesucht/logo.png",
@@ -3364,8 +3364,8 @@
   },
   {
    "p": "anmacha-gold-reels/index.html",
-   "s": 5818,
-   "h": "b81bc9b22633570c4be538b60c19d118a297aa1bc9ed0ac50408fffa31df3d4c"
+   "s": 5855,
+   "h": "7e29ec5c7fbf64d50caef11f0c6b87df9ac47f6f99e3a5a4303b8ebd842d3130"
   },
   {
    "p": "anmacha-gold-reels/logic.js",
@@ -3494,8 +3494,8 @@
   },
   {
    "p": "anmacha-hoererwahl/index.html",
-   "s": 11890,
-   "h": "edbe7993a454e2d92eb6f5096b002742998f922b620d15fa9b1dd942a9e694ae"
+   "s": 11927,
+   "h": "e12d7f1c9b540a4dae2032c48ed1a274c8d8328f544ca279d0bb3f642ffc0faf"
   },
   {
    "p": "anmacha-hoererwahl/logo.png",
@@ -5059,8 +5059,8 @@
   },
   {
    "p": "anmacha-kart/index.html",
-   "s": 74088,
-   "h": "8175423e4bc4b97542cfe9e694764b245666302146c4591472461c76841cb469"
+   "s": 74125,
+   "h": "1730a345c7b4483a5840c1eddfcb6fed4c458dd338280e82c5fb2ed6cb0de15f"
   },
   {
    "p": "anmacha-kart/logo.png",
@@ -5204,8 +5204,8 @@
   },
   {
    "p": "anmacha-kart/winzflitzer/index.html",
-   "s": 10242,
-   "h": "8ab9c370a201c9695bbeb5cd42dc30a84419eec4da35c863de90798f5b285c68"
+   "s": 10282,
+   "h": "da0398df54d14d3ca15c21c04ccc0c9eb64f6a8071b73111b09d0fdbccc31c31"
   },
   {
    "p": "anmacha-kart/winzflitzer/js/audio.js",
@@ -5284,8 +5284,8 @@
   },
   {
    "p": "anmacha-klotzfunk/index.html",
-   "s": 25657,
-   "h": "9eece339cbac90d2179cb65e9efe4c701c7d3b619ac6f8e5dcb0bc709a6b6539"
+   "s": 25694,
+   "h": "a05204d4e4e4749c0c21aa080d9088a8969262565d22ff613f012b8a903d7dbe"
   },
   {
    "p": "anmacha-klotzfunk/kaykit/deco.bin",
@@ -5464,8 +5464,8 @@
   },
   {
    "p": "anmacha-koffer-dealer/index.html",
-   "s": 22823,
-   "h": "36d44926e150a49fe5c763b721d8fc60c473a9de726d961743083af540b0f098"
+   "s": 22860,
+   "h": "643eede55a660b8b791730ad0b6e0e0d56d37be5b2cf6f3628b1e5f50a363002"
   },
   {
    "p": "anmacha-koffer-dealer/logo.png",
@@ -5820,7 +5820,7 @@
   {
    "p": "anmacha-markthalle/index.html",
    "s": 41546,
-   "h": "fb00845182a416c18c0e0ba090e728037dbe1990a2f145c3ee830c89a7ec3561"
+   "h": "0c92908dbbec204d2b3ae4d8637b190bd570d126dc2850bf1ee79dbbd866a455"
   },
   {
    "p": "anmacha-markthalle/logo.svg",
@@ -5869,8 +5869,8 @@
   },
   {
    "p": "anmacha-memory/index.html",
-   "s": 34607,
-   "h": "1384737595dc22799739d66e5b47835f6b259744ac2364fd16cf34c3c02029ba"
+   "s": 34644,
+   "h": "6b014dc517ca8a605ff15f2d1051881ca33bcdb202251556d586d9f72cb5663d"
   },
   {
    "p": "anmacha-memory/logo.png",
@@ -6054,8 +6054,8 @@
   },
   {
    "p": "anmacha-podcast-tycoon/index.html",
-   "s": 7465,
-   "h": "efaccc0ce7e1fa14a62aa6aa488c805d46ad4ba74ef80aa8556dc4787c22d43f"
+   "s": 7502,
+   "h": "18b2b338a1979785cbfee739f3b4b25c297bcade17ae5072a8de7d2e57defbc0"
   },
   {
    "p": "anmacha-podcast-tycoon/manifest.webmanifest",
@@ -8619,8 +8619,8 @@
   },
   {
    "p": "anmacha-preisradar/index.html",
-   "s": 10310,
-   "h": "a689d35983701f671a3df3ee2077debf4f43122705b7ff71b3b380ba45cd4c57"
+   "s": 10347,
+   "h": "ef451a610c83f541dfd84494b5ff07b874f686d2d00488b171139bbbe980c9fe"
   },
   {
    "p": "anmacha-preisradar/inputs.js",
@@ -15354,8 +15354,8 @@
   },
   {
    "p": "anmacha-quest-rpg/index.html",
-   "s": 6936,
-   "h": "a3a349b5eed6ffd5a78cad39156c1f137e36f5867a8791d60367557912d4c03f"
+   "s": 6973,
+   "h": "be4707c3d99572c4796dea146bdb72562e5e0a68d8650daed2812f672420757f"
   },
   {
    "p": "anmacha-quest-rpg/js/anims.js",
@@ -15674,8 +15674,8 @@
   },
   {
    "p": "anmacha-quiz/index.html",
-   "s": 26480,
-   "h": "58c9017e47396ad74d2f4149c87034331f1fcb363cd847e896151ad326d02def"
+   "s": 26517,
+   "h": "0e7f3bab14c4d023d4e8c8913e11772428612734f0dbd7bfda20cbc0a96edf1c"
   },
   {
    "p": "anmacha-quiz/logo.png",
@@ -15779,8 +15779,8 @@
   },
   {
    "p": "anmacha-radio-match/index.html",
-   "s": 5501,
-   "h": "974ab7e385bb2034186bb63e3f769fb77486b81f08a3a1befda18153ec7f37ba"
+   "s": 5538,
+   "h": "eafefd0cfb4a88f5ff3c6caf4eddc43bb9e891d5d1d5017d6852dbd4e06fd008"
   },
   {
    "p": "anmacha-radio-match/logo.svg",
@@ -15879,8 +15879,8 @@
   },
   {
    "p": "anmacha-showdown/index.html",
-   "s": 17922,
-   "h": "b01fcc9d75b57bd3f9f83bdaa9a4aeb30c0a97ea433cb80a3e407eaf3cff4602"
+   "s": 17959,
+   "h": "943bf0c752d179d7b909c7e7afadf47bc602101c2ddd691d3474307cc5d8f042"
   },
   {
    "p": "anmacha-showdown/logo.png",
@@ -15974,8 +15974,8 @@
   },
   {
    "p": "anmacha-snake/index.html",
-   "s": 46606,
-   "h": "959dcdd32c41d89d652775515b732b91ac4a79e4387b56e208d316f88ab9ca4a"
+   "s": 46643,
+   "h": "5a71549ccea9aa70bcc47517d161325d5391e877d568f8035ce38da5fb4a0163"
   },
   {
    "p": "anmacha-snake/logo.png",
@@ -16074,8 +16074,8 @@
   },
   {
    "p": "anmacha-tower-defense/index.html",
-   "s": 17848,
-   "h": "e1ca2f5f83d607ed94a47d6b5ed2147c3e7e04db36215d738c54e9b000245844"
+   "s": 17885,
+   "h": "e20848cea2c47cb00eb30c2b005c75de4512b70d6ec95dcf155261394a495c72"
   },
   {
    "p": "anmacha-tower-defense/logo.svg",
@@ -16174,8 +16174,8 @@
   },
   {
    "p": "anmacha-undercover/index.html",
-   "s": 6051,
-   "h": "7619a2223779de916a35ec711182b1f963c2f227065a47087eb5425449ee156b"
+   "s": 6088,
+   "h": "6b56337049b2426df5750ae57ddfaedacb656f77517a1ed96886d9dbb1b080e8"
   },
   {
    "p": "anmacha-undercover/manifest.webmanifest",
@@ -16419,8 +16419,8 @@
   },
   {
    "p": "anmacha-urwaldlager/index.html",
-   "s": 8538,
-   "h": "93fca26b707309a00c28e2c1dd55dbd819ca428a361b3442bb7e4c9d37952914"
+   "s": 8575,
+   "h": "15bd74fb352a534ae58117b09d5b5cee8080a7e0a643ae7c20cf756f2d8b432c"
   },
   {
    "p": "anmacha-urwaldlager/js/assets.js",
@@ -16879,8 +16879,8 @@
   },
   {
    "p": "beat-studio/index.html",
-   "s": 8494,
-   "h": "32236f83aca9df0fa1cae68d70f60d44442796cc51d958bf1c39445f79bc6ed5"
+   "s": 8531,
+   "h": "56970a771c6d93ffbde2bf63e963409b94bf13ceb43b3a07d305b17b734ba0bb"
   },
   {
    "p": "beat-studio/js/app.js",
@@ -16935,7 +16935,7 @@
   {
    "p": "bowling-bahn/index.html",
    "s": 12659,
-   "h": "f497dbdf9e10480d09a57a3b00c5ce8bcc84f078207c33213808f08a258263b7"
+   "h": "4d04130533fd01f06aa707cba1008cff34b3492eca5193ac8c937581ea068ec7"
   },
   {
    "p": "bowling-bahn/js/app.js",
@@ -16980,7 +16980,7 @@
   {
    "p": "brainrot-parkour/index.html",
    "s": 20445,
-   "h": "e6bc2183aecc64d307a8f1e09f99d67e2b150944cce7086217915f175c36ab62"
+   "h": "e88d1073f7724505b65e8e07a1d35bc0dcfef564eae3380f196ac0dc92b9b065"
   },
   {
    "p": "brainrot-parkour/js/app.js",
@@ -17094,8 +17094,8 @@
   },
   {
    "p": "bug.html",
-   "s": 12671,
-   "h": "ba9d69f2f950158c2384a4a7d7f1463a100db55fad20dd3689ca434669d63bdd"
+   "s": 12705,
+   "h": "6e6be257bb1ba369e20d1215da5a46ea5aa98a36f665fab43ccf3e45386352d3"
   },
   {
    "p": "bunte-insel/card.png",
@@ -17119,8 +17119,8 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 127409,
-   "h": "db8cf4c827c37bf9117a7ace81d06b22876a963357fff66f06a63a30e21593a5"
+   "s": 127446,
+   "h": "80b027d97e4ce39462b8212ecbb5d91f02a427d73cebb8db5ba3a6e5aa3b0138"
   },
   {
    "p": "bunte-insel/js/accessoires.js",
@@ -18395,7 +18395,7 @@
   {
    "p": "challenge-show/index.html",
    "s": 15755,
-   "h": "a22282b77b38329dd3b986911a9ac0bd7ccff9ffe1b1708bd57266813837cf34"
+   "h": "238d81c1b0f06aed7d775adba90c1a0c94fa744228910a0ba01f47aedfe4abbb"
   },
   {
    "p": "challenge-show/js/game.js",
@@ -18419,8 +18419,8 @@
   },
   {
    "p": "chat.html",
-   "s": 22330,
-   "h": "cd8be0ca98304bd2abd5d49c0e291a1a29e00ba6019633cfedacaec2cbf5e4ee"
+   "s": 22364,
+   "h": "913a784328473bf69bef446945d8458619fd5cbfc87365392d466ae7db17cfe0"
   },
   {
    "p": "cloud/anmacha-account.js",
@@ -18494,8 +18494,8 @@
   },
   {
    "p": "colorpop-universe/index.html",
-   "s": 19459,
-   "h": "029dbc2117732be47a92c5a2be98151e44630d69d2ad96404dbc6dc768a69247"
+   "s": 19496,
+   "h": "6183d19cd3e119ed541e8b654a2e1cd9a7fe879ccae5d665786fd99130e9b96d"
   },
   {
    "p": "colorpop-universe/manifest.webmanifest",
@@ -20294,8 +20294,8 @@
   },
   {
    "p": "concrete-pulse/index.html",
-   "s": 54244,
-   "h": "be5b2b1362abae42469acf5847cc271fc69898685ccd407e992a7651f9c8c2bd"
+   "s": 54281,
+   "h": "02c4db71cac2c81bfc3221d69d8dbddc71a6508f7a6b1279cde882fed62d91b6"
   },
   {
    "p": "concrete-pulse/logo.svg",
@@ -20320,7 +20320,7 @@
   {
    "p": "darts-arena/index.html",
    "s": 13521,
-   "h": "16d0696ccc80c15c4a5bc545688c0b5daba0f12b975d4a24486f2db12cebbe3a"
+   "h": "e723c5b798854185b419fcb9ca4ba7142be76e337f0899403b170d1cbfbee7ad"
   },
   {
    "p": "darts-arena/js/app.js",
@@ -20370,7 +20370,7 @@
   {
    "p": "deluxe-2048/index.html",
    "s": 13225,
-   "h": "fa11110082595a385587d8091a343b22ebe2be1dd61f94e64609277138178fdb"
+   "h": "1139ee6a661037aaa593e1226cf2cde0dd2d740f8981c04ebfcd60c7a702b957"
   },
   {
    "p": "deluxe-2048/js/app.js",
@@ -20409,8 +20409,8 @@
   },
   {
    "p": "device.js",
-   "s": 9230,
-   "h": "5cfbe0da1a3bbf42af9d38432f9e27988ba3bc513dc749aa2d92d0b9a526bb34"
+   "s": 17270,
+   "h": "a95d1b2e23ccb238936132428ccef8712205826cfc3d60513bd3d55cd675195a"
   },
   {
    "p": "easyclash/assets/env/kb.glb",
@@ -22740,7 +22740,7 @@
   {
    "p": "easyclash/index.html",
    "s": 12854,
-   "h": "986647a801af80e96b6759c919c61aae2281a8e6442b523f7d8e2371344a476d"
+   "h": "751420d53a30c62db79a721136a6f536c2c45437d7fc8aaaa8d5b7e18aa97b1d"
   },
   {
    "p": "easyclash/js/ai.js",
@@ -22884,13 +22884,13 @@
   },
   {
    "p": "einbinden.html",
-   "s": 107737,
-   "h": "5528b703d352a424bd99db3df735fa0726a7273f6d06412ab498eaed090d5073"
+   "s": 107774,
+   "h": "c9ebed8cd231d9503f4c97e63e8cb020ede02526201187a72b29c2680370790f"
   },
   {
    "p": "erfolge.html",
-   "s": 17052,
-   "h": "5373145ea2ef9cfe38f0733ad6dd1a69f5ebc6df84f783c983762e20fcc7f9ed"
+   "s": 17086,
+   "h": "2ac14d5114e5a55a5bbc31a30a403a9a6d73751269907d23f3271067ee4ff2fb"
   },
   {
    "p": "fabelkick/assets/fig/affe.glb",
@@ -23199,8 +23199,8 @@
   },
   {
    "p": "fabelkick/index.html",
-   "s": 11575,
-   "h": "65b01d8d4aaea53262b5521bedae907b5a418e9e6a6f5975d5513a6d4ad2e973"
+   "s": 11612,
+   "h": "748c0f132f8d1add9e6f8c3a5b1015e83446d5d45190b14120920f336032b2a6"
   },
   {
    "p": "fabelkick/js/audio.js",
@@ -23305,7 +23305,7 @@
   {
    "p": "fall-akte/index.html",
    "s": 13106,
-   "h": "4a699b2462f0de59487c6b757ef1c4026c7122a495ee070a71795bd4ca6ae88f"
+   "h": "bc82a26afb850ae9db8978d03b5aafba1f16ea18bdf7d82a0d86dc1eecfadf2c"
   },
   {
    "p": "fall-akte/js/app.js",
@@ -23390,7 +23390,7 @@
   {
    "p": "frequenzminen/index.html",
    "s": 11393,
-   "h": "51dce49f7e40e9b7c0383419e438b8bd0993a3d108cd89f015a9d082e594e810"
+   "h": "e8075372442c94bee26352009bce6bef79287906dc6d290ee0f81757bb67851b"
   },
   {
    "p": "frequenzminen/js/app.js",
@@ -23430,7 +23430,7 @@
   {
    "p": "funk-billard/index.html",
    "s": 13102,
-   "h": "047fed1cb38b0a2dbc0178c32e596069a6d7d98e124bce673305b9d5ae10172c"
+   "h": "eda46a10d20b20c1d55662549a6002fd467363a5aa23b2f1fcc35f4d57dcfe78"
   },
   {
    "p": "funk-billard/js/app.js",
@@ -23475,7 +23475,7 @@
   {
    "p": "funk-survivor/index.html",
    "s": 14767,
-   "h": "07a3394ccb0661065c073d107ff88fc445831e17362011f1ec8670da602ff94f"
+   "h": "1a59c53e03c00232aa3f2e7c54405481d5c663208b48689e3d2e6b0382f12a33"
   },
   {
    "p": "funk-survivor/js/app.js",
@@ -23534,8 +23534,8 @@
   },
   {
    "p": "funkblasen/index.html",
-   "s": 14579,
-   "h": "17066d64d4e924f50acd4e79c9beac1df4f900ce6b5d8c4518608834a50bb26d"
+   "s": 14616,
+   "h": "a77a6e020a3de569efd14ee2fc8c97204ba39a24c95e723b1b15a1715424266f"
   },
   {
    "p": "funkblasen/input.js",
@@ -23664,8 +23664,8 @@
   },
   {
    "p": "funkelfall/index.html",
-   "s": 5497,
-   "h": "f4d3096bc77378169e1eb5db26ef01d34a73c3881bfb5814e56d8d0f9f86805a"
+   "s": 5534,
+   "h": "8cc5b950f4fe4cbfb9863092b659f58f69eab9093daf5926947dc8d5bd250194"
   },
   {
    "p": "funkelfall/manifest.webmanifest",
@@ -23694,8 +23694,8 @@
   },
   {
    "p": "funkgolf/index.html",
-   "s": 10418,
-   "h": "38d88e44704e2c04b513d5e530e60221a7c69e9f775012e326fa3c70a8c8f097"
+   "s": 10455,
+   "h": "b4acf52bd439fcbc733d66506e89af971837b40be14995b679ca68af010110be"
   },
   {
    "p": "funkgolf/js/core.js",
@@ -23730,7 +23730,7 @@
   {
    "p": "funkmaler/index.html",
    "s": 13569,
-   "h": "2d2cc402c2c624731f7a0ac5016671a9feade61c76c8a3274f56eeea598b5f33"
+   "h": "2d4acf687f7dbe0c6823f5b003ab8cb0f9a5e880faf55e2f0340d394b2a7d751"
   },
   {
    "p": "funkmaler/js/app.js",
@@ -24015,7 +24015,7 @@
   {
    "p": "funkrenner/index.html",
    "s": 8504,
-   "h": "a486bc1e1c34d1d21f5950f87bc30309bc1df21274d33dddc672e91a9cae862d"
+   "h": "a5e2a26aaad3ca52f979721eeca80f193165516a37adcb9b5ee6dc23813a1611"
   },
   {
    "p": "funkrenner/js/app.js",
@@ -24119,8 +24119,8 @@
   },
   {
    "p": "gamepad.js",
-   "s": 83399,
-   "h": "2014526ec998c84b08260f9632e7d305b6d1b8233e5505e69f62ac99ad0fd87b"
+   "s": 86955,
+   "h": "e13d7825feb76e0893526fee8f1333b2295b808583c8a874b7b979cbde3dccdc"
   },
   {
    "p": "games.js",
@@ -24855,7 +24855,7 @@
   {
    "p": "groove-arena/index.html",
    "s": 27338,
-   "h": "ad8b115812427ff25de89f4169c1fe054572819cc1e9d7ba92702df27188d26e"
+   "h": "5a73fd51c61c33063205149dd9a8f82adf6c3625f8612a31d65b2a2d3d4c51f7"
   },
   {
    "p": "groove-arena/js/app.js",
@@ -25564,8 +25564,8 @@
   },
   {
    "p": "heute.html",
-   "s": 10618,
-   "h": "a3cbb7e603521fe6c534e4b67015a94929e1b2a76d56deff1741adf26aed1566"
+   "s": 10652,
+   "h": "5cc3a594e9fde6ca9d2f16d050722101fc7907ba7df95b9be1099d9fdaa0d091"
   },
   {
    "p": "huepfstrasse/card.jpg",
@@ -25575,7 +25575,7 @@
   {
    "p": "huepfstrasse/index.html",
    "s": 11550,
-   "h": "d574bfee5a779fc6262f90a13da6dd2056667d93741da65a5831c243bac026ae"
+   "h": "f3ef6421b56766d39056814eaa8a13edc20d62d07c6c6bad16f9d0b72449789f"
   },
   {
    "p": "huepfstrasse/js/app.js",
@@ -26239,8 +26239,8 @@
   },
   {
    "p": "ideallinie/index.html",
-   "s": 5385,
-   "h": "9543e64f7852f0e9a1dee17c57caeed7ed6e621882013185d0df6285f8457348"
+   "s": 5422,
+   "h": "f36842121ffd430f48cc2d05f4a5cf37d9c8db6e7ae96866d913efc04c85aff4"
   },
   {
    "p": "ideallinie/manifest.webmanifest",
@@ -26274,8 +26274,8 @@
   },
   {
    "p": "klavierlicht/index.html",
-   "s": 10048,
-   "h": "42945a391d8629cc06ce50cc14881add22f3a4c11158005dad61ad5f6381c885"
+   "s": 10085,
+   "h": "8dc1f896869b244e954e1896511df520c75b4b2ccecd9b8b51070f05ef80f68e"
   },
   {
    "p": "klavierlicht/js/app.js",
@@ -26345,7 +26345,7 @@
   {
    "p": "konfetti-party/index.html",
    "s": 13196,
-   "h": "3f8f20bba6dbf4134b0c1a315dcf9411dde3a617fac42c64c560a21786654e7a"
+   "h": "772f558efee9ec30a806069670f2c2df6aeace09c9223f2fa30adc79d5424354"
   },
   {
    "p": "konfetti-party/js/app.js",
@@ -26394,13 +26394,13 @@
   },
   {
    "p": "konto-loeschen.html",
-   "s": 10344,
-   "h": "91d03c8d51fc1f3192c8c65e8c87cede7efee1ab2f1fca08636ea8cb86a0e13c"
+   "s": 10378,
+   "h": "3f544fdd2b3b65dcfcbcf9745df6e0477eb2a2e2929906ac2be959865bf11c25"
   },
   {
    "p": "konto.html",
-   "s": 10056,
-   "h": "ba82b1e7e6bdedf1e5a791a1f7b649960c3fa2f7354dbccd6aacc5229265d257"
+   "s": 10090,
+   "h": "c5ee89870df8637efd84cb829904e49ba2db189b93315829e41f930cefe28caf"
   },
   {
    "p": "kraterkommando/card.svg",
@@ -26429,8 +26429,8 @@
   },
   {
    "p": "kraterkommando/index.html",
-   "s": 11361,
-   "h": "507d067740eda613f06d90350c303999dcbb5793de58f0257c0045fc868f2050"
+   "s": 11398,
+   "h": "49b45c9f27a2d95833e4c6b1e33f0bb7ea4cb3d5b5892a4a7ca01a5b66a373ac"
   },
   {
    "p": "kraterkommando/konsole.css",
@@ -26524,8 +26524,8 @@
   },
   {
    "p": "krawallvoegel/index.html",
-   "s": 14853,
-   "h": "bf48c8d72ccf69a5ea35be51f5f7eba030af73ea9fce8ba756e363af4a6b1689"
+   "s": 14890,
+   "h": "5dfb2644d5f81ba5989674258656639fa9bdb939bc5710ce840bf40ebfb90d53"
   },
   {
    "p": "krawallvoegel/levels.js",
@@ -26565,7 +26565,7 @@
   {
    "p": "kuechen-chaos/index.html",
    "s": 13537,
-   "h": "72a1298f9c4fc971c4543c251d5938fe19d455ccf2be9f3daf623886216e82bd"
+   "h": "1d8862868f4192c2129f96beb22678ad733106b2127b74986f52e3c2c897a7f5"
   },
   {
    "p": "kuechen-chaos/js/app.js",
@@ -26669,8 +26669,8 @@
   },
   {
    "p": "lumenau/index.html",
-   "s": 2334,
-   "h": "265949459438d81a0c42f56b16a0952305006ba0a0e87a77a58cfaedc4626ee9"
+   "s": 2371,
+   "h": "e7db9e82cb7015ac1c6bfb267b5da5406d1472e08406038a13bb1988ce1b2583"
   },
   {
    "p": "lumenau/manifest.webmanifest",
@@ -27119,8 +27119,8 @@
   },
   {
    "p": "mimori/index.html",
-   "s": 4975,
-   "h": "8cd7679ee27c946169bc2dc7f236b14b30e493913e68adda7651bb105faa0d3a"
+   "s": 5012,
+   "h": "6aef9159e9dc65060c96d9ad97da0f3f74dc44ad98cc317e338a4c0ca179fd2d"
   },
   {
    "p": "mimori/js/apps.js",
@@ -27339,8 +27339,8 @@
   },
   {
    "p": "partyverse/app/index.html",
-   "s": 1152,
-   "h": "1713fad34a7b007edd4e592a6dd2179be4d7f842e95c727ad155fe1e5e43d2c1"
+   "s": 1192,
+   "h": "6c8efdb44c7020edaf2c409e0f76910de2e8020ed6bdc98f96b3c58f8266cacb"
   },
   {
    "p": "partyverse/app/musik/carnival.mp3",
@@ -27529,8 +27529,8 @@
   },
   {
    "p": "partyverse/client/index.html",
-   "s": 1055,
-   "h": "a31bb7fbc1b1d9d8bb429cd0d0e9d93eaf003d207893f2ec3c255953cc62bbd9"
+   "s": 1095,
+   "h": "4bff096a7ab3fe1ea641df121143e93d3cfba8aff3543edfe173a5fb68c1124b"
   },
   {
    "p": "partyverse/client/public/bilder/carnival.webp",
@@ -28604,8 +28604,8 @@
   },
   {
    "p": "pestwacht/index.html",
-   "s": 8739,
-   "h": "c9b82d9cfd172182554810bf55f40dacb75a6f4331fdf15a5f623237d8f2514d"
+   "s": 8776,
+   "h": "528ba1857c461c49401ba6f7722fdf69d3eae86b4a1005825bb2b1d8143337ca"
   },
   {
    "p": "pestwacht/js/ai.js",
@@ -30924,8 +30924,8 @@
   },
   {
    "p": "pride-city/classic/gay-life/index.html",
-   "s": 27038,
-   "h": "88014077e93e3fde14d3ed4948ab47b29a4972199fc667965e8d1993485125f7"
+   "s": 27081,
+   "h": "b15e22cb070bf23acc2ec08d931943b68225f400d7ccb94fd102607d6fda66b0"
   },
   {
    "p": "pride-city/classic/gay-life/js/assets.js",
@@ -31139,8 +31139,8 @@
   },
   {
    "p": "pride-city/index.html",
-   "s": 5862,
-   "h": "0a6ff81859d9ec726f26659f0c85c06d56eb2df07655c605934ca23f3c284e38"
+   "s": 5899,
+   "h": "b5a2af266d49fcf428958badc6b1ea2ad34f553eacc1cc6840c4b6330193c12a"
   },
   {
    "p": "pride-city/logo.svg",
@@ -31325,7 +31325,7 @@
   {
    "p": "pride-city/romane/leuchtfeuer/index.html",
    "s": 14040,
-   "h": "a62998989a7448d54a09ffa751463a47411f57ce410243ac4bef7a0b4ce9e7bf"
+   "h": "d26113d303d9e5be892cf86579e319f1b9885f3415166f1a6ff572cb17c94cc8"
   },
   {
    "p": "pride-city/romane/licht/book.json",
@@ -31350,7 +31350,7 @@
   {
    "p": "pride-city/romane/licht/index.html",
    "s": 12357,
-   "h": "e18dd8bdce1b58afbd569f39a3948f61e82d5c10830a05b96d8c320d0a184175"
+   "h": "83b8f474ffa68adc56f4546fe04660223ec4a0b53953685efa0f35b2cb0b282c"
   },
   {
    "p": "pride-city/romane/licht/js/app.js",
@@ -31424,8 +31424,8 @@
   },
   {
    "p": "prismrush/index.html",
-   "s": 3515,
-   "h": "c01e521a61f923a6a9d9484783d3806717d054938e34f0aa192cbafca6c99af1"
+   "s": 3552,
+   "h": "aca662bc3036f0fc8108407feabbf95274ae1a03449ef45af2b755ba0d31bcf9"
   },
   {
    "p": "prismrush/manifest.webmanifest",
@@ -31439,8 +31439,8 @@
   },
   {
    "p": "profil.html",
-   "s": 18884,
-   "h": "43171da5b421d853149f55533f85dcd51b7fa7cd8ea880dd75bfbb2b8b322bc0"
+   "s": 18918,
+   "h": "8a8656e3d6ea73e83de271724c8b15bde93d3dbe837297f67d3d8eaac085be2c"
   },
   {
    "p": "pufi-farbwind/3d/bosse.js",
@@ -31524,13 +31524,13 @@
   },
   {
    "p": "pufi-farbwind/index.html",
-   "s": 4871,
-   "h": "73a86d22d3dc66fdd5059aeb634a45efd664339595ef248136f76f10e3adef13"
+   "s": 4908,
+   "h": "f164f5fb9b13c583e37de7dafc5ddf11f450a1fa523c62e746643e0b6fb33792"
   },
   {
    "p": "pufi-farbwind/klassik.html",
-   "s": 13933,
-   "h": "391066baf2d07dbdb8cd26d1946ac66c7bedc6c9eb7bb1dc3612158860abb3e1"
+   "s": 13970,
+   "h": "de925c5ca21185a4cdc75f6e065fcf9c412dbee6be39729761be0ff3292b7db1"
   },
   {
    "p": "pufi-farbwind/levels.js",
@@ -31559,8 +31559,8 @@
   },
   {
    "p": "pufi-farbwind/wolkenpfad/index.html",
-   "s": 5193,
-   "h": "cfa6dd65016d6bac371ca2aaa3dc289da8d8e78514a5df4112dac32e3fdb322c"
+   "s": 5233,
+   "h": "d0a9ce9e84b50c8990a5ae7e79ea48f77cb0741522e8f99ba8cb367c1d53fd78"
   },
   {
    "p": "radio-bingo/assets/fredoka-latin-wght-normal-DM6njrJ3.woff2",
@@ -31594,8 +31594,8 @@
   },
   {
    "p": "radio-bingo/index.html",
-   "s": 7448,
-   "h": "f38cf0ecb6124144295608b5fc7739248feaee186d037191c9d16b07ebf402f4"
+   "s": 7485,
+   "h": "e0120f7e05bac2e6747bc4cf69b79170eb65e0dc13926114cdbd0eb25bd8326d"
   },
   {
    "p": "radio-bingo/manifest.webmanifest",
@@ -31609,8 +31609,8 @@
   },
   {
    "p": "radio-erfolge.html",
-   "s": 2995,
-   "h": "2f11788dbf1906c33e5175d5cfc1645bd58128a878547a5cf3fe8e66919ea9d8"
+   "s": 3029,
+   "h": "8cb83c473b8ca89554516533971110f6e7c414b256835eb0cf5efedd3ffa4295"
   },
   {
    "p": "radio-maze/card.svg",
@@ -31629,8 +31629,8 @@
   },
   {
    "p": "radio-maze/index.html",
-   "s": 6079,
-   "h": "ca2b26313a064be7707070cde0fd4c04ad3045416f7df019d4fc5f4fb7f9b539"
+   "s": 6129,
+   "h": "73a42839fafe4322aab90c2bc8dd097a9dff899b2b647788cb488970ae3512d0"
   },
   {
    "p": "radio-maze/logic.js",
@@ -31654,13 +31654,13 @@
   },
   {
    "p": "radio-profil.html",
-   "s": 2637,
-   "h": "f4e0e95f802d775f74b9b91ea768615fce2ea053b3381002a4da3588b89b8b0b"
+   "s": 2671,
+   "h": "ff5bd56b2ff5d4d6c10bdca1a48afe5d91250a2a427153f6796410b38fdb313c"
   },
   {
    "p": "ranglisten.html",
-   "s": 11559,
-   "h": "0d3ef791a984091dd00ce7c54689a298ee450f0e67976001e427aee1b3743f89"
+   "s": 11593,
+   "h": "95b36fceec40f236e17460f869f8881096f1700494f9f1d6c0ad1fd87d935c1d"
   },
   {
    "p": "retro-suite/card.jpg",
@@ -34635,7 +34635,7 @@
   {
    "p": "retro-suite/index.html",
    "s": 10592,
-   "h": "a0b5e2b69d5346de3906548217f1a3534cd755edcad31a658bf0f65c982f4cf0"
+   "h": "4917363f2abc5c7f525b1253b313478a492b84e3505e886895437d5c303134bd"
   },
   {
    "p": "retro-suite/js/app.js",
@@ -34989,8 +34989,8 @@
   },
   {
    "p": "rico-flap/index.html",
-   "s": 14530,
-   "h": "ca76deaa2de5c7d53e9c03e92c96689ccd99706c8cfa81ded3f896ff56982fc2"
+   "s": 14567,
+   "h": "1a6eec4bdaf9664db984e172d3c166aafc784ee2509072a8e4897cedb52fab5e"
   },
   {
    "p": "rico-flap/js/figuren.js",
@@ -35074,8 +35074,8 @@
   },
   {
    "p": "ricopoly/index.html",
-   "s": 10158,
-   "h": "311c3748dd86fc30509ee4ba1eb1f3f4065db24e48ec1fc17ff089b6a227cae4"
+   "s": 10195,
+   "h": "604619fc36ba789296567b0f3271b85cb08311dce7b4802f310776109a1a9e3b"
   },
   {
    "p": "ricopoly/js/ai.js",
@@ -35479,8 +35479,8 @@
   },
   {
    "p": "ricorail/index.html",
-   "s": 3256,
-   "h": "696e5c0948c4edf9a349d04ea4d1ced9417bf788d39bb239dc82bcdfab4dfd28"
+   "s": 3297,
+   "h": "fcb3f4fd690a2dbdd87076305de177332445078d85e90babcde1147aa01b66be"
   },
   {
    "p": "ricorail/manifest.webmanifest",
@@ -38409,8 +38409,8 @@
   },
   {
    "p": "ricorewi-world/index.html",
-   "s": 43803,
-   "h": "bdd1c4045a016734d6cc3cc3fe9c5c23ae52ed0bbff5d5273183e2b4a3ab9fd3"
+   "s": 43840,
+   "h": "f46e938ac7060cc5da93de8ac9486c4d1ddec4327f586cd86ac31e9465c11ad1"
   },
   {
    "p": "ricorewi-world/js/action.js",
@@ -40309,8 +40309,8 @@
   },
   {
    "p": "riftzone/app/index.html",
-   "s": 2169,
-   "h": "7e515a7cba2027d3ee5cf81698c615a81a5f83c74df1bbe76af697e70f8fb910"
+   "s": 2209,
+   "h": "a08f87f04e9de9f298dcef7387cf4fed09e1692b7e025b62158f365160d4e1b6"
   },
   {
    "p": "riftzone/card.png",
@@ -40319,8 +40319,8 @@
   },
   {
    "p": "riftzone/client/index.html",
-   "s": 2061,
-   "h": "6624dd7355a9dbe0b2c7cc55fc6d76ee40664f2581f6ae26f1209ef4e161c6da"
+   "s": 2101,
+   "h": "2d33f8d5a9926db489f8843315b1734f6158fc229338e75701088b000ee27c1c"
   },
   {
    "p": "riftzone/client/public/assets/cars/hatchback.glb",
@@ -41789,8 +41789,8 @@
   },
   {
    "p": "saftblitz/index.html",
-   "s": 10088,
-   "h": "5e1f78d1bbaced19463371772230e24c9c28753f23774d2bc93d5ac455dd318b"
+   "s": 10125,
+   "h": "2e445e858f76fecdca3ac94f1257bf25ab36351a62e84e36478e74fbf20f0b05"
   },
   {
    "p": "saftblitz/js/core.js",
@@ -41844,8 +41844,8 @@
   },
   {
    "p": "schatzfieber/index.html",
-   "s": 7507,
-   "h": "aec58dd891ac64e9abf89e5f820d6f731bc35ec9a7f16805d2c18476f123fdc8"
+   "s": 7544,
+   "h": "fd6e0b8cdd041fdd8a1d18d300029297d81e769e2e109336e58f6d5324491162"
   },
   {
    "p": "schatzfieber/manifest.webmanifest",
@@ -42190,7 +42190,7 @@
   {
    "p": "sendemast-sumo/index.html",
    "s": 5946,
-   "h": "0e6745a223c04119175d0d10f9876063b027244923d1a6463ef1a6e71c4c53bd"
+   "h": "37dd937dcd568a7e7f98da2f380b34e0c5ee35c056dcbda7e65ee3b86b316bf7"
   },
   {
    "p": "sendemast-sumo/manifest.webmanifest",
@@ -42924,8 +42924,8 @@
   },
   {
    "p": "show-me-your-voice/index.html",
-   "s": 20507,
-   "h": "d10b541f82e4ea2ee617bfa3bf8eaaf4500ad50318c9d85c8c7acf28d6389020"
+   "s": 20544,
+   "h": "e591a4901bdc6f31a7684fd598fd063da3b74667f106aae8f4742c72e5d9fe78"
   },
   {
    "p": "show-me-your-voice/js/app.js",
@@ -43774,8 +43774,8 @@
   },
   {
    "p": "sonnenhof/index.html",
-   "s": 7841,
-   "h": "f12e3841d3c1922871a7500be8a85385a192a34281d6417604f75bc257a9d281"
+   "s": 7878,
+   "h": "df09d53551691819345e203acde75cc8475268f24223bf4bc4a80dcf69fd7e1b"
   },
   {
    "p": "sonnenhof/js/app.js",
@@ -43814,8 +43814,8 @@
   },
   {
    "p": "spielesammlung/index.html",
-   "s": 101041,
-   "h": "48bdb8af32aea8524a3659739f265c704d220b7b8ab4a136603d3496bc698e11"
+   "s": 101078,
+   "h": "345bf77553d41f2c37f0c687ec69748950a3c73426bf97266925c7cad1396a8e"
   },
   {
    "p": "spielesammlung/kartensammlung/card.jpg",
@@ -43864,8 +43864,8 @@
   },
   {
    "p": "spielesammlung/kartensammlung/index.html",
-   "s": 28677,
-   "h": "ce14e6816918f1e336a4c0fbdedd0e0f7c734c8766ff89eda05107f541121b71"
+   "s": 28717,
+   "h": "b7ffbc83b7970b97b6d31bf9cc331b55dc1db4d7a7b31e1ea9f8e70f3138bad9"
   },
   {
    "p": "spielesammlung/kartensammlung/js/app.js",
@@ -43954,8 +43954,8 @@
   },
   {
    "p": "spielesammlung/kartensammlung/solitaer/index.html",
-   "s": 7468,
-   "h": "69881747503d05be1f68bc32642a9a02a62b1fbb42918524fff7812080bd316d"
+   "s": 7511,
+   "h": "e9c8fbff6bcb2c7f3f8bdd3ca6017eef172d7f819a1901848a9e5ecabe40db64"
   },
   {
    "p": "spielesammlung/kartensammlung/solitaer/js/app.js",
@@ -43989,8 +43989,8 @@
   },
   {
    "p": "spielesammlung/mahjong/index.html",
-   "s": 9747,
-   "h": "81e8fe5f18f2cf4af1a7950eaa867353cab82bc9fbdfb64fe4bc0df991ab9fd7"
+   "s": 9787,
+   "h": "f237ac488992fca5d98e43917f780e8a5dffacb3ecb09a77f81150100487b7ff"
   },
   {
    "p": "spielesammlung/mahjong/js/audio.js",
@@ -44074,8 +44074,8 @@
   },
   {
    "p": "spinwelten/index.html",
-   "s": 6080,
-   "h": "a054f83339dc5e71bcf5efade2d2f230df80689b693ec94573a6a725bc07298c"
+   "s": 6117,
+   "h": "1bf6e055e136c1eacf33aaf622cd49cc857a5e6c797a9c52cdabcbc7e3578f29"
   },
   {
    "p": "spinwelten/js/art/buildings.js",
@@ -44310,7 +44310,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244749,
-   "h": "cfd59cdccaf27246acb44d6192aa8025b79c2d479f79e2de123b860808ac9ccc"
+   "h": "709a7f978bc1a1593bdd6bd87d76d074d8e9b033e28a02388327ee2a54301ca3"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -46099,8 +46099,8 @@
   },
   {
    "p": "taschi/index.html",
-   "s": 5144,
-   "h": "1b7e2f13b15de8539ab3457d4498f360069b5c532a2f41635f0fc74f147b0be1"
+   "s": 5181,
+   "h": "e777a44379d170b9f785933ef4754c5f71f8aec2a9baeae168d4ff7fca9b53ab"
   },
   {
    "p": "taschi/src/core/audio.js",
@@ -47004,8 +47004,8 @@
   },
   {
    "p": "tausend-banner/index.html",
-   "s": 6525,
-   "h": "59ee972a8743118ef1d7ad61c3f94960d7533e2ee8c54a387bcd9f4413555776"
+   "s": 6562,
+   "h": "b9248f1c183b95abd35afead8f8dc2a504f4524516e7c9b37ecd5be329e6bdbf"
   },
   {
    "p": "tausend-banner/js/anims.js",
@@ -47590,7 +47590,7 @@
   {
    "p": "tortenschlacht/index.html",
    "s": 11561,
-   "h": "b67d3f2d337002e6a33a439bcd95049e0b32b2afaab02197ddb0de6e89ab6e5a"
+   "h": "7f52d451b1804eafae330e53b10ff177e7243f83ddfa9cca3a6f88ac18d507c4"
   },
   {
    "p": "tortenschlacht/js/core.js",
@@ -47749,8 +47749,8 @@
   },
   {
    "p": "turbokick/app/index.html",
-   "s": 1124,
-   "h": "edf189919b0635c99e99c52078cdbdba4c226bab00a09acd2d15724d7f19d192"
+   "s": 1164,
+   "h": "2253199c86b10a6b12d4c4e427eb919a585467b12f1df661f0b3b82e2581f408"
   },
   {
    "p": "turbokick/card.png",
@@ -47759,8 +47759,8 @@
   },
   {
    "p": "turbokick/client/index.html",
-   "s": 1027,
-   "h": "af3dd6963fb5fde74427d79975c57707e6cb33813e39620906f0a60c438270a8"
+   "s": 1067,
+   "h": "f8d8dc71925b4fe0395abe46ebb2bc35a03104b3b482b5439e9809a149ddc644"
   },
   {
    "p": "turbokick/client/src/input/touch.css",
@@ -47900,7 +47900,7 @@
   {
    "p": "werwolf-nacht/index.html",
    "s": 12419,
-   "h": "91cd135e3f733ccd13895d91f4bab3f8b6679dbe44c073bccf4a2abd62533a4a"
+   "h": "ebdce66cb7c73bc034c6883ca50eb45c2334257c3460dae68221266409da4a24"
   },
   {
    "p": "werwolf-nacht/js/app.js",
@@ -47974,8 +47974,8 @@
   },
   {
    "p": "wobbel/index.html",
-   "s": 12496,
-   "h": "3447345edce52026f7d089c767b5026290ed7e709621786f4425f3dbf21193bf"
+   "s": 12533,
+   "h": "e34c20b25c695972e29e5e425b5d3e9feec592d35cc70448d9a26e06db4b1046"
   },
   {
    "p": "wobbel/js/audio.js",
@@ -48155,7 +48155,7 @@
   {
    "p": "wolkenhopser/index.html",
    "s": 12933,
-   "h": "89d15c502e63e543e4226cf495e416518d4a5119f17bbc49a98b3c0a3291a9fb"
+   "h": "6b71b3ae7adac5b5645ff101e1cb7b1c86748762182bf068e99131d8c4022c77"
   },
   {
    "p": "wolkenhopser/js/app.js",
@@ -48205,7 +48205,7 @@
   {
    "p": "wortspiele/funkgalgen/index.html",
    "s": 10473,
-   "h": "7341d6de35f47013a80c113a668e4b4d6b43d6d86baa0b5f1e19cc2944d06c74"
+   "h": "df36dd07d055697dcd61c50eb66fc2772e12845e961a62d8f820a941871d1de4"
   },
   {
    "p": "wortspiele/funkgalgen/js/app.js",
@@ -48234,8 +48234,8 @@
   },
   {
    "p": "wortspiele/index.html",
-   "s": 9988,
-   "h": "f6c1439c8655bceea8433e6f1f02ba7bc0cdae16cd9b1122e264b6f76797ee49"
+   "s": 10025,
+   "h": "3663643790809f339ff1741b15abee19842129bda9a24e5fedd39b2af3e63587"
   },
   {
    "p": "wortspiele/manifest.webmanifest",
@@ -48250,7 +48250,7 @@
   {
    "p": "wortspiele/stadt-land-plus/index.html",
    "s": 12395,
-   "h": "6dbdf7577732a50b2d75765da8f87c1962abf4bfe9030ebbd49fa8e76db1a6f9"
+   "h": "81df03817c09ad926ea7c125b4e569c0731dd8e2464888407ddb73f5741c6f7d"
   },
   {
    "p": "wortspiele/stadt-land-plus/js/app.js",
@@ -48354,8 +48354,8 @@
   },
   {
    "p": "wortspiele/wortfunk/index.html",
-   "s": 10360,
-   "h": "6c821391ee990e1874d37165a4b18c3f65f6c4ca4c37e0a11521fb56b7dce0f5"
+   "s": 10400,
+   "h": "82213126c077184e820225548551ffb961304040957c46d09ad31dae751d7840"
   },
   {
    "p": "wortspiele/wortfunk/js/app.js",
@@ -48384,8 +48384,8 @@
   },
   {
    "p": "wortspiele/wortgitter/index.html",
-   "s": 8807,
-   "h": "8f8283e09d9e3ded869be130695060911310d0fcba2b0490f4b5386029592617"
+   "s": 8847,
+   "h": "4232529601b9470fcfac0935f8ca2074a1491488953d02ae2cee68ab0a8af060"
   },
   {
    "p": "wortspiele/wortgitter/js/app.js",
@@ -48549,8 +48549,8 @@
   },
   {
    "p": "zeitsprung/index.html",
-   "s": 16545,
-   "h": "38e7f01ca5bfa8ffc8bff36d76a1278f644896f9a3411f883b5a0a48ae5bcf9f"
+   "s": 16582,
+   "h": "95ac75ca2d07edf2cd67783c0a517882a85f51e5ad8971a1223cb21d762661cc"
   },
   {
    "p": "zeitsprung/input.js",
@@ -102164,8 +102164,8 @@
   },
   {
    "p": "zotik/index.html",
-   "s": 99285,
-   "h": "e90e0fa39fcf835f946a48b92b00a21fd8d0393986ca53396f340892637d18c3"
+   "s": 99322,
+   "h": "341a36eac36d8ea057fc40cdb72dc36757164455ab801c4a19369746e406ac7f"
   },
   {
    "p": "zotik/manifest.webmanifest",
