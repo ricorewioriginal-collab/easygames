@@ -24,7 +24,7 @@ export function createSeaBattle(C) {
     [['qualle', 'Glutqualle', 0xff8a4a, 'ice'], ['schlange', 'Lavaaal', 0xd84a2a, 'ice'], ['geist', 'Nebelgeist', 0x9aa0b0, 'light']],
     [['qualle', 'Sternqualle', 0xffe0ff, 'nature'], ['schlange', 'Kristallschlange', 0xc8a0ff, 'fire'], ['vogel', 'Wolkenreiter', 0xfff0c0, 'storm', { fly: 1 }]]];
   const SEABOSS = [['schlange', 'Mahlstromschlange', 0x5a2a9a, 'storm'], ['kristalldrache', 'Tiefseedrache', 0x3a6aff, 'fire', { fly: 1 }]];
-  const seaDef = ([kind, n, col, weak, o]) => Object.assign({ n, col, weak, kind, hov: kind === 'qualle' || kind === 'geist', mk: () => C.makeKind(kind, col), sc: 2.1 }, o || {});
+  const seaDef = ([kind, n, col, weak, o]) => Object.assign({ n, col, weak, kind, hov: kind === 'qualle' || kind === 'geist', mk: () => C.makeKind(kind, col), sc: 2.5 }, o || {});
   function seaPool(k0) { const k = reg(k0), t = k <= 3 ? 0 : k <= 6 ? 1 : k <= 8 ? 2 : 3; return [...SEA[t], ...(t ? [SEA[0][k % 3]] : [])].map(seaDef); }
   const pool = (mode, k) => mode === 'sea' ? seaPool(k) : landPool(k);
   const pick = a => a[Math.random() * a.length | 0];
@@ -169,7 +169,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
 
   function mkFoe(d, i, cnt, k, boss) {
     const P = d.mk(), v = (i - (cnt - 1) / 2) * (B.sea ? 4.4 : 3.6), u = (B.sea ? 10 : 8) + (cnt === 3 && i === 1 ? .9 : 0), p = at(u, v), sc = (P.kk ? 1.25 : d.sc) * (boss ? 1.55 : 1);
-    P.root.scale.setScalar(sc); const y = gy(p.x, p.z) + (d.hov && P.sh ? (B.sea ? .6 : .9) : 0) + (d.fly ? 1.6 : 0); P.root.position.set(p.x, y - (B.sea ? 2.5 : 0), p.z); scene.add(P.root);
+    P.root.scale.setScalar(sc); const y = gy(p.x, p.z) + (d.hov && P.sh ? (B.sea ? .6 : .9) : 0) + (d.fly ? 1.6 : 0); P.root.position.set(p.x, y - (B.sea ? 2.5 : 0) + (B.sea ? .5 : 0), p.z); scene.add(P.root);
     const fs = d.st || C.foeStat(boss ? 'X' : 'A', C.WLV[reg(k)] + (boss ? 4 : Math.random() * 3 | 0)), lv = fs.lv, hp = fs.hp;
     return actor(P.root, { x: p.x, y, z: p.z }, 0, { d, P, kk: P.kk || null, v, h: 1.4 * sc, sc, hp, max: hp, atk: fs.dmg, xp: fs.xp, lv, boss, brk: boss ? 4 : 2, brk0: boss ? 4 : 2, broken: 0, dead: 0, rise: B.sea ? 1 : 0,
       name: (boss ? '★ ' : '') + d.n + (cnt > 1 ? ' ' + 'ABC'[i] : '') });
@@ -425,7 +425,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       let dx = B.sx * .86 - B.fx * .5, dz = B.sz * .86 - B.fz * .5; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl; const rx = dx * ca - dz * sa, rz = dx * sa + dz * ca;
       const cb = B.cur && partyA(B.cur) ? partyA(B.cur).base : null, bx = cb ? (cb.x - c.x) * .22 : 0, bz = cb ? (cb.z - c.z) * .22 : 0, cy = c.y;
       p = { x: c.x + bx + rx * dist, y: cy + dist * .5 + 2, z: c.z + bz + rz * dist };
-      const port = camera.aspect < 1, ex = port ? 0 : dist * .09, fwx = -rx, fwz = -rz;   /* Querformat: Szene etwas nach links (Menü rechts); Hochformat: nach oben (Karten unten) */
+      const port = camera.aspect < 1, ex = port ? 0 : dist * (B.sea ? .17 : .09), fwx = -rx, fwz = -rz;   /* Querformat: Szene etwas nach links (Menü rechts); Hochformat: nach oben (Karten unten) */
       l = { x: c.x + bx - fwz * ex, y: cy + 1.1 - (port ? dist * .24 : 0), z: c.z + bz + fwx * ex };
     }
     const k = 1 - Math.exp(-(B.shot ? 5.5 : 3) * dt); camera.position.x += (p.x - camera.position.x) * k; camera.position.y += (p.y - camera.position.y) * k; camera.position.z += (p.z - camera.position.z) * k;
