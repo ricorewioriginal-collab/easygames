@@ -44,9 +44,9 @@ BI.buildWaldGround = function (c) {
     const g = rn() * TAU, d = Math.sqrt(rn()) * (T.R - 5), a = Math.cos(g) * d, b = Math.sin(g) * d;
     if (Math.hypot(a - C.a, b - C.b) < C.r + 4 || Math.hypot(a - X.a, b - X.b) < 9 || T.ZONES.some(Z => Math.hypot(a - Z.a, b - Z.b) < Z.r + 2) || onPath(a, b)) continue;
     const p = L(a, b), h = 4 + rn() * 3, pine = rn() < .55, col = [0x2d6245, 0x355a3e, 0x3b6847, 0x2a5a3a][n % 4];
-    st.cyl(p.x, 0, p.z, .22, .32, h * .5, 0x6b4a2a, 6);
-    if (pine) { st.cone(p.x, h * .3, p.z, 1.6, h * .5, col, 7); st.cone(p.x, h * .62, p.z, 1.1, h * .42, col + 0x0a0a0a, 7); }
-    else { st.sph(p.x, h * .72, p.z, 1.7, col, 0, 1, .85, 1); st.sph(p.x + .5, h * .9, p.z - .3, 1.0, col + 0x0a140a, 0); }
+    st.cyl(p.x, 0, p.z, .22, .32, h * .5, 0x6b4a2a, 9);
+    if (pine) BI.BERG.tanne(st, p.x, 0, p.z, 1.9, h * 1.08, [col, col + 0x060a06, col + 0x0c140c, col + 0x142014], n);
+    else { st.mt = BI.TEX.laub; st.sph(p.x, h * .72, p.z, 1.75, col, 0, 1, .85, 1); st.sph(p.x + .6, h * .9, p.z - .3, 1.1, col + 0x0a140a, 0); st.sph(p.x - .7, h * .66, p.z + .5, 1.0, col + 0x050a05, 0); st.mt = 0; }
     W.addCircle(p.x, p.z, .55, false, 3); BI.isleTree(p.x, p.z, h); n++;
   }
   /* Waldlager (sicher): Lagerfeuer, Zelt, Holzbänke, Stand der Händlerin, Heilquelle */
@@ -64,8 +64,8 @@ BI.buildWaldGround = function (c) {
   for (const Z of T.ZONES) {
     const p = dsk(Z.a, Z.b, Z.r, Z.ground); W.spots['wald_' + Z.id] = p;
     if (Z.id === 'titan') { for (let k = 0; k < 8; k++) { const g = k / 8 * TAU, x = p.x + Math.sin(g) * (Z.r - 3), z = p.z + Math.cos(g) * (Z.r - 3); st.cyl(x, 0, z, .8, 1, 3.6, 0x9a96a0, 8); st.box(x, 3.6, z, 2, .5, 2, 0xb0aab8, g); W.addCircle(x, z, 1, false, 4); } st.box(p.x, 0, p.z, 1.6, 2.2, .7, 0x6a6a7a); lamp.sph(p.x, 1.6, p.z + .36, .25, 0xff8a3a, 1); W.addCircle(p.x, p.z, 1.1, false, 2.2); }
-    else if (Z.id === 'schatten') { for (let k = 0; k < 10; k++) { const g = rn() * TAU, r = 6 + rn() * (Z.r - 8), x = p.x + Math.sin(g) * r, z = p.z + Math.cos(g) * r; st.cone(x, 0, z, .5, 1.6 + rn() * 1.6, 0x6a3ab8, 5); lamp.sph(x, .3, z, .18, 0xb48aff, 1); W.addCircle(x, z, .5, false, 2); } }
-    else if (Z.id === 'mond') { for (let k = 0; k < 9; k++) { const g = rn() * TAU, r = 5 + rn() * (Z.r - 7), x = p.x + Math.sin(g) * r, z = p.z + Math.cos(g) * r; st.cone(x, 0, z, .45, 1.4 + rn() * 1.4, [0x9fd8ff, 0xffffff, 0xb48aff][k % 3], 5); W.addCircle(x, z, .45, false, 2); } lamp.sph(p.x, 6, p.z, 1.2, 0xfff6d0, 1); }
+    else if (Z.id === 'schatten') { for (let k = 0; k < 10; k++) { const g = rn() * TAU, r = 6 + rn() * (Z.r - 8), x = p.x + Math.sin(g) * r, z = p.z + Math.cos(g) * r; BI.BERG.kristalle(st, x, 0, z, .42, 1.8 + rn() * 1.8, [0x6a3ab8, 0x8a5ad8, 0x5a2aa0], k, 3); lamp.sph(x, .3, z, .18, 0xb48aff, 1); W.addCircle(x, z, .5, false, 2); } }
+    else if (Z.id === 'mond') { for (let k = 0; k < 9; k++) { const g = rn() * TAU, r = 5 + rn() * (Z.r - 7), x = p.x + Math.sin(g) * r, z = p.z + Math.cos(g) * r; BI.BERG.kristalle(st, x, 0, z, .38, 1.6 + rn() * 1.6, [0x9fd8ff, 0xffffff, 0xb48aff], k, 3); W.addCircle(x, z, .45, false, 2); } lamp.sph(p.x, 6, p.z, 1.2, 0xfff6d0, 1); }
     else if (Z.id === 'tinte') { for (let k = 0; k < 9; k++) { const g = rn() * TAU, r = 3 + rn() * (Z.r - 5); st.disc(p.x + Math.sin(g) * r, p.z + Math.cos(g) * r, .8 + rn() * 1.4, ROADY + .01, 0x15121e, 16); } for (let k = 0; k < 5; k++) { const g = k / 5 * TAU + .3, x = p.x + Math.sin(g) * (Z.r - 4), z = p.z + Math.cos(g) * (Z.r - 4); st.box(x, 0, z, 1.6, 2.2, .1, 0xfafafa, g); st.box(x, 2.2, z, 1.7, .08, .14, 0x222222, g); W.addCircle(x, z, .8, false, 2.2); } }
     else if (Z.id === 'meer') { for (let k = 0; k < 10; k++) { const g = rn() * TAU, r = 4 + rn() * (Z.r - 6), x = p.x + Math.sin(g) * r, z = p.z + Math.cos(g) * r; if (k % 2) { st.cone(x, 0, z, .4, 1.3 + rn(), [0xff7a8a, 0xffa04a, 0xff5ab0][k % 3], 5); W.addCircle(x, z, .4, false, 1.5); } else st.sph(x, .12, z, .3, [0xffd6e0, 0xfff0d0][k % 2], 0, 1, .5, 1); } st.disc(p.x + 6, p.z + 5, 3.2, ROADY + .02, 0x6ac8ff, 24); }
   }

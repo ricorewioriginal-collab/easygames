@@ -1,6 +1,7 @@
 // KRONENSTURM – Online-Test über ein Test-Relais statt Firebase: Fernseher (?tv) + 2 Handys als Controller (Eingaben, Spiegel, Emojis),
 // danach Gastgeber spielt mit + Gast sieht die Show in 3D. Start: Server im Repo-Ordner, dann node challenge-show-src/tests/online.mjs [Basis-URL] [Screenshot-Ordner]
 import { createRequire } from 'module'; const { chromium } = createRequire('/')('playwright');
+import { newShow } from '../src/core.js';
 const base = (process.argv[2] || 'http://localhost:8766/') + 'challenge-show/', out = process.argv[3] || '';
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
 const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FEHLER ') + m); if (!c) process.exitCode = 1; };
@@ -27,9 +28,13 @@ const phones = [];
 for (const name of ['Mia', 'Tom']) { const c = await b.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block', hasTouch: true, isMobile: true }); await fakePeer(c); const p = await c.newPage(); p.on('pageerror', e => errs.push(name + ': ' + e.message)); await p.goto(base + '?join=' + code + '&lowfx'); await p.waitForSelector('#lbJoin:not([hidden])', { timeout: 45000 }); await p.fill('#jName', name); await p.click('#jGo'); await p.waitForFunction(() => /Verbunden/.test(document.getElementById('jMsg').textContent), null, { timeout: 20000 }); phones.push(p); }
 await tv.waitForTimeout(400); ok((await tv.locator('#lobbyList .seat').count()) === 2, '2 Handys in der Lobby (Fernseher spielt nicht mit)');
 if (out) await tv.screenshot({ path: out + '/cs-on-lobby.jpg', type: 'jpeg', quality: 80 });
-await tv.click('#lbN .sg[data-v="12"]'); await tv.click('#lbGo'); await tv.waitForSelector('#sGame.on');
+await tv.click('#lbN .sg[data-v="12"]');
+// Startwert suchen, bei dem der Ampel-Lauf die erste Runde ist (sonst wäre die Bewegungsprobe unten Zufall)
+let seed = 1; const who = [1, 2].map(i => ({ name: 'P' + i, look: {} })); while (newShow(who, { n: 12, seed }).order[0] !== 'ampel') seed++;
+await tv.evaluate(s => { const r = Math.random; Math.random = () => (s + .5) / 1e9; try { document.getElementById('lbGo').click(); } finally { Math.random = r; } }, seed); await tv.waitForSelector('#sGame.on');
 ok(await tv.evaluate(() => CSApp.G.meId === null && CSApp.G.S.cons.filter(c => c.human).length === 2 && CSApp.G.S.cons.length === 12), 'Show: 2 Handys + 10 Computer, Fernseher ohne eigenen Kandidaten');
 await phones[0].waitForSelector('#sGame.on', { timeout: 20000 }); ok(await phones[0].evaluate(() => document.body.classList.contains('padOnly') && CSApp.G.meId === 0), 'Handy = Controller (Fernseher-Modus)');
+ok(await tv.evaluate(() => CSApp.G.S.order[0]) === 'ampel', 'Erste Runde ist der Ampel-Lauf');
 await tv.evaluate(() => { CSApp.G.pt = 0; CSApp.sim(3.3); const R = CSApp.G.S.R; R.light = 'green'; R.lt = 5; });
 await phones[0].waitForFunction(() => CSApp.G.phase === 'play', null, { timeout: 20000 }); ok(true, 'Handy folgt in die Runde');
 const z0 = await tv.evaluate(() => CSApp.G.S.cons[0].z); await phones[0].keyboard.down('KeyW'); for (let i = 0; i < 6; i++) { await phones[0].evaluate(() => CSApp.sim(.1)); await tv.waitForTimeout(150); await tv.evaluate(() => CSApp.sim(.25)); } await phones[0].keyboard.up('KeyW'); await phones[0].evaluate(() => CSApp.sim(.1));
@@ -47,7 +52,8 @@ await phones[0].waitForSelector('#sResult.on', { timeout: 20000 }).then(() => ok
 if (out) await phones[0].screenshot({ path: out + '/cs-on-handy-ende.jpg', type: 'jpeg', quality: 80 });
 await tv.click('#rsLobby'); await phones[0].waitForSelector('#sLobby.on', { timeout: 15000 }); ok(true, 'Zurück zur Lobby auf allen Geräten');
 // Gastgeber spielt mit, Gast sieht die Show selbst in 3D
-await tv.click('#lbPlay .sg[data-v="1"]'); await tv.click('#lbGo'); await phones[0].waitForSelector('#sGame.on', { timeout: 20000 });
+await tv.click('#lbPlay .sg[data-v="1"]'); await tv.click('#lbGo'); const t3 = Date.now(); await phones[0].waitForSelector('#sGame.on', { timeout: 60000 }); // 3D-Aufbau dauert mit Software-Grafik
+console.log('     3D am Handy bereit nach', Math.round((Date.now() - t3) / 1000) + ' s');
 ok(await phones[0].evaluate(() => !document.body.classList.contains('padOnly') && CSApp.G.meId === 1), 'Gast sieht die Show (kein Fernseher-Modus)');
 await tv.evaluate(() => { CSApp.G.pt = 0; CSApp.sim(3.3); CSApp.sim(2); }); await phones[0].waitForTimeout(1500);
 if (out) await phones[0].screenshot({ path: out + '/cs-on-gast-3d.jpg', type: 'jpeg', quality: 80 });

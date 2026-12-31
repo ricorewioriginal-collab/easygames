@@ -31,7 +31,7 @@ BI.buildAtlantisGround = function (c) {
     floor(x, z) { const lx = (x - A.x) / S, lz = (z - A.z) / S; if (lx < -40 || lx > 40 || lz < -40 || lz > 40) return 0; const d = Math.hypot(lx, lz); return d < 36 ? Math.min(6, 1 + Math.floor((36 - d) / 5)) * S : 0; } };
   /* Höhle: Boden, Felsen, riesige Leuchtkristalle am Rand */
   st.disc(X(0), Z(0), 340, -3.2, DEEP, 48);
-  for (let i = 0; i < 70; i++) { const a = rn() * TAU, d = 172 + rn() * 130, h = 6 + rn() * 26, [x, z] = P(d, a); glow.cone(x, -3.2, z, 1.5 + rn() * 2.6, h, GL[i % 4], 5); if (i % 3 === 0) glow.cone(x + 2.6, -3.2, z + 1.4, 1 + rn() * 1.4, h * .6, GL[(i + 1) % 4], 5); }
+  for (let i = 0; i < 70; i++) { const a = rn() * TAU, d = 172 + rn() * 130, h = 6 + rn() * 26, [x, z] = P(d, a); BI.BERG.kristall(glow, x, -3.2, z, (1.5 + rn() * 2.6) * .75, h, GL[i % 4], 0, 0, i); if (i % 3 === 0) BI.BERG.kristall(glow, x + 2.6, -3.2, z + 1.4, (1 + rn() * 1.4) * .75, h * .6, GL[(i + 1) % 4], .2, -.2, i); }
   for (let i = 0; i < 46; i++) { const a = rn() * TAU, d = 168 + rn() * 140, [x, z] = P(d, a); st.sph(x, -3.2, z, 4 + rn() * 7, 0x1b3b55, 1, 1, .7, 1, .2); }
   /* Stadtboden: Außenring (Gärten), Ring 1 (Marmor), Intarsien aus Orichalcum und Aqua */
   st.disc(X(0), Z(0), 172, -1.5, TEAL, 64);

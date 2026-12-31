@@ -72,7 +72,7 @@ BI.store = {
       const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), a = i * 2.39996; dir.set(Math.sin(a) * rr, y, Math.cos(a) * rr); up.set(rn() - .5, rn() - .1, rn() - .5); t.copy(up).addScaledVector(dir, -up.dot(dir)).normalize(); b.crossVectors(dir, t);
       const gs = Math.min(1.6, Math.max(1, Math.sqrt(120 / n))), L = (.34 + rn() * .16) * gs, W = (.13 + rn() * .06) * gs, lift = .06 + rn() * .20, R0 = .82 + rn() * .16, f = (.70 + .42 * (y * .5 + .5)) * (.80 + rn() * .42), pt = (u, v, h) => [dir.x * (R0 + h) + t.x * u + b.x * v, dir.y * (R0 + h) + t.y * u + b.y * v, dir.z * (R0 + h) + t.z * u + b.z * v];
       const A = pt(-L * .5, 0, 0), B = pt(0, W, lift * .7), C = pt(L * .62, 0, lift), D = pt(0, -W, lift * .7);
-      for (const [q3, f3] of [[A, f * .82], [B, f], [C, f * 1.12], [A, f * .82], [C, f * 1.12], [D, f]]) { p.push(...q3); k.push(f3); const nx = dir.x + (q3 === B ? b.x : q3 === D ? -b.x : 0) * .35, ny = dir.y + .15, nz = dir.z + (q3 === B ? b.z : q3 === D ? -b.z : 0) * .35, l = Math.hypot(nx, ny, nz); nn.push(nx / l, ny / l, nz / l); }
+      for (const [q3, f3] of [[A, f * .82], [C, f * 1.12], [B, f], [A, f * .82], [D, f], [C, f * 1.12]]) { p.push(...q3); k.push(f3); const nx = dir.x + (q3 === B ? b.x : q3 === D ? -b.x : 0) * .35, ny = dir.y + .15, nz = dir.z + (q3 === B ? b.z : q3 === D ? -b.z : 0) * .35, l = Math.hypot(nx, ny, nz); nn.push(nx / l, ny / l, nz / l); }
     }
     return { p: new Float32Array(p), n: new Float32Array(nn), k };
   }
@@ -159,7 +159,7 @@ BI.store = {
     sph(x, y, z, r, color, detail = 1, sx = 1, sy = 1, sz = 1, jit = 0) {
       this._tex(() => { const q = cls(color); return r > .35 && q.sat < .2 && q.hi < .8 ? TX.fels : q.green && q.sat > .3 && r > .9 ? (y > 1.2 ? TX.laub : TX.gras) : 0; });
       if (BI.NG.on && this.constructor === BI.Batch) {
-        if (r >= .5 && r < 3.4 && sy >= .55 && sx < 1.7 && isLeaf(color)) { const v = Math.abs(Math.round(x * 3 + z * 5)) % 3, big = r > 1.05; if (!this.plain) this.tx = 4 * TX.laub; this._push(base('leaf' + v + big, () => leafBall(v, (big ? 64 : 36) * (SOFTBOX ? 1 : .5) | 0)), x, y, z, 0, (x * 7 + z * 3) % 6.28, 0, r * sx * .95, r * sy * .95, r * sz * .95, color, jit); return; }
+        if (this.mt === TX.laub && r >= .2 || r >= .5 && (r < 3.4 && sy >= .55 && sx < 1.7 && isLeaf(color))) { /* mt = laub: immer Blätterkrone */ const v = Math.abs(Math.round(x * 3 + z * 5)) % 3, big = r > 2 && this.mt === TX.laub ? 2 : r > 1.05; if (!this.plain) this.tx = 4 * TX.laub; this._push(base('leaf' + v + big, () => leafBall(v, (big === 2 ? 120 : big ? 64 : 36) * (SOFTBOX ? 1 : .5) | 0)), x, y, z, 0, (x * 7 + z * 3) % 6.28, 0, r * sx * .95, r * sy * .95, r * sz * .95, color, jit); return; }
         if (r >= 1.6) detail = Math.max(detail, 3); else if (r >= .4) detail = Math.max(detail, 2);
       }
       this._push(base('sphere' + detail, () => nonIdx(new THREE.SphereGeometry(1, Math.max(8, 8 + detail * 4), Math.max(6, 6 + detail * 2)), true)), x, y, z, 0, 0, 0, r * sx, r * sy, r * sz, color, jit);

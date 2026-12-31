@@ -164,7 +164,7 @@ void main() {
 	#if defined( USE_COLOR ) && ${PH ? 0 : 1}
 	{
 		vec3 p = vBiL; float up = LN.y, dist = length( vViewPosition ), nearK = 1.0 - smoothstep( 25.0, 90.0, dist );
-		float flatK = 1.0 - smoothstep( 0.01, 0.05, length( fwidth( vBiN ) ) ), floorK = smoothstep( 0.86, 0.97, up ) * flatK, k = floor( vBiK + 0.5 );
+		float flatK = 1.0 - smoothstep( 0.004, 0.02, length( fwidth( vBiN ) ) / max( length( fwidth( vBiL ) ), 0.0001 ) ), floorK = smoothstep( 0.86, 0.97, up ) * flatK, k = floor( vBiK + 0.5 );
 		gloss *= 1.0 - 0.75 * green;
 		/* kleine Wasserflächen: See, Brunnen, Becken */
 		float wat = ( k > 0.5 ? 0.0 : 1.0 ) * floorK * smoothstep( 0.985, 0.998, up ) * smoothstep( 0.10, 0.30, alb.b - alb.r ) * smoothstep( 0.62, 0.78, alb.b ) * smoothstep( 0.60, 0.70, alb.g / max( alb.b, 0.01 ) );
@@ -185,7 +185,7 @@ void main() {
 			float isG = 1.0 - step( 1.5, k ), asp = step( 2.5, k ) * step( k, 3.5 ), rock = step( 9.5, k ) * step( k, 10.5 ), stone = max( rock, step( 14.5, k ) * step( k, 15.5 ) );
 			alb *= mix( vec3( 1.0 ), mix( vec3( 0.66, 0.80, 0.62 ), vec3( 1.10, 0.98, 0.74 ), clamp( a.r * 0.75 + t.a * 0.35, 0.0, 1.0 ) ), isG ); alb = mix( alb, vec3( dot( alb, vec3( 0.34, 0.42, 0.24 ) ) ) * vec3( 1.02, 1.0, 0.99 ), asp * 0.85 );
 			/* Moos auf Fels und Mauer, wo Licht hinkommt */
-			alb = mix( alb, vec3( 0.36, 0.50, 0.17 ) * dt * ( 0.6 + 0.4 * hi ), stone * smoothstep( 0.50, 0.72, a.g + max( up, 0.0 ) * 0.55 - 0.12 ) * 0.75 * ( 1.0 - biCave * 0.7 ) * step( vBiW.x, 2500.0 ) );
+			alb = mix( alb, vec3( 0.36, 0.50, 0.17 ) * dt * ( 0.6 + 0.4 * hi ), stone * smoothstep( 0.50, 0.72, a.g + max( up, 0.0 ) * 0.55 - 0.12 ) * ( 0.75 - 0.45 * rock * step( 0.3, up ) ) * ( 1.0 - biCave * 0.7 ) * step( vBiW.x, 2500.0 ) );
 			bump = ( tT * ( t.g - 0.5 ) + tB * ( t.b - 0.5 ) ) * 2.0 * sc.y * ( 1.0 - smoothstep( 40.0, 140.0, dist ) * 0.7 );
 			gloss *= 0.5 + 1.1 * t.a; ao *= 0.80 + 0.20 * t.a; green *= isG;
 		} else

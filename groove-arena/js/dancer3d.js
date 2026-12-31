@@ -91,6 +91,11 @@ export function buildDancers({ loader, mobile, U }) {
           const S = f.k, B = n => bone[f.side + n], ua = vec(J['sh' + S], J['el' + S]).normalize(), fa = vec(J['el' + S], J['wr' + S]).normalize();
           ax.set(0, 0, 1).applyQuaternion(yaw); spin(B('Shoulder'), q.setFromAxisAngle(ax, f.s * clamp((ua.y + 0.15) * 0.36, 0, 0.36)).clone());
           aim(B('Arm'), B('ForeArm'), ua); aim(B('ForeArm'), B('Hand'), fa);
+          // Hände vor der Brust: steckt die Hand im Oberkörper, dreht der Unterarm nach vorn
+          { const fw = new V3(0, 0, 1).applyQuaternion(yaw), sd = new V3(1, 0, 0).applyQuaternion(yaw), h = B('Hand').getWorldPosition(new V3()), e = B('ForeArm').getWorldPosition(new V3()), fl = h.distanceTo(e), m = bone.Spine1.getWorldPosition(new V3()), sh = B('Arm').getWorldPosition(new V3());
+            h.addScaledVector(fa, 0.09); const r = h.clone().sub(m), in1 = clamp((0.3 - Math.abs(r.dot(sd))) / 0.1, 0, 1) * clamp((sh.y + 0.06 - h.y) / 0.08, 0, 1) * clamp((h.y - m.y + 0.28) / 0.08, 0, 1), need = (0.25 * (L.bulk || 1) - r.dot(fw)) * in1;
+            if (need > 0) { const lo = clamp((m.y + 0.12 - h.y) / 0.08, 0, 1), out = Math.max(0, (fem ? 0.17 : 0.2) * (L.bulk || 1) - r.dot(sd) * f.s);   // tief: Hand an die Hüfte statt vor den Bauch
+              fa.addScaledVector(fw, need * (1 - lo * 0.75) / (fl + 0.09) * 1.15).addScaledVector(sd, f.s * lo * out / (fl + 0.09) * 1.15).normalize(); aim(B('ForeArm'), B('Hand'), fa); } }
           // Handfläche: hängend zum Körper, waagerecht nach unten, oben zum Publikum
           const upK = clamp((fa.y + 0.1) / 0.8, 0, 1), dn = clamp(-fa.y, 0, 1), want = new V3(-f.s * dn, -(1 - upK) * (1 - dn), upK + 0.15).applyQuaternion(yaw); want.addScaledVector(fa, -want.dot(fa)).normalize();
           const cur = f.palm.clone().applyQuaternion(B('Hand').getWorldQuaternion(q2)); cur.addScaledVector(fa, -cur.dot(fa)).normalize(); let an = Math.atan2(c.copy(cur).cross(want).dot(fa), cur.dot(want)); an = clamp(an, -1.7, 1.7); spin(B('ForeArm'), q.setFromAxisAngle(fa, an * 0.45).clone()); spin(B('Hand'), q.setFromAxisAngle(fa, an * 0.5).clone());

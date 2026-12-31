@@ -655,6 +655,7 @@ BI.buildWorld = function (scene) {
     const e = { m: _im.clone(), c, kind, mesh: null, i: IL[kind].length }; IL[kind].push(e); T.parts.push(e);
   }
   function tree(x, z, kind) {
+    if (kind !== 'palm' && (Math.hypot(x - 78.1, z - 78) < 12 || Math.hypot(x - 89.8, z - 77) < 5 || (x > 88 && x < 103 && Math.abs(z - 76.3) < 3.5))) for (let w = 3.4; w < 9; w += .5) { const X = 78.1 + Math.sin(w) * 14.5, Z = 78 + Math.cos(w) * 14.5; if (Math.hypot(X - 89.8, Z - 77) > 6 && W.free(X, Z, 2)) { x = X; z = Z; break; } } /* Platz für Wasserfall-Hügel, Teich und Bach (js/bachtal.js) freihalten: Baum rückt an den Rand */
     const s = rr(.85, 1.3);
     if (kind === 'palm') {
       const lean = rr(-.25, .25), tl = 6 * s;

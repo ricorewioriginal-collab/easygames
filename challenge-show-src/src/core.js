@@ -22,7 +22,8 @@ export const LEN = { kurz: 4, normal: 6, gross: 9, marathon: 12 };
 // Reihenfolge: zufällige Spiele, Seilziehen nicht zuletzt vor dem Finale, Läufe gern am Anfang (viel Platz für alle)
 export function makeOrder(len, r, fin) {
   const n = LEN[len] || 6, a = REGULAR.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (r() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; }
-  const f = FINALS.includes(fin) ? fin : ['finale', 'gipfel', 'finale', 'hex'][(r() * 4) | 0], pool = a.filter(x => x !== f), o = pool.slice(0, n - 1), big = ['ampel', 'parcours', 'kanonen'];
+  let f = FINALS.includes(fin) ? fin : ['finale', 'gipfel', 'finale', 'hex'][(r() * 4) | 0]; if (f === 'hex' && n > REGULAR.length) f = 'gipfel'; // Marathon braucht Kristallfall als normale Runde
+  const pool = a.filter(x => x !== f), o = pool.slice(0, n - 1), big = ['ampel', 'parcours', 'kanonen'];
   const k = o.findIndex(x => big.includes(x)); if (k > 0) [o[0], o[k]] = [o[k], o[0]];
   return o.concat(f);
 }
@@ -67,6 +68,14 @@ function finish(S) { const a = alive(S); S.done = true; S.winner = a[0] || null;
 /* ---------- Bewegung (gemeinsam für alle Lauf-Runden) ---------- */
 export const SPEED = 6, JUMP = 9.2, GRAV = 26, RAD = .45;
 // Zähler (Mensch) oder Wahrheitswert (Computer) → „neu gedrückt?“
+// Eingaben aus dem Netz prüfen: nur endliche Zahlen in sinnvollen Grenzen kommen in die Simulation
+export function cleanInput(i) {
+  const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) ? clamp(v, a, b) : undefined, o = {}; if (!i || typeof i !== 'object') return o;
+  for (const [k, a, b] of [['mx', -1, 1], ['mz', -1, 1], ['j', 0, 1e9], ['d', 0, 1e9], ['taps', 0, 1e9], ['good', 0, 1e9]]) { const v = num(i[k], a, b); if (v !== undefined) o[k] = v; }
+  if (i.pick === 'L' || i.pick === 'R') o.pick = i.pick;
+  if (i.kp && typeof i.kp === 'object') o.kp = { prog: num(i.kp.prog, 0, 1e4) || 0, crack: num(i.kp.crack, 0, 1e4) || 0 };
+  return o;
+}
 function pressed(c, inp, key, mem) { const v = inp[key]; if (typeof v === 'number') { if (c[mem] === null || c[mem] === undefined || v < c[mem]) { c[mem] = v; return false; } if (v > c[mem]) { c[mem] = v; return true; } return false; } return !!v; }
 /* o: sp Tempo, acc Beschleunigung, jump/dive erlaubt, floor(x,z,y,c) → Höhe des Bodens oder null */
 function ctl(S, c, inp, dt, o) {

@@ -45,33 +45,30 @@ BI.createBachtal = function (G) {
   for (const q of at.pts) W.noGrass.push({ x: q.x, z: q.z, r: 2.4 });
   /* ---------- Hügel bauen ---------- */
   const b = new BI.Batch(), ROCK = [0xb8a48c, 0xa8957e, 0xc7b59c], GR = 0x7cc35e, GR2 = 0x8fd06c, STONE = 0xcfc4b0;
-  function tier(cx, cz, R, y0, h, k) {
-    const N = 28; for (let i = 0; i < N; i++) { const a = i / N * TAU, r = R * wob(a, k), x = cx + Math.sin(a) * r * .93, z = cz + Math.cos(a) * r * .93; b.sph(x, y0 + h * .5, z, h * .62, ROCK[i % 3], 1, 1.25, 1, 1.25); }
-    b.cyl(cx, y0, cz, R * .96, R, h - .08, ROCK[1], 30); b.cyl(cx, y0 + h - .1, cz, R * .99, R * .97, .14, GR, 30); b.sph(cx, y0 + h - .1, cz, R * .9, GR2, 2, 1, .06, 1);
-    for (let i = 0; i < 10; i++) { const a = i * 2.4 + k, r = R * (.97 + (i % 3) * .02), x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; b.sph(x, y0 + h - .05, z, .42 + (i % 3) * .1, i % 2 ? GR : GR2, 1, 1.2, .55, 1.2); } /* Grasbüschel an der Kante */
-  }
-  tier(at.x, at.z, R1, 0, H1, 1); tier(c2.x, c2.z, R2, H1, H2 - H1, 4);
+  const FELS = { fels: 0xa8957e, fels2: 0xcab79c, wiese: GR, wiese2: GR2 };
+  BI.BERG.klippe(b, at.x, at.z, w => R1 * wob(w, 1), 0, H1, Object.assign({ k: 1, frei: w => Math.abs(Math.sin(w - at.f)) < .3 }, FELS));
+  BI.BERG.klippe(b, c2.x, c2.z, w => R2 * wob(w, 4), H1, H2 - H1, Object.assign({ k: 4, frei: w => Math.abs(Math.sin(w - at.f)) < .4 || Math.abs(Math.cos(w - at.f)) < .5 }, FELS));
   for (const s of SA) { const p = L2W(s.u, s.w); b.box(p.x, 0, p.z, SW, s.y, s.len + .02, STONE, at.f); b.box(p.x, s.y - .04, p.z, SW + .1, .06, s.len + .06, 0xe2d8c4, at.f); }
   for (const s of SB) { const p = L2W(s.u, s.w); b.box(p.x, H1 - .1, p.z, s.len + .02, s.y - H1 + .1, SW, STONE, at.f); b.box(p.x, s.y - .04, p.z, s.len + .06, .06, SW + .1, 0xe2d8c4, at.f); }
   /* Quelle oben + Blumen + Bank-Stein */
   const spring = L2W(0, OFF2 + R2 * .45);
   b.cyl(spring.x, H2, spring.z, 1.35, 1.4, .1, 0xa8957e, 16);
   for (let i = 0; i < 14; i++) { const a = i * 2.1, r = 1 + (i % 4) * .8, p = { x: c2.x + Math.sin(a) * r, z: c2.z + Math.cos(a) * r }; if (Math.hypot(p.x - spring.x, p.z - spring.z) < 1.8) continue; b.cyl(p.x, H2, p.z, .02, .02, .3, 0x4c9c4a, 4); b.sph(p.x, H2 + .32, p.z, .1, [0xff6b9a, 0xffd23f, 0xffffff, 0xb36bff][i % 4], 1, 1, .6, 1); }
-  { const p = L2W(-2.2, -.5); b.sph(p.x, H1 + .2, p.z, .5, STONE, 1, 1.3, .6, .8); b.sph(L2W(2.6, -2).x, H1 + .3, L2W(2.6, -2).z, .7, ROCK[2], 1, 1, .8, 1); }
+  { const p = L2W(-2.2, -.5); BI.BERG.fels(b, p.x, H1 + .15, p.z, .55, STONE, 1); BI.BERG.fels(b, L2W(2.6, -2).x, H1 + .25, L2W(2.6, -2).z, .75, ROCK[2], 2); }
   /* Teich am Fuß des Wasserfalls und Bachufer */
-  b.cyl(at.pond.x, 0, at.pond.z, 3.6, 3.8, .03, 0xe3cf9a, 22);
-  for (let i = 0; i < 9; i++) { const a = at.f + Math.PI + (i - 4) * .38, p = { x: at.pond.x + Math.sin(a) * 3.5, z: at.pond.z + Math.cos(a) * 3.5 }; b.sph(p.x, .05, p.z, .35 + (i % 3) * .08, ROCK[i % 3], 1, 1.2, .5, 1); }
+  b.cyl(at.pond.x, 0, at.pond.z, 3.6, 3.8, .03, 0xe3cf9a, 52);
+  for (let i = 0; i < 9; i++) { const a = at.f + Math.PI + (i - 4) * .38, p = { x: at.pond.x + Math.sin(a) * 3.5, z: at.pond.z + Math.cos(a) * 3.5 }; BI.BERG.fels(b, p.x, .08, p.z, .36 + (i % 3) * .1, ROCK[i % 3], i); }
   scene.add(b.mesh(BI.mat()));
   /* Wasser: Teich, Bach (Band), Quelle */
   const wm = new THREE.MeshLambertMaterial({ color: 0x58bfc9 }), wm2 = new THREE.MeshLambertMaterial({ color: 0x8ddad0 });
-  { const d = new THREE.Mesh(new THREE.CircleGeometry(3.05, 28), wm); d.rotation.x = -Math.PI / 2; d.position.set(at.pond.x, .06, at.pond.z); scene.add(d); }
-  { const d = new THREE.Mesh(new THREE.CircleGeometry(1.15, 18), wm); d.rotation.x = -Math.PI / 2; d.position.set(spring.x, H2 + .12, spring.z); scene.add(d); }
+  { const d = new THREE.Mesh(new THREE.CircleGeometry(3.05, 56), wm); d.rotation.x = -Math.PI / 2; d.position.set(at.pond.x, .06, at.pond.z); scene.add(d); }
+  { const d = new THREE.Mesh(new THREE.CircleGeometry(1.15, 32), wm); d.rotation.x = -Math.PI / 2; d.position.set(spring.x, H2 + .12, spring.z); scene.add(d); }
   function ribbon(pts, w, y, mat) {
-    const pos = [], idx = []; for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(pts.length - 1, i + 1)], dx = c.x - a.x, dz = c.z - a.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, ww = w * (1 + Math.sin(i * 1.7) * .12); pos.push(pts[i].x + nx * ww, y, pts[i].z + nz * ww, pts[i].x - nx * ww, y, pts[i].z - nz * ww); if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } }
+    const pos = [], idx = []; for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(pts.length - 1, i + 1)], dx = c.x - a.x, dz = c.z - a.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, ww = w * (1 + Math.sin(i * .45) * .1); pos.push(pts[i].x + nx * ww, y, pts[i].z + nz * ww, pts[i].x - nx * ww, y, pts[i].z - nz * ww); if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); scene.add(m); return m;
   }
   const bankM = new THREE.MeshLambertMaterial({ color: 0xe3cf9a }); bankM.side = THREE.DoubleSide; wm.side = THREE.DoubleSide; wm2.side = THREE.DoubleSide;
-  ribbon(at.pts, 2.3, .035, bankM); ribbon(at.pts, 1.5, .05, wm2); ribbon(at.pts, 1.15, .055, wm);
+  { const f = new THREE.CatmullRomCurve3(at.pts.map(q => new THREE.Vector3(q.x, 0, q.z))).getPoints(at.pts.length * 7); ribbon(f, 2.3, .035, bankM); ribbon(f, 1.5, .05, wm2); ribbon(f, 1.15, .055, wm); }
   /* Wasserfall: zwei Bahnen mit wandernden Streifen (Stufe 2 → Stufe 1 → Teich) */
   const wfTex = (() => { const c = document.createElement('canvas'); c.width = 32; c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#7fd3f2'; g.fillRect(0, 0, 32, 64); for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(255,255,255,' + (.35 + Math.random() * .45) + ')'; g.fillRect(Math.random() * 30, Math.random() * 64, 2 + Math.random() * 3, 8 + Math.random() * 18); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
   const wfM = new THREE.MeshBasicMaterial({ map: wfTex, transparent: true, opacity: .92, side: THREE.DoubleSide, depthWrite: false });

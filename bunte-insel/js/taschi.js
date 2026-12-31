@@ -70,7 +70,7 @@ BI.buildTaschiGround = function (c) {
   for (const Z of T.zones) { const p = P(Z.a, Z.b); st.disc(p.x, p.z, Z.r, ROADY + .015, Z.id === 'fels' ? 0x6fae5a : Z.id === 'huegel' ? 0x8aa84a : 0x4fb04a, 32);
     for (let i = 0; i < 70; i++) { const a = rn() * TAU, dd = Math.sqrt(rn()) * (Z.r - .6), x = p.x + Math.sin(a) * dd, z = p.z + Math.cos(a) * dd, h = .8 + rn() * .6; st.cone(x, 0, z, .2, h, [0x2f9a3f, 0x3fb04a, 0x58c050][i % 3], 4); st.cone(x + .15, 0, z + .1, .16, h * .8, 0x2f9a3f, 4); }
     if (Z.id === 'teich') { st.disc(p.x, p.z, 4, ROADY + .02, 0x5bb8f0, 24); st.ring(p.x, p.z, 4, 4.7, ROADY + .03, 0xc8e8ff, 24); W.addCircle(p.x, p.z, 3.6, false, .4); }
-    if (Z.id === 'fels') for (let i = 0; i < 4; i++) { const a = i * 1.6, x = p.x + Math.sin(a) * 6, z = p.z + Math.cos(a) * 6; st.sph(x, .7, z, 1.3 + rn() * .5, 0x9a9aa6, 1, 1, .8, 1); W.addCircle(x, z, 1.4, false, 2); }
+    if (Z.id === 'fels') for (let i = 0; i < 4; i++) { const a = i * 1.6, x = p.x + Math.sin(a) * 6, z = p.z + Math.cos(a) * 6; BI.BERG.fels(st, x, .55, z, 1.3 + rn() * .5, i % 2 ? 0x9a9aa6 : 0xb0aeb8, i); W.addCircle(x, z, 1.4, false, 2); }
     if (Z.id === 'huegel') for (let i = 0; i < 5; i++) { const a = i * 1.3, x = p.x + Math.sin(a) * 5.5, z = p.z + Math.cos(a) * 5.5; st.cone(x, 0, z, 1.0, 1.6, 0xb8583a, 6); lamp.sph(x, 1.7, z, .22, 0xff9a3a, 1); }
     if (Z.id === 'wiese') for (let i = 0; i < 12; i++) { const a = rn() * TAU, dd = rn() * (Z.r - 2), x = p.x + Math.sin(a) * dd, z = p.z + Math.cos(a) * dd; st.cyl(x, 0, z, .03, .03, .5, 0x2f9a3f, 4); st.sph(x, .55, z, .17, [0xff7ac0, 0xffd23f, 0xffffff, 0xa66bff][i % 4], 0); } }
   /* Lager von Team Funke: Zelt mit F-Flagge, Kisten, Lagerfeuer; hier startet der Heißluftballon */

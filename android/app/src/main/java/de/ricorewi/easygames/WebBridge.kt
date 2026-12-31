@@ -19,6 +19,9 @@ class WebBridge(
         /** "granted" | "denied" | "default" für die Notification-API der Spiele. */
         fun notificationState(): String
         fun requestNotifications()
+        /** "granted" | "denied": Android-Berechtigung fürs Mikrofon. */
+        fun micState(): String
+        fun openAppSettings()
         fun showNotification(title: String, body: String, tag: String)
     }
 
@@ -47,6 +50,13 @@ class WebBridge(
 
     @JavascriptInterface
     fun notifyRequest() = host.requestNotifications()
+
+    @JavascriptInterface
+    fun micState(): String = try { host.micState() } catch (e: Exception) { "denied" }
+
+    /** Android-Einstellungen dieser App: nach mehrfachem Ablehnen fragt Android nicht mehr, dann hilft nur dieser Weg. */
+    @JavascriptInterface
+    fun openAppSettings() = host.openAppSettings()
 
     /** Länge und Takt begrenzt, damit fremde Frames nicht fluten. */
     @JavascriptInterface
