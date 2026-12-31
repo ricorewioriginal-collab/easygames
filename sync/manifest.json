@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "ae8fedc8b81a",
- "generated": "2026-12-31T12:27:59Z",
- "commit": "2a986a8a6e88dd821be4bf0ee747781b570b2234",
- "pinned": true,
+ "version": "5362c9583b41",
+ "generated": "2026-12-31T12:28:01+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -14984,8 +14984,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/echtzeit.js",
-   "s": 28002,
-   "h": "e0e79c57c227e7283e16991ee783f7547420e3fbf6e69252f30a5de1dc4de01e"
+   "s": 30957,
+   "h": "420e81460f8ff1ebbf658698558f5c07c06bac5945984f741ee694df1acb0155"
   },
   {
    "p": "anmacha-quest-rpg/js/erfolge.js",
@@ -15144,8 +15144,8 @@
   },
   {
    "p": "anmacha-quest-rpg/style.css",
-   "s": 47894,
-   "h": "bf1ee2762d699e7b1fa7cba3dc75e9ef3ae1fce5467bc2fc0ffa8c566859b144"
+   "s": 49334,
+   "h": "6c7715ebf34da6ba07d1b28600cc7e9f2fd5d131021e15652f304f0dcf228d38"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
@@ -23824,8 +23824,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 53203,
-   "h": "46c97fb63056a7c2ca872a8704b9bcf1825438c8478c2e22bd528676d4c5bb57"
+   "s": 53301,
+   "h": "e5a8f699dbe0f0fc8848e27cb5577dd78382f9888bff8e1d5e8077bb8c01d8e8"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -42940,7 +42940,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244225,
-   "h": "ad4a411ab52f2317fb95aaa91005118842aead2f3e98d64edf7bed77de169b00"
+   "h": "673ad831fcddd75b802ebd2fc3fff663f0c79c90c5f14398ed889b743b024316"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

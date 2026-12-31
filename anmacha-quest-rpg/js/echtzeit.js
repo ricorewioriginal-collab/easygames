@@ -1,11 +1,11 @@
-/* Aetherion – Echtzeitkampf: frei laufen, Kombos schlagen, ausweichen, Ziel fixieren, Taktikpause für Künste.
+/* Aetherion – Echtzeitkampf: frei laufen, Kombos schlagen, ausweichen, Ziel fixieren, Schnellmenü für Künste.
    Gleiche Arena, gleiche Regeln (logic.js) und gleiche Effekte wie der Rundenkampf in battleview.js. */
 import * as T from 'three';
 import { BattleView } from './battleview.js';
 import { C } from './level.js';
-import { HEROES, ELEM } from './data.js';
+import { HEROES, ELEM, GEAR, IP, SPELLS, ITEMS, SLOTS } from './data.js';
 import { kunstVon, spiele, hieb } from './kunst.js';
-import { el } from './nav.js';
+import { el, ico, iicon } from './nav.js';
 import { clamp, uHide } from './kit.js';
 const V3 = T.Vector3, PI = Math.PI, W0 = 15, H0 = 11, CX = (W0 - 1) / 2 * C, CZ = (H0 - 1) / 2 * C, $ = (s, r = document) => r.querySelector(s), root = document.documentElement;
 const KOMBO = [0.36, 0.36, 0.46, 0.72], HILFE = 0.65, MAGISCH = ['feuer', 'eis', 'blitz', 'dunkel', 'licht', 'netz', 'sporen', 'verg', 'blend', 'schleim'];
@@ -19,7 +19,7 @@ export class Echtzeit extends BattleView {
     for (const u of B.units) { u.home0 = u.home.clone(); u.rt = { cd: (u.side ? 1.3 : 0.4) + Math.random() * (u.side ? 1.6 : 0.8), tk: this.zugzeit(u), st: 'frei', busy: 0, inv: 0, stun: 0, wache: 0, k: 0, kt: 0, roll: -9 }; if (this.o.first === 'hero' && u.side) u.rt.cd += 2; if (this.o.first === 'foe' && u.side) u.rt.cd *= 0.4; }
     this.aa?.classList.remove('an'); if (this.vorOrt) this.platz(); this.held = this.wahlHeld(); this.lock = this.naechster(this.held); this.ui.classList.add('echt');
     this.zme = el('i', 'zeiger'); this.fe.append(this.zme);
-    const k = this.knoepfe = el('div', 'rtk', '<button type="button" data-k="ok" class="hau"><b>Angriff</b></button><button type="button" data-k="back" class="roll"><b>Rolle</b></button><button type="button" data-k="menu" class="bef"><b>Befehle</b></button><button type="button" data-k="tool" class="zw"><b>Ziel</b></button>');
+    const k = this.knoepfe = el('div', 'rtk', '<button type="button" data-k="ok" class="hau"><b>Angriff</b></button><button type="button" data-k="back" class="roll"><b>Rolle</b></button><button type="button" data-k="menu" class="bef"><b>Künste</b></button><button type="button" data-k="tool" class="zw"><b>Ziel</b></button>');
     k.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 140); navigator.vibrate?.(8); this.G.audio.unlock?.(); this.key(b.dataset.k); }));
     $('#touch')?.append(k); this.dran = this.held; this.folgen(true); this.kamera(1, true);
   }
@@ -44,15 +44,15 @@ export class Echtzeit extends BattleView {
   /* ---------- Ablauf */
   async run() {
     const B = this.B, G = this.G; this.leisten(); if (this.boss) { const b = B.foes.find(f => f.e.boss); this.auf(b, 9); this.kamera(1, true); this.ansage(`<small>${b.e.titel || ''}</small>${b.n}`, 'gross', 2100); b.v.play('jubel'); this.snd('phase'); this.sk = 1; await this.warte(2); } else { this.ansage(this.o.first === 'hero' ? 'Erstschlag!' : this.o.first === 'foe' ? 'Hinterhalt!' : 'Echtzeitkampf!', this.o.first === 'foe' ? 'rot' : ''); await this.warte(0.5); }
-    if (!this.S.flags.tp_echt && !G.fast) { this.S.flags.tp_echt = 1; const d = G.input.dev, t = d === 'touch' ? 'Links wischen zum Laufen. *Angriff* für Kombos, *Rolle* zum Ausweichen, *Ziel* wechselt den Gegner, *Befehle* hält die Zeit an für Magie, IP-Künste und Gegenstände.' : d === 'pad' ? 'Linker Stick läuft. *A* schlägt Kombos, *B* rollt zur Seite, *X* oder die Schultertasten wechseln das Ziel, *Y* hält die Zeit an für Magie, IP-Künste und Gegenstände.' : 'WASD oder Pfeile laufen. *Leertaste* schlägt Kombos, *X* rollt zur Seite, *F* oder *Q/E* wechselt das Ziel, *M* hält die Zeit an für Magie, IP-Künste und Gegenstände.'; await G.ui.talk('', t + ' Rollst du genau im Moment des Treffers, wird die Zeit langsam.', { unten: 1 }); G.ui.talkZu(); }
+    if (!this.S.flags.tp_echt && !G.fast) { this.S.flags.tp_echt = 1; const d = G.input.dev, t = d === 'touch' ? 'Links wischen zum Laufen. *Angriff* für Kombos, *Rolle* zum Ausweichen, *Ziel* wechselt den Gegner, *Künste* öffnet Magie, IP-Künste und Gegenstände, die Zeit läuft dabei langsam weiter.' : d === 'pad' ? 'Linker Stick läuft. *A* schlägt Kombos, *B* rollt zur Seite, *X* oder die Schultertasten wechseln das Ziel, *Y* öffnet Magie, IP-Künste und Gegenstände, die Zeit läuft dabei langsam weiter.' : 'WASD oder Pfeile laufen. *Leertaste* schlägt Kombos, *X* rollt zur Seite, *F* oder *Q/E* wechselt das Ziel, *M* öffnet Magie, IP-Künste und Gegenstände, die Zeit läuft dabei langsam weiter.'; await G.ui.talk('', t + ' Rollst du genau im Moment des Treffers, wird die Zeit langsam.', { unten: 1 }); G.ui.talkZu(); }
     this.lauf = true; root.classList.add('echt-lauf');
     await new Promise(r => { this.fertig = r; });
-    this.lauf = false; root.classList.remove('echt-lauf'); this.warnWeg(); this.ring?.weg(); this.zme.style.display = 'none';
+    this.lauf = false; this.schnellZu(); root.classList.remove('echt-lauf'); this.warnWeg(); this.ring?.weg(); this.zme.style.display = 'none';
     if (!this.vorOrt && (B.over === 'sieg' || B.over === 'flucht')) { for (const h of B.alive(0)) { h.v.lauf(1); h.home = h.home0; h.v.yaw = Math.atan2(h.home.x - h.v.pos.x, h.home.z - h.v.pos.z); this.bewege(h, h.home.x, h.home.z, 0.55, { lin: 1 }).then(() => { h.v.lauf(0); h.v.yaw = PI / 2; }); } await this.warte(0.6); }
     this.dran = null; this.weit(); return B.over;
   }
   update(dt0, inp) {
-    if (this.lauf && !this.pause) { const d = Math.min(dt0, 0.05) * (this.zeitlupe > 0 ? 0.35 : 1); this.sim(d, inp || { x: 0, y: 0 }); }
+    if (this.lauf && !this.pause) { const d = Math.min(dt0, 0.05) * (this.zeitlupe > 0 ? 0.35 : 1) * (this.schnell ? 0.22 : 1); this.sim(d, this.schnell || !inp ? { x: 0, y: 0 } : inp); }
     super.update(dt0);
     if (this.lauf && !this.pause && this.held) { const p = this.held.v.pos; this.cam.updateMatrixWorld(); const h = this.v.set(p.x, p.y + 0.9, p.z).applyMatrix4(this.cam.matrixWorldInverse), z = -h.z; h.applyMatrix4(this.cam.projectionMatrix); uHide.value.set(h.x, h.y, z, 0.4); }
     if (this.lauf && (this.B.over || this.ende)) { this.lauf = false; this.fertig?.(); }
@@ -111,12 +111,29 @@ export class Echtzeit extends BattleView {
   // Ausweichen im letzten Moment: Zeitlupe und IP
   perfekt(u) { if (this.rz - u.rt.roll > 0.3) return; u.ip = Math.min(100, u.ip + 8); this.zeitlupe = 0.55; this.ansage('Perfekt ausgewichen!', 'klein', 900); this.snd('perfekt'); this.S.st.takt++; this.G.input.rumble(0.4, 80); this.fx.ring(u.v.pos.x, 0.9, u.v.pos.z, 1.6, '#a8e8ff'); }
   zielWechsel(dir = 1) { const F = this.B.alive(1); if (F.length < 2) return; const i = F.indexOf(this.lock); this.lock = F[(i + dir + F.length) % F.length]; this.snd('hover'); }
-  /* ---------- Taktikpause: Kommandomenü des Rundenkampfs */
-  async befehl() {
-    const u = this.held; if (!u || this.pause || u.rt.busy > 0 || u.mv || this.steht(u)) return; this.pause = true; root.classList.remove('echt-lauf'); this.halt(u); this.zme.style.display = 'none'; this.ansage('Taktikpause', 'klein', 800);
-    for (const q of this.B.units) q.home = q.v.pos.clone(); this.dran = u; let zu = false; const w = this.waehle(u), q = this.G.nav.st[this.G.nav.st.length - 1]; if (q) q.back = () => { zu = true; this.abbruch?.(); }; let A = await w;
-    if (zu) this.snd('click'); else if (!this.ende && !this.B.over) { if (A.a === 'attacke') { this.lock = A.to || this.lock; } else if (A.a === 'wache') { u.guard = true; u.rt.wache = 2.5; u.v.play('wache'); this.snd('block'); this.fx.ring(u.v.pos.x, 0.9, u.v.pos.z, 1.4, '#8ad8ff'); } else { if (A.a === 'auto') A = this.B.auto(u); const P = this.B.plan(u, A); await this.tu(P); } }
-    u.rt.busy = 0.25; u.rt.cd = 0; this.pause = false; if (this.lauf) root.classList.add('echt-lauf'); this.dran = this.held; this.folgen(true);
+  /* ---------- Schnellmenü: Künste, Magie, Gegenstände ohne Pause und ohne Zielabfrage, die Zeit läuft langsam weiter */
+  liste(u) {
+    const S = this.S, L = [], seen = new Set();
+    for (const g of SLOTS.map(k => GEAR[u.h.eq[k]]).filter(Boolean)) { if (seen.has(g.ip)) continue; seen.add(g.ip); const x = IP[g.ip]; L.push({ a: 'ip', id: g.ip, x, ok: x.k <= u.ip, k: x.k + ' %', c: ELEM[x.el || (x.heal ? 'licht' : 'neutral')]?.[1] }); }
+    for (const id of u.h.spells.filter(s => s !== 'ruf')) { const x = SPELLS[id]; L.push({ a: 'zauber', id, x, ok: x.mp <= u.mp, k: x.mp + ' MP', c: ELEM[x.el || (x.heal ? 'licht' : 'neutral')]?.[1] }); }
+    for (const id of Object.keys(S.items).filter(i => S.items[i] > 0 && ITEMS[i].t !== 'k' && !ITEMS[i].feld && !ITEMS[i].perm)) L.push({ a: 'item', id, x: ITEMS[id], ok: true, k: '×' + S.items[id], it: 1 });
+    if (!this.boss && !this.o.noflee) L.push({ a: 'flucht', x: { n: 'Flucht' }, ok: true, k: '', fl: 1 });
+    return L;
+  }
+  befehl() {
+    const u = this.held; if (!u || this.steht(u)) return; if (this.schnell) return this.schnellZu(); const L = this.liste(u); if (!L.length) { this.ansage('Keine Künste, Zauber oder Gegenstände', 'klein', 900); return; }
+    const e = this.schnell = el('div', 'rtm'); this.sw = Math.max(0, u.h.rtw ? L.findIndex(x => x.ok && x.id === u.h.rtw) : L.findIndex(x => x.ok));
+    L.forEach((q, i) => { const b = el('button', 'rtc' + (q.ok ? '' : ' aus'), `${q.it ? ico(iicon(q.id)) : q.fl ? ico('rauch') : `<i class="ep" style="--c:${q.c || '#fff'}"></i>`}<span>${q.x.n}</span><em>${q.k}</em>`); b.type = 'button'; b.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); this.sw = i; this.wahl(); }); e.append(b); });
+    const z = el('button', 'rtc zu', `${ico('x')}<span>Zurück</span>`); z.type = 'button'; z.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); this.schnellZu(); }); e.append(z);
+    this.sL = L; document.body.append(e); this.markier(); this.snd('click'); this.ansage('Zeit verlangsamt', 'klein', 700);
+  }
+  markier() { [...this.schnell.children].forEach((b, i) => b.classList.toggle('an', i === this.sw)); this.schnell.children[this.sw]?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); const q = this.sL[this.sw]; this.info(q ? q.x.d || (q.a === 'zauber' ? this.G.ui.zText(q.x) : '') : ''); }
+  schnellZu() { this.schnell?.remove(); this.schnell = null; this.info(''); }
+  wahl() {
+    const u = this.held, q = this.sL?.[this.sw]; if (!q || !u) return; if (!q.ok) { this.snd('falsch'); return; } if (u.rt.busy > 0.05 || u.mv) { this.snd('falsch'); return; } this.schnellZu(); const B = this.B, x = q.x;
+    if (q.a === 'flucht') { const P = B.plan(u, { a: 'flucht' }); this.snd('flucht'); this.ansage(P.pre[0]?.ok ? 'Ihr entkommt!' : 'Kein Entkommen!', P.pre[0]?.ok ? '' : 'rot'); return; }
+    const H = B.heroes.filter(h => h.id !== 'geist'); let to = null; if (x.t === 'e') to = this.lock && !this.lock.dead ? this.lock : this.naechster(u); else if (x.t === 'a') to = x.revive && !x.heal ? H.find(h => h.dead) : H.filter(h => !h.dead).sort((a, b) => a.hp / a.st.hp - b.hp / b.st.hp)[0];
+    if (x.t === 'a' && !to) { this.ansage('Niemand braucht das gerade', 'klein', 900); return; } u.h.rtw = q.id; const P = B.plan(u, { a: q.a, id: q.id, to }); this.halt(u); this.wirke(u, P, q.a === 'ip' ? 0.85 : q.a === 'zauber' ? 0.65 : 0.4); this.leisten();
   }
   /* ---------- Mitstreiter */
   helfer(u, d) {
@@ -187,9 +204,10 @@ export class Echtzeit extends BattleView {
   key(k) {
     if (this.pause || !this.lauf) return super.key(k); if (this.auto && (k === 'back' || k === 'menu')) { this.autoAus(); return true; }
     const u = this.held; if (!u || this.auto) return schutz.has(k);
+    if (this.schnell) { const n = this.sL.length; if (['left', 'up', 'tl'].includes(k)) { this.sw = (this.sw + n - 1) % n; this.snd('hover'); this.markier(); } else if (['right', 'down', 'tr'].includes(k)) { this.sw = (this.sw + 1) % n; this.snd('hover'); this.markier(); } else if (k === 'ok') this.wahl(); else if (k === 'back' || k === 'menu' || k === 'map') this.schnellZu(); return schutz.has(k); }
     if (k === 'ok') this.hau(u); else if (k === 'back') this.rolle(u); else if (k === 'tool' || k === 'tr') this.zielWechsel(1); else if (k === 'tl') this.zielWechsel(-1); else if (k === 'menu' || k === 'map') this.befehl();
     return schutz.has(k);
   }
-  dispose() { this.lauf = false; root.classList.remove('echt-lauf'); this.warnWeg(); this.knoepfe?.remove(); const h = this.held && !this.held.dead ? this.held.v.pos.clone() : null; super.dispose();
+  dispose() { this.lauf = false; this.schnellZu(); root.classList.remove('echt-lauf'); this.warnWeg(); this.knoepfe?.remove(); const h = this.held && !this.held.dead ? this.held.v.pos.clone() : null; super.dispose();
     if (this.vorOrt) { for (const o of this.versteckt || []) o.visible = true; const X = this.G.X; if (h && X?.p && this.frei(h.x, h.z) && this.B.over === 'sieg') X.stelleHin(h.x, h.z); } }
 }
