@@ -172,7 +172,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
   const TKW = () => ({ leicht: 1.7, normal: 1, streng: .7 })[takt()] || 1;
   function ring(a, d, def) {
     if (!B || B.auto || takt() === 'aus') return Promise.resolve(0);
-    try { if (!localStorage.getItem('zotik.tk1')) { localStorage.setItem('zotik.tk1', '1'); toast('🎯 Taste oder Tippen, wenn sich der Ring schließt – perfekt = mehr Schaden, bei der Abwehr weniger'); } } catch (e) {}
+    try { if (!localStorage.getItem('zotik.tk1')) { localStorage.setItem('zotik.tk1', '1'); { const h = document.createElement('div'); h.className = 'rb-hint on'; h.textContent = '🎯 Taste oder Tippen, wenn sich der Ring schließt'; H.appendChild(h); setTimeout(() => h.remove(), 3500); } } } catch (e) {}
     return new Promise(res => {
       const e = document.createElement('div'); e.className = 'rb-tk' + (def ? ' def' : ''); e.innerHTML = '<i class="t"></i><i class="o"></i><b></b>'; H.appendChild(e);
       const R = B.ring = { a, d, t: 0, e, done: 0, q: 0, off: 0 };
@@ -244,7 +244,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     shot({ x: c.x + B.sx * 5 - B.fx * 4, y: c.y + 2.4, z: c.z + B.sz * 5 - B.fz * 4 }, { x: c.x, y: c.y + 1.2, z: c.z }, 1.4);
     for (const f of B.foes) if (C.MFX) C.MFX().circle(f.base.x, gy(f.base.x, f.base.z), f.base.z, f.d.col || 0xff6a6a, 2.2 * f.sc, 1.2);
     B.party.forEach((m, i) => { m.party = 1; m.ico = faceOf(m); m.sp = m.id === 'zotik' ? 11 : 9.4 + (i % 3) * .7; });
-    B.foes.forEach(f => { f.ico = (f.name.replace('★ ', '')[0] || '?'); f.sp = Math.min(13, 6.5 + f.lv * .12 + (f.d.hov ? 1.5 : 0) + (f.boss ? 2 : 0)); });
+    B.foes.forEach(f => { f.ico = (/ ([ABC])$/.exec(f.name) || [])[1] || (f.name.replace('★ ', '')[0] || '?'); f.sp = Math.min(13, 6.5 + f.lv * .12 + (f.d.hov ? 1.5 : 0) + (f.boss ? 2 : 0)); });
     q('.rb-mf').innerHTML = q('.rb-mp').innerHTML = ''; showTI(null); B.foeFirst = ref && ref.pre === 'p' ? false : Math.random() < (ref && ref.pre === 'f' ? .3 : .15); if (ref && ref.pre === 'p') B.party.forEach(m => m.ip = Math.min(100, m.ip + 15)); for (const u of [...B.party, ...B.foes]) u.ct = ivl(u) * (.6 + Math.random() * .6) * (u.party ? (B.foeFirst ? 1.3 : .45) : (B.foeFirst ? .3 : 1.2)); atbUI(); setTimeout(() => B && toast(B.foeFirst ? '⚠️ Hinterhalt! Die Gegner sind zuerst dran' : ref && ref.pre === 'p' ? '⚡ Erstschlag! Die Gruppe ist zuerst dran' : '⚔️ Die Gruppe beginnt'), 900);
     setTimeout(() => B && loop(), 1700);
   }
