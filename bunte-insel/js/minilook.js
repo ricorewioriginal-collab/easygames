@@ -76,7 +76,7 @@ BI.createMiniLook = function (A) {
   L.effects = dt => {
     for (const r of rings) { r.t += dt; const k = r.t / .45; if (k < 1) { c.globalAlpha = (1 - k) * .8; c.lineWidth = 7 * (1 - k) + 1; c.strokeStyle = '#fff'; c.beginPath(); c.arc(r.x, r.y, 16 + k * Math.min(W, H) * .11, 0, TAU); c.stroke(); } } rings = rings.filter(r => r.t < .45);
     for (const q of conf) { q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.va * dt; c.save(); c.translate(q.x, q.y); c.rotate(q.a); c.scale(1, Math.cos(q.a * 1.7)); c.globalAlpha = .95; c.fillStyle = q.c; c.fillRect(-q.s / 2, -q.s / 3, q.s, q.s * .66); c.restore(); } conf = conf.filter(q => q.y < H + 20); c.globalAlpha = 1;
-    if (word) { word.t += dt; const k = word.t / 1.1; if (k >= 1) word = null; else { const z = k < .18 ? .5 + k / .18 * .65 : 1.15 - Math.min(.15, (k - .18) * .8); c.globalAlpha = k > .7 ? (1 - k) / .3 : 1; L.text(word.s, W / 2, H * .42, Math.min(72, W / 7) * z, '#ffe27a'); c.globalAlpha = 1; } }
+    if (word) { word.t += dt; const k = word.t / 1.1; if (k >= 1) word = null; else { const z = k < .18 ? .5 + k / .18 * .65 : 1.15 - Math.min(.15, (k - .18) * .8); c.globalAlpha = k > .7 ? (1 - k) / .3 : 1; L.text(word.s, W / 2, Math.max(130, H * .27), Math.min(60, W / 8) * z, '#ffe27a'); c.globalAlpha = 1; } }
   };
   /* ---------- Anzeige oben ---------- */
   let shown = 0, bump = 0, prev = 0;
