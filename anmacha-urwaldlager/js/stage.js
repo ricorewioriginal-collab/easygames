@@ -75,18 +75,14 @@
         this.spot = new T.SpotLight(R.lin(0xfff2d0), 1.3, 30, 0.5, 0.6); this.spot.position.set(0, 9, 7); this.spot.target.position.set(0, 1, -1.5); sc.add(this.spot, this.spot.target);
       } else {
         this.env = Env().jungle(sc, { tod, radius: 10, clear: [{ x: 0, z: 1.5, r: 8.5, k: 0.5 }], seed: 11 });
-        // Plattform aus Planken mit Geländer, Schild, Fackeln
-        const wood = R.mat(0x8a5a32), dark = R.mat(0x5a3a1e);
-        const deck = new T.Mesh(new T.BoxGeometry(7, 0.3, 4), wood); deck.position.set(0, 0.15, -1.5); deck.receiveShadow = deck.castShadow = true; sc.add(deck);
-        for (let i = -3; i <= 3; i++) { const p = new T.Mesh(new T.CylinderGeometry(0.09, 0.1, 1.2, 6), dark); p.position.set(i, 0.9, -3.4); sc.add(p); }
-        const rail = new T.Mesh(new T.BoxGeometry(7, 0.1, 0.1), dark); rail.position.set(0, 1.45, -3.4); sc.add(rail);
-        const board = this.board = R.sign(['URWALDLAGER', 'Die Promi-Show im Dschungel'], 3.2, 1.1, { bg: '#5a3a1e', w: 512, h: 176, font: '900 60px system-ui' });
-        board.position.set(0, 2.6, -3.5); sc.add(board);
-        for (const x of [-3.6, 3.6]) {
-          const pole = new T.Mesh(new T.CylinderGeometry(0.08, 0.1, 2, 6), dark); pole.position.set(x, 1.15, -1.2); sc.add(pole);
-          const f = R.fire(0.35); f.position.set(x, 2.1, -1.2); this.add(f);
-        }
-        const br = this.bridge = UL.ropeBridge(14, 1.6); br.position.set(6, 1.6, -10); br.rotation.y = 0.4; sc.add(br);
+        // Moderationsplattform: Planken, Geländer, Schild, Fackeln, dahinter Hängebrücke und Felsen
+        const L = UL.Lager, Q = UL.Requisiten, HO = Q.H(0x86623c), RI = R.mat(0x6e5238, { art: 'rinde' }); this.h = (x, z) => this.env.height(x, z);
+        for (let i = 0; i < 22; i++) Q.P(sc, new T.BoxGeometry(0.31, 0.09, 4.1), HO, -3.5 + (i + 0.5) * 7 / 22, 0.255, -1.5); Q.P(sc, new T.BoxGeometry(7, 0.2, 3.9), RI, 0, 0.1, -1.5);
+        for (let i = 0; i < 8; i++) Q.P(sc, new T.CylinderGeometry(0.06, 0.075, 1.3), RI, -3.5 + i, 0.9, -3.45); for (const y of [0.85, 1.45]) Q.P(sc, new T.CylinderGeometry(0.045, 0.05, 7.3), RI, 0, y, -3.45, 0, 0, Math.PI / 2 + 0.01);
+        const board = this.board = L.schild(['URWALDLAGER', 'Die Promi-Show'], 3.3, 1.05); board.position.set(0, 2.75, -3.5); sc.add(board); for (const x of [-1.8, 1.8]) Q.P(sc, new T.CylinderGeometry(0.09, 0.12, 3.6), RI, x, 1.75, -3.6);
+        for (const x of [-3.55, 3.55]) { const t = Q.fackel(1.9); t.position.set(x, 0.2, -0.9); sc.add(t); const f = R.fire(0.32); f.position.set(x, 2.12, -0.9); this.add(f); }
+        for (const x of [-2.6, 2.7]) { const l = L.laterne(tod === 'night' ? 0.8 : 0); l.position.set(x, 1.5, -3.4); sc.add(l); } const kb = Q.kiste(0.7); kb.position.set(-2.9, 0.3, -2.7); kb.rotation.y = 0.3; sc.add(kb); const fs = Q.fass(0.85); fs.position.set(2.9, 0.3, -2.8); sc.add(fs);
+        const br = this.bridge = UL.ropeBridge(14, 1.6); br.position.set(6, 2.2, -11); br.rotation.y = 0.4; sc.add(br);
       }
       this.hosts = UL.D.HOSTS.map((h, i) => { const f = UL.makeFig(h.look, i ? 1.82 : 1.72); f.root.position.set(i ? 0.75 : -0.75, theme === 'studio' ? 0 : 0.3, -1.6); f.root.rotation.y = i ? -0.18 : 0.18; sc.add(f.root); this.figs.push(f); return f; });
       if (withDoc) { const d = this.doc = UL.makeFig(UL.D.DOC.look, 1.7); d.root.position.set(2.2, theme === 'studio' ? 0 : 0.3, -1.2); d.root.rotation.y = -0.6; sc.add(d.root); this.figs.push(d); }
@@ -117,35 +113,4 @@
   };
   const Env = () => UL.Env;
 
-  // ---------- Hängebrücke (Seile + Planken) ----------
-  UL.ropeBridge = (len = 12, sag = 1.2, width = 1.3) => {
-    const g = new T.Group(), plank = R.mat(0x9a6a3a), rope = R.mat(0xd9c08a);
-    const n = Math.round(len / 0.45), pg = new T.BoxGeometry(width, 0.06, 0.32);
-    const pts = [];
-    for (let i = 0; i <= n; i++) {
-      const t = i / n, x = 0, z = (t - 0.5) * len, y = -Math.sin(t * Math.PI) * sag;
-      const p = new T.Mesh(pg, plank); p.position.set(x, y, z); p.rotation.x = Math.cos(t * Math.PI) * sag / len * 2.6; p.castShadow = true; p.receiveShadow = true; g.add(p);
-      pts.push(new T.Vector3(0, y, z));
-    }
-    for (const sx of [-1, 1]) for (const h of [0.05, 0.9]) {
-      const curve = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(sx * width / 2, p.y + h, p.z)));
-      g.add(new T.Mesh(new T.TubeGeometry(curve, n, 0.025, 4), rope));
-    }
-    for (const z of [-len / 2, len / 2]) for (const sx of [-1, 1]) { const post = new T.Mesh(new T.CylinderGeometry(0.1, 0.12, 2.2, 6), R.mat(0x6b4426)); post.position.set(sx * width / 2, 0.4, z); g.add(post); }
-    g.userData.y = (z) => { const t = UL.clamp(z / len + 0.5, 0, 1); return -Math.sin(t * Math.PI) * sag; };
-    return g;
-  };
-
-  // ---------- einfache Hütte mit Strohdach ----------
-  UL.hut = (w = 3, d = 3, h = 2.4, wall = 0x8a6a42, roof = 0xc9a45a, sign = null) => {
-    const g = new T.Group();
-    const wm = R.mat(wall), rm = R.mat(roof);
-    const back = new T.Mesh(new T.BoxGeometry(w, h, 0.15), wm); back.position.set(0, h / 2, -d / 2); g.add(back);
-    for (const s of [-1, 1]) { const side = new T.Mesh(new T.BoxGeometry(0.15, h, d), wm); side.position.set(s * w / 2, h / 2, 0); g.add(side); }
-    for (const s of [-1, 1]) { const fr = new T.Mesh(new T.BoxGeometry(w * 0.3, h, 0.15), wm); fr.position.set(s * w * 0.35, h / 2, d / 2); g.add(fr); }
-    const r = new T.Mesh(new T.ConeGeometry(Math.max(w, d) * 0.85, h * 0.7, 4), rm); r.position.y = h + h * 0.33; r.rotation.y = Math.PI / 4; g.add(r);
-    g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    if (sign) { const s = R.sign(sign, 1.4, 0.5, { bg: '#3a2412', w: 256, h: 92, font: '900 40px system-ui' }); s.position.set(0, h + 0.05, d / 2 + 0.1); g.add(s); }
-    return g;
-  };
 })();

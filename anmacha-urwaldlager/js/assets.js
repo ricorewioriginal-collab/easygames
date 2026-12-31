@@ -86,7 +86,7 @@
     if (s.clips[name] !== undefined) return s.clips[name];
     const c0 = (moves[s.fem ? 'f' : 'm'] || moves.m || {})[name]; if (!c0) return s.clips[name] = null;
     const c = c0.clone(), k = s.hueft / (c0.hueft || s.hueft);
-    for (const t of c.tracks) if (/Hips\.position$/.test(t.name)) { const v = t.values = t.values.slice(), n = v.length / 3, L = t.times[n - 1] - t.times[0] || 1; const dx = v[(n - 1) * 3] - v[0], dz = v[(n - 1) * 3 + 2] - v[2]; for (let i = 0; i < n; i++) { const q = (t.times[i] - t.times[0]) / L; v[i * 3] = (v[i * 3] - dx * q) * k; v[i * 3 + 1] *= k; v[i * 3 + 2] = (v[i * 3 + 2] - dz * q) * k; } }
+    c.tracks = c.tracks.filter(t => !/^(Phone|WeaponR)\./.test(t.name)); for (const t of c.tracks) if (/Hips\.position$/.test(t.name)) { const v = t.values = t.values.slice(), n = v.length / 3, L = t.times[n - 1] - t.times[0] || 1; const dx = v[(n - 1) * 3] - v[0], dz = v[(n - 1) * 3 + 2] - v[2]; for (let i = 0; i < n; i++) { const q = (t.times[i] - t.times[0]) / L; v[i * 3] = (v[i * 3] - dx * q) * k; v[i * 3 + 1] *= k; v[i * 3 + 2] = (v[i * 3 + 2] - dz * q) * k; } }
     return s.clips[name] = c;
   }
 

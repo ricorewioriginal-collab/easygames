@@ -9,9 +9,7 @@
 
   // Regenplane über den Betten (blaue Plane an vier Stangen)
   function tarpMesh(st) {
-    const g = new T.Group(), b = st.poi.beds; g.position.set(b.x, st.h(b.x, b.z), b.z);
-    const pl = new T.Mesh(new T.PlaneGeometry(4.2, 3.2), new T.MeshLambertMaterial({ color: R.lin(0x2a6ac8), side: T.DoubleSide })); pl.rotation.x = -Math.PI / 2 + 0.2; pl.position.y = 2.2; g.add(pl);
-    for (const x of [-2, 2]) for (const z of [-1.5, 1.5]) { const p = new T.Mesh(new T.CylinderGeometry(0.04, 0.05, 2.4 - z * 0.15, 6), R.mat(0x6a4a2a)); p.position.set(x, (2.4 - z * 0.15) / 2, z); g.add(p); }
+    const b = st.poi.beds, g = UL.Lager.plane(7.4, 4.6, 3.0, 2.5, 0x2f5f86); g.position.set(b.x, st.h(b.x, b.z), b.z);
     st.scene.add(g); return g;
   }
   // ---------- Kulisse ----------
@@ -27,67 +25,10 @@
         const sand = new T.Mesh(new T.CircleGeometry(13.2, 48), R.mat(0x9a7a4a)); sand.rotation.x = -Math.PI / 2; sand.position.y = 0.01; sand.receiveShadow = true; sc.add(sand);
         const ring = []; for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2; ring.push({ x: Math.cos(a) * 13.6, z: Math.sin(a) * 13.6, y: 0, ry: a }); }
         sc.add(A.instanced('palm2', ring.filter((_, i) => i % 2), 6, { shadow: true })); sc.add(A.instanced('bush_large', ring.filter((_, i) => !(i % 2)), 1.6));
-        sc.add(A.instanced('grass_green_group', Array.from({ length: 30 }, (_, i) => ({ x: Math.cos(i * 2.4) * (4 + (i % 7)), z: Math.sin(i * 2.4) * (4 + (i % 7)), y: 0.01, ry: i })), 0.5));
+        sc.add(A.instanced('grass_green_group', Array.from({ length: 60 }, (_, i) => ({ x: Math.cos(i * 2.4) * (4 + (i % 7)), z: Math.sin(i * 2.4) * (4 + (i % 7)), y: 0.01, ry: i })), 0.5));
       }
-      this.solid = [];   // Hindernisse {x, z, r}
-      const at = (o, x, z, ry = 0) => { o.position.set(x, this.h(x, z), z); o.rotation.y = ry; sc.add(o); return o; };
-      // Lagerfeuer mit Sitzstämmen
-      at(A.sized('campfire', 0.35, 'xz'), 0, 0).scale.multiplyScalar(4.2);
-      sc.add(R.logs(6, 0.5)); this.fire = this.add(R.fire(tod === 'day' ? 0.55 : 0.9)); this.solid.push({ x: 0, z: 0, r: 1.1, low: 1 });
-      this.seats = [];
-      for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + 0.3; this.seats.push({ x: Math.cos(a) * 2.5, z: Math.sin(a) * 2.5, a }); }
-      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + 0.3 + Math.PI / 10; const l = R.log(1.7, 0.17); at(l, Math.cos(a) * 2.6, Math.sin(a) * 2.6, -a + Math.PI / 2); }
-      const pot = new T.Mesh(new T.CylinderGeometry(0.28, 0.22, 0.32, 12), R.mat(0x2a2a2e)); pot.position.set(0.15, 0.55, 0); sc.add(pot); this.pot = pot;
-      // Schlafplatz unter der Plane
-      const P = this.poi = {};
-      P.beds = { x: -7.5, z: -3.5 };
-      for (let i = 0; i < 5; i++) at(A.has('kd_bed_floor') ? A.sized('kd_bed_floor', 0.35) : new T.Mesh(new T.BoxGeometry(0.9, 0.2, 1.9), R.mat(0x3a5a8a)), -9.6 + i * 1.1, -3.6, 0);
-      const tarp = new T.Mesh(new T.PlaneGeometry(6.4, 3.6), new T.MeshLambertMaterial({ color: R.lin(studio ? 0x2a8cff : 0x3a6a8a), side: T.DoubleSide })); tarp.position.set(-7.5, 2.4, -3.6); tarp.rotation.x = -Math.PI / 2 + 0.18; sc.add(tarp);
-      for (const x of [-10.6, -4.4]) for (const z of [-5.3, -1.9]) { const p = new T.Mesh(new T.CylinderGeometry(0.06, 0.07, 2.6, 6), R.mat(0x5a3a1e)); p.position.set(x, 1.2 + this.h(x, z), z); sc.add(p); }
-      this.solid.push({ x: -7.5, z: -3.8, r: 2.2 });
-      // Wasser: Lagune mit Wasserfall (Dschungel) bzw. Becken (Studio)
-      P.water = { x: 8, z: -4 };
-      if (studio) { const pool = new T.Mesh(new T.CylinderGeometry(2.6, 2.6, 0.5, 28), R.mat(0xc0c8d0)); pool.position.set(8, 0.25, -4); sc.add(pool); const w = R.water(5, 5, 0x2a8aa8, 0.9); w.geometry = new T.CircleGeometry(2.4, 28); w.position.set(8, 0.52, -4); this.add(w); }
-      else {
-        const w = R.water(6, 6, 0x2a9aa0, 0.88); w.geometry = new T.CircleGeometry(3.2, 32); w.position.set(8, 0.05, -4); this.add(w);
-        for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; at(A.sized(i % 2 ? 'rock_medium_1' : 'rock_small', 0.5 + (i % 3) * 0.25), 8 + Math.cos(a) * 3.4, -4 + Math.sin(a) * 3.4, a); }
-        at(A.sized('rock_tall', 3.6), 10.4, -6.4, 0.6);
-        const fall = R.water(1, 3.2, 0x9adfff, 0.7); fall.position.set(10.0, 1.7, -5.7); fall.rotation.set(0, -0.9, 0); this.add(fall);
-        sc.add(A.instanced('waterlily_pink_group', [{ x: 7.2, z: -3.2, y: 0.07 }, { x: 9, z: -4.8, y: 0.07 }], 0.2));
-      }
-      this.solid.push({ x: 8, z: -4, r: 2.9, low: 1 });
-      // Buschtelefon-Hütte
-      P.phone = { x: -6.2, z: 5.6 };
-      const hut = UL.hut(2.4, 2.2, 2.3, studio ? 0x2a2833 : 0x8a6a42, studio ? 0xff4fa0 : 0xc9a45a, [D.SHOW.phone.toUpperCase()]); at(hut, -6.8, 6.6, Math.atan2(6.8, -6.6));
-      const chair = A.sized('kf_armchair', 1.0); chair.position.set(0, 0, -0.3); hut.add(chair);
-      this.solid.push({ x: -6.8, z: 6.6, r: 1.4 });
-      // Holzstapel und Axt-Stumpf
-      P.wood = { x: 6.2, z: 5.2 };
-      for (let i = 0; i < 7; i++) { const l = R.log(1.3, 0.14); const row = Math.floor(i / 3), k = i % 3; const o = (k - 1 + (row % 2) * 0.5) * 0.29; at(l, 6.9 + Math.sin(0.6) * o, 5.9 + Math.cos(0.6) * o, 0.6).position.y += row * 0.25; }
-      at(A.sized('stump', 0.55), 5.6, 6.5);
-      this.solid.push({ x: 6.9, z: 5.9, r: 1.1 });
-      // Latrine
-      P.loo = { x: 10.2, z: 3.2 };
-      at(UL.hut(1.3, 1.3, 2.0, studio ? 0x3a3a48 : 0x7a5a3a, studio ? 0x7cff6a : 0xb8944a, ['KLO']), 11.0, 3.4, -Math.PI / 2 - 0.4);
-      this.solid.push({ x: 11, z: 3.4, r: 0.9 });
-      // Ausgang: Hängebrücke (Dschungel) bzw. Tor (Studio)
-      P.exit = { x: 0, z: -12 };
-      if (studio) { const g = new T.Group(); for (const x of [-1.4, 1.4]) { const p = new T.Mesh(new T.BoxGeometry(0.3, 3, 0.3), R.mat(0xc0c8d0)); p.position.set(x, 1.5, 0); g.add(p); } const s = R.sign(['AUSGANG'], 3, 0.6, { bg: '#141824', w: 400, h: 80, font: '900 52px system-ui' }); s.position.y = 3.1; g.add(s); at(g, 0, -12.5); }
-      else { const br = UL.ropeBridge(12, 1.2); br.position.set(0, 1.1, -19); sc.add(br); const s = R.sign([D.SHOW.bridge.toUpperCase()], 2.6, 0.6, { bg: '#5a3a1e', w: 400, h: 90, font: '900 50px system-ui' }); s.position.set(0, 2.4, -12.6); sc.add(s); }
-      // Sani-Zelt von Doc Rudi (weißes Zelt mit rotem Kreuz)
-      P.doc = { x: 3.2, z: 9.0 };
-      { const g = new T.Group(), white = new T.MeshLambertMaterial({ color: R.lin(0xf2f2ee), side: T.DoubleSide });
-        const roof = new T.Mesh(new T.ConeGeometry(1.7, 1.6, 4, 1, true), white); roof.position.y = 2.0; roof.rotation.y = Math.PI / 4; g.add(roof);
-        for (const [x, z] of [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]]) { const p = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 1.3, 6), R.mat(0xc0c0c8)); p.position.set(x, 0.65, z); g.add(p); }
-        const back = new T.Mesh(new T.PlaneGeometry(2.3, 1.3), white); back.position.set(0, 0.65, 1.15); g.add(back);
-        const cross = R.sign(['✚'], 0.6, 0.6, { bg: '#ffffff', fg: '#d8262b', w: 128, h: 128, font: '900 110px system-ui' }); cross.position.set(0, 2.05, -0.86); cross.rotation.x = -0.45; cross.rotation.y = Math.PI; g.add(cross);
-        if (A.has('kd_bed_floor')) { const b = A.sized('kd_bed_floor', 0.35); b.position.set(0.4, 0, 0.3); g.add(b); }
-        at(g, 3.6, 10.0, Math.PI); this.solid.push({ x: 3.6, z: 10.3, r: 1.0 }); }
-      // Kisten, Fässer, Deko
-      at(A.sized('kd_barrel_large', 0.9), 3.4, -3.2); at(A.sized('kd_crates_stacked', 1.0), 4.3, -2.6, 0.4); at(A.sized('kd_table_medium_decorated_A', 0.8), 3.6, -1.6, 0.6);
-      this.solid.push({ x: 3.8, z: -2.5, r: 1.0 });
-      if (A.has('ph_bucket')) { at(A.sized('ph_bucket', 0.4), 4.3, -3.3, 0.3); at(A.sized('ph_crate', 0.45), 3.1, -2.9, 0.9); }   // Poly Haven, im Sperrbereich der Kisten
-      if (!studio) for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28 + 0.2; at(A.sized('kd_torch_mounted', 1.2), Math.cos(a) * 11.5, Math.sin(a) * 11.5, -a); }
+      this.solid = []; this.poi = {};   // Hindernisse {x, z, r} und Anlaufstellen: siehe lager.js
+      UL.Lager.bauen(this, tod);
       this.cine = new UL.Cine(this.camera);
       this.cam = { yaw: Math.PI * 0.85, pitch: 0.38, dist: 6.5 };
       // Wetter des Tages (nur im Dschungel); bei Regen: Plane über den Betten, wenn gespannt

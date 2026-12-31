@@ -7,7 +7,7 @@
   const LISTE = Orte.LISTE = {
     regenwald: {
       name: 'Regenwald', land: 'Australien', titel: 'Das Original', atmo: 'jungle', satz: 'Dichter Tropenwald, Wasserfall und Lagerfeuer. Hier hat alles angefangen.',
-      boden: { a: 'moosgras', b: 'wald', farben: [0x4c5e24, 0x3c4a1e], farbeB: '.20,.135,.080', grund: 0.3, nass: 0.55 },
+      boden: { a: 'moosgras', b: 'wald', farben: [0x4c5e24, 0x3c4a1e], farbeB: '.135,.098,.062', grund: 0.3, nass: 0.55 },
       pflanzen(e) {
         const { put, radius: r, ring } = e;
         if (ring) {
