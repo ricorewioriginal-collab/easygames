@@ -85,8 +85,8 @@ export function createMaerchen(C) {
       /* einzelner Baum als echtes Modell mit Laubfarbe (Kollision am Stamm) */
       baum: C.NAT ? (x, z, s, leaf) => { C.addCol(x, z, .35 * s); C.NAT.place(g, [{ k: ['laub2', 'laub1', 'laub4', 'laub5'][Math.abs(Math.round(x * 3 + z)) % 4], x, y: cur.h(x, z) - .08, z, ry: x, h: 5 * s, w: 5 * s, tint: hell(leaf), mix: .75 }], natOpt()); } : null,
       mat: (col, tex, to) => tex ? C.TX.tri(tex, col, to || {}) : M(col),
-      box(x, y, z, w, h, d, col, op) { op = op || {}; const m = mk(G.box, mt(col, op), x, y + h / 2, z, w, h, d, op.cast !== false); if (op.ry) m.rotation.y = op.ry; if (op.rx) m.rotation.x = op.rx; if (op.rz) m.rotation.z = op.rz; g.add(m); if (op.solid) solidBox(x, z, w, d, op.ry, h >= .8 ? y + h : null); return m; },
-      cyl(x, y, z, r, h, col, op) { op = op || {}; const m = mk(op.lo ? G.cyl0 : G.cyl, mt(col, op), x, y + h / 2, z, r, h, r, op.cast !== false); g.add(m); if (op.solid) { const big = r >= 1.2 && C.climb; C.addCol(x, z, r, big ? y + h : null); if (big) C.climb({ x, z, rd: 1, hx: r, hz: r, y: y + h }); } return m; },
+      box(x, y, z, w, h, d, col, op) { op = op || {}; if (op.solid && w >= 4.5 && d >= 3.5 && h >= 3.5) cur.big.push({ t: 'box', x, z, w, d, h }); const m = mk(G.box, mt(col, op), x, y + h / 2, z, w, h, d, op.cast !== false); if (op.ry) m.rotation.y = op.ry; if (op.rx) m.rotation.x = op.rx; if (op.rz) m.rotation.z = op.rz; g.add(m); if (op.solid) solidBox(x, z, w, d, op.ry, h >= .8 ? y + h : null); return m; },
+      cyl(x, y, z, r, h, col, op) { op = op || {}; if (op.solid && r >= 2 && h >= 5) cur.big.push({ t: 'cyl', x, z, w: r * 2, d: r * 2, h }); const m = mk(op.lo ? G.cyl0 : G.cyl, mt(col, op), x, y + h / 2, z, r, h, r, op.cast !== false); g.add(m); if (op.solid) { const big = r >= 1.2 && C.climb; C.addCol(x, z, r, big ? y + h : null); if (big) C.climb({ x, z, rd: 1, hx: r, hz: r, y: y + h }); } return m; },
       cone(x, y, z, r, h, col, op) { op = op || {}; const m = mk(op.lo ? G.cone0 : G.cone, mt(col, op), x, y + h / 2, z, r, h, op.rz2 || r, op.cast !== false); if (op.ry) m.rotation.y = op.ry; g.add(m); if (op.solid) C.addCol(x, z, r * .85); return m; },
       sph(x, y, z, sx, sy, sz, col, op) { op = op || {}; const m = mk(G.sph, mt(col, op), x, y, z, sx, sy, sz, op.cast !== false); g.add(m); if (op.solid) C.addCol(x, z, Math.min(sx, sz) * .95); return m; },
       ico(x, y, z, sx, sy, sz, col, op) { op = op || {}; if (LK().klippe && (op.tex === 'rock' || (!op.tex && !(o.tmap && o.tmap[col]) && !bunt(col)))) col = LK().klippe; const m = mk(PG.rock, op.tex || (o.tmap && o.tmap[col]) ? mt(col, op) : C.TX.tri('rock', col, { s: .5 }), x, y, z, sx, sy, sz); g.add(m); if (op.solid) C.addCol(x, z, Math.min(sx, sz) * .9); return m; },
@@ -291,7 +291,7 @@ export function createMaerchen(C) {
     const zn = { wild: [w.name, w.sub], ruin: ['Drinnen', w.name] }; for (const q of w.zones) zn[q[0]] = [q[1], q[2]];
     const WD = { n, C: C.CHP[n], h, blocked: blk, zone, ims: [], edKeys: [], terr: null, story: true, mw: w, lv: Math.max(3, S.lvl - 1), grav: w.grav || 1,
       zn, path: PATHX, secs: () => cur && cur.sec, mbg: null, spawn: [0, 12], refresh, menuQuest, kill, zoneEnter() { }, ensureBoss() { }, sealedNow: () => false, spawnMini() { }, tick };
-    C.setWLD(WD); cur = { w, h, g: null, items: [], ints: [], doors: [], rooms: [], boss: null, guest: null, react: null, swing: null, wave: 0, lat: [] };
+    C.setWLD(WD); cur = { w, h, big: [], g: null, items: [], ints: [], doors: [], rooms: [], boss: null, guest: null, react: null, swing: null, wave: 0, lat: [] };
     C.setAtmos({ sun: [.38, .66, .66], ...w.atm });   // Sonne von vorn-oben: Fassaden zur Kamera hin beleuchtet
     // Boden: glatte Schattierung, Farbverlauf, Weg, Sand am Wasser, Schnee am Rand; feine Bodenstruktur als Textur
     const PS = 2 * R + 54, PN = Math.min(240, Math.round(PS * .8)), geo = new T.PlaneGeometry(PS, PS, PN, PN); geo.rotateX(-Math.PI / 2); geo.translate(CX, 0, CZ);
@@ -455,9 +455,9 @@ export function createMaerchen(C) {
         for (let k = 0; k < 4; k++) g.add(mk(G.sph, M([0xd8a040, 0x8a3a6a, 0x3a8a6a, 0xc84a3a][k], { r: .9 }), -2 + k * 1.3, .25, -hd + 1, .5, .25, .4));
         lampAt(0, 2.4, 0); const id = 'mw_' + w.id + '_z' + i, o = { id, x: rx + 2, z: rz - 1.5, m: C.makeChest(false), reward: { shards: 40 + w.n * 3 }, pr: 'Truhe öffnen' }; o.m.position.set(o.x, 0, o.z); if (S.chests[id]) o.m.visible = false; C.scene.add(o.m); C.chests.push(o); }
       // Tür außen und Übergang
-      const dz = d.z + d.r + .15, door = mk(G.box, M(0x3a2618, { r: .9 }), d.x, cur.h(d.x, dz) + 1.1, dz, 1.2, 2.2, .12, false); C.scene.add(door); C.scene.add(glow(0xffd890, 2.2, d.x, cur.h(d.x, dz) + 2.4, dz + .1, .45));
+      const dz = d.z + d.r + .15, ds = d.q.ds || 1, door = mk(G.box, M(0x3a2618, { r: .9 }), d.x, cur.h(d.x, dz) + 1.1 * ds, dz, 1.2 * ds, 2.2 * ds, .12 * ds, false); C.scene.add(door); C.scene.add(glow(0xffd890, 2.2 * ds, d.x, cur.h(d.x, dz) + 2.4 * ds, dz + .1, .45));
       const go = (x, z, y, face) => { const fd = C.$('fade'); C.sfx('ui'); fd.style.opacity = 1; setTimeout(() => { C.pl.x = x; C.pl.z = z; C.pl.y = y; C.pl.vy = 0; C.pl.face = face; C.snapCam(); fd.style.opacity = 0; }, 260); };
-      C.INT.push({ x: d.x, z: dz + 1, name: pal ? (d.q.name || 'Palast') : tw ? 'Turm' : 'Zelt', pr: 'Eintreten', rad: 2.2, talk() { go(rx, exitZ - .6, 0, Math.PI); } });
+      C.INT.push({ x: d.x, z: dz + 1, name: pal ? (d.q.name || 'Palast') : tw ? (d.q.name || 'Turm') : 'Zelt', pr: 'Eintreten', rad: 2.2, talk() { go(rx, exitZ - .6, 0, Math.PI); } });
       C.INT.push({ x: rx, z: exitZ, name: 'Ausgang', pr: 'Hinausgehen', rad: 1.8, vis: () => C.pl.y < 1, talk() { go(d.x, dz + 1.6, cur.h(d.x, dz + 1.6), 0); } }); });
   }
   /* ---------- Bewohner und Tiere: schlendern umher, erzählen von ihrer Welt ---------- */
