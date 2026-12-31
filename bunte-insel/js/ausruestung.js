@@ -40,8 +40,8 @@ BI.createGear = function (G) {
   function attach(on) {
     const ch = G.char && G.char(); if (!ch || !ch.armR) return; if (at !== ch) { at = ch; wG = sG = null; wId = sId = ''; }
     const w = S().w, s = S().sh;
-    if (wId !== w) { if (wG) wG.parent && wG.parent.remove(wG); wG = null; wId = w; if (MESH[w]) { const b = new BI.Batch(); MESH[w](b); wG = new THREE.Group(); wG.add(b.mesh(mat)); wG.position.set(.1, -.78, .06); wG.rotation.set(-Math.PI / 2 + .3, 0, 0); ch.armR.add(wG); } }
-    if (sId !== s) { if (sG) sG.parent && sG.parent.remove(sG); sG = null; sId = s; const c = SHIELD[s]; if (c && ch.armL) { const b = new BI.Batch(); b.cyl(0, 0, 0, .42, .42, .08, c[0], 14, Math.PI / 2); b.cyl(0, 0, .05, .16, .16, .06, c[1], 10, Math.PI / 2); sG = new THREE.Group(); sG.add(b.mesh(mat)); sG.position.set(-.16, -.55, .05); sG.rotation.y = -Math.PI / 2; ch.armL.add(sG); } }
+    if (wId !== w) { if (wG) wG.parent && wG.parent.remove(wG); wG = null; wId = w; if (MESH[w]) { const b = new BI.Batch(1); MESH[w](b); wG = new THREE.Group(); wG.add(b.mesh(mat)); wG.position.set(.1, -.78, .06); wG.rotation.set(-Math.PI / 2 + .3, 0, 0); ch.armR.add(wG); } }
+    if (sId !== s) { if (sG) sG.parent && sG.parent.remove(sG); sG = null; sId = s; const c = SHIELD[s]; if (c && ch.armL) { const b = new BI.Batch(1); b.cyl(0, 0, 0, .42, .42, .08, c[0], 14, Math.PI / 2); b.cyl(0, 0, .05, .16, .16, .06, c[1], 10, Math.PI / 2); sG = new THREE.Group(); sG.add(b.mesh(mat)); sG.position.set(-.16, -.55, .05); sG.rotation.y = -Math.PI / 2; ch.armL.add(sG); } }
     if (wG) wG.visible = on; if (sG) sG.visible = on;
   }
   K.update = function () { const on = !!(G.fightZone && G.fightZone()) && !P.veh; attach(on); };

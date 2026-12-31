@@ -7,7 +7,7 @@ export const LAMP = { uLampOn: { value: 0 }, uLampH: { value: 9 }, uLampGap: { v
 const V_HEAD = `attribute vec4 dat; varying float vAO; flat varying float vK; varying vec3 vO; varying vec3 vON; varying vec3 vW;\n`;
 const V_MAIN = `vAO=dat.x/255.; vK=dat.y; vO=position; vON=normal; vW=(modelMatrix*vec4(position,1.)).xyz;\n`;
 function hookVS(sh) { sh.vertexShader = V_HEAD + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + V_MAIN); }
-const AO_FS = `float ao=mix(.06,1.,pow(vAO,1.15)); reflectedLight.indirectDiffuse*=ao; reflectedLight.indirectSpecular*=mix(.1,1.,smoothstep(.05,.75,vAO)); reflectedLight.directDiffuse*=mix(.35,1.,ao);\n`;
+const AO_FS = `float ao=mix(.06,1.,pow(clamp(vAO,0.,1.),1.15)); reflectedLight.indirectDiffuse*=ao; reflectedLight.indirectSpecular*=mix(.1,1.,smoothstep(.05,.75,vAO)); reflectedLight.directDiffuse*=mix(.35,1.,ao);\n`;
 const LAMP_FS = `uniform float uLampOn,uLampH,uLampGap; uniform vec3 uLampCol; uniform vec4 uRoad;
 vec3 lampRefl(vec3 P,vec3 R,float sharp){ if(uLampOn<.01||R.y<.06) return vec3(0.); float t=(uLampH-P.y)/R.y; vec2 Q=P.xz+R.xz*t; float al=dot(Q,uRoad.xy)+uRoad.z, ac=Q.x*uRoad.y-Q.y*uRoad.x-uRoad.w;
  float a=abs(fract(al/uLampGap+.5)-.5)*uLampGap, w=mix(2.2,.8,sharp), b=min(abs(ac-6.5),abs(ac+6.5)); float s=smoothstep(w*1.6,w*.4,a)*smoothstep(w*2.2,w*.5,b)*exp(-t*.02); return uLampCol*s*uLampOn; }\n`;

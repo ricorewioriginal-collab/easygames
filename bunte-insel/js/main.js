@@ -23,36 +23,37 @@
   graphicsNotice.querySelector('button').onclick = () => location.reload(); document.body.appendChild(graphicsNotice);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); graphicsLost = true; graphicsNotice.hidden = false; }, false);
   canvas.addEventListener('webglcontextrestored', () => { graphicsLost = false; graphicsNotice.hidden = true; if (graphicsReady) { resize(); applyNight(); } }, false);
-  const baseQuality = () => save.eco || save.gfx === 'eco' ? 2 : save.gfx === 'sharp' ? 0 : coarse ? 1 : 0;
+  const baseQuality = () => save.eco || save.gfx === 'eco' ? 3 : save.gfx === 'sharp' ? 0 : coarse ? 1 : 0;
   let quality = baseQuality();
-  /* Schärfe: Stufen 0–3. Untergrenze = nie gröber als der Bildschirm selbst (Handy/Tablet 1 Pixel pro CSS-Pixel, PC/TV 0,85) – vorher bis 0,35/0,75 = pixelig */
-  const QUAL = [2, coarse ? 1.7 : 1.6, 1.25, 1], PIXEL_BUDGET = [4200000, 2800000, 2000000, 1500000];
+  /* Grafikstufen 0–4 (q): Schärfe sinkt schrittweise; Oberflächen bleiben bis Stufe 3 an, Schatten bis Stufe 2, erst Stufe 4 ist die ganz einfache Optik (NG_TIER). Untergrenze = nie gröber als der Bildschirm selbst (Handy/Tablet 1 Pixel pro CSS-Pixel, PC/TV 0,85) – vorher bis 0,35/0,75 = pixelig */
+  const QUAL = [2, coarse ? 1.8 : 1.6, coarse ? 1.55 : 1.25, coarse ? 1.35 : 1, 1], PIXEL_BUDGET = [4200000, 2800000, 2000000, 1500000, 1200000], NG_TIER = [0, 1, 1, 2, 3];
   const pixelRatioFor = (w, h) => { const dpr = window.devicePixelRatio || 1, floor = Math.min(dpr, coarse ? 1 : .85); return Math.max(floor, Math.min(dpr, QUAL[quality], Math.sqrt(PIXEL_BUDGET[quality] / (w * h)))); };
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .45, 640);
   const hemi = new THREE.HemisphereLight(0xfff4e2, 0x7f9f5a, .74), sun = new THREE.DirectionalLight(0xffe8c2, .82);
   sun.position.set(60, 100, 40); scene.add(hemi, sun, sun.target);
+  const NG = BI.NG; NG.init({ renderer, scene, sun, coarse, tier: NG_TIER[quality] });
   scene.fog = new THREE.Fog(0xcfe9ff, 130, 520);
   const skyGeo = new THREE.SphereGeometry(700, 48, 24), skyCol = new Float32Array(skyGeo.attributes.position.count * 3);
   skyGeo.setAttribute('color', new THREE.BufferAttribute(skyCol, 3));
-  const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); sky.renderOrder = -1; scene.add(sky);
+  const sky = new THREE.Mesh(skyGeo, NG.on ? NG.skyMat() : new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); sky.renderOrder = -1; sky.scale.setScalar(.85); /* innerhalb der Sichtweite (640), sonst schneidet die Kamera ein rundes Loch in den Himmel */ scene.add(sky);
   const starPts = (() => { const n = 160, p = new Float32Array(n * 3), r = BI.rng(5); for (let i = 0; i < n; i++) { const a = r() * TAU, e = .15 + r() * 1.2, d = 650; p[i * 3] = Math.sin(a) * Math.cos(e) * d; p[i * 3 + 1] = Math.sin(e) * d; p[i * 3 + 2] = Math.cos(a) * Math.cos(e) * d; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const m = new THREE.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }); const pts = new THREE.Points(g, m); scene.add(pts); return pts; })();
   const DAY = { top: new THREE.Color(0x58b4ff), hor: new THREE.Color(0xe4f3ff), fog: new THREE.Color(0xdcefff), hs: new THREE.Color(0xfff4e2), hg: new THREE.Color(0x7f9f5a), sun: new THREE.Color(0xffe8c2), wat: new THREE.Color(0x3aa8e8) };
   const NIGHT = { top: new THREE.Color(0x070d2a), hor: new THREE.Color(0x2a3a6a), fog: new THREE.Color(0x1a2548), hs: new THREE.Color(0x7f93d8), hg: new THREE.Color(0x3a4468), sun: new THREE.Color(0xa9bbff), wat: new THREE.Color(0x14407a) };
   const tmpC = new THREE.Color(), tmpD = new THREE.Color();
   let night = save.night ? 1 : 0, nightT = night;
+  const mix2 = (a, b, out) => out.copy(a).lerp(b, night);
   let atlIn = false; /* unter der Erde (Atlantis) */
   let wxK = 0; const GREY = new THREE.Color(0x9aa6b4);
   /* Wetter-Dämpfung: Himmel, Nebel und Licht werden grauer (billig, ohne den Himmel neu zu färben) */
   function applyWx() {
-    sky.material.color.setScalar(1 - .38 * wxK); mix2(DAY.fog, NIGHT.fog, scene.fog.color); scene.fog.color.lerp(tmpC.copy(GREY).multiplyScalar(1 - night * .8), wxK * .6); scene.background = scene.fog.color;
-    hemi.intensity = BI.lerp(.74, .62, night) * (1 - .22 * wxK); sun.intensity = BI.lerp(.85, .4, night) * (1 - .6 * wxK);
+    if (!NG.on) sky.material.color.setScalar(1 - .38 * wxK); else { const u = NG.U; mix2(DAY.top, NIGHT.top, u.biSky.value).lerp(tmpC.setHex(0x8fb4d8).multiplyScalar(1 - night * .8), wxK * .45); mix2(DAY.hor, NIGHT.hor, u.biHor.value).lerp(tmpC.setHex(0xc2ccd6).multiplyScalar(1 - night * .8), wxK * .7); u.biGnd.value.copy(hemi.groundColor); } mix2(DAY.fog, NIGHT.fog, scene.fog.color); scene.fog.color.lerp(tmpC.copy(GREY).multiplyScalar(1 - night * .8), wxK * .6); scene.background = scene.fog.color;
+    hemi.intensity = BI.lerp(.74, .62, night) * (1 - .22 * wxK); sun.intensity = BI.lerp(.85, .4, night) * (1 - (NG.on ? .26 : .6) * wxK);
     if (atlIn) applyAtl();
   }
   /* Atlantis: Höhle statt Himmel – Hauptwelt-Meshes aus (spart GPU), Nebel/Licht bläulich, kein Wetter */
   function applyAtl() { scene.fog.color.setHex(0x06304a); scene.fog.near = 50; scene.fog.far = 380; scene.background = scene.fog.color; hemi.color.setHex(0xa6dcf0); hemi.groundColor.setHex(0x1b4a66); hemi.intensity = .68; sun.color.setHex(0x9fd8ff); sun.intensity = .3; }
   function setAtlMood(on) { atlIn = on; sky.visible = starPts.visible = !on; if (W.clouds) W.clouds.visible = !on; weather.indoor = on; for (const m of W.bigMeshes) m.visible = !on; document.body.classList.toggle('underground', on); if (on) applyAtl(); else { scene.fog.near = 130; scene.fog.far = 520; applyNight(); } }
-  const mix2 = (a, b, out) => out.copy(a).lerp(b, night);
-  function applyNight() {
+    function applyNight() {
     const n = night, mix = (a, b, out) => out.copy(a).lerp(b, n);
     const pos = skyGeo.attributes.position;
     for (let i = 0; i < pos.count; i++) { const y = clamp(pos.getY(i) / 700, 0, 1), k = Math.pow(y, .6); tmpC.copy(DAY.hor).lerp(NIGHT.hor, n); tmpD.copy(DAY.top).lerp(NIGHT.top, n); tmpC.lerp(tmpD, k); skyCol[i * 3] = tmpC.r; skyCol[i * 3 + 1] = tmpC.g; skyCol[i * 3 + 2] = tmpC.b; }
@@ -204,7 +205,7 @@
     mkNpc(x, z, { kid, look, persona: [name, lines], roam: { x, z, r: area.r } });
   }
   function animalMesh(kind) {
-    const b = new BI.Batch(), g = new THREE.Group();
+    const b = new BI.Batch(1), g = new THREE.Group();
     if (kind === 'cow') { b.box(0, .75, 0, .9, .8, 1.7, 0xffffff); b.box(-.46, 1.1, .2, .06, .4, .5, 0x23262d); b.box(.46, 1.0, -.3, .06, .35, .5, 0x23262d); b.box(0, 1.55, .25, .5, .06, .6, 0x23262d); b.box(0, 1.05, .98, .5, .5, .5, 0xffffff); b.box(0, 1.05, 1.22, .36, .26, .08, 0xffb0b8); b.box(-.17, 1.5, .98, .08, .2, .08, 0xf3e9d2); b.box(.17, 1.5, .98, .08, .2, .08, 0xf3e9d2); for (const x of [-.3, .3]) for (const z of [-.6, .6]) b.box(x, 0, z, .2, .75, .2, 0xe8e8e8); }
     else if (kind === 'sheep') { b.sph(0, .85, 0, .6, 0xfafafa, 1, 1, .85, 1.3); b.sph(0, .95, .75, .27, 0x3a3a44, 1); for (const x of [-.22, .22]) for (const z of [-.4, .4]) b.box(x, 0, z, .14, .5, .14, 0x3a3a44); }
     else { b.sph(0, .35, 0, .38, 0xffe14a, 1, 1, .8, 1.2); b.sph(0, .72, .3, .2, 0xffe14a, 1); b.box(0, .66, .52, .14, .06, .18, 0xff8a1f); b.box(0, .02, 0, .5, .03, .6, 0xffe14a); }
@@ -336,7 +337,7 @@
   beacon.position.y = 19; beacon.visible = false; scene.add(beacon);
   const beaconRing = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.5, 28), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
   beaconRing.rotation.x = -Math.PI / 2; beaconRing.position.y = .2; beaconRing.visible = false; scene.add(beaconRing);
-  const flame = (() => { const g = new THREE.Group(), b = new BI.Batch(); b.cone(0, 0, 0, 1.4, 3.4, 0xff7a1f, 7); b.cone(.5, 0, .3, .9, 2.4, 0xffc933, 6); b.cone(-.5, 0, -.2, .8, 2.0, 0xff4a1f, 6); g.add(b.mesh(BI.mat())); g.visible = false; scene.add(g); return g; })();
+  const flame = (() => { const g = new THREE.Group(), b = new BI.Batch(1); b.cone(0, 0, 0, 1.4, 3.4, 0xff7a1f, 7); b.cone(.5, 0, .3, .9, 2.4, 0xffc933, 6); b.cone(-.5, 0, -.2, .8, 2.0, 0xff4a1f, 6); g.add(b.mesh(BI.mat())); g.visible = false; scene.add(g); return g; })();
   let mNpc = null;
   function clearMissionVisuals() { beacon.visible = beaconRing.visible = flame.visible = false; if (mNpc) { scene.remove(mNpc.c.group); mNpc = null; } }
   function road(prev, min) { return W.randRoadPoint(Math.random, prev ? prev.x : (P.veh ? P.veh.x : P.x), prev ? prev.z : (P.veh ? P.veh.z : P.z), min || 55); }
@@ -445,7 +446,7 @@
       if (over) { const s = mission && mission.steps[mission.i]; if (s && s.type === 'tstop') s.speeding = true; if (t - lastWarn > 5) { lastWarn = t; say('🐌 Zu schnell! Langsamer fahren', 1600); } }
     } else { $('gVal').textContent = Math.round(v.y); $('gUnit').textContent = 'm Höhe'; $('gSub').textContent = Math.round(Math.abs(v.v) * 3.6) + ' km/h'; gauge.classList.remove('warn'); }
   }
-  function addStars(n) { save.stars += n; if (n > 0 && n <= 50 && einstieg) einstieg.stars(n); /* Wochen-Ereignis: normale Belohnungen zählen, Geheimcodes nicht */ $('starN').textContent = save.stars; $('stars').classList.remove('pop'); void $('stars').offsetWidth; $('stars').classList.add('pop'); saveT = 1.5; if (n > 0) try { pad.rumble(70, .35, .1); } catch (e) { } }
+  function addStars(n) { save.stars += n; if (n > 0 && n <= 50 && einstieg) einstieg.stars(n); /* Wochen-Ereignis: normale Belohnungen zählen, Geheimcodes nicht */ $('starN').textContent = save.stars; $('stars').classList.remove('pop'); void $('stars').offsetWidth; $('stars').classList.add('pop'); saveT = 1.5; if (n > 0) try { feel.star(n); pad.rumble(70, .35, .1); } catch (e) { } }
 
   /* ---------- HUD ---------- */
   const mCard = $('mission'), arrow = $('mArrow');
@@ -647,6 +648,7 @@
     if (mini.active) { if (e.code === 'Escape') $('mgExit').click(); return; }
     if (themen.open && themen.key(e.code)) { e.preventDefault(); return; }
     if (kids.open && state === 'play') { if (e.code === 'Escape' && kids.open !== 'break') { kids.close(); e.preventDefault(); } else kids.keydown(e.code) && e.preventDefault(); return; }
+    if (guideOpen && state === 'play' && e.code === 'Escape') { closeGuide(); e.preventDefault(); return; }
     if (gamesOpen && e.code === 'Escape') { closeGames(); e.preventDefault(); return; }
     if (wardOpen && e.code === 'Escape') { closeWard(); e.preventDefault(); return; }
     if (pack.open && (e.code === 'Escape' || e.code === 'KeyI')) { pack.close(); e.preventDefault(); return; }
@@ -731,7 +733,7 @@
   function pause(on) { if (state === 'menu') return; if (on) closeHudMenus(); state = on ? 'pause' : 'play'; $('pause').hidden = !on; if (on) { A.stopAll(); } releaseAll(); }
   function startPlay() {
     if (state === 'play') return; /* Doppeltipp/Doppelklick startet keine zweite Spielrunde */
-    A.resume(); try { window.focus(); } catch (e) { } state = 'play'; $('menu').hidden = true; $('hud').hidden = false; P.h = Math.PI; { const f = myFlat(); P.x = f.door.x; P.z = f.door.z + 1.2; P.y = 0; P.vy = 0; } /* Start: vor der eigenen Haustür */ cam.yaw = .7; cam.pitch = .5; /* schräg von der Seite: Held und Haus gut sichtbar, Kamera nicht unter dem Dach */ updateHud(); updateButtons(true); updateFriends();
+    A.resume(); try { window.focus(); } catch (e) { } state = 'play'; $('menu').hidden = true; $('hud').hidden = false; P.h = Math.PI; { const f = myFlat(); P.x = f.door.x; P.z = f.door.z + 1.2; P.y = 0; P.vy = 0; } /* Start: vor der eigenen Haustür */ cam.yaw = .7; cam.pitch = .5; /* schräg von der Seite: Held und Haus gut sichtbar, Kamera nicht unter dem Dach */ updateHud(); updateButtons(true); updateFriends(); feel.wipe && feel.wipe(); feel.fly(2.4, 26);
     { const dly = () => { if (state === 'menu') return; if (state !== 'play' || kids.open || (dlg && dlg.open) || (story.introPending && story.introPending())) { setTimeout(dly, 1500); return; } kids.daily(); }; setTimeout(dly, 3500); } /* Tagesgeschenk erst nach Rosis Begrüßung – Meldungen nacheinander statt übereinander */
     story.start(); if (smode && smode.on()) setTimeout(() => { if (state === 'play') smode.intro(); }, 500);
     if (!save.intro) say(isTouch() ? 'Links wischen = laufen · rechts wischen = Kamera drehen' : 'WASD/Pfeile = laufen · E = einsteigen · Maus ziehen = Kamera', 5200);
@@ -1463,7 +1465,8 @@
   const basteln = BI.createBasteln({ scene, W, P, A, fx, say, save, persist, museum, addStars: n => addStars(n), earn: id => kids.earn(id), textSprite, setStick, updateButtons: f => updateButtons(f), hidden: () => atlIn || !!(innen && innen.inside) }); /* Basteln & Deko (js/basteln.js) */
   const wuensche = BI.createWuensche({ save, persist, say, A, fx, folk: () => town.folk, addStars: n => addStars(n), earn: id => kids.earn(id), friend: n => freunde.wish(n) }); /* Bewohner-Wünsche (js/wuensche.js) */
   const pad = BI.createGamepad({ inp, cam, P, say, state: () => state, busy: () => uiBusy(), mini: () => mini.active, miniGame: () => mini.cur(), setStick, build: () => build.active, buildAim: (x, y) => tapGround(x, y), autoRadio: () => autoRadio });
-  const konsole = BI.createKonsole({ save, pad: () => pad, resume: () => pause(false), pause: () => pause(true), setGfx: k => { save.gfx = k; persist(); quality = baseQuality(); resize(); } });
+  const feel = BI.createFeel({ P, A, fx, cam, camera, char: () => char, water: (x, z) => pool.inWater(x, z), inside: () => !!(innen && innen.inside), busy: () => !!ride || !!(innen && innen.busy()), dest: () => DEST, state: () => state, night: () => night, wet: () => !!weather && weather.rainy > .3, coast: (x, z) => { let c = Math.abs(Math.hypot(x, z) - (BI.WORLD ? BI.WORLD.R : 190)); for (const I of W.isles || []) c = Math.min(c, Math.abs(Math.hypot(x - I.x, z - I.z) - I.R)); return c; }, quiet: () => !!(dlg && dlg.open) || $('toast').classList.contains('show') || shopOpen || wardOpen }); /* Spielgefühl (js/feel.js) */
+  const konsole = BI.createKonsole({ save, pad: () => pad, resume: () => pause(false), pause: () => pause(true), setGfx: k => { save.gfx = k; persist(); setQuality(baseQuality()); } });
   istory = BI.createInselStory({ inside: k => k === 'ATLANTIS' && !!atlantis.inside, folk: () => town.folk, logs: () => ({ dampf: () => dampf.log(), drachen: () => drachen.log(), fussball: () => fussball.log(), zotik: () => zotik.log(), radio: () => radio.log(), atlantis: () => atlantis.log(), taschi: () => taschi.log(), wunsch: () => wunsch.log(), einsatz: () => { const E = save.einsatz || { done: [], cur: null }; return { state: E }; } }), save, say, persist, P, fx, addStars: n => addStars(n), earn: id => kids.earn(id), speak: t => A.speak && A.speak(t), fanfare: () => A.fanfare && A.fanfare(), lockedAt: (x, z) => smode.lockedAt(x, z), talk: (n, i, l) => { if (dlg) dlg.show({ name: n, icon: i, lines: l }); else say(n + ': „' + l.join(' ') + '“', 6000); }, guide: key => guideIsle(key), hero: () => heroName() });
   einstieg = BI.createEinstieg({ scene, save, persist, say, P, story, folk: () => town.folk, dlg: () => dlg, weather: () => weather, earn: id => kids.earn(id), addStars: n => addStars(n), speak: t => A.speak && A.speak(t) });
   const kb = BI.createKeys({ say, pad }); $('bKeys').addEventListener('click', () => kb.open());
@@ -1764,7 +1767,7 @@
   const LOOK = { shop: () => SPOT.shop, range: () => SPOT.range, hof: () => SPOT.farm.shop, arena: () => SPOT.arena.kai, forest: () => SPOT.forest, camp: () => SPOT.camp, lighthouse: () => SPOT.lighthouse, pool: () => ({ x: (SPOT.pool.x0 + SPOT.pool.x1) / 2, z: (SPOT.pool.z0 + SPOT.pool.z1) / 2 }), zoo: () => SPOT.pens[0], ship: () => ({ x: W.ship.cx, z: W.ship.cz }), cinema: () => BI.CINEMA.kino && { x: BI.CINEMA.kino.cx, z: BI.CINEMA.kino.cz }, city: () => ({ x: 0, z: -290 }), shops: () => ({ x: 0, z: -290 }), park: () => BI.PARK, rainbow: () => BI.RAINBOW, dampf: () => BI.DAMPF, drachen: () => BI.DRACHEN, bauland: () => BI.BAULAND, atlantis: () => W.spots.atlPortal, zotik: () => BI.ZOTIK, radio: () => BI.RADIO, pups: () => BI.PUPS };
   function beamTo(d) {
     { const q = d.at(), lk = smode && smode.lockedAt(q.x, q.z); if (lk) { say(smode.reqText(lk), 6000); return; } }
-    if (P.veh) leave(); const p = d.at(); fx.burst(P.x, 1.2, P.z, 18, [BI.C.white, BI.C.gold, BI.C.pink], 4, 1, 28, 4); const q = W.resolve(p.x, p.z, .6, {}); P.x = q.x; P.z = q.z; P.y = 0; P.vy = 0;
+    if (P.veh) leave(); feel.travel(); const p = d.at(); fx.burst(P.x, 1.2, P.z, 18, [BI.C.white, BI.C.gold, BI.C.pink], 4, 1, 28, 4); const q = W.resolve(p.x, p.z, .6, {}); P.x = q.x; P.z = q.z; P.y = 0; P.vy = 0;
     { let lk = (LOOK[d.id] && LOOK[d.id]()) || (d.look && d.look()) || null;
       if (!lk || !Number.isFinite(lk.x) || !Number.isFinite(lk.z) || Math.hypot(lk.x-P.x,lk.z-P.z)<3) {
         let best=null,bd=Infinity; for (const fn of Object.values(LOOK)) { try { const c=fn(); if (!c || !Number.isFinite(c.x) || !Number.isFinite(c.z)) continue; const dist=Math.hypot(c.x-P.x,c.z-P.z); if(dist>3&&dist<bd&&dist<180){best=c;bd=dist;} } catch(e){} }
@@ -1783,11 +1786,11 @@
   const SEASONS = [['auto', 'Auto'], ['spring', '🌸 Frühling'], ['summer', '☀️ Sommer'], ['autumn', '🍂 Herbst'], ['winter', '❄️ Winter']];
   const ecoOn = () => !!save.eco;
   function applyVolume() { A.setVolume(save.vol == null ? 1 : save.vol); }
-  function applyEco() { quality = baseQuality(); resize(); }
+  function applyEco() { setQuality(baseQuality()); }
   function renderParent() {
     $('parVol').value = Math.round((save.vol == null ? 1 : save.vol) * 100); $('parMp').classList.toggle('sel', !save.mpOff); $('parMp').textContent = save.mpOff ? '👥 Mitspielen gesperrt' : '👥 Mitspielen erlaubt'; $('parEco').classList.toggle('sel', ecoOn()); $('parVoice').classList.toggle('sel', A.voiceOn);
     const sb = $('parSeason'); sb.innerHTML = ''; SEASONS.forEach(([k, n]) => { const b = document.createElement('button'); b.className = 'pill' + ((save.season || 'auto') === k ? ' sel' : ''); b.textContent = n; b.onclick = () => { save.season = k; persist(); if (typeof applySeason === 'function') applySeason(); renderParent(); }; sb.appendChild(b); });
-    const gb = $('parGfx'); gb.innerHTML = ''; [['auto', '⚖️ Automatisch'], ['sharp', '✨ Scharf'], ['eco', '🔋 Sparsam']].forEach(([k, n]) => { const b = document.createElement('button'); b.className = 'pill' + ((save.gfx || 'auto') === k ? ' sel' : ''); b.textContent = n; b.onclick = () => { save.gfx = k; persist(); quality = baseQuality(); resize(); renderParent(); }; gb.appendChild(b); });
+    const gb = $('parGfx'); gb.innerHTML = ''; [['auto', '⚖️ Automatisch'], ['sharp', '✨ Scharf'], ['eco', '🔋 Sparsam']].forEach(([k, n]) => { const b = document.createElement('button'); b.className = 'pill' + ((save.gfx || 'auto') === k ? ' sel' : ''); b.textContent = n; b.onclick = () => { save.gfx = k; persist(); setQuality(baseQuality()); renderParent(); }; gb.appendChild(b); });
     const bb = $('parBreak'); bb.innerHTML = ''; kids.breakOpts.forEach(m => { const b = document.createElement('button'); b.className = 'pill' + ((save.breakMin || 0) === m ? ' sel' : ''); b.textContent = m ? m + ' Min' : 'Aus'; b.onclick = () => { save.breakMin = m; persist(); kids.refreshBreak(); renderParent(); }; bb.appendChild(b); });
   }
   function renderYt() { $('parYtInfo').textContent = cinema.hasKey() ? '✅ Kino-Suche ist an (nur kindersichere, einbettbare Videos). Der Schlüssel bleibt nur auf diesem Gerät.' : 'Ohne Schlüssel ist die Suche im Kino aus. Einen kostenlosen Schlüssel gibt es in der Google Cloud Console („YouTube Data API v3“ aktivieren → API-Schlüssel erstellen). Pro Suche werden die Suchwörter an YouTube gesendet.'; $('parYtDel').hidden = !cinema.hasKey(); }
@@ -2225,6 +2228,7 @@
         dx = fx_ * jy + rx * jx; dz = fz_ * jy + rz * jx; const l = Math.hypot(dx, dz) || 1; const m = Math.min(1, Math.hypot(jx, jy));
         P.h += BI.angDiff(P.h, Math.atan2(dx, dz)) * Math.min(1, dt * 14); dx = dx / l * spd * m; dz = dz / l * spd * m;
       }
+      { const k = 1 - Math.exp(-(jx || jy ? 28 : 24) * dt); P.gx = (P.gx || 0) + (dx - (P.gx || 0)) * k; P.gz = (P.gz || 0) + (dz - (P.gz || 0)) * k; if (!jx && !jy && Math.hypot(P.gx, P.gz) < .25) P.gx = P.gz = 0; dx = P.gx; dz = P.gz; } /* weich anlaufen und auslaufen statt ruckartig */
       /* Bewegung in kurzen Schritten auflösen: so kann auch ein langer Frame keine Wand überspringen.
          Sprünge gehen weiter über niedrige Hindernisse, aber nicht durch Haus- oder Weltwände. */
       const moveX = dx * dt, moveZ = dz * dt, moveSteps = Math.max(1, Math.ceil(Math.hypot(moveX, moveZ) / .22));
@@ -2492,14 +2496,14 @@
   const EGO_HIDE = new Set(['ambulance', 'bus', 'fire', 'dino', 'heli', 'ice', 'funkenballon', 'keymobil', 'skate', 'rollator', 'rc', 'rcheli', 'wannenmobil', 'wolke']);
   function updateCamera(dt) {
     const v = P.veh || (ride ? rideHost() : null); let tx, ty, tz, dist, pitch = cam.pitch;
-    if (rs.ui === 'play' && state === 'play') { camera.position.set(RG.x + .9, 2.25, RG.z + 2.7); camera.lookAt(RG.x, 1.75, -88); cam.x = RG.x; cam.y = 2.25; cam.z = RG.z + 2.7; sun.position.set(RG.x + 60, 100, RG.z + 40); sun.target.position.set(RG.x, 0, RG.z); sky.position.set(RG.x, 0, RG.z); return; }
-    if (state === 'menu') { if (!(creating && orbitOff)) cam.yaw += dt * (creating ? .5 : .25); tx = P.x; ty = creating ? (innerHeight > innerWidth ? -1.05 : .7) : 1.1; tz = P.z; dist = creating ? 5.2 : 4.8; pitch = creating ? .1 : .22; }
+    if (rs.ui === 'play' && state === 'play') { camera.position.set(RG.x + .9, 2.25, RG.z + 2.7); camera.lookAt(RG.x, 1.75, -88); cam.x = RG.x; cam.y = 2.25; cam.z = RG.z + 2.7; NG.on || sun.position.set(RG.x + 60, 100, RG.z + 40); NG.on || sun.target.position.set(RG.x, 0, RG.z); sky.position.set(RG.x, 0, RG.z); return; }
+    if (state === 'menu') { if (creating) { if (!orbitOff) cam.yaw += dt * .5; } else cam.yaw = P.h + .32 + Math.sin(t * .16) * .3; tx = P.x; ty = creating ? (innerHeight > innerWidth ? -1.05 : .7) : 1.1; tz = P.z; dist = creating ? 5.2 : 4.8; pitch = creating ? .1 : .22; }
     else if (wardOpen && !v) { cam.yaw += dt * (orbitOff ? 0 : .5); tx = P.x; ty = P.y + (innerHeight > innerWidth ? -1.05 : .7); tz = P.z; dist = 5.2; pitch = .1; }
     else if (v) {
       if (cam.ego && state === 'play') {
         const e = EYE[v.isTrain ? 'train' : v.type] || [0, 1.4, .4], ex = v.x + Math.sin(v.h) * e[2], ez = v.z + Math.cos(v.h) * e[2], ey = (v.y || 0) + e[1], yaw = v.h + cam.egoOff;
         if (drag.id == null) cam.egoOff = BI.damp(cam.egoOff, 0, 2.5, dt); if (v.spec.open) char.group.visible = false; if (EGO_HIDE.has(v.type)) v.root.visible = false; /* Kamera säße sonst im Modell (graue/bunte Flächen statt Aussicht) */
-        camera.position.set(ex, ey, ez); camera.lookAt(ex + Math.sin(yaw) * 10, ey - .9 + (v.isTrain ? 0 : 0), ez + Math.cos(yaw) * 10); cam.x = ex; cam.y = ey; cam.z = ez; cam.dist = 3; sun.position.set(ex + 60, 100, ez + 40); sun.target.position.set(ex, 0, ez); sky.position.set(ex, 0, ez); return;
+        camera.position.set(ex, ey, ez); camera.lookAt(ex + Math.sin(yaw) * 10, ey - .9 + (v.isTrain ? 0 : 0), ez + Math.cos(yaw) * 10); cam.x = ex; cam.y = ey; cam.z = ez; cam.dist = 3; NG.on || sun.position.set(ex + 60, 100, ez + 40); NG.on || sun.target.position.set(ex, 0, ez); sky.position.set(ex, 0, ez); return;
       }
       if (v.spec.open) char.group.visible = true;
       tx = v.x; tz = v.z; ty = (v.y || 0) + (v.isTrain ? 3 : 1.3); dist = Math.max(v.type === 'heli' ? 20 : v.type === 'keymobil' ? 16 : v.type === 'drake' ? 17 : v.spec.remote ? 7 : v.isTrain ? 15 : v.r > 2 ? 13 : Math.max(7, v.r * 4), (v.spec.cam || 9) * cam.zoom); if (v.isTrain) pitch = Math.max(pitch, .4);
@@ -2514,6 +2518,7 @@
     // Gebäude zwischen Kamera und Ziel -> näher heranholen
     /* Nahebene: im Fahrzeug weiter weg für genaueren Tiefenpuffer, aber nie so weit, dass sie Fahrzeug oder Figur anschneidet (sonst wirkt die Figur nach dem Aussteigen „durchsichtig“) */
     { const nn = v ? Math.round(clamp(cam.dist * .18, .45, 1.4) * 10) / 10 : .45; if (camera.near !== nn) { camera.near = nn; camera.updateProjectionMatrix(); } }
+    if (state === 'play') [dist, pitch] = feel.camMod(dist, pitch);
     let d = dist; const cp = Math.cos(pitch), sx = Math.sin(cam.yaw) * cp, sz = Math.cos(cam.yaw) * cp;
     /* Drinnen: Puppenstuben-Blick von schräg oben – die Wände sieht man von außen nicht, also Kamera nicht an die Wand heranziehen */
     if (!(innen && innen.inside && !v)) for (let i = 1; i <= 12; i++) { const f = i / 12; if (blockedByBuilding(tx + sx * dist * f, tz + sz * dist * f, Math.sin(pitch) * dist * f + ty)) { d = Math.max(1.7, dist * (f - 1 / 12)); break; } }
@@ -2522,8 +2527,8 @@
     cam.x = BI.damp(cam.x, gx, 14, dt); cam.y = BI.damp(cam.y, gy, 14, dt); cam.z = BI.damp(cam.z, gz, 14, dt);
     camera.position.set(cam.x, Math.max(.8, cam.y), cam.z);
     if (cam.shake > 0) { cam.shake -= dt; camera.position.x += (Math.random() - .5) * .25; camera.position.y += (Math.random() - .5) * .25; }
-    if (state === 'menu' && (innerWidth > 860 || (!creating && innerWidth > 640 && innerWidth > innerHeight * 1.3))) camera.lookAt(tx + Math.cos(cam.yaw) * 1.5, ty + .2, tz - Math.sin(cam.yaw) * 1.5); else camera.lookAt(tx, ty + .4, tz);
-    sun.position.set(tx + 60, 100, tz + 40); sun.target.position.set(tx, 0, tz);
+    if (state === 'menu' && (innerWidth > 860 || (!creating && innerWidth > 640 && innerWidth > innerHeight * 1.3))) { const o = creating ? 1.5 : innerHeight < 470 ? -2.3 : -1.25; camera.lookAt(tx + Math.cos(cam.yaw) * o, ty + .2, tz - Math.sin(cam.yaw) * o); } else camera.lookAt(tx, ty + (state === 'menu' && !creating && innerHeight > innerWidth ? -.75 : .4), tz);
+    NG.on || sun.position.set(tx + 60, 100, tz + 40); NG.on || sun.target.position.set(tx, 0, tz);
     sky.position.set(tx, 0, tz);
   }
 
@@ -2559,6 +2564,8 @@
   }
 
   /* ---------- Hauptschleife ---------- */
+  const qDrop = [0, 0, 0, 0, 0]; let qWarm = 0;
+  function setQuality(q) { quality = q; if (NG.on) { NG.setTier(NG_TIER[q]); NG.shadowEvery = q < 1 ? 1 : q < 2 ? 2 : 3; } resize(); }
   function resize() {
     const w = Math.max(1, innerWidth), h = Math.max(1, innerHeight); renderer.setPixelRatio(pixelRatioFor(w, h)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < .8 ? 74 : w / h < 1.2 ? 66 : 58; camera.updateProjectionMatrix(); if (rs.ui === 'play') rangeFov();
   }
@@ -2582,7 +2589,7 @@
     for (const c of charList) { const e = c.g.matrixWorld.elements, dx = e[12] - cx, dz = e[14] - cz, far = !all && dx * dx + dz * dz > 8100; if (far !== c.far) { c.far = c.g.userData.far = far; for (const m of c.ms) m.layers.mask = far ? 0 : 1; } }
   }
   /* Kleine Details (BI.DETAIL, siehe BI.layerMeshes) weit weg nicht zeichnen – Entfernung je nach Grafikstufe; geteilter TV-Bildschirm zeigt alles */
-  const DET_D = [[150, 360], [115, 240], [90, 190], [70, 150]]; let detT = 0;
+  const DET_D = [[150, 360], [115, 240], [95, 200], [85, 180], [70, 150]]; let detT = 0;
   function cullDetail(dt) {
     if ((detT -= dt) > 0 || !BI.DETAIL) return; detT = .3;
     const all = tv.splitOn && tv.splitOn(), cp = camera.position, lim = DET_D[quality] || DET_D[1];
@@ -2590,7 +2597,7 @@
   }
   /* Ferne Einzelobjekte (Häuser, Buden, Fahrzeuge, Deko anderer Inseln – keine Detail-Kacheln, keine großen Inselteile) im Nebel nicht zeichnen.
      Am Handy (niedrigere Grafikstufe) früher: spart viele Dreiecke. Liste alle 20 s neu (Gebautes, neue Objekte). ?far=0 schaltet es aus. */
-  const FAR_D = [520, 380, 300, 240], FAR_ON = !/[?&]far=0/.test(location.search), farV = new THREE.Vector3(); let farList = null, farT = 0, farAge = 0;
+  const FAR_D = [520, 400, 340, 290, 240], FAR_ON = !/[?&]far=0/.test(location.search), farV = new THREE.Vector3(); let farList = null, farT = 0, farAge = 0;
   function cullFar(dt) {
     if (!FAR_ON || (farT -= dt) > 0) return; farT = .5; farAge -= .5;
     if (!farList || farAge <= 0) { farAge = 20; farList = []; scene.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.userData.detail || !o.frustumCulled) return; const g = o.geometry; if (!g || !g.attributes || !g.attributes.position) return; if ((g.index ? g.index.count : g.attributes.position.count) < 600) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis() > 50) return; farList.push(o); }); }
@@ -2599,6 +2606,10 @@
       if (far) { if (o.layers.mask === 1) { o.layers.mask = 0; o.userData.fc = 1; } } else if (o.userData.fc) { o.userData.fc = 0; if (o.layers.mask === 0) o.layers.mask = 1; } }
   }
   /* Stabil: ein Fehler in einem einzelnen Spielteil hält das Bild nicht mehr an – das Bild wird trotzdem gezeichnet, der Fehler einmal gemeldet */
+  function draw(dt) {
+    const c = camera.position; if (dt && NG.on) { const v = P.veh, far = Math.min(16, cam.dist * 1.6), fx0 = (v ? v.x : P.x), fz0 = (v ? v.z : P.z); NG.frame(dt, t, fx0 - Math.sin(cam.yaw) * far, fz0 - Math.cos(cam.yaw) * far, night, wxK, atlIn); }
+    if (NG.on) renderer.info.reset(); if (tv.render()) return; if (NG.render) NG.render(scene, camera); else renderer.render(scene, camera);
+  }
   const frameErr = new Set();
   function frame(now) {
     try { frameStep(now); } catch (e) {
@@ -2611,24 +2622,24 @@
     let dt = (now - last) / 1000; last = now; if (dt > .1) dt = .1; if (dt <= 0) return;
     if (graphicsLost) return;
     pad.update(dt); /* Controller (Gamepad) */
-    fpsAcc += dt; fpsN++;
+    if (state !== 'play' || dt >= .1) { if (state !== 'play') { fpsAcc = fpsN = 0; qWarm = 0; } } else if (qWarm < 8) { qWarm += dt; fpsAcc = fpsN = 0; } else { fpsAcc += dt; fpsN++; } /* Laden, Menü und einzelne Hänger zählen nicht mit */
     if (fpsN >= 45) {
       const avg = fpsAcc / fpsN; fpsAcc = fpsN = 0;
-      if (state === 'play' && save.gfx !== 'sharp') {
-        /* erst unter ~28 Bildern/s gröber, schon ab ~42 Bildern/s wieder schärfer (vorher: gröber ab 37, schärfer erst ab 57 – viele Geräte blieben dauerhaft pixelig) */
-        if (avg > .036) { fastCount = 0; if (++lowCount >= 2 && quality < 3) { quality++; lowCount = 0; resize(); } }
-        else if (avg < .024 && quality > baseQuality()) { lowCount = 0; if (++fastCount >= 4) { quality--; fastCount = 0; resize(); } }
+      if (save.gfx !== 'sharp') {
+        /* unter ~25 Bildern/s eine Stufe einfacher, ab ~38 Bildern/s wieder eine Stufe schöner. Eine Stufe, die zweimal zu schwer war, bleibt für diese Runde aus */
+        if (avg > (quality > 2 ? .055 : .040)) { fastCount = 0; if (++lowCount >= 3 && quality < 4) { qDrop[quality]++; lowCount = 0; setQuality(quality + 1); } }
+        else if (avg < .026 && quality > baseQuality() && qDrop[quality - 1] < 2) { lowCount = 0; if (++fastCount >= 4) { fastCount = 0; setQuality(quality - 1); } }
         else { lowCount = 0; fastCount = 0; }
       }
     }
-    if (state === 'pause') { updateParent(dt); tv.update(dt, t); if (!tv.render()) renderer.render(scene, camera); return; } // Eltern-Knopf (gedrückt halten) liegt im Pause-Menü
+    if (state === 'pause') { updateParent(dt); tv.update(dt, t); draw(); return; } // Eltern-Knopf (gedrückt halten) liegt im Pause-Menü
     t += dt;
     if (mini.active) { mini.update(dt); updateGame(dt); kids.update(dt); sendNet(dt); if (state !== 'menu') A.music(dt, night > .5, (() => { const mg = mini.GAMES[mini.kind]; return mg && 'zone' in mg ? mg.zone : 'insel'; })()); return; }
     if (Math.abs(nightT - night) > .002) { night += clamp(nightT - night, -dt * .8, dt * .8); applyNight(); }
     if (state === 'play') { updatePlayer(dt); updateMission(dt); }
     else if (state === 'menu') { char.group.position.set(P.x, 0, P.z); char.group.rotation.y = P.h; char.pose(t * 2, 0, Math.sin(t) > .6); }
     updateWorldActors(dt); updateRange(dt); updateRemote(dt); innen.update(dt); cheats.update(dt, t); acc.update(dt, t, char); istory.update(dt); museum.update(dt, t); basteln.update(dt, t); bachtal.update(dt, t); wuensche.update(dt, t); einstieg.update(dt, state === 'play'); if (cheats.inf() && save.stars < 999999) { save.stars = 999999; $('starN').textContent = save.stars; } smode.update(dt, t); fussball.update(dt, performance.now() / 1000); huepf.update(dt, t); taschi.update(dt, performance.now() / 1000); portale.update(dt, performance.now() / 1000); flair.update(dt, performance.now() / 1000); wunsch.update(dt, performance.now() / 1000); dlg.update(); maerchen.update(dt, performance.now() / 1000); schluessel.update(dt, performance.now() / 1000); sammeln.update(dt, performance.now() / 1000); if (shareT > 0 && (shareT -= dt) <= 0) shareRoom(); if ((roomSigT -= dt) <= 0) { roomSigT = 1.2; const sg = []; for (const [id] of remoteRooms) if (remote.has(id)) sg.push(id + slotOf(id)); if (sg.sort().join() + '|' + mySlot() !== roomSig) refreshRooms(); } schatz.update(dt, performance.now() / 1000); tafeln.update(dt); updateEmojis(dt); updateBubbles(dt); updateGame(dt); kids.update(dt); cinema.update(); story.update(dt, state === 'play', { hud: $('mission').hidden, idle: !P.veh && !mission && !shopOpen && !guideOpen && !parentOpen && !kids.busy() && !cinema.open }); updateGuide(dt); updateParent(dt); garden.update(dt, t); farm.update(dt, t); weather.update(dt, t); town.update(dt, t); beauty.update(dt, t, night, weather.wx); updateParties(dt); camp.update(dt, t, night); { const kk = Math.max(weather.wx, combat.dim); if (Math.abs(kk - wxK) > .004) { wxK = kk; applyWx(); } } pool.update(dt, t); bade.update(dt, t); mplus.update(dt, t); themen.update(dt, t); schwamm.update(dt, t); raetsel.update(dt, t); play.update(dt, t); obby.update(dt, t); park.update(dt, t); tycoon.update(dt, t); rainbow.update(dt, t); pups.update(dt, t); dampf.update(dt, t); drachen.update(dt, t); prisma.update(dt, t); einsatz.update(dt, t); express.update(dt, t); parcours.update(dt); gadgets.update(dt, t); meta.update(dt, t); sendNet(dt); updateFlatsLife(dt); updateSleep(dt);
-    if (state === 'play') { fun.update(dt, t); combat.update(dt, t); } build.update(dt, t); vox.update(dt, t); atlantis.update(dt, t); zotik.update(dt, t); wald.update(dt); gear.update(); radio.update(dt, t); autoRadio.update(dt); wasch.update(dt); if (build.active && vox.count !== lastVC) { lastVC = vox.count; updateBuildCount(); }
+    if (state === 'play') { feel.update(dt, t); fun.update(dt, t); combat.update(dt, t); } build.update(dt, t); vox.update(dt, t); atlantis.update(dt, t); zotik.update(dt, t); wald.update(dt); gear.update(); radio.update(dt, t); autoRadio.update(dt); wasch.update(dt); if (build.active && vox.count !== lastVC) { lastVC = vox.count; updateBuildCount(); }
     W.update(t, dt, night); cozy.update(dt, t, P.x, P.z, P.y, atlIn || !!(innen && innen.inside)); fx.update(dt, renderer.domElement.height);
     tv.update(dt, t); updateCamera(dt);
     if (state === 'play') { hudTick -= dt; if (hudTick <= 0) { hudTick = .1; updateButtons(false); updateArrow(); updateGauge(); } }
@@ -2637,10 +2648,10 @@
     if (saveT > 0) { saveT -= dt; if (saveT <= 0) persist(); }
     if (state === 'play') { miniTick -= dt; if (miniTick <= 0) { miniTick = .08; drawMini(); } }
     if ((snapT -= dt) <= 0) { snapT = 2; snapFigures(); }
-    cullChars(dt); cullDetail(dt); cullFar(dt); updateContactShadows(); if (!tv.render()) renderer.render(scene, camera);
+    feel.after(); cullChars(dt); cullDetail(dt); cullFar(dt); updateContactShadows(); draw(dt);
   }
   spawnRC(true); for (const tv of BI.TOYVEH) if (save.owned.includes(tv)) spawnRC(true, tv);
-  $('loading').hidden = true; $('menu').hidden = false; if (!document.body.classList.contains('touch')) $('bStart').focus({ preventScroll: true });
+  { const L = $('loading'); L.hidden = true; if (!navigator.webdriver) { L.classList.add('out'); setTimeout(() => L.classList.remove('out'), 720); } } $('menu').hidden = false; if (!document.body.classList.contains('touch')) $('bStart').focus({ preventScroll: true });
   const resume = takeRecentSession();
   if (resume) {
     if (resume.mode === 'story' || resume.mode === 'free') { smode.setMode(resume.mode, true); syncMode(); }
@@ -2663,8 +2674,8 @@
   // Test-/Debug-Zugriff
   /* In der App eingebettet und im Vollbild liegt oben rechts deren Schließen-Knopf über unseren Knöpfen → Leiste etwas nach unten */
   { const hostFix = () => { let emb = false; try { emb = window.parent !== window; } catch (e) { emb = true; } document.body.classList.toggle('hostfs', emb && innerHeight > (screen.height || 0) * .88); }; hostFix(); addEventListener('resize', hostFix); }
-  const cozy = BI.Cozy ? BI.Cozy.build({ W, scene, eco: !!save.eco }) : { update() {} }; /* Gras im Wind + Blumenwiesen (js/gemuetlich.js) – nach allen Bauten, damit nichts in Häusern wächst */
-  window.__bi = { acc, museum, basteln, bachtal, wuensche, einstieg, konsole, themen, gear, wald, taschi, portale, flair, freunde, wunsch, huepf, dlg: () => dlg, openShop, shopItems: () => SHOP, buyItem, setEq, callVeh, vehicleList, kids, istory, setPet, pup, setPetHome, cheats, buch, bugs, kb, pad, smode, footNow, innen, tv, bade, mplus, schwamm, raetsel, schluessel, sammeln, gotHeart, giveHeart, remoteRooms, remote, get ride() { return ride; }, startRide, endRide, nearRide, life, home, radio, autoRadio, wasch, zotik, atlantis, vox, bauland, fussball, maerchen, schatz, DEST, tafeln, drachen, prisma, dampf, arcade, einsatz, pups, rainbow, story, cinema, charOpts, park, tycoon, pack, meta, gadgets, parcours, obby, express, answerOffer, get offer() { return offer; }, fun, fx, starMesh, play, npcLine, talkNpc, get bubbles() { return bubbles; }, W, scene, buildChar, npcs, sendParty, visitFlat, parties, weather: () => weather, kitchen, town, camp, combat, boardTrain, nearStation, room, flatNear, flatAct, flats, kids, cam, openGuide, setGuide, beamTo, get guide() { return guide; }, openParent, closeParent, applyEco, DEST, garden, farm, pool, placeNear, placeAct, saveNow, switchSlot, exportSlot, SLOT, get t() { return t; }, kids, mini, openGames, closeGames, startGame, get gamesOpen() { return gamesOpen; }, get emosN() { return emos.length; }, sendEmoji, startGame, get gm() { return gm; }, showEmoji, flats, FB, flatNear, flatAct, startSleep, goHome, openWard, closeWard, get sl() { return sl; }, get wardOpen() { return wardOpen; }, mySlot, setPet, pup, refreshPickers, net, remote, openMp, mpShow, say, range, rs, RG, nearRange, openRange, beginRange, exitRange, rangeShoot, hannes, SHIP, onDeck, nearChest, openChest, chestCd: () => chestCd, boat: boatV, renderQuick, closeQuick, pap, SHOP, buyItem, openShop, closeShop, get shopOpen() { return shopOpen; }, nearCounter, inShop, spawnRC, pup, fun, build, doPunch, platPeople, trainDoors, get pax() { return pax; }, toggleBuild: () => toggleBuild(), toggleEgo: () => toggleEgo(), doFun: k => doFun(k), P, W, cam, inp, keys, vehicles, train, trainVeh, stars, npcs, animals, get state() { return state; }, get mission() { return mission; }, get save() { return save; }, enter, leave, nearVehicle, startPlay, pause, setNight: n => { nightT = n; }, get quality() { return quality; }, renderer, camera, rainbow }; window.__biInitializing = false;
+  const cozy = BI.Cozy ? BI.Cozy.build({ W, scene, coarse, eco: !!save.eco }) : { update() {} }; /* Gras im Wind + Blumenwiesen (js/gemuetlich.js) – nach allen Bauten, damit nichts in Häusern wächst */
+  window.__bi = { feel, acc, museum, basteln, bachtal, wuensche, einstieg, konsole, themen, gear, wald, taschi, portale, flair, freunde, wunsch, huepf, dlg: () => dlg, openShop, shopItems: () => SHOP, buyItem, setEq, callVeh, vehicleList, kids, istory, setPet, pup, setPetHome, cheats, buch, bugs, kb, pad, smode, footNow, innen, tv, bade, mplus, schwamm, raetsel, schluessel, sammeln, gotHeart, giveHeart, remoteRooms, remote, get ride() { return ride; }, startRide, endRide, nearRide, life, home, radio, autoRadio, wasch, zotik, atlantis, vox, bauland, fussball, maerchen, schatz, DEST, tafeln, drachen, prisma, dampf, arcade, einsatz, pups, rainbow, story, cinema, charOpts, park, tycoon, pack, meta, gadgets, parcours, obby, express, answerOffer, get offer() { return offer; }, fun, fx, starMesh, play, npcLine, talkNpc, get bubbles() { return bubbles; }, W, scene, buildChar, npcs, sendParty, visitFlat, parties, weather: () => weather, kitchen, town, camp, combat, boardTrain, nearStation, room, flatNear, flatAct, flats, kids, cam, openGuide, setGuide, beamTo, get guide() { return guide; }, openParent, closeParent, applyEco, DEST, garden, farm, pool, placeNear, placeAct, saveNow, switchSlot, exportSlot, SLOT, get t() { return t; }, kids, mini, openGames, closeGames, startGame, get gamesOpen() { return gamesOpen; }, get emosN() { return emos.length; }, sendEmoji, startGame, get gm() { return gm; }, showEmoji, flats, FB, flatNear, flatAct, startSleep, goHome, openWard, closeWard, get sl() { return sl; }, get wardOpen() { return wardOpen; }, mySlot, setPet, pup, refreshPickers, net, remote, openMp, mpShow, say, range, rs, RG, nearRange, openRange, beginRange, exitRange, rangeShoot, hannes, SHIP, onDeck, nearChest, openChest, chestCd: () => chestCd, boat: boatV, renderQuick, closeQuick, pap, SHOP, buyItem, openShop, closeShop, get shopOpen() { return shopOpen; }, nearCounter, inShop, spawnRC, pup, fun, build, doPunch, platPeople, trainDoors, get pax() { return pax; }, toggleBuild: () => toggleBuild(), toggleEgo: () => toggleEgo(), doFun: k => doFun(k), P, W, cam, inp, keys, vehicles, train, trainVeh, stars, npcs, animals, get state() { return state; }, get mission() { return mission; }, get save() { return save; }, enter, leave, nearVehicle, startPlay, pause, setNight: n => { nightT = n; }, get quality() { return quality; }, renderer, camera, rainbow }; window.__biInitializing = false;
   if (/[?&]dbg=1\b/.test(location.search)) { const sc = document.createElement('script'); sc.src = 'js/dbg.js?v=1'; document.head.appendChild(sc); }
 })();
 

@@ -597,8 +597,8 @@ Eine bunte Hüpf-Insel über die Brücke im Westen (🧭 → „Hüpfland“). P
 - 🐟 Fische im Sammelbuch: 0 von 14 (am See & Strand angeln)
 - 🐞 Käfer im Sammelbuch: 0 von 14 (Kescher im Gras)
 - 🐚 Funde im Sammelbuch: 0 von 14 (glitzernde Stellen am Strand)
-- 🎪 Heute: Angelfest – Heute beißen die Fische besser – seltene sind dreimal so oft da, und die ersten 5 Fänge geben extra ⭐!
-- 🌟 Tagesglück: heute 🦪 Perlmuschel fangen (+2 ⭐)
+- 🏖️ Heute: Buddel-Fest – Heute glitzert der Strand an mehr Stellen – seltene Funde sind häufiger, die ersten 5 geben extra ⭐!
+- 🌟 Tagesglück: heute 🐢 Wasserschildi fangen (+2 ⭐)
 
 ### 🎬 Dampfer-Hafen
 

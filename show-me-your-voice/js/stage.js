@@ -4,8 +4,8 @@
   'use strict';
   const A = root.SMYVAudio, S = root.SMYV;
   const KEYMAP = { ArrowLeft: 0, KeyD: 0, KeyA: 0, ArrowDown: 1, KeyF: 1, KeyS: 1, ArrowUp: 2, KeyJ: 2, KeyW: 2, ArrowRight: 3, KeyK: 3, KeyL: 3 };
-  const COL = ['#3a86ff', '#22c55e', '#f4b400', '#ff4d8d'], COL_CB = ['#0072b2', '#009e73', '#e69f00', '#cc79a7'];
-  const SYM = ['◀', '▼', '▲', '▶'];
+  const COL = ['#2f7bff', '#22c55e', '#f4b400', '#ff3d8b'], COL_CB = ['#0072b2', '#009e73', '#e69f00', '#cc79a7'];
+  const SYM = ['◀', '▼', '▲', '▶'], F = '"Red Hat Display",system-ui,sans-serif';
   const CUES = [['👏', 'Klatschen'], ['🙌', 'Hände hoch'], ['💃', 'Tanzen'], ['🎤', 'Mikro ins Publikum']];
   const SCALE = [0, 2, 4, 5, 7, 9, 11, 12];
   const BASE = { tief: 48, mittel: 55, hoch: 60 };
@@ -89,7 +89,8 @@
     this.base = BASE[o.settings.range] || 55; this.vFloor = 0.01; this.vArm = true; this.vLast = -9;
     this._key = this.key.bind(this); this._keyup = this.keyup.bind(this); this._frame = this.frame.bind(this);
     this._vis = () => { if (document.hidden) this.pause(true); };
-    this._resize = () => this.resize();
+    this._resize = () => { this.resize(); if (this.paused && this.part) this.draw(this.now); };   // in der Pause gedreht: Bild neu zeichnen statt leer lassen
+    if (root.ResizeObserver) { this._ro = new ResizeObserver(() => { const r = this.cv.getBoundingClientRect(); if (!this.done && (Math.abs(r.width - this.w) > 1 || Math.abs(r.height - this.h) > 1)) this._resize(); }); this._ro.observe(this.cv); }   // Tasten ein-/ausgeblendet: Bild sonst verzerrt
     addEventListener('keydown', this._key); addEventListener('keyup', this._keyup);
     document.addEventListener('visibilitychange', this._vis); addEventListener('resize', this._resize);
     this.bindTouch();
@@ -147,6 +148,7 @@
     cancelAnimationFrame(this.raf); this.raf = 0; A.voiceOff();
     removeEventListener('keydown', this._key); removeEventListener('keyup', this._keyup);
     document.removeEventListener('visibilitychange', this._vis); removeEventListener('resize', this._resize);
+    if (this._ro) this._ro.disconnect();
     this.unbindTouch();
   };
   P.abort = function () { // Auftritt beenden: Rest zählt als verpasst
@@ -374,67 +376,82 @@
     c.textAlign = 'center'; c.textBaseline = 'middle';
     for (const f of this.fx) {
       const k = f.t / 0.8; c.globalAlpha = 1 - k; c.fillStyle = f.col;
-      c.font = `900 ${Math.round(22 * f.s * (1 + 0.2 * (1 - k)))}px system-ui,sans-serif`;
+      c.font = `900 ${Math.round(22 * f.s * (1 + 0.2 * (1 - k)))}px ${F}`;
       const hw = c.measureText(f.txt).width / 2 + 6;   // am Rand (schmales Handy) nicht abschneiden
       c.fillText(f.txt, Math.min(this.w - hw, Math.max(hw, f.x)), f.y - k * 40);
     }
     c.globalAlpha = 1;
     this.drawHud(now);
     if (now < 1.6 && p.title) { // Teil-Titel
-      c.globalAlpha = Math.min(1, (1.6 - now) * 2); c.fillStyle = 'rgba(8,6,30,.72)'; rr(c, w / 2 - 170, h * 0.3 - 40, 340, 80, 18); c.fill();
-      c.fillStyle = '#fff'; c.font = '800 22px system-ui,sans-serif'; c.fillText(p.title, w / 2, h * 0.3 - 10);
-      c.fillStyle = '#ffd23f'; c.font = '600 15px system-ui,sans-serif'; c.fillText(p.sub || '', w / 2, h * 0.3 + 18); c.globalAlpha = 1;
+      c.globalAlpha = Math.min(1, (1.6 - now) * 2); const tw = Math.min(w - 28, 460); c.fillStyle = '#ffc93c'; rr(c, w / 2 - tw / 2, h * 0.3 - 48, tw, 96, 24); c.fill();
+      c.fillStyle = '#251500'; c.font = `900 26px ${F}`; c.fillText(p.title, w / 2, h * 0.3 - 13, tw - 32);
+      c.font = `700 17px ${F}`; c.fillText(p.sub || '', w / 2, h * 0.3 + 21, tw - 32); c.globalAlpha = 1;
     }
-    const hl = this.o.hints && this.o.hints[this.pi];
-    if (hl) { const hn = hl.filter(x => now >= x.t && now < x.t + x.d).pop(); if (hn) { c.fillStyle = 'rgba(0,0,0,.7)'; rr(c, 16, h * 0.48, w - 32, 54, 14); c.fill(); c.fillStyle = '#fff'; c.font = '700 16px system-ui,sans-serif'; c.fillText(hn.text, w / 2, h * 0.48 + 27, w - 48); } }
+    const hl = this.o.hints && this.o.hints[this.pi], hn = hl && hl.filter(x => now >= x.t && now < x.t + x.d).pop();
+    if (hn) { c.fillStyle = '#fff'; c.font = `800 18px ${F}`; this.label(hn.text, h * 0.46, true); }
   };
+  // HUD: Fortschritt oben, Publikum links, Combo rechts – groß genug für den Fernseher
   P.drawHud = function (now) {
-    const c = this.cx, w = this.w, p = this.part;
-    c.fillStyle = 'rgba(255,255,255,.15)'; c.fillRect(0, 0, w, 5);
-    c.fillStyle = '#ffd23f'; c.fillRect(0, 0, w * Math.min(1, now / p.len), 5);
-    // Publikums-Energie
-    c.fillStyle = 'rgba(0,0,0,.45)'; rr(c, 10, 14, 120, 12, 6); c.fill();
-    const eg = c.createLinearGradient(10, 0, 130, 0); eg.addColorStop(0, '#ff4d8d'); eg.addColorStop(1, '#ffd23f');
-    c.fillStyle = eg; rr(c, 10, 14, Math.max(12, 120 * this.energy), 12, 6); c.fill();
-    c.fillStyle = '#fff'; c.font = '700 11px system-ui,sans-serif'; c.textAlign = 'left'; c.fillText('Publikum', 12, 36);
-    c.textAlign = 'right'; c.font = '900 20px system-ui,sans-serif';
-    if (p.type === 'rhythm' || p.type === 'cues') { c.fillText(this.combo > 1 ? this.combo + 'x Combo' : '', w - 12, 24); }
-    if (p.type === 'pitch') { c.fillText(Math.round(this.pitchT ? 100 * this.pitchGot / this.pitchT : 0) + ' % auf der Linie', w - 12, 24); }
-    if (this.o.bonus) { c.fillStyle = '#ffe680'; c.font = '800 16px system-ui,sans-serif'; c.fillText('⭐ ' + this.stars, w - 12, 48); }
-    c.textAlign = 'center';
-  };
-  P.drawRhythm = function (t) {
-    const c = this.cx, g = this.laneGeo(), col = this.colors, top = 50, hw3 = document.body.classList.contains('has3d');
-    if (!hw3) for (let i = 0; i < 4; i++) {
-      const x = g.x0 + i * g.lw;
-      c.fillStyle = this.held[i] ? 'rgba(255,255,255,.14)' : 'rgba(10,8,40,.38)'; c.fillRect(x + 2, top, g.lw - 4, this.h - top);
-      c.strokeStyle = col[i]; c.lineWidth = 3; c.globalAlpha = this.held[i] ? 1 : 0.55;
-      c.beginPath(); c.arc(x + g.lw / 2, g.hitY, Math.min(30, g.lw * 0.36), 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
-      c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '700 16px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(SYM[i], x + g.lw / 2, g.hitY);
+    const c = this.cx, w = this.w, p = this.part, u = Math.max(1, Math.min(1.5, w / 900)), x0 = 18, mw = Math.min(190 * u, w * 0.36);
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(0, 0, w, 4); c.fillStyle = '#ffc93c'; c.fillRect(0, 0, w * Math.min(1, now / p.len), 4);
+    c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = `800 ${Math.round(14 * u)}px ${F}`; c.fillText('Publikum', x0, 14 + 14 * u);
+    const n = 10, gap = 3, bw = (mw - gap * (n - 1)) / n, on = Math.round(this.energy * n), y = 22 + 14 * u, bh = 12 * u;   // zehn Segmente statt Balken: auf einen Blick lesbar
+    for (let i = 0; i < n; i++) { c.fillStyle = i < Math.max(1, on) ? (i < 2 && on <= 2 ? '#ff4d5e' : i > 7 ? '#ffc93c' : '#ff2f8e') : 'rgba(255,255,255,.2)'; rr(c, x0 + i * (bw + gap), y, bw, bh, 3); c.fill(); }
+    c.textAlign = 'right'; const xr = w - 18;
+    if ((p.type === 'rhythm' || p.type === 'cues') && this.combo > 1) {
+      const s = (this.combo >= 25 ? 58 : this.combo >= 10 ? 50 : 42) * u; c.fillStyle = this.combo >= 10 ? '#ffc93c' : '#fff';
+      c.font = `900 ${Math.round(s)}px ${F}`; c.fillText(this.combo, xr, 10 + s * 0.8); c.font = `800 ${Math.round(14 * u)}px ${F}`; c.fillText('Combo', xr, 10 + s * 0.8 + 18 * u);
     }
-    if (!hw3) c.fillStyle = 'rgba(255,255,255,.35)', c.fillRect(g.x0, g.hitY - 1, g.W, 2);
-    const rad = Math.min(26, g.lw * 0.32), span = g.hitY - top;
+    if (p.type === 'pitch') { c.fillStyle = '#fff'; c.font = `900 ${Math.round(38 * u)}px ${F}`; c.fillText(Math.round(this.pitchT ? 100 * this.pitchGot / this.pitchT : 0) + ' %', xr, 10 + 32 * u); c.font = `800 ${Math.round(14 * u)}px ${F}`; c.fillText('auf der Linie', xr, 10 + 50 * u); }
+    if (this.o.bonus) { c.fillStyle = '#ffe680'; c.font = `900 ${Math.round(20 * u)}px ${F}`; c.fillText('⭐ ' + this.stars, xr, 100 * u); }
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+  };
+  function shade(hex, f) { const n = parseInt(hex.slice(1), 16); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f))).toString(16).padStart(2, '0')).join(''); }
+  P.drawRhythm = function (t) {
+    const c = this.cx, g = this.laneGeo(), col = this.colors, top = 0, hw3 = document.body.classList.contains('has3d'), rad = Math.min(34, g.lw * 0.34), span = g.hitY - top;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    if (!hw3) {
+      c.fillStyle = 'rgba(8,10,26,.82)'; c.fillRect(g.x0, top, g.W, this.h - top);
+      for (let i = 0; i < 4; i++) {
+        const x = g.x0 + i * g.lw, cx = x + g.lw / 2;
+        if (this.held[i]) { const gr = c.createLinearGradient(0, g.hitY, 0, top); gr.addColorStop(0, col[i] + 'aa'); gr.addColorStop(1, col[i] + '00'); c.fillStyle = gr; c.fillRect(x, top, g.lw, this.h - top); }
+        if (i) { c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(x - 1, top, 2, this.h - top); }
+        c.lineWidth = 5; c.strokeStyle = this.held[i] ? '#fff' : col[i]; c.fillStyle = 'rgba(8,10,26,.9)'; c.beginPath(); c.arc(cx, g.hitY, rad + 4, 0, Math.PI * 2); c.fill(); c.stroke();
+      }
+    }
+    // Pfeile an den Treffer-Ringen, auch über der 3D-Bahn
+    c.font = `900 ${Math.round(rad * 0.75)}px ${F}`;
+    for (let i = 0; i < 4; i++) { const cx = g.x0 + (i + 0.5) * g.lw; c.fillStyle = '#fff'; c.shadowColor = '#000'; c.shadowBlur = hw3 ? 6 : 0; c.fillText(SYM[i], cx, g.hitY + 1); } c.shadowBlur = 0;
     if (!hw3) for (const n of this.notes) {
       const dt = n.t - t; if (dt > this.travel) break;
       if (n.st && n.st !== 4) continue; if (n.st === 4 && dt < -0.3) continue;
       const y = g.hitY - dt / this.travel * span, x = g.x0 + (n.lane + 0.5) * g.lw;
-      c.globalAlpha = n.st === 4 ? 0.3 : 1; c.fillStyle = col[n.lane];
-      c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#fff'; c.font = `900 ${Math.round(rad * 0.9)}px system-ui,sans-serif`; c.fillText(SYM[n.lane], x, y + 1);
+      c.globalAlpha = n.st === 4 ? 0.3 : 1;
+      c.fillStyle = shade(col[n.lane], 0.55); c.beginPath(); c.arc(x, y + 5, rad, 0, Math.PI * 2); c.fill();   // Spielstein mit Kante
+      c.fillStyle = col[n.lane]; c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill();
+      c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(x, y, rad - 4, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = '#fff'; c.fillText(SYM[n.lane], x, y + 1);
     }
     c.globalAlpha = 1;
     const s = this.shows.find(x => x.st === 0 && t >= x.t - 0.6 && t <= x.t + x.win);
     if (s) {
-      const k = Math.max(0, Math.min(1, (t - s.t) / s.win)), cx = this.w / 2, cy = this.h * 0.38;
-      c.fillStyle = 'rgba(20,6,40,.85)'; rr(c, cx - 160, cy - 70, 320, 140, 22); c.fill();
-      c.strokeStyle = '#ff8ad8'; c.lineWidth = 3; c.stroke();
-      c.fillStyle = '#ff8ad8'; c.font = '900 18px system-ui,sans-serif'; c.fillText(t < s.t ? 'GLEICH: SHOW-MOMENT!' : 'SHOW-MOMENT – JETZT!', cx, cy - 46);
-      c.font = '44px system-ui,sans-serif'; c.fillText(CUES[s.lane][0], cx - 60, cy + 6);
-      c.fillStyle = col[s.lane]; c.beginPath(); c.arc(cx + 50, cy + 6, 30, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#fff'; c.font = '900 26px system-ui,sans-serif'; c.fillText(SYM[s.lane], cx + 50, cy + 7);
-      c.font = '600 14px system-ui,sans-serif'; c.fillText(CUES[s.lane][1], cx, cy + 52);
-      if (t >= s.t) { c.strokeStyle = '#ffd23f'; c.lineWidth = 5; c.beginPath(); c.arc(cx + 50, cy + 6, 36, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); c.stroke(); }
-    }    if (this.mic) { c.fillStyle = 'rgba(255,255,255,.75)'; c.font = '600 13px system-ui,sans-serif'; c.fillText('🎙️ Sing jede Note an, wenn sie den Ring erreicht – Tasten gehen auch', this.w / 2, top - 14, this.w - 20); }
+      const k = Math.max(0, Math.min(1, (t - s.t) / s.win)), cx = this.w / 2, cy = this.h * 0.38, now = t >= s.t;
+      c.fillStyle = now ? '#ff2f8e' : '#14182f'; rr(c, cx - 170, cy - 84, 340, 168, 28); c.fill();
+      c.fillStyle = '#fff'; c.font = `900 22px ${F}`; c.fillText(now ? 'Jetzt: Show-Moment!' : 'Gleich: Show-Moment', cx, cy - 56);
+      c.font = `48px ${F}`; c.fillText(CUES[s.lane][0], cx - 62, cy + 6);
+      c.fillStyle = shade(col[s.lane], 0.55); c.beginPath(); c.arc(cx + 56, cy + 9, 33, 0, Math.PI * 2); c.fill(); c.fillStyle = col[s.lane]; c.beginPath(); c.arc(cx + 56, cy + 4, 33, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#fff'; c.font = `900 28px ${F}`; c.fillText(SYM[s.lane], cx + 56, cy + 5);
+      c.font = `700 16px ${F}`; c.fillText(CUES[s.lane][1], cx, cy + 60);
+      if (now) { c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.arc(cx + 56, cy + 4, 39, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); c.stroke(); }
+    }
+    if (this.mic) { c.fillStyle = '#fff'; c.font = `700 14px ${F}`; this.label('🎙️ Sing jede Note an, wenn sie den Ring erreicht. Tasten gehen auch.', this.h - 18); }
+  };
+  // Zeile mit dunkler Fläche, bricht auf schmalen Bildschirmen um statt zu stauchen
+  P.label = function (txt, y, up) {
+    const c = this.cx, max = Math.min(this.w - 48, 620), lines = ['']; txt.split(' ').forEach(x => { const l = lines[lines.length - 1], n = l ? l + ' ' + x : x; if (l && c.measureText(n).width > max) lines.push(x); else lines[lines.length - 1] = n; });
+    const lh = Math.round(parseInt(/(\d+)px/.exec(c.font)[1], 10) * 1.35), bw = Math.max(...lines.map(l => c.measureText(l).width)) + 36, bh = lines.length * lh + 16, y0 = up ? y : y - bh, f = c.fillStyle;
+    c.fillStyle = 'rgba(8,10,26,.9)'; rr(c, this.w / 2 - bw / 2, y0, bw, bh, 14); c.fill(); c.fillStyle = f; lines.forEach((l, i) => c.fillText(l, this.w / 2, y0 + 8 + lh * (i + 0.5)));
   };
   P.drawPitch = function (now) {
     const c = this.cx, w = this.w, h = this.h, px = w * 0.25, pps = Math.max(110, w * 0.2), y0 = h * 0.82, yr = h * 0.64;
@@ -452,9 +469,9 @@
     this.trail.forEach((lv, i) => { const x = px - (this.trail.length - i) * 3; if (i) c.lineTo(x, Y(lv)); else c.moveTo(x, Y(lv)); }); c.stroke();
     const on = this.curSeg && Math.abs(this.lv - this.curSeg.lv) <= 0.45 && this.voiced;
     c.fillStyle = on ? '#ffd23f' : '#ff8ad8'; c.beginPath(); c.arc(px, Y(this.lv), 15, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#1a0b2e'; c.font = '16px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🎤', px, Y(this.lv) + 1);
-    c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '600 13px system-ui,sans-serif';
-    c.fillText(this.mic ? (this.voiced ? 'Mikrofon hört dich' : 'Sing einfach los …') : 'Halte den Mikro-Punkt auf der blauen Linie: ▲ ▼ halten oder ziehen', w / 2, h * 0.93, w - 20);
+    c.fillStyle = '#1a0b2e'; c.font = '16px ' + F; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🎤', px, Y(this.lv) + 1);
+    c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '600 13px ' + F;
+    c.fillStyle = '#fff'; c.font = `700 15px ${F}`; this.label(this.mic ? (this.voiced ? 'Mikrofon hört dich' : 'Sing einfach los …') : 'Halte den Mikro-Punkt auf der blauen Linie: ▲ ▼ halten oder ziehen', h - 10);
   };
   P.drawCues = function (now) {
     const c = this.cx, g = this.laneGeo(), w = this.w, h = this.h;
@@ -462,15 +479,15 @@
     for (let i = 0; i < 4; i++) {
       const x = g.x0 + (i + 0.5) * g.lw;
       c.globalAlpha = 0.5; c.fillStyle = this.colors[i]; c.beginPath(); c.arc(x, g.hitY, Math.min(30, g.lw * 0.36), 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
-      c.font = '24px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(CUES[i][0], x, g.hitY);
+      c.font = '24px ' + F; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(CUES[i][0], x, g.hitY);
     }
     if (cu) {
       const k = (now - cu.t) / cu.win, cx = w / 2, cy = h * 0.4;
       c.fillStyle = 'rgba(20,6,40,.85)'; c.beginPath(); c.arc(cx, cy, 80, 0, Math.PI * 2); c.fill();
       c.strokeStyle = this.colors[cu.lane]; c.lineWidth = 8; c.beginPath(); c.arc(cx, cy, 70 + 50 * (1 - k), 0, Math.PI * 2); c.stroke();
-      c.font = '64px system-ui,sans-serif'; c.fillText(CUES[cu.lane][0], cx, cy + 2);
-      c.fillStyle = '#fff'; c.font = '700 16px system-ui,sans-serif'; c.fillText(CUES[cu.lane][1] + '  ' + SYM[cu.lane], cx, cy + 108);
-    } else { c.fillStyle = 'rgba(255,255,255,.6)'; c.font = '600 15px system-ui,sans-serif'; c.fillText('Achte auf das Publikum …', w / 2, h * 0.4); }
+      c.font = '64px ' + F; c.fillText(CUES[cu.lane][0], cx, cy + 2);
+      c.fillStyle = '#fff'; c.font = '700 16px ' + F; c.fillText(CUES[cu.lane][1] + '  ' + SYM[cu.lane], cx, cy + 108);
+    } else { c.fillStyle = 'rgba(255,255,255,.6)'; c.font = '600 15px ' + F; c.fillText('Achte auf das Publikum …', w / 2, h * 0.4); }
   };
   P.drawRival = function (now) {
     const p = this.part, k = Math.min(1, now / (p.len * 0.85));
