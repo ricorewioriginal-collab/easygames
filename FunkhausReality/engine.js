@@ -41,7 +41,7 @@ export function newGame({ cast, humans = [], seed = 1, format = 'klassik' }) {
   startWeek(G); return G;
 }
 /** Felder für Supermarkt, Bonusse und Hausregeln (fehlen in älteren Spielständen) */
-function ergaenze(G) { for (const [k, v] of [['marktBonus', 0], ['bonus', []], ['zwang', -1], ['straf', []], ['umschlag', null], ['anjo', -1], ['monstro', -1], ['wild', -1]]) if (G[k] === undefined) G[k] = Array.isArray(v) ? v.slice() : v; G.res.forEach(r => { for (const [k, v] of [['verw', 0], ['einkauf', 0], ['luxus', ''], ['luxusWeg', false], ['schutz', false], ['xepa', false], ['gh', -1], ['ghWeg', false], ['disq', false]]) if (r[k] === undefined) r[k] = v; }); return G; }
+function ergaenze(G) { for (const [k, v] of [['marktBonus', 0], ['proKopf', 2], ['bonus', []], ['zwang', -1], ['straf', []], ['umschlag', null], ['anjo', -1], ['monstro', -1], ['wild', -1]]) if (G[k] === undefined) G[k] = Array.isArray(v) ? v.slice() : v; G.res.forEach(r => { for (const [k, v] of [['verw', 0], ['einkauf', 0], ['luxus', ''], ['luxusWeg', false], ['schutz', false], ['xepa', false], ['gh', -1], ['ghWeg', false], ['disq', false]]) if (r[k] === undefined) r[k] = v; }); return G; }
 export const save = G => JSON.stringify(G);
 export function load(txt) { const G = typeof txt === 'string' ? JSON.parse(txt) : txt; if (!G || G.v !== 2 || !Array.isArray(G.res)) return null; hidden(G, 'rnd', rngFrom(G)); return ergaenze(G); }
 export const alive = G => G.res.filter(r => r.alive);
@@ -166,7 +166,7 @@ export function arenaResult(G, ranking, art) {
   return out;
 }
 /** Wochenaufgabe: Gemeinschaftswert 0…1 füllt die Haushaltskasse */
-export function aufgabe(G, wert) { const lux = rules(G).luxusbudget ? (wert > 0.5 ? 1.5 : 0.5) : 1, geld = Math.round((20 + wert * 80) * lux); G.kasse += geld; G.marktBonus += Math.round(wert * 10 * lux); alive(G).forEach(r => addMood(G, r.i, (wert - 0.45) * 16)); return geld; }
+export function aufgabe(G, wert) { const lux = rules(G).luxusbudget ? (wert > 0.5 ? 1.5 : 0.5) : 1, geld = Math.round((20 + wert * 80) * lux); G.kasse += geld; G.marktBonus += Math.round(wert * 6 * lux); alive(G).forEach(r => addMood(G, r.i, (wert - 0.45) * 16)); return geld; }
 
 // ---------------------------------------------------------------- Nominierung
 export const nomCandidates = (G, i) => inHouse(G).filter(r => r.i !== i && !r.immune).map(r => r.i);
@@ -245,13 +245,24 @@ export function kiTausch(G) { const c = G.chef, b = G.nominees.map(j => ({ j, s:
 export function buzzer(G, i, j, idx) { const J = G.res[j], ok = !J.ghWeg && J.gh === idx; if (ok) { J.ghWeg = true; addPop(G, i, 7); addPop(G, j, 3); addMood(G, i, 12); addMood(G, j, -16); addSym(G, j, i, -12); } else { addPop(G, i, -2); addMood(G, i, -8); } return ok; }
 
 // ---------------------------------------------------------------- Supermarkt: einer am Tag, Budget pro Bewohner
-/** Waren: p Preis · v Vorrat (Haushaltskasse) · alle Wirkung auf alle · nur Wirkung auf den Käufer */
+/** Waren: p Preis in Euro · v Vorrat (Haushaltskasse) · alle Wirkung auf alle · inv geht in die Tasche des Käufers */
 export const WAREN = {
-  brot: { p: 4, v: 6, alle: { hunger: 8 } }, nudeln: { p: 6, v: 12 }, dosen: { p: 3, v: 5, alle: { mood: -1 } }, kuehl: { p: 9, v: 10, alle: { hunger: 16, mood: 4 } }, obst: { p: 5, v: 4, alle: { energie: 9, mood: 2 } },
-  snack: { p: 5, alle: { mood: 7 } }, suess: { p: 5, inv: 'schoko', alle: { mood: 3 } }, haushalt: { p: 4, alle: { hygiene: 22 } }, kaffee: { p: 6, alle: { energie: 15, mood: 2 } }
+  toast: { p: 0.99, v: 5 }, hafer: { p: 0.69, v: 4, alle: { mood: -1 } }, nudeln: { p: 0.79, v: 5 }, sosse: { p: 1.19, v: 4 }, ketchup: { p: 1.49, v: 1, alle: { mood: 2 } }, chips: { p: 1.59, alle: { mood: 5 } },
+  grill: { p: 4.49, v: 8, alle: { hunger: 10, mood: 3 } }, wurst: { p: 1.79, v: 4, alle: { hunger: 5 } }, kaese: { p: 1.89, v: 4, alle: { hunger: 3 } }, dosen: { p: 1.39, v: 6, alle: { mood: -1 } }, kaffee: { p: 3.99, alle: { energie: 16, mood: 3 } }, haushalt: { p: 2.79, alle: { hygiene: 22 } },
+  schoko: { p: 1.19, inv: 'schoko', alle: { mood: 2 } }, creme: { p: 2.19, v: 2, alle: { mood: 4 } }, eier: { p: 1.99, v: 5, alle: { hunger: 4 } }, cola: { p: 1.29, alle: { energie: 5, mood: 2 } }, obst: { p: 1.99, v: 3, alle: { energie: 8, mood: 1 } }, kartoffeln: { p: 2.29, v: 11 }
 };
-export const PRO_KOPF = 4;
-export const marktBudget = G => Math.max(4, inHouse(G).length * PRO_KOPF + G.marktBonus);
+/** Was die Runde aus dem Einkauf kocht: das erste passende Gericht zählt */
+export const GERICHTE = [
+  [['grill', 'kartoffeln'], 'Grillteller mit Kartoffeln', { hunger: 18, mood: 8 }], [['nudeln', 'sosse', 'kaese'], 'Nudeln mit Soße und Käse', { hunger: 18, mood: 7 }], [['nudeln', 'sosse'], 'Nudeln mit Tomatensoße', { hunger: 14, mood: 4 }], [['eier', 'kartoffeln'], 'Bauernfrühstück', { hunger: 16, mood: 5 }], [['nudeln', 'ketchup'], 'Nudeln mit Ketchup', { hunger: 11, mood: 3 }],
+  [['toast', 'creme'], 'Süße Toasts für alle', { hunger: 8, mood: 7 }], [['toast', 'eier'], 'Rührei auf Toast', { hunger: 12, mood: 4 }], [['toast', 'wurst'], 'Belegte Toasts', { hunger: 10, mood: 2 }], [['toast', 'kaese'], 'Käsetoast', { hunger: 10, mood: 3 }], [['grill'], 'Grillfleisch pur', { hunger: 10, mood: 3 }], [['kartoffeln'], 'Pellkartoffeln', { hunger: 9, mood: 0 }],
+  [['nudeln'], 'Nudeln ohne alles', { hunger: 7, mood: -5 }], [['dosen'], 'Kalte Ravioli', { hunger: 7, mood: -3 }], [['toast'], 'Trockener Toast', { hunger: 5, mood: -4 }], [['hafer'], 'Haferbrei', { hunger: 5, mood: -5 }]
+];
+export const gericht = korb => { const g = GERICHTE.find(q => q[0].every(w => korb.includes(w))); return g ? { n: g[1], alle: g[2] } : { n: 'Nichts zu essen', alle: { mood: -8 } }; };
+export function auspacken(G, korb) { const g = gericht(korb); inHouse(G).forEach(r => { for (const k in g.alle) if (k === 'mood') addMood(G, r.i, g.alle.mood); else need(G, r.i, k, g.alle[k]); }); return g; }
+/** Glücksrad: Euro pro Bewohner. Die Felder stehen in dieser Reihenfolge auf dem Rad */
+export const RAD = [2, 1, 3, 1.5, 2, 1, 2.5, 1.5], euro = v => Math.round(v * 100) / 100;
+export function drehen(G) { const k = Math.floor(G.rnd() * RAD.length) % RAD.length; G.proKopf = RAD[k]; return k; }
+export const marktBudget = G => Math.max(3, euro(inHouse(G).length * (G.proKopf || 2) + G.marktBonus));
 /** Wer heute einkauft: wer am seltensten dran war, bei Gleichstand der Zufall */
 export function einkaeufer(G) { const l = inHouse(G), m = Math.min(...l.map(r => r.einkauf)), k = l.filter(r => r.einkauf === m); return pick(G, k).i; }
 /** Umschlag, der heute im Regal liegt: Budget, Schutz, Zwang, Rausschmiss, Wechsel oder ein Bonus */
@@ -262,25 +273,26 @@ export function umschlagLegen(G) {
 export function kaufe(G, i, ware) { const w = WAREN[ware]; G.kasse += w.v || 0; if (w.alle) inHouse(G).forEach(r => { for (const k in w.alle) if (k === 'mood') addMood(G, r.i, w.alle.mood); else need(G, r.i, k, w.alle[k]); }); if (w.inv) { const r = G.res[i]; r.inv = r.inv || {}; r.inv[w.inv] = (r.inv[w.inv] || 0) + 1; } }
 /** Umschlag einlösen. ziel: gewählte Person oder -1 */
 export function umschlag(G, i, art, ziel = -1) {
-  const r = G.res[i]; if (art === 'budget') G.marktBonus += 12; if (['party', 'getraenke', 'grill', 'spa'].includes(art)) G.bonus.push(art + (G.zaun ? ':' + (r.bau ? 1 : 0) : ''));
+  const r = G.res[i]; if (art === 'budget') G.marktBonus += 6; if (['party', 'getraenke', 'grill', 'spa'].includes(art)) G.bonus.push(art + (G.zaun ? ':' + (r.bau ? 1 : 0) : ''));
   if (art === 'schutz') { if (G.nominees.length) r.schutz = true; else r.immune = true; }
   if (art === 'zwang' && ziel >= 0) { if (G.nominees.length) { if (!G.res[ziel].immune && !G.nominees.includes(ziel)) { G.nominees.push(ziel); G.res[ziel].nominiert++; } } else G.zwang = ziel; addSym(G, ziel, i, -24); }
-  if (art === 'raus') { G.twists.rauswurf = 1; if (ziel >= 0) { evict(G, ziel); addPop(G, i, -5); inHouse(G).forEach(o => addSym(G, o.i, i, -5)); } else { addPop(G, i, 7); addMood(G, i, 6); G.marktBonus = Math.max(-8, G.marktBonus - 8); } }
+  if (art === 'raus') { G.twists.rauswurf = 1; if (ziel >= 0) { evict(G, ziel); addPop(G, i, -5); inHouse(G).forEach(o => addSym(G, o.i, i, -5)); } else { addPop(G, i, 7); addMood(G, i, 6); G.marktBonus = Math.max(-4, G.marktBonus - 4); } }
   if (art === 'wechsel' && ziel >= 0) { const a = r.bau; r.bau = G.res[ziel].bau; G.res[ziel].bau = a; addMood(G, i, r.bau ? -8 : 8); addMood(G, ziel, G.res[ziel].bau ? -12 : 12); addSym(G, ziel, i, G.res[ziel].bau ? -14 : 14); }
 }
 export const umschlagZiele = (G, i, art) => inHouse(G).filter(r => r.i !== i && (art === 'wechsel' ? r.bau !== G.res[i].bau : art === 'raus' ? r.human < 0 && !r.immune : !r.immune && !(art === 'zwang' && G.nominees.includes(r.i)))).map(r => r.i);
 export const kiZiel = (G, i, art) => { const k = umschlagZiele(G, i, art); if (!k.length) return -1; if (art === 'wechsel') return G.res[i].bau ? aiNominate(G, i, 1, k)[0] : k.slice().sort((a, b) => G.res[i].sym[b] - G.res[i].sym[a])[0]; if (art === 'raus' && !(has(G.res[i], 'intrigant') || has(G.res[i], 'ehrgeizig'))) return -1; return aiNominate(G, i, 1, k)[0]; };
 /** Einkauf eines Computer-Bewohners: gibt Einkaufsliste und Umschlag zurück */
 export function kiEinkauf(G, i) {
-  const r = G.res[i]; let b = marktBudget(G); const l = [], knapp = G.kasse < inHouse(G).length * 4; G.marktBonus = 0; r.einkauf++; const w = knapp ? ['nudeln', 'brot', 'nudeln', 'kuehl', 'dosen', 'obst', 'kaffee', 'haushalt'] : ['kuehl', 'haushalt', 'nudeln', 'kaffee', 'obst', 'snack', 'suess', 'brot'];
-  for (const k of w) if (WAREN[k].p <= b && l.length < 6) { b -= WAREN[k].p; l.push(k); kaufe(G, i, k); } G.marktBonus = Math.min(6, b); const u = G.umschlag && l.includes(G.umschlag.ware) ? G.umschlag.art : ''; return { liste: l, rest: b, umschlag: u };
+  const r = G.res[i]; let b = marktBudget(G); const l = [], knapp = G.kasse < inHouse(G).length * 4; G.marktBonus = 0; r.einkauf++;
+  const w = knapp ? ['nudeln', 'sosse', 'kartoffeln', 'toast', 'eier', 'nudeln', 'dosen', 'kaese', 'toast', 'obst'] : ['nudeln', 'sosse', ...[['grill', 'kartoffeln'], ['toast', 'creme'], ['eier', 'kartoffeln'], ['toast', 'kaese'], ['dosen', 'hafer']][Math.floor(G.rnd() * 5) % 5], ...[['kaffee', 'haushalt', 'schoko'], ['haushalt', 'chips', 'cola'], ['obst', 'ketchup', 'kaffee'], ['wurst', 'schoko', 'haushalt']][Math.floor(G.rnd() * 4) % 4], 'toast', 'obst'];
+  for (const k of w) if (WAREN[k].p <= b && l.length < 9) { b = euro(b - WAREN[k].p); l.push(k); kaufe(G, i, k); } const u = G.umschlag && l.includes(G.umschlag.ware) ? G.umschlag.art : ''; return { liste: l, rest: b, umschlag: u };
 }
 
 // ---------------------------------------------------------------- Hausregeln
 /** Verstoß melden: die Strafen steigern sich. Computer-Bewohner fliegen nie allein dadurch raus */
 export function verstoss(G, i) {
   const r = G.res[i]; r.verw++; addPop(G, i, -1.5); addMood(G, i, -4); let s = 'verwarnung';
-  if (r.verw === 2) { s = 'budget'; G.marktBonus -= 8; inHouse(G).forEach(o => addSym(G, o.i, i, -4)); }
+  if (r.verw === 2) { s = 'budget'; G.marktBonus -= 4; inHouse(G).forEach(o => addSym(G, o.i, i, -4)); }
   else if (r.verw === 3 && r.luxus && !r.luxusWeg) { s = 'luxus'; r.luxusWeg = true; addMood(G, i, -10); }
   else if (r.verw === 3 || r.verw === 4 || (r.verw > 4 && r.human < 0)) { s = G.straf.includes(i) || G.nominees.includes(i) || G.final ? 'verwarnung' : 'nominierung'; if (s === 'nominierung') { if (G.nominees.length) { G.nominees.push(i); r.nominiert++; } else G.straf.push(i); } if (r.human < 0) r.verw = 2; }
   else if (r.verw > 4) { s = 'raus'; r.disq = true; }
@@ -294,7 +306,7 @@ export function playSeason(G) {
   let guard = 0; while (G.phase !== 'ende' && guard++ < 60) playWeek(G); return G;
 }
 export function playWeek(G) {
-  const f = rules(G), markt = () => { umschlagLegen(G); const i = einkaeufer(G), e = kiEinkauf(G, i); if (e.umschlag) { const z = ['zwang', 'raus', 'wechsel'].includes(e.umschlag) ? kiZiel(G, i, e.umschlag) : -1; umschlag(G, i, e.umschlag, z); } for (const b of G.bonus.splice(0)) bonusWirkung(G, b); if (G.rnd() < 0.12) verstoss(G, pick(G, inHouse(G)).i); }, sh = a => a.slice().sort(() => G.rnd() - 0.5), tag = () => { markt(); inHouse(G).forEach(r => { for (let k = 0; k < 3; k++) { const p = aiAction(G, r.i); doAction(G, r.i, p.a, PAIR[p.a] ? p.t : -1); } }); leaks(G); endDay(G); };
+  const f = rules(G), markt = () => { umschlagLegen(G); drehen(G); const i = einkaeufer(G), e = kiEinkauf(G, i); auspacken(G, e.liste); if (e.umschlag) { const z = ['zwang', 'raus', 'wechsel'].includes(e.umschlag) ? kiZiel(G, i, e.umschlag) : -1; umschlag(G, i, e.umschlag, z); } for (const b of G.bonus.splice(0)) bonusWirkung(G, b); if (G.rnd() < 0.12) verstoss(G, pick(G, inHouse(G)).i); }, sh = a => a.slice().sort(() => G.rnd() - 0.5), tag = () => { markt(); inHouse(G).forEach(r => { for (let k = 0; k < 3; k++) { const p = aiAction(G, r.i); doAction(G, r.i, p.a, PAIR[p.a] ? p.t : -1); } }); leaks(G); endDay(G); };
   const rang = ids => ids.map(i => ({ i, s: fitness(G.res[i]) * (0.6 + G.rnd()) })).sort((a, b) => b.s - a.s).map(x => x.i);
   if (G.final) { tag(); if (f.jury) { arenaResult(G, rang(alive(G).map(r => r.i)), 'final'); finalJury(G); } else finalPublic(G); return; }
   tag(); if (alive(G).length <= 3) return nextWeek(G); { const R = rang(inHouse(G).map(r => r.i)); arenaResult(G, R, 'preis'); if (f.vip) vip(G); if (f.preis !== 'bereich') wechsel(G, wechselPlan(G, 'belohnung', { win: R[0] })); if (f.anjo && R[1] != null) { const a = kiAnjo(G, R[1]); anjo(G, R[1], a.schutz, a.monster); } } if (G.geheim >= 0) fromSecret(G); nominate(G); if (f.tausch) chefTausch(G, kiTausch(G)); if (G.twist === 'offen') openNom(G); wechsel(G, wechselPlan(G, 'nominierung')); tag();

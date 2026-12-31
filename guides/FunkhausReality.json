@@ -60,10 +60,21 @@
   {
    "t": "Supermarkt",
    "steps": [
-    "Einmal am Tag darf ein Bewohner einkaufen. Big Brother gibt ein Budget pro Kopf, dazu kommt erspieltes Geld.",
-    "Bist du dran, hast du 80 Sekunden. Geh zu den Regalen, nimm Waren mit und bezahle an der Kasse.",
+    "Einmal am Tag darf ein Bewohner einkaufen. Zuerst drehst du das Glücksrad: Es gibt ein bis drei Euro je Bewohner, dazu kommt erspieltes Geld.",
+    "Im Laden hast du 60 Sekunden. Nimm ein Teil aus dem Regal, trag es zur Kasse, scanne es und hol das nächste.",
+    "Es ist immer nur ein Teil in der Hand erlaubt. Ein zweites Teil spart Wege, aber wenn RicoReWi es sieht, kostet das einen Euro.",
+    "Reicht das Geld an der Kasse nicht, leg das Teil mit der zweiten Taste weg. Was am Ende nicht gescannt ist, bleibt im Laden.",
     "Oben stehen die Wünsche deiner Mitbewohner. Wer sie erfüllt, wird beliebter.",
-    "Zwischen den Waren kann ein Umschlag liegen: Nominierungsschutz, Zwangsnominierung, Rausschmiss, Bereichswechsel, mehr Budget oder ein Bonus."
+    "Danach packst du vor allen aus. Aus den Waren wird ein Gericht, das alle satt und froh macht oder eben nicht.",
+    "An einer Ware kann ein Umschlag kleben. Du liest den Brief vor versammelter Runde vor: Nominierungsschutz, Zwangsnominierung, Rausschmiss, Bereichswechsel, mehr Budget oder ein Bonus."
+   ]
+  },
+  {
+   "t": "Gemeinsame Aktivitäten und Bildschirme",
+   "steps": [
+    "Zweimal am Tag machen alle zusammen etwas: Morgensport, gemeinsames Essen, Karaoke, Wahrheit oder Pflicht, Kissenschlacht, Filmabend, Geschichten am Feuer, heißer Stuhl, Modenschau, Tanzkurs oder Ruhestunde. Der Tagesplan zeigt, wann.",
+    "Du entscheidest jedes Mal, wie du mitmachst. Bei manchen Aktivitäten zählt danach dein Timing.",
+    "In jedem Bereich hängt ein Bildschirm. Mehrmals am Tag zeigt er live den anderen Bereich, beim Einkauf den Supermarkt. Stell dich davor und wähle Fernsehen."
    ]
   },
   {
@@ -255,8 +266,11 @@
   {
    "t": "Supermarkt richtig nutzen",
    "list": [
-    "Kaufe zuerst die Wünsche, dann Nudeln und Brot. Das bringt den meisten Vorrat pro Euro.",
-    "Geh an der Kasse vorbei, bevor die Zeit abläuft, dann behältst du einen Teil des Restgelds für den nächsten Tag."
+    "Denk in Gerichten: Nudeln, Tomatensoße und Käse kosten zusammen unter vier Euro und machen alle satt und froh. Nudeln allein drücken die Laune.",
+    "Kartoffeln bringen den meisten Vorrat pro Euro. Mit Eiern werden sie zum Bauernfrühstück, mit Grillfleisch zum Grillteller.",
+    "Hol zuerst Waren aus den Regalen nahe der Kasse. Jeder Weg kostet Zeit, und in 60 Sekunden schaffst du etwa acht bis zehn Teile.",
+    "Beende den Einkauf an der Kasse mit leeren Händen. Bis zu zwei Euro Restgeld bleiben für den nächsten Tag.",
+    "Auf dem Bildschirm verrät dir ein Bewohner aus dem anderen Bereich manchmal, wen er nominieren will."
    ]
   }
  ],

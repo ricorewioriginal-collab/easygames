@@ -1,9 +1,11 @@
-/* Funkhaus – Ton: alles per WebAudio erzeugt (keine Audiodateien). */
+/* Funkhaus – Ton: alles per WebAudio erzeugt (Stimmen: stimme.js). */
+import { Stimme } from './stimme.js';
 let ac = null, master = null, noiseBuf = null, on = true;
 const hz = n => 440 * Math.pow(2, (n - 69) / 12);
-function ctx() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0.8; master.connect(ac.destination); noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } if (ac.state === 'suspended') ac.resume(); return ac; }
+function ctx() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0.8; master.connect(ac.destination); noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } Stimme.init(ac, master); if (ac.state === 'suspended') ac.resume(); return ac; }
 function note(f, d, type, v, at, o) { try { const c = ctx(), t = c.currentTime + (at || 0), os = c.createOscillator(), g = c.createGain(); o = o || {}; os.type = type || 'sine'; os.frequency.setValueAtTime(f, t); if (o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || 0.08, t + (o.atk || 0.01)); g.gain.exponentialRampToValueAtTime(0.0001, t + d); os.connect(g); g.connect(master); os.start(t); os.stop(t + d + 0.03); } catch (e) {} }
 function noise(d, v, at, f, type) { try { const c = ctx(), t = c.currentTime + (at || 0), s = c.createBufferSource(), g = c.createGain(), fl = c.createBiquadFilter(); s.buffer = noiseBuf; fl.type = type || 'bandpass'; fl.frequency.value = f || 2000; fl.Q.value = 0.7; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || 0.05, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(fl); fl.connect(g); g.connect(master); s.start(t, Math.random() * 0.5); s.stop(t + d + 0.05); } catch (e) {} }
+function stimmlaut(f, d, v, at, k, f1, f2) { try { const c = ctx(), t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * k, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + Math.min(0.06, d * 0.3)); g.gain.linearRampToValueAtTime(0.0001, t + d); for (const [q, m] of [[f1, 1], [f2, 0.5]]) { const b = c.createBiquadFilter(), h = c.createGain(); b.type = 'bandpass'; b.frequency.value = q * (0.92 + Math.random() * 0.16); b.Q.value = 6; h.gain.value = m; o.connect(b); b.connect(h); h.connect(g); } g.connect(master); o.start(t); o.stop(t + d + 0.03); } catch (e) {} }
 const g = f => (...a) => { if (on) f(...a); };
 export const SFX = {
   click: g(() => note(1200, 0.05, 'square', 0.03)),
@@ -30,9 +32,23 @@ export const SFX = {
   mikro: g(() => { noise(0.05, 0.12, 0, 900); noise(0.04, 0.1, 0.12, 1200); note(1000, 0.12, 'sine', 0.03, 0.25); }),
   murmel: g(() => { for (let i = 0; i < 5; i++) note(150 + Math.random() * 130, 0.09, 'triangle', 0.035, i * 0.1 + Math.random() * 0.03, { to: 130 + Math.random() * 120 }); }),
   schritt: g(() => noise(0.05, 0.03, 0, 260, 'lowpass')),
+  scan: g(() => { note(2350, 0.11, 'square', 0.045); note(2350, 0.13, 'sine', 0.08); }),
+  griff: g(() => { noise(0.09, 0.07, 0, 1300); noise(0.06, 0.05, 0.07, 3200, 'highpass'); }),
+  klack: g(() => { noise(0.02, 0.12, 0, 2400); note(420, 0.03, 'square', 0.03); }),
+  papier: g(() => { for (let i = 0; i < 7; i++) noise(0.05 + Math.random() * 0.06, 0.05, i * 0.08 + Math.random() * 0.04, 3800 + Math.random() * 2600, 'highpass'); }),
+  pfeife: g(() => { for (let i = 0; i < 12; i++) note(2700 + (i % 2) * 190, 0.045, 'sine', 0.05, i * 0.035); noise(0.45, 0.02, 0, 3000, 'highpass'); }),
+  trommel: g(() => { for (let i = 0; i < 26; i++) noise(0.05, 0.03 + i * 0.0028, i * 0.045, 330 + (i % 2) * 90, 'bandpass'); note(70, 0.6, 'sine', 0.2, 1.2, { to: 40 }); noise(0.9, 0.09, 1.2, 5200, 'highpass'); }),
+  geschirr: g(() => { for (let i = 0; i < 9; i++) { const f = 2100 + Math.random() * 2600, t = Math.random() * 1.6; note(f, 0.16, 'sine', 0.03, t); note(f * 2.71, 0.07, 'sine', 0.014, t); } }),
+  puff: g(() => { for (let i = 0; i < 4; i++) { noise(0.14, 0.13, i * 0.3 + Math.random() * 0.08, 340, 'lowpass'); noise(0.2, 0.03, i * 0.3 + 0.03, 2200); } }),
+  tv: g(() => { noise(0.22, 0.06, 0, 5200, 'highpass'); note(9000, 0.25, 'sine', 0.012, 0, { to: 12000 }); note(660, 0.2, 'triangle', 0.05, 0.2); note(990, 0.3, 'triangle', 0.05, 0.32); }),
+  /* Stimmen einer Gruppe: Quelle mit zwei Formanten, je Person eigene Tonhöhe */
+  jubel: g(() => { for (let i = 0; i < 7; i++) stimmlaut(180 + Math.random() * 230, 0.7 + Math.random() * 0.6, 0.05, Math.random() * 0.25, 1.25, 780, 1250); SFX.clap(1.5); noise(1.5, 0.035, 0, 1500); }),
+  raunen: g(() => { for (let i = 0; i < 6; i++) stimmlaut(110 + Math.random() * 130, 0.9 + Math.random() * 0.4, 0.045, Math.random() * 0.2, 0.72, 460, 820); }),
+  lachen: g(() => { for (let q = 0; q < 4; q++) { const f = 150 + Math.random() * 190, s = Math.random() * 0.3; for (let i = 0; i < 6; i++) stimmlaut(f * (1.12 - i * 0.03), 0.09, 0.055, s + i * 0.16, 0.86, 720, 1300); } }),
+  applaus: g(() => { SFX.clap(2.6); noise(2.6, 0.03, 0, 2300); }),
   jingle: g(() => { [72, 74, 76, 79, 76, 79, 84].forEach((n, i) => note(hz(n), 0.28, 'triangle', 0.07, i * 0.13)); })
 };
-export const Audio_ = { unlock() { try { ctx(); } catch (e) {} }, setOn(v) { on = v; }, get on() { return on; } };
+export const Audio_ = { unlock() { try { ctx(); } catch (e) {} }, setOn(v) { on = v; Stimme.setOn(v && Stimme.gewollt !== false); }, get on() { return on; } };
 
 /** Raumklang: Wasser am Pool, Knistern am Feuer, Grillen in der Nacht, Partybeat. Lautstärke 0…1 je Quelle, jeden halben Moment nachgeführt */
 const RK = {}; let beatT = 0;
