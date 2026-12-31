@@ -31,28 +31,29 @@
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .45, 640);
   const hemi = new THREE.HemisphereLight(0xfff4e2, 0x7f9f5a, .74), sun = new THREE.DirectionalLight(0xffe8c2, .82);
   sun.position.set(60, 100, 40); scene.add(hemi, sun, sun.target);
+  const NG = BI.NG; NG.init({ renderer, scene, sun, coarse, tier: quality < 1 ? 0 : quality < 2 ? 1 : 2 });
   scene.fog = new THREE.Fog(0xcfe9ff, 130, 520);
   const skyGeo = new THREE.SphereGeometry(700, 48, 24), skyCol = new Float32Array(skyGeo.attributes.position.count * 3);
   skyGeo.setAttribute('color', new THREE.BufferAttribute(skyCol, 3));
-  const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); sky.renderOrder = -1; scene.add(sky);
+  const sky = new THREE.Mesh(skyGeo, NG.on ? NG.skyMat() : new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); sky.renderOrder = -1; scene.add(sky);
   const starPts = (() => { const n = 160, p = new Float32Array(n * 3), r = BI.rng(5); for (let i = 0; i < n; i++) { const a = r() * TAU, e = .15 + r() * 1.2, d = 650; p[i * 3] = Math.sin(a) * Math.cos(e) * d; p[i * 3 + 1] = Math.sin(e) * d; p[i * 3 + 2] = Math.cos(a) * Math.cos(e) * d; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const m = new THREE.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }); const pts = new THREE.Points(g, m); scene.add(pts); return pts; })();
   const DAY = { top: new THREE.Color(0x58b4ff), hor: new THREE.Color(0xe4f3ff), fog: new THREE.Color(0xdcefff), hs: new THREE.Color(0xfff4e2), hg: new THREE.Color(0x7f9f5a), sun: new THREE.Color(0xffe8c2), wat: new THREE.Color(0x3aa8e8) };
   const NIGHT = { top: new THREE.Color(0x070d2a), hor: new THREE.Color(0x2a3a6a), fog: new THREE.Color(0x1a2548), hs: new THREE.Color(0x7f93d8), hg: new THREE.Color(0x3a4468), sun: new THREE.Color(0xa9bbff), wat: new THREE.Color(0x14407a) };
   const tmpC = new THREE.Color(), tmpD = new THREE.Color();
   let night = save.night ? 1 : 0, nightT = night;
+  const mix2 = (a, b, out) => out.copy(a).lerp(b, night);
   let atlIn = false; /* unter der Erde (Atlantis) */
   let wxK = 0; const GREY = new THREE.Color(0x9aa6b4);
   /* Wetter-Dämpfung: Himmel, Nebel und Licht werden grauer (billig, ohne den Himmel neu zu färben) */
   function applyWx() {
-    sky.material.color.setScalar(1 - .38 * wxK); mix2(DAY.fog, NIGHT.fog, scene.fog.color); scene.fog.color.lerp(tmpC.copy(GREY).multiplyScalar(1 - night * .8), wxK * .6); scene.background = scene.fog.color;
+    if (!NG.on) sky.material.color.setScalar(1 - .38 * wxK); else { const u = NG.U; mix2(DAY.top, NIGHT.top, u.biSky.value).lerp(tmpC.setHex(0x8fa3b8).multiplyScalar(1 - night * .8), wxK * .7); mix2(DAY.hor, NIGHT.hor, u.biHor.value).lerp(tmpC.setHex(0xc2ccd6).multiplyScalar(1 - night * .8), wxK * .7); u.biGnd.value.copy(hemi.groundColor); } mix2(DAY.fog, NIGHT.fog, scene.fog.color); scene.fog.color.lerp(tmpC.copy(GREY).multiplyScalar(1 - night * .8), wxK * .6); scene.background = scene.fog.color;
     hemi.intensity = BI.lerp(.74, .62, night) * (1 - .22 * wxK); sun.intensity = BI.lerp(.85, .4, night) * (1 - .6 * wxK);
     if (atlIn) applyAtl();
   }
   /* Atlantis: Höhle statt Himmel – Hauptwelt-Meshes aus (spart GPU), Nebel/Licht bläulich, kein Wetter */
   function applyAtl() { scene.fog.color.setHex(0x06304a); scene.fog.near = 50; scene.fog.far = 380; scene.background = scene.fog.color; hemi.color.setHex(0xa6dcf0); hemi.groundColor.setHex(0x1b4a66); hemi.intensity = .68; sun.color.setHex(0x9fd8ff); sun.intensity = .3; }
   function setAtlMood(on) { atlIn = on; sky.visible = starPts.visible = !on; if (W.clouds) W.clouds.visible = !on; weather.indoor = on; for (const m of W.bigMeshes) m.visible = !on; document.body.classList.toggle('underground', on); if (on) applyAtl(); else { scene.fog.near = 130; scene.fog.far = 520; applyNight(); } }
-  const mix2 = (a, b, out) => out.copy(a).lerp(b, night);
-  function applyNight() {
+    function applyNight() {
     const n = night, mix = (a, b, out) => out.copy(a).lerp(b, n);
     const pos = skyGeo.attributes.position;
     for (let i = 0; i < pos.count; i++) { const y = clamp(pos.getY(i) / 700, 0, 1), k = Math.pow(y, .6); tmpC.copy(DAY.hor).lerp(NIGHT.hor, n); tmpD.copy(DAY.top).lerp(NIGHT.top, n); tmpC.lerp(tmpD, k); skyCol[i * 3] = tmpC.r; skyCol[i * 3 + 1] = tmpC.g; skyCol[i * 3 + 2] = tmpC.b; }
@@ -2492,14 +2493,14 @@
   const EGO_HIDE = new Set(['ambulance', 'bus', 'fire', 'dino', 'heli', 'ice', 'funkenballon', 'keymobil', 'skate', 'rollator', 'rc', 'rcheli', 'wannenmobil', 'wolke']);
   function updateCamera(dt) {
     const v = P.veh || (ride ? rideHost() : null); let tx, ty, tz, dist, pitch = cam.pitch;
-    if (rs.ui === 'play' && state === 'play') { camera.position.set(RG.x + .9, 2.25, RG.z + 2.7); camera.lookAt(RG.x, 1.75, -88); cam.x = RG.x; cam.y = 2.25; cam.z = RG.z + 2.7; sun.position.set(RG.x + 60, 100, RG.z + 40); sun.target.position.set(RG.x, 0, RG.z); sky.position.set(RG.x, 0, RG.z); return; }
+    if (rs.ui === 'play' && state === 'play') { camera.position.set(RG.x + .9, 2.25, RG.z + 2.7); camera.lookAt(RG.x, 1.75, -88); cam.x = RG.x; cam.y = 2.25; cam.z = RG.z + 2.7; NG.on || sun.position.set(RG.x + 60, 100, RG.z + 40); NG.on || sun.target.position.set(RG.x, 0, RG.z); sky.position.set(RG.x, 0, RG.z); return; }
     if (state === 'menu') { if (!(creating && orbitOff)) cam.yaw += dt * (creating ? .5 : .25); tx = P.x; ty = creating ? (innerHeight > innerWidth ? -1.05 : .7) : 1.1; tz = P.z; dist = creating ? 5.2 : 4.8; pitch = creating ? .1 : .22; }
     else if (wardOpen && !v) { cam.yaw += dt * (orbitOff ? 0 : .5); tx = P.x; ty = P.y + (innerHeight > innerWidth ? -1.05 : .7); tz = P.z; dist = 5.2; pitch = .1; }
     else if (v) {
       if (cam.ego && state === 'play') {
         const e = EYE[v.isTrain ? 'train' : v.type] || [0, 1.4, .4], ex = v.x + Math.sin(v.h) * e[2], ez = v.z + Math.cos(v.h) * e[2], ey = (v.y || 0) + e[1], yaw = v.h + cam.egoOff;
         if (drag.id == null) cam.egoOff = BI.damp(cam.egoOff, 0, 2.5, dt); if (v.spec.open) char.group.visible = false; if (EGO_HIDE.has(v.type)) v.root.visible = false; /* Kamera säße sonst im Modell (graue/bunte Flächen statt Aussicht) */
-        camera.position.set(ex, ey, ez); camera.lookAt(ex + Math.sin(yaw) * 10, ey - .9 + (v.isTrain ? 0 : 0), ez + Math.cos(yaw) * 10); cam.x = ex; cam.y = ey; cam.z = ez; cam.dist = 3; sun.position.set(ex + 60, 100, ez + 40); sun.target.position.set(ex, 0, ez); sky.position.set(ex, 0, ez); return;
+        camera.position.set(ex, ey, ez); camera.lookAt(ex + Math.sin(yaw) * 10, ey - .9 + (v.isTrain ? 0 : 0), ez + Math.cos(yaw) * 10); cam.x = ex; cam.y = ey; cam.z = ez; cam.dist = 3; NG.on || sun.position.set(ex + 60, 100, ez + 40); NG.on || sun.target.position.set(ex, 0, ez); sky.position.set(ex, 0, ez); return;
       }
       if (v.spec.open) char.group.visible = true;
       tx = v.x; tz = v.z; ty = (v.y || 0) + (v.isTrain ? 3 : 1.3); dist = Math.max(v.type === 'heli' ? 20 : v.type === 'keymobil' ? 16 : v.type === 'drake' ? 17 : v.spec.remote ? 7 : v.isTrain ? 15 : v.r > 2 ? 13 : Math.max(7, v.r * 4), (v.spec.cam || 9) * cam.zoom); if (v.isTrain) pitch = Math.max(pitch, .4);
@@ -2523,7 +2524,7 @@
     camera.position.set(cam.x, Math.max(.8, cam.y), cam.z);
     if (cam.shake > 0) { cam.shake -= dt; camera.position.x += (Math.random() - .5) * .25; camera.position.y += (Math.random() - .5) * .25; }
     if (state === 'menu' && (innerWidth > 860 || (!creating && innerWidth > 640 && innerWidth > innerHeight * 1.3))) camera.lookAt(tx + Math.cos(cam.yaw) * 1.5, ty + .2, tz - Math.sin(cam.yaw) * 1.5); else camera.lookAt(tx, ty + .4, tz);
-    sun.position.set(tx + 60, 100, tz + 40); sun.target.position.set(tx, 0, tz);
+    NG.on || sun.position.set(tx + 60, 100, tz + 40); NG.on || sun.target.position.set(tx, 0, tz);
     sky.position.set(tx, 0, tz);
   }
 
@@ -2599,6 +2600,10 @@
       if (far) { if (o.layers.mask === 1) { o.layers.mask = 0; o.userData.fc = 1; } } else if (o.userData.fc) { o.userData.fc = 0; if (o.layers.mask === 0) o.layers.mask = 1; } }
   }
   /* Stabil: ein Fehler in einem einzelnen Spielteil hält das Bild nicht mehr an – das Bild wird trotzdem gezeichnet, der Fehler einmal gemeldet */
+  function draw(dt) {
+    const c = camera.position; if (dt && NG.on) { const v = P.veh, far = Math.min(16, cam.dist * 1.6), fx0 = (v ? v.x : P.x), fz0 = (v ? v.z : P.z); NG.frame(dt, t, fx0 - Math.sin(cam.yaw) * far, fz0 - Math.cos(cam.yaw) * far, night, wxK, atlIn); }
+    if (NG.on) renderer.info.reset(); if (tv.render()) return; if (NG.render) NG.render(scene, camera); else renderer.render(scene, camera);
+  }
   const frameErr = new Set();
   function frame(now) {
     try { frameStep(now); } catch (e) {
@@ -2616,12 +2621,12 @@
       const avg = fpsAcc / fpsN; fpsAcc = fpsN = 0;
       if (state === 'play' && save.gfx !== 'sharp') {
         /* erst unter ~28 Bildern/s gröber, schon ab ~42 Bildern/s wieder schärfer (vorher: gröber ab 37, schärfer erst ab 57 – viele Geräte blieben dauerhaft pixelig) */
-        if (avg > .036) { fastCount = 0; if (++lowCount >= 2 && quality < 3) { quality++; lowCount = 0; resize(); } }
+        if (avg > .036) { fastCount = 0; if (++lowCount >= 2 && quality < 3) { quality++; lowCount = 0; NG.on && NG.setTier(Math.max(NG.tier, quality < 1 ? 0 : quality < 3 ? 1 : 2)); resize(); } }
         else if (avg < .024 && quality > baseQuality()) { lowCount = 0; if (++fastCount >= 4) { quality--; fastCount = 0; resize(); } }
         else { lowCount = 0; fastCount = 0; }
       }
     }
-    if (state === 'pause') { updateParent(dt); tv.update(dt, t); if (!tv.render()) renderer.render(scene, camera); return; } // Eltern-Knopf (gedrückt halten) liegt im Pause-Menü
+    if (state === 'pause') { updateParent(dt); tv.update(dt, t); draw(); return; } // Eltern-Knopf (gedrückt halten) liegt im Pause-Menü
     t += dt;
     if (mini.active) { mini.update(dt); updateGame(dt); kids.update(dt); sendNet(dt); if (state !== 'menu') A.music(dt, night > .5, (() => { const mg = mini.GAMES[mini.kind]; return mg && 'zone' in mg ? mg.zone : 'insel'; })()); return; }
     if (Math.abs(nightT - night) > .002) { night += clamp(nightT - night, -dt * .8, dt * .8); applyNight(); }
@@ -2637,7 +2642,7 @@
     if (saveT > 0) { saveT -= dt; if (saveT <= 0) persist(); }
     if (state === 'play') { miniTick -= dt; if (miniTick <= 0) { miniTick = .08; drawMini(); } }
     if ((snapT -= dt) <= 0) { snapT = 2; snapFigures(); }
-    cullChars(dt); cullDetail(dt); cullFar(dt); updateContactShadows(); if (!tv.render()) renderer.render(scene, camera);
+    cullChars(dt); cullDetail(dt); cullFar(dt); updateContactShadows(); draw(dt);
   }
   spawnRC(true); for (const tv of BI.TOYVEH) if (save.owned.includes(tv)) spawnRC(true, tv);
   $('loading').hidden = true; $('menu').hidden = false; if (!document.body.classList.contains('touch')) $('bStart').focus({ preventScroll: true });

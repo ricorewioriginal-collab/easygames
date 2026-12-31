@@ -787,7 +787,7 @@ BI.buildWorld = function (scene) {
   const clouds = new THREE.Group(), cb = new BI.Batch();
   for (let i = 0; i < 16; i++) { const a = rnd() * BI.TAU, d = rr(40, 280), y = rr(55, 95), x = Math.sin(a) * d, z = Math.cos(a) * d; for (let k = 0; k < 4; k++) cb.sph(x + k * rr(5, 8), y + rr(-2, 2), z + rr(-3, 3), rr(6, 11), 0xffffff, 1, 1, .55, 1); }
   const cloudMat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x555a66 });
-  clouds.add(cb.mesh(cloudMat)); scene.add(clouds); W.clouds = clouds; W.cloudMat = cloudMat;
+  if (!BI.NG.on) clouds.add(cb.mesh(cloudMat)); /* neu: Wolken malt der Himmel (nextgen.js) */ scene.add(clouds); W.clouds = clouds; W.cloudMat = cloudMat;
   const water = new THREE.Mesh(new THREE.CircleGeometry(900, 40), new THREE.MeshLambertMaterial({ color: 0x3aa8e8 }));
   if (BI.ATLANTIS && BI.ATLANTIS.pit) { /* Wasser mit Loch über der Atlantis-Treppe, sonst läge das Meer über den Stufen */
     const q = BI.ATLANTIS.pit, sh = new THREE.Shape(), ho = new THREE.Path(), c = [[-.2, -6.2], [q.L + q.land + 2, -6.2], [q.L + q.land + 2, 6.2], [-.2, 6.2]].map(([t, l]) => { const r = BI.ATLANTIS.pitPt(t, l); return [r[0], -r[1]]; });
@@ -796,7 +796,7 @@ BI.buildWorld = function (scene) {
   water.rotation.x = -Math.PI / 2; water.position.y = -.35; scene.add(water); W.water = water; W.bigMeshes.push(water);
   BI.prettyWater(water);
   const foam = new THREE.Mesh(new THREE.RingGeometry(K.R + 8, K.R + 16, 64), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .45, depthWrite: false }));
-  foam.rotation.x = -Math.PI / 2; foam.position.y = -.2; scene.add(foam); W.foam = foam; W.bigMeshes.push(foam);
+  foam.rotation.x = -Math.PI / 2; foam.position.y = -.2; if (BI.NG.on) foam.material.visible = false; scene.add(foam); W.foam = foam; W.bigMeshes.push(foam);
   { const f2 = new THREE.Mesh(new THREE.RingGeometry(W.city.R + 7, W.city.R + 13, 56), foam.material); f2.rotation.x = -Math.PI / 2; f2.position.set(W.city.x, -.2, W.city.z); scene.add(f2); const f3 = new THREE.Mesh(new THREE.RingGeometry(W.park.R + 7, W.park.R + 13, 56), foam.material); f3.rotation.x = -Math.PI / 2; f3.position.set(W.park.x, -.2, W.park.z); scene.add(f3); const f4 = new THREE.Mesh(new THREE.RingGeometry(W.rainbow.R + 7, W.rainbow.R + 13, 56), foam.material); f4.rotation.x = -Math.PI / 2; f4.position.set(W.rainbow.x, -.2, W.rainbow.z); scene.add(f4); const f5 = new THREE.Mesh(new THREE.RingGeometry(W.pups.R + 7, W.pups.R + 13, 56), foam.material); f5.rotation.x = -Math.PI / 2; f5.position.set(W.pups.x, -.2, W.pups.z); scene.add(f5); const f6 = new THREE.Mesh(new THREE.RingGeometry(W.dampf.R + 7, W.dampf.R + 13, 56), foam.material); f6.rotation.x = -Math.PI / 2; f6.position.set(W.dampf.x, -.2, W.dampf.z); scene.add(f6); const f7 = new THREE.Mesh(new THREE.RingGeometry(W.drachen.R + 7, W.drachen.R + 13, 56), foam.material); f7.rotation.x = -Math.PI / 2; f7.position.set(W.drachen.x, -.2, W.drachen.z); scene.add(f7); const f8 = new THREE.Mesh(new THREE.RingGeometry(W.bauland.R + 7, W.bauland.R + 13, 96), foam.material); f8.rotation.x = -Math.PI / 2; f8.position.set(W.bauland.x, -.2, W.bauland.z); scene.add(f8); for (const I of W.isles || []) { const fi = new THREE.Mesh(new THREE.RingGeometry(I.R + 7, I.R + 13, 56), foam.material); fi.rotation.x = -Math.PI / 2; fi.position.set(I.x, -.2, I.z); scene.add(fi); } }
 
   /* ---------- Meshes ---------- */
@@ -805,7 +805,7 @@ BI.buildWorld = function (scene) {
   /* Insel in Kacheln (80 m): nur sichtbare Kacheln werden gezeichnet (vorher ~390 000 Dreiecke pro Bild, auch hinter der Kamera) */
   W.deco = new BI.HeightMap(); /* Oberkante der Bodenbeläge für W.groundY */
   for (const stMesh of BI.layerMeshes(st, 80, W.deco)) { scene.add(stMesh); W.bigMeshes.push(stMesh); }
-  W.winMat = new THREE.MeshBasicMaterial({ color: 0x9fd8ff }); W.lampMat = new THREE.MeshBasicMaterial({ color: 0xdcdcdc });
+  W.winMat = BI.NG.on ? new THREE.MeshPhongMaterial({ color: 0x5f8fb4, shininess: 90 }) : new THREE.MeshBasicMaterial({ color: 0x9fd8ff }); W.lampMat = new THREE.MeshBasicMaterial({ color: 0xdcdcdc });
   for (const m of [...BI.chunkMeshes(win, W.winMat, 96), ...BI.chunkMeshes(lamp, W.lampMat, 128)]) { scene.add(m); W.bigMeshes.push(m); }
   // Leuchtturm-Strahl (nur nachts)
   { const bg = new THREE.ConeGeometry(14, 80, 12, 1, true); bg.translate(0, -40, 0); bg.rotateX(Math.PI / 2); // Spitze am Ursprung, Öffnung nach +z
@@ -854,7 +854,7 @@ BI.buildWorld = function (scene) {
     W.beam.rotation.y = t * .8; W.beamMat.opacity = night * .18; W.beam.visible = night > .05;
   };
   W.setNight = function (n) {
-    W.winMat.color.setHex(0x9fd8ff).lerp(new THREE.Color(0xffd36e), n); W.lampMat.color.setHex(0xdcdcdc).lerp(new THREE.Color(0xfff0a0), n);
+    if (BI.NG.on) W.winMat.emissive.setHex(0xffc35a).multiplyScalar(n); else W.winMat.color.setHex(0x9fd8ff).lerp(new THREE.Color(0xffd36e), n); W.lampMat.color.setHex(0xdcdcdc).lerp(new THREE.Color(0xfff0a0), n);
     W.cloudMat.emissive.setHex(0x555a66).lerp(new THREE.Color(0x0e1224), n);
   };
   W.minimap = function (ctx, S) {

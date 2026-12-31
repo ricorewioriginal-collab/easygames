@@ -123,7 +123,7 @@ BI.Cozy = (function () {
   const uT = { value: 0 };
   function windMat() {
     const m = new THREE.MeshLambertMaterial({ vertexColors: true });
-    m.onBeforeCompile = sh => { sh.uniforms.uT = uT; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);\n#else\nvec3 ip = vec3(0.0);\n#endif\nfloat sw = (sin(uT * 1.6 + ip.x * .31 + ip.z * .23) * .6 + sin(uT * 2.7 + ip.x * .7) * .25) * position.y * .35;\ntransformed.x += sw; transformed.z += sw * .5;'); };
+    m.onBeforeCompile = sh => { BI.NG.hook(sh); sh.uniforms.uT = uT; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);\n#else\nvec3 ip = vec3(0.0);\n#endif\nfloat sw = (sin(uT * 1.6 + ip.x * .31 + ip.z * .23) * .6 + sin(uT * 2.7 + ip.x * .7) * .25) * position.y * .35;\ntransformed.x += sw; transformed.z += sw * .5;'); };
     return m;
   }
   function tuftGeo() {

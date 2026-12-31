@@ -424,7 +424,7 @@ BI.makeChar = function (o) {
   if (J) { const dz = kkB ? .03 : 0; // bunter Aufdruck wie beim Marvel-Shirt
     body.sph(0, 1.085, .152 + dz, .17, 0xffffff, 3, 1, .2, .1); body.sph(0, .975, .156 + dz, .11, 0x3fd18a, 3, 1, .45, .12); body.sph(0, .86, .16 + dz, .1, 0x9a5be0, 3, 1, 1, .12); body.sph(0, .86, .168 + dz, .045, 0xe8eaff, 3, 1, 1, .1); body.sph(0, .75, .156 + dz, .14, 0xff5fa8, 3, 1, .36, .12); /* runde, weiche Aufdruck-Formen */
   }
-  if (!kkB) {
+  if (!kkB && BI.NG.on) BI.bodyHull(body, o, shirt, pants, skin); else if (!kkB) {
   body.profile(0,.5,0,[[0,0],[.21,0],[.225,.035],[.225,.2],[.20,.22],[0,.22]],.62,pants);
   body.profile(0,.66,0,[[0,0],[.238,0],[.25,.035],[.245,.16],[.245,.37],[.228,.47],[.15,.50],[0,.50]],.66,shirt);
   if (o.rainbow) { const RB = [0x9b4de0, 0x3f8cff, 0x4cd07d, 0xffd23f, 0xff8a1f, 0xe8453c], coat = (o.ctype | 0) === 3; for (let k = 0; k < 6; k++) { if (coat) body.box(0, .70 + k * .052, .165, .27, .052, .02, RB[k]); else body.profile(0, .71 + k * .052, 0, [[.2535, 0], [.2535, .052]], .66, RB[k]); } } // Regenbogen-Pride-Shirt (Mantel offen: Streifen in der Mitte)
@@ -438,8 +438,8 @@ BI.makeChar = function (o) {
   if (((o.face | 0) & 3) === 2) hd.sph(0, 1.325, .008, .20, skin, 1, 1.12, .65, 1.1); // eckiger Kiefer
   const mz = (o.beard | 0) >= 5 ? .285 : .255, dz = mz - .255, lip = o.lip != null ? o.lip : 0xc2453d;
   { const sk2 = new THREE.Color(skin).multiplyScalar(.86).getHex(), hc = new THREE.Color(hair).multiplyScalar(.8).getHex(), ey = o.eye != null ? o.eye : 0x3a2a1a, bc = o.beardc != null ? o.beardc : hair;
-    body.cyl(0, 1.1, 0, .085, .095, .12, skin, 8); // Hals
-    for (const sd of [-1, 1]) { if (!kkB) body.sph(sd * .27, 1.1, 0, .105, shirt, 1, 1, 1, 1); hd.sph(sd * .262, 1.42, 0, .05, skin, 0, .55, 1, .9); } // Schultern + Ohren
+    if (!BI.NG.on || kkB) body.cyl(0, 1.1, 0, .085, .095, .12, skin, 8); // Hals
+    for (const sd of [-1, 1]) { if (!kkB && !BI.NG.on) body.sph(sd * .27, 1.1, 0, .105, shirt, 1, 1, 1, 1); hd.sph(sd * .262, 1.42, 0, .05, skin, 0, .55, 1, .9); } // Schultern + Ohren
     BI.characterFace(hd, o, skin, hair, FS, J);
     const bd = o.beard | 0; // Bart
     if (bd === 1) hd.sph(0, 1.3, 0, .28, new THREE.Color(skin).lerp(new THREE.Color(bc), .2).getHex(), 1, .95, .42, 1); /* Bartstoppeln: weicher Schatten am Kinn, Mund liegt davor */
@@ -510,14 +510,14 @@ BI.makeChar = function (o) {
   let hg = null; if (sepHead) { const hm = hd.mesh(mat); hg = new THREE.Group(); hg.position.set(0, 1.3, 0); hm.position.set(0, -1.2, 0); hg.scale.setScalar(hsc * HK); hg.add(hm); root.add(hg); }
   function arm(sleeve, hand, x, y) { // Ärmel bis zum Ellbogen (lang = ganzer Arm, ohne = Haut), Unterarm in Hautfarbe, runde Hand
     const sl = o.sleeve | 0, g = new THREE.Group(), b = new BI.CharacterBatch();
-    if (!(kkB && FG.arm(b, o, KK, x, sleeve, hand))) { b.cyl(0, -.25, 0, .082, .07, .25, sl === 2 ? hand : sleeve, 6); b.sph(0, -.25, 0, .07, sl === 1 ? sleeve : hand, 3); b.cyl(0, -.44, 0, .062, .052, .2, sl === 1 ? sleeve : hand, 6); b.sph(0, -.47, .01, .072, hand, 1, .95, 1.1, .9); b.sph(x<0?.051:-.051,-.445,.036,.027,hand,0,.8,1.1,1);
+    if (BI.NG.on && !kkB) BI.armHull(b, o, sleeve, hand, x < 0 ? -1 : 1); else if (!(kkB && FG.arm(b, o, KK, x, sleeve, hand))) { b.cyl(0, -.25, 0, .082, .07, .25, sl === 2 ? hand : sleeve, 6); b.sph(0, -.25, 0, .07, sl === 1 ? sleeve : hand, 3); b.cyl(0, -.44, 0, .062, .052, .2, sl === 1 ? sleeve : hand, 6); b.sph(0, -.47, .01, .072, hand, 1, .95, 1.1, .9); b.sph(x<0?.051:-.051,-.445,.036,.027,hand,0,.8,1.1,1);
     if (o.gloves) { b.cyl(0, -.44, 0, .068, .064, .09, o.gloves, 8); b.cyl(0, -.5, 0, .06, .06, .035, o.gloves, 8); } } // fingerlose Handschuhe
     if (o.watch && x < 0) { b.box(0, -.4, 0, .13, .055, .13, 0x23262d); b.box(0, -.4, .068, .07, .045, .012, 0xffd23f); }
     g.add(b.mesh(mat)); g.position.set(x * BLD[0], y, 0); g.scale.set(lx, 1, lx); root.add(g); return g;
   }
   function leg(pant, shoeC, x, y) { // Oberschenkel, Wade, Schuh (Turnschuh / Stiefel / Sandale / barfuß)
     const bt = o.bot | 0, st = o.shoeT | 0, lc = bt >= 2 ? skin : pant, lo = bt === 1 || bt >= 2 ? skin : pant, g = new THREE.Group(), b = new BI.CharacterBatch();
-    if (!(kkB && FG.leg(b, o, KK, x, pant, shoeC, skin))) { b.cyl(0, -.34, 0, .105, .088, .34, lc, 6); b.sph(0, -.34, 0, .088, lo, 3); b.cyl(0, -.58, 0, .088, .07, .26, lo, 6);
+    if (BI.NG.on && !kkB) BI.legHull(b, o, pant, shoeC, skin); else if (!(kkB && FG.leg(b, o, KK, x, pant, shoeC, skin))) { b.cyl(0, -.34, 0, .105, .088, .34, lc, 6); b.sph(0, -.34, 0, .088, lo, 3); b.cyl(0, -.58, 0, .088, .07, .26, lo, 6);
     if (st === 2 || st === 3) { b.box(0, -.62, .045, .17, .06, .3, skin); b.sph(0, -.6, .17, .087, skin, 3, 1, .6, 1.1); if (st === 2) { b.box(0, -.56, .08, .18, .03, .05, shoeC); b.box(0, -.56, -.02, .18, .03, .05, shoeC); } }
     else { b.box(0, -.62, .045, .17, .09, .3, shoeC); b.sph(0, -.6, .17, .087, shoeC, 3, 1, .75, 1.1); b.box(0,-.615,.047,.176,.032,.31,0xfff6e5); b.box(0, -.55, -.02, .15, .03, .12, 0xffffff); for(const zz of [.05,.095])b.box(0,-.54,zz,.105,.009,.012,0xfff6e5); if (st === 1) b.cyl(0, -.52, 0, .098, .098, .2, shoeC, 6); } }
     g.add(b.mesh(mat)); g.position.set(x * BLD[0], y, 0); g.scale.set(lx, 1, lx); root.add(g); return g;
@@ -670,6 +670,7 @@ BI.prettyWater = function (water) {
   for (const k in BI) { const v = BI[k]; if (isl.length < N && v && typeof v === 'object' && typeof v.x === 'number' && typeof v.z === 'number' && v.R > 20 && v.bridge !== undefined) isl.push(new THREE.Vector3(v.x, v.z, v.R + 8)); }
   for (const k in BI) { const v = BI[k]; if (isl.length < N && v && typeof v === 'object' && typeof v.x === 'number' && typeof v.z === 'number' && v.R > 20 && v.bridge === undefined && !isl.some(q => q.x === v.x && q.y === v.z)) isl.push(new THREE.Vector3(v.x, v.z, v.R + 8)); }
   while (isl.length < N) isl.push(new THREE.Vector3(1e5, 1e5, 1));
+  if (BI.NG.on) { BI.NG.ocean(water, isl); return; }
   const uT = { value: 0 }, m = water.material;
   m.onBeforeCompile = sh => {
     sh.uniforms.uT = uT; sh.uniforms.uIsl = { value: isl };
