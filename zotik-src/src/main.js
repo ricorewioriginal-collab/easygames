@@ -3888,7 +3888,7 @@ function pixExit(done){mode='play';$('hud').hidden=false;if(musGain)musGain.gain
   saveGame(true);if(WLD&&WLD.refresh)WLD.refresh()}
 /* ---- Weltkarte: Wegpfade zwischen den Welten, Meer mit Stegen für die Nautilux, Märchen-Inseln draußen ---- */
 function owGo(from){if(!chOpen(15))return;X.owFrom=from;X.jr='fade';X.noDetour=1;travel(15);X.jr=0;X.noDetour=0}
-const OVL=[],OVPART={22:'turm',23:'turm',25:'turm',26:'turm',27:'turm',29:'herzschloss',30:'leuchtturm',31:'lampenturm',33:'sendeturm',34:'burgturm',35:'koenigsturm',36:'kirchturm'};
+const OVL=[],OVSC={24:.055,28:.065,21:.2},OVPART={21:'zauberspiegel',24:'burg',28:'schiff',32:'muehle',22:'turm',23:'turm',25:'turm',26:'turm',27:'turm',29:'herzschloss',30:'leuchtturm',31:'lampenturm',33:'sendeturm',34:'burgturm',35:'koenigsturm',36:'kirchturm'};
 function buildOver(){OVL.length=0;const O=createOverworld({T,M,mk,G,glow,scene,MINI,TX,NAT,landmark:(isl,n,sc,mw)=>{OVL.push({isl,n,sc,mw,done:0})}}).build({open:n=>chOpen(n),mw:n=>MW.find(w=>w.n===n)});
   const zn={village:['Weltkarte',''],forest:['Weltkarte',''],ruin:['Weltkarte',''],cave:['Weltkarte','']};for(const k in OWN)zn['r'+k]=[wInfo(+k).name+' · Umland','Weltkarte'];
   const pts=[];for(const m of O.marks){const w=wInfo(m.n);pts.push({x:m.x,z:m.z,rad:m.mw?15:12,name:w.name,pr:m.open?'Betreten':'Versiegelt',mw:m.mw,talk(){
@@ -3920,7 +3920,7 @@ function buildOver(){OVL.length=0;const O=createOverworld({T,M,mk,G,glow,scene,M
   /* Echtzeitkampf auf der Weltkarte: das berührte Symbolwesen wird zu echten Gegnern (auf See schweben sie über dem Wasser, die Nautilux darf dann angreifen) */
   const realFight=(r,kinds,sea)=>{if(r.gone)return;r.gone=1;r.rt=0;const n=sea?2:1+(Math.random()*2|0);for(let i=0;i<n;i++){const a=i*2.4+Math.random(),k=kinds[Math.random()*kinds.length|0],e=spawnEnemy(k,pl.x+Math.sin(a)*9,pl.z+Math.cos(a)*9);e.st='chase';if(sea){e.sea=1;e.y=OW_WL}}
     if(sea){toast('🌊 Seemonster! '+KH('atk')+' = Angriff von Bord')}else toast('⚔️ Gegner!')};
-  WLD.fins=fins;WLD.tick=dt=>{if(X.sea||dlg.on)return;for(const v of OVL){if(v.done||Math.hypot(pl.x-v.isl.position.x,pl.z-v.isl.position.z)>140)continue;v.done=1;const K=kitOf(v.n),nm=v.mw?OVPART[v.n]:'wahrzeichen';if(K&&nm)K.fit(v.isl,nm,{s:.115,y:.02,hide:v.isl.children.filter(c=>c.isMesh&&!c.userData.keep).slice(4)})}const sail=naut.on&&!nAir();
+  WLD.fins=fins;WLD.tick=dt=>{if(X.sea||dlg.on)return;for(const v of OVL){if(v.done||Math.hypot(pl.x-v.isl.position.x,pl.z-v.isl.position.z)>140)continue;v.done=1;const K=kitOf(v.n),nm=v.mw?OVPART[v.n]:'wahrzeichen';if(K&&nm)K.fit(v.isl,nm,{s:OVSC[v.n]||.115,y:.02,hide:v.isl.children.filter(c=>c.isMesh&&!c.userData.keep).slice(4)})}const sail=naut.on&&!nAir();
   for(const r of roam){if(r.gone){r.P.root.visible=false;r.rt+=dt;if(r.rt>50&&Math.hypot(pl.x-r.hx,pl.z-r.hz)>40)newRoam(r);continue}const g=r.P.root,d=Math.hypot(pl.x-r.x,pl.z-r.z);if(d>110){g.visible=false;continue}g.visible=true;r.t+=dt;
     const ch=!naut.on&&!pl.dead&&d<13&&!SBX().cool&&(r.stun||0)<time,tx=ch?pl.x:r.hx+Math.sin(r.t*.3)*7,tz=ch?pl.z:r.hz+Math.cos(r.t*.23)*7,ta=Math.atan2(tx-r.x,tz-r.z),sp=(ch?4.4:1.6)*dt;r.a+=ang(r.a,ta)*Math.min(1,dt*5);
     const nx=r.x+Math.sin(r.a)*sp,nz=r.z+Math.cos(r.a)*sp,mv=Math.hypot(tx-r.x,tz-r.z)>1;if(mv&&!O.blocked(nx,nz)){r.x=nx;r.z=nz}g.position.set(r.x,O.H(r.x,r.z)+(r.def.hov?.8+Math.sin(time*2+r.hx)*.15:0),r.z);g.rotation.y=r.a;
