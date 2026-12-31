@@ -53,7 +53,9 @@ export function create(canvas, opt) {
   // ---------- Kamera: Figur sitzt in der Mitte des freien Bildbereichs (rect in Pixeln) ----------
   let W = 1, H = 1, rect = null, zoom = 1, zoomT = 1, mode = 'menu', sway = 1; const eye = new THREE.Vector3(0, 1.9, 8), look = new THREE.Vector3(0, FLOOR + 1.05, 0); let off = null, snap = true;
   function resize(w, h, rc) { w = Math.max(2, w); h = Math.max(2, h); if (w !== W || h !== H) { W = w; H = h; r.setSize(W, H, false); if (comp) comp.setSize(W, H); cam.aspect = W / H; } rect = rc || { x: 0, y: 0, w: W, h: H }; }
+  let fix = null;   // feste Kamera für gerenderte Bilder (tools/make-groove-covers.cjs)
   function camera(dt, t) {
+    if (fix) { cam.clearViewOffset(); cam.position.set(...fix[0]); cam.lookAt(...fix[1]); return; }
     const n = Math.max(1, crew.length), span = (n > 2 ? 3.7 : n > 1 ? 2.9 : 1.95), tall = 2.5, R = rect || { x: 0, y: 0, w: W, h: H }, ppm = Math.min(R.h / tall, R.w / span) * zoom, d = H / (ppm * 2 * Math.tan(cam.fov * Math.PI / 360));
     const m = snap ? 1 : 1 - Math.exp(-dt * 3.2), ty = FLOOR + 1.13, ex = Math.sin(t * 0.22) * 0.55 * sway, ey = ty + 0.55 + Math.sin(t * 0.17) * 0.18 * sway; eye.x += (ex - eye.x) * m; eye.y += (ey - eye.y) * m; eye.z += (d - eye.z) * m; look.y += (ty - look.y) * m;
     const ox = W / 2 - (R.x + R.w / 2), oy = H / 2 - (R.y + R.h / 2); if (!off) off = [ox, oy]; off[0] += (ox - off[0]) * m; off[1] += (oy - off[1]) * m; snap = false;
@@ -65,12 +67,12 @@ export function create(canvas, opt) {
   if (!mobile) { comp = new EffectComposer(r, new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 })); comp.addPass(new RenderPass(s, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.36, 0.6, 0.92)); comp.addPass(new OutputPass());
     comp.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform sampler2D tDiffuse;varying vec2 u;void main(){vec2 d=u-.5;vec3 c=texture2D(tDiffuse,u).rgb;float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.12);c=mix(c,c*c*(3.-2.*c),.2);c*=1.-dot(d,d)*.6;gl_FragColor=vec4(c,1.);}' })); }
 
-  let time = 0, beatPh = 0, energy = 0.5, enT = 0.5, gold = 0, dim = 1, dimT = 1, lastJ = null, lastP = null, slow = 0, q = low ? 0 : 2; const hsl = {};
+  let time = 0, beatPh = 0, energy = 0.5, enT = 0.5, gold = 0, dim = 1, dimT = 1, lastJ = null, lastP = null, slow = 0, q = low ? 0 : 2; const hsl = {}; if (low) arena.low();
   return {
     WORLDS, setWorld, setCrew, resize, boom, get crew() { return crew; }, get world() { return world; }, get ready() { return !!crew[0]; }, THREE, scene: s, cam, renderer: r,
     setGlow(a, b) { new THREE.Color(a).getHSL(hsl); hueT = hsl.h; rimL.color.set(a); rimR.color.set(b || a); if (b) rimR.color.lerp(new THREE.Color(0xffffff), 0.15); },
     pose(J, P, dt) { lastJ = J; lastP = P; crew.forEach((c, i) => { if (c) c.pose(J, P, dt, time, beatPh); }); },
-    beat(p) { beatPh = p; }, energy(v) { enT = v; }, text(x) { arena.text(x); }, dim(v) { dimT = v; }, zoom(v) { zoomT = v; }, snap() { snap = true; }, sway(v) { sway = v; }, reset() { crew.forEach(c => c && c.reset()); },
+    beat(p) { beatPh = p; }, energy(v) { enT = v; }, text(x) { arena.text(x); }, dim(v) { dimT = v; }, zoom(v) { zoomT = v; }, shoot(a) { fix = a; }, snap() { snap = true; }, sway(v) { sway = v; }, reset() { crew.forEach(c => c && c.reset()); },
     gold() { gold = 1; boom(mobile ? 60 : 130, 0, FLOOR + 1.3, 0.2, 5, ['#ffd23a', '#fff2b0', '#ff9a1a']); },
     party(n) { for (const x of [-2.6, 0, 2.6]) boom((n || 180) / 3 | 0, x, 4.2, -0.5, 5.5, ['#ffd23a', '#ff3aa8', '#3ad8ff', '#3ae07a', '#ffffff']); },
     quality(l) { q = l; if (l < 2) { if (comp) { comp.dispose(); comp = null; } arena.low(); r.shadowMap.enabled = false; r.setPixelRatio(l === 1 ? Math.min(1, DPR) : 0.7); r.setSize(W, H, false); } return q; },

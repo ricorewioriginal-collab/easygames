@@ -53,7 +53,7 @@
   function seg(el, opts, val, cb) { el.innerHTML = opts.map(o => `<button class="sg nav${String(o.v) === String(val) ? ' on' : ''}" data-v="${o.v}">${o.n}</button>`).join(''); el.querySelectorAll('button').forEach(b => b.onclick = () => { el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sfx('nav'); cb(b.dataset.v); }); }
 
   /* ---------- Menü ---------- */
-  function toMenu() { Q = null; endDance(); closeSong(); if (!hosting()) netClose(); SE.Cam.stop(); SE.Motion.stop(); G = null; document.body.classList.remove('camOn', 'padOnly'); document.querySelectorAll('.ov').forEach(o => { o.hidden = true; }); need3D(); const lv = MO.level(ST.xp); $('menuStat').innerHTML = `<button class="lvl nav" id="mLvl" aria-label="Profil"><b>${lv.l}</b><span><em>${esc(lv.title)}</em><i><u style="width:${lv.x / lv.n * 100}%"></u></i></span></button><span title="Sterne">★ ${ST.stars}</span><span title="Bestwert">🏆 ${ST.best}</span>`; $('mLvl').onclick = () => profileScreen(); scr('sMenu'); showDancer('pop'); if (hosting()) netSend({ t: 'idle' }); }
+  function toMenu() { Q = null; endDance(); closeSong(); if (!hosting()) netClose(); SE.Cam.stop(); SE.Motion.stop(); G = null; document.body.classList.remove('camOn', 'padOnly'); document.querySelectorAll('.ov').forEach(o => { o.hidden = true; }); need3D(); const lv = MO.level(ST.xp); $('menuStat').innerHTML = `<button class="lvl nav" id="mLvl" aria-label="Profil"><b>${lv.l}</b><span><em>${esc(lv.title)}</em><i><u style="width:${lv.x / lv.n * 100}%"></u></i></span></button><span title="Sterne">★ ${ST.stars}</span><span title="Bestwert">🏆 ${ST.best}</span>`; $('mLvl').onclick = () => profileScreen(); { const a = document.activeElement; if (a && a.blur) a.blur(); } scr('sMenu'); showDancer('pop'); if (hosting()) netSend({ t: 'idle' }); }
   document.querySelectorAll('#mList .mi').forEach(b => { b.onfocus = b.onmouseenter = () => { $('mInfo').textContent = b.dataset.i; }; b.onclick = () => { sfx('ok'); const g = b.dataset.go; if (g === 'songs') songsScreen('own'); else if (g === 'videos') songsScreen('videos'); else if (g === 'online') hosting() ? scr('sLobby') : openOv('ovOnline'); else if (g === 'mine') mineScreen(); else if (g === 'dancers') dancersScreen(); else if (g === 'radio') radioScreen(); else if (g === 'party' || g === 'fitness' || g === 'mix') modeScreen(g); else if (g === 'profile') profileScreen(); else if (g === 'opts') openOv('ovOpts'); else if (g === 'help') scr('sHelp'); }; });
   $('mInfo').textContent = $('mList').querySelector('.mi').dataset.i; $('helpBack').onclick = () => toMenu();
   // Einstellungen
@@ -65,7 +65,7 @@
   /* ---------- Songs & Tanz-Videos ---------- */
   let cat = 'own', results = [], qBusy = 0;
   function songsScreen(c) {
-    scr('sSongs'); cat = c || cat;
+    scr('sSongs'); cat = c || cat; document.body.dataset.cat = cat;
     $('cats').innerHTML = `<button class="chip nav own${cat === 'own' ? ' on' : ''}" data-c="own">🎧 Groove Originale</button>` + Object.keys(C.STYLES).map(k => `<button class="chip nav${k === cat ? ' on' : ''}" data-c="${k}">${C.STYLES[k]}</button>`).join('') + `<button class="chip nav vid${cat === 'videos' ? ' on' : ''}" data-c="videos">🎬 Tanz-Videos</button>`;
     $('cats').querySelectorAll('.chip').forEach(b => b.onclick = () => { sfx('nav'); songsScreen(b.dataset.c); });
     $('vcats').hidden = cat !== 'videos'; $('sq').placeholder = cat === 'videos' ? 'Tanz-Video suchen (z. B. „Kids Dance“) …' : 'Song oder Interpret suchen …';
@@ -459,8 +459,9 @@
     if (!G || G.where === 'remote') return; if (G.input === 'cam') { drawSkel(); $('phCam').textContent = camHint(); } if (!G.ch) return; const t = gTime(), h = G.hits[G.hi], stopW = MO.inStop(G.stops, t); if (!!stopW !== !!G.inStop) { G.inStop = stopW; document.body.classList.toggle('frozen', !!stopW); if (stopW) { vib([80, 40, 80]); $('phRate').textContent = '🧊 STOPP!'; $('phRate').className = 'phRate ice'; } }
     if (h && G.playing) { const s = judge(G, t, false); if (s !== null) { const r = C.rate(s), au = h.gold && r[3] >= 2; G.score += Math.round(r[3] * 33.4) + (au ? 150 : 0); G.combo = r[3] >= 2 ? G.combo + 1 : 0; $('phRate').textContent = au ? '✨ GOLD!' : r[2]; $('phRate').className = 'phRate ' + (au ? 'gold' : r[1]); $('phScore').textContent = G.score; if (r[3] >= 2) vib(au ? [30, 30, 60] : 20); NET.send({ t: 'sc', s: G.score, r: r[1] }); } }
     while (G.hits[G.hi] && G.hits[G.hi].t < t - 1.5) G.hi++; // aufholen, falls das Handy kurz weg war
-    const it = G.ch.list[C.at(G.ch, t).i]; $('phNext').textContent = it && !stopW ? (it.gold ? '✨ Gold-Move: ' : '') + it.mv.n.split('+')[0] : '';
+    const it = G.ch.list[C.at(G.ch, t).i]; $('phNext').textContent = it && !stopW ? (it.gold ? '✨ Gold-Move: ' : '') + moveName(it.mv.n) : '';
   }
+  const moveName = n => { n = n.split('+')[0].replace(/([a-zäöü])([A-ZÄÖÜ])/g, '$1 $2'); return n.charAt(0).toUpperCase() + n.slice(1); };
   // Steht der Tänzer richtig vor der Handy-Kamera?
   function camHint() { const lm = SE.Cam.lm; if (!lm) return '👀 Ich sehe dich noch nicht. Stell dich vor die Kamera.'; const v = i => (lm[i].visibility === undefined ? 1 : lm[i].visibility) > .5 && lm[i].y > 0 && lm[i].y < 1; if (!v(25) && !v(26)) return '↔️ Geh einen Schritt zurück, bis deine Knie im Bild sind.'; if (!v(15) && !v(16) || lm[0].y < .02) return '📐 Kipp das Handy, bis auch dein Kopf und deine Hände Platz haben.'; return Math.abs(lm[11].y - lm[23].y) < .14 ? '🔍 Komm etwas näher.' : '✅ Perfekt, so passt es!'; }
 

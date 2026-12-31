@@ -16,7 +16,7 @@ await p.click('.dz[data-id="rico"]'); await p.waitForFunction(() => GAView.real,
 await p.click('.dz[data-id="_new"]'); await p.waitForSelector('#sCreator.on'); await p.fill('#crName', 'Testi'); await p.click('#crHair .sg[data-v="curly"]'); await p.click('#crHat .sg[data-v="cap"]'); await p.waitForTimeout(2500); await shot('editor');
 await p.click('#crSave'); ok(await p.evaluate(() => JSON.parse(localStorage.getItem('groove-arena-chars') || '[]').some(c => c.name === 'Testi' && c.look.hair.style === 'curly')), 'eigene Figur gespeichert');
 await p.evaluate(() => GAApp.toMenu());
-await p.click('[data-go="songs"]'); await p.waitForSelector('#grid .card', { timeout: 10000 }); ok(await p.locator('#grid .card').count() >= 3, 'Kategorie zeigt Songs (iTunes)'); await shot('songs');
+await p.click('[data-go="songs"]'); ok(await p.locator('#grid .card.own').count() === 12, 'zwölf eigene Songs ohne Internet'); await shot('originale'); await p.click('#cats .chip[data-c="pop"]'); await p.waitForSelector('#grid .card:not(.own)', { timeout: 10000 }); ok(await p.locator('#grid .card').count() >= 3, 'Kategorie zeigt Songs (iTunes)'); await shot('songs');
 await p.fill('#sq', 'Tanz die Nacht'); await p.click('#sGo'); await p.waitForTimeout(500); await p.click('#grid .card >> nth=0'); await p.waitForSelector('#sPrep.on');
 await p.waitForFunction(() => GAApp.S && GAApp.S.ready, null, { timeout: 10000 }); ok(await p.evaluate(() => GAApp.S.vids[0].id === 'AAAAAAAAAAA'), 'offizielles Video gewählt (Piped)');
 await p.waitForFunction(() => GAApp.S.sections, null, { timeout: 8000 }).then(() => ok(true, 'Songaufbau aus lrclib'), () => ok(false, 'Songaufbau aus lrclib'));
@@ -35,7 +35,7 @@ await p.evaluate(() => { const C = GAApp.C; GAApp.D.counts = { perfekt: 0, super
 const c2 = await p.evaluate(() => GAApp.D.counts); ok(c2.perfekt < c2.daneben + c2.ok + c2.gut, 'stillstehen wird schlecht bewertet: ' + JSON.stringify(c2));
 await p.evaluate(() => window.__simCam(5)); await p.waitForTimeout(500); await shot('dance2');
 await p.evaluate(() => { GAApp.finish(); }); await p.waitForSelector('#sResult.on'); await p.waitForTimeout(500); await shot('result');
-ok(await p.evaluate(() => localStorage.getItem('groove-arena-highscore') !== null && Object.keys(GAApp.BEST).length === 1), 'Bestwert + Highscore gespeichert');
+ok(await p.evaluate(() => localStorage.getItem('groove-arena-highscore') !== null && Object.keys(GAApp.BEST).length === 1 && GAApp.ST.xp > 0), 'Bestwert + Highscore gespeichert');
 // Tanz-Video-Modus
 await p.evaluate(() => { GAApp.toMenu(); GAApp.songsScreen('videos'); }); await p.waitForSelector('#grid .card', { timeout: 8000 }); await shot('videos');
 await p.click('#grid .card >> nth=0'); await p.waitForFunction(() => GAApp.S && GAApp.S.ready, null, { timeout: 8000 }); ok(await p.evaluate(() => GAApp.S.mode === 'video'), 'Tanz-Video geöffnet');
@@ -82,7 +82,7 @@ await p.click('#pGo'); await p.waitForSelector('#sDance.on');
 await p.waitForFunction(() => GAApp.D && GAApp.D.locked, null, { timeout: 20000 }).then(() => ok(true, 'Radio ohne Analyse: sofort im Takt'), () => ok(false, 'Radio ohne Analyse: sofort im Takt'));
 ok(await p.evaluate(() => GAApp.S.player.plain && Math.abs(GAApp.D.bpm - 128) < 2 && /Hörprobe/.test(document.getElementById('dSync').textContent) && /Apple iTunes/.test(document.getElementById('rbSrc').textContent)), 'Tempo aus der Hörprobe: ' + await p.evaluate(() => GAApp.D && GAApp.D.bpm) + ' BPM · ' + await p.textContent('#dSync'));
 ok(await p.evaluate(() => JSON.parse(localStorage.getItem('groove-arena-bpm') || '{}')['bonnietyler|holdingoutforahero']), 'Tempo je Song gespeichert'); await shot('radio-hoerprobe');
-for (let i = 0; i < 4; i++) { await p.click('#dTap'); await p.waitForTimeout(469); }
+await p.evaluate(async () => { const b = document.getElementById('dTap'); for (let i = 0; i < 4; i++) { b.click(); await new Promise(r => setTimeout(r, 469)); } });
 ok(await p.evaluate(() => Math.abs(GAApp.D.bpm - 128) < 2 && GAApp.D.taps.length === 0 && /Takt gefunden/.test(document.getElementById('dSync').textContent)), '4× tippen: Phase gesetzt, Tempo bleibt ' + await p.evaluate(() => GAApp.D.bpm.toFixed(1)));
 RADIO.nocors = false; await p.evaluate(() => GAApp.toMenu());
 // Handy

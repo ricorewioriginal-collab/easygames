@@ -17,6 +17,7 @@
     party: { name: 'Toni', glow: '#ffd23a', bg: ['#1a0a3a', '#ffd23a'] },
     schlager: { name: 'Sepp', glow: '#3ae07a', bg: ['#0a2a1a', '#3ae07a'] },
   };
+  look = Object.assign({}, LOOKS.pop);
   const WORLD_OF = { pop: 'arena', hiphop: 'city', latin: 'beach', kpop: 'space', disco: 'disco', kids: 'aurora', fitness: 'city', line: 'beach', party: 'disco', schlager: 'arena' };
   const later = (k, a) => { calls[k] = a; if (S3) S3[k](...a); };   // Einstellungen merken, bis die Bühne geladen ist
   function init(canvas, o) {
