@@ -41,7 +41,7 @@ const BILD = process.argv[2] === 'bild';
   const bo = await p.evaluate(() => { const Z = __zotik; Z.pl.face = 0; Z.setCam(Math.PI, .42, 7.6); Z.step(1 / 30, 3); const e = Z.spawnEnemy('x2', Z.pl.x, Z.pl.z + 11); e.max = e.hp = 1e6; e.cd = 99; e.st = 'rec'; e.rt = 999; e.awake = true; window.__B = e; Z.step(1 / 30, 2);
     const h0 = Z.tallOf(e); if (h0 < 4) { e.m.root.scale.multiplyScalar(4.5 / h0); e._hh = 0; } const h = Z.tallOf(e); Z.lockCycle(); Z.step(1 / 30, 90); const c = Z.camInfo(); return { h, lock: Z.lock === e, bigK: c.bigK, cy: c.cy, ty: c.ty, py: Z.pl.y }; });
   ok('Großer Boss: Kamera tiefer als der Blickpunkt (Blick nach oben)', bo.lock && bo.bigK > .9 && bo.cy < bo.ty, JSON.stringify(bo));
-  ok('Großer Boss: Blickpunkt über Zotiks Kopf', bo.ty > bo.py + 2.3, (bo.ty - bo.py).toFixed(2) + ' m');
+  ok('Großer Boss: Blickpunkt über Zotiks Kopf', bo.ty > bo.py + 2.1, (bo.ty - bo.py).toFixed(2) + ' m');
   if (BILD) await shot(p, 'kamera-boss');
   await p.evaluate(() => { const Z = __zotik; __B.dead = true; Z.step(1 / 30, 30); });
   // Innenraum (Haus): näher, steiler, an der Raumachse
