@@ -977,6 +977,69 @@ mira: Der *gehört* so.
 [alle_er] @tafel DAS WAHRE ENDE.
 @abspann`;
 /* ==================== Kapitel 8: Der Nachhall (nach dem Ende, alte Spielstände landen direkt hier) */
+S.insel1 = `
+@mus stille
+@karte Neuklang|Eine Insel ohne Namen
+: Eine Insel. Kein Steg, der nicht wackelt. Kein Haus. Nur Gras, Wind und ein Mann mit einem Zollstock.
+@auf @ottokar 0 -2
+@schau aren @ottokar
+@ottokar: Vier Schritt vierzig. Vier Schritt vierzig. Oh! Kundschaft! Oder Schiffbrüchige? Bei mir sind das meistens dieselben.
+aren: Wohnst du hier?
+@ottokar: Noch nicht. Es fehlt das Haus. Ich bin Ottokar, Baumeister. Früher habe ich ganze Städte gebaut. Dann kam die Stille, und die Leute vergaßen, wozu sie Türen haben.
+@ottokar: Aber diese Insel, die hat nie jemand vergessen. Weil nie jemand hier war. Verstehst du? Hier kann man *anfangen*.
+aren: Dann fangen wir an.
+@ottokar: Ha! Das wollte ich hören. Ihr bringt mir Holz von Land, Stein aus den Höhlen und Perlen aus dem Meer. Ich mache daraus ein Zuhause.
+@ottokar: Und Leute brauchen wir. Ein Haus ohne Leute ist nur eine Kiste mit Fenstern. In allen Städten gibt es welche, die nicht mehr wissen, wohin sie gehören. Frag sie.
+: Aren steckt einen Stock in den Sand. Es ist kein besonderer Stock. Aber es ist der erste.
+@ottokar: Sie braucht einen Namen. Ich schlage vor: *Neuklang*.
+@sfx geloest
+@mus hafenau
+@flag insel`;
+S.insel_flut1 = `
+@mus gefahr
+@beben
+: Die Wellen brechen, aber man hört sie nicht. Das Wasser steigt ganz leise den Strand hinauf. Und etwas läuft darin mit.
+@auf @ottokar 1 -1
+@ottokar: Das ist ein Rest der Stille. Das Meer hat ihn all die Jahre festgehalten. Jetzt will er an Land. Auf MEIN Land!
+aren: Hinter mich, Ottokar.
+@ottokar: Gern. Sehr gern. Ich halte solange den Zollstock.`;
+S.insel_flut2 = `
+@mus gefahr
+@beben
+: Diesmal kommt die Flut nachts. In den neuen Fenstern gehen die Lichter an, eins nach dem anderen. Niemand läuft weg.
+@auf @ottokar 1 -1
+@ottokar: Siehst du das? Sie haben Pfannen geholt. Alle neunzehn.
+aren: Sie sollen drinnen bleiben. Wir machen das.
+@ottokar: Das habe ich ihnen gesagt. Sie haben geantwortet: Das hier ist jetzt unser Zuhause.`;
+S.insel_flut3 = `
+@mus gefahr
+@beben
+: Das Meer zieht sich zurück. Weit, viel zu weit. Am Horizont steht eine Wand aus Wasser, und in der Wand steht jemand.
+@auf @ottokar 1 -1
+@ottokar: Morrak. Die alten Fischer haben von ihm erzählt. Er holt sich jedes Ufer zurück, das jemand *mein* nennt.
+aren: Dann hat er sich das falsche Ufer ausgesucht.
+@blitz
+: Hinter Aren beginnt jemand zu singen. Dann noch jemand. Die ganze Insel singt, schief und laut. Die Wand aus Wasser zögert.
+@ottokar: Jetzt, Junge! Solange es zuhört!`;
+S.insel_fest = `
+@schwarz
+@mus fest
+@karte Das Hafenfest|Neuklang, am längsten Abend des Jahres
+@hell
+: Laternen auf dem Wasser. Berta hat Fisch gemacht, neunzehn Sorten, eine Pfanne für jede. Anselm hat ein Glücksrad gebaut, bei dem jeder gewinnt.
+@auf @ottokar 0 -2
+@schau aren @ottokar
+@ottokar: Sieben Häuser. Keins ist gerade. Ich habe nachgemessen und dann beschlossen, nie wieder nachzumessen.
+aren: Es ist schön geworden.
+@ottokar: Weißt du, was ich früher gebaut habe? Mauern. Dicke. Damit nichts hereinkommt. Hier habe ich zum ersten Mal nur Türen gebaut.
+@auf @fidel 2 -2
+@fidel: Eine Bitte, Bote! Einmal die erste Strophe. Wir anderen kennen sie ja nur von dir.
+: Aren singt. Nicht laut. Die Insel hört zu, und dann singt sie zurück.
+: Der Stock vom ersten Tag steht noch im Sand. Jemand hat ein Schild daran gehängt. Darauf steht: *Hier hat es angefangen.*
+@ottokar: Den hier haben wir alle zusammen gemacht. Aus dem ersten Nagel, der übrig war. Damit du immer weißt, wohin du zurückkommen kannst.
+@schwarz
+@wait 900
+@hell`;
 S.nh_ruf = `
 @mus hafenau
 @karte Kapitel 8|Der Nachhall
@@ -1162,7 +1225,7 @@ export const ERINN = ['Ein Junge steht im Regen vor einer Glaswerkstatt. Ein Mä
 /* Ziele: das erste offene gilt */
 export const ZIEL = [['morgen', 'Steh auf. Mira klopft schon.', 'hafenau'], ['auftrag', 'Sprich mit Mutter Oda in ihrem Haus unten rechts am Dorfplatz.', 'hafenau'], ['grotte', 'Finde in der Gezeitengrotte westlich von Hafenau heraus, warum der Tonstein schweigt.', 'grotte'], ['prolog', 'Kehre zu Mutter Oda nach Hafenau zurück.', 'hafenau'], ['vorgal', 'Steige in die Echogruft in der Ebene hinab und stelle dich dem Grollen.', 'gruft'], ['lind1', 'Bring den Brief nach Lindmark, die Stadt der tausend Laternen.', 'lindmark'], ['krone1', 'Königin Adelind bittet dich ins Schloss, ganz oben am Schlossplatz von Lindmark.', 'lindmark'], ['fest', 'Übernachte im Gasthof von Lindmark. Heute ist Laternenfest.', 'lindmark'], ['rosen_auf', 'Triff Lyra in Rosenweiler im Westen.', 'rosenweiler'], ['seraphine', 'Dringe in den Rosenhain vor und wecke die Schlafenden.', 'hain'], ['lind2', 'Berichte in Lindmark.', 'lindmark'], ['biblio', 'Suche die Wahrheit in der Versunkenen Bibliothek am Spiegelsee.', 'biblio'], ['frost_auf', 'Reise nach Norden, nach Hohenfrost.', 'hohenfrost'], ['kryos', 'Erklimme die Frostzinne.', 'frost'], ['boot', 'Silas ruft euch in seine Werkstatt in Lindmark, oben rechts am Schlossplatz. Er hat etwas gebaut.', 'lindmark'], ['gipfel', 'Ein Aschesturm versperrt den Osten. Steige auf den Kranichgrat östlich von Lindmark und läute die Regenglocke.', 'grat'], ['glut_auf', 'Durchquere das Aschenland bis nach Aschgrund.', 'aschgrund'], ['pyrax', 'Steige in den Glutschlund hinab.', 'glut'], ['uboot', 'Geh mit Silas in seine Werkstatt in Lindmark. Er hat ein Problem, sagt er. Ein wunderschönes.', 'lindmark'], ['tiefsee', 'Tauche mit der Libelle im Norden des Binnenmeers hinab nach Thalvara.', 'see'], ['krone2', 'Bring Königin Adelind in Lindmark, was ihr im versunkenen Schloss gefunden habt.', 'lindmark'], ['schiff', 'Geh mit Silas in seine Werkstatt in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['wolken_auf', 'Fliege mit dem Sphärensegler nach Wolkenheim im Nordosten.', 'wolkenheim'], ['wolke', 'Finde die Stimmgabel im Himmelswrack.', 'himmel'], ['deck', 'Ruht euch in einem Gasthof aus. Es ist die letzte Nacht.', 'lindmark'], ['ende', 'Betritt den Turm der Stille.', 'turm'], ['nh_ruf', 'In Hafenau ist es viel zu laut. Sieh nach, was los ist.', 'hafenau'], ['nh_stein', 'Geh zur Gezeitengrotte westlich von Hafenau und wähle am Eingang „Unter dem Tonstein“.', 'grotte'], ['nh_insel', 'Fahre mit der Libelle zur Uhrwerkinsel Taktmoor im Südosten, zwischen Bibliothek und Jubelhafen.', 'uhrinsel'], ['nh_labor', 'Bring beide Pausen zu Silas in sein Labor in Lindmark, oben rechts am Schlossplatz.', 'lindmark'], ['nh_ende', 'Fahre zum Turm der Stille und wähle am Eingang „Kehrseite der Stille“.', 'turm']];
 /* Auslöser beim Betreten: [Ort, wenn, nicht, Szene] */
-export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'gipfel', 'glut_auf', 'asch1'], ['q1', 'kryos', 'grat1', 'grat1'], ['l_schloss', 'lind1', 'krone1', 'krone1'], ['l_werft', 'kryos', 'boot', 'boot'], ['l_werft', 'pyrax', 'uboot', 'uboot'], ['k1', 'uboot', 'thal1', 'thal1'], ['l_schloss', 'tiefsee', 'krone2', 'krone2'], ['l_werft', 'tiefsee', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2'], ['c1', 'kryos', 'krypta1', 'krypta1'], ['hafenau', 'ende', 'nh_ruf', 'nh_ruf'], ['u1', 'nh_ruf', 'unterton1', 'unterton1'], ['z1', 'nh_stein', 'takt1', 'takt1'], ['l_werft', 'nh_insel', 'nh_labor', 'nh_labor'], ['e1', 'nh_labor', 'kehr1', 'kehr1']];
+export const TRIG = [['h_aren', null, 'morgen', 'morgen'], ['h_rat', 'morgen', 'auftrag', 'oda1'], ['h_rat', 'grotte', 'prolog', 'oda2'], ['a1', 'auftrag', 'grotte1', 'grotte1'], ['g1', 'prolog', 'gruft1', 'gruft1'], ['lindmark', 'vorgal', 'lind1', 'lind1'], ['rosenweiler', 'fest', 'rosen_auf', 'rosen1'], ['lindmark', 'seraphine', 'lind2', 'lind2'], ['l1', 'lind2', 'biblio1', 'biblio1'], ['hohenfrost', 'lager_mira', 'frost_auf', 'frost1'], ['aschgrund', 'gipfel', 'glut_auf', 'asch1'], ['q1', 'kryos', 'grat1', 'grat1'], ['l_schloss', 'lind1', 'krone1', 'krone1'], ['l_werft', 'kryos', 'boot', 'boot'], ['l_werft', 'pyrax', 'uboot', 'uboot'], ['neuklang', 'boot', 'insel', 'insel1'], ['k1', 'uboot', 'thal1', 'thal1'], ['l_schloss', 'tiefsee', 'krone2', 'krone2'], ['l_werft', 'tiefsee', 'schiff', 'werft'], ['wolkenheim', 'schiff', 'wolken_auf', 'wolke1'], ['t1', 'wolke', 'turm1', 'turm1'], ['t7', 'turm1', 'mira2', 'mira2'], ['c1', 'kryos', 'krypta1', 'krypta1'], ['hafenau', 'ende', 'nh_ruf', 'nh_ruf'], ['u1', 'nh_ruf', 'unterton1', 'unterton1'], ['z1', 'nh_stein', 'takt1', 'takt1'], ['l_werft', 'nh_insel', 'nh_labor', 'nh_labor'], ['e1', 'nh_labor', 'kehr1', 'kehr1']];
 // Szenen, die beim Übernachten laufen
 export const NACHT = [['lind1', 'fest', 'fest', 'lindmark'], ['wolke', 'deck', 'deck', null]];
 /* Lagerfeuer: kurze Gespräche beim Rasten [wenn, nicht, Text] */

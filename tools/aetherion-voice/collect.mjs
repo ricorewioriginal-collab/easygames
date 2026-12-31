@@ -19,6 +19,8 @@ for (const r of RAST) for (const z of parse(r[2])) if (z.t != null) { const [n, 
 const npc = {};
 for (const [ort, L] of Object.entries(LEUTE)) for (const [id, , , art, , name, txt, x2 = {}] of L) { const a = artVon(art, name); npc[ort + '/' + id] = [name, a]; for (const t of Object.values(txt || {})) add(t, name, a); if (x2.gibt) add(x2.gibt[2], name, a); if (x2.sagt) add(x2.sagt, name, 'tier'); }
 for (const q of AUFTRAG) if (q.ant) { const [n, a] = npc[q.ort + '/' + q.an] || ['', 'mann']; add(q.ant, n, a); }
+const INS = await import(J('insel.js')); for (const t of INS.FLUTWORT) add(t, 'Baumeister Ottokar', 'mann');
+for (const w of Object.values(INS.LEUTCHEN)) for (const t of [w.bitte, w.ja]) add(t, w.n, artVon(Object.values(LEUTE).flat().find(l => l[5] === w.n)?.[3], w.n));
 // 3) Tafeln in Rätselräumen und Bücher
 for (const r of Object.values(RAUM)) { if (r.tipp) add(r.tipp, 'Tafel', 'erz'); if (r.buch?.[2]) add(r.buch[2], '', 'erz'); }
 const ex = src('explore.js');
@@ -28,7 +30,7 @@ for (const z of ['Das Pult verrät sie.', 'Hör genau hin.']) add('Klangsteine: 
 const drache = Object.entries(npc).find(([k]) => LEUTE[k.split('/')[0]].some(e => e[0] === k.split('/')[1] && e[7]?.drache))?.[1] || ['', 'frau'];
 for (const f of fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js'))) {
   const s = src(f);
-  for (const m of s.matchAll(/(?:\.talk|\bsag)\(\s*(?:X,\s*)?(?:'([^']*)'|(n\.name)|[\w.]+)\s*,\s*(?:'((?:[^'\\]|\\.)*)'|`([^`$]*)`)/g)) { const name = m[2] ? drache[0] : m[1]; if (m[1] === undefined && !m[2]) continue; const t = (m[3] ?? m[4]).replace(/\\'/g, "'").replace(/\\n/g, '\n'); add(t, name, m[2] ? drache[1] : name === '' ? 'erz' : name === 'Knopf' ? 'tier' : name === 'Tafel' ? 'erz' : artVon('', name)); }
+  for (const m of s.matchAll(/(?:\.talk|\bsagt?)\(\s*(?:X,\s*)?(?:'([^']*)'|(n\.name)|[\w.]+)\s*,\s*(?:'((?:[^'\\]|\\.)*)'|`([^`$]*)`)/g)) { const name = m[2] ? drache[0] : m[1]; if (m[1] === undefined && !m[2]) continue; const t = (m[3] ?? m[4]).replace(/\\'/g, "'").replace(/\\n/g, '\n'); add(t, name, m[2] ? drache[1] : name === '' ? 'erz' : name === 'Knopf' ? 'tier' : name === 'Tafel' ? 'erz' : artVon('', name)); }
   for (const m of s.matchAll(/\bein1\('((?:[^'\\]|\\.)*)'\)/g)) add(m[1], '', 'erz');
 }
 const lines = [...out.values()], dir = path.join(ROOT, 'assets', 'vo'); fs.mkdirSync(dir, { recursive: true });

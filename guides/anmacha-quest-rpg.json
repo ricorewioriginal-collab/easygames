@@ -189,6 +189,24 @@
    ]
   },
   {
+   "t": "Neuklang, deine eigene Insel",
+   "p": [
+    "Sobald Silas’ Boot fertig ist, liegt im Nordosten des Meeres eine leere Insel. Fahr hin und triff Baumeister Ottokar. Ab dann baust du dort dein eigenes Dorf, auch noch lange nach dem Abspann.",
+    "Nach jedem gewonnenen Kampf bekommst du Baustoffe: Klangholz an Land, Singstein in Höhlen und Meerperlen auf See oder beim Tauchen. Bosse geben fünf Stück. Ottokar baut daraus sieben Gebäude mit je drei Stufen. Jedes Haus steht danach wirklich auf der Insel und wird mit jeder Stufe größer.",
+    "Ein Haus braucht einen Bewohner. Sieben Leute in den alten Städten warten darauf, gefragt zu werden. Jeder hat zuerst eine kleine Bitte."
+   ],
+   "list": [
+    "Gasthof: kostenlos schlafen, später volle IP-Leisten und Sphärentau.",
+    "Kramladen: Tränke kaufen und Baustoffe tauschen.",
+    "Schmiede: Helden dauerhaft stärken, bis zu neun Mal je Held.",
+    "Geisterhaus: Alle Kapselgeister sammeln Erfahrung, während du unterwegs bist.",
+    "Seefahrerhaus: Schick ein Schiff los und hol später die Ladung ab.",
+    "Garten: Kräuter, Mondblumen, Sphärenfrüchte und Kraftfrüchte säen und ernten.",
+    "Klangbühne: Lieder für mehr Erfahrung, mehr Gold oder doppelte Baustoffe.",
+    "Pflanzen und Schiffe brauchen Spielzeit. Sie wachsen und fahren weiter, während du spielst."
+   ]
+  },
+  {
    "t": "Zielanzeige oben links",
    "p": [
     "Oben steht dein Hauptziel. Darunter siehst du den nächsten Schritt, zum Beispiel ob noch ein Schlüssel fehlt oder wie viele Gegner im Raum übrig sind.",
@@ -238,7 +256,7 @@
    "t": "Nach dem Ende: Kapitel 8 und 100 %",
    "p": [
     "Nach dem Abspann geht es weiter: Wähle im Titelbild „Weiterspielen“. In Hafenau beginnt Kapitel 8, „Der Nachhall“, mit drei neuen Dungeons, drei Bossen und neuen Szenen. Auch dein alter Spielstand vom Ende landet dort.",
-    "Im Menü unter Journal › 100 % steht, was dir noch fehlt: Hauptgeschichte, Erinnerungssplitter, Kapselgeister, uralte Waffen, Prüfkammern, Glanzschätze, Dracheneier, Boss-Beute, Aufträge, Bestiarium, Tiefe der Echos, Arena und Erfolge, jeweils mit einem Hinweis, wo du suchen musst. Ist die Geschichte durch, zeigt die Zielzeile oben den nächsten offenen Punkt."
+    "Im Menü unter Journal › 100 % steht, was dir noch fehlt: Hauptgeschichte, Erinnerungssplitter, Kapselgeister, uralte Waffen, Prüfkammern, Glanzschätze, Dracheneier, Boss-Beute, Aufträge, Bestiarium, Tiefe der Echos, Insel Neuklang, Arena und Erfolge, jeweils mit einem Hinweis, wo du suchen musst. Ist die Geschichte durch, zeigt die Zielzeile oben den nächsten offenen Punkt."
    ]
   }
  ],
@@ -552,7 +570,8 @@
     "Königskrake: Tintenmantel der Königskrake (Nachtschneide)",
     "Wolkenleviathan: Schwinge des Leviathans (Sturmwalze)",
     "Nihl: Die letzte Pause (Sonnenlanze)",
-    "Äonendrake: Auge des Äonendrakes (Sternensturz)"
+    "Äonendrake: Auge des Äonendrakes (Sternensturz)",
+    "Morrak, die Stille Flut: Morraks Brandung (Lawine)."
    ]
   },
   {
@@ -700,6 +719,23 @@
     "Raum 4 (Osten): Besiege alle Gegner. Truhen: Wachtring und 3 Klangsplitter.",
     "Raum 5 (Achterdeck): Boss Kapitän Ohneklang (Schatten, schwach gegen Licht). Beute: Kompass des Ohneklang, danach Truhe mit Sphärentau ×2.",
     "Der Schlund (Süden des Meeres): Wasser, schwach gegen Sturm, keine Flucht. Beute: Schuppe des Schlunds."
+   ]
+  },
+  {
+   "t": "Freiwillig: Insel Neuklang ausbauen",
+   "p": [
+    "Nimm das Boot in den Nordosten, südöstlich von Wolkenheim. Rede mit Ottokar oder geh zu einem Bauplatz. Stufe 1 kostet ungefähr 6 Holz, 4 Stein, 2 Perlen und 600 Gold. Bei jedem Gebäude ist ein Baustoff etwas teurer. Bau zuerst den Kramladen, dort tauschst du Baustoffe. Die Klangbühne verdoppelt sie später mit einem Lied.",
+    "Bei Rang 5, 11 und 17 greift die Stille Flut an. Vorher kannst du nicht weiterbauen. Zwischen den Wellen heilt deine Gruppe ein Stück. Im dritten Angriff wartet Morrak, die Stille Flut (Wasser, schwach gegen Sturm), empfohlen ab Stufe 40. Seine Beute ist der Hammer Morraks Brandung.",
+    "Stehen alle sieben Gebäude auf Stufe 3 und wohnen alle sieben Leute dort, feiert ihr das Hafenfest. Dafür gibt es den Ring Heimathafen und 20 Klangsplitter."
+   ],
+   "list": [
+    "Köchin Berta in Lindmark (Gasthof): zwei Silberlinge, also angeln.",
+    "Krämer Anselm in Jubelhafen (Kramladen): 1500 Gold.",
+    "Schmiedin Hedda in Aschgrund (Schmiede): sechs Singsteine.",
+    "Geisterpflegerin Yuna in Hohenfrost (Geisterhaus): drei Geisterkekse.",
+    "Gärtner Florin in Rosenweiler (Garten): vier Klarkräuter.",
+    "Kapitänin Jolanda in Muschelruh (Seefahrerhaus): fünf Siege auf See, nachdem du sie gefragt hast.",
+    "Geiger Fidel in Hafenau (Klangbühne): Vier andere Bewohner müssen schon auf der Insel wohnen."
    ]
   },
   {
