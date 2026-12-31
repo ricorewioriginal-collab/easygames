@@ -430,6 +430,13 @@ body.wtc #banner,body.wtc #zone{opacity:0!important}
  .mc-b{height:14px!important}.mc-b span{font-size:9.5px!important;line-height:14px!important}
  #mbox .mb>#mResume,#mbox .mb>#saveBtn,#mbox .mb>#mMore{flex:0 1 auto!important}
 }
+/* ===== Fehlerbehebung HUD (Handy): Zahlen in den Balken mittig, Gefährten-Leiste bricht um und läuft nie unter die Minikarte ===== */
+.bar span{top:50%!important;transform:translateY(-50%);line-height:1!important;white-space:nowrap}
+#mates{flex-wrap:wrap;max-width:100%;row-gap:12px}
+#mates i.pm{background-size:cover;background-position:center top}
+body.touch #mates{gap:5px 6px}body.touch #mates i{width:34px;height:34px;font-size:17px}
+body.touch #mates .pm::after{right:auto;left:50%;transform:translateX(-50%);bottom:-8px;font-size:8px;padding:0 3px;z-index:2}
+body.touch #lcol{max-width:calc(100vw - 150px - max(12px,env(safe-area-inset-left)))}
 
 /* ===== Handy: Aktionstasten im Daumenbogen um „Angriff“, größeres Befehlsmenü (öffnet nach oben) ===== */
 body.touch #skills{width:260px;height:250px}

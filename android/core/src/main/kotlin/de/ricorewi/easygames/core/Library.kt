@@ -377,6 +377,17 @@ class Library(
         save()
     }
 
+    /**
+     * Dateien kommen vom festen Commit des Manifests statt von `main`: Neue Merges (z. B. Vite-Builds mit neuen
+     * Dateinamen) lassen die Adressen dann nie ins Leere laufen. Nur für raw.githubusercontent.com/…/main/.
+     */
+    private fun fileBase(): String {
+        val c = manifest?.commit
+        if (c == null || !Regex("[0-9a-f]{40}").matches(c)) return base
+        if (!base.startsWith("https://raw.githubusercontent.com/") || !base.endsWith("/main/")) return base
+        return base.removeSuffix("main/") + c + "/"
+    }
+
     private fun download(e: FileEntry, tmp: File, cancel: AtomicBoolean, failed: AtomicBoolean, onBytes: (Int) -> Unit) {
         var attempt = 0
         while (true) {
@@ -386,7 +397,7 @@ class Library(
                 var got = 0L
                 FileOutputStream(tmp).use { out ->
                     // Ab dem 2. Versuch am CDN-Cache vorbei: dieselbe Datei, aber eigene Cache-Adresse je Prüfsumme.
-                    val url = base + encodePath(e.p) + if (attempt > 1) "?v=" + e.h.take(16) else ""
+                    val url = fileBase() + encodePath(e.p) + if (attempt > 1) "?v=" + e.h.take(16) else ""
                     fetcher.download(url, object : java.io.OutputStream() {
                         override fun write(b: Int) { out.write(b); md.update(b.toByte()) }
                         override fun write(b: ByteArray, off: Int, len: Int) { out.write(b, off, len); md.update(b, off, len) }

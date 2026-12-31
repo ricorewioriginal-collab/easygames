@@ -2,6 +2,14 @@
    und was die Siegelung für den roten Faden bedeutet (back, nach dem Versiegeln). Gedanke: Geschichten, die den Kern einmal gehört haben,
    hängen am Riss wie Rost; jede versiegelte Geschichte nimmt dem Riss (und den Vier Gesichtern) einen Ort. Je Welt knüpft sie am Kernsplitter/Kapitel davor an. */
 export const BR = {
+  qamra: { call: [['Professorium', 'Das Tauchmodul der Nautilux ist fertig. Unter dem Sand-Meer von Solmera liegt eine Stadt, die der Bruch vom Land gelöst hat. In den Karten meiner Kollegen steht ein Name: Qamra.'], ['Zotik', 'Dann tauchen wir ab. Vielleicht finden wir die Spur der Forscher.']],
+    back: [['Professorium', 'Der Rufstein nennt einen Namen: Veyra. Und das Meer führt weiter nach Aqualis. Das Meer erinnert sich, Zotik – wir müssen nur zuhören.']] },
+  archiv: { call: [['Neryx', 'Unter Aqualis liegt das Archiv der Tiefe. Dort steht, wer beim Bruch dabei war. Ich habe es nie ganz gelesen. Vielleicht bist du bereit.']],
+    back: [['Neryx', 'Auf der Tafel der Acht fehlt jetzt kein Name mehr, nur Erinnerung. Das Meer hat uns nichts verschwiegen, Zotik. Es hat gewartet, bis jemand fragt.']] },
+  siedegrund: { call: [['Brenna', 'Unter Kaldera, am Grund des Magmameeres, steht eine Schmiede, die älter ist als unsere. Mein Echo wacht dort noch. Geh hin, bevor die Esse ausgeht.']],
+    back: [['Brenna', 'Die Esse brennt gleichmäßig? Dann hat mein Echo Ruhe gefunden. Danke, Zotik. Das war mehr, als ich selbst je geschafft habe.']] },
+  spiegelmeer: { call: [['Solyra', 'Das Meer zwischen Noctaris und Astralis ist ein Spiegel mit zwei Seiten. Es führt nach Elyndra, aber nur, wer beide Seiten ansieht, findet den Weg.']],
+    back: [['Solyra', 'Du hast beide Seiten gesehen. Nach Elyndra führt jetzt kein Weg mehr im Dunkeln. Halte durch, Zotik. Dort wartet, was Elyon gehalten hat.']] },
   spiegel: { call: [['Professorium', 'Mein Resonator zeigt ein zweites Summen: Das Glas im Riss von Lunaris hat einen Zwilling – einen Wald voller Spiegel. Geschichten, die den Kern einmal gehört haben, hängen am Riss wie Rost.'], ['Zotik', 'Dann schließen wir den Riss dort, bevor er größer wird.']],
     back: [['Professorium', 'Der Resonator schlägt ruhiger aus. Jede versiegelte Geschichte nimmt dem Riss einen Ort, an dem er sich verstecken kann.'], ['Zotik', 'Dann auf nach Elaris. Dort beginnt die Spur der Splitter.']] },
   dschungel: { call: [['Lyra', 'Der Splitter aus den Wurzeln summt in eine neue Richtung – in einen Dschungel, in dem die Tiere einander nicht mehr verstehen. Wo ein Gesetz bricht, ist der Kern nie weit.']],
