@@ -20,3 +20,7 @@
 | 3D-Grafik und Bildeffekte | `drei.js` | three.js 0.188 und meshoptimizer, postprocessing, n8ao | MIT / Zlib / CC0 1.0 |
 
 Haus, Garten, Arena, übrige Möbel, Regeln, Texte und Challenges sind selbst gebaut. Alle Bewohner sind erfundene, volljährige Personen; der Moderator RicoReWi ist nach dem Macher des Spiels gestaltet.
+
+## Stimmen
+
+`assets/stimmen/` ist mit [Piper](https://github.com/rhasspy/piper) (MIT) aus freien deutschen Modellen gerechnet: Kerstin und Thorsten (CC0) sowie Ramona, Eva K und Karlsson (M-AILABS-Datensatz, frei nutzbar). Keine echte Person aus dem Fernsehen wurde nachgeahmt. Neu rechnen: `tools/funkhaus-stimmen/` (`texte.mjs` sammelt alle Sätze, `bau.py` spricht und packt sie). Nach jeder Textänderung nötig, `tests/stimmen-tests.mjs` meldet fehlende Aufnahmen.

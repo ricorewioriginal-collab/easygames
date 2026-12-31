@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "156aeb5a9d58",
- "generated": "2026-12-31T19:16:36+00:00",
- "commit": "3947c5ebc183b7e0203864d12251986f456a1e44",
- "pinned": true,
+ "version": "24e2d4816dca",
+ "generated": "2026-12-31T19:18:23+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -658,6 +658,86 @@
    "h": "fec7485b43c7657356768ba77df292343d34d3796472e1dc312afab93f0c6779"
   },
   {
+   "p": "FunkhausReality/assets/stimmen/f1.bin",
+   "s": 2840616,
+   "h": "e7b55f88245e69497dfb8745b2fddb642555b053629882d1648b2bf61688cecf"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/f1.json",
+   "s": 12281,
+   "h": "904709d84ae46f6e633928e1c486890f192ba27e113c07f2d1ed37232d304399"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/f2.bin",
+   "s": 2840292,
+   "h": "a53e159df4a06a7a335ee18e58880afc59f49480b15416a50b07e8d823427b99"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/f2.json",
+   "s": 12285,
+   "h": "c002fb57e9e6af9c69d5c8de20d57506663c1ceb0ca737ec3c44e17ddcd424ea"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/f3.bin",
+   "s": 3613356,
+   "h": "529979c577bc4272d805a250981e931506c7c50bd8cfd08411179d80010e9ea0"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/f3.json",
+   "s": 12368,
+   "h": "6080b73e24bfbaa02c035060d2b23e6cdbb3dbc6471e5feb3c984c02381cd11a"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/m1.bin",
+   "s": 2612412,
+   "h": "777fb4c68ee4dfcef153c58615a1a942aecf4e8dcb10e419fb282a8005800fca"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/m1.json",
+   "s": 12258,
+   "h": "2d483189207dac02c6a6d7eb2140f634be69c87c7a8de8e2748b8d6eb0d7e872"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/m2.bin",
+   "s": 2975400,
+   "h": "80fde3aff7ec525cfa936561d54e6a72133a9aeaba7d98d67ed4747016aaf812"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/m2.json",
+   "s": 12292,
+   "h": "f81a0befe0df0affe63d1b451add1691b891a4e9bee74e5f9085369a62888822"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/m3.bin",
+   "s": 2675916,
+   "h": "33092c3e3ff1a0616a172e7fab37499f6a114628492ff2c9cb3aeddc8f43945b"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/m3.json",
+   "s": 12263,
+   "h": "0514e10224f92f3f12ccd4bfdcfe4ae32c48cdd7c0d28a4238084f74549ee846"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/regie.bin",
+   "s": 1594188,
+   "h": "fa9209271ada015357d6091fcb84163a2f3be88bb8de1d6bca8c967f22092091"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/regie.json",
+   "s": 8432,
+   "h": "d2fdb83bc1b054d9f2c290faff34473f992cb9407855d37acd4b890876263354"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/rico.bin",
+   "s": 133596,
+   "h": "a5277f2c813edb5156a2b547652b0588b7b5217192de9a1a48b2934348a18cf9"
+  },
+  {
+   "p": "FunkhausReality/assets/stimmen/rico.json",
+   "s": 453,
+   "h": "194df359f5480d10ab9096165120b51cd4a8df19d8d0451e1787ebed905db55d"
+  },
+  {
    "p": "FunkhausReality/assets/tex/bark_col.jpg",
    "s": 103665,
    "h": "9a427b0dc70f86d12876a7dcb5a41062052433457368f01f4e55b1318c893a82"
@@ -769,8 +849,8 @@
   },
   {
    "p": "FunkhausReality/audio.js",
-   "s": 6386,
-   "h": "b81a9d49347251ee63e83d9d4e145d9c235ded434d2d7936dfab0d51bf8d10de"
+   "s": 9292,
+   "h": "8d871e8a9d0bb1dee39e9f01e28b8ba1f1cd82e1558ef64f6ce8c0cb1845c44c"
   },
   {
    "p": "FunkhausReality/card.jpg",
@@ -779,8 +859,8 @@
   },
   {
    "p": "FunkhausReality/content.js",
-   "s": 32687,
-   "h": "e166046c5078f76644d575b98a1167addc5dce9296cea954f513ba52da5e499d"
+   "s": 32947,
+   "h": "f1732e5acfc5b72e3ec84284c73137daa8dd4d0e38f0f516406e883dedc0494e"
   },
   {
    "p": "FunkhausReality/drei.js",
@@ -789,13 +869,13 @@
   },
   {
    "p": "FunkhausReality/engine.js",
-   "s": 43813,
-   "h": "9ce7dc41d1013a245e249c72e06de5c02dfd4a89f4e636de6a2d6077d75ec644"
+   "s": 46321,
+   "h": "c5aae8806da283e3e890651a89b5495d1690120edc9ad908dfb8904028e37fb7"
   },
   {
    "p": "FunkhausReality/haus.js",
-   "s": 51024,
-   "h": "b2b2678ee66576f6c46b61bfbf937ac251af78c33631b44bf73af4befd535a0b"
+   "s": 43610,
+   "h": "97dd27959d7d8f383cba6fb06c6e50322d8bdf48ca0c001076e7bbc902565522"
   },
   {
    "p": "FunkhausReality/icons.js",
@@ -804,13 +884,23 @@
   },
   {
    "p": "FunkhausReality/index.html",
-   "s": 14795,
-   "h": "dd5edf13734742c7e169584b1223ad0a5cc66e7ddf1ff0cee03dac05a94ccc0a"
+   "s": 15146,
+   "h": "0faa5d360a551b332a416e75bc8556c44c10d06f09076f56bfcfaa81bfd4160d"
   },
   {
    "p": "FunkhausReality/inhalt2.js",
-   "s": 15864,
-   "h": "13a88c0dd8588dda836f3ab8ac8b11dc11c89d052af22bde2d5b095e5ba9fc27"
+   "s": 16623,
+   "h": "02ab52164af4d32dca7923027710d9354096d5ef0c1e92d4ee7a5588cb3f89a8"
+  },
+  {
+   "p": "FunkhausReality/inhalt3.js",
+   "s": 15800,
+   "h": "7a8614c9838e8f0b7ef30550f00947411a315d9f75031a2743128bba0f12afe3"
+  },
+  {
+   "p": "FunkhausReality/leben.js",
+   "s": 27539,
+   "h": "60ac10a378b6a2dca7f441f68075c5e98c380cd00b6d75340946b17730c23998"
   },
   {
    "p": "FunkhausReality/logo.png",
@@ -899,8 +989,8 @@
   },
   {
    "p": "FunkhausReality/main.js",
-   "s": 36088,
-   "h": "15a8d1810d9f1065bb31e173c90330e73947e65aada309b6fcd179a22606a177"
+   "s": 37032,
+   "h": "b466b9911e061c132db3e4b8c4413a9309fc2c8ad99288198781e2a70e63d856"
   },
   {
    "p": "FunkhausReality/manifest.webmanifest",
@@ -909,8 +999,8 @@
   },
   {
    "p": "FunkhausReality/menschen.js",
-   "s": 14070,
-   "h": "7e152e34c53168608aece9b722907d4099816a4e9b3c960090063a102e0a25f0"
+   "s": 14219,
+   "h": "794dfc6bdd0c01df6147c52497a7e693ab9b0ac44def332f48aeef840b10d997"
   },
   {
    "p": "FunkhausReality/netz.js",
@@ -919,18 +1009,23 @@
   },
   {
    "p": "FunkhausReality/plan.js",
-   "s": 13898,
-   "h": "20c535477ae8eef047de83620ecbe757ebbbf36ce5e043a55a9683d0fc3d4c10"
+   "s": 14393,
+   "h": "324a20749f72f63606f6c0c2152fc315aed5dcb3c497f0b65dfd9a7c97021f0a"
   },
   {
    "p": "FunkhausReality/spiel.js",
-   "s": 78995,
-   "h": "8ff0aa440be2a6aeef5b7049e479a58ff3c80ad1ff70f30b4a52ffb194feb051"
+   "s": 79934,
+   "h": "ee48f64de6b69b5058286a892e59d71c187b490f26cfc949cb8aaa653b31cf7a"
+  },
+  {
+   "p": "FunkhausReality/stimme.js",
+   "s": 5524,
+   "h": "872839522141fa0374631a00799e5d8d9a6b31a26e501f970dda212136271f32"
   },
   {
    "p": "FunkhausReality/style.css",
-   "s": 30130,
-   "h": "df08fcfebc00482a0056c0713b944f123cdf5c4cbc7ff2e4c4013fe8348103bc"
+   "s": 32841,
+   "h": "f64a8049966d4a8e22830f29deb58d5c3b510cd290353fc2ef7b04d0255762af"
   },
   {
    "p": "FunkhausReality/sw.js",
@@ -949,13 +1044,13 @@
   },
   {
    "p": "FunkhausReality/ui.js",
-   "s": 18667,
-   "h": "9bd140a18e6d70c562c3babd9e6ecba1cc73bb3b87f6fb3d1d5d9c6e754c78f8"
+   "s": 22402,
+   "h": "3a151cfc5754536bb875c8c9c0d1778ee735e6b29bef0dd2985de9d0957d77af"
   },
   {
    "p": "FunkhausReality/welt.js",
-   "s": 69091,
-   "h": "b1228b547f38e27257be04771f961f943f872151cfef1318449584c05edb7ca0"
+   "s": 82544,
+   "h": "5acfa8d76a7b717c56744bd0231a2feda415463c4a45233d09099ddb735a76e4"
   },
   {
    "p": "MachMichAus/audio.js",
@@ -25614,8 +25709,8 @@
   },
   {
    "p": "guides/FunkhausReality.json",
-   "s": 16154,
-   "h": "900943e1b4d0e65a007b2eb939514060108742391e293b6fb134c9d0195549f6"
+   "s": 17648,
+   "h": "0d2120614be4f2fe8c08b7c3bcee58872e4ef286a5e2c58f538b3d11798aa0d0"
   },
   {
    "p": "guides/MachMichAus.json",
@@ -44840,7 +44935,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244868,
-   "h": "64160fd9d1761284d44b24e080ec1a9476dbeea478bccd7c7127e8de4626a4c7"
+   "h": "85b204f47ab2495d36e752fc7df101a285c46053f684fac5fc69f1abf9e96376"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
