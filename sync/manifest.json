@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "ef17eb47aa24",
- "generated": "2026-12-31T08:58:15Z",
- "commit": "78bf9fd2bb93fe9040750d8fc109a6d7904093bf",
+ "version": "087cf533590e",
+ "generated": "2026-12-31T09:15:35+00:00",
+ "commit": "8259b42b3d934d0b87b3e4be85077cd17c7cdffa",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -16029,13 +16029,18 @@
   },
   {
    "p": "bunte-insel/card.png",
-   "s": 116908,
-   "h": "a8b67e74057b3fb5836c2697b8e3d935084b67aaabc904eb092437e64da57dd7"
+   "s": 439885,
+   "h": "5a4213bf1ed624503aef94e66d13dacfdfe1b892eceff8a44b6d96e287a75418"
   },
   {
    "p": "bunte-insel/controller.html",
    "s": 18657,
    "h": "c9f3e4fdbf8311248883dd893d9d752ab2338b3ec6ad0f55c0518b66a3623afa"
+  },
+  {
+   "p": "bunte-insel/fonts/fredoka.woff2",
+   "s": 28732,
+   "h": "86313f9d6424c30fbae897fa1d0a25214d8639da873ae3ecb9791ab3d8604e69"
   },
   {
    "p": "bunte-insel/icon.svg",
@@ -16044,8 +16049,8 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 112015,
-   "h": "13f0954ec2826c20ff354ab7d4a4e38e444ce682b5dc2a2b1987c3e939e070b1"
+   "s": 126325,
+   "h": "2203db274100530c4a5d835cc455fa5fda9983b7aa692b4aecb52210e4b04f92"
   },
   {
    "p": "bunte-insel/js/accessoires.js",
@@ -16064,8 +16069,8 @@
   },
   {
    "p": "bunte-insel/js/audio.js",
-   "s": 28446,
-   "h": "22e65adf1ae9fda64f01b5681da247f20e767f204c3180dc65ab588ab067b53d"
+   "s": 32380,
+   "h": "547a79cd9737dcf3cdb6170edf2523375f2f5d66604cbcdfe7c02b875c0e0b19"
   },
   {
    "p": "bunte-insel/js/ausruestung.js",
@@ -16104,8 +16109,8 @@
   },
   {
    "p": "bunte-insel/js/beauty.js",
-   "s": 10556,
-   "h": "e845ab77dedc23dc4dd92c006fece2eb3ab903e8964ab633f98eda54e2e1b05c"
+   "s": 10643,
+   "h": "8528c3fbc21eaf4ddf138d14d954a2ec8c0f2356ebee9c26cde686092d7795d2"
   },
   {
    "p": "bunte-insel/js/buch-data.js",
@@ -16129,8 +16134,8 @@
   },
   {
    "p": "bunte-insel/js/bunte-insel.min.js",
-   "s": 1999422,
-   "h": "7469feb6e7c9f3a643051fa7a4a7b7b4018672debc649fd175d1a719cf37bbd2"
+   "s": 2105774,
+   "h": "9965b713ccf8df4a70f77bedbcdfe103e88c1d257f6c37f75091070dd92af313"
   },
   {
    "p": "bunte-insel/js/camp.js",
@@ -16139,8 +16144,8 @@
   },
   {
    "p": "bunte-insel/js/characters.js",
-   "s": 10737,
-   "h": "7b86258c21ad39fc2684d4034d92a32d6c0dbb2d6f3c8a5a41f168db16edd939"
+   "s": 21768,
+   "h": "e9ac45cb75492af525e941310980eac93d3b5cc678dbaa1c6fbf61cfb311da20"
   },
   {
    "p": "bunte-insel/js/cheats.js",
@@ -16174,8 +16179,8 @@
   },
   {
    "p": "bunte-insel/js/dialog.js",
-   "s": 5193,
-   "h": "8b1460aa7f3d4186b068ae2dfe24b3c0667e04ed14b45bde745ef75d258ac45d"
+   "s": 6010,
+   "h": "9a4c426ad1a596df59938030e4fe54db280b2d75d24ddb16b7d9ed5d4adb7530"
   },
   {
    "p": "bunte-insel/js/drachen.js",
@@ -16203,14 +16208,19 @@
    "h": "9a701bc540fe681a0da13b99508522f5905d190619d874a27393f005b7e6ebbb"
   },
   {
+   "p": "bunte-insel/js/feel.js",
+   "s": 7094,
+   "h": "17e7ada6009a8e8ea75abb414f44eaa09431ece0c0a3b6264eac9627d759caa5"
+  },
+  {
    "p": "bunte-insel/js/figuren.js",
-   "s": 13360,
-   "h": "21d274e3519c1b83c0463aa4b58522e9077757fb5a646c9259b99d74fac17fa0"
+   "s": 13545,
+   "h": "83a512a7eed567c5d5c7efcd64a2ac544b2fcbfc4d419c3f50a77078f1bf7449"
   },
   {
    "p": "bunte-insel/js/flair.js",
-   "s": 11514,
-   "h": "6b18dffd8223bb1e96beccc27a0f65461a38404aa5946f65326e70e6d055ed71"
+   "s": 11532,
+   "h": "8d69c40b06d85c3b530191677b259104e4feba8da5ad772a9d0a21bc3b1d93df"
   },
   {
    "p": "bunte-insel/js/freunde.js",
@@ -16249,8 +16259,8 @@
   },
   {
    "p": "bunte-insel/js/gemuetlich.js",
-   "s": 15027,
-   "h": "de74f10587522117fef4cfb8b5f541438bc54d4cccb6df0e0f42068cce9b2f10"
+   "s": 21917,
+   "h": "8c1ff99300c4f62b0ba36a0010b5857af850d23c84046fdbb778e14f00df2ecf"
   },
   {
    "p": "bunte-insel/js/home.js",
@@ -16273,6 +16283,11 @@
    "h": "b2473048fe7f01e89d1f2c1df1d15fec063265ac0a186691b1546de8e6a1f9b0"
   },
   {
+   "p": "bunte-insel/js/icons.js",
+   "s": 35276,
+   "h": "09491b79b575ded27cf68df2cdab35411654de1d46873bed75cb629cead15bbc"
+  },
+  {
    "p": "bunte-insel/js/innen.js",
    "s": 63988,
    "h": "0bef20f08bc703c1fa90550e9422878529f0464a2001d178b3b84f284552394f"
@@ -16284,8 +16299,8 @@
   },
   {
    "p": "bunte-insel/js/jump.js",
-   "s": 24223,
-   "h": "755eb92590c223666a6ecf8f6235ec953eeef1c71956ff66c91ab2087f6b24df"
+   "s": 25200,
+   "h": "0b22e9ef7620f137f42a7b7d16862b471b1d8e6dc5628ba076734bd0c0031db6"
   },
   {
    "p": "bunte-insel/js/keys.js",
@@ -16304,8 +16319,8 @@
   },
   {
    "p": "bunte-insel/js/konsole.js",
-   "s": 12133,
-   "h": "74ffe731e7b7aa5158a72e341e3cfa2463a4c16b4da8a7c140d2035ed1e6857c"
+   "s": 12339,
+   "h": "024caaead67b9deda2d665bb3e3ce7a7829099d443f81a86d3a03f2aa6181232"
   },
   {
    "p": "bunte-insel/js/life.js",
@@ -16324,8 +16339,8 @@
   },
   {
    "p": "bunte-insel/js/main.js",
-   "s": 337815,
-   "h": "3846ba7f5f564c14bc406b5cf343a1cc1425b379157c9ca3ad852fdd01e342ce"
+   "s": 340334,
+   "h": "3bc2aa200ed475971f96ea6acdaa8e02b786bccbb6184b62ee243036d09a6a58"
   },
   {
    "p": "bunte-insel/js/meta.js",
@@ -16334,18 +16349,28 @@
   },
   {
    "p": "bunte-insel/js/mini.js",
-   "s": 21699,
-   "h": "bec6f7d70f48e2094b97018ba3ebdd69aa68102201e255abd293621339b00456"
+   "s": 23315,
+   "h": "49bcf7dbcd8978fffe8138d90253611329a832b591d8fa338509f688eeca9efc"
+  },
+  {
+   "p": "bunte-insel/js/minilook.js",
+   "s": 16089,
+   "h": "befc53ba2a274ac4d7c281f542bfb06da4405cf652a016f68b1bed3305042b28"
   },
   {
    "p": "bunte-insel/js/minis2.js",
-   "s": 58968,
-   "h": "7356f644f00930e12807ac4df030eb9acfac17616c57fc2f6845e064bd90f117"
+   "s": 61535,
+   "h": "a9d17a4dbf9b266e1d9de8792b8ccac418b2482537b32832e7316a15a0112eb0"
   },
   {
    "p": "bunte-insel/js/minis3.js",
-   "s": 30389,
-   "h": "f23c8725cf67f822e88eac71cae0774de7546fc11cf0e1ff30ebe5498a10e9eb"
+   "s": 32963,
+   "h": "ffc87b7092192c7d4aa0b4258d3aff9f7d6b4bdd7b3e35279161d17316ebeff6"
+  },
+  {
+   "p": "bunte-insel/js/minisprites.js",
+   "s": 1810,
+   "h": "9fe46f5c15bcaf93aa90e8aaea6c4de126c5ee0f605aab0e1e752296e3ffc05e"
   },
   {
    "p": "bunte-insel/js/museum.js",
@@ -16356,6 +16381,11 @@
    "p": "bunte-insel/js/net.js",
    "s": 5176,
    "h": "f84752538b933add5628f4fdec751cd2b223dfef633d0e9e4b767da7bf4cee5a"
+  },
+  {
+   "p": "bunte-insel/js/nextgen.js",
+   "s": 29806,
+   "h": "aab42a6c937928eae4b308e0e33d070bc407b024388354cfefe83c1161083c98"
   },
   {
    "p": "bunte-insel/js/obby.js",
@@ -16399,8 +16429,8 @@
   },
   {
    "p": "bunte-insel/js/prisma.js",
-   "s": 49136,
-   "h": "531a8a949cff8e8c3440dc3f4d4ef54adaaded1d212729826f69969f28d0b9e6"
+   "s": 49230,
+   "h": "0933de2e645160cda78cd40bbec5cf25d5aa6b73e7a6a15b379ced4bac5e03ec"
   },
   {
    "p": "bunte-insel/js/pups.js",
@@ -16519,8 +16549,8 @@
   },
   {
    "p": "bunte-insel/js/util.js",
-   "s": 80996,
-   "h": "155a9ee6aa14bf4f4d46fec34138253f06149469bd4fea7cf729e797db67dd04"
+   "s": 90263,
+   "h": "9e6fc079b1c3dc9b5966667d7f866fc00da13f29639afb205e59c811602cf899"
   },
   {
    "p": "bunte-insel/js/vehicles.js",
@@ -16549,8 +16579,8 @@
   },
   {
    "p": "bunte-insel/js/world.js",
-   "s": 92426,
-   "h": "9058bf530d128c31837ae60d6870ca90a4071b358ec05935ee79423f83b418bd"
+   "s": 92683,
+   "h": "e77231b31a90617e6a1d7b0692ba3cb375ff43c78afa8963b50baa775429d084"
   },
   {
    "p": "bunte-insel/js/wuensche.js",
@@ -16573,9 +16603,99 @@
    "h": "36cb22d7a8b19eb42c4871fd3908ad60f40993d8c2eb3d36eccebffd46afab54"
   },
   {
+   "p": "bunte-insel/loading.webp",
+   "s": 96142,
+   "h": "6b78b68591dd5b413954ead9f99cf55f4591dd3eb50063a2f4bf85a0acef6902"
+  },
+  {
    "p": "bunte-insel/manifest.webmanifest",
    "s": 759,
    "h": "daa2cbe7439f2a38400c5aa090e22e60458a5a6cbc445bf5f6923e735ce1b0f2"
+  },
+  {
+   "p": "bunte-insel/minis/bau.webp",
+   "s": 24908,
+   "h": "2bb29649fa575844cb76fe0209d9c49901d217344942d9817274d08ec020ce83"
+  },
+  {
+   "p": "bunte-insel/minis/disco.webp",
+   "s": 32752,
+   "h": "93e4829fd08e6a06b97fc56081cb5cfc331ac0cafc407059819efbabfb9aafa6"
+  },
+  {
+   "p": "bunte-insel/minis/drachen.webp",
+   "s": 25760,
+   "h": "ff0d9d71c55abf2035937a76d75a07d80ddd8ed42c3839eee14d9955333304d7"
+  },
+  {
+   "p": "bunte-insel/minis/hafen.webp",
+   "s": 21154,
+   "h": "2b426efe4698290190afd3182566a5a0144a18d52500de8c9fa19b626f5aa635"
+  },
+  {
+   "p": "bunte-insel/minis/himmel.webp",
+   "s": 25216,
+   "h": "952719a8696e1d35fd5bdb993d50188d24f491b50c99c18f3bef94f8122f8675"
+  },
+  {
+   "p": "bunte-insel/minis/hoehle.webp",
+   "s": 16066,
+   "h": "b8d5ea359ce5763fec4de9df894cd74ee2e18c71874a5eaf5348b4cef2616529"
+  },
+  {
+   "p": "bunte-insel/minis/hof.webp",
+   "s": 30448,
+   "h": "df16d6983f0652cc741afabe800127845109ba6ac845e01113fbe9ee787103df"
+  },
+  {
+   "p": "bunte-insel/minis/kueche.webp",
+   "s": 55286,
+   "h": "bc67e60240eb10994a6d1416d0a879e5afbc505564f1118e31b893e3ef658a8b"
+  },
+  {
+   "p": "bunte-insel/minis/nacht.webp",
+   "s": 19742,
+   "h": "1a21be55c29e528f40ae1ae9290b5abed901ec3b4d1717d443d48b3cfb8561f4"
+  },
+  {
+   "p": "bunte-insel/minis/rummel.webp",
+   "s": 39368,
+   "h": "414ca532b4a85d782bb4539bb14f53a3dad9be7e20546044a6c403dc24a5ee1b"
+  },
+  {
+   "p": "bunte-insel/minis/sprites.webp",
+   "s": 848754,
+   "h": "2ee282934d6789209f08b7303f68821b509ab7ec338c3b38c8b2e44d2d60e57f"
+  },
+  {
+   "p": "bunte-insel/minis/stadion.webp",
+   "s": 45638,
+   "h": "2eefdfab4687d74dcc5b6a4276f8cdcf8ef46a4da3c24e9a2d8749bbbea95246"
+  },
+  {
+   "p": "bunte-insel/minis/stadt.webp",
+   "s": 34250,
+   "h": "9e636214362ca60544680b0a88b44782480121254c040764ae2e71c8dcb8d7fc"
+  },
+  {
+   "p": "bunte-insel/minis/strand.webp",
+   "s": 29178,
+   "h": "e18cd99a202eac8eefd2150ae0a0ff0fee11caefe5733fa454234066596bc538"
+  },
+  {
+   "p": "bunte-insel/minis/unterwasser.webp",
+   "s": 33112,
+   "h": "0ef31e1f43603042ee50ddaee70b84709a8cced48c9ced43f47455b278fb258a"
+  },
+  {
+   "p": "bunte-insel/minis/wiese.webp",
+   "s": 25432,
+   "h": "fb7c623eb51a63d3a50c8cbd5e7e66d81065ee6d3ee5be3328632ecc87221b99"
+  },
+  {
+   "p": "bunte-insel/minis/zimmer.webp",
+   "s": 33266,
+   "h": "b12df11e74dab9dd2ff1f5acc86d584d6717d721419c744509a6ffbdc7afbf1c"
   },
   {
    "p": "bunte-insel/models/autos/ambulance.glb",
@@ -16850,7 +16970,7 @@
   {
    "p": "bunte-insel/sw.js",
    "s": 1983,
-   "h": "e8d5c842c8b1a1b2024006afc1051bf29d29acb3e69157af13cfdbe5981b3ded"
+   "h": "2a8d5cc6fb0f0fa73e073cf6d999493efc0c22d15f9e32c3242ab36b81aa8b8f"
   },
   {
    "p": "bunte-insel/vendor/three.min.js",
@@ -22889,8 +23009,8 @@
   },
   {
    "p": "games.js",
-   "s": 57170,
-   "h": "69d4272c235f0370db39e05e4d67ca10f3fb5fa032f0c21b7aead2101ab5da68"
+   "s": 57226,
+   "h": "f728a0644a0be346c496395fe7db9bd318aab993780baa9c882c1c402b156e66"
   },
   {
    "p": "groove-arena/card.jpg",
@@ -23109,8 +23229,8 @@
   },
   {
    "p": "guides/bunte-insel.json",
-   "s": 51393,
-   "h": "806b9bfbca160e93a9239c9971b44620e2c0b97ef2815883f523ec83a5390184"
+   "s": 51459,
+   "h": "39d86bf348e76872aca68407a1d088aa78294f1c469b8e8d9b6546d2e4d7bc89"
   },
   {
    "p": "guides/challenge-show.json",
@@ -24094,8 +24214,8 @@
   },
   {
    "p": "ideallinie/game.js",
-   "s": 1080749,
-   "h": "0ca4415e45ef087a59608b7cfbca18696740a28e7102b2de14345d5a2efcf1a8"
+   "s": 1082912,
+   "h": "6f9b682ece52777a24133b21e5d0c0d66e44e073a8fa93697dbc1dc1cbe206ec"
   },
   {
    "p": "ideallinie/index.html",
@@ -24109,8 +24229,8 @@
   },
   {
    "p": "ideallinie/stil.css",
-   "s": 14203,
-   "h": "ebd34e7e6af2cd25577518ce580315e04c0e6ee4522760b11a8fca5a4e431d88"
+   "s": 15698,
+   "h": "e952b784582fbce8525ef9f27f156f198f19591a6bf11080ade8a7d89d163c74"
   },
   {
    "p": "ideallinie/sw.js",
@@ -41774,8 +41894,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244168,
-   "h": "dc1dd6cc0c909d43330e1f8af92d4660adcf3191b3444e1218ab4da89ef2e7e0"
+   "s": 244224,
+   "h": "5081e775814de83f8249ec7b53da06625b41b6cf57ffc6d5cb0eb544b6b44857"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -44789,8 +44909,8 @@
   },
   {
    "p": "thumbs/bunte-insel.webp",
-   "s": 29406,
-   "h": "bdd9862e0e5e065f3074793b69770f3e3ae62e5b7ed419345e3f4c388ddb40ed"
+   "s": 31302,
+   "h": "619080afe12cf1fdd10e608f4fd2b68092b063f68047647d20cd3bccff0ccfc3"
   },
   {
    "p": "thumbs/challenge-show.webp",
@@ -45005,7 +45125,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2201,
-   "h": "774b467b13a68c49fdc0395c6313ff8bba9b5ab2b9910bf9ffa977c767f4763b"
+   "h": "11c2bf1eed49f0a7c8cfb8677d2394ae276fa0cd6c5dd145ca20764336aabdcf"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
@@ -99508,29 +99628,29 @@
    "h": "026917766f534c156286f07975850978dabf17c42e742bbfaaebbcb2215e4e11"
   },
   {
-   "p": "zotik/assets/basisTextureLoader-YM5_aX28.js",
+   "p": "zotik/assets/basisTextureLoader-Cjyj0kKq.js",
    "s": 29845,
-   "h": "dd9a0f6a00d71696fd8a7e63ea0edd543d3d0321b23c9f009ecd52c3d67addc8"
+   "h": "386604617cd10fd553e7b355343aa15d77f1265ebd7841bd1b1e6923626472f8"
   },
   {
-   "p": "zotik/assets/bphys-DQwlzI91.js",
+   "p": "zotik/assets/bphys-i4qCGztT.js",
    "s": 102644,
-   "h": "aa36f30e41dfa3c27fe9747f7fa5fb3f6faff9604dc81ee2321e5dc5abf02eec"
+   "h": "ef370bb60b1bd1e7c1dbc24175405e88b9fa73d385f382657f67950819af2406"
   },
   {
-   "p": "zotik/assets/cubemapToSphericalPolynomial-B9qtjCcT.js",
+   "p": "zotik/assets/cubemapToSphericalPolynomial-BdWlUunU.js",
    "s": 3667,
-   "h": "160fff4af6cb6af6db9fb6741e728adb839940695e499f3e8b824746f27b2e42"
+   "h": "973cdb778910136166486c92144fd3fb5dcd79f22e44c8eeed294f55c0817e01"
   },
   {
-   "p": "zotik/assets/dds.pure-4mhL4mu3.js",
+   "p": "zotik/assets/dds.pure-BaZK_Gr-.js",
    "s": 7054,
-   "h": "cdbc8bc7d3eb384729f8aa9766b9b50bfa6f2eea8bbe4081693e62c26bebb5d9"
+   "h": "785d6e618cf58c08dc8ec94bd65cd433a88144e852f1b69213b92685d650acd7"
   },
   {
-   "p": "zotik/assets/ddsTextureLoader-D03wyyC3.js",
+   "p": "zotik/assets/ddsTextureLoader-C0qjIPaX.js",
    "s": 1317,
-   "h": "301eb8adff14b5d479afdc54160184ca4c30650455565320fec94cc8e38a1042"
+   "h": "da0d00773b864171bc4300d23ffb066fa6072cfe0ff28d7fba629dc289130d75"
   },
   {
    "p": "zotik/assets/empty-Dd4V9ggj.js",
@@ -99538,9 +99658,9 @@
    "h": "2daa995e49659d6afb5d023678f1442a2d9742a9d3b1327547662112e45048e7"
   },
   {
-   "p": "zotik/assets/envTextureLoader-B4SaIAqa.js",
+   "p": "zotik/assets/envTextureLoader-pnc7gcdv.js",
    "s": 31696,
-   "h": "c89a7ff7a9c3d94fd27c2dfbc717b2456b210a8be934791ad838322c378bc18a"
+   "h": "4ac041832090ba896e10bb53ad04b49d166d6cdee2df062e5312120a0b9c296a"
   },
   {
    "p": "zotik/assets/hdrTextureLoader-uIlgWB6O.js",
@@ -99548,19 +99668,19 @@
    "h": "2da05798051a7530a370ef4ce02dbbdc787e5388cbde876441600f3a684c218f"
   },
   {
-   "p": "zotik/assets/iesTextureLoader-CIn2IG6x.js",
+   "p": "zotik/assets/iesTextureLoader-CsH7ZRXF.js",
    "s": 2489,
-   "h": "bfbe938a6cf0a87462a6e4e0febf21620624084a1845b39c903f507cf90b60d4"
+   "h": "42164699267b7e500ededac9cd132a2bfdc18627a41a11799a3eea4662c77920"
   },
   {
-   "p": "zotik/assets/index-q_ywnnWO.js",
-   "s": 3400179,
-   "h": "b67cfef9c62d5b5b0c5a0c055f4c5b49e64df949fde7b5e4470f905cb9408b62"
+   "p": "zotik/assets/index-q2g69iYt.js",
+   "s": 3409037,
+   "h": "157e371971a4583d3cdf9add7030e5ade09359629c07e152e76c67a0760bf9de"
   },
   {
-   "p": "zotik/assets/ktxTextureLoader-TA3MBrku.js",
+   "p": "zotik/assets/ktxTextureLoader-DeZHBtuh.js",
    "s": 16756,
-   "h": "f024477a7d4dcdaee2789dff97390dcea85531d57ab708bfaea7c6d2a418b10d"
+   "h": "c6766328a4ce29e99b75a1a4079c04cd493614a71ec82dcd35ce542ca4e84076"
   },
   {
    "p": "zotik/assets/mesh.vertexData.functions-ayNlGC5K.js",
@@ -99568,29 +99688,29 @@
    "h": "109b0c291f78ec6b98053b23c7a9ce01eb8bcee909a0964ce337a68a9b4bc61e"
   },
   {
-   "p": "zotik/assets/postprocess.vertex-CF20fI-T.js",
-   "s": 459,
-   "h": "bae0ec4c69ac402185f1eba950acd1a354d651ee4a5f08d395dc31a18746bc30"
-  },
-  {
-   "p": "zotik/assets/postprocess.vertex-D-HFN8Ps.js",
+   "p": "zotik/assets/postprocess.vertex-4QnnZ3bL.js",
    "s": 583,
-   "h": "1b456bd29b44919ea5727250b0bb60aa2ae3d924fd25d5424cec06776b3e12ff"
+   "h": "bf5783d830d9cdc5a63e4499194306d994c2e0549f4bd4467d2511d44c9a9680"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-Da9K48N5.js",
+   "p": "zotik/assets/postprocess.vertex-gqMNBV-5.js",
+   "s": 459,
+   "h": "ac47bfd7216a718e2c67788c6164caab80512ff58331f2bdbc2eb3285d684ff1"
+  },
+  {
+   "p": "zotik/assets/rgbdDecode.fragment-D3sz9SWi.js",
    "s": 7344,
-   "h": "46f3316d4f7f9aa6b7c90f389d74cd626a487c81f6fe91073744904c9c99b6b2"
+   "h": "d0ce5da6a1ba6a2a7c368c88121ca2a3791a5f0ecb787e68421f3fb1803d1580"
   },
   {
-   "p": "zotik/assets/rgbdDecode.fragment-FT0R3Jbo.js",
+   "p": "zotik/assets/rgbdDecode.fragment-Dm0FhpOJ.js",
    "s": 7135,
-   "h": "5993bad93b2cede110037d7b7d42b26b4010a3c1ba274ca4020aa59bddbb6a47"
+   "h": "be09ab619de486efe0c4deaed0a5b3b110d0c03c39e8757c3e6ddbfec56a1625"
   },
   {
-   "p": "zotik/assets/tgaTextureLoader-CPucWZJc.js",
+   "p": "zotik/assets/tgaTextureLoader-DNKUiYPf.js",
    "s": 3527,
-   "h": "3faa2e64dbcabbcedd9c00430dd49be213fd9284ca8f92c024d8d4c11f6e4f35"
+   "h": "24698bd501cca3db72aa1efd4209a38ce2bcd98801a7a24389596c5314fd3392"
   },
   {
    "p": "zotik/assets/zotik-180-sQKcJfHD.png",
@@ -99630,7 +99750,7 @@
   {
    "p": "zotik/index.html",
    "s": 99243,
-   "h": "1cc49f2eebef6746476de72afc996c4612b7a3dba71727079ec5a1c2896cc811"
+   "h": "d7c272457b908eb821010269592051cadf48a33343439993b2e63aafc9beccfe"
   },
   {
    "p": "zotik/manifest.webmanifest",
