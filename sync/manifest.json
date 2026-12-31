@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "7dc64c8bcae6",
- "generated": "2026-12-31T05:04:00+00:00",
- "commit": "68fcd5aacb0b636eae139a3d8ff89aaddd4bedcb",
+ "version": "f92b7903e8bb",
+ "generated": "2026-12-31T06:50:21+00:00",
+ "commit": "d1428df5be3b5fc4430388332f62a905fcc3bf9e",
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -36359,7 +36359,7 @@
   {
    "p": "sync/catalog.json",
    "s": 241756,
-   "h": "d2bcb4253857983b8d26b1f7c318cadb8e268d1907a04d7284dc42028a5d36d2"
+   "h": "33fcf780fe3e1d61072e2a9ca3975ae0ae48be5514ed27604b272e1d6d58c2a8"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -94208,8 +94208,8 @@
   },
   {
    "p": "zotik/index.html",
-   "s": 88694,
-   "h": "ff6ee4162c31917f5a6a3f1ef50ed7037e0eec88199ef4860097352d7e152c44"
+   "s": 89411,
+   "h": "04fc95a03228ce1a2f799a84ce95ff40ad8f2ef9f96ea92eccc229ffefa5d6e9"
   },
   {
    "p": "zotik/manifest.webmanifest",
