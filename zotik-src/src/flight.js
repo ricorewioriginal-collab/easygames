@@ -6,7 +6,7 @@
 // und taucht am Ende in den Himmel der neuen Welt ein – Hindernisse, Nebel und Planet passen zur Zielwelt (from/to-Themen).
 import * as T from 'three';
 
-export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVec, sfx, hud, netz, fireHeld = () => false, invertY = () => false }) {
+export function createFlight({ renderer, makeShip, animShip = () => {}, makeWalker, makeIsle, inputVec, sfx, hud, netz, fireHeld = () => false, invertY = () => false }) {
   let F = null;
   const R = (a, b) => a + Math.random() * (b - a);
 
@@ -94,12 +94,13 @@ export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVe
     const ship = makeShip(); ship.visible = true; ship.scale.setScalar(.55); ship.rotation.set(0, Math.PI, 0); scene.add(ship);
     const trail = new T.Mesh(new T.ConeGeometry(.18, 1.2, 10), new T.MeshBasicMaterial({ color: 0x8ae8ff, transparent: true, opacity: .45, blending: T.AdditiveBlending, depthWrite: false }));
     trail.rotation.x = -Math.PI / 2; scene.add(trail);
+    const tips = [0, 1].map(() => { const t = new T.Mesh(new T.ConeGeometry(.05, 1.6, 6, 1, true), new T.MeshBasicMaterial({ color: 0xcff4ff, transparent: true, opacity: .25, blending: T.AdditiveBlending, depthWrite: false })); t.rotation.x = -Math.PI / 2; scene.add(t); return t; });
     const rockG = new T.IcosahedronGeometry(1, 0), rockM = new T.MeshStandardMaterial({ color: 0x6a5a7a, roughness: .9, flatShading: true });
     const droneG = new T.OctahedronGeometry(.9, 0), droneM = new T.MeshStandardMaterial({ color: 0x8a4ac8, emissive: 0x6a2aff, emissiveIntensity: 1.2, roughness: .3 });
     const ringG = new T.TorusGeometry(1.6, .14, 8, 28), ringM = new T.MeshBasicMaterial({ color: 0xffe27a, transparent: true, opacity: .9 });
     const shotG = new T.SphereGeometry(.18, 8, 6), shotM = new T.MeshBasicMaterial({ color: 0x9af0ff });
     const len = Math.round(30 + Math.min(4, dist) * 4);   // Sekunden
-    F = { scene, cam, ship, trail, planet, halo, stars, neb, obj: [], shots: [], t: 0, len, x: 0, y: 0, vx: 0, vy: 0, hp: 100 + (parts.h || 0) * 25, hits: 0, got: 0, kills: 0, spawn: 0, fire: 0, onDone, done: false, rockG, rockM, droneG, droneM, ringG, ringM, shotG, shotM, inv: 0,
+    F = { scene, cam, ship, trail, tips, planet, halo, stars, neb, obj: [], shots: [], t: 0, len, x: 0, y: 0, vx: 0, vy: 0, hp: 100 + (parts.h || 0) * 25, hits: 0, got: 0, kills: 0, spawn: 0, fire: 0, onDone, done: false, rockG, rockM, droneG, droneM, ringG, ringM, shotG, shotM, inv: 0,
       pw: {}, parts, maxHp: 100 + (parts.h || 0) * 25, held: 0, deb: [], wild: [], wspawn: 1, pspawn: 4, bspawn: 6, flash: 0, shotMs: {}, debG: new T.BoxGeometry(.35, .35, .35), debMs: {},
       from: Object.assign({}, RIFT, from || {}), to: Object.assign({}, RIFT, to || {}), bgc: new T.Color(), fgc: new T.Color(), nb0: neb.map(n => n.material.color.clone()) };
     if (from) { scene.background.setHex(F.from.bg); scene.fog.color.setHex(F.from.fog); }
@@ -218,8 +219,11 @@ export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVe
     const [ix, iy] = inputVec(), sg = invertY() ? -1 : 1;
     const eg = f.parts.e || 0; f.vx += (ix * (14 + eg * 2.5) - f.vx) * Math.min(1, dt * 6); f.vy += (sg * iy * (10 + eg * 2) - f.vy) * Math.min(1, dt * 6);
     f.x = Math.max(-10, Math.min(10, f.x + f.vx * dt)); f.y = Math.max(-5.5, Math.min(6.5, f.y + f.vy * dt));
-    f.ship.position.set(f.x, f.y, 0); f.ship.rotation.z = -f.vx * .05; f.ship.rotation.x = -f.vy * .03;
-    f.trail.position.set(f.x, f.y, 1.1); f.trail.scale.y = 1 + Math.sin(f.t * 30) * .15; f.trail.material.opacity = fireHeld() ? .8 : .45;
+    const kA = Math.min(1, f.t / f.len), arr = sm(.88, 1, kA);   // Ankunft: das Schiff zieht an und taucht in die Zielwelt
+    f.ship.position.set(f.x, f.y + arr * 1.2, -arr * 9); animShip(f.ship, { f: 4, spd: 14 + arr * 16 + (fireHeld() ? 4 : 0), turn: f.vx * .2, vy: f.vy, air: true, onWater: false, sub: false }, dt, f.t);
+    f.trail.position.set(f.x, f.y + arr * 1.2, 1.1 - arr * 9); f.trail.scale.set(1 + arr, 1 + Math.sin(f.t * 30) * .15 + arr * 2.2, 1 + arr); f.trail.material.opacity = fireHeld() ? .8 : .45 + arr * .4;
+    if (f.tips) for (let i = 0; i < 2; i++) { const t = f.tips[i], sd = i ? 1 : -1; t.position.set(f.x + sd * 3.3 * .55, f.y + arr * 1.2 + .65 * .55, 1.3 - arr * 9); t.scale.set(1, 2 + arr * 6 + Math.sin(f.t * 25 + i) * .3, 1); t.material.opacity = .25 + arr * .35; }
+    f.camFov = 62 + arr * 20 + Math.min(6, Math.hypot(f.vx, f.vy) * .3); if (Math.abs(f.cam.fov - f.camFov) > .05) { f.cam.fov = f.camFov; f.cam.updateProjectionMatrix(); }
     f.bub.visible = f.pw.shield > 0; f.bub.position.copy(f.ship.position); f.bub.scale.setScalar(1 + Math.sin(f.t * 8) * .04);
     f.cam.position.set(f.x * .55, f.y * .55 + 3.4, 11.5); f.cam.lookAt(f.x * .7, f.y * .7 + .2, -24);
     if (f.flash > 0) f.cam.position.x += Math.sin(f.t * 90) * f.flash * .5;
@@ -374,7 +378,7 @@ export function createFlight({ renderer, makeShip, makeWalker, makeIsle, inputVe
   function updateGround(dt) {
     const f = F; f.t += dt; f.inv = Math.max(0, f.inv - dt); const sp = f.sea ? 26 : 13, k = Math.min(1, f.t / f.len);
     const [ix] = inputVec(); f.vx += (ix * (f.sea ? 9 : 7) - f.vx) * Math.min(1, dt * 5); f.x = Math.max(-6.5, Math.min(6.5, f.x + f.vx * dt));
-    if (f.sea) { f.ship.position.set(f.x, Math.sin(f.t * 2) * .15, 0); f.ship.rotation.set(Math.sin(f.t * 1.6) * .03, 0, -f.vx * .05 + Math.sin(f.t * 1.3) * .04); const fl = f.ship.userData.flag; if (fl) fl.rotation.y = Math.sin(f.t * 6) * .3;
+    if (f.sea) { f.ship.position.set(f.x, Math.sin(f.t * 2) * .15, 0); f.ship.rotation.set(Math.sin(f.t * 1.6) * .03, f.ship.userData.naut ? Math.PI : 0, -f.vx * .05 + Math.sin(f.t * 1.3) * .04); if (f.ship.userData.nm) animShip(f.ship, { f: 0, spd: 12, turn: f.vx * .25, vy: 0, air: false, onWater: true, sub: false }, dt, f.t); const fl = f.ship.userData.flag; if (fl) fl.rotation.y = Math.sin(f.t * 6) * .3;
       f.wake.position.set(f.x, .05, 4.4); f.wake.scale.x = 1 + Math.sin(f.t * 9) * .1; f.cam.position.set(f.x * .5, 5.4, 11); f.cam.lookAt(f.x * .7, .6, -22); }
     else { f.ship.position.set(f.x, 0, 0); f.ship.rotation.y = Math.PI - f.vx * .06; f.walker.anim(f.t, 1); f.cam.position.set(f.x * .5, 3.8, 7.6); f.cam.lookAt(f.x * .7, 1.2, -16); }
     f.tex.offset.y += sp * dt / (720 / f.tex.repeat.y); if (f.path) f.path.material.map.offset.y += sp * dt / (720 / 50);
