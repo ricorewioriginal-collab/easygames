@@ -61,7 +61,7 @@ BI.createPark = function (G) {
   K.sign = sign;
   const d2 = (x, z) => Math.hypot(P.x - x, P.z - z);
   /* ===== gemeinsame Teile ===== */
-  let _gg = null; const gondGeo = () => _gg || (_gg = (() => { const b = new BI.Batch(); b.box(0, -1.5, 0, 1.7, 1.1, 1.9, 0xffffff); b.box(0, -.4, 0, 1.9, .2, 2.1, 0xe0e0e0); b.cone(0, -.2, 0, 1.3, .7, 0xffffff, 4); b.box(0, -.4, 0, .1, .6, .1, 0x555a66); return b.mesh(mat).geometry; })());
+  let _gg = null; const gondGeo = () => _gg || (_gg = (() => { const b = new BI.Batch(1); b.box(0, -1.5, 0, 1.7, 1.1, 1.9, 0xffffff); b.box(0, -.4, 0, 1.9, .2, 2.1, 0xe0e0e0); b.cone(0, -.2, 0, 1.3, .7, 0xffffff, 4); b.box(0, -.4, 0, .1, .6, .1, 0x555a66); return b.mesh(mat).geometry; })());
   /* Achterbahn-Strecke (lokal, für alle Bahnen gleich): Mittelpunkte der Strecke, Länge, Position nach Weg */
   const CO = (() => {
     const s = .85, RAW = [[-20, 8, 1.2], [-20, -1, 6], [-20, -14, 15], [-8, -20, 6], [6, -20, 11], [18, -14, 4], [22, -2, 9], [14, 8, 3.5], [2, 12, 8], [-10, 12, 2.5]], PATH = RAW.map(p => [p[0] * s, p[2], p[1] * s]);
@@ -78,9 +78,9 @@ BI.createPark = function (G) {
   const DEF = {
     ferris(R, g) {
       const M = g ? gmat : mat, FY = 16, FR = 13, N = 12, w = .27; R.a = 0;
-      { const b = new BI.Batch(); for (const sd of [-1, 1]) { b.box(-9, 0, sd * 2.2, .7, FY + .5, .7, 0xffffff, 0, 0, .55); b.box(9, 0, sd * 2.2, .7, FY + .5, .7, 0xffffff, 0, 0, -.55); } b.box(0, 0, 0, 20, .5, 6, 0x8a5a33); b.cyl(0, FY - .5, -1.6, .7, .7, 3.2, 0xe0382b, 10, Math.PI / 2);
+      { const b = new BI.Batch(1); for (const sd of [-1, 1]) { b.box(-9, 0, sd * 2.2, .7, FY + .5, .7, 0xffffff, 0, 0, .55); b.box(9, 0, sd * 2.2, .7, FY + .5, .7, 0xffffff, 0, 0, -.55); } b.box(0, 0, 0, 20, .5, 6, 0x8a5a33); b.cyl(0, FY - .5, -1.6, .7, .7, 3.2, 0xe0382b, 10, Math.PI / 2);
         for (let i = 0; i < 5; i++) b.box(-4 + i * 2, .5, 4.2, 1.6, 1.2, .2, COL[i % COL.length]); R.root.add(b.mesh(M)); }
-      const wheel = (() => { const b = new BI.Batch(), n = 24; for (const zz of [-1.4, 1.4]) { for (let i = 0; i < n; i++) { const a = i / n * TAU; b.box(Math.cos(a) * FR, Math.sin(a) * FR - .15, zz, 2 * Math.PI * FR / n + .1, .3, .35, i % 2 ? 0xffd23f : 0xff5a5a, 0, 0, a + Math.PI / 2); } for (let i = 0; i < N; i++) { const a = i / N * TAU; b.box(Math.cos(a) * FR / 2, Math.sin(a) * FR / 2 - .1, zz, FR, .2, .22, 0xffffff, 0, 0, a); } } for (let i = 0; i < N; i++) { const a = i / N * TAU; b.box(Math.cos(a) * FR, Math.sin(a) * FR - .1, 0, .2, .2, 2.8, 0xdddddd); } b.cyl(0, -.6, 0, .9, .9, 1.2, 0xe0382b, 10, Math.PI / 2); return grp(R, b, M, FY); })();
+      const wheel = (() => { const b = new BI.Batch(1), n = 24; for (const zz of [-1.4, 1.4]) { for (let i = 0; i < n; i++) { const a = i / n * TAU; b.box(Math.cos(a) * FR, Math.sin(a) * FR - .15, zz, 2 * Math.PI * FR / n + .1, .3, .35, i % 2 ? 0xffd23f : 0xff5a5a, 0, 0, a + Math.PI / 2); } for (let i = 0; i < N; i++) { const a = i / N * TAU; b.box(Math.cos(a) * FR / 2, Math.sin(a) * FR / 2 - .1, zz, FR, .2, .22, 0xffffff, 0, 0, a); } } for (let i = 0; i < N; i++) { const a = i / N * TAU; b.box(Math.cos(a) * FR, Math.sin(a) * FR - .1, 0, .2, .2, 2.8, 0xdddddd); } b.cyl(0, -.6, 0, .9, .9, 1.2, 0xe0382b, 10, Math.PI / 2); return grp(R, b, M, FY); })();
       const gond = new THREE.InstancedMesh(gondGeo(), M === mat ? M.clone() : M, N); gond.frustumCulled = false; gond.instanceMatrix.setUsage(THREE.DynamicDrawUsage); R.root.add(gond); for (let i = 0; i < N; i++) gond.setColorAt(i, gcc.setHex(COL[i % COL.length]));
       const gpos = i => { const a = i / N * TAU + R.a; return { x: Math.sin(a) * FR, y: FY - Math.cos(a) * FR, a }; };
       const place = () => { for (let i = 0; i < N; i++) { const q = gpos(i); gp.set(q.x, q.y, 0); gm.compose(gp, gq, gs); gond.setMatrixAt(i, gm); } gond.instanceMatrix.needsUpdate = true; }; place();
@@ -93,8 +93,8 @@ BI.createPark = function (G) {
     },
     carousel(R, g) {
       const M = g ? gmat : mat, CR = 6.2, N = 8; R.a = 0;
-      { const b = new BI.Batch(); b.cyl(0, 0, 0, 8.4, 8.6, .3, 0x8a5a33, 20); R.root.add(b.mesh(M)); }
-      const b = new BI.Batch(); b.cyl(0, 0, 0, 7.6, 7.6, .5, 0xffd23f, 24); b.cyl(0, .5, 0, 7.2, 7.2, .1, 0xffffff, 24); b.cyl(0, .5, 0, .8, .8, 6.5, 0xff8fc8, 10); b.cone(0, 7.0, 0, 8.4, 2.6, 0xe0382b, 16); b.cyl(0, 6.8, 0, 8.2, 8.2, .3, 0xffffff, 16);
+      { const b = new BI.Batch(1); b.cyl(0, 0, 0, 8.4, 8.6, .3, 0x8a5a33, 20); R.root.add(b.mesh(M)); }
+      const b = new BI.Batch(1); b.cyl(0, 0, 0, 7.6, 7.6, .5, 0xffd23f, 24); b.cyl(0, .5, 0, 7.2, 7.2, .1, 0xffffff, 24); b.cyl(0, .5, 0, .8, .8, 6.5, 0xff8fc8, 10); b.cone(0, 7.0, 0, 8.4, 2.6, 0xe0382b, 16); b.cyl(0, 6.8, 0, 8.2, 8.2, .3, 0xffffff, 16);
       for (let i = 0; i < N; i++) { const a = i / N * TAU, x = Math.sin(a) * CR, z = Math.cos(a) * CR; b.cyl(x, .5, z, .07, .07, 5.8, 0xffd23f, 5); const col = COL[i % COL.length]; b.box(x, 1.6, z, .6, .8, 1.5, col, a); b.box(x, 2.35, z, .5, .6, .7, shade(col), a); b.box(x, 2.4, z, .35, .7, .45, shade(col), a); }
       const top = grp(R, b, M);
       R.tick = (dt, act) => { if (!act) return; R.a += dt * .8; top.rotation.y = R.a; };
@@ -106,8 +106,8 @@ BI.createPark = function (G) {
     },
     chain(R, g) {
       const M = g ? gmat : mat, CR = 5.4, N = 10, H = 9; R.a = 0; R.sw = 0;
-      { const b = new BI.Batch(); b.cyl(0, 0, 0, 7.4, 7.6, .3, 0x8a5a33, 20); R.root.add(b.mesh(M)); }
-      const b = new BI.Batch(); b.cyl(0, 0, 0, .9, 1.1, H + 1, 0xdddddd, 10); b.cyl(0, H, 0, 5.2, 5.2, .35, 0xe0382b, 20); b.cone(0, H + .35, 0, 5.4, 2.2, 0xffd23f, 16);
+      { const b = new BI.Batch(1); b.cyl(0, 0, 0, 7.4, 7.6, .3, 0x8a5a33, 20); R.root.add(b.mesh(M)); }
+      const b = new BI.Batch(1); b.cyl(0, 0, 0, .9, 1.1, H + 1, 0xdddddd, 10); b.cyl(0, H, 0, 5.2, 5.2, .35, 0xe0382b, 20); b.cone(0, H + .35, 0, 5.4, 2.2, 0xffd23f, 16);
       for (let i = 0; i < N; i++) { const a = i / N * TAU, x = Math.sin(a) * CR, z = Math.cos(a) * CR; b.cyl(x, 3.0, z, .03, .03, H - 3, 0x555a66, 4); b.box(x, 2.8, z, .9, .12, .9, COL[i % COL.length], a); b.box(x, 2.8, z - Math.cos(a) * .4, .9, .7, .15, COL[i % COL.length], a); }
       const top = grp(R, b, M);
       R.tick = (dt, act, r) => { if (!act) return; R.a += dt * (.9 + .4 * Math.min(1, r ? r.t / 4 : 0)); top.rotation.y = R.a; };
@@ -119,11 +119,11 @@ BI.createPark = function (G) {
     },
     coaster(R, g) {
       const M = g ? gmat : mat, { PATH, catmull, L, uAt } = CO; R.cs = 0;
-      { const b = new BI.Batch(); for (let s = 0; s < L; s += 1.1) { const u = uAt(s), p = catmull(PATH, u), q = catmull(PATH, uAt(s + .5)), yaw = Math.atan2(q[0] - p[0], q[2] - p[2]), pitch = -Math.atan2(q[1] - p[1], Math.hypot(q[0] - p[0], q[2] - p[2]));
+      { const b = new BI.Batch(1); for (let s = 0; s < L; s += 1.1) { const u = uAt(s), p = catmull(PATH, u), q = catmull(PATH, uAt(s + .5)), yaw = Math.atan2(q[0] - p[0], q[2] - p[2]), pitch = -Math.atan2(q[1] - p[1], Math.hypot(q[0] - p[0], q[2] - p[2]));
           for (const sd of [-.6, .6]) { const o = rotp(sd, 0, yaw); b.box(p[0] + o[0], p[1] - .1, p[2] + o[1], .12, .12, 1.3, 0xe0382b, yaw, pitch); } if ((s / 1.1 | 0) % 2 === 0) b.box(p[0], p[1] - .22, p[2], 1.5, .1, .25, 0x8a5a33, yaw, pitch);
           if (p[1] > 1.8 && (s / 1.1 | 0) % 7 === 0) b.cyl(p[0], 0, p[2], .22, .3, p[1] - .25, 0xdddddd, 6); }
         const s0 = PATH[0]; b.box(s0[0] + 2.4, 0, s0[2], 2, .5, 8, 0x8a5a33); b.box(s0[0] + 3.4, 0, s0[2] - 2, .2, 3.4, .2, 0xffffff); b.box(s0[0] + 3.4, 0, s0[2] + 2, .2, 3.4, .2, 0xffffff); b.box(s0[0] + 2.4, 3.2, s0[2], 2.6, .3, 8.4, 0xe0382b); R.root.add(b.mesh(M)); }
-      const cart = (() => { const b = new BI.Batch(); b.box(0, 0, 0, 1.5, .5, 3.0, 0xe0382b); b.box(0, .5, -1.2, 1.5, .8, .3, 0xffd23f); for (const z of [-.7, .7]) b.box(0, .5, z, 1.5, .25, .6, 0xffffff); b.box(0, .5, 1.4, 1.2, .5, .3, 0xff8a1f); const gg = new THREE.Group(); gg.add(b.mesh(M)); gg.rotation.order = 'YXZ'; R.root.add(gg); return gg; })();
+      const cart = (() => { const b = new BI.Batch(1); b.box(0, 0, 0, 1.5, .5, 3.0, 0xe0382b); b.box(0, .5, -1.2, 1.5, .8, .3, 0xffd23f); for (const z of [-.7, .7]) b.box(0, .5, z, 1.5, .25, .6, 0xffffff); b.box(0, .5, 1.4, 1.2, .5, .3, 0xff8a1f); const gg = new THREE.Group(); gg.add(b.mesh(M)); gg.rotation.order = 'YXZ'; R.root.add(gg); return gg; })();
       const onTrack = s => { const u = uAt(s), p = catmull(PATH, u), q = catmull(PATH, uAt(s + .6)); cart.position.set(p[0], p[1] - .05, p[2]); cart.rotation.y = Math.atan2(q[0] - p[0], q[2] - p[2]); cart.rotation.x = -Math.atan2(q[1] - p[1], Math.hypot(q[0] - p[0], q[2] - p[2])); return { p, yaw: cart.rotation.y, pitch: cart.rotation.x }; }; onTrack(0);
       R.tick = (dt, act, r) => { if (!act || r) return; R.cs += dt * 5; onTrack(R.cs); };
       const s0 = PATH[0];
