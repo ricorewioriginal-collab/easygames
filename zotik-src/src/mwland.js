@@ -526,7 +526,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.tmap = { 0x5a5a5a: 'wood', 0x6a6a6a: 'wood', 0x7a7a7a: 'stone' };
       const dreh = (name, x, y, z, sp, fn) => { const q = b.teil(name, x, z, { abs: 1, y }, fn); if (q) A.spin(q, sp); };   // Bausatzteil, das sich dreht
       // Raddampfer „Tuut-Tuut“ im Hafenbecken: Rumpf, Kajüte, zwei Schornsteine mit Rauch, drehende Schaufelräder
-      b.box(46.3, -.4, -28, 1.8, 1.3, 2, 0x7a7a7a); b.plat(46.3, -28, .9, 1, .85); b.box(48.4, -.4, -28, 2.4, 2.2, 2, 0x7a7a7a); b.plat(48.4, -28, 1.2, 1, 1.7); b.plat(58, -30, 8, 3, 1.7, 1.7);   // Landungssteg vom Kai aufs Deck
+      b.box(46.3, -.4, -28, 1.8, 1.3, 2, 0x7a7a7a); b.plat(46.3, -28, .9, 1, .85); b.box(48.4, -.4, -28, 2.4, 2.2, 2, 0x7a7a7a); b.plat(48.8, -28, 2, 1, 1.7); b.plat(58, -30, 8, 3, 1.7, 1.7);   // Landungssteg vom Kai aufs Deck
       gate(b, 58, -30, 2.2, { k: 'hall', y: 1.7, ds: .6, name: 'Salon des Raddampfers', who: 'Kapitän Kurbel', g: 'm', col: 0x6a6a6a, wall: 0xe8e8e8, lines: ['Willkommen im Salon der Tuut-Tuut! Jede Fahrt beginnt hier mit einem Lied.', 'Seit der Riss da ist, fährt sie nur noch in Schwarzweiß. Aber sie fährt.'] });
       b.teil('dampfer', 58, -30, { abs: 1 }, () => { b.box(58, -.9, -30, 16.4, .9, 6.2, BK); b.box(58, 0, -30, 16, 1.7, 6, WH, P); b.box(58, 1.7, -30, 9, 2.2, 4.4, WH, P); b.box(58, 3.9, -30, 10, .16, 5, BK);
       for (let i = 0; i < 5; i++) b.box(54.6 + i * 1.7, 2.6, -27.75, .8, .8, .05, 0xfff8e0, { mat: { e: 0xfff0c0, ei: 1.2 }, cast: false });
