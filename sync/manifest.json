@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "14809abfe94d",
- "generated": "2026-12-31T18:48:20+00:00",
- "commit": "29f4b2f6291da4f25bacd1c76d7229ed991def15",
+ "version": "a1a90fa1fe91",
+ "generated": "2026-12-31T18:54:40Z",
+ "commit": "9a90a9366308ff4f783754eaa4ac522769878326",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -24624,8 +24624,8 @@
   },
   {
    "p": "games.js",
-   "s": 57311,
-   "h": "09496f79694b1b759104753d37948b06a5f161461dbc1d67ab6ce889e29e9512"
+   "s": 57447,
+   "h": "6063dcd711026d7c4de829e24d309bc740dd0cdec0bc7e7c8c84c9378b264f9b"
   },
   {
    "p": "groove-arena/assets3d/ava/f-a-brille.glb",
@@ -25879,8 +25879,8 @@
   },
   {
    "p": "guides/mimori.json",
-   "s": 16917,
-   "h": "d631d6685437e66369facb73a018db8025667386ebf6788db98bcc1a2dc2965e"
+   "s": 21303,
+   "h": "8bc97fe686a5145353717d29403e637f4f6be91f023759ddd176172ef796549c"
   },
   {
    "p": "guides/partyverse.json",
@@ -27259,8 +27259,8 @@
   },
   {
    "p": "mimori/assets/props.bin",
-   "s": 4819612,
-   "h": "462e06751f58fb3230befbaa9f45b6f06a15a8cba0ca7c06e9310a170c027618"
+   "s": 3788876,
+   "h": "5d45e23965f893b47eb30f8a1f72aae6f3017cfaebccdc282532c25079fd051b"
   },
   {
    "p": "mimori/assets/rooms/env0d.webp",
@@ -27578,9 +27578,24 @@
    "h": "19725dbb18e53f2fb92aa621f81314863549ebfc4f9928d8ba9abb3b18eec698"
   },
   {
+   "p": "mimori/assets/voice/hoch.bin",
+   "s": 651475,
+   "h": "09c8206bee695ba355456d70d9ac6ac3057367f71c4c8e63cd9d5d2eb1597a42"
+  },
+  {
    "p": "mimori/assets/voice/nubbi.bin",
    "s": 922740,
    "h": "6bb4771f89d23ed2236009940a801a61d46c4f30ed23858d624438afb4a33cac"
+  },
+  {
+   "p": "mimori/assets/voice/tief.bin",
+   "s": 738455,
+   "h": "4a64ec0ed7b86d297663775a49736338b69fc4a3886d323c075cf579da33c94e"
+  },
+  {
+   "p": "mimori/assets/walk.bin",
+   "s": 2502596,
+   "h": "2eee4a1173d4a11ce092d6b05142b53e9afdd12cc65fe460c90cc60ef8a85bda"
   },
   {
    "p": "mimori/cover.png",
@@ -27619,18 +27634,18 @@
   },
   {
    "p": "mimori/index.html",
-   "s": 5012,
-   "h": "6aef9159e9dc65060c96d9ad97da0f3f74dc44ad98cc317e338a4c0ca179fd2d"
+   "s": 5045,
+   "h": "ba8d5b7e05d5b99cb64b9850d067a090e191e806733ab5391b10e1277c3c117b"
   },
   {
    "p": "mimori/js/apps.js",
-   "s": 51731,
-   "h": "6153b36d5a37f7b3f47ca40d1e824d2b1f16f8edc9659615c2fe367c580bcfa7"
+   "s": 52088,
+   "h": "c4690607c7568f6b81a87c7bae1d5b4976167fc0817676ad5e490e80d2854cb3"
   },
   {
    "p": "mimori/js/audio.js",
-   "s": 8862,
-   "h": "bef18524f286118e02b4aead63b81478a7548463a0e56ec48b5068a0e5ebe9a2"
+   "s": 9726,
+   "h": "3d8580e11bf1af5ffb7ee5aac2bdd1eef9bd03c471e3ee83398e8c10bc86fc7b"
   },
   {
    "p": "mimori/js/engine.js",
@@ -27644,8 +27659,8 @@
   },
   {
    "p": "mimori/js/game.js",
-   "s": 56224,
-   "h": "52ee4a14808f00f1a189fc37f13834f3f649547295ae5939279d536adc6b562a"
+   "s": 56692,
+   "h": "4bd824f9b9ad2ac7b0ef7e9629bf4883ab98d6b3e6ac9de887ce585261506369"
   },
   {
    "p": "mimori/js/live.js",
@@ -27656,6 +27671,11 @@
    "p": "mimori/js/look.js",
    "s": 1497,
    "h": "d5d322bb5673dea6baeaf41602f22f1481dcd321b14a64d97ed20b1a518da734"
+  },
+  {
+   "p": "mimori/js/memory.js",
+   "s": 22353,
+   "h": "0fd00ae5a12e4ec41c14ff6c6685b3d7d68159bc4702dbe921ec19d3a1b28fcd"
   },
   {
    "p": "mimori/js/mini.js",
@@ -27669,8 +27689,8 @@
   },
   {
    "p": "mimori/js/props.js",
-   "s": 2814,
-   "h": "3fda31fe45d283b31c49717d1dcca91221206ba4917cb1c5e88397b9e2ded0e3"
+   "s": 2837,
+   "h": "3c129d578423ed9bcf06b930c796b4adfbae37d0f9d307def20eac67e11c8709"
   },
   {
    "p": "mimori/js/room.js",
@@ -27679,8 +27699,13 @@
   },
   {
    "p": "mimori/js/ui.js",
-   "s": 6685,
-   "h": "1749768862cb0833ce42954eb0c6d86e03e2e69d8f900bc441e36f4f5c8cb79a"
+   "s": 6788,
+   "h": "665d53eba39c6ed0ec0d43ca4bc32a30115bc9e3208c6a15f800ea6c60a92f84"
+  },
+  {
+   "p": "mimori/js/walk.js",
+   "s": 46724,
+   "h": "60ce7e837a983216f609fe18b26e52a9c4e8870c6efe4e8497211e38787a9165"
   },
   {
    "p": "mimori/js/wear.js",
@@ -27698,9 +27723,14 @@
    "h": "2d9f046cfe38a686410abef14bf40bc1a459e92044eb579aaad0924546d7b357"
   },
   {
+   "p": "mimori/mind.js",
+   "s": 12734,
+   "h": "627eba7b6a3b9198c4df20d88a499c21dd36927631638b7e1ca257b137b9616b"
+  },
+  {
    "p": "mimori/model.js",
-   "s": 26070,
-   "h": "6e4f5543182b01c76f2406d535b570dd2a277551b7a56361e6917be20168def2"
+   "s": 27042,
+   "h": "0b82a70e2778999ce13078c6b1601f5e6a2aeb3d2ced32322e8190ccd60c3765"
   },
   {
    "p": "mimori/radio.js",
@@ -27709,13 +27739,13 @@
   },
   {
    "p": "mimori/style.css",
-   "s": 29464,
-   "h": "9b9b24a08c47e0d6949da17eaa2bddd3b9369b74f60ebc07de098ac20fd16080"
+   "s": 31491,
+   "h": "c71cb6d2368c6c22aeb97e89f802140938fcfd4896e66d1e197dec95acc2007d"
   },
   {
    "p": "mimori/sw.js",
-   "s": 4738,
-   "h": "7bb61becff8d6f19295825e71d0ea4f3df64cb65bafa4666174a2ae3e1fcb178"
+   "s": 4854,
+   "h": "266263e0a75ad99af41e35a2bca75e29bbd268961b5d7a667294ab1ec732d3a7"
   },
   {
    "p": "mimori/tiktok.js",
@@ -44809,8 +44839,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244732,
-   "h": "72523c05507fb86f18c2f686bd7e596138ac8883c9535ede046f6f15c7faac67"
+   "s": 244868,
+   "h": "a3b0969c478678a35e1d5d1316d68ae19ea5370f428796dcee984da48f8673cb"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
