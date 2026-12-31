@@ -3,7 +3,7 @@
    Rahmen fr: { p(knochen) Weltlage im Figurenraum, put(knochen, objekt, [x,y,z]) hängt ans Gelenk, s Maße } */
 export function createGearVis({ T, M, glow }) {
   const geo = {
-    sph: new T.SphereGeometry(1, 14, 10), dome: new T.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI * .55), cyl: new T.CylinderGeometry(1, 1, 1, 18, 1, true), cylT: new T.CylinderGeometry(.8, .98, 1, 20, 1, true),
+    sph: new T.SphereGeometry(1, 14, 10), dome: new T.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI * .55), cyl: new T.CylinderGeometry(1, 1, 1, 18, 1, true), cylT: new T.CylinderGeometry(.94, .8, 1, 20, 1, true),
     cylc: new T.CylinderGeometry(1, 1, 1, 14), cone: new T.ConeGeometry(1, 1, 8), oct: new T.OctahedronGeometry(1), tor: new T.TorusGeometry(1, .16, 7, 22), box: new T.BoxGeometry(1, 1, 1),
   };
   const mat = (c, o) => M(c, Object.assign({ r: .5, m: .35 }, o || {}));
@@ -13,11 +13,11 @@ export function createGearVis({ T, M, glow }) {
 
   /* ---------- Stile je Ausrüstung: Farben und Besonderheiten ---------- */
   const HEAD = {
-    k_kappe: ['cap', 0x6a8a3a, 0xd8c060], k_rinde: ['bark', 0x6a4a28, 0x6ac04a], k_koralle: ['coral', 0xff8a7a, 0xfff0e0],
+    k_kappe: ['cap', 0x6a8a3a, 0xd8c060], k_rinde: ['bark', 0x6a4a28, 0x6ac04a], k_koralle: ['coral', 0xa8483c, 0xf0d890],
     k_frost: ['frost', 0xbfe8ff, 0x7ad0ff], k_stern: ['star', 0xf0cc60, 0xfff2b0], k_ur: ['crown', 0xd8b858, 0x5affd8],
   };
   const BODY = {
-    a_wander: ['wander', 0x7a5a34, 0xc8a460], a_rinde: ['bark', 0x5a4024, 0x6ac04a], a_koralle: ['coral', 0xff8a7a, 0xfff0e0],
+    a_wander: ['wander', 0x7a5a34, 0xc8a460], a_rinde: ['bark', 0x5a4024, 0xb89050], a_koralle: ['coral', 0x7a2c28, 0xe8c070],
     a_frost: ['frost', 0xa8dcf4, 0x7ad0ff], a_stern: ['star', 0x1c2a6a, 0xf0cc60], a_ur: ['ur', 0x8a8a92, 0x5affd8],
   };
   const HAND = {
@@ -47,14 +47,14 @@ export function createGearVis({ T, M, glow }) {
   function body(s, st, [kind, c1, c2], full) {
     const R = s.chR, m1 = mat(c1, { m: kind === 'wander' ? .05 : .35, r: kind === 'wander' ? .8 : .45 }), m2 = mat(c2, { m: .55 }), mg = gl(c2);
     const ch = new T.Group();
-    ch.add(part('cylT', m1, 0, 0, 0, R * 1.04, R * 1.15, R * .86)); ch.add(part('cyl', m2, 0, -R * .62, 0, R * 1.06, R * .16, R * .88));   // Brust und Gürtel
+    ch.add(part('cylT', m1, 0, 0, 0, R * .95, R * 1.0, R * .7)); ch.add(part('cyl', m2, 0, -R * .6, 0, R * .84, R * .14, R * .72));   // Brust und Gürtel
     if (kind === 'star') { for (let i = 0; i < 3; i++) ch.add(part('oct', mg, (i - 1) * R * .45, (i % 2 ? .1 : .25) * R, R * .9, R * .09, R * .09, R * .04)); ch.add(glow(0xffe27a, R * 2, 0, 0, R * .9, .35)); }
     if (kind === 'ur') ch.add(part('oct', mg, 0, 0, R * .86, R * .12, R * .2, R * .05));
     if (kind === 'frost' || kind === 'coral') for (const x of [-.4, 0, .4]) ch.add(part('cone', mat(c2, { r: .2, m: .1 }), x * R, R * .1, R * .86, R * .08, R * .3, R * .08, Math.PI / 2));
     st.chest = ch; s.fr.put('chest', ch, [0, s.chY, 0], 'chest');
     if (kind === 'wander' && !full) return;
     for (const sd of [-1, 1]) {   // Schulterstücke
-      const pd = new T.Group(); pd.add(part('dome', m1, 0, 0, 0, R * .62, R * .45, R * .62));
+      const pd = new T.Group(); pd.add(part('dome', m1, 0, 0, 0, R * .5, R * .3, R * .5)); if (kind !== 'star' && kind !== 'ur') pd.add(part('tor', m2, 0, -R * .02, 0, R * .47, R * .47, R * .47, Math.PI / 2));
       if (kind === 'bark') for (let i = 0; i < 3; i++) pd.add(part('cone', mat(c2, { m: 0, r: .7 }), (i - 1) * R * .22, R * .3, 0, R * .1, R * .34, R * .05, 0, 0, (1 - i) * .35));
       else if (kind === 'coral') for (let i = 0; i < 3; i++) pd.add(part('cone', m1, (i - 1) * R * .2, R * .28, 0, R * .08, R * .38 * (i === 1 ? 1.3 : 1), R * .08));
       else if (kind === 'frost') for (let i = 0; i < 3; i++) pd.add(part('cone', mat(c2, { e: c2, ei: .5, m: 0, r: .1 }), (i - 1) * R * .2, R * .26, 0, R * .09, R * .45 * (i === 1 ? 1.3 : 1), R * .09, 0, 0, (1 - i) * .3));
