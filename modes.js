@@ -35,6 +35,7 @@ window.EASYGAMES_MODES = {
   'saftblitz': { multi: true },
   'funkmaler': { pad: true, online: true, multi: true, tvParam: true },
   'funkgolf': { multi: true },
+  'ideallinie': { pad: true, multi: true },
   'tortenschlacht': { pad: true, online: true, multi: true, tvParam: true },
   'sendemast-sumo': { pad: true, online: true, multi: true, tvParam: true },
   'wolkenhopser': { online: true },
