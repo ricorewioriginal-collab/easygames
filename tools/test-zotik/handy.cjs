@@ -22,7 +22,7 @@ const { chromium, ARGS, open, state, shot } = require('./lib.cjs');
   ok('Neues Spiel beginnt im Camp', await p.evaluate(() => !!(__zotik.WLD && __zotik.WLD.camp)));
   await p.evaluate(() => { const Z = __zotik; Z.X.fromCamp = true; Z.travel(1); }); await w(2500); for (let i = 0; i < 30 && (await state(p)).dlg; i++) await tap('#dlg');
   await p.evaluate(() => { const Z = __zotik, m = Z.NPC.find(n => n.id === 'mira'); Z.pl.x = m.x + 1.6; Z.pl.z = m.z + .4; }); await w(600); await tap('#bUse'); ok('Aktion: sprechen', (await state(p)).dlg); for (let i = 0; i < 30 && (await state(p)).dlg; i++) await tap('#dlg');
-  await tap('#menuBtn'); ok('Menü', (await state(p)).menu); await p.evaluate(() => { [...document.querySelectorAll('#tabs button')].find(b => /Steuerung/.test(b.textContent)).click(); }); await w(200); await shot(p, 'handy-hilfe'); await tap('#saveBtn'); await tap('#mResume'); ok('Menü zu', !(await state(p)).menu);
+  await tap('#menuBtn'); ok('Menü', (await state(p)).menu); await p.evaluate(() => { __zotik.toggleMenu(true, 'help'); }); await w(200); await shot(p, 'handy-hilfe'); await tap('#saveBtn'); await tap('#mResume'); ok('Menü zu', !(await state(p)).menu);
   // Speichern → neu laden → identischer Stand
   const s0 = await p.evaluate(() => { const S = __zotik.S(); S.shards = 77; S.cnt = { brk: 3 }; __zotik.toggleMenu(true); document.getElementById('saveBtn').click(); __zotik.toggleMenu(false); return JSON.stringify([S.stage, S.shards, S.lvl]); });
   await p.evaluate(() => { const j = JSON.parse(localStorage.getItem('zotik2_save_slot1')); delete j.cnt.rad; delete j.home; delete j.items; localStorage.setItem('zotik2_save_slot1', JSON.stringify(j)); });   // alter Stand ohne neuere Felder
