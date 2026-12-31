@@ -8,11 +8,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FEHL ') + m); 
   await p.evaluate(() => { const Z = __zotik; Z.startDbg(); const S = Z.S(); S.stage = 8; S.lvl = 30; S.tools = []; for (const a of Z.ARTS) S.fl['art_' + a.id] = 1; });   // ohne Werkzeug: Schiebeblock-Rätsel (geht immer)
   await intro(p);
   await p.evaluate(n => { const Z = __zotik, S = Z.S(); for (let k = 2; k < n; k++) S.cd[k] = { st: 7, fin: 1, bd: 1, arr: 1, e1: 1, e2: 1, k: 0, b: [0, 0, 0], ord: 0 }; Z.switchWorld(n); }, n); await w(1500); await skip(p);
-  // zwei Ebenen ansehen: Ebene 1 (eine Nische) und Ebene 2 (zwei Nischen, eine Kniffelkammer)
+  // zwei Ebenen ansehen: Ebene 1 (eine Nische) und Ebene 2 (zwei Nischen, eine Rätselkammer)
   await p.evaluate(n => __zotik.dunEnter(n), n); await w(1500); await skip(p);
   const calm = async () => { for (let k = 0; k < 40 && await p.evaluate(() => !document.getElementById('dlg').hidden); k++) { await skip(p); await w(400); } };   // Fähigkeits-Meldungen der übersprungenen Kapitel wegklicken
   await calm();
-  const look = () => p.evaluate(() => { const Z = __zotik; return { f: Z.dun && Z.dun.f, niches: Z.INT.filter(i => /Nischenschatz|Kniffelschatz/.test(i.name)).map(i => i.name), gates: Z.OB.filter(o => o.t === 'gate' && /^v/.test(o.id)).length, obs: Z.OB.filter(o => /^v/.test(o.id)).map(o => o.t) }; });
+  const look = () => p.evaluate(() => { const Z = __zotik; return { f: Z.dun && Z.dun.f, niches: Z.INT.filter(i => /Nischenschatz|Rätselschatz/.test(i.name)).map(i => i.name), gates: Z.OB.filter(o => o.t === 'gate' && /^v/.test(o.id)).length, obs: Z.OB.filter(o => /^v/.test(o.id)).map(o => o.t) }; });
   if (process.env.DBG) console.log('INT:', await p.evaluate(() => __zotik.INT.map(i => i.name).join('|') + ' f=' + (__zotik.dun && __zotik.dun.f)));
   if (process.env.DBG) console.log('nach Eintritt:', await p.evaluate(() => document.getElementById('dlg').hidden ? '-' : document.getElementById('dlg').textContent.slice(0, 160)));
   let L = await look(); ok(L.f === 1 && L.niches.length >= 1, `Ebene 1: Rätselnische mit Schatz (${L.niches.join(', ')} · ${L.obs.join(',')})`);

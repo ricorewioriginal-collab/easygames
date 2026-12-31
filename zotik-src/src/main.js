@@ -2202,7 +2202,7 @@ function closePuzzle(){puzOpen=false;menuOpen=false;$('puz').hidden=true;for(con
 function openPuzzle(key,onSolve){
   const d=PZD[key];if(!d)return;if(S.pz[key]){toast('✔ Schon gelöst');return}
   puzOpen=true;menuOpen=true;sfx('ui');$('pHint').hidden=false;const P={d,hint:0,key};puzCur=P;
-  $('pT').textContent='🧩 '+d.name;$('puz').hidden=false;
+  $('pT').textContent='🧩 '+d.name;$('puz').hidden=false;{const C=WLD&&WLD.C&&WLD.C.glowc?WLD.C:null,pe=$('puz');if(C){const h='#'+('000000'+C.glowc[0].toString(16)).slice(-6);pe.style.setProperty('--khb',h);pe.style.setProperty('--khg',h);$('pT').textContent='🧩 '+d.name+' · '+(C.depthN||C.name)}else{pe.style.removeProperty('--khb');pe.style.removeProperty('--khg')}}
   const W=$('pW'),H=$('pH'),D=$('pD');W.innerHTML='';H.textContent='';
   const showH=()=>{const hs=d.hints||[];H.innerHTML=hs.slice(0,P.hint).map((t,i)=>i?`<p>💡 ${i+1}/${hs.length}: ${t}</p>`:`<p class="clue">📜 ${t}</p>`).join('');$('pHint').hidden=P.hint>=hs.length};
   const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
@@ -3790,7 +3790,10 @@ function buildDungeon(){const D=X.dun,n=D.n,f=D.f,F=D.mw?2:DUNF(n),last=f===F,C=
     refresh(){$('qt').textContent=name+' · Ebene '+f+'/'+F;$('qo').textContent=need();$('qo').style.whiteSpace='pre-line'},
     menuQuest(){return `<h3>${name}</h3><div class="row"><span>Ebene</span><span>${f} / ${F}</span></div><div class="row"><span>Schlüssel</span><span>${last?'–':D.key?'🗝️ gefunden':'fehlt'}</span></div><div class="row"><span>🧩 Gelöste Rätsel (gesamt)</span><span>${(S.lf&&S.lf.pz)||0}</span></div><p style="color:var(--dim);font-size:13px">${need()} Am Start jeder Ebene steht ein Ausgangskristall; wer die Vorhallen verlässt, beginnt sie neu.</p>`},
     kill(e){if(e.mini){banner(C.M[0]+' besiegt','Das Tor nach draußen öffnet sich');sfx('level');$('boss').hidden=true;boss=null}this.refresh()},zoneEnter(){},ensureBoss(){},sealedNow:()=>false,spawnMini(){}};
-  setAtmos({top:[.01,.01,.03],mid:[.03,.03,.07],hor:[.08,.07,.12],aur:[.2,.3,.5],ms:[.1,.1,.2],gr:[.02,.02,.04],moon:0x404050,mg:[0x202030,0x202030],fog:0x0a0a14,fd:.026,hemi:[0x9a9ac0,0x1a1a2a,.6],lite:[0xb0b0d0,.55],stars:0,expo:1});
+  {/* Vorhallen der Kapitelwelten: Nebel, Licht und Himmel in der Farbe der Welt (Wald grün, Meer türkis, Eis blau, Glut rot …) statt überall dasselbe Blaugrau */
+    const tc=(c,k)=>{const q=new T.Color(c);return[q.r*k,q.g*k,q.b*k]},mx=(c,k)=>new T.Color(0xa8a8c8).lerp(new T.Color(c),k).getHex(),dk=(c,k)=>new T.Color(c).multiplyScalar(k).getHex();
+    if(D.mw)setAtmos({top:[.01,.01,.03],mid:[.03,.03,.07],hor:[.08,.07,.12],aur:[.2,.3,.5],ms:[.1,.1,.2],gr:[.02,.02,.04],moon:0x404050,mg:[0x202030,0x202030],fog:0x0a0a14,fd:.026,hemi:[0x9a9ac0,0x1a1a2a,.6],lite:[0xb0b0d0,.55],stars:0,expo:1});
+    else setAtmos({top:tc(gl,.03),mid:tc(gl,.06),hor:tc(gl,.12),aur:tc(gl,.45),ms:tc(gl,.18),gr:tc(gl,.04),moon:dk(gl,.5),mg:[dk(gl,.18),dk(gl,.18)],fog:dk(gl,.14),fd:.026,hemi:[mx(gl,.55),dk(gl,.12),.65],lite:[mx(gl,.45),.6],stars:0,expo:1})}
   const fl=new T.Mesh(new T.PlaneGeometry(N*CS+20,N*CS+20),TX.tri('cobble',C.pal.arena,{s:.3,gain:2.3,r:1,e:0x1a120c,ei:1,fresh:1}));fl.rotation.x=-Math.PI/2;fl.position.set(0,0,Z0+N*CS/2);fl.receiveShadow=true;scene.add(fl);WLD.terr=fl;
   const TH=D.mw&&(D.mw.th||(D.mw.k==='castle'?'castle':'tower'));if(TH&&TH!=='tower')setAtmos({top:[.06,.04,.03],mid:[.1,.07,.05],hor:[.2,.15,.1],aur:[.4,.3,.2],ms:[.2,.15,.1],gr:[.05,.04,.03],moon:0x605040,mg:[0x302820,0x302820],fog:TH==='dom'?0x2a2418:0x1e140e,fd:.014,hemi:[TH==='dom'?0xfff0d8:0xffe0c0,0x3a2a1a,1.05],lite:[0xffe0b0,.9],stars:0,expo:1.1});
   const im=DG().walls(g,N,cx,cz,CS,D.mw?4.6:2.8,TH==='dom'?0xc8c0b0:TH==='castle'?0x9a8a7c:C.pal.rock,R,TH==='castle'?'brick':TH==='dom'?'marble':'stone',TH&&TH!=='tower');scene.add(im);WLD.ims.push(im);WLD.hall=[hx,hz];if(D.mw)castleDress(g,N,cx,cz,CS,R,{th:D.mw.th||(D.mw.k==='castle'?'castle':'tower'),hx,hz,last,mode});
@@ -3798,7 +3801,7 @@ function buildDungeon(){const D=X.dun,n=D.n,f=D.f,F=D.mw?2:DUNF(n),last=f===F,C=
   const deco=new T.Group();scene.add(deco);for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++)if(!(TH&&TH!=='tower')&&!g[i][j]&&(i*7+j*3+f)%5===0){deco.add(mk(G.oct,M(gl,{e:gl,ei:1.6,r:.2}),cx(i)+1.9,1.1,cz(j)+1.9,.22,.5,.22,false));deco.add(glow(gl,3,cx(i)+1.9,1.2,cz(j)+1.9,.4))}
   /* Rätselnischen (Lufia-Takt, eigene Umsetzung): Sackgassen der Gänge mit Schatz, verschlossen mit dem, was Zotik schon kann –
      Rissmauer (Bombe), Dornen (Feuerstab), Wasser (Eisstab), zwei Fackeln vor einem Tor (Feuerstab) oder ein Schiebeblock auf eine Druckplatte (immer möglich).
-     Ab Ebene 2 ist die zweite Nische eine Kniffelkammer mit besserem Schatz. Am Block liegt ein Rücksetzstein, am Tor gibt es Hinweise in drei Stufen. */
+     Ab Ebene 2 ist die zweite Nische eine Rätselkammer mit besserem Schatz. Am Block liegt ein Rücksetzstein, am Tor gibt es Hinweise in drei Stufen. */
   const nicheC=new Set();
   {const opts=['block'];if(S.tools.includes('bomb'))opts.push('crack');if(S.tools.includes('fire'))opts.push('thorn','torch');if(S.tools.includes('ice'))opts.push('water');
     let dd=dead.filter(c=>Math.max(Math.abs(c[0]-hc[0]),Math.abs(c[1]-hc[1]))>1&&!(c[0]<=1&&c[1]<=2)&&!(c[0]<=2&&c[1]<=1));if(!dd.length)for(const c of MZ.dead)if(!(c[0]===far[0]&&c[1]===far[1])&&!(c[0]===1&&c[1]===1))dd.push(c);const cnt=Math.min(dd.length,f>=2?2:1);D.got=D.got||{};
@@ -3817,8 +3820,8 @@ function buildDungeon(){const D=X.dun,n=D.n,f=D.f,F=D.mw?2:DUNF(n),last=f===F,C=
           :['Vor dem Tor ist eine Druckplatte in den Boden gelassen.','Ein Steinblock steht gleich daneben. Etwas Schweres muss auf die Platte.','Stell dich hinter den Block – auf die Seite weg vom Tor – und schieb ihn zum Tor hin. Verschoben? Der Rücksetzstein stellt alles zurück.'];
           say([['Zotik',H[Math.min(2,tries.n-1)]+(tries.n<3?' (Noch einmal untersuchen für einen deutlicheren Hinweis.)':'')]])}})}
       const chx=c0x-ux*.6,chz=c0z-uz*.6,ch=makeChest();if(hard)tintModel({root:ch},0x8ad8ff,.45);ch.position.set(chx,0,chz);ch.rotation.y=Math.atan2(ux,uz);scene.add(ch);
-      INT.push({x:chx,z:chz,name:hard?'Kniffelschatz':'Nischenschatz',pr:'Öffnen',rad:1.9,vis:()=>!D.got[id],talk(){D.got[id]=1;ch.visible=false;S.lf=S.lf||{pz:0};S.lf.pz++;const sh=hard?60+n*15:25+n*8;S.shards+=sh;let it='';
-        if(hard&&R()<.6){S.potions++;it=' und 🧪 Heiltrank'}sfx('level');emit(chx,1,chz,hard?0x8ad8ff:0xffe08a,30,4,.8,.7,2);toast((hard?'🧩 Kniffel gelöst! ':'🧩 Rätsel gelöst! ')+'+'+sh+' 💎'+it+' · gelöste Rätsel: '+S.lf.pz);saveGame(true)}});k++}}
+      INT.push({x:chx,z:chz,name:hard?'Rätselschatz':'Nischenschatz',pr:'Öffnen',rad:1.9,vis:()=>!D.got[id],talk(){D.got[id]=1;ch.visible=false;S.lf=S.lf||{pz:0};S.lf.pz++;const sh=hard?60+n*15:25+n*8;S.shards+=sh;let it='';
+        if(hard&&R()<.6){S.potions++;it=' und 🧪 Heiltrank'}sfx('level');emit(chx,1,chz,hard?0x8ad8ff:0xffe08a,30,4,.8,.7,2);toast((hard?'🧩 Kammer-Rätsel gelöst! ':'🧩 Rätsel gelöst! ')+'+'+sh+' 💎'+it+' · gelöste Rätsel: '+S.lf.pz);saveGame(true)}});k++}}
   /* Gegner */
   const cells=[];for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++)if(!g[i][j]&&dist[i][j]>3&&Math.max(Math.abs(i-hc[0]),Math.abs(j-hc[1]))>1&&!nicheC.has(i+','+j))cells.push([i,j]);
   /* Ausstattung wie in alten Dungeons (Fackeln, Krüge, Kisten, Statuen …), Start, Halle und Rätselnischen bleiben frei */
