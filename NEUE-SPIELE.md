@@ -58,6 +58,10 @@ und in den Apps.
 - Pfeiltasten nur dann mit `preventDefault()` abfangen, wenn das Spiel sie wirklich nutzt – sonst funktioniert die Menü-Navigation nicht.
 - Touch-Modus nur bei echter Berührung umschalten (`e.isTrusted`, nicht bei `html.eg-pad` = Controller-Modus).
 - Texteingaben als normales `<input>`/`<textarea>` (dann kommt die Bildschirm-Tastatur von selbst).
+- **TV:** `<script src="../device.js"></script>` als **erstes** Skript im `<head>` (ohne `defer`). Am Fernseher (auch Chrome/Firefox auf Android-TV)
+  zeichnet das Spiel dann höchstens in HD, „Auto“-Grafik wählt niedrig, und die Fernbedienung wird zum Controller: Pfeile = Steuerkreuz (bzw. Stick,
+  wenn `dpad` in `data-pad-labels` nicht Laufen/Lenken/Zielen ist), OK = A, Zurück = B, Farbtasten = X/Y/LB/RB. Testen am PC mit `?device=tv`,
+  abschalten mit `?tv=0`, Prüfung `node tools/test-tv.cjs`.
 - Prüfen: `NODE_PATH=$(npm root -g) node tools/test-gamepad.cjs` und das Spiel einmal mit Controller von Start bis Spielende durchspielen.
 
 ## 3. Pflicht-Bausteine im Spiel
