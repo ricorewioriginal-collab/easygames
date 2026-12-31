@@ -3,7 +3,7 @@
 import { PFAD, symbolName } from './icons.js';
 import * as T from './drei.js';
 import { ROOMS, GATE, ARENA } from './plan.js';
-import { makeMensch, setLow, lichtFigur } from './menschen.js';
+import { badeVorladen, makeMensch, setLow, lichtFigur } from './menschen.js';
 import { THEMEN, MAT } from './themen.js';
 const PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), D2R = PI / 180, MAXT = 3.5, MAXL = 1.2;
 export const PAL = ['#1b1f3d', '#12d8ff', '#ff2d95', '#ffc63a', '#22e08a', '#ff3b4e', '#8f5bff', '#ffffff'];
@@ -197,7 +197,7 @@ export class Welt {
     this.ledT.needsUpdate = true;
   }
   // ---------------------------------------------------------------- Bewohner
-  async setCast(list, prog) { this.figs.forEach(f => f && f.dispose()); this.figs = []; let n = 0; const fs = await Promise.all(list.map(c => makeMensch(c.model, c.h).then(f => { if (prog) prog(++n / list.length); return f; }))); this.figs = fs; fs.forEach((f, i) => { this.s.add(f.root); f.x = f.z = f.y = f.r = 0; f.li = 0; this.schild(i, list[i]); }); }
+  async setCast(list, prog) { this.figs.forEach(f => f && f.dispose()); this.figs = []; let n = 0; const fs = await Promise.all(list.map(c => makeMensch(c.model, c.h).then(f => { if (prog) prog(++n / list.length); return f; }))); this.figs = fs; fs.forEach((f, i) => { this.s.add(f.root); f.x = f.z = f.y = f.r = 0; f.li = 0; this.schild(i, list[i]); }); setTimeout(() => badeVorladen(list.map(c => c.model)), 4000); }
   resize() { const w = this.cv.clientWidth || innerWidth, h = this.cv.clientHeight || innerHeight; this.r.setPixelRatio(this.pr); this.r.setSize(w, h, false); if (this.comp) this.comp.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   /** Bildrate halten: erst Auflösung, dann Umgebungsschatten, dann Nachbearbeitung zurücknehmen */
   adapt(dt) { if (document.hidden || dt > 0.4 || this.fix) return; this.fpsT += dt; this.fpsN++; if (this.fpsT < 2) return; const f = this.fpsN / this.fpsT; this.fpsT = this.fpsN = 0; if (f >= 40) { this.slow = 0; return; } if (++this.slow < 2) return; this.slow = 0; if (this.pr > 1) { this.pr = Math.max(1, this.pr - 0.3); this.resize(); } else if (this.ao && this.ao.enabled) this.ao.enabled = false; else if (this.comp && !this.leicht && this.handy) { this.leicht = true; this.r.toneMapping = T.ACESFilmicToneMapping; this.s.traverse(o => { if (o.material && o.material.isMaterial) o.material.needsUpdate = true; }); } else if (this.pr > 0.7) { this.pr -= 0.15; this.resize(); } else if (this.sun.castShadow) this.sun.castShadow = false; }

@@ -11,7 +11,8 @@
   {
    "t": "Neue Staffel",
    "list": [
-    "Format: Funkhaus-Mix, Klassik, Zwei Bereiche, Strategie, Brasil oder Geheimauftrag.",
+    "Ausgabe: Funkhaus-Mix oder eine von elf Länder-Ausgaben. Sie bestimmt die Regeln.",
+    "Haus: passend zur Ausgabe oder frei gewählt. Zur Wahl stehen Penthouse-Loft und Baustelle, Villa und Gartenhaus, Luxus-Planet und Raumstation, Schloss und Märchenwald, Grand Hotel und Garage & Camping, Casa Tropical und Lagerhalle.",
     "Du bist: Bewohner (du spielst mit) oder Nur Zuschauer (die Regie zeigt dir die besten Szenen).",
     "Name, einer von 16 Looks und genau zwei Eigenschaften.",
     "Bewohner im Haus: 6, 8, 10 oder 12. Mehr Bewohner heißt längere Staffel.",
@@ -20,36 +21,89 @@
    ]
   },
   {
-   "t": "Die sechs Formate",
+   "t": "Die zwölf Ausgaben",
    "list": [
     "Klassik (Deutschland): Der Arena-Sieger ist immun, alle nominieren geheim zwei Leute, das Publikum wirft raus.",
-    "Zwei Bereiche (Deutschland, Promi-Stil): Luxus-Loft gegen Baustelle, dazwischen ein geschlossener Zaun. Gewinnt das Team der Baustelle, wird getauscht.",
+    "Zwei Bereiche (Deutschland, Promi-Stil): Am ersten Abend kämpfen die Teams. Gewinnt der arme Bereich, tauschen alle.",
     "Strategie (USA und Kanada): Der Haus-Chef nominiert zwei, das Veto kann jemanden retten, die Bewohner wählen selbst raus. Im Finale entscheidet die Jury der Ausgezogenen.",
-    "Brasil (Brasilien): Der Haus-Chef nominiert einen, das Haus den zweiten, das rote Telefon mischt mit. Das Publikum entscheidet.",
-    "Geheimauftrag (Großbritannien): Jeden Tag ein geheimer Auftrag mit höherer Belohnung, dazu geheime Nominierung und Publikumsvotum.",
+    "Paredão (Brasilien): Der Haus-Chef nominiert einen, das Haus den zweiten. Der Engel verschenkt Schutz, das Monster bekommt eine Strafe, das rote Telefon mischt mit.",
+    "Geheimauftrag (Großbritannien): Jeden Tag ein geheimer Auftrag mit höherer Belohnung.",
+    "Drei auf der Liste (Australien): Der Arena-Sieger nominiert allein und gleich drei. Das Haus wählt raus, am Ende spricht die Jury.",
+    "Televoto (Italien): Das Publikum stimmt fürs Bleiben. Wer die wenigsten Stimmen bekommt, geht.",
+    "Drei, zwei, eins (Spanien): Jeder vergibt drei Punkte, zwei Punkte und einen Punkt. Drei kommen auf die Liste, einen davon rettet das Publikum.",
+    "Geheimnisse (Frankreich): Jeder hütet ein Geheimnis. Sammle Hinweise und drück im Sprechzimmer den Buzzer.",
+    "Kapitän (Indien): Der Haus-Chef ist sicher, die Wochenaufgabe bestimmt das Luxusbudget, einmal kehrt jemand als Wildcard zurück.",
+    "Retten und ersetzen (Afrika): Der Haus-Chef rettet jemanden von der Liste und setzt selbst Ersatz darauf.",
     "Funkhaus-Mix: Jede Woche gilt ein anderes Regelwerk, dazu kommen Wendungen."
+   ]
+  },
+  {
+   "t": "Einzug",
+   "p": [
+    "Die Bewohner kommen über den roten Teppich, jeder mit Koffer und einem Luxusgegenstand. Deinen suchst du selbst aus, er wirkt die ganze Staffel über.",
+    "Danach zieht die Hälfte in den Luxus-Bereich und die andere Hälfte in den armen Bereich. Zum Schluss liest die Regie die Hausregeln vor."
+   ]
+  },
+  {
+   "t": "Zwei Bereiche und die Trennwand",
+   "list": [
+    "Niemand kann einfach hinübergehen: Die Trennwand ist zu, im Haus und im Garten.",
+    "Fensterzeit ab 14:30 Uhr: Die Wand wird durchsichtig. Ihr könnt euch sehen und miteinander reden.",
+    "Tag 1, Belohnung: Wer die Arena gewinnt, zieht in den Luxus oder holt jemanden nach. Dafür muss ein anderer gehen.",
+    "Tag 2, Nominierung: Der Luxus-Bereich bestimmt, wer in den armen Bereich muss. Der arme Bereich bestimmt, wer in den Luxus darf.",
+    "Tag 3, Voting: Das Publikum entscheidet, im TikTok LIVE-Modus der Chat.",
+    "Meist wechselt auf jeder Seite einer, manchmal zwei. Nur dann geht die Wand ganz auf.",
+    "Aus dem armen Bereich holt dich die Regie über den Ruf an der Wand ins Sprechzimmer. Im Luxus-Bereich gibt es dort eine Kiosk-Klappe.",
+    "Sind nur noch vier Bewohner da, fällt die Wand und alle wohnen im Luxus-Bereich zusammen."
+   ]
+  },
+  {
+   "t": "Supermarkt",
+   "steps": [
+    "Einmal am Tag darf ein Bewohner einkaufen. Big Brother gibt ein Budget pro Kopf, dazu kommt erspieltes Geld.",
+    "Bist du dran, hast du 80 Sekunden. Geh zu den Regalen, nimm Waren mit und bezahle an der Kasse.",
+    "Oben stehen die Wünsche deiner Mitbewohner. Wer sie erfüllt, wird beliebter.",
+    "Zwischen den Waren kann ein Umschlag liegen: Nominierungsschutz, Zwangsnominierung, Rausschmiss, Bereichswechsel, mehr Budget oder ein Bonus."
+   ]
+  },
+  {
+   "t": "Bonusse, Regeln und Strafen",
+   "list": [
+    "Bonusse wie Partyabend, Getränkekiste, Grillabend und Wellness erspielst du in der Arena und mit der Wochenaufgabe. Sie starten am nächsten Tag um 18 Uhr.",
+    "Hausregeln: Mikrofon tragen, nicht über die Nominierung sprechen, tagsüber nicht schlafen, im eigenen Bereich bleiben und auf die Regie hören.",
+    "Nach Pool, Whirlpool und Dusche musst du das Mikrofon wieder anlegen.",
+    "Strafen werden schärfer: Verwarnung, Budgetkürzung, Luxusverbot, Straf-Nominierung und zuletzt der Auszug."
+   ]
+  },
+  {
+   "t": "Lästerrunden",
+   "p": [
+    "Stecken zwei die Köpfe zusammen, geh in die Nähe und bleib stehen. Du siehst und hörst dann, über wen sie reden.",
+    "Mit der Aktionstaste steigst du ein. Geht es um dich, kannst du dazwischengehen. Wird jemand beim Lästern erwischt, gibt es Ärger."
    ]
   },
   {
    "t": "Ablauf einer Woche",
    "steps": [
-    "Tag 1: freie Zeit im Haus, abends geht es in der Arena um Immunität, den Haus-Chef oder das Luxus-Loft.",
-    "Tag 2: freie Zeit, abends Nominierung.",
-    "Tag 3: freie Zeit, danach Veto-Challenge oder Wochenaufgabe für die Haushaltskasse, dann die Live-Show mit dem Auszug.",
+    "Tag 1: freie Zeit mit Einkauf und Fensterzeit, abends die Arena, danach der Bereichswechsel als Belohnung.",
+    "Tag 2: freie Zeit, abends Nominierung, danach wählen beide Bereiche, wer umzieht.",
+    "Tag 3: freie Zeit, danach Veto-Challenge oder Wochenaufgabe, dann die Live-Show mit dem Auszug und das Voting zum Bereichswechsel.",
     "Sind nur noch drei übrig, folgen ein letzter Tag und das Finale."
    ]
   },
   {
    "t": "Freie Zeit",
    "list": [
+    "Links oben steht, was als Nächstes kommt. Antippen, T am PC oder B am Controller öffnet den ganzen Tagesplan.",
     "Die Uhr läuft von 10 bis 20 Uhr. Spielst du allein, hält sie in Gesprächen an, jede Aktion kostet aber Zeit. Mit „Tag beenden“ geht es sofort weiter.",
-    "Gespräche: Plaudern, Kompliment, Ausfragen, Absprache, Allianz, Geheimnis, Gerücht, Sticheln und Geschenk. Mit jedem Bewohner sind vier Aktionen am Tag möglich.",
+    "Gespräche: Das Menü ist in Freundschaft, Taktik und Reibung sortiert. Die Balken zeigen deine Aussicht, der Schieber oben euer Verhältnis. Mit jedem Bewohner sind vier Aktionen am Tag möglich.",
     "Kommt jemand mit einem ❗ auf dich zu, wartet eine Szene mit drei Antworten.",
     "Kochen und Trainieren sind kleine Geschicklichkeitsspiele: Triff die grüne Zone.",
     "Bett bringt Energie, Kühlschrank und Kochen machen satt, Dusche macht frisch, der Spiegel im Bad bringt Beliebtheit.",
     "Sofa, Feuer, Pool, Whirlpool, Liegen und Tisch heben die Laune. Wer dort neben dir sitzt, mag dich danach etwas mehr.",
     "Das Sprechzimmer kannst du einmal am Tag besuchen. Passt deine Aussage zu deinem Charakter, gewinnst du mehr Fans.",
-    "Der Kiosk im Hinterhof verkauft Geschenke und Vorteile gegen Funken."
+    "An Gegenständen wie Pool, Sofa oder Herd gibt es über „Etwas tun“ weitere Aktionen.",
+    "Kiosk und Kiosk-Klappe verkaufen Geschenke und Vorteile gegen Funken."
    ]
   },
   {
@@ -76,9 +130,10 @@
   {
    "t": "Anzeigen",
    "list": [
-    "Balken rechts: 🍽️ Hunger, ⚡ Energie, 🫧 Frische, 😊 Laune. Sterne zeigen deine Beliebtheit, 💰 deine Funken.",
-    "🛡️ immun, 👑 Haus-Chef, 🎯 nominiert, 🧱 auf der Baustelle, 🤝 Allianz.",
-    "👥 zeigt alle Bewohner mit Eigenschaften und was bisher geschah."
+    "Balken rechts: Hunger, Energie, Frische und Laune. Die Sterne zeigen deine Beliebtheit, daneben stehen Funken und Vorrat.",
+    "Kleine Symbole bedeuten immun, Haus-Chef, nominiert, Verwarnung oder Mikrofon fehlt.",
+    "Oben in der Mitte steht, wo du gerade bist.",
+    "Der Knopf mit den zwei Personen zeigt alle Bewohner mit Eigenschaften und was bisher geschah."
    ]
   },
   {
@@ -127,6 +182,15 @@
    ]
   },
   {
+   "t": "So kommst du in den Luxus-Bereich",
+   "list": [
+    "Gewinne die Arena am ersten Tag, dann ziehst du sicher um.",
+    "Sei am zweiten Tag beliebt in deinem Bereich: Die anderen bestimmen, wer nach oben darf.",
+    "Beim Voting am dritten Tag zählt das Publikum. Sprechzimmer, Kochen und erfüllte Aufträge helfen.",
+    "Nutze die Fensterzeit und halte Kontakt zur anderen Seite, dort sitzen Stimmen für die Nominierung."
+   ]
+  },
+  {
    "t": "Gespräche gewinnen",
    "list": [
     "Herzliche mögen Trost und Hilfe, Lustige einen Spruch, Ehrliche Klartext, Ruhige Gelassenheit.",
@@ -147,20 +211,26 @@
    "t": "Häufige Fehler",
    "list": [
     "Zu viele Gerüchte: Fliegt eins auf, sinkt deine Sympathie bei allen.",
-    "Die Haushaltskasse vergessen: Ist sie leer, gibt es Haferbrei und schlechte Laune.",
+    "Den Vorrat vergessen: Ist er leer, gibt es Haferbrei und schlechte Laune.",
     "Kurz vor der Arena hart trainieren, ohne danach zu schlafen."
    ]
   }
  ],
  "loesung": [
   {
-   "t": "Beste Strategie je Format",
+   "t": "Beste Strategie je Ausgabe",
    "list": [
     "Klassik: Beliebtheit zuerst. Sprechzimmer, Spiegel und Kochen jeden Tag.",
-    "Zwei Bereiche: Auf der Baustelle bekommst du etwas mehr Beliebtheit, im Loft bessere Erholung.",
+    "Zwei Bereiche: Im armen Bereich bekommst du etwas mehr Beliebtheit, im Luxus-Bereich bessere Erholung.",
     "Strategie: Arena-Siege und eine Allianz mit zwei bis drei Leuten tragen dich ins Finale.",
-    "Brasil: Hebe das rote Telefon nur ab, wenn du ohnehin in Gefahr bist.",
-    "Geheimauftrag: Jeder Auftrag bringt 18 Funken und viel Beliebtheit, lass keinen aus."
+    "Paredão: Hebe das rote Telefon nur ab, wenn du ohnehin in Gefahr bist.",
+    "Geheimauftrag: Jeder Auftrag bringt 18 Funken und viel Beliebtheit, lass keinen aus.",
+    "Drei auf der Liste: Der Arena-Sieg ist alles, denn der Sieger nominiert allein.",
+    "Televoto: Sammle Beliebtheit, nicht nur Freunde im Haus.",
+    "Drei, zwei, eins: Verteile dich auf viele Sympathien, ein Dreier von zwei Leuten reicht für die Liste.",
+    "Geheimnisse: Drück den Buzzer erst, wenn du zwei Hinweise auf dieselbe Person hast.",
+    "Kapitän: Streng dich bei der Wochenaufgabe an, sie bestimmt das Budget.",
+    "Retten und ersetzen: Halte dich gut mit dem Haus-Chef, er kann dich retten oder auf die Liste setzen."
    ]
   },
   {
@@ -181,9 +251,20 @@
     "Der Blumenstrauß für 12 Funken wirkt am stärksten auf eine einzelne Person.",
     "Der Radio-Spot für 20 Funken lohnt sich, wenn du nominiert bist."
    ]
+  },
+  {
+   "t": "Supermarkt richtig nutzen",
+   "list": [
+    "Kaufe zuerst die Wünsche, dann Nudeln und Brot. Das bringt den meisten Vorrat pro Euro.",
+    "Geh an der Kasse vorbei, bevor die Zeit abläuft, dann behältst du einen Teil des Restgelds für den nächsten Tag."
+   ]
   }
  ],
  "faq": [
+  {
+   "q": "Warum komme ich nicht in den anderen Bereich?",
+   "a": "Die Bereiche sind getrennt. Du wechselst nur durch einen Arena-Sieg, die Nominierung der Bewohner, das Voting oder einen Umschlag aus dem Supermarkt. Bei vier Bewohnern fällt die Wand."
+  },
   {
    "q": "Kann ich ohne Internet spielen?",
    "a": "Ja, wenn das Spiel einmal geladen oder installiert ist. Online-Mitspieler und TikTok brauchen Internet."
@@ -198,7 +279,7 @@
   },
   {
    "q": "Zählen die Stimmen aus dem TikTok-Chat wirklich?",
-   "a": "Ja. Jeder Zuschauer hat eine Stimme und kann sie bis zum Ende ändern. Kommen weniger als drei Stimmen, zählt zusätzlich die Beliebtheit im Spiel. Im Format Strategie wählt das Haus."
+   "a": "Ja. Jeder Zuschauer hat eine Stimme und kann sie bis zum Ende ändern. Kommen weniger als drei Stimmen, zählt zusätzlich die Beliebtheit im Spiel. In „Strategie“ und „Drei auf der Liste“ wählt das Haus."
   },
   {
    "q": "Kann ich einen Zuschauer wieder aus dem Haus entfernen?",

@@ -22,7 +22,7 @@ export const LUXUS = [
 /** Hausregeln des Großen Bruders im Funkhaus */
 export const REGELN = [
   { id: 'mikro', n: 'Das Mikrofon wird immer getragen.', v: '{a} läuft ohne Mikrofon durchs Haus.' }, { id: 'schlaf', n: 'Tagsüber wird nicht geschlafen.', v: '{a} schläft am helllichten Tag.' }, { id: 'absprache', n: 'Über Nominierungen wird nicht gesprochen.', v: '{a} spricht über Nominierungen.' },
-  { id: 'fluestern', n: 'Flüstern und Zeichensprache sind verboten.', v: '{a} flüstert hinter vorgehaltener Hand.' }, { id: 'aussen', n: 'Nichts von draußen erzählen, keine Rufe über die Hecke.', v: '{a} ruft über die Gartenhecke nach draußen.' }, { id: 'bereich', n: 'Der andere Bereich ist tabu, auch durch den Zaun.', v: '{a} reicht Essen durch den Zaun.' },
+  { id: 'fluestern', n: 'Flüstern und Zeichensprache sind verboten.', v: '{a} flüstert hinter vorgehaltener Hand.' }, { id: 'aussen', n: 'Nichts von draußen erzählen, keine Rufe über die Hecke.', v: '{a} ruft über die Gartenhecke nach draußen.' }, { id: 'bereich', n: 'Der andere Bereich ist tabu, geredet wird nur in der Fensterzeit.', v: '{a} schmuggelt Essen über die Trennwand.' },
   { id: 'schaden', n: 'Kameras und Möbel bleiben heil.', v: '{a} hängt ein Handtuch über eine Kamera.' }, { id: 'essen', n: 'Lebensmittel werden nicht verschwendet.', v: '{a} veranstaltet eine Essensschlacht.' }, { id: 'sprech', n: 'Wer ins Sprechzimmer gerufen wird, kommt sofort.', v: '{a} lässt die Regie im Sprechzimmer warten.' }
 ];
 export const STRAFE = { verwarnung: 'Es bleibt bei einer Verwarnung.', budget: 'Das Einkaufsbudget wird um acht Euro gekürzt.', luxus: 'Der Luxusgegenstand wird eingezogen.', nominierung: 'Das gibt eine Straf-Nominierung.', raus: 'Das war ein Verstoß zu viel: Auszug.' };

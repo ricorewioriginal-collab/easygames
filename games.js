@@ -117,7 +117,7 @@ const GAMES = [
   { id: 'anmacha-funkparcours', title: 'Titanparcours', icon: '🏃', img: 'anmacha-funkparcours/card.jpg', bg: 'linear-gradient(145deg,#0b0c10,#ff6a1a 55%,#2e8bff)', glow: 'rgba(255,106,26,.55)',
     path: 'anmacha-funkparcours/', desc: 'Die große Hindernis-Show im TV-Studio: springen, hangeln, Wand erklimmen. Dazu Duell-Rennen gegen Computer, Freunde oder online bis 8 Leute und die Chaos-Burg mit acht verrückten 3D-Spielen. Mit Handys als Pads und TikTok LIVE.' },
   { id: 'FunkhausReality', title: 'Funkhaus Reality', icon: '🏠', img: 'FunkhausReality/card.jpg', bg: 'linear-gradient(145deg,#1a1a6a,#ff2d95 55%,#00e5ff)', glow: 'rgba(255,45,149,.55)',
-    path: 'FunkhausReality/', desc: 'Zieh ins Reality-Haus! 3D-Haus, Allianzen, Arena und Votum. Online und mit TikTok LIVE.' },
+    path: 'FunkhausReality/', desc: 'Zieh ins Reality-Haus! Luxus oder Armut, Supermarkt, Arena und Votum. Online und mit TikTok LIVE.' },
   { id: 'MachMichAus', title: 'Mach mich aus!', icon: '💡', img: 'MachMichAus/card.png', bg: 'linear-gradient(145deg,#1a1a6a,#00b8d9 50%,#ff2d95)', glow: 'rgba(0,184,217,.55)',
     path: 'MachMichAus/', desc: 'Die Funk-Dating-Show: 20 Pulte, 20 Lampen – wer passt zum Kandidaten? Als Kandidat oder am Pult spielen, Talent im Takt, Quiz, Anmach-Joker, bis zu 4 Menschen mit privaten Handy-Pads.' },
   { id: 'fabelkick', title: 'FABELKICK 3D – Fantasy-Fußball', icon: '⚽', img: 'fabelkick/card.jpg', bg: 'linear-gradient(145deg,#0b1020,#23407a 55%,#ff7a1a)', glow: 'rgba(255,122,26,.5)',

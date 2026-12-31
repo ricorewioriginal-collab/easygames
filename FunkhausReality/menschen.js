@@ -4,6 +4,8 @@ import * as T from './drei.js';
 const BASE = 'assets/', loader = new T.GLTFLoader(), files = {}, clips = { m: null, f: null }, TL = new T.TextureLoader(); loader.setMeshoptDecoder(T.MeshoptDecoder);
 export const MODELS = { r00: 'f', r02: 'f', r04: 'f', r06: 'f', r08: 'f', r14: 'f', r16: 'f', r19: 'f', r03: 'm', r05: 'm', r07: 'm', r09: 'm', r12: 'm', r21: 'm', r23: 'm', r28: 'm', rico: 'm' };
 const load = f => files[f] || (files[f] = loader.loadAsync(BASE + f + '.glb').catch(() => { delete files[f]; throw new Error('Figur ' + f + ' konnte nicht geladen werden'); }));
+/** Badesachen nacheinander im Hintergrund holen, damit am Pool niemand kurz in Alltagskleidung steht. */
+export const badeVorladen = async liste => { for (const m of new Set(liste)) if (MODELS[m] && m !== 'rico') await load('kleid/' + m + '_b').catch(() => {}); };
 /** Bewegungen: alte Aufnahmen (Drift herausgerechnet) und die neuen (Schwimmen, Hinsetzen, Schlafen, Training …) */
 const EINMAL = new Set(['hinsetzen', 'aufstehen', 'hinlegen', 'sprung', 'raus', 'aufheben', 'abstellen', 'druecken', 'tuer', 'handschlag', 'verbeugen', 'stolpern', 'daumen', 'zeigen']);
 async function clipSet(g) {
