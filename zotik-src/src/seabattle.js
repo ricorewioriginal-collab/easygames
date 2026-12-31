@@ -49,7 +49,7 @@ export function createSeaBattle(C) {
   const q = s => H.querySelector(s), pct = (a, b) => Math.max(0, Math.min(100, a / b * 100)).toFixed(1) + '%', hx = c => '#' + (c >>> 0).toString(16).padStart(6, '0');
   function hud() {
     if (!B) return; const S = C.S();
-    q('.rb-p').innerHTML = B.party.map((m, i) => { const fc = C.face ? C.face(m.id) : ''; return `<div data-i="${i}" class="rb-c${m === B.cur ? ' on' : ''}${B.phase === 'p' && m.hp > 0 && B.pend.includes(m) && m !== B.cur ? ' pnd' : ''}${B.done.has(m) && m.hp > 0 ? ' dn' : ''}${m.hp <= 0 ? ' ko' : ''}" style="--c:${hx(m.col)}"><div class="rb-pt" style="${fc ? 'background-image:url(' + fc + ')' : ''}">${fc ? '' : faceOf(m)}</div><div class="rb-ci"><b>${m.n} <small>Lv ${C.clv ? C.clv(m.id) : ''}</small></b><div class="rr2"><span>LP</span><div class="rb-bar"><i style="width:${pct(m.hp, m.max)}"></i></div><em>${Math.max(0, Math.ceil(m.hp))}</em></div>${m.id === 'zotik' ? `<div class="rr2"><span>MP</span><div class="rb-bar mp"><i style="width:${pct(S.mp, C.maxMp())}"></i></div><em>${Math.floor(S.mp)}</em></div>` : ''}<div class="rb-bar ip${m.ip >= 40 ? ' full' : ''}"><i style="width:${pct(m.ip, 100)}"></i></div></div></div>`; }).join('');
+    q('.rb-p').innerHTML = B.party.map((m, i) => { const fc = C.face ? C.face(m.id) : ''; return `<div data-i="${i}" class="rb-c${m === B.cur ? ' on' : ''}${B.phase === 'p' && m.hp > 0 && B.pend.includes(m) && m !== B.cur ? ' pnd' : ''}${B.done.has(m) && m.hp > 0 ? ' dn' : ''}${m.hp <= 0 ? ' ko' : ''}" style="--c:${hx(m.col)}"><div class="rb-pt" style="${fc ? 'background-image:url(' + fc + ')' : ''}">${fc ? '' : faceOf(m)}</div><div class="rb-ci"><b>${m.n} <small>Lv ${C.clv ? C.clv(m.id) : ''}</small></b><div class="rr2"><span>LP</span><div class="rb-bar"><i style="width:${pct(m.hp, m.max)}"></i></div><em>${Math.max(0, Math.ceil(m.hp))}</em></div><div class="rr2"><span>MP</span><div class="rb-bar mp"><i style="width:${pct(m.mp, m.mmp)}"></i></div><em>${Math.floor(m.mp)}</em></div><div class="rb-bar ip${m.ip >= 40 ? ' full' : ''}"><i style="width:${pct(m.ip, 100)}"></i></div></div></div>`; }).join('');
     q('.rb-f').innerHTML = B.foes.map(f => `<div class="rb-c${f === B.curF ? ' on' : ''}${f.dead ? ' ko' : ''}" style="--c:${hx(f.d.col || 0xff7a7a)}"><b>${f.name}<small>${EL[f.d.weak][0]} ${f.broken ? '<span class="rb-brk x">BRUCH</span>' : `<span class="rb-brk">${'◆'.repeat(Math.max(0, f.brk))}</span>`}</small></b><div class="rb-bar"><i style="width:${pct(f.hp, f.max)}"></i></div></div>`).join('');
   }
   const flashScr = () => { const w = q('.rb-w'); w.classList.remove('on'); void w.offsetWidth; w.classList.add('on'); };
@@ -233,10 +233,10 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     const lead = S.lead ? C.CMP().find(a => a.id === S.lead) : null, SL = [[0, 0], [-1.3, -2.6], [-1.3, 2.6], [-2.8, 0]];
     const mkAct = (root, i) => { const s = SL[i], p = at(s[0], s[1]), y = gy(p.x, p.z); root.visible = true; return actor(root, { x: p.x, y, z: p.z }, fc, { v: s[1], h: 1.5 }); };
     if (sea) { const g = C.naut().g; B.ship = actor(g, { x: g.position.x, y: g.position.y, z: g.position.z }, g.rotation.y, { v: 0, h: 1.6, ship: 1 }); }
-    const z0 = { id: 'zotik', n: 'Zotik', col: 0x8ad0ff, ip: 20, mag: 1, melee: 1, get hp() { return S.hp; }, set hp(v) { S.hp = v; }, get max() { return C.maxHp(); }, atk: () => C.atkV() };
+    const z0 = { id: 'zotik', n: 'Zotik', col: 0x8ad0ff, ip: 20, mag: 1, melee: 1, get mp() { return S.mp; }, set mp(v) { S.mp = Math.max(0, Math.min(C.maxMp(), v)); }, get mmp() { return C.maxMp(); }, get hp() { return S.hp; }, set hp(v) { S.hp = v; }, get max() { return C.maxHp(); }, atk: () => C.atkV() };
     if (!sea) { z0.act = mkAct(lead ? lead.P.root : C.fox.root, 0); z0.act.fox = !lead; z0.act.P = lead ? lead.P : null; z0.act.kk = lead && lead.P.kk || null; }
     B.party.push(z0);
-    C.CMP().filter(a => !a.ko && !a.guest && a.id !== S.lead).slice(0, 3).forEach((a, i) => { const p = C.PARTY[a.id], m = { id: a.id, n: p.n, col: p.col, ip: 20, a, melee: !!p.melee, get hp() { return a.hp; }, set hp(v) { a.hp = v; }, get max() { return C.cmax(a.id); }, atk: () => C.cAtk(a.id), crit: () => C.cg(a.id, 'crit'), def: () => C.cg(a.id, 'def') };
+    C.CMP().filter(a => !a.ko && !a.guest && a.id !== S.lead).slice(0, 3).forEach((a, i) => { const p = C.PARTY[a.id], m = { id: a.id, n: p.n, col: p.col, ip: 20, a, melee: !!p.melee, mag: 1, get mp() { return C.cmp(a.id); }, set mp(v) { C.cmpSet(a.id, v); }, get mmp() { return C.cmpMax(a.id); }, get hp() { return a.hp; }, set hp(v) { a.hp = v; }, get max() { return C.cmax(a.id); }, atk: () => C.cAtk(a.id), crit: () => C.cg(a.id, 'crit'), def: () => C.cg(a.id, 'def') };
       if (!sea) { m.act = mkAct(a.P.root, i + 1); m.act.P = a.P; m.act.kk = a.P.kk || null; } B.party.push(m); });
     C.setOn(true); document.body.classList.add('rbat'); if (ref && ref.hide) ref.hide(); if (ref && ref.P && ref.P.root) ref.P.root.visible = false; C.$('hud').hidden = true; H.hidden = false; q('.rb-r').classList.remove('on'); swirl(); sfx('roar'); music(rare); hud();
     banner(rare ? '⚠️ ' + B.foes[0].d.n : sea ? '🌊 Seekampf' : '⚔️ Kampf', rare ? 'Eine gewaltige Bestie!' : B.foes.map(f => f.d.n).join(' · '));
@@ -252,6 +252,9 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
 
   /* ---------- Befehle ---------- */
   const SPELLS = [{ id: 'fire', t: '🔥 Feuer', mp: 6, k: 1.35 }, { id: 'ice', t: '❄️ Eis', mp: 6, k: 1.35 }, { id: 'storm', t: '⚡ Blitz (alle)', mp: 12, k: .95, all: 1 }, { id: 'light', t: '✨ Licht', mp: 9, k: 1.6 }, { id: 'heal', t: '💚 Heilung (Gruppe)', mp: 10, heal: 1 }, { id: 'heal1', t: '💚 Heilung (einzeln)', mp: 5, heal: 1, one: 1 }];
+  /* Zauber je Figur: Zotik alle, Heiler Heilung + eigenes Element, Kämpfer ihr Element, Gelehrte dazu Blitz */
+  const spellsFor = m => { if (m.id === 'zotik') return SPELLS; const e = C.cel ? C.cel(m.id) : 'light', id = SPELLS.find(s => s.id === e) ? e : 'light', P = C.PARTY[m.id] || {}, o = [];
+    if (P.heal) o.push(SPELLS[4], SPELLS[5]); o.push(SPELLS.find(s => s.id === id)); if (['eryn', 'prof', 'rico', 'nia', 'aera'].includes(m.id) && id !== 'storm') o.push(SPELLS[2]); return o; };
   const ART = { zotik: ['🌠 Rissblitz', 'all', 'light'], lyra: ['💚 Heilwelle', 'heal'], mira: ['🌙 Mondlicht', 'heal'], mirael: ['💧 Kühlnebel', 'heal'], rovan: ['📣 Provokation', 'taunt'], toren: ['🔥 Glutschlag', 'big', 'fire'],
     nia: ['🏹 Pfeilhagel', 'all', 'storm'], kael: ['🗡️ Schattenklinge', 'multi'], eryn: ['📜 Runensiegel', 'all', 'light'], prof: ['⚡ Teslafeld', 'all', 'storm'], aera: ['🌟 Sternsturz', 'big', 'light'] };
   const art = id => ART[id] || ['🎯 Volltreffer', 'big'];
@@ -262,14 +265,15 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       const allyTgt = fn => up().length === 1 ? fn(up()[0]) : say([[m.n, 'Wen heilen?']], null, [...up().map(p => ({ t: p.n + ' · ' + Math.ceil(p.hp) + '/' + p.max + ' LP', fn: () => fn(p), h: () => { const a = partyA(p); if (a) { shotFace(a); B.shot.d = 999; } } })), { t: '↩ Zurück', fn: again }]);
       const tgt = fn => L.length === 1 ? fn(L[0]) : say([[m.n, 'Welches Ziel?']], null, [...L.map(f => ({ t: tagF(f), fn: () => fn(f), h: () => showTI(f) })), { t: '↩ Zurück', fn: again }]);
       o.push({ t: '⚔️ Angriff', fn: () => tgt(f => res({ k: 'atk', f })) });
-      if (m.mag) o.push({ t: '✨ Magie', fn: () => say([['Zotik', 'Welcher Zauber? (MP ' + Math.floor(S.mp) + ')']], null, [...SPELLS.map(sp => ({ t: sp.t + ' · ' + sp.mp + ' MP', d: sp.heal ? 'Heilt die ganze Gruppe.' : (sp.all ? 'Trifft alle Gegner. ' : '') + (EL[sp.id] ? 'Wirkt stark gegen Gegner mit Schwäche ' + EL[sp.id][0] + ' ' + EL[sp.id][2] + '.' : ''), fn: () => S.mp < sp.mp ? (toast('Nicht genug MP'), again()) : sp.one ? allyTgt(p => res({ k: 'spell', sp, ally: p })) : sp.all || sp.heal ? res({ k: 'spell', sp }) : tgt(f => res({ k: 'spell', sp, f })) })), { t: '↩ Zurück', fn: again }]) });
+      if (m.mag) o.push({ t: '✨ Magie', fn: () => say([[m.n, 'Welcher Zauber? (MP ' + Math.floor(m.mp) + '/' + m.mmp + ')']], null, [...spellsFor(m).map(sp => ({ t: sp.t + ' · ' + sp.mp + ' MP', d: sp.heal ? 'Heilt die ganze Gruppe.' : (sp.all ? 'Trifft alle Gegner. ' : '') + (EL[sp.id] ? 'Wirkt stark gegen Gegner mit Schwäche ' + EL[sp.id][0] + ' ' + EL[sp.id][2] + '.' : ''), fn: () => m.mp < sp.mp ? (toast('Nicht genug MP'), again()) : sp.one ? allyTgt(p => res({ k: 'spell', sp, ally: p })) : sp.all || sp.heal ? res({ k: 'spell', sp }) : tgt(f => res({ k: 'spell', sp, f })) })), { t: '↩ Zurück', fn: again }]) });
       const [an] = art(m.id); o.push({ t: an + (m.ip >= 40 ? ' ⭐' : ' · IP ' + m.ip + '/40'), fn: () => m.ip >= 40 ? res({ k: 'art' }) : (toast('IP füllen sich durch Treffer und Abwehr'), again()) });
       const co = up().length > 1, ob = (k, ok, why, fn) => o.push({ t: BEI[k].em + ' ' + BEI[k].n + (ok ? why : ' · ' + bLock(k)), fn: ok ? fn : () => (toast('Wird mit dem Kernsplitter ' + BEI[k].rb + ' der Geschichte freigeschaltet'), again()) });
       if (S.party && S.party.length) o.push({ t: '🤝 Teamangriff · ' + Math.floor(S.tg || 0) + '%', fn: () => (S.tg || 0) >= 100 ? res({ k: 'team' }) : (toast('🤝 Teamleiste füllt sich durch Treffer'), again()) });
-      ob('focus', bOn(S, 'focus'), ' · ' + BEI.focus.mp + ' MP', () => S.mp < BEI.focus.mp ? (toast('Zu wenig MP'), again()) : pickFocus(m, L, again, res));
-      if (up().length) ob('summon', bOn(S, 'summon'), B.sum ? ' · schon da' : ' · ' + BEI.summon.mp + ' MP', () => B.sum || S.mp < BEI.summon.mp ? (toast(B.sum ? 'Der Nebelfenn ist schon da' : 'Zu wenig MP'), again()) : res({ k: 'summon' }));
+      ob('focus', bOn(S, 'focus'), ' · ' + BEI.focus.mp + ' MP', () => m.mp < BEI.focus.mp ? (toast('Zu wenig MP'), again()) : pickFocus(m, L, again, res));
+      if (up().length) ob('summon', bOn(S, 'summon'), B.sum ? ' · schon da' : ' · ' + BEI.summon.mp + ' MP', () => B.sum || m.mp < BEI.summon.mp ? (toast(B.sum ? 'Der Nebelfenn ist schon da' : 'Zu wenig MP'), again()) : res({ k: 'summon' }));
       if (co) ob('attr', bOn(S, 'attr'), ' · IP ' + up().reduce((a, p) => a + Math.floor(p.ip), 0) + '/' + 40 * Math.min(3, up().length), () => up().reduce((a, p) => a + p.ip, 0) >= 40 * Math.min(3, up().length) ? res({ k: 'attr' }) : (toast('Alle brauchen genug IP'), again()));
       if (m === B.party[0] && co) ob('tact', bOn(S, 'tact'), ' · ' + PN[B.para || 'M'], () => say([[m.n, 'Taktik der Gefährten?']], null, [...Object.entries(PN).map(([k, n]) => ({ t: (B.para || 'M') === k ? '▶ ' + n : n, fn: () => { B.para = k; toast('🎭 Taktik: ' + n); again(); } })), { t: '↩ Zurück', fn: again }]));
+      if (C.ether && C.ether() > 0) o.push({ t: '🔮 Äther (' + C.ether() + ')', d: 'Stellt 60 % der MP eines Gruppenmitglieds wieder her.', fn: () => allyTgt(p => res({ k: 'eth', ally: p })) });
       if (S.potions > 0) o.push({ t: '🧪 Trank (' + S.potions + ')', fn: () => allyTgt(p => res({ k: 'pot', ally: p })) });
       o.push({ t: '🛡️ Abwehr', fn: () => res({ k: 'guard' }) }, { t: '⏩ Auto', fn: () => { B.auto = 1; atbUI(); toast('⏩ Auto-Kampf – oben „Auto beenden“ tippt zurück ins Menü'); res(autoCmd(m)); } });
       if (!B.boss) o.push({ t: B.sea ? '🏃 Davonsegeln' : '🏃 Flucht', fn: () => res({ k: 'flee' }) });
@@ -277,7 +281,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       /* Hauptliste: Angriff, Magie ▸, Fähigkeiten ▸, Wechsel, Taktik, Items, Abwehr, Auto, Flucht */
       o.push({ t: '🎯 Takt: ' + TK[takt()], d: 'Takt-Ring wie in Aetherion: Taste oder Tippen, wenn sich der Ring schließt. Perfekt = mehr Schaden beim Angriff und weniger Schaden bei der Abwehr. Aus, Leicht, Normal, Streng.', fn: () => { cycleTakt(); again(); } });
       if (C.cycleCombat) o.push({ t: '⚙️ Kampfsystem wechseln', d: 'Schnellaktion: stellt das Kampfsystem um (Auto, Echtzeit, Rundenbasiert). Gilt ab dem nächsten Kampf.', fn: () => { C.cycleCombat(); again(); } });
-      const by = re => o.find(x => re.test(x.t)), main = ['^⚔️', '✨ Magie', null, '🎯 Takt', 'Taktik', '🧪', '🛡️', '⏩', '🏃', '⚙️ Kampfsystem'].map(r => r === null ? 'F' : by(new RegExp(r))).filter(Boolean);
+      const by = re => o.find(x => re.test(x.t)), main = ['^⚔️', '✨ Magie', null, '🎯 Takt', 'Taktik', '🧪', '🔮', '🛡️', '⏩', '🏃', '⚙️ Kampfsystem'].map(r => r === null ? 'F' : by(new RegExp(r))).filter(Boolean);
       const abil = o.filter(x => !main.includes(x));
       if (abil.length) { const e = { t: '🌠 Fähigkeiten ▸', d: 'Kunst, Teamangriff, Zielfeuer, Beschwörung und Attraktion.', fn: () => say([[m.n, 'Fähigkeiten']], null, [...abil, { t: '↩ Zurück', fn: again }]) }; main.splice(main.indexOf('F'), 1, e); } else main.splice(main.indexOf('F'), 1);
       const mg = main.find(x => /Magie/.test(x.t)); if (mg) mg.t = '✨ Magie ▸';
@@ -292,16 +296,16 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
   function autoCmd(m) {
     const S = C.S(), L = live(), low = up().filter(p => p.hp < p.max * .4), [, ty] = art(m.id);
     if (m.ip >= 40 && (ty !== 'heal' || low.length) && (ty !== 'taunt' || low.length)) return { k: 'art' };
-    if (low.length && m.mag && S.mp >= 10) return { k: 'spell', sp: SPELLS[4] };
+    const sps = spellsFor(m), hl = sps.find(x => x.id === 'heal'); if (low.length && hl && m.mp >= hl.mp) return { k: 'spell', sp: hl };
     if (m.hp < m.max * .25 && S.potions > 0) return { k: 'pot' };
-    if (m.mag && S.mp >= 6 + 12) { const w = L.find(f => f.d.weak === 'fire' || f.d.weak === 'ice'); if (w) return { k: 'spell', sp: SPELLS.find(s => s.id === w.d.weak), f: w }; if (L.length > 1 && S.mp >= 30) return { k: 'spell', sp: SPELLS[2] }; }
+    if (m.mag && m.mp >= 6 + 12) { const w = L.find(f => sps.some(x => x.id === f.d.weak && !x.heal)); if (w) return { k: 'spell', sp: sps.find(x => x.id === w.d.weak), f: w }; const st = sps.find(x => x.id === 'storm'); if (st && L.length > 1 && m.mp >= 30) return { k: 'spell', sp: st }; }
     return { k: 'atk', f: L.slice().sort((a, b) => a.hp - b.hp)[0] };
   }
 
   /* ---------- Ablauf einer Runde ---------- */
   function paraCmd(m) {
     const S = C.S(), low = up().filter(p => p.hp < p.max * .5), [, ty] = art(m.id), P = B.para;
-    if (P === 'H') { if (m.ip >= 40 && ty === 'heal' && low.length) return { k: 'art' }; if (low.length && S.potions > 0 && m.hp < m.max * .5) return { k: 'pot' }; return { k: 'guard' }; }
+    if (P === 'H') { const hl = spellsFor(m).find(x => x.id === 'heal'); if (low.length && hl && m.mp >= hl.mp) return { k: 'spell', sp: hl }; if (m.ip >= 40 && ty === 'heal' && low.length) return { k: 'art' }; if (low.length && S.potions > 0 && m.hp < m.max * .5) return { k: 'pot' }; return { k: 'guard' }; }
     if (P === 'S') { if (m.ip >= 40 && (ty === 'taunt' || (ty === 'heal' && low.length))) return { k: 'art' }; return { k: 'guard' }; }
     return autoCmd(m);
   }
@@ -318,7 +322,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     showTI(null); B.shot = null;
     if (c.k === 'attr') for (const p of up().slice(0, 3)) if (p !== m) p.ct += ivl(p);
     if (c.k === 'flee') { if (await flee()) return true; if (B) { B.cur = null; hud(); } return; }
-    await doCmd(m, c); if (!B) return true; B.cur = null; B.idle = null; hud(); atbUI(); await wait(260);
+    await doCmd(m, c); if (!B) return true; if (m.id !== 'zotik') m.mp += Math.max(2, Math.round(m.mmp * .04)); B.cur = null; B.idle = null; hud(); atbUI(); await wait(260);
     if (B.sum > 0 && live().length && m === up()[0]) { await sumStrike(); if (!B) return true; }
   }
   async function loop() {
@@ -337,7 +341,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       else if (m.melee) { lunge(a, f.base.x, f.base.z, 99, .85, 1); a.atk = 0; sfx('dodge'); await wait(300); sfx(crit ? 'crit' : 'slash'); if (a.kk) C.KK.once(a.kk, 'Throw'); }
       else { if (a.kk) C.KK.once(a.kk, 'Throw'); lunge(a, f.base.x, f.base.z, .7, .4); await wait(200); MF.flare(a.base.x, a.base.y + 1.3, a.base.z, m.col || 0xffffff, 1.4, .3); MF.bolt(a.base.x, a.base.y + 1.3, a.base.z, f.base.x, f.base.y + f.h * .5, f.base.z, m.col || 0xffffff, .22); await wait(180); }
       const tq = await rp; if (!B) return; hit(f, dmg * [1, 1.2, 1.5][tq], m, null, crit || tq === 2); if (crit) dnum(top(f).x, top(f).y + .5, top(f).z, 'KRITISCH!', 'w'); await wait(520); B.curF = null; return; }
-    if (c.k === 'spell') { const sp = c.sp; S.mp = Math.max(0, S.mp - sp.mp); shotFace(a); if (a.kk) C.KK.once(a.kk, 'Interact'); sfx('skill1');
+    if (c.k === 'spell') { const sp = c.sp; m.mp -= sp.mp; shotFace(a); if (a.kk) C.KK.once(a.kk, 'Interact'); sfx('skill1');
       const col = sp.heal ? 0x7dffb2 : EL[sp.id][1]; MF.circle(a.base.x, a.base.y, a.base.z, col, 2.2, 1); MF.swirl(a.base.x, a.base.y, a.base.z, col, 1.2, 2.4, .9); hud(); await wait(750);
       if (sp.heal) { shot(P3(a.base, 4.5, 3, 2.6), { x: a.base.x, y: a.base.y + 1, z: a.base.z }, 1); for (const p of (sp.one ? [c.ally && c.ally.hp > 0 ? c.ally : up().sort((x, y) => x.hp / x.max - y.hp / y.max)[0]] : up())) { const h = Math.round(p.max * (sp.one ? .6 : .35)); p.hp = Math.min(p.max, p.hp + h); const pa = partyA(p); MF.heal(pa.base.x, pa.base.y, pa.base.z); dnum(pa.base.x, pa.base.y + 2.2, pa.base.z, '+' + h, 'h'); } sfx('heal'); hud(); await wait(700); return; }
       const T0 = sp.all ? live() : [c.f && !c.f.dead ? c.f : live()[0]].filter(Boolean), cc = center(T0); shot(P3(a.base, -4, 3.5, 3.4), { x: cc.x, y: cc.y + 1, z: cc.z }, 1.2); await wait(300);
@@ -357,7 +361,8 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
         for (let i = 0; i < (ty === 'multi' ? 3 : 1); i++) { MF.flare(p.x, p.y - .3, p.z, el ? EL[el][1] : 0xffffff, 3.6, .45); FX.pillar(f.base.x, f.base.y, f.base.z, el ? EL[el][1] : 0xc8d8ff, 1.2, 6, .7); if (!f.dead) hit(f, m.atk() * (ty === 'multi' ? 1.1 : 2.4), null, el, true); C.hitStop(.08); B.shk = .45; await wait(260); } } }
       await wait(800); return; }
     if (c.k === 'pot') { S.potions--; const p = c.ally && c.ally.hp > 0 ? c.ally : up().sort((x, y) => x.hp / x.max - y.hp / y.max)[0], pa = partyA(p), h = Math.round(p.max * .5); if (a.kk) C.KK.once(a.kk, 'Use_Item'); p.hp = Math.min(p.max, p.hp + h); sfx('heal'); MF.heal(pa.base.x, pa.base.y, pa.base.z); dnum(pa.base.x, pa.base.y + 2.2, pa.base.z, '+' + h, 'h'); hud(); await wait(700); return; }
-    if (c.k === 'focus') { S.mp = Math.max(0, S.mp - BEI.focus.mp); const T0 = (c.fs || []).filter(f => !f.dead); if (!T0.length) return; banner('🎯 Zielfeuer', T0.length + ' Ziele'); sfx('skill1'); shotOver(a, T0[0]); hud(); await wait(500);
+    if (c.k === 'eth') { const p = c.ally && c.ally.hp > 0 ? c.ally : m; if (C.ether() <= 0) return; C.useEth(); const g = Math.round(p.mmp * .6), pa = partyA(p); p.mp += g; sfx('heal'); if (pa) { C.MFX().heal(pa.base.x, pa.base.y, pa.base.z); dnum(pa.base.x, pa.base.y + 2.2, pa.base.z, '+' + g + ' MP', 'x'); } hud(); await wait(600); return; }
+    if (c.k === 'focus') { m.mp -= BEI.focus.mp; const T0 = (c.fs || []).filter(f => !f.dead); if (!T0.length) return; banner('🎯 Zielfeuer', T0.length + ' Ziele'); sfx('skill1'); shotOver(a, T0[0]); hud(); await wait(500);
       for (const f of T0) { MF.circle(f.base.x, f.base.y, f.base.z, 0xff6a6a, 1.4, .8); await wait(160); }
       for (let r = 0; r < 2; r++) for (const f of T0) { if (f.dead) continue; MF.bolt(a.base.x, a.base.y + 1.3, a.base.z, f.base.x, f.base.y + f.h * .5, f.base.z, 0xffd070, .2); sfx('slash'); hit(f, m.atk() * .85, m, null, false); await wait(150); }
       await wait(500); return; }
@@ -365,7 +370,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       for (const p of up()) { const pa = partyA(p); if (pa) MF.swirl(pa.base.x, pa.base.y, pa.base.z, p.col || 0xffffff, 1.2, 2, .8); }
       for (const f of L) { if (f.dead) continue; const p = top(f); MF.starfall(p.x, f.base.y, p.z, 0xffe8a0, .7, () => { if (B && !f.dead) hit(f, m.atk() * 1.7, m, 'light', true); }); await wait(180); }
       for (const p of up()) { const h = Math.round(p.max * .15); p.hp = Math.min(p.max, p.hp + h); } hud(); await wait(1100); return; }
-    if (c.k === 'summon') { S.mp = Math.max(0, S.mp - BEI.summon.mp); B.sum = 3; flashScr(); banner('🌫️ ' + BEI.summon.n, 'Ein Verbündeter erscheint'); sfx('skill2'); shotFace(a);
+    if (c.k === 'summon') { m.mp -= BEI.summon.mp; B.sum = 3; flashScr(); banner('🌫️ ' + BEI.summon.n, 'Ein Verbündeter erscheint'); sfx('skill2'); shotFace(a);
       const g = new C.T.Mesh(new C.T.SphereGeometry(.7, 14, 10), new C.T.MeshBasicMaterial({ color: 0xbfe8ff, transparent: true, opacity: .75 })); const p0 = at(-1, 5); g.position.set(p0.x, gy(p0.x, p0.z) + 1.4, p0.z); scene.add(g); B.sumM = g;
       MF.circle(p0.x, gy(p0.x, p0.z), p0.z, 0xbfe8ff, 2.4, 1.2); await wait(900);
       for (const p of up()) { const h = Math.round(p.max * .25), pa = partyA(p); p.hp = Math.min(p.max, p.hp + h); if (pa) { MF.heal(pa.base.x, pa.base.y, pa.base.z); dnum(pa.base.x, pa.base.y + 2.1, pa.base.z, '+' + h, 'h'); } } hud();
