@@ -1835,7 +1835,7 @@ function update(dt){KK.update(dt,camera.position);NAT.update(dt,camera.position)
     if(MP.role==='host'){const r=MP.rp,rOn=!!(r&&r.on);for(const e of E){const dd=Math.abs(e.x-pl.x)+Math.abs(e.z-pl.z);if(dd<160||e.boss||(rOn&&Math.abs(e.x-r.x)+Math.abs(e.z-r.z)<160))updEnemyMP(e,dt)}updateProjs(dt);if(!frozen)updCmp(dt);mpAoe()}
     else{for(const e of E)updEnemy(e,dt);updateProjs(dt);if(!frozen)updCmp(dt);if(boss&&boss.dummy)boss=MP.hb||null}}
   else if(!frozen){for(const e of E){const dd=Math.abs(e.x-pl.x)+Math.abs(e.z-pl.z);if(dd<160||e.boss)updEnemyC(e,dt)}updateProjs(dt);updCmp(dt)}
-  extUpdate(dt,frozen);if(CB.n){CB.t-=dt;if(CB.t<=0)comboEnd()}updateNpcs(dt);extFelli(dt,frozen);animPlayer(dt);dlgTick(dt);updateCamera(dt);
+  extUpdate(dt,frozen);if(CB.n){CB.t-=dt;if(CB.t<=0)comboEnd()}updateNpcs(dt);extFelli(dt,frozen);if(acN>0&&(acT-=dt)<=0){acN--;acT=5;autoCol()}animPlayer(dt);dlgTick(dt);updateCamera(dt);
   moonL.position.set(pl.x+LDIR.x*100,pl.y+LDIR.y*100,pl.z+LDIR.z*100);moonL.target.position.set(pl.x,pl.y,pl.z);
   updateHud();extHud(dt);checkZone();drawMapT+=dt;if(drawMapT>(TOUCH?.1:.05)){drawMapT=0;drawMap()}
   autoT+=dt;if(autoT>25){autoT=0;if(!pl.dead)saveGame(true)}
@@ -1873,7 +1873,7 @@ function frame(now){
 let lastT=performance.now(),first=true;
 
 /* ================= Start ================= */
-function begin(isNew){if(!WLD){if(!JP1)JP1=jumpPath(1);NQ.enter(1)}for(const c of chests)if(c.py!==undefined)c.m.visible=!S.chests[c.id];
+function begin(isNew){autoColNow();if(!WLD){if(!JP1)JP1=jumpPath(1);NQ.enter(1)}for(const c of chests)if(c.py!==undefined)c.m.visible=!S.chests[c.id];
   initAudio();mode='play';$('title').hidden=true;$('hud').hidden=false;
   $('creator').hidden=true;applyCos(S.cos);
   if(S.stage>=8&&!S.fl.naut)S.fl.naut=1;   /* ältere Spielstände: Nautilux nachreichen */
@@ -2051,12 +2051,29 @@ function restoreLunaris(){
   for(const [c,v] of LS.vis){c.visible=v}
   const a=ARR();for(const k in a){a[k].length=0;a[k].push(...LS.sv[k])}
   boss=LS.boss;MBG=LS.mbg;ARENA.x=LS.ax;ARENA.z=LS.az;setAtmos(ATM0);LS=null}
+/* Automatische Kollision für freistehende feste Teile (Felsen, Säulen, Statuen, Blöcke ≈ 1,2–4,5 m breit, ≥ 1,2 m hoch), die sichtbar stehen, aber keinen Kollisionskreis haben (Bausatzteile).
+   Kreis eingeschrieben (Durchgänge bleiben frei), mit Oberkante t: von oben betretbar wie bei den anderen Bauten. Läuft nach dem Laden einer Welt dreimal (Modelle laden nach). */
+let acN=0,acT=0;const AC_B=new T.Box3(),AC_SK=new Set();
+function autoCol(){if(mode!=='play'||X.dun||(WLD&&WLD.cave)||pl.z>300)return;AC_SK.clear();const skip=r=>{if(r&&r.traverse)r.traverse(o=>AC_SK.add(o));else if(r&&r.root)r.root.traverse(o=>AC_SK.add(o))};
+  skip(fox.root);skip(felli.root);if(naut.g)skip(naut.g);for(const e of E)skip(e.m);for(const c of CMP)skip(c.P);for(const n of NPC)skip(n.P||n.m||n.g);for(const i of INT)if(i.m)skip(i.m);for(const c of chests)skip(c.m||c.g);for(const h of herbs)skip(h.m||h.g);for(const d of drops)skip(d.m||d.g);if(boss&&boss.m)skip(boss.m);
+  let n=0;scene.traverseVisible(o=>{if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||o.userData.acol||AC_SK.has(o)||!o.geometry)return;o.userData.acol=1;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.transparent||m.depthWrite===false||m.isShaderMaterial)return;
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();o.updateWorldMatrix(true,false);AC_B.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+    const w=AC_B.max.x-AC_B.min.x,d=AC_B.max.z-AC_B.min.z,h=AC_B.max.y-AC_B.min.y;
+    if(w>4.5||d>4.5){   /* große Felsbrocken (Bausatzteile „fels“, „hexfels“, „riesenstein“, „basalt“): Kreiskette entlang der Ellipse, nur kompakte Formen (Tore und Bögen bleiben offen) */
+      if(!(Math.min(w,d)>=3&&Math.max(w,d)<=14&&h>=1.5&&h<=16&&Math.max(w,d)<=Math.min(w,d)*1.8&&/fels|riesenstein|basalt|erzbrocken/i.test(o.name||m.name||'')))return;
+      const cx=(AC_B.min.x+AC_B.max.x)/2,cz=(AC_B.min.z+AC_B.max.z)/2,g=hgt(cx,cz);if(AC_B.min.y>g+.5||AC_B.max.y<g+1.5||HOUSES.some(H=>Math.hypot(H.x-cx,H.z-cz)<H.R+Math.max(w,d)/2)||INT.some(i=>Math.hypot(i.x-cx,i.z-cz)<Math.max(w,d)/2+1.5))return;
+      const ax=w/2-.45,az=d/2-.45,k=Math.max(8,Math.ceil(Math.PI*(ax+az)/.9));for(let i=0;i<k;i++){const a=i/k*6.2832,x=cx+Math.cos(a)*ax,z=cz+Math.sin(a)*az;if(!COL.some(c=>Math.hypot(c.x-x,c.z-z)<c.r*.5))addCol(x,z,.6,AC_B.max.y)}n++;return}
+    if(!(w>=1.2&&d>=1.2&&h>=1.2&&h<=14))return;
+    const cx=(AC_B.min.x+AC_B.max.x)/2,cz=(AC_B.min.z+AC_B.max.z)/2,g=hgt(cx,cz);if(AC_B.min.y>g+.5||AC_B.max.y<g+1.2||Math.abs(w-d)>Math.min(w,d)*1.2)return;
+    const r=Math.min(w,d)/2*.85;if(COL.some(c=>Math.hypot(c.x-cx,c.z-cz)<c.r+r*.7)||HOUSES.some(H=>Math.hypot(H.x-cx,H.z-cz)<H.R+r*.5))return;
+    addCol(cx,cz,r,AC_B.max.y);n++});return n}
+function autoColNow(){acN=3;acT=2.5}
 function switchWorld(n){
   if(n===curCh&&(n===1||WLD))return;if(PHY)PHY.clear();
   MP.quiet=true;
   try{WPX().clear();if(_fl)_fl.clear();if(_emb)_emb.clear();BRK.length=0;if(curCh===1&&!WLD){if(n!==1)leaveLunaris()}else destroyWorld();
   if(n===1)restoreLunaris();else if(n===12)buildCave();else if(n===13)buildCamp();else if(n===14)buildPixRoom();else if(n===15)buildOver();else if(n>=MW_FIRST){MWX().build(n);TOWN.flush(n)}else buildWorld(n)}finally{MP.quiet=false}
-  if(n>=MW_FIRST)castleSite(n);NZ().activate(n);curCh=n;S.ch=n;curZone='';mpWorldChanged(n);if(n===1&&!JP1)JP1=jumpPath(1);NQ.enter(n);LF().arrive(n);if(WLD)WLD.jp=n>1&&n<12?jumpPaths(n):null;wmAbort();if(n>1&&n<12&&WLD&&!WLD.cave&&!WLD.story){owSign(n,3.2,13);advCamp(n);kbDress(n);wzDress(n)}if(n>1&&n<11&&WLD&&!WLD.cave&&!WLD.story){worldMark(n);if(!MP.on)WPX().build(n,WLD.path,hgt)}if(!MP.on&&WLD&&!WLD.cave&&((n>1&&n<11&&!WLD.story)||(n>=MW_FIRST&&n<=MW_LAST)))EMB().build(n,WLD,hgt);if(WLD&&!WLD.cave&&(WLD.mw||(n>1&&n<11&&!WLD.story)))FLX().build(n);worldRule(WLD&&!WLD.cave&&!WLD.story?n:0);if((n<12&&!(WLD&&(WLD.cave||WLD.story)))||n>=MW_FIRST)brkScatter(n);
+  if(n>=MW_FIRST)castleSite(n);NZ().activate(n);curCh=n;S.ch=n;curZone='';autoColNow();mpWorldChanged(n);if(n===1&&!JP1)JP1=jumpPath(1);NQ.enter(n);LF().arrive(n);if(WLD)WLD.jp=n>1&&n<12?jumpPaths(n):null;wmAbort();if(n>1&&n<12&&WLD&&!WLD.cave&&!WLD.story){owSign(n,3.2,13);advCamp(n);kbDress(n);wzDress(n)}if(n>1&&n<11&&WLD&&!WLD.cave&&!WLD.story){worldMark(n);if(!MP.on)WPX().build(n,WLD.path,hgt)}if(!MP.on&&WLD&&!WLD.cave&&((n>1&&n<11&&!WLD.story)||(n>=MW_FIRST&&n<=MW_LAST)))EMB().build(n,WLD,hgt);if(WLD&&!WLD.cave&&(WLD.mw||(n>1&&n<11&&!WLD.story)))FLX().build(n);worldRule(WLD&&!WLD.cave&&!WLD.story?n:0);if((n<12&&!(WLD&&(WLD.cave||WLD.story)))||n>=MW_FIRST)brkScatter(n);
 }
 /* ---- Ladebild je Welt: Name, Untertitel, Zeichen in der Weltfarbe, ein Tipp ---- */
 const WTIPS=['Blocken im richtigen Moment wirft Gegner aus dem Takt.','Jede Figur hat ein eigenes Element. Schwächen treffen doppelt.','Tippe oben links auf einen Gefährten, um ihn selbst zu spielen.','Im Camp rasten füllt Leben und Mana und speichert.','Hinweistafeln in Ruinen zeigen die nächste Platte mit einer grünen Lichtsäule.','Im Casino spielst du nur um Splitter, nie um echtes Geld.','Weltwaffen verstärken die Figur, die zu einer Welt gehört.','Ausweichen im letzten Moment verlangsamt kurz die Zeit.','Lies Bücherregale in den Städten: Dort stehen Hinweise zur Welt.'];
