@@ -11,13 +11,13 @@
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
       // Grube: Erdboden, Lehmwand ringsum, Holzrand
-      const floor = new T.Mesh(new T.CircleGeometry(RAD + 0.4, 40), R.mat(studio ? 0x5a4a3a : 0x6a5032)); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.02; floor.receiveShadow = true; sc.add(floor);
+      const floor = new T.Mesh(new T.CircleGeometry(RAD + 0.4, 40), R.mat(studio ? 0x8a7458 : 0x9a7a54, { art: 'sand' })); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.02; floor.receiveShadow = true; sc.add(floor);
       const wall = new T.Mesh(new T.CylinderGeometry(RAD + 0.4, RAD + 0.4, 1.6, 40, 1, true), new T.MeshLambertMaterial({ color: R.lin(studio ? 0x4a4652 : 0x5a3e22), side: T.BackSide })); wall.position.y = 0.8; sc.add(wall);
       const rim = new T.Mesh(new T.TorusGeometry(RAD + 0.5, 0.16, 6, 48), R.mat(studio ? 0xc8a040 : 0x7a5230)); rim.rotation.x = Math.PI / 2; rim.position.y = 1.6; sc.add(rim);
       for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, p = new T.Mesh(new T.CylinderGeometry(0.1, 0.12, 2.2, 6), R.mat(0x5a3a1e)); p.position.set(Math.cos(a) * (RAD + 0.55), 1.1, Math.sin(a) * (RAD + 0.55)); sc.add(p); }
       // Steine und Äste als Deko (nicht begehbar)
       ctx.solid = [];
-      for (let i = 0; i < 6; i++) { const a = rng.range(0, 6.28), d = rng.range(2, RAD - 1), x = Math.cos(a) * d, z = Math.sin(a) * d; const s = new T.Mesh(new T.DodecahedronGeometry(rng.range(0.35, 0.55)), R.mat(0x7a756c)); s.position.set(x, 0.2, z); s.scale.y = 0.6; s.castShadow = true; sc.add(s); ctx.solid.push({ x, z, r: 0.55 }); }
+      for (let i = 0; i < 6; i++) { const a = rng.range(0, 6.28), d = rng.range(2, RAD - 1), x = Math.cos(a) * d, z = Math.sin(a) * d; const k = rng.range(0.8, 1.2), s = R.fels(k, k * 0.7, k, i, 0x8a8272); s.position.set(x, 0.12, z); sc.add(s); ctx.solid.push({ x, z, r: 0.55 }); }
       // Körbe: hinter manchen liegt ein Stern, in manchen eine Schlange
       ctx.baskets = [];
       const nB = ctx.max + 3, weave = R.mat(studio ? 0xd8b060 : 0xb08850), lidM = R.mat(studio ? 0xc09848 : 0x9a7440);

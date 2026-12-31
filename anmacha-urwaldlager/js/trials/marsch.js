@@ -22,7 +22,7 @@
       }
       for (let i = 0; i < 4; i++) {
         const a = rng.range(0, Math.PI * 2), d = rng.range(3, 9), x = Math.cos(a) * d, z = Math.sin(a) * d;
-        const m = new T.Mesh(new T.CircleGeometry(1.2, 20), R.mat(0x4a3018)); m.rotation.x = -Math.PI / 2; m.position.set(x, ctx.h(x, z) + 0.03, z); sc.add(m); ctx.mud.push({ x, z, r: 1.2 });
+        const m = new T.Mesh(new T.CircleGeometry(1.2, 20), R.schlamm()); m.rotation.x = -Math.PI / 2; m.position.set(x, ctx.h(x, z) + 0.03, z); sc.add(m); ctx.mud.push({ x, z, r: 1.2 });
       }
       // Sterne: verstreut, manche auf Felsen und Stämmen – leuchten und sind von Weitem zu sehen
       ctx.starObjs = [];

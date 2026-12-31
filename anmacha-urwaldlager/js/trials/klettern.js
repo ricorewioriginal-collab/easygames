@@ -12,12 +12,8 @@
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
       // Felswand mit Struktur
-      const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
-      g.fillStyle = studio ? '#6a6878' : '#8a7a62'; g.fillRect(0, 0, 256, 512);
-      for (let i = 0; i < 2600; i++) { g.fillStyle = Math.random() < 0.5 ? (studio ? '#4a4858' : '#5e5040') : (studio ? '#8a889a' : '#a8987a'); g.globalAlpha = Math.random() * 0.35; const s = 2 + Math.random() * 8; g.fillRect(Math.random() * 256, Math.random() * 512, s, s * 0.6); }
-      g.globalAlpha = 0.4; g.strokeStyle = '#3a3026'; g.lineWidth = 2; for (let i = 0; i < 18; i++) { g.beginPath(); let x = Math.random() * 256, y = Math.random() * 512; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (Math.random() - 0.5) * 40; y += Math.random() * 30; g.lineTo(x, y); } g.stroke(); }
-      const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding;
-      const wall = new T.Mesh(new T.BoxGeometry(WW, WH, 0.6), new T.MeshLambertMaterial({ map: t })); wall.position.set(0, WH / 2, -0.3); wall.receiveShadow = true; sc.add(wall);
+      const wall = new T.Mesh(new T.BoxGeometry(WW, WH, 0.6), R.mat(studio ? 0x6a6878 : 0x9a8468, { art: 'fels' })); wall.position.set(0, WH / 2, -0.42); sc.add(wall); const fw = R.felsflaeche(WW, WH, 0.3, studio ? 0x7a7890 : 0xa88e6e, 5, 'fels', 0.12); fw.position.set(0, WH / 2, -0.06); sc.add(fw);
+      if (!studio) { sc.add(UL.A.instanced('fl_farn', Array.from({ length: 12 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (WW / 2 - 0.15 - (i % 3) * 0.2), y: 0.6 + i * WH / 13, z: 0.05, ry: i, s: 0.5 + (i % 3) * 0.12 })), 0.9, { tint: true })); for (const x of [-WW / 2 + 0.4, WW / 2 - 0.4, 0.9]) { const r = UL.Flora.karten('ranke', 2, 1, 2.6, 0.1); r.position.set(x, WH - 1.1, 0.12); sc.add(r); } }
       for (const s of [-1, 1]) { const p = new T.Mesh(new T.BoxGeometry(0.4, WH + 1, 0.8), R.mat(studio ? 0x2a2833 : 0x5a3a1e)); p.position.set(s * (WW / 2 + 0.2), (WH + 1) / 2, -0.3); sc.add(p); }
       const top = new T.Mesh(new T.BoxGeometry(WW + 0.8, 0.3, 1.4), R.mat(studio ? 0x2a2833 : 0x5a3a1e)); top.position.set(0, WH + 0.6, 0); sc.add(top);
       const mat = new T.Mesh(new T.BoxGeometry(WW + 1, 0.35, 3), R.mat(studio ? 0x2a6ac8 : 0x2f4a6a)); mat.position.set(0, 0.17, 1.4); sc.add(mat);
@@ -25,13 +21,13 @@
       ctx.bell = new T.Mesh(new T.CylinderGeometry(0.12, 0.28, 0.4, 12, 1, true), R.mat(0xffc830)); ctx.bell.position.set(0, WH + 0.2, 0.4); sc.add(ctx.bell);
       // Griffe: Reihen nach oben, grüne Rastgriffe, braune lockere Griffe
       ctx.holds = [];
-      const hg = new T.DodecahedronGeometry(0.13), colN = [0xe0403a, 0x3a7ae0, 0xe0c03a, 0xa040e0];
+      const hg = R.felsGeo(3, 7).clone().scale(0.13, 0.13, 0.13), colN = [0xe0403a, 0x3a7ae0, 0xe0c03a, 0xa040e0];
       for (let y = 0.9, row = 0; y < WH - 0.3; y += rng.range(0.62, 0.82), row++) {
         const n = rng.int(3, 4);
         for (let i = 0; i < n; i++) {
           const x = -WW / 2 + 0.7 + (i + rng.range(0.15, 0.85)) * (WW - 1.4) / n;
           const kind = row % 4 === 3 && i === 1 ? 'rest' : rng.next() < 0.16 * ctx.k && row > 1 ? 'loose' : 'n';
-          const m = new T.Mesh(hg, R.mat(kind === 'rest' ? 0x3ac050 : kind === 'loose' ? 0x8a5a2a : colN[(row + i) % 4]));
+          const m = new T.Mesh(hg, R.mat(kind === 'rest' ? 0x3ac050 : kind === 'loose' ? 0x8a5a2a : colN[(row + i) % 4], { art: kind === 'loose' ? 'fels' : 'lack' }));
           if (kind === 'rest') m.scale.set(2, 1.3, 1.4); else m.scale.set(1.2, 0.9, 1);
           m.position.set(x, y, 0.06); m.castShadow = true; sc.add(m);
           ctx.holds.push({ m, x, y, kind, t: 0, gone: false, star: null });
@@ -91,7 +87,7 @@
       if (ctx.cur && ctx.cur.kind === 'loose' && !ctx.fall) { const h = ctx.cur; h.t += dt; h.m.position.x = h.x + Math.sin(ctx.t * 40) * 0.02 * h.t; if (h.t > 1.1) { h.gone = true; h.m.visible = false; ctx.stage.parts.burst(h.x, h.y, 0.2, 12, 1.5, 1.5, [0x8a5a2a, 0x6a4a2a]); this.drop(ctx, 'Der Griff bricht weg!'); } }
       // Steinschlag: Schatten auf der Wand kündigt ihn an – ausweichen oder festhalten (zweite Taste)
       const brace = I.altD && ctx.cur; if (brace) ctx.kraft = Math.max(0.02, ctx.kraft - 0.1 * dt);
-      ctx.rockT -= dt; if (ctx.rockT <= 0 && ctx.cur) { ctx.rockT = UL.rand(4.5, 7) / ctx.k; const x = f.root.position.x + UL.rand(-0.5, 0.5), m = new T.Mesh(new T.DodecahedronGeometry(UL.rand(0.2, 0.32)), R.mat(0x6a6258)); m.position.set(x, f.root.position.y + 9, 0.55); m.castShadow = true; ctx.scene.add(m); const sh = new T.Mesh(new T.PlaneGeometry(0.75, 9), new T.MeshBasicMaterial({ color: 0xff4020, transparent: true, opacity: 0.25, depthWrite: false })); sh.position.set(x, f.root.position.y + 4.5, 0.04); ctx.scene.add(sh); ctx.rocks.push({ m, sh, x, v: 0, w: 1.15 }); UL.Audio.sfx('chop'); }
+      ctx.rockT -= dt; if (ctx.rockT <= 0 && ctx.cur) { ctx.rockT = UL.rand(4.5, 7) / ctx.k; const x = f.root.position.x + UL.rand(-0.5, 0.5), m = R.fels(0.5, 0.46, 0.5, Math.floor(UL.rand(0, 7)), 0x7a7062); m.position.set(x, f.root.position.y + 9, 0.55); m.castShadow = true; ctx.scene.add(m); const sh = new T.Mesh(new T.PlaneGeometry(0.75, 9), new T.MeshBasicMaterial({ color: 0xff4020, transparent: true, opacity: 0.25, depthWrite: false })); sh.position.set(x, f.root.position.y + 4.5, 0.04); ctx.scene.add(sh); ctx.rocks.push({ m, sh, x, v: 0, w: 1.15 }); UL.Audio.sfx('chop'); }
       for (let i = ctx.rocks.length - 1; i >= 0; i--) { const q = ctx.rocks[i]; if (q.w > 0) { q.w -= dt; q.sh.material.opacity = 0.15 + 0.2 * Math.abs(Math.sin(ctx.t * 12)); q.m.position.x = q.x + Math.sin(ctx.t * 50) * 0.02; continue; } q.sh.visible = false; q.v += 13 * dt; q.m.position.y -= q.v * dt; q.m.rotation.x += dt * 6; const P = f.root.position;
         if (!q.hit && Math.abs(q.x - P.x) < 0.48 && Math.abs(q.m.position.y - P.y - 1.4) < 0.6) { q.hit = true; ctx.stage.parts.burst(q.x, q.m.position.y, 0.6, 18, 2, 2, [0x8a7a62, 0x5e5040]); R.shake = 0.7; if (brace) { UL.Trials.shout('GEHALTEN!', 'gold'); UL.Audio.sfx('chop'); } else { ctx.kraft = Math.max(0, ctx.kraft - 0.4); ctx.bad('Stein auf die Schulter!', 'ugh'); } }
         if (q.m.position.y < 0) { ctx.scene.remove(q.m); ctx.scene.remove(q.sh); ctx.rocks.splice(i, 1); } }

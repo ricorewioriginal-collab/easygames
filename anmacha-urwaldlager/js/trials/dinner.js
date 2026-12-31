@@ -6,24 +6,24 @@
   // Gericht aus einfachen Formen
   function dish(kind, rng) {
     const g = new T.Group();
-    const plate = new T.Mesh(new T.CylinderGeometry(0.26, 0.2, 0.03, 24), R.mat(0xf4f1ea)); g.add(plate);
-    const add = (geo, c, x, y, z, s = 1) => { const m = new T.Mesh(geo, R.mat(c)); m.position.set(x, y, z); m.scale.setScalar(s); m.castShadow = true; g.add(m); return m; };
+    const plate = new T.Mesh(new T.LatheGeometry([[0, 0], [0.15, 0], [0.165, 0.004], [0.25, 0.024], [0.262, 0.03], [0.258, 0.034], [0.17, 0.014], [0, 0.01]].map(p => new T.Vector2(...p)), 56), new T.MeshPhysicalMaterial({ color: 0xf2efe8, roughness: 0.16, clearcoat: 1, side: T.DoubleSide })); g.add(plate);
+    const add = (geo, c, x, y, z, s = 1) => { const m = new T.Mesh(geo, R.mat(c, { art: 'lack', roughness: 0.3 })); m.position.set(x, y, z); m.scale.setScalar(s); m.castShadow = true; g.add(m); return m; };
     if (kind === '🪱' || kind === '🐌') {   // Würmer / Schnecken
-      for (let i = 0; i < 9; i++) { const pts = []; const a = rng.next() * 6, r = rng.range(0, 0.12); for (let k = 0; k < 5; k++) pts.push(new T.Vector3(Math.cos(a) * r + Math.sin(k + i) * 0.03 + k * 0.025 - 0.05, 0.03 + Math.sin(k * 1.7) * 0.01, Math.sin(a) * r + Math.cos(k * 1.3 + i) * 0.03)); add(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 12, 0.009, 5), kind === '🐌' ? 0x9a7a4a : 0xe8b0a0, 0, 0, 0); }
+      for (let i = 0; i < 9; i++) { const pts = []; const a = rng.next() * 6, r = rng.range(0, 0.12); for (let k = 0; k < 5; k++) pts.push(new T.Vector3(Math.cos(a) * r + Math.sin(k + i) * 0.03 + k * 0.025 - 0.05, 0.03 + Math.sin(k * 1.7) * 0.01, Math.sin(a) * r + Math.cos(k * 1.3 + i) * 0.03)); add(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 24, 0.009, 10), kind === '🐌' ? 0x9a7a4a : 0xe8b0a0, 0, 0, 0); }
       if (kind === '🐌') for (let i = 0; i < 4; i++) add(new T.SphereGeometry(0.03, 8, 6), 0x8a5a2a, rng.range(-0.1, 0.1), 0.04, rng.range(-0.1, 0.1));
     } else if (kind === '🪳' || kind === '🦗' || kind === '🕷️') {
       for (let i = 0; i < 10; i++) { const b = add(new T.SphereGeometry(0.03, 8, 6), kind === '🦗' ? 0x5a7a2a : 0x3a2210, rng.range(-0.13, 0.13), 0.035, rng.range(-0.13, 0.13)); b.scale.set(1, 0.45, 1.6); b.rotation.y = rng.next() * 6; }
       if (kind === '🕷️') for (let i = 0; i < 16; i++) { const l = add(new T.CylinderGeometry(0.004, 0.004, 0.09, 4), 0x1a1208, rng.range(-0.12, 0.12), 0.04, rng.range(-0.12, 0.12)); l.rotation.set(rng.next() * 3, rng.next() * 3, rng.next() * 3); }
       add(new T.CylinderGeometry(0.16, 0.16, 0.02, 18), 0xc8a050, 0, 0.018, 0);   // Krokant / Soße
     } else if (kind === '👁️') {
-      const glass = new T.Mesh(new T.CylinderGeometry(0.09, 0.07, 0.24, 16, 1, true), new T.MeshLambertMaterial({ color: 0xddeeff, transparent: true, opacity: 0.35, side: T.DoubleSide })); glass.position.y = 0.13; g.add(glass);
+      const glass = new T.Mesh(new T.CylinderGeometry(0.09, 0.07, 0.24, 16, 1, true), new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.24, roughness: 0.04, clearcoat: 1, envMapIntensity: 2, side: T.DoubleSide, depthWrite: false })); glass.position.y = 0.13; g.add(glass);
       g.userData.liquid = add(new T.CylinderGeometry(0.085, 0.068, 0.18, 16), 0xc84a3a, 0, 0.1, 0); g.userData.liquid.userData = { h: 0.18, y: 0.1 };
       for (let i = 0; i < 4; i++) { const e = add(new T.SphereGeometry(0.03, 10, 8), 0xffffff, rng.range(-0.04, 0.04), 0.2, rng.range(-0.04, 0.04)); const p = add(new T.SphereGeometry(0.012, 6, 4), 0x111111, e.position.x, e.position.y + 0.022, e.position.z + 0.01); }
     } else if (kind === '🟢') {
       const s = add(new T.SphereGeometry(0.13, 16, 10), 0x6fdc3a, 0, 0.05, 0); s.scale.y = 0.55; s.material = new T.MeshLambertMaterial({ color: R.lin(0x6fdc3a), emissive: R.lin(0x1a4a0a) });
       for (let i = 0; i < 5; i++) add(new T.SphereGeometry(0.02, 6, 4), 0xfff2a0, rng.range(-0.07, 0.07), 0.11, rng.range(-0.07, 0.07));
     } else {   // Smoothie
-      const glass = new T.Mesh(new T.CylinderGeometry(0.08, 0.065, 0.28, 16, 1, true), new T.MeshLambertMaterial({ color: 0xddeeff, transparent: true, opacity: 0.35, side: T.DoubleSide })); glass.position.y = 0.15; g.add(glass);
+      const glass = new T.Mesh(new T.CylinderGeometry(0.08, 0.065, 0.28, 16, 1, true), new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.24, roughness: 0.04, clearcoat: 1, envMapIntensity: 2, side: T.DoubleSide, depthWrite: false })); glass.position.y = 0.15; g.add(glass);
       g.userData.liquid = add(new T.CylinderGeometry(0.075, 0.062, 0.24, 16), 0xb0a040, 0, 0.13, 0); g.userData.liquid.userData = { h: 0.24, y: 0.13 };
       const straw = add(new T.CylinderGeometry(0.006, 0.006, 0.3, 6), 0xff4fa0, 0.03, 0.27, 0); straw.rotation.z = 0.3;
     }
@@ -34,7 +34,7 @@
   const BITE = { '🪱': [0xd88a8a, [1, 0.8, 3.2]], '🐌': [0x8a5a2a, [1.2, 1, 1.2]], '🪳': [0x3a2210, [1, 0.45, 1.6]], '🦗': [0x5a7a2a, [0.9, 0.5, 1.8]], '🕷️': [0x1e140e, [1.1, 0.6, 1.1]], '🟢': [0x6fdc3a, [1.3, 0.6, 1.3]] };
   function bite(kind) {
     const [c, sc] = BITE[kind] || BITE['🪳'], g = new T.Group();
-    const b = new T.Mesh(new T.SphereGeometry(0.022, 10, 6), R.mat(c)); b.scale.set(sc[0], sc[1], sc[2]); b.castShadow = true; g.add(b);
+    const b = new T.Mesh(new T.SphereGeometry(0.022, 20, 14), R.mat(c, { art: 'lack', roughness: 0.3 })); b.scale.set(sc[0], sc[1], sc[2]); b.castShadow = true; g.add(b);
     if (kind === '🐌') { const sh = new T.Mesh(new T.SphereGeometry(0.02, 8, 6), R.mat(0xc8a070)); sh.position.set(0, 0.018, -0.006); g.add(sh); }
     if (kind === '🕷️' || kind === '🪳' || kind === '🦗') for (let i = 0; i < 6; i++) { const l = new T.Mesh(new T.CylinderGeometry(0.0025, 0.0025, 0.04, 4), R.mat(0x140c08)); l.rotation.z = Math.PI / 2; l.rotation.y = (i % 3 - 1) * 0.5; l.position.set(i < 3 ? 0.02 : -0.02, 0, (i % 3 - 1) * 0.014); g.add(l); }
     return g;
@@ -46,10 +46,10 @@
       const sc = ctx.scene;
       // gedeckter Tisch mit Tischtuch, Kerzen; Moderatoren sitzen gegenüber
       const table = new T.Mesh(new T.BoxGeometry(2.6, 0.08, 1.4), R.mat(0x6b4426)); table.position.set(0, 0.85, 0); table.castShadow = table.receiveShadow = true; sc.add(table);
-      const cloth = new T.Mesh(new T.BoxGeometry(2.62, 0.02, 1.0), R.mat(ctx.theme === 'studio' ? 0x2a2a44 : 0x8a3a30)); cloth.position.set(0, 0.9, 0); cloth.receiveShadow = true; sc.add(cloth);
+      const cloth = new T.Mesh(new T.BoxGeometry(2.62, 0.02, 1.0), R.mat(ctx.theme === 'studio' ? 0x2a2a44 : 0x8a3a30, { art: 'stoff' })); cloth.position.set(0, 0.9, 0); cloth.receiveShadow = true; sc.add(cloth);
       for (const x of [-1.2, 1.2]) for (const z of [-0.6, 0.6]) { const l = new T.Mesh(new T.BoxGeometry(0.08, 0.85, 0.08), R.mat(0x5a3a1e)); l.position.set(x, 0.42, z); sc.add(l); }
       if (UL.A.has('kd_candle_triple')) for (const x of [-0.9, 0.9]) { const c = UL.A.sized('kd_candle_triple', 0.3); c.position.set(x, 0.91, -0.3); sc.add(c); const f = R.fire(0.06); f.position.set(x, 1.2, -0.3); ctx.stage.add(f); }
-      const cloche = new T.Mesh(new T.SphereGeometry(0.28, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), new T.MeshLambertMaterial({ color: R.lin(0xd8dde4), emissive: R.lin(0x202428) })); cloche.position.set(0, 0.92, 0.2); cloche.castShadow = true; sc.add(cloche); ctx.cloche = cloche;
+      const cloche = new T.Mesh(new T.SphereGeometry(0.28, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), R.mat(0xe4e8ee, { art: 'metall', roughness: 0.14 })); cloche.position.set(0, 0.92, 0.2); cloche.castShadow = true; sc.add(cloche); ctx.cloche = cloche;
       const n = ctx.max;
       ctx.menu = ctx.rng.shuffle(UL.D.DISHES).slice(0, n);
       ctx.course = -1; ctx.phase = 'serve'; ctx.pt = 0; ctx.chews = 0; ctx.need = 0; ctx.bal = 0; ctx.balV = 0; ctx.swallow = 0; ctx.mk = 0; ctx.mkDir = 1; ctx.fails = 0; ctx.gag = 0;
@@ -61,9 +61,9 @@
       ctx.tint = document.createElement('div'); ctx.tint.className = 'tint'; document.getElementById('ui').prepend(ctx.tint);
       // Gabel, die man selbst über den Teller führt
       const fork = ctx.fork = new T.Group(), steel = R.mat(0xd0d4da), inner = new T.Group(); inner.rotation.x = 0.85; fork.rotation.y = 0.55; fork.add(inner);
-      const hd = new T.Mesh(new T.CylinderGeometry(0.007, 0.009, 0.2, 8), steel); hd.position.y = 0.15; inner.add(hd);
-      const nk = new T.Mesh(new T.BoxGeometry(0.04, 0.012, 0.006), steel); nk.position.y = 0.05; inner.add(nk);
-      for (let i = 0; i < 4; i++) { const tn = new T.Mesh(new T.CylinderGeometry(0.0028, 0.002, 0.05, 4), steel); tn.position.set(-0.015 + i * 0.01, 0.022, 0); inner.add(tn); }
+      const Q = UL.Requisiten, st = R.mat(0xe2e5ea, { art: 'metall', roughness: 0.2 }); inner.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[0, 0.05, 0], [0, 0.075, 0.004], [0, 0.13, 0.001], [0, 0.2, 0], [0, 0.235, 0.004]].map(p => new T.Vector3(...p))), 24, 0.0042, 10), st));
+      const gr = new T.Mesh(new T.SphereGeometry(0.02, 20, 12), st); gr.scale.set(0.42, 1.9, 0.22); gr.position.y = 0.2; inner.add(gr); const nk = new T.Mesh(new T.SphereGeometry(0.02, 20, 12), st); nk.scale.set(0.95, 0.62, 0.2); nk.position.y = 0.048; inner.add(nk);
+      for (let i = 0; i < 4; i++) { const tn = new T.Mesh(new T.ConeGeometry(0.0026, 0.05, 10), st); tn.rotation.x = Math.PI; tn.position.set(-0.0145 + i * 0.0097, 0.02, 0); inner.add(tn); } void Q;
       fork.traverse(o => { if (o.isMesh) o.castShadow = true; }); fork.visible = false; sc.add(fork);
       ctx.fp = new T.Vector2(0, 0.12); ctx.bites = [];
       ctx.cam.position.set(1.6, 1.8, 2.4); ctx.cam.lookAt(0, 1, 0);

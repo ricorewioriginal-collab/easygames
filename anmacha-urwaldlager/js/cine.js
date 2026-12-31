@@ -68,7 +68,7 @@
       fig.lookAt(F.clone().multiplyScalar(3).setY(1.6)); flash(); UL.Audio.sfx('drum'); Cut.lower(c.name, c.job + (c.id === 'me' ? ' · DU' : '')); const off = side.clone().multiplyScalar(UL.portrait() ? 0 : -0.45 * sd);
       await st.shot(c.id === 'me' ? 2.2 : 1.45, track(F.clone().multiplyScalar(2.5 + port).addScaledVector(side, sd * 0.5).setY(1.35), F.clone().multiplyScalar(1.75 + port).addScaledVector(side, sd * 0.2).setY(1.5), off.clone().setY(1.38), off.clone().setY(1.45), false));
     }
-    if (!Cut.skipped) { Cut.lower(''); flash(); UL.Audio.sfx('fanfare'); const l = document.createElement('img'); l.src = 'logo.svg'; l.className = 'cutlogo'; $('ui').appendChild(l); if (fig) fig.root.visible = false; await st.shot(2.8, track(V(0, 3, 14), V(0, 6, 19), V(0, 4, 0), V(0, 7, 0))); l.remove(); }
+    if (!Cut.skipped) { Cut.lower(''); flash(); UL.Audio.sfx('fanfare'); const l = document.createElement('img'); l.src = 'logo.webp'; l.className = 'cutlogo'; $('ui').appendChild(l); if (fig) fig.root.visible = false; await st.shot(2.8, track(V(0, 3, 14), V(0, 6, 19), V(0, 4, 0), V(0, 7, 0))); l.remove(); }
     await UI.fade(true, 0.4); Cut.end();
   };
 

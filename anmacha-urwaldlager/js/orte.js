@@ -56,6 +56,11 @@
     }
   };
   Orte.aktuell = () => { const q = UL.query.get('ort'), S = UL.Show && UL.Show.S; return LISTE[q] ? q : LISTE[UL.ortJetzt] ? UL.ortJetzt : S && LISTE[S.ort] ? S.ort : 'regenwald'; };
+  // Ausgaben für die Auswahl: die Schauplätze und das Studio
+  Orte.STUDIO = { id: 'studio', name: 'TV-Studio', kurz: 'Studio', land: 'Live-Show', titel: 'Die große Bühne', satz: 'LED-Wand, Scheinwerfer und volles Publikum. Das Camp steht mitten im Studio.' };
+  const KURZ = { burg: 'Burg', insel: 'Insel' };
+  Orte.ALLE = Object.entries(LISTE).map(([id, o]) => ({ id, name: o.name, kurz: KURZ[id] || o.name, land: o.land, titel: o.titel, satz: o.satz })).concat(Orte.STUDIO);
+  Orte.name = (theme, ort) => theme === 'studio' ? 'TV-Studio' : (LISTE[ort] || LISTE.regenwald).name;
   Orte.get = id => LISTE[id] || LISTE[Orte.aktuell()];
 
   const mauer = (c = 0x9a9488) => R.mat(c, { art: 'mauer' });

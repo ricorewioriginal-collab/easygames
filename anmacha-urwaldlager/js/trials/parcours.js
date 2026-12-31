@@ -81,7 +81,7 @@
       } else if (kind === 'mud') {
         const k = ctx.rng.int(0, 1);
         o.from = k ? -W : -W * 0.35; o.to = k ? W * 0.35 : W;
-        const m = new T.Mesh(new T.CircleGeometry(1, 20), new T.MeshLambertMaterial({ color: R.lin(studio ? 0x6fdc3a : 0x3e2a14) })); m.rotation.x = -Math.PI / 2; m.scale.set((o.to - o.from) / 2, 1.6, 1); m.position.set(-(o.from + o.to) / 2, 0.02, 0); g.add(m);
+        const m = new T.Mesh(new T.CircleGeometry(1, 20), R.schlamm(studio ? 0x6fdc3a : 0x4a3018)); m.rotation.x = -Math.PI / 2; m.scale.set((o.to - o.from) / 2, 1.6, 1); m.position.set(-(o.from + o.to) / 2, 0.02, 0); g.add(m);
       } else if (kind === 'sack') {
         for (const x of [-W - 0.3, W + 0.3]) { const p = new T.Mesh(new T.BoxGeometry(0.18, 3.4, 0.18), post); p.position.set(x, 1.7, 0); g.add(p); }
         const bar = new T.Mesh(new T.BoxGeometry(2 * W + 0.8, 0.16, 0.16), post); bar.position.y = 3.35; g.add(bar);

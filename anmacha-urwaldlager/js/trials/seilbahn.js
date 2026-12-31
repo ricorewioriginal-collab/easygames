@@ -60,11 +60,11 @@
         const o = { kind, z };
         if (kind === 'low') {
           const b = new T.Mesh(new T.CylinderGeometry(0.16, 0.2, 6, 8), bark); b.rotation.z = Math.PI / 2; b.position.set(0, cy - 1.9, z); g.add(b);
-          if (!studio) for (const x of [-1.6, 0.4, 1.9]) { const l = new T.Mesh(new T.IcosahedronGeometry(0.45, 0), leaf); l.position.set(x, cy - 1.75, z); l.scale.y = 0.6; g.add(l); }
+          if (!studio) for (const x of [-1.6, 0.4, 1.9]) { const l = A.sized('fl_farn', 0.8); l.position.set(x, cy - 1.82, z); l.rotation.y = x * 9; g.add(l); }
         } else if (kind === 'side') {
           o.s = ctx.rng.chance(0.5) ? 1 : -1;
           const b = new T.Mesh(new T.CylinderGeometry(0.14, 0.24, 3.4, 8), bark); b.rotation.z = Math.PI / 2; b.position.set(o.s * 1.9, cy - 1.2, z); g.add(b);
-          const l = new T.Mesh(new T.IcosahedronGeometry(0.75, 0), leaf); l.position.set(o.s * 0.85, cy - 1.15, z); l.scale.set(1.0, 0.9, 0.8); g.add(l);
+          const l = studio ? new T.Mesh(new T.SphereGeometry(0.75, 28, 18), leaf) : A.sized('bush', 1.5); l.position.set(o.s * 0.85, studio ? cy - 1.15 : cy - 1.85, z); g.add(l);
         } else {
           o.x = ctx.rng.pick([-1.1, 0, 1.1]);
           const str = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 1.1, 4), R.mat(0x3a2a1a)); str.position.set(o.x, cy - 0.55, z); g.add(str);

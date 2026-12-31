@@ -28,11 +28,11 @@
   // ---------- Speichern / Laden ----------
   Show.save = () => { const S = Show.S; if (!S || S.over) return; try { UL.store.set('save', S.snap || S); } catch (e) { } };
   Show.snapshot = () => { const S = Show.S; S.snap = null; S.snap = JSON.parse(JSON.stringify(S)); Show.save(); };
-  Show.peek = () => { const s = UL.store.get('save'); return s && s.v === VER && !s.over ? { day: s.day, days: s.days, theme: s.theme, name: s.campers.find(c => c.id === 'me').name } : null; };
+  Show.peek = () => { const s = UL.store.get('save'); return s && s.v === VER && !s.over ? { day: s.day, days: s.days, theme: s.theme, ort: s.ort, name: s.campers.find(c => c.id === 'me').name } : null; };
   Show.continue = () => { const s = UL.store.get('save'); if (!s || s.v !== VER) return UL.Menus.title(); Show.S = s; Show.abort = false; s.campers.forEach(c => { const d = D.CAST.find(x => x.id === c.id); if (d && c.look && c.look.rb === undefined) c.look.rb = d.look.rb; }); Show.day(); };
 
   // ---------- Neue Staffel ----------
-  Show.newSeason = ({ theme, len, diff, me: m }) => {
+  Show.newSeason = ({ theme, ort = 'regenwald', len, diff, me: m }) => {
     const L = D.LENGTHS[len] || D.LENGTHS.normal;
     const npcs = UL.rng.shuffle(D.CAST).slice(0, L.campers - 1);
     const mk = (c, isMe) => ({
@@ -42,7 +42,7 @@
     });
     const meC = mk({ name: m.name || 'Du', job: m.job, form: m.form, look: m.look }, true);
     Show.S = {
-      v: VER, theme, len, diff, days: L.days, day: 1, campers: [meC, ...npcs.map(c => mk(c))], log: [], used: {}, lastPick: '', pickedMe: 0, food: -1,
+      v: VER, theme, ort, len, diff, days: L.days, day: 1, campers: [meC, ...npcs.map(c => mk(c))], log: [], used: {}, lastPick: '', pickedMe: 0, food: -1,
       lux: [], over: false, seed: Date.now() & 0xffff
     };
     // Geschichte der Staffel: ein Rivale (viel Drama) und ein Kumpel (sehr nett)
@@ -58,7 +58,7 @@
 
   // ---------- Ein Tag ----------
   Show.day = async () => {
-    const S = Show.S; Show.abort = false;
+    const S = Show.S; Show.abort = false; UL.ortJetzt = null;
     if (UL.A.rbAll) await UL.A.rbAll;   // echte Figuren fertig laden
     if (UL.Weather) UL.Weather.roll(S);   // Wetter des Tages
     S.snap = null; Show.snapshot();
