@@ -41,13 +41,13 @@ export function createVFig({ T, G, TOUCH }) {
 
   /** P: Quaternius-Figur aus kaykit.char; name: Modell; o.h Höhe, o.deco(wear, V) hängt Zubehör an (wear(knochen, objekt, [x,y,z]) im Figurenraum) */
   function dress(P, name, o = {}) {
-    let V = null, busy = false; P.vfName = name;
+    let V = null, busy = false, fadeT = 2, vm = null, vs = null; P.vfName = name; P.vfWait = true;   /* vfWait: Figur ist noch nicht fertig (unsichtbar, Gegner greifen nicht an und sind nicht treffbar) */
     P.vf = dt => {
-      if (V) return step(P, V, dt);
+      if (V) { if (fadeT < 1 && vm) { fadeT = Math.min(1, fadeT + dt * 3); const e = fadeT * fadeT * (3 - 2 * fadeT); vm.scale.copy(vs).multiplyScalar(.55 + .45 * e); } return step(P, V, dt); }
       if (busy || !P.ready || !P.mixer) return; busy = true;
-      /* Gerüstfigur beim Laden kurz verbergen, damit keine fremde Gestalt aufblitzt; lädt das Modell länger, steht sie als Ersatz da */
-      const src = P.root.children.find(c => { let k = false; c.traverse(m => { k = k || !!m.isSkinnedMesh; }); return k; }), auf = () => { if (src) src.visible = true; }, uhr = setTimeout(auf, 2500); if (src) src.visible = false;
-      load(name).then(g => { V = init(P, g, o); }).catch(e => { console.warn('[Zotik] Gefährte', name, e && e.message); P.vf = null; }).finally(() => { clearTimeout(uhr); auf(); });
+      /* Gerüstfigur beim Laden verbergen, damit keine fremde Gestalt aufblitzt; lädt das Modell länger als 6 s, steht sie als Ersatz da (nichts darf hängen bleiben) */
+      const src = P.root.children.find(c => { let k = false; c.traverse(m => { k = k || !!m.isSkinnedMesh; }); return k; }), auf = () => { if (src) src.visible = true; P.vfWait = false; }, uhr = setTimeout(auf, 6000); if (src) src.visible = false;
+      load(name).then(g => { V = init(P, g, o); vm = P.root.getObjectByName('vfig'); if (vm) { vs = vm.scale.clone(); vm.scale.multiplyScalar(.55); fadeT = 0; } }).catch(e => { console.warn('[Zotik] Gefährte', name, e && e.message); P.vf = null; }).finally(() => { clearTimeout(uhr); auf(); });
     };
     return P;
   }
