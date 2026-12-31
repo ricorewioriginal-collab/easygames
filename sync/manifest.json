@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "c487246e71b6",
- "generated": "2026-12-31T14:14:42+00:00",
- "commit": "f91f4570016354d9cd21149e3480f68bf9cd7634",
+ "version": "1b693bb25d82",
+ "generated": "2026-12-31T14:41:35Z",
+ "commit": "99c3974789ad561d45d27a5d735d73622d1b80fa",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -17119,8 +17119,8 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 127327,
-   "h": "594be270488440c6b23c16df853bf7ce3b51c34210d63da7bb37ed4760166432"
+   "s": 127391,
+   "h": "9a87277fced4b0dab0bfa422cad522c448a402788b0308afd15fe0c6ef06ee5f"
   },
   {
    "p": "bunte-insel/js/accessoires.js",
@@ -17174,8 +17174,8 @@
   },
   {
    "p": "bunte-insel/js/bauland.js",
-   "s": 9864,
-   "h": "a9b1b20b6d4ed0b88891a0e9bdba4d21cdb1d7e2bdc3e7f56e33e5395fc19379"
+   "s": 9856,
+   "h": "1b5afd9b58f25c2f585fd1100c1d35ae97672aff8d87670731d7b8c26ad79168"
   },
   {
    "p": "bunte-insel/js/beauty.js",
@@ -17183,14 +17183,19 @@
    "h": "8528c3fbc21eaf4ddf138d14d954a2ec8c0f2356ebee9c26cde686092d7795d2"
   },
   {
+   "p": "bunte-insel/js/bewuchs.js",
+   "s": 13638,
+   "h": "28544d18b3370e7f72c1bc54baa056aea2a2e290b58f7f7e38569e5815c31f7c"
+  },
+  {
    "p": "bunte-insel/js/buch-data.js",
-   "s": 35818,
-   "h": "d5c28462fcb576900df989155af6dac363c755917dd7578bdb0d551572b0d6c4"
+   "s": 37106,
+   "h": "667632cf77b6162cfac0ce66565038e843584f79613edea48b320e8339cc393d"
   },
   {
    "p": "bunte-insel/js/buch.js",
-   "s": 11155,
-   "h": "0176bf17ccd104a7f2792b66c076f4cf54316d42ffe5825292e66fea82a56e58"
+   "s": 12027,
+   "h": "e1e4c1b9dd6d21e8131d16cd0e2672c740d596a807fe79399fdab3ac565f076f"
   },
   {
    "p": "bunte-insel/js/bugreport.js",
@@ -17204,8 +17209,8 @@
   },
   {
    "p": "bunte-insel/js/bunte-insel.min.js",
-   "s": 2257873,
-   "h": "2d1d38588e360a6920a32f818464512dd03c3b43a9d5b9cb9c7343b97cc18e57"
+   "s": 2352861,
+   "h": "5a8d8cfb838a5a9ca85578ff312cb74cfd4da02faeed0c42045d4cc24f5e8b21"
   },
   {
    "p": "bunte-insel/js/camp.js",
@@ -17309,8 +17314,8 @@
   },
   {
    "p": "bunte-insel/js/fussball.js",
-   "s": 27136,
-   "h": "0a436b53d6e8ac56214d30a0d3c35d8cbe10035c0f8cdb783ab51fda830111ac"
+   "s": 27130,
+   "h": "5ea3dd1dc4bfde8bd6b7bad6db2a375136a68bd57d4d7452fe5cad1cafaa0c29"
   },
   {
    "p": "bunte-insel/js/gadgets.js",
@@ -17333,6 +17338,16 @@
    "h": "8b4aefb7171309b0517c59f0eb9f47a5cd22f971d808d51a8c870124c9e5b128"
   },
   {
+   "p": "bunte-insel/js/gebiete-bau.js",
+   "s": 61906,
+   "h": "261e47ee777a48c13a4239f6e308b876193d4fa6b1c9c61142c40e2d8ffe35ec"
+  },
+  {
+   "p": "bunte-insel/js/gebiete.js",
+   "s": 49990,
+   "h": "d827457dbdcb8a85b6ec18284885622ca597dcff13b38b1e91971cc98df6cf1e"
+  },
+  {
    "p": "bunte-insel/js/gemuetlich.js",
    "s": 21960,
    "h": "fc02dcbb33a4200f189685d9c5e046343e5557733ffcab4997829b904429e2f2"
@@ -17349,13 +17364,13 @@
   },
   {
    "p": "bunte-insel/js/i18n-en.js",
-   "s": 296250,
-   "h": "54552f985fec11d799194d7db7bd9b3b89e6e4d5f7bfa986a710543c4750177c"
+   "s": 316864,
+   "h": "511dcab0ee66259466877617b0fc39ea0f2473d44ac0e090fc089866f6289e6c"
   },
   {
    "p": "bunte-insel/js/i18n.js",
-   "s": 158109,
-   "h": "b2473048fe7f01e89d1f2c1df1d15fec063265ac0a186691b1546de8e6a1f9b0"
+   "s": 158107,
+   "h": "72053b3bd93ced506317c8bfe5de11fbd8f3fbab421a268fd514b404ac1019df"
   },
   {
    "p": "bunte-insel/js/icons.js",
@@ -17384,8 +17399,8 @@
   },
   {
    "p": "bunte-insel/js/kids.js",
-   "s": 30764,
-   "h": "4044f2d3db5eeddea33951e5164291cc79b43f87b22da442351c94debe4f9ef4"
+   "s": 31233,
+   "h": "fc9feae3ffc23249f769ed6df0cfca51ad8250cc8a64c622db473f702fae9d42"
   },
   {
    "p": "bunte-insel/js/kitchen.js",
@@ -17414,8 +17429,8 @@
   },
   {
    "p": "bunte-insel/js/main.js",
-   "s": 343692,
-   "h": "a6f94949ce204c9774e7428fa777bb4ae791aed6b11cbb2c371d5188b3ac02c7"
+   "s": 344710,
+   "h": "d66398d6a54623e2f07d63e4c9942539c14503be2f99efb97c1bf0215e35daf8"
   },
   {
    "p": "bunte-insel/js/meta.js",
@@ -17564,8 +17579,8 @@
   },
   {
    "p": "bunte-insel/js/schwamm.js",
-   "s": 40626,
-   "h": "5799ebe0631610527a84c1bf1cb6e6794fff1f8e53600a78a86fff6a25009ad2"
+   "s": 40627,
+   "h": "9208ad471fbf8d9d318852e3cfa864eaffcae339b2c0410af9ce17c026c931fc"
   },
   {
    "p": "bunte-insel/js/story.js",
@@ -17574,8 +17589,8 @@
   },
   {
    "p": "bunte-insel/js/storymode.js",
-   "s": 11850,
-   "h": "d971be9c84843173cc0ec715b7c92dd4675f753ee06e58ae0269f1424ea5ca7c"
+   "s": 12110,
+   "h": "b21ad527c2391684e2adf8f983e9e7cbda5605353c993349acebe174ca014803"
   },
   {
    "p": "bunte-insel/js/stuben.js",
@@ -17634,13 +17649,13 @@
   },
   {
    "p": "bunte-insel/js/tycoon.js",
-   "s": 51667,
-   "h": "86c01787566472e4c1596be05f27421b841b319f12b69c3fbfba17f40f0759be"
+   "s": 51678,
+   "h": "7bb266904ba926320aa4721fe99ad5b7513bed872bf2869cc40b296bdd4337fb"
   },
   {
    "p": "bunte-insel/js/util.js",
-   "s": 94610,
-   "h": "0e8053c27bb39bff4af19dc36606b83d71fce9167fc972601d6b6dc8b6e17b3d"
+   "s": 95304,
+   "h": "3c1396629d8cc307bf0d65dac689c003cf677cda2bb566840bff69243c79ca1e"
   },
   {
    "p": "bunte-insel/js/vehicles.js",
@@ -17669,8 +17684,8 @@
   },
   {
    "p": "bunte-insel/js/world.js",
-   "s": 92983,
-   "h": "928d9996fa052e37d20708039c0f7d400283db087a76840f04690baf9aedd191"
+   "s": 93977,
+   "h": "b816822e3b1976df87fa29d2f9f799d9125ee5ff502e72321a7657ae932a3d6e"
   },
   {
    "p": "bunte-insel/js/wuensche.js",
@@ -24834,13 +24849,13 @@
   },
   {
    "p": "groove-arena/index.html",
-   "s": 26556,
-   "h": "372d3cd0b51239873d10b8edf8f61f2b304dc43ce281d41d824af62cc6b066b2"
+   "s": 26851,
+   "h": "0ce0915071c4297328f9c60c7a830b0e7406505ad35831a837e14915ffc84f64"
   },
   {
    "p": "groove-arena/js/app.js",
-   "s": 106127,
-   "h": "d6543ec640054e5af8e0454a16a48b078c61b2f7839575d64b68626ed7f7ff02"
+   "s": 110545,
+   "h": "5c31fe80bb49c0ed5a93b06fce052fa588e8147f0312de250dd002f142db948e"
   },
   {
    "p": "groove-arena/js/arena3d.js",
@@ -24869,18 +24884,23 @@
   },
   {
    "p": "groove-arena/js/dances.js",
-   "s": 36947,
-   "h": "d0148803509ac9040f80062f69a8b22904c0de4bf42eb53404145c9e1a919254"
+   "s": 41256,
+   "h": "4792ecc2c0046479868350efcaa02e9dba9cd10251271868c8b6d055d2de22db"
   },
   {
    "p": "groove-arena/js/media.js",
-   "s": 15312,
-   "h": "b677f0928c6eadcdeb4359357b691340cb9703e59dd3834a5f3d8b96659d8a08"
+   "s": 15717,
+   "h": "fb31eecd9577ed85952d81a7e79c10db00667f06e4346e2f9dd33b36b247e8b1"
   },
   {
    "p": "groove-arena/js/modes.js",
    "s": 6378,
    "h": "79da6ad3d849f64931f34a15d38118a1dd3376817ddf2cefd43538a8dde80d37"
+  },
+  {
+   "p": "groove-arena/js/preview.js",
+   "s": 4447,
+   "h": "3e8d0a221d32cf69796f702b284174a73585a3ff95d60428f1f71bb5cb9162b5"
   },
   {
    "p": "groove-arena/js/remote.js",
@@ -24984,8 +25004,8 @@
   },
   {
    "p": "groove-arena/style.css",
-   "s": 39259,
-   "h": "ed3ae8abe0e18c8ce4a7f36230384bb760dcd533f45850f89c8342cd6a7bd797"
+   "s": 40102,
+   "h": "ceddb5e3ff4e6f53d265fc6668ed0f0d1adf4b751d6f0f795859d512f8c3cba0"
   },
   {
    "p": "groove-arena/sw.js",
@@ -25224,8 +25244,8 @@
   },
   {
    "p": "guides/bunte-insel.json",
-   "s": 52784,
-   "h": "98c87375893b94b657180d59398ab0501a486a61f9907a4acb889abb13b7f004"
+   "s": 53596,
+   "h": "4c8b491671db9fdc29867097d046f2edf4dd14a437679045ce927ccf8d55829d"
   },
   {
    "p": "guides/challenge-show.json",
@@ -25309,8 +25329,8 @@
   },
   {
    "p": "guides/groove-arena.json",
-   "s": 20366,
-   "h": "a43dbccb043184b58292ca34e69988d863293b1a97f0fe8406be209b64fb2eca"
+   "s": 20673,
+   "h": "0d53e9b2035a4b9baa235d4ba758b8d7a8b61e022b3ae522d12d3f783fb4b3c0"
   },
   {
    "p": "guides/huepfstrasse.json",
@@ -44285,7 +44305,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244749,
-   "h": "a215a3232e8d806f57af24cbc317969c691226365f1953afd074b829da96d9e8"
+   "h": "e971544770991fa62a1edaa7a38158001236a3283ee9099e0885a9cc65511646"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
