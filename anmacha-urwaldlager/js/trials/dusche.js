@@ -18,8 +18,8 @@
       ctx.pipes = [];
       for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
         const x = -half + i * SP, z = -half + j * SP;
-        const pipe = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.5, 10), R.mat(studio ? 0xc0c8d0 : 0x6b8a5a)); pipe.position.set(x, 4.25, z); sc.add(pipe);
-        const mouth = new T.Mesh(new T.CylinderGeometry(0.2, 0.17, 0.1, 10), new T.MeshLambertMaterial({ color: R.lin(0x444444), emissive: 0x000000 })); mouth.position.set(x, 3.97, z); sc.add(mouth);
+        const pipe = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.5, 20), R.mat(studio ? 0xc0c8d0 : 0x6b8a5a)); pipe.position.set(x, 4.25, z); sc.add(pipe);
+        const mouth = new T.Mesh(new T.CylinderGeometry(0.2, 0.17, 0.1, 20), new T.MeshLambertMaterial({ color: R.lin(0x444444), emissive: 0x000000 })); mouth.position.set(x, 3.97, z); sc.add(mouth);
         ctx.pipes.push({ x, z, pipe, mouth, warn: 0, item: null });
       }
       for (let j = 0; j < N; j++) { const beam = new T.Mesh(new T.BoxGeometry(N * SP + 1.6, 0.14, 0.14), frame); beam.position.set(0, 4.55, -half + j * SP); sc.add(beam); }
@@ -48,9 +48,9 @@
     drop(ctx, p) {
       let o;
       if (p.kind === 'star') { o = R.star(0.42); }
-      else if (p.kind === 'slime') { o = new T.Mesh(new T.SphereGeometry(0.3, 10, 8), new T.MeshLambertMaterial({ color: R.lin(0x6fdc3a), transparent: true, opacity: 0.85 })); }
+      else if (p.kind === 'slime') { o = new T.Mesh(new T.SphereGeometry(0.3, 32, 22), new T.MeshLambertMaterial({ color: R.lin(0x6fdc3a), transparent: true, opacity: 0.85 })); }
       else if (p.kind === 'fish') { o = A.sized('fish', 0.5, 'xz'); }
-      else { o = new T.Group(); for (let i = 0; i < 6; i++) { const b = new T.Mesh(new T.SphereGeometry(0.06, 6, 4), R.mat(0x2a1a0a)); b.scale.set(1, 0.5, 1.6); b.position.set((Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.4); o.add(b); } }
+      else { o = new T.Group(); for (let i = 0; i < 6; i++) { const b = new T.Mesh(UL.Tiere.kakerlake(), UL.Tiere.mat({ rau: 0.26, lack: 1 })); b.scale.setScalar(0.16); b.rotation.set(Math.random() * 6, Math.random() * 6, 0); b.position.set((Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.4); o.add(b); } }
       o.position.set(p.x, 3.9, p.z); ctx.scene.add(o);
       ctx.items.push({ o, kind: p.kind, vy: 0, x: p.x, z: p.z });
       p.mouth.material.emissive = R.lin(0x000000);

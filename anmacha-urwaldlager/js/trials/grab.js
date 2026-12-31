@@ -9,15 +9,15 @@
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       // Grube mit Holzkiste, Plexiglas-Deckel, Erdhaufen
-      const dirt = R.mat(studio ? 0x2a2833 : 0x3d3224), wood = R.mat(studio ? 0x8a8f99 : 0x6a4626);
-      const pit = new T.Mesh(new T.BoxGeometry(LW * 2 + 0.4, 0.05, LL * 2 + 0.4), R.mat(0x1a120a)); pit.position.y = DY - 1.0; sc.add(pit);
+      const dirt = R.mat(studio ? 0x2a2833 : 0x6a5236, { art: 'erde' }), wood = R.mat(studio ? 0x8a8f99 : 0x6a4626);
+      const pit = new T.Mesh(new T.BoxGeometry(LW * 2 + 0.4, 0.05, LL * 2 + 0.4), R.mat(0x3a2a1a, { art: 'erde' })); pit.position.y = DY - 1.0; sc.add(pit);
       for (const [x, z, w, d] of [[0, -LL - 0.1, LW * 2 + 0.4, 0.2], [0, LL + 0.1, LW * 2 + 0.4, 0.2], [-LW - 0.1, 0, 0.2, LL * 2 + 0.4], [LW + 0.1, 0, 0.2, LL * 2 + 0.4]]) { const s = new T.Mesh(new T.BoxGeometry(w, 1.0, d), wood); s.position.set(x, DY - 0.5, z); sc.add(s); }
       const lid = new T.Mesh(new T.PlaneGeometry(LW * 2, LL * 2), new T.MeshLambertMaterial({ color: 0xcfefff, transparent: true, opacity: 0.1, depthWrite: false })); lid.rotation.x = -Math.PI / 2; lid.position.y = DY + 0.01; sc.add(lid);
-      for (let i = 0; i < 10; i++) { const m = new T.Mesh(new T.SphereGeometry(UL.rand(0.5, 1.1), 18, 10), dirt); m.scale.y = 0.4; const a = i / 10 * Math.PI * 2; m.position.set(Math.cos(a) * 2.4 * (1 + (i % 2) * 0.3), DY, Math.sin(a) * 3.2); sc.add(m); }
+      for (let i = 0; i < 10; i++) { const m = new T.Mesh(new T.SphereGeometry(UL.rand(0.5, 1.1), 36, 20), dirt); { const p = m.geometry.attributes.position; for (let k = 0; k < p.count; k++) { const q = 1 + 0.1 * Math.sin(p.getX(k) * 7 + i) * Math.cos(p.getZ(k) * 6 + i * 2) + 0.04 * Math.sin(p.getX(k) * 19 + p.getZ(k) * 17); p.setXYZ(k, p.getX(k) * q, p.getY(k) * q, p.getZ(k) * q); } m.geometry.computeVertexNormals(); } m.scale.y = 0.4; const a = i / 10 * Math.PI * 2; m.position.set(Math.cos(a) * 2.4 * (1 + (i % 2) * 0.3), DY, Math.sin(a) * 3.2); sc.add(m); }
       // Erdwall rundherum: die Kiste wirkt eingegraben
       for (const [x, z, w, d] of [[0, -LL - 1.0, LW * 2 + 3.6, 1.6], [0, LL + 1.0, LW * 2 + 3.6, 1.6], [-LW - 1.0, 0, 1.6, LL * 2 + 0.4], [LW + 1.0, 0, 1.6, LL * 2 + 0.4]]) { const e = new T.Mesh(new T.BoxGeometry(w, DY + 0.05, d), dirt); e.position.set(x, (DY + 0.05) / 2, z); e.receiveShadow = true; sc.add(e); }
       // Trichter/Rohre, aus denen Tiere kommen
-      ctx.chutes = [[-1, -1.3], [1, 0.1], [-1, 1.4]].map(([sd, z]) => { const c = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.9, 8), R.mat(0x3a7a3a)); c.position.set(sd * (LW + 0.35), DY + 0.3, z); c.rotation.z = sd * 0.7; sc.add(c); return { x: sd * (LW - 0.12), z }; });
+      ctx.chutes = [[-1, -1.3], [1, 0.1], [-1, 1.4]].map(([sd, z]) => { const c = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 0.9, 32, 1, true), Object.assign(R.mat(0x9aa0a6, { art: 'metall', roughness: 0.4 }), { side: T.DoubleSide })); c.position.set(sd * (LW + 0.35), DY + 0.3, z); c.rotation.z = sd * 0.7; { const k = new T.Mesh(new T.TorusGeometry(0.115, 0.018, 10, 32), R.mat(0x6a7076, { art: 'metall' })); k.rotation.x = Math.PI / 2; for (const y of [-0.44, 0.44]) { const q = k.clone(); q.position.y = y; c.add(q); } } sc.add(c); return { x: sd * (LW - 0.12), z }; });
       const inner = new T.PointLight(R.lin(0xffe6b0), 0.9, 4); inner.position.set(0, DY - 0.3, 0.3); sc.add(inner);
       // Promi liegt in der Kiste
       const fig = ctx.player; fig.root.position.set(0, DY - 0.92, 0.25); fig.root.rotation.set(-Math.PI / 2, 0, 0);
@@ -25,10 +25,10 @@
       ctx.bolts = [];
       const nb = ctx.max;
       for (let i = 0; i < nb; i++) {
-        const side = i % 2 ? 1 : -1, z = -LL + 0.45 + Math.floor(i / 2) * ((LL * 2 - 0.9) / Math.max(1, Math.ceil(nb / 2) - 1));
+        const side = i % 2 ? 1 : -1, z = -LL + 0.45 + Math.floor(i / 2) * ((LL * 2 - 1.5) / Math.max(1, Math.ceil(nb / 2) - 1));
         const g = new T.Group(); g.position.set(side * (LW - 0.16), DY - 0.06, z); sc.add(g);
-        const plate = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 0.02, 12), R.mat(0x9a9aa0)); g.add(plate);
-        const head = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.08, 6), R.mat(0xc0c0c8)); head.position.y = -0.05; g.add(head);
+        const plate = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 0.02, 20), R.mat(0x9a9aa0)); g.add(plate);
+        const head = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.08, 20), R.mat(0xc0c0c8)); head.position.y = -0.05; g.add(head);
         const slot = new T.Mesh(new T.BoxGeometry(0.1, 0.015, 0.02), R.mat(0x222222)); slot.position.y = -0.095; head.add(slot);
         const star = R.star(0.12); star.position.set(-side * 0.18, -0.06, 0); star.rotation.x = Math.PI / 2; g.add(star);
         const num = R.sign([String(i + 1)], 0.16, 0.16, { bg: '#ffd23a', fg: '#1a1a1a', w: 64, h: 64, font: '900 44px system-ui' }); num.rotation.x = -Math.PI / 2; num.position.set(side * 0.2, 0.02, 0); g.add(num);
@@ -37,11 +37,11 @@
       // Gekrabbel
       ctx.bugs = UL.Trials.bugs(sc, 70, 0x24120a);
       ctx.bugs.list.forEach(b => { b.on = false; b.s = 0.0001; b.y = -9; });
-      const wg = new T.SphereGeometry(0.5, 6, 4); wg.scale(0.3, 0.3, 1.7);
+      const wg = new T.SphereGeometry(0.5, 32, 22); wg.scale(0.3, 0.3, 1.7);
       ctx.wm = new T.InstancedMesh(wg, new T.MeshLambertMaterial({ color: R.lin(0xe0c080) }), 260); sc.add(ctx.wm);
       ctx.wl = []; for (let i = 0; i < 260; i++) ctx.wl.push({ on: false, x: 0, y: -9, z: 0, r: 0, ph: Math.random() * 6 });
       // eigene Hand unter dem Deckel (wie bei den fiesen Kisten)
-      const hand = ctx.hand = UL.Trials.hand(ctx.look.shirt || 0xc8372d); hand.scale.setScalar(1.7); sc.add(hand); ctx.hp = new T.Vector2(0, 0.6);
+      const hand = ctx.hand = UL.Trials.hand(ctx.look); hand.visible = false; ctx.hp = new T.Vector2(0, 0.6);
       ctx.tint = document.createElement('div'); ctx.tint.className = 'tint'; document.getElementById('ui').prepend(ctx.tint);
       ctx.cur = 0; ctx.panic = 0.1; ctx.prevA = null; ctx.stun = 0; ctx.loadT = 2.5; ctx.fill = 0;
       ctx.hostPos.set(-3.8, 0, -3.6); ctx.hostRy = 0.8;
@@ -94,6 +94,8 @@
       if (ctx.panic >= 1 && ctx.stun <= 0) { ctx.stun = 2; ctx.panic = 0.5; R.shake = 1; ctx.bad('PANIK im Grab!', 'scream'); ctx.bolts.forEach(x => { if (!x.done) x.turn = Math.max(0, x.turn - 0.3); }); }
       if (ctx.stun > 0) ctx.stun -= dt;
       ctx.player.root.rotation.z = ctx.stun > 0 ? Math.sin(t * 25) * 0.08 : 0;
+      // Der Promi rutscht in der Kiste mit und greift mit dem eigenen Arm nach oben zum Deckel
+      { const p = ctx.player.root.position, li = ctx.hp.x > 0 ? 'l' : 'r'; p.x = UL.damp(p.x, UL.clamp(ctx.hp.x * 0.55, -0.34, 0.34), 4, dt); p.z = UL.damp(p.z, UL.clamp(ctx.hp.y + 1.4, -0.42, 2.1), 4, dt); p.y = UL.damp(p.y, DY - 0.72, 3, dt); const f = ctx.player; f.reach(li, v => v.copy(ctx.hand.position).setY(ctx.hand.position.y - 0.05)); f.reach(li === 'l' ? 'r' : 'l', null); f.lookAt(v => v.copy(ctx.hand.position)); }
       // Hand selbst zur Schraube führen, Aktion halten = zupacken, dann Stick im Kreis drehen (oder Aktion tippen)
       const H = ctx.hand;
       let b = null, bd = 0.2;
@@ -106,7 +108,7 @@
         if (m > 0.55) { const a = Math.atan2(I.my, I.mx); if (ctx.prevA !== null) { let d = a - ctx.prevA; d = Math.atan2(Math.sin(d), Math.cos(d)); b.turn += Math.abs(d) / (Math.PI * 2) * (ctx.fill > 0.3 ? 0.8 : 1); } ctx.prevA = a; } else ctx.prevA = null;
         if (I.ok) b.turn += 0.17;
         if (Math.random() < dt * 4 && m > 0.55) UL.Audio.sfx('tick');
-        if (b.turn >= TURNS) { b.done = true; b.head.visible = false; b.star.visible = false; b.num.visible = false; ctx.addStar(b.g.position.clone()); ctx.player.play('cheer', { speed: 1.4 }); ctx.prevA = null; ctx.cur++; }
+        if (b.turn >= TURNS) { b.done = true; b.head.visible = false; b.star.visible = false; b.num.visible = false; ctx.addStar(b.g.position.clone()); ctx.player.stimmung(1); ctx.prevA = null; ctx.cur++; }
       } else ctx.prevA = null;
       // Schrauben zeigen den Fortschritt selbst: drehen sich heraus und wackeln kurz vor dem Ende
       ctx.bolts.forEach(x => { if (x.done) return; const k = x.turn / TURNS; x.head.rotation.y = x.turn * Math.PI * 2; x.head.position.set(k > 0.75 ? Math.sin(t * 40) * 0.006 : 0, -0.05 - k * 0.14, 0); x.num.scale.setScalar(x === b ? 1.25 + Math.sin(t * 8) * 0.12 : 0.8); });
@@ -122,7 +124,7 @@
       const port = UL.portrait();
       ctx.cam.position.set(Math.sin(t * 0.3) * 0.15, port ? 4.6 : 3.3, (port ? 1.2 : 1.6) + ctx.hp.y * 0.3); ctx.cam.lookAt(0, DY - 0.8, ctx.hp.y * 0.35);
     },
-    finish(ctx) { if (ctx.tint) ctx.tint.remove(); ctx.player.root.rotation.set(0, 0, 0); ctx.player.root.position.set(0.9, 0, 1.4); },
+    finish(ctx) { if (ctx.tint) ctx.tint.remove(); ctx.player.root.rotation.set(0, 0, 0); ctx.player.root.position.set(0.9, 0, 1.4); ctx.player.reach('r', null).reach('l', null); ctx.player.lookAt(null); },
     bot(dt, ctx, I) {
       if (ctx.panic > 0.8) { I.altD = true; return; }
       const b = ctx.bolts.find(x => !x.done); if (!b) return;

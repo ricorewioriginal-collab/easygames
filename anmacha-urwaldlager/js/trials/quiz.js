@@ -19,7 +19,7 @@
       ctx.slime = new T.Mesh(new T.BoxGeometry(2.24, 1, 0.94), new T.MeshLambertMaterial({ color: R.lin(0x6fdc3a), transparent: true, opacity: 0.7, depthWrite: false }));
       ctx.slime.position.y = 0.05; ctx.slime.scale.y = 0.001; tank.add(ctx.slime);
       // Rohre über dem Tank
-      for (const x of [-0.7, 0, 0.7]) { const pp = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 1.4, 8), R.mat(0x8a8f99)); pp.position.set(x, 1.9, 0); sc.add(pp); }
+      for (const x of [-0.7, 0, 0.7]) { const pp = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 1.4, 24), R.mat(0xa8adb6, { art: 'metall' })); pp.position.set(x, 1.9, 0); sc.add(pp); }
       const bar = new T.Mesh(new T.BoxGeometry(2.0, 0.1, 0.1), R.mat(0x8a8f99)); bar.position.set(0, 2.6, 0); sc.add(bar);
       // Spieler liegt im Tank
       ctx.player.root.position.set(-0.85, 0.92, 0); ctx.player.root.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); ctx.player.root.scale.setScalar(0.92);

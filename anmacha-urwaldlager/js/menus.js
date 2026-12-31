@@ -12,7 +12,6 @@
       const sc = this.scene;
       if (theme === 'studio') { this.env = UL.Env.studio(sc, { radius: 12, screenText: ['URWALDLAGER', 'DIE PROMI-SHOW'] }); this.updaters.push(dt => this.env.update(dt)); }
       else this.env = UL.Env.jungle(sc, { tod: 'evening', radius: 12, clear: [{ x: 0, z: 0, r: 5 }], seed: 5 });
-      const stones = A.sized('campfire', 0.35, 'xz'); stones.scale.multiplyScalar(4.2); sc.add(stones);
       sc.add(R.logs(6, 0.5)); this.add(R.fire(0.8));
       const cast = UL.rng.shuffle(UL.D.CAST).slice(0, 5);
       cast.forEach((c, i) => {
@@ -40,16 +39,14 @@
     UI.fade(false, 0.5);
     UL.Audio.music('camp'); UL.Audio.atmo('jungle');
     const save = UL.Show.peek();
-    const p = UI.open(`<img class="logo" src="logo.svg" alt="Urwaldlager – Die Promi-Show im Dschungel">
+    const p = UI.open(`<img class="logo" src="logo.webp" alt="Urwaldlager – Die Promi-Show im Dschungel">
       <div class="menu">
-        ${save ? `<button class="btn" data-a="cont"><b>▶ Weiterspielen</b><small>Tag ${save.day} von ${save.days} · ${save.theme === 'studio' ? 'TV-Studio' : 'Dschungel'} · ${esc(save.name)}</small></button>` : ''}
-        <button class="btn" data-a="new"><b>🌴 Neue Staffel</b><small>Ab ins Camp – die Zuschauer entscheiden</small></button>
-        <button class="btn" data-a="practice"><b>⭐ Prüfungen spielen</b><small>Alle Urwaldprüfungen, Fan-Quiz und Gruppenmarsch einzeln</small></button>
+        ${save ? `<button class="btn haupt" data-a="cont"><b>▶ Weiterspielen</b><small>Tag ${save.day} von ${save.days} · ${UL.Orte.name(save.theme, save.ort)} · ${esc(save.name)}</small></button>` : ''}
+        <button class="btn ${save ? '' : 'haupt'}" data-a="new"><b>🌴 Neue Staffel</b><small>Fünf Ausgaben rund um die Welt, du ziehst ein</small></button>
+        <button class="btn" data-a="practice"><b>⭐ Prüfungen spielen</b><small>Alle ${UL.D.TRIALS.length + 2} Prüfungen einzeln, an jedem Schauplatz</small></button>
         <button class="btn" data-a="progress"><b>🏆 Erfolge & Bestwerte</b><small>${UL.Prog.count()} von ${UL.Prog.ACH.length} Erfolgen · Outfits freischalten</small></button>
-        <button class="btn" data-a="settings"><b>⚙️ Einstellungen</b></button>
-        <button class="btn" data-a="controls"><b>🎮 Steuerung</b><small>Handy · Tastatur · PlayStation · Switch</small></button>
-        <button class="btn" data-a="cloud"><b>☁️ Speichern mit Google</b></button>
-        <button class="btn" data-a="credits"><b>ℹ️ Mitwirkende & Lizenzen</b></button>
+        <div class="klein"><button class="btn" data-a="settings"><b>⚙️ Einstellungen</b></button><button class="btn" data-a="controls"><b>🎮 Steuerung</b></button>
+        <button class="btn" data-a="cloud"><b>☁️ Sichern</b></button><button class="btn" data-a="credits"><b>ℹ️ Mitwirkende</b></button></div>
       </div><div class="ver">Urwaldlager ${UL.VERSION} · alles frei erfunden</div>`, { cls: 'title' });
     p.el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a;
@@ -66,10 +63,8 @@
 
   // ---------- Neue Staffel ----------
   M.newSeason = async () => {
-    const theme = await UI.choose('Neue Staffel', 'Wo soll die Show stattfinden?', [
-      { label: 'Dschungel', icon: '🌴', sub: 'Das Original-Gefühl: Camp unter Palmen, Hängebrücke, Lagune und Moderationsposten am Waldrand.', value: 'dschungel' },
-      { label: 'TV-Studio', icon: '🎬', sub: 'Die Studio-Ausgabe: Camp auf der Bühne, LED-Wand, Publikum, Scheinwerfer – gleiche Prüfungen.', value: 'studio' }], { cancel: 'Zurück' });
-    if (!theme) return;
+    const wahl = await M.ortWahl('Neue Staffel', 'Wohin geht die Reise? Jede Ausgabe hat eigene Landschaft, eigenes Licht und eigene Tierwelt.');
+    if (!wahl) return; const theme = wahl === 'studio' ? 'studio' : 'dschungel', ort = wahl === 'studio' ? 'regenwald' : wahl;
     const len = await UI.choose('Länge der Staffel', null, Object.entries(UL.D.LENGTHS).map(([k, v]) => ({ label: v.label, value: k, icon: k === 'kurz' ? '⏱️' : k === 'normal' ? '📺' : '🏆' })), { cancel: 'Zurück' });
     if (!len) return;
     const diff = await UI.choose('Schwierigkeit der Prüfungen', null, Object.entries(UL.D.DIFF).map(([k, v]) => ({ label: v.label, value: k, sub: k === 'leicht' ? 'Mehr Zeit, weniger Gemeinheiten' : k === 'schwer' ? 'Für Dschungel-Profis' : 'Wie im Fernsehen' })), { cancel: 'Zurück' });
@@ -77,10 +72,15 @@
     const me = await M.creator(theme);
     if (!me) return;
     UI.closeAll();
-    UL.Show.newSeason({ theme, len, diff, me });
+    UL.Show.newSeason({ theme, ort, len, diff, me });
   };
+  // Ausgabe wählen: Bildkarten der vier Schauplätze und des Studios
+  M.ortWahl = (titel, text) => new Promise(res => {
+    const p = UI.open(`<div class="box breit"><h2>${titel}</h2><p class="txt">${text}</p><div class="orte">${UL.Orte.ALLE.map(o => `<button class="karte" data-v="${o.id}"><img src="bilder/${o.id}.webp" alt=""><span><em>${o.land}</em><b>${esc(o.titel)}</b><small>${esc(o.satz)}</small></span></button>`).join('')}</div><div class="foot">${In.glyph('back')} Zurück</div></div>`, { cls: 'choice', onBack: () => { UI.close(p); res(null); } });
+    p.el.querySelectorAll('.karte').forEach(b => b.onclick = () => { UI.close(p); res(b.dataset.v); });
+  });
 
-  // ---------- Figur-Editor (KayKit-Figur mit Camp-Kleidung) ----------
+  // ---------- Figur-Editor (Person, Halstuch, Hemd, Kopfbedeckung) ----------
   M.creator = (theme) => new Promise(res => {
     const st = R.stage;
     const me = UL.store.get('me', null) || { name: '', job: UL.D.PLAYER_JOBS[0], form: 'n', look: { model: 'rogue', skin: 0, shirt: 0xc8372d, pants: 0xb79a6a, accent: 0xf2e6c8, hat: 'busch', hatColor: 0xb08850, glasses: false } };
@@ -89,14 +89,13 @@
     const show = () => {
       if (fig) { fig.dispose(); st.figs.splice(st.figs.indexOf(fig), 1); }
       fig = UL.makeFig(Object.assign({}, me.look, { hat: me.look.hat === 'none' ? null : me.look.hat }), 1.75);
-      fig.root.position.set(UL.portrait() ? 0 : -1.6, 0, 3.2); st.scene.add(fig.root); st.figs.push(fig); fig.play('cheer');
+      fig.root.position.set(UL.portrait() ? 0 : -1.6, 0, 3.6); st.scene.add(fig.root); st.figs.push(fig); fig.play('cheer');
     };
     const oldUpd = st.update.bind(st);
     // Figur im freien Bildteil: hochkant oben über dem Fenster, quer links neben dem Fenster
     st.update = (dt) => { st.tick(dt); if (fig) fig.root.rotation.y += dt * 0.6; const c = st.camera, pt = UL.portrait(), fx = fig ? fig.root.position.x : 0;
       if (pt) { c.position.set(fx, 1.9, 10.6); c.lookAt(fx, -2.2, 3); } else { c.position.set(fx + 2.3, 1.4, 7.4); c.lookAt(fx + 2.3, 1.0, 3); } };
     const sw = (arr, key, cur) => arr.map(c => `<button class="swatch ${cur === c[0] ? 'on' : ''}" data-k="${key}" data-v="${c[0]}" style="background:#${c[0].toString(16).padStart(6, '0')}" title="${c[1]}"></button>`).join('');
-    const SK = ['#f6d5bf', '#e7b896', '#c88f6a', '#9a6a4c', '#6b4636'];
     // freischaltbare Teile (Erfolge): frei = normal wählbar, sonst 🔒 mit Hinweis
     const PG = UL.Prog, free = l => l.filter(x => PG.has(x[2])), lock = l => l.filter(x => !PG.has(x[2])).map(x => `<button class="pill lock" data-lock="${x[2]}" title="${esc(x[1])}">🔒 ${esc(x[1])}</button>`).join('');
     const draw = () => {
@@ -109,9 +108,7 @@
         </div>
         <h3>Person</h3><div class="row">${UL.D.RB_PLAYER.map(([id, n]) => `<button class="pill ${L.rb === id ? 'on' : ''}" data-k="rb" data-v="${id}">${n}</button>`).join('')}</div>
         <h3>Halstuch</h3><div class="row"><button class="pill ${!L.scarf ? 'on' : ''}" data-k="scarf" data-v="0">Ohne</button>${sw([[0xc8372d, 'Rot'], [0x2d6ac8, 'Blau'], [0xe8dcb4, 'Sand']].concat(free(PG.SHIRTS)), 'scarf', L.scarf)}${lock(PG.SHIRTS)}</div>
-        ${L.rb ? '' : `<h3>Figur</h3><div class="row">${A.FIG.map((f, i) => `<button class="pill ${L.model === f ? 'on' : ''}" data-k="model" data-v="${f}">Typ ${i + 1}</button>`).join('')}</div>
-        <h3>Hautton</h3><div class="row">${SK.map((c, i) => `<button class="swatch ${L.skin === i ? 'on' : ''}" data-k="skin" data-v="${i}" style="background:${c}"></button>`).join('')}</div>
-        <h3>Camp-Hemd</h3><div class="row">${sw(UL.D.SHIRTS.concat(free(PG.SHIRTS)), 'shirt', L.shirt)}${lock(PG.SHIRTS)}</div>`}
+        <h3>Camp-Hemd</h3><div class="row"><button class="pill ${!L.shirt ? 'on' : ''}" data-k="shirt" data-v="0">Khaki</button>${sw(UL.D.SHIRTS.concat(free(PG.SHIRTS)), 'shirt', L.shirt)}</div>
         <h3>Kopf</h3><div class="row">${UL.D.HATS.map(([k, n]) => `<button class="pill ${(L.hat || 'none') === k ? 'on' : ''}" data-k="hat" data-v="${k}">${n}</button>`).join('')}${free(PG.HATS).map(([k, n]) => `<button class="pill ${L.hat === k ? 'on' : ''}" data-k="hat" data-v="${k}">✨ ${n}</button>`).join('')}<button class="pill ${L.glasses ? 'on' : ''}" data-k="glasses" data-v="1">😎 Brille</button>${lock(PG.HATS)}</div>
         <div class="row" style="margin-top:8px">${sw(UL.D.HATCOL.map(c => [c, '']).concat(free(PG.HATCOL)), 'hatColor', L.hatColor)}${lock(PG.HATCOL)}</div>
         <div class="row gobar"><button class="btn" data-go><b>✅ Ab in den ${theme === 'studio' ? 'Studio-Dschungel' : 'Dschungel'}!</b></button></div>
@@ -138,17 +135,16 @@
 
   // ---------- Prüfungen einzeln spielen ----------
   M.practice = () => {
-    let theme = UL.store.get('practiceTheme', 'dschungel');
-    const best = UL.store.get('best', {});
-    const p = UI.open('<div class="box wide"></div>', { onBack: () => UI.close(p), onTab: () => { theme = theme === 'studio' ? 'dschungel' : 'studio'; draw(); } });
+    let ort = UL.store.get('practiceOrt', 'regenwald'); const O = UL.Orte.ALLE, best = UL.store.get('best', {}); if (!O.some(o => o.id === ort)) ort = 'regenwald';
+    const p = UI.open('<div class="box breit"></div>', { onBack: () => UI.close(p), onTab: d => { ort = O[(O.findIndex(o => o.id === ort) + (d || 1) + O.length) % O.length].id; UL.store.set('practiceOrt', ort); draw(); } });
     const draw = () => {
       p.el.querySelector('.box').innerHTML = `<h2>⭐ Urwaldprüfungen</h2>
-        <div class="tabs">${In.device === 'pad' ? In.glyph('l1') : ''}<button class="tab ${theme === 'dschungel' ? 'on' : ''}" data-t="dschungel">🌴 Dschungel</button><button class="tab ${theme === 'studio' ? 'on' : ''}" data-t="studio">🎬 TV-Studio</button>${In.device === 'pad' ? In.glyph('r1') : ''}</div>
-        <div class="grid2">${UL.D.TRIALS.concat([UL.D.TRIAL.fanquiz, UL.D.TRIAL.marsch]).map(t => `<button class="opt" data-id="${t.id}"><b>${t.icon} ${esc(t.name)}</b><small>Bestwert: ${best[t.id] != null ? best[t.id] + ' / ' + t.stars + ' ⭐' : '–'}</small></button>`).join('')}</div>
+        <div class="tabs">${In.device === 'pad' ? In.glyph('l1') : ''}${O.map(o => `<button class="tab ${ort === o.id ? 'on' : ''}" data-t="${o.id}">${esc(o.kurz)}</button>`).join('')}${In.device === 'pad' ? In.glyph('r1') : ''}</div>
+        <div class="pruef">${UL.D.TRIALS.concat([UL.D.TRIAL.fanquiz, UL.D.TRIAL.marsch]).map(t => `<button class="karte quer" data-id="${t.id}"><img src="bilder/p-${t.id}.webp" alt="" loading="lazy">${t.neu ? '<i class="neu" style="font-style:normal">NEU</i>' : ''}<span><b>${esc(t.name)}</b><small>${best[t.id] != null ? `⭐ ${best[t.id]} / ${t.stars}` : 'Noch nicht gespielt'}</small></span></button>`).join('')}</div>
         <div class="foot">${In.glyph('back')} Zurück</div>`;
-      p.el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { theme = b.dataset.t; UL.store.set('practiceTheme', theme); draw(); UI.refresh(p); });
+      p.el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { ort = b.dataset.t; UL.store.set('practiceOrt', ort); draw(); UI.refresh(p); UI.focus(p, O.findIndex(o => o.id === ort)); });
       p.el.querySelectorAll('[data-id]').forEach(b => b.onclick = async () => {
-        const id = b.dataset.id; UI.closeAll();
+        const id = b.dataset.id, theme = ort === 'studio' ? 'studio' : 'dschungel'; UI.closeAll(); UL.ortJetzt = ort === 'studio' ? null : ort;
         await UI.fade(true, 0.3);
         if (UL.A.rbAll) await UL.A.rbAll;
         const me = UL.store.get('me', null);
@@ -158,7 +154,7 @@
       });
       UI.refresh(p);
     };
-    draw(); UI.focus(p, 2);
+    draw(); UI.refresh(p); UI.focus(p, O.length);
   };
 
   // ---------- Erfolge, Outfits, Bestwerte ----------
@@ -242,14 +238,9 @@
   M.credits = () => {
     const p = UI.open(`<div class="box"><h2>ℹ️ Mitwirkende & Lizenzen</h2>
       <p><b>Urwaldlager</b> – ein AnMaCha-Spiel für easygames. Show, Moderatoren, Camper, Sprüche und Prüfungen sind frei erfunden und angelehnt an das bekannte Format „Promis im Dschungelcamp“. Keine echten Personen, Logos oder Musik der TV-Sendung.</p>
-      <h3>3D-Modelle (frei, CC0)</h3>
-      <p>Menschen: <b>Microsoft Rocketbox Avatar Library</b> (MIT-Lizenz). Rückfall-Figuren: <b>KayKit Adventurers</b> von Kay Lousberg.<br>
-      Möbel und Requisiten: <b>KayKit Furniture Bits</b> und <b>Dungeon Pack</b> (Kay Lousberg).<br>
-      Pflanzen, Felsen, Feuerstelle, Essen: <b>Kenney Nature Kit / Food Kit</b> (kenney.nl).<br>
-      Tiere: <b>Quaternius</b> (quaternius.com). Seerosen: <b>Wizp</b> Lowpoly Stylized Fantasy Environment. Palmen, Bäume, Büsche und Gras sind eigens für das Spiel gezeichnet.</p>
-      <h3>Poly Haven (frei, CC0)</h3>
-      <p>Himmel, Boden-, Holz- und Rindentexturen sowie Farne, Tropenpflanzen, Felsen, Eimer und Kiste von <b>Poly Haven</b> (polyhaven.com) – u. a. Greg Zaal, Jarod Guest, Rob Tuytel, Rico Cilliers, Dario Barresi, Dimitrios Savva, Jenelle van Heerden, James Ray Cock, Jurita Burger. Details: textures/LIZENZ.md.</p>
-      <h3>Technik</h3><p>three.js (MIT). Musik und Geräusche werden im Browser erzeugt. Details: models/LIZENZ.md.</p>
+      <h3>Figuren und Kulissen</h3>
+      <p>Menschen: gestaltet mit <b>MakeHuman</b> (CC0), Bewegungen aus der <b>CMU Motion Capture Database</b> (mocap.cs.cmu.edu) und eigenen Animationen. Pflanzen, Tiere, Requisiten und Lager sind eigens für das Spiel gebaut. Himmel und Oberflächen: <b>Poly Haven</b> (CC0).</p>
+      <h3>Technik</h3><p>three.js, postprocessing, N8AO und meshoptimizer (freie Lizenzen), Symbole von Lucide (ISC), Schrift Red Hat Display (OFL). Details: models/LIZENZ.md, textures/LIZENZ.md, vendor/LICENSE.three.txt.</p>
       <div class="row"><button class="btn" data-ok><b>Zurück</b></button></div></div>`, { onBack: () => UI.close(p) });
     p.el.querySelector('[data-ok]').onclick = () => UI.close(p);
   };
@@ -275,7 +266,7 @@
       else if (a === 'drum') { go(); UL.Show.drum(); }
       else if (a === 'settings') M.settings();
       else if (a === 'controls') M.controls();
-      else if (a === 'title') { UL.Show.save(); UL.clearTimers(); UI.closeAll(); UL.paused = false; UL.Voice.stop(); UL.Show.S = null; UL.Trials.current = null; UL.Show.abort = true; R.set(null); M.title(); }
+      else if (a === 'title') { UL.Show.save(); UL.clearTimers(); UI.closeAll(); UL.paused = false; UL.Voice.stop(); UL.ortJetzt = null; UL.Show.S = null; UL.Trials.current = null; UL.Show.abort = true; R.set(null); M.title(); }
     });
   };
 })();

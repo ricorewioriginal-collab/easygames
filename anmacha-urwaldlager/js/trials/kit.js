@@ -412,33 +412,13 @@
     cam.position.lerp(want, 1 - Math.exp(-k * dt));
     cam.lookAt(fig.root.position.x, fig.root.position.y + look, fig.root.position.z);
   };
-  // Kakerlake: gegliederter Körper, Flügeldecken, sechs Beine, Fühler – ein Netz mit Eckenfarben (r128: von Hand zusammengefügt)
-  let rG = null;
-  function roachGeo() {
-    if (rG) return rG; const P = [], N = [], C = [], X = [];
-    const add = (geo, c, M) => { geo.applyMatrix4(M); const p = geo.attributes.position, nn = geo.attributes.normal, o = P.length / 3; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(nn.getX(i), nn.getY(i), nn.getZ(i)); C.push(c, c * 0.94, c * 0.86); } const ix = geo.index; for (let i = 0; i < ix.count; i++) X.push(ix.getX(i) + o); };
-    const M = (x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(sx, sy, sz));
-    add(new T.SphereGeometry(0.5, 9, 6), 1.5, M(0, 0.05, -0.12, 0.74, 0.34, 1.2)); for (const s of [-1, 1]) add(new T.SphereGeometry(0.5, 7, 5), 2.4, M(s * 0.12, 0.1, -0.2, 0.5, 0.3, 1.12, 0, s * 0.06)); add(new T.SphereGeometry(0.5, 8, 5), 1.9, M(0, 0.08, 0.36, 0.62, 0.34, 0.42)); add(new T.SphereGeometry(0.5, 7, 5), 0.9, M(0, 0.02, 0.6, 0.32, 0.26, 0.26));
-    for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) { const a = (i - 1) * 0.6; add(new T.BoxGeometry(1, 1, 1), 1.7, M(s * 0.48, -0.03, 0.26 - i * 0.26, 0.42, 0.035, 0.05, 0, a * s, s * 0.35)); add(new T.BoxGeometry(1, 1, 1), 1.3, M(s * 0.76, -0.08, 0.26 - i * 0.26 - a * 0.26, 0.3, 0.025, 0.03, 0, a * s * 1.3, -s * 0.45)); } add(new T.BoxGeometry(1, 1, 1), 1.6, M(s * 0.24, 0.1, 0.98, 0.016, 0.016, 0.72, -0.12, s * 0.42)); }
-    rG = new T.BufferGeometry(); rG.setAttribute('position', new T.Float32BufferAttribute(P, 3)); rG.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); rG.setAttribute('color', new T.Float32BufferAttribute(C, 3)); rG.setIndex(X); rG.userData.keep = true; return rG;
-  }
-  // Krabbeltiere (instanziert): Käfer/Kakerlaken als kleine Körper
-  Tr.bugs = (scene, n, color = 0x3a2210) => {
-    const g = roachGeo();
-    const m = new T.InstancedMesh(g, new T.MeshPhongMaterial({ color: R.lin(color), vertexColors: true, shininess: 70, specular: 0x554433 }), n); m.castShadow = false; m.frustumCulled = false;
-    scene.add(m);
-    const list = []; for (let i = 0; i < n; i++) list.push({ x: 0, y: 0, z: 0, r: 0, s: 0.05, vx: 0, vz: 0 });
-    const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S = new T.Vector3(), P = new T.Vector3();
-    return {
-      mesh: m, list,
-      sync() { list.forEach((b, i) => { E.set(0, b.r, 0); Q.setFromEuler(E); S.setScalar(b.s); P.set(b.x, b.y, b.z); M.compose(P, Q, S); m.setMatrixAt(i, M); }); m.instanceMatrix.needsUpdate = true; }
-    };
-  };
+  // Krabbeltiere (instanziert), siehe tiere.js; art: kakerlake | made | spinne | skorpion
+  Tr.bugs = (scene, n, color, art = 'kakerlake') => UL.Tiere.schwarm(scene, n, art);
   // Beschriftung „Prüfungs-Schild“ im Dschungel oder Studio
   Tr.sign = (ctx, x, z, ry = 0) => {
     const s = R.sign([ctx.def.icon + ' ' + ctx.def.name.toUpperCase(), UL.D.SHOW.trial], 3.4, 1.1, { bg: ctx.theme === 'studio' ? '#141824' : '#5a3a1e', w: 640, h: 200, font: '900 54px system-ui' });
     s.position.set(x, 2.6, z); s.rotation.y = ry; ctx.scene.add(s);
-    if (ctx.theme !== 'studio') for (const sx of [-1.5, 1.5]) { const p = new T.Mesh(new T.CylinderGeometry(0.07, 0.08, 3, 6), R.mat(0x5a3a1e)); p.position.set(x + Math.cos(ry) * sx, 1.5, z - Math.sin(ry) * sx); ctx.scene.add(p); }
+    if (ctx.theme !== 'studio') for (const sx of [-1.5, 1.5]) { const p = new T.Mesh(new T.CylinderGeometry(0.07, 0.08, 3, 20), R.mat(0x5a3a1e)); p.position.set(x + Math.cos(ry) * sx, 1.5, z - Math.sin(ry) * sx); ctx.scene.add(p); }
     return s;
   };
 })();

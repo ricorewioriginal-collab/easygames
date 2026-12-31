@@ -22,42 +22,8 @@
     return g;
   }
 
-  // Realistische Hand: Handfläche, vier Finger mit zwei Gliedern und Nägeln, Daumen, Handgelenk, Ärmel mit Bündchen; Finger krümmen sich beim Greifen
-  function makeHand(sleeveCol) {
-    const g = new T.Group(), skin = new T.MeshLambertMaterial({ color: R.lin(0xe0a98c) }), skinD = new T.MeshLambertMaterial({ color: R.lin(0xd29a7d) }), nail = new T.MeshLambertMaterial({ color: R.lin(0xf3d2c6) });
-    const hand = new T.Group(); hand.rotation.x = -0.22; g.add(hand);
-    const palm = new T.Mesh(new T.SphereGeometry(0.05, 16, 10), skin); palm.scale.set(0.92, 0.36, 1.08); palm.position.z = -0.005; hand.add(palm);
-    const back = new T.Mesh(new T.SphereGeometry(0.046, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), skinD); back.scale.set(0.95, 0.3, 1.05); back.position.set(0, 0.004, -0.005); hand.add(back);
-    const seg = (len, r0, r1, m) => { const c = new T.Mesh(new T.CylinderGeometry(r1, r0, len, 10), m || skin); c.rotation.x = Math.PI / 2; c.position.z = -len / 2; return c; };
-    const fingers = [];
-    const L = [0.056, 0.066, 0.062, 0.048], X = [0.031, 0.0105, -0.0105, -0.03], W = [0.0088, 0.0094, 0.0092, 0.0082];
-    for (let i = 0; i < 4; i++) {
-      const pr = new T.Group(); pr.position.set(X[i], 0, -0.052 + Math.abs(X[i]) * 0.18); hand.add(pr);
-      const l1 = L[i] * 0.56, l2 = L[i] * 0.44, w = W[i];
-      pr.add(new T.Mesh(new T.SphereGeometry(w * 1.08, 10, 8), skin)); pr.add(seg(l1, w * 1.05, w * 0.95));
-      const di = new T.Group(); di.position.z = -l1; pr.add(di);
-      di.add(new T.Mesh(new T.SphereGeometry(w * 0.96, 10, 8), skin)); di.add(seg(l2, w * 0.95, w * 0.82));
-      const tip = new T.Mesh(new T.SphereGeometry(w * 0.84, 10, 8), skin); tip.position.z = -l2; di.add(tip);
-      const nl = new T.Mesh(new T.SphereGeometry(w * 0.7, 8, 6), nail); nl.scale.set(1, 0.32, 1.25); nl.position.set(0, w * 0.62, -l2 + w * 0.3); di.add(nl);
-      pr.rotation.y = (X[i]) * 1.2; fingers.push({ pr, di });
-    }
-    // Daumen (rechte Hand, Handfläche nach unten: Daumen links)
-    const th = new T.Group(); th.position.set(-0.042, -0.004, -0.008); th.rotation.set(-0.1, 0.75, 0.35); hand.add(th);
-    th.add(new T.Mesh(new T.SphereGeometry(0.0115, 10, 8), skin)); th.add(seg(0.03, 0.0118, 0.0105));
-    const td = new T.Group(); td.position.z = -0.03; th.add(td); td.add(new T.Mesh(new T.SphereGeometry(0.0105, 10, 8), skin)); td.add(seg(0.026, 0.0104, 0.0092));
-    const tt = new T.Mesh(new T.SphereGeometry(0.0094, 10, 8), skin); tt.position.z = -0.026; td.add(tt);
-    // Handgelenk, Unterarm im Ärmel – schräg nach oben zur Kamera, damit der Arm über die Kistenwand ragt
-    const arm = new T.Group(); arm.position.set(0, 0.004, 0.045); arm.rotation.x = -0.9; g.add(arm);
-    const wr = new T.Mesh(new T.CylinderGeometry(0.026, 0.029, 0.09, 12), skin); wr.rotation.x = Math.PI / 2; wr.position.z = 0.04; arm.add(wr);
-    const cuff = new T.Mesh(new T.TorusGeometry(0.036, 0.008, 8, 18), new T.MeshLambertMaterial({ color: R.lin(0xe8dcb4) })); cuff.position.z = 0.085; arm.add(cuff);
-    const sl = new T.Mesh(new T.CylinderGeometry(0.037, 0.045, 0.5, 14), new T.MeshLambertMaterial({ color: R.lin(sleeveCol) })); sl.rotation.x = Math.PI / 2; sl.position.z = 0.34; arm.add(sl);
-    g.traverse(o => { if (o.isMesh) o.castShadow = true; });
-    // c = 0 locker, 1 zugegriffen
-    g.userData.curl = (c) => { fingers.forEach((f, i) => { f.pr.rotation.x = -0.18 - c * 1.05 - i * 0.02; f.di.rotation.x = -0.22 - c * 1.15; }); th.rotation.y = 0.75 - c * 0.55; td.rotation.y = -c * 0.5; };
-    g.userData.curl(0);
-    return g;
-  }
-
+  // Hand und Arm der eigenen Figur
+  const makeHand = look => UL.A.arm(look);
   UL.Trials.hand = makeHand;   // auch im Madengrab
   UL.Trials.reg('kisten', {
     walkIn: true,
@@ -99,7 +65,7 @@
       ctx.boxes.forEach(b => { b.bugs = []; for (let k = 0; k < b.bugCount; k++) { const q = ctx.bugs.list[bi++]; q.box = b; q.x = b.x + ctx.rng.range(-0.25, 0.25); q.z = ctx.rng.range(-0.2, 0.2); q.y = b.y + 0.02; q.s = b.kind === 'schleim' ? 0.05 : 0.055; q.r = ctx.rng.range(0, 6); q.sp = ctx.rng.range(0.08, 0.2) * ctx.k; b.bugs.push(q); } });
       ctx.bugs.sync();
       // Hand: realistisch geformt, Ärmel in Camp-Khaki
-      const hand = ctx.hand = makeHand(0x8a7a52);
+      const hand = ctx.hand = makeHand(ctx.look);
       hand.visible = false; sc.add(hand);
       // Tippen/Klicken in die Kiste: Hand fährt dorthin und greift zu (Handy, Maus); der Stick bleibt zusätzlich
       ctx.ray = new T.Raycaster(); ctx.tap = null;

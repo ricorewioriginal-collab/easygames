@@ -4,14 +4,18 @@
   const UL = window.UL, T = THREE, R = UL.R, A = UL.A;
   const S = 0.5, HY = 1.62, FY = 1.3;   // halbe Kantenlänge innen, Kopfhöhe, Boxboden (Hals)
 
-  // Mehlwürmer als Instanzen (Kapseln aus gestauchten Kugeln)
-  function worms(scene, n) {
-    const g = new T.SphereGeometry(0.5, 6, 4); g.scale(0.32, 0.32, 1.6);
-    const m = new T.InstancedMesh(g, new T.MeshLambertMaterial({ color: R.lin(0xd8b878) }), n); scene.add(m);
-    const list = []; for (let i = 0; i < n; i++) list.push({ x: 0, y: -9, z: 0, r: 0, s: 0.028, on: false, ph: Math.random() * 6 });
-    const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), V = new T.Vector3(), P = new T.Vector3();
-    return { mesh: m, list, sync(t) { list.forEach((w, i) => { E.set(Math.sin(t * 5 + w.ph) * 0.3, w.r, 0); Q.setFromEuler(E); V.setScalar(w.on ? w.s : 0.0001); P.set(w.x, w.y, w.z); M.compose(P, Q, V); m.setMatrixAt(i, M); }); m.instanceMatrix.needsUpdate = true; } };
-  }
+  // Mehlwürmer als Schwarm
+  const worms = (scene, n) => { const w = UL.Tiere.schwarm(scene, n, 'made'), sy = w.sync; w.list.forEach(b => { b.y = -9; b.s = 0.0001; b.on = false; }); w.sync = t => { w.list.forEach(b => { b.s = b.on ? 0.03 : 0.0001; }); sy(t); }; return w; };
+
+  // Spinnennest: gesponnenes Netz (Speichen und Spirale) mit Kokon und kleinen Spinnen
+  let netzG = null;
+  const nest = () => {
+    if (!netzG) { const p = [], N = 11, r = (k, w) => 0.018 * w * (1 + 0.13 * Math.sin(k * 2.7)); for (let k = 0; k < N; k++) { const a = k / N * 6.2832, b = (k + 1) / N * 6.2832; p.push(0, 0, 0, Math.cos(a) * 0.115, Math.sin(a) * 0.115, 0); for (let w = 1; w < 6; w++) p.push(Math.cos(a) * r(k, w), Math.sin(a) * r(k, w), 0, Math.cos(b) * r(k + 1 === N ? 0 : k + 1, w), Math.sin(b) * r(k + 1 === N ? 0 : k + 1, w), 0); } netzG = new T.BufferGeometry(); netzG.setAttribute('position', new T.Float32BufferAttribute(p, 3)); netzG.userData.keep = true; }
+    const o = new T.Group(), netz = new T.LineSegments(netzG, new T.LineBasicMaterial({ color: 0xf2f4f0, transparent: true, opacity: 0.6 })); netz.position.z = 0.03; o.add(netz);
+    const kokon = new T.Mesh(new T.SphereGeometry(0.03, 20, 14), R.mat(0xd8d0bc, { art: 'stoff' })); kokon.scale.set(0.8, 1.25, 0.8); kokon.position.z = 0.045; o.add(kokon);
+    for (let k = 0; k < 5; k++) { const s = new T.Group(), a = k * 1.257 + UL.rand(-0.3, 0.3), c = R.mat(k % 2 ? 0x1a100a : 0x3a2412, { roughness: 0.45 }); s.position.set(Math.cos(a) * 0.06, Math.sin(a) * 0.06, 0.045); s.rotation.z = a; for (const [x, q] of [[0, 0.011], [0.017, 0.007]]) { const m = new T.Mesh(new T.SphereGeometry(q, 20, 14), c); m.position.x = x; s.add(m); } for (let b = 0; b < 8; b++) { const d = b < 4 ? 1 : -1, w = -0.7 + (b % 4) * 0.47, l = new T.Mesh(new T.CapsuleGeometry(0.0013, 0.026, 3, 6), c); l.position.set(0.012 + Math.sin(w) * 0.012, d * 0.016, 0.003); l.rotation.z = -w * d; s.add(l); } o.add(s); }
+    return o;
+  };
 
   UL.Trials.reg('box', {
     walkIn: true,
@@ -30,7 +34,7 @@
       edges.forEach(([x, y, z, w, h, d]) => { const e = new T.Mesh(new T.BoxGeometry(w, h, d), wood); e.position.set(x, y, z); box.add(e); });
       const floor = new T.Mesh(new T.RingGeometry(0.13, S * 1.4, 24, 1), R.mat(studio ? 0x8a8f99 : 0x7a5a32)); floor.rotation.x = -Math.PI / 2; floor.position.y = FY; floor.scale.set(0.72, 0.72, 1); box.add(floor);
       // Einfüll-Trichter oben
-      const fun = new T.Mesh(new T.CylinderGeometry(0.22, 0.08, 0.3, 12, 1, true), R.mat(0x3a7a3a)); fun.position.set(0, FY + S * 2 + 0.25, 0); box.add(fun);
+      const fun = new T.Mesh(new T.CylinderGeometry(0.22, 0.08, 0.3, 20, 1, true), R.mat(0x3a7a3a)); fun.position.set(0, FY + S * 2 + 0.25, 0); box.add(fun);
       // Halter an den Innenwänden: Sterne und Nester
       const slots = [];
       for (const [nx, nz] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) for (const u of [-0.26, 0, 0.26]) for (const v of [-0.12, 0.2]) {
@@ -42,9 +46,9 @@
       const nStar = ctx.max + 2, nTrap = Math.round(5 * Math.min(1.4, ctx.k));
       slots.slice(0, nStar + nTrap).forEach((s, i) => {
         const trap = i >= nStar, g = new T.Group(); g.position.set(s.x, s.y, s.z); g.lookAt(0, s.y, 0); box.add(g);
-        const hook = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 0.05, 4), R.mat(0x888888)); hook.rotation.x = Math.PI / 2; hook.position.z = 0.02; g.add(hook);
+        const hook = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 0.05, 12), R.mat(0x888888)); hook.rotation.x = Math.PI / 2; hook.position.z = 0.02; g.add(hook);
         let o;
-        if (trap) { o = new T.Group(); for (let k = 0; k < 7; k++) { const b = new T.Mesh(new T.SphereGeometry(0.022, 6, 4), R.mat(k % 3 ? 0x1a100a : 0x3a2412)); b.position.set(UL.rand(-0.04, 0.04), UL.rand(-0.04, 0.04), 0.05); b.scale.z = 1.6; o.add(b); } const web = new T.Mesh(new T.CircleGeometry(0.08, 8), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28, wireframe: true })); web.position.z = 0.03; o.add(web); }
+        if (trap) o = nest();
         else { o = R.star(0.07); o.position.z = 0.05; }
         o.userData.b = o.scale.x; g.add(o);
         ctx.slots.push({ g, o, trap, used: false, wp: new T.Vector3(s.x, s.y, s.z) });

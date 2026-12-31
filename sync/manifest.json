@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "729fcc3b9821",
- "generated": "2026-12-31T19:52:45+00:00",
- "commit": "8e1ee2a55bb6fab2f1878ab75b23744894065804",
- "pinned": true,
+ "version": "d4d3d7998f55",
+ "generated": "2026-12-31T20:00:29+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -17008,34 +17008,199 @@
    "h": "623602da0420541133607c08d24cd3baaaeb223e0c6d240cf24a54c13017ca02"
   },
   {
+   "p": "anmacha-urwaldlager/bilder/burg.webp",
+   "s": 29466,
+   "h": "2085990d237f41270c0dff076079a0a4d4d230b7ddbd871d0ee0821fa2506904"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/insel.webp",
+   "s": 31160,
+   "h": "6f9c260588cd73e773d4e9ba8d418814c5c7497f0e82b297499101c603b2646c"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-bach.webp",
+   "s": 26052,
+   "h": "030fc293ccf41f6e7559346ad13cc497e6027c4309fe853c5d2a8c7ecf81552f"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-blind.webp",
+   "s": 26552,
+   "h": "9b090072a80e60030262032c011e392690e6746c5e6273abaa68a859a0a5e2da"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-box.webp",
+   "s": 19758,
+   "h": "a2d7a53b14c69cf4be4db8ccc2c330ee607d354217e0ac02f1328d1c6edced24"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-dinner.webp",
+   "s": 19212,
+   "h": "c05c729b5d76416d4c4ebb4d53ac772c53cf9fbb8db7cc91472c62c1d5c1069c"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-dusche.webp",
+   "s": 25724,
+   "h": "7de89914f1594428f32f27f62574992a2664bc5c2f114ba49c2f7a053219c75c"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-fanquiz.webp",
+   "s": 22438,
+   "h": "b69d5ba7d5e89e3cd9a453aa5c245c4e65880fef5d65d0577bd935ab5242ed6a"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-floss.webp",
+   "s": 23810,
+   "h": "b7846f1463deb69267aeacc1ace821a6a9d93aeb45b76013bce7d5dd72e9d077"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-grab.webp",
+   "s": 8974,
+   "h": "e8b6d616c9f4ecc4ec354fcd4d6255fac7c9597e720a851e25c521cdbc1d68ef"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-hoehle.webp",
+   "s": 19228,
+   "h": "81bbd8fe57cbd2ef550f65d1dc4cfa352339c23d6f196e81921baab227f5bcb3"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-kisten.webp",
+   "s": 23878,
+   "h": "ed72ccf3eb8a6e55c863ce7869827c93a11cc8518dd503cbd0e5b8a9aaa48dba"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-klettern.webp",
+   "s": 37410,
+   "h": "c64d64ef02b2bf510fc7528f61deee0275e1cc606584ca5d2d0e48e126a43c30"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-marsch.webp",
+   "s": 22716,
+   "h": "ceab2a0d2b32751fc61e087a8587330a62c58e9261a736b47489d88374a60314"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-parcours.webp",
+   "s": 25538,
+   "h": "fa99506873929a025c67cef373d25078da4f7723c2a19b0bba72aa264a9a48a5"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-pendel.webp",
+   "s": 25334,
+   "h": "7830d58cd4c163c3b3eabd6c80ed3b2386995c08d4a34853e637025a6ed3a028"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-quiz.webp",
+   "s": 22872,
+   "h": "86cda318b7f93d161ffba99238595c4812a38cc0778b7ca39dd24590eca2b14b"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-schlangen.webp",
+   "s": 25562,
+   "h": "5d9c8f615d38b2ead4e59ff0d2e4e7f4df729a5737e5ea5b4ce9bb2fcaf124b3"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-schleuder.webp",
+   "s": 23058,
+   "h": "d9a0dd7fbe370f07837cd6a980ecd4f27f402835b921757bab9dc3ea6a1b58e7"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-seilbahn.webp",
+   "s": 22814,
+   "h": "961742266f4c3d6ba9a6def7f780f47b988a6f00de2bd5bc5d0137aba528e57c"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-sprung.webp",
+   "s": 18066,
+   "h": "358d2da59506e090f5f6841cf6c9ad39c51c2fc94a08dda194b9dce1a13887f7"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-stamm.webp",
+   "s": 26296,
+   "h": "993e383a6d065116775f33e508435b110164f5ac28a8d747099dc0e52c4ce575"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-steg.webp",
+   "s": 26078,
+   "h": "54c19de48cc0232c7b9cce17c6615be460ad4d8a710bfbe4b9d509aa8456f8e2"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-tauchen.webp",
+   "s": 11078,
+   "h": "46c1be80a112f68334f530029dec4cfe9f125ad904657089a90b41ffa1e2d85e"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-tempel.webp",
+   "s": 32408,
+   "h": "aac175edabea48d045ca6cc5ebeecd8836fab9e5b332b79d8d022436899414ef"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-tunnel.webp",
+   "s": 19686,
+   "h": "05a00202d6d291abd81dca202205c6725b895b5536bc0b82d3015017d1716fd7"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/p-zyklon.webp",
+   "s": 21478,
+   "h": "78969887dd356e9d6e1795f311ab93550fd99a005b41054906ee288fce72b954"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/regenwald.webp",
+   "s": 44420,
+   "h": "28f64d42fd87d43c71b4c068bbf7270cfac775e2368cf8a89277c279c2a17bc6"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/savanne.webp",
+   "s": 26950,
+   "h": "efab648aa92c9389a75556aa24a3d82319786cf8dc4ac868d7329e10ab3f249a"
+  },
+  {
+   "p": "anmacha-urwaldlager/bilder/studio.webp",
+   "s": 33922,
+   "h": "a4572ee3c1bf9e84b7d4c3c46dbb2055b4c25c701fbf9770454919952a36c1e8"
+  },
+  {
    "p": "anmacha-urwaldlager/card.jpg",
-   "s": 84694,
-   "h": "65ddb15d0b8495fcd71686a5446c8db76a2722ccc65f4f4f93c6b63b063f1ea0"
+   "s": 78749,
+   "h": "b205b18f95607607ccab593b207d0f76c1d0e3f52686861f8905f1eae0c60fff"
+  },
+  {
+   "p": "anmacha-urwaldlager/fonts/LUCIDE-ISC.txt",
+   "s": 3208,
+   "h": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+  },
+  {
+   "p": "anmacha-urwaldlager/fonts/OFL-red-hat-display.txt",
+   "s": 4394,
+   "h": "435fbfb7e66988b2a06686a4cb966faec733f35d8fe100a1601573c27f3e0bb8"
+  },
+  {
+   "p": "anmacha-urwaldlager/fonts/red-hat-display.woff2",
+   "s": 29912,
+   "h": "0ef24458a038c16ba4d84f7e786507011b34947562645657d668e9e3c5ccafe6"
   },
   {
    "p": "anmacha-urwaldlager/index.html",
-   "s": 8575,
-   "h": "15bd74fb352a534ae58117b09d5b5cee8080a7e0a643ae7c20cf756f2d8b432c"
+   "s": 8970,
+   "h": "5887058832cde5eece7de532146c05e6fa66f6ae0c203f590ebec08aa87c4629"
   },
   {
    "p": "anmacha-urwaldlager/js/assets.js",
-   "s": 39445,
-   "h": "24fb4ce1fb5ab2c4245354354ef6a1f4972967ac10ef7a775387795ca60e26b0"
+   "s": 40814,
+   "h": "7b65fddc4378bc38ee2599a0e5c6e0146b86dfe1593b2a68ad4637f842ebc6cd"
   },
   {
    "p": "anmacha-urwaldlager/js/audio.js",
-   "s": 14389,
-   "h": "7d710009e39573aa9b4f24b18c0e4a8f1d1c9268acbe9d616432fcd7c754519e"
+   "s": 24399,
+   "h": "ed0e9d73c843fc3d2a970e176f62b273e651679eaed58eee588e1f47cbfc3353"
   },
   {
    "p": "anmacha-urwaldlager/js/camp.js",
-   "s": 73830,
-   "h": "cebd9ba37f6efcabe59085ac275a16488b3553279f8110bae064d06b050d422b"
+   "s": 67342,
+   "h": "81dc6f15023a08cf46d6c46a7b2ec26bc4c4cfb28dc20938eddcc3275c64c700"
   },
   {
    "p": "anmacha-urwaldlager/js/cine.js",
-   "s": 16714,
-   "h": "a828e7979c6e5ba531e9647ad0063f99a9733e6fcb542a632d52973b650f16af"
+   "s": 19005,
+   "h": "6b9bfef5a9bba26fecfe2d927d4826dd5677c37c2b7ddc30dd6abf3f8a9d834f"
   },
   {
    "p": "anmacha-urwaldlager/js/core.js",
@@ -17044,18 +17209,23 @@
   },
   {
    "p": "anmacha-urwaldlager/js/data.js",
-   "s": 47707,
-   "h": "c31c8582aa6928edeeff75b593a0abee7b0d2f47030c7bdbfa5a89592aeb8451"
+   "s": 49887,
+   "h": "03287ae9b265d077da56e689b37c2088c8d674d3a37b6baad859afc8cdcc2233"
   },
   {
    "p": "anmacha-urwaldlager/js/flora.js",
-   "s": 16850,
-   "h": "1607b2029eff1d6afe40f01e9f073b7ca7d1c0bb999d70a60c6e103d30789644"
+   "s": 21889,
+   "h": "0851ffb50d2a3db9d778df46cd56718f29ec9b1b41177d38c27252540a9eeb8f"
   },
   {
    "p": "anmacha-urwaldlager/js/input.js",
    "s": 14703,
    "h": "275218035c849c1651763230e7993c8b16bc12345a93210487f9b130da679ab2"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/lager.js",
+   "s": 25257,
+   "h": "5fd5fb9ea76412f1ba235746e0ffa9ea37bf56df939846d70699c3bcc9a9c93c"
   },
   {
    "p": "anmacha-urwaldlager/js/live.js",
@@ -17069,13 +17239,23 @@
   },
   {
    "p": "anmacha-urwaldlager/js/menus.js",
-   "s": 24547,
-   "h": "698f5367fbceb3851dd6c3578075a7a15507c9e8f603fb5924c20de75b372361"
+   "s": 24348,
+   "h": "a96acebcabda7325ead738a57926e509b5be7a69c766c79e56b788d18de370e6"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/optik.js",
+   "s": 5836,
+   "h": "5d017c833d2e9bddd8013fc57d5b6ebabf63551139116b9febc72d07836bee03"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/orte.js",
+   "s": 12288,
+   "h": "008cc486690fd9bf59b62b161b975403c1a4117bb6a525d45f4f4a33bff1e7b0"
   },
   {
    "p": "anmacha-urwaldlager/js/phone.js",
-   "s": 8860,
-   "h": "ea60ada1c46bd59e1fb4014b53f90c05483743a62f8a19eac82b0d8b7858a94c"
+   "s": 11217,
+   "h": "66e71aa1a32efc5c6966a96be94d62bcb82c285d7df2882ff617204b92f49fe1"
   },
   {
    "p": "anmacha-urwaldlager/js/progress.js",
@@ -17084,118 +17264,153 @@
   },
   {
    "p": "anmacha-urwaldlager/js/render.js",
-   "s": 35858,
-   "h": "f2cdaf25534517b876184fce5de60968717b75fe58228f41ade59543cf50bc36"
+   "s": 69406,
+   "h": "bd8f6402c03f6efe6b1445fbdb7f2861a5e7e7ea6bb2d56425cea0a7ece30385"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/requisiten.js",
+   "s": 15297,
+   "h": "307086e6592435ec70ad7cf05500087aa7d48385d34d01d3c250af381f2c6625"
   },
   {
    "p": "anmacha-urwaldlager/js/show.js",
-   "s": 43888,
-   "h": "dc3b7a68d454bd6497c260ddf81eb3d6d34df19f5418c6844a3a9f848630f53c"
+   "s": 43947,
+   "h": "5fe5cb8bfac98dc4287491657f3019361828b019f96920a37a3d358f1d068412"
   },
   {
    "p": "anmacha-urwaldlager/js/stage.js",
-   "s": 11314,
-   "h": "bdefd3a121d4cdbdc084dc0a23cc40230654543c6446bf06087d72541053bc71"
+   "s": 9382,
+   "h": "90f09383615cebbdac5f8a77ea21415c490960bdeb44ad0a8b56d62bc29158b7"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/tiere.js",
+   "s": 27812,
+   "h": "6e3c793a5b4cabe4de076402cfadd5e55173725d8af463c97060cd6421d59bcf"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/bach.js",
-   "s": 10397,
-   "h": "183545fd00f81dda462d4913d3f662b2ae841b44f5ecb8fdb7ae0421953be7bb"
+   "s": 10290,
+   "h": "a3beb8a56ad2b598f2caff6e14ab7f78e4330b98de54669593d252913527b4b7"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/blind.js",
-   "s": 13212,
-   "h": "6656ded67d034deaf79efc8b7a6a15127300b6a11b5181005754af872c2ae693"
+   "s": 14820,
+   "h": "ff3892f7e978b2c6d831674d3a79c595b73368207cead7fa7e4f64f7f809464d"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/box.js",
-   "s": 11936,
-   "h": "1274952e902e7200cb7ab2a39a13f923d12e27fec95c3d11220a700b112ab24c"
+   "s": 12689,
+   "h": "6a09b52516396e7e84cf836a5414cd3ae795d69a330c4e555a4ec1a8aa19d8f6"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/dinner.js",
-   "s": 16697,
-   "h": "7f2bc91aef25068737fc63c302ed0b827a06bfd23a336595e753b9d4877d635f"
+   "s": 22510,
+   "h": "d5b239c51bd2784bbbb43b3e6486bfecb40474f977d7b67f314db808d394c0bc"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/dusche.js",
-   "s": 11017,
-   "h": "2f7cff2dcb8e82c9278791feed3a5e8a0e2f4c03c3d48e534c8a42743b6589e8"
+   "s": 11083,
+   "h": "f8624565a14e4dd74710b15ccc7c635febb69827fedc6d3e6bb4b5cd6d2caa86"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/floss.js",
-   "s": 12658,
-   "h": "64f08a4fc2f759f70e78a4e26b7a790c4dc5797b9ce7bc3221dde589b2d5f455"
+   "s": 13384,
+   "h": "8030207ee21cfb24afccfa0f676e274a0f5a748b7710352aa451bab6892bf040"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/grab.js",
-   "s": 12312,
-   "h": "c7a7361719fd4e6c13cf90f250fd952251a66748586632a4cabc85face60e3c2"
+   "s": 13503,
+   "h": "5aee5f0f4f623ad3df88f4076cc0b442ff7fe4a953984333a747f4949585c215"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/hoehle.js",
-   "s": 13220,
-   "h": "b530186c2e94a19b4f9fdcd30ae9e518790f66a7d36d7ae37cfcf1c77fd6aaeb"
+   "s": 12625,
+   "h": "200c8bada9a7e59ccabf0821991a3c3f7a891f177a1faab4f6cdae58d1fe6640"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/kisten.js",
-   "s": 21165,
-   "h": "228d6c8e661accefd4881b45ed01a3da9dfc8c5fa0cd111274f784622e5d76dd"
+   "s": 17675,
+   "h": "2c6371dcccfccfb8abd6edc703c78029c8df100b9229ab268f12d5c318a6889c"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/kit.js",
-   "s": 40986,
-   "h": "9779a4f7ab221d9d3595f00485878640f6da18f84f6f1d44fb04f7dc7bbfaa40"
+   "s": 38454,
+   "h": "751b1cc67e1d870a733cda6d356f435ec69f37f90310b54b56e77b06cc3285d1"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/klettern.js",
-   "s": 13785,
-   "h": "9310b8724db162e76421eb471b162f3e7bebc2df0352334dc4afe8739ebe43a9"
+   "s": 13496,
+   "h": "3655de38ff2ef121f088594bafff5ee344fdb2472fa67368f7ce2b0a43267c47"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/marsch.js",
-   "s": 9915,
-   "h": "91d4f4eefa12cd918150674ea8ac38d8c64400a7baa0aad27cd6bd7a581e55fb"
+   "s": 9914,
+   "h": "984c482da4a29db1e4f3dac77b9b0d9ef90a9d5674f8060cfc88e8ecd0106a0f"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/parcours.js",
-   "s": 13532,
-   "h": "60766f99665f23d77d1fdb221422fac1cda2f77931c3c163e7e2bfb0b5fc2d19"
+   "s": 13500,
+   "h": "c31b0add20d0711c1ed82ee1a87807a14acc27d5c4bfc4ac2b6c0fb32f305e32"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/trials/pendel.js",
+   "s": 10156,
+   "h": "33dd98a271b5fd0f99a903f3aa04fbf1624f35499cbcbdffe8f88363dcefae18"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/quiz.js",
-   "s": 8388,
-   "h": "2a9dca7000e6b9820d6e31b1ae259092d4fbe6a3665eb6a4f6f09120129d7227"
+   "s": 8408,
+   "h": "ed1fdee6e4680d28c13590bf49e2cb179bd1e413a6e48d7618de11a5f8002e9a"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/schlangen.js",
-   "s": 11604,
-   "h": "20a8cbd65be2aae59ec7f0454750bdf1fe49753c3849d47ac85ffd64737074b0"
+   "s": 11120,
+   "h": "104c82604cd6e716d00cfde4cad12851e3f7f4515507f59e790edaf997a9a08c"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/trials/schleuder.js",
+   "s": 14649,
+   "h": "48ef79996a14c4a765fdd775a39739973f3fabc47c07029a7f1ae26984dc979b"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/seilbahn.js",
-   "s": 11216,
-   "h": "a2bcd79aca70f603e25648815bf53e579fb1445051062c9b1f533f8723936a67"
+   "s": 11222,
+   "h": "aabc78d0eeb2f5f3cc92c34ca322f931ca7185e117733a5e943c7dc5e1a5d1ef"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/trials/sprung.js",
+   "s": 19613,
+   "h": "6ca2e819f174a6f61b4e6864b80ab700989eae6e284a70b6020738ebc75fdf86"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/trials/stamm.js",
+   "s": 11464,
+   "h": "7b4d7b6b887836f187363cfc288bf8518cf03aab378134bf6ee2a55f2075d007"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/steg.js",
-   "s": 11088,
-   "h": "9ff513cdea32bdee7eb53b02020e92ffeefea5c774e8ebf447ebabd41ee80dcf"
+   "s": 12218,
+   "h": "c391aa9eea3840cb06ccccbbcaefb5062cef0cda47f3a9e2598b003adc5f866b"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/tauchen.js",
-   "s": 9697,
-   "h": "461f8b776d5daa2a4b7931539c2e9c21d2f6a21ac4a83ef56a0fb346856c5ca8"
+   "s": 11259,
+   "h": "d6b27aeeab24137c9faaa537a985c14d79df3c7aef753db8f2e22ea6cf338497"
+  },
+  {
+   "p": "anmacha-urwaldlager/js/trials/tempel.js",
+   "s": 14058,
+   "h": "3ff7560338326d59888e3456aa2e1723e5db8bd7e8c0ea8db92cf70d14f71a11"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/tunnel.js",
-   "s": 14150,
-   "h": "7d5e01be862aa52dd10eb6beb3ee8a91da303d42c136b85a5bf51e7dbb5d2368"
+   "s": 13329,
+   "h": "adbfd12509c5e990e7f2f1f9363cb9365161c2713bba52a53f2e8076ffec2dfd"
   },
   {
    "p": "anmacha-urwaldlager/js/trials/zyklon.js",
-   "s": 12982,
-   "h": "ebf08298389526adec30705ee940e5c68088218493d13a9138f989238da665b6"
+   "s": 12987,
+   "h": "cd697f30d455889a5fe349e6f43b53e327b4e1b35ac592b8641e3b5a20b24a5b"
   },
   {
    "p": "anmacha-urwaldlager/js/ui.js",
@@ -17204,8 +17419,8 @@
   },
   {
    "p": "anmacha-urwaldlager/js/watch.js",
-   "s": 8989,
-   "h": "c49afbe28d6a97ab43063b89a99194cf420acfc9c39e33e60771e8b2ac1ba789"
+   "s": 8417,
+   "h": "6df896c4fce1148da8ee7a3f800bb41f7113e048fb7b3d36128f3823557e138b"
   },
   {
    "p": "anmacha-urwaldlager/js/weather.js",
@@ -17213,9 +17428,14 @@
    "h": "282ecf4907ea1a962a6ff19bf8725cb953a791b82cfb917d00f61ef041a71266"
   },
   {
-   "p": "anmacha-urwaldlager/logo.svg",
-   "s": 3124,
-   "h": "819e2be72de39d1121a42c17341cd96400b947fc984870dfac18a2d77cac0dc3"
+   "p": "anmacha-urwaldlager/js/zeichen.js",
+   "s": 34322,
+   "h": "2879610aab62670ce70ce9553be2ec62118831e9a93e662efddf1b504188ac59"
+  },
+  {
+   "p": "anmacha-urwaldlager/logo.webp",
+   "s": 127140,
+   "h": "86f8e5f923c4a3005634543974b42df24d46deeb0797c4b2013fcc1c122c0327"
   },
   {
    "p": "anmacha-urwaldlager/manifest.webmanifest",
@@ -17223,154 +17443,124 @@
    "h": "69c54735e8ead921640a351c45e1e474da0ddc9b3d737e0e0dd7f6f87b2481dd"
   },
   {
-   "p": "anmacha-urwaldlager/models/figuren/anim.glb",
-   "s": 495076,
-   "h": "57b74ee1613b04cc9b6ba3d742a8a98fc36b3ee8db0674ecc81ce1a224c545fa"
+   "p": "anmacha-urwaldlager/models/leute/amira.glb",
+   "s": 793360,
+   "h": "cba41fddb3a556424d37c5005a391a96722a03829039fb7a478e47f25e34f1c8"
   },
   {
-   "p": "anmacha-urwaldlager/models/figuren/barbarian.glb",
-   "s": 180204,
-   "h": "a0d3d1b6606382a835741fb203edd0d499751b51e1ba898cf1513c55b7da688c"
+   "p": "anmacha-urwaldlager/models/leute/anna.glb",
+   "s": 780580,
+   "h": "51055c55b99e73c65fb2f061d75d3a3a66ed38afa66bb93e40532e54722e0460"
   },
   {
-   "p": "anmacha-urwaldlager/models/figuren/knight.glb",
-   "s": 178000,
-   "h": "9c1640a0e9800cc90d0a41634128c0dff39c9791a1bd59344e0cea432465ceb9"
+   "p": "anmacha-urwaldlager/models/leute/ben.glb",
+   "s": 686480,
+   "h": "400951fbcce6c026717bd4c04fd151ff47a7f83c8be297db19fa319de5e39ddb"
   },
   {
-   "p": "anmacha-urwaldlager/models/figuren/mage.glb",
-   "s": 175860,
-   "h": "7a924eb1c0c5a2efea230806c579b45f6fddf317e2c20ada2c11c986733205f8"
+   "p": "anmacha-urwaldlager/models/leute/bodo.glb",
+   "s": 702044,
+   "h": "77a7c8a2a7ba3db88b1ae4407ddeb319d7297f263d6f71467e64228ccb1cb041"
   },
   {
-   "p": "anmacha-urwaldlager/models/figuren/rogue.glb",
-   "s": 159668,
-   "h": "1da79f27e2a32445b8335451d71d8abf818ebbf55758c31e2d91bdb78cf05a7e"
+   "p": "anmacha-urwaldlager/models/leute/can.glb",
+   "s": 790632,
+   "h": "5d37b7bb2a19a30d466e91f16b5a1a6d4ad619728c8639743d27984e649314f6"
   },
   {
-   "p": "anmacha-urwaldlager/models/figuren/rogue_hooded.glb",
-   "s": 148804,
-   "h": "fc1c4bc779205a5587ca52820e68ce12f3b45fce5c2e3e0a399618919ee89f93"
+   "p": "anmacha-urwaldlager/models/leute/chantal.glb",
+   "s": 695944,
+   "h": "90d98a8131ffd17084a5d40d4abfc06274f170bbdc07f3ec4ca3a5e774d50264"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Business_Female_01.glb",
-   "s": 608516,
-   "h": "d5cfc821356adc6a82c2e1be110279a2adc6ef22c2d87d379485a9bd2fbb89e2"
+   "p": "anmacha-urwaldlager/models/leute/dieter.glb",
+   "s": 684860,
+   "h": "f85d173686161bafa7115ee70db1b5b0d7aee7c6057587e3981dfa586ce52354"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Business_Male_01.glb",
-   "s": 506568,
-   "h": "79f943c31958bcb33061850700ec78299893d5a0a8a024ac06d1a42bd44df5de"
+   "p": "anmacha-urwaldlager/models/leute/doc.glb",
+   "s": 730560,
+   "h": "fb742a1842da2bf7e51e123ab0d39bc2a3a06555a701e54942852db4f176ab05"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_01.glb",
-   "s": 711116,
-   "h": "cd16a5c182aaf57aa2d7d2195c5f1a4e8ac9cc3c0cb9779e99c33d21c61bee61"
+   "p": "anmacha-urwaldlager/models/leute/gisela.glb",
+   "s": 798180,
+   "h": "a06cfb33f43da2904df18d3d8142ef0f87abf9a63f192b275a83da73931e17cb"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_02.glb",
-   "s": 608768,
-   "h": "e02f9f1fe983dc0a6f64db8fe004170421b2db2217d54f6a7118e6ba61e83eb5"
+   "p": "anmacha-urwaldlager/models/leute/hanno.glb",
+   "s": 797576,
+   "h": "141dc077d59f84591627bf002c961d1d72dfc24a79fd8b5d363812382dda8b01"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_03.glb",
-   "s": 778532,
-   "h": "1ee5cb0b1c10043a4b03ce1d3407f6e48fafba5ca6c69e75e986b87e022bf3db"
+   "p": "anmacha-urwaldlager/models/leute/jule.glb",
+   "s": 707144,
+   "h": "f331d17527766f3dd9206346d6e0a3b866fd7d2bd89b17ca359cc0a57ead9575"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_04.glb",
-   "s": 728812,
-   "h": "0e91fc64fee716b323ac0eb032e558bd65b7f79bb61ebbc169c6e8fd28fdb852"
+   "p": "anmacha-urwaldlager/models/leute/kalle.glb",
+   "s": 703832,
+   "h": "af5a867db36ceecf415ffdad79123b921de945de2a3b0d4748091fbd3076e64b"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_05.glb",
-   "s": 719800,
-   "h": "b030d3b2607d29db8d579f1cd03e5bd0edf6b5f6c04e400d55a4838450d8041b"
+   "p": "anmacha-urwaldlager/models/leute/kev.glb",
+   "s": 736732,
+   "h": "953dd2985619bfbfce8d591ee0a6787737fcc507b3d2644df35912bc53fc77a5"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_06.glb",
-   "s": 620040,
-   "h": "72d07d90388515a046c12b732d4d9c08f4ff93749a80b3d3bf877b0a202cd727"
+   "p": "anmacha-urwaldlager/models/leute/leo.glb",
+   "s": 643468,
+   "h": "11d19621a4ac349cd87b306b6091db1dd0f32ebbfa394ec8a4dc2193ef75eeef"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_07.glb",
-   "s": 718148,
-   "h": "dfe1e1ffd141845f586468cff33f775de7f60e84dbb461d9b78a80bb34291e68"
+   "p": "anmacha-urwaldlager/models/leute/lia.glb",
+   "s": 666404,
+   "h": "03134fe25b504a137e1f9ff8ed0dd5f56b1b5241197b8f9b1f9e6ff327660c2a"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_08.glb",
-   "s": 665056,
-   "h": "a6d9fc3fae57823444312be16a663edaad9123cafc14e96e72c24cdb18444891"
+   "p": "anmacha-urwaldlager/models/leute/lotte.glb",
+   "s": 573932,
+   "h": "35d3d94803f7045506d64a321e5034f044f1c95885014a1857d408cb89b3aeae"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Female_Adult_09.glb",
-   "s": 794120,
-   "h": "71456819ec28d70fae35928da772e9aa404e1f29d25420d63859d1ddb50fc9dc"
+   "p": "anmacha-urwaldlager/models/leute/mandy.glb",
+   "s": 682536,
+   "h": "e9bd0c593b7aee791f3ab921166d2848bf06f5797cf699029b07a7edde2c6e11"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_01.glb",
-   "s": 602256,
-   "h": "9845c1e8c7332c1fe5c01f10769096ed060d2e53efac3d712d8e0b1b535d7d2d"
+   "p": "anmacha-urwaldlager/models/leute/mats.glb",
+   "s": 658348,
+   "h": "22167da0cc6f1a11ab92ef7985d12f4110279317bf3bc4d3864d9f91543469fb"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_02.glb",
-   "s": 619020,
-   "h": "2a27c3a6d3f64e9d1d2d340a679d800c4b1da2d1bbdb83eb3f49b9bfd7d5ef7f"
+   "p": "anmacha-urwaldlager/models/leute/moritz.glb",
+   "s": 643216,
+   "h": "c6b7f3a9a752cc14904134ff3d52f54b564db98f7c2ad4dbf707e59d40d413f1"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_03.glb",
-   "s": 586852,
-   "h": "91520cda9b5c5cf418cf899a607af32d034b6a8cd5c0e55ae3aa2dd8208a00d3"
+   "p": "anmacha-urwaldlager/models/leute/moves-f.glb",
+   "s": 959156,
+   "h": "8d6a42799828ae0c20b60120264ad86929c030803e488e96264f756b69bd1c90"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_04.glb",
-   "s": 610528,
-   "h": "518efa176933918013f5f5a30b4fea17c2b2774a912056b51257a7b2630e98fe"
+   "p": "anmacha-urwaldlager/models/leute/moves-m.glb",
+   "s": 958852,
+   "h": "0708d6856d324d2c04386ea7ec86aa332f385098f38b39077880551a3d412b30"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_05.glb",
-   "s": 600204,
-   "h": "f36299a44bf27f07d3792c3b39f36337d1e241f1cf6d0ec74d4f1a6def270be5"
+   "p": "anmacha-urwaldlager/models/leute/ronny.glb",
+   "s": 656200,
+   "h": "d834c9499ce092036e9d38f8fb2dd926af5707460ae36e5292e2bdba337b0e01"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_06.glb",
-   "s": 674212,
-   "h": "b662cda43bd169c8442421abfeb1725bf7fe0120d2e2632dc62640558c7354fe"
+   "p": "anmacha-urwaldlager/models/leute/svenja.glb",
+   "s": 747356,
+   "h": "b5d98737e1602c2b46dc4fc3e7497eaaecd387dd55524f1816663fdba683e94b"
   },
   {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_07.glb",
-   "s": 524088,
-   "h": "53b0942365b4bd9282d1d881fc98f4481d3c107acb920a7039cdd2333b06dece"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_08.glb",
-   "s": 552280,
-   "h": "bd921850a5a18209d79c686c258bb92830a41fbb1427e47e9b0a74160406ab0b"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_09.glb",
-   "s": 557060,
-   "h": "045dca0375c041d3585356dabc4be43adfaaebb65511a83e0dfb337e2063e2d5"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/menschen/Male_Adult_10.glb",
-   "s": 534148,
-   "h": "678b1da4692c0f82a129d0fc94e851d5da0c6d432be80a669081dbf08ea7a23f"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/menschen/Medical_Male_01.glb",
-   "s": 593752,
-   "h": "a20cbe3fa1452e959245b4b1648694c96667c165d9ff1a7d0300b84bfa45be09"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/menschen/anim.glb",
-   "s": 274576,
-   "h": "7bd174881786e318b7f5df8b8e7d601274c2eb90c0b09d024bc7e501d7df541c"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/menschen/mocap.glb",
-   "s": 479192,
-   "h": "4746c0b8f8482709b575258c79f517bc327ab95f0547c2f82a5bdbb121c12375"
+   "p": "anmacha-urwaldlager/models/leute/tamara.glb",
+   "s": 633440,
+   "h": "3d1267cc6cd5f2a55372a2bc47e3d65cf5499d1a0e845a2e29733c62d55561f6"
   },
   {
    "p": "anmacha-urwaldlager/models/ph.glb",
@@ -17378,34 +17568,9 @@
    "h": "0a1e2c4d6ced3d7791a1724302f959746f04a163654a15ef8f2818051d2ba3cc"
   },
   {
-   "p": "anmacha-urwaldlager/models/set.glb",
-   "s": 1475372,
-   "h": "b4f24c4293180beaeab22871783270ba4830bb9c817f4de7189606807304f534"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/tiere/bat.glb",
-   "s": 130056,
-   "h": "f3ea88c2aef596164549d1efadf460cc6d291505e010b01536182eafd92e12a8"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/tiere/bee.glb",
-   "s": 97724,
-   "h": "f6cf453440bcb44c94a3cb3426e06f9b51632f185a0010f026e8f04986c411b7"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/tiere/crab.glb",
-   "s": 112872,
-   "h": "f601e62de79fe4f1b22c2669799621a9efc7407c8783c905f03b6d968884dfac"
-  },
-  {
-   "p": "anmacha-urwaldlager/models/tiere/frog.glb",
-   "s": 325336,
-   "h": "080037b1919269893476dfc822118ba38322a3c5684db719d0abc59470b0065e"
-  },
-  {
    "p": "anmacha-urwaldlager/style.css",
-   "s": 36429,
-   "h": "dee25a1542332dbaaa4d925cdb5d2d5b919edf1e36f4fe9cf88e2b8903aa4b8a"
+   "s": 45152,
+   "h": "157265240ff3d6a2cbca04b71f497e3a46207756df77a55d6eb10db2cf0d6b51"
   },
   {
    "p": "anmacha-urwaldlager/sw.js",
@@ -17413,44 +17578,144 @@
    "h": "5840e53f03e5144cdee8e86c2f3efb94fccc879080ad7f06966ef10f4b93c658"
   },
   {
-   "p": "anmacha-urwaldlager/textures/bark.jpg",
-   "s": 69663,
-   "h": "bd003bd65be18ae0750f2b26f216f0b7015c2c758ed76e3a6507be9bdef90ce1"
+   "p": "anmacha-urwaldlager/textures/hdr/abend.hdr",
+   "s": 1173154,
+   "h": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34"
   },
   {
-   "p": "anmacha-urwaldlager/textures/ground-dirt.jpg",
-   "s": 66202,
-   "h": "ac49852bf8a4e4e4e2da79a6d8f068aded4eb4e0f6da3ca396d077338af4d65a"
+   "p": "anmacha-urwaldlager/textures/hdr/dunst.hdr",
+   "s": 702293,
+   "h": "3d5b95033feb1fbbe3881ecbbda5e3732dc0476201b0f16c3d430ad69659cc08"
   },
   {
-   "p": "anmacha-urwaldlager/textures/ground-grass.jpg",
-   "s": 76192,
-   "h": "798393c82c4b5d640ab1b524b863277a666d476990720ce0fb991fb40ddd8174"
+   "p": "anmacha-urwaldlager/textures/hdr/nacht.hdr",
+   "s": 1393622,
+   "h": "2b94f1046750f91616b1442236edd233142608c8452f76b4c427a4c2901b352b"
   },
   {
-   "p": "anmacha-urwaldlager/textures/sky-day.jpg",
-   "s": 80538,
-   "h": "3733dad817802ed57763dad8d050a7ff06db25fe1c398b80c9840c1710e5cece"
+   "p": "anmacha-urwaldlager/textures/hdr/tag.hdr",
+   "s": 1435119,
+   "h": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
   },
   {
-   "p": "anmacha-urwaldlager/textures/sky-evening.jpg",
-   "s": 21634,
-   "h": "429eb23321d5617cac4e96cf1a184d2033d64f6ca45bc94590929c8ee8cd4d79"
+   "p": "anmacha-urwaldlager/textures/laub.webp",
+   "s": 646902,
+   "h": "70a2cfd5397ddfa7628f8724c8c60e02038fa80d64019a151b13af13a23cbbd1"
   },
   {
-   "p": "anmacha-urwaldlager/textures/sky-night.jpg",
-   "s": 106684,
-   "h": "9c38a9ee0a67183038d626fe2416115ca4d6b9a2fb12c08ad02c08ee6d2482cb"
+   "p": "anmacha-urwaldlager/textures/laub_n.webp",
+   "s": 598798,
+   "h": "02464d386cd62c0c2e347eb3f6089c6af3f3f6b10d75d7596f29b61f1e263c9b"
   },
   {
-   "p": "anmacha-urwaldlager/textures/studio-floor.jpg",
-   "s": 63154,
-   "h": "2e96f3170286cfa231028d472188572b8b81b19298ed212756b23570aa96a3f1"
+   "p": "anmacha-urwaldlager/textures/pbr/fels_d.webp",
+   "s": 290812,
+   "h": "92d87e00d38f666a767d8645d449bbb049b34162f76ae155aa855308fe143592"
   },
   {
-   "p": "anmacha-urwaldlager/textures/wood.jpg",
-   "s": 30902,
-   "h": "a7d31f39db23cc3689c0bd07e6ac071558fa3b214dbe17099979aeb0c1d9b994"
+   "p": "anmacha-urwaldlager/textures/pbr/fels_n.webp",
+   "s": 135312,
+   "h": "00f3c89f1fa626cbcf7e0c0e60b0b528daac441042de6ddddcdb30775712444c"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/holz_d.webp",
+   "s": 59598,
+   "h": "91f79af58cd7b8442efe4ea0460ebfd9065fc76e9c5750c8f03fa674b2a4ba69"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/holz_n.webp",
+   "s": 46640,
+   "h": "4c36b53558c9a373857e0c4ad20f33457088d844e48728606d9c57621931748b"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/mauer_d.webp",
+   "s": 176660,
+   "h": "5c6f7bf56f4becace000eea579993495a83e409ee4ca8b90c06f9d2fc538a1d5"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/mauer_n.webp",
+   "s": 235698,
+   "h": "2e6d49af42e321f60486d07ddeb39f2448dfbeb5c6a1bfa8c143bee435e14e3c"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/moosgras_d.webp",
+   "s": 169878,
+   "h": "4b131bee43500f5c6f8f622b1cbad490f1c7d7b722950073495171ff10b87567"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/moosgras_n.webp",
+   "s": 386984,
+   "h": "38a882afe528e64e5ddaf14a30546ebbe964b02dcb4940c6d8474667a7b94e3e"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/pflaster_d.webp",
+   "s": 137290,
+   "h": "ceb31e194e75dc1f2f3f33ee5f2ff43b2fb504a4fe614e82ec685937489d9276"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/pflaster_n.webp",
+   "s": 90554,
+   "h": "a62b313a97f655de0877b8e5bc70fa7ef5c3dddec07a722b902549d3a5104b45"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/putz_d.webp",
+   "s": 96916,
+   "h": "364a8e5815e1dc8c339cf727b3f4602f29bbfdc5b5add678971f458f58df3367"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/putz_n.webp",
+   "s": 163936,
+   "h": "0c7c64d6d79db0e1be766e08e272f59b2d8c6d11d5f00f7b46a3571eb1e8dc41"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/rinde_d.webp",
+   "s": 243996,
+   "h": "9482103713a709bb4b2ea1dabd5f4f9d919f347b7bfb426e6e17cf9939b75b0f"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/rinde_n.webp",
+   "s": 222370,
+   "h": "7f11fe7b67b6ccc23004cc992614cf76ae664e381b2a5a67ff01d6ef73da9356"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/sand_d.webp",
+   "s": 228350,
+   "h": "a147763bf3cd0e91908b81efe49cacef934f2a5a02eb4255ad7eb87a6d835ee2"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/sand_n.webp",
+   "s": 207516,
+   "h": "562b1989db59cb1ffaee040cfc5cbc0305104b2c7c742283caca2933e2545587"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/schlamm_d.webp",
+   "s": 166644,
+   "h": "162910f1681df68228d0d221b2d6065a51b4039eafc8402bc452293878b1a930"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/schlamm_n.webp",
+   "s": 222920,
+   "h": "961dc957775499718a6972e954213d32a8d934753fb57e55cf637757eeeab876"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/wald_d.webp",
+   "s": 318498,
+   "h": "dfdf1436c02516bd3a3ef1a63cbbc2dffdd2db302c9f368d055b7c60aa168c3b"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/wald_n.webp",
+   "s": 319152,
+   "h": "23d1f6fcb07afce49225a1144b524c18aa536f7f65f41ff2ce07cda4e9d4909d"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/pbr/wasser_n.jpg",
+   "s": 24782,
+   "h": "5057994f360145bd1ea890c9dc73f8feb9e6d2bac45805d5d577a862007203da"
+  },
+  {
+   "p": "anmacha-urwaldlager/textures/publikum.webp",
+   "s": 93882,
+   "h": "cd920245afe14609687c34ed9246f88b10f399d43c54c9e7d4359e0a4d70bd53"
   },
   {
    "p": "anmacha-urwaldlager/tiktok.js",
@@ -17458,14 +17723,9 @@
    "h": "bfa7fbde0aeb7803a066c049d9b1ddc3d184474bc1f83b2c9d9bcf23635d9f92"
   },
   {
-   "p": "anmacha-urwaldlager/vendor/GLTFLoader.js",
-   "s": 96550,
-   "h": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6"
-  },
-  {
-   "p": "anmacha-urwaldlager/vendor/three.min.js",
-   "s": 603445,
-   "h": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+   "p": "anmacha-urwaldlager/vendor/drei.js",
+   "s": 1345765,
+   "h": "e9a53a66cdc2b0daf4e027de547757d28b6394ca14f66dd408022e62252183f2"
   },
   {
    "p": "beat-studio/card.jpg",
@@ -24719,8 +24979,8 @@
   },
   {
    "p": "games.js",
-   "s": 57447,
-   "h": "6063dcd711026d7c4de829e24d309bc740dd0cdec0bc7e7c8c84c9378b264f9b"
+   "s": 57497,
+   "h": "89242d8dfdc0673829e3342a5b3fad2d1b998ee057ec29786f771cf9a33d4961"
   },
   {
    "p": "groove-arena/assets3d/ava/f-a-brille.glb",
@@ -25824,8 +26084,8 @@
   },
   {
    "p": "guides/anmacha-urwaldlager.json",
-   "s": 25567,
-   "h": "60f94f6102c2b5b326249cf5303e048c54d6251be8f7a9fc8dee65088c4b136d"
+   "s": 28878,
+   "h": "96925d09b2a1e2572a549d80ae9003a603012c5cc257a8869eb246277b4278dd"
   },
   {
    "p": "guides/beat-studio.json",
@@ -44939,8 +45199,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244868,
-   "h": "6470d54b77e120cb1c08d0ff7b7a90d58d0b047f8dbf779ce5ccdd3083329b8b"
+   "s": 244919,
+   "h": "9ae4a89c919df77e50a0fe83859f04349f197d2e0789f5453eb9124122a7d646"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -47934,8 +48194,8 @@
   },
   {
    "p": "thumbs/anmacha-urwaldlager.webp",
-   "s": 47808,
-   "h": "22d516e39f13fceacb9b0667905ebb181b5f24df81d0cd90f6697b5419ae3156"
+   "s": 36386,
+   "h": "b8344b64049bf704287cc6dc02e19e7944dc32e41207167b816916b9c83cb974"
   },
   {
    "p": "thumbs/beat-studio.webp",
@@ -48170,7 +48430,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2201,
-   "h": "3f1fd6b803d137afd4a38abdb2183911f851e13c4a42983d0ce42859f817684c"
+   "h": "f428f7ad1b3061a59ff7c9b90356b3c7a7b2e3f4e302545e707dd95b8ee78ecd"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

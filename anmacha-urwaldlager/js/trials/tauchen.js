@@ -10,9 +10,11 @@
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       // Becken: Boden und Wand, darüber Wasser; im Studio ein Glas-Tank auf der Bühne
       const pit = new T.Group(); sc.add(pit);
-      const floorM = R.mat(studio ? 0x2a4a5a : 0x4a3a22), wallM = new T.MeshLambertMaterial({ color: R.lin(studio ? 0x3a6a7a : 0x5a4628), side: T.DoubleSide });
+      const floorM = R.mat(studio ? 0x4a7a8a : 0x8a7650, { art: 'sand' }), wallM = R.mat(studio ? 0x3a7a8a : 0x7a6a4a, { art: studio ? 'lack' : 'fels', side: T.DoubleSide });
       const fl = new T.Mesh(new T.CircleGeometry(RAD, 40), floorM); fl.rotation.x = -Math.PI / 2; fl.position.y = WY - DEPTH; fl.receiveShadow = true; pit.add(fl);
       const wall = new T.Mesh(new T.CylinderGeometry(RAD, RAD, DEPTH + 0.6, 40, 1, true), wallM); wall.position.y = WY - DEPTH / 2 + 0.3; pit.add(wall);
+      if (!studio) { for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283, s = ctx.rng.range(1.6, 3), f = R.fels(s, s * 1.2, s * 0.8, i, 0x7a7258); f.position.set(Math.cos(a) * (RAD - 0.05), WY - DEPTH + ctx.rng.range(0, DEPTH - 1), Math.sin(a) * (RAD - 0.05)); f.rotation.y = i; pit.add(f); } sc.add(A.instanced('fl_gras', Array.from({ length: 90 }, () => { const a = ctx.rng.next() * 6.28, r = Math.sqrt(ctx.rng.next()) * (RAD - 0.6); return { x: Math.cos(a) * r, y: WY - DEPTH - 0.03, z: Math.sin(a) * r, ry: a * 5, s: ctx.rng.range(0.8, 2) }; }), 0.8, { tint: true })); }
+      { const st = R.strahlen && R.quality() !== 'low' ? new T.Group() : null; if (st) { const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { t: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform float t; void main(){ float s = smoothstep(.0, .5, u.x) * smoothstep(1., .5, u.x); gl_FragColor = vec4(vec3(.5, .62, .3) * s * u.y * (.16 + .05 * sin(t * 1.3 + u.x * 9.)), 1.); }' }); for (let i = 0; i < 7; i++) { const p = new T.Mesh(new T.PlaneGeometry(ctx.rng.range(0.6, 1.5), DEPTH), m); p.position.set(ctx.rng.range(-4, 4), WY - DEPTH / 2 - 0.02, ctx.rng.range(-4, 4)); p.rotation.set(0.18, i * 0.9, 0.14); st.add(p); } sc.add(st); ctx.stage.updaters.push((d, t) => { m.uniforms.t.value = ctx.t; }); } }
       if (studio) {
         const rim = new T.Mesh(new T.TorusGeometry(RAD, 0.18, 8, 48), R.mat(0xc0c8d0)); rim.rotation.x = Math.PI / 2; rim.position.y = WY + 0.6; pit.add(rim);
         const glass = new T.Mesh(new T.CylinderGeometry(RAD + 0.05, RAD + 0.05, 1.6, 40, 1, true), new T.MeshLambertMaterial({ color: 0xaaddff, transparent: true, opacity: 0.18, side: T.DoubleSide })); glass.position.y = WY - 0.2; pit.add(glass);
@@ -24,7 +26,7 @@
       }
       // Grund: Felsen, Wasserpflanzen, alte Kisten
       for (let i = 0; i < 14; i++) { const a = ctx.rng.next() * 6.28, r = ctx.rng.range(1, RAD - 1); const p = A.sized(ctx.rng.pick(['rock_big_1', 'rock_medium_2', 'garden_plant_1', 'grass_green_group', 'kd_barrel_large', 'kd_crates_stacked']), ctx.rng.range(0.5, 1.4)); p.position.set(Math.cos(a) * r, WY - DEPTH, Math.sin(a) * r); p.rotation.y = a; sc.add(p); }
-      const water = R.water(RAD * 2, RAD * 2, studio ? 0x2a8aa8 : 0x5a7a3a, 0.82); water.geometry = new T.CircleGeometry(RAD, 40, 0, Math.PI * 2); water.material.side = T.DoubleSide; water.position.y = WY; ctx.stage.add(water);
+      const water = R.water(RAD * 2, RAD * 2, studio ? 0x2a8aa8 : 0x5a7a3a, 0.82); water.geometry = new T.CircleGeometry(RAD, 64); water.material.side = T.DoubleSide; water.position.y = WY; ctx.stage.add(water);
       // Sterne am Grund
       ctx.starObjs = [];
       for (let i = 0; i < ctx.max; i++) {
@@ -35,7 +37,7 @@
       ctx.eels = [];
       const ne = Math.round(3 * ctx.k + (ctx.short ? 1 : 0));
       for (let i = 0; i < ne; i++) {
-        const f = A.sized('fish', 0.9, 'xz'); sc.add(f);
+        const f = UL.Tiere.fisch(1.2, true); sc.add(f);
         ctx.eels.push({ o: f, r: ctx.rng.range(2, RAD - 1.5), y: WY - ctx.rng.range(1, DEPTH - 0.5), a: ctx.rng.next() * 6.28, sp: ctx.rng.range(0.25, 0.45) * ctx.k * (i % 2 ? 1 : -1) });
       }
       ctx.pos = new T.Vector3(0, WY, -RAD + 1.5); ctx.vel = new T.Vector3(); ctx.yaw = 0; ctx.air = 1; ctx.stun = 0;
@@ -77,9 +79,9 @@
       // Figur: waagerecht schwimmen, an der Oberfläche aufrecht
       const fig = ctx.player.root; fig.position.copy(p).add(new T.Vector3(0, under ? -0.4 : -1.25, 0));
       const hv = Math.hypot(v.x, v.z); if (hv > 0.2) fig.rotation.y = UL.angDamp(fig.rotation.y, Math.atan2(v.x, v.z), 6, dt);
-      fig.rotation.x = UL.damp(fig.rotation.x, under ? 1.25 : 0.3, 5, dt);
+      fig.rotation.x = UL.damp(fig.rotation.x, under ? UL.clamp(-v.y * 0.3, -0.7, 0.8) : 0.12, 5, dt);
       ctx.player.swim = under;
-      ctx.player.move(under ? 1.2 + hv * 0.3 : hv > 0.3 ? 1.4 : 0);
+      ctx.player.set(under ? (hv > 0.35 || v.y < -0.5 ? 'schwimm' : 'tret') : hv > 0.3 ? 'brust' : 'tret');
       // Sterne einsammeln
       for (const s of ctx.starObjs) { if (!s.visible) continue; s.rotation.y += dt * 1.5; }
       if (hook && ctx.stun <= 0) { ctx.player.reach('r', hook.position); if (ctx.work(hook, dt, { kind: 'hold', need: 0.75 * ctx.k, icon: '🪝', label: 'Karabiner öffnen' })) { hook.visible = false; ctx.addStar(hook.position); } } else { ctx.player.reach('r', null); ctx.overlay(ctx.t < 7 ? `<div class="lbl">${UL.In.glyph('ok')} abtauchen · ${UL.In.glyph('alt')} auftauchen und Luft holen</div>` : ''); }

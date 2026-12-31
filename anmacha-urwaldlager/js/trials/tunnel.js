@@ -25,25 +25,14 @@
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       sc.background = R.lin(0x020302); sc.fog = new T.Fog(R.lin(0x020302), 1, 11);
-      sc.add(new T.AmbientLight(0xffffff, 0.16));
+      sc.add(new T.AmbientLight(0xfff0dc, 0.9));
       const W = ctx.short ? 5 : 7, Hh = ctx.short ? 4 : 5;
       ctx.W = W; ctx.H = Hh; ctx.cells = maze(W, Hh, ctx.rng);
       const ox = -W * CS / 2, oz = -Hh * CS / 2; ctx.ox = ox; ctx.oz = oz;
       // Erd-/Bretter-Textur mit Wurzeln, Steinen und Schleimspuren
-      const tex = (base, dark, lite, slime) => {
-        const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-        g.fillStyle = base; g.fillRect(0, 0, 128, 128);
-        for (let i = 0; i < 900; i++) { g.fillStyle = Math.random() < 0.5 ? dark : lite; g.globalAlpha = Math.random() * 0.35; g.fillRect(Math.random() * 128, Math.random() * 128, 1 + Math.random() * 3, 1 + Math.random() * 2); }
-        g.globalAlpha = 0.5; g.strokeStyle = dark; g.lineWidth = 2;
-        for (let i = 0; i < 6; i++) { g.beginPath(); let x = Math.random() * 128, y = 0; g.moveTo(x, y); while (y < 128) { x += (Math.random() - 0.5) * 14; y += 10; g.lineTo(x, y); } g.stroke(); }
-        g.globalAlpha = 0.55; g.fillStyle = slime; for (let i = 0; i < 5; i++) { const x = Math.random() * 128, h = 20 + Math.random() * 60; g.fillRect(x, 0, 3 + Math.random() * 4, h); g.beginPath(); g.arc(x + 3, h, 4, 0, 7); g.fill(); }
-        g.globalAlpha = 1; const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; return t;
-      };
-      const wallT = studio ? tex('#4a4652', '#24222a', '#6a6672', '#6fdc3a') : tex('#6a5236', '#3a2a18', '#8a6a44', '#7aa23a');
-      const floorT = studio ? tex('#2e2c36', '#18171e', '#45424e', '#5aa02a') : tex('#4e3c26', '#2a1e10', '#6a5232', '#5a7a2a'); floorT.repeat.set(6, 5);
-      const wallM = new T.MeshLambertMaterial({ map: wallT }), floorM = new T.MeshLambertMaterial({ map: floorT });
+      const wallM = R.mat(studio ? 0x6a6678 : 0x9a7a56, { art: 'erde' }), floorM = R.mat(studio ? 0x4a4858 : 0x7a5e40, { art: 'erde', roughness: 0.6 });
       const floor = new T.Mesh(new T.PlaneGeometry(W * CS + 1, Hh * CS + 1), floorM); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 0); floor.receiveShadow = true; sc.add(floor);
-      const ceil = new T.Mesh(new T.PlaneGeometry(W * CS + 1, Hh * CS + 1), R.mat(studio ? 0x1a1a22 : 0x3a2a18)); ceil.rotation.x = Math.PI / 2; ceil.position.y = HT; sc.add(ceil);
+      const ceil = new T.Mesh(new T.PlaneGeometry(W * CS + 1, Hh * CS + 1), R.mat(studio ? 0x3a3a46 : 0x7a5e44, { art: 'holz' })); ceil.rotation.x = Math.PI / 2; ceil.position.y = HT; sc.add(ceil);
       // Wände sammeln (Kollision + Instanzen)
       ctx.walls = [];
       const addW = (x, z, w, d) => ctx.walls.push({ x, z, w, d });
@@ -54,26 +43,27 @@
         if (y === Hh - 1 && c.s) addW(cx, cz + CS / 2, CS + WT, WT);
         if (x === W - 1 && c.e) addW(cx + CS / 2, cz, WT, CS + WT);
       }
-      const im = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), wallM, ctx.walls.length), M = new T.Matrix4();
+      const im = new T.InstancedMesh(R.rauBox(0.14, 5), wallM, ctx.walls.length), M = new T.Matrix4();
       ctx.walls.forEach((w, i) => { M.compose(new T.Vector3(w.x, HT / 2, w.z), new T.Quaternion(), new T.Vector3(w.w, HT, w.d)); im.setMatrixAt(i, M); });
       im.receiveShadow = true; sc.add(im);
       // Wurzeln/Stützbalken für Atmosphäre
-      for (let i = 0; i < W * Hh / 2; i++) { const b = new T.Mesh(new T.CylinderGeometry(0.05, 0.07, HT, 5), R.mat(studio ? 0x8a8f99 : 0x6b4426)); b.position.set(ox + ctx.rng.int(0, W) * CS, HT / 2, oz + ctx.rng.int(0, Hh) * CS); sc.add(b); }
+      for (let i = 0; i < W * Hh / 2; i++) { const b = new T.Mesh(new T.CylinderGeometry(0.06, 0.08, HT, 20), R.mat(studio ? 0x8a8f99 : 0x7a5a3c, { art: studio ? 'metall' : 'rinde' })); b.position.set(ox + ctx.rng.int(0, W) * CS, HT / 2, oz + ctx.rng.int(0, Hh) * CS); sc.add(b); }
       // Hängende Wurzeln, Spinnweben, Schleimtropfen an der Decke
-      const rootM = R.mat(studio ? 0x6a6a72 : 0x5a3a1e), webM = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, wireframe: true, side: T.DoubleSide });
-      const slimeM = new T.MeshLambertMaterial({ color: R.lin(0x7adc3a), emissive: R.lin(0x1a4a0a) });
+      const rootM = R.mat(studio ? 0x6a6a72 : 0x8a6a48, { art: 'rinde' }), webM = new T.LineBasicMaterial({ color: 0xe8ece6, transparent: true, opacity: 0.4 });
+      const webG = (() => { const p = [], N = 6, W = (k, w) => { const a = k / N * Math.PI / 2, r = 0.075 * w * (1 - 0.12 * Math.sin((k % 1) * Math.PI)); return [Math.cos(a) * r, Math.sin(a) * r, 0]; }; for (let k = 0; k <= N; k++) p.push(0, 0, 0, ...W(k, 6)); for (let w = 1; w < 7; w++) for (let k = 0; k < N; k++) for (let h = 0; h < 4; h++) p.push(...W(k + h / 4, w), ...W(k + (h + 1) / 4 - (h === 3 ? 1e-6 : 0), w)); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); return g; })();
+      const slimeM = new T.MeshPhysicalMaterial({ color: R.lin(0x6ab830), emissive: R.lin(0x0a2404), roughness: 0.12, clearcoat: 1 });
       for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) {
         const cx = ox + x * CS + CS / 2, cz = oz + y * CS + CS / 2;
-        for (let k = 0; k < 3; k++) { const l = ctx.rng.range(0.15, 0.5), r = new T.Mesh(new T.CylinderGeometry(0.012, 0.025, l, 4), rootM); r.position.set(cx + ctx.rng.range(-0.8, 0.8), HT - l / 2, cz + ctx.rng.range(-0.8, 0.8)); r.rotation.z = ctx.rng.range(-0.4, 0.4); sc.add(r); }
-        if (ctx.rng.next() < 0.5) { const w = new T.Mesh(new T.CircleGeometry(0.4, 8, 0, Math.PI / 2), webM); w.position.set(cx + (ctx.rng.next() < 0.5 ? -1 : 1) * (CS / 2 - 0.16), HT - 0.05, cz + (ctx.rng.next() < 0.5 ? -1 : 1) * (CS / 2 - 0.16)); w.rotation.set(Math.PI / 2, 0, ctx.rng.int(0, 3) * Math.PI / 2); sc.add(w); }
-        if (ctx.rng.next() < 0.6) { const d = new T.Mesh(new T.SphereGeometry(0.04, 6, 4), slimeM); d.scale.y = 1.8; d.position.set(cx + ctx.rng.range(-0.7, 0.7), HT - 0.04, cz + ctx.rng.range(-0.7, 0.7)); sc.add(d); }
+        for (let k = 0; k < 3; k++) { const l = ctx.rng.range(0.15, 0.5), r = new T.Mesh(new T.CylinderGeometry(0.004, 0.02, l, 12), rootM); r.position.set(cx + ctx.rng.range(-0.8, 0.8), HT - l / 2, cz + ctx.rng.range(-0.8, 0.8)); r.rotation.z = ctx.rng.range(-0.4, 0.4); sc.add(r); }
+        if (ctx.rng.next() < 0.5) { const w = new T.LineSegments(webG, webM); w.position.set(cx + (ctx.rng.next() < 0.5 ? -1 : 1) * (CS / 2 - 0.16), HT - 0.05, cz + (ctx.rng.next() < 0.5 ? -1 : 1) * (CS / 2 - 0.16)); w.rotation.set(Math.PI / 2, 0, ctx.rng.int(0, 3) * Math.PI / 2); sc.add(w); }
+        if (ctx.rng.next() < 0.6) { const d = new T.Mesh(new T.SphereGeometry(0.04, 20, 14), slimeM); d.scale.y = 1.8; d.position.set(cx + ctx.rng.range(-0.7, 0.7), HT - 0.04, cz + ctx.rng.range(-0.7, 0.7)); sc.add(d); }
       }
       // Sackgassen → Sterne
       const dead = [];
       for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) { const c = ctx.cells[y * W + x]; const open = ['n', 's', 'e', 'w'].filter(d => !c[d]).length; if (open === 1 && (x + y) > 1) dead.push([x, y]); }
       const spots = ctx.rng.shuffle(dead);
       while (spots.length < ctx.max) spots.push([ctx.rng.int(1, W - 1), ctx.rng.int(1, Hh - 1)]);
-      ctx.starObjs = spots.slice(0, ctx.max).map(([x, y]) => { const s = R.star(0.32); s.material = new T.MeshBasicMaterial({ color: R.lin(0xffd23a) }); s.position.set(ox + x * CS + CS / 2, 0.45, oz + y * CS + CS / 2); s.userData.cell = [x, y]; sc.add(s); return s; });
+      ctx.starObjs = spots.slice(0, ctx.max).map(([x, y]) => { const s = R.star(0.32);  s.position.set(ox + x * CS + CS / 2, 0.45, oz + y * CS + CS / 2); s.userData.cell = [x, y]; sc.add(s); return s; });
       // Gekrabbel: Käfer am Boden und an den Wänden, Fledermäuse, Krabben
       const nb = Math.round(110 * ctx.k);
       ctx.bugs = UL.Trials.bugs(sc, nb, 0x2a1a0a);
@@ -82,13 +72,13 @@
       ctx.crit = [];
       for (let i = 0; i < Math.round(5 * ctx.k); i++) { const bat = new A.Animal(i % 2 ? 'bat' : 'crab', i % 2 ? 0.4 : 0.3); const x = ctx.rng.int(0, W - 1), y = ctx.rng.int(0, Hh - 1); bat.root.position.set(ox + x * CS + CS / 2, i % 2 ? 0.8 : 0, oz + y * CS + CS / 2); sc.add(bat.root); ctx.crit.push({ a: bat, fly: i % 2 === 1, ph: ctx.rng.next() * 6, home: bat.root.position.clone() }); }
       // Stirnlampe
-      const lamp = ctx.lamp = new T.SpotLight(R.lin(0xfff2d0), 4.2, 14, 0.66, 0.5, 1.1); sc.add(lamp, lamp.target);
-      const glow = new T.PointLight(R.lin(0xffe0a0), 0.8, 4); sc.add(glow); ctx.glow = glow;
+      const lamp = ctx.lamp = new T.SpotLight(R.lin(0xfff2d0), 7.5, 15, 0.7, 0.6, 1.3); sc.add(lamp, lamp.target);
+      const glow = new T.PointLight(R.lin(0xffe0a0), 1.3, 4.5); sc.add(glow); ctx.glow = glow;
       ctx.pos = new T.Vector3(ox + CS / 2, 0.55, oz + CS / 2); ctx.yaw = Math.PI; ctx.ekel = 0; ctx.panic = 0; ctx.pitch = 0;
       // Eingang mit Moderatoren (draußen am Tunnelanfang, Licht von oben)
       ctx.hostPos.set(ox + CS / 2 - 1.1, 0, oz - 2.6); ctx.hostRy = 0.3;
-      const hl = new T.PointLight(0xffffff, 1.2, 8); hl.position.set(ox + CS / 2, 3, oz - 2); sc.add(hl);
-      const pad = new T.Mesh(new T.PlaneGeometry(6, 4), R.mat(studio ? 0x2a2833 : 0x4f9a3a)); pad.rotation.x = -Math.PI / 2; pad.position.set(ox + CS / 2, 0.01, oz - 2.5); sc.add(pad);
+      const hl = new T.PointLight(0xffe8c8, 9, 11); hl.position.set(ox + CS / 2, 3, oz - 2); sc.add(hl);
+      const pad = new T.Mesh(new T.PlaneGeometry(6, 4), R.mat(studio ? 0x2a2833 : 0x6a5a40, { art: 'erde' })); pad.rotation.x = -Math.PI / 2; pad.position.set(ox + CS / 2, 0.01, oz - 2.5); sc.add(pad);
       ctx.player.root.position.set(ox + CS / 2 + 0.6, 0, oz - 1.8); ctx.player.root.rotation.y = Math.PI;
       ctx.intro = { pos: new T.Vector3(ox + CS / 2 + 2, 2, oz - 5.5), look: new T.Vector3(ox + CS / 2, 0.5, oz) };
       ctx.cam.position.set(ox + CS / 2, 2, oz - 6); ctx.cam.lookAt(ox + CS / 2, 0.5, oz);

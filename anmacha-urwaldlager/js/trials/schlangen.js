@@ -7,39 +7,37 @@
 
   UL.Trials.reg('schlangen', {
     orbit: true, relMove: true, walkIn: false,
-    env: (theme) => theme === 'studio' ? { radius: 15 } : { tod: 'day', radius: 16, clear: [{ x: 0, z: 0, r: 8 }], seed: 37 },
+    env: (theme) => theme === 'studio' ? { radius: 15 } : { tod: 'day', radius: 16, clear: [{ x: 0, z: 0, r: 8 }], seed: 37, y: -0.3 },
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
       // Grube: Erdboden, Lehmwand ringsum, Holzrand
-      const floor = new T.Mesh(new T.CircleGeometry(RAD + 0.4, 40), R.mat(studio ? 0x5a4a3a : 0x6a5032)); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.02; floor.receiveShadow = true; sc.add(floor);
+      const floor = new T.Mesh(new T.CircleGeometry(RAD + 0.4, 40), R.mat(studio ? 0x8a7458 : 0x9a7a54, { art: 'sand' })); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.02; floor.receiveShadow = true; sc.add(floor);
       const wall = new T.Mesh(new T.CylinderGeometry(RAD + 0.4, RAD + 0.4, 1.6, 40, 1, true), new T.MeshLambertMaterial({ color: R.lin(studio ? 0x4a4652 : 0x5a3e22), side: T.BackSide })); wall.position.y = 0.8; sc.add(wall);
       const rim = new T.Mesh(new T.TorusGeometry(RAD + 0.5, 0.16, 6, 48), R.mat(studio ? 0xc8a040 : 0x7a5230)); rim.rotation.x = Math.PI / 2; rim.position.y = 1.6; sc.add(rim);
-      for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, p = new T.Mesh(new T.CylinderGeometry(0.1, 0.12, 2.2, 6), R.mat(0x5a3a1e)); p.position.set(Math.cos(a) * (RAD + 0.55), 1.1, Math.sin(a) * (RAD + 0.55)); sc.add(p); }
+      for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, p = new T.Mesh(new T.CylinderGeometry(0.1, 0.12, 2.2, 20), R.mat(0x5a3a1e)); p.position.set(Math.cos(a) * (RAD + 0.55), 1.1, Math.sin(a) * (RAD + 0.55)); sc.add(p); }
       // Steine und Äste als Deko (nicht begehbar)
       ctx.solid = [];
-      for (let i = 0; i < 6; i++) { const a = rng.range(0, 6.28), d = rng.range(2, RAD - 1), x = Math.cos(a) * d, z = Math.sin(a) * d; const s = new T.Mesh(new T.DodecahedronGeometry(rng.range(0.35, 0.55)), R.mat(0x7a756c)); s.position.set(x, 0.2, z); s.scale.y = 0.6; s.castShadow = true; sc.add(s); ctx.solid.push({ x, z, r: 0.55 }); }
+      for (let i = 0; i < 6; i++) { const a = rng.range(0, 6.28), d = rng.range(2, RAD - 1), x = Math.cos(a) * d, z = Math.sin(a) * d; const k = rng.range(0.8, 1.2), s = R.fels(k, k * 0.7, k, i, 0x8a8272); s.position.set(x, 0.12, z); sc.add(s); ctx.solid.push({ x, z, r: 0.55 }); }
       // Körbe: hinter manchen liegt ein Stern, in manchen eine Schlange
       ctx.baskets = [];
       const nB = ctx.max + 3, weave = R.mat(studio ? 0xd8b060 : 0xb08850), lidM = R.mat(studio ? 0xc09848 : 0x9a7440);
       for (let i = 0; i < nB; i++) {
         const a = i / nB * Math.PI * 2 + rng.range(-0.15, 0.15), d = i % 2 ? rng.range(2.4, 3.6) : rng.range(4.2, RAD - 0.7), x = Math.cos(a) * d, z = Math.sin(a) * d;
         const g = new T.Group(); g.position.set(x, 0, z);
-        const b = new T.Mesh(new T.CylinderGeometry(0.34, 0.26, 0.5, 12), weave); b.position.y = 0.25; b.castShadow = true; g.add(b);
-        const lid = new T.Mesh(new T.CylinderGeometry(0.37, 0.37, 0.08, 12), lidM); lid.position.y = 0.54; g.add(lid);
+        const b = new T.Mesh(new T.CylinderGeometry(0.34, 0.26, 0.5, 32), weave); b.position.y = 0.25; b.castShadow = true; g.add(b);
+        const lid = new T.Mesh(new T.CylinderGeometry(0.37, 0.37, 0.08, 32), lidM); lid.position.y = 0.54; g.add(lid);
         sc.add(g); ctx.baskets.push({ g, lid, x, z, open: 0, done: false, star: false });
       }
       rng.shuffle(ctx.baskets).slice(0, ctx.max).forEach(b => b.star = true);
       // Schlangen: Glieder als Instanzen (eine Zeichnung für alle), Kopf mit Augen
       const nS = Math.round((ctx.short ? 7 : 11) * ctx.k);
-      const segG = new T.SphereGeometry(0.105, 9, 6); segG.scale(1, 0.8, 1.15);
-      ctx.segIM = new T.InstancedMesh(segG, new T.MeshLambertMaterial({ color: 0xffffff }), nS * SEG); sc.add(ctx.segIM);
+      const segG = new T.SphereGeometry(0.105, 20, 14); segG.scale(1, 0.8, 1.15);
+      ctx.segIM = new T.InstancedMesh(segG, UL.Tiere.schuppen(), nS * SEG); sc.add(ctx.segIM);
       const COLS = [0x3a6a2a, 0x8a6a2a, 0x2a4a3a, 0x6a4a2a, 0x4a7a3a], cl = new T.Color();
       ctx.snakes = [];
       for (let i = 0; i < nS; i++) {
         const a = rng.range(0, 6.28), d = rng.range(1.5, RAD - 1), col = COLS[i % COLS.length];
-        const head = new T.Group(); const hm = new T.Mesh(new T.SphereGeometry(0.15, 10, 8), R.mat(col)); hm.scale.set(1, 0.7, 1.4); head.add(hm);
-        for (const s of [-1, 1]) { const e = new T.Mesh(new T.SphereGeometry(0.03, 6, 4), new T.MeshBasicMaterial({ color: 0xffe040 })); e.position.set(s * 0.08, 0.05, 0.12); head.add(e); }
-        const tongue = new T.Mesh(new T.BoxGeometry(0.02, 0.01, 0.16), new T.MeshBasicMaterial({ color: 0xd02030 })); tongue.position.set(0, -0.02, 0.24); head.add(tongue);
+        const head = UL.Tiere.schlangenkopf(col), tongue = head.userData.zunge;
         sc.add(head);
         const sn = { head, tongue, x: Math.cos(a) * d, z: Math.sin(a) * d, dir: rng.range(0, 6.28), alert: 0, strike: 0, cool: 0, ph: rng.range(0, 6), trail: [] };
         for (let k = 0; k < SEG; k++) { sn.trail.push({ x: sn.x, z: sn.z }); cl.set(k % 5 === 2 ? 0xc8a850 : k % 5 === 4 ? 0x1c1a10 : col).convertSRGBToLinear(); ctx.segIM.setColorAt(i * SEG + k, cl); }

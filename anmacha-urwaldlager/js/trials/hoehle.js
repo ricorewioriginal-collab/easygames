@@ -12,14 +12,12 @@
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
       sc.background = R.lin(0x010101); sc.fog = new T.Fog(R.lin(0x010101), 9, 20);
-      ctx.amb = new T.AmbientLight(0x9ab0d0, 0.6); sc.add(ctx.amb);
+      ctx.amb = new T.AmbientLight(0x9ab0d0, 5.5); sc.add(ctx.amb);
       const W = ctx.short ? 5 : 8, H = ctx.short ? 4 : 6;
       ctx.W = W; ctx.H = H; ctx.cells = UL.Trials.maze(W, H, rng);
       const ox = -W * CS / 2, oz = -H * CS / 2; ctx.ox = ox; ctx.oz = oz;
       // Felsboden und -wände (Rauschen-Textur, Wände als Instanzen mit etwas Unregelmäßigkeit)
-      const tex = (a, b, rep) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = a; g.fillRect(0, 0, 128, 128); for (let i = 0; i < 1400; i++) { g.fillStyle = Math.random() < 0.5 ? b : '#000'; g.globalAlpha = Math.random() * 0.3; const s = 1 + Math.random() * 5; g.fillRect(Math.random() * 128, Math.random() * 128, s, s * 0.7); } const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, rep); return t; };
-      const rockM = new T.MeshLambertMaterial({ map: tex(studio ? '#45424e' : '#5e5448', studio ? '#6a6672' : '#8a7a66', 1) });
-      const floor = new T.Mesh(new T.PlaneGeometry(W * CS + 2, H * CS + 6), new T.MeshLambertMaterial({ map: tex(studio ? '#2e2c36' : '#3e362c', '#5a5040', 8) })); floor.rotation.x = -Math.PI / 2; floor.position.z = -2; floor.receiveShadow = true; sc.add(floor);
+      const rockM = R.mat(studio ? 0x6a6878 : 0x9a8a74, { art: 'fels' }); const floor = new T.Mesh(new T.PlaneGeometry(W * CS + 2, H * CS + 6), R.mat(studio ? 0x4a4858 : 0x7a6a54, { art: 'erde' })); floor.rotation.x = -Math.PI / 2; floor.position.z = -2; floor.receiveShadow = true; sc.add(floor);
       ctx.walls = [];
       const addW = (x, z, w, d) => ctx.walls.push({ x, z, w, d });
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -29,16 +27,16 @@
         if (y === H - 1 && c.s) addW(cx, cz + CS / 2, CS + WT, WT);
         if (x === W - 1 && c.e) addW(cx + CS / 2, cz, WT, CS + WT);
       }
-      const im = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), rockM, ctx.walls.length), M = new T.Matrix4(), Q = new T.Quaternion();
+      const im = new T.InstancedMesh(R.rauBox(0.16, 2), rockM, ctx.walls.length), M = new T.Matrix4(), Q = new T.Quaternion();
       ctx.walls.forEach((w, i) => { Q.setFromAxisAngle(new T.Vector3(0, 1, 0), rng.range(-0.06, 0.06)); M.compose(new T.Vector3(w.x, HT / 2, w.z), Q, new T.Vector3(w.w, HT * rng.range(0.92, 1.1), w.d)); im.setMatrixAt(i, M); });
       im.receiveShadow = true; sc.add(im);
       // Felsbrocken an den Wandecken (wirkt wie Höhle statt Mauer)
-      const bo = new T.InstancedMesh(new T.DodecahedronGeometry(0.5, 0), rockM, (W + 1) * (H + 1));
+      const bo = new T.InstancedMesh(R.felsGeo(2, 9).clone().scale(0.62, 0.62, 0.62), rockM, (W + 1) * (H + 1));
       for (let y = 0, i = 0; y <= H; y++) for (let x = 0; x <= W; x++, i++) { Q.setFromAxisAngle(new T.Vector3(0, 1, 0), rng.range(0, 6)); const s = rng.range(0.8, 1.2); M.compose(new T.Vector3(ox + x * CS, HT * 0.45, oz + y * CS), Q, new T.Vector3(s, HT * 1.05, s)); bo.setMatrixAt(i, M); }
       sc.add(bo);
       // Tropfsteine
-      const stM = R.mat(studio ? 0x6a6672 : 0x8a7a66);
-      for (let i = 0; i < W * H; i++) { const s = new T.Mesh(new T.ConeGeometry(rng.range(0.08, 0.18), rng.range(0.4, 1.1), 6), stM); s.position.set(ox + rng.int(0, W - 1) * CS + CS / 2 + rng.range(-0.9, 0.9), 0, oz + rng.int(0, H - 1) * CS + CS / 2 + rng.range(-0.9, 0.9)); s.position.y = s.geometry.parameters.height / 2; sc.add(s); }
+      const stM = R.mat(studio ? 0x8a8698 : 0xb09c80, { art: 'fels', roughness: 0.45 });
+      for (let i = 0; i < W * H; i++) { const s = new T.Mesh(new T.ConeGeometry(rng.range(0.1, 0.2), rng.range(0.4, 1.1), 14, 5), stM); s.position.set(ox + rng.int(0, W - 1) * CS + CS / 2 + rng.range(-0.9, 0.9), 0, oz + rng.int(0, H - 1) * CS + CS / 2 + rng.range(-0.9, 0.9)); s.position.y = s.geometry.parameters.height / 2; sc.add(s); }
       // Sterne: nur im Licht zu sehen (keine Leuchtwirkung), bevorzugt in Sackgassen
       const dead = [];
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = ctx.cells[y * W + x]; if (['n', 's', 'e', 'w'].filter(d => !c[d]).length === 1 && x + y > 0) dead.push([x, y]); }
@@ -48,7 +46,7 @@
       const cellPos = ([x, y]) => [ox + x * CS + CS / 2, oz + y * CS + CS / 2];
       ctx.starObjs = spots.slice(0, ctx.max).map(c => { const s = R.star(0.34); s.material = goldM; s.children.forEach(k => k.visible = false); const [x, z] = cellPos(c); s.position.set(x, 0.9, z); s.userData.cell = c; sc.add(s); return s; });
       // Ersatzbatterien
-      ctx.batts = spots.slice(ctx.max, ctx.max + 3).map(c => { const g = new T.Group(); const b = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.3, 10), new T.MeshLambertMaterial({ color: R.lin(0x30c050), emissive: R.lin(0x0a3a10) })); b.rotation.z = Math.PI / 2; b.position.y = 0.12; g.add(b); const [x, z] = cellPos(c); g.position.set(x + 0.5, 0, z); g.userData.cell = c; sc.add(g); return g; });
+      ctx.batts = spots.slice(ctx.max, ctx.max + 3).map(c => { const g = new T.Group(); const b = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.3, 20), new T.MeshLambertMaterial({ color: R.lin(0x30c050), emissive: R.lin(0x0a3a10) })); b.rotation.z = Math.PI / 2; b.position.y = 0.12; g.add(b); const [x, z] = cellPos(c); g.position.set(x + 0.5, 0, z); g.userData.cell = c; sc.add(g); return g; });
       // Fledermäuse an der Decke (rote Augen leuchten schwach im Dunkeln)
       ctx.bats = [];
       const eyeM = new T.SpriteMaterial({ color: 0xff3020, transparent: true, opacity: 0.7, depthWrite: false, blending: T.AdditiveBlending });
@@ -59,14 +57,14 @@
         ctx.bats.push({ a, e, home: a.root.position.clone(), wake: 0, fly: 0, ph: rng.range(0, 6), gone: false });
       }
       // Taschenlampe (Lichtkegel in Blickrichtung) und schwaches Eigenlicht
-      ctx.lamp = new T.SpotLight(R.lin(0xfff0d0), 6.5, 16, 0.62, 0.5, 0.9); sc.add(ctx.lamp, ctx.lamp.target);
-      ctx.glow = new T.PointLight(R.lin(0xffe0a0), 1.3, 6); sc.add(ctx.glow);
+      ctx.lamp = new T.SpotLight(R.lin(0xfff0d0), 46, 18, 0.64, 0.55, 1.15); sc.add(ctx.lamp, ctx.lamp.target);
+      ctx.glow = new T.PointLight(R.lin(0xffe0a0), 5, 7); sc.add(ctx.glow);
       ctx.on = true; ctx.batt = 1; ctx.panic = 0;
       // Eingang
       const [ex, ez] = cellPos([0, 0]);
       ctx.player.root.position.set(ex, 0, ez - CS * 0.9); ctx.player.root.rotation.y = 0;
       ctx.hostPos.set(ex - 1.6, 0, oz - 3.2); ctx.hostRy = 0.4;
-      const hl = new T.PointLight(0xffffff, 1.1, 7); hl.position.set(ex - 1, 3, oz - 3.5); sc.add(hl);
+      const hl = new T.PointLight(0xffe8c8, 9, 11); hl.position.set(ex - 1, 3, oz - 3.5); sc.add(hl);
       ctx.intro = { pos: new T.Vector3(ex + 1.5, 2.2, oz - 6), look: new T.Vector3(ex, 0.8, oz) };
       ctx.cam.position.set(ex, 2.4, oz - 6.5); ctx.cam.lookAt(ex, 0.8, oz);
     },
@@ -92,8 +90,8 @@
       if (ctx.on) ctx.batt = Math.max(0, ctx.batt - dt / (ctx.short ? 34 : 46) * ctx.k);
       const lit = ctx.on ? (ctx.batt > 0.15 ? 1 : 0.25 + Math.random() * 0.25 * (ctx.batt > 0 ? 1 : 0)) : 0;
       const ry = f.root.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry);
-      ctx.lamp.intensity = 6.5 * lit * (0.6 + ctx.batt * 0.4); ctx.lamp.position.set(p.x + fx * 0.3, 1.3, p.z + fz * 0.3); ctx.lamp.target.position.set(p.x + fx * 5, 0, p.z + fz * 5);
-      ctx.glow.position.set(p.x, 1.6, p.z); ctx.glow.intensity = ctx.on ? 1.3 : 0.5;
+      ctx.lamp.intensity = 70 * lit * (0.6 + ctx.batt * 0.4); ctx.lamp.position.set(p.x + fx * 0.3, 1.3, p.z + fz * 0.3); ctx.lamp.target.position.set(p.x + fx * 5, 0, p.z + fz * 5);
+      ctx.glow.position.set(p.x, 1.6, p.z); ctx.glow.intensity = ctx.on ? 9 : 2.6;
       for (const b of ctx.batts) { if (!b.visible) continue; b.rotation.y += dt * 2; if (Math.hypot(b.position.x - p.x, b.position.z - p.z) < 0.7) { b.visible = false; ctx.batt = Math.min(1, ctx.batt + 0.45); UL.Audio.sfx('ok'); UI_toast('Ersatzbatterie!'); } }
       // Fledermäuse: im Lichtkegel aufwachen, Schwarm fliegt dem Spieler ins Gesicht
       for (const b of ctx.bats) {

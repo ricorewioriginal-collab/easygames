@@ -13,10 +13,11 @@
       const z0 = -LEN / 2;
       // Schlucht: Klippen an beiden Enden, unten Fluss (Dschungel) bzw. Schaumstoff-Becken (Studio)
       if (!studio) {
-        const rock = R.mat(0x6a5a48);
-        for (const s of [-1, 1]) { const c = new T.Mesh(new T.BoxGeometry(40, H + 4, 10), rock); c.position.set(0, (H - 4) / 2, s * (LEN / 2 + 5)); c.receiveShadow = true; sc.add(c); const top = new T.Mesh(new T.BoxGeometry(40, 0.2, 10), R.mat(0x4a6430)); top.position.set(0, H + 0.02, s * (LEN / 2 + 5)); sc.add(top); }
-        for (const s of [-1, 1]) { const w = new T.Mesh(new T.BoxGeometry(8, H + 4, LEN + 20), rock); w.position.set(s * 14, (H - 4) / 2, 0); sc.add(w); const top = new T.Mesh(new T.BoxGeometry(8, 0.2, LEN + 20), R.mat(0x4a6430)); top.position.set(s * 14, H + 0.02, 0); sc.add(top); }
-        const river = R.water(30, LEN + 10, 0x2a8a9a, 0.95); river.position.y = -2.5; ctx.stage.add(river);
+        const rock = R.mat(0x6a5a48, { art: 'fels' }), FW = (w, x, z, ry) => { const f = R.felsflaeche(w, H + 5.4, 1.5, 0x9a7f62, 3 + x); f.position.set(x, (H - 5) / 2, z); f.rotation.y = ry; sc.add(f); }; FW(LEN + 6, 9.6, 0, -Math.PI / 2); FW(LEN + 6, -9.6, 0, Math.PI / 2); FW(24, 0, LEN / 2 + 0.2, Math.PI); FW(24, 0, -LEN / 2 - 0.2, 0);
+        { const wf = R.wasserfall(2.2, H + 2.6); wf.position.set(-8.7, -2.4, 6); wf.rotation.y = Math.PI / 2; sc.add(wf); ctx.stage.updaters.push(wf.userData.update); const v = []; for (let i = 0; i < 46; i++) v.push({ x: (i % 2 ? 1 : -1) * (9.4 + UL.rand(0, 0.8)), z: UL.rand(-LEN / 2, LEN / 2), y: H - 0.1, ry: i, s: UL.rand(0.7, 1.3) }); sc.add(A.instanced('fl_farn', v, 1.2, { shadow: true, tint: true })); sc.add(A.instanced('fl_ohr', v.filter((_, i) => i % 3 === 0).map(q => Object.assign({}, q, { x: q.x * 1.07 })), 1.8, { shadow: true })); for (let i = 0; i < 14; i++) { const s = UL.rand(0.9, 2.2), f = R.fels(s, s * 0.8, s, i, 0x8a7560); f.position.set((i % 2 ? 1 : -1) * UL.rand(4.5, 8), -2.5, UL.rand(-LEN / 2, LEN / 2)); sc.add(f); } }
+        for (const s of [-1, 1]) { const c = new T.Mesh(new T.BoxGeometry(40, H + 4, 10), rock); c.position.set(0, (H - 4) / 2 - 0.4, s * (LEN / 2 + 6.8)); c.receiveShadow = true; sc.add(c); const top = new T.Mesh(new T.BoxGeometry(40, 0.2, 10), R.mat(0x4a6430, { art: 'erde' })); top.position.set(0, H + 0.02, s * (LEN / 2 + 5)); sc.add(top); }
+        for (const s of [-1, 1]) { const w = new T.Mesh(new T.BoxGeometry(8, H + 4, LEN + 20), rock); w.position.set(s * 16, (H - 4) / 2 - 0.4, 0); sc.add(w); const top = new T.Mesh(new T.BoxGeometry(8, 0.2, LEN + 20), R.mat(0x4a6430, { art: 'erde' })); top.position.set(s * 14, H + 0.02, 0); sc.add(top); }
+        const river = R.water(30, LEN + 10, 0x2f8a86, 0.95, { fluss: [0.02, 0.35] }); river.position.y = -2.5; ctx.stage.add(river);
         sc.add(A.instanced('palm2', [{ x: -8, z: -LEN / 2 - 3, y: H }, { x: 9, z: -LEN / 2 - 6, y: H }, { x: -9, z: LEN / 2 + 4, y: H }, { x: 7, z: LEN / 2 + 3, y: H }, { x: -12, z: -6, y: H }, { x: 12, z: 4, y: H }, { x: 13, z: -10, y: H }, { x: -13, z: 9, y: H }], 9, { shadow: true }));
       } else {
         const pit = new T.Mesh(new T.BoxGeometry(14, 1, LEN), R.mat(0x3a7aff)); pit.position.set(0, -0.4, 0); sc.add(pit);
@@ -36,17 +37,17 @@
       }
       // Seile
       const rope = R.mat(0xd9c08a);
-      for (const sx of [-0.6, 0.6]) for (const hy of [0.05, 1.0]) { const r = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, LEN, 5), rope); r.rotation.x = Math.PI / 2; r.position.set(sx, H + hy, 0); sc.add(r); }
-      for (let z = z0; z <= LEN / 2; z += 2.5) for (const sx of [-0.6, 0.6]) { const v = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 1, 4), rope); v.position.set(sx, H + 0.5, z); sc.add(v); }
+      for (const sx of [-0.6, 0.6]) for (const hy of [0.05, 1.0]) { const r = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, LEN, 12), rope); r.rotation.x = Math.PI / 2; r.position.set(sx, H + hy, 0); sc.add(r); }
+      for (let z = z0; z <= LEN / 2; z += 2.5) for (const sx of [-0.6, 0.6]) { const v = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 1, 12), rope); v.position.set(sx, H + 0.5, z); sc.add(v); }
       // Sterne an Seilen links/rechts
       ctx.starObjs = [];
       for (let i = 0; i < ctx.max; i++) {
         const z = z0 + 4 + (i + 0.5) * (LEN - 7) / ctx.max, side = i % 2 ? 1 : -1;
         const s = R.star(0.4); s.position.set(side * 1.05, H + 1.2, z); s.userData.side = side; sc.add(s); ctx.starObjs.push(s);
-        const line = new T.Mesh(new T.CylinderGeometry(0.01, 0.01, 1.2, 4), rope); line.position.set(side * 1.05, H + 1.8, z); sc.add(line);
+        const line = new T.Mesh(new T.CylinderGeometry(0.01, 0.01, 1.2, 12), rope); line.position.set(side * 1.05, H + 1.8, z); sc.add(line);
       }
       // Pendelstämme in der zweiten Hälfte: warten, bis der Weg frei ist
-      ctx.logs = []; for (const f of [0.12, 0.27, 0.41]) { const z = LEN * f, g = new T.Group(); g.position.set(0, H + 7.5, z); const lg = R.log(1.5, 0.34); lg.rotation.y = Math.PI / 2; lg.position.y = -6.9; g.add(lg); for (const s of [-0.5, 0.5]) { const r = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 6.6, 5), R.mat(0xd9c08a)); r.position.set(0, -3.3, s); g.add(r); } sc.add(g); ctx.logs.push({ g, z, ph: ctx.rng.range(0, 6), cd: 0 }); const b = new T.Mesh(new T.BoxGeometry(5, 0.2, 0.2), R.mat(0x5a3a1e)); b.position.set(0, H + 7.5, z); sc.add(b); for (const s of [-2.4, 2.4]) { const p = new T.Mesh(new T.CylinderGeometry(0.1, 0.13, 8, 7), R.mat(0x5a3a1e)); p.position.set(s, H + 3.6, z); sc.add(p); } }
+      ctx.logs = []; for (const f of [0.12, 0.27, 0.41]) { const z = LEN * f, g = new T.Group(); g.position.set(0, H + 7.5, z); const lg = R.log(1.5, 0.34); lg.rotation.y = Math.PI / 2; lg.position.y = -6.9; g.add(lg); for (const s of [-0.5, 0.5]) { const r = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 6.6, 20), R.mat(0xd9c08a)); r.position.set(0, -3.3, s); g.add(r); } sc.add(g); ctx.logs.push({ g, z, ph: ctx.rng.range(0, 6), cd: 0 }); const b = new T.Mesh(new T.BoxGeometry(5, 0.2, 0.2), R.mat(0x5a3a1e)); b.position.set(0, H + 7.5, z); sc.add(b); for (const s of [-2.4, 2.4]) { const p = new T.Mesh(new T.CylinderGeometry(0.1, 0.13, 8, 20), R.mat(0x5a3a1e)); p.position.set(s, H + 3.6, z); sc.add(p); } }
       ctx.z = z0 + 1; ctx.lean = 0; ctx.leanV = 0; ctx.wind = 0; ctx.windT = 2; ctx.jump = 0; ctx.fall = 0; ctx.check = ctx.z; ctx.reach = 0;
       ctx.player.root.position.set(0, H, ctx.z);
       ctx.hostPos.set(-2.2, H, z0 - 1.5); ctx.hostRy = 0.6;

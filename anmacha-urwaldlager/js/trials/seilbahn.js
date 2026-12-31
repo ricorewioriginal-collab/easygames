@@ -15,7 +15,7 @@
       ctx.cy = z => D.y0 + (D.y1 - D.y0) * (z - zA) / D.L;   // Seilhöhe an Stelle z
       // Seil
       const len = Math.hypot(D.L + 6, D.y1 - D.y0);
-      const cable = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, len, 6), R.mat(0x3a3a3a)); cable.rotation.x = Math.PI / 2 + Math.atan2(D.y0 - D.y1, D.L); cable.position.set(0, (D.y0 + D.y1) / 2, 0); sc.add(cable);
+      const cable = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, len, 20), R.mat(0x3a3a3a)); cable.rotation.x = Math.PI / 2 + Math.atan2(D.y0 - D.y1, D.L); cable.position.set(0, (D.y0 + D.y1) / 2, 0); sc.add(cable);
       // Start- und Zielplattform
       const wood = R.mat(studio ? 0x2a2833 : 0x8a5a32), post = R.mat(studio ? 0x8a8f99 : 0x5a3a1e);
       for (const [z, y, d] of [[zA - 2.2, D.y0 - ARM - 0.25, -1], [zB + 2.4, D.y1 - ARM - 0.25, 1]]) {
@@ -59,16 +59,16 @@
         const z = zA + 7 + (i + 0.5) * span / n + ctx.rng.range(-0.8, 0.8), kind = i === 0 ? 'low' : ctx.rng.pick(kinds), cy = ctx.cy(z);
         const o = { kind, z };
         if (kind === 'low') {
-          const b = new T.Mesh(new T.CylinderGeometry(0.16, 0.2, 6, 8), bark); b.rotation.z = Math.PI / 2; b.position.set(0, cy - 1.9, z); g.add(b);
-          if (!studio) for (const x of [-1.6, 0.4, 1.9]) { const l = new T.Mesh(new T.IcosahedronGeometry(0.45, 0), leaf); l.position.set(x, cy - 1.75, z); l.scale.y = 0.6; g.add(l); }
+          const b = new T.Mesh(new T.CylinderGeometry(0.16, 0.2, 6, 32), bark); b.rotation.z = Math.PI / 2; b.position.set(0, cy - 1.9, z); g.add(b);
+          if (!studio) for (const x of [-1.6, 0.4, 1.9]) { const l = A.sized('fl_farn', 0.8); l.position.set(x, cy - 1.82, z); l.rotation.y = x * 9; g.add(l); }
         } else if (kind === 'side') {
           o.s = ctx.rng.chance(0.5) ? 1 : -1;
-          const b = new T.Mesh(new T.CylinderGeometry(0.14, 0.24, 3.4, 8), bark); b.rotation.z = Math.PI / 2; b.position.set(o.s * 1.9, cy - 1.2, z); g.add(b);
-          const l = new T.Mesh(new T.IcosahedronGeometry(0.75, 0), leaf); l.position.set(o.s * 0.85, cy - 1.15, z); l.scale.set(1.0, 0.9, 0.8); g.add(l);
+          const b = new T.Mesh(new T.CylinderGeometry(0.14, 0.24, 3.4, 32), bark); b.rotation.z = Math.PI / 2; b.position.set(o.s * 1.9, cy - 1.2, z); g.add(b);
+          const l = studio ? new T.Mesh(new T.SphereGeometry(0.75, 28, 18), leaf) : A.sized('bush', 1.5); l.position.set(o.s * 0.85, studio ? cy - 1.15 : cy - 1.85, z); g.add(l);
         } else {
           o.x = ctx.rng.pick([-1.1, 0, 1.1]);
-          const str = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 1.1, 4), R.mat(0x3a2a1a)); str.position.set(o.x, cy - 0.55, z); g.add(str);
-          const nest = new T.Mesh(new T.SphereGeometry(0.38, 10, 8), R.mat(studio ? 0xffd23a : 0xa08050)); nest.scale.y = 1.35; nest.position.set(o.x, cy - 1.3, z); g.add(nest);
+          const str = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 1.1, 12), R.mat(0x3a2a1a)); str.position.set(o.x, cy - 0.55, z); g.add(str);
+          const nest = new T.Mesh(new T.SphereGeometry(0.38, 32, 22), R.mat(studio ? 0xffd23a : 0xa08050)); nest.scale.y = 1.35; nest.position.set(o.x, cy - 1.3, z); g.add(nest);
           for (const yy of [-0.2, 0.05, 0.3]) { const r = new T.Mesh(new T.TorusGeometry(0.36 - Math.abs(yy) * 0.4, 0.035, 4, 14), R.mat(0x2a1a0a)); r.rotation.x = Math.PI / 2; r.position.set(o.x, cy - 1.3 + yy, z); g.add(r); }
           o.nest = nest;
         }

@@ -11,7 +11,7 @@
     const g = new T.Group();
     for (let i = 0; i < 5; i++) { const l = R.log(2.4, 0.17); l.rotation.y = Math.PI / 2; l.position.x = (i - 2) * 0.33; g.add(l); }
     for (const z of [-0.8, 0.8]) { const b = new T.Mesh(new T.BoxGeometry(1.8, 0.06, 0.12), R.mat(0x8a6a3a)); b.position.set(0, 0.36, z); g.add(b); }
-    const pad = new T.Group(); const st = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1.6, 6), R.mat(0x6a4a2a)); st.rotation.z = 0.5; pad.add(st);
+    const pad = new T.Group(); const st = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1.6, 20), R.mat(0x6a4a2a)); st.rotation.z = 0.5; pad.add(st);
     const bl = new T.Mesh(new T.BoxGeometry(0.22, 0.04, 0.4), R.mat(0x8a6a3a)); bl.position.set(-0.36, -0.68, 0); bl.rotation.z = 0.5; pad.add(bl); pad.position.set(0.7, 0.9, 0); g.add(pad);
     const f = UL.makeFig(look); f.root.position.y = 0.34; g.add(f.root); stage.figs.push(f);
     sc.add(g); return { g, f, pad };
@@ -22,12 +22,10 @@
     env: () => ({ none: true }), atmo: 'river',
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
-      sc.add(R.sky(0x3f8fe0, 0xbfe6ff, 0x7fb070, null, 'sky-day')); sc.fog = new T.Fog(R.lin(0xa9d6c8), 25, 80);
-      ctx.L = UL.Env.lights(sc, { shadowSize: 18, sunI: 1.1, hemiI: 0.8 });
+      { const P = UL.Env.TOD.day; R.himmel(sc, P, new T.Vector3(...P.dir).normalize()); sc.fog = new T.Fog(R.lin(P.fog), 28, 110); ctx.L = UL.Env.lights(sc, Object.assign({}, P, { shadowSize: 18 })); }
       // Wasser und Ufer (Uferband folgt dem Flusslauf und verdeckt das Wasser daneben)
-      const w = R.water(40, LEN + 60, studio ? 0x2a6aa3 : 0x3a8a7a, 0.95); w.position.set(0, 0, -LEN / 2 + 10); sc.add(w); ctx.stage.updaters.push(w.userData.update);
-      new T.TextureLoader().load('textures/ground-grass.jpg', t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.encoding = T.sRGBEncoding; bankM.map = t; bankM.needsUpdate = true; });
-      const bankM = studio ? R.mat(0x3a3848) : new T.MeshLambertMaterial({ color: R.lin(0xa8b878) }), mudM = R.mat(0x8a6a44);
+      const w = R.water(40, LEN + 60, studio ? 0x2a6aa3 : 0x3a8a7a, 0.95, { fluss: [0.02, 0.4] }); w.position.set(0, 0, -LEN / 2 + 10); sc.add(w); ctx.stage.updaters.push(w.userData.update);
+      const bankM = studio ? R.mat(0x3a3848) : R.mat(0x6a7a3c, { art: 'erde' }), mudM = R.schlamm(0x6a4e30);
       for (const s of [-1, 1]) {
         const pos = [], pos2 = [];
         for (let z = 20; z >= -LEN - 30; z -= 2) { const x = cx(z) + s * HALF; pos.push(x + s * 0.8, 0.3, z, x + s * 40, 0.6, z); pos2.push(x - s * 0.2, 0.02, z, x + s * 0.9, 0.32, z); }
@@ -41,13 +39,15 @@
       const palms = [], bush = [];
       for (let z = 10; z > -LEN - 20; z -= 3.2) for (const s of [-1, 1]) { const x = cx(z) + s * (HALF + rng.range(1.5, 7)); (rng.next() < 0.55 ? palms : bush).push({ x, y: 0.4, z: z + rng.range(-1, 1), ry: rng.range(0, 6), s: rng.range(0.7, 1.1) }); }
       sc.add(A.instanced('tree_palm', palms.filter((_, i) => i % 2), 8, { shadow: false })); sc.add(A.instanced('ancient_tree_1', palms.filter((_, i) => !(i % 2)).map(p => Object.assign({}, p, { x: p.x + Math.sign(p.x - cx(p.z)) * 4 })), 11)); sc.add(A.instanced('bush_large', bush, 1.8)); sc.add(A.instanced('ph_fern', bush.map(b => Object.assign({}, b, { x: b.x - Math.sign(b.x - cx(b.z)) * 0.9, z: b.z + 1.3 })), 1.2)); sc.add(A.instanced('grass_green_group', palms.map(b => Object.assign({}, b, { x: cx(b.z) + Math.sign(b.x - cx(b.z)) * (HALF + 0.9), y: 0.25 })), 0.8));
-      ctx.wood = UL.Flora.walls(sc, 6, 0, UL.Env.TOD.day);
+      // Wald dahinter, dichte Uferpflanzen, Felsen am Rand
+      { const W = [], U = [], V = []; for (let z = 24; z > -LEN - 40; z -= 1.7) for (const s of [-1, 1]) { W.push({ x: cx(z) + s * (HALF + rng.range(11, 30)), y: 0, z: z + rng.range(-1, 1), ry: rng.range(0, 6), s: rng.range(0.8, 1.25) }); U.push({ x: cx(z) + s * (HALF + rng.range(1.2, 4)), y: 0.28, z, ry: rng.range(0, 6), s: rng.range(0.7, 1.3) }); if (rng.next() < 0.4) V.push({ x: cx(z) + s * (HALF + rng.range(2, 9)), y: 0.3, z, ry: rng.range(0, 6), s: rng.range(0.8, 1.2) }); }
+        sc.add(A.instanced('fl_fern', W, 15, { tint: true })); sc.add(A.instanced('fl_ohr', U.filter((_, i) => i % 3 === 0), 1.7, { tint: true })); sc.add(A.instanced('fl_farn', U.filter((_, i) => i % 3 === 1), 1.1, { tint: true })); sc.add(A.instanced('fl_monstera', U.filter((_, i) => i % 3 === 2), 1.4, { tint: true })); sc.add(A.instanced('fl_baum', V.filter((_, i) => i % 2), 12, { tint: true })); sc.add(A.instanced('fl_banane', V.filter((_, i) => !(i % 2)), 3.4, { tint: true })); }
       // Felsen und Treibholz, Sterne an Bojen
       ctx.rocks = [];
       for (let z = -18; z > -LEN + 10; z -= rng.range(7, 11)) {
         const x = cx(z) + rng.range(-HALF + 1, HALF - 1), r = rng.range(0.55, 0.85), log = rng.next() < 0.3;
-        const m = log ? R.log(2, 0.2) : new T.Mesh(new T.DodecahedronGeometry(r), R.mat(0x7a756c));
-        if (log) { m.position.set(x, -0.08, z); m.rotation.y = rng.range(-0.6, 0.6); } else { m.position.set(x, 0.05, z); m.scale.y = 0.7; m.castShadow = true; }
+        const m = log ? R.log(2, 0.2) : R.fels(r * 2.1, r * 1.9, r * 2.1, Math.floor(rng.range(0, 7)), 0x7a7466);
+        if (log) { m.position.set(x, -0.08, z); m.rotation.y = rng.range(-0.6, 0.6); } else { m.position.set(x, 0.05, z); }
         sc.add(m); ctx.rocks.push({ x, z, r: log ? 1.0 : r + 0.25, m, log });
       }
       ctx.buoys = [];
@@ -55,12 +55,12 @@
       for (let i = 0; i < nb; i++) {
         const z = -14 - (i + 0.5) * (LEN - 30) / nb; let x = cx(z) + rng.range(-HALF + 1.2, HALF - 1.2);
         for (const r of ctx.rocks) if (Math.abs(r.z - z) < 2.5 && Math.abs(r.x - x) < 1.6) x = cx(z) + (r.x > cx(z) ? -2 : 2);
-        const g = new T.Group(); const b = new T.Mesh(new T.SphereGeometry(0.28, 10, 8), R.mat(0xe03a2a)); b.scale.y = 0.6; g.add(b);
+        const g = new T.Group(); const b = new T.Mesh(new T.SphereGeometry(0.28, 32, 22), R.mat(0xe03a2a)); b.scale.y = 0.6; g.add(b);
         const s = R.star(0.34); s.position.y = 0.9; g.add(s); g.position.set(x, 0.1, z); sc.add(g); ctx.buoys.push({ g, s, x, z, got: false });
       }
       // Ziel: Tor über den Fluss
       const fz = -LEN, fx = cx(fz);
-      for (const s of [-1, 1]) { const p = new T.Mesh(new T.CylinderGeometry(0.15, 0.18, 5, 8), R.mat(0x5a3a1e)); p.position.set(fx + s * (HALF + 0.5), 2.5, fz); sc.add(p); }
+      for (const s of [-1, 1]) { const p = new T.Mesh(new T.CylinderGeometry(0.15, 0.18, 5, 20), R.mat(0x5a3a1e)); p.position.set(fx + s * (HALF + 0.5), 2.5, fz); sc.add(p); }
       const ban = R.sign(['🏁 ZIEL'], HALF * 2 + 1, 1, { bg: '#c8372d', w: 512, h: 64, font: '900 48px system-ui' }); ban.position.set(fx, 4.6, fz); sc.add(ban);
       // Spieler und zwei Gegner
       ctx.me = raft(ctx.look, sc, ctx.stage); ctx.player.root.visible = false; ctx.myFig = ctx.me.f;
@@ -117,7 +117,7 @@
       // Kamera hinter dem Floß
       const port = UL.portrait();
       ctx.cam.position.lerp(new T.Vector3(ctx.x * 0.6 + cx(ctx.z) * 0.4, port ? 6.5 : 4.4, ctx.z + (port ? 9 : 7)), 1 - Math.exp(-4 * dt)); { const lz = ctx.z - (port ? 2.5 : 6); ctx.cam.lookAt(cx(lz), 0.4, lz); }
-      ctx.L.follow(ctx.x, ctx.z); ctx.wood.position.z = ctx.z - 14; ctx.wood.position.x = cx(ctx.z);
+      ctx.L.follow(ctx.x, ctx.z);
       // Stromschnellen: schneller, aber das Floß tanzt
       const rap = (-ctx.z % 90) > 58 && ctx.z > -LEN; if (rap) { ctx.v = Math.min(8.2, ctx.v + 2.2 * dt); ctx.x += Math.sin(ctx.t * 2.3) * 1.5 * dt; if (Math.random() < 0.6) ctx.stage.parts.burst(ctx.x + UL.rand(-2, 2), 0.1, ctx.z - UL.rand(0, 3), 4, 1.2, 1.6, [0xffffff, 0xe0f4fa]); } if (rap !== ctx.rap) { ctx.rap = rap; if (rap) { UL.UI.banner('Stromschnellen!', '', 900); UL.Audio.sfx('wave'); } }
     },
