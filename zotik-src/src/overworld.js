@@ -12,6 +12,18 @@ export const OW_WL = -.35;
 
 export function createOverworld(C) {
   const { T, M, mk, G, glow, scene, MINI, TX } = C;
+  /* Inseln im Meer: Klippenrumpf, Grasdecke, Sandstrand, Schaumring und ein paar Felsen statt der flachen Scheibe */
+  const IG = {};
+  function dressIsland(isl, n, sc) {
+    const d = ISLE[n] || ISLE[1]; let wet = 0; for (let a = 0; a < 6; a++) if (H(isl.position.x + Math.sin(a * 1.047) * 1.8 * sc, isl.position.z + Math.cos(a * 1.047) * 1.8 * sc) < OW_WL) wet++; if (wet < 3) return;   // nur Inseln, die wirklich im Meer liegen
+    for (const ch of isl.children.slice(0, 4)) ch.visible = false;
+    const lathe = IG.l || (IG.l = new T.LatheGeometry([[0, -1.25], [.3, -1.1], [.62, -.78], [.95, -.4], [1.16, -.12], [1.2, -.01], [0, -.01]].map(([r, y]) => new T.Vector2(r, y)), 18));
+    const rock = new T.Mesh(lathe, M(d.r, { r: .95, f: 1 })); rock.castShadow = true; isl.add(rock);
+    isl.add(mk(G.cyl, M(d.g, { r: .9 }), 0, .015, 0, 1.12, .07, 1.12));
+    isl.add(mk(G.cyl, M(0xe6d6a4, { r: 1 }), 0, -.05, 0, 1.55, .05, 1.55, false));
+    const ring = new T.Mesh(IG.r || (IG.r = new T.RingGeometry(1.45, 1.95, 28)), new T.MeshBasicMaterial({ color: 0xeaf8ff, transparent: true, opacity: .32, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = -.03; isl.add(ring);
+    for (let i = 0; i < 4; i++) { const a = i * 1.7 + n, rr = 1.55 + (i % 2) * .2; isl.add(mk(G.ico || G.sph, M(d.r, { r: 1, f: 1 }), Math.sin(a) * rr, -.02, Math.cos(a) * rr, .14 + (i % 3) * .05, .1, .14)); }
+  }
   const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const nz = (x, z) => Math.sin(x * .045 + Math.sin(z * .031) * 1.7) * Math.cos(z * .041 - x * .013) + .5 * Math.sin(x * .11 + z * .09);
   const segs = []; const addSeg = (a, b) => segs.push([OWN[a], OWN[b], a, b]);
@@ -58,10 +70,10 @@ export function createOverworld(C) {
     for (const m of [trunk, crown]) { m.castShadow = true; m.frustumCulled = false; g.add(m); }
     /* Welten als Wahrzeichen-Inseln am Weg, Märchen-Inseln im Meer */
     const marks = [], sealC = [];
-    for (const k in OWN) { const n = +k, [x, z] = OWN[k], isl = MINI.island(n); isl.scale.setScalar(6.5); isl.position.set(x, H(x, z) - .4, z); g.add(isl);
+    for (const k in OWN) { const n = +k, [x, z] = OWN[k], isl = MINI.island(n); isl.scale.setScalar(6.5); isl.position.set(x, H(x, z) - .4, z); g.add(isl); dressIsland(isl, n, isl.scale.x);
       const open = o.open(n); if (!open) { const dome = mk(G.sph, M(0x6a3aaa, { e: 0x5a2aaa, ei: 1.2, t: .35 }), x, H(x, z), z, 14, 10, 14, false); g.add(dome); sealC.push([x, z, 13]); }
       g.add(glow((ISLE[n] || ISLE[1]).c, 12, x, H(x, z) + 9, z, .35)); marks.push({ n, x, z, open }); }
-    for (const [n, [x, z]] of ISL) { const isl = MINI.island(n), open = o.open(n); isl.scale.setScalar(8); isl.position.set(x, Math.max(OW_WL + .2, H(x, z) - .4), z); g.add(isl);
+    for (const [n, [x, z]] of ISL) { const isl = MINI.island(n), open = o.open(n); isl.scale.setScalar(8); isl.position.set(x, Math.max(OW_WL + .2, H(x, z) - .4), z); g.add(isl); dressIsland(isl, n, isl.scale.x);
       if (!open) { g.add(mk(G.sph, M(0x6a3aaa, { e: 0x5a2aaa, ei: 1.2, t: .35 }), x, H(x, z), z, 15, 11, 15, false)); sealC.push([x, z, 14]); }
       g.add(glow((ISLE[n] || ISLE[1]).c, 14, x, H(x, z) + 10, z, .4)); marks.push({ n, x, z, open, mw: 1 }); }
     /* Stege: an der Küste nahe jeder Welt, dort steigt man in die Nautilux */
