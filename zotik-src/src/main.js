@@ -4191,7 +4191,9 @@ function deckRender(){const it=deckItems();X.deck.sel=clamp(X.deck.sel,0,it.leng
   deckEl.querySelector('.dh').addEventListener('pointerdown',e=>{e.stopPropagation();if(fold&&!X.deck.sub){e.preventDefault();X.deck.open=!X.deck.open;sfx('ui');X.deck.dirty=true}else deckBack()});X.deck.dirty=false}
 addEventListener('pointerdown',e=>{if(TOUCH&&X.deck.open&&!(e.target.closest&&e.target.closest('#deck'))){X.deck.open=false;X.deck.sub=null;X.deck.sel=0;X.deck.dirty=true}},true);   /* Tippen ins Spiel klappt das Menü wieder zu */
 function deckMove(d){const n=deckItems().length;X.deck.sel=(X.deck.sel+d+n)%n;sfx('ui');X.deck.dirty=true;if(!REMOTE){X.deck.nav=true;X.deck.nt=time+7}}   /* Pfeil/Steuerkreuz: Befehl markieren, Angriff-Taste führt ihn aus (KH-Stil); nach 7 s Ruhe wieder „Angriff“ */
-function actPrimary(){if(mode!=='play'||menuOpen||dlg.on)return;if(naut.on&&(nAir()||nSub()))return;const it=X.deck.nav?deckItems()[X.deck.sel]:null;if(!X.deck.sub&&(!it||it.t==='Angriff')){if(nearI&&!X.rx)return interact();startAttack()}else deckExec()}
+/* Kampf hat Vorrang: ist ein Gegner nah oder erfasst, greift die Angriffstaste an, statt einen NPC anzusprechen (dafür gibt es die Aktionstaste) */
+function foeNear(){if(X.lock&&!X.lock.dead)return true;for(const e of E)if(!e.dead&&!e.dummy&&(!e.boss||e.awake)&&Math.hypot(e.x-pl.x,e.z-pl.z)-e.rad<7)return true;return false}
+function actPrimary(){if(mode!=='play'||menuOpen||dlg.on)return;if(naut.on&&(nAir()||nSub()))return;const it=X.deck.nav?deckItems()[X.deck.sel]:null;if(!X.deck.sub&&(!it||it.t==='Angriff')){if(nearI&&!X.rx&&!foeNear())return interact();startAttack()}else deckExec()}
 function deckExec(){const o=deckItems()[X.deck.sel];if(!o)return;if(!REMOTE&&!X.deck.sub&&o.f&&!o.off&&!o.keep){X.deck.nav=false;X.deck.sel=0}else if(!REMOTE)X.deck.nt=time+7;if(o.s){X.deck.sub=o.s;X.deck.sel=0;sfx('ui')}else if(o.f){if(o.off){sfx('hit');return}o.f();if(o.keep){X.deck.dirty=true;return}if(X.deck.sub&&X.deck.sub!=='tool'){X.deck.sub=null;X.deck.sel=0;if(!REMOTE)X.deck.nav=false}if(TOUCH)X.deck.open=false}X.deck.dirty=true}
 function deckBack(){if(X.deck.sub){X.deck.sub=null;X.deck.sel=0;sfx('ui');X.deck.dirty=true}else if(!REMOTE&&X.deck.nav){X.deck.nav=false;X.deck.sel=0;sfx('ui');X.deck.dirty=true}}
 function deckOpen(s){X.deck.sub=s;X.deck.sel=0;X.deck.dirty=true;if(TOUCH)specPop()}
@@ -4252,7 +4254,7 @@ function extHud(dt){const ip=gearSet().w||gearSet().a||gearSet().c,rg=formOk(0),
   if(ip){gEl.querySelector('.ipb i').style.width=(S.ip/IPMAX*100)+'%';gEl.querySelector('#gIP span').textContent=Math.floor(S.ip)}
   if(rg){gEl.querySelector('.rgb i').style.width=(X.form.on>0?X.form.on/18*100:S.rg)+'%';gEl.querySelector('#gRG').classList.toggle('full',S.rg>=100||X.form.on>0)}
   if(tg){gEl.querySelector('.tgb i').style.width=S.tg+'%';gEl.querySelector('#gTG').classList.toggle('full',S.tg>=100)}
-  if(X.rx){const t=`▲ ${X.rx.n} <b>${KH('react')}</b>`;if(rxEl.innerHTML!==t)rxEl.innerHTML=t;rxEl.hidden=false}else rxEl.hidden=true;
+  if(X.rx&&!TOUCH){const t=`▲ ${X.rx.n} <b>${KH('react')}</b>`;if(rxEl.innerHTML!==t)rxEl.innerHTML=t;rxEl.hidden=false}else rxEl.hidden=true;
   if(!REMOTE&&X.deck.nav&&!X.deck.sub&&time>X.deck.nt){X.deck.nav=false;X.deck.sel=0;X.deck.dirty=true}hudT+=dt;if(X.deck.dirty||hudT>.3){hudT=0;deckRender()}
   padCam(dt);padLayer(performance.now());
   const sp=$('bSpI');if(sp){const ready=S.tg>=100||(S.rg>=100&&formOk(0)&&X.form.on<=0);const t=S.tools.length?TOOLS[S.tools[S.tool]].em:'⟡';if(sp.textContent!==t)sp.textContent=t;$('bSpec').classList.toggle('ready',ready)}}
