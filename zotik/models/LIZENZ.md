@@ -9,15 +9,8 @@ Aufbereitet mit `tools/make-zotik-figs.mjs`: ohne Gesichtsausdrücke, verkleiner
 ## KayKit (Ordner `kk/`)
 
 Figuren, Bewegungen und Requisiten aus den KayKit-Paketen von **Kay Lousberg** (www.kaylousberg.com):
-Skeletons 1.1, Adventurers 2.0, Fantasy Weapons Bits 1.0 und Dungeon Pack 1.1 (jeweils FREE). Lizenz: **CC0** (gemeinfrei).
+Skeletons 1.1 (nur Waffen und Bewegungen), Adventurers 2.0, Fantasy Weapons Bits 1.0 und Dungeon Pack 1.1 (jeweils FREE). Lizenz: **CC0** (gemeinfrei).
 Aufbereitet mit `tools/make-zotik-kaykit.mjs` (Auswahl, quantisierte Geometrie, Bewegungen ohne Netze und ausgedünnt).
-
-## Quaternius Bestiary (Ordner `qb/`)
-
-Imp und Puglin aus „Bestiary – Dungeon Monsters Kit“ (Standard) von **Quaternius** (quaternius.com),
-Lizenz: Quaternius Asset License v1.0 – Verwendung in Spielen erlaubt; die Modelle dürfen nicht als eigenständiges
-Asset-Paket weitergegeben oder verkauft werden. Aufbereitet mit `tools/make-zotik-bestiary.mjs` (verkleinerte Texturen,
-ohne Normal-/ORM-Karten, quantisiert). Bewegt werden sie in Zotik prozedural über die Knochen.
 
 ## Wizp Fantasy Environment Pack (Ordner `wz/`)
 
@@ -28,19 +21,6 @@ Bäume, Felsen und Friedhofsteile aus „Lowpoly Stylized Fantasy Environment Pa
 `kb/kb.glb` (zusammen mit Wänden, Böden und Säulen aus dem KayKit Dungeon Pack, ebenfalls CC0): Burg, Wachturm, Mühlen, Markt, Brunnen und weitere Gebäude.
 Quelle: https://kaylousberg.itch.io/kaykit-medieval-builder-pack · Lizenz: Creative Commons Zero (CC0 1.0). Aufbereitung: `tools/make-zotik-kaybuild.mjs`.
 - Quaternius (CC0, quaternius.com): qr/qr.glb – animiertes Basismodell für alle Menschen-Figuren außer Zotik (Rollen-Looks in src/quat.js und kaykit.js).
-
-## Sketchfab-Figuren (Ordner `sf/`)
-
-Alle CC-BY 4.0, mit verkleinerten Texturen und vereinfachten Netzen (gltf-transform):
-- `magier.glb` – „Stylized Battle Wizard“ von Aartee
-
-Monster (`sf/m_*.glb`, alle CC-BY 4.0, verkleinert):
-- `m_wolf` – „Stylized Wolf“ von ESO · `m_pilz` – „Mushroom Warrior“ von Muru · `m_tiger` – „Running Tiger“ von Amil (francescolima74)
-- `m_troll` – „Troll“ von SJunior3d · `m_ratte` – „Rat Animated“ von Shintokin · `m_spinne` – „Spider animated character“ von TheGameAssets
-- `m_skorpion` – „Scorpion“ von anthonyvanoo · `m_hai` – „Great White Shark“ von Mateus Schwaab · `m_qualle` – „jellyfish“ von yanix
-- `m_fledermaus` – „Emerald Bat“ von CataRackta · `m_geist` – „Cute ghost“ von Urielgc · `m_geist2` – „Rigged Animated Ghost“ von Dani
-- `m_eisgolem` – „Drugdör The Golem Animated“ von Phons · `m_steingolem` – „Golem Rigged“ von FourthGreen · `m_affe` – „Monkey“ von tomkranis
-- `m_schleim` – „Ice Cream Slime“ von Empsy
 
 ## Sketchfab – stilisierte Natur (Ordner `sf/`, CC BY 4.0)
 `sf/sf.glb`: Bäume, Busch, Baumstumpf, Felsen und Blumen. Lizenz jeweils **Creative Commons Attribution 4.0** (https://creativecommons.org/licenses/by/4.0/).
@@ -105,5 +85,6 @@ Aufbereitet mit `tools/make-zotik-houses.mjs`.
 ## Gefährten (`vf/*.glb`)
 Mira, Lyra, Nia, Rovan und Professorium: eigene Figuren nach dem Zotik-Master-Sheet, Kael, Toren, Mirael, Eryn und Aera im gleichen Stil, gebaut mit `tools/zotik-figuren/` (`bau.py`, `leute.py`, `gaeste.py`).
 Dorfbewohner und Gäste (`vk_*.glb`): gleicher Baukasten (`volk.py`), im Spiel je Person eingefärbt.
+Gegner und Endbosse: `vg_*.glb` (`gegner.py`), `tiere.glb`, `wesen.glb`, `monster.glb`, `riss.glb` – vollständig selbst modelliert (`tiere.py`, `wesen.py`, `monster.py`, `riss.py`).
 Grundkörper und Skelett: Quaternius „Universal Base Characters“ (CC0, `figuren/mann.glb`, `figuren/frau.glb`); Kleidung, Haare, Waffen und Texturen selbst gebaut.
 

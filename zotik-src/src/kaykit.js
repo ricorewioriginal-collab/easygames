@@ -144,92 +144,6 @@ export function createKayKit({ T, G, TOUCH }) {
     }).catch(e => console.warn('Quaternius-Figur', id, e && e.message));
     LIVE.add(P); return P;
   }
-  /** Bestie (Quaternius „Bestiary“, im Spiel frei nutzbar): Imp, Puglin – ohne mitgelieferte Bewegungen, daher prozedural über die Knochen.
-      o.h Zielhöhe, o.v Farbvariante (2/3) */
-  const qbf = {}, qload = k => qbf[k] || (qbf[k] = new Promise((res, rej) => new GLTFLoader().load('models/qb/' + k + '.glb', res, null, rej)));
-  const vtex = {}, vload = (k, v) => vtex[k + v] || (vtex[k + v] = new T.TextureLoader().load('models/qb/' + k + '_' + v + '.jpg', t => { t.flipY = false; t.encoding = T.sRGBEncoding; }));
-  function beast(id, o = {}) {
-    const root = new T.Group(), P = { root, id, proc: true, ready: false, bones: {}, rest: {}, ph: Math.random() * 6, spd: 0, swing: 0, hit: 0, dead: 0, cur: 'Idle' };
-    qload(id).then(g => {
-      const c = skClone(g.scene); c.traverse(m => { if (!m.isMesh) return; const s = m.material, k = s.uuid + (o.v || 1);
-        if (!mats.has(k)) mats.set(k, new T.MeshToonMaterial({ map: o.v ? vload(id, o.v) : s.map, color: 0xffffff, gradientMap: G, skinning: true, emissive: 0xffffff, emissiveMap: s.emissiveMap, emissiveIntensity: s.emissiveMap ? 1.6 : 0, side: T.DoubleSide }));
-        if (s.map) s.map.encoding = T.sRGBEncoding; m.material = mats.get(k); m.castShadow = !TOUCH; m.frustumCulled = false; });
-      g.scene.updateMatrixWorld(true);
-      if (!H['qb' + id]) { const b = new T.Box3().setFromObject(g.scene); H['qb' + id] = Math.max(.3, b.max.y - b.min.y); }
-      c.scale.setScalar((o.h || 1.6) / H['qb' + id]); if (o.ry) c.rotation.y = o.ry;
-      const body = new T.Group(); body.add(c); root.add(body); P.body = body; P.model = c;
-      c.updateMatrixWorld(true); const iq = c.getWorldQuaternion(new T.Quaternion()).invert();
-      c.traverse(b => { if (!b.isBone) return; P.bones[b.name] = b; const pw = b.parent.getWorldQuaternion(new T.Quaternion()).premultiply(iq); P.rest[b.name] = { q: b.quaternion.clone(), pw, pwi: pw.clone().invert(), p: b.position.clone() }; });
-      P.ready = true;
-    }).catch(() => { });
-    LIVE.add(P); return P;
-  }
-  /** Sketchfab-Figur (CC-BY, models/sf/: magier, m_*): bewegt als ganzer Körper (Wippen, Neigen, Schlag, Fallen), eingefärbt je Figur.
-      o.h Zielhöhe, o.tint Grundfarbe, o.hue Farbton-Drehung (Bogenmaß), o.parts [[RegExp auf Materialname, Farbe]], o.ry Blickkorrektur */
-  const sff = {}, sload = k => sff[k] || (sff[k] = new Promise((res, rej) => new GLTFLoader().load('models/sf/' + k + '.glb', res, null, rej)));
-  function sfig(id, o = {}) {
-    const root = new T.Group(), P = { root, id, proc: true, sf: true, ready: false, bones: {}, rest: {}, ph: Math.random() * 6, spd: 0, swing: 0, hit: 0, dead: 0, cur: 'Idle' };
-    sload(id).then(g => {
-      const c = skClone(g.scene); c.traverse(m => { if (!m.isMesh) return; const s = m.material, pr = o.parts && o.parts.find(q => q[0].test(s.name || '')), col = pr ? pr[1] : o.tint, k = s.uuid + '/' + (col ?? '') + '/' + (o.hue || 0) + (m.isSkinnedMesh ? 's' : '');
-        if (!mats.has(k)) { const mm = toon(s, !!m.isSkinnedMesh).clone(); if (col != null && mm.color) mm.color.set(col);
-          if (s.transparent || s.opacity < 1) { mm.transparent = true; mm.opacity = s.opacity; mm.depthWrite = false; } if (s.alphaTest) mm.alphaTest = s.alphaTest;
-          if (o.hue && mm.map) { const a = o.hue.toFixed(3); mm.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n{ float a = ' + a + '; vec3 k = vec3(.57735); float c = cos(a); diffuseColor.rgb = diffuseColor.rgb * c + cross(k, diffuseColor.rgb) * sin(a) + k * dot(k, diffuseColor.rgb) * (1. - c); }'); }; mm.customProgramCacheKey = () => 'hue' + a; }
-          mats.set(k, mm); }
-        m.material = mats.get(k); m.castShadow = !TOUCH; m.frustumCulled = false; });
-      g.scene.updateMatrixWorld(true); g.scene.traverse(m => { if (m.isSkinnedMesh) m.skeleton.update(); });
-      if (!H['sf' + id]) { const b = new T.Box3().setFromObject(g.scene, true); let y0 = b.min.y, h = b.max.y - b.min.y;
-        /* Box3 kennt in dieser three-Fassung keine Knochen: Figuren, deren Skelett die Größe ändert (anime.glb), sonst rund 100-fach zu groß → an der gebeugten Haut messen */
-        const v = new T.Vector3(); let a = 1e9, z = -1e9; g.scene.traverse(m => { if (!m.isSkinnedMesh) return; const n = m.geometry.attributes.position.count, st = Math.max(1, n / 400 | 0); for (let i = 0; i < n; i += st) { m.boneTransform(i, v); v.applyMatrix4(m.matrixWorld); a = Math.min(a, v.y); z = Math.max(z, v.y); } });
-        if (z - a > h * 3) { y0 = a; h = z - a; }
-        H['sf' + id] = { h: Math.max(1e-4, h), y: y0 }; }
-      const q = H['sf' + id], sc = (o.h || 1.7) / q.h; c.scale.setScalar(sc); c.position.y = -q.y * sc; if (o.ry) c.rotation.y = o.ry;
-      const body = new T.Group(); body.add(c); root.add(body); P.body = body; P.model = c;
-      if (g.animations.length) {   // eigene Bewegungen des Modells: Stehen, Gehen/Laufen, Angriff, Tod
-        const A = g.animations, f = r => A.find(a => r.test(a.name)), mx = new T.AnimationMixer(c), ac = a => a && mx.clipAction(a);
-        const walk = f(/walk|run|swim/i) || A[0];
-        P.mixer = mx; P.cl = { idle: ac(f(/idle/i) || walk), walk: ac(walk), atk: ac(f(/attack|bite/i)), die: ac(f(/death|die/i)) };
-        if (P.cl.die) { P.cl.die.setLoop(T.LoopOnce); P.cl.die.clampWhenFinished = true; }
-        P.cl.idle.play(); P.ca = P.cl.idle; P.ca.time = Math.random() * P.ca.getClip().duration;
-      }
-      P.ready = true;
-    }).catch(() => { });
-    LIVE.add(P); return P;
-  }
-  function sfClip(P, a, k = 1) { if (!a || P.ca === a) { if (P.ca) P.ca.timeScale = k; return; } a.reset(); a.timeScale = k; a.play(); if (P.ca) P.ca.crossFadeTo(a, .2, false); P.ca = a; }
-  const _q = new T.Quaternion(), _ax = new T.Vector3();
-  /* Knochen um eine Achse im Figurenraum drehen (unabhängig von der Achsenlage im Modell) */
-  function rot(P, n, x, y, z) { const b = P.bones[n], r = P.rest[n]; if (!b) return; b.quaternion.copy(r.q);   // Reihenfolge: erst z (Arme senken), dann y, dann x (Schwingen)
-    if (z) { _q.setFromAxisAngle(_ax.set(0, 0, 1), z); b.quaternion.premultiply(r.pwi.clone().multiply(_q).multiply(r.pw)); }
-    if (y) { _q.setFromAxisAngle(_ax.set(0, 1, 0), y); b.quaternion.premultiply(r.pwi.clone().multiply(_q).multiply(r.pw)); }
-    if (x) { _q.setFromAxisAngle(_ax.set(1, 0, 0), x); b.quaternion.premultiply(r.pwi.clone().multiply(_q).multiply(r.pw)); } }
-  function procAnim(P, dt) {
-    const v = P.spd, a = P.swing, B = P.body;
-    if (P.sf && P.mixer) {
-      const C = P.cl; if (P.dead > 0) { P.dead += dt; if (C.die) sfClip(P, C.die); else { const k = Math.min(1, P.dead / .6); B.rotation.z = 1.5 * k * k; } P.mixer.update(dt); P.cur = 'Death'; return; }
-      B.rotation.z = 0; const h = P.hit > 0 ? (P.hit -= dt) / .25 : 0;
-      if (a > 0 && C.atk) sfClip(P, C.atk); else if (v > .05) sfClip(P, C.walk, Math.min(1.6, .5 + v)); else sfClip(P, C.idle);
-      B.rotation.x = a > 0 && !C.atk ? a * .4 : -.25 * h; P.mixer.update(dt); P.cur = a > 0 ? 'Attack' : v > .05 ? 'Walk' : 'Idle'; return;
-    }
-    if (P.sf) {
-      if (P.dead > 0) { P.dead += dt; const k = Math.min(1, P.dead / .6); B.rotation.x = -1.45 * k * k; B.position.y = .05 * k; P.cur = 'Death'; return; }
-      P.ph += dt * (3 + v * 7); const h = P.hit > 0 ? (P.hit -= dt) / .25 : 0, w = Math.min(1, v * 1.2);
-      B.position.y = Math.abs(Math.cos(P.ph)) * .08 * w + Math.sin(P.ph * .6) * .012; B.rotation.set(.1 * w + a * .45 - .3 * h, 0, Math.sin(P.ph) * .06 * w);
-      P.cur = a > 0 ? 'Attack' : v > .05 ? 'Walk' : 'Idle'; return;
-    }
-    if (P.dead > 0) { P.dead += dt; const k = Math.min(1, P.dead / .6); B.rotation.x = -1.45 * k * k; B.position.y = -.1 * k; P.cur = 'Death'; return; }
-    B.rotation.x = 0; B.position.y = 0;
-    P.ph += dt * (3 + v * 7); const s = Math.sin(P.ph) * Math.min(1, v * 1.2), bob = Math.abs(Math.cos(P.ph)) * .06 * Math.min(1, v);
-    const idle = Math.sin(P.ph * .6) * .05, h = P.hit > 0 ? (P.hit -= dt) / .25 : 0;
-    B.position.y = bob;
-    rot(P, 'thigh_l', s * .7); rot(P, 'thigh_r', -s * .7);
-    rot(P, 'calf_l', Math.max(0, -s) * .8); rot(P, 'calf_r', Math.max(0, s) * .8);
-    rot(P, 'spine_01', .08 * v - .35 * h, s * .12); rot(P, 'spine_03', idle - a * .25);
-    rot(P, 'Head', -idle * .6 + .15 * h);
-    const up = a < .75 ? a / .75 : 1 - (a - .75) / .25 * 1.5;
-    rot(P, 'upperarm_l', -s * .5, 0, -1.2); rot(P, 'upperarm_r', s * .5 - 2.2 * Math.max(-.5, up), 0, 1.2 - .9 * Math.max(0, up));
-    rot(P, 'lowerarm_r', -.4 - .6 * Math.max(0, up));
-    P.cur = a > 0 ? 'Attack' : v > .05 ? 'Walk' : 'Idle';
-  }
   function play(P, n, fade = .2) {
     if (!P.ready) { P.want = n; return; }
     const a = P.act[n]; if (!a || P.cur === n) return;
@@ -241,13 +155,11 @@ export function createKayKit({ T, G, TOUCH }) {
   /** Daueranimation (Idle/Gehen/Laufen) – eine laufende Einmal-Animation läuft erst zu Ende */
   function loop(P, n) { if (P.down) return; P.want = n; if (!P.once) play(P, n); }
   /** Einmal-Animation (Treffer, Tod, Wurf …) */
-  function once(P, n, fade = .1) { if (!P.act) { if (n === 'Hit_A') P.hit = .25; else if (n === 'Throw') P.swing = 1; return; }   /* prozedurale Figuren (Sketchfab, Bestiary) haben keine Animationstabelle: Treffer/Schlag über ihre eigenen Werte, sonst bricht der Rundenkampf ab */
+  function once(P, n, fade = .1) { if (!P.act) return;
     if (P.down && n !== 'Death_A') return; if (!P.act[n] && P.ready) return; P.once = n; P.cur = ''; play(P, n, fade); }
 
   /* Gegner steuern: Zustand des Gegners → Bewegung, Ausholen per Arm-Schwung über der Animation */
   function drive(P, e, spd) {
-    if (P.proc) { P.spd = spd; if (e.dead) { if (!P.dead) P.dead = 1e-3; return; } P.dead = 0; const ht = e.hitT || -9; if (ht !== P.lastHit) { P.lastHit = ht; P.hit = .25; }
-      const a = e.st === 'wind' && e.atk ? e.atk : null; P.swing = a ? Math.min(1, a.t / Math.max(.2, a.dur)) : Math.max(0, P.swing - .1); return; }
     if (!P.ready) { P.want = spd > .6 ? 'Running_A' : spd > .05 ? 'Walking_A' : 'Idle_A'; return; }
     if (e.dead) { if (P.cur !== 'Death_A') once(P, 'Death_A', .08); return; }
     if (P.cur === 'Death_A') { P.once = null; P.cur = ''; play(P, 'Spawn_Ground', 0); P.once = 'Spawn_Ground'; }
@@ -259,10 +171,10 @@ export function createKayKit({ T, G, TOUCH }) {
     loop(P, spd > .6 ? 'Running_A' : spd > .05 ? 'Walking_A' : 'Idle_A');
   }
   /* Dorffigur: Stehen oder Gehen */
-  function walk(P, mv) { if (P.proc) { P.spd = mv; return; } loop(P, mv > .7 ? 'Running_A' : mv > .05 ? 'Walking_A' : 'Idle_A'); }
+  function walk(P, mv) { loop(P, mv > .7 ? 'Running_A' : mv > .05 ? 'Walking_A' : 'Idle_A'); }
 
   /* K.O.: liegen bleiben (Death_A bleibt stehen), beim Aufstehen Spawn_Ground */
-  function ko(P, on) { if (P.proc) { P.dead = on ? (P.dead || 1e-3) : 0; return; } P.down = !!on;
+  function ko(P, on) { P.down = !!on;
     if (on) { if (P.want !== 'Death_A') { P.want = 'Death_A'; if (P.ready) once(P, 'Death_A', .08); } return; }
     if (P.want === 'Death_A') { P.want = 'Idle_A'; P.once = null; P.cur = ''; if (P.ready && P.act.Spawn_Ground) { play(P, 'Spawn_Ground', 0); P.once = 'Spawn_Ground'; } else play(P, 'Idle_A', .1); } }
   const _v = new T.Vector3();
@@ -270,11 +182,10 @@ export function createKayKit({ T, G, TOUCH }) {
     let n = 0;
     for (const P of LIVE) {
       if (!P.root.parent) { if (P.ready) LIVE.delete(P); continue; }
-      if ((!P.mixer && !(P.proc && P.ready)) || !P.root.visible) continue;
+      if (!P.mixer || !P.root.visible) continue;
       P.root.getWorldPosition(_v); const d = cam ? _v.distanceTo(cam) : 0;
       if (d > (TOUCH ? 45 : 70)) continue;
       if (d > 25 && ((P.skip = (P.skip || 0) + 1) & 1)) { P.acc = (P.acc || 0) + dt; continue; }
-      if (P.proc) { procAnim(P, dt + (P.acc || 0)); P.acc = 0; n++; continue; }
       P.mixer.update((dt + (P.acc || 0)) * P.speed); P.acc = 0; n++;
       if (P.swing > 0) { const u = P.bones['upperarmr'], l = P.bones['lowerarmr'], k = P.swing < .75 ? P.swing / .75 : 1 - (P.swing - .75) / .25 * 1.6;
         if (u) u.rotation.x -= 2.1 * k; if (l) l.rotation.x -= .6 * k; }
@@ -337,5 +248,5 @@ export function createKayKit({ T, G, TOUCH }) {
   function hideQ(q) { for (const [im, i] of q._h || []) { im.setMatrixAt(i, Z4); im.instanceMatrix.needsUpdate = true; } }
   const warm = () => { load('anim'); props(); };
   const heightOf = k => PH[k];
-  return { named: n => NAMED.some(q => q[0].test(n)), setSwap: fn => { swap = fn; }, setMat: fn => { matHook = fn; }, char, beast, sfig, heightOf, play, once, loop, drive, walk, ko, update, prop, place, hideQ, warm, load, get live() { return LIVE.size; } };
+  return { named: n => NAMED.some(q => q[0].test(n)), setSwap: fn => { swap = fn; }, setMat: fn => { matHook = fn; }, char, heightOf, play, once, loop, drive, walk, ko, update, prop, place, hideQ, warm, load, get live() { return LIVE.size; } };
 }
