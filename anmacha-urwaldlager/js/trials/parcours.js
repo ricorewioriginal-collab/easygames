@@ -21,7 +21,7 @@
       for (const r of [RC - W - 0.3, RC + W + 0.3]) { const w = new T.Mesh(new T.CylinderGeometry(r, r, Y0 + 0.2, 120, 1, true), new T.MeshLambertMaterial({ color: R.lin(studio ? 0xffd23a : 0x5a3a1e), side: T.DoubleSide })); w.position.y = (Y0 + 0.2) / 2 - 0.1; sc.add(w); }
       // Pfosten am Rand
       const posts = []; for (let i = 0; i < 48; i++) for (const lat of [-W - 0.3, W + 0.3]) { const p = P(i / 48 * C, lat, 0); posts.push(p.clone()); }
-      const pg = new T.CylinderGeometry(0.06, 0.07, 0.9, 6); pg.translate(0, 0.45, 0);
+      const pg = new T.CylinderGeometry(0.06, 0.07, 0.9, 20); pg.translate(0, 0.45, 0);
       const pm = new T.InstancedMesh(pg, R.mat(studio ? 0xffffff : 0x8a6a42), posts.length); const M = new T.Matrix4();
       posts.forEach((p, i) => { M.makeTranslation(p.x, Y0, p.z); pm.setMatrixAt(i, M); }); sc.add(pm);
       // Start/Ziel-Tor
@@ -65,7 +65,7 @@
       const o = { kind, s, g };
       const wood = R.mat(studio ? 0xff4fa0 : 0x7a4a24), post = R.mat(studio ? 0xc0c8d0 : 0x5a3a1e);
       if (kind === 'log') {
-        const l = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 2 * W + 0.4, 12), wood); l.rotation.z = Math.PI / 2; l.position.y = 0.22; l.castShadow = true; g.add(l);
+        const l = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 2 * W + 0.4, 32), wood); l.rotation.z = Math.PI / 2; l.position.y = 0.22; l.castShadow = true; g.add(l);
         if (!studio) for (const x of [-W, W]) { const st = A.sized('stump', 0.45); st.position.set(x, 0, 0); g.add(st); }
       } else if (kind === 'beam') {
         for (const x of [-W - 0.2, W + 0.2]) { const p = new T.Mesh(new T.BoxGeometry(0.16, 1.4, 0.16), post); p.position.set(x, 0.7, 0); g.add(p); }
@@ -86,8 +86,8 @@
         for (const x of [-W - 0.3, W + 0.3]) { const p = new T.Mesh(new T.BoxGeometry(0.18, 3.4, 0.18), post); p.position.set(x, 1.7, 0); g.add(p); }
         const bar = new T.Mesh(new T.BoxGeometry(2 * W + 0.8, 0.16, 0.16), post); bar.position.y = 3.35; g.add(bar);
         const piv = new T.Group(); piv.position.y = 3.3; g.add(piv);
-        const rope = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 2, 4), R.mat(0xd9c08a)); rope.position.y = -1; piv.add(rope);
-        const bag = new T.Mesh(new T.CylinderGeometry(0.32, 0.36, 0.9, 10), R.mat(studio ? 0xd8402e : 0xb79a6a)); bag.position.y = -2.3; bag.castShadow = true; piv.add(bag);
+        const rope = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 2, 12), R.mat(0xd9c08a)); rope.position.y = -1; piv.add(rope);
+        const bag = new T.Mesh(new T.CylinderGeometry(0.32, 0.36, 0.9, 32), R.mat(studio ? 0xd8402e : 0xb79a6a)); bag.position.y = -2.3; bag.castShadow = true; piv.add(bag);
         o.piv = piv; o.ph = ctx.rng.next() * 6.28; o.w = 1.5 + ctx.k * 0.4; o.lat = 0;
       }
       return o;

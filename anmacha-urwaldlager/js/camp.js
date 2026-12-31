@@ -136,7 +136,7 @@
     let chest = null;
     if (S.day % 2 === 0 || Math.random() < 0.35) { const [x, z] = UL.pick(chestSpots); chest = A.sized('kd_chest', 0.7); chest.position.set(x, st.h(x, z), z); chest.rotation.y = Math.atan2(-x, -z); st.scene.add(chest); st.solid.push({ x, z, r: 0.5 }); chest.userData.p = { x, z }; }
     // Trag-Objekte
-    const carryObj = { holz: R.log(0.8, 0.09), wasser: new T.Mesh(new T.CylinderGeometry(0.16, 0.13, 0.3, 10), R.mat(0x8a8f99)) };
+    const carryObj = { holz: R.log(0.8, 0.09), wasser: new T.Mesh(new T.CylinderGeometry(0.16, 0.13, 0.3, 20), R.mat(0x8a8f99)) };
     if (S.mission && S.mission.day !== S.day) S.mission = null;
     if (day.ring) UL.after(6, () => { if (!day.done) { UL.Audio.sfx('phone'); UI.toast('Das Buschtelefon klingelt! Geh ran – aber unauffällig.', '📞', 4500); const p = st.poi.phone; UL.Tags.set('n:ring', v => v.set(p.x, st.h(p.x, p.z) + 3.4, p.z), '📞 klingelt', 'tag ex'); } });
     let chatT = 3;
@@ -579,7 +579,7 @@
     if (stars > 0) {
       for (let i = 0; i < stars; i++) {
         const k = kinds.length ? kinds[i % kinds.length] : null;
-        const it = k ? A.sized(k, 0.26) : new T.Mesh(new T.SphereGeometry(0.12, 10, 8), R.mat(0xff8a3a));
+        const it = k ? A.sized(k, 0.26) : new T.Mesh(new T.SphereGeometry(0.12, 20, 14), R.mat(0xff8a3a));
         const n = Math.min(stars, 6), row = Math.floor(i / 6), col = i % 6;
         it.position.set(bp.x + (col - (Math.min(n, stars - row * 6) - 1) / 2) * 0.34, bp.y + 0.45 + row * 0.32, bp.z + 0.05);
         st.scene.add(it); items.push(it);
@@ -589,7 +589,7 @@
       figs.forEach(o => { if (o.c.id !== 'me' && Math.random() < 0.6) o.f.play('cheer'); });
       UL.Audio.sfx(stars / max >= 0.6 ? 'cheer' : 'ooh');
     } else {
-      const sack = new T.Mesh(new T.CylinderGeometry(0.22, 0.28, 0.5, 10), R.mat(0xc8a878)); sack.position.set(bp.x, bp.y + 0.45, bp.z); st.scene.add(sack); items.push(sack);
+      const sack = new T.Mesh(new T.CylinderGeometry(0.22, 0.28, 0.5, 32), R.mat(0xc8a878)); sack.position.set(bp.x, bp.y + 0.45, bp.z); st.scene.add(sack); items.push(sack);
       const lab = R.sign(['REIS & BOHNEN'], 0.9, 0.22, { bg: '#5a3a1e', w: 300, h: 70, font: '900 34px system-ui' }); lab.position.set(bp.x, bp.y + 0.95, bp.z + 0.1); st.scene.add(lab); items.push(lab);
       UL.Audio.sfx('boo');
     }

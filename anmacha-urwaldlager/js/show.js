@@ -438,8 +438,8 @@
     const seat = new T.Mesh(new T.BoxGeometry(1.0, 0.18, 0.8), red); seat.position.y = 0.6; g.add(seat);
     const base = new T.Mesh(new T.BoxGeometry(1.0, 0.3, 0.8), wood); base.position.y = 0.36; g.add(base);
     const back = new T.Mesh(new T.BoxGeometry(1.1, 1.7, 0.14), wood); back.position.set(0, 1.35, -0.38); g.add(back);
-    for (const x of [-0.6, 0.6]) { const p = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 2.4, 8), gold); p.position.set(x, 1.2, -0.38); g.add(p); const b = new T.Mesh(new T.SphereGeometry(0.12, 10, 8), gold); b.position.set(x, 2.45, -0.38); g.add(b); const a = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 0.8), gold); a.position.set(x * 0.92, 0.85, 0); g.add(a); }
-    const cr = new T.Mesh(new T.CylinderGeometry(0.28, 0.22, 0.24, 8, 1, true), gold); cr.position.set(0, 2.4, -0.38); g.add(cr);
+    for (const x of [-0.6, 0.6]) { const p = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 2.4, 20), gold); p.position.set(x, 1.2, -0.38); g.add(p); const b = new T.Mesh(new T.SphereGeometry(0.12, 20, 14), gold); b.position.set(x, 2.45, -0.38); g.add(b); const a = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 0.8), gold); a.position.set(x * 0.92, 0.85, 0); g.add(a); }
+    const cr = new T.Mesh(new T.CylinderGeometry(0.28, 0.22, 0.24, 32, 1, true), gold); cr.position.set(0, 2.4, -0.38); g.add(cr);
     const sg = R.sign(['👑 ' + D.SHOW.title.toUpperCase()], 2.6, 0.5, { bg: '#5a1a10', w: 512, h: 100, font: '900 46px system-ui' }); sg.position.set(0, 2.95, -0.4); g.add(sg);
     for (const x of [-1.6, 1.6]) { const t = A.has('kd_torch_mounted') ? A.sized('kd_torch_mounted', 1.4) : new T.Group(); t.position.set(x, 0.3, -0.2); g.add(t); }
     g.position.set(0, y0, -3.3); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); s.scene.add(g);

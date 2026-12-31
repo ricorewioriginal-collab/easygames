@@ -3,18 +3,13 @@
 (() => {
   const { R, UI, In, D } = UL, T = THREE, Camp = UL.Camp;
   const LEN = 70, STASH = { x: 3.8, z: -2.5 };
-  const CRITTERS = [['Opossum', 0x9a8f86], ['Waschbär', 0x6a6460], ['Riesenratte', 0x5a4a3e], ['Stachelschwein', 0x4a3a2a]];
+  const CRITTERS = [['Opossum', 'opossum'], ['Waschbär', 'waschbaer'], ['Riesenratte', 'ratte'], ['Stachelschwein', 'stachel']];
 
   function critterMesh(col) {
-    const g = new T.Group(), m = R.mat(col);
-    const body = new T.Mesh(new T.SphereGeometry(0.28, 10, 8), m); body.scale.set(1, 0.8, 1.5); body.position.y = 0.25; g.add(body);
-    const head = new T.Mesh(new T.SphereGeometry(0.17, 10, 8), m); head.position.set(0, 0.36, 0.42); g.add(head);
-    const tail = new T.Mesh(new T.CylinderGeometry(0.03, 0.06, 0.6, 6), m); tail.rotation.x = 1.1; tail.position.set(0, 0.3, -0.55); g.add(tail);
-    const eyeM = new T.MeshBasicMaterial({ color: 0xfff27a });
-    for (const s of [-1, 1]) { const e = new T.Mesh(new T.SphereGeometry(0.035, 6, 5), eyeM); e.position.set(s * 0.07, 0.41, 0.56); g.add(e); }
+    const g = UL.Tiere.nachttier(col);
     // leuchtende Augen, schon von weitem sichtbar
     const glow = new T.Sprite(new T.SpriteMaterial({ color: 0xfff27a, transparent: true, opacity: 0.8, depthTest: false, blending: T.AdditiveBlending }));
-    glow.scale.set(0.5, 0.25, 1); glow.position.set(0, 0.42, 0.6); g.add(glow);
+    glow.material.map = R.dot(); glow.scale.set(0.3, 0.16, 1); glow.position.set(0, 0.46, 0.6); g.add(glow);
     g.userData.glow = glow;
     return g;
   }
@@ -48,7 +43,7 @@
       const [name, col] = UL.pick(CRITTERS), a = Math.random() * 6.28, m = critterMesh(col);
       const c = { name, m, x: Math.cos(a) * 11.8, z: Math.sin(a) * 11.8, sp: UL.rand(0.75, 1.05), flee: 0 };
       m.position.set(c.x, st.h(c.x, c.z), c.z); st.scene.add(m); S.critters.push(c);
-      UL.Audio.sfx('tense');
+      UL.Audio.sfx('knacks');
       UI.toast(`Es raschelt … ein ${name} schleicht zu den Vorräten!`, '👀', 2400);
     }
     // Kamera wie im Camp: folgt weich, rechter Stick / Maus / Wischen dreht

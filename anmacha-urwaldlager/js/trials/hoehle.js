@@ -12,7 +12,7 @@
     setup(ctx) {
       const sc = ctx.scene, rng = ctx.rng, studio = ctx.theme === 'studio';
       sc.background = R.lin(0x010101); sc.fog = new T.Fog(R.lin(0x010101), 9, 20);
-      ctx.amb = new T.AmbientLight(0x9ab0d0, 3.2); sc.add(ctx.amb);
+      ctx.amb = new T.AmbientLight(0x9ab0d0, 5.5); sc.add(ctx.amb);
       const W = ctx.short ? 5 : 8, H = ctx.short ? 4 : 6;
       ctx.W = W; ctx.H = H; ctx.cells = UL.Trials.maze(W, H, rng);
       const ox = -W * CS / 2, oz = -H * CS / 2; ctx.ox = ox; ctx.oz = oz;
@@ -46,7 +46,7 @@
       const cellPos = ([x, y]) => [ox + x * CS + CS / 2, oz + y * CS + CS / 2];
       ctx.starObjs = spots.slice(0, ctx.max).map(c => { const s = R.star(0.34); s.material = goldM; s.children.forEach(k => k.visible = false); const [x, z] = cellPos(c); s.position.set(x, 0.9, z); s.userData.cell = c; sc.add(s); return s; });
       // Ersatzbatterien
-      ctx.batts = spots.slice(ctx.max, ctx.max + 3).map(c => { const g = new T.Group(); const b = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.3, 10), new T.MeshLambertMaterial({ color: R.lin(0x30c050), emissive: R.lin(0x0a3a10) })); b.rotation.z = Math.PI / 2; b.position.y = 0.12; g.add(b); const [x, z] = cellPos(c); g.position.set(x + 0.5, 0, z); g.userData.cell = c; sc.add(g); return g; });
+      ctx.batts = spots.slice(ctx.max, ctx.max + 3).map(c => { const g = new T.Group(); const b = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.3, 20), new T.MeshLambertMaterial({ color: R.lin(0x30c050), emissive: R.lin(0x0a3a10) })); b.rotation.z = Math.PI / 2; b.position.y = 0.12; g.add(b); const [x, z] = cellPos(c); g.position.set(x + 0.5, 0, z); g.userData.cell = c; sc.add(g); return g; });
       // Fledermäuse an der Decke (rote Augen leuchten schwach im Dunkeln)
       ctx.bats = [];
       const eyeM = new T.SpriteMaterial({ color: 0xff3020, transparent: true, opacity: 0.7, depthWrite: false, blending: T.AdditiveBlending });
@@ -90,8 +90,8 @@
       if (ctx.on) ctx.batt = Math.max(0, ctx.batt - dt / (ctx.short ? 34 : 46) * ctx.k);
       const lit = ctx.on ? (ctx.batt > 0.15 ? 1 : 0.25 + Math.random() * 0.25 * (ctx.batt > 0 ? 1 : 0)) : 0;
       const ry = f.root.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry);
-      ctx.lamp.intensity = 46 * lit * (0.6 + ctx.batt * 0.4); ctx.lamp.position.set(p.x + fx * 0.3, 1.3, p.z + fz * 0.3); ctx.lamp.target.position.set(p.x + fx * 5, 0, p.z + fz * 5);
-      ctx.glow.position.set(p.x, 1.6, p.z); ctx.glow.intensity = ctx.on ? 5 : 1.6;
+      ctx.lamp.intensity = 70 * lit * (0.6 + ctx.batt * 0.4); ctx.lamp.position.set(p.x + fx * 0.3, 1.3, p.z + fz * 0.3); ctx.lamp.target.position.set(p.x + fx * 5, 0, p.z + fz * 5);
+      ctx.glow.position.set(p.x, 1.6, p.z); ctx.glow.intensity = ctx.on ? 9 : 2.6;
       for (const b of ctx.batts) { if (!b.visible) continue; b.rotation.y += dt * 2; if (Math.hypot(b.position.x - p.x, b.position.z - p.z) < 0.7) { b.visible = false; ctx.batt = Math.min(1, ctx.batt + 0.45); UL.Audio.sfx('ok'); UI_toast('Ersatzbatterie!'); } }
       // Fledermäuse: im Lichtkegel aufwachen, Schwarm fliegt dem Spieler ins Gesicht
       for (const b of ctx.bats) {

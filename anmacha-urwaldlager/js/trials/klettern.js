@@ -18,7 +18,7 @@
       const top = new T.Mesh(new T.BoxGeometry(WW + 0.8, 0.3, 1.4), R.mat(studio ? 0x2a2833 : 0x5a3a1e)); top.position.set(0, WH + 0.6, 0); sc.add(top);
       const mat = new T.Mesh(new T.BoxGeometry(WW + 1, 0.35, 3), R.mat(studio ? 0x2a6ac8 : 0x2f4a6a)); mat.position.set(0, 0.17, 1.4); sc.add(mat);
       // Glocke oben
-      ctx.bell = new T.Mesh(new T.CylinderGeometry(0.12, 0.28, 0.4, 12, 1, true), R.mat(0xffc830)); ctx.bell.position.set(0, WH + 0.2, 0.4); sc.add(ctx.bell);
+      ctx.bell = new T.Mesh(new T.CylinderGeometry(0.12, 0.28, 0.4, 32, 1, true), R.mat(0xffc830)); ctx.bell.position.set(0, WH + 0.2, 0.4); sc.add(ctx.bell);
       // Griffe: Reihen nach oben, grüne Rastgriffe, braune lockere Griffe
       ctx.holds = [];
       const hg = R.felsGeo(3, 7).clone().scale(0.13, 0.13, 0.13), colN = [0xe0403a, 0x3a7ae0, 0xe0c03a, 0xa040e0];

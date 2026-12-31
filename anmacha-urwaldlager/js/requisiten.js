@@ -8,6 +8,13 @@
   const rohr = (pts, r, seg = 24) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), seg, r, 8);
   const lat = (p) => new T.LatheGeometry(p.map(q => new T.Vector2(q[0], q[1])), 36);
   const H = (c = 0x8a6238) => R.mat(c, { art: 'holz' }), E = (c = 0x4a4a4c) => R.mat(c, { art: 'metall' }), S = (c) => R.mat(c, { art: 'stoff', side: T.DoubleSide }), SEIL = () => R.mat(0xc2a470, { art: 'stoff' });
+  // Fangnetz aus Seilen (Rauten, mit Randseil), steht senkrecht
+  Q.netz = (w, h, nx = 24, ny = 6) => {
+    const l = [], up = new T.Vector3(0, 1, 0), seil = (x1, y1, x2, y2, r) => { const d = new T.Vector3(x2 - x1, y2 - y1, 0), g = new T.CylinderGeometry(r, r, d.length(), 6, 1, true); g.applyQuaternion(new T.Quaternion().setFromUnitVectors(up, d.clone().normalize())); g.translate((x1 + x2) / 2, (y1 + y2) / 2, 0); l.push(g); };
+    const a = w / nx, b = h / ny; for (let i = 0; i < nx; i++) for (let k = 0; k < ny; k++) { const x = -w / 2 + i * a, y = -h / 2 + k * b; (i + k) % 2 ? seil(x, y, x + a, y + b, 0.009) : seil(x, y + b, x + a, y, 0.009); }
+    for (const s of [-1, 1]) { seil(-w / 2, s * h / 2, w / 2, s * h / 2, 0.022); seil(s * w / 2, -h / 2, s * w / 2, h / 2, 0.022); }
+    const m = new T.Mesh(T.mergeGeometries(l), R.mat(0xc8b088, { art: 'stoff' })); m.castShadow = true; return m;
+  };
   Q.P = P; Q.rohr = rohr; Q.lat = lat; Q.H = H; Q.E = E; Q.S = S; Q.SEIL = SEIL;
 
   Q.kiste = (s = 0.8, c = 0x9a7040) => { const g = new T.Group(), m = H(c), d = H(0x6a4826), n = 5; for (let i = 0; i < n; i++) for (const k of [-1, 1]) { const y = s * ((i + 0.5) / n), w = s / n * 0.93; P(g, box(s * 0.96, w, 0.025), m, 0, y, k * s * 0.47); P(g, box(0.025, w, s * 0.92), m, k * s * 0.47, y, 0); } for (let i = 0; i < n; i++) P(g, box(s / n * 0.94, 0.03, s * 0.98), m, (i - 2) * s / n, s * 0.985, 0); P(g, box(s * 0.9, 0.02, s * 0.9), d, 0, 0.02, 0); for (const x of [-1, 1]) for (const z of [-1, 1]) { P(g, box(0.07 * s + 0.02, s, 0.03), d, x * s * 0.445, s / 2, z * s * 0.495); P(g, box(0.03, s, 0.07 * s + 0.02), d, x * s * 0.495, s / 2, z * s * 0.445); } for (const k of [-1, 1]) P(g, box(s * 1.13, 0.06 * s, 0.028), d, 0, s / 2, k * s * 0.498, 0, 0, 0.72); for (const x of [-1, 1]) for (const y of [0.1, 0.9]) for (const z of [-1, 1]) P(g, kug(0.012), E(), x * s * 0.445, y * s, z * s * 0.513); return g; };

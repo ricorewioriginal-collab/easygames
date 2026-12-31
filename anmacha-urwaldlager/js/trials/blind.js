@@ -8,10 +8,10 @@
     const g = new T.Group(), red = R.lack(0xc22a22), dark = R.mat(0x1c1c1c, { art: 'stoff' }), seat = R.mat(0x6a4a2a, { art: 'stoff' });
     const body = new T.Mesh(new T.BoxGeometry(1.7, 0.55, 3.0), red); body.position.y = 0.6; body.castShadow = true; g.add(body);
     const hood = new T.Mesh(new T.BoxGeometry(1.6, 0.25, 0.9), red); hood.position.set(0, 0.95, 1.0); g.add(hood);
-    for (const [x, z] of [[-0.85, 1], [0.85, 1], [-0.85, -1], [0.85, -1]]) { const w = new T.Mesh(new T.CylinderGeometry(0.38, 0.38, 0.3, 14), dark); w.rotation.z = Math.PI / 2; w.position.set(x, 0.38, z); g.add(w); }
+    for (const [x, z] of [[-0.85, 1], [0.85, 1], [-0.85, -1], [0.85, -1]]) { const w = new T.Mesh(new T.CylinderGeometry(0.38, 0.38, 0.3, 32), dark); w.rotation.z = Math.PI / 2; w.position.set(x, 0.38, z); g.add(w); }
     for (const x of [-0.45, 0.45]) { const s = new T.Mesh(new T.BoxGeometry(0.6, 0.12, 0.6), seat); s.position.set(x, 0.92, -0.1); g.add(s); const b = new T.Mesh(new T.BoxGeometry(0.6, 0.6, 0.12), seat); b.position.set(x, 1.2, -0.42); g.add(b); }
     const bench = new T.Mesh(new T.BoxGeometry(1.4, 0.12, 0.5), seat); bench.position.set(0, 0.92, -1.05); g.add(bench);
-    for (const [x, z] of [[-0.85, 1], [0.85, 1], [-0.85, -1], [0.85, -1]]) { const s = Math.sign(x), f = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.32, 24), R.mat(0xc8ccd0, { art: 'metall' })); f.rotation.z = Math.PI / 2; f.position.set(x, 0.38, z); g.add(f); const k = new T.Mesh(new T.TorusGeometry(0.47, 0.07, 10, 24, Math.PI), dark); k.rotation.y = Math.PI / 2; k.position.set(x + s * 0.02, 0.4, z); k.scale.z = 2; g.add(k); } for (const x of [-0.58, 0.58]) { const l = new T.Mesh(new T.CylinderGeometry(0.15, 0.13, 0.08, 28), R.mat(0xd8dce0, { art: 'metall' })); l.rotation.x = Math.PI / 2; l.position.set(x, 0.72, 1.53); g.add(l); const q = new T.Mesh(new T.SphereGeometry(0.12, 24, 12), new T.MeshBasicMaterial({ color: new T.Color(1.8, 1.6, 1.1) })); q.scale.z = 0.3; q.position.set(x, 0.72, 1.57); g.add(q); const r = new T.Mesh(new T.BoxGeometry(0.16, 0.12, 0.04), new T.MeshBasicMaterial({ color: new T.Color(1.6, 0.05, 0.03) })); r.position.set(x * 1.2, 0.7, -1.52); g.add(r); } for (let i = 0; i < 6; i++) { const s = new T.Mesh(new T.BoxGeometry(0.05, 0.24, 0.03), dark); s.position.set(-0.27 + i * 0.108, 0.7, 1.52); g.add(s); } for (const z of [1.62, -1.6]) { const s = new T.Mesh(new T.CylinderGeometry(0.055, 0.055, 1.75, 16), R.mat(0x3a3c40, { art: 'metall' })); s.rotation.z = Math.PI / 2; s.position.set(0, 0.45, z); g.add(s); } { const er = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 0.22, 32), dark); er.rotation.x = Math.PI / 2; er.position.set(0, 0.95, -1.62); g.add(er); }
+    for (const [x, z] of [[-0.85, 1], [0.85, 1], [-0.85, -1], [0.85, -1]]) { const s = Math.sign(x), f = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.32, 24), R.mat(0xc8ccd0, { art: 'metall' })); f.rotation.z = Math.PI / 2; f.position.set(x, 0.38, z); g.add(f); const k = new T.Mesh(new T.TorusGeometry(0.47, 0.07, 10, 24, Math.PI), dark); k.rotation.y = Math.PI / 2; k.position.set(x + s * 0.02, 0.4, z); k.scale.z = 2; g.add(k); } for (const x of [-0.58, 0.58]) { const l = new T.Mesh(new T.CylinderGeometry(0.15, 0.13, 0.08, 28), R.mat(0xd8dce0, { art: 'metall' })); l.rotation.x = Math.PI / 2; l.position.set(x, 0.72, 1.53); g.add(l); const q = new T.Mesh(new T.SphereGeometry(0.12, 24, 12), new T.MeshBasicMaterial({ color: new T.Color(1.8, 1.6, 1.1) })); q.scale.z = 0.3; q.position.set(x, 0.72, 1.57); g.add(q); const r = new T.Mesh(new T.BoxGeometry(0.16, 0.12, 0.04), new T.MeshBasicMaterial({ color: new T.Color(1.6, 0.05, 0.03) })); r.position.set(x * 1.2, 0.7, -1.52); g.add(r); } for (let i = 0; i < 6; i++) { const s = new T.Mesh(new T.BoxGeometry(0.05, 0.24, 0.03), dark); s.position.set(-0.27 + i * 0.108, 0.7, 1.52); g.add(s); } for (const z of [1.62, -1.6]) { const s = new T.Mesh(new T.CylinderGeometry(0.055, 0.055, 1.75, 20), R.mat(0x3a3c40, { art: 'metall' })); s.rotation.z = Math.PI / 2; s.position.set(0, 0.45, z); g.add(s); } { const er = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 0.22, 32), dark); er.rotation.x = Math.PI / 2; er.position.set(0, 0.95, -1.62); g.add(er); }
     const roll = new T.Mesh(new T.TorusGeometry(0.85, 0.05, 6, 16, Math.PI), R.mat(0xeeeeee)); roll.position.set(0, 1.0, -0.6); g.add(roll);
     const wheel = new T.Mesh(new T.TorusGeometry(0.2, 0.03, 6, 16), dark); wheel.position.set(-0.45, 1.25, 0.32); wheel.rotation.x = -0.9; g.add(wheel); g.userData.wheel = wheel;
     const ws = new T.Mesh(new T.BoxGeometry(1.6, 0.5, 0.05), new T.MeshLambertMaterial({ color: 0xaaddff, transparent: true, opacity: 0.35 })); ws.position.set(0, 1.25, 0.5); g.add(ws);
@@ -23,7 +23,7 @@
 
   UL.Trials.reg('blind', {
     noCrawl: false,
-    env: (theme) => theme === 'studio' ? { radius: 18 } : { tod: 'day', radius: 20, clear: [{ x: 0, z: 0, r: F + 1 }], seed: 23 },
+    env: (theme) => theme === 'studio' ? { radius: 18 } : { tod: 'day', radius: 20, clear: [{ x: 0, z: 0, r: F + 1 }], seed: 23, y: -0.3 },
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       // Parcours: Matschfeld mit Zaun, Fässer als Hindernisse, Stationen mit Sternen, Schlamm-Duschen
@@ -38,8 +38,8 @@
         let x, z, ok = false, tries = 0;
         while (!ok && tries++ < 60) { const a = ctx.rng.next() * Math.PI * 2, r = ctx.rng.range(4, F - 2); x = Math.cos(a) * r; z = Math.sin(a) * r; ok = ctx.stations.every(s => Math.hypot(s.x - x, s.z - z) > 5); }
         const g = new T.Group(); g.position.set(x, 0, z); sc.add(g);
-        const post = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 2.6, 6), R.mat(0xf2f2f2, { art: 'lack' })); post.position.y = 1.3; g.add(post);
-        for (let k = 0; k < 4; k++) { const band = new T.Mesh(new T.CylinderGeometry(0.085, 0.085, 0.3, 6), R.mat(0xd8342a)); band.position.y = 0.3 + k * 0.6; g.add(band); }
+        const post = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 2.6, 20), R.mat(0xf2f2f2, { art: 'lack' })); post.position.y = 1.3; g.add(post);
+        for (let k = 0; k < 4; k++) { const band = new T.Mesh(new T.CylinderGeometry(0.085, 0.085, 0.3, 20), R.mat(0xd8342a)); band.position.y = 0.3 + k * 0.6; g.add(band); }
         const arm = new T.Mesh(new T.BoxGeometry(1.4, 0.08, 0.08), R.mat(0xf2f2f2, { art: 'lack' })); arm.position.set(0.7, 2.5, 0); g.add(arm);
         const star = R.star(0.4); star.position.set(1.3, 2.0, 0); g.add(star);
         ctx.stations.push({ x, z, g, star, done: false });
@@ -58,7 +58,7 @@
         const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ctx.rng.next() * 3; sc.add(g);
         for (const s of [-1, 1]) { const p = new T.Mesh(new T.BoxGeometry(0.18, 3.2, 0.18), R.mat(s < 0 ? 0xd8342a : 0xf2f2f2)); p.position.set(s * 1.5, 1.6, 0); g.add(p); }
         const top = new T.Mesh(new T.BoxGeometry(3.3, 0.25, 0.25), R.mat(0x5a3a1e)); top.position.y = 3.2; g.add(top);
-        const bucket = new T.Mesh(new T.CylinderGeometry(0.5, 0.4, 0.6, 10), R.mat(0x3a7a3a)); bucket.position.y = 2.8; g.add(bucket);
+        const bucket = new T.Mesh(new T.CylinderGeometry(0.5, 0.4, 0.6, 32), R.mat(0x3a7a3a)); bucket.position.y = 2.8; g.add(bucket);
         ctx.showers.push({ x, z, g, cd: 0, kind: i % 2 ? 'bugs' : 'mud' });
       }
       // Auto, Fahrer (Spieler) und Beifahrer

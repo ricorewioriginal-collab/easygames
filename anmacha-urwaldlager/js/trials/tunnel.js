@@ -25,7 +25,7 @@
     setup(ctx) {
       const sc = ctx.scene, studio = ctx.theme === 'studio';
       sc.background = R.lin(0x020302); sc.fog = new T.Fog(R.lin(0x020302), 1, 11);
-      sc.add(new T.AmbientLight(0xfff0dc, 0.6));
+      sc.add(new T.AmbientLight(0xfff0dc, 0.9));
       const W = ctx.short ? 5 : 7, Hh = ctx.short ? 4 : 5;
       ctx.W = W; ctx.H = Hh; ctx.cells = maze(W, Hh, ctx.rng);
       const ox = -W * CS / 2, oz = -Hh * CS / 2; ctx.ox = ox; ctx.oz = oz;
@@ -47,15 +47,16 @@
       ctx.walls.forEach((w, i) => { M.compose(new T.Vector3(w.x, HT / 2, w.z), new T.Quaternion(), new T.Vector3(w.w, HT, w.d)); im.setMatrixAt(i, M); });
       im.receiveShadow = true; sc.add(im);
       // Wurzeln/Stützbalken für Atmosphäre
-      for (let i = 0; i < W * Hh / 2; i++) { const b = new T.Mesh(new T.CylinderGeometry(0.06, 0.08, HT, 14), R.mat(studio ? 0x8a8f99 : 0x7a5a3c, { art: studio ? 'metall' : 'rinde' })); b.position.set(ox + ctx.rng.int(0, W) * CS, HT / 2, oz + ctx.rng.int(0, Hh) * CS); sc.add(b); }
+      for (let i = 0; i < W * Hh / 2; i++) { const b = new T.Mesh(new T.CylinderGeometry(0.06, 0.08, HT, 20), R.mat(studio ? 0x8a8f99 : 0x7a5a3c, { art: studio ? 'metall' : 'rinde' })); b.position.set(ox + ctx.rng.int(0, W) * CS, HT / 2, oz + ctx.rng.int(0, Hh) * CS); sc.add(b); }
       // Hängende Wurzeln, Spinnweben, Schleimtropfen an der Decke
-      const rootM = R.mat(studio ? 0x6a6a72 : 0x8a6a48, { art: 'rinde' }), webM = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, wireframe: true, side: T.DoubleSide });
+      const rootM = R.mat(studio ? 0x6a6a72 : 0x8a6a48, { art: 'rinde' }), webM = new T.LineBasicMaterial({ color: 0xe8ece6, transparent: true, opacity: 0.4 });
+      const webG = (() => { const p = [], N = 6, W = (k, w) => { const a = k / N * Math.PI / 2, r = 0.075 * w * (1 - 0.12 * Math.sin((k % 1) * Math.PI)); return [Math.cos(a) * r, Math.sin(a) * r, 0]; }; for (let k = 0; k <= N; k++) p.push(0, 0, 0, ...W(k, 6)); for (let w = 1; w < 7; w++) for (let k = 0; k < N; k++) for (let h = 0; h < 4; h++) p.push(...W(k + h / 4, w), ...W(k + (h + 1) / 4 - (h === 3 ? 1e-6 : 0), w)); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); return g; })();
       const slimeM = new T.MeshPhysicalMaterial({ color: R.lin(0x6ab830), emissive: R.lin(0x0a2404), roughness: 0.12, clearcoat: 1 });
       for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) {
         const cx = ox + x * CS + CS / 2, cz = oz + y * CS + CS / 2;
-        for (let k = 0; k < 3; k++) { const l = ctx.rng.range(0.15, 0.5), r = new T.Mesh(new T.CylinderGeometry(0.004, 0.02, l, 8), rootM); r.position.set(cx + ctx.rng.range(-0.8, 0.8), HT - l / 2, cz + ctx.rng.range(-0.8, 0.8)); r.rotation.z = ctx.rng.range(-0.4, 0.4); sc.add(r); }
-        if (ctx.rng.next() < 0.5) { const w = new T.Mesh(new T.CircleGeometry(0.4, 8, 0, Math.PI / 2), webM); w.position.set(cx + (ctx.rng.next() < 0.5 ? -1 : 1) * (CS / 2 - 0.16), HT - 0.05, cz + (ctx.rng.next() < 0.5 ? -1 : 1) * (CS / 2 - 0.16)); w.rotation.set(Math.PI / 2, 0, ctx.rng.int(0, 3) * Math.PI / 2); sc.add(w); }
-        if (ctx.rng.next() < 0.6) { const d = new T.Mesh(new T.SphereGeometry(0.04, 6, 4), slimeM); d.scale.y = 1.8; d.position.set(cx + ctx.rng.range(-0.7, 0.7), HT - 0.04, cz + ctx.rng.range(-0.7, 0.7)); sc.add(d); }
+        for (let k = 0; k < 3; k++) { const l = ctx.rng.range(0.15, 0.5), r = new T.Mesh(new T.CylinderGeometry(0.004, 0.02, l, 12), rootM); r.position.set(cx + ctx.rng.range(-0.8, 0.8), HT - l / 2, cz + ctx.rng.range(-0.8, 0.8)); r.rotation.z = ctx.rng.range(-0.4, 0.4); sc.add(r); }
+        if (ctx.rng.next() < 0.5) { const w = new T.LineSegments(webG, webM); w.position.set(cx + (ctx.rng.next() < 0.5 ? -1 : 1) * (CS / 2 - 0.16), HT - 0.05, cz + (ctx.rng.next() < 0.5 ? -1 : 1) * (CS / 2 - 0.16)); w.rotation.set(Math.PI / 2, 0, ctx.rng.int(0, 3) * Math.PI / 2); sc.add(w); }
+        if (ctx.rng.next() < 0.6) { const d = new T.Mesh(new T.SphereGeometry(0.04, 20, 14), slimeM); d.scale.y = 1.8; d.position.set(cx + ctx.rng.range(-0.7, 0.7), HT - 0.04, cz + ctx.rng.range(-0.7, 0.7)); sc.add(d); }
       }
       // Sackgassen → Sterne
       const dead = [];
@@ -71,7 +72,7 @@
       ctx.crit = [];
       for (let i = 0; i < Math.round(5 * ctx.k); i++) { const bat = new A.Animal(i % 2 ? 'bat' : 'crab', i % 2 ? 0.4 : 0.3); const x = ctx.rng.int(0, W - 1), y = ctx.rng.int(0, Hh - 1); bat.root.position.set(ox + x * CS + CS / 2, i % 2 ? 0.8 : 0, oz + y * CS + CS / 2); sc.add(bat.root); ctx.crit.push({ a: bat, fly: i % 2 === 1, ph: ctx.rng.next() * 6, home: bat.root.position.clone() }); }
       // Stirnlampe
-      const lamp = ctx.lamp = new T.SpotLight(R.lin(0xfff2d0), 11, 15, 0.7, 0.6, 1.3); sc.add(lamp, lamp.target);
+      const lamp = ctx.lamp = new T.SpotLight(R.lin(0xfff2d0), 7.5, 15, 0.7, 0.6, 1.3); sc.add(lamp, lamp.target);
       const glow = new T.PointLight(R.lin(0xffe0a0), 1.3, 4.5); sc.add(glow); ctx.glow = glow;
       ctx.pos = new T.Vector3(ox + CS / 2, 0.55, oz + CS / 2); ctx.yaw = Math.PI; ctx.ekel = 0; ctx.panic = 0; ctx.pitch = 0;
       // Eingang mit Moderatoren (draußen am Tunnelanfang, Licht von oben)

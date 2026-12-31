@@ -136,7 +136,7 @@
   };
   const muted = c => { const k = lin(c), g = k.r * 0.3 + k.g * 0.55 + k.b * 0.15; return k.lerp(new T.Color(g, g, g), 0.18); };
   // Welche Oberfläche passt zur Farbe? Braun = Holz, Grau = Stein, sehr dunkel oder bunt = lackiert/Stoff
-  const artVon = c => { const h = {}; new T.Color(c).getHSL(h, T.SRGBColorSpace); if (h.l < 0.12) return 'lack'; if (h.h > 0.025 && h.h < 0.135 && h.s > 0.18 && h.l < 0.74) return 'holz'; if (h.s < 0.16 && h.l < 0.72) return 'fels'; return 'lack'; };
+  const artVon = c => { const h = {}; new T.Color(c).getHSL(h, T.SRGBColorSpace); if (h.l < 0.12) return 'lack'; if (h.h > 0.025 && h.h < 0.135 && h.s > 0.18 && h.l < 0.74) return 'holz'; if (h.h > 0.5 && h.h < 0.78 && h.s < 0.2 && h.l > 0.3 && h.l < 0.85) return 'metall'; if (h.s < 0.16 && h.l < 0.72) return 'fels'; return 'lack'; };
   const OBER = { holz: ['holz', 0.62, 0.9, 0.95, 0.74, 0], fels: ['fels', 0.4, 0.9, 0.8, 0.9, 0], lack: ['putz', 0.5, 0.25, 0.35, 0.48, 0], metall: ['putz', 0.7, 0.2, 0.45, 0.36, 0.85], stoff: ['putz', 1.6, 0.5, 0.4, 0.95, 0], erde: ['schlamm', 0.4, 1, 0.9, 0.95, 0], rinde: ['rinde', 0.5, 1.1, 0.95, 0.9, 0], mauer: ['mauer', 0.45, 1.1, 0.95, 0.9, 0], sand: ['sand', 0.4, 0.8, 0.9, 0.95, 0], pflaster: ['pflaster', 0.5, 1.1, 0.95, 0.85, 0] };
   R.mat = (c, opts) => {
     const k = c + JSON.stringify(opts || {});
@@ -183,7 +183,7 @@
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d');
     if (bg) { c.fillStyle = bg; c.fillRect(0, 0, w, h); }
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    (Array.isArray(lines) ? lines : [lines]).forEach((l, i, a) => { c.fillStyle = i === 0 ? accent : fg; c.font = i === 0 ? font : font.replace(/\d+px/, m => Math.round(parseInt(m) * 0.6) + 'px'); const tw = c.measureText(l).width; if (tw > w * 0.92) c.font = c.font.replace(/\d+(\.\d+)?px/, m => Math.floor(parseFloat(m) * w * 0.92 / tw) + 'px'); c.fillText(l, w / 2, h / 2 + (i - (a.length - 1) / 2) * h / (a.length + 0.6)); });
+    (Array.isArray(lines) ? lines : [lines]).forEach((l, i, a) => { c.fillStyle = i === 0 ? accent : fg; c.font = i === 0 ? font : font.replace(/\d+px/, m => Math.round(parseInt(m) * 0.6) + 'px'); const tw = c.measureText(l).width; if (tw > w * 0.84) c.font = c.font.replace(/\d+(\.\d+)?px/, m => Math.floor(parseFloat(m) * w * 0.84 / tw) + 'px'); c.fillText(l, w / 2, h / 2 + (i - (a.length - 1) / 2) * h / (a.length + 0.6)); });
     const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
   };
   R.sign = (lines, w = 2, h = 1, opts) => new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: R.textTex(lines, opts), transparent: !!(opts && opts.bg === null) }));

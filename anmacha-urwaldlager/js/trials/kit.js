@@ -418,7 +418,7 @@
   Tr.sign = (ctx, x, z, ry = 0) => {
     const s = R.sign([ctx.def.icon + ' ' + ctx.def.name.toUpperCase(), UL.D.SHOW.trial], 3.4, 1.1, { bg: ctx.theme === 'studio' ? '#141824' : '#5a3a1e', w: 640, h: 200, font: '900 54px system-ui' });
     s.position.set(x, 2.6, z); s.rotation.y = ry; ctx.scene.add(s);
-    if (ctx.theme !== 'studio') for (const sx of [-1.5, 1.5]) { const p = new T.Mesh(new T.CylinderGeometry(0.07, 0.08, 3, 6), R.mat(0x5a3a1e)); p.position.set(x + Math.cos(ry) * sx, 1.5, z - Math.sin(ry) * sx); ctx.scene.add(p); }
+    if (ctx.theme !== 'studio') for (const sx of [-1.5, 1.5]) { const p = new T.Mesh(new T.CylinderGeometry(0.07, 0.08, 3, 20), R.mat(0x5a3a1e)); p.position.set(x + Math.cos(ry) * sx, 1.5, z - Math.sin(ry) * sx); ctx.scene.add(p); }
     return s;
   };
 })();

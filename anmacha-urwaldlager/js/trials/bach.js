@@ -20,17 +20,17 @@
       // Rampe oben, aus der die Bälle kommen
       const ramp = new T.Mesh(new T.BoxGeometry(HW * 2 + 1.2, 1.6, 2.6), R.mat(studio ? 0x8a8f99 : 0x5a3a1e)); ramp.position.set(0, 0.6, ZT - 2.2); ramp.rotation.x = -0.35; sc.add(ramp);
       const gate = new T.Mesh(new T.BoxGeometry(HW * 2 + 1.6, 0.25, 0.25), R.mat(0xd8342a)); gate.position.set(0, 2.6, ZT - 1); sc.add(gate);
-      for (const s of [-1, 1]) { const p = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 2.8, 8), R.mat(0xf2f2f2)); p.position.set(s * (HW + 0.8), 1.3, ZT - 1); sc.add(p); }
+      for (const s of [-1, 1]) { const p = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 2.8, 20), R.mat(0xf2f2f2)); p.position.set(s * (HW + 0.8), 1.3, ZT - 1); sc.add(p); }
       // Ballvorrat am Rand der Rampe (Kulisse)
       const bc = [0xdedad0, 0x8ad0e0, 0xdedad0, 0x9a9a8a];
-      for (let i = 0; i < 12; i++) { const b = new T.Mesh(new T.SphereGeometry(0.6, 14, 10), R.mat(bc[i % 4])); b.position.set(-HW + (i % 6) * 1.25, 1.6 + Math.floor(i / 6) * 0.9, ZT - 3.4 - Math.floor(i / 6) * 0.6); sc.add(b); }
+      for (let i = 0; i < 12; i++) { const b = new T.Mesh(new T.SphereGeometry(0.6, 40, 28), R.mat(bc[i % 4])); b.position.set(-HW + (i % 6) * 1.25, 1.6 + Math.floor(i / 6) * 0.9, ZT - 3.4 - Math.floor(i / 6) * 0.6); sc.add(b); }
       // Netz unten (Ziel)
-      const net = new T.Mesh(new T.PlaneGeometry(HW * 2, 1.2, 12, 4), new T.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.5 })); net.position.set(0, 0.6, NET + 0.9); sc.add(net);
+      const net = UL.Requisiten.netz(HW * 2, 1.2, 26, 7); net.position.set(0, 0.6, NET + 0.9); sc.add(net);
       const line = new T.Mesh(new T.PlaneGeometry(HW * 2, 0.15), new T.MeshBasicMaterial({ color: R.lin(0xffd23a) })); line.rotation.x = -Math.PI / 2; line.position.set(0, 0.33, NET); sc.add(line);
       ctx.basket = A.sized('crate', 0.8); ctx.basket.position.set(HW + 1.3, 0.7, NET + 0.6); sc.add(ctx.basket);
       // Wassersprenger an den Ufern
       ctx.spr = [-1, 1].flatMap(s => [ZT + 3, ZT + 9, ZT + 14].map(z => ({ x: s * (HW + 0.7), z })));
-      ctx.spr.forEach(p => { const m = new T.Mesh(new T.CylinderGeometry(0.08, 0.1, 1.2, 6), R.mat(0x6a6a6a)); m.position.set(p.x, 0.6, p.z); sc.add(m); });
+      ctx.spr.forEach(p => { const m = new T.Mesh(new T.CylinderGeometry(0.08, 0.1, 1.2, 20), R.mat(0x6a6a6a)); m.position.set(p.x, 0.6, p.z); sc.add(m); });
       // Sterne im Wasser verteilt
       ctx.starObjs = [];
       const n = ctx.max + 3;
@@ -46,7 +46,7 @@
     start(ctx) { ctx.player.set('walk'); },
     spawnBall(ctx) {
       const r = UL.rand(0.75, 1.1) * (ctx.k > 1.1 ? 1.08 : 1), sp = UL.rand(3.6, 5.2) * (0.85 + ctx.k * 0.2) * (1 + (1 - ctx.time / ctx.timeMax) * 0.35);
-      const m = new T.Mesh(new T.SphereGeometry(r, 16, 12), R.mat(UL.pick([0xdedad0, 0x8ad0e0, 0xe8e4da, 0x9aa88a])));
+      const m = new T.Mesh(new T.SphereGeometry(r, 40, 28), R.mat(UL.pick([0xdedad0, 0x8ad0e0, 0xe8e4da, 0x9aa88a])));
       m.castShadow = true;
       // mal gezielt auf den Spieler, mal zufällig
       const x = UL.clamp(Math.random() < 0.45 ? ctx.pos.x + UL.rand(-0.6, 0.6) : UL.rand(-HW + r, HW - r), -HW + r, HW - r);

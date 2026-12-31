@@ -158,6 +158,32 @@
     L.getWorldPosition(_b); E.getWorldPosition(_c); _q2.setFromUnitVectors(_c.sub(_b).normalize(), _f.subVectors(t, _b).normalize()); worldRot(L, _q2);
   }
 
+  // Rechte Hand mit Arm aus dem Figurenmodell (für Prüfungen in Ich-Sicht): Ursprung in der Handfläche, Finger nach -Z, Handrücken oben; curl(0..1) schließt die Finger
+  A.arm = (look = {}) => {
+    const g = new T.Group(); let id = neu(look.rb); if (!src[id]) id = Object.keys(src)[0]; const s = src[id]; g.userData.curl = () => { }; if (!s) return g;
+    const inst = T.skelettKopie(s.scene), B = {}, dreh = new T.Group(); g.add(dreh); dreh.add(inst);
+    inst.traverse(o => { if (o.isBone) B[o.name] = o; }); const eigen = (UL.D.RB_PLAYER || []).some(p => p[0] === id);
+    inst.traverse(o => {
+      if (!o.isSkinnedMesh) return; const g0 = o.geometry, nm = o.skeleton.bones.map(b => /^Right(Arm|ForeArm|Hand)/.test(b.name)), J = g0.attributes.skinIndex, W = g0.attributes.skinWeight, n = J.count, ja = new Uint8Array(n);
+      for (let i = 0; i < n; i++) { let w = 0; for (let k = 0; k < 4; k++) if (nm[J.getComponent(i, k)]) w += W.getComponent(i, k); ja[i] = w > 0.6 ? 1 : 0; }
+      const ix = g0.index.array, keep = []; for (let i = 0; i < ix.length; i += 3) if (ja[ix[i]] && ja[ix[i + 1]] && ja[ix[i + 2]]) keep.push(ix[i], ix[i + 1], ix[i + 2]);
+      if (!keep.length) { o.visible = false; return; }
+      const g2 = new T.BufferGeometry(); for (const x in g0.attributes) g2.setAttribute(x, g0.attributes[x]); g2.setIndex(keep); g2.userData.keep = true; o.geometry = g2; o.morphTargetInfluences = undefined; o.castShadow = o.receiveShadow = true; o.frustumCulled = false;
+      if (eigen && look.shirt && /uniform shirt|chest pockets|Epaulettes/i.test(o.material.name)) o.material = stoff(o.material, look.shirt);
+      if (/shirt|jacket|blazer|sweater|suit|hoodie|top/i.test(o.material.name)) { o.material = o.material.clone(); o.material.side = T.DoubleSide; }
+    });
+    inst.scale.setScalar(1.75 / Math.max(0.01, s.box.max.y - s.box.min.y)); g.updateMatrixWorld(true);
+    const P = n => B[n].getWorldPosition(new T.Vector3()), achsen = () => { const h = P('RightHand'), f = P('RightHandMiddle1').sub(h).normalize(), sd = P('RightHandPinky1').sub(P('RightHandIndex1')); sd.addScaledVector(f, -sd.dot(f)).normalize(); return { f, sd, up: new T.Vector3().crossVectors(sd, f).normalize() }; };
+    // Handgelenk abknicken, damit der Arm schräg nach oben zur Kamera zeigt
+    let a = achsen(); worldRot(B.RightHand, new T.Quaternion().setFromAxisAngle(a.sd, -0.75)); g.updateMatrixWorld(true); a = achsen();
+    dreh.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(a.sd, a.up, a.f.clone().negate())).invert(); g.updateMatrixWorld(true);
+    const m = P('RightHandMiddle1').lerp(P('RightHand'), 0.35); dreh.position.sub(m); g.updateMatrixWorld(true);
+    const rest = [], X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0), q = new T.Quaternion();
+    for (const [f, ax] of [['Index', X], ['Middle', X], ['Ring', X], ['Pinky', X], ['Thumb', Y]]) for (let i = 1; i <= 3; i++) { const b = B['RightHand' + f + i]; if (b) rest.push({ b, q: b.quaternion.clone(), a: ax.clone().applyQuaternion(b.getWorldQuaternion(q).clone().invert()), w: f === 'Thumb' ? [0.1, 0.35, 0.3][i - 1] : [0.95, 1.15, 0.7][i - 1], r: f === 'Thumb' ? 0 : 0.1 }); }
+    g.userData.curl = c => { for (const r of rest) r.b.quaternion.copy(r.q).multiply(q.setFromAxisAngle(r.a, -r.r - c * r.w)); };
+    g.userData.curl(0); return g;
+  };
+
   A.Figure = class {
     constructor(look = {}, opts = {}) {
       this.look = Object.assign({}, look); this.height = opts.height || 1.75;
@@ -176,6 +202,7 @@
       inst.traverse(o => {
         if (!o.isMesh) return; o.castShadow = o.name !== 'bart'; o.receiveShadow = true; o.frustumCulled = false;
         if (eigen && L.shirt && /uniform shirt|chest pockets|Epaulettes/i.test(o.material.name)) o.material = stoff(o.material, L.shirt);
+        if (/^Tank top$/.test(o.material.name)) o.material = stoff(o.material, 0x5c6636);   // Trägershirt in Lager-Oliv, damit es sich klar von der Haut abhebt
         if (o.morphTargetDictionary) this.morph.push(o);
       });
       inst.updateMatrixWorld(true); gear(inst, L, s.headBox, B);
@@ -212,7 +239,9 @@
     update(dt) {
       if (!this.mixer) return;
       if (this.one && this.oneT !== Infinity) { this.oneT -= dt; if (this.oneT <= 0) this.release(); }
-      this.mixer.update(dt); this.ground(dt); this.pose(dt);
+      // Blick und Armhaltung liegen über der Bewegung: vor jedem Bild zurücknehmen, sonst addieren sie sich bei stillstehenden Knochen auf
+      const mk = this.merk || (this.merk = ['Neck', 'Head', 'Jaw', 'Spine2', 'RightArm', 'RightForeArm', 'RightHand', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightUpLeg', 'RightLeg', 'LeftUpLeg', 'LeftLeg'].map(n => this.bones[n]).filter(Boolean).map(b => ({ b, q: b.quaternion.clone() })));
+      for (const m of mk) m.b.quaternion.copy(m.q); this.mixer.update(dt); for (const m of mk) m.q.copy(m.b.quaternion); this.ground(dt); this.pose(dt);
     }
     ground(dt) {
       if (!this.toes.length || !this.root.parent) return;   // Füße nie im Boden (Messung vom letzten Bild, ohne Zusatzkosten)

@@ -33,19 +33,20 @@
 
   // ---------- Helikopter ----------
   UL.heli = () => {
-    const g = new T.Group(), body = new T.MeshPhongMaterial({ color: R.lin(0x7a1a14), shininess: 60 }), dark = R.mat(0x1c1e22), white = R.mat(0xe8e4d8), glass = new T.MeshPhongMaterial({ color: 0x223038, transparent: true, opacity: 0.55, shininess: 120, side: T.DoubleSide });
-    const add = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; g.add(o); return o; };
-    const hull = [[0.34, 0], [0.62, 0.7], [0.98, 1.4], [1.14, 2.1], [1.14, 2.9]].map(([r, y]) => new T.Vector2(r, y)); body.side = T.DoubleSide;
-    add(new T.LatheGeometry(hull, 22), body, 0, 1.65, -2.6, Math.PI / 2);   // Rumpf hinten; vorn offene Kanzel aus Glas
-    add(new T.BoxGeometry(1.7, 0.12, 2.6), dark, 0, 0.72, 0.9); add(new T.BoxGeometry(0.7, 0.1, 2.0), body, 0, 2.72, 0.9, 0.12); for (const x of [-0.45, 0.45]) { add(new T.BoxGeometry(0.6, 0.75, 0.1), dark, x, 1.35, 0.3); }
-    add(new T.CylinderGeometry(0.14, 0.36, 3.8, 10), body, 0, 1.75, -4.2, Math.PI / 2);
-    glass.opacity = 0.2; const nose = add(new T.SphereGeometry(1.14, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), glass, 0, 1.65, 0.3, Math.PI / 2); nose.scale.set(1, 1.35, 1); nose.castShadow = false;
-    for (const s of [-1, 1]) { add(new T.CylinderGeometry(0.045, 0.045, 3.2, 6), dark, s * 0.95, 0.06, 0.2, Math.PI / 2); for (const z of [-0.6, 0.9]) add(new T.CylinderGeometry(0.04, 0.04, 0.7, 6), dark, s * 0.8, 0.4, z, 0, 0, s * 0.35); add(new T.BoxGeometry(0.03, 0.16, 2.4), white, s * 1.14, 1.3, 0); }
-    add(new T.BoxGeometry(0.08, 1.1, 0.55), body, 0, 2.3, -5.9, 0.4); add(new T.BoxGeometry(1.5, 0.06, 0.4), body, 0, 1.8, -5.3);
-    add(new T.CylinderGeometry(0.12, 0.2, 0.6, 8), dark, 0, 2.95, -0.2);
-    const rot = new T.Group(); rot.position.y = 3.18; g.add(rot); for (let i = 0; i < 4; i++) { const b = new T.Mesh(new T.BoxGeometry(4.4, 0.03, 0.24), dark); b.position.x = 2.2; const h = new T.Group(); h.rotation.y = i * Math.PI / 2; h.add(b); rot.add(h); }
-    const disc = new T.Mesh(new T.CircleGeometry(4.4, 32), new T.MeshBasicMaterial({ color: 0x101010, transparent: true, opacity: 0.16, side: T.DoubleSide, depthWrite: false })); disc.rotation.x = Math.PI / 2; rot.add(disc);
-    const tr = new T.Group(); tr.position.set(0.12, 2.3, -6.0); for (let i = 0; i < 2; i++) { const b = new T.Mesh(new T.BoxGeometry(0.03, 1.3, 0.12), dark); b.rotation.x = i * Math.PI / 2; tr.add(b); } g.add(tr);
+    const g = new T.Group(), body = R.lack(0x9a1c14), hell = R.lack(0xe8dcc0), dark = R.mat(0x1c1e22, { art: 'metall' }), alu = R.mat(0x9aa0a6, { art: 'metall', roughness: 0.3 }), glass = new T.MeshPhysicalMaterial({ color: 0x9ac0cc, transparent: true, opacity: 0.2, roughness: 0.03, clearcoat: 1, envMapIntensity: 2.4, side: T.DoubleSide, depthWrite: false }); body.side = hell.side = T.DoubleSide;
+    const add = (geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = o.receiveShadow = true; g.add(o); return o; }, rohr = (p, r, s = 28) => new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q => new T.Vector3(...q))), s, r, 12), lat = (p, a = 0, b = 6.2832) => new T.LatheGeometry(new T.SplineCurve(p.map(([r, y]) => new T.Vector2(r, y))).getPoints(36), 56, a, b);
+    // Rumpf: hinten geschlossen, Kabine seitlich offen, vorn Glaskanzel mit Streben
+    add(lat([[0.2, 0], [0.42, 0.55], [0.86, 1.25], [1.12, 1.95], [1.16, 2.9]]), body, 0, 1.65, -2.6, Math.PI / 2); add(lat([[1.165, 2.42], [1.172, 2.5], [1.172, 2.62], [1.168, 2.7]]), hell, 0, 1.65, -2.6, Math.PI / 2);
+    add(lat([[1.16, 0], [1.16, 1.3]], 2.25, 1.8), body, 0, 1.65, 0.28, Math.PI / 2, 0, 0); add(lat([[1.16, 0], [1.16, 1.3]], -0.62, 1.25), body, 0, 1.65, 0.28, Math.PI / 2); add(new T.BoxGeometry(1.75, 0.08, 2.7), dark, 0, 0.7, 0.9);
+    const nose = add(new T.SphereGeometry(1.155, 48, 28, 0, Math.PI * 2, 0, Math.PI * 0.5), glass, 0, 1.65, 1.5, Math.PI / 2); nose.scale.set(1, 1.05, 1); nose.castShadow = false; for (const a of [0, 0.62, -0.62]) { const p = []; for (let i = 0; i <= 12; i++) { const u = (i / 12 - 0.5) * Math.PI; p.push([Math.sin(a) * Math.cos(u) * 1.16, 1.65 + Math.sin(u) * 1.16, 1.5 + Math.cos(u) * Math.cos(a) * 1.2]); } add(rohr(p, 0.026), dark); } add(new T.TorusGeometry(1.165, 0.035, 12, 60), dark, 0, 1.65, 1.5); add(new T.SphereGeometry(1.17, 40, 20, 0, Math.PI * 2, 0, 1.02), body, 0, 1.63, 1.5, Math.PI / 2 + 0.96).scale.set(0.99, 1.04, 0.6);
+    for (const x of [-0.45, 0.45]) { const s = add(new T.CylinderGeometry(0.3, 0.3, 0.12, 28), dark, x, 1.0, 0.55); s.scale.z = 0.9; add(new T.CapsuleGeometry(0.2, 0.5, 6, 18), dark, x, 1.42, 0.24, -0.12).scale.set(1.2, 1, 0.42); add(rohr([[x, 0.75, 1.15], [x, 1.1, 1.12], [x, 1.32, 1.05]], 0.018), alu); } add(new T.BoxGeometry(1.35, 0.32, 0.22), dark, 0, 1.12, 2.05, -0.25);
+    // Heckausleger, Leitwerk, Triebwerk, Kufen
+    add(lat([[0.13, 0], [0.2, 1.4], [0.3, 2.9], [0.42, 3.9]]), body, 0, 1.78, -6.2, Math.PI / 2); add(lat([[0.176, 1.0], [0.185, 1.12], [0.212, 1.5], [0.216, 1.6]]), hell, 0, 1.78, -6.2, Math.PI / 2); { const f = new T.Shape(); f.moveTo(0, 0); f.lineTo(0.62, 0); f.lineTo(0.2, 1.25); f.quadraticCurveTo(0.05, 1.32, -0.12, 1.22); f.closePath(); const q = new T.ExtrudeGeometry(f, { depth: 0.05, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4 }); add(q, hell, 0.03, 1.8, -6.15, 0, -Math.PI / 2); } add(new T.CapsuleGeometry(0.24, 1.3, 6, 24), body, 0, 1.78, -5.0, 0, 0, Math.PI / 2).scale.set(0.12, 1, 0.8);
+    add(new T.CapsuleGeometry(0.42, 1.5, 10, 30), body, 0, 2.82, -0.75, Math.PI / 2).scale.set(1.15, 1, 0.75); for (const s of [-1, 1]) { add(rohr([[s * 0.28, 2.9, -1.4], [s * 0.42, 2.98, -1.75], [s * 0.5, 3.0, -2.0]], 0.09), alu); add(rohr([[s * 0.98, 0.35, 2.35], [s * 0.98, 0.1, 2.05], [s * 0.98, 0.05, 1.4], [s * 0.98, 0.05, -1.5]], 0.05, 40), alu); for (const z of [-0.7, 1.15]) add(rohr([[s * 0.98, 0.07, z], [s * 0.86, 0.42, z], [s * 0.5, 0.68, z]], 0.042), alu); }
+    add(new T.CylinderGeometry(0.09, 0.15, 0.55, 20), alu, 0, 3.2, -0.2); const licht = add(new T.SphereGeometry(0.13, 24, 16), new T.MeshBasicMaterial({ color: new T.Color(6, 5.4, 4) }), 0, 0.72, 2.42); void licht;
+    const rot = new T.Group(); rot.position.set(0, 3.46, -0.2); g.add(rot); { const k = new T.Mesh(new T.CylinderGeometry(0.2, 0.24, 0.16, 24), alu); rot.add(k); } for (let i = 0; i < 4; i++) { const bg = new T.CylinderGeometry(0.13, 0.13, 4.5, 20); bg.scale(1, 1, 0.12); const b = new T.Mesh(bg, dark); b.rotation.z = Math.PI / 2; b.position.set(2.35, 0.02, 0); const h = new T.Group(); h.rotation.y = i * Math.PI / 2; h.add(b); rot.add(h); }
+    const disc = new T.Mesh(new T.CircleGeometry(4.6, 64), new T.MeshBasicMaterial({ color: 0x101010, transparent: true, opacity: 0.13, side: T.DoubleSide, depthWrite: false })); disc.rotation.x = Math.PI / 2; rot.add(disc);
+    const tr = new T.Group(); tr.position.set(0.2, 2.62, -6.35); for (let i = 0; i < 2; i++) { const b = new T.Mesh(new T.BoxGeometry(0.025, 1.3, 0.1), dark); b.rotation.x = i * Math.PI / 2; tr.add(b); } g.add(tr);
     g.userData.spin = 26; g.userData.update = dt => { rot.rotation.y += g.userData.spin * dt; tr.rotation.x += g.userData.spin * 1.6 * dt; };
     return g;
   };
@@ -58,9 +59,9 @@
     const heli = UL.heli(); if (!studio) { sc.add(heli); st.updaters.push(heli.userData.update); }
     R.set(st); UL.Audio.music('finale'); UL.Audio.atmo(studio ? 'studio' : 'jungle'); if (!studio) UL.Audio.sfx('heli');
     st.shot(4.2, (k, t, c) => { const e = UL.smooth(k); c.position.set(-34 + 30 * e, 24 - 9 * e, 34 - 10 * e); c.lookAt(6 * e, 6 - 2 * e, -8); heli.position.set(-30 + 44 * k, 17 - 2 * k, 8 - 22 * k); heli.rotation.set(0.16, 2.0, -0.08); }, false);
-    await UI.fade(false, 0.6); Cut.lower(S.theme === 'studio' ? 'Live aus dem Studio' : 'Irgendwo im Dschungel', `${S.campers.length} Promis · ${S.days} Tage · eine Krone`);
+    await UI.fade(false, 0.6); Cut.lower(S.theme === 'studio' ? 'Live aus dem Studio' : 'Irgendwo: ' + UL.Orte.get().name + ', ' + UL.Orte.get().land, `${S.campers.length} Promis · ${S.days} Tage · eine Krone`);
     await Cut.wait(3.6); heli.visible = false;
-    let fig = null; const gel = new T.PointLight(0xffb060, 1.6, 9); gel.position.set(2.2, 2.6, 2); sc.add(gel); const cols = [0xffb060, 0x7affa0, 0xff70a0, 0x70c0ff];
+    let fig = null; const gel = new T.PointLight(0xffb060, S.theme === 'studio' ? 12 : 3.5, 9); gel.position.set(2.2, 2.6, 2); sc.add(gel); const cols = [0xffb060, 0x7affa0, 0xff70a0, 0x70c0ff];
     for (let i = 0; i < S.campers.length && !Cut.skipped; i++) {
       const c = S.campers[i]; if (fig) { fig.dispose(); st.figs.pop(); }
       fig = UL.makeFig(c.look); sc.add(fig.root); st.figs.push(fig); const a = i * 0.9, sd = i % 2 ? 1 : -1; fig.root.rotation.y = a; gel.color.setHex(cols[i % 4]).convertSRGBToLinear(); gel.position.set(Math.sin(a + sd) * 2.4, 2.3, Math.cos(a + sd) * 2.4);
@@ -78,7 +79,7 @@
     await UI.fade(true, 0.3); Cut.begin(); const st = new CutStage(), sc = st.scene; UI.hud(''); UI.hint({}); UI.cmd([]);
     st.env = UL.Env.jungle(sc, { tod: 'day', radius: 20, clear: [{ x: 0, z: 0, r: 8, k: 0.7 }, { x: 0, z: 10, r: 4 }, { x: 0, z: -10, r: 4 }], seed: 29 }); const h = (x, z) => st.env.height(x, z), all = [UL.Show.me()].concat(team).slice(0, 6), dust = R.particles(sc, { n: 260, size: 0.35, gravity: 0.6, life: 1.4, colors: [0xc8b088, 0xa89068] }); st.updaters.push(dt => dust.update(dt));
     if (how === 'heli') {
-      const g = UL.heli(); sc.add(g); st.updaters.push(g.userData.update); const riders = all.slice(0, 2).map((c, i) => { const f = UL.makeFig(c.look); f.root.position.set(i ? 0.45 : -0.45, 0.62, 0.6); f.set('sit'); g.add(f.root); st.figs.push(f); return f; });
+      const g = UL.heli(); sc.add(g); st.updaters.push(g.userData.update); const riders = all.slice(0, 2).map((c, i) => { const f = UL.makeFig(c.look); f.root.position.set(i ? 0.45 : -0.45, 0.6, 0.98); f.set('sit'); g.add(f.root); st.figs.push(f); return f; });
       R.set(st); UL.Audio.music('finale'); UL.Audio.sfx('heli'); const fly = k => { g.position.set(-46 + 40 * k, 22 + Math.sin(k * 5) * 0.8, 30 - 26 * k); g.rotation.set(0.14, 2.15, Math.sin(k * 6) * 0.06); };
       st.shot(4, (k, t, c) => { fly(k); c.position.set(g.position.x + 11, g.position.y + 3.5 - k * 2, g.position.z + 9); c.lookAt(g.position.x, g.position.y + 1, g.position.z); }, false); await UI.fade(false, 0.4); Cut.lower('Anflug auf das Urwaldlager', 'Unter dem Heli: 400 Kilometer Nichts'); await Cut.wait(3.6);
       UL.talk(all[0].id, 3); riders[0].scream = 1.4; riders[0].reach('r', v => g.localToWorld(v.set(-0.62, 2.35, 1.0))); Cut.lower(UL.Show.first(all[0]), '„Oh Gott, ist das hoch!“'); UL.Audio.sfx('scream');

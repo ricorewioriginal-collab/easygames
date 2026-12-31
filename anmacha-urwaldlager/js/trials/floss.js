@@ -11,7 +11,7 @@
     const g = new T.Group();
     for (let i = 0; i < 5; i++) { const l = R.log(2.4, 0.17); l.rotation.y = Math.PI / 2; l.position.x = (i - 2) * 0.33; g.add(l); }
     for (const z of [-0.8, 0.8]) { const b = new T.Mesh(new T.BoxGeometry(1.8, 0.06, 0.12), R.mat(0x8a6a3a)); b.position.set(0, 0.36, z); g.add(b); }
-    const pad = new T.Group(); const st = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1.6, 6), R.mat(0x6a4a2a)); st.rotation.z = 0.5; pad.add(st);
+    const pad = new T.Group(); const st = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1.6, 20), R.mat(0x6a4a2a)); st.rotation.z = 0.5; pad.add(st);
     const bl = new T.Mesh(new T.BoxGeometry(0.22, 0.04, 0.4), R.mat(0x8a6a3a)); bl.position.set(-0.36, -0.68, 0); bl.rotation.z = 0.5; pad.add(bl); pad.position.set(0.7, 0.9, 0); g.add(pad);
     const f = UL.makeFig(look); f.root.position.y = 0.34; g.add(f.root); stage.figs.push(f);
     sc.add(g); return { g, f, pad };
@@ -55,12 +55,12 @@
       for (let i = 0; i < nb; i++) {
         const z = -14 - (i + 0.5) * (LEN - 30) / nb; let x = cx(z) + rng.range(-HALF + 1.2, HALF - 1.2);
         for (const r of ctx.rocks) if (Math.abs(r.z - z) < 2.5 && Math.abs(r.x - x) < 1.6) x = cx(z) + (r.x > cx(z) ? -2 : 2);
-        const g = new T.Group(); const b = new T.Mesh(new T.SphereGeometry(0.28, 10, 8), R.mat(0xe03a2a)); b.scale.y = 0.6; g.add(b);
+        const g = new T.Group(); const b = new T.Mesh(new T.SphereGeometry(0.28, 32, 22), R.mat(0xe03a2a)); b.scale.y = 0.6; g.add(b);
         const s = R.star(0.34); s.position.y = 0.9; g.add(s); g.position.set(x, 0.1, z); sc.add(g); ctx.buoys.push({ g, s, x, z, got: false });
       }
       // Ziel: Tor über den Fluss
       const fz = -LEN, fx = cx(fz);
-      for (const s of [-1, 1]) { const p = new T.Mesh(new T.CylinderGeometry(0.15, 0.18, 5, 8), R.mat(0x5a3a1e)); p.position.set(fx + s * (HALF + 0.5), 2.5, fz); sc.add(p); }
+      for (const s of [-1, 1]) { const p = new T.Mesh(new T.CylinderGeometry(0.15, 0.18, 5, 20), R.mat(0x5a3a1e)); p.position.set(fx + s * (HALF + 0.5), 2.5, fz); sc.add(p); }
       const ban = R.sign(['🏁 ZIEL'], HALF * 2 + 1, 1, { bg: '#c8372d', w: 512, h: 64, font: '900 48px system-ui' }); ban.position.set(fx, 4.6, fz); sc.add(ban);
       // Spieler und zwei Gegner
       ctx.me = raft(ctx.look, sc, ctx.stage); ctx.player.root.visible = false; ctx.myFig = ctx.me.f;

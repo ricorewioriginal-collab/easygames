@@ -8,45 +8,33 @@
   // Zuschauer-Platz (1 = beliebteste/r) unter allen, die noch im Lager sind
   Ph.rank = (c) => { const l = UL.Show.alive().slice().sort((a, b) => UL.Show.pop(b) - UL.Show.pop(a)); return { pos: l.indexOf(c) + 1, n: l.length }; };
 
-  function wallTex(studio) {
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const g = cv.getContext('2d');
-    g.fillStyle = studio ? '#241c34' : '#6a4a26'; g.fillRect(0, 0, 512, 256);
-    for (let x = 0; x < 512; x += 26) {   // Bambusrohre
-      const c = studio ? (x / 26 % 2 ? '#3a2c55' : '#2e2346') : (x / 26 % 2 ? '#9a7a3e' : '#8a6a34');
-      g.fillStyle = c; g.fillRect(x + 2, 0, 22, 256);
-      g.fillStyle = '#0003'; for (let y = 30 + (x * 7) % 40; y < 256; y += 70) g.fillRect(x + 2, y, 22, 4);
-      g.fillStyle = '#fff1'; g.fillRect(x + 5, 0, 4, 256);
-    }
-    const t = new T.CanvasTexture(cv); t.wrapS = T.RepeatWrapping; t.repeat.set(2, 1); if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; return t;
-  }
-
   class PhoneSet extends R.Stage {
     constructor(theme) {
       super();
       const sc = this.scene, studio = theme === 'studio';
       sc.background = new T.Color(R.lin ? R.lin(0x120c08) : 0x120c08);
-      sc.add(new T.HemisphereLight(0xffe2b0, 0x302018, 0.55));
-      const key = new T.PointLight(R.lin(0xffc070), 1.4, 9); key.position.set(1.2, 2.4, 2.2); sc.add(key);
-      const rim = new T.PointLight(R.lin(studio ? 0xff4fa0 : 0x60ff90), 0.8, 6); rim.position.set(-1.6, 2.2, -0.6); sc.add(rim);
+      const Q = UL.Requisiten, P = Q.P, rn = new UL.RNG(21); this.env = {}; R.hell.value = 1; if (R.mitHdr) R.mitHdr('abend', e => { sc.environment = e.env; sc.environmentIntensity = 0.22; });
+      sc.add(new T.HemisphereLight(0xffdcae, 0x3a2412, 0.42));
+      const key = new T.SpotLight(R.lin(0xffd09a), 13, 9, 0.75, 0.7, 1.7); key.position.set(1.5, 2.9, 2.5); key.target.position.set(0, 1, -0.4); key.castShadow = R.quality() !== 'low'; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0006; sc.add(key, key.target);
+      const rim = new T.PointLight(R.lin(studio ? 0xff5ab0 : 0x70d8a0), 3.4, 6, 1.6); rim.position.set(-1.6, 2.3, -0.55); sc.add(rim);
       this.key = key;
-      // Hütte: Rückwand, Seitenwände, Boden
-      const wm = new T.MeshLambertMaterial({ map: wallTex(studio) });
-      const back = new T.Mesh(new T.PlaneGeometry(6, 4.6), wm); back.position.set(0, 2.2, -1.1); sc.add(back);
-      for (const s of [-1, 1]) { const w = new T.Mesh(new T.PlaneGeometry(5, 4.6), wm); w.position.set(s * 2.2, 2.2, 1.2); w.rotation.y = -s * Math.PI / 2; sc.add(w); }
-      const floor = new T.Mesh(new T.PlaneGeometry(6, 5), R.mat(studio ? 0x2a2433 : 0x5a4026)); floor.rotation.x = -Math.PI / 2; sc.add(floor);
-      const sign = R.sign(['📞 ' + D.SHOW.phone.toUpperCase()], 1.9, 0.4, { bg: studio ? '#141824' : '#3a2410', w: 512, h: 108, font: '900 58px system-ui' }); sign.position.set(0, 2.55, -1.05); sc.add(sign);
+      // Hütte: Rohrwand aus Bambus, Querstangen mit Seil, Dielenboden, Teppich, Blätterdach
+      const bam = R.mat(studio ? 0x8a6a4a : 0xb08a4a, { art: 'holz', roughness: 0.42 }), dk = R.mat(0x5a3c20, { art: 'holz' }), seil = R.mat(0xd0b680, { art: 'stoff' }), rohr = new T.CylinderGeometry(0.058, 0.06, 4.4, 16), ring = new T.TorusGeometry(0.061, 0.008, 6, 18), L = [], N = [];
+      const stelle = (x, z) => { const y = 2.2 + rn.range(-0.03, 0.03); L.push([x, y, z]); for (let k = 0; k < 9; k++) N.push([x, 0.2 + k * 0.48 + rn.range(-0.08, 0.08), z]); }; for (let x = -2.3; x <= 2.3; x += 0.121) stelle(x, -1.14); for (const s of [-1, 1]) for (let z = -1.05; z <= 3.2; z += 0.121) stelle(s * 2.32, z);
+      const M = new T.Matrix4(), c = new T.Color(); for (const [geo, l, kipp] of [[rohr, L, 0], [ring, N, 1]]) { const im = new T.InstancedMesh(geo, bam, l.length); l.forEach((p, i) => { M.makeRotationX(kipp ? Math.PI / 2 : 0).setPosition(...p); im.setMatrixAt(i, M); im.setColorAt(i, c.setScalar(kipp ? 0.55 : 0.72 + ((i * 7) % 10) * 0.05)); }); im.receiveShadow = true; sc.add(im); }
+      for (const y of [0.75, 2.15, 3.3]) { P(sc, new T.CylinderGeometry(0.045, 0.045, 4.7, 14), dk, 0, y, -1.04, 0, 0, Math.PI / 2); for (let x = -2; x <= 2; x += 0.8) P(sc, new T.TorusGeometry(0.075, 0.016, 8, 20), seil, x, y, -1.07, 0.5, 0.8); }
+      for (let i = 0; i < 16; i++) P(sc, new T.BoxGeometry(0.29, 0.05, 5), R.mat(i % 2 ? 0x7a5434 : 0x6c4a2c, { art: 'holz' }), -2.32 + i * 0.31, -0.03, 1.1); P(sc, new T.CylinderGeometry(1.35, 1.35, 0.018, 60), R.mat(0x8a3428, { art: 'stoff' }), 0, 0.012, 0.1); P(sc, new T.TorusGeometry(1.32, 0.022, 8, 80), R.mat(0xe0c070, { art: 'stoff' }), 0, 0.02, 0.1, Math.PI / 2);
+      const sign = UL.Lager && UL.Lager.schild ? null : null; void sign; const sg = R.sign([D.SHOW.phone.toUpperCase()], 1.9, 0.36, { bg: '#3a2410', w: 640, h: 122, font: '900 70px "Red Hat Display", system-ui' }); sg.position.set(0, 2.72, -0.98); P(sc, new T.BoxGeometry(2.06, 0.5, 0.05), dk, 0, 2.72, -1.01); sc.add(sg); for (const x of [-0.85, 0.85]) P(sc, new T.CylinderGeometry(0.01, 0.01, 0.5, 8), seil, x, 3.2, -1.0);
       // Sessel und altes Telefon auf einem Hocker
-      this.chair = A.has('kf_armchair') ? A.sized('kf_armchair', 1.05) : new T.Mesh(new T.BoxGeometry(1, 1, 0.9), R.mat(0x7a2a2a));
-      this.chair.position.set(0, 0, -0.45); sc.add(this.chair);
-      const stool = new T.Mesh(new T.CylinderGeometry(0.22, 0.26, 0.55, 10), R.mat(0x4a3018)); stool.position.set(0.85, 0.275, -0.2); sc.add(stool);
-      const ph = new T.Group(); ph.position.set(0.85, 0.6, -0.2); sc.add(ph);
-      const body = new T.Mesh(new T.BoxGeometry(0.3, 0.12, 0.24), R.mat(studio ? 0xff4fa0 : 0xc0302a)); body.position.y = 0.06; ph.add(body);
-      const dial = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 0.02, 14), R.mat(0xf2f2ee)); dial.position.set(0, 0.13, 0.03); ph.add(dial);
-      this.hand = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 0.3, 8), R.mat(studio ? 0xff4fa0 : 0xc0302a));
-      this.hand.rotation.z = Math.PI / 2; this.hand.position.set(0, 0.17, -0.04); ph.add(this.hand); this.phone = ph;
-      // Deko: Fackeln/Pflanzen
-      if (A.has('kd_torch_mounted')) { const t = A.sized('kd_torch_mounted', 0.9); t.position.set(-1.7, 1.2, -1.0); sc.add(t); this.torch = t; }
-      if (A.has('plant_bush')) { const b = A.sized('plant_bush', 0.7); b.position.set(-1.3, 0, -0.6); sc.add(b); }
+      this.chair = A.sized('kf_armchair', 1.05); this.chair.position.set(0, 0, -0.45); sc.add(this.chair);
+      const stool = Q.stumpf(0.55, 0.27); stool.position.set(0.88, 0, -0.18); sc.add(stool);
+      const ph = new T.Group(); ph.position.set(0.88, 0.56, -0.18); ph.rotation.y = -0.35; sc.add(ph); const rot = R.mat(studio ? 0xc83a80 : 0xb0241c, { art: 'lack', roughness: 0.22 }), gold = R.mat(0xc89a40, { art: 'metall', roughness: 0.3 }), hell = R.mat(0xf2ead8, { art: 'lack' });
+      { const g = new T.CylinderGeometry(0.095, 0.17, 0.13, 40, 6), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * 1.12); g.computeVertexNormals(); P(ph, g, rot, 0, 0.065, 0); P(ph, new T.CylinderGeometry(0.175, 0.18, 0.016, 40), gold, 0, 0.008, 0).scale.x = 1.12; const w = new T.Group(); w.position.set(0, 0.088, 0.112); w.rotation.x = 0.96; ph.add(w); P(w, new T.CylinderGeometry(0.072, 0.075, 0.014, 40), hell, 0, 0, 0); P(w, new T.TorusGeometry(0.058, 0.015, 10, 40), gold, 0, 0.012, 0, Math.PI / 2); for (let i = 0; i < 10; i++) { const a = 0.6 + i * 0.52; P(w, new T.CylinderGeometry(0.0085, 0.0085, 0.01, 14), dk, Math.cos(a) * 0.058, 0.024, Math.sin(a) * 0.058); } for (const s of [-1, 1]) P(ph, Q.rohr([[s * 0.05, 0.12, -0.02], [s * 0.1, 0.17, -0.02], [s * 0.115, 0.215, -0.02]], 0.012), gold); }
+      const hand = this.hand = new T.Group(); hand.position.set(0, 0.225, -0.02); ph.add(hand); P(hand, Q.rohr([[-0.145, 0, 0], [-0.08, 0.03, 0], [0, 0.036, 0], [0.08, 0.03, 0], [0.145, 0, 0]], 0.017), rot); for (const s of [-1, 1]) P(hand, Q.lat([[0, -0.034], [0.036, -0.034], [0.042, -0.02], [0.03, 0.012], [0, 0.018]]), rot, s * 0.145, 0, 0, 0, 0, s * 0.35); this.phone = ph;
+      { const pts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; pts.push([0.15 + u * 0.12 + Math.cos(u * 60) * 0.014, 0.05 - u * 0.5 * (u < 0.9 ? 1 : 1), -0.05 + Math.sin(u * 60) * 0.014]); } P(ph, Q.rohr(pts, 0.004, 240), dk); }
+      // Deko: Fackel, Laterne, Pflanzen, Bilderrahmen
+      if (A.has('kd_torch_mounted')) { const t = A.sized('kd_torch_mounted', 0.9); t.position.set(-1.75, 1.2, -0.98); sc.add(t); this.torch = t; } if (UL.Lager && UL.Lager.laterne) { const l = UL.Lager.laterne(); l.traverse(o => { if (o.isLight) o.visible = false; }); l.position.set(1.7, 2.0, -0.7); sc.add(l); }
+      for (const [n, h, x, z, r] of [['fl_monstera', 1.25, -1.5, -0.55, 1], ['fl_farn', 0.8, 1.75, -0.5, 2], ['fl_faecher', 1.5, -2.0, -0.35, 3], ['fl_farn', 0.6, -1.05, -0.85, 0]]) if (A.has(n)) { const b = A.sized(n, h); b.position.set(x, 0, z); b.rotation.y = r; sc.add(b); }
       this.camBase = new T.Vector3(0, 1.3, UL.portrait() ? 3.2 : 2.4); this.lookAt = new T.Vector3(0, 0.95, -0.4);
       this.camera.position.copy(this.camBase); this.camera.lookAt(this.lookAt);
       this.zoom = 0; this.t = 0;
@@ -57,7 +45,7 @@
       const z = this.zoom, c = this.camera;
       c.position.set(this.camBase.x + Math.sin(this.t * 0.7) * 0.04, this.camBase.y + 0.05 * z + Math.sin(this.t * 1.1) * 0.02, this.camBase.z - (UL.portrait() ? 1.1 : 0.8) * z);
       c.lookAt(this.lookAt.x, this.lookAt.y + 0.2 * z, this.lookAt.z);
-      this.key.intensity = 1.3 + Math.sin(this.t * 13) * 0.05 + Math.sin(this.t * 7) * 0.05;
+      this.key.intensity = 13 + Math.sin(this.t * 13) * 0.4 + Math.sin(this.t * 7) * 0.4;
     }
   }
 
@@ -86,7 +74,7 @@
     UI.cmd([]); UI.hint({});
     const st = new PhoneSet(theme);
     const f = UL.makeFig(c.look); st.scene.add(f.root); st.figs.push(f);
-    f.root.position.set(0, 0.32, -0.35); f.root.rotation.y = 0; f.set('sit');
+    f.root.position.set(0, 0.05, 0.2); f.root.rotation.y = 0; f.set('sit');
     R.set(st);
     UL.Audio.sfx('phone');
     await UI.fade(false, 0.35);

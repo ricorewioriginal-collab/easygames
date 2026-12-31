@@ -34,16 +34,16 @@
       // Hubschrauber am Landeplatz (wenn man eingeflogen wurde)
       if (ctx.opt.heli) {
         const g = new T.Group(), body = R.mat(0x2a5a3a);
-        const b = new T.Mesh(new T.SphereGeometry(1.1, 16, 12), body); b.scale.set(1, 0.8, 1.5); b.position.y = 1.1; g.add(b);
-        const tail = new T.Mesh(new T.CylinderGeometry(0.12, 0.25, 3, 8), body); tail.rotation.x = Math.PI / 2; tail.position.set(0, 1.3, 2.6); g.add(tail);
-        const win = new T.Mesh(new T.SphereGeometry(0.75, 12, 8), new T.MeshLambertMaterial({ color: 0x9adfff, transparent: true, opacity: 0.7 })); win.position.set(0, 1.35, -0.8); win.scale.set(1, 0.7, 0.8); g.add(win);
+        const b = new T.Mesh(new T.SphereGeometry(1.1, 32, 22), body); b.scale.set(1, 0.8, 1.5); b.position.y = 1.1; g.add(b);
+        const tail = new T.Mesh(new T.CylinderGeometry(0.12, 0.25, 3, 32), body); tail.rotation.x = Math.PI / 2; tail.position.set(0, 1.3, 2.6); g.add(tail);
+        const win = new T.Mesh(new T.SphereGeometry(0.75, 32, 22), new T.MeshLambertMaterial({ color: 0x9adfff, transparent: true, opacity: 0.7 })); win.position.set(0, 1.35, -0.8); win.scale.set(1, 0.7, 0.8); g.add(win);
         for (const x of [-0.7, 0.7]) { const sk = new T.Mesh(new T.BoxGeometry(0.08, 0.08, 2.4), R.mat(0x333333)); sk.position.set(x, 0.1, 0); g.add(sk); }
         ctx.rotor = new T.Mesh(new T.BoxGeometry(5.2, 0.04, 0.22), R.mat(0x222222)); ctx.rotor.position.y = 2.15; g.add(ctx.rotor);
         g.position.set(4.5, ctx.h(4.5, 11), 11); g.rotation.y = 0.4; sc.add(g); ctx.solid.push({ x: 4.5, z: 11, r: 1.6 });
       }
       // Lagertor als Ziel (dahinter liegt das Camp)
       const gate = new T.Group();
-      for (const x of [-1.6, 1.6]) { const p = new T.Mesh(new T.CylinderGeometry(0.14, 0.16, 3.2, 8), R.mat(0x5a3a1e)); p.position.set(x, 1.6, 0); gate.add(p); }
+      for (const x of [-1.6, 1.6]) { const p = new T.Mesh(new T.CylinderGeometry(0.14, 0.16, 3.2, 20), R.mat(0x5a3a1e)); p.position.set(x, 1.6, 0); gate.add(p); }
       const sg = R.sign(['ZUM LAGER'], 3.6, 0.6, { bg: studio ? '#141824' : '#5a3a1e', w: 512, h: 90, font: '900 56px system-ui' }); sg.position.y = 3.1; gate.add(sg);
       gate.position.set(0, ctx.h(0, -RAD), -RAD); sc.add(gate);
       // Mit-Camper als Team: suchen selbst nach Sternen
