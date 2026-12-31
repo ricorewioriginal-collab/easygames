@@ -23,15 +23,15 @@
   graphicsNotice.querySelector('button').onclick = () => location.reload(); document.body.appendChild(graphicsNotice);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); graphicsLost = true; graphicsNotice.hidden = false; }, false);
   canvas.addEventListener('webglcontextrestored', () => { graphicsLost = false; graphicsNotice.hidden = true; if (graphicsReady) { resize(); applyNight(); } }, false);
-  const baseQuality = () => save.eco || save.gfx === 'eco' ? 2 : save.gfx === 'sharp' ? 0 : coarse ? 1 : 0;
+  const baseQuality = () => save.eco || save.gfx === 'eco' ? 3 : save.gfx === 'sharp' ? 0 : coarse ? 1 : 0;
   let quality = baseQuality();
-  /* Schärfe: Stufen 0–3. Untergrenze = nie gröber als der Bildschirm selbst (Handy/Tablet 1 Pixel pro CSS-Pixel, PC/TV 0,85) – vorher bis 0,35/0,75 = pixelig */
-  const QUAL = [2, coarse ? 1.7 : 1.6, 1.25, 1], PIXEL_BUDGET = [4200000, 2800000, 2000000, 1500000];
+  /* Grafikstufen 0–4 (q): Schärfe sinkt schrittweise; Oberflächen bleiben bis Stufe 3 an, Schatten bis Stufe 2, erst Stufe 4 ist die ganz einfache Optik (NG_TIER). Untergrenze = nie gröber als der Bildschirm selbst (Handy/Tablet 1 Pixel pro CSS-Pixel, PC/TV 0,85) – vorher bis 0,35/0,75 = pixelig */
+  const QUAL = [2, coarse ? 1.8 : 1.6, coarse ? 1.55 : 1.25, coarse ? 1.35 : 1, 1], PIXEL_BUDGET = [4200000, 2800000, 2000000, 1500000, 1200000], NG_TIER = [0, 1, 1, 2, 3];
   const pixelRatioFor = (w, h) => { const dpr = window.devicePixelRatio || 1, floor = Math.min(dpr, coarse ? 1 : .85); return Math.max(floor, Math.min(dpr, QUAL[quality], Math.sqrt(PIXEL_BUDGET[quality] / (w * h)))); };
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .45, 640);
   const hemi = new THREE.HemisphereLight(0xfff4e2, 0x7f9f5a, .74), sun = new THREE.DirectionalLight(0xffe8c2, .82);
   sun.position.set(60, 100, 40); scene.add(hemi, sun, sun.target);
-  const NG = BI.NG; NG.init({ renderer, scene, sun, coarse, tier: quality < 1 ? 0 : quality < 2 ? 1 : 2 });
+  const NG = BI.NG; NG.init({ renderer, scene, sun, coarse, tier: NG_TIER[quality] });
   scene.fog = new THREE.Fog(0xcfe9ff, 130, 520);
   const skyGeo = new THREE.SphereGeometry(700, 48, 24), skyCol = new Float32Array(skyGeo.attributes.position.count * 3);
   skyGeo.setAttribute('color', new THREE.BufferAttribute(skyCol, 3));
@@ -46,8 +46,8 @@
   let wxK = 0; const GREY = new THREE.Color(0x9aa6b4);
   /* Wetter-Dämpfung: Himmel, Nebel und Licht werden grauer (billig, ohne den Himmel neu zu färben) */
   function applyWx() {
-    if (!NG.on) sky.material.color.setScalar(1 - .38 * wxK); else { const u = NG.U; mix2(DAY.top, NIGHT.top, u.biSky.value).lerp(tmpC.setHex(0x8fa3b8).multiplyScalar(1 - night * .8), wxK * .7); mix2(DAY.hor, NIGHT.hor, u.biHor.value).lerp(tmpC.setHex(0xc2ccd6).multiplyScalar(1 - night * .8), wxK * .7); u.biGnd.value.copy(hemi.groundColor); } mix2(DAY.fog, NIGHT.fog, scene.fog.color); scene.fog.color.lerp(tmpC.copy(GREY).multiplyScalar(1 - night * .8), wxK * .6); scene.background = scene.fog.color;
-    hemi.intensity = BI.lerp(.74, .62, night) * (1 - .22 * wxK); sun.intensity = BI.lerp(.85, .4, night) * (1 - .6 * wxK);
+    if (!NG.on) sky.material.color.setScalar(1 - .38 * wxK); else { const u = NG.U; mix2(DAY.top, NIGHT.top, u.biSky.value).lerp(tmpC.setHex(0x8fb4d8).multiplyScalar(1 - night * .8), wxK * .45); mix2(DAY.hor, NIGHT.hor, u.biHor.value).lerp(tmpC.setHex(0xc2ccd6).multiplyScalar(1 - night * .8), wxK * .7); u.biGnd.value.copy(hemi.groundColor); } mix2(DAY.fog, NIGHT.fog, scene.fog.color); scene.fog.color.lerp(tmpC.copy(GREY).multiplyScalar(1 - night * .8), wxK * .6); scene.background = scene.fog.color;
+    hemi.intensity = BI.lerp(.74, .62, night) * (1 - .22 * wxK); sun.intensity = BI.lerp(.85, .4, night) * (1 - (NG.on ? .26 : .6) * wxK);
     if (atlIn) applyAtl();
   }
   /* Atlantis: Höhle statt Himmel – Hauptwelt-Meshes aus (spart GPU), Nebel/Licht bläulich, kein Wetter */
@@ -205,7 +205,7 @@
     mkNpc(x, z, { kid, look, persona: [name, lines], roam: { x, z, r: area.r } });
   }
   function animalMesh(kind) {
-    const b = new BI.Batch(), g = new THREE.Group();
+    const b = new BI.Batch(1), g = new THREE.Group();
     if (kind === 'cow') { b.box(0, .75, 0, .9, .8, 1.7, 0xffffff); b.box(-.46, 1.1, .2, .06, .4, .5, 0x23262d); b.box(.46, 1.0, -.3, .06, .35, .5, 0x23262d); b.box(0, 1.55, .25, .5, .06, .6, 0x23262d); b.box(0, 1.05, .98, .5, .5, .5, 0xffffff); b.box(0, 1.05, 1.22, .36, .26, .08, 0xffb0b8); b.box(-.17, 1.5, .98, .08, .2, .08, 0xf3e9d2); b.box(.17, 1.5, .98, .08, .2, .08, 0xf3e9d2); for (const x of [-.3, .3]) for (const z of [-.6, .6]) b.box(x, 0, z, .2, .75, .2, 0xe8e8e8); }
     else if (kind === 'sheep') { b.sph(0, .85, 0, .6, 0xfafafa, 1, 1, .85, 1.3); b.sph(0, .95, .75, .27, 0x3a3a44, 1); for (const x of [-.22, .22]) for (const z of [-.4, .4]) b.box(x, 0, z, .14, .5, .14, 0x3a3a44); }
     else { b.sph(0, .35, 0, .38, 0xffe14a, 1, 1, .8, 1.2); b.sph(0, .72, .3, .2, 0xffe14a, 1); b.box(0, .66, .52, .14, .06, .18, 0xff8a1f); b.box(0, .02, 0, .5, .03, .6, 0xffe14a); }
@@ -337,7 +337,7 @@
   beacon.position.y = 19; beacon.visible = false; scene.add(beacon);
   const beaconRing = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.5, 28), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
   beaconRing.rotation.x = -Math.PI / 2; beaconRing.position.y = .2; beaconRing.visible = false; scene.add(beaconRing);
-  const flame = (() => { const g = new THREE.Group(), b = new BI.Batch(); b.cone(0, 0, 0, 1.4, 3.4, 0xff7a1f, 7); b.cone(.5, 0, .3, .9, 2.4, 0xffc933, 6); b.cone(-.5, 0, -.2, .8, 2.0, 0xff4a1f, 6); g.add(b.mesh(BI.mat())); g.visible = false; scene.add(g); return g; })();
+  const flame = (() => { const g = new THREE.Group(), b = new BI.Batch(1); b.cone(0, 0, 0, 1.4, 3.4, 0xff7a1f, 7); b.cone(.5, 0, .3, .9, 2.4, 0xffc933, 6); b.cone(-.5, 0, -.2, .8, 2.0, 0xff4a1f, 6); g.add(b.mesh(BI.mat())); g.visible = false; scene.add(g); return g; })();
   let mNpc = null;
   function clearMissionVisuals() { beacon.visible = beaconRing.visible = flame.visible = false; if (mNpc) { scene.remove(mNpc.c.group); mNpc = null; } }
   function road(prev, min) { return W.randRoadPoint(Math.random, prev ? prev.x : (P.veh ? P.veh.x : P.x), prev ? prev.z : (P.veh ? P.veh.z : P.z), min || 55); }
@@ -1466,7 +1466,7 @@
   const wuensche = BI.createWuensche({ save, persist, say, A, fx, folk: () => town.folk, addStars: n => addStars(n), earn: id => kids.earn(id), friend: n => freunde.wish(n) }); /* Bewohner-Wünsche (js/wuensche.js) */
   const pad = BI.createGamepad({ inp, cam, P, say, state: () => state, busy: () => uiBusy(), mini: () => mini.active, miniGame: () => mini.cur(), setStick, build: () => build.active, buildAim: (x, y) => tapGround(x, y), autoRadio: () => autoRadio });
   const feel = BI.createFeel({ P, A, fx, cam, camera, char: () => char, water: (x, z) => pool.inWater(x, z), inside: () => !!(innen && innen.inside), busy: () => !!ride || !!(innen && innen.busy()), dest: () => DEST, state: () => state, night: () => night, wet: () => !!weather && weather.rainy > .3, coast: (x, z) => { let c = Math.abs(Math.hypot(x, z) - (BI.WORLD ? BI.WORLD.R : 190)); for (const I of W.isles || []) c = Math.min(c, Math.abs(Math.hypot(x - I.x, z - I.z) - I.R)); return c; }, quiet: () => !!(dlg && dlg.open) || $('toast').classList.contains('show') || shopOpen || wardOpen }); /* Spielgefühl (js/feel.js) */
-  const konsole = BI.createKonsole({ save, pad: () => pad, resume: () => pause(false), pause: () => pause(true), setGfx: k => { save.gfx = k; persist(); quality = baseQuality(); resize(); } });
+  const konsole = BI.createKonsole({ save, pad: () => pad, resume: () => pause(false), pause: () => pause(true), setGfx: k => { save.gfx = k; persist(); setQuality(baseQuality()); } });
   istory = BI.createInselStory({ inside: k => k === 'ATLANTIS' && !!atlantis.inside, folk: () => town.folk, logs: () => ({ dampf: () => dampf.log(), drachen: () => drachen.log(), fussball: () => fussball.log(), zotik: () => zotik.log(), radio: () => radio.log(), atlantis: () => atlantis.log(), taschi: () => taschi.log(), wunsch: () => wunsch.log(), einsatz: () => { const E = save.einsatz || { done: [], cur: null }; return { state: E }; } }), save, say, persist, P, fx, addStars: n => addStars(n), earn: id => kids.earn(id), speak: t => A.speak && A.speak(t), fanfare: () => A.fanfare && A.fanfare(), lockedAt: (x, z) => smode.lockedAt(x, z), talk: (n, i, l) => { if (dlg) dlg.show({ name: n, icon: i, lines: l }); else say(n + ': „' + l.join(' ') + '“', 6000); }, guide: key => guideIsle(key), hero: () => heroName() });
   einstieg = BI.createEinstieg({ scene, save, persist, say, P, story, folk: () => town.folk, dlg: () => dlg, weather: () => weather, earn: id => kids.earn(id), addStars: n => addStars(n), speak: t => A.speak && A.speak(t) });
   const kb = BI.createKeys({ say, pad }); $('bKeys').addEventListener('click', () => kb.open());
@@ -1786,11 +1786,11 @@
   const SEASONS = [['auto', 'Auto'], ['spring', '🌸 Frühling'], ['summer', '☀️ Sommer'], ['autumn', '🍂 Herbst'], ['winter', '❄️ Winter']];
   const ecoOn = () => !!save.eco;
   function applyVolume() { A.setVolume(save.vol == null ? 1 : save.vol); }
-  function applyEco() { quality = baseQuality(); resize(); }
+  function applyEco() { setQuality(baseQuality()); }
   function renderParent() {
     $('parVol').value = Math.round((save.vol == null ? 1 : save.vol) * 100); $('parMp').classList.toggle('sel', !save.mpOff); $('parMp').textContent = save.mpOff ? '👥 Mitspielen gesperrt' : '👥 Mitspielen erlaubt'; $('parEco').classList.toggle('sel', ecoOn()); $('parVoice').classList.toggle('sel', A.voiceOn);
     const sb = $('parSeason'); sb.innerHTML = ''; SEASONS.forEach(([k, n]) => { const b = document.createElement('button'); b.className = 'pill' + ((save.season || 'auto') === k ? ' sel' : ''); b.textContent = n; b.onclick = () => { save.season = k; persist(); if (typeof applySeason === 'function') applySeason(); renderParent(); }; sb.appendChild(b); });
-    const gb = $('parGfx'); gb.innerHTML = ''; [['auto', '⚖️ Automatisch'], ['sharp', '✨ Scharf'], ['eco', '🔋 Sparsam']].forEach(([k, n]) => { const b = document.createElement('button'); b.className = 'pill' + ((save.gfx || 'auto') === k ? ' sel' : ''); b.textContent = n; b.onclick = () => { save.gfx = k; persist(); quality = baseQuality(); resize(); renderParent(); }; gb.appendChild(b); });
+    const gb = $('parGfx'); gb.innerHTML = ''; [['auto', '⚖️ Automatisch'], ['sharp', '✨ Scharf'], ['eco', '🔋 Sparsam']].forEach(([k, n]) => { const b = document.createElement('button'); b.className = 'pill' + ((save.gfx || 'auto') === k ? ' sel' : ''); b.textContent = n; b.onclick = () => { save.gfx = k; persist(); setQuality(baseQuality()); renderParent(); }; gb.appendChild(b); });
     const bb = $('parBreak'); bb.innerHTML = ''; kids.breakOpts.forEach(m => { const b = document.createElement('button'); b.className = 'pill' + ((save.breakMin || 0) === m ? ' sel' : ''); b.textContent = m ? m + ' Min' : 'Aus'; b.onclick = () => { save.breakMin = m; persist(); kids.refreshBreak(); renderParent(); }; bb.appendChild(b); });
   }
   function renderYt() { $('parYtInfo').textContent = cinema.hasKey() ? '✅ Kino-Suche ist an (nur kindersichere, einbettbare Videos). Der Schlüssel bleibt nur auf diesem Gerät.' : 'Ohne Schlüssel ist die Suche im Kino aus. Einen kostenlosen Schlüssel gibt es in der Google Cloud Console („YouTube Data API v3“ aktivieren → API-Schlüssel erstellen). Pro Suche werden die Suchwörter an YouTube gesendet.'; $('parYtDel').hidden = !cinema.hasKey(); }
@@ -2564,6 +2564,8 @@
   }
 
   /* ---------- Hauptschleife ---------- */
+  const qDrop = [0, 0, 0, 0, 0]; let qWarm = 0;
+  function setQuality(q) { quality = q; if (NG.on) { NG.setTier(NG_TIER[q]); NG.shadowEvery = q < 1 ? 1 : q < 2 ? 2 : 3; } resize(); }
   function resize() {
     const w = Math.max(1, innerWidth), h = Math.max(1, innerHeight); renderer.setPixelRatio(pixelRatioFor(w, h)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < .8 ? 74 : w / h < 1.2 ? 66 : 58; camera.updateProjectionMatrix(); if (rs.ui === 'play') rangeFov();
   }
@@ -2587,7 +2589,7 @@
     for (const c of charList) { const e = c.g.matrixWorld.elements, dx = e[12] - cx, dz = e[14] - cz, far = !all && dx * dx + dz * dz > 8100; if (far !== c.far) { c.far = c.g.userData.far = far; for (const m of c.ms) m.layers.mask = far ? 0 : 1; } }
   }
   /* Kleine Details (BI.DETAIL, siehe BI.layerMeshes) weit weg nicht zeichnen – Entfernung je nach Grafikstufe; geteilter TV-Bildschirm zeigt alles */
-  const DET_D = [[150, 360], [115, 240], [90, 190], [70, 150]]; let detT = 0;
+  const DET_D = [[150, 360], [115, 240], [95, 200], [85, 180], [70, 150]]; let detT = 0;
   function cullDetail(dt) {
     if ((detT -= dt) > 0 || !BI.DETAIL) return; detT = .3;
     const all = tv.splitOn && tv.splitOn(), cp = camera.position, lim = DET_D[quality] || DET_D[1];
@@ -2595,7 +2597,7 @@
   }
   /* Ferne Einzelobjekte (Häuser, Buden, Fahrzeuge, Deko anderer Inseln – keine Detail-Kacheln, keine großen Inselteile) im Nebel nicht zeichnen.
      Am Handy (niedrigere Grafikstufe) früher: spart viele Dreiecke. Liste alle 20 s neu (Gebautes, neue Objekte). ?far=0 schaltet es aus. */
-  const FAR_D = [520, 380, 300, 240], FAR_ON = !/[?&]far=0/.test(location.search), farV = new THREE.Vector3(); let farList = null, farT = 0, farAge = 0;
+  const FAR_D = [520, 400, 340, 290, 240], FAR_ON = !/[?&]far=0/.test(location.search), farV = new THREE.Vector3(); let farList = null, farT = 0, farAge = 0;
   function cullFar(dt) {
     if (!FAR_ON || (farT -= dt) > 0) return; farT = .5; farAge -= .5;
     if (!farList || farAge <= 0) { farAge = 20; farList = []; scene.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.userData.detail || !o.frustumCulled) return; const g = o.geometry; if (!g || !g.attributes || !g.attributes.position) return; if ((g.index ? g.index.count : g.attributes.position.count) < 600) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis() > 50) return; farList.push(o); }); }
@@ -2620,13 +2622,13 @@
     let dt = (now - last) / 1000; last = now; if (dt > .1) dt = .1; if (dt <= 0) return;
     if (graphicsLost) return;
     pad.update(dt); /* Controller (Gamepad) */
-    fpsAcc += dt; fpsN++;
+    if (state !== 'play' || dt >= .1) { if (state !== 'play') { fpsAcc = fpsN = 0; qWarm = 0; } } else if (qWarm < 8) { qWarm += dt; fpsAcc = fpsN = 0; } else { fpsAcc += dt; fpsN++; } /* Laden, Menü und einzelne Hänger zählen nicht mit */
     if (fpsN >= 45) {
       const avg = fpsAcc / fpsN; fpsAcc = fpsN = 0;
-      if (state === 'play' && save.gfx !== 'sharp') {
-        /* erst unter ~28 Bildern/s gröber, schon ab ~42 Bildern/s wieder schärfer (vorher: gröber ab 37, schärfer erst ab 57 – viele Geräte blieben dauerhaft pixelig) */
-        if (avg > .036) { fastCount = 0; if (++lowCount >= 2 && quality < 3) { quality++; lowCount = 0; NG.on && NG.setTier(Math.max(NG.tier, quality < 1 ? 0 : quality < 3 ? 1 : 2)); resize(); } }
-        else if (avg < .024 && quality > baseQuality()) { lowCount = 0; if (++fastCount >= 4) { quality--; fastCount = 0; resize(); } }
+      if (save.gfx !== 'sharp') {
+        /* unter ~25 Bildern/s eine Stufe einfacher, ab ~38 Bildern/s wieder eine Stufe schöner. Eine Stufe, die zweimal zu schwer war, bleibt für diese Runde aus */
+        if (avg > (quality > 2 ? .055 : .040)) { fastCount = 0; if (++lowCount >= 3 && quality < 4) { qDrop[quality]++; lowCount = 0; setQuality(quality + 1); } }
+        else if (avg < .026 && quality > baseQuality() && qDrop[quality - 1] < 2) { lowCount = 0; if (++fastCount >= 4) { fastCount = 0; setQuality(quality - 1); } }
         else { lowCount = 0; fastCount = 0; }
       }
     }

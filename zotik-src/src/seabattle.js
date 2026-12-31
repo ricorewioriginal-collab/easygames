@@ -125,7 +125,12 @@ body.rbat #dOpts{max-height:34vh}}
 #rbh .rb-p .rb-c{flex:1 1 0;width:auto;min-width:0;padding:5px 6px}.rb-pt{flex:0 0 36px;height:36px}.rb-ci b{font-size:12px}.rb-ci .rr2 em{width:30px}
 body.rbat #dlg{top:max(8px,env(safe-area-inset-top));bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:250px;max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 body.rbat #dOpts{max-height:none}body.rbat #dOpts button{padding:7px 10px 7px 24px;font-size:14px}
-body.rbat #dName{font-size:17px}}`;
+body.rbat #dName{font-size:17px}}
+/* Befehlsmenü kompakt: zwei Spalten, im Querformat und Hochformat über den Karten, damit Gruppe und Figur sichtbar bleiben */
+@media (min-height:521px){body.rbat #dlg{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 150px);width:min(430px,calc(100vw - 16px));max-height:none}
+body.rbat #dOpts{display:grid;grid-template-columns:1fr 1fr;max-height:none;overflow:visible}body.rbat #dOpts button{padding:10px 8px 10px 22px;min-height:42px;font-size:14px;border-left:1px solid rgba(120,200,255,.18)}body.rbat #dOpts button:nth-child(odd){border-left:0}
+body.rbat #dText{min-height:0;padding:5px 10px;font-size:12px}body.rbat #dPort{width:44px;height:44px}}
+@media (orientation:portrait) and (max-width:700px){body.rbat #dlg{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 140px);right:max(8px,env(safe-area-inset-right))}}`;
   document.head.appendChild(st3);
   const st4 = document.createElement('style'); st4.textContent = `#rbh .rb-tl{display:none!important}#rbh .rb-p .rb-c.dn{opacity:.55}#rbh .rb-p .rb-c.dn::after{content:'✓';position:absolute;right:6px;top:2px;color:#7aff9a;font-weight:800}#rbh .rb-p .rb-c{position:relative}#rbh .rb-ord small{font:800 11px system-ui;letter-spacing:.08em;color:#ffd45a;margin-right:4px}#rbh .rb-ord b.dn{opacity:.35}
 #rbh .rb-p .rb-c.pnd{border-color:rgba(255,212,90,.7)}#rbh .rb-p .rb-c.on{box-shadow:0 0 0 2px #ffd45a,0 0 24px rgba(255,212,90,.7)}
@@ -161,7 +166,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
   function order(n) { const L = actors().map(u => ({ u, t: u.ct })), o = []; while (o.length < n && L.length) { L.sort((x, y) => x.t - y.t); o.push(L[0].u); L[0].t += ivl(L[0].u); } return o; }
   function atbUI() {
     if (!B) return; const cur = B.cur || B.curF, items = cur ? [cur, ...order(7)] : order(8), ao = q('.rb-aoff'); if (ao) ao.hidden = !B.auto;
-    q('.rb-ord').innerHTML = `<small>RUNDE ${B.round || 1}</small>` + items.map((a, i) => `<b class="${a.party ? 'p' : 'f'}${i === 0 && cur ? ' n' : ''}" style="--c:${hx(a.party ? a.col || 0x8ad0ff : a.d.col || 0xff7a7a)}">${a.ico}</b>`).join('');
+    q('.rb-ord').innerHTML = `<small>RUNDE ${B.round || 1}</small>` + items.map((a, i) => { const fc = a.party && C.face ? C.face(a.id) : ''; return `<b class="${a.party ? 'p' : 'f'}${i === 0 && cur ? ' n' : ''}" style="--c:${hx(a.party ? a.col || 0x8ad0ff : a.d.col || 0xff7a7a)}${fc ? ';background:url(' + fc + ') center/cover' : ''}">${fc ? '' : a.ico}</b>`; }).join('');
   }
   function showTI(f) { const t = q('.rb-ti'); if (B && B.shot && B.shot.d === 999) B.shot = null; B && (B.tgt = f); if (!f) { t.hidden = true; return; } B.curF = f; hud(); if (B.cur) { const a = partyA(B.cur); if (a) { shotOver(a, f); B.shot.d = 999; } } t.hidden = false; t.innerHTML = `<small>ZIELINFO</small><b>Lv. ${f.lv} · ${f.name}</b><div class="rb-bar"><i style="width:${pct(f.hp, f.max)}"></i></div><span>${Math.max(0, Math.ceil(f.hp))}/${f.max} LP · Schwäche ${EL[f.d.weak][0]} ${EL[f.d.weak][2]}${f.broken ? ' · BRUCH' : ''}</span>`; }
 
@@ -279,9 +284,10 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
       if (!B.boss) o.push({ t: B.sea ? '🏃 Davonsegeln' : '🏃 Flucht', fn: () => res({ k: 'flee' }) });
       o.forEach(x => { if (!x.d) { const r = DES.find(z => z[0].test(x.t)); if (r) x.d = r[1]; } }); showTI(null);
       /* Hauptliste: Angriff, Magie ▸, Fähigkeiten ▸, Wechsel, Taktik, Items, Abwehr, Auto, Flucht */
-      o.push({ t: '🎯 Takt: ' + TK[takt()], d: 'Takt-Ring wie in Aetherion: Taste oder Tippen, wenn sich der Ring schließt. Perfekt = mehr Schaden beim Angriff und weniger Schaden bei der Abwehr. Aus, Leicht, Normal, Streng.', fn: () => { cycleTakt(); again(); } });
-      if (C.cycleCombat) o.push({ t: '⚙️ Kampfsystem wechseln', d: 'Schnellaktion: stellt das Kampfsystem um (Auto, Echtzeit, Rundenbasiert). Gilt ab dem nächsten Kampf.', fn: () => { C.cycleCombat(); again(); } });
-      const by = re => o.find(x => re.test(x.t)), main = ['^⚔️', '✨ Magie', null, '🎯 Takt', 'Taktik', '🧪', '🔮', '🛡️', '⏩', '🏃', '⚙️ Kampfsystem'].map(r => r === null ? 'F' : by(new RegExp(r))).filter(Boolean);
+      const optMenu = () => say([[m.n, 'Optionen']], null, [{ t: '🎯 Takt: ' + TK[takt()], d: 'Takt-Ring wie in Aetherion: Taste oder Tippen, wenn sich der Ring schließt. Perfekt = mehr Schaden beim Angriff und weniger Schaden bei der Abwehr. Aus, Leicht, Normal, Streng.', fn: () => { cycleTakt(); optMenu(); } },
+        ...(C.cycleCombat ? [{ t: '⚙️ Kampfsystem wechseln', d: 'Schnellaktion: stellt das Kampfsystem um (Auto, Echtzeit, Rundenbasiert). Gilt ab dem nächsten Kampf.', fn: () => { C.cycleCombat(); optMenu(); } }] : []), { t: '↩ Zurück', fn: again }]);
+      o.push({ t: '⚙️ Optionen ▸', d: 'Takt-Ring und Kampfsystem.', fn: optMenu });
+      const by = re => o.find(x => re.test(x.t)), main = ['^⚔️', '✨ Magie', null, 'Taktik', '🧪', '🔮', '🛡️', '⏩', '🏃', '⚙️ Optionen'].map(r => r === null ? 'F' : by(new RegExp(r))).filter(Boolean);
       const abil = o.filter(x => !main.includes(x));
       if (abil.length) { const e = { t: '🌠 Fähigkeiten ▸', d: 'Kunst, Teamangriff, Zielfeuer, Beschwörung und Attraktion.', fn: () => say([[m.n, 'Fähigkeiten']], null, [...abil, { t: '↩ Zurück', fn: again }]) }; main.splice(main.indexOf('F'), 1, e); } else main.splice(main.indexOf('F'), 1);
       const mg = main.find(x => /Magie/.test(x.t)); if (mg) mg.t = '✨ Magie ▸';
@@ -420,7 +426,7 @@ body.rbat #rbh .rb-bars i{transform:none}@media (orientation:portrait){#rbh .rb-
     for (const m of up()) { const a = partyA(m); if (a) { a.hop = 1.8; if (a.kk) C.KK.once(a.kk, 'Interact'); } }
     B.vic = 1; showTI(null); hud(); const snap = () => B.party.map(m => Object.assign({ m }, C.cinfo ? C.cinfo(m.id) : { lv: 0, xp: 0, need: 1 })), b0 = snap(); C.gainXp(xp); const b1 = snap(), r = q('.rb-r');
     r.className = 'rb-r res'; r.innerHTML = `<div class="rs"><h3>Beute</h3><div class="rr"><span>Erfahrung</span><b>${xp} <em>EP</em></b></div><div class="rr"><span>Splitter</span><b>${sh} <em>💎</em></b></div>${potion ? '<div class="rr"><span>Fund</span><b>🧪 Trank</b></div>' : ''}${gear ? '<div class="rr"><span>Ausrüstung</span><b>🎁 ' + gear + '</b></div>' : ''}</div>
-      <div class="rs"><h3>Danach</h3><div class="rc">${b1.map((x, i) => `<div class="rm" style="--c:${hx(x.m.col || 0x8ad0ff)}"><div class="pt">${faceOf(x.m)}</div><div class="nm">${x.m.n}</div><div class="lv">Stufe <b>${x.lv}</b></div>${x.lv > b0[i].lv ? '<div class="up">STUFE AUF!</div>' : ''}<div class="ln"><span>EP</span><b>${x.xp}</b></div><div class="ln"><span>Nächste Stufe</span><b>${Math.max(0, x.need - x.xp)}</b></div></div>`).join('')}</div></div><small>Tippen oder Taste zum Fortfahren</small>`;
+      <div class="rs"><h3>Danach</h3><div class="rc">${b1.map((x, i) => `<div class="rm" style="--c:${hx(x.m.col || 0x8ad0ff)}"><div class="pt"${C.face && C.face(x.m.id) ? ' style="background:url(' + C.face(x.m.id) + ') center/cover"' : ''}>${C.face && C.face(x.m.id) ? '' : faceOf(x.m)}</div><div class="nm">${x.m.n}</div><div class="lv">Stufe <b>${x.lv}</b></div>${x.lv > b0[i].lv ? '<div class="up">STUFE AUF!</div>' : ''}<div class="ln"><span>EP</span><b>${x.xp}</b></div><div class="ln"><span>Nächste Stufe</span><b>${Math.max(0, x.need - x.xp)}</b></div></div>`).join('')}</div></div><small>Tippen oder Taste zum Fortfahren</small>`;
     r.insertAdjacentHTML('afterbegin', '<h2 class="vh">SIEG!</h2>'); r.classList.add('on'); await new Promise(res => { let d = 0; const done = () => { if (d) return; d = 1; removeEventListener('keydown', done); r.removeEventListener('pointerdown', done); res(); }; setTimeout(done, 8000); setTimeout(() => { addEventListener('keydown', done); r.addEventListener('pointerdown', done); }, 900); });
     const fin = B && B.ref; await leave(); if (fin) fin.gone = 1;
   }
