@@ -1,0 +1,1 @@
+{"name":"kronensturm","version":"2.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","bake":"node bake/bake.mjs","audio":"python3 audio/make_audio.py","test":"node tests/core.test.mjs"},"devDependencies":{"esbuild":"0.28.2","meshoptimizer":"1.3.0","n8ao":"2.1.2","postprocessing":"6.39.6","three":"0.188.0"}}

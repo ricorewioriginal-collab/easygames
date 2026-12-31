@@ -10,6 +10,7 @@ export function createTown(C) {
     potions: { em: '🧪', n: 'Tränke & Extras', role: 'Krämer', look: { cloth: 0x3a9a6a, cloth2: 0x2a4a3a, apron: 0xf0f0e0, hair: 0x5a3a26 } },
     church: { em: '⛪', n: 'Kirche des Sternenlichts', role: 'Priesterin', look: { cloth: 0xf4f0e6, cloth2: 0xd8b04a, hair: 0x8a6a4a } },
     tavern: { em: '🍺', n: 'Wirtshaus', role: 'Wirt', look: { cloth: 0xb87a3a, cloth2: 0x4a3020, apron: 0xf0e8d8, hair: 0x3a2a20, wide: 1.15 } },
+    hall: { em: '🏛️', n: 'Ratshaus', role: 'Ältester', look: { cloth: 0x7a2a3a, cloth2: 0xd8b04a, hair: 0xe0e0e0, beard: 1, wide: 1.1 } },
     casino: { em: '🎰', n: 'Golden Star Casino' }
   };
   const NAMES = {
@@ -17,6 +18,7 @@ export function createTown(C) {
     magic: ['Selene', 'Mirabel', 'Ylva', 'Noctua', 'Aurelia', 'Liora', 'Zira', 'Elune', 'Vesper', 'Sybil', 'Astra'],
     potions: ['Tobi', 'Hauke', 'Lenn', 'Oskar', 'Piet', 'Malte', 'Janno', 'Kuno', 'Emil', 'Rasmus', 'Till'],
     church: ['Elin', 'Thea', 'Clara', 'Maren', 'Alva', 'Ida', 'Greta', 'Nora', 'Luise', 'Johanna', 'Sophia'],
+    hall: ['Alrich', 'Bernhard', 'Cordula', 'Dietmar', 'Eberhard', 'Fenja', 'Gerlinde', 'Hildebrand', 'Irmgard', 'Konrad', 'Leopold'],
     tavern: ['Bertram', 'Gunnar', 'Henrik', 'Otto', 'Kaspar', 'Lorenz', 'Arno', 'Fiete', 'Veit', 'Hinnerk', 'Jost']
   };
   const TIPS = [
@@ -58,7 +60,16 @@ export function createTown(C) {
       seg(0, -d / 2 + t + .06, w - 2 * t, .12); for (const sd of [-1, 1]) { seg(sd * (w / 2 - t - .06), 0, .12, d - 2 * t); const hx = (w / 2 - t - dw - .15) / 2; seg(sd * (dw + .15 + hx), d / 2 - t - .06, hx * 2, .12); } };
     if (kind === 'smith') P.keeper = [w / 2 - t - 2.2, -1.5, 0];
     else if (kind === 'tavern') P.keeper = [.9, -d / 2 + t + 1.8, 0];
-    else if (kind === 'home') P.extra = { book: [w / 2 - t - 1.4, -d / 2 + t + 1.0] };
+    else if (kind === 'hall') {
+      /* Ratshaus: langer Ratstisch, Thronsessel mit Wappen, Banner, Bücherregal; der Älteste erzählt von der Welt und speichert */
+      dado(0x5a2a30, 0xe8c060, 1.2); const red = M(0x9a2a3a, { r: 1 });
+      g.add(mk(G.box, red, 0, Y + .02, .6, 2.2, .04, d - 2.2, false));
+      for (const sd of [-1, 1]) { table(sd * 1.7, .6, .9, d - 3.6); for (let k = 0; k < 3; k++) stool(sd * 2.5, -d / 2 + 3.2 + k * 1.4); }
+      const az = -d / 2 + t + 1.0; box(wood2, 0, 0, az, 1.1, .55, .9); box(red, 0, .55, az, .9, .12, .7); box(wood2, 0, .6, az - .4, 1.0, 1.5, .12); box(gold, 0, 1.6, az - .36, .4, .4, .06); solid(0, az, .6, .5);
+      for (const sd of [-1, 1]) { g.add(mk(G.box, red, sd * (w / 2 - t - .9), Y + h * .5, -d / 2 + t + .08, .8, h * .55, .05, false)); g.add(mk(G.cyl0, gold, sd * (w / 2 - t - .9), Y + h * .78, -d / 2 + t + .1, .05, .9, .05, false)); }
+      cup(-w / 2 + t + 1.2, -d / 2 + t + .3, 1.6); lamp(-w / 4, h - .3, 0, 3); lamp(w / 4, h - .3, 0, 3);
+      P.keeper = [0, az + 1.3, 0]; P.extra = { book: [w / 2 - t - 1.4, -d / 2 + t + 1.0] };
+    } else if (kind === 'home') P.extra = { book: [w / 2 - t - 1.4, -d / 2 + t + 1.0] };
     else if (kind === 'magic') {
       dado(0x3a2a5a, 0x9a7aff, 1.1);
       cup(-w / 2 + t + 1.2, -d / 2 + t + .3, 1.6); cup(w / 2 - t - 1.2, -d / 2 + t + .3, 1.6);
@@ -148,6 +159,14 @@ export function createTown(C) {
     smith: nm => C.say([[nm, 'Klingen, Rüstungen und ein heißer Amboss. Bring Material mit, dann mache ich mehr aus deiner Ausrüstung.']], null, [{ t: 'Waffen & Rüstung', fn: () => C.openShop(nm, 'smith') }, { t: 'Schmieden', fn: () => C.openShop(nm, 'forge') }, { t: 'Später', fn() { } }]),
     magic: nm => C.say([[nm, 'Ringe, Amulette, Äther – und Zauberkunde für alle, die zuhören können.']], null, [{ t: 'Einkaufen', fn: () => C.openShop(nm, 'magic') }, { t: 'Später', fn() { } }]),
     potions: nm => C.say([[nm, 'Tränke gegen jeden Kratzer und allerlei Nützliches für unterwegs!']], null, [{ t: 'Einkaufen', fn: () => C.openShop(nm, 'potions') }, { t: 'Später', fn() { } }]),
+    hall(nm, n) {
+      const s = S(), W = C.world && C.world();
+      C.say([[nm, 'Willkommen im Ratshaus, Zotik. Hier laufen die Fäden zusammen: Wer etwas wissen will, ist bei mir richtig. Und wer ausruhen will, schreibt sich in unser Buch ein.']], null, [
+        { t: '🗣️ Neuigkeiten hören', fn() { C.say([[nm, TIPS[(Math.random() * TIPS.length) | 0]]]); } },
+        { t: '📖 Geschichte des Ortes', fn() { C.say([[nm, LORE[(n * 5 + ((Math.random() * 3) | 0)) % LORE.length]]]); } },
+        { t: '💾 Ins Buch eintragen (speichern)', fn() { C.saveGame(true); C.sfx('quest'); C.toast('💾 Spielstand gespeichert'); } },
+        { t: 'Gehen', fn() { } }]);
+    },
     church(nm, n) {
       const s = S(), c = 60 + 20 * Math.min(10, n), on = (s.fl.bless || 0) > (s.t || 0);
       C.say([[nm, 'Das Sternenlicht sei mit dir, Zotik. Hier findest du Ruhe, Heilung und einen sicheren Ort für deine Reise.']], null, [

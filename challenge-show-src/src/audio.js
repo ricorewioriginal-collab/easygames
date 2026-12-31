@@ -1,0 +1,21 @@
+// Ton: Musik-Schleifen (nahtlos über Vor-/Nachlauf), Geräusche aus einer Datei, Klangkulissen. Alles selbst erzeugt (audio/make_audio.py).
+let ac = null, idx = null, base = '', buf = null, off = 0, gM, gS, gA, comp, cur = null, curN = '', amb = null, ambN = '', want = '', wantA = '', duck = 1; const V = { m: .5, s: .8 }, cache = new Map(), PREF = {};
+export const setBase = b => { base = b + 'assets/audio/'; };
+async function load(n) { if (cache.has(n)) return cache.get(n); const p = fetch(base + n + '.mp3').then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); }).then(b => new Promise((res, rej) => ac.decodeAudioData(b, res, rej))); cache.set(n, p); p.catch(() => cache.delete(n)); const mus = [...cache.keys()].filter(k => k.startsWith('m_')); if (mus.length > 3) cache.delete(mus.find(k => k !== 'm_' + curN && k !== n)); return p; }
+export function ctx() {
+  if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => 0); return ac; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ac = new C({ latencyHint: 'interactive' }); } catch (e) { return null; }
+  comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .18; comp.connect(ac.destination); [gM, gS, gA] = [0, 0, 0].map(() => { const g = ac.createGain(); g.connect(comp); return g; }); vol();
+  (async () => { try { idx = await (await fetch(base + 'index.json')).json(); buf = await load('sfx'); const d = buf.getChannelData(0); let k = 0, m = 0; for (let i = 0; i < buf.sampleRate * .22; i++) if (Math.abs(d[i]) > m) { m = Math.abs(d[i]); k = i; } off = Math.max(0, k / buf.sampleRate - .1); if (want) music(want); if (wantA) ambience(wantA); } catch (e) { console.warn('Ton', e.message); } })(); return ac;
+}
+function vol() { if (!ac) return; const t = ac.currentTime; gM.gain.setTargetAtTime(V.m * .5 * duck, t, .12); gS.gain.setTargetAtTime(V.s, t, .02); gA.gain.setTargetAtTime(V.s * .3, t, .3); }
+export function setVol(m, s) { V.m = m; V.s = s; vol(); } export function setDuck(on) { duck = on ? .45 : 1; vol(); }
+const lastAt = {}; // gleiche Geräusche nicht stapeln
+export function sfx(n, g = 1, rate = 1, pan = 0) { if (!ac || !buf || !idx || !idx.s[n] || !V.s) return; const t = ac.currentTime; if (t - (lastAt[n] || -9) < .035) return; lastAt[n] = t; const [a, d] = idx.s[n], s = ac.createBufferSource(), v = ac.createGain(); s.buffer = buf; s.playbackRate.value = rate; v.gain.value = g; s.connect(v); if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); v.connect(p); p.connect(gS); } else v.connect(gS); s.start(t, a + off, d); }
+function loop(b, i, out, fade) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; s.loopStart = i.a; s.loopEnd = i.a + i.l; g.gain.value = .0001; g.gain.setTargetAtTime(1, ac.currentTime, fade); s.connect(g); g.connect(out); s.start(0, i.a); return { s, g }; }
+const kill = (o, f) => { if (!o) return; const t = ac.currentTime; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0, t, f); try { o.s.stop(t + f * 6); } catch (e) { } };
+export async function music(n, fade = .25) { want = n; if (!ac || !idx) return; if (n === curN && cur) return; kill(cur, fade); cur = null; curN = n; if (!n || !idx.m[n]) return; try { const b = await load('m_' + n); if (want !== n || cur) return; cur = loop(b, idx.m[n], gM, .05); } catch (e) { curN = ''; } }
+// Plattenteller-Stopp (Reise nach Jerusalem)
+export function stopRecord() { want = ''; if (cur) { const t = ac.currentTime; try { cur.s.playbackRate.setValueAtTime(1, t); cur.s.playbackRate.linearRampToValueAtTime(.05, t + .28); } catch (e) { } kill(cur, .09); } cur = null; curN = ''; }
+export async function ambience(n) { wantA = n; if (!ac || !idx) return; if (n === ambN && amb) return; kill(amb, .4); amb = null; ambN = n; if (!n || !idx.a[n]) return; try { const b = await load('a_' + n); if (wantA !== n || amb) return; amb = loop(b, idx.a[n], gA, .6); } catch (e) { ambN = ''; } }
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend().catch(() => 0) : ac.resume().catch(() => 0); });
+export const state = () => ({ on: !!ac, ready: !!buf, music: curN, amb: ambN, off });

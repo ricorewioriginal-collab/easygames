@@ -44,10 +44,9 @@ const only = process.argv[2] || '';
     const tabs = new Set(); for (let i = 0; i < 8; i++) { await key('ArrowDown', 220); tabs.add((await state(p)).tab); } ok(kind, 'Menü-Reiter wechseln', tabs.size >= 6, [...tabs].length + ' Reiter');
     if (kind === 'tastatur') await shot(p, 'nav-menu');
     await key(kind === 'fernbedienung' ? 'Backspace' : 'Escape', 500); s = await state(p); ok(kind, 'Menü schließen', !s.menu);
-    // Rätselfenster bedienen
-    await p.evaluate(() => { __zotik.S().stage = 5; __zotik.openPuzzle('LUN_MOONGATE'); }); await w(400);
-    for (const [n, k] of [[1, 'ArrowUp'], [2, 'Enter'], [1, 'ArrowRight'], [1, 'ArrowRight'], [3, 'Enter']]) for (let i = 0; i < n; i++) await key(k, 150);
-    await w(1400); ok(kind, 'Rätsel lösen', await p.evaluate(() => !!__zotik.S().pz.LUN_MOONGATE), 'offen: ' + (await state(p)).puz);
-    if ((await state(p)).puz) await key('Escape', 300);
+    // Welträtsel (Mondtor): vor die Drehsteine stellen und mit der Aktionstaste drehen
+    await p.evaluate(() => { const Z = __zotik; Z.S().stage = 5; for (const e of Z.E) e.dead = true; }); await w(500);
+    for (const [i, n] of [[0, 2], [2, 3]]) { await p.evaluate(i => { const Z = __zotik, a = Z.WPF.LUN_MOONGATE.at[i]; Z.pl.x = a[0]; Z.pl.z = a[1] + 1.1; }, i); await w(500); for (let k = 0; k < n; k++) await key('Enter', 350); }
+    await w(1400); ok(kind, 'Rätsel lösen', await p.evaluate(() => !!__zotik.S().pz.LUN_MOONGATE), (await p.evaluate(() => document.getElementById('prompt').textContent)));
     ok(kind, 'keine Fehler', !p.errs.length, [...new Set(p.errs)].join(' | ')); await p.context().close(); }
   console.log(`${res.filter(Boolean).length}/${res.length} bestanden`); await b.close(); })().catch(e => { console.error('ABBRUCH', e.message); process.exit(1); });

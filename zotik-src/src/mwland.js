@@ -377,6 +377,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       // Das Herzschloss: Kartenhaus-Burg in Rot und Weiß mit Herzen
       b.teil('herzschloss', 2, -106, {}, () => { for (const x of [-10, 14]) { K.tower(x, -106, 2.4, 9, WT, RD, 4, { tex: 'plaster' }); b.sph(x - .3, 9.4, -103.5, .5, .5, .25, RD, { cast: false }); b.sph(x + .3, 9.4, -103.5, .5, .5, .25, RD, { cast: false }); }
       K.wall(-8, -106, 12, -106, 6.5, 2, WT, { cren: 1, tex: 'plaster' }); b.box(2, 0, -104.9, 4, 4.4, .1, RD, { cast: false }); for (let i = 0; i < 5; i++) b.box(-6 + i * 4, 6.6, -104.7, 1.4, 2, .1, i % 2 ? RD : 0x1a1a2a, { cast: false }); });
+      if (b.enter) b.enter('hall', 2, -106, 1.1, { name: 'Herzschloss', who: 'Die Herzkönigin', g: 'f', col: 0xb81a2a, wall: 0xf0e8e8, look: { hair: 0x2a1a1a }, lines: ['Wer in mein Schloss kommt, wird gesehen! Aber du darfst bleiben, solange du die Rosen nicht anmalst.', 'Der Riss? Pah! Köpfe rollen nicht, weil ich es verbiete. Meistens.'] });
       // verstreute Riesenkarten im Gras
       for (let i = 0; i < 10; i++) { const a = i * 2.3, x = Math.cos(a) * (30 + i * 4), z = -40 + Math.sin(a) * 34; b.teil(i % 2 ? 'karteherz' : 'kartepik', x, z, { ry: a }, () => { const c = b.box(x, 0, z, 1.6, 2.4, .08, WT, { ry: a, cast: false }); c.rotation.z = .25 * Math.sin(i); b.sph(x, 1.25, z, .2, .2, .1, i % 2 ? RD : 0x1a1a2a, { cast: false }); }); }
     },
@@ -451,6 +452,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.teil('saecke', 29, -63, {}, () => { for (let i = 0; i < 6; i++) b.sph(29 + (i % 3) * 1.1, .45, -63 + (i > 2 ? 1 : 0), .5, .45, .45, 0xc8a878, { mat: { r: 1 } }); }); b.teil('truhen', 37, -57, {}, () => { b.box(37, 0, -57, 1.4, 1.2, 1.4, 0x7a5a3a, { solid: 1 }); b.box(38.4, 0, -55.6, 1, .9, 1, 0x7a5a3a); });
       // Stadthäuser mit Kuppeln rund um die Gassen
       for (const [x, z, w2, d, hh, dm] of [[-22, -40, 6, 6, 3.6, 1.6], [10, -46, 6, 5, 3.2, 0], [18, -22, 7, 6, 4, 1.8], [-26, -66, 6, 6, 3.4, 0], [16, -70, 7, 5, 3.6, 1.6], [-14, -78, 6, 6, 3, 0]]) flat(x, z, w2, d, hh, [WL, SA][(x + z) & 1], dm);
+      if (b.enter) b.enter('hall', 6, -101, 4.5, { name: 'Palast des Sultans', who: 'Der Sultan', g: 'm', col: 0x2a5ad8, wall: 0xf0e0c0, look: { hair: 0x2a1a10 }, lines: ['Willkommen in meinem Palast, Fremder. Mein Haus ist dein Haus, solange du die Lampe in Ruhe lässt.', 'Die Stadt der tausend Kuppeln liegt dir zu Füßen. Frag den Basar nach Neuigkeiten, dort weiß man alles.'] });
       b.teil('lampenturm', -18, -10, {}, () => minaret(-18, -10, 11));
     },
     ricorewi(b, w, A) {
@@ -539,6 +541,7 @@ const dunkler = c => [16, 8, 0].reduce((s, k) => s | ((c >> k & 255) * .55 << k)
       b.teil('kino', 18, -105, {}, () => { b.box(18, 0, -105, 16, 8, 8, WH, { solid: 1, ...P }); b.box(18, 8, -105, 16.6, .6, 8.6, BK); b.box(18, 5.6, -100.9, 10, 2, .5, BK);
       for (let i = 0; i < 12; i++) b.sph(13.4 + i * .84, 6.7, -100.6, .12, .12, .08, 0xffffff, { mat: { e: 0xffffff, ei: 2.4 }, cast: false }); b.box(18, 0, -100.9, 3, 4, .1, 0x2a2a2a, { cast: false });
       for (const x of [11, 25]) b.cyl(x, 0, -100.4, .4, 5.6, 0xd0d0d0, { solid: 1 }); }); dreh('filmrolle', 18, b.h(18, -105) + 12.2, -103, .6, () => { const r = b.tor(18, 11, -105, 2.4, 0x2a2a2a, { d: .4 }); A.spin(r, .6); const r2 = b.tor(18, 11, -105, 1, 0x6a6a6a, { d: .4 }); A.spin(r2, .6); });
+      if (b.enter) b.enter('hall', 18, -105, 4, { name: 'Filmpalast', who: 'Der Filmvorführer', g: 'm', col: 0x2a2a2a, wall: 0xe8e8e8, look: { hair: 0x2a2a2a }, lines: ['Hereinspaziert! Hier läuft jeden Abend derselbe Film, und keiner wird es leid.', 'Im Zeichentrick darf alles passieren. Nur der Riss gehört nicht ins Drehbuch.'] });
       // Radier-Lücke: weiße, leere Flecken, halb ausradierte Bäume, Radierkrümel
       b.viele('luecke', [[-40, -100, 6], [-48, -94, 3.4, 1], [-32, -106, 3, 2], [-46, -108, 2.4, 3]], (x, z, i) => b.cyl(x, .02, z, [6, 3.4, 3, 2.4][i], .05, 0xffffff, { mat: { e: 0xffffff, ei: .7 }, cast: false }));
       b.viele('skizzenbaum', [[-44, -102, 1.1], [-36, -98, .95, 1.4]], (x, z) => { b.cyl(x, 0, z, .25, 1.4, 0x5a5a5a); b.ico(x, 1.9, z, .9, .5, .9, 0x6a6a6a); });
