@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "a402a2f99f17",
- "generated": "2026-12-31T13:00:29+00:00",
+ "version": "99dd0ec36d25",
+ "generated": "2026-12-31T13:01:24+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -16695,7 +16695,7 @@
   {
    "p": "bunte-insel/index.html",
    "s": 127327,
-   "h": "492b27c925022d80904efd39908ed640dd2d81adb11391ffc49e41554d0ad6c1"
+   "h": "594be270488440c6b23c16df853bf7ce3b51c34210d63da7bb37ed4760166432"
   },
   {
    "p": "bunte-insel/js/accessoires.js",
