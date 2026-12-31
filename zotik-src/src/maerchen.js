@@ -316,7 +316,7 @@ export function createMaerchen(C) {
       let q2 = 0; for (const k of ['potions', 'magic', 'smith', 'tavern', 'church', 'hall']) { if (cur.kinds && cur.kinds.has(k)) continue; const [hw0, hd0, hh] = DIM[k]; let hw = hw0, hd = hd0, rad = Math.hypot(hw, hd) / 2 + 1.2;
         for (let tr = 0; tr < 4000; tr++) { if (tr === 2000 || tr === 3200) { const f = tr === 2000 ? .8 : .68; hw = hw0 * f; hd = hd0 * f; rad = Math.hypot(hw, hd) / 2 + 1; } const a = R2() * 6.283, rr = 14 + Math.pow(R2(), 1.3) * (R - 24) * Math.min(1, .35 + tr / 1500), x = CX + Math.sin(a) * rr, z = CZ + Math.cos(a) * rr;
           if (roadD(w, x, z) < (tr < 2000 ? rad * .6 : 1.2) || Math.abs(x - PATHX(z)) < rad * .7 && z < 16 && z > -88 || Math.hypot(x, z - 10) < 14 || blk(x, z) || !C.colFree(x, z, rad) || busy.some(([bx, bz, br]) => Math.hypot(x - bx, z - bz) < br + rad) || (w.rects || []).some(([x0, x1, z0, z1]) => x > x0 - rad && x < x1 + rad && z > z0 - rad && z < z1 + rad)) continue;
-          const y0 = h(x, z); if ([[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a2, c]) => blk(x + a2 * hw / 2, z + c * hd / 2) || Math.abs(h(x + a2 * hw / 2, z + c * hd / 2) - y0) > (tr < 2000 ? 1.2 : 1.8))) continue;
+          const y0 = h(x, z); if ([[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a2, c]) => (tr < 3200 && blk(x + a2 * hw / 2, z + c * hd / 2)) || Math.abs(h(x + a2 * hw / 2, z + c * hd / 2) - y0) > (tr < 2000 ? 1.2 : tr < 3200 ? 1.8 : 2.6))) continue;
           b.house(x, z, hw, hd, hh, WALL[(q2 + w.n) % WALL.length], rf, Math.atan2(-x, 12 - z) + (R2() - .5) * .3, { kind: k, chimney: k === 'smith' ? 1 : 0 }); busy.push([x, z, rad]); q2++; break; } } }
     for (const [kind, cnt0] of w.decor) { const cnt = Math.round(cnt0 * Math.min(AK, 2.4) * (AM && DECOR[kind].col > .3 ? .35 : 1)); let n2 = 0, tries = 0; while (n2 < cnt && tries++ < cnt * 30) { const a = R2() * 6.283, rr = Math.sqrt(R2()) * (R - 3), x = CX + Math.sin(a) * rr, z = CZ + Math.cos(a) * rr;
       if ((Math.abs(x - PATHX(z)) < 4 && z < 16 && z > -88) || roadD(w, x, z) < 3.2) continue; if (busy.some(([bx, bz, br]) => Math.hypot(x - bx, z - bz) < br + 1.5)) continue; if ((w.rects || []).some(([x0, x1, z0, z1]) => x > x0 - 2 && x < x1 + 2 && z > z0 - 2 && z < z1 + 2)) continue;
@@ -425,14 +425,24 @@ export function createMaerchen(C) {
      Turm: Wendeltreppe aus Steinstufen nach oben zu einer Galerie mit Truhe. Zelt: Teppiche, Kissen, Laterne, ein Krug. */
   function rooms(w) {
     const S = C.S(); S.chests = S.chests || {};
-    cur.doors.forEach((d, i) => { const rx = -90 + i * 26, rz = 330, tw = d.k === 'tower', hw = tw ? 5.5 : 3.6, hd = tw ? 5.5 : 3.6, H = tw ? Math.min(16, Math.max(9, d.q.h)) : 3.2;
+    cur.doors.forEach((d, i) => { const rx = -90 + i * 26, rz = 330, tw = d.k === 'tower', pal = d.k === 'hall', hw = pal ? 8 : tw ? 5.5 : 3.6, hd = pal ? 9.5 : tw ? 5.5 : 3.6, H = pal ? 5.6 : tw ? Math.min(16, Math.max(9, d.q.h)) : 3.2;
       const g = new T.Group(); g.position.set(rx, 0, rz); C.scene.add(g); cur.rooms.push({ x: rx, z: rz, hw: hw - .45, hd: hd - .45 });
-      const wallM = C.TX.tri(tw ? 'stone' : 'plaster', tw ? (d.q.wall || 0x8a8478) : (d.q.wall || 0xc8a070), { s: .5, gain: tw ? 1.6 : 1.3 }), floorM = C.TX.tri(tw ? 'stone' : 'wood', tw ? 0x6a6460 : 0x8a6a4a, { s: .6, gain: 1.4 });
+      const wallM = C.TX.tri(tw || pal ? 'stone' : 'plaster', tw || pal ? (d.q.wall || 0x8a8478) : (d.q.wall || 0xc8a070), { s: .5, gain: tw ? 1.6 : 1.3 }), floorM = C.TX.tri(tw ? 'stone' : 'wood', tw ? 0x6a6460 : 0x8a6a4a, { s: .6, gain: 1.4 });
       g.add(mk(G.box, floorM, 0, -.1, 0, hw * 2, .2, hd * 2, false));
       for (const [sx, sz, lw, ld, wh] of [[0, -hd, hw * 2, .4, H], [0, hd, hw * 2, .4, 1.2], [-hw, 0, .4, hd * 2, H], [hw, 0, .4, hd * 2, H]]) g.add(mk(G.box, wallM, sx, wh / 2, sz, lw, wh, ld));   // vordere Wand niedrig: Kamera schaut hinein
       const exitZ = rz + hd - 1.2; g.add(mk(G.cyl, M(0xffd890, { e: 0xffb050, ei: 1.2 }), 0, .03, hd - 1.2, .9, .04, .9, false)); g.add(glow(0xffd890, 2.4, 0, .4, hd - 1.2, .45));   // Lichtkreis am Ausgang
       const lampAt = (lx, ly, lz) => { g.add(mk(G.sph0, M(0xffd890, { e: 0xffc060, ei: 2 }), lx, ly, lz, .14, .18, .14, false)); g.add(glow(0xffc060, 2.6, lx, ly, lz, .5)); };
-      if (tw) { // Wendeltreppe an den Wänden entlang, oben eine Galerie
+      if (pal) { // Thronsaal: roter Teppich, Säulen, Banner, Thron auf Podest, Herrscher als Gesprächspartner
+        const gold = M(0xe8c060, { m: .8, r: .3, e: 0xe8c060, ei: .4 }), red = M(d.q.col || 0x9a2a3a, { r: 1 }), pil = C.TX.tri('stone', d.q.wall || 0xd8d0c0, { s: .6, gain: 1.6 });
+        g.add(mk(G.box, red, 0, .02, -.8, 2.6, .04, hd * 2 - 2.6, false));
+        for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) { const pz = -hd + 2.6 + k * 3.7; g.add(mk(G.cyl, pil, sd * (hw - 1.6), H / 2, pz, .45, H, .45)); g.add(mk(G.box, gold, sd * (hw - 1.6), .3, pz, 1.1, .3, 1.1, false)); g.add(mk(G.box, red, sd * (hw - .3), H * .55, pz + 1.8, .05, 2.6, 1.2, false)); if (k % 2 === 0) lampAt(sd * (hw - 2.1), 3.4, pz); }
+        g.add(mk(G.box, C.TX.tri('stone', 0x9a948a, { s: .6, gain: 1.4 }), 0, .3, -hd + 1.9, 7, .6, 3.2)); g.add(mk(G.box, red, 0, .62, -hd + 1.9, 6.2, .05, 2.6, false)); C.PLAT.push({ x: rx, z: rz - hd + 1.9, hx: 3.5, hz: 1.6, top: .6, th: .6 });
+        g.add(mk(G.box, M(0x5a3a22, { r: .8 }), 0, 1.4, -hd + .9, 1.5, 1.6, .5)); g.add(mk(G.box, M(0x5a3a22, { r: .8 }), 0, .9, -hd + 1.4, 1.5, .5, 1.3)); g.add(mk(G.box, gold, 0, 2.3, -hd + .66, .9, .5, .06, false)); g.add(glow(0xffd890, 4, 0, 2.2, -hd + 1.4, .4));
+        const kz = -hd + 3.6, P = C.folk(d.q.who || 'Herrscher', Object.assign({ g: d.q.g || 'm', cloth: d.q.col || 0x9a2a3a, cloth2: 0xe8c060, hair: 0xe0e0e0, beard: d.q.g === 'f' ? 0 : 1 }, d.q.look || {}));
+        const lines = d.q.lines || ['Willkommen in meinem Haus, Reisender. Hier in ' + w.name + ' ist man nie ohne Gastfreundschaft.', 'Der Riss macht uns allen zu schaffen. Aber solange du hier bist, haben wir Hoffnung.'];
+        let li = 0; const o = C.addNpc('mw_hall' + i, d.q.who || 'Herrscher', rx, rz + kz, P, () => C.say([[d.q.who || 'Herrscher', lines[li++ % lines.length]]], null, [{ t: '💾 Spielstand sichern', fn() { C.saveGame(true); C.sfx('quest'); C.toast('💾 Spielstand gespeichert'); } }, { t: 'Gehen', fn() { } }]), 0); o.noRoute = 1;
+        const id = 'mw_' + w.id + '_p' + i, ch = { id, x: rx + 5.2, z: rz - hd + 1.9, m: C.makeChest(true), reward: { shards: 120 + w.n * 6, potions: 2 }, pr: 'Truhe öffnen' }; ch.m.position.set(ch.x, .6, ch.z); if (S.chests[id]) ch.m.visible = false; C.scene.add(ch.m); C.chests.push(ch);
+      } else if (tw) { // Wendeltreppe an den Wänden entlang, oben eine Galerie
         const n = Math.max(8, Math.round(H / .95)); for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 * 1.25 + Math.PI * .75, px = Math.cos(a) * (hw - 1.4), pz = Math.sin(a) * (hd - 1.4), top = .9 * (k + 1);
           g.add(mk(G.box, C.TX.tri('stone', 0x9a948a, { s: .6, gain: 1.5 }), px, top - .2, pz, 1.7, .4, 1.7)); C.PLAT.push({ x: rx + px, z: rz + pz, hx: .85, hz: .85, top, th: .5 }); if (k % 3 === 1) lampAt(px * 1.15, top + 1.6, pz * 1.15); }
         const gt = .9 * (n + 1), gx = 0, gz = -hd + 1.6; g.add(mk(G.box, C.TX.tri('wood', 0x6a4a30, { s: .6 }), gx, gt - .2, gz, hw * 2 - .8, .4, 2.6)); C.PLAT.push({ x: rx + gx, z: rz + gz, hx: hw - .4, hz: 1.3, top: gt, th: .5 });
@@ -446,7 +456,7 @@ export function createMaerchen(C) {
       // Tür außen und Übergang
       const dz = d.z + d.r + .15, door = mk(G.box, M(0x3a2618, { r: .9 }), d.x, cur.h(d.x, dz) + 1.1, dz, 1.2, 2.2, .12, false); C.scene.add(door); C.scene.add(glow(0xffd890, 2.2, d.x, cur.h(d.x, dz) + 2.4, dz + .1, .45));
       const go = (x, z, y, face) => { const fd = C.$('fade'); C.sfx('ui'); fd.style.opacity = 1; setTimeout(() => { C.pl.x = x; C.pl.z = z; C.pl.y = y; C.pl.vy = 0; C.pl.face = face; C.snapCam(); fd.style.opacity = 0; }, 260); };
-      C.INT.push({ x: d.x, z: dz + 1, name: tw ? 'Turm' : 'Zelt', pr: 'Eintreten', rad: 2.2, talk() { go(rx, exitZ - .6, 0, Math.PI); } });
+      C.INT.push({ x: d.x, z: dz + 1, name: pal ? (d.q.name || 'Palast') : tw ? 'Turm' : 'Zelt', pr: 'Eintreten', rad: 2.2, talk() { go(rx, exitZ - .6, 0, Math.PI); } });
       C.INT.push({ x: rx, z: exitZ, name: 'Ausgang', pr: 'Hinausgehen', rad: 1.8, vis: () => C.pl.y < 1, talk() { go(d.x, dz + 1.6, cur.h(d.x, dz + 1.6), 0); } }); });
   }
   /* ---------- Bewohner und Tiere: schlendern umher, erzählen von ihrer Welt ---------- */
