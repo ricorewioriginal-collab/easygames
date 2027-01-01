@@ -319,9 +319,34 @@
     "Jedes Reich hat einen Boss: Brams der Rammritter, die Knollenkönigin, Morbel, den Namenhändler, Undara, den Glockenwart Pendulin und das Vergessen. Das Bossportal öffnet sich mit 8, 9 und 10 befreiten Drachen, im Menschenreich mit 12 erinnerten Bewohnern, in Tiefenblau mit 12 Zeugen, in der Uhrwerkstadt mit 12 Bürgern, im Leeren Blatt mit 12 fertig gemalten Figuren. Nach einem Bosssieg bringt Kapitänin Wimbel mit ihrem Luftschiff Aeru ins nächste Reich.",
     "Der Fortschritt wird automatisch gespeichert, auch in der easygames-Cloud, wenn du angemeldet bist. Der Reiseführer zeigt für jedes Gebiet Edelsteine, Drachen und Eier."
    ]
+  },
+  {
+   "t": "Die Chronik, die lange Hauptgeschichte",
+   "p": [
+    "Die Chronik ist der rote Faden durch alle sieben Reiche: 34 Akte mit 161 Aufträgen. Jedes Reich erzählt etwas anderes: der gestohlene Wind in Sonnwiesen, ein Gerichtsverfahren in Bernsteinhain, Morbels Vergangenheit in Wolkenzinnen, der Einbruch beim Namenhändler im Menschenreich, Diplomatie zwischen zwei Völkern in Tiefenblau, derselbe Abend immer wieder in der Uhrwerkstadt und das Ausmalen der leeren Seiten im Leeren Blatt.",
+    "Der nächste Auftrag ist der goldene Stern auf der kleinen Karte und der erste Eintrag der Quest-Karte. Am Ort steht eine Figur oder ein leuchtender Punkt mit Stern. Die Geschichte geht erst weiter, wenn du den Knopf Ansprechen drückst.",
+    "Das Bossportal eines Reichs öffnet sich, wenn die Chronik des Reichs erzählt ist und genug Drachen oder Bewohner gerettet sind. Hast du den Boss in einem alten Spielstand schon besiegt, bleibt das Portal offen, und du kannst die Chronik nachholen.",
+    "Im Konsolenmenü unter Übersicht und Sammlung findest du die Chronik zum Nachlesen."
+   ],
+   "list": [
+    "Geht ein Auftrag dreimal schief, darfst du ihn überspringen.",
+    "Entscheidungen merkt sich das Spiel, spätere Gespräche greifen sie auf.",
+    "Was du baust, bleibt in der Welt stehen."
+   ]
   }
  ],
  "ratgeber": [
+  {
+   "t": "Aufträge der Chronik meistern",
+   "list": [
+    "Anschleichen und Verfolgen: außerhalb des Blickfelds bleiben, Abstand halten und hinter Hindernissen warten.",
+    "Treiben: Stell dich hinter die Tiere, sie laufen von dir weg in den Kreis.",
+    "Feuer zugleich: zuerst die entfernten entzünden, dann die nahen. Nimm den Ansturm für den Weg.",
+    "Melodien: Die Töne leuchten der Reihe nach auf, schau erst zu und lauf dann die Felder ab.",
+    "Termine: Jede Glocke zählt nur in ihrem Zeitfenster. Nach dem ersten Abend kennst du die Zeiten, im Lösungsbuch stehen sie alle.",
+    "Ausmalen: in Bahnen über das Bild laufen, der Stern zeigt auf die größte leere Stelle."
+   ]
+  },
   {
    "t": "Pokale und Läufe gewinnen",
    "list": [
@@ -371,6 +396,71 @@
   }
  ],
  "loesung": [
+  {
+   "t": "Sonnwiesen, Chronik Akt 1: Die stillen Mühlen",
+   "p": [
+    "Der Wind ist nicht verschwunden. Jemand hat ihn eingefangen."
+   ],
+   "steps": [
+    "Sonnhof: Besuche die Müllerin Hedda an ihrer Mühle (6 Fundstücke suchen).",
+    "Sonnhof: Hilf der Schäferin Trine im Lindental (Tiere in den Kreis treiben).",
+    "Sonnhof: Folge den Zuckerkrümeln ab der alten Burg (einer Spur über 4 Stationen folgen).",
+    "Mühlenhang: Triff Hedda am Mühlenhang (4 Teile holen und bauen).",
+    "Mühlenhang: Stell den Krümeldieb bei den großen Mühlen (einen Flüchtigen einholen).",
+    "Mühlenhang: Durchsuche das Lager auf dem Gipfel (an Wachen vorbeischleichen)."
+   ]
+  },
+  {
+   "t": "Sonnwiesen, Chronik Akt 2: Die singende Schlucht",
+   "p": [
+    "Die zweite Windschwester singt in der Glimmerschlucht. An der Wand steht eine Zeichnung, die Nadim nicht kennt."
+   ],
+   "steps": [
+    "Glimmerschlucht: Frag in der Glimmerschlucht nach dem Gesang (Melodie nachlaufen).",
+    "Glimmerschlucht: Entzünde die Lichter der Kristallstadt (6 Feuer zugleich entzünden).",
+    "Glimmerschlucht: Beschütze die Sängerin vor den Kobolden (Angreifer abwehren).",
+    "Glimmerschlucht: Sieh dir das Bild in der Höhle an (an Staffeleien zeichnen).",
+    "Glimmerschlucht: Bring die Sängerin sicher zum Ausgang der Schlucht (3 Lasten ans Ziel tragen)."
+   ]
+  },
+  {
+   "t": "Sonnwiesen, Chronik Akt 3: Der Hafen ohne Atem",
+   "p": [
+    "In Perlhafen liegen alle Schiffe fest. Ein Krümeldieb wechselt die Seite."
+   ],
+   "steps": [
+    "Perlhafen: Frag in Perlhafen nach dem Seewind (der Reihe nach ansprechen). Reihenfolge: Bäckerin Rosine, Netzflicker Garn, Konsul Basalt, Glöckner Anton, Taucherkind Lütt.",
+    "Perlhafen: Finde den weinenden Krümeldieb auf der Klippe (unbemerkt verfolgen).",
+    "Perlhafen: Befreie die Wilde aus dem Felsen (Duell).",
+    "Perlhafen: Beruhige die Wilde: durch alle Böen segeln (Lauf auf Zeit).",
+    "Perlhafen: Bau mit Krümel das Signalfeuer (3 Teile holen und bauen)."
+   ]
+  },
+  {
+   "t": "Sonnwiesen, Chronik Akt 4: Krümels Probezeit",
+   "p": [
+    "Ein Dieb will kein Dieb mehr sein und gibt alles zurück. Das ist schwerer als Klauen."
+   ],
+   "steps": [
+    "Mühlenhang: Triff Krümel auf der Kornau (7 Fundstücke suchen).",
+    "Mühlenhang: Bring den Honig zu den Bienen zurück (4 Lasten ans Ziel tragen).",
+    "Glimmerschlucht: Hilf Krümel, seinen Bruder zu überzeugen (unbemerkt verfolgen).",
+    "Perlhafen: Räum mit den Dieben den Hafen auf (Tiere in den Kreis treiben).",
+    "Sonnhof: Steh Krümel vor dem Hofrat bei (Fragen beantworten). Antworten: „Ja, und er hat es zurückgebracht“; „Weil jemand gefragt hat, warum er weint“; „Bei uns“."
+   ]
+  },
+  {
+   "t": "Sonnwiesen, Chronik Akt 5: Wem gehört der Himmel?",
+   "p": [
+    "Der Sonnhof hält stand. Brams hatte einen Grund, und der war einsamer als gedacht."
+   ],
+   "steps": [
+    "Sonnhof: Verteidige den Sonnhof (Angreifer abwehren).",
+    "Sonnhof: Sammle die Schnipsel von Brams’ Brief am Seeufer (8 Fundstücke suchen).",
+    "Sonnhof: Hol Oma Gretas Rat im Obsthof (3 Lasten ans Ziel tragen).",
+    "Sonnhof: Sammle dich bei Kapitänin Wimbel am Hafen (Gespräch)."
+   ]
+  },
   {
    "t": "Sonnwiesen: Sonnhof",
    "p": [
@@ -433,6 +523,70 @@
    ],
    "list": [
     "Nach dem Sieg: Königin Aurelia."
+   ]
+  },
+  {
+   "t": "Bernsteinhain, Chronik Akt 1: Ein Wald steht vor Gericht",
+   "p": [
+    "Alle sagen, Knolle vergiftet den Wald. Die Beweise sagen etwas anderes."
+   ],
+   "steps": [
+    "Eichenrast: Melde dich bei Richterin Moos unter der Eiche (einer Spur über 4 Stationen folgen).",
+    "Eichenrast: Befrage die Zeugen auf dem Markt (der Reihe nach ansprechen). Reihenfolge: Bauer Knurr, Pilzfrau Mohn, Wächter Borke, Die Kesselhexe.",
+    "Eichenrast: Trag der Richterin deine Beweise vor (Fragen beantworten). Antworten: „An einem Licht, das Farben frisst“; „Einen großen Schatten“; „Jemand, der nicht gesehen werden wollte“."
+   ]
+  },
+  {
+   "t": "Bernsteinhain, Chronik Akt 2: Das Moor vergisst nichts",
+   "p": [
+    "Keim hat die Lüge von Anfang an gehört. Nur glaubt niemand einem Setzling."
+   ],
+   "steps": [
+    "Pilzmoor: Triff Pilzfrau Mohn am Rand des Moors (5 Feuer zugleich entzünden).",
+    "Pilzmoor: Folge den winzigen Wurzelspuren (einen Flüchtigen einholen).",
+    "Pilzmoor: Hör dir Keims Geschichte an (7 Fundstücke suchen).",
+    "Pilzmoor: Schleich dich in das Versteck am Turm (an Wachen vorbeischleichen).",
+    "Pilzmoor: Begleite Keim sicher aus dem Moor (begleiten und beschützen)."
+   ]
+  },
+  {
+   "t": "Bernsteinhain, Chronik Akt 3: Die Nacht der Irrlichter",
+   "p": [
+    "Wer im Bernsteinhain lügt, zieht Irrlichter an. In dieser Nacht sind es hunderte."
+   ],
+   "steps": [
+    "Eichenrast: Triff Ulara am nächtlichen Hang (6 Feuer zugleich entzünden).",
+    "Eichenrast: Finde die zwei vermissten Kinder (einer Spur über 3 Stationen folgen).",
+    "Eichenrast: Halte die Irrlichter vom Dorf fern (Angreifer abwehren).",
+    "Wipfeldorf: Trag die Wahrheit ins Wipfeldorf (4 Lasten ans Ziel tragen).",
+    "Wipfeldorf: Jag das letzte Gerücht durch die Wipfel (einen Flüchtigen einholen)."
+   ]
+  },
+  {
+   "t": "Bernsteinhain, Chronik Akt 4: Die Burg, die niemand besuchte",
+   "p": [
+    "In Wipfeldorf bricht Streit aus. In der Wurzelfeste wartet einer, der nur eine Einladung wollte."
+   ],
+   "steps": [
+    "Wipfeldorf: Beruhige das Wipfeldorf (3 Teile holen und bauen).",
+    "Wipfeldorf: Hilf Keim, vor dem Dorf zu sprechen (Melodie nachlaufen).",
+    "Wipfeldorf: Sammle die Entschuldigungen des Dorfes (8 Fundstücke suchen).",
+    "Wurzelfeste: Sprich mit der Wache der Wurzelfeste (Duell).",
+    "Wurzelfeste: Entzünde die Wärmefeuer, damit sich die Wurzeln lösen (7 Feuer zugleich entzünden).",
+    "Wurzelfeste: Finde heraus, was im Königsgarten geplant war (an Staffeleien zeichnen).",
+    "Wurzelfeste: Stell den Laternenmann in der Kammer (unbemerkt verfolgen).",
+    "Eichenrast: Kehr mit den Beweisen zur Eiche zurück (Gespräch)."
+   ]
+  },
+  {
+   "t": "Bernsteinhain, Chronik Akt 5: Zwanzig Teller",
+   "p": [
+    "Das Fest, das nie stattfand, wird vorbereitet. Der Ehrengast weiß noch nichts davon."
+   ],
+   "steps": [
+    "Wurzelfeste: Plane mit Ritter Rinde Knolles Fest (8 Fundstücke suchen).",
+    "Wurzelfeste: Koch mit der Köhlerin die große Suppe (4 Lasten ans Ziel tragen).",
+    "Wurzelfeste: Üb mit Keim die Begrüßung (Melodie nachlaufen)."
    ]
   },
   {
@@ -500,6 +654,69 @@
    ]
   },
   {
+   "t": "Wolkenzinnen, Chronik Akt 1: Was im Eis geschrieben steht",
+   "p": [
+    "In den Wolkenzinnen frieren Erinnerungen ein. Eine davon gehört Nadim."
+   ],
+   "steps": [
+    "Zinnenhof: Frag Wärterin Firn nach Morbel (7 Fundstücke suchen).",
+    "Zinnenhof: Lass dir von Ulara zeigen, wie man sich erinnert (Melodie nachlaufen).",
+    "Frostgipfel: Hol dir Glut in der Berghütte (3 Lasten ans Ziel tragen).",
+    "Frostgipfel: Folge dem kleinen Jungen durch das Eis (einer Spur über 4 Stationen folgen).",
+    "Frostgipfel: Stell dich den eisigen Erinnerungen (Duell)."
+   ]
+  },
+  {
+   "t": "Wolkenzinnen, Chronik Akt 2: Nadims Kinderzimmer",
+   "p": [
+    "Im Traumbaum wächst ein Zimmer, das es nicht mehr gibt."
+   ],
+   "steps": [
+    "Sternwarte: Triff Ulara am Traumbaum (7 Fundstücke suchen).",
+    "Sternwarte: Lies die Nachthimmel von früher (an Staffeleien zeichnen).",
+    "Zinnenhof: Hol die unzustellbaren Briefe vom Adlerhorst (an Wachen vorbeischleichen).",
+    "Zinnenhof: Bring Donnerchen das Donnern bei (Melodie nachlaufen)."
+   ]
+  },
+  {
+   "t": "Wolkenzinnen, Chronik Akt 3: Das gelöschte Sternbild",
+   "p": [
+    "In der Sternwarte fehlt ein Bild am Himmel. Morbel hat es nicht gestohlen, er hat es beschützt."
+   ],
+   "steps": [
+    "Sternwarte: Frag in der Sternwarte nach dem ältesten Sternbild (7 Fundstücke suchen).",
+    "Sternwarte: Zeichne die Lücke am Himmel (an Staffeleien zeichnen).",
+    "Sternwarte: Entzünde die sieben Sterne der Laterne (7 Feuer zugleich entzünden).",
+    "Sternwarte: Folge Morbel, bevor er wieder verschwindet (einen Flüchtigen einholen)."
+   ]
+  },
+  {
+   "t": "Wolkenzinnen, Chronik Akt 4: Der Winter, der nicht gehen wollte",
+   "p": [
+    "Der Frostgipfel friert sich selbst ein. Jemand hat ihm erzählt, Frühling sei Vergessen."
+   ],
+   "steps": [
+    "Frostgipfel: Hilf dem Schneedorf gegen die Kälte (3 Teile holen und bauen).",
+    "Frostgipfel: Rase vor der Lawine zu Tal (Lauf auf Zeit).",
+    "Frostgipfel: Treib die Schneewollis zu den warmen Quellen (Tiere in den Kreis treiben).",
+    "Frostgipfel: Sprich mit dem Gipfel (Fragen beantworten). Antworten: „Ein Bach, der weiterläuft“; „Bei zweien statt bei einem“."
+   ]
+  },
+  {
+   "t": "Wolkenzinnen, Chronik Akt 5: Ein Garten für jemanden",
+   "p": [
+    "In den Himmelsgärten wächst eine Farbe, die es nur einmal gibt."
+   ],
+   "steps": [
+    "Himmelsgärten: Suche in den Himmelsgärten nach Morbels Farbe (Angreifer abwehren).",
+    "Himmelsgärten: Finde die sieben Blüten der namenlosen Farbe (7 Fundstücke suchen).",
+    "Himmelsgärten: Trag die Tinte unversehrt auf die Krone (3 Lasten ans Ziel tragen).",
+    "Himmelsgärten: Entscheide, was in Nadims Brief steht (Entscheidung, jede Antwort ist richtig).",
+    "Zinnenhof: Halte mit Firn den Sturm vom Zinnenhof ab (Angreifer abwehren).",
+    "Zinnenhof: Ruh dich vor der höchsten Zinne aus (Gespräch)."
+   ]
+  },
+  {
    "t": "Wolkenzinnen: Zinnenhof",
    "p": [
     "Fall nicht in die Wolken. Brücken führen zu Hafen und Garten, Trittsteine vom Platz zum Hafen, die Spitze erreichst du im Gleitflug vom Tor."
@@ -558,6 +775,59 @@
    "t": "Wolkenzinnen: Graue Zitadelle",
    "p": [
     "Morbel schwebt über einer der vier Säulen und schießt Blitze. Wenn er landet und seine Laterne lädt, steht er still: hin und Feuer oder Ansturm. Vier Treffer, dann bringt dich Kapitänin Wimbel ins Menschenreich."
+   ]
+  },
+  {
+   "t": "Menschenreich, Chronik Akt 1: Die Stadt, die ihren Namen verlor",
+   "p": [
+    "In der Stadt fehlen nicht nur Namen. Es fehlen auch die Fragen danach."
+   ],
+   "steps": [
+    "Stadt ohne Namen: Sprich mit dem Lampenmacher am großen Platz (7 Fundstücke suchen).",
+    "Stadt ohne Namen: Untersuche, wo der Händler war (einer Spur über 4 Stationen folgen).",
+    "Stadt ohne Namen: Gewinne das Vertrauen der Dachbande (Lauf auf Zeit).",
+    "Stadt ohne Namen: Frag die Dachbande nach dem Händler (der Reihe nach ansprechen). Reihenfolge: Samir, Noor, Karim, Lampenmacher Hakim.",
+    "Stadt ohne Namen: Besuche Layla oben in der Hochstadt (an Staffeleien zeichnen)."
+   ]
+  },
+  {
+   "t": "Menschenreich, Chronik Akt 2: Die Karawane der leeren Krüge",
+   "p": [
+    "In der Wüste handelt eine ganze Karawane mit Dingen, die niemand mehr kennt."
+   ],
+   "steps": [
+    "Dünenmeer: Triff die Karawane im Dünenmeer (3 Teile holen und bauen).",
+    "Dünenmeer: Trag die Namenskrüge zur Oase (4 Lasten ans Ziel tragen).",
+    "Dünenmeer: Begleite Dunya zum Tempel der Waage (begleiten und beschützen).",
+    "Dünenmeer: Beantworte die Fragen des steinernen Riesen (Fragen beantworten). Antworten: „Ein Name“; „Eine Geschichte“; „Die Erinnerung“.",
+    "Dünenmeer: Besiege den Sandwächter bei den Säulen (Duell)."
+   ]
+  },
+  {
+   "t": "Menschenreich, Chronik Akt 3: Das Haus der tausend Spiegel",
+   "p": [
+    "Im Spiegelpalast liegt Laylas Erinnerung verstreut. Ein Spiegelbild hat sie behalten."
+   ],
+   "steps": [
+    "Spiegelpalast: Triff Layla im Spiegelpalast (7 Fundstücke suchen).",
+    "Spiegelpalast: Fang Laylas Spiegelbild (einen Flüchtigen einholen).",
+    "Spiegelpalast: Lenke Feuerlicht in den Mondspiegel (7 Feuer zugleich entzünden).",
+    "Spiegelpalast: Halte mit Layla die Krone des Palasts (Angreifer abwehren)."
+   ]
+  },
+  {
+   "t": "Menschenreich, Chronik Akt 4: Ein Einbruch in sechs Schritten",
+   "p": [
+    "Das Hauptbuch verrät, wer Erinnerungen kauft. Es ist niemand aus der Stadt."
+   ],
+   "steps": [
+    "Lampengassen: Plane mit der Dachbande den Einbruch (an Wachen vorbeischleichen).",
+    "Lampengassen: Besorge die Ausrüstung für den Einbruch (8 Fundstücke suchen).",
+    "Lampengassen: Lösche den Wächter der Lampen ab (unbemerkt verfolgen).",
+    "Lampengassen: Spiel dem Lampenwächter sein eigenes Lied vor (Melodie nachlaufen).",
+    "Lampengassen: Hol das Hauptbuch aus dem Nebenlager (3 Lasten ans Ziel tragen).",
+    "Lampengassen: Entscheide, was mit dem Hauptbuch geschieht (Entscheidung, jede Antwort ist richtig).",
+    "Stadt ohne Namen: Kehr zum großen Platz zurück (7 Feuer zugleich entzünden)."
    ]
   },
   {
@@ -625,6 +895,69 @@
    ]
   },
   {
+   "t": "Tiefenblau, Chronik Akt 1: Botschafter wider Willen",
+   "p": [
+    "Zwei Völker, eine Perle, und jeder will, dass Aeru zuerst ihm zuhört."
+   ],
+   "steps": [
+    "Gezeitenstadt: Melde dich beim Strömungslotsen Finno (einer Spur über 4 Stationen folgen).",
+    "Gezeitenstadt: Höre die Seite des Riffs (6 Fundstücke suchen).",
+    "Gezeitenstadt: Höre die Seite der Tiefe (5 Feuer zugleich entzünden).",
+    "Gezeitenstadt: Halte mit Plitsch die Streithähne auseinander (Angreifer abwehren)."
+   ]
+  },
+  {
+   "t": "Tiefenblau, Chronik Akt 2: Das Lied in zwei Hälften",
+   "p": [
+    "Im Korallengarten singen alle dieselbe halbe Strophe. Die andere Hälfte weiß keiner mehr."
+   ],
+   "steps": [
+    "Korallengarten: Suche im Korallengarten die Chorleiterin (Tiere in den Kreis treiben).",
+    "Korallengarten: Lerne die Strophe des Riffs (Melodie nachlaufen).",
+    "Korallengarten: Zeichne die alten Wandbilder im Tempel (an Staffeleien zeichnen).",
+    "Korallengarten: Bring die Glutperlen zu den kranken Korallen (3 Lasten ans Ziel tragen).",
+    "Korallengarten: Folge dem Boten der Königin (unbemerkt verfolgen)."
+   ]
+  },
+  {
+   "t": "Tiefenblau, Chronik Akt 3: Die Kinder der Schwelle",
+   "p": [
+    "Zwei Kinder aus verfeindeten Völkern haben ein Geheimnis und ein sehr wackliges Floß."
+   ],
+   "steps": [
+    "Korallengarten: Finde heraus, was die Kinder in der Lagune verstecken (einer Spur über 4 Stationen folgen).",
+    "Korallengarten: Bau mit den Kindern ein Zuhause auf der Schwelle (3 Teile holen und bauen).",
+    "Korallengarten: Vermittle zwischen den besorgten Eltern (der Reihe nach ansprechen). Reihenfolge: Die Kindergärtnerin, Der Gemüsehändler, Mimis Vater."
+   ]
+  },
+  {
+   "t": "Tiefenblau, Chronik Akt 4: Was auf dem Grund liegt",
+   "p": [
+    "Im Wrackgraben liegt ein Schiff mit zwei Flaggen. Der Streit hat mehr gekostet als eine Perle."
+   ],
+   "steps": [
+    "Wrackgraben: Tauche mit Lumo in den Wrackgraben (begleiten und beschützen).",
+    "Wrackgraben: Sammle die Notenblätter der „Eintracht“ (8 Fundstücke suchen).",
+    "Wrackgraben: Ordne die Wahrheit im Archiv (Fragen beantworten). Antworten: „Ein Kind, das oben und unten war“; „Der Streit der beiden Chöre“; „Damit nie wieder ein Streit etwas zerreißt“.",
+    "Wrackgraben: Lerne die Strophe der Tiefe (Melodie nachlaufen).",
+    "Wrackgraben: Besiege den Alten vom Graben (Duell)."
+   ]
+  },
+  {
+   "t": "Tiefenblau, Chronik Akt 5: Ebbe und Flut",
+   "p": [
+    "Im Gezeitenwerk entscheidet sich, ob zwei Völker ein Lied singen können."
+   ],
+   "steps": [
+    "Gezeitenwerk: Bring das Gezeitenwerk wieder in Gang (4 Teile holen und bauen).",
+    "Gezeitenwerk: Lade beide Völker zum Konzert ein (der Reihe nach ansprechen). Reihenfolge: Die schweigsame Tante, Der Neffe, Die Algenbäckerin, Chorleiterin Perla.",
+    "Gezeitenwerk: Laufe die Schleusen ab, bevor die Flut kommt (Lauf auf Zeit).",
+    "Gezeitenwerk: Dirigiere das ganze Abendlied (Melodie nachlaufen).",
+    "Gezeitenwerk: Lies die Nachricht der Königin (Angreifer abwehren).",
+    "Gezeitenstadt: Kehr zur Gezeitenstadt zurück (Gespräch)."
+   ]
+  },
+  {
    "t": "Tiefenblau: Gezeitenstadt",
    "p": [
     "Vom Strand einfach ins Wasser laufen. Links liegen Markt und Korallengärten des Riffvolks, rechts Laternen und Tiefmarkt des Tiefenvolks, in der Mitte die Perle unter der großen Luftglocke. Die Portale: westlich zum Korallengarten, östlich zum Wrackgraben, im Norden zum Gezeitenwerk, auf der Rochenweide zum Rochenritt."
@@ -689,6 +1022,68 @@
    ]
   },
   {
+   "t": "Uhrwerkstadt, Chronik Akt 1: Abend 34.012",
+   "p": [
+    "Der Zug fährt ein, der Topf fällt, die Uhr schlägt fast zwölf. Jeden Abend."
+   ],
+   "steps": [
+    "Uhrwerkstadt: Zeig am Bahnhof deine Fahrkarte (7 Fundstücke suchen).",
+    "Uhrwerkstadt: Verhindere die vielen kleinen Unglücke des Abends (zur richtigen Sekunde am Ort sein). Zeiten: Der rollende Käse (Sekunde 12), Die Leiter (Sekunde 40), Der Dampfhahn (Sekunde 66), Der Streit am Zaun (Sekunde 24).",
+    "Uhrwerkstadt: Frag Meister Bolz nach der großen Uhr (einen Flüchtigen einholen).",
+    "Uhrwerkstadt: Folge den Zetteln vom Turm (einer Spur über 4 Stationen folgen)."
+   ]
+  },
+  {
+   "t": "Uhrwerkstadt, Chronik Akt 2: Abend 34.013",
+   "p": [
+    "Diesmal wissen sie, was passiert. Es hilft erstaunlich wenig."
+   ],
+   "steps": [
+    "Zahnradwerft: Triff Meister Bolz in der Zahnradwerft (8 Fundstücke suchen).",
+    "Zahnradwerft: Heize alle Öfen der Werft zugleich an (7 Feuer zugleich entzünden).",
+    "Zahnradwerft: Trag die drei Herzteile zum Turmkran (3 Lasten ans Ziel tragen).",
+    "Zahnradwerft: Verteidige das neue Uhrenherz (Angreifer abwehren)."
+   ]
+  },
+  {
+   "t": "Uhrwerkstadt, Chronik Akt 3: Gero und der Brunnen",
+   "p": [
+    "Was macht einer mit vierunddreißigtausend Abenden? Gero zeigt es."
+   ],
+   "steps": [
+    "Uhrwerkstadt: Verbring einen Abend mit Gero (begleiten und beschützen).",
+    "Uhrwerkstadt: Bereite Geros Überraschung vor (3 Lasten ans Ziel tragen).",
+    "Uhrwerkstadt: Lass alle Lichter der Stadt zugleich angehen (7 Feuer zugleich entzünden).",
+    "Zahnradwerft: Rette den Lehrling vom Kran (zur richtigen Sekunde am Ort sein). Zeiten: Bremshebel Nord (Sekunde 10), Bremshebel Ost (Sekunde 34), Bremshebel Mitte (Sekunde 52), Notbremse (Sekunde 22)."
+   ]
+  },
+  {
+   "t": "Uhrwerkstadt, Chronik Akt 4: Abend 34.014",
+   "p": [
+    "Im Stundenarchiv liegen alle verlorenen Abende. Auch die, die nie stattfinden durften."
+   ],
+   "steps": [
+    "Stundenarchiv: Besuche Archivar Quarz im Stundenarchiv (an Wachen vorbeischleichen).",
+    "Stundenarchiv: Zeichne nach, was an Abend null geschah (an Staffeleien zeichnen).",
+    "Stundenarchiv: Folge dem Glockenwart durch sein Archiv (unbemerkt verfolgen).",
+    "Stundenarchiv: Ordne mit Gero die Abende (Fragen beantworten). Antworten: „Eine Minute vor zwölf“; „Aus gekauften Erinnerungen“; „Jemanden, der aufwacht“."
+   ]
+  },
+  {
+   "t": "Uhrwerkstadt, Chronik Akt 5: Der längste Abend",
+   "p": [
+    "Auf den Mondscheindächern entscheidet die ganze Stadt, ob sie den Morgen will."
+   ],
+   "steps": [
+    "Mondscheindächer: Triff die Wachen auf den Mondscheindächern (der Reihe nach ansprechen). Reihenfolge: Die Köchin, Der Schornsteinfeger, Die Musikerin, Der Bürgermeister.",
+    "Mondscheindächer: Weck die Dächer, bevor der Abend neu beginnt (zur richtigen Sekunde am Ort sein). Zeiten: Glocke der Uhrmachergasse (Sekunde 15), Glocke am Westdach (Sekunde 42), Glocke am Ostdach (Sekunde 70), Glocke der Dachgärten (Sekunde 28), Glocke der Dampfgasse (Sekunde 86).",
+    "Mondscheindächer: Lauf über die Dächer zum Turm und zurück (Lauf auf Zeit).",
+    "Mondscheindächer: Entscheide, was Gero dem Glockenwart sagt (Entscheidung, jede Antwort ist richtig).",
+    "Mondscheindächer: Halte die Dächer, bis die Uhr bereit ist (Angreifer abwehren).",
+    "Uhrwerkstadt: Sammle die ganze Stadt auf dem großen Platz (3 Teile holen und bauen)."
+   ]
+  },
+  {
    "t": "Uhrwerkstadt: Uhrwerkstadt",
    "p": [
     "Vom Bahnhof zum großen Uhrturm. Links Gasse und Werkhalle, rechts Markt und Sanduhrgarten, geradeaus hinauf zum Pendelhof. Die Portale: westlich zur Zahnradwerft, östlich zu den Mondscheindächern, im Norden zum Stundenarchiv, hinter dem oberen Viertel zur Eilpost, ganz oben der Turm. Der Blumentopf am Uhrturm fällt alle 24 Sekunden."
@@ -750,6 +1145,69 @@
    ],
    "list": [
     "Nach dem Sieg: Glockenwart Pendulin."
+   ]
+  },
+  {
+   "t": "Leeres Blatt, Chronik Akt 1: Das erste Weiß",
+   "p": [
+    "Wo das Papier anfängt, hört alles andere auf. Morbel kennt den Weg, leider."
+   ],
+   "steps": [
+    "Weißland: Lass dir von Morbel das Ausmalen zeigen (3 Bilder ausmalen).",
+    "Weißland: Hilf den Halbfertigen im Papierdorf (7 Fundstücke suchen).",
+    "Weißland: Folge den Radierspuren (einer Spur über 4 Stationen folgen).",
+    "Weißland: Errichte mit Layla die Laterne für das Dorf (3 Teile holen und bauen)."
+   ]
+  },
+  {
+   "t": "Leeres Blatt, Chronik Akt 2: Tusche und Mut",
+   "p": [
+    "Im Tuschewald lernt Morbel, warum ein Fleck kein Fehler ist."
+   ],
+   "steps": [
+    "Tuschewald: Frag die Tuschemeisterin um Rat (Melodie nachlaufen).",
+    "Tuschewald: Mal mit Morbel die Lichtungen aus (4 Bilder ausmalen).",
+    "Tuschewald: Besiege die Radierlinge in der Klamm (Duell).",
+    "Tuschewald: Bring die Kleckse in Sicherheit (Tiere in den Kreis treiben).",
+    "Tuschewald: Sitz mit Morbel auf dem Gipfel (an Staffeleien zeichnen)."
+   ]
+  },
+  {
+   "t": "Leeres Blatt, Chronik Akt 3: Morbels erste Ausstellung",
+   "p": [
+    "Jemand, der angeblich keine Farben mag, hat heimlich gemalt."
+   ],
+   "steps": [
+    "Tuschewald: Verrate niemandem Morbels Geheimnis (unbemerkt verfolgen).",
+    "Tuschewald: Sammle Morbels versteckte Bilder ein (8 Fundstücke suchen).",
+    "Tuschewald: Eröffne Morbels Ausstellung (3 Bilder ausmalen)."
+   ]
+  },
+  {
+   "t": "Leeres Blatt, Chronik Akt 4: Kinderkram",
+   "p": [
+    "In der Kritzelstadt regieren Kinder. Sie haben die stärkste Waffe gegen das Weiß: Blödsinn."
+   ],
+   "steps": [
+    "Kritzelstadt: Melde dich bei Kreida in der Kritzelstadt (einen Flüchtigen einholen).",
+    "Kritzelstadt: Besteh die Prüfung in der Kritzelschule (Fragen beantworten). Antworten: „So viele, wie aufs Blatt passen“; „Die, die der Stift noch hergibt“; „Wenn es einer angeschaut hat“.",
+    "Kritzelstadt: Bau mit Papp das Denkmal für Aeru (3 Teile holen und bauen).",
+    "Kritzelstadt: Mal mit den Kindern die Straßen zurück (5 Bilder ausmalen).",
+    "Kritzelstadt: Verteidige das Rathaus der Kinder (Angreifer abwehren)."
+   ]
+  },
+  {
+   "t": "Leeres Blatt, Chronik Akt 5: Die letzte Falte",
+   "p": [
+    "Alle, denen Aeru je geholfen hat, kommen zusammen. Und eine Zeichnung wartet seit siebenundzwanzig Jahren."
+   ],
+   "steps": [
+    "Faltgebirge: Triff Bergführer Faltin im Faltgebirge (Lauf auf Zeit).",
+    "Faltgebirge: Begrüße die Freunde aus allen Reichen (der Reihe nach ansprechen). Reihenfolge: Müllerin Hedda, Richterin Moos, Wärterin Firn, Lampenmacher Hakim, Chorleiterin Perla, Gero.",
+    "Faltgebirge: Falte mit allen die Wunschkraniche (8 Fundstücke suchen).",
+    "Faltgebirge: Mal die Brücke der Erinnerungen aus (6 Bilder ausmalen).",
+    "Faltgebirge: Halte die Brücke, bis alle hinüber sind (Angreifer abwehren).",
+    "Weißland: Sprich mit Nadim vor dem letzten Tor (Gespräch)."
    ]
   },
   {
@@ -830,6 +1288,10 @@
   }
  ],
  "faq": [
+  {
+   "q": "Wie lang ist die Hauptgeschichte?",
+   "a": "Gerechnet etwa 12 bis 13 Stunden für Chronik, Bosse und Gespräche. Gerechnet heißt: Ein Testspieler ist alle Wege abgelaufen, echte Spielzeiten schwanken."
+  },
   {
    "q": "Wie lange geht die Geschichte der Gefährten?",
    "a": "Mira, Borka und Sirrah haben je acht Kapitel, Nadim sieben. In jedem der ersten drei Reiche beginnt eine Geschichte, und in den Reichen 4 bis 7 wartet in jedem großen Gebiet ein weiteres Kapitel."

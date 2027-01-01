@@ -104,3 +104,11 @@
 - Ulara (eulenwald), Plitsch (glitzerbach), Gero (buddelgrube), Wimbel (wolkenwerft): je drei Aufträge, Stand wie bei den Minispielen in `S.spiele`. Grundlage `class Tier` (Laufen, Gegner, Herzen, Auftragsmenü).
 - `G.tasten(o)` beschriftet die Touch-Knöpfe nach Figur (Aeru, Nadim) und Arena (`TASTEN` in spiele.js).
 - Test: `play.cjs eulenwald|glitzerbach|buddelgrube|wolkenwerft tiere`, ein Testspieler löst alle Aufträge.
+
+## Januar 2027: Chronik, die lange Hauptgeschichte (`js/chronik.js`, Texte `chronik1.js` bis `chronik4.js`)
+- 34 Akte, 161 Schritte, je Reich eine eigene Geschichte. Schritt = Ruf (Figur oder Lichtpunkt, nur per Knopf), Gespräch, Aufgabe (`t_…`, 21 Arten), Abschluss. Stand in `S.chr = { i: { reich: schritt }, w: { entscheidungen } }`.
+- `G.chronik.fehlt(reich)` hält das Bossportal zu, solange die Chronik offen ist (nicht bei schon besiegtem Boss, nicht bei `G.selbst`).
+- Neue Schritte nur hinten an ein Reich anhängen, sonst verrutschen Spielstände. `ZWISCHEN` (chronik4.js) fügt Kapitel beim Laden ein.
+- Nach drei Fehlschlägen ist ein Schritt überspringbar; Nachlesen im Konsolenmenü.
+- Lösungsbuch entsteht aus den Daten: `tools/aeru/chronik.mjs` → `tools/aeru/anleitung.py`.
+- Test: `play.cjs sonnhof chronik <reich> [von] [bis]` (Testspieler `tests/chronikbot.js`), in Stücken zu etwa sechs Schritten.
