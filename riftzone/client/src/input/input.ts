@@ -1,7 +1,7 @@
 // Eingaben aus Tastatur/Maus, Touch und Gamepad werden hier zusammengeführt.
 import { settings, type KeyAction } from '../core/settings';
 
-export type UiAction = 'map' | 'inventory' | 'pause' | 'emote' | 'marker' | 'scoreboard' | 'hero';
+export type UiAction = 'map' | 'inventory' | 'pause' | 'emote' | 'chat' | 'marker' | 'scoreboard' | 'hero';
 
 export interface InputState {
   mx: number;
@@ -139,6 +139,7 @@ export class Input {
       [K.map, { k: 'ui', a: 'map' }],
       [K.inventory, { k: 'ui', a: 'inventory' }],
       [K.emote, { k: 'ui', a: 'emote' }],
+      [K.chat, { k: 'ui', a: 'chat' }],
       [K.marker, { k: 'ui', a: 'marker' }],
       [K.ability, { k: 'ability' }],
       [K.hero, { k: 'ui', a: 'hero' }],

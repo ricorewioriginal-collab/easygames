@@ -1457,7 +1457,7 @@ export class App {
       body.append(h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn small', onclick: () => (settings.resetKeys(), this.showSettings(onClose, tab)) }, 'Standardbelegung')));
       body.append(
         h('h3', { style: 'margin-top:12px' }, 'Gamepad'),
-        h('p', { class: 'muted', style: 'font-size:.85rem' }, 'Linker Stick bewegen · rechter Stick zielen · RT feuern · LT zielen · A springen · B ducken · X interagieren · Y nachladen · LB/RB Waffe wechseln (im Baumodus: Wand/Rampe) · Steuerkreuz hoch: Boden/Emote · rechter Stick drücken: Baumodus · Start: Pause · Select: Karte'),
+        h('p', { class: 'muted', style: 'font-size:.85rem' }, 'Linker Stick bewegen · rechter Stick zielen · RT feuern · LT zielen · A springen · B ducken · X interagieren · Y nachladen · LB/RB Waffe wechseln (im Baumodus: Wand/Rampe) · Steuerkreuz hoch: Boden/Emotes und Schnellchat · im Buggy: linker Stick oder RT Gas, LT Bremse, A Handbremse · rechter Stick drücken: Baumodus · Start: Pause · Select: Karte'),
       );
     } else if (tab === 'access') {
       body.append(

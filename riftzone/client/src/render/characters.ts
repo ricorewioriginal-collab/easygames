@@ -515,6 +515,7 @@ export class CharacterRig {
         R.joint.rotation.x = 0.5;
         break;
       }
+      case Mode.Zip:
       case Mode.Glide: {
         AL.pivot.rotation.z = 2.7;
         AR.pivot.rotation.z = -2.7;
@@ -693,7 +694,7 @@ export class CharacterRig {
     const hasWeapon = s.weapon >= 0 && s.weapon !== 100 && s.weapon < 20;
     const pickaxe = s.weapon === 100;
     const cons = s.weapon >= 20 && s.weapon < 30;
-    const showHeld = s.mode !== Mode.Freefall && s.mode !== Mode.Glide && s.mode !== Mode.Swim && s.mode !== Mode.Downed && s.mode !== Mode.Dead && s.mode !== Mode.Bus && s.mode !== Mode.Climb && !s.building && s.emote < 0;
+    const showHeld = s.mode !== Mode.Freefall && s.mode !== Mode.Glide && s.mode !== Mode.Swim && s.mode !== Mode.Downed && s.mode !== Mode.Dead && s.mode !== Mode.Bus && s.mode !== Mode.Climb && s.mode !== Mode.Zip && !s.building && s.emote < 0;
     this.setHeld(s.weapon, s.rarity, showHeld && s.weapon >= 0);
     this.fireKick = Math.max(0, this.fireKick - dt * 9);
     this.swing = Math.max(0, this.swing - dt * 2.4);
@@ -708,6 +709,7 @@ export class CharacterRig {
         ts = 0.6;
         tilt = -1.05;
         break;
+      case Mode.Zip:
       case Mode.Glide:
         clip = 'jump';
         ts = 0.25;

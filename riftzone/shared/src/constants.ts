@@ -1,6 +1,6 @@
 // Zentrale Spielkonstanten. Änderungen hier wirken auf Client-Vorhersage UND Server gleichermaßen.
 
-export const PROTOCOL_VERSION = 4;
+export const PROTOCOL_VERSION = 5;
 
 export const TICK_RATE = 30;
 export const DT = 1 / TICK_RATE;

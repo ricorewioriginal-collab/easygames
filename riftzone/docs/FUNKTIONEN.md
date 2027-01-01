@@ -53,6 +53,9 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Modus ohne Bauen | ✅ |
 | Zerstörbare Objekte (Wände, Häuser, Bäume, Felsen, Autos, Zäune, Kisten …) | ✅ Fundamente und Brücken sind absichtlich unzerstörbar |
 | Fahrzeug „Rift-Buggy“ (4 Sitze, Boost, Handbremse, Rammen, Schaden, Explosion) | ✅ Beifahrer können schießen |
+| Seilrutschen | ✅ sieben je Insel, in beide Richtungen, auf der Karte eingezeichnet (`ziplines` in `worldgen.ts`) |
+| Verstecke | ✅ Heuballen und Müllcontainer (`isHideout`) |
+| Schnellchat | ✅ acht Sprüche fürs Team, am Live-Treffpunkt für alle in der Nähe (`chat.ts`) |
 | Interaktive Objekte: Türen, Riftkisten, Munitionskisten, Sprungpads | ✅ |
 | Bearbeiten gebauter Teile (Baumodus + Nachladen-Taste bzw. „✎ Bearbeiten“): Wand → Tür → Fenster → ganz, Boden → Loch → ganz, Rampe umdrehen; Ziel auch durch die Öffnung | ✅ |
 | Dachstücke | ✅ Dach als viertes Bauteil (Taste H, Touch „Dach“, Controller Steuerkreuz rechts), flache Schräge auf Wandhöhe, Bearbeiten dreht es |
@@ -62,11 +65,11 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Funktion | Stand |
 | --- | --- |
 | Absprungziel (Team gemeinsam), Gleiten zum Ziel | ✅ |
-| Navigation | ✅ Steuerung mit Hindernis-Tastern, Ausweichen, Springen/Klettern, Türen öffnen, Umwege bei Feststecken. **Kein Navigationsnetz** – in verwinkelten Gebäuden bleiben Bots gelegentlich hängen |
+| Navigation | ✅ Wegsuche (A*, `botpath.ts`) durch Türen, über Treppen, Leitern und Kanten; im Freien Hindernis-Taster, Ausweichen, Springen/Klettern. Unerreichbare Beute wird nach kurzer Zeit aufgegeben |
 | Beute, Kisten, Waffenauswahl nach Entfernung | ✅ |
 | Kampf mit Reaktionszeit, Zielfehler je Stufe, Seitwärtsbewegung, Abstand halten | ✅ |
 | Rückzug/Deckung, Heilen, Wände/Rampen bauen unter Beschuss, Wiederbeleben, Zone verlassen | ✅ |
-| Fahrzeuge fahren | ❌ Bots steigen nicht in Fahrzeuge |
+| Fahrzeuge fahren, Seilrutschen, Rufe im Schnellchat befolgen | ✅ |
 
 ## Welt & Grafik
 

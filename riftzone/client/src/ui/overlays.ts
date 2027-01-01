@@ -1,4 +1,5 @@
 // Spiel-Overlays: große Karte (mit Markierung), Inventar (Tauschen/Fallenlassen), Emote-Rad, Pausemenü, Dialoge.
+import { CHAT } from '../../../shared/src/chat';
 import { MAP_SIZE } from '../../../shared/src/constants';
 import { EMOTES } from '../../../shared/src/cosmetics';
 import { HEROES, SWAP_CALM, SWAP_TIME } from '../../../shared/src/heroes';
@@ -283,28 +284,35 @@ export class EmoteWheel {
   readonly root: HTMLElement;
   open = false;
   onPick: ((id: number) => void) | null = null;
+  /** Schnellchat-Spruch gewählt */
+  onChat: ((k: number) => void) | null = null;
   constructor() {
     this.root = h('div', { class: 'wheel', style: 'display:none' });
     this.root.addEventListener('pointerdown', (e) => {
       if (e.target === this.root) this.show(false, []);
     });
   }
-  show(v: boolean, emotes: number[]): void {
+  /** Ein Rad für alle Geräte: Emotes und Schnellchat, die Mitte wechselt. */
+  show(v: boolean, emotes: number[], chat = false): void {
     this.open = v;
     this.root.style.display = v ? '' : 'none';
     if (!v) return;
     const items = h('div', { class: 'items' });
-    const n = Math.max(1, emotes.length);
-    emotes.forEach((id, i) => {
+    const list = chat
+      ? CHAT.map((c, i) => ({ text: `${c.icon} ${c.text}`, pick: () => this.onChat?.(i) }))
+      : emotes.map((id) => ({ text: EMOTES[id]?.name ?? '?', pick: () => this.onPick?.(id) }));
+    const n = Math.max(1, list.length);
+    const R = chat ? 136 : 110;
+    list.forEach((o, i) => {
       const a = (i / n) * Math.PI * 2 - Math.PI / 2;
       const el = h(
         'div',
-        { class: 'w panel', style: `left:${150 + Math.cos(a) * 110}px;top:${150 + Math.sin(a) * 110}px`, onclick: () => (this.onPick?.(id), this.show(false, [])) },
-        EMOTES[id]?.name ?? '?',
+        { class: 'w panel', style: `left:${150 + Math.cos(a) * R}px;top:${150 + Math.sin(a) * R}px`, onclick: () => (o.pick(), this.show(false, [])) },
+        o.text,
       );
       items.appendChild(el);
     });
-    items.appendChild(h('div', { class: 'w', style: 'left:150px;top:150px;color:var(--dim)' }, 'Emote'));
+    items.appendChild(h('div', { class: 'w panel mid', style: 'left:150px;top:150px', onclick: () => this.show(true, emotes, !chat) }, chat ? '☺ Emotes' : '💬 Schnellchat'));
     this.root.replaceChildren(items);
   }
 }

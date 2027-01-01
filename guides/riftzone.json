@@ -164,18 +164,26 @@
   {
    "t": "Der Rift-Buggy",
    "p": [
-    "Rift-Buggys haben 4 Sitze und 650 Lebenspunkte. Ein- und Aussteigen mit Interagieren (Beifahrer steigen auch mit Springen aus), Gas mit Vorwärts/Rückwärts, Sprint ist der Boost (bis 31 statt 25 m/s, die Boost-Anzeige lädt sich wieder auf), Springen ist für den Fahrer die Handbremse. Mit dem Buggy kannst du rammen; Beifahrer können schießen. Zu viel Schaden lässt ihn explodieren."
+    "Rift-Buggys haben 4 Sitze und 650 Lebenspunkte. Ein- und Aussteigen mit Interagieren (Beifahrer steigen auch mit Springen aus). PC: W Gas, S Bremse und Rückwärtsgang, A/D lenken. Touch und Controller: Der linke Stick gibt in jede Richtung Gas und lenkt dabei, zurückziehen bremst und fährt rückwärts; am Controller gehen auch RT (Gas) und LT (Bremse). Die Kamera schwenkt von selbst hinter den Wagen. Sprint ist der Boost (bis 31 statt 25 m/s, die Boost-Anzeige lädt sich wieder auf), Springen ist für den Fahrer die Handbremse. Mit dem Buggy kannst du rammen; Beifahrer können schießen. Zu viel Schaden lässt ihn explodieren."
+   ]
+  },
+  {
+   "t": "Seilrutschen und Verstecke",
+   "list": [
+    "Seilrutschen: Auf jeder Insel verbinden sieben Seile erhöhte Punkte mit tiefer gelegenen Stellen, auf der Karte als Linie zu sehen. Am Mast Interagieren, dann geht es mit etwa 60 km/h zum anderen Ende, auch bergauf. Springen lässt dich vorher abspringen. Unterwegs kannst du nicht schießen.",
+    "Verstecke: In große Heuballen und Müllcontainer kannst du mit Interagieren hineinschlüpfen. Darin bist du unsichtbar, kannst dich umsehen, aber nicht kämpfen. Wird das Versteck zerstört, stehst du im Freien. Der Sturm schadet dir auch dort."
    ]
   },
   {
    "t": "Bedienung",
    "list": [
-    "PC: WASD laufen, Maus zielen, Linksklick feuern, Rechtsklick zielen, Leertaste springen/Gleiter/Abspringen, Strg ducken/rutschen/Sturzflug, Umschalt sprinten, E interagieren (halten = wiederbeleben), R nachladen, 1–5 Waffen, F Spitzhacke, Mausrad wechseln, Q Baumodus, Z/X/C Wand/Boden/Rampe, V Material, G Gegenstand fallen lassen, T Markierung, M Karte, Tab Inventar, B Emotes, Esc Pause. Alle Tasten sind unter Optionen → Steuerung belegbar.",
+    "PC: WASD laufen, Maus zielen, Linksklick feuern, Rechtsklick zielen, Leertaste springen/Gleiter/Abspringen, Strg ducken/rutschen/Sturzflug, Umschalt sprinten, E interagieren (halten = wiederbeleben), R nachladen, 1–5 Waffen, F Spitzhacke, Mausrad wechseln, Q Baumodus, Z/X/C Wand/Boden/Rampe, V Material, G Gegenstand fallen lassen, T Markierung, M Karte, Tab Inventar, B Emotes, N Schnellchat, Esc Pause. Alle Tasten sind unter Optionen → Steuerung belegbar.",
     "Touch: linker Daumen = schwebender Bewegungs-Stick (an den Rand ziehen oder » = sprinten), rechte Seite wischen = umsehen, große Feuertaste halten und gleichzeitig wischen = zielen und schießen. Rechts liegen außerdem Zielen, Springen, Ducken, Nachladen und Bauen, oben Markieren (Pin), Held wechseln, Emotes, Inventar, Karte und Pause. „Aufheben/Öffnen“ erscheint bei Bedarf; Schnellzugriff unten antippen.",
     "Gamepad: linker Stick laufen (drücken = sprinten), rechter Stick zielen (drücken = Baumodus), RT feuern, LT zielen, A springen, B ducken, X interagieren, Y nachladen, LB/RB Waffe wechseln, Steuerkreuz ← Spitzhacke, ↑ Emotes, ↓ Inventar, → Markierung, Select Karte, Start Pause. Im Baumodus: LB Wand, ↑ Boden, RB Rampe, ↓ Material.",
     "Menüs mit dem Controller: Steuerkreuz oder linker Stick wählt (gelber Rahmen), A bestätigt, B geht zurück, ←/→ verstellt Schieberegler – wie an der Konsole.",
     "Touch-Optionen: Tastengröße, Deckkraft, Empfindlichkeit, Sprint am Stick-Rand und automatisch feuern (feuert, wenn das Fadenkreuz auf einem Gegner liegt).",
-    "Markieren: Taste T, Steuerkreuz rechts oder das Pin-Symbol setzt eine Marke für dein ganzes Team. Zielst du dabei auf einen Gegner, wird sie rot."
+    "Markieren: Taste T, Steuerkreuz rechts oder das Pin-Symbol setzt eine Marke für dein ganzes Team. Zielst du dabei auf einen Gegner, wird sie rot.",
+    "Schnellchat: Taste N, oder das Emote-Rad öffnen (B, Smiley, Steuerkreuz ↑) und in der Mitte auf Schnellchat wechseln. Acht fertige Sprüche für dein Team, am Live-Treffpunkt für alle in der Nähe. Auf einen Ruf wie „Folgt mir!“ oder „Ich brauche Hilfe!“ kommen deine Bot-Mitspieler zu dir."
    ]
   },
   {
@@ -246,7 +254,7 @@
     "Rutschen aus dem Sprint macht dich kurz schneller und schwerer zu treffen.",
     "Der Raketenwerfer macht fünffachen Schaden an Bauteilen, die Granate vierfachen – ideal gegen eingebaute Gegner.",
     "Metall hält mit 420 fast dreimal so viel aus wie Holz (150). Für das Endspiel Metall aufheben.",
-    "Rift-Buggys sind ideal, um spät aus dem Sturm zu fliehen; Bots fahren nie selbst.",
+    "Rift-Buggys sind ideal, um spät aus dem Sturm zu fliehen; auch Bots nutzen sie für lange Wege.",
     "Mit „Geräusche anzeigen“ (Barrierefreiheit) erscheinen Schüsse, Schritte und Kisten als Richtungsmarken.",
     "Rauch und Wiederbeleben gehören zusammen: erst die Kapsel, dann aufhelfen.",
     "Kantensprung als Flucht: Im Sprint vom Dach oder von der Klippe springen trägt dich weit weg – ideal, um einem Kampf auszuweichen oder eine Lücke zu überqueren.",
@@ -408,7 +416,7 @@
     "Leicht: Reaktionszeit etwa 0,7 Sekunden, große Zielfehler.",
     "Normal: etwa 0,42 Sekunden.",
     "Schwer: etwa 0,24 Sekunden, dazu Seitwärtsbewegung, Rückzug, Heilen und Bauen unter Beschuss.",
-    "Bots steigen nie in Fahrzeuge und bleiben in verwinkelten Gebäuden manchmal hängen."
+    "Alle Stufen suchen sich Wege durch Türen, über Treppen und Leitern, fahren Buggy und nehmen Seilrutschen. In einem Versteck finden sie dich nicht."
    ]
   }
  ],

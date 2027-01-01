@@ -29,6 +29,8 @@ Fototexturen für Gelände und Gebäude, PBR-Licht mit Umgebungsreflexen und Wol
 | Waffen 1–5 / Spitzhacke       | 1–5 / F, Mausrad                   | Schnellzugriff antippen                    | LB / RB, Steuerkreuz ←  |
 | Baumodus / Wand Boden Rampe   | Q / Z X C, Material V              | ▦ / Wand Boden Rampe Mat                   | rechten Stick drücken   |
 | Karte / Inventar / Emotes     | M / Tab / B                        | ◫ / ☰ / ☺                                  | Select / ↓ / ↑          |
+| Schnellchat                   | N                                  | ☺, dann Mitte antippen                     | ↑, dann Mitte           |
+| Buggy fahren                  | WASD, Umschalt Turbo, Leertaste Handbremse | Stick in Fahrtrichtung, zurück = Bremse, » Turbo | linker Stick oder RT / LT |
 | Markierung                    | T                                  | auf der Karte tippen                       | Steuerkreuz →           |
 | Heldenfähigkeit               | Z (englische Tastatur: Y)          | runder Heldenknopf                         | LB + RB                 |
 | Held wechseln (Riftecho)      | U                                  | 🌀 oder Inventar                           | ↓ (Inventar) → Held wechseln |

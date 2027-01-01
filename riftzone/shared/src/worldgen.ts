@@ -1,7 +1,7 @@
 // Baut die feste Inselwelt: Gebäude der Orte, Brücken, Natur, Requisiten, Beute- und Fahrzeugpunkte.
 // Vollständig deterministisch – Server und alle Clients erzeugen identische Bauteil-IDs.
 import { MAP_SIZE, WATER_LEVEL } from './constants';
-import { LAKES, MAP, POIS, RIVER, ROADS, TOWN, type Line, type Poi } from './mapdef';
+import { LAKES, MAP, MOUNTAINS, POIS, RIVER, ROADS, TOWN, type Line, type Poi } from './mapdef';
 import { PROP_DEFS, Prop } from './props';
 import { Rng, distToPolyline } from './math';
 import { Kind, Mat, makePiece, type Piece } from './pieces';
@@ -1382,6 +1382,60 @@ function groundLoot(ctx: GenCtx): void {
   }
 }
 
+const ZIP_COUNT = 7;
+/** Höhe des Seils über dem Boden an den Masten */
+const ZIP_POST = 5.2;
+
+/** Seilrutschen suchen: freie Strecken von Anhöhen und Orten hinab oder über Wasser. Läuft zuletzt, damit Häuser
+ *  und Bäume als Hindernisse schon stehen und alle älteren Bauteil-IDs gleich bleiben. */
+function ziplines(world: World): void {
+  const t = world.terrain;
+  const rng = new Rng(MAP.seed + 97);
+  const spots = [...POIS.map((p) => ({ x: p.x, z: p.z, r: p.r })), ...MOUNTAINS.map((m) => ({ x: m.x, z: m.z, r: m.r * 0.5 }))];
+  const n = { x: 0, y: 1, z: 0 };
+  const site = (x: number, z: number): number => {
+    if (islandDist(x, z) > 0.84) return -1;
+    const h = t.height(x, z);
+    if (h < WATER_LEVEL + 1 || t.normal(x, z, n).y < 0.9) return -1;
+    for (const r of ROADS) if (distToPolyline(x, z, r) < 6) return -1;
+    let free = true;
+    world.query(x - 3.5, z - 3.5, x + 3.5, z + 3.5, (p) => {
+      if (p.kind !== Kind.Bush) free = false;
+    });
+    return free ? h : -1;
+  };
+  for (let i = 0; i < 6000 && world.zips.length < ZIP_COUNT; i++) {
+    const s = spots[i % spots.length]!;
+    const a = rng.range(0, Math.PI * 2),
+      r = s.r * rng.range(0.3, 1.2),
+      d = rng.range(0, Math.PI * 2),
+      L = rng.range(90, 200);
+    const x0 = s.x + Math.cos(a) * r,
+      z0 = s.z + Math.sin(a) * r;
+    const ux = Math.cos(d),
+      uz = Math.sin(d);
+    const x1 = x0 + ux * L,
+      z1 = z0 + uz * L;
+    if (world.zips.some((q) => Math.min(Math.hypot(q.x0 - x0, q.z0 - z0), Math.hypot(q.x1 - x1, q.z1 - z1), Math.hypot(q.x0 - x1, q.z0 - z1), Math.hypot(q.x1 - x0, q.z1 - z0)) < 170)) continue;
+    const h0 = site(x0, z0);
+    if (h0 < 0) continue;
+    const h1 = site(x1, z1);
+    if (h1 < 0) continue;
+    const drop = h0 - h1;
+    if (drop < 9 && !(drop > -3 && t.height((x0 + x1) / 2, (z0 + z1) / 2) < WATER_LEVEL)) continue;
+    const y0 = h0 + ZIP_POST,
+      y1 = h1 + ZIP_POST;
+    const D = Math.hypot(L, y1 - y0);
+    // Platz für Seil und hängende Figur (oben, Mitte mit Schultern, Füße)
+    const clear = ([[0.1, 0], [-1.3, 0.8], [-1.3, -0.8], [-2.9, 0]] as const).every(([dy, side]) => world.raycast(x0 - uz * side, y0 + dy, z0 + ux * side, (x1 - x0) / D, (y1 - y0) / D, (z1 - z0) / D, D).piece === -2);
+    if (!clear) continue;
+    world.zips.push({ x0, y0, z0, x1, y1, z1 });
+  }
+  const def = PROP_DEFS[Prop.ZipPost]!;
+  for (const q of world.zips)
+    for (const [x, y, z] of [[q.x0, q.y0, q.z0], [q.x1, q.y1, q.z1]] as const) world.add(makePiece(Kind.Prop, x, y + 0.2 - def.hy, z, def.hx, def.hy, def.hz, { mat: def.mat, style: Prop.ZipPost, destructible: false }));
+}
+
 /** Erzeugt alle Bauteile in die Welt und liefert Zusatzdaten. */
 export function generateWorld(world: World): WorldContent {
   const content: WorldContent = { loot: [], vehicles: [], decor: [], buildings: [], trims: [] };
@@ -1416,6 +1470,7 @@ export function generateWorld(world: World): WorldContent {
   // Sprungpads an markanten Stellen außerhalb des Kraters
   for (const [x, z] of MAP.pads) pad(ctx, x, z);
   for (const p of ctx.out) world.add(p);
+  ziplines(world);
   world.staticCount = world.pieces.length;
   world.dirty.clear();
   // Beutepunkte ohne Wasser

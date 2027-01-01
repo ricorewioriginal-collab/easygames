@@ -13,6 +13,10 @@ export const enum Mode {
   Downed = 8,
   Vehicle = 9,
   Dead = 10,
+  /** an der Seilrutsche */
+  Zip = 11,
+  /** im Versteck (Heuballen, Container) */
+  Hide = 12,
 }
 
 /** Gedrückt gehaltene Tasten. */
@@ -44,6 +48,7 @@ export const enum Act {
   Edit = 13, // gebautes Teil im Fadenkreuz bearbeiten (Wand: Tür → Fenster → ganz, Boden: Loch ↔ ganz, Rampe: umdrehen)
   Ability = 14, // Spezialfähigkeit des Helden
   HeroSwap = 15, // Riftecho: a = Held (255 = abbrechen)
+  Chat = 17, // Schnellchat: a = Spruch (chat.ts)
   Ping = 16, // Markierung im Fadenkreuz fürs Team (Ort, Gegner, Beute)
 }
 

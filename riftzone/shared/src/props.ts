@@ -34,6 +34,7 @@ export const enum Prop {
   Logs = 69,
   Boat = 70,
   Bench2 = 71,
+  ZipPost = 72,
 }
 
 export interface PropDef {
@@ -78,5 +79,8 @@ export const PROP_DEFS: Record<number, PropDef> = {
   [Prop.Logs]: P(1.2, 0.5, 0.55, Mat.Wood),
   [Prop.Boat]: P(0.8, 0.45, 2, Mat.Wood),
   [Prop.Bench2]: P(1, 0.62, 0.5, Mat.Metal),
+  [Prop.ZipPost]: P(0.2, 2.7, 0.2, Mat.Metal),
 };
+/** Hier kann man sich verstecken */
+export const isHideout = (style: number): boolean => style === Prop.HayRound || style === Prop.Dumpster;
 export const isPropModel = (style: number): boolean => style in PROP_DEFS;

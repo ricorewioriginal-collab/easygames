@@ -1,10 +1,11 @@
 // Ein laufendes Match auf dem Client: Darstellung, Eingabe (fester 30-Hz-Takt), Effekte, Klang, HUD, Overlays.
+import { CHAT } from '../../../shared/src/chat';
 import * as THREE from 'three';
 import { BUILD_COST, BUS_HEIGHT, DT, MAP_SIZE, PLAYER_HEIGHT, TICK_RATE, WATER_LEVEL } from '../../../shared/src/constants';
 import { computePlacement } from '../../../shared/src/building';
 import { DropKind, GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
 import { ANOMALIES, NO_SHOOTER, SUPPLY_DROP, SUPPLY_STYLE, Sfx, type MatchEvent } from '../../../shared/src/match';
-import { clamp, lerp } from '../../../shared/src/math';
+import { angleDiff, clamp, lerp } from '../../../shared/src/math';
 import { bodyHeight } from '../../../shared/src/movement';
 import { Kind } from '../../../shared/src/pieces';
 import { PF, type Frame, type NetPlayer } from '../../../shared/src/protocol';
@@ -120,6 +121,8 @@ export class Game {
   private readonly blobs = new BlobShadows();
   private readonly smoke = new SmokeFx();
   private readonly rings = new RiftRings();
+  /** Schnellchat: letzter Spruch je Spieler, steht kurz über dem Kopf */
+  private readonly says = new Map<number, { text: string; t: number }>();
   /** Markierungen des Teams: läuft nach einigen Sekunden ab */
   private pings: { x: number; y: number; z: number; k: number; text: string; t: number }[] = [];
   private readonly seen = new Map<number, boolean>();
@@ -150,6 +153,9 @@ export class Game {
   private readonly opts: GameOptions;
   private pendingActs: number[] = [];
   private localFireCd = 0;
+  /** Sekunden ohne Umsehen: beim Fahren schwenkt die Kamera dann hinter den Wagen */
+  private lookIdle = 0;
+  private driveHint = false;
   /** Anlauf der Rotationswaffe (lokale Vorhersage) */
   private localSpin = 0;
   private recoil = 0;
@@ -239,6 +245,10 @@ export class Game {
       this.pendingActs.push(packAct(Act.HeroSwap, id));
       this.closeOverlays();
     };
+    this.wheel.onChat = (k) => {
+      this.pendingActs.push(packAct(Act.Chat, k));
+      this.closeOverlays();
+    };
     this.wheel.onPick = (id) => {
       this.pendingActs.push(packAct(Act.Emote, id));
       this.closeOverlays();
@@ -259,7 +269,7 @@ export class Game {
     this.scene.add(this.structures.group);
     this.vegetation = new Vegetation(getTerrain(), this.shade);
     this.scene.add(this.vegetation.group);
-    this.decor = new DecorView(s.content!.decor);
+    this.decor = new DecorView(s.content!.decor, w.zips);
     this.scene.add(this.decor.group);
     const mapImg = renderMapImage(currentMap().colors, getTerrain(), w, 1024, this.session.content?.buildings ?? []);
     this.hud = new Hud(mapImg);
@@ -436,6 +446,7 @@ export class Game {
     // Blick
     const [lx, ly] = this.input.takeLook();
     if (!this.anyOverlay()) this.camera.addLook(lx, ly);
+    this.lookIdle = Math.abs(lx) + Math.abs(ly) > 0.0005 ? 0 : this.lookIdle + dt;
     // Fester Takt für Eingaben/Vorhersage
     if (this.worldReady && !this.paused) {
       this.acc += dt;
@@ -462,6 +473,7 @@ export class Game {
         } else if (sh.a === 'map') this.toggleOverlay('map');
         else if (sh.a === 'inventory') this.toggleOverlay('inv');
         else if (sh.a === 'emote') this.toggleOverlay('emote');
+        else if (sh.a === 'chat') this.toggleOverlay('chat');
         else if (sh.a === 'marker') {
           this.placeMarker();
           this.pendingActs.push(packAct(Act.Ping));
@@ -553,6 +565,14 @@ export class Game {
       // Fahrzeug: Lenkung relativ zum Fahrzeug, nicht zur Kamera
       input.mx = block ? 0 : st.mx;
       input.mz = block ? 0 : st.mz;
+      if (!block && this.input.lastDevice !== 'kb') {
+        // Stick: jede Auslenkung gibt Gas, auch rein seitlich; nur nach hinten gezogen wird gebremst bzw. rückwärts gefahren
+        const k = Math.hypot(st.mx, st.mz);
+        if (k > 0.2) input.mz = st.mz < -0.5 * k ? -k : k;
+        // Controller zusätzlich: RT Gas, LT Bremse
+        if (this.input.pad.fire) input.mz = 1;
+        else if (this.input.pad.aim) input.mz = -1;
+      }
     }
     s.tickInput(input);
     this.predictFire(buttons);
@@ -568,7 +588,7 @@ export class Game {
     this.localSpin = sw?.spinup ? (buttons & Btn.Fire && s!.reloadT <= 0 ? Math.min(1, this.localSpin + DT / sw.spinup) : Math.max(0, this.localSpin - DT * 1.5)) : 0;
     if (!s || !(buttons & Btn.Fire) || s.build || s.reloadT > 0 || this.localFireCd > 0) return;
     const m = this.session.pred.mode;
-    if (m === Mode.Freefall || m === Mode.Glide || m === Mode.Swim || m === Mode.Downed || m === Mode.Bus || m === Mode.Dead || m === Mode.Climb) return;
+    if (m === Mode.Freefall || m === Mode.Glide || m === Mode.Swim || m === Mode.Downed || m === Mode.Bus || m === Mode.Dead || m === Mode.Climb || m === Mode.Zip || m === Mode.Hide) return;
     if (m === Mode.Vehicle && s.seat === 0) return;
     const sl = s.slots[s.sel]!;
     if (s.sel === 0) {
@@ -608,7 +628,7 @@ export class Game {
     const o = c.pivot,
       d = c.forward;
     for (const p of f.players) {
-      if (p.flags & PF.Team || p.mode === Mode.Dead) continue;
+      if (p.flags & PF.Team || p.mode === Mode.Dead || p.mode === Mode.Hide) continue;
       const r = s.remote(p.id);
       if (!r) continue;
       const tx = r.x - o.x,
@@ -655,6 +675,11 @@ export class Game {
         cx = v.x + -0.5 * c + -0.2 * sn;
         cz = v.z - -0.5 * sn + -0.2 * c;
         cy = v.y + 0.75;
+        if (this.lookIdle > (this.input.lastDevice === 'kb' ? 1.2 : 0.4) && Math.abs(v.speed) > 1.5) {
+          const k = 1 - Math.exp(-dt * 3.5);
+          this.camera.yaw += angleDiff(this.camera.yaw, v.yaw) * k;
+          this.camera.pitch += (-0.14 - this.camera.pitch) * k;
+        }
       } else {
         const p = s.selfRender(this.alpha);
         cx = p.x;
@@ -724,6 +749,7 @@ export class Game {
     this.updateGhost();
     this.smoke.update(dt, camPos, 1 - this.sky.night * 0.6);
     this.rings.update(dt);
+    for (const [id, q] of this.says) if ((q.t -= dt) <= 0) this.says.delete(id);
     for (const p of this.pings) p.t -= dt;
     if (this.pings.length && this.pings[0]!.t <= 0) this.pings.shift();
     // Staub beim Sprinten, Rutschen und Landen
@@ -744,7 +770,7 @@ export class Game {
     audio.setListener(camPos.x, camPos.y, camPos.z, f.x, f.y, f.z);
     this.updateLoops(frame, mode);
     // HUD
-    this.updateHud(dt, frame, cx, cz);
+    this.updateHud(dt, frame, cx, cy, cz);
     this.inv.render(self);
     this.heroes.render(self);
     if (this.mapView?.open) {
@@ -801,7 +827,7 @@ export class Game {
       v.speed = lerp(v.speed, Math.min(sp, 30), 0.25);
       v.lastX = p.x;
       v.lastZ = p.z;
-      if (p.mode === Mode.Dead) {
+      if (p.mode === Mode.Dead || p.mode === Mode.Hide) {
         if (v.rig) v.rig.root.visible = false;
         continue;
       }
@@ -855,7 +881,7 @@ export class Game {
         this.selfHero = self.hero;
         this.scene.add(this.selfRig.root);
       }
-      this.selfRig.root.visible = true;
+      this.selfRig.root.visible = self.body.mode !== Mode.Hide;
       const body = s.predicting ? s.pred : self.body;
       let px = cx,
         py = cy,
@@ -896,7 +922,7 @@ export class Game {
       if (hv > 0.5 || this.input.state.fire || this.input.state.jump) this.selfEmote = -1;
       // Figur durchsichtig, wenn die Kamera sehr nah ist (Zielen in engen Räumen)
       this.selfRig.update(st, dt);
-      if (st.mode !== Mode.Vehicle) this.blobs.add(st.x, s.world!.groundAt(st.x, st.z, 0.2, st.y + 0.4).h, st.z, st.y);
+      if (st.mode !== Mode.Vehicle && st.mode !== Mode.Hide) this.blobs.add(st.x, s.world!.groundAt(st.x, st.z, 0.2, st.y + 0.4).h, st.z, st.y);
       // Schritte
       if ((body.mode === Mode.Ground || body.mode === Mode.Downed) && hv > 2) {
         this.stepT -= dt * (hv / 3.2);
@@ -916,7 +942,7 @@ export class Game {
     // Beim Laufen ohne Waffe/Ziel in Laufrichtung schauen, sonst zur Kamera
     const self = this.session.self;
     const armed = !!self && (self.sel > 0 || self.build);
-    if ((mode === Mode.Freefall || mode === Mode.Glide || mode === Mode.Swim || mode === Mode.Slide || (!armed && !this.input.state.aim)) && hv > 1.5) {
+    if ((mode === Mode.Freefall || mode === Mode.Glide || mode === Mode.Zip || mode === Mode.Swim || mode === Mode.Slide || (!armed && !this.input.state.aim)) && hv > 1.5) {
       return Math.atan2(-vx, -vz);
     }
     return this.camera.yaw;
@@ -1049,8 +1075,9 @@ export class Game {
 
   private updateLoops(frame: Frame, mode: Mode): void {
     const self = this.session.self;
-    const falling = mode === Mode.Freefall || mode === Mode.Glide;
-    const sp = self ? Math.abs(self.body.vy) : 0;
+    const zip = mode === Mode.Zip;
+    const falling = mode === Mode.Freefall || mode === Mode.Glide || zip;
+    const sp = self ? (zip ? 20 : Math.abs(self.body.vy)) : 0;
     audio.loop('wind', falling ? clamp(sp / 50, 0.15, 0.6) : 0, sp / 50);
     audio.loop('airship', frame.phase === Phase.Bus ? 0.25 : 0);
     const out = self ? Math.hypot(self.body.x - frame.zone.cx, self.body.z - frame.zone.cz) > frame.zone.r : false;
@@ -1072,7 +1099,7 @@ export class Game {
   private supplyIn = 0;
   private supplies: NonNullable<Session['world']>['pieces'] = [];
 
-  private updateHud(dt: number, frame: Frame, cx: number, cz: number): void {
+  private updateHud(dt: number, frame: Frame, cx: number, cy: number, cz: number): void {
     const hud = this.hud;
     if (!hud) return;
     const s = this.session;
@@ -1144,6 +1171,11 @@ export class Game {
       const sc = this.project(this.marker.x, y, this.marker.z);
       if (sc) tags.push({ x: sc[0], y: sc[1], text: `▼ ${Math.round(Math.hypot(this.marker.x - cx, this.marker.z - cz))} m`, cls: 'marker' });
     }
+    for (const [id, q] of this.says) {
+      const r = id === s.selfId ? { x: cx, y: cy, z: cz, h: PLAYER_HEIGHT } : s.remote(id);
+      const sc = r ? this.project(r.x, r.y + r.h + 0.9, r.z) : null;
+      if (sc) tags.push({ x: sc[0], y: sc[1], text: q.text, cls: 'marker say' });
+    }
     for (const p of this.pings) {
       const sc = this.project(p.x, p.y + 0.5, p.z);
       if (sc) tags.push({ x: sc[0], y: sc[1], text: `${p.k === 1 ? '⚠' : '▼'} ${p.text} ${Math.round(Math.hypot(p.x - cx, p.z - cz))} m`, cls: `marker ping k${p.k}` });
@@ -1153,7 +1185,7 @@ export class Game {
     for (const p of frame.players) {
       if (p.flags & PF.Team || p.mode === Mode.Dead) continue;
       const ro = s.roster.get(p.id);
-      if (!ro || !(ro.npc || (live && !ro.bot))) continue;
+      if (p.mode === Mode.Hide || !ro || !(ro.npc || (live && !ro.bot))) continue;
       const r = s.remote(p.id);
       if (!r) continue;
       const d = Math.hypot(r.x - cx, r.z - cz);
@@ -1215,6 +1247,8 @@ export class Game {
         buildEnabled: !!s.config?.build,
         falling: mode === Mode.Freefall || mode === Mode.Glide,
         vehicle: mode === Mode.Vehicle,
+        driver: mode === Mode.Vehicle && self.seat === 0,
+        hidden: mode === Mode.Hide || mode === Mode.Zip,
         downed: mode === Mode.Downed,
         weapon: !!w && self.sel > 0,
         dead: !self.alive || mode === Mode.Dead,
@@ -1226,6 +1260,10 @@ export class Game {
     // Ausgeschieden → Zuschauerliste pflegen
     if (self && !self.alive) this.spectList = frame.players.filter((p) => p.mode !== Mode.Dead).map((p) => p.id);
     if (self && self.body.mode !== this.lastSelfMode) {
+      if (self.body.mode === Mode.Vehicle && self.seat === 0 && !this.driveHint) {
+        this.driveHint = true;
+        hud.big('Du fährst!', this.isTouch ? 'Stick: Gas und Lenken · zurückziehen: Bremse · » Turbo' : this.pad.connected ? 'Stick oder RT: Gas · LT: Bremse · Stick drücken: Turbo' : `${keyLabel(settings.data.keys.forward)}/${keyLabel(settings.data.keys.back)} Gas und Bremse · ${keyLabel(settings.data.keys.sprint)} Turbo`, 4);
+      }
       if (self.body.mode === Mode.Downed) hud.big('Niedergeschlagen', 'Kriech zu deinem Team!', 3);
       this.lastSelfMode = self.body.mode;
     }
@@ -1268,6 +1306,12 @@ export class Game {
         const c = this.session.self?.upCost ?? -1;
         return c < 0 ? 'Werkbank: Waffe in die Hand nehmen' : `Waffe aufwerten (${c})`;
       }
+      case 10:
+        return 'Seilrutsche nehmen';
+      case 11:
+        return 'Verstecken';
+      case 12:
+        return 'Versteck verlassen';
       default:
         return null;
     }
@@ -1376,6 +1420,15 @@ export class Game {
           this.pings.push({ x: e.x, y: e.y, z: e.z, k: e.k, text, t: 9 });
           audio.play(e.k === 1 ? 'zoneWarn' : 'click', null, e.k === 1 ? 0.5 : 1);
           if (!own) this.hud?.feed(`${s.name(e.pid)}: ${e.k === 1 ? 'Gegner gesichtet' : e.k === 2 ? `hier liegt ${itemName(e.item)}` : 'dorthin'}`, false);
+          break;
+        }
+        case 'chat': {
+          const c = CHAT[e.k];
+          if (!c) break;
+          const text = `${c.icon} ${c.text}`;
+          this.says.set(e.pid, { text, t: 4 });
+          this.hud?.feed(`${s.name(e.pid)}: ${text}`, e.pid === me);
+          audio.play('click', null, 0.9);
           break;
         }
         case 'fx':
@@ -1588,7 +1641,7 @@ export class Game {
     return !!this.mapView?.open || this.inv.open || this.wheel.open || this.heroes.open || this.paused;
   }
 
-  private toggleOverlay(which: 'map' | 'inv' | 'emote' | 'hero'): void {
+  private toggleOverlay(which: 'map' | 'inv' | 'emote' | 'chat' | 'hero'): void {
     const isOpen = which === 'map' ? !!this.mapView?.open : which === 'inv' ? this.inv.open : which === 'hero' ? this.heroes.open : this.wheel.open;
     this.closeOverlays(isOpen);
     if (isOpen) return;
@@ -1598,7 +1651,7 @@ export class Game {
       if (!this.session.self) return;
       this.heroes.show(true);
     }
-    else this.wheel.show(true, profile.data.emotes);
+    else this.wheel.show(true, profile.data.emotes, which === 'chat');
     if (document.pointerLockElement) document.exitPointerLock();
     this.touch.reset();
   }

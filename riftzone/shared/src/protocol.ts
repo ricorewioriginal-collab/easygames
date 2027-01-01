@@ -1,5 +1,6 @@
 // Netzwerkprotokoll. Häufige Daten (Eingaben, Spielzustand je Tick) binär, seltene Daten (Lobby, Start,
 // Ergebnis) als JSON-Text. Wird für WebSocket (Server) und Worker-Nachrichten (Offline) gleich genutzt.
+import { CHAT_NEAR } from './chat';
 import { INTEREST_RADIUS, MAP_SIZE } from './constants';
 import { abilitySpeed } from './heroes';
 import type { GroundItem, Match, MatchEvent, Player, Slot } from './match';
@@ -352,6 +353,7 @@ const enum Ev {
   Ping,
   Fx,
   Anomaly,
+  Chat,
 }
 
 function writeBody(w: BinWriter, b: Body): void {
@@ -369,7 +371,7 @@ function writeBody(w: BinWriter, b: Body): void {
   w.f32(b.wallNx);
   w.f32(b.wallNz);
   w.f32(b.wallTop);
-  const climbing = b.mode === Mode.Climb;
+  const climbing = b.mode === Mode.Climb || b.mode === Mode.Zip;
   w.u8(climbing ? 1 : 0);
   if (climbing) {
     w.f32(b.climbT);
@@ -441,7 +443,7 @@ function readVehicleFull(r: BinReader): Vehicle {
   return v;
 }
 
-const INTERACT_CODES: Record<string, number> = { item: 1, door: 2, chest: 3, ammo: 4, vehicle: 5, exit: 6, revive: 7, vending: 8, bench: 9 };
+const INTERACT_CODES: Record<string, number> = { item: 1, door: 2, chest: 3, ammo: 4, vehicle: 5, exit: 6, revive: 7, vending: 8, bench: 9, zip: 10, hide: 11, unhide: 12 };
 
 function writePiece(w: BinWriter, p: Piece): void {
   w.u32(p.id);
@@ -513,6 +515,8 @@ function relevant(e: MatchEvent, viewer: Player | null, vx: number, vz: number):
       return true;
     case 'ping':
       return !!viewer && e.team === viewer.team;
+    case 'chat':
+      return !!viewer && (e.team === viewer.team || (!!e.all && near(e.x ?? 0, e.z ?? 0, CHAT_NEAR)));
     case 'fx':
       return near(e.x, e.z, 300);
     case 'ability':
@@ -825,6 +829,11 @@ function writeEvent(w: BinWriter, e: MatchEvent): void {
       w.u8(Ev.Anomaly);
       w.u8(e.k);
       break;
+    case 'chat':
+      w.u8(Ev.Chat);
+      w.u16(e.pid);
+      w.u8(e.k);
+      break;
     case 'phase':
       w.u8(Ev.Phase);
       w.u8(e.phase);
@@ -895,6 +904,8 @@ function readEvent(r: BinReader): MatchEvent | null {
       return { t: 'zone' };
     case Ev.Anomaly:
       return { t: 'anomaly', k: r.u8() };
+    case Ev.Chat:
+      return { t: 'chat', pid: r.u16(), k: r.u8() };
     case Ev.Phase:
       return { t: 'phase', phase: r.u8() };
     case Ev.End:
