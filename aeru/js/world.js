@@ -10,7 +10,7 @@ function seg(px, pz, ax, az, bx, bz) { const dx = bx - ax, dz = bz - az, L2 = dx
 export class World {
   constructor(L, Q, theme) {
     this.L = L; this.Q = Q; this.th = theme; this.g = new T.Group(); this.col = []; this.solids = []; this.zellen = new Map(); this.r = rng(L.seed || 7);
-    const S = this.S = L.size || 240; this.res = S > 300 ? 1.25 : 1; this.N = Math.round(S / this.res) + 1; this.o = -S / 2;
+    const S = this.S = L.size || 240; this.res = L.res || (S > 300 ? 1.25 : 1); this.N = Math.round(S / this.res) + 1; this.o = -S / 2;
     this.nodes = {}; for (const [k, n] of Object.entries(L.nodes || {})) this.nodes[k] = { id: k, x: n[0], z: n[1], h: n[2], r: n[3], ...(n[4] || {}) };
     this.links = (L.links || []).map(l => ({ a: this.nodes[l[0]], b: this.nodes[l[1]], kind: l[2] || 'ramp', w: l[3]?.w || (l[2] === 'path' ? 5 : 4.6), ...(l[3] || {}) }));
     for (const l of this.links) { const len = hypot(l.b.x - l.a.x, l.b.z - l.a.z) || 1, rn = n => n.r * min(n.rx || 1, n.rz || 1) * 0.84 / len; let ta = rn(l.a), tb = rn(l.b); if (ta + tb > 0.7) { const q = 0.7 / (ta + tb); ta *= q; tb *= q; } l.ta = ta; l.tb = tb; l.len = len; }
@@ -36,7 +36,7 @@ export class World {
       h = n.sink ? min(h, d < n.r ? n.h : h) : smax(h, f, n.k ?? 1.6);
     }
     for (const l of this.links) { if (l.kind === 'glide' || l.kind === 'bridge' || l.kind === 'stein' || l.kind === 'none') continue; const [d, t0] = seg(x, z, l.a.x, l.a.z, l.b.x, l.b.z); if (d > 30) continue; const t = clamp((t0 - l.ta) / (1 - l.ta - l.tb)), e = l.kind === 'path' ? t : t * 0.6 + t * t * (3 - 2 * t) * 0.4, hy = l.a.h + (l.b.h - l.a.h) * e, w = l.w / 2 + (fbm(x * 0.1, z * 0.1) - 0.5) * 1.6; const f = d < w ? hy : hy - (d - w) * (l.side ?? 1.6); h = smax(h, f, 1.2); }
-    return h;
+    return this.L.form ? this.L.form(x, z, h) : h;
   }
   /* Bergring: gezackte Gipfel, Felsstufen mit Simsen (dort wachsen Bäume und Gras), kein glatter Wall */
   ringH(x, z, er, edge, R, B) {
@@ -60,7 +60,7 @@ export class World {
       let p = 0; for (const s of paths) { if (x < min(s[0], s[2]) - s[4] - 2 || x > max(s[0], s[2]) + s[4] + 2 || z < min(s[1], s[3]) - s[4] - 2 || z > max(s[1], s[3]) + s[4] + 2) continue; const [d] = seg(x, z, s[0], s[1], s[2], s[3]); if (d < s[4] + 1) p = max(p, 1 - ss(s[4] - 0.6, s[4] + 0.9, d + (noise2(x * 0.7, z * 0.7) - 0.5) * 0.9)); }
       for (const q of this.L.plaetze || []) { const n = q.n; const d = hypot(x - q.x, z - q.z); if (d < q.r + 1) p = max(p, 1 - ss(q.r - 0.6, q.r + 0.8, d + (noise2(x * 0.7, z * 0.7) - 0.5) * 0.8)); }
       const h = H[k], rock = ss(0.85, 1.2, sl + (noise2(x * 0.2, z * 0.2) - 0.5) * 0.25), sand = this.waterY > -90 ? 1 - ss(this.waterY + 0.3, this.waterY + 1.4, h) : 0, alt = clamp(ss(0.52, 0.72, fbm(x * (th.altF || 0.035) + 3, z * (th.altF || 0.035))) * (th.alt ?? 0.6) + sand);
-      W[k * 4] = p * (1 - rock); W[k * 4 + 1] = rock; W[k * 4 + 2] = alt; W[k * 4 + 3] = 0;
+      if (this.L.belag?.(x, z)) { W[k * 4] = 1; continue; } W[k * 4] = p * (1 - rock); W[k * 4 + 1] = rock; W[k * 4 + 2] = alt; W[k * 4 + 3] = 0;
     }
     // Schatten in Mulden (einfache Höhlung)
     for (let j = 2; j < N - 2; j++) for (let i = 2; i < N - 2; i++) { const k = j * N + i, a = (H[k - 2] + H[k + 2] + H[k - 2 * N] + H[k + 2 * N]) / 4 - H[k]; W[k * 4 + 3] = clamp(a * 0.45); }
@@ -119,7 +119,7 @@ export class World {
   plants(avoid) {
     const L = this.L, th = this.th, Q = this.Q, r = this.r, R = this.S / 2, lists = {}, add = (k, t) => (lists[k] ||= []).push(t);
     const A = {}; for (const a of avoid) { const d = (a[2] || 3) + 3; for (let i = floor((a[0] - d) / 16); i <= floor((a[0] + d) / 16); i++) for (let j = floor((a[1] - d) / 16); j <= floor((a[1] + d) / 16); j++) (A[i + '_' + j] ||= []).push(a); }
-    const free = (x, z, d) => { for (const a of A[floor(x / 16) + '_' + floor(z / 16)] || []) if (hypot(x - a[0], z - a[1]) < (a[2] || 3) + d) return false; for (const p of this.paths) if (seg(x, z, p[0], p[1], p[2], p[3])[0] < p[4] + d) return false; for (const p of L.plaetze || []) if (hypot(x - p.x, z - p.z) < p.r + d) return false; for (const c of this.nah(x, z)) if (this.inside(c, x, z, d)) return false; return true; };
+    const free = (x, z, d) => { if (L.belag && (L.belag(x, z) || L.belag(x * 0.84, z * 0.9))) return false; for (const a of A[floor(x / 16) + '_' + floor(z / 16)] || []) if (hypot(x - a[0], z - a[1]) < (a[2] || 3) + d) return false; for (const p of this.paths) if (seg(x, z, p[0], p[1], p[2], p[3])[0] < p[4] + d) return false; for (const p of L.plaetze || []) if (hypot(x - p.x, z - p.z) < p.r + d) return false; for (const c of this.nah(x, z)) if (this.inside(c, x, z, d)) return false; return true; };
     const kinds = th.trees || ['laub1', 'laub3', 'busch1'], dens = (L.trees ?? 1) * (Q.trees || 1), art = (x, z) => kinds[floor(clamp(fbm(x * 0.02 + 40, z * 0.02 + 3) * 1.9 - 0.45 + (r() - 0.5) * 0.7, 0, 0.999) * kinds.length)];
     // Haine im Inneren, Waldrand am Bergring
     const tries = Math.round(R * R * 0.016 * dens); for (let i = 0; i < tries; i++) { const x = (r() * 2 - 1) * R * 0.92, z = (r() * 2 - 1) * R * 0.92, h = this.terrain(x, z), n = this.normal(x, z, V); if (n.y < 0.84 || h < this.waterY + 0.6) continue; const rim = max(abs(x), abs(z)) > R * 0.66, clump = fbm(x * 0.03 + 9, z * 0.03) > 0.54; if (!rim && !clump && r() > 0.16) continue; const k = !rim && r() < 0.3 ? 'busch1' : art(x, z); if (!free(x, z, k === 'busch1' ? 1.2 : 2.6)) continue; add(k, [x, z, r(), 0.8 + r() * 0.6, h]); }
@@ -141,7 +141,7 @@ const V = new T.Vector3();
 /* Bodenmaterial, gemalt: klare Farbflächen, Foto-Oberflächen nur als feine Struktur; Wege als Steinplatten, Fels in warmen Schichten */
 export function terrainMat(th) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0, envMapIntensity: 0.6, flatShading: th.blatt === 'falt' }), tx = th.tex || ['grass', 'rock', 'cobble', 'forest'];
-  const u = { tG: { value: tex(tx[0] + '_d') }, tR: { value: tex(tx[1] + '_d') }, nR: { value: tex(tx[1] + '_n', false) }, tP: { value: tex(tx[2] + '_d') }, uT: uTime, kK: { value: th.kaustik || 0 }, kP: { value: tx[2] === 'sand' || tx[2] === 'mud' ? 0 : 1 },
+  const u = { tG: { value: tex(tx[0] + '_d') }, tR: { value: tex(tx[1] + '_d') }, nR: { value: tex(tx[1] + '_n', false) }, tP: { value: tex(tx[2] + '_d') }, uT: uTime, kK: { value: th.kaustik || 0 }, kP: { value: th.boden ?? (tx[2] === 'sand' || tx[2] === 'mud' ? 0 : 1) },
     cG: { value: new T.Color(th.cG || '#9ac85a') }, cR: { value: new T.Color(th.cR || '#c8b8a0') }, cP: { value: new T.Color(th.cP || '#e8dcc8') }, cA: { value: new T.Color(th.cA || '#b8a060') }, cF: { value: new T.Color(th.cF || th.cA || '#9a8a60') }, uBl: { value: [0, 1, 2].map(i => new T.Color((th.blumen || ['#ffffff', '#ffd23a', '#ff8ac0'])[i])) }, kBl: { value: th.flowers && !(th.snow > 0.3) ? (th.blumig ?? 1) : 0 } };
   m.onBeforeCompile = s => { Object.assign(s.uniforms, u); sicht(s);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aW; varying vec4 vW; varying vec3 vP,vN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=aW; vP=position; vN=normal;');
@@ -155,8 +155,10 @@ export function terrainMat(th) {
         G*=0.93+0.16*smoothstep(0.42,0.58,fb(q*0.018+11.0));
         if(kBl>0.0){ float pa=smoothstep(0.56,0.7,fb(q*0.06+31.0))*kBl, fw=max(fwidth(q.x),fwidth(q.y)); if(pa>0.01){ vec2 z=q*1.15,zi=floor(z); vec2 o=0.25+0.5*h22(zi); float r=h2(zi+5.1), pk=step(r,pa*0.75), dt=smoothstep(0.2,0.13,length(fract(z)-o)); float w=fb(q*0.03+70.0)+r*0.16; vec3 B=w<0.5?uBl[0]:w<0.62?uBl[1]:uBl[2]; G=mix(G,B,mix(pa*0.16,pk*dt*0.95,smoothstep(0.5,0.16,fw))); } }
         wR=smoothstep(0.3,0.62,vW.y+(mac2-0.5)*0.35); wP=smoothstep(0.35,0.55,vW.x+(mac2-0.5)*0.35)*(1.0-wR); vec3 col=G; pN=vec2(0.0);
-        if(wP>0.01){ vec3 Pp; if(kP>0.5){ vec4 pl=platten(q*0.78); float fu=smoothstep(0.03,0.13,pl.x), ka=smoothstep(0.3,0.06,pl.x); pN=pl.zw*ka*fu*0.55; Pp=mix(cP*vec3(0.5,0.5,0.42),cP*(0.78+pl.y*0.34)*mix(vec3(1.0),vec3(1.05,0.97,0.88),h2(vec2(pl.y*91.0,3.0))),fu); Pp=mix(Pp,G*0.8,(1.0-fu)*smoothstep(0.35,0.6,mac2)); Pp*=det(tR,q*0.3,0.3); } else Pp=cP*det(tP,q*0.3,0.4)*(0.88+mac2*0.24);
-          float rand=1.0-abs(wP*2.0-1.0); col=mix(G,Pp,wP)*(1.0-rand*0.2); float we=vW.x*(1.0-wR), kb=smoothstep(0.34,0.4,we)*smoothstep(0.62,0.54,we)*kP; if(kb>0.01){ vec4 ks=platten(q*1.75); float fu=smoothstep(0.02,0.1,ks.x); vec3 K=mix(cP*vec3(0.3,0.27,0.3),cP*vec3(0.74,0.69,0.74)*(0.82+ks.y*0.36),fu); col=mix(col,K,kb); pN=mix(pN,ks.zw*smoothstep(0.3,0.06,ks.x)*fu,kb); wP=max(wP,kb); } }
+        if(wP>0.01){ vec3 Pp; if(kP>1.5){ vec2 g,gr; float ve; if(kP<2.5){ gr=vec2(0.62,5.2); ve=floor(q.x/gr.x)*1.9; } else if(kP<3.5){ gr=vec2(1.0); ve=0.0; } else { gr=vec2(2.4,1.2); ve=mod(floor(q.x/gr.x),2.0)*0.6; } g=vec2(q.x,q.y+ve)/gr; vec2 id=floor(g),f=fract(g)*gr,e=min(f,gr-f); float fu=smoothstep(0.012,0.05,min(e.x,e.y)),n=h2(id+3.7);
+            if(kP<2.5){ Pp=mix(cP,cF,0.28*n)*(0.8+n*0.3); Pp*=0.9+0.16*sin(q.x*46.0+sin(q.y*1.7+n*40.0)*3.0+n*60.0)*sin(q.x*17.0+n*9.0); float na=smoothstep(0.055,0.035,length(vec2(e.x-0.14,e.y-0.16))); Pp=mix(Pp,cP*0.4,na*0.7); } else if(kP<3.5){ float mu=step(0.5,fract((id.x+id.y)*0.125)); Pp=mix(mix(cP,vec3(1.0),0.35+n*0.25),cF,mu*step(0.35,fract(id.x*0.5))*0.75); Pp*=0.9+0.16*smoothstep(0.0,0.3,min(e.x,e.y)); } else { Pp=mix(cP,cF,n*0.45)*(0.84+n*0.22); float ni=smoothstep(0.06,0.04,length(e-vec2(0.14))); Pp=mix(Pp,cP*1.35,ni*0.8); }
+            Pp=mix(cP*vec3(0.34,0.3,0.34),Pp,fu)*(0.9+mac2*0.2); } else if(kP>0.5){ vec4 pl=platten(q*0.78); float fu=smoothstep(0.03,0.13,pl.x), ka=smoothstep(0.3,0.06,pl.x); pN=pl.zw*ka*fu*0.55; Pp=mix(cP*vec3(0.5,0.5,0.42),cP*(0.78+pl.y*0.34)*mix(vec3(1.0),vec3(1.05,0.97,0.88),h2(vec2(pl.y*91.0,3.0))),fu); Pp=mix(Pp,G*0.8,(1.0-fu)*smoothstep(0.35,0.6,mac2)); Pp*=det(tR,q*0.3,0.3); } else Pp=cP*det(tP,q*0.3,0.4)*(0.88+mac2*0.24);
+          float rand=1.0-abs(wP*2.0-1.0); col=mix(G,Pp,wP)*(1.0-rand*0.2); float we=vW.x*(1.0-wR), kb=smoothstep(0.34,0.4,we)*smoothstep(0.62,0.54,we)*(kP>1.5?0.0:kP); if(kb>0.01){ vec4 ks=platten(q*1.75); float fu=smoothstep(0.02,0.1,ks.x); vec3 K=mix(cP*vec3(0.3,0.27,0.3),cP*vec3(0.74,0.69,0.74)*(0.82+ks.y*0.36),fu); col=mix(col,K,kb); pN=mix(pN,ks.zw*smoothstep(0.3,0.06,ks.x)*fu,kb); wP=max(wP,kb); } }
         if(wR>0.01){ vec3 b=pow(abs(Nn),vec3(4.0)); b/=(b.x+b.y+b.z); vec3 d=det(tR,vP.zy*0.11,0.55)*b.x+det(tR,vP.xz*0.11,0.55)*b.y+det(tR,vP.xy*0.11,0.55)*b.z; float wl=fb(q*0.05)*3.0+fb(q*0.3)*0.5; float st=fract(vP.y*0.42+wl); float band=h2(vec2(floor(vP.y*0.42+wl),2.0)); vec3 R=cR*d*(0.8+band*0.28); R*=1.0-0.28*smoothstep(0.16,0.0,st); R*=1.0+0.14*smoothstep(0.75,1.0,st); R=mix(R*vec3(0.86,0.84,0.98),R*vec3(1.08,1.02,0.92),clamp(Nn.y*0.9+0.25+mac*0.3,0.0,1.0));
           float moos=smoothstep(0.52,0.72,Nn.y+(mac2-0.5)*0.45); R=mix(R,G*0.94,moos*0.9); col=mix(col,R,wR); }
         if(kK>0.0){ vec2 z=mod(q*0.34,6.2832)-250.0,zi=z; float cc=1.0; for(int n=0;n<3;n++){ float s=uT*0.6*(1.0-3.2/float(n+1)); zi=z+vec2(cos(s-zi.x)+sin(s+zi.y),sin(s-zi.y)+cos(s+zi.x)); cc+=1.0/length(vec2(z.x/(sin(zi.x+s)*200.0),z.y/(cos(zi.y+s)*200.0))); } cc=pow(abs(1.17-pow(cc/3.0,1.4)),8.0); col*=1.0+min(cc,1.6)*kK*(0.35+0.65*max(0.0,Nn.y)); }

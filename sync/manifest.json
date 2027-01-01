@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "2c0cea3cb18f",
- "generated": "2027-01-01T22:14:32Z",
- "commit": "09bba32a240793a5d9abd1b91853ff1034d89139",
- "pinned": true,
+ "version": "a27894a1c8cd",
+ "generated": "2027-01-01T22:14:34+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -2375,7 +2375,7 @@
   {
    "p": "aeru/index.html",
    "s": 9513,
-   "h": "29941d5c8bb5ff2d6ca7d8e831baf50e69834dc0cc9812cf235d7538f5382ea1"
+   "h": "3aadcbc4c767dff8872477562abcae76e14703fecb400f8097d30a5a51f5b49b"
   },
   {
    "p": "aeru/js/abenteuer.js",
@@ -2409,8 +2409,8 @@
   },
   {
    "p": "aeru/js/cam.js",
-   "s": 4692,
-   "h": "e57f05a5edc7f1ced1cd7b048abbef079c7e0a7b206ecdda2f269b432c28850b"
+   "s": 4803,
+   "h": "f6ee506cc6ec75eec8c91dd201b5835bb9141d0f9f4fb64ba8d3478748527bce"
   },
   {
    "p": "aeru/js/cine.js",
@@ -2499,8 +2499,8 @@
   },
   {
    "p": "aeru/js/main.js",
-   "s": 39007,
-   "h": "33bc9cecc829dd9b5ca1c311c7632f757b393e92a1d86a41240b5108f0bee039"
+   "s": 39412,
+   "h": "8aaff42a055df2488bc081082af60b45d12040e467041e73a3a21427eed53896"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2588,14 +2588,19 @@
    "h": "cd16bafa835fe4f28bbe61b46844b79cfc7cc234c1c4f26f00a5ad753c170923"
   },
   {
+   "p": "aeru/js/spiele.js",
+   "s": 42879,
+   "h": "a0e01e690d7439c5516610e0a58100c478043a1622b57b3978afd8bb50a01cf9"
+  },
+  {
    "p": "aeru/js/stift.js",
    "s": 22458,
    "h": "b9a467395248ab28d40748449304209cc57976c964357447af3908b605cf5ae9"
   },
   {
    "p": "aeru/js/tasche.js",
-   "s": 34935,
-   "h": "f1dd1fc2d25163a4b42aa1cc76640a29a1bd02c8791c25d3bd92a057efb07896"
+   "s": 35655,
+   "h": "5050b7c2de157964ee924dab3a9ff76692e7284b60e41b4b5810c76c2a0ef808"
   },
   {
    "p": "aeru/js/tauchen.js",
@@ -2624,8 +2629,8 @@
   },
   {
    "p": "aeru/js/world.js",
-   "s": 29474,
-   "h": "ba811f00288826907971626e547aecdbd49ed20d9c83960bcc2f34b72931b931"
+   "s": 30614,
+   "h": "1cce07fe3b9b48f1ae416b664b10e377d3a5d8c19a4bb87c367f0ec5e977707b"
   },
   {
    "p": "aeru/js/zahnstadt.js",
@@ -2644,8 +2649,8 @@
   },
   {
    "p": "aeru/style.css",
-   "s": 45141,
-   "h": "ce7908b039d50c5506c22970e141407ffd9b22ecec0db82eddb94f05a1754c4a"
+   "s": 47144,
+   "h": "2ca175928f06a779fc55437edf9b0b41dfaa54d3de410ae382e668707696f575"
   },
   {
    "p": "aeru/sw.js",
@@ -26479,8 +26484,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 47074,
-   "h": "3f68da84b187fc386da0553379b03f52473e671e09dc554b7bc800e66da1984e"
+   "s": 48119,
+   "h": "527bfc520f3ff41058d68c448ef27da3e4db76c2dd98c20ab01be176d5b848e4"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -45915,7 +45920,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "ed19e0809cdfd00226f090ec2476a1e0ff40770b445bf72b05918310f6532c83"
+   "h": "c27cbfd21623baade8b3ef3c940f7c0b37bb9db9274167e446218cb84e6227e1"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

@@ -94,3 +94,8 @@
 - **Konsolenmenü** (`js/menu.js`, `G.kons`) und **Gruppe** (`js/gruppe.js`, `G.gruppe`): Werte, Stufen, Erfahrung, Gesichter (`assets/ui`, erzeugt mit `tools/aeru/gesichter.cjs`), Ausrüstung mit Vergleich. `profil()` ist die einzige Stelle, an der Werte gerechnet werden.
 - Tests: `play.cjs sonnhof echt`, `play.cjs sonnhof mehr <Reich>`.
 
+
+## Januar 2027: Minispiele (`js/spiele.js`)
+- Level mit `kind: 'spiel'` (nicht in ORDER), Eingang über Schilder in `L.in`, Stand in `S.spiele[id] = { m, b }`. Skateboard: holzpark, beckenpark, zahnpark (Form als Funktion `PARK[id].form`, Energie bleibt auf der Rampe erhalten). Eishockey: eisspiegel, drei Mannschaften.
+- Neue Haken für Welten: `L.form(x, z, h)`, `L.res`, `L.belag(x, z)`, Thema `boden` 2 Dielen, 3 Kacheln, 4 Platten.
+- Test: `play.cjs holzpark|beckenpark|zahnpark|eisspiegel spiele`. Schwierigkeit nur mit einem Testspieler gemessen, nicht mit Menschen.
